@@ -14,25 +14,27 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-uint32_t mempool_get_block(void *pool_heap_base,void *alloc_size,int pool_index)
+uint32_t mempool_get_block(uint8_t *heap_desc, void *alloc_size, int pool_idx)
 
 {
-  char *pool_entry;
-  int trap_ret;
+  uint8_t *entry;
+  int trap_status;
   uint32_t out_block;
 
-  if ((pool_index < 0) || (6 < pool_index)) {
+  if ((pool_idx < 0) || (6 < pool_idx)) {
     out_block = 0;
   }
   else {
-    pool_entry = (char *)(pool_index * 0x14 + (int)pool_heap_base);
-    if (*pool_entry == '\0') {
+    entry = heap_desc + pool_idx * 0x14;
+    if (*entry == 0) {
       out_block = 0;
     }
     else {
       out_block = 0;
-      trap_ret = __trap_kernel_alloc_pool_block((int)(short)*(uint32_t *)(pool_entry + 0xc),alloc_size,&out_block);
-      if (trap_ret != 0) {
+      /* kernel pool id: 32-bit load at +0xc, sign-extended to 16 bits */
+      trap_status = __trap_kernel_alloc_pool_block(
+          (int)(short)*(uint32_t *)(entry + 0xc), alloc_size, &out_block);
+      if (trap_status != 0) {
         out_block = 0;
       }
     }

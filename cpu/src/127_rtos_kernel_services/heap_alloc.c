@@ -12,16 +12,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* Settings store reader. Callers pass index in r4 via delay slot (ldi:8 idx,r4 in call's delay
-   slot) */
-
-uint32_t heap_alloc(void *size)
-
+uint32_t heap_alloc(void *alloc_size)
 {
-  void *heap;
-  uint32_t block;
-  
-  heap = (void *)get_system_heap();
-  block = mempool_get_block(heap,size,3);
-  return block;
+  uint32_t heap_desc;
+  uint32_t block_ptr;
+
+  heap_desc = get_system_heap();
+  block_ptr = mempool_get_block((uint8_t *)heap_desc, alloc_size, 3);
+  return block_ptr;
 }

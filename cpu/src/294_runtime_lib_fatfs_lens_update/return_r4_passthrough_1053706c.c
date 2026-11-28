@@ -7,12 +7,10 @@
 #include "funcs.h"
 
 uint32_t return_r4_passthrough_1053706c(void)
-
 {
-  /* Original body is only prologue/epilogue (st sr1 / enter #0x4 / leave /
-     ld sr1) then ret; r4 is never written, so the return value is the
-     caller's r4 passed through unchanged. */
-  uint32_t r4_in;
-
-  return r4_in;
+  // No-op trampoline: the body never writes r4, so the caller's r4
+  // passes through unchanged (original asm: st sr1 / enter / leave /
+  // ld sr1 / ret -- no r4 store).
+  uint32_t r4_value;
+  return r4_value;
 }

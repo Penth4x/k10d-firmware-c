@@ -6,20 +6,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fill_byte_array(void *dest, uint8_t fill_val, int count)
+void fill_byte_array(uint8_t *buf, uint8_t val, int n)
 
 {
-  bool still_positive;
-  int idx;
+  bool positive;
+  int i;
 
-  /* Fill `count` bytes at `dest` with `fill_val`, writing from the last byte backwards. */
-  if (0 < count) {
+  /* Fill `n` bytes at `buf` with `val`, writing from the last byte backwards. */
+  if (0 < n) {
     do {
-      idx = count + -1;
-      still_positive = 0 < count;
-      *(uint8_t *)(idx + (int)dest) = fill_val;
-      count = idx;
-    } while (still_positive && idx != 0);
+      i = n + -1;
+      positive = 0 < n;
+      buf[i] = val;
+      n = i;
+    } while (positive && i != 0);
   }
   return;
 }

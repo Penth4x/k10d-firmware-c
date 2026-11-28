@@ -15,40 +15,40 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t event_dispatcher(void *param_1,int param_2,uint32_t param_3)
+uint32_t event_dispatcher(cls_105d4190 *obj, int event_id, uint32_t event_data)
 
 {
-  int *piVar1;
-  uint32_t uVar2;
-  int iVar3;
-  int iStack_10;
+  int *handler;
+  uint32_t result;
+  int byte_offset;
+  int remaining;
 
-  uVar2 = 0;
-  iStack_10 = 7;
-  iVar3 = 0;
+  result = 0;
+  remaining = 7;
+  byte_offset = 0;
   do {
-    if ((*(int *)((int)param_1 + iVar3 + 0x88) == param_2) &&
-       (piVar1 = *(int **)((int)param_1 + iVar3 + 8), piVar1 != (int *)0x0)) {
-      uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)
-                        ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,param_2,param_3);
+    if ((*(int *)((int)obj + byte_offset + 0x88) == event_id) &&
+       (handler = *(int **)((int)obj + byte_offset + 8), handler != (int *)0x0)) {
+      result = (((vtbl_entry*)(*handler))[2].fn)
+                         ((int)((vtbl_entry*)(*handler))[2].adj + (int)handler, event_id, event_data);
     }
-    if ((*(int *)((int)param_1 + iVar3 + 0x8c) == param_2) &&
-       (piVar1 = *(int **)((int)param_1 + iVar3 + 0xc), piVar1 != (int *)0x0)) {
-      uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)
-                        ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,param_2,param_3);
+    if ((*(int *)((int)obj + byte_offset + 0x8c) == event_id) &&
+       (handler = *(int **)((int)obj + byte_offset + 0xc), handler != (int *)0x0)) {
+      result = (((vtbl_entry*)(*handler))[2].fn)
+                         ((int)((vtbl_entry*)(*handler))[2].adj + (int)handler, event_id, event_data);
     }
-    if ((*(int *)((int)param_1 + iVar3 + 0x90) == param_2) &&
-       (piVar1 = *(int **)((int)param_1 + iVar3 + 0x10), piVar1 != (int *)0x0)) {
-      uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)
-                        ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,param_2,param_3);
+    if ((*(int *)((int)obj + byte_offset + 0x90) == event_id) &&
+       (handler = *(int **)((int)obj + byte_offset + 0x10), handler != (int *)0x0)) {
+      result = (((vtbl_entry*)(*handler))[2].fn)
+                         ((int)((vtbl_entry*)(*handler))[2].adj + (int)handler, event_id, event_data);
     }
-    if ((*(int *)((int)param_1 + iVar3 + 0x94) == param_2) &&
-       (piVar1 = *(int **)((int)param_1 + iVar3 + 0x14), piVar1 != (int *)0x0)) {
-      uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)
-                        ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,param_2,param_3);
+    if ((*(int *)((int)obj + byte_offset + 0x94) == event_id) &&
+       (handler = *(int **)((int)obj + byte_offset + 0x14), handler != (int *)0x0)) {
+      result = (((vtbl_entry*)(*handler))[2].fn)
+                         ((int)((vtbl_entry*)(*handler))[2].adj + (int)handler, event_id, event_data);
     }
-    iStack_10 = iStack_10 + -1;
-    iVar3 = iVar3 + 0x10;
-  } while (-1 < iStack_10);
-  return uVar2;
+    remaining = remaining + -1;
+    byte_offset = byte_offset + 0x10;
+  } while (-1 < remaining);
+  return result;
 }

@@ -17,13 +17,14 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t get_system_heap(void)
-
 {
+  uint32_t heap_desc = 0x8002eff8; /* SDRAM: system heap descriptor block */
+
   /* One-time init: if the heap-ready flag is clear, set it and initialise the heap. */
   if (_DAT_8002f088/*SDRAM*/ == 0) {
     _DAT_8002f088/*SDRAM*/ = 1;
-    alloc_and_init_0x90_block((void *)0x8002eff8/*SDRAM*/);
+    alloc_and_init_0x90_block((void *)heap_desc);
     prepend_to_singly_linked_list((void *)0x8000fe20/*SDRAM*/);
   }
-  return 0x8002eff8/*SDRAM*/;
+  return heap_desc;
 }

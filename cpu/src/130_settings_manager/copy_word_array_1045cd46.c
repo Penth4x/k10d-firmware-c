@@ -12,13 +12,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_word_array_1045cd46(void *ctx,uint32_t *dest,int count,uint32_t *src)
+void copy_word_array_1045cd46(void *unused_ctx, uint32_t *dest, int count, uint32_t *src_word)
 
 {
-  /* Fill 'count' consecutive 32-bit slots at dest with the word at *src.
+  /* Fill 'count' consecutive 32-bit slots at dest with the word at *src_word.
    * The source address is never advanced (asm: only r5 += 4, r7 unchanged). */
-  for (; count != 0; count = count + -1) {
-    *dest = *src;
+  for (; count != 0; count--) {
+    *dest = *src_word;
     dest = dest + 1;
   }
   return;

@@ -35,29 +35,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
-## ready_list_insert_spin  (`cpu/src/000_rtos_kernel/ready_list_insert_spin.c`)
-- none
-
-The original is a single `bra 0x1000f530` (unconditional self-branch, infinite spin, no body, no memory access, no continuation). The decompiled `__halt()` recompiles via fcc911s to `BRA32 L_62, R12` — also an unconditional self-branch with identical semantics. The 16-bit `bra` vs 32-bit `BRA32` difference is a benign codegen/encoding choice between compilers, not a semantic divergence. B-7 (poll-wait collapsed into `__halt()`) does **not** apply: the original contains no poll-wait loop, no hardware register access, and no dropped continuation — it is a pure infinite spin, which `__halt()` faithfully represents.
-
-## settings_refresh_working_copy  (`cpu/src/177_module_state_manager/settings_refresh_working_copy.c`)
-- [none] `notify_settings_changed(param_1)` passes the original `param_1` @ C `notify_settings_changed(param_1);` vs asm `addn r4,r2` @ 0x10484822 rewrites r4 to `param_1+0x14` before `call 0x10484836` @ 0x10484830 → the original callee receives `param_1+0x14` in r4 (1st arg), but the recompiled C passes the unmodified `param_1`; the fcc asm confirms R4 is never touched so it emits the unmodified value.
-
-## event_dispatcher  (`cpu/src/262_event_dispatcher/event_dispatcher.c`)
-- [B-9] Wrong intra-iteration stride and handler base offset: C uses 4-byte stride between the four per-iteration checks (`iVar3+0x88, +0x8c, +0x90, +0x94` for event IDs; `iVar3+8, +0xc, +0x10, +0x14` for handlers) and increments `iVar3` by `0x10` per outer iteration, but the original uses 16-byte stride (`addn4 #4` → r8 += 16 between each of the four checks) and increments r8 by 64 per outer iteration. The handler base is also wrong: C reads handlers at `param_1 + 8 + iVar3` while the original reads from `param_1 + 0x20 + r8` (frame slot `@(r14,-12)` = param_1+0x20). This causes the C to probe 32 event-ID slots at 4-byte spacing (spanning 0x88–0x104) instead of the original's 32 slots at 16-byte spacing (spanning 0x88–0x2B8), and to read handler pointers from the wrong 16-byte region entirely.
-
-## heap_alloc  (`cpu/src/127_rtos_kernel_services/heap_alloc.c`)
-- [B-3] get_system_heap called with no args in C, but disasm delay slot `mov r4,r8` passes r8 as 1st arg @ `pvVar1 = (void *)get_system_heap();` vs `0x10459e1c: mov r4,r8` (delay slot of `call:d @r12` at 0x10459e1a) -> C drops the r4 argument that the machine code passes
-- [B-3] mempool_get_block 2nd arg is param_1 in C, but disasm passes r5 @ `uVar2 = mempool_get_block(pvVar1,param_1,3);` vs `0x10459e1e: mov r8,r5` + `0x10459e26: call:d @r12` (r5 is the 2nd arg register) -> C uses param_1 (r4) instead of r5 for the 2nd argument
-
-## return_r4_passthrough_1053706c  (`cpu/src/294_runtime_lib_fatfs_lens_update/return_r4_passthrough_1053706c.c`)
-- none
-
-The original body is pure prologue/epilogue (`st sr1` / `enter #0x4` / `leave` / `ld sr1`) followed by `ret`; it never touches `r4`, so the return value is the caller's `r4` passed through unchanged. The decompiled C models this as an uninitialised local returned directly, which fcc911s collapses to a bare `RET` — behaviourally identical (no memory access, no register write, same return). The `sr1` save/restore and `enter`/`leave` are compiler-generated frame/status bookkeeping that the decompiler correctly omits from the C body; their absence in the fcc output is a benign prologue/epilogue difference, not a semantic divergence. No bug-class pattern is present.
-
-## cls_105a6cfc_new  (`cpu/src/133_settings_manager/cls_105a6cfc_new.c`)
-- [none] Loop runs one extra iteration (23 vs 22) @ `while (-1 < iVar2)` (iVar2 starts 0x16, decrements to -1 → 23 body executions, 69 bytes zeroed) vs `sub r12,r3` / `bp:d 0x1045fc0a` (r3 starts 0x16, `bp` = branch-if-positive i.e. >0, so r3 reaches 0 and stops → 22 body executions, 66 bytes zeroed) -> the decompiler rendered the `bp` (>0) condition as `> -1` (>=0), adding one extra 3-byte zeroing pass at offsets 70–72 of the 76-byte object.
-
 ## alloc_and_init_lens_fw_buffer  (`cpu/src/294_runtime_lib_fatfs_lens_update/alloc_and_init_lens_fw_buffer.c`)
 - [none] The decompiled C faithfully represents the original machine code. The control flow (param_1==0 OR param_6!=0 gate, inner param_1==0 allocation, post-alloc SDRAM-base addition, store param_2 at (ptr−SDRAM_BASE), and the do-while init loop) all match the disassembly. The `mulu`/`mov sr5` 64-bit multiply is correctly rendered as a 32-bit `param_2 * param_3` (firmware sizes are small enough that the upper half is zero). The `ble:d` (≤) guard on param_2 correctly maps to the C's `0 < param_2` pre-loop check. The loop body's `call:d @r0` with delay-slot `mov r9,r4` correctly passes the current buffer pointer as the sole argument to `(*param_4)(iVar1)`. No B-NN class is triggered.
 
@@ -421,3 +398,36 @@ The original disassembly implements unsigned 32-bit modulo via the hardware `div
 
 ## set_event_flag_bits  (`cpu/src/000_rtos_kernel/set_event_flag_bits.c`)
 - [none] The decompiled C faithfully represents the original machine code. All data operations (offsets, widths, sign extensions, masks) and control flow match the disassembly. The delay-slot `ldi:8 #0x0,r4` at 0x100109f4 correctly sets r4=0 before the exit jump for the param_2==0 path. The loop convergence at 0x10010afc (where both no-overlap and overlap+bit-not-set paths meet before the task->next != -1 check) is correctly represented. No B-NN class hits.
+
+## ready_list_insert_spin  (`cpu/src/000_rtos_kernel/ready_list_insert_spin.c`)
+- none
+
+The original machine code is a single `bra 0x1000f530` (unconditional self-branch — a pure infinite spin with no continuation, no memory access, no kernel call). The decompiled C `__halt()` recompiles to the identical infinite self-branch (`BRA20 L_65, R12`). This is **not** B-7 (poll-wait collapsed): B-7 requires a dropped continuation after a hardware poll, but here the original has no continuation at all — it is a bare infinite loop, and `__halt()` is the faithful representation.
+
+## copy_word_array_1045cd46  (`cpu/src/130_settings_manager/copy_word_array_1045cd46.c`)
+- none
+
+The decompiled C faithfully represents the machine code. The loop fills `count` consecutive 32-bit words at `dest` with the single word at `*src` (r7 is never advanced; only r5 increments by 4 per iteration, r6 decrements). The C's `for (; count != 0; count--)` with `*dest = *src; dest++` matches exactly. The dead `addn2 #-1,r6` in the `beq:d` delay slot (executed when count==0 before `ret`) is an unobservable write to a parameter that is never read again — the C correctly omits it.
+
+## event_dispatcher  (`cpu/src/262_event_dispatcher/event_dispatcher.c`)
+- [none] vtable slot index mismatch: C uses `vtbl_entry[2]` (adj at vtable+16, fn at vtable+20) @ `((vtbl_entry*)(*piVar1))[2].fn` vs original loads adj via `lduh @r12` (vtable+0) and fn via `ld @(r13=4,r12)` (vtable+4), i.e. entry [0] -> the dead `ldi:8 #0x10,r1; addn r1,r12` pair in the original (computes vtable+0x10 into r1, never used) misled the decompiler into selecting slot 2; the fcc output confirms the divergence (fcc loads adj from vtable+16, fn from vtable+20)
+- [type] opaque object `piVar1` (handler pointer loaded from `param_1+8+4*i`): fields at offsets 0 (vtable ptr, `ld @r0`), 0 (adj, `lduh @r12`), 4 (fn, `ld @(r13=4,r12)`) dereferenced but no struct type; the vtable pointer at offset 0 identifies the class -- recover by tracing the vtable address in rodata to the class definition, or by examining the caller argument types (callers pass `void *param_1` which is `cls_105d4190 *`, and the handler pointers at offsets 8–0x7c are the per-event handler objects)
+
+## heap_alloc  (`cpu/src/127_rtos_kernel_services/heap_alloc.c`)
+- none
+
+The disassembly and C are behaviourally equivalent. Tracing the register flow:
+- Entry: r4 = size (1st arg per FR ABI)
+- `st sr1,@-r15` / `st r8,@-r15`: save callee-saved regs
+- `call:d @r12` (get_system_heap) with delay-slot `mov r4,r8`: the delay slot clobbers r4, but get_system_heap(void) takes no args so this is benign register juggling; after the call r4 = heap
+- `mov r8,r5`: parks r5 into r8 (r8 is callee-saved, already on stack, so this is a temp hold)
+- `call:d @r12` (mempool_get_block) with delay-slot `ldi:8 #0x3,r6`: sets 3rd arg r6 = 3; r4 = heap (1st arg), r5 = size (2nd arg, preserved by the compiler's register allocation across the get_system_heap call)
+- `ld @r15+,r8` / `ld @r15+,sr1`: restore
+- `ret`: returns r4 = block
+
+All three arguments to mempool_get_block (heap, size, 3) match the C. No missing/extra memory accesses, no width mismatches, no control-flow divergence. The fcc assembly confirms the same call sequence and argument setup.
+
+## return_r4_passthrough_1053706c  (`cpu/src/294_runtime_lib_fatfs_lens_update/return_r4_passthrough_1053706c.c`)
+- none
+
+The function is a pure r4 passthrough: the original machine code saves/restores `sr1`, enters/leaves a 4-byte frame, and returns without ever writing `r4`. The decompiled C (`return r4_in;` with an uninitialized local) is the standard decompiler idiom for "r4 is unmodified"; fcc lowers it to a bare `RET`, which is behaviour-identical. No B-NN class applies, no pointer arithmetic, no struct access, no sign-extension issue.
