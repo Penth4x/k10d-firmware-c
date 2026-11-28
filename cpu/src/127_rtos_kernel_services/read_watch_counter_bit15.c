@@ -15,9 +15,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool read_watch_counter_bit15(uint32_t unused_arg)
+bool read_watch_counter_bit15(uint32_t ignored_counter_snapshot)
 
 {
-  /* lduh @0x40090006, and with 0x8000; return 1 if bit 15 set, else 0 */
-  return (_DAT_40090006/*RTC*/ & 0x8000) != 0;
+  /* lduh @0x40090006 (16-bit watch-counter status), test bit 15 (0x8000) */
+  return (_DAT_40090006 & 0x8000) != 0;
 }

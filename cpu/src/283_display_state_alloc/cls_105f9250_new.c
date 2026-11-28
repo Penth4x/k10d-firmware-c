@@ -11,37 +11,39 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105f9250 * cls_105f9250_new(cls_105f9250 *this_ptr)
+cls_105f9250 * cls_105f9250_new(cls_105f9250 *obj)
 
 {
-  int iVar1;
-  int iVar2;
-  cls_105f9250 *sub_obj;
+  int byte_offset;
+  int remaining_iters;
+  cls_105f9250 *sub_obj_ptr;
 
-  if ((this_ptr != (cls_105f9250 *)0x0) ||
-     (this_ptr = (cls_105f9250 *)heap_alloc((void *)0x254), this_ptr != (cls_105f9250 *)0x0)) {
-    sub_obj = this_ptr;
-    if ((this_ptr != (cls_105f9250 *)0x0) ||
-       (sub_obj = (cls_105f9250 *)heap_alloc((void *)0x20c), sub_obj != (cls_105f9250 *)0x0)) {
-      sub_obj->field_0x208 = (uintptr_t)(&DAT_105f91c0/*ROM*/);
-      sub_obj->field_0x0 = 0;
-      sub_obj->field_0x4 = 0;
-      get_lens_fw_update_status((int)sub_obj + 8, 0x10, 0x10, (code *)alloc_and_zero_16_bytes_10527af6);
-      get_lens_fw_update_status((int)sub_obj + 0x108, 0x10, 0x10, (code *)alloc_zeroed_16_byte_block);
+  if ((obj != (cls_105f9250 *)0x0) ||
+     (obj = (cls_105f9250 *)heap_alloc((void *)0x254), obj != (cls_105f9250 *)0x0)) {
+    sub_obj_ptr = obj;
+    if ((obj != (cls_105f9250 *)0x0) ||
+       (sub_obj_ptr = (cls_105f9250 *)heap_alloc((void *)0x20c), sub_obj_ptr != (cls_105f9250 *)0x0)) {
+      sub_obj_ptr->field_0x208 = (uintptr_t)(&DAT_105f91c0/*ROM*/);
+      sub_obj_ptr->field_0x0 = 0;
+      sub_obj_ptr->field_0x4 = 0;
+      get_lens_fw_update_status((int)sub_obj_ptr + 8, 0x10, 0x10,
+                                (code *)alloc_and_zero_16_bytes_10527af6);
+      get_lens_fw_update_status((int)sub_obj_ptr + 0x108, 0x10, 0x10,
+                                (code *)alloc_zeroed_16_byte_block);
     }
-    this_ptr->field_0x208 = (uintptr_t)(&DAT_105f9250/*ROM*/);
-    this_ptr->field_0x20c = 0;
-    this_ptr->field_0x210 = 0x100;
-    iVar2 = 3;
-    iVar1 = 0;
+    obj->field_0x208 = (uintptr_t)(&DAT_105f9250/*ROM*/);
+    obj->field_0x20c = 0;
+    obj->field_0x210 = 0x100;
+    remaining_iters = 3;
+    byte_offset = 0;
     do {
-      *(uint32_t *)((int)this_ptr + 0x214 + iVar1) = 0;
-      *(uint32_t *)((int)this_ptr + 0x218 + iVar1) = 0;
-      *(uint32_t *)((int)this_ptr + 0x21c + iVar1) = 0;
-      *(uint32_t *)((int)this_ptr + 0x220 + iVar1) = 0;
-      iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 0x10;
-    } while (-1 < iVar2);
+      *(uint32_t *)((int)obj + 0x214 + byte_offset) = 0;
+      *(uint32_t *)((int)obj + 0x218 + byte_offset) = 0;
+      *(uint32_t *)((int)obj + 0x21c + byte_offset) = 0;
+      *(uint32_t *)((int)obj + 0x220 + byte_offset) = 0;
+      remaining_iters = remaining_iters + -1;
+      byte_offset = byte_offset + 0x10;
+    } while (-1 < remaining_iters);
   }
-  return this_ptr;
+  return obj;
 }

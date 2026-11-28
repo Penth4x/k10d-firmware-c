@@ -11,27 +11,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_105b4254_new(uint32_t *self)
+uint32_t * cls_105b4254_new(uint32_t *obj)
 
 {
-  uint32_t singleton_id;
+  uint32_t singleton_handle;
 
-  if ((self != (uint32_t *)0x0) ||
-     (self = (uint32_t *)heap_alloc((void *)0x20), self != (uint32_t *)0x0)) {
-    cls_105b51ec_new((void *)self);
-    cls_1059e4e0_new(self + 1);
-    cls_1059e458_new((void *)(self + 2));
-    *self = (uint32_t)&DAT_105b4254/*ROM*/;
-    self[1] = (uint32_t)&DAT_105b42b4/*ROM*/;
-    self[2] = (uint32_t)&DAT_105b42dc/*ROM*/;
-    self[3] = 0;
-    self[4] = 0;
-    self[5] = 0;
-    self[6] = 0;
-    *(uint8_t *)(self + 7) = 1;
-    *(uint8_t *)((int)self + 0x1d) = 0;
-    singleton_id = get_or_init_singleton_10491b82();
-    self[3] = singleton_id;
+  if ((obj != (uint32_t *)0x0) ||
+     (obj = (uint32_t *)heap_alloc((void *)0x20), obj != (uint32_t *)0x0)) {
+    cls_105b51ec_new((void *)obj);
+    cls_1059e4e0_new(obj + 1);
+    cls_1059e458_new((void *)(obj + 2));
+    obj[0] = (uint32_t)&DAT_105b4254/*ROM*/;
+    obj[1] = (uint32_t)&DAT_105b42b4/*ROM*/;
+    obj[2] = (uint32_t)&DAT_105b42dc/*ROM*/;
+    obj[3] = 0;
+    obj[4] = 0;
+    obj[5] = 0;
+    obj[6] = 0;
+    *(uint8_t *)(obj + 7) = 1;
+    *(uint8_t *)((int)obj + 0x1d) = 0;
+    singleton_handle = get_or_init_singleton_10491b82();
+    obj[3] = singleton_handle;
   }
-  return self;
+  return obj;
 }

@@ -32,9 +32,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
-## cls_105f9250_new  (`cpu/src/283_display_state_alloc/cls_105f9250_new.c`)
-- [none] The decompiled C faithfully represents the original machine code. The inner `heap_alloc(0x20c)` is dead code in both the C (guarded by `param_1 != 0` which is always true inside the outer block) and the asm (the `bne:d` at 0x10527b96 always branches since r8 is non-null at that point). The four-store zeroing loop at 0x10527c0c–0x10527c30 correctly tiles offsets 0x214–0x254 within the 0x254-byte object (r12 = base+0x214 fixed; r0 = running offset 0,4,8,12; four `st r1,@(r13,r12)` per iteration). The two `call:d` sites at 0x10527bd2 and 0x10527bea correctly pass (r4=pcVar3+8, r5=0x10, r6=0x10, r7=func_ptr) with r6 set in the delay slot. All offsets, immediates, and control flow match.
-
 ## set_bit7_of_dat_4007000c  (`cpu/src/127_rtos_kernel_services/set_bit7_of_dat_4007000c.c`)
 - none
 
@@ -407,3 +404,25 @@ The decompiled C is a faithful, instruction-for-instruction match of the origina
 - `ret:d` / `st r4,@r5` (delay slot) → `head = node` → C: `_DAT_8005b494 = (uintptr_t)new_node`.
 
 All data operations (widths, offsets, side-effect order) and control flow match exactly. No bug-class hit.
+
+## read_byte_at_offset_0x28  (`cpu/src/143_ui_task5_state/read_byte_at_offset_0x28.c`)
+- [type] opaque object `base_ptr`: field at offset 0x28 dereferenced (byte load) but no struct type; callers (`cpucom_wait_line_clear`, `poll_context_flag_until_status_set`) also pass `void *param_1`, so the owning struct is not recoverable from the shown call-sites — no vtable pointer is present at any offset to identify a class. Recovery would require tracing the allocation site of the object whose address is passed as `param_1` in those two callers.
+
+## cls_105f9250_new  (`cpu/src/283_display_state_alloc/cls_105f9250_new.c`)
+- [type] opaque object `sub_obj`: fields at 0x0, 0x4, 0x208 dereferenced but no struct type; the sub-object is heap-allocated at 0x20c bytes with vtable 0x105f91c0 stored at offset 0x208 — recover by identifying the class whose vtable lives at ROM 0x105f91c0 (likely a lens-FW-update sub-object given the `get_lens_fw_update_status` calls that follow); once named, retype `sub_obj` to that class pointer and replace the raw offset stores with field accesses.
+
+## get_lens_fw_update_status  (`cpu/src/294_runtime_lib_fatfs_lens_update/get_lens_fw_update_status.c`)
+- none
+
+The decompiled C is a faithful forwarder. Cross-checking against the ground-truth disasm:
+- The original sets up exactly two stack words, both zero, before the tail call: `ldi:8 #0x0,r0` / `st r0,@(r15,0)` (5th arg) and the `call:d` delay slot `st r0,@(r15,4)` (6th arg). The C supplies exactly those two trailing args as `(code *)0x0, 0`.
+- The four register args (r4–r7) are never touched by the body, so they pass straight through — matching the C's four parameters forwarded verbatim.
+- No `extsb`/`extsh` anywhere, so no sign/zero-extension divergence; no width/offset/mask differences; the `enter #0xc` frame and the `leave`/`ld @r15+,sr1`/`ret` epilogue match the fcc `ENTER #12`/`LEAVE`/`LD @SP+,RP`/`RET`.
+- The fcc recompile reproduces the same two zero stack stores (slot 0 and the delay-slot slot 4) and the same single call, so the data operations and control flow are equivalent.
+
+No B-NN class applies. (The header's note about a prior `(void)` decompile that dropped the args is already corrected in the C shown — the four args are present and forwarded.)
+
+## read_watch_counter_bit15  (`cpu/src/127_rtos_kernel_services/read_watch_counter_bit15.c`)
+- none
+
+The decompiled C is a faithful one-line representation of the machine code: `lduh @0x40090006` (16-bit zero-extended read), `and #0x8000`, `bne:d` with delay-slot `ldi:8 #1,r4` / fall-through `ldi:8 #0,r4`, `ret`. The C `(_DAT_40090006 & 0x8000) != 0` matches exactly in read width (16-bit, confirmed by fcc emitting `LDUH`), mask, and return values (1/0). The unused `uint32_t` parameter is correct — the original never reads r4–r7 before overwriting r4 with the result.

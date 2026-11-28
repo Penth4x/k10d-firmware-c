@@ -18,6 +18,6 @@
 void call_kernel_with_short_id(uint32_t *short_id_ptr)
 
 {
-  __trap_allocate_kernel_object_10010fe0((int)(short)*short_id_ptr,0xffffffff);
+  __trap_allocate_kernel_object_10010fe0((int)(short)*short_id_ptr, 0xffffffff);
   return;
 }

@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool check_bit15_of_0x4007000c(uint32_t unused_arg)
+bool check_bit15_of_0x4007000c(uint32_t irq_status_reg)
 
 {
   /* Reads the 16-bit IRQ status register at 0x4007000c and tests bit 15.

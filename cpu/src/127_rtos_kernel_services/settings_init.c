@@ -18,7 +18,7 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-int settings_init(int *sem_id_ptr, int sem_id, uint32_t sem_type, uint32_t sem_init_val)
+int settings_init(int *sem_id_out, int sem_id_in, uint32_t sem_type, uint32_t sem_init_val)
 
 {
   struct {
@@ -29,19 +29,19 @@ int settings_init(int *sem_id_ptr, int sem_id, uint32_t sem_type, uint32_t sem_i
   int status;
 
   sem_cfg.uStack_10 = 0;
-  *sem_id_ptr = sem_id;
+  *sem_id_out = sem_id_in;
   sem_cfg.uStack_c = sem_type;
   sem_cfg.uStack_8 = sem_init_val;
 
-  if (sem_id == 0) {
+  if (sem_id_in == 0) {
     status = __trap_find_free_queue_slot_1000da18(&sem_cfg.uStack_10);
     if (0 < status) {
-      *sem_id_ptr = status;
+      *sem_id_out = status;
       return status;
     }
   }
   else {
-    status = __trap_validate_and_dispatch_event((int)(short)sem_id, &sem_cfg.uStack_10);
+    status = __trap_validate_and_dispatch_event((int)(short)sem_id_in, &sem_cfg.uStack_10);
   }
 
   if (status == 0) {

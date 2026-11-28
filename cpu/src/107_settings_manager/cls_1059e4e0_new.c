@@ -11,14 +11,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_1059e4e0_new(uint32_t *this_ptr)
+void cls_1059e4e0_new(uint32_t *obj)
 
 {
-  /* If this_ptr is already valid, skip allocation; otherwise heap_alloc(4) and
+  /* If obj is already valid, skip allocation; otherwise heap_alloc(4) and
    * re-check.  In either case, stamp the vtable word into the object. */
-  if ((this_ptr != (uint32_t *)0x0) ||
-     (this_ptr = (uint32_t *)heap_alloc((void *)4), this_ptr != (uint32_t *)0x0)) {
-    *this_ptr = (uint32_t)&DAT_1059e4e0/*ROM*/;
+  if ((obj != (uint32_t *)0x0) ||
+     (obj = (uint32_t *)heap_alloc((void *)4), obj != (uint32_t *)0x0)) {
+    *obj = (uint32_t)&DAT_1059e4e0/*ROM*/;
   }
   return;
 }

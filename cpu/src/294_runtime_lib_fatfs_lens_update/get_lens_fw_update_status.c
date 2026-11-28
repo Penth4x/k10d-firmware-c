@@ -8,7 +8,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-int get_lens_fw_update_status(int buffer_base,int count,int elem_size,code *init_fn)
+int get_lens_fw_update_status(cls_105a2be0 *buf,int entry_count,int entry_stride,code *init_fn)
 {
-  return alloc_and_init_lens_fw_buffer(buffer_base,count,elem_size,init_fn,(code *)0x0,0);
+  /* Forward the four register args unchanged; the two trailing stack args are the
+   * default-allocator pair (alloc_fn = 0, use_custom_alloc = 0). */
+  return alloc_and_init_lens_fw_buffer((int)buf,entry_count,entry_stride,init_fn,(code *)0x0,0);
 }
