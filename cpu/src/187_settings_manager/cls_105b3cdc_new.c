@@ -14,33 +14,31 @@
 void cls_105b3cdc_new(cls_105b3cdc *self)
 
 {
-  /* If self is already non-NULL use it; otherwise heap-allocate 0x24 bytes.
-     Proceed with init only if the pointer is non-NULL after that. */
+  /* Use existing object, or heap-allocate 0x24 bytes if self is NULL.
+     Skip initialisation entirely if allocation fails. */
   if ((self != (cls_105b3cdc *)0x0) ||
-     (self = (cls_105b3cdc *)heap_alloc((void *)0x24), self != (cls_105b3cdc *)0x0)) {
-    /* vtable pointer at offset 0x20 (word store) */
+      (self = (cls_105b3cdc *)heap_alloc((void *)0x24), self != (cls_105b3cdc *)0x0)) {
+
+    /* vtable pointer (word) at offset 0x20 */
     self->field_0x20 = (uint32_t)&DAT_105b3cdc/*ROM*/;
-    /* halfword zero at offset 0x0 */
+
+    /* halfword zeros at offsets 0x0, 0x2 */
     self->field_0x0 = 0;
-    /* halfword zero at offset 0x2 */
     self->field_0x2 = 0;
-    /* byte 1 at offset 0x18 */
+
+    /* byte flags at offsets 0x18, 0x19 */
     self->field_0x18 = 1;
-    /* byte 0 at offset 0x19 */
     self->field_0x19 = 0;
-    /* word zero at offset 0x1c */
+
+    /* word zeros at offsets 0x1c, 0x10, 0x8, 0xc, 0x4 */
     self->field_0x1c = 0;
-    /* word zero at offset 0x10 */
     self->field_0x10 = 0;
-    /* word zero at offset 0x8 */
-    self->field_0x8 = 0;
-    /* word zero at offset 0xc */
-    self->field_0xc = 0;
-    /* word zero at offset 0x4 */
-    self->field_0x4 = 0;
-    /* halfword zero at offset 0x14 */
+    self->field_0x8  = 0;
+    self->field_0xc  = 0;
+    self->field_0x4  = 0;
+
+    /* halfword zeros at offsets 0x14, 0x16 */
     self->field_0x14 = 0;
-    /* halfword zero at offset 0x16 */
     self->field_0x16 = 0;
   }
   return;

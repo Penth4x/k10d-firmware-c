@@ -17,17 +17,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_and_acknowledge_irq_source_104faf48(void *irq_obj)
+uint32_t check_and_acknowledge_irq_source_104faf48(cls_105d4190 *irq_obj)
 
 {
   int status;
   uint32_t result;
 
-  status = check_bit7_of_0x4007000c(*(uint32_t *)((int)irq_obj + 0x108));
+  status = check_bit7_of_0x4007000c(irq_obj->field_0x108);
   result = 0;
   if (status != 0) {
-    set_bit7_of_dat_4007000c(*(uint32_t *)((int)irq_obj + 0x108));
-    status = check_bit15_of_0x4007000c(*(uint32_t *)((int)irq_obj + 0x108));
+    set_bit7_of_dat_4007000c(irq_obj->field_0x108);
+    status = check_bit15_of_0x4007000c(irq_obj->field_0x108);
     if (status != 0) {
       result = event_dispatcher(irq_obj, -0x7fffffe9, 1);
     }

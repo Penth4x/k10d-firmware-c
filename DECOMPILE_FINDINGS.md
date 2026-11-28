@@ -35,55 +35,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
-## cls_105a6abc_new  (`cpu/src/131_settings_manager/cls_105a6abc_new.c`)
-- [none] Loop executes 4 iterations (zeroing 16 bytes at offsets 4–19) vs original's 3 iterations (zeroing 12 bytes at offsets 4–15) @ `while (-1 < iVar2)` with `iVar2 = 3` vs `bp:d 0x1045f240` after `sub r12,r3` (branch if r3 > 0, i.e. 3→2→1→0 stops) -> the decompiler translated the `bp` (branch-if-positive, > 0) condition as `> -1`, adding one extra iteration that writes 0 to offsets 16–19 which the original leaves uninitialized.
-
-## cls_105a6d44_new  (`cpu/src/134_settings_struct_manager/cls_105a6d44_new.c`)
-- [none] Loop count appears correct after re-examination. The original uses `bp:d` (branch if positive, i.e. sign-bit clear → result ≥ 0) after `sub r12,r3`. Tracing: r3=3→2 (≥0, loop), 2→1 (≥0, loop), 1→0 (≥0, loop), 0→−1 (<0, stop) = 4 iterations × 4 bytes = 16 bytes zeroed at offsets 4–19 of the 0x14-byte object. The C `do{…}while(-1<iVar2)` with iVar2=3,2,1,0 also yields 4 iterations. The fcc asm confirms with `CMP #-1,R5; BGT32:D` (R5≥0). No divergence.
-- [none] The first store in each loop iteration uses a different addressing form in the original (`stb r2,@(r13,r0)` with r13=r1) versus the last store (`stb r2,@(r13,r1)` with r13=r0), but both compute the same effective address r0+r1. The C and fcc use a uniform `base+offset` form. Benign register-allocation / addressing-mode difference.
-- [none] The original saves `sr1` (status register) on entry and restores it on exit; the fcc saves `RP` instead and uses `ENTER`/`LEAVE` for frame management. This is a compiler-idiom difference (fcc911s vs. original compiler) and does not change observable behaviour of the function's logic.
-
-## cls_105a6dd4_new  (`cpu/src/135_menu_context_manager/cls_105a6dd4_new.c`)
-- none
-
-The decompiled C faithfully represents the original machine code. Key verification points:
-
-1. **Delay-slot argument to `heap_alloc`**: The `ldi:8 #0x14,r4` at 0x1046000a is the delay slot of `call:d @r12` at 0x10460008, so `heap_alloc` receives `r4 = 0x14`. The C correctly passes `0x14`.
-
-2. **Delay-slot argument to `cls_105b5264_new`**: The `mov r8,r4` at 0x1046001a is the delay slot of `call:d @r12` at 0x10460018, so the callee receives `r4 = r8` (param_1). The C correctly passes `param_1`.
-
-3. **Loop count**: The original uses `sub r12,r3` followed by `bp:d` (branch if N=0, i.e. result ≥ 0). With r3 starting at 3, the loop executes 4 times (r3: 3→2→1→0→-1, branching at 2, 1, 0). The C `do { … } while (-1 < iVar2)` with iVar2 starting at 3 also executes 4 times. The fcc output confirms equivalence: `CMP #-1, R5 / BGT32:D` is the same condition.
-
-4. **Zeroed region**: Both the original and the C zero 16 bytes at `param_1 + 4` through `param_1 + 19` (the entire object after the 4-byte vtable slot in a 0x14-byte allocation). The C's `(int)&((cls_105b5264 *)(param_1 + 1))->field_0x0` resolves to `param_1 + 4` (sizeof of the struct tag is 4 in the type system), matching `addn4 #4, r0`.
-
-5. **Vtable store**: `st r12,@r8` with `r12 = 0x105a6dd4` matches `((cls_105b5264 *)param_1)->field_0x0 = (uintptr_t)(&DAT_105a6dd4)`.
-
-6. **Return value**: `mov r8,r4` before `ret` matches `return (cls_105b5264 *)param_1`.
-
-## return_r4_passthrough_10537080  (`cpu/src/294_runtime_lib_fatfs_lens_update/return_r4_passthrough_10537080.c`)
-- none
-
-The original machine code (`st sr1` / `enter #0x4` / `leave` / `ld @r15+,sr1` / `ret`) is a no-op: it saves and restores `sr1`, sets up and tears down a 4-byte frame, and returns. No general-purpose register (including `r4`) is read or written, and the net stack effect is zero. The decompiled C declares an uninitialized local and returns it; `fcc911s` compiles this to a bare `RET`, which is behaviour-equivalent to the original (both return whatever the caller had in `r4`, with no side effects). The `sr1` save/restore and `enter`/`leave` pair are compiler prologue/epilogue artefacts with zero observable effect.
-
-## lens_fw_update_stub_1053708a  (`cpu/src/294_runtime_lib_fatfs_lens_update/lens_fw_update_stub_1053708a.c`)
-- none
-
-The original disassembly (`st sr1,@-r15` / `enter #0x4` / `leave` / `ld @r15+,sr1` / `ret`) is the standard prologue/epilogue the original compiler emits for every function, even empty ones. Since the body performs no operations, `sr1` is unmodified (save/restore is a no-op) and the 4-byte frame is never accessed (enter/leave is a no-op). The fcc recompile (`RET` alone) is behaviour-equivalent. No semantic divergence.
-
-## cls_105b3cdc_new  (`cpu/src/187_settings_manager/cls_105b3cdc_new.c`)
-- [B-12s] Four struct fields are byte-width in the C struct but halfword-width in the original: offsets 0x0, 0x2, 0x14, 0x16 are stored with `sth` (2-byte) in the original but compile to `stb` (1-byte) in the fcc output. @ `param_1->field_0x0 = 0; param_1->field_0x2 = 0; param_1->field_0x14 = 0; param_1->field_0x16 = 0;` vs `sth r0,@r4` / `sth r0,@(r13,r4)` at 0x1048c45a, 0x1048c45e, 0x1048c484, 0x1048c488 → the recompiled code writes only 1 byte at each of those offsets, leaving the adjacent byte (offsets 1, 3, 0x15, 0x17) uninitialized where the original zeroed it as part of a 16-bit store.
-
-## copy_rgb_triplets_from_struct  (`cpu/src/107_settings_manager/copy_rgb_triplets_from_struct.c`)
-- [none] Off-by-one in copy count: the original copies `param_3 - 1` bytes, not `param_3`. Evidence: for param_3=3, the main-loop guard `cmp #3,r6` / `blt` (r6=0 < 3) skips the triple loop; the tail `add4 #2,r6` yields r6=2, and the `bp:d` (branch-if-positive) after `sub #1,r6` terminates when r6 reaches 0, giving 2 iterations. The decompiled C faithfully reproduces this (`for (iVar3 = iVar3 + 2; -1 < iVar3; iVar3 = iVar3 + -1)`), so the C matches the machine code. The off-by-one is in the original firmware, not a decompilation error.
-- [none] The `param_4 == 2` branch in the C uses a comma-expression `(iVar3 = 0, 0 < param_3)` inside the `else if` condition, which is a decompiler artifact of the original's sequential `cmp #2,r7` / `bne` / `add4 #0,r6` / `bgt` sequence. The fcc output confirms equivalent control flow (CMP #2,R7 / BNE / CMP #0,R6 / BGT). No semantic divergence.
-
-## clock_rtc_handler  (`cpu/src/262_event_dispatcher/clock_rtc_handler.c`)
-- [none] The decompiled C faithfully represents the original machine code. Tracing the delay slots: (1) `call:d @r12` / `ld @(r13,r8),r4` → first arg to `rtc_read_reg_pair_0104` is `*(param_1+0x108)` ✓; (2) `call:d @r12` / `mov r9,r5` → `store_two_bit_fields_to_globals` receives r4=`*(param_1+0x108)`, r5=stale (the C's `uVar1` second-arg is a decompiler artifact but fcc emits the same stale-r5 pattern, so recompilation is equivalent); (3) `call:d @r12` / `ld @(r13,r8),r4` → first arg to `rtc_read_reg_pair_0106` is `*(param_1+0x108)` ✓; (4) `beq:d` / `mov r8,r4` → `event_dispatcher` receives r4=param_1, r5=0x80000015, r6=`uVar1&0xffff` ✓. The `extuh r9` at 0x104faedc is dead (r9 immediately overwritten by `mov r9,r6`); the C's explicit `& 0xffff` is the fcc's way of producing the same `and r4,r6` + `and r0,#0xffff` sequence. Control flow, all memory accesses, immediates, and the return-value path match.
-
-## read_and_ack_irq_status_104faf98  (`cpu/src/262_event_dispatcher/read_and_ack_irq_status_104faf98.c`)
-- [none] First argument to `event_dispatcher` is `param_1` in C but `r4 = call3_ret & call1_ret` in asm @ `event_dispatcher(param_1,-0x7fffffe8,uVar1)` vs `and r4,r9` / `mov r8,r4` / `call 0x104fb05c` (r4=call3&call1, r5=0x80000018, r6=call1&0xffff) -> decompiler merged two independent register values (r4=call3&call1 unmasked, r6=call1&0xffff) into one expression `uVar1&uVar2&0xffff`, then used `param_1` (the function's own first parameter) as the first call argument instead of the AND result. The branch condition also diverges: C tests `(call1&call3&0xffff)==0` while asm tests `(call1&0xffff)==0`.
-- [none] Third argument to `event_dispatcher` is `uVar1&uVar2&0xffff` in C but `call1_ret & 0xffff` in asm @ `uVar3 = event_dispatcher(param_1,-0x7fffffe8,uVar1)` (uVar1 = uVar1&uVar2&0xffff) vs `extuh r9` / `mov r9,r6` (r6 = call1_ret & 0xffff, call3 not involved) -> the decompiler incorrectly folded the unmasked AND (which belongs in r4/first-arg) into the masked value (which belongs in r6/third-arg).
-
 ## cls_105fa8e4_new  (`cpu/src/289_test_mode_ui/cls_105fa8e4_new.c`)
 - [B-12s] Halfword fields at offsets 0x10–0x16, 0x28–0x2e, 0x44–0x54 declared as `uint8_t` in `cls_105fa8e4` → fcc emits `STB #0` (byte, value 0x2000 truncated to 0) @ `param_1->field_0x10 = 0x2000;` (and 16 sibling lines) vs original `sth r0,@(r13,r4)` storing 0x2000 as a 16-bit halfword → wrong store width (1 byte vs 2) AND wrong value (0x00 vs 0x2000) at 17 offsets; the struct must use `uint16_t` for these fields.
 - [B-12s] Field at offset 0x54 declared as `uint32_t` → fcc emits `ST R0,@(R13,R4)` (32-bit word store of 0x00002000, writing 4 bytes: 00 00 20 00) @ `param_1->field_0x54 = 0x2000;` vs original `sth r0,@(r13,r4)` (16-bit halfword store, writing 2 bytes: 20 00) → word store corrupts adjacent bytes at 0x56–0x57 and places 0x20 at the wrong byte offset; field must be `uint16_t`.
@@ -429,3 +380,14 @@ The function is a pure r4 passthrough: the original machine code saves/restores 
 ## allocate_and_init_object_104962ea  (`cpu/src/199_settings_menu_manager/allocate_and_init_object_104962ea.c`)
 - [B-3] dropped/incorrect first argument to `copy_two_shorts_from_source` @ `copy_two_shorts_from_source((uint16_t *)(obj_ptr),(uint32_t *)(pair_ptr))` vs asm `0x10496328: mov r4,r5` then `call:d @r12` (both r4 and r5 hold the return value of `alloc_two_word_pair_1045bc2e`) -> the C passes `obj_ptr` (the heap-allocated object) as the 1st argument, but the machine code passes the `alloc_two_word_pair` return value as BOTH arguments; the object pointer is never used as a source/destination for the short-copy, so the C writes two shorts to the wrong memory location (the object instead of the pair buffer).
 - [type] opaque object `obj_ptr`: fields at 0x0 (via `copy_two_shorts_from_source` 1st arg in C) dereferenced but no struct type beyond `cls_105b3ee0 *`; the callee `copy_two_shorts_from_source(uint16_t *, uint32_t *)` takes raw pointers so the struct layout is not recoverable from this function alone -- recover by inspecting `cls_105b3ee0_new` (constructor at 0x1048ed3c) to see which fields it initializes, and by finding other callers of `copy_two_shorts_from_source` to confirm the expected element type/offset.
+
+## return_r4_passthrough_10537080  (`cpu/src/294_runtime_lib_fatfs_lens_update/return_r4_passthrough_10537080.c`)
+- [none] The decompiled C returns an uninitialized local `r4_val` (UB in C), but this is a decompiler artifact for a no-op trampoline: the original body (`st sr1` / `enter #0x4` / `leave` / `ld @r15+,sr1` / `ret`) never touches r4, so the return value is the caller's r4 passed through unchanged. fcc compiles the C to a bare `RET`, which is behaviour-equivalent to the original. No data operation, offset, width, or control-flow divergence.
+
+## lens_fw_update_stub_1053708a  (`cpu/src/294_runtime_lib_fatfs_lens_update/lens_fw_update_stub_1053708a.c`)
+- none
+
+The original disassembly is a standard empty-function prologue/epilogue: `st sr1,@-r15` / `enter #0x4` / `leave` / `ld @r15+,sr1` / `ret`. The sr1 push/pop is balanced (net SP delta = 0), the enter/leave pair is pure frame management with no data side effects, and the body is empty. The decompiled C (`{ return; }`) and the fcc output (bare `RET`) are behaviourally identical to the original — no data operations, no control-flow divergence, no missing or extra memory access.
+
+## test_flag_clear_if_active  (`cpu/src/126_companion_spi_driver/test_flag_clear_if_active.c`)
+- [type] opaque object `base_obj`: field at offset 0x10c dereferenced (`*(void **)((int)base_obj + 0x10c)`) but no struct type; callers pass pointers extracted from their own objects at offsets 0x14 and 0x20 (e.g. `test_flag_clear_if_active(*(void **)((int)param_1 + 0x14))`), so the containing struct is whatever type holds a sub-object pointer at 0x10c — recover by identifying the caller's struct type (likely a SPI/transaction context struct) and naming the 0x10c field.

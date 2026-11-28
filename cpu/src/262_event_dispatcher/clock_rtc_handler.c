@@ -17,22 +17,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t clock_rtc_handler(void *rtc_obj)
+uint32_t clock_rtc_handler(cls_105d4190 *rtc)
 
 {
-  uint reg_pair_0104;
-  uint reg_pair_0106;
-  uint32_t dispatch_result;
+  uint status_0104;
+  uint status_0106;
+  uint32_t result;
 
-  reg_pair_0104 = rtc_read_reg_pair_0104(*(uint32_t *)((int)rtc_obj + 0x108));
-  store_two_bit_fields_to_globals(*(uint32_t *)((int)rtc_obj + 0x108),reg_pair_0104);
-  reg_pair_0106 = rtc_read_reg_pair_0106(*(uint32_t *)((int)rtc_obj + 0x108));
-  reg_pair_0104 = reg_pair_0104 & reg_pair_0106 & 0xffff;
-  if (reg_pair_0104 == 0) {
-    dispatch_result = 0;
+  status_0104 = rtc_read_reg_pair_0104(rtc->field_0x108);
+  store_two_bit_fields_to_globals(rtc->field_0x108, status_0104);
+  status_0106 = rtc_read_reg_pair_0106(rtc->field_0x108);
+  status_0104 = status_0104 & status_0106 & 0xffff;
+  if (status_0104 == 0) {
+    result = 0;
   }
   else {
-    dispatch_result = event_dispatcher(rtc_obj,-0x7fffffeb,reg_pair_0104);
+    result = event_dispatcher(rtc, -0x7fffffeb, status_0104);
   }
-  return dispatch_result;
+  return result;
 }

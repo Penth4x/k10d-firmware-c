@@ -6,22 +6,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_and_ack_irq_status_104faf98(void *irq_ctx)
+uint32_t read_and_ack_irq_status_104faf98(cls_105d4190 *irq_obj)
 
 {
-  uint irq_status_raw;
-  uint irq_status_mask;
-  uint32_t dispatch_result;
+  uint raw_status;
+  uint mask;
+  uint32_t result;
 
-  irq_status_raw = read_mmio_word_and_mask_bits_10452a12(*(uint32_t *)((int)irq_ctx + 0x108));
-  write_masked_value_to_mmio_10452a24(*(uint32_t *)((int)irq_ctx + 0x108), irq_status_raw);
-  irq_status_mask = read_mmio_word_and_mask_bits_10452a00(*(uint32_t *)((int)irq_ctx + 0x108));
-  irq_status_raw = irq_status_raw & irq_status_mask & 0xffff;
-  if (irq_status_raw == 0) {
-    dispatch_result = 0;
+  raw_status = read_mmio_word_and_mask_bits_10452a12(irq_obj->field_0x108);
+  write_masked_value_to_mmio_10452a24(irq_obj->field_0x108, raw_status);
+  mask = read_mmio_word_and_mask_bits_10452a00(irq_obj->field_0x108);
+  raw_status = raw_status & mask & 0xffff;
+  if (raw_status == 0) {
+    result = 0;
   }
   else {
-    dispatch_result = event_dispatcher(irq_ctx, -0x7fffffe8, irq_status_raw);
+    result = event_dispatcher(irq_obj, -0x7fffffe8, raw_status);
   }
-  return dispatch_result;
+  return result;
 }

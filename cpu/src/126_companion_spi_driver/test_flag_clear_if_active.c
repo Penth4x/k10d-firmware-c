@@ -14,16 +14,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool test_flag_clear_if_active(void *base_obj)
+bool test_flag_clear_if_active(void *obj)
 
 {
-  bool bVar1;
+    void *sub_obj = *(void **)((int)obj + 0x10c);
+    bool result;
 
-  if (*(void **)((int)base_obj + 0x10c) == 0) {
-    bVar1 = false;
-  }
-  else {
-    bVar1 = test_flag_clear(*(void **)((int)base_obj + 0x10c));
-  }
-  return bVar1;
+    if (sub_obj == 0) {
+        result = false;
+    }
+    else {
+        result = test_flag_clear(sub_obj);
+    }
+    return result;
 }
