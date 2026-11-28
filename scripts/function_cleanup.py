@@ -317,6 +317,8 @@ Review per your three sections. Compare the C against the disassembly for the bu
 cleaned code behaviour-identical (bugs included)."""
 
 # ---------------------------------------------------------------- llm
+_TRACE_FILE = None   # per-function live thinking-trace path, set by process() before the LLM runs
+
 def call_llm(messages, timeout=1800):
     # Never kneecap the model: thinking always ON, and NO max_tokens cap (reasoning + output run to
     # the server's context limit). A hard cap silently truncates reasoning/output mid-answer.
@@ -328,14 +330,20 @@ def call_llm(messages, timeout=1800):
     req = urllib.request.Request(LLM_URL, data=payload,
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        content = json.loads(r.read().decode())["choices"][0]["message"]["content"]
-    trace = os.environ.get("FCLEAN_TRACE")            # diagnostic: dump raw output incl <think> when set
-    if trace:
-        try:
-            with open(trace, "a") as fh:
-                fh.write("\n\n========== LLM RESPONSE (raw, with thinking) ==========\n" + content + "\n")
-        except OSError:
-            pass
+        msg = json.loads(r.read().decode())["choices"][0]["message"]
+    content = msg.get("content") or ""
+    # This llama-server/qwen template returns the chain-of-thought in a SEPARATE `reasoning_content`
+    # field, NOT inline in content (so there is no <think> block in content to strip). Capture both,
+    # per function, as the sweep runs -- the reasoning is where agonizing-vs-mistakes actually shows.
+    reasoning = msg.get("reasoning_content") or ""
+    for dest in (_TRACE_FILE, os.environ.get("FCLEAN_TRACE")):
+        if dest:
+            try:
+                with open(dest, "a") as fh:
+                    fh.write("\n\n========== REASONING (reasoning_content) ==========\n" + reasoning
+                             + "\n\n========== ANSWER (content) ==========\n" + content + "\n")
+            except OSError:
+                pass
     return re.sub(r'<think>.*?</think>', '', content, flags=re.S).strip()
 
 MAX_ROUNDS = 4   # 1 initial + up to 3 self-fixes of its own compile errors
@@ -664,6 +672,16 @@ def process(path, args):
     if args.list:
         print(f"===== {name} @ 0x{va:08x} =====\n{asm}\n----- prompt -----\n{user[:4000]}")
         return
+
+    # capture this function's live thinking trace (all self-heal rounds) next to its report
+    global _TRACE_FILE
+    unit0 = os.path.basename(os.path.dirname(path))
+    os.makedirs(args.out, exist_ok=True)
+    _TRACE_FILE = os.path.join(args.out, f"{unit0}__{name}.think.txt")
+    try:
+        open(_TRACE_FILE, "w").write(f"# live thinking trace: {name} @ 0x{va:08x}\n")
+    except OSError:
+        _TRACE_FILE = None
 
     try:
         findings, renames, cleaned, rounds, cc_err, trail = cleanup_with_self_check(

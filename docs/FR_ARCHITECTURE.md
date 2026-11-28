@@ -76,6 +76,33 @@ So B is called with `(r4 = r10, r5 = V)`. A common mistake is to carry r4 = V fo
 r10 before B runs. Always trace the arg register down to, and including, the delay slot of the
 exact call you are describing.
 
+## Two-operand register ops — the DESTINATION is the RIGHTMOST operand
+In FR (and in this disassembler's output) a two-register ALU/move op is written **`OP Rj, Ri`** and
+computes **`Ri = Ri OP Rj`** — the **second/rightmost** register is the destination and is the one
+written; the first register `Rj` is a read-only source, **unchanged**. (SLEIGH is explicit:
+`:addn ta_reg_j, ta_reg_i { ta_reg_i = ta_reg_i + ta_reg_j }`.) This is the opposite of Intel
+"dst, src" order. It holds for `add`/`addn`/`sub`/`subn`/`and`/`or`/`eor`/`mov`/`mul`/… .
+(`mov Rj,Ri` → `Ri = Rj`; `cmp Rj,Ri` is the exception that writes **no** register — it only sets
+flags; stores write memory, not a register.)
+
+So after **`addn r1,r12`**, it is **`r12`** that becomes `r12 + r1` — **`r1` is untouched**. A later
+`@r12`/`@(r13,r12)` therefore addresses the *updated* `r12`.
+
+Worked example (verified — this exact misread fabricated a false "vtable slot" finding):
+```
+ld   @r0,r12       ; r12 = *r0  = vtable base
+ldi:8 #0x10,r1     ; r1  = 0x10
+addn r1,r12        ; r12 = r12 + 0x10   <-- r12 updated to vtable+0x10 (NOT r1!)
+lduh @r12,r4       ; r4  = *(vtable+0x10)      = entry[2].adj   (16-bit, extsh'd)
+ldi:8 #0x4,r13
+ld   @(r13,r12),r12; r12 = *(vtable+0x10 + 4)  = entry[2].fn
+call:d @r12        ; calls vtable entry[2]
+```
+Reading `addn r1,r12` as "`r1 = vtable+0x10`, r12 still = vtable+0" (destination-first) makes the
+loads look like `entry[0]` and invents a bogus slot-index divergence against a C that correctly uses
+`[2]`. The fcc output is the tie-breaker: it loads from `vtable+0x10`/`+0x14`, i.e. the same entry[2].
+Always apply `Ri = Ri OP Rj` and carry the UPDATED register forward.
+
 ## Branch conditions — `bp`/`bn` and the signed/unsigned split
 `bp` branches when **NF==0**, i.e. the result is **non-negative (≥ 0, INCLUDING zero)** — it is NOT "strictly positive". `bn` branches when NF==1 (**< 0**). So a countdown `sub #1,rN; bp:d loop` runs while `rN ≥ 0`, which is exactly a C `while (-1 < i)` / `while (i >= 0)` — that is faithful, NOT an off-by-one. Do not read `bp` as `> 0`. Signed vs unsigned compares: `blt/bge/ble/bgt` are signed, `bls/bhi/bc/bnc` are unsigned; `beq/bne` test Z. Check the condition before claiming a loop-bound or off-by-one divergence.
 
