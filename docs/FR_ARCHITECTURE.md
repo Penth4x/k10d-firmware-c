@@ -76,6 +76,24 @@ So B is called with `(r4 = r10, r5 = V)`. A common mistake is to carry r4 = V fo
 r10 before B runs. Always trace the arg register down to, and including, the delay slot of the
 exact call you are describing.
 
+**A `mov r4,r5` sitting BETWEEN two calls is NOT "set up both args for the next call".** It
+almost always parks the *previous* call's return value (r4) into r5 — i.e. the NEXT call's **2nd**
+argument — while that next call's **own delay slot** supplies its **1st** argument (r4). Worked
+example (verified — reading it the wrong way fabricated a false dropped-arg B-3):
+```
+call:d @r12        ; alloc_two_word_pair  -> returns pair-buffer in r4
+ld @(r14,-12),r6   ;   (alloc's delay slot)
+mov r4,r5          ; r5 = pair-buffer      -> the NEXT call's 2nd arg
+ldi:32 #copy_two_shorts,r12
+call:d @r12        ; copy_two_shorts_from_source(r4, r5)
+mov r9,r4          ; DELAY SLOT of the copy call: r4 = r9 (= obj_ptr) -> its real 1st arg
+```
+So the call is `copy_two_shorts_from_source(obj_ptr, pair_buffer)`, matching a C that passes
+`(obj_ptr, pair_ptr)`. Reading `mov r4,r5` as "both r4 and r5 are the alloc return" and skipping
+the delay-slot `mov r9,r4` invents a bogus "object pointer never used / wrong 1st arg" finding.
+The 1st arg of ANY `call:d` is whatever its delay slot leaves in r4 — check there, every time,
+even when an earlier `mov r4,rN` seems to describe the arguments.
+
 ## Two-operand register ops — the DESTINATION is the RIGHTMOST operand
 In FR (and in this disassembler's output) a two-register ALU/move op is written **`OP Rj, Ri`** and
 computes **`Ri = Ri OP Rj`** — the **second/rightmost** register is the destination and is the one
