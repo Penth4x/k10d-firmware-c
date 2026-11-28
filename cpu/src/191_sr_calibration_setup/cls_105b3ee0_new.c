@@ -11,20 +11,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b3ee0_new(cls_105b3ee0 *obj_ptr)
+int cls_105b3ee0_new(cls_105b3ee0 *self)
 
 {
-  if ((obj_ptr != (cls_105b3ee0 *)0x0) ||
-     (obj_ptr = (cls_105b3ee0 *)heap_alloc((void *)0x34), obj_ptr != (cls_105b3ee0 *)0x0)) {
-    cls_105b3cdc_new((cls_105b3cdc *)obj_ptr);
-    obj_ptr->field_0x20 = (uint32_t)&DAT_105b3ee0/*ROM*/;
-    obj_ptr->field_0x24 = 7;
-    obj_ptr->field_0x26 = 0;
-    obj_ptr->field_0x28 = 0;
-    obj_ptr->field_0x2a = 0;
-    obj_ptr->field_0x2c = 0;
-    obj_ptr->field_0x30 = 0;
-    obj_ptr->field_0x32 = 0;
+  if ((self != NULL) ||
+     (self = (cls_105b3ee0 *)heap_alloc((void *)0x34), self != NULL)) {
+    cls_105b3cdc_new((cls_105b3cdc *)self);
+    self->field_0x20 = (uint32_t)&DAT_105b3ee0/*ROM*/;
+    self->field_0x24 = 7;
+    self->field_0x26 = 0;
+    self->field_0x28 = 0;
+    self->field_0x2a = 0;
+    self->field_0x2c = 0;
+    self->field_0x30 = 0;
+    self->field_0x32 = 0;
   }
-  return (int)obj_ptr;
+  return (int)self;
 }

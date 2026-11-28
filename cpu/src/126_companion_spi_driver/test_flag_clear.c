@@ -17,7 +17,10 @@
 bool test_flag_clear(void *flag_obj)
 
 {
-  /* Reads the 32-bit pointer at flag_obj+0x10, dereferences it to a byte,
-     ANDs with the mask byte at flag_obj+0x1c; returns 1 if the result is 0. */
-  return (**(byte **)((int)flag_obj + 0x10) & *(byte *)((int)flag_obj + 0x1c)) == 0;
+  /* Pointer to the status register byte, stored at flag_obj+0x10. */
+  uint8_t *status_reg = *(uint8_t **)((int)flag_obj + 0x10);
+  /* Bit mask selecting the flag of interest, stored at flag_obj+0x1c. */
+  uint8_t mask = *(uint8_t *)((int)flag_obj + 0x1c);
+
+  return (*status_reg & mask) == 0;
 }

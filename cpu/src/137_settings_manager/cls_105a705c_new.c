@@ -11,25 +11,25 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b5264 * cls_105a705c_new(cls_105a705c *obj)
+cls_105b5264 * cls_105a705c_new(cls_105a705c *this_ptr)
 
 {
-  int off;
-  int count;
+  int byte_off;
+  int iter;
 
-  if ((obj != (cls_105a705c *)0x0) ||
-     (obj = (cls_105a705c *)heap_alloc((void *)0x10), obj != (cls_105a705c *)0x0)) {
-    cls_105b5264_new((cls_105b5264 *)obj);
-    ((cls_105b5264 *)obj)->field_0x0 = (uint32_t)(&DAT_105a705c/*ROM*/);
-    off = 0;
-    count = 2;
+  if ((this_ptr != (cls_105a705c *)0x0) ||
+     (this_ptr = (cls_105a705c *)heap_alloc((void *)0x10), this_ptr != (cls_105a705c *)0x0)) {
+    cls_105b5264_new((cls_105b5264 *)this_ptr);
+    ((cls_105b5264 *)this_ptr)->field_0x0 = (uint32_t)(&DAT_105a705c/*ROM*/);
+    byte_off = 0;
+    iter = 2;
     do {
-      *(uint8_t *)((int)&((cls_105b5264 *)(obj + 1))->field_0x0 + off) = 0;
-      *(uint8_t *)((int)&((cls_105b5264 *)(obj + 1))->field_0x0 + off + 1) = 0;
-      *(uint8_t *)((int)&((cls_105b5264 *)(obj + 1))->field_0x0 + off + 2) = 0;
-      count = count + -1;
-      off = off + 3;
-    } while (-1 < count);
+      *(uint8_t *)((int)this_ptr + 4 + byte_off)     = 0;
+      *(uint8_t *)((int)this_ptr + 4 + byte_off + 1) = 0;
+      *(uint8_t *)((int)this_ptr + 4 + byte_off + 2) = 0;
+      iter = iter + -1;
+      byte_off = byte_off + 3;
+    } while (-1 < iter);
   }
-  return (cls_105b5264 *)obj;
+  return (cls_105b5264 *)this_ptr;
 }

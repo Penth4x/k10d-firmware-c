@@ -17,20 +17,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t watch_counter_isr(void *param_1)
+uint32_t watch_counter_isr(cls_105d4190 *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = read_watch_counter_bit15(*(uint32_t *)((int)param_1 + 0x108));
-  uVar2 = 0;
-  if (iVar1 != 0) {
-    write_watch_counter_register(*(uint32_t *)((int)param_1 + 0x108));
-    iVar1 = clock_set_check(*(uint32_t *)((int)param_1 + 0x108));
-    if (iVar1 != 0) {
-      uVar2 = event_dispatcher(param_1,-0x7fffffed,1);
+  int status;
+  uint32_t result;
+
+  status = read_watch_counter_bit15(obj->field_0x108);
+  result = 0;
+  if (status != 0) {
+    write_watch_counter_register(obj->field_0x108);
+    status = clock_set_check(obj->field_0x108);
+    if (status != 0) {
+      result = event_dispatcher(obj, -0x7fffffed, 1);
     }
   }
-  return uVar2;
+  return result;
 }

@@ -17,22 +17,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_and_ack_irq_status_104fafea(void *param_1)
+uint32_t read_and_ack_irq_status_104fafea(cls_105d4190 *obj)
 
 {
-  uint uVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  
-  uVar1 = read_mmio_status_bits_10452a56(*(uint32_t *)((int)param_1 + 0x108));
-  write_masked_value_to_400403f6(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_mmio_status_bits_10452a44(*(uint32_t *)((int)param_1 + 0x108));
-  uVar1 = uVar1 & uVar2 & 0xffff;
-  if (uVar1 == 0) {
-    uVar3 = 0;
+  uint first_status;
+  uint second_status;
+  uint32_t dispatch_result;
+
+  first_status = read_mmio_status_bits_10452a56(obj->field_0x108);
+  write_masked_value_to_400403f6(obj->field_0x108, first_status);
+  second_status = read_mmio_status_bits_10452a44(obj->field_0x108);
+  first_status = first_status & second_status & 0xffff;
+  if (first_status == 0) {
+    dispatch_result = 0;
   }
   else {
-    uVar3 = event_dispatcher(param_1,-0x7fffffe7,uVar1);
+    dispatch_result = event_dispatcher(obj, -0x7fffffe7, first_status);
   }
-  return uVar3;
+  return dispatch_result;
 }
