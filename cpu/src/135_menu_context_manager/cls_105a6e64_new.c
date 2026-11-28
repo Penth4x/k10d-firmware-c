@@ -14,10 +14,10 @@
 cls_105a6e64 * cls_105a6e64_new(cls_105a6e64 *self)
 
 {
-  if ((self != (cls_105a6e64 *)0x0) ||
-     (self = (cls_105a6e64 *)heap_alloc((void *)8), self != (cls_105a6e64 *)0x0)) {
+  if ((self != 0) ||
+      (self = (cls_105a6e64 *)heap_alloc((void *)8), self != 0)) {
     cls_105b5264_new((cls_105b5264 *)self);
-    self->field_0x0 = (uint32_t)&DAT_105a6e64/*ROM*/;
+    self->field_0x0 = (uint32_t)&DAT_105a6e64;
     self->field_0x4 = 0;
     self->field_0x5 = 0;
     self->field_0x6 = 0;

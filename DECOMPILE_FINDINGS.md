@@ -32,16 +32,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
-## cls_105b9458_new  (`cpu/src/231_menu_state_manager/cls_105b9458_new.c`)
-- [none] `alloc_two_word_pair_1045c3dc(&param_1->field_0x2c,0,0)` @ C line `alloc_two_word_pair_1045c3dc(&param_1->field_0x2c,0,0);` vs asm `0x104c3d6a: addn r8,r4` (r4 = r8+0x1c) then `0x104c3d80: addn r12,r4` (r12 = r8+0x2c) then `0x104c3d84: ldi:32 #0x1045c3dc,r12` (r12 overwritten) then `0x104c3d8a: call:d @r12` with r4 still = r8+0x1c -> decompiler attributed the transient r12 value (r8+0x2c) as the 1st argument, but the actual arg register r4 holds r8+0x1c; the fcc recompile passes R8+0x2c (LDI #44,R4 / ADD R8,R4) which diverges from the original's R8+0x1c
-
-## construct_event_handler_list  (`cpu/src/194_event_queue_manager/construct_event_handler_list.c`)
-- [none] vtable dispatch first argument is the raw sign-extended 16-bit `adj`, not the computed `this` pointer @ `(((vtbl_entry*)(*(int *)(iVar2 + 8)))[2].fn)(((vtbl_entry*)(*(int *)(iVar2 + 8)))[2].adj + iVar2, iVar4)` vs `lduh @r12,r4` / `extsh r4` / `addn r8,r4` / `call:d @r12` (r4 = adj, r8 = entry+adj; r4 is the 1st arg register) -> the decompiler computed `this = entry + adj` and passed it as arg 1, but the machine code passes the bare `adj` value in r4; the `this` pointer lands in r8 (callee-saved, not an arg register) and is never forwarded to the callee. Both vtable call sites in the loop are affected.
-
-## chain_two_helper_calls_10495db2  (`cpu/src/199_settings_menu_manager/chain_two_helper_calls_10495db2.c`)
-- [none] First call 1st-arg is r8, not param_1 @ `allocate_and_init_object_104962ea(param_1, …)` vs `call:d 0x104962ea` / delay-slot `mov r4,r8` → the delay slot overwrites r4 with r8 *before* the callee runs, so the 1st argument is the callee-saved r8 value, not the function's own r4 (param_1). The decompiler failed to attribute the delay-slot write to the call's argument setup.
-- [none] Second call args are (r5, r5), not (param_1, V1) @ `allocate_and_init_object_104962b8(param_1, iVar1)` vs `mov r4,r5` / `call:d 0x104962b8` → after the first call returns, `mov r4,r5` discards the return value V1 and sets r4 = r5; the second call therefore receives (r4=r5, r5=r5). The C incorrectly feeds V1 as the 2nd arg and param_1 as the 1st arg. The first call's return value is dead in the machine code.
-
 ## cls_105f9250_new  (`cpu/src/283_display_state_alloc/cls_105f9250_new.c`)
 - [none] The decompiled C faithfully represents the original machine code. The inner `heap_alloc(0x20c)` is dead code in both the C (guarded by `param_1 != 0` which is always true inside the outer block) and the asm (the `bne:d` at 0x10527b96 always branches since r8 is non-null at that point). The four-store zeroing loop at 0x10527c0c–0x10527c30 correctly tiles offsets 0x214–0x254 within the 0x254-byte object (r12 = base+0x214 fixed; r0 = running offset 0,4,8,12; four `st r1,@(r13,r12)` per iteration). The two `call:d` sites at 0x10527bd2 and 0x10527bea correctly pass (r4=pcVar3+8, r5=0x10, r6=0x10, r7=func_ptr) with r6 set in the delay slot. All offsets, immediates, and control flow match.
 
@@ -393,3 +383,27 @@ The C is a faithful rendering of the machine code. The original does `cmp r6,r5;
 ## alloc_pool_and_init_task  (`cpu/src/127_rtos_kernel_services/alloc_pool_and_init_task.c`)
 - [B-3] wrong 3rd arg to `mempool_get_block` @ `mempool_get_block(pvVar1,(void *)param_3,param_4)` vs `mov r6,r8` (r6=param_3, never modified) + `mov r8,r5` (r5=param_3) at call site → C passes `param_4` as 3rd arg but asm passes `param_3` (r6=param_3); the fcc asm confirms r6=param_3 at the call
 - [type] opaque object `param_1`: no fields dereferenced in this function (passed as 1st arg to `create_message_box_1045a190`); the known type `cls_105b7994 *` applies but no struct access occurs here to de-soup
+
+## cls_105b9458_new  (`cpu/src/231_menu_state_manager/cls_105b9458_new.c`)
+- [B-12s] `self->field_0x210 = 0` is a 32-bit word store in C/fcc (`ST R0,@(R13,R8)` at offset 528) vs original `stb r0,@(r13,r8)` (byte store at offset 0x210) -> C zeroes bytes 0x210–0x213 (4 bytes) where the original writes only byte 0x210 (1 byte); the extra 3 bytes (0x211–0x213) are clobbered.
+
+## construct_event_handler_list  (`cpu/src/194_event_queue_manager/construct_event_handler_list.c`)
+- [type] opaque object `handler_table`: fields at +0x8 (vtable pointer) dereferenced per entry, entries stride 0xC bytes, but no struct type; the table is returned by `get_lens_fw_update_status` (4th arg is a `code*` constructor callback), so the element type is an event-handler descriptor with layout `{ uint32_t field_0x0; uint32_t field_0x4; uint32_t vtable_ptr; }` (12 bytes). Recover by defining a `struct event_handler_entry` with those three fields and retyping `handler_table` to `struct event_handler_entry *`.
+- [type] opaque object `existing_obj` / `obj`: the parameter is typed `cls_105b41d0 *` and only `field_0x8` (vtable pointer) is written, plus the embedded `cls_105a5c2c` at offset 12 is constructed. The struct type `cls_105b41d0` is already known from the headers, so this is adequately typed. No action needed.
+
+## chain_two_helper_calls_10495db2  (`cpu/src/199_settings_menu_manager/chain_two_helper_calls_10495db2.c`)
+- [B-3] First callee's 1st arg is wrong: C passes `ctx` (r4) but asm delay-slot `mov r4,r8` @ 0x10495db8 overwrites r4 with r8 before `call:d 0x104962ea` @ 0x10495db6 → the first callee receives r8 (a callee-saved value from the caller), not the function's r4 parameter.
+- [B-3] Second callee's 1st arg is wrong: C passes `ctx` (r4) but asm `mov r4,r5` @ 0x10495dba sets r4 = r5 before `call:d 0x104962b8` @ 0x10495dbc → the second callee receives r5 (the 2nd register arg to this function), not the function's r4 parameter.
+- [B-3] Second callee's 2nd arg is wrong: C passes `alloc_result` (V1, the first callee's return in r4) but asm overwrites r4 with r5 via `mov r4,r5` @ 0x10495dba before the second call, so V1 is discarded; the second callee's r5 is whatever the first callee left in r5 (caller-saved, not V1).
+- [type] opaque object `ctx`: no struct fields are dereferenced in this wrapper (it only forwards the pointer to callees), so no struct type is needed here; the type is recoverable from the callee signatures (`void *unused_ctx` / `void *unused_base`).
+
+## prepend_to_singly_linked_list  (`cpu/src/294_runtime_lib_fatfs_lens_update/prepend_to_singly_linked_list.c`)
+- none
+
+The decompiled C is a faithful, instruction-for-instruction match of the original machine code:
+- `ldi:32 #0x8005b494,r5` → materialize the head-pointer address (benign `ldi:20` vs `ldi:32` idiom difference in fcc, not a semantic divergence).
+- `ld @r5,r0` → `r0 = head` → C: `*new_node = _DAT_8005b494` (the RHS reads the head).
+- `st r0,@r4` → `*node = head` → C: `*new_node = _DAT_8005b494`.
+- `ret:d` / `st r4,@r5` (delay slot) → `head = node` → C: `_DAT_8005b494 = (uintptr_t)new_node`.
+
+All data operations (widths, offsets, side-effect order) and control flow match exactly. No bug-class hit.

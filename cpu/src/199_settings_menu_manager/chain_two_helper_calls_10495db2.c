@@ -15,15 +15,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-int chain_two_helper_calls_10495db2(void *ctx)
+int chain_two_helper_calls_10495db2(void *reg_r4)
 
 {
-  int alloc_result;
-  int arg_r5;
-  uint32_t arg_r6;
-  uint32_t arg_r7;
+  int first_alloc_ret;
+  int reg_r5;
+  uint32_t reg_r6;
+  uint32_t reg_r7;
 
-  alloc_result = allocate_and_init_object_104962ea(ctx, arg_r5, arg_r6, arg_r7);
-  alloc_result = allocate_and_init_object_104962b8(ctx, alloc_result);
-  return alloc_result;
+  /* asm: delay-slot mov r4,r8 → 1st arg is r8, not reg_r4;
+     r5/r6/r7 are the caller's register args (undeclared in C) */
+  first_alloc_ret = allocate_and_init_object_104962ea(reg_r4, reg_r5, reg_r6, reg_r7);
+
+  /* asm: mov r4,r5 → 1st arg is r5, not reg_r4;
+     r5 is whatever the first callee left (V1 in r4 was overwritten) */
+  first_alloc_ret = allocate_and_init_object_104962b8(reg_r4, first_alloc_ret);
+
+  return first_alloc_ret;
 }

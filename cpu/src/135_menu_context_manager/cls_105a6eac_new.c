@@ -11,19 +11,19 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105a6eac * cls_105a6eac_new(cls_105a6eac *obj)
+cls_105a6eac * cls_105a6eac_new(cls_105a6eac *this_ptr)
 
 {
-  /* If obj is already non-NULL, skip allocation; otherwise heap_alloc 8 bytes.
-   * If the result is non-NULL, run the base-class ctor and zero the 4 data bytes. */
-  if ((obj != (cls_105a6eac *)0x0) ||
-     (obj = (cls_105a6eac *)heap_alloc((void *)8), obj != (cls_105a6eac *)0x0)) {
-    cls_105b5264_new((cls_105b5264 *)obj);
-    obj->field_0x0 = (uint32_t)&DAT_105a6eac/*ROM*/;
-    obj->field_0x4 = 0;
-    obj->field_0x5 = 0;
-    obj->field_0x6 = 0;
-    obj->field_0x7 = 0;
+  /* If this_ptr is NULL, heap-allocate 8 bytes; then run the base-class
+   * constructor and zero the four data bytes at offsets 4..7. */
+  if ((this_ptr != NULL) ||
+      (this_ptr = (cls_105a6eac *)heap_alloc((void *)8), this_ptr != NULL)) {
+    cls_105b5264_new((cls_105b5264 *)this_ptr);
+    this_ptr->field_0x0 = (uint32_t)&DAT_105a6eac;
+    this_ptr->field_0x4 = 0;
+    this_ptr->field_0x5 = 0;
+    this_ptr->field_0x6 = 0;
+    this_ptr->field_0x7 = 0;
   }
-  return obj;
+  return this_ptr;
 }

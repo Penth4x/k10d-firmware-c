@@ -11,17 +11,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105a70a4 * cls_105a70a4_new(cls_105a70a4 *obj)
+cls_105a70a4 * cls_105a70a4_new(cls_105a70a4 *self)
 
 {
-  if ((obj != (cls_105a70a4 *)0x0) ||
-     (obj = (cls_105a70a4 *)heap_alloc((void *)8), obj != (cls_105a70a4 *)0x0)) {
-    cls_105b5264_new((cls_105b5264 *)obj);
-    obj->field_0x0 = (uint32_t)&DAT_105a70a4/*ROM*/;
-    obj->field_0x4 = 0;
-    obj->field_0x5 = 0;
-    obj->field_0x6 = 0;
-    obj->field_0x7 = 0;
+  if ((self != (cls_105a70a4 *)0x0) ||
+     (self = (cls_105a70a4 *)heap_alloc((void *)8), self != (cls_105a70a4 *)0x0)) {
+    cls_105b5264_new((cls_105b5264 *)self);
+    self->field_0x0 = (uint32_t)&DAT_105a70a4/*ROM*/;
+    self->field_0x4 = 0;
+    self->field_0x5 = 0;
+    self->field_0x6 = 0;
+    self->field_0x7 = 0;
   }
-  return obj;
+  return self;
 }

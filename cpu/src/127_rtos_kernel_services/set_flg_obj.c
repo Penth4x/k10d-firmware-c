@@ -14,7 +14,6 @@
 #include "syscall_traps.h"
 
 bool set_flg_obj(uint32_t *pflg_id, uint32_t flg_bits)
-
 {
   int trap_ret;
 

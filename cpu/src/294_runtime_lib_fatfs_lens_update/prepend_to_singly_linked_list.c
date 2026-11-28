@@ -17,12 +17,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void prepend_to_singly_linked_list(uint32_t *node)
+void prepend_to_singly_linked_list(uint32_t *new_node)
 
 {
-  /* node->next = current head */
-  *node = _DAT_8005b494/*SDRAM*/;
-  /* head = node (delay-slot store, executes before ret) */
-  _DAT_8005b494/*SDRAM*/ = (uintptr_t)(node);
-  return;
+  /* new_node->next = current head; then head = new_node (delay-slot store) */
+  *new_node = _DAT_8005b494;
+  _DAT_8005b494 = (uintptr_t)new_node;
 }

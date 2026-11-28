@@ -15,11 +15,14 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-bool check_kernel_call_success_10459d88(uint32_t *task_id_ptr)
+bool check_kernel_call_success_10459d88(uint32_t *task_id_word)
 
 {
-  int kernel_ret;
+  short task_id;
+  int kernel_status;
 
-  kernel_ret = __trap_terminate_task_by_id_100114c0((int)(short)*task_id_ptr);
-  return kernel_ret == 0;
+  /* low 16 bits of the 32-bit word, sign-extended (ld + extsh) */
+  task_id = (short)*task_id_word;
+  kernel_status = __trap_terminate_task_by_id_100114c0(task_id);
+  return kernel_status == 0;
 }
