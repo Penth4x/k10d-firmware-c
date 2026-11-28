@@ -103,6 +103,26 @@ written; the first register `Rj` is a read-only source, **unchanged**. (SLEIGH i
 (`mov Rj,Ri` → `Ri = Rj`; `cmp Rj,Ri` is the exception that writes **no** register — it only sets
 flags; stores write memory, not a register.)
 
+**`mov` especially — the written register is the SECOND one; whichever register is FIRST is only
+read and is left unchanged.** So `mov r4,r8` sets **r8 = r4** and leaves r4 alone (it is COPYING r4
+OUT, e.g. saving it or setting up r8 as the next call's arg); `mov r8,r4` sets **r4 = r8**. A `mov`
+whose *first* operand is r4 does NOT change the 1st argument — the call that follows still gets the
+old r4. Worked example (verified — misreading these `mov`s as "r4 gets overwritten" fabricated THREE
+false B-3 dropped-arg findings on one function):
+```
+st r8,@-r15        ; save caller's r8
+call:d A           ; A(r4 = ctx)
+mov r4,r8          ; A's delay slot: r8 = r4 (= ctx).  r4 UNCHANGED -> A really does get ctx
+                   ;   (after A returns, r4 = A's return V1; r8 is still ctx, callee-saved)
+mov r4,r5          ; r5 = r4 (= V1).  r4 still = V1
+call:d B           ; B(...)
+mov r8,r4          ; B's delay slot: r4 = r8 (= ctx) -> B's 1st arg is ctx, its 2nd (r5) is V1
+```
+So the calls are `A(ctx)` and `B(ctx, V1)` — exactly a C that passes `(ctx)` then `(ctx, V1)`.
+Reading `mov r4,r8` / `mov r4,r5` as "r4 is overwritten" (destination-first) makes A and B look like
+they get the wrong 1st arg and invents dropped-arg findings that are not real. First operand r4 =
+read; second operand r4 = written.
+
 So after **`addn r1,r12`**, it is **`r12`** that becomes `r12 + r1` — **`r1` is untouched**. A later
 `@r12`/`@(r13,r12)` therefore addresses the *updated* `r12`.
 
