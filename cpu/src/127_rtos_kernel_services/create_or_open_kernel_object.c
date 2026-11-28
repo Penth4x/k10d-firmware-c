@@ -18,40 +18,40 @@
 int create_or_open_kernel_object(int *obj_ptr,int obj_id,int obj_type,uint16_t obj_flags)
 
 {
-  int kret;
-  int retval;
-  uint16_t kdesc[2];
+  int trap_ret;
+  int result;
+  uint16_t trap_desc[2];
 
   if (obj_type == 1) {
-    kdesc[0] = 0;
+    trap_desc[0] = 0;
   }
   else if (obj_type == 2) {
-    kdesc[0] = 1;
+    trap_desc[0] = 1;
   }
   else if (obj_type == 3) {
-    kdesc[0] = 2;
+    trap_desc[0] = 2;
   }
   else {
     if (obj_type != 4) {
       return -2;
     }
-    kdesc[0] = 3;
+    trap_desc[0] = 3;
   }
   *obj_ptr = obj_id;
-  kdesc[1] = obj_flags;
+  trap_desc[1] = obj_flags;
   if (obj_id == 0) {
-    kret = __trap_find_free_queue_slot_1000d978(kdesc);
-    if (0 < kret) {
-      *obj_ptr = kret;
-      return kret;
+    trap_ret = __trap_find_free_queue_slot_1000d978(trap_desc);
+    if (0 < trap_ret) {
+      *obj_ptr = trap_ret;
+      return trap_ret;
     }
   }
   else {
-    kret = __trap_validate_task_request((int)(short)obj_id,kdesc);
+    trap_ret = __trap_validate_task_request((int)(short)obj_id,trap_desc);
   }
-  retval = 0;
-  if (kret != 0) {
-    retval = -3;
+  result = 0;
+  if (trap_ret != 0) {
+    result = -3;
   }
-  return retval;
+  return result;
 }

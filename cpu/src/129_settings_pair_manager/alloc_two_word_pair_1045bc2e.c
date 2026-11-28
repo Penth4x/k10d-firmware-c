@@ -6,13 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * alloc_two_word_pair_1045bc2e(uint32_t *pair_buf,uint32_t word0,uint32_t word1)
-
+uint32_t * alloc_two_word_pair_1045bc2e(uint32_t *pair, uint32_t word_a, uint32_t word_b)
 {
-  if ((pair_buf != (uint32_t *)0x0) ||
-     (pair_buf = (uint32_t *)heap_alloc((void *)8), pair_buf != (uint32_t *)0x0)) {
-    *pair_buf = word0;
-    pair_buf[1] = word1;
+  if ((pair != 0) ||
+     (pair = (uint32_t *)heap_alloc((void *)8), pair != 0)) {
+    *pair = word_a;
+    pair[1] = word_b;
   }
-  return pair_buf;
+  return pair;
 }

@@ -6,13 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t send_param_to_80048f7c(uint32_t param_1)
+uint32_t send_param_to_80048f7c(uint32_t value)
 
 {
-  uintptr_t sp;
-  uint32_t uStack_c;
-  
-  uStack_c = param_1;
-  forward_struct_and_second_field((int *)&DAT_80048f7c/*SDRAM*/,&uStack_c);
+  uint32_t stored_value;
+
+  stored_value = value;
+  forward_struct_and_second_field((int *)&DAT_80048f7c/*SDRAM*/, &stored_value);
   return 1;
 }

@@ -15,28 +15,23 @@
 #include "globals.h"
 #include "funcs.h"
 
-int alloc_pool_and_init_task(int *param_1,int param_2,int param_3,int param_4)
+int alloc_pool_and_init_task(cls_105b7994 *task_ctrl, int task_id, int pool_idx, int stack_size)
 
 {
-  void *pvVar1;
-  uint32_t *puVar2;
-  int iVar3;
-  uintptr_t sp;
-  int *piVar4;
-  uint8_t local_20 [4];
-  
-  piVar4 = (int *)local_20;
-  pvVar1 = (void *)get_system_heap();
-  puVar2 = (uint32_t *)mempool_get_block(pvVar1,(void *)param_3,param_4);
-  if (puVar2 == (uint32_t *)0x0) {
-    iVar3 = -1;
+  uint32_t heap_desc;
+  uint32_t *block_ptr;
+  int result;
+
+  heap_desc = get_system_heap();
+  block_ptr = (uint32_t *)mempool_get_block((uint8_t *)heap_desc, (void *)pool_idx, pool_idx);
+  if (block_ptr == (uint32_t *)0x0) {
+    result = -1;
   }
   else {
-    *piVar4 = param_3;
-    iVar3 = create_message_box_1045a190(param_1,0,param_2,puVar2,*piVar4);
-    if (iVar3 < 0) {
-      mempool_release_block(pvVar1,puVar2);
+    result = create_message_box_1045a190((int *)task_ctrl, 0, task_id, block_ptr, pool_idx);
+    if (result < 0) {
+      mempool_release_block((void *)heap_desc, (cls_105c0074 *)block_ptr);
     }
   }
-  return iVar3;
+  return result;
 }

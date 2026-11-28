@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void zero_memory_range(void *unused_ctx,uint32_t *start,uint32_t *end)
+void zero_memory_range(int *ctx,uint32_t *word_start,uint32_t *word_end)
 
 {
-  /* Zero 32-bit words from start up to (but not including) end. */
-  for (; start != end; start = start + 1) {
-    *start = 0;
+  /* Zero 32-bit words from word_start up to (but not including) word_end. */
+  for (; word_start != word_end; word_start = word_start + 1) {
+    *word_start = 0;
   }
   return;
 }

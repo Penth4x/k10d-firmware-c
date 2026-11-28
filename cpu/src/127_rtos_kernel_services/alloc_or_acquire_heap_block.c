@@ -20,32 +20,33 @@
 int alloc_or_acquire_heap_block(int *out_handle, int task_id, uint32_t flgptn)
 
 {
-  int kernel_result;
-  /* Two-word kernel descriptor: attr (0x20000) at +0, flgptn at +4.
+  int svc_result;
+  /* Two-word kernel service descriptor: attr (0x20000) at +0, flgptn at +4.
    * The kernel service reads both words from the pointer passed as its argument. */
-  uint32_t obj_desc[2];
+  uint32_t kernel_desc[2];
 
-  obj_desc[0] = 0x20000;
+  kernel_desc[0] = 0x20000;
   *out_handle = task_id;
-  obj_desc[1] = flgptn;
+  kernel_desc[1] = flgptn;
   if (task_id == 0) {
-    kernel_result = __trap_find_free_tcb_slot_1000d770(obj_desc);
-    if (0 < kernel_result) {
-      *out_handle = kernel_result;
-      return kernel_result;
+    svc_result = __trap_find_free_tcb_slot_1000d770(kernel_desc);
+    if (0 < svc_result) {
+      *out_handle = svc_result;
+      return svc_result;
     }
   }
   else {
-    kernel_result = __trap_validate_task_id_and_flag((int)(short)task_id, obj_desc);
+    /* Truncate task_id to signed 16-bit before passing to the kernel service. */
+    svc_result = __trap_validate_task_id_and_flag((int)(short)task_id, kernel_desc);
   }
-  if (kernel_result == 0) {
-    kernel_result = 0;
+  if (svc_result == 0) {
+    svc_result = 0;
   }
-  else if (kernel_result == -0x21) {
-    kernel_result = -1;
+  else if (svc_result == -0x21) {
+    svc_result = -1;
   }
   else {
-    kernel_result = -3;
+    svc_result = -3;
   }
-  return kernel_result;
+  return svc_result;
 }

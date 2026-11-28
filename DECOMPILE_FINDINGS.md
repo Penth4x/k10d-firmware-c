@@ -32,22 +32,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
-## create_or_open_kernel_object  (`cpu/src/127_rtos_kernel_services/create_or_open_kernel_object.c`)
-- [none] The decompiled C faithfully represents the original machine code. The switch on `param_3` (r6) maps 1→0, 2→1, 3→2, 4→3, else→-2 (0xfe sign-extended). The descriptor is laid out contiguously as two halfwords at FP-4 and FP-2, with the pointer FP-4 passed to both kernel traps. The `param_2==0` path calls `find_free_queue_slot` and stores the result back to `*param_1` only when the return is >0; the `param_2!=0` path calls `validate_task_request` with `(short)param_2` sign-extended. The shared epilogue returns 0 if the kernel call returned 0, else -3 (0xfd sign-extended). All control flow, memory accesses, sign extensions, and immediates match.
-
-## create_message_box_1045a190  (`cpu/src/127_rtos_kernel_services/create_message_box_1045a190.c`)
-- [B-12s] halfword store misread as 32-bit shifted store @ `_cfg_1c.iStack_10 = param_3 << 0x10;` vs `sth r6,@(r14,-12)` @ 0x1045a1c8 -> original writes only the low 16 bits of param_3 (a 2-byte `sth`) into the config slot at FP-12; the C emits a 4-byte word store of `param_3 << 16`, which places the bits in the upper half of the word and clobbers the adjacent 2 bytes. For any param_3 with bits above bit 15 set, the stored value and the surrounding memory differ.
-
-## store_two_bit_fields_to_globals  (`cpu/src/127_rtos_kernel_services/store_two_bit_fields_to_globals.c`)
-- [none] First store unmasked in asm but masked in C @ `_DAT_401c0104 = (ushort)((uint)param_2 >> 8) & 3;` vs `sth r0,@(r13,r2)` where r0 = `asr #8,r0` (no mask applied to r0; the `and r1,r0` result goes to r1 which is NOT the stored register) -> C fabricates a `& 3` mask on the first store that the machine code does not perform; the original writes the full `(uint16)(V >> 8)` to 0x401c0104.
-- [none] Second store uses wrong bit-field @ `_DAT_401c0124 = (ushort)param_2 & 3;` vs `sth r1,@(r13,r2)` (delay slot of `ret:d`) where r1 = `3 & (V >> 8)` -> C extracts the low 2 bits of V (`V & 3`), but the original stores the high 2 bits of V (`(V >> 8) & 3`); the decompiler misattributed the `and r5,r1` data-flow (r5 = V & (3 & (V>>8)) is dead, never stored) and picked the wrong source operand.
-
-## cls_105f9ab0_new  (`cpu/src/285_event_queue_manager/cls_105f9ab0_new.c`)
-- [none] The decompiled C faithfully represents the original machine code. All four loops match in iteration count, offsets, store widths, and values. The `jmp @r12` to 0x1052b492 on allocation failure is a tail-jump to the function's own epilogue (ld @r15+,sr1 / ret), so the C's fall-through to `return` is behaviour-equivalent. The repeated byte/word stores in the first loop (3× byte at +0x14+iVar3, 3× word at +8+iVar4) are present in both the asm and the C. No B-NN class is triggered.
-
-## forward_struct_and_second_field  (`cpu/src/130_settings_manager/forward_struct_and_second_field.c`)
-- [uncertain] 3rd callee arg misattributed @ `grow_dynamic_buffer_1045cb38(param_1,(uint32_t *)param_1[1],param_2)` vs `mov r5,r6` @ 0x1045cb1e (dead) + delay-slot `ld @(r13,r4),r5` @ 0x1045cb24 → the `mov r5,r6` is overwritten by the delay slot before the call, so the callee's r6 (3rd arg) is the caller's undefined r6, not `param_2` (which was in r5 and is clobbered). The decompiler likely latched onto `mov r5,r6` and assigned `param_2` to the 3rd-arg slot. Does not cleanly match a B-NN class (B-3 is dropped-arg; this is a wrong-arg on a forwarder).
-
 ## cls_105b9458_new  (`cpu/src/231_menu_state_manager/cls_105b9458_new.c`)
 - [none] `alloc_two_word_pair_1045c3dc(&param_1->field_0x2c,0,0)` @ C line `alloc_two_word_pair_1045c3dc(&param_1->field_0x2c,0,0);` vs asm `0x104c3d6a: addn r8,r4` (r4 = r8+0x1c) then `0x104c3d80: addn r12,r4` (r12 = r8+0x2c) then `0x104c3d84: ldi:32 #0x1045c3dc,r12` (r12 overwritten) then `0x104c3d8a: call:d @r12` with r4 still = r8+0x1c -> decompiler attributed the transient r12 value (r8+0x2c) as the 1st argument, but the actual arg register r4 holds r8+0x1c; the fcc recompile passes R8+0x2c (LDI #44,R4 / ADD R8,R4) which diverges from the original's R8+0x1c
 
@@ -385,3 +369,27 @@ The original disassembly is a standard empty-function prologue/epilogue: `st sr1
 - none
 
 The C matches the machine code exactly: `cmp r6,r5` / `beq` is the `src != src_end` guard, `ld @r5` + `st @r12,@r7` is the word copy, `addn4 #4,r5` and the delay-slot `addn4 #4,r7` (executed on both taken and not-taken paths of `bne:d`) are the two pointer advances — one per copied word, no off-by-one. `r4` (ctx) is never touched, matching the unused first parameter. The fcc output is the same loop in do-while form (jump-to-check prologue), which is a benign scheduling difference, not a divergence.
+
+## create_message_box_1045a190  (`cpu/src/127_rtos_kernel_services/create_message_box_1045a190.c`)
+- [none] The decompiled C faithfully represents the machine code. All data operations (widths, offsets, immediates), control flow (branch conditions, delay-slot argument setup), and sign/zero extensions match the original disassembly. The `extsh` on task_id before the second trap call, the `extsb` on the -24 frame offset, the `ble` (signed ≤ 0) after the first trap, and the four-way error normalization (0→0, -0x21→-1, -0x11→-2, else→-3) are all correctly captured. No bug-class hits.
+
+## cls_105f9ab0_new  (`cpu/src/285_event_queue_manager/cls_105f9ab0_new.c`)
+- none
+
+The C faithfully represents all data operations and control flow in the disassembly. I verified:
+- First loop: 15 iterations (r3=0..14, `blt #15`), byte_off stride 0x18, word_off stride 4, three repeated (byte@+0x14+cnt, word@+8+woff) pairs — all match.
+- Second loop: 3 iterations (r6=2,1,0, `bp`), 5 sub-blocks at 0x170/0x17c/0x188/0x194/0x1a0, byte_off stride 0x3c — all match.
+- Third loop: 3 iterations (r5=2,1,0, `bp`), 5 sub-blocks at 0x228/0x230/0x238/0x240/0x248, byte_off stride 0x28 — all match.
+- Fourth loop: 23 iterations (r5=0x16..0, `bp`), 2 sub-blocks at 0x2a0/0x2a8, byte_off stride 0x10 — all match.
+- The `addn4 #4,r6` at 0x1052b3b8 is a dead delay-slot instruction (immediately overwritten by `ldi:8 #0x2,r6`); correctly absent from C.
+- The `addn4 #8,r1` at 0x1052b466 is similarly a dead delay-slot instruction; correctly absent.
+- Return value: function is `void`; r4 holds obj at exit but caller doesn't use it.
+
+## zero_memory_range  (`cpu/src/130_settings_manager/zero_memory_range.c`)
+- none
+
+The C is a faithful rendering of the machine code. The original does `cmp r6,r5; beq exit` (skip the body when `start==end`), then `st #0,@r5; addn4 #4,r5; cmp r6,r5; bne loop` — i.e. zero 32-bit words from `start` up to but not including `end`. The C `for (; start != end; start = start + 1) *start = 0;` matches exactly: same pre-check, same 4-byte (`uint32_t *`) stride, same exclusive bound, same single word-store per iteration. The unused first arg (`r4`) is correctly carried as an unused parameter and never dereferenced, so no dropped-arg (B-3) or scaling (B-9) issue. No calls, so no delay-slot traps. The fcc output is instruction-for-instruction equivalent (only register/label naming differs).
+
+## alloc_pool_and_init_task  (`cpu/src/127_rtos_kernel_services/alloc_pool_and_init_task.c`)
+- [B-3] wrong 3rd arg to `mempool_get_block` @ `mempool_get_block(pvVar1,(void *)param_3,param_4)` vs `mov r6,r8` (r6=param_3, never modified) + `mov r8,r5` (r5=param_3) at call site → C passes `param_4` as 3rd arg but asm passes `param_3` (r6=param_3); the fcc asm confirms r6=param_3 at the call
+- [type] opaque object `param_1`: no fields dereferenced in this function (passed as 1st arg to `create_message_box_1045a190`); the known type `cls_105b7994 *` applies but no struct access occurs here to de-soup

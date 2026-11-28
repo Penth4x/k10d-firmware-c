@@ -13,12 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t forward_struct_and_second_field(int *entry, void *aux)
-
+uint32_t forward_struct_and_second_field(int *entry, void *aux_ptr)
 {
-  uint32_t result;
-
-  /* Forward entry, its second word (offset +4), and aux to the helper. */
-  result = grow_dynamic_buffer_1045cb38(entry, (uint32_t *)entry[1], aux);
-  return result;
+  /* entry[1] (offset +4) is forwarded by value as the helper's 2nd arg. */
+  return grow_dynamic_buffer_1045cb38(entry, (uint32_t *)entry[1], aux_ptr);
 }
