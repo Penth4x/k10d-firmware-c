@@ -14,9 +14,9 @@
 void cls_1059e3e0_new(cls_1059e3e0 *this_ptr)
 
 {
-  if ((this_ptr != (cls_1059e3e0 *)0x0) ||
-     (this_ptr = (cls_1059e3e0 *)heap_alloc((void *)4), this_ptr != (cls_1059e3e0 *)0x0)) {
-    this_ptr->field_0x0 = (uint32_t)&DAT_1059e3e0/*ROM*/;
+  if ((this_ptr != NULL) ||
+     (this_ptr = (cls_1059e3e0 *)heap_alloc((void *)4), this_ptr != NULL)) {
+    this_ptr->field_0x0 = (uint32_t)&DAT_1059e3e0/*ROM*/;  /* vtable pointer */
   }
   return;
 }

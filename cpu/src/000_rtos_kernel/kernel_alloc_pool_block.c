@@ -17,47 +17,47 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t kernel_alloc_pool_block(int pool_index, void *block_size, uint32_t *out_block_ptr)
+uint32_t kernel_alloc_pool_block(int pool_idx, void *req_size, uint32_t *out_block)
 
 {
   int pool_state;
-  int block_size_field;
-  uint32_t ret_code;
-  int pool_entry;
-  int *free_node;
+  int blk_unit;
+  uint32_t ret;
+  int pool_rec;
+  int *cur_node;
 
-  if ((pool_index < 1) || (DAT_10011d3a/*ROM*/ < pool_index)) {
-    ret_code = E_ID;
+  if ((pool_idx < 1) || (DAT_10011d3a/*ROM*/ < pool_idx)) {
+    ret = E_ID;
   }
-  else if ((int)block_size < 1) {
-    ret_code = E_PAR;
+  else if ((int)req_size < 1) {
+    ret = E_PAR;
   }
   else {
-    pool_entry = DAT_10011cf8/*ROM*/ + pool_index * 0x20;
-    pool_state = (int)*(short *)(pool_entry + -0x20);
+    pool_rec = DAT_10011cf8/*ROM*/ + pool_idx * 0x20;
+    pool_state = (int)*(short *)(pool_rec + -0x20);
     if (pool_state == -2) {
-      ret_code = E_NOEXS;
+      ret = E_NOEXS;
     }
-    else if (*(void **)(pool_entry + -0x10) < block_size) {
-      ret_code = E_PAR;
+    else if (*(void **)(pool_rec + -0x10) < req_size) {
+      ret = E_PAR;
     }
     else {
-      free_node = *(int **)(pool_entry + -0x1c);
-      block_size_field = *(int *)(pool_entry + -0xc);
+      cur_node = *(int **)(pool_rec + -0x1c);
+      blk_unit = *(int *)(pool_rec + -0xc);
       if ((pool_state == -1) ||
-         ((*(short *)(pool_entry + -0x14) == 1 &&
+         ((*(short *)(pool_rec + -0x14) == 1 &&
           (*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c00) < *(short *)(pool_state * 0x44 + 0x6a001c00)))))
       {
-        for (; free_node != (int *)(pool_entry + -0x1c); free_node = (int *)*free_node) {
-          pool_state = allocate_heap_block_1000e82c(out_block_ptr, free_node,
-                        ((int)block_size + block_size_field + -1) / block_size_field, pool_index);
+        for (; cur_node != (int *)(pool_rec + -0x1c); cur_node = (int *)*cur_node) {
+          pool_state = allocate_heap_block_1000e82c(out_block, cur_node,
+                        ((int)req_size + blk_unit + -1) / blk_unit, pool_idx);
           if (pool_state == 1) {
             return 0;
           }
         }
       }
-      ret_code = E_TMOUT;
+      ret = E_TMOUT;
     }
   }
-  return ret_code;
+  return ret;
 }

@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_null_terminated_string(void *dest,void *src)
+void copy_null_terminated_string(char *dest, char *src)
 
 {
   char ch;
@@ -14,8 +14,8 @@ void copy_null_terminated_string(void *dest,void *src)
 
   offset = 0;
   do {
-    ch = *(char *)(offset + (int)src);
-    *(char *)(offset + (int)dest) = ch;
+    ch = src[offset];
+    dest[offset] = ch;
     offset = offset + 1;
   } while (ch != '\0');
   return;

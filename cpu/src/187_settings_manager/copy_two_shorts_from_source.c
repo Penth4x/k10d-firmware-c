@@ -6,17 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_two_shorts_from_source(uint16_t *dst,uint32_t *src)
-
+void copy_two_shorts_from_source(uint16_t *dst, uint32_t *src)
 {
-  uint32_t word;
+    uint32_t first_word;
+    uint32_t second_word;
 
-  // First word: original passes r4=dst, r5=src to the callee
-  word = read_first_word_1045bd4c(src);
-  *dst = (short)word;
+    first_word = read_first_word_1045bd4c(src);
+    *dst = (short)first_word;
 
-  // Second word: original passes the first call's return value in r4
-  word = get_second_word_of_struct(src);
-  dst[1] = (short)word;
-  return;
+    second_word = get_second_word_of_struct(src);
+    dst[1] = (short)second_word;
 }

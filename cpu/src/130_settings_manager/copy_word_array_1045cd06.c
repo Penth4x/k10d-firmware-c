@@ -6,13 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_word_array_1045cd06(void *ctx, uint32_t *src, uint32_t *src_end, uint32_t *dst)
+void copy_word_array_1045cd06(void *unused_ctx, uint32_t *src, uint32_t *src_end, uint32_t *dst)
 
 {
-  /* Copy 32-bit words from [src, src_end) to dst; ctx (r4) is unused. */
-  for (; src != src_end; src = src + 1) {
+  /* Copy 32-bit words from [src, src_end) to dst; unused_ctx (r4) is never read. */
+  while (src != src_end) {
     *dst = *src;
-    dst = dst + 1;
+    src++;
+    dst++;
   }
   return;
 }

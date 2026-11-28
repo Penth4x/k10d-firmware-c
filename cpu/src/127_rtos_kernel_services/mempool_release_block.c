@@ -20,8 +20,7 @@
 /* WARNING: Instruction at (ram,0x10459bd6) overlaps instruction at (ram,0x10459bd4)
     */
 
-uint32_t mempool_release_block(void *pool_base, void *block_ptr)
-
+uint32_t mempool_release_block(void *pool_desc, cls_105c0074 *block_ptr)
 {
   /* Scan 7 pool entries (0x14 bytes each) for one whose [start,end] range
      contains block_ptr.  On match, extract the signed 16-bit pool id at
@@ -30,9 +29,13 @@ uint32_t mempool_release_block(void *pool_base, void *block_ptr)
   int entry_off;
 
   for (entry_off = 0; entry_off <= 0x8b; entry_off += 0x14) {
-    char *e = (char *)pool_base + entry_off;
-    if ((*e != '\0' && *(void **)(e + 4) <= block_ptr) && (block_ptr <= *(void **)(e + 8))) {
-      return __trap_heap_pool_free_block((int)(short)*(uint32_t *)(e + 0xc),(int *)block_ptr) == 0;
+    uint8_t  *e      = (uint8_t *)pool_desc + entry_off;
+    uint32_t  start  = *(uint32_t *)(e + 4);   /* pool range start */
+    uint32_t  end    = *(uint32_t *)(e + 8);   /* pool range end   */
+    int16_t   pool_id = (int16_t)(*(uint32_t *)(e + 0xc)); /* signed 16-bit kernel pool id */
+
+    if (*e != 0 && start <= (uint32_t)block_ptr && (uint32_t)block_ptr <= end) {
+      return __trap_heap_pool_free_block(pool_id, (int *)block_ptr) == 0;
     }
   }
   return 0;

@@ -13,17 +13,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-void memcpy_bytes(void *dest,void *src,int count)
+void memcpy_bytes(uint8_t *dest, uint8_t *src, int count)
 
 {
   bool still_positive;
   int idx;
 
-  if (0 < count) {
+  if (count > 0) {
     do {
-      idx = count + -1;
-      still_positive = 0 < count;
-      *(uint8_t *)(idx + (int)dest) = *(uint8_t *)(idx + (int)src);
+      idx = count - 1;
+      still_positive = count > 0;
+      dest[idx] = src[idx];
       count = idx;
     } while (still_positive && idx != 0);
   }

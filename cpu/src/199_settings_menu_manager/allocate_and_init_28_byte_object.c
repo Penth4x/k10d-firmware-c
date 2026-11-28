@@ -9,25 +9,25 @@
 /* WARNING: Instruction at (ram,0x104967b6) overlaps instruction at (ram,0x104967b4)
     */
 
-uint32_t * allocate_and_init_28_byte_object(uint32_t *param_1)
+uint32_t * allocate_and_init_28_byte_object(uint32_t *obj_ptr)
 
 {
-  uint32_t uVar1;
-  int iStack_c;
-  
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
-    cls_105a5c2c_new((cls_105a5c2c *)(param_1 + 1),0);
-    uVar1 = get_or_init_singleton_10491684();
-    *param_1 = uVar1;
-    iStack_c = 0x2e;
+  uint32_t helper_ret;
+  int loop_count;
+
+  if ((obj_ptr != (uint32_t *)0x0) ||
+     (obj_ptr = (uint32_t *)heap_alloc((void *)0x1c), obj_ptr != (uint32_t *)0x0)) {
+    cls_105a5c2c_new((cls_105a5c2c *)(obj_ptr + 1), 0);
+    helper_ret = get_or_init_singleton_10491684();
+    *obj_ptr = helper_ret;
+    loop_count = 0x2e;
     do {
-      uVar1 = chain_two_helper_calls_10495db2(param_1);
-      send_param_to_80048f7c(uVar1);
-      uVar1 = chain_two_helper_calls_10495db2(param_1);
-      send_param_to_80048f7c(uVar1);
-      iStack_c = iStack_c + -1;
-    } while (-1 < iStack_c);
+      helper_ret = chain_two_helper_calls_10495db2(obj_ptr);
+      send_param_to_80048f7c(helper_ret);
+      helper_ret = chain_two_helper_calls_10495db2(obj_ptr);
+      send_param_to_80048f7c(helper_ret);
+      loop_count = loop_count + -1;
+    } while (-1 < loop_count);
   }
-  return param_1;
+  return obj_ptr;
 }
