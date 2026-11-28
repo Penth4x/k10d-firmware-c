@@ -18,8 +18,8 @@
 uint32_t get_lens_update_status(void)
 
 {
-  uint32_t status;
+  uint32_t lens_update_status;
 
-  status = __trap_act_tsk_syscall_dispatcher();
-  return status;
+  lens_update_status = __trap_act_tsk_syscall_dispatcher();
+  return lens_update_status;
 }

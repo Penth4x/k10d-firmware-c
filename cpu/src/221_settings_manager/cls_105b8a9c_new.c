@@ -14,10 +14,8 @@
 cls_105b49ec * cls_105b8a9c_new(cls_105b8a9c *this_ptr)
 
 {
-  /* If this_ptr is NULL, allocate 0x10 bytes; skip init if allocation fails */
-  if ((this_ptr != (cls_105b8a9c *)0x0) ||
-     (this_ptr = (cls_105b8a9c *)heap_alloc((void *)0x10), (cls_105b49ec *)this_ptr != (cls_105b49ec *)0x0)) {
-    /* Call base-class constructor, then stamp the vtable at offset 0xc */
+  if ((this_ptr != NULL) ||
+     (this_ptr = (cls_105b8a9c *)heap_alloc((void *)0x10), this_ptr != NULL)) {
     cls_105b49ec_new((cls_105b49ec *)this_ptr);
     ((cls_105b49ec *)this_ptr)->field_0xc = (uint32_t)&DAT_105b8a9c/*ROM*/;
   }

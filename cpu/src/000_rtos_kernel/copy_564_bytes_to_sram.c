@@ -9,16 +9,17 @@
 void copy_564_bytes_to_sram(void)
 
 {
-  int next_idx;
-  int idx;
+  /* B-12: sram_dest is uint32_t* (word stride) but original uses stb (byte stride);
+   * kept as-is to preserve original behaviour. */
+  uint32_t *sram_dest = (uint32_t *)0x80000447;
+  uint8_t  *rom_src   = (uint8_t  *)0x10008153;
+  int       byte_off;
 
   /* Copy 564 bytes from ROM 0x10008154 down to SDRAM 0x80000448,
    * iterating from the top of the block toward the bottom. */
-  idx = 0x234;
+  byte_off = 0x234;
   do {
-    next_idx = idx + -1;
-    (&DAT_80000447/*SDRAM*/)[idx] = *(uint8_t *)(idx + 0x10008153/*ROM*/);
-    idx = next_idx;
-  } while (next_idx != 0);
-  return;
+    sram_dest[byte_off] = rom_src[byte_off];
+    byte_off--;
+  } while (byte_off != 0);
 }

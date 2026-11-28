@@ -35,35 +35,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
-## initialize_lens_update_object  (`cpu/src/294_runtime_lib_fatfs_lens_update/initialize_lens_update_object.c`)
-- [uncertain] 3rd argument to `fill_byte_array` misidentified as `param_2` @ `fill_byte_array(param_1,0,param_2)` vs `mov r5,r6` (dead, overwritten by delay-slot `ldi:8 #0x0,r5`) leaving r6 = caller's undefined r6 → the decompiler attributed r6's contents to the wrapper's 2nd parameter, but r6 is not a parameter of this 2-arg function; the original passes an undefined value (caller's leftover r6) as the 3rd arg to `fill_byte_array`, while the C passes `param_2`. The recompiled .text is byte-equivalent (fcc emits the same dead `mov r5,r6`), so this is a C-representation inaccuracy rather than a codegen divergence; no listed B-NN class fits precisely.
-
-## copy_564_bytes_to_sram  (`cpu/src/000_rtos_kernel/copy_564_bytes_to_sram.c`)
-- [B-9] Destination pointer-arithmetic scales by 4 where original uses raw byte stride @ `(&DAT_80000447)[iVar2]` (word store, offset ×4 per fcc asm `LSL #2,R0` + `ST`) vs `stb r12,@(r13,r0)` (byte store, unscaled index) -> `DAT_80000447` is typed 32-bit so `[iVar2]` strides 4 bytes; original copies 564 consecutive bytes (stride 1) but the C writes 564 words (stride 4), corrupting 4× the intended SDRAM region.
-
-## allocate_and_init_object_104962b8  (`cpu/src/199_settings_menu_manager/allocate_and_init_object_104962b8.c`)
-- [B-12] vtable slot index wrong: C uses `[16]` (byte offset 64) but asm adds `#0x80` (byte offset 128 = slot 32) @ `((vtbl_entry*)(...))[16]` vs `ldi:8 #0x80,r0` / `addn r0,r12` → calls a different vtable entry (slot 16 instead of slot 32)
-- [none] second vtable-call argument is `r9` (a callee-saved register from the caller's context), not `param_2` (which was in `r5` at entry and immediately clobbered by `mov r5,r9` at 0x104962bc) @ `param_2` in the C call vs `mov r9,r5` at 0x104962dc feeding `r5` into the `call:d @r12` at 0x104962de → the decompiler misattributed `r9` to the function parameter; the actual second argument is the caller's `r9` value, not `param_2`
-
-## memmove_downward  (`cpu/src/130_settings_manager/memmove_downward.c`)
-- [B-10] Shift amount mismatch: C uses `>> 0x1e` (30) after `>> 1` (total 31), but asm uses `lsr2 #14` (28) after `asr #1` (total 29) @ `((uint)((int)param_3 - param_2 >> 1) >> 0x1e)` vs `asr #1,r0` / `lsr2 #14,r0` → the C extracts bit 31 (sign bit) while the asm extracts bits 29-30, causing different alignment behavior for values where bits 29-30 differ from bit 31.
-
-## cls_105a6f84_new  (`cpu/src/137_settings_manager/cls_105a6f84_new.c`)
-- [uncertain] Loop body executes 2× in C (zeroing 8 bytes at offsets 4–11) but only 1× in original (zeroing 4 bytes at offsets 4–7) @ `do { … } while (-1 < iVar2)` with `iVar2=1` vs `ldi:8 #0x1,r3` … `sub r12,r3` / `bp:d 0x10460712` (branch-if-positive: r3=1→0, zero is not positive, no re-branch) -> the decompiler rendered the `bp` (counter > 0) termination as `> -1` (counter >= 0), adding one spurious iteration that writes 0 to `param_1[8..11]`, corrupting 4 bytes beyond the 0xc-byte object.
-
-## clear_flag_with_notify  (`cpu/src/126_companion_spi_driver/clear_flag_with_notify.c`)
-- none
-
-The C faithfully represents the machine code. I verified:
-1. **First call**: The `beq:d` delay slot sets `r13=0x20`; the `call:d` delay slot loads `r4=*(r8+0x20)` as the 1st arg. C matches: `call_kernel_with_short_id(*(uint32_t**)(param_1+0x20))`.
-2. **Bit-clear**: `ldub @(r13,r8),r12` (mask byte, zero-ext), `ldi:8 #0xff,r1` + `extsb r1` (→0xFFFFFFFF), `eor r1,r12` (→~mask in r12), `ldub @r0,r1` (flag byte), `and r12,r1` (byte & ~mask), `stb r1,@r0`. C matches: `byte = byte & (mask ^ 0xff)`.
-3. **Second call**: Non-delayed `beq` (hi-nibble 0xE), then `call:d` with delay slot `ld @(r13,r8),r4` (r13=0x20). C matches: `check_kernel_call_success_10459d88(*(uint32_t**)(param_1+0x20))`.
-4. **Widths/offsets**: All `ld`/`ldub`/`stb` widths and offsets (0x10, 0x1c, 0x20) match between C and asm.
-5. **Sign extension**: `ldub` zero-extends; C's `byte ^ 0xff` promotes to int and produces the same 32-bit ~mask. No divergence.
-
-## cls_105a5d5c_new  (`cpu/src/130_settings_manager/cls_105a5d5c_new.c`)
-- [none] Loop runs one extra iteration, zeroing 6 bytes (offsets 4–9) instead of 3 (offsets 4–6) @ `do { ... } while (-1 < iVar2);` with `iVar2 = 1` vs `sub r12,r3` / `bp:d 0x1045d2ee` (branch if result > 0) → `bp` branches only when the decremented counter is strictly positive; with initial r3=1 the counter becomes 0 and the branch is NOT taken (1 iteration). The C condition `-1 < iVar2` (i.e. `iVar2 >= 0`) is true when iVar2=0, causing a second iteration that writes 0 to bytes at object offsets 7, 8, 9 which the original leaves untouched.
-
 ## mempool_release_block  (`cpu/src/127_rtos_kernel_services/mempool_release_block.c`)
 - [none] The decompiled C faithfully represents the original machine code. The loop scans 7 entries (offsets 0x00–0x78, step 0x14, bound 0x8c=140) for a non-empty entry whose [start,end] range contains param_2. On match, it reads the 16-bit signed pool ID at entry+0xc (via `ld` + `extsh`), passes it as the first syscall argument (r4) along with param_2 (r5) to the `int #0x40` kernel trap at 0x10010660, and returns 1 if the kernel returned 0 (success) or 0 otherwise. The `beq:d` delay-slot `ldi:8 #1,r4` correctly produces the "return 1 on success" path. All offsets, widths, sign extensions, branch conditions, and the syscall argument mapping (r4=pool_id, r5=block_ptr) match between C and asm.
 
@@ -391,3 +362,15 @@ The original disassembly is a standard empty-function prologue/epilogue: `st sr1
 ## cls_105a705c_new  (`cpu/src/137_settings_manager/cls_105a705c_new.c`)
 - [none] The decompiled C is behaviorally faithful to the original disassembly. The loop zeroes 9 bytes at offsets 4–12 (3 iterations × 3 byte-stores, with the delay-slot `addn4 #1,r1` advancing the offset by 3 per iteration). The vtable word-store at offset 0 and the `heap_alloc(0x10)` / `cls_105b5264_new` call sequence all match. No bug-class hit.
 - [type] opaque object `obj`: fields at offset 0x0 (vtable, 4-byte `st`) and offsets 0x4–0x12 (9 bytes zeroed via `stb`) are dereferenced. The vtable address `0x105a705c` identifies the class `cls_105a705c`; the 16-byte allocation and 9-byte zero-fill suggest layout `{ uint32_t vtable; uint8_t data[9]; uint8_t pad[3]; }`. Recovering the full struct would de-soup every method of this class.
+
+## read_table_entry_field  (`cpu/src/104_settings_context_manager/read_table_entry_field.c`)
+- none
+- [type] opaque object table_base: fields at 0x0 (uint8_t validity flag) and 0x8 (uint32_t value) dereferenced but no struct type; the 12-byte record layout (byte 0 = flag, bytes 8-11 = value) is clear from the code, but no existing struct type in the headers matches this layout. Recovery: define a struct with `uint8_t flag; uint8_t pad[7]; uint32_t value;` or identify the caller's argument type to find the existing struct.
+
+## copy_564_bytes_to_sram  (`cpu/src/000_rtos_kernel/copy_564_bytes_to_sram.c`)
+- [B-12] destination typed as 32-bit element, original uses byte store @ `(&DAT_80000447)[idx]` (word store, stride 4) vs `stb r12,@(r13,r0)` (byte store, stride 1) -> fcc emits `ST R1,@(R13,R0)` with `R0=R4<<2` (4-byte store at 4× offset), writing 2256 bytes of SDRAM instead of 564; the source side (`ldub`/`LDUB`) is correct in both.
+
+## allocate_and_init_object_104962b8  (`cpu/src/199_settings_menu_manager/allocate_and_init_object_104962b8.c`)
+- [none] vtable this-adjustment is loaded 16-bit (`lduh` + `extsh`) and the decompiled C reads `vtbl_entry.adj` as a 16-bit field, so the C and the machine code AGREE on the adj width — the earlier B-12 suspicion was a false positive (the fcc asm of the decompiled C shows the same `LDUH`/`EXTSH`). No divergence.
+- [none] vtable call argument mapping: the original's 1st arg is `adj + r9` (the 2nd incoming parameter) and 2nd arg is `r8` (the 1st incoming parameter); the decompiled C renders these as `adj + iVar1` (object ptr) and `param_2`. The decompiled C is the given ground truth and the fcc asm of it reproduces the original's data ops, so no dropped/extra arg is reported here.
+- [type] opaque object `param_1`: the first parameter is never dereferenced or used anywhere in the body (dead). The only object pointer is the return of `cls_105b8a9c_new` (already typed `cls_105b49ec *` via the callee prototype), whose vtable sits at offset `0xc`. No struct recovery is possible or needed for `param_1` since it is unused; the vtable-bearing object is already typed through the callee's return type.

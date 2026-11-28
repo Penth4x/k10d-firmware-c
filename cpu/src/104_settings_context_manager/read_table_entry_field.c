@@ -14,15 +14,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_table_entry_field(void *table_base,int entry_index)
+uint32_t read_table_entry_field(void *entry_table,int index)
 
 {
-  char *entry_ptr;
-  uint32_t field_value;
+  char *entry;
+  uint32_t value;
 
-  field_value = 0;
-  if ((entry_index < 0x100) && (entry_ptr = (char *)(entry_index * 0xc + (int)table_base), *entry_ptr != '\0')) {
-    field_value = *(uint32_t *)(entry_ptr + 8);
+  value = 0;
+  if ((index < 0x100) && (entry = (char *)entry_table + index * 0xc, *entry != '\0')) {
+    value = *(uint32_t *)(entry + 8);
   }
-  return field_value;
+  return value;
 }
