@@ -18,11 +18,11 @@
 uint32_t irq_dispatch_prologue(void)
 
 {
-  /* Lazy-init guard: word at 0x8001ded8 is the "already initialized" flag */
+  /* Lazy singleton: first caller zeroes the 12-word state block and links the node */
   if (_DAT_8001ded8/*SDRAM*/ == 0) {
     _DAT_8001ded8/*SDRAM*/ = 1;
     zero_initialize_twelve_words(0x8001ded4/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x8000fc40/*SDRAM*/);
+    prepend_to_singly_linked_list((uint32_t *)0x8000fc40/*SDRAM*/);
   }
   return 0x8001ded4/*SDRAM*/;
 }

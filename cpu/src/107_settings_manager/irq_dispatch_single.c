@@ -16,14 +16,11 @@
 #include "funcs.h"
 
 int irq_dispatch_single(int irq_index)
-
 {
-  int *handler_obj;
-
-  handler_obj = *(int **)(irq_index * 4 + -0x7ffe21d8);
-  if (handler_obj != (int *)0x0) {
-    irq_index = (((vtbl_entry*)(*handler_obj))[2].fn)((int)((vtbl_entry*)(*handler_obj))[2].adj + (int)handler_obj,irq_index,0)
-    ;
-  }
-  return irq_index;
+    int *handler_obj = *(int **)(0x8001de28 + irq_index * 4);
+    if (handler_obj != NULL) {
+        vtbl_entry *vt = (vtbl_entry *)*handler_obj;
+        irq_index = vt[2].fn((int)(vt[2].adj + (int)handler_obj), irq_index, 0);
+    }
+    return irq_index;
 }

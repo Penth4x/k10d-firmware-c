@@ -8,36 +8,35 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int alloc_and_init_lens_fw_buffer(int buffer_ptr,int entry_count,int entry_stride,code *init_fn,code *alloc_fn,int use_custom_alloc)
+int alloc_and_init_lens_fw_buffer(int buf_addr,int entry_count,int entry_stride,code *init_fn,code *alloc_fn,int use_custom_alloc)
 
 {
-  int cur_ptr;
-  int loop_idx;
+  int alloc_size;
+  int i;
 
-  if ((buffer_ptr == 0) || (use_custom_alloc != 0)) {
-    if (buffer_ptr == 0) {
-      cur_ptr = entry_count * entry_stride + _DAT_80014a74/*SDRAM*/;
+  if ((buf_addr == 0) || (use_custom_alloc != 0)) {
+    if (buf_addr == 0) {
+      alloc_size = entry_count * entry_stride + _DAT_80014a74/*SDRAM*/;
       if (alloc_fn == (code *)0x0) {
-        buffer_ptr = heap_alloc_2(cur_ptr);
+        buf_addr = heap_alloc_2(alloc_size);
       }
       else {
-        buffer_ptr = (*alloc_fn)(cur_ptr);
+        buf_addr = (*alloc_fn)(alloc_size);
       }
-      if (buffer_ptr != 0) {
-        buffer_ptr = buffer_ptr + _DAT_80014a74/*SDRAM*/;
+      if (buf_addr != 0) {
+        buf_addr = buf_addr + _DAT_80014a74/*SDRAM*/;
       }
-      if (buffer_ptr == 0) {
+      if (buf_addr == 0) {
         return 0;
       }
     }
-    *(int *)(buffer_ptr - _DAT_80014a74/*SDRAM*/) = entry_count;
+    *(int *)(buf_addr - _DAT_80014a74/*SDRAM*/) = entry_count;
   }
-  if ((init_fn != (code *)0x0) && (loop_idx = 0, cur_ptr = buffer_ptr, 0 < entry_count)) {
+  if ((init_fn != (code *)0x0) && (i = 0, 0 < entry_count)) {
     do {
-      (*init_fn)(cur_ptr);
-      loop_idx = loop_idx + 1;
-      cur_ptr = cur_ptr + entry_stride;
-    } while (loop_idx < entry_count);
+      (*init_fn)(buf_addr + i * entry_stride);
+      i = i + 1;
+    } while (i < entry_count);
   }
-  return buffer_ptr;
+  return buf_addr;
 }

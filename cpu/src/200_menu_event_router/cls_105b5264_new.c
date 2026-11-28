@@ -14,10 +14,8 @@
 void cls_105b5264_new(cls_105b5264 *obj)
 
 {
-  /* If obj is already non-NULL, skip allocation; otherwise heap_alloc(4) in the
-     delay-slot arg, then re-check for NULL.  On success, stamp the vtable. */
-  if ((obj != (cls_105b5264 *)0x0) ||
-     (obj = (cls_105b5264 *)heap_alloc((void *)4), obj != (cls_105b5264 *)0x0)) {
+  if ((obj != 0) ||
+     (obj = (cls_105b5264 *)heap_alloc((void *)4), obj != 0)) {
     obj->field_0x0 = (uint32_t)&DAT_105b5264/*ROM*/;
   }
   return;

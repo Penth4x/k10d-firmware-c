@@ -15,48 +15,64 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t grow_dynamic_buffer_1045cb38(int *param_1,uint32_t *param_2,uint32_t *param_3)
-
+uint32_t grow_dynamic_buffer_1045cb38(int *buf, uint32_t *end_ptr, uint32_t *aux)
 {
   uint32_t *new_base;
-  int grow_size;
-  int vtbl_ptr;
+  int grow_words;
+  int vtbl;
 
-  new_base = (uint32_t *)param_1[1];
-  if ((int)(((uint)(param_1[2] - (int)new_base >> 1) >> 0x1e) + (param_1[2] - (int)new_base)) >> 2 < 1)
+  new_base = (uint32_t *)buf[1];
+
+  /* (buf[2] - buf[1]) / 4 with truncation toward zero; branch if >= 1 word */
+  if ((int)(((uint)((buf[2] - (int)new_base) >> 1) >> 0x1e) + (buf[2] - (int)new_base)) >> 2 < 1)
   {
-    grow_size = ((int)(((uint)((int)new_base - *param_1 >> 1) >> 0x1e) + ((int)new_base - *param_1)) >> 2)
-                << 1;
-    if (grow_size == 0) {
-      grow_size = 1;
+    /* grow_words = ((buf[1] - *buf) / 4) * 2, minimum 1 */
+    grow_words = ((int)(((uint)((int)new_base - *buf >> 1) >> 0x1e) + ((int)new_base - *buf)) >> 2)
+                 << 1;
+    if (grow_words == 0) {
+      grow_words = 1;
     }
-    vtbl_ptr = *(int *)param_1[3];
+
+    /* virtual call: allocator->alloc(grow_words) via vtable entry[2] */
+    vtbl = *(int *)buf[3];
     new_base = (uint32_t *)
-               (((vtbl_entry*)(vtbl_ptr))[2].fn)(param_1[3] + (int)((vtbl_entry*)(vtbl_ptr))[2].adj,grow_size);
+               (((vtbl_entry *)vtbl)[2].fn)(buf[3] + (int)((vtbl_entry *)vtbl)[2].adj, grow_words);
     if (new_base == (uint32_t *)0x0) {
       return 0;
     }
-    copy_word_array_1045cd06(param_1,(uint32_t *)*param_1,param_2,new_base);
-    copy_word_array_1045cd46(param_1,(uint32_t *)
-                         ((((uint)((int)param_2 - *param_1 >> 1) >> 0x1e) +
-                           ((int)param_2 - *param_1) & 0xfffffffc) + (int)new_base),1,param_3);
-    copy_word_array_1045cd06(param_1,param_2,(uint32_t *)param_1[1],
-                 (uint32_t *)
-                 ((int)new_base +
-                 (((uint)((int)param_2 - *param_1 >> 1) >> 0x1e) + ((int)param_2 - *param_1) &
+
+    /* copy old data: [old_base, end_ptr) -> new_base */
+    copy_word_array_1045cd06(buf, (uint32_t *)*buf, end_ptr, new_base);
+
+    /* copy aux word to new_base + aligned(end_ptr - old_base) */
+    copy_word_array_1045cd46(buf, (uint32_t *)
+                         ((((uint)((int)end_ptr - *buf >> 1) >> 0x1e) +
+                           ((int)end_ptr - *buf) & 0xfffffffc) + (int)new_base), 1, aux);
+
+    /* copy old end_ptr word to new_base + aligned(end_ptr - old_base) + 4 */
+    copy_word_array_1045cd06(buf, end_ptr, (uint32_t *)buf[1],
+                 (uint32_t *)((int)new_base +
+                 (((uint)((int)end_ptr - *buf >> 1) >> 0x1e) + ((int)end_ptr - *buf) &
                  0xfffffffc) + 4));
-    zero_memory_range(param_1,(uint32_t *)*param_1,(uint32_t *)param_1[1]);
-    vtbl_ptr = *(int *)param_1[3];
-    (((vtbl_entry*)(vtbl_ptr))[3].fn)(param_1[3] + (int)((vtbl_entry*)(vtbl_ptr))[3].adj,*param_1);
-    param_1[2] = (int)(new_base + grow_size);
-    param_1[1] = (int)(new_base + ((int)(((uint)(param_1[1] - *param_1 >> 1) >> 0x1e) +
-                                      (param_1[1] - *param_1)) >> 2) + 1);
-    *param_1 = (int)new_base;
+
+    /* zero the old buffer region */
+    zero_memory_range(buf, (uint32_t *)*buf, (uint32_t *)buf[1]);
+
+    /* virtual call: allocator->free(old_base) via vtable entry[3] */
+    vtbl = *(int *)buf[3];
+    (((vtbl_entry *)vtbl)[3].fn)(buf[3] + (int)((vtbl_entry *)vtbl)[3].adj, *buf);
+
+    /* update descriptor: end = new_base + grow_words, base = new_base + old_size/4 + 1 */
+    buf[2] = (int)(new_base + grow_words);
+    buf[1] = (int)(new_base + ((int)(((uint)(buf[1] - *buf >> 1) >> 0x1e) +
+                                      (buf[1] - *buf)) >> 2) + 1);
+    *buf = (int)new_base;
   }
   else {
-    memmove_downward(param_1,(int)param_2,new_base,(int)(param_2 + 1));
-    copy_word_array_1045cd46(param_1,param_2,1,param_3);
-    param_1[1] = param_1[1] + 4;
+    /* compact: shift data down, advance end_ptr by one word */
+    memmove_downward(buf, (int)end_ptr, new_base, (int)(end_ptr + 1));
+    copy_word_array_1045cd46(buf, end_ptr, 1, aux);
+    buf[1] = buf[1] + 4;
   }
   return 1;
 }
