@@ -14,27 +14,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t * cpucom_request_clone(uint8_t *ctx_ptr,int buf_size)
+uint8_t * cpucom_request_clone(uint8_t *req_ctx, int data_size)
 
 {
-  uint32_t data_buf;
+  uint32_t data_buf_ptr;
 
-  /* If ctx_ptr is already valid, use it; otherwise allocate a 0x18-byte context. */
-  if ((ctx_ptr != (uint8_t *)0x0) ||
-     (ctx_ptr = (uint8_t *)heap_alloc((void *)0x18), ctx_ptr != (uint8_t *)0x0)) {
+  /* If req_ctx is already valid, use it; otherwise allocate a 0x18-byte context. */
+  if ((req_ctx != (uint8_t *)0x0) ||
+     (req_ctx = (uint8_t *)heap_alloc((void *)0x18), req_ctx != (uint8_t *)0x0)) {
     /* Zero the context fields: byte at 0, words at 4, 8, 0x10, 0x14. */
-    *ctx_ptr = 0;
-    *(uint32_t *)(ctx_ptr + 4) = 0;
-    *(uint32_t *)(ctx_ptr + 8) = 0;
+    req_ctx[0] = 0;
+    *(uint32_t *)(req_ctx + 4) = 0;
+    *(uint32_t *)(req_ctx + 8) = 0;
     /* Store the requested buffer size at offset 0xc. */
-    *(int *)(ctx_ptr + 0xc) = buf_size;
-    *(uint32_t *)(ctx_ptr + 0x10) = 0;
-    *(uint32_t *)(ctx_ptr + 0x14) = 0;
+    *(int *)(req_ctx + 0xc) = data_size;
+    *(uint32_t *)(req_ctx + 0x10) = 0;
+    *(uint32_t *)(req_ctx + 0x14) = 0;
     /* If a data buffer was requested, allocate it and store the pointer at offset 4. */
-    if (buf_size != 0) {
-      data_buf = heap_alloc_2(buf_size);
-      *(uint32_t *)(ctx_ptr + 4) = data_buf;
+    if (data_size != 0) {
+      data_buf_ptr = heap_alloc_2(data_size);
+      *(uint32_t *)(req_ctx + 4) = data_buf_ptr;
     }
   }
-  return ctx_ptr;
+  return req_ctx;
 }

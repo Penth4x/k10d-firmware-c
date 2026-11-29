@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_second_word_of_struct(void *struct_ptr)
+uint32_t get_second_word_of_struct(uint32_t *struct_ptr)
 
 {
-  /* r13 = 4; ret:d with delay-slot ld @(r13,r4),r4 → return *(base + 4) */
-  return *(uint32_t *)((int)struct_ptr + 4);
+  /* second 32-bit word of the struct (base + 4) */
+  return struct_ptr[1];
 }

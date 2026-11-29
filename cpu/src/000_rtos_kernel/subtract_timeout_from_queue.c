@@ -17,50 +17,48 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void subtract_timeout_from_queue(int timeout_delta)
+void subtract_timeout_from_queue(int delta_ticks)
 
 {
-  int entry_offset;
-  short next_idx;
-  int entry_idx;
+  int prev_entry_idx;
+  short next_entry_idx;
+  int cur_entry_idx;
   short new_entry_idx;
-  int removed_idx;
-  int head_timeout;
+  int cur_timeout;
 
-  removed_idx = -1;
-  next_idx = _DAT_6a0036c4;
+  prev_entry_idx = -1;
+  next_entry_idx = _DAT_6a0036c4;
   do {
-    entry_idx = (int)next_idx;
-    if (entry_idx == -1) {
+    cur_entry_idx = (int)next_entry_idx;
+    if (cur_entry_idx == -1) {
 LAB_1000fd6a:
-      if (entry_idx == -1) {
+      if (cur_entry_idx == -1) {
         _DAT_6a0036c6 = _DAT_6a003758;
       }
       else {
-        *(short *)(entry_idx * 0x44 + 0x6a001bee) = _DAT_6a003758;
+        *(short *)(cur_entry_idx * 0x44 + 0x6a001bee) = _DAT_6a003758;
       }
-      if (removed_idx == -1) {
+      if (prev_entry_idx == -1) {
         _DAT_6a0036c4 = _DAT_6a003758;
       }
       else {
-        *(short *)(removed_idx * 0x44 + 0x6a001bec) = _DAT_6a003758;
+        *(short *)(prev_entry_idx * 0x44 + 0x6a001bec) = _DAT_6a003758;
       }
       new_entry_idx = _DAT_6a003758;
-      entry_idx = (int)_DAT_6a003758;
-      *(short *)(_DAT_6a003758 * 0x44 + 0x6a001bec) = next_idx;
-      *(short *)(entry_idx * 0x44 + 0x6a001bee) = (short)removed_idx;
-      *(int *)(new_entry_idx * 0x44 + 0x6a001c1c) = timeout_delta;
+      cur_entry_idx = (int)_DAT_6a003758;
+      *(short *)(_DAT_6a003758 * 0x44 + 0x6a001bec) = next_entry_idx;
+      *(short *)(cur_entry_idx * 0x44 + 0x6a001bee) = (short)prev_entry_idx;
+      *(int *)(new_entry_idx * 0x44 + 0x6a001c1c) = delta_ticks;
       return;
     }
-    entry_offset = entry_idx * 0x44;
-    head_timeout = *(int *)(entry_offset + 0x6a001c1c);
-    if (timeout_delta < head_timeout) {
-      removed_idx = (int)*(short *)(entry_offset + 0x6a001bee);
-      *(int *)(entry_offset + 0x6a001c1c) = head_timeout - timeout_delta;
+    cur_timeout = *(int *)(cur_entry_idx * 0x44 + 0x6a001c1c);
+    if (delta_ticks < cur_timeout) {
+      prev_entry_idx = (int)*(short *)(cur_entry_idx * 0x44 + 0x6a001bee);
+      *(int *)(cur_entry_idx * 0x44 + 0x6a001c1c) = cur_timeout - delta_ticks;
       goto LAB_1000fd6a;
     }
-    next_idx = *(short *)(entry_offset + 0x6a001bec);
-    timeout_delta = timeout_delta - head_timeout;
-    removed_idx = entry_idx;
+    next_entry_idx = *(short *)(cur_entry_idx * 0x44 + 0x6a001bec);
+    delta_ticks = delta_ticks - cur_timeout;
+    prev_entry_idx = cur_entry_idx;
   } while( true );
 }

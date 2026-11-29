@@ -16,7 +16,9 @@
 void act_tsk(int task_index, uint32_t status)
 
 {
+  /* TCB table base: word at [base + index*4] is the TCB pointer for this task */
   act_tsk_framewrite(*(int *)(&DAT_6a0018c0 + task_index * 4), status);
+  /* second status field: word at [0x6a003778 + index*4] */
   store_word_to_pointer_1000d41a((uint32_t *)(task_index * 4 + 0x6a003778), status);
   return;
 }

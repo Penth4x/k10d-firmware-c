@@ -14,9 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void act_tsk_framewrite(int tcb_ptr, uint32_t value)
+void act_tsk_framewrite(int tcb, uint32_t status)
 
 {
-  *(uint32_t *)(tcb_ptr + 0x24) = value;
+  *(uint32_t *)(tcb + 0x24) = status;
   return;
 }

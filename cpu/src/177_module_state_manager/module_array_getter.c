@@ -18,11 +18,10 @@
 
 /* Module array getter: bounds idx<=0x1e, returns [base+idx*4]. Used with SR-driver array. */
 
-uint32_t module_array_getter(void *param_1,int param_2)
-
+uint32_t module_array_getter(cls_105ab8ac *obj, int idx)
 {
-  if (0x1e < param_2) {
-    param_2 = 0x1e;
-  }
-  return *(uint32_t *)((int)param_1 + param_2 * 4 + 0x10);
+    if (0x1e < idx) {
+        idx = 0x1e;
+    }
+    return ((uint32_t *)obj)[idx + 4];
 }

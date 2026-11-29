@@ -11,12 +11,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_1059e478_new(uint32_t *obj_ptr)
+void cls_1059e478_new(uint32_t *vtbl_slot)
 
 {
-  if ((obj_ptr != (uint32_t *)0x0) ||
-     (obj_ptr = (uint32_t *)heap_alloc((void *)4), obj_ptr != (uint32_t *)0x0)) {
-    *obj_ptr = (uint32_t)&DAT_1059e478/*ROM*/;
-  }
-  return;
+    if ((vtbl_slot != NULL) ||
+        (vtbl_slot = (uint32_t *)heap_alloc((void *)4), vtbl_slot != NULL)) {
+        *vtbl_slot = (uint32_t)&DAT_1059e478; /* ROM vtable base */
+    }
+    return;
 }

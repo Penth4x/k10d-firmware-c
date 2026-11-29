@@ -6,21 +6,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_string_to_buffer(char *param_1,void *param_2)
+void copy_string_to_buffer(char *dest, void *src)
 
 {
-  char cVar1;
-  int iVar2;
-  
-  iVar2 = 0;
+  char ch;
+  int offset;
+
+  offset = 0;
   do {
-    cVar1 = *param_1;
-    param_1 = param_1 + (cVar1 != '\0');
-  } while (cVar1 != '\0');
+    ch = *dest;
+    dest = dest + (ch != '\0');
+  } while (ch != '\0');
   do {
-    cVar1 = *(char *)(iVar2 + (int)param_2);
-    param_1[iVar2] = cVar1;
-    iVar2 = iVar2 + 1;
-  } while (cVar1 != '\0');
+    ch = *(char *)(offset + (int)src);
+    dest[offset] = ch;
+    offset = offset + 1;
+  } while (ch != '\0');
   return;
 }

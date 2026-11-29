@@ -19,39 +19,39 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void ready_list_unlink(short task_idx)
+void ready_list_unlink(short task_index)
 
 {
-  short prev_idx;
-  short next_idx;
-  int priority;
-  uint pri_minus1;
-  uint bitmap_word;
-  int tcb_offset;
+  short prev_task;
+  short next_task;
+  int task_priority;
+  uint priority_slot;
+  uint ready_word;
+  int tcb_byte_offset;
 
-  tcb_offset = task_idx * 0x44;
-  priority = (int)*(short *)(tcb_offset + 0x6a001c00);
-  prev_idx = *(short *)(tcb_offset + 0x6a001be8);
-  next_idx = *(short *)(tcb_offset + 0x6a001bea);
-  if (prev_idx == -1) {
-    *(short *)((priority + -1) * 4 + 0x6a0036d2) = next_idx;
+  tcb_byte_offset = task_index * 0x44;
+  task_priority = (int)*(short *)(tcb_byte_offset + 0x6a001c00);
+  prev_task = *(short *)(tcb_byte_offset + 0x6a001be8);
+  next_task = *(short *)(tcb_byte_offset + 0x6a001bea);
+  if (prev_task == -1) {
+    *(short *)((task_priority + -1) * 4 + 0x6a0036d2) = next_task;
   }
   else {
-    *(short *)(prev_idx * 0x44 + 0x6a001bea) = next_idx;
+    *(short *)(prev_task * 0x44 + 0x6a001bea) = next_task;
   }
-  if (next_idx == -1) {
-    *(short *)((priority + -1) * 4 + 0x6a0036d0) = prev_idx;
+  if (next_task == -1) {
+    *(short *)((task_priority + -1) * 4 + 0x6a0036d0) = prev_task;
   }
   else {
-    *(short *)(next_idx * 0x44 + 0x6a001be8) = prev_idx;
+    *(short *)(next_task * 0x44 + 0x6a001be8) = prev_task;
   }
-  pri_minus1 = priority - 1;
-  if (*(short *)(pri_minus1 * 4 + 0x6a0036d2) == -1) {
-    tcb_offset = ((int)pri_minus1 >> 5) * 4;
-    bitmap_word = *(uint *)(tcb_offset + 0x6a003750) & (0x80000000U >> (pri_minus1 & 0x1f) ^ 0xffffffff);
-    *(uint *)(tcb_offset + 0x6a003750) = bitmap_word;
-    if (bitmap_word == 0) {
-      _DAT_6a003754 = _DAT_6a003754 & (0x80000000U >> ((int)pri_minus1 >> 5 & 0x1fU) ^ 0xffffffff);
+  priority_slot = task_priority - 1;
+  if (*(short *)(priority_slot * 4 + 0x6a0036d2) == -1) {
+    tcb_byte_offset = ((int)priority_slot >> 5) * 4;
+    ready_word = *(uint *)(tcb_byte_offset + 0x6a003750) & (0x80000000U >> (priority_slot & 0x1f) ^ 0xffffffff);
+    *(uint *)(tcb_byte_offset + 0x6a003750) = ready_word;
+    if (ready_word == 0) {
+      _DAT_6a003754 = _DAT_6a003754 & (0x80000000U >> ((int)priority_slot >> 5 & 0x1fU) ^ 0xffffffff);
     }
   }
   reschedule_raise_dicr();

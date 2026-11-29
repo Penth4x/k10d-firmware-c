@@ -17,22 +17,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_flag2_with_notify(void *param_1)
+void clear_flag2_with_notify(void *obj)
 
 {
-                    /* Purpose: Clear flag2 with notification. Clears bit in [obj+0x24] using mask
-                       [obj+0x1c], copies to [obj+0x14], calls FUN_10459d74/d88 (notify) if
-                       [obj+0x20] non-null.
-                       Params: param_1 = object pointer.
-                       Returns: void. */
-  if (*(int *)((int)param_1 + 0x20) != 0) {
-    call_kernel_with_short_id(*(uint32_t **)((int)param_1 + 0x20));
+  if (*(int *)((int)obj + 0x20) != 0) {
+    call_kernel_with_short_id(*(uint32_t **)((int)obj + 0x20));
   }
-  **(byte **)((int)param_1 + 0x24) =
-       **(byte **)((int)param_1 + 0x24) & (*(byte *)((int)param_1 + 0x1c) ^ 0xff);
-  **(uint8_t **)((int)param_1 + 0x14) = **(uint8_t **)((int)param_1 + 0x24);
-  if (*(int *)((int)param_1 + 0x20) != 0) {
-    check_kernel_call_success_10459d88(*(uint32_t **)((int)param_1 + 0x20));
+  **(byte **)((int)obj + 0x24) =
+       **(byte **)((int)obj + 0x24) & (*(byte *)((int)obj + 0x1c) ^ 0xff);
+  **(uint8_t **)((int)obj + 0x14) = **(uint8_t **)((int)obj + 0x24);
+  if (*(int *)((int)obj + 0x20) != 0) {
+    check_kernel_call_success_10459d88(*(uint32_t **)((int)obj + 0x20));
   }
-  return;
 }
