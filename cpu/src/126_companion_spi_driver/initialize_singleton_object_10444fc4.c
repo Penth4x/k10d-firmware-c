@@ -17,8 +17,8 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t initialize_singleton_object_10444fc4(void)
-
 {
+  /* Lazy-init guard: first caller constructs the singleton and links it into the list. */
   if (_DAT_8002ef94/*SDRAM*/ == 0) {
     _DAT_8002ef94/*SDRAM*/ = 1;
     cls_105a1698_new((cls_105a1698 *)0x8002ef8c/*SDRAM*/);

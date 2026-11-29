@@ -9,7 +9,6 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t get_or_init_singleton_object_10444792(void)
-
 {
   if (_DAT_8002ef88/*SDRAM*/ == 0) {
     _DAT_8002ef88/*SDRAM*/ = 1;
