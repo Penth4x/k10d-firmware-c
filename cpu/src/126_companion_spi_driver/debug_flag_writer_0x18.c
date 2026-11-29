@@ -13,8 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool debug_flag_writer_0x18(void *param_1)
+bool debug_flag_writer_0x18(uint32_t *obj)
 
 {
-  return *(int *)((int)param_1 + 0x18) == 0x5aa5a55a;
+  /* obj[6] is the 32-bit word at byte offset 0x18 (6 * sizeof(uint32_t) = 0x18) */
+  return obj[6] == 0x5aa5a55a;
 }

@@ -13,9 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_callback_at_offset_0x10(void *param_1)
+void invoke_callback_at_offset_0x10(void *subobj)
 
 {
-  set_flag3_with_notify(*(void **)((int)param_1 + 0x10));
+  void *callback = *(void **)((int)subobj + 0x10);
+  set_flag3_with_notify(callback);
   return;
 }

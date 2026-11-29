@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_low_bit_at_offset_0x20(void *param_1)
+void clear_low_bit_at_offset_0x20(void *dev)
 
 {
-  **(ushort **)((int)param_1 + 0x20) = **(ushort **)((int)param_1 + 0x20) & 0xfffe;
-  return;
+  ushort *reg_ptr = *(ushort **)((int)dev + 0x20);
+  *reg_ptr &= 0xfffe;
 }

@@ -19,10 +19,10 @@
 #include "funcs.h"
 
 /* Register-framework enqueue (internal command bus; interval engine + AE writers use it).
-   param_2 -> r5 (message payload), param_3 -> r6 (message code). */
+   payload -> r5 (message payload), priority -> r6 (message code). */
 
-int reg_framework_send(int param_1, void *param_2, uint32_t param_3)
+int reg_framework_send(int ctx, void *payload, uint32_t priority)
 
 {
-  return mbx_send_message((uint32_t *)(param_1 + 0x14), param_2, param_3);
+  return mbx_send_message((uint32_t *)(ctx + 0x14), payload, priority);
 }

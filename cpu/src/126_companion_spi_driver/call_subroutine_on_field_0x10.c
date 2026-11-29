@@ -14,9 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_on_field_0x10(void *param_1)
+void call_subroutine_on_field_0x10(void *subobj)
 
 {
-  clear_flag3_with_notify(*(void **)((int)param_1 + 0x10));
+  clear_flag3_with_notify(*(void **)((int)subobj + 0x10));
   return;
 }

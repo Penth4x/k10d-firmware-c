@@ -6,8 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_magic_at_offset_0x10(void *param_1)
+bool check_magic_at_offset_0x10(void *obj)
 
 {
-  return *(int *)((int)param_1 + 0x10) == 0x5aa5a55a;
+  /* word at byte offset 0x10 of obj; true when it holds the 0x5AA5A55A magic */
+  int word_at_0x10 = *(int *)((int)obj + 0x10);
+  return word_at_0x10 == 0x5aa5a55a;
 }

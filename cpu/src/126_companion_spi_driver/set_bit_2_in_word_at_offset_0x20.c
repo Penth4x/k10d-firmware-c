@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_bit_2_in_word_at_offset_0x20(void *param_1)
+void set_bit_2_in_word_at_offset_0x20(void *obj)
 
 {
-  **(ushort **)((int)param_1 + 0x20) = **(ushort **)((int)param_1 + 0x20) | 4;
+  ushort *word_ptr = *(ushort **)((int)obj + 0x20);
+  *word_ptr = *word_ptr | 4;
   return;
 }

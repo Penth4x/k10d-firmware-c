@@ -12,9 +12,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_word_to_pointer_1045bd48(uint32_t *param_1,uint32_t param_2)
+void store_word_to_pointer_1045bd48(uint32_t *dest,uint32_t value)
 
 {
-  *param_1 = param_2;
+  *dest = value;
   return;
 }

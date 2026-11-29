@@ -710,3 +710,39 @@ No width, offset, ordering, or sign-extension divergence.
 ## check_magic_at_offset_0xc  (`cpu/src/126_companion_spi_driver/check_magic_at_offset_0xc.c`)
 - none
 - [type] opaque object param_1: field at 0xc dereferenced (32-bit word compared against magic 0x5aa5a55a) but no struct type; no vtable to identify the class — recover by finding the struct whose `field_0x0c` is initialized to 0x5aa5a55a (the magic word this predicate tests), or by typing the caller arguments (all currently `void*`, so the magic constant is the best clue).
+
+## check_magic_at_offset_0x10  (`cpu/src/126_companion_spi_driver/check_magic_at_offset_0x10.c`)
+- none
+- [type] opaque object param_1: field at 0x10 (word compared against magic 0x5AA5A55A) dereferenced but no struct type; no vtable in this function, so recover via the callers — `debug_flag_reader_0x10`, `check_object_flag_at_offset_0x1c`, `collect_four_boolean_flags`, `copy_sr_debug_flags_to_struct` all pass `void*`/`int`, and one call site passes `*(void **)(param_1 + 0x1c)`, so the object is also a pointer field at +0x1c of another opaque object; name the struct that owns the 0x5AA5A55A magic word at +0x10 (companion-SPI driver's descriptor/sensor block) and retype both the parameter and the +0x1c field.
+
+## debug_flag_writer_0x18  (`cpu/src/126_companion_spi_driver/debug_flag_writer_0x18.c`)
+- none
+- [type] opaque object `param_1`: field at offset 0x18 (a 32-bit word) is dereferenced and compared to the magic `0x5aa5a55a`, but `param_1` is a bare `void*` with no identifiable class. Recovery: the constant `0x5aa5a55a` at offset 0x18 is a type tag; the caller `release_object_at_offset_0x1c_1046d800` obtains this pointer via `*(void **)(param_1 + 0x1c)`, so the parent object carries a pointer field at 0x1c. No vtable is present in this function, so the class must be identified from the caller's context or by locating where `0x5aa5a55a` is written (an init/constructor that stamps the tag at offset 0x18).
+
+## clear_low_bit_at_offset_0x20  (`cpu/src/126_companion_spi_driver/clear_low_bit_at_offset_0x20.c`)
+- [type] opaque object `param_1`: field at 0x20 (a `ushort*`) dereferenced but no struct type; callers pass `*(void **)((int)obj + 0xc)` so the parent object's field at 0xc is this pointer — recover the parent struct type (unit `126_companion_spi_driver` suggests an SPI device descriptor) to name the 0x20 field and retype the parameter.
+- none (no B-NN bug-class hits: the C's `& 0xfffe` on a `ushort` lvalue is equivalent to the asm's `lduh`/`extsb #0xfe`/`and`/`sth` sequence; the `(int)param_1 + 0x20` byte offset matches the unscaled `ld @(r13,r4)` with `r13=0x20`; no calls, no loops, no vtable, no scaling traps)
+
+## store_word_to_pointer_1045bd48  (`cpu/src/129_settings_pair_manager/store_word_to_pointer_1045bd48.c`)
+- none
+
+The original is a single delayed-return with a word store in its delay slot: `st r5,@r4` (32-bit store of the 2nd arg `r5` to the address in the 1st arg `r4`) then `ret:d`. The decompiled C `*param_1 = param_2;` is a faithful 32-bit store of the second argument through the first, and the fcc output (`RET:D` / `ST R5,@R4`) is byte-identical to the original. No width, offset, sign-extension, or control-flow divergence.
+
+## store_value_to_pointer_1045c510  (`cpu/src/129_settings_pair_manager/store_value_to_pointer_1045c510.c`)
+- none
+
+The original is exactly two instructions: `st r5,@r4` (delay slot of `ret:d`), i.e. a 32-bit word store of the 2nd argument (r5) to the address in the 1st argument (r4), then return. The decompiled C `*param_1 = param_2;` is a 32-bit store of the same value to the same address, and the fcc output (`RET:D` / `ST R5,@R4`) is byte-for-byte the same data operation. Width (word `st`), offset (none), and control flow all match; no bug-class hit, no opaque object.
+
+## init_timeout_queue_node  (`cpu/src/000_rtos_kernel/init_timeout_queue_node.c`)
+- [none] The `lsr #2` (delay slot of `bne:d` at 0x1000f844) followed by `lsl #2` (at 0x1000f894) on r0 is functionally equivalent to `& 0xfffffffc` for all realistic values in this timeout-queue context (product of two small kernel fields). The C's `uVar4 * iVar2 & 0xfffffffc` is a faithful rendering; the only theoretical divergence (bits 30–31 zeroed by the shift pair vs. preserved by the mask) cannot occur with the small integer values this kernel passes.
+- [type] opaque object `param_2`: fields at offsets 0 (halfword), 4 (word), 8 (word), 12 (word) dereferenced but no struct type; the caller `allocate_kernel_task_slot_1000d89c` passes `param_1` typed `ushort *` — the struct is likely a small kernel task-descriptor or timer-request record (4 words + 1 halfword = 20 bytes). Recover by inspecting the allocation site in `allocate_kernel_task_slot_1000d89c` and any other callers that fill the same buffer.
+- [type] opaque object `param_3`: fields at offsets 0, 4, 8, 12 (all word) dereferenced; no struct type. The self-referencing pointer pattern at +0/+4 and the index at +12 identify this as a kernel timer/timeout node (µITRON-style `T_TMO` or equivalent). Recover from the kernel's timer-queue header or the struct that `allocate_kernel_task_slot_1000d89c` allocates for the third argument.
+
+## set_bit_2_in_word_at_offset_0x20  (`cpu/src/126_companion_spi_driver/set_bit_2_in_word_at_offset_0x20.c`)
+- [type] opaque object `param_1`: field at `0x20` (a `ushort*` to a 16-bit flag/status word) is dereferenced but no struct type is known; recover it from the callers, which pass it as `*(void **)((int)obj + 0x30)` / `*(void **)((int)obj + 0x18)` — i.e. it is a sub-object pointer whose containing struct has a `ushort*` field at `0x20` (no vtable visible, so cite the caller argument types).
+
+## call_subroutine_on_field_0x10  (`cpu/src/126_companion_spi_driver/call_subroutine_on_field_0x10.c`)
+- [type] opaque object `param_1`: field at offset 0x10 dereferenced (`*(void **)((int)param_1 + 0x10)`) but no struct type; the value is a pointer forwarded to `clear_flag3_with_notify`. Callers pass it as `*(void **)((int)obj + 0xc)` or `*(void **)((int)param_1 + 0x18)`, i.e. a sub-object pointer extracted from a parent. Recovery: identify the parent struct (the one with a pointer field at 0xc or 0x18) and the sub-object struct (which has a pointer field at 0x10 matching `clear_flag3_with_notify`'s parameter). No vtable is visible in this function itself (direct call, not dispatch), so the class must come from the caller-side struct definitions.
+
+## invoke_callback_at_offset_0x10  (`cpu/src/126_companion_spi_driver/invoke_callback_at_offset_0x10.c`)
+- [type] opaque object `param_1`: field at 0x10 dereferenced but no struct type; callers (`call_five_methods_on_object_field`, `dispatch_context_virtual_op`, `invoke_fourteen_helpers_on_subobject`) each extract a sub-object pointer from their own object at a different offset (0x30, 0xc, 0x18) and pass it here, where offset 0x10 of that sub-object holds a function pointer. No vtable is present (direct fixed-offset function pointer, not a vtable dispatch), so the class cannot be identified from a vtable address. Recovery: inspect the caller objects' struct definitions in structs.h — the sub-object type is whatever struct has a function-pointer field at offset 0x10 and is stored at offsets 0xc/0x18/0x30 in the caller's object.
