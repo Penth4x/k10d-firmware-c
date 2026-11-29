@@ -18,49 +18,50 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t initialize_0x80_byte_record(void *dest_string,void *src_data,uint32_t param_word,int *out_record_ptr)
+uint32_t initialize_0x80_byte_record(void *expected_name, void *payload_src,
+                                     uint32_t record_word, int *record_out)
 
 {
-  uint32_t ret_code;
-  int cmp_result;
-  char *record_ptr;
-  uint loop_idx;
-  int byte_offset;
-  uint first_non_one_idx;
+  uint32_t result;
+  int name_match;
+  char *rec;
+  uint slot;
+  int slot_off;
+  uint first_mismatch;
 
-  first_non_one_idx = 2;
+  first_mismatch = 2;
   if (_DAT_80014980/*SDRAM*/ == 0) {
-    ret_code = 0xfffffda7;
+    result = 0xfffffda7;
   }
   else {
-    loop_idx = 0;
-    byte_offset = 0;
+    slot = 0;
+    slot_off = 0;
     do {
-      record_ptr = (char *)((char*)_DAT_80014980/*SDRAM*/ + byte_offset);
-      *out_record_ptr = (int)record_ptr;
-      if (*record_ptr == '\x01') {
-        cmp_result = compare_null_terminated_strings(dest_string,record_ptr + 1);
-        if (cmp_result == 0) {
+      rec = (char *)((char *)_DAT_80014980/*SDRAM*/ + slot_off);
+      *record_out = (int)rec;
+      if (*rec == '\x01') {
+        name_match = compare_null_terminated_strings(expected_name, rec + 1);
+        if (name_match == 0) {
           return 0xfffffd9d;
         }
       }
-      else if (loop_idx < first_non_one_idx) {
-        first_non_one_idx = loop_idx;
+      else if (slot < first_mismatch) {
+        first_mismatch = slot;
       }
-      loop_idx = loop_idx + 1;
-      byte_offset = byte_offset + 0x80;
-    } while (loop_idx < 2);
-    if (first_non_one_idx == 2) {
-      ret_code = 0xfffffd9e;
+      slot = slot + 1;
+      slot_off = slot_off + 0x80;
+    } while (slot < 2);
+    if (first_mismatch == 2) {
+      result = 0xfffffd9e;
     }
     else {
-      *out_record_ptr = (uintptr_t)((char*)_DAT_80014980/*SDRAM*/ + first_non_one_idx * 0x80);
-      copy_null_terminated_string((void *)(*out_record_ptr + 1),dest_string);
-      *(short *)(*out_record_ptr + 10) = (short)first_non_one_idx;
-      memcpy_bytes((void *)(*out_record_ptr + 0x58),src_data,8);
-      *(uint32_t *)(*out_record_ptr + 0x60) = param_word;
-      ret_code = run_sequential_update_steps((char *)(*out_record_ptr));
+      *record_out = (uintptr_t)((char *)_DAT_80014980/*SDRAM*/ + first_mismatch * 0x80);
+      copy_null_terminated_string((void *)(*record_out + 1), expected_name);
+      *(short *)(*record_out + 10) = (short)first_mismatch;
+      memcpy_bytes((void *)(*record_out + 0x58), payload_src, 8);
+      *(uint32_t *)(*record_out + 0x60) = record_word;
+      result = run_sequential_update_steps((char *)(*record_out));
     }
   }
-  return ret_code;
+  return result;
 }

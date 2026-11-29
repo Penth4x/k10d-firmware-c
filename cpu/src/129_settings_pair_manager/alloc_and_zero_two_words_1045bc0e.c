@@ -6,15 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void alloc_and_zero_two_words_1045bc0e(uint32_t *buffer)
+void alloc_and_zero_two_words_1045bc0e(uint32_t *pair_buf)
 
 {
-  /* If buffer is already non-null, use it; otherwise allocate 8 bytes.
+  /* If pair_buf is already non-null, use it; otherwise allocate 8 bytes.
    * Then zero both 32-bit words of the pair. */
-  if ((buffer != (uint32_t *)0x0) ||
-     (buffer = (uint32_t *)heap_alloc((void *)8), buffer != (uint32_t *)0x0)) {
-    *buffer = 0;
-    buffer[1] = 0;
+  if ((pair_buf != (uint32_t *)0x0) ||
+     (pair_buf = (uint32_t *)heap_alloc((void *)8), pair_buf != (uint32_t *)0x0)) {
+    *pair_buf = 0;
+    pair_buf[1] = 0;
   }
   return;
 }

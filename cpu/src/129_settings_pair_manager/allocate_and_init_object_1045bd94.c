@@ -15,20 +15,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-int allocate_and_init_object_1045bd94(uint32_t *obj_ptr,int field_a,int field_b,int field_c,int field_d)
+int allocate_and_init_object_1045bd94(uint32_t *obj,int field_a,int field_b,int field_c,int field_d)
 
 {
-  uint32_t *obj_ptr_plus_two;
+  uint32_t *obj_second_half;
 
-  if ((obj_ptr != (uint32_t *)0x0) ||
-     (obj_ptr = (uint32_t *)heap_alloc((void *)0x10), obj_ptr != (uint32_t *)0x0)) {
-    alloc_and_zero_two_words_1045bc0e(obj_ptr);
-    obj_ptr_plus_two = obj_ptr + 2;
-    alloc_and_zero_two_words_1045c3bc(obj_ptr_plus_two);
-    store_word_to_pointer_1045bd48(obj_ptr,field_a);
-    write_field_at_offset_four_1045bd50(obj_ptr,field_b);
-    store_value_to_pointer_1045c510(obj_ptr_plus_two,field_c - field_a);
-    write_field_at_offset_four_1045c518(obj_ptr_plus_two,field_d - field_b);
+  if ((obj != (uint32_t *)0x0) ||
+     (obj = (uint32_t *)heap_alloc((void *)0x10), obj != (uint32_t *)0x0)) {
+    alloc_and_zero_two_words_1045bc0e(obj);
+    obj_second_half = obj + 2;
+    alloc_and_zero_two_words_1045c3bc(obj_second_half);
+    store_word_to_pointer_1045bd48(obj,field_a);
+    write_field_at_offset_four_1045bd50(obj,field_b);
+    store_value_to_pointer_1045c510(obj_second_half,field_c - field_a);
+    write_field_at_offset_four_1045c518(obj_second_half,field_d - field_b);
   }
-  return (int)obj_ptr;
+  return (int)obj;
 }

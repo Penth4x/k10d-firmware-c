@@ -14,9 +14,10 @@
 void cls_1059e490_new(cls_1059e490 *obj)
 
 {
-  if ((obj != (cls_1059e490 *)0x0) ||
-     (obj = (cls_1059e490 *)heap_alloc((void *)4), obj != (cls_1059e490 *)0x0)) {
+  /* If obj is already valid, use it; otherwise allocate a 4-byte object.
+     In either case, stamp the vtable pointer into the object header. */
+  if (obj != NULL ||
+      (obj = (cls_1059e490 *)heap_alloc((void *)4), obj != NULL)) {
     obj->field_0x0 = (uint32_t)&DAT_1059e490/*ROM*/;
   }
-  return;
 }

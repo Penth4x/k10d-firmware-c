@@ -16,9 +16,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void send_mailbox_message(int *mailbox)
+void send_mailbox_message(int *mailbox_id)
 
 {
-  send_or_create_mailbox_message(mailbox,0,2,3);
+  send_or_create_mailbox_message(mailbox_id, 0, 2, 3);
   return;
 }

@@ -14,25 +14,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t allocate_free_slot_in_table_1045e7f2(void *unused_base, int slot_group, uint32_t slot_value)
+uint32_t allocate_free_slot_in_table_1045e7f2(void *table_base, int group, uint32_t value)
 
 {
-  int scan_offset;
-  int slot_index;
-  int group_base_offset;
+  uint32_t *slots;
+  int slot;
 
-  if (slot_group < 0x19) {
-    slot_index = 0;
-    group_base_offset = slot_group * 0x10;
-    scan_offset = group_base_offset;
-    do {
-      if (*(int *)((int)unused_base + scan_offset + 0x1ac) == 0) {
-        *(uint32_t *)((int)unused_base + slot_index * 4 + group_base_offset + 0x1ac) = slot_value;
+  slots = (uint32_t *)((int)table_base + 0x1ac);
+
+  if (group < 0x19) {
+    for (slot = 0; slot < 4; slot++) {
+      if (slots[group * 4 + slot] == 0) {
+        slots[group * 4 + slot] = value;
         return 1;
       }
-      scan_offset = scan_offset + 4;
-      slot_index = slot_index + 1;
-    } while (scan_offset < group_base_offset + 0x10);
+    }
   }
   return 0;
 }

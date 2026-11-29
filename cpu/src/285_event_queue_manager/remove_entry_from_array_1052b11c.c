@@ -6,49 +6,49 @@
 #include "globals.h"
 #include "funcs.h"
 
-void remove_entry_from_array_1052b11c(void *state_base,int match_value)
+void remove_entry_from_array_1052b11c(void *state_block,int match_key)
 
 {
-  bool found;
-  int byte_offset;
-  uint32_t *entry_ptr;
-  int src_byte_offset;
-  int entry_index;
-  uint32_t *src_entry_ptr;
+  bool entry_found;
+  int dst_byte_off;
+  uint32_t *dst_entry;
+  int src_byte_off;
+  int entry_idx;
+  uint32_t *src_entry;
 
-  entry_index = 0;
-  found = false;
-  if (0 < *(int *)((int)state_base + 0x16c)) {
-    byte_offset = 0;
+  entry_idx = 0;
+  entry_found = false;
+  if (0 < *(int *)((int)state_block + 0x16c)) {
+    dst_byte_off = 0;
     do {
-      if (*(int *)((int)state_base + byte_offset + 0x170) == match_value) {
-        entry_ptr = (uint32_t *)((int)state_base + entry_index * 0xc + 0x170);
-        *entry_ptr = 0xffff;
-        entry_ptr[1] = 0;
-        entry_ptr[2] = 0;
-        found = true;
+      if (*(int *)((int)state_block + dst_byte_off + 0x170) == match_key) {
+        dst_entry = (uint32_t *)((int)state_block + entry_idx * 0xc + 0x170);
+        *dst_entry = 0xffff;
+        dst_entry[1] = 0;
+        dst_entry[2] = 0;
+        entry_found = true;
         break;
       }
-      entry_index = entry_index + 1;
-      byte_offset = byte_offset + 0xc;
-    } while (entry_index < *(int *)((int)state_base + 0x16c));
+      entry_idx = entry_idx + 1;
+      dst_byte_off = dst_byte_off + 0xc;
+    } while (entry_idx < *(int *)((int)state_block + 0x16c));
   }
-  if (found) {
-    if (entry_index < *(int *)((int)state_base + 0x16c) + -1) {
-      byte_offset = entry_index * 0xc;
-      src_byte_offset = (entry_index + 1) * 0xc;
+  if (entry_found) {
+    if (entry_idx < *(int *)((int)state_block + 0x16c) + -1) {
+      dst_byte_off = entry_idx * 0xc;
+      src_byte_off = (entry_idx + 1) * 0xc;
       do {
-        src_entry_ptr = (uint32_t *)((int)state_base + src_byte_offset + 0x170);
-        entry_ptr = (uint32_t *)((int)state_base + byte_offset + 0x170);
-        *entry_ptr = *src_entry_ptr;
-        src_byte_offset = src_byte_offset + 0xc;
-        entry_ptr[1] = src_entry_ptr[1];
-        byte_offset = byte_offset + 0xc;
-        entry_ptr[2] = src_entry_ptr[2];
-        entry_index = entry_index + 1;
-      } while (entry_index < *(int *)((int)state_base + 0x16c) + -1);
+        src_entry = (uint32_t *)((int)state_block + src_byte_off + 0x170);
+        dst_entry = (uint32_t *)((int)state_block + dst_byte_off + 0x170);
+        *dst_entry = *src_entry;
+        src_byte_off = src_byte_off + 0xc;
+        dst_entry[1] = src_entry[1];
+        dst_byte_off = dst_byte_off + 0xc;
+        dst_entry[2] = src_entry[2];
+        entry_idx = entry_idx + 1;
+      } while (entry_idx < *(int *)((int)state_block + 0x16c) + -1);
     }
-    *(int *)((int)state_base + 0x16c) = *(int *)((int)state_base + 0x16c) + -1;
+    *(int *)((int)state_block + 0x16c) = *(int *)((int)state_block + 0x16c) + -1;
   }
   return;
 }
