@@ -15,11 +15,12 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit15_of_dat_40100d00(uint32_t param_1,int param_2)
+void set_bit15_of_dat_40100d00(uint32_t reserved, int enable_bit15)
 
 {
+  /* 0x77 = 0b01110111: clears bits 7,8,9,10 of the 16-bit control word */
   _DAT_40100d00 = _DAT_40100d00 & 0x77;
-  if (param_2 != 0) {
+  if (enable_bit15 != 0) {
     _DAT_40100d00 = _DAT_40100d00 | 0x8000;
   }
   return;

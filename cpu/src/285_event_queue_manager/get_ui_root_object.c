@@ -17,12 +17,12 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t get_ui_root_object(void)
-
 {
+  /* Lazy singleton: first caller constructs the UI root object and links it. */
   if (_DAT_8005a800/*SDRAM*/ == 0) {
     _DAT_8005a800/*SDRAM*/ = 1;
     cls_105f9ab0_new((cls_105f9ab0 *)0x8005a3e8/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x800135e4/*SDRAM*/);
+    prepend_to_singly_linked_list((uint32_t *)0x800135e4/*SDRAM*/);
   }
   return 0x8005a3e8/*SDRAM*/;
 }

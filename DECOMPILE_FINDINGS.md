@@ -612,3 +612,16 @@ The original is a two-instruction constant-return stub: `ldi:32 #0x8001dedc,r4` 
 ## release_struct_fields_10466d06  (`cpu/src/142_cpucom_spi_driver/release_struct_fields_10466d06.c`)
 - [type] opaque object `param_1`: fields at 0x18 and 0x30 dereferenced but no struct type; the object carries no vtable (no `((vtbl_entry*)obj)[n]` or vtable-pointer field), and every caller passes a bare `void*` (`*(void **)(param_1 + 0x38)`, `*(void **)(param_1 + 4)`, `*(void **)((int)param_1 + 0x244)`, or `param_1` directly), so the class cannot be recovered from call sites either. Recover it by identifying the owning struct from the unit `142_cpucom_spi_driver` (the field at 0x30 is a `uint32_t*` handed to the kernel short-id/task-id helpers, the field at 0x18 is a `void*` handed to the flag/notify helper) and naming a `struct` with `field_0x18`/`field_0x30`, then retyping the parameter.
 - none (no B-NN bug-class hit: all three `call:d` delay-slot arg loads `ld @(r13,r8),r4` with r13 = 0x30 / 0x18 / 0x30 are captured exactly by the C's `(int)obj + 0x30` / `+ 0x18` / `+ 0x30` derefs; callee arities are 1 and each gets exactly one arg in r4; `@(r13,rj)` is unscaled so the byte offsets match; no sign/zero-extension mismatch since all loads are full-word `ld`).
+
+## free_heap_block_if_flagged_1047f182  (`cpu/src/170_settings_manager/free_heap_block_if_flagged_1047f182.c`)
+- none
+
+The C faithfully mirrors the machine code: `cmp #0,r4 / beq` → `param_1 != 0` guard; `ldi:8 #0x1,r12 / and r5,r12 / beq` → `(param_2 & 1) != 0` guard (destination is the rightmost `r12`, so `r12 = 1 & r5`); the non-delayed `call @r12` to `0x10459e30` (heap_free) receives `r4 = param_1` (its sole argument per the 1-arg prototype — `r5` is just a leftover caller-saved value, not a dropped arg, so no B-3); the `st/ld sr1` is a status-register save/restore the C need not model. No struct fields are dereferenced, so no opaque-type recovery is needed.
+
+## free_heap_if_flag_set_1047f3b6  (`cpu/src/170_settings_manager/free_heap_if_flag_set_1047f3b6.c`)
+- none
+
+The decompiled C matches the machine code exactly: `cmp #0,r4` / `beq` → `param_1 != 0`; `ldi:8 #0x1,r12` / `and r5,r12` / `beq` → `(param_2 & 1) != 0`; and at `call @r12` the first-arg register `r4` still holds `param_1` (never clobbered), so `heap_free(param_1)` is faithful. No dropped/extra arg, no width/offset/mask divergence, no sign-extension mismatch, no struct dereference to recover.
+
+## set_bit15_of_dat_40100d00  (`cpu/src/126_companion_spi_driver/set_bit15_of_dat_40100d00.c`)
+- [none] Extra memory write when param_2 != 0 @ `_DAT_40100d00 = _DAT_40100d00 & 0x77;` followed by `_DAT_40100d00 = _DAT_40100d00 | 0x8000;` (two stores) vs original `sth r0,@(r14,-2)` (stack temp) then single `sth r0,@(r13,r1)` (one store to 0x40100d00) -> the decompiler eliminated the stack temporary, producing a write-then-read-then-write sequence where the original computes the final value in a register and writes once; when param_2 != 0 the C/fcc emits 2 reads + 2 writes to 0x40100d00 vs the original's 1 read + 1 write, which could matter for a memory-mapped register with write side-effects.

@@ -6,17 +6,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b44b4 * allocate_and_construct_object(uint32_t param_x0)
+cls_105b44b4 * allocate_and_construct_object(uint32_t unused_desc)
 
 {
-  cls_105b44b4 *pcVar1;
-  
-  pcVar1 = (cls_105b44b4 *)heap_alloc((void *)0x68);
-  if (pcVar1 == (cls_105b44b4 *)0x0) {
-    pcVar1 = (cls_105b44b4 *)0x0;
+  cls_105b44b4 *obj_ptr;
+
+  obj_ptr = (cls_105b44b4 *)heap_alloc((void *)0x68);
+  if (obj_ptr == (cls_105b44b4 *)0x0) {
+    obj_ptr = (cls_105b44b4 *)0x0;
   }
   else {
-    cls_105b44b4_new(pcVar1);
+    cls_105b44b4_new(obj_ptr);
   }
-  return pcVar1;
+  return obj_ptr;
 }

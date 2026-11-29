@@ -6,13 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t compare_first_integers(int *param_1,int *param_2)
+uint32_t compare_first_integers(int *left, int *right)
 
 {
-  uint32_t uVar1;
-  
-  if ((*param_1 != *param_2) || (uVar1 = 1, *param_1 != *param_2)) {
-    uVar1 = 0;
+  uint32_t result;
+
+  if ((*left != *right) || (result = 1, *left != *right)) {
+    result = 0;
   }
-  return uVar1;
+  return result;
 }

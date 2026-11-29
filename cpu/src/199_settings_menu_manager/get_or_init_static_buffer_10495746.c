@@ -18,10 +18,11 @@
 uint32_t get_or_init_static_buffer_10495746(void)
 
 {
+  /* Lazy one-time init: set flag, allocate 28-byte object, prepend to linked list */
   if (_DAT_80048fb0/*SDRAM*/ == 0) {
     _DAT_80048fb0/*SDRAM*/ = 1;
-    allocate_and_init_28_byte_object((void *)0x80048f94/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x80010508/*SDRAM*/);
+    allocate_and_init_28_byte_object((uint32_t *)0x80048f94/*SDRAM*/);
+    prepend_to_singly_linked_list((uint32_t *)0x80010508/*SDRAM*/);
   }
   return 0x80048f94/*SDRAM*/;
 }
