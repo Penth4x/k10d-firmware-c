@@ -20,38 +20,37 @@
 
 /* WARNING: Type propagation algorithm not settling */
 
-void init_object_with_two_ids_1052b824(void *dst_base, uint32_t *src_id_ptr)
+void init_object_with_two_ids_1052b824(void *obj, uint32_t *id_ptr)
 
 {
-  uint32_t *puVar1;
-  int iVar2;
-  int iVar3;
-  uintptr_t sp;
-  uint8_t auStack_5c [12];
-  uint32_t auStack_50 [5];
-  uint8_t local_3c [20];
-  uint32_t auStack_28 [7];
+  uint32_t *cfg_word1;
+  int next_off;
+  int off;
+  uint8_t id_buf[12];
+  uint32_t cfg_block[5];
+  uint8_t tmp_buf[20];
+  uint32_t ctx_block[7];
 
-  build_mode_config_block(auStack_5c, (void *)*src_id_ptr);
-  initialize_mode_dependent_context(auStack_28 + 1, (void *)*src_id_ptr);
-  iVar3 = 0x10;
+  build_mode_config_block(id_buf, (void *)*id_ptr);
+  initialize_mode_dependent_context(ctx_block + 1, (void *)*id_ptr);
+  off = 0x10;
   do {
-    iVar2 = iVar3 + -4;
-    *(uint32_t *)((int)auStack_50 + iVar3) = *(uint32_t *)((int)auStack_28 + iVar3);
-    iVar3 = iVar2;
-  } while (iVar2 != 0);
-  puVar1 = auStack_50 + 1;
-  check_call_result_is_zero_1045bf0e(auStack_5c, puVar1);
-  destroy_text_widget(puVar1, 2);
-  destroy_text_widget(auStack_5c, 2);
-  build_mode_config_block(auStack_50 + 1, (void *)*src_id_ptr);
-  copy_struct_via_stack(local_3c, puVar1);
-  destroy_text_widget(puVar1, 2);
-  iVar3 = 8;
+    next_off = off + -4;
+    *(uint32_t *)((int)cfg_block + off) = *(uint32_t *)((int)ctx_block + off);
+    off = next_off;
+  } while (next_off != 0);
+  cfg_word1 = cfg_block + 1;
+  check_call_result_is_zero_1045bf0e(id_buf, cfg_word1);
+  destroy_text_widget(cfg_word1, 2);
+  destroy_text_widget(id_buf, 2);
+  build_mode_config_block(cfg_block + 1, (void *)*id_ptr);
+  copy_struct_via_stack(tmp_buf, cfg_word1);
+  destroy_text_widget(cfg_word1, 2);
+  off = 8;
   do {
-    iVar2 = iVar3 + -4;
-    *(uint32_t *)(iVar2 + (int)dst_base) = *(uint32_t *)((int)auStack_50 + iVar3 + 0x10U);
-    iVar3 = iVar2;
-  } while (iVar2 != 0);
+    next_off = off + -4;
+    *(uint32_t *)((int)obj + next_off) = *(uint32_t *)((int)cfg_block + off + 0x10);
+    off = next_off;
+  } while (next_off != 0);
   return;
 }

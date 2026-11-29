@@ -20,55 +20,60 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_mode_dependent_context(void *param_1,void *param_2)
+void initialize_mode_dependent_context(void *dest_base, void *mode_desc)
 
 {
-  char mode_byte;
-  uint32_t width;
-  uint32_t height;
+  char mode_sel;
+  uint32_t out_width;
+  uint32_t out_height;
+  int off;
   int idx;
-  int offset;
-  uintptr_t sp;
-  uint32_t ***ctx [9];
-  uint8_t buf_a [8];
-  uint8_t buf_b [8];
+  uint32_t ***ctx_arr[9];
+  uint32_t heap_pair_a[2];
+  uint32_t heap_pair_b[2];
 
-  ctx[0] = ctx + 5;
-  allocate_and_init_widget(ctx[0]);
-  alloc_and_zero_two_words_1045bc0e(buf_a);
-  alloc_and_zero_two_words_1045c3bc(buf_b);
-  store_two_words_to_memory(buf_a,0,0);
-  copy_eight_bytes_1045bf68(ctx[0],buf_a);
-  mode_byte = *(char *)((int)param_2 + 0x34);
-  if ((mode_byte == '\0') || (mode_byte == '\x01')) {
-    width = 0x280;
-    height = 0x1e0;
+  /* param_1 - 0x20: base of the 16-word context record (decompiler maps to stack) */
+  ctx_arr[0] = (uint32_t ***)(ctx_arr + 5);
+  allocate_and_init_widget((uint32_t *)ctx_arr[0]);
+  alloc_and_zero_two_words_1045bc0e(heap_pair_a);
+  alloc_and_zero_two_words_1045c3bc(heap_pair_b);
+  store_two_words_to_memory(heap_pair_a, 0, 0);
+  copy_eight_bytes_1045bf68(ctx_arr[0], heap_pair_a);
+
+  mode_sel = *(char *)((int)mode_desc + 0x34);
+  if ((mode_sel == '\0') || (mode_sel == '\x01')) {
+    out_width  = 0x280;
+    out_height = 0x1e0;
   }
-  else if (mode_byte == '\x02') {
-    width = 0x500;
-    height = 0x2f8;
+  else if (mode_sel == '\x02') {
+    out_width  = 0x500;
+    out_height = 0x2f8;
   }
   else {
-    width = 0;
-    height = 0;
+    out_width  = 0;
+    out_height = 0;
   }
-  write_two_words_to_memory(buf_b,width,height);
-  copy_and_dispatch_two_params(ctx[0],buf_b);
-  offset = 0x10;
+
+  write_two_words_to_memory(heap_pair_b, out_width, out_height);
+  copy_and_dispatch_two_params(ctx_arr[0], heap_pair_b);
+
+  /* copy 4 words: ctx[0..3] = ctx[4..7] (shift context record left by 16 bytes) */
+  off = 0x10;
   do {
-    idx = offset + -4;
-    *(uint32_t *)((int)ctx + offset) = *(uint32_t *)((int)ctx + offset + 0x10)
-    ;
-    offset = idx;
+    idx = off - 4;
+    *(uint32_t *)((int)ctx_arr + off) = *(uint32_t *)((int)ctx_arr + off + 0x10);
+    off = idx;
   } while (idx != 0);
-  free_heap_if_flagged_1045c402(buf_b,2);
-  free_heap_block_if_flagged_1045bc54(buf_a,2);
-  destroy_text_widget(ctx[0],2);
-  offset = 0x10;
+
+  free_heap_if_flagged_1045c402(heap_pair_b, 2);
+  free_heap_block_if_flagged_1045bc54(heap_pair_a, 2);
+  destroy_text_widget(ctx_arr[0], 2);
+
+  /* copy 4 words: dest_base[0..3] = ctx_arr[0..3] */
+  off = 0x10;
   do {
-    idx = offset + -4;
-    *(uint32_t *)(idx + (int)param_1) = *(uint32_t *)((int)ctx + offset);
-    offset = idx;
+    idx = off - 4;
+    *(uint32_t *)(idx + (int)dest_base) = *(uint32_t *)((int)ctx_arr + off);
+    off = idx;
   } while (idx != 0);
-  return;
 }

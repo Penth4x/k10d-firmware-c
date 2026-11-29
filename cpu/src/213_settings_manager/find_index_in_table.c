@@ -7,19 +7,14 @@
 #include "funcs.h"
 
 byte find_index_in_table(int search_value)
-
 {
-  byte index;
-  int *table_ptr;
+    byte index;
+    int *table = (int *)&DAT_105b7324;
 
-  table_ptr = (int *)&DAT_105b7324/*ROM*/;
-  index = 0;
-  do {
-    if (search_value == *table_ptr) {
-      return index;
+    for (index = 0; index < 0x20; index++) {
+        if (table[index] == search_value) {
+            return index;
+        }
     }
-    index = index + 1;
-    table_ptr = table_ptr + 1;
-  } while (index < 0x20);
-  return 0;
+    return 0;
 }

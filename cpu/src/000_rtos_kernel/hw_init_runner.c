@@ -18,18 +18,22 @@
 void hw_init_runner(void)
 
 {
-  void **init_table_ptr;
-  code *init_fn;
+  void (*init_func)(void);
+  void **table_ptr;
+  void **table_end;
 
   DAT_00000448 = 0x10;
   DAT_00000048 = 0xe7;
   DAT_0000004e = 0x1b;
-  init_table_ptr = (void **)&PTR_FUN_10011f6c;
+
+  table_ptr = (void **)&PTR_FUN_10011f6c;
+  table_end = (void **)0x10011fe4;
+
   do {
-    init_fn = (code *)*init_table_ptr;
-    init_table_ptr = init_table_ptr + 1;
-    (*init_fn)();
-  } while (init_table_ptr < (void **)0x10011fe4/*ROM*/);
+    init_func = (void (*)(void))*table_ptr;
+    table_ptr++;
+    init_func();
+  } while (table_ptr < table_end);
+
   noop_stub();
-  return;
 }

@@ -15,10 +15,9 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-bool eventflag_wai_flg(uint32_t *flag_obj, uint32_t wait_pattern, uint32_t *result_ptr, int wait_mode)
-
+bool eventflag_wai_flg(uint32_t *flag_id_ptr, uint32_t wait_bits, uint32_t *result_out, int wait_mode)
 {
-  int svc_result;
+  int trap_ret;
   uint32_t local_result;
 
   /* Clamp wait_mode: >0 keep, ==0 keep 0, <0 set to -1 */
@@ -33,12 +32,12 @@ bool eventflag_wai_flg(uint32_t *flag_obj, uint32_t wait_pattern, uint32_t *resu
 
   local_result = 0;
 
-  if (result_ptr == (uint32_t *)0x0) {
-    svc_result = __trap_kernel_wai_flg_svc((int)(short)*flag_obj, wait_pattern, 1, &local_result, wait_mode);
+  if (result_out == (uint32_t *)0x0) {
+    trap_ret = __trap_kernel_wai_flg_svc((int)(short)*flag_id_ptr, wait_bits, 1, &local_result, wait_mode);
   }
   else {
-    svc_result = __trap_kernel_wai_flg_svc((int)(short)*flag_obj, wait_pattern, 1, result_ptr, wait_mode);
+    trap_ret = __trap_kernel_wai_flg_svc((int)(short)*flag_id_ptr, wait_bits, 1, result_out, wait_mode);
   }
 
-  return svc_result == 0;
+  return trap_ret == 0;
 }
