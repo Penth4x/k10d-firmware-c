@@ -17,9 +17,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## act_tsk_framewrite  (`cpu/src/000_rtos_kernel/act_tsk_framewrite.c`)
 - [none] Original leaves `r0` set to the first argument before `ret` (`mov r0,r14` @ 0x1000d42a), while the decompiled `void` function and the fcc output do not establish that return-register value; if any caller consumes `r0` after this call, the recompiled code diverges. This is not one of the listed B-NN classes.
 
-## act_tsk_syscall_dispatcher  (`cpu/src/000_rtos_kernel/act_tsk_syscall_dispatcher.c`)
-- [B-9] Pointer-arithmetic scaling: C computes `iVar2 + 0x6a001c1c` (where `iVar2 = iVar5 * 0x44`) for the counter load, but the asm `ldi:8 #0x34,r13` / `ld @(r13,r8),r0` loads from address `0x34 + 0x44*r9` (r13=0x34, r8=0x44*r9), NOT `0x6a001be8 + 0x34 + 0x44*r9`. The decompiler incorrectly adds the base `0x6a001be8` to the offset. This pattern repeats for every field access in the main loop (offsets 0x1e, 0x1f, 0x20, 0x2e, 0x0c, 0x08, 0x0e, etc.), where the C adds `0x6a001be8` but the asm uses the raw offset as the r13 base. The fcc assembly confirms the C compiles to `LDI #0x6A001C1C, R13` / `LD @(R13,R8), R0`, which is a different address than the original's `ldi:8 #0x34,r13` / `ld @(r13,r8),r0`.
-
 ## activate_timeout_queue_entry  (`cpu/src/000_rtos_kernel/activate_timeout_queue_entry.c`)
 - [none] The decompiled C faithfully represents the original machine code. All offsets, widths, sign extensions, branch conditions, call arguments (via delay-slot register setup), and control flow match. The `mulh` (16-bit multiply) in the original vs `MUL` (32-bit) in fcc is a benign idiom difference since the index is bounded by a 16-bit limit. The `andccr #0xef` / `orccr #0x10` CCR manipulation is a compiler artifact with no observable effect on the data path.
 
@@ -32,29 +29,10 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
-## set_bit7_of_dat_4007000c  (`cpu/src/127_rtos_kernel_services/set_bit7_of_dat_4007000c.c`)
-- none
-
-The decompiled C faithfully matches the original machine code. The original hardcodes the target address (0x40070000 + 0xc = 0x4007000c) via `ldi:32`/`ldi:8` and never reads the r4 argument register, so the unused `param_x0` is correct. The `lduh`/`sth` pair confirms a 16-bit (halfword) read-modify-write, which the fcc recompile also emits as `LDUH`/`STH`. The `or r12,r1` (second operand is destination in FR) sets bit 7, matching `_DAT_4007000c | 0x80`. The `sth` in the `ret:d` delay slot executes before the return, matching the C assignment-before-return ordering.
-
-## cls_105a6f3c_new  (`cpu/src/137_settings_manager/cls_105a6f3c_new.c`)
-- [B-12s] byte store at offset 4 emitted as word store @ `param_1->field_0x4 = 0` (uint32_t field) vs `stb r0,@(r13,r8)` (1-byte store of 0 at r8+4) -> C writes 4 bytes (0x00000000) at offset 4, original writes only 1 byte (0x00), leaving offsets 5–7 untouched; the fcc asm confirms the divergence with `ST R0,@(R13,R8)` (word) vs original `stb` (byte)
-
-## app_obj_factory  (`cpu/src/199_settings_menu_manager/app_obj_factory.c`)
-- [B-10] 32-bit return value of `subtract_four_from_pointer` treated as 64-bit and shifted right by 32, zeroing the pointer before dereference @ `puVar1 = (uint *)*(int *)((ulonglong)uVar13 >> 0x20);` vs `0x10495832: ld @r4,r1` (simple word dereference of the 32-bit return) -> the shift produces 0, so the C dereferences address 0 instead of the actual pointer returned by the callee; fcc confirms with `LSR R0,R12` / `LD @R0,R11`
-
 ## reschedule_raise_dicr  (`cpu/src/000_rtos_kernel/reschedule_raise_dicr.c`)
 - none
 
 The C `*DAT_10011c5c = 1` (where `DAT_10011c5c` is a pointer-typed global) faithfully represents the assembly: `ldi:32 #0x10011c5c,r1` / `ld @r1,r1` loads the pointer from 0x10011c5c, then `stb r0,@r1` (in the `ret:d` delay slot) stores byte 1 through that pointer. The fcc output (`LDI:32 #_DAT_10011c5c,R12` / `LD @R12,R0` / `STB R1,@R0`) matches the original instruction-for-instruction in semantics. No bug-class hit.
-
-## read_mmio_word_and_mask_bits_10452a12  (`cpu/src/127_rtos_kernel_services/read_mmio_word_and_mask_bits_10452a12.c`)
-- none
-
-The decompiled C faithfully represents the machine code. The original performs `lduh` (16-bit zero-extended load) from 0x4005000a, ANDs with 0x8800, then `extuh` in the `ret:d` delay slot. The fcc recompilation uses a 32-bit `LD` instead of `LDUH`, but since the result is immediately ANDed with 0x8800 (clearing bits 16–31) and then `extuh`'d, the final 16-bit return value is identical. The unused `param_x0` correctly reflects that r4 (the first-arg register) is overwritten before any use. No semantic divergence.
-
-## read_mmio_status_bits_10452a44  (`cpu/src/127_rtos_kernel_services/read_mmio_status_bits_10452a44.c`)
-- [none] MMIO read width mismatch @ `_DAT_400403f4 & 0xb802` (32-bit `ld` in fcc asm) vs `lduh @r12,r4` (16-bit halfword load in original) -> the C treats the MMIO address as a 32-bit data symbol, generating a word load; the original performs a 16-bit unsigned halfword load. The returned value is identical (AND 0xb802 + extuh zero the upper 16 bits either way), but the bus transaction width differs, which can matter for MMIO side-effects on a 16-bit register.
 
 ## read_mmio_status_bits_10452a56  (`cpu/src/127_rtos_kernel_services/read_mmio_status_bits_10452a56.c`)
 - [none] 32-bit load where original uses 16-bit halfword load @ `return _DAT_400403f6 & 0xb802;` (fcc emits `LD @R12,R4`) vs `lduh @r12,r4` in original → In big-endian, the 32-bit `LD` places bytes at offset +2/+3 into the low 16 bits that the `AND #0xb802` inspects, whereas the original `lduh` reads bytes at offset +0/+1. The masked result therefore comes from a different 16-bit window of the MMIO register, producing a different value.
@@ -426,3 +404,43 @@ No B-NN class applies. (The header's note about a prior `(void)` decompile that 
 - none
 
 The decompiled C is a faithful one-line representation of the machine code: `lduh @0x40090006` (16-bit zero-extended read), `and #0x8000`, `bne:d` with delay-slot `ldi:8 #1,r4` / fall-through `ldi:8 #0,r4`, `ret`. The C `(_DAT_40090006 & 0x8000) != 0` matches exactly in read width (16-bit, confirmed by fcc emitting `LDUH`), mask, and return values (1/0). The unused `uint32_t` parameter is correct — the original never reads r4–r7 before overwriting r4 with the result.
+
+## check_bit7_of_0x4007000c  (`cpu/src/127_rtos_kernel_services/check_bit7_of_0x4007000c.c`)
+- none
+
+The decompiled C is a faithful representation of the machine code. Tracing the original: `ldi:32 #0x4007000c,r12` / `lduh @r12,r12` (zero-extended halfword read) / `ldi:8 #0x80,r0` / `and r0,r12` (r12 = halfword & 0x80) / `bne:d` to `ret` with delay-slot `ldi:8 #0x1,r4`, fall-through `ldi:8 #0x0,r4`. So the function returns 1 iff bit 7 of the halfword at 0x4007000c is set, 0 otherwise — exactly `(_DAT_4007000c & 0x80) != 0`. The fcc output matches (same `LDUH` 2-byte width, same `& 0x80`, same branch-to-ret with r4=1/0; the extra `EXTUB R4` in the `RET:D` delay slot is a no-op since r4 is already 0/1). The `unused` parameter is genuinely never read (the asm never touches r4 as an input), so declaring it and ignoring it is correct, not a dropped-arg (B-3) case. No width/offset/mask/sign-extension or control-flow divergence.
+
+## set_bit7_of_dat_4007000c  (`cpu/src/127_rtos_kernel_services/set_bit7_of_dat_4007000c.c`)
+- none
+
+The C faithfully mirrors the machine code: `ldi:32 #0x40070000,r0` + `ldi:8 #0xc,r13` + `lduh @(r13,r0),r1` is a 16-bit read of `0x40070000+0xc = 0x4007000c` (matching `_DAT_4007000c`, a 16-bit global — fcc emits `LDUH`/`STH`); `or r12,r1` with `r12=0x80` is `val | 0x80`; the `sth r1,@(r13,r0)` in the `ret:d` delay slot is the 16-bit write-back before return. The `r4` argument is never touched in the disasm, matching the unused `unused_arg`. Widths (16-bit), offset (`0xc`), mask (`0x80`), and the read→OR→write ordering all agree. No sign/zero-extension mismatch (`lduh` zero-extends, C uses unsigned `uint16_t`).
+
+## app_obj_factory  (`cpu/src/199_settings_menu_manager/app_obj_factory.c`)
+- [B-10] 64-bit shift of 32-bit return value @ `entry_ptr = (uint *)*(int *)((ulonglong)sub_ret >> 0x20)` vs `ld @r4,r1` (0x10495832) -> the callee returns a 32-bit pointer in r4; the original dereferences it directly (`ld @r4,r1`), but the C treats the return as a 64-bit value and extracts the upper 32 bits (which are zero for a zero-extended 32-bit return), then dereferences address 0. The fcc output confirms: `LSR #32,R12` on a 32-bit register yields 0, then `LD @R0,R0` loads from null.
+- [type] opaque object `desc_base`: fields at offsets 0x0, 0x4, 0x8, 0x18, 0x1c, 0x20, 0x24, 0x28 dereferenced but no struct type; callers pass `param_1->field_0x4` (a pointer into a larger object) as this argument, and the function reads `desc_base[0]` (vtable pointer for the final virtual call), `desc_base[1]`/`desc_base[2]` (list head/tail for the search loop), `desc_base[6]` (type_id switch key), and `desc_base[5]` (passed to `write_field_at_offset_four`). Recover by identifying the caller's struct type (the object whose `field_0x4` is passed) and naming the sub-struct at that offset.
+- [type] opaque object `match_key`: used only as a 32-bit value masked with `0xffff0000` and compared against entry words; no struct dereference. Callers pass constants like `0x1920001`, `0x1920002`, etc. Likely a type-tag integer; recover by naming it `uint32_t type_tag` or identifying the enum.
+
+## increment_timeout_counter  (`cpu/src/000_rtos_kernel/increment_timeout_counter.c`)
+- none
+
+The decompiled C is behaviour-equivalent to the original machine code. Both use 32-bit word loads/stores (`ld`/`st`) at offsets 0 and 4, matching the C's `int*` accesses (`*timeout_node` and `timeout_node[1]`). The carry logic (`addc r2,r0` with `r2=0` in the asm; `(uint)(0xfffffffe < old_tick)` in the C) correctly detects a low-word wrap from `0xFFFFFFFF`. Store order (low word first, then high word) matches. No bug-class hits.
+
+## act_tsk_syscall_dispatcher  (`cpu/src/000_rtos_kernel/act_tsk_syscall_dispatcher.c`)
+- [none] spurious `return 0` in secondary-list loop @ `if (*(int *)(_DAT_6a0036bc + 8) != 0) { ... return 0; }` vs `bne:d 0x1000fc18` → `addn2 #-1,r0` / `st r0,@(r13,r1)` / `bra:d 0x1000fc28` → `ld @r12,r1` / `cmp r12,r1` / `bne 0x1000fb34` (decrement counter, store, reload node, re-check sentinel, continue loop) -> C exits the entire function on the first non-zero counter instead of continuing to the next node in the linked list; the original never returns from this path.
+- [type] opaque object `_DAT_6a0036bc` (node pointer): fields at 0x08 (word counter), 0x0c (signed halfword index), 0x0e (halfword flags), 0x10 (word), 0x14 (word), 0x18 (word), 0x1c (word), 0x20 (signed halfword), 0x24 (word) dereferenced but no struct type; the node is a timeout-queue entry in a µITRON-style RTOS — recover by identifying the `T_TCB`/`T_DLY`/timeout-event struct from the RTOS header (unit 000_rtos_kernel) that defines the 0x18-stride (0x10011cf0 table) and 0x1c-stride (0x10011cf4 table) entry layouts.
+- [type] opaque object `r8` (event entry base = 0x6a001be8 + idx*0x44): fields at 0x1e (byte flags), 0x1f (byte state), 0x20 (signed halfword), 0x2e (halfword), 0x34 (word counter) dereferenced but no struct type; this is a 0x44-byte timed-task event record — recover from the RTOS task-control-block definition that owns the 0x6a001be8 array.
+
+## set_flag2_with_notify  (`cpu/src/126_companion_spi_driver/set_flag2_with_notify.c`)
+- none
+- [type] opaque object `param_1`: fields at 0x14, 0x1c, 0x20, 0x24 dereferenced but no struct type; no vtable pointer present in the object (no `((vtbl_entry*)obj)[n]` dispatch), so the class cannot be identified from a vtable address. Callers pass `*(void **)(other_obj + 0xNN)` from at least 12 different caller functions (e.g. `deactivate_mode_context_1047059c`, `release_transaction_context_members`, `call_subobject_at_offset_0x14_*`), all forwarding a sub-object pointer. Recovery: inspect the caller that *constructs* the object (likely `init_object_with_two_ids_104ea6cc` or `initialize_camera_mode_context_10446ad4`) to find the allocation site and field layout; the four fields form a small "flag + notify" record (byte-mask at +0x1c, flag-byte pointer at +0x24, copy-dest pointer at +0x14, notify-target pointer at +0x20).
+
+## read_mmio_word_and_mask_bits_10452a00  (`cpu/src/127_rtos_kernel_services/read_mmio_word_and_mask_bits_10452a00.c`)
+- [none] MMIO read width mismatch: C accesses `_DAT_40050008` as a 32-bit global (fcc emits `LD @R12,R4` — 32-bit word load) vs original `lduh @r12,r4` (16-bit halfword load). On big-endian, `value_32 & 0x8800` extracts bits 11/15 from byte offset +2 (0x4005000A), while `value_16 & 0x8800` extracts bits 11/15 from byte offset +0 (0x40050008) — different physical register bits are read.
+
+## read_mmio_word_and_mask_bits_10452a12  (`cpu/src/127_rtos_kernel_services/read_mmio_word_and_mask_bits_10452a12.c`)
+- [none] 32-bit load where original is 16-bit @ `return _DAT_4005000a & 0x8800;` (fcc emits `LD @R12,R4`) vs `lduh @r12,r4` (original) -> `_DAT_4005000a` is a 32-bit symbol, so the C reads 4 bytes at 0x4005000a; the original reads only the 16-bit halfword. In big-endian, `ld` places mem[0x4005000c] into bits 15:8 of r4, so `& 0x8800` extracts bits 11/15 from the *next* register (0x4005000c), whereas `lduh` places mem[0x4005000a] into bits 15:8 and the mask extracts bits 11/15 from the *intended* register. Different hardware bits are returned.
+
+## read_mmio_status_bits_10452a44  (`cpu/src/127_rtos_kernel_services/read_mmio_status_bits_10452a44.c`)
+- none
+
+The decompiled C reads `_DAT_400403f4` as a 32-bit global (fcc emits `LD`), while the original uses `lduh` (16-bit halfword). However, the mask `0xb802` (bits 1, 11, 12) only touches the low 16 bits, and the trailing `extuh` in the delay slot truncates to 16 bits, so the returned value is identical regardless of load width. No semantic divergence in the observable result.

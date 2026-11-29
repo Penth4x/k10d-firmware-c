@@ -11,8 +11,7 @@
 void set_bit7_of_dat_4007000c(uint32_t unused_arg)
 
 {
-  /* OR bit 7 (0x80) into the 16-bit register at 0x4007000c;
-   * the caller-supplied argument is never used (address is hardcoded). */
-  _DAT_4007000c = _DAT_4007000c | 0x80;
-  return;
+  /* Set bit 7 (0x80) of the 16-bit hardware register at 0x4007000c.
+   * The caller-supplied argument is ignored (the address is hardcoded). */
+  _DAT_4007000c |= 0x80;
 }

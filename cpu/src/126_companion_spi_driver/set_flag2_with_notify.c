@@ -15,22 +15,23 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag2_with_notify(void *param_1)
+void set_flag2_with_notify(void *flag_obj)
 
 {
-                    /* Purpose: Set flag2 with notification. Sets bit in [obj+0x24] using mask
-                       [obj+0x1c], copies to [obj+0x14], calls FUN_10459d74/d88 (notify) if
-                       [obj+0x20] non-null.
-                       Params: param_1 = object pointer.
-                       Returns: void. */
-  if (*(int *)((int)param_1 + 0x20) != 0) {
-    call_kernel_with_short_id(*(uint32_t **)((int)param_1 + 0x20));
+  /* notify_target at +0x20: non-null gates both kernel calls */
+  if (*(int *)((int)flag_obj + 0x20) != 0) {
+    call_kernel_with_short_id(*(uint32_t **)((int)flag_obj + 0x20));
   }
-  **(byte **)((int)param_1 + 0x24) =
-       **(byte **)((int)param_1 + 0x24) | *(byte *)((int)param_1 + 0x1c);
-  **(uint8_t **)((int)param_1 + 0x14) = **(uint8_t **)((int)param_1 + 0x24);
-  if (*(int *)((int)param_1 + 0x20) != 0) {
-    check_kernel_call_success_10459d88(*(uint32_t **)((int)param_1 + 0x20));
+
+  /* OR mask byte at +0x1c into the flag byte at *(+0x24) */
+  **(byte **)((int)flag_obj + 0x24) =
+       **(byte **)((int)flag_obj + 0x24) | *(byte *)((int)flag_obj + 0x1c);
+
+  /* copy the updated flag byte from *(+0x24) to *(+0x14) */
+  **(uint8_t **)((int)flag_obj + 0x14) = **(uint8_t **)((int)flag_obj + 0x24);
+
+  if (*(int *)((int)flag_obj + 0x20) != 0) {
+    check_kernel_call_success_10459d88(*(uint32_t **)((int)flag_obj + 0x20));
   }
   return;
 }

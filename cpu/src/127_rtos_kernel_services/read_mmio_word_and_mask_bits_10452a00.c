@@ -15,8 +15,8 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ushort read_mmio_word_and_mask_bits_10452a00(uint32_t unused)
-
+ushort read_mmio_word_and_mask_bits_10452a00(uint32_t irq_status_word)
 {
+  /* IRQ control/status register at MMIO 0x40050008; mask 0x8800 selects bits 11 and 15 */
   return _DAT_40050008 & 0x8800;
 }

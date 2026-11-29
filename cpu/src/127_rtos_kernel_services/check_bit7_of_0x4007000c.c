@@ -8,8 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool check_bit7_of_0x4007000c(uint32_t unused)
-
+bool check_bit7_of_0x4007000c(uint32_t irq_arg_unused)
 {
   /* Read the halfword at 0x4007000c and test bit 7 (0x80).
    * The first argument is passed by the caller but never read here. */

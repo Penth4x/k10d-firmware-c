@@ -9,8 +9,8 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 ushort read_mmio_status_bits_10452a44(uint32_t unused)
-
 {
-  /* Read MMIO status register at 0x400403f4, mask with 0xb802, return low 16 bits */
+  /* Read the IRQ status halfword at MMIO 0x400403f4;
+   * mask 0xb802 keeps only bits 1, 11, 12. */
   return _DAT_400403f4 & 0xb802;
 }

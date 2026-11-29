@@ -20,25 +20,25 @@
     */
 /* WARNING: Type propagation algorithm not settling */
 
-void * app_obj_factory(int *desc_base,void *match_key,void *arg_c,void *arg_d)
+void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
 
 {
-  uint *entry_ptr;
-  int entry_offset;
-  int entry_count;
-  uint32_t ctor_result;
+  uint *entry;
+  int off;
+  int count;
+  uint32_t ctor_ret;
   void *saved_r5;
   uint type_id;
   uint32_t free_flag;
-  void *tmp_ptr_a;
-  void *tmp_ptr_b;
-  void *tmp_ptr_c;
-  int *obj_field_ptr;
-  int copy_offset;
+  void *tmp_a;
+  void *tmp_b;
+  void *tmp_c;
+  int *obj_fields_plus1;
+  int off2;
   uintptr_t sp_unused;
   int *local_base;
   uint64_t sub_ret;
-  void *constructed_obj;
+  void *result;
   uint8_t local_buf [8];
   int obj_fields [7];
   byte *field_44;
@@ -49,218 +49,218 @@ void * app_obj_factory(int *desc_base,void *match_key,void *arg_c,void *arg_d)
   uint32_t pair_buf [2];
   uint32_t pair_lo;
   uint32_t copy_dst [5];
-  int desc_word2;
-  int desc_word1;
+  int desc_w2;
+  int desc_w1;
 
   local_base = (int *)local_buf;
-  desc_word2 = desc_base[2];
-  obj_fields[0] = desc_word2;
-  desc_word1 = desc_base[1];
-  tmp_ptr_c = match_key;
-  tmp_ptr_b = arg_c;
-  tmp_ptr_a = arg_d;
-  entry_ptr = (uint *)0x0;
-  if (desc_word2 != desc_word1) {
+  desc_w2 = desc[2];
+  obj_fields[0] = desc_w2;
+  desc_w1 = desc[1];
+  tmp_c = type_tag;
+  tmp_b = arg_c;
+  tmp_a = arg_d;
+  entry = (uint *)0x0;
+  if (desc_w2 != desc_w1) {
     local_base = (int *)local_buf;
     do {
       sub_ret = subtract_four_from_pointer(obj_fields);
-      tmp_ptr_c = (void *)sub_ret;
-      entry_ptr = (uint *)*(int *)((ulonglong)sub_ret >> 0x20);
-      if ((*entry_ptr & 0xffff0000) == ((uint)match_key & 0xffff0000)) break;
-      tmp_ptr_b = (void *)0x0;
+      tmp_c = (void *)sub_ret;
+      entry = (uint *)*(int *)((ulonglong)sub_ret >> 0x20);
+      if ((*entry & 0xffff0000) == ((uint)type_tag & 0xffff0000)) break;
+      tmp_b = (void *)0x0;
       swap_first_word_and_call(scratch_buf,obj_fields);
-      desc_word1 = desc_base[1];
-      tmp_ptr_c = saved_r5;
-      entry_ptr = (uint *)0x0;
-    } while (obj_fields[0] != desc_word1);
+      desc_w1 = desc[1];
+      tmp_c = saved_r5;
+      entry = (uint *)0x0;
+    } while (obj_fields[0] != desc_w1);
   }
-  entry_count = 0;
-  if (*entry_ptr != 0) {
-    entry_offset = 0;
+  count = 0;
+  if (*entry != 0) {
+    off = 0;
     do {
-      if (match_key == *(void **)((int)entry_ptr + entry_offset)) break;
-      entry_offset = entry_offset + 0x14;
-      entry_count = entry_count + 1;
-    } while (*(int *)((int)entry_ptr + entry_offset) != 0);
+      if (type_tag == *(void **)((int)entry + off)) break;
+      off = off + 0x14;
+      count = count + 1;
+    } while (*(int *)((int)entry + off) != 0);
   }
-  if (entry_ptr[entry_count * 5] == 0) {
-    console_printf(&DAT_105b511c/*ROM*/,tmp_ptr_c,tmp_ptr_b,tmp_ptr_a);
+  if (entry[count * 5] == 0) {
+    console_printf(&DAT_105b511c/*ROM*/,tmp_c,tmp_b,tmp_a);
   }
-  obj_field_ptr = obj_fields + 1;
+  obj_fields_plus1 = obj_fields + 1;
   *local_base = 0;
   type_id = 0;
-  tmp_ptr_c = (void *)0x0;
-  tmp_ptr_b = (void *)0x0;
-  allocate_and_init_object_1045bd94(obj_field_ptr,0,0,0,*local_base);
-  constructed_obj = (void *)0;
-  entry_offset = 0x14;
+  tmp_c = (void *)0x0;
+  tmp_b = (void *)0x0;
+  allocate_and_init_object_1045bd94(obj_fields_plus1,0,0,0,*local_base);
+  result = (void *)0;
+  off = 0x14;
   do {
-    copy_offset = entry_offset + -4;
-    *(uint32_t *)((int)obj_fields + entry_offset + 0x10) =
-         *(uint32_t *)(copy_offset + (int)(entry_ptr + entry_count * 5));
-    entry_offset = copy_offset;
-  } while (copy_offset != 0);
+    off2 = off + -4;
+    *(uint32_t *)((int)obj_fields + off + 0x10) =
+         *(uint32_t *)(off2 + (int)(entry + count * 5));
+    off = off2;
+  } while (off2 != 0);
   switch(obj_fields[6]) {
   case 1:
     type_id = (uint)field_44 & 0xffff;
-    ctor_result = chain_two_helper_calls_10495bd8(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495bd8(desc);
+    result = (void *)ctor_ret;
     break;
   case 2:
     type_id = (uint)field_44 & 0xffff;
-    ctor_result = chain_two_helper_calls_10495bc4(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495bc4(desc);
+    result = (void *)ctor_ret;
     break;
   case 3:
     *(ushort *)((int)local_base + 2) = field_3c;
     *(ushort *)((int)local_base + 6) = field_3a;
     type_id = (uint)field_44 & 0xffff;
-    ctor_result = chain_two_helper_calls_10495c06(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495c06(desc);
+    result = (void *)ctor_ret;
     break;
   case 4:
     *(ushort *)((int)local_base + 2) = field_3c;
     *(ushort *)((int)local_base + 6) = field_3a;
     type_id = (uint)field_44 & 0xffff;
-    ctor_result = chain_two_helper_calls_10495c2e(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495c2e(desc);
+    result = (void *)ctor_ret;
     break;
   case 5:
-    tmp_ptr_c = (void *)(uint)field_3c;
+    tmp_c = (void *)(uint)field_3c;
     *(ushort *)((int)local_base + 2) = field_3a;
-    entry_count = allocate_and_initialize_object(desc_base,arg_c,arg_d,tmp_ptr_c,*(ushort *)((int)local_base + 2));
-    constructed_obj = (void *)entry_count;
+    count = allocate_and_initialize_object(desc,arg_c,arg_d,tmp_c,*(ushort *)((int)local_base + 2));
+    result = (void *)count;
     arg_c = arg_d;
-    arg_d = tmp_ptr_c;
+    arg_d = tmp_c;
     break;
   case 6:
-    ctor_result = chain_two_helper_calls_10495bb0(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495bb0(desc);
+    result = (void *)ctor_ret;
     break;
   case 7:
-    ctor_result = chain_two_helper_calls_10495b9c(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495b9c(desc);
+    result = (void *)ctor_ret;
     break;
   case 8:
     *(ushort *)((int)local_base + 2) = field_3c;
     *(ushort *)((int)local_base + 6) = field_3a;
     type_id = (uint)field_44 & 0xffff;
-    ctor_result = chain_two_helper_calls_10495d1a(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495d1a(desc);
+    result = (void *)ctor_ret;
     break;
   case 9:
     *(uint8_t *)((int)local_base + 3) = 5;
     *(uint8_t *)((int)local_base + 7) = 1;
-    ctor_result = chain_two_helper_calls_10495cf2(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495cf2(desc);
+    result = (void *)ctor_ret;
     break;
   case 10:
-    ctor_result = chain_two_helper_calls_10495d48(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495d48(desc);
+    result = (void *)ctor_ret;
     arg_c = arg_d;
-    arg_d = tmp_ptr_b;
+    arg_d = tmp_b;
     break;
   case 0xb:
     *(short *)((int)local_base + 2) = (short)arg_d;
-    tmp_ptr_c = (void *)0x7;
+    tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_result = chain_two_helper_calls_10495d62(desc_base);
-    constructed_obj = (void *)ctor_result;
-    arg_c = tmp_ptr_c;
+    ctor_ret = chain_two_helper_calls_10495d62(desc);
+    result = (void *)ctor_ret;
+    arg_c = tmp_c;
     break;
   case 0xc:
     *(short *)((int)local_base + 2) = (short)arg_d;
-    tmp_ptr_c = (void *)0x7;
+    tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_result = chain_two_helper_calls_10495d8a(desc_base);
-    constructed_obj = (void *)ctor_result;
-    arg_c = tmp_ptr_c;
+    ctor_ret = chain_two_helper_calls_10495d8a(desc);
+    result = (void *)ctor_ret;
+    arg_c = tmp_c;
     break;
   case 0xd:
-    ctor_result = chain_two_helper_calls_10495bec(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495bec(desc);
+    result = (void *)ctor_ret;
     break;
   case 0xe:
-    tmp_ptr_c = (void *)alloc_two_word_pair_1045bc2e((uint32_t *)(pair_buf),(uint32_t)(arg_c),(uint32_t)(arg_d));
-    copy_eight_bytes_1045bf68(obj_field_ptr,tmp_ptr_c);
+    tmp_c = (void *)alloc_two_word_pair_1045bc2e((uint32_t *)(pair_buf),(uint32_t)(arg_c),(uint32_t)(arg_d));
+    copy_eight_bytes_1045bf68(obj_fields_plus1,tmp_c);
     free_heap_block_if_flagged_1045bc54(pair_buf,2);
     arg_c = (void *)(uint)field_3a;
-    tmp_ptr_c = (void *)alloc_two_word_pair_1045c3dc((uint32_t *)(&pair_lo),(uint32_t)((uint)field_3c),(uint32_t)(arg_c));
-    copy_and_dispatch_two_params(obj_field_ptr,tmp_ptr_c);
+    tmp_c = (void *)alloc_two_word_pair_1045c3dc((uint32_t *)(&pair_lo),(uint32_t)((uint)field_3c),(uint32_t)(arg_c));
+    copy_and_dispatch_two_params(obj_fields_plus1,tmp_c);
     free_heap_if_flagged_1045c402(&pair_lo,2);
-    entry_count = 0x10;
+    count = 0x10;
     do {
-      entry_offset = entry_count + -4;
-      *(uint32_t *)((int)copy_dst + entry_count) = *(uint32_t *)((int)obj_fields + entry_count);
-      entry_count = entry_offset;
-    } while (entry_offset != 0);
-    ctor_result = copy_and_dispatch_buffer(desc_base,copy_dst + 1);
+      off = count + -4;
+      *(uint32_t *)((int)copy_dst + count) = *(uint32_t *)((int)obj_fields + count);
+      count = off;
+    } while (off != 0);
+    ctor_ret = copy_and_dispatch_buffer(desc,copy_dst + 1);
     free_flag = 2;
     destroy_text_widget(copy_dst + 1,2);
-    constructed_obj = (void *)ctor_result;
-    arg_d = tmp_ptr_b;
+    result = (void *)ctor_ret;
+    arg_d = tmp_b;
     break;
   case 0xf:
-    entry_count = create_object_with_init_call_10495f06(desc_base,(int)field_44,arg_c,arg_d);
-    constructed_obj = (void *)entry_count;
+    count = create_object_with_init_call_10495f06(desc,(int)field_44,arg_c,arg_d);
+    result = (void *)count;
     break;
   case 0x10:
     type_id = (uint)field_44 & 0xffff;
-    entry_count = create_object_with_heap_alloc(desc_base,type_id,arg_c,arg_d);
-    constructed_obj = (void *)entry_count;
+    count = create_object_with_heap_alloc(desc,type_id,arg_c,arg_d);
+    result = (void *)count;
     break;
   case 0x11:
-    constructed_obj = (void *)(alloc_and_construct_object((uint32_t)(desc_base)));
-    arg_c = tmp_ptr_c;
-    arg_d = tmp_ptr_b;
+    result = (void *)(alloc_and_construct_object((uint32_t)(desc)));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
     break;
   case 0x12:
-    entry_count = draw_string_at(desc_base,field_44,arg_c,arg_d);
-    constructed_obj = (void *)entry_count;
+    count = draw_string_at(desc,field_44,arg_c,arg_d);
+    result = (void *)count;
     break;
   case 0x13:
-    constructed_obj = (void *)(allocate_and_construct_object((uint32_t)(desc_base)));
-    arg_c = tmp_ptr_c;
-    arg_d = tmp_ptr_b;
+    result = (void *)(allocate_and_construct_object((uint32_t)(desc)));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
     break;
   case 0x14:
-    constructed_obj = (void *)(alloc_and_init_object_1049609e((uint32_t)(desc_base)));
-    arg_c = tmp_ptr_c;
-    arg_d = tmp_ptr_b;
+    result = (void *)(alloc_and_init_object_1049609e((uint32_t)(desc)));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
     break;
   case 0x15:
-    constructed_obj = (void *)(alloc_and_init_0x14_object((uint32_t)(desc_base)));
-    arg_c = tmp_ptr_c;
-    arg_d = tmp_ptr_b;
+    result = (void *)(alloc_and_init_0x14_object((uint32_t)(desc)));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
     break;
   case 0x16:
-    ctor_result = chain_two_helper_calls_10495db2(desc_base);
-    constructed_obj = (void *)ctor_result;
+    ctor_ret = chain_two_helper_calls_10495db2(desc);
+    result = (void *)ctor_ret;
     break;
   case 0x17:
     type_id = (uint)field_44 & 0xffff;
-    entry_count = allocate_and_init_object_1049600e(desc_base,type_id,arg_c,arg_d);
-    constructed_obj = (void *)entry_count;
+    count = allocate_and_init_object_1049600e(desc,type_id,arg_c,arg_d);
+    result = (void *)count;
     break;
   default:
-    arg_c = tmp_ptr_c;
-    arg_d = tmp_ptr_b;
+    arg_c = tmp_c;
+    arg_d = tmp_b;
   }
-  tmp_ptr_c = constructed_obj;
-  if (tmp_ptr_c == 0) {
-    console_printf(&DAT_105b5158/*ROM*/,constructed_obj,arg_c,arg_d);
+  tmp_c = result;
+  if (tmp_c == 0) {
+    console_printf(&DAT_105b5158/*ROM*/,result,arg_c,arg_d);
   }
-  write_field_at_offset_four_10493da0(tmp_ptr_c,obj_fields[5]);
+  write_field_at_offset_four_10493da0(tmp_c,obj_fields[5]);
   if ((field_40 == 2) || (obj_fields[6] == 5)) {
-    (((vtbl_entry*)(*(int *)((int)tmp_ptr_c + 0xc)))[27].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)tmp_ptr_c + 0xc)))[27].adj + (int)tmp_ptr_c,
-               *(uint32_t *)(*desc_base + 4));
+    (((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].fn)
+              ((int)((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].adj + (int)tmp_c,
+               *(uint32_t *)(*desc + 4));
   }
   else {
-    (((vtbl_entry*)(*(int *)((int)tmp_ptr_c + 0xc)))[27].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)tmp_ptr_c + 0xc)))[27].adj + (int)tmp_ptr_c,
-               *(uint32_t *)*desc_base);
+    (((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].fn)
+              ((int)((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].adj + (int)tmp_c,
+               *(uint32_t *)*desc);
   }
-  destroy_text_widget(obj_field_ptr,2);
-  return tmp_ptr_c;
+  destroy_text_widget(obj_fields_plus1,2);
+  return tmp_c;
 }

@@ -11,15 +11,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105a6f3c * cls_105a6f3c_new(cls_105a6f3c *this_ptr)
+cls_105a6f3c * cls_105a6f3c_new(cls_105a6f3c *obj)
 
 {
-  /* If this_ptr is already valid, or heap_alloc(8) succeeds, run the init body. */
-  if ((this_ptr != (cls_105a6f3c *)0x0) ||
-     (this_ptr = (cls_105a6f3c *)heap_alloc((void *)8), this_ptr != (cls_105a6f3c *)0x0)) {
-    cls_105b5264_new((cls_105b5264 *)this_ptr);
-    this_ptr->field_0x0 = (uint32_t)&DAT_105a6f3c/*ROM*/;
-    this_ptr->field_0x4 = 0;
+  if ((obj != (cls_105a6f3c *)0x0) ||
+     (obj = (cls_105a6f3c *)heap_alloc((void *)8), obj != (cls_105a6f3c *)0x0)) {
+    cls_105b5264_new((cls_105b5264 *)obj);
+    obj->field_0x0 = (uint32_t)&DAT_105a6f3c/*ROM*/;
+    obj->field_0x4 = 0;
   }
-  return this_ptr;
+  return obj;
 }

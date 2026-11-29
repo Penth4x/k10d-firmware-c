@@ -15,13 +15,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void increment_timeout_counter(int *timeout_node)
+void increment_timeout_counter(int *counter)
 
 {
-  uint old_tick;
+  uint old_low;
 
-  old_tick = timeout_node[1];
-  timeout_node[1] = old_tick + 1;
-  *timeout_node = *timeout_node + (uint)(0xfffffffe < old_tick);
+  old_low = counter[1];
+  counter[1] = old_low + 1;
+  /* carry: bump the high word when the low word wrapped from 0xFFFFFFFF */
+  *counter = *counter + (uint)(0xfffffffe < old_low);
   return;
 }
