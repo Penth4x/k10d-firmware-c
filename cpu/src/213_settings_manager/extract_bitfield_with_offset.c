@@ -15,16 +15,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-int extract_bitfield_with_offset(uint value, int field_index, int carry_enable)
+int extract_bitfield_with_offset(uint packed_value, int field_id, int include_carry)
 
 {
-  int carry;
-  int shift_amount;
+  int carry_bit;
+  int shift_bits;
 
-  carry = 0;
-  if (((field_index - 1U) & value) != 0 && carry_enable != 0) {
-    carry = 1;
+  carry_bit = 0;
+  if (((field_id - 1U) & packed_value) != 0 && include_carry != 0) {
+    carry_bit = 1;
   }
-  shift_amount = find_index_in_table(field_index);
-  return (value >> (shift_amount & 0x1f)) + carry;
+  shift_bits = find_index_in_table(field_id);
+  return (packed_value >> (shift_bits & 0x1f)) + carry_bit;
 }

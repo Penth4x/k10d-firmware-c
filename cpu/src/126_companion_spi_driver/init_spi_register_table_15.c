@@ -15,59 +15,79 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Instruction at (ram,0x104394dc) overlaps instruction at (ram,0x104394da)
-    */
-/* WARNING: Removing unreachable block (ram,0x1043945a) */
-/* WARNING: Removing unreachable block (ram,0x1043945c) */
-/* WARNING: Removing unreachable block (ram,0x104394dc) */
-/* WARNING: Removing unreachable block (ram,0x104394de) */
-
 void init_spi_register_table_15(void)
-
 {
-                    /* Purpose: Initialize SPI register table (variant 15). Sets up SPI
-                       configuration registers for CCD timing IC.\nPattern: DAT_500001XX = addr,
-                       DAT_500002XX = data, DAT_500003XX = control.\nReturns: void. */
+  /* SPI/CCD timing IC register table: each slot XX has an address byte (0x1XX),
+     a data byte (0x2XX), and a control byte (0x3XX). */
+
+  /* slot 0x9 */
   DAT_50000109 = 0;
   DAT_50000209 = 5;
   DAT_50000309 = 4;
+
+  /* slot 0x0 */
   DAT_50000100 = 0;
   DAT_50000200 = 0;
   DAT_50000301 = 0xf;
   DAT_50000201 = 0x70;
   DAT_50000101 = 0;
+
+  /* slot 0x2 */
   DAT_50000102 = 0;
   DAT_50000202 = 0xef;
   DAT_50000302 = 0xf7;
+
+  /* slot 0x3 */
   DAT_50000103 = 0;
   DAT_50000203 = 0xff;
   DAT_50000303 = 0;
+
+  /* slot 0x4 */
   DAT_50000104 = 0;
   DAT_50000204 = 0x7f;
   DAT_50000304 = 0;
+
+  /* slot 0x5 */
   DAT_50000105 = 0;
   DAT_50000205 = 0xfe;
   DAT_50000305 = 0xec;
+
+  /* slot 0x6 */
   DAT_50000106 = 0;
   DAT_50000206 = 0xe0;
   DAT_50000306 = 0x10;
+
+  /* slot 0x7 */
   DAT_50000107 = 0;
   DAT_50000207 = 0x1f;
+
+  /* slot 0x8 */
   DAT_50000108 = 0;
   DAT_50000208 = 0x7e;
   DAT_50000308 = 0xfe;
+
+  /* slot 0xa */
   DAT_5000010a = 0;
   DAT_5000020a = 0xff;
+
+  /* slot 0xb */
   DAT_5000010b = 0;
   DAT_5000020b = 0xff;
+
+  /* slot 0xc */
   DAT_5000010c = 0;
   DAT_5000020c = 0xf3;
   DAT_5000030c = 0;
+
+  /* slot 0xd */
   DAT_5000010d = 0;
   DAT_5000020d = 0xff;
+
+  /* slot 0xe */
   DAT_5000010e = 4;
   DAT_5000020e = 0xff;
+
+  /* slot 0xf */
   DAT_5000010f = 0;
   DAT_5000020f = 1;
-  return;
 }

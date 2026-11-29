@@ -15,13 +15,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-int allocate_and_init_widget(uint32_t *param_1)
+int allocate_and_init_widget(uint32_t *widget_ptr)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x10), param_1 != (uint32_t *)0x0)) {
-    alloc_and_zero_two_words_1045bc0e(param_1);
-    alloc_and_zero_two_words_1045c3bc(param_1 + 2);
+  if ((widget_ptr != NULL) ||
+     (widget_ptr = (uint32_t *)heap_alloc((void *)0x10), widget_ptr != NULL)) {
+    alloc_and_zero_two_words_1045bc0e(widget_ptr);
+    alloc_and_zero_two_words_1045c3bc(widget_ptr + 2);
   }
-  return (int)param_1;
+  return (int)widget_ptr;
 }

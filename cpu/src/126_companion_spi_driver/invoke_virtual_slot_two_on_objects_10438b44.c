@@ -6,41 +6,41 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_two_on_objects_10438b44(uint32_t unused_arg0, uint32_t unused_arg1)
+void invoke_virtual_slot_two_on_objects_10438b44(uint32_t caller_obj_ptr, uint32_t unused_flag)
 
 {
-  int *obj;
-  vtbl_entry *vt;
+  int *singleton_obj;
+  vtbl_entry *vtable;
 
-  obj = (int *)get_or_create_singleton_object_10443050();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)get_or_create_singleton_object_10443050();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  obj = (int *)get_or_init_singleton_object_104468ae();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)get_or_init_singleton_object_104468ae();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  obj = (int *)get_or_init_sram_object_1042189c();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)get_or_init_sram_object_1042189c();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  obj = (int *)initialize_singleton_object_10445b64();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)initialize_singleton_object_10445b64();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  obj = (int *)get_or_init_singleton_object_10444792();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)get_or_init_singleton_object_10444792();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  obj = (int *)get_or_init_sram_object_10443fc0();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)get_or_init_sram_object_10443fc0();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  obj = (int *)initialize_singleton_object_10444fc4();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)initialize_singleton_object_10444fc4();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  obj = (int *)get_or_init_singleton_104ace60();
-  vt = (vtbl_entry *)(*obj);
-  vt[2].fn((int)obj + (int)vt[2].adj, 0);
+  singleton_obj = (int *)get_or_init_singleton_104ace60();
+  vtable = (vtbl_entry *)(*singleton_obj);
+  vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 }

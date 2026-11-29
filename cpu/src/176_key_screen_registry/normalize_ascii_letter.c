@@ -13,16 +13,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint normalize_ascii_letter(uint param_1)
+uint normalize_ascii_letter(uint ch)
 
 {
-  if (((int)param_1 < 0x41) || (0x5a < (int)param_1)) {
-    if (((int)param_1 < 0x61) || (0x7a < (int)param_1)) {
-      param_1 = 0;
-    }
-    else {
-      param_1 = param_1 - 0x20 & 0xff;
-    }
+  if ((int)ch >= 0x41 && (int)ch <= 0x5a) {
+    return ch;
   }
-  return param_1;
+  if ((int)ch >= 0x61 && (int)ch <= 0x7a) {
+    return (ch - 0x20) & 0xff;
+  }
+  return 0;
 }

@@ -16,7 +16,7 @@ void cls_105a2a8c_new(cls_105a2a8c *obj)
 {
   if ((obj != 0) ||
      (obj = (cls_105a2a8c *)heap_alloc((void *)8), obj != 0)) {
-    obj->field_0x4 = (uint32_t)&DAT_105a2a8c/*ROM*/;
+    obj->field_0x4 = (uint32_t)&DAT_105a2a8c/*ROM*/;  /* vtable pointer */
     obj->field_0x0 = 0;
   }
   return;

@@ -11,52 +11,52 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b4104 * cls_105b4130_new(cls_105b4130 *self)
+cls_105b4104 * cls_105b4130_new(cls_105b4130 *obj)
 
 {
-  uint32_t *sram_block;
-  void     *heap_base;
-  int       copy_off;
-  uint32_t  block_ptr;
-  int       next_off;
-  uint8_t   local_18[16];
+  uint32_t *sram_cfg;
+  void     *heap_desc;
+  int       src_idx;
+  uint32_t  pool_block;
+  int       dst_idx;
+  uint8_t   id_scratch[16];
 
-  if ((self != (cls_105b4130 *)0x0) ||
-     (self = (cls_105b4130 *)heap_alloc((void *)0x1c), self != (cls_105b4130 *)0x0)) {
-    cls_105b4104_new((cls_105b4104 *)self);
-    ((cls_105b4104 *)self)->field_0x18 = (uintptr_t)(&DAT_105b4130/*ROM*/);
-    sram_block = (uint32_t *)get_or_init_sram_block_1052b6fc();
-    init_object_with_two_ids_1052b824(local_18, sram_block);
-    /* copy 8 bytes from (sram_block - 16) into self->field_0x10..field_0x14 */
-    copy_off = 8;
+  if ((obj != (cls_105b4130 *)0x0) ||
+     (obj = (cls_105b4130 *)heap_alloc((void *)0x1c), obj != (cls_105b4130 *)0x0)) {
+    cls_105b4104_new((cls_105b4104 *)obj);
+    ((cls_105b4104 *)obj)->field_0x18 = (uintptr_t)(&DAT_105b4130/*ROM*/);
+    sram_cfg = (uint32_t *)get_or_init_sram_block_1052b6fc();
+    init_object_with_two_ids_1052b824(id_scratch, sram_cfg);
+    /* copy 2 words from id_scratch into obj->field_0x10 / field_0x14 */
+    src_idx = 8;
     do {
-      next_off = copy_off + -4;
-      *(uint32_t *)(next_off + (int)&((cls_105b4104 *)self)->field_0x10)
-        = *(uint32_t *)(&stack0xffffffe4 + copy_off);
-      copy_off = next_off;
-    } while (next_off != 0);
-    free_heap_if_flagged_1045c402(local_18, 2);
-    heap_base = (void *)get_system_heap();
+      dst_idx = src_idx + -4;
+      *(uint32_t *)(dst_idx + (int)&((cls_105b4104 *)obj)->field_0x10)
+        = *(uint32_t *)(&stack0xffffffe4 + src_idx);
+      src_idx = dst_idx;
+    } while (dst_idx != 0);
+    free_heap_if_flagged_1045c402(id_scratch, 2);
+    heap_desc = (void *)get_system_heap();
     {
-      int w0 = return_first_word_1045c514(sram_block);
-      int w1 = read_struct_field_at_offset_4(sram_block);
-      block_ptr = mempool_get_block(heap_base, (void *)(w0 * w1 * 2), 0);
+      int word0 = return_first_word_1045c514(sram_cfg);
+      int word1 = read_struct_field_at_offset_4(sram_cfg);
+      pool_block = mempool_get_block(heap_desc, (void *)(word0 * word1 * 2), 0);
     }
-    ((cls_105b4104 *)self)->field_0x0 = block_ptr;
-    heap_base = (void *)get_system_heap();
+    ((cls_105b4104 *)obj)->field_0x0 = pool_block;
+    heap_desc = (void *)get_system_heap();
     {
-      int w0 = return_first_word_1045c514(sram_block);
-      int w1 = read_struct_field_at_offset_4(sram_block);
-      block_ptr = mempool_get_block(heap_base, (void *)(w0 * w1 * 2), 0);
+      int word0 = return_first_word_1045c514(sram_cfg);
+      int word1 = read_struct_field_at_offset_4(sram_cfg);
+      pool_block = mempool_get_block(heap_desc, (void *)(word0 * word1 * 2), 0);
     }
-    ((cls_105b4104 *)self)->field_0x4 = block_ptr;
-    heap_base = (void *)get_system_heap();
+    ((cls_105b4104 *)obj)->field_0x4 = pool_block;
+    heap_desc = (void *)get_system_heap();
     {
-      int w0 = return_first_word_1045c514(sram_block);
-      int w1 = read_struct_field_at_offset_4(sram_block);
-      block_ptr = mempool_get_block(heap_base, (void *)(w0 * w1 * 2), 0);
+      int word0 = return_first_word_1045c514(sram_cfg);
+      int word1 = read_struct_field_at_offset_4(sram_cfg);
+      pool_block = mempool_get_block(heap_desc, (void *)(word0 * word1 * 2), 0);
     }
-    ((cls_105b4104 *)self)->field_0x8 = block_ptr;
+    ((cls_105b4104 *)obj)->field_0x8 = pool_block;
   }
-  return (cls_105b4104 *)self;
+  return (cls_105b4104 *)obj;
 }

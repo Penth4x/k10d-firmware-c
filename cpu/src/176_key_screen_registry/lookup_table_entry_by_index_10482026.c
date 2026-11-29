@@ -6,19 +6,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t lookup_table_entry_by_index_10482026(void *registry)
+uint32_t lookup_table_entry_by_index_10482026(void *reg)
 {
-  int key_index;
-  uint32_t entry;
-  uint8_t *dummy;
+  int idx;
+  uint32_t result;
+  uint8_t *key_out;
 
-  key_index = screen_key_find(registry, dummy);
-  if (key_index < 0) {
-    entry = *(uint32_t *)((int)registry + 0x10);
+  idx = screen_key_find(reg, key_out);
+  if (idx < 0) {
+    /* fallback: read the default entry stored at registry+0x10 */
+    result = *(uint32_t *)((int)reg + 0x10);
   }
   else {
-    int table_base = *(int *)((int)registry + 0xc);
-    entry = *(uint32_t *)(table_base + key_index * 8);
+    /* table_base at registry+0xc; each entry is 8 bytes wide */
+    uint32_t table_base = *(uint32_t *)((int)reg + 0xc);
+    result = *(uint32_t *)(table_base + idx * 8);
   }
-  return entry;
+  return result;
 }
