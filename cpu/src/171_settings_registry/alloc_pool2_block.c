@@ -6,13 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t alloc_pool2_block(void *param_1)
+uint32_t alloc_pool2_block(void *alloc_size)
 
 {
-  void *pvVar1;
-  uint32_t uVar2;
-  
-  pvVar1 = (void *)get_system_heap();
-  uVar2 = mempool_get_block(pvVar1,param_1,2);
-  return uVar2;
+  void *heap_base;
+  uint32_t block;
+
+  heap_base = (void *)get_system_heap();
+  block = mempool_get_block(heap_base, alloc_size, 2);
+  return block;
 }

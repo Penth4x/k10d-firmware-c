@@ -15,32 +15,33 @@
 #include "globals.h"
 #include "funcs.h"
 
-int process_buffer_state_transition_1053f676(char *param_1,void *param_2,int param_3)
+int process_buffer_state_transition_1053f676(char *name_str, void *payload_src, int record_word)
 
 {
-  int iVar1;
-  uintptr_t sp;
-  char *pcStack_1c;
-  
-  if ((param_2 == 0) || (param_3 == 0)) {
-    iVar1 = -0x16;
+  int result;
+  char *record_ptr;
+
+  if ((payload_src == 0) || (record_word == 0)) {
+    result = -0x16;
   }
   else {
-    iVar1 = validate_alphanumeric_string(param_1);
-    if ((iVar1 == 0) && (iVar1 = initialize_0x80_byte_record(param_1,param_2,param_3,&pcStack_1c), iVar1 == 0)) {
-      if (*pcStack_1c == '\x11') {
-        iVar1 = process_block_range(pcStack_1c);
-        if (iVar1 == 0) {
-          *pcStack_1c = '\x01';
+    result = validate_alphanumeric_string(name_str);
+    if ((result == 0) &&
+        (result = initialize_0x80_byte_record(name_str, payload_src, record_word, &record_ptr),
+         result == 0)) {
+      if (*record_ptr == '\x11') {
+        result = process_block_range(record_ptr);
+        if (result == 0) {
+          *record_ptr = '\x01';
         }
-        else if (iVar1 == -0x390) {
-          iVar1 = -0x38e;
+        else if (result == -0x390) {
+          result = -0x38e;
         }
       }
-      if (iVar1 != 0) {
-        init_lens_update_context_10537c34(pcStack_1c,0);
+      if (result != 0) {
+        init_lens_update_context_10537c34(record_ptr, 0);
       }
     }
   }
-  return iVar1;
+  return result;
 }

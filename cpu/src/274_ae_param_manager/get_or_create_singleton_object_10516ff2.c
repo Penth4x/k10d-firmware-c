@@ -9,8 +9,9 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t get_or_create_singleton_object_10516ff2(void)
-
 {
+  /* Lazy-init singleton: on first call, construct the object and link it
+   * into the global list; subsequent calls just return the stored address. */
   if (_DAT_8005a144/*SDRAM*/ == 0) {
     _DAT_8005a144/*SDRAM*/ = 1;
     cls_105d6484_new((cls_105d6484 *)0x8005a134/*SDRAM*/);

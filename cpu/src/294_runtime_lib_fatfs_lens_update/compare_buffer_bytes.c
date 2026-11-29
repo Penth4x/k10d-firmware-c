@@ -6,24 +6,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-int compare_buffer_bytes(void *param_1,void *param_2,int param_3)
+int compare_buffer_bytes(const uint8_t *buf_a, const uint8_t *buf_b, int len)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = -1;
+  int idx;
+  int diff;
+
+  idx = -1;
   while( true ) {
-    iVar2 = iVar2 + 1;
-    if (param_3 < 1) {
+    idx = idx + 1;
+    if (len < 1) {
       return 0;
     }
-    iVar1 = (uint)*(byte *)(iVar2 + (int)param_1) - (uint)*(byte *)(iVar2 + (int)param_2);
-    if (iVar1 != 0) break;
-    param_3 = param_3 + -1;
-    if (*(byte *)(iVar2 + (int)param_2) == 0) {
+    diff = buf_a[idx] - buf_b[idx];
+    if (diff != 0) break;
+    len = len + -1;
+    if (buf_b[idx] == 0) {
       return 0;
     }
   }
-  return iVar1;
+  return diff;
 }

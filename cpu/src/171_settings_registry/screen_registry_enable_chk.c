@@ -17,26 +17,29 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool screen_registry_enable_chk(void *param_1,uint8_t *param_2)
+bool screen_registry_enable_chk(void *screen_ctx, uint8_t *entry_key)
 
 {
-  char cVar2;
-  int iVar1;
-  bool bVar3;
-  
-  cVar2 = screen_registry_cur_enabled((void *)(_DAT_80010030/*SDRAM*/),(uint8_t *)(param_2));
-  bVar3 = true;
-  if (cVar2 == '\0') {
-    iVar1 = screen_enable_by_key((void *)(_DAT_80010030/*SDRAM*/),(uint8_t *)(param_2));
-    if (iVar1 == 0) {
-      bVar3 = false;
+  char cur_enabled;
+  int key_ok;
+  bool enabled;
+
+  /* _DAT_80010030 is the registry base word; the original re-reads it fresh as the
+     1st argument of each of these three calls (an intervening call may mutate it),
+     so the read is intentionally repeated rather than hoisted. */
+  cur_enabled = screen_registry_cur_enabled((void *)(_DAT_80010030), entry_key);
+  enabled = true;
+  if (cur_enabled == '\0') {
+    key_ok = screen_enable_by_key((void *)(_DAT_80010030), entry_key);
+    if (key_ok == 0) {
+      enabled = false;
     }
     else {
-      bVar3 = screen_activate_ondemand(param_1,param_2);
-      if (!bVar3) {
-        clear_entry_flags_in_table((void *)(_DAT_80010030/*SDRAM*/),(uint8_t *)(param_2));
+      enabled = screen_activate_ondemand(screen_ctx, entry_key);
+      if (!enabled) {
+        clear_entry_flags_in_table((void *)(_DAT_80010030), entry_key);
       }
     }
   }
-  return bVar3;
+  return enabled;
 }

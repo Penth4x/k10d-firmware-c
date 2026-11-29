@@ -6,15 +6,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_eight_bytes_1045bf68(void *param_1,void *param_2)
+void copy_eight_bytes_1045bf68(uint32_t *dest,uint32_t *src)
 
 {
-  int iVar1;
-  
-  iVar1 = 8;
+  int byte_off;
+
+  // byte_off is a raw byte offset (8,4,0) stepped down by one word per pass;
+  // byte_off >> 2 is the word index, so dest[byte_off >> 2] lands at dest + byte_off.
+  byte_off = 8;
   do {
-    iVar1 = iVar1 + -4;
-    *(uint32_t *)(iVar1 + (int)param_1) = *(uint32_t *)(iVar1 + (int)param_2);
-  } while (iVar1 != 0);
+    byte_off = byte_off + -4;
+    dest[byte_off >> 2] = src[byte_off >> 2];
+  } while (byte_off != 0);
   return;
 }

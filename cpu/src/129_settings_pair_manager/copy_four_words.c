@@ -13,17 +13,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_four_words(void *param_1,void *param_2)
+void copy_four_words(uint32_t *dest, uint32_t *src)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 8;
-  do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)param_1 + iVar2 + 4) = *(uint32_t *)(iVar1 + (int)param_2);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  return;
+  int offset;
+
+  offset = 8;
+  do
+  {
+    offset -= 4;
+    *(uint32_t *)((int)(dest + 2) + offset) = *(uint32_t *)((int)src + offset);
+  } while (offset != 0);
 }

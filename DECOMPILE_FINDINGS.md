@@ -450,3 +450,27 @@ The original inlines the FR hardware unsigned divide (`mov r4,sr5` stages the di
 
 ## cls_105b43cc_new  (`cpu/src/197_settings_registry/cls_105b43cc_new.c`)
 - [B-12s] halfword store at offset 0x34 widened to word store @ `base->field_0x34 = 0` (C emits 32-bit `st`) vs `sth r0,@(r13,r8)` at 0x104930da (16-bit halfword store) -> C zeros 4 bytes (0x34–0x37) but the original only zeros 2 bytes (0x34–0x35); the field at 0x34 is a 16-bit member, not 32-bit. fcc confirms: `ST R0,@(R13,R8)` at offset 52 vs original `STH`.
+
+## copy_four_words  (`cpu/src/129_settings_pair_manager/copy_four_words.c`)
+- none
+
+The decompiled C is faithful to the disassembly. The original loop (`r13=8; r13-=4; ld @(r13,r5); st @(r13,r4); bne r13!=0`) performs exactly two 32-bit word copies: `dest[3]=src[1]` then `dest[2]=src[0]`. The C's `do/while` with `iVar2=8` stepping down by 4 matches exactly. No dropped args, no width/offset/sign mismatch, no control-flow divergence.
+
+## compare_buffer_bytes  (`cpu/src/294_runtime_lib_fatfs_lens_update/compare_buffer_bytes.c`)
+- none
+
+The C faithfully represents the machine code. Tracing the original:
+- `r13` = index (starts -1, incremented in delay slot before each access)
+- `r6` = param_3 - 1 (decremented at entry), checked with `blt` (signed < 0) → equivalent to C's `param_3 < 1`
+- `ldub @(r13,r4)` / `ldub @(r13,r5)` → unsigned byte loads from both buffers
+- `sub r1,r0` → r0 = buf_a[i] - buf_b[i] (32-bit subtraction of zero-extended bytes)
+- `bne:d` on r0 → exit with difference if non-zero
+- `cmp #0,r1` + `bne:d` → loop if buf_b[i] ≠ 0, else fall through to `ret` with r0=0
+- `ret:d` with delay-slot `mov r0,r4` → returns r0
+
+The C matches all of this: same loop structure, same signed comparison, same unsigned byte loads, same subtraction semantics, same null-termination check, same return values (0 for equal/null/exhausted, byte-difference for mismatch). The fcc output confirms equivalent data operations and control flow.
+
+## copy_eight_bytes_1045bf68  (`cpu/src/129_settings_pair_manager/copy_eight_bytes_1045bf68.c`)
+- none
+
+The decompiled C is a faithful 8-byte (2-word) copy. Tracing the original: `r13=8`; loop `r13-=4; r12=*(r5+r13); *(r4+r13)=r12; bne loop` runs for `r13=4` then `r13=0` (the `bne` tests the Z flag set by `add2`, so it exits once `r13` reaches 0) — i.e. it copies the word at byte-offset 4, then the word at byte-offset 0, source = `r5` (param_2), dest = `r4` (param_1). The C's `do { iVar1-=4; *(param_1+iVar1)=*(param_2+iVar1); } while (iVar1!=0)` with `iVar1` starting at 8 executes the identical two iterations (offset 4, then offset 0) in the identical read-then-write order. `iVar1` is a raw byte offset added to the base (matching the unscaled `@(r13,r4)`), so there is no B-9 scaling mismatch, no dropped/extra access, and no sign/width divergence.

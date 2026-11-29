@@ -18,32 +18,31 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_object_state_10430446(void *param_1)
+void initialize_object_state_10430446(cls_1059f088 *obj)
 
 {
-  int iVar1;
-  void *pvVar2;
-  
-  send_mailbox_message((int *)((int)param_1 + 100));
-  forward_three_args_to_helper_10459edc((void *)((int)param_1 + 0x6c),2,2);
-  forward_three_args_to_helper_10459edc((void *)((int)param_1 + 0x74),1,1);
-  wait_flg_obj((void *)((int)param_1 + 0x7c),0);
-  wait_flg_obj((void *)((int)param_1 + 0x84),0);
-  alloc_pool_and_init_task((int *)((int)param_1 + 8),10,0x2000,4);
-  forward_three_args_to_helper_10459edc((void *)((int)param_1 + 0x44),1,1);
-  iVar1 = heap_alloc((void *)0x40);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  int heap_ptr;
+  void *table_base;
+
+  send_mailbox_message((int *)((int)obj + 0x64));
+  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x6c), 2, 2);
+  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x74), 1, 1);
+  wait_flg_obj((void *)((int)obj + 0x7c), 0);
+  wait_flg_obj((void *)((int)obj + 0x84), 0);
+  alloc_pool_and_init_task((int *)((int)obj + 8), 10, 0x2000, 4);
+  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x44), 1, 1);
+  heap_ptr = heap_alloc((void *)0x40);
+  if (heap_ptr == 0) {
+    heap_ptr = 0;
   }
   else {
-    cls_105a8a1c_new((cls_105a8a1c *)(iVar1));
+    cls_105a8a1c_new((cls_105a8a1c *)heap_ptr);
   }
-  *(int *)((int)param_1 + 0x98) = iVar1;
-  forward_three_args_to_helper_10459edc((void *)((int)param_1 + 0x90),1,1);
-  create_kernel_object((int *)((int)param_1 + 0x24));
-  iVar1 = initialize_singleton_object_1045d6a0();
-  pvVar2 = *(void **)(iVar1 + 0x1c);
-  allocate_free_slot_in_table_1045e7f2(pvVar2,9,(int)param_1 + 4);
-  allocate_free_slot_in_table_1045e7f2(pvVar2,0xb,(int)param_1 + 4);
+  *(int *)((int)obj + 0x98) = heap_ptr;
+  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x90), 1, 1);
+  create_kernel_object((int *)((int)obj + 0x24));
+  table_base = *(void **)(initialize_singleton_object_1045d6a0() + 0x1c);
+  allocate_free_slot_in_table_1045e7f2(table_base, 9, (int)obj + 4);
+  allocate_free_slot_in_table_1045e7f2(table_base, 0xb, (int)obj + 4);
   return;
 }
