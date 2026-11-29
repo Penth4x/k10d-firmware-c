@@ -22,8 +22,8 @@ uint32_t get_or_init_singleton_10491684(void)
    * the queue; subsequent callers skip straight to the return. */
   if (_DAT_80048ef4 == 0) {
     _DAT_80048ef4 = 1;
-    allocate_two_object_pair((void *)0x80048eec);
-    prepend_to_singly_linked_list((void *)0x80010478);
+    allocate_two_object_pair((uint32_t *)0x80048eec);
+    prepend_to_singly_linked_list((uint32_t *)0x80010478);
   }
   return 0x80048eec;
 }

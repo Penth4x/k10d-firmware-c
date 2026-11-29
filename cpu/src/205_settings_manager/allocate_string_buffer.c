@@ -6,55 +6,56 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint16_t * allocate_string_buffer(uint16_t *param_1)
+uint16_t * allocate_string_buffer(uint16_t *slot)
 
 {
-  short sVar1;
-  char *pcVar2;
-  int iVar3;
-  uint uVar4;
-  void *pvVar5;
-  int iVar6;
-  int iVar7;
-  uintptr_t sp;
-  uint8_t uStack_9;
-  
-  if ((param_1 != (uint16_t *)0x0) ||
-     (param_1 = (uint16_t *)heap_alloc((void *)0x18), param_1 != (uint16_t *)0x0)) {
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-    param_1[9] = 0;
-    *(uint32_t *)(param_1 + 10) = 0;
-    *param_1 = 4;
-    param_1[1] = 6;
-    param_1[2] = 0;
-    param_1[3] = 4;
-    param_1[4] = 6;
-    heap_alloc_one_byte_1045926e((int)&uStack_9);
-    pcVar2 = (char *)return_pentax_string_ptr((uint32_t)(&uStack_9));
-    iVar3 = count_string_bytes(pcVar2);
-    uVar4 = (iVar3 + 1U & 0xffff) + 3;
-    param_1[5] = (ushort)uVar4 & 0xfffc;
-    pvVar5 = (void *)heap_alloc_2(uVar4 & 0xfffc);
-    *(void **)(param_1 + 10) = pvVar5;
-    fill_byte_array(pvVar5,0x20,(uint)(ushort)param_1[5]);
-    iVar7 = *(int *)(param_1 + 10);
-    iVar6 = (uintptr_t)(return_pentax_string_ptr((uint32_t)(&uStack_9)));
-    pcVar2 = (char *)return_pentax_string_ptr((uint32_t)(&uStack_9));
-    iVar3 = count_string_bytes(pcVar2);
-    while (iVar3 != 0) {
-      iVar3 = iVar3 + -1;
-      *(uint8_t *)(iVar3 + iVar7) = *(uint8_t *)(iVar3 + iVar6);
+  short new_len;
+  char *src_str;
+  int src_len;
+  uint buf_size;
+  void *buf_ptr;
+  int src_addr;
+  int dst_addr;
+  uint8_t str_key;
+
+  if ((slot != (uint16_t *)0x0) ||
+     (slot = (uint16_t *)heap_alloc((void *)0x18), slot != (uint16_t *)0x0)) {
+    slot[5] = 0;
+    slot[6] = 0;
+    slot[7] = 0;
+    slot[8] = 0;
+    slot[9] = 0;
+    *(uint32_t *)(slot + 10) = 0;
+    *slot = 4;
+    slot[1] = 6;
+    slot[2] = 0;
+    slot[3] = 4;
+    slot[4] = 6;
+    heap_alloc_one_byte_1045926e((int)&str_key);
+    src_str = (char *)return_pentax_string_ptr((uint32_t)(&str_key));
+    src_len = count_string_bytes(src_str);
+    /* (len+1) truncated to 16 bits, +3, aligned down to 4, truncated to 16 bits */
+    buf_size = (src_len + 1U & 0xffff) + 3;
+    slot[5] = (ushort)buf_size & 0xfffc;
+    buf_ptr = (void *)heap_alloc_2(buf_size & 0xfffc);
+    *(void **)(slot + 10) = buf_ptr;
+    fill_byte_array(buf_ptr, 0x20, (uint)(ushort)slot[5]);
+    dst_addr = *(int *)(slot + 10);
+    src_addr = (uintptr_t)(return_pentax_string_ptr((uint32_t)(&str_key)));
+    src_str = (char *)return_pentax_string_ptr((uint32_t)(&str_key));
+    src_len = count_string_bytes(src_str);
+    /* copy bytes backwards from src into dst until a null byte is reached */
+    while (src_len != 0) {
+      src_len = src_len + -1;
+      *(uint8_t *)(src_len + dst_addr) = *(uint8_t *)(src_len + src_addr);
     }
-    *(uint8_t *)(((ushort)param_1[5] - 1) + *(int *)(param_1 + 10)) = 0;
-    sVar1 = param_1[5] + 2;
-    param_1[6] = sVar1;
-    param_1[7] = 0;
-    param_1[8] = param_1[5];
-    param_1[9] = sVar1;
-    heap_free_if_flagged(&uStack_9,2);
+    *(uint8_t *)(((ushort)slot[5] - 1) + *(int *)(slot + 10)) = 0;
+    new_len = slot[5] + 2;
+    slot[6] = new_len;
+    slot[7] = 0;
+    slot[8] = slot[5];
+    slot[9] = new_len;
+    heap_free_if_flagged(&str_key, 2);
   }
-  return param_1;
+  return slot;
 }

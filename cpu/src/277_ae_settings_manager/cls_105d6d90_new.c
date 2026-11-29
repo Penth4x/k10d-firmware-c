@@ -11,26 +11,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105d6d90_new(cls_105d6d90 *obj)
+void cls_105d6d90_new(cls_105d6d90 *self)
 
 {
-  int zero_count;
-  int zero_off;
+  int remaining_pairs;
+  int byte_off;
 
-  if ((obj != (cls_105d6d90 *)0x0) ||
-     (obj = (cls_105d6d90 *)heap_alloc((void *)0x70), obj != (cls_105d6d90 *)0x0)) {
-    obj->field_0x6c = (uintptr_t)(&DAT_105d6d90/*ROM*/);
-    obj->field_0x68 = 0xffff;
-    obj->field_0x6a = 0xff;
-    zero_count = 0xc;
-    zero_off = 0;
+  if ((self != (cls_105d6d90 *)0x0) ||
+     (self = (cls_105d6d90 *)heap_alloc((void *)0x70), self != (cls_105d6d90 *)0x0)) {
+    self->field_0x6c = (uintptr_t)(&DAT_105d6d90/*ROM*/);
+    self->field_0x68 = 0xffff;
+    self->field_0x6a = 0xff;
+    remaining_pairs = 0xc;
+    byte_off = 0;
     do {
-      *(uint32_t *)((int)&obj->field_0x0 + zero_off) = 0;
-      *(uint32_t *)((int)&obj->field_0x4 + zero_off) = 0;
-      zero_count = zero_count + -1;
-      zero_off = zero_off + 8;
-    } while (-1 < zero_count);
-    obj->field_0x64 = 0xfffffffe;
+      *(uint32_t *)((int)self + byte_off) = 0;
+      *(uint32_t *)((int)self + byte_off + 4) = 0;
+      remaining_pairs = remaining_pairs + -1;
+      byte_off = byte_off + 8;
+    } while (-1 < remaining_pairs);
+    self->field_0x64 = 0xfffffffe;
   }
   return;
 }

@@ -14,16 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 uint32_t get_or_init_singleton_10491b82(void)
-
 {
   /* One-shot init: on first call, build the event handler list and link it in */
-  if (_DAT_80048f1c/*SDRAM*/ == 0) {
-    _DAT_80048f1c/*SDRAM*/ = 1;
-    construct_event_handler_list((void *)0x80048ef8/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x8001048c/*SDRAM*/);
+  if (_DAT_80048f1c == 0) {
+    _DAT_80048f1c = 1;
+    construct_event_handler_list((void *)0x80048ef8);
+    prepend_to_singly_linked_list((void *)0x8001048c);
   }
-  return 0x80048ef8/*SDRAM*/;
+  return 0x80048ef8;
 }

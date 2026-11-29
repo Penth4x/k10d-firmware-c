@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint compute_modulo_10544c28(uint value, uint modulus)
+uint compute_modulo_10544c28(uint dividend, uint divisor)
 {
-  return value % modulus;
+  return dividend % divisor;
 }
