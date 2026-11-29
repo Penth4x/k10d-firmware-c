@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_object_method_at_offset_0x18_1044087a(void *param_1)
+void invoke_object_method_at_offset_0x18_1044087a(void *obj)
 
 {
-  set_flag2_with_notify(*(void **)((int)param_1 + 0x18));
-  return;
+    void *flag_obj = *(void **)((int)obj + 0x18);
+    set_flag2_with_notify(flag_obj);
 }

@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_object_method_at_offset_0x14(void *param_1)
+void invoke_object_method_at_offset_0x14(void *parent)
 
 {
-  clear_flag2_with_notify(*(void **)((int)param_1 + 0x14));
-  return;
+  /* extract the sub-object pointer stored at parent+0x14 and dispatch clear_flag2 on it */
+  clear_flag2_with_notify(*(void **)((int)parent + 0x14));
 }

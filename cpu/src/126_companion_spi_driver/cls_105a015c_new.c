@@ -11,16 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105ab830 * cls_105a015c_new(cls_105a015c *param_1)
+cls_105ab830 * cls_105a015c_new(cls_105a015c *this)
 
 {
-                    /* Purpose: Initialize small vtable object (variant 20). Same pattern, different
-                       vtable (&DAT_105a015c).\nParams: param_1 = object (or null to
-                       allocate).\nReturns: object pointer. */
-  if ((param_1 != (cls_105a015c *)0x0) ||
-     (param_1 = (cls_105a015c *)heap_alloc((void *)4), param_1 != (cls_105a015c *)0x0)) {
-    cls_105ab830_new((cls_105ab830 *)param_1);
-    ((cls_105ab830 *)param_1)->field_0x0 = (uint32_t)&DAT_105a015c/*ROM*/;
+  if ((this != (cls_105a015c *)0x0) ||
+     (this = (cls_105a015c *)heap_alloc((void *)4), this != (cls_105a015c *)0x0)) {
+    cls_105ab830_new((cls_105ab830 *)this);
+    ((cls_105ab830 *)this)->field_0x0 = (uint32_t)&DAT_105a015c/*ROM*/;
   }
-  return (cls_105ab830 *)param_1;
+  return (cls_105ab830 *)this;
 }

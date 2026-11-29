@@ -19,11 +19,8 @@
 void init_dma_buffer_pointers(void)
 
 {
-                    /* Purpose: Initialize DMA buffer pointers. Sets up large memory-mapped regions
-                       (0x20000000, 0x1fc0000, 0x1f000000, 0x73200000).\nReturns: void. */
   _DAT_00000518 = 0x20000000;
   _DAT_0000051c = 0x1fc0000;
   _DAT_00000520 = 0x1f000000;
   _DAT_00000530 = 0x73200000;
-  return;
 }

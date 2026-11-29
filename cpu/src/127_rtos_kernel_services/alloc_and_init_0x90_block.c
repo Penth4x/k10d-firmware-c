@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int alloc_and_init_0x90_block(void *param_1)
-
+int alloc_and_init_0x90_block(void *heap_desc)
 {
-  if ((param_1 != 0) || (param_1 = (void *)heap_alloc((void *)0x90), param_1 != 0)) {
-    *(uint32_t *)((int)param_1 + 0x8c) = 0;
-    cpucom_txn_table_setup(param_1);
+  if ((heap_desc != 0) || (heap_desc = (void *)heap_alloc((void *)0x90), heap_desc != 0)) {
+    uint32_t *field_0x8c = (uint32_t *)((int)heap_desc + 0x8c);
+    *field_0x8c = 0;
+    cpucom_txn_table_setup(heap_desc);
   }
-  return (int)param_1;
+  return (int)heap_desc;
 }
