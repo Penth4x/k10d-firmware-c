@@ -15,5 +15,6 @@
 uint16_t return_global_word_104592ce(void)
 
 {
+  /* lduh @0x1000001c: zero-extended 16-bit ROM field, returned in r4 */
   return DAT_1000001c/*ROM*/;
 }

@@ -785,3 +785,29 @@ The C faithfully matches the machine code. The single `call:d @r12` (target `0x1
 - none
 
 The decompiled C faithfully matches the machine code. The single delayed call `call:d @r12` (to `clear_flag_with_notify`) receives exactly one argument: the delay-slot `ld @(r13,r4),r4` (with `r13 = 0x20`) loads `*(param_1 + 0x20)` into `r4` *before* the call, so the callee gets the pointer stored at offset 0x20 — exactly what `clear_flag_with_notify(*(void **)((int)param_1 + 0x20))` renders. The callee's arity is 1 (`void clear_flag_with_notify(void *param_1)`), and only `r4` is set up as an argument (r5–r7 untouched), so there is no dropped/extra register arg (no B-3). The `st sr1`/`ld sr1` prologue/epilogue is a compiler status-register save, not a data operation; fcc's `ENTER`/`LEAVE` is a benign equivalent. No width/offset/mask/sign-extension divergence.
+
+## fwupdate_mode_flag_test  (`cpu/src/146_firmware_update/fwupdate_mode_flag_test.c`)
+- [type] opaque object param_1: field at 0x234 (32-bit pointer) dereferenced but no struct type; caller `firmware_update_handler` also passes `void*`, no vtable or class identifier visible in the call chain
+
+## return_global_word_104592ce  (`cpu/src/127_rtos_kernel_services/return_global_word_104592ce.c`)
+- none
+
+The C is a faithful one-liner: the original is `ldi:32 #0x1000001c,r12` / `ret:d` with `lduh @r12,r4` in the delay slot — i.e. zero-extend the 16-bit ROM field at 0x1000001c into r4 and return it. The C `return DAT_1000001c;` with a `uint16_t` return type compiles to exactly that (the fcc asm confirms `LDUH @R12, R4`; the `LDI:20` vs `LDI:32` difference is a benign immediate-encoding choice, same constant, same register). No arguments, no side effects, no control flow — nothing to diverge.
+
+## return_global_word_104592d8  (`cpu/src/127_rtos_kernel_services/return_global_word_104592d8.c`)
+- none
+
+The decompiled C is a faithful one-liner: it returns the 16-bit halfword at ROM address `0x1000001e`, exactly matching the original `ldi:32 #0x1000001e,r12 / ret:d / lduh @r12,r4` (delay-slot load into the return register). The unused `param_x0` matches the asm, which never reads `r4`. No bug-class hit.
+
+## write_masked_value_to_40040300  (`cpu/src/126_companion_spi_driver/write_masked_value_to_40040300.c`)
+- [none] store-width mismatch @ `_DAT_40040300 = param_2 & 0xcd87;` (a `uint32_t` global → fcc emits `ST R5,@R12`, a 32-bit store) vs `sth r0,@r1` @ 0x10445440 (16-bit halfword store) -> the C writes 4 bytes to 0x40040300 (zeroing the word at 0x40040302), but the original writes only the low halfword and leaves 0x40040302 untouched; an extra 2-byte write to a neighbouring hardware register.
+
+## write_masked_value_to_40040320  (`cpu/src/126_companion_spi_driver/write_masked_value_to_40040320.c`)
+- [B-12s] store width widened: original writes a 16-bit halfword to the 0x40040320 register, but the decompiled C writes a full 32-bit word @ `_DAT_40040320 = param_2 & 0xc107;` (a `uint32_t` global) vs `sth r0,@r1` @ 0x104454d8 (and fcc emits `ST R5,@R12`, a 32-bit store) -> the C clobbers the two extra bytes at 0x40040322–0x40040323 that the original never touches; the faithful form is a 16-bit store (e.g. `*(uint16_t *)0x40040320 = value & 0xc107;`). Left intact here per the no-fix rule.
+
+## call_subroutine_with_zero  (`cpu/src/126_companion_spi_driver/call_subroutine_with_zero.c`)
+- [uncertain] sr1 save/restore dropped @ C body has no status-register save vs asm `st sr1,@-r15` … `ld @r15+,sr1` bracketing the `call:d 0x10446208` -> the original preserves sr1 across the call to `write_high_bits_to_40040004`; if that callee touches sr1 (e.g. interrupt/CCR state), the recompiled wrapper would leak the callee's sr1 to the caller. It is a status-register stack save (not a data access), so it may be a benign decompiler artifact, but per the "missing side effect" criterion it is worth flagging. No B-NN class covers it.
+- [type] none — the single parameter is a plain `uint32_t` forwarded by value; no pointer is dereferenced, so there is no opaque object to recover.
+
+## write_high_bits_to_40040004  (`cpu/src/126_companion_spi_driver/write_high_bits_to_40040004.c`)
+- [uncertain] store-width mismatch (halfword widened to word) @ `_DAT_40040004 = param_2 & 0xc000;` (fcc emits `ST R5,@R12`, a 32-bit word store) vs `sth r0,@r1` @ 0x10446216 (16-bit halfword store) -> the masked value `param_2 & 0xc000` is a 16-bit quantity, but because `_DAT_40040004` is a 32-bit global the C writes 4 bytes (0x40040004–0x40040007) where the original writes only 2 (0x40040004–0x40040005), clobbering the adjacent HW bytes 0x40040006–0x40040007 with 0x00. Same narrow-value-into-wide-field class as B-12s, but halfword→word rather than byte→word, so labelled uncertain. (Left intact in CLEANED per the no-fix rule.)

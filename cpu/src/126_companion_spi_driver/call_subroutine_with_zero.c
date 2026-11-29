@@ -13,9 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_with_zero(uint32_t param_1)
+void call_subroutine_with_zero(uint32_t value)
 
 {
-  write_high_bits_to_40040004(param_1,0);
+  // Forward the caller's value as the 1st arg (r4, untouched) and 0 as the 2nd arg
+  // (r5, loaded in the call's delay slot); the callee's return value is discarded.
+  write_high_bits_to_40040004(value, 0);
   return;
 }

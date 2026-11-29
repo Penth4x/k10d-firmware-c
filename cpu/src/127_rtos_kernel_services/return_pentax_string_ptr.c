@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char * return_pentax_string_ptr(uint32_t param_x0)
+char * return_pentax_string_ptr(uint32_t str_key)
 
 {
   return s_PENTAX_10000083;

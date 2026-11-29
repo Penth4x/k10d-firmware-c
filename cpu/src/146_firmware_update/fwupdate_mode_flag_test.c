@@ -14,11 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint fwupdate_mode_flag_test(void *param_1)
+uint fwupdate_mode_flag_test(void *fwupdate_obj)
 
 {
-  bool bVar1;
-  
-  bVar1 = test_flag_clear(*(void **)((int)param_1 + 0x234));
-  return (uint)bVar1;
+  void *flag_obj;
+  bool flag_clear_result;
+
+  flag_obj = *(void **)((int)fwupdate_obj + 0x234);
+  flag_clear_result = test_flag_clear(flag_obj);
+  return (uint)flag_clear_result;
 }

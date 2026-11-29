@@ -12,10 +12,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void heap_alloc_one_byte_1045a22e(int param_1)
+void heap_alloc_one_byte_1045a22e(int existing_block)
 
 {
-  if (param_1 == 0) {
+  if (existing_block == 0) {
     heap_alloc((void *)1);
   }
   return;

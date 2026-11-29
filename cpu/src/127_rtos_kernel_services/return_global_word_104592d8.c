@@ -9,5 +9,5 @@
 uint16_t return_global_word_104592d8(uint32_t param_x0)
 
 {
-  return DAT_1000001e/*ROM*/;
+  return DAT_1000001e;
 }

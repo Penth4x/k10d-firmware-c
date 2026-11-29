@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void alloc_one_byte_if_null_1047f0fe(int param_1)
+void alloc_one_byte_if_null_1047f0fe(int ptr)
 
 {
-  if (param_1 == 0) {
+  if (ptr == 0) {
     heap_alloc((void *)1);
   }
   return;

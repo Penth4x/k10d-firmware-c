@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040320(uint32_t param_1,ushort param_2)
+void write_masked_value_to_40040320(uint32_t layer,ushort value)
 
 {
-  _DAT_40040320 = param_2 & 0xc107;
+  // 0xc107 keeps only the writable bits of the 0x40040320 register
+  _DAT_40040320 = value & 0xc107;
   return;
 }
