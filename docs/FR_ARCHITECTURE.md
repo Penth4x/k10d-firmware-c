@@ -66,6 +66,16 @@ clamp's 3rd arg is `&pair_buf` (r9), NOT `1`. Reading `r6=1` from alloc's delay 
 reporting "C passes a pointer but asm passes 1" is a false B-3 — r6 was overwritten in clamp's
 own delay slot. Always resolve each arg register at the call's own delay slot first.
 
+**The delay slot applies to the FCC OUTPUT too, not just the original disasm.** fcc emits DELAYED
+calls — `CALL20:D`, `CALL:D` — and the instruction printed immediately AFTER a `CALL*:D` is that
+call's DELAY SLOT: it executes BEFORE the call and sets up that call's argument. So a `LD @R10,R5`
+right after `CALL20:D _f` is `_f`'s own 2nd-argument load (`r5 = *r10`), NOT a post-call operation
+and NOT the next call's setup. Verified FP: on `init_object_with_two_ids` the first
+`build_mode_config_block` call's 2nd arg `*src_id_ptr` is loaded in its delay slot `LD @R10,R5`
+(fcc) — the model read that `LD` as "the dereference only appears after the call, for the second
+call" and fabricated a dropped-arg B-3. When you compare fcc asm to the original, resolve each
+`CALL*:D`'s args at ITS delay slot on BOTH sides.
+
 **A delay-slot `ld @p,r4` (or `ld @(..),r4`) before a `call:d` loads that call's ARGUMENT — and a
 decompiled `f(*p)` captures it EXACTLY.** The deref is the argument, evaluated before the call, so
 `result = f(*p); return result;` is faithful to `call:d f / ld @p,r4 (delay slot) / … / ret` (which
