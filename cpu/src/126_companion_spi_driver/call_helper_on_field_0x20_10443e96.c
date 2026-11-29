@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_on_field_0x20_10443e96(void *param_1)
+void call_helper_on_field_0x20_10443e96(cls_105a0f08 *obj)
 
 {
-  clear_flag_with_notify(*(void **)((int)param_1 + 0x20));
+  clear_flag_with_notify((void *)obj->field_0x20);
   return;
 }

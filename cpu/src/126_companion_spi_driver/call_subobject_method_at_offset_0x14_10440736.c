@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subobject_method_at_offset_0x14_10440736(void *param_1)
+void call_subobject_method_at_offset_0x14_10440736(void *subobject)
 
 {
-  set_flag3_with_notify(*(void **)((int)param_1 + 0x14));
+  void *spi_block = *(void **)((int)subobject + 0x14);
+  set_flag3_with_notify(spi_block);
   return;
 }

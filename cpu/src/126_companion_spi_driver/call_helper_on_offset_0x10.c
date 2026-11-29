@@ -12,9 +12,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_on_offset_0x10(void *param_1)
+void call_helper_on_offset_0x10(void *sub_obj)
 
 {
-  clear_flag2_with_notify(*(void **)((int)param_1 + 0x10));
-  return;
+  void *target = *(void **)((int)sub_obj + 0x10);
+  clear_flag2_with_notify(target);
 }

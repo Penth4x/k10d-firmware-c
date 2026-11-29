@@ -6,9 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subobject_method_at_offset_0x14_10440724(void *param_1)
+void call_subobject_method_at_offset_0x14_10440724(void *subobj)
 
 {
-  clear_flag3_with_notify(*(void **)((int)param_1 + 0x14));
+  // pointer member at offset 0x14 of the subobject, forwarded as the callee's 1st arg
+  void *flag3_target = *(void **)((int)subobj + 0x14);
+  clear_flag3_with_notify(flag3_target);
   return;
 }

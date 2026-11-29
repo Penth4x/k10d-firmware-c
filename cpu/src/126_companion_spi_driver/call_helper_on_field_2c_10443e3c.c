@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_on_field_2c_10443e3c(void *param_1)
+void call_helper_on_field_2c_10443e3c(cls_105a0f08 *obj)
 
 {
-  set_flag_with_notify(*(void **)((int)param_1 + 0x1c));
+  /* Forward the object's field_0x1c (a 32-bit pointer) to the notify helper. */
+  set_flag_with_notify((void *)obj->field_0x1c);
   return;
 }

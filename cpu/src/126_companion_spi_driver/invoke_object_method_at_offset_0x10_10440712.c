@@ -12,9 +12,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_object_method_at_offset_0x10_10440712(void *param_1)
+void invoke_object_method_at_offset_0x10_10440712(void *sub_obj)
 
 {
-  set_flag2_with_notify(*(void **)((int)param_1 + 0x10));
+  /* flag-object pointer stored at sub_obj + 0x10 (struct type not yet recovered) */
+  void *flag_obj = *(void **)((int)sub_obj + 0x10);
+  set_flag2_with_notify(flag_obj);
   return;
 }

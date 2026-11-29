@@ -746,3 +746,42 @@ The original is exactly two instructions: `st r5,@r4` (delay slot of `ret:d`), i
 
 ## invoke_callback_at_offset_0x10  (`cpu/src/126_companion_spi_driver/invoke_callback_at_offset_0x10.c`)
 - [type] opaque object `param_1`: field at 0x10 dereferenced but no struct type; callers (`call_five_methods_on_object_field`, `dispatch_context_virtual_op`, `invoke_fourteen_helpers_on_subobject`) each extract a sub-object pointer from their own object at a different offset (0x30, 0xc, 0x18) and pass it here, where offset 0x10 of that sub-object holds a function pointer. No vtable is present (direct fixed-offset function pointer, not a vtable dispatch), so the class cannot be identified from a vtable address. Recovery: inspect the caller objects' struct definitions in structs.h — the sub-object type is whatever struct has a function-pointer field at offset 0x10 and is stored at offsets 0xc/0x18/0x30 in the caller's object.
+
+## invoke_object_method_at_offset_0x10_104406b8  (`cpu/src/126_companion_spi_driver/invoke_object_method_at_offset_0x10_104406b8.c`)
+- [type] opaque object `param_1`: field at offset 0x10 dereferenced (word load, passed as sole arg to `set_flag_with_notify`) but no struct type; the callers (`call_seven_helpers_on_subobject`, `invoke_fourteen_helpers_on_subobject`) pass sub-object pointers loaded from their own offsets 0x30/0x18, so `param_1` is a sub-object whose 0x10 field holds a pointer/ID forwarded to the notify helper — recover by identifying the sub-object struct from the SPI-driver unit's companion-object layout (the field at 0x10 is the value handed to `set_flag_with_notify`, not a vtable entry).
+
+## call_helper_on_offset_0x10  (`cpu/src/126_companion_spi_driver/call_helper_on_offset_0x10.c`)
+- [type] opaque object param_1: field at offset 0x10 dereferenced but no struct type; recover by identifying the parent struct whose field at offset 0xc yields param_1 (all three callers pass `*(obj + 0xc)`), or by identifying the concrete argument type expected by `clear_flag2_with_notify` (currently typed `void *`)
+
+## invoke_object_method_at_offset_0x10_10440712  (`cpu/src/126_companion_spi_driver/invoke_object_method_at_offset_0x10_10440712.c`)
+- [type] opaque object `param_1`: field at offset 0x10 dereferenced (word load, passed as `void*` to `set_flag2_with_notify`) but no struct type identified. Callers (`call_seven_helpers_on_subobject`, `invoke_fourteen_helpers_on_subobject`) extract this sub-object from their own object at offsets 0x18 and 0x30, suggesting a parent struct with multiple sub-object pointer fields. Recovery: identify the parent struct (the one with pointer fields at 0x18/0x30), then the sub-object type is whatever struct has a `void*`/flag-object pointer at offset 0x10 that feeds `set_flag2_with_notify`.
+
+## call_subobject_method_at_offset_0x14_10440724  (`cpu/src/126_companion_spi_driver/call_subobject_method_at_offset_0x14_10440724.c`)
+- none
+- [type] opaque object `param_1`: field at `0x14` (32-bit word load) dereferenced and passed as `void*` to `clear_flag3_with_notify`, but no struct type; `param_1` is the subobject at offset `0xc` of `cls_105a7d14` (both callers pass `*(obj+0xc)` / `*(param_1+0xc)`), so recover the subobject struct from `cls_105a7d14`'s layout — the `0x14` member is a plain pointer (no vtable present, so identify via the `cls_105a7d14` definition / caller argument types).
+
+## call_subobject_method_at_offset_0x14_10440736  (`cpu/src/126_companion_spi_driver/call_subobject_method_at_offset_0x14_10440736.c`)
+- [type] opaque object `param_1`: field at offset 0x14 (a `void*` pointer to an SPI block) dereferenced but no struct type; the callers (`dispatch_context_virtual_op`, `invoke_fourteen_helpers_on_subobject`) pass sub-object pointers extracted from a context at offsets 0x0c/0x30, and the callee `set_flag3_with_notify` names the target `spi_block` — recover the enclosing struct by identifying the context class that owns these sub-object slots and name the 0x14 field `spi_block`.
+
+## call_subroutine_on_field_0x18_104407d8  (`cpu/src/126_companion_spi_driver/call_subroutine_on_field_0x18_104407d8.c`)
+- none
+- [type] opaque object param_1: field at 0x18 dereferenced but no struct type; callers pass `*(void **)((int)obj + 0xc)` / `*(void **)(param_1 + 0xc)`, so param_1 is a subobject pointer loaded from offset 0xc of an outer object — recover the subobject's struct type from the outer object's field_0xc type (no vtable present to identify it directly)
+
+## call_helper_on_field_0x18_104407ea  (`cpu/src/126_companion_spi_driver/call_helper_on_field_0x18_104407ea.c`)
+- none
+- [type] opaque object param_1: field at 0x18 dereferenced but no struct type; the 0x18 field is passed to `set_flag3_with_notify(void *spi_block)` so it is an `spi_block` pointer — recover the containing struct from the caller argument types (`call_five_methods_on_object_field` / `dispatch_context_virtual_op` / `invoke_fourteen_helpers_on_subobject` all forward sub-object pointers) or from any struct carrying an `spi_block*` member at offset 0x18.
+
+## call_helper_on_field_0x18_1044080e  (`cpu/src/126_companion_spi_driver/call_helper_on_field_0x18_1044080e.c`)
+- [type] opaque object `param_1`: field at `0x18` dereferenced (`*(void **)((int)param_1 + 0x18)`) but no struct type; recover from the caller argument types — all three callers (`destroy_class_105a7d14_members`, `invoke_virtual_then_nine_helpers`, `release_pointer_at_offset_c_1046601a`) pass `*(void **)(outer + 0xc)`, so `param_1` is the sub-object stored at offset `0xc` of the outer object; `param_1` itself carries no vtable (the function only reads a pointer field and calls a fixed function), so the class cannot be pinned from a vtable address.
+
+No bug-class hits: the delay slot `ld @(r13,r4),r4` (r13=0x18, r4=param_1) is the call's own argument load, so `clear_flag_with_notify(*(param_1+0x18))` is exactly what the machine code does; the callee takes one argument and one is passed.
+
+## call_helper_on_field_2c_10443e3c  (`cpu/src/126_companion_spi_driver/call_helper_on_field_2c_10443e3c.c`)
+- none
+
+The C faithfully matches the machine code. The single `call:d @r12` (target `0x1043986a` = `set_flag_with_notify`) receives exactly one argument: its own delay slot `ld @(r13,r4),r4` (with `r13 = 0x1c`) loads `*(param_1 + 0x1c)` into `r4` *before* the call, so the callee gets the dereferenced field value, not the object pointer. The decompiled `set_flag_with_notify(*(void **)((int)param_1 + 0x1c))` captures this exactly (a delay-slot `ld @(..),r4` is the call's argument, not a post-call clobber). The `st sr1`/`ld @r15+,sr1` pair is just status-register save/restore (fcc renders it as `ENTER`/`LEAVE`), and the 32-bit `ld` width matches the `void **` deref. No dropped/extra args, no width/offset/sign divergence.
+
+## call_helper_on_field_0x20_10443e96  (`cpu/src/126_companion_spi_driver/call_helper_on_field_0x20_10443e96.c`)
+- none
+
+The decompiled C faithfully matches the machine code. The single delayed call `call:d @r12` (to `clear_flag_with_notify`) receives exactly one argument: the delay-slot `ld @(r13,r4),r4` (with `r13 = 0x20`) loads `*(param_1 + 0x20)` into `r4` *before* the call, so the callee gets the pointer stored at offset 0x20 — exactly what `clear_flag_with_notify(*(void **)((int)param_1 + 0x20))` renders. The callee's arity is 1 (`void clear_flag_with_notify(void *param_1)`), and only `r4` is set up as an argument (r5–r7 untouched), so there is no dropped/extra register arg (no B-3). The `st sr1`/`ld sr1` prologue/epilogue is a compiler status-register save, not a data operation; fcc's `ENTER`/`LEAVE` is a benign equivalent. No width/offset/mask/sign-extension divergence.
