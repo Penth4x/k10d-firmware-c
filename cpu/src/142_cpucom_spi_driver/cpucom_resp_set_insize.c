@@ -14,9 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cpucom_resp_set_insize(void *param_1,uint32_t param_2)
+void cpucom_resp_set_insize(uint32_t *resp, uint32_t in_size)
 
 {
-  *(uint32_t *)((int)param_1 + 8) = param_2;
-  return;
+  /* word index 2 == byte offset 8: the response's input-size field */
+  resp[2] = in_size;
 }

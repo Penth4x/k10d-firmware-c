@@ -811,3 +811,39 @@ The decompiled C is a faithful one-liner: it returns the 16-bit halfword at ROM 
 
 ## write_high_bits_to_40040004  (`cpu/src/126_companion_spi_driver/write_high_bits_to_40040004.c`)
 - [uncertain] store-width mismatch (halfword widened to word) @ `_DAT_40040004 = param_2 & 0xc000;` (fcc emits `ST R5,@R12`, a 32-bit word store) vs `sth r0,@r1` @ 0x10446216 (16-bit halfword store) -> the masked value `param_2 & 0xc000` is a 16-bit quantity, but because `_DAT_40040004` is a 32-bit global the C writes 4 bytes (0x40040004–0x40040007) where the original writes only 2 (0x40040004–0x40040005), clobbering the adjacent HW bytes 0x40040006–0x40040007 with 0x00. Same narrow-value-into-wide-field class as B-12s, but halfword→word rather than byte→word, so labelled uncertain. (Left intact in CLEANED per the no-fix rule.)
+
+## write_two_words_to_struct_1048ef20  (`cpu/src/191_sr_calibration_setup/write_two_words_to_struct_1048ef20.c`)
+- none
+- [type] opaque object param_1: fields at 0x26, 0x28 (two consecutive `uint16_t` halfwords) dereferenced but no struct type; no vtable visible in this function — the sole caller `call_helper_and_set_flag_104b7726` passes `*obj_slot_ptr` (a pointer loaded from a `uint32_t` slot), so the owning struct must be recovered from whatever allocates/initializes the object stored in that slot within unit `191_sr_calibration_setup`; the 0x26/0x28 halfword pair is the only field evidence available here
+
+## write_two_words_to_struct_1048ef2a  (`cpu/src/191_sr_calibration_setup/write_two_words_to_struct_1048ef2a.c`)
+- none
+- [type] opaque object `param_1`: fields at 0x2a, 0x2c (two `uint16_t` stores) dereferenced but no struct type; no vtable present on the object, so it cannot be identified by vtable address — recover it from the caller `call_helper_and_set_flag_104b7744`, which passes `*obj_ptr_slot` (a `uint32_t` slot holding the object pointer), and cross-reference the other writers/readers of that same object in unit `191_sr_calibration_setup` to find the struct that owns offsets 0x2a/0x2c.
+
+## alloc_one_byte_if_null_1049c618  (`cpu/src/205_settings_manager/alloc_one_byte_if_null_1049c618.c`)
+- none
+
+The decompiled C is faithful to the machine code. Tracing the single call: `call:d @r12` at `0x1049c624` has its own delay slot at `0x1049c626` = `ldi:8 #0x1,r4`, which executes *before* the transfer and sets the callee's 1st arg `r4 = 1`. The callee `heap_alloc(void *alloc_size)` takes exactly one argument, so the call is `heap_alloc(1)` — matching `heap_alloc((void *)1)`. The guard `cmp #0,r4 / bne 0x1049c628` branches *away* when `r4 != 0`, so the call fires only when `param_1 == 0`, matching `if (param_1 == 0)`. The delay-slot `ldi #1,r4` also clobbers `heap_alloc`'s return value, consistent with the `void` signature (the allocation is triggered for its side effect, result discarded). No dropped/extra arg, no width/offset/mask divergence, no control-flow mismatch. No struct fields are dereferenced, so no unrecovered type.
+
+## clear_task_flag_bits  (`cpu/src/000_rtos_kernel/clear_task_flag_bits.c`)
+- [none] The decompiled C faithfully matches the original disassembly in all data operations, control flow, offsets, widths, and sign extensions. The `mulh` (16-bit signed multiply) in the original is correctly rendered as `(short)param_1 * 0xc` in C; the `lduh`+`extsh` state check at offset −12 matches `*(short*)(iVar2 + -0xc) == -2`; the `ld`/`and`/`st` at offset −4 matches the 32-bit AND-NOT; all three return constants (0xffffffee, 0xffffffd6, 0) are correct. No bug-class hits.
+
+## clear_flag_at_offset_0x28  (`cpu/src/143_ui_task5_state/clear_flag_at_offset_0x28.c`)
+- none
+- [type] opaque object param_1: field at 0x28 (byte store) dereferenced but no struct type; the sole caller `initialize_object_with_optional_param(void *obj, int)` also passes a bare `void*` and this function performs no vtable access, so the class cannot be identified from here — recover by cross-referencing the other unit-143_ui_task5_state functions that touch the same object at neighbouring offsets to reconstruct the struct layout, then retype the parameter to that struct.
+
+## cpucom_resp_set_insize  (`cpu/src/142_cpucom_spi_driver/cpucom_resp_set_insize.c`)
+- none
+
+The C faithfully represents the machine code. Original: `ldi:8 #0x8,r13` / `ret:d` / delay-slot `st r5,@(r13,r4)` — a 32-bit store of the 2nd arg (r5) at the 1st arg (r4) + 8 (unscaled index, byte offset 8). The C `*(uint32_t *)((int)param_1 + 8) = param_2` is the same 32-bit store at byte offset 8, same arg mapping (r4=base, r5=value), same void return. The fcc output (`ADD #8,R4` / `RET:D` / `ST R5,@R4`) computes the identical effective address and width. No width/offset/mask/sign-extension or control-flow divergence; no bug class applies.
+
+## set_object_field_at_offset_0x14  (`cpu/src/142_cpucom_spi_driver/set_object_field_at_offset_0x14.c`)
+- none
+- [type] opaque object `param_1`: pointer slot at offset `0x14` dereferenced (`*(void **)((int)param_1 + 0x14) = param_2`) but no struct type; recover by identifying the cpucom context/message struct in `142_cpucom_spi_driver` that carries a pointer field at byte offset `0x14` (no vtable present here — it is a plain word store — so cite the caller argument types: callers hand in sub-object pointers such as `param_1[6]`, `*(void **)((int)param_1 + 0x18)`, `pvVar1`, i.e. members of a larger cpucom command/context record).
+
+## write_word_at_offset_16  (`cpu/src/142_cpucom_spi_driver/write_word_at_offset_16.c`)
+- [type] opaque object `param_1`: field at offset 0x10 (32-bit store) dereferenced but no struct type; callers pass various CPUCOM context/transaction pointers (`param_1[6]`, `*(void**)((int)param_1+0x18)`, local `pvVar1`) — recover by identifying the CPUCOM transaction struct (likely `cpucom_ctx` or similar) in structs.h that has a `uint32_t` field at offset 0x10 receiving command words like `0x1050005`/`0x1060000`; no vtable present in this function to pin the class.
+
+## set_byte_at_offset_0x29  (`cpu/src/143_ui_task5_state/set_byte_at_offset_0x29.c`)
+- none
+- [type] opaque object param_1: field at 0x29 dereferenced (byte store) but no struct type; no vtable is touched in this function, so recover the class from the caller argument types (`check_and_clear_object_state` / `initialize_object_with_optional_param` both hand over a bare `void*`) or from sibling functions that access the same object at other offsets — once that struct is named, this becomes `obj->field_0x29 = value;`

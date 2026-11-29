@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_kernel_object_id(uint32_t param_x0)
+uint32_t get_kernel_object_id(uint32_t unused_arg)
 
 {
   return DAT_10000010/*ROM*/;

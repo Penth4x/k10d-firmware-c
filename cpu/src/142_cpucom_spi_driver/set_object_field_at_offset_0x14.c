@@ -13,9 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_object_field_at_offset_0x14(void *param_1,void *param_2)
+void set_object_field_at_offset_0x14(void *obj,void *value)
 
 {
-  *(void **)((int)param_1 + 0x14) = param_2;
+  /* write the pointer slot at byte offset 0x14 of obj */
+  *(void **)((int)obj + 0x14) = value;
   return;
 }

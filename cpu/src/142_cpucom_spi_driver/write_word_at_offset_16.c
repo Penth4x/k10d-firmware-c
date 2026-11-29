@@ -15,9 +15,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_word_at_offset_16(void *param_1,uint32_t param_2)
+void write_word_at_offset_16(void *base, uint32_t value)
 
 {
-  *(uint32_t *)((int)param_1 + 0x10) = param_2;
+  *(uint32_t *)((char *)base + 0x10) = value;
   return;
 }

@@ -14,27 +14,30 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t clear_task_flag_bits(int param_1,uint param_2)
+uint32_t clear_task_flag_bits(int task_id, uint keep_mask)
 
 {
-  uint32_t uVar1;
-  int iVar2;
-  
-  if ((param_1 < 1) || (DAT_10011d46/*ROM*/ < param_1)) {
-    uVar1 = E_ID;
+  uint32_t result;
+  int tcb_addr;
+
+  if ((task_id < 1) || (DAT_10011d46/*ROM*/ < task_id)) {
+    result = E_ID;
   }
   else {
-    iVar2 = DAT_10011d10/*ROM*/ + (short)param_1 * 0xc;
-    if (*(short *)(iVar2 + -0xc) == -2) {
-      uVar1 = E_NOEXS;
+    /* TCB array base is a pointer stored at 0x10011d10; each entry is 12 bytes */
+    tcb_addr = DAT_10011d10/*ROM*/ + (short)task_id * 0xc;
+    /* state field at offset -12 (last word of previous entry / header) */
+    if (*(short *)(tcb_addr + -0xc) == -2) {
+      result = E_NOEXS;
     }
-    else if (param_2 == 0xffffffff) {
-      uVar1 = 0;
+    else if (keep_mask == 0xffffffff) {
+      result = 0;
     }
     else {
-      *(uint *)(iVar2 + -4) = *(uint *)(iVar2 + -4) & param_2;
-      uVar1 = 0;
+      /* flag field at offset -4 within the 12-byte TCB */
+      *(uint *)(tcb_addr + -4) = *(uint *)(tcb_addr + -4) & keep_mask;
+      result = 0;
     }
   }
-  return uVar1;
+  return result;
 }

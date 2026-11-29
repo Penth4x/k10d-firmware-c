@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_words_to_struct_1048ef20(void *param_1,uint16_t param_2,uint16_t param_3)
+void write_two_words_to_struct_1048ef20(uint16_t *obj, uint16_t word_a, uint16_t word_b)
 
 {
-  *(uint16_t *)((int)param_1 + 0x26) = param_2;
-  *(uint16_t *)((int)param_1 + 0x28) = param_3;
+  obj[0x13] = word_a; /* halfword at byte offset 0x26 */
+  obj[0x14] = word_b; /* halfword at byte offset 0x28 */
   return;
 }

@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_flag_at_offset_0x28(void *param_1)
+void clear_flag_at_offset_0x28(void *obj)
 
 {
-  *(uint8_t *)((int)param_1 + 0x28) = 0;
+  uint8_t *flag_byte = (uint8_t *)((int)obj + 0x28);
+  *flag_byte = 0;
   return;
 }
