@@ -151,8 +151,16 @@ Always apply `Ri = Ri OP Rj` and carry the UPDATED register forward.
 | `@r15+` | post-increment (pop) | — |
 | `@-r15` | pre-decrement (push) | — |
 | `@(r13,rj)` | base `r13` + index `rj` | **unscaled** — effective offset is the raw `rj` byte count |
-| `@(r14,disp)` | frame-local, signed 8-bit disp | **scaled by access width**: `ld` disp×4, `lduh` disp×2, `ldub` disp×1 |
-| `@(r15,N)` | stack slot, unsigned 4-bit N | ×4 (word) |
+| `@(r14,disp)` | frame-local, signed 8-bit disp | raw field ×width — **but this disassembler PRINTS the already-scaled byte offset** |
+| `@(r15,N)` | stack slot, unsigned 4-bit N | raw field ×4 — **printed already-scaled** |
+
+**The displacement shown for `@(r14,disp)` / `@(r15,N)` in THIS disassembler's output is already the
+final BYTE offset — the ×width scaling is baked into the printed number. Do NOT multiply it again.**
+So `st r5,@(r14,36)` writes to `r14 + 0x24` (36 decimal), NOT `r14 + 0x90`; if r14 was just set to a
+tcb pointer (`mov r4,r14`), that is `tcb + 0x24`, matching a C `*(tcb + 0x24)`. Taking the printed
+disp and multiplying by the access width a SECOND time invents false offset/field divergences
+(verified: `st r5,@(r14,36)` = tcb+0x24 was misread as tcb+0x90, a bogus B-9). The raw-encoding ×width
+note is about the instruction *encoding*; the number you READ is post-scaling — use it as-is.
 
 **Arithmetic immediates do NOT scale — only addressing modes do.** The disassembler prints the immediate add/subtract opcodes as **`add4`/`addn4`** (positive 4-bit immediate 0–15) and `add2`/`addn2` (negative immediate −16…−1). **The `4`/`2` in that mnemonic is a disassembler label for the opcode variant — NOT a multiplier on the operand.** `addn4 #N,Ri` computes `Ri = Ri + N` (raw N), full stop; there is no ×4/×width multiply. Width scaling happens ONLY inside the `@(r14,disp)`/`@(r15,N)` addressing modes above. So `addn4 #4,r8` adds **4**, not 16: a loop whose index is advanced by `addn4 #4` between four per-iteration checks at `base+0x88,+0x8c,+0x90,+0x94` has a **4-byte** stride and matches a C that reads `+0x88,+0x8c,+0x90,+0x94`. Never read `addn4 #N`/`add4 #N` as `+N×4`.
 
