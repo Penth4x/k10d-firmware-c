@@ -11,13 +11,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105ab830 * cls_1059f9a4_new(cls_1059f9a4 *param_1)
-
+cls_105ab830 * cls_1059f9a4_new(cls_1059f9a4 *this)
 {
-  if ((param_1 != (cls_1059f9a4 *)0x0) ||
-     (param_1 = (cls_1059f9a4 *)heap_alloc((void *)4), param_1 != (cls_1059f9a4 *)0x0)) {
-    cls_105ab830_new((cls_105ab830 *)param_1);
-    ((cls_105ab830 *)param_1)->field_0x0 = (uint32_t)&DAT_1059f9a4/*ROM*/;
-  }
-  return (cls_105ab830 *)param_1;
+    if (this != NULL || (this = (cls_1059f9a4 *)heap_alloc((void *)4), this != NULL)) {
+        cls_105ab830_new((cls_105ab830 *)this);
+        ((cls_105ab830 *)this)->field_0x0 = (uint32_t)&DAT_1059f9a4;
+    }
+    return (cls_105ab830 *)this;
 }
