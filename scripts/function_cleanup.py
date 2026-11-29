@@ -75,7 +75,9 @@ def _annotate_delay_slots(text):
     for ln in lines:
         notes = []
         if prev_delayed and ln.strip():
-            notes.append("<= DELAY SLOT: executes BEFORE the :d transfer above (its arg/return setup)")
+            notes.append("<= DELAY SLOT: executes BEFORE the :d transfer above (often the transfer's "
+                         "arg setup, but may be an unrelated SAVE/schedule -- a `mov rN,rCALLEE-SAVED` "
+                         "before a call is a SAVE; a void/0-arg callee takes NO args: check funcs.h arity)")
         if re.search(r'\b(mul|mulu|mulh|muluh)\b', ln) or MULW.search(ln):
             notes.append("multiply -> result in MDH:MDL (NOT a GPR); low word (product) read back via `mov sr5,rN`")
         if re.search(r'\bmov sr5\b', ln):

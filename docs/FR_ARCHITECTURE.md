@@ -143,6 +143,22 @@ written; the first register `Rj` is a read-only source, **unchanged**. (SLEIGH i
 (`mov Rj,Ri` → `Ri = Rj`; `cmp Rj,Ri` is the exception that writes **no** register — it only sets
 flags; stores write memory, not a register.)
 
+**`cmp Rj,Ri` compares `Ri` AGAINST `Rj` — it computes `Ri - Rj`** (SLEIGH:
+`:cmp ta_reg_j, ta_reg_i { resultflags(ta_reg_i - ta_reg_j) }`), i.e. the SECOND/rightmost operand
+is the left side of the subtraction, same primary-operand convention as the ALU ops. So after
+`cmp r4,r10`, a signed `ble` branches when **`r10 <= r4`** (not `r4 <= r10`), `bgt` when `r10 > r4`,
+etc. Verified FP: `cmp r4,r10 / ble` with r10=param_1, r4=max_id branches when `param_1 <= max_id`,
+so the out-of-range (fall-through) case is `param_1 > max_id`, which a C `max_id < param_1` renders
+CORRECTLY — reading `cmp r4,r10` as "max_id <= param_1" (reversed operands) fabricates a bogus
+boundary off-by-one (B-9). Always read `cmp Rj,Ri` as `Ri ? Rj`.
+
+**Before reporting a call drops/forwards arguments, check the callee's ARITY in funcs.h.** A
+`void`/0-arg callee (e.g. `bool rtos_can_dispatch(void)`) takes NO arguments, so `mov r4,r10 /
+mov r5,r11 / mov r6,r9` sitting before the call are **register SAVES** (preserving param_1/2/3 into
+callee-saved r9/r10/r11 so they survive the call), NOT argument setup. Reading those saves as
+"the original passes param_1..3 but the C dropped them" fabricates a false B-3. `mov rN,r{8-11,14}`
+(callee-saved targets) before a call is almost always a save-for-later, not an argument.
+
 **`mov` especially — the written register is the SECOND one; whichever register is FIRST is only
 read and is left unchanged.** So `mov r4,r8` sets **r8 = r4** and leaves r4 alone (it is COPYING r4
 OUT, e.g. saving it or setting up r8 as the next call's arg); `mov r8,r4` sets **r4 = r8**. A `mov`
