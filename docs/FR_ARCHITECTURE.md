@@ -47,6 +47,25 @@ Delayed transfer instructions carry a **`:d`** suffix: `call:d`, `jmp:d`, `ret:d
 delayed branch family (`bra:d`, `beq:d`, `bne:d`, … — decoder hi-nibble `0xF`; the plain,
 non-delayed branches are hi-nibble `0xE`).
 
+**ARGUMENT-READING PROCEDURE (apply this literally for EVERY call's args — most false
+dropped/wrong-arg findings come from skipping it).** To find what call X receives in register
+rM: start at X's **own delay slot** and scan **backward** to the most recent instruction that
+writes rM; THAT write is the argument. A value placed in rM earlier is X's argument ONLY if
+nothing — including X's delay slot and any intervening call's delay slot — rewrote rM since.
+In particular: a `ldi #const,rM` or `mov rA,rM` in an **earlier** call's delay slot is that
+earlier call's argument and is usually **dead** afterward; do NOT carry it forward as X's
+argument when X's own delay slot sets rM. Verified trap:
+```
+call:d alloc        ; alloc(... , r6)
+ldi:8 #1,r6         ; alloc's delay slot: r6 = 1  -> ALLOC's arg, dead after
+...                 ; (r9 holds &pair_buf, callee-saved, survives alloc)
+call:d clamp        ; clamp(r4, r5, r6)
+mov r9,r6           ; clamp's OWN delay slot: r6 = r9 (= &pair_buf) -> clamp's REAL 3rd arg
+```
+clamp's 3rd arg is `&pair_buf` (r9), NOT `1`. Reading `r6=1` from alloc's delay slot and
+reporting "C passes a pointer but asm passes 1" is a false B-3 — r6 was overwritten in clamp's
+own delay slot. Always resolve each arg register at the call's own delay slot first.
+
 **The single instruction immediately after a delayed transfer is its DELAY SLOT, and it
 executes BEFORE control transfers.** Consequences you must apply:
 - A register written in the delay slot of a `call:d` **is already set when the callee runs**,
