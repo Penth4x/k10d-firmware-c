@@ -12,11 +12,9 @@
 #include "funcs.h"
 
 cls_105b41d0 * cls_105b41d0_new(cls_105b41d0 *obj)
-
 {
-  if ((obj != (cls_105b41d0 *)0x0) ||
-     (obj = (cls_105b41d0 *)heap_alloc((void *)0xc), obj != (cls_105b41d0 *)0x0)) {
-    obj->field_0x8 = (uint32_t)&DAT_105b41d0/*ROM*/;
+  if (obj != NULL || (obj = (cls_105b41d0 *)heap_alloc((void *)0xc), obj != NULL)) {
+    obj->field_0x8 = (uint32_t)&DAT_105b41d0;
     obj->field_0x0 = 0;
     obj->field_0x4 = 0;
   }

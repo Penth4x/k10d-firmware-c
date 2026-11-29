@@ -11,13 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105a2af8 * cls_105a2af8_new(cls_105a2af8 *obj_ptr)
+cls_105a2af8 * cls_105a2af8_new(cls_105a2af8 *obj)
 
 {
-  if ((obj_ptr != (cls_105a2af8 *)0x0) ||
-     (obj_ptr = (cls_105a2af8 *)heap_alloc((void *)8), obj_ptr != (cls_105a2af8 *)0x0)) {
-    obj_ptr->field_0x4 = (uint32_t)&DAT_105a2af8/*ROM*/;
-    obj_ptr->field_0x0 = 0;
+  if ((obj != (cls_105a2af8 *)0x0) ||
+     (obj = (cls_105a2af8 *)heap_alloc((void *)8), obj != (cls_105a2af8 *)0x0)) {
+    obj->field_0x4 = (uint32_t)&DAT_105a2af8/*ROM*/;
+    obj->field_0x0 = 0;
   }
-  return obj_ptr;
+  return obj;
 }

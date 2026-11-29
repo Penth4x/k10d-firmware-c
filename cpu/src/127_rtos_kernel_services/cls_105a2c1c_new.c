@@ -14,13 +14,13 @@
 void cls_105a2c1c_new(cls_105a2c1c *obj)
 
 {
-  if ((obj != (cls_105a2c1c *)0x0) ||
-     (obj = (cls_105a2c1c *)heap_alloc((void *)0x14), obj != (cls_105a2c1c *)0x0)) {
+  if ((obj != NULL) ||
+     (obj = (cls_105a2c1c *)heap_alloc((void *)0x14), obj != NULL)) {
     obj->field_0x10 = (uint32_t)&DAT_105a2c1c/*ROM*/;
-    obj->field_0x0 = 0;
-    obj->field_0x4 = 0;
-    obj->field_0x8 = 0;
-    obj->field_0xc = 0;
+    obj->field_0x0  = 0;
+    obj->field_0x4  = 0;
+    obj->field_0x8  = 0;
+    obj->field_0xc  = 0;
   }
   return;
 }

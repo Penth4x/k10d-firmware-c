@@ -12,14 +12,13 @@
 #include "funcs.h"
 
 cls_1059e288 * cls_1059e288_new(cls_1059e288 *this)
-
 {
-  if ((this != (cls_1059e288 *)0x0) ||
-     (this = (cls_1059e288 *)heap_alloc((void *)0x18), this != (cls_1059e288 *)0x0)) {
-    this->field_0x14 = (uint32_t)&DAT_1059e288/*ROM*/;
-    this->field_0x0 = 0;
+  if ((this != 0) ||
+     (this = (cls_1059e288 *)heap_alloc((void *)0x18), this != 0)) {
+    this->field_0x14 = (uint32_t)&DAT_1059e288; /* vtable pointer at tail of 0x18-byte object */
+    this->field_0x0  = 0;
     cls_105a2bf8_new((cls_105a2bf8 *)&this->field_0x4);
-    this->field_0xc = 0;
+    this->field_0xc  = 0;
     this->field_0x10 = 0;
   }
   return this;

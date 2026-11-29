@@ -6,13 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void write_masked_value_to_400403f6(uint32_t unused,ushort value)
-
+void write_masked_value_to_400403f6(uint32_t irq_base, ushort irq_status)
 {
-  /* Mask the incoming value with 0xb802 and write the low halfword
-   * to hardware register 0x400403f6.  The first argument is unused. */
-  _DAT_400403f6 = value & 0xb802;
+  /* Mask IRQ status with 0xb802 (selects bits 1, 11-13, 15) and write to HW reg 0x400403f6. */
+  _DAT_400403f6 = irq_status & 0xb802;
   return;
 }

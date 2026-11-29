@@ -34,29 +34,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 
 The C `*DAT_10011c5c = 1` (where `DAT_10011c5c` is a pointer-typed global) faithfully represents the assembly: `ldi:32 #0x10011c5c,r1` / `ld @r1,r1` loads the pointer from 0x10011c5c, then `stb r0,@r1` (in the `ret:d` delay slot) stores byte 1 through that pointer. The fcc output (`LDI:32 #_DAT_10011c5c,R12` / `LD @R12,R0` / `STB R1,@R0`) matches the original instruction-for-instruction in semantics. No bug-class hit.
 
-## read_mmio_status_bits_10452a56  (`cpu/src/127_rtos_kernel_services/read_mmio_status_bits_10452a56.c`)
-- [none] 32-bit load where original uses 16-bit halfword load @ `return _DAT_400403f6 & 0xb802;` (fcc emits `LD @R12,R4`) vs `lduh @r12,r4` in original → In big-endian, the 32-bit `LD` places bytes at offset +2/+3 into the low 16 bits that the `AND #0xb802` inspects, whereas the original `lduh` reads bytes at offset +0/+1. The masked result therefore comes from a different 16-bit window of the MMIO register, producing a different value.
-
-## copy_structured_field_array  (`cpu/src/107_settings_manager/copy_structured_field_array.c`)
-- [none] 3-wide loop termination uses `while (-1 < iVar3)` (iVar3 >= 0) @ C `do { ... } while (-1 < iVar3);` vs asm `acc7` / `bp:d 0x1042875c` (branch if r7 > 0, strictly positive) -> when the post-decrement count hits exactly 0, the C executes one extra 3-wide iteration (3 extra halfword copies) that the original skips; e.g. param_4=6: C copies 6 elements, original copies 3. Same off-by-one in the 1-wide tail loop (`while (-1 < iVar3)` vs `bp:d 0x10428796`). Not a listed B-NN class; a decompiler misread of `bp` (positive) as `bpl`/`bge` (positive-or-zero).
-
-## write_masked_value_to_mmio_10452a24  (`cpu/src/127_rtos_kernel_services/write_masked_value_to_mmio_10452a24.c`)
-- [none] 32-bit word store where original performs a 16-bit halfword store @ `_DAT_4005000a = param_2 & 0x8800` (fcc emits `ST R5,@R12`) vs `sth r0,@r1` (original) → the C writes 4 bytes to 0x4005000a, corrupting the two bytes at 0x4005000c–0x4005000d that the original halfword store leaves untouched; the value itself (param_2 & 0x8800, at most 16 bits) is the same, but the store width diverges.
-
-## write_masked_value_to_400403f6  (`cpu/src/127_rtos_kernel_services/write_masked_value_to_400403f6.c`)
-- none
-
-The decompiled C faithfully matches the original machine code:
-- `ldi:20 #0xb802,r0` + `and r5,r0` → `param_2 & 0xb802` ✓
-- `ldi:32 #0x400403f6,r1` + `sth r0,@r1` (delay slot of `ret:d`) → `_DAT_400403f6 = …` (halfword store to the same address) ✓
-- `r4` (param_1) is never read in the original; the C declares it but never uses it ✓
-- No return value in the original; C is `void` ✓
-
-The fcc911s output (`ST R5, @R12` — word store of the unmasked arg) diverges from both the C and the original, but that is a fcc codegen artifact, not a decompilation error.
-
-## send_or_create_mailbox_message  (`cpu/src/127_rtos_kernel_services/send_or_create_mailbox_message.c`)
-- [none] The decompiled C faithfully represents the original machine code. The packed 32-bit value (CONCAT22 of param_3 and param_4) is stored in a local frame slot, `*param_1 = param_2` is written unconditionally (in the delay slot of the `bne:d`), the two `int #0x40` syscalls receive the correct arguments (FP−8 for the packed value pointer, sign-extended param_2 for the second call), and the −3 error return is correctly gated on a non-zero syscall result. No B-NN class hit.
-
 ## store_word_to_pointer_1000d41a  (`cpu/src/000_rtos_kernel/store_word_to_pointer_1000d41a.c`)
 - [none] Original stores `r5` to `[r0]` (via `r14`), but decompiled C `*param_1 = param_2` compiles to `st r5,@r4` @ `st r5,@r14` (where `r14=r0`) vs fcc `ST R5,@R4` -> the original's store target is the address in r0, not the first-argument register r4; the C assumes the standard r4 ABI and therefore writes to a different memory location than the real firmware does.
 
@@ -444,3 +421,12 @@ The decompiled C is behaviour-equivalent to the original machine code. Both use 
 - none
 
 The decompiled C reads `_DAT_400403f4` as a 32-bit global (fcc emits `LD`), while the original uses `lduh` (16-bit halfword). However, the mask `0xb802` (bits 1, 11, 12) only touches the low 16 bits, and the trailing `extuh` in the delay slot truncates to 16 bits, so the returned value is identical regardless of load width. No semantic divergence in the observable result.
+
+## read_mmio_status_bits_10452a56  (`cpu/src/127_rtos_kernel_services/read_mmio_status_bits_10452a56.c`)
+- [none] 32-bit word read where original does 16-bit halfword read @ `return _DAT_400403f6 & 0xb802;` (fcc emits `LD @R12,R4`) vs `lduh @r12,r4` @ 0x10452a5c -> on big-endian, `lduh` at 0x400403f6 fetches bytes [f6,f7] (the high half of the 32-bit word), but the 32-bit `LD` followed by `& 0xb802` selects bits 1,3,11,12 which live in bytes [f8,f9] (the low half). The recompilation therefore samples a different pair of MMIO bytes than the firmware, so the returned status bits are wrong whenever the two halves differ.
+
+## write_masked_value_to_mmio_10452a24  (`cpu/src/127_rtos_kernel_services/write_masked_value_to_mmio_10452a24.c`)
+- [none] store-width mismatch on the MMIO write @ `_DAT_4005000a = irq_status_raw & 0x8800;` (a 32-bit word store; fcc emits `ST R5,@R12`) vs `sth r0,@r1` (a 16-bit halfword store to 0x4005000a) -> the C writes 4 bytes (0x4005000a..0x4005000d) where the original writes only 2 (0x4005000a..0x4005000b); the extra upper halfword (value 0) lands on 0x4005000c/0x4005000d, an MMIO side effect the original never performs. Same narrow-to-wide store mechanism as B-12s, but on a global MMIO register rather than a struct field, so left unclassified. (Mask `0x8800` = bits 11+15 and the target address both match; the unused 1st arg `irq_ctx_field`/r4 is correctly absent from the body.)
+
+## write_masked_value_to_400403f6  (`cpu/src/127_rtos_kernel_services/write_masked_value_to_400403f6.c`)
+- [B-12s] 32-bit store where original emits 16-bit halfword store @ `_DAT_400403f6 = value & 0xb802;` (fcc emits `ST R5,@R12`) vs `sth r0,@r1` in original @ 0x10452a76 -> `_DAT_400403f6` is declared as a 32-bit type, so the C writes 4 bytes to 0x400403f6, corrupting the adjacent halfword register at 0x400403f8; the original writes only 2 bytes.

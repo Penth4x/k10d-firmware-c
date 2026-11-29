@@ -11,15 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a2be0_new(cls_105a2be0 *obj_ptr)
+void cls_105a2be0_new(cls_105a2be0 *obj)
 
 {
-  /* If obj_ptr is non-NULL, use it directly; otherwise heap-allocate 8 bytes.
-     Only initialise when we have a valid pointer. */
-  if ((obj_ptr != (cls_105a2be0 *)0x0) ||
-     (obj_ptr = (cls_105a2be0 *)heap_alloc((void *)8), obj_ptr != (cls_105a2be0 *)0x0)) {
-    obj_ptr->field_0x4 = (uint32_t)&DAT_105a2be0/*ROM*/;
-    obj_ptr->field_0x0 = 0;
+  if ((obj != 0) ||
+     (obj = (cls_105a2be0 *)heap_alloc((void *)8), obj != 0)) {
+    obj->field_0x4 = (uint32_t)&DAT_105a2be0/*ROM*/;
+    obj->field_0x0 = 0;
   }
   return;
 }

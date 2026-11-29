@@ -14,12 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_field_at_offset_c(void *obj, uint32_t entry)
+void write_field_at_offset_c(cls_105b4160 *obj, uint32_t entry)
 
 {
   uint32_t entry_val;
 
   entry_val = entry;
+  /* offset 0xc falls in the struct's unnamed padding region; no field_0x0c exists */
   forward_struct_and_second_field((int *)((int)obj + 0xc), &entry_val);
   return;
 }
