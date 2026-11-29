@@ -17,57 +17,59 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t kernel_wai_flg_svc(int param_1,uint param_2,uint param_3,uint32_t *param_4,int param_5)
-
+uint32_t kernel_wai_flg_svc(int flag_id, uint wait_mask, uint clear_mask,
+                            uint32_t *prev_flag_out, int timeout_ticks)
 {
-  int iVar1;
-  uint32_t uVar2;
-  int iVar3;
-  
-  iVar1 = rtos_can_dispatch();
-  if (iVar1 == 0) {
-    if ((param_1 < 1) || (DAT_10011d46/*ROM*/ < param_1)) {
-      uVar2 = E_ID;
+  int dispatch_ok;
+  uint32_t ret_code;
+  int elem_base;
+
+  dispatch_ok = rtos_can_dispatch();
+  if (dispatch_ok == 0) {
+    if ((flag_id < 1) || (DAT_10011d46/*ROM*/ < flag_id)) {
+      ret_code = E_ID;
     }
-    else if (((param_2 == 0) || ((param_3 & 0xfffffffe) != 0)) || (param_5 < -1)) {
-      uVar2 = E_PAR;
+    else if (((wait_mask == 0) || ((clear_mask & 0xfffffffe) != 0)) || (timeout_ticks < -1)) {
+      ret_code = E_PAR;
     }
     else {
-      iVar1 = (short)param_1 * 0xc;
-      iVar3 = DAT_10011d10/*ROM*/ + iVar1;
-      if (*(short *)(iVar3 + -0xc) == -2) {
-        uVar2 = E_NOEXS;
+      elem_base = (short)flag_id * 0xc;
+      if (*(short *)(DAT_10011d10/*ROM*/ + elem_base - 0xc) == -2) {
+        ret_code = E_NOEXS;
       }
-      else if (((*(ushort *)(iVar3 + -8) & 2) == 0) && (*(short *)(iVar3 + -0xc) != -1)) {
-        uVar2 = E_ILUSE;
+      else if (((*(ushort *)(DAT_10011d10/*ROM*/ + elem_base - 8) & 2) == 0) &&
+               (*(short *)(DAT_10011d10/*ROM*/ + elem_base - 0xc) != -1)) {
+        ret_code = E_ILUSE;
       }
       else {
-        iVar3 = check_bitmask_overlap(*(uint *)(iVar3 + -4),param_2,param_3);
-        if (iVar3 == 0) {
-          if (param_5 == -1) {
+        int overlap = check_bitmask_overlap(*(uint *)(DAT_10011d10/*ROM*/ + elem_base - 4),
+                                            wait_mask, clear_mask);
+        if (overlap == 0) {
+          if (timeout_ticks == -1) {
             *(uint32_t *)(_DAT_6a003758 * 0x44 + 0x6a001c1c) = 0xffffffff;
           }
           else {
-            if (param_5 == 0) {
+            if (timeout_ticks == 0) {
               return E_TMOUT;
             }
-            subtract_timeout_from_queue(param_5);
+            subtract_timeout_from_queue(timeout_ticks);
           }
-          schedule_task_event_10011714((short)param_1,param_2,(char)param_3,param_4);
-          uVar2 = 0;
+          schedule_task_event_10011714((short)flag_id, wait_mask, (char)clear_mask,
+                                       prev_flag_out);
+          ret_code = 0;
         }
         else {
-          *param_4 = *(uint32_t *)(DAT_10011d10/*ROM*/ + iVar1 + -4);
-          if ((*(ushort *)(DAT_10011d10/*ROM*/ + iVar1 + -8) & 4) != 0) {
-            *(uint32_t *)(DAT_10011d10/*ROM*/ + iVar1 + -4) = 0;
+          *prev_flag_out = *(uint32_t *)(DAT_10011d10/*ROM*/ + elem_base - 4);
+          if ((*(ushort *)(DAT_10011d10/*ROM*/ + elem_base - 8) & 4) != 0) {
+            *(uint32_t *)(DAT_10011d10/*ROM*/ + elem_base - 4) = 0;
           }
-          uVar2 = 0;
+          ret_code = 0;
         }
       }
     }
   }
   else {
-    uVar2 = E_CTX;
+    ret_code = E_CTX;
   }
-  return uVar2;
+  return ret_code;
 }

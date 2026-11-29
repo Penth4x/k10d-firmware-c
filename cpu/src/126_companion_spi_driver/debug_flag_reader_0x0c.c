@@ -13,8 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool debug_flag_reader_0x0c(void *param_1)
+bool debug_flag_reader_0x0c(void *obj)
 
 {
-  return *(int *)((int)param_1 + 8) == 0x5aa5a55a;
+  int magic_word = *(int *)((int)obj + 8); // 32-bit status/magic word at offset 8
+  return magic_word == 0x5aa5a55a;
 }

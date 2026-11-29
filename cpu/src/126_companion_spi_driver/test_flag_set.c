@@ -14,12 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool test_flag_set(void *param_1)
+bool test_flag_set(void *obj)
 
 {
-                    /* Purpose: Test flag set. Returns true if bit in [obj+0x10] & mask [obj+0x1c]
-                       is SET.
-                       Params: param_1 = object pointer.
-                       Returns: bool. */
-  return (**(byte **)((int)param_1 + 0x10) & *(byte *)((int)param_1 + 0x1c)) != 0;
+  byte *flag_byte_ptr = *(byte **)((int)obj + 0x10);
+  byte mask_byte = *(byte *)((int)obj + 0x1c);
+  return (*flag_byte_ptr & mask_byte) != 0;
 }

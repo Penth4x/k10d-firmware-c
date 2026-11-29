@@ -6,14 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool set_pointer_if_null(void *param_1,void *param_2)
+bool set_pointer_if_null(void *obj, void *value)
 
 {
-  bool bVar1;
-  
-  bVar1 = *(int *)((int)param_1 + 0x38) == 0;
-  if (bVar1) {
-    *(void **)((int)param_1 + 0x38) = param_2;
+  void **field_0x38 = (void **)((int)obj + 0x38);
+  bool was_null;
+
+  was_null = *field_0x38 == 0;
+  if (was_null) {
+    *field_0x38 = value;
   }
-  return bVar1;
+  return was_null;
 }

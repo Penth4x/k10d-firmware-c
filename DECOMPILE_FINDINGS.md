@@ -682,3 +682,31 @@ The C faithfully reproduces all three byte stores in the correct order and at th
 - `addn2 #-4,r13` then delay-slot `stb r1,@(r13,r0)` → VA 0x1000003e3, value 0 → `DAT_000003e3 = 0` ✓
 
 No width, offset, ordering, or sign-extension divergence.
+
+## kernel_wai_flg_svc  (`cpu/src/000_rtos_kernel/kernel_wai_flg_svc.c`)
+- [none] The decompiled C faithfully represents the original machine code. All control flow, data accesses, offsets, widths, sign extensions, and call arguments match the disassembly. The `mulh` (16×16→32) + `mov sr5` (read MDL) sequence in the asm truncates the `param_1 * 12` product to 16 bits, while the C `(short)param_1 * 0xc` retains the full 32-bit result due to integer promotion — however, since `param_1` is validated to be ≤ a 16-bit `max_id` loaded from ROM, the product never exceeds 16 bits in practice, and the divergence is benign.
+- [type] opaque object `DAT_10011d10`: fields at offsets -0xc (int16 state), -8 (uint16 attributes), -4 (uint32 flag value) dereferenced per-element with 12-byte stride, but no struct type; recover by defining a `typedef struct { uint32_t field_0x00; uint16_t field_0x04; int16_t field_0x08; } rtos_event_flag_t;` (or similar) and retyping `DAT_10011d10` to `rtos_event_flag_t *` — the 12-byte stride and three field accesses at -4/-8/-12 relative to the element base make the layout unambiguous.
+
+## schedule_task_event_10011714  (`cpu/src/000_rtos_kernel/schedule_task_event_10011714.c`)
+- [none] param_4 store missing index offset @ `*(void **)(sVar1 * 0x44 + 0x6a001c10) = param_4` vs `st r7,@(r13,r1)` (r13=0x28, r1=0x6a001be8 → fixed addr 0x6a001c10) -> the original writes param_4 to a FIXED address 0x6a001c10 with no `index*0x44` term; the C (and fcc) incorrectly add `sVar1 * 0x44`, making the store per-task instead of global. All other five field stores in the original include the `index*0x44` offset via `addn r1,r0` before the store; the param_4 delay-slot store bypasses that computation entirely.
+- [type] opaque object `param_4`: field at offset 0x28 (0x6a001c10) dereferenced but no struct type; the TCB table base is 0x6a001be8 with stride 0x44, fields at +0x1e (status byte), +0x1f (status byte), +0x20 (short id), +0x23 (byte flag), +0x24 (uint32 event data), +0x28 (void* callback). Recover by defining a `struct tcb` with these offsets and retyping the table pointer; the caller `kernel_wai_flg_svc` passes `prev_flag_out` as param_4, confirming it is a pointer stored into the TCB.
+
+## set_pointer_if_null  (`cpu/src/103_settings_ui_context/set_pointer_if_null.c`)
+- none
+- [type] opaque object param_1: field at offset 0x38 dereferenced (read as `int` for the null test, written as `void **`) but no struct type is known; recover it from the caller argument types — `app_screen_create_all` / `app_screen_factory_by_mode` / `ec_init_build_graph` all pass a screen / settings-UI-context object (`pvVar6` / `pvVar1` / `pvVar5`) as param_1 (unit `103_settings_ui_context`), so 0x38 is a pointer field of that screen/context struct.
+
+## set_ptr_if_field_is_null  (`cpu/src/142_cpucom_spi_driver/set_ptr_if_field_is_null.c`)
+- none
+- [type] opaque object `param_1`: fields at `0x4` (32-bit pointer store) and `0xc` (32-bit int load, zero-tested) dereferenced but no struct type; no vtable field is referenced, so the class can't be named from a vtable address — callers hand it `*(void **)((int)ctx + 0x18)` / `ctx[6]`, i.e. the sub-object hanging off offset `0x18` of the cpucom context (the `int *param_1` of the `cpucom_*` callers). Recover the slot struct from the cpucom context's `field_0x18` type, then retype `param_1` and write `slot->field_0x04` / `slot->field_0x0c`.
+
+## debug_flag_reader_0x08  (`cpu/src/126_companion_spi_driver/debug_flag_reader_0x08.c`)
+- none
+- [type] opaque object param_1: 32-bit field at 0x1c (compared against magic 0x5aa5a55a) dereferenced but no struct type; no vtable on the object to identify the class — recover by tracing the allocation/init site that writes 0x5aa5a55a at offset 0x1c (callers pass either the block itself or `*(void **)(owner + 0x1c)`, so the owner struct embeds this block at 0x1c) and name the struct there; all three shown callers (`query_object_flag_at_offset_0x1c_1046d6f8`, `collect_four_boolean_flags`, `copy_sr_debug_flags_to_struct`) are themselves typed `void*`/`int`, so the type must come from the object's construction site, not from the call graph.
+
+## debug_flag_reader_0x0c  (`cpu/src/126_companion_spi_driver/debug_flag_reader_0x0c.c`)
+- none
+- [type] opaque object `param_1`: field at offset 8 (32-bit word) dereferenced but no struct type; no vtable is involved (no vtable-pointer field is read), so recover it from the caller argument types: callers hand over either the object directly or a pointer loaded from offset 0x1c of a parent object (`query_object_flag_at_offset_0x1c` passes `*(void **)(param_1 + 0x1c)`; `copy_sr_debug_flags_to_struct` / `collect_four_boolean_flags` pass their `void *param_1`) — identify that parent/child struct and name the 32-bit magic/status word `0x5aa5a55a` at offset 8.
+
+## check_magic_at_offset_0xc  (`cpu/src/126_companion_spi_driver/check_magic_at_offset_0xc.c`)
+- none
+- [type] opaque object param_1: field at 0xc dereferenced (32-bit word compared against magic 0x5aa5a55a) but no struct type; no vtable to identify the class — recover by finding the struct whose `field_0x0c` is initialized to 0x5aa5a55a (the magic word this predicate tests), or by typing the caller arguments (all currently `void*`, so the magic constant is the best clue).

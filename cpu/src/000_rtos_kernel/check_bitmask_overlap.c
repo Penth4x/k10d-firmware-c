@@ -6,16 +6,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_bitmask_overlap(uint param_1,uint param_2,uint param_3)
+uint32_t check_bitmask_overlap(uint base_mask, uint test_mask, uint mode_flags)
 
 {
-  if ((param_3 & 1) == 0) {
-    if ((param_1 & param_2) != param_2) {
+  if ((mode_flags & 1) == 0) {
+    /* subset mode: test_mask must be fully contained in base_mask */
+    if ((base_mask & test_mask) != test_mask) {
       return 0;
     }
   }
-  else if ((param_1 & param_2) == 0) {
-    return 0;
+  else {
+    /* overlap mode: any common bit between base_mask and test_mask */
+    if ((base_mask & test_mask) == 0) {
+      return 0;
+    }
   }
   return 1;
 }

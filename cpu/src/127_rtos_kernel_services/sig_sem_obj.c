@@ -13,11 +13,11 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-bool sig_sem_obj(uint32_t *param_1)
+bool sig_sem_obj(uint32_t *sem_id_ptr)
 
 {
-  int iVar1;
-  
-  iVar1 = __trap_kernel_sig_sem((int)(short)*param_1);
-  return iVar1 == 0;
+  int kernel_ret;
+
+  kernel_ret = __trap_kernel_sig_sem((int)(short)*sem_id_ptr);
+  return kernel_ret == 0;
 }

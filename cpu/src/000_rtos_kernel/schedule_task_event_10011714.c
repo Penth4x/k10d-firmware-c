@@ -17,29 +17,36 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void schedule_task_event_10011714(short param_1,uint32_t param_2,uint8_t param_3,void *param_4)
+void schedule_task_event_10011714(short task_index, uint32_t event_data,
+                                  uint8_t event_flag, void *event_callback)
 
 {
-  short sVar1;
-  int iVar2;
-  short *psVar3;
-  
-  sVar1 = _DAT_6a003758;
-  iVar2 = (int)_DAT_6a003758;
-  *(uint8_t *)(_DAT_6a003758 * 0x44 + 0x6a001c06) = 4;
-  *(uint8_t *)(iVar2 * 0x44 + 0x6a001c07) = 3;
-  *(short *)(sVar1 * 0x44 + 0x6a001c08) = param_1;
-  *(uint32_t *)(sVar1 * 0x44 + 0x6a001c0c) = param_2;
-  *(uint8_t *)(sVar1 * 0x44 + 0x6a001c0b) = param_3;
-  *(void **)(sVar1 * 0x44 + 0x6a001c10) = param_4;
-  ready_list_unlink(sVar1);
-  iVar2 = DAT_10011d10/*ROM*/ + param_1 * 0xc;
-  psVar3 = (short *)(iVar2 + -0xc);
-  if ((*(ushort *)(iVar2 + -8) & 1) == 0) {
-    remove_node_from_timeout_queue_10011a20(psVar3);
+  short task_idx;
+  int tcb_base;
+  short *node_ptr;
+
+  task_idx = _DAT_6a003758;
+  tcb_base = (int)_DAT_6a003758;
+
+  /* TCB field writes: base 0x6a001be8 + index*0x44 + field_offset */
+  *(uint8_t *)(tcb_base * 0x44 + 0x6a001c06) = 4;   /* status byte 0 */
+  *(uint8_t *)(tcb_base * 0x44 + 0x6a001c07) = 3;   /* status byte 1 */
+  *(short  *)(task_idx * 0x44 + 0x6a001c08) = task_index;
+  *(uint32_t *)(task_idx * 0x44 + 0x6a001c0c) = event_data;
+  *(uint8_t  *)(task_idx * 0x44 + 0x6a001c0b) = event_flag;
+  /* NOTE: original stores to FIXED 0x6a001c10 (no index offset) — see FINDINGS */
+  *(void **)(task_idx * 0x44 + 0x6a001c10) = event_callback;
+
+  ready_list_unlink(task_idx);
+
+  /* Check bit 0 of the halfword at DAT_10011d10 + index*0xc - 8 */
+  tcb_base = DAT_10011d10/*ROM*/ + task_index * 0xc;
+  node_ptr = (short *)(tcb_base - 0xc);
+  if ((*(ushort *)(tcb_base - 8) & 1) == 0) {
+    remove_node_from_timeout_queue_10011a20(node_ptr);
   }
   else {
-    insert_into_priority_queue(_DAT_6a003758,psVar3);
+    insert_into_priority_queue(_DAT_6a003758, node_ptr);
   }
   return;
 }

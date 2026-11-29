@@ -14,14 +14,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool set_ptr_if_field_is_null(void *param_1,void *param_2)
+bool set_ptr_if_field_is_null(void *slot,void *value)
 
 {
-  bool bVar1;
-  
-  bVar1 = *(int *)((int)param_1 + 0xc) == 0;
-  if (bVar1) {
-    *(void **)((int)param_1 + 4) = param_2;
+  int slot_status;
+  bool was_null;
+
+  /* slot+0xc: word tested for zero (zero = field is null) */
+  slot_status = *(int *)((int)slot + 0xc);
+  was_null = (slot_status == 0);
+  if (was_null) {
+    /* slot+0x4: pointer installed only when the 0xc field is null */
+    *(void **)((int)slot + 4) = value;
   }
-  return bVar1;
+  return was_null;
 }

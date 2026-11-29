@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_magic_at_offset_0xc(void *param_1)
-
+bool check_magic_at_offset_0xc(uint32_t *obj)
 {
-  return *(int *)((int)param_1 + 0xc) == 0x5aa5a55a;
+  // 0x5aa5a55a is the object's magic word, stored at offset 0xc
+  return obj[3] == 0x5aa5a55a;
 }
