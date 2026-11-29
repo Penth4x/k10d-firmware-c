@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void alloc_and_store_pointer(uint32_t *param_1,void *param_2)
+void alloc_and_store_pointer(uint32_t *dest, void *value)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
-    *param_1 = (uintptr_t)(param_2);
+  if ((dest != (uint32_t *)0x0) ||
+     (dest = (uint32_t *)heap_alloc((void *)4), dest != (uint32_t *)0x0)) {
+    *dest = (uintptr_t)(value);
   }
   return;
 }
