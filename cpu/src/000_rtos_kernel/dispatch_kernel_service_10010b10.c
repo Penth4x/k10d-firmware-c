@@ -15,9 +15,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_kernel_service_10010b10(void *param_1)
+uint32_t dispatch_kernel_service_10010b10(void *service_arg)
 
 {
-  (*(code *)0x1000d486/*ROM*/)(0x6a0036c8,param_1);
+  (*(code *)0x1000d486/*ROM*/)(0x6a0036c8, service_arg);
   return 0;
 }

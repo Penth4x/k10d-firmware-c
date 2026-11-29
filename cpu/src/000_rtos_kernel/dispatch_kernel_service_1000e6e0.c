@@ -14,9 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_kernel_service_1000e6e0(short param_1)
+void dispatch_kernel_service_1000e6e0(short service_index)
 
 {
-  enqueue_timeout_event_1000d42e(*(uint32_t *)(param_1 * 0x44 + 0x6a001bf4));
+  /* handler field at offset +0xc within each 0x44-byte kernel-service table entry */
+  uint32_t handler = *(uint32_t *)(0x6a001bf4 + service_index * 0x44);
+  enqueue_timeout_event_1000d42e(handler);
   return;
 }

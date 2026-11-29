@@ -16,14 +16,11 @@
 void copy_rodata_to_sram_10008114(void)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0x137e;
-  do {
-    iVar1 = iVar2 + -1;
-    (&DAT_8000067b/*SDRAM*/)[iVar2] = (&DAT_10008387/*ROM*/)[iVar2];
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
+  int byte_idx;
+
+  for (byte_idx = 0x137e; byte_idx > 0; byte_idx--)
+  {
+    (&DAT_8000067b/*SDRAM*/)[byte_idx] = (&DAT_10008387/*ROM*/)[byte_idx];
+  }
   return;
 }

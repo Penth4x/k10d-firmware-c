@@ -17,37 +17,36 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t dequeue_timeout_queue_entry(int param_1,int *param_2)
-
+uint32_t dequeue_timeout_queue_entry(int slot_index, int *out_entry_ptr)
 {
-  int iVar1;
-  uint32_t *puVar2;
-  uint32_t uVar3;
-  
-  if ((param_1 < 1) || (DAT_10011d42/*ROM*/ < param_1)) {
-    uVar3 = E_ID;
+  int slot_base;
+  uint32_t *head_ptr;
+  uint32_t status;
+
+  if ((slot_index < 1) || (DAT_10011d42/*ROM*/ < slot_index)) {
+    status = E_ID;
   }
   else {
-    param_1 = param_1 * 0x10;
-    iVar1 = DAT_10011d08/*ROM*/ + param_1;
-    if (*(short *)(iVar1 + -0x10) == -2) {
-      uVar3 = E_NOEXS;
+    slot_index = slot_index * 0x10;
+    slot_base = DAT_10011d08/*ROM*/ + slot_index;
+    if (*(short *)(slot_base + -0x10) == -2) {
+      status = E_NOEXS;
     }
     else {
-      puVar2 = *(uint32_t **)(iVar1 + -8);
-      if (puVar2 == (uint32_t *)(iVar1 + -8)) {
-        uVar3 = E_TMOUT;
+      head_ptr = *(uint32_t **)(slot_base + -8);
+      if (head_ptr == (uint32_t *)(slot_base + -8)) {
+        status = E_TMOUT;
       }
       else {
-        *param_2 = (int)puVar2;
-        iVar1 = DAT_10011d08/*ROM*/ + param_1;
-        if (puVar2 == *(uint32_t **)(iVar1 + -4)) {
-          *(int *)(iVar1 + -4) = iVar1 + -8;
+        *out_entry_ptr = (int)head_ptr;
+        slot_base = DAT_10011d08/*ROM*/ + slot_index;
+        if (head_ptr == *(uint32_t **)(slot_base + -4)) {
+          *(int *)(slot_base + -4) = slot_base + -8;
         }
-        *(uint32_t *)(DAT_10011d08/*ROM*/ + param_1 + -8) = *puVar2;
-        uVar3 = 0;
+        *(uint32_t *)(DAT_10011d08/*ROM*/ + slot_index + -8) = *head_ptr;
+        status = 0;
       }
     }
   }
-  return uVar3;
+  return status;
 }

@@ -17,6 +17,7 @@
 void clear_bit1_of_kernel_flag(void)
 
 {
-  *(uint *)(_DAT_6a003774 + 0x4c) = *(uint *)(_DAT_6a003774 + 0x4c) & 0xffffffef;
+  uint *flag_word = (uint *)(_DAT_6a003774 + 0x4c);
+  *flag_word = *flag_word & 0xffffffef;
   return;
 }

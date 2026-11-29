@@ -13,10 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_kernel_service_100119d8(int param_1)
+void dispatch_kernel_service_100119d8(int service_index)
 
 {
-                    /* WARNING: Could not recover jumptable at 0x100119e2. Too many branches */
-  (*(code *)(&PTR_FUN_10011db8)[param_1])();
-  return;
+    code *target_fn = (code *)(&PTR_FUN_10011db8)[service_index];
+    target_fn();
+    return;
 }

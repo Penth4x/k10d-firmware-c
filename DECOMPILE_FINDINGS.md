@@ -976,3 +976,21 @@ The decompiled C faithfully reproduces the machine code. Tracing the original: `
 
 ## check_task_timeout_queue  (`cpu/src/000_rtos_kernel/check_task_timeout_queue.c`)
 - [none] All data operations, offsets, widths, sign extensions, and control flow in the decompiled C match the original disassembly. The `cmp r8,r0` / `ble` sequences correctly render as `caller_r8 < *(short*)(task_base+24)` (the branch skips the unlink/insert when `*(task_base+24) <= caller_r8`). The `cmp r0,r8` / `bge` at 0x1000e0aa correctly renders as `*(short*)(iVar4-4) <= caller_r8` for the E_ILUSE guard. The `cmp r1,r8` / `bge` in the queue-walk loop correctly renders as `caller_r8 < *(short*)(iVar4-4)` for the in-loop E_ILUSE return. The `cmp r8,r0` / `ble` in cases 8/4/12 correctly renders as `caller_r8 < *(short*)(task_base+24)` for the conditional store. No B-NN class hit.
+
+## copy_0x28c3_bytes_to_low_memory  (`cpu/src/000_rtos_kernel/copy_0x28c3_bytes_to_low_memory.c`)
+- none
+
+The decompiler shifted the loop index from 0-based (asm: r13 = 0x28c2…0) to 1-based (C: iVar2 = 0x28c3…1) and correspondingly decremented both bases by 1 (src: 0x10009708→0x10009707, dst: 0x800019fc→0x800019fb). Algebraically: (base−1)+(idx+1) = base+idx, so every effective address is identical. The do-while correctly models the `cmp #0 / beq` guard (dead since count is hardcoded non-zero) plus the `bne:d` loop-back. The delay-slot `stb` is correctly captured as the store in the loop body. No semantic divergence.
+
+## copy_rodata_to_sram_10008114  (`cpu/src/000_rtos_kernel/copy_rodata_to_sram_10008114.c`)
+- [none] destination store width mismatch @ `(&DAT_8000067b/*SDRAM*/)[iVar2]` (32-bit element store, fcc emits `LSL #2,R0` + `ST R1,@(R13,R0)`) vs `stb r12,@(r13,r0)` (8-bit store, unscaled index) -> DAT_8000067b is typed as a 32-bit scalar in the headers, so the array subscript strides by 4 and stores 4 bytes; the original copies one byte per iteration at a 1-byte stride. The source side (`LDUB`) is correct-width, but the destination side writes 4× the bytes at 4× the stride, corrupting adjacent SDRAM.
+
+## dispatch_kernel_service_1000e6e0  (`cpu/src/000_rtos_kernel/dispatch_kernel_service_1000e6e0.c`)
+- [B-3] under-arity dropped-register-arg @ `enqueue_timeout_event_1000d42e(*(uint32_t *)(param_1 * 0x44 + 0x6a001bf4))` (one arg) vs asm sets up **two** args before `call @r12`: `r4 = *(base+0xc)` AND `r5 = *(base+0x10) + *(base+0x14)` (base = 0x6a001be8 + param_1*0x44) -> the decompiled C drops the second register argument (r5); the callee prototype `void enqueue_timeout_event_1000d42e(uint32_t param_1)` is under-arity, so the decompiler only emitted one argument
+- [type] opaque object `kernel-service table` at 0x6a001be8: fields at offsets 0xc, 0x10, 0x14 dereferenced (entry stride 0x44) but no struct type; no vtable pointer visible in the accessed fields — recover by identifying the struct from the rtos_kernel unit's service-dispatch table layout (each 0x44-byte entry holds a handler at +0xc and two words at +0x10/+0x14 that are summed into the 2nd call arg)
+
+## dispatch_kernel_service_10010b10  (`cpu/src/000_rtos_kernel/dispatch_kernel_service_10010b10.c`)
+- [none] Original executes `andccr #0xef` (clear CCR bit 1, disable interrupts) before the kernel-service call and `orccr #0x10` (set CCR bit 4) after; the decompiled C omits both CCR operations, so the interrupt/CCR state around the call diverges from the machine code. Not a listed B-NN class.
+
+## empty_kernel_stub_1000ff50  (`cpu/src/000_rtos_kernel/empty_kernel_stub_1000ff50.c`)
+- [uncertain] return-register forward dropped @ `void empty_kernel_stub_1000ff50(void) { return; }` (no write to r4; fcc emits a bare `RET`) vs `0x1000ff50: ret:d` / `0x1000ff52: mov r0,r4` (delay slot, executes before the return) -> the original sets the return register r4 = r0 in the `ret:d` delay slot, i.e. it forwards r0 as its return value; the decompiled C is typed `void` and never writes r4, so the value left in r4 on return differs (original: r0; recompiled: unchanged). This is a register-forwarding divergence in the RETURN value (not a dropped argument, so not cleanly B-3/B-3v/B-3d); the caller shown takes no args and the return is unused, so it may be unobservable in practice, but the function's own r4 output is not reproduced.

@@ -18,14 +18,14 @@
 void copy_0x28c3_bytes_to_low_memory(void)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0x28c3;
+  int next_count;
+  int remaining;
+
+  remaining = 0x28c3;
   do {
-    iVar1 = iVar2 + -1;
-    *(uint8_t *)(iVar2 + -0x7fffe605) = *(uint8_t *)(iVar2 + 0x10009707/*ROM*/);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
+    next_count = remaining - 1;
+    *(uint8_t *)(remaining + -0x7fffe605) = *(uint8_t *)(remaining + 0x10009707/*ROM*/);
+    remaining = next_count;
+  } while (next_count != 0);
   return;
 }
