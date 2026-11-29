@@ -625,3 +625,6 @@ The decompiled C matches the machine code exactly: `cmp #0,r4` / `beq` → `para
 
 ## set_bit15_of_dat_40100d00  (`cpu/src/126_companion_spi_driver/set_bit15_of_dat_40100d00.c`)
 - [none] Extra memory write when param_2 != 0 @ `_DAT_40100d00 = _DAT_40100d00 & 0x77;` followed by `_DAT_40100d00 = _DAT_40100d00 | 0x8000;` (two stores) vs original `sth r0,@(r14,-2)` (stack temp) then single `sth r0,@(r13,r1)` (one store to 0x40100d00) -> the decompiler eliminated the stack temporary, producing a write-then-read-then-write sequence where the original computes the final value in a register and writes once; when param_2 != 0 the C/fcc emits 2 reads + 2 writes to 0x40100d00 vs the original's 1 read + 1 write, which could matter for a memory-mapped register with write side-effects.
+
+## write_mmio_control_word  (`cpu/src/126_companion_spi_driver/write_mmio_control_word.c`)
+- [none] wrong MMIO address constant @ `_DAT_40100d00` (C line 1, both read and write) vs `ldi:32 #0x40100f00,r1` + `lduh @(r13,r1),r0` / `sth r0,@(r13,r1)` (asm 0x1044edcc–0x1044edec) -> the C reads/writes 0x40100d00 but the original reads/writes 0x40100f00 (a 0x200 offset difference); every call to this function will touch the wrong hardware register.

@@ -8,9 +8,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_mmio_control_word(uint32_t param_1,short param_2,ushort param_3)
-
+void write_mmio_control_word(uint32_t unused_reg, short shifted_field, ushort low_field)
 {
-  _DAT_40100d00 = _DAT_40100d00 & 0x8000 | param_2 << 4 | param_3;
+  /* Read-modify-write on a 16-bit MMIO register:
+   *   preserve bit 15 (0x8000), OR in (shifted_field << 4) and low_field.
+   *   unused_reg is passed by callers but never read in the body. */
+  _DAT_40100d00 = _DAT_40100d00 & 0x8000 | shifted_field << 4 | low_field;
   return;
 }
