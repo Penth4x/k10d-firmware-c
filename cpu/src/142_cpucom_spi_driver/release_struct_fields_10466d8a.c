@@ -14,11 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_struct_fields_10466d8a(void *param_1)
+void release_struct_fields_10466d8a(void *obj)
 
 {
-  call_kernel_with_short_id(*(uint32_t **)((int)param_1 + 0x30));
-  set_flag_with_notify(*(void **)((int)param_1 + 0x1c));
-  check_kernel_call_success_10459d88(*(uint32_t **)((int)param_1 + 0x30));
+  call_kernel_with_short_id(*(uint32_t **)((int)obj + 0x30));
+  set_flag_with_notify(*(void **)((int)obj + 0x1c));
+  check_kernel_call_success_10459d88(*(uint32_t **)((int)obj + 0x30));
   return;
 }

@@ -14,17 +14,25 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_status_word_bits_10440498(void *param_1,int param_2)
+void update_status_word_bits_10440498(void *spi_desc, int mode)
 
 {
-  *(ushort *)((int)param_1 + 0x30) = (ushort)param_2;
-  **(ushort **)((int)param_1 + 0x20) = **(ushort **)((int)param_1 + 0x20) & 4 | 0x200;
-  **(ushort **)((int)param_1 + 0x20) = **(ushort **)((int)param_1 + 0x20) | (ushort)param_2 & 0xe000
-  ;
-  if (param_2 != 0xa000) {
-    **(ushort **)((int)param_1 + 0x20) = **(ushort **)((int)param_1 + 0x20) | 1;
+  *(ushort *)((int)spi_desc + 0x30) = (ushort)mode;
+
+  /* keep bit 2, force bit 9 (0x200) in the status word */
+  **(ushort **)((int)spi_desc + 0x20) = **(ushort **)((int)spi_desc + 0x20) & 4 | 0x200;
+
+  /* copy bits 13-15 from mode into the status word */
+  **(ushort **)((int)spi_desc + 0x20) = **(ushort **)((int)spi_desc + 0x20) | (ushort)mode & 0xe000;
+
+  /* set bit 0 unless mode is exactly 0xa000 */
+  if (mode != 0xa000) {
+    **(ushort **)((int)spi_desc + 0x20) = **(ushort **)((int)spi_desc + 0x20) | 1;
   }
-  **(byte **)((int)param_1 + 0x28) = **(byte **)((int)param_1 + 0x28) | (byte)param_2 & 0xf;
-  **(byte **)((int)param_1 + 0x28) = **(byte **)((int)param_1 + 0x28) | 0x80;
-  return;
+
+  /* copy bits 0-3 from mode into the status byte */
+  **(byte **)((int)spi_desc + 0x28) = **(byte **)((int)spi_desc + 0x28) | (byte)mode & 0xf;
+
+  /* force bit 7 (0x80) in the status byte */
+  **(byte **)((int)spi_desc + 0x28) = **(byte **)((int)spi_desc + 0x28) | 0x80;
 }

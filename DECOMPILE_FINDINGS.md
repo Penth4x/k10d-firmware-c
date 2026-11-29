@@ -494,3 +494,17 @@ The decompiled C is a faithful 8-byte (2-word) copy. Tracing the original: `r13=
 
 ## screen_registry_cur_enabled  (`cpu/src/176_key_screen_registry/screen_registry_cur_enabled.c`)
 - [type] opaque object `param_1`: fields at 0x0c (base pointer to 8-byte entry array) and 0x14 (entry count) dereferenced but no struct type; the caller passes global `_DAT_80010030` and the sibling `screen_registry_enable_chk` takes the same object as `void *screen_ctx` — recover by defining a `screen_registry` struct with `void *field_0x0c` and `int field_0x14` (or the real member names once the registry class is identified from the unit `176_key_screen_registry`).
+
+## compare_two_struct_fields  (`cpu/src/129_settings_pair_manager/compare_two_struct_fields.c`)
+- [B-3] Second call to `compare_two_int_pairs` receives wrong 2nd argument @ C `(int *)(param_2 + 8)` vs asm `r5 = param_2` (unchanged since first call's delay slot `mov r5,r9`; the `addn4 #8,r9` at 0x1045bef4 modifies r9 which is NOT an argument register for the second call) -> C adds 8 to the second pointer but the machine code passes the original `param_2` unmodified; the `+8` on r9 is dead (restored by `mov r9,r5` in the second call's own delay slot)
+- [none] First argument to `compare_two_int_pairs` is `r4 = (return value of compare_first_integers) + 8` in asm (0x1045bef2 `addn4 #8,r4` where r4 still holds the first call's return) vs C `(int *)(param_1 + 8)` — equivalent only if `compare_first_integers` returns `param_1` on match; not independently verifiable from this function's disasm, so not asserted as a divergence
+
+## update_status_word_bits_10440498  (`cpu/src/126_companion_spi_driver/update_status_word_bits_10440498.c`)
+- none
+- [type] opaque object `param_1`: fields at 0x20 (ptr→ushort), 0x28 (ptr→byte), 0x30 (ushort) dereferenced but no struct type; no vtable present. Callers pass sub-object pointers from a parent at offsets 0xc, 0x18, 0x30 (see `call_five_methods_on_object_field`, `dispatch_context_virtual_op`, `invoke_fourteen_helpers_on_subobject`). Recover by identifying the parent struct that owns these sub-objects in the `126_companion_spi_driver` unit — the sub-object is a small SPI transfer descriptor with a `ushort*` status-word pointer at +0x20, a `byte*` flags-byte pointer at +0x28, and a `ushort` mode field at +0x30.
+
+## release_struct_fields_10466d8a  (`cpu/src/142_cpucom_spi_driver/release_struct_fields_10466d8a.c`)
+- [type] opaque object `param_1`: fields at 0x30, 0x1c dereferenced but no struct type; the header comment identifies this as a virtual method (slot 6) in class `cls_105a9ac8`, but that struct does not define `field_0x30`/`field_0x1c` members. Recovery: add those two pointer fields to `cls_105a9ac8` in structs.h (both are 32-bit pointer-width loads passed to callees expecting `uint32_t *` and `void *` respectively).
+
+## compute_byte_offset_from_index  (`cpu/src/173_screen_activation/compute_byte_offset_from_index.c`)
+- [type] opaque object `param_1`: field at offset 0x8 (32-bit int) dereferenced but no struct type; the caller `screen_activate_ondemand` passes it as `container` — recover by identifying the screen-registry/table struct that holds a base byte-offset at offset 8 and an 8-byte-stride entry array; no vtable present, so cite the caller's argument type and the sibling functions in unit 173_screen_activation that index the same container.

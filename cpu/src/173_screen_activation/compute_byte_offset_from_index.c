@@ -16,17 +16,16 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int compute_byte_offset_from_index(void *param_1,uint8_t *param_2)
+int compute_byte_offset_from_index(void *registry, uint8_t *key)
 
 {
-  int iVar1;
-  
-  iVar1 = screen_key_find((void *)_DAT_80010030/*SDRAM*/,param_2);
-  if (iVar1 < 0) {
-    iVar1 = 0;
+  int index;
+  int base_offset;
+
+  index = screen_key_find((void *)_DAT_80010030/*SDRAM*/, key);
+  if (index < 0) {
+    return 0;
   }
-  else {
-    iVar1 = *(int *)((int)param_1 + 8) + iVar1 * 8;
-  }
-  return iVar1;
+  base_offset = *(int *)((int)registry + 8);
+  return base_offset + index * 8;
 }

@@ -8,6 +8,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* Singleton getter: on first call, initialises the cls_105a8c94 object at
+ * 0x8004874C and prepends the node at 0x8000FEA0 to the module list;
+ * subsequent calls return the cached object pointer immediately. */
 uint32_t get_or_create_singleton_object_1046be62(void)
 
 {

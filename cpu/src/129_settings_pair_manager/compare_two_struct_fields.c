@@ -6,13 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t compare_two_struct_fields(int param_1,int param_2)
+uint32_t compare_two_struct_fields(int first_pair_ptr,int second_pair_ptr)
 
 {
-  int iVar1;
-  
-  iVar1 = compare_first_integers((int *)param_1,(int *)param_2);
-  if ((iVar1 != 0) && (iVar1 = compare_two_int_pairs((int *)(param_1 + 8),(int *)(param_2 + 8)), iVar1 != 0)) {
+  int first_cmp_result;
+
+  first_cmp_result = compare_first_integers((int *)first_pair_ptr,(int *)second_pair_ptr);
+  if ((first_cmp_result != 0) &&
+      (first_cmp_result = compare_two_int_pairs((int *)(first_pair_ptr + 8),(int *)(second_pair_ptr + 8)),
+       first_cmp_result != 0)) {
     return 1;
   }
   return 0;

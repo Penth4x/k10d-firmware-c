@@ -8,6 +8,8 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* Lazy singleton: on first call, mark the created-flag, construct the
+   settings object, and prepend it to the global object list. */
 uint32_t get_or_create_singleton_object_1046d20c(void)
 
 {

@@ -11,6 +11,7 @@
 uint32_t get_or_init_singleton_object_1047316c(void)
 
 {
+  /* One-shot init guard: 0 = not yet constructed, 1 = ready */
   if (_DAT_8004878c/*SDRAM*/ == 0) {
     _DAT_8004878c/*SDRAM*/ = 1;
     cls_105aa2f4_new((cls_105aa2f4 *)0x80048784/*SDRAM*/);
