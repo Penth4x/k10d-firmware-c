@@ -15,16 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void insert_into_timeout_queue_10011644(int *param_1)
+void insert_into_timeout_queue_10011644(int *node)
 
 {
-  uint8_t *puVar1;
-  
-  puVar1 = (uint8_t *)*param_1;
-  if (puVar1 != &DAT_6a0036bc) {
-    *(int *)(puVar1 + 8) = *(int *)(puVar1 + 8) + param_1[2];
+  uint8_t *head = (uint8_t *)*node;
+
+  if (head != (uint8_t *)&DAT_6a0036bc) {
+    *(int *)(head + 8) = *(int *)(head + 8) + node[2];
   }
-  *(int *)(*param_1 + 4) = param_1[1];
-  *(int *)param_1[1] = *param_1;
+  *(int *)((int)*node + 4) = node[1];
+  *(int *)node[1] = *node;
   return;
 }

@@ -11,5 +11,6 @@
 uint read_byte_from_mmio_offset(void)
 
 {
-  return (*(uint *)(_DAT_6a003774 + 0x4c) & 0xff0000) >> 0x10;
+  uint *mmio_base = (uint *)_DAT_6a003774;
+  return (mmio_base[19] & 0xff0000) >> 0x10;
 }

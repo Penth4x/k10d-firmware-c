@@ -15,25 +15,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-void insert_into_timeout_queue_1000fc34(int *param_1,uint param_2)
+void insert_into_timeout_queue_1000fc34(int *node, uint priority)
 
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  
-  iVar2 = 0;
-  iVar1 = 0;
+  int bit_pos;
+  int bucket_idx;
+  int *head_slot;
+
+  bucket_idx = 0;
+  bit_pos = 0;
   do {
-    if (param_2 < (uint)(0x20 << ((byte)iVar1 & 0xf))) break;
-    iVar1 = iVar1 + 3;
-    iVar2 = iVar2 + 1;
-  } while (iVar1 < 0xf);
-  piVar3 = (int *)(iVar2 * 8 + 0x6a000000);
-  iVar1 = *piVar3;
-  *param_1 = iVar1;
-  *piVar3 = (int)param_1;
-  *(int **)(iVar1 + 4) = param_1;
-  param_1[1] = (int)piVar3;
+    if (priority < (uint)(0x20 << ((byte)bit_pos & 0xf)))
+      break;
+    bit_pos = bit_pos + 3;
+    bucket_idx = bucket_idx + 1;
+  } while (bit_pos < 0xf);
+
+  head_slot = (int *)(bucket_idx * 8 + 0x6a000000);
+  *node = *head_slot;
+  *head_slot = (int)node;
+  *(int **)(*head_slot + 4) = node;
+  node[1] = (int)head_slot;
   return;
 }

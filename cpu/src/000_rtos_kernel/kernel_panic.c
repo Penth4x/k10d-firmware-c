@@ -15,21 +15,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-void kernel_panic(uint32_t param_1,uint32_t param_2)
+void kernel_panic(uint32_t error_code, uint32_t error_detail)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0;
+  int handler_index;
+  int entry_offset;
+
+  handler_index = 0;
   if (0 < DAT_10011d18/*ROM*/) {
-    iVar1 = 0;
+    entry_offset = 0;
     do {
-      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + iVar1))[1].fn)
-                (0x10,param_1,param_2,*(uint32_t *)((char*)PTR_DAT_10011cb8 + 4));
-      iVar2 = iVar2 + 1;
-      iVar1 = iVar1 + 0xc;
-    } while (iVar2 < DAT_10011d18/*ROM*/);
+      /* handler fn is at table_base + entry_offset + 8 (12-byte stride);
+         4th arg is the shared field at table_base + 4 */
+      ((vtbl_entry*)((char*)PTR_DAT_10011cb8 + entry_offset))[1].fn
+                (0x10, error_code, error_detail,
+                 *(uint32_t *)((char*)PTR_DAT_10011cb8 + 4));
+      handler_index = handler_index + 1;
+      entry_offset = entry_offset + 0xc;
+    } while (handler_index < DAT_10011d18/*ROM*/);
   }
   __halt();
 }

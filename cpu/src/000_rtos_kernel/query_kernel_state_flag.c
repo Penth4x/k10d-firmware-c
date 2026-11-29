@@ -16,8 +16,8 @@
 bool query_kernel_state_flag(void)
 
 {
-  int iVar1;
-  
-  iVar1 = check_kernel_flag_bit5();
-  return iVar1 != 0;
+  int flag_result;
+
+  flag_result = check_kernel_flag_bit5();
+  return flag_result != 0;
 }

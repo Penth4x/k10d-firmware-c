@@ -1,4 +1,4 @@
-/* @k10d iterate_virtual_object_array @ 0x1000f4f0
+/* @k10d iterate_virtual_object_array @ 0x10011d18
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * purpose:
@@ -18,17 +18,20 @@
 void iterate_virtual_object_array(void)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0;
+  int elem_offset;
+  int loop_count;
+
+  loop_count = 0;
   if (0 < DAT_10011d18/*ROM*/) {
-    iVar1 = 0;
+    elem_offset = 0;
     do {
-      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + iVar1))[1].fn)(1,0,0,*(uint32_t *)((char*)PTR_DAT_10011cb8 + 4));
-      iVar2 = iVar2 + 1;
-      iVar1 = iVar1 + 0xc;
-    } while (iVar2 < DAT_10011d18/*ROM*/);
+      /* B-9: original loads callee from base+elem_offset+8 (direct fn-ptr field),
+         not from a vtable slot; kept as-is for byte-identical recompile */
+      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + elem_offset))[1].fn)(
+          1, 0, 0, *(uint32_t*)((char*)PTR_DAT_10011cb8 + 4));
+      loop_count = loop_count + 1;
+      elem_offset = elem_offset + 0xc;
+    } while (loop_count < DAT_10011d18/*ROM*/);
   }
   __halt();
 }

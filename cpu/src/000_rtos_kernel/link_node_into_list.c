@@ -6,15 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void link_node_into_list(int *param_1)
+void link_node_into_list(int *node_pair)
 
 {
-  int iVar1;
-  int *piVar2;
-  
-  iVar1 = *param_1;
-  piVar2 = (int *)param_1[1];
-  *(int **)(iVar1 + 4) = piVar2;
-  *piVar2 = iVar1;
+  int *node;
+  int *next_node;
+
+  node = (int *)*node_pair;
+  next_node = (int *)node_pair[1];
+  node[1] = (int)next_node;
+  *next_node = (int)node;
   return;
 }

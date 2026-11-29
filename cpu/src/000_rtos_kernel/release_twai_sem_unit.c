@@ -19,24 +19,24 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void release_twai_sem_unit(short param_1)
+void release_twai_sem_unit(short sem_id)
 
 {
-  short sVar1;
-  int iVar2;
-  
-  sVar1 = _DAT_6a003758;
-  iVar2 = (int)_DAT_6a003758;
-  *(uint8_t *)(_DAT_6a003758 * 0x44 + 0x6a001c06) = 4;
-  *(uint8_t *)(iVar2 * 0x44 + 0x6a001c07) = 2;
-  *(short *)(sVar1 * 0x44 + 0x6a001c08) = param_1;
-  ready_list_unlink(sVar1);
-  iVar2 = DAT_10011d14/*ROM*/ + param_1 * 10;
-  if (*(short *)(iVar2 + -6) == 0) {
-    remove_node_from_timeout_queue_10011a20((short *)(iVar2 + -10));
+  short unit_idx;
+  int unit_base;
+
+  unit_idx = _DAT_6a003758;
+  unit_base = (int)_DAT_6a003758;
+  *(uint8_t *)(unit_base * 0x44 + 0x6a001c06) = 4;
+  *(uint8_t *)(unit_base * 0x44 + 0x6a001c07) = 2;
+  *(short *)(unit_idx * 0x44 + 0x6a001c08) = sem_id;
+  ready_list_unlink(unit_idx);
+  unit_base = DAT_10011d14/*ROM*/ + sem_id * 10;
+  if (*(short *)(unit_base + -6) == 0) {
+    remove_node_from_timeout_queue_10011a20((short *)(unit_base + -10));
   }
   else {
-    insert_into_priority_queue(_DAT_6a003758,(short *)(iVar2 + -10));
+    insert_into_priority_queue(_DAT_6a003758, (short *)(unit_base + -10));
   }
   return;
 }

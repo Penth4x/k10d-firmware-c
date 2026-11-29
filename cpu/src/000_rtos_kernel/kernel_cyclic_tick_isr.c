@@ -19,17 +19,19 @@
 void kernel_cyclic_tick_isr(void)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0;
+  int entry_byte_offset;
+  int entry_index;
+
+  entry_index = 0;
   if (0 < DAT_10011d18/*ROM*/) {
-    iVar1 = 0;
+    entry_byte_offset = 0;
     do {
-      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + iVar1))[1].fn)(4,0,0,*(uint32_t *)((char*)PTR_DAT_10011cb8 + 4));
-      iVar2 = iVar2 + 1;
-      iVar1 = iVar1 + 0xc;
-    } while (iVar2 < DAT_10011d18/*ROM*/);
+      /* Each 12-byte entry: [0]=unknown, [1]=shared 4th arg, [2]=fn pointer */
+      ((vtbl_entry *)((char *)PTR_DAT_10011cb8 + entry_byte_offset))[1].fn(
+        4, 0, 0, *(uint32_t *)((char *)PTR_DAT_10011cb8 + 4));
+      entry_index = entry_index + 1;
+      entry_byte_offset = entry_byte_offset + 0xc;
+    } while (entry_index < DAT_10011d18/*ROM*/);
   }
   __halt();
 }
