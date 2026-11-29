@@ -11,17 +11,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b4104 * cls_105b4104_new(cls_105b4104 *param_1)
+cls_105b4104 * cls_105b4104_new(cls_105b4104 *obj)
 
 {
-  if ((param_1 != (cls_105b4104 *)0x0) ||
-     (param_1 = (cls_105b4104 *)heap_alloc((void *)0x1c), param_1 != (cls_105b4104 *)0x0)) {
-    param_1->field_0x18 = (uint32_t)&DAT_105b4104/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
-    alloc_and_zero_two_words_1045c3bc((void *)&param_1->field_0x10);
+  if ((obj != (cls_105b4104 *)0x0) ||
+     (obj = (cls_105b4104 *)heap_alloc((void *)0x1c), obj != (cls_105b4104 *)0x0)) {
+    obj->field_0x18 = (uint32_t)&DAT_105b4104/*ROM*/;
+    obj->field_0x0 = 0;
+    obj->field_0x4 = 0;
+    obj->field_0x8 = 0;
+    obj->field_0xc = 0;
+    alloc_and_zero_two_words_1045c3bc(&obj->field_0x10);
   }
-  return param_1;
+  return obj;
 }

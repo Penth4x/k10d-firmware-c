@@ -8,6 +8,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* Lazy-initialise the settings-manager singleton: on first call, set the
+   ready-flag at 0x800490a0, construct the object at 0x80049094, and link
+   the list head at 0x80010600.  Always returns the object address. */
 uint32_t get_or_init_singleton_104aa272(void)
 
 {

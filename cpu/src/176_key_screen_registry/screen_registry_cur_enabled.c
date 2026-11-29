@@ -13,18 +13,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t screen_registry_cur_enabled(void *param_1,uint8_t *param_2)
+uint8_t screen_registry_cur_enabled(void *registry, uint8_t *key)
 
 {
-  int iVar1;
-  uint8_t uVar2;
-  
-  iVar1 = screen_key_find(param_1,param_2);
-  if ((iVar1 < 0) || (*(int *)((int)param_1 + 0x14) <= iVar1)) {
-    uVar2 = 0;
+  int index;
+  uint8_t *entry_base;
+  uint8_t result;
+
+  index = screen_key_find(registry, key);
+  if ((index < 0) || (*(int *)((int)registry + 0x14) <= index)) {
+    result = 0;
   }
   else {
-    uVar2 = *(uint8_t *)(*(int *)((int)param_1 + 0xc) + iVar1 * 8 + 7);
+    entry_base = (uint8_t *)*(int *)((int)registry + 0xc);
+    result = entry_base[index * 8 + 7];
   }
-  return uVar2;
+  return result;
 }

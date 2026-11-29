@@ -16,13 +16,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t sd_file_lookup_locked(void *param_1,void *param_2)
-
+uint32_t sd_file_lookup_locked(void *sd_ctx, void *file_name)
 {
-  uint32_t uVar1;
-  
-  call_kernel_with_short_id((uint32_t *)((int)param_1 + 0xc));
-  uVar1 = screen_registry_enable_chk((void *)(*(uint32_t *)((int)param_1 + 8)),param_2);
-  check_kernel_call_success_10459d88((uint32_t *)((int)param_1 + 0xc));
-  return uVar1;
+  uint32_t *lock_word = (uint32_t *)((int)sd_ctx + 0xc);
+  uint32_t result;
+
+  call_kernel_with_short_id(lock_word);
+  /* screen_ctx field read must stay after lock acquisition (matches original ordering) */
+  result = screen_registry_enable_chk((void *)(*(uint32_t *)((int)sd_ctx + 8)), file_name);
+  check_kernel_call_success_10459d88(lock_word);
+  return result;
 }

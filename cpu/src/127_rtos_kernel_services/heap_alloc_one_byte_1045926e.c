@@ -14,11 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-int heap_alloc_one_byte_1045926e(int param_1)
+int heap_alloc_one_byte_1045926e(int existing_ptr)
 
 {
-  if (param_1 == 0) {
-    param_1 = heap_alloc((void *)1);
+  if (existing_ptr == 0) {
+    existing_ptr = heap_alloc((void *)1);
   }
-  return param_1;
+  return existing_ptr;
 }

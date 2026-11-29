@@ -14,36 +14,33 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-int mbx_send_message(uint32_t *param_1,void *param_2,uint32_t param_3)
-
+int mbx_send_message(uint32_t *mailbox_id_ptr, void *payload, uint32_t priority)
 {
-  uint32_t *puVar1;
-  int iVar2;
-  int iVar3;
-  
-  puVar1 = (uint32_t *)heap_alloc((void *)0x18);
-  iVar3 = 0;
-  if (puVar1 != (uint32_t *)0x0) {
-    *(char *)(puVar1 + 2) = (char)param_2;
-    *(char *)((int)puVar1 + 9) = (char)((uint)param_2 >> 8);
-    *(char *)((int)puVar1 + 10) = (char)((uint)param_2 >> 0x10);
-    *(char *)((int)puVar1 + 0xb) = (char)((uint)param_2 >> 0x18);
-    /* B-10 FIX (d327): the original stores (uint16_t)param_3 directly at msg+4 as the message
-     * PRIORITY (disasm 0x104598b0: `sth r11,@(r8+4)`, r11=param_3, NO shift). The decompiler
-     * emitted a spurious `(uint64_t)param_3 >> 16`, so the recompiled build wrote priority 0
-     * (param_3 is a small code like 2). For a priority-ordered mailbox (e.g. mbx 2, attr TA_MPRI)
-     * the kernel rejects priority 0 with E_PAR (-17): snd_mbx FAILS, the message never reaches
-     * its pump, and the whole event-dispatch cascade stalls -> black screen. Store param_3 as-is. */
-    *(uint16_t *)(puVar1 + 1) = (uint16_t)param_3;
-    *puVar1 = 0;
-    iVar2 = __trap_insert_into_timeout_queue_10010c18((int)(short)*param_1,puVar1);
-    iVar3 = 1;
-    if (iVar2 != 0) {
-      iVar3 = 0;
+  uint32_t *msg;
+  int send_result;
+  int success;
+
+  msg = (uint32_t *)heap_alloc((void *)0x18);
+  success = 0;
+  if (msg != (uint32_t *)0x0) {
+    /* pack 32-bit payload big-endian at msg+8..msg+11 */
+    *(uint8_t *)((int)msg + 8)  = (uint8_t)payload;
+    *(uint8_t *)((int)msg + 9)  = (uint8_t)((uint)payload >> 8);
+    *(uint8_t *)((int)msg + 10) = (uint8_t)((uint)payload >> 16);
+    *(uint8_t *)((int)msg + 11) = (uint8_t)((uint)payload >> 24);
+    /* 16-bit priority code at msg+4 */
+    *(uint16_t *)((int)msg + 4) = (uint16_t)priority;
+    /* zero the 32-bit header at msg+0 */
+    *msg = 0;
+    /* send via kernel trap: mailbox id (sign-extended 16-bit) + msg pointer */
+    send_result = __trap_insert_into_timeout_queue_10010c18((int)(short)*mailbox_id_ptr, msg);
+    success = 1;
+    if (send_result != 0) {
+      success = 0;
     }
   }
-  if (iVar3 == 0) {
-    heap_free((int)puVar1);
+  if (success == 0) {
+    heap_free((int)msg);
   }
-  return iVar3;
+  return success;
 }
