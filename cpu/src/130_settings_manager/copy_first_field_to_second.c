@@ -14,10 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_first_field_to_second(uint32_t *param_1)
+void copy_first_field_to_second(uint32_t *word_pair)
 
 {
-  zero_memory_range(param_1,(uint32_t *)*param_1,(uint32_t *)param_1[1]);
-  param_1[1] = *param_1;
+  zero_memory_range(word_pair, (uint32_t *)*word_pair, (uint32_t *)word_pair[1]);
+  word_pair[1] = *word_pair;
   return;
 }

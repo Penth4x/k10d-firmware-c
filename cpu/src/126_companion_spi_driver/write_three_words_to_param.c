@@ -14,11 +14,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_three_words_to_param(void *param_1)
+void write_three_words_to_param(void *hw_ctrl)
 
 {
-  **(uint16_t **)((int)param_1 + 0x20) = 0x204;
-  **(uint8_t **)((int)param_1 + 0x28) = 0x88;
-  *(uint16_t *)((int)param_1 + 0x30) = 0;
+  uint16_t *reg16;
+  uint8_t *reg8;
+
+  reg16 = *(uint16_t **)((int)hw_ctrl + 0x20);
+  *reg16 = 0x204;
+
+  reg8 = *(uint8_t **)((int)hw_ctrl + 0x28);
+  *reg8 = 0x88;
+
+  *(uint16_t *)((int)hw_ctrl + 0x30) = 0;
   return;
 }

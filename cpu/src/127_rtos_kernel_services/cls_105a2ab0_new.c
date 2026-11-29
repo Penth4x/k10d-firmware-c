@@ -11,14 +11,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a2ab0_new(cls_105a2ab0 *param_1)
+void cls_105a2ab0_new(cls_105a2ab0 *obj)
 
 {
-  if ((param_1 != (cls_105a2ab0 *)0x0) ||
-     (param_1 = (cls_105a2ab0 *)heap_alloc((void *)0xc), param_1 != (cls_105a2ab0 *)0x0)) {
-    param_1->field_0x8 = (uint32_t)&DAT_105a2ab0/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
+  /* Allocate on first call (obj == NULL), then stamp vtable and zero data fields. */
+  if ((obj != 0) ||
+     (obj = (cls_105a2ab0 *)heap_alloc((void *)0xc), obj != 0)) {
+    obj->field_0x8 = (uint32_t)&DAT_105a2ab0/*ROM*/;
+    obj->field_0x0 = 0;
+    obj->field_0x4 = 0;
   }
   return;
 }

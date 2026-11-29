@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_two_words_to_memory(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
+void store_two_words_to_memory(uint32_t *dest,uint32_t word0,uint32_t word1)
 
 {
-  *param_1 = param_2;
-  param_1[1] = param_3;
+  dest[0] = word0;
+  dest[1] = word1;
   return;
 }

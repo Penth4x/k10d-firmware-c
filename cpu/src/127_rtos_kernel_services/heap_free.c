@@ -14,14 +14,13 @@
 
 /* Activation call (1141 callers): makes menu items visible. Gated by (param2&1) in classic ctor */
 
-void heap_free(int param_1)
+void heap_free(void *block_ptr)
 
 {
-  void *pvVar1;
-  
-  if (param_1 != 0) {
-    pvVar1 = (void *)get_system_heap();
-    mempool_release_block(pvVar1,(void *)param_1);
-  }
-  return;
+    void *heap;
+
+    if (block_ptr != 0) {
+        heap = (void *)get_system_heap();
+        mempool_release_block(heap, block_ptr);
+    }
 }

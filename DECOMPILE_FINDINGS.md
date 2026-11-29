@@ -560,3 +560,14 @@ The C matches the disassembly instruction-for-instruction in semantics: `cmp #0,
 
 ## cls_10559fc0_new  (`cpu/src/035_menu_item_manager/cls_10559fc0_new.c`)
 - [B-12s] byte value stored to a wider struct field @ `param_1->field_0x20 = 1;` (word store in fcc: `ST R0, @(R13,R8)` with R13=32) vs `stb r0,@(r13,r8)` at 0x1038e716 (byte store) -> the struct field at offset 0x20 is declared wider than `uint8_t`, so the recompiled code writes 4 bytes (0x20–0x23) instead of 1 byte (0x20 only), zeroing bytes 0x21–0x23 that the original leaves uninitialised.
+
+## cls_105b44b4_new  (`cpu/src/198_event_dispatch/cls_105b44b4_new.c`)
+- [B-12s] byte value stored to a wider-typed struct field @ `((cls_105b48dc *)param_1)->field_0x64 = 1;` vs `stb r0,@(r13,r8)` (r13=0x64, 1-byte store) -> fcc emits `ST R0,@(R13,R8)` (32-bit word store) because the struct declares field_0x64 as a 32-bit type; the original firmware writes only 1 byte at offset 0x64, so the recompiled code clobbers 3 extra bytes (0x65–0x67) that the original leaves untouched.
+
+## process_task_timeout_queue  (`cpu/src/000_rtos_kernel/process_task_timeout_queue.c`)
+- [none] The decompiled C faithfully represents the original machine code. All data accesses (widths, offsets, sign extensions), call arguments (verified at each delay slot), and control-flow paths match. The `DAT_10011cf8` in C correctly represents the dereferenced value `*(0x10011cf8)` as in the disasm's `ld @r0,r8`. The `lsl #5` on param_1 (×32 stride) matches `param_1 * 0x20`. The `mul r0,r10` with 0x44 (68-byte entry stride) matches `entry_id * 0x44`. The `sth`/`lduh`+`extsh`/`ldub`/`stb` widths all correspond correctly. No bug-class hits.
+
+## store_two_words_to_memory  (`cpu/src/129_settings_pair_manager/store_two_words_to_memory.c`)
+- none
+
+The C matches the machine code exactly: `st r5,@r4` → `*param_1 = param_2`; the `ret:d` delay slot `st r6,@(r13,r4)` with `r13 = 4` (unscaled `@(r13,rj)` index, i.e. +4 bytes) → `param_1[1] = param_3`. Argument mapping (r4=ptr, r5=word0, r6=word1), store widths (both 32-bit `st`), store order, and the delayed-return shape all agree. The fcc output is byte-identical to the original. No struct-field soup exists to flag as an unrecovered type — the parameter is already a `uint32_t *` matching the word-store width, and the two accesses are consecutive words, not fixed-offset struct fields.

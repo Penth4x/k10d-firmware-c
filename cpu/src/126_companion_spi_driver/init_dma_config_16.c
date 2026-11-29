@@ -20,18 +20,24 @@
 void init_dma_config_16(void)
 
 {
-                    /* Purpose: Initialize DMA config (variant 16). Sets up DMA buffer pointers and
-                       control registers.
-                       Returns: void. */
+  /* Clear four low-address status/flag bytes (0x38..0x41). */
   DAT_00000041 = 0;
   DAT_00000040 = 0;
   DAT_00000039 = 0;
   DAT_00000038 = 0;
+
+  /* Program the DMA channel control register block at 0x6b000000:
+     +0x00  0x07000000  channel control / source config
+     +0x04  0x03000000  destination address or transfer size
+     +0x08  0x03000000  (same value as +0x04)
+     +0x0C  0x07000000  (same value as +0x00)
+     +0x10  0x1F000000  transfer length / burst count
+     +0x14  0x07000000  (same value as +0x00)
+  */
   _DAT_6b000000 = 0x7000000;
   _DAT_6b000004 = 0x3000000;
   _DAT_6b000008 = 0x3000000;
   _DAT_6b00000c = 0x7000000;
   _DAT_6b000010 = 0x1f000000;
   _DAT_6b000014 = 0x7000000;
-  return;
 }
