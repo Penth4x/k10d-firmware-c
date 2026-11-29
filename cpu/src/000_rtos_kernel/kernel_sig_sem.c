@@ -12,59 +12,64 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t kernel_sig_sem(int param_1)
+uint32_t kernel_sig_sem(int sem_index)
 
 {
-  int iVar1;
-  short sVar2;
-  short sVar3;
-  int iVar4;
-  int iVar5;
-  uint32_t uVar6;
-  int iVar7;
-  
-  if ((param_1 < 1) || (DAT_10011d48/*ROM*/ < param_1)) {
-    uVar6 = E_ID;
+  int sem_entry_offset;
+  short task_link;
+  short waiter_head;
+  int waiter_head_int;
+  int sem_entry_base;
+  uint32_t result;
+  int store_offset;
+
+  if ((sem_index < 1) || (DAT_10011d48/*ROM*/ < sem_index)) {
+    result = E_ID;
   }
   else {
-    iVar1 = (short)param_1 * 10;
-    iVar5 = DAT_10011d14/*ROM*/ + iVar1;
-    sVar3 = *(short *)(iVar5 + -10);
-    iVar4 = (int)sVar3;
-    if (iVar4 == -2) {
-      uVar6 = E_NOEXS;
+    sem_entry_offset = (short)sem_index * 10;
+    sem_entry_base = DAT_10011d14/*ROM*/ + sem_entry_offset;
+    waiter_head = *(short *)(sem_entry_base + -10);
+    waiter_head_int = (int)waiter_head;
+    if (waiter_head_int == -2) {
+      result = E_NOEXS;
     }
     else {
-      if (iVar4 == -1) {
-        if (*(short *)(iVar5 + -4) == *(short *)(iVar5 + -2)) {
+      if (waiter_head_int == -1) {
+        /* No waiter queued: increment semaphore count.
+           field_0x0a (offset -4) is the count; field_0x0c (offset -2) is the limit. */
+        if (*(short *)(sem_entry_base + -4) == *(short *)(sem_entry_base + -2)) {
           return E_QOVR;
         }
-        *(short *)(iVar5 + -4) = *(short *)(iVar5 + -4) + 1;
+        *(short *)(sem_entry_base + -4) = *(short *)(sem_entry_base + -4) + 1;
       }
       else {
-        remove_task_from_timeout_queue_1001166c(sVar3);
-        iVar4 = iVar4 * 0x44;
-        sVar2 = *(short *)(iVar4 + 0x6a001be8);
-        if (sVar2 == -1) {
-          iVar5 = DAT_10011d14/*ROM*/ + iVar1;
-          iVar7 = -8;
+        /* Wake the first waiting task (waiter_head is a task ID). */
+        remove_task_from_timeout_queue_1001166c(waiter_head);
+        waiter_head_int = waiter_head_int * 0x44;
+        task_link = *(short *)(waiter_head_int + 0x6a001be8);
+        if (task_link == -1) {
+          /* Task has no successor in the wait chain: unlink from sem slot. */
+          sem_entry_base = DAT_10011d14/*ROM*/ + sem_entry_offset;
+          store_offset = -8;
         }
         else {
-          iVar5 = sVar2 * 0x44 + 0x6a001be8;
-          iVar7 = 2;
+          /* Splice successor into the sem slot's waiter position. */
+          sem_entry_base = task_link * 0x44 + 0x6a001be8;
+          store_offset = 2;
         }
-        *(uint16_t *)(iVar7 + iVar5) = 0xffff;
-        *(short *)(DAT_10011d14/*ROM*/ + iVar1 + -10) = sVar2;
-        if ((*(byte *)(iVar4 + 0x6a001c06) & 8) == 0) {
-          *(uint8_t *)(iVar4 + 0x6a001c06) = 2;
-          ready_list_insert(sVar3);
+        *(uint16_t *)(store_offset + sem_entry_base) = 0xffff;
+        *(short *)(DAT_10011d14/*ROM*/ + sem_entry_offset + -10) = task_link;
+        if ((*(byte *)(waiter_head_int + 0x6a001c06) & 8) == 0) {
+          *(uint8_t *)(waiter_head_int + 0x6a001c06) = 2;
+          ready_list_insert(waiter_head);
         }
         else {
-          *(uint8_t *)(iVar4 + 0x6a001c06) = 8;
+          *(uint8_t *)(waiter_head_int + 0x6a001c06) = 8;
         }
       }
-      uVar6 = 0;
+      result = 0;
     }
   }
-  return uVar6;
+  return result;
 }

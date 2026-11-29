@@ -18,30 +18,30 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t store_value_in_kernel_table_slot(int param_1,uint32_t param_2)
+uint32_t store_value_in_kernel_table_slot(int entry_index, uint32_t value_to_store)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  int iVar3;
-  
-  if ((param_1 < 1) || (DAT_10011d36/*ROM*/ < param_1)) {
-    uVar2 = E_ID;
+  int entry_offset;
+  uint32_t result;
+  int entry_base;
+
+  if ((entry_index < 1) || (DAT_10011d36/*ROM*/ < entry_index)) {
+    result = E_ID;
   }
   else {
-    iVar1 = (short)param_1 * 0x18;
-    iVar3 = DAT_10011cf0/*ROM*/ + iVar1;
-    if (*(int *)(iVar3 + -0x18) == 0) {
-      uVar2 = E_NOEXS;
+    entry_offset = (short)entry_index * 0x18;
+    entry_base = DAT_10011cf0/*ROM*/ + entry_offset;
+    if (*(int *)(entry_base + -0x18) == 0) {
+      result = E_NOEXS;
     }
     else {
-      if (*(int *)(iVar3 + -0x18) != iVar3 + -0x18) {
-        insert_into_timeout_queue_10011644((int *)(iVar3 + -0x18));
+      if (*(int *)(entry_base + -0x18) != entry_base + -0x18) {
+        insert_into_timeout_queue_10011644((int *)(entry_base + -0x18));
       }
-      *(uint32_t *)(DAT_10011cf0/*ROM*/ + iVar1 + -0x10) = param_2;
-      insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf0/*ROM*/ + iVar1 + -0x18));
-      uVar2 = 0;
+      *(uint32_t *)(DAT_10011cf0/*ROM*/ + entry_offset + -0x10) = value_to_store;
+      insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf0/*ROM*/ + entry_offset + -0x18));
+      result = 0;
     }
   }
-  return uVar2;
+  return result;
 }

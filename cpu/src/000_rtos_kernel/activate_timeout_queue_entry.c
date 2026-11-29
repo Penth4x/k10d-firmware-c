@@ -19,31 +19,32 @@
 uint32_t activate_timeout_queue_entry(int entry_index)
 
 {
-  int iVar1;
-  int iVar2;
-  uint32_t uVar3;
+  int entry_offset;
+  int entry_ptr;
+  uint32_t result;
 
   if ((entry_index < 1) || (DAT_10011d38/*ROM*/ < entry_index)) {
-    uVar3 = E_ID;
+    result = E_ID;
   }
   else {
-    iVar1 = (short)entry_index * 0x1c;
-    iVar2 = DAT_10011cf4/*ROM*/ + iVar1;
-    if (*(int *)(iVar2 + -0x1c) == 0) {
-      uVar3 = E_NOEXS;
+    entry_offset = (short)entry_index * 0x1c;
+    entry_ptr = DAT_10011cf4/*ROM*/ + entry_offset;
+    if (*(int *)(entry_ptr + -0x1c) == 0) {
+      result = E_NOEXS;
     }
     else {
-      if ((*(ushort *)(iVar2 + -0xe) & 4) == 0) {
-        if ((*(ushort *)(iVar2 + -0xe) & 2) != 0) {
-          insert_into_timeout_queue_10011644((int *)(iVar2 + -0x1c));
+      if ((*(ushort *)(entry_ptr + -0xe) & 4) == 0) {
+        if ((*(ushort *)(entry_ptr + -0xe) & 2) != 0) {
+          insert_into_timeout_queue_10011644((int *)(entry_ptr + -0x1c));
         }
-        *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x14) = *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -0xc)
-        ;
-        insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x1c));
+        *(uint32_t *)(DAT_10011cf4/*ROM*/ + entry_offset + -0x14) =
+            *(uint32_t *)(DAT_10011cf4/*ROM*/ + entry_offset + -0xc);
+        insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + entry_offset + -0x1c));
       }
-      *(ushort *)(DAT_10011cf4/*ROM*/ + iVar1 + -0xe) = *(ushort *)(DAT_10011cf4/*ROM*/ + iVar1 + -0xe) | 2;
-      uVar3 = 0;
+      *(ushort *)(DAT_10011cf4/*ROM*/ + entry_offset + -0xe) =
+          *(ushort *)(DAT_10011cf4/*ROM*/ + entry_offset + -0xe) | 2;
+      result = 0;
     }
   }
-  return uVar3;
+  return result;
 }

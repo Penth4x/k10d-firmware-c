@@ -10,38 +10,40 @@
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void insert_into_timeout_queue_1000fcd4(uint32_t *param_1)
+void insert_into_timeout_queue_1000fcd4(uint32_t *new_node)
 
 {
-  uint32_t *puVar1;
-  uint uVar2;
-  uint uVar3;
-  
-  if (_DAT_6a0036bc == (uint32_t)((uint32_t *)&DAT_6a0036bc)) {
-    *param_1 = (uintptr_t)(&DAT_6a0036bc);
-    param_1[1] = (uintptr_t)(&DAT_6a0036bc);
-    _DAT_6a0036bc = (uintptr_t)(param_1);
-    _DAT_6a0036c0 = (uintptr_t)(param_1);
+  uint32_t *cursor;
+  uint remaining_timeout;
+  uint node_timeout;
+
+  if (_DAT_6a0036bc == (uint32_t)(uintptr_t)&DAT_6a0036bc) {
+    /* Empty circular list: new node becomes both head and tail */
+    new_node[0] = (uint32_t)(uintptr_t)&DAT_6a0036bc;
+    new_node[1] = (uint32_t)(uintptr_t)&DAT_6a0036bc;
+    _DAT_6a0036bc = (uint32_t)(uintptr_t)new_node;
+    _DAT_6a0036c0 = (uint32_t)(uintptr_t)new_node;
   }
   else {
-    puVar1 = (uint32_t *)((uintptr_t)(_DAT_6a0036bc));
-    if (_DAT_6a0036bc != (uint32_t)((uint32_t *)&DAT_6a0036bc)) {
-      uVar2 = param_1[2];
+    cursor = (uint32_t *)(uintptr_t)_DAT_6a0036bc;
+    if (_DAT_6a0036bc != (uint32_t)(uintptr_t)&DAT_6a0036bc) {
+      remaining_timeout = new_node[2];
       do {
-        uVar3 = puVar1[2];
-        if (uVar2 < uVar3) {
-          puVar1[2] = uVar3 - uVar2;
+        node_timeout = cursor[2];
+        if (remaining_timeout < node_timeout) {
+          cursor[2] = node_timeout - remaining_timeout;
           break;
         }
-        uVar2 = uVar2 - uVar3;
-        param_1[2] = uVar2;
-        puVar1 = (uint32_t *)*puVar1;
-      } while (puVar1 != (uint32_t *)&DAT_6a0036bc);
+        remaining_timeout -= node_timeout;
+        new_node[2] = remaining_timeout;
+        cursor = (uint32_t *)cursor[0];
+      } while (cursor != (uint32_t *)(uintptr_t)&DAT_6a0036bc);
     }
-    *param_1 = (uintptr_t)(puVar1);
-    param_1[1] = puVar1[1];
-    *(uint32_t **)puVar1[1] = param_1;
-    puVar1[1] = (uintptr_t)(param_1);
+    /* Splice new_node before cursor in the circular doubly-linked list */
+    new_node[0] = (uint32_t)(uintptr_t)cursor;
+    new_node[1] = cursor[1];
+    *(uint32_t *)(uintptr_t)cursor[1] = (uint32_t)(uintptr_t)new_node;
+    cursor[1] = (uint32_t)(uintptr_t)new_node;
   }
   return;
 }

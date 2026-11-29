@@ -6,89 +6,89 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t allocate_kernel_memory_block(uint param_1,uint32_t *param_2)
+uint32_t allocate_kernel_memory_block(uint requested_bytes, uint32_t *out_block_ptr)
 
 {
-  bool block_found;
-  int size_class_idx;
-  int size_class_shift;
-  uint32_t alloc_result;
-  int *free_list_node;
-  uint *node_size_field;
-  uint node_byte_size;
-  uint remainder_bytes;
-  uint aligned_size;
-  uint *alloc_ptr;
+  bool found;
+  int class_idx;
+  int class_shift;
+  uint32_t ret;
+  int *node;
+  uint *size_word;
+  uint node_bytes;
+  uint rem_bytes;
+  uint want_bytes;
+  uint *grant_ptr;
 
   /* Align the requested size up to a 4-byte boundary (minimum 12). */
-  if (param_1 < 0xd) {
-    aligned_size = 0xc;
+  if (requested_bytes < 0xd) {
+    want_bytes = 0xc;
   }
   else {
-    aligned_size = param_1 + 3 & 0xfffffffc;
+    want_bytes = requested_bytes + 3 & 0xfffffffc;
   }
 
-  block_found = false;
-  size_class_idx = 0;
-  size_class_shift = 0;
+  found = false;
+  class_idx = 0;
+  class_shift = 0;
 
   /* Find the smallest size class (32 << shift) that fits the request. */
   do {
-    if (aligned_size < (uint)(0x20 << ((byte)size_class_shift & 0xf))) break;
-    size_class_shift = size_class_shift + 3;
-    size_class_idx = size_class_idx + 1;
-  } while (size_class_shift < 0xf);
+    if (want_bytes < (uint)(0x20 << ((byte)class_shift & 0xf))) break;
+    class_shift = class_shift + 3;
+    class_idx = class_idx + 1;
+  } while (class_shift < 0xf);
 
   /* Search free lists for size classes 0..5 for a block large enough. */
-  if (size_class_idx < 6) {
-    size_class_shift = size_class_idx << 3;
+  if (class_idx < 6) {
+    class_shift = class_idx << 3;
     do {
-      free_list_node = *(int **)(size_class_shift + 0x6a000000);
-      if (free_list_node != (int *)(size_class_shift + 0x6a000000)) {
+      node = *(int **)(class_shift + 0x6a000000);
+      if (node != (int *)(class_shift + 0x6a000000)) {
         do {
-          node_size_field = (uint *)(free_list_node + -1);
-          node_byte_size = *node_size_field * 4;
-          if (aligned_size <= node_byte_size) {
-            block_found = true;
+          size_word = (uint *)(node + -1);
+          node_bytes = *size_word * 4;
+          if (want_bytes <= node_bytes) {
+            found = true;
             break;
           }
-          free_list_node = (int *)*free_list_node;
-        } while (free_list_node != (int *)(size_class_shift + 0x6a000000));
+          node = (int *)*node;
+        } while (node != (int *)(class_shift + 0x6a000000));
       }
-      if (block_found) break;
-      size_class_idx = size_class_idx + 1;
-      size_class_shift = size_class_shift + 8;
-    } while (size_class_idx < 6);
+      if (found) break;
+      class_idx = class_idx + 1;
+      class_shift = class_shift + 8;
+    } while (class_idx < 6);
   }
 
-  if (block_found) {
-    if (node_byte_size < aligned_size + 0x10) {
+  if (found) {
+    if (node_bytes < want_bytes + 0x10) {
       /* Block too small to split: use the entire block. */
-      link_node_into_list(free_list_node);
-      *node_size_field = *node_size_field | 0x80000000/*SDRAM*/;
-      aligned_size = node_byte_size;
-      alloc_ptr = node_size_field;
+      link_node_into_list(node);
+      *size_word = *size_word | 0x80000000/*SDRAM*/;
+      want_bytes = node_bytes;
+      grant_ptr = size_word;
     }
     else {
       /* Split: carve off the requested portion, keep the remainder free. */
-      remainder_bytes = node_byte_size - (aligned_size + 4);
-      alloc_ptr = (uint *)((int)free_list_node + remainder_bytes);
-      *alloc_ptr = aligned_size >> 2 | 0x80000000/*SDRAM*/;
-      *node_size_field = remainder_bytes >> 2 | 0x40000000;
-      alloc_ptr[-1] = (uint)free_list_node;
-      if ((0 < size_class_idx) && (remainder_bytes < (uint)(0x20 << (((char)size_class_idx + -1) * '\x03' & 0xfU)))) {
-        link_node_into_list(free_list_node);
-        insert_into_timeout_queue_1000fc34(free_list_node,remainder_bytes);
+      rem_bytes = node_bytes - (want_bytes + 4);
+      grant_ptr = (uint *)((int)node + rem_bytes);
+      *grant_ptr = want_bytes >> 2 | 0x80000000/*SDRAM*/;
+      *size_word = rem_bytes >> 2 | 0x40000000;
+      grant_ptr[-1] = (uint)node;
+      if ((0 < class_idx) && (rem_bytes < (uint)(0x20 << (((char)class_idx + -1) * '\x03' & 0xfU)))) {
+        link_node_into_list(node);
+        insert_into_timeout_queue_1000fc34(node, rem_bytes);
       }
     }
     /* Mark the block header as in-use (OR in 0x40000000). */
-    alloc_ptr = alloc_ptr + 1;
-    *(uint *)(aligned_size + (int)alloc_ptr) = *(uint *)(aligned_size + (int)alloc_ptr) | 0x40000000;
-    alloc_result = 1;
-    *param_2 = (uintptr_t)(alloc_ptr);
+    grant_ptr = grant_ptr + 1;
+    *(uint *)(want_bytes + (int)grant_ptr) = *(uint *)(want_bytes + (int)grant_ptr) | 0x40000000;
+    ret = 1;
+    *out_block_ptr = (uintptr_t)(grant_ptr);
   }
   else {
-    alloc_result = 0;
+    ret = 0;
   }
-  return alloc_result;
+  return ret;
 }

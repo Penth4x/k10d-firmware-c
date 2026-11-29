@@ -14,7 +14,5 @@
 void noop_stub(void)
 
 {
-                    /* Purpose: No-op stub. Empty function (placeholder or debug breakpoint).
-                       Returns: void. */
   return;
 }

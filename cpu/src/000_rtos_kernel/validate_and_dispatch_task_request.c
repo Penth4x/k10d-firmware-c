@@ -16,50 +16,51 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t validate_and_dispatch_task_request(int param_1,ushort *param_2)
+uint32_t validate_and_dispatch_task_request(int task_index, ushort *req)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  int iVar3;
-  uintptr_t sp;
-  uint uStack_c;
-  
-  if ((param_1 < 1) || (DAT_10011d4a/*ROM*/ < param_1)) {
-    uVar2 = E_ID;
+  int table_offset;
+  uint32_t result;
+  int alloc_ret;
+  uint32_t task_handle;
+
+  if ((task_index < 1) || (DAT_10011d4a/*ROM*/ < task_index)) {
+    result = E_ID;
   }
-  else if ((*param_2 & 0xfffd) == 0) {
-    if (((((short)param_2[6] < 1) || (DAT_10011d4c/*ROM*/ < (short)param_2[6])) ||
-        (uStack_c = *(uint *)(param_2 + 10), (uStack_c & 3) != 0)) ||
-       ((*(uint *)(param_2 + 8) < 0x60 || ((*(uint *)(param_2 + 8) & 3) != 0)))) {
-      uVar2 = E_PAR;
+  else if ((*req & 0xfffd) == 0) {
+    if (((((short)req[6] < 1) || (DAT_10011d4c/*ROM*/ < (short)req[6])) ||
+        (task_handle = *(uint *)(req + 10), (task_handle & 3) != 0)) ||
+       ((*(uint *)(req + 8) < 0x60 || ((*(uint *)(req + 8) & 3) != 0)))) {
+      result = E_PAR;
     }
     else {
-      iVar1 = (short)param_1 * 0x44;
-      if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-        if ((uStack_c == 0) && (iVar3 = allocate_kernel_memory_block(*(uint *)(param_2 + 8),&uStack_c), iVar3 != 1))
-        {
-          uVar2 = E_NOMEM;
+      /* 16-bit table stride: (short)task_index * 0x44, truncated to 16 bits by mulh/MDL */
+      table_offset = (short)task_index * 0x44;
+      if (*(short *)(table_offset + 0x6a001be8) == -2) {
+        if ((task_handle == 0) &&
+            (alloc_ret = allocate_kernel_memory_block(*(uint *)(req + 8), &task_handle),
+             alloc_ret != 1)) {
+          result = E_NOMEM;
         }
         else {
-          initialize_task_control_block((short)param_1,param_2,uStack_c);
-          if ((*param_2 & 2) == 0) {
-            *(uint8_t *)(iVar1 + 0x6a001c06) = 0x10;
-            uVar2 = 0;
+          initialize_task_control_block((short)task_index, req, task_handle);
+          if ((*req & 2) == 0) {
+            *(uint8_t *)(table_offset + 0x6a001c06) = 0x10;
+            result = 0;
           }
           else {
-            cre_tsk_insert_setup(param_1, uStack_c);
-            uVar2 = 0;
+            cre_tsk_insert_setup(task_index, task_handle);
+            result = 0;
           }
         }
       }
       else {
-        uVar2 = E_OBJ;
+        result = E_OBJ;
       }
     }
   }
   else {
-    uVar2 = E_RSATR;
+    result = E_RSATR;
   }
-  return uVar2;
+  return result;
 }
