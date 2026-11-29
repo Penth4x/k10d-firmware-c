@@ -16,9 +16,10 @@
 
 uint32_t check_kernel_flag_bit5(void)
 {
-  /* _DAT_6a003774 holds a pointer; dereference it, then read word at offset 0x4C (word index 0x13) */
-  uint32_t *kernel_state = (uint32_t *)_DAT_6a003774;
-  if ((kernel_state[0x13] & 0x20) != 0) {
+  /* _DAT_6a003774 holds a pointer to a kernel state block;
+     read the 32-bit flags word at offset 0x4C (word index 0x13) and test bit 5. */
+  uint32_t *kernel_flags_ptr = (uint32_t *)_DAT_6a003774;
+  if ((kernel_flags_ptr[0x13] & 0x20) != 0) {
     return 0;
   }
   return 1;

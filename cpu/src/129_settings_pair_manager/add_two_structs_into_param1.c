@@ -8,27 +8,27 @@
 
 /* WARNING: Type propagation algorithm not settling */
 
-void add_two_structs_into_param1(void *param_1,int *param_2,int *param_3)
+void add_two_structs_into_param1(void *dst, int *src_a, int *src_b)
 
 {
   int next_off;
   int off;
-  int local_pair[3];
+  int pair_buf[3];
 
-  alloc_and_zero_two_words_1045c3bc(local_pair + 1);
-  local_pair[1] = *param_2 + *param_3;
-  local_pair[2] = param_2[1] + param_3[1];
+  alloc_and_zero_two_words_1045c3bc(pair_buf + 1);
+  pair_buf[1] = *src_a + *src_b;
+  pair_buf[2] = src_a[1] + src_b[1];
   off = 8;
   do {
     next_off = off + -4;
-    *(uint32_t *)(&stack0xffffffe0 + off) = *(uint32_t *)((int)local_pair + off);
+    *(uint32_t *)(&stack0xffffffe0 + off) = *(uint32_t *)((int)pair_buf + off);
     off = next_off;
   } while (next_off != 0);
-  free_heap_if_flagged_1045c402(local_pair + 1,2);
+  free_heap_if_flagged_1045c402(pair_buf + 1, 2);
   off = 8;
   do {
     next_off = off + -4;
-    *(uint32_t *)(next_off + (int)param_1) = *(uint32_t *)(&stack0xffffffe0 + off);
+    *(uint32_t *)(next_off + (int)dst) = *(uint32_t *)(&stack0xffffffe0 + off);
     off = next_off;
   } while (next_off != 0);
   return;

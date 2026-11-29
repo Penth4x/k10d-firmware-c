@@ -10,20 +10,23 @@ void insert_into_timeout_queue_1000fc60(short entry_id, short slot_index)
 
 {
   short *entry = (short *)(0x6a001be8 + entry_id * 0x44);
-  int slot_addr;
-  short prev_slot;
+  int slot_base;
+  short prev_slot_off;
 
   if (entry[4] == -1) {
-    entry[4] = slot_index;
-    prev_slot = -1;
-    slot_addr = DAT_10011d04/*ROM*/ + slot_index * 0xe;
+    /* firmware stores slot_index * 0xe (byte-offset form) into entry field 4 */
+    entry[4] = slot_index * 0xe;
+    prev_slot_off = -1;
+    slot_base = DAT_10011d04/*ROM*/ + slot_index * 0xe;
   }
   else {
+    /* patch the previous slot's "next" field with this slot's byte-offset */
     *(short *)(DAT_10011d04/*ROM*/ + entry[5] * 0xe - 10) = slot_index;
-    prev_slot = entry[5];
-    slot_addr = slot_index * 0xe + DAT_10011d04/*ROM*/;
+    prev_slot_off = entry[5];
+    slot_base = slot_index * 0xe + DAT_10011d04/*ROM*/;
   }
-  *(short *)(slot_addr - 8) = prev_slot;
+  /* new slot: prev = prev_slot_off, next = -1 (sentinel) */
+  *(short *)(slot_base - 8) = prev_slot_off;
   *(short *)(DAT_10011d04/*ROM*/ + slot_index * 0xe - 10) = -1;
   entry[5] = slot_index;
   return;

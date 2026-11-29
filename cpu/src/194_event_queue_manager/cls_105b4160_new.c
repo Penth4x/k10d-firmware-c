@@ -11,47 +11,47 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b4104 * cls_105b4160_new(cls_105b4160 *param_1)
+cls_105b4104 * cls_105b4160_new(cls_105b4160 *obj)
 
 {
-  uint32_t *puVar1;
-  int iVar2;
-  uint32_t uVar3;
-  void *pvVar4;
-  int iVar5;
-  uintptr_t sp;
-  void *pvStack_1c;
-  uint8_t local_18 [16];
-  
-  if ((param_1 != (cls_105b4160 *)0x0) ||
-     (param_1 = (cls_105b4160 *)heap_alloc((void *)0x1c), param_1 != (cls_105b4160 *)0x0)) {
-    cls_105b4104_new((cls_105b4104 *)param_1);
-    ((cls_105b4104 *)param_1)->field_0x18 = (uintptr_t)(&DAT_105b4160/*ROM*/);
-    puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
-    init_object_with_two_ids_1052b824(local_18,puVar1);
-    puVar1 = &((cls_105b4104 *)param_1)->field_0x10;
-    iVar2 = 8;
+  uint32_t *cfg_block;
+  int copy_off;
+  int next_off;
+  uint32_t pool_block;
+  void *heap_desc;
+  int field_val;
+  void *heap_desc_1;
+  uint8_t cfg_buf[16];
+
+  if ((obj != (cls_105b4160 *)0x0) ||
+     (obj = (cls_105b4160 *)heap_alloc((void *)0x1c), obj != (cls_105b4160 *)0x0)) {
+    cls_105b4104_new((cls_105b4104 *)obj);
+    ((cls_105b4104 *)obj)->field_0x18 = (uintptr_t)(&DAT_105b4160/*ROM*/);
+    cfg_block = (uint32_t *)get_or_init_sram_block_1052b6fc();
+    init_object_with_two_ids_1052b824(cfg_buf, cfg_block);
+    cfg_block = &((cls_105b4104 *)obj)->field_0x10;
+    copy_off = 8;
     do {
-      iVar5 = iVar2 + -4;
-      *(uint32_t *)(iVar5 + (int)puVar1) = *(uint32_t *)(local_18 + iVar2 + -4);
-      iVar2 = iVar5;
-    } while (iVar5 != 0);
-    free_heap_if_flagged_1045c402(local_18,2);
-    pvStack_1c = (void *)get_system_heap();
-    iVar2 = return_first_word_1045c514(puVar1);
-    iVar5 = read_struct_field_at_offset_4(puVar1);
-    uVar3 = mempool_get_block(pvStack_1c,(void *)((uint)(iVar2 * iVar5 * 3) >> 1),0);
-    ((cls_105b4104 *)param_1)->field_0x0 = uVar3;
-    pvVar4 = (void *)get_system_heap();
-    iVar2 = return_first_word_1045c514(puVar1);
-    iVar5 = read_struct_field_at_offset_4(puVar1);
-    uVar3 = mempool_get_block(pvVar4,(void *)((uint)(iVar2 * iVar5 * 3) >> 1),0);
-    ((cls_105b4104 *)param_1)->field_0x4 = uVar3;
-    pvVar4 = (void *)get_system_heap();
-    iVar2 = return_first_word_1045c514(puVar1);
-    iVar5 = read_struct_field_at_offset_4(puVar1);
-    uVar3 = mempool_get_block(pvVar4,(void *)((uint)(iVar2 * iVar5 * 3) >> 1),0);
-    ((cls_105b4104 *)param_1)->field_0x8 = uVar3;
+      next_off = copy_off - 4;
+      cfg_block[next_off] = *(uint32_t *)(cfg_buf + next_off);
+      copy_off = next_off;
+    } while (next_off != 0);
+    free_heap_if_flagged_1045c402(cfg_buf, 2);
+    heap_desc_1 = (void *)get_system_heap();
+    copy_off = return_first_word_1045c514(cfg_block);
+    field_val = read_struct_field_at_offset_4(cfg_block);
+    pool_block = mempool_get_block(heap_desc_1, (void *)((uint)(copy_off * field_val * 3) >> 1), 0);
+    ((cls_105b4104 *)obj)->field_0x0 = pool_block;
+    heap_desc = (void *)get_system_heap();
+    copy_off = return_first_word_1045c514(cfg_block);
+    field_val = read_struct_field_at_offset_4(cfg_block);
+    pool_block = mempool_get_block(heap_desc, (void *)((uint)(copy_off * field_val * 3) >> 1), 0);
+    ((cls_105b4104 *)obj)->field_0x4 = pool_block;
+    heap_desc = (void *)get_system_heap();
+    copy_off = return_first_word_1045c514(cfg_block);
+    field_val = read_struct_field_at_offset_4(cfg_block);
+    pool_block = mempool_get_block(heap_desc, (void *)((uint)(copy_off * field_val * 3) >> 1), 0);
+    ((cls_105b4104 *)obj)->field_0x8 = pool_block;
   }
-  return (cls_105b4104 *)param_1;
+  return (cls_105b4104 *)obj;
 }

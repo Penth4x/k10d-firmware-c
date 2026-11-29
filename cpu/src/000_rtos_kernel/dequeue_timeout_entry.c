@@ -19,46 +19,46 @@
 #include "funcs.h"
 #include "uitron.h"
 
-void dequeue_timeout_entry(short slot_index)
+void dequeue_timeout_entry(short slot_idx)
 
 {
-  int slot_offset;
+  int slot_byte_off;
   short entry_id;
-  short next_entry_id;
-  int slot_base;
-  int entry_id_int;
-  int next_ptr_offset;
+  short next_id;
+  int slot_ptr;
+  int entry_off;
+  int next_link_addr;
 
-  slot_offset = slot_index * 0xe;
-  entry_id = *(short *)(DAT_10011d04/*ROM*/ + slot_offset - 0xe);
-  entry_id_int = (int)entry_id;
-  if (entry_id_int != -1) {
-    *(short *)(DAT_10011d04/*ROM*/ + slot_offset - 2) = entry_id;
-    insert_into_timeout_queue_1000fc60(entry_id, slot_index);
-    slot_base = DAT_10011d04/*ROM*/ + slot_offset;
-    if ((*(short *)(slot_base - 6) == 3) &&
-       (*(short *)(slot_base - 4) < *(short *)(entry_id_int * 0x44 + 0x6a001c00))) {
-      *(uint16_t *)(entry_id_int * 0x44 + 0x6a001c00) = *(uint16_t *)(slot_base - 4);
+  slot_byte_off = slot_idx * 0xe;
+  entry_id = *(short *)(DAT_10011d04/*ROM*/ + slot_byte_off - 0xe);
+  entry_off = (int)entry_id;
+  if (entry_off != -1) {
+    *(short *)(DAT_10011d04/*ROM*/ + slot_byte_off - 2) = entry_id;
+    insert_into_timeout_queue_1000fc60(entry_id, slot_idx);
+    slot_ptr = DAT_10011d04/*ROM*/ + slot_byte_off;
+    if ((*(short *)(slot_ptr - 6) == 3) &&
+       (*(short *)(slot_ptr - 4) < *(short *)(entry_off * 0x44 + 0x6a001c00))) {
+      *(uint16_t *)(entry_off * 0x44 + 0x6a001c00) = *(uint16_t *)(slot_ptr - 4);
     }
     remove_task_from_timeout_queue_1001166c(entry_id);
-    entry_id_int = entry_id_int * 0x44;
-    next_entry_id = *(short *)(entry_id_int + 0x6a001be8);
-    if (next_entry_id == -1) {
-      slot_base = DAT_10011d04/*ROM*/ + slot_offset;
-      next_ptr_offset = -0xc;
+    entry_off = entry_off * 0x44;
+    next_id = *(short *)(entry_off + 0x6a001be8);
+    if (next_id == -1) {
+      slot_ptr = DAT_10011d04/*ROM*/ + slot_byte_off;
+      next_link_addr = -0xc;
     }
     else {
-      slot_base = 0;
-      next_ptr_offset = next_entry_id * 0x44 + 0x6a001be8;
+      slot_ptr = 0;
+      next_link_addr = next_id * 0x44 + 0x6a001be8;
     }
-    *(uint16_t *)(next_ptr_offset + slot_base) = 0xffff;
-    *(short *)(DAT_10011d04/*ROM*/ + slot_offset - 0xe) = next_entry_id;
-    if ((*(byte *)(entry_id_int + 0x6a001c06) & 8) == 0) {
-      *(uint8_t *)(entry_id_int + 0x6a001c06) = 2;
+    *(uint16_t *)(next_link_addr + slot_ptr) = 0xffff;
+    *(short *)(DAT_10011d04/*ROM*/ + slot_byte_off - 0xe) = next_id;
+    if ((*(byte *)(entry_off + 0x6a001c06) & 8) == 0) {
+      *(uint8_t *)(entry_off + 0x6a001c06) = 2;
       ready_list_insert(entry_id);
     }
     else {
-      *(uint8_t *)(entry_id_int + 0x6a001c06) = 8;
+      *(uint8_t *)(entry_off + 0x6a001c06) = 8;
     }
   }
   return;

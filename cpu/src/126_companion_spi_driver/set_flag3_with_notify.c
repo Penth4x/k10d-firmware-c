@@ -16,13 +16,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag3_with_notify(void *obj)
+void set_flag3_with_notify(void *spi_block)
 
 {
-  uint32_t *notify_ptr = *(uint32_t **)((int)obj + 0x20);
-  uint8_t  *flag_byte  = *(uint8_t **)((int)obj + 0x28);
-  uint8_t   mask       = *(uint8_t  *)((int)obj + 0x1c);
-  uint8_t  *copy_dest  = *(uint8_t **)((int)obj + 0x18);
+  uint32_t *notify_ptr = *(uint32_t **)((int)spi_block + 0x20);
+  uint8_t  *flag_byte  = *(uint8_t **)((int)spi_block + 0x28);
+  uint8_t   mask       = *(uint8_t  *)((int)spi_block + 0x1c);
+  uint8_t  *copy_dest  = *(uint8_t **)((int)spi_block + 0x18);
 
   if (notify_ptr != 0) {
     call_kernel_with_short_id(notify_ptr);

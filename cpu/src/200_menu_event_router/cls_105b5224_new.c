@@ -11,10 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b5224_new(cls_105b5224 *obj)
+void cls_105b5224_new(cls_105b5224 *self)
 
 {
-  if (obj != NULL || (obj = (cls_105b5224 *)heap_alloc((void *)4), obj != NULL)) {
-    obj->field_0x0 = (uint32_t)&DAT_105b5224; /* vtable pointer */
+  if (self != NULL || (self = (cls_105b5224 *)heap_alloc((void *)4), self != NULL)) {
+    self->field_0x0 = (uint32_t)&DAT_105b5224; /* vtable pointer */
   }
 }

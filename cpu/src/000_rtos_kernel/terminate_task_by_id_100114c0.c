@@ -19,30 +19,30 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t terminate_task_by_id_100114c0(int task_id)
+uint32_t terminate_task_by_id_100114c0(int tid)
 {
   uint32_t result;
-  int task_base;
+  int tcb_ptr;
 
   if (check_kernel_flag_bit5() != 0) {
     result = E_CTX;
   }
-  else if (task_id < 1 || DAT_10011d40/*ROM*/ < task_id) {
+  else if (tid < 1 || DAT_10011d40/*ROM*/ < tid) {
     result = E_ID;
   }
   else {
-    /* task array: base + 14*(task_id-1); state at offset -14, handle at offset -2 */
-    task_base = DAT_10011d04/*ROM*/ + task_id * 0xe;
-    if (*(short *)(task_base - 0xe) == -2) {
+    /* task table: base + 14*(tid-1); state at offset -14, handle at offset -2 */
+    tcb_ptr = DAT_10011d04/*ROM*/ + tid * 0xe;
+    if (*(short *)(tcb_ptr - 0xe) == -2) {
       result = E_NOEXS;
     }
     else {
-      int handle = (int)*(short *)(task_base - 2);
+      int handle = (int)*(short *)(tcb_ptr - 2);
       if (handle == 0) {
         result = E_ILUSE;
       }
       else if (handle == _DAT_6a003758) {
-        remove_task_from_timeout_queue_100115c4(handle, task_id);
+        remove_task_from_timeout_queue_100115c4(handle, tid);
         result = 0;
       }
       else {

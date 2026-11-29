@@ -22,68 +22,70 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t kernel_timeout_queue_insert(void)
-
 {
-  short sVar1;
-  short sVar2;
-  uint32_t uVar3;
-  int iVar4;
-  int caller_r9;
-  int caller_r10;
-  short sVar5;
-  int *caller_r11;
-  int caller_r14;
-  
-  if ((caller_r10 < 1) || (DAT_10011d40/*ROM*/ < caller_r10)) {
-    uVar3 = E_ID;
+  short entry_field_0x04;
+  short current_tcb_index;
+  uint32_t result;
+  int entry_addr;
+  int timeout_delta;
+  int task_index;
+  short entry_offset;
+  int *entry_base_ptr;
+  int frame_base;
+
+  if ((task_index < 1) || (DAT_10011d40/*ROM*/ < task_index)) {
+    result = E_ID;
   }
-  else if (caller_r9 < -1) {
-    uVar3 = E_PAR;
+  else if (timeout_delta < -1) {
+    result = E_PAR;
   }
   else {
-    sVar5 = (short)caller_r10;
-    *(int *)(caller_r14 + -8) = sVar5 * 0xe;
-    sVar2 = _DAT_6a003758;
-    iVar4 = *caller_r11 + sVar5 * 0xe;
-    if (*(short *)(iVar4 + -0xe) == -2) {
-      uVar3 = E_NOEXS;
+    entry_offset = (short)task_index;
+    /* entry_offset * 14 = byte offset into the 14-byte entry table */
+    *(int *)(frame_base + -8) = entry_offset * 0xe;
+    current_tcb_index = _DAT_6a003758;
+    entry_addr = *entry_base_ptr + entry_offset * 0xe;
+    if (*(short *)(entry_addr + -0xe) == -2) {
+      result = E_NOEXS;
     }
-    else if ((*(short *)(iVar4 + -6) == 3) &&
-            (*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c04) < *(short *)(iVar4 + -4))) {
-      uVar3 = E_ILUSE;
+    else if ((*(short *)(entry_addr + -6) == 3) &&
+            (*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c04) < *(short *)(entry_addr + -4))) {
+      result = E_ILUSE;
     }
-    else if (*(short *)(iVar4 + -2) == _DAT_6a003758) {
-      uVar3 = E_ILUSE;
+    else if (*(short *)(entry_addr + -2) == _DAT_6a003758) {
+      result = E_ILUSE;
     }
-    else if (*(short *)(iVar4 + -2) == 0) {
-      if ((*(short *)(iVar4 + -6) == 3) &&
-         (sVar1 = *(short *)(iVar4 + -4), iVar4 = (int)_DAT_6a003758,
-         *(uint32_t *)(caller_r14 + -4) = 0x44, sVar1 < *(short *)(iVar4 * 0x44 + 0x6a001c00))) {
-        ready_list_unlink(sVar2);
-        sVar2 = _DAT_6a003758;
+    else if (*(short *)(entry_addr + -2) == 0) {
+      if ((*(short *)(entry_addr + -6) == 3) &&
+         (entry_field_0x04 = *(short *)(entry_addr + -4),
+          entry_addr = (int)_DAT_6a003758,
+          *(uint32_t *)(frame_base + -4) = 0x44,
+          entry_field_0x04 < *(short *)(entry_addr * 0x44 + 0x6a001c00))) {
+        ready_list_unlink(current_tcb_index);
+        current_tcb_index = _DAT_6a003758;
         *(uint16_t *)
-         ((int)_DAT_6a003758 * (int)(short)*(uint32_t *)(caller_r14 + -4) + 0x6a001c00) =
-             *(uint16_t *)(*caller_r11 + *(int *)(caller_r14 + -8) + -4);
-        ready_list_insert(sVar2);
+         ((int)_DAT_6a003758 * (int)(short)*(uint32_t *)(frame_base + -4) + 0x6a001c00) =
+             *(uint16_t *)(*entry_base_ptr + *(int *)(frame_base + -8) + -4);
+        ready_list_insert(current_tcb_index);
       }
-      *(short *)(*caller_r11 + *(int *)(caller_r14 + -8) + -2) = _DAT_6a003758;
-      insert_into_timeout_queue_1000fc60(_DAT_6a003758,sVar5);
-      uVar3 = 0;
+      *(short *)(*entry_base_ptr + *(int *)(frame_base + -8) + -2) = _DAT_6a003758;
+      insert_into_timeout_queue_1000fc60(_DAT_6a003758, entry_offset);
+      result = 0;
     }
     else {
-      if (caller_r9 == -1) {
+      if (timeout_delta == -1) {
         *(uint32_t *)(_DAT_6a003758 * 0x44 + 0x6a001c1c) = 0xffffffff;
       }
       else {
-        if (caller_r9 == 0) {
+        if (timeout_delta == 0) {
           return E_TMOUT;
         }
-        subtract_timeout_from_queue(caller_r9);
+        subtract_timeout_from_queue(timeout_delta);
       }
-      enqueue_timeout_event_10011a74(sVar5);
-      adjust_task_priority((int)_DAT_6a003758,(int)*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c00));
-      uVar3 = 0;
+      enqueue_timeout_event_10011a74(entry_offset);
+      adjust_task_priority((int)_DAT_6a003758, (int)*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c00));
+      result = 0;
     }
   }
-  return uVar3;
+  return result;
 }

@@ -19,50 +19,50 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t allocate_kernel_object_10010fe0(int obj_index, int timeout_ticks)
+uint32_t allocate_kernel_object_10010fe0(int slot_index, int timeout_ticks)
 
 {
-  short obj_index_s;
-  uint32_t ret_code;
-  int can_dispatch;
-  int slot_offset;
-  int slot_ptr;
-  short prev_obj_id;
+  short slot_index_s;
+  uint32_t result;
+  int dispatch_ok;
+  int slot_byte_offset;
+  int slot_addr;
+  short cur_obj_id;
 
-  can_dispatch = rtos_can_dispatch();
-  if (can_dispatch == 0) {
-    if ((obj_index < 1) || (DAT_10011d40/*ROM*/ < obj_index)) {
-      ret_code = E_ID;
+  dispatch_ok = rtos_can_dispatch();
+  if (dispatch_ok == 0) {
+    if ((slot_index < 1) || (DAT_10011d40/*ROM*/ < slot_index)) {
+      result = E_ID;
     }
     else if (timeout_ticks < -1) {
-      ret_code = E_PAR;
+      result = E_PAR;
     }
     else {
-      obj_index_s = (short)obj_index;
-      slot_offset = obj_index_s * 0xe;
-      slot_ptr = DAT_10011d04/*ROM*/ + slot_offset;
-      if (*(short *)(slot_ptr + -0xe) == -2) {
-        ret_code = E_NOEXS;
+      slot_index_s = (short)slot_index;
+      slot_byte_offset = slot_index_s * 0xe;
+      slot_addr = DAT_10011d04/*ROM*/ + slot_byte_offset;
+      if (*(short *)(slot_addr + -0xe) == -2) {
+        result = E_NOEXS;
       }
-      else if ((*(short *)(slot_ptr + -6) == 3) &&
-              (*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c04) < *(short *)(slot_ptr + -4))) {
-        ret_code = E_ILUSE;
+      else if ((*(short *)(slot_addr + -6) == 3) &&
+              (*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c04) < *(short *)(slot_addr + -4))) {
+        result = E_ILUSE;
       }
-      else if (*(short *)(slot_ptr + -2) == _DAT_6a003758) {
-        ret_code = E_ILUSE;
+      else if (*(short *)(slot_addr + -2) == _DAT_6a003758) {
+        result = E_ILUSE;
       }
-      else if (*(short *)(slot_ptr + -2) == 0) {
-        if ((*(short *)(slot_ptr + -6) == 3) &&
-           (*(short *)(slot_ptr + -4) < *(short *)(_DAT_6a003758 * 0x44 + 0x6a001c00))) {
+      else if (*(short *)(slot_addr + -2) == 0) {
+        if ((*(short *)(slot_addr + -6) == 3) &&
+           (*(short *)(slot_addr + -4) < *(short *)(_DAT_6a003758 * 0x44 + 0x6a001c00))) {
           ready_list_unlink(_DAT_6a003758);
-          prev_obj_id = _DAT_6a003758;
+          cur_obj_id = _DAT_6a003758;
           *(uint16_t *)(_DAT_6a003758 * 0x44 + 0x6a001c00) =
-               *(uint16_t *)(DAT_10011d04/*ROM*/ + slot_offset + -4);
-          ready_list_insert(prev_obj_id);
+               *(uint16_t *)(DAT_10011d04/*ROM*/ + slot_byte_offset + -4);
+          ready_list_insert(cur_obj_id);
         }
-        *(short *)(DAT_10011d04/*ROM*/ + slot_offset + -2) = _DAT_6a003758;
-        insert_into_timeout_queue_1000fc60(_DAT_6a003758, obj_index_s);
-        ret_code = 0;
+        *(short *)(DAT_10011d04/*ROM*/ + slot_byte_offset + -2) = _DAT_6a003758;
+        insert_into_timeout_queue_1000fc60(_DAT_6a003758, slot_index_s);
+        result = 0;
       }
       else {
         if (timeout_ticks == -1) {
@@ -74,15 +74,15 @@ uint32_t allocate_kernel_object_10010fe0(int obj_index, int timeout_ticks)
           }
           subtract_timeout_from_queue(timeout_ticks);
         }
-        enqueue_timeout_event_10011a74(obj_index_s);
+        enqueue_timeout_event_10011a74(slot_index_s);
         adjust_task_priority((int)_DAT_6a003758,
                              (int)*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c00));
-        ret_code = 0;
+        result = 0;
       }
     }
   }
   else {
-    ret_code = E_CTX;
+    result = E_CTX;
   }
-  return ret_code;
+  return result;
 }
