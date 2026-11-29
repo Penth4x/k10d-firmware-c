@@ -16,11 +16,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void free_cpucom_context_ref(void *param_1)
+void free_cpucom_context_ref(void *ctx)
 
 {
-  if (*(uint32_t **)((int)param_1 + 0x40) != (uint32_t *)0x0) {
-    check_kernel_call_success_10459d88(*(uint32_t **)((int)param_1 + 0x40));
+  uint32_t *held_ref = *(uint32_t **)((int)ctx + 0x40);
+  if (held_ref != (uint32_t *)0x0) {
+    check_kernel_call_success_10459d88(held_ref);
   }
   return;
 }

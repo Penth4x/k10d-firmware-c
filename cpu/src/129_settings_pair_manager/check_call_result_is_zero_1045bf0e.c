@@ -12,11 +12,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_call_result_is_zero_1045bf0e(void *param_1,void *param_2)
+bool check_call_result_is_zero_1045bf0e(void *first_pair_ptr, void *second_pair_ptr)
 
 {
-  int iVar1;
-  
-  iVar1 = compare_two_struct_fields((int)param_1,(int)param_2);
-  return iVar1 == 0;
+  int compare_result;
+
+  compare_result = compare_two_struct_fields((int)first_pair_ptr, (int)second_pair_ptr);
+  return compare_result == 0;
 }

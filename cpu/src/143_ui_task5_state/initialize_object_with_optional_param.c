@@ -15,13 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_object_with_optional_param(int param_1,int param_2)
+void initialize_object_with_optional_param(void *obj, int optional_value)
 
 {
-  clear_flag_at_offset_0x28((void *)param_1);
-  if (param_2 != -1) {
-    set_byte_at_offset_0x29((void *)param_1,1);
-    check_heap_alloc_success((int *)(param_1 + 0xc),param_2);
-  }
-  return;
+    clear_flag_at_offset_0x28(obj);
+    if (optional_value != -1) {
+        set_byte_at_offset_0x29(obj, 1);
+        check_heap_alloc_success((int *)((char *)obj + 0xc), optional_value);
+    }
 }

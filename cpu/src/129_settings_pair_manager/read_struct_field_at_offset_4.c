@@ -13,8 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_struct_field_at_offset_4(void *param_1)
-
+uint32_t read_struct_field_at_offset_4(void *obj)
 {
-  return *(uint32_t *)((int)param_1 + 4);
+  /* word at byte offset 4 == element index 1 of a uint32_t array */
+  return *(uint32_t *)((uint32_t *)obj + 1);
 }

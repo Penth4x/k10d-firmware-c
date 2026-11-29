@@ -11,15 +11,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_1059e380 * cls_105b6e2c_new(cls_105b6e2c *param_1)
+cls_1059e380 * cls_105b6e2c_new(cls_105b6e2c *obj)
 
 {
-  if ((param_1 != (cls_105b6e2c *)0x0) ||
-     (param_1 = (cls_105b6e2c *)heap_alloc((void *)0xc), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uint32_t)&DAT_105b6e2c/*ROM*/;
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uint32_t)(void *)0x0;
-    ((cls_1059e380 *)param_1)->field2_0x8 = (uint32_t)(void *)0x0;
+  cls_1059e380 *base;
+  if (obj == NULL) {
+    obj = (cls_105b6e2c *)heap_alloc((void *)0xc);
+    if (obj == NULL) {
+      return NULL;
+    }
   }
-  return (cls_1059e380 *)param_1;
+  base = (cls_1059e380 *)obj;
+  cls_1059e380_new(base);
+  base->field_0x0 = (uint32_t)&DAT_105b6e2c/*ROM*/;
+  base->field1_0x4 = 0;
+  base->field2_0x8 = 0;
+  return base;
 }

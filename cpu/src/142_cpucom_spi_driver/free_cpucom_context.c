@@ -15,11 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void free_cpucom_context(void *param_1)
+void free_cpucom_context(void *obj)
 
 {
-  if (*(uint32_t **)((int)param_1 + 0x40) != (uint32_t *)0x0) {
-    call_kernel_with_short_id(*(uint32_t **)((int)param_1 + 0x40));
+  uint32_t *ctx_ptr = *(uint32_t **)((int)obj + 0x40);
+  if (ctx_ptr != (uint32_t *)0x0) {
+    call_kernel_with_short_id(ctx_ptr);
   }
-  return;
 }

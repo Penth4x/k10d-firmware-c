@@ -14,11 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_struct_fields_10466d06(void *param_1)
+void release_struct_fields_10466d06(void *obj)
 
 {
-  call_kernel_with_short_id(*(uint32_t **)((int)param_1 + 0x30));
-  set_flag_with_notify(*(void **)((int)param_1 + 0x18));
-  check_kernel_call_success_10459d88(*(uint32_t **)((int)param_1 + 0x30));
+  /* obj+0x30: pointer to the short-id word, passed to the kernel short-id call */
+  call_kernel_with_short_id(*(uint32_t **)((int)obj + 0x30));
+  /* obj+0x18: pointer to the flag/notify object, passed to the flag/notify call */
+  set_flag_with_notify(*(void **)((int)obj + 0x18));
+  /* obj+0x30 re-read: pointer to the task-id word, passed to the success-check call */
+  check_kernel_call_success_10459d88(*(uint32_t **)((int)obj + 0x30));
   return;
 }
