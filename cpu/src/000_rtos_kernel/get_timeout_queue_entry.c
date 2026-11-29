@@ -16,30 +16,29 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t get_timeout_queue_entry(int param_1,short *param_2)
-
+uint32_t get_timeout_queue_entry(int index, short *out_entry)
 {
-  int iVar1;
-  short sVar2;
-  uint32_t uVar3;
-  
-  if ((param_1 < 1) || (DAT_10011d48/*ROM*/ < param_1)) {
-    uVar3 = E_ID;
+  int slot_offset;
+  short status;
+  uint32_t result;
+
+  if ((index < 1) || (DAT_10011d48/*ROM*/ < index)) {
+    result = E_ID;
   }
   else {
-    iVar1 = (short)param_1 * 10;
-    sVar2 = *(short *)(DAT_10011d14/*ROM*/ + iVar1 + -10);
-    if (sVar2 == -2) {
-      uVar3 = E_NOEXS;
+    slot_offset = (short)index * 10;
+    status = *(short *)(DAT_10011d14/*ROM*/ + slot_offset - 10);
+    if (status == -2) {
+      result = E_NOEXS;
     }
     else {
-      if (sVar2 == -1) {
-        sVar2 = 0;
+      if (status == -1) {
+        status = 0;
       }
-      *param_2 = sVar2;
-      *(uint *)(param_2 + 2) = (uint)*(ushort *)(DAT_10011d14/*ROM*/ + iVar1 + -4);
-      uVar3 = 0;
+      *out_entry = status;
+      *(uint *)(out_entry + 2) = (uint)*(ushort *)(DAT_10011d14/*ROM*/ + slot_offset - 4);
+      result = 0;
     }
   }
-  return uVar3;
+  return result;
 }

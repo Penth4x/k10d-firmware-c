@@ -16,14 +16,16 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void enqueue_timeout_event_1000d42e(uint32_t param_1)
+void enqueue_timeout_event_1000d42e(uint32_t event_data)
 
 {
-  uint32_t *puVar1;
-  
-  puVar1 = *(uint32_t **)(&DAT_6a0018c0 + (uint)_DAT_6a003758 * 4);
-  *puVar1 = param_1;
-  puVar1[1] = 0x1f0030;
-  puVar1[2] = (uint32_t)task_exit_stub;
+  uint32_t *slot;
+
+  // B-9: original is base + index*4 (byte offset, 16-bit index); the decompiled
+  // pointer arithmetic &DAT_6a0018c0 + index*4 strides by 4 and lands at base + index*16.
+  slot = *(uint32_t **)(&DAT_6a0018c0 + (uint)_DAT_6a003758 * 4);
+  *slot = event_data;
+  slot[1] = 0x1f0030;
+  slot[2] = (uint32_t)task_exit_stub;
   return;
 }

@@ -9,32 +9,32 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t get_entry_status_word(int param_1,uint16_t *param_2)
-
+uint32_t get_entry_status_word(int entry_index, uint16_t *status_out)
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  if (param_1 == 0) {
-    iVar1 = check_kernel_flag_bit5();
-    if (iVar1 != 0) {
+  int entry_offset;
+  uint32_t status_code;
+
+  if (entry_index == 0) {
+    if (check_kernel_flag_bit5() != 0) {
       return E_ID;
     }
-    param_1 = (int)_DAT_6a003758;
+    entry_index = (int)_DAT_6a003758;
   }
-  else if ((param_1 < 0) || (DAT_10011d4a/*ROM*/ < param_1)) {
+  else if ((entry_index < 0) || (DAT_10011d4a/*ROM*/ < entry_index)) {
     return E_ID;
   }
-  iVar1 = (short)param_1 * 0x44;
-  if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-    uVar2 = E_NOEXS;
+
+  entry_offset = (short)entry_index * 0x44;
+
+  if (*(short *)(entry_offset + 0x6a001be8) == -2) {
+    status_code = E_NOEXS;
   }
-  else if (*(char *)(iVar1 + 0x6a001c06) == '\x10') {
-    uVar2 = E_OBJ;
+  else if (*(char *)(entry_offset + 0x6a001c06) == '\x10') {
+    status_code = E_OBJ;
   }
   else {
-    *param_2 = *(uint16_t *)(iVar1 + 0x6a001c00);
-    uVar2 = 0;
+    *status_out = *(uint16_t *)(entry_offset + 0x6a001c00);
+    status_code = 0;
   }
-  return uVar2;
+  return status_code;
 }

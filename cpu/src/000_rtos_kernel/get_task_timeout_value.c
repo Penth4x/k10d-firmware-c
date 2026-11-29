@@ -14,38 +14,41 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t get_task_timeout_value(int param_1,short *param_2)
+uint32_t get_task_timeout_value(int task_id, short *timeout_out)
 
 {
-  short sVar2;
-  int iVar1;
-  int iVar3;
-  uint32_t uVar4;
-  
-  if ((param_1 < 1) || (DAT_10011d42/*ROM*/ < param_1)) {
-    uVar4 = E_ID;
+  short status;
+  int entry_base;
+  int timeout_val;
+  uint32_t result;
+
+  if ((task_id < 1) || (DAT_10011d42/*ROM*/ < task_id)) {
+    result = E_ID;
   }
   else {
-    sVar2 = *(short *)(DAT_10011d08/*ROM*/ + param_1 * 0x10 + -0x10);
-    if (sVar2 == -2) {
-      uVar4 = E_NOEXS;
+    /* status field: signed halfword at entry_base - 0x10 */
+    status = *(short *)(DAT_10011d08/*ROM*/ + task_id * 0x10 - 0x10);
+    if (status == -2) {
+      result = E_NOEXS;
     }
     else {
-      if (sVar2 == -1) {
-        sVar2 = 0;
+      if (status == -1) {
+        status = 0;
       }
-      *param_2 = sVar2;
-      iVar1 = DAT_10011d08/*ROM*/ + param_1 * 0x10;
-      iVar3 = *(int *)(iVar1 + -8);
-      if (iVar3 == iVar1 + -8) {
-        param_2[2] = 0;
-        param_2[3] = 0;
+      *timeout_out = status;
+      entry_base = DAT_10011d08/*ROM*/ + task_id * 0x10;
+      /* timeout field: 32-bit word at entry_base - 8 */
+      timeout_val = *(int *)(entry_base - 8);
+      if (timeout_val == entry_base - 8) {
+        /* self-referencing sentinel: zero the 32-bit timeout slot */
+        timeout_out[2] = 0;
+        timeout_out[3] = 0;
       }
       else {
-        *(int *)(param_2 + 2) = iVar3;
+        *(int *)(timeout_out + 2) = timeout_val;
       }
-      uVar4 = 0;
+      result = 0;
     }
   }
-  return uVar4;
+  return result;
 }

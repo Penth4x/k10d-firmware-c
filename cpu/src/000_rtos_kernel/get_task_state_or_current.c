@@ -18,17 +18,17 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void get_task_state_or_current(int param_1,uint32_t *param_2)
+void get_task_state_or_current(int task_id, uint32_t *state_out)
 
 {
-  uint32_t uVar1;
-  
-  if (param_1 == _DAT_6a003758) {
-    uVar1 = (*(code *)0x1000d3ca/*ROM*/)();
-    *param_2 = uVar1;
+  uint32_t current_state;
+
+  if (task_id == _DAT_6a003758) {
+    current_state = (*(code *)0x1000d3ca/*ROM*/)();
+    *state_out = current_state;
   }
   else {
-    *param_2 = *(uint32_t *)(&DAT_6a0018c0 + param_1 * 4);
+    *state_out = *(uint32_t *)(&DAT_6a0018c0 + task_id * 4);
   }
   return;
 }

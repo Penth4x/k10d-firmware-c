@@ -16,21 +16,23 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t initialize_timeout_queue_node_10010304(uint16_t *param_1)
+uint32_t initialize_timeout_queue_node_10010304(uint16_t *node)
 
 {
-  *param_1 = DAT_10011d4c/*ROM*/;
-  param_1[1] = 0x7fff;
-  param_1[2] = DAT_10011d4a/*ROM*/;
-  param_1[3] = DAT_10011d48/*ROM*/;
-  param_1[4] = DAT_10011d46/*ROM*/;
-  param_1[5] = DAT_10011d44/*ROM*/;
-  param_1[6] = DAT_10011d42/*ROM*/;
-  param_1[7] = DAT_10011d40/*ROM*/;
-  param_1[8] = DAT_10011d3e/*ROM*/;
-  param_1[9] = DAT_10011d3c/*ROM*/;
-  param_1[10] = DAT_10011d3a/*ROM*/;
-  param_1[0xb] = DAT_10011d38/*ROM*/;
-  param_1[0xc] = DAT_10011d36/*ROM*/;
+  /* Copy 12 halfwords from the ROM template (0x10011d36..0x10011d4c, high-to-low)
+   * into the node, with field[1] fixed to 0x7fff (max/invalid timeout). */
+  node[0]  = DAT_10011d4c/*ROM*/;
+  node[1]  = 0x7fff;
+  node[2]  = DAT_10011d4a/*ROM*/;
+  node[3]  = DAT_10011d48/*ROM*/;
+  node[4]  = DAT_10011d46/*ROM*/;
+  node[5]  = DAT_10011d44/*ROM*/;
+  node[6]  = DAT_10011d42/*ROM*/;
+  node[7]  = DAT_10011d40/*ROM*/;
+  node[8]  = DAT_10011d3e/*ROM*/;
+  node[9]  = DAT_10011d3c/*ROM*/;
+  node[10] = DAT_10011d3a/*ROM*/;
+  node[11] = DAT_10011d38/*ROM*/;
+  node[12] = DAT_10011d36/*ROM*/;
   return 0;
 }
