@@ -15,12 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void init_kernel_timer_struct(void)
-
 {
-  initialize_task_control_block(0,(uint16_t *)&DAT_10011c28/*ROM*/,DAT_10011c3c/*ROM*/);
-  task_create_and_readylist(0,_DAT_6a001c28);
-  return;
+  /* Initialize the timer TCB (slot 0, ROM request block, ROM priority) */
+  initialize_task_control_block(0, (uint16_t *)&DAT_10011c28, DAT_10011c3c);
+  /* Create the timer task and place it on the ready list */
+  task_create_and_readylist(0, _DAT_6a001c28);
 }

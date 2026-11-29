@@ -6,11 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void clear_kernel_flag(void)
-
 {
-  _DAT_6a003aa4 = 0;
+  _DAT_6a003aa4 = 0;  // clear the kernel-flag word
   return;
 }

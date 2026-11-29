@@ -876,3 +876,33 @@ The original is a single byte store in the `ret:d` delay slot (`stb r5,@r4` = st
 
 ## empty_kernel_stub_1000d320  (`cpu/src/000_rtos_kernel/empty_kernel_stub_1000d320.c`)
 - [none] The decompiled C is an empty function (`return;`) but the original machine code is a full interrupt/exception return (ISR epilogue): it saves `sr3`→`r4`, toggles CCR bit 5 (`orccr #0x20` / `andccr #0xdf`), pops two stack words and re-pushes them in swapped order, restores special registers `sr1`/`sr5`/`sr4` from the stack, restores general registers via `ldm0 #0xff` / `ldm1 #0x7f`, and exits with `reti` (return-from-interrupt) — not `ret`. The entire body (CCR manipulation, stack-word swap, special-register restore, multi-register restore, `reti`) is absent from the C. The fcc output confirms the divergence: it emits a bare `RET` (normal return) with no register/CCR/special-register restoration and no `reti`. This is a fundamental decompilation failure — `reti`, `ldm0`/`ldm1`, and special-register loads/stores have no C equivalent, so the decompiler collapsed the ISR epilogue into a no-op. No listed B-NN class covers "assembly-only ISR epilogue rendered as empty C function."
+
+## set_byte_at_offset_0x2f  (`cpu/src/000_rtos_kernel/set_byte_at_offset_0x2f.c`)
+- [none] Missing pointer dereference: C stores 0x10 at `DAT_10011c60 + 0x2f` (ROM address 0x10011c8f) but the machine code first loads the word at 0x10011c60 (`ld @r14,r14` @ 0x1000d348), adds 0x2f to the **loaded value**, and stores 0x10 there. The C is missing the `ld @r14,r14` indirection, so it writes to a ROM address instead of the intended RAM location pointed to by the global at 0x10011c60. Correct form would be `*(uint8_t *)((*(uint32_t *)&DAT_10011c60) + 0x2f) = 0x10;`.
+
+## clear_kernel_flag  (`cpu/src/000_rtos_kernel/clear_kernel_flag.c`)
+- none
+
+The function is a single 32-bit zero-store to the global at `0x6a003aa4`. Original: `ldi:32 #0x6a003aa4,r9` / `ldi:20 #0x0,r10` / `st r10,@r9` → store `0` (word) to `0x6a003aa4`. The decompiled C `_DAT_6a003aa4 = 0;` and the fcc recompile (`LDI #0,R0` / `LDI:20 #__DAT_6a003aa4,R12` / `ST R0,@R12`) perform the identical data operation (same width, same address, same value). The original's `stm1 #0x60` / `ldm1 #0x6` are register save/restore (frame management), which fcc handles differently — a benign register-allocation difference, not a data or control-flow divergence. No bug-class hit; no opaque pointer/struct to recover (the target is a bare word global, not a field dereference).
+
+## zero_two_word_struct  (`cpu/src/000_rtos_kernel/zero_two_word_struct.c`)
+- none
+
+The original is a 2-word zeroer: `st r14,@-r15` (save FP), `mov r4,r14` (repurpose FP as the `r4` pointer arg — the documented `mov r4,r14` idiom, so `@(r14,4)` is `param+4`, not a frame slot), `ldi:8 #0,r0`, `st r0,@r14`, `st r0,@(r14,4)`, `ld @r15+,r14`, `ret`. The C `*param_1 = 0; param_1[1] = 0;` matches exactly: two 32-bit zero stores at offsets 0 and 4, no other side effects. The fcc build puts the second store in the `RET:D` delay slot (`ST R0,@(R13,R4)` with `R13=4`) — same two data stores, benign scheduling difference. No bug-class hits; the parameter is already a clean `uint32_t *` with element accesses (no cast soup, no unknown struct fields), so no type-smell either.
+
+## mask_26bit  (`cpu/src/000_rtos_kernel/mask_26bit.c`)
+- none
+
+The original disassembly computes the 26-bit mask via a `lsl #6` / `lsr #6` pair on r4 (which is algebraically identical to `r4 & 0x3FFFFFF`), plus some dead register shuffling on r13/r14 that does not affect the return value. The C `param_1 & 0x3ffffff` and the fcc `AND R0,R4` with `R0=0x3FFFFFF` all produce the same observable result in r4. No semantic divergence.
+
+## kernel_sched_setup  (`cpu/src/000_rtos_kernel/kernel_sched_setup.c`)
+- [none] The decompiled C faithfully represents the original machine code. The division idiom `(int)(((uint)(N>>1)>>0x1e)+N)>>2` correctly implements the `asr #1 / lsr2 #14 / addn / asr #2` sequence (round-toward-zero division by 4). The delay-slot `addn4 #1,r9` before `bn:d` is correctly absorbed into the C's `if (-1 < iVar1)` guard (the r9=-1 edge case falls through to the second loop's `bn` check and exits with zero stores, matching the C's skip). The do-while loop (3 stores per iteration, `iVar1 -= 3`, `iVar2 += 0xc`) and the tail for-loop (1 store per iteration, `iVar1 -= 1`, `iVar2 += 4`) match the asm's two loop structures exactly. All call arguments (r4 = base+offset, r5 = 0) are correctly rendered.
+
+## svc_raise_dicr_thunk  (`cpu/src/000_rtos_kernel/svc_raise_dicr_thunk.c`)
+- [B-3] dropped first argument to `empty_kernel_stub_1000d320` @ `empty_kernel_stub_1000d320();` (no args) vs `ld @r12,r4` (r12=0x6a0018c0) immediately before `call @r12` (r12=0x1000d320) -> the original loads the word at 0x6a0018c0 into r4 (1st arg register) before the call, so the callee receives `*(0x6a0018c0)` as its first argument; the decompiled C calls it with zero arguments, dropping this value.
+
+## initialize_rtos_kernel_state_1000ea00  (`cpu/src/000_rtos_kernel/initialize_rtos_kernel_state_1000ea00.c`)
+- [none] The decompiled C faithfully represents the original machine code. All sign-extended halfword checks, unsigned word checks, division-by-32 zeroing loops, fill loops, virtual callback table iteration loops with their respective masks, the vtable dispatch loop, and the final `svc_raise_dicr_thunk()` call match the disassembly in operation, width, offset, and control flow. No B-NN class hits.
+
+## initialize_rtos_kernel_state_1000eb68  (`cpu/src/000_rtos_kernel/initialize_rtos_kernel_state_1000eb68.c`)
+- [none] The decompiled C faithfully represents the original machine code. All data operations (addresses, widths, values), control-flow logic (loop bounds, branch conditions), and call arguments match the disassembly. The `caller_r14` variable is a decompiler artifact for the frame pointer (r14) used for stack-local scratch storage; the fcc output confirms equivalent frame-relative addressing. No B-NN class bugs detected.

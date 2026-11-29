@@ -23,7 +23,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
   uint32_t *puVar10;
   short *psVar11;
   int caller_r14;
-  
+
   if (DAT_10011d1a/*ROM*/ < 0) {
                     /* WARNING: Subroutine does not return */
     kernel_panic(0x2000,(int)DAT_10011d1a/*ROM*/);
@@ -32,6 +32,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
     kernel_sched_setup();
     _DAT_6a003754 = 0;
     iVar6 = (int)DAT_10011d4c/*ROM*/;
+    /* Compute number of 12-byte blocks: (val + (val>>31)) / 12, rounded up */
     iVar3 = ((int)(((uint)(iVar6 >> 4) >> 0x1b) + iVar6) >> 5) + (uint)(iVar6 < 0x400);
     if (0 < iVar3) {
       iVar3 = iVar3 + -3;
@@ -50,6 +51,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar9 = iVar9 + 4;
       }
     }
+    /* Adjusted count for 6-halfword (12-byte) blocks at 0x6a0036d0 */
     iVar6 = iVar6 + (uint)(iVar6 < 0x400);
     if (-1 < iVar6 + -1) {
       iVar6 = iVar6 + -3;
@@ -78,6 +80,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
     _DAT_6a0036c0 = (uintptr_t)(&DAT_6a0036bc);
     _DAT_6a0036bc = (uintptr_t)(&DAT_6a0036bc);
     init_kernel_timer_struct();
+    /* Fill 0x6a001be8 with 0xfffe halfwords, count = DAT_10011d4a * 0x44 bytes */
     if (0 < DAT_10011d4a/*ROM*/) {
       iVar6 = 0x44;
       iVar3 = (int)DAT_10011d4a/*ROM*/;
@@ -87,6 +90,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         *puVar4 = 0xfffe;
       } while (iVar6 <= iVar3 * 0x44);
     }
+    /* Dispatch loop 1: iterate DAT_10011d32 entries via PTR_FUN_10011cb4 */
     *(short **)(caller_r14 + -0x48) = &DAT_10011d32/*ROM*/;
     iVar3 = 1;
     if (0 < DAT_10011d32/*ROM*/) {
@@ -104,6 +108,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0x1c;
       } while (iVar3 <= **(short **)(caller_r14 + -0x48));
     }
+    /* Dispatch loop 2: iterate DAT_10011d30 entries via SUB_10011ce8 */
     iVar3 = 0;
     if (0 < DAT_10011d30/*ROM*/) {
       iVar6 = 0;
@@ -121,6 +126,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0xc;
       } while (iVar3 < DAT_10011d30/*ROM*/);
     }
+    /* Fill loop: 0xfffe at DAT_10011d14, stride 10, count DAT_10011d48 */
     iVar3 = 0;
     if (0 < DAT_10011d48/*ROM*/) {
       iVar6 = 0;
@@ -130,6 +136,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 10;
       } while (iVar3 < DAT_10011d48/*ROM*/);
     }
+    /* Dispatch loop 3: iterate DAT_10011d2e entries via DAT_10011cac, stride 0x10 */
     iVar3 = 0;
     if (0 < DAT_10011d2e/*ROM*/) {
       *(uint32_t *)(caller_r14 + -0x78) = 0;
@@ -146,6 +153,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar3 = iVar3 + 1;
       } while (iVar3 < DAT_10011d2e/*ROM*/);
     }
+    /* Fill loop: 0xfffe at DAT_10011d10, stride 0xc, count DAT_10011d46 */
     iVar3 = 0;
     if (0 < DAT_10011d46/*ROM*/) {
       iVar6 = 0;
@@ -155,6 +163,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0xc;
       } while (iVar3 < DAT_10011d46/*ROM*/);
     }
+    /* Dispatch loop 4: iterate DAT_10011d2c entries via DAT_10011ce0, stride 0xc */
     iVar3 = 0;
     if (0 < DAT_10011d2c/*ROM*/) {
       iVar6 = 0;
@@ -172,6 +181,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0xc;
       } while (iVar3 < DAT_10011d2c/*ROM*/);
     }
+    /* Fill loop: 0xfffe at DAT_10011d0c, stride 0x1c, count DAT_10011d44 */
     iVar3 = 0;
     if (0 < DAT_10011d44/*ROM*/) {
       iVar6 = 0;
@@ -181,6 +191,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0x1c;
       } while (iVar3 < DAT_10011d44/*ROM*/);
     }
+    /* Dispatch loop 5: iterate DAT_10011d2a entries via DAT_10011ca4, stride 0x10 */
     *(short **)(caller_r14 + -0x6c) = &DAT_10011d2a/*ROM*/;
     iVar3 = 0;
     if (0 < DAT_10011d2a/*ROM*/) {
@@ -197,6 +208,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0x10;
       } while (iVar3 < **(short **)(caller_r14 + -0x6c));
     }
+    /* Fill loop: 0xfffe at DAT_10011d08, stride 0x10, count DAT_10011d42 */
     iVar3 = 0;
     if (0 < DAT_10011d42/*ROM*/) {
       iVar6 = 0;
@@ -206,6 +218,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0x10;
       } while (iVar3 < DAT_10011d42/*ROM*/);
     }
+    /* Dispatch loop 6: iterate DAT_10011d28 entries via DAT_10011ca0, stride 0xc */
     *(short **)(caller_r14 + -0x70) = &DAT_10011d28/*ROM*/;
     iVar3 = 0;
     if (0 < DAT_10011d28/*ROM*/) {
@@ -222,6 +235,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar3 = iVar3 + 1;
       } while (iVar3 < **(short **)(caller_r14 + -0x70));
     }
+    /* Fill loop: 0xfffe at DAT_10011d04, stride 0xe, count DAT_10011d40 */
     iVar3 = 0;
     if (0 < DAT_10011d40/*ROM*/) {
       iVar6 = 0;
@@ -231,6 +245,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0xe;
       } while (iVar3 < DAT_10011d40/*ROM*/);
     }
+    /* Dispatch loop 7: iterate DAT_10011d26 entries via DAT_10011c9c, stride 6 */
     *(short **)(caller_r14 + -0x60) = &DAT_10011d26/*ROM*/;
     iVar3 = 0;
     if (0 < DAT_10011d26/*ROM*/) {
@@ -247,6 +262,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar3 = iVar3 + 1;
       } while (iVar3 < **(short **)(caller_r14 + -0x60));
     }
+    /* Fill loop: 0xfffe at DAT_10011d00, stride 0x24, count DAT_10011d3e */
     iVar3 = 0;
     if (0 < DAT_10011d3e/*ROM*/) {
       iVar6 = 0;
@@ -256,6 +272,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0x24;
       } while (iVar3 < DAT_10011d3e/*ROM*/);
     }
+    /* Dispatch loop 8: iterate DAT_10011d24 entries via DAT_10011c98, stride 0x14 */
     iVar3 = 0;
     if (0 < DAT_10011d24/*ROM*/) {
       iVar6 = 0;
@@ -276,6 +293,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         *(int *)(caller_r14 + -0x84) = iVar9;
       } while (iVar3 < iVar9);
     }
+    /* Fill loop: 0xfffe at DAT_10011cfc, stride 0x18, count DAT_10011d3c */
     iVar3 = 0;
     if (0 < DAT_10011d3c/*ROM*/) {
       iVar6 = 0;
@@ -286,6 +304,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar3 = iVar3 + 1;
       } while (iVar3 < DAT_10011d3c/*ROM*/);
     }
+    /* Dispatch loop 9: iterate DAT_10011d22 entries via LAB_10011c94, stride 0x14 */
     *(short **)(caller_r14 + -0x74) = &DAT_10011d22/*ROM*/;
     iVar3 = 0;
     if (0 < DAT_10011d22/*ROM*/) {
@@ -308,6 +327,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar3 = iVar3 + 1;
       } while (iVar3 < **(short **)(caller_r14 + -0x74));
     }
+    /* Fill loop: 0xfffe at DAT_10011cf8, stride 0x20, count DAT_10011d3a */
     iVar3 = 0;
     if (0 < DAT_10011d3a/*ROM*/) {
       iVar6 = 0;
@@ -317,6 +337,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 0x20;
       } while (iVar3 < DAT_10011d3a/*ROM*/);
     }
+    /* Dispatch loop 10: iterate DAT_10011d20 entries via DAT_10011c90, stride 0x14 */
     *(short **)(caller_r14 + -0x5c) = &DAT_10011d20/*ROM*/;
     iVar3 = 0;
     if (0 < DAT_10011d20/*ROM*/) {
@@ -337,6 +358,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         *(int *)(caller_r14 + -0x88) = (int)sVar1;
       } while (iVar3 < sVar1);
     }
+    /* Zero loop: 32-bit zeros at DAT_10011cf4, stride 0x1c, count DAT_10011d38 */
     iVar6 = 0;
     iVar3 = (int)DAT_10011d38/*ROM*/;
     *(int *)(caller_r14 + -0x4c) = iVar3;
@@ -351,6 +373,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar6 = iVar6 + 1;
       } while (iVar6 < DAT_10011d38/*ROM*/);
     }
+    /* Dispatch loop 11: iterate DAT_10011d1e entries via DAT_10011c8c, stride 0x18 */
     *(short **)(caller_r14 + -0x44) = &DAT_10011d1e/*ROM*/;
     iVar3 = 0;
     if (0 < DAT_10011d1e/*ROM*/) {
@@ -373,6 +396,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar3 = iVar3 + 1;
       } while (iVar3 < **(short **)(caller_r14 + -0x44));
     }
+    /* Zero loop: 32-bit zeros at DAT_10011cf0, stride 0x18, count DAT_10011d36 */
     iVar6 = 0;
     iVar3 = (int)DAT_10011d36/*ROM*/;
     *(int *)(caller_r14 + -0x44) = iVar3;
@@ -388,6 +412,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         *(int *)(caller_r14 + -0x74) = iVar9;
       } while (iVar6 < iVar9);
     }
+    /* Dispatch loop 12: iterate DAT_10011d1c entries via DAT_10011c88, stride 0x10 */
     *(short **)(caller_r14 + -0x68) = &DAT_10011d1c/*ROM*/;
     iVar3 = 0;
     if (0 < DAT_10011d1c/*ROM*/) {
@@ -412,6 +437,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
         iVar3 = iVar3 + 1;
       } while (iVar3 < **(short **)(caller_r14 + -0x68));
     }
+    /* Self-referencing pointer fill at 0x6a000000, 3 words per iteration, 1 iteration */
     _DAT_6a000030 = 0x6a000000;
     iVar3 = 1;
     iVar6 = 0;
@@ -422,6 +448,7 @@ void initialize_rtos_kernel_state_1000eb68(void)
       iVar3 = iVar3 + -1;
       iVar6 = iVar6 + 0x18;
     } while (-1 < iVar3);
+    /* Final dispatch: iterate DAT_10011d1a entries from PTR_DAT_10011cbc, stride 0xc */
     iVar6 = 0;
     iVar3 = (int)DAT_10011d1a/*ROM*/;
     *(int *)(caller_r14 + -0x48) = iVar3;

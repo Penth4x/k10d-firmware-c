@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void zero_two_word_struct(uint32_t *param_1)
+void zero_two_word_struct(uint32_t *word_ptr)
 
 {
-  *param_1 = 0;
-  param_1[1] = 0;
+  word_ptr[0] = 0;
+  word_ptr[1] = 0;
   return;
 }
