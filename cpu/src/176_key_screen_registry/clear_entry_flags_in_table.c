@@ -6,20 +6,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t clear_entry_flags_in_table(void *param_1,uint8_t *param_2)
+uint32_t clear_entry_flags_in_table(void *registry, uint8_t *entry_key)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = screen_key_find(param_1,param_2);
-  if ((iVar1 < 0) || (*(int *)((int)param_1 + 0x14) <= iVar1)) {
-    uVar2 = 0;
+  int entry_index;
+  uint32_t found;
+
+  entry_index = screen_key_find(registry, entry_key);
+  if ((entry_index < 0) || (*(int *)((int)registry + 0x14) <= entry_index)) {
+    found = 0;
   }
   else {
-    *(uint8_t *)(*(int *)((int)param_1 + 0xc) + iVar1 * 8 + 7) = 0;
-    *(uint8_t *)(*(int *)((int)param_1 + 0xc) + iVar1 * 8 + 6) = 0;
-    uVar2 = 1;
+    /* two separate word-loads of the entry-array base, matching the original */
+    *(uint8_t *)(*(int *)((int)registry + 0xc) + entry_index * 8 + 7) = 0;
+    *(uint8_t *)(*(int *)((int)registry + 0xc) + entry_index * 8 + 6) = 0;
+    found = 1;
   }
-  return uVar2;
+  return found;
 }

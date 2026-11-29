@@ -11,12 +11,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b6a50_new(cls_105b6a50 *param_1)
+void cls_105b6a50_new(cls_105b6a50 *obj)
 
 {
-  if ((param_1 != (cls_105b6a50 *)0x0) ||
-     (param_1 = (cls_105b6a50 *)heap_alloc((void *)4), param_1 != (cls_105b6a50 *)0x0)) {
-    param_1->field_0x0 = (uint32_t)&DAT_105b6a50/*ROM*/;
+  if ((obj != NULL) ||
+     (obj = (cls_105b6a50 *)heap_alloc((void *)4), obj != NULL)) {
+    obj->field_0x0 = (uint32_t)&DAT_105b6a50/*ROM*/;
   }
   return;
 }

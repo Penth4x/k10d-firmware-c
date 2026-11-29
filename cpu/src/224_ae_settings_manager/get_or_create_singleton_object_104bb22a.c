@@ -8,8 +8,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* Singleton getter: if the created-flag at 0x80049e44 is clear,
+   set it, construct the object at 0x80049e38, and link the node
+   at 0x8001078c into the global list.  Always returns the object
+   address 0x80049e38. */
 uint32_t get_or_create_singleton_object_104bb22a(void)
-
 {
   if (_DAT_80049e44/*SDRAM*/ == 0) {
     _DAT_80049e44/*SDRAM*/ = 1;

@@ -11,27 +11,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_1059e380 * cls_105ab92c_new(cls_105ab92c *param_1)
+cls_1059e380 * cls_105ab92c_new(cls_105ab92c *obj)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  if ((param_1 != (cls_105ab92c *)0x0) ||
-     (param_1 = (cls_105ab92c *)heap_alloc((void *)0x28), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uintptr_t)(&DAT_105ab92c/*ROM*/);
-    iVar2 = 1;
-    iVar1 = 0;
+  int byte_offset;
+  int iter_count;
+
+  if ((obj != (cls_105ab92c *)0x0) ||
+     (obj = (cls_105ab92c *)heap_alloc((void *)0x28), (cls_1059e380 *)obj != (cls_1059e380 *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)obj);
+    ((cls_1059e380 *)obj)->field_0x0 = (uintptr_t)(&DAT_105ab92c/*ROM*/);
+    iter_count = 1;
+    byte_offset = 0;
     do {
-      *(uint32_t *)((int)&((cls_1059e380 *)param_1)->field1_0x4 + iVar1) = 0;
-      *(uint32_t *)((int)&((cls_1059e380 *)param_1)->field2_0x8 + iVar1) = 0;
-      *(uint32_t *)((int)&((cls_1059e380 *)param_1)->field3_0xc + iVar1) = 0;
-      *(uint32_t *)((int)&((cls_1059e380 *)param_1)->field4_0x10 + iVar1) = 0;
-      iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 0x10;
-    } while (-1 < iVar2);
-    ((cls_1059e380 *)param_1)->field9_0x24 = (uintptr_t)((void *)0x0);
+      ((cls_1059e380 *)obj)->field1_0x4 = 0;
+      ((cls_1059e380 *)obj)->field2_0x8 = 0;
+      ((cls_1059e380 *)obj)->field3_0xc = 0;
+      ((cls_1059e380 *)obj)->field4_0x10 = 0;
+      iter_count = iter_count + -1;
+      byte_offset = byte_offset + 0x10;
+    } while (-1 < iter_count);
+    ((cls_1059e380 *)obj)->field9_0x24 = (uintptr_t)((void *)0x0);
   }
-  return (cls_1059e380 *)param_1;
+  return (cls_1059e380 *)obj;
 }

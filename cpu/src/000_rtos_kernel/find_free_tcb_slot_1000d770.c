@@ -7,32 +7,32 @@
 #include "funcs.h"
 #include "uitron.h"
 
-int find_free_tcb_slot_1000d770(ushort *param_1)
+int find_free_tcb_slot_1000d770(ushort *tcb_ptr)
 
 {
-  int iVar1;
-  int caller_r9;
-  
-  if ((*param_1 & 0xfff8) == 0) {
-    iVar1 = 0;
+  int slot_idx;
+  int ret_code;
+
+  if ((*tcb_ptr & 0xfff8) == 0) {
+    slot_idx = 0;
     if (0 < DAT_10011d46/*ROM*/) {
       do {
-        if (*(short *)(iVar1 * 0xc + DAT_10011d10/*ROM*/) == -2) {
-          caller_r9 = (int)(short)((short)iVar1 + 1);
+        if (*(short *)((int)DAT_10011d10/*ROM*/ + slot_idx * 0xc) == -2) {
+          ret_code = (int)(short)((short)slot_idx + 1);
           break;
         }
-        iVar1 = (int)(short)((short)iVar1 + 1);
-      } while (iVar1 < DAT_10011d46/*ROM*/);
+        slot_idx = (int)(short)((short)slot_idx + 1);
+      } while (slot_idx < DAT_10011d46/*ROM*/);
     }
-    if (iVar1 < DAT_10011d46/*ROM*/) {
-      write_timeout_queue_node((short)caller_r9,param_1);
+    if (slot_idx < DAT_10011d46/*ROM*/) {
+      write_timeout_queue_node((short)ret_code, tcb_ptr);
     }
     else {
-      caller_r9 = E_NOID;
+      ret_code = E_NOID;
     }
   }
   else {
-    caller_r9 = E_RSATR;
+    ret_code = E_RSATR;
   }
-  return caller_r9;
+  return ret_code;
 }

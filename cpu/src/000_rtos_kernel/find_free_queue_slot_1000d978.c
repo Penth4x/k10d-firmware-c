@@ -17,37 +17,37 @@
 #include "funcs.h"
 #include "uitron.h"
 
-int find_free_queue_slot_1000d978(ushort *param_1)
+int find_free_queue_slot_1000d978(ushort *req)
 
 {
-  int iVar1;
-  int caller_r10;
-  
-  if ((*param_1 & 0xfffc) == 0) {
-    if ((*param_1 == 3) && (((short)param_1[1] < 1 || (DAT_10011d4c/*ROM*/ < (short)param_1[1])))) {
-      caller_r10 = E_PAR;
+  int slot_idx;
+  int ret_code;
+
+  if ((*req & 0xfffc) == 0) {
+    if ((*req == 3) && (((short)req[1] < 1 || (DAT_10011d4c/*ROM*/ < (short)req[1])))) {
+      ret_code = E_PAR;
     }
     else {
-      iVar1 = 0;
+      slot_idx = 0;
       if (0 < DAT_10011d40/*ROM*/) {
         do {
-          if (*(short *)(iVar1 * 0xe + DAT_10011d04/*ROM*/) == -2) {
-            caller_r10 = (int)(short)((short)iVar1 + 1);
+          if (*(short *)(slot_idx * 0xe + DAT_10011d04/*ROM*/) == -2) {
+            ret_code = (int)(short)((short)slot_idx + 1);
             break;
           }
-          iVar1 = (int)(short)((short)iVar1 + 1);
-        } while (iVar1 < DAT_10011d40/*ROM*/);
+          slot_idx = (int)(short)((short)slot_idx + 1);
+        } while (slot_idx < DAT_10011d40/*ROM*/);
       }
-      if (iVar1 < DAT_10011d40/*ROM*/) {
-        initialize_queue_node((short)caller_r10,param_1);
+      if (slot_idx < DAT_10011d40/*ROM*/) {
+        initialize_queue_node((short)ret_code, req);
       }
       else {
-        caller_r10 = E_NOID;
+        ret_code = E_NOID;
       }
     }
   }
   else {
-    caller_r10 = E_RSATR;
+    ret_code = E_RSATR;
   }
-  return caller_r10;
+  return ret_code;
 }
