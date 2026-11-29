@@ -6,13 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t compare_two_int_pairs(int *param_1,int *param_2)
-
+uint32_t compare_two_int_pairs(int *first_pair, int *second_pair)
 {
-  uint32_t uVar1;
-  
-  if ((*param_1 != *param_2) || (uVar1 = 1, param_1[1] != param_2[1])) {
-    uVar1 = 0;
-  }
-  return uVar1;
+  if (*first_pair != *second_pair)
+    return 0;
+  if (first_pair[1] != second_pair[1])
+    return 0;
+  return 1;
 }

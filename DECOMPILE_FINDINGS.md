@@ -17,9 +17,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## adjust_task_priority  (`cpu/src/000_rtos_kernel/adjust_task_priority.c`)
 - [none] The decompiled C faithfully represents the original machine code. All memory accesses (offsets 0x6a001c00/06/07/08, stride 0x44, DAT_10011d04 base, +0xe stride), sign extensions (extsh on all short loads, extsb on the 0xfa/0xfe byte offsets), comparison directions (bge/bne), branch targets, call arguments (delay-slot r4=r9 for unlink/insert, r4=extsh(lduh@0x20), r5=ldub@0x1f, r6=1 for remove_node_from_queue), and the loop-back at 0x10010108 (bra:d to 0x10010056 with delay-slot lduh) all match. The `mulh`/`mul` sequences in the original correspond to the fcc `EXTSH`+`MUL`+`MOV MDL` idiom for computing `param_1 * 0x44`. No semantic divergence detected.
 
-## allocate_free_task_slot  (`cpu/src/000_rtos_kernel/allocate_free_task_slot.c`)
-- [none] Loop bound off-by-one: original `cmp r0,r1; blt` (exit when count < new_index, i.e. continue while new_index ≤ count) scans indices 0..count inclusive (count+1 slots); C `while (iVar1 < DAT_10011d42)` scans indices 0..count-1 (count slots). The C misses the slot at index == count. @ `} while (iVar1 < DAT_10011d42/*ROM*/);` vs `0x1000d844: cmp r0,r1 / 0x1000d846: blt 0x1000d824` -> the `blt` (signed less-than) exits only when count < incremented index, permitting one extra iteration that the C's strict `<` omits.
-
 ## allocate_kernel_memory_block  (`cpu/src/000_rtos_kernel/allocate_kernel_memory_block.c`)
 - [none] Missing `& 0x3fffffff` mask before `<< 2` on the free-list size field @ `caller_r10 = *caller_r9 * 4;` vs `0x1000dc1c: ldi:32 #0x3fffffff,r12` / `0x1000dc22: and r12,r10` / `0x1000dc24: lsl #2,r10` -> The original masks the stored size word with `0x3fffffff` (clearing the bit-31 in-use flag) before shifting left by 2 to get the byte size. The C performs a plain unsigned multiply-by-4 with no mask. In practice the flag bit is never set on free-list entries (it is only OR'd in at allocation time at `0x1000dc6c`), so the divergence is latent and does not change behaviour on any reachable path. Not a listed B-NN class.
 
@@ -571,3 +568,8 @@ The C matches the disassembly instruction-for-instruction in semantics: `cmp #0,
 - none
 
 The C matches the machine code exactly: `st r5,@r4` → `*param_1 = param_2`; the `ret:d` delay slot `st r6,@(r13,r4)` with `r13 = 4` (unscaled `@(r13,rj)` index, i.e. +4 bytes) → `param_1[1] = param_3`. Argument mapping (r4=ptr, r5=word0, r6=word1), store widths (both 32-bit `st`), store order, and the delayed-return shape all agree. The fcc output is byte-identical to the original. No struct-field soup exists to flag as an unrecovered type — the parameter is already a `uint32_t *` matching the word-store width, and the two accesses are consecutive words, not fixed-offset struct fields.
+
+## write_two_words_to_memory  (`cpu/src/129_settings_pair_manager/write_two_words_to_memory.c`)
+- none
+
+The C matches the machine code exactly: `st r5,@r4` → `*param_1 = param_2`, and the `ret:d` delay slot `st r6,@(r13,r4)` with `r13 = 4` (unscaled index) → `param_1[1] = param_3` (r4+4, a 32-bit store). Store order, widths, and offsets all agree; the fcc output is instruction-for-instruction identical to the original. No opaque types — `param_1` is already a correctly-widthed `uint32_t *`.

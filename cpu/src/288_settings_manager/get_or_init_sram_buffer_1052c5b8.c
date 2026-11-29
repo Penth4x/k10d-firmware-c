@@ -13,8 +13,8 @@ uint32_t get_or_init_sram_buffer_1052c5b8(void)
 {
   if (_DAT_8005a8f0/*SDRAM*/ == 0) {
     _DAT_8005a8f0/*SDRAM*/ = 1;
-    initialize_object_with_pointers((void *)0x8005a844/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x8001368c/*SDRAM*/);
+    initialize_object_with_pointers((uint32_t *)0x8005a844/*SDRAM*/);
+    prepend_to_singly_linked_list((uint32_t *)0x8001368c/*SDRAM*/);
   }
   return 0x8005a844/*SDRAM*/;
 }

@@ -20,10 +20,10 @@
 uint32_t get_or_init_sram_block_1052b6fc(void)
 
 {
-  if (_DAT_8005a82c/*SDRAM*/ == 0) {
-    _DAT_8005a82c/*SDRAM*/ = 1;
-    allocate_and_init_object_1052ba8e((void *)0x8005a820/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x80013640/*SDRAM*/);
+  if (_DAT_8005a82c == 0) {
+    _DAT_8005a82c = 1;
+    allocate_and_init_object_1052ba8e((uint32_t *)0x8005a820);
+    prepend_to_singly_linked_list((uint32_t *)0x80013640);
   }
-  return 0x8005a820/*SDRAM*/;
+  return 0x8005a820;
 }
