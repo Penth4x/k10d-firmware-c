@@ -60,21 +60,29 @@ def body_range(va):
     return None
 
 def _annotate_delay_slots(text):
-    """Mark each delay-slot instruction INLINE. A delayed transfer (mnemonic ending in `:d` --
-    call:d / jmp:d / ret:d / b<cc>:d) executes the single instruction AFTER it BEFORE transferring,
-    and that instruction is almost always the transfer's own argument/return setup. The model keeps
-    misreading these (it treats the line after a call:d as post-call), fabricating dropped/wrong-arg
-    findings, so annotate them explicitly rather than relying on it to infer from the `:d` suffix."""
+    """Annotate the disasm INLINE so the model cannot misread FR conventions it keeps getting wrong:
+      * DELAY SLOTS: a delayed transfer (`:d` -- call:d/jmp:d/ret:d/b<cc>:d) executes the instruction
+        AFTER it BEFORE transferring; that instruction is the transfer's arg/return setup. The model
+        treated these as post-call and fabricated dropped/wrong-arg findings.
+      * MULTIPLY RESULT: FR `mul`/`mulu`/`mulh`/`muluh` put the product in MDH:MDL, NOT in a GPR, and
+        it is read back with `mov sr5,rN` (sr5 = MDL = low/product) or `mov sr4,rN` (sr4 = MDH). The
+        disassembler prints `mov sr5` (opaque), so the model missed that r = the multiply product and
+        fabricated "constant offset / product never used" findings. Name them."""
     lines = text.splitlines()
     out = []
     prev_delayed = False
+    MULW = re.compile(r'\.word 0x(af|ab|bf|bb)[0-9a-f]{2}\b')   # undecoded mul-family halfwords
     for ln in lines:
-        note = ""
+        notes = []
         if prev_delayed and ln.strip():
-            note = "    ; <= DELAY SLOT: executes BEFORE the :d transfer above (its arg/return setup)"
-        out.append(ln.rstrip() + note)
-        # a delayed transfer's mnemonic ends in `:d` (call:d / jmp:d / ret:d / b<cc>:d); ldi:8/:20/:32
-        # end in digits, not `:d`, so this does not misfire on them
+            notes.append("<= DELAY SLOT: executes BEFORE the :d transfer above (its arg/return setup)")
+        if re.search(r'\b(mul|mulu|mulh|muluh)\b', ln) or MULW.search(ln):
+            notes.append("multiply -> result in MDH:MDL (NOT a GPR); low word (product) read back via `mov sr5,rN`")
+        if re.search(r'\bmov sr5\b', ln):
+            notes.append("sr5 = MDL: LOW word of the most recent mul/div result (the PRODUCT) -- this reg now holds it")
+        if re.search(r'\bmov sr4\b', ln):
+            notes.append("sr4 = MDH: HIGH word of the most recent mul/div result")
+        out.append(ln.rstrip() + ("    ; " + " | ".join(notes) if notes else ""))
         prev_delayed = bool(re.search(r'[a-z]+:d\b', ln))
     return "\n".join(out)
 
