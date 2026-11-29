@@ -13,8 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool caseD_d_10010000(short param_1)
+bool caseD_d_10010000(short entry_index)
 
 {
-  return (*(ushort *)(DAT_10011cfc/*ROM*/ + param_1 * 0x18 + -0x10) & 1) != 0;
+    uint32_t table_base = DAT_10011cfc;
+    ushort entry_flags = *(ushort *)(table_base + entry_index * 0x18 - 0x10);
+    return (entry_flags & 1) != 0;
 }

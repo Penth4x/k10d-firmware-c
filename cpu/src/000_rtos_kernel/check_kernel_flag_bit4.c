@@ -17,7 +17,11 @@
 uint32_t check_kernel_flag_bit4(void)
 
 {
-  if ((*(uint *)(_DAT_6a003774 + 0x4c) & 0x10) != 0) {
+  /* _DAT_6a003774 holds a pointer; the status word lives at (that pointer + 0x4c). */
+  uint32_t status_word = *(uint *)(_DAT_6a003774 + 0x4c);
+
+  /* bit 4 (mask 0x10): set -> 0, clear -> 1 */
+  if ((status_word & 0x10) != 0) {
     return 0;
   }
   return 1;

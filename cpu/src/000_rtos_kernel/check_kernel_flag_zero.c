@@ -16,5 +16,5 @@
 bool check_kernel_flag_zero(void)
 
 {
-  return DAT_6a003aa8 == '\0';
+  return DAT_6a003aa8 == 0;
 }

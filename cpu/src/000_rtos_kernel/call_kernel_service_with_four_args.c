@@ -6,22 +6,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint64_t call_kernel_service_with_four_args(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+uint64_t call_kernel_service_with_four_args(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 
 {
   uintptr_t sp;
-  uint8_t *puVar1;
-  uint8_t auStack_48 [16];
-  uint32_t uStack_38;
-  uint32_t uStack_34;
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
-  
-  puVar1 = auStack_48;
-  uStack_38 = param_1;
-  uStack_34 = param_2;
-  uStack_30 = param_3;
-  uStack_2c = param_4;
-  (*(code *)PTR_FUN_10011c70)(puVar1);
-  return *(uint64_t *)(puVar1 + 0x10);
+  uint8_t *svc_record;
+  uint8_t svc_record_buf [16];
+  uint32_t arg1_slot;
+  uint32_t arg2_slot;
+  uint32_t arg3_slot;
+  uint32_t arg4_slot;
+
+  svc_record = svc_record_buf;
+  arg1_slot = arg1;
+  arg2_slot = arg2;
+  arg3_slot = arg3;
+  arg4_slot = arg4;
+  (*(code *)PTR_FUN_10011c70)(svc_record);
+  return *(uint64_t *)(svc_record + 0x10);
 }

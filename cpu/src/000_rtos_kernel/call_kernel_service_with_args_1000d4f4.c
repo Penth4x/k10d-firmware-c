@@ -18,19 +18,18 @@
 uint64_t call_kernel_service_with_args_1000d4f4(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  uintptr_t sp;
-  uint8_t *puVar1;
-  uint8_t auStack_40 [16];
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
-  uint32_t uStack_28;
-  uint32_t uStack_24;
-  
-  puVar1 = auStack_40;
-  uStack_30 = param_1;
-  uStack_2c = param_2;
-  uStack_28 = param_3;
-  uStack_24 = param_4;
-  (*pcRam10011c68)(puVar1);
-  return *(uint64_t *)(puVar1 + 0x10);
+  uint8_t *arg_block;
+  uint8_t arg_block_buf [16];
+  uint32_t arg1;
+  uint32_t arg2;
+  uint32_t arg3;
+  uint32_t arg4;
+
+  arg_block = arg_block_buf;
+  arg1 = param_1;
+  arg2 = param_2;
+  arg3 = param_3;
+  arg4 = param_4;
+  (*pcRam10011c68)(arg_block);
+  return *(uint64_t *)(arg_block + 0x10);
 }

@@ -17,30 +17,32 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t cancel_timeout_queue_entry(int param_1)
+uint32_t cancel_timeout_queue_entry(int entry_index)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  int iVar3;
-  
-  if ((param_1 < 1) || (DAT_10011d38/*ROM*/ < param_1)) {
-    uVar2 = E_ID;
+  int entry_byte_offset;
+  uint32_t result;
+  int entry_base;
+
+  if ((entry_index < 1) || (DAT_10011d38/*ROM*/ < entry_index)) {
+    result = E_ID;
   }
   else {
-    iVar1 = (short)param_1 * 0x1c;
-    iVar3 = DAT_10011cf4/*ROM*/ + iVar1;
-    if (*(int *)(iVar3 + -0x1c) == 0) {
-      uVar2 = E_NOEXS;
+    entry_byte_offset = (short)entry_index * 0x1c;
+    entry_base = DAT_10011cf4/*ROM*/ + entry_byte_offset;
+    if (*(int *)(entry_base + -0x1c) == 0) {
+      result = E_NOEXS;
     }
     else {
-      if (((*(ushort *)(iVar3 + -0xe) & 4) == 0) && ((*(ushort *)(iVar3 + -0xe) & 2) != 0)) {
-        insert_into_timeout_queue_10011644((int *)(iVar3 + -0x1c));
-        *(int *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x1c) = DAT_10011cf4/*ROM*/ + iVar1 + -0x1c;
+      if (((*(ushort *)(entry_base + -0xe) & 4) == 0) && ((*(ushort *)(entry_base + -0xe) & 2) != 0)) {
+        insert_into_timeout_queue_10011644((int *)(entry_base + -0x1c));
+        *(int *)(DAT_10011cf4/*ROM*/ + entry_byte_offset + -0x1c) =
+            DAT_10011cf4/*ROM*/ + entry_byte_offset + -0x1c;
       }
-      *(ushort *)(DAT_10011cf4/*ROM*/ + iVar1 + -0xe) = *(ushort *)(DAT_10011cf4/*ROM*/ + iVar1 + -0xe) & 0xfffd;
-      uVar2 = 0;
+      *(ushort *)(DAT_10011cf4/*ROM*/ + entry_byte_offset + -0xe) =
+          *(ushort *)(DAT_10011cf4/*ROM*/ + entry_byte_offset + -0xe) & 0xfffd;
+      result = 0;
     }
   }
-  return uVar2;
+  return result;
 }

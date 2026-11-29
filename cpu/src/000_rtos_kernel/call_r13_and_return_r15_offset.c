@@ -9,9 +9,9 @@
 uint64_t call_r13_and_return_r15_offset(void)
 
 {
-  code *r13_in;
-  uintptr_t sp;
-  
-  (*r13_in)();
-  return *(uint64_t *)((int)sp + 0x10);
+  code *r13_handler;
+  uintptr_t sp_base;
+
+  (*r13_handler)();
+  return *(uint64_t *)(sp_base + 0x10);
 }

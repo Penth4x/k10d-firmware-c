@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_kernel_service_with_param(void *param_1)
+uint32_t call_kernel_service_with_param(void *service_arg)
 
 {
-  (*(code *)0x1000d486/*ROM*/)(param_1,0x6a0036c8);
+  (*(code *)0x1000d486/*ROM*/)(service_arg, 0x6a0036c8);
   return 0;
 }
