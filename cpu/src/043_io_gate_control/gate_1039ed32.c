@@ -19,84 +19,84 @@
 /* WARNING: Instruction at (ram,0x1039eb7e) overlaps instruction at (ram,0x1039eb7c)
     */
 
-uint32_t gate_1039ed32(cls_10564150 *param_1,uint32_t param_2,uint32_t *param_3)
+uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
 
 {
-  uint32_t *puVar1;
-  int iVar2;
-  char cVar3;
-  
-  switch(param_2) {
+  uint32_t *current_target;
+  int current_mode;
+  char status_byte;
+
+  switch (cmd_code) {
   case 0x130001:
     break;
   case 0x130002:
-    param_1->field_0xd8 = 1;
+    obj->field_0xd8 = 1;
     break;
   case 0x130003:
-    puVar1 = (uint32_t *)param_1->field_0xc8;
-    if ((puVar1 != (uint32_t *)0x0) && (param_3 == (uint32_t *)0x0)) {
-      iVar2 = param_1->field_0x38;
-      if ((iVar2 == param_1->field_0x74) && (puVar1 == (uint32_t *)0x1)) {
-        clear_flag_and_invoke_virtual_slot(param_1->field_0x74);
+    current_target = (uint32_t *)obj->field_0xc8;
+    if ((current_target != (uint32_t *)0x0) && (arg_ptr == (uint32_t *)0x0)) {
+      current_mode = obj->field_0x38;
+      if ((current_mode == obj->field_0x74) && (current_target == (uint32_t *)0x1)) {
+        clear_flag_and_invoke_virtual_slot(obj->field_0x74);
       }
-      else if ((iVar2 == param_1->field_0x90) && (puVar1 == (uint32_t *)0x1)) {
-        clear_flag_and_invoke_virtual_10407630(param_1->field_0x90);
+      else if ((current_mode == obj->field_0x90) && (current_target == (uint32_t *)0x1)) {
+        clear_flag_and_invoke_virtual_10407630(obj->field_0x90);
       }
-      else if (iVar2 == param_1->field_0x8c) {
-        param_1->field_0xc8 = 0;
-        set_flg_obj(&param_1->field_0xcc, 0x10000);
+      else if (current_mode == obj->field_0x8c) {
+        obj->field_0xc8 = 0;
+        set_flg_obj(&obj->field_0xcc, 0x10000);
       }
-      param_1->field_0xc8 = 0;
+      obj->field_0xc8 = 0;
       return 1;
     }
-    if (param_3 == puVar1) {
+    if (arg_ptr == current_target) {
       return 1;
     }
-    param_1->field_0xc8 = (uintptr_t)(param_3);
-    param_1->field_0x48 = (uintptr_t)(param_3);
+    obj->field_0xc8 = (uintptr_t)(arg_ptr);
+    obj->field_0x48 = (uintptr_t)(arg_ptr);
     break;
   case 0x130004:
-    param_1->field_0xc5 = param_3 != (uint32_t *)0x0;
+    obj->field_0xc5 = arg_ptr != (uint32_t *)0x0;
     break;
   case 0x130005:
-    if (param_3 == (uint32_t *)0x0) {
+    if (arg_ptr == (uint32_t *)0x0) {
       return 1;
     }
-    *param_3 = param_1->field_0x98;
+    *arg_ptr = obj->field_0x98;
     return 1;
   case 0x130006:
-    param_1->field_0xc5 = param_3 != (uint32_t *)0x0;
+    obj->field_0xc5 = arg_ptr != (uint32_t *)0x0;
     break;
   case 0x130007:
-    if (((param_1->field_0x38 == param_1->field_0x90) && (param_3 == (uint32_t *)0x3)) &&
-       (iVar2 = check_status_bit1(param_1->field_0xbc), iVar2 != 0)) {
-      param_1->field_0xd5 = 0;
-      set_flg_obj(&param_1->field_0xcc, 0x100);
-      set_flg_obj(&param_1->field_0xcc, 0x400000);
+    if (((obj->field_0x38 == obj->field_0x90) && (arg_ptr == (uint32_t *)0x3)) &&
+       (current_mode = check_status_bit1(obj->field_0xbc), current_mode != 0)) {
+      obj->field_0xd5 = 0;
+      set_flg_obj(&obj->field_0xcc, 0x100);
+      set_flg_obj(&obj->field_0xcc, 0x400000);
     }
-    if (param_1->field_0x38 != param_1->field_0x78) {
+    if (obj->field_0x38 != obj->field_0x78) {
       return 1;
     }
-    cVar3 = read_byte_at_offset_0x65(param_1->field_0x78);
-    if (cVar3 != '\0') {
+    status_byte = read_byte_at_offset_0x65(obj->field_0x78);
+    if (status_byte != '\0') {
       return 1;
     }
-    set_flag_at_offset_100_103a4c22(param_1->field_0x78);
-    param_1->field_0xd5 = 0;
+    set_flag_at_offset_100_103a4c22(obj->field_0x78);
+    obj->field_0xd5 = 0;
     break;
   case 0x130008:
-    if (param_1->field_0xd6 == '\0') {
+    if (obj->field_0xd6 == '\0') {
       return 1;
     }
-    store_pointer_at_offset_0x44(param_1->field_0x8c,param_3);
-    param_1->field_0x48 = 0x65;
+    store_pointer_at_offset_0x44(obj->field_0x8c, arg_ptr);
+    obj->field_0x48 = 0x65;
     break;
   case 0x130009:
-    param_1->field_0x36 = param_3 == (uint32_t *)0x1;
+    obj->field_0x36 = arg_ptr == (uint32_t *)0x1;
     return 1;
   default:
     return 1;
   }
-  set_flg_obj(&param_1->field_0xcc, 0x8000000);
+  set_flg_obj(&obj->field_0xcc, 0x8000000);
   return 1;
 }

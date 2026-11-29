@@ -6,15 +6,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_two_byte_magic_match(int *param_1)
+uint32_t check_two_byte_magic_match(int *buffer_ptr)
 
 {
-  uint32_t uVar1;
-  
-  uVar1 = 0;
-  if ((*(char *)(*param_1 + 0x1fe) == DAT_105aaf38/*ROM*/) && (*(char *)(*param_1 + 0x1ff) == DAT_105aaf39/*ROM*/)
-     ) {
-    uVar1 = 1;
+  uint32_t match;
+  int buf;
+
+  buf = *buffer_ptr;
+  match = 0;
+  if ((*(char *)(buf + 0x1fe) == DAT_105aaf38/*ROM*/) &&
+      (*(char *)(buf + 0x1ff) == DAT_105aaf39/*ROM*/)) {
+    match = 1;
   }
-  return uVar1;
+  return match;
 }

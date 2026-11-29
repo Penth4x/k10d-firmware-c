@@ -17,12 +17,15 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool query_object_via_virtual_call_10480050(uint32_t param_x0, uint32_t param_x1)
+bool query_object_via_virtual_call_10480050(uint32_t unused_arg0, uint32_t unused_arg1)
 
 {
-  int iVar1;
-  
-  iVar1 = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/));
-  iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj);
-  return iVar1 != 0;
+  uint32_t obj_ptr;
+  vtbl_entry *vtable;
+  int result;
+
+  obj_ptr = lookup_table_entry_by_index_10482026((void *)(_DAT_80010030/*SDRAM*/));
+  vtable = (vtbl_entry *)(*(uint32_t *)(obj_ptr + 4));
+  result = vtable[9].fn(obj_ptr + vtable[9].adj);
+  return result != 0;
 }

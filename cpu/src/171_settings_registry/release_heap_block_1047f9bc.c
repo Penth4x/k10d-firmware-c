@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_heap_block_1047f9bc(void *param_1)
+void release_heap_block_1047f9bc(cls_105c0074 *block_ptr)
 
 {
-  void *pvVar1;
-  
-  pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,param_1);
+  void *heap;
+
+  heap = (void *)get_system_heap();
+  mempool_release_block(heap,block_ptr);
   return;
 }
