@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_and_set_flag_104b7726(uint32_t *param_1,uint16_t param_2,uint16_t param_3)
+void call_helper_and_set_flag_104b7726(uint32_t *obj_slot_ptr, uint16_t word_a, uint16_t word_b)
 
 {
-  write_two_words_to_struct_1048ef20((void *)*param_1,param_2,param_3);
-  *(uint8_t *)((int)param_1 + 9) = 1;
+  write_two_words_to_struct_1048ef20((void *)*obj_slot_ptr, word_a, word_b);
+  ((uint8_t *)obj_slot_ptr)[9] = 1;
   return;
 }

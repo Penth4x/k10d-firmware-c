@@ -6,14 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_magic_word_pair(int *param_1)
+uint32_t check_magic_word_pair(int *magic_block)
 
 {
-  uint32_t uVar1;
+  uint32_t result;
   
-  uVar1 = 0;
-  if ((*param_1 == -0x5aa5a55b) && (param_1[0x41] == -0x5aa5a55b)) {
-    uVar1 = 1;
+  // magic sentinel 0xa55a5aa5 must be present at offset 0 and at offset 0x104
+  result = 0;
+  if ((*magic_block == -0x5aa5a55b) && (magic_block[0x41] == -0x5aa5a55b)) {
+    result = 1;
   }
-  return uVar1;
+  return result;
 }

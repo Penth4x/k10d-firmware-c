@@ -13,15 +13,13 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t mode_ctrl_lock(int param_1,int param_2)
-
+uint32_t mode_ctrl_lock(cls_1059f088 *mode_ctrl, int block)
 {
-  uint32_t uVar1;
-  
-  uVar1 = _DAT_105a2bf0/*ROM*/;
-  if (param_2 != 0) {
-    uVar1 = _DAT_105a2bf4/*ROM*/;
+  uint32_t timeout;
+
+  timeout = _DAT_105a2bf0/*ROM*/;
+  if (block != 0) {
+    timeout = _DAT_105a2bf4/*ROM*/;
   }
-  uVar1 = twai_sem_obj((void *)(param_1 + 0x74),uVar1);
-  return uVar1;
+  return twai_sem_obj((uint32_t *)&mode_ctrl->_tail[0x74], timeout);
 }

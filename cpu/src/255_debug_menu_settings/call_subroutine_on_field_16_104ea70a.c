@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_on_field_16_104ea70a(void *param_1)
+void call_subroutine_on_field_16_104ea70a(void *obj)
 
 {
-  set_flag_with_notify(*(void **)((int)param_1 + 0x10));
+  void *stored_callback = *(void **)((int)obj + 0x10);
+  set_flag_with_notify(stored_callback);
   return;
 }

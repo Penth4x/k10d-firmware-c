@@ -640,3 +640,10 @@ The decompiled C matches the machine code exactly: `cmp #0,r4` / `beq` → `para
 
 ## alloc_and_init_0x90_block  (`cpu/src/127_rtos_kernel_services/alloc_and_init_0x90_block.c`)
 - [type] opaque object `param_1`: field at offset 0x8c dereferenced (`st r0,@(r13,r8)` with `r13=0x8c`) but no struct type; caller passes `heap_desc` cast to `void *` — recover by identifying the 0x90-byte heap-descriptor struct (likely a `heap_desc_t` or similar) from the unit's other functions that allocate/initialize the same 0x90 block and read/write fields at known offsets.
+
+## call_subroutine_on_field_16_104ea70a  (`cpu/src/255_debug_menu_settings/call_subroutine_on_field_16_104ea70a.c`)
+- [type] opaque object `param_1`: field at 0x10 (a pointer) dereferenced but no struct type; callers pass diverse object pointers (array element `param_1[1]`, struct field `*(void **)(param_1 + 0x2b68)`, bare RAM addresses) — recover by identifying the common device/component object type from the caller unit context; the 0x10 field is a stored callback/pointer handed to `set_flag_with_notify`
+
+## check_magic_word_pair  (`cpu/src/279_settings_handle_manager/check_magic_word_pair.c`)
+- none
+- [type] opaque object param_1: fields at 0x0, 0x104 dereferenced but no struct type; no vtable present — the block is a magic-word header (sentinel 0xa55a5aa5 at offset 0 and again at 0x104); recover the real class from the type of `cls_105b9bd0::field_0x1c` (what `dispatch_settings_command` passes in) or from the ROM block at 0x10005000 (what `call_helper_with_0x10005000` passes in)

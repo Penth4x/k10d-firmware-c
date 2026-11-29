@@ -13,9 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_object_method_at_offset_0x10_104ea71c(void *param_1)
+void invoke_object_method_at_offset_0x10_104ea71c(void *obj)
 
 {
-  clear_flag_with_notify(*(void **)((int)param_1 + 0x10));
+  void *method = *(void **)((int)obj + 0x10);
+  clear_flag_with_notify(method);
   return;
 }

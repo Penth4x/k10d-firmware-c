@@ -10,14 +10,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t settings_block_valid(int *param_1)
+uint32_t settings_block_valid(int *block)
 
 {
-  uint32_t uVar1;
-  
-  uVar1 = 0;
-  if ((*param_1 == -0x5aa5a55b) && (param_1[0xd0] == -0x5aa5a55b)) {
-    uVar1 = 1;
+  uint32_t valid;
+
+  valid = 0;
+  if ((*block == -0x5aa5a55b) && (block[0xd0] == -0x5aa5a55b)) {
+    valid = 1;
   }
-  return uVar1;
+  return valid;
 }

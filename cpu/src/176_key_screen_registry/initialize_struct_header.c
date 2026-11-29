@@ -13,13 +13,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_struct_header(uint32_t *param_1)
+void initialize_struct_header(uint32_t *header)
 
 {
-  *param_1 = 1;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  *(uint8_t *)(param_1 + 4) = 0;
+  *header = 1;
+  header[1] = 0;
+  header[2] = 0;
+  header[3] = 0;
+  *(uint8_t *)&header[4] = 0;
   return;
 }
