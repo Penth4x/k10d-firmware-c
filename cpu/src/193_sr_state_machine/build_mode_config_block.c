@@ -16,54 +16,64 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_mode_config_block(void *dest_ptr,void *mode_ptr)
+void build_mode_config_block(void *dest_cfg_ptr, void *mode_desc_ptr)
 
 {
-  char mode_byte;
-  uint32_t width_val;
-  uint32_t height_val;
-  int loop_off;
-  int loop_cnt;
-  uint32_t ***cfg_block [9];
+  char mode_sel;
+  uint32_t out_width;
+  uint32_t out_height;
+  int loop_next;
+  int loop_idx;
+  uint32_t ***cfg_local [9];
   uint8_t buf_a [8];
   uint8_t buf_b [8];
 
-  cfg_block[0] = cfg_block + 5;
-  allocate_and_init_widget(cfg_block[0]);
+  /* cfg_local[0] = &cfg_local[5] encodes the dest_cfg_ptr - 32 offset
+     in the original's frame layout; allocate_and_init_widget writes
+     the 16-byte config block at that address. */
+  cfg_local[0] = cfg_local + 5;
+  allocate_and_init_widget(cfg_local[0]);
   alloc_and_zero_two_words_1045bc0e(buf_a);
   alloc_and_zero_two_words_1045c3bc(buf_b);
-  store_two_words_to_memory(buf_a,0,0);
-  copy_eight_bytes_1045bf68(cfg_block[0],buf_a);
-  mode_byte = *(char *)((int)mode_ptr + 0x34);
-  if ((mode_byte == '\0') || (mode_byte == '\x01')) {
-    width_val = 0x280;
-    height_val = 0x1e0;
+  store_two_words_to_memory(buf_a, 0, 0);
+  copy_eight_bytes_1045bf68(cfg_local[0], buf_a);
+
+  /* mode selector byte at offset 0x34 in the mode descriptor */
+  mode_sel = *(char *)((int)mode_desc_ptr + 0x34);
+  if ((mode_sel == '\0') || (mode_sel == '\x01')) {
+    out_width = 0x280;
+    out_height = 0x1e0;
   }
-  else if (mode_byte == '\x02') {
-    width_val = 0x500;
-    height_val = 0x2f8;
+  else if (mode_sel == '\x02') {
+    out_width = 0x500;
+    out_height = 0x2f8;
   }
   else {
-    width_val = 0;
-    height_val = 0;
+    out_width = 0;
+    out_height = 0;
   }
-  write_two_words_to_memory(buf_b,width_val,height_val);
-  copy_and_dispatch_two_params(cfg_block[0],buf_b);
-  loop_cnt = 0x10;
+
+  write_two_words_to_memory(buf_b, out_width, out_height);
+  copy_and_dispatch_two_params(cfg_local[0], buf_b);
+
+  /* Copy 16 bytes from cfg_local+16 into cfg_local+0 (shift config block down) */
+  loop_idx = 0x10;
   do {
-    loop_off = loop_cnt + -4;
-    *(uint32_t *)((int)cfg_block + loop_cnt) = *(uint32_t *)((int)cfg_block + loop_cnt + 0x10)
-    ;
-    loop_cnt = loop_off;
-  } while (loop_off != 0);
-  free_heap_if_flagged_1045c402(buf_b,2);
-  free_heap_block_if_flagged_1045bc54(buf_a,2);
-  destroy_text_widget(cfg_block[0],2);
-  loop_cnt = 0x10;
+    loop_next = loop_idx + -4;
+    *(uint32_t *)((int)cfg_local + loop_idx) = *(uint32_t *)((int)cfg_local + loop_idx + 0x10);
+    loop_idx = loop_next;
+  } while (loop_next != 0);
+
+  free_heap_if_flagged_1045c402(buf_b, 2);
+  free_heap_block_if_flagged_1045bc54(buf_a, 2);
+  destroy_text_widget(cfg_local[0], 2);
+
+  /* Copy the 16-byte config block from cfg_local to dest_cfg_ptr */
+  loop_idx = 0x10;
   do {
-    loop_off = loop_cnt + -4;
-    *(uint32_t *)(loop_off + (int)dest_ptr) = *(uint32_t *)((int)cfg_block + loop_cnt);
-    loop_cnt = loop_off;
-  } while (loop_off != 0);
+    loop_next = loop_idx + -4;
+    *(uint32_t *)(loop_next + (int)dest_cfg_ptr) = *(uint32_t *)((int)cfg_local + loop_idx);
+    loop_idx = loop_next;
+  } while (loop_next != 0);
   return;
 }

@@ -11,15 +11,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105a2b50_new(cls_105a2b50 *obj)
-
+int cls_105a2b50_new(cls_105a2b50 *self)
 {
-  if ((obj != (cls_105a2b50 *)0x0) ||
-     (obj = (cls_105a2b50 *)heap_alloc((void *)0x1c), obj != (cls_105a2b50 *)0x0)) {
-    cls_105a2c1c_new((cls_105a2c1c *)obj);
-    obj->field_0x10 = (uintptr_t)(&DAT_105a2b50/*ROM*/);
-    cls_105a2b30_new(&obj->field_0x14);
-    send_mailbox_message((int *)&obj->field_0x14);
+  /* If self is NULL, allocate a 0x1c-byte object; abort on OOM. */
+  if ((self != (cls_105a2b50 *)0x0) ||
+      (self = (cls_105a2b50 *)heap_alloc((void *)0x1c), self != (cls_105a2b50 *)0x0)) {
+    cls_105a2c1c_new((cls_105a2c1c *)self);
+    self->field_0x10 = (uintptr_t)(&DAT_105a2b50/*ROM*/);
+    cls_105a2b30_new(&self->field_0x14);
+    send_mailbox_message((int *)&self->field_0x14);
   }
-  return (int)obj;
+  return (int)self;
 }

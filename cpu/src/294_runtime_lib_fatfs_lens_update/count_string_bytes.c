@@ -16,13 +16,13 @@
 int count_string_bytes(char *str)
 
 {
-  char *p;
-  char *q;
+  char *ptr;
+  char *cur;
 
-  p = str;
+  ptr = str;
   do {
-    q = p;
-    p = q + 1;
-  } while (*q != '\0');
-  return (int)q - (int)str;
+    cur = ptr;
+    ptr = cur + 1;
+  } while (*cur != '\0');
+  return cur - str;
 }

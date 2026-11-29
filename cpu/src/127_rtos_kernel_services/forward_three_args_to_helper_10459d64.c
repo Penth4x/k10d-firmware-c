@@ -14,11 +14,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t forward_three_args_to_helper_10459d64(void *obj_ptr,uint32_t type_id,uint32_t entry_count)
+uint32_t forward_three_args_to_helper_10459d64(void *obj_handle, uint32_t obj_type, uint32_t entry_count)
 
 {
-  uint32_t ret;
-
-  ret = create_or_open_kernel_object(obj_ptr,0,type_id,entry_count);
-  return ret;
+  return create_or_open_kernel_object(obj_handle, 0, obj_type, entry_count);
 }
