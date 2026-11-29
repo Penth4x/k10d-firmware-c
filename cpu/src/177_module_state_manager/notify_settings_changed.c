@@ -14,19 +14,19 @@
 #include "globals.h"
 #include "funcs.h"
 
-void notify_settings_changed(void *param_1)
+void notify_settings_changed(cls_105ab904 *obj)
 
 {
-  int iVar1;
-  
-  if (*(int *)((int)param_1 + 4) == 1) {
-    iVar1 = (int)param_1 + 0x14;
-    field_setter(iVar1,0x54,1);
-    field_setter(*(int *)((int)param_1 + 0xc),0x54,1);
-    field_setter(iVar1,0x164,1);
-    field_setter(*(int *)((int)param_1 + 0xc),0x164,1);
-    field_setter(iVar1,0xb0,1);
-    field_setter(*(int *)((int)param_1 + 0xc),0xb0,1);
+  uint32_t *words = (uint32_t *)obj;
+
+  if (words[1] == 1) {
+    int working_copy_addr = (int)obj + 0x14;
+    field_setter(working_copy_addr, 0x54, 1);
+    field_setter(words[3], 0x54, 1);
+    field_setter(working_copy_addr, 0x164, 1);
+    field_setter(words[3], 0x164, 1);
+    field_setter(working_copy_addr, 0xb0, 1);
+    field_setter(words[3], 0xb0, 1);
   }
   return;
 }

@@ -11,6 +11,9 @@
 uint32_t get_or_create_singleton_object_10485138(void)
 
 {
+  /* Lazy-init singleton: if the flag word at 0x80048930 is still zero,
+   * set it, construct the object at 0x80048908, and link the node at
+   * 0x80010290 onto the global list.  Always returns the object address. */
   if (_DAT_80048930/*SDRAM*/ == 0) {
     _DAT_80048930/*SDRAM*/ = 1;
     cls_105ab92c_new((cls_105ab92c *)0x80048908/*SDRAM*/);

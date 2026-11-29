@@ -18,10 +18,11 @@
 uint32_t get_cls_105a7db4_singleton(void)
 
 {
-  if (_DAT_8004873c/*SDRAM*/ == 0) {
-    _DAT_8004873c/*SDRAM*/ = 1;
-    cls_105a7db4_new((cls_105a7db4 *)0x80048720/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x8000fe78/*SDRAM*/);
+  /* Lazy-init: first caller constructs the SPI driver object and links it into the module list. */
+  if (_DAT_8004873c == 0) {
+    _DAT_8004873c = 1;
+    cls_105a7db4_new((cls_105a7db4 *)0x80048720);
+    prepend_to_singly_linked_list((void *)0x8000fe78);
   }
-  return 0x80048720/*SDRAM*/;
+  return 0x80048720;
 }

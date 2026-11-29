@@ -444,3 +444,9 @@ The original inlines the FR hardware unsigned divide (`mov r4,sr5` stages the di
 
 ## write_masked_shorts_to_mmio_block  (`cpu/src/126_companion_spi_driver/write_masked_shorts_to_mmio_block.c`)
 - [none] 32-bit store width where original uses 16-bit: C assigns to `_DAT_40100d02` (a 32-bit global) producing `ST R0,@R12` (4-byte word store) in fcc, vs original `sth r1,@(r13,r0)` (2-byte halfword store) @ every one of the 16 stores. The `_DAT_40100dXX` globals are declared as 32-bit (`int`) in the header, so each assignment writes 4 bytes and corrupts the adjacent 16-bit MMIO register. The original writes exactly 2 bytes per register. This is a global-type width mismatch, not a function-body logic error.
+
+## release_transaction_context_members  (`cpu/src/142_cpucom_spi_driver/release_transaction_context_members.c`)
+- [type] opaque object `param_1`: fields at 0x18, 0x1c, 0x20, 0x30 dereferenced but no struct type; the sub-object at offset 0x20 carries a vtable pointer at its own offset +4 (entries at 0x48/0x60/0x80 → slots 9/12/16), identifying it as a polymorphic CPUcom member; the outer context is passed from `cpucom_execute_transaction` (offset 0x244 of its own param) and from `release_two_object_slots_10468866` — recover by naming the transaction-context struct (e.g. `cpucom_txn_ctx_t`) with `field_0x18`/`field_0x1c`/`field_0x20`/`field_0x30` members in structs.h, and the vtable-bearing sub-object as its own class.
+
+## cls_105b43cc_new  (`cpu/src/197_settings_registry/cls_105b43cc_new.c`)
+- [B-12s] halfword store at offset 0x34 widened to word store @ `base->field_0x34 = 0` (C emits 32-bit `st`) vs `sth r0,@(r13,r8)` at 0x104930da (16-bit halfword store) -> C zeros 4 bytes (0x34–0x37) but the original only zeros 2 bytes (0x34–0x35); the field at 0x34 is a 16-bit member, not 32-bit. fcc confirms: `ST R0,@(R13,R8)` at offset 52 vs original `STH`.

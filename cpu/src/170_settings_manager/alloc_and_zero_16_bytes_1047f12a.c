@@ -6,27 +6,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-void alloc_and_zero_16_bytes_1047f12a(uint8_t *param_1)
+void alloc_and_zero_16_bytes_1047f12a(uint8_t *buf)
 
 {
-  if ((param_1 != (uint8_t *)0x0) ||
-     (param_1 = (uint8_t *)heap_alloc((void *)0x10), param_1 != (uint8_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = 0;
-    param_1[0xd] = 0;
-    param_1[0xe] = 0;
-    param_1[0xf] = 0;
+  if ((buf != (uint8_t *)0x0) ||
+     (buf = (uint8_t *)heap_alloc((void *)0x10), buf != (uint8_t *)0x0)) {
+    buf[0]  = 0;
+    buf[1]  = 0;
+    buf[2]  = 0;
+    buf[3]  = 0;
+    buf[4]  = 0;
+    buf[5]  = 0;
+    buf[6]  = 0;
+    buf[7]  = 0;
+    buf[8]  = 0;
+    buf[9]  = 0;
+    buf[10] = 0;
+    buf[11] = 0;
+    buf[12] = 0;
+    buf[13] = 0;
+    buf[14] = 0;
+    buf[15] = 0;
   }
   return;
 }
