@@ -59,6 +59,25 @@ def body_range(va):
         pass
     return None
 
+def _annotate_delay_slots(text):
+    """Mark each delay-slot instruction INLINE. A delayed transfer (mnemonic ending in `:d` --
+    call:d / jmp:d / ret:d / b<cc>:d) executes the single instruction AFTER it BEFORE transferring,
+    and that instruction is almost always the transfer's own argument/return setup. The model keeps
+    misreading these (it treats the line after a call:d as post-call), fabricating dropped/wrong-arg
+    findings, so annotate them explicitly rather than relying on it to infer from the `:d` suffix."""
+    lines = text.splitlines()
+    out = []
+    prev_delayed = False
+    for ln in lines:
+        note = ""
+        if prev_delayed and ln.strip():
+            note = "    ; <= DELAY SLOT: executes BEFORE the :d transfer above (its arg/return setup)"
+        out.append(ln.rstrip() + note)
+        # a delayed transfer's mnemonic ends in `:d` (call:d / jmp:d / ret:d / b<cc>:d); ldi:8/:20/:32
+        # end in digits, not `:d`, so this does not misfire on them
+        prev_delayed = bool(re.search(r'[a-z]+:d\b', ln))
+    return "\n".join(out)
+
 def disassemble(va):
     rng = body_range(va)
     lo, hi = (rng if rng else (va, va + 0x400))   # fall back to a 1KB window
@@ -67,7 +86,7 @@ def disassemble(va):
                              capture_output=True, text=True, timeout=60).stdout
     except (subprocess.SubprocessError, OSError) as e:
         return f"(disassembly failed: {e})"
-    return out.strip() or "(empty disassembly)"
+    return _annotate_delay_slots(out.strip()) if out.strip() else "(empty disassembly)"
 
 # ---------------------------------------------------------------- context: callee prototypes
 _PROTOS = None
