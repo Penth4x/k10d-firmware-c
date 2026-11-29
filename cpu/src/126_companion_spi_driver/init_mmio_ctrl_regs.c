@@ -17,14 +17,9 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_mmio_ctrl_regs(void)
-
 {
-                    /* Purpose: Initialize MMIO control registers. Sets 0x40080002=0x30 (control),
-                       others to 0.
-                       Returns: void. */
   _DAT_40080000 = 0;
   _DAT_40080002 = 0x30;
   _DAT_40080004 = 0;
   _DAT_40080006 = 0;
-  return;
 }

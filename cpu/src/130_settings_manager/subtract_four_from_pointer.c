@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-int subtract_four_from_pointer(int *param_1)
+int subtract_four_from_pointer(int *value_ptr)
 
 {
-  return *param_1 + -4;
+  return *value_ptr - 4;
 }

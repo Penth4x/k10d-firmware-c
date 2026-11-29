@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_field_at_offset_four_1045c518(void *param_1,uint32_t param_2)
+void write_field_at_offset_four_1045c518(uint32_t *base,uint32_t value)
 
 {
-  *(uint32_t *)((int)param_1 + 4) = param_2;
+  base[1] = value;
   return;
 }

@@ -12,9 +12,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_field_at_offset_four_10493da0(void *param_1,uint32_t param_2)
+void write_field_at_offset_four_10493da0(uint32_t *obj,uint32_t value)
 
 {
-  *(uint32_t *)((int)param_1 + 4) = param_2;
+  /* single 32-bit word store to byte offset +4 (the second word of the object) */
+  obj[1] = value;
   return;
 }

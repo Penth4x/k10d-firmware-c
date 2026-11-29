@@ -6,17 +6,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_bit3_of_word_at_offset_0x20(void *param_1,int param_2)
-
+void set_bit3_of_word_at_offset_0x20(void *ctrl, int op)
 {
-  ushort *puVar1;
-  
-  puVar1 = *(ushort **)((int)param_1 + 0x20);
-  if (param_2 == 0x20) {
-    *puVar1 = *puVar1 & 0xfff7;
+  ushort *reg_ptr;
+
+  /* 16-bit register address stored at ctrl+0x20 */
+  reg_ptr = *(ushort **)((int)ctrl + 0x20);
+  if (op == 0x20) {
+    *reg_ptr &= 0xFFF7; /* clear bit 3 */
   }
   else {
-    *puVar1 = *puVar1 | 8;
+    *reg_ptr |= 0x8;    /* set bit 3 */
   }
-  return;
 }

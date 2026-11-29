@@ -12,8 +12,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t return_first_word_1045c514(uint32_t *param_1)
+uint32_t return_first_word_1045c514(uint32_t *word_ptr)
 
 {
-  return *param_1;
+  return *word_ptr;
 }

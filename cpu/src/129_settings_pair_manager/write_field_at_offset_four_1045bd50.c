@@ -6,9 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_field_at_offset_four_1045bd50(void *param_1,uint32_t param_2)
+void write_field_at_offset_four_1045bd50(uint32_t *obj,uint32_t value)
 
 {
-  *(uint32_t *)((int)param_1 + 4) = param_2;
-  return;
+  obj[1] = value;  // second 32-bit word (byte offset 4)
 }

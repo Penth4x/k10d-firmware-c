@@ -647,3 +647,38 @@ The decompiled C matches the machine code exactly: `cmp #0,r4` / `beq` → `para
 ## check_magic_word_pair  (`cpu/src/279_settings_handle_manager/check_magic_word_pair.c`)
 - none
 - [type] opaque object param_1: fields at 0x0, 0x104 dereferenced but no struct type; no vtable present — the block is a magic-word header (sentinel 0xa55a5aa5 at offset 0 and again at 0x104); recover the real class from the type of `cls_105b9bd0::field_0x1c` (what `dispatch_settings_command` passes in) or from the ROM block at 0x10005000 (what `call_helper_with_0x10005000` passes in)
+
+## set_bit3_of_word_at_offset_0x20  (`cpu/src/126_companion_spi_driver/set_bit3_of_word_at_offset_0x20.c`)
+- [type] opaque object param_1: field at 0x20 (ushort*) dereferenced but no struct type; callers extract sub-object pointers from their own `void*` at offsets 0x30 and 0xc, no vtable present — recover by identifying the SPI-controller struct that holds a `ushort*` register pointer at offset 0x20 (unit 126_companion_spi_driver)
+
+## write_field_at_offset_four_1045bd50  (`cpu/src/129_settings_pair_manager/write_field_at_offset_four_1045bd50.c`)
+- [type] opaque object param_1: field at offset 0x4 (a 32-bit word store, `st r5,@(r13,r4)` with r13=4) dereferenced but no struct type; this is a generic field-writer invoked with many different object pointers (ppuVar8, puVar2, puVar3, obj, param_1, puVar1), so no single class applies — recover by retyping to `uint32_t *` and indexing `[1]` (byte offset 4), which is what the cleaned code does.
+
+## write_field_at_offset_four_1045c518  (`cpu/src/129_settings_pair_manager/write_field_at_offset_four_1045c518.c`)
+- [type] opaque object `param_1`: a 32-bit word at offset `0x4` (the 2nd `uint32_t` of the record) is written, but the base is a bare `void*` with no identifiable class — no vtable, and the callers feed it many different record pointers (`puVar5`, `&uStack_28`, `(void*)((int)param_1+8)`, `obj_second_half`, `param_1+2`, …). Recover it as a generic 2-word record (`struct { uint32_t first; uint32_t second; }` / `uint32_t[2]`, a settings pair) and retype the param to that pointer; the CLEANED form below already de-soups it to `uint32_t*` + `[1]`, which is the faithful element-width view.
+- No B-NN bug-class hits: the C `*(uint32_t*)((int)param_1+4) = param_2` matches the asm `st r5,@(r13,r4)` (r13=4, unscaled → byte offset 4, 32-bit store) exactly; the delay-slot store is the function's only side effect and is captured.
+
+## subtract_four_from_pointer  (`cpu/src/130_settings_manager/subtract_four_from_pointer.c`)
+- none
+
+The disassembly is a single 32-bit load (`ld @r4,r4` → `r4 = *(int*)r4`), a delayed return (`ret:d`), and the delay-slot `addn2 #-4,r4` (`r4 = r4 - 4`, executed before the return). The decompiled C `return *param_1 + -4;` reproduces exactly that: one word load through the pointer, subtract 4, result in r4. The fcc output (`LD @R4,R4 / RET:D / ADD #-4,R4`) is byte-for-byte the same data operation and control flow. No width/offset/mask/sign-extension or control-flow divergence, and no bug-class hit. The parameter is a plain `int *` dereferenced once with no offset — not an opaque struct object, so no type-recovery finding.
+
+## write_field_at_offset_four_10493da0  (`cpu/src/198_event_dispatch/write_field_at_offset_four_10493da0.c`)
+- none
+- [type] opaque object param_1: a 32-bit word at byte offset +4 is written but no struct type is known; there is no vtable in this function to identify the class. Recover it from the caller `app_obj_factory`, where param_1 is its local `tmp_c` (the object whose second word is being set) — the struct owning the word at +4 is whatever `tmp_c` points to in that factory.
+
+## init_mmio_ctrl_regs  (`cpu/src/126_companion_spi_driver/init_mmio_ctrl_regs.c`)
+- [none] 16-bit MMIO stores widened to 32-bit @ `_DAT_40080000 = 0; _DAT_40080002 = 0x30; _DAT_40080004 = 0; _DAT_40080006 = 0;` vs `sth r1,@r0` / `sth r2,@(r13,r0)` ×4 (all four stores are `sth`, 16-bit) -> the decompiler inferred 32-bit `_DAT_` globals from the 16-bit `sth` stores; fcc compiles the assignments to `ST` (32-bit word stores), writing 4 bytes per register instead of 2. On a bus where adjacent 16-bit registers are packed, each 32-bit write clobbers the following register (e.g. the `ST` to 0x40080000 also overwrites 0x40080002 before the explicit `0x30` write lands, and the `ST` to 0x40080002 clobbers 0x40080004, etc.). The net effect is that only the last 16 bits of each 32-bit write survive, which happens to produce the correct final values for this particular sequence, but the intermediate bus traffic differs and would break if the store order or values changed.
+
+## init_dma_status_regs  (`cpu/src/126_companion_spi_driver/init_dma_status_regs.c`)
+- [none] store-width mismatch on first two MMIO writes @ `_DAT_40040000 = 0x8000; _DAT_400403f2 = 0;` (32-bit `ST` in fcc) vs `sth r1,@r0` / `sth r1,@(r13,r0)` (16-bit halfword stores in original) -> the decompiled C assigns through 32-bit globals, so fcc emits a full-word `ST` that clobbers the upper 16 bits at 0x40040000 and 0x400403f2; the original only writes the low halfword and leaves the upper half untouched. The third write (`_DAT_40060000`) correctly compiles to `STH` in both.
+
+## init_ctrl_block_17  (`cpu/src/126_companion_spi_driver/init_ctrl_block_17.c`)
+- none
+
+The C faithfully reproduces all three byte stores in the correct order and at the correct addresses:
+- `stb r1,@(r13,r0)` with r13=0xfffffe00, r0=0x5e0 → VA 0x1000003e0, value 0xc0 → `DAT_000003e0 = 0xc0` ✓
+- `addn4 #7,r13` then `stb r1,@(r13,r0)` → VA 0x1000003e7, value 3 → `DAT_000003e7 = 3` ✓
+- `addn2 #-4,r13` then delay-slot `stb r1,@(r13,r0)` → VA 0x1000003e3, value 0 → `DAT_000003e3 = 0` ✓
+
+No width, offset, ordering, or sign-extension divergence.

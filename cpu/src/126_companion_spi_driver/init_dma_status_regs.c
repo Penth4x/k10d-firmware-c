@@ -15,13 +15,8 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_dma_status_regs(void)
-
 {
-                    /* Purpose: Initialize DMA status registers. Sets 0x40040000=0x8000 (status
-                       flag), clears others.
-                       Returns: void. */
   _DAT_40040000 = 0x8000;
   _DAT_400403f2 = 0;
   _DAT_40060000/*KEYPAD*/ = 0;
-  return;
 }
