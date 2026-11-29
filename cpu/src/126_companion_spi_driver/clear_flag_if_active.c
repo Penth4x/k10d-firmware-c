@@ -14,11 +14,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_flag_if_active(void *param_1)
+void clear_flag_if_active(void *obj)
 
 {
-  if (*(void **)((int)param_1 + 0x10c) != 0) {
-    clear_flag2_with_notify(*(void **)((int)param_1 + 0x10c));
+  void *companion = *(void **)((int)obj + 0x10c);
+  if (companion != 0) {
+    clear_flag2_with_notify(companion);
   }
   return;
 }

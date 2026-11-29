@@ -17,15 +17,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void setup_task_stack(int param_1,uint32_t param_2)
-
+void setup_task_stack(int task_index, uint32_t task_arg)
 {
-  int iVar1;
-  uint32_t *puVar2;
+  int tcb_offset;
+  uint32_t *initial_sp;
   
-  iVar1 = (short)param_1 * 0x44;
-  puVar2 = (uint32_t *)(*(int *)(iVar1 + 0x6a001bf8) + *(int *)(iVar1 + 0x6a001bfc) + -0x50);
-  *(uint32_t **)(&DAT_6a0018c0 + param_1 * 4) = puVar2;
-  task_frame_init(*(uint32_t *)(iVar1 + 0x6a001bf4),puVar2,param_2);
+  tcb_offset = (short)task_index * 0x44;
+  initial_sp = (uint32_t *)(*(int *)(tcb_offset + 0x6a001bf8) + *(int *)(tcb_offset + 0x6a001bfc) + -0x50);
+  *(uint32_t **)(&DAT_6a0018c0 + task_index * 4) = initial_sp;
+  task_frame_init(*(uint32_t *)(tcb_offset + 0x6a001bf4), initial_sp, task_arg);
   return;
 }

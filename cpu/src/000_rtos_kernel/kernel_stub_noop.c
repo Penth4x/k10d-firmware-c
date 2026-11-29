@@ -7,7 +7,5 @@
 #include "funcs.h"
 
 void kernel_stub_noop(void)
-
 {
-  return;
 }
