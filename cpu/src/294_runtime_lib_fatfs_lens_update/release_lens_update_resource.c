@@ -14,12 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t release_lens_update_resource(void *param_1)
+uint32_t release_lens_update_resource(void *ctx)
 
 {
-  if (*(void **)((int)param_1 + 0x70) != 0) {
-    release_heap_block_1047f9bc(*(void **)((int)param_1 + 0x70));
-    *(uint32_t *)((int)param_1 + 0x70) = 0;
+  void *sub_obj = *(void **)((int)ctx + 0x70);
+  if (sub_obj != 0) {
+    release_heap_block_1047f9bc(sub_obj);
+    *(uint32_t *)((int)ctx + 0x70) = 0;
   }
   return 0;
 }

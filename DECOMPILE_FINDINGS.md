@@ -508,3 +508,16 @@ The decompiled C is a faithful 8-byte (2-word) copy. Tracing the original: `r13=
 
 ## compute_byte_offset_from_index  (`cpu/src/173_screen_activation/compute_byte_offset_from_index.c`)
 - [type] opaque object `param_1`: field at offset 0x8 (32-bit int) dereferenced but no struct type; the caller `screen_activate_ondemand` passes it as `container` — recover by identifying the screen-registry/table struct that holds a base byte-offset at offset 8 and an 8-byte-stride entry array; no vtable present, so cite the caller's argument type and the sibling functions in unit 173_screen_activation that index the same container.
+
+## allocate_lens_update_buffer_1053dc86  (`cpu/src/294_runtime_lib_fatfs_lens_update/allocate_lens_update_buffer_1053dc86.c`)
+- [type] opaque object `param_1`: field at offset 0x70 dereferenced (32-bit pointer store) but no struct type; the caller `run_sequential_update_steps(char *ctx)` passes a bare `char *`, so the context class is not identifiable from the call-site alone — recover it by finding the struct that owns a pointer field at byte offset 0x70 (likely a lens-update session/context struct in the `294_runtime_lib_fatfs_lens_update` unit) and retyping the parameter to that struct pointer.
+- none
+
+## release_lens_update_resource  (`cpu/src/294_runtime_lib_fatfs_lens_update/release_lens_update_resource.c`)
+- [type] opaque object `param_1`: field at offset 0x70 (a `void*` pointer) dereferenced but no struct type; the callers pass `char *ctx` (from `run_sequential_update_steps`) and `uint8_t *param_1` (from `init_lens_update_context_10537c34`), both generic — no vtable is visible in this function (it calls a fixed `release_heap_block_1047f9bc`, not a vtable dispatch). Recovery: identify the lens-update context struct that owns a heap-allocated sub-object at byte offset 0x70; cross-reference other functions in the same unit that write to offset 0x70 (e.g. the init function) to confirm the full layout.
+
+## find_free_queue_slot_1000da18  (`cpu/src/000_rtos_kernel/find_free_queue_slot_1000da18.c`)
+- [type] opaque object `param_1`: fields at 0x0 (ushort, type/status), 0x4 (uint, start index), 0x8 (uint, end index) dereferenced but no struct type; the caller `settings_init` passes a descriptor pointer — recover by defining a `queue_descriptor` struct with `ushort field_0x00; uint field_0x04; uint field_0x08;` (or the RTOS kernel's actual queue-control-block type) and retyping the parameter.
+
+## glyph_draw  (`cpu/src/196_settings_event_handler/glyph_draw.c`)
+- [none] The decompiled C faithfully represents the original machine code. The inner loop (table offset computation via `4*(byte-0x20)`), the two callee invocations with correct arguments (`param_1+0x18` and the table-entry pointer), the null-terminated byte-sequence iteration, and the final `*(param_1+9) = 1` store all match the disassembly. The C's `if (param_2 == (byte *)0x0) break;` is a decompiler rendering of the asm's 16-bit iteration-counter overflow guard (`mov r9,r0 / addn4 #1,r0 / extuh r0 / beq:d`); for any well-formed null-terminated input both terminate at the same point, so this is not a semantic divergence.

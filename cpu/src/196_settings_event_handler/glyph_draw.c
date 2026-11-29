@@ -17,32 +17,31 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void glyph_draw(void *param_1,byte *param_2)
-
+void glyph_draw(void *ctx, byte *glyph_str)
 {
-  byte bVar1;
-  uint uVar2;
-  int iVar3;
-  void *pvVar4;
-  
-  copy_first_field_to_second((uint32_t *)((int)param_1 + 0x18));
-  if (param_2 != (byte *)0x0) {
-    bVar1 = *param_2;
-    while (uVar2 = (uint)bVar1, uVar2 != 0) {
-      iVar3 = 0;
-      pvVar4 = (void *)((uintptr_t)(_DAT_80048f7c/*SDRAM*/));
-      if (0x20 < uVar2) {
+  byte cur_glyph;
+  uint glyph_code;
+  int offset_steps;
+  void *table_entry;
+
+  copy_first_field_to_second((uint32_t *)((int)ctx + 0x18));
+  if (glyph_str != (byte *)0x0) {
+    cur_glyph = *glyph_str;
+    while (glyph_code = (uint)cur_glyph, glyph_code != 0) {
+      offset_steps = 0;
+      table_entry = (void *)(*(uint32_t *)0x80048f7c);
+      if (0x20 < glyph_code) {
         do {
-          iVar3 = iVar3 + 1;
-          pvVar4 = (void *)((int)pvVar4 + 4);
-        } while (iVar3 < (int)(uVar2 - 0x20));
+          offset_steps = offset_steps + 1;
+          table_entry = (void *)((int)table_entry + 4);
+        } while (offset_steps < (int)(glyph_code - 0x20));
       }
-      forward_struct_and_second_field((int *)((int)param_1 + 0x18),pvVar4);
-      param_2 = param_2 + 1;
-      if (param_2 == (byte *)0x0) break;
-      bVar1 = *param_2;
+      forward_struct_and_second_field((int *)((int)ctx + 0x18), table_entry);
+      glyph_str = glyph_str + 1;
+      if (glyph_str == (byte *)0x0) break;
+      cur_glyph = *glyph_str;
     }
   }
-  *(uint8_t *)((int)param_1 + 9) = 1;
+  *(uint8_t *)((int)ctx + 9) = 1;
   return;
 }

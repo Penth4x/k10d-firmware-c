@@ -16,39 +16,43 @@
 #include "funcs.h"
 #include "uitron.h"
 
-int find_free_queue_slot_1000da18(ushort *param_1)
+int find_free_queue_slot_1000da18(ushort *qdesc)
 
 {
-  uint uVar1;
-  int iVar2;
-  int caller_r10;
-  
-  if ((*param_1 & 0xfffe) == 0) {
-    if ((((*(uint *)(param_1 + 2) < 0x10000) && (uVar1 = *(uint *)(param_1 + 4), uVar1 != 0)) &&
-        (uVar1 < 0x10000)) && (*(uint *)(param_1 + 2) <= uVar1)) {
-      iVar2 = 0;
+  uint end_idx;
+  int slot_idx;
+  int ret_code;
+
+  if ((*qdesc & 0xfffe) == 0) {
+    /* qdesc+4 = start index, qdesc+8 = end index (ushort* stride) */
+    if ((((*(uint *)(qdesc + 2) < 0x10000) &&
+         (end_idx = *(uint *)(qdesc + 4), end_idx != 0)) &&
+        (end_idx < 0x10000)) &&
+        (*(uint *)(qdesc + 2) <= end_idx)) {
+
+      slot_idx = 0;
       if (0 < DAT_10011d48/*ROM*/) {
         do {
-          if (*(short *)(iVar2 * 10 + DAT_10011d14/*ROM*/) == -2) {
-            caller_r10 = (int)(short)((short)iVar2 + 1);
+          if (*(short *)(slot_idx * 10 + DAT_10011d14/*ROM*/) == -2) {
+            ret_code = (int)(short)((short)slot_idx + 1);
             break;
           }
-          iVar2 = (int)(short)((short)iVar2 + 1);
-        } while (iVar2 < DAT_10011d48/*ROM*/);
+          slot_idx = (int)(short)((short)slot_idx + 1);
+        } while (slot_idx < DAT_10011d48/*ROM*/);
       }
-      if (iVar2 < DAT_10011d48/*ROM*/) {
-        write_task_control_block_entry((short)caller_r10,param_1);
+      if (slot_idx < DAT_10011d48/*ROM*/) {
+        write_task_control_block_entry((short)ret_code, qdesc);
       }
       else {
-        caller_r10 = E_NOID;
+        ret_code = E_NOID;
       }
     }
     else {
-      caller_r10 = E_PAR;
+      ret_code = E_PAR;
     }
   }
   else {
-    caller_r10 = E_RSATR;
+    ret_code = E_RSATR;
   }
-  return caller_r10;
+  return ret_code;
 }

@@ -14,20 +14,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t allocate_lens_update_buffer_1053dc86(void *param_1)
+uint32_t allocate_lens_update_buffer_1053dc86(void *ctx)
 
 {
-  uint32_t *puVar1;
-  uint32_t uVar2;
-  
-  puVar1 = (uint32_t *)alloc_pool2_block((void *)0x204);
-  if (puVar1 == (uint32_t *)0x0) {
-    uVar2 = 0xfffffff4;
+  uint32_t *lens_buf;
+  uint32_t status;
+
+  lens_buf = (uint32_t *)alloc_pool2_block((void *)0x204);
+  if (lens_buf == (uint32_t *)0x0) {
+    status = 0xfffffff4;
   }
   else {
-    *puVar1 = 0x100;
-    *(uint32_t **)((int)param_1 + 0x70) = puVar1;
-    uVar2 = 0;
+    *lens_buf = 0x100;
+    *(uint32_t **)((int)ctx + 0x70) = lens_buf;
+    status = 0;
   }
-  return uVar2;
+  return status;
 }

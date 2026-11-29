@@ -17,16 +17,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_task_control_block_entry(short param_1,uint16_t *param_2)
-
+void write_task_control_block_entry(short slot_index, uint16_t *src)
 {
-  int iVar1;
-  
-  iVar1 = param_1 * 10;
-  *(uint16_t *)(DAT_10011d14/*ROM*/ + iVar1 + -10) = 0xffff;
-  *(uint16_t *)(DAT_10011d14/*ROM*/ + iVar1 + -8) = 0xffff;
-  *(short *)(DAT_10011d14/*ROM*/ + iVar1 + -4) = (short)*(uint32_t *)(param_2 + 2);
-  *(uint16_t *)(DAT_10011d14/*ROM*/ + iVar1 + -6) = *param_2;
-  *(short *)(iVar1 + DAT_10011d14/*ROM*/ + -2) = (short)*(uint32_t *)(param_2 + 4);
-  return;
+  int byte_offset;
+
+  byte_offset = slot_index * 10;
+  *(uint16_t *)(DAT_10011d14/*ROM*/ + byte_offset - 10) = 0xffff;
+  *(uint16_t *)(DAT_10011d14/*ROM*/ + byte_offset - 8)  = 0xffff;
+  *(uint16_t *)(DAT_10011d14/*ROM*/ + byte_offset - 4)  = (uint16_t)*(uint32_t *)(src + 2);
+  *(uint16_t *)(DAT_10011d14/*ROM*/ + byte_offset - 6)  = src[0];
+  *(uint16_t *)(DAT_10011d14/*ROM*/ + byte_offset - 2)  = (uint16_t)*(uint32_t *)(src + 4);
 }
