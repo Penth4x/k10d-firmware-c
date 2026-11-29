@@ -181,6 +181,18 @@ disp and multiplying by the access width a SECOND time invents false offset/fiel
 (verified: `st r5,@(r14,36)` = tcb+0x24 was misread as tcb+0x90, a bogus B-9). The raw-encoding ×width
 note is about the instruction *encoding*; the number you READ is post-scaling — use it as-is.
 
+**`r14` is the FRAME POINTER (set by `enter`), NOT a parameter — unless this function explicitly
+repurposed it with a `mov rX,r14` early on.** So `mov r14,r4` / `addn rN,r4` computes a
+**frame-relative** address (`frame ± offset`), i.e. a stack-local / scratch buffer, which the
+decompiler correctly renders as a C local (e.g. `&ctx[5]`, `auStack_NN`). Do NOT report this as
+"param_1-relative" or a param-vs-FP divergence: the original is frame-relative and so is the C.
+A frame-local scratch buffer handed to a callee matches a C stack local **even if its absolute
+offset differs** (it is private scratch, written then read consistently) — that is not a bug.
+Verified FP: `mov r14,r4; addn r10,r4` (r10=−32) = `frame−32` was misread as `param_1−32` and
+reported as a bogus B-4; param_1 had been pushed to the stack at entry and r14 was the plain frame
+pointer. Only when you SEE `mov r4,r14` (or similar) does r14 hold a parameter for the rest of the
+function (e.g. a tcb field-writer that does `mov r4,r14; st r5,@(r14,disp)`).
+
 **Arithmetic immediates do NOT scale — only addressing modes do.** The disassembler prints the immediate add/subtract opcodes as **`add4`/`addn4`** (positive 4-bit immediate 0–15) and `add2`/`addn2` (negative immediate −16…−1). **The `4`/`2` in that mnemonic is a disassembler label for the opcode variant — NOT a multiplier on the operand.** `addn4 #N,Ri` computes `Ri = Ri + N` (raw N), full stop; there is no ×4/×width multiply. Width scaling happens ONLY inside the `@(r14,disp)`/`@(r15,N)` addressing modes above. So `addn4 #4,r8` adds **4**, not 16: a loop whose index is advanced by `addn4 #4` between four per-iteration checks at `base+0x88,+0x8c,+0x90,+0x94` has a **4-byte** stride and matches a C that reads `+0x88,+0x8c,+0x90,+0x94`. Never read `addn4 #N`/`add4 #N` as `+N×4`.
 
 **Shifts are the exception — there the numeric suffix DOES change the count.** `lsl2 #N`, `lsr2 #N`, `asr2 #N` shift by **`N + 16`** (SLEIGH: `xp16 = tc_x + 16`), i.e. the `2`-variant covers shift counts 16–31. So `lsr2 #0` is `>> 16`, not `>> 0`; `lsl2 #4` is `<< 20`. The plain `lsl/lsr/asr #N` (no `2`) shift by N (0–15). Moral: FR mnemonic suffixes are inconsistent — the `4` in `addn4` is a bare label, the `2` in `add2`/`addn2` means a negative immediate, and the `2` in `lsl2/lsr2/asr2` adds 16 to the shift. Check the opcode against SLEIGH rather than guessing from the suffix.
