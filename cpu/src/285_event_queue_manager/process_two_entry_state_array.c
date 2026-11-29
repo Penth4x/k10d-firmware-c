@@ -16,42 +16,42 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t process_two_entry_state_array(void *state_base)
+uint32_t process_two_entry_state_array(void *state_block)
 
 {
-  int field_val;
-  int entry_offset;
+  int slot_val;
+  int slot_stride;
   int entry_count;
 
   entry_count = 2;
-  entry_offset = 0;
+  slot_stride = 0;
   do {
-    field_val = *(int *)((int)state_base + entry_offset + 0x170);
-    if ((((field_val != 0xf) && (field_val != 0x10)) && (field_val != 0xe)) && (field_val != 0xd)) {
-      remove_entry_from_array_1052b11c(state_base, field_val);
+    slot_val = *(int *)((int)state_block + slot_stride + 0x170);
+    if ((((slot_val != 0xf) && (slot_val != 0x10)) && (slot_val != 0xe)) && (slot_val != 0xd)) {
+      remove_entry_from_array_1052b11c(state_block, slot_val);
     }
-    field_val = *(int *)((int)state_base + entry_offset + 0x17c);
-    if (((field_val != 0xf) && (field_val != 0x10)) && ((field_val != 0xe && (field_val != 0xd)))) {
-      remove_entry_from_array_1052b11c(state_base, field_val);
+    slot_val = *(int *)((int)state_block + slot_stride + 0x17c);
+    if (((slot_val != 0xf) && (slot_val != 0x10)) && ((slot_val != 0xe && (slot_val != 0xd)))) {
+      remove_entry_from_array_1052b11c(state_block, slot_val);
     }
-    field_val = *(int *)((int)state_base + entry_offset + 0x188);
-    if (((field_val != 0xf) && (field_val != 0x10)) && ((field_val != 0xe && (field_val != 0xd)))) {
-      remove_entry_from_array_1052b11c(state_base, field_val);
+    slot_val = *(int *)((int)state_block + slot_stride + 0x188);
+    if (((slot_val != 0xf) && (slot_val != 0x10)) && ((slot_val != 0xe && (slot_val != 0xd)))) {
+      remove_entry_from_array_1052b11c(state_block, slot_val);
     }
-    field_val = *(int *)((int)state_base + entry_offset + 0x194);
-    if ((((field_val != 0xf) && (field_val != 0x10)) && (field_val != 0xe)) && (field_val != 0xd)) {
-      remove_entry_from_array_1052b11c(state_base, field_val);
+    slot_val = *(int *)((int)state_block + slot_stride + 0x194);
+    if ((((slot_val != 0xf) && (slot_val != 0x10)) && (slot_val != 0xe)) && (slot_val != 0xd)) {
+      remove_entry_from_array_1052b11c(state_block, slot_val);
     }
-    field_val = *(int *)((int)state_base + entry_offset + 0x1a0);
-    if (((field_val != 0xf) && (field_val != 0x10)) && ((field_val != 0xe && (field_val != 0xd)))) {
-      remove_entry_from_array_1052b11c(state_base, field_val);
+    slot_val = *(int *)((int)state_block + slot_stride + 0x1a0);
+    if (((slot_val != 0xf) && (slot_val != 0x10)) && ((slot_val != 0xe && (slot_val != 0xd)))) {
+      remove_entry_from_array_1052b11c(state_block, slot_val);
     }
     entry_count = entry_count + -1;
-    entry_offset = entry_offset + 0x3c;
+    slot_stride = slot_stride + 0x3c;
   } while (-1 < entry_count);
-  update_or_add_entry_in_table(state_base, 0xf, 0x80);
-  update_or_add_entry_in_table(state_base, 0x10, 0x80);
-  update_or_add_entry_in_table(state_base, 0xe, 0x80);
-  update_or_add_entry_in_table(state_base, 0xd, 0x80);
+  update_or_add_entry_in_table(state_block, 0xf, 0x80);
+  update_or_add_entry_in_table(state_block, 0x10, 0x80);
+  update_or_add_entry_in_table(state_block, 0xe, 0x80);
+  update_or_add_entry_in_table(state_block, 0xd, 0x80);
   return 1;
 }

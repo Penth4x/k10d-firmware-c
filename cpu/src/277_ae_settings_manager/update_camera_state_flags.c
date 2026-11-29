@@ -20,100 +20,103 @@
 /* WARNING: Instruction at (ram,0x1051d458) overlaps instruction at (ram,0x1051d456)
     */
 
-void update_camera_state_flags(void *state_array,int index,uint new_value)
+void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
 
 {
-  uint extracted_byte;
-  int singleton_ptr;
-  uint32_t flag_val;
-  bool bit_clear;
-  uint8_t local_buf [10];
+  uint packed_field;
+  int singleton;
+  uint32_t sub_flag;
+  bool bit_is_clear;
+  uint8_t cfg_buf[10];
 
-  if ((index < 0x1a) && (*(uint *)((int)state_array + index * 4) != new_value)) {
-    *(uint *)((int)state_array + index * 4) = new_value;
-    if (index == 0x19) {
-      extracted_byte = (new_value & 0x7fff0000) >> 0x10;  /* extract bits 16-30 (15-bit packed field) */
-      if (extracted_byte < 0xc9) {
-        extracted_byte = extracted_byte & 0xff;
+  if ((entry_idx < 0x1a) && (*(uint *)((int)state_obj + entry_idx * 4) != new_val)) {
+    *(uint *)((int)state_obj + entry_idx * 4) = new_val;
+    if (entry_idx == 0x19) {
+      /* bits 16-30 of new_val: 15-bit packed field, clamped to 200 */
+      packed_field = (new_val & 0x7fff0000) >> 0x10;
+      if (packed_field < 0xc9) {
+        packed_field = packed_field & 0xff;
       }
       else {
-        extracted_byte = 200;
+        packed_field = 200;
       }
-      if ((*(byte *)((int)state_array + 0x6a) != extracted_byte) ||
-         ((uint)*(ushort *)((int)state_array + 0x68) != (new_value & 0xffff))) {
-        *(char *)((int)state_array + 0x6a) = (char)extracted_byte;
-        *(short *)((int)state_array + 0x68) = (short)new_value;
-        alloc_and_zero_small_struct_104bb18e(local_buf);
-        (*(code *)0x104bb1da/*ROM*/)(local_buf,*(uint16_t *)((int)state_array + 0x68));
-        flag_val = 2;
-        if ((new_value & 0x80000000/*SDRAM*/) == 0) {
-          flag_val = 1;
+      if ((*(byte *)((int)state_obj + 0x6a) != packed_field) ||
+         ((uint)*(ushort *)((int)state_obj + 0x68) != (new_val & 0xffff))) {
+        *(char *)((int)state_obj + 0x6a) = (char)packed_field;
+        *(short *)((int)state_obj + 0x68) = (short)new_val;
+        alloc_and_zero_small_struct_104bb18e(cfg_buf);
+        (*(code *)0x104bb1da/*ROM*/)(cfg_buf, *(uint16_t *)((int)state_obj + 0x68));
+        sub_flag = 2;
+        if ((new_val & 0x80000000) == 0) {
+          sub_flag = 1;
         }
-        (*(code *)0x104bb1e4/*ROM*/)(local_buf,flag_val);
-        (*(code *)0x104bb1ea/*ROM*/)(local_buf,0);
-        (*(code *)0x104bb1f0/*ROM*/)(local_buf,1);
-        (*(code *)0x104bb1f6/*ROM*/)(local_buf,1);
-        (*(code *)0x104bb1fc/*ROM*/)(local_buf,2);
-        singleton_ptr = get_or_create_singleton_object_104bb22a();
-        configure_sensor_readout_params_104b814e(*(int *)(singleton_ptr + 4),(uint)*(byte *)((int)state_array + 0x6a),local_buf,0);
-        free_if_flag_set_104bb1c2(local_buf,2);
+        (*(code *)0x104bb1e4/*ROM*/)(cfg_buf, sub_flag);
+        (*(code *)0x104bb1ea/*ROM*/)(cfg_buf, 0);
+        (*(code *)0x104bb1f0/*ROM*/)(cfg_buf, 1);
+        (*(code *)0x104bb1f6/*ROM*/)(cfg_buf, 1);
+        (*(code *)0x104bb1fc/*ROM*/)(cfg_buf, 2);
+        singleton = get_or_create_singleton_object_104bb22a();
+        configure_sensor_readout_params_104b814e(*(int *)(singleton + 4),
+                                                 (uint)*(byte *)((int)state_obj + 0x6a),
+                                                 cfg_buf, 0);
+        free_if_flag_set_104bb1c2(cfg_buf, 2);
       }
     }
-    if (index == 0) {
-      bit_clear = (new_value & 2) == 0;
-      if (bit_clear) {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
+    if (entry_idx == 0) {
+      bit_is_clear = (new_val & 2) == 0;
+      if (bit_is_clear) {
+        singleton = initialize_singleton_object_1045d6a0();
       }
       else {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
+        singleton = initialize_singleton_object_1045d6a0();
       }
-      write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(0x15),(uint)(!bit_clear));
-      if ((new_value & 4) == 0) {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(8),(uint)(0));
+      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x15, (uint)(!bit_is_clear));
+      if ((new_val & 4) == 0) {
+        singleton = initialize_singleton_object_1045d6a0();
+        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 8, 0);
       }
       else {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(8),(uint)(1));
+        singleton = initialize_singleton_object_1045d6a0();
+        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 8, 1);
       }
     }
-    if (index == 0x18) {
-      if ((new_value & 3) == 3) {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-        flag_val = 2;
+    if (entry_idx == 0x18) {
+      if ((new_val & 3) == 3) {
+        singleton = initialize_singleton_object_1045d6a0();
+        sub_flag = 2;
       }
-      else if ((new_value & 1) == 0) {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-        flag_val = 0;
-      }
-      else {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-        flag_val = 1;
-      }
-      write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(0x17),(uint)(flag_val));
-      bit_clear = (new_value & 4) == 0;
-      if (bit_clear) {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
+      else if ((new_val & 1) == 0) {
+        singleton = initialize_singleton_object_1045d6a0();
+        sub_flag = 0;
       }
       else {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
+        singleton = initialize_singleton_object_1045d6a0();
+        sub_flag = 1;
       }
-      write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(0xd),(uint)(!bit_clear));
-      bit_clear = (new_value & 8) == 0;
-      if (bit_clear) {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-      }
-      else {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-      }
-      write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(0xc),(uint)(!bit_clear));
-      if ((new_value & 0x10) == 0) {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(0xb),(uint)(0));
+      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x17, (uint)sub_flag);
+      bit_is_clear = (new_val & 4) == 0;
+      if (bit_is_clear) {
+        singleton = initialize_singleton_object_1045d6a0();
       }
       else {
-        singleton_ptr = initialize_singleton_object_1045d6a0();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton_ptr + 8)),(int)(0xb),(uint)(1));
+        singleton = initialize_singleton_object_1045d6a0();
+      }
+      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xd, (uint)(!bit_is_clear));
+      bit_is_clear = (new_val & 8) == 0;
+      if (bit_is_clear) {
+        singleton = initialize_singleton_object_1045d6a0();
+      }
+      else {
+        singleton = initialize_singleton_object_1045d6a0();
+      }
+      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xc, (uint)(!bit_is_clear));
+      if ((new_val & 0x10) == 0) {
+        singleton = initialize_singleton_object_1045d6a0();
+        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xb, 0);
+      }
+      else {
+        singleton = initialize_singleton_object_1045d6a0();
+        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xb, 1);
       }
     }
   }

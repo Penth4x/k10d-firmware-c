@@ -14,8 +14,9 @@
 void cls_1059e458_new(cls_1059e458 *obj)
 
 {
-  if ((obj != (cls_1059e458 *)0x0) ||
-     (obj = (cls_1059e458 *)heap_alloc((void *)4), obj != (cls_1059e458 *)0x0)) {
+  /* Allocate the 4-byte object if the caller did not supply one, then stamp the vtable. */
+  if (obj != 0 ||
+      (obj = (cls_1059e458 *)heap_alloc((void *)4), obj != 0)) {
     obj->field_0x0 = (uint32_t)&DAT_1059e458/*ROM*/;
   }
   return;

@@ -14,9 +14,8 @@
 void cls_105ab830_new(cls_105ab830 *this)
 
 {
-  if ((this != (cls_105ab830 *)0x0) ||
-     (this = (cls_105ab830 *)heap_alloc((void *)4), this != (cls_105ab830 *)0x0)) {
+  if ((this != NULL) ||
+     (this = (cls_105ab830 *)heap_alloc((void *)4), this != NULL)) {
     this->field_0x0 = (uint32_t)&DAT_105ab830/*ROM*/;
   }
-  return;
 }

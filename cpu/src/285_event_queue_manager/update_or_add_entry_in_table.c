@@ -17,37 +17,37 @@
 #include "globals.h"
 #include "funcs.h"
 
-int update_or_add_entry_in_table(void *param_1,int param_2,uint param_3)
+int update_or_add_entry_in_table(void *table,int key,uint value)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar1 = 0;
-  if (param_3 < 0x80) {
-    param_3 = 0x80;
+  int found;
+  int entry_idx;
+  int entry_off;
+
+  found = 0;
+  if (value < 0x80) {
+    value = 0x80;
   }
-  iVar2 = 0;
-  if (0 < *(int *)((int)param_1 + 0x16c)) {
-    iVar3 = 0;
+  entry_idx = 0;
+  if (0 < *(int *)((int)table + 0x16c)) {
+    entry_off = 0;
     do {
-      if (*(int *)((int)param_1 + iVar3 + 0x170) == param_2) {
-        *(uint *)((int)param_1 + iVar2 * 0xc + 0x174) = param_3;
-        iVar1 = 1;
+      if (*(int *)((int)table + entry_off + 0x170) == key) {
+        *(uint *)((int)table + entry_idx * 0xc + 0x174) = value;
+        found = 1;
         break;
       }
-      iVar2 = iVar2 + 1;
-      iVar3 = iVar3 + 0xc;
-    } while (iVar2 < *(int *)((int)param_1 + 0x16c));
+      entry_idx = entry_idx + 1;
+      entry_off = entry_off + 0xc;
+    } while (entry_idx < *(int *)((int)table + 0x16c));
   }
-  if ((iVar1 == 0) && (*(int *)((int)param_1 + 0x16c) < 0xf)) {
-    *(int *)((int)param_1 + *(int *)((int)param_1 + 0x16c) * 0xc + 0x170) = param_2;
-    *(uint *)((int)param_1 + *(int *)((int)param_1 + 0x16c) * 0xc + 0x174) = param_3;
-    iVar1 = *(int *)((int)param_1 + 0x16c) * 0xc;
-    *(int *)((int)param_1 + iVar1 + 0x178) = *(int *)((int)param_1 + iVar1 + 0x174) + 0x200;
-    iVar1 = 1;
-    *(int *)((int)param_1 + 0x16c) = *(int *)((int)param_1 + 0x16c) + 1;
+  if ((found == 0) && (*(int *)((int)table + 0x16c) < 0xf)) {
+    *(int *)((int)table + *(int *)((int)table + 0x16c) * 0xc + 0x170) = key;
+    *(uint *)((int)table + *(int *)((int)table + 0x16c) * 0xc + 0x174) = value;
+    entry_off = *(int *)((int)table + 0x16c) * 0xc;
+    *(int *)((int)table + entry_off + 0x178) = *(int *)((int)table + entry_off + 0x174) + 0x200;
+    found = 1;
+    *(int *)((int)table + 0x16c) = *(int *)((int)table + 0x16c) + 1;
   }
-  return iVar1;
+  return found;
 }

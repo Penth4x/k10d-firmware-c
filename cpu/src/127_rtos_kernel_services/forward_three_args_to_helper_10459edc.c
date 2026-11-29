@@ -14,9 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_three_args_to_helper_10459edc(void *field_ptr, uint32_t arg2, uint32_t arg3)
+void forward_three_args_to_helper_10459edc(int *sem_id_out, uint32_t sem_type, uint32_t sem_init_val)
 
 {
-  settings_init(field_ptr, 0, arg2, arg3);
+  settings_init(sem_id_out, 0, sem_type, sem_init_val);
   return;
 }

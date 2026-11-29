@@ -6,14 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void heap_free_2(int block_ptr)
+void heap_free_2(cls_105c0074 *block)
 
 {
-  void *heap_base;
+  void *pool_desc;
 
-  if (block_ptr != 0) {
-    heap_base = (void *)get_system_heap();
-    mempool_release_block(heap_base, (void *)block_ptr);
+  if (block != 0) {
+    pool_desc = (void *)get_system_heap();
+    mempool_release_block(pool_desc, block);
   }
   return;
 }
