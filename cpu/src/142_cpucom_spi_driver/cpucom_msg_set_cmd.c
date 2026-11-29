@@ -11,9 +11,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cpucom_msg_set_cmd(uint8_t *param_1,uint8_t param_2)
+void cpucom_msg_set_cmd(uint8_t *cmd_ptr, uint8_t cmd_byte)
 
 {
-  *param_1 = param_2;
-  return;
+  *cmd_ptr = cmd_byte;
 }

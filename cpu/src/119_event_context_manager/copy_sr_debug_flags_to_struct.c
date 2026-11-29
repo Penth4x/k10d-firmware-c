@@ -17,25 +17,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_sr_debug_flags_to_struct(void *param_1)
+void copy_sr_debug_flags_to_struct(void *dest_struct)
 
 {
-  int iVar1;
-  void *pvVar2;
-  bool bVar3;
-  
-  iVar1 = sr_driver_singleton();
-  module_array_getter(*(void **)(iVar1 + 4),3);
-  pvVar2 = (void *)return_sram_address_10435ae4();
-  bVar3 = debug_flag_reader_0x08(pvVar2);
-  *(bool *)((int)param_1 + 0x14) = bVar3;
-  bVar3 = debug_flag_reader_0x0c(pvVar2);
-  *(bool *)((int)param_1 + 0x15) = bVar3;
-  bVar3 = check_magic_at_offset_0xc(pvVar2);
-  *(bool *)((int)param_1 + 0x16) = bVar3;
-  bVar3 = check_magic_at_offset_0x10(pvVar2);
-  *(bool *)((int)param_1 + 0x17) = bVar3;
-  bVar3 = debug_flag_writer_0x18(pvVar2);
-  *(bool *)((int)param_1 + 0x18) = bVar3;
+  uint32_t sr_driver;
+  void *sram_obj;
+  bool flag_val;
+  uint8_t *dest;
+
+  sr_driver = sr_driver_singleton();
+  module_array_getter(*(cls_105ab8ac **)(sr_driver + 4), 3);
+  sram_obj = (void *)return_sram_address_10435ae4();
+  dest = (uint8_t *)dest_struct;
+  flag_val = debug_flag_reader_0x08(sram_obj);
+  dest[0x14] = flag_val;
+  flag_val = debug_flag_reader_0x0c(sram_obj);
+  dest[0x15] = flag_val;
+  flag_val = check_magic_at_offset_0xc(sram_obj);
+  dest[0x16] = flag_val;
+  flag_val = check_magic_at_offset_0x10(sram_obj);
+  dest[0x17] = flag_val;
+  flag_val = debug_flag_writer_0x18(sram_obj);
+  dest[0x18] = flag_val;
   return;
 }

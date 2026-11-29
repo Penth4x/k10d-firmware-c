@@ -21,42 +21,42 @@
 void rtos_sched_start_gate(void)
 
 {
-  int iVar1;
-  uint32_t caller_r8;
-  int iVar2;
-  uint32_t caller_r9;
-  uint32_t caller_r10;
-  uint32_t caller_r11;
-  uintptr_t sp;
-  uint8_t *puVar3;
-  uint32_t uVar4;
-  short sStack00000024;
-  
-  puVar3 = &stack0xfffffff8;
-  uVar4 = 0x1000d214/*ROM*/;
-  iVar1 = rtos_can_dispatch();
-  if (iVar1 != 1) {
+  int dispatch_result;
+  uint32_t saved_r8;
+  int table_offset;
+  uint32_t saved_r9;
+  uint32_t saved_r10;
+  uint32_t saved_r11;
+  uintptr_t sp_base;
+  uint8_t *sp_ptr;
+  uint32_t saved_pc;
+  short pending_count;
+
+  sp_ptr = &stack0xfffffff8;
+  saved_pc = 0x1000d214/*ROM*/;
+  dispatch_result = rtos_can_dispatch();
+  if (dispatch_result != 1) {
     mask_26bit((uint)_DAT_6a003758);
-    if (sStack00000024 != 0) {
+    if (pending_count != 0) {
       bRam6a003aa6 = bRam6a003aa6 | 0x80;
     }
     _DAT_6a003aa4 = 0x8000;
     reschedule_raise_dicr();
     return;
   }
-  *(uint32_t *)(puVar3 + -4) = uVar4;
-  *(uint32_t *)(puVar3 + -8) = caller_r11;
-  *(uint32_t *)(puVar3 + -0xc) = caller_r10;
-  *(uint32_t *)(puVar3 + -0x10) = caller_r9;
-  *(uint32_t *)(puVar3 + -0x14) = caller_r8;
-  iVar1 = 0;
+  *(uint32_t *)(sp_ptr + -4) = saved_pc;
+  *(uint32_t *)(sp_ptr + -8) = saved_r11;
+  *(uint32_t *)(sp_ptr + -0xc) = saved_r10;
+  *(uint32_t *)(sp_ptr + -0x10) = saved_r9;
+  *(uint32_t *)(sp_ptr + -0x14) = saved_r8;
+  dispatch_result = 0;
   if (0 < DAT_10011d18/*ROM*/) {
-    iVar2 = 0;
+    table_offset = 0;
     do {
-      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + iVar2))[1].fn)(1,0,0,*(uint32_t *)((char*)PTR_DAT_10011cb8 + 4));
-      iVar1 = iVar1 + 1;
-      iVar2 = iVar2 + 0xc;
-    } while (iVar1 < DAT_10011d18/*ROM*/);
+      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + table_offset))[1].fn)(1,0,0,*(uint32_t *)((char*)PTR_DAT_10011cb8 + 4));
+      dispatch_result = dispatch_result + 1;
+      table_offset = table_offset + 0xc;
+    } while (dispatch_result < DAT_10011d18/*ROM*/);
   }
   __halt();
 }

@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_object_field_at_offset_0x10(void *param_1,void *param_2)
+void set_object_field_at_offset_0x10(void *obj, void *value)
 
 {
-  *(void **)((int)param_1 + 0x10) = param_2;
+  *(void **)((char *)obj + 0x10) = value;
   return;
 }

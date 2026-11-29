@@ -17,23 +17,28 @@
 #include "globals.h"
 #include "funcs.h"
 
-void insert_into_timeout_queue_1000f6b4(short param_1,ushort *param_2)
+void insert_into_timeout_queue_1000f6b4(short slot_index, ushort *src_tcb)
 
 {
-  int iVar1;
-  
-  iVar1 = param_1 * 0x1c;
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x14) = *(uint32_t *)(param_2 + 8);
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -0xc) = *(uint32_t *)(param_2 + 6);
-  *(ushort *)(DAT_10011cf4/*ROM*/ + iVar1 + -0xe) = *param_2;
-  *(short *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x10) = param_1;
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -8) = *(uint32_t *)(param_2 + 4);
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -4) = *(uint32_t *)(param_2 + 2);
-  if ((*param_2 & 6) == 0) {
-    *(int *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x1c) = DAT_10011cf4/*ROM*/ + iVar1 + -0x1c;
+  int slot_offset;
+
+  slot_offset = slot_index * 0x1c;
+
+  /* Copy TCB fields into the queue slot (base = *(uint32_t *)0x10011cf4) */
+  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x14) = *(uint32_t *)(src_tcb + 8);
+  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 0xc)  = *(uint32_t *)(src_tcb + 6);
+  *(ushort  *)(DAT_10011cf4/*ROM*/ + slot_offset - 0xe)  = *src_tcb;
+  *(short   *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x10) = slot_index;
+  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 8)   = *(uint32_t *)(src_tcb + 4);
+  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 4)   = *(uint32_t *)(src_tcb + 2);
+
+  /* bits 1-2 of TCB status word: 0 = not yet in queue, non-zero = already linked */
+  if ((*src_tcb & 6) == 0) {
+    /* self-link: store constant -28 (0xFFFFFFE4) at slot_offset - 0x38 */
+    *(int *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x38) = -28;
   }
   else {
-    insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x1c));
+    insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x1c));
   }
   return;
 }

@@ -17,84 +17,85 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t validate_and_store_task_params(uint param_1,ushort *param_2)
+uint32_t validate_and_store_task_params(uint task_id, ushort *task_params)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  int iVar3;
-  int caller_r14;
-  uintptr_t sp;
-  uint32_t *puVar4;
-  uint uStack_c;
-  
-  if (param_1 == 0) {
+  int alloc_result;
+  uint32_t result;
+  int alloc_result_2;
+  int caller_frame;
+  uint32_t *saved_params_slot;
+  uint params_field_20;
+
+  if (task_id == 0) {
     return E_ID;
   }
-  if ((_DAT_6a003758 == param_1) && ((*(byte *)(caller_r14 + 0x4f) & 0x20) == 0)) {
+  if ((_DAT_6a003758 == task_id) && ((*(byte *)(caller_frame + 0x4f) & 0x20) == 0)) {
     if (((DAT_6a003aa5 & 0x10) == 0) && ((DAT_6a003aa4 & 0x10) != 0)) {
-      if ((((param_2[6] != 0) && ((int)(uint)param_2[6] <= _DAT_10011d4c/*ROM*/)) &&
-          ((*(uint *)(param_2 + 10) & 3) == 0)) &&
-         ((0x5f < *(uint *)(param_2 + 8) && ((*(uint *)(param_2 + 8) & 3) == 0)))) {
-        if (*(int *)(param_2 + 10) == 0) {
-          puVar4 = (uint32_t *)&stack0xfffffff8;
-          iVar1 = allocate_kernel_memory_block(0,(uint32_t *)param_2);
-          param_2 = (ushort *)*puVar4;
-          if (iVar1 != 1) {
+      if ((((task_params[6] != 0) && ((int)(uint)task_params[6] <= _DAT_10011d4c/*ROM*/)) &&
+          ((*(uint *)(task_params + 10) & 3) == 0)) &&
+         ((0x5f < *(uint *)(task_params + 8) && ((*(uint *)(task_params + 8) & 3) == 0)))) {
+        if (*(int *)(task_params + 10) == 0) {
+          saved_params_slot = (uint32_t *)&stack0xfffffff8;
+          alloc_result = allocate_kernel_memory_block(0, (uint32_t *)task_params);
+          task_params = (ushort *)*saved_params_slot;
+          if (alloc_result != 1) {
             return E_NOMEM;
           }
         }
-        if (*param_2 == 2) {
+        if (*task_params == 2) {
           DAT_6a003aa5 = DAT_6a003aa5 | 0x40;
         }
         DAT_6a003aa5 = DAT_6a003aa5 | 0x10;
-        _DAT_6a00375c = *param_2;
-        _DAT_6a003760 = *(uint32_t *)(param_2 + 2);
-        _DAT_6a003764 = *(uint32_t *)(param_2 + 4);
-        _DAT_6a003768 = param_2[6];
-        _DAT_6a00376c = *(uint32_t *)(param_2 + 8);
-        _DAT_6a003770 = *(uint32_t *)(param_2 + 10);
+        _DAT_6a00375c = *task_params;
+        _DAT_6a003760 = *(uint32_t *)(task_params + 2);
+        _DAT_6a003764 = *(uint32_t *)(task_params + 4);
+        _DAT_6a003768 = task_params[6];
+        _DAT_6a00376c = *(uint32_t *)(task_params + 8);
+        _DAT_6a003770 = *(uint32_t *)(task_params + 10);
         return 0;
       }
       return E_PAR;
     }
     return E_OBJ;
   }
-  if (((int)param_1 < 1) || ((int)DAT_10011d4a/*ROM*/ < (int)param_1)) {
-    uVar2 = E_ID;
+  if (((int)task_id < 1) || ((int)DAT_10011d4a/*ROM*/ < (int)task_id)) {
+    result = E_ID;
   }
-  else if ((*param_2 & 0xfffd) == 0) {
-    if (((((short)param_2[6] < 1) || (DAT_10011d4c/*ROM*/ < (short)param_2[6])) ||
-        (uStack_c = *(uint *)(param_2 + 10), (uStack_c & 3) != 0)) ||
-       ((*(uint *)(param_2 + 8) < 0x60 || ((*(uint *)(param_2 + 8) & 3) != 0)))) {
-      uVar2 = E_PAR;
+  else if ((*task_params & 0xfffd) == 0) {
+    if (((((short)task_params[6] < 1) || (DAT_10011d4c/*ROM*/ < (short)task_params[6])) ||
+        (params_field_20 = *(uint *)(task_params + 10), (params_field_20 & 3) != 0)) ||
+       ((*(uint *)(task_params + 8) < 0x60 || ((*(uint *)(task_params + 8) & 3) != 0)))) {
+      result = E_PAR;
     }
     else {
-      iVar1 = (short)param_1 * 0x44;
-      if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-        if ((uStack_c == 0) && (iVar3 = allocate_kernel_memory_block(*(uint *)(param_2 + 8),&uStack_c), iVar3 != 1))
-        {
-          uVar2 = E_NOMEM;
+      alloc_result = (short)task_id * 0x44;
+      if (*(short *)(alloc_result + 0x6a001be8) == -2) {
+        if ((params_field_20 == 0) &&
+            (alloc_result_2 = allocate_kernel_memory_block(*(uint *)(task_params + 8),
+                                                          &params_field_20),
+             alloc_result_2 != 1)) {
+          result = E_NOMEM;
         }
         else {
-          initialize_task_control_block((short)param_1,param_2,uStack_c);
-          if ((*param_2 & 2) == 0) {
-            *(uint8_t *)(iVar1 + 0x6a001c06) = 0x10;
-            uVar2 = 0;
+          initialize_task_control_block((short)task_id, task_params, params_field_20);
+          if ((*task_params & 2) == 0) {
+            *(uint8_t *)(alloc_result + 0x6a001c06) = 0x10;
+            result = 0;
           }
           else {
-            cre_tsk_insert_setup(param_1, uStack_c);
-            uVar2 = 0;
+            cre_tsk_insert_setup(task_id, params_field_20);
+            result = 0;
           }
         }
       }
       else {
-        uVar2 = E_OBJ;
+        result = E_OBJ;
       }
     }
   }
   else {
-    uVar2 = E_RSATR;
+    result = E_RSATR;
   }
-  return uVar2;
+  return result;
 }

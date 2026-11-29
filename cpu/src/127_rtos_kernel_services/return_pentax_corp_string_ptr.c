@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char * return_pentax_corp_string_ptr(uint32_t param_x0)
+char * return_pentax_corp_string_ptr(uint32_t unused_arg)
 
 {
   return s_oPENTAX_Corporation_1000006f + 1;

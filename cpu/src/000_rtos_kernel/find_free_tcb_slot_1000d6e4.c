@@ -18,37 +18,39 @@
 #include "funcs.h"
 #include "uitron.h"
 
-int find_free_tcb_slot_1000d6e4(ushort *param_1)
+int find_free_tcb_slot_1000d6e4(ushort *tcb_ptr)
 
 {
-  int iVar1;
-  int caller_r10;
-  
-  if ((*param_1 & 0xfff9) == 0) {
-    if (*(int *)(param_1 + 6) == 0) {
-      caller_r10 = E_PAR;
+  int slot_idx;
+  int result;
+
+  /* bit 3 of the 16-bit status word is the "in-use" flag; mask it out and require zero */
+  if ((*tcb_ptr & 0xfff9) == 0) {
+    /* word at byte offset 12 must be non-zero for the TCB to be valid */
+    if (*(int *)(tcb_ptr + 6) == 0) {
+      result = E_PAR;
     }
     else {
-      iVar1 = 0;
+      slot_idx = 0;
       if (0 < DAT_10011d38/*ROM*/) {
         do {
-          if (*(int *)(iVar1 * 0x1c + DAT_10011cf4/*ROM*/) == 0) {
-            caller_r10 = (int)(short)((short)iVar1 + 1);
+          if (*(int *)(slot_idx * 0x1c + DAT_10011cf4/*ROM*/) == 0) {
+            result = (int)(short)((short)slot_idx + 1);
             break;
           }
-          iVar1 = (int)(short)((short)iVar1 + 1);
-        } while (iVar1 < DAT_10011d38/*ROM*/);
+          slot_idx = (int)(short)((short)slot_idx + 1);
+        } while (slot_idx < DAT_10011d38/*ROM*/);
       }
-      if (iVar1 < DAT_10011d38/*ROM*/) {
-        insert_into_timeout_queue_1000f6b4((short)caller_r10,param_1);
+      if (slot_idx < DAT_10011d38/*ROM*/) {
+        insert_into_timeout_queue_1000f6b4((short)result, tcb_ptr);
       }
       else {
-        caller_r10 = E_NOID;
+        result = E_NOID;
       }
     }
   }
   else {
-    caller_r10 = E_RSATR;
+    result = E_RSATR;
   }
-  return caller_r10;
+  return result;
 }

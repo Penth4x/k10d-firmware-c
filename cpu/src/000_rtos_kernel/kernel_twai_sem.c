@@ -15,46 +15,47 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t kernel_twai_sem(int param_1,int param_2)
-
+uint32_t kernel_twai_sem(int sem_id, int timeout_ticks)
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = rtos_can_dispatch();
-  if (iVar1 == 0) {
-    if ((param_1 < 1) || (DAT_10011d48/*ROM*/ < param_1)) {
-      uVar2 = E_ID;
+  int sem_entry_base;
+  uint32_t result;
+
+  if (rtos_can_dispatch() != 0) {
+    return E_CTX;
+  }
+  if (sem_id < 1 || (short)DAT_10011d48/*ROM*/ < sem_id) {
+    return E_ID;
+  }
+  if (timeout_ticks < -1) {
+    return E_PAR;
+  }
+
+  /* sem_entry_base = sem_table_base + sem_id * 10 (10-byte stride per entry) */
+  sem_entry_base = DAT_10011d14/*ROM*/ + (short)sem_id * 10;
+
+  /* field at offset -10: entry state; -2 means semaphore not yet created */
+  if (*(short *)(sem_entry_base - 10) == -2) {
+    return E_NOEXS;
+  }
+
+  /* field at offset -4: available-unit count */
+  if (*(short *)(sem_entry_base - 4) == 0) {
+    /* No units available: queue the task */
+    if (timeout_ticks == -1) {
+      /* Infinite wait: mark TCB wait-queue slot (offset 0x34) as blocked */
+      *(uint32_t *)(_DAT_6a003758 * 0x44 + 0x6a001c1c) = 0xffffffff;
     }
-    else if (param_2 < -1) {
-      uVar2 = E_PAR;
+    else if (timeout_ticks == 0) {
+      return E_TMOUT;
     }
     else {
-      iVar1 = DAT_10011d14/*ROM*/ + (short)param_1 * 10;
-      if (*(short *)(iVar1 + -10) == -2) {
-        uVar2 = E_NOEXS;
-      }
-      else if (*(short *)(iVar1 + -4) == 0) {
-        if (param_2 == -1) {
-          *(uint32_t *)(_DAT_6a003758 * 0x44 + 0x6a001c1c) = 0xffffffff;
-        }
-        else {
-          if (param_2 == 0) {
-            return E_TMOUT;
-          }
-          subtract_timeout_from_queue(param_2);
-        }
-        release_twai_sem_unit((short)param_1);
-        uVar2 = 0;
-      }
-      else {
-        *(short *)(iVar1 + -4) = *(short *)(iVar1 + -4) + -1;
-        uVar2 = 0;
-      }
+      subtract_timeout_from_queue(timeout_ticks);
     }
+    release_twai_sem_unit((short)sem_id);
+    return 0;
   }
-  else {
-    uVar2 = E_CTX;
-  }
-  return uVar2;
+
+  /* Units available: decrement count and take one */
+  *(short *)(sem_entry_base - 4) = *(short *)(sem_entry_base - 4) - 1;
+  return 0;
 }
