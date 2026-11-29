@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_words_to_struct_10513bca(void *base_off,int idx,uint16_t lo_half,uint16_t hi_half)
+void write_two_words_to_struct_10513bca(uint16_t *base,int idx,uint16_t lo_half,uint16_t hi_half)
 
 {
-  *(uint16_t *)(idx * 2 + (int)base_off) = lo_half;
-  *(uint16_t *)((int)base_off + idx * 2 + 0xa0) = hi_half;
+  base[idx] = lo_half;
+  base[idx + 0x50] = hi_half;
   return;
 }

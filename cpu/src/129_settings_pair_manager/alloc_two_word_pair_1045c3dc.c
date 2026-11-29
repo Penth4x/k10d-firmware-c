@@ -6,15 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * alloc_two_word_pair_1045c3dc(uint32_t *pair_ptr,uint32_t word0,uint32_t word1)
-
+uint32_t * alloc_two_word_pair_1045c3dc(uint32_t *pair_buf, uint32_t first_word, uint32_t second_word)
 {
-  /* If pair_ptr is already valid, use it; otherwise allocate 8 bytes (two words).
-   * On success, store word0 at offset 0 and word1 at offset 4. */
-  if ((pair_ptr != (uint32_t *)0x0) ||
-     (pair_ptr = (uint32_t *)heap_alloc((void *)8), pair_ptr != (uint32_t *)0x0)) {
-    *pair_ptr = word0;
-    pair_ptr[1] = word1;
+  /* Reuse pair_buf if non-null, otherwise allocate 8 bytes (two words).
+   * On success, write first_word at offset 0 and second_word at offset 4. */
+  if ((pair_buf != (uint32_t *)0x0) ||
+     (pair_buf = (uint32_t *)heap_alloc((void *)8), pair_buf != (uint32_t *)0x0)) {
+    *pair_buf = first_word;
+    pair_buf[1] = second_word;
   }
-  return pair_ptr;
+  return pair_buf;
 }

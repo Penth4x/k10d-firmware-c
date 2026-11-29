@@ -15,24 +15,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-int screen_key_find(void *table, uint8_t *key_ptr)
+int screen_key_find(void *registry, uint8_t *key)
 
 {
-  int index;
-  int byte_offset;
-  uint key_byte;
+  int entry_index;
+  int byte_off;
+  uint key_val;
 
-  key_byte = normalize_ascii_letter(*key_ptr);
-  index = 0;
-  if (0 < *(int *)((int)table + 0x14)) {
-    byte_offset = 0;
+  key_val = normalize_ascii_letter(*key);
+  entry_index = 0;
+  if (0 < *(int *)((int)registry + 0x14)) {
+    byte_off = 0;
     do {
-      if (key_byte == *(byte *)(*(int *)((int)table + 0xc) + byte_offset + 4)) {
-        return index;
+      if (key_val == ((uint8_t *)(*(int *)((int)registry + 0xc)))[byte_off + 4]) {
+        return entry_index;
       }
-      index = index + 1;
-      byte_offset = byte_offset + 8;
-    } while (index < *(int *)((int)table + 0x14));
+      entry_index = entry_index + 1;
+      byte_off = byte_off + 8;
+    } while (entry_index < *(int *)((int)registry + 0x14));
   }
   return -1;
 }

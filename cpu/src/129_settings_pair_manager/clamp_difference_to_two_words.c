@@ -19,38 +19,48 @@
 
 /* WARNING: Type propagation algorithm not settling */
 
-void clamp_difference_to_two_words(void *dest,uint *src_hi,uint *src_lo)
+void clamp_difference_to_two_words(void *dest_ptr, uint *src_hi_ptr, uint *src_lo_ptr)
 
 {
-  int offset;
-  int counter;
-  int result_buf [3];
+  int loop_offset;
+  int loop_count;
+  uint32_t local_result[3];
 
-  alloc_and_zero_two_words_1045c3bc(result_buf + 1);
-  if (*src_lo < *src_hi) {
-    result_buf[1] = *src_hi - *src_lo;
+  alloc_and_zero_two_words_1045c3bc(local_result + 1);
+
+  /* low word: unsigned clamped difference */
+  if (*src_lo_ptr < *src_hi_ptr) {
+    local_result[1] = *src_hi_ptr - *src_lo_ptr;
   }
   else {
-    result_buf[1] = 0;
+    local_result[1] = 0;
   }
-  if (src_lo[1] < src_hi[1]) {
-    result_buf[2] = src_hi[1] - src_lo[1];
+
+  /* high word: unsigned clamped difference */
+  if (src_lo_ptr[1] < src_hi_ptr[1]) {
+    local_result[2] = src_hi_ptr[1] - src_lo_ptr[1];
   }
   else {
-    result_buf[2] = 0;
+    local_result[2] = 0;
   }
-  counter = 8;
+
+  /* copy 8 bytes from local_result to intermediate stack buffer */
+  loop_count = 8;
   do {
-    offset = counter + -4;
-    *(uint32_t *)(&stack0xffffffe0 + counter) = *(uint32_t *)((int)result_buf + counter);
-    counter = offset;
-  } while (offset != 0);
-  free_heap_if_flagged_1045c402(result_buf + 1,2);
-  counter = 8;
+    loop_offset = loop_count - 4;
+    *(uint32_t *)(&stack0xffffffe0 + loop_count) = *(uint32_t *)((int)local_result + loop_count);
+    loop_count = loop_offset;
+  } while (loop_offset != 0);
+
+  free_heap_if_flagged_1045c402(local_result + 1, 2);
+
+  /* copy 8 bytes from intermediate stack buffer to destination */
+  loop_count = 8;
   do {
-    offset = counter + -4;
-    *(uint32_t *)(offset + (int)dest) = *(uint32_t *)(&stack0xffffffe0 + counter);
-    counter = offset;
-  } while (offset != 0);
+    loop_offset = loop_count - 4;
+    *(uint32_t *)(loop_offset + (int)dest_ptr) = *(uint32_t *)(&stack0xffffffe0 + loop_count);
+    loop_count = loop_offset;
+  } while (loop_offset != 0);
+
   return;
 }

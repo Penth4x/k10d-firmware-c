@@ -6,11 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void free_heap_if_flagged_1045c402(void *heap_ptr, uint flags)
+void free_heap_if_flagged_1045c402(void *ptr, uint free_flags)
 
 {
-  if ((heap_ptr != 0) && ((flags & 1) != 0)) {
-    heap_free((int)heap_ptr);
+  if ((ptr != 0) && ((free_flags & 1) != 0)) {
+    heap_free((int)ptr);
   }
-  return;
 }

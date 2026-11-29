@@ -11,12 +11,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_1059e380_new(cls_1059e380 *this_ptr)
+cls_1059e380 * cls_1059e380_new(cls_1059e380 *obj)
 
 {
-  if ((this_ptr != (cls_1059e380 *)0x0) ||
-     (this_ptr = (cls_1059e380 *)heap_alloc((void *)4), this_ptr != (cls_1059e380 *)0x0)) {
-    this_ptr->field_0x0 = (uint32_t)&DAT_1059e380/*ROM*/;
+  if ((obj != (cls_1059e380 *)0x0) ||
+     (obj = (cls_1059e380 *)heap_alloc((void *)4), obj != (cls_1059e380 *)0x0)) {
+    obj->field_0x0 = (uint32_t)&DAT_1059e380/*ROM*/;
   }
-  return;
+  return obj;
 }

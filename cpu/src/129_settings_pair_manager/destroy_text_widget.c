@@ -15,15 +15,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void destroy_text_widget(void *widget,uint flags)
-
+void destroy_text_widget(void *text_widget, uint destroy_flags)
 {
-  if (widget != 0) {
-    free_heap_if_flagged_1045c402((void *)((int)widget + 8),2);
-    free_heap_block_if_flagged_1045bc54(widget,2);
-    if ((flags & 1) != 0) {
-      heap_free((int)widget);
+    if (text_widget != 0) {
+        /* offset 0x8: string-buffer / heap-block pointer inside the widget */
+        void *string_buffer = (void *)((int)text_widget + 8);
+        free_heap_if_flagged_1045c402(string_buffer, 2);
+        free_heap_block_if_flagged_1045bc54(text_widget, 2);
+        if ((destroy_flags & 1) != 0) {
+            heap_free((int)text_widget);
+        }
     }
-  }
-  return;
+    return;
 }
