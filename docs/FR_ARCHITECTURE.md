@@ -66,6 +66,17 @@ clamp's 3rd arg is `&pair_buf` (r9), NOT `1`. Reading `r6=1` from alloc's delay 
 reporting "C passes a pointer but asm passes 1" is a false B-3 — r6 was overwritten in clamp's
 own delay slot. Always resolve each arg register at the call's own delay slot first.
 
+**A delay-slot `ld @p,r4` (or `ld @(..),r4`) before a `call:d` loads that call's ARGUMENT — and a
+decompiled `f(*p)` captures it EXACTLY.** The deref is the argument, evaluated before the call, so
+`result = f(*p); return result;` is faithful to `call:d f / ld @p,r4 (delay slot) / … / ret` (which
+returns f's result in r4). Do NOT report that the C "loads `*p` AFTER the call", "clobbers the return
+value", or "passes the raw pointer `p` instead of `*p`": a dereference that is syntactically a call
+*argument* happens before the call regardless of where you imagine the load lands. Verified FP:
+`call:d run_seq / ld @r11,r4` with C `result = run_sequential_update_steps(*record_out); return
+result;` was wrongly flagged as "ld @r11,r4 after the call destroys the return" — it is the delay-slot
+ARG load and the C is correct. (A real bug here would need the C to read `*p` on a SEPARATE line
+AFTER the call and assign it to the return, not to pass `*p` as the argument.)
+
 **The single instruction immediately after a delayed transfer is its DELAY SLOT, and it
 executes BEFORE control transfers.** Consequences you must apply:
 - A register written in the delay slot of a `call:d` **is already set when the callee runs**,
