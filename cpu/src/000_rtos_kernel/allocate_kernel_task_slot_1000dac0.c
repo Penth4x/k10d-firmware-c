@@ -14,54 +14,54 @@
 #include "funcs.h"
 #include "uitron.h"
 
-int allocate_kernel_task_slot_1000dac0(ushort *param_1)
+int allocate_kernel_task_slot_1000dac0(ushort *req)
 
 {
-  int iVar1;
-  int iVar2;
-  int caller_r9;
-  uintptr_t sp;
-  uint uStack_c;
-  
-  if ((*param_1 & 0xfffd) == 0) {
-    if (((((short)param_1[6] < 1) || (DAT_10011d4c/*ROM*/ < (short)param_1[6])) ||
-        (uStack_c = *(uint *)(param_1 + 10), (uStack_c & 3) != 0)) ||
-       ((*(uint *)(param_1 + 8) < 0x60 || ((*(uint *)(param_1 + 8) & 3) != 0)))) {
-      caller_r9 = E_PAR;
+  int slot_offset;
+  int slot_index;
+  int result;
+  uint saved_stack_ptr;
+
+  if ((*req & 0xfffd) == 0) {
+    if (((((short)req[6] < 1) || (DAT_10011d4c/*ROM*/ < (short)req[6])) ||
+        (saved_stack_ptr = *(uint *)(req + 10), (saved_stack_ptr & 3) != 0)) ||
+       ((*(uint *)(req + 8) < 0x60 || ((*(uint *)(req + 8) & 3) != 0)))) {
+      result = E_PAR;
     }
     else {
-      iVar2 = 1;
+      slot_index = 1;
       if (0 < DAT_10011d4a/*ROM*/) {
-        iVar1 = 0x44;
+        slot_offset = 0x44;
         do {
-          if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-            caller_r9 = (int)(short)iVar2;
+          if (*(short *)(slot_offset + 0x6a001be8) == -2) {
+            result = (int)(short)slot_index;
             break;
           }
-          iVar1 = iVar1 + 0x44;
-          iVar2 = iVar2 + 1;
-        } while (iVar1 <= DAT_10011d4a/*ROM*/ * 0x44);
+          slot_offset = slot_offset + 0x44;
+          slot_index = slot_index + 1;
+        } while (slot_offset <= DAT_10011d4a/*ROM*/ * 0x44);
       }
-      if (DAT_10011d4a/*ROM*/ < iVar2) {
-        caller_r9 = E_NOID;
+      if (DAT_10011d4a/*ROM*/ < slot_index) {
+        result = E_NOID;
       }
-      else if ((uStack_c == 0) &&
-              (iVar2 = allocate_kernel_memory_block(*(uint *)(param_1 + 8),&uStack_c), iVar2 != 1)) {
-        caller_r9 = E_NOMEM;
+      else if ((saved_stack_ptr == 0) &&
+              (slot_index = allocate_kernel_memory_block(*(uint *)(req + 8), &saved_stack_ptr),
+               slot_index != 1)) {
+        result = E_NOMEM;
       }
       else {
-        initialize_task_control_block((short)caller_r9,param_1,uStack_c);
-        if ((*param_1 & 2) == 0) {
-          *(uint8_t *)(caller_r9 * 0x44 + 0x6a001c06) = 0x10;
+        initialize_task_control_block((short)result, req, saved_stack_ptr);
+        if ((*req & 2) == 0) {
+          *(uint8_t *)(result * 0x44 + 0x6a001c06) = 0x10;
         }
         else {
-          cre_tsk_insert_setup(caller_r9, uStack_c);
+          cre_tsk_insert_setup(result, saved_stack_ptr);
         }
       }
     }
   }
   else {
-    caller_r9 = E_RSATR;
+    result = E_RSATR;
   }
-  return caller_r9;
+  return result;
 }

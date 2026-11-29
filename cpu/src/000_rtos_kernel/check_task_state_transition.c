@@ -22,37 +22,37 @@
  * decompiler dropped and read as the uninitialised `extraout_r5`. Declared here as param_2 so
  * callers pass it in r5. (This recompiled copy is dead — the int #0x40 trap runs ROM 0x1000d540 —
  * but the honest signature keeps the tree correct and matches the __trap_ declaration arity.) */
-uint32_t check_task_state_transition(uint param_1, uint32_t param_2)
+uint32_t check_task_state_transition(uint task_id, uint32_t task_arg)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  int caller_r14;
-  
-  if (param_1 == 0) {
+  int table_offset;
+  uint32_t result;
+  int frame_base;
+
+  if (task_id == 0) {
     return E_ID;
   }
-  if (_DAT_6a003758 != param_1) {
-    if (((int)param_1 < 1) || ((int)DAT_10011d4a/*ROM*/ < (int)param_1)) {
-      uVar2 = E_ID;
+  if (_DAT_6a003758 != task_id) {
+    if (((int)task_id < 1) || ((int)DAT_10011d4a/*ROM*/ < (int)task_id)) {
+      result = E_ID;
     }
     else {
-      iVar1 = (short)param_1 * 0x44;
-      if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-        uVar2 = E_NOEXS;
+      table_offset = (short)task_id * 0x44;
+      if (*(short *)(table_offset + 0x6a001be8) == -2) {
+        result = E_NOEXS;
       }
-      else if (*(char *)(iVar1 + 0x6a001c06) == '\x10') {
-        cre_tsk_insert_setup(param_1, 0);
-        uVar2 = 0;
+      else if (*(char *)(table_offset + 0x6a001c06) == '\x10') {
+        cre_tsk_insert_setup(task_id, 0);
+        result = 0;
       }
       else {
-        uVar2 = E_OBJ;
+        result = E_OBJ;
       }
     }
-    return uVar2;
+    return result;
   }
-  if ((((*(byte *)(caller_r14 + 0x4f) & 0x20) != 0) ||
-      (mask_26bit(param_1), *(short *)(caller_r14 + 0x2c) != 0)) || ((DAT_6a003aa5 & 0xc0) != 0)) {
+  if ((((*(byte *)(frame_base + 0x4f) & 0x20) != 0) ||
+      (mask_26bit(task_id), *(short *)(frame_base + 0x2c) != 0)) || ((DAT_6a003aa5 & 0xc0) != 0)) {
     return E_OBJ;
   }
   if ((DAT_6a003aa5 & 0x10) == 0) {
@@ -64,6 +64,6 @@ uint32_t check_task_state_transition(uint param_1, uint32_t param_2)
     }
   }
   DAT_6a003aa5 = DAT_6a003aa5 | 0x80;
-  _DAT_6a003aa0 = param_2;
+  _DAT_6a003aa0 = task_arg;
   return 0;
 }

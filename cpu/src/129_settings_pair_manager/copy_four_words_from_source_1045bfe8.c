@@ -6,17 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_four_words_from_source_1045bfe8(void *param_1,void *param_2)
-
+void copy_four_words_from_source_1045bfe8(uint32_t *dest, uint32_t *src)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 8;
+  int idx;
+  int next_idx;
+
+  idx = 2;
   do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + (int)param_1) = *(uint32_t *)((int)param_2 + iVar2 + 4);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  return;
+    next_idx = idx - 1;
+    dest[next_idx] = src[idx + 1];
+    idx = next_idx;
+  } while (next_idx != 0);
 }

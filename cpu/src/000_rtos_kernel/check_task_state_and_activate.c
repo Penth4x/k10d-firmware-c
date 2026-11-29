@@ -7,27 +7,28 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t check_task_state_and_activate(int param_1)
-
+uint32_t check_task_state_and_activate(int task_id)
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  if ((param_1 < 1) || (DAT_10011d4a/*ROM*/ < param_1)) {
-    uVar2 = E_ID;
+  int elem_offset;
+  uint32_t result;
+
+  if ((task_id < 1) || (DAT_10011d4a/*ROM*/ < task_id)) {
+    result = E_ID;
   }
   else {
-    iVar1 = (short)param_1 * 0x44;
-    if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-      uVar2 = E_NOEXS;
+    /* 68-byte task-control entries at 0x6a001be8;
+       offset 0 = 16-bit state, offset 0x1e = 8-bit status */
+    elem_offset = (short)task_id * 0x44;
+    if (*(short *)(elem_offset + 0x6a001be8) == -2) {
+      result = E_NOEXS;
     }
-    else if (*(char *)(iVar1 + 0x6a001c06) == '\x10') {
-      cre_tsk_insert_setup(param_1, 0);
-      uVar2 = 0;
+    else if (*(char *)(elem_offset + 0x6a001c06) == '\x10') {
+      cre_tsk_insert_setup(task_id, 0);
+      result = 0;
     }
     else {
-      uVar2 = E_OBJ;
+      result = E_OBJ;
     }
   }
-  return uVar2;
+  return result;
 }

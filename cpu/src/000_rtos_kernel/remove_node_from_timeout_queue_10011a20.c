@@ -19,25 +19,23 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void remove_node_from_timeout_queue_10011a20(short *param_1)
+void remove_node_from_timeout_queue_10011a20(short *node)
 
 {
-  int iVar1;
-  short sVar2;
-  short sVar3;
-  
-  sVar3 = _DAT_6a003758;
-  sVar2 = param_1[1];
-  if (sVar2 == -1) {
-    *param_1 = _DAT_6a003758;
-    sVar3 = _DAT_6a003758;
+  short head_idx;
+  short prev_idx;
+
+  head_idx = _DAT_6a003758;
+  prev_idx = node[1];
+  if (prev_idx == -1) {
+    *node = _DAT_6a003758;
+    head_idx = _DAT_6a003758;
   }
   else {
-    *(short *)(sVar2 * 0x44 + 0x6a001be8) = _DAT_6a003758;
+    *(short *)(prev_idx * 0x44 + 0x6a001be8) = _DAT_6a003758;
   }
-  param_1[1] = sVar3;
-  iVar1 = (int)_DAT_6a003758;
+  node[1] = head_idx;
   *(uint16_t *)(_DAT_6a003758 * 0x44 + 0x6a001be8) = 0xffff;
-  *(short *)(iVar1 * 0x44 + 0x6a001bea) = sVar2;
+  *(short *)(_DAT_6a003758 * 0x44 + 0x6a001bea) = prev_idx;
   return;
 }

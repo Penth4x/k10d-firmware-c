@@ -13,16 +13,19 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-bool twai_sem_obj(uint32_t *param_1,int param_2)
-
+bool twai_sem_obj(uint32_t *sem_obj, int timeout)
 {
-  int iVar1;
-  
-  if (param_2 < 0) {
-    iVar1 = __trap_kernel_twai_sem((int)(short)*param_1,0xffffffff);
+  int kernel_ret;
+  int sem_id;
+
+  /* semaphore ID: low 16 bits of the object's first word, sign-extended */
+  sem_id = (int)(short)*sem_obj;
+
+  if (timeout < 0) {
+    kernel_ret = __trap_kernel_twai_sem(sem_id, 0xffffffff);
   }
   else {
-    iVar1 = __trap_kernel_twai_sem((int)(short)*param_1, param_2);
+    kernel_ret = __trap_kernel_twai_sem(sem_id, timeout);
   }
-  return iVar1 == 0;
+  return kernel_ret == 0;
 }

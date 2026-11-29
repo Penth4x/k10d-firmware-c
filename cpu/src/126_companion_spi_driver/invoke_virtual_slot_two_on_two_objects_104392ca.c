@@ -6,14 +6,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_two_on_two_objects_104392ca(uint32_t param_x0, uint32_t param_x1)
-
+void invoke_virtual_slot_two_on_two_objects_104392ca(uint32_t unused_arg0, uint32_t unused_arg1)
 {
-  int *piVar1;
-  
-  piVar1 = (int *)get_or_create_singleton_104e7b68();
-  (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
-  piVar1 = (int *)get_or_init_singleton_10433180();
-  (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
-  return;
+  int *obj;
+  vtbl_entry *vtbl;
+
+  obj = (int *)get_or_create_singleton_104e7b68();
+  vtbl = (vtbl_entry *)*obj;
+  vtbl[2].fn((int)obj + (int)vtbl[2].adj, 0);
+
+  obj = (int *)get_or_init_singleton_10433180();
+  vtbl = (vtbl_entry *)*obj;
+  vtbl[2].fn((int)obj + (int)vtbl[2].adj, 0);
 }
