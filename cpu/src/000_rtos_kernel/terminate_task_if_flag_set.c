@@ -15,11 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void terminate_task_if_flag_set(short param_1)
-
+void terminate_task_if_flag_set(short task_id)
 {
-  if ((*(ushort *)(param_1 * 0x44 + 0x6a001c1a) & 0x8000) != 0) {
-    insert_into_timeout_queue_1000e780(*(int *)(param_1 * 0x44 + 0x6a001bf8));
+  /* TCB array base + per-task stride (0x44 = 68 bytes) */
+  int tcb = 0x6a001be8 + task_id * 0x44;
+
+  if ((*(ushort *)(tcb + 0x32) & 0x8000) != 0) {
+    insert_into_timeout_queue_1000e780(*(int *)(tcb + 0x10));
   }
-  return;
 }

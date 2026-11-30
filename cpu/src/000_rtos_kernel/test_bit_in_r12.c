@@ -9,8 +9,9 @@
 bool test_bit_in_r12(void)
 
 {
-  uint r0_in;
-  uint r12_in;
-  
-  return (r12_in & r0_in) != 0;
+  uint mask;
+  uint value;
+
+  // bit test: true when any bit set in `mask` is also set in `value`
+  return (value & mask) != 0;
 }

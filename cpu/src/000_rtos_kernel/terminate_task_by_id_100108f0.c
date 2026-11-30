@@ -18,26 +18,29 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t terminate_task_by_id_100108f0(int param_1)
+uint32_t terminate_task_by_id_100108f0(int task_id)
 
 {
-  short sVar1;
-  int iVar2;
-  
-  if (param_1 == 0) {
-    iVar2 = check_kernel_flag_bit5();
-    if (iVar2 != 0) {
+  short task_state;
+  int kernel_flag;
+
+  if (task_id == 0) {
+    kernel_flag = check_kernel_flag_bit5();
+    if (kernel_flag != 0) {
       return E_PAR;
     }
-    param_1 = (int)*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c04);
+    /* Resolve the current task ID from the kernel's task table:
+       index = *(int16_t*)0x6a003758, stride = 0x44, base = 0x6a001c04 */
+    task_id = (int)*(short *)(_DAT_6a003758 * 0x44 + 0x6a001c04);
   }
-  else if ((param_1 < 1) || (DAT_10011d4c/*ROM*/ < param_1)) {
+  else if ((task_id < 1) || (DAT_10011d4c/*ROM*/ < task_id)) {
     return E_PAR;
   }
-  sVar1 = *(short *)((param_1 + -1) * 4 + 0x6a0036d0);
-  if (sVar1 != -1) {
-    ready_list_unlink(sVar1);
-    ready_list_insert(sVar1);
+  /* Look up the task's state in the ready-list table (4-byte stride, 1-based index) */
+  task_state = *(short *)((task_id + -1) * 4 + 0x6a0036d0);
+  if (task_state != -1) {
+    ready_list_unlink(task_state);
+    ready_list_insert(task_state);
   }
   return 0;
 }

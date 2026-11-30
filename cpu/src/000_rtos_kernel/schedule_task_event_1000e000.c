@@ -23,99 +23,100 @@
 uint32_t schedule_task_event_1000e000(void)
 
 {
-  int iVar1;
-  byte bVar2;
-  bool bVar3;
-  int r0_in;
-  int iVar4;
-  uint32_t uVar5;
-  int caller_r8;
-  uint16_t uVar6;
-  short sVar7;
-  int *caller_r11;
-  
-  if ((r0_in < 0) || (DAT_10011d4a/*ROM*/ < r0_in)) {
-    uVar5 = E_ID;
+  int task_off;
+  byte mode_byte;
+  bool head_valid;
+  int task_index;
+  int node_off;
+  uint32_t result;
+  int event_priority;
+  uint16_t priority16;
+  short task_index16;
+  int *ready_head_ptr;
+
+  if ((task_index < 0) || (DAT_10011d4a/*ROM*/ < task_index)) {
+    result = E_ID;
   }
   else {
-    sVar7 = (short)r0_in;
-    iVar1 = sVar7 * 0x44;
-    if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-      uVar5 = E_NOEXS;
+    task_index16 = (short)task_index;
+    task_off = task_index16 * 0x44;
+    if (*(short *)(task_off + 0x6a001be8) == -2) {
+      result = E_NOEXS;
     }
     else {
-      if (caller_r8 == 0) {
-        caller_r8 = (int)*(short *)(iVar1 + 0x6a001c02);
+      if (event_priority == 0) {
+        event_priority = (int)*(short *)(task_off + 0x6a001c02);
       }
-      else if ((caller_r8 < 1) || (DAT_10011d4c/*ROM*/ < caller_r8)) {
+      else if ((event_priority < 1) || (DAT_10011d4c/*ROM*/ < event_priority)) {
         return E_PAR;
       }
-      bVar2 = *(byte *)(iVar1 + 0x6a001c06);
-      if (((((bVar2 & 4) == 0) || (*(char *)(iVar1 + 0x6a001c07) != '\a')) ||
-          (iVar4 = *caller_r11 + *(short *)(iVar1 + 0x6a001c08) * 0xe, *(short *)(iVar4 + -6) != 3))
-         || (*(short *)(iVar4 + -4) <= caller_r8)) {
-        iVar4 = (int)*(short *)(iVar1 + 0x6a001bf0);
-        bVar3 = false;
-        if (iVar4 != -1) {
-          bVar3 = true;
+      mode_byte = *(byte *)(task_off + 0x6a001c06);
+      if (((((mode_byte & 4) == 0) || (*(char *)(task_off + 0x6a001c07) != '\a')) ||
+          (node_off = *ready_head_ptr + *(short *)(task_off + 0x6a001c08) * 0xe,
+           *(short *)(node_off + -6) != 3))
+         || (*(short *)(node_off + -4) <= event_priority)) {
+        node_off = (int)*(short *)(task_off + 0x6a001bf0);
+        head_valid = false;
+        if (node_off != -1) {
+          head_valid = true;
           do {
-            iVar4 = DAT_10011d04/*ROM*/ + iVar4 * 0xe;
-            if ((*(short *)(iVar4 + -6) == 3) && (caller_r8 < *(short *)(iVar4 + -4))) {
+            node_off = DAT_10011d04/*ROM*/ + node_off * 0xe;
+            if ((*(short *)(node_off + -6) == 3) && (event_priority < *(short *)(node_off + -4))) {
               return E_ILUSE;
             }
-            iVar4 = (int)*(short *)(iVar4 + -10);
-          } while (iVar4 != -1);
+            node_off = (int)*(short *)(node_off + -10);
+          } while (node_off != -1);
         }
-        if (bVar2 == 0x10) {
-          uVar5 = E_OBJ;
+        if (mode_byte == 0x10) {
+          result = E_OBJ;
         }
         else {
-          uVar6 = (uint16_t)caller_r8;
-          if (bVar2 == 2) {
-            *(uint16_t *)(iVar1 + 0x6a001c04) = uVar6;
-            if ((!bVar3) || (caller_r8 < *(short *)(iVar1 + 0x6a001c00))) {
-              ready_list_unlink(sVar7);
-              *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
-              ready_list_insert(sVar7);
+          priority16 = (uint16_t)event_priority;
+          if (mode_byte == 2) {
+            *(uint16_t *)(task_off + 0x6a001c04) = priority16;
+            if ((!head_valid) || (event_priority < *(short *)(task_off + 0x6a001c00))) {
+              ready_list_unlink(task_index16);
+              *(uint16_t *)(task_off + 0x6a001c00) = priority16;
+              ready_list_insert(task_index16);
             }
           }
-          else if (bVar2 == 8) {
-            *(uint16_t *)(iVar1 + 0x6a001c04) = uVar6;
-            if (bVar3) {
-              if (caller_r8 < *(short *)(iVar1 + 0x6a001c00)) {
-                *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+          else if (mode_byte == 8) {
+            *(uint16_t *)(task_off + 0x6a001c04) = priority16;
+            if (head_valid) {
+              if (event_priority < *(short *)(task_off + 0x6a001c00)) {
+                *(uint16_t *)(task_off + 0x6a001c00) = priority16;
               }
             }
             else {
-              *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+              *(uint16_t *)(task_off + 0x6a001c00) = priority16;
             }
           }
-          else if ((bVar2 == 4) || (bVar2 == 0xc)) {
-            *(uint16_t *)(iVar1 + 0x6a001c04) = uVar6;
-            if (bVar3) {
-              if (caller_r8 < *(short *)(iVar1 + 0x6a001c00)) {
-                *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+          else if ((mode_byte == 4) || (mode_byte == 0xc)) {
+            *(uint16_t *)(task_off + 0x6a001c04) = priority16;
+            if (head_valid) {
+              if (event_priority < *(short *)(task_off + 0x6a001c00)) {
+                *(uint16_t *)(task_off + 0x6a001c00) = priority16;
               }
             }
             else {
-              *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+              *(uint16_t *)(task_off + 0x6a001c00) = priority16;
             }
-            iVar4 = test_task_state_bit((int)*(short *)(iVar1 + 0x6a001c08),
-                                 *(uint8_t *)(iVar1 + 0x6a001c07));
-            if (iVar4 == 1) {
-              remove_node_from_queue((int)*(short *)(iVar1 + 0x6a001c08),r0_in,1);
+            node_off = test_task_state_bit((int)*(short *)(task_off + 0x6a001c08),
+                                 *(uint8_t *)(task_off + 0x6a001c07));
+            if (node_off == 1) {
+              remove_node_from_queue((int)*(short *)(task_off + 0x6a001c08),task_index,1);
             }
-            if (*(char *)(iVar1 + 0x6a001c07) == '\a') {
+            if (*(char *)(task_off + 0x6a001c07) == '\a') {
               (*(code *)PTR_FUN_10011c78)();
             }
           }
-          uVar5 = 0;
+          result = 0;
         }
       }
       else {
-        uVar5 = E_ILUSE;
+        result = E_ILUSE;
       }
     }
   }
-  return uVar5;
+  return result;
 }

@@ -8,7 +8,7 @@
  *   Calls rtos_sched_start_gate, then iterates through a table at PTR_DAT_10011cb8 up to
  *   the count in DAT_10011d18, calling a virtual-like function pointer for each entry.
  *   Finally, it enters an infinite loop, consistent with a task termination handler in a
- *   ÂµITRON/REALOS kernel context.
+ *   µITRON/REALOS kernel context.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -16,31 +16,31 @@
 #include "syscall_traps.h"
 
 void task_exit_stub(void)
-
 {
-  uint32_t caller_r8;
-  int iVar1;
-  uint32_t caller_r9;
-  int iVar2;
-  uint32_t caller_r10;
-  uint32_t caller_r11;
-  uintptr_t sp;
-  uint32_t caller_retaddr;
+  uint32_t saved_r8;
+  int entry_index;
+  uint32_t saved_r9;
+  int table_offset;
+  uint32_t saved_r10;
+  uint32_t saved_r11;
+  uintptr_t stack_ptr;
+  uint32_t saved_retaddr;
   
   __trap_rtos_sched_start_gate();
-  *(uint32_t *)((int)sp + -4) = caller_retaddr;
-  *(uint32_t *)((int)sp + -8) = caller_r11;
-  *(uint32_t *)((int)sp + -0xc) = caller_r10;
-  *(uint32_t *)((int)sp + -0x10) = caller_r9;
-  *(uint32_t *)((int)sp + -0x14) = caller_r8;
-  iVar2 = 0;
+  *(uint32_t *)(stack_ptr - 4) = saved_retaddr;
+  *(uint32_t *)(stack_ptr - 8) = saved_r11;
+  *(uint32_t *)(stack_ptr - 0xc) = saved_r10;
+  *(uint32_t *)(stack_ptr - 0x10) = saved_r9;
+  *(uint32_t *)(stack_ptr - 0x14) = saved_r8;
+  entry_index = 0;
   if (0 < DAT_10011d18/*ROM*/) {
-    iVar1 = 0;
+    table_offset = 0;
     do {
-      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + iVar1))[1].fn)(1,0,0,*(uint32_t *)((char*)PTR_DAT_10011cb8 + 4));
-      iVar2 = iVar2 + 1;
-      iVar1 = iVar1 + 0xc;
-    } while (iVar2 < DAT_10011d18/*ROM*/);
+      uint32_t *table_base = (uint32_t *)PTR_DAT_10011cb8;
+      ((vtbl_entry *)((char *)table_base + table_offset))[1].fn(1, 0, 0, table_base[1]);
+      entry_index = entry_index + 1;
+      table_offset = table_offset + 0xc;
+    } while (entry_index < DAT_10011d18/*ROM*/);
   }
   __halt();
 }

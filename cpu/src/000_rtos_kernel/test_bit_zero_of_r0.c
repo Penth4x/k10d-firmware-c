@@ -7,9 +7,7 @@
 #include "funcs.h"
 
 bool test_bit_zero_of_r0(void)
-
 {
-  uint r0_in;
-  
-  return (r0_in & 1) != 0;
+  uint r0_value;
+  return (r0_value & 1) != 0;
 }

@@ -24,99 +24,100 @@
 uint32_t schedule_task_timeout(void)
 
 {
-  int iVar1;
-  byte bVar2;
-  bool bVar3;
-  int iVar4;
-  uint32_t uVar5;
-  int caller_r8;
-  uint16_t uVar6;
-  int caller_r10;
-  short sVar7;
-  int *caller_r11;
-  
-  if ((caller_r10 < 0) || (DAT_10011d4a/*ROM*/ < caller_r10)) {
-    uVar5 = E_ID;
+  int tcb_offset;
+  byte state_flags;
+  bool link_found;
+  int link_offset;
+  uint32_t result;
+  int new_timeout;
+  uint16_t timeout_half;
+  int task_index;
+  short index_half;
+  int *queue_head_ptr;
+
+  if ((task_index < 0) || (DAT_10011d4a/*ROM*/ < task_index)) {
+    result = E_ID;
   }
   else {
-    sVar7 = (short)caller_r10;
-    iVar1 = sVar7 * 0x44;
-    if (*(short *)(iVar1 + 0x6a001be8) == -2) {
-      uVar5 = E_NOEXS;
+    index_half = (short)task_index;
+    tcb_offset = index_half * 0x44;
+    if (*(short *)(tcb_offset + 0x6a001be8) == -2) {
+      result = E_NOEXS;
     }
     else {
-      if (caller_r8 == 0) {
-        caller_r8 = (int)*(short *)(iVar1 + 0x6a001c02);
+      if (new_timeout == 0) {
+        new_timeout = (int)*(short *)(tcb_offset + 0x6a001c02);
       }
-      else if ((caller_r8 < 1) || (DAT_10011d4c/*ROM*/ < caller_r8)) {
+      else if ((new_timeout < 1) || (DAT_10011d4c/*ROM*/ < new_timeout)) {
         return E_PAR;
       }
-      bVar2 = *(byte *)(iVar1 + 0x6a001c06);
-      if (((((bVar2 & 4) == 0) || (*(char *)(iVar1 + 0x6a001c07) != '\a')) ||
-          (iVar4 = *caller_r11 + *(short *)(iVar1 + 0x6a001c08) * 0xe, *(short *)(iVar4 + -6) != 3))
-         || (*(short *)(iVar4 + -4) <= caller_r8)) {
-        iVar4 = (int)*(short *)(iVar1 + 0x6a001bf0);
-        bVar3 = false;
-        if (iVar4 != -1) {
-          bVar3 = true;
+      state_flags = *(byte *)(tcb_offset + 0x6a001c06);
+      if (((((state_flags & 4) == 0) || (*(char *)(tcb_offset + 0x6a001c07) != '\a')) ||
+          (link_offset = *queue_head_ptr + *(short *)(tcb_offset + 0x6a001c08) * 0xe,
+           *(short *)(link_offset + -6) != 3))
+         || (*(short *)(link_offset + -4) <= new_timeout)) {
+        link_offset = (int)*(short *)(tcb_offset + 0x6a001bf0);
+        link_found = false;
+        if (link_offset != -1) {
+          link_found = true;
           do {
-            iVar4 = DAT_10011d04/*ROM*/ + iVar4 * 0xe;
-            if ((*(short *)(iVar4 + -6) == 3) && (caller_r8 < *(short *)(iVar4 + -4))) {
+            link_offset = DAT_10011d04/*ROM*/ + link_offset * 0xe;
+            if ((*(short *)(link_offset + -6) == 3) && (new_timeout < *(short *)(link_offset + -4))) {
               return E_ILUSE;
             }
-            iVar4 = (int)*(short *)(iVar4 + -10);
-          } while (iVar4 != -1);
+            link_offset = (int)*(short *)(link_offset + -10);
+          } while (link_offset != -1);
         }
-        if (bVar2 == 0x10) {
-          uVar5 = E_OBJ;
+        if (state_flags == 0x10) {
+          result = E_OBJ;
         }
         else {
-          uVar6 = (uint16_t)caller_r8;
-          if (bVar2 == 2) {
-            *(uint16_t *)(iVar1 + 0x6a001c04) = uVar6;
-            if ((!bVar3) || (caller_r8 < *(short *)(iVar1 + 0x6a001c00))) {
-              ready_list_unlink(sVar7);
-              *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
-              ready_list_insert(sVar7);
+          timeout_half = (uint16_t)new_timeout;
+          if (state_flags == 2) {
+            *(uint16_t *)(tcb_offset + 0x6a001c04) = timeout_half;
+            if ((!link_found) || (new_timeout < *(short *)(tcb_offset + 0x6a001c00))) {
+              ready_list_unlink(index_half);
+              *(uint16_t *)(tcb_offset + 0x6a001c00) = timeout_half;
+              ready_list_insert(index_half);
             }
           }
-          else if (bVar2 == 8) {
-            *(uint16_t *)(iVar1 + 0x6a001c04) = uVar6;
-            if (bVar3) {
-              if (caller_r8 < *(short *)(iVar1 + 0x6a001c00)) {
-                *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+          else if (state_flags == 8) {
+            *(uint16_t *)(tcb_offset + 0x6a001c04) = timeout_half;
+            if (link_found) {
+              if (new_timeout < *(short *)(tcb_offset + 0x6a001c00)) {
+                *(uint16_t *)(tcb_offset + 0x6a001c00) = timeout_half;
               }
             }
             else {
-              *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+              *(uint16_t *)(tcb_offset + 0x6a001c00) = timeout_half;
             }
           }
-          else if ((bVar2 == 4) || (bVar2 == 0xc)) {
-            *(uint16_t *)(iVar1 + 0x6a001c04) = uVar6;
-            if (bVar3) {
-              if (caller_r8 < *(short *)(iVar1 + 0x6a001c00)) {
-                *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+          else if ((state_flags == 4) || (state_flags == 0xc)) {
+            *(uint16_t *)(tcb_offset + 0x6a001c04) = timeout_half;
+            if (link_found) {
+              if (new_timeout < *(short *)(tcb_offset + 0x6a001c00)) {
+                *(uint16_t *)(tcb_offset + 0x6a001c00) = timeout_half;
               }
             }
             else {
-              *(uint16_t *)(iVar1 + 0x6a001c00) = uVar6;
+              *(uint16_t *)(tcb_offset + 0x6a001c00) = timeout_half;
             }
-            iVar4 = test_task_state_bit((int)*(short *)(iVar1 + 0x6a001c08),
-                                 *(uint8_t *)(iVar1 + 0x6a001c07));
-            if (iVar4 == 1) {
-              remove_node_from_queue((int)*(short *)(iVar1 + 0x6a001c08),caller_r10,1);
+            link_offset = test_task_state_bit((int)*(short *)(tcb_offset + 0x6a001c08),
+                                     *(uint8_t *)(tcb_offset + 0x6a001c07));
+            if (link_offset == 1) {
+              remove_node_from_queue((int)*(short *)(tcb_offset + 0x6a001c08),task_index,1);
             }
-            if (*(char *)(iVar1 + 0x6a001c07) == '\a') {
+            if (*(char *)(tcb_offset + 0x6a001c07) == '\a') {
               (*(code *)PTR_FUN_10011c78)();
             }
           }
-          uVar5 = 0;
+          result = 0;
         }
       }
       else {
-        uVar5 = E_ILUSE;
+        result = E_ILUSE;
       }
     }
   }
-  return uVar5;
+  return result;
 }

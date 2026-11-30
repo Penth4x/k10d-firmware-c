@@ -18,6 +18,6 @@
 void set_bit4_in_kernel_state_word(void)
 
 {
-  *(uint *)(_DAT_6a003774 + 0x4c) = *(uint *)(_DAT_6a003774 + 0x4c) | 0x10;
-  return;
+  uint *kernel_state = (uint *)_DAT_6a003774;
+  kernel_state[0x13] |= 0x10;
 }

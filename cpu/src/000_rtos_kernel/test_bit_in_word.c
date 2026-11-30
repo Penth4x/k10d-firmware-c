@@ -7,10 +7,9 @@
 #include "funcs.h"
 
 bool test_bit_in_word(void)
-
 {
-  int r0_in;
-  char r13_in;
-  
-  return (*(ushort *)(r13_in + r0_in) & 1) != 0;
+  int  bit_index;   /* r0 / r4: byte offset into the halfword field */
+  char word_base;   /* r13: sign-extended byte base (extsb r13)     */
+
+  return (*(ushort *)(word_base + bit_index) & 1) != 0;
 }

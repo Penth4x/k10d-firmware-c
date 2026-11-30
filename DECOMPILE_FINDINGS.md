@@ -1100,3 +1100,53 @@ The original is a single `ldi:8 #0x0,r4` (load zero into the return-value regist
 
 ## rtos_context_switch  (`cpu/src/000_rtos_kernel/rtos_context_switch.c`)
 - [type] opaque object `iVar5` (TCB): fields at 0x22 (byte), 0x38 (fn-ptr), 0x3c (next-ptr), 0x40 (arg) dereferenced but no struct type; the object is a task control block in the RTOS kernel — recover by identifying the TCB struct from the caller `dispatch_task_event_state` and the unit `000_rtos_kernel`; the 0x3c field is a self-clearing next-link (set to 0 after read), 0x38 is the task entry function pointer, 0x40 is a per-task argument, and 0x22 is a status byte (set to 1 on entry, cleared to 0 on exit unless it equals 3).
+
+## schedule_task_event_1000e000  (`cpu/src/000_rtos_kernel/schedule_task_event_1000e000.c`)
+- [B-3c] register-forwarder params emitted as uninitialized locals @ `int r0_in; int caller_r8; int *caller_r11;` (declared, never assigned, yet read) vs asm `CMP #0,R11` / `CMP #0,R5` / `LD @(FP,-8),R1` (the three inputs live in r11, r5 and a pointer in r11's callee-saved slot) -> the real entry values are in registers r11/r5/r11-slot, not in the standard r4–r7 arg registers; the decompiler split them into uninitialised locals, so a faithful recompile reads garbage instead of the forwarded registers (the fcc build only "works" because it happens to spill/reload those same registers).
+- [type] opaque object `caller_r11`: fields at `+0` (word), then `+0xe`-strided records with signed halfwords at `-6` (state, compared to 3) and `-4` (priority, compared to caller_r8) and a next-link halfword at `-10` dereferenced but no struct type; no vtable present -> recover from the caller's argument type (the head pointer of the 0xe-byte task-descriptor ready-list) and name the record struct (fields: `field_0x-10` next, `field_0x-6` state, `field_0x-4` priority).
+- [type] opaque object `iVar1` (task table): fixed-offset accesses at `0x6a001be8` (state, ==-2), `0x6a001bf0` (head index, ==-1), `0x6a001c00` (priority), `0x6a001c02` (priority, read when caller_r8==0), `0x6a001c04` (priority, written), `0x6a001c06` (mode byte), `0x6a001c07` (flags byte, &4 / ==7), `0x6a001c08` (node index) dereferenced but no struct type; no vtable -> recover from the caller argument types / the 0x44-byte task-descriptor layout and name the struct (fields `field_0x6a001be8` … `field_0x6a001c08`).
+
+## schedule_task_timeout  (`cpu/src/000_rtos_kernel/schedule_task_timeout.c`)
+- [none] The decompiled C faithfully represents the original machine code. All data accesses (widths, offsets, sign extensions), control flow (branch conditions, delay-slot semantics), and side-effect ordering match the disassembly. The `cmp r0,r10` / `ble` at 0x1000e010 correctly renders as `DAT_10011d4a < caller_r10` (out-of-range check), the `cmp r5,r0` / `bge` at L_68 correctly renders as `DAT_10011d4c < caller_r8`, and the nested conflict condition at L_69/L_50001 matches the C's compound `if`. The `bVar3` boolean (r10 in asm) correctly tracks whether the linked-list walk found a valid entry. No B-NN class is triggered.
+
+## set_bit4_in_kernel_state_word  (`cpu/src/000_rtos_kernel/set_bit4_in_kernel_state_word.c`)
+- none
+- [type] opaque object `_DAT_6a003774` (pointer value): field at offset 0x4C dereferenced (word OR) but no struct type; the value at 0x6a003774 is a pointer into a kernel state block — recover by cataloguing every offset accessed through this same pointer across the `000_rtos_kernel` unit (e.g. other `ld @(r14,disp)` sequences that first load from 0x6a003774) to reconstruct the struct layout and name it.
+
+## set_timer_channel_value  (`cpu/src/000_rtos_kernel/set_timer_channel_value.c`)
+- [B-9] 32-bit load where original does 16-bit load + sign-extend @ `param_1 = (int)_DAT_6a003758;` vs `lduh @r12,r0 / extsh r0` (0x1000dffa–0x1000dffc) -> C reads 4 bytes from 0x6a003758; original reads only the low 16 bits (zero-extended by `lduh`) then sign-extends to 32-bit. If the upper 16 bits of the 32-bit word at 0x6a003758 are non-zero and inconsistent with the sign of bit 15, the resulting `param_1` value diverges.
+- [type] opaque object `iVar4` (channel record base = `(short)param_1 * 0x44`): fields at 0x1be8 (short), 0x1c00 (short), 0x1c02 (short), 0x1c04 (short), 0x1c06 (byte), 0x1c07 (byte), 0x1c08 (short) dereferenced but no struct type; the record is indexed by channel number with a 0x44 stride and lives in the 0x6a001xxx RAM region — recover by defining a `timer_channel_t` struct in structs.h with `field_0x1be8` through `field_0x1c08` members, then retyping the base pointer.
+
+## switchD_1000fe8c  (`cpu/src/000_rtos_kernel/switchD_1000fe8c.c`)
+- [B-8] non-returning tail-jump `jmp @r12` @ 0x1000fe8c rendered as a returning call+`ret` in the C (`(*UNRECOVERED_JUMPTABLE)(); return;`) -> the original transfers control to r12 without saving/restoring RP or returning to its caller (a tail jump), but the C emits a call through a pointer followed by a `ret`, adding a spurious frame and return.
+- [none] the dispatch target (r12) is unrecoverable from this function's disassembly; the decompiler fabricated an uninitialized local `UNRECOVERED_JUMPTABLE` to stand in for it. Recovery requires identifying the caller that loads r12 (the switch-table lookup) before the call to this function.
+
+## switchD_1000ff64  (`cpu/src/000_rtos_kernel/switchD_1000ff64.c`)
+- [B-8] non-returning tail-jump modeled as a returning indirect call @ `(*UNRECOVERED_JUMPTABLE)(); return;` (fcc emits `ST RP,@-SP / CALL @R4 / LD @SP+,RP / RET`) vs `jmp @r12` (single 2-byte instruction, no frame, no ret) -> the original unconditionally jumps to the caller-set `r12` and never returns to the caller; the decompiled C instead emits an indirect CALL followed by an explicit RET, so fcc fabricates a spurious frame save/restore and a RET that have no counterpart in the machine code. The jump target (the caller's `r12`) is also not captured as an argument — it is rendered as an uninitialized local `UNRECOVERED_JUMPTABLE`, so even the target register is wrong, not just the call-vs-jump distinction.
+
+## task_exit_stub  (`cpu/src/000_rtos_kernel/task_exit_stub.c`)
+- [none] The decompiled C contains a loop with virtual function calls and stack operations that are not present in the original 4-instruction disassembly (trap + jump). This is a total mismatch, not a specific bug class. The original is: `ldi:32 #0x1000d208,r12 / int #0x40 / ldi:32 #0x1000f4f0,r12 / jmp @r12`. The decompiled C has: `__trap_rtos_sched_start_gate()` (matches the trap), then 5 stack stores (NOT in original), then a loop with virtual calls (NOT in original), then `__halt()` (might match the jump). The extra code is a major discrepancy.
+
+## terminate_task_by_id_100108f0  (`cpu/src/000_rtos_kernel/terminate_task_by_id_100108f0.c`)
+- none
+
+The C faithfully represents the machine code. Key verification points:
+
+1. **param_1 == 0 path**: The asm loads `*(int16_t*)0x6a003758`, multiplies by 0x44, adds to 0x6a001be8, adds 0x1c, then dereferences the result as int16. The C computes `_DAT_6a003758 * 0x44 + 0x6a001c04` (where 0x6a001c04 = 0x6a001be8 + 0x1c) and dereferences — same effective address, same width.
+
+2. **param_1 != 0 path**: The asm checks `param_1 < 1` (via `cmp #1,r8; blt`) and `param_1 > DAT_10011d4c` (via `cmp r4,r8; ble` where the fall-through is the error). The C renders this as `(param_1 < 1) || (DAT_10011d4c < param_1)` — equivalent.
+
+3. **Lookup**: Both compute `*(int16_t*)(0x6a0036d0 + (param_1-1)*4)` and compare to -1.
+
+4. **Calls**: Both `ready_list_unlink` and `ready_list_insert` receive the task ID in r4 (set in each call's delay slot `mov r8,r4`). The C passes `sVar1` to both. Arity matches the prototypes (1 arg each).
+
+5. **Return values**: E_PAR (0xffffffef) on error, 0 on success — matches.
+
+## test_bit_in_r12  (`cpu/src/000_rtos_kernel/test_bit_in_r12.c`)
+- [uncertain] register inputs r0/r12 modeled as uninitialized locals @ `uint r0_in; uint r12_in; return (r12_in & r0_in) != 0;` (signature `test_bit_in_r12(void)`) vs `and r0,r12` / `bne:d` / `ldi:8 #0x1,r4` / `ldi:8 #0x0,r4` (original reads r0 and r12 as inputs, returns in r4) -> the original takes its two operands in the non-ABI registers r0 (bit mask) and r12 (value) and returns the test result in r4; the decompiler rendered those register inputs as *uninitialized stack locals*, so the recompiled body reads whatever fcc happens to hold in its scratch regs (fcc emits `AND R5,R4`) instead of the caller-provided r0/r12 — the recompiled function returns garbage rather than the caller's bit test. This is a register-parameter modeling failure (closest in spirit to the B-3 dropped-register-arg family, but it is the function's own input, not a forwarded callee arg, so I do not assert a specific B-NN). Not fixable here without changing behaviour; left intact in CLEANED.
+
+## test_bit_in_word  (`cpu/src/000_rtos_kernel/test_bit_in_word.c`)
+- [uncertain] Uninitialized register-derived locals @ `r0_in`, `r13_in` in `return (*(ushort *)(r13_in + r0_in) & 1) != 0;` vs `extsb r13` + `lduh @(r13,r0),r0` (original) / `LDUH @(R13,R4),R0` (fcc) — the decompiler captured the source-register names as local variables but never assigned them; the function signature is `void` yet the machine code reads a sign-extended byte base (r13) and a word index (r0/r4) to form the halfword address. The values are lost, so the C expression reads indeterminate memory. Not a clean B-3 (this is not a forwarder) but the same root cause: register inputs not promoted to parameters.
+
+## test_bit_zero_of_r0  (`cpu/src/000_rtos_kernel/test_bit_zero_of_r0.c`)
+- [none] uninitialized local `r0_in` read in `return (r0_in & 1) != 0` @ decompiled C vs original `ldi:8 #0x1,r12` (and fcc asm reading r4) -> decompiler artifact: the original reads a register (r0 per the name, r4 per fcc asm) but the decompiler rendered it as an uninitialized local, which is undefined behavior in C and does not faithfully represent the register read.
