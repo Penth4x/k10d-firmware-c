@@ -17,5 +17,6 @@
 uint32_t get_sram_field_at_offset_0x24(void)
 
 {
-  return *(uint32_t *)(_DAT_800482d4/*SDRAM*/ + 0x24);
+  /* _DAT_800482d4 holds a base pointer into SDRAM; add 0x24 (unscaled byte offset) and read the word */
+  return *(uint32_t *)(_DAT_800482d4 + 0x24);
 }

@@ -12,24 +12,23 @@
 void infinite_loop_100f031c(void)
 
 {
-  volatile unsigned short *spi = (volatile unsigned short *)0x40070000;
-#define SPI16(off) spi[(off) / 2]
-  SPI16(0x20) = 0x405;
-  SPI16(0x02) = 0x43a;
-  SPI16(0x04) = 0x400;
-  SPI16(0x06) = 0;
-  SPI16(0x08) = 0;
-  SPI16(0x0a) = 0x90;
-  SPI16(0x0c) = 0;
-  *(volatile unsigned int *)(0x40070000 + 0x14) = 0x07ffffff;
-  SPI16(0x1a) = 0x554d;
-  SPI16(0x1c) = 0x554f;
-  SPI16(0x1e) = 0x8888;
-  SPI16(0x22) = 0x8888;
-  SPI16(0x10) = 0x6a80;
-  SPI16(0x0e) = 0x80;
-  while ((SPI16(0x0c) & 0x80) != 0x80) {
-    /* wait for companion-SPI ready (bit7 of +0x0c) */
-  }
-#undef SPI16
+  volatile unsigned short *spi16 = (volatile unsigned short *)0x40070000;
+  volatile unsigned int   *spi32 = (volatile unsigned int *)0x40070000;
+
+  spi16[0x10] = 0x405;      /* +0x20 */
+  spi16[1]    = 0x43a;      /* +0x02 */
+  spi16[2]    = 0x400;      /* +0x04 */
+  spi16[3]    = 0;          /* +0x06 */
+  spi16[4]    = 0;          /* +0x08 */
+  spi16[5]    = 0x90;       /* +0x0a */
+  spi16[6]    = 0;          /* +0x0c */
+  spi32[5]    = 0x07ffffff; /* +0x14 */
+  spi16[0xd]  = 0x554d;     /* +0x1a */
+  spi16[0xe]  = 0x554f;     /* +0x1c */
+  spi16[0xf]  = 0x8888;     /* +0x1e */
+  spi16[0x11] = 0x8888;     /* +0x22 */
+  spi16[8]    = 0x6a80;     /* +0x10 */
+  spi16[7]    = 0x80;       /* +0x0e */
+  while ((spi16[6] & 0x80) != 0x80)
+    ; /* wait for companion-SPI ready (bit7 of +0x0c) */
 }

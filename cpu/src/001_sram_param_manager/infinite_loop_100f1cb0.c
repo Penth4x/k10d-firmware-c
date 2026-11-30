@@ -12,14 +12,14 @@
 void infinite_loop_100f1cb0(void)
 
 {
-  volatile unsigned short *reg58 = (volatile unsigned short *)0x58;
-  volatile unsigned short *reg5e = (volatile unsigned short *)0x5e;
+  volatile unsigned short *coproc_cmd_reg = (volatile unsigned short *)0x58;
+  volatile unsigned short *coproc_status_reg = (volatile unsigned short *)0x5e;
 
-  *reg5e = 0;
-  *reg58 = 0x672;
-  *reg5e = 0x213;
-  while ((*reg5e & 4) == 0) {
+  *coproc_status_reg = 0;
+  *coproc_cmd_reg = 0x672;
+  *coproc_status_reg = 0x213;
+  while ((*coproc_status_reg & 4) == 0) {
     /* wait for coprocessor ack (bit 2 of 0x5e) */
   }
-  *reg5e = 0;
+  *coproc_status_reg = 0;
 }

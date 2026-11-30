@@ -1252,3 +1252,30 @@ The C is a faithful, 1:1 rendering of the disassembly: nine independent `and`/`b
 - none
 
 The decompiled C is a faithful representation of the machine code. The original loads three constants into r0, r1, r13 (all caller-saved/scratch registers — not in the callee-saved set {r8–r11, r14}), then tests `r13 == 0` (always true, since r13 was just set to 0) and branches directly to `ret`. The loop body at 0x100f009c is provably unreachable dead code. The three constant loads into scratch registers have no observable side effect (no memory access, no callee-saved register clobber), so the decompiler correctly reduces the entire function to a bare `return`. The fcc output (`RET`) is behaviour-equivalent to the original's fall-through to `ret`.
+
+## find_first_divisor_threshold  (`cpu/src/001_sram_param_manager/find_first_divisor_threshold.c`)
+- [none] comparison boundary: C uses `999 < result` (strictly greater) @ `if (999 < (uint)(0x2000 << ((byte)uVar1 & 0xf)) / 66000)` vs asm `cmp r1,r12 / bc 0x100f1788` (branch-if-carry = branch when r12 < 999 unsigned, so break when r12 >= 999) -> the C predicate is `result > 999` but the asm predicate is `result >= 999`; fcc emits `BLS` (≤) for the C's `<` while the original uses `bc` (<), producing a different branch instruction. In practice the computed values (0,0,0,0,1,3,7,15,31,63,127,254,508,1016,2033) never equal 999 so runtime behaviour is identical, but the recompilation is not byte-faithful at the instruction level.
+
+## get_sram_field_at_offset_0x20  (`cpu/src/001_sram_param_manager/get_sram_field_at_offset_0x20.c`)
+- none
+- [type] opaque object `*(uint32_t *)&_DAT_800482d4` (SDRAM block base): field at `0x20` dereferenced but no struct type; the global at `0x800482d4` holds the base pointer of an SDRAM parameter block and this getter reads its `0x20` word — recover the struct by collecting every offset the unit `001_sram_param_manager` reads/writes through this same base pointer and defining a `field_0xNN` struct, then retype the base to that struct pointer so this becomes `block->field_0x20`.
+
+## get_value_from_struct_by_index  (`cpu/src/001_sram_param_manager/get_value_from_struct_by_index.c`)
+- [none] Missing pointer indirection: decompiled C reads `*(uint32_t*)(_DAT_800482d4 + offset)` (treating the symbol as an address) but the original performs a two-level dereference: `r0 = *(uint32_t*)0x800482d4` (load the pointer value stored at that address) then `r4 = *(uint32_t*)(r0 + offset)`. The symbol `_DAT_800482d4` already represents the 32-bit value at address 0x800482d4 (i.e. the struct pointer), so the correct C is to cast it to a pointer and index. @ `uVar1 = *(uint32_t *)(_DAT_800482d4 + 0x10)` vs `ld @r12,r0` / `ld @(r13,r0),r4` -> the first load fetches the pointer value; the second dereferences pointer+offset.
+
+## infinite_loop_100f1cb0  (`cpu/src/001_sram_param_manager/infinite_loop_100f1cb0.c`)
+- none
+
+The decompiled C faithfully matches the original disassembly:
+- `*(0x5e) = 0` (initial clear) ✓
+- `*(0x58) = 0x672` (command write) ✓
+- `*(0x5e) = 0x213` (sub-command write) ✓
+- Poll loop: `while (*(0x5e) & 4) == 0` (lduh + and + beq back) ✓
+- `*(0x5e) = 0` (ack clear in `ret:d` delay slot) ✓
+
+All widths (`sth`/`lduh` = 16-bit) match `unsigned short *`. The `volatile` qualifier is correct for the MMIO poll. The note in the header about a prior B-7 misdecompilation is historical; the current C has the proper poll loop and continuation.
+
+## init_p67_base_and_vectors  (`cpu/src/001_sram_param_manager/init_p67_base_and_vectors.c`)
+- none
+
+The three stores in the C map 1:1 to the disassembly: `st r1,@(r13,r12)` with `r13=8` → `0x800482dc = 0x100f1d00` (`&LAB_100f1d00`), `r13=4` → `0x800482d8 = 0x100f1ce4` (`&LAB_100f1ce4`), and the `ret:d` delay-slot `st r0,@r12` → `0x800482d4 = 0x67000000`. Widths (word `st`), offsets, values, and store order (dc, d8, d4) all agree; the fcc asm confirms the same three data stores. No bug-class hit.

@@ -18,18 +18,18 @@
 void find_first_divisor_threshold(void)
 
 {
-  uint uVar1;
-  uint uVar2;
-  
-  uVar2 = 0;
-  uVar1 = 0;
+  uint shift_index;
+  uint matched_index;
+
+  matched_index = 0;
+  shift_index = 0;
   do {
-    if (999 < (uint)(0x2000 << ((byte)uVar1 & 0xf)) / 66000) {
-      uVar2 = uVar1 & 0xff;
+    if (999 < (uint)(0x2000 << ((byte)shift_index & 0xf)) / 66000) {
+      matched_index = shift_index & 0xff;
       break;
     }
-    uVar1 = uVar1 + 1;
-  } while ((int)uVar1 < 0xf);
-  set_low_nibble_of_byte(uVar2);
+    shift_index = shift_index + 1;
+  } while ((int)shift_index < 0xf);
+  set_low_nibble_of_byte(matched_index);
   return;
 }

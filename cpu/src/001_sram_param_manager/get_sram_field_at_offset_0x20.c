@@ -17,5 +17,7 @@
 uint32_t get_sram_field_at_offset_0x20(void)
 
 {
+  /* _DAT_800482d4 holds the base address of an SDRAM block; read the word at
+   * base + 0x20 (integer offset, not pointer-scaled). */
   return *(uint32_t *)(_DAT_800482d4/*SDRAM*/ + 0x20);
 }

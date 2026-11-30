@@ -15,18 +15,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fill_four_word_array(uint32_t *param_1)
+void fill_four_word_array(uint32_t *dest)
 
 {
-  uint32_t uVar1;
-  
-  uVar1 = get_value_from_struct_by_index(3);
-  *param_1 = uVar1;
-  uVar1 = get_value_from_struct_by_index(2);
-  param_1[1] = uVar1;
-  uVar1 = get_value_from_struct_by_index(1);
-  param_1[2] = uVar1;
-  uVar1 = get_value_from_struct_by_index(0);
-  param_1[3] = uVar1;
+  uint32_t value;
+
+  value = get_value_from_struct_by_index(3);
+  *dest = value;
+  value = get_value_from_struct_by_index(2);
+  dest[1] = value;
+  value = get_value_from_struct_by_index(1);
+  dest[2] = value;
+  value = get_value_from_struct_by_index(0);
+  dest[3] = value;
   return;
 }

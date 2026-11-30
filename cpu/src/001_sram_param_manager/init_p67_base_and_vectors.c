@@ -6,11 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void init_p67_base_and_vectors(void)
 
 {
+  /* P67 descriptor in SDRAM: base address followed by two interrupt-vector entry points */
   _DAT_800482dc/*SDRAM*/ = &LAB_100f1d00;
   _DAT_800482d8/*SDRAM*/ = &LAB_100f1ce4;
   _DAT_800482d4/*SDRAM*/ = 0x67000000/*P67*/;
