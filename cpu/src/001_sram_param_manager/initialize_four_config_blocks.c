@@ -20,9 +20,10 @@
 void initialize_four_config_blocks(void)
 
 {
+  /* Block at 0x640: offsets 0, 8, 12, 16 */
   _DAT_00000640 = 0x40;
   _DAT_00000680 = 0x5504400;
-  _DAT_00000600 = (uintptr_t)(&DAT_10000165/*ROM*/);
+  _DAT_00000600 = (uintptr_t)(&DAT_10000165/*ROM*/);  /* stores ROM address 0x10000165 as a data value */
   _DAT_00000648 = 0x40;
   _DAT_00000688 = 0x5504400;
   _DAT_00000608 = 0x20000165;

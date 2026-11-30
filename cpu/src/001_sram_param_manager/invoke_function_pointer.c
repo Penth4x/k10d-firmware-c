@@ -8,9 +8,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void invoke_function_pointer(uint32_t param_x0)
+void invoke_function_pointer(uint32_t unused)
 
 {
+  /* Call the function pointer stored in SDRAM at 0x800482dc.
+   * The argument is accepted but never used (matches original: no r4 reference). */
   (*_DAT_800482dc/*SDRAM*/)();
   return;
 }

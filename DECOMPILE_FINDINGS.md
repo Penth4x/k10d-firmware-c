@@ -1279,3 +1279,18 @@ All widths (`sth`/`lduh` = 16-bit) match `unsigned short *`. The `volatile` qual
 - none
 
 The three stores in the C map 1:1 to the disassembly: `st r1,@(r13,r12)` with `r13=8` → `0x800482dc = 0x100f1d00` (`&LAB_100f1d00`), `r13=4` → `0x800482d8 = 0x100f1ce4` (`&LAB_100f1ce4`), and the `ret:d` delay-slot `st r0,@r12` → `0x800482d4 = 0x67000000`. Widths (word `st`), offsets, values, and store order (dc, d8, d4) all agree; the fcc asm confirms the same three data stores. No bug-class hit.
+
+## init_state_and_wait_for_ready  (`cpu/src/001_sram_param_manager/init_state_and_wait_for_ready.c`)
+- [none] The decompiled C faithfully represents the original machine code. All 16 initial stores match in address and width (byte stores to 0x80048094/0x800480cc/0x800480cd, halfword store of 0x200 to 0x800480c0, word stores of 0 to 0x80048098/0x8004809c/0x800480ac-0x800480c8). The 102-iteration × 5-byte zeroing loop starting at 0x800480CE matches. The control flow (poll bit 13 until set, then branch on bit 16) and the return value (0xFFFFFFFF if bit 16 clear, else run_sequential_init_checks() result) are correct. The `set_bit_2_in_dat_800482d4_100f1d40(0)` call with r4=0 from its delay slot is correctly captured.
+
+## loop_call_helper_with_offset  (`cpu/src/001_sram_param_manager/loop_call_helper_with_offset.c`)
+- none
+
+The decompiled C faithfully represents the original machine code. I verified:
+- First call arguments (r4=param_1, r5=param_2, r6=param_3, r7=param_4) match
+- The `cmp2 #-1,r4` / `bne` pattern correctly renders as `== -1` check
+- The `bls:d` (unsigned ≤ 0) on param_2 correctly renders as `param_2 != 0` guard
+- Loop body: `check_and_apply_param_if_idle(r10, 1, r8)` with r10=param_1, r8=param_3 matches
+- Loop increments: r8 += 0x200 (param_3), r9 += 1 (counter), r10 += 1 (param_1 in delay slot, always executes) all match
+- Loop condition `cmp r11,r9` / `bc:d` (unsigned <) matches `uVar3 < param_2`
+- Return values: 0xffffffff on failure (via `ldi:8 #0xff` + `extsb`), 0 on success

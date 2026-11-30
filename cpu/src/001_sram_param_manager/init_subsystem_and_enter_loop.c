@@ -24,19 +24,19 @@
 uint32_t init_subsystem_and_enter_loop(void)
 
 {
-  int iVar1;
-  
-  iVar1 = check_bit6_after_call();
-  if ((iVar1 != 0) && (iVar1 = check_bit3_after_call(), iVar1 != 0)) {
+  int status;
+
+  status = check_bit6_after_call();
+  if ((status != 0) && (status = check_bit3_after_call(), status != 0)) {
     initialize_subsystem_modules();
     empty_stub_100f0086();
     _DAT_800042c0/*SDRAM*/ = 0x84000000/*SDRAM*/;
-    iVar1 = write_buffer_in_chunks_100f0a94(0x84000000/*SDRAM*/,0);
-    if ((iVar1 != 0) && (iVar1 = check_sram_block_magic(0), iVar1 != 0)) {
+    status = write_buffer_in_chunks_100f0a94(0x84000000/*SDRAM*/, 0);
+    if ((status != 0) && (status = check_sram_block_magic(0), status != 0)) {
       write_three_config_bytes_and_call_helper();
-      iVar1 = write_buffer_in_chunks_100f0a94(_DAT_800042c0/*SDRAM*/,1);
-      if ((iVar1 != 0) && (iVar1 = check_sram_block_magic(1), iVar1 != 0)) {
-        DAT_5000010e = DAT_5000010e | 1;
+      status = write_buffer_in_chunks_100f0a94(_DAT_800042c0/*SDRAM*/, 1);
+      if ((status != 0) && (status = check_sram_block_magic(1), status != 0)) {
+        DAT_5000010e |= 1;
         write_byte_and_call_helper_100f098c();
         write_byte_and_call_helper_100f09a6();
         wait_for_bit16_clear();

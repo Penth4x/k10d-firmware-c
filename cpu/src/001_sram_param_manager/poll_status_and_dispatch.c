@@ -17,36 +17,36 @@
 #include "globals.h"
 #include "funcs.h"
 
-int poll_status_and_dispatch(ushort *param_1)
+int poll_status_and_dispatch(ushort *state_out)
 
 {
-  int iVar1;
-  ushort uVar3;
-  uint uVar2;
-  char cVar4;
-  bool bVar5;
-  
-  iVar1 = check_status_bit_condition(1);
-  cVar4 = '\x01';
-  if (iVar1 == 0) {
+  int status;
+  ushort state_word;
+  uint poll_byte;
+  char loop_guard;
+  bool loop_again;
+
+  status = check_status_bit_condition(1);
+  loop_guard = 1;
+  if (status == 0) {
     store_value_at_dat_800482d4_offset_0x34(1);
   }
   else {
-    uVar3 = read_word_at_dat_offset_100f1f9e();
-    *param_1 = uVar3;
-    if ((uVar3 & 3) == 3) {
+    state_word = read_word_at_dat_offset_100f1f9e();
+    *state_out = state_word;
+    if ((state_word & 3) == 3) {
       call_four_init_helpers();
     }
     else {
-      dispatch_nine_bit_flags(*param_1);
+      dispatch_nine_bit_flags(*state_out);
     }
     do {
-      uVar2 = read_byte_at_offset_0x2f();
-      if ((uVar2 & 6) == 0) break;
-      bVar5 = cVar4 != '\0';
-      cVar4 = cVar4 + -1;
-    } while (bVar5);
+      poll_byte = read_byte_at_offset_0x2f();
+      if ((poll_byte & 6) == 0) break;
+      loop_again = (loop_guard != 0);
+      loop_guard = loop_guard - 1;
+    } while (loop_again);
   }
-  clear_two_bitmasks(1,0xf);
-  return iVar1;
+  clear_two_bitmasks(1, 0xf);
+  return status;
 }

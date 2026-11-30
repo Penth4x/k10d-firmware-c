@@ -15,31 +15,31 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t loop_call_helper_with_offset(uint param_1,uint param_2,int param_3,uint *param_4)
+uint32_t loop_call_helper_with_offset(uint start_index, uint count, int base_offset, uint *out_ptr)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  uint uVar3;
-  
-  iVar1 = validate_index_against_limit(param_1,param_2,param_3,param_4);
-  if (iVar1 == -1) {
-    uVar2 = 0xffffffff;
+  int ret;
+  uint32_t result;
+  uint iter;
+
+  ret = validate_index_against_limit(start_index, count, base_offset, out_ptr);
+  if (ret == -1) {
+    result = 0xffffffff;
   }
   else {
-    uVar3 = 0;
-    if (param_2 != 0) {
+    iter = 0;
+    if (count != 0) {
       do {
-        iVar1 = check_and_apply_param_if_idle(param_1,1,param_3);
-        if (iVar1 == -1) {
+        ret = check_and_apply_param_if_idle(start_index, 1, base_offset);
+        if (ret == -1) {
           return 0xffffffff;
         }
-        param_3 = param_3 + 0x200;
-        uVar3 = uVar3 + 1;
-        param_1 = param_1 + 1;
-      } while (uVar3 < param_2);
+        base_offset += 0x200;
+        iter++;
+        start_index++;
+      } while (iter < count);
     }
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
