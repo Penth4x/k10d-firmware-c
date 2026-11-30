@@ -14,49 +14,49 @@
 #include "globals.h"
 #include "funcs.h"
 
-void remove_node_from_queue(int param_1,uint32_t param_2,int param_3)
+void remove_node_from_queue(int tcb_array_base, uint32_t tcb_index, int requeue_flag)
 
 {
-  int iVar1;
-  short sVar2;
-  short sVar3;
-  short sVar4;
-  short *psVar5;
-  
-  iVar1 = ((uint16_t)param_2) * 0x44;
-  psVar5 = (short *)compute_tcb_array_offset(param_1,(uint)*(byte *)(iVar1 + 0x6a001c07));
-  if (psVar5 != (short *)0x0) {
-    sVar2 = *psVar5;
-    sVar3 = *(short *)(iVar1 + 0x6a001bea);
-    sVar4 = *(short *)(iVar1 + 0x6a001be8);
-    if (sVar4 == -1) {
-      psVar5[1] = sVar3;
+  int tcb_offset;
+  short old_next;
+  short prev_index;
+  short next_index;
+  short *node;
+
+  tcb_offset = ((uint16_t)tcb_index) * 0x44;
+  node = (short *)compute_tcb_array_offset(tcb_array_base, (uint)*(byte *)(tcb_offset + 0x6a001c07));
+  if (node != (short *)0x0) {
+    old_next = *node;
+    prev_index = *(short *)(tcb_offset + 0x6a001bea);
+    next_index = *(short *)(tcb_offset + 0x6a001be8);
+    if (next_index == -1) {
+      node[1] = prev_index;
     }
     else {
-      *(short *)(sVar4 * 0x44 + 0x6a001bea) = sVar3;
+      *(short *)(next_index * 0x44 + 0x6a001bea) = prev_index;
     }
-    if (sVar3 == -1) {
-      *psVar5 = sVar4;
-    }
-    else {
-      *(short *)(sVar3 * 0x44 + 0x6a001be8) = sVar4;
-    }
-    if (*(char *)(iVar1 + 0x6a001c06) == '\x02') {
-      ready_list_insert(((uint16_t)param_2));
-      sVar4 = *psVar5;
+    if (prev_index == -1) {
+      *node = next_index;
     }
     else {
-      if (param_3 == 1) {
-        insert_into_priority_queue(((uint16_t)param_2),psVar5);
+      *(short *)(prev_index * 0x44 + 0x6a001be8) = next_index;
+    }
+    if (*(char *)(tcb_offset + 0x6a001c06) == '\x02') {
+      ready_list_insert(((uint16_t)tcb_index));
+      next_index = *node;
+    }
+    else {
+      if (requeue_flag == 1) {
+        insert_into_priority_queue(((uint16_t)tcb_index), node);
       }
-      sVar4 = *psVar5;
+      next_index = *node;
     }
-    if ((sVar4 != sVar2) && (sVar4 != -1)) {
-      if (*(char *)(iVar1 + 0x6a001c07) == '\x0e') {
-        (*(code *)PTR_FUN_10011c84)(param_1);
+    if ((next_index != old_next) && (next_index != -1)) {
+      if (*(char *)(tcb_offset + 0x6a001c07) == '\x0e') {
+        (*(code *)PTR_FUN_10011c84)(tcb_array_base);
       }
-      else if (*(char *)(iVar1 + 0x6a001c07) == '\b') {
-        (*DAT_10011c80/*ROM*/)(param_1);
+      else if (*(char *)(tcb_offset + 0x6a001c07) == '\b') {
+        (*DAT_10011c80/*ROM*/)(tcb_array_base);
       }
     }
   }

@@ -16,7 +16,8 @@
 void reschedule_raise_dicr(void)
 
 {
-  /* Read the pointer stored at 0x10011c5c, then write byte 1 through it. */
-  *DAT_10011c5c/*ROM*/ = 1;
+  /* DAT_10011c5c (ROM) holds a pointer to the reschedule-request flag;
+   * set that flag to 1 to ask the scheduler to re-run. */
+  *DAT_10011c5c = 1;
   return;
 }

@@ -11,11 +11,6 @@ Per-function FINDINGS from the cleanup sweep (fcc-asm vs original disasm + besti
 ## process_state_0x3030009  (`cpu/src/005_shooting_mode_init/process_state_0x3030009.c`)
 - [none] The `mov r10,r4` at 0x10365b56 (loop body) and 0x10365b64 (r8==1 path) appear to save/restore the return value of `register_menu_item_with_limit` across the loop and into the post-loop call. The C code discards the return value in the loop and passes the literal `100` as the second argument in the `iVar2==1` path, while the assembly passes the saved `r10` (last loop-iteration return value) as the second argument to `register_menu_item_with_limit` at 0x10365b6c. This is a data-flow discrepancy in the decompilation of the `iVar2==1` branch: the C emits `register_menu_item_with_limit(0x80018060, 100)` but the asm emits `register_menu_item_with_limit(0x80018060, r10)` where `r10` is the return value from the last `register_menu_item_with_limit` call inside the loop (or `0x80018060` if the loop never executed). The `ldi:8 #0x64,r5` at 0x10365b6e (which the C maps to the `100` argument) is actually in the delay slot of the `call:d` at 0x10365b6c, meaning it sets up `r5=100` for the *next* call (`check_kernel_call_success_10459fea`), not for `register_menu_item_with_limit`. @ `register_menu_item_with_limit(0x80018060/*SDRAM*/,100)` vs `mov r10,r4 / call:d @r12 / ldi:8 #0x64,r5` (delay slot) -> the second argument to the post-loop `register_menu_item_with_limit` is the saved loop return value, not the constant 100; the 100 is the argument to the subsequent `check_kernel_call_success_10459fea` call.
 
-## reschedule_raise_dicr  (`cpu/src/000_rtos_kernel/reschedule_raise_dicr.c`)
-- none
-
-The C `*DAT_10011c5c = 1` (where `DAT_10011c5c` is a pointer-typed global) faithfully represents the assembly: `ldi:32 #0x10011c5c,r1` / `ld @r1,r1` loads the pointer from 0x10011c5c, then `stb r0,@r1` (in the `ret:d` delay slot) stores byte 1 through that pointer. The fcc output (`LDI:32 #_DAT_10011c5c,R12` / `LD @R12,R0` / `STB R1,@R0`) matches the original instruction-for-instruction in semantics. No bug-class hit.
-
 ## format_value_into_buffer  (`cpu/src/294_runtime_lib_fatfs_lens_update/format_value_into_buffer.c`)
 - [none] The 'n' conversion reads the character count from `*param_4` (a caller-supplied pointer to a counter) in the original (`ld @r7,r1` / `ld @r1,r1` at 0x10545d3c–0x10545d40), but the C reads it from the global `_DAT_80014a6c`. This is a decompiler artifact: the original compiler likely inlined a wrapper that passed `&counter` as param_4, and the decompiler resolved the pointer to the global. The observable behaviour (storing the formatted character count into the user's `int*` vararg) is identical, so this is not a semantic divergence.
 - [none] The `local_250[510]` buffer is placed at FP−0x250 in the C, exceeding the original 0x230-byte frame; the fcc compiler allocates ENTER #604 to accommodate it. The original buffer lives at FP−0x22C within its 560-byte frame. The buffer size (510) and all relative accesses are consistent, so this is a frame-layout difference, not a behavioural one.
@@ -1034,3 +1029,36 @@ The decompiler shifted the loop index from 0-based (asm: r13 = 0x28c2…0) to 1-
 
 ## link_node_into_list  (`cpu/src/000_rtos_kernel/link_node_into_list.c`)
 - [type] opaque object `param_1`: fields at 0x0, 0x4 dereferenced but no struct type; the 2-word structure `{node_ptr, next_ptr}` is a kernel list-node pair — recover from the RTOS kernel's list-node definition (callers pass `node` and `(int *)(puVar3 + 1)`, indicating a standard kernel list node whose offset-4 field is the next-pointer)
+
+## reschedule_raise_dicr  (`cpu/src/000_rtos_kernel/reschedule_raise_dicr.c`)
+- [none] original disassembly for `reschedule_raise_dicr @ 0x10011c4e2` is empty, so no C-vs-ground-truth comparison is possible; the C is internally consistent with the fcc asm it compiles to (`LDI:20 #_DAT_10011c5c,R12 / LD @R12,R0` = word-load the pointer, `LDI #1,R1 / RET:D / STB R1,@R0` = byte-store 1 through it) -> no divergence detectable; the single `*DAT_10011c5c = 1;` faithfully reproduces the pointer-deref + byte-write, and there is no multi-field opaque object to recover (one byte write, no offset soup).
+
+## return_constant_0x10  (`cpu/src/000_rtos_kernel/return_constant_0x10.c`)
+- none
+
+The original is a two-instruction stub: `bra:d 0x10011a1e` with delay slot `ldi:8 #0x10,r4` — i.e. set r4 = 0x10, then branch to the shared `ret` epilogue at 0x10011a1e (the 16 bytes in between are skipped by the branch, not executed). The C `return 0x10;` captures this exactly, and the fcc output (`RET:D` / delay-slot `LDI #16, R4`) sets r4 in the return's delay slot — same value, same side effects, same control flow. No width, offset, sign-extension, or arity issues; no pointer dereferences at all.
+
+## return_constant_0x100  (`cpu/src/000_rtos_kernel/return_constant_0x100.c`)
+- none
+
+The original is a two-instruction stub: `ldi:20 #0x100,r4` (r4 = 0x100, the return register) followed by `bra 0x10011a1e` — an unconditional (non-delayed) branch to a shared `ret` epilogue 0x1e bytes ahead, the standard pattern for a block of constant-returning stubs. No arguments, no memory accesses, no side effects, no delay-slot arg setup to misread. The decompiled `return 0x100;` (fcc: `LDI #256, R4 / RET`) is behaviour-equivalent: same value in r4, same return. No bug-class hit, no opaque object, no type to recover.
+
+## return_constant_0x20  (`cpu/src/000_rtos_kernel/return_constant_0x20.c`)
+- none
+
+The original is a two-instruction stub: `bra:d 0x10011a1e` with `ldi:8 #0x20,r4` in its delay slot — i.e. r4 is loaded with 0x20 *before* the delayed branch to the shared `ret` epilogue at 0x10011a1e. Net effect: return 0x20 in r4. The C `return 0x20;` captures this exactly, and the fcc output (`RET:D` with `LDI #32,R4` in the delay slot, 32 = 0x20) is behaviour-identical: the constant lands in r4 before the return in both. No memory accesses, no args, no control-flow divergence, no sign/extension issues.
+
+## return_constant_0x200  (`cpu/src/000_rtos_kernel/return_constant_0x200.c`)
+- none
+
+The original is `ldi:20 #0x200,r4` (load 0x200 into the return register) followed by `bra 0x10011a1e` (jump to a shared `ret` epilogue). The decompiled C `return 0x200;` and the fcc output (`LDI #512, R4` / `RET`) are behaviour-identical: same constant, same return register, no memory accesses, no side effects. No bug-class hits, no opaque types, no pointer arithmetic.
+
+## return_constant_0x40  (`cpu/src/000_rtos_kernel/return_constant_0x40.c`)
+- none
+
+The original is a two-instruction constant-return: the delay slot of `bra:d 0x10011a1e` loads `r4 = 0x40` (`ldi:8 #0x40,r4`), then control transfers to the shared return epilogue at `0x10011a1e`. fcc renders the decompiled C as `RET:D` with delay slot `LDI #64,R4` — i.e. `r4 = 0x40` then return. Both set the return register `r4` to `0x40` (8-bit immediate, fits, no width mismatch) and then return; no arguments are read on either side. The C `return 0x40;` is behaviour-equivalent to the machine code. No bug-class hit, no opaque object, no sign/extension or stride issue.
+
+## return_constant_0x4000  (`cpu/src/000_rtos_kernel/return_constant_0x4000.c`)
+- none
+
+The original is `ldi:20 #0x4000,r4` (load the return value into `r4`, the ABI return register) followed by `bra 0x10011a1e` — an unconditional branch to a shared return/epilogue point, not a data operation. The decompiled `return 0x4000;` captures both the value and the return; fcc's `LDI #16384,R4 / RET` is the same behaviour with an inline `ret` instead of the shared-epilogue `bra`. That is a benign idiom/peephole difference (per the fcc-vs-original guidance), not a semantic divergence. No pointer math, no struct access, no loops, no calls — none of the B-NN classes can fire on a one-line constant return.

@@ -7,29 +7,30 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t remove_node_from_timeout_queue_1000e46c(int param_1)
-
+uint32_t remove_node_from_timeout_queue_1000e46c(int node_index)
 {
-  int iVar1;
-  int iVar2;
-  uint32_t uVar3;
-  
-  if ((param_1 < 1) || (DAT_10011d38/*ROM*/ < param_1)) {
-    uVar3 = E_ID;
+  int node_byte_offset;
+  int node_addr;
+  int prev_ptr;
+  uint32_t result;
+
+  if ((node_index < 1) || (DAT_10011d38/*ROM*/ < node_index)) {
+    result = E_ID;
   }
   else {
-    iVar1 = (short)param_1 * 0x1c;
-    iVar2 = DAT_10011cf4/*ROM*/ + iVar1;
-    if (*(int *)(iVar2 + -0x1c) == 0) {
-      uVar3 = E_NOEXS;
+    node_byte_offset = (short)node_index * 0x1c;
+    node_addr = DAT_10011cf4/*ROM*/ + node_byte_offset;
+    prev_ptr = *(int *)(node_addr + -0x1c);
+    if (prev_ptr == 0) {
+      result = E_NOEXS;
     }
     else {
-      if (*(int *)(iVar2 + -0x1c) != iVar2 + -0x1c) {
-        insert_into_timeout_queue_10011644((int *)(iVar2 + -0x1c));
+      if (prev_ptr != node_addr + -0x1c) {
+        insert_into_timeout_queue_10011644((int *)(node_addr + -0x1c));
       }
-      *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar1 + -0x1c) = 0;
-      uVar3 = 0;
+      *(uint32_t *)(DAT_10011cf4/*ROM*/ + node_byte_offset + -0x1c) = 0;
+      result = 0;
     }
   }
-  return uVar3;
+  return result;
 }
