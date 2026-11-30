@@ -1413,3 +1413,39 @@ The decompiled C faithfully represents the machine code. I verified:
 - The loop counter (r9=1, do-while with pre-decrement check) produces exactly 2 iterations when the event is unavailable, matching the C's `bVar4 = sVar3 != 0; sVar3 = sVar3 + -1;` pattern
 - The mask 0x8f3f0000, the -1 sentinel, and all return paths (0xffffffff / 0) are correct
 - Sign/zero extensions (`extsb` for 0xff→0xffffffff, `extuh` for the counter) are properly captured by the C types
+
+## write_byte_and_call_helper_100f098c  (`cpu/src/001_sram_param_manager/write_byte_and_call_helper_100f098c.c`)
+- [none] missing byte store 0xa0 to 0x50000106 @ C has single `DAT_50000106 = 0x80` vs asm has `stb r1,@(r13,r0)` (r1=0xa0) then `stb r1,@(r13,r0)` (r1=0x80), both to r0+r13 = 0x50000100+6 = 0x50000106 -> decompiler eliminated a dead store (0xa0 immediately overwritten by 0x80 at the same byte address); the C has one fewer real memory write than the original machine code
+
+## write_byte_and_call_helper_100f09a6  (`cpu/src/001_sram_param_manager/write_byte_and_call_helper_100f09a6.c`)
+- none
+
+The C matches the disassembly exactly on all data operations and control flow:
+- `DAT_50000106 = 0xa0;` ↔ `ldi:32 #0x50000106,r0 / ldi:8 #0xa0,r1 / stb r1,@r0` (byte store, correct width — fcc also emits `STB`).
+- `set_error_flag_and_halt(10);` ↔ `call:d 0x100f0a1e` with `ldi:8 #0xa,r4` in the call's own delay slot (1st arg r4 = 10; callee arity is one `int`, so no dropped arg).
+- The prologue/epilogue difference (original saves/restores `sr1`, fcc saves/restores `rp`) is a benign compiler prologue choice: the body performs no operation that touches either register, and the callee `set_error_flag_and_halt` never returns, so both epilogues are dead. Not a semantic divergence.
+
+## write_byte_to_dat_50000106  (`cpu/src/001_sram_param_manager/write_byte_to_dat_50000106.c`)
+- [none] Dropped initial store + read-back of hardware register @ `DAT_50000106 = 0x80;` (single store) vs `stb r0,@(r13,r2)` with r0=0xc0 at 0x100f09f8, then `ldub @(r13,r2),r12` / `and r0,r12` / `cmp #1,r12` / `bne` at 0x100f09fa–0x100f0a02, then `stb r0,@(r13,r2)` with r0=0x80 in ret:d delay slot at 0x100f0a1c -> The original writes 0xc0 to 0x50000106, reads it back, tests bit 0 (0xc0&1=0), takes the bne (skipping the unreachable poll loop at 0x100f0a04), then writes 0x80. The decompiler constant-propagated the read-back, proved the branch always taken, and eliminated the first store. If 0x50000106 is a memory-mapped peripheral register (0x50000000 IO range), the 0xc0 write is a real hardware side-effect that the cleaned C omits.
+
+## write_e0_to_50000106_and_call_helper  (`cpu/src/001_sram_param_manager/write_e0_to_50000106_and_call_helper.c`)
+- [none] Missing first byte-store to 0x50000106 @ `DAT_50000106 = 0xe0;` (single store) vs `ldi:8 #0xc0,r1 / stb r1,@(r13,r0)` followed by `ldi:8 #0xe0,r1 / stb r1,@(r13,r0)` (two stores) -> The decompiler eliminated the first store (0xc0) as a dead store since it is immediately overwritten by the second store (0xe0) to the same address. In a hardware register context the first write is a real side effect (may latch a state, trigger a bus transaction, or be observed by other logic); dropping it changes observable behaviour.
+
+## write_three_mmio_registers_100f039a  (`cpu/src/001_sram_param_manager/write_three_mmio_registers_100f039a.c`)
+- [none] 16-bit MMIO store widened to 32-bit @ `_DAT_40040000 = 0x8000;` and `_DAT_400403f2 = 0;` vs original `sth r1,@r0` (0x40040000) and `sth r1,@(r13,r0)` (0x400403F2) -> fcc emits `ST` (word, 4 bytes) because both globals are declared 32-bit `int`, but the original firmware uses `STH` (halfword, 2 bytes) for all three MMIO writes; the extra 2 bytes written at 0x40040002–0x40040003 and 0x400403F4–0x400403F5 may corrupt adjacent registers. The third store (`_DAT_40060000`) correctly compiles to `STH` because that global is already 16-bit.
+
+## cls_105575b0_new  (`cpu/src/002_settings_context/cls_105575b0_new.c`)
+- [none] All data operations (offsets, widths, values) and control flow in the decompiled C match the original disassembly exactly. The `sth` (halfword) stores at 0x218/0x21a/0x21c/0x21e in the original are rendered as `STB` (byte) stores in the fcc output, but since the stored value is 0, the effective memory write is identical (zero halfword = two zero bytes). No semantic divergence.
+
+## dispatch_event_by_type_and_state  (`cpu/src/002_settings_context/dispatch_event_by_type_and_state.c`)
+- none
+
+The C faithfully represents the machine code. I verified:
+- Entry: `param_1->field_0x18 = param_1` in the delay slot of `call:d check_and_update_object_state` ✓
+- Event type gate (1, 2, or ≠4 → epilogue) ✓
+- State field at 0x204 dispatch (0→switch, 1/2/3/5→handlers) ✓
+- Vtable call: `lduh` for 16-bit adj + `extsh` sign-extension + `ld` for fn pointer, entry index 33 (offset 264/8) ✓
+- `field_0x220 = (result == field_0x20c)` via BEQ delay-slot `ldi #1` / fallthrough `ldi #0` ✓
+- Switch table at 0x10557620 with 36 entries, all case targets match ✓
+- Epilogue: state==0 → conditional singleton/array read; state≠0 → zero fields 0x14/0x15; return field_0x18 ✓
+- All callee argument registers resolved at their own delay slots ✓

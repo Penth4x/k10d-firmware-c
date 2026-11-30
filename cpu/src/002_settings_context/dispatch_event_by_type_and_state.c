@@ -22,58 +22,58 @@
 
 /* WARNING: Type propagation algorithm not settling */
 
-uint32_t dispatch_event_by_type_and_state(cls_105575b0 *param_1,int *param_2)
+uint32_t dispatch_event_by_type_and_state(cls_105575b0 *obj, int *event)
 
 {
   int iVar1;
   uint32_t uVar2;
   uint32_t uVar3;
   int iVar4;
-  
-  param_1->field_0x18 = (uint32_t)(param_1);
-  check_and_update_object_state((void *)(uint32_t)param_1);
-  iVar1 = *param_2;
+
+  obj->field_0x18 = (uint32_t)(obj);
+  check_and_update_object_state((void *)(uint32_t)obj);
+  iVar1 = *event;
   if (((iVar1 == 1) || (iVar1 == 2)) || (iVar1 != 4)) goto LAB_10363492;
-  iVar1 = param_1->field_0x204;
+  iVar1 = obj->field_0x204;
   if (iVar1 != 0) {
     if (iVar1 == 1) {
-      if (param_2[1] == 0xc) {
-        init_object_and_call_virtual_slot_10364ba6((void*)(param_1));
+      if (event[1] == 0xc) {
+        init_object_and_call_virtual_slot_10364ba6((void *)(obj));
         goto LAB_10363492;
       }
-      if (param_2[1] != 0x11) goto LAB_10363492;
-      iVar4 = param_1->field_0x20c;
-      iVar1 = *(int *)param_1->field_0x70;
-      iVar1 = (((vtbl_entry*)(iVar1))[33].fn)
-                        ((int)param_1->field_0x70 + (int)((vtbl_entry*)(iVar1))[33].adj);
-      param_1->field_0x220 = iVar4 == iVar1;
-      iVar1 = process_event_and_update_state_103652c6((int *)param_1);
+      if (event[1] != 0x11) goto LAB_10363492;
+      iVar4 = obj->field_0x20c;
+      iVar1 = *(int *)obj->field_0x70;
+      iVar1 = (((vtbl_entry *)(iVar1))[33].fn)
+                        ((int)obj->field_0x70 + (int)((vtbl_entry *)(iVar1))[33].adj);
+      obj->field_0x220 = iVar4 == iVar1;
+      iVar1 = process_event_and_update_state_103652c6((int *)obj);
       goto joined_r0x103633e6;
     }
     if (iVar1 == 2) {
-      iVar1 = param_2[1];
+      iVar1 = event[1];
       if (((iVar1 == 0xc) || (iVar1 == 0x27)) || (iVar1 == 0x28)) {
-        read_two_words_from_buffer((int)param_1);
-        reset_field_and_call_virtual_slot(param_1);
+        read_two_words_from_buffer((int)obj);
+        reset_field_and_call_virtual_slot(obj);
         goto LAB_10363492;
       }
       if (iVar1 != 0x11) goto LAB_10363492;
-      iVar1 = process_short_value_change((void*)(param_1));
+      iVar1 = process_short_value_change((void *)(obj));
       goto joined_r0x103633e6;
     }
     if (iVar1 != 3) {
-      if ((iVar1 != 5) || (param_2[1] != 0x11)) goto LAB_10363492;
+      if ((iVar1 != 5) || (event[1] != 0x11)) goto LAB_10363492;
       goto code_r0x1036347c;
     }
-    if (param_2[1] == 0xc) {
-      reset_field_and_call_virtual_slot(param_1);
+    if (event[1] == 0xc) {
+      reset_field_and_call_virtual_slot(obj);
       goto LAB_10363492;
     }
-    if (param_2[1] != 0x11) goto LAB_10363492;
-    uVar2 = (uint32_t)(process_sensor_readout_cycle_10363d4c(param_1));
+    if (event[1] != 0x11) goto LAB_10363492;
+    uVar2 = (uint32_t)(process_sensor_readout_cycle_10363d4c(obj));
     goto LAB_10363490;
   }
-  switch(param_2[1]) {
+  switch(event[1]) {
   case 5:
   case 9:
 code_r0x1036347c:
@@ -104,66 +104,66 @@ code_r0x1036347c:
   case 0x24:
     break;
   case 0xc:
-    param_1->field_0x15 = 1;
+    obj->field_0x15 = 1;
     break;
   case 0xd:
-    iVar1 = dispatch_event_by_type_103642ca(param_1,3);
+    iVar1 = dispatch_event_by_type_103642ca(obj, 3);
     goto joined_r0x10363314;
   case 0xe:
-    iVar1 = dispatch_event_by_type_103642ca(param_1,2);
+    iVar1 = dispatch_event_by_type_103642ca(obj, 2);
     goto joined_r0x103633e6;
   case 0xf:
-    iVar1 = dispatch_event_by_type_103642ca(param_1,1);
+    iVar1 = dispatch_event_by_type_103642ca(obj, 1);
     goto joined_r0x103633e6;
   case 0x10:
-    iVar1 = dispatch_event_by_type_103642ca(param_1,0);
+    iVar1 = dispatch_event_by_type_103642ca(obj, 0);
     goto joined_r0x103633e6;
   case 0x11:
-    iVar1 = process_short_value_change((void*)(param_1));
+    iVar1 = process_short_value_change((void *)(obj));
 joined_r0x10363314:
     if (iVar1 != 0) break;
     goto LAB_1036342e;
   case 0x18:
-    set_flags_and_call_virtual_slot((void*)(param_1));
+    set_flags_and_call_virtual_slot((void *)(obj));
     break;
   case 0x19:
-    if (param_1->field_0x21e != 0) {
-      set_state_and_init_subobject(param_1);
+    if (obj->field_0x21e != 0) {
+      set_state_and_init_subobject(obj);
     }
     break;
   case 0x25:
-    iVar1 = dispatch_event_by_type_103642ca(param_1,5);
+    iVar1 = dispatch_event_by_type_103642ca(obj, 5);
     goto joined_r0x103633e6;
   case 0x26:
-    iVar1 = dispatch_event_by_type_103642ca(param_1,4);
+    iVar1 = dispatch_event_by_type_103642ca(obj, 4);
 joined_r0x103633e6:
     if (iVar1 == 0) {
 LAB_1036342e:
       uVar2 = get_or_create_singleton_object_1036c796();
       uVar3 = 1;
 LAB_10363280:
-      uVar2 = read_array_element_bounded(uVar2,uVar3);
+      uVar2 = read_array_element_bounded(uVar2, uVar3);
 LAB_10363490:
-      param_1->field_0x18 = uVar2;
+      obj->field_0x18 = uVar2;
     }
     break;
   case 0x27:
   case 0x28:
-    dispatch_mode_transition_10364bdc(param_1);
+    dispatch_mode_transition_10364bdc(obj);
     break;
   default:
   }
 LAB_10363492:
-  if (param_1->field_0x204 == 0) {
-    if (param_1->field_0x15 != '\0') {
+  if (obj->field_0x204 == 0) {
+    if (obj->field_0x15 != '\0') {
       uVar2 = get_or_create_singleton_object_1036c796();
-      uVar2 = read_array_element_bounded(uVar2,3);
-      param_1->field_0x18 = uVar2;
+      uVar2 = read_array_element_bounded(uVar2, 3);
+      obj->field_0x18 = uVar2;
     }
   }
   else {
-    param_1->field_0x14 = 0;
-    param_1->field_0x15 = 0;
+    obj->field_0x14 = 0;
+    obj->field_0x15 = 0;
   }
-  return param_1->field_0x18;
+  return obj->field_0x18;
 }
