@@ -16,27 +16,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-int retry_virtual_call_five_times_10365fd6(int param_1,int param_2,uint32_t param_3,int param_4,uint32_t param_5)
+int retry_virtual_call_five_times_10365fd6(int handler_ctx, int handler_arg2, uint32_t handler_arg3,
+                                           cls_105576e0 *obj, uint32_t handler_arg5)
 
 {
-  int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  int *piVar3;
-  uint8_t auStack_24 [4];
-  
-  piVar3 = (int *)auStack_24;
-  iVar2 = 0;
+  int handler_ret;
+  int attempt;
+
+  attempt = 0;
   do {
-    (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].fn)
-              (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].adj + param_4);
-    *piVar3 = param_5;
-    iVar1 = call_handler_with_two_args((void *)param_1,param_2,param_3,param_4,*piVar3);
-    if (iVar1 != 3) break;
-    iVar2 = iVar2 + 1;
-  } while (iVar2 < 5);
-  if (iVar1 == 3) {
-    iVar1 = 0;
+    /* Virtual call: vtable at obj->field_0x14, entry [2] (offset 0x10),
+       16-bit signed this-adjustment */
+    ((vtbl_entry *)obj->field_0x14)[2].fn(
+        (int)((vtbl_entry *)obj->field_0x14)[2].adj + (int)obj);
+    handler_ret = call_handler_with_two_args((void *)handler_ctx, handler_arg2,
+                                             handler_arg3, (int)obj, handler_arg5);
+    if (handler_ret != 3) break;
+    attempt++;
+  } while (attempt < 5);
+  if (handler_ret == 3) {
+    handler_ret = 0;
   }
-  return iVar1;
+  return handler_ret;
 }

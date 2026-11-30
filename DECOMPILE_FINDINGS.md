@@ -1540,3 +1540,12 @@ The original is a single `ret` (0x10365cb0: `9720`). The decompiled C is a `void
 ## configure_subobject_with_state  (`cpu/src/006_menu_state_manager/configure_subobject_with_state.c`)
 - [type] opaque object `param_1`: fields at 0x70 (word load → pointer), 0x18 (pointer arithmetic base) dereferenced; the pointer at +0x70 is then dereferenced at +4 and +6 (halfword loads). The known type `cls_10558b34` has `_pad_0xc[0x18]` covering offset 0x70, so no named field exists. Recovery: inspect the caller `initialize_device_context(cls_105576e0 *ctx)` — the object passed as `param_1` is a sub-object of `cls_105576e0`; the struct at +0x70 holds a pointer to a 2-word record (two uint16_t menu-item IDs). If `cls_105576e0` is recovered, its field at the offset corresponding to this sub-object will name the type.
 - none (no B-NN bug-class divergence found; all call arguments, widths, offsets, and control flow match between C and disasm)
+
+## dispatch_object_event_by_type_10366586  (`cpu/src/006_menu_state_manager/dispatch_object_event_by_type_10366586.c`)
+- [B-12s] byte value stored to uint32_t struct field @ `param_1->field_0x494 = 1;` vs `stb r0,@(r13,r8)` (8-bit store at offset 0x494) -> C emits a 32-bit `st` zeroing bytes 0x495–0x497 that the original leaves untouched; the struct declares `uint32_t field_0x494` but the firmware writes only 1 byte there.
+
+## init_object_with_two_ids_10365d30  (`cpu/src/006_menu_state_manager/init_object_with_two_ids_10365d30.c`)
+- [none] 5th argument to `register_and_select_menu_items_1038c638` is `1` in C but `0` in asm @ `register_and_select_menu_items_1038c638(0x80018060,0x14,0,0,1)` vs delay-slot `ldi:8 #0x0,r7` @ 0x10365d58 (r7=0 is the 5th arg) -> decompiler fabricated constant 1, likely confused with the `ldi:8 #0x1,r0` / `stb r0,@(r13,r15)` stack-store sequence that precedes the call; the actual r7 value at the call's own delay slot is 0.
+
+## retry_operation_five_times_1036602e  (`cpu/src/006_menu_state_manager/retry_operation_five_times_1036602e.c`)
+- [type] opaque object `param_1`: no fields dereferenced in this function (passed through as a pointer to `dispatch_event_with_payload_1036b92c`); the known type `cls_105576e0 *` from the caller `initialize_device_context` is sufficient for retyping the parameter — no further recovery needed.

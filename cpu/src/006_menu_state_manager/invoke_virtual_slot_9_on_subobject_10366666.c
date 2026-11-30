@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_9_on_subobject_10366666(cls_105577f8 *param_1)
-
+void invoke_virtual_slot_9_on_subobject_10366666(cls_105577f8 *obj)
 {
-  (((vtbl_entry*)(param_1->field_0x20))[9].fn)
-            ((int)&param_1->field_0x20 + (int)((vtbl_entry*)(param_1->field_0x20))[9].adj);
-  return;
+    vtbl_entry *vtbl = (vtbl_entry *)obj->field_0x20;
+    /* vtable this-adjustment: subobject base + signed 16-bit offset from entry[9] */
+    int this_ptr = (int)&obj->field_0x20 + (int)vtbl[9].adj;
+    vtbl[9].fn(this_ptr);
 }

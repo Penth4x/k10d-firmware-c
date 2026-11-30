@@ -19,16 +19,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_substructure(void *param_1)
+void init_object_substructure(cls_10558b34 *obj)
 
 {
-  cls_10558b34 *pcVar1;
-  
-  *(uint32_t *)((int)param_1 + 0x14) = 0;
-  pcVar1 = (cls_10558b34 *)((int)param_1 + 0x18);
-  register_ten_menu_items_1037bee4((int)pcVar1,(uint)*(byte *)((int)param_1 + 0x80));
-  register_two_menu_items_1037bc0e(pcVar1);
+  cls_10558b34 *sub_struct;
+
+  *(uint32_t *)((uint8_t *)obj + 0x14) = 0;
+  sub_struct = (cls_10558b34 *)((uint8_t *)obj + 0x18);
+  register_ten_menu_items_1037bee4((int)sub_struct, *(uint8_t *)((uint8_t *)obj + 0x80));
+  register_two_menu_items_1037bc0e(sub_struct);
   call_helper_on_struct_field_1036c46c();
-  call_helper_on_struct_field_1036c41a(param_1,pcVar1,1);
-  return;
+  call_helper_on_struct_field_1036c41a(obj, sub_struct, 1);
 }
