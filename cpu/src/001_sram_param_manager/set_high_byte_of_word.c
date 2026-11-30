@@ -8,9 +8,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_high_byte_of_word(short param_1)
+void set_high_byte_of_word(short high_byte)
 
 {
-  *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) = *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) & 0xff | param_1 << 8;
+  uint32_t base = *(uint32_t *)_DAT_800482d4/*SDRAM*/;  /* ld @r12,r1 : pointer word */
+  ushort *reg = (ushort *)(base + 0x2c);                /* lduh/sth @(r13,r1) */
+  *reg = *reg & 0xff | high_byte << 8;
   return;
 }

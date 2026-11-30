@@ -10,24 +10,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag_and_halt(int param_1)
+void set_flag_and_halt(int ack_count)
 
 {
-  volatile unsigned short *reg58 = (volatile unsigned short *)0x58;
-  volatile unsigned short *reg5e = (volatile unsigned short *)0x5e;
-  int i;
+  volatile unsigned short *cmd_reg    = (volatile unsigned short *)0x58;
+  volatile unsigned short *status_reg = (volatile unsigned short *)0x5e;
+  int ack_iter;
 
-  if (param_1 == 0) {
+  if (ack_count == 0) {
     return;
   }
-  *reg5e = 0;
-  *reg58 = 0x80e;
-  *reg5e = 0x813;
-  for (i = 0; i < param_1; i++) {
-    while ((*reg5e & 4) == 0) {
-      /* wait for coprocessor ack (bit 2 of 0x5e) */
+  *status_reg = 0;
+  *cmd_reg    = 0x80e;
+  *status_reg = 0x813;
+  for (ack_iter = 0; ack_iter < ack_count; ack_iter++) {
+    while ((*status_reg & 4) == 0) {
+      /* spin until coprocessor sets ack bit 2 in 0x5e */
     }
-    *reg5e = (unsigned short)(*reg5e & 0xfffb);  /* consume the ack */
+    *status_reg = (unsigned short)(*status_reg & 0xfffb); /* clear ack bit 2 */
   }
-  *reg5e = 0;
+  *status_reg = 0;
 }

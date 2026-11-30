@@ -1342,3 +1342,21 @@ The decompiled C `*(uint16_t *)(_DAT_800482d4 + 0x36)` correctly represents the 
 
 ## set_bit_2_in_dat_800482d4_100f1d40  (`cpu/src/001_sram_param_manager/set_bit_2_in_dat_800482d4_100f1d40.c`)
 - [type] opaque object `_DAT_800482d4`: the 32-bit word at DAT_800482d4 is a base pointer; a 16-bit field at base+0x2c is read and written, but no struct type is known for the pointee. Recovery: collect all offsets dereferenced through this same base pointer across unit `001_sram_param_manager` (callers pass 0/1 to toggle one bit, so 0x2c is a flags/status word in a param-manager control block); the union of those offsets defines the struct layout.
+
+## set_flag_and_halt  (`cpu/src/001_sram_param_manager/set_flag_and_halt.c`)
+- none
+
+The C faithfully reproduces every data operation and control-flow path in the original:
+- `param_1 == 0` early-return matches `cmp #0,r4 / beq ret`.
+- The three halfword stores (0→0x5e, 0x80e→0x58, 0x813→0x5e) match the `sth` sequence.
+- The outer `for` loop with unsigned `i < param_1` matches `r3` counter + `cmp r4,r3 / bc:d` (unsigned less-than).
+- The inner `while ((*reg5e & 4) == 0)` busy-wait matches the `lduh / and #4 / beq` spin at 0x100f1c92.
+- The ack-consume `*reg5e = *reg5e & 0xfffb` matches `lduh / and r5(=0xfffffffb) / sth` in the delay slot of `bc:d`.
+- The trailing `*reg5e = 0` matches the `sth r2(=0),@(r13,r1)` at 0x100f1caa.
+- The `bls:d` guard at 0x100f1c80 (skip loop if param_1 ≤ 0 unsigned) is subsumed by the `for` loop condition; both paths converge on the same final store.
+
+The note's B-7 warning ("decompiler collapsed the ack poll into `__halt()`") does not apply to this hand-curated C — the busy-wait loop is present and correct.
+
+## set_high_byte_of_word  (`cpu/src/001_sram_param_manager/set_high_byte_of_word.c`)
+- [none] Missing pointer indirection (dropped 32-bit `ld`): C `*(ushort *)(_DAT_800482d4 + 0x2c)` @ the single halfword access vs asm `ld @r12,r1` (r12=0x800482d4) then `lduh @(r13,r1),r0` / `sth r0,@(r13,r1)` @ 0x100f1dbc–0x100f1dcc → the original first loads the 32-bit word at 0x800482d4 (a pointer) and uses that value + 0x2c as the halfword address; the C treats 0x800482d4 as the base directly, so it reads/writes a different location and emits one `ld` instead of two. (This is the divergence the gate flagged: data `ld` original=2 vs mine=1.)
+- [none] Missing `extub` (byte zero-extension) on the parameter before the left-shift: C `high_byte << 8` vs asm `extub r4` / `lsl #8,r4` @ 0x100f1dbe–0x100f1dc0 → the original masks param_1 to its low 8 bits before shifting; the C does not. For param_1 with bit 15 set (negative shorts / ≥ 0x8000) the C's sign-extended shift differs. Latent in practice (sole caller passes `selected_bit`, 0–7), but not a faithful transcription.

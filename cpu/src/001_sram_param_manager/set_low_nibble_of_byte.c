@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_low_nibble_of_byte(byte param_1)
-
+void set_low_nibble_of_byte(byte low_nibble)
 {
-  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2e) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2e) & 0xf0 | param_1 & 0xf;
-  return;
+  /* _DAT_800482d4 holds a base pointer; the target byte is at offset 0x2e.
+   * Preserve the high nibble, replace the low nibble with (low_nibble & 0xf). */
+  *(byte *)(_DAT_800482d4 + 0x2e) =
+      (*(byte *)(_DAT_800482d4 + 0x2e) & 0xf0) | (low_nibble & 0xf);
 }

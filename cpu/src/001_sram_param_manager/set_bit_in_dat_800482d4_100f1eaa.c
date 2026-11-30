@@ -15,9 +15,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit_in_dat_800482d4_100f1eaa(byte param_1)
+void set_bit_in_dat_800482d4_100f1eaa(byte flag_value)
 
 {
-  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) & 0xfe | param_1 & 1;
+  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) & 0xfe | flag_value & 1;
   return;
 }

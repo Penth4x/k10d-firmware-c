@@ -11,25 +11,25 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_error_flag_and_halt(int param_1)
+void set_error_flag_and_halt(int ack_count)
 
 {
-  volatile unsigned short *reg48 = (volatile unsigned short *)0x48;
-  volatile unsigned short *reg4e = (volatile unsigned short *)0x4e;
-  int i;
+  volatile unsigned short *mailbox_reg = (volatile unsigned short *)0x48;
+  volatile unsigned short *status_reg  = (volatile unsigned short *)0x4e;
+  int ack_idx;
 
-  if (param_1 == 0) {
+  if (ack_count == 0) {
     return;
   }
-  *reg4e = 0;
-  *reg48 = 0x80d;
-  *reg4e = 0x813;
-  /* param_1 < 0 falls straight through to the final clear (the loop body never runs). */
-  for (i = 0; i < param_1; i++) {
-    while ((*reg4e & 4) == 0) {
+  *status_reg  = 0;
+  *mailbox_reg = 0x80d;
+  *status_reg  = 0x813;
+  /* ack_count < 0 falls straight through to the final clear (the loop body never runs). */
+  for (ack_idx = 0; ack_idx < ack_count; ack_idx++) {
+    while ((*status_reg & 4) == 0) {
       /* spin until the coprocessor sets the ack bit (vec31 IRQ handler) */
     }
-    *reg4e = (unsigned short)(*reg4e & 0xfffb);  /* consume the ack */
+    *status_reg = (unsigned short)(*status_reg & 0xfffb);  /* consume the ack */
   }
-  *reg4e = 0;
+  *status_reg = 0;
 }

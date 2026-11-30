@@ -15,14 +15,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_two_register_bits(ushort param_1,ushort param_2)
+void set_two_register_bits(ushort mask_a, ushort mask_b)
 
 {
-  ushort uVar1;
-  
-  uVar1 = read_word_at_dat_offset_100f1f90();
-  store_word_at_dat_offset_100f1f82(uVar1 | param_1);
-  uVar1 = read_word_at_dat_offset_100f1fc8();
-  store_word_at_dat_offset_100f1fba(uVar1 | param_2);
+  ushort reg_value;
+
+  reg_value = read_word_at_dat_offset_100f1f90();
+  store_word_at_dat_offset_100f1f82(reg_value | mask_a);
+  reg_value = read_word_at_dat_offset_100f1fc8();
+  store_word_at_dat_offset_100f1fba(reg_value | mask_b);
   return;
 }

@@ -12,6 +12,7 @@ void set_flag_from_state_bit(void)
 
 {
   DAT_800480cc/*SDRAM*/ = 2;
+  /* bit 18 of the state word: if clear, clear the flag */
   if (((_DAT_800480c4/*SDRAM*/ & 0xfffff) >> 0x10 & 4) == 0) {
     DAT_800480cc/*SDRAM*/ = 0;
   }

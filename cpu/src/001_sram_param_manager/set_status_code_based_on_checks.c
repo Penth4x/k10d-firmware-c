@@ -17,28 +17,28 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_status_code_based_on_checks(int param_1)
+void set_status_code_based_on_checks(int enable_status_check)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
+  int check_result;
+  uint32_t status_code;
+
   set_bit_2_in_dat_800482d4_100f1d40(0);
   set_bit_in_dat_800482d4_100f1d5e(0);
-  if (param_1 == 1) {
+  if (enable_status_check == 1) {
     set_bits_1_to_3_of_byte(0);
-    iVar1 = test_bit_10_of_dat_800482d4();
-    if (iVar1 == 0) {
-      iVar1 = test_bit_in_dat_800482d4();
-      uVar2 = 6;
-      if (iVar1 == 0) {
-        uVar2 = 7;
+    check_result = test_bit_10_of_dat_800482d4();
+    if (check_result == 0) {
+      check_result = test_bit_in_dat_800482d4();
+      status_code = 6;
+      if (check_result == 0) {
+        status_code = 7;
       }
     }
     else {
-      uVar2 = 5;
+      status_code = 5;
     }
-    set_bits_1_to_3_of_byte(uVar2);
+    set_bits_1_to_3_of_byte(status_code);
     set_bit_in_dat_800482d4_100f1d5e(1);
   }
   return;

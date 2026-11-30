@@ -8,9 +8,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_halfword_at_dat_offset(uint16_t param_1)
-
+void store_halfword_at_dat_offset(uint16_t value)
 {
-  *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0x32) = param_1;
-  return;
+    /* _DAT_800482d4 holds a base pointer; store the halfword at offset 0x32 from it */
+    *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0x32) = value;
+    return;
 }
