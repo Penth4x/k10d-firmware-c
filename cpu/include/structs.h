@@ -88,7 +88,7 @@ typedef struct cls_105577f8 {
   uint8_t _pad_0x70[0x210];
   uint32_t field_0x280;
   uint8_t _pad_0x284[0x210];
-  uint32_t field_0x494;
+  uint8_t field_0x494; /* B-12s: stb byte store, not uint32_t */
 } cls_105577f8;
 
 typedef struct cls_105579a8 {
