@@ -40,22 +40,21 @@ void remove_task_from_timeout_queue_1001166c(short task_idx)
   next_off = (int)next_idx;
   if (prev_off == -1) {
     if (next_off == -1) {
-      /* B-12s: original uses sth (16-bit store) for head/tail queue pointers */
-      *(uint16_t *)&_DAT_6a0036c4 = 0xffff;
-      *(uint16_t *)&_DAT_6a0036c6 = 0xffff;
+      _DAT_6a0036c4 = 0xffff;
+      _DAT_6a0036c6 = 0xffff;
       goto LAB_1001170c;
     }
   }
   else if (next_off == -1) {
     prev_off = prev_off * 0x44;
-    *(uint16_t *)&_DAT_6a0036c4 = (uint16_t)prev_idx;
+    _DAT_6a0036c4 = prev_idx;
     *(uint16_t *)(prev_off + 0x6a001bee) = 0xffff;
     *(int *)(prev_off + 0x6a001c1c) = *(int *)(prev_off + 0x6a001c1c) + *(int *)(node_off + 0x6a001c1c);
     goto LAB_1001170c;
   }
   if (prev_off == -1) {
     *(uint16_t *)(next_off * 0x44 + 0x6a001bec) = 0xffff;
-    *(uint16_t *)&_DAT_6a0036c6 = (uint16_t)next_idx;
+    _DAT_6a0036c6 = next_idx;
   }
   else {
     prev_off = prev_off * 0x44;
