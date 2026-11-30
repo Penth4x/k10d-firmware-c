@@ -17,44 +17,44 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_state_transition_10366cbc(cls_105577f8 *param_1)
+void dispatch_state_transition_10366cbc(cls_105577f8 *mode_ctx)
 
 {
-  int iVar1;
-  char cVar2;
-  uint32_t *puVar3;
-  
-  puVar3 = &param_1->field_0x20;
-  cVar2 = read_byte_at_offset_0x1d((int)puVar3);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar3,1);
+  int state;
+  char status_byte;
+  uint32_t *sub_obj;
+
+  sub_obj = &mode_ctx->field_0x20;
+  status_byte = read_byte_at_offset_0x1d((int)sub_obj);
+  if (status_byte != '\0') {
+    dispatch_object_state_update_10491fb2((int)sub_obj, 1);
   }
-  iVar1 = param_1->field_0x4c;
-  if (iVar1 != 0) {
-    if (iVar1 == 1) {
-      set_object_flags_via_virtual_calls(puVar3,0);
-      transition_mode_state(puVar3,param_1->field_0x18);
-      dispatch_six_mode_cases(param_1);
+  state = mode_ctx->field_0x4c;
+  if (state != 0) {
+    if (state == 1) {
+      set_object_flags_via_virtual_calls(sub_obj, 0);
+      transition_mode_state(sub_obj, mode_ctx->field_0x18);
+      dispatch_six_mode_cases(mode_ctx);
       goto LAB_10366d4a;
     }
-    if (iVar1 == 2) {
-      set_object_flags_via_virtual_calls(puVar3,1);
+    if (state == 2) {
+      set_object_flags_via_virtual_calls(sub_obj, 1);
       goto LAB_10366d4a;
     }
-    if (iVar1 == 3) {
-      transition_mode_state(puVar3,param_1->field_0x18);
-      dispatch_six_mode_cases(param_1);
+    if (state == 3) {
+      transition_mode_state(sub_obj, mode_ctx->field_0x18);
+      dispatch_six_mode_cases(mode_ctx);
     }
     else {
-      if (iVar1 != 4) goto LAB_10366d4a;
-      dispatch_six_mode_cases(param_1);
+      if (state != 4) goto LAB_10366d4a;
+      dispatch_six_mode_cases(mode_ctx);
     }
   }
-  read_two_shorts_from_param2_103674ca(param_1,&param_1->field_0x280);
+  read_two_shorts_from_param2_103674ca(mode_ctx, &mode_ctx->field_0x280);
 LAB_10366d4a:
-  cVar2 = read_byte_at_offset_0x1d((int)puVar3);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar3,0);
+  status_byte = read_byte_at_offset_0x1d((int)sub_obj);
+  if (status_byte != '\0') {
+    dispatch_object_state_update_10491fb2((int)sub_obj, 0);
   }
   return;
 }

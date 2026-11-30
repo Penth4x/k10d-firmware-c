@@ -15,28 +15,29 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_six_mode_cases(void *param_1)
+void dispatch_six_mode_cases(cls_105577f8 *mode_ctx)
 
 {
-  switch(*(uint32_t *)((int)param_1 + 0x18)) {
+  switch (mode_ctx->field_0x18) {
   case 1:
-    set_menu_item_selection_state((int)param_1 + 0x20,*(uint8_t *)((int)param_1 + 0x54));
+    set_menu_item_selection_state((int)mode_ctx + 0x20, mode_ctx->field_0x54);
     break;
   case 2:
-    register_menu_items_with_state((int)param_1 + 0x20,*(uint8_t *)((int)param_1 + 0x55));
+    register_menu_items_with_state((int)mode_ctx + 0x20, mode_ctx->field_0x55);
     break;
   case 3:
-    dispatch_mode_parameter_update_1037e436((int)param_1 + 0x20,*(uint8_t *)((int)param_1 + 0x56));
-    invoke_virtual_slot_three_times((int)param_1 + 0x20,*(uint8_t *)((int)param_1 + 0x57));
+    dispatch_mode_parameter_update_1037e436((int)mode_ctx + 0x20, mode_ctx->field_0x56);
+    invoke_virtual_slot_three_times((int)mode_ctx + 0x20, mode_ctx->field_0x57);
     break;
   case 4:
-    invoke_virtual_slot_three_1037e9a4((int)param_1 + 0x20,*(uint8_t *)((int)param_1 + 0x58));
+    invoke_virtual_slot_three_1037e9a4((int)mode_ctx + 0x20, mode_ctx->field_0x58);
     break;
   case 5:
-    render_apex_mode_indicator((int)param_1 + 0x20,*(uint8_t *)((int)param_1 + 0x59));
+    render_apex_mode_indicator((int)mode_ctx + 0x20, mode_ctx->field_0x59);
     break;
   case 6:
-    draw_ui_element_by_index((int)param_1 + 0x20,*(uint8_t *)((int)param_1 + 0x5a));
+    draw_ui_element_by_index((int)mode_ctx + 0x20, mode_ctx->field_0x5a);
+    break;
   }
   return;
 }

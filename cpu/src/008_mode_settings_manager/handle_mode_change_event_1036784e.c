@@ -20,91 +20,92 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void handle_mode_change_event_1036784e(cls_105579a8 *param_1,int *param_2)
+void handle_mode_change_event_1036784e(cls_105579a8 *obj, int *event)
 
 {
-  int iVar1;
-  uint uVar2;
-  uint8_t uVar3;
-  uint32_t uVar4;
-  
-  iVar1 = *param_2;
-  if (iVar1 == 1) {
-    if (param_2[1] == 0x3070008) {
-      uVar3 = 1;
-      iVar1 = 0xa3;
+  int event_type;
+  int byte_offset;
+  uint event_id;
+  uint8_t byte_val;
+  uint32_t rom_data_ptr;
+
+  event_type = *event;
+  if (event_type == 1) {
+    if (event[1] == 0x3070008) {
+      byte_val = 1;
+      byte_offset = 0xa3;
     }
     else {
-      if (param_2[1] != 0x307000f) {
+      if (event[1] != 0x307000f) {
         return;
       }
-      uVar3 = 1;
-      iVar1 = 0xa4;
+      byte_val = 1;
+      byte_offset = 0xa4;
     }
 LAB_1036794e:
-    *(uint8_t *)((int)&param_1->field_0x0 + iVar1) = uVar3;
+    *(uint8_t *)((int)obj + byte_offset) = byte_val;
     return;
   }
-  if (iVar1 == 2) {
-    if (param_2[1] == 0x3070008) {
-      uVar3 = 0;
-      iVar1 = 0xa3;
+  if (event_type == 2) {
+    if (event[1] == 0x3070008) {
+      byte_val = 0;
+      byte_offset = 0xa3;
     }
     else {
-      if (param_2[1] != 0x307000f) {
+      if (event[1] != 0x307000f) {
         return;
       }
-      uVar3 = 0;
-      iVar1 = 0xa4;
+      byte_val = 0;
+      byte_offset = 0xa4;
     }
     goto LAB_1036794e;
   }
-  if (iVar1 != 4) {
-    if (iVar1 == 5) {
+  if (event_type != 4) {
+    if (event_type == 5) {
       return;
     }
-    if (iVar1 != 6) {
+    if (event_type != 6) {
       return;
     }
-    uVar3 = 1;
-    iVar1 = 0xa5;
+    byte_val = 1;
+    byte_offset = 0xa5;
     goto LAB_1036794e;
   }
-  uVar2 = param_2[1];
-  uVar4 = _DAT_105bb5f4/*ROM*/;
-  if (uVar2 != 7) {
-    if (uVar2 < 8) {
-      if (((uVar2 != 0) && (uVar2 != 1)) && (uVar2 != 3)) {
+  event_id = event[1];
+  rom_data_ptr = _DAT_105bb5f4/*ROM*/;
+  if (event_id != 7) {
+    if (event_id < 8) {
+      if (((event_id != 0) && (event_id != 1)) && (event_id != 3)) {
         return;
       }
     }
-    else if (uVar2 != 10) {
-      if (uVar2 == 0xc) {
-        if (param_1->field_0xa6 == '\0') {
+    else if (event_id != 10) {
+      if (event_id == 0xc) {
+        if (obj->field_0xa6 == '\0') {
           return;
         }
-        param_1->field_0xa8 = 0xc;
+        obj->field_0xa8 = 0xc;
         invoke_callback_at_8000439c();
         return;
       }
-      if (uVar2 != 0x29) {
+      if (event_id != 0x29) {
         return;
       }
-      if (param_1->field_0xa6 != '\0') {
-        param_1->field_0xa8 = 0x29;
+      if (obj->field_0xa6 != '\0') {
+        obj->field_0xa8 = 0x29;
         return;
       }
       if (DAT_800043a1/*SDRAM*/ != '\0') {
-        uVar4 = _DAT_105bb5f8/*ROM*/;
+        rom_data_ptr = _DAT_105bb5f8/*ROM*/;
       }
       goto LAB_10367938;
     }
   }
-  if (param_1->field_0xa6 != '\0') {
-    param_1->field_0xa8 = uVar2;
+  if (obj->field_0xa6 != '\0') {
+    obj->field_0xa8 = event_id;
     return;
   }
 LAB_10367938:
-  forward_param_to_global_offset(param_1,uVar4);
+  forward_param_to_global_offset(obj, rom_data_ptr);
   return;
 }

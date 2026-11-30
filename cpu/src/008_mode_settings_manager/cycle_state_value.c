@@ -6,64 +6,64 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool cycle_state_value(void *param_1,int param_2)
+bool cycle_state_value(cls_105577f8 *mode_obj, int direction)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  int iVar3;
-  
-  iVar3 = *(int *)((int)param_1 + 0x18);
-  iVar1 = iVar3 + -1;
-  if (param_2 == 0) {
-    switch(iVar1) {
+  uint32_t old_state;
+  uint32_t idx;
+  uint32_t new_state;
+
+  old_state = mode_obj->field_0x18;
+  idx = old_state - 1;
+  if (direction == 0) {
+    switch (idx) {
     case 0:
-      uVar2 = 2;
+      new_state = 2;
       break;
     case 1:
-      uVar2 = 3;
+      new_state = 3;
       break;
     case 2:
-      uVar2 = 4;
+      new_state = 4;
       break;
     case 3:
-      uVar2 = 5;
+      new_state = 5;
       break;
     case 4:
-      uVar2 = 6;
+      new_state = 6;
       break;
     case 5:
-      uVar2 = 1;
+      new_state = 1;
       break;
     default:
       goto switchD_10366d84_default;
     }
   }
   else {
-    switch(iVar1) {
+    switch (idx) {
     case 0:
-      uVar2 = 6;
+      new_state = 6;
       break;
     case 1:
-      uVar2 = 1;
+      new_state = 1;
       break;
     case 2:
-      uVar2 = 2;
+      new_state = 2;
       break;
     case 3:
-      uVar2 = 3;
+      new_state = 3;
       break;
     case 4:
-      uVar2 = 4;
+      new_state = 4;
       break;
     case 5:
-      uVar2 = 5;
+      new_state = 5;
       break;
     default:
       goto switchD_10366d84_default;
     }
   }
-  *(uint32_t *)((int)param_1 + 0x18) = uVar2;
+  mode_obj->field_0x18 = new_state;
 switchD_10366d84_default:
-  return iVar3 != *(int *)((int)param_1 + 0x18);
+  return old_state != mode_obj->field_0x18;
 }

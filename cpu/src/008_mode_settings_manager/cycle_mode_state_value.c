@@ -13,55 +13,55 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t cycle_mode_state_value(void *param_1,int param_2)
+uint32_t cycle_mode_state_value(cls_105577f8 *mode_obj, int direction)
 
 {
-  uint32_t uVar1;
-  
-  uVar1 = 0;
-  if (param_2 == 0) {
-    if (*(int *)((int)param_1 + 0x18) == 3) {
-      switch(*(uint8_t *)((int)param_1 + 0x56)) {
+  uint32_t result;
+
+  result = 0;
+  if (direction == 0) {
+    if (mode_obj->field_0x18 == 3) {
+      switch (*(uint8_t *)((int)mode_obj + 0x56)) {
       case 0:
-        uVar1 = 3;
+        result = 3;
         break;
       case 1:
-        uVar1 = 2;
+        result = 2;
         break;
       case 2:
-        uVar1 = 5;
+        result = 5;
         break;
       case 3:
-        uVar1 = 1;
+        result = 1;
         break;
       case 5:
-        uVar1 = 4;
+        result = 4;
       }
-      *(char *)((int)param_1 + 0x56) = (char)uVar1;
-      set_setting_0x7a((int *)(0x800158d4/*SDRAM*/),(uint32_t)(*(uint8_t *)((int)param_1 + 0x56)));
-      uVar1 = 1;
+      *(char *)((int)mode_obj + 0x56) = (char)result;
+      set_setting_0x7a((int *)(0x800158d4 /* SDRAM */), (uint32_t)(*(uint8_t *)((int)mode_obj + 0x56)));
+      result = 1;
     }
   }
-  else if (*(int *)((int)param_1 + 0x18) == 3) {
-    switch(*(uint8_t *)((int)param_1 + 0x56)) {
+  else if (mode_obj->field_0x18 == 3) {
+    switch (*(uint8_t *)((int)mode_obj + 0x56)) {
     case 0:
-      uVar1 = 4;
+      result = 4;
       break;
     case 1:
-      uVar1 = 3;
+      result = 3;
       break;
     case 2:
-      uVar1 = 1;
+      result = 1;
       break;
     case 4:
-      uVar1 = 5;
+      result = 5;
       break;
     case 5:
-      uVar1 = 2;
+      result = 2;
     }
-    *(char *)((int)param_1 + 0x56) = (char)uVar1;
-    set_setting_0x7a((int *)(0x800158d4/*SDRAM*/),(uint32_t)(*(uint8_t *)((int)param_1 + 0x56)));
-    uVar1 = 1;
+    *(char *)((int)mode_obj + 0x56) = (char)result;
+    set_setting_0x7a((int *)(0x800158d4 /* SDRAM */), (uint32_t)(*(uint8_t *)((int)mode_obj + 0x56)));
+    result = 1;
   }
-  return uVar1;
+  return result;
 }
