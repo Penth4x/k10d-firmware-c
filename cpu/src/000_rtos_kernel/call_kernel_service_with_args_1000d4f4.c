@@ -20,16 +20,12 @@ uint64_t call_kernel_service_with_args_1000d4f4(uint32_t param_1,uint32_t param_
 {
   uint8_t *arg_block;
   uint8_t arg_block_buf [16];
-  uint32_t arg1;
-  uint32_t arg2;
-  uint32_t arg3;
-  uint32_t arg4;
 
   arg_block = arg_block_buf;
-  arg1 = param_1;
-  arg2 = param_2;
-  arg3 = param_3;
-  arg4 = param_4;
+  *(uint32_t *)(arg_block + 0)  = param_1;
+  *(uint32_t *)(arg_block + 4)  = param_2;
+  *(uint32_t *)(arg_block + 8)  = param_3;
+  *(uint32_t *)(arg_block + 12) = param_4;
   (*pcRam10011c68)(arg_block);
   return *(uint64_t *)(arg_block + 0x10);
 }
