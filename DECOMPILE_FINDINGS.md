@@ -1360,3 +1360,28 @@ The note's B-7 warning ("decompiler collapsed the ack poll into `__halt()`") doe
 ## set_high_byte_of_word  (`cpu/src/001_sram_param_manager/set_high_byte_of_word.c`)
 - [none] Missing pointer indirection (dropped 32-bit `ld`): C `*(ushort *)(_DAT_800482d4 + 0x2c)` @ the single halfword access vs asm `ld @r12,r1` (r12=0x800482d4) then `lduh @(r13,r1),r0` / `sth r0,@(r13,r1)` @ 0x100f1dbc–0x100f1dcc → the original first loads the 32-bit word at 0x800482d4 (a pointer) and uses that value + 0x2c as the halfword address; the C treats 0x800482d4 as the base directly, so it reads/writes a different location and emits one `ld` instead of two. (This is the divergence the gate flagged: data `ld` original=2 vs mine=1.)
 - [none] Missing `extub` (byte zero-extension) on the parameter before the left-shift: C `high_byte << 8` vs asm `extub r4` / `lsl #8,r4` @ 0x100f1dbe–0x100f1dc0 → the original masks param_1 to its low 8 bits before shifting; the C does not. For param_1 with bit 15 set (negative shorts / ≥ 0x8000) the C's sign-extended shift differs. Latent in practice (sole caller passes `selected_bit`, 0–7), but not a faithful transcription.
+
+## store_value_at_dat_800482d4_offset_0x34  (`cpu/src/001_sram_param_manager/store_value_at_dat_800482d4_offset_0x34.c`)
+- none
+
+The decompiled C is faithful. The expression `*(uint16_t *)(_DAT_800482d4 + 0x34)` correctly represents the two-step asm: `ld @r12, r0` (load the pointer value stored at 0x800482d4) followed by `sth r4, @(r13, r0)` (store the 16-bit param at pointer+0x34). Here `_DAT_800482d4` is a `uint32_t` global whose *value* is the base pointer, so `_DAT_800482d4 + 0x34` is pointer arithmetic on that value — matching the fcc output (`LD @R12, R0` then `STH R4, @(R13,R0)`) and the original disassembly exactly. Width (16-bit `sth`/`uint16_t`), offset (0x34), and control flow (single store + `ret:d`) all agree.
+
+## store_value_at_dat_offset_100f1f2e  (`cpu/src/001_sram_param_manager/store_value_at_dat_offset_100f1f2e.c`)
+- none
+
+The C `*(uint16_t *)(_DAT_800482d4 + 4) = param_1` is faithful: in Ghidra C, `_DAT_800482d4` is a variable *at* 0x800482d4, so the expression evaluates to `*(uint32_t*)0x800482d4 + 4` — exactly matching the asm's `ld @r12,r0` (load pointer) then `sth r4,@(r13,r0)` with r13=4. The fcc output is instruction-equivalent to the original (same `LDI:20`/`LD`/`LDI`/`RET:D`/`STH` sequence, same operands). No semantic divergence.
+
+## store_value_at_dat_offset_100f1f4a  (`cpu/src/001_sram_param_manager/store_value_at_dat_offset_100f1f4a.c`)
+- none
+
+The C is faithful. `_DAT_800482d4` is a global variable (a pointer stored in SDRAM at 0x800482d4); the expression `_DAT_800482d4 + 0xc` reads that pointer value and adds the byte offset, matching the asm's `ld @r12,r0` (load pointer) followed by `sth r4,@(r13,r0)` (store halfword at pointer+0xc). The fcc output confirms identical semantics: `LDI:20 #__DAT_800482d4,R12 / LD @R12,R0 / LDI #12,R13 / RET:D / STH R4,@(R13,R0)`.
+
+## store_value_at_dat_offset_100f1f58  (`cpu/src/001_sram_param_manager/store_value_at_dat_offset_100f1f58.c`)
+- none
+
+The decompiled C is faithful. Tracing the original: `ldi:32 #0x800482d4,r12` / `ld @r12,r0` loads the *word stored at* `0x800482d4` into `r0`; `ldi:8 #0xe,r13` sets `r13=0xe`; the `ret:d` delay slot `sth r4,@(r13,r0)` stores the 16-bit `r4` (param_1) to `r0 + 0xe` (unscaled `@(r13,rj)` = raw byte offset). So the target is `*(uint16_t*)( *(uint32_t*)0x800482d4 + 0xe )`. The C `*(uint16_t *)(_DAT_800482d4 + 0xe) = param_1;` matches exactly because `_DAT_800482d4` is an integer-typed global holding that pointer value, so `_DAT_800482d4 + 0xe` is integer (byte) addition, not pointer-stride arithmetic. The fresh fcc asm confirms it byte-for-byte on the data ops: `LDI:20 #__DAT_800482d4,R12 / LD @R12,R0 / LDI #14,R13 / RET:D / STH R4,@(R13,R0)` — same load-word, same `+0xe`, same halfword store. The only delta is `ldi:32` (original) vs `ldi:20` (fcc) for materializing the `0x800482d4` address constant, which is a benign constant-loading idiom difference, not a semantic divergence. No B-NN class applies.
+
+## store_word_at_dat_offset_100f1f82  (`cpu/src/001_sram_param_manager/store_word_at_dat_offset_100f1f82.c`)
+- none
+
+The decompiled C faithfully matches the original machine code. The assembly loads the *value* stored at `0x800482d4` into `r0` (`ld @r12,r0`), then stores the 16-bit argument `r4` to address `r0 + 0x34` (`sth r4,@(r13,r0)` in the delay slot). The C expression `*(uint16_t *)(_DAT_800482d4 + 0x34) = param_1` does exactly this: `_DAT_800482d4` is a scalar `uint32_t` global (confirmed by fcc emitting `LDI:20` + `LD` to load its value, not a pointer), so `+ 0x34` is plain integer addition, and the result is cast to `uint16_t *` for the halfword store. The fcc output is instruction-for-instruction identical to the original disassembly.

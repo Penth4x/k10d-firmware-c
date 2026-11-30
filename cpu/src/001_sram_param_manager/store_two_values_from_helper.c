@@ -16,7 +16,6 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t store_two_values_from_helper(void)
-
 {
   _DAT_800480c4/*SDRAM*/ = get_sram_field_at_offset_0x20();
   _DAT_800480c8/*SDRAM*/ = get_sram_field_at_offset_0x20();

@@ -11,5 +11,7 @@
 bool test_bit_10_of_dat_800482d4(void)
 
 {
-  return (int)((uint)*(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x42) << 0x15) < 0;
+  uint32_t base = _DAT_800482d4;
+  uint16_t field = *(uint16_t *)(base + 0x42);
+  return (int)((uint)field << 0x15) < 0;
 }

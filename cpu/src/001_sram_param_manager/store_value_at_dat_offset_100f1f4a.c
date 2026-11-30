@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_value_at_dat_offset_100f1f4a(uint16_t param_1)
+void store_value_at_dat_offset_100f1f4a(uint16_t value)
 
 {
-  *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0xc) = param_1;
+  /* store halfword at offset 0xc of the object pointed to by the global pointer at 0x800482d4 */
+  *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0xc) = value;
   return;
 }

@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_word_at_dat_offset_100f1f82(uint16_t param_1)
+void store_word_at_dat_offset_100f1f82(uint16_t value)
 
 {
-  *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0x34) = param_1;
+  uint32_t reg_addr = _DAT_800482d4/*SDRAM*/ + 0x34;
+  *(uint16_t *)reg_addr = value;
   return;
 }

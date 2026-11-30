@@ -11,5 +11,6 @@
 bool test_bit_13_of_dat_800482d4(void)
 
 {
-  return *(int *)(_DAT_800482d4/*SDRAM*/ + 0x24) << 0xe < 0;
+  int *base = (int *)_DAT_800482d4;
+  return (base[9] << 14) < 0; /* bit 17 of the word at offset 0x24 */
 }

@@ -8,9 +8,12 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_value_at_dat_offset_100f1f58(uint16_t param_1)
+void store_value_at_dat_offset_100f1f58(uint16_t event_code)
 
 {
-  *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0xe) = param_1;
+  /* _DAT_800482d4 holds the base of the SDRAM param block; write the
+   * 16-bit event code at byte offset 0xe within it. */
+  uint32_t sram_param_base = _DAT_800482d4/*SDRAM*/;
+  *(uint16_t *)(sram_param_base + 0xe) = event_code;
   return;
 }
