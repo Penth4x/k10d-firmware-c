@@ -35,8 +35,8 @@ cls_105575b0 * initialize_object_with_timer(cls_105575b0 *self)
       if (state_result != 0) {
         check_and_zero_two_buffers((cls_105aae94 *)&self->field_0x224);
         dispatch_event_with_buffer_lock(self, 0, &self->field_0x1c);
-        self->field_0x21c = 0;
-        self->field_0x21e = 0;
+        *(uint16_t*)&self->field_0x21c = 0; /* B-12s: sth halfword store, zeroes 0x21c-0x21d */
+        *(uint16_t*)&self->field_0x21e = 0; /* B-12s: sth halfword store, zeroes 0x21e-0x21f */
         tmp = get_setting_0x71_with_refresh((int *)0x800158d4/*SDRAM*/);
         self->field_0x6c = (char)tmp;
         state_result = check_field_mismatch_or_empty(self);
