@@ -20,25 +20,27 @@
 void insert_into_timeout_queue_1000f6b4(short slot_index, ushort *src_tcb)
 
 {
+  int queue_base;
   int slot_offset;
 
+  queue_base = DAT_10011cf4/*ROM*/;
   slot_offset = slot_index * 0x1c;
 
-  /* Copy TCB fields into the queue slot (base = *(uint32_t *)0x10011cf4) */
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x14) = *(uint32_t *)(src_tcb + 8);
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 0xc)  = *(uint32_t *)(src_tcb + 6);
-  *(ushort  *)(DAT_10011cf4/*ROM*/ + slot_offset - 0xe)  = *src_tcb;
-  *(short   *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x10) = slot_index;
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 8)   = *(uint32_t *)(src_tcb + 4);
-  *(uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 4)   = *(uint32_t *)(src_tcb + 2);
+  /* Copy TCB fields into the queue slot */
+  *(uint32_t *)(queue_base + slot_offset - 0x14) = *(uint32_t *)(src_tcb + 8);
+  *(uint32_t *)(queue_base + slot_offset - 0xc)  = *(uint32_t *)(src_tcb + 6);
+  *(ushort  *)(queue_base + slot_offset - 0xe)   = *src_tcb;
+  *(short   *)(queue_base + slot_offset - 0x10)  = slot_index;
+  *(uint32_t *)(queue_base + slot_offset - 8)    = *(uint32_t *)(src_tcb + 4);
+  *(uint32_t *)(queue_base + slot_offset - 4)    = *(uint32_t *)(src_tcb + 2);
 
   /* bits 1-2 of TCB status word: 0 = not yet in queue, non-zero = already linked */
   if ((*src_tcb & 6) == 0) {
-    /* self-link: store constant -28 (0xFFFFFFE4) at slot_offset - 0x38 */
-    *(int *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x38) = -28;
+    /* self-link: store address (queue_base+slot_offset-28) at offset -56 */
+    *(int *)(queue_base + slot_offset - 0x38) = queue_base + slot_offset - 28;
   }
   else {
-    insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + slot_offset - 0x1c));
+    insert_into_timeout_queue_1000fcd4((uint32_t *)(queue_base + slot_offset - 0x1c));
   }
   return;
 }
