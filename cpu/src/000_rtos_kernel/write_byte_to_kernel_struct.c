@@ -8,9 +8,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_byte_to_kernel_struct(uint8_t param_1)
-
+void write_byte_to_kernel_struct(uint8_t byte_value)
 {
-  *(uint8_t *)(_DAT_6a003774 + 0x4d) = param_1;
+  /* _DAT_6a003774 holds a pointer to the kernel struct; write the byte to
+   * offset 0x4d of the pointed-to struct (original: ld the pointer, stb at +77). */
+  uint8_t *kernel_struct = (uint8_t *)_DAT_6a003774;
+  kernel_struct[0x4d] = byte_value;
   return;
 }

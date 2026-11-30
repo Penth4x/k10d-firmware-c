@@ -16,30 +16,30 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t validate_and_lock_task_slot(int param_1)
+uint32_t validate_and_lock_task_slot(int task_index)
 
 {
-  uint32_t uVar1;
-  int iVar2;
-  int iVar3;
-  
-  if ((param_1 < 1) || (DAT_10011d36/*ROM*/ < param_1)) {
-    uVar1 = E_ID;
+  uint32_t result;
+  int slot_offset;
+  int slot_base;
+
+  if ((task_index < 1) || (DAT_10011d36/*ROM*/ < task_index)) {
+    result = E_ID;
   }
   else {
-    iVar3 = (short)param_1 * 0x18;
-    iVar2 = DAT_10011cf0/*ROM*/ + iVar3;
-    if (*(int *)(iVar2 + -0x18) == 0) {
-      uVar1 = E_NOEXS;
+    slot_offset = (short)task_index * 0x18;
+    slot_base = DAT_10011cf0/*ROM*/ + slot_offset;
+    if (*(int *)(slot_base + -0x18) == 0) {
+      result = E_NOEXS;
     }
     else {
-      if (*(int *)(iVar2 + -0x18) != iVar2 + -0x18) {
-        insert_into_timeout_queue_10011644((int *)(iVar2 + -0x18));
-        iVar3 = DAT_10011cf0/*ROM*/ + iVar3;
-        *(int *)(iVar3 + -0x18) = iVar3 + -0x18;
+      if (*(int *)(slot_base + -0x18) != slot_base + -0x18) {
+        insert_into_timeout_queue_10011644((int *)(slot_base + -0x18));
+        slot_offset = DAT_10011cf0/*ROM*/ + slot_offset;
+        *(int *)(slot_offset + -0x18) = slot_offset + -0x18;
       }
-      uVar1 = 0;
+      result = 0;
     }
   }
-  return uVar1;
+  return result;
 }

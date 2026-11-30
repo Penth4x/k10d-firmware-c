@@ -13,7 +13,6 @@
 #include "funcs.h"
 
 void call_helper_with_256(void)
-
 {
   store_halfword_at_dat_offset(0x100);
   return;

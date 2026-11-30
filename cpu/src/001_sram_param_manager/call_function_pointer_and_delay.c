@@ -14,16 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void call_function_pointer_and_delay(int param_1)
+void call_function_pointer_and_delay(int handler_flag)
 
 {
-  if (param_1 == 0) {
-    (*_DAT_800482d8/*SDRAM*/)(0);
+  if (handler_flag == 0) {
+    (*_DAT_800482d8)(0);
   }
   else {
-    (*_DAT_800482d8/*SDRAM*/)(1);
+    (*_DAT_800482d8)(1);
   }
   set_flag_and_halt(200);
   return;

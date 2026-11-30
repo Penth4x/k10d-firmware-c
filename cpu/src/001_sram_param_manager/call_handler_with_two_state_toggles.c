@@ -16,11 +16,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_handler_with_two_state_toggles(uint32_t param_1)
+void call_handler_with_two_state_toggles(uint32_t handler_arg)
 
 {
   set_bit_2_in_dat_800482d4_100f1d40(0);
-  select_divisor_for_limit(param_1);
+  select_divisor_for_limit(handler_arg);
   set_bit_2_in_dat_800482d4_100f1d40(1);
   return;
 }

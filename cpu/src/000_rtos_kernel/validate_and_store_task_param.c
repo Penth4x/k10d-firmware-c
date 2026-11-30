@@ -18,33 +18,32 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t validate_and_store_task_param(int param_1,ushort *param_2)
-
+uint32_t validate_and_store_task_param(int task_index, ushort *flags_and_value)
 {
-  uint32_t uVar1;
-  int iVar2;
-  
-  if ((param_1 < 1) || (DAT_10011d42/*ROM*/ < param_1)) {
-    uVar1 = E_ID;
+  uint32_t result;
+  int tcb_entry;
+
+  if ((task_index < 1) || (DAT_10011d42/*ROM*/ < task_index)) {
+    result = E_ID;
   }
-  else if ((*param_2 & 0xfffc) == 0) {
-    iVar2 = DAT_10011d08/*ROM*/ + param_1 * 0x10;
-    if (*(short *)(iVar2 + -0x10) == -2) {
-      if ((*param_2 & 2) != 0) {
-        if ((short)param_2[1] < 1) {
+  else if ((*flags_and_value & 0xfffc) == 0) {
+    tcb_entry = DAT_10011d08/*ROM*/ + task_index * 0x10;
+    if (*(short *)(tcb_entry + -0x10) == -2) {
+      if ((*flags_and_value & 2) != 0) {
+        if ((short)flags_and_value[1] < 1) {
           return E_PAR;
         }
-        *(ushort *)(iVar2 + -10) = param_2[1];
+        *(ushort *)(tcb_entry + -10) = flags_and_value[1];
       }
-      initialize_timeout_queue_node_1000f778(param_1,param_2);
-      uVar1 = 0;
+      initialize_timeout_queue_node_1000f778(task_index, flags_and_value);
+      result = 0;
     }
     else {
-      uVar1 = E_OBJ;
+      result = E_OBJ;
     }
   }
   else {
-    uVar1 = E_RSATR;
+    result = E_RSATR;
   }
-  return uVar1;
+  return result;
 }

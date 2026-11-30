@@ -16,9 +16,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t write_constant_to_param(uint16_t *param_1)
+uint32_t write_constant_to_param(uint16_t *dest)
 
 {
-  *param_1 = _DAT_6a003758;
+  *dest = _DAT_6a003758;
   return 0;
 }

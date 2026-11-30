@@ -16,28 +16,27 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t validate_task_request(int param_1,ushort *param_2)
-
+uint32_t validate_task_request(int task_id, ushort *req_flags)
 {
-  uint32_t uVar1;
-  
-  if ((param_1 < 1) || (DAT_10011d40/*ROM*/ < param_1)) {
-    uVar1 = E_ID;
+  uint32_t result;
+
+  if ((task_id < 1) || (DAT_10011d40/*ROM*/ < task_id)) {
+    result = E_ID;
   }
-  else if ((*param_2 & 0xfffc) == 0) {
-    if ((*param_2 == 3) && (((short)param_2[1] < 1 || (DAT_10011d4c/*ROM*/ < (short)param_2[1])))) {
-      uVar1 = E_PAR;
+  else if ((*req_flags & 0xfffc) == 0) {
+    if ((*req_flags == 3) && (((short)req_flags[1] < 1 || (DAT_10011d4c/*ROM*/ < (short)req_flags[1])))) {
+      result = E_PAR;
     }
-    else if (*(short *)((short)param_1 * 0xe + DAT_10011d04/*ROM*/ + -0xe) == -2) {
-      initialize_queue_node((short)param_1,param_2);
-      uVar1 = 0;
+    else if (*(short *)((short)task_id * 0xe + DAT_10011d04/*ROM*/ + -0xe) == -2) {
+      initialize_queue_node((short)task_id, req_flags);
+      result = 0;
     }
     else {
-      uVar1 = E_OBJ;
+      result = E_OBJ;
     }
   }
   else {
-    uVar1 = E_RSATR;
+    result = E_RSATR;
   }
-  return uVar1;
+  return result;
 }

@@ -1150,3 +1150,36 @@ The C faithfully represents the machine code. Key verification points:
 
 ## test_bit_zero_of_r0  (`cpu/src/000_rtos_kernel/test_bit_zero_of_r0.c`)
 - [none] uninitialized local `r0_in` read in `return (r0_in & 1) != 0` @ decompiled C vs original `ldi:8 #0x1,r12` (and fcc asm reading r4) -> decompiler artifact: the original reads a register (r0 per the name, r4 per fcc asm) but the decompiler rendered it as an uninitialized local, which is undefined behavior in C and does not faithfully represent the register read.
+
+## validate_and_lock_task_slot  (`cpu/src/000_rtos_kernel/validate_and_lock_task_slot.c`)
+- [none] CCR side-effects (`andccr #0xef` at 0x10010f02, `orccr #0x10` at 0x10010f1a/0x10010f44) are absent from both the C and the fcc output; not a listed bug class, and the fcc gate will not flag it.
+- [type] opaque object `DAT_10011cf0`: fields at offset -0x18 (relative to per-slot base at stride 0x18) dereferenced as `int*` but no struct type; the table is an array of 0x18-byte task control blocks indexed by `param_1`, and the accessed field at -0x18 is the last word of each slot (a self-referential lock pointer). Recover by defining a `struct task_slot { ... uint32_t field_0x00; ... uint32_t lock_ptr; }` of size 0x18 where `lock_ptr` is at offset 0x00 of the *next* slot (i.e. offset -0x18 from the current slot's base), or equivalently rebase the index to start at the lock field.
+
+## write_byte_to_kernel_struct  (`cpu/src/000_rtos_kernel/write_byte_to_kernel_struct.c`)
+- [none] no bug-class hit: C `*(uint8_t *)(_DAT_6a003774 + 0x4d) = param_1` faithfully renders the original `ldi:32 #0x6a003774,r13 / ld @r13,r14 / stb r4,@(r14,77)` — the word at 0x6a003774 is a POINTER that is dereferenced before the byte store, and the fcc asm confirms it (`LDI:20 #_DAT_6a003774,R12 / LD @R12,R0 / STB R4,@(R13,R0)` with R13=77). The store lands at `*(ptr)+0x4d`, not at `0x6a003774+0x4d`; no dropped deref, no B-9 scaling (offset is 77 bytes on both sides).
+- [type] opaque object `_DAT_6a003774`: it is a global holding a pointer to the RTOS kernel struct (unit `000_rtos_kernel`), and this function writes byte `param_1` to offset `0x4d` of that struct, but no struct type is known. No vtable is visible in this function (a single byte field at 0x4d, no vtable-pointer field), so the class cannot be named from a vtable address; the caller only passes a `uint8_t`, which gives no layout. Recover it by cross-referencing every other function that loads the same global at 0x6a003774 and records the offsets it touches — that set of offsets is the kernel-struct layout; then define `struct kernel_state { ... field_0x4d ... }` and retype the global to `struct kernel_state *` so this becomes `g_kernel_state->field_0x4d = byte_value`.
+
+## write_constant_to_param  (`cpu/src/000_rtos_kernel/write_constant_to_param.c`)
+- [none] Load-width mismatch: original uses `lduh @r12,r0` (16-bit zero-extend) at 0x6a003758, but fcc emits `ld @R12,R0` (32-bit) followed by `sth` — on big-endian the 32-bit load's low 16 bits are the halfword at **0x6a00375a**, not 0x6a003758. The global `_DAT_6a003758` is declared as a 32-bit type in the header; it should be `uint16_t` (or `int16_t`, matching the original's `extsh`) so the compiler emits a 16-bit load from the correct address.
+- [none] Missing CCR side-effects: the original executes `andccr #0xef` (clear CCR bit 1) immediately before the store and `orccr #0x10` (set CCR bit 4) immediately after, bracketing the write as a critical section. Neither instruction appears in the decompiled C, so a recompile will not reproduce the interrupt/critical-section behaviour.
+
+## call_four_init_helpers  (`cpu/src/001_sram_param_manager/call_four_init_helpers.c`)
+- none
+
+The decompiled C is a faithful, one-to-one rendering of the machine code. Walking each delayed call and resolving its argument at its own delay slot:
+
+| call | target | delay-slot arg (r4) | C line |
+|------|--------|--------------------|--------|
+| `call:d 0x100f1ec6` | `set_bit_2_in_dat_800482d4_100f1ec6` | `ldi:8 #0x1` → 1 | `set_bit_2_in_dat_800482d4_100f1ec6(1);` ✓ |
+| `call:d 0x100f1eec` | `set_bit1_in_dat_800482d4_100f1eec` | `ldi:8 #0x1` → 1 | `set_bit1_in_dat_800482d4_100f1eec(1);` ✓ |
+| `call:d 0x100f16d6` | `set_status_code_based_on_checks` | `ldi:8 #0x0` → 0 | `set_status_code_based_on_checks(0);` ✓ |
+| `call:d 0x100f1fac` | `store_halfword_at_dat_offset` | `ldi:8 #0x2` → 2 | `store_halfword_at_dat_offset(2);` ✓ |
+| `call:d 0x100f1fac` | `store_halfword_at_dat_offset` | `ldi:8 #0x1` → 1 | `store_halfword_at_dat_offset(1);` ✓ |
+
+Call order, callee identity, and every immediate argument match. The `st sr1,@-r15` / `ld @r15+,sr1` / `ret` is the standard return-address save/restore prologue-epilogue, correctly captured by the C function's implicit frame and trailing `return;`. No local state, no return value, no pointer arithmetic, no sign/extension, no stride, no vtable — none of the bug classes apply. The fcc recompile reproduces the same five `CALL20:D` + `LDI` delay-slot pairs in the same order.
+
+## call_handler_with_two_state_toggles  (`cpu/src/001_sram_param_manager/call_handler_with_two_state_toggles.c`)
+- [B-3] `select_divisor_for_limit` receives `param_1` in C but the original passes `r4` as left by the first callee @ `select_divisor_for_limit(param_1)` vs `call:d 0x100f15dc` whose own delay slot is `mov r8,r4` (preserves r4 into r8, does NOT load param_1 into r4); the `mov r4,r8` at 0x100f1710 is dead — it is immediately overwritten by the first call's delay slot `ldi:8 #0x0,r4` before the first call executes, so r4 entering the second call is the first callee's return/scratch value, not the caller's argument -> the decompiler mis-attributed the dead `mov r4,r8` as the second call's argument setup, fabricating a forwarded `param_1` that the machine code never delivers.
+
+## call_helper_with_256  (`cpu/src/001_sram_param_manager/call_helper_with_256.c`)
+- [none] status-register save/restore dropped @ `store_halfword_at_dat_offset(0x100); return;` (no sr1 handling) vs `st sr1,@-r15` … `ld @r15+,sr1` bracketing `call 0x100f1fac` -> the original preserves sr1 (interrupt-level/status register) across the call; the decompiled C has no way to express this, so fcc emits a plain `ST RP`/`LD RP` prologue/epilogue instead. If the callee at 0x100f1fac modifies sr1, the recompiled code will not restore it, diverging from the original's preserved status state.
