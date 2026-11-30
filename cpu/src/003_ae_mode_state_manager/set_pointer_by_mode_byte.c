@@ -15,34 +15,29 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_pointer_by_mode_byte(int param_1)
+void set_pointer_by_mode_byte(cls_105575b0 *obj)
 
 {
-  char cVar1;
-  uint32_t uVar2;
-  uint32_t uVar3;
-  
-  cVar1 = *(char *)(param_1 + 0x6c);
-  if (cVar1 == '\0') {
-    *(int *)(param_1 + 0x70) = param_1 + 0xd8;
-    uVar2 = 3;
-    uVar3 = 3;
+  uint8_t mode_byte;
+  uint32_t mode_val;
+
+  mode_byte = *(uint8_t *)((char *)obj + 0x6c);
+  if (mode_byte == 0) {
+    obj->field_0x70 = (uint32_t)&obj->field_0xd8;
+    mode_val = 3;
   }
-  else if (cVar1 == '\x01') {
-    *(int *)(param_1 + 0x70) = param_1 + 0x74;
-    uVar2 = 2;
-    uVar3 = 2;
+  else if (mode_byte == 1) {
+    obj->field_0x70 = (uint32_t)&obj->field_0x74;
+    mode_val = 2;
   }
-  else if (cVar1 == '\x02') {
-    *(int *)(param_1 + 0x70) = param_1 + 0x144;
-    uVar2 = 4;
-    uVar3 = 4;
+  else if (mode_byte == 2) {
+    obj->field_0x70 = (uint32_t)&obj->field_0x144;
+    mode_val = 4;
   }
   else {
-    *(int *)(param_1 + 0x70) = param_1 + 0xd8;
-    uVar2 = 3;
-    uVar3 = 3;
+    obj->field_0x70 = (uint32_t)&obj->field_0xd8;
+    mode_val = 3;
   }
-  write_two_bytes_at_offset(param_1 + 0x1c,uVar2,uVar3);
+  write_two_bytes_at_offset((int)&obj->field_0x1c, mode_val, mode_val);
   return;
 }

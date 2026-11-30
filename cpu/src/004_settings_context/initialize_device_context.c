@@ -19,92 +19,95 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105576e0 * initialize_device_context(cls_105576e0 *param_1)
+cls_105576e0 * initialize_device_context(cls_105576e0 *ctx)
 
 {
-  uint8_t uVar1;
-  int iVar2;
-  uint32_t uVar3;
-  cls_105576e0 *pcVar4;
-  uint uVar5;
-  uint32_t uVar6;
-  uintptr_t sp;
-  uint32_t *puVar7;
-  uint8_t auStack_28 [8];
-  int iStack_c;
-  
-  puVar7 = (uint32_t *)auStack_28;
-  iStack_c = 5;
-  iVar2 = query_state_and_flag_range(param_1,&iStack_c);
-  if (iVar2 == 0) {
-    if (iStack_c == 1) {
-      init_object_with_state_three_10365dc4((void *)(uint32_t)param_1);
-      return param_1;
+  uint8_t enable_byte;
+  int status;
+  uint32_t singleton_id;
+  uint32_t sram_flags;
+  uint array_index;
+  cls_105576e0 *result;
+  uint32_t sram_pair[2];
+  int flag_out;
+
+  flag_out = 5;
+  status = query_state_and_flag_range(ctx, &flag_out);
+  if (status == 0) {
+    if (flag_out == 1) {
+      init_object_with_state_three_10365dc4((void *)(uint32_t)ctx);
+      return ctx;
     }
-    iVar2 = dispatch_event_and_return_offset(param_1,&param_1->field_0x70,0xffffffff);
-    if (iVar2 == 1) {
-      if (*(char *)(param_1->field_0x70 + 0x28) == '\0') {
-        uVar5 = init_sram_block_and_store_param(param_1);
-        param_1->field_0x74 = uVar5;
-        param_1->field_0x78 = 0xffffffff;
-        param_1->field_0x7c = 0xffffffff;
-        if ((uVar5 & 1) != 0) {
-          param_1->field_0x78 = 0;
+    status = dispatch_event_and_return_offset(ctx, &ctx->field_0x70, 0xffffffff);
+    if (status == 1) {
+      if (*(char *)(ctx->field_0x70 + 0x28) == '\0') {
+        sram_flags = init_sram_block_and_store_param(ctx);
+        ctx->field_0x74 = sram_flags;
+        ctx->field_0x78 = 0xffffffff;
+        ctx->field_0x7c = 0xffffffff;
+        if ((sram_flags & 1) != 0) {
+          ctx->field_0x78 = 0;
         }
-        if ((param_1->field_0x74 & 2) != 0) {
-          param_1->field_0x78 = 1;
+        if ((ctx->field_0x74 & 2) != 0) {
+          ctx->field_0x78 = 1;
         }
-        if ((param_1->field_0x74 & 4) != 0) {
-          param_1->field_0x7c = 2;
+        if ((ctx->field_0x74 & 4) != 0) {
+          ctx->field_0x7c = 2;
         }
-        if ((param_1->field_0x74 & 8) != 0) {
-          param_1->field_0x7c = 3;
+        if ((ctx->field_0x74 & 8) != 0) {
+          ctx->field_0x7c = 3;
         }
-        if ((param_1->field_0x78 == -1) || (uVar1 = 1, param_1->field_0x7c == -1)) {
-          uVar1 = 0;
+        if ((ctx->field_0x78 == -1) || (enable_byte = 1, ctx->field_0x7c == -1)) {
+          enable_byte = 0;
         }
-        param_1->field_0x80 = uVar1;
-        write_exposure_params_to_object((int)param_1);
-        iVar2 = check_and_send_status_message(param_1);
-        if (iVar2 == 1) {
-          *puVar7 = 0x80015af0/*SDRAM*/;
-          puVar7[1] = 0x800158dc/*SDRAM*/;
-          iVar2 = retry_operation_five_times_1036602e((int)param_1,(uint32_t)(0),(void *)(0x80018058/*SDRAM*/),(uint32_t)(0x80015d04/*SDRAM*/),(uint32_t)(*puVar7),(uint32_t)(puVar7[1]));
-          if (iVar2 == 0) {
-            *puVar7 = 0x80015af0/*SDRAM*/;
-            puVar7[1] = 0x800158dc/*SDRAM*/;
-            iVar2 = retry_operation_five_times_1036602e((int)param_1,(uint32_t)(1),(void *)(0x80018058/*SDRAM*/),(uint32_t)(0x80015d04/*SDRAM*/),(uint32_t)(*puVar7),(uint32_t)(puVar7[1]));
-            if (iVar2 == 0) {
-              *puVar7 = 0x80015af0/*SDRAM*/;
-              puVar7[1] = 0x800158dc/*SDRAM*/;
-              iVar2 = retry_operation_five_times_1036602e((int)param_1,(uint32_t)(2),(void *)(0x80018058/*SDRAM*/),(uint32_t)(0x80015d04/*SDRAM*/),(uint32_t)(*puVar7),(uint32_t)(puVar7[1]));
-              if (iVar2 == 0) {
+        ctx->field_0x80 = enable_byte;
+        write_exposure_params_to_object((int)ctx);
+        status = check_and_send_status_message(ctx);
+        if (status == 1) {
+          sram_pair[0] = 0x80015af0;
+          sram_pair[1] = 0x800158dc;
+          status = retry_operation_five_times_1036602e((int)ctx, 0,
+                    (void *)0x80018058, (uint32_t)0x80015d04,
+                    (uint32_t)sram_pair[0], (uint32_t)sram_pair[1]);
+          if (status == 0) {
+            sram_pair[0] = 0x80015af0;
+            sram_pair[1] = 0x800158dc;
+            status = retry_operation_five_times_1036602e((int)ctx, 1,
+                      (void *)0x80018058, (uint32_t)0x80015d04,
+                      (uint32_t)sram_pair[0], (uint32_t)sram_pair[1]);
+            if (status == 0) {
+              sram_pair[0] = 0x80015af0;
+              sram_pair[1] = 0x800158dc;
+              status = retry_operation_five_times_1036602e((int)ctx, 2,
+                        (void *)0x80018058, (uint32_t)0x80015d04,
+                        (uint32_t)sram_pair[0], (uint32_t)sram_pair[1]);
+              if (status == 0) {
                 invoke_virtual_slot_two_on_four_objects_1036b766();
               }
             }
           }
         }
-        else if (iVar2 == 2) {
-          init_object_with_three_params_10365f02((int)param_1);
+        else if (status == 2) {
+          init_object_with_three_params_10365f02((int)ctx);
         }
-        configure_subobject_with_state((int)param_1);
-        init_object_with_subroutine_calls(param_1);
-        param_1->field_0x81 = 0;
-        write_second_field_via_helper_1036c486(param_1,0xfa);
-        return param_1;
+        configure_subobject_with_state((int)ctx);
+        init_object_with_subroutine_calls(ctx);
+        ctx->field_0x81 = 0;
+        write_second_field_via_helper_1036c486(ctx, 0xfa);
+        return ctx;
       }
-      uVar3 = get_or_create_singleton_object_1036c796();
-      uVar6 = 2;
+      singleton_id = get_or_create_singleton_object_1036c796();
+      array_index = 2;
     }
     else {
-      uVar3 = get_or_create_singleton_object_1036c796();
-      uVar6 = 1;
+      singleton_id = get_or_create_singleton_object_1036c796();
+      array_index = 1;
     }
   }
   else {
-    uVar3 = get_or_create_singleton_object_1036c796();
-    uVar6 = 1;
+    singleton_id = get_or_create_singleton_object_1036c796();
+    array_index = 1;
   }
-  pcVar4 = (cls_105576e0 *)read_array_element_bounded(uVar3,uVar6);
-  return pcVar4;
+  result = (cls_105576e0 *)read_array_element_bounded(singleton_id, array_index);
+  return result;
 }

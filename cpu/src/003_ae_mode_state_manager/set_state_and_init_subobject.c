@@ -15,12 +15,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_state_and_init_subobject(void *param_1)
+void set_state_and_init_subobject(cls_10558a60 *obj)
 
 {
-  *(uint32_t *)((int)param_1 + 0x204) = 3;
+  /* nested sub-object of the same class at offset 0x1dc */
+  cls_10558a60 *sub_obj = (cls_10558a60 *)((int)obj + 0x1dc);
+
+  /* state field at 0x204 — beyond cls_10558a60's current 0x69-byte extent */
+  *(uint32_t *)((int)obj + 0x204) = 3;
   call_helper_on_struct_field_1036c46c();
-  compute_and_store_pair_deltas((cls_10558a60 *)((int)param_1 + 0x1dc));
-  call_helper_on_struct_field_1036c41a(param_1,(cls_10558a60 *)((int)param_1 + 0x1dc),1);
+  compute_and_store_pair_deltas(sub_obj);
+  call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
   return;
 }

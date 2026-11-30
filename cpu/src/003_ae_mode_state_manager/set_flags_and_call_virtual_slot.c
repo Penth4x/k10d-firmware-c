@@ -14,12 +14,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flags_and_call_virtual_slot(int *param_1)
+void set_flags_and_call_virtual_slot(int *obj)
 
 {
-  param_1[0x81] = 1;
-  param_1[0x82] = 1;
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  release_object_at_offset_0x70(param_1);
+  vtbl_entry *vtbl;
+
+  obj[0x81] = 1;
+  obj[0x82] = 1;
+  vtbl = (vtbl_entry *)(*obj);
+  vtbl[8].fn((int)vtbl[8].adj + (int)obj);
+  release_object_at_offset_0x70(obj);
   return;
 }

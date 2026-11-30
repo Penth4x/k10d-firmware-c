@@ -1500,3 +1500,27 @@ The C faithfully represents the machine code. I verified:
 
 ## release_object_at_offset_0x70  (`cpu/src/003_ae_mode_state_manager/release_object_at_offset_0x70.c`)
 - [type] opaque object `obj`: field at `0x70` dereferenced but no struct type; the object at `+0x70` carries a vtable (first word) and virtual slot 13 (offset `0x68`) is invoked — the vtable ADDRESS at runtime identifies the class. Callers pass `cls_105575b0 *`, `cls_105aae94 *`, and bare `void *`, so the parent is likely a common base/interface; recover by reading the vtable pointer value at `*(obj+0x70)` in ROM and matching it to a known class vtable.
+
+## set_state_and_init_subobject  (`cpu/src/003_ae_mode_state_manager/set_state_and_init_subobject.c`)
+- [type] opaque object `param_1`: fields at 0x1dc and 0x204 dereferenced but `cls_10558a60` is only 0x69 bytes (ends at `_tail[0x45]`); the caller `dispatch_event_by_type_and_state` passes a `cls_105575b0 *` — recover the full containing struct from that caller's type so the 0x1dc sub-object and 0x204 state field become named members.
+
+## write_six_param_config_block_10364da4  (`cpu/src/003_ae_mode_state_manager/write_six_param_config_block_10364da4.c`)
+- [B-4] param-relative addresses rendered as frame locals @ `copy_two_words_from_param2((int)auStack_18, ...)` and `uStack_1c`/`auStack_18` throughout vs `mov r14,r4` (0x10364db4) repurposes r14 as param_1, then `addn2 #-16,r4` (0x10364db6) → first arg = param_1−16; `st r5,@(r14,-20)` (0x10364de2) and `st r5,@(r14,-24)` (0x10364df0) → param_1−20 / param_1−24 → decompiler confused the repurposed r14 (holding param_1) with the frame pointer, emitting stack locals instead of param-relative writes; the function actually reads/writes memory *before* the cls_10559218 object (offsets −16, −20, −24), not in its own frame
+- [type] opaque object `param_1`: fields at −0x10, −0x14, −0x18 dereferenced (word stores/loads) but no struct type covers the region before cls_10559218; the caller `dispatch_mode_transition_10364bdc` passes `cls_10559218 *obj` directly, so the enclosing allocation (likely a larger mode-state record that embeds cls_10559218 at offset 0) must be identified from the caller's allocation site to recover the true struct
+
+## call_two_helpers_with_param_10365838  (`cpu/src/004_settings_context/call_two_helpers_with_param_10365838.c`)
+- none
+
+The decompiled C faithfully represents the machine code. Tracing the delay slots with the correct FR `mov` semantics (destination is the rightmost operand):
+- `mov r4,r8` (first call's delay slot) sets **r8 = r4 = param_1**, copying the parameter into the callee-saved r8 so it survives the first call.
+- `mov r8,r4` (second call's delay slot) sets **r4 = r8 = param_1**, restoring the parameter into the argument register for the second call.
+
+So `empty_stub_10365cb0` genuinely receives `param_1`, exactly as the C states. The first helper takes no arguments (matching its `void` prototype), and the `r8` save/restore across the two calls is the standard callee-saved preservation idiom, not a dropped/forwarded argument. No B-3 or other bug-class hit.
+
+## cls_105576e0_new  (`cpu/src/004_settings_context/cls_105576e0_new.c`)
+- [B-9] 0x2e stored at wrong byte offset: C writes `field_0x6e = 0x2e` (byte store at 0x6e) vs original `st r1,@(r13,r8)` with r1=0x2e, r13=0x6c (word store of 0x0000002e at 0x6c, big-endian → byte 0x6f=0x2e, bytes 0x6c-0x6e=0) -> the decompiler split the word store into byte fields but placed the non-zero byte one position early; byte 0x6f is never written by the C, and byte 0x6e gets 0x2e instead of 0.
+- [none] Missing byte write at 0x17: original does a single word store of 0 at 0x14 (zeroes bytes 0x14–0x17); C emits byte stores at 0x14, 0x15, 0x16 only, never touching byte 0x17. Benign if heap_alloc returns zeroed memory, but a missing store vs the original.
+
+## initialize_device_context  (`cpu/src/004_settings_context/initialize_device_context.c`)
+- [none] wrong first argument to `dispatch_event_and_return_offset` @ `dispatch_event_and_return_offset(param_1,&param_1->field_0x70,0xffffffff)` vs `call:d @r12` at 0x103656e0 where r4=0 (return of `query_state_and_flag_range`, unchanged since 0x103656ac) -> the decompiler substituted the callee-saved `param_1` (r8) for the actual r4 value (0); the C passes `param_1` but the machine passes `0`
+- [type] opaque object `param_1->field_0x70`: fields at +0x28 (byte) dereferenced via `*(char *)(param_1->field_0x70 + 0x28)` but no struct type for the pointed-to object; the value is a pointer loaded from `cls_105576e0::field_0x70` and passed as 2nd arg to `dispatch_event_and_return_offset` (prototype `void* param_2`); recover by identifying the class whose instance lives at that SDRAM address and whose offset 0x28 holds a status/enable byte

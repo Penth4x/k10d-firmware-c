@@ -6,27 +6,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-int retry_virtual_call_until_not_three_10364f3c(void *param_1,int param_2,int param_3,int param_4,uint32_t param_5)
-
+int retry_virtual_call_until_not_three_10364f3c(cls_10559218 *obj, int arg2, int arg3,
+                                                int vtbl_base, uint32_t mode_id)
 {
-  int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  int *piVar3;
-  uint8_t local_24 [4];
-  
-  piVar3 = (int *)local_24;
-  iVar2 = 0;
+  int handler_result;
+  int retry_count;
+  uint32_t mode_id_slot;
+
+  retry_count = 0;
   do {
-    (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].fn)
-              (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].adj + param_4);
-    *piVar3 = param_5;
-    iVar1 = call_handler_with_two_args(param_1,param_2,param_3,param_4,*piVar3);
-    if (iVar1 != 3) break;
-    iVar2 = iVar2 + 1;
-  } while (iVar2 < 5);
-  if (iVar1 == 3) {
-    iVar1 = 0;
+    vtbl_entry *entry = (vtbl_entry *)(*(int *)(vtbl_base + 0x14)) + 2;
+    entry->fn(entry->adj + vtbl_base);
+    mode_id_slot = mode_id;
+    handler_result = call_handler_with_two_args(obj, arg2, arg3, vtbl_base, mode_id_slot);
+    if (handler_result != 3) break;
+    retry_count++;
+  } while (retry_count < 5);
+  if (handler_result == 3) {
+    handler_result = 0;
   }
-  return iVar1;
+  return handler_result;
 }

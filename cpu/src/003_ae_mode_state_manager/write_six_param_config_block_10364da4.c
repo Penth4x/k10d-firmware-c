@@ -18,36 +18,34 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_six_param_config_block_10364da4(int param_1)
+void write_six_param_config_block_10364da4(int obj)
 
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint32_t uVar4;
-  uintptr_t sp;
-  uint8_t *puVar5;
-  uint8_t auStack_38 [8];
-  uint32_t uStack_1c;
-  uint32_t auStack_18 [4];
-  
-  puVar5 = auStack_38;
-  copy_two_words_from_param2((int)auStack_18,-0x7ffea510);
+  uint word_a;
+  uint word_b;
+  uint word_c;
+  uint32_t word_d;
+  uint8_t local_buf[8];
+  uint32_t cond_val;
+  uint32_t ptr_slot;
+
+  copy_two_words_from_param2((int)local_buf, -0x7ffea510);
   if (DAT_800043a0/*SDRAM*/ == '\0') {
-    uStack_1c = 5;
+    cond_val = 5;
   }
   else {
-    uStack_1c = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
+    cond_val = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
   }
-  uVar1 = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-  uVar2 = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-  uVar3 = return_first_word_1045c514(auStack_18);
-  uVar4 = read_struct_field_at_offset_4(auStack_18);
-  *(short *)(puVar5 + 2) = (short)uVar4;
-  *(uint16_t *)(puVar5 + 6) = 100;
-  dispatch_six_param_object_ops((void *)(param_1 + 0x23c),uVar1 & 0xffff,uVar2 & 0xffff,uVar3 & 0xffff,
-               *(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6));
-  transform_and_store_value((void *)(param_1 + 0x23c),uStack_1c);
-  free_heap_if_flagged_1045c402(auStack_18,2);
+  word_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
+  word_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
+  word_c = return_first_word_1045c514((uint32_t *)local_buf);
+  word_d = read_struct_field_at_offset_4(local_buf);
+  *(uint16_t *)(local_buf + 2) = (uint16_t)word_d;
+  *(uint16_t *)(local_buf + 6) = 100;
+  dispatch_six_param_object_ops((void *)(obj + 0x23c), word_a & 0xffff, word_b & 0xffff,
+                                word_c & 0xffff, *(uint16_t *)(local_buf + 2),
+                                *(uint16_t *)(local_buf + 6));
+  transform_and_store_value((void *)(obj + 0x23c), cond_val);
+  free_heap_if_flagged_1045c402(local_buf, 2);
   return;
 }
