@@ -1233,3 +1233,22 @@ The disassembly is a two-call trampoline: `call:d 0x100f1eec` with its own delay
 
 ## check_status_bit_condition  (`cpu/src/001_sram_param_manager/check_status_bit_condition.c`)
 - [none] wrong mask in second AND test @ `(uVar1 & param_1) == 0` vs `and r8,r4` where r4 = `word_val & 0x8000` (already zeroed by the preceding `bne`) -> the asm computes `(word_val & 0x8000) & param_1` which is always 0 after the 0x8000 guard, making the `bne:d` dead and the function always return -1; the C drops the 0x8000 mask and tests `word_val & param_1`, which can be non-zero, allowing a return of 0 that the original never produces.
+
+## copy_1096_bytes_to_sram  (`cpu/src/001_sram_param_manager/copy_1096_bytes_to_sram.c`)
+- none
+
+The C faithfully represents the original machine code. The loop copies 1096 bytes from ROM (0x100f03c0) to SRAM (0x80000000) in reverse order (offset 1095 down to 0). The decompiler expressed the addresses as `iVar2 + 0x7fffffff` (dest) and `iVar2 + 0x100f03bf` (source) where iVar2 counts down from 1096 to 1, which produces the same effective addresses as the original's `r0 + r13` and `r1 + r13` with r13 counting down from 1095 to 0. The fcc assembly confirms correct code generation.
+
+## dispatch_event_with_retry  (`cpu/src/001_sram_param_manager/dispatch_event_with_retry.c`)
+- [B-3] `poll_status_and_dispatch` called with a stack-local address (`auStack_a`) instead of the computed value `(param_2 & 0xffff) - 2` @ `iVar1 = poll_status_and_dispatch(auStack_a);` vs `mov r14,r8 / addn2 #-2,r8 / call:d 0x100f18f4 / mov r8,r4 (delay slot)` → the original subtracts 2 from the (possibly modified) param_2 and passes that as the 1st argument in r4; the C passes a pointer to a 2-byte stack buffer, which is a completely different effective address. The decompiler misattributed the `addn2 #-2,r8` (pre-call arg setup) as a post-call adjustment on the return value, and fabricated the `auStack_a` local to represent the argument.
+- [type] opaque object `auStack_a`: no fields dereferenced; it is a spurious 2-byte stack buffer that does not exist in the original. The real argument to `poll_status_and_dispatch` is the integer `(reg_value & 0xffff) - 2` passed in r4. Recovery: remove `auStack_a` entirely and pass the computed integer (cast to `ushort *` to satisfy the existing prototype, since the value lands in r4 identically).
+
+## dispatch_nine_bit_flags  (`cpu/src/001_sram_param_manager/dispatch_nine_bit_flags.c`)
+- none
+
+The C is a faithful, 1:1 rendering of the disassembly: nine independent `and`/`beq`/`call` stages, masks `0x100,0x80,0x40,0x20,0x10,8,4,2,1` in that exact order, each dispatching to the matching callee (`0x100f17ea`→`call_helper_with_256`, `0x100f17f6`→`call_helper_with_0x80`, `0x100f1800/0e/1c/2a/38/46`→the `call_two_init_*` helpers, `0x100f1854`→`call_two_helpers_with_one`). No pointer/struct/vtable/loop/shift/syscall constructs exist, so none of the B-NN classes can fire. The only prologue/epilogue delta (original saves `sr1`+`r8`; fcc saves `RP`+`r8`) is a register-save/stack-spill bookkeeping difference, which the primer classifies as benign and not a finding.
+
+## empty_stub_100f0086  (`cpu/src/001_sram_param_manager/empty_stub_100f0086.c`)
+- none
+
+The decompiled C is a faithful representation of the machine code. The original loads three constants into r0, r1, r13 (all caller-saved/scratch registers — not in the callee-saved set {r8–r11, r14}), then tests `r13 == 0` (always true, since r13 was just set to 0) and branches directly to `ret`. The loop body at 0x100f009c is provably unreachable dead code. The three constant loads into scratch registers have no observable side effect (no memory access, no callee-saved register clobber), so the decompiler correctly reduces the entire function to a bare `return`. The fcc output (`RET`) is behaviour-equivalent to the original's fall-through to `ret`.

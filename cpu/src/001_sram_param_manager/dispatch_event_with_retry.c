@@ -16,38 +16,38 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_event_with_retry(uint param_1,uint param_2)
+void dispatch_event_with_retry(uint event_code, uint reg_value)
 
 {
-  int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  bool bVar3;
-  uint8_t auStack_a [2];
-  
-  if (((int)param_1 >> 8 == 0x12) || ((int)param_1 >> 8 == 0x19)) {
+  int poll_result;
+  int retry_count;
+  bool needs_dispatch;
+
+  if (((int)event_code >> 8 == 0x12) || ((int)event_code >> 8 == 0x19)) {
     if (DAT_80048094/*SDRAM*/ == '\x01') {
-      param_2 = param_2 & 0xffff | 6;
+      reg_value = reg_value & 0xffff | 6;
     }
     else {
-      param_2 = param_2 & 0xfff9;
+      reg_value = reg_value & 0xfff9;
     }
   }
-  bVar3 = (param_1 & 3) != 0;
-  if (bVar3) {
-    set_two_register_bits(1,0xf);
+  needs_dispatch = (event_code & 3) != 0;
+  if (needs_dispatch) {
+    set_two_register_bits(1, 0xf);
   }
-  store_value_at_dat_offset_100f1f4a(param_2);
-  store_value_at_dat_offset_100f1f58(param_1);
-  if (bVar3) {
-    iVar2 = 0;
+  store_value_at_dat_offset_100f1f4a(reg_value);
+  store_value_at_dat_offset_100f1f58(event_code);
+  if (needs_dispatch) {
+    retry_count = 0;
     do {
-      iVar1 = poll_status_and_dispatch(auStack_a);
-      if (iVar1 == 0) {
+      /* original passes (reg_value & 0xffff) - 2 in r4; cast satisfies the
+         prototype while producing the identical register value */
+      poll_result = poll_status_and_dispatch((ushort *)((reg_value & 0xffff) - 2));
+      if (poll_result == 0) {
         return;
       }
-      iVar2 = iVar2 + 1;
-    } while (iVar2 < 100);
+      retry_count = retry_count + 1;
+    } while (retry_count < 100);
   }
   return;
 }

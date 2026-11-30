@@ -6,10 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Removing unreachable block (ram,0x100f009c) */
-
 void empty_stub_100f0086(void)
-
 {
   return;
 }

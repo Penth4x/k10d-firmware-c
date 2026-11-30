@@ -17,15 +17,15 @@
 uint32_t check_then_fetch_value(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = retry_acquire_resource_0x31a();
-  if (iVar1 == 0) {
-    uVar2 = wait_for_event_then_cleanup();
+  int check_result;
+  uint32_t result;
+
+  check_result = retry_acquire_resource_0x31a();
+  if (check_result == 0) {
+    result = wait_for_event_then_cleanup();
   }
   else {
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
-  return uVar2;
+  return result;
 }

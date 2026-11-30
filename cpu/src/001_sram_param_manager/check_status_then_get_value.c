@@ -17,16 +17,16 @@
 uint32_t check_status_then_get_value(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
+  int init_status;
+  uint32_t result;
+
   call_function_pointer_and_delay(1);
-  iVar1 = run_nine_step_init_sequence();
-  if (iVar1 == 0) {
-    uVar2 = init_state_and_wait_for_ready();
+  init_status = run_nine_step_init_sequence();
+  if (init_status == 0) {
+    result = init_state_and_wait_for_ready();
   }
   else {
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
-  return uVar2;
+  return result;
 }

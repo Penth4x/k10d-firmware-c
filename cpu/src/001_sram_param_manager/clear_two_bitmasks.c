@@ -6,14 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_two_bitmasks(ushort param_1,ushort param_2)
+void clear_two_bitmasks(ushort mask_a, ushort mask_b)
 
 {
-  ushort uVar1;
-  
-  uVar1 = read_word_at_dat_offset_100f1f90();
-  store_word_at_dat_offset_100f1f82(uVar1 & (param_1 ^ 0xffff));
-  uVar1 = read_word_at_dat_offset_100f1fc8();
-  store_word_at_dat_offset_100f1fba(uVar1 & (param_2 ^ 0xffff));
+  ushort word_val;
+
+  word_val = read_word_at_dat_offset_100f1f90();
+  store_word_at_dat_offset_100f1f82(word_val & (mask_a ^ 0xffff));
+  word_val = read_word_at_dat_offset_100f1fc8();
+  store_word_at_dat_offset_100f1fba(word_val & (mask_b ^ 0xffff));
   return;
 }

@@ -18,21 +18,15 @@
 uint32_t check_two_calls_for_error(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = check_and_init_subsystem();
-  if (iVar1 == -1) {
-    uVar2 = 0xffffffff;
+  int subsystem_status;
+
+  subsystem_status = check_and_init_subsystem();
+  if (subsystem_status == -1) {
+    return 0xffffffff;
   }
-  else {
-    iVar1 = check_and_init_subsystem();
-    if (iVar1 == -1) {
-      uVar2 = 0xffffffff;
-    }
-    else {
-      uVar2 = 0;
-    }
+  subsystem_status = check_and_init_subsystem();
+  if (subsystem_status == -1) {
+    return 0xffffffff;
   }
-  return uVar2;
+  return 0;
 }

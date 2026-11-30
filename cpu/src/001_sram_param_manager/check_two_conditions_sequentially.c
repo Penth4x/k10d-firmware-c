@@ -9,21 +9,21 @@
 uint32_t check_two_conditions_sequentially(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = poll_status_until_bit5_set();
-  if (iVar1 == -1) {
-    uVar2 = 0xffffffff;
+  int poll_result;
+  uint32_t result;
+
+  poll_result = poll_status_until_bit5_set();
+  if (poll_result == -1) {
+    result = 0xffffffff;
   }
   else {
-    iVar1 = poll_status_word_twice();
-    if (iVar1 == -1) {
-      uVar2 = 0xffffffff;
+    poll_result = poll_status_word_twice();
+    if (poll_result == -1) {
+      result = 0xffffffff;
     }
     else {
-      uVar2 = 0;
+      result = 0;
     }
   }
-  return uVar2;
+  return result;
 }
