@@ -25,9 +25,8 @@ void iterate_virtual_object_array(void)
   if (0 < DAT_10011d18/*ROM*/) {
     elem_offset = 0;
     do {
-      /* B-9: original loads callee from base+elem_offset+8 (direct fn-ptr field),
-         not from a vtable slot; kept as-is for byte-identical recompile */
-      (((vtbl_entry*)((char*)PTR_DAT_10011cb8 + elem_offset))[1].fn)(
+      /* Original loads callee directly from base+elem_offset+8 (ldi:8 #0x8,r13 / ld @(r13,r12),r12) */
+      (*(code *)*(uint32_t *)((char *)PTR_DAT_10011cb8 + elem_offset + 8))(
           1, 0, 0, *(uint32_t*)((char*)PTR_DAT_10011cb8 + 4));
       loop_count = loop_count + 1;
       elem_offset = elem_offset + 0xc;
