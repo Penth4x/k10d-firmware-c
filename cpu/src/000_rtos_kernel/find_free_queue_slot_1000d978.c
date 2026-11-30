@@ -29,9 +29,11 @@ int find_free_queue_slot_1000d978(ushort *req)
     }
     else {
       slot_idx = 0;
+      /* B-9: original dereferences DAT_10011d04 (ldi:32 0x10011d04,r12 / ld @r12,r3) */
+      int queue_base = DAT_10011d04;
       if (0 < DAT_10011d40/*ROM*/) {
         do {
-          if (*(short *)(slot_idx * 0xe + DAT_10011d04/*ROM*/) == -2) {
+          if (*(short *)(queue_base + slot_idx * 0xe) == -2) {
             ret_code = (int)(short)((short)slot_idx + 1);
             break;
           }
