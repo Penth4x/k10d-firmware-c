@@ -12,6 +12,6 @@ void write_high_bits_to_40040004(uint32_t param_1,ushort value)
 
 {
   // mask out bits 14-15 (0xc000) of value and write them to HW reg 0x40040004
-  _DAT_40040004 = value & 0xc000;
+  *(uint16_t *)&_DAT_40040004 = value & 0xc000; /* B-12s: sth store, not st */
   return;
 }
