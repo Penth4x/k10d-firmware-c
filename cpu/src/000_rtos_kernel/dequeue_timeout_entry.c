@@ -29,13 +29,16 @@ void dequeue_timeout_entry(short slot_idx)
   int entry_off;
   int next_link_addr;
 
+  /* B-9: DAT_10011d04 holds a POINTER to the timeout-slot array base.
+   * Original: ldi:32 0x10011d04,r9 / ld @r9,r0 -> r0 = *(int*)0x10011d04 */
+  int queue_base = DAT_10011d04;
   slot_byte_off = slot_idx * 0xe;
-  entry_id = *(short *)(DAT_10011d04/*ROM*/ + slot_byte_off - 0xe);
+  entry_id = *(short *)(queue_base + slot_byte_off - 0xe);
   entry_off = (int)entry_id;
   if (entry_off != -1) {
-    *(short *)(DAT_10011d04/*ROM*/ + slot_byte_off - 2) = entry_id;
+    *(short *)(queue_base + slot_byte_off - 2) = entry_id;
     insert_into_timeout_queue_1000fc60(entry_id, slot_idx);
-    slot_ptr = DAT_10011d04/*ROM*/ + slot_byte_off;
+    slot_ptr = queue_base + slot_byte_off;
     if ((*(short *)(slot_ptr - 6) == 3) &&
        (*(short *)(slot_ptr - 4) < *(short *)(entry_off * 0x44 + 0x6a001c00))) {
       *(uint16_t *)(entry_off * 0x44 + 0x6a001c00) = *(uint16_t *)(slot_ptr - 4);
@@ -44,7 +47,7 @@ void dequeue_timeout_entry(short slot_idx)
     entry_off = entry_off * 0x44;
     next_id = *(short *)(entry_off + 0x6a001be8);
     if (next_id == -1) {
-      slot_ptr = DAT_10011d04/*ROM*/ + slot_byte_off;
+      slot_ptr = queue_base + slot_byte_off;
       next_link_addr = -0xc;
     }
     else {
@@ -52,7 +55,7 @@ void dequeue_timeout_entry(short slot_idx)
       next_link_addr = next_id * 0x44 + 0x6a001be8;
     }
     *(uint16_t *)(next_link_addr + slot_ptr) = 0xffff;
-    *(short *)(DAT_10011d04/*ROM*/ + slot_byte_off - 0xe) = next_id;
+    *(short *)(queue_base + slot_byte_off - 0xe) = next_id;
     if ((*(byte *)(entry_off + 0x6a001c06) & 8) == 0) {
       *(uint8_t *)(entry_off + 0x6a001c06) = 2;
       ready_list_insert(entry_id);
