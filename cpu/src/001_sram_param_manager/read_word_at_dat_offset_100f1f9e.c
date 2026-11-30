@@ -11,5 +11,8 @@
 uint16_t read_word_at_dat_offset_100f1f9e(void)
 
 {
-  return *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0x32);
+  /* _DAT_800482d4 holds the base pointer to the DAT block;
+   * return the 16-bit field at byte offset 0x32 within it. */
+  uint32_t dat_base = _DAT_800482d4/*SDRAM*/;
+  return *(uint16_t *)(dat_base + 0x32);
 }

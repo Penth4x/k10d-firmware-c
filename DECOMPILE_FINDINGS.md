@@ -1294,3 +1294,35 @@ The decompiled C faithfully represents the original machine code. I verified:
 - Loop increments: r8 += 0x200 (param_3), r9 += 1 (counter), r10 += 1 (param_1 in delay slot, always executes) all match
 - Loop condition `cmp r11,r9` / `bc:d` (unsigned <) matches `uVar3 < param_2`
 - Return values: 0xffffffff on failure (via `ldi:8 #0xff` + `extsb`), 0 on success
+
+## poll_status_with_retry_100f142a  (`cpu/src/001_sram_param_manager/poll_status_with_retry_100f142a.c`)
+- [none] Sign-extension mismatch on failure return: C `uVar3 = 0xffffffff` (line `uVar3 = 0xffffffff;`) vs asm `ldi:8 #0xff,r8` at 0x100f1436 (zero-extended → 0x000000ff) with `extsb r8` at 0x100f143c only in the delay slot of the *not-taken* `bne:d` (early-exit path). In the loop-failure path (test_bit_16_of_status_word() != 0, check_two_status_flags returns -1 both iterations, or bit/subroutine check fails), r8 remains 0x000000ff and `mov r8,r4` at 0x100f149a returns 0x000000ff, but the C returns 0xffffffff. The decompiler incorrectly propagated the sign-extension from the early-exit path to all paths.
+
+## poll_status_word_twice  (`cpu/src/001_sram_param_manager/poll_status_word_twice.c`)
+- [B-9] `lduh @r12,r4` (16-bit unsigned load from 0x800480c0) @ `store_value_at_dat_offset_100f1f2e(_DAT_800480c0/*SDRAM*/)` vs `0x100f15ca: lduh @r12,r4` -> the C passes a 32-bit value where the original reads only the low 16 bits (zero-extended). The fcc confirms this: it emits `LD @R12,R4` (32-bit word load) instead of `LDUH`, meaning `_DAT_800480c0` is declared as a 32-bit type in the header. The original firmware reads a `uint16_t` and zero-extends it to 32-bit for the call argument; the C reads a full `uint32_t`, so the upper 16 bits of the memory word at 0x800480c0 leak into the argument.
+
+## read_byte_at_offset_0x2f  (`cpu/src/001_sram_param_manager/read_byte_at_offset_0x2f.c`)
+- none
+
+The decompiled C faithfully matches the original machine code. The sequence is:
+1. `ldi:32 #0x800482d4,r12` / `ld @r12,r0` → load the 32-bit pointer stored at global `_DAT_800482d4` into `r0`.
+2. `ldi:8 #0x2f,r13` → offset constant.
+3. `ret:d` with delay-slot `ldub @(r13,r0),r4` → return the unsigned byte at `r0 + 0x2f`.
+
+The C `*(uint8_t *)(_DAT_800482d4 + 0x2f)` performs exactly this: `_DAT_800482d4` is the 32-bit value (pointer) at that address, integer-add 0x2f, cast to `uint8_t*`, dereference. Width (`ldub` → `uint8_t`), offset (0x2f, unscaled), and sign (zero-extended) all agree. No bug-class hit.
+
+## read_word_at_dat_offset_100f1f66  (`cpu/src/001_sram_param_manager/read_word_at_dat_offset_100f1f66.c`)
+- [none] Missing first dereference (pointer chase collapsed) @ `return *(uint16_t *)(_DAT_800482d4 + 0x30);` vs `ldi:32 #0x800482d4,r12 / ld @r12,r0 / ldi:8 #0x30,r13 / ret:d / lduh @(r13,r0),r4` -> The machine code performs TWO memory accesses: (1) a 32-bit word load from address 0x800482d4 into r0 (loading a pointer), then (2) a 16-bit halfword load from (r0 + 0x30). The decompiled C collapses this into a single halfword read at (0x800482d4 + 0x30), which is a completely different address. The first `ld @r12,r0` (pointer load) is entirely missing from the C.
+
+## read_word_at_dat_offset_100f1f90  (`cpu/src/001_sram_param_manager/read_word_at_dat_offset_100f1f90.c`)
+- [none] Missing intermediate dereference: C reads `*(uint16_t*)(_DAT_800482d4 + 0x34)` (single halfword load from address 0x80048308) @ `return *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0x34);` vs asm `ld @r12,r0` (word load from 0x800482d4 into r0) then `lduh @(r13,r0),r4` (halfword load from r0+0x34) -> the C drops the first `ld` entirely; the real effective address is `*(uint32_t*)0x800482d4 + 0x34`, not `0x800482d4 + 0x34`. The decompiler collapsed a two-level indirection (pointer-in-global → field) into a single direct offset, changing which memory is read.
+- [type] opaque object `_DAT_800482d4`: field at offset 0x34 (uint16) dereferenced but no struct type; the global holds a pointer to an SRAM parameter block (unit `001_sram_param_manager`). Recovery: identify the struct by cross-referencing other functions that load the same global and access adjacent offsets (0x00–0x38 range); the vtable/first-word layout of that block will name the class.
+
+## read_word_at_dat_offset_100f1f9e  (`cpu/src/001_sram_param_manager/read_word_at_dat_offset_100f1f9e.c`)
+- none
+- [type] opaque object `_DAT_800482d4`: the global holds a base pointer (loaded via `ld @r12,r0`), and the function reads a `uint16_t` field at byte offset `0x32` from it (`lduh @(r13,r0),r4` with `r13=0x32`), but no struct type is known for the pointed-to DAT block; no vtable is present to identify a class. Recover it by surveying the other accessors of `_DAT_800482d4` in unit `001_sram_param_manager` (the caller `poll_status_and_dispatch` only stores the result into `state_word`, giving no argument-type clue) and naming the struct by its field offsets.
+
+## read_word_at_dat_offset_100f1fc8  (`cpu/src/001_sram_param_manager/read_word_at_dat_offset_100f1fc8.c`)
+- none
+
+The decompiled C `*(uint16_t *)(_DAT_800482d4 + 0x36)` correctly represents the two-step machine-code sequence: (1) `ld @r12,r0` loads the pointer value stored at 0x800482d4, then (2) `lduh @(r13,r0),r4` in the delay slot reads the 16-bit halfword at (pointer + 0x36). The fcc recompile matches the original instruction-for-instruction. No divergence in width, offset, indirection, or control flow.

@@ -11,5 +11,6 @@
 uint16_t read_word_at_dat_offset_100f1f66(void)
 
 {
-  return *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0x30);
+  uint32_t base_ptr = *(uint32_t *)&_DAT_800482d4;
+  return *(uint16_t *)(base_ptr + 0x30);
 }

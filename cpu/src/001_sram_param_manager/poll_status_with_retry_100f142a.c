@@ -23,32 +23,33 @@
 uint32_t poll_status_with_retry_100f142a(void)
 
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  char cVar4;
-  bool bVar5;
-  
-  iVar1 = test_bit_16_of_status_word();
-  uVar3 = 0xffffffff;
-  if (iVar1 != 0) {
-    cVar4 = '\x01';
+  int status;
+  uint helper_result;
+  uint32_t return_value;
+  char retry_count;
+  bool has_more_retries;
+
+  status = test_bit_16_of_status_word();
+  return_value = 0xffffffff;
+  if (status != 0) {
+    retry_count = '\x01';
     do {
-      iVar1 = check_two_status_flags(0xd3a);
-      if (iVar1 != -1) {
+      status = check_two_status_flags(0xd3a);
+      if (status != -1) {
         store_value_at_dat_offset_100f1f2e(0x40);
         store_value_at_dat_offset_8(0);
-        dispatch_event_with_retry(0xd3a,0x10);
-        uVar2 = call_helper_with_zero_arg_100f19a0();
-        if (((uVar2 & 0xf3f0000) == 0) && (iVar1 = call_subroutine_twelve_times(), iVar1 != -1)) {
-          uVar3 = 0;
+        dispatch_event_with_retry(0xd3a, 0x10);
+        helper_result = call_helper_with_zero_arg_100f19a0();
+        if (((helper_result & 0xf3f0000) == 0) &&
+            (status = call_subroutine_twelve_times(), status != -1)) {
+          return_value = 0;
         }
         break;
       }
-      bVar5 = cVar4 != '\0';
-      cVar4 = cVar4 + -1;
-    } while (bVar5);
+      has_more_retries = retry_count != '\0';
+      retry_count = retry_count + -1;
+    } while (has_more_retries);
     store_value_at_dat_offset_100f1f2e(_DAT_800480c0/*SDRAM*/);
   }
-  return uVar3;
+  return return_value;
 }

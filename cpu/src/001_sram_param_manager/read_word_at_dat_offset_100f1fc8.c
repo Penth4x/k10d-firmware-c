@@ -11,5 +11,7 @@
 uint16_t read_word_at_dat_offset_100f1fc8(void)
 
 {
-  return *(uint16_t *)(_DAT_800482d4/*SDRAM*/ + 0x36);
+  /* _DAT_800482d4 holds a base pointer into the SRAM parameter table;
+     return the 16-bit entry at byte offset 0x36 from that base. */
+  return *(uint16_t *)(_DAT_800482d4 + 0x36);
 }

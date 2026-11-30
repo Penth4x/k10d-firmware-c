@@ -19,25 +19,25 @@
 uint32_t retry_acquire_resource_0x209(void)
 
 {
-  int iVar1;
-  char cVar2;
-  bool bVar3;
-  
-  iVar1 = test_bit_16_of_status_word();
-  if (iVar1 != 0) {
-    cVar2 = '\x01';
+  int status_result;
+  char retry_count;
+  bool should_retry;
+
+  status_result = test_bit_16_of_status_word();
+  if (status_result != 0) {
+    retry_count = 1;
     do {
-      iVar1 = check_two_status_flags(0x209);
-      if (iVar1 != -1) {
+      status_result = check_two_status_flags(0x209);
+      if (status_result != -1) {
         store_value_at_dat_offset_8(0);
-        dispatch_event_with_retry(0x209,0);
+        dispatch_event_with_retry(0x209, 0);
         fill_four_word_array(&DAT_800480ac/*SDRAM*/);
         empty_stub_100f0f1a();
         return 0;
       }
-      bVar3 = cVar2 != '\0';
-      cVar2 = cVar2 + -1;
-    } while (bVar3);
+      should_retry = (retry_count != 0);
+      retry_count = retry_count - 1;
+    } while (should_retry);
   }
   return 0xffffffff;
 }

@@ -19,21 +19,21 @@
 uint32_t poll_status_until_bit_set(void)
 
 {
-  uint uVar1;
-  uint32_t uVar2;
-  int iVar3;
-  
-  uVar2 = 0xffffffff;
-  iVar3 = 0;
+  uint32_t status_word;
+  uint32_t result;
+  int poll_count;
+
+  result = 0xffffffff;
+  poll_count = 0;
   do {
-    uVar1 = get_sram_field_at_offset_0x24();
-    if ((uVar1 & 0x800) != 0) {
-      uVar2 = 0;
+    status_word = get_sram_field_at_offset_0x24();
+    if ((status_word & 0x800) != 0) {  /* bit 11: ready/complete flag */
+      result = 0;
       break;
     }
     infinite_loop_100f1cb0();
-    iVar3 = iVar3 + 1;
-  } while (iVar3 < 10000);
+    poll_count = poll_count + 1;
+  } while (poll_count < 10000);
   store_value_at_dat_800482d4_offset_0x34(0x20);
-  return uVar2;
+  return result;
 }

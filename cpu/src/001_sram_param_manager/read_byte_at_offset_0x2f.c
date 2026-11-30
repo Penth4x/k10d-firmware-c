@@ -11,5 +11,7 @@
 uint8_t read_byte_at_offset_0x2f(void)
 
 {
-  return *(uint8_t *)(_DAT_800482d4/*SDRAM*/ + 0x2f);
+  /* _DAT_800482d4 holds a pointer to a status/param block in SDRAM;
+     return the byte at offset 0x2f within that block. */
+  return *(uint8_t *)(_DAT_800482d4 + 0x2f);
 }
