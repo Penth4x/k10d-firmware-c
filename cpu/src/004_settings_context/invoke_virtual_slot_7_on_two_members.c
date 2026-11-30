@@ -6,12 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_7_on_two_members(cls_105576e0 *param_1)
-
+void invoke_virtual_slot_7_on_two_members(cls_105576e0 *obj)
 {
-  (((vtbl_entry*)(param_1->field_0x18))[7].fn)
-            ((int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[7].adj,0);
-  (((vtbl_entry*)(param_1->field_0x40))[7].fn)
-            ((int)&param_1->field_0x40 + (int)((vtbl_entry*)(param_1->field_0x40))[7].adj,0);
-  return;
+  ((vtbl_entry *)obj->field_0x18)[7].fn(
+    (int)&obj->field_0x18 + (int)((vtbl_entry *)obj->field_0x18)[7].adj, 0);
+  ((vtbl_entry *)obj->field_0x40)[7].fn(
+    (int)&obj->field_0x40 + (int)((vtbl_entry *)obj->field_0x40)[7].adj, 0);
 }

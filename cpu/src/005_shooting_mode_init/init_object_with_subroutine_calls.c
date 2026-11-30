@@ -18,17 +18,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_subroutine_calls(void *param_1)
+void init_object_with_subroutine_calls(cls_10558b34 *ctx)
 
 {
-  cls_10558b34 *pcVar1;
-  
-  *(uint32_t *)((int)param_1 + 0x68) = 0;
-  *(uint32_t *)((int)param_1 + 0x14) = 0;
-  pcVar1 = (cls_10558b34 *)((int)param_1 + 0x18);
-  register_ten_menu_items_1037bee4((int)pcVar1,(uint)*(byte *)((int)param_1 + 0x80));
+  cls_10558b34 *sub_ctx;
+
+  *(uint32_t *)((int)ctx + 0x68) = 0;  /* word store at offset 0x68 (in _tail) */
+  *(uint32_t *)((int)ctx + 0x14) = 0;  /* word store at offset 0x14 (in _pad_0xc) */
+  sub_ctx = (cls_10558b34 *)((int)ctx + 0x18);
+  register_ten_menu_items_1037bee4((int)sub_ctx, *(uint8_t *)((int)ctx + 0x80));
   call_helper_on_struct_field_1036c46c();
-  register_two_menu_items_1037bc0e(pcVar1);
-  call_helper_on_struct_field_1036c41a(param_1,pcVar1,1);
+  register_two_menu_items_1037bc0e(sub_ctx);
+  call_helper_on_struct_field_1036c41a(ctx, sub_ctx, 1);
   return;
 }

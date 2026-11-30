@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_on_two_objects_103658cc(cls_105576e0 *param_1)
-
+void invoke_virtual_slot_on_two_objects_103658cc(cls_105576e0 *obj)
 {
-  (((vtbl_entry*)(param_1->field_0x18))[12].fn)
-            ((int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[12].adj);
-  (((vtbl_entry*)(param_1->field_0x40))[12].fn)
-            ((int)&param_1->field_0x40 + (int)((vtbl_entry*)(param_1->field_0x40))[12].adj);
-  return;
+  /* vtable slot 12 (offset 0x60): 16-bit this-adj + 32-bit fn */
+  vtbl_entry *vt1 = (vtbl_entry *)obj->field_0x18;
+  vtbl_entry *vt2 = (vtbl_entry *)obj->field_0x40;
+
+  vt1[12].fn(0x18 + (int)vt1[12].adj);
+  vt2[12].fn(0x40 + (int)vt2[12].adj);
 }

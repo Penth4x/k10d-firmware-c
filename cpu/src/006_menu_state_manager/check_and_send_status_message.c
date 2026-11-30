@@ -18,28 +18,27 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t check_and_send_status_message(void *param_1)
+uint32_t check_and_send_status_message(cls_105576e0 *ctx)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  uintptr_t sp;
-  uint8_t auStack_1c [16];
-  int iStack_c;
-  
-  iStack_c = 0;
-  dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
-  uVar2 = 1;
-  if ((((iStack_c != 0) && (*(short *)(iStack_c + 4) == _DAT_80015d3c/*SDRAM*/)) &&
-      (*(short *)(iStack_c + 6) == _DAT_80015d3e/*SDRAM*/)) &&
+  int cmp_result;
+  uint32_t status;
+  uint8_t local_buf[16];
+  int status_ptr;
+
+  status_ptr = 0;
+  dispatch_event_and_return_offset(ctx, &status_ptr, 0xffffffff);
+  status = 1;
+  if ((((status_ptr != 0) && (*(short *)(status_ptr + 4) == _DAT_80015d3c/*SDRAM*/)) &&
+      (*(short *)(status_ptr + 6) == _DAT_80015d3e/*SDRAM*/)) &&
      ((_DAT_80015d1c/*SDRAM*/ == 2 && (DAT_80015f14/*SDRAM*/ != '\0')))) {
-    copy_two_words_from_param2((int)auStack_1c,-0x7ffea2fc);
-    iVar1 = compare_two_int_pairs((int *)(0x80018058/*SDRAM*/),(int *)(auStack_1c));
-    free_heap_if_flagged_1045c402(auStack_1c,2);
-    uVar2 = 0;
-    if (iVar1 == 0) {
-      uVar2 = 2;
+    copy_two_words_from_param2((int)local_buf, -0x7ffea2fc);
+    cmp_result = compare_two_int_pairs((int *)(0x80018058/*SDRAM*/), (int *)(local_buf));
+    free_heap_if_flagged_1045c402(local_buf, 2);
+    status = 0;
+    if (cmp_result == 0) {
+      status = 2;
     }
   }
-  return uVar2;
+  return status;
 }

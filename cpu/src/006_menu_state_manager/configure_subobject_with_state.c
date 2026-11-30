@@ -22,7 +22,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void configure_subobject_with_state(int param_1)
+void configure_subobject_with_state(int menu_obj)
 
 {
   struct {
@@ -30,30 +30,32 @@ void configure_subobject_with_state(int param_1)
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
-  } _cfg_28;
-  uint32_t uVar1;
-  cls_10558b34 *pcVar2;
-  uintptr_t sp;
-  uint16_t uStack_1a;
-  uint32_t auStack_18 [4];
-  
-  pcVar2 = (cls_10558b34 *)(param_1 + 0x18);
-  register_two_menu_items_1037be8e((int)(pcVar2),(uint16_t)(*(uint16_t *)(*(int *)(param_1 + 0x70) + 4)), (uint16_t)(*(uint16_t *)(*(int *)(param_1 + 0x70) + 6)));
+  } menu_cfg;
+  uint32_t word_val;
+  cls_10558b34 *sub_obj;
+  uint16_t second_id;
+  uint32_t scratch_buf[4];
+  uint16_t *id_pair;
+
+  sub_obj = (cls_10558b34 *)(menu_obj + 0x18);
+  id_pair = (uint16_t *)(*(int *)(menu_obj + 0x70));
+  register_two_menu_items_1037be8e((int)sub_obj, id_pair[2], id_pair[3]);
+
   if (DAT_80015f14/*SDRAM*/ == '\0') {
-    invoke_virtual_method_on_object_1037be60((int)(pcVar2),(uint32_t)(0));
+    invoke_virtual_method_on_object_1037be60((int)sub_obj, 0);
   }
   else {
-    _cfg_28.uStack_28 = _DAT_80015d24/*SDRAM*/;
-    _cfg_28.uStack_24 = _DAT_80015d28/*SDRAM*/;
-    _cfg_28.uStack_20 = _DAT_80015d2c/*SDRAM*/;
-    copy_two_words_from_param2((int)auStack_18,-0x7ffea2fc);
-    uVar1 = return_first_word_1045c514(auStack_18);
-    _cfg_28.uStack_1c = (short)uVar1;
-    uVar1 = read_struct_field_at_offset_4(auStack_18);
-    uStack_1a = (short)uVar1;
-    register_menu_item_with_data_1037bdfa(pcVar2,1,&_cfg_28.uStack_28);
-    invoke_virtual_method_on_object_1037be60((int)(pcVar2),(uint32_t)(1));
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    menu_cfg.uStack_28 = _DAT_80015d24/*SDRAM*/;
+    menu_cfg.uStack_24 = _DAT_80015d28/*SDRAM*/;
+    menu_cfg.uStack_20 = _DAT_80015d2c/*SDRAM*/;
+    copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
+    word_val = return_first_word_1045c514(scratch_buf);
+    menu_cfg.uStack_1c = (short)word_val;
+    word_val = read_struct_field_at_offset_4(scratch_buf);
+    second_id = (short)word_val;
+    register_menu_item_with_data_1037bdfa(sub_obj, 1, &menu_cfg.uStack_28);
+    invoke_virtual_method_on_object_1037be60((int)sub_obj, 1);
+    free_heap_if_flagged_1045c402(scratch_buf, 2);
   }
   return;
 }
