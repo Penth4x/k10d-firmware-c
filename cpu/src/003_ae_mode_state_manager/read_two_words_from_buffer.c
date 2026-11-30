@@ -16,21 +16,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-void read_two_words_from_buffer(int param_1)
+void read_two_words_from_buffer(cls_105575b0 *mode_mgr)
 
 {
-  ushort uVar1;
-  uint extraout_r4;
-  ushort *puVar2;
-  int iVar4;
-  byte bVar3;
-  
-  iVar4 = param_1 + 0x1c;
-  bVar3 = read_byte_at_offset_five_1051e50e(iVar4);
-  extraout_r4 = (uint)bVar3;
-  puVar2 = (ushort *)read_array_element_at_offset(iVar4,extraout_r4);
-  uVar1 = *puVar2;
-  iVar4 = read_array_element_at_offset(iVar4,extraout_r4);
-  dispatch_event_to_handler_103653a0(param_1,extraout_r4,(uint)uVar1,(uint)*(ushort *)(iVar4 + 2));
+  int base_offset;
+  uint length;
+  ushort *first_ptr;
+  ushort first_word;
+  int second_ptr;
+
+  base_offset = (int)mode_mgr + 0x1c;
+  length = read_byte_at_offset_five_1051e50e(base_offset);
+  first_ptr = (ushort *)read_array_element_at_offset(base_offset, length);
+  first_word = *first_ptr;
+  second_ptr = read_array_element_at_offset(base_offset, length);
+  dispatch_event_to_handler_103653a0((int)mode_mgr, length, (uint)first_word,
+                                     (uint)*(ushort *)(second_ptr + 2));
   return;
 }

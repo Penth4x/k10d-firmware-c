@@ -15,69 +15,72 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t process_short_value_change(int *param_1)
+uint32_t process_short_value_change(int *obj)
 
 {
-  uint uVar1;
-  short sVar2;
-  uint extraout_r4;
-  short *psVar3;
-  int iVar4;
-  char cVar7;
-  int iVar5;
-  cls_105aae94 *pcVar8;
-  int *piVar9;
-  int *piVar10;
-  byte bVar6;
-  
-  piVar9 = param_1 + 7;
-  bVar6 = read_byte_at_offset_five_1051e50e((int)piVar9);
-  extraout_r4 = (uint)bVar6;
-  psVar3 = (short *)read_array_element_at_offset((int)piVar9,extraout_r4);
-  sVar2 = *psVar3;
-  iVar4 = read_array_element_at_offset((int)piVar9,extraout_r4);
-  uVar1 = (uint)*(ushort *)(iVar4 + 2);
-  if (*(short *)((int)param_1 + 0x21e) == 0) {
-    *(short *)(param_1 + 0x87) = sVar2;
-    pcVar8 = (cls_105aae94 *)(param_1 + 0x89);
-    check_and_zero_two_buffers(pcVar8);
-    store_value_at_offset_eight_1047e480(pcVar8,1);
-    iVar4 = process_event_and_return_field_1036bc82(param_1,(uint)*(ushort *)(param_1 + 0x87),pcVar8);
-    if (iVar4 != 1) {
+  uint src_byte_u;
+  short new_value;
+  short *value_ptr;
+  int ret_val;
+  int tbl_result;
+  uint sub_value;
+  cls_105aae94 *sub_obj;
+  int *sub_obj_ptr;
+  int *src_ptr;
+  byte src_byte;
+  byte buf_byte;
+
+  src_ptr = obj + 7;
+  src_byte = read_byte_at_offset_five_1051e50e((int)src_ptr);
+  src_byte_u = (uint)src_byte;
+  value_ptr = (short *)read_array_element_at_offset((int)src_ptr, src_byte_u);
+  new_value = *value_ptr;
+  ret_val = read_array_element_at_offset((int)src_ptr, src_byte_u);
+  sub_value = (uint)*(ushort *)(ret_val + 2);
+  if (*(short *)((int)obj + 0x21e) == 0) {
+    *(short *)((int)obj + 0x21c) = new_value;
+    sub_obj = (cls_105aae94 *)((int)obj + 0x224);
+    check_and_zero_two_buffers(sub_obj);
+    store_value_at_offset_eight_1047e480(sub_obj, 1);
+    ret_val = process_event_and_return_field_1036bc82(obj, (uint)*(ushort *)((int)obj + 0x21c), sub_obj);
+    if (ret_val != 1) {
       return 0;
     }
   }
-  if (sVar2 == *(short *)(param_1 + 0x87)) {
-    piVar10 = param_1 + 0x89;
-    iVar4 = read_table_entry_if_valid(piVar10,uVar1);
-    if (iVar4 == 0) {
-      iVar4 = read_array_element_at_offset((int)piVar9,extraout_r4);
-      if (*(char *)(iVar4 + 4) != '\0') {
+  if (new_value == *(short *)((int)obj + 0x21c)) {
+    sub_obj_ptr = (int *)((int)obj + 0x224);
+    ret_val = read_table_entry_if_valid(sub_obj_ptr, sub_value);
+    if (ret_val == 0) {
+      ret_val = read_array_element_at_offset((int)src_ptr, src_byte_u);
+      if (*(char *)(ret_val + 4) != '\0') {
         return 1;
       }
-      write_if_check_passes_1047e270(piVar10,uVar1,1);
-      sVar2 = *(short *)((int)param_1 + 0x21e) + 1;
+      write_if_check_passes_1047e270(sub_obj_ptr, sub_value, 1);
+      new_value = *(short *)((int)obj + 0x21e) + 1;
     }
     else {
-      write_if_check_passes_1047e270(piVar10,uVar1,0);
-      sVar2 = *(short *)((int)param_1 + 0x21e) + -1;
+      write_if_check_passes_1047e270(sub_obj_ptr, sub_value, 0);
+      new_value = *(short *)((int)obj + 0x21e) + -1;
     }
-    *(short *)((int)param_1 + 0x21e) = sVar2;
-    if (param_1[0x81] == 0) {
-      param_1[0x82] = 0;
-      (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-      request_ui_sync_code_4((void *)param_1[0x1c]);
+    *(short *)((int)obj + 0x21e) = new_value;
+    if (*(int *)((int)obj + 0x204) == 0) {
+      *(int *)((int)obj + 0x208) = 0;
+      (((vtbl_entry *)(*obj))[8].fn)((int)((vtbl_entry *)(*obj))[8].adj + (int)obj);
+      request_ui_sync_code_4((void *)*(int *)((int)obj + 0x70));
     }
-    else if (param_1[0x81] == 2) {
-      iVar4 = read_array_element_at_offset((int)piVar9,extraout_r4);
-      bVar6 = *(byte *)(iVar4 + 4);
-      cVar7 = read_byte_from_buffer(piVar10,uVar1);
-      iVar4 = 0;
-      if ((cVar7 != '\0') && (iVar5 = read_table_entry_if_valid(piVar10,uVar1), iVar5 == 1)) {
-        iVar4 = 1;
+    else if (*(int *)((int)obj + 0x204) == 2) {
+      ret_val = read_array_element_at_offset((int)src_ptr, src_byte_u);
+      src_byte = *(byte *)(ret_val + 4);
+      buf_byte = read_byte_from_buffer(sub_obj_ptr, sub_value);
+      ret_val = 0;
+      if (buf_byte != '\0') {
+        tbl_result = read_table_entry_if_valid(sub_obj_ptr, sub_value);
+        if (tbl_result == 1) {
+          ret_val = 1;
+        }
       }
-      set_menu_item_flags(param_1 + 0x6d,(uint)bVar6,iVar4);
-      request_ui_sync_code_4(param_1 + 0x6d);
+      set_menu_item_flags((void *)((int)obj + 0x1b4), (uint)src_byte, ret_val);
+      request_ui_sync_code_4((void *)((int)obj + 0x1b4));
     }
   }
   return 1;

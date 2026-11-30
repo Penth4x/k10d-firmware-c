@@ -15,16 +15,19 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_object_at_offset_0x70(void *param_1)
+void release_object_at_offset_0x70(void *obj)
 
 {
-  int *piVar1;
-  
+  void *sub_obj;
+
   call_helper_on_struct_field_1036c46c();
-  piVar1 = *(int **)((int)param_1 + 0x70);
-  if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[13].fn)((int)((vtbl_entry*)(*piVar1))[13].adj + (int)piVar1);
-    call_helper_on_struct_field_1036c41a(param_1,*(void **)((int)param_1 + 0x70),1);
+  sub_obj = *(void **)((int)obj + 0x70);
+  if (sub_obj != (void *)0x0) {
+    /* Cfront vtable dispatch: entry 13 at vtable+0x68, 16-bit signed this-adjustment */
+    vtbl_entry *vt = (vtbl_entry *)*(void **)sub_obj;
+    vt[13].fn((int)vt[13].adj + (int)sub_obj);
+    /* original reloads obj+0x70 for the 2nd arg (separate word load, not CSE'd across the call) */
+    call_helper_on_struct_field_1036c41a(obj, *(void **)((int)obj + 0x70), 1);
   }
   return;
 }

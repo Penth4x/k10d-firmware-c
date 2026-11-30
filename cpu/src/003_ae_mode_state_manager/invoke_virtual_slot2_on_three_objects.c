@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot2_on_three_objects(uint32_t param_x0)
+void invoke_virtual_slot2_on_three_objects(cls_10559218 *obj)
 
 {
+  /* Reset three AE mode state objects in SDRAM via virtual slot 2 */
   reset_object_fields_and_call_base((cls_105b9458 *)0x800158dc/*SDRAM*/);
   reset_object_fields_and_call_base((cls_105b9458 *)0x80015af0/*SDRAM*/);
   reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);

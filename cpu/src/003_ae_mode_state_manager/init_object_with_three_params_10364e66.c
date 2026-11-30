@@ -12,16 +12,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t init_object_with_three_params_10364e66(void *param_1)
+uint32_t init_object_with_three_params_10364e66(cls_10559218 *obj)
 
 {
-  uintptr_t sp;
-  uint32_t *puVar1;
-  uint8_t local_10 [4];
-  
-  puVar1 = (uint32_t *)local_10;
+  uint32_t mode_id;
+
   reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
-  *puVar1 = 3;
-  retry_virtual_call_until_not_three_10364f3c(param_1,(int)param_1 + 0x23c,-0x7ffea510,-0x7ffea2fc,*puVar1);
+  mode_id = 3;
+  retry_virtual_call_until_not_three_10364f3c(obj,(int)obj + 0x23c,-0x7ffea510,-0x7ffea2fc,mode_id);
   return 1;
 }

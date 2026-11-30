@@ -6,38 +6,38 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t process_event_and_update_state_103652c6(int *param_1)
+uint32_t process_event_and_update_state_103652c6(int *obj)
 
 {
-  ushort uVar1;
-  byte bVar6;
-  ushort *puVar2;
-  int iVar3;
-  uint32_t uVar4;
-  uint16_t uVar5;
-  cls_105aae94 *pcVar7;
-  
-  *(uint16_t *)(param_1 + 0x87) = 0;
-  *(uint16_t *)((int)param_1 + 0x21e) = 0;
-  bVar6 = read_byte_at_offset_five_1051e50e((int)(param_1 + 7));
-  puVar2 = (ushort *)read_array_element_at_offset((int)(param_1 + 7),(uint)bVar6);
-  uVar1 = *puVar2;
-  pcVar7 = (cls_105aae94 *)(param_1 + 0x89);
-  check_and_zero_two_buffers(pcVar7);
-  store_value_at_offset_eight_1047e480(pcVar7,1);
-  iVar3 = process_event_and_return_field_1036bc82(param_1,(uint)uVar1,pcVar7);
-  if (iVar3 == 1) {
-    if (*(char *)(param_1 + 0x88) != '\0') {
-      iterate_over_array_count((int *)pcVar7,1);
-      *(ushort *)(param_1 + 0x87) = uVar1;
-      uVar5 = (*(code *)0x1047e4e6/*ROM*/)(pcVar7);
-      *(uint16_t *)((int)param_1 + 0x21e) = uVar5;
+  ushort elem_value;
+  byte elem_index;
+  ushort *elem_ptr;
+  int event_result;
+  uint32_t return_code;
+  uint16_t slot_result;
+  cls_105aae94 *sub_obj;
+
+  *(uint16_t *)(obj + 0x87) = 0;
+  *(uint16_t *)((int)obj + 0x21e) = 0;
+  elem_index = read_byte_at_offset_five_1051e50e((int)(obj + 7));
+  elem_ptr = (ushort *)read_array_element_at_offset((int)(obj + 7),(uint)elem_index);
+  elem_value = *elem_ptr;
+  sub_obj = (cls_105aae94 *)(obj + 0x89);
+  check_and_zero_two_buffers(sub_obj);
+  store_value_at_offset_eight_1047e480(sub_obj,1);
+  event_result = process_event_and_return_field_1036bc82(obj,(uint)elem_value,sub_obj);
+  if (event_result == 1) {
+    if (*(char *)(obj + 0x88) != '\0') {
+      iterate_over_array_count((int *)sub_obj,1);
+      *(ushort *)(obj + 0x87) = elem_value;
+      slot_result = (*(code *)0x1047e4e6/*ROM*/)(sub_obj);
+      *(uint16_t *)((int)obj + 0x21e) = slot_result;
     }
-    init_object_and_call_virtual_slot_10364b70(param_1);
-    uVar4 = 1;
+    init_object_and_call_virtual_slot_10364b70(obj);
+    return_code = 1;
   }
   else {
-    uVar4 = 0;
+    return_code = 0;
   }
-  return uVar4;
+  return return_code;
 }
