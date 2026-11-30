@@ -15,20 +15,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_field_mismatch_or_empty(void *param_1)
+uint32_t check_field_mismatch_or_empty(cls_105575b0 *self)
 
 {
-  uint32_t uVar1;
-  int iVar2;
-  int iVar3;
-  char cVar4;
-  
-  iVar2 = get_value_from_byte_field((uint32_t)param_1);
-  iVar3 = read_byte_at_offset_one_1051e4f6((int)param_1 + 0x1c);
-  cVar4 = read_byte_at_offset_four_1051e508((int)param_1 + 0x1c);
-  uVar1 = 0;
-  if ((iVar3 != iVar2) || (cVar4 == '\0')) {
-    uVar1 = 1;
+  uint32_t result;
+  int ref_value;
+  int byte_at_one;
+  char byte_at_four;
+
+  ref_value = get_value_from_byte_field((uint32_t)self);
+  byte_at_one = read_byte_at_offset_one_1051e4f6((int)&self->field_0x1c);
+  byte_at_four = read_byte_at_offset_four_1051e508((int)&self->field_0x1c);
+  result = 0;
+  if ((byte_at_one != ref_value) || (byte_at_four == '\0')) {
+    result = 1;
   }
-  return uVar1;
+  return result;
 }

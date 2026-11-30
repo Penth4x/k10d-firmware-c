@@ -8,6 +8,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* Lazy singleton: on first call, construct the object at 0x80014db8 via
+   cls_105576e0_new and register the list node at 0x80004304; always
+   returns the object address. */
 uint32_t get_or_init_singleton_1036541a(void)
 
 {

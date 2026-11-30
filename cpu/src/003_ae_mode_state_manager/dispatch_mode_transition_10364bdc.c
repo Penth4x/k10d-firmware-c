@@ -18,7 +18,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_mode_transition_10364bdc(void *param_1)
+void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
 
 {
   struct {
@@ -26,71 +26,74 @@ void dispatch_mode_transition_10364bdc(void *param_1)
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
-  } _cfg_28;
-  uint16_t uVar1;
-  int iVar2;
-  uint extraout_r4;
-  int iVar3;
-  uint32_t uVar4;
-  cls_10559218 *pcVar6;
-  uintptr_t sp;
-  uint32_t *puVar7;
-  uint8_t local_54 [8];
-  uint16_t uStack_1a;
-  uint32_t auStack_18 [4];
-  byte bVar5;
-  
-  puVar7 = (uint32_t *)local_54;
-  iVar2 = (int)param_1 + 0x1c;
-  bVar5 = read_byte_at_offset_five_1051e50e(iVar2);
-  extraout_r4 = (uint)bVar5;
-  read_array_element_at_offset(iVar2,extraout_r4);
-  iVar3 = read_array_element_at_offset(iVar2,extraout_r4);
-  uVar1 = *(uint16_t *)(iVar3 + 2);
-  iVar3 = read_array_element_at_offset(iVar2,extraout_r4);
-  if ((*(char *)(iVar3 + 4) == '\0') && (*(char *)(extraout_r4 * 0x214 + -0x7ffe9ed8) != '\0')) {
-    write_six_param_config_block_10364da4((int)param_1);
-    iVar3 = check_and_send_status_packet_10364e9e(param_1);
-    if (iVar3 == 1) {
-      *puVar7 = 0x80015af0/*SDRAM*/;
-      puVar7[1] = 0x800158dc/*SDRAM*/;
-      iVar3 = retry_operation_five_times_10364f94((int)param_1,0,(void *)0x80018058/*SDRAM*/,0x80015d04/*SDRAM*/,*puVar7,puVar7[1]);
-      if (iVar3 == 0) {
-        *puVar7 = 0x80015af0/*SDRAM*/;
-        puVar7[1] = 0x800158dc/*SDRAM*/;
-        iVar3 = retry_operation_five_times_10364f94((int)param_1,1,(void *)0x80018058/*SDRAM*/,0x80015d04/*SDRAM*/,*puVar7,puVar7[1]);
-        if (iVar3 == 0) {
-          *puVar7 = 0x80015af0/*SDRAM*/;
-          puVar7[1] = 0x800158dc/*SDRAM*/;
-          iVar3 = retry_operation_five_times_10364f94((int)param_1,2,(void *)0x80018058/*SDRAM*/,0x80015d04/*SDRAM*/,*puVar7,puVar7[1]);
-          if (iVar3 == 0) {
-            invoke_virtual_slot2_on_three_objects((uint32_t)(param_1));
+  } menu_cfg;
+  uint16_t entry_half;
+  int sub_obj_ptr;
+  uint state_byte_u;
+  int entry_ptr;
+  uint32_t word_val;
+  cls_10559218 *menu_item;
+  uint32_t *pair_buf;
+  uint8_t pair_buf_raw[8];
+  uint16_t menu_cfg_half;
+  uint32_t word_buf[4];
+  uint8_t state_byte;
+
+  pair_buf = (uint32_t *)pair_buf_raw;
+  sub_obj_ptr = (int)obj + 0x1c;
+  state_byte = read_byte_at_offset_five_1051e50e(sub_obj_ptr);
+  state_byte_u = (uint)state_byte;
+  read_array_element_at_offset(sub_obj_ptr, state_byte_u);
+  entry_ptr = read_array_element_at_offset(sub_obj_ptr, state_byte_u);
+  entry_half = *(uint16_t *)(entry_ptr + 2);
+  entry_ptr = read_array_element_at_offset(sub_obj_ptr, state_byte_u);
+  if ((*(char *)(entry_ptr + 4) == '\0') &&
+      (*(char *)(state_byte_u * 0x214 + -0x7ffe9ed8) != '\0')) {
+    write_six_param_config_block_10364da4((int)obj);
+    entry_ptr = check_and_send_status_packet_10364e9e(obj);
+    if (entry_ptr == 1) {
+      *pair_buf = 0x80015af0/*SDRAM*/;
+      pair_buf[1] = 0x800158dc/*SDRAM*/;
+      entry_ptr = retry_operation_five_times_10364f94((int)obj, 0, (void *)0x80018058/*SDRAM*/,
+          0x80015d04/*SDRAM*/, *pair_buf, pair_buf[1]);
+      if (entry_ptr == 0) {
+        *pair_buf = 0x80015af0/*SDRAM*/;
+        pair_buf[1] = 0x800158dc/*SDRAM*/;
+        entry_ptr = retry_operation_five_times_10364f94((int)obj, 1, (void *)0x80018058/*SDRAM*/,
+            0x80015d04/*SDRAM*/, *pair_buf, pair_buf[1]);
+        if (entry_ptr == 0) {
+          *pair_buf = 0x80015af0/*SDRAM*/;
+          pair_buf[1] = 0x800158dc/*SDRAM*/;
+          entry_ptr = retry_operation_five_times_10364f94((int)obj, 2, (void *)0x80018058/*SDRAM*/,
+              0x80015d04/*SDRAM*/, *pair_buf, pair_buf[1]);
+          if (entry_ptr == 0) {
+            invoke_virtual_slot2_on_three_objects((uint32_t)(obj));
           }
         }
       }
     }
-    else if (iVar3 == 2) {
-      init_object_with_three_params_10364e66(param_1);
+    else if (entry_ptr == 2) {
+      init_object_with_three_params_10364e66(obj);
     }
     if (DAT_80015f14/*SDRAM*/ != '\0') {
-      _cfg_28.uStack_28 = _DAT_80015d24/*SDRAM*/;
-      _cfg_28.uStack_24 = _DAT_80015d28/*SDRAM*/;
-      _cfg_28.uStack_20 = _DAT_80015d2c/*SDRAM*/;
-      copy_two_words_from_param2((int)auStack_18,-0x7ffea2fc);
-      uVar4 = return_first_word_1045c514(auStack_18);
-      _cfg_28.uStack_1c = (short)uVar4;
-      uVar4 = read_struct_field_at_offset_4(auStack_18);
-      pcVar6 = (cls_10559218 *)((int)param_1 + 0x1b4);
-      uStack_1a = (short)uVar4;
-      register_menu_item_with_data_10385198(pcVar6,1,&_cfg_28.uStack_28);
-      iVar2 = read_array_element_at_offset(iVar2,extraout_r4);
-      bVar5 = *(byte *)(iVar2 + 4);
-      iVar2 = read_table_entry_if_valid((int *)((int)param_1 + 0x224),(int)(uVar1));
-      set_menu_item_flags(pcVar6,(uint)bVar5,(uint)(iVar2 == 1));
-      *(uint32_t *)((int)param_1 + 0x204) = 2;
+      menu_cfg.uStack_28 = _DAT_80015d24/*SDRAM*/;
+      menu_cfg.uStack_24 = _DAT_80015d28/*SDRAM*/;
+      menu_cfg.uStack_20 = _DAT_80015d2c/*SDRAM*/;
+      copy_two_words_from_param2((int)word_buf, -0x7ffea2fc);
+      word_val = return_first_word_1045c514(word_buf);
+      menu_cfg.uStack_1c = (short)word_val;
+      word_val = read_struct_field_at_offset_4(word_buf);
+      menu_item = (cls_10559218 *)((int)obj + 0x1b4);
+      menu_cfg_half = (short)word_val;
+      register_menu_item_with_data_10385198(menu_item, 1, &menu_cfg.uStack_28);
+      sub_obj_ptr = read_array_element_at_offset(sub_obj_ptr, state_byte_u);
+      state_byte = *(byte *)(sub_obj_ptr + 4);
+      sub_obj_ptr = read_table_entry_if_valid((int *)((int)obj + 0x224), (int)(entry_half));
+      set_menu_item_flags(menu_item, (uint)state_byte, (uint)(sub_obj_ptr == 1));
+      *(uint32_t *)((int)obj + 0x204) = 2;
       call_helper_on_struct_field_1036c46c();
-      call_helper_on_struct_field_1036c41a(param_1,pcVar6,1);
-      free_heap_if_flagged_1045c402(auStack_18,2);
+      call_helper_on_struct_field_1036c41a(obj, menu_item, 1);
+      free_heap_if_flagged_1045c402(word_buf, 2);
     }
   }
   return;

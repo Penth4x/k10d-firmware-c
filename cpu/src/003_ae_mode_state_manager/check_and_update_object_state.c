@@ -16,25 +16,25 @@
 #include "globals.h"
 #include "funcs.h"
 
-void check_and_update_object_state(void *param_1)
+void check_and_update_object_state(cls_105575b0 *obj)
 
 {
-  int *piVar1;
-  char cVar2;
-  char cVar3;
-  void *pvVar4;
-  
-  piVar1 = *(int **)((int)param_1 + 0x70);
-  if (piVar1 != (int *)0x0) {
-    cVar2 = (((vtbl_entry*)(*piVar1))[25].fn)
-                      ((int)*(short *)(*piVar1 + 200) + (int)piVar1,
-                       *(uint32_t *)((int)param_1 + 0x20c));
-    if (cVar2 != '\0') {
-      pvVar4 = (void *)((int)param_1 + 0x1c);
-      cVar3 = read_byte_at_offset_five_1051e50e((int)pvVar4);
-      if ((char)(cVar2 + -1) != cVar3) {
-        set_byte_at_offset_five((int)pvVar4,cVar2 + -1);
-        dispatch_event_with_buffer_lock(param_1,4,pvVar4);
+  uint32_t sub_obj;
+  char new_state;
+  char cur_state;
+  void *state_field;
+
+  sub_obj = obj->field_0x70;
+  if (sub_obj != 0) {
+    new_state = ((vtbl_entry *)(*(uint32_t *)sub_obj))[25].fn(
+        (int)(short)(*(uint16_t *)(*(uint32_t *)sub_obj + 0xc8)) + (int)sub_obj,
+        obj->field_0x20c);
+    if (new_state != '\0') {
+      state_field = (void *)&obj->field_0x1c;
+      cur_state = read_byte_at_offset_five_1051e50e((int)state_field);
+      if ((char)(new_state + -1) != cur_state) {
+        set_byte_at_offset_five((int)state_field, new_state + -1);
+        dispatch_event_with_buffer_lock(obj, 4, state_field);
       }
     }
   }

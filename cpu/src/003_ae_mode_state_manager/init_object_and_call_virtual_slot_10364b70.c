@@ -15,12 +15,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_and_call_virtual_slot_10364b70(int *param_1)
+void init_object_and_call_virtual_slot_10364b70(cls_105aae94 *obj)
 
 {
-  param_1[0x81] = 0;
-  param_1[0x82] = 2;
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  release_object_at_offset_0x70(param_1);
+  vtbl_entry *vtbl;
+
+  /* state words at 0x204/0x208 lie beyond the recovered struct extent */
+  *(uint32_t *)((int)obj + 0x204) = 0;
+  *(uint32_t *)((int)obj + 0x208) = 2;
+
+  vtbl = (vtbl_entry *)obj->field_0x0;
+  vtbl[8].fn((int)vtbl[8].adj + (int)obj);
+
+  release_object_at_offset_0x70(obj);
   return;
 }

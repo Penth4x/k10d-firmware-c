@@ -6,146 +6,145 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Instruction at (ram,0x103642de) overlaps instruction at (ram,0x103642dc)
-    */
-
-uint32_t dispatch_event_by_type_103642ca(void *param_1,uint32_t param_2)
-
+uint32_t dispatch_event_by_type_103642ca(cls_105575b0 *obj, uint32_t event_type)
 {
-  short sVar1;
-  bool bVar5;
-  char cVar6;
-  int *piVar2;
-  uint8_t uVar7;
-  int iVar3;
-  char cVar8;
-  uint32_t uVar4;
-  void *pvVar9;
-  
-  switch(param_2) {
+  short this_adj;
+  bool guard_ok;
+  char first_byte;
+  int *target_obj;
+  uint8_t second_byte;
+  int dispatch_result;
+  char state_byte;
+  uint32_t proc_result;
+  void *sub_obj;
+  int vtbl_base;
+
+  switch (event_type) {
   case 0:
-    pvVar9 = (void *)((int)param_1 + 0x1c);
-    bVar5 = compare_bytes_at_offsets_1051e580((int)pvVar9);
-    if (!bVar5) {
+    sub_obj = (void *)&obj->field_0x1c;
+    guard_ok = compare_bytes_at_offsets_1051e580((int)sub_obj);
+    if (!guard_ok) {
       return 1;
     }
-    cVar8 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-    iVar3 = dispatch_event_with_buffer_lock(param_1,7,pvVar9);
-    if (iVar3 != 1) {
+    first_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+    dispatch_result = dispatch_event_with_buffer_lock(obj, 7, sub_obj);
+    if (dispatch_result != 1) {
       return 0;
     }
-    cVar6 = read_byte_at_offset_0x4c_1051e83a((int)pvVar9);
-    if (cVar6 == '\0') {
-      cVar6 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      if (cVar8 == cVar6) {
+    state_byte = read_byte_at_offset_0x4c_1051e83a((int)sub_obj);
+    if (state_byte == '\0') {
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      if (first_byte == second_byte) {
         return 1;
       }
-      piVar2 = *(int **)((int)param_1 + 0x70);
-      iVar3 = *piVar2;
-      sVar1 = *(short *)(iVar3 + 0xc0);
-      uVar7 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      (((vtbl_entry*)(iVar3))[24].fn)((int)piVar2 + (int)sVar1,uVar7);
+      target_obj = (int *)(obj->field_0x70);
+      vtbl_base = *target_obj;
+      this_adj = *(short *)(vtbl_base + 0xc0);
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      ((vtbl_entry *)(vtbl_base))[24].fn((int)target_obj + (int)this_adj, second_byte);
 LAB_10364518:
-      release_object_at_offset_0x70(param_1);
+      release_object_at_offset_0x70(obj);
       return 1;
     }
     break;
   case 1:
-    pvVar9 = (void *)((int)param_1 + 0x1c);
-    bVar5 = check_byte_range_condition_1051e592((int)pvVar9);
-    if (!bVar5) {
+    sub_obj = (void *)&obj->field_0x1c;
+    guard_ok = check_byte_range_condition_1051e592((int)sub_obj);
+    if (!guard_ok) {
       return 1;
     }
-    cVar8 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-    iVar3 = dispatch_event_with_buffer_lock(param_1,8,pvVar9);
-    if (iVar3 != 1) {
+    first_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+    dispatch_result = dispatch_event_with_buffer_lock(obj, 8, sub_obj);
+    if (dispatch_result != 1) {
       return 0;
     }
-    cVar6 = read_byte_at_offset_0x4c_1051e83a((int)pvVar9);
-    if (cVar6 == '\0') {
-      cVar6 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      if (cVar8 == cVar6) {
+    state_byte = read_byte_at_offset_0x4c_1051e83a((int)sub_obj);
+    if (state_byte == '\0') {
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      if (first_byte == second_byte) {
         return 1;
       }
-      piVar2 = *(int **)((int)param_1 + 0x70);
-      iVar3 = *piVar2;
-      sVar1 = *(short *)(iVar3 + 0xc0);
-      uVar7 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      (((vtbl_entry*)(iVar3))[24].fn)((int)piVar2 + (int)sVar1,uVar7);
+      target_obj = (int *)(obj->field_0x70);
+      vtbl_base = *target_obj;
+      this_adj = *(short *)(vtbl_base + 0xc0);
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      ((vtbl_entry *)(vtbl_base))[24].fn((int)target_obj + (int)this_adj, second_byte);
       goto LAB_10364518;
     }
     break;
   case 2:
-    pvVar9 = (void *)((int)param_1 + 0x1c);
-    bVar5 = check_byte_at_offset_five_1051e668((int)pvVar9);
-    if (!bVar5) {
+    sub_obj = (void *)&obj->field_0x1c;
+    guard_ok = check_byte_at_offset_five_1051e668((int)sub_obj);
+    if (!guard_ok) {
       return 1;
     }
-    cVar8 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-    iVar3 = dispatch_event_with_buffer_lock(param_1,9,pvVar9);
-    if (iVar3 != 1) {
+    first_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+    dispatch_result = dispatch_event_with_buffer_lock(obj, 9, sub_obj);
+    if (dispatch_result != 1) {
       return 0;
     }
-    cVar6 = read_byte_at_offset_0x4c_1051e83a((int)pvVar9);
-    if (cVar6 == '\0') {
-      cVar6 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      if (cVar8 == cVar6) {
+    state_byte = read_byte_at_offset_0x4c_1051e83a((int)sub_obj);
+    if (state_byte == '\0') {
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      if (first_byte == second_byte) {
         return 1;
       }
-      piVar2 = *(int **)((int)param_1 + 0x70);
-      iVar3 = *piVar2;
-      sVar1 = *(short *)(iVar3 + 0xc0);
-      uVar7 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      (((vtbl_entry*)(iVar3))[24].fn)((int)piVar2 + (int)sVar1,uVar7);
+      target_obj = (int *)(obj->field_0x70);
+      vtbl_base = *target_obj;
+      this_adj = *(short *)(vtbl_base + 0xc0);
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      ((vtbl_entry *)(vtbl_base))[24].fn((int)target_obj + (int)this_adj, second_byte);
       goto LAB_10364518;
     }
     break;
   case 3:
-    pvVar9 = (void *)((int)param_1 + 0x1c);
-    bVar5 = check_byte_increment_1051e676((int)pvVar9);
-    if (!bVar5) {
+    sub_obj = (void *)&obj->field_0x1c;
+    guard_ok = check_byte_increment_1051e676((int)sub_obj);
+    if (!guard_ok) {
       return 1;
     }
-    cVar8 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-    iVar3 = dispatch_event_with_buffer_lock(param_1,10,pvVar9);
-    if (iVar3 != 1) {
+    first_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+    dispatch_result = dispatch_event_with_buffer_lock(obj, 10, sub_obj);
+    if (dispatch_result != 1) {
       return 0;
     }
-    cVar6 = read_byte_at_offset_0x4c_1051e83a((int)pvVar9);
-    if (cVar6 == '\0') {
-      cVar6 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      if (cVar8 == cVar6) {
+    state_byte = read_byte_at_offset_0x4c_1051e83a((int)sub_obj);
+    if (state_byte == '\0') {
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      if (first_byte == second_byte) {
         return 1;
       }
-      piVar2 = *(int **)((int)param_1 + 0x70);
-      iVar3 = *piVar2;
-      sVar1 = *(short *)(iVar3 + 0xc0);
-      uVar7 = read_byte_at_offset_five_1051e50e((int)pvVar9);
-      (((vtbl_entry*)(iVar3))[24].fn)((int)piVar2 + (int)sVar1,uVar7);
+      target_obj = (int *)(obj->field_0x70);
+      vtbl_base = *target_obj;
+      this_adj = *(short *)(vtbl_base + 0xc0);
+      second_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);
+      ((vtbl_entry *)(vtbl_base))[24].fn((int)target_obj + (int)this_adj, second_byte);
       goto LAB_10364518;
     }
     break;
   case 4:
-    iVar3 = dispatch_event_with_buffer_lock(param_1,0xb,(void *)((int)param_1 + 0x1c));
-    if (iVar3 != 1) {
+    sub_obj = (void *)&obj->field_0x1c;
+    dispatch_result = dispatch_event_with_buffer_lock(obj, 0xb, sub_obj);
+    if (dispatch_result != 1) {
       return 0;
     }
-    cVar8 = read_byte_at_offset_0x4c_1051e83a((int)param_1 + 0x1c);
+    state_byte = read_byte_at_offset_0x4c_1051e83a((int)sub_obj);
     goto joined_r0x10364568;
   case 5:
-    iVar3 = dispatch_event_with_buffer_lock(param_1,0xc,(void *)((int)param_1 + 0x1c));
-    if (iVar3 != 1) {
+    sub_obj = (void *)&obj->field_0x1c;
+    dispatch_result = dispatch_event_with_buffer_lock(obj, 0xc, sub_obj);
+    if (dispatch_result != 1) {
       return 0;
     }
-    cVar8 = read_byte_at_offset_0x4c_1051e83a((int)param_1 + 0x1c);
+    state_byte = read_byte_at_offset_0x4c_1051e83a((int)sub_obj);
 joined_r0x10364568:
-    if (cVar8 == '\0') {
+    if (state_byte == '\0') {
       return 1;
     }
     break;
   default:
     return 1;
   }
-  uVar4 = process_sensor_readout_buffer_1036457e(param_1);
-  return uVar4;
+  proc_result = process_sensor_readout_buffer_1036457e(obj);
+  return proc_result;
 }
