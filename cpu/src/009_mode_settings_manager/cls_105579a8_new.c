@@ -19,13 +19,11 @@ cls_10557c88 * cls_105579a8_new(cls_105579a8 *obj)
     cls_10557c88 *base = (cls_10557c88 *)obj;
     cls_10557c88_new(base);
     base->field_0x0 = (uintptr_t)(&DAT_105579a8/*ROM*/);
-    base->field8_0x14 = 0;
-    base->field_0x15 = 0;
-    base->field_0x16 = 0;
+    *(uint32_t*)&base->field8_0x14 = 0; /* B-12s: st word store, zeroes 0x14-0x17 */
     cls_10558da4_new((cls_10558da4 *)&base->field_0x18);
     alloc_and_zero_struct_104bb416(&base->field_0x40);
     base->field_0x9c = 0;
-    base->field_0xa0 = 0;
+    *(uint16_t*)&base->field_0xa0 = 0; /* B-12s: sth halfword store, zeroes 0xa0-0xa1 */
     base->field_0xa2 = 0;
     base->field_0xa3 = 1;
     base->field_0xa4 = 0;
