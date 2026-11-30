@@ -40,7 +40,7 @@ uint32_t set_timer_channel_value(int channel_index, int new_value)
     if (kernel_flag != 0) {
       return E_ID;
     }
-    channel_index = (int)_DAT_6a003758;
+    channel_index = (int16_t)_DAT_6a003758;
   }
   else if ((channel_index < 0) || (DAT_10011d4a/*ROM*/ < channel_index)) {
     return E_ID;
