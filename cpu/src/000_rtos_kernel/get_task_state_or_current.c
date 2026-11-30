@@ -23,12 +23,12 @@ void get_task_state_or_current(int task_id, uint32_t *state_out)
 {
   uint32_t current_state;
 
-  if (task_id == _DAT_6a003758) {
+  if (task_id == (int16_t)_DAT_6a003758) {
     current_state = (*(code *)0x1000d3ca/*ROM*/)();
     *state_out = current_state;
   }
   else {
-    *state_out = *(uint32_t *)(&DAT_6a0018c0 + task_id * 4);
+    *state_out = *(uint32_t *)((uint8_t *)&DAT_6a0018c0 + task_id * 4);
   }
   return;
 }
