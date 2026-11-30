@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_if_flag_set_10367954(cls_105579a8 *param_1)
+void call_helper_if_flag_set_10367954(cls_105579a8 *mode_settings)
 
 {
-  if (param_1->field_0xa6 != '\0') {
+  if (mode_settings->field_0xa6 != '\0') {
     invoke_callback_at_8000439c();
   }
   return;

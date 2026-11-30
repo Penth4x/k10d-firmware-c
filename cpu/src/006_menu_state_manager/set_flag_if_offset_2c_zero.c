@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag_if_offset_2c_zero(cls_105577f8 *param_1)
+void set_flag_if_offset_2c_zero(cls_105577f8 *obj)
 
 {
-  if (param_1->field_0x1c == 0) {
+  if (obj->field_0x1c == 0) {
     invoke_callback_at_8000439c();
-    param_1->field_0x14 = 1;
+    obj->field_0x14 = 1;
   }
   return;
 }

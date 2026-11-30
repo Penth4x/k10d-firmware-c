@@ -14,10 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_with_timeout_10366c68(void *param_1)
+void call_two_helpers_with_timeout_10366c68(cls_105577f8 *mode_obj)
 
 {
   call_helper_on_struct_field_1036c4a8();
-  write_second_field_via_helper_1036c486(param_1,180000);
+  write_second_field_via_helper_1036c486(mode_obj, 180000);
   return;
 }

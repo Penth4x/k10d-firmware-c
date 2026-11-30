@@ -1549,3 +1549,31 @@ The original is a single `ret` (0x10365cb0: `9720`). The decompiled C is a `void
 
 ## retry_operation_five_times_1036602e  (`cpu/src/006_menu_state_manager/retry_operation_five_times_1036602e.c`)
 - [type] opaque object `param_1`: no fields dereferenced in this function (passed through as a pointer to `dispatch_event_with_payload_1036b92c`); the known type `cls_105576e0 *` from the caller `initialize_device_context` is sufficient for retyping the parameter — no further recovery needed.
+
+## set_flag_if_offset_2c_zero  (`cpu/src/006_menu_state_manager/set_flag_if_offset_2c_zero.c`)
+- none
+
+The C matches the machine code exactly: `ld @(r13,r8)` (word load at +0x1c) + `cmp #0` + `bne`-skip maps to `if (obj->field_0x1c == 0) { … }` with the uint32_t field; the zero-arg `call:d @r12` (target 0x1036c06a) maps to the void callee `invoke_callback_at_8000439c()`; the delay-slot `mov r8,r4` is a restore of the clobbered caller-saved r4 (the callee takes no args, so it is not an argument — no B-3); and `ldi:8 #1,r0` + `stb r0,@(r13,r8)` with r13=0x14 maps to the byte store `obj->field_0x14 = 1`. fcc's epilogue (`LEAVE`/`RET:D` with the r8 pop in the delay slot) is a benign frame/peephole difference from the original's manual `st sr1`/`st r8` prologue.
+
+## write_exposure_params_to_object  (`cpu/src/006_menu_state_manager/write_exposure_params_to_object.c`)
+- [B-3] `copy_two_words_from_param2` 2nd arg and `read_struct_field_at_index_104c2890` 1st arg both derive from caller's r5, which the decompiled C hardcodes to `0x80015af0` @ `copy_two_words_from_param2((int)auStack_18,-0x7ffea510)` and `read_struct_field_at_index_104c2890((void *)0x80015b24,0)` vs `ldi:32 #0x80015af0,r9` (0x10365e4c) immediately followed by `mov r9,r5` in the call's delay slot (0x10365e5e) which overwrites r9 with the caller's r5; later `addn r9,r4` (0x10365e6e) uses that saved r5 as base → the function implicitly consumes a 2nd argument (r5) that the C signature omits; the decompiler resolved r9 to the constant that was briefly loaded before the delay-slot clobber, fabricating a fixed address where a runtime pointer belongs.
+- [type] opaque object `param_1`: fields at 0x84 (word, passed as 1st arg to `dispatch_six_param_object_ops` and `transform_and_store_value`), -0x14 (word, stored as `param_1+0x84` then reloaded), -0x18 (word, stores 5 or `read_struct_field_at_index` result, reloaded as 2nd arg to `transform_and_store_value`) dereferenced but no struct type; the caller `initialize_device_context` passes `cls_105576e0 *ctx`, so retype param_1 to `cls_105576e0 *` and map `param_1+0x84` → `&ctx->field_0x84`; the negative offsets (-0x14, -0x18) are outside the struct and remain raw pointer arithmetic.
+
+## cls_105577f8_new  (`cpu/src/007_mode_settings_context/cls_105577f8_new.c`)
+- [B-1] Extra byte stores at offsets 0x1d, 0x1e, 0x1f, 0x5d, 0x5e, 0x5f, 0x61, 0x62, 0x63, 0x65, 0x66, 0x67, 0x69, 0x6a, 0x6b in C vs original only stores word at 0x1c, word at 0x5c, word at 0x60, word at 0x64, word at 0x68 (the decompiler fabricated per-byte zeroing of the 3-byte gaps between word stores; the original never touches those bytes) @ `field13_0x1d = 0; field14_0x1e = 0; field15_0x1f = 0; ... field64_0x6b = 0` vs `st r10,@(r13,r8)` at 0x1c, `st r10,@(r13,r8)` at 0x5c, `st r12,@(r13,r8)` at 0x60/0x64/0x68 with no intervening stb → C writes 15 extra bytes to the heap object that the original firmware never writes, corrupting adjacent fields if the allocator reuses that memory.
+
+- [type] opaque object `param_1`: fields at 0x00, 0x14, 0x15, 0x18, 0x1c, 0x20, 0x4c, 0x50, 0x54–0x5a, 0x5c, 0x60, 0x64, 0x68, 0x6c, 0x280, 0x494 dereferenced but no struct type `cls_105577f8` is defined in the headers; the vtable at 0x105577f8 identifies the class — recover by defining `struct cls_105577f8 { uintptr_t field_0x00; uint8_t field_0x14; uint8_t field_0x15; uint32_t field_0x18; uint32_t field_0x1c; cls_10558c04 field_0x20; ... }` from the store widths/offsets in this constructor.
+
+## call_helper_if_flag_set_10367954  (`cpu/src/008_mode_settings_manager/call_helper_if_flag_set_10367954.c`)
+- none
+
+The decompiled C is a faithful rendering of the machine code:
+- `ldi:8 #0xa6,r13` + `ldub @(r13,r4),r12` → zero-extended byte read at `param_1 + 0xa6`, matching `param_1->field_0xa6` (a `uint8_t` in `cls_105579a8`). No `extsb` follows, so unsigned is correct.
+- `cmp #0,r12` / `beq` → call is taken only when the byte is non-zero, matching `if (param_1->field_0xa6 != '\0')`.
+- `ldi:32 #0x1036c06a,r12` / `call @r12` → a single no-argument call; the C's `invoke_callback_at_8000439c()` (void, 0-arg) matches. `r4` still holds `param_1` at the call site in both, but the callee takes no args, so nothing is dropped.
+- `st sr1,@-r15` / `ld @r15+,sr1` / `ret` → plain save/restore + return, matching the C's `return;`.
+
+No B-class divergence, no sign/extension mismatch, no stride/width/offset error, no dropped/extra memory access.
+
+## call_two_helpers_with_timeout_10366c68  (`cpu/src/008_mode_settings_manager/call_two_helpers_with_timeout_10366c68.c`)
+- [B-3] second call's 1st arg is the first call's return, not the original param_1 @ `write_second_field_via_helper_1036c486(param_1, 180000)` vs `call:d @r12` (0x10366c72, first helper) clobbers r4, then `call:d @r12` (0x10366c80, second helper) reads r4 as its 1st arg → the original param_1 (r4 at entry) is overwritten by the first helper's void return before the second call; the machine code passes that return value, not param_1.
