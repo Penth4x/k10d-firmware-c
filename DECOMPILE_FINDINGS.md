@@ -1602,3 +1602,41 @@ No B-class divergence, no sign/extension mismatch, no stride/width/offset error,
 - none
 
 The original is `ldi:8 #0x6c,r12 / addn r4,r12` (r12 = 0x6c + param_1, destination is the rightmost operand) / `ldi:20 #0x210,r13` / `ret:d` with delay slot `ldub @(r13,r12),r4` — i.e. return the zero-extended byte at `param_1 + 0x210 + 0x6c = param_1 + 0x27c`. The C `return *(uint8_t *)((int)param_1 + 0x27c);` matches exactly in offset, width (byte, zero-extended), and return register. The fcc output (`LDI #636` = 0x27c, `LDUB @(R13,R4),R4`) is the same data operation. No bug-class hit; the parameter type is known, so no opaque-object finding either.
+
+## adjust_and_notify_counter  (`cpu/src/009_mode_settings_manager/adjust_and_notify_counter.c`)
+- none
+
+The C faithfully represents the machine code. I verified:
+- The `*(short*)` vs `lduh` (unsigned) reads at offset 0xa0 are behaviorally equivalent: the arithmetic wraps mod 65536 and the result is stored as `ushort`, producing identical 16-bit values in all cases (including the 0→65535 underflow and 32768+ range).
+- The `ble` (signed ≤) comparison against 99 on a zero-extended value in [0,65535] is equivalent to the C's `99 < uVar1` unsigned check.
+- The double-store pattern (store computed value, then conditionally store 0/99) is preserved in both C and asm.
+- All three trailing calls pass the correct arguments (param_1+0x18 in r4 via delay slot, counter/flag in r5).
+- The flag logic at 0xa2/0xa3/0xa4 matches exactly.
+
+## cls_105579a8_new  (`cpu/src/009_mode_settings_manager/cls_105579a8_new.c`)
+- [B-12s] word store at 0x14 decomposed into three byte stores, byte 0x17 lost @ `field8_0x14 = 0; field_0x15 = 0; field_0x16 = 0;` vs `st r9,@(r13,r8)` (r13=0x14, 32-bit store zeroing bytes 0x14–0x17) -> the original zeroes 4 bytes (0x14,0x15,0x16,0x17) in one word store; the C emits three 8-bit stores covering only 0x14–0x16, leaving byte 0x17 uninitialized. fcc confirms: three `STB` at 20/21/22 instead of one `ST` at 20.
+- [B-12s] halfword store at 0xa0 decomposed into byte store, byte 0xa1 lost @ `field_0xa0 = 0;` vs `sth r0,@(r13,r8)` (r13=0xa0, 16-bit store zeroing bytes 0xa0–0xa1) -> the original zeroes 2 bytes (0xa0,0xa1) in one halfword store; the C emits a single 8-bit store at 0xa0 only, leaving byte 0xa1 uninitialized. fcc confirms: `STB` at 160 instead of `STH` at 160.
+
+## configure_subobject_with_two_values  (`cpu/src/009_mode_settings_manager/configure_subobject_with_two_values.c`)
+- [B-9] Wrong load addresses for menu item IDs @ `register_two_menu_items_1037fa96((int)(pcVar2),(uint16_t)(_DAT_80015d3c),(uint16_t)(_DAT_80015d3e))` vs `lduh @(r13,r9),r5` with r13=4, r9=0x34 → addr 0x38; `lduh @(r13,r9),r6` with r13=6, r9=0x34 → addr 0x3a -> decompiler used r11 (0x80015d04) as implicit base producing 0x80015d3c/0x80015d3e instead of actual 0x38/0x3a; `@(r13,r9)` addressing is r13+r9 with no additional base register; additionally the firmware uses `lduh` (16-bit) while the C reads 32-bit globals then truncates
+- [type] opaque object param_1: fields at 0xa0, 0xa2 dereferenced but no struct type covers these offsets; the known cls_10558da4 struct is only 0x69 bytes, so 0xa0/0xa2 are out of bounds; recover by identifying the true parent class from the caller `dispatch_state_two_with_flag_toggle_10367cd4(cls_105579a8 *param_1)` — param_1 is likely a cls_105579a8 or larger enclosing struct containing cls_10558da4 at offset 0x18
+
+## dispatch_mode_transition_10367f40  (`cpu/src/009_mode_settings_manager/dispatch_mode_transition_10367f40.c`)
+- [B-16] `__frv_reg_unset(4)` / `__frv_reg_unset(5)` stubs replace direct register values in the if-branch's first `lookup_and_copy_result` call @ `lookup_and_copy_result((void *)__frv_reg_unset(4),(uint32_t *)__frv_reg_unset(5))` vs original `0x10367f88: mov r8,r4` (delay slot sets r4=param_1) + `0x10367f7e: ldi:32 #0x80015910,r5` (r5 already loaded before the `cmp`) → the original passes `param_1` and `0x80015910` directly; the decompiler fabricated `__frv_reg_unset` wrapper calls that emit extra `CALL20:D ___frv_reg_unset` instructions and pass the stubs' return values (0) instead of the real arguments, diverging from the original's data operations.
+
+## dispatch_state_two_with_flag_toggle_10367cd4  (`cpu/src/009_mode_settings_manager/dispatch_state_two_with_flag_toggle_10367cd4.c`)
+- none
+
+The C faithfully matches the disassembly:
+1. `r8 = param_1`, `r9 = param_1 + 0x18` → `subobj_ptr = &obj->field_0x18` ✓
+2. First `call 0x10492006` (read_byte) with r4=r9, then conditional `call 0x10491fb2` (dispatch) with r4=r9, r5=1 ✓
+3. `ld @(r13,r8),r0` with r13=0x9c → `obj->field_0x9c` ✓
+4. Branch on field_0x9c: 0→call 0x10367d2e (configure), 1→call 0x10367e0e (init), both with r4=r8=obj ✓
+5. Second `call 0x10492006` with r4=r9, then conditional `call 0x10491fb2` with r4=r9, r5=0 ✓
+
+All delay-slot argument setups are correctly captured. No bug-class hits.
+
+## init_object_with_three_params_10367c9e  (`cpu/src/009_mode_settings_manager/init_object_with_three_params_10367c9e.c`)
+- none
+
+The decompiled C faithfully represents the original machine code. Both calls have correct arguments (verified via delay-slot analysis), the return value is 1, and there are no missing/extra memory accesses or control-flow divergences.

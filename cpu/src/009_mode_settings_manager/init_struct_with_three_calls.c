@@ -16,12 +16,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_struct_with_three_calls(void *param_1)
+void init_struct_with_three_calls(cls_10558da4 *obj)
 
 {
-  *(uint32_t *)((int)param_1 + 0x14) = 0;
+  cls_10558da4 *sub_obj = (cls_10558da4 *)((int)obj + 0x18);
+
+  *(uint32_t *)((int)obj + 0x14) = 0;
   call_helper_on_struct_field_1036c46c();
-  compute_and_send_two_value_pairs_1037f606((cls_10558da4 *)((int)param_1 + 0x18));
-  call_helper_on_struct_field_1036c41a(param_1,(cls_10558da4 *)((int)param_1 + 0x18),1);
+  compute_and_send_two_value_pairs_1037f606(sub_obj);
+  call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
   return;
 }

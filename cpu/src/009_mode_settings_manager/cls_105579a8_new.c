@@ -11,26 +11,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_10557c88 * cls_105579a8_new(cls_105579a8 *param_1)
+cls_10557c88 * cls_105579a8_new(cls_105579a8 *obj)
 
 {
-  if ((param_1 != (cls_105579a8 *)0x0) ||
-     (param_1 = (cls_105579a8 *)heap_alloc((void *)0xac), (cls_10557c88 *)param_1 != (cls_10557c88 *)0x0)) {
-    cls_10557c88_new((cls_10557c88 *)param_1);
-    ((cls_10557c88 *)param_1)->field_0x0 = (uintptr_t)(&DAT_105579a8/*ROM*/);
-    ((cls_10557c88 *)param_1)->field8_0x14 = 0;
-    ((cls_10557c88 *)param_1)->field_0x15 = 0;
-    ((cls_10557c88 *)param_1)->field_0x16 = 0;
-    cls_10558da4_new((cls_10558da4 *)&((cls_10557c88 *)param_1)->field_0x18);
-    alloc_and_zero_struct_104bb416(&((cls_10557c88 *)param_1)->field_0x40);
-    ((cls_10557c88 *)param_1)->field_0x9c = 0;
-    ((cls_10557c88 *)param_1)->field_0xa0 = 0;
-    ((cls_10557c88 *)param_1)->field_0xa2 = 0;
-    ((cls_10557c88 *)param_1)->field_0xa3 = 1;
-    ((cls_10557c88 *)param_1)->field_0xa4 = 0;
-    ((cls_10557c88 *)param_1)->field_0xa5 = 0;
-    ((cls_10557c88 *)param_1)->field_0xa6 = 0;
-    ((cls_10557c88 *)param_1)->field_0xa8 = 0x2e;
+  if ((obj != (cls_105579a8 *)0x0) ||
+     (obj = (cls_105579a8 *)heap_alloc((void *)0xac), (cls_10557c88 *)obj != (cls_10557c88 *)0x0)) {
+    cls_10557c88 *base = (cls_10557c88 *)obj;
+    cls_10557c88_new(base);
+    base->field_0x0 = (uintptr_t)(&DAT_105579a8/*ROM*/);
+    base->field8_0x14 = 0;
+    base->field_0x15 = 0;
+    base->field_0x16 = 0;
+    cls_10558da4_new((cls_10558da4 *)&base->field_0x18);
+    alloc_and_zero_struct_104bb416(&base->field_0x40);
+    base->field_0x9c = 0;
+    base->field_0xa0 = 0;
+    base->field_0xa2 = 0;
+    base->field_0xa3 = 1;
+    base->field_0xa4 = 0;
+    base->field_0xa5 = 0;
+    base->field_0xa6 = 0;
+    base->field_0xa8 = 0x2e;
   }
-  return (cls_10557c88 *)param_1;
+  return (cls_10557c88 *)obj;
 }

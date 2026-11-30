@@ -16,10 +16,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_virtual_slot_8_after_init(int *param_1)
+void call_virtual_slot_8_after_init(cls_105579a8 *mode_mgr)
 
 {
-  set_flag_pair_from_ram(param_1);
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
+  vtbl_entry *vt;
+
+  set_flag_pair_from_ram(mode_mgr);
+  vt = (vtbl_entry *)mode_mgr->field_0x0;
+  vt[8].fn((int)vt[8].adj + (int)mode_mgr);
   return;
 }

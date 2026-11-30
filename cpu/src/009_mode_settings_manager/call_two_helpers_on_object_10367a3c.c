@@ -14,10 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_on_object_10367a3c(cls_105579a8 *param_1)
+void call_two_helpers_on_object_10367a3c(cls_105579a8 *obj)
 
 {
-  write_second_field_of_struct(param_1,1);
-  empty_stub_10367bdc((int)param_1);
+  write_second_field_of_struct(obj, 1);
+  empty_stub_10367bdc((uint32_t)obj);
   return;
 }

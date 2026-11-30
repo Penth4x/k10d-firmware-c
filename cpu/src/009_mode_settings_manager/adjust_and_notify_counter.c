@@ -18,47 +18,47 @@
 #include "globals.h"
 #include "funcs.h"
 
-void adjust_and_notify_counter(int param_1,int param_2)
+void adjust_and_notify_counter(cls_105579a8 *mode_mgr, int increment)
 
 {
-  ushort uVar1;
-  void *pvVar2;
-  
-  if (*(char *)(param_1 + 0xa3) == '\0') {
-    if (*(char *)(param_1 + 0xa4) != '\0') {
-      if (*(char *)(param_1 + 0xa2) == '\0') {
-        *(uint8_t *)(param_1 + 0xa2) = 1;
-        if (*(short *)(param_1 + 0xa0) == 0) {
-          *(uint16_t *)(param_1 + 0xa0) = 1;
+  ushort new_counter;
+  void *sub_obj_ptr;
+
+  if (*(char *)((int)mode_mgr + 0xa3) == '\0') {
+    if (*(char *)((int)mode_mgr + 0xa4) != '\0') {
+      if (*(char *)((int)mode_mgr + 0xa2) == '\0') {
+        *(uint8_t *)((int)mode_mgr + 0xa2) = 1;
+        if (*(short *)((int)mode_mgr + 0xa0) == 0) {
+          *(uint16_t *)((int)mode_mgr + 0xa0) = 1;
         }
       }
       else {
-        *(uint8_t *)(param_1 + 0xa2) = 0;
+        *(uint8_t *)((int)mode_mgr + 0xa2) = 0;
       }
     }
   }
   else {
-    if (param_2 == 0) {
-      uVar1 = *(short *)(param_1 + 0xa0) - 1;
-      *(ushort *)(param_1 + 0xa0) = uVar1;
-      if (99 < uVar1) {
-        *(uint16_t *)(param_1 + 0xa0) = 99;
+    if (increment == 0) {
+      new_counter = *(short *)((int)mode_mgr + 0xa0) - 1;
+      *(ushort *)((int)mode_mgr + 0xa0) = new_counter;
+      if (99 < new_counter) {
+        *(uint16_t *)((int)mode_mgr + 0xa0) = 99;
       }
     }
     else {
-      uVar1 = *(short *)(param_1 + 0xa0) + 1;
-      *(ushort *)(param_1 + 0xa0) = uVar1;
-      if (99 < uVar1) {
-        *(uint16_t *)(param_1 + 0xa0) = 0;
+      new_counter = *(short *)((int)mode_mgr + 0xa0) + 1;
+      *(ushort *)((int)mode_mgr + 0xa0) = new_counter;
+      if (99 < new_counter) {
+        *(uint16_t *)((int)mode_mgr + 0xa0) = 0;
       }
     }
-    if (*(short *)(param_1 + 0xa0) == 0) {
-      *(uint8_t *)(param_1 + 0xa2) = 0;
+    if (*(short *)((int)mode_mgr + 0xa0) == 0) {
+      *(uint8_t *)((int)mode_mgr + 0xa2) = 0;
     }
   }
-  pvVar2 = (void *)(param_1 + 0x18);
-  register_menu_item_and_set_flag_1037faf4((int)pvVar2,*(short *)(param_1 + 0xa0));
-  register_and_set_two_menu_items((int)pvVar2,(uint)*(byte *)(param_1 + 0xa2));
-  request_ui_sync_code_4(pvVar2);
+  sub_obj_ptr = (void *)((int)mode_mgr + 0x18);
+  register_menu_item_and_set_flag_1037faf4((int)sub_obj_ptr, *(short *)((int)mode_mgr + 0xa0));
+  register_and_set_two_menu_items((int)sub_obj_ptr, (uint)*(byte *)((int)mode_mgr + 0xa2));
+  request_ui_sync_code_4(sub_obj_ptr);
   return;
 }
