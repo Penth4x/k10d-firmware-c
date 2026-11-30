@@ -20,7 +20,7 @@ cls_10559fc0 * cls_10559fc0_new(cls_10559fc0 *obj)
     obj->field_0x0  = (uint32_t)&DAT_10559fc0/*ROM*/;
     obj->field_0x4  = (uint32_t)&DAT_1055a048/*ROM*/;
     obj->field_0x8  = (uint32_t)&DAT_1055a070/*ROM*/;
-    obj->field_0x20 = 1;
+    *(uint8_t*)&obj->field_0x20 = 1; /* B-12s: stb byte store, not uint32_t */
     obj->field_0x24 = 0;
   }
   return obj;
