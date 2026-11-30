@@ -17,5 +17,6 @@
 uint32_t return_error_code(void)
 
 {
+  /* ldi:8 #0xef / extsb r4 / ret -> sign-extended byte 0xef = 0xffffffef (E_PAR, -17) */
   return E_PAR;
 }

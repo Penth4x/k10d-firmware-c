@@ -21,40 +21,55 @@
 uint64_t rtos_context_switch(void)
 
 {
-  int iVar1;
-  int iVar2;
-  uint32_t uVar3;
-  code *pcVar4;
-  int iVar5;
-  uintptr_t sp;
-  int *piVar6;
-  int *piVar7;
+  int next_link;
+  int task_arg;
+  code *task_entry;
+  int *stack_anchor;
+  int *stack_slot;
   uint in_ps;
-  
-  iVar1 = (uint)_DAT_6a003758 * 0x44;
-  iVar5 = iVar1 + 0x6a001be8;
-  iVar2 = *(int *)(iVar1 + 0x6a001c24);
-  *(uint32_t *)(iVar1 + 0x6a001c24) = 0;
-  *(uint8_t *)(iVar1 + 0x6a001c0a) = 1;
-  piVar6 = (int *)&stack0xffffffb8;
-  while( true ) {
-    uVar3 = *(uint32_t *)(iVar5 + 0x40);
-    pcVar4 = *(code **)(iVar5 + 0x38);
-    piVar7 = (int *)((int)piVar6 + -4);
-    *(int *)((int)piVar6 + -4) = iVar5;
-    lens_fw_update_stub_105370e8(iVar2,uVar3);
-    (*pcVar4)();
+  uint32_t tcb_base_offset;
+  uint32_t tcb_ptr;
+
+  /* TCB base = *(uint16_t*)0x6a003758 * 68 + 0x6a001be8 */
+  tcb_base_offset = (uint32_t)_DAT_6a003758 * 0x44;
+  tcb_ptr = tcb_base_offset + 0x6a001be8;
+
+  /* Save and clear the next-link; set status byte to 1 */
+  next_link = *(int *)(tcb_base_offset + 0x6a001c24);
+  *(uint32_t *)(tcb_base_offset + 0x6a001c24) = 0;
+  *(uint8_t *)(tcb_base_offset + 0x6a001c0a) = 1;
+
+  stack_anchor = (int *)&stack0xffffffb8;
+
+  while (true) {
+    task_arg = *(uint32_t *)(tcb_ptr + 0x40);
+    task_entry = *(code **)(tcb_ptr + 0x38);
+
+    /* Push TCB pointer onto the stack frame */
+    stack_slot = stack_anchor - 1;
+    *stack_slot = (int)tcb_ptr;
+
+    lens_fw_update_stub_105370e8(next_link, task_arg);
+    (*task_entry)();
     lens_fw_update_stub_105370f6();
-    iVar5 = *piVar7;
-    piVar6 = piVar7 + 1;
-    iVar2 = *(int *)(iVar5 + 0x3c);
-    if (iVar2 == 0) break;
-    *(uint32_t *)(iVar5 + 0x3c) = 0;
+
+    /* Pop TCB pointer (same value, restored from delay-slot pop) */
+    tcb_ptr = (uint32_t)*stack_slot;
+    stack_anchor = stack_slot + 1;
+
+    /* Follow the next link; clear it before looping */
+    next_link = *(int *)(tcb_ptr + 0x3c);
+    if (next_link == 0) break;
+    *(uint32_t *)(tcb_ptr + 0x3c) = 0;
   }
-  if (*(char *)(iVar5 + 0x22) != '\x03') {
-    *(uint8_t *)(iVar5 + 0x22) = 0;
+
+  /* Clear status byte unless it is 3 */
+  if (*(char *)(tcb_ptr + 0x22) != '\x03') {
+    *(uint8_t *)(tcb_ptr + 0x22) = 0;
   }
-  piVar7[2] = piVar7[2] & 0xffe0ffffU | in_ps & 0x1f0000;
-  piVar7[1] = piVar7[1];
-  return *(uint64_t *)(piVar7 + 6);
+
+  /* Merge PS bits 16-20 into the saved PS word on the stack */
+  stack_slot[2] = stack_slot[2] & 0xffe0ffffU | in_ps & 0x1f0000;
+  stack_slot[1] = stack_slot[1];
+  return *(uint64_t *)(stack_slot + 6);
 }

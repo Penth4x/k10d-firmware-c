@@ -1062,3 +1062,41 @@ The original is a two-instruction constant-return: the delay slot of `bra:d 0x10
 - none
 
 The original is `ldi:20 #0x4000,r4` (load the return value into `r4`, the ABI return register) followed by `bra 0x10011a1e` — an unconditional branch to a shared return/epilogue point, not a data operation. The decompiled `return 0x4000;` captures both the value and the return; fcc's `LDI #16384,R4 / RET` is the same behaviour with an inline `ret` instead of the shared-epilogue `bra`. That is a benign idiom/peephole difference (per the fcc-vs-original guidance), not a semantic divergence. No pointer math, no struct access, no loops, no calls — none of the B-NN classes can fire on a one-line constant return.
+
+## return_constant_0x80  (`cpu/src/000_rtos_kernel/return_constant_0x80.c`)
+- [B-8] non-returning tail-jump rendered as a plain `return` @ `return 0x80;` (fcc emits `RET:D` / `LDI #128,R4`) vs original `bra:d 0x10011a1e` with delay-slot `ldi:8 #0x80,r4` -> the original does NOT return to its caller: it loads 0x80 into r4 in the branch's delay slot and then unconditionally transfers to 0x10011a1e (a tail-jump/thunk). The decompiled C instead returns to the caller, so control flow diverges (return vs. jump-to-0x10011a1e). The `ldi #0x80,r4` delay-slot is identical on both sides, so the only semantic difference is the transfer: `ret` vs `bra:d 0x10011a1e`.
+
+## return_constant_eight_100119ec  (`cpu/src/000_rtos_kernel/return_constant_eight_100119ec.c`)
+- none
+
+The original body is `bra:d 0x10011a1e` with its delay slot `ldi:8 #0x8,r4` — i.e. it loads the return value 8 into r4 and tail-jumps to a shared return epilogue at 0x10011a1e (the `ret` lives there, returning via `rp` to this function's caller). The decompiled `return 8;` (which fcc lowers to `RET:D` / `LDI #8,R4`) is behaviour-equivalent: same r4 value handed to the caller, same return. The only difference is the original's tail-jump-to-epilogue idiom vs. fcc's direct `ret`, which is a benign codegen choice, not a semantic divergence. No B-8 (the original *does* return, via the epilogue), no other class applies — there are no calls, pointers, structs, loops, or shifts to compare.
+
+## return_constant_four  (`cpu/src/000_rtos_kernel/return_constant_four.c`)
+- [uncertain] non-returning tail-jump rendered as a plain return @ `return 4;` (fcc: `RET:D` / `LDI #4,R4`) vs `bra:d 0x10011a1e` / `ldi:8 #0x4,r4` (delay slot) -> the original does NOT `ret` to the caller; it sets r4=4 in the delay slot and unconditionally branches to 0x10011a1e. The decompiled C instead returns to the caller, so the control-flow transfer differs (branch-to-0x10011a1e vs return-via-rp). This resembles B-8 (non-returning tail-jump surfaced as a spurious `ret`), but I am not confident it is that class: if 0x10011a1e happens to be a shared `ret` epilogue the two are behaviour-equivalent, and the target's contents are not in the provided disasm, so I cannot confirm a real divergence. No data access, width, offset, or sign/extension difference exists (both load 4 into r4).
+
+## return_constant_two  (`cpu/src/000_rtos_kernel/return_constant_two.c`)
+- none
+
+The original is a two-instruction stub: `bra:d 0x10011a1e` with delay slot `ldi:8 #0x2,r4`. The delay slot sets the return register `r4 = 2` *before* the delayed transfer, and `0x10011a1e` is a shared return epilogue (the classic "many constant-returners branch to one `ret`" code-saving idiom). Net behaviour is exactly `r4 = 2; return;`, which the C `return 2;` captures. The fresh fcc output (`RET:D` / `LDI #2, R4`) inlines that same epilogue as a direct `ret` — a benign idiom difference, not a semantic divergence. No width/offset/mask/sign-extension or control-flow mismatch; no calls, so no dropped-arg class applies.
+
+## return_error_code  (`cpu/src/000_rtos_kernel/return_error_code.c`)
+- none
+
+The decompiled C (`return E_PAR;`) and the fcc output both reproduce the function's actual body exactly: `ldi:8 #0xef,r4` / `extsb r4` / `ret` → r4 = 0xffffffef (−17 = µITRON `E_PAR`). The two leading words in the disasm window (`orccr #0x10` @ 0x1000d1fe, `ld @r15+,sr1` @ 0x1000d200) are not part of this constant-return stub — the stack-pop-into-`sr1` is an epilogue of the *preceding* function, and neither instruction is representable in (or emitted by) the C, confirming the decompiler's boundary. No data op, offset, width, sign-extension, or control-flow divergence; no B-NN class applies.
+
+## return_negative_error_code  (`cpu/src/000_rtos_kernel/return_negative_error_code.c`)
+- [uncertain] Original disasm contains `orccr #0x10` @ 0x1000d1f4 and `ld @r15+,sr1` @ 0x1000d1f6 before the `ldi:8 #0xdf,r4` that the C represents; C `return E_NOMEM;` emits only `LDI:8 / RET:D / EXTSB` with no CCR modification or stack pop -> if these two instructions belong to this function (rather than being the tail of the previous function's epilogue), the C is missing a CCR side-effect and a stack read into `sr1`; cannot confirm attribution without the preceding function's disasm.
+
+## return_one_constant_100119e4  (`cpu/src/000_rtos_kernel/return_one_constant_100119e4.c`)
+- [B-8] non-returning tail-jump to `0x10011a1e` (1st arg `r4=1`) misread as a plain constant return @ `return 1;` vs `bra:d 0x10011a1e` with delay-slot `ldi:8 #0x1,r4` -> the original never `ret`s: it loads `1` into `r4` (the 1st-arg register) in the branch's delay slot and unconditionally transfers to the function at `0x10011a1e`, i.e. it is a forwarder `return func_10011a1e(1);`. The decompiled C drops that call entirely, returns the literal `1`, and emits a spurious `ret` (fcc: `RET:D`/`LDI #1,R4`) where the firmware has `bra:d`. Control flow and the side effect of entering `0x10011a1e` diverge.
+
+## return_zero_stub_1000d1ec  (`cpu/src/000_rtos_kernel/return_zero_stub_1000d1ec.c`)
+- [none] `orccr #0x10` + `ld @r15+,sr1` @ C has no CCR/status-register side effects vs asm `0x1000d1ec: orccr #0x10` / `0x1000d1ee: ld @r15+,sr1` -> these two instructions are not captured in the decompiled C. They are not data-register memory accesses or control-flow operations (they touch the CCR and a status register), and the fcc recompilation of the C also omits them, so they are most likely original-compiler prologue/ABI artifacts rather than a semantic data-operation divergence. Not a listed B-NN class; noted for completeness.
+
+## return_zero_stub_10011a1c  (`cpu/src/000_rtos_kernel/return_zero_stub_10011a1c.c`)
+- none
+
+The original is a single `ldi:8 #0x0,r4` (load zero into the return-value register `r4`). The decompiled C `return 0;` recompiles via fcc to `RET:D` / `LDI #0, R4` — the `LDI` sits in the `RET`'s delay slot, so it executes *before* the return, leaving `r4 = 0` exactly as the original does. No memory accesses, no arguments, no branches, no pointer arithmetic, no sign-extension — there is no semantic surface to diverge on. The one-instruction body is faithfully captured.
+
+## rtos_context_switch  (`cpu/src/000_rtos_kernel/rtos_context_switch.c`)
+- [type] opaque object `iVar5` (TCB): fields at 0x22 (byte), 0x38 (fn-ptr), 0x3c (next-ptr), 0x40 (arg) dereferenced but no struct type; the object is a task control block in the RTOS kernel — recover by identifying the TCB struct from the caller `dispatch_task_event_state` and the unit `000_rtos_kernel`; the 0x3c field is a self-clearing next-link (set to 0 after read), 0x38 is the task entry function pointer, 0x40 is a per-task argument, and 0x22 is a status byte (set to 1 on entry, cleared to 0 on exit unless it equals 3).
