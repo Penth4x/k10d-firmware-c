@@ -24,7 +24,7 @@ void setup_task_stack(int task_index, uint32_t task_arg)
   
   tcb_offset = (short)task_index * 0x44;
   initial_sp = (uint32_t *)(*(int *)(tcb_offset + 0x6a001bf8) + *(int *)(tcb_offset + 0x6a001bfc) + -0x50);
-  *(uint32_t **)(&DAT_6a0018c0 + task_index * 4) = initial_sp;
+  *(uint32_t **)((uint8_t *)&DAT_6a0018c0 + task_index * 4) = initial_sp;
   task_frame_init(*(uint32_t *)(tcb_offset + 0x6a001bf4), initial_sp, task_arg);
   return;
 }
