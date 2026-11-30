@@ -1449,3 +1449,19 @@ The C faithfully represents the machine code. I verified:
 - Switch table at 0x10557620 with 36 entries, all case targets match ✓
 - Epilogue: state==0 → conditional singleton/array read; state≠0 → zero fields 0x14/0x15; return field_0x18 ✓
 - All callee argument registers resolved at their own delay slots ✓
+
+## dispatch_mode_event_handler_103634d0  (`cpu/src/002_settings_context/dispatch_mode_event_handler_103634d0.c`)
+- [B-3] virtual call at vtable entry[25] drops second argument (param_2[1]) @ `iVar1 = (((vtbl_entry*)(*piVar2))[25].fn)((int)*(short *)(*piVar2 + 200) + (int)piVar2);` vs `0x103634f8: ld @(r13,r5),r5` (r5 = param_2[1], never overwritten before the call) and `0x1036351e: call:d @r12` with r4 = this-adjusted obj, r5 = param_2[1] -> the C passes only the this-adjusted pointer as arg1; the original passes param_2[1] as arg2 (r5), which the decompiled C omits entirely.
+
+## initialize_object_with_timer  (`cpu/src/002_settings_context/initialize_object_with_timer.c`)
+- [B-12s] halfword store width mismatch @ `param_1->field_0x21c = 0; param_1->field_0x21e = 0;` (two 8-bit stores) vs `sth r0,@(r13,r8)` at 0x10363824 (r13=0x21c) and `sth r0,@(r13,r8)` at 0x10363828 (r13=0x21e) (two 16-bit stores) -> the original zeroes bytes 0x21c–0x21f (4 bytes via two halfword stores); the decompiled C only zeroes bytes 0x21c and 0x21e (2 bytes), leaving padding bytes 0x21d and 0x21f untouched.
+
+## invoke_virtual_slot_on_five_members  (`cpu/src/002_settings_context/invoke_virtual_slot_on_five_members.c`)
+- [B-9] C passes `&param_1->field_0xNN + adj` (object_base + offset + adj, a full address) as the this-pointer to all 5 virtual calls @ `((int)&param_1->field_0x74 + (int)((vtbl_entry*)(param_1->field_0x74))[9].adj)` vs asm `ldi:8 #0x74,r4` + delay-slot `addn r0,r4` (r4 = 0x74 + adj, a small integer with NO object base) → the virtual callees receive a completely different first argument: the C hands them `param_1 + 0x74 + adj` while the firmware hands them `0x74 + adj`; same divergence at 0xd8, 0x144, 0x1b4, 0x1dc
+
+## reset_state_on_mode_change  (`cpu/src/002_settings_context/reset_state_on_mode_change.c`)
+- [type] opaque object `puVar7` (param_1 + 0x1c): fields at 0x0 (byte read via `read_byte_at_offset_five_1051e50e`), 0x0 (table entry via `read_table_entry_at_offset`), 0x0 (second word via `read_second_word_from_pointer_array`) dereferenced but no struct type; the sub-object at offset 0x1c of `cls_105575b0` is passed as a bare pointer to three helper functions that each interpret it differently (byte-at-offset-5, table-entry, pointer-array). Recover by inspecting the three callees' disassembly to determine the common layout, or by finding other callers that pass a typed pointer to the same address.
+- [type] opaque object (four globals at 0x80015f18, 0x80015f40, 0x80015f70, 0x80015fa0): vtable at offset 0x14, entry[2] (adj at +0x10, fn at +0x14) dereferenced in a loop; no struct type in headers. The vtable address at each object's +0x14 identifies the class at runtime, but statically the objects are bare globals. Recover by tracing the vtable pointer values in the data section to find the class definition, or by finding other functions that call the same vtable slot on these globals with a typed `this`.
+
+## call_helper_if_flag_set_10365614  (`cpu/src/003_ae_mode_state_manager/call_helper_if_flag_set_10365614.c`)
+- [B-12s] struct-field width mismatch: `param_1->field_0xe0` is a `uint32_t` (4-byte read) @ `if (param_1->field_0xe0 != '\0')` vs `ldub @(r13,r4),r12` (1-byte read at offset 0xe0) in the original disasm -> the C reads 4 bytes where the machine code reads 1 byte; if byte 0xe0 is 0 but any of 0xe1–0xe3 is non-zero, the C invokes the callback while the original skips it. The struct field should be `uint8_t` to match the `ldub` access width.

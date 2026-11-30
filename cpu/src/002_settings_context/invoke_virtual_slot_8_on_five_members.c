@@ -6,18 +6,28 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_8_on_five_members(cls_105575b0 *param_1)
-
+void invoke_virtual_slot_8_on_five_members(cls_105575b0 *obj)
 {
-  (((vtbl_entry*)(param_1->field_0x74))[8].fn)
-            ((int)&param_1->field_0x74 + (int)((vtbl_entry*)(param_1->field_0x74))[8].adj,0);
-  (((vtbl_entry*)(param_1->field_0xd8))[8].fn)
-            ((int)&param_1->field_0xd8 + (int)((vtbl_entry*)(param_1->field_0xd8))[8].adj,0);
-  (((vtbl_entry*)(param_1->field_0x144))[8].fn)
-            ((int)&param_1->field_0x144 + (int)((vtbl_entry*)(param_1->field_0x144))[8].adj,0);
-  (((vtbl_entry*)(param_1->field_0x1b4))[8].fn)
-            ((int)&param_1->field_0x1b4 + (int)((vtbl_entry*)(param_1->field_0x1b4))[8].adj,0);
-  (((vtbl_entry*)(param_1->field_0x1dc))[8].fn)
-            ((int)&param_1->field_0x1dc + (int)((vtbl_entry*)(param_1->field_0x1dc))[8].adj,0);
-  return;
+    vtbl_entry *vtbl;
+    int this_ptr;
+
+    vtbl = (vtbl_entry *)obj->field_0x74;
+    this_ptr = (int)&obj->field_0x74 + (int)vtbl[8].adj;
+    vtbl[8].fn(this_ptr, 0);
+
+    vtbl = (vtbl_entry *)obj->field_0xd8;
+    this_ptr = (int)&obj->field_0xd8 + (int)vtbl[8].adj;
+    vtbl[8].fn(this_ptr, 0);
+
+    vtbl = (vtbl_entry *)obj->field_0x144;
+    this_ptr = (int)&obj->field_0x144 + (int)vtbl[8].adj;
+    vtbl[8].fn(this_ptr, 0);
+
+    vtbl = (vtbl_entry *)obj->field_0x1b4;
+    this_ptr = (int)&obj->field_0x1b4 + (int)vtbl[8].adj;
+    vtbl[8].fn(this_ptr, 0);
+
+    vtbl = (vtbl_entry *)obj->field_0x1dc;
+    this_ptr = (int)&obj->field_0x1dc + (int)vtbl[8].adj;
+    vtbl[8].fn(this_ptr, 0);
 }

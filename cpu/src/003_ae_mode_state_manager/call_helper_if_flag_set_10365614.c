@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_if_flag_set_10365614(cls_105576e0 *param_1)
+void call_helper_if_flag_set_10365614(cls_105576e0 *obj)
 
 {
-  if (param_1->field_0xe0 != '\0') {
+  if (obj->field_0xe0 != '\0') {
     invoke_callback_at_8000439c();
   }
   return;
