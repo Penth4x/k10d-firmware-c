@@ -9,8 +9,8 @@
 bool check_status_is_zero_100f0b4e(void)
 
 {
-  int iVar1;
-  
-  iVar1 = check_status_then_get_value();
-  return iVar1 == 0;
+  int status_value;
+
+  status_value = check_status_then_get_value();
+  return status_value == 0;
 }

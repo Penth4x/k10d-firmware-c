@@ -1226,3 +1226,10 @@ The two `call:d` targets map cleanly to the two callees, and each call's first a
 - none
 
 The disassembly is a two-call trampoline: `call:d 0x100f1eec` with its own delay slot `ldi:8 #0x1,r4` (arg 1 = 1), then `call:d 0x100f1fac` with delay slot `ldi:8 #0x2,r4` (arg 2 = 2), bookended by `st sr1,@-r15` / `ld @r15+,sr1` (return-address save/restore) and `ret`. The C passes exactly `(1)` and `(2)` in that order, and the fcc output is instruction-for-instruction equivalent (same two `CALL20:D` targets, same `LDI #1/#2, R4` in each call's delay slot, same RP save/restore, same `RET`). No data accesses, no branches, no pointer arithmetic, no sign-extension questions — nothing to diverge.
+
+## check_bit0_of_dat_800482f0  (`cpu/src/001_sram_param_manager/check_bit0_of_dat_800482f0.c`)
+- none
+- [type] opaque object `*(uint32_t *)_DAT_800482d4`: field at offset 0x24 dereferenced as uint32_t but no struct type; the global at 0x800482d4 holds a base pointer to an unknown status/parameter block — recover by cross-referencing other functions that load from the same base pointer and note their offsets (e.g. `check_two_status_flags` and siblings in unit 001_sram_param_manager) to reconstruct the struct layout.
+
+## check_status_bit_condition  (`cpu/src/001_sram_param_manager/check_status_bit_condition.c`)
+- [none] wrong mask in second AND test @ `(uVar1 & param_1) == 0` vs `and r8,r4` where r4 = `word_val & 0x8000` (already zeroed by the preceding `bne`) -> the asm computes `(word_val & 0x8000) & param_1` which is always 0 after the 0x8000 guard, making the `bne:d` dead and the function always return -1; the C drops the 0x8000 mask and tests `word_val & param_1`, which can be non-zero, allowing a return of 0 that the original never produces.

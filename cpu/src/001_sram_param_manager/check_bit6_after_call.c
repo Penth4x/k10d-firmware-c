@@ -18,5 +18,6 @@ bool check_bit6_after_call(void)
 
 {
   set_error_flag_and_halt(10);
+  /* bit 6 (0x40) of the global flag: return true when clear */
   return (DAT_50000107 & 0x40) == 0;
 }

@@ -18,20 +18,20 @@
 uint32_t check_and_init_state_flag(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  uVar2 = 0xffffffff;
+  int check_result;
+  uint32_t return_code;
+
+  return_code = 0xffffffff;
   if ((DAT_800480cc/*SDRAM*/ & 2) == 0) {
-    uVar2 = 0;
+    return_code = 0;
     set_bit1_in_dat_800482d4_100f1d98(0);
   }
   else {
-    iVar1 = poll_status_until_bit5_set();
-    if ((iVar1 == 0) && (iVar1 = wait_for_event_0x61a_once(2), iVar1 == 0)) {
+    check_result = poll_status_until_bit5_set();
+    if ((check_result == 0) && (check_result = wait_for_event_0x61a_once(2), check_result == 0)) {
       set_bit1_in_dat_800482d4_100f1d98(1);
-      uVar2 = 0;
+      return_code = 0;
     }
   }
-  return uVar2;
+  return return_code;
 }

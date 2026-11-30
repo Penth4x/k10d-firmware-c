@@ -17,17 +17,17 @@
 uint32_t check_and_init_subsystem(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = test_bit_16_of_status_word();
-  if (iVar1 == 0) {
-    uVar2 = 0xffffffff;
+  int status;
+  uint32_t result;
+
+  status = test_bit_16_of_status_word();
+  if (status == 0) {
+    result = 0xffffffff;
   }
   else {
     store_value_at_dat_offset_8(0);
-    dispatch_event_with_retry(0,0);
-    uVar2 = 0;
+    dispatch_event_with_retry(0, 0);
+    result = 0;
   }
-  return uVar2;
+  return result;
 }

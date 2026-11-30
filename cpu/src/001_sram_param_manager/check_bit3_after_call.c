@@ -18,5 +18,5 @@ bool check_bit3_after_call(void)
 
 {
   set_error_flag_and_halt(0x14);
-  return (DAT_50000106 & 8) != 0;
+  return (DAT_50000106 & 0x8) != 0;  /* bit 3 of the 0x50000106 status byte */
 }

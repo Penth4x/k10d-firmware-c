@@ -17,5 +17,6 @@
 bool check_bit0_of_dat_800482f0(void)
 
 {
-  return (*(uint *)(_DAT_800482d4/*SDRAM*/ + 0x24) & 1) == 1;
+  uint32_t status_word = *(uint32_t *)(_DAT_800482d4 + 0x24);
+  return (status_word & 1) == 1;
 }

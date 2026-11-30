@@ -17,31 +17,31 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_and_clear_error_flags(int param_1)
+uint32_t check_and_clear_error_flags(int clear_flag)
 
 {
-  int iVar1;
-  uint uVar2;
-  char cVar3;
-  bool bVar4;
-  
-  iVar1 = test_bit_16_of_status_word();
-  if (iVar1 != 0) {
-    cVar3 = '\x01';
+  int status_result;
+  uint status_word;
+  char retry_count;
+  bool retry_again;
+
+  status_result = test_bit_16_of_status_word();
+  if (status_result != 0) {
+    retry_count = '\x01';
     do {
-      iVar1 = check_two_status_flags(0x2a1a);
-      if (iVar1 != -1) {
-        store_value_at_dat_offset_8(param_1 != 0);
-        dispatch_event_with_retry(0x2a1a,0);
-        uVar2 = call_helper_with_zero_arg_100f19a0();
-        if ((uVar2 & 0xf3f0000) != 0) {
+      status_result = check_two_status_flags(0x2a1a);
+      if (status_result != -1) {
+        store_value_at_dat_offset_8(clear_flag != 0);
+        dispatch_event_with_retry(0x2a1a, 0);
+        status_word = call_helper_with_zero_arg_100f19a0();
+        if ((status_word & 0xf3f0000) != 0) {
           return 0xffffffff;
         }
         return 0;
       }
-      bVar4 = cVar3 != '\0';
-      cVar3 = cVar3 + -1;
-    } while (bVar4);
+      retry_again = retry_count != '\0';
+      retry_count = retry_count + -1;
+    } while (retry_again);
   }
   return 0xffffffff;
 }

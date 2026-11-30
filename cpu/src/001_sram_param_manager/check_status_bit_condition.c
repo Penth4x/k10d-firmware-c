@@ -6,16 +6,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_status_bit_condition(uint param_1)
+uint32_t check_status_bit_condition(uint status_mask)
 
 {
-  uint uVar1;
-  uint32_t uVar2;
-  
-  uVar1 = read_byte_at_offset_0x2f();
-  if ((((uVar1 & 6) != 0) || (uVar1 = read_word_at_dat_offset_100f1f66(), (uVar1 & 0x8000) != 0)) ||
-     (uVar2 = 0, (uVar1 & param_1) == 0)) {
-    uVar2 = 0xffffffff;
+  uint status_word;
+  uint32_t result;
+
+  status_word = read_byte_at_offset_0x2f();
+  if ((((status_word & 6) != 0) ||
+       (status_word = read_word_at_dat_offset_100f1f66(), (status_word & 0x8000) != 0)) ||
+      (result = 0, (status_word & status_mask) == 0)) {
+    result = 0xffffffff;
   }
-  return uVar2;
+  return result;
 }

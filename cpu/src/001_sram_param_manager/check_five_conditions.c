@@ -19,18 +19,18 @@
 uint32_t check_five_conditions(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = check_status_flag_once();
-  if ((((iVar1 == -1) || (iVar1 = poll_status_until_bit5_set(), iVar1 == -1)) ||
-      (iVar1 = check_and_clear_error_flags(0), iVar1 == -1)) ||
-     (((iVar1 = poll_status_until_bit5_set(), iVar1 == -1 || (iVar1 = poll_status_with_retry_100f142a(), iVar1 == -1)) ||
-      (iVar1 = retry_single_operation_with_status_check(), iVar1 == -1)))) {
-    uVar2 = 0xffffffff;
+  int status;
+  uint32_t result;
+
+  status = check_status_flag_once();
+  if ((((status == -1) || (status = poll_status_until_bit5_set(), status == -1)) ||
+      (status = check_and_clear_error_flags(0), status == -1)) ||
+     (((status = poll_status_until_bit5_set(), status == -1 || (status = poll_status_with_retry_100f142a(), status == -1)) ||
+      (status = retry_single_operation_with_status_check(), status == -1)))) {
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
