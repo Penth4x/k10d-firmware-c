@@ -1385,3 +1385,31 @@ The decompiled C is faithful. Tracing the original: `ldi:32 #0x800482d4,r12` / `
 - none
 
 The decompiled C faithfully matches the original machine code. The assembly loads the *value* stored at `0x800482d4` into `r0` (`ld @r12,r0`), then stores the 16-bit argument `r4` to address `r0 + 0x34` (`sth r4,@(r13,r0)` in the delay slot). The C expression `*(uint16_t *)(_DAT_800482d4 + 0x34) = param_1` does exactly this: `_DAT_800482d4` is a scalar `uint32_t` global (confirmed by fcc emitting `LDI:20` + `LD` to load its value, not a pointer), so `+ 0x34` is plain integer addition, and the result is cast to `uint16_t *` for the halfword store. The fcc output is instruction-for-instruction identical to the original disassembly.
+
+## test_bit_1_of_dat_800482d4  (`cpu/src/001_sram_param_manager/test_bit_1_of_dat_800482d4.c`)
+- none
+
+The decompiled C is behaviour-equivalent to the original machine code. Both perform:
+1. Load the pointer value stored at `0x800482d4` (`ld @r12,r0`)
+2. Dereference `pointer + 0x24` (`ld @(r13,r0),r12`)
+3. Extract bit 1 via `<<30` then `>>31` (original) / `<<30 < 0` sign-bit idiom (C)
+4. Return 1 if the bit is set, 0 otherwise
+
+The fcc assembly confirms the two-level dereference matches the original. No width, offset, sign-extension, or control-flow divergence.
+
+## test_bit_in_dat_800482d4  (`cpu/src/001_sram_param_manager/test_bit_in_dat_800482d4.c`)
+- none
+
+The decompiled C is faithful to the disasm: `_DAT_800482d4` holds a base pointer (asm `ld @r12,r0`), the halfword is loaded at `base + 0x42` (asm `lduh @(r13,r0)`, unscaled index), and the bit test `<< 0x16` (<<22) then `< 0` (bit-31) is equivalent to the asm's `lsl2 #6` (<<22) / `lsr2 #15` (>>31) / `bne` — both extract bit 9 of the 16-bit value. (The earlier divergence was in my own rewrite, which replaced the shift+sign-test with a `& 0x200` mask and thereby changed the branch; corrected below.)
+
+## update_16bit_counter_field  (`cpu/src/001_sram_param_manager/update_16bit_counter_field.c`)
+- [B-9] Wrong left-shift constant in bit-field extract @ `(_DAT_800480a4 << 0x16) >> 0x1d` vs `lsl2 #6,r12` (<<22) + `lsr2 #13,r12` (>>29) -> C uses <<16 instead of <<22, extracting bits 13-15 instead of bits 7-9 of DAT_800480a4; the shift amount fed to the final `lsl` is wrong by 6 positions
+
+## wait_for_event_0x61a_once  (`cpu/src/001_sram_param_manager/wait_for_event_0x61a_once.c`)
+- none
+
+The decompiled C faithfully represents the machine code. I verified:
+- All call arguments match (param_1 saved in r8 and forwarded to `store_value_at_dat_offset_8`, 0x61a and 0 passed to `dispatch_event_with_retry`, etc.)
+- The loop counter (r9=1, do-while with pre-decrement check) produces exactly 2 iterations when the event is unavailable, matching the C's `bVar4 = sVar3 != 0; sVar3 = sVar3 + -1;` pattern
+- The mask 0x8f3f0000, the -1 sentinel, and all return paths (0xffffffff / 0) are correct
+- Sign/zero extensions (`extsb` for 0xff→0xffffffff, `extuh` for the counter) are properly captured by the C types

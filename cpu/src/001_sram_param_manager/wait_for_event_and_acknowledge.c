@@ -17,31 +17,31 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t wait_for_event_and_acknowledge(int param_1)
+uint32_t wait_for_event_and_acknowledge(int event_id)
 
 {
-  int iVar1;
-  uint uVar2;
-  char cVar3;
-  bool bVar4;
-  
-  iVar1 = test_bit_16_of_status_word();
-  if (iVar1 != 0) {
-    cVar3 = '\x01';
+  int result;
+  uint32_t status_word;
+  char retry_count;
+  bool should_retry;
+
+  result = test_bit_16_of_status_word();
+  if (result != 0) {
+    retry_count = 1;
     do {
-      iVar1 = check_two_status_flags(0x113a);
-      if (iVar1 != -1) {
-        store_value_at_dat_offset_8(param_1 << 9);
-        dispatch_event_with_retry(0x113a,0x10);
-        uVar2 = call_helper_with_zero_arg_100f19a0();
-        if ((uVar2 & 0xcf3f0000) != 0) {
+      result = check_two_status_flags(0x113a);
+      if (result != -1) {
+        store_value_at_dat_offset_8(event_id << 9);
+        dispatch_event_with_retry(0x113a, 0x10);
+        status_word = call_helper_with_zero_arg_100f19a0();
+        if ((status_word & 0xcf3f0000) != 0) {
           return 0xffffffff;
         }
         return 0;
       }
-      bVar4 = cVar3 != '\0';
-      cVar3 = cVar3 + -1;
-    } while (bVar4);
+      should_retry = (retry_count != 0);
+      retry_count--;
+    } while (should_retry);
   }
   return 0xffffffff;
 }

@@ -9,11 +9,11 @@
 uint32_t wait_for_bit16_clear(void)
 
 {
-  uint uVar1;
-  
-  uVar1 = get_sram_field_at_offset_0x24();
-  while ((uVar1 & 0x10000) != 0) {
-    uVar1 = get_sram_field_at_offset_0x24();
+  uint sram_field;
+
+  sram_field = get_sram_field_at_offset_0x24();
+  while ((sram_field & 0x10000) != 0) {
+    sram_field = get_sram_field_at_offset_0x24();
   }
   return 1;
 }

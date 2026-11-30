@@ -17,18 +17,18 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t validate_index_against_limit(uint param_1,uint param_2,int param_3,uint *param_4)
+uint32_t validate_index_against_limit(uint start_index, uint count, int base_offset, uint *out_ptr)
 
 {
-  uint32_t uVar1;
-  
-  if ((((param_1 < _DAT_800480bc/*SDRAM*/) && (param_2 != 0)) && (param_2 <= _DAT_800480bc/*SDRAM*/)) &&
-     (param_3 != 0)) {
-    uVar1 = 0;
+  uint32_t result;
+
+  if ((((start_index < _DAT_800480bc/*SDRAM*/) && (count != 0)) && (count <= _DAT_800480bc/*SDRAM*/)) &&
+      (base_offset != 0)) {
+    result = 0;
   }
   else {
-    *param_4 = param_1;
-    uVar1 = 0xffffffff;
+    *out_ptr = start_index;
+    result = 0xffffffff;
   }
-  return uVar1;
+  return result;
 }

@@ -22,8 +22,21 @@
 void update_16bit_counter_field(void)
 
 {
-  _DAT_800480bc/*SDRAM*/ =
-       ((_DAT_800480a0/*SDRAM*/ & 3) << 10 | _DAT_800480a4/*SDRAM*/ >> 0x16) + 1 <<
-       (byte)((_DAT_800480a4/*SDRAM*/ << 0x16) >> 0x1d) + 2;
+  uint32_t counter_base = _DAT_800480a0/*SDRAM*/;
+  uint32_t counter_ctrl = _DAT_800480a4/*SDRAM*/;
+  uint32_t counter_out;
+
+  // bits 0-1 of counter_base shifted to positions 10-11
+  uint32_t low_field = (counter_base & 3) << 10;
+
+  // bits 22-31 of counter_ctrl (upper 10 bits)
+  uint32_t high_field = counter_ctrl >> 0x16;
+
+  // combine, increment, then shift left by (bits 7-9 of counter_ctrl + 2)
+  uint32_t combined = (low_field | high_field) + 1;
+  uint32_t shift_amt = (uint32_t)(byte)((counter_ctrl << 0x16) >> 0x1d) + 2;
+
+  counter_out = combined << shift_amt;
+  _DAT_800480bc/*SDRAM*/ = counter_out;
   return;
 }

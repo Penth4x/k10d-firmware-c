@@ -16,8 +16,8 @@
 bool test_bit_16_of_status_word(void)
 
 {
-  uint uVar1;
-  
-  uVar1 = get_sram_field_at_offset_0x24();
-  return (uVar1 & 0x10000) != 0;
+  uint status_word;
+
+  status_word = get_sram_field_at_offset_0x24();
+  return (status_word & 0x10000) != 0;
 }

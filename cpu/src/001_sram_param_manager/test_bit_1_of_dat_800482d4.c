@@ -15,7 +15,9 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool test_bit_1_of_dat_800482d4(void)
-
 {
-  return *(int *)(_DAT_800482d4/*SDRAM*/ + 0x24) << 0x1e < 0;
+  /* _DAT_800482d4 holds a pointer; load the status word at offset 0x24 from it */
+  int status_word = *(int *)(_DAT_800482d4 + 0x24);
+  /* sign-bit idiom: shift bit 1 into the sign position, test negative */
+  return (status_word << 0x1e) < 0;
 }
