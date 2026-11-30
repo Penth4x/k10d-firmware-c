@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit_in_dat_800482d4_100f1d5e(byte param_1)
+void set_bit_in_dat_800482d4_100f1d5e(byte bit_value)
 
 {
-  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x29) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x29) & 0xfe | param_1 & 1;
-  return;
+  /* _DAT_800482d4 holds a base pointer; the flag byte is at base+0x29.
+     Both the read and the write must re-dereference the pointer (2 word loads). */
+  *(byte *)(_DAT_800482d4 + 0x29) = *(byte *)(_DAT_800482d4 + 0x29) & 0xfe | (bit_value & 1);
 }

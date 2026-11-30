@@ -15,9 +15,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit_2_in_dat_800482d4_100f1ec6(int param_1)
-
+void set_bit_2_in_dat_800482d4_100f1ec6(int set_bit)
 {
-  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) & 0xfb | (param_1 != 0) << 2;
+  uint8_t *base = (uint8_t *)_DAT_800482d4;
+  base[0x2f] = base[0x2f] & 0xfb | (set_bit != 0) << 2;
   return;
 }

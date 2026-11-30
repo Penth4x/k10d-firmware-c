@@ -18,23 +18,60 @@
 uint32_t run_sequential_init_checks(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  uintptr_t sp;
-  uint16_t uStack_a;
-  
-  uStack_a = 0;
-  iVar1 = check_two_calls_for_error();
-  if (((((iVar1 == -1) || (iVar1 = wait_for_flag_with_timeout_100f0e2c(), iVar1 == -1)) ||
-       (iVar1 = retry_acquire_resource_0x209(), iVar1 == -1)) ||
-      ((iVar1 = check_then_fetch_value(), iVar1 == -1 || (iVar1 = check_five_conditions(), iVar1 == -1)))) ||
-     ((iVar1 = check_two_conditions_sequentially(), iVar1 == -1 ||
-      ((iVar1 = check_and_init_state_flag(), iVar1 == -1 || (iVar1 = calculate_exposure_time_us(&uStack_a), iVar1 == -1)))))) {
-    uVar2 = 0xffffffff;
+  int check_ret;
+  uint32_t result;
+  uint16_t init_word;
+
+  init_word = 0;
+  check_ret = check_two_calls_for_error();
+  if (check_ret == -1) {
+    result = 0xffffffff;
   }
   else {
-    call_handler_with_two_state_toggles(uStack_a);
-    uVar2 = 0;
+    check_ret = wait_for_flag_with_timeout_100f0e2c();
+    if (check_ret == -1) {
+      result = 0xffffffff;
+    }
+    else {
+      check_ret = retry_acquire_resource_0x209();
+      if (check_ret == -1) {
+        result = 0xffffffff;
+      }
+      else {
+        check_ret = check_then_fetch_value();
+        if (check_ret == -1) {
+          result = 0xffffffff;
+        }
+        else {
+          check_ret = check_five_conditions();
+          if (check_ret == -1) {
+            result = 0xffffffff;
+          }
+          else {
+            check_ret = check_two_conditions_sequentially();
+            if (check_ret == -1) {
+              result = 0xffffffff;
+            }
+            else {
+              check_ret = check_and_init_state_flag();
+              if (check_ret == -1) {
+                result = 0xffffffff;
+              }
+              else {
+                check_ret = calculate_exposure_time_us(&init_word);
+                if (check_ret == -1) {
+                  result = 0xffffffff;
+                }
+                else {
+                  call_handler_with_two_state_toggles(init_word);
+                  result = 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
-  return uVar2;
+  return result;
 }

@@ -22,29 +22,29 @@
 uint32_t retry_acquire_resource_0x31a(void)
 
 {
-  int iVar1;
-  uint uVar2;
-  char cVar3;
-  bool bVar4;
-  
-  iVar1 = test_bit_16_of_status_word();
-  if (iVar1 != 0) {
-    cVar3 = '\x01';
+  int check_result;
+  uint status_word;
+  char retry_count;
+  bool has_more_retries;
+
+  check_result = test_bit_16_of_status_word();
+  if (check_result != 0) {
+    retry_count = 1;
     do {
-      iVar1 = check_two_status_flags(0x31a);
-      if (iVar1 != -1) {
+      check_result = check_two_status_flags(0x31a);
+      if (check_result != -1) {
         store_value_at_dat_offset_8(0);
-        dispatch_event_with_retry(0x31a,0);
-        uVar2 = call_helper_with_zero_arg_100f19a0();
-        if ((uVar2 & 0x2000) != 0) {
+        dispatch_event_with_retry(0x31a, 0);
+        status_word = call_helper_with_zero_arg_100f19a0();
+        if ((status_word & 0x2000) != 0) {
           return 0xffffffff;
         }
-        _DAT_80048098/*SDRAM*/ = uVar2 & 0xffff0000;
+        _DAT_80048098/*SDRAM*/ = status_word & 0xffff0000;
         return 0;
       }
-      bVar4 = cVar3 != '\0';
-      cVar3 = cVar3 + -1;
-    } while (bVar4);
+      has_more_retries = retry_count != 0;
+      retry_count = retry_count - 1;
+    } while (has_more_retries);
   }
   return 0xffffffff;
 }

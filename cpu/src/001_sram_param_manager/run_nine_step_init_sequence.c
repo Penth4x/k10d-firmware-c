@@ -23,7 +23,7 @@ uint32_t run_nine_step_init_sequence(void)
 
 {
   set_flag_and_halt(200);
-  _DAT_6b000004 = _DAT_6b000004 & 0xfdffffff;
+  _DAT_6b000004 &= 0xfdffffff; // clear bit 23
   set_bit_in_dat_800482d4_100f1eaa(1);
   select_divisor_for_limit(400);
   toggle_two_subsystems_on_param(1);
@@ -31,6 +31,6 @@ uint32_t run_nine_step_init_sequence(void)
   set_bit1_in_dat_800482d4_100f1d98(0);
   call_handler_with_two_state_toggles(400);
   find_first_divisor_threshold();
-  clear_two_bitmasks(0x1f7,0x1ff);
+  clear_two_bitmasks(0x1f7, 0x1ff);
   return 0;
 }

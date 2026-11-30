@@ -14,9 +14,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit1_in_dat_800482d4_100f1eec(int param_1)
+void set_bit1_in_dat_800482d4_100f1eec(int set_flag)
 
 {
-  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x2f) & 0xfd | (param_1 != 0) << 1;
-  return;
+  /* _DAT_800482d4 holds a 32-bit pointer; dereference it to reach the object */
+  uint8_t *obj = (uint8_t *)(_DAT_800482d4);
+  obj[0x2f] = obj[0x2f] & 0xfd | (set_flag != 0) << 1;
 }

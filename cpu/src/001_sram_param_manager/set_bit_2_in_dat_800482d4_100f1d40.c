@@ -14,12 +14,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void set_bit_2_in_dat_800482d4_100f1d40(ushort param_1)
-
+void set_bit_2_in_dat_800482d4_100f1d40(ushort bit2_enable)
 {
+  /* The base pointer word at DAT_800482d4 is read once for the field read and once for
+   * the field write (two word loads, as in the original); hoisting it into a local
+   * would drop one load, so the base is kept in both expressions. */
   *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) =
-       *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) & 0xfffb | (param_1 & 1) << 2;
+       *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) & 0xfffb | (bit2_enable & 1) << 2;
   return;
 }

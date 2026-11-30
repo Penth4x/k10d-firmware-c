@@ -15,9 +15,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit1_in_dat_800482d4_100f1d98(byte param_1)
+void set_bit1_in_dat_800482d4_100f1d98(byte flag)
 
 {
-  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x28) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x28) & 0xfd | (param_1 & 1) << 1;
+  /* read-modify-write: clear bit 1, set it from LSB of flag, at offset 0x28 in the
+   * structure whose pointer is stored in _DAT_800482d4 */
+  *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x28) = *(byte *)(_DAT_800482d4/*SDRAM*/ + 0x28) & 0xfd | (flag & 1) << 1;
   return;
 }

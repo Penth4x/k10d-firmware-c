@@ -6,26 +6,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-void select_divisor_for_limit(int param_1)
+void select_divisor_for_limit(int limit)
 
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  
-  uVar1 = 0;
-  if (25000 < param_1) {
-    param_1 = 25000;
+  uint selected_bit;
+  int divisor;
+  int shift;
+
+  selected_bit = 0;
+  if (25000 < limit) {
+    limit = 25000;
   }
-  iVar3 = 0;
+  shift = 0;
   do {
-    iVar2 = 2 << ((byte)iVar3 & 0xf);
-    if ((int)(0xc15c / iVar2 + (uint)(0xc15c % iVar2 != 0)) <= param_1) {
-      uVar1 = 1 << ((byte)iVar3 & 0xf) & 0xff;
+    divisor = 2 << ((byte)shift & 0xf);
+    if ((int)(0xc15c / divisor + (uint)(0xc15c % divisor != 0)) <= limit) {
+      selected_bit = 1 << ((byte)shift & 0xf) & 0xff;
       break;
     }
-    iVar3 = iVar3 + 1;
-  } while (iVar3 < 8);
-  set_high_byte_of_word(uVar1);
+    shift = shift + 1;
+  } while (shift < 8);
+  set_high_byte_of_word(selected_bit);
   return;
 }

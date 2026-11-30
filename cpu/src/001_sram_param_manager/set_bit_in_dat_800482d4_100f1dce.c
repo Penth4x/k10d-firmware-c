@@ -14,9 +14,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit_in_dat_800482d4_100f1dce(ushort param_1)
+void set_bit_in_dat_800482d4_100f1dce(ushort bit0)
 
 {
-  *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) = *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) & 0xfffe | param_1 & 1;
+  ushort current = *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c);
+  *(ushort *)(_DAT_800482d4/*SDRAM*/ + 0x2c) = current & 0xfffe | bit0 & 1;
   return;
 }
