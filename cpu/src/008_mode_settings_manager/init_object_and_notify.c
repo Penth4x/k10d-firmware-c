@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_and_notify(void *param_1)
+void init_object_and_notify(cls_105577f8 *mode_obj)
 
 {
-  *(uint32_t *)((int)param_1 + 0x1c) = 2;
+  mode_obj->field_0x1c = 2;
   register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,0x16,0,0,1);
   call_helper_on_struct_field_1036c46c();
-  call_helper_on_struct_field_1036c41a(param_1,(void *)0x80018060/*SDRAM*/,1);
+  call_helper_on_struct_field_1036c41a(mode_obj,(void *)0x80018060/*SDRAM*/,1);
   return;
 }

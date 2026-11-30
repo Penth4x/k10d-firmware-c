@@ -6,12 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_and_call_virtual_slot_1036701e(int *param_1)
+void init_object_and_call_virtual_slot_1036701e(cls_105577f8 *mode_obj)
 
 {
-  param_1[7] = 1;
-  param_1[0x13] = 2;
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  init_object_with_offset_field_10366c8a(param_1);
+  vtbl_entry *vtbl;
+
+  mode_obj->field_0x1c = 1;
+  mode_obj->field_0x4c = 2;
+  vtbl = (vtbl_entry *)mode_obj->field_0x0;
+  vtbl[8].fn((int)vtbl[8].adj + (int)mode_obj);
+  init_object_with_offset_field_10366c8a(mode_obj);
   return;
 }

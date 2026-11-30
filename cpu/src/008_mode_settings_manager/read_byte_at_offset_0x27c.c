@@ -6,8 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t read_byte_at_offset_0x27c(void *param_1)
+uint8_t read_byte_at_offset_0x27c(cls_105577f8 *mode_obj)
 
 {
-  return *(uint8_t *)((int)param_1 + 0x27c);
+  /* byte at offset 0x27c: 0x20c into the 0x70..0x280 pad region */
+  return mode_obj->_pad_0x70[0x20c];
 }

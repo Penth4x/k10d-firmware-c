@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void read_two_shorts_from_param2_103674ca(void *param_1,void *param_2)
+void read_two_shorts_from_param2_103674ca(void *menu_obj, void *src)
 
 {
   struct {
@@ -23,23 +23,22 @@ void read_two_shorts_from_param2_103674ca(void *param_1,void *param_2)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint16_t uStack_14;
-  } _cfg_20;
-  uint32_t uVar1;
-  uintptr_t sp;
-  uint32_t auStack_28 [2];
-  uint16_t uStack_12;
-  
-  _cfg_20.uStack_20 = *(uint32_t *)((int)param_2 + 0x20);
-  _cfg_20.uStack_1c = *(uint32_t *)((int)param_2 + 0x24);
-  _cfg_20.uStack_18 = *(uint32_t *)((int)param_2 + 0x28);
-  copy_two_words_from_param2((int)auStack_28,(int)param_2);
-  uVar1 = return_first_word_1045c514(auStack_28);
-  _cfg_20.uStack_14 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28,2);
-  copy_two_words_from_param2((int)auStack_28,(int)param_2);
-  uVar1 = read_struct_field_at_offset_4(auStack_28);
-  uStack_12 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28,2);
-  register_menu_item_with_data_1037dab4((cls_10558c04 *)((int)param_1 + 0x20),1,&_cfg_20.uStack_20);
+  } cfg;
+  uint32_t word_val;
+  uint32_t scratch_words[2];
+  uint16_t second_short;
+
+  cfg.uStack_20 = *(uint32_t *)((int)src + 0x20);
+  cfg.uStack_1c = *(uint32_t *)((int)src + 0x24);
+  cfg.uStack_18 = *(uint32_t *)((int)src + 0x28);
+  copy_two_words_from_param2((int)scratch_words, (int)src);
+  word_val = return_first_word_1045c514(scratch_words);
+  cfg.uStack_14 = (short)word_val;
+  free_heap_if_flagged_1045c402(scratch_words, 2);
+  copy_two_words_from_param2((int)scratch_words, (int)src);
+  word_val = read_struct_field_at_offset_4(scratch_words);
+  second_short = (short)word_val;
+  free_heap_if_flagged_1045c402(scratch_words, 2);
+  register_menu_item_with_data_1037dab4((cls_10558c04 *)((int)menu_obj + 0x20), 1, &cfg.uStack_20);
   return;
 }

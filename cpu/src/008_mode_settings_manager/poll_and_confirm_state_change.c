@@ -6,67 +6,74 @@
 #include "globals.h"
 #include "funcs.h"
 
-int poll_and_confirm_state_change(void *param_1)
+int poll_and_confirm_state_change(cls_105b9458 *mode_obj)
 
 {
-  ushort uVar1;
-  ushort uVar2;
-  bool bVar3;
-  bool bVar4;
-  uint uVar5;
-  uint uVar6;
-  int iVar7;
-  uint uVar8;
-  void *pvVar9;
-  bool bVar10;
-  uint32_t uVar11;
-  uint32_t uStack_18;
-  
-  uVar5 = (uint)*(ushort *)(*(int *)((int)param_1 + 0x68) + 4);
-  uVar6 = (uint)*(ushort *)(*(int *)((int)param_1 + 0x68) + 6);
-  bVar3 = false;
-  uStack_18 = 0;
-  bVar4 = false;
+  ushort saved_field_4;
+  ushort saved_field_6;
+  bool confirmed;
+  bool sram_initialized;
+  uint sram_result;
+  uint event_param;
+  int field_check;
+  uint cur_field_4;
+  uint cur_field_6;
+  void *current_entry;
+  bool update_result;
+  uint32_t return_offset;
+  uint32_t entry_ptr;
+
+  entry_ptr = *(uint32_t *)((int)mode_obj + 0x68);
+  saved_field_4 = *(ushort *)(entry_ptr + 4);
+  saved_field_6 = *(ushort *)(entry_ptr + 6);
+  confirmed = false;
+  return_offset = 0;
+  sram_initialized = false;
   do {
-    if ((*(char *)((int)param_1 + 0x14) != '\0') || (iVar7 = read_field_at_offset_eight_1036ba06(param_1,3), iVar7 != 1))
-    break;
-    bVar4 = true;
-    uVar8 = init_sram_block_and_store_param(param_1);
-    if ((uVar8 & 1) == 0) {
-      if ((uVar8 & 2) == 0) {
-        uVar11 = 0xffffffff;
+    if ((*(char *)((int)mode_obj + 0x14) != '\0') ||
+        (field_check = read_field_at_offset_eight_1036ba06(mode_obj, 3), field_check != 1))
+      break;
+    sram_initialized = true;
+    sram_result = init_sram_block_and_store_param(mode_obj);
+    if ((sram_result & 1) == 0) {
+      if ((sram_result & 2) == 0) {
+        event_param = 0xffffffff;
       }
       else {
-        uVar11 = 1;
+        event_param = 1;
       }
     }
     else {
-      uVar11 = 0;
+      event_param = 0;
     }
-    dispatch_event_and_return_offset(param_1,(void *)((int)param_1 + 0x68),uVar11);
-    pvVar9 = *(void **)((int)param_1 + 0x68);
-    if (pvVar9 == 0) break;
-    uVar1 = *(ushort *)((int)pvVar9 + 4);
-    uVar2 = *(ushort *)((int)pvVar9 + 6);
-    if (((uVar1 == uVar5) && (uVar2 == uVar6)) && (!bVar3)) goto LAB_1036738c;
-    iVar7 = read_struct_field_at_index_104c2890(pvVar9,0x28);
-    if ((iVar7 == 1) && (iVar7 = read_struct_field_at_index_104c2890(*(void **)((int)param_1 + 0x68),0x29), iVar7 == 1)) {
-      bVar3 = true;
-      reset_object_fields_and_call_base((cls_105b9458 *)((int)param_1 + 0x6c));
-      bVar10 = dispatch_mode_state_update_10367558(param_1);
-      uStack_18 = (uint)bVar10;
-      if (uStack_18 != 0) {
-        bVar3 = false;
+    dispatch_event_and_return_offset(mode_obj, (void *)((int)mode_obj + 0x68), event_param);
+    current_entry = *(void **)((int)mode_obj + 0x68);
+    if (current_entry == 0)
+      break;
+    cur_field_4 = *(ushort *)((int)current_entry + 4);
+    cur_field_6 = *(ushort *)((int)current_entry + 6);
+    if (((cur_field_4 == saved_field_4) && (cur_field_6 == saved_field_6)) && (!confirmed))
+      goto LAB_1036738c;
+    field_check = read_struct_field_at_index_104c2890(current_entry, 0x28);
+    if ((field_check == 1) &&
+        (field_check = read_struct_field_at_index_104c2890(*(void **)((int)mode_obj + 0x68), 0x29),
+         field_check == 1)) {
+      confirmed = true;
+      reset_object_fields_and_call_base((cls_105b9458 *)((int)mode_obj + 0x6c));
+      update_result = dispatch_mode_state_update_10367558(mode_obj);
+      return_offset = (uint)update_result;
+      if (return_offset != 0) {
+        confirmed = false;
         break;
       }
     }
-  } while ((uVar1 != uVar5) || (uVar2 != uVar6));
-  if (bVar3) {
-    reset_object_fields_and_call_base((cls_105b9458 *)((int)param_1 + 0x6c));
+  } while ((cur_field_4 != saved_field_4) || (cur_field_6 != saved_field_6));
+  if (confirmed) {
+    reset_object_fields_and_call_base((cls_105b9458 *)((int)mode_obj + 0x6c));
   }
 LAB_1036738c:
-  if ((uStack_18 == 0) && (bVar4)) {
-    dispatch_three_params_and_return_offset(param_1,uVar5,uVar6);
+  if ((return_offset == 0) && (sram_initialized)) {
+    dispatch_three_params_and_return_offset(mode_obj, saved_field_4, saved_field_6);
   }
-  return uStack_18;
+  return return_offset;
 }

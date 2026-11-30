@@ -12,10 +12,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_11_on_subobject(cls_105579a8 *param_1)
+void invoke_virtual_slot_11_on_subobject(cls_105579a8 *obj)
 
 {
-  (((vtbl_entry*)(param_1->field_0x18))[9].fn)
-            ((int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[9].adj);
+  vtbl_entry *vt = (vtbl_entry *)obj->field_0x18;
+  vt[9].fn((int)&obj->field_0x18 + (int)vt[9].adj);
   return;
 }
