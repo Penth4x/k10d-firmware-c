@@ -6,35 +6,34 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105579a8 * initialize_object_with_timeout(cls_105579a8 *param_1)
+cls_105579a8 * initialize_object_with_timeout(cls_105579a8 *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  uintptr_t sp;
-  int iStack_c;
-  
-  iStack_c = 5;
-  iVar1 = query_state_and_flag_range(param_1,&iStack_c);
-  if (iVar1 == 0) {
-    if (iStack_c == 1) {
-      init_object_with_state_three_1036822e((void *)(uint32_t)param_1);
+  int query_result;
+  uint32_t singleton_ptr;
+  int state_flag;
+
+  state_flag = 5;
+  query_result = query_state_and_flag_range(obj, &state_flag);
+  if (query_result == 0) {
+    if (state_flag == 1) {
+      init_object_with_state_three_1036822e((void *)(uint32_t)obj);
     }
     else {
-      param_1->field_0x9c = 0;
-      set_flag_pair_from_ram(param_1);
-      write_timer_params_to_object(param_1);
-      init_object_with_three_params_10367c9e(param_1);
-      (((vtbl_entry*)(param_1->field_0x0))[8].fn)
-                ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
-      init_struct_with_three_calls(param_1);
-      write_second_field_via_helper_1036c486(param_1,180000);
-      write_second_field_of_struct(param_1,0);
+      obj->field_0x9c = 0;
+      set_flag_pair_from_ram(obj);
+      write_timer_params_to_object(obj);
+      init_object_with_three_params_10367c9e(obj);
+      ((vtbl_entry *)(obj->field_0x0))[8].fn(
+          (int)obj + (int)((vtbl_entry *)(obj->field_0x0))[8].adj);
+      init_struct_with_three_calls(obj);
+      write_second_field_via_helper_1036c486(obj, 180000);
+      write_second_field_of_struct(obj, 0);
     }
   }
   else {
-    uVar2 = get_or_create_singleton_object_1036c796();
-    param_1 = (cls_105579a8 *)read_array_element_bounded(uVar2,1);
+    singleton_ptr = get_or_create_singleton_object_1036c796();
+    obj = (cls_105579a8 *)read_array_element_bounded(singleton_ptr, 1);
   }
-  return param_1;
+  return obj;
 }

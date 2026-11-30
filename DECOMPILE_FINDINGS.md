@@ -1640,3 +1640,6 @@ All delay-slot argument setups are correctly captured. No bug-class hits.
 - none
 
 The decompiled C faithfully represents the original machine code. Both calls have correct arguments (verified via delay-slot analysis), the return value is 1, and there are no missing/extra memory accesses or control-flow divergences.
+
+## init_subobject_from_parent_fields  (`cpu/src/009_mode_settings_manager/init_subobject_from_parent_fields.c`)
+- [none] sign/zero-extension mismatch on 0xa0 field @ `*(short *)(param_1 + 0xa0)` vs `lduh @(r13,r9),r5` (no `extsh` follows) -> C sign-extends the 16-bit value (fcc emits `LDUH`+`EXTSH` in the call's delay slot), but the original zero-extends via bare `lduh`; if the callee does not itself `extsh` r5, values ≥ 0x8000 diverge (C passes 0xFFFFxxxx, asm passes 0x0000xxxx)

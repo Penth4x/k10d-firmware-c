@@ -18,14 +18,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_subobject_from_parent_fields(int param_1)
+void init_subobject_from_parent_fields(cls_105579a8 *obj)
 
 {
-  int iVar1;
-  
-  iVar1 = param_1 + 0x18;
-  dispatch_virtual_calls_on_nine_objects(iVar1,1);
-  register_menu_item_and_set_flag_1037faf4(iVar1,*(short *)(param_1 + 0xa0));
-  register_and_set_two_menu_items(iVar1,(uint)*(byte *)(param_1 + 0xa2));
+  int sub_obj;
+  short flag_a0;
+  uint8_t val_a2;
+
+  sub_obj = (int)&obj->field_0x18;
+  dispatch_virtual_calls_on_nine_objects(sub_obj, 1);
+  flag_a0 = *(short *)((int)obj + 0xa0);
+  register_menu_item_and_set_flag_1037faf4(sub_obj, flag_a0);
+  val_a2 = *(uint8_t *)((int)obj + 0xa2);
+  register_and_set_two_menu_items(sub_obj, val_a2);
   return;
 }

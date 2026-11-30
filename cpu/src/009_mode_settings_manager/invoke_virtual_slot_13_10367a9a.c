@@ -13,10 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_13_10367a9a(cls_105579a8 *param_1)
-
+void invoke_virtual_slot_13_10367a9a(cls_105579a8 *obj)
 {
-  (((vtbl_entry*)(param_1->field_0x18))[12].fn)
-            ((int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[12].adj);
-  return;
+  vtbl_entry *vtable = (vtbl_entry *)obj->field_0x18;
+  vtable[12].fn((int)&obj->field_0x18 + (int)vtable[12].adj);
 }
