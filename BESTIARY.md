@@ -741,3 +741,67 @@ Reliable measurement (prerequisite for all localization):
 - **Detector:** scripts/detect_unguarded_vcall.py (vtable call on a heap-alloc'd ptr with no wrapping
   `if (P != 0)`; excludes the constructor top-guard idiom; flags sibling-asymmetry = strongest signal).
   22 more single-pointer candidates tree-wide (latent OOM; guards are no-ops when non-null, safe to add).
+
+## B-14 · repurposed r14 misread as frame pointer (param-relative addresses become stack locals) ← **sweep-discovered**
+- **Symptom:** the original firmware overwrites r14 (the FR frame pointer) with a data value
+  (e.g. `mov r14,r4` to use r14 as a working register), then does r14-relative memory accesses
+  (`lduh @(r14,-2),r4`, `st r5,@(r14,-20)`). The decompiler, seeing r14-relative addressing,
+  interprets it as FP-relative stack access and emits `uStack_N` / `auStack_N` locals. The C
+  code then reads/writes the compiler's actual frame (which fcc lays out differently) instead of
+  the parameter-derived address the original intended.
+- **Decompiler signature:** a function that does `mov r14,r4` (or similar r14 overwrite) early in
+  its body, followed by `@(r14,disp)` accesses. The C shows spurious `uStack_*` / `auStack_*`
+  locals at negative FP offsets that don't correspond to any real stack allocation. The callee
+  receives a stack-local address instead of a param-derived pointer.
+- **Detection:** disasm the original — look for `mov r14,rN` (r14 repurpose) before any
+  `@(r14,disp)` access. If present, all subsequent r14-relative addresses are PARAM-relative,
+  not FP-relative. The C's `uStack_N` / `auStack_N` at those offsets are wrong.
+- **Fix:** replace the spurious stack locals with explicit param-relative arithmetic:
+  `param_1 - 0x20` instead of `&uStack_20`. The function must NOT use r14 as FP (fcc will
+  allocate its own frame); the C must compute addresses from the parameter directly.
+- **Instances (sweep-discovered, unit 000/003):**
+  - `check_task_state_transition` (0x1000d540): r14 repurposed as param_1; `lduh @(r14,-2)` is
+    `param_1-2`, not FP-2. C fabricated `uStack_a`.
+  - `process_sensor_readout_buffer_1036457e` (unit 003): r14 = param_1; `st @(r14,-20)` /
+    `st @(r14,-24)` are writes to `param_1-20` / `param_1-24` (memory BEFORE the object), not
+    stack slots. C emitted `uStack_1c` / `auStack_18` — wrong addresses entirely.
+  - `allocate_and_init_widget` caller (unit 199): r14 = param_1; `addn r10,r4` computes
+    `param_1-32`, not FP+5. C passed `ctx[0]` (a stack local) instead of `param_1-32`.
+- **Status:** 3 instances found by the cleanup sweep (labeled [B-4] in sweep reports — a mislabel;
+  this is B-14). None yet fixed. The sweep's self-check correctly flagged them as "intent-diverged"
+  (HOLD) because the de-soup couldn't resolve the r14-repurpose without understanding the
+  param-relative addressing.
+
+## BUG CLASS INDEX (complete reference)
+
+| ID | Name | One-liner | Status |
+|----|------|-----------|--------|
+| B-1 | struct-split | Contiguous record → separate locals | ~144 swept, boot-unlock |
+| B-2 | short-split STORE | 32-bit ptr as two 16-bit halves | 8 ctors fixed |
+| B-3 | under-arity dropped-arg | Forwarder drops register args | reg_framework_send + set_flg swept |
+| B-3b | dropped SYSCALL arg | r5+ not passed to int#0x40 trap | check_task_state_transition fixed |
+| B-3c | `__frv_reg_unset(N)` = param | One param split in two | 8 on-path swept |
+| B-3d | reg-forwarder trap wrapper | Caller delay-slot `ldi #k,rN` dropped | 153-site sweep in progress |
+| B-3v | vtable-dispatch drops forwarded arg | Helper doesn't preserve r5/r6/r7 | 25 candidates, root fixed |
+| B-4 | FP codegen mismatch | fcc always emits ENTER | strip_frameptr.py committed |
+| B-5 | loop stack-drift | Caller-saved spill in scanning loop | mempool_release_block fixed |
+| B-6 | null-vtable call → PC=0 | "Yields to idle" is actually a crash | initialize_camera_state_object fixed |
+| B-6b | zeroing-helper overrun | Struct-split buffer under-sized | (see B-6) |
+| B-7 | poll-wait → `__halt()` | Hardware ack spin deleted as unreachable | 4 instances fixed |
+| B-8 | non-returning tail-jump inlined | Ghidra splices jumped-to fn into body | initialize_rtos_kernel hand-asm'd |
+| B-9 | pointer-arithmetic scaling | `&field + idx` scales by sizeof | 18+ instances, classifier exists |
+| B-10 | 64-bit shift ≥32 no-op | FR masks shift count to 5 bits | app_obj_factory fixed |
+| B-10b | spurious `(u16)(u64)x>>16` | Shift the original never had | mbx_send_message fixed, 24 candidates |
+| B-11 | un-relocated rodata fn-ptr | Dispatch table holds origVA | CONFIRMED_TABLES gated |
+| B-12 | MMIO/global width mismatch | uint32_t reg accessed as byte/short | 28+ regs fixed, detector exists |
+| B-12s | struct-field byte→wide store | Byte source to uint32 field on BE FR | 1 instance fixed |
+| B-13 | kernel-descriptor stack-split | Multi-word trap desc as non-adjacent locals | 3 instances fixed |
+| B-14 | repurposed r14 as data reg | Param-relative addrs become stack locals | 3 found (sweep), not yet fixed |
+| B-15 | merged-case / fabricated constant | Switch arms collapsed, one constant kept | handle_event_flags_and_signal fixed |
+| B-16 | `__frv_reg_unset` stub clobbers | Stub returns 0 + kills r4-r7 | 475 forwarders, root harvested (reverted) |
+| B-17 | improper-split stack buffer | Dead-eliminated tail overflows frame | call_two_helpers_with_zeroed_pair fixed |
+| B-18 | dropped null-guard on vcall | Heap-alloc'd ptr deref without check | 22 candidates, root fixed |
+
+**Note:** B-14 was added from the cleanup_sweep findings (d351). The sweep labeled it [B-4] in its
+per-function reports (a mislabel — B-4 is the ENTER-codegen class). The numbering gap between B-13
+and B-15 in the original bestiary is now filled.
