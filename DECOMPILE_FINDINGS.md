@@ -1183,3 +1183,46 @@ Call order, callee identity, and every immediate argument match. The `st sr1,@-r
 
 ## call_helper_with_256  (`cpu/src/001_sram_param_manager/call_helper_with_256.c`)
 - [none] status-register save/restore dropped @ `store_halfword_at_dat_offset(0x100); return;` (no sr1 handling) vs `st sr1,@-r15` … `ld @r15+,sr1` bracketing `call 0x100f1fac` -> the original preserves sr1 (interrupt-level/status register) across the call; the decompiled C has no way to express this, so fcc emits a plain `ST RP`/`LD RP` prologue/epilogue instead. If the callee at 0x100f1fac modifies sr1, the recompiled code will not restore it, diverging from the original's preserved status state.
+
+## call_two_helpers_with_one  (`cpu/src/001_sram_param_manager/call_two_helpers_with_one.c`)
+- none
+
+The disassembly is a two-call trampoline: `st sr1,@-r15` (save return addr), `call:d 0x100f1eec` with its delay slot `ldi:8 #0x1,r4` (arg r4=1), `call:d 0x100f1fac` with its delay slot `ldi:8 #0x1,r4` (arg r4=1), `ld @r15+,sr1` (restore), `ret`. Both callees take exactly one argument (per funcs.h: `int param_1` and `uint16_t param_1`), and each receives r4=1 from its own delay slot — matching the C's `set_bit1_in_dat_800482d4_100f1eec(1); store_halfword_at_dat_offset(1);`. No dropped/extra args, no pointer math, no width/offset/mask divergence, no control-flow difference. The fcc output is instruction-for-instruction equivalent (same two `CALL20:D` with `LDI #1,R4` delay slots, same `ST RP`/`LD @SP+,RP`/`RET` frame).
+
+## call_two_init_helpers_100f1800  (`cpu/src/001_sram_param_manager/call_two_init_helpers_100f1800.c`)
+- none
+
+Both callees take exactly one argument and both are passed, with the values resolved at each call's own delay slot:
+- `call:d 0x100f1ec6` / delay slot `ldi:8 #0x1,r4` → 1st arg `r4 = 1`, matching `set_bit_2_in_dat_800482d4_100f1ec6(1)`.
+- `call:d 0x100f1fac` / delay slot `ldi:8 #0x40,r4` → 1st arg `r4 = 0x40`, matching `store_halfword_at_dat_offset(0x40)`.
+
+The fcc output is instruction-for-instruction equivalent to the original (same `st rp,@-r15`, two `CALL20:D` with the same delay-slot `LDI` arg setup, `ld @r15+,rp`, `ret`). No dropped/extra memory access, no width/offset/mask divergence, no control-flow difference. The `uint16_t` vs `int` parameter type on the second callee is benign: the value `0x40` lands in `r4` identically either way. No bug-class hit, no opaque object dereference.
+
+## call_two_init_helpers_100f180e  (`cpu/src/001_sram_param_manager/call_two_init_helpers_100f180e.c`)
+- none
+
+The decompiled C is a faithful match to the machine code. Tracing each `call:d` at its own delay slot:
+- `call:d 0x100f1ec6` / delay slot `ldi:8 #0x1,r4` → first callee receives `r4 = 1`, matching `set_bit_2_in_dat_800482d4_100f1ec6(1)`.
+- `call:d 0x100f1fac` / delay slot `ldi:8 #0x20,r4` → second callee receives `r4 = 0x20`, matching `store_halfword_at_dat_offset(0x20)`.
+
+Both callees have arity 1 and both arguments are present (no B-3). The `st sr1,@-r15` / `ld @r15+,sr1` pair is the return-address save/restore, handled implicitly by the compiler prologue/epilogue (fcc emits `ST RP,@-SP` / `LD @SP+,RP`). No pointer arithmetic, struct access, loop, or vtable is present, so no B-9/B-12/B-6 or type-recovery findings apply. The fcc recompile is instruction-for-instruction equivalent to the original.
+
+## call_two_init_helpers_100f181c  (`cpu/src/001_sram_param_manager/call_two_init_helpers_100f181c.c`)
+- none
+
+The C matches the machine code exactly: `call:d 0x100f1ec6` with delay-slot `ldi:8 #0x1,r4` → `set_bit_2_in_dat_800482d4_100f1ec6(1)`; `call:d 0x100f1fac` with delay-slot `ldi:8 #0x10,r4` → `store_halfword_at_dat_offset(0x10)`. Both callees have arity 1 in funcs.h, so no dropped/forwarded args (B-3 check passes). The `st sr1,@-r15` / `ld @r15+,sr1` pair is the standard return-address save/restore, mirrored by fcc's `ST RP,@-SP` / `LD @SP+,RP`. No pointer arithmetic, no struct derefs, no sign-extension, no control flow — nothing to diverge.
+
+## call_two_init_helpers_100f182a  (`cpu/src/001_sram_param_manager/call_two_init_helpers_100f182a.c`)
+- none
+
+The C is a faithful two-call wrapper. Tracing the delay slots: `call:d 0x100f1eec` gets `r4=1` from its own delay slot `ldi:8 #0x1,r4`, and `call:d 0x100f1fac` gets `r4=8` from its own delay slot `ldi:8 #0x8,r4`. The C passes exactly `(1)` to the first callee (`set_bit1_in_dat_800482d4_100f1eec`, matching target `0x100f1eec`) and `(8)` to the second (`store_halfword_at_dat_offset`, target `0x100f1fac`). Both callees have arity 1 and both arguments are present — no dropped-register-arg (B-3), no pointer arithmetic (B-9), no vtable/struct/loop/shift constructs for any other class to attach to. The fcc output is instruction-for-instruction equivalent (same two `CALL20:D` with `LDI #1`/`LDI #8` in the delay slots, same `ST RP`/`LD @SP+,RP`/`RET` frame). No semantic divergence.
+
+## call_two_init_helpers_100f1838  (`cpu/src/001_sram_param_manager/call_two_init_helpers_100f1838.c`)
+- none
+
+The two `call:d` targets map cleanly to the two callees, and each call's first argument is set in its **own** delay slot: `ldi:8 #0x1,r4` (before `call:d 0x100f1eec`) → `set_bit1_in_dat_800482d4_100f1eec(1)`, and `ldi:8 #0x4,r4` (before `call:d 0x100f1fac`) → `store_halfword_at_dat_offset(4)`. Both callees take exactly one argument (per funcs.h), the C passes exactly one to each, and the widths match (`int`/`uint16_t` both receive the 32-bit `r4` value). The `st sr1,@-r15` / `ld @r15+,sr1` pair is the standard return-address save/restore (fcc renders it `ST RP,@-SP` / `LD @SP+,RP`), which the C expresses implicitly. No dropped/extra args, no width/offset/mask divergence, no control-flow difference.
+
+## call_two_init_routines_100f1846  (`cpu/src/001_sram_param_manager/call_two_init_routines_100f1846.c`)
+- none
+
+The disassembly is a two-call trampoline: `call:d 0x100f1eec` with its own delay slot `ldi:8 #0x1,r4` (arg 1 = 1), then `call:d 0x100f1fac` with delay slot `ldi:8 #0x2,r4` (arg 2 = 2), bookended by `st sr1,@-r15` / `ld @r15+,sr1` (return-address save/restore) and `ret`. The C passes exactly `(1)` and `(2)` in that order, and the fcc output is instruction-for-instruction equivalent (same two `CALL20:D` targets, same `LDI #1/#2, R4` in each call's delay slot, same RP save/restore, same `RET`). No data accesses, no branches, no pointer arithmetic, no sign-extension questions — nothing to diverge.

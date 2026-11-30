@@ -229,7 +229,7 @@ uint32_t run_nine_step_init_sequence(void);
 void call_function_pointer_and_delay(int handler_flag);
 uint32_t loop_call_helper_with_offset(uint param_1,uint param_2,int param_3,uint *param_4);
 uint32_t validate_index_against_limit(uint param_1,uint param_2,int param_3,uint *param_4);
-uint32_t check_and_apply_param_if_idle(uint32_t param_1,uint32_t param_2,uint32_t param_3);
+uint32_t check_and_apply_param_if_idle(uint32_t event_id, uint32_t unused_param, uint32_t fill_word);
 uint32_t init_state_and_wait_for_ready(void);
 uint32_t run_sequential_init_checks(void);
 uint32_t check_two_calls_for_error(void);

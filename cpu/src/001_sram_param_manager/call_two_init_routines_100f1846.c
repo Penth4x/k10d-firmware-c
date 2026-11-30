@@ -16,7 +16,9 @@
 void call_two_init_routines_100f1846(void)
 
 {
+  /* Init step 1: constant argument 1 (loaded into r4 in the call's delay slot). */
   set_bit1_in_dat_800482d4_100f1eec(1);
+  /* Init step 2: constant argument 2 (loaded into r4 in the call's delay slot). */
   store_halfword_at_dat_offset(2);
   return;
 }

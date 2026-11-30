@@ -16,7 +16,9 @@
 void call_two_init_helpers_100f1800(void)
 
 {
+  // First init helper, fixed argument 1 (sets bit 2 of the word at 0x800482d4).
   set_bit_2_in_dat_800482d4_100f1ec6(1);
+  // Second init helper, fixed argument 0x40 (stored halfword).
   store_halfword_at_dat_offset(0x40);
   return;
 }

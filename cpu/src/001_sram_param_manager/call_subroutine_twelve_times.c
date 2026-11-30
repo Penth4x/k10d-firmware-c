@@ -16,15 +16,15 @@
 uint32_t call_subroutine_twelve_times(void)
 
 {
-  int iVar1;
-  
-  iVar1 = 3;
+  int remaining;
+
+  remaining = 3;
   do {
     get_sram_field_at_offset_0x20();
     get_sram_field_at_offset_0x20();
     get_sram_field_at_offset_0x20();
     get_sram_field_at_offset_0x20();
-    iVar1 = iVar1 + -1;
-  } while (-1 < iVar1);
+    remaining--;
+  } while (-1 < remaining);
   return 0;
 }

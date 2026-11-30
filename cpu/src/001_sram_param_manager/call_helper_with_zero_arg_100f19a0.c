@@ -16,8 +16,8 @@
 uint32_t call_helper_with_zero_arg_100f19a0(void)
 
 {
-  uint32_t uVar1;
-  
-  uVar1 = get_value_from_struct_by_index(0);
-  return uVar1;
+  uint32_t param_value;
+
+  param_value = get_value_from_struct_by_index(0);
+  return param_value;
 }

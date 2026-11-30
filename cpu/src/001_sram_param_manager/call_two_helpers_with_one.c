@@ -18,5 +18,4 @@ void call_two_helpers_with_one(void)
 {
   set_bit1_in_dat_800482d4_100f1eec(1);
   store_halfword_at_dat_offset(1);
-  return;
 }

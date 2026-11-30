@@ -17,6 +17,7 @@
 void call_two_init_helpers_100f181c(void)
 
 {
+  // Set bit 2 of the DAT word at 0x800482d4, then store halfword 0x10 at the DAT offset.
   set_bit_2_in_dat_800482d4_100f1ec6(1);
   store_halfword_at_dat_offset(0x10);
   return;

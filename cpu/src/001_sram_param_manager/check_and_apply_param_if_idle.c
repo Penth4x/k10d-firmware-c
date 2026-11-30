@@ -17,19 +17,19 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_and_apply_param_if_idle(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+uint32_t check_and_apply_param_if_idle(uint32_t event_id, uint32_t unused_param, uint32_t fill_word)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
+  int status;
+  uint32_t result;
+
   set_bit_2_in_dat_800482d4_100f1d40(1);
-  iVar1 = wait_for_event_and_acknowledge(param_1);
-  uVar2 = 0xffffffff;
-  if ((iVar1 == 0) && (iVar1 = poll_status_until_bit_set(), iVar1 == 0)) {
-    fill_buffer_with_repeated_word(param_3);
-    uVar2 = 0;
+  status = wait_for_event_and_acknowledge(event_id);
+  result = 0xffffffff;
+  if ((status == 0) && (status = poll_status_until_bit_set(), status == 0)) {
+    fill_buffer_with_repeated_word(fill_word);
+    result = 0;
   }
   set_bit_2_in_dat_800482d4_100f1d40(0);
-  return uVar2;
+  return result;
 }

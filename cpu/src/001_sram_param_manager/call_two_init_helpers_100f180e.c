@@ -16,6 +16,7 @@
 void call_two_init_helpers_100f180e(void)
 
 {
+  // Invoke the two SRAM-parameter init helpers with their fixed constants (1, then 0x20).
   set_bit_2_in_dat_800482d4_100f1ec6(1);
   store_halfword_at_dat_offset(0x20);
   return;
