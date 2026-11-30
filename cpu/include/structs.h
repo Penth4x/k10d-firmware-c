@@ -58,7 +58,8 @@ typedef struct cls_105576e0 {
   uint8_t _pad_0x82[0x2];
   uint32_t field_0x84;
   uint8_t _pad_0x88[0x58];
-  uint32_t field_0xe0;
+  uint8_t field_0xe0;
+  uint8_t _pad_0xe1[3];
   uint8_t _tail[0x15c];
 } cls_105576e0;
 
