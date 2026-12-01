@@ -6,28 +6,29 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_state_update(void *param_1,int param_2)
+void dispatch_state_update(cls_10557b38 *obj, int state_code)
 
 {
-  bool bVar1;
-  uint32_t uVar2;
-  uint32_t *puVar3;
-  
-  bVar1 = false;
-  if (((param_2 != 0) && (*(int *)((int)param_1 + 0xb0) == 2)) &&
-     (*(char *)((int)param_1 + 0x2a8) != '\0')) {
-    bVar1 = true;
+  bool needs_sram_init;
+  uint32_t sram_block;
+  uint32_t *sram_block_ptr;
+
+  needs_sram_init = false;
+  if ((state_code != 0) &&
+      (*(uint32_t *)((int)obj + 0xb0) == 2) &&
+      (*(uint8_t *)((int)obj + 0x2a8) != 0)) {
+    needs_sram_init = true;
   }
-  request_ui_sync_code_4((void *)((int)param_1 + 0x14));
-  if (bVar1) {
-    uVar2 = get_or_init_sram_block_1052b6fc();
-    dispatch_event_with_two_helpers((void *)uVar2,0xfe,4);
-    uVar2 = get_or_init_sram_block_1052b6fc();
-    call_three_helpers_on_struct_1052b72e((void *)uVar2,1,6);
+  request_ui_sync_code_4(&obj->field_0x14);
+  if (needs_sram_init) {
+    sram_block = get_or_init_sram_block_1052b6fc();
+    dispatch_event_with_two_helpers((void *)sram_block, 0xfe, 4);
+    sram_block = get_or_init_sram_block_1052b6fc();
+    call_three_helpers_on_struct_1052b72e((void *)sram_block, 1, 6);
   }
   else {
-    puVar3 = (uint32_t *)get_or_init_sram_block_1052b6fc();
-    init_object_with_three_calls_1052b7a2(puVar3);
+    sram_block_ptr = (uint32_t *)get_or_init_sram_block_1052b6fc();
+    init_object_with_three_calls_1052b7a2(sram_block_ptr);
   }
   return;
 }

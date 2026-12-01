@@ -2163,3 +2163,8 @@ The C matches the machine code exactly: one 32-bit load of `*(obj + 0x2ac)` (asm
 - [none] The decompiled C faithfully represents the original machine code. The switch mapping (0→1, 1→5, 2→10, 3→13, 4→16, default→1), the byte store to param_1+0x2b0, the alloc/copy/loop/free sequence, the conditional branch on iRam80015b08==2 && cRam80015d00!=0, the overlay coordinate computation via the 0x10557b14 lookup table, the dispatch_six_param_object_ops call with 16-bit-masked arguments, and the else-branch writing (word>>1) to param_1+0x74 and param_1+0x78 all match the disassembly. The `puVar8 = auStack_24 + 1` offset is a private scratch buffer passed to a callee that writes then reads it consistently — the absolute offset is irrelevant to observable behavior.
 
 - [type] opaque object `pair_ptr` (alloc_two_word_pair result): fields at offsets 0x0 (first word, via return_first_word_1045c514) and 0x4 (second word, via read_struct_field_at_offset_4) dereferenced but no struct type; recover by defining a `typedef struct { uint32_t word0; uint32_t word1; } word_pair_t;` — the callee `alloc_two_word_pair_1045c3dc` returns `uint32_t *` which is the base of this 8-byte pair, and both accessors read consecutive 32-bit words.
+
+## empty_stub_1036ae00  (`cpu/src/016_settings_menu_init/empty_stub_1036ae00.c`)
+- none
+
+The original is a single `ret` (0x9720) with no delay slot, no memory accesses, and no side effects; the decompiled C (`return;` with an unused parameter) and the fcc output (`RET`) are exact matches. The parameter is never read, so its declared type cannot diverge from the machine code.

@@ -20,55 +20,58 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_10557ba8 * dispatch_three_param_sequence(cls_10557ba8 *param_1)
+cls_10557ba8 * dispatch_three_param_sequence(cls_10557ba8 *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  uint32_t uVar3;
-  uintptr_t sp;
-  uint32_t *puVar4;
-  uint8_t auStack_24 [8];
-  
-  puVar4 = (uint32_t *)auStack_24;
-  iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
-  if (iVar1 == 0) {
-    iVar1 = check_and_send_status_packet_1036ac68(param_1);
-    if (iVar1 == 1) {
-      *puVar4 = 0x80015af0/*SDRAM*/;
-      puVar4[1] = 0x800158dc/*SDRAM*/;
-      iVar1 = retry_operation_five_times_1036ad5e((int)param_1,(uint32_t)(0),(void *)(0x80018058/*SDRAM*/),(uint32_t)(0x80015d04/*SDRAM*/),(uint32_t)(*puVar4),(uint32_t)(puVar4[1]));
-      if (iVar1 == 0) {
-        *puVar4 = 0x80015af0/*SDRAM*/;
-        puVar4[1] = 0x800158dc/*SDRAM*/;
-        iVar1 = retry_operation_five_times_1036ad5e((int)param_1,(uint32_t)(1),(void *)(0x80018058/*SDRAM*/),(uint32_t)(0x80015d04/*SDRAM*/),(uint32_t)(*puVar4),(uint32_t)(puVar4[1]));
-        if (iVar1 == 0) {
-          *puVar4 = 0x80015af0/*SDRAM*/;
-          puVar4[1] = 0x800158dc/*SDRAM*/;
-          iVar1 = retry_operation_five_times_1036ad5e((int)param_1,(uint32_t)(2),(void *)(0x80018058/*SDRAM*/),(uint32_t)(0x80015d04/*SDRAM*/),(uint32_t)(*puVar4),(uint32_t)(puVar4[1]));
-          if (iVar1 == 0) {
-            uVar2 = get_or_create_singleton_object_1036c796();
-            uVar3 = 2;
+  int status;
+  uint32_t singleton_ptr;
+  uint32_t array_index;
+  uint32_t *pair_buf;
+  uint8_t pair_buf_raw[8];
+
+  pair_buf = (uint32_t *)pair_buf_raw;
+  status = query_state_and_flag_range(obj, (uint32_t *)0x0);
+  if (status == 0) {
+    status = check_and_send_status_packet_1036ac68(obj);
+    if (status == 1) {
+      pair_buf[0] = 0x80015af0;
+      pair_buf[1] = 0x800158dc;
+      status = retry_operation_five_times_1036ad5e((int)obj, 0,
+                (void *)0x80018058, 0x80015d04, pair_buf[0], pair_buf[1]);
+      if (status == 0) {
+        pair_buf[0] = 0x80015af0;
+        pair_buf[1] = 0x800158dc;
+        status = retry_operation_five_times_1036ad5e((int)obj, 1,
+                  (void *)0x80018058, 0x80015d04, pair_buf[0], pair_buf[1]);
+        if (status == 0) {
+          pair_buf[0] = 0x80015af0;
+          pair_buf[1] = 0x800158dc;
+          status = retry_operation_five_times_1036ad5e((int)obj, 2,
+                    (void *)0x80018058, 0x80015d04, pair_buf[0], pair_buf[1]);
+          if (status == 0) {
+            singleton_ptr = get_or_create_singleton_object_1036c796();
+            array_index = 2;
             goto LAB_1036aad8;
           }
         }
       }
     }
-    else if (iVar1 == 2) {
-      write_four_values_and_interval(param_1);
-      init_object_with_three_params_1036aec2(param_1);
+    else if (status == 2) {
+      write_four_values_and_interval(obj);
+      init_object_with_three_params_1036aec2(obj);
     }
-    (((vtbl_entry*)(param_1->field_0x0))[8].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
-    init_object_with_offset_field_1036add0(param_1);
-    write_second_field_via_helper_1036c486(param_1,180000);
-    write_second_field_of_struct(param_1,0);
+    /* vtable entry 8: signed 16-bit this-adjustment + function pointer */
+    ((vtbl_entry *)obj->field_0x0)[8].fn(
+      (int)obj + (int)((vtbl_entry *)obj->field_0x0)[8].adj);
+    init_object_with_offset_field_1036add0(obj);
+    write_second_field_via_helper_1036c486(obj, 180000);
+    write_second_field_of_struct(obj, 0);
   }
   else {
-    uVar2 = get_or_create_singleton_object_1036c796();
-    uVar3 = 1;
+    singleton_ptr = get_or_create_singleton_object_1036c796();
+    array_index = 1;
 LAB_1036aad8:
-    param_1 = (cls_10557ba8 *)read_array_element_bounded(uVar2,uVar3);
+    obj = (cls_10557ba8 *)read_array_element_bounded(singleton_ptr, array_index);
   }
-  return param_1;
+  return obj;
 }

@@ -16,11 +16,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_offset_field_1036add0(void *param_1)
+void init_object_with_offset_field_1036add0(cls_105595a8 *obj)
 
 {
+  /* sub-object embedded at byte offset 0x14 (within the struct's pad region) */
+  cls_105595a8 *sub_obj = (cls_105595a8 *)((int)obj + 0x14);
   call_helper_on_struct_field_1036c46c();
-  compute_and_send_two_channel_values_10387d3a((cls_105595a8 *)((int)param_1 + 0x14));
-  call_helper_on_struct_field_1036c41a(param_1,(cls_105595a8 *)((int)param_1 + 0x14),1);
+  compute_and_send_two_channel_values_10387d3a(sub_obj);
+  call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
   return;
 }

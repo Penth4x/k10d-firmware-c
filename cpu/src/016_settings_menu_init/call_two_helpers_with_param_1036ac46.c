@@ -14,10 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_with_param_1036ac46(void *param_1)
+void call_two_helpers_with_param_1036ac46(cls_10557ba8 *self)
 
 {
   call_helper_on_struct_field_1036c4a8();
-  write_second_field_via_helper_1036c486(param_1,180000);
+  write_second_field_via_helper_1036c486(self, 180000);
   return;
 }

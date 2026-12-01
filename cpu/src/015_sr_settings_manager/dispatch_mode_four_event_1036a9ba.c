@@ -18,35 +18,35 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-cls_10557ba8 * dispatch_mode_four_event_1036a9ba(cls_10557ba8 *param_1,int *param_2)
+cls_10557ba8 * dispatch_mode_four_event_1036a9ba(cls_10557ba8 *self, int *event_pair)
 
 {
-  int iVar1;
-  uint uVar2;
-  cls_10557ba8 *extraout_r4;
-  uint32_t uVar3;
-  
-  iVar1 = *param_2;
-  if (((iVar1 != 1) && (iVar1 != 2)) && (iVar1 == 4)) {
-    uVar2 = param_2[1];
-    uVar3 = _DAT_105bb5f4/*ROM*/;
-    if (uVar2 != 3) {
-      if (uVar2 < 4) {
-        if ((uVar2 != 0) && (uVar2 != 1)) {
-          return param_1;
+  int mode;
+  uint event_id;
+  cls_10557ba8 *call_result;
+  uint32_t forward_constant;
+
+  mode = *event_pair;
+  if (((mode != 1) && (mode != 2)) && (mode == 4)) {
+    event_id = event_pair[1];
+    forward_constant = _DAT_105bb5f4/*ROM*/;
+    if (event_id != 3) {
+      if (event_id < 4) {
+        if ((event_id != 0) && (event_id != 1)) {
+          return self;
         }
       }
-      else if ((uVar2 != 7) && (uVar2 != 10)) {
-        if (uVar2 != 0x29) {
-          return param_1;
+      else if ((event_id != 7) && (event_id != 10)) {
+        if (event_id != 0x29) {
+          return self;
         }
         if (DAT_800043a1/*SDRAM*/ != '\0') {
-          uVar3 = _DAT_105bb5f8/*ROM*/;
+          forward_constant = _DAT_105bb5f8/*ROM*/;
         }
       }
     }
-    forward_param_to_global_offset(param_1,uVar3);
-    param_1 = extraout_r4;
+    forward_param_to_global_offset(self, forward_constant);
+    self = call_result;
   }
-  return param_1;
+  return self;
 }

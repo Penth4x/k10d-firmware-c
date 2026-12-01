@@ -20,66 +20,66 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-cls_10557ba8 * dispatch_mode_transition_1036a8e4(cls_10557ba8 *param_1,int *param_2)
+cls_10557ba8 * dispatch_mode_transition_1036a8e4(cls_10557ba8 *self, int *transition_pair)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  cls_10557ba8 *pcVar3;
-  uint32_t uVar4;
-  
-  if ((*param_2 == 4) || (*param_2 == 5)) {
-    call_two_helpers_with_param_1036ac46(param_1);
+  int sub_code;
+  uint32_t singleton_id;
+  cls_10557ba8 *result;
+  uint32_t array_index;
+
+  if ((*transition_pair == 4) || (*transition_pair == 5)) {
+    call_two_helpers_with_param_1036ac46(self);
   }
-  if (*param_2 == 4) {
-    iVar1 = param_2[1];
-    if (iVar1 == 0xe) {
-      iVar1 = test_low_two_bits_of_helper(param_1);
-      if (iVar1 == 0) {
-        return param_1;
+  if (*transition_pair == 4) {
+    sub_code = transition_pair[1];
+    if (sub_code == 0xe) {
+      sub_code = test_low_two_bits_of_helper(self);
+      if (sub_code == 0) {
+        return self;
       }
-      uVar2 = get_or_create_singleton_object_1036c796();
-      uVar4 = 0xb;
+      singleton_id = get_or_create_singleton_object_1036c796();
+      array_index = 0xb;
     }
-    else if (iVar1 == 0xd) {
-      uVar2 = get_or_create_singleton_object_1036c796();
-      uVar4 = 8;
+    else if (sub_code == 0xd) {
+      singleton_id = get_or_create_singleton_object_1036c796();
+      array_index = 8;
     }
-    else if (iVar1 == 0x10) {
-      iVar1 = test_low_two_bits_of_helper(param_1);
-      if (iVar1 == 0) {
-        return param_1;
+    else if (sub_code == 0x10) {
+      sub_code = test_low_two_bits_of_helper(self);
+      if (sub_code == 0) {
+        return self;
       }
-      uVar2 = get_or_create_singleton_object_1036c796();
-      uVar4 = 10;
+      singleton_id = get_or_create_singleton_object_1036c796();
+      array_index = 10;
     }
-    else if (iVar1 == 0xf) {
-      iVar1 = test_bits_2_and_3_of_status(param_1);
-      if (iVar1 == 0) {
-        return param_1;
+    else if (sub_code == 0xf) {
+      sub_code = test_bits_2_and_3_of_status(self);
+      if (sub_code == 0) {
+        return self;
       }
-      uVar2 = get_or_create_singleton_object_1036c796();
-      uVar4 = 9;
+      singleton_id = get_or_create_singleton_object_1036c796();
+      array_index = 9;
     }
     else {
-      if ((((iVar1 != 0x11) && (iVar1 != 9)) && (iVar1 != 0x18)) && (iVar1 != 0x19)) {
-        if (iVar1 != 0xc) {
-          return param_1;
+      if ((((sub_code != 0x11) && (sub_code != 9)) && (sub_code != 0x18)) && (sub_code != 0x19)) {
+        if (sub_code != 0xc) {
+          return self;
         }
-        forward_param_to_global_offset(param_1,_DAT_105bb5ac/*ROM*/);
-        return param_1;
+        forward_param_to_global_offset(self, _DAT_105bb5ac/*ROM*/);
+        return self;
       }
-      uVar2 = get_or_create_singleton_object_1036c796();
-      uVar4 = 2;
+      singleton_id = get_or_create_singleton_object_1036c796();
+      array_index = 2;
     }
   }
   else {
-    if (*param_2 != 6) {
-      return param_1;
+    if (*transition_pair != 6) {
+      return self;
     }
-    uVar2 = get_or_create_singleton_object_1036c796();
-    uVar4 = 2;
+    singleton_id = get_or_create_singleton_object_1036c796();
+    array_index = 2;
   }
-  pcVar3 = (cls_10557ba8 *)read_array_element_bounded(uVar2,uVar4);
-  return pcVar3;
+  result = (cls_10557ba8 *)read_array_element_bounded(singleton_id, array_index);
+  return result;
 }
