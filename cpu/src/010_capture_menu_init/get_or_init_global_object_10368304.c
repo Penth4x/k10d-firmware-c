@@ -8,6 +8,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* Lazy singleton: on first call, construct the cls_10557a18 object at
+ * 0x800153ec and prepend it to the list headed at 0x80004340.
+ * Always returns the object address. */
 uint32_t get_or_init_global_object_10368304(void)
 
 {

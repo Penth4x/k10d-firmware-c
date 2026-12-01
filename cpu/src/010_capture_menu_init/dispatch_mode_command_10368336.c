@@ -16,60 +16,76 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-cls_10557a18 * dispatch_mode_command_10368336(cls_10557a18 *param_1,int *param_2)
+cls_10557a18 * dispatch_mode_command_10368336(cls_10557a18 *obj, int *cmd)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  cls_10557a18 *pcVar3;
-  uint32_t uVar4;
-  
-  update_index_from_lookup((int)param_1);
-  iVar1 = *param_2;
-  pcVar3 = param_1;
-  if (((iVar1 == 1) || (iVar1 == 2)) || (iVar1 != 4)) goto LAB_103683ec;
-  switch(param_2[1]) {
+  uint32_t cmd_code;
+  uint32_t singleton_ptr;
+  cls_10557a18 *result;
+  uint32_t array_index;
+
+  update_index_from_lookup((int)obj);
+  cmd_code = (uint32_t)*cmd;
+  result = obj;
+
+  if (cmd_code == 1 || cmd_code == 2 || cmd_code != 4)
+    goto epilogue;
+
+  switch (cmd[1])
+  {
   case 0xc:
-    param_1->field_0x15 = 1;
-    goto LAB_103683ec;
+    obj->field_0x15 = 1;
+    goto epilogue;
+
   case 0xd:
-    iVar1 = dispatch_mode_change_event_10368890(param_1,3);
+    cmd_code = dispatch_mode_change_event_10368890(obj, 3);
     break;
+
   case 0xe:
-    iVar1 = dispatch_mode_change_event_10368890(param_1,2);
+    cmd_code = dispatch_mode_change_event_10368890(obj, 2);
     break;
+
   case 0xf:
-    iVar1 = dispatch_mode_change_event_10368890(param_1,1);
+    cmd_code = dispatch_mode_change_event_10368890(obj, 1);
     break;
+
   case 0x10:
-    iVar1 = dispatch_mode_change_event_10368890(param_1,0);
+    cmd_code = dispatch_mode_change_event_10368890(obj, 0);
     break;
+
   case 0x11:
-    uVar2 = get_or_create_singleton_object_1036c796();
-    uVar4 = 3;
-    goto LAB_103683e2;
-  default:
-    goto LAB_103683ec;
+    singleton_ptr = get_or_create_singleton_object_1036c796();
+    array_index = 3;
+    goto fetch_array_element;
+
   case 0x25:
-    iVar1 = dispatch_mode_change_event_10368890(param_1,5);
+    cmd_code = dispatch_mode_change_event_10368890(obj, 5);
     break;
+
   case 0x26:
-    iVar1 = dispatch_mode_change_event_10368890(param_1,4);
+    cmd_code = dispatch_mode_change_event_10368890(obj, 4);
     break;
+
   case 0x27:
-    uVar2 = get_or_create_singleton_object_1036c796();
-    uVar4 = 3;
-    goto LAB_103683e2;
+    singleton_ptr = get_or_create_singleton_object_1036c796();
+    array_index = 3;
+    goto fetch_array_element;
+
+  default:
+    goto epilogue;
   }
-  if (iVar1 == 0) {
-    uVar2 = get_or_create_singleton_object_1036c796();
-    uVar4 = 1;
-LAB_103683e2:
-    pcVar3 = (cls_10557a18 *)read_array_element_bounded(uVar2,uVar4);
+
+  if (cmd_code == 0)
+  {
+    singleton_ptr = get_or_create_singleton_object_1036c796();
+    array_index = 1;
+fetch_array_element:
+    result = (cls_10557a18 *)read_array_element_bounded(singleton_ptr, array_index);
   }
-LAB_103683ec:
-  if (param_1->field_0x15 != '\0') {
-    forward_param_to_global_offset(param_1,_DAT_105bb5ac/*ROM*/);
-  }
-  return pcVar3;
+
+epilogue:
+  if (obj->field_0x15 != 0)
+    forward_param_to_global_offset(obj, _DAT_105bb5ac /* ROM */);
+
+  return result;
 }

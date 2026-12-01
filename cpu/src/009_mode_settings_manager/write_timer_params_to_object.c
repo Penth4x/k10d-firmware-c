@@ -17,36 +17,36 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_timer_params_to_object(void *param_1)
+void write_timer_params_to_object(cls_105579a8 *obj)
 
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint32_t uVar4;
-  uintptr_t sp;
-  uint8_t *puVar5;
-  uint8_t auStack_38 [8];
-  uint32_t uStack_1c;
-  uint32_t auStack_18 [4];
-  
-  puVar5 = auStack_38;
-  copy_two_words_from_param2((int)auStack_18,-0x7ffea510);
+  uint timer_word_a;
+  uint timer_word_b;
+  uint timer_word_c;
+  uint32_t timer_word_d;
+  uint8_t *scratch;
+  uint8_t scratch_buf[8];
+  uint32_t timer_mode_sel;
+  uint32_t timer_buf[4];
+
+  scratch = scratch_buf;
+  copy_two_words_from_param2((int)timer_buf, -0x7ffea510);
   if (DAT_800043a0/*SDRAM*/ == '\0') {
-    uStack_1c = 5;
+    timer_mode_sel = 5;
   }
   else {
-    uStack_1c = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
+    timer_mode_sel = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
   }
-  uVar1 = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-  uVar2 = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-  uVar3 = return_first_word_1045c514(auStack_18);
-  uVar4 = read_struct_field_at_offset_4(auStack_18);
-  *(short *)(puVar5 + 2) = (short)uVar4;
-  *(uint16_t *)(puVar5 + 6) = 100;
-  dispatch_six_param_object_ops((void *)((int)param_1 + 0x40),uVar1 & 0xffff,uVar2 & 0xffff,uVar3 & 0xffff,
-               *(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6));
-  transform_and_store_value((void *)((int)param_1 + 0x40),uStack_1c);
-  free_heap_if_flagged_1045c402(auStack_18,2);
+  timer_word_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
+  timer_word_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
+  timer_word_c = return_first_word_1045c514(timer_buf);
+  timer_word_d = read_struct_field_at_offset_4(timer_buf);
+  *(short *)(scratch + 2) = (short)timer_word_d;
+  *(uint16_t *)(scratch + 6) = 100;
+  dispatch_six_param_object_ops((void *)((int)obj + 0x40), timer_word_a & 0xffff,
+                                timer_word_b & 0xffff, timer_word_c & 0xffff,
+                                *(uint16_t *)(scratch + 2), *(uint16_t *)(scratch + 6));
+  transform_and_store_value((void *)((int)obj + 0x40), timer_mode_sel);
+  free_heap_if_flagged_1045c402(timer_buf, 2);
   return;
 }

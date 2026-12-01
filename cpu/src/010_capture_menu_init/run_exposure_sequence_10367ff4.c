@@ -17,63 +17,63 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void run_exposure_sequence_10367ff4(void *param_1)
+void run_exposure_sequence_10367ff4(cls_105579a8 *mode_mgr)
 
 {
-  uint16_t uVar1;
-  uint8_t uVar2;
-  uint uVar3;
-  uint32_t uVar4;
-  int iVar5;
-  
-  write_second_field_of_struct(param_1,0);
-  set_flag_and_dispatch_event(param_1,1);
-  uVar1 = *(uint16_t *)((int)param_1 + 0xa0);
-  uVar2 = *(uint8_t *)((int)param_1 + 0xa2);
-  uVar4 = get_setting_0xa3_with_refresh((int *)0x800158d4/*SDRAM*/);
-  init_struct_and_call_handler_1036bfc0((int)param_1,uVar1,uVar2,(char)uVar4);
-  *(uint32_t *)((int)param_1 + 0xa8) = 0x2e;
-  *(uint8_t *)((int)param_1 + 0xa6) = 1;
-  while (iVar5 = register_and_activate_event((int)param_1), iVar5 == 0xb) {
-    uVar4 = get_sram_field_at_offset_0x3c((uint32_t)(param_1));
-    register_menu_item_with_limit(0x80018060/*SDRAM*/,uVar4);
+  uint16_t field_a0;
+  uint8_t field_a2;
+  uint32_t setting_val;
+  uint32_t status_code;
+  int poll_result;
+
+  write_second_field_of_struct(mode_mgr, 0);
+  set_flag_and_dispatch_event(mode_mgr, 1);
+  field_a0 = *(uint16_t *)((int)mode_mgr + 0xa0);
+  field_a2 = *(uint8_t *)((int)mode_mgr + 0xa2);
+  setting_val = get_setting_0xa3_with_refresh((int *)0x800158d4 /*SDRAM*/);
+  init_struct_and_call_handler_1036bfc0((int)mode_mgr, field_a0, field_a2, (char)setting_val);
+  mode_mgr->field_0xa8 = 0x2e;
+  mode_mgr->field_0xa6 = 1;
+  while (poll_result = register_and_activate_event((int)mode_mgr), poll_result == 0xb) {
+    setting_val = get_sram_field_at_offset_0x3c((uint32_t)mode_mgr);
+    register_menu_item_with_limit(0x80018060 /*SDRAM*/, setting_val);
   }
-  *(uint8_t *)((int)param_1 + 0xa6) = 0;
-  if (iVar5 == 1) {
-    register_menu_item_with_limit(0x80018060/*SDRAM*/,100);
+  mode_mgr->field_0xa6 = 0;
+  if (poll_result == 1) {
+    register_menu_item_with_limit(0x80018060 /*SDRAM*/, 100);
   }
-  else if (iVar5 != 2) {
-    lookup_and_copy_result((void *)(param_1),(uint32_t *)(0x80015910/*SDRAM*/));
-    lookup_and_copy_result((void *)(param_1),(uint32_t *)(0x80015b24/*SDRAM*/));
-    lookup_and_copy_result((void *)(param_1),(uint32_t *)(0x80015d38/*SDRAM*/));
-    init_object_with_two_ids_10368174(param_1,0x10);
+  else if (poll_result != 2) {
+    lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015910 /*SDRAM*/));
+    lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015b24 /*SDRAM*/));
+    lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015d38 /*SDRAM*/));
+    init_object_with_two_ids_10368174(mode_mgr, 0x10);
     check_kernel_call_success_10459fea(0x3e8);
     goto LAB_103680f8;
   }
-  lookup_and_copy_result((void *)(param_1),(uint32_t *)(0x80015910/*SDRAM*/));
-  lookup_and_copy_result((void *)(param_1),(uint32_t *)(0x80015b24/*SDRAM*/));
-  lookup_and_copy_result((void *)(param_1),(uint32_t *)(0x80015d38/*SDRAM*/));
+  lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015910 /*SDRAM*/));
+  lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015b24 /*SDRAM*/));
+  lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015d38 /*SDRAM*/));
 LAB_103680f8:
   check_kernel_call_success_10459fea(0x3e8);
-  set_flag_and_call_helper_10368282((int)param_1);
-  write_second_field_of_struct(param_1,1);
-  uVar3 = *(uint *)((int)param_1 + 0xa8);
-  uVar4 = _DAT_105bb5f4/*ROM*/;
-  if (uVar3 != 3) {
-    if (uVar3 < 4) {
-      if ((uVar3 != 0) && (uVar3 != 1)) {
+  set_flag_and_call_helper_10368282((int)mode_mgr);
+  write_second_field_of_struct(mode_mgr, 1);
+  status_code = mode_mgr->field_0xa8;
+  setting_val = _DAT_105bb5f4 /*ROM*/;
+  if (status_code != 3) {
+    if (status_code < 4) {
+      if ((status_code != 0) && (status_code != 1)) {
         return;
       }
     }
-    else if ((uVar3 != 7) && (uVar3 != 10)) {
-      if (uVar3 != 0x29) {
+    else if ((status_code != 7) && (status_code != 10)) {
+      if (status_code != 0x29) {
         return;
       }
-      if (DAT_800043a1/*SDRAM*/ != '\0') {
-        uVar4 = _DAT_105bb5f8/*ROM*/;
+      if (DAT_800043a1 /*SDRAM*/ != '\0') {
+        setting_val = _DAT_105bb5f8 /*ROM*/;
       }
     }
   }
-  forward_param_to_global_offset(param_1,uVar4);
+  forward_param_to_global_offset(mode_mgr, setting_val);
   return;
 }

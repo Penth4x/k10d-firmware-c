@@ -17,5 +17,7 @@
 void invoke_virtual_slot_7_10367a56(cls_105579a8 *obj)
 {
   vtbl_entry *vtable = (vtbl_entry *)obj->field_0x18;
-  vtable[7].fn((int)&obj->field_0x18 + (int)vtable[7].adj, 0);
+  /* Cfront-style vcall: this = &vtable_ptr_field + sign-extended 16-bit adj */
+  int this_ptr = (int)&obj->field_0x18 + (int)vtable[7].adj;
+  vtable[7].fn(this_ptr, 0);
 }

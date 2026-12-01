@@ -19,45 +19,45 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_event_by_type_and_code_1036840e(cls_10557a18 *param_1,int *param_2)
+void dispatch_event_by_type_and_code_1036840e(cls_10557a18 *obj,int *event)
 
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  
-  iVar1 = *param_2;
-  if (iVar1 == 1) {
-    param_1->field_0x114 = param_2[1];
-    iVar1 = (*(code *)0x1038202a/*ROM*/)(&param_1->field_0x6c);
-    if (iVar1 != 0) {
-      set_index_and_dispatch_event((cls_10558e74 *)&param_1->field_0x6c,iVar1 + -1);
+  int event_type;
+  uint event_code;
+  uint32_t data_ptr;
+
+  event_type = *event;
+  if (event_type == 1) {
+    obj->field_0x114 = event[1];
+    event_type = (*(code *)0x1038202a/*ROM*/)(&obj->field_0x6c);
+    if (event_type != 0) {
+      set_index_and_dispatch_event((cls_10558e74 *)&obj->field_0x6c,event_type - 1);
     }
   }
-  else if ((iVar1 != 2) && (iVar1 == 4)) {
-    uVar2 = param_2[1];
-    uVar3 = _DAT_105bb5f4/*ROM*/;
-    if (uVar2 != 7) {
-      if (uVar2 < 8) {
-        if (((uVar2 != 0) && (uVar2 != 1)) && (uVar2 != 3)) {
+  else if ((event_type != 2) && (event_type == 4)) {
+    event_code = event[1];
+    data_ptr = _DAT_105bb5f4/*ROM*/;
+    if (event_code != 7) {
+      if (event_code < 8) {
+        if (((event_code != 0) && (event_code != 1)) && (event_code != 3)) {
           return;
         }
       }
-      else if (uVar2 != 10) {
-        if (uVar2 == 0xc) {
-          param_1->field_0x14 = 1;
-          param_1->field_0x15 = 1;
+      else if (event_code != 10) {
+        if (event_code == 0xc) {
+          obj->field_0x14 = 1;
+          obj->field_0x15 = 1;
           return;
         }
-        if (uVar2 != 0x29) {
+        if (event_code != 0x29) {
           return;
         }
         if (DAT_800043a1/*SDRAM*/ != '\0') {
-          uVar3 = _DAT_105bb5f8/*ROM*/;
+          data_ptr = _DAT_105bb5f8/*ROM*/;
         }
       }
     }
-    forward_param_to_global_offset(param_1,uVar3);
+    forward_param_to_global_offset(obj,data_ptr);
   }
   return;
 }
