@@ -2268,3 +2268,31 @@ The C faithfully models the original machine code. Tracing the disasm: `ld @r4,r
 ## forward_param_to_global_offset  (`cpu/src/020_settings_manager/forward_param_to_global_offset.c`)
 - [type] opaque object `singleton` (return of `get_or_create_singleton_object_10390eea`): field at offset `0x4` dereferenced as `uint32_t` but no struct type; the singleton has no visible vtable and no caller context identifies its class — recover by inspecting the singleton's constructor/initialiser at `0x10390eea` to see what struct it allocates and what member lives at `+0x4`.
 - none
+
+## invoke_virtual_slot_on_four_object_arrays  (`cpu/src/020_settings_manager/invoke_virtual_slot_on_four_object_arrays.c`)
+- none
+
+The decompiled C faithfully matches the disassembly. Verified point-by-point:
+- Loop: `r11=3`/`r8=0`, 4 iterations × 4 unrolled sub-iterations, `bp` (branch if `r11>=0`) → `do{...}while(-1<iVar3)` with `iVar3=3` — matches.
+- Object-pointer loads at byte offsets `0,4,8,12` per block, block stride `0x10` — matches `ld @(r13,r8)` with `r8` stepping by 4 and the block advancing by 16.
+- Vtable: `ld @r4,r12` (vtable = first word of object), `lduh @r12` (16-bit `adj` at `vtbl+0x30`) + `ld @(r13,r12)` (32-bit `fn` at `vtbl+0x34`) = entry[6] (8-byte entries) — matches `((vtbl_entry*)vtbl)[6].adj/.fn`.
+- This-adjustment: delay-slot `addn r0,r4` sets `r4 = obj + adj` (raw byte add, `obj` is the object pointer, NOT the vtable) as the call's 1st arg — matches `fn(obj + adj)` with integer arithmetic.
+- `extsh r0` → signed 16-bit `adj` — matches `(int)(short)`.
+- Tail `call @r12` to `0x1036c3f8` with no args — matches `invoke_virtual_slot_9_1036c3f8()`.
+
+Note on the "known type" hint: `param_1` is used here as a **byte-addressable array of 16 object pointers** (offsets `0x0..0x3c`), which does not align with `cls_1055a304`'s named fields (most accessed offsets fall in its `_pad_*` regions), and the offsets are loop-dynamic, not fixed. Retyping to `cls_1055a304 *` would make `param_1 + iVar2` stride by `sizeof(cls_1055a304)` and change the bytes read — so I keep it as a pointer-to-pointer-array, which is the faithful representation.
+
+## read_array_element_bounded  (`cpu/src/020_settings_manager/read_array_element_bounded.c`)
+- none
+
+The C is a faithful, exact rendering of the machine code. Tracing the original: `ldi:8 #0x10,r12` / `cmp r12,r5` / `bge` branches to the zero path when `param_2 >= 16` (signed); otherwise `lsl #2,r5` (r5 = param_2*4), `mov r4,r13` (r13 = param_1), and the `bra:d` delay-slot `ld @(r13,r5),r4` loads the 32-bit word at `param_1 + param_2*4` into the return register. The C's `if (param_2 < 0x10) uVar1 = *(uint32_t*)(param_1 + param_2*4); else uVar1 = 0;` matches the bound, the signed comparison, the ×4 byte stride, and the word width exactly. The fcc asm is equivalent (only register-allocation differences: return staged in R6 then moved to R4 in the `ret:d` delay slot). No width/offset/mask/sign or control-flow divergence.
+
+## write_second_field_of_struct  (`cpu/src/020_settings_manager/write_second_field_of_struct.c`)
+- [type] opaque object `iVar1` (return of `get_or_create_singleton_object_10390eea`): field at offset `0x4` dereferenced as `uint32_t` but no struct type; the singleton's class is not identifiable from this function (no vtable access, and `param_1` is unused so caller arg types don't pin it down) — recover by inspecting `get_or_create_singleton_object_10390eea`'s allocation/initialization to name the struct, then retype the deref to `obj->field_0x04`.
+
+## write_second_field_via_helper_1036c4c2  (`cpu/src/020_settings_manager/write_second_field_via_helper_1036c4c2.c`)
+- [type] opaque object `iVar1` (return of `get_or_create_singleton_object_10390eea`): field at offset +4 dereferenced as `uint32_t` but no struct type; the singleton getter returns a bare `uint32_t` pointer — recover the struct by inspecting `get_or_create_singleton_object_10390eea`'s allocation site (likely a `cls_XXXX` with `field_0x00` and `field_0x04` members) or by checking other callers that access the same singleton at different offsets.
+
+## invoke_object_method_if_flag_clear  (`cpu/src/021_capture_settings_manager/invoke_object_method_if_flag_clear.c`)
+- [none] 1st arg to vtable call is the bare sign-extended short, not pointer+short @ `((vtbl_entry*)(iVar5))[26].fn)((int)sVar1 + (int)piVar3, uVar4)` vs delay slot `mov r8,r4` @ 0x1036ccba (r8 = `extsh`'d halfword from target+0xd0, callee-saved across the intervening `call @r12`) → the decompiler picked up r1 (pointer+short, computed at 0x1036cca6) as the 1st arg, but the delay slot explicitly loads r4 from r8 (just the short); r1 is not callee-saved and is not reloaded, so the original passes only the signed offset, not the adjusted pointer.
+- [type] opaque object `iVar5` (= `*piVar3` = `*(int*)param_1->field_0x70`): fields at 0xd0 (lduh+extsh, signed 16-bit) and 0xd4 (ld, 32-bit fn pointer) dereferenced but no struct type; the object is reached through a single `uint32_t` pointer field with no vtable at offset 0 — recover by inspecting the caller that populates `field_0x70` to identify the target class, then add a `typedef struct` with `field_0xd0` (int16_t) and `field_0xd4` (function pointer).

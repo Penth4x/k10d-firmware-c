@@ -14,12 +14,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_second_field_via_helper_1036c4c2(uint32_t param_1,uint32_t param_2)
+void write_second_field_via_helper_1036c4c2(uint32_t unused, uint32_t event_data)
 
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  dispatch_event_to_object_1039091a(*(uint32_t *)(iVar1 + 4),param_2);
+  uint32_t singleton_ptr = get_or_create_singleton_object_10390eea();
+  uint32_t second_word   = *(uint32_t *)(singleton_ptr + 4);
+
+  dispatch_event_to_object_1039091a(second_word, event_data);
   return;
 }

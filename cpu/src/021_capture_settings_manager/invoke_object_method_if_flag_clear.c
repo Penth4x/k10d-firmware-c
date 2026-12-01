@@ -14,21 +14,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_object_method_if_flag_clear(cls_10557d80 *param_1)
+uint32_t invoke_object_method_if_flag_clear(cls_10557d80 *obj)
 
 {
-  short sVar1;
-  uint32_t uVar2;
-  int *piVar3;
-  uint8_t uVar4;
-  int iVar5;
-  
-  uVar2 = 0;
-  if ((param_1->field_0x244 == 0) && (piVar3 = (int *)param_1->field_0x70, piVar3 != (int *)0x0)) {
-    iVar5 = *piVar3;
-    sVar1 = *(short *)(iVar5 + 0xd0);
-    uVar4 = read_byte_at_offset_five_1051e50e((int)&param_1->field_0x1c);
-    uVar2 = (((vtbl_entry*)(iVar5))[26].fn)((int)sVar1 + (int)piVar3,uVar4);
+  short target_offset;
+  uint32_t result;
+  int *target_ptr;
+  uint8_t byte_val;
+  int target_obj;
+
+  result = 0;
+  if ((obj->field_0x244 == 0) && (target_ptr = (int *)obj->field_0x70, target_ptr != (int *)0x0)) {
+    target_obj = *target_ptr;
+    target_offset = *(short *)(target_obj + 0xd0);
+    byte_val = read_byte_at_offset_five_1051e50e((int)&obj->field_0x1c);
+    result = (((vtbl_entry *)(target_obj))[26].fn)((int)target_offset + (int)target_ptr, byte_val);
   }
-  return uVar2;
+  return result;
 }

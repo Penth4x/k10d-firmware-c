@@ -15,12 +15,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_second_field_of_struct(void *param_1,uint32_t param_2)
+void write_second_field_of_struct(void *obj,uint32_t value)
 
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  write_byte_to_offset_0x5c(*(uint32_t *)(iVar1 + 4),param_2);
+  uint32_t *singleton_ptr;
+  uint32_t second_field;
+
+  singleton_ptr = (uint32_t *)get_or_create_singleton_object_10390eea();
+  second_field = singleton_ptr[1];
+  write_byte_to_offset_0x5c(second_field,value);
   return;
 }

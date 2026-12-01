@@ -6,11 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_field_at_offset_100(uint32_t param_x0)
-
+uint32_t read_field_at_offset_100(cls_10599c24 *mode_obj)
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  return *(uint32_t *)(*(int *)(iVar1 + 4) + 100);
+  uint32_t singleton_ptr;
+  uint32_t sub_obj_ptr;
+
+  singleton_ptr = get_or_create_singleton_object_10390eea();
+  sub_obj_ptr = *(uint32_t *)(singleton_ptr + 4);
+  return *(uint32_t *)(sub_obj_ptr + 0x64);
 }

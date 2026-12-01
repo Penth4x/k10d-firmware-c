@@ -6,16 +6,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_array_element_bounded(int param_1,int param_2)
+uint32_t read_array_element_bounded(uint32_t *array_base,int index)
 
 {
-  uint32_t uVar1;
-  
-  if (param_2 < 0x10) {
-    uVar1 = *(uint32_t *)(param_1 + param_2 * 4);
+  uint32_t element;
+
+  if (index < 0x10) {          /* 0x10: table holds 16 entries */
+    element = array_base[index];
   }
   else {
-    uVar1 = 0;
+    element = 0;
   }
-  return uVar1;
+  return element;
 }

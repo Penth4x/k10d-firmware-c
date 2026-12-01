@@ -9,8 +9,8 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t get_or_create_singleton_object_1036c852(void)
-
 {
+  /* _DAT_8001832c is the "already created" flag for the settings-manager singleton */
   if (_DAT_8001832c/*SDRAM*/ == 0) {
     _DAT_8001832c/*SDRAM*/ = 1;
     cls_10557d80_new((cls_10557d80 *)0x800180d8/*SDRAM*/);

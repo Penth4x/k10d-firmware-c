@@ -15,12 +15,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_second_field_via_helper_1036c486(void *param_1,uint32_t param_2)
-
+void write_second_field_via_helper_1036c486(void *unused, uint32_t value)
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  forward_offset_field_call(*(uint32_t *)(iVar1 + 4),param_2);
-  return;
+  uint32_t singleton_ptr = get_or_create_singleton_object_10390eea();
+  uint32_t sub_ptr = *(uint32_t *)((int)singleton_ptr + 4);
+  forward_offset_field_call(sub_ptr, value);
 }

@@ -14,24 +14,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t query_state_and_flag_range(void *param_1,uint32_t *param_2)
+uint32_t query_state_and_flag_range(cls_10557c18 *obj, uint32_t *state_out)
 
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
-  
-  uVar2 = 0;
-  uVar1 = read_field_from_param_offset(param_1);
-  if (param_2 != (uint32_t *)0x0) {
-    *param_2 = uVar1;
+  uint32_t state_value;
+  uint32_t result;
+
+  result = 0;
+  state_value = read_field_from_param_offset(obj);
+  if (state_out != (uint32_t *)0x0) {
+    *state_out = state_value;
   }
-  switch(uVar1) {
+  switch (state_value) {
   case 2:
   case 3:
   case 4:
   case 5:
   case 6:
-    uVar2 = 1;
+    result = 1;
   }
-  return uVar2;
+  return result;
 }
