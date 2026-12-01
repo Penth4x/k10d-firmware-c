@@ -15,10 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_values_to_offset_0x14(int param_1)
+void write_two_values_to_offset_0x14(cls_10557b38 *obj)
 
 {
-  call_helper_on_fetched_object((void *)(param_1 + 0x14),6);
-  call_helper_on_fetched_object((void *)(param_1 + 0x14),0x12);
+  call_helper_on_fetched_object(&obj->field_0x14, 6);
+  call_helper_on_fetched_object(&obj->field_0x14, 0x12);
   return;
 }

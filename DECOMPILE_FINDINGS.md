@@ -2137,3 +2137,29 @@ The decompiled C faithfully matches the original machine code. Tracing the disas
 - `ld @r8,r12` loads the vtable pointer (`*param_1` = `field_0x0`); `addn #0x40` advances to entry 8 (8×8-byte entries); `lduh @r12` + `extsh` reads the signed 16-bit `adj`; `ld @(r13,r12)` (r13=4) reads `fn`; delay-slot `addn r8,r4` computes `r4 = adj + param_1` as the single forwarded arg → `entry[8].fn(adj + param_1)`. ✓
 
 No dropped/extra args (B-3), no width/offset/mask mismatch, the 16-bit `adj` is correctly sign-extended (no B-12), and control flow is identical. The only divergence between fcc and the original is benign register allocation/scheduling (fcc spills to `@(r15,...)` and reorders the `ldi`/`add` setup) — not a semantic difference.
+
+## store_mode_flag_at_offset_0x2ac  (`cpu/src/014_io_settings_control/store_mode_flag_at_offset_0x2ac.c`)
+- none
+
+The decompiled C faithfully represents the original machine code. Tracing the delay slots:
+1. `call:d @r12` (get_or_create_singleton) with delay-slot `mov r4,r8` — the callee takes no args, so this is just scheduling param_1 into r4 for later; after the call r4 = singleton result.
+2. `call:d @r12` (read_array_element_bounded) with delay-slot `ldi:8 #0x2,r5` — args are (r4=singleton_result, r5=2), matching the C.
+3. `call @r12` (0x1036e97c) is non-delayed; r4 holds the return from step 2 but the callee's arity is unknown — the C renders it as a no-arg call, which is the safe decompiler default.
+4. `cmp #3,r4 / beq:d` with delay-slot `ldi:8 #0x1,r0` and fall-through `ldi:8 #0x0,r0` — produces r0 = (r4==3), matching `(uint)(iVar2 == 3)`.
+5. `st r0,@(r13,r8)` with r13=0x2ac, r8=param_1 — 32-bit word store to param_1+0x2ac, matching the C.
+
+No width, offset, sign-extension, or control-flow divergence detected.
+
+## toggle_flag_at_offset_0x2ac  (`cpu/src/014_io_settings_control/toggle_flag_at_offset_0x2ac.c`)
+- none
+
+The C matches the machine code exactly: one 32-bit load of `*(obj + 0x2ac)` (asm `ldi:20 #0x2ac,r13; ld @(r13,r4),r0`), a `== 0` test that stores `1` (the `st r0,@(r13,r4)` in the `bra:d` delay slot at 0x1036a6f2 executes before the branch, i.e. the store-then-skip the second test), an `else if == 1` test that stores `0`, and `ret`. The fcc output confirms the single-load/two-compare shape. No width, offset, sign-extension, or control-flow divergence; no calls, so no dropped-arg class applies.
+
+## update_two_short_fields_and_flag  (`cpu/src/014_io_settings_control/update_two_short_fields_and_flag.c`)
+- [B-14] repurposed r14 misread as frame pointer: `mov r14,r4` @ 0x1036a62a overwrites the frame pointer with param_1, making all subsequent `@(r14,disp)` accesses param_1-relative. The decompiler rendered `st r12,@(r14,-16)` (0x1036a62c), `sth r4,@(r14,-12)` (0x1036a648), `sth r4,@(r14,-10)` (0x1036a66e), and `addn r10,r4`→r4=param_1−32 (0x1036a62e) as stack locals `_cfg_20.uStack_18`, `_cfg_20.uStack_14`, `uStack_12`, and `&auStack_28` respectively. In reality these are writes to `*(param_1−16)`, `*(param_1−12)`, `*(param_1−10)`, and the 1st-arg address `param_1−32` — i.e. fields in a larger enclosing structure (or memory before the object), not the stack. The "local buffer" `_cfg_20`/`auStack_28` does not exist; the data lives at negative offsets from the object pointer.
+- [type] opaque object `param_1`: fields at 0xb8, 0xbc, 0xc0 (32-bit reads), −16 (32-bit write), −12 (16-bit write), −10 (16-bit write), −32 (2×32-bit write via callee), 0x14 (pointer to sub-object), 0x2a8 (byte read) are dereferenced. The known `cls_10558fd4` struct only covers 0x0–0x71 and cannot account for the 0xb8–0xc0 reads or the 0x2a8 byte. Recovery: the caller `call_two_helpers_on_param(cls_10557b38 *state_obj)` passes `state_obj` as the argument, so the true enclosing type is likely `cls_10557b38` (or a supertype); the negative-offset writes (−32…−10) suggest a larger struct where `param_1` points to an embedded sub-object at offset ≥ 0x20.
+
+## update_viewfinder_overlay_params  (`cpu/src/014_io_settings_control/update_viewfinder_overlay_params.c`)
+- [none] The decompiled C faithfully represents the original machine code. The switch mapping (0→1, 1→5, 2→10, 3→13, 4→16, default→1), the byte store to param_1+0x2b0, the alloc/copy/loop/free sequence, the conditional branch on iRam80015b08==2 && cRam80015d00!=0, the overlay coordinate computation via the 0x10557b14 lookup table, the dispatch_six_param_object_ops call with 16-bit-masked arguments, and the else-branch writing (word>>1) to param_1+0x74 and param_1+0x78 all match the disassembly. The `puVar8 = auStack_24 + 1` offset is a private scratch buffer passed to a callee that writes then reads it consistently — the absolute offset is irrelevant to observable behavior.
+
+- [type] opaque object `pair_ptr` (alloc_two_word_pair result): fields at offsets 0x0 (first word, via return_first_word_1045c514) and 0x4 (second word, via read_struct_field_at_offset_4) dereferenced but no struct type; recover by defining a `typedef struct { uint32_t word0; uint32_t word1; } word_pair_t;` — the callee `alloc_two_word_pair_1045c3dc` returns `uint32_t *` which is the base of this 8-byte pair, and both accessors read consecutive 32-bit words.

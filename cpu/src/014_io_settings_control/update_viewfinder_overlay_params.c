@@ -16,85 +16,84 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_viewfinder_overlay_params(void *param_1)
+void update_viewfinder_overlay_params(cls_10557b38 *obj)
 
 {
-  uint16_t uVar1;
-  uint8_t uVar2;
-  int iVar3;
-  uint uVar4;
-  uint uVar5;
-  uint uVar6;
-  uint32_t uVar7;
-  uint32_t *puVar8;
-  int iVar9;
-  uintptr_t sp;
-  uint8_t *puVar10;
-  uint8_t auStack_44 [8];
-  uint32_t auStack_24 [3];
-  uint8_t auStack_18 [16];
-  
-  puVar10 = auStack_44;
-  iVar3 = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);
-  if (iVar3 == 0) {
-    uVar2 = 1;
+  uint16_t lookup_half;
+  uint8_t overlay_code;
+  int status_code;
+  uint coord_a;
+  uint coord_b;
+  uint pair_word0;
+  uint32_t pair_word1;
+  uint32_t *pair_ptr;
+  int loop_idx;
+  int loop_prev;
+  uint8_t scratch_buf[8];
+  uint32_t pair_buf[3];
+  uint8_t copy_dst[16];
+
+  status_code = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);
+  if (status_code == 0) {
+    overlay_code = 1;
   }
-  else if (iVar3 == 1) {
-    uVar2 = 5;
+  else if (status_code == 1) {
+    overlay_code = 5;
   }
-  else if (iVar3 == 2) {
-    uVar2 = 10;
+  else if (status_code == 2) {
+    overlay_code = 10;
   }
-  else if (iVar3 == 3) {
-    uVar2 = 0xd;
+  else if (status_code == 3) {
+    overlay_code = 0xd;
   }
-  else if (iVar3 == 4) {
-    uVar2 = 0x10;
+  else if (status_code == 4) {
+    overlay_code = 0x10;
   }
   else {
-    uVar2 = 1;
+    overlay_code = 1;
   }
-  *(uint8_t *)((int)param_1 + 0x2b0) = uVar2;
-  puVar8 = auStack_24 + 1;
-  alloc_two_word_pair_1045c3dc(puVar8,0,0);
+  *(uint8_t *)((int)obj + 0x2b0) = overlay_code;
+  pair_ptr = pair_buf + 1;
+  alloc_two_word_pair_1045c3dc(pair_ptr, 0, 0);
   if ((iRam80015b08 == 2) && (cRam80015d00 != '\0')) {
-    copy_two_words_from_param2((int)auStack_18,-0x7ffea510);
-    iVar3 = 8;
+    copy_two_words_from_param2((int)copy_dst, -0x7ffea510);
+    loop_idx = 8;
     do {
-      iVar9 = iVar3 + -4;
-      *(uint32_t *)((int)auStack_24 + iVar3) = *(uint32_t *)((int)auStack_24 + iVar3 + 8);
-      iVar3 = iVar9;
-    } while (iVar9 != 0);
-    free_heap_if_flagged_1045c402(auStack_18,2);
+      loop_prev = loop_idx - 4;
+      *(uint32_t *)((int)pair_buf + loop_idx) = *(uint32_t *)((int)pair_buf + loop_idx + 8);
+      loop_idx = loop_prev;
+    } while (loop_prev != 0);
+    free_heap_if_flagged_1045c402(copy_dst, 2);
     if (DAT_800043a0/*SDRAM*/ == '\0') {
-      auStack_24[0] = 5;
+      pair_buf[0] = 5;
     }
     else {
-      auStack_24[0] = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
+      pair_buf[0] = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
     }
-    uVar4 = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-    uVar5 = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-    uVar6 = return_first_word_1045c514(puVar8);
-    uVar7 = read_struct_field_at_offset_4(puVar8);
-    uVar1 = *(uint16_t *)((uint)*(byte *)((int)param_1 + 0x2b0) * 2 + 0x10557b14/*ROM*/);
-    *(short *)(puVar10 + 2) = (short)uVar7;
-    *(uint16_t *)(puVar10 + 6) = uVar1;
-    dispatch_six_param_object_ops((void *)((int)param_1 + 0x3c),uVar4 & 0xffff,uVar5 & 0xffff,uVar6 & 0xffff,
-                 *(uint16_t *)(puVar10 + 2),*(uint16_t *)(puVar10 + 6));
-    transform_and_store_value((void *)((int)param_1 + 0x3c),auStack_24[0]);
+    coord_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
+    coord_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
+    pair_word0 = return_first_word_1045c514(pair_ptr);
+    pair_word1 = read_struct_field_at_offset_4(pair_ptr);
+    lookup_half = *(uint16_t *)((uint)*(uint8_t *)((int)obj + 0x2b0) * 2 + 0x10557b14/*ROM*/);
+    *(uint16_t *)(scratch_buf + 2) = (uint16_t)pair_word1;
+    *(uint16_t *)(scratch_buf + 6) = lookup_half;
+    dispatch_six_param_object_ops((void *)&obj->field_0x3c, coord_a & 0xffff, coord_b & 0xffff,
+                                  pair_word0 & 0xffff,
+                                  *(uint16_t *)(scratch_buf + 2), *(uint16_t *)(scratch_buf + 6));
+    transform_and_store_value((void *)&obj->field_0x3c, pair_buf[0]);
   }
   else {
-    iVar3 = 8;
+    loop_idx = 8;
     do {
-      iVar9 = iVar3 + -4;
-      *(uint32_t *)((int)auStack_24 + iVar3) = *(uint32_t *)(iVar3 + -0x7ffe7fac);
-      iVar3 = iVar9;
-    } while (iVar9 != 0);
-    uVar4 = return_first_word_1045c514(puVar8);
-    *(uint *)((int)param_1 + 0x74) = uVar4 >> 1;
-    uVar4 = read_struct_field_at_offset_4(puVar8);
-    *(uint *)((int)param_1 + 0x78) = uVar4 >> 1;
+      loop_prev = loop_idx - 4;
+      *(uint32_t *)((int)pair_buf + loop_idx) = *(uint32_t *)(loop_idx - 0x7ffe7fac);
+      loop_idx = loop_prev;
+    } while (loop_prev != 0);
+    coord_a = return_first_word_1045c514(pair_ptr);
+    *(uint32_t *)((int)obj + 0x74) = coord_a >> 1;
+    coord_a = read_struct_field_at_offset_4(pair_ptr);
+    *(uint32_t *)((int)obj + 0x78) = coord_a >> 1;
   }
-  free_heap_if_flagged_1045c402(puVar8,2);
+  free_heap_if_flagged_1045c402(pair_ptr, 2);
   return;
 }

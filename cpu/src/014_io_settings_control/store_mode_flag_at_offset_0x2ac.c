@@ -14,15 +14,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_mode_flag_at_offset_0x2ac(void *param_1)
+void store_mode_flag_at_offset_0x2ac(cls_10557b38 *obj)
 
 {
-  uint32_t uVar1;
-  int iVar2;
-  
-  uVar1 = get_or_create_singleton_object_1036c796();
-  read_array_element_bounded(uVar1,2);
-  iVar2 = (*(code *)0x1036e97c/*ROM*/)();
-  *(uint *)((int)param_1 + 0x2ac) = (uint)(iVar2 == 3);
+  uint32_t singleton_handle;
+  int mode_query_result;
+
+  singleton_handle = get_or_create_singleton_object_1036c796();
+  read_array_element_bounded(singleton_handle, 2);
+  mode_query_result = (*(code *)0x1036e97c/*ROM*/)();
+  obj->field_0x2ac = (uint)(mode_query_result == 3);
   return;
 }

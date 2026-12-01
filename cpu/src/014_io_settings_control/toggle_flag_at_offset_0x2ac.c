@@ -6,14 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void toggle_flag_at_offset_0x2ac(int param_1)
+void toggle_flag_at_offset_0x2ac(cls_10557b38 *obj)
 
 {
-  if (*(int *)(param_1 + 0x2ac) == 0) {
-    *(uint32_t *)(param_1 + 0x2ac) = 1;
+  if (obj->field_0x2ac == 0) {
+    obj->field_0x2ac = 1;
   }
-  else if (*(int *)(param_1 + 0x2ac) == 1) {
-    *(uint32_t *)(param_1 + 0x2ac) = 0;
+  else if (obj->field_0x2ac == 1) {
+    obj->field_0x2ac = 0;
   }
   return;
 }

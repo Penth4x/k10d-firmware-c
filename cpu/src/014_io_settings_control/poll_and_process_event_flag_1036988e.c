@@ -18,33 +18,34 @@
 #include "globals.h"
 #include "funcs.h"
 
-void poll_and_process_event_flag_1036988e(void *param_1)
+void poll_and_process_event_flag_1036988e(cls_10557b38 *obj)
 
 {
-  char cVar1;
-  int iVar2;
-  
-  if (*(char *)((int)param_1 + 0x2a8) != '\0') {
-    *(uint8_t *)((int)param_1 + 0x2c1) = 0;
-    *(uint8_t *)((int)param_1 + 0x2b2) = 1;
-    *(uint8_t *)((int)param_1 + 0x2b1) = 0;
-    *(uint8_t *)((int)param_1 + 0x2b3) = 0;
-    *(uint8_t *)((int)param_1 + 0x2b4) = 0;
-    if (*(char *)((int)param_1 + 0x2ba) == '\0') {
-      cVar1 = *(char *)((int)param_1 + 0x2b2);
-      while (((cVar1 != '\0' && (iVar2 = dispatch_on_mode_field_104bb972((void *)((int)param_1 + 0x3c)), iVar2 != 0)) &&
-             (*(char *)((int)param_1 + 0x2c2) == '\0'))) {
-        invoke_virtual_slot_and_helpers_10369a66(param_1);
-        cVar1 = *(char *)((int)param_1 + 0x2b2);
+  uint8_t loop_flag;
+  int dispatch_result;
+
+  if (*(char *)((int)obj + 0x2a8) != '\0') {
+    *(uint8_t *)((int)obj + 0x2c1) = 0;
+    *(uint8_t *)((int)obj + 0x2b2) = 1;
+    *(uint8_t *)((int)obj + 0x2b1) = 0;
+    *(uint8_t *)((int)obj + 0x2b3) = 0;
+    *(uint8_t *)((int)obj + 0x2b4) = 0;
+    if (*(char *)((int)obj + 0x2ba) == '\0') {
+      loop_flag = *(char *)((int)obj + 0x2b2);
+      while (((loop_flag != '\0' &&
+               (dispatch_result = dispatch_on_mode_field_104bb972((void *)((int)obj + 0x3c)),
+                dispatch_result != 0)) &&
+             (*(char *)((int)obj + 0x2c2) == '\0'))) {
+        invoke_virtual_slot_and_helpers_10369a66(obj);
+        loop_flag = *(char *)((int)obj + 0x2b2);
       }
     }
     else {
-      iVar2 = dispatch_on_mode_field_104bb972((void *)((int)param_1 + 0x3c));
-      if (iVar2 != 0) {
-        invoke_virtual_slot_and_helpers_10369a66(param_1);
+      dispatch_result = dispatch_on_mode_field_104bb972((void *)((int)obj + 0x3c));
+      if (dispatch_result != 0) {
+        invoke_virtual_slot_and_helpers_10369a66(obj);
       }
-      *(uint8_t *)((int)param_1 + 0x2ba) = 0;
+      *(uint8_t *)((int)obj + 0x2ba) = 0;
     }
   }
-  return;
 }

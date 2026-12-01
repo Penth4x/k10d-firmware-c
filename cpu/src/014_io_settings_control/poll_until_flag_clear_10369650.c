@@ -15,24 +15,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-int poll_until_flag_clear_10369650(void *param_1,uint32_t param_2)
+int poll_until_flag_clear_10369650(cls_10557b38 *obj, uint32_t sub_id)
 
 {
-  char cVar1;
-  int iVar2;
-  
-  *(uint8_t *)((int)param_1 + 0x2bd) = 1;
-  iVar2 = 0;
-  if (*(char *)((int)param_1 + 0x2bf) == '\0') {
-    cVar1 = *(char *)((int)param_1 + 0x2bd);
-    while (((cVar1 != '\0' && (iVar2 = check_and_dispatch_virtual_call(param_1,param_2), iVar2 != 0)) &&
-           (*(char *)((int)param_1 + 0x2c2) == '\0'))) {
-      cVar1 = *(char *)((int)param_1 + 0x2bd);
+  volatile cls_10557b38 *vobj = obj;
+  char flag_byte;
+  int dispatch_result;
+
+  vobj->field_0x2bd = 1;
+  dispatch_result = 0;
+  if (vobj->field_0x2bf == '\0') {
+    flag_byte = vobj->field_0x2bd;
+    while (((flag_byte != '\0' &&
+            (dispatch_result = check_and_dispatch_virtual_call(obj, sub_id),
+             dispatch_result != 0)) &&
+           (*(char *)((int)vobj + 0x2c2) == '\0'))) {
+      flag_byte = vobj->field_0x2bd;
     }
   }
   else {
-    iVar2 = check_and_dispatch_virtual_call(param_1,param_2);
-    *(uint8_t *)((int)param_1 + 0x2bf) = 0;
+    dispatch_result = check_and_dispatch_virtual_call(obj, sub_id);
+    vobj->field_0x2bf = 0;
   }
-  return iVar2;
+  return dispatch_result;
 }

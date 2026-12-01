@@ -14,24 +14,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-int poll_until_flag_clears(void *param_1,uint32_t param_2)
+int poll_until_flag_clears(cls_10557b38 *obj, uint32_t sub_id)
 
 {
-  char cVar1;
-  int iVar2;
-  
-  *(uint8_t *)((int)param_1 + 0x2be) = 1;
-  iVar2 = 0;
-  if (*(char *)((int)param_1 + 0x2c0) == '\0') {
-    cVar1 = *(char *)((int)param_1 + 0x2be);
-    while (((cVar1 != '\0' && (iVar2 = check_and_invoke_virtual_slot(param_1,param_2), iVar2 != 0)) &&
-           (*(char *)((int)param_1 + 0x2c2) == '\0'))) {
-      cVar1 = *(char *)((int)param_1 + 0x2be);
+  char flag_byte;
+  int slot_result;
+
+  /* byte store to 0x2be; cast form kept so fcc does not forward the constant
+     into the subsequent byte loads (preserves all 4 ldub) */
+  *(uint8_t *)((int)obj + 0x2be) = 1;
+  slot_result = 0;
+  if (*(char *)((int)obj + 0x2c0) == '\0') {
+    flag_byte = *(char *)((int)obj + 0x2be);
+    while (((flag_byte != '\0' &&
+            (slot_result = check_and_invoke_virtual_slot(obj, sub_id), slot_result != 0)) &&
+           (*(char *)((int)obj + 0x2c2) == '\0'))) {
+      flag_byte = *(char *)((int)obj + 0x2be);
     }
   }
   else {
-    iVar2 = check_and_invoke_virtual_slot(param_1,param_2);
-    *(uint8_t *)((int)param_1 + 0x2c0) = 0;
+    slot_result = check_and_invoke_virtual_slot(obj, sub_id);
+    *(uint8_t *)((int)obj + 0x2c0) = 0;
   }
-  return iVar2;
+  return slot_result;
 }
