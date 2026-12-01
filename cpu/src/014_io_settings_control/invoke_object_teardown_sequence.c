@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_object_teardown_sequence(int *param_1)
+void invoke_object_teardown_sequence(int *obj)
 
 {
-  dispatch_on_mode_field_104bb71a(param_1 + 0xf);
-  init_object_state_from_ram_flags(param_1);
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  request_ui_sync_code_4(param_1 + 5);
+  dispatch_on_mode_field_104bb71a(obj + 0xf);
+  init_object_state_from_ram_flags((cls_105b9458 *)obj);
+  (((vtbl_entry *)(*obj))[8].fn)((int)((vtbl_entry *)(*obj))[8].adj + (int)obj);
+  request_ui_sync_code_4(obj + 5);
   return;
 }

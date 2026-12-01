@@ -2119,3 +2119,21 @@ void build_and_send_parameter_block(int obj)
   dispatch_object_state_change_10382d98(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b2));
   mode_result = dispatch_on_mode_field_104bba12(obj_offset_3c);
   dispatch_virtual_call_on_pair(obj_offset_14, mode_result, *(uint8_t
+
+## increment_byte_and_notify  (`cpu/src/014_io_settings_control/increment_byte_and_notify.c`)
+- [B-9] wrong byte offset for helper's 2nd-arg lookup @ `*(uint16_t *)((uint)*(byte *)(param_1 + 0x2b0) * 2 + 0x10557b14)` vs `ldub @(r13,r0),r12` where r13=0x2b0 and r0=param_1+0x3c → effective address is param_1+0x2ec, not param_1+0x2b0. The decompiler collapsed the two-register index (r13+r0) into a single base+offset and dropped the +0x3c that was added to r0 by the preceding `addn r0,r4`. The C reads the just-stored counter byte (0x2b0) instead of the separate byte at 0x2ec, so the ROM table index (and therefore the uint16_t value passed as the helper's 2nd argument) is wrong whenever field_0x2b0 ≠ *(byte*)(obj+0x2ec).
+
+## invoke_virtual_slot_11_1036925a  (`cpu/src/014_io_settings_control/invoke_virtual_slot_11_1036925a.c`)
+- [B-9] pointer-arithmetic scaling on the vtable this-adjustment @ `&holder->field_0x14 + vtable[9].adj` (C `uint32_t*` arithmetic multiplies by 4) vs `addn r1,r12` (raw byte add of sign-extended 16-bit adj to `param_1+0x14`, no scaling) -> fcc emits `LSL #2, R0` before the add; the original has no such shift. The this-pointer is off by 3×adj for any non-zero adjustment.
+
+## invoke_virtual_slot_3_1036938c  (`cpu/src/014_io_settings_control/invoke_virtual_slot_3_1036938c.c`)
+- [B-9] pointer-arithmetic scaling: `&obj->field_0x14 + vtable[12].adj` scales adj by sizeof(uint32_t)=4 @ C `(uint32_t *)&obj->field_0x14 + ...adj` vs asm `addn r1,r12` (raw byte add, no LSL) -> this-pointer offset is 4× too large; fcc confirms with `LSL #2, R0` before `ADD R0, R4`
+
+## invoke_virtual_slot_8_after_init  (`cpu/src/014_io_settings_control/invoke_virtual_slot_8_after_init.c`)
+- none
+
+The decompiled C faithfully matches the original machine code. Tracing the disasm:
+- `st sr1/r8` + `call:d 0x1036a6e0` (toggle_flag_at_offset_0x2ac) with delay-slot `mov r4,r8` (a SAVE of param_1 into callee-saved r8, not an arg — r4 is the source and stays param_1) → `toggle_flag_at_offset_0x2ac(param_1)`. ✓
+- `ld @r8,r12` loads the vtable pointer (`*param_1` = `field_0x0`); `addn #0x40` advances to entry 8 (8×8-byte entries); `lduh @r12` + `extsh` reads the signed 16-bit `adj`; `ld @(r13,r12)` (r13=4) reads `fn`; delay-slot `addn r8,r4` computes `r4 = adj + param_1` as the single forwarded arg → `entry[8].fn(adj + param_1)`. ✓
+
+No dropped/extra args (B-3), no width/offset/mask mismatch, the 16-bit `adj` is correctly sign-extended (no B-12), and control flow is identical. The only divergence between fcc and the original is benign register allocation/scheduling (fcc spills to `@(r15,...)` and reorders the `ldi`/`add` setup) — not a semantic difference.

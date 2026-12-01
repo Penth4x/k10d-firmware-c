@@ -17,28 +17,30 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_object_with_params_10369510(int *param_1)
+void initialize_object_with_params_10369510(cls_10557b38 *obj)
 
 {
-  int iVar1;
-  uintptr_t sp;
-  uint32_t *puVar2;
-  uint8_t auStack_1c [20];
-  
-  puVar2 = (uint32_t *)auStack_1c;
-  read_field_at_offset_eight_1036ba06(param_1,0xffffffff);
-  *puVar2 = 0x80015af0/*SDRAM*/;
-  puVar2[1] = 0x800158dc/*SDRAM*/;
-  puVar2[2] = 0xffffffff;
-  puVar2[3] = 3;
-  *(uint8_t *)((int)puVar2 + 0x13) = 1;
-  retry_operation_five_times_1036a7ce((int)param_1,(uint32_t)(0),(void *)(0x80018058/*SDRAM*/),(uint32_t)(0x80015d04/*SDRAM*/),(uint32_t)(*puVar2),(uint32_t)(puVar2[1]),(uint32_t)(puVar2[2]),(uint32_t)(puVar2[3]), (uint8_t)(*(uint8_t *)((int)puVar2 + 0x13)));
-  compute_exposure_compensation(param_1);
-  init_object_state_from_ram_flags(param_1);
-  dispatch_state_update(param_1,0);
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  request_ui_sync_code_4(param_1 + 5);
-  iVar1 = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
-  dispatch_state_update(param_1,iVar1);
+  int setting_0x72;
+  uint32_t *param_block;
+  uint8_t param_block_buf[20];
+
+  param_block = (uint32_t *)param_block_buf;
+  read_field_at_offset_eight_1036ba06((int *)obj, 0xffffffff);
+  *param_block = 0x80015af0/*SDRAM*/;
+  param_block[1] = 0x800158dc/*SDRAM*/;
+  param_block[2] = 0xffffffff;
+  param_block[3] = 3;
+  *(uint8_t *)((int)param_block + 0x13) = 1;
+  retry_operation_five_times_1036a7ce((int)obj, (uint32_t)0, (void *)(0x80018058/*SDRAM*/),
+    (uint32_t)(0x80015d04/*SDRAM*/), (uint32_t)(*param_block), (uint32_t)(param_block[1]),
+    (uint32_t)(param_block[2]), (uint32_t)(param_block[3]),
+    (uint8_t)(*(uint8_t *)((int)param_block + 0x13)));
+  compute_exposure_compensation((void *)obj);
+  init_object_state_from_ram_flags((cls_105b9458 *)obj);
+  dispatch_state_update((void *)obj, 0);
+  ((vtbl_entry *)obj->field_0x0)[8].fn((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
+  request_ui_sync_code_4(&obj->field_0x14);
+  setting_0x72 = check_setting_0x72_enabled((int *)0x800158d4/*SDRAM*/);
+  dispatch_state_update((void *)obj, setting_0x72);
   return;
 }

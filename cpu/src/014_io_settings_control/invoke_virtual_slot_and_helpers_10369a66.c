@@ -17,12 +17,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_and_helpers_10369a66(int *param_1)
+void invoke_virtual_slot_and_helpers_10369a66(cls_10557b38 *obj)
 
 {
-  dispatch_on_field_0x2c_104bb764(param_1 + 0xf);
-  init_object_state_from_ram_flags(param_1);
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  request_ui_sync_code_4(param_1 + 5);
+  vtbl_entry *slot;
+
+  dispatch_on_field_0x2c_104bb764(&obj->field_0x3c);
+  init_object_state_from_ram_flags((cls_105b9458 *)obj);
+  slot = &((vtbl_entry *)obj->field_0x0)[8];
+  slot->fn((int)slot->adj + (int)obj);
+  request_ui_sync_code_4(&obj->field_0x14);
   return;
 }

@@ -6,22 +6,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t increment_byte_and_notify(int param_1,int param_2)
+uint32_t increment_byte_and_notify(cls_10557b38 *obj, int delta)
 
 {
-  uint32_t uVar1;
-  
-  if (*(byte *)(param_1 + 0x2b0) == 0x11) {
-    uVar1 = 0;
+  uint32_t result;
+
+  if (obj->_pad_0x2b0[0] == 0x11) {
+    result = 0;
   }
   else {
-    param_2 = (uint)*(byte *)(param_1 + 0x2b0) + param_2;
-    if (0x11 < param_2) {
-      param_2 = 0x11;
+    int clamped = (uint32_t)obj->_pad_0x2b0[0] + delta;
+    if (0x11 < clamped) {
+      clamped = 0x11;
     }
-    *(char *)(param_1 + 0x2b0) = (char)param_2;
-    set_field_and_call_helper_104bb58a(param_1 + 0x3c,*(uint16_t *)((uint)*(byte *)(param_1 + 0x2b0) * 2 + 0x10557b14/*ROM*/));
-    uVar1 = 1;
+    obj->_pad_0x2b0[0] = (uint8_t)clamped;
+    set_field_and_call_helper_104bb58a(
+        (int)&obj->field_0x3c,
+        *(uint16_t *)((uint32_t)obj->_pad_0x2b0[0] * 2 + 0x10557b14 /*ROM*/));
+    result = 1;
   }
-  return uVar1;
+  return result;
 }

@@ -18,28 +18,28 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_10557b38 * initialize_object_with_virtual_call_1036927e(cls_10557b38 *param_1)
+cls_10557b38 * initialize_object_with_virtual_call_1036927e(cls_10557b38 *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
-  if (iVar1 == 0) {
-    (*(code *)0x1036a736/*ROM*/)(param_1);
-    store_mode_flag_at_offset_0x2ac(param_1);
-    update_viewfinder_overlay_params(param_1);
-    init_object_state_from_ram_flags(param_1);
-    (((vtbl_entry*)(param_1->field_0x0))[8].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
-    init_object_with_two_ids_1036a3ce(param_1);
-    request_ui_sync_code_4(&param_1->field_0x14);
-    iVar1 = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
-    dispatch_state_update(param_1,iVar1);
+  int query_result;
+  uint32_t singleton_base;
+
+  query_result = query_state_and_flag_range(obj, (uint32_t *)0x0);
+  if (query_result == 0) {
+    (*(code *)0x1036a736/*ROM*/)(obj);
+    store_mode_flag_at_offset_0x2ac(obj);
+    update_viewfinder_overlay_params(obj);
+    init_object_state_from_ram_flags(obj);
+    ((vtbl_entry *)obj->field_0x0)[8].fn(
+        (int)obj + (int)((vtbl_entry *)obj->field_0x0)[8].adj);
+    init_object_with_two_ids_1036a3ce(obj);
+    request_ui_sync_code_4(&obj->field_0x14);
+    query_result = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
+    dispatch_state_update(obj, query_result);
   }
   else {
-    uVar2 = get_or_create_singleton_object_1036c796();
-    param_1 = (cls_10557b38 *)read_array_element_bounded(uVar2,1);
+    singleton_base = get_or_create_singleton_object_1036c796();
+    obj = (cls_10557b38 *)read_array_element_bounded(singleton_base, 1);
   }
-  return param_1;
+  return obj;
 }

@@ -17,16 +17,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_two_ids_1036a3ce(void *param_1)
+void init_object_with_two_ids_1036a3ce(cls_10557b38 *obj)
 
 {
-  void *pvVar1;
-  
+  uint32_t *sub_obj;
+
   call_helper_on_struct_field_1036c46c();
-  pvVar1 = (void *)((int)param_1 + 0x14);
-  call_helper_on_struct_field_1036c41a(param_1,pvVar1,1);
-  forward_params_to_helper_1049207a(pvVar1,6,0x80);
-  forward_params_to_helper_1049207a(pvVar1,0x12,0x80);
-  request_ui_sync_code_4(pvVar1);
+  sub_obj = &obj->field_0x14;
+  call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
+  forward_params_to_helper_1049207a(sub_obj, 6, 0x80);
+  forward_params_to_helper_1049207a(sub_obj, 0x12, 0x80);
+  request_ui_sync_code_4(sub_obj);
   return;
 }

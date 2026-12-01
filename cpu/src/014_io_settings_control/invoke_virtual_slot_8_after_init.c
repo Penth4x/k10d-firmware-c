@@ -6,10 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_8_after_init(int *param_1)
+void invoke_virtual_slot_8_after_init(cls_10557b38 *obj)
 
 {
-  toggle_flag_at_offset_0x2ac((uint32_t)param_1);
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
+  vtbl_entry *vtbl;
+
+  toggle_flag_at_offset_0x2ac((uint32_t)obj);
+  vtbl = (vtbl_entry *)obj->field_0x0;
+  vtbl[8].fn((int)vtbl[8].adj + (int)obj);
   return;
 }

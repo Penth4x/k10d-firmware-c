@@ -16,11 +16,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_three_helpers_on_object(cls_10557b38 *param_1)
+void invoke_three_helpers_on_object(cls_10557b38 *obj)
 
 {
-  reset_object_fields_and_call_base((cls_105b9458 *)&param_1->field_0x98);
-  dispatch_state_update(param_1,0);
-  write_two_values_to_offset_0x14((int)param_1);
+  /* field_0x98 is reinterpreted as a cls_105b9458 sub-object */
+  reset_object_fields_and_call_base((cls_105b9458 *)&obj->field_0x98);
+  dispatch_state_update(obj, 0);
+  write_two_values_to_offset_0x14((int)obj);
   return;
 }
