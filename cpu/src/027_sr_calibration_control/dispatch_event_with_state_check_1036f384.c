@@ -8,31 +8,30 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_event_with_state_check_1036f384(void *param_1,int param_2)
+void dispatch_event_with_state_check_1036f384(cls_10557f3c *obj,int dispatch_enabled)
 
 {
-  bool bVar1;
-  int iVar2;
-  uint32_t uVar3;
-  uint32_t *puVar4;
+  bool should_dispatch;
+  int state;
+  uint32_t sram_block;
   
-  bVar1 = false;
-  if ((param_2 != 0) &&
-     ((((iVar2 = *(int *)((int)param_1 + 0xb0), iVar2 == 0 || (iVar2 == 3)) ||
-       ((iVar2 == 1 && (*(int *)((int)param_1 + 0xb4) == 0)))) &&
+  should_dispatch = false;
+  if ((dispatch_enabled != 0) &&
+     ((((state = obj->field_0xb0, state == 0 || (state == 3)) ||
+       ((state == 1 && (obj->field_0xb4 == 0)))) &&
       ((_DAT_80015d1c/*SDRAM*/ == 2 && (DAT_80015f14/*SDRAM*/ != '\0')))))) {
-    bVar1 = true;
+    should_dispatch = true;
   }
-  request_ui_sync_code_4(*(void **)((int)param_1 + 0x2c));
-  if (bVar1) {
-    uVar3 = get_or_init_sram_block_1052b6fc();
-    dispatch_event_with_two_helpers((void *)uVar3,0xfe,4);
-    uVar3 = get_or_init_sram_block_1052b6fc();
-    call_three_helpers_on_struct_1052b72e((void *)uVar3,1,6);
+  request_ui_sync_code_4((void *)obj->field_0x2c);
+  if (should_dispatch) {
+    sram_block = get_or_init_sram_block_1052b6fc();
+    dispatch_event_with_two_helpers((void *)sram_block,0xfe,4);
+    sram_block = get_or_init_sram_block_1052b6fc();
+    call_three_helpers_on_struct_1052b72e((void *)sram_block,1,6);
   }
   else {
-    puVar4 = (uint32_t *)get_or_init_sram_block_1052b6fc();
-    init_object_with_three_calls_1052b7a2(puVar4);
+    sram_block = get_or_init_sram_block_1052b6fc();
+    init_object_with_three_calls_1052b7a2((uint32_t *)sram_block);
   }
   return;
 }

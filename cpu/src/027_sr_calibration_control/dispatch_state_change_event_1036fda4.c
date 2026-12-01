@@ -15,57 +15,59 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_state_change_event_1036fda4(int *param_1)
+void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
 
 {
-  int iVar1;
-  uint uVar2;
-  uint uVar3;
-  uint uVar4;
-  uint32_t uVar5;
-  uintptr_t sp;
-  uint32_t *puVar6;
-  uint8_t auStack_b4 [8];
-  uint32_t uStack_8c;
-  uint8_t auStack_84 [92];
-  uint32_t auStack_28 [4];
-  uint8_t auStack_18 [16];
-  
-  puVar6 = (uint32_t *)auStack_b4;
-  iVar1 = param_1[0xb];
-  dispatch_event_with_state_check_1036f384(param_1,0);
-  initialize_mode_context_block(param_1);
-  if (iVar1 != param_1[0xb]) {
+  int saved_state;
+  uint word_a;
+  uint word_b;
+  uint word_c;
+  uint32_t word_d;
+  uint32_t *msg_ptr;
+  uint8_t msg_buf[8];
+  uint32_t event_code;
+  uint8_t event_ctx[92];
+  uint32_t pair_a[4];
+  uint8_t pair_b[16];
+
+  msg_ptr = (uint32_t *)msg_buf;
+  saved_state = obj->field_0x2c;
+  dispatch_event_with_state_check_1036f384(obj, 0);
+  initialize_mode_context_block(obj);
+  if (saved_state != obj->field_0x2c) {
     if (DAT_800043a0/*SDRAM*/ == '\0') {
-      uStack_8c = 5;
+      event_code = 5;
     }
     else {
-      uStack_8c = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
+      event_code = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
     }
-    alloc_and_zero_struct_104bb416(auStack_84);
-    uVar2 = return_first_word_1045c514(param_1 + 0x2a);
-    uVar3 = read_struct_field_at_offset_4(param_1 + 0x2a);
-    copy_two_words_from_param2((int)auStack_28,-0x7ffea510);
-    uVar4 = return_first_word_1045c514(auStack_28);
-    copy_two_words_from_param2((int)auStack_18,-0x7ffea510);
-    uVar5 = read_struct_field_at_offset_4(auStack_18);
-    *(short *)((int)puVar6 + 2) = (short)uVar5;
-    *(uint16_t *)((int)puVar6 + 6) = 100;
-    dispatch_six_param_object_ops(auStack_84,uVar2 & 0xffff,uVar3 & 0xffff,uVar4 & 0xffff,
-                 *(uint16_t *)((int)puVar6 + 2),*(uint16_t *)((int)puVar6 + 6));
-    free_heap_if_flagged_1045c402(auStack_18,2);
-    free_heap_if_flagged_1045c402(auStack_28,2);
-    transform_and_store_value(auStack_84,uStack_8c);
+    alloc_and_zero_struct_104bb416(event_ctx);
+    word_a = return_first_word_1045c514((uint32_t *)((int)obj + 0xa8));
+    word_b = read_struct_field_at_offset_4((void *)((int)obj + 0xa8));
+    copy_two_words_from_param2((int)pair_a, -0x7ffea510);
+    word_c = return_first_word_1045c514(pair_a);
+    copy_two_words_from_param2((int)pair_b, -0x7ffea510);
+    word_d = read_struct_field_at_offset_4(pair_b);
+    *(uint16_t *)((int)msg_ptr + 2) = (uint16_t)word_d;
+    *(uint16_t *)((int)msg_ptr + 6) = 100;
+    dispatch_six_param_object_ops(event_ctx, word_a & 0xffff, word_b & 0xffff,
+                                  word_c & 0xffff,
+                                  *(uint16_t *)((int)msg_ptr + 2),
+                                  *(uint16_t *)((int)msg_ptr + 6));
+    free_heap_if_flagged_1045c402(pair_b, 2);
+    free_heap_if_flagged_1045c402(pair_a, 2);
+    transform_and_store_value(event_ctx, event_code);
     reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
-    *puVar6 = 3;
-    retry_virtual_call_until_success_1036f0fe((int)param_1,(int)auStack_84,0x80015af0/*SDRAM*/,-0x7ffea2fc,*puVar6);
-    destroy_five_member_objects(auStack_84,2);
+    *msg_ptr = 3;
+    retry_virtual_call_until_success_1036f0fe((int)obj, (int)event_ctx,
+                                              0x80015af0/*SDRAM*/, -0x7ffea2fc, *msg_ptr);
+    destroy_five_member_objects(event_ctx, 2);
   }
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  if (iVar1 != param_1[0xb]) {
-    release_object_at_offset_0x2c_1036f2b4(param_1);
+  (((vtbl_entry *)(obj->field_0x0))[8].fn)((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
+  if (saved_state != obj->field_0x2c) {
+    release_object_at_offset_0x2c_1036f2b4(obj);
   }
-  iVar1 = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
-  dispatch_event_with_state_check_1036f384(param_1,iVar1);
+  saved_state = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
+  dispatch_event_with_state_check_1036f384(obj, saved_state);
   return;
 }

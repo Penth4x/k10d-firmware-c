@@ -16,35 +16,43 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_three_stage_object(int *param_1)
+void init_three_stage_object(cls_10557f3c *obj)
 
 {
-  int iVar1;
-  int *piVar2;
-  uintptr_t sp;
-  uint32_t *puVar3;
-  
-  puVar3 = (uint32_t *)&stack0xffffffd8;
-  *(uint8_t *)(param_1 + 0x2e) = 0;
-  *(uint8_t *)((int)param_1 + 0xb9) = 0;
-  piVar2 = param_1 + 0x2a;
-  iVar1 = retry_operation_five_times_1036f156((int)param_1,0,piVar2,0x80015d04/*SDRAM*/,0x80015af0/*SDRAM*/,0x800158dc/*SDRAM*/);
-  if (iVar1 == 0) {
-    *(uint8_t *)((int)param_1 + 0xb9) = 1;
-    *puVar3 = 0x80015af0/*SDRAM*/;
-    puVar3[1] = 0x800158dc/*SDRAM*/;
-    iVar1 = retry_operation_five_times_1036f156((int)param_1,1,piVar2,0x80015d04/*SDRAM*/,*puVar3,puVar3[1]);
-    if (iVar1 == 0) {
-      *puVar3 = 0x80015af0/*SDRAM*/;
-      puVar3[1] = 0x800158dc/*SDRAM*/;
-      iVar1 = retry_operation_five_times_1036f156((int)param_1,2,piVar2,0x80015d04/*SDRAM*/,*puVar3,puVar3[1]);
-      if (iVar1 == 0) {
-        *(uint8_t *)(param_1 + 0x2e) = 1;
+  int retry_result;
+  uint32_t *stage_param_ptr;
+  uint32_t *stack_arg_buf;
+
+  obj->field_0xb8 = 0;
+  obj->field_0xb9 = 0;
+  stage_param_ptr = (uint32_t *)((int)obj + 0xa8);
+  stack_arg_buf = (uint32_t *)&stack0xffffffd8; /* stack arg area for 5th/6th call args */
+  retry_result = retry_operation_five_times_1036f156((int)obj, 0, stage_param_ptr,
+                                                     0x80015d04/*SDRAM*/,
+                                                     0x80015af0/*SDRAM*/,
+                                                     0x800158dc/*SDRAM*/);
+  if (retry_result == 0) {
+    obj->field_0xb9 = 1;
+    stack_arg_buf[0] = 0x80015af0/*SDRAM*/;
+    stack_arg_buf[1] = 0x800158dc/*SDRAM*/;
+    retry_result = retry_operation_five_times_1036f156((int)obj, 1, stage_param_ptr,
+                                                       0x80015d04/*SDRAM*/,
+                                                       stack_arg_buf[0],
+                                                       stack_arg_buf[1]);
+    if (retry_result == 0) {
+      stack_arg_buf[0] = 0x80015af0/*SDRAM*/;
+      stack_arg_buf[1] = 0x800158dc/*SDRAM*/;
+      retry_result = retry_operation_five_times_1036f156((int)obj, 2, stage_param_ptr,
+                                                         0x80015d04/*SDRAM*/,
+                                                         stack_arg_buf[0],
+                                                         stack_arg_buf[1]);
+      if (retry_result == 0) {
+        obj->field_0xb8 = 1;
       }
     }
   }
-  dispatch_event_with_state_check_1036f384(param_1,0);
-  (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  request_ui_sync_code_4((void *)param_1[0xb]);
+  dispatch_event_with_state_check_1036f384(obj, 0);
+  (((vtbl_entry *)(obj->field_0x0))[8].fn)((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
+  request_ui_sync_code_4((void *)obj->field_0x2c);
   return;
 }

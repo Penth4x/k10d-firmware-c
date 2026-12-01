@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_stub_1036f304(uint32_t param_x0)
+void empty_stub_1036f304(cls_10557f3c *obj)
 
 {
   return;

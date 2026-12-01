@@ -17,25 +17,25 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t check_and_process_event_1036f41a(void *param_1)
+uint32_t check_and_process_event_1036f41a(cls_10557f3c *obj)
 
 {
-  uint32_t uVar1;
-  int iVar2;
-  uintptr_t sp;
-  uint8_t auStack_18 [16];
-  
-  uVar1 = 1;
-  if ((((*(short *)(*(int *)((int)param_1 + 0x28) + 4) == _DAT_80015d3c/*SDRAM*/) &&
-       (*(short *)(*(int *)((int)param_1 + 0x28) + 6) == _DAT_80015d3e/*SDRAM*/)) && (_DAT_80015d1c/*SDRAM*/ == 2)) &&
-     (DAT_80015f14/*SDRAM*/ != '\0')) {
-    copy_two_words_from_param2((int)auStack_18,-0x7ffea2fc);
-    iVar2 = compare_two_int_pairs((int *)((int)param_1 + 0xa8),(int *)(auStack_18));
-    free_heap_if_flagged_1045c402(auStack_18,2);
-    uVar1 = 0;
-    if (iVar2 == 0) {
-      uVar1 = 2;
+  uint32_t result;
+  int cmp_result;
+  uint8_t local_pair_buf[16];
+
+  result = 1;
+  if ((((*(short *)(*(int *)((int)obj + 0x28) + 4) == _DAT_80015d3c/*SDRAM*/) &&
+       (*(short *)(*(int *)((int)obj + 0x28) + 6) == _DAT_80015d3e/*SDRAM*/)) &&
+      (_DAT_80015d1c/*SDRAM*/ == 2)) &&
+      (DAT_80015f14/*SDRAM*/ != '\0')) {
+    copy_two_words_from_param2((int)local_pair_buf, -0x7ffea2fc);
+    cmp_result = compare_two_int_pairs((int *)((int)obj + 0xa8), (int *)(local_pair_buf));
+    free_heap_if_flagged_1045c402(local_pair_buf, 2);
+    result = 0;
+    if (cmp_result == 0) {
+      result = 2;
     }
   }
-  return uVar1;
+  return result;
 }

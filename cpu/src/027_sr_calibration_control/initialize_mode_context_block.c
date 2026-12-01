@@ -18,46 +18,44 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_mode_context_block(void *param_1)
+void initialize_mode_context_block(cls_10557f3c *ctx)
 
 {
-  int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  uint8_t auStack_20 [12];
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
-  
-  if (*(int *)((int)param_1 + 0xb0) == 2) {
-    (*(code *)0x103891e4/*ROM*/)(auStack_20,(int)param_1 + 0x80);
-    iVar2 = 8;
+  int copy_offset;
+  int next_offset;
+  uint8_t mode2_result_buf[12];
+  uint8_t mode1_result_buf[8];
+
+  if (ctx->field_0xb0 == 2) {
+    (*(code *)0x103891e4/*ROM*/)(mode2_result_buf, (int)ctx + 0x80);
+    copy_offset = 8;
     do {
-      iVar1 = iVar2 + -4;
-      *(uint32_t *)((int)param_1 + iVar2 + 0xa4) = *(uint32_t *)(&stack0xffffffdc + iVar2);
-      iVar2 = iVar1;
-    } while (iVar1 != 0);
-    free_heap_if_flagged_1045c402(auStack_20,2);
-    *(int *)((int)param_1 + 0x2c) = (int)param_1 + 0x80;
+      next_offset = copy_offset - 4;
+      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)(&stack0xffffffdc + copy_offset);
+      copy_offset = next_offset;
+    } while (next_offset != 0);
+    free_heap_if_flagged_1045c402(mode2_result_buf, 2);
+    ctx->field_0x2c = (int)ctx + 0x80;
   }
-  else if ((*(int *)((int)param_1 + 0xb0) == 1) && (*(int *)((int)param_1 + 0xb4) == 1)) {
-    (*(code *)0x104089fe/*ROM*/)(auStack_10,(int)param_1 + 0x58);
-    iVar2 = 8;
+  else if ((ctx->field_0xb0 == 1) && (ctx->field_0xb4 == 1)) {
+    (*(code *)0x104089fe/*ROM*/)(mode1_result_buf, (int)ctx + 0x58);
+    copy_offset = 8;
     do {
-      iVar1 = iVar2 + -4;
-      *(uint32_t *)((int)param_1 + iVar2 + 0xa4) = *(uint32_t *)((int)&uStack_14 + iVar2);
-      iVar2 = iVar1;
-    } while (iVar1 != 0);
-    free_heap_if_flagged_1045c402(auStack_10,2);
-    *(int *)((int)param_1 + 0x2c) = (int)param_1 + 0x58;
+      next_offset = copy_offset - 4;
+      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)((int)mode1_result_buf + copy_offset);
+      copy_offset = next_offset;
+    } while (next_offset != 0);
+    free_heap_if_flagged_1045c402(mode1_result_buf, 2);
+    ctx->field_0x2c = (int)ctx + 0x58;
   }
   else {
-    iVar2 = 8;
+    copy_offset = 8;
     do {
-      iVar1 = iVar2 + -4;
-      *(uint32_t *)((int)param_1 + iVar2 + 0xa4) = *(uint32_t *)(iVar2 + -0x7ffe7fac);
-      iVar2 = iVar1;
-    } while (iVar1 != 0);
-    *(int *)((int)param_1 + 0x2c) = (int)param_1 + 0x30;
+      next_offset = copy_offset - 4;
+      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)(copy_offset + -0x7ffe7fac);
+      copy_offset = next_offset;
+    } while (next_offset != 0);
+    ctx->field_0x2c = (int)ctx + 0x30;
   }
   return;
 }

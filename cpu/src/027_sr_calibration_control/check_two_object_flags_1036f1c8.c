@@ -13,17 +13,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_two_object_flags_1036f1c8(void *param_1)
+uint32_t check_two_object_flags_1036f1c8(cls_10557f3c *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = process_event_and_return_field_1036bb6e(param_1,0xffffffff);
-  uVar2 = 0;
-  if ((iVar1 == 1) &&
-     (iVar1 = dispatch_event_and_return_offset(param_1,(void *)((int)param_1 + 0x28),0xffffffff), iVar1 == 1)) {
-    uVar2 = 1;
+  int check_result;
+  uint32_t result;
+
+  check_result = process_event_and_return_field_1036bb6e(obj, 0xffffffff);
+  result = 0;
+  if ((check_result == 1) &&
+     (check_result = dispatch_event_and_return_offset(obj, (void *)((char *)obj + 0x28), 0xffffffff),
+      check_result == 1)) {
+    result = 1;
   }
-  return uVar2;
+  return result;
 }

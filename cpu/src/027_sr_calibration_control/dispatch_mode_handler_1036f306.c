@@ -6,32 +6,32 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_mode_handler_1036f306(cls_10557f3c *param_1)
+void dispatch_mode_handler_1036f306(cls_10557f3c *obj)
 
 {
-  int iVar1;
-  char cVar2;
-  
-  cVar2 = read_byte_at_offset_0x1d(param_1->field_0x2c);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2(param_1->field_0x2c,1);
+  int mode_id;
+  char pending;
+
+  pending = read_byte_at_offset_0x1d(obj->field_0x2c);
+  if (pending != '\0') {
+    dispatch_object_state_update_10491fb2(obj->field_0x2c, 1);
   }
-  iVar1 = param_1->field_0xb0;
-  if (iVar1 == 0) {
-    configure_subobject_from_globals(param_1);
+  mode_id = obj->field_0xb0;
+  if (mode_id == 0) {
+    configure_subobject_from_globals(obj);
   }
-  else if (iVar1 == 1) {
-    configure_mode_dependent_struct(param_1);
+  else if (mode_id == 1) {
+    configure_mode_dependent_struct(obj);
   }
-  else if (iVar1 == 2) {
-    populate_struct_from_global_block(param_1);
+  else if (mode_id == 2) {
+    populate_struct_from_global_block(obj);
   }
-  else if (iVar1 == 3) {
-    call_two_helpers_on_object_1036fca6(param_1);
+  else if (mode_id == 3) {
+    call_two_helpers_on_object_1036fca6(obj);
   }
-  cVar2 = read_byte_at_offset_0x1d(param_1->field_0x2c);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2(param_1->field_0x2c,0);
+  pending = read_byte_at_offset_0x1d(obj->field_0x2c);
+  if (pending != '\0') {
+    dispatch_object_state_update_10491fb2(obj->field_0x2c, 0);
   }
   return;
 }
