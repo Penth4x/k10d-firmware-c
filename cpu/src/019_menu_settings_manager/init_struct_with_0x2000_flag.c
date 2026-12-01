@@ -6,13 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void init_struct_with_0x2000_flag(void *param_1,uint32_t param_2)
-
+void init_struct_with_0x2000_flag(cls_10557fec *obj, uint32_t flag)
 {
-  *(uint32_t *)((int)param_1 + 0xc) = 0x2000;
-  eventflag_clr_flg((void *)0x80018088/*SDRAM*/,0x2000);
-  init_object_with_flag_and_byte_104c4948(_DAT_8000439c/*SDRAM*/,param_1,param_2);
-  return;
+    /* 32-bit store at offset 0xc (within the struct's pad region) */
+    *(uint32_t *)((uint8_t *)obj + 0xc) = 0x2000;
+    eventflag_clr_flg((uint32_t *)0x80018088, 0x2000);
+    init_object_with_flag_and_byte_104c4948(_DAT_8000439c, obj, flag);
 }

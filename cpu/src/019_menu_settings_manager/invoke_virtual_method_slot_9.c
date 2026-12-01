@@ -15,20 +15,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_virtual_method_slot_9(int *param_1)
+uint32_t invoke_virtual_method_slot_9(int *obj)
 
 {
-  uint32_t uVar1;
-  int iVar2;
-  
-  iVar2 = *param_1;
-  if (*(char *)(param_1 + 4) != '\0') {
-    (((vtbl_entry*)(iVar2))[11].fn)((int)((vtbl_entry*)(iVar2))[11].adj + (int)param_1);
-    (((vtbl_entry*)(*param_1))[12].fn)((int)((vtbl_entry*)(*param_1))[12].adj + (int)param_1);
-    (((vtbl_entry*)(*param_1))[13].fn)((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1);
-    *(uint8_t *)(param_1 + 4) = 0;
-    iVar2 = *param_1;
+  uint32_t result;
+  int vtbl;
+
+  vtbl = *obj;
+  if (*(char *)(obj + 4) != '\0') {
+    ((vtbl_entry *)vtbl)[11].fn((int)((vtbl_entry *)vtbl)[11].adj + (int)obj);
+    ((vtbl_entry *)*obj)[12].fn((int)((vtbl_entry *)*obj)[12].adj + (int)obj);
+    ((vtbl_entry *)*obj)[13].fn((int)((vtbl_entry *)*obj)[13].adj + (int)obj);
+    *(uint8_t *)(obj + 4) = 0;
+    vtbl = *obj;
   }
-  uVar1 = (((vtbl_entry*)(iVar2))[9].fn)((int)((vtbl_entry*)(iVar2))[9].adj + (int)param_1);
-  return uVar1;
+  result = ((vtbl_entry *)vtbl)[9].fn((int)((vtbl_entry *)vtbl)[9].adj + (int)obj);
+  return result;
 }

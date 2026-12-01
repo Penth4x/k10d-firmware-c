@@ -15,20 +15,20 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void init_struct_and_call_handler_1036c1fe(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4, uint32_t param_5,uint32_t param_6,uint8_t param_7)
-
+void init_struct_and_call_handler_1036c1fe(cls_105577f8 *mode_obj, uint32_t arg2, uint32_t arg3,
+                                           uint32_t arg4, uint32_t arg5, uint32_t arg6, uint8_t arg7)
 {
-  uintptr_t sp;
-  uint32_t *puVar1;
-  uint8_t auStack_28 [16];
-  
-  puVar1 = (uint32_t *)auStack_28;
-  *(uint32_t *)(param_1 + 0xc) = 0x80000;
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x80000));
-  *puVar1 = param_4;
-  puVar1[1] = param_5;
-  puVar1[2] = param_6;
-  *(uint8_t *)((int)puVar1 + 0xf) = param_7;
-  init_object_with_seven_params(_DAT_8000439c/*SDRAM*/,param_1,param_2,param_3,*puVar1,puVar1[1],puVar1[2], *(uint8_t *)((int)puVar1 + 0xf));
-  return;
+  uint32_t *stack_block;
+  uint8_t stack_buf[16];
+
+  stack_block = (uint32_t *)stack_buf;
+  *(uint32_t *)((int)mode_obj + 0xc) = 0x80000;
+  eventflag_clr_flg((uint32_t *)0x80018088, (uint)0x80000);
+  *stack_block = arg4;
+  stack_block[1] = arg5;
+  stack_block[2] = arg6;
+  *(uint8_t *)((int)stack_block + 0xf) = arg7;
+  init_object_with_seven_params(_DAT_8000439c, (int)mode_obj, arg2, arg3,
+                                *stack_block, stack_block[1], stack_block[2],
+                                *(uint8_t *)((int)stack_block + 0xf));
 }

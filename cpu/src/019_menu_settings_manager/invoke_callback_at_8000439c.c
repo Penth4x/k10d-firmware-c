@@ -19,6 +19,6 @@
 void invoke_callback_at_8000439c(void)
 
 {
-  set_flag_and_call_callback(_DAT_8000439c/*SDRAM*/);
+  set_flag_and_call_callback(_DAT_8000439c);
   return;
 }

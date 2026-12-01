@@ -2213,3 +2213,8 @@ The decompiled C is faithful. The original is a double-dereference: `ldi:32 #0x8
 
 ## init_sram_block_and_store_param  (`cpu/src/019_menu_settings_manager/init_sram_block_and_store_param.c`)
 - [type] opaque object `param_1`: field at offset 0x8 dereferenced (`*(uint32_t *)((int)param_1 + 8)`) but no struct type; callers pass `cls_10557ba8*`, `cls_105576e0*`, `cls_105577f8*`, `cls_10558104*`, `cls_105b9458*`, and bare `void*` — no single class covers all call-sites and no vtable pointer is visible at offset 0 to identify one; recover by finding the common base struct (or a `field_0x08` member) shared by those `cls_*` types in structs.h, or by inspecting the writer side of `_DAT_8000439c` to see what type is stored there.
+
+## invoke_virtual_slot_10_1036b74c  (`cpu/src/019_menu_settings_manager/invoke_virtual_slot_10_1036b74c.c`)
+- none
+
+The C faithfully models the original machine code. Tracing the disasm: `ld @r4,r12` loads the vtable pointer from the object; `ldi:8 #0x50` + `addn` targets vtable+0x50 (entry [10] of 8-byte entries); `lduh`+`extsh` reads the **signed 16-bit** this-adjustment; `ld @(r13,r12)` (r13=4) reads the 32-bit fn at vtable+0x54; `addn r4,r0` computes `adj + param_1`; and the `call:d @r12` delay slot `mov r0,r4` (dest = rightmost, so r4 = r0) passes `adj + param_1` as the callee's first argument. The C's `((vtbl_entry*)(*param_1))[10].fn((int)...[10].adj + (int)param_1)` matches exactly — index 10, signed 16-bit adj, 32-bit fn, single adjusted-this argument, void return (callee's r4 result is not forwarded). The fcc asm confirms the same data ops (`LDUH`+`EXTSH` for the signed adj, `LD` for fn, one `*r4` load). No B-12 (adj is correctly 16-bit signed), no dropped/extra args, no width/offset/sign divergence.

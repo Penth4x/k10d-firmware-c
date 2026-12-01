@@ -6,9 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_10_1036b74c(int *param_1)
+void invoke_virtual_slot_10_1036b74c(int *obj)
 
 {
-  (((vtbl_entry*)(*param_1))[10].fn)((int)((vtbl_entry*)(*param_1))[10].adj + (int)param_1);
+  vtbl_entry *vtable = (vtbl_entry *)(*obj);
+  vtbl_entry *slot = &vtable[10];
+  slot->fn((int)slot->adj + (int)obj);
   return;
 }

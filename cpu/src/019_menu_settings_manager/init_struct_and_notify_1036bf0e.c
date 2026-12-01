@@ -15,13 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void init_struct_and_notify_1036bf0e(void *param_1,uint32_t param_2,uint32_t param_3)
+void init_struct_and_notify_1036bf0e(cls_105575b0 *obj, uint32_t id_lo, uint32_t id_ptr)
 
 {
-  *(uint32_t *)((int)param_1 + 0xc) = 0x4000;
-  eventflag_clr_flg((void *)0x80018088/*SDRAM*/,0x4000);
-  init_object_with_two_ids_104c4980(_DAT_8000439c/*SDRAM*/,param_1,param_2,param_3);
+  /* 0x4000 flag at offset 0xc (falls in struct padding, no named field) */
+  *(uint32_t *)((int)obj + 0xc) = 0x4000;
+  eventflag_clr_flg((uint32_t *)0x80018088, 0x4000);
+  init_object_with_two_ids_104c4980(_DAT_8000439c, obj, id_lo, id_ptr);
   return;
 }

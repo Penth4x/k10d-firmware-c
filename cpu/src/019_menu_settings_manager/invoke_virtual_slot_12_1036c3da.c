@@ -16,6 +16,8 @@
 void invoke_virtual_slot_12_1036c3da(void)
 
 {
-  (((vtbl_entry*)(iRam80018060))[12].fn)(((vtbl_entry*)(iRam80018060))[12].adj + -0x7ffe7fa0);
+  vtbl_entry *vtable = (vtbl_entry *)iRam80018060;
+  /* -0x7ffe7fa0 is the signed-32-bit form of the object address 0x80018060 */
+  vtable[12].fn(vtable[12].adj + -0x7ffe7fa0);
   return;
 }

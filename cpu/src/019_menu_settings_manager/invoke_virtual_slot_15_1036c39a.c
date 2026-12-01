@@ -17,6 +17,9 @@
 void invoke_virtual_slot_15_1036c39a(void)
 
 {
-  (((vtbl_entry*)(iRam80018060))[7].fn)(((vtbl_entry*)(iRam80018060))[7].adj + -0x7ffe7fa0,0);
+  int obj = iRam80018060;
+  vtbl_entry *vt = (vtbl_entry *)obj;
+  /* this = address of the global + signed 16-bit this-adjustment from vtable entry 7 */
+  vt[7].fn((int)&iRam80018060 + vt[7].adj, 0);
   return;
 }
