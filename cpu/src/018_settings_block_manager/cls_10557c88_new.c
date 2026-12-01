@@ -11,17 +11,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_10557c88_new(uint32_t *param_1)
+uint32_t * cls_10557c88_new(uint32_t *obj)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x14), param_1 != (uint32_t *)0x0)) {
-    cls_1059e478_new(param_1);
-    *param_1 = (uint32_t)&DAT_10557c88/*ROM*/;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    *(uint8_t *)(param_1 + 4) = 1;
+  if ((obj != 0) ||
+     (obj = (uint32_t *)heap_alloc((void *)0x14), obj != 0)) {
+    cls_1059e478_new(obj);
+    *obj = (uint32_t)&DAT_10557c88/*ROM*/;
+    obj[1] = 0;
+    obj[2] = 0;
+    obj[3] = 0;
+    ((uint8_t *)obj)[16] = 1;
   }
-  return param_1;
+  return obj;
 }

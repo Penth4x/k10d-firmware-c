@@ -11,15 +11,15 @@
 void init_state_and_notify_zero(void)
 
 {
-  int iVar1;
-  
+  uint32_t *singleton_obj;
+
   if (_DAT_8000439c/*SDRAM*/ == 0) {
-    iVar1 = get_or_create_singleton_104ce316();
-    _DAT_8000439c/*SDRAM*/ = *(int *)(iVar1 + 4);
+    singleton_obj = (uint32_t *)get_or_create_singleton_104ce316();
+    _DAT_8000439c/*SDRAM*/ = singleton_obj[1]; /* word at offset 4 of the singleton */
   }
   if (iRam80018088 == 0) {
-    wait_flg_obj((void *)0x80018088/*SDRAM*/,0);
+    wait_flg_obj((void *)0x80018088/*SDRAM*/, 0);
   }
-  copy_word_from_struct_at_offset_0x14((void *)0x800158d4/*SDRAM*/,0);
+  copy_word_from_struct_at_offset_0x14((void *)0x800158d4/*SDRAM*/, 0);
   return;
 }

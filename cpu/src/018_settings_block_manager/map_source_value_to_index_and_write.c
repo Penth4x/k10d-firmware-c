@@ -17,45 +17,45 @@
 #include "globals.h"
 #include "funcs.h"
 
-void map_source_value_to_index_and_write(cls_10557c18 *param_1)
+void map_source_value_to_index_and_write(cls_10557c18 *obj)
 
 {
-  char cVar2;
-  int iVar1;
-  uint8_t *puVar3;
-  int iVar4;
-  
-  puVar3 = &param_1->field_0x14;
-  cVar2 = read_byte_at_offset_0x1d((int)puVar3);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar3,1);
+  uint8_t flag_byte;
+  int source_code;
+  uint32_t *field_ptr;
+  int select_idx;
+
+  field_ptr = &obj->field_0x14;
+  flag_byte = read_byte_at_offset_0x1d((int)field_ptr);
+  if (flag_byte != 0) {
+    dispatch_object_state_update_10491fb2((int)field_ptr, 1);
   }
-  iVar4 = iRam800043a4;
+  select_idx = iRam800043a4;
   if (iRam800043a4 == 0) {
-    iVar1 = read_field_from_param_offset(param_1);
-    if (iVar1 == 2) {
-      iVar4 = 0;
+    source_code = read_field_from_param_offset(obj);
+    if (source_code == 2) {
+      select_idx = 0;
     }
-    else if (iVar1 == 6) {
-      iVar4 = 1;
+    else if (source_code == 6) {
+      select_idx = 1;
     }
-    else if (iVar1 == 3) {
-      iVar4 = 2;
+    else if (source_code == 3) {
+      select_idx = 2;
     }
-    else if (iVar1 == 5) {
-      iVar4 = 3;
+    else if (source_code == 5) {
+      select_idx = 3;
     }
     else {
-      iVar4 = 3;
-      if (iVar1 == 4) {
-        iVar4 = 4;
+      select_idx = 3;
+      if (source_code == 4) {
+        select_idx = 4;
       }
     }
   }
-  reset_and_select_one_of_six_objects((int)(puVar3),(uint32_t)(iVar4));
-  cVar2 = read_byte_at_offset_0x1d((int)puVar3);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar3,0);
+  reset_and_select_one_of_six_objects((int)field_ptr, (uint32_t)select_idx);
+  flag_byte = read_byte_at_offset_0x1d((int)field_ptr);
+  if (flag_byte != 0) {
+    dispatch_object_state_update_10491fb2((int)field_ptr, 0);
   }
   return;
 }

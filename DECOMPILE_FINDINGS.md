@@ -2185,3 +2185,9 @@ The original is a single `ret` (0x9720) with no delay slot, no memory accesses, 
 
 ## call_single_helper_1036b158  (`cpu/src/018_settings_block_manager/call_single_helper_1036b158.c`)
 - [none] original prologue/epilogue save the **status register** `sr1` across the callee (`st sr1,@-r15` / `ld @r15+,sr1` @ 0x1036b158/0x1036b15c) whereas the fcc recompilation of the C saves the **return-address register** `rp` (`ST RP,@-SP` / `LD @SP+,RP`) -> the decompiler cannot express a `sr1` save/restore in C, so the recompiled wrapper preserves a different architectural register across `empty_stub_1036b26c`; the call target, zero-argument arity, and fall-through `ret` all match, so this is a compiler-level status-register artifact rather than a listed B-NN data/control divergence.
+
+## invoke_virtual_slot_10_1036b182  (`cpu/src/018_settings_block_manager/invoke_virtual_slot_10_1036b182.c`)
+- [B-12] vtable this-adjustment is 16-bit but typed 32-bit: `&obj->field_0x14 + adj` performs `uint32_t*` arithmetic (×4 scale) @ C `&param_1->field_0x14 + ...[8].adj` vs asm `addn r1,r12` (raw byte add, no multiply) -> fcc emits `LSL #2, R0` absent from original; every MI dispatch lands at wrong `this`.
+
+## invoke_virtual_slot_3_1036b1a4  (`cpu/src/018_settings_block_manager/invoke_virtual_slot_3_1036b1a4.c`)
+- [B-9] pointer-arithmetic scaling on this-adjustment: `&obj->field_0x14 + …[12].adj` (uint32_t* + int → byte offset ×4) @ C `&obj->field_0x14 + ((vtbl_entry*)…)[12].adj` vs asm `addn r4,r12` (r12 = r4+0x14) then `addn r1,r12` (r12 = r12 + r1, raw byte add, no shift) → fcc emits `LSL #2,R0` (multiplies adj by 4) before the add, so the recomputed this-pointer is off by 3×adj bytes whenever adj ≠ 0

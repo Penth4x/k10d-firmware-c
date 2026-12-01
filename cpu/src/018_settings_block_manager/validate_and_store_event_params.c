@@ -10,18 +10,18 @@
     */
 /* WARNING: Type propagation algorithm not settling */
 
-uint32_t validate_and_store_event_params(cls_10599c24 *param_1,int param_2,int param_3)
+uint32_t validate_and_store_event_params(cls_10599c24 *event_rec, int event_id, int sub_id)
 
 {
-  param_1->field_0x4 = param_2;
-  if (0x16 < param_2 - 0xc0001U) {
-    param_1->field_0x8 = param_3;
+  event_rec->field_0x4 = event_id;
+  if (0x16 < event_id - 0xc0001U) {
+    event_rec->field_0x8 = sub_id;
     return 0;
   }
-  param_1->field_0x8 = param_3;
-  switch(param_2) {
+  event_rec->field_0x8 = sub_id;
+  switch(event_id) {
   case 0xc0001:
-    if ((param_3 == 0) || (param_3 == 1)) goto LAB_1036b6d2;
+    if ((sub_id == 0) || (sub_id == 1)) goto LAB_1036b6d2;
     goto joined_r0x1036b6c6;
   case 0xc0002:
     break;
@@ -46,20 +46,20 @@ uint32_t validate_and_store_event_params(cls_10599c24 *param_1,int param_2,int p
   case 0xc000c:
     goto joined_r0x1036b6be;
   case 0xc000d:
-    if ((param_3 == 0) || (param_3 == 1)) goto LAB_1036b6d2;
+    if ((sub_id == 0) || (sub_id == 1)) goto LAB_1036b6d2;
     goto joined_r0x1036b5f8;
   case 0xc000e:
-    if (param_3 == 0) goto LAB_1036b6d2;
+    if (sub_id == 0) goto LAB_1036b6d2;
     goto joined_r0x1036b5f4;
   case 0xc000f:
     goto joined_r0x1036b5f0;
   case 0xc0010:
 joined_r0x1036b5f0:
-    if (param_3 != 0) {
+    if (sub_id != 0) {
 joined_r0x1036b5f4:
-      if (param_3 != 1) {
+      if (sub_id != 1) {
 joined_r0x1036b5f8:
-        if ((param_3 != 2) && ((param_3 != 3 && (param_3 != 0xb)))) {
+        if ((sub_id != 2) && ((sub_id != 3 && (sub_id != 0xb)))) {
           return 0;
         }
       }
@@ -77,21 +77,21 @@ joined_r0x1036b5f8:
     goto joined_r0x1036b6be;
   case 0xc0016:
 joined_r0x1036b692:
-    if (((((param_3 != 0) && (param_3 != 1)) && (param_3 != 2)) &&
-        ((param_3 != 3 && (param_3 != 4)))) && ((param_3 != 5 && (param_3 != 10)))) {
+    if (((((sub_id != 0) && (sub_id != 1)) && (sub_id != 2)) &&
+        ((sub_id != 3 && (sub_id != 4)))) && ((sub_id != 5 && (sub_id != 10)))) {
       return 0;
     }
     goto LAB_1036b6d2;
   case 0xc0017:
 joined_r0x1036b6be:
-    if (param_3 == 0) goto LAB_1036b6d2;
+    if (sub_id == 0) goto LAB_1036b6d2;
     goto joined_r0x1036b6c2;
   }
-  if (param_3 != 0) {
+  if (sub_id != 0) {
 joined_r0x1036b6c2:
-    if (param_3 != 1) {
+    if (sub_id != 1) {
 joined_r0x1036b6c6:
-      if ((param_3 != 2) && (param_3 != 3)) {
+      if ((sub_id != 2) && (sub_id != 3)) {
         return 0;
       }
     }

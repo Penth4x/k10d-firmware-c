@@ -16,10 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_two_calls(void *param_1)
+void init_object_with_two_calls(cls_10557c18 *obj)
 
 {
   call_helper_on_struct_field_1036c46c();
-  call_helper_on_struct_field_1036c41a(param_1,(void *)((int)param_1 + 0x14),1);
+  call_helper_on_struct_field_1036c41a(obj, &obj->field_0x14, 1);
   return;
 }

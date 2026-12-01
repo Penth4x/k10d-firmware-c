@@ -15,9 +15,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void call_single_argument_helper_1036bd60(uint32_t param_x0, uint32_t param_x1)
+void call_single_argument_helper_1036bd60(uint32_t unused_obj, uint32_t field_value)
 
 {
-  update_object_field_and_notify_104c4824(_DAT_8000439c/*SDRAM*/, param_x1);
+  update_object_field_and_notify_104c4824(_DAT_8000439c/*SDRAM*/, field_value);
   return;
 }
