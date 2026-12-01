@@ -13,9 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_with_zero_arg_1036ef66(int *param_1)
+void call_helper_with_zero_arg_1036ef66(cls_10557f3c *obj)
 
 {
-  handle_object_state_transition(param_1,0);
+  // Forward the object (r4, untouched) as the 1st arg; 0 is the 2nd arg (r5, set in the call's delay slot).
+  handle_object_state_transition((int *)obj, 0);
   return;
 }

@@ -18,21 +18,20 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void poll_flag_and_dispatch_1036eda4(cls_10557f3c *param_1)
+void poll_flag_and_dispatch_1036eda4(cls_10557f3c *sr_ctrl)
 
 {
-  uint32_t *puVar1;
-  uintptr_t sp;
-  uint uStack_c;
-  
-  uStack_c = 0;
+  uint32_t *flg_ptr;
+  uint wai_result;
+
+  wai_result = 0;
   do {
     do {
-      puVar1 = &param_1->field_0xbc;
-      set_flg_obj(puVar1, 0x2);
-      eventflag_wai_flg(puVar1,1,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar1,uStack_c);
-    } while ((uStack_c & 1) == 0);
-    init_three_buffer_slots((int)(param_1));
-  } while( true );
+      flg_ptr = &sr_ctrl->field_0xbc;
+      set_flg_obj(flg_ptr, 0x2);
+      eventflag_wai_flg(flg_ptr, 1, &wai_result, _DAT_105a2af0 /* ROM wait-mode constant */);
+      eventflag_clr_flg(flg_ptr, wai_result);
+    } while ((wai_result & 1) == 0);
+    init_three_buffer_slots((int)(sr_ctrl));
+  } while (true);
 }

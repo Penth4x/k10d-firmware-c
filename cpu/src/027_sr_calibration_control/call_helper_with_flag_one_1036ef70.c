@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_with_flag_one_1036ef70(int *param_1)
+void call_helper_with_flag_one_1036ef70(cls_10557f3c *self)
 
 {
-  handle_object_state_transition(param_1,1);
+  handle_object_state_transition((int *)self,1);
   return;
 }

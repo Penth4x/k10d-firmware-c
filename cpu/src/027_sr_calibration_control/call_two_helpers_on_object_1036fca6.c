@@ -14,10 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_on_object_1036fca6(void *param_1)
+void call_two_helpers_on_object_1036fca6(cls_10557f3c *obj)
 
 {
-  apply_mode_state_to_object_group((int)param_1 + 0x30,3);
-  update_object_state_and_data((int)param_1);
+  apply_mode_state_to_object_group((int)&obj->field_0x30, 3);
+  update_object_state_and_data((int)obj);
   return;
 }

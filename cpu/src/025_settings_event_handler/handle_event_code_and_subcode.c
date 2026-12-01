@@ -8,49 +8,48 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void handle_event_code_and_subcode(cls_10557f3c *param_1,int *param_2)
-
+void handle_event_code_and_subcode(cls_10557f3c *obj, int *event_pair)
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  
-  iVar1 = *param_2;
-  if ((iVar1 != 1) && (iVar1 != 2)) {
-    if (iVar1 == 4) {
-      uVar2 = param_2[1];
-      uVar3 = _DAT_105bb5f4/*ROM*/;
-      if (uVar2 != 7) {
-        if (uVar2 < 8) {
-          if (((uVar2 != 0) && (uVar2 != 1)) && (uVar2 != 3)) {
+  int event_code;
+  uint subcode;
+  uint32_t rom_data_ptr;
+
+  event_code = *event_pair;
+  if ((event_code != 1) && (event_code != 2)) {
+    if (event_code == 4) {
+      subcode = event_pair[1];
+      rom_data_ptr = _DAT_105bb5f4/*ROM*/;
+      if (subcode != 7) {
+        if (subcode < 8) {
+          if (((subcode != 0) && (subcode != 1)) && (subcode != 3)) {
             return;
           }
         }
-        else if (uVar2 != 10) {
-          if (uVar2 == 0xd) {
-            param_1->field_0xc6 = 1;
+        else if (subcode != 10) {
+          if (subcode == 0xd) {
+            obj->field_0xc6 = 1;
             return;
           }
-          if (uVar2 == 0xe) {
-            param_1->field_0xc5 = 1;
+          if (subcode == 0xe) {
+            obj->field_0xc5 = 1;
             return;
           }
-          if (uVar2 != 0x29) {
+          if (subcode != 0x29) {
             return;
           }
           if (DAT_800043a1/*SDRAM*/ != '\0') {
-            uVar3 = _DAT_105bb5f8/*ROM*/;
+            rom_data_ptr = _DAT_105bb5f8/*ROM*/;
           }
         }
       }
-      forward_param_to_global_offset(param_1,uVar3);
+      forward_param_to_global_offset(obj, rom_data_ptr);
     }
-    else if (iVar1 == 5) {
-      if (param_2[1] == 0xe) {
-        param_1->field_0xc5 = 0;
+    else if (event_code == 5) {
+      if (event_pair[1] == 0xe) {
+        obj->field_0xc5 = 0;
       }
-      else if (param_2[1] == 0xd) {
-        param_1->field_0xc6 = 0;
+      else if (event_pair[1] == 0xd) {
+        obj->field_0xc6 = 0;
       }
     }
   }

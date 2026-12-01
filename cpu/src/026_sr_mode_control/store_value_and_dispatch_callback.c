@@ -6,13 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_value_and_dispatch_callback(int param_1,uint32_t param_2)
-
+void store_value_and_dispatch_callback(cls_10557f3c *obj, uint32_t value)
 {
-  uint8_t uVar1;
-  
-  *(uint32_t *)(param_1 + 0xb0) = param_2;
-  uVar1 = (*(code *)0x1036ff30/*ROM*/)();
-  set_setting_0x70((int *)(0x800158d4/*SDRAM*/),(uint32_t)(uVar1));
+  uint8_t status_byte;
+
+  obj->field_0xb0 = value;
+  status_byte = (*(code *)0x1036ff30/*ROM*/)();
+  set_setting_0x70((int *)(0x800158d4/*SDRAM*/), (uint32_t)(status_byte));
   return;
 }

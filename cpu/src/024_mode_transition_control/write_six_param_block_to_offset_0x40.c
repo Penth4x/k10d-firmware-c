@@ -17,30 +17,39 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_six_param_block_to_offset_0x40(void *param_1)
+void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
 
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint32_t uVar4;
-  uintptr_t sp;
-  uint8_t *puVar5;
-  uint8_t auStack_38 [8];
-  uint32_t auStack_18 [4];
-  
-  puVar5 = auStack_38;
-  copy_two_words_from_param2((int)auStack_18,-0x7ffea510);
-  uVar1 = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-  uVar2 = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-  uVar3 = return_first_word_1045c514(auStack_18);
-  uVar4 = read_struct_field_at_offset_4(auStack_18);
-  *(short *)(puVar5 + 2) = (short)uVar4;
-  *(uint16_t *)(puVar5 + 6) = 100;
-  dispatch_six_param_object_ops((void *)((int)param_1 + 0x40),uVar1 & 0xffff,uVar2 & 0xffff,uVar3 & 0xffff,
-               *(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6));
-  uVar4 = map_mode_state_pair(param_1);
-  set_field_and_call_handler((void *)((int)param_1 + 0x40),uVar4);
-  free_heap_if_flagged_1045c402(auStack_18,2);
-  return;
+  uint first_word_sram;
+  uint field4_sram;
+  uint first_word_buf;
+  uint field4_buf;
+  uint8_t scratch_buf[8];
+  uint8_t *scratch;
+
+  scratch = scratch_buf;
+
+  /* B-14: original passes (mode_obj - 16) as the buffer pointer, not a stack local. */
+  copy_two_words_from_param2((int)((uint8_t *)mode_obj - 16), 0x80015af0);
+
+  first_word_sram = return_first_word_1045c514((uint32_t *)0x80018058);
+  field4_sram     = read_struct_field_at_offset_4((void *)0x80018058);
+  first_word_buf  = return_first_word_1045c514((uint32_t *)((uint8_t *)mode_obj - 16));
+  field4_buf      = read_struct_field_at_offset_4((void *)((uint8_t *)mode_obj - 16));
+
+  /* Halfword stores to the arg-passing scratch; callee reads them back via lduh. */
+  *(short *)(scratch + 2) = (short)field4_buf;
+  *(uint16_t *)(scratch + 6) = 100;
+
+  dispatch_six_param_object_ops(
+      (void *)&mode_obj->field_0x40,
+      first_word_sram & 0xffff,
+      field4_sram     & 0xffff,
+      first_word_buf  & 0xffff,
+      *(uint16_t *)(scratch + 2),
+      *(uint16_t *)(scratch + 6));
+
+  field4_buf = map_mode_state_pair(mode_obj);
+  set_field_and_call_handler((void *)&mode_obj->field_0x40, field4_buf);
+  free_heap_if_flagged_1045c402((void *)((uint8_t *)mode_obj - 16), 2);
 }

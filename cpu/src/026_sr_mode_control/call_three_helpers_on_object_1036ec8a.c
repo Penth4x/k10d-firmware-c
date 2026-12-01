@@ -14,11 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_three_helpers_on_object_1036ec8a(cls_10557f3c *param_1)
+void call_three_helpers_on_object_1036ec8a(cls_10557f3c *obj)
 
 {
-  set_flag_and_call_two_helpers_1037030c((int)param_1);
-  dispatch_event_with_state_check_1036f384(param_1,0);
-  empty_stub_1036f304((int)param_1);
+  set_flag_and_call_two_helpers_1037030c((int)obj);
+  dispatch_event_with_state_check_1036f384(obj, 0);
+  empty_stub_1036f304((int)obj);
   return;
 }

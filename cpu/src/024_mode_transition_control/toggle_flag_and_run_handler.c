@@ -15,22 +15,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-void toggle_flag_and_run_handler(cls_10557ecc *param_1)
+void toggle_flag_and_run_handler(cls_10557ecc *obj)
 
 {
-  char cVar2;
-  uint32_t uVar1;
-  
-  cVar2 = read_byte_at_offset_0x1d(*(int *)&param_1->field_0x14);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2(*(int *)&param_1->field_0x14,1);
+  uint32_t state;
+  uint32_t mode_state;
+
+  state = read_byte_at_offset_0x1d(obj->field_0x14);
+  if (state != 0) {
+    dispatch_object_state_update_10491fb2(obj->field_0x14, 1);
   }
-  uVar1 = map_mode_state_pair(param_1);
-  register_and_select_menu_item_1038d2ac((int)(&param_1->field_0x18),(int)(uVar1));
-  read_two_shorts_from_buffer((int)param_1);
-  cVar2 = read_byte_at_offset_0x1d(*(int *)&param_1->field_0x14);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2(*(int *)&param_1->field_0x14,0);
+  mode_state = map_mode_state_pair(obj);
+  register_and_select_menu_item_1038d2ac((int)&obj->field_0x18, (int)mode_state);
+  read_two_shorts_from_buffer((int)obj);
+  state = read_byte_at_offset_0x1d(obj->field_0x14);
+  if (state != 0) {
+    dispatch_object_state_update_10491fb2(obj->field_0x14, 0);
   }
   return;
 }
