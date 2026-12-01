@@ -571,21 +571,21 @@ void invoke_virtual_slot_two_on_four_objects_1036b766(void);
 void init_and_register_object_pair(void);
 void store_result_in_global_1036b8b0(void);
 void store_result_to_global(void);
-void forward_param_to_helper_1036b8fe(uint32_t param_1);
+void forward_param_to_helper_1036b8fe(uint32_t param);
 void call_single_helper_with_global(void);
 uint32_t dispatch_event_with_payload_1036b92c(void *param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5,
             uint32_t param_6,uint32_t param_7,uint32_t param_8,uint8_t param_9);
-uint32_t dispatch_event_and_return_field(void *param_1,uint32_t param_2);
+uint32_t dispatch_event_and_return_field(void *obj, uint32_t event_id);
 uint32_t read_field_at_offset_eight_1036ba06(void *param_1,uint32_t param_2);
-uint32_t dispatch_three_params_and_return_offset(void *param_1,uint32_t param_2,uint32_t param_3);
+uint32_t dispatch_three_params_and_return_offset(void *obj, uint32_t id_lo, uint32_t id_hi);
 uint32_t process_event_and_return_field_1036babe(void *param_1,uint32_t param_2);
 uint32_t read_field_from_param_offset(void *param_1);
 uint32_t process_event_and_return_field_1036bb6e(void *param_1,uint32_t param_2);
-uint32_t dispatch_event_and_return_offset(void *param_1,void *param_2,uint32_t param_3);
-uint32_t init_sram_block_and_store_param(void *param_1);
+uint32_t dispatch_event_and_return_offset(uint32_t *event_obj, void *result_ptr, uint32_t dispatch_mode);
+uint32_t init_sram_block_and_store_param(void *obj);
 uint32_t process_event_and_return_field_1036bc82(void *param_1,uint32_t param_2,void *param_3);
 uint32_t dispatch_event_with_buffer_lock(void *param_1,uint32_t param_2,void *param_3);
-void forward_two_args_to_helper_1036bd4a(void *param_1,uint32_t param_2);
+void forward_two_args_to_helper_1036bd4a(void *ignored_ctx, uint32_t value);
 void call_single_argument_helper_1036bd60(uint32_t unused_obj, uint32_t field_value);
 uint32_t allocate_and_init_buffer_1036bd76(void *param_1,uint32_t param_2,void *param_3);
 uint32_t process_buffer_and_return_field(void *param_1,uint32_t param_2);
@@ -598,7 +598,7 @@ void init_struct_and_call_handler_1036bfc0(int param_1,uint16_t param_2,uint8_t 
 uint32_t process_buffer_and_return_offset_1036c00a(void *param_1,uint32_t param_2);
 void invoke_callback_at_8000439c(void);
 uint32_t register_and_activate_event(int param_1);
-uint32_t get_sram_field_at_offset_0x3c(uint32_t param_x0);
+uint32_t get_sram_field_at_offset_0x3c(uint32_t unused_obj);
 int lookup_and_copy_result(void *param_1,uint32_t *param_2);
 uint32_t call_handler_with_two_args(void *param_1,int param_2,uint32_t param_3,int param_4,int param_5);
 uint32_t pack_and_forward_event_params(int param_1,uint32_t param_2,void *param_3,uint32_t param_4,int param_5,int param_6
@@ -607,7 +607,7 @@ void init_struct_and_call_handler_1036c1fe(int param_1,uint32_t param_2,uint32_t
                  uint32_t param_5,uint32_t param_6,uint8_t param_7);
 uint32_t forward_params_to_helper_1036c258(void *param_1,uint32_t param_2,int param_3,uint32_t param_4,uint32_t param_5,
             uint8_t param_6);
-void init_object_with_size_and_callback(void *param_1,uint32_t param_2);
+void init_object_with_size_and_callback(cls_10558104 *obj, uint32_t size);
 uint32_t dispatch_seven_param_call(void *param_1,uint32_t param_2,uint32_t param_3,void *param_4,uint32_t param_5,
             uint32_t param_6,uint32_t param_7);
 void invoke_virtual_slot_15_1036c39a(void);

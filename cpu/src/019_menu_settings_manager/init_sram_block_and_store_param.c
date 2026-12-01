@@ -16,12 +16,15 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t init_sram_block_and_store_param(void *param_1)
+uint32_t init_sram_block_and_store_param(void *obj)
 
 {
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x100));
-  init_object_with_three_fields_104c475e(_DAT_8000439c/*SDRAM*/,(int)param_1);
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/,0x100,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x100));
-  return *(uint32_t *)((int)param_1 + 8);
+  uint32_t field_0x08;
+
+  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/), (uint)(0x100));
+  init_object_with_three_fields_104c475e(_DAT_8000439c/*SDRAM*/, (int)obj);
+  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/, 0x100, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
+  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/), (uint)(0x100));
+  field_0x08 = *(uint32_t *)((int)obj + 8); /* word at offset 8 of the context object */
+  return field_0x08;
 }

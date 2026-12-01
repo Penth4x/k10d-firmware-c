@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void forward_param_to_helper_1036b8fe(uint32_t param_1)
+void forward_param_to_helper_1036b8fe(uint32_t param)
 
 {
-  call_subroutine_on_field_0x48(_DAT_8000439c/*SDRAM*/,param_1);
+  uint32_t obj_ptr = _DAT_8000439c; /* SDRAM: global object pointer */
+  call_subroutine_on_field_0x48(obj_ptr, param);
   return;
 }

@@ -19,6 +19,6 @@
 void call_single_helper_with_global(void)
 
 {
-  call_helper_on_field_0x48(_DAT_8000439c/*SDRAM*/);
-  return;
+  /* Pass the word stored at 0x8000439c (SDRAM) as the helper's sole argument. */
+  call_helper_on_field_0x48(_DAT_8000439c);
 }

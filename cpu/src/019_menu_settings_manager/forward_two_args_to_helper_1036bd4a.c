@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void forward_two_args_to_helper_1036bd4a(void *param_1,uint32_t param_2)
-
+void forward_two_args_to_helper_1036bd4a(void *ignored_ctx, uint32_t value)
 {
-  call_helper_with_struct_field_104c4800(_DAT_8000439c/*SDRAM*/,param_2);
+  /* ignored_ctx is not forwarded; the SDRAM word at 0x8000439c is loaded into
+     the first-arg slot and passed to the helper along with value */
+  call_helper_with_struct_field_104c4800(_DAT_8000439c/*SDRAM*/, value);
   return;
 }

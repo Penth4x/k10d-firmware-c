@@ -16,12 +16,12 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t dispatch_three_params_and_return_offset(void *param_1,uint32_t param_2,uint32_t param_3)
+uint32_t dispatch_three_params_and_return_offset(void *obj, uint32_t id_lo, uint32_t id_hi)
 
 {
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(8));
-  init_object_with_two_ids_104c4668(_DAT_8000439c/*SDRAM*/,param_1,param_2,param_3);
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/,8,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(8));
-  return *(uint32_t *)((int)param_1 + 8);
+  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/), 8u);
+  init_object_with_two_ids_104c4668(_DAT_8000439c/*SDRAM*/, obj, id_lo, id_hi);
+  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/, 8, (uint32_t *)0, _DAT_105a2af0/*ROM*/);
+  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/), 8u);
+  return *(uint32_t *)((int)obj + 8);
 }

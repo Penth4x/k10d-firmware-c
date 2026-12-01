@@ -8,11 +8,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void init_object_with_size_and_callback(void *param_1,uint32_t param_2)
+void init_object_with_size_and_callback(cls_10558104 *obj, uint32_t size)
 
 {
-  *(uint32_t *)((int)param_1 + 0xc) = 0x200000;
-  eventflag_clr_flg((void *)0x80018088/*SDRAM*/,0x200000);
-  init_object_with_three_fields_104c4be6(_DAT_8000439c/*SDRAM*/,param_1,param_2);
+  *(uint32_t *)((uint32_t *)obj + 3) = 0x200000;
+  eventflag_clr_flg((void *)0x80018088/*SDRAM*/, 0x200000);
+  init_object_with_three_fields_104c4be6(_DAT_8000439c/*SDRAM*/, obj, size);
   return;
 }
