@@ -22,25 +22,24 @@
 void update_three_values_in_subobject(cls_10557ba8 *param_1)
 
 {
-  char cVar2;
-  uint32_t uVar1;
-  uint8_t *puVar3;
-  
-  puVar3 = &param_1->field_0x14;
-  cVar2 = read_byte_at_offset_0x1d((int)puVar3);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar3,1);
+  uint8_t flag;
+  uint32_t value;
+  uint8_t *sub_obj = &param_1->field_0x14;
+
+  flag = read_byte_at_offset_0x1d((int)sub_obj);
+  if (flag != 0) {
+    dispatch_object_state_update_10491fb2((int)sub_obj, 1);
   }
-  uVar1 = test_low_two_bits_of_helper(param_1);
-  register_menu_item_and_invoke_slot_10387f8c((int)(puVar3),(uint32_t)(uVar1));
-  uVar1 = test_bits_2_and_3_of_status(param_1);
-  register_menu_item_and_invoke_slot_10387fba((int)(puVar3),(uint32_t)(uVar1));
-  uVar1 = test_low_two_bits_of_helper(param_1);
-  invoke_virtual_method_on_object_10387fe8((int)(puVar3),(uint32_t)(uVar1));
+  value = test_low_two_bits_of_helper(param_1);
+  register_menu_item_and_invoke_slot_10387f8c((int)sub_obj, value);
+  value = test_bits_2_and_3_of_status(param_1);
+  register_menu_item_and_invoke_slot_10387fba((int)sub_obj, value);
+  value = test_low_two_bits_of_helper(param_1);
+  invoke_virtual_method_on_object_10387fe8((int)sub_obj, value);
   read_two_shorts_and_store_1036af70(param_1);
-  cVar2 = read_byte_at_offset_0x1d((int)puVar3);
-  if (cVar2 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar3,0);
+  flag = read_byte_at_offset_0x1d((int)sub_obj);
+  if (flag != 0) {
+    dispatch_object_state_update_10491fb2((int)sub_obj, 0);
   }
   return;
 }

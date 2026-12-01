@@ -6,11 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool test_bits_2_and_3_of_status(void *param_1)
+bool test_bits_2_and_3_of_status(cls_10557ba8 *self)
 
 {
-  uint uVar1;
-  
-  uVar1 = init_sram_block_and_store_param(param_1);
-  return (uVar1 & 0xc) != 0;
+  uint status;
+
+  status = init_sram_block_and_store_param(self);
+  return (status & 0xc) != 0;
 }

@@ -2168,3 +2168,20 @@ The C matches the machine code exactly: one 32-bit load of `*(obj + 0x2ac)` (asm
 - none
 
 The original is a single `ret` (0x9720) with no delay slot, no memory accesses, and no side effects; the decompiled C (`return;` with an unused parameter) and the fcc output (`RET`) are exact matches. The parameter is never read, so its declared type cannot diverge from the machine code.
+
+## invoke_virtual_slot_7_1036ab44  (`cpu/src/016_settings_menu_init/invoke_virtual_slot_7_1036ab44.c`)
+- [B-12] vtable this-adjustment is 16-bit, typed 32-bit @ `&obj->field_0x14 + vt[7].adj` (pointer arithmetic on `uint32_t*` scales by 4) vs `addn r1,r12` (raw byte-add of `extsh`'d 16-bit adj, no scaling) -> fcc emits extra `LSL #2,R0` absent in original; the this-pointer passed to the callee is wrong by a factor of 4
+
+## read_two_shorts_and_store_1036af70  (`cpu/src/016_settings_menu_init/read_two_shorts_and_store_1036af70.c`)
+- [none] The decompiled C faithfully represents the original machine code. All data operations (global loads from 0x80015d24/28/2c, halfword stores at buffer+0x14 and buffer+0x16, the `ldub` of DAT_80015f14, the `extsb` sign-extension of 0xe8→-24, and the `param_1+0x14` offset) match the disassembly. The buffer base differs in absolute frame offset (FP−32 original vs FP−24 fcc) but all relative field offsets are identical, and the frame is private scratch — benign. The `r5` argument to `copy_two_words_from_param2` (0x80015d04) is not explicitly loaded in the original before the first call (it is a caller-saved scratch register), but the fcc output and the decompiled C both materialize it as a constant, which is the correct interpretation of the data flow. No B-NN class hit.
+
+## write_four_values_and_interval  (`cpu/src/016_settings_menu_init/write_four_values_and_interval.c`)
+- [B-3] 1st arg to `copy_two_words_from_param2` is wrong: C passes a local stack address (`(int)auStack_18`) but the original passes `param_1 - 0x10` (asm: `addn2 #-16,r4` then `call:d @r12` with r4 = param_1−16). The 2nd arg (0x80015af0) is correct in both.
+- [B-3] 1st arg to `free_heap_if_flagged_1045c402` is wrong: C passes `auStack_18` (local) but the original passes `param_1` (asm: `mov r8,r4` before the call, where r8 = param_1 saved at entry). The 2nd arg (2) is correct.
+- [type] opaque object `param_1`: field at 0x3c dereferenced (passed as pointer to `dispatch_six_param_object_ops` and `transform_and_store_value`) — retype to `cls_10557ba8 *` and use `&obj->field_0x3c`.
+
+## dispatch_event_by_two_codes  (`cpu/src/017_settings_parser/dispatch_event_by_two_codes.c`)
+- [type] opaque object `param_2`: fields at offsets 0x0 (word) and 0x4 (word) dereferenced but no struct type; the caller `dispatch_event_by_two_codes(cls_10557c18 *param_1, int *param_2)` passes a bare `int *` — the two-word pair (event code + sub-code) is the actual event descriptor. Recover by defining a small struct (e.g. `typedef struct { uint32_t code; uint32_t sub_code; } event_pair_t;`) and retyping the parameter to `event_pair_t *` in the caller's prototype; this de-soups every function that reads `param_2[0]` / `param_2[1]`.
+
+## call_single_helper_1036b158  (`cpu/src/018_settings_block_manager/call_single_helper_1036b158.c`)
+- [none] original prologue/epilogue save the **status register** `sr1` across the callee (`st sr1,@-r15` / `ld @r15+,sr1` @ 0x1036b158/0x1036b15c) whereas the fcc recompilation of the C saves the **return-address register** `rp` (`ST RP,@-SP` / `LD @SP+,RP`) -> the decompiler cannot express a `sr1` save/restore in C, so the recompiled wrapper preserves a different architectural register across `empty_stub_1036b26c`; the call target, zero-argument arity, and fall-through `ret` all match, so this is a compiler-level status-register artifact rather than a listed B-NN data/control divergence.

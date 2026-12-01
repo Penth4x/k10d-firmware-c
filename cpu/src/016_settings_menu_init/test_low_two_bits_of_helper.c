@@ -6,11 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool test_low_two_bits_of_helper(void *param_1)
+bool test_low_two_bits_of_helper(cls_10557ba8 *self)
 
 {
-  uint uVar1;
-  
-  uVar1 = init_sram_block_and_store_param(param_1);
-  return (uVar1 & 3) != 0;
+  uint32_t sram_result;
+
+  sram_result = init_sram_block_and_store_param(self);
+  return (sram_result & 3) != 0;
 }

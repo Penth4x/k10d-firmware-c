@@ -16,23 +16,24 @@ void read_two_shorts_and_store_1036af70(void *param_1)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint16_t uStack_14;
-  } _cfg_20;
-  uint32_t uVar1;
-  uintptr_t sp;
-  uint32_t auStack_28 [2];
-  uint16_t uStack_12;
-  
-  _cfg_20.uStack_20 = _DAT_80015d24/*SDRAM*/;
-  _cfg_20.uStack_1c = _DAT_80015d28/*SDRAM*/;
-  _cfg_20.uStack_18 = _DAT_80015d2c/*SDRAM*/;
-  copy_two_words_from_param2((int)auStack_28,-0x7ffea2fc);
-  uVar1 = return_first_word_1045c514(auStack_28);
-  _cfg_20.uStack_14 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28,2);
-  copy_two_words_from_param2((int)auStack_28,-0x7ffea2fc);
-  uVar1 = read_struct_field_at_offset_4(auStack_28);
-  uStack_12 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28,2);
-  copy_menu_item_and_register_10387f26((cls_105595a8 *)((int)param_1 + 0x14),(uint)DAT_80015f14/*SDRAM*/,&_cfg_20.uStack_20);
+  } cfg_block;
+  uint32_t word_val;
+  uint32_t scratch_buf[2];
+  uint16_t second_short;
+
+  cfg_block.uStack_20 = _DAT_80015d24/*SDRAM*/;
+  cfg_block.uStack_1c = _DAT_80015d28/*SDRAM*/;
+  cfg_block.uStack_18 = _DAT_80015d2c/*SDRAM*/;
+  copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
+  word_val = return_first_word_1045c514(scratch_buf);
+  cfg_block.uStack_14 = (short)word_val;
+  free_heap_if_flagged_1045c402(scratch_buf, 2);
+  copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
+  word_val = read_struct_field_at_offset_4(scratch_buf);
+  second_short = (short)word_val;
+  free_heap_if_flagged_1045c402(scratch_buf, 2);
+  copy_menu_item_and_register_10387f26((cls_105595a8 *)((int)param_1 + 0x14),
+                                       (uint)DAT_80015f14/*SDRAM*/,
+                                       &cfg_block.uStack_20);
   return;
 }

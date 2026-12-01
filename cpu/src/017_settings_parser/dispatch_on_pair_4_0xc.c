@@ -15,11 +15,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-cls_10557c18 * dispatch_on_pair_4_0xc(cls_10557c18 *param_1,int *param_2)
+cls_10557c18 * dispatch_on_pair_4_0xc(cls_10557c18 *obj, int *pair)
 
 {
-  if ((*param_2 == 4) && (param_2[1] == 0xc)) {
-    forward_param_to_global_offset(param_1,_DAT_105bb5ac/*ROM*/);
+  if ((*pair == 4) && (pair[1] == 0xc)) {
+    forward_param_to_global_offset(obj, _DAT_105bb5ac/*ROM*/);
   }
-  return param_1;
+  return obj;
 }

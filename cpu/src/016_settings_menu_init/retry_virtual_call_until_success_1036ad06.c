@@ -6,27 +6,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-int retry_virtual_call_until_success_1036ad06(int param_1,int param_2,uint32_t param_3,int param_4,uint32_t param_5)
+int retry_virtual_call_until_success_1036ad06(cls_10557ba8 *obj,int handler_id,uint32_t handler_arg,int vtbl_obj,uint32_t stack_arg)
 
 {
-  int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  int *piVar3;
-  uint8_t auStack_24 [4];
-  
-  piVar3 = (int *)auStack_24;
-  iVar2 = 0;
+  int result;
+  int retry_count;
+
+  retry_count = 0;
   do {
-    (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].fn)
-              (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].adj + param_4);
-    *piVar3 = param_5;
-    iVar1 = call_handler_with_two_args((void *)param_1,param_2,param_3,param_4,*piVar3);
-    if (iVar1 != 3) break;
-    iVar2 = iVar2 + 1;
-  } while (iVar2 < 5);
-  if (iVar1 == 3) {
-    iVar1 = 0;
+    ((vtbl_entry *)(*(int *)(vtbl_obj + 0x14)))[2].fn(
+        (int)((vtbl_entry *)(*(int *)(vtbl_obj + 0x14)))[2].adj + vtbl_obj);
+    result = call_handler_with_two_args((void *)obj, handler_id, handler_arg, vtbl_obj, stack_arg);
+    if (result != 3) break;
+    retry_count = retry_count + 1;
+  } while (retry_count < 5);
+  if (result == 3) {
+    result = 0;
   }
-  return iVar1;
+  return result;
 }
