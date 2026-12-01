@@ -18,12 +18,12 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t process_event_and_return_field_1036bc82(void *param_1,uint32_t param_2,void *param_3)
+uint32_t process_event_and_return_field_1036bc82(void *obj, uint32_t event_id, void *sub_obj)
 
 {
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x200));
-  init_object_with_two_ids_104c478a(_DAT_8000439c/*SDRAM*/,(int)param_1,((uint16_t)param_2),param_3);
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/,0x200,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x200));
-  return *(uint32_t *)((int)param_1 + 8);
+  eventflag_clr_flg((uint32_t *)0x80018088, 0x200);
+  init_object_with_two_ids_104c478a(_DAT_8000439c, (int)obj, (uint16_t)event_id, sub_obj);
+  eventflag_wai_flg((uint32_t *)0x80018088, 0x200, NULL, _DAT_105a2af0);
+  eventflag_clr_flg((uint32_t *)0x80018088, 0x200);
+  return *(uint32_t *)((int)obj + 8);
 }

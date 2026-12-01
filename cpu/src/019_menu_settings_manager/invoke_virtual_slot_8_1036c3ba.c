@@ -17,6 +17,10 @@
 void invoke_virtual_slot_8_1036c3ba(void)
 
 {
-  (((vtbl_entry*)(iRam80018060))[8].fn)(((vtbl_entry*)(iRam80018060))[8].adj + -0x7ffe7fa0,0);
+  /* vtable base: the object pointer stored at global 0x80018060 */
+  vtbl_entry *vtbl = (vtbl_entry *)iRam80018060;
+  /* Cfront this-adjustment: signed 16-bit offset added to the object's address */
+  int this_adj = (int)vtbl[8].adj + 0x80018060;
+  vtbl[8].fn(this_adj, 0);
   return;
 }

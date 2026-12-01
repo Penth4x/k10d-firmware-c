@@ -18,12 +18,13 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t process_buffer_and_return_field(void *param_1,uint32_t param_2)
+uint32_t process_buffer_and_return_field(cls_105576e0 *event_obj, uint32_t init_param)
 
 {
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x1000));
-  init_object_with_three_params_104c48a6(_DAT_8000439c/*SDRAM*/,param_1,param_2);
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/,0x1000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x1000));
-  return *(uint32_t *)((int)param_1 + 8);
+  eventflag_clr_flg((uint32_t *)0x80018088, 0x1000);
+  init_object_with_three_params_104c48a6(_DAT_8000439c, event_obj, init_param);
+  eventflag_wai_flg((uint32_t *)0x80018088, 0x1000, (uint32_t *)0, _DAT_105a2af0);
+  eventflag_clr_flg((uint32_t *)0x80018088, 0x1000);
+  /* offset 0x8 falls in the _pad_0x4[0x10] region of cls_105576e0; no named field */
+  return *(uint32_t *)((int)event_obj + 8);
 }

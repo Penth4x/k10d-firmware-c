@@ -9,6 +9,6 @@
 void invoke_virtual_slot_9_1036c3f8(void)
 
 {
-  (((vtbl_entry*)(iRam80018060))[9].fn)(((vtbl_entry*)(iRam80018060))[9].adj + -0x7ffe7fa0);
-  return;
+  vtbl_entry *vt = (vtbl_entry *)iRam80018060;
+  vt[9].fn((int)&iRam80018060 + vt[9].adj);
 }

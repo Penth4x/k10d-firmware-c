@@ -17,11 +17,16 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t register_and_activate_event(int param_1)
+uint32_t register_and_activate_event(cls_105579a8 *event_ctx)
 
 {
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/,*(uint32_t *)(param_1 + 0xc),(uint32_t *)0x0,
-               _DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)0x80018088/*SDRAM*/,*(uint32_t *)(param_1 + 0xc));
-  return *(uint32_t *)(param_1 + 8);
+  uint32_t wait_flag_id;
+  uint32_t clr_flag_id;
+
+  wait_flag_id = *(uint32_t *)((int)event_ctx + 0xc);
+  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/, wait_flag_id, (uint32_t *)0,
+                    _DAT_105a2af0/*ROM*/);
+  clr_flag_id = *(uint32_t *)((int)event_ctx + 0xc);
+  eventflag_clr_flg((uint32_t *)0x80018088/*SDRAM*/, clr_flag_id);
+  return *(uint32_t *)((int)event_ctx + 0x8);
 }
