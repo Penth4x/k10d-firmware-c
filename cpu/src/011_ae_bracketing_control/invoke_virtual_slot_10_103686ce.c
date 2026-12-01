@@ -14,10 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_10_103686ce(cls_10557a18 *param_1)
-
+void invoke_virtual_slot_10_103686ce(cls_10557a18 *obj)
 {
-  (((vtbl_entry*)(param_1->field_0x6c))[8].fn)
-            ((int)&param_1->field_0x6c + (int)((vtbl_entry*)(param_1->field_0x6c))[8].adj,0);
-  return;
+  vtbl_entry *vtbl = (vtbl_entry *)obj->field_0x6c;
+  int this_ptr = (int)&obj->field_0x6c + (int)vtbl[8].adj;
+  vtbl[8].fn(this_ptr, 0);
 }

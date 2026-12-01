@@ -14,10 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_7_103686ac(cls_10557a18 *param_1)
+void invoke_virtual_slot_7_103686ac(cls_10557a18 *obj)
 
 {
-  (((vtbl_entry*)(param_1->field_0x6c))[7].fn)
-            ((int)&param_1->field_0x6c + (int)((vtbl_entry*)(param_1->field_0x6c))[7].adj,0);
+  /* Original passes (0x6c + adj) as first arg — the bare offset, not obj+0x6c+adj.
+     See B-12 finding. Preserved faithfully. */
+  (((vtbl_entry *)(obj->field_0x6c))[7].fn)(0x6c + (int)((vtbl_entry *)(obj->field_0x6c))[7].adj, 0);
   return;
 }

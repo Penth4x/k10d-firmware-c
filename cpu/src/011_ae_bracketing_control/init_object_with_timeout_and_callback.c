@@ -17,45 +17,44 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-cls_10557a18 * init_object_with_timeout_and_callback(cls_10557a18 *param_1)
+cls_10557a18 * init_object_with_timeout_and_callback(cls_10557a18 *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  cls_10557a18 *pcVar3;
-  uintptr_t sp;
-  int iStack_c;
-  
-  param_1->field_0x14 = 0;
-  param_1->field_0x15 = 0;
-  param_1->field_0x114 = 0;
-  iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
-  if (iVar1 == 0) {
-    iStack_c = 0;
-    iVar1 = dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
-    if ((iVar1 == 1) && (iStack_c != 0)) {
-      param_1->field_0x16 = *(uint16_t *)(iStack_c + 4);
-      *(uint16_t *)&param_1->field_0x18 = *(uint16_t *)(iStack_c + 6);
-      iVar1 = allocate_dual_buffers_for_object((cls_105aae94 *)&param_1->field_0x118,0,10000);
-      if (iVar1 != 0) {
-        check_and_zero_two_buffers((cls_105aae94 *)&param_1->field_0x118);
-        allocate_and_init_buffer_1036bd76(param_1,0,&param_1->field_0x1c);
-        iVar1 = check_and_get_value_if_ready(param_1);
-        if (iVar1 != 0) {
+  int status;
+  uint32_t singleton_id;
+  cls_10557a18 *result;
+  int event_offset;
+
+  obj->field_0x14 = 0;
+  obj->field_0x15 = 0;
+  obj->field_0x114 = 0;
+  status = query_state_and_flag_range(obj, (uint32_t *)0x0);
+  if (status == 0) {
+    event_offset = 0;
+    status = dispatch_event_and_return_offset(obj, &event_offset, 0xffffffff);
+    if ((status == 1) && (event_offset != 0)) {
+      obj->field_0x16 = *(uint16_t *)(event_offset + 4);
+      *(uint16_t *)&obj->field_0x18 = *(uint16_t *)(event_offset + 6);
+      status = allocate_dual_buffers_for_object((cls_105aae94 *)&obj->field_0x118, 0, 10000);
+      if (status != 0) {
+        check_and_zero_two_buffers((cls_105aae94 *)&obj->field_0x118);
+        allocate_and_init_buffer_1036bd76(obj, 0, &obj->field_0x1c);
+        status = check_and_get_value_if_ready(obj);
+        if (status != 0) {
           call_helper_on_struct_field_1036c46c();
-          call_helper_on_struct_field_1036c41a(param_1,&param_1->field_0x6c,1);
-          if (param_1->field_0x15 == '\0') {
-            return param_1;
+          call_helper_on_struct_field_1036c41a(obj, &obj->field_0x6c, 1);
+          if (obj->field_0x15 == '\0') {
+            return obj;
           }
-          forward_param_to_global_offset(param_1,_DAT_105bb5ac/*ROM*/);
-          return param_1;
+          forward_param_to_global_offset(obj, _DAT_105bb5ac/*ROM*/);
+          return obj;
         }
-        (((vtbl_entry*)(param_1->field_0x0))[10].fn)
-                  ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[10].adj);
+        (((vtbl_entry *)(obj->field_0x0))[10].fn)
+                  ((int)&obj->field_0x0 + (int)((vtbl_entry *)(obj->field_0x0))[10].adj);
       }
     }
   }
-  uVar2 = get_or_create_singleton_object_1036c796();
-  pcVar3 = (cls_10557a18 *)read_array_element_bounded(uVar2,1);
-  return pcVar3;
+  singleton_id = get_or_create_singleton_object_1036c796();
+  result = (cls_10557a18 *)read_array_element_bounded(singleton_id, 1);
+  return result;
 }

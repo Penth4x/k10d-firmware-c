@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_and_send_param_record(int param_1)
+void build_and_send_param_record(cls_10558e74 *obj)
 
 {
   struct {
@@ -25,21 +25,20 @@ void build_and_send_param_record(int param_1)
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
-  } _cfg_28;
-  uint32_t uVar1;
-  uintptr_t sp;
-  uint16_t uStack_1a;
-  uint32_t auStack_18 [4];
-  
-  _cfg_28.uStack_28 = *(uint32_t *)(*(int *)(param_1 + 0x13c) * 0x214 + -0x7ffea0c8);
-  _cfg_28.uStack_24 = *(uint32_t *)(*(int *)(param_1 + 0x13c) * 0x214 + -0x7ffea0c4);
-  _cfg_28.uStack_20 = *(uint32_t *)(*(int *)(param_1 + 0x13c) * 0x214 + -0x7ffea0c0);
-  copy_two_words_from_param2((int)auStack_18,*(int *)(param_1 + 0x13c) * 0x214 + -0x7ffea0e8);
-  uVar1 = return_first_word_1045c514(auStack_18);
-  _cfg_28.uStack_1c = (short)uVar1;
-  uVar1 = read_struct_field_at_offset_4(auStack_18);
-  uStack_1a = (short)uVar1;
-  register_menu_item_entry_10381d32((cls_10558e74 *)(param_1 + 0x6c),*(int *)(param_1 + 0x13c),&_cfg_28.uStack_28);
-  free_heap_if_flagged_1045c402(auStack_18,2);
+  } cfg;
+  uint32_t word_val;
+  uint16_t second_half;
+  uint32_t scratch_buf[4];
+
+  cfg.uStack_28 = *(uint32_t *)(*(int *)(obj + 0x13c) * 0x214 + 0x80015f38);
+  cfg.uStack_24 = *(uint32_t *)(*(int *)(obj + 0x13c) * 0x214 + 0x80015f3c);
+  cfg.uStack_20 = *(uint32_t *)(*(int *)(obj + 0x13c) * 0x214 + 0x80015f40);
+  copy_two_words_from_param2((int)scratch_buf, *(int *)(obj + 0x13c) * 0x214 + 0x80015f18);
+  word_val = return_first_word_1045c514(scratch_buf);
+  cfg.uStack_1c = (short)word_val;
+  word_val = read_struct_field_at_offset_4(scratch_buf);
+  second_half = (short)word_val;
+  register_menu_item_entry_10381d32((cls_10558e74 *)(obj + 0x6c), *(int *)(obj + 0x13c), &cfg.uStack_28);
+  free_heap_if_flagged_1045c402(scratch_buf, 2);
   return;
 }

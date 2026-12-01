@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_struct_and_set_offset_field(void *param_1)
+void init_struct_and_set_offset_field(cls_10558e74 *ctx)
 
 {
   call_helper_on_struct_field_1036c46c();
-  call_helper_on_struct_field_1036c41a(param_1,(void *)((int)param_1 + 0x6c),1);
+  call_helper_on_struct_field_1036c41a(ctx, &ctx->field_0x6c, 1);
   return;
 }

@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_9_103684ca(cls_10557a18 *param_1)
+void invoke_virtual_slot_9_103684ca(cls_10557a18 *obj)
 
 {
-  (((vtbl_entry*)(param_1->field_0x6c))[9].fn)
-            ((int)&param_1->field_0x6c + (int)((vtbl_entry*)(param_1->field_0x6c))[9].adj);
-  return;
+  vtbl_entry *vtbl = (vtbl_entry *)obj->field_0x6c;
+  /* virtual dispatch: call vtable slot 9 with this-adjusted pointer */
+  vtbl[9].fn((int)&obj->field_0x6c + (int)vtbl[9].adj);
 }
