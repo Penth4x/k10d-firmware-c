@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_two_flags_and_init_subobj(void *param_1)
+void clear_two_flags_and_init_subobj(cls_10557f3c *obj)
 
 {
-  *(uint8_t *)((int)param_1 + 0xc4) = 0;
-  *(uint8_t *)((int)param_1 + 199) = 0;
-  eventflag_clr_flg((uint32_t *)((int)param_1 + 0xbc),2);
-  set_flg_obj((uint32_t *)((int)param_1 + 0xbc), 0x1);
+  obj->_pad_0xc0[4] = 0;
+  obj->field_0xc7 = 0;
+  eventflag_clr_flg(&obj->field_0xbc, 2);
+  set_flg_obj(&obj->field_0xbc, 0x1);
   return;
 }

@@ -6,32 +6,33 @@
 #include "globals.h"
 #include "funcs.h"
 
-int retry_operation_five_times_1036f156(int param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5,
-                uint32_t param_6)
+int retry_operation_five_times_1036f156(cls_10557f3c *obj, uint32_t event_id, void *stage_param,
+                uint32_t sram_base, uint32_t payload_word_a, uint32_t payload_word_b)
 
 {
-  int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  uint32_t *puVar3;
-  uint8_t auStack_40 [20];
-  
-  puVar3 = (uint32_t *)auStack_40;
-  iVar2 = 0;
+  int dispatch_result;
+  int attempt;
+  uint32_t *stack_arg;
+  uint8_t stack_arg_buf[20];
+
+  stack_arg = (uint32_t *)stack_arg_buf;
+  attempt = 0;
   do {
     invoke_virtual_slot_two_on_four_objects_1036b766();
-    *puVar3 = param_5;
-    puVar3[3] = 3;
-    puVar3[1] = param_6;
-    puVar3[2] = 0xffffffff;
-    *(uint8_t *)((int)puVar3 + 0x13) = DAT_800043a0/*SDRAM*/;
-    iVar1 = dispatch_event_with_payload_1036b92c((void *)param_1,param_2,param_3,param_4,*puVar3,puVar3[1],puVar3[2],
-                         puVar3[3],*(uint8_t *)((int)puVar3 + 0x13));
-    if (iVar1 != 3) break;
-    iVar2 = iVar2 + 1;
-  } while (iVar2 < 5);
-  if (iVar1 == 3) {
-    iVar1 = 0;
+    stack_arg[0] = payload_word_a;
+    stack_arg[3] = 3;
+    stack_arg[1] = payload_word_b;
+    stack_arg[2] = 0xffffffff;
+    /* byte at offset 0x13: live value from SDRAM, passed as 9th arg */
+    *(uint8_t *)((int)stack_arg + 0x13) = DAT_800043a0/*SDRAM*/;
+    dispatch_result = dispatch_event_with_payload_1036b92c((void *)obj, event_id, stage_param,
+                         sram_base, stack_arg[0], stack_arg[1], stack_arg[2],
+                         stack_arg[3], *(uint8_t *)((int)stack_arg + 0x13));
+    if (dispatch_result != 3) break;
+    attempt = attempt + 1;
+  } while (attempt < 5);
+  if (dispatch_result == 3) {
+    dispatch_result = 0;
   }
-  return iVar1;
+  return dispatch_result;
 }

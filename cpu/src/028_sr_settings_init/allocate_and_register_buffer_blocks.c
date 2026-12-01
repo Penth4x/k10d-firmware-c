@@ -14,101 +14,102 @@
 #include "globals.h"
 #include "funcs.h"
 
-void allocate_and_register_buffer_blocks(int param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4,
-                 uint32_t *param_5)
+void allocate_and_register_buffer_blocks(cls_10557f3c *obj, uint32_t *out_block_a,
+                 uint32_t *out_block_b, uint32_t *out_block_c, uint32_t *out_block_d)
 
 {
-  uint32_t *puVar1;
-  int iVar2;
-  uint32_t uVar3;
-  uint32_t *puVar4;
-  int iVar5;
-  uint32_t *puVar6;
-  int iVar7;
-  uintptr_t sp;
-  uint32_t *puVar8;
-  uint32_t *puVar9;
-  uint8_t auStack_6c [12];
-  uint32_t uStack_38;
-  uint32_t uStack_34;
-  uint8_t auStack_30 [4];
-  uint32_t auStack_2c [7];
-  uint32_t auStack_10 [2];
-  
-  puVar9 = (uint32_t *)auStack_6c;
-  puVar8 = (uint32_t *)auStack_6c;
-  if (*(int *)(param_1 + 0xb4) == 0) {
-    (*(code *)0x1038e1cc/*ROM*/)(&uStack_38,param_1 + 0x30);
-    puVar4 = &uStack_38;
-    iVar2 = return_first_word_1045c514(puVar4);
-    uVar3 = heap_alloc_2(iVar2);
-    *param_2 = uVar3;
-    uVar3 = return_first_word_1045c514(puVar4);
-    *(short *)((int)param_2 + 6) = (short)uVar3;
-    uVar3 = read_struct_field_at_offset_4(puVar4);
-    *(short *)(param_2 + 1) = (short)uVar3;
-    *puVar8 = 0;
-    puVar8[1] = 0;
-    puVar8[2] = 0;
-    dispatch_seven_param_call((void *)param_1,0x80015af0/*SDRAM*/,1,param_2,*puVar8,puVar8[1],puVar8[2]);
+  uint32_t *desc_ptr;
+  uint32_t *desc_ptr_c;
+  uint32_t *desc_ptr_d;
+  uint32_t *dispatch_ptrs;
+  uint32_t *zero_args;
+  int tmp;
+  uint32_t alloc_result;
+  int sub_obj_base;
+  int loop_off;
+  uint8_t zero_arg_buf[12];
+  uint32_t desc_a;
+  uint32_t desc_b;
+  uint8_t sub_obj_buf[4];
+  uint32_t desc_array[7];
+  uint32_t desc_d[2];
+
+  dispatch_ptrs = (uint32_t *)zero_arg_buf;
+  zero_args = (uint32_t *)zero_arg_buf;
+  if (obj->field_0xb4 == 0) {
+    (*(code *)0x1038e1cc/*ROM*/)(&desc_a, (int)obj + 0x30);
+    desc_ptr = &desc_a;
+    tmp = return_first_word_1045c514(desc_ptr);
+    alloc_result = heap_alloc_2(tmp);
+    *out_block_a = alloc_result;
+    alloc_result = return_first_word_1045c514(desc_ptr);
+    *(short *)((int)out_block_a + 6) = (short)alloc_result;
+    alloc_result = read_struct_field_at_offset_4(desc_ptr);
+    *(short *)(out_block_a + 1) = (short)alloc_result;
+    zero_args[0] = 0;
+    zero_args[1] = 0;
+    zero_args[2] = 0;
+    dispatch_seven_param_call((void *)obj, 0x80015af0/*SDRAM*/, 1,
+                              out_block_a, zero_args[0], zero_args[1], zero_args[2]);
   }
   else {
-    iVar5 = param_1 + 0x58;
-    (*(code *)0x10408cc8/*ROM*/)(auStack_30,iVar5,0);
-    iVar2 = 8;
+    sub_obj_base = (int)obj + 0x58;
+    (*(code *)0x10408cc8/*ROM*/)(sub_obj_buf, sub_obj_base, 0);
+    tmp = 8;
     do {
-      iVar7 = iVar2 + -4;
-      *(uint32_t *)((int)auStack_2c + iVar2) = *(uint32_t *)((int)&uStack_34 + iVar2);
-      iVar2 = iVar7;
-    } while (iVar7 != 0);
-    (*(code *)0x10408cc8/*ROM*/)(auStack_30,iVar5,1);
-    iVar2 = 8;
+      loop_off = tmp - 4;
+      *(uint32_t *)((int)desc_array + tmp) = *(uint32_t *)((int)&desc_b + tmp);
+      tmp = loop_off;
+    } while (loop_off != 0);
+    (*(code *)0x10408cc8/*ROM*/)(sub_obj_buf, sub_obj_base, 1);
+    tmp = 8;
     do {
-      iVar7 = iVar2 + -4;
-      *(uint32_t *)((int)auStack_2c + iVar2 + 8) = *(uint32_t *)((int)&uStack_34 + iVar2);
-      iVar2 = iVar7;
-    } while (iVar7 != 0);
-    (*(code *)0x10408cc8/*ROM*/)(auStack_2c + 5,iVar5,2);
-    (*(code *)0x10408cc8/*ROM*/)(auStack_10,iVar5,3);
-    puVar4 = auStack_2c + 1;
-    iVar2 = return_first_word_1045c514(puVar4);
-    uVar3 = heap_alloc_2(iVar2);
-    *param_2 = uVar3;
-    uVar3 = return_first_word_1045c514(puVar4);
-    *(short *)((int)param_2 + 6) = (short)uVar3;
-    uVar3 = read_struct_field_at_offset_4(puVar4);
-    *(short *)(param_2 + 1) = (short)uVar3;
-    puVar6 = auStack_2c + 3;
-    iVar2 = return_first_word_1045c514(puVar6);
-    uVar3 = heap_alloc_2(iVar2);
-    *param_3 = uVar3;
-    uVar3 = return_first_word_1045c514(puVar6);
-    *(short *)((int)param_3 + 6) = (short)uVar3;
-    uVar3 = read_struct_field_at_offset_4(puVar6);
-    *(short *)(param_3 + 1) = (short)uVar3;
-    puVar1 = auStack_2c + 5;
-    iVar2 = return_first_word_1045c514(puVar1);
-    uVar3 = heap_alloc_2(iVar2);
-    *param_4 = uVar3;
-    uVar3 = return_first_word_1045c514(puVar1);
-    *(short *)((int)param_4 + 6) = (short)uVar3;
-    uVar3 = read_struct_field_at_offset_4(puVar1);
-    *(short *)(param_4 + 1) = (short)uVar3;
-    iVar2 = return_first_word_1045c514(auStack_10);
-    uVar3 = heap_alloc_2(iVar2);
-    *param_5 = uVar3;
-    uVar3 = return_first_word_1045c514(auStack_10);
-    *(short *)((int)param_5 + 6) = (short)uVar3;
-    uVar3 = read_struct_field_at_offset_4(auStack_10);
-    *(short *)(param_5 + 1) = (short)uVar3;
-    *puVar9 = (uint32_t)(param_3);
-    puVar9[2] = (uint32_t)(param_5);
-    puVar9[1] = (uint32_t)(param_4);
-    dispatch_seven_param_call((void *)param_1,0x80015af0/*SDRAM*/,0xf,param_2,*puVar9,puVar9[1],puVar9[2]);
-    free_heap_if_flagged_1045c402(auStack_10,2);
-    free_heap_if_flagged_1045c402(puVar1,2);
-    free_heap_if_flagged_1045c402(puVar6,2);
+      loop_off = tmp - 4;
+      *(uint32_t *)((int)desc_array + tmp + 8) = *(uint32_t *)((int)&desc_b + tmp);
+      tmp = loop_off;
+    } while (loop_off != 0);
+    (*(code *)0x10408cc8/*ROM*/)(desc_array + 5, sub_obj_base, 2);
+    (*(code *)0x10408cc8/*ROM*/)(desc_d, sub_obj_base, 3);
+    desc_ptr = desc_array + 1;
+    tmp = return_first_word_1045c514(desc_ptr);
+    alloc_result = heap_alloc_2(tmp);
+    *out_block_a = alloc_result;
+    alloc_result = return_first_word_1045c514(desc_ptr);
+    *(short *)((int)out_block_a + 6) = (short)alloc_result;
+    alloc_result = read_struct_field_at_offset_4(desc_ptr);
+    *(short *)(out_block_a + 1) = (short)alloc_result;
+    desc_ptr_c = desc_array + 3;
+    tmp = return_first_word_1045c514(desc_ptr_c);
+    alloc_result = heap_alloc_2(tmp);
+    *out_block_b = alloc_result;
+    alloc_result = return_first_word_1045c514(desc_ptr_c);
+    *(short *)((int)out_block_b + 6) = (short)alloc_result;
+    alloc_result = read_struct_field_at_offset_4(desc_ptr_c);
+    *(short *)(out_block_b + 1) = (short)alloc_result;
+    desc_ptr_d = desc_array + 5;
+    tmp = return_first_word_1045c514(desc_ptr_d);
+    alloc_result = heap_alloc_2(tmp);
+    *out_block_c = alloc_result;
+    alloc_result = return_first_word_1045c514(desc_ptr_d);
+    *(short *)((int)out_block_c + 6) = (short)alloc_result;
+    alloc_result = read_struct_field_at_offset_4(desc_ptr_d);
+    *(short *)(out_block_c + 1) = (short)alloc_result;
+    tmp = return_first_word_1045c514(desc_d);
+    alloc_result = heap_alloc_2(tmp);
+    *out_block_d = alloc_result;
+    alloc_result = return_first_word_1045c514(desc_d);
+    *(short *)((int)out_block_d + 6) = (short)alloc_result;
+    alloc_result = read_struct_field_at_offset_4(desc_d);
+    *(short *)(out_block_d + 1) = (short)alloc_result;
+    dispatch_ptrs[0] = (uint32_t)out_block_b;
+    dispatch_ptrs[2] = (uint32_t)out_block_d;
+    dispatch_ptrs[1] = (uint32_t)out_block_c;
+    dispatch_seven_param_call((void *)obj, 0x80015af0/*SDRAM*/, 0xf,
+                              out_block_a, dispatch_ptrs[0], dispatch_ptrs[1], dispatch_ptrs[2]);
+    free_heap_if_flagged_1045c402(desc_d, 2);
+    free_heap_if_flagged_1045c402(desc_ptr_d, 2);
+    free_heap_if_flagged_1045c402(desc_ptr_c, 2);
   }
-  free_heap_if_flagged_1045c402(puVar4,2);
+  free_heap_if_flagged_1045c402(desc_ptr, 2);
   return;
 }

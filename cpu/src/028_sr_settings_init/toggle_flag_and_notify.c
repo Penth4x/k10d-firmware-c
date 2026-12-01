@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void toggle_flag_and_notify(int param_1)
+void toggle_flag_and_notify(cls_10557f3c *settings_obj)
 
 {
-  *(uint *)(param_1 + 0xb4) = (uint)(*(int *)(param_1 + 0xb4) == 0);
-  set_setting_0x81((int *)(0x800158d4/*SDRAM*/),(uint32_t)(*(int *)(param_1 + 0xb4) != 0));
+  settings_obj->field_0xb4 = (settings_obj->field_0xb4 == 0);
+  set_setting_0x81((int *)(0x800158d4/*SDRAM*/), (uint32_t)(settings_obj->field_0xb4 != 0));
   return;
 }

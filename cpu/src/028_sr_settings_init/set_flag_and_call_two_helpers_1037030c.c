@@ -6,11 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag_and_call_two_helpers_1037030c(int param_1)
+void set_flag_and_call_two_helpers_1037030c(cls_10557f3c *obj)
 
 {
-  *(uint8_t *)(param_1 + 0xc4) = 1;
+  obj->_pad_0xc0[4] = 1;
   invoke_callback_at_8000439c();
-  write_zero_to_object_offset_bc(param_1);
+  write_zero_to_object_offset_bc((int)obj);
   return;
 }

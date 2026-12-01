@@ -14,15 +14,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void write_zero_to_object_offset_bc(int param_1)
-
+void write_zero_to_object_offset_bc(cls_10557f3c *obj)
 {
-  uintptr_t sp;
-  uint32_t uStack_c;
-  
-  uStack_c = 0;
-  eventflag_wai_flg((uint32_t *)(param_1 + 0xbc),2,&uStack_c,_DAT_105a2af0/*ROM*/);
-  return;
+  uint32_t wait_result = 0;
+  eventflag_wai_flg(&obj->field_0xbc, 2, &wait_result, _DAT_105a2af0);
 }

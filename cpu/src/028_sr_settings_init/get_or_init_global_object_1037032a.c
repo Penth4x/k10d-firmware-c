@@ -8,6 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* Get-or-init singleton: if the object at 0x800186b8 has not yet been
+   constructed (flag at 0x80018790 is zero), set the flag, run the
+   cls_10557fec constructor on it, and prepend it to the global list
+   headed at 0x80004480.  Always returns the object address. */
 uint32_t get_or_init_global_object_1037032a(void)
 
 {
