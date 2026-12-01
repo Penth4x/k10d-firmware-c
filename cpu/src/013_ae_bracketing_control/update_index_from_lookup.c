@@ -17,25 +17,25 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_index_from_lookup(int param_1)
+void update_index_from_lookup(cls_10557a18 *obj)
 
 {
-  char cVar2;
-  byte bVar3;
-  uint16_t uVar1;
-  uint uVar4;
-  int iVar5;
-  
-  cVar2 = (*(code *)0x1038202a/*ROM*/)(param_1 + 0x6c,*(uint32_t *)(param_1 + 0x114));
-  if (cVar2 != '\0') {
-    uVar4 = (uint)(byte)(cVar2 - 1);
-    iVar5 = param_1 + 0x1c;
-    bVar3 = read_byte_at_offset_five_1051e924(iVar5);
-    if (uVar4 != bVar3) {
-      write_byte_at_offset_five(iVar5,uVar4);
-      uVar1 = read_pointer_from_table(iVar5,uVar4);
-      *(uint16_t *)(param_1 + 0x16) = uVar1;
-      *(uint16_t *)(param_1 + 0x18) = *(uint16_t *)(param_1 + 0x130 + uVar4 * 2);
+  char vtbl_result;
+  byte stored_index;
+  uint16_t table_value;
+  uint new_index;
+  int index_ptr;
+
+  vtbl_result = (*(code *)0x1038202a/*ROM*/)((int)obj + 0x6c, obj->field_0x114);
+  if (vtbl_result != '\0') {
+    new_index = (uint)(byte)(vtbl_result - 1);
+    index_ptr = (int)obj + 0x1c;
+    stored_index = read_byte_at_offset_five_1051e924(index_ptr);
+    if (new_index != stored_index) {
+      write_byte_at_offset_five(index_ptr, new_index);
+      table_value = read_pointer_from_table(index_ptr, new_index);
+      *(uint16_t *)((int)obj + 0x16) = table_value;
+      *(uint16_t *)((int)obj + 0x18) = *(uint16_t *)((int)obj + 0x130 + new_index * 2);
     }
   }
   return;

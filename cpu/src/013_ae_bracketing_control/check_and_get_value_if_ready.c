@@ -16,29 +16,29 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_and_get_value_if_ready(void *param_1)
+uint32_t check_and_get_value_if_ready(cls_10557a18 *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  char cVar3;
-  void *pvVar4;
-  
-  pvVar4 = (void *)((int)param_1 + 0x1c);
-  set_second_byte_of_struct((int)pvVar4,6);
-  (*(code *)0x1051e8d0/*ROM*/)(pvVar4,2,3);
-  iVar1 = allocate_and_init_buffer_1036bd76(param_1,2,pvVar4);
-  if (iVar1 == 1) {
-    cVar3 = read_byte_at_offset_four_1051e91e((int)pvVar4);
-    if (cVar3 == '\0') {
-      uVar2 = 0;
+  int alloc_status;
+  uint32_t result;
+  uint8_t ready_flag;
+  void *sub_obj;
+
+  sub_obj = (void *)((int)obj + 0x1c);
+  set_second_byte_of_struct((int)sub_obj, 6);
+  (*(code *)0x1051e8d0/*ROM*/)(sub_obj, 2, 3);
+  alloc_status = allocate_and_init_buffer_1036bd76(obj, 2, sub_obj);
+  if (alloc_status == 1) {
+    ready_flag = read_byte_at_offset_four_1051e91e((int)sub_obj);
+    if (ready_flag == 0) {
+      result = 0;
     }
     else {
-      uVar2 = process_exposure_sequence(param_1);
+      result = process_exposure_sequence(obj);
     }
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }

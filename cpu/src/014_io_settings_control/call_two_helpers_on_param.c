@@ -14,10 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_on_param(int param_1)
+void call_two_helpers_on_param(cls_10557b38 *state_obj)
 
 {
-  dispatch_virtual_slot_two_10382654(param_1 + 0x14,1);
-  update_two_short_fields_and_flag(param_1);
+  dispatch_virtual_slot_two_10382654((int)state_obj + 0x14, 1);
+  update_two_short_fields_and_flag((int)state_obj);
   return;
 }

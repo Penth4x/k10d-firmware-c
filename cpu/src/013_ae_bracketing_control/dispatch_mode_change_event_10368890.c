@@ -9,123 +9,125 @@
 /* WARNING: Instruction at (ram,0x103688a2) overlaps instruction at (ram,0x103688a0)
     */
 
-uint32_t dispatch_mode_change_event_10368890(void *param_1,uint32_t param_2)
+uint32_t dispatch_mode_change_event_10368890(cls_10558e74 *ctx, uint32_t event_id)
 
 {
-  bool bVar3;
-  char cVar4;
-  byte bVar5;
-  int iVar1;
-  char cVar6;
-  uint32_t uVar2;
-  void *pvVar7;
-  
-  switch(param_2) {
+  bool cond_ok;
+  char byte_4c;
+  char byte_before;
+  int alloc_result;
+  uint32_t seq_result;
+  cls_10558e74 *sub_ctx;
+  uint8_t byte_after;
+
+  switch (event_id) {
   case 0:
-    pvVar7 = (void *)((int)param_1 + 0x1c);
-    bVar3 = compare_bytes_at_offsets_1051e968((int)pvVar7);
-    if (!bVar3) {
+    sub_ctx = (cls_10558e74 *)((int)ctx + 0x1c);
+    cond_ok = compare_bytes_at_offsets_1051e968((int)sub_ctx);
+    if (!cond_ok) {
       return 1;
     }
-    cVar6 = read_byte_at_offset_five_1051e924((int)pvVar7);
-    iVar1 = allocate_and_init_buffer_1036bd76(param_1,3,pvVar7);
-    if (iVar1 != 1) {
+    byte_before = read_byte_at_offset_five_1051e924((int)sub_ctx);
+    alloc_result = allocate_and_init_buffer_1036bd76(ctx, 3, sub_ctx);
+    if (alloc_result != 1) {
       return 0;
     }
-    cVar4 = read_byte_at_offset_0x4c_1051ec22((int)pvVar7);
-    if (cVar4 == '\0') {
-      cVar4 = read_byte_at_offset_five_1051e924((int)pvVar7);
-      if (cVar6 == cVar4) {
+    byte_4c = read_byte_at_offset_0x4c_1051ec22((int)sub_ctx);
+    if (byte_4c == '\0') {
+      byte_4c = read_byte_at_offset_five_1051e924((int)sub_ctx);
+      if (byte_before == byte_4c) {
         return 1;
       }
-LAB_10368a2c:
-      bVar5 = read_byte_at_offset_five_1051e924((int)param_1 + 0x1c);
-      set_index_and_dispatch_event((cls_10558e74 *)((int)param_1 + 0x6c),(uint)bVar5);
-      init_struct_and_set_offset_field(param_1);
-      return 1;
+      goto dispatch_and_init;
     }
     break;
   case 1:
-    pvVar7 = (void *)((int)param_1 + 0x1c);
-    bVar3 = check_byte_range_condition_1051e97a((int)pvVar7);
-    if (!bVar3) {
+    sub_ctx = (cls_10558e74 *)((int)ctx + 0x1c);
+    cond_ok = check_byte_range_condition_1051e97a((int)sub_ctx);
+    if (!cond_ok) {
       return 1;
     }
-    cVar6 = read_byte_at_offset_five_1051e924((int)pvVar7);
-    iVar1 = allocate_and_init_buffer_1036bd76(param_1,4,pvVar7);
-    if (iVar1 != 1) {
+    byte_before = read_byte_at_offset_five_1051e924((int)sub_ctx);
+    alloc_result = allocate_and_init_buffer_1036bd76(ctx, 4, sub_ctx);
+    if (alloc_result != 1) {
       return 0;
     }
-    cVar4 = read_byte_at_offset_0x4c_1051ec22((int)pvVar7);
-    if (cVar4 == '\0') {
-      cVar4 = read_byte_at_offset_five_1051e924((int)pvVar7);
-      if (cVar6 == cVar4) {
+    byte_4c = read_byte_at_offset_0x4c_1051ec22((int)sub_ctx);
+    if (byte_4c == '\0') {
+      byte_4c = read_byte_at_offset_five_1051e924((int)sub_ctx);
+      if (byte_before == byte_4c) {
         return 1;
       }
-      goto LAB_10368a2c;
+      goto dispatch_and_init;
     }
     break;
   case 2:
-    pvVar7 = (void *)((int)param_1 + 0x1c);
-    bVar3 = check_byte_at_offset_five_1051ea50((int)pvVar7);
-    if (!bVar3) {
+    sub_ctx = (cls_10558e74 *)((int)ctx + 0x1c);
+    cond_ok = check_byte_at_offset_five_1051ea50((int)sub_ctx);
+    if (!cond_ok) {
       return 1;
     }
-    cVar6 = read_byte_at_offset_five_1051e924((int)pvVar7);
-    iVar1 = allocate_and_init_buffer_1036bd76(param_1,5,pvVar7);
-    if (iVar1 != 1) {
+    byte_before = read_byte_at_offset_five_1051e924((int)sub_ctx);
+    alloc_result = allocate_and_init_buffer_1036bd76(ctx, 5, sub_ctx);
+    if (alloc_result != 1) {
       return 0;
     }
-    cVar4 = read_byte_at_offset_0x4c_1051ec22((int)pvVar7);
-    if (cVar4 == '\0') {
-      cVar4 = read_byte_at_offset_five_1051e924((int)pvVar7);
-      if (cVar6 == cVar4) {
+    byte_4c = read_byte_at_offset_0x4c_1051ec22((int)sub_ctx);
+    if (byte_4c == '\0') {
+      byte_4c = read_byte_at_offset_five_1051e924((int)sub_ctx);
+      if (byte_before == byte_4c) {
         return 1;
       }
-      goto LAB_10368a2c;
+      goto dispatch_and_init;
     }
     break;
   case 3:
-    pvVar7 = (void *)((int)param_1 + 0x1c);
-    bVar3 = check_byte_increment_1051ea5e((int)pvVar7);
-    if (!bVar3) {
+    sub_ctx = (cls_10558e74 *)((int)ctx + 0x1c);
+    cond_ok = check_byte_increment_1051ea5e((int)sub_ctx);
+    if (!cond_ok) {
       return 1;
     }
-    cVar6 = read_byte_at_offset_five_1051e924((int)pvVar7);
-    iVar1 = allocate_and_init_buffer_1036bd76(param_1,6,pvVar7);
-    if (iVar1 != 1) {
+    byte_before = read_byte_at_offset_five_1051e924((int)sub_ctx);
+    alloc_result = allocate_and_init_buffer_1036bd76(ctx, 6, sub_ctx);
+    if (alloc_result != 1) {
       return 0;
     }
-    cVar4 = read_byte_at_offset_0x4c_1051ec22((int)pvVar7);
-    if (cVar4 == '\0') {
-      cVar4 = read_byte_at_offset_five_1051e924((int)pvVar7);
-      if (cVar6 == cVar4) {
+    byte_4c = read_byte_at_offset_0x4c_1051ec22((int)sub_ctx);
+    if (byte_4c == '\0') {
+      byte_4c = read_byte_at_offset_five_1051e924((int)sub_ctx);
+      if (byte_before == byte_4c) {
         return 1;
       }
-      goto LAB_10368a2c;
+      goto dispatch_and_init;
     }
     break;
   case 4:
-    iVar1 = allocate_and_init_buffer_1036bd76(param_1,7,(void *)((int)param_1 + 0x1c));
-    if (iVar1 != 1) {
+    alloc_result = allocate_and_init_buffer_1036bd76(ctx, 7, (cls_10558e74 *)((int)ctx + 0x1c));
+    if (alloc_result != 1) {
       return 0;
     }
-    cVar6 = read_byte_at_offset_0x4c_1051ec22((int)param_1 + 0x1c);
-    goto joined_r0x10368a96;
+    byte_4c = read_byte_at_offset_0x4c_1051ec22((int)ctx + 0x1c);
+    goto check_byte_4c;
   case 5:
-    iVar1 = allocate_and_init_buffer_1036bd76(param_1,8,(void *)((int)param_1 + 0x1c));
-    if (iVar1 != 1) {
+    alloc_result = allocate_and_init_buffer_1036bd76(ctx, 8, (cls_10558e74 *)((int)ctx + 0x1c));
+    if (alloc_result != 1) {
       return 0;
     }
-    cVar6 = read_byte_at_offset_0x4c_1051ec22((int)param_1 + 0x1c);
-joined_r0x10368a96:
-    if (cVar6 == '\0') {
+    byte_4c = read_byte_at_offset_0x4c_1051ec22((int)ctx + 0x1c);
+    check_byte_4c:
+    if (byte_4c == '\0') {
       return 1;
     }
     break;
   default:
     return 1;
   }
-  uVar2 = process_exposure_sequence(param_1);
-  return uVar2;
+  seq_result = process_exposure_sequence(ctx);
+  return seq_result;
+
+dispatch_and_init:
+  byte_after = read_byte_at_offset_five_1051e924((int)ctx + 0x1c);
+  set_index_and_dispatch_event((cls_10558e74 *)((int)ctx + 0x6c), (uint)byte_after);
+  init_struct_and_set_offset_field(ctx);
+  return 1;
 }

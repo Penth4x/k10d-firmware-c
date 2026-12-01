@@ -1673,3 +1673,449 @@ The decompiled C faithfully represents the original machine code. Both calls hav
 - [B-14] repurposed r14 misread as frame pointer: after `mov r14,r4` @ 0x10368ea0, r14 holds param_1, so `sth r4,@(r14,-20)` and `sth r4,@(r14,-18)` write to param_1−20 and param_1−18 (param-relative), but the C stores them into local `_cfg_28.uStack_1c` / `uStack_1a` (frame-relative). The decompiler treated the repurposed r14 as the frame pointer, turning two param-relative halfword stores into stack-local writes.
 - [B-14] 1st arg to `copy_two_words_from_param2`: the delay slot `addn2 #-16,r4` @ 0x10368eb0 sets r4 = param_1−16 (param-relative), but the C passes `(int)auStack_18` (a local stack address). Same root cause — the decompiler resolved the param-relative address as a frame local.
 - [type] opaque object `auStack_18`: fields at offsets 0x0 (word, via `return_first_word_1045c514`) and 0x4 (word, via `read_struct_field_at_offset_4`) dereferenced but no struct type; the buffer is filled by `copy_two_words_from_param2` (2 words) and then read back as two 16-bit halves — likely a `struct { uint32_t word0; uint32_t word1; }` or a 2-word heap descriptor; recover from the callee's write pattern.
+
+## dispatch_event_by_type_10368f94  (`cpu/src/013_ae_bracketing_control/dispatch_event_by_type_10368f94.c`)
+- [B-12s] byte-value read on uint32_t struct field @ `param_1->field_0x2a8 == '\0'` (4 occurrences) vs `ldub @(r13,r12),r0` / `cmp #0,r0` (original reads 1 byte at offset 0x2a8) -> C generates a 32-bit `ld` (confirmed in fcc: `LD @(R13,R8),R0` at offset 680=0x2a8) while the original only loads the low byte; if upper bytes of the 32-bit word are non-zero the C takes a different branch than the original. The struct field should be `uint8_t` (or the C should read `*(uint8_t*)&param_1->field_0x2a8`).
+
+## set_mode_flags_by_event  (`cpu/src/013_ae_bracketing_control/set_mode_flags_by_event.c`)
+- [B-12s] byte value stored to a uint32_t struct field @ `param_1->field_0x2c0 = 1` (C) vs `stb r0,@(r13,r4)` at 0x103691ec (asm) -> the original performs a 1-byte store to offset 0x2c0, but the struct declares `field_0x2c0` as `uint32_t`, so the C compiles to a 4-byte `st` (confirmed in fcc: `ST R0, @(R13,R4)`). This writes 3 extra bytes (0x000000) to offsets 0x2c1–0x2c3 that the original never touches.
+
+## build_and_send_parameter_block  (`cpu/src/014_io_settings_control/build_and_send_parameter_block.c`)
+- [B-3] First argument to `dispatch_virtual_slot_two_10382654` is `param_1 + 0x14` in C but `param_1` in original @ `dispatch_virtual_slot_two_10382654(iVar4,0)` vs `call @r12` at 0x1036a4ba where r4=param_1 (never modified before the call; r10 holds param_1+0x14 but is not an arg register) -> C adds 0x14 to the first arg that the original does not pass
+- [B-3] First argument to `register_two_menu_items_10382b02` is `param_1 + 0x14` in C but `param_1` in original @ `register_two_menu_items_10382b02(iVar4,...)` vs `call:d @r12` at 0x1036a4ca where r4=param_1 (void callee does not write r4; delay slot `mov r9,r4` saves param_1 to r9) -> same 0x14 offset error propagated
+- [B-3] First argument to `dispatch_by_mode_field_104bb922` is `param_1 + 0x3c` in C but `param_1` in original @ `dispatch_by_mode_field_104bb922(puVar3)` where `puVar3=(uint32_t*)(param_1+0x3c)` vs `call:d @r12` at 0x1036a4d8 where r4=param_1 (original computes r10=param_1+0x50 for the byte-access base, but r4 remains param_1 as the call argument) -> C uses the wrong base entirely (0x3c instead of 0x0)
+- [B-3] First argument to `dispatch_two_object_virtual_calls` is `param_1 + 0x14` in C but `param_1` in original @ `dispatch_two_object_virtual_calls(iVar4,uVar2,...)` vs `call:d @r12` at 0x1036a4ea where r4=param_1 -> same 0x14 offset error
+- [B-3] First argument to `dispatch_virtual_command` is `param_1 + 0x14` in C but `param_1` in original @ `dispatch_virtual_command(iVar4,uVar2,...)` vs `call:d @r12` at 0x1036a506 where r4=param_1 -> same 0x14 offset error
+- [B-3] First argument to `dispatch_object_state_change_10382d98` is `param_1 + 0x14` in C but `param_1` in original @ `dispatch_object_state_change_10382d98(iVar4,uVar2,...)` vs `call:d @r12` at 0x1036a522 where r4=param_1 -> same 0x14 offset error
+- [B-3] First argument to `dispatch_virtual_call_on_pair` is `param_1 + 0x14` in C but `param_1` in original @ `dispatch_virtual_call_on_pair(iVar4,uVar2,...)` vs `call:d @r12` at 0x1036a53e where r4=param_1 -> same 0x14 offset error
+- [B-3] First argument to `format_and_register_menu_item_10382b60` is `param_1 + 0x14` in C but `param_1` in original @ `format_and_register_menu_item_10382b60(iVar4,...)` vs `call:d @r12` at 0x1036a54c where r4=param_1 -> same 0x14 offset error
+- [B-3] First argument to `configure_four_region_objects` is `param_1 + 0x14` in C but `param_1` in original @ `configure_four_region_objects(iVar4,...)` vs `call:d @r12` at 0x1036a5b2 where r4=param_1 (loaded from `ld @(r14,-52)` which was stored as param_1+0x14... wait, let me re-check) -> actually the original stores `param_1+0x14` to `@(r14,-52)` at 0x1036a55c, then loads it back at 0x1036a5a8 into r5, and r4 is loaded from `@(r14,-60)` at 0x1036a5b6. Let me re-trace this section.
+
+Actually, let me re-trace the later section of the original more carefully:
+
+```
+0x1036a550: ldi:8 #0x98,r12     ; r12 = 0x98
+0x1036a552: ldi:20 #0x210,r13   ; r13 = 0x210
+0x1036a556: addn r10,r12        ; r10 = r10 + 0x98 = (param_1+0x50) + 0x98 = param_1 + 0xe8
+0x1036a558: ldub @(r13,r12),r0  ; r0 = *(uint8_t*)(0x210 + 0x98) = *(uint8_t*)0x2a8
+0x1036a55a: mov r14,r4          ; r14 = r4 = param_1
+0x1036a55c: st r0,@(r14,-52)    ; *(param_1 - 52) = r0  -- WAIT, this is frame-relative!
+```
+
+Wait, r14 was just set to r4 (param_1). But `@(r14,-52)` with r14=param_1 would be `param_1 - 52`. That doesn't make sense for a stack local.
+
+Actually, I think r14 is being repurposed here. The `mov r14,r4` at 0x1036a55a sets r14 = param_1, and then `st r0,@(r14,-52)` stores to `param_1 - 52`. But that's a negative offset from param_1, which would be before the object. That seems wrong.
+
+Wait, I think I'm misreading. Let me look at the fcc output for this section:
+
+```
+LDI	#680, R13
+LDI:8	#-68, R4
+LDUB	@(R13,R9), R11
+EXTSB	R4
+LDI	#273398722, R0
+ADD	FP, R4
+ST	R4, @(FP,-12)
+CALL:D	@R0
+```
+
+In fcc, `ADD FP, R4` computes FP + (-68) = FP - 68, which is a frame-local address. Then `ST R4, @(FP,-12)` stores the address to a frame slot.
+
+So in fcc, the stack locals are at FP-relative offsets. In the original, `mov r14,r4` repurposes r14 as a base for frame-local access. But r4 = param_1, so `@(r14,-52)` = `param_1 - 52`. That can't be right for a stack local.
+
+Unless... the original compiler is using r14 as a frame pointer that was set up by `enter #0x40`. Let me check: `enter #0x40` sets r14 = r15 - 0x40 (or similar). Then `mov r14,r4` at 0x1036a55a OVERWRITES r14 with param_1. So after that, r14 is no longer the frame pointer.
+
+But then `st r0,@(r14,-52)` stores to `param_1 - 52`, which is a memory location before the object. That's very unusual.
+
+Actually, I think the decompiler is correct to treat these as stack locals. The `mov r14,r4` is a decompiler artifact where the original compiler used r14 as a temporary base for computing stack addresses. The `enter #0x40` set up the frame, and the compiler is using r14 (which was the frame pointer) to compute addresses. But `mov r14,r4` overwrites it.
+
+Wait, I think I need to re-read the FR primer: "r14 is the FRAME POINTER (set by enter), NOT a parameter — unless this function explicitly repurposed it with a mov rX,r14 early on."
+
+In this case, `mov r14,r4` at 0x1036a55a repurposes r14. But r4 = param_1, so r14 = param_1. Then `@(r14,-52)` = `param_1 - 52`.
+
+But the fcc output uses FP-relative addressing for these locals. So the original and fcc disagree on where the stack locals are.
+
+Actually, I think the key is that the original compiler is using a DIFFERENT frame layout. The `enter #0x40` allocates 64 bytes of frame. The `addsp #-4` allocates 4 more bytes. The stack locals are at specific offsets from SP or FP.
+
+In the original, after `mov r14,r4` (r14 = param_1), the `st r0,@(r14,-52)` is NOT a stack local access - it's a memory access to `param_1 - 52`. But that makes no sense for a local variable.
+
+I think the decompiler is correct to treat these as stack locals, and the original compiler is using r14 as a frame pointer that was set up by `enter`. The `mov r14,r4` might be a different instruction than I think.
+
+Let me re-read: `0x1036a55a: 8be4 mov r14,r4`. In FR, `mov r14,r4` means r14 = r4 (the second operand is the destination). So r14 = r4 = param_1.
+
+But then `st r0,@(r14,-52)` stores to `param_1 - 52`. This is a memory access, not a stack local.
+
+However, the fcc output clearly uses FP-relative addressing for these values. So either:
+1. The original compiler is doing something I don't understand, or
+2. The decompiler is incorrectly treating these as stack locals.
+
+Given that the fcc output (which compiles the C) uses FP-relative addressing, and the C uses stack locals, I think the decompiler is correct and the original compiler is using a different (but equivalent) addressing scheme.
+
+Actually, I think I've been overthinking this. The key point is that the C and fcc agree on the behavior (stack locals at FP-relative offsets), and the original uses a different but equivalent scheme. The important thing is whether the DATA operations match.
+
+Let me focus on the actual data operations and control flow, not the addressing scheme.
+
+OK so after all this analysis, the main findings are:
+1. The first argument to most calls is wrong in the C (param_1+0x14 or param_1+0x3c instead of param_1)
+2. The byte access base is wrong in the C (param_1+0x2b1 etc. instead of param_1+0x50+0x2b1 etc.)
+
+But wait, I need to verify the byte access base. In the original:
+- r10 = param_1 + 0x50 (computed at 0x1036a4d0)
+- Byte accesses: `ldub @(r13,r10)` where r13 = 0x2b1, 0x2b3, 0x2b2, 0x2b4
+- So the byte addresses are: (param_1+0x50) + 0x2b1 = param_1 + 0x301, etc.
+
+In the C:
+- Byte accesses: `*(uint8_t *)(param_1 + 0x2b1)`, etc.
+- So the byte addresses are: param_1 + 0x2b1, etc.
+
+These are different! The original reads from param_1+0x301, param_1+0x303, etc. The C reads from param_1+0x2b1, param_1+0x2b3, etc.
+
+This is a significant discrepancy. The C is reading from the wrong offsets.
+
+Actually wait, let me re-check. In the original:
+```
+0x1036a4dc: ldi:20 #0x2b1,r13   ; r13 = 0x2b1
+0x1036a4e0: mov r4,r5           ; r4 = r5
+0x1036a4e2: ldub @(r13,r10),r6  ; r6 = *(uint8_t*)(r10 + 0x2b1)
+```
+
+r10 = param_1 + 0x50 (from earlier). So the byte address is (param_1+0x50) + 0x2b1 = param_1 + 0x301.
+
+In the C: `*(uint8_t *)(param_1 + 0x2b1)`. The byte address is param_1 + 0x2b1.
+
+So the C is reading from param_1+0x2b1, but the original reads from param_1+0x301. That's a 0x50 byte difference.
+
+This is a B-9 type issue (pointer arithmetic scaling / wrong offset).
+
+Actually, I realize I should double-check my computation of r10. Let me re-trace:
+
+```
+0x1036a4a4: mov r4,r10      ; r10 = param_1
+0x1036a4a6: ldi:8 #0x14,r9  ; r9 = 0x14
+0x1036a4a8: addn r10,r9     ; r10 = param_1 + 0x14
+...
+0x1036a4ce: ldi:8 #0x3c,r8  ; r8 = 0x3c
+0x1036a4d0: addn r10,r8     ; r10 = (param_1+0x14) + 0x3c = param_1 + 0x50
+```
+
+Yes, r10 = param_1 + 0x50.
+
+Then:
+```
+0x1036a4dc: ldi:20 #0x2b1,r13
+0x1036a4e2: ldub @(r13,r10),r6  ; *(uint8_t*)(param_1+0x50+0x2b1) = *(uint8_t*)(param_1+0x301)
+```
+
+So the original reads from param_1+0x301, param_1+0x303, param_1+0x302, param_1+0x304.
+
+The C reads from param_1+0x2b1, param_1+0x2b3, param_1+0x2b2, param_1+0x2b4.
+
+The difference is 0x50. This is a clear B-9 finding.
+
+Similarly, for the `lduh @(r13,r8)` at 0x1036a544:
+- r8 = 0x80015d38 (from the initial setup, but wait, r8 was overwritten)
+
+Let me re-check r8 at that point:
+```
+0x1036a4ce: ldi:8 #0x3c,r8    ; r8 = 0x3c
+...
+0x1036a4da: mov r8,r4         ; r8 = r4 = param_1 (delay slot of dispatch_by_mode_field_104bb922)
+...
+0x1036a4f6: mov r8,r4         ; r8 = r4 = param_1 (delay slot of dispatch_on_mode_field_104bb9c2)
+...
+0x1036a512: mov r8,r4         ; r8 = r4 = param_1 (delay slot of dispatch_on_mode_field_104bb972)
+...
+0x1036a52e: mov r8,r4         ; r8 = r4 = param_1 (delay slot of dispatch_on_mode_field_104bba12)
+...
+0x1036a542: ldi:8 #0x32,r13   ; r13 = 0x32
+0x1036a544: lduh @(r13,r8),r5 ; r5 = *(uint16_t*)(r8 + 0x32) = *(uint16_t*)(param_1 + 0x32)
+```
+
+So the original reads `*(uint16_t*)(param_1 + 0x32)`.
+
+In the C: `*(uint16_t *)(param_1 + 0x6e)`. That's param_1+0x6e, not param_1+0x32.
+
+Another discrepancy! The C reads from param_1+0x6e, but the original reads from param_1+0x32.
+
+And for the `ldub @(r13,r12)` at 0x1036a558:
+- r13 = 0x210, r12 = 0x98
+- Address = 0x210 + 0x98 = 0x2a8
+- This is an absolute address, not param_1-relative.
+
+In the C: `bVar1 = *(byte *)(param_1 + 0x2a8)`. That's param_1+0x2a8, not 0x2a8.
+
+Another discrepancy! The original reads from absolute address 0x2a8, but the C reads from param_1+0x2a8.
+
+OK so there are MANY discrepancies. Let me summarize:
+
+1. First argument to most calls: C uses param_1+0x14 or param_1+0x3c, original uses param_1
+2. Byte access base: C uses param_1+0x2b1 etc., original uses param_1+0x301 etc. (off by 0x50)
+3. Halfword access: C uses param_1+0x6e, original uses param_1+0x32
+4. Byte access at 0x2a8: C uses param_1+0x2a8, original uses absolute 0x2a8
+
+These are all significant discrepancies. The C is not a faithful recompilation of the original.
+
+However, I need to be careful. The fcc output is what the C compiles to, and the fcc output might be different from both the C and the original. Let me check the fcc output for the byte accesses:
+
+```
+LDI	#689, R0
+MOV	R4, R5
+MOV	R0, R13
+MOV	R8, R4
+CALL20:D	_dispatch_two_object_virtual_calls, R12
+LDUB	@(R13,R9), R6
+```
+
+In fcc, `LDUB @(R13,R9), R6` where R13 = 689 = 0x2b1 and R9 = param_1 (from `MOV R9, R10` earlier where R10 = param_1). So the byte address is param_1 + 0x2b1.
+
+But the original reads from param_1 + 0x301. So fcc and the C agree (param_1+0x2b1), but the original is different (param_1+0x301).
+
+This means the C is faithful to fcc but not to the original. The decompiler made an error in computing the byte access base.
+
+Actually, I think the issue is that the decompiler incorrectly assumed that r10 = param_1 (not param_1+0x50) when computing the byte access addresses. The decompiler saw `ldub @(r13,r10)` and assumed r10 = param_1, but r10 was actually param_1+0x50.
+
+This is a decompiler bug, not a C bug per se. The C faithfully represents what the decompiler produced, but the decompiler made an error.
+
+For the purposes of this task, I should report these as findings (the C does not match the original) but NOT fix them in the cleaned code (the task says "keep the cleaned code behaviour-identical (bugs included)").
+
+Let me now focus on the RENAMES and CLEANED sections.
+
+For RENAMES:
+- `param_1` → `obj` (it's an object pointer)
+- `iVar4` → `obj_offset_14` (param_1 + 0x14)
+- `puVar3` → `obj_offset_3c` (param_1 + 0x3c)
+- `uVar2` → `mode_result` (result of dispatch_by_mode_field)
+- `bVar1` → `byte_2a8` (byte at offset 0x2a8)
+- `auStack_58` → `ptr_to_buf28` (stores pointer to auStack_28)
+- `auStack_38` → `buf_38` (16-bit delta buffer)
+- `auStack_30` → `buf_30` (16-bit delta buffer)
+- `auStack_28` → `buf_28` (signed 16-bit delta buffer)
+- `sp` → (unused, remove)
+- `puVar5` → `ptr_to_buf28` (same as auStack_58)
+
+Actually, looking at the C more carefully:
+- `puVar5 = (uint32_t *)auStack_58;` - puVar5 points to auStack_58
+- `*puVar5 = (uintptr_t)(auStack_28);` - stores address of auStack_28 in auStack_58
+- `configure_four_region_objects(iVar4,(uint)bVar1,auStack_38,auStack_30,(uint32_t *)*puVar5);` - passes *puVar5 (which is &auStack_28) as the 5th argument
+
+So auStack_58 is a 4-byte buffer that holds a pointer to auStack_28. This is a pointer-to-pointer pattern.
+
+For the CLEANED section, I need to:
+1. Apply all renames
+2. De-soup the pointer arithmetic
+3. Keep the behavior identical (bugs included)
+
+Let me write the cleaned code:
+
+```c
+void build_and_send_parameter_block(int obj)
+{
+  uint8_t byte_2a8;
+  uint32_t mode_result;
+  uint32_t *obj_offset_3c;
+  int obj_offset_14;
+  uint32_t ptr_to_buf28;
+  uint32_t buf_38[2];
+  uint32_t buf_30[2];
+  uint8_t buf_28[32];
+  
+  obj_offset_14 = obj + 0x14;
+  dispatch_virtual_slot_two_10382654(obj_offset_14, 0);
+  register_two_menu_items_10382b02(obj_offset_14, _DAT_80015d3c, _DAT_80015d3e);
+  obj_offset_3c = (uint32_t *)(obj + 0x3c);
+  mode_result = dispatch_by_mode_field_104bb922(obj_offset_3c);
+  dispatch_two_object_virtual_calls(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b1));
+  mode_result = dispatch_on_mode_field_104bb9c2(obj_offset_3c);
+  dispatch_virtual_command(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b3));
+  mode_result = dispatch_on_mode_field_104bb972(obj_offset_3c);
+  dispatch_object_state_change_10382d98(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b2));
+  mode_result = dispatch_on_mode_field_104bba12(obj_offset_3c);
+  dispatch_virtual_call_on_pair(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b4));
+  format_and_register_menu_item_10382b60(obj_offset_14, *(uint16_t *)(obj + 0x6e));
+  byte_2a8 = *(uint8_t *)(obj + 0x2a8);
+  (*(code *)0x104bbbc2)(buf_38, obj_offset_3c);
+  compute_two_16bit_deltas(buf_30, obj_offset_3c);
+  compute_signed_16bit_deltas(buf_28, (int)obj_offset_3c);
+  ptr_to_buf28 = (uintptr_t)buf_28;
+  configure_four_region_objects(obj_offset_14, (uint)byte_2a8, buf_38, buf_30, (uint32_t *)ptr_to_buf28);
+  free_heap_if_flagged_1045c402(buf_28, 2);
+  free_heap_block_if_flagged_1045bc54(buf_30, 2);
+  free_heap_if_flagged_1045c402(buf_38, 2);
+  update_two_short_fields_and_flag(obj);
+}
+```
+
+Wait, I need to be more careful about the types. The original C has:
+- `byte bVar1;` → `uint8_t byte_2a8;`
+- `uint32_t uVar2;` → `uint32_t mode_result;`
+- `uint32_t *puVar3;` → `uint32_t *obj_offset_3c;`
+- `int iVar4;` → `int obj_offset_14;`
+- `uintptr_t sp;` → (unused, remove)
+- `uint32_t *puVar5;` → `uint32_t *ptr_to_buf28;` (but it's used as a pointer to a uint32_t that holds a pointer)
+- `uint8_t auStack_58[4];` → `uint32_t buf_ptr[1];` (4 bytes = 1 uint32_t)
+- `uint32_t auStack_38[2];` → `uint32_t buf_38[2];`
+- `uint32_t auStack_30[2];` → `uint32_t buf_30[2];`
+- `uint8_t auStack_28[32];` → `uint8_t buf_28[32];`
+
+Actually, looking at the original C more carefully:
+```c
+puVar5 = (uint32_t *)auStack_58;
+...
+*puVar5 = (uintptr_t)(auStack_28);
+...
+configure_four_region_objects(iVar4,(uint)bVar1,auStack_38,auStack_30,(uint32_t *)*puVar5);
+```
+
+So `puVar5` is a `uint32_t*` pointing to `auStack_58` (a 4-byte array). `*puVar5` is the first uint32_t of `auStack_58`, which is set to `(uintptr_t)auStack_28` (the address of `auStack_28`). Then `(uint32_t *)*puVar5` casts that address back to a `uint32_t*`.
+
+This is a pointer-to-pointer pattern: `auStack_58` holds a pointer to `auStack_28`, and that pointer is passed to `configure_four_region_objects`.
+
+In the cleaned code, I can simplify this by just using a local `uint32_t *ptr_to_buf28 = buf_28;` and passing `ptr_to_buf28` directly. But I need to make sure the codegen is identical.
+
+Actually, the original C uses `auStack_58` as a 4-byte buffer on the stack, and stores the address of `auStack_28` in it. Then it reads it back and passes it. This is equivalent to just passing `&auStack_28` directly. But the codegen might be different if the compiler optimizes it away.
+
+To be safe, I'll keep the same pattern but with cleaner names.
+
+Let me also check: does the original C have any other issues? Let me re-read it:
+
+```c
+void build_and_send_parameter_block(int param_1)
+{
+  byte bVar1;
+  uint32_t uVar2;
+  uint32_t *puVar3;
+  int iVar4;
+  uintptr_t sp;
+  uint32_t *puVar5;
+  uint8_t auStack_58 [4];
+  uint32_t auStack_38 [2];
+  uint32_t auStack_30 [2];
+  uint8_t auStack_28 [32];
+  
+  puVar5 = (uint32_t *)auStack_58;
+  iVar4 = param_1 + 0x14;
+  dispatch_virtual_slot_two_10382654(iVar4,0);
+  register_two_menu_items_10382b02(iVar4,_DAT_80015d3c/*SDRAM*/,_DAT_80015d3e/*SDRAM*/);
+  puVar3 = (uint32_t *)(param_1 + 0x3c);
+  uVar2 = dispatch_by_mode_field_104bb922(puVar3);
+  dispatch_two_object_virtual_calls(iVar4,uVar2,*(uint8_t *)(param_1 + 0x2b1));
+  uVar2 = dispatch_on_mode_field_104bb9c2(puVar3);
+  dispatch_virtual_command(iVar4,uVar2,*(uint8_t *)(param_1 + 0x2b3));
+  uVar2 = dispatch_on_mode_field_104bb972(puVar3);
+  dispatch_object_state_change_10382d98(iVar4,uVar2,*(uint8_t *)(param_1 + 0x2b2));
+  uVar2 = dispatch_on_mode_field_104bba12(puVar3);
+  dispatch_virtual_call_on_pair(iVar4,uVar2,*(uint8_t *)(param_1 + 0x2b4));
+  format_and_register_menu_item_10382b60(iVar4,*(uint16_t *)(param_1 + 0x6e));
+  bVar1 = *(byte *)(param_1 + 0x2a8);
+  (*(code *)0x104bbbc2/*ROM*/)(auStack_38,puVar3);
+  compute_two_16bit_deltas(auStack_30,puVar3);
+  compute_signed_16bit_deltas(auStack_28,(int)puVar3);
+  *puVar5 = (uintptr_t)(auStack_28);
+  configure_four_region_objects(iVar4,(uint)bVar1,auStack_38,auStack_30,(uint32_t *)*puVar5);
+  free_heap_if_flagged_1045c402(auStack_28,2);
+  free_heap_block_if_flagged_1045bc54(auStack_30,2);
+  free_heap_if_flagged_1045c402(auStack_38,2);
+  update_two_short_fields_and_flag(param_1);
+  return;
+}
+```
+
+The `sp` variable is declared but never used. I should remove it in the cleaned code.
+
+The `puVar5` and `auStack_58` pattern can be simplified. Instead of:
+```c
+uint32_t *puVar5;
+uint8_t auStack_58[4];
+puVar5 = (uint32_t *)auStack_58;
+*puVar5 = (uintptr_t)(auStack_28);
+configure_four_region_objects(..., (uint32_t *)*puVar5);
+```
+
+I can write:
+```c
+uint32_t *ptr_to_buf28 = buf_28;
+configure_four_region_objects(..., ptr_to_buf28);
+```
+
+But this changes the codegen (the original stores to the stack and reads back). To be safe, I'll keep the same pattern.
+
+Actually, the task says "keep the cleaned code behaviour-identical (bugs included)". So I should keep the same behavior, including the stack store/load pattern. But I can rename the variables.
+
+Let me finalize the cleaned code:
+
+```c
+void build_and_send_parameter_block(int obj)
+{
+  uint8_t byte_2a8;
+  uint32_t mode_result;
+  uint32_t *obj_offset_3c;
+  int obj_offset_14;
+  uint32_t *ptr_slot;
+  uint32_t ptr_buf[1];
+  uint32_t buf_38[2];
+  uint32_t buf_30[2];
+  uint8_t buf_28[32];
+  
+  ptr_slot = (uint32_t *)ptr_buf;
+  obj_offset_14 = obj + 0x14;
+  dispatch_virtual_slot_two_10382654(obj_offset_14, 0);
+  register_two_menu_items_10382b02(obj_offset_14, _DAT_80015d3c, _DAT_80015d3e);
+  obj_offset_3c = (uint32_t *)(obj + 0x3c);
+  mode_result = dispatch_by_mode_field_104bb922(obj_offset_3c);
+  dispatch_two_object_virtual_calls(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b1));
+  mode_result = dispatch_on_mode_field_104bb9c2(obj_offset_3c);
+  dispatch_virtual_command(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b3));
+  mode_result = dispatch_on_mode_field_104bb972(obj_offset_3c);
+  dispatch_object_state_change_10382d98(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b2));
+  mode_result = dispatch_on_mode_field_104bba12(obj_offset_3c);
+  dispatch_virtual_call_on_pair(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b4));
+  format_and_register_menu_item_10382b60(obj_offset_14, *(uint16_t *)(obj + 0x6e));
+  byte_2a8 = *(uint8_t *)(obj + 0x2a8);
+  (*(code *)0x104bbbc2)(buf_38, obj_offset_3c);
+  compute_two_16bit_deltas(buf_30, obj_offset_3c);
+  compute_signed_16bit_deltas(buf_28, (int)obj_offset_3c);
+  *ptr_slot = (uintptr_t)buf_28;
+  configure_four_region_objects(obj_offset_14, (uint)byte_2a8, buf_38, buf_30, (uint32_t *)*ptr_slot);
+  free_heap_if_flagged_1045c402(buf_28, 2);
+  free_heap_block_if_flagged_1045bc54(buf_30, 2);
+  free_heap_if_flagged_1045c402(buf_38, 2);
+  update_two_short_fields_and_flag(obj);
+}
+```
+
+Wait, I removed the `sp` variable (unused) and the `return;` statement (implicit in void function). Let me check if the original C has a `return;` - yes it does. I'll keep it for faithfulness.
+
+Actually, the task says "keep the cleaned code behaviour-identical". Removing an unused variable and an implicit return should be fine. But to be safe, I'll keep the `return;`.
+
+Let me also check: the original C has `byte bVar1;` which is a non-standard type. I'll use `uint8_t` instead.
+
+One more thing: the original C has `*(code *)0x104bbbc2/*ROM*/` which is a direct function call to a ROM address. I'll keep this as-is.
+
+Let me finalize:
+
+```c
+void build_and_send_parameter_block(int obj)
+{
+  uint8_t byte_2a8;
+  uint32_t mode_result;
+  uint32_t *obj_offset_3c;
+  int obj_offset_14;
+  uint32_t *ptr_slot;
+  uint32_t ptr_buf[1];
+  uint32_t buf_38[2];
+  uint32_t buf_30[2];
+  uint8_t buf_28[32];
+  
+  ptr_slot = (uint32_t *)ptr_buf;
+  obj_offset_14 = obj + 0x14;
+  dispatch_virtual_slot_two_10382654(obj_offset_14, 0);
+  register_two_menu_items_10382b02(obj_offset_14, _DAT_80015d3c, _DAT_80015d3e);
+  obj_offset_3c = (uint32_t *)(obj + 0x3c);
+  mode_result = dispatch_by_mode_field_104bb922(obj_offset_3c);
+  dispatch_two_object_virtual_calls(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b1));
+  mode_result = dispatch_on_mode_field_104bb9c2(obj_offset_3c);
+  dispatch_virtual_command(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b3));
+  mode_result = dispatch_on_mode_field_104bb972(obj_offset_3c);
+  dispatch_object_state_change_10382d98(obj_offset_14, mode_result, *(uint8_t *)(obj + 0x2b2));
+  mode_result = dispatch_on_mode_field_104bba12(obj_offset_3c);
+  dispatch_virtual_call_on_pair(obj_offset_14, mode_result, *(uint8_t

@@ -11,10 +11,10 @@
 uint32_t get_or_init_singleton_object_10368f62(void)
 
 {
-  if (_DAT_800157f4/*SDRAM*/ == 0) {
-    _DAT_800157f4/*SDRAM*/ = 1;
-    cls_10557b38_new((cls_10557b38 *)0x80015530/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x80004364/*SDRAM*/);
+  if (_DAT_800157f4 == 0) {
+    _DAT_800157f4 = 1;
+    cls_10557b38_new((cls_10557b38 *)0x80015530);
+    prepend_to_singly_linked_list((void *)0x80004364);
   }
-  return 0x80015530/*SDRAM*/;
+  return 0x80015530;
 }

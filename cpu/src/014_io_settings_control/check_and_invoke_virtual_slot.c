@@ -14,17 +14,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_and_invoke_virtual_slot(int *param_1, uint32_t param_x1)
+bool check_and_invoke_virtual_slot(cls_10557b38 *obj, uint32_t sub_id)
 
 {
-  int iVar1;
-  
-  iVar1 = decrement_byte_and_notify((uint32_t)param_1, (uint32_t)param_x1);
-  if (iVar1 != 0) {
-    *(uint8_t *)((int)param_1 + 0x2c1) = 0;
-    init_object_state_from_ram_flags(param_1);
-    (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-    request_ui_sync_code_4(param_1 + 5);
+  int status;
+
+  status = decrement_byte_and_notify((uint32_t)obj, sub_id);
+  if (status != 0) {
+    ((uint8_t *)&obj->field_0x2c0)[1] = 0;
+    init_object_state_from_ram_flags(obj);
+    ((vtbl_entry *)obj->field_0x0)[8].fn((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
+    request_ui_sync_code_4(&obj->field_0x14);
   }
-  return iVar1 != 0;
+  return status != 0;
 }
