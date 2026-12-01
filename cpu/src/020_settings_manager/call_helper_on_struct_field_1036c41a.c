@@ -17,15 +17,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-int call_helper_on_struct_field_1036c41a(void *param_1,void *param_2,uint32_t param_3)
+int call_helper_on_struct_field_1036c41a(void *unused_ctx, void *target_ptr, uint32_t enable_flag)
 
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  iVar1 = check_mode_transition_allowed(*(uint32_t *)(iVar1 + 4),param_2,param_3);
-  if (iVar1 != 0) {
+  uint32_t *singleton_ptr;
+  uint32_t transition_result;
+
+  singleton_ptr = (uint32_t *)get_or_create_singleton_object_10390eea();
+  transition_result = check_mode_transition_allowed(singleton_ptr[1], target_ptr, enable_flag);
+  if (transition_result != 0) {
     call_helper_on_fetched_pointer();
   }
-  return iVar1;
+  return transition_result;
 }

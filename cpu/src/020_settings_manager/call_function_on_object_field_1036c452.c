@@ -16,9 +16,11 @@
 void call_function_on_object_field_1036c452(void)
 
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  (*(code *)0x103908be/*ROM*/)(*(uint32_t *)(iVar1 + 4));
+  int singleton_ptr;
+  int field_0x04;
+
+  singleton_ptr = get_or_create_singleton_object_10390eea();
+  field_0x04 = *(uint32_t *)(singleton_ptr + 4);
+  (*(code *)0x103908be/*ROM*/)(field_0x04);
   return;
 }

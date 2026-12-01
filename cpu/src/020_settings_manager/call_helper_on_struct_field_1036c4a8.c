@@ -7,11 +7,12 @@
 #include "funcs.h"
 
 void call_helper_on_struct_field_1036c4a8(void)
-
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  call_helper_with_offset_0x44(*(uint32_t *)(iVar1 + 4));
+  uint32_t singleton;
+  uint32_t sub_obj;
+
+  singleton = get_or_create_singleton_object_10390eea();
+  sub_obj = *(uint32_t *)(singleton + 4); // offset-0x4 member: sub-object pointer
+  call_helper_with_offset_0x44(sub_obj);
   return;
 }

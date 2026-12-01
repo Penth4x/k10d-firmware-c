@@ -16,6 +16,7 @@
 void store_result_in_global_1036b8b0(void)
 
 {
-  DAT_800043a0/*SDRAM*/ = check_setting_0xcf_zero((void*)0x800158d4/*SDRAM*/);
+  /* Query the setting at SDRAM 0x800158d4 and cache the boolean result in the global flag. */
+  DAT_800043a0/*SDRAM*/ = check_setting_0xcf_zero((int *)0x800158d4/*SDRAM*/);
   return;
 }

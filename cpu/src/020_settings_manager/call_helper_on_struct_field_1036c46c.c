@@ -17,9 +17,8 @@
 void call_helper_on_struct_field_1036c46c(void)
 
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  check_and_reset_object_field(*(uint32_t *)(iVar1 + 4));
+  uint32_t *singleton_obj = (uint32_t *)get_or_create_singleton_object_10390eea();
+
+  check_and_reset_object_field(singleton_obj[1]);
   return;
 }

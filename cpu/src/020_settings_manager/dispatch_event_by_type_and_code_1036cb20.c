@@ -8,54 +8,54 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_event_by_type_and_code_1036cb20(cls_10557d80 *param_1,int *param_2)
+void dispatch_event_by_type_and_code_1036cb20(cls_10557d80 *obj,int *event)
 
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  int iVar4;
+  int event_type;
+  uint event_code;
+  uint32_t global_offset;
+  int vtable_ptr;
   
-  iVar1 = *param_2;
-  if (iVar1 == 1) {
-    if (param_1->field_0x70 != 0) {
-      param_1->field_0x248 = param_2[1];
-      iVar1 = *(int *)param_1->field_0x70;
-      iVar1 = (((vtbl_entry*)(iVar1))[25].fn)((int)param_1->field_0x70 + (int)*(short *)(iVar1 + 200));
-      if (iVar1 != 0) {
-        iVar4 = *(int *)param_1->field_0x70;
-        (((vtbl_entry*)(iVar4))[24].fn)
-                  ((int)param_1->field_0x70 + (int)((vtbl_entry*)(iVar4))[24].adj,iVar1 + -1);
+  event_type = *event;
+  if (event_type == 1) {
+    if (obj->field_0x70 != 0) {
+      obj->field_0x248 = event[1];
+      vtable_ptr = *(int *)obj->field_0x70;
+      event_type = ((vtbl_entry *)(vtable_ptr))[25].fn((int)obj->field_0x70 + (int)*(short *)(vtable_ptr + 200));
+      if (event_type != 0) {
+        vtable_ptr = *(int *)obj->field_0x70;
+        ((vtbl_entry *)(vtable_ptr))[24].fn((int)obj->field_0x70 + (int)((vtbl_entry *)(vtable_ptr))[24].adj,
+                                             event_type + -1);
       }
     }
   }
-  else if ((iVar1 != 2) && (iVar1 == 4)) {
-    uVar2 = param_2[1];
-    uVar3 = _DAT_105bb5f4/*ROM*/;
-    if (uVar2 != 7) {
-      if (uVar2 < 8) {
-        if (((uVar2 != 0) && (uVar2 != 1)) && (uVar2 != 3)) {
+  else if ((event_type != 2) && (event_type == 4)) {
+    event_code = event[1];
+    global_offset = _DAT_105bb5f4/*ROM*/;
+    if (event_code != 7) {
+      if (event_code < 8) {
+        if (((event_code != 0) && (event_code != 1)) && (event_code != 3)) {
           return;
         }
       }
-      else if (uVar2 != 10) {
-        if (uVar2 == 0xc) {
-          if (param_1->field_0x244 != 0) {
+      else if (event_code != 10) {
+        if (event_code == 0xc) {
+          if (obj->field_0x244 != 0) {
             return;
           }
-          param_1->field_0x14 = 1;
-          param_1->field_0x15 = 1;
+          obj->field_0x14 = 1;
+          obj->field_0x15 = 1;
           return;
         }
-        if (uVar2 != 0x29) {
+        if (event_code != 0x29) {
           return;
         }
         if (DAT_800043a1/*SDRAM*/ != '\0') {
-          uVar3 = _DAT_105bb5f8/*ROM*/;
+          global_offset = _DAT_105bb5f8/*ROM*/;
         }
       }
     }
-    forward_param_to_global_offset(param_1,uVar3);
+    forward_param_to_global_offset(obj,global_offset);
   }
   return;
 }

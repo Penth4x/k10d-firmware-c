@@ -6,12 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_param_to_global_offset(void *param_1,uint32_t param_2)
-
+void forward_param_to_global_offset(void *obj, uint32_t value)
 {
-  int iVar1;
-  
-  iVar1 = get_or_create_singleton_object_10390eea();
-  forward_two_params_to_helper_10390990(*(uint32_t *)(iVar1 + 4),param_2);
+  uint32_t singleton;
+  uint32_t target_field;
+
+  singleton = get_or_create_singleton_object_10390eea();
+  target_field = *(uint32_t *)(singleton + 4); /* singleton member at offset 0x4 */
+  forward_two_params_to_helper_10390990(target_field, value);
   return;
 }

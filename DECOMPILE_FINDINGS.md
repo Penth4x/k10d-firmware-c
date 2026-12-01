@@ -2246,3 +2246,25 @@ The C faithfully models the original machine code. Tracing the disasm: `ld @r4,r
 ## register_and_activate_event  (`cpu/src/019_menu_settings_manager/register_and_activate_event.c`)
 - [type] opaque object `param_1`: fields at 0x8 and 0xc dereferenced via `*(uint32_t *)(param_1 + 0xNN)` but no struct type in signature; caller `run_exposure_sequence_10367ff4(cls_105579a8 *mode_mgr)` passes `cls_105579a8 *` directly, so retype `param_1` to `cls_105579a8 *`. The struct lacks `field_0x08`/`field_0x0c` members, so offset accesses must remain as casts with named locals.
 - [none] the original reads `param_1+0xc` TWICE (once before each callee) — the two reads are separated by the `eventflag_wai_flg` call, so they must not be hoisted into a single local (that would drop one `ld` and change behaviour if the first call mutates the field).
+
+## call_function_on_object_field_1036c452  (`cpu/src/020_settings_manager/call_function_on_object_field_1036c452.c`)
+- none
+- [type] opaque object iVar1 (return of get_or_create_singleton_object_10390eea): field at offset 0x4 dereferenced as uint32_t function-pointer argument but no struct type; recover by identifying the singleton class from the getter's implementation or from other functions that access the same object's fields
+
+## call_helper_on_struct_field_1036c46c  (`cpu/src/020_settings_manager/call_helper_on_struct_field_1036c46c.c`)
+- none
+- [type] opaque object `singleton_obj` (return of `get_or_create_singleton_object_10390eea`): field at offset 0x4 dereferenced but no struct type; recover by naming the singleton class returned by `get_or_create_singleton_object_10390eea` and its field at +4 (the value forwarded to `check_and_reset_object_field`). The callers of this function pass no arguments, so the object's type must come from the singleton getter's return / struct definition, not from caller arg types.
+
+## call_helper_on_struct_field_1036c4a8  (`cpu/src/020_settings_manager/call_helper_on_struct_field_1036c4a8.c`)
+- none
+- [type] opaque object `singleton` (return of `get_or_create_singleton_object_10390eea`): field at offset `0x4` dereferenced (`*(uint32_t *)(singleton + 4)`) but no struct type; no vtable to pin the class. Recover by identifying the singleton class (unit `020_settings_manager`) and naming its offset-`0x4` member — that member is a sub-object pointer handed to `call_helper_with_offset_0x44`, whose own body (offset `0x44` access) reveals the sub-object's type.
+
+## call_single_helper_1036c660  (`cpu/src/020_settings_manager/call_single_helper_1036c660.c`)
+- [B-3] under-arity dropped-register-arg @ `lens_fw_update_teardown();` (0 args in C) vs `ldi:32 #0x80015f18,r4` / `ldi:8 #0x10,r5` (delay slot) / `ldi:20 #0x214,r6` / `ldi:32 #0x104c3daa,r7` / `st r12,@r15` / `st r12,@(r15,4)` (6 args in asm: r4=0x80015f18, r5=0x10, r6=0x214, r7=0x104c3daa, [sp]=0, [sp+4]=0) -> the decompiled C drops all four register arguments and both stack arguments to the call at 0x10547044; the callee prototype `void lens_fw_update_teardown(void)` reflects the wrong 0-arity, so the recompiled code invokes the target with no arguments at all.
+
+## dispatch_mode_change_event_1036c884  (`cpu/src/020_settings_manager/dispatch_mode_change_event_1036c884.c`)
+- [none] The decompiled C faithfully represents the original machine code. All control flow paths, memory accesses (offsets, widths), call arguments (resolved via delay slots), and the epilogue logic match the disassembly. The two switch tables (field_0x244==1: 13 entries for values 12–24; field_0x244==0: 37 entries for values 5–41) match the C case labels exactly. The `read_array_element_bounded(singleton, index)` call arguments are correctly resolved from the delay slots.
+
+## forward_param_to_global_offset  (`cpu/src/020_settings_manager/forward_param_to_global_offset.c`)
+- [type] opaque object `singleton` (return of `get_or_create_singleton_object_10390eea`): field at offset `0x4` dereferenced as `uint32_t` but no struct type; the singleton has no visible vtable and no caller context identifies its class — recover by inspecting the singleton's constructor/initialiser at `0x10390eea` to see what struct it allocates and what member lives at `+0x4`.
+- none
