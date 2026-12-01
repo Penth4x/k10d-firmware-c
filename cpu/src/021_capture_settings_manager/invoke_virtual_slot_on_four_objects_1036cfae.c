@@ -6,16 +6,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_on_four_objects_1036cfae(cls_10557d80 *param_1)
+void invoke_virtual_slot_on_four_objects_1036cfae(cls_10557d80 *obj)
 
 {
-  (((vtbl_entry*)(param_1->field_0x74))[12].fn)
-            ((int)&param_1->field_0x74 + (int)((vtbl_entry*)(param_1->field_0x74))[12].adj);
-  (((vtbl_entry*)(param_1->field_0xe4))[12].fn)
-            ((int)&param_1->field_0xe4 + (int)((vtbl_entry*)(param_1->field_0xe4))[12].adj);
-  (((vtbl_entry*)(param_1->field_0x170))[12].fn)
-            ((int)&param_1->field_0x170 + (int)((vtbl_entry*)(param_1->field_0x170))[12].adj);
-  (((vtbl_entry*)(*(int *)&param_1->field_0x21c))[12].fn)
-            (&param_1->field_0x21c + ((vtbl_entry*)(*(int *)&param_1->field_0x21c))[12].adj);
+  /* vtable slot 12 (offset 0x60, 8-byte entries) on each of four sub-objects;
+   * the "this" passed is &field + signed 16-bit this-adjustment (raw byte add, no scale) */
+  (((vtbl_entry *)(obj->field_0x74))[12].fn)
+      ((int)&obj->field_0x74 + (int)((vtbl_entry *)(obj->field_0x74))[12].adj);
+  (((vtbl_entry *)(obj->field_0xe4))[12].fn)
+      ((int)&obj->field_0xe4 + (int)((vtbl_entry *)(obj->field_0xe4))[12].adj);
+  (((vtbl_entry *)(obj->field_0x170))[12].fn)
+      ((int)&obj->field_0x170 + (int)((vtbl_entry *)(obj->field_0x170))[12].adj);
+  (((vtbl_entry *)(*(int *)&obj->field_0x21c))[12].fn)
+      (&obj->field_0x21c + ((vtbl_entry *)(*(int *)&obj->field_0x21c))[12].adj);
   return;
 }

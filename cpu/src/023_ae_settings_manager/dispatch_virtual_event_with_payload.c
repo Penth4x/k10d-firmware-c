@@ -9,30 +9,39 @@
 void dispatch_virtual_event_with_payload(int param_1)
 
 {
+  cls_10557d80 *obj = (cls_10557d80 *)param_1;
+
   struct {
     uint32_t uStack_28;
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
-  } _cfg_28;
-  uint32_t uVar1;
-  int iVar2;
-  uintptr_t sp;
-  uint16_t uStack_1a;
-  uint32_t auStack_18 [4];
-  
-  _cfg_28.uStack_28 = *(uint32_t *)(*(int *)(param_1 + 0x24c) * 0x214 + -0x7ffea0c8);
-  _cfg_28.uStack_24 = *(uint32_t *)(*(int *)(param_1 + 0x24c) * 0x214 + -0x7ffea0c4);
-  _cfg_28.uStack_20 = *(uint32_t *)(*(int *)(param_1 + 0x24c) * 0x214 + -0x7ffea0c0);
-  copy_two_words_from_param2((int)auStack_18,*(int *)(param_1 + 0x24c) * 0x214 + -0x7ffea0e8);
-  uVar1 = return_first_word_1045c514(auStack_18);
-  _cfg_28.uStack_1c = (short)uVar1;
-  uVar1 = read_struct_field_at_offset_4(auStack_18);
-  iVar2 = **(int **)(param_1 + 0x70);
-  uStack_1a = (short)uVar1;
-  (((vtbl_entry*)(iVar2))[19].fn)
-            ((int)*(int **)(param_1 + 0x70) + (int)((vtbl_entry*)(iVar2))[19].adj,
-             *(uint32_t *)(param_1 + 0x24c),&_cfg_28.uStack_28);
-  free_heap_if_flagged_1045c402(auStack_18,2);
-  return;
+    uint16_t uStack_1a;
+  } event_cfg;
+  uint32_t word_val;
+  uint32_t scratch_buf[4];
+  int vtbl;
+
+  /* each line reloads obj+0x24c independently (matches original, no CSE) */
+  event_cfg.uStack_28 = *(uint32_t *)((int)*(uint32_t *)obj->_tail * 0x214 + 0x80015f38);
+  event_cfg.uStack_24 = *(uint32_t *)((int)*(uint32_t *)obj->_tail * 0x214 + 0x80015f3c);
+  event_cfg.uStack_20 = *(uint32_t *)((int)*(uint32_t *)obj->_tail * 0x214 + 0x80015f40);
+
+  copy_two_words_from_param2((int)scratch_buf,
+                             (int)*(uint32_t *)obj->_tail * 0x214 + 0x80015f18);
+
+  word_val = return_first_word_1045c514(scratch_buf);
+  event_cfg.uStack_1c = (short)word_val;
+
+  word_val = read_struct_field_at_offset_4(scratch_buf);
+  event_cfg.uStack_1a = (short)word_val;
+
+  vtbl = *(int *)obj->field_0x70;
+
+  ((vtbl_entry *)vtbl)[19].fn(
+      (int)vtbl + (int)((vtbl_entry *)vtbl)[19].adj,
+      *(uint32_t *)obj->_tail,
+      &event_cfg.uStack_28);
+
+  free_heap_if_flagged_1045c402(scratch_buf, 2);
 }

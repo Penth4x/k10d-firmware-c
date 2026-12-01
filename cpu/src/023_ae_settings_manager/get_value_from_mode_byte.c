@@ -13,22 +13,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_value_from_mode_byte(int param_1)
+uint32_t get_value_from_mode_byte(cls_10557d80 *obj)
 
 {
-  char cVar1;
-  uint32_t uVar2;
-  
-  cVar1 = *(char *)(param_1 + 0x6c);
-  uVar2 = 9;
-  if (cVar1 == '\0') {
-    uVar2 = 9;
+  uint8_t mode_byte;
+  uint32_t result;
+
+  mode_byte = *(uint8_t *)&obj->field_0x6c;
+  result = 9;
+  if (mode_byte == 0) {
+    result = 9;
   }
-  else if (cVar1 == '\x01') {
-    uVar2 = 4;
+  else if (mode_byte == 1) {
+    result = 4;
   }
-  else if (cVar1 == '\x02') {
-    uVar2 = 0x10;
+  else if (mode_byte == 2) {
+    result = 0x10;
   }
-  return uVar2;
+  return result;
 }

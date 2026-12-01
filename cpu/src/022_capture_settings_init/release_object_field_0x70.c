@@ -14,12 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_object_field_0x70(void *param_1)
+void release_object_field_0x70(cls_10557d80 *obj)
 
 {
+  uint32_t sub_ptr;
   call_helper_on_struct_field_1036c46c();
-  if (*(void **)((int)param_1 + 0x70) != 0) {
-    call_helper_on_struct_field_1036c41a(param_1,*(void **)((int)param_1 + 0x70),1);
+  sub_ptr = obj->field_0x70;
+  if (sub_ptr != 0) {
+    call_helper_on_struct_field_1036c41a(obj, (void *)sub_ptr, 1);
   }
   return;
 }

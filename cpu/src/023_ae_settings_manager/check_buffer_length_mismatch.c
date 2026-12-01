@@ -16,20 +16,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_buffer_length_mismatch(void *param_1)
+uint32_t check_buffer_length_mismatch(cls_10557d80 *obj)
 
 {
-  uint32_t uVar1;
-  int iVar2;
-  int iVar3;
-  char cVar4;
-  
-  iVar2 = get_value_from_mode_byte((int)param_1);
-  iVar3 = read_byte_at_offset_one_1051e4f6((int)param_1 + 0x1c);
-  cVar4 = read_byte_at_offset_four_1051e508((int)param_1 + 0x1c);
-  uVar1 = 0;
-  if ((iVar3 != iVar2) || (cVar4 == '\0')) {
-    uVar1 = 1;
+  uint32_t mismatch;
+  int mode_byte_val;
+  int byte_at_mode_val;
+  char byte_at_obj;
+
+  mode_byte_val = get_value_from_mode_byte((int)obj);
+  byte_at_mode_val = read_byte_at_offset_one_1051e4f6(mode_byte_val);
+  byte_at_obj = read_byte_at_offset_four_1051e508((int)obj);
+  mismatch = 0;
+  if (((int)obj != mode_byte_val) || (byte_at_obj == '\0')) {
+    mismatch = 1;
   }
-  return uVar1;
+  return mismatch;
 }
