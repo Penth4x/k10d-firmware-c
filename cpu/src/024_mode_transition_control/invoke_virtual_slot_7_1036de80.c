@@ -13,10 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_7_1036de80(cls_10557ecc *param_1)
+void invoke_virtual_slot_7_1036de80(cls_10557ecc *obj)
 
 {
-  (((vtbl_entry*)(param_1->field_0x18))[7].fn)
-            ((int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[7].adj,0);
-  return;
+  vtbl_entry *vt = (vtbl_entry *)obj->field_0x18;
+  /* Cfront this-adjustment: signed 16-bit offset from vtable entry 7 */
+  int this_ptr = (int)&obj->field_0x18 + (int)vt[7].adj;
+  vt[7].fn(this_ptr, 0);
 }

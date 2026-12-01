@@ -15,71 +15,71 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t map_two_state_codes(int param_1)
+uint32_t map_two_state_codes(cls_10557ecc *obj)
 
 {
-  int iVar1;
-  int iVar2;
-  uint32_t uVar3;
-  
-  iVar2 = read_struct_field_at_index_104c2890((void *)0x80015d38/*SDRAM*/,0);
-  iVar1 = *(int *)(param_1 + 0x2b0);
-  if (iVar1 == 0) {
-    if (iVar2 != 1) {
-      if (iVar2 == 8) {
+  int field_val;
+  int state_code;
+  uint32_t result;
+
+  state_code = read_struct_field_at_index_104c2890((void *)0x80015d38/*SDRAM*/, 0);
+  field_val = obj->field_0x2b0;
+  if (field_val == 0) {
+    if (state_code != 1) {
+      if (state_code == 8) {
         return 2;
       }
-      if (iVar2 == 3) goto LAB_1036e524;
-      if (iVar2 == 6) {
+      if (state_code == 3) goto LAB_1036e524;
+      if (state_code == 6) {
         return 1;
       }
     }
 LAB_1036e51c:
-    uVar3 = 0;
+    result = 0;
   }
   else {
-    if (iVar1 == 1) {
-      if (iVar2 == 1) {
+    if (field_val == 1) {
+      if (state_code == 1) {
         return 2;
       }
-      if (iVar2 != 8) {
-        if (iVar2 == 3) {
+      if (state_code != 8) {
+        if (state_code == 3) {
           return 1;
         }
-        if (iVar2 != 6) {
+        if (state_code != 6) {
           return 1;
         }
         goto LAB_1036e51c;
       }
     }
-    else if (iVar1 == 2) {
-      if (iVar2 != 1) {
-        if (iVar2 == 8) {
+    else if (field_val == 2) {
+      if (state_code != 1) {
+        if (state_code == 8) {
           return 1;
         }
-        if (iVar2 == 3) goto LAB_1036e51c;
-        if (iVar2 == 6) {
+        if (state_code == 3) goto LAB_1036e51c;
+        if (state_code == 6) {
           return 2;
         }
       }
     }
     else {
-      if (iVar1 != 3) {
+      if (field_val != 3) {
         return 0;
       }
-      if (iVar2 == 1) {
+      if (state_code == 1) {
         return 1;
       }
-      if (iVar2 == 8) goto LAB_1036e51c;
-      if (iVar2 == 3) {
+      if (state_code == 8) goto LAB_1036e51c;
+      if (state_code == 3) {
         return 2;
       }
-      if (iVar2 != 6) {
+      if (state_code != 6) {
         return 1;
       }
     }
 LAB_1036e524:
-    uVar3 = 3;
+    result = 3;
   }
-  return uVar3;
+  return result;
 }

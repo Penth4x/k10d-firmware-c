@@ -6,14 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_object_field_from_flag(void *param_1)
+void set_object_field_from_flag(cls_10557ecc *obj)
 
 {
-  if (*(char *)((int)param_1 + 0x2b4) == '\0') {
-    *(int *)((int)param_1 + 0x14) = (int)param_1 + 0x18;
+  if (*(uint8_t *)&obj->field_0x2b4 == 0) {
+    obj->field_0x14 = (uint32_t)&obj->field_0x18;
   }
   else {
-    *(uint32_t *)((int)param_1 + 0x14) = 0x80018060/*SDRAM*/;
+    obj->field_0x14 = 0x80018060;
   }
   return;
 }

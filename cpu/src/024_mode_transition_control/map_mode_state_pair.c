@@ -6,51 +6,52 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t map_mode_state_pair(void *param_1)
+uint32_t map_mode_state_pair(cls_10557ecc *obj)
 
 {
-  int iVar1;
-  
-  read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
-  iVar1 = map_mode_code_to_index_104bb5c4((uint32_t)param_1);
-  if (iVar1 == 0) {
-    iVar1 = *(int *)((int)param_1 + 0x2b0);
-    if (iVar1 == 0) {
+  uint32_t mapped;
+
+  read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
+  mapped = map_mode_code_to_index_104bb5c4((uint32_t)obj);
+
+  if (mapped == 0) {
+    mapped = obj->field_0x2b0;
+    if (mapped == 0) {
       return 0;
     }
-    if (iVar1 == 1) {
+    if (mapped == 1) {
       return 1;
     }
-    if (iVar1 != 2) {
-      if (iVar1 != 3) {
+    if (mapped != 2) {
+      if (mapped != 3) {
         return 0;
       }
       return 3;
     }
   }
-  else if (iVar1 == 1) {
-    iVar1 = *(int *)((int)param_1 + 0x2b0);
-    if (iVar1 == 0) {
+  else if (mapped == 1) {
+    mapped = obj->field_0x2b0;
+    if (mapped == 0) {
       return 1;
     }
-    if (iVar1 != 1) {
-      if (iVar1 == 2) {
+    if (mapped != 1) {
+      if (mapped == 2) {
         return 3;
       }
-      if (iVar1 != 3) {
+      if (mapped != 3) {
         return 0;
       }
       return 0;
     }
   }
-  else if (iVar1 == 2) {
-    iVar1 = *(int *)((int)param_1 + 0x2b0);
-    if (iVar1 != 0) {
-      if (iVar1 == 1) {
+  else if (mapped == 2) {
+    mapped = obj->field_0x2b0;
+    if (mapped != 0) {
+      if (mapped == 1) {
         return 3;
       }
-      if (iVar1 != 2) {
-        if (iVar1 == 3) {
+      if (mapped != 2) {
+        if (mapped == 3) {
           return 1;
         }
         return 0;
@@ -59,20 +60,20 @@ uint32_t map_mode_state_pair(void *param_1)
     }
   }
   else {
-    if (iVar1 != 3) {
+    if (mapped != 3) {
       return 0;
     }
-    iVar1 = *(int *)((int)param_1 + 0x2b0);
-    if (iVar1 == 0) {
+    mapped = obj->field_0x2b0;
+    if (mapped == 0) {
       return 3;
     }
-    if (iVar1 == 1) {
+    if (mapped == 1) {
       return 0;
     }
-    if (iVar1 == 2) {
+    if (mapped == 2) {
       return 1;
     }
-    if (iVar1 != 3) {
+    if (mapped != 3) {
       return 0;
     }
   }

@@ -2383,3 +2383,30 @@ The fcc recompile has a codegen defect (it merges the four branches into a commo
 - none
 
 The original is a single `ret` (0x9720) — a pure no-op stub. The decompiled C (`{ return; }`) and the fcc output (`RET`) match it exactly: no memory accesses, no side effects, no control flow, no arguments consumed. The unused `param_x0` (r4) is declared and ignored in both, which is faithful. No bug class applies.
+
+## invoke_virtual_slot_7_1036de80  (`cpu/src/024_mode_transition_control/invoke_virtual_slot_7_1036de80.c`)
+- none
+
+The C faithfully represents the machine code. Tracing the original disasm with correct FR operand order (`OP Rj,Ri` → `Ri = Ri OP Rj`, second operand is destination):
+
+1. `ld @(r13,r4),r0` → r0 = *(param_1+0x18) = vtable pointer
+2. `addn r12,r0` (r12=0x38) → r0 = vtable+0x38
+3. `lduh @r0,r1` → r1 = *(uint16*)(vtable+0x38) = 16-bit this-adjustment
+4. `extsh r1` → sign-extend to 32-bit
+5. `addn r4,r12` (r12=0x18) → **r12** = 0x18 + param_1 (NOT r4!)
+6. `addn r1,r12` → **r12** = param_1 + 0x18 + adj (the adjusted this-pointer)
+7. `ld @(r13,r0),r0` (r13=0x4) → r0 = *(vtable+0x3c) = slot 7 function pointer
+8. `mov r12,r4` → **r4** = r12 = param_1 + 0x18 + adj (1st call argument)
+9. `call:d @r0` / delay slot `ldi:8 #0x0,r5` → 2nd arg = 0
+
+The C's `(int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[7].adj` exactly matches r4 at call time. The `lduh`+`extsh` pair matches a signed 16-bit `adj` field. The fcc asm confirms: `ADD R12,R4` / `ADD R1,R12` / `CALL:D @R0` with no extra `mov` — fcc folded the `mov r12,r4` into its register allocation, but the data flow is identical.
+
+## map_mode_state_pair  (`cpu/src/024_mode_transition_control/map_mode_state_pair.c`)
+- [B-3] wrong 1st-arg to `map_mode_code_to_index`: C passes `param_1` but original passes the return value of `read_struct_field_at_index` @ `iVar1 = map_mode_code_to_index_104bb5c4((uint32_t)param_1)` vs `0x1036e140: call @r12` (non-delayed; r4 = return of prior `call:d @r12` at 0x1036e136, NOT param_1 which was overwritten by `ldi:32 #0x80015b24,r4` at 0x1036e12a) -> the decompiler failed to track that r4 was clobbered by the first call's return value and incorrectly re-used the initial `mov r4,r9` value; the second call in the original receives the field-read result as its argument, not the object pointer.
+
+## read_two_shorts_from_buffer  (`cpu/src/024_mode_transition_control/read_two_shorts_from_buffer.c`)
+- [type] opaque object `param_1`: fields at 0xbc, 0xc0, 0xc4 (word loads), 0x9c (passed as copy source), 0x18 (cast to `cls_10559dac *` for menu registration), 0x2ac (byte load) dereferenced but no struct type; the known `cls_10559dac` struct only covers 0x0–0x24 and is unrelated to these offsets. Recovery: identify the enclosing mode-transition control block (unit `024_mode_transition_control`) from the caller `toggle_flag_and_run_handler(cls_10557ecc *)` — the caller's `cls_10557ecc` likely embeds or points to this larger record; cross-reference other functions in the same unit that access the same offset cluster (0x9c/0xbc/0xc0/0xc4/0x18/0x2ac) to reconstruct the full struct.
+
+## retry_virtual_call_until_not_three_1036e532  (`cpu/src/024_mode_transition_control/retry_virtual_call_until_not_three_1036e532.c`)
+- [B-3] Virtual call at `0x1036e558` passes 4 args (r4=this, r5=param_2, r6=param_3, r7=param_4) but C renders only 1 arg (`this`). @ `(((vtbl_entry*)(...))[2].fn)(...adj + param_4)` vs `call:d @r12` with r5=param_2, r6=param_3, r7=param_4 still live in registers → the C drops 3 forwarded register args; fcc happens to leave R5–R7 unmodified so the recompiled asm is accidentally equivalent, but the C is not faithful.
+- [type] opaque object `param_4`: field at offset 0x14 dereferenced as a vtable pointer (`*(int*)(param_4 + 0x14)` → vtbl_entry array) but no struct type. The vtable at `*(param_4 + 0x14)` identifies the class; the caller passes `(int)sub_obj` as this argument, so the struct type is whatever class `sub_obj` belongs to. Recover by identifying the class from the caller's `sub_obj` type and adding a `field_0x14` vtable member.

@@ -15,27 +15,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-int retry_virtual_call_until_not_three_1036e532(int param_1,int param_2,uint32_t param_3,int param_4,uint32_t param_5)
+int retry_virtual_call_until_not_three_1036e532(int handler_arg1,int handler_arg2,uint32_t handler_arg3,int vtbl_obj,uint32_t handler_arg5)
 
 {
-  int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  int *piVar3;
-  uint8_t auStack_24 [4];
-  
-  piVar3 = (int *)auStack_24;
-  iVar2 = 0;
+  int handler_ret;
+  int retry_count;
+  int *stack_slot;
+  uint8_t local_buf [4];
+
+  stack_slot = (int *)local_buf;
+  retry_count = 0;
   do {
-    (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].fn)
-              (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].adj + param_4);
-    *piVar3 = param_5;
-    iVar1 = call_handler_with_two_args((void *)param_1,param_2,param_3,param_4,*piVar3);
-    if (iVar1 != 3) break;
-    iVar2 = iVar2 + 1;
-  } while (iVar2 < 5);
-  if (iVar1 == 3) {
-    iVar1 = 0;
+    /* virtual dispatch: vtable at *(vtbl_obj + 0x14), entry[2] (16-bit adj + 32-bit fn) */
+    ((vtbl_entry *)(*(int *)(vtbl_obj + 0x14)))[2].fn(
+        ((vtbl_entry *)(*(int *)(vtbl_obj + 0x14)))[2].adj + vtbl_obj);
+    *stack_slot = handler_arg5;
+    handler_ret = call_handler_with_two_args((void *)handler_arg1,handler_arg2,handler_arg3,vtbl_obj,*stack_slot);
+    if (handler_ret != 3) break;
+    retry_count = retry_count + 1;
+  } while (retry_count < 5);
+  if (handler_ret == 3) {
+    handler_ret = 0;
   }
-  return iVar1;
+  return handler_ret;
 }
