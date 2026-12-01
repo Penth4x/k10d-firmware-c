@@ -15,35 +15,35 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool cycle_state_and_dispatch(int *param_1)
+bool cycle_state_and_dispatch(cls_10557ecc *obj)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = param_1[0xac];
-  if (iVar1 == 0) {
-    iVar1 = 1;
+  uint32_t state;
+  uint32_t mapped_pair;
+
+  state = obj->field_0x2b0;
+  if (state == 0) {
+    state = 1;
   }
-  else if (iVar1 == 1) {
-    iVar1 = 2;
+  else if (state == 1) {
+    state = 2;
   }
-  else if (iVar1 == 2) {
-    iVar1 = 3;
+  else if (state == 2) {
+    state = 3;
   }
   else {
-    if (iVar1 != 3) goto LAB_1036e332;
-    iVar1 = 0;
+    if (state != 3) goto LAB_1036e332;
+    state = 0;
   }
-  param_1[0xac] = iVar1;
+  obj->field_0x2b0 = state;
 LAB_1036e332:
-  iVar1 = param_1[0xac];
-  if (iVar1 != 0) {
-    uVar2 = map_mode_state_pair(param_1);
-    set_field_and_call_handler(param_1 + 0x10,uVar2);
-    init_object_with_three_params_1036e1d6(param_1);
-    (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-    request_ui_sync_code_4(param_1 + 6);
+  state = obj->field_0x2b0;
+  if (state != 0) {
+    mapped_pair = map_mode_state_pair(obj);
+    set_field_and_call_handler(&obj->field_0x40, mapped_pair);
+    init_object_with_three_params_1036e1d6(obj);
+    (((vtbl_entry *)obj->field_0x0)[8].fn)((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
+    request_ui_sync_code_4(&obj->field_0x18);
   }
-  return iVar1 != 0;
+  return state != 0;
 }

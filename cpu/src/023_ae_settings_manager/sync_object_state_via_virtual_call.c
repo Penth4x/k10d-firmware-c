@@ -17,24 +17,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-void sync_object_state_via_virtual_call(void *param_1)
+void sync_object_state_via_virtual_call(cls_10557d80 *obj)
 
 {
-  char cVar1;
-  char cVar2;
-  void *pvVar3;
-  int iVar4;
-  
-  iVar4 = **(int **)((int)param_1 + 0x70);
-  cVar1 = (((vtbl_entry*)(iVar4))[25].fn)
-                    ((int)*(int **)((int)param_1 + 0x70) + (int)*(short *)(iVar4 + 200),
-                     *(uint32_t *)((int)param_1 + 0x248));
-  if (cVar1 != '\0') {
-    pvVar3 = (void *)((int)param_1 + 0x1c);
-    cVar2 = read_byte_at_offset_five_1051e50e((int)pvVar3);
-    if ((char)(cVar1 + -1) != cVar2) {
-      set_byte_at_offset_five((int)pvVar3,cVar1 + -1);
-      dispatch_event_with_buffer_lock(param_1,4,pvVar3);
+  char new_state;
+  char cur_state;
+  void *state_ptr;
+  int sub_obj;
+  int vtbl;
+
+  sub_obj = obj->field_0x70;
+  vtbl = *(int *)(sub_obj);
+  new_state = ((vtbl_entry *)(vtbl))[25].fn(
+      sub_obj + (int)(*(short *)(vtbl + 200)),
+      obj->field_0x248);
+  if (new_state != '\0') {
+    state_ptr = (void *)((int)obj + 0x1c);
+    cur_state = read_byte_at_offset_five_1051e50e((int)state_ptr);
+    if ((char)(new_state + -1) != cur_state) {
+      set_byte_at_offset_five((int)state_ptr, new_state + -1);
+      dispatch_event_with_buffer_lock(obj, 4, state_ptr);
     }
   }
   return;

@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_stub_1036e028(uint32_t param_x0)
+void empty_stub_1036e028(cls_10557ecc *mode_ctrl)
 
 {
   return;

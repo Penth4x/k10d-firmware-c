@@ -2335,3 +2335,51 @@ The original is a single `ret` (0x1036d16c: `9720`), a pure no-op stub. The deco
 ## dispatch_virtual_event_with_payload  (`cpu/src/023_ae_settings_manager/dispatch_virtual_event_with_payload.c`)
 - [type] opaque object `vtbl` (vtable pointer loaded via double-deref of `obj->field_0x70`): vtable entry at offset 0x98 (index 19, 8-byte entries) dereferenced with 16-bit sign-extended adj + 32-bit fn; no struct type in headers identifies this vtable class. Recovery: the vtable base address (value of `*(int*)obj->field_0x70`) identifies the class at runtime; cross-reference the vtable in rodata to name the class, or cite the caller `process_buffered_data_entries_1036d692` / `iterate_and_dispatch_object_items` argument types.
 - none
+
+## invoke_virtual_slot_9_1036dd8a  (`cpu/src/023_ae_settings_manager/invoke_virtual_slot_9_1036dd8a.c`)
+- [B-9] C adds the object pointer to the this-adjustment, but the original passes only the raw offset @ `((int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[9].adj)` vs `addn r1,r12` (r12=0x18, r1=adj) then delay-slot `mov r12,r4` → r4 = 0x18 + adj (no base pointer) -> the C computes `(int)(obj+0x18)+adj` while the machine code computes `0x18+adj`; the object pointer is never added to the adjustment in the original, so the callee receives a small integer offset, not an adjusted pointer.
+- [type] opaque object `vtbl_entry`: fields at offsets 0x0 (16-bit adj, sign-extended via `lduh`+`extsh`) and 0x4 (32-bit fn) dereferenced but no struct type shown in the provided headers; the vtable base is loaded from `param_1->field_0x18` (a `uint32_t` in `cls_10557ecc`), so the vtable address identifies the class — recover `vtbl_entry` as `typedef struct { int16_t adj; uint16_t _pad; uint32_t fn; } vtbl_entry;` (8-byte stride, matching `lduh` at +0 and `ld` at +4).
+
+## process_object_state_transition_1036d23a  (`cpu/src/023_ae_settings_manager/process_object_state_transition_1036d23a.c`)
+- none
+
+I traced every call's arguments at their own delay slots:
+- `call:d 0x1036d1ca` (select_mode_table_and_notify): delay slot `mov r4,r8` saves param_1→r8, r4 unchanged = param_1. 1 arg ✓
+- `call:d 0x1036d1a8` (get_value_from_mode_byte): delay slot `mov r8,r4` sets r4=r8=param_1. 1 arg ✓
+- `call:d 0x1051e4ae` (write_byte_at_offset_one): delay slot `mov r9,r4` sets r4=r9=(param_1+0x1c); r5 was set to B's return via `mov r4,r5`. 2 args ✓
+- `call:d 0x1036bce6` (dispatch_event_with_buffer_lock): delay slot `mov r9,r6` sets r6=r9=(param_1+0x1c); r4=param_1, r5=6. 3 args ✓
+- `call:d 0x1051e508` (read_byte_at_offset_four): delay slot `mov r9,r4` sets r4=r9=(param_1+0x1c). 1 arg ✓
+- `call:d 0x1036d692` (process_buffered_data_entries): delay slot `mov r8,r4` sets r4=r8=param_1. 1 arg ✓
+
+Branch logic: `cmp #1,r4 / beq` → if dispatch==1 go to read_byte; else `bra:d` with delay slot `ldi #0,r4` → return 0. Then `cmp #0,r4 / beq` → if read_byte==0 return 0; else call process_buffered. All matches the C exactly. No B-3, no B-9 (raw byte offset `+0x1c` matches `addn r8,r9` with r9=0x1c), no sign-extension mismatch (byte compare against 0 is sign-agnostic).
+
+## select_mode_table_and_notify  (`cpu/src/023_ae_settings_manager/select_mode_table_and_notify.c`)
+- none
+
+The decompiled C faithfully matches the original disassembly in all four branches:
+- Mode byte read at offset 0x6c (`ldub @(r13,r4),r0` with r13=0x6c)
+- Case 0: store `param_1+0xe4` at `param_1+0x70`, index 3/3
+- Case 1: store `param_1+0x74` at `param_1+0x70`, index 2/2
+- Case 2: store `param_1+0x170` at `param_1+0x70`, index 4/4
+- Default: store `param_1+0xe4` at `param_1+0x70`, index 3/3
+- Call `write_two_bytes_at_offset(param_1+0x1c, idx, idx)` with r4/r5/r6 mapping confirmed
+
+The fcc recompile has a codegen defect (it merges the four branches into a common tail but fails to set R13=0x70 on the case-2 and default paths, leaving R13=0x6c from the initial mode-byte load), but the C source itself is correct and would produce the right offsets if compiled by the original compiler.
+
+## sync_object_state_via_virtual_call  (`cpu/src/023_ae_settings_manager/sync_object_state_via_virtual_call.c`)
+- [type] opaque object `obj->field_0x70` (sub-object): vtable entry at offset 0xc8 (entry 25) dereferenced with 16-bit this-adjustment (`lduh` + `extsh`) and 32-bit fn (`ld` at +4), but no struct type for the sub-object is known. The vtable ADDRESS is not a fixed constant (loaded from the sub-object's first word at runtime), so the class cannot be identified from a vtable address alone. Recovery: inspect the caller `dispatch_mode_change_event_1036c884(cls_10557d80 *obj, int *event_args)` — the sub-object pointer at `cls_10557d80::field_0x70` is set by some constructor/init; trace that init to find the concrete class whose vtable has a meaningful entry at slot 25 (offset 0xc8).
+
+## cls_10557ecc_new  (`cpu/src/024_mode_transition_control/cls_10557ecc_new.c`)
+- [none] Missing byte write at offset 0x17 @ `field8_0x14 = 0; field_0x15 = 0; field_0x16 = 0` (3 byte stores) vs `st r0,@(r13,r8)` with r13=0x14 (single 32-bit word store covering bytes 0x14–0x17) -> the decompiler decomposed the word store into per-byte field stores but dropped the 4th byte (0x17); the original explicitly zeros 4 bytes, the C only zeros 3. If `heap_alloc` does not return zeroed memory, byte 0x17 retains garbage in the recompiled version.
+- [type] opaque object `param_1`: fields at 0x0, 0x14, 0x15, 0x16, 0x18, 0x40, 0x9c, 0x2b0–0x2b4 dereferenced but no struct type; the vtable pointer stored at offset 0 is `0x10557ecc` (the class's own vtable), confirming this is `cls_10557ecc`; the sub-object constructors at +0x18 (`cls_10559dac`), +0x40 (`alloc_and_zero_struct_104bb416`), and +0x9c (`cls_105b9458`) identify the embedded member types. Recover by defining `struct cls_10557ecc { uint32_t vtable; ... uint32_t field_0x14; cls_10559dac field_0x18; ... }` in structs.h.
+
+## cycle_state_and_dispatch  (`cpu/src/024_mode_transition_control/cycle_state_and_dispatch.c`)
+- [B-12] vtable this-adjustment read as 32-bit in C vs 16-bit in asm @ `((vtbl_entry *)obj->field_0x0)[8].adj` vs `lduh @r12,r4` + `extsh r4` at 0x1036e35e/0x1036e362 -> the asm loads a 16-bit halfword from vtable+0x40 and sign-extends it; the C reads the full `adj` field of `vtbl_entry[8]`. If `vtbl_entry.adj` is a 32-bit field, a negative adjustment stored zero-extended in the low 16 bits (e.g. 0x0000FFFF) yields +65535 in C but -1 in asm, producing a wrong `this` pointer for the virtual dispatch.
+
+## dispatch_object_state_transition  (`cpu/src/024_mode_transition_control/dispatch_object_state_transition.c`)
+- [B-12s] byte value stored to a uint32_t struct field @ `obj->field_0x2b4 = 0` (C word store) vs `stb r0,@(r13,r8)` with r13=0x2b4 (asm byte store) -> the C writes 4 bytes (0x2b4..0x2b7) but the original writes only 1 byte (0x2b4); the extra 3 bytes are clobbered in the C. Kept as-is per "bugs included".
+
+## empty_stub_1036e028  (`cpu/src/024_mode_transition_control/empty_stub_1036e028.c`)
+- none
+
+The original is a single `ret` (0x9720) — a pure no-op stub. The decompiled C (`{ return; }`) and the fcc output (`RET`) match it exactly: no memory accesses, no side effects, no control flow, no arguments consumed. The unused `param_x0` (r4) is declared and ignored in both, which is faithful. No bug class applies.

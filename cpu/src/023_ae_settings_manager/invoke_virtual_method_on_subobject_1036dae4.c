@@ -15,15 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_method_on_subobject_1036dae4(int param_1)
+void invoke_virtual_method_on_subobject_1036dae4(cls_10557d80 *obj)
 
 {
-  int iVar1;
-  
-  iVar1 = **(int **)(param_1 + 0x70);
-  (((vtbl_entry*)(iVar1))[27].fn)
-            ((int)*(int **)(param_1 + 0x70) + (int)((vtbl_entry*)(iVar1))[27].adj,
-             *(uint32_t *)(param_1 + 0x24c),*(uint16_t *)(param_1 + 0x250),
-             *(uint16_t *)(param_1 + 0x252));
+  uint32_t subobj_ptr = obj->field_0x70;
+  vtbl_entry *vt = (vtbl_entry *)*(uint32_t *)subobj_ptr;
+
+  vt[27].fn((int)subobj_ptr + (int)vt[27].adj,
+            *(uint32_t *)((int)obj + 0x24c),
+            *(uint16_t *)((int)obj + 0x250),
+            *(uint16_t *)((int)obj + 0x252));
   return;
 }

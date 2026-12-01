@@ -16,34 +16,34 @@
 #include "globals.h"
 #include "funcs.h"
 
-void select_mode_table_and_notify(int param_1)
+void select_mode_table_and_notify(cls_10557d80 *obj)
 
 {
-  char cVar1;
-  uint32_t uVar2;
-  uint32_t uVar3;
-  
-  cVar1 = *(char *)(param_1 + 0x6c);
-  if (cVar1 == '\0') {
-    *(int *)(param_1 + 0x70) = param_1 + 0xe4;
-    uVar2 = 3;
-    uVar3 = 3;
+  uint8_t mode_byte;
+  uint32_t notify_index;
+  uint32_t notify_index_hi;
+
+  mode_byte = *(uint8_t *)((int)obj + 0x6c);
+  if (mode_byte == 0) {
+    obj->field_0x70 = (uint32_t)((int)obj + 0xe4);
+    notify_index = 3;
+    notify_index_hi = 3;
   }
-  else if (cVar1 == '\x01') {
-    *(int *)(param_1 + 0x70) = param_1 + 0x74;
-    uVar2 = 2;
-    uVar3 = 2;
+  else if (mode_byte == 1) {
+    obj->field_0x70 = (uint32_t)((int)obj + 0x74);
+    notify_index = 2;
+    notify_index_hi = 2;
   }
-  else if (cVar1 == '\x02') {
-    *(int *)(param_1 + 0x70) = param_1 + 0x170;
-    uVar2 = 4;
-    uVar3 = 4;
+  else if (mode_byte == 2) {
+    obj->field_0x70 = (uint32_t)((int)obj + 0x170);
+    notify_index = 4;
+    notify_index_hi = 4;
   }
   else {
-    *(int *)(param_1 + 0x70) = param_1 + 0xe4;
-    uVar2 = 3;
-    uVar3 = 3;
+    obj->field_0x70 = (uint32_t)((int)obj + 0xe4);
+    notify_index = 3;
+    notify_index_hi = 3;
   }
-  write_two_bytes_at_offset(param_1 + 0x1c,uVar2,uVar3);
+  write_two_bytes_at_offset((int)obj + 0x1c, notify_index, notify_index_hi);
   return;
 }

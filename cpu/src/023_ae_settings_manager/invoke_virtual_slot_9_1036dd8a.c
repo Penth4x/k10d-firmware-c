@@ -6,10 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_9_1036dd8a(cls_10557ecc *param_1)
-
+void invoke_virtual_slot_9_1036dd8a(cls_10557ecc *obj)
 {
-  (((vtbl_entry*)(param_1->field_0x18))[9].fn)
-            ((int)&param_1->field_0x18 + (int)((vtbl_entry*)(param_1->field_0x18))[9].adj);
-  return;
+  /* vtable entry 9: adj is 16-bit sign-extended, fn at +4;
+     the original passes the raw offset (0x18 + adj) as the 1st arg,
+     NOT an adjusted pointer — the object base is not added. */
+  int16_t adj = (int16_t)((vtbl_entry *)(obj->field_0x18))[9].adj;
+  ((vtbl_entry *)(obj->field_0x18))[9].fn(0x18 + adj);
 }
