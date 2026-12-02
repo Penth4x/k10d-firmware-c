@@ -6,7 +6,10 @@ the authoritative reference). Enough opcodes to read a function's register setup
 point is recovering decompiler-dropped r5/r6 args at call sites (B-3 class).
 """
 import sys, struct, os, re
-FW = open("/home/memorai/k10d-re/FWDC162B.BIN", "rb").read()
+# K10D_BIN lets a caller point the decoder at a different FWDC162B.BIN-format image (e.g. this
+# build's cpu/out/candidate_FWDC162B.BIN) to disassemble the RECOMPILED code at its packed VA with
+# the exact same decoder as the stock image -- the basis of a dialect-free orig-vs-recompiled diff.
+FW = open(os.environ.get("K10D_BIN", "/home/memorai/k10d-re/FWDC162B.BIN"), "rb").read()
 BASE = 0x10000000
 def r16(a): o=a-BASE; return (FW[o]<<8)|FW[o+1]
 def r32(a): o=a-BASE; return struct.unpack(">I", FW[o:o+4])[0]

@@ -334,7 +334,8 @@ def main():
         print("\n---- SKIPPED (widen would absorb a source-referenced field; needs manual review) ----")
         for c, sk in all_skipped.items():
             for o, (ow, nw, absorbs) in sk.items():
-                print(f"  {c} 0x{o:x}: {ow}b->{nw}b would absorb referenced {[hex(b) for b in absorbs]}")
+                shown = [hex(b) if isinstance(b, int) else str(b) for b in absorbs]
+                print(f"  {c} 0x{o:x}: {ow}b->{nw}b would absorb referenced {shown}")
     if conflicts:
         print("\n---- ctor/dtor WIDTH CONFLICTS (ambiguous, NOT auto-corrected) ----")
         for c, cs in conflicts.items():
