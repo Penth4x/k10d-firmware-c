@@ -16,23 +16,38 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_object_state_change_10382d98(int param_1,int param_2,int param_3)
+void dispatch_object_state_change_10382d98(int owner_id, int state_flag_a, int state_flag_b)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  if (param_2 == 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
+  int obj_a;
+  int obj_b;
+  int vtbl_a;
+  int vtbl_b;
+  int this_adj_a;
+  int this_adj_b;
+
+  obj_a = menu_item_register(owner_id);
+  obj_b = menu_item_register(owner_id);
+
+  if (state_flag_a == 0) {
+    /* Cfront vtable dispatch: entry[1] (offset 8), 16-bit this-adjustment */
+    vtbl_a = *(int *)(obj_a + 0xc);
+    this_adj_a = *(short *)(vtbl_a + 8);
+    ((vtbl_entry *)vtbl_a)[1].fn(this_adj_a + obj_a, 0);
+
+    vtbl_b = *(int *)(obj_b + 0xc);
+    this_adj_b = *(short *)(vtbl_b + 8);
+    ((vtbl_entry *)vtbl_b)[1].fn(this_adj_b + obj_b, 0);
   }
-  else if (param_3 == 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
+  else if (state_flag_b == 0) {
+    vtbl_a = *(int *)(obj_a + 0xc);
+    this_adj_a = *(short *)(vtbl_a + 8);
+    ((vtbl_entry *)vtbl_a)[1].fn(this_adj_a + obj_a, 1);
   }
   else {
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2);
+    vtbl_b = *(int *)(obj_b + 0xc);
+    this_adj_b = *(short *)(vtbl_b + 8);
+    ((vtbl_entry *)vtbl_b)[1].fn(this_adj_b + obj_b);
   }
   return;
 }

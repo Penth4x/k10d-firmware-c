@@ -16,23 +16,33 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_call_on_pair(int param_1,int param_2,int param_3)
+void dispatch_virtual_call_on_pair(int menu_base, int flag_zero, int flag_one)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  if (param_2 == 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
+  int obj_first;
+  int obj_second;
+  int vtbl;
+
+  obj_first  = menu_item_register(menu_base);
+  obj_second = menu_item_register(menu_base);
+
+  if (flag_zero == 0) {
+    vtbl = *(int *)(obj_first + 0xc);
+    (*(void (**)(int, int))(vtbl + 12))(
+        *(short *)(vtbl + 8) + obj_first, 0);
+    vtbl = *(int *)(obj_second + 0xc);
+    (*(void (**)(int, int))(vtbl + 12))(
+        *(short *)(vtbl + 8) + obj_second, 0);
   }
-  else if (param_3 == 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
+  else if (flag_one == 0) {
+    vtbl = *(int *)(obj_first + 0xc);
+    (*(void (**)(int, int))(vtbl + 12))(
+        *(short *)(vtbl + 8) + obj_first, 1);
   }
   else {
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2);
+    vtbl = *(int *)(obj_second + 0xc);
+    (*(void (**)(int))(vtbl + 12))(
+        *(short *)(vtbl + 8) + obj_second);
   }
   return;
 }

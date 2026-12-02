@@ -14,12 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_call_on_object_1038e19e(int param_1,uint32_t param_2)
+void dispatch_virtual_call_on_object_1038e19e(int item_id, uint32_t active_flag)
 
 {
-  int iVar1;
-  
-  iVar1 = menu_item_register(param_1);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),param_2);
-  return;
+    int obj;
+    int vtable;
+
+    obj = menu_item_register(item_id);
+    vtable = *(int *)(obj + 0xc);
+    ((vtbl_entry *)vtable)[1].fn(obj + *(short *)(vtable + 8), active_flag);
+    return;
 }

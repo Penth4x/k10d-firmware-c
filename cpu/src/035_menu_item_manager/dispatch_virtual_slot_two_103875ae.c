@@ -13,18 +13,22 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_slot_two_103875ae(cls_10559448 *param_1,int param_2)
-
+void dispatch_virtual_slot_two_103875ae(cls_10559448 *menu_obj, int item_idx)
 {
-  int iVar1;
-  
-  if ((&param_1->field_0x58)[param_2] == '\0') {
-    iVar1 = menu_item_register((int)param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  }
-  else {
-    iVar1 = menu_item_register((int)param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  }
-  return;
+    int obj_ptr;
+    int vtable_base;
+    short this_adj;
+
+    if ((&menu_obj->field_0x58)[item_idx] == '\0') {
+        obj_ptr = menu_item_register((int)menu_obj);
+        vtable_base = *(int *)(obj_ptr + 0xc);
+        this_adj = *(short *)(vtable_base + 8);
+        ((vtbl_entry *)vtable_base)[1].fn(obj_ptr + this_adj, 1);
+    }
+    else {
+        obj_ptr = menu_item_register((int)menu_obj);
+        vtable_base = *(int *)(obj_ptr + 0xc);
+        this_adj = *(short *)(vtable_base + 8);
+        ((vtbl_entry *)vtable_base)[1].fn(obj_ptr + this_adj, 1);
+    }
 }

@@ -15,36 +15,37 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_mode_transition_10389d5e(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+void dispatch_mode_transition_10389d5e(int mode_id,int select_flag,uint32_t arg_a,uint32_t arg_b,uint32_t arg_c)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
-  iVar4 = menu_item_register(param_1);
-  iVar5 = menu_item_register(param_1);
-  iVar6 = menu_item_register(param_1);
-  iVar7 = menu_item_register(param_1);
-  if (param_2 == 1) {
-    register_and_select_menu_items_10389e9a(param_1,param_3,param_4,param_5);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
+  int item_1;
+  int item_2;
+  int item_3;
+  int item_4;
+  int item_5;
+  int item_6;
+  int item_7;
+
+  item_1 = menu_item_register(mode_id);
+  item_2 = menu_item_register(mode_id);
+  item_3 = menu_item_register(mode_id);
+  item_4 = menu_item_register(mode_id);
+  item_5 = menu_item_register(mode_id);
+  item_6 = menu_item_register(mode_id);
+  item_7 = menu_item_register(mode_id);
+  if (select_flag == 1) {
+    register_and_select_menu_items_10389e9a(mode_id,arg_a,arg_b,arg_c);
+    /* Cfront vtable slot-2 dispatch: this-adjustment is a signed 16-bit offset at vtbl+0x14 */
+    (((vtbl_entry*)(*(int *)(item_1 + 0xc)))[1].fn)(*(short *)(*(int *)(item_1 + 0xc) + 8) + item_1,0);
   }
   else {
-    invoke_virtual_slot_two_1038a0ae(param_1,param_2);
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
-    (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
-    (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,0);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,0);
-    (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar7 + 0xc) + 8) + iVar7,0);
+    invoke_virtual_slot_two_1038a0ae(mode_id,select_flag);
+    (((vtbl_entry*)(*(int *)(item_2 + 0xc)))[1].fn)(*(short *)(*(int *)(item_2 + 0xc) + 8) + item_2,0);
+    (((vtbl_entry*)(*(int *)(item_3 + 0xc)))[1].fn)(*(short *)(*(int *)(item_3 + 0xc) + 8) + item_3,0);
+    (((vtbl_entry*)(*(int *)(item_4 + 0xc)))[1].fn)(*(short *)(*(int *)(item_4 + 0xc) + 8) + item_4,0);
+    (((vtbl_entry*)(*(int *)(item_5 + 0xc)))[1].fn)(*(short *)(*(int *)(item_5 + 0xc) + 8) + item_5,0);
+    (((vtbl_entry*)(*(int *)(item_6 + 0xc)))[1].fn)(*(short *)(*(int *)(item_6 + 0xc) + 8) + item_6,0);
+    (((vtbl_entry*)(*(int *)(item_7 + 0xc)))[1].fn)(*(short *)(*(int *)(item_7 + 0xc) + 8) + item_7,0);
   }
   return;
 }

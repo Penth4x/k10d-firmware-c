@@ -15,82 +15,118 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_slot_two_10382654(int param_1,int param_2)
+void dispatch_virtual_slot_two_10382654(int register_key,int dispatch_mode)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  int iVar18;
-  
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
-  iVar4 = menu_item_register(param_1);
-  iVar5 = menu_item_register(param_1);
-  iVar6 = menu_item_register(param_1);
-  iVar7 = menu_item_register(param_1);
-  iVar8 = menu_item_register(param_1);
-  iVar9 = menu_item_register(param_1);
-  iVar10 = menu_item_register(param_1);
-  iVar11 = menu_item_register(param_1);
-  iVar12 = menu_item_register(param_1);
-  iVar13 = menu_item_register(param_1);
-  iVar14 = menu_item_register(param_1);
-  iVar15 = menu_item_register(param_1);
-  iVar16 = menu_item_register(param_1);
-  iVar17 = menu_item_register(param_1);
-  iVar18 = menu_item_register(param_1);
-  if (param_2 == 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
-    (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
-    (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,1);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,0);
-    (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar7 + 0xc) + 8) + iVar7,0);
-    (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar8 + 0xc) + 8) + iVar8,0);
-    (((vtbl_entry*)(*(int *)(iVar9 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar9 + 0xc) + 8) + iVar9,0);
-    (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,0);
-    (((vtbl_entry*)(*(int *)(iVar11 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar11 + 0xc) + 8) + iVar11,0);
-    (((vtbl_entry*)(*(int *)(iVar12 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar12 + 0xc) + 8) + iVar12,0);
-    (((vtbl_entry*)(*(int *)(iVar13 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar13 + 0xc) + 8) + iVar13,0);
-    (((vtbl_entry*)(*(int *)(iVar14 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar14 + 0xc) + 8) + iVar14,1);
-    (((vtbl_entry*)(*(int *)(iVar15 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar15 + 0xc) + 8) + iVar15,1);
+  int item_01;
+  int item_02;
+  int item_03;
+  int item_04;
+  int item_05;
+  int item_06;
+  int item_07;
+  int item_08;
+  int item_09;
+  int item_10;
+  int item_11;
+  int item_12;
+  int item_13;
+  int item_14;
+  int item_15;
+  int item_16;
+  int item_17;
+  int item_18;
+
+  item_01 = menu_item_register(register_key);
+  item_02 = menu_item_register(register_key);
+  item_03 = menu_item_register(register_key);
+  item_04 = menu_item_register(register_key);
+  item_05 = menu_item_register(register_key);
+  item_06 = menu_item_register(register_key);
+  item_07 = menu_item_register(register_key);
+  item_08 = menu_item_register(register_key);
+  item_09 = menu_item_register(register_key);
+  item_10 = menu_item_register(register_key);
+  item_11 = menu_item_register(register_key);
+  item_12 = menu_item_register(register_key);
+  item_13 = menu_item_register(register_key);
+  item_14 = menu_item_register(register_key);
+  item_15 = menu_item_register(register_key);
+  item_16 = menu_item_register(register_key);
+  item_17 = menu_item_register(register_key);
+  item_18 = menu_item_register(register_key);
+
+  if (dispatch_mode == 0) {
+    /* vtable slot 2: this = obj + *(int16*)(vtable_base + 8), arg = 1 */
+    (((vtbl_entry *)(*(int *)(item_01 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_01 + 0xc) + 8) + item_01, 1);
+    (((vtbl_entry *)(*(int *)(item_02 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_02 + 0xc) + 8) + item_02, 1);
+    (((vtbl_entry *)(*(int *)(item_03 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_03 + 0xc) + 8) + item_03, 1);
+    (((vtbl_entry *)(*(int *)(item_04 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_04 + 0xc) + 8) + item_04, 1);
+    (((vtbl_entry *)(*(int *)(item_05 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_05 + 0xc) + 8) + item_05, 1);
+    (((vtbl_entry *)(*(int *)(item_06 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_06 + 0xc) + 8) + item_06, 0);
+    (((vtbl_entry *)(*(int *)(item_07 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_07 + 0xc) + 8) + item_07, 0);
+    (((vtbl_entry *)(*(int *)(item_08 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_08 + 0xc) + 8) + item_08, 0);
+    (((vtbl_entry *)(*(int *)(item_09 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_09 + 0xc) + 8) + item_09, 0);
+    (((vtbl_entry *)(*(int *)(item_10 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_10 + 0xc) + 8) + item_10, 0);
+    (((vtbl_entry *)(*(int *)(item_11 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_11 + 0xc) + 8) + item_11, 0);
+    (((vtbl_entry *)(*(int *)(item_12 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_12 + 0xc) + 8) + item_12, 0);
+    (((vtbl_entry *)(*(int *)(item_13 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_13 + 0xc) + 8) + item_13, 0);
+    (((vtbl_entry *)(*(int *)(item_14 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_14 + 0xc) + 8) + item_14, 1);
+    (((vtbl_entry *)(*(int *)(item_15 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_15 + 0xc) + 8) + item_15, 1);
   }
-  else if (param_2 == 1) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
-    (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
-    (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,0);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,0);
-    (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar7 + 0xc) + 8) + iVar7,0);
-    (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar8 + 0xc) + 8) + iVar8,0);
-    (((vtbl_entry*)(*(int *)(iVar9 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar9 + 0xc) + 8) + iVar9,0);
-    (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,0);
-    (((vtbl_entry*)(*(int *)(iVar11 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar11 + 0xc) + 8) + iVar11,0);
-    (((vtbl_entry*)(*(int *)(iVar12 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar12 + 0xc) + 8) + iVar12,0);
-    (((vtbl_entry*)(*(int *)(iVar13 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar13 + 0xc) + 8) + iVar13,0);
-    (((vtbl_entry*)(*(int *)(iVar14 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar14 + 0xc) + 8) + iVar14,0);
-    (((vtbl_entry*)(*(int *)(iVar15 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar15 + 0xc) + 8) + iVar15,0);
-    (((vtbl_entry*)(*(int *)(iVar16 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar16 + 0xc) + 8) + iVar16,0);
-    (((vtbl_entry*)(*(int *)(iVar17 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar17 + 0xc) + 8) + iVar17,0);
-    (((vtbl_entry*)(*(int *)(iVar18 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar18 + 0xc) + 8) + iVar18,0);
+  else if (dispatch_mode == 1) {
+    /* vtable slot 2 on all 18 items, arg = 0 */
+    (((vtbl_entry *)(*(int *)(item_01 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_01 + 0xc) + 8) + item_01, 0);
+    (((vtbl_entry *)(*(int *)(item_02 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_02 + 0xc) + 8) + item_02, 0);
+    (((vtbl_entry *)(*(int *)(item_03 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_03 + 0xc) + 8) + item_03, 0);
+    (((vtbl_entry *)(*(int *)(item_04 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_04 + 0xc) + 8) + item_04, 0);
+    (((vtbl_entry *)(*(int *)(item_05 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_05 + 0xc) + 8) + item_05, 0);
+    (((vtbl_entry *)(*(int *)(item_06 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_06 + 0xc) + 8) + item_06, 0);
+    (((vtbl_entry *)(*(int *)(item_07 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_07 + 0xc) + 8) + item_07, 0);
+    (((vtbl_entry *)(*(int *)(item_08 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_08 + 0xc) + 8) + item_08, 0);
+    (((vtbl_entry *)(*(int *)(item_09 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_09 + 0xc) + 8) + item_09, 0);
+    (((vtbl_entry *)(*(int *)(item_10 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_10 + 0xc) + 8) + item_10, 0);
+    (((vtbl_entry *)(*(int *)(item_11 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_11 + 0xc) + 8) + item_11, 0);
+    (((vtbl_entry *)(*(int *)(item_12 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_12 + 0xc) + 8) + item_12, 0);
+    (((vtbl_entry *)(*(int *)(item_13 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_13 + 0xc) + 8) + item_13, 0);
+    (((vtbl_entry *)(*(int *)(item_14 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_14 + 0xc) + 8) + item_14, 0);
+    (((vtbl_entry *)(*(int *)(item_15 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_15 + 0xc) + 8) + item_15, 0);
+    (((vtbl_entry *)(*(int *)(item_16 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_16 + 0xc) + 8) + item_16, 0);
+    (((vtbl_entry *)(*(int *)(item_17 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_17 + 0xc) + 8) + item_17, 0);
+    (((vtbl_entry *)(*(int *)(item_18 + 0xc)))[1].fn)(
+        *(short *)(*(int *)(item_18 + 0xc) + 8) + item_18, 0);
   }
   return;
 }

@@ -15,18 +15,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_slot_two_10375ff6(cls_10558568 *param_1,int param_2)
+void dispatch_virtual_slot_two_10375ff6(cls_10558568 *menu_ctx, int index)
 
 {
-  int iVar1;
-  
-  if ((&param_1->field_0x34)[param_2] == '\0') {
-    iVar1 = menu_item_register((int)param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
+  int item;
+  vtbl_entry *vtbl;
+  int16_t this_adj;
+
+  if ((&menu_ctx->field_0x34)[index] == '\0') {
+    item = menu_item_register((int)menu_ctx);
+    vtbl = (vtbl_entry *)*(int *)(item + 0xc);
+    this_adj = *(int16_t *)((int)vtbl + 8);
+    vtbl[1].fn(item + this_adj, 1);
   }
   else {
-    iVar1 = menu_item_register((int)param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
+    item = menu_item_register((int)menu_ctx);
+    vtbl = (vtbl_entry *)*(int *)(item + 0xc);
+    this_adj = *(int16_t *)((int)vtbl + 8);
+    vtbl[1].fn(item + this_adj, 1);
   }
   return;
 }
