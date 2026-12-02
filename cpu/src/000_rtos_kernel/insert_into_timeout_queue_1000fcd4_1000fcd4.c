@@ -17,7 +17,7 @@ void insert_into_timeout_queue_1000fcd4(uint32_t *param_1)
   uint uVar2;
   uint uVar3;
   
-  if (_DAT_6a0036bc == (uint32_t *)&DAT_6a0036bc) {
+  if (_DAT_6a0036bc == (uint32_t)&DAT_6a0036bc) {
     *param_1 = (uint32_t)&DAT_6a0036bc;
     param_1[1] = &DAT_6a0036bc;
     _DAT_6a0036bc = (uint32_t)param_1;
@@ -25,7 +25,7 @@ void insert_into_timeout_queue_1000fcd4(uint32_t *param_1)
   }
   else {
     puVar1 = _DAT_6a0036bc;
-    if (_DAT_6a0036bc != (uint32_t *)&DAT_6a0036bc) {
+    if (_DAT_6a0036bc != (uint32_t)&DAT_6a0036bc) {
       uVar2 = param_1[2];
       do {
         uVar3 = puVar1[2];
@@ -36,7 +36,7 @@ void insert_into_timeout_queue_1000fcd4(uint32_t *param_1)
         uVar2 = uVar2 - uVar3;
         param_1[2] = uVar2;
         puVar1 = (uint32_t *)*puVar1;
-      } while (puVar1 != (uint32_t *)&DAT_6a0036bc);
+      } while (puVar1 != (uint32_t)&DAT_6a0036bc);
     }
     *param_1 = puVar1;
     param_1[1] = puVar1[1];
