@@ -18,69 +18,67 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *param_1)
+void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *menu_obj)
 
 {
-  short sVar1;
-  short *psVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  uint32_t uVar7;
-  int iVar8;
-  uintptr_t sp;
-  int iStack_54;
-  uint8_t local_50 [8];
-  uint32_t auStack_48 [2];
-  uint32_t auStack_40 [2];
-  uint8_t auStack_38 [8];
-  uint8_t auStack_30 [4];
-  uint32_t auStack_2c [9];
-  
-  iVar3 = menu_item_register((int)param_1);
-  iVar4 = menu_item_register((int)param_1);
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
-            (auStack_48,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
-  (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
-            (auStack_40,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
-  iStack_54 = 0x18;
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
-            (auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  psVar2 = (short *)(*(int *)(iVar4 + 0xc) + iStack_54);
-  (**(code **)(psVar2 + 2))(auStack_30,*psVar2 + iVar4);
-  iVar5 = return_first_word_1045c514(auStack_40);
-  iVar6 = return_first_word_1045c514(auStack_48);
-  uVar7 = get_second_word_of_struct(auStack_38);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 1,(0x260 - iVar5) - iVar6,uVar7);
-  iVar5 = return_first_word_1045c514(auStack_40);
-  uVar7 = get_second_word_of_struct(auStack_30);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 3,0x260 - iVar5,uVar7);
-  iVar6 = *(int *)(iVar3 + 0xc);
-  sVar1 = *(short *)(iVar6 + 0x10);
-  iVar5 = 8;
+  short this_adj;
+  short *vtbl_base;
+  int reg_ret1;
+  int reg_ret2;
+  int tmp_b;
+  uint32_t second_word;
+  int copy_idx;
+  int next_idx;
+  uint32_t vtbl_slot_offset;
+  uint8_t send_buf[8];
+  uint32_t buf_a[2];
+  uint32_t buf_b[2];
+  uint8_t buf_c[8];
+  uint8_t buf_d[4];
+  uint32_t pair_buf[9];
+
+  reg_ret1 = menu_item_register((int)menu_obj);
+  reg_ret2 = menu_item_register((int)menu_obj);
+  (((vtbl_entry *)(*(int *)(reg_ret1 + 0xc)))[5].fn)
+    (buf_a, ((vtbl_entry *)(*(int *)(reg_ret1 + 0xc)))[5].adj + reg_ret1);
+  (((vtbl_entry *)(*(int *)(reg_ret2 + 0xc)))[5].fn)
+    (buf_b, ((vtbl_entry *)(*(int *)(reg_ret2 + 0xc)))[5].adj + reg_ret2);
+  vtbl_slot_offset = 0x18;
+  (((vtbl_entry *)(*(int *)(reg_ret1 + 0xc)))[3].fn)
+    (buf_c, ((vtbl_entry *)(*(int *)(reg_ret1 + 0xc)))[3].adj + reg_ret1);
+  vtbl_base = (short *)(*(int *)(reg_ret2 + 0xc) + vtbl_slot_offset);
+  (**(code **)(vtbl_base + 2))(buf_d, *vtbl_base + reg_ret2);
+  tmp_b = return_first_word_1045c514(buf_b);
+  second_word = get_second_word_of_struct(buf_c);
+  alloc_two_word_pair_1045bc2e(pair_buf + 1, (0x260 - tmp_b) - return_first_word_1045c514(buf_a), second_word);
+  tmp_b = return_first_word_1045c514(buf_b);
+  second_word = get_second_word_of_struct(buf_d);
+  alloc_two_word_pair_1045bc2e(pair_buf + 3, 0x260 - tmp_b, second_word);
+  tmp_b = *(int *)(reg_ret1 + 0xc);
+  this_adj = *(short *)(tmp_b + 0x10);
+  copy_idx = 8;
   do {
-    iVar8 = iVar5 + -4;
-    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5);
-    iVar5 = iVar8;
-  } while (iVar8 != 0);
-  (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + sVar1,local_50);
-  free_heap_block_if_flagged_1045bc54(local_50,2);
-  iVar6 = *(int *)(iVar4 + 0xc);
-  sVar1 = *(short *)(iVar6 + 0x10);
-  iVar5 = 8;
+    next_idx = copy_idx - 4;
+    *(uint32_t *)(send_buf + next_idx) = *(uint32_t *)((int)pair_buf + copy_idx);
+    copy_idx = next_idx;
+  } while (copy_idx != 0);
+  (((vtbl_entry *)(tmp_b))[2].fn)(reg_ret1 + this_adj, send_buf);
+  free_heap_block_if_flagged_1045bc54(send_buf, 2);
+  tmp_b = *(int *)(reg_ret2 + 0xc);
+  this_adj = *(short *)(tmp_b + 0x10);
+  copy_idx = 8;
   do {
-    iVar3 = iVar5 + -4;
-    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5 + 8);
-    iVar5 = iVar3;
-  } while (iVar3 != 0);
-  (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,local_50);
-  free_heap_block_if_flagged_1045bc54(local_50,2);
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 3,2);
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 1,2);
-  free_heap_block_if_flagged_1045bc54(auStack_30,2);
-  free_heap_block_if_flagged_1045bc54(auStack_38,2);
-  free_heap_if_flagged_1045c402(auStack_40,2);
-  free_heap_if_flagged_1045c402(auStack_48,2);
+    next_idx = copy_idx - 4;
+    *(uint32_t *)(send_buf + next_idx) = *(uint32_t *)((int)pair_buf + copy_idx + 8);
+    copy_idx = next_idx;
+  } while (copy_idx != 0);
+  (((vtbl_entry *)(tmp_b))[2].fn)(this_adj + reg_ret2, send_buf);
+  free_heap_block_if_flagged_1045bc54(send_buf, 2);
+  free_heap_block_if_flagged_1045bc54(pair_buf + 3, 2);
+  free_heap_block_if_flagged_1045bc54(pair_buf + 1, 2);
+  free_heap_block_if_flagged_1045bc54(buf_d, 2);
+  free_heap_block_if_flagged_1045bc54(buf_c, 2);
+  free_heap_if_flagged_1045c402(buf_b, 2);
+  free_heap_if_flagged_1045c402(buf_a, 2);
   return;
 }

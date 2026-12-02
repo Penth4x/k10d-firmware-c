@@ -6,36 +6,36 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_window_split_offsets(int param_1,uint param_2,uint param_3,uint param_4)
+void compute_window_split_offsets(uint32_t *menu_item, uint total_width, uint split_count, uint split_index)
 
 {
-  uint uVar1;
-  uint uVar2;
-  
-  param_2 = param_2 >> 1;
-  uVar1 = param_2 / param_3;
-  if (uVar1 < 0xc) {
-    uVar1 = 0xc;
+  uint split_width;
+  uint split_offset;
+
+  total_width = total_width >> 1;
+  split_width = total_width / split_count;
+  if (split_width < 0xc) {
+    split_width = 0xc;
   }
-  if (param_2 < uVar1) {
-    uVar1 = param_2;
+  if (total_width < split_width) {
+    split_width = total_width;
   }
-  if (param_4 == 1) {
-    uVar2 = 0;
+  if (split_index == 1) {
+    split_offset = 0;
   }
-  else if (param_4 == param_3) {
-    uVar2 = param_2 - uVar1;
+  else if (split_index == split_count) {
+    split_offset = total_width - split_width;
   }
   else {
-    uVar2 = ((((param_4 - 1) * 1000) / param_3) * param_2) / 1000;
-    if (uVar2 < 4) {
-      uVar2 = 0;
+    split_offset = ((((split_index - 1) * 1000) / split_count) * total_width) / 1000;
+    if (split_offset < 4) {
+      split_offset = 0;
     }
-    if (param_2 - uVar1 < uVar2) {
-      uVar2 = param_2 - uVar1;
+    if (total_width - split_width < split_offset) {
+      split_offset = total_width - split_width;
     }
   }
-  *(uint *)(param_1 + 0x28) = uVar2 << 1;
-  *(uint *)(param_1 + 0x2c) = uVar1 << 1;
+  menu_item[10] = split_offset << 1;
+  menu_item[11] = split_width << 1;
   return;
 }

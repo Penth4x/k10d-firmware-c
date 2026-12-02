@@ -17,69 +17,89 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *param_1)
+void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
 
 {
-  short sVar1;
-  short *psVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  uint32_t uVar7;
-  int iVar8;
-  uintptr_t sp;
-  int iStack_54;
-  uint8_t auStack_50 [8];
-  uint32_t auStack_48 [2];
-  uint32_t auStack_40 [2];
-  uint8_t auStack_38 [8];
-  uint8_t auStack_30 [4];
-  uint32_t auStack_2c [9];
-  
-  iVar3 = menu_item_register((int)param_1);
-  iVar4 = menu_item_register((int)param_1);
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
-            (auStack_48,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
-  (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
-            (auStack_40,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
-  iStack_54 = 0x18;
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
-            (auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  psVar2 = (short *)(*(int *)(iVar4 + 0xc) + iStack_54);
-  (**(code **)(psVar2 + 2))(auStack_30,*psVar2 + iVar4);
-  iVar5 = return_first_word_1045c514(auStack_40);
-  iVar6 = return_first_word_1045c514(auStack_48);
-  uVar7 = get_second_word_of_struct(auStack_38);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 1,(0x260 - iVar5) - iVar6,uVar7);
-  iVar5 = return_first_word_1045c514(auStack_40);
-  uVar7 = get_second_word_of_struct(auStack_30);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 3,0x260 - iVar5,uVar7);
-  iVar6 = *(int *)(iVar3 + 0xc);
-  sVar1 = *(short *)(iVar6 + 0x10);
-  iVar5 = 8;
-  do {
-    iVar8 = iVar5 + -4;
-    *(uint32_t *)(auStack_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5);
-    iVar5 = iVar8;
-  } while (iVar8 != 0);
-  (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + sVar1,auStack_50);
-  free_heap_block_if_flagged_1045bc54(auStack_50,2);
-  iVar6 = *(int *)(iVar4 + 0xc);
-  sVar1 = *(short *)(iVar6 + 0x10);
-  iVar5 = 8;
-  do {
-    iVar3 = iVar5 + -4;
-    *(uint32_t *)(auStack_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5 + 8);
-    iVar5 = iVar3;
-  } while (iVar3 != 0);
-  (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,auStack_50);
-  free_heap_block_if_flagged_1045bc54(auStack_50,2);
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 3,2);
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 1,2);
-  free_heap_block_if_flagged_1045bc54(auStack_30,2);
-  free_heap_block_if_flagged_1045bc54(auStack_38,2);
-  free_heap_if_flagged_1045c402(auStack_40,2);
-  free_heap_if_flagged_1045c402(auStack_48,2);
-  return;
+  short this_adj;
+  short *vtbl_b;
+  int tmp_val;
+  int tmp_val2;
+  uint32_t second_word;
+  int copy_idx;
+  int copy_idx_b;
+  uint8_t payload_buf[8];
+  uint32_t buf_a[2];
+  uint32_t buf_b[2];
+  uint8_t buf_a2[8];
+  uint8_t buf_b2[4];
+  uint32_t pair_buf[9];
+  int obj_a_ptr;
+  int obj_b_ptr;
+  int offset_0x18;
+
+  obj_a_ptr = menu_item_register((int)obj_a);
+  obj_b_ptr = menu_item_register((int)obj_a);
+
+  /* vtable entry[5] on obj_a: fill buf_a */
+  (((vtbl_entry *)(*(int *)(obj_a_ptr + 0xc)))[5].fn)(
+      buf_a,
+      ((vtbl_entry *)(*(int *)(obj_a_ptr + 0xc)))[5].adj + obj_a_ptr);
+
+  /* vtable entry[5] on obj_b: fill buf_b */
+  (((vtbl_entry *)(*(int *)(obj_b_ptr + 0xc)))[5].fn)(
+      buf_b,
+      ((vtbl_entry *)(*(int *)(obj_b_ptr + 0xc)))[5].adj + obj_b_ptr);
+
+  offset_0x18 = 0x18;
+
+  /* vtable entry[3] on obj_a: fill buf_a2 */
+  (((vtbl_entry *)(*(int *)(obj_a_ptr + 0xc)))[3].fn)(
+      buf_a2,
+      ((vtbl_entry *)(*(int *)(obj_a_ptr + 0xc)))[3].adj + obj_a_ptr);
+
+  /* vtable entry[3] on obj_b (via offset 0x18): fill buf_b2 */
+  vtbl_b = (short *)(*(int *)(obj_b_ptr + 0xc) + offset_0x18);
+  (**(code **)(vtbl_b + 2))(buf_b2, *vtbl_b + obj_b_ptr);
+
+  tmp_val = return_first_word_1045c514(buf_b);
+  tmp_val2 = return_first_word_1045c514(buf_a);
+  second_word = get_second_word_of_struct(buf_a2);
+  alloc_two_word_pair_1045bc2e(&pair_buf[1], (0x260 - tmp_val) - tmp_val2, second_word);
+
+  tmp_val = return_first_word_1045c514(buf_b);
+  second_word = get_second_word_of_struct(buf_b2);
+  alloc_two_word_pair_1045bc2e(&pair_buf[3], 0x260 - tmp_val, second_word);
+
+  /* Copy pair_buf[0..1] into payload_buf, dispatch vtable entry[2] on obj_a */
+  {
+    int vtbl_a = *(int *)(obj_a_ptr + 0xc);
+    this_adj = *(short *)(vtbl_a + 0x10);
+    copy_idx = 8;
+    do {
+      copy_idx -= 4;
+      *(uint32_t *)(payload_buf + copy_idx) = *(uint32_t *)((int)pair_buf + copy_idx);
+    } while (copy_idx != 0);
+    (((vtbl_entry *)(vtbl_a))[2].fn)(obj_a_ptr + this_adj, payload_buf);
+    free_heap_block_if_flagged_1045bc54(payload_buf, 2);
+  }
+
+  /* Copy pair_buf[2..3] into payload_buf, dispatch vtable entry[2] on obj_b */
+  {
+    int vtbl_b2 = *(int *)(obj_b_ptr + 0xc);
+    this_adj = *(short *)(vtbl_b2 + 0x10);
+    copy_idx_b = 8;
+    do {
+      copy_idx_b -= 4;
+      *(uint32_t *)(payload_buf + copy_idx_b) = *(uint32_t *)((int)pair_buf + copy_idx_b + 8);
+    } while (copy_idx_b != 0);
+    (((vtbl_entry *)(vtbl_b2))[2].fn)(this_adj + obj_b_ptr, payload_buf);
+    free_heap_block_if_flagged_1045bc54(payload_buf, 2);
+  }
+
+  free_heap_block_if_flagged_1045bc54(&pair_buf[3], 2);
+  free_heap_block_if_flagged_1045bc54(&pair_buf[1], 2);
+  free_heap_block_if_flagged_1045bc54(buf_b2, 2);
+  free_heap_block_if_flagged_1045bc54(buf_a2, 2);
+  free_heap_if_flagged_1045c402(buf_b, 2);
+  free_heap_if_flagged_1045c402(buf_a, 2);
 }

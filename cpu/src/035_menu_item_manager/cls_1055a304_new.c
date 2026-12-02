@@ -11,33 +11,33 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_1055a304_new(uint32_t *param_1)
+uint32_t * cls_1055a304_new(uint32_t *obj)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x84), param_1 != (uint32_t *)0x0)) {
-    cls_1059e128_new(param_1);
-    cls_1059e478_new(param_1 + 0x10);
-    cls_105a2a8c_new(param_1 + 0x11);
-    *param_1 = 0x1055a304/*ROM*/;
-    param_1[1] = 0x1055a3cc/*ROM*/;
-    param_1[6] = 0x1055a3ec/*ROM*/;
-    param_1[0xb] = 0x1055a41c/*ROM*/;
-    param_1[0xc] = 0x1055a434/*ROM*/;
-    param_1[0xd] = 0x1055a454/*ROM*/;
-    param_1[0x10] = 0x1055a494/*ROM*/;
-    param_1[0x12] = 0x1055a4ac/*ROM*/;
-    cls_105a2af8_new(param_1 + 0x13);
-    param_1[0x15] = 0;
-    param_1[0x16] = 0;
-    *(uint8_t *)(param_1 + 0x17) = 1;
-    *(uint8_t *)((int)param_1 + 0x5d) = 0;
-    *(uint8_t *)((int)param_1 + 0x5e) = 0;
-    *(uint8_t *)((int)param_1 + 0x5f) = 1;
-    param_1[0x18] = 0;
-    param_1[0x19] = 0;
-    cls_1055a4c4_new(param_1 + 0x1a);
-    *(uint8_t *)(param_1 + 0x20) = 0;
+  if ((obj != (uint32_t *)0x0) ||
+     (obj = (uint32_t *)heap_alloc((void *)0x84), obj != (uint32_t *)0x0)) {
+    cls_1059e128_new(obj);
+    cls_1059e478_new(obj + 0x10);
+    cls_105a2a8c_new(obj + 0x11);
+    obj[0] = 0x1055a304/*ROM*/;
+    obj[1] = 0x1055a3cc/*ROM*/;
+    obj[6] = 0x1055a3ec/*ROM*/;
+    obj[0xb] = 0x1055a41c/*ROM*/;
+    obj[0xc] = 0x1055a434/*ROM*/;
+    obj[0xd] = 0x1055a454/*ROM*/;
+    obj[0x10] = 0x1055a494/*ROM*/;
+    obj[0x12] = 0x1055a4ac/*ROM*/;
+    cls_105a2af8_new(obj + 0x13);
+    obj[0x15] = 0;
+    obj[0x16] = 0;
+    *(uint8_t *)(obj + 0x17) = 1;
+    *(uint8_t *)((int)obj + 0x5d) = 0;
+    *(uint8_t *)((int)obj + 0x5e) = 0;
+    *(uint8_t *)((int)obj + 0x5f) = 1;
+    obj[0x18] = 0;
+    obj[0x19] = 0;
+    cls_1055a4c4_new(obj + 0x1a);
+    *(uint8_t *)(obj + 0x20) = 0;
   }
-  return param_1;
+  return obj;
 }

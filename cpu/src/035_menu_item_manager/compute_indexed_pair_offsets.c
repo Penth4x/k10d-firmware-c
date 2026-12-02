@@ -19,106 +19,90 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_indexed_pair_offsets(uint32_t param_1,int param_2,uint32_t *param_3,uint32_t param_4,
-                 uint32_t param_5)
+void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *src_word_ptr,
+                                  uint32_t cmd_index, uint32_t dst_base)
 
 {
-  short sVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  uintptr_t sp;
-  uint32_t uStack_18;
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
-  
-  alloc_two_word_pair_1045bc2e(&uStack_18,0,0);
-  switch(param_4) {
+  short this_adj;
+  int offset_a;
+  int offset_b;
+  int copy_count;
+  uint32_t pair_buf_lo;
+  uint32_t pair_buf_hi;
+  uint8_t scratch_buf[8];
+
+  alloc_two_word_pair_1045bc2e(&pair_buf_lo, 0, 0);
+
+  switch (cmd_index) {
   case 0:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x22;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x16;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x22;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x16;
     break;
   case 1:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x36;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x16;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x36;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x16;
     break;
   case 2:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x4a;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x16;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x4a;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x16;
     break;
   case 3:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x2a;
-    iVar2 = iVar2 + 0xe;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0xe;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   case 4:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x22;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x2a;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x22;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   case 5:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x36;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x2a;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x36;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   case 6:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x4a;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x2a;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x4a;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   case 7:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x5e;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x2a;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x5e;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   case 8:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x22;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x3e;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x22;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   case 9:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x36;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x3e;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x36;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   case 10:
-    iVar2 = read_first_word_1045bd4c(param_3);
-    iVar2 = iVar2 + 0x4a;
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar3 = iVar3 + 0x3e;
+    offset_a = read_first_word_1045bd4c(src_word_ptr) + 0x4a;
+    offset_b = get_second_word_of_struct(src_word_ptr) + 0x2a;
     break;
   default:
-    (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[1].fn)
-              (*(short *)(*(int *)(param_2 + 0xc) + 8) + param_2,0);
-    goto LAB_1038bc60;
+    ((vtbl_entry *)(*(int *)(obj_ptr + 0xc)))[1].fn(
+        *(short *)(*(int *)(obj_ptr + 0xc) + 8) + obj_ptr, 0);
+    goto free_pair_buf;
   }
-  store_two_words_to_memory(&uStack_18,iVar2,iVar3);
-  (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[29].fn)
-            (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[29].adj + param_2,param_5);
-  iVar3 = *(int *)(param_2 + 0xc);
-  sVar1 = *(short *)(iVar3 + 0x10);
-  iVar2 = 8;
-  do {
-    iVar4 = iVar2 + -4;
-    *(uint32_t *)((int)&uStack_14 + iVar2) = *(uint32_t *)(&stack0xffffffe4 + iVar2);
-    iVar2 = iVar4;
-  } while (iVar4 != 0);
-  (((vtbl_entry*)(iVar3))[2].fn)(sVar1 + param_2,auStack_10);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
-LAB_1038bc60:
-  free_heap_block_if_flagged_1045bc54(&uStack_18,2);
-  return;
+
+  store_two_words_to_memory(&pair_buf_lo, offset_a, offset_b);
+
+  ((vtbl_entry *)(*(int *)(obj_ptr + 0xc)))[29].fn(
+      ((vtbl_entry *)(*(int *)(obj_ptr + 0xc)))[29].adj + obj_ptr, dst_base);
+
+  {
+    int vtbl_base = *(int *)(obj_ptr + 0xc);
+    this_adj = *(short *)(vtbl_base + 0x10);
+    copy_count = 8;
+    do {
+      copy_count -= 4;
+      *(uint32_t *)((int)&pair_buf_hi + copy_count) =
+          *(uint32_t *)(&stack0xffffffe4 + copy_count);
+    } while (copy_count != 0);
+    ((vtbl_entry *)(vtbl_base))[2].fn(this_adj + obj_ptr, scratch_buf);
+  }
+
+  free_heap_block_if_flagged_1045bc54(scratch_buf, 2);
+
+free_pair_buf:
+  free_heap_block_if_flagged_1045bc54(&pair_buf_lo, 2);
 }
