@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void read_two_shorts_from_param2_10372684(void *param_1,void *param_2)
+void read_two_shorts_from_param2_10372684(void *mode_obj, void *src_ptr)
 
 {
   struct {
@@ -24,27 +24,27 @@ void read_two_shorts_from_param2_10372684(void *param_1,void *param_2)
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
-  } _cfg_28;
-  uint32_t uVar1;
-  uintptr_t sp;
-  bool bVar2;
-  uint16_t uStack_1a;
-  uint32_t auStack_18 [4];
-  
-  bVar2 = *(char *)((int)param_2 + 0x210) != '\0';
-  if (bVar2) {
-    _cfg_28.uStack_28 = *(uint32_t *)((int)param_2 + 0x20);
-    _cfg_28.uStack_24 = *(uint32_t *)((int)param_2 + 0x24);
-    _cfg_28.uStack_20 = *(uint32_t *)((int)param_2 + 0x28);
-    copy_two_words_from_param2((int)auStack_18,(int)param_2);
-    uVar1 = return_first_word_1045c514(auStack_18);
-    _cfg_28.uStack_1c = (short)uVar1;
-    free_heap_if_flagged_1045c402(auStack_18,2);
-    copy_two_words_from_param2((int)auStack_18,(int)param_2);
-    uVar1 = read_struct_field_at_offset_4(auStack_18);
-    uStack_1a = (short)uVar1;
-    free_heap_if_flagged_1045c402(auStack_18,2);
+  } pair_buf;
+  uint32_t word_val;
+  bool has_pair;
+  uint16_t second_short;
+  uint32_t scratch[4];
+
+  has_pair = *(uint8_t *)((int)src_ptr + 0x210) != 0;
+  if (has_pair) {
+    pair_buf.uStack_28 = *(uint32_t *)((int)src_ptr + 0x20);
+    pair_buf.uStack_24 = *(uint32_t *)((int)src_ptr + 0x24);
+    pair_buf.uStack_20 = *(uint32_t *)((int)src_ptr + 0x28);
+    copy_two_words_from_param2((int)scratch, (int)src_ptr);
+    word_val = return_first_word_1045c514(scratch);
+    pair_buf.uStack_1c = (short)word_val;
+    free_heap_if_flagged_1045c402(scratch, 2);
+    copy_two_words_from_param2((int)scratch, (int)src_ptr);
+    word_val = read_struct_field_at_offset_4(scratch);
+    second_short = (short)word_val;
+    free_heap_if_flagged_1045c402(scratch, 2);
   }
-  copy_buffer_and_dispatch_event_10404858((cls_10598538 *)((int)param_1 + 0x20),(uint)bVar2,&_cfg_28.uStack_28);
+  copy_buffer_and_dispatch_event_10404858(
+      (cls_10598538 *)((int)mode_obj + 0x20), (uint)has_pair, &pair_buf.uStack_28);
   return;
 }

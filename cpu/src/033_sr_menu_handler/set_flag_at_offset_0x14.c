@@ -13,10 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag_at_offset_0x14(cls_105584bc *param_1)
+void set_flag_at_offset_0x14(cls_105584bc *obj)
 
 {
   invoke_callback_at_8000439c();
-  param_1->field_0x14 = 1;
+  obj->field_0x14 = 1;
   return;
 }
