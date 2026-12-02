@@ -173,8 +173,12 @@ import collections
 _WIDTH = {'ld':'r32','lduh':'r16','ldub':'r8','st':'w32','sth':'w16','stb':'w8',
           'ldm0':'rm','ldm1':'rm','stm0':'wm','stm1':'wm'}
 def _mnem(s):
-    m = s.split(None, 1)[0].lower()
-    return m[:-2] if m.endswith(':d') else m
+    # frdis joins the target to a branch mnemonic with a colon ("bnc:0x103..."); fcc space-separates
+    # ("BNE32 L_43"). Take the token before the first space, drop a ":0xADDR" target, then strip a
+    # :d delay-slot / :32/:20/:8 size suffix so the base mnemonic is comparable across both dialects.
+    tok = s.split(None, 1)[0].split(':0x')[0].lower()
+    if tok.endswith(':d'): tok = tok[:-2]
+    return re.sub(r':\d+$', '', tok)
 def _widths(insns):
     c = collections.Counter()
     for s in insns:
@@ -182,6 +186,7 @@ def _widths(insns):
         if w: c[w] += 1
     return c
 def _calls(insns):  return sum(1 for s in insns if _mnem(s).startswith('call'))
+def _jmps(insns):   return sum(1 for s in insns if _mnem(s) == 'jmp')   # tail-call / jump-table dispatch
 def _branches(insns):
     return sum(1 for s in insns if _mnem(s) == 'bra'
                or re.match(r'b(ne|eq|c|nc|n|p|v|nv|lt|le|gt|ge|ls|hi)\d*$', _mnem(s)))
@@ -193,12 +198,18 @@ def fidelity_flags(orig_insns, rec_insns):
     for w, label in (('r16','read16'), ('r8','read8'), ('w16','write16'), ('w8','write8')):
         if ow[w] != rw[w]:
             flags.append(('width', f"{label} orig={ow[w]} rec={rw[w]}"))
+    # a tail-call is a jmp in the original but a call (or call+ret) in the recompiled; compare the
+    # total transfer counts so a tail-call dispatcher is not mistaken for 'dropped calls'.
     oc, rc = _calls(orig_insns), _calls(rec_insns)
+    oj, rj = _jmps(orig_insns), _jmps(rec_insns)
     if oc != rc:
-        flags.append(('arity/calls', f"calls orig={oc} rec={rc}"))
+        flags.append(('arity/calls', f"calls orig={oc} rec={rc}" +
+                      (f"  (orig has {oj} jmp/tail-calls, rec {rj})" if oj or rj else "")))
     ob, rb = _branches(orig_insns), _branches(rec_insns)
     if ob != rb:
         flags.append(('control-flow', f"branches orig={ob} rec={rb}"))
+    if oj != rj and (oc == rc):   # jump-table / tail-call structure changed without a call-count tell
+        flags.append(('control-flow', f"jmp(tail/table) orig={oj} rec={rj}"))
     return flags
 
 # ---- compare --------------------------------------------------------------------------------------
