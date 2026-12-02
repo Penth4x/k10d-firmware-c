@@ -13,14 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void act_tsk(int task_index, uint32_t status)
+void act_tsk(int param_1,uint32_t param_2)
 
 {
-  /* B-9: original uses byte offset (lsl #2 = ×4), not C pointer arithmetic.
-   * ldi:32 0x6a0018c0,r12 / lsl 0x2,r8 / addn r8,r12 / ld @r12,r4
-   * -> r4 = *(int*)(0x6a0018c0 + task_index*4) */
-  act_tsk_framewrite(*(int *)((uint8_t *)&DAT_6a0018c0 + task_index * 4), status);
-  /* second status field: word at [0x6a003778 + index*4] */
-  store_word_to_pointer_1000d41a((uint32_t *)(task_index * 4 + 0x6a003778), status);
+  act_tsk_framewrite(*(int *)(&DAT_6a0018c0 + param_1 * 4),param_2);
+  store_word_to_pointer_1000d41a((uint32_t *)(param_1 * 4 + 0x6a003778),param_2);
   return;
 }

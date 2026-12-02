@@ -6,9 +6,6 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* ISR epilogue: restores CCR bit 5, swaps two stack words, reloads
- * sr1/sr4/sr5 and the general-register frame (ldm0/ldm1), then reti.
- * The C body below is the decompiler's (incomplete) rendering. */
 void empty_kernel_stub_1000d320(void)
 
 {

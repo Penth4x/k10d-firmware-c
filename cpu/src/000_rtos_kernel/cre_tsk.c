@@ -15,18 +15,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cre_tsk(short task_index)
+void cre_tsk(short param_1)
 
 {
-  uint8_t *tcb;
-
-  tcb = (uint8_t *)(0x6a001be8 + task_index * 0x44);
-  tcb[0x1e] = 2;
-  tcb[0x22] = 3;
-  *(uint32_t *)(tcb + 0x3c) = 0;
-  *(uint16_t *)(tcb + 0x2e) = 0;
-  *(uint16_t *)(tcb + 0x30) = 0;
-  *(uint16_t *)(tcb + 0x18) = *(uint16_t *)(tcb + 0x1a);
-  *(uint16_t *)(tcb + 0x1c) = *(uint16_t *)(tcb + 0x1a);
+  int iVar1;
+  
+  iVar1 = param_1 * 0x44;
+  *(uint8_t *)(iVar1 + 0x6a001c06) = 2;
+  *(uint8_t *)(iVar1 + 0x6a001c0a) = 3;
+  *(uint32_t *)(iVar1 + 0x6a001c24) = 0;
+  *(uint16_t *)(iVar1 + 0x6a001c16) = 0;
+  *(uint16_t *)(iVar1 + 0x6a001c18) = 0;
+  *(uint16_t *)(iVar1 + 0x6a001c00) = *(uint16_t *)(iVar1 + 0x6a001c02);
+  *(uint16_t *)(iVar1 + 0x6a001c04) = *(uint16_t *)(iVar1 + 0x6a001c02);
   return;
 }

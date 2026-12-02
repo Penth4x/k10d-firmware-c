@@ -17,32 +17,29 @@
 void kernel_sched_setup(void)
 
 {
-  int slot_count;
-  int byte_offset;
-
+  int iVar1;
+  int iVar2;
+  
   DAT_6a003aa8 = 1;
   set_byte_at_offset_0x2f();
   clear_kernel_flag();
-
-  /* slot_count = (int16_t)DAT_10011d4a; slot_count = (slot_count+1)*8+3; then round-toward-zero /4 */
-  slot_count = (DAT_10011d4a/*ROM*/ + 1) * 8 + 3;
-  slot_count = (int)(((uint)(slot_count >> 1) >> 0x1e) + slot_count) >> 2;
-
-  if (-1 < slot_count) {
-    slot_count = slot_count - 2;
-    byte_offset = 0;
-    if (2 < slot_count) {
+  iVar1 = (DAT_10011d4a/*ROM*/ + 1) * 8 + 3;
+  iVar1 = (int)(((uint)(iVar1 >> 1) >> 0x1e) + iVar1) >> 2;
+  if (-1 < iVar1) {
+    iVar1 = iVar1 + -2;
+    iVar2 = 0;
+    if (2 < iVar1) {
       do {
-        store_word_to_pointer_1000d41a((uint32_t *)(byte_offset + 0x6a003778), 0);
-        store_word_to_pointer_1000d41a((uint32_t *)(byte_offset + 0x6a00377c), 0);
-        store_word_to_pointer_1000d41a((uint32_t *)(byte_offset + 0x6a003780), 0);
-        slot_count = slot_count - 3;
-        byte_offset = byte_offset + 0xc;
-      } while (-1 < slot_count);
+        store_word_to_pointer_1000d41a((uint32_t *)(iVar2 + 0x6a003778),0);
+        store_word_to_pointer_1000d41a((uint32_t *)(iVar2 + 0x6a00377c),0);
+        store_word_to_pointer_1000d41a((uint32_t *)(iVar2 + 0x6a003780),0);
+        iVar1 = iVar1 + -3;
+        iVar2 = iVar2 + 0xc;
+      } while (-1 < iVar1);
     }
-    for (slot_count = slot_count + 2; -1 < slot_count; slot_count = slot_count - 1) {
-      store_word_to_pointer_1000d41a((uint32_t *)(byte_offset + 0x6a003778), 0);
-      byte_offset = byte_offset + 4;
+    for (iVar1 = iVar1 + 2; -1 < iVar1; iVar1 = iVar1 + -1) {
+      store_word_to_pointer_1000d41a((uint32_t *)(iVar2 + 0x6a003778),0);
+      iVar2 = iVar2 + 4;
     }
   }
   return;

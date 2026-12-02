@@ -1,17 +1,6 @@
 /* @k10d allocate_kernel_object_1000e4e0 @ 0x1000e4e0
- * name: model (proposed by the local model from the decompile, confidence 0.65)
+ * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
- * purpose:
- *   Allocates a kernel object of size param_1 from the SDRAM heap and initializes its
- *   header fields.
- * summary:
- *   Checks a kernel state via rtos_can_dispatch and validates that param_1 is a valid SDRAM
- *   address (>= 0x80000000). If valid, it calls ready_list_unlink to obtain a pointer from
- *   _DAT_6a003758, writes specific header values (4 and 1) at offsets 0x6a001c06 and
- *   0x6a001c07 relative to the object base, and calls subtract_timeout_from_queue with
- *   param_1. Returns 0 on success or negative error codes (0xffffffef or 0xffffffe7) on
- *   failure. The module context suggests this is a kernel service routine for object
- *   management.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

@@ -17,8 +17,8 @@
 bool rtos_can_dispatch(void)
 
 {
-  int dispatch_allowed;
-
-  dispatch_allowed = rtos_dispatch_allowed_chk();
-  return dispatch_allowed != 0 || DAT_6a003aa8 != 0;
+  int iVar1;
+  
+  iVar1 = rtos_dispatch_allowed_chk();
+  return iVar1 != 0 || DAT_6a003aa8 != '\0';
 }

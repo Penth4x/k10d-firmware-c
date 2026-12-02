@@ -20,11 +20,8 @@
 uint32_t rtos_dispatch_allowed_chk(void)
 
 {
-  /* _DAT_6a003774 holds a pointer to a saved-state block; dereference it, then check two status bytes */
-  uint8_t *saved_state = (uint8_t *)_DAT_6a003774;
-
-  if ((saved_state[0x4d] == 0x1f) &&
-      ((saved_state[0x4f] & 0x30) == 0x30)) {
+  if ((*(char *)(_DAT_6a003774 + 0x4d) == '\x1f') &&
+     ((*(byte *)(_DAT_6a003774 + 0x4f) & 0x30) == 0x30)) {
     return 0;
   }
   return 1;

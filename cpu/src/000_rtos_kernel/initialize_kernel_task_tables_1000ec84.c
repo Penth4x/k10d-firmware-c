@@ -26,8 +26,8 @@ void initialize_kernel_task_tables_1000ec84(void)
   
   _DAT_6a0036c6 = 0xffff;
   _DAT_6a0036c4 = 0xffff;
-  _DAT_6a0036c0 = &DAT_6a0036bc;
-  _DAT_6a0036bc = &DAT_6a0036bc;
+  _DAT_6a0036c0 = (uint32_t)(&DAT_6a0036bc);
+  _DAT_6a0036bc = (uint32_t)(&DAT_6a0036bc);
   init_kernel_timer_struct();
   if (0 < DAT_10011d4a/*ROM*/) {
     iVar8 = 0x44;
@@ -89,8 +89,7 @@ void initialize_kernel_task_tables_1000ec84(void)
       uVar6 = (*DAT_10011cac/*ROM*/)((int)*psVar11,psVar11 + 2);
       if (uVar6 != 0) {
                     /* WARNING: Subroutine does not return */
-        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -0x1c),
-                     (int)*(short *)(DAT_10011ce4/*ROM*/ + *(int *)(caller_r14 + -0x78)));
+        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -0x1c), (int)*(short *)(DAT_10011ce4/*ROM*/ + *(int *)(caller_r14 + -0x78)));
       }
       *(int *)(caller_r14 + -0x78) = *(int *)(caller_r14 + -0x78) + 0x10;
       iVar9 = iVar9 + 1;
@@ -136,8 +135,7 @@ void initialize_kernel_task_tables_1000ec84(void)
     iVar8 = 0;
     *(uint32_t *)(caller_r14 + -0x14) = 0xffffcfff;
     do {
-      uVar6 = (*DAT_10011ca4/*ROM*/)((int)*(short *)(DAT_10011cdc/*ROM*/ + iVar8),
-                              (short *)(DAT_10011cdc/*ROM*/ + iVar8) + 2);
+      uVar6 = (*DAT_10011ca4/*ROM*/)((int)*(short *)(DAT_10011cdc/*ROM*/ + iVar8), (short *)(DAT_10011cdc/*ROM*/ + iVar8) + 2);
       if (uVar6 != 0) {
                     /* WARNING: Subroutine does not return */
         iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -0x14),(int)*(short *)(DAT_10011cdc/*ROM*/ + iVar8));
@@ -161,8 +159,7 @@ void initialize_kernel_task_tables_1000ec84(void)
     iVar8 = 0;
     *(uint32_t *)(caller_r14 + -0x10) = 0xffffc3ff;
     do {
-      uVar6 = (*DAT_10011ca0/*ROM*/)((int)*(short *)(DAT_10011cd8/*ROM*/ + iVar8),
-                              (short *)(DAT_10011cd8/*ROM*/ + iVar8) + 2);
+      uVar6 = (*DAT_10011ca0/*ROM*/)((int)*(short *)(DAT_10011cd8/*ROM*/ + iVar8), (short *)(DAT_10011cd8/*ROM*/ + iVar8) + 2);
       if (uVar6 != 0) {
                     /* WARNING: Subroutine does not return */
         iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -0x10),(int)*(short *)(DAT_10011cd8/*ROM*/ + iVar8));
@@ -186,8 +183,7 @@ void initialize_kernel_task_tables_1000ec84(void)
     iVar8 = 0;
     *(uint32_t *)(caller_r14 + -0xc) = 0xffff7fff;
     do {
-      uVar6 = (*DAT_10011c9c/*ROM*/)((int)*(short *)(DAT_10011cd4/*ROM*/ + iVar8),
-                              (short *)(DAT_10011cd4/*ROM*/ + iVar8) + 1);
+      uVar6 = (*DAT_10011c9c/*ROM*/)((int)*(short *)(DAT_10011cd4/*ROM*/ + iVar8), (short *)(DAT_10011cd4/*ROM*/ + iVar8) + 1);
       if (uVar6 != 0) {
                     /* WARNING: Subroutine does not return */
         iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -0xc),(int)*(short *)(DAT_10011cd4/*ROM*/ + iVar8));
@@ -216,8 +212,7 @@ void initialize_kernel_task_tables_1000ec84(void)
       uVar6 = (*(code *)**(uint32_t **)(caller_r14 + -0x34))((int)*psVar11,psVar11 + 2);
       if (uVar6 != 0) {
                     /* WARNING: Subroutine does not return */
-        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -8),
-                     (int)*(short *)(**(int **)(caller_r14 + -0x7c) + iVar8));
+        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -8), (int)*(short *)(**(int **)(caller_r14 + -0x7c) + iVar8));
       }
       iVar8 = iVar8 + 0x14;
       iVar4 = (int)DAT_10011d24/*ROM*/;
@@ -250,8 +245,7 @@ void initialize_kernel_task_tables_1000ec84(void)
       uVar6 = (*pcVar2)((int)sVar1,psVar11 + 2);
       if (uVar6 != 0) {
                     /* WARNING: Subroutine does not return */
-        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -4),
-                     (int)*(short *)(**(int **)(caller_r14 + -100) + iVar8));
+        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -4), (int)*(short *)(**(int **)(caller_r14 + -100) + iVar8));
       }
       iVar8 = iVar8 + 0x14;
       iVar9 = iVar9 + 1;
@@ -311,8 +305,7 @@ void initialize_kernel_task_tables_1000ec84(void)
       uVar6 = (*(code *)**(uint32_t **)(caller_r14 + -0x54))((int)*psVar11,psVar11 + 2);
       if (uVar6 != 0) {
                     /* WARNING: Subroutine does not return */
-        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -0x50),
-                     (int)*(short *)(**(int **)(caller_r14 + -0x4c) + *(int *)(caller_r14 + -0x84)));
+        iterate_virtual_callback_table(uVar6 & *(uint *)(caller_r14 + -0x50), (int)*(short *)(**(int **)(caller_r14 + -0x4c) + *(int *)(caller_r14 + -0x84)));
       }
       iVar8 = *(int *)(caller_r14 + -0x84) + 0x18;
       *(int *)(caller_r14 + -0x68) = iVar8;

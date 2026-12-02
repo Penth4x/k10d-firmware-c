@@ -1,14 +1,6 @@
 /* @k10d insert_timeout_queue_node @ 0x1000f668
- * name: model (proposed by the local model from the decompile, confidence 0.75)
+ * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
- * purpose:
- *   Links a timeout queue node into the kernel's timeout queue at the index given by
- *   param_1.
- * summary:
- *   Computes an offset (param_1 * 0x18) into the DAT_10011cf0 array and writes a self-
- *   referential pointer, the task ID (param_1), and fields from param_2 into the node. The
- *   self-pointer at offset -0x18 and the 0x18 stride are characteristic of a µITRON-style
- *   timeout queue node insertion. No callees are invoked.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

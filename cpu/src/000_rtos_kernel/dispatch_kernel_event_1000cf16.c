@@ -54,7 +54,7 @@ void dispatch_kernel_event_1000cf16(uint32_t param_1,uint32_t param_2,int param_
       *puVar5 = r0_in;
       *(uint8_t *)(iVar1 + 0x6a001c06) = 8;
       ready_list_unlink(_DAT_6a003758);
-      sp = (void *)(puVar5 + 10);
+      sp = (uintptr_t)((void *)(puVar5 + 10));
     }
     else {
       *(byte *)(iVar1 + 0x6a001c06) = *(byte *)(iVar1 + 0x6a001c06) | 8;
@@ -63,9 +63,7 @@ void dispatch_kernel_event_1000cf16(uint32_t param_1,uint32_t param_2,int param_
   uVar4 = *(uint32_t *)((int)sp + 4);
   if (DAT_6a003aa8 != '\0') {
     puVar5 = (uint32_t *)((int)sp + 8);
-    if ((*(char *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c0a) == '\0') &&
-       (puVar5 = (uint32_t *)((int)sp + 8),
-       *(int *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c24) != 0)) {
+    if ((*(char *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c0a) == '\0') && (puVar5 = (uint32_t *)((int)sp + 8), *(int *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c24) != 0)) {
       *(uint *)((int)sp + 4) = *(uint *)((int)sp + 0xc) & 0xffffffef;
       *(code **)sp = rtos_context_switch;
       puVar5 = (uint32_t *)sp;

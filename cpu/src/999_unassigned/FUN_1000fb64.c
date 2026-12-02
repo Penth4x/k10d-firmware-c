@@ -40,7 +40,7 @@ uint32_t FUN_1000fb64(void)
       }
       if ((*(ushort *)((int)piVar2 + 0xe) & 8) != 0) break;
       iVar1 = caller_r10 * 0x1c;
-      insert_into_timeout_queue_10011644(*caller_r11 + iVar1 + *(int *)(caller_r14 + -4));
+      insert_into_timeout_queue_10011644((int *)(*caller_r11 + iVar1 + *(int *)(caller_r14 + -4)));
       *(uint32_t *)(*caller_r11 + iVar1 + -0x14) = *(uint32_t *)(*caller_r11 + iVar1 + -0xc);
       insert_into_timeout_queue_1000fcd4((uint32_t *)(*caller_r11 + iVar1 + *(int *)(caller_r14 + -4)));
       iVar1 = *caller_r11 + iVar1;
@@ -57,6 +57,6 @@ uint32_t FUN_1000fb64(void)
       }
     }
     caller_r8 = caller_r10 * 0x18;
-    insert_into_timeout_queue_10011644(**(int **)(caller_r14 + -0x10) + caller_r8 + *(int *)(caller_r14 + -8));
+    insert_into_timeout_queue_10011644((int *)(**(int **)(caller_r14 + -0x10) + caller_r8 + *(int *)(caller_r14 + -8)));
   } while( true );
 }

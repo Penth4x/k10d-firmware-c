@@ -1,15 +1,6 @@
 /* @k10d write_timeout_queue_node @ 0x1000f73c
- * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
- * purpose:
- *   Initializes a 12-byte node in a timeout queue by setting two 0xffff fields and copying
- *   a value and pointer from param_2.
- * summary:
- *   The function calculates an offset into a global array (DAT_10011d10) using param_1 *
- *   0xc. It writes 0xffff to the first two halfwords of the slot, then copies the first
- *   halfword from param_2 and the next four bytes from param_2+2 into the remaining fields.
- *   This pattern is consistent with initializing a node in a µITRON-style timeout queue or
- *   ready list, where 0xffff often represents a null or invalid link/ID.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

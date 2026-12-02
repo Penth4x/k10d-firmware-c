@@ -29,8 +29,8 @@ uint32_t process_timeout_queue_1000fa44(void)
     if (iVar7 == -1) {
 process_timeout_queue_1000fb04:
       *(uint8_t **)(caller_r14 + -0xc) = &DAT_6a0036bc;
-      puVar3 = _DAT_6a0036bc;
-      if (_DAT_6a0036bc != (uint32_t *)&DAT_6a0036bc) {
+      puVar3 = (uint32_t *)(_DAT_6a0036bc);
+      if (_DAT_6a0036bc != (uint32_t)((uint32_t *)&DAT_6a0036bc)) {
         *(uint32_t **)(caller_r14 + -0x10) = &DAT_10011cf0/*ROM*/;
         *(uint32_t *)(caller_r14 + -8) = 0xffffffe8;
         *(uint32_t *)(caller_r14 + -4) = E_ILUSE;
@@ -42,7 +42,7 @@ process_timeout_queue_1000fb04:
           }
           if ((*(ushort *)((int)puVar3 + 0xe) & 8) == 0) {
             iVar5 = iVar7 * 0x1c;
-            insert_into_timeout_queue_10011644(DAT_10011cf4/*ROM*/ + iVar5 + *(int *)(caller_r14 + -4));
+            insert_into_timeout_queue_10011644((int *)(DAT_10011cf4/*ROM*/ + iVar5 + *(int *)(caller_r14 + -4)));
             *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar5 + -0x14) =
                  *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar5 + -0xc);
             insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + iVar5 + *(int *)(caller_r14 + -4)));
@@ -61,7 +61,7 @@ process_timeout_queue_1000fb04:
           }
           else {
             iVar5 = iVar7 * 0x18;
-            insert_into_timeout_queue_10011644(**(int **)(caller_r14 + -0x10) + iVar5 + *(int *)(caller_r14 + -8));
+            insert_into_timeout_queue_10011644((int *)(**(int **)(caller_r14 + -0x10) + iVar5 + *(int *)(caller_r14 + -8)));
             iVar2 = **(int **)(caller_r14 + -0x10) + iVar5;
             *(int *)(iVar2 + -0x18) = iVar2 + *(int *)(caller_r14 + -8);
             iVar5 = iVar5 + **(int **)(caller_r14 + -0x10);

@@ -12,8 +12,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint mask_26bit(uint value)
+uint mask_26bit(uint param_1)
 
 {
-  return value & 0x3ffffff;
+  return param_1 & 0x3ffffff;
 }

@@ -15,13 +15,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void task_create_and_readylist(int task_index, uint32_t task_arg)
+void task_create_and_readylist(int param_1,uint32_t param_2)
 
 {
-  cre_tsk((short)task_index);
+  cre_tsk((short)param_1);
   if (DAT_10011d4c/*ROM*/ < 0x400) {
-    ready_list_insert((short)task_index);
+    ready_list_insert((short)param_1);
   }
-  setup_task_stack(task_index, task_arg);
+  setup_task_stack(param_1,param_2);
   return;
 }

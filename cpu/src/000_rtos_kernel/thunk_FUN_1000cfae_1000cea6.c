@@ -32,10 +32,9 @@ void thunk_FUN_1000cfae_1000cf4a(void)
                     /* WARNING: Unimplemented instruction - Truncating control flow here */
     halt_unimplemented();
   }
-  if ((*(char *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c0a) == '\0') &&
-     (*(int *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c24) != 0)) {
+  if ((*(char *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c0a) == '\0') && (*(int *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c24) != 0)) {
     uStack_4 = in_stack_00000004 & 0xffffffef;
-    sp = (void *)&pcStack_8;
+    sp = (uintptr_t)((void *)&pcStack_8);
     pcStack_8 = rtos_context_switch;
   }
   *DAT_10011c5c/*ROM*/ = 0;

@@ -80,8 +80,8 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
     zero_two_word_struct((uint32_t *)0x6a0036c8);
     _DAT_6a0036c6 = 0xffff;
     _DAT_6a0036c4 = 0xffff;
-    _DAT_6a0036c0 = (uintptr_t)(&DAT_6a0036bc);
-    _DAT_6a0036bc = (uintptr_t)(&DAT_6a0036bc);
+    _DAT_6a0036c0 = (uint32_t)(&DAT_6a0036bc);
+    _DAT_6a0036bc = (uint32_t)(&DAT_6a0036bc);
     init_kernel_timer_struct();
     if (0 < DAT_10011d4a/*ROM*/) {
       iVar6 = 0x44;
@@ -116,8 +116,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
       *(uint32_t *)(caller_r14 + -0x20) = 0xffffe5ff;
       do {
         uVar7 = (*(code *)**(uint32_t **)(caller_r14 + -0x3c))
-                          ((int)*(short *)((char*)SUB_10011ce8 + iVar6),(short *)((char*)SUB_10011ce8 + iVar6) + 2
-                          );
+                          ((int)*(short *)((char*)SUB_10011ce8 + iVar6),(short *)((char*)SUB_10011ce8 + iVar6) + 2 );
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
           iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x20),(int)*(short *)((char*)SUB_10011ce8 + iVar6));
@@ -144,8 +143,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
         uVar7 = (*DAT_10011cac/*ROM*/)((int)*psVar11,psVar11 + 2);
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
-          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x1c),
-                       (int)*(short *)(DAT_10011ce4/*ROM*/ + *(int *)(caller_r14 + -0x78)));
+          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x1c), (int)*(short *)(DAT_10011ce4/*ROM*/ + *(int *)(caller_r14 + -0x78)));
         }
         *(int *)(caller_r14 + -0x78) = *(int *)(caller_r14 + -0x78) + 0x10;
         iVar3 = iVar3 + 1;
@@ -167,8 +165,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
       *(uint32_t *)(caller_r14 + -0x18) = 0xffffd7ff;
       do {
         uVar7 = (*(code *)**(uint32_t **)(caller_r14 + -0x38))
-                          ((int)*(short *)(DAT_10011ce0/*ROM*/ + iVar6),(short *)(DAT_10011ce0/*ROM*/ + iVar6) + 2
-                          );
+                          ((int)*(short *)(DAT_10011ce0/*ROM*/ + iVar6),(short *)(DAT_10011ce0/*ROM*/ + iVar6) + 2 );
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
           iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x18),(int)*(short *)(DAT_10011ce0/*ROM*/ + iVar6));
@@ -192,8 +189,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
       iVar6 = 0;
       *(uint32_t *)(caller_r14 + -0x14) = 0xffffcfff;
       do {
-        uVar7 = (*DAT_10011ca4/*ROM*/)((int)*(short *)(DAT_10011cdc/*ROM*/ + iVar6),
-                                (short *)(DAT_10011cdc/*ROM*/ + iVar6) + 2);
+        uVar7 = (*DAT_10011ca4/*ROM*/)((int)*(short *)(DAT_10011cdc/*ROM*/ + iVar6), (short *)(DAT_10011cdc/*ROM*/ + iVar6) + 2);
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
           iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x14),(int)*(short *)(DAT_10011cdc/*ROM*/ + iVar6));
@@ -217,8 +213,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
       iVar6 = 0;
       *(uint32_t *)(caller_r14 + -0x10) = 0xffffc3ff;
       do {
-        uVar7 = (*DAT_10011ca0/*ROM*/)((int)*(short *)(DAT_10011cd8/*ROM*/ + iVar6),
-                                (short *)(DAT_10011cd8/*ROM*/ + iVar6) + 2);
+        uVar7 = (*DAT_10011ca0/*ROM*/)((int)*(short *)(DAT_10011cd8/*ROM*/ + iVar6), (short *)(DAT_10011cd8/*ROM*/ + iVar6) + 2);
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
           iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x10),(int)*(short *)(DAT_10011cd8/*ROM*/ + iVar6));
@@ -242,8 +237,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
       iVar6 = 0;
       *(uint32_t *)(caller_r14 + -0xc) = 0xffff7fff;
       do {
-        uVar7 = (*DAT_10011c9c/*ROM*/)((int)*(short *)(DAT_10011cd4/*ROM*/ + iVar6),
-                                (short *)(DAT_10011cd4/*ROM*/ + iVar6) + 1);
+        uVar7 = (*DAT_10011c9c/*ROM*/)((int)*(short *)(DAT_10011cd4/*ROM*/ + iVar6), (short *)(DAT_10011cd4/*ROM*/ + iVar6) + 1);
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
           iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0xc),(int)*(short *)(DAT_10011cd4/*ROM*/ + iVar6));
@@ -272,8 +266,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
         uVar7 = (*(code *)**(uint32_t **)(caller_r14 + -0x34))((int)*psVar11,psVar11 + 2);
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
-          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -8),
-                       (int)*(short *)(**(int **)(caller_r14 + -0x7c) + iVar6));
+          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -8), (int)*(short *)(**(int **)(caller_r14 + -0x7c) + iVar6));
         }
         iVar6 = iVar6 + 0x14;
         iVar9 = (int)DAT_10011d24/*ROM*/;
@@ -306,8 +299,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
         uVar7 = (*pcVar2)((int)sVar1,psVar11 + 2);
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
-          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -4),
-                       (int)*(short *)(**(int **)(caller_r14 + -100) + iVar6));
+          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -4), (int)*(short *)(**(int **)(caller_r14 + -100) + iVar6));
         }
         iVar6 = iVar6 + 0x14;
         iVar3 = iVar3 + 1;
@@ -330,8 +322,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
       *(uint32_t *)(caller_r14 + -0x40) = 0xffff5fff;
       do {
         uVar7 = (*(code *)**(uint32_t **)(caller_r14 + -0x2c))
-                          ((int)*(short *)(DAT_10011cc8/*ROM*/ + iVar6),(short *)(DAT_10011cc8/*ROM*/ + iVar6) + 2
-                          );
+                          ((int)*(short *)(DAT_10011cc8/*ROM*/ + iVar6),(short *)(DAT_10011cc8/*ROM*/ + iVar6) + 2 );
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
           iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x40),(int)*(short *)(DAT_10011cc8/*ROM*/ + iVar6));
@@ -368,8 +359,7 @@ void initialize_rtos_kernel_state_1000eb54(uint32_t param_1,uint param_2)
         uVar7 = (*(code *)**(uint32_t **)(caller_r14 + -0x54))((int)*psVar11,psVar11 + 2);
         if (uVar7 != 0) {
                     /* WARNING: Subroutine does not return */
-          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x50),
-                       (int)*(short *)(**(int **)(caller_r14 + -0x4c) + *(int *)(caller_r14 + -0x84)))
+          iterate_virtual_callback_table(uVar7 & *(uint *)(caller_r14 + -0x50), (int)*(short *)(**(int **)(caller_r14 + -0x4c) + *(int *)(caller_r14 + -0x84)))
           ;
         }
         iVar6 = *(int *)(caller_r14 + -0x84) + 0x18;

@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void task_frame_init(uint32_t task_entry, uint32_t *frame, uint32_t task_arg)
+void task_frame_init(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
 
 {
-  frame[9] = task_arg;
-  frame[0] = task_entry;
-  frame[2] = (uint32_t)task_exit_stub;
-  frame[1] = 0x1f0030; /* initial PS: user mode, interrupts enabled */
+  param_2[9] = param_3;
+  *param_2 = param_1;
+  param_2[2] = (uint32_t)task_exit_stub;
+  param_2[1] = 0x1f0030;
   return;
 }

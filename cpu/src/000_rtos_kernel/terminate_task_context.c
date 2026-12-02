@@ -139,7 +139,7 @@ LAB_1000cf4e:
     *puVar8 = r0_in;
     *(uint8_t *)(iVar4 + 0x6a001c06) = 8;
     ready_list_unlink(_DAT_6a003758);
-    sp = (void *)(puVar8 + 10);
+    sp = (uintptr_t)((void *)(puVar8 + 10));
   }
   else {
     *(byte *)(iVar4 + 0x6a001c06) = *(byte *)(iVar4 + 0x6a001c06) | 8;
@@ -151,9 +151,7 @@ save_context_and_dispatch:
     halt_unimplemented();
   }
   puVar8 = (uint32_t *)((int)sp + 8);
-  if ((*(char *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c0a) == '\0') &&
-     (puVar8 = (uint32_t *)((int)sp + 8),
-     *(int *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c24) != 0)) {
+  if ((*(char *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c0a) == '\0') && (puVar8 = (uint32_t *)((int)sp + 8), *(int *)((uint)_DAT_6a003758 * 0x44 + 0x6a001c24) != 0)) {
     *(uint *)((int)sp + 4) = *(uint *)((int)sp + 0xc) & 0xffffffef;
     *(code **)sp = rtos_context_switch;
     puVar8 = (uint32_t *)sp;

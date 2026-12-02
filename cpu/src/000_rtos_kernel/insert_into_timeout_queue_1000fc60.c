@@ -6,28 +6,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-void insert_into_timeout_queue_1000fc60(short entry_id, short slot_index)
+void insert_into_timeout_queue_1000fc60(short param_1,short param_2)
 
 {
-  short *entry = (short *)(0x6a001be8 + entry_id * 0x44);
-  int slot_base;
-  short prev_slot_off;
-
-  if (entry[4] == -1) {
-    /* firmware stores slot_index * 0xe (byte-offset form) into entry field 4 */
-    entry[4] = slot_index * 0xe;
-    prev_slot_off = -1;
-    slot_base = DAT_10011d04/*ROM*/ + slot_index * 0xe;
+  int iVar1;
+  int iVar2;
+  uint16_t uVar3;
+  
+  iVar1 = param_1 * 0x44;
+  if (*(short *)(iVar1 + 0x6a001bf0) == -1) {
+    *(short *)(iVar1 + 0x6a001bf0) = param_2;
+    uVar3 = 0xffff;
+    iVar2 = DAT_10011d04/*ROM*/ + param_2 * 0xe;
   }
   else {
-    /* patch the previous slot's "next" field with this slot's byte-offset */
-    *(short *)(DAT_10011d04/*ROM*/ + entry[5] * 0xe - 10) = slot_index;
-    prev_slot_off = entry[5];
-    slot_base = slot_index * 0xe + DAT_10011d04/*ROM*/;
+    *(short *)(*(short *)(iVar1 + 0x6a001bf2) * 0xe + DAT_10011d04/*ROM*/ + -10) = param_2;
+    uVar3 = *(uint16_t *)(iVar1 + 0x6a001bf2);
+    iVar2 = param_2 * 0xe + DAT_10011d04/*ROM*/;
   }
-  /* new slot: prev = prev_slot_off, next = -1 (sentinel) */
-  *(short *)(slot_base - 8) = prev_slot_off;
-  *(short *)(DAT_10011d04/*ROM*/ + slot_index * 0xe - 10) = -1;
-  entry[5] = slot_index;
+  *(uint16_t *)(iVar2 + -8) = uVar3;
+  *(uint16_t *)(DAT_10011d04/*ROM*/ + param_2 * 0xe + -10) = 0xffff;
+  *(short *)(iVar1 + 0x6a001bf2) = param_2;
   return;
 }

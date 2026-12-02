@@ -19,39 +19,39 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void ready_list_unlink(short task_index)
+void ready_list_unlink(short param_1)
 
 {
-  short prev_task;
-  short next_task;
-  int task_priority;
-  uint priority_slot;
-  uint ready_word;
-  int tcb_byte_offset;
-
-  tcb_byte_offset = task_index * 0x44;
-  task_priority = (int)*(short *)(tcb_byte_offset + 0x6a001c00);
-  prev_task = *(short *)(tcb_byte_offset + 0x6a001be8);
-  next_task = *(short *)(tcb_byte_offset + 0x6a001bea);
-  if (prev_task == -1) {
-    *(short *)((task_priority + -1) * 4 + 0x6a0036d2) = next_task;
+  short sVar1;
+  short sVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  
+  iVar6 = param_1 * 0x44;
+  iVar3 = (int)*(short *)(iVar6 + 0x6a001c00);
+  sVar1 = *(short *)(iVar6 + 0x6a001be8);
+  sVar2 = *(short *)(iVar6 + 0x6a001bea);
+  if (sVar1 == -1) {
+    *(short *)((iVar3 + -1) * 4 + 0x6a0036d2) = sVar2;
   }
   else {
-    *(short *)(prev_task * 0x44 + 0x6a001bea) = next_task;
+    *(short *)(sVar1 * 0x44 + 0x6a001bea) = sVar2;
   }
-  if (next_task == -1) {
-    *(short *)((task_priority + -1) * 4 + 0x6a0036d0) = prev_task;
+  if (sVar2 == -1) {
+    *(short *)((iVar3 + -1) * 4 + 0x6a0036d0) = sVar1;
   }
   else {
-    *(short *)(next_task * 0x44 + 0x6a001be8) = prev_task;
+    *(short *)(sVar2 * 0x44 + 0x6a001be8) = sVar1;
   }
-  priority_slot = task_priority - 1;
-  if (*(short *)(priority_slot * 4 + 0x6a0036d2) == -1) {
-    tcb_byte_offset = ((int)priority_slot >> 5) * 4;
-    ready_word = *(uint *)(tcb_byte_offset + 0x6a003750) & (0x80000000U >> (priority_slot & 0x1f) ^ 0xffffffff);
-    *(uint *)(tcb_byte_offset + 0x6a003750) = ready_word;
-    if (ready_word == 0) {
-      _DAT_6a003754 = _DAT_6a003754 & (0x80000000U >> ((int)priority_slot >> 5 & 0x1fU) ^ 0xffffffff);
+  uVar4 = iVar3 - 1;
+  if (*(short *)(uVar4 * 4 + 0x6a0036d2) == -1) {
+    iVar6 = ((int)uVar4 >> 5) * 4;
+    uVar5 = *(uint *)(iVar6 + 0x6a003750) & (0x80000000U >> (uVar4 & 0x1f) ^ 0xffffffff);
+    *(uint *)(iVar6 + 0x6a003750) = uVar5;
+    if (uVar5 == 0) {
+      _DAT_6a003754 = _DAT_6a003754 & (0x80000000U >> ((int)uVar4 >> 5 & 0x1fU) ^ 0xffffffff);
     }
   }
   reschedule_raise_dicr();

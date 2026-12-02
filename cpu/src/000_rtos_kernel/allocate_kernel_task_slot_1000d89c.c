@@ -1,15 +1,6 @@
 /* @k10d allocate_kernel_task_slot_1000d89c @ 0x1000d89c
- * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
- * purpose:
- *   Validates a task descriptor and allocates a free slot from the kernel task table.
- * summary:
- *   Checks that the descriptor's size fields are valid (min 0x1c/0x14, aligned, consistent)
- *   and that the task ID is zero (new task). It scans the task table (DAT_10011cf8) for a
- *   slot marked -2 (free). If a slot is found, it calls allocate_kernel_memory_block to
- *   allocate memory for the task stack/context if not provided, then calls
- *   init_timeout_queue_node to initialize the task in that slot. Returns the slot index on
- *   success or negative error codes (-0x11, -0x21, -0x22, -0xb) on failure.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

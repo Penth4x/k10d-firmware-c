@@ -11,7 +11,7 @@
  *   counter is zero, it calls remove_task_from_timeout_queue_1001166c and act_tsk, likely
  *   to activate the associated task or signal an event. It also manipulates flags at offset
  *   0x06 and calls virtual-like functions via pointers in the event structure. The behavior
- *   is consistent with a kernel timeout or delay queue processor in a µITRON-like RTOS.
+ *   is consistent with a kernel timeout or delay queue processor in a ÂµITRON-like RTOS.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -23,84 +23,84 @@
 uint32_t act_tsk_syscall_dispatcher(void)
 
 {
-  short head_index;
-  int entry_base;
-  uint32_t timeout_code;
-  code *task_handler;
-  int node_index;
-
+  short sVar1;
+  int iVar2;
+  uint32_t uVar3;
+  code *pcVar4;
+  int iVar5;
+  
   increment_timeout_counter((int *)0x6a0036c8);
-  head_index = _DAT_6a0036c4;
+  sVar1 = _DAT_6a0036c4;
   do {
-    node_index = (int)head_index;
-    _DAT_6a0036c4 = head_index;
-    if (node_index == -1) {
-LAB_1000fb04:
+    iVar5 = (int)sVar1;
+    _DAT_6a0036c4 = sVar1;
+    if (iVar5 == -1) {
+process_timeout_queue_1000fb04:
       if (_DAT_6a0036bc != (uint32_t)(&DAT_6a0036bc)) {
         do {
-          node_index = (int)*(short *)(_DAT_6a0036bc + 0xc);
+          iVar5 = (int)*(short *)(_DAT_6a0036bc + 0xc);
           if (*(int *)(_DAT_6a0036bc + 8) != 0) {
             *(int *)(_DAT_6a0036bc + 8) = *(int *)(_DAT_6a0036bc + 8) + -1;
             return 0;
           }
           if ((*(ushort *)(_DAT_6a0036bc + 0xe) & 8) == 0) {
-            entry_base = node_index * 0x1c;
-            insert_into_timeout_queue_10011644((int *)(DAT_10011cf4/*ROM*/ + entry_base + -0x1c));
-            *(uint32_t *)(DAT_10011cf4/*ROM*/ + entry_base + -0x14) =
-                 *(uint32_t *)(DAT_10011cf4/*ROM*/ + entry_base + -0xc);
-            insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + entry_base + -0x1c));
-            entry_base = DAT_10011cf4/*ROM*/ + entry_base;
-            if ((*(ushort *)(entry_base + -0xe) & 2) != 0) {
-              task_handler = *(code **)(entry_base + -8);
-              timeout_code = *(uint32_t *)(entry_base + -4);
-              (*(code *)0x105370b0/*ROM*/)(node_index);
-              (*task_handler)(timeout_code);
-              (*(code *)0x105370be/*ROM*/)(node_index);
+            iVar2 = iVar5 * 0x1c;
+            insert_into_timeout_queue_10011644((int *)(DAT_10011cf4/*ROM*/ + iVar2 + -0x1c));
+            *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar2 + -0x14) =
+                 *(uint32_t *)(DAT_10011cf4/*ROM*/ + iVar2 + -0xc);
+            insert_into_timeout_queue_1000fcd4((uint32_t *)(DAT_10011cf4/*ROM*/ + iVar2 + -0x1c));
+            iVar2 = DAT_10011cf4/*ROM*/ + iVar2;
+            if ((*(ushort *)(iVar2 + -0xe) & 2) != 0) {
+              pcVar4 = *(code **)(iVar2 + -8);
+              uVar3 = *(uint32_t *)(iVar2 + -4);
+              (*(code *)0x105370b0/*ROM*/)(iVar5);
+              (*pcVar4)(uVar3);
+              (*(code *)0x105370be/*ROM*/)(iVar5);
             }
           }
           else {
-            entry_base = node_index * 0x18;
-            insert_into_timeout_queue_10011644((int *)(DAT_10011cf0/*ROM*/ + entry_base + -0x18));
-            *(int *)(DAT_10011cf0/*ROM*/ + entry_base + -0x18) = DAT_10011cf0/*ROM*/ + entry_base + -0x18;
-            task_handler = *(code **)(entry_base + DAT_10011cf0/*ROM*/ + -8);
-            timeout_code = *(uint32_t *)(entry_base + DAT_10011cf0/*ROM*/ + -4);
-            lens_fw_update_stub_105370cc(node_index);
-            (*task_handler)(timeout_code);
-            lens_fw_update_stub_105370da(node_index);
+            iVar2 = iVar5 * 0x18;
+            insert_into_timeout_queue_10011644((int *)(DAT_10011cf0/*ROM*/ + iVar2 + -0x18));
+            *(int *)(DAT_10011cf0/*ROM*/ + iVar2 + -0x18) = DAT_10011cf0/*ROM*/ + iVar2 + -0x18;
+            pcVar4 = *(code **)(iVar2 + DAT_10011cf0/*ROM*/ + -8);
+            uVar3 = *(uint32_t *)(iVar2 + DAT_10011cf0/*ROM*/ + -4);
+            lens_fw_update_stub_105370cc(iVar5);
+            (*pcVar4)(uVar3);
+            lens_fw_update_stub_105370da(iVar5);
           }
         } while (_DAT_6a0036bc != (uint32_t)(&DAT_6a0036bc));
       }
       return 0;
     }
-    entry_base = node_index * 0x44;
-    if (*(int *)(entry_base + 0x6a001c1c) != 0) {
-      *(int *)(entry_base + 0x6a001c1c) = *(int *)(entry_base + 0x6a001c1c) + -1;
-      goto LAB_1000fb04;
+    iVar2 = iVar5 * 0x44;
+    if (*(int *)(iVar2 + 0x6a001c1c) != 0) {
+      *(int *)(iVar2 + 0x6a001c1c) = *(int *)(iVar2 + 0x6a001c1c) + -1;
+      goto process_timeout_queue_1000fb04;
     }
     lens_fw_update_stub_10537094();
-    remove_task_from_timeout_queue_1001166c(head_index);
-    if ((*(byte *)(entry_base + 0x6a001c06) & 8) == 0) {
-      *(uint8_t *)(entry_base + 0x6a001c06) = 2;
-      if ((*(char *)(entry_base + 0x6a001c07) == '\0') || (*(char *)(entry_base + 0x6a001c07) == '\x01')) {
-        ready_list_insert(head_index);
+    remove_task_from_timeout_queue_1001166c(sVar1);
+    if ((*(byte *)(iVar2 + 0x6a001c06) & 8) == 0) {
+      *(uint8_t *)(iVar2 + 0x6a001c06) = 2;
+      if ((*(char *)(iVar2 + 0x6a001c07) == '\0') || (*(char *)(iVar2 + 0x6a001c07) == '\x01')) {
+        ready_list_insert(sVar1);
       }
     }
     else {
-      *(uint8_t *)(entry_base + 0x6a001c06) = 8;
+      *(uint8_t *)(iVar2 + 0x6a001c06) = 8;
     }
-    if (*(char *)(entry_base + 0x6a001c07) == '\0') {
-      *(uint16_t *)(entry_base + 0x6a001c16) = 0;
-      timeout_code = E_TMOUT;
+    if (*(char *)(iVar2 + 0x6a001c07) == '\0') {
+      *(uint16_t *)(iVar2 + 0x6a001c16) = 0;
+      uVar3 = E_TMOUT;
     }
-    else if (*(char *)(entry_base + 0x6a001c07) == '\x01') {
-      timeout_code = 0;
+    else if (*(char *)(iVar2 + 0x6a001c07) == '\x01') {
+      uVar3 = 0;
     }
     else {
-      remove_node_from_queue((int)*(short *)(entry_base + 0x6a001c08),node_index,0);
-      timeout_code = E_TMOUT;
+      remove_node_from_queue((int)*(short *)(iVar2 + 0x6a001c08),iVar5,0);
+      uVar3 = E_TMOUT;
     }
-    act_tsk(node_index,timeout_code);
-    lens_fw_update_stub_105370a2(node_index);
-    head_index = _DAT_6a0036c4;
+    act_tsk(iVar5,uVar3);
+    lens_fw_update_stub_105370a2(iVar5);
+    sVar1 = _DAT_6a0036c4;
   } while( true );
 }

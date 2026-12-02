@@ -14,11 +14,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t cre_tsk_insert_setup(int task_index, uint32_t task_arg)
+uint32_t cre_tsk_insert_setup(void)
 
 {
-  cre_tsk((short)task_index);
-  ready_list_insert((short)task_index);
-  setup_task_stack(task_index, task_arg);
-  return task_index;
+  int r4_in;
+  uint32_t extraout_r4;
+  uint32_t r5_in;
+  
+  cre_tsk((short)r4_in);
+  ready_list_insert((short)r4_in);
+  setup_task_stack(r4_in,r5_in);
+  return extraout_r4;
 }

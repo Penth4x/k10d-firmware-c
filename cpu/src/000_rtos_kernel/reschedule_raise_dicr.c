@@ -1,4 +1,4 @@
-/* @k10d reschedule_raise_dicr @ 0x10011c4e2
+/* @k10d reschedule_raise_dicr @ 0x1000d4e2
  * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed set_kernel_flag_one)
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * purpose:
@@ -16,8 +16,6 @@
 void reschedule_raise_dicr(void)
 
 {
-  /* DAT_10011c5c (ROM) holds a pointer to the reschedule-request flag;
-   * set that flag to 1 to ask the scheduler to re-run. */
-  *DAT_10011c5c = 1;
+  *DAT_10011c5c/*ROM*/ = 1;
   return;
 }

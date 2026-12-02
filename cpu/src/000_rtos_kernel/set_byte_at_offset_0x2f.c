@@ -9,7 +9,6 @@
 void set_byte_at_offset_0x2f(void)
 
 {
-  uint8_t *target = (uint8_t *)(DAT_10011c60/*ROM*/ + 0x2f);
-  *target = 0x10;
+  *(uint8_t *)(DAT_10011c60/*ROM*/ + 0x2f) = 0x10;
   return;
 }
