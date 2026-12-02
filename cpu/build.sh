@@ -11,11 +11,17 @@ set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"
 : "${SOFTUNE:?set SOFTUNE to the dir containing BIN/fcc911s.exe (FR toolchain)}"
 : "${FW131:?set FW131 to a copy of the original FWDC162B.BIN (1.31) to harvest non-code data}"
-CPU=MB91F128; COPT=${COPT:--O1 -KSIZE -B}; J=${J:-$(nproc)}; CODEBASE=0x10622400
+# Wine needs DISPLAY set for GUI apps (assembler/linker)
+export DISPLAY=${DISPLAY:-:0}
+# -KLONGADDRESS: force 32-bit (LDI:32) address loads. fcc defaults to short (LDI:20, 20-bit) data/code
+# address loads, which OVERFLOW for this target's real address space (ROM 0x105xxxxx, RAM 0x6A00xxxx /
+# 0x8xxxxxxx, packed code 0x106-0x107xxxxx) -> E4329L "value out of range" at LINK, silently for days.
+CPU=MB91F128; COPT=${COPT:--O1 -KSIZE -B -KLONGADDRESS}; J=${J:-$(nproc)}; CODEBASE=0x10622400
 OUT="$HERE/out"; OBJ="$OUT/obj"; mkdir -p "$OBJ"; : > "$OUT/warnings.txt"
+PERMFAIL="$OUT/permfail.txt"; : > "$PERMFAIL"   # files with a REAL fcc compile error (not retried)
 INC="-I Z:${HERE//\//\\}\\include"
 w(){ echo "Z:${1//\//\\}"; }
-export SOFTUNE CPU COPT INC OBJ HERE
+export SOFTUNE CPU COPT INC OBJ HERE PERMFAIL
 one(){ f="$1"; b=$(basename "$f" .c)
   asm="$OBJ/$b.asm"; obj="$OBJ/$b.obj"
   [ -s "$obj" ] && [ "$obj" -nt "$f" ] && return
@@ -24,17 +30,102 @@ one(){ f="$1"; b=$(basename "$f" .c)
   # (fcc911s: no __int64, no per-message -w, no pragma) and pure noise. (The old USES_64_BIT gate was
   # removed: it only "worked" because cached .objs predated it; the 64-bit types are now unconditional.)
   # Strip ONLY W1450B; log every OTHER diagnostic to out/warnings.txt, surfaced prominently after the pass.
-  cerr=$( (cd "$SOFTUNE" && wine BIN/fcc911s.exe -S $COPT -cpu $CPU $INC -o "$(echo "Z:${asm//\//\\}")" "$(echo "Z:${f//\//\\}")") 2>&1 ); rc=$?
+  cerr=$( wine "$SOFTUNE/BIN/fcc911s.exe" -S $COPT -cpu $CPU $INC -o "$(echo "Z:${asm//\//\\}")" "$(echo "Z:${f//\//\\}")" 2>&1 ); rc=$?
   echo "$cerr" | grep -v 'W1450B' | grep -F '***' | sed "s|^|[$b] |" >> "$(dirname "$OBJ")/warnings.txt"
-  [ $rc -ne 0 ] && { echo "CC FAIL $b"; return; }
+  if [ $rc -ne 0 ]; then
+    # A real fcc compile-error diagnostic (E#### ) is PERMANENT -- retrying it every pass is wasted;
+    # record it so the driver fails fast. Anything else (wineserver contention, F9003B can't-open-file,
+    # a dropped wine launch) is flaky and left to the low-parallelism retry.
+    if echo "$cerr" | grep -qE 'E[0-9]{4}'; then
+      printf '%s\t%s\n' "$b" "$(echo "$cerr" | grep -oE 'E[0-9]{4}[A-Z]?.*' | head -1)" >> "$PERMFAIL"
+      echo "CC PERM $b"
+    else
+      echo "CC FAIL $b"
+    fi
+    return
+  fi
   # Strip fcc's gratuitous (never-used) R14 frame pointer ONLY where the original Pentax compiler
   # also omitted it (decided per-function from the source's @k10d origVA vs the reference binary;
   # see scripts/strip_frameptr.py). Set NO_FPSTRIP=1 to disable.
   [ -n "$NO_FPSTRIP" ] || python3 "$HERE/../scripts/strip_frameptr.py" "$asm" --src "$f" >/dev/null 2>&1
-  (cd "$SOFTUNE" && wine BIN/FASM911S.EXE -cpu $CPU -o "$(echo "Z:${obj//\//\\}")" "$(echo "Z:${asm//\//\\}")") >/dev/null 2>&1 || echo "ASM FAIL $b"; }
+  ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "Z:${obj}" "Z:${asm}" ) >/dev/null 2>&1 || echo "ASM FAIL $b"; }
 export -f one w
+# Per-slot wrapper for GNU parallel: $1 = slot number ({%}), $2 = source file ({}). parallel
+# re-parses nested `bash -c '...'` quoting (unlike xargs), which silently ate the filename; a plain
+# exported function called as `parallel runone {%} {}` is the robust form.
+runone(){ WINEPREFIX="$POOL/$1" WINEDLLOVERRIDES="winemenubuilder.exe=d" DISPLAY="$DISPLAY" one "$2"; }
+export -f runone
+
+# ---- wine-prefix pool: one WINEPREFIX (=> one wineserver) per parallel slot --------------------
+# A single shared wineserver SERIALIZES and drops file opens under parallel load (measured: <=25%
+# success at J>=4, ~0% at J=48), which is the entire source of the "ASM FAIL / CC FAIL" flakiness
+# and the retry passes. Separate prefixes => independent wineservers => ~100% even under full load.
+# Each slot gets its OWN FULL CLONE of a "golden" prefix in tmpfs (/dev/shm). fuse-overlayfs was
+# tried and DEADLOCKS fcc (its many drive_c DLL loads serialize on the fuse daemon — fine for the
+# small FASM, fatal for the compiler); a real tmpfs clone has no such layer and loads DLLs from RAM.
+# Cost: WP_POOL * ~1.7G of RAM (we have plenty). Set WP_POOL=0 for the old shared-prefix behaviour.
+WP_POOL=${WP_POOL:-$J}
+GOLDEN="$OUT/wp_golden"; POOL="${WP_SHM:-/dev/shm/k10d_wp.$$}"
+WPDISABLED=""
+# Right-size the effort to the work: the pool costs ~50s of clone+warmup and WP_POOL*1.7G of RAM,
+# which only pays off on a large rebuild. For a small incremental build (few stale .c), skip the
+# pool entirely and compile serially on the shared prefix — no setup, and serial has no wineserver
+# contention with only a handful of files. Threshold is WP_MIN (default 24); WP_POOL=0 forces off.
+STALE_N=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo x; done | wc -l)
+if [ "$STALE_N" -le "${WP_MIN:-8}" ]; then
+  # Few files: skip the pool AND go fully serial (J=1). The shared prefix only melts down under
+  # PARALLEL wine; one-at-a-time is reliable, and a handful of files finishes in well under the
+  # ~50s the pool would spend just cloning. (J=1 also means the xargs fallback adds no contention.)
+  echo "   (only $STALE_N file(s) to (re)build -> skipping wine pool, serial compile)"
+  WP_POOL=0; J=1
+fi
+# Cap the pool so its tmpfs footprint doesn't squeeze the on-box GPU inference server (:8841).
+[ "$WP_POOL" -gt 24 ] && { echo "   (capping WP_POOL 24 to protect GPU-host RAM)"; WP_POOL=24; }
+if [ "$WP_POOL" -gt 0 ]; then
+  if [ ! -d "$GOLDEN/drive_c" ]; then
+    echo "   (booting golden wine prefix once: $GOLDEN)"
+    WINEPREFIX="$GOLDEN" WINEDLLOVERRIDES="mscoree,mshtml=" WINEDEBUG=-all wineboot -i >/dev/null 2>&1
+    WINEPREFIX="$GOLDEN" wineserver -w 2>/dev/null
+  fi
+  wp_teardown(){
+    # kill wineservers whose prefix is under the pool (wineserver argv lacks the prefix path, so
+    # match via /proc/<pid>/environ), then drop the tmpfs clones.
+    for p in $(ps -eo pid,comm | awk '/wineserver/{print $1}'); do
+      grep -qzae "WINEPREFIX=$POOL" "/proc/$p/environ" 2>/dev/null && kill -9 "$p" 2>/dev/null
+    done
+    sleep 1; rm -rf "$POOL"
+  }
+  trap 'wp_teardown' EXIT
+  # Reap orphan pools from builds that were SIGKILLed (trap didn't run): a pool is dead if the PID
+  # in its name (k10d_wp.<pid>) is no longer a running process. Prevents tmpfs/swap exhaustion.
+  for d in /dev/shm/k10d_wp.*; do [ -d "$d" ] || continue; opid=${d##*.}; kill -0 "$opid" 2>/dev/null || rm -rf "$d"; done
+  rm -rf "$POOL"; mkdir -p "$POOL"
+  echo "   (wine-prefix pool: cloning $WP_POOL prefixes into $POOL (tmpfs); warming up)"
+  for i in $(seq 1 "$WP_POOL"); do
+    cp -a "$GOLDEN" "$POOL/$i" || { echo "   (clone slot $i failed -> fallback to shared prefix)"; WPDISABLED=1; break; }
+    WINEPREFIX="$POOL/$i" WINEDEBUG=-all WINEDLLOVERRIDES="winemenubuilder.exe=d" wine cmd /c exit >/dev/null 2>&1   # spawn this prefix's wineserver
+  done
+else
+  WPDISABLED=1
+fi
+export POOL WP_POOL
+# wp_run J-parallelism cmd: run `one` over stdin file-list, each job pinned to its slot's prefix.
+wp_run(){ local jobs="$1"
+  if [ -z "$WPDISABLED" ]; then
+    parallel -j"$jobs" --line-buffer runone {%} {}
+  else
+    xargs -P"$jobs" -I{} env DISPLAY="$DISPLAY" bash -c 'one "$@"' _ {}
+  fi; }
+
 echo "[1] compile+assemble C (J=$J)"
-find "$HERE/src" -name '*.c' | xargs -P"$J" -I{} bash -c 'one "$@"' _ {} 2>&1 | grep -c FAIL | sed 's/^/   failures: /'
+find "$HERE/src" -name '*.c' | wp_run "$J" 2>&1 | grep -c FAIL | sed 's/^/   failures: /'
+# FAIL FAST on real compile errors: a permanent fcc error (E#### ) won't fix itself on retry, so
+# abort now with the diagnostics instead of burning three J=4 retry passes on them.
+if [ -z "${NO_FAILFAST:-}" ] && [ -s "$PERMFAIL" ]; then
+  echo "   ABORT: $(cut -f1 "$PERMFAIL" | sort -u | wc -l) functions have REAL compile errors (not retried):"
+  sort -u "$PERMFAIL" | sed 's/^/     /' | head -30
+  exit 1
+fi
 # Under heavy parallel wine, ~some compiles exit 0 but write no .obj (wineserver contention),
 # not a real fcc error. Retry anything still missing an .obj at LOW parallelism to absorb that
 # flakiness, so the object set is complete for the link.
@@ -45,11 +136,16 @@ for pass in 1 2 3; do
   miss=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo "$f"; done)
   [ -z "$miss" ] && break
   n=$(echo "$miss" | wc -l); echo "   [1b pass $pass] retry $n missing at J=4"
-  echo "$miss" | xargs -P4 -I{} bash -c 'one "$@"' _ {}
+  echo "$miss" | wp_run 4
 done
 # Gate the link on a COMPLETE object set — a partial link only floods unresolved-symbol errors.
 STILL=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo "$b"; done)
 if [ -n "$STILL" ]; then echo "   ABORT: $(echo "$STILL"|wc -l) functions still fail to compile:"; echo "$STILL"|sed 's/^/     /'|head; exit 1; fi
+# The remaining sequential wine steps (gen asm, link, S-records) need a reliable prefix. Use a pool
+# slot if we have one, else the booted GOLDEN prefix directly (serial use => no contention) — NOT
+# the default ~/.wine, which is the flaky shared prefix that caused the whole pool rework.
+if [ -z "$WPDISABLED" ]; then export WINEPREFIX="$POOL/1"
+elif [ -d "$GOLDEN/drive_c" ]; then export WINEPREFIX="$GOLDEN"; fi
 # Surface every non-W1450B compiler diagnostic PROMINENTLY (W1450B "long long" is suppressed as noise).
 # Empty after a relink (nothing recompiled). A real warning/error here must not be ignored.
 if [ -s "$OUT/warnings.txt" ]; then
@@ -63,7 +159,7 @@ fi
 # stale rodata_fnptrs.asm is assembled instead, so added fnptr redirects never land). Found d329.
 python3 "$HERE/../scripts/gen_rodata_fnptrs.py" 2>/dev/null || echo "   (gen_rodata_fnptrs.py failed — rodata_fnptrs.asm may be stale)"
 echo "[2] assemble hand-written / harvested asm (crt0, vtables, syms, syscall_traps, + every cpu/gen/*.asm: hand-asm'd fcc-can't-recompile functions from scripts/harvest_asm.py)"
-for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm); (cd "$SOFTUNE" && wine BIN/FASM911S.EXE -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")") >/dev/null 2>&1 || echo "   ASM FAIL $a"; done
+for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm); ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" ) >/dev/null 2>&1 || echo "   ASM FAIL $a"; done
 echo "[3] link (pack code at $CODEBASE)"
 OPT="$OUT/link.opt"; { echo "-cpu $CPU"; echo "-a"; echo "-e _reset_entry"; echo "-sc CODE=$CODEBASE";
   # -dt + wide -pw: emit FULL (non-abbreviated) symbol names in the map. Long recompiled-function
@@ -72,10 +168,21 @@ OPT="$OUT/link.opt"; { echo "-cpu $CPU"; echo "-a"; echo "-e _reset_entry"; echo
   echo "-dt"; echo "-pw 1023"
   echo "-m $(w $OUT/firmware.map)"; echo "-o $(w $OUT/firmware.abs)"
   for o in "$OBJ"/*.obj; do echo "$(w "$o")"; done; } > "$OPT"
-(cd "$SOFTUNE" && wine BIN/FLNK911S.EXE -f "$(w $OPT)") > "$OUT/link.log" 2>&1
-[ -s "$OUT/firmware.abs" ] || { echo "   LINK FAILED (see out/link.log)"; grep -iE 'unresolved|E[0-9]+L' "$OUT/link.log" | head; exit 1; }
+rm -f "$OUT/firmware.abs"          # force a stale abs to be ABSENT: never silently overlay old code
+( wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w $OPT)" ) > "$OUT/link.log" 2>&1
+# FLNK can exit having written NO (or a partial) .abs while reporting real errors (E####L:
+# unresolved / value-out-of-range). The old gate only checked the .abs EXISTED, so a left-over
+# stale .abs sailed through and the candidate was built from OLD code with a FRESH map -> every
+# downstream diff (codiff) was comparing against phantom code. Gate on: a fresh .abs AND no link
+# errors in the log.
+if [ ! -s "$OUT/firmware.abs" ] || grep -qiE 'E[0-9]+L:|unresolved' "$OUT/link.log"; then
+  echo "   LINK FAILED — $(grep -ciE 'E[0-9]+L:' "$OUT/link.log") error(s) (see out/link.log):"
+  grep -oE 'E[0-9]+L: [^(]*' "$OUT/link.log" | sort | uniq -c | sort -rn | head
+  grep -iE 'E[0-9]+L:|unresolved' "$OUT/link.log" | head -8 | sed 's/^/     /'
+  exit 1
+fi
 echo "   LINKED: $(stat -c%s $OUT/firmware.abs) bytes"
 echo "[4] S-records + overlay onto a copy of the 1.31 firmware (harvest non-code data)"
-(cd "$SOFTUNE" && wine BIN/F2MS.EXE -o "$(w $OUT/firmware.mhx)" "$(w $OUT/firmware.abs)") >/dev/null 2>&1
+( wine "$SOFTUNE/BIN/F2MS.EXE" -o "$(w $OUT/firmware.mhx)" "$(w $OUT/firmware.abs)" ) >/dev/null 2>&1
 python3 "$ROOT/scripts/overlay_fr.py" "$OUT/firmware.mhx" "$FW131" 0x100f0000 0x100f0000 "$OUT/candidate_FWDC162B.BIN"
 echo "   -> $OUT/candidate_FWDC162B.BIN"
