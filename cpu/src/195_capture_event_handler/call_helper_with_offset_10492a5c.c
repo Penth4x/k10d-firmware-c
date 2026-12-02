@@ -20,6 +20,6 @@ void call_helper_with_offset_10492a5c(void)
   int iVar1;
   
   iVar1 = get_or_create_singleton_object_10492ade();
-  kernel_diag_taskstack((void *)(iVar1 + 4));
+  kernel_diag_taskstack((char *)(iVar1 + 4));
   return;
 }

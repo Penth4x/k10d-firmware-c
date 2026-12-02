@@ -50,8 +50,8 @@ void initialize_settings_block(int param_1)
   iVar1 = *(int *)(param_1 + 8);
   *piVar2 = 2;
   copy_words_to_struct_offset_10428576(iVar1,2,param_1 + 0x4c,4,*piVar2);
-  copy_bytes_to_struct_offset_10428b80(*(int *)(param_1 + 8),(void *)(param_1 + 0x54),0x80,0);
-  copy_bytes_to_struct_offset_10428b80(*(int *)(param_1 + 8),(void *)(param_1 + 0xd4),0x80,1);
-  copy_bytes_to_struct_offset_10428b80(*(int *)(param_1 + 8),(void *)(param_1 + 0x154),0x80,2);
+  copy_bytes_to_struct_offset_10428b80(*(int *)(param_1 + 8),(char *)(param_1 + 0x54),0x80,0);
+  copy_bytes_to_struct_offset_10428b80(*(int *)(param_1 + 8),(char *)(param_1 + 0xd4),0x80,1);
+  copy_bytes_to_struct_offset_10428b80(*(int *)(param_1 + 8),(char *)(param_1 + 0x154),0x80,2);
   return;
 }

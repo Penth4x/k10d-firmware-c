@@ -88,7 +88,7 @@ cls_105576e0 * initialize_device_context(cls_105576e0 *ctx)
           }
         }
         else if (status == 2) {
-          init_object_with_three_params_10365f02((int)ctx);
+          init_object_with_three_params_10365f02((void *)ctx);
         }
         configure_subobject_with_state((int)ctx);
         init_object_with_subroutine_calls(ctx);
@@ -108,6 +108,6 @@ cls_105576e0 * initialize_device_context(cls_105576e0 *ctx)
     singleton_id = get_or_create_singleton_object_1036c796();
     array_index = 1;
   }
-  result = (cls_105576e0 *)read_array_element_bounded(singleton_id, array_index);
+  result = (cls_105576e0 *)read_array_element_bounded((void *)singleton_id, array_index);
   return result;
 }

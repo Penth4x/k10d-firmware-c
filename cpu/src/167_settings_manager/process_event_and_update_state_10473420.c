@@ -71,7 +71,7 @@ uint32_t process_event_and_update_state_10473420(int param_1,uint32_t *param_2,c
           }
           param_2[4] = iVar5;
           pvVar6 = (void *)(*(code *)0x10477a62/*ROM*/)(iVar4);
-          copy_null_terminated_string((void *)((int)param_2 + 0x19),pvVar6);
+          copy_null_terminated_string((char *)((int)param_2 + 0x19),pvVar6);
           uStack_24 = 1;
         }
       }

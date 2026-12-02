@@ -11,7 +11,7 @@ void heap_free_if_flagged(void *block_ptr,uint flags)
 {
   /* free the block only when bit 0 of flags is set */
   if ((block_ptr != 0) && ((flags & 1) != 0)) {
-    heap_free((int)block_ptr);
+    heap_free((void *)block_ptr);
   }
   return;
 }

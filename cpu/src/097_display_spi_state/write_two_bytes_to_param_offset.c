@@ -17,6 +17,6 @@
 void write_two_bytes_to_param_offset(void *param_1)
 
 {
-  eventflag_clr_flg((void *)((int)param_1 + 0xc4),2);
+  eventflag_clr_flg((char *)((int)param_1 + 0xc4),2);
   return;
 }

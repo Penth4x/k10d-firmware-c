@@ -27,7 +27,7 @@ cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
   iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
   if ((iVar1 != 0) || (iVar1 = check_two_object_flags_1036f1c8(param_1), iVar1 == 0)) {
     uVar2 = get_or_create_singleton_object_1036c796();
-    pcVar3 = (cls_10557f3c *)read_array_element_bounded(uVar2,1);
+    pcVar3 = (cls_10557f3c *)read_array_element_bounded((uint32_t *)uVar2,1);
     return pcVar3;
   }
   param_1->field_0xb8 = 0;
@@ -75,11 +75,11 @@ LAB_1036eaa8:
   if (iVar1 == 1) {
     *puVar8 = 0x80015af0/*SDRAM*/;
     puVar8[1] = 0x800158dc/*SDRAM*/;
-    iVar1 = retry_operation_five_times_1036f156((int)param_1,1,&param_1->field_0xa8,0x80015d04/*SDRAM*/,*puVar8,puVar8[1]);
+    iVar1 = retry_operation_five_times_1036f156((void *)param_1,1,&param_1->field_0xa8,0x80015d04/*SDRAM*/,*puVar8,puVar8[1]);
     if (iVar1 == 0) {
       *puVar8 = 0x80015af0/*SDRAM*/;
       puVar8[1] = 0x800158dc/*SDRAM*/;
-      retry_operation_five_times_1036f156((int)param_1,2,&param_1->field_0xa8,0x80015d04/*SDRAM*/,*puVar8,puVar8[1]);
+      retry_operation_five_times_1036f156((void *)param_1,2,&param_1->field_0xa8,0x80015d04/*SDRAM*/,*puVar8,puVar8[1]);
       puVar7 = (void *)(param_1->field_0x0);
       goto LAB_1036ec24;
     }

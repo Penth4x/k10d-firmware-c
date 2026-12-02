@@ -16,6 +16,6 @@
 uint32_t invoke_callback_at_offset_0x18(void *param_1)
 
 {
-  build_and_send_packet((void *)(*(uint32_t *)((int)param_1 + 0x18)));
+  build_and_send_packet((char *)(*(uint32_t *)((int)param_1 + 0x18)));
   return 3;
 }

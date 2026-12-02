@@ -40,7 +40,7 @@ int mbx_send_message(uint32_t *mailbox_id_ptr, void *payload, uint32_t priority)
     }
   }
   if (success == 0) {
-    heap_free((int)msg);
+    heap_free((void *)msg);
   }
   return success;
 }

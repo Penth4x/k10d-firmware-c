@@ -19,6 +19,6 @@ void init_struct_with_offset_field_10395fe8(void *param_1)
 
 {
   call_two_helpers_and_return_second();
-  forward_params_via_helper_1039462c(param_1,(void *)((int)param_1 + 0xb8),0xffffffff);
+  forward_params_via_helper_1039462c(param_1,(char *)((int)param_1 + 0xb8),0xffffffff);
   return;
 }

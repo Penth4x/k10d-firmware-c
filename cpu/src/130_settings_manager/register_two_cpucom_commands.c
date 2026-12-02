@@ -21,7 +21,7 @@ void register_two_cpucom_commands(void *param_1)
 
 {
   init_object_with_buffer(param_1);
-  forward_three_args_to_helper_10459d64((void *)((int)param_1 + 0x54),1,0x1f);
+  forward_three_args_to_helper_10459d64((char *)((int)param_1 + 0x54),1,0x1f);
   cpucom_register_cmd(param_1,(uint)bRam105a5c60);
   cpucom_register_cmd(param_1,(uint)bRam105a5c62);
   return;

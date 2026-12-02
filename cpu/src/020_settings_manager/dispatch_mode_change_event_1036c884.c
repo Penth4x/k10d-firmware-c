@@ -136,7 +136,7 @@ joined_r0x1036ca92:
     singleton = get_or_create_singleton_object_1036c796();
     array_index = 1;
 LAB_1036cad8:
-    singleton = read_array_element_bounded(singleton, array_index);
+    singleton = read_array_element_bounded((uint32_t *)singleton, array_index);
     obj->field_0x18 = singleton;
   }
 LAB_1036cae4:

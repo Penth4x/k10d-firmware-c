@@ -105,6 +105,6 @@ LAB_10419346:
       }
     }
   }
-  set_object_field_0x20(iVar1,(void *)(iVar3 + param_1));
+  set_object_field_0x20(iVar1,(char *)(iVar3 + param_1));
   return;
 }

@@ -64,7 +64,7 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
         iVar2 = iVar3;
       } while (iVar3 != 0);
       copy_eight_bytes_1045c584(param_2,(uint16_t *)((int)auStack_19 + 1U));
-      free_heap_if_flag_set_1045c56c((void *)((int)auStack_19 + 1U),2);
+      free_heap_if_flag_set_1045c56c((char *)((int)auStack_19 + 1U),2);
       uVar1 = 1;
     }
     init_0x2f4_byte_object(auStack_30c);

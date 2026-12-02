@@ -19,6 +19,6 @@ uint32_t initialize_twai_semaphore(int param_1)
 
 {
   *(uint32_t *)(param_1 + 0xc) = 1;
-  twai_sem_obj((void *)(param_1 + 4),_DAT_105a2bf0/*ROM*/);
+  twai_sem_obj((char *)(param_1 + 4),_DAT_105a2bf0/*ROM*/);
   return *(uint32_t *)(param_1 + 0xc);
 }

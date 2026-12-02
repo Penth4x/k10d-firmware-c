@@ -20,6 +20,6 @@ uint32_t compute_offset_and_call_helper(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = scan_short_array_for_nonzero(param_1, (void *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34));
+  uVar1 = scan_short_array_for_nonzero(param_1, (char *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34));
   return uVar1;
 }

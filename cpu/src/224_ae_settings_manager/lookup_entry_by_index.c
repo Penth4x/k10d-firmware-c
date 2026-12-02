@@ -20,7 +20,7 @@ uint lookup_entry_by_index(int param_1,int param_2,int param_3)
   }
   else {
     pvVar3 = (void *)(param_1 + 0xe04c + param_2 * 0xb34);
-    iVar1 = compare_two_short_pairs_104c2112(param_1,(void *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34),pvVar3);
+    iVar1 = compare_two_short_pairs_104c2112(param_1,(char *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34),pvVar3);
     if (iVar1 != 0) {
       bVar2 = read_byte_at_offset_1051ed64(pvVar3,param_3);
       uVar4 = (uint)bVar2;

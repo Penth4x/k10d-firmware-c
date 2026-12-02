@@ -21,6 +21,6 @@ void call_two_helpers_with_flag(uint32_t param_1,uint8_t param_2,int param_3)
   
   call_helper_with_constant_three_104aa08c(param_1,param_2);
   iVar1 = initialize_singleton_object_1045d6a0();
-  write_object_field_byte((void *)(*(uint32_t *)(iVar1 + 8)),10,param_3 != 0);
+  write_object_field_byte((char *)(*(uint32_t *)(iVar1 + 8)),10,param_3 != 0);
   return;
 }

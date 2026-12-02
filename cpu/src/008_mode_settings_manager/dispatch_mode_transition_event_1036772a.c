@@ -39,7 +39,7 @@ int dispatch_mode_transition_event_1036772a(cls_105579a8 *mode_mgr,int *event_id
       singleton_ptr = get_or_create_singleton_object_1036c796();
       array_index = 0xd;
 LAB_103677dc:
-      result_obj = (cls_105579a8 *)read_array_element_bounded(singleton_ptr,array_index);
+      result_obj = (cls_105579a8 *)read_array_element_bounded((uint32_t *)singleton_ptr,array_index);
     }
     else if (event_id == 0x18) {
       mode_mgr->field_0x9c = 1;
@@ -73,11 +73,11 @@ LAB_103677dc:
 LAB_103677e8:
   event_id = event_ids[1];
   if ((event_id == 0x28) || (event_id == 0xe)) {
-    adjust_and_notify_counter((int)mode_mgr,0);
+    adjust_and_notify_counter((void *)mode_mgr,0);
     return (int)result_obj;
   }
   if ((event_id == 0x27) || (event_id == 0xd)) {
-    adjust_and_notify_counter((int)mode_mgr,1);
+    adjust_and_notify_counter((void *)mode_mgr,1);
     return (int)result_obj;
   }
   if ((event_id != 0x19) && (event_id != 9)) {
@@ -85,6 +85,6 @@ LAB_103677e8:
   }
 LAB_10367832:
   singleton_ptr = get_or_create_singleton_object_1036c796();
-  event_id = read_array_element_bounded(singleton_ptr,2);
+  event_id = read_array_element_bounded((uint32_t *)singleton_ptr,2);
   return event_id;
 }

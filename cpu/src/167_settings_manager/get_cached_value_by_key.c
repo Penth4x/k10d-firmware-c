@@ -28,7 +28,7 @@ uint get_cached_value_by_key(int param_1,uint param_2)
       uVar2 = (uint)*(ushort *)(param_1 + 0x12);
     }
     else {
-      uVar2 = find_last_nonzero_array_element((void *)(param_1 + 0xc),param_2);
+      uVar2 = find_last_nonzero_array_element((char *)(param_1 + 0xc),param_2);
     }
   }
   return uVar2;

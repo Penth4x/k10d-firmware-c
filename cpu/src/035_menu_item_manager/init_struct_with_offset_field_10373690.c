@@ -10,6 +10,6 @@ void init_struct_with_offset_field_10373690(void *param_1)
 
 {
   call_helper_on_struct_field_1036c46c();
-  call_helper_on_struct_field_1036c41a(param_1,(void *)((int)param_1 + 0x464),1);
+  call_helper_on_struct_field_1036c41a(param_1,(char *)((int)param_1 + 0x464),1);
   return;
 }

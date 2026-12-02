@@ -14,9 +14,9 @@ bool query_object_state_and_flag(int param_1, uint32_t *param_2, uint8_t *param_
   uint32_t uVar2;
   
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  bVar3 = invoke_virtual_callback_on_object_104bff0c(param_1,(void *)(param_1 + 0x4dc));
+  bVar3 = invoke_virtual_callback_on_object_104bff0c(param_1,(char *)(param_1 + 0x4dc));
   if (bVar3) {
-    uVar2 = combine_two_helper_results((void *)(param_1 + 0x4dc));
+    uVar2 = combine_two_helper_results((char *)(param_1 + 0x4dc));
     *param_2 = uVar2;
     if (*(char *)(param_1 + 0x4e8) == '\0') {
       uVar1 = 0;

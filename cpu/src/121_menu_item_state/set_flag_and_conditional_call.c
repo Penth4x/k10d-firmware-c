@@ -16,7 +16,7 @@
 void set_flag_and_conditional_call(int param_1,int param_2,int param_3)
 
 {
-  write_object_field_byte((void *)(*(uint32_t *)(param_1 + 0x1c)),2,param_2 != 0);
+  write_object_field_byte((char *)(*(uint32_t *)(param_1 + 0x1c)),2,param_2 != 0);
   if (param_3 != 0) {
     resubmit_cpucom_context(param_1);
   }

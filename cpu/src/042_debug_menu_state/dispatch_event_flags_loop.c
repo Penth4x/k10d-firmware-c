@@ -171,7 +171,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         uVar5 = extraout_r5_06;
       }
       else {
-        check_kernel_object_id_valid((void*)(param_1->field_0x94 + 0x40));
+        check_kernel_object_id_valid((char *)(param_1->field_0x94 + 0x40));
         uVar5 = extraout_r5_07;
       }
     }
@@ -181,7 +181,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         invoke_virtual_slot_and_dispatch(pvVar2,uVar5,puVar8,pvVar9);
       }
       else {
-        check_kernel_object_id_valid((void*)((int)pvVar2 + 0x40));
+        check_kernel_object_id_valid((char *)((int)pvVar2 + 0x40));
       }
     }
     if ((uStack_c & 0x8000) != 0) {
@@ -189,7 +189,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         check_and_dispatch_state_change_103ac0ee((int *)(uint32_t)param_1);
       }
       else {
-        check_kernel_object_id_valid((void*)(param_1->field_0x84 + 0x40));
+        check_kernel_object_id_valid((char *)(param_1->field_0x84 + 0x40));
       }
     }
     if (((uStack_c & 0x2000) != 0) &&

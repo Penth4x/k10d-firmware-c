@@ -31,7 +31,7 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
   else {
     iVar1 = 0;
   }
-  uVar2 = combine_two_helper_results((void *)(iVar1 + 4));
+  uVar2 = combine_two_helper_results((char *)(iVar1 + 4));
   if (param_2 < 2) {
     iVar1 = param_1 + 0x24 + param_2 * 0x34;
   }

@@ -31,9 +31,9 @@ void check_two_flags_and_write_values(int param_1)
   iVar2 = get_sysparam_store_byte((uint8_t *)(uVar1),(uint32_t)(3));
   if (iVar2 != 0) {
     uStack_a = 0;
-    get_field_from_context(*(uint32_t *)(param_1 + 0x5c),(void *)(param_1 + 0x1572));
+    get_field_from_context(*(uint32_t *)(param_1 + 0x5c),(char *)(param_1 + 0x1572));
     get_field_from_context(*(uint32_t *)(param_1 + 0x5c),&uStack_a);
-    get_field_from_context(*(uint32_t *)(param_1 + 0x5c),(void *)(param_1 + 0x1574));
+    get_field_from_context(*(uint32_t *)(param_1 + 0x5c),(char *)(param_1 + 0x1574));
     get_field_from_context(*(uint32_t *)(param_1 + 0x5c),&uStack_a);
   }
   return;

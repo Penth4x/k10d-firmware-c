@@ -25,6 +25,6 @@ void imgp_b_start_and_notify(int param_1)
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   uVar2 = read_bounded_array_element_1051d696(pvVar1,7);
   update_camera_state_flags(pvVar1,7,uVar2 & 0xfffffffd);
-  delete_signal_semaphore((void *)(param_1 + 0x34));
+  delete_signal_semaphore((char *)(param_1 + 0x34));
   return;
 }

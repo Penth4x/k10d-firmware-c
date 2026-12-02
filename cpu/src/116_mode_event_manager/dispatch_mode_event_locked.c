@@ -20,7 +20,7 @@ uint32_t dispatch_mode_event_locked(void *param_1,uint32_t param_2,uint32_t para
 {
   int iVar1;
   
-  iVar1 = mode_ctrl_lock((int)param_1,0);
+  iVar1 = mode_ctrl_lock((void *)param_1,0);
   if (iVar1 != 0) {
     iVar1 = check_two_conditions_on_object(param_1);
     if (iVar1 == 0) {

@@ -25,7 +25,7 @@ void extract_two_byte_fields(int param_1,uint8_t *param_2,uint32_t param_3,void 
   pvVar1 = (void *)(param_1 / 10 & 0xff);
   format_string_to_buffer_10545140(&uStack_9,(char *)0x105bdbc0/*ROM*/,pvVar1,param_4);
   *param_2 = uStack_9;
-  format_string_to_buffer_10545140(&uStack_9,(char *)0x105bdbc4/*ROM*/,(void *)(param_1 + (int)pvVar1 * -10 & 0xff),param_4);
+  format_string_to_buffer_10545140(&uStack_9,(char *)0x105bdbc4/*ROM*/,(char *)(param_1 + (int)pvVar1 * -10 & 0xff),param_4);
   param_2[1] = uStack_9;
   return;
 }

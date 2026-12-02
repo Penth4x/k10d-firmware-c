@@ -101,6 +101,6 @@ cls_10557b38 * dispatch_event_by_type_10368f94(cls_10557b38 *obj, int *event)
 LAB_1036911e:
   dispatch_state_based_on_flag_103694bc(obj);
   singleton_ptr = get_or_create_singleton_object_1036c796();
-  result = (cls_10557b38 *)read_array_element_bounded(singleton_ptr, 2);
+  result = (cls_10557b38 *)read_array_element_bounded((uint32_t *)singleton_ptr, 2);
   return result;
 }

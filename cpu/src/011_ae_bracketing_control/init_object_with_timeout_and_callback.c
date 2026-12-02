@@ -55,6 +55,6 @@ cls_10557a18 * init_object_with_timeout_and_callback(cls_10557a18 *obj)
     }
   }
   singleton_id = get_or_create_singleton_object_1036c796();
-  result = (cls_10557a18 *)read_array_element_bounded(singleton_id, 1);
+  result = (cls_10557a18 *)read_array_element_bounded((uint32_t *)singleton_id, 1);
   return result;
 }

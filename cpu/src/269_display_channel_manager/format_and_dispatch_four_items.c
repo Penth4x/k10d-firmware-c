@@ -32,12 +32,12 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
     iVar7 = 0;
     *(int *)(param_1 + 800) = iStack_10 - *(int *)(param_1 + 800);
     append_bytes_to_ring_buffer(*(int *)((int)param_2 + 0x18),0x105d526c/*ROM*/,0);
-    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(void*)(*(uint32_t *)(param_1 + 0x324)),1,0);
+    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint32_t *)(param_1 + 0x324)),1,0);
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
-    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(void*)(*(uint32_t *)(param_1 + 800)),1,0);
+    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint32_t *)(param_1 + 800)),1,0);
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
     puVar6 = (uint32_t *)0x0;
-    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(void*)(*(uint *)(param_1 + 0x324) / *(uint *)(param_1 + 800)),1,(void *)__frv_reg_unset(7));
+    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint *)(param_1 + 0x324) / *(uint *)(param_1 + 800)),1,(void *)__frv_reg_unset(7));
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
     uVar2 = *(uint32_t *)((int)param_2 + 0x18);
     pcStack_78 = (char *)0x105d52c4/*ROM*/;

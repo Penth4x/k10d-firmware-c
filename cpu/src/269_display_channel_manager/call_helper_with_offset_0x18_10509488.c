@@ -17,6 +17,6 @@
 void call_helper_with_offset_0x18_10509488(int param_1)
 
 {
-  set_object_flag_bits_0x110((void *)(*(uint32_t *)(param_1 + 0x18)),1,0);
+  set_object_flag_bits_0x110((char *)(*(uint32_t *)(param_1 + 0x18)),1,0);
   return;
 }

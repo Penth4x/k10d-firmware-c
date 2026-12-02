@@ -19,7 +19,7 @@ void toggle_flag_and_call_handler_1046d81a(int param_1)
 
 {
   post_event_to_subobject(param_1,1);
-  invoke_virtual_methods_on_object_array((void *)(*(uint32_t *)(param_1 + 0x14)));
+  invoke_virtual_methods_on_object_array((char *)(*(uint32_t *)(param_1 + 0x14)));
   post_event_to_subobject(param_1,0);
   return;
 }

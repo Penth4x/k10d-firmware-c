@@ -18,13 +18,13 @@ void destroy_five_member_objects(void *param_1,uint param_2)
 
 {
   if (param_1 != 0) {
-    free_heap_if_flagged_1045c402((void *)((int)param_1 + 0x20),2);
-    free_heap_if_flagged_1045c402((void *)((int)param_1 + 0x18),2);
-    free_heap_if_flagged_1045c402((void *)((int)param_1 + 0x10),2);
-    free_heap_if_flagged_1045c402((void *)((int)param_1 + 8),2);
+    free_heap_if_flagged_1045c402((char *)((int)param_1 + 0x20),2);
+    free_heap_if_flagged_1045c402((char *)((int)param_1 + 0x18),2);
+    free_heap_if_flagged_1045c402((char *)((int)param_1 + 0x10),2);
+    free_heap_if_flagged_1045c402((char *)((int)param_1 + 8),2);
     free_heap_if_flagged_1045c402(param_1,2);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

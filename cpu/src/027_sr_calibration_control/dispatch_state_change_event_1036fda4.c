@@ -43,7 +43,7 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
     }
     alloc_and_zero_struct_104bb416(event_ctx);
     word_a = return_first_word_1045c514((uint32_t *)((int)obj + 0xa8));
-    word_b = read_struct_field_at_offset_4((void *)((int)obj + 0xa8));
+    word_b = read_struct_field_at_offset_4((char *)((int)obj + 0xa8));
     copy_two_words_from_param2((int)pair_a, -0x7ffea510);
     word_c = return_first_word_1045c514(pair_a);
     copy_two_words_from_param2((int)pair_b, -0x7ffea510);

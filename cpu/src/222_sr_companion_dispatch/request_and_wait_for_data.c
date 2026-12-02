@@ -27,12 +27,12 @@ int request_and_wait_for_data(int param_1,uint32_t param_2)
   uint32_t uStack_4;
   
   uStack_4 = param_2;
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(void *)(param_1 + 4),2,
-                         (void *)((int)&uStack_4 + 3));
+    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),2,
+                         (char *)((int)&uStack_4 + 3));
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

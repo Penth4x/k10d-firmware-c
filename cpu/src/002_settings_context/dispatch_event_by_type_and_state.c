@@ -53,7 +53,7 @@ uint32_t dispatch_event_by_type_and_state(cls_105575b0 *obj, int *event)
     if (iVar1 == 2) {
       iVar1 = event[1];
       if (((iVar1 == 0xc) || (iVar1 == 0x27)) || (iVar1 == 0x28)) {
-        read_two_words_from_buffer((int)obj);
+        read_two_words_from_buffer((void *)obj);
         reset_field_and_call_virtual_slot(obj);
         goto LAB_10363492;
       }
@@ -142,7 +142,7 @@ LAB_1036342e:
       uVar2 = get_or_create_singleton_object_1036c796();
       uVar3 = 1;
 LAB_10363280:
-      uVar2 = read_array_element_bounded(uVar2, uVar3);
+      uVar2 = read_array_element_bounded((uint32_t *)uVar2, uVar3);
 LAB_10363490:
       obj->field_0x18 = uVar2;
     }
@@ -157,7 +157,7 @@ LAB_10363492:
   if (obj->field_0x204 == 0) {
     if (obj->field_0x15 != '\0') {
       uVar2 = get_or_create_singleton_object_1036c796();
-      uVar2 = read_array_element_bounded(uVar2, 3);
+      uVar2 = read_array_element_bounded((uint32_t *)uVar2, 3);
       obj->field_0x18 = uVar2;
     }
   }

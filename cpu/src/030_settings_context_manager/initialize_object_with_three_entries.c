@@ -48,7 +48,7 @@ cls_10557fec * initialize_object_with_three_entries(cls_10557fec *param_1)
         }
       }
       else if (iVar1 == 2) {
-        init_object_with_three_params_10370ca6((int)param_1);
+        init_object_with_three_params_10370ca6((void *)param_1);
       }
       initialize_subobject_with_flags((int)param_1);
       init_struct_with_two_zero_fields(param_1);
@@ -58,6 +58,6 @@ cls_10557fec * initialize_object_with_three_entries(cls_10557fec *param_1)
     }
   }
   uVar2 = get_or_create_singleton_object_1036c796();
-  pcVar3 = (cls_10557fec *)read_array_element_bounded(uVar2,1);
+  pcVar3 = (cls_10557fec *)read_array_element_bounded((uint32_t *)uVar2,1);
   return pcVar3;
 }

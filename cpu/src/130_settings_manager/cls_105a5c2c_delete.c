@@ -27,7 +27,7 @@ void cls_105a5c2c_delete(cls_105a5c2c *param_1,uint param_2)
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

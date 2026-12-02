@@ -53,7 +53,7 @@ int transfer_buffer_in_chunks_10537284(void *param_1,uint param_2,uint32_t *para
     if (uVar4 < uVar2 + iVar3) {
       iVar3 = uVar4 - uVar2;
     }
-    memcpy_bytes(pvVar5,(void *)(iStack_24 + 8 + uVar2),iVar3);
+    memcpy_bytes(pvVar5,(char *)(iStack_24 + 8 + uVar2),iVar3);
     iVar1 = param_3[1];
     pvVar5 = (void *)((int)pvVar5 + iVar3);
     param_3[1] = iVar1 - iVar3;

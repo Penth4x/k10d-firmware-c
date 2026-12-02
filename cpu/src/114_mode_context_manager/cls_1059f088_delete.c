@@ -38,7 +38,7 @@ void cls_1059f088_delete(uint32_t *param_1,uint param_2)
     reset_vtable_and_free_if_owned_10428142(param_1 + 1,0);
     reset_vtable_and_free_if_owned_10426e76(param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

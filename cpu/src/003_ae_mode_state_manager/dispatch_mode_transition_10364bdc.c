@@ -67,7 +67,7 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
           entry_ptr = retry_operation_five_times_10364f94((int)obj, 2, (void *)0x80018058/*SDRAM*/,
               0x80015d04/*SDRAM*/, *pair_buf, pair_buf[1]);
           if (entry_ptr == 0) {
-            invoke_virtual_slot2_on_three_objects((uint32_t)(obj));
+            invoke_virtual_slot2_on_three_objects((void *)(obj));
           }
         }
       }

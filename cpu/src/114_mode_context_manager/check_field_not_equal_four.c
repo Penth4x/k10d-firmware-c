@@ -18,6 +18,6 @@ bool check_field_not_equal_four(int param_1)
 {
   int iVar1;
   
-  iVar1 = wait_sem_obj((void *)(param_1 + 0x20));
+  iVar1 = wait_sem_obj((char *)(param_1 + 0x20));
   return iVar1 != 4;
 }

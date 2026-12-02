@@ -51,7 +51,7 @@ void parse_two_string_lists_into_array(int param_1,void *param_2,int param_3,voi
     uStack_80 = 0;
     iVar2 = (int)param_4 * 4;
     do {
-      format_string_to_buffer_10545140(acStack_6c,(char *)0x105c3b18/*ROM*/,(void *)(uint)*(byte *)(param_3 + uStack_80),pvVar4
+      format_string_to_buffer_10545140(acStack_6c,(char *)0x105c3b18/*ROM*/,(char *)(uint)*(byte *)(param_3 + uStack_80),pvVar4
                   );
       iVar6 = count_string_bytes(acStack_6c);
       uVar1 = 0;

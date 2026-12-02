@@ -59,7 +59,7 @@ int transfer_buffer_with_alignment(int param_1,int param_2,void *param_3,void *p
     }
     local_28 = (void *)((int)pvVar4 - param_5);
     *piVar5 = param_5;
-    iVar3 = write_data_via_virtual_interface(param_1,param_2,param_3,(void *)((int)pvVar4 - param_5),*piVar5);
+    iVar3 = write_data_via_virtual_interface(param_1,param_2,param_3,(char *)((int)pvVar4 - param_5),*piVar5);
     if (iVar3 < 0) goto LAB_1053defc;
     param_2 = param_2 + 1;
     param_3 = (void *)((int)param_3 + (int)local_28);

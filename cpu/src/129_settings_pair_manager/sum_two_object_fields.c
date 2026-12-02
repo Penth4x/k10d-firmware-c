@@ -13,6 +13,6 @@ int sum_two_object_fields(void *param_1)
   int iVar2;
   
   iVar1 = get_second_word_of_struct(param_1);
-  iVar2 = read_struct_field_at_offset_4((void *)((int)param_1 + 8));
+  iVar2 = read_struct_field_at_offset_4((char *)((int)param_1 + 8));
   return iVar1 + iVar2;
 }

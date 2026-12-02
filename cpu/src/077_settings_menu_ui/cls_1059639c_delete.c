@@ -26,7 +26,7 @@ void cls_1059639c_delete(cls_1059639c *param_1,uint param_2)
     free_heap_if_flag_set_1045c56c(&param_1->field_0x2e,2);
     reset_vtable_and_free_if_flagged_103c71c8(param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

@@ -23,12 +23,12 @@ void destroy_member_and_free_object(int param_1,uint param_2)
   
   puVar1 = (uint32_t *)auStack_14;
   if (param_1 != 0) {
-    cls_105a2be0_delete((void *)(param_1 + 0x161cc),2);
+    cls_105a2be0_delete((char *)(param_1 + 0x161cc),2);
     *puVar1 = 0;
     puVar1[1] = 0;
     lens_fw_update_teardown();
     if ((param_2 & 1) != 0) {
-      heap_free(param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

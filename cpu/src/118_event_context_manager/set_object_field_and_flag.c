@@ -17,7 +17,7 @@
 void set_object_field_and_flag(int param_1,int param_2)
 
 {
-  eventflag_clr_flg((void *)(param_1 + 0x84),1);
+  eventflag_clr_flg((char *)(param_1 + 0x84),1);
   check_heap_alloc_success((int *)(param_1 + 0x24),param_2);
   return;
 }

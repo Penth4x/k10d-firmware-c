@@ -21,7 +21,7 @@ void dispatch_on_flag_with_context(uint32_t param_1,int param_2)
   
   iVar1 = initialize_singleton_object_1045d6a0();
   if (param_2 == 0) {
-    call_helper_with_self_and_one((void *)(*(uint32_t *)(iVar1 + 0x28)));
+    call_helper_with_self_and_one((char *)(*(uint32_t *)(iVar1 + 0x28)));
   }
   else {
     initialize_object_with_defaults((int *)(uint32_t)param_1);

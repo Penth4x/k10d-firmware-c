@@ -9,6 +9,6 @@
 void call_helper_on_offset_0x14_10484f3c(int param_1)
 
 {
-  add_offset_to_pointer_10428d5c((void *)(param_1 + 0x14));
+  add_offset_to_pointer_10428d5c((char *)(param_1 + 0x14));
   return;
 }

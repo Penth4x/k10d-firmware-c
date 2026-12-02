@@ -40,7 +40,7 @@ void poll_and_process_pending_event(void *param_1)
       }
     }
     else {
-      iVar2 = dispatch_on_mode_field_104bb9c2((void *)((int)param_1 + 0x3c));
+      iVar2 = dispatch_on_mode_field_104bb9c2((char *)((int)param_1 + 0x3c));
       if (iVar2 != 0) {
         invoke_virtual_slot_six_10369aa0(param_1);
       }

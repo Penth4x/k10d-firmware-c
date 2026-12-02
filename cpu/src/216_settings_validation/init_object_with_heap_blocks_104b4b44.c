@@ -29,6 +29,6 @@ void init_object_with_heap_blocks_104b4b44(int param_1, uint32_t param_x1)
   else {
     call_two_helpers_on_field_104b59c8(*(uint32_t *)(param_1 + 0x5c));
   }
-  init_shutter_trigger_state((void *)(*(uint32_t *)(param_1 + 0x5c)));
+  init_shutter_trigger_state((char *)(*(uint32_t *)(param_1 + 0x5c)));
   return;
 }

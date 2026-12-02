@@ -179,7 +179,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
       *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x28) + 0x20) + iVar5) =
            *(uint32_t *)(*(int *)(param_1 + 0x24) + iVar5);
     } while (uVar4 < 3);
-    iVar5 = store_value_if_valid((void*)(*(uint32_t *)(param_1 + 0x28)),0xaa);
+    iVar5 = store_value_if_valid((char *)(*(uint32_t *)(param_1 + 0x28)),0xaa);
     if (iVar5 == 0) {
       uVar1 = 0;
     }

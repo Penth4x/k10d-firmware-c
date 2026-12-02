@@ -39,7 +39,7 @@ cls_10557b38 * initialize_object_with_virtual_call_1036927e(cls_10557b38 *obj)
   }
   else {
     singleton_base = get_or_create_singleton_object_1036c796();
-    obj = (cls_10557b38 *)read_array_element_bounded(singleton_base, 1);
+    obj = (cls_10557b38 *)read_array_element_bounded((void *)singleton_base, 1);
   }
   return obj;
 }

@@ -187,7 +187,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   uStack_10 = (short)uVar3;
                   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   uStack_14 = (short)uVar3;
-                  uVar3 = read_struct_field_at_offset_4((void *)(*(int *)(param_1 + 0x1e4) + 0x2c));
+                  uVar3 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   uStack_12 = (short)uVar3;
                   uStack_e = 0;
                   uStack_c = 0;
@@ -215,7 +215,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   uVar13 = abs_uint32(uVar7 & 0xffff);
                   uVar7 = return_first_word_1045c514(ppuVar11);
                   uVar14 = abs_uint32(uVar7 & 0xffff);
-                  uVar7 = read_struct_field_at_offset_4((void *)(*(int *)(param_1 + 0x1e4) + 0x2c));
+                  uVar7 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   uVar15 = abs_uint32(uVar7 & 0xffff);
                   uVar13 = multiply_fixed_point_values_105445a2((int)((ulonglong)uVar15 >> 0x20),(int)uVar15,
                                         (int)((ulonglong)uVar13 >> 0x20),(int)uVar13);
@@ -230,7 +230,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   uStack_14 = (uint16_t)(uVar7 & 0xfffe);
                   uStack_10 = (short)uVar3;
-                  uVar3 = read_struct_field_at_offset_4((void *)(*(int *)(param_1 + 0x1e4) + 0x2c));
+                  uVar3 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   uStack_c = 0;
                   uStack_12 = (short)uVar3;
                   uStack_e = (ushort)((int)((uVar8 & 0xffff) - (uVar7 & 0xfffe)) / 2) & 0xfffe;

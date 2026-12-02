@@ -16,6 +16,6 @@
 uint32_t call_subroutine_on_offset_field_1047ab9e(int param_1)
 
 {
-  zero_six_bytes((void *)(param_1 + 0x48));
+  zero_six_bytes((char *)(param_1 + 0x48));
   return 1;
 }

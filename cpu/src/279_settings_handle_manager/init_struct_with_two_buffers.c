@@ -78,7 +78,7 @@ void init_struct_with_two_buffers(void *param_1)
   *(uint8_t *)((int)param_1 + 0x21f) = 0;
   *(uint8_t *)((int)param_1 + 0x220) = 0;
   *(uint8_t *)((int)param_1 + 0x221) = 0;
-  fill_byte_array((void *)((int)param_1 + 0x228),0,0x80);
+  fill_byte_array((char *)((int)param_1 + 0x228),0,0x80);
   *(uint8_t *)((int)param_1 + 0x2a8) = 0;
   return;
 }

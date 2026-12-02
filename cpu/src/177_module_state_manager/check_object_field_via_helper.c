@@ -19,6 +19,6 @@ bool check_object_field_via_helper(void *param_1)
 {
   int iVar1;
   
-  iVar1 = compare_byte_arrays((void *)((int)param_1 + 0x14),*(void **)((int)param_1 + 0xc),0x344);
+  iVar1 = compare_byte_arrays((char *)((int)param_1 + 0x14),*(void **)((int)param_1 + 0xc),0x344);
   return iVar1 != 0;
 }

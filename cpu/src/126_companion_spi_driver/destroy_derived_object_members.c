@@ -23,7 +23,7 @@ void destroy_derived_object_members(cls_105a18b4 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
   if (puVar2 != 0) {
     cls_105a2be0_delete(puVar2,2);
-    heap_free((int)puVar2);
+    heap_free((void *)puVar2);
   }
   param_1->field_0x4 = (uintptr_t)((void *)0x0);
   param_1->field_0xc = (uintptr_t)((void *)0x0);
@@ -36,7 +36,7 @@ void destroy_derived_object_members(cls_105a18b4 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0x10));
   if (puVar2 != 0) {
     cls_105a2be0_delete(puVar2,2);
-    heap_free((int)puVar2);
+    heap_free((void *)puVar2);
   }
   param_1->field_0x8 = (uintptr_t)((void *)0x0);
   param_1->field_0x10 = (uintptr_t)((void *)0x0);

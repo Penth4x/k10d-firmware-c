@@ -23,7 +23,7 @@ int init_and_start_timer_object(int param_1)
   int iVar1;
   
   eventflag_clr_flg((uint32_t *)(param_1 + 0xc),1);
-  iVar1 = send_cpucom_command_sequence_104615ba((void *)(*(uint32_t *)(param_1 + 8)),(void *)(param_1 + 4));
+  iVar1 = send_cpucom_command_sequence_104615ba((char *)(*(uint32_t *)(param_1 + 8)),(char *)(param_1 + 4));
   if (iVar1 != 0) {
     twai_flg_obj((uint32_t *)(param_1 + 0xc),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }

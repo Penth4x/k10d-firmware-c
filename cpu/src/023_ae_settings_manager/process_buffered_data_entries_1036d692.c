@@ -124,7 +124,7 @@ code_r0x1036d8cc:
         *(uint16_t *)((int)param_1 + 0x250) = uVar6;
         uVar6 = read_second_word_from_pointer_array((int)pvVar3,uVar13);
         *(uint16_t *)((int)param_1 + 0x252) = uVar6;
-        invoke_virtual_method_on_subobject_1036dae4((int)param_1);
+        invoke_virtual_method_on_subobject_1036dae4((void *)param_1);
         request_ui_sync_code_4(*(void **)((int)param_1 + 0x70));
         free_heap_if_flagged_1045c402(auStack_18,2);
         uVar13 = uVar13 + 1 & 0xff;

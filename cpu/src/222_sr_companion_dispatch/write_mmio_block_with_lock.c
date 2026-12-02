@@ -27,7 +27,7 @@ int write_mmio_block_with_lock(int param_1,ushort param_2,int param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -38,7 +38,7 @@ int write_mmio_block_with_lock(int param_1,ushort param_2,int param_3)
       uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
     }
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = send_two_byte_payload(*(int **)(param_1 + 0x18),(void *)(param_1 + 4),0x10,uVar3);
+    iVar4 = send_two_byte_payload(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0x10,uVar3);
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

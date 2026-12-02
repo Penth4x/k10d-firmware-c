@@ -29,7 +29,7 @@ void cls_105f91c0_delete_5(cls_105f91c0 *param_1,uint param_2)
     puVar1[1] = 0;
     lens_fw_update_teardown();
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

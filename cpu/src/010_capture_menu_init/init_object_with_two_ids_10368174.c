@@ -22,8 +22,8 @@ void init_object_with_two_ids_10368174(void *param_1,uint32_t param_2)
   *(uint32_t *)((int)param_1 + 0x14) = 2;
   register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,param_2,0,0,0);
   call_helper_on_struct_field_1036c46c();
-  call_helper_on_fetched_object((void *)((int)param_1 + 0x18),0xd);
-  call_helper_on_fetched_object((void *)((int)param_1 + 0x18),0xe);
+  call_helper_on_fetched_object((char *)((int)param_1 + 0x18),0xd);
+  call_helper_on_fetched_object((char *)((int)param_1 + 0x18),0xe);
   call_helper_on_struct_field_1036c41a(param_1,(void *)0x80018060/*SDRAM*/,1);
   return;
 }

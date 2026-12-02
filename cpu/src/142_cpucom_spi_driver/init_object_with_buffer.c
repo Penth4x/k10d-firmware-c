@@ -20,8 +20,8 @@ uint32_t init_object_with_buffer(void *param_1)
 {
   int iVar1;
   
-  forward_three_args_to_helper_10459edc((void *)((int)param_1 + 0x20),1,1);
-  wait_flg_obj((void *)((int)param_1 + 0x34),0);
+  forward_three_args_to_helper_10459edc((char *)((int)param_1 + 0x20),1,1);
+  wait_flg_obj((char *)((int)param_1 + 0x34),0);
   iVar1 = heap_alloc((void *)0x18);
   if (iVar1 == 0) {
     iVar1 = 0;

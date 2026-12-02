@@ -31,7 +31,7 @@ void iterate_and_release_entry_list(int param_1)
       iVar2 = iVar2 + 2;
     } while (iVar2 < 0x20);
     forward_param_to_callee_10515fbc(param_1,*(void **)(param_1 + 700));
-    zero_initialize_struct_fields((void *)(param_1 + 0x2b8));
+    zero_initialize_struct_fields((char *)(param_1 + 0x2b8));
   }
   return;
 }

@@ -40,7 +40,7 @@ void compute_orientation_adjustment(int param_1)
   uVar2 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xe4) + 0x2c));
   *(short *)(param_1 + 0xf0) = (short)uVar2;
   iVar7 = 0;
-  uVar3 = read_struct_field_at_offset_4((void *)(*(int *)(param_1 + 0xe4) + 0x2c));
+  uVar3 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xe4) + 0x2c));
   *(short *)(param_1 + 0xf2) = (short)uVar3;
   *(uint32_t *)(param_1 + 0x104) = 0;
   *(uint *)(param_1 + 0x108) = (uint)*(ushort *)(param_1 + 0xf0) * (uVar3 & 0xffff);
@@ -65,7 +65,7 @@ void compute_orientation_adjustment(int param_1)
   select_two_parameter_values_by_index(pvVar5,1,&_cfg_14.sStack_10,&_cfg_14.sStack_e);
   select_two_parameter_values_by_index(pvVar5,2,&_cfg_14.sStack_c,&_cfg_14.sStack_a);
   if (pvVar5 != 0) {
-    heap_free((int)pvVar5);
+    heap_free((void *)pvVar5);
   }
   sVar1 = *(short *)(param_1 + 0xf0);
   if (((sVar1 != _cfg_14.sStack_14) || (*(short *)(param_1 + 0xf2) != _cfg_14.sStack_12)) &&

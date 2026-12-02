@@ -18,7 +18,7 @@
 void set_subfield_flag_pair(int param_1)
 
 {
-  set_field_and_call_helper_1039bd48((void *)(param_1 + 0xc),1);
-  set_flag_and_update_two_fields_1039bdf8((void *)(param_1 + 0xc),0);
+  set_field_and_call_helper_1039bd48((char *)(param_1 + 0xc),1);
+  set_flag_and_update_two_fields_1039bdf8((char *)(param_1 + 0xc),0);
   return;
 }

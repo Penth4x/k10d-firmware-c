@@ -24,7 +24,7 @@ uint32_t poll_context_flag_until_status_set(void *param_1,int param_2)
   uint32_t uVar3;
   
   uVar3 = 0;
-  initialize_object_with_optional_param((int)param_1,param_2);
+  initialize_object_with_optional_param((void *)param_1,param_2);
   bVar1 = test_flag_clear_if_active(*(void **)((int)param_1 + 0x20));
   if (bVar1) {
     do {

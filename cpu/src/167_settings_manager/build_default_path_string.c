@@ -27,7 +27,7 @@ void build_default_path_string(uint32_t param_1,void *param_2,void *param_3)
   uint8_t uStack_48;
   uint8_t uStack_3b;
   
-  copy_null_terminated_string(auStack_58,(void *)((int)param_3 + 4));
+  copy_null_terminated_string(auStack_58,(char *)((int)param_3 + 4));
   uStack_48 = 0x2f;
   uStack_51 = 0x2f;
   uStack_56 = 0x2f;

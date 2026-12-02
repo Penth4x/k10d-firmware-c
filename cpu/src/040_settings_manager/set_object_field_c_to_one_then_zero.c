@@ -19,7 +19,7 @@
 void set_object_field_c_to_one_then_zero(int param_1)
 
 {
-  set_field_and_call_helper_10397bd2((void *)(param_1 + 0xc),1);
-  set_flag_and_update_two_fields_10397ca6((void *)(param_1 + 0xc),0);
+  set_field_and_call_helper_10397bd2((char *)(param_1 + 0xc),1);
+  set_flag_and_update_two_fields_10397ca6((char *)(param_1 + 0xc),0);
   return;
 }

@@ -16,11 +16,11 @@ uint32_t check_and_set_state_flag(void *param_1)
   uVar2 = 0;
   if (iVar1 != 0) {
     if ((*(uint *)((int)param_1 + 0x3c8) & 0x2000000) == 0) {
-      store_value_to_pointer_1044c036((void *)((int)param_1 + 0x15c),0);
+      store_value_to_pointer_1044c036((char *)((int)param_1 + 0x15c),0);
       uVar2 = 1;
     }
     else {
-      store_value_to_pointer_1044c036((void *)((int)param_1 + 0x15c),2);
+      store_value_to_pointer_1044c036((char *)((int)param_1 + 0x15c),2);
       *(uint32_t *)((int)param_1 + 0x120) = 5;
     }
   }

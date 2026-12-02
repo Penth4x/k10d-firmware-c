@@ -483,7 +483,7 @@ LAB_10545db2:
     }
   }
   if (((uint8_t)((uint64_t)(local_28) >> 0)) != 0) {
-    memcpy_bytes(puVar15,(void *)((int)&local_28 + 1),(uint)((uint8_t)((uint64_t)(local_28) >> 0)));
+    memcpy_bytes(puVar15,(char *)((int)&local_28 + 1),(uint)((uint8_t)((uint64_t)(local_28) >> 0)));
     puVar15 = puVar15 + (local_28 >> 0x18);
   }
   pbVar10 = pbStack_30;

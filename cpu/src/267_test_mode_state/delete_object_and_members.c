@@ -22,7 +22,7 @@ void delete_object_and_members(uint32_t *param_1,uint param_2)
 
 {
   if (param_1 != (uint32_t *)0x0) {
-    heap_free(param_1[0x134]);
+    heap_free((void *)param_1[0x134]);
     cls_105a70a4_delete((cls_105a70a4 *)(param_1 + 0x12f),2);
     cls_105a5d5c_delete((cls_105a5d5c *)(param_1 + 300),2);
     free_heap_if_flag_set_1045c56c(param_1 + 0x12a,2);
@@ -42,7 +42,7 @@ void delete_object_and_members(uint32_t *param_1,uint param_2)
     cls_105a6abc_delete((cls_105a6abc *)(param_1 + 7),2);
     cls_105a6d8c_delete((cls_105a6d8c *)param_1,2);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

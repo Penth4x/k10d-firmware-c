@@ -45,7 +45,7 @@ uint32_t check_dimension_fit(uint32_t param_1,int param_2)
     select_two_parameter_values_by_index(pvVar1,1,&_cfg_14.uStack_10,&_cfg_14.uStack_e);
     select_two_parameter_values_by_index(pvVar1,2,&_cfg_14.uStack_c,&_cfg_14.uStack_a);
     if (pvVar1 != 0) {
-      heap_free((int)pvVar1);
+      heap_free((void *)pvVar1);
     }
     uVar2 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
     uVar3 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));

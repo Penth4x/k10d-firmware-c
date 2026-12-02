@@ -132,7 +132,7 @@ LAB_105377b6:
       if (uStack_44 < uStack_3c + uVar1) {
         uVar4 = uStack_44 - uStack_3c;
       }
-      memcpy_bytes((void *)(_cfg_34.iStack_24 + 8 + uStack_3c),pvStack_40,uVar4);
+      memcpy_bytes((char *)(_cfg_34.iStack_24 + 8 + uStack_3c),pvStack_40,uVar4);
       auStack_64[0] = _cfg_34.uStack_2c;
       auStack_64[1] = 1;
       iVar2 = compute_indexed_lookup_value((int)param_1,_cfg_34.iStack_24 + 8,(int *)auStack_64,&_cfg_34.uStack_28);

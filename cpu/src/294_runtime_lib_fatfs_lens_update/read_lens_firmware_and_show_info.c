@@ -106,7 +106,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
       (((vtbl_entry*)(*piVar11))[6].fn)((int)((vtbl_entry*)(*piVar11))[6].adj + (int)piVar11,uStack_c);
     }
   }
-  heap_free_2((int)pvVar5);
+  heap_free_2((void *)pvVar5);
   *(uint16_t *)((int)puVar14 + 2) = 7;
   *(uint16_t *)((int)puVar14 + 6) = 0xff;
   *(uint8_t *)((int)puVar14 + 0xb) = 0;
@@ -202,7 +202,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
     build_and_dispatch_draw_params((int)param_1,2,4,s____CURRENT_INFO____10621db4,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
-    format_string_to_buffer_10545140(auStack_ec,s_NUMBER__04X_10621dc8,(void *)(uint)*(ushort *)(param_1 + 0x17),pcVar9)
+    format_string_to_buffer_10545140(auStack_ec,s_NUMBER__04X_10621dc8,(char *)(uint)*(ushort *)(param_1 + 0x17),pcVar9)
     ;
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
@@ -227,14 +227,14 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
     build_and_dispatch_draw_params((int)param_1,5,4,s____UPDATE_INFO____10621dec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
-    format_string_to_buffer_10545140(auStack_ec,s_PRODUCT__d_10621e00,(void *)(uint)*(ushort *)(param_1 + 0x19),pcVar9);
+    format_string_to_buffer_10545140(auStack_ec,s_PRODUCT__d_10621e00,(char *)(uint)*(ushort *)(param_1 + 0x19),pcVar9);
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
     puVar10 = auStack_ec;
     build_and_dispatch_draw_params((int)param_1,6,6,auStack_ec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
-    format_string_to_buffer_10545140(auStack_ec,s_NUMBER__04X_10621e0c,(void *)(uint)*(ushort *)((int)param_1 + 0x66),
+    format_string_to_buffer_10545140(auStack_ec,s_NUMBER__04X_10621e0c,(char *)(uint)*(ushort *)((int)param_1 + 0x66),
                  puVar10);
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;

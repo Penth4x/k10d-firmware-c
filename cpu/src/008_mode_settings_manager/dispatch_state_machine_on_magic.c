@@ -39,10 +39,10 @@ int dispatch_state_machine_on_magic(void *mode_obj)
     handler_args[1] = field_0x68;
     /* byte slot at offset 0xb: must use opaque pointer form to preserve ldub+stb pair */
     *(uint8_t *)((int)handler_args + 0xb) = DAT_800043a0;
-    init_struct_and_call_handler_1036c1fe((int)mode_obj, (int)mode_obj + 0x6c, field_0x5c,
+    init_struct_and_call_handler_1036c1fe((void *)mode_obj, (int)mode_obj + 0x6c, field_0x5c,
         field_0x60, handler_args[0], handler_args[1],
         *(uint8_t *)((int)handler_args + 0xb));
-    while (event_code = register_and_activate_event((int)mode_obj), event_code == 10) {
+    while (event_code = register_and_activate_event((cls_105579a8 *)mode_obj), event_code == 10) {
       init_object_and_notify(mode_obj);
     }
     check_kernel_call_success_10459fea(0x3e8);
@@ -56,7 +56,7 @@ int dispatch_state_machine_on_magic(void *mode_obj)
       return (int)mode_obj;
     }
     if (event_code == 1) {
-      event_code = read_field_at_offset_100((uint32_t)mode_obj);
+      event_code = read_field_at_offset_100((void *)mode_obj);
       if (event_code == 0xb) goto LAB_10366c3c;
       field_0x5c = get_or_create_singleton_object_1036c796();
       field_0x60 = 0xd;
@@ -68,7 +68,7 @@ int dispatch_state_machine_on_magic(void *mode_obj)
     }
   }
   else {
-    event_code = read_field_at_offset_100((uint32_t)mode_obj);
+    event_code = read_field_at_offset_100((void *)mode_obj);
     if (event_code == 0xb) {
 LAB_10366c3c:
       forward_param_to_global_offset(mode_obj, _DAT_105bb5ac);
@@ -77,6 +77,6 @@ LAB_10366c3c:
     field_0x5c = get_or_create_singleton_object_1036c796();
     field_0x60 = 0xd;
   }
-  event_code = read_array_element_bounded(field_0x5c, field_0x60);
+  event_code = read_array_element_bounded((uint32_t *)field_0x5c, field_0x60);
   return event_code;
 }

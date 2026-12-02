@@ -29,7 +29,7 @@ void process_event_and_release(int param_1,uint32_t *param_2)
   if (param_2 != (uint32_t *)0x0) {
     cls_1059f170_destructor(param_2 + 5,2);
     cls_1059f170_destructor(param_2,2);
-    heap_free((int)param_2);
+    heap_free((void *)param_2);
   }
   set_flag_and_conditional_call(*(uint32_t *)(param_1 + 0x30),0,1);
   uVar4 = *(uint32_t *)(param_1 + 0x38);

@@ -35,7 +35,7 @@ void test_item_handler_4_af_area_test_init(void)
                        dispatch, same frame geometry calc.\nParams: r8 = state object
                        (caller_r8).\nReturns: void. */
   uVar1 = test_mode_config_singleton();
-  exposure_cfg_loader(uVar1,(void*)(caller_r8 + 0x148),5);
+  exposure_cfg_loader(uVar1,(char *)(caller_r8 + 0x148),5);
   *(uint8_t *)(caller_r8 + 0x6b8) = 1;
   *(uint8_t *)(caller_r8 + 0x654) = 1;
   *(uint8_t *)(caller_r8 + 0x28) = caller_r9;

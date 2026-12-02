@@ -24,7 +24,7 @@ uint32_t process_state_0x3030009(void *obj)
     init_struct_with_size_and_register(obj);
     state_obj->field_0x6c = 0x2e;
     *(uint8_t *)((int)obj + 0xe0) = 1;
-    while (event_code = register_and_activate_event((int)obj), event_code == 0xb) {
+    while (event_code = register_and_activate_event((cls_105579a8 *)obj), event_code == 0xb) {
       sram_val = get_sram_field_at_offset_0x3c((uint32_t)(obj));
       register_menu_item_with_limit(0x80018060/*SDRAM*/, sram_val);
     }
@@ -36,7 +36,7 @@ uint32_t process_state_0x3030009(void *obj)
       event_code = 1;
     }
     check_kernel_call_success_10459fea(0x3e8);
-    set_field_and_call_helper_10365e18((int)obj);
+    set_field_and_call_helper_10365e18((void *)obj);
     write_second_field_of_struct(obj, 1);
     if (event_code == 1) {
       invoke_virtual_slot_two_on_four_objects_1036b766();
@@ -55,7 +55,7 @@ uint32_t process_state_0x3030009(void *obj)
       sram_val = get_or_create_singleton_object_1036c796();
       dispatch_param = 1;
     }
-    sram_val = read_array_element_bounded(sram_val, dispatch_param);
+    sram_val = read_array_element_bounded((uint32_t *)sram_val, dispatch_param);
     mode_field = state_obj->field_0x6c;
     dispatch_param = _DAT_105bb5f4/*ROM*/;
     if (mode_field != 3) {
@@ -77,7 +77,7 @@ uint32_t process_state_0x3030009(void *obj)
   }
   else {
     sram_val = get_or_create_singleton_object_1036c796();
-    sram_val = read_array_element_bounded(sram_val, 2);
+    sram_val = read_array_element_bounded((uint32_t *)sram_val, 2);
   }
   return sram_val;
 }

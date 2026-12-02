@@ -35,7 +35,7 @@ void extract_eight_byte_record(int param_1,uint8_t *param_2)
   iVar4 = *(int *)(iVar1 + 0x24);
   cls_105a5d5c_new(acStack_18);
   uStack_c = 0;
-  iVar1 = send_cpucom_command_1045cfdc((int *)(iVar4),(void *)(param_1 + 4),(int)(0),(uint8_t)(0));
+  iVar1 = send_cpucom_command_1045cfdc((int *)(iVar4),(char *)(param_1 + 4),(int)(0),(uint8_t)(0));
   if (iVar1 != 0) {
     eventflag_wai_flg((uint32_t *)(param_1 + 0x28),8,&uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);

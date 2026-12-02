@@ -59,7 +59,7 @@ uint32_t initialize_camera_mode_context_10446ad4(void *param_1,int param_2)
     pcVar7[1].field_0x0 = uVar2;
   }
   *(cls_105a2be0 **)((int)param_1 + iVar8 + 0xc) = pcVar7;
-  uStack_38 = call_helper_with_fixed_args_1044a9a0((void*)(*(uint32_t *)((int)param_1 + iVar8 + 0xc)));
+  uStack_38 = call_helper_with_fixed_args_1044a9a0((char *)(*(uint32_t *)((int)param_1 + iVar8 + 0xc)));
   clear_flag3_with_notify(pvVar3);
   set_flag2_with_notify(pvVar3);
   initialize_36_byte_struct(&_cfg_2c.uStack_2c);
@@ -78,7 +78,7 @@ uint32_t initialize_camera_mode_context_10446ad4(void *param_1,int param_2)
   iVar6 = (((vtbl_entry*)(iVar6))[2].fn)
                     (*(int *)((int)param_1 + iVar8 + 4) + (int)((vtbl_entry*)(iVar6))[2].adj,&_cfg_2c.uStack_2c);
   if (iVar6 != 0) {
-    store_value_if_valid((void*)(*(uint32_t *)((int)param_1 + iVar8 + 4)),*(uint32_t *)(iVar1 + 0x105a1890/*ROM*/));
+    store_value_if_valid((char *)(*(uint32_t *)((int)param_1 + iVar8 + 4)),*(uint32_t *)(iVar1 + 0x105a1890/*ROM*/));
     uStack_38 = dispatch_mode_command_10446d8a(param_1,param_2);
   }
   free_if_flag_set_1044a988(&_cfg_2c.uStack_2c,2);

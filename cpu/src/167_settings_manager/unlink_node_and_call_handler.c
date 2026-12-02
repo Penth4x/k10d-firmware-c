@@ -20,7 +20,7 @@ uint32_t unlink_node_and_call_handler(int param_1,int param_2)
 {
   uint32_t uVar1;
   
-  initialize_struct_header((void *)(param_1 + 0x74));
+  initialize_struct_header((char *)(param_1 + 0x74));
   *(uint32_t *)(param_1 + 0x88) = *(uint32_t *)(param_2 + 0x14);
   *(int *)(param_2 + 0x14) = param_1 + 4;
   uVar1 = dispatch_param_by_type_id(*(uint32_t *)(param_1 + 0x14),param_2);

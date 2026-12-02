@@ -248,10 +248,10 @@ void process_sensor_readout_buffers(int param_1)
       cls_105b934c_delete(pcVar4,2);
     }
   }
-  heap_free_2((int)piVar7);
-  heap_free_2((int)piVar8);
-  heap_free_2((int)piVar9);
-  heap_free_2((int)piVar10);
+  heap_free_2((void *)piVar7);
+  heap_free_2((void *)piVar8);
+  heap_free_2((void *)piVar9);
+  heap_free_2((void *)piVar10);
   if (iVar13 == 0) {
     if ((((*(uint *)(param_1 + 0x1fc) & 1) != 0) &&
         (piVar7 = *(int **)(param_1 + 0x200), piVar7 != (int *)0x0)) &&

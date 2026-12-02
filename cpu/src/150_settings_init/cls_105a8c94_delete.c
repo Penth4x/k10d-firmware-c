@@ -19,7 +19,7 @@ void cls_105a8c94_delete(cls_105a8c94 *param_1,uint param_2)
     release_owned_object_slot_1046bf18(param_1);
     reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

@@ -29,10 +29,10 @@ void write_per_entry_buffer_blocks(int param_1,int param_2)
   copy_structured_field_array(*(void **)(param_1 + 8),0,pvVar2,4,param_2);
   pvVar1 = *(void **)(param_1 + 8);
   *piVar3 = param_2;
-  copy_structured_field_array(pvVar1,1,(void *)((int)pvVar2 + 8),4,*piVar3);
+  copy_structured_field_array(pvVar1,1,(char *)((int)pvVar2 + 8),4,*piVar3);
   pvVar1 = *(void **)(param_1 + 8);
   *piVar3 = param_2;
-  copy_structured_field_array(pvVar1,2,(void *)((int)pvVar2 + 0x10),4,*piVar3);
-  copy_rgb_triplets_from_struct(*(void **)(param_1 + 8),(void *)(param_1 + 0x54 + param_2 * 0x80),0x80,param_2);
+  copy_structured_field_array(pvVar1,2,(char *)((int)pvVar2 + 0x10),4,*piVar3);
+  copy_rgb_triplets_from_struct(*(void **)(param_1 + 8),(char *)(param_1 + 0x54 + param_2 * 0x80),0x80,param_2);
   return;
 }

@@ -19,7 +19,7 @@ void cls_105a1418_delete(cls_105a1418 *param_1,uint param_2)
     release_owned_object_reference_10444840(param_1);
     reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

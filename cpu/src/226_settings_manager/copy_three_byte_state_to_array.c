@@ -46,7 +46,7 @@ int copy_three_byte_state_to_array(int param_1)
         iVar4 = iStack_24;
       }
       iVar6 = param_1 + 0x2118;
-      cVar5 = read_byte_at_offset_1051ed64((void *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6),iVar4);
+      cVar5 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6),iVar4);
       if (cVar5 != '\0') {
         iVar3 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6,iVar4);
         *(uint16_t *)(iVar3 + 0x1d4) = *(uint16_t *)(param_1 + 0x4a8);
@@ -59,7 +59,7 @@ int copy_three_byte_state_to_array(int param_1)
       if (*(char *)(param_1 + 0x1e) == '\0') {
         iVar4 = iStack_24 + -1;
       }
-      cVar5 = read_byte_at_offset_1051ed64((void *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6),iVar4);
+      cVar5 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6),iVar4);
       if (cVar5 != '\0') {
         iVar3 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6,iVar4);
         *(uint16_t *)(iVar3 + 0x1d4) = *(uint16_t *)(param_1 + 0x4a8);
@@ -72,7 +72,7 @@ int copy_three_byte_state_to_array(int param_1)
       if (*(char *)(param_1 + 0x1e) == '\0') {
         iVar4 = iStack_24 + -2;
       }
-      cVar5 = read_byte_at_offset_1051ed64((void *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6),iVar4);
+      cVar5 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6),iVar4);
       if (cVar5 != '\0') {
         iVar3 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar6,iVar4);
         *(uint16_t *)(iVar3 + 0x1d4) = *(uint16_t *)(param_1 + 0x4a8);

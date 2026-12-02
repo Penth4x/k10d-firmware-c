@@ -26,6 +26,6 @@ void debugtxt_writer(uint32_t param_1)
   
   uVar1 = compute_indexed_offset_delta(param_1,0);
   *caller_r10 = uVar1;
-  copy_null_terminated_string((void *)(*(int *)(caller_r8 + 0x818) + 8),&DAT_105d5f8c/*ROM*/);
+  copy_null_terminated_string((char *)(*(int *)(caller_r8 + 0x818) + 8),&DAT_105d5f8c/*ROM*/);
   return;
 }

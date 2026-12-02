@@ -10,6 +10,6 @@ void free_heap_if_flagged_1045c402(void *ptr, uint free_flags)
 
 {
   if ((ptr != 0) && ((free_flags & 1) != 0)) {
-    heap_free((int)ptr);
+    heap_free((void *)ptr);
   }
 }

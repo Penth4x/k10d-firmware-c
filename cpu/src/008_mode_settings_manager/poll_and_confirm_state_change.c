@@ -46,7 +46,7 @@ int poll_and_confirm_state_change(cls_105b9458 *mode_obj)
     else {
       event_param = 0;
     }
-    dispatch_event_and_return_offset(mode_obj, (void *)((int)mode_obj + 0x68), event_param);
+    dispatch_event_and_return_offset(mode_obj, (char *)((int)mode_obj + 0x68), event_param);
     current_entry = *(void **)((int)mode_obj + 0x68);
     if (current_entry == 0)
       break;

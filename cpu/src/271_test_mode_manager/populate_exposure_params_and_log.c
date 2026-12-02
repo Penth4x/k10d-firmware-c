@@ -162,10 +162,10 @@ void populate_exposure_params_and_log(int param_1)
   iVar25 = get_sysparam_store_byte((void*)(uVar10),4);
   if (iVar25 != 0) {
     append_bytes_to_ring_buffer(iVar23,0x105d5eec/*ROM*/,0);
-    parse_and_store_buffered_records(iVar23,(void *)(uint)*(ushort *)(param_1 + 0x114),1,0);
-    parse_and_store_buffered_records(iVar23,(void *)(uint)*(ushort *)(param_1 + 0x116),1,0);
-    parse_and_store_buffered_records(iVar23,(void *)(uint)*(ushort *)(param_1 + 0x118),1,0);
-    parse_and_store_buffered_records(iVar23,(void *)(uint)*(ushort *)(param_1 + 0x11a),1,0);
+    parse_and_store_buffered_records(iVar23,(char *)(uint)*(ushort *)(param_1 + 0x114),1,0);
+    parse_and_store_buffered_records(iVar23,(char *)(uint)*(ushort *)(param_1 + 0x116),1,0);
+    parse_and_store_buffered_records(iVar23,(char *)(uint)*(ushort *)(param_1 + 0x118),1,0);
+    parse_and_store_buffered_records(iVar23,(char *)(uint)*(ushort *)(param_1 + 0x11a),1,0);
     append_newline_to_buffer(iVar23,0);
     append_bytes_to_ring_buffer(iVar23,0x105d5ef8/*ROM*/,0);
     parse_and_store_buffered_records(iVar23,*(void **)(*(int *)(param_1 + 0x838) + 0x18),1,0);

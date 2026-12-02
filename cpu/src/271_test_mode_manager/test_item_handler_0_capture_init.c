@@ -34,9 +34,9 @@ void test_item_handler_0_capture_init(void)
                        [obj+0x2a]/[obj+0x2b], invokes callback at [obj+0x25c]+0x1c with arg 9, reads
                        4 sensor config values via FUN_104284cc. Sets [obj+0x698/0x69c/0x6a0] = frame
                        geometry.\nParams: r8 = state object (caller_r8).\nReturns: void. */
-  test_mode_state_reset((void *)(caller_r8 + 0x148));
+  test_mode_state_reset((char *)(caller_r8 + 0x148));
   uVar1 = test_mode_config_singleton();
-  exposure_cfg_loader(uVar1,(void *)(caller_r8 + 0x148),0);
+  exposure_cfg_loader(uVar1,(char *)(caller_r8 + 0x148),0);
   *(uint8_t *)(caller_r8 + 0x654) = *(uint8_t *)(caller_r8 + 0x6b8);
   *(uint8_t *)(caller_r8 + 0x28) = caller_r9;
   *(uint8_t *)(caller_r8 + 0x29) = caller_r9;

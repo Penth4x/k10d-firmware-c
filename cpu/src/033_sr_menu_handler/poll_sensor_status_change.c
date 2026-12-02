@@ -58,7 +58,7 @@ LAB_10372420:
       if (status_index == -1)
         break;
     }
-    dispatch_event_and_return_offset(sensor_obj, (void *)((int)sensor_obj + 0x7c), status_index);
+    dispatch_event_and_return_offset(sensor_obj, (char *)((int)sensor_obj + 0x7c), status_index);
     status_record = (void *)*(uint32_t *)((int)sensor_obj + 0x7c);
     if (status_record == 0)
       break;

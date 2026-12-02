@@ -18,7 +18,7 @@ void reset_vtable_and_free_if_owned_1048c4e4(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (*(void **)(param_1 + 0x20) = &DAT_105b3cdc/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free(param_1);
+    heap_free((void *)param_1);
   }
   return;
 }

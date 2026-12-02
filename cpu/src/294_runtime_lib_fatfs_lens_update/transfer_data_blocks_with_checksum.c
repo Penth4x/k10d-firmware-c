@@ -87,7 +87,7 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
             iVar1 = -0x390;
             goto code_r0x1054410e;
           }
-          fill_byte_array((void *)((int)_cfg_58.pvStack_58 + iStack_5c),0,uStack_28 - iStack_5c);
+          fill_byte_array((char *)((int)_cfg_58.pvStack_58 + iStack_5c),0,uStack_28 - iStack_5c);
         }
         iVar1 = compute_indexed_lookup_value((int)param_4,(int)_cfg_58.pvStack_58,aiStack_68,&uStack_24);
         if (iVar1 != 0) {

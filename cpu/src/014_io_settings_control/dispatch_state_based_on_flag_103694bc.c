@@ -15,16 +15,16 @@ void dispatch_state_based_on_flag_103694bc(cls_10557b38 *obj)
   int state;
 
   singleton = get_or_create_singleton_object_1036c796();
-  array_val = read_array_element_bounded(singleton, 2);
+  array_val = read_array_element_bounded((uint32_t *)singleton, 2);
   status = (*(code *)0x1036e97c/*ROM*/)();
   state = obj->field_0x2ac;
   if (state == 0) {
     if (status == 3) {
-      store_value_and_dispatch_callback(array_val, 0);
+      store_value_and_dispatch_callback((cls_10557f3c *)array_val, 0);
     }
   }
   else if (state == 1) {
-    store_value_and_dispatch_callback(array_val, 3);
+    store_value_and_dispatch_callback((cls_10557f3c *)array_val, 3);
   }
   return;
 }

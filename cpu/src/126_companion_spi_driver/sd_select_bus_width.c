@@ -19,10 +19,10 @@ uint32_t sd_select_bus_width(void *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = gate176_bit2((void *)((int)param_1 + 0x175));
+  iVar1 = gate176_bit2((char *)((int)param_1 + 0x175));
   uVar2 = 0;
   if (iVar1 == 0) {
-    iVar1 = gate176_bit0((void *)((int)param_1 + 0x175));
+    iVar1 = gate176_bit0((char *)((int)param_1 + 0x175));
     if (((iVar1 != 0) &&
         (iVar1 = sd_cmd55_app_cmd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0)), iVar1 != 0)) &&
        (iVar1 = sd_acmd6_set_bus_width(param_1,0), iVar1 != 0)) {

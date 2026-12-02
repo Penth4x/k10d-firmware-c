@@ -49,8 +49,8 @@ void finalize_object_state_and_release(void *param_1)
     (((vtbl_entry*)(iVar3))[1].fn)(*(int *)((int)param_1 + 0x90) + (int)*(short *)(iVar3 + 8),1);
     *(uint32_t *)((int)param_1 + 0x40) = 3;
   }
-  call_helper_on_fetched_object((void *)((int)param_1 + 8),0x10);
-  call_helper_on_fetched_object((void *)((int)param_1 + 8),0xf);
+  call_helper_on_fetched_object((char *)((int)param_1 + 8),0x10);
+  call_helper_on_fetched_object((char *)((int)param_1 + 8),0xf);
   setup_object_with_two_subobjects(param_1,1);
   compute_and_store_pair_values(param_1,1);
   return;

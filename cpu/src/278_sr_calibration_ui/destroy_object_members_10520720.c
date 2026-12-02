@@ -23,7 +23,7 @@ void destroy_object_members_10520720(int *param_1,uint param_2)
   int iVar3;
   
   if (param_1 != (int *)0x0) {
-    heap_free_2(param_1[3]);
+    heap_free_2((cls_105c0074 *)param_1[3]);
     param_1[3] = 0;
     for (uVar2 = (uint)*(ushort *)((int)param_1 + 6); uVar2 != 0; uVar2 = uVar2 - 1 & 0xffff) {
       iVar3 = (uVar2 - 1) * 4;
@@ -33,12 +33,12 @@ void destroy_object_members_10520720(int *param_1,uint param_2)
       }
       *(uint32_t *)(*param_1 + iVar3) = 0;
     }
-    heap_free_2(*param_1);
+    heap_free_2((cls_105c0074 *)*param_1);
     *param_1 = 0;
-    heap_free_2(param_1[3]);
+    heap_free_2((cls_105c0074 *)param_1[3]);
     param_1[3] = 0;
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

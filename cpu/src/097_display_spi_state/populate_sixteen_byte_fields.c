@@ -32,37 +32,37 @@ void populate_sixteen_byte_fields(int param_1,uint32_t param_2,uint32_t param_3,
   iVar1 = read_twenty_byte_buffer((int)(*(uint32_t *)(param_1 + 0x28)),(uint8_t *)(*(uint32_t *)(param_1 + 0x224)));
   if (iVar1 != 0) {
     format_string_to_buffer_10545140((byte *)(param_1 + 0x181),(char *)0x1059a4b4/*ROM*/,
-                 (void *)(uint)**(byte **)(param_1 + 0x224),param_4);
+                 (char *)(uint)**(byte **)(param_1 + 0x224),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x18b),(char *)0x1059a4c0/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 1),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 1),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x195),(char *)0x1059a4cc/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 2),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 2),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x19f),(char *)0x1059a4d8/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 3),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 3),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1a9),(char *)0x1059a4e4/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 4),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 4),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1b3),(char *)0x1059a4f0/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 5),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 5),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1bd),(char *)0x1059a4fc/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 6),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 6),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1c7),(char *)0x1059a508/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 7),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 7),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1d1),(char *)0x1059a514/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 8),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 8),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1db),(char *)0x1059a520/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 9),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 9),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1e5),(char *)0x1059a52c/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 10),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 10),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1ef),(char *)0x1059a538/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xb),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xb),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x1f9),(char *)0x1059a544/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xc),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xc),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x203),(char *)0x1059a550/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xd),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xd),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x20d),(char *)0x1059a55c/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xe),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xe),param_4);
     format_string_to_buffer_10545140((byte *)(param_1 + 0x217),(char *)0x1059a568/*ROM*/,
-                 (void *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xf),param_4);
+                 (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xf),param_4);
     iVar1 = param_1 + 8;
     pvVar3 = (void *)menu_item_register(iVar1);
     glyph_draw(pvVar3,(byte *)(param_1 + 0x181));

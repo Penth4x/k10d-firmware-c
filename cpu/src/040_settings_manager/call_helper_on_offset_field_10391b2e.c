@@ -17,6 +17,6 @@
 void call_helper_on_offset_field_10391b2e(int param_1)
 
 {
-  forward_three_args_to_helper_10459d64((void *)(param_1 + 0xc),1,0x1f);
+  forward_three_args_to_helper_10459d64((char *)(param_1 + 0xc),1,0x1f);
   return;
 }

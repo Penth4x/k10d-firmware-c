@@ -47,7 +47,7 @@ LAB_10365a46:
   init_object_with_two_ids_10365d30(event_obj);
   event_id = process_buffer_and_return_field(event_obj, array_base);
   check_kernel_call_success_10459fea(0x3e8);
-  set_field_and_call_helper_10365e18((int)event_obj);
+  set_field_and_call_helper_10365e18((void *)event_obj);
   write_second_field_of_struct(event_obj, 1);
   if (event_id == 1) {
     invoke_virtual_slot_two_on_four_objects_1036b766();
@@ -67,6 +67,6 @@ LAB_10365a46:
     array_index = 1;
   }
 LAB_10365ad8:
-  array_base = read_array_element_bounded(array_base, array_index);
+  array_base = read_array_element_bounded((void *)array_base, array_index);
   return array_base;
 }

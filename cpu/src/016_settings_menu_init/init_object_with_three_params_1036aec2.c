@@ -18,7 +18,7 @@ uint32_t init_object_with_three_params_1036aec2(cls_10557ba8 *obj)
 
 {
   reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
-  retry_virtual_call_until_success_1036ad06((int)obj, (int)&obj->field_0x3c,
+  retry_virtual_call_until_success_1036ad06((void *)obj, (int)&obj->field_0x3c,
                                             0x80015af0/*SDRAM*/, -0x7ffea2fc, 3);
   return 1;
 }

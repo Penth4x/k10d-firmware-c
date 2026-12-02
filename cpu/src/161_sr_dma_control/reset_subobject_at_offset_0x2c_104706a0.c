@@ -9,6 +9,6 @@
 void reset_subobject_at_offset_0x2c_104706a0(int param_1)
 
 {
-  initialize_object_with_defaults((void *)(*(uint32_t *)(param_1 + 0x2c)));
+  initialize_object_with_defaults((char *)(*(uint32_t *)(param_1 + 0x2c)));
   return;
 }

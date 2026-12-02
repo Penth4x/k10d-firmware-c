@@ -43,7 +43,7 @@ LAB_104cc03a:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    iVar2 = call_helper_with_fixed_args_104be768(*(uint32_t *)(param_1 + 0x48),(void *)(param_1 + 0x18));
+    iVar2 = call_helper_with_fixed_args_104be768(*(uint32_t *)(param_1 + 0x48),(char *)(param_1 + 0x18));
     if (iVar2 != 0) {
       uStack_c = 0;
       while( true ) {

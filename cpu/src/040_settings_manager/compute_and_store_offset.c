@@ -20,9 +20,9 @@ void compute_and_store_offset(int param_1,int param_2,void *param_3,short param_
 {
   void *pVar1;
   
-  pVar1 = app_obj_factory((void *)(uint32_t)(*(uint32_t *)(param_1 + 0x20)),param_3,
-                       (void *)((param_4 + -1) * 0x18 + 0x1a),
-                       (void *)((param_5 + -1) * 0x18 + 0x12));
+  pVar1 = app_obj_factory((char *)(uint32_t)(*(uint32_t *)(param_1 + 0x20)),param_3,
+                       (char *)((param_4 + -1) * 0x18 + 0x1a),
+                       (char *)((param_5 + -1) * 0x18 + 0x12));
   invoke_virtual_then_call_helper_10494188(param_2,(int)(uint32_t)pVar1);
   return;
 }

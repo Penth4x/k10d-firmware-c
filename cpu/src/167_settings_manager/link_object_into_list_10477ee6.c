@@ -19,7 +19,7 @@ uint32_t link_object_into_list_10477ee6(int param_1,int param_2)
 {
   uint32_t uVar1;
   
-  initialize_struct_header((void *)(param_1 + 0x74));
+  initialize_struct_header((char *)(param_1 + 0x74));
   *(uint32_t *)(param_1 + 0x88) = *(uint32_t *)(param_2 + 0x14);
   *(int *)(param_2 + 0x14) = param_1 + 4;
   uVar1 = dispatch_by_type_field_10473d3c(*(uint32_t *)(param_1 + 0x18),param_2);

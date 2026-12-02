@@ -31,7 +31,7 @@ int send_cpucom_command_sequence_104628be(void *param_1,void *param_2)
     cpucom_msg_set_cmd((uint8_t *)(*(uint32_t *)((int)param_1 + 0x18)),(uint8_t)(DAT_105a7304/*ROM*/));
     cpucom_resp_set_insize(*(void **)((int)param_1 + 0x18),(uint)DAT_105a7305/*ROM*/);
     set_ptr_if_field_is_null(*(void **)((int)param_1 + 0x18),(void *)0x0);
-    set_object_field_at_offset_0x14(*(void **)((int)param_1 + 0x18),(void *)((int)param_1 + 4));
+    set_object_field_at_offset_0x14(*(void **)((int)param_1 + 0x18),(char *)((int)param_1 + 4));
     write_word_at_offset_16(*(void **)((int)param_1 + 0x18),0x1050005);
     eventflag_clr_flg((uint32_t *)((int)param_1 + 0x34),3);
     iVar2 = get_registered_reply_code(param_1);

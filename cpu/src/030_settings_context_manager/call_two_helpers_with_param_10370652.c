@@ -9,6 +9,6 @@
 void call_two_helpers_with_param_10370652(cls_10557fec *ctx)
 {
   call_helper_on_struct_field_1036c4a8();
-  empty_stub_10370a64((int)ctx);
+  empty_stub_10370a64((void *)ctx);
   return;
 }

@@ -19,6 +19,6 @@ uint32_t call_helper_on_field_0x28_104e0bfc(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = init_struct_with_flag_and_callback((void *)(*(uint32_t *)(param_1 + 0x28)));
+  uVar1 = init_struct_with_flag_and_callback((char *)(*(uint32_t *)(param_1 + 0x28)));
   return uVar1;
 }

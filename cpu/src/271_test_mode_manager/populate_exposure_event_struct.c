@@ -94,7 +94,7 @@ void populate_exposure_event_struct(int param_1,uint8_t param_2,uint8_t param_3,
     *(uint *)(iVar8 + 0x8c) = (uint)bVar5;
   }
   iVar8 = *(int *)(param_1 + 0x7f8);
-  uVar3 = get_SVD((void*)(param_1 + 0x164));
+  uVar3 = get_SVD((char *)(param_1 + 0x164));
   *(uint32_t *)(iVar8 + 0x94) = uVar3;
   iVar8 = *(int *)(param_1 + 0x7f8);
   bVar5 = settings_getter(iVar2,0xc2);

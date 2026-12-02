@@ -33,10 +33,10 @@ void init_struct_and_zero_subobjects(void *param_1)
   iVar1 = 0;
   iVar2 = 0;
   do {
-    init_struct_and_call_helper_104d5ad8((void *)((int)param_1 + iVar1 + 0xac));
-    init_struct_and_call_helper_104d5d3e((void *)((int)param_1 + iVar2 + 0x464));
-    init_struct_and_call_helper_104d5ad8((void *)((int)param_1 + iVar1 + 200));
-    init_struct_and_call_helper_104d5d3e((void *)((int)param_1 + iVar2 + 0x47c));
+    init_struct_and_call_helper_104d5ad8((char *)((int)param_1 + iVar1 + 0xac));
+    init_struct_and_call_helper_104d5d3e((char *)((int)param_1 + iVar2 + 0x464));
+    init_struct_and_call_helper_104d5ad8((char *)((int)param_1 + iVar1 + 200));
+    init_struct_and_call_helper_104d5d3e((char *)((int)param_1 + iVar2 + 0x47c));
     iVar2 = iVar2 + 0x30;
     iVar1 = iVar1 + 0x38;
     iStack_c = iStack_c + -1;

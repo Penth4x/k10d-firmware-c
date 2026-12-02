@@ -24,7 +24,7 @@ uint32_t check_buffer_length_mismatch(cls_10557d80 *obj)
   int byte_at_mode_val;
   char byte_at_obj;
 
-  mode_byte_val = get_value_from_mode_byte((int)obj);
+  mode_byte_val = get_value_from_mode_byte((void *)obj);
   byte_at_mode_val = read_byte_at_offset_one_1051e4f6(mode_byte_val);
   byte_at_obj = read_byte_at_offset_four_1051e508((int)obj);
   mismatch = 0;

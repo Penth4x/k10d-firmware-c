@@ -33,7 +33,7 @@ void iterate_and_dispatch_buffer_entries(void *param_1)
   int *piVar12;
   int iVar13;
   
-  set_pointer_by_mode_byte((uint32_t)param_1);
+  set_pointer_by_mode_byte((void *)param_1);
   iVar13 = **(int **)((int)param_1 + 0x70);
   (((vtbl_entry*)(iVar13))[17].fn)((int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar13))[17].adj)
   ;
@@ -49,7 +49,7 @@ void iterate_and_dispatch_buffer_entries(void *param_1)
                   ((int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar3))[20].adj,uVar10);
       }
       else {
-        dispatch_event_with_payload_103649e6((int)param_1);
+        dispatch_event_with_payload_103649e6((void *)param_1);
       }
       iVar11 = (int)param_1 + 0x1c;
       puVar2 = (uint16_t *)read_array_element_at_offset(iVar11,uVar10);

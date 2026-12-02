@@ -111,7 +111,7 @@ code_r0x10490954:
             puVar9[0x1f] = param_11;
             puVar9[0x23] = param_12;
             puVar9[0x27] = param_13;
-            expand_2bit_pixel_data((void *)(param_1),(void *)((uint)uVar1 * 0x240 + iStack_10),(int)(0x30),(int)(0x30));
+            expand_2bit_pixel_data((void *)(param_1),(char *)((uint)uVar1 * 0x240 + iStack_10),(int)(0x30),(int)(0x30));
             sVar7 = sVar7 + 0x30;
             goto code_r0x10490954;
           }

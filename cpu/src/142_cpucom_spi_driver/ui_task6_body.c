@@ -25,7 +25,7 @@ void ui_task6_body(void *param_1)
   uint8_t *puStack_c;
   
   destroy_class_105a7d14_members(*(void **)((int)param_1 + 0x24));
-  uVar1 = cpucom_execute_transaction((void *)(*(uint32_t *)((int)param_1 + 0x20)));
+  uVar1 = cpucom_execute_transaction((char *)(*(uint32_t *)((int)param_1 + 0x20)));
   *(uint32_t *)((int)param_1 + 300) = uVar1;
   /* B-3v FIX (d329): the original sets the mode EVENT in r5 before this call and
    * invoke_virtual_slot_3 forwards it to mode_ctrl_on_event (-> set_flg(flag 0x37,0x4) -> unblocks

@@ -30,7 +30,7 @@ uint32_t init_virtual_slot_two_object(void *param_1)
     cpucom_request_clone(pvVar1,0);
   }
   *(void **)((int)param_1 + 0x28) = pvVar1;
-  set_ptr_if_field_is_null(pvVar1,(void *)((int)param_1 + 0x2c));
+  set_ptr_if_field_is_null(pvVar1,(char *)((int)param_1 + 0x2c));
   send_mailbox_message((int *)((int)param_1 + 0x18));
   iVar2 = get_cpucom_default_context();
   *(int *)((int)param_1 + 0x13c) = iVar2;

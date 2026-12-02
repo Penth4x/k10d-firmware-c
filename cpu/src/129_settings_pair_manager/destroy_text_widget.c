@@ -23,7 +23,7 @@ void destroy_text_widget(void *text_widget, uint destroy_flags)
         free_heap_if_flagged_1045c402(string_buffer, 2);
         free_heap_block_if_flagged_1045bc54(text_widget, 2);
         if ((destroy_flags & 1) != 0) {
-            heap_free((int)text_widget);
+            heap_free((void *)text_widget);
         }
     }
     return;

@@ -19,7 +19,7 @@
 void call_three_helpers_on_object_104df130(cls_105bb2e4 *param_1)
 
 {
-  kernel_diag_taskstack((void *)(param_1->field_0x4 + 0x1c));
+  kernel_diag_taskstack((char *)(param_1->field_0x4 + 0x1c));
   get_or_init_sram_block_10391bfa();
   call_helper_with_offset_10391cbe();
   return;

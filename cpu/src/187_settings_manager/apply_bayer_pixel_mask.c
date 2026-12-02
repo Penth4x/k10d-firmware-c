@@ -47,7 +47,7 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
   uint32_t auStack_10 [2];
   
   aiStack_6c[0] = param_2;
-  uVar3 = select_channel_by_index((void*)(*(uint32_t *)(param_1 + 0x1c)));
+  uVar3 = select_channel_by_index((char *)(*(uint32_t *)(param_1 + 0x1c)));
   *(uint32_t *)(param_1 + 4) = uVar3;
   *(uint32_t *)(param_1 + 8) = 0;
   *(uint32_t *)(param_1 + 0xc) = 0;

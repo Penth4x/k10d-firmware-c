@@ -40,7 +40,7 @@ uint32_t configure_state_block_and_dispatch(int param_1,void *param_2,int param_
   }
   *(uint32_t *)(param_1 + 0x498) = uVar1;
   if (param_2 == 0) {
-    bVar2 = invoke_virtual_method_on_object_104bfb72(param_1,(void *)(param_1 + 0x48c));
+    bVar2 = invoke_virtual_method_on_object_104bfb72(param_1,(char *)(param_1 + 0x48c));
     uVar1 = 0;
     if (bVar2) {
       uVar1 = update_array_flags_via_virtual_call(param_1);
@@ -48,7 +48,7 @@ uint32_t configure_state_block_and_dispatch(int param_1,void *param_2,int param_
   }
   else {
     set_pointer_and_clear_flag((int *)(param_1 + 4),param_2);
-    uVar1 = invoke_virtual_method_on_object_104bfbea(param_1,param_1,(void *)(param_1 + 0x48c));
+    uVar1 = invoke_virtual_method_on_object_104bfbea(param_1,param_1,(char *)(param_1 + 0x48c));
   }
   return uVar1;
 }

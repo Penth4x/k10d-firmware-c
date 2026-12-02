@@ -22,6 +22,6 @@ void invoke_three_helpers_on_object(cls_10557b38 *obj)
   /* field_0x98 is reinterpreted as a cls_105b9458 sub-object */
   reset_object_fields_and_call_base((cls_105b9458 *)&obj->field_0x98);
   dispatch_state_update(obj, 0);
-  write_two_values_to_offset_0x14((int)obj);
+  write_two_values_to_offset_0x14((void *)obj);
   return;
 }

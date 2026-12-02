@@ -23,7 +23,7 @@ void allocate_and_dispatch_two_values(uint32_t param_1,uint32_t param_2,uint32_t
   *puVar3 = uVar4;
   forward_params_to_unnamed_callee(param_2,puVar2,puVar3,1);
   call_handler_with_fetched_arg_104b3e4a(param_3,1);
-  heap_free_2((int)puVar3);
-  heap_free_2((int)puVar2);
+  heap_free_2((void *)puVar3);
+  heap_free_2((void *)puVar2);
   return;
 }

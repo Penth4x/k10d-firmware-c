@@ -28,7 +28,7 @@ uint lookup_value_by_key(int param_1,uint param_2)
       uVar2 = (uint)*(ushort *)(param_1 + 0x10);
     }
     else {
-      uVar2 = find_first_nonzero_entry((void *)(param_1 + 0xc),param_2);
+      uVar2 = find_first_nonzero_entry((char *)(param_1 + 0xc),param_2);
     }
   }
   return uVar2;

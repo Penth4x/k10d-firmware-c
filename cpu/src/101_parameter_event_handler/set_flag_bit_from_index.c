@@ -35,6 +35,6 @@ void set_flag_bit_from_index(int param_1,int param_2)
     }
     uVar1 = 8;
   }
-  eventflag_clr_flg((void *)(param_1 + 0x2c),uVar1);
+  eventflag_clr_flg((char *)(param_1 + 0x2c),uVar1);
   return;
 }

@@ -20,7 +20,7 @@ void clear_field_on_two_checks(int param_1)
 {
   int iVar1;
   
-  iVar1 = check_six_char_pattern((void *)(param_1 + 0x48));
+  iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
   if ((iVar1 != 0) &&
      (iVar1 = call_two_helpers_and_combine(*(int *)(param_1 + 0x54),
                            **(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc)), iVar1 != 0)) {

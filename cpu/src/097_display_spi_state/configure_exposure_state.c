@@ -90,7 +90,7 @@ LAB_10416762:
       (((vtbl_entry*)(iVar3))[6].fn)
                 (*(int *)(param_1 + 0x84) + (int)((vtbl_entry*)(iVar3))[6].adj,
                  *(uint32_t *)(param_1 + 0x156c));
-      set_object_field_0x20(*(int *)(param_1 + 0x84),(void *)(param_1 + 0x10f6));
+      set_object_field_0x20(*(int *)(param_1 + 0x84),(char *)(param_1 + 0x10f6));
       iVar3 = (*(code *)0x1041a6a2/*ROM*/)(param_1,*(uint32_t *)(param_1 + 0x84));
       *(int *)(param_1 + 0x15d0) = iVar3;
       if (iVar3 == -1) {
@@ -113,7 +113,7 @@ LAB_10416762:
     (((vtbl_entry*)(iVar3))[14].fn)(*(int *)(param_1 + 0x84) + (int)((vtbl_entry*)(iVar3))[14].adj,2);
     iVar3 = 0x1de;
 LAB_104168c8:
-    set_object_field_0x20(*(int *)(param_1 + 0x84),(void *)(iVar3 + param_1));
+    set_object_field_0x20(*(int *)(param_1 + 0x84),(char *)(iVar3 + param_1));
   }
   else {
     if (*(int *)(param_1 + 0x1514) == 1) {

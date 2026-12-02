@@ -25,7 +25,7 @@ int dispatch_context_request(int param_1,int param_2,int param_3,int param_4)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar2 = 0;
   if (!bVar1) {
     return 0;
@@ -36,7 +36,7 @@ int dispatch_context_request(int param_1,int param_2,int param_3,int param_4)
 joined_r0x104b7ea4:
     if (param_4 != 0) {
 LAB_104b7ea8:
-      iVar2 = send_data_via_cpucom(*(int **)(param_1 + 0x10),(void *)(param_1 + 4));
+      iVar2 = send_data_via_cpucom(*(int **)(param_1 + 0x10),(char *)(param_1 + 4));
     }
   }
   else {
@@ -55,7 +55,7 @@ LAB_104b7ea8:
     }
     write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x20)),(int)(0xe),(uint)(param_3 != 0));
     if (param_4 != 0) {
-      iVar2 = cpucom_ctx_resubmit((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_1 + 4));
+      iVar2 = cpucom_ctx_resubmit((int *)(*(uint32_t *)(param_1 + 0x20)),(char *)(param_1 + 4));
     }
   }
 LAB_104b7f26:

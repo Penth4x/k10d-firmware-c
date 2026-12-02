@@ -48,7 +48,7 @@ int parse_structured_data_block(int param_1,uint32_t param_2)
     if (iVar6 != 0) {
       uVar2 = check_tiff_header_magic(param_1,puVar5);
       iVar6 = convert_four_bytes_to_uint(param_1,auStack_118, __frv_reg_unset(6));
-      iVar3 = swap_two_bytes_if_needed(param_1,(void*)((int)puVar5 + iVar6),uVar2);
+      iVar3 = swap_two_bytes_if_needed(param_1,(char *)((int)puVar5 + iVar6),uVar2);
       if (((iVar3 < 0x21) &&
           (iVar7 = **(int **)(param_1 + 8),
           iVar6 = (((vtbl_entry*)(iVar7))[9].fn)

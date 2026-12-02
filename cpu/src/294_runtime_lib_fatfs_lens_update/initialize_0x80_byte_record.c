@@ -56,9 +56,9 @@ uint32_t initialize_0x80_byte_record(void *expected_name, void *payload_src,
     }
     else {
       *record_out = (uintptr_t)((char *)_DAT_80014980/*SDRAM*/ + first_mismatch * 0x80);
-      copy_null_terminated_string((void *)(*record_out + 1), expected_name);
+      copy_null_terminated_string((char *)(*record_out + 1), expected_name);
       *(short *)(*record_out + 10) = (short)first_mismatch;
-      memcpy_bytes((void *)(*record_out + 0x58), payload_src, 8);
+      memcpy_bytes((char *)(*record_out + 0x58), payload_src, 8);
       *(uint32_t *)(*record_out + 0x60) = record_word;
       result = run_sequential_update_steps((char *)(*record_out));
     }

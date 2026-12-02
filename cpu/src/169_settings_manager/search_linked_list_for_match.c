@@ -25,7 +25,7 @@ uint32_t search_linked_list_for_match(void *param_1,void *param_2)
   if (piVar2 != *(int **)((int)param_1 + 8)) {
     do {
       puVar3 = (uint32_t *)*piVar2;
-      iVar1 = case_insensitive_string_compare(param_2,(void *)(puVar3 + 1));
+      iVar1 = case_insensitive_string_compare(param_2,(char *)(puVar3 + 1));
       if (iVar1 == 0) {
         return *puVar3;
       }

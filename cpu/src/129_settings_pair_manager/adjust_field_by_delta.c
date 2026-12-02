@@ -20,6 +20,6 @@ void adjust_field_by_delta(void *param_1,int param_2)
   int iVar1;
   
   iVar1 = get_second_word_of_struct(param_1);
-  write_field_at_offset_four_1045c518((void *)((int)param_1 + 8),param_2 - iVar1);
+  write_field_at_offset_four_1045c518((char *)((int)param_1 + 8),param_2 - iVar1);
   return;
 }

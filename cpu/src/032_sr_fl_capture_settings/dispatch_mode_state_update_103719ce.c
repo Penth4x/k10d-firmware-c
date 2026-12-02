@@ -51,11 +51,11 @@ register_three_and_epilogue:
     dispatch_mode_specific_handler_1040508a((int)sub_obj_ptr, 0xd, (char *)mode_obj->field_0x70, handler_arg);
     dispatch_mode_specific_handler_1040508a((int)sub_obj_ptr, 0xe, *(void **)&mode_obj->field_0x74, handler_arg);
     dispatch_mode_specific_handler_1040508a((int)sub_obj_ptr, 0xf, (char *)mode_obj->field_0x78, handler_arg);
-    forward_eight_bytes_to_subobject((int)mode_obj);
+    forward_eight_bytes_to_subobject((void *)mode_obj);
     goto epilogue;
   case 3:
     register_and_activate_menu_items_10403552(sub_obj_ptr, 2);
-    forward_eight_bytes_to_subobject((int)mode_obj);
+    forward_eight_bytes_to_subobject((void *)mode_obj);
     mode_field = *(uint32_t *)&mode_obj->field_0x54;
     flag_buf[3] = 1;
     flag_buf[7] = 1;
@@ -74,7 +74,7 @@ register_three_and_epilogue:
     threshold_result = check_mode_parameter_threshold((int)mode_obj);
     threshold_ok = (threshold_result == 0);
     if (*(int *)&mode_obj->field_0x54 == 2 &&
-        (flag_result = read_field_at_offset_0x4a8((int)mode_obj), flag_result != 0)) {
+        (flag_result = read_field_at_offset_0x4a8((void *)mode_obj), flag_result != 0)) {
       flag_cleared = false;
       threshold_ok = false;
     }

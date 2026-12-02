@@ -39,7 +39,7 @@ int select_and_activate_entry(int param_1,int param_2)
         if (*(char *)(param_1 + 0x1e) != '\0') {
           iVar5 = iVar3;
         }
-        cVar2 = read_byte_at_offset_1051ed64((void *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34),iVar5);
+        cVar2 = read_byte_at_offset_1051ed64((char *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34),iVar5);
         if (cVar2 != '\0') {
           iStack_18 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118,iVar5);
           break;

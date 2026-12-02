@@ -29,7 +29,7 @@ uint32_t modset_file_exists_check(uint32_t param_1)
   pvVar4 = *(void **)(iVar2 + 0xc);
   cls_105ab468_new(&cStack_28);
   uVar3 = call_with_offset_lock_1048101c(pvVar4,pvVar1,&cStack_28);
-  heap_free_2((int)pvVar1);
+  heap_free_2((void *)pvVar1);
   cls_105ab468_delete(&cStack_28,2);
   return uVar3;
 }

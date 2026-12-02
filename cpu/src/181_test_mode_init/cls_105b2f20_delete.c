@@ -20,7 +20,7 @@ void cls_105b2f20_delete(cls_105b2f20 *param_1,uint param_2)
     cls_105a2a8c_delete(&param_1->field_0x4c,0);
     classic_menu_reg((uint)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

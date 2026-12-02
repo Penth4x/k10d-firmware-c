@@ -151,53 +151,53 @@ int write_card_data_in_chunks(int param_1,void *param_2)
             (((vtbl_entry*)(iVar6))[8].fn)((int)sVar1 + (int)piVar3,_cfg_18.uStack_c,pcVar4);
           }
           format_string_to_buffer_10545140(pcVar4,(char *)0x105a926c/*ROM*/,pvStack_b0,puVar8);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a9278/*ROM*/,(void *)(uint)*(byte *)(iStack_30 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_ac));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a9278/*ROM*/,(char *)(uint)*(byte *)(iStack_30 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_ac));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a9284/*ROM*/,(void *)(uint)*(byte *)(iStack_a8 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_a4));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a9284/*ROM*/,(char *)(uint)*(byte *)(iStack_a8 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_a4));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a9290/*ROM*/,(void *)(uint)*(byte *)(iStack_a0 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_9c));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a9290/*ROM*/,(char *)(uint)*(byte *)(iStack_a0 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_9c));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a929c/*ROM*/,(void *)(uint)*(byte *)(iStack_98 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_94));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a929c/*ROM*/,(char *)(uint)*(byte *)(iStack_98 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_94));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92a8/*ROM*/,(void *)(uint)*(byte *)(iStack_90 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_8c));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92a8/*ROM*/,(char *)(uint)*(byte *)(iStack_90 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_8c));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92b4/*ROM*/,(void *)(uint)*(byte *)(iStack_88 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_84));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92b4/*ROM*/,(char *)(uint)*(byte *)(iStack_88 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_84));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92c0/*ROM*/,(void *)(uint)*(byte *)(iStack_80 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_7c));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92c0/*ROM*/,(char *)(uint)*(byte *)(iStack_80 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_7c));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92cc/*ROM*/,(void *)(uint)*(byte *)(iStack_78 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_74));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92cc/*ROM*/,(char *)(uint)*(byte *)(iStack_78 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_74));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92d8/*ROM*/,(void *)(uint)*(byte *)(iStack_70 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_6c));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92d8/*ROM*/,(char *)(uint)*(byte *)(iStack_70 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_6c));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92e4/*ROM*/,(void *)(uint)*(byte *)(iStack_68 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_64));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92e4/*ROM*/,(char *)(uint)*(byte *)(iStack_68 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_64));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92f0/*ROM*/,(void *)(uint)*(byte *)(iStack_60 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_5c));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92f0/*ROM*/,(char *)(uint)*(byte *)(iStack_60 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_5c));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a92fc/*ROM*/,(void *)(uint)*(byte *)(iStack_58 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_54));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a92fc/*ROM*/,(char *)(uint)*(byte *)(iStack_58 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_54));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a9308/*ROM*/,(void *)(uint)*(byte *)(iStack_50 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_4c));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a9308/*ROM*/,(char *)(uint)*(byte *)(iStack_50 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_4c));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a9314/*ROM*/,(void *)(uint)*(byte *)(iStack_48 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_44));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a9314/*ROM*/,(char *)(uint)*(byte *)(iStack_48 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_44));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a9320/*ROM*/,(void *)(uint)*(byte *)(iStack_40 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_3c));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a9320/*ROM*/,(char *)(uint)*(byte *)(iStack_40 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_3c));
           copy_string_to_buffer(pcVar4,puVar5);
-          format_string_to_buffer_10545140(puVar5,(char *)0x105a932c/*ROM*/,(void *)(uint)*(byte *)(iStack_38 + iVar7),
-                       (void *)(uint)*(byte *)(iVar7 + iStack_34));
+          format_string_to_buffer_10545140(puVar5,(char *)0x105a932c/*ROM*/,(char *)(uint)*(byte *)(iStack_38 + iVar7),
+                       (char *)(uint)*(byte *)(iVar7 + iStack_34));
           copy_string_to_buffer(pcVar4,puVar5);
           iVar6 = *piVar3;
           sVar1 = *(short *)(iVar6 + 0x40);
@@ -248,11 +248,11 @@ int write_card_data_in_chunks(int param_1,void *param_2)
       sVar1 = *(short *)(iVar6 + 0x40);
       iVar9 = count_string_bytes(pcVar4);
       (((vtbl_entry*)(iVar6))[8].fn)((int)sVar1 + (int)piVar3,_cfg_18.uStack_c,pcVar4,iVar9);
-      heap_free_2(iVar7);
+      heap_free_2((cls_105c0074 *)iVar7);
     }
     (((vtbl_entry*)(*piVar3))[6].fn)((int)((vtbl_entry*)(*piVar3))[6].adj + (int)piVar3,_cfg_18.uStack_c);
   }
-  heap_free_2((int)pcVar4);
-  heap_free_2((int)puVar5);
+  heap_free_2((void *)pcVar4);
+  heap_free_2((void *)puVar5);
   return iStack_20;
 }

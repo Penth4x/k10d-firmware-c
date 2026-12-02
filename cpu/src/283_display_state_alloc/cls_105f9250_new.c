@@ -26,9 +26,9 @@ cls_105f9250 * cls_105f9250_new(cls_105f9250 *obj)
       sub_obj_ptr->field_0x208 = (uintptr_t)(&DAT_105f91c0/*ROM*/);
       sub_obj_ptr->field_0x0 = 0;
       sub_obj_ptr->field_0x4 = 0;
-      get_lens_fw_update_status((int)sub_obj_ptr + 8, 0x10, 0x10,
+      get_lens_fw_update_status((char *)sub_obj_ptr + 8, 0x10, 0x10,
                                 (code *)alloc_and_zero_16_bytes_10527af6);
-      get_lens_fw_update_status((int)sub_obj_ptr + 0x108, 0x10, 0x10,
+      get_lens_fw_update_status((char *)sub_obj_ptr + 0x108, 0x10, 0x10,
                                 (code *)alloc_zeroed_16_byte_block);
     }
     obj->field_0x208 = (uintptr_t)(&DAT_105f9250/*ROM*/);

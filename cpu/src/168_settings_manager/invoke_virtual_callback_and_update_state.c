@@ -36,7 +36,7 @@ void invoke_virtual_callback_and_update_state(int param_1)
   else {
     *(uint32_t *)(param_1 + 0x2c) = 0;
   }
-  copy_null_terminated_string((void *)((int)puVar1 + 0x19),(void *)0x0);
+  copy_null_terminated_string((char *)((int)puVar1 + 0x19),(void *)0x0);
   *puVar1 = uStack_c;
   if (*(int *)(param_1 + 0x28) == 0) {
     iVar2 = 0;

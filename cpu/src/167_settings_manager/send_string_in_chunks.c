@@ -27,6 +27,6 @@ void send_string_in_chunks(uint32_t param_1,char *param_2,void *param_3,void *pa
     console_printf((void *)0x105aa6e4/*ROM*/,pvVar3,param_3,param_4);
     param_2 = param_2 + iVar4;
   }
-  heap_free_2((int)pvVar3);
+  heap_free_2((void *)pvVar3);
   return;
 }

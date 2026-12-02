@@ -27,7 +27,7 @@ int process_unhandled_list_entries(void *param_1)
       return 0;
     }
     if ((*(int *)(*(int *)(iVar2 + 8) + 8) != 1) && (*(int *)(iVar2 + 0x10) != 1)) {
-      iVar1 = validate_and_swap_block_fields(param_1,(int *)(*(int *)(iVar2 + 8) + 0x10),(void *)(iVar2 + 8));
+      iVar1 = validate_and_swap_block_fields(param_1,(int *)(*(int *)(iVar2 + 8) + 0x10),(char *)(iVar2 + 8));
       if (iVar1 != 0) {
         return iVar1;
       }

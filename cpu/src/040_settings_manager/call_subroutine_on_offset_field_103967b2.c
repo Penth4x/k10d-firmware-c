@@ -17,6 +17,6 @@
 void call_subroutine_on_offset_field_103967b2(void *param_1)
 
 {
-  decrement_short_and_call_helper_1039bdbc((void *)((int)param_1 + 0xc));
+  decrement_short_and_call_helper_1039bdbc((char *)((int)param_1 + 0xc));
   return;
 }

@@ -141,12 +141,12 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
         }
         pcStack_5c = pcStack_5c + iStack_10;
       }
-      heap_free_2((int)pcVar8);
+      heap_free_2((void *)pcVar8);
     }
   }
-  heap_free_2((int)pcVar4);
-  heap_free_2(iVar5);
-  heap_free_2((int)pvVar6);
+  heap_free_2((void *)pcVar4);
+  heap_free_2((cls_105c0074 *)iVar5);
+  heap_free_2((void *)pvVar6);
   cls_105ab468_delete(&cStack_48,2);
   return uStack_58;
 }

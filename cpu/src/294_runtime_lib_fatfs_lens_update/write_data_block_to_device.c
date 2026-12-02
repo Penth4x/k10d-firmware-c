@@ -223,7 +223,7 @@ code_r0x10541a12:
                       iVar2 = -0x389;
                       goto code_r0x10541a12;
                     }
-                    fill_byte_array((void *)(_cfg_20.iStack_14 + 8 + uStack_30),0,uVar5 - uStack_30);
+                    fill_byte_array((char *)(_cfg_20.iStack_14 + 8 + uStack_30),0,uVar5 - uStack_30);
                     iVar2 = transmit_data_block_with_retry(_cfg_20.pvStack_20,_cfg_20.iStack_14 + 8,_cfg_2c.uStack_24,(int *)&_cfg_20.uStack_10);
                     clear_lens_update_entry(_cfg_20.pvStack_20,_cfg_2c.uStack_24);
                     if (iVar2 == 0) {

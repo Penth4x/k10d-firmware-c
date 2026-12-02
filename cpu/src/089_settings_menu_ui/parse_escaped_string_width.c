@@ -91,7 +91,7 @@ LAB_103fe762:
   if (uVar6 < uVar5) {
     uVar6 = uVar5;
   }
-  alloc_two_word_pair_1045c3dc((void*)(apuStack_1c + 1),uVar6,uStack_24);
+  alloc_two_word_pair_1045c3dc((char *)(apuStack_1c + 1),uVar6,uStack_24);
   iVar3 = 8;
   do {
     iVar7 = iVar3 + -4;

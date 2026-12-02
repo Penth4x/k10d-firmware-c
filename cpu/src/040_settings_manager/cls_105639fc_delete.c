@@ -20,7 +20,7 @@ void cls_105639fc_delete(cls_105639fc *param_1,uint param_2)
     param_1->field_0x8 = (uint32_t)&DAT_10563a94/*ROM*/;
     cls_10563dd8_delete((cls_10563dd8 *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

@@ -22,6 +22,6 @@ uint32_t call_helper_with_offset_104e3d26(void *param_1,int param_2)
   uint32_t uVar2;
   
   pvVar1 = (void *)get_or_create_sram_object_1047dd7a();
-  uVar2 = search_linked_list_for_match(pvVar1,(void *)(param_2 + 9));
+  uVar2 = search_linked_list_for_match(pvVar1,(char *)(param_2 + 9));
   return uVar2;
 }

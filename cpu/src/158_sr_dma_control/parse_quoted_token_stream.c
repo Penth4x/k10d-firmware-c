@@ -43,8 +43,8 @@ bool parse_quoted_token_stream(uint32_t param_1,int param_2,int param_3,int para
   pcStack_14 = (char *)param_4;
   do {
     if ((bVar2) || (iVar5 = copy_line_until_crlf(param_1,pcStack_14,&iStack_c,pcVar3), iVar5 == 0)) {
-      heap_free_2((int)pcVar3);
-      heap_free_2((int)pcVar4);
+      heap_free_2((void *)pcVar3);
+      heap_free_2((void *)pcVar4);
       return !bVar2;
     }
     iVar5 = 0;

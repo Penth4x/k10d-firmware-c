@@ -65,11 +65,11 @@ void process_sensor_readout_request_104cc5aa(int param_1)
   select_two_parameter_values_by_index(pvVar2,1,&_cfg_14.uStack_10,&_cfg_14.uStack_e);
   select_two_parameter_values_by_index(pvVar2,2,&_cfg_14.uStack_c,&_cfg_14.uStack_a);
   if (pvVar2 != 0) {
-    heap_free((int)pvVar2);
+    heap_free((void *)pvVar2);
   }
   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xbc) + 0x2c));
   uVar3 = uVar3 & 0xffff;
-  uVar4 = read_struct_field_at_offset_4((void *)(*(int *)(param_1 + 0xbc) + 0x2c));
+  uVar4 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xbc) + 0x2c));
   uVar4 = uVar4 & 0xffff;
   if ((((uVar3 != _cfg_14.uStack_14) || (uVar4 != _cfg_14.uStack_12)) &&
       ((uVar3 != _cfg_14.uStack_10 || (uVar4 != _cfg_14.uStack_e)))) && ((uVar3 != _cfg_14.uStack_c || (uVar4 != _cfg_14.uStack_a)))
@@ -100,7 +100,7 @@ void process_sensor_readout_request_104cc5aa(int param_1)
     uVar3 = return_first_word_1045c514((uint32_t *)(param_1 + 0xc4));
     uVar4 = read_struct_field_at_offset_4((uint32_t *)(param_1 + 0xc4));
     uVar5 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xbc) + 0x2c));
-    uVar6 = read_struct_field_at_offset_4((void *)(*(int *)(param_1 + 0xbc) + 0x2c));
+    uVar6 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xbc) + 0x2c));
     *(short *)((int)piVar10 + 2) = (short)uVar6;
     *(uint16_t *)((int)piVar10 + 6) = 100;
     dispatch_six_param_object_ops(auStack_70,uVar3 & 0xffff,uVar4 & 0xffff,uVar5 & 0xffff,

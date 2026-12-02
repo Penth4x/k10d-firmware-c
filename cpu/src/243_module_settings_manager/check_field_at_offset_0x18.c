@@ -19,6 +19,6 @@ bool check_field_at_offset_0x18(int param_1)
 {
   int iVar1;
   
-  iVar1 = read_virtual_property_field((void *)(*(uint32_t *)(param_1 + 0x18)),0);
+  iVar1 = read_virtual_property_field((char *)(*(uint32_t *)(param_1 + 0x18)),0);
   return iVar1 == 1;
 }

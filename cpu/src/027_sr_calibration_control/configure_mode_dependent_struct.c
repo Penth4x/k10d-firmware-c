@@ -68,7 +68,7 @@ void configure_mode_dependent_struct(void *param_1)
     iVar4 = 1;
   }
   if (bVar1) {
-    allocate_and_register_buffer_blocks((int)param_1,&_cfg_50.iStack_50,&_cfg_50.iStack_48,&_cfg_50.iStack_40,&_cfg_50.iStack_38);
+    allocate_and_register_buffer_blocks((void *)param_1,&_cfg_50.iStack_50,&_cfg_50.iStack_48,&_cfg_50.iStack_40,&_cfg_50.iStack_38);
   }
   _cfg_50.uStack_2c = ((uint16_t)((uint64_t)(_cfg_50.uStack_4c) >> 0));
   _cfg_50.iStack_30 = _cfg_50.iStack_50;
@@ -135,9 +135,9 @@ void configure_mode_dependent_struct(void *param_1)
     dispatch_event_to_object_10408d62(iVar3,iVar4,auStack_10,3);
   }
   update_object_state_and_data((int)param_1);
-  heap_free_2(_cfg_50.iStack_50);
-  heap_free_2(_cfg_50.iStack_48);
-  heap_free_2(_cfg_50.iStack_40);
-  heap_free_2(_cfg_50.iStack_38);
+  heap_free_2((cls_105c0074 *)_cfg_50.iStack_50);
+  heap_free_2((cls_105c0074 *)_cfg_50.iStack_48);
+  heap_free_2((cls_105c0074 *)_cfg_50.iStack_40);
+  heap_free_2((cls_105c0074 *)_cfg_50.iStack_38);
   return;
 }

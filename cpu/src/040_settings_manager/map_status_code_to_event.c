@@ -74,6 +74,6 @@ LAB_103932b8:
   }
   iVar3 = 0;
 LAB_103932ee:
-  reset_and_select_one_field((void *)(param_1 + 8),iVar2,iVar3);
+  reset_and_select_one_field((char *)(param_1 + 8),iVar2,iVar3);
   return;
 }

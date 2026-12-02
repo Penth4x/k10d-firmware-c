@@ -20,6 +20,6 @@ void pack_and_write_byte(int param_1,char param_2,byte param_3)
   byte bStack_9;
   
   bStack_9 = param_2 << 5 | param_3 & 0x1f;
-  copy_bytes_aligned((void *)(*(uint32_t *)(param_1 + 0x20)),&bStack_9,1,0);
+  copy_bytes_aligned((char *)(*(uint32_t *)(param_1 + 0x20)),&bStack_9,1,0);
   return;
 }

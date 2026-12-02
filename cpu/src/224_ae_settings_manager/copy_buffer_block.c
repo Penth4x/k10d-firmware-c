@@ -18,7 +18,7 @@
 void copy_buffer_block(int param_1,uint param_2)
 
 {
-  deep_copy_struct_with_subblocks((void *)(param_1 + 0x2c4c + (param_2 & 0xffff) * 0xb34),
-               (void *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34));
+  deep_copy_struct_with_subblocks((char *)(param_1 + 0x2c4c + (param_2 & 0xffff) * 0xb34),
+               (char *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34));
   return;
 }

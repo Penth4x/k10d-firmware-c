@@ -341,6 +341,6 @@ void init_nested_object_tree(int param_1,uint32_t param_2,void *param_3,void *pa
   iterate_and_remove_list_entry(pvVar2,pvVar3,pvVar10,pvVar11);
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)
             ((int)pvVar3 + (int)*(short *)(*(int *)((int)pvVar3 + 0xc) + 8),0);
-  set_object_field_at_offset_0x10((void *)(param_1 + 8),pvVar2);
+  set_object_field_at_offset_0x10((char *)(param_1 + 8),pvVar2);
   return;
 }

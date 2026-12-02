@@ -41,7 +41,7 @@ void run_test_mode_sequence(int param_1)
   _cfg_14.uStack_c = 0;
   iVar3 = *(int *)(param_1 + 0x84) + 0x880;
   if ((iVar3 != 0) && (*(char *)(*(int *)(param_1 + 0x84) + 0x8c0) != '\0')) {
-    test_mode_state_reset((void *)(*(int *)(param_1 + 0x84) + 0x148));
+    test_mode_state_reset((char *)(*(int *)(param_1 + 0x84) + 0x148));
     append_bytes_to_ring_buffer(iVar3,0x1059c7a4/*ROM*/,0);
     invoke_virtual_method_on_object_10419afe(param_1,&_cfg_14.uStack_14);
     uVar1 = reset_and_query_state();
@@ -84,7 +84,7 @@ void run_test_mode_sequence(int param_1)
         uVar1 = (((vtbl_entry*)(iVar5))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar5))[2].adj,0);
         copy_stream_bytes_into_struct(iVar3,(void*)(uVar1),1,0);
         copy_stream_bytes_into_struct(iVar3,(void*)(iStack_18),1,0);
-        copy_stream_bytes_into_struct(iVar3,(void*)(iVar4 + 1),1,0);
+        copy_stream_bytes_into_struct(iVar3,(char *)(iVar4 + 1),1,0);
         copy_stream_bytes_into_struct(iVar3,(void*)(_cfg_14.uStack_14),1,0);
         copy_stream_bytes_into_struct(iVar3,(void*)(_cfg_14.uStack_10),1,0);
         copy_stream_bytes_into_struct(iVar3,(void*)(_cfg_14.uStack_c),1,0);

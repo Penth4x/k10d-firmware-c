@@ -17,6 +17,6 @@
 void call_helper_on_offset_field_103922c6(void *param_1)
 
 {
-  increment_and_clamp_counter_10397c04((void *)((int)param_1 + 0xc));
+  increment_and_clamp_counter_10397c04((char *)((int)param_1 + 0xc));
   return;
 }

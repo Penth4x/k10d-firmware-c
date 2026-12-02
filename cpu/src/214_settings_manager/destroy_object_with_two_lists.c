@@ -34,10 +34,10 @@ void destroy_object_with_two_lists(int *param_1,uint param_2)
       }
       *(uint32_t *)(param_1[4] + iVar2 * 4) = 0;
     } while (iVar2 != 0);
-    heap_free_2(param_1[4]);
+    heap_free_2((cls_105c0074 *)param_1[4]);
     param_1[3] = 0;
     zero_four_words_and_maybe_free((uint32_t *)(param_1[2]),(uint)(3));
-    heap_free_2(param_1[1]);
+    heap_free_2((cls_105c0074 *)param_1[1]);
     iVar2 = 0x10;
     do {
       iVar2 = iVar2 + -1;
@@ -47,9 +47,9 @@ void destroy_object_with_two_lists(int *param_1,uint param_2)
       }
       *(uint32_t *)(*param_1 + iVar2 * 4) = 0;
     } while (iVar2 != 0);
-    heap_free_2(*param_1);
+    heap_free_2((cls_105c0074 *)*param_1);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

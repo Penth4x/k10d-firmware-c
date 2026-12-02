@@ -47,7 +47,7 @@ int serialize_variable_length_record(void *param_1)
   if (uRam80010a20 != 0) {
     iVar2 = 0;
     do {
-      copy_bytes_if_flag_set(*(int *)((int)param_1 + 0xc),(void *)(iVar2 + -0x7ffef60e),2,iVar1);
+      copy_bytes_if_flag_set(*(int *)((int)param_1 + 0xc),(char *)(iVar2 + -0x7ffef60e),2,iVar1);
       iVar2 = iVar2 + 2;
       uVar3 = uVar3 + 1;
       iVar1 = iVar1 + 2;
@@ -59,7 +59,7 @@ int serialize_variable_length_record(void *param_1)
   if (uRam80010a28 != 0) {
     iVar2 = 0;
     do {
-      copy_bytes_if_flag_set(*(int *)((int)param_1 + 0xc),(void *)(iVar2 + -0x7ffef60a),2,iVar1);
+      copy_bytes_if_flag_set(*(int *)((int)param_1 + 0xc),(char *)(iVar2 + -0x7ffef60a),2,iVar1);
       iVar2 = iVar2 + 2;
       uVar3 = uVar3 + 1;
       iVar1 = iVar1 + 2;
@@ -72,7 +72,7 @@ int serialize_variable_length_record(void *param_1)
   if (uRam80010a38 != 0) {
     iVar2 = 0;
     do {
-      copy_bytes_if_flag_set(*(int *)((int)param_1 + 0xc),(void *)(iVar2 + -0x7ffef608),2,iVar1);
+      copy_bytes_if_flag_set(*(int *)((int)param_1 + 0xc),(char *)(iVar2 + -0x7ffef608),2,iVar1);
       iVar2 = iVar2 + 2;
       uVar3 = uVar3 + 1;
       iVar1 = iVar1 + 2;

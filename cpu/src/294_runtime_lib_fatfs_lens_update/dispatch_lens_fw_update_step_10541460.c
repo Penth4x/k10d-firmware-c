@@ -24,7 +24,7 @@ int dispatch_lens_fw_update_step_10541460(uint32_t param_1)
   iVar1 = (*(code *)0x10538c70/*ROM*/)(param_1,&piStack_c);
   if (iVar1 == 0) {
     if (*(int *)(*piStack_c + 8) == 2) {
-      iVar1 = start_update_if_flag_clear((void *)(*(uint32_t *)(*piStack_c + 0xc)));
+      iVar1 = start_update_if_flag_clear((char *)(*(uint32_t *)(*piStack_c + 0xc)));
     }
     else {
       iVar1 = -9;

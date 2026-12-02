@@ -359,7 +359,7 @@ LAB_104e9cc0:
   default:
     goto code_r0x104e9e44;
   }
-  write_two_words_to_struct_10513bca((void *)(param_1 + 0x3c),iVar8,0x13,0);
+  write_two_words_to_struct_10513bca((char *)(param_1 + 0x3c),iVar8,0x13,0);
 code_r0x104e9e44:
 LAB_104e9e46:
   if ((((param_3 != 0xb) && (param_3 != 0xc)) && (param_3 != 0)) && (param_3 != 1)) {
@@ -375,7 +375,7 @@ LAB_104e9e46:
     write_two_words_to_struct_10513bca(pvVar7,8,0x19,0);
     write_two_words_to_struct_10513bca(pvVar7,9,0x13,0);
   }
-  set_object_field_0x20((int)param_2,(void *)(param_1 + 0x3c));
+  set_object_field_0x20((int)param_2,(char *)(param_1 + 0x3c));
   (((vtbl_entry*)(param_2[0x235]))[14].fn)((int)((vtbl_entry*)(param_2[0x235]))[14].adj + (int)param_2,4);
   (((vtbl_entry*)(param_2[0x235]))[10].fn)
             ((int)((vtbl_entry*)(param_2[0x235]))[10].adj + (int)param_2,param_2[0x15]);

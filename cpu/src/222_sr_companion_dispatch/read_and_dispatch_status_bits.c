@@ -26,7 +26,7 @@ uint32_t read_and_dispatch_status_bits(int param_1,uint8_t *param_2,int param_3,
   uint uVar1;
   uint8_t uVar4;
   
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   if (bVar3) {
     if (param_4 == 0) {
       uVar2 = dispatch_virtual_query_by_index((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(2));

@@ -21,6 +21,6 @@ void call_helper_on_struct_field_10434042(uint32_t param_x0)
   int iVar1;
   
   iVar1 = sr_driver_singleton();
-  invoke_virtual_slot_on_five_objects_1048389c((void *)(*(uint32_t *)(iVar1 + 4)));
+  invoke_virtual_slot_on_five_objects_1048389c((char *)(*(uint32_t *)(iVar1 + 4)));
   return;
 }

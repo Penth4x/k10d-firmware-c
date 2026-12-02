@@ -18,6 +18,6 @@ void init_object_with_two_ids_104f8bd4(int param_1)
 
 {
   set_irq_mask_by_channel(*(int *)(param_1 + 0x10),-0x7fffffeb,0);
-  delete_signal_semaphore((void *)(param_1 + 0x14));
+  delete_signal_semaphore((char *)(param_1 + 0x14));
   return;
 }

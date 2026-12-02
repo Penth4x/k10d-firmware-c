@@ -54,7 +54,7 @@ bool screen_activate_ondemand(void *container,void *screen_ctx)
       le_word = read_little_endian_word_1047f216(zero_buf,le_buf);
       *(uint32_t *)(vret + 4) = le_word;
     }
-    vret = process_buffer_state_transition_1053f676(screen_ctx,(void *)((int)container + 0xc),vret);
+    vret = process_buffer_state_transition_1053f676(screen_ctx,(char *)((int)container + 0xc),vret);
     *(int *)((int)container + 4) = vret;
     free_heap_block_if_flagged_1047f182(zero_buf,2);
     free_heap_if_flag_set_1047f3b6(&sub_obj,2);

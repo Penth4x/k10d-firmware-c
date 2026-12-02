@@ -31,13 +31,13 @@ void build_and_register_menu_items(int param_1,uint32_t param_2,uint32_t param_3
   }
   extract_four_short_fields((int)(*(uint32_t *)(param_1 + 0x28)),(uint16_t *)(*(uint32_t *)(param_1 + 0x37c)));
   format_string_to_buffer_10545140((byte *)(param_1 + 0x2d9),(char *)0x1059a5f4/*ROM*/,
-               (void *)(uint)**(ushort **)(param_1 + 0x37c),param_4);
+               (char *)(uint)**(ushort **)(param_1 + 0x37c),param_4);
   format_string_to_buffer_10545140((byte *)(param_1 + 0x2e3),(char *)0x1059a5fc/*ROM*/,
-               (void *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 2),param_4);
+               (char *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 2),param_4);
   format_string_to_buffer_10545140((byte *)(param_1 + 0x2ed),(char *)0x1059a604/*ROM*/,
-               (void *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 4),param_4);
+               (char *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 4),param_4);
   format_string_to_buffer_10545140((byte *)(param_1 + 0x2f7),(char *)0x1059a60c/*ROM*/,
-               (void *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 6),param_4);
+               (char *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 6),param_4);
   iVar3 = param_1 + 8;
   pvVar2 = (void *)menu_item_register(iVar3);
   glyph_draw(pvVar2,(byte *)(param_1 + 0x2d9));

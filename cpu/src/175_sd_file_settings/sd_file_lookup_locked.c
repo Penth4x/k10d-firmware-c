@@ -23,7 +23,7 @@ uint32_t sd_file_lookup_locked(void *sd_ctx, void *file_name)
 
   call_kernel_with_short_id(lock_word);
   /* screen_ctx field read must stay after lock acquisition (matches original ordering) */
-  result = screen_registry_enable_chk((void *)(*(uint32_t *)((int)sd_ctx + 8)), file_name);
+  result = screen_registry_enable_chk((char *)(*(uint32_t *)((int)sd_ctx + 8)), file_name);
   check_kernel_call_success_10459d88(lock_word);
   return result;
 }

@@ -11,7 +11,7 @@ void invoke_virtual_slot_8_after_init(cls_10557b38 *obj)
 {
   vtbl_entry *vtbl;
 
-  toggle_flag_at_offset_0x2ac((uint32_t)obj);
+  toggle_flag_at_offset_0x2ac((void *)obj);
   vtbl = (vtbl_entry *)obj->field_0x0;
   vtbl[8].fn((int)vtbl[8].adj + (int)obj);
   return;

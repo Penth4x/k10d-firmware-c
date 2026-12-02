@@ -23,6 +23,6 @@ void init_exposure_config_block(int param_1)
   
   bind_struct_fields_to_object(param_1 + 0x148);
   uVar1 = test_mode_config_singleton();
-  exposure_cfg_loader(uVar1,(void *)(param_1 + 0x148),1);
+  exposure_cfg_loader(uVar1,(char *)(param_1 + 0x148),1);
   return;
 }

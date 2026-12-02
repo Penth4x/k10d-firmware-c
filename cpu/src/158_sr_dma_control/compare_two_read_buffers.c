@@ -97,8 +97,8 @@ bool compare_two_read_buffers(int param_1,void *param_2)
             *(uint16_t *)(puVar8 + 6) = 0xff;
             sr_dma_command(param_1,4,1,auStack_88,*(uint16_t *)(puVar8 + 2),
                            *(uint16_t *)(puVar8 + 6));
-            format_string_to_buffer_10545140(auStack_88,(char *)0x105a9588/*ROM*/,(void *)(uint)*(byte *)((int)pvVar7 + iVar3),
-                         (void *)(uint)*(byte *)((int)pvVar7 + iVar1));
+            format_string_to_buffer_10545140(auStack_88,(char *)0x105a9588/*ROM*/,(char *)(uint)*(byte *)((int)pvVar7 + iVar3),
+                         (char *)(uint)*(byte *)((int)pvVar7 + iVar1));
             *(uint16_t *)(puVar8 + 2) = 7;
             *(uint16_t *)(puVar8 + 6) = 0xff;
             sr_dma_command(param_1,5,1,auStack_88,*(uint16_t *)(puVar8 + 2),
@@ -108,7 +108,7 @@ bool compare_two_read_buffers(int param_1,void *param_2)
           }
           pvVar7 = (void *)((int)pvVar7 + 1);
         } while ((int)pvVar7 < 0x800);
-        heap_free_2(iVar3);
+        heap_free_2((cls_105c0074 *)iVar3);
       }
       else {
         format_string_to_buffer_10545140(auStack_88,(char *)0x105a959c/*ROM*/,(void *)0x800,puVar5);
@@ -117,8 +117,8 @@ bool compare_two_read_buffers(int param_1,void *param_2)
         sr_dma_command(param_1,5,3,auStack_88,*(uint16_t *)(puVar8 + 2),
                        *(uint16_t *)(puVar8 + 6));
       }
-      heap_free_2(iVar1);
-      heap_free_2((int)puVar2);
+      heap_free_2((cls_105c0074 *)iVar1);
+      heap_free_2((void *)puVar2);
       reset_subobject_at_offset_0x2c_104706b2(param_1);
       if (bVar4 != false) {
         *(uint16_t *)(puVar8 + 2) = 0;

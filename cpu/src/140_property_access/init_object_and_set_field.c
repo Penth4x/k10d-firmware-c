@@ -10,6 +10,6 @@ uint32_t init_object_and_set_field(void *param_1)
 
 {
   init_object_with_buffer(param_1);
-  forward_three_args_to_helper_10459d64((void *)((int)param_1 + 0x50),1,0x1f);
+  forward_three_args_to_helper_10459d64((char *)((int)param_1 + 0x50),1,0x1f);
   return 1;
 }

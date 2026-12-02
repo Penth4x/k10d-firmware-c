@@ -25,7 +25,7 @@ uint32_t initialize_object_fields_1042e1f4(int param_1, uint32_t param_x1)
   *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 4);
   iVar1 = get_or_create_camera_object();
   *(uint32_t *)(param_1 + 0x10) = *(uint32_t *)(iVar1 + 4);
-  wait_flg_obj((void *)(param_1 + 0x2c),0);
+  wait_flg_obj((char *)(param_1 + 0x2c),0);
   iVar1 = initialize_singleton_object_1045d6a0();
   *(uint32_t *)(param_1 + 0x34) = *(uint32_t *)(iVar1 + 8);
   return 1;

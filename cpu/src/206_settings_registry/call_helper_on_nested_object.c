@@ -16,6 +16,6 @@
 void call_helper_on_nested_object(cls_105b6424 *param_1)
 
 {
-  kernel_diag_taskstack((void *)(param_1->field_0x4 + 8));
+  kernel_diag_taskstack((char *)(param_1->field_0x4 + 8));
   return;
 }

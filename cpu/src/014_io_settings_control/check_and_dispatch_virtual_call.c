@@ -19,7 +19,7 @@ bool check_and_dispatch_virtual_call(cls_10557b38 *obj, uint32_t sub_id)
 {
   int flag_set;
 
-  flag_set = increment_byte_and_notify((uint32_t)obj, sub_id);
+  flag_set = increment_byte_and_notify((void *)obj, sub_id);
   if (flag_set != 0) {
     *(uint8_t *)((uint8_t *)obj + 0x2c1) = 0;
     init_object_state_from_ram_flags(obj);

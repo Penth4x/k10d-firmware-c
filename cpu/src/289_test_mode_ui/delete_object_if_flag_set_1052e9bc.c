@@ -18,7 +18,7 @@ void delete_object_if_flag_set_1052e9bc(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (*(void **)(param_1 + 0x58) = &DAT_105fa8e4/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free(param_1);
+    heap_free((void *)param_1);
   }
   return;
 }

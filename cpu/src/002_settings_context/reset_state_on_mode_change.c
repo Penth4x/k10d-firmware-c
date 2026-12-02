@@ -29,7 +29,7 @@ void reset_state_on_mode_change(cls_105575b0 *obj)
 
   stored_mode = obj->field_0x18;
   singleton_id = get_or_create_singleton_object_1036c796();
-  mode_elem = read_array_element_bounded(singleton_id, 3);
+  mode_elem = read_array_element_bounded((uint32_t *)singleton_id, 3);
   if ((stored_mode != mode_elem) && (obj->field_0x204 != 5)) {
     sub_obj = &obj->field_0x1c;
     sub_byte = read_byte_at_offset_five_1051e50e((int)sub_obj);

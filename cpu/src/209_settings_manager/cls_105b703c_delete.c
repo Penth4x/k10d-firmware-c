@@ -18,7 +18,7 @@ void cls_105b703c_delete(cls_105b703c *param_1,uint param_2)
     param_1->field_0x10 = 0x105b703c/*ROM*/;
     cls_105b7448_delete((cls_105b7448 *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

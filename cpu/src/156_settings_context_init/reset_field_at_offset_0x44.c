@@ -9,6 +9,6 @@
 uint32_t reset_field_at_offset_0x44(int param_1)
 
 {
-  wait_flg_obj((void *)(param_1 + 0x44),0);
+  wait_flg_obj((char *)(param_1 + 0x44),0);
   return 1;
 }

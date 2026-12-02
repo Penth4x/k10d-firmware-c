@@ -20,8 +20,8 @@ void query_two_flags_and_set_bits(int param_1)
   int iVar1;
   
   iVar1 = check_and_acquire_resource(*(uint32_t *)(param_1 + 0x5c),0);
-  write_object_field_byte((void *)(*(uint32_t *)(param_1 + 0x1c)),0x11,iVar1 != 0);
+  write_object_field_byte((char *)(*(uint32_t *)(param_1 + 0x1c)),0x11,iVar1 != 0);
   iVar1 = check_and_acquire_resource(*(uint32_t *)(param_1 + 0x5c),1);
-  write_object_field_byte((void *)(*(uint32_t *)(param_1 + 0x1c)),0xf,iVar1 != 0);
+  write_object_field_byte((char *)(*(uint32_t *)(param_1 + 0x1c)),0xf,iVar1 != 0);
   return;
 }

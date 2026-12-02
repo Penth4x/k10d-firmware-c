@@ -25,9 +25,9 @@ uint32_t process_object_state_transition_1036d23a(void *param_1)
   char cVar3;
   void *pvVar4;
   
-  select_mode_table_and_notify((int)param_1);
+  select_mode_table_and_notify((void *)param_1);
   pvVar4 = (void *)((int)param_1 + 0x1c);
-  uVar1 = get_value_from_mode_byte((int)param_1);
+  uVar1 = get_value_from_mode_byte((void *)param_1);
   write_byte_at_offset_one((int)pvVar4,(char)uVar1);
   iVar2 = dispatch_event_with_buffer_lock(param_1,6,pvVar4);
   if (iVar2 == 1) {

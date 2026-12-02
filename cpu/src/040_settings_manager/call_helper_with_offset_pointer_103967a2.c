@@ -16,6 +16,6 @@
 void call_helper_with_offset_pointer_103967a2(void *param_1)
 
 {
-  increment_and_clamp_counter_1039bd7a((void *)((int)param_1 + 0xc));
+  increment_and_clamp_counter_1039bd7a((char *)((int)param_1 + 0xc));
   return;
 }

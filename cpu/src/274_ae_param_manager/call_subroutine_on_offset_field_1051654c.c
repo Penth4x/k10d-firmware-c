@@ -16,6 +16,6 @@
 
 void call_subroutine_on_offset_field_1051654c(int param_1, uint32_t param_x1)
 {
-  append_word_to_dynamic_array((void *)(param_1 + 0x2b8), (uint32_t)param_x1);
+  append_word_to_dynamic_array((char *)(param_1 + 0x2b8), (uint32_t)param_x1);
   return;
 }

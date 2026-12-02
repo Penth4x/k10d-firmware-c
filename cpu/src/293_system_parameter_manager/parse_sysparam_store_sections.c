@@ -380,7 +380,7 @@ LAB_105359d0:
           }
         }
       }
-      heap_free_2((int)pcVar7);
+      heap_free_2((void *)pcVar7);
     }
     (((vtbl_entry*)(*piVar4))[6].fn)((int)((vtbl_entry*)(*piVar4))[6].adj + (int)piVar4,uStack_c);
   }

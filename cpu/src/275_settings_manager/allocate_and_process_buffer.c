@@ -13,7 +13,7 @@ void allocate_and_process_buffer(int param_1,int param_2,int param_3)
   void *pvVar2;
   
   pvVar1 = (void *)get_system_heap();
-  pvVar1 = (void *)mempool_get_block(pvVar1,(void *)((uint)*(ushort *)(param_1 + 0x26) *
+  pvVar1 = (void *)mempool_get_block(pvVar1,(char *)((uint)*(ushort *)(param_1 + 0x26) *
                                                     (uint)*(ushort *)(param_1 + 0x28)),1);
   copy_buffer_and_dispatch_event_1051bb8e(param_1,param_2,(int)pvVar1);
   copy_and_swap_image_buffers(param_1,param_3,(int)pvVar1);

@@ -19,6 +19,6 @@ void clear_struct_fields_and_subblock(int param_1)
 {
   *(uint32_t *)(param_1 + 0xea44) = 0;
   *(uint32_t *)(param_1 + 0xea4c) = 0;
-  fill_byte_array((void *)(param_1 + 0x20),0,0xea24);
+  fill_byte_array((char *)(param_1 + 0x20),0,0xea24);
   return;
 }

@@ -33,7 +33,7 @@ int configure_sensor_readout_params_104b814e(int param_1,uint32_t param_2,void *
   int iStack_30;
   
   iStack_30 = 0;
-  bVar7 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar7 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   if (bVar7) {
     if (param_4 == 0) {
       dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(0),(uint)(0));
@@ -67,7 +67,7 @@ int configure_sensor_readout_params_104b814e(int param_1,uint32_t param_2,void *
     dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(3),(uint)(uVar2 | (uVar3 & 3) << 6));
     dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(4),(uint)(param_2));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iStack_30 = send_cpucom_command_block((int *)(*(uint32_t *)(param_1 + 0x14)),(void *)(param_1 + 4));
+    iStack_30 = send_cpucom_command_block((int *)(*(uint32_t *)(param_1 + 0x14)),(char *)(param_1 + 4));
     if (iStack_30 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

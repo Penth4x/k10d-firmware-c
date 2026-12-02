@@ -18,6 +18,6 @@ void init_object_with_two_ids_103975e4(int param_1)
   adjust_pointer_by_flag(uVar2,1);
   uVar2 = (*(code *)0x104d6596/*ROM*/)();
   iVar1 = read_byte_at_offset_104d56a4(uVar2,0x18);
-  forward_field_at_offset_0x30((void *)(param_1 + 8),iVar1 != 0);
+  forward_field_at_offset_0x30((char *)(param_1 + 8),iVar1 != 0);
   return;
 }

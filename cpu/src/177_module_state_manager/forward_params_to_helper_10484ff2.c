@@ -17,6 +17,6 @@
 void forward_params_to_helper_10484ff2(int param_1,void *param_2,int param_3,int param_4)
 
 {
-  copy_channel_bytes_from_struct((void *)(param_1 + 0x14),param_2,param_3,param_4);
+  copy_channel_bytes_from_struct((char *)(param_1 + 0x14),param_2,param_3,param_4);
   return;
 }

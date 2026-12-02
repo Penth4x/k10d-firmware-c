@@ -21,7 +21,7 @@ void forward_two_ram_values_103968f0(int param_1)
   
   uVar2 = uRam8001a0ba;
   uVar1 = uRam8001a0b8;
-  store_two_words_and_call_helper_1039bcf6((void *)(param_1 + 0xc),uRam8001a0b8,uRam8001a0ba);
+  store_two_words_and_call_helper_1039bcf6((char *)(param_1 + 0xc),uRam8001a0b8,uRam8001a0ba);
   call_function_via_two_helpers(param_1,uVar1,uVar2);
   return;
 }

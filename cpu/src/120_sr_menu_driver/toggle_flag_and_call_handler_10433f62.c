@@ -22,7 +22,7 @@ void toggle_flag_and_call_handler_10433f62(int param_1)
   
   dispatch_context_request(*(uint32_t *)(param_1 + 0x28),0,1,1);
   iVar1 = sr_driver_singleton();
-  invoke_virtual_methods_on_object_array((void *)(*(uint32_t *)(iVar1 + 4)));
+  invoke_virtual_methods_on_object_array((char *)(*(uint32_t *)(iVar1 + 4)));
   dispatch_context_request(*(uint32_t *)(param_1 + 0x28),0,0,1);
   return;
 }

@@ -35,7 +35,7 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
   first_word_sram = return_first_word_1045c514((uint32_t *)0x80018058);
   field4_sram     = read_struct_field_at_offset_4((void *)0x80018058);
   first_word_buf  = return_first_word_1045c514((uint32_t *)((uint8_t *)mode_obj - 16));
-  field4_buf      = read_struct_field_at_offset_4((void *)((uint8_t *)mode_obj - 16));
+  field4_buf      = read_struct_field_at_offset_4((char *)((uint8_t *)mode_obj - 16));
 
   /* Halfword stores to the arg-passing scratch; callee reads them back via lduh. */
   *(short *)(scratch + 2) = (short)field4_buf;
@@ -51,5 +51,5 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
 
   field4_buf = map_mode_state_pair(mode_obj);
   set_field_and_call_handler((void *)&mode_obj->field_0x40, field4_buf);
-  free_heap_if_flagged_1045c402((void *)((uint8_t *)mode_obj - 16), 2);
+  free_heap_if_flagged_1045c402((char *)((uint8_t *)mode_obj - 16), 2);
 }

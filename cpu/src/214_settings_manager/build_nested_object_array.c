@@ -67,6 +67,6 @@ build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_
       uStack_14 = uStack_14 + 1 & 0xff;
     } while ((int)uStack_14 < param_2);
   }
-  heap_free_2((int)puVar1);
+  heap_free_2((void *)puVar1);
   return uVar2;
 }

@@ -234,10 +234,10 @@ bool test_mode_full_setup(short param_1)
     *(uint16_t *)(caller_r10 + 0x18b) = *(uint16_t *)(iVar9 + 0x4e4);
     caller_r10[0x194] = *(uint32_t *)(iVar9 + 0x508);
     if (*(ushort **)(iVar9 + 0x4f8) != (ushort *)0x0) {
-      copy_structured_buffer_blocks((void *)(caller_r14 + -1),*(ushort **)(iVar9 + 0x4f8),(ushort *)caller_r10[0x184]);
+      copy_structured_buffer_blocks((char *)(caller_r14 + -1),*(ushort **)(iVar9 + 0x4f8),(ushort *)caller_r10[0x184]);
     }
     if (*(uint16_t **)(iVar9 + 0x4e8) != (uint16_t *)0x0) {
-      copy_0x32_byte_struct((void *)(caller_r14 + -1),*(uint16_t **)(iVar9 + 0x4e8),
+      copy_0x32_byte_struct((char *)(caller_r14 + -1),*(uint16_t **)(iVar9 + 0x4e8),
                    (uint16_t *)caller_r10[0x185]);
     }
     iVar2 = *(int *)(caller_r14 + 8) + 0x164;

@@ -17,10 +17,10 @@ void cls_105fa6ac_delete(cls_105fa6ac *param_1,uint param_2)
   if (param_1 != (cls_105fa6ac *)0x0) {
     param_1->field_0x0 = 0x105fa6ac/*ROM*/;
     zero_four_words_and_maybe_free((void *)param_1->field_0x10,3);
-    heap_free_2((int)param_1->field_0xc);
+    heap_free_2((void *)param_1->field_0xc);
     reset_vtable_and_free_if_flagged_104b2852((void *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

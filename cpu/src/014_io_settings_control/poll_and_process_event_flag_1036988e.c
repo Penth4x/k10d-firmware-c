@@ -41,7 +41,7 @@ void poll_and_process_event_flag_1036988e(cls_10557b38 *obj)
       }
     }
     else {
-      dispatch_result = dispatch_on_mode_field_104bb972((void *)((int)obj + 0x3c));
+      dispatch_result = dispatch_on_mode_field_104bb972((char *)((int)obj + 0x3c));
       if (dispatch_result != 0) {
         invoke_virtual_slot_and_helpers_10369a66(obj);
       }

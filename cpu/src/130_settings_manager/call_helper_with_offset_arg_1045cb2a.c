@@ -16,6 +16,6 @@
 void call_helper_with_offset_arg_1045cb2a(int *param_1)
 
 {
-  pop_stack_element(param_1,(void *)(param_1[1] + -4));
+  pop_stack_element(param_1,(char *)(param_1[1] + -4));
   return;
 }

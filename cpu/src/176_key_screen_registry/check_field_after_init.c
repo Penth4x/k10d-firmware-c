@@ -19,7 +19,7 @@ bool check_field_after_init(int param_1)
 {
   int iVar1;
   
-  forward_three_args_to_helper_10459d64((void *)(param_1 + 0x18),1,0x1f);
-  iVar1 = wait_flg_obj((void *)(param_1 + 0x20),0);
+  forward_three_args_to_helper_10459d64((char *)(param_1 + 0x18),1,0x1f);
+  iVar1 = wait_flg_obj((char *)(param_1 + 0x20),0);
   return 0 < iVar1;
 }

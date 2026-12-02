@@ -34,7 +34,7 @@ void iterate_and_dispatch_object_items(void *param_1)
   int *piVar12;
   int iVar13;
   
-  select_mode_table_and_notify((int)param_1);
+  select_mode_table_and_notify((void *)param_1);
   iVar13 = **(int **)((int)param_1 + 0x70);
   (((vtbl_entry*)(iVar13))[17].fn)((int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar13))[17].adj)
   ;
@@ -57,7 +57,7 @@ void iterate_and_dispatch_object_items(void *param_1)
       *(uint16_t *)((int)param_1 + 0x250) = *puVar2;
       iVar3 = read_array_element_at_offset(iVar10,uVar11);
       *(uint16_t *)((int)param_1 + 0x252) = *(uint16_t *)(iVar3 + 2);
-      invoke_virtual_method_on_subobject_1036dae4((int)param_1);
+      invoke_virtual_method_on_subobject_1036dae4((void *)param_1);
       uVar11 = uVar11 + 1 & 0xff;
       bVar7 = read_byte_at_offset_four_1051e508(iVar10);
     } while (uVar11 < bVar7);

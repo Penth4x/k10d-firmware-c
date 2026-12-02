@@ -88,7 +88,7 @@ int process_sequential_data_blocks(void *param_1,uint *param_2,uint param_3,uint
           local_28[3] = 1;
           param_2[1] = param_2[1] - local_28[1];
         }
-        fill_byte_array((void *)(uStack_34 + uStack_30),0,iVar4 * 2);
+        fill_byte_array((char *)(uStack_34 + uStack_30),0,iVar4 * 2);
         param_2[6] = param_2[6] + iVar4;
       }
       iVar4 = 0;

@@ -22,6 +22,6 @@ void telemetry_cluster_C_handler_0(void)
   
   *(uint32_t *)(*(int *)(caller_r8 + 0x818) + 4) = *(uint32_t *)(caller_r8 + 0xdc);
   **(uint32_t **)(caller_r8 + 0x818) = *(uint32_t *)(caller_r8 + 0x134);
-  copy_null_terminated_string((void *)(*(int *)(caller_r8 + 0x818) + 8),&DAT_105d5f58/*ROM*/);
+  copy_null_terminated_string((char *)(*(int *)(caller_r8 + 0x818) + 8),&DAT_105d5f58/*ROM*/);
   return;
 }

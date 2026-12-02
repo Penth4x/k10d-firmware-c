@@ -68,7 +68,7 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
       param_2[4] = iVar3;
       param_2[5] = cStack_68.field_0x10;
       pvVar6 = (void *)(*(code *)0x10477a62/*ROM*/)(iVar2);
-      copy_null_terminated_string((void *)((int)param_2 + 0x19),pvVar6);
+      copy_null_terminated_string((char *)((int)param_2 + 0x19),pvVar6);
       cls_105ab468_delete(&cStack_68,2);
       free_heap_if_flag_set_1047740c(auStack_48,2);
       return 1;

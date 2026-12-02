@@ -47,7 +47,7 @@ cls_105575b0 * initialize_object_with_timer(cls_105575b0 *self)
           state_result = query_object_state_at_offset_28((void *)(uint32_t)self);
           if (state_result == 0) {
             tmp = get_or_create_singleton_object_1036c796();
-            tmp = read_array_element_bounded(tmp, 1);
+            tmp = read_array_element_bounded((uint32_t *)tmp, 1);
             self->field_0x18 = tmp;
             (((vtbl_entry *)(self->field_0x0))[10].fn)
               ((int)&self->field_0x18 + (int)((vtbl_entry *)(self->field_0x0))[10].adj);
@@ -59,7 +59,7 @@ cls_105575b0 * initialize_object_with_timer(cls_105575b0 *self)
             return self;
           }
           tmp = get_or_create_singleton_object_1036c796();
-          tmp = read_array_element_bounded(tmp, 3);
+          tmp = read_array_element_bounded((uint32_t *)tmp, 3);
           self->field_0x18 = tmp;
           (((vtbl_entry *)(self->field_0x0))[10].fn)
             ((int)&self->field_0x18 + (int)((vtbl_entry *)(self->field_0x0))[10].adj);
@@ -72,6 +72,6 @@ cls_105575b0 * initialize_object_with_timer(cls_105575b0 *self)
     }
   }
   tmp = get_or_create_singleton_object_1036c796();
-  result_obj = (cls_105575b0 *)read_array_element_bounded(tmp, 1);
+  result_obj = (cls_105575b0 *)read_array_element_bounded((uint32_t *)tmp, 1);
   return result_obj;
 }

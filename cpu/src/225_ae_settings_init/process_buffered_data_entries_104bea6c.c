@@ -40,7 +40,7 @@ int process_buffered_data_entries_104bea6c(int param_1,uint32_t param_2)
       if (*(char *)(param_1 + 0x1e) == '\0') {
         iVar2 = iStack_18;
       }
-      cVar3 = read_byte_at_offset_1051ed64((void *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118),iVar2);
+      cVar3 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118),iVar2);
       if (cVar3 != '\0') {
         *(int *)(param_1 + 0xfd94) =
              param_1 + 0xebac + *(int *)(param_1 + 0x8d0) * 0x2fc + iVar2 * 0x2fc;

@@ -28,7 +28,7 @@ int lens_fw_update_step_1053f502(void *param_1)
   else {
     iVar1 = allocate_lens_update_slot(&iStack_c);
     if (iVar1 == 0) {
-      copy_null_terminated_string(param_1,(void *)(*(int *)(iStack_c + 8) + 1));
+      copy_null_terminated_string(param_1,(char *)(*(int *)(iStack_c + 8) + 1));
       iVar1 = 0;
     }
   }

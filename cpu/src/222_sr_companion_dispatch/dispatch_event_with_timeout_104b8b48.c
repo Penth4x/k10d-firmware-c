@@ -27,7 +27,7 @@ int dispatch_event_with_timeout_104b8b48(int param_1,uint8_t param_2,int param_3
   uintptr_t sp;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar2 = 0;
   if (bVar1) {
     if (param_3 == 1) {
@@ -38,7 +38,7 @@ int dispatch_event_with_timeout_104b8b48(int param_1,uint8_t param_2,int param_3
     }
     uStack_9 = param_2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(void *)(param_1 + 4),uVar3,&uStack_9);
+    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),uVar3,&uStack_9);
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

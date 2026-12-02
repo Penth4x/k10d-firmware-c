@@ -24,7 +24,7 @@ uint32_t invoke_virtual_method_and_branch(void *param_1)
   iVar2 = (((vtbl_entry*)(iVar2))[3].fn)(*(int *)((int)param_1 + 0x20) + (int)((vtbl_entry*)(iVar2))[3].adj)
   ;
   if ((iVar2 == 1) || (iVar2 == 9)) {
-    build_and_send_packet((void*)(*(uint32_t *)((int)param_1 + 0x18)));
+    build_and_send_packet((char *)(*(uint32_t *)((int)param_1 + 0x18)));
     uVar1 = 3;
   }
   else {

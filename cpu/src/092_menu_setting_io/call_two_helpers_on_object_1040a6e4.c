@@ -17,7 +17,7 @@
 void call_two_helpers_on_object_1040a6e4(void *param_1)
 
 {
-  release_heap_block_and_clear_104df4d2((void *)((int)param_1 + 0x48));
+  release_heap_block_and_clear_104df4d2((char *)((int)param_1 + 0x48));
   forward_two_short_fields(param_1);
   return;
 }

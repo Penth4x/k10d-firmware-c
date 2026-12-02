@@ -23,7 +23,7 @@ uint32_t check_field_mismatch_or_empty(cls_105575b0 *self)
   int byte_at_one;
   char byte_at_four;
 
-  ref_value = get_value_from_byte_field((uint32_t)self);
+  ref_value = get_value_from_byte_field((void *)self);
   byte_at_one = read_byte_at_offset_one_1051e4f6((int)&self->field_0x1c);
   byte_at_four = read_byte_at_offset_four_1051e508((int)&self->field_0x1c);
   result = 0;

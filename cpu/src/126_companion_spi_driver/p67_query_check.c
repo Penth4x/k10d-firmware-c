@@ -24,7 +24,7 @@ bool p67_query_check(void *param_1,byte *param_2)
                        (uint)*param_2 << 0x18 | (uint)param_2[1] << 0x10 | (uint)param_2[2] << 8 |
                        (uint)param_2[3],0);
   if (iVar1 != 0) {
-    copy_four_bytes((void *)((int)param_1 + 0x161),(void *)((int)param_1 + 0x3b4));
+    copy_four_bytes((char *)((int)param_1 + 0x161),(char *)((int)param_1 + 0x3b4));
   }
   return iVar1 != 0;
 }

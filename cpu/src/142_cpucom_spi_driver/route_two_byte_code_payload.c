@@ -34,8 +34,8 @@ void route_two_byte_code_payload(uint32_t param_1,uint8_t *param_2,void *param_3
       iVar1 = iVar1 + -3;
       if (2 < iVar1) {
         do {
-          console_printf((void *)0x105a7cc4/*ROM*/,(void *)(uint)*(byte *)(iVar2 + iVar4),param_3,param_4);
-          console_printf((void *)0x105a7cc4/*ROM*/,(void *)(uint)*(byte *)(iVar2 + iVar4 + 1),param_3,param_4
+          console_printf((void *)0x105a7cc4/*ROM*/,(char *)(uint)*(byte *)(iVar2 + iVar4),param_3,param_4);
+          console_printf((void *)0x105a7cc4/*ROM*/,(char *)(uint)*(byte *)(iVar2 + iVar4 + 1),param_3,param_4
                       );
           pvVar3 = (void *)(uint)*(byte *)(iVar2 + iVar4 + 2);
           console_printf((void *)0x105a7cc4/*ROM*/,pvVar3,param_3,param_4);

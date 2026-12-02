@@ -72,8 +72,8 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
   uVar10 = build_nested_object_array(param_1,1,2,(uint16_t *)0x105b7e44/*ROM*/,(uint8_t *)*piVar16,
                         (uint32_t *)piVar16[1]);
   *param_1 = uVar10;
-  heap_free_2((int)puVar9);
-  heap_free_2((int)puVar8);
+  heap_free_2((void *)puVar9);
+  heap_free_2((void *)puVar8);
   uVar10 = build_object_array_from_table(param_1,uVar7,0);
   param_1[1] = uVar10;
   uVar10 = build_object_array_from_table(param_1,uVar7,1);
@@ -174,8 +174,8 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
     iStack_b8 = uVar14 * 4 + iStack_b8;
     puVar8 = puVar8 + uVar14;
   } while (uVar15 < uStack_ac);
-  heap_free_2(iVar11);
-  heap_free_2(iVar13);
+  heap_free_2((cls_105c0074 *)iVar11);
+  heap_free_2((cls_105c0074 *)iVar13);
   auStack_14[0] = *(ushort *)(param_2 + 10);
   auStack_14[1] = *(uint16_t *)(param_2 + 0xc);
   auStack_34[0] = 0;

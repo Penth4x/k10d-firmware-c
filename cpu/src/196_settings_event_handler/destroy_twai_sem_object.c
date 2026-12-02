@@ -19,7 +19,7 @@
 void destroy_twai_sem_object(int param_1)
 
 {
-  twai_sem_obj((void *)(param_1 + 0x2c),_DAT_105a2bf0/*ROM*/);
-  sig_sem_obj((void *)(param_1 + 0x2c));
+  twai_sem_obj((char *)(param_1 + 0x2c),_DAT_105a2bf0/*ROM*/);
+  sig_sem_obj((char *)(param_1 + 0x2c));
   return;
 }

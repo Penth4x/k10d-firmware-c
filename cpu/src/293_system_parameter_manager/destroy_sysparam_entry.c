@@ -19,11 +19,11 @@ void destroy_sysparam_entry(int *param_1,uint param_2)
 
 {
   if (param_1 != (int *)0x0) {
-    heap_free_2(param_1[2]);
-    heap_free_2(param_1[1]);
-    heap_free_2(*param_1);
+    heap_free_2((cls_105c0074 *)param_1[2]);
+    heap_free_2((cls_105c0074 *)param_1[1]);
+    heap_free_2((cls_105c0074 *)*param_1);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

@@ -18,6 +18,6 @@ void call_two_helpers_on_object_10367a3c(cls_105579a8 *obj)
 
 {
   write_second_field_of_struct(obj, 1);
-  empty_stub_10367bdc((uint32_t)obj);
+  empty_stub_10367bdc((void *)obj);
   return;
 }

@@ -20,7 +20,7 @@ uint32_t cpucom_wait_line_clear(void *param_1,int param_2)
   uint32_t uVar3;
   
   uVar3 = 0;
-  initialize_object_with_optional_param((int)param_1,param_2);
+  initialize_object_with_optional_param((void *)param_1,param_2);
   bVar1 = test_flag_set_if_active(*(void **)((int)param_1 + 0x20));
   if (bVar1) {
     do {

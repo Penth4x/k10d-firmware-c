@@ -24,7 +24,7 @@ void cls_105b45e4_delete(cls_105b45e4 *param_1,uint param_2)
                 ((int)*(short *)(*(int *)((int)pvVar1 + 0x20) + 8) + (int)pvVar1,3);
     }
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

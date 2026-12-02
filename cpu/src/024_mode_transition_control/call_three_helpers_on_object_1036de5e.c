@@ -22,6 +22,6 @@ void call_three_helpers_on_object_1036de5e(cls_10557ecc *mode_ctrl)
   reset_object_fields_and_call_base((cls_105b9458 *)&mode_ctrl->field_0x9c);
   dispatch_object_state_update_1036e02a(mode_ctrl, 0);
   /* callee takes uint32_t; asm passes the raw pointer value in r4 */
-  empty_stub_1036e028((uint32_t)mode_ctrl);
+  empty_stub_1036e028((void *)mode_ctrl);
   return;
 }

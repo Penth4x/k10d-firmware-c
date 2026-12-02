@@ -39,7 +39,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
   uint32_t uStack_10;
   uint32_t uStack_c;
   
-  mode_ctrl_lock((int)param_1,0);
+  mode_ctrl_lock((void *)param_1,0);
   copy_sr_debug_flags_to_struct(*(void **)((int)param_1 + 0x30));
   clear_struct_field_at_0x3c(param_1);
   iVar1 = get_byte_from_struct_field();

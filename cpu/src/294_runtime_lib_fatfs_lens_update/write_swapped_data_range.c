@@ -93,7 +93,7 @@ int write_swapped_data_range(void *param_1,uint *param_2,uint param_3,uint param
           local_28[3] = 1;
           param_2[1] = param_2[1] - local_28[1];
         }
-        fill_byte_array((void *)(uVar4 + uStack_30),0,iVar3 * 4);
+        fill_byte_array((char *)(uVar4 + uStack_30),0,iVar3 * 4);
         param_2[6] = param_2[6] + iVar3;
       }
       iVar3 = 0;

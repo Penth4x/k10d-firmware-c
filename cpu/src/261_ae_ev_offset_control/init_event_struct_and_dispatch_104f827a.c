@@ -49,7 +49,7 @@ void init_event_struct_and_dispatch_104f827a(int param_1,void *param_2,void *par
   _cfg_38.uStack_28 = param_4;
   _cfg_38.uStack_26 = param_4;
   eventflag_clr_flg(puVar1,1);
-  build_and_send_param_struct_1050584a((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(param_1 + 4),(int *)(&_cfg_38.uStack_38));
+  build_and_send_param_struct_1050584a((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_38.uStack_38));
   eventflag_wai_flg(puVar1,1,&_cfg_38.uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar1,1);
   configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);

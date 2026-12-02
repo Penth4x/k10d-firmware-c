@@ -25,7 +25,7 @@ uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
   
   ec_event_enqueue((int)(param_1)/* B-3: stock r4 = param_1 */, (uint32_t)param_2);
   query_object_state_and_set_flag(*(uint32_t *)((int)param_1 + 0x30),param_2);
-  iVar1 = mode_ctrl_lock((int)param_1,0);
+  iVar1 = mode_ctrl_lock((void *)param_1,0);
   if (iVar1 == 0) {
     return 1;
   }

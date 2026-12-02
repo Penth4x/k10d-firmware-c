@@ -46,7 +46,7 @@ void write_timer_params_to_object(cls_105579a8 *obj)
   dispatch_six_param_object_ops((void *)((int)obj + 0x40), timer_word_a & 0xffff,
                                 timer_word_b & 0xffff, timer_word_c & 0xffff,
                                 *(uint16_t *)(scratch + 2), *(uint16_t *)(scratch + 6));
-  transform_and_store_value((void *)((int)obj + 0x40), timer_mode_sel);
+  transform_and_store_value((char *)((int)obj + 0x40), timer_mode_sel);
   free_heap_if_flagged_1045c402(timer_buf, 2);
   return;
 }

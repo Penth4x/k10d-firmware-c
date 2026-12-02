@@ -80,7 +80,7 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
           if (_cfg_54.uStack_50 < uStack_38) {
             uStack_2c = _cfg_54.uStack_50;
           }
-          memcpy_bytes((void *)(_cfg_24.iStack_24 + 8 + _cfg_54.uStack_4c),_cfg_54.pvStack_54,uStack_2c);
+          memcpy_bytes((char *)(_cfg_24.iStack_24 + 8 + _cfg_54.uStack_4c),_cfg_54.pvStack_54,uStack_2c);
           aiStack_48[1] = 1;
           aiStack_48[0] = iVar2;
           iVar1 = compute_indexed_lookup_value((int)param_1,_cfg_24.iStack_24 + 8,aiStack_48,&uStack_28);

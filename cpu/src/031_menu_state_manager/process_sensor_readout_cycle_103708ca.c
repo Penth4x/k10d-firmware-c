@@ -34,7 +34,7 @@ uint32_t process_sensor_readout_cycle_103708ca(void *param_1)
   init_struct_with_0x2000_flag(param_1,(uint)(iVar1 == 0x3140009));
   *(uint32_t *)((int)param_1 + 0x6c) = 0x2e;
   *(uint8_t *)((int)param_1 + 0xd4) = 1;
-  while (iVar1 = register_and_activate_event((int)param_1), iVar1 == 0xb) {
+  while (iVar1 = register_and_activate_event((cls_105579a8 *)param_1), iVar1 == 0xb) {
     uVar3 = get_sram_field_at_offset_0x3c((uint32_t)(param_1));
     register_menu_item_with_limit(0x80018060/*SDRAM*/,uVar3);
   }
@@ -46,7 +46,7 @@ uint32_t process_sensor_readout_cycle_103708ca(void *param_1)
     iVar1 = 1;
   }
   check_kernel_call_success_10459fea(0x3e8);
-  set_field_and_call_helper_10370bbc((int)param_1);
+  set_field_and_call_helper_10370bbc((void *)param_1);
   write_second_field_of_struct(param_1,1);
   if (iVar1 == 1) {
     lookup_and_copy_result((void *)(param_1),(uint32_t *)(0x80015d38/*SDRAM*/));
@@ -59,7 +59,7 @@ uint32_t process_sensor_readout_cycle_103708ca(void *param_1)
     uVar3 = get_or_create_singleton_object_1036c796();
     uVar4 = 1;
   }
-  uVar4 = read_array_element_bounded(uVar3,uVar4);
+  uVar4 = read_array_element_bounded((uint32_t *)uVar3,uVar4);
   uVar2 = *(uint *)((int)param_1 + 0x6c);
   uVar3 = _DAT_105bb5f4/*ROM*/;
   if (uVar2 != 3) {

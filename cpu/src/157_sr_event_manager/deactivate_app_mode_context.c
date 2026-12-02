@@ -39,7 +39,7 @@ void deactivate_app_mode_context(int param_1)
   invoke_virtual_slot_6_104836e4(*(void **)(param_1 + 0x14));
   save_settings_with_lock(param_1);
   eventflag_clr_flg((uint32_t *)(param_1 + 0x44),1);
-  send_cpucom_command_sequence_10462a46((void *)(*(uint32_t *)(param_1 + 0x34)),(void *)(param_1 + 4));
+  send_cpucom_command_sequence_10462a46((char *)(*(uint32_t *)(param_1 + 0x34)),(char *)(param_1 + 4));
   twai_flg_obj((uint32_t *)(param_1 + 0x44),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   iVar2 = get_or_create_singleton_object_10485138();
   pvVar1 = *(void **)(iVar2 + 4);

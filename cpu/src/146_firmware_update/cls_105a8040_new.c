@@ -22,7 +22,7 @@ uint32_t * cls_105a8040_new(uint32_t *param_1)
     cls_1059e4e0_new(param_1);
     *param_1 = 0x105a8040/*ROM*/;
     heap_alloc_one_byte_1045926e((int)(param_1 + 0x81));
-    zero_init_eight_byte_buffer((void *)((int)param_1 + 0x205));
+    zero_init_eight_byte_buffer((char *)((int)param_1 + 0x205));
     init_0x24_byte_array(param_1 + 0x84);
     param_1[0x8d] = 0;
     param_1[0x8e] = 0;

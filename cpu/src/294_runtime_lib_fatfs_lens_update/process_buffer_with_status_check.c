@@ -57,12 +57,12 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
              (iVar2 = process_0x20_byte_records(pvStack_18,uStack_20,auStack_58), iVar3 = iVar2, iVar2 == 0))))
            && (iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_18,0x10,(int *)&piStack_1c,auStack_58),
               iVar3 = iVar2, iVar2 == 0)) {
-          copy_null_terminated_string((void *)((int)param_2 + 0x200),auStack_30);
+          copy_null_terminated_string((char *)((int)param_2 + 0x200),auStack_30);
           if (local_34[0] != '\0') {
             copy_string_to_buffer((char *)((int)param_2 + 0x200),&DAT_10621f9c);
             copy_string_to_buffer((char *)((int)param_2 + 0x200),local_34);
           }
-          copy_null_terminated_string(param_2,(void *)((int)param_2 + 0x200));
+          copy_null_terminated_string(param_2,(char *)((int)param_2 + 0x200));
           *(uint16_t *)((int)param_2 + 0x20e) = uStack_44;
           *(uint16_t *)((int)param_2 + 0x210) = uStack_42;
           *(uint8_t *)((int)param_2 + 0x20d) = uStack_39;

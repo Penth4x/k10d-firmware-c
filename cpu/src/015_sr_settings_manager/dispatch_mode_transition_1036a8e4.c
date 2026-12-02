@@ -80,6 +80,6 @@ cls_10557ba8 * dispatch_mode_transition_1036a8e4(cls_10557ba8 *self, int *transi
     singleton_id = get_or_create_singleton_object_1036c796();
     array_index = 2;
   }
-  result = (cls_10557ba8 *)read_array_element_bounded(singleton_id, array_index);
+  result = (cls_10557ba8 *)read_array_element_bounded((uint32_t *)singleton_id, array_index);
   return result;
 }

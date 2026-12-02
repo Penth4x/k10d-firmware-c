@@ -45,7 +45,7 @@ int transfer_buffer_block(void)
       if (iVar2 != 0) {
         return -0x389;
       }
-      fill_byte_array((void *)(iStack_10 + 8 + in_stack_00000014),0,uVar1 - in_stack_00000014);
+      fill_byte_array((char *)(iStack_10 + 8 + in_stack_00000014),0,uVar1 - in_stack_00000014);
       iVar2 = transmit_data_block_with_retry(in_stack_00000010,iStack_10 + 8,*in_stack_0000001c,(int *)&uStack_c);
       clear_lens_update_entry(in_stack_00000010,*in_stack_0000001c);
       if (iVar2 != 0) {

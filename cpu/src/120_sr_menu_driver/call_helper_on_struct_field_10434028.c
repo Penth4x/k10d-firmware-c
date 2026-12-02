@@ -20,6 +20,6 @@ void call_helper_on_struct_field_10434028(uint32_t param_x0)
   int iVar1;
   
   iVar1 = sr_driver_singleton();
-  iterate_three_object_groups((void *)(*(uint32_t *)(iVar1 + 4)));
+  iterate_three_object_groups((char *)(*(uint32_t *)(iVar1 + 4)));
   return;
 }

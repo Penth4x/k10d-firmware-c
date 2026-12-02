@@ -11,7 +11,7 @@ void free_heap_block_if_flagged_1045bc54(void *heap_block, uint flags)
 {
   // Free the heap block only when the pointer is non-null and bit 0 of flags is set.
   if ((heap_block != 0) && ((flags & 1) != 0)) {
-    heap_free((int)heap_block);
+    heap_free((void *)heap_block);
   }
   return;
 }

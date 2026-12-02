@@ -30,7 +30,7 @@ uint32_t validate_block_sequence(void *param_1,uint param_2,uint *param_3)
     }
   }
   else {
-    uVar1 = compute_byte_checksum((void *)((int)param_1 + (param_2 - 1) * 0x20));
+    uVar1 = compute_byte_checksum((char *)((int)param_1 + (param_2 - 1) * 0x20));
     uVar3 = 0;
     iVar2 = 0;
     uVar4 = param_2;

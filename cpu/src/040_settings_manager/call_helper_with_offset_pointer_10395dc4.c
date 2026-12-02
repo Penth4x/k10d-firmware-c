@@ -16,6 +16,6 @@
 void call_helper_with_offset_pointer_10395dc4(int param_1,int param_2)
 
 {
-  select_one_of_four_slots_1039b712((void *)(param_1 + 8),param_2);
+  select_one_of_four_slots_1039b712((char *)(param_1 + 8),param_2);
   return;
 }

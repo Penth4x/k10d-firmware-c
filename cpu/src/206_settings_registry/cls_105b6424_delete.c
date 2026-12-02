@@ -18,7 +18,7 @@ void cls_105b6424_delete(cls_105b6424 *param_1,uint param_2)
     *(void **)&param_1->field_0x0 = (void *)0x105b6424/*ROM*/;
     reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

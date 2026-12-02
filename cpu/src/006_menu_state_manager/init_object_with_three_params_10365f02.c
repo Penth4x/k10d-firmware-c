@@ -16,6 +16,6 @@ uint32_t init_object_with_three_params_10365f02(cls_105576e0 *obj)
 
 {
     reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04);
-    retry_virtual_call_five_times_10365fd6((int)obj, (int)obj + 0x84, 0x80015af0, 0x80015d04, 3);
+    retry_virtual_call_five_times_10365fd6((int)obj, (int)obj + 0x84, 0x80015af0, (cls_105576e0 *)0x80015d04, 3);
     return 1;
 }

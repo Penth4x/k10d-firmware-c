@@ -18,6 +18,6 @@ uint32_t call_subroutine_with_offset_0x20(int param_1,void *param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = (uint32_t)app_obj_factory((void *)(*(uint32_t *)(param_1 + 0x20)),param_2,0,0);
+  uVar1 = (uint32_t)app_obj_factory((char *)(*(uint32_t *)(param_1 + 0x20)),param_2,0,0);
   return uVar1;
 }

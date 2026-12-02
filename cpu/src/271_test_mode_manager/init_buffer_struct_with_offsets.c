@@ -94,7 +94,7 @@ void init_buffer_struct_with_offsets(int param_1,uint32_t *param_2)
   uVar6 = get_sysparam_store_instance();
   iVar7 = get_sysparam_store_byte((void*)(uVar6),0);
   if (iVar7 != 0) {
-    allocate_four_buffer_blocks((void*)(param_1 + 0x880));
+    allocate_four_buffer_blocks((char *)(param_1 + 0x880));
   }
   virtual_destructor_free_104266ce((void*)(&cStack_c),2);
   return;

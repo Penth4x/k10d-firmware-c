@@ -26,7 +26,7 @@ uint32_t apply_setting_dependent_actions(int param_1,void *param_2)
   int iVar3;
   int iStack_10;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   if (bVar2) {
     iStack_10 = 1;
     iVar3 = 0;

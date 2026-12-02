@@ -20,7 +20,7 @@ void save_settings_with_lock(int param_1)
 
 {
   post_event_to_subobject(param_1,1);
-  invoke_virtual_methods_on_object_array((void *)(*(uint32_t *)(param_1 + 0x14)));
+  invoke_virtual_methods_on_object_array((char *)(*(uint32_t *)(param_1 + 0x14)));
   settings_save_block0(*(int *)(param_1 + 0x14));
   settings_save_block1(*(int *)(param_1 + 0x14));
   post_event_to_subobject(param_1,0);

@@ -19,9 +19,9 @@ uint32_t copy_two_fields_from_offset_0x17d(void *param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = compute_sensor_pixel_count((void *)((int)param_1 + 0x17d));
+  uVar1 = compute_sensor_pixel_count((char *)((int)param_1 + 0x17d));
   *(uint32_t *)((int)param_1 + 0x14) = uVar1;
-  uVar1 = compute_scaled_lookup_value((void *)((int)param_1 + 0x17d));
+  uVar1 = compute_scaled_lookup_value((char *)((int)param_1 + 0x17d));
   *(uint32_t *)((int)param_1 + 0xec) = uVar1;
   return 1;
 }

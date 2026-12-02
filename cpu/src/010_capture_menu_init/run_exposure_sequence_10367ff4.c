@@ -31,10 +31,10 @@ void run_exposure_sequence_10367ff4(cls_105579a8 *mode_mgr)
   field_a0 = *(uint16_t *)((int)mode_mgr + 0xa0);
   field_a2 = *(uint8_t *)((int)mode_mgr + 0xa2);
   setting_val = get_setting_0xa3_with_refresh((int *)0x800158d4 /*SDRAM*/);
-  init_struct_and_call_handler_1036bfc0((int)mode_mgr, field_a0, field_a2, (char)setting_val);
+  init_struct_and_call_handler_1036bfc0((void *)mode_mgr, field_a0, field_a2, (char)setting_val);
   mode_mgr->field_0xa8 = 0x2e;
   mode_mgr->field_0xa6 = 1;
-  while (poll_result = register_and_activate_event((int)mode_mgr), poll_result == 0xb) {
+  while (poll_result = register_and_activate_event((cls_105579a8 *)mode_mgr), poll_result == 0xb) {
     setting_val = get_sram_field_at_offset_0x3c((uint32_t)mode_mgr);
     register_menu_item_with_limit(0x80018060 /*SDRAM*/, setting_val);
   }
@@ -55,7 +55,7 @@ void run_exposure_sequence_10367ff4(cls_105579a8 *mode_mgr)
   lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015d38 /*SDRAM*/));
 LAB_103680f8:
   check_kernel_call_success_10459fea(0x3e8);
-  set_flag_and_call_helper_10368282((int)mode_mgr);
+  set_flag_and_call_helper_10368282((void *)mode_mgr);
   write_second_field_of_struct(mode_mgr, 1);
   status_code = mode_mgr->field_0xa8;
   setting_val = _DAT_105bb5f4 /*ROM*/;

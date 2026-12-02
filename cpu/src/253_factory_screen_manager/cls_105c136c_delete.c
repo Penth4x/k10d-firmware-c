@@ -22,7 +22,7 @@ void cls_105c136c_delete(cls_105c136c *param_1,uint param_2)
     cls_105b989c_delete((cls_105b989c *)&param_1->field_0x10,2);
     cls_105b49ec_delete((cls_105b49ec *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

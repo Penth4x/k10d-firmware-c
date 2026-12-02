@@ -23,7 +23,7 @@ void set_mode_flag_from_state(void *param_1)
   }
   else {
     if (iVar2 == 0xf) {
-      zero_six_bytes((void *)((int)param_1 + 0x48));
+      zero_six_bytes((char *)((int)param_1 + 0x48));
       return;
     }
     if ((iVar2 != 0xd) && (iVar2 != 0x16)) {

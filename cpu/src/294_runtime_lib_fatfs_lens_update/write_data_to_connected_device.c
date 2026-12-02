@@ -199,7 +199,7 @@ int write_data_to_connected_device(uint32_t param_1)
             uStack_94 = in_stack_00000014;
             goto LAB_10542112;
           }
-          memcpy_bytes((void *)(_cfg_38.iStack_1c + 8 + uStack_44),pvStack_98,uStack_94);
+          memcpy_bytes((char *)(_cfg_38.iStack_1c + 8 + uStack_44),pvStack_98,uStack_94);
           iVar2 = transmit_data_block_with_retry(pvVar7,_cfg_38.iStack_1c + 8,_cfg_38.uStack_34,(int *)&_cfg_38.uStack_18);
           clear_lens_update_entry(pvVar7,_cfg_38.uStack_34);
           if (iVar2 != 0) {
@@ -278,7 +278,7 @@ int write_data_to_connected_device(uint32_t param_1)
                     iVar2 = -0x389;
                     goto LAB_10542112;
                   }
-                  memcpy_bytes((void *)(_cfg_38.iStack_10 + 8),pvStack_98,uStack_94);
+                  memcpy_bytes((char *)(_cfg_38.iStack_10 + 8),pvStack_98,uStack_94);
                   iVar2 = transmit_data_block_with_retry(pvVar7,_cfg_38.iStack_10 + 8,_cfg_38.uStack_34,(int *)&_cfg_38.uStack_c);
                   clear_lens_update_entry(pvVar7,_cfg_38.uStack_34);
                   if ((iVar2 != 0) ||

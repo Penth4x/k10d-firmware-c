@@ -54,7 +54,7 @@ uint32_t configure_mode_state_and_dispatch(int param_1,void *param_2,int param_3
     *(uint32_t *)(param_1 + 0x490) = 3;
   }
   if (param_2 == 0) {
-    bVar3 = invoke_object_method_and_reset_flag(param_1,(void *)(param_1 + 0x48c));
+    bVar3 = invoke_object_method_and_reset_flag(param_1,(char *)(param_1 + 0x48c));
     uVar1 = 0;
     if (bVar3) {
       uVar1 = process_entry_pair_and_dispatch(param_1);
@@ -62,7 +62,7 @@ uint32_t configure_mode_state_and_dispatch(int param_1,void *param_2,int param_3
   }
   else {
     set_pointer_and_clear_flag((int *)(param_1 + 4),param_2);
-    uVar1 = invoke_virtual_method_on_object_104bfb44(param_1,param_1,(void *)(param_1 + 0x48c));
+    uVar1 = invoke_virtual_method_on_object_104bfb44(param_1,param_1,(char *)(param_1 + 0x48c));
   }
   return uVar1;
 }

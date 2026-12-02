@@ -19,7 +19,7 @@ void cls_105643d0_delete(cls_105643d0 *param_1,uint param_2)
     cls_105b4254_delete((cls_105b4254 *)&param_1->field5_0x8,2);
     reset_vtable_and_free_if_flagged_104968f2((void *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

@@ -146,7 +146,7 @@ LAB_103663a8:
     singleton_ptr = get_or_create_singleton_object_1036c796();
     array_index = 0xd;
 LAB_103664a4:
-    result = (cls_105577f8 *)read_array_element_bounded(singleton_ptr,array_index);
+    result = (cls_105577f8 *)read_array_element_bounded((uint32_t *)singleton_ptr,array_index);
     break;
   case 0x25:
     event_code = cycle_mode_state_value(mode_obj,1);
@@ -194,13 +194,13 @@ LAB_1036652a:
 LAB_1036652c:
   if (mode_obj->field_0x1c == 0) {
     if (mode_obj->field_0x15 != '\0') {
-      event_code = read_field_at_offset_100((uint32_t)(mode_obj));
+      event_code = read_field_at_offset_100((void *)(mode_obj));
       if (event_code == 0xb) {
         forward_param_to_global_offset(mode_obj,_DAT_105bb5ac/*ROM*/);
       }
       else {
         singleton_ptr = get_or_create_singleton_object_1036c796();
-        result = (cls_105577f8 *)read_array_element_bounded(singleton_ptr,0xd);
+        result = (cls_105577f8 *)read_array_element_bounded((uint32_t *)singleton_ptr,0xd);
       }
     }
   }

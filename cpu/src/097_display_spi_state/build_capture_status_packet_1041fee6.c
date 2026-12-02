@@ -76,7 +76,7 @@ void build_capture_status_packet_1041fee6(void *param_1,int param_2)
   _cfg_24.uStack_10 = 0;
   cVar1 = read_sysparam_byte(*(uint8_t **)((int)param_1 + 0x48));
   if (cVar1 != '\0') {
-    iVar2 = get_sysparam_store_byte((void*)(*(uint32_t *)((int)param_1 + 0x48)),0x1b);
+    iVar2 = get_sysparam_store_byte((char *)(*(uint32_t *)((int)param_1 + 0x48)),0x1b);
     if (iVar2 != 0) {
       _cfg_24.uStack_c = *(uint16_t *)(*(int *)((int)param_1 + 0x48) + 0x2c);
       _cfg_24.uStack_a = *(uint16_t *)(*(int *)((int)param_1 + 0x48) + 0x2e);

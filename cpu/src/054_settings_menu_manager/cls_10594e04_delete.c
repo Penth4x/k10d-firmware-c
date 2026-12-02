@@ -25,7 +25,7 @@ void cls_10594e04_delete(cls_10594e04 *param_1,uint param_2)
     param_1->field_0x4 = 0;
     reset_vtable_and_free_if_owned_1042792a(&param_1->field_0x0,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

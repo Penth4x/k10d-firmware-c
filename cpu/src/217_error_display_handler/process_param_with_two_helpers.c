@@ -22,8 +22,8 @@ uint32_t process_param_with_two_helpers(int param_1,void *param_2)
   uintptr_t sp;
   char acStack_58 [80];
   
-  parse_quoted_path_segment((void *)(*(uint32_t *)(param_1 + 0x5c)),(int)param_2,acStack_58,(void *)r7_in);
+  parse_quoted_path_segment((char *)(*(uint32_t *)(param_1 + 0x5c)),(int)param_2,acStack_58,(void *)r7_in);
   copy_string_to_buffer(acStack_58,&DAT_105b8514/*ROM*/);
-  open_cf_autorun_file((void *)(*(uint32_t *)(param_1 + 0x60)),acStack_58);
+  open_cf_autorun_file((char *)(*(uint32_t *)(param_1 + 0x60)),acStack_58);
   return 1;
 }

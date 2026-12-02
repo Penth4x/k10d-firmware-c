@@ -22,12 +22,12 @@ uint32_t initialize_cpucom_message(int param_1)
 {
   void *pvVar1;
   
-  wait_flg_obj((void *)(param_1 + 0x28),0);
+  wait_flg_obj((char *)(param_1 + 0x28),0);
   alloc_pool_and_init_task((int *)(param_1 + 0xc),7,0x800,4);
   pvVar1 = (void *)(param_1 + 0x3c);
   cpucom_msg_set_cmd(pvVar1,0);
   cpucom_resp_set_insize(pvVar1,0);
-  set_object_field_at_offset_0x14(pvVar1,(void *)(param_1 + 4));
+  set_object_field_at_offset_0x14(pvVar1,(char *)(param_1 + 4));
   write_word_at_offset_16(pvVar1,0);
   return 1;
 }

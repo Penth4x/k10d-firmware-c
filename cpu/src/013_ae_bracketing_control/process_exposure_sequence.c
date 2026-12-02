@@ -106,7 +106,7 @@ uint32_t process_exposure_sequence(void *param_1)
                              ,puVar14[3],*(uint8_t *)((int)puVar14 + 0x13));
         if (iVar6 == 1) {
 code_r0x10368cf4:
-          build_and_send_param_record((int)param_1);
+          build_and_send_param_record((void *)param_1);
         }
         else {
           (((vtbl_entry*)(*(int *)(iVar5 + -0x7ffea0d4)))[2].fn)

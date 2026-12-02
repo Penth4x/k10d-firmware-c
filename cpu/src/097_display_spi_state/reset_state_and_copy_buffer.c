@@ -14,7 +14,7 @@ void reset_state_and_copy_buffer(int param_1)
   uint uVar3;
   
   *(uint8_t *)(param_1 + 0x14f4) = 0;
-  process_event_if_type_three(*(uint32_t *)(param_1 + 0x50),(void *)(*(uint32_t *)(param_1 + 0x14f8)));
+  process_event_if_type_three(*(uint32_t *)(param_1 + 0x50),(char *)(*(uint32_t *)(param_1 + 0x14f8)));
   *(uint32_t *)(param_1 + 0x14f8) = 0;
   *(uint32_t *)(param_1 + 0x88) = 0;
   *(uint32_t *)(param_1 + 0x84) = 0;

@@ -19,7 +19,7 @@ void cls_105aa4f0_delete(uint32_t *param_1,uint param_2)
     delete_object_with_flag_10477248(param_1 + 3,2);
     reset_vtable_and_free_if_flagged_10428264(param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

@@ -24,8 +24,8 @@ void activate_object_state_four(void *param_1)
   
   if (*(int *)((int)param_1 + 0x40) != 4) {
     invoke_virtual_slot_on_object_array((int)param_1);
-    forward_params_to_helper_1049207a((void *)((int)param_1 + 8),6,0x80);
-    forward_params_to_helper_1049207a((void *)((int)param_1 + 8),0x12,0x80);
+    forward_params_to_helper_1049207a((char *)((int)param_1 + 8),6,0x80);
+    forward_params_to_helper_1049207a((char *)((int)param_1 + 8),0x12,0x80);
     iVar1 = *(int *)(*(int *)((int)param_1 + 0xbc) + 0xc);
     (((vtbl_entry*)(iVar1))[1].fn)(*(int *)((int)param_1 + 0xbc) + (int)*(short *)(iVar1 + 8),0);
     iVar1 = *(int *)(*(int *)((int)param_1 + 100) + 0xc);

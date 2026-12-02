@@ -147,7 +147,7 @@ uint32_t init_three_buffer_pools(int param_1,uint8_t *param_2,void *param_3)
     iVar4 = iVar4 + 0x14;
     iStack_10 = iStack_10 + -1;
   } while (-1 < iStack_10);
-  heap_free_2((int)piVar5);
+  heap_free_2((void *)piVar5);
   iVar10 = param_1 + 0x78;
   call_helper_on_five_slots(iVar10);
   iVar4 = param_1 + 0xf8;

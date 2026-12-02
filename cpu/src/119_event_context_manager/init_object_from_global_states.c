@@ -38,7 +38,7 @@ uint32_t init_object_from_global_states(void *param_1)
   iVar1 = get_or_create_singleton_object_104bb22a();
   *(uint32_t *)((int)param_1 + 0x28) = *(uint32_t *)(iVar1 + 4);
   *(uint32_t *)((int)param_1 + 0x34) = *(uint32_t *)(iVar1 + 8);
-  wait_flg_obj((void *)((int)param_1 + 0x38),0);
-  forward_three_args_to_helper_10459d64((void *)((int)param_1 + 0x48),1,0x1f);
+  wait_flg_obj((char *)((int)param_1 + 0x38),0);
+  forward_three_args_to_helper_10459d64((char *)((int)param_1 + 0x48),1,0x1f);
   return uVar2;
 }

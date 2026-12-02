@@ -56,7 +56,7 @@ void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
     iVar1 = iVar1 + -1;
     (puVar3 + 1)[iVar1] = *(uint8_t *)(iVar1 + (int)puVar7);
   }
-  heap_free_2((int)puVar7);
+  heap_free_2((void *)puVar7);
   puVar7 = (ushort *)heap_alloc_2(iVar2 * 2);
   pbVar8 = (byte *)read_nested_pointer_field(param_2,2);
   pvVar9 = (void *)read_byte_from_table_104e1efa(param_2,2);
@@ -67,7 +67,7 @@ void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
     iVar1 = iVar1 + -1;
     (puVar4 + 1)[iVar1] = *(uint8_t *)(iVar1 + (int)puVar7);
   }
-  heap_free_2((int)puVar7);
+  heap_free_2((void *)puVar7);
   puVar7 = (ushort *)heap_alloc_2(10);
   pbVar8 = (byte *)heap_alloc_2(6);
   heap_alloc_one_byte_1045926e((int)&uStack_9);
@@ -80,8 +80,8 @@ void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
     puVar5[iVar1] = *(uint8_t *)(iVar2 + (int)puVar7);
     iVar1 = iVar2;
   } while (iVar2 != 0);
-  heap_free_2((int)pbVar8);
-  heap_free_2((int)puVar7);
+  heap_free_2((void *)pbVar8);
+  heap_free_2((void *)puVar7);
   puRam80010a40 = puVar3;
   puRam80010a44 = puVar4;
   puRam80010a48 = puVar5;

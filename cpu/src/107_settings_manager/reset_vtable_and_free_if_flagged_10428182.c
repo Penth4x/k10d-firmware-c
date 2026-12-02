@@ -19,7 +19,7 @@ void reset_vtable_and_free_if_flagged_10428182(uint32_t *param_1,uint param_2)
 
 {
   if ((param_1 != (uint32_t *)0x0) && (*param_1 = (uint32_t)&DAT_1059e478/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((int)param_1);
+    heap_free((void *)param_1);
   }
   return;
 }

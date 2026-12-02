@@ -21,7 +21,7 @@ void cls_105576e0_delete(cls_105576e0 *param_1,uint param_2)
     cls_10558b34_delete((cls_10558b34 *)&param_1->field_0x18,2);
     cls_10557c88_delete((cls_10557c88 *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

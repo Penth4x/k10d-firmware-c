@@ -18,7 +18,7 @@ uint32_t call_helper_on_flag_match(int param_1,int param_2,int param_3)
 
 {
   if ((param_2 == 0x1090001) && (param_3 != 0)) {
-    set_object_flag_at_offset_0x60((void *)(*(uint32_t *)(param_1 + 0x30)),1);
+    set_object_flag_at_offset_0x60((char *)(*(uint32_t *)(param_1 + 0x30)),1);
   }
   return 0;
 }

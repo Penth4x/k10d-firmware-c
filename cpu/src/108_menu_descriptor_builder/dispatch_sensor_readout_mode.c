@@ -144,7 +144,7 @@ LAB_1042a008:
   case 7:
     set_struct_field_at_offset_4(param_3,2);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x18),1);
-    iVar3 = forward_three_args_to_helper_1045e82c(*(int *)(param_1 + 0xc),(void *)(param_1 + 8),0x18);
+    iVar3 = forward_three_args_to_helper_1045e82c(*(int *)(param_1 + 0xc),(char *)(param_1 + 8),0x18);
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x18),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
       cls_105a70ec_new(auStack_18);

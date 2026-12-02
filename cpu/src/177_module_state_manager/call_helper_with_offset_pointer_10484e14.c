@@ -18,6 +18,6 @@
 void call_helper_with_offset_pointer_10484e14(int param_1,int param_2)
 
 {
-  compute_struct_field_offset_1042853e((void *)(param_1 + 0x14),param_2);
+  compute_struct_field_offset_1042853e((char *)(param_1 + 0x14),param_2);
   return;
 }

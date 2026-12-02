@@ -21,14 +21,14 @@ void cls_105b44b4_delete(cls_105b44b4 *param_1,uint param_2)
     piVar1 = (int *)((uintptr_t)(param_1->field47_0x48));
     if ((uint32_t)(piVar1) != param_1->field_0x4c) {
       do {
-        heap_free(*piVar1);
+        heap_free((void *)*piVar1);
         piVar1 = piVar1 + 1;
       } while ((uint32_t)(piVar1) != param_1->field_0x4c);
     }
     cls_105a5c2c_delete((cls_105a5c2c *)&param_1->field47_0x48,2);
     cls_105b48dc_delete((cls_105b48dc *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

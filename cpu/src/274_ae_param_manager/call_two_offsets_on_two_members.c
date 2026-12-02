@@ -15,7 +15,7 @@
 void call_two_offsets_on_two_members(cls_105d6450 *param_1)
 
 {
-  kernel_diag_taskstack((void *)(param_1->field_0x4 + 0x14));
-  kernel_diag_taskstack((void *)(param_1->field_0xc + 0xc));
+  kernel_diag_taskstack((char *)(param_1->field_0x4 + 0x14));
+  kernel_diag_taskstack((char *)(param_1->field_0xc + 0xc));
   return;
 }

@@ -33,7 +33,7 @@ cls_105579a8 * initialize_object_with_timeout(cls_105579a8 *obj)
   }
   else {
     singleton_ptr = get_or_create_singleton_object_1036c796();
-    obj = (cls_105579a8 *)read_array_element_bounded(singleton_ptr, 1);
+    obj = (cls_105579a8 *)read_array_element_bounded((uint32_t *)singleton_ptr, 1);
   }
   return obj;
 }

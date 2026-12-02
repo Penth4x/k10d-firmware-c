@@ -17,6 +17,6 @@
 void forward_call_with_offset_pointer_10484e3c(int param_1,int param_2,void *param_3,int param_4,int param_5)
 
 {
-  copy_structured_field_array((void *)(param_1 + 0x14),param_2,param_3,param_4,param_5);
+  copy_structured_field_array((char *)(param_1 + 0x14),param_2,param_3,param_4,param_5);
   return;
 }

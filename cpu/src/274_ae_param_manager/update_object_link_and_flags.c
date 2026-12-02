@@ -37,7 +37,7 @@ void update_object_link_and_flags(int param_1,int param_2)
           release_buffer_slot_by_index(param_1,*(int *)(param_1 + 700),uVar2);
           iVar1 = iVar1 + 2;
         } while (iVar1 < 0x20);
-        zero_initialize_struct_fields((void *)(param_1 + 0x2b8));
+        zero_initialize_struct_fields((char *)(param_1 + 0x2b8));
       }
       else {
         iterate_and_release_entry_list(param_1);

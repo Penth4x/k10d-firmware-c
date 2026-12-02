@@ -33,7 +33,7 @@ void copy_buffer_to_new_heap_block(int param_1,int param_2)
       iVar1 = iVar1 + -1;
     }
     copy_bytes_to_struct_field(param_2,pvVar3,*(uint32_t *)(param_2 + 4));
-    heap_free_2((int)pvVar3);
+    heap_free_2((void *)pvVar3);
   }
   return;
 }

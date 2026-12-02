@@ -62,7 +62,7 @@ bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
       sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x12),(byte *)(0x105a96f8/*ROM*/),(uint16_t)(*(uint16_t *)(puVar3 + 2)), (uint16_t)(*(uint16_t *)(puVar3 + 6)));
       bVar5 = false;
       if (bVar4) {
-        iVar1 = cpucom_wait_line_clear((void *)(*(uint32_t *)(param_1 + 0x38)),(int)(5000));
+        iVar1 = cpucom_wait_line_clear((char *)(*(uint32_t *)(param_1 + 0x38)),(int)(5000));
         bVar5 = iVar1 == 0;
         *(uint16_t *)(puVar3 + 2) = 3;
         *(uint16_t *)(puVar3 + 6) = 0xff;

@@ -23,7 +23,7 @@ void register_cpucom_cmd_pairs(void *param_1)
   int iVar2;
   
   init_object_with_buffer(param_1);
-  forward_three_args_to_helper_10459d64((void *)((int)param_1 + 0x48),1,0x1f);
+  forward_three_args_to_helper_10459d64((char *)((int)param_1 + 0x48),1,0x1f);
   iVar2 = 2;
   iVar1 = 0;
   do {

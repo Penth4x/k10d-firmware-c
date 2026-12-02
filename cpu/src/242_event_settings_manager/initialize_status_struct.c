@@ -29,7 +29,7 @@ uint32_t initialize_status_struct(int param_1, uint32_t param_x1)
   (*(code *)0x104836de/*ROM*/)();
   uVar2 = (*(code *)0x10520adc/*ROM*/)();
   *(uint32_t *)(param_1 + 0x1c) = uVar2;
-  wait_flg_obj((void *)(param_1 + 0x10),0);
+  wait_flg_obj((char *)(param_1 + 0x10),0);
   iVar1 = initialize_singleton_object_1045d6a0();
   *(uint32_t *)(param_1 + 0x18) = *(uint32_t *)(iVar1 + 8);
   return 1;

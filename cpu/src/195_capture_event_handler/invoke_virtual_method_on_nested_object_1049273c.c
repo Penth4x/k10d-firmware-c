@@ -26,7 +26,7 @@ uint32_t invoke_virtual_method_on_nested_object_1049273c(void *param_1)
                         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[9].adj + iVar1), iVar1 != 0)) {
     iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
     (((vtbl_entry*)(iVar1))[10].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[10].adj);
-    dispatch_two_param_operations((void*)(*(uint32_t *)((int)param_1 + 0x14)),0);
+    dispatch_two_param_operations((char *)(*(uint32_t *)((int)param_1 + 0x14)),0);
   }
   return 1;
 }

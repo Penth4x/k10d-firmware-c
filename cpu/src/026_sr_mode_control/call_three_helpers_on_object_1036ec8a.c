@@ -17,8 +17,8 @@
 void call_three_helpers_on_object_1036ec8a(cls_10557f3c *obj)
 
 {
-  set_flag_and_call_two_helpers_1037030c((int)obj);
+  set_flag_and_call_two_helpers_1037030c((void *)obj);
   dispatch_event_with_state_check_1036f384(obj, 0);
-  empty_stub_1036f304((int)obj);
+  empty_stub_1036f304((void *)obj);
   return;
 }

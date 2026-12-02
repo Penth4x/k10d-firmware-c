@@ -37,7 +37,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
   
   piVar10 = (int *)auStack_30;
   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xe4) + 0x2c));
-  uVar4 = read_struct_field_at_offset_4((void *)(*(int *)(param_1 + 0xe4) + 0x2c));
+  uVar4 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xe4) + 0x2c));
   alloc_two_word_pair_1045c3dc(auStack_10,uVar3 & 0xffff,uVar4 & 0xffff);
   iVar6 = *(int *)(param_1 + 0xbc);
   if (*(int *)(param_1 + 0xcc) == 5) {

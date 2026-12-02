@@ -39,10 +39,10 @@ uint32_t ch2_buffer_xfer(int param_1,void *param_2,uint32_t param_3)
     uVar2 = spi_read_byte(*(void **)(param_1 + 0x30));
     *(uint8_t *)(iVar1 + -1) = uVar2;
     pvVar3 = *(void **)(param_1 + 0x30);
-    uVar2 = fetch_and_increment_pointer((void *)(param_1 + 0x24));
+    uVar2 = fetch_and_increment_pointer((char *)(param_1 + 0x24));
     spi_write_byte(pvVar3,uVar2);
     spi_start_xfer(*(void **)(param_1 + 0x30));
-    iVar1 = check_buffer_length_within_limit((void *)(param_1 + 0x24));
+    iVar1 = check_buffer_length_within_limit((char *)(param_1 + 0x24));
   }
   iVar1 = check_status_bit_0x800(*(uint32_t *)(param_1 + 0x30));
   while (iVar1 == 0) {

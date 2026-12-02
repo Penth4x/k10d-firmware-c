@@ -71,7 +71,7 @@ cls_10557ba8 * dispatch_three_param_sequence(cls_10557ba8 *obj)
     singleton_ptr = get_or_create_singleton_object_1036c796();
     array_index = 1;
 LAB_1036aad8:
-    obj = (cls_10557ba8 *)read_array_element_bounded(singleton_ptr, array_index);
+    obj = (cls_10557ba8 *)read_array_element_bounded((void *)singleton_ptr, array_index);
   }
   return obj;
 }

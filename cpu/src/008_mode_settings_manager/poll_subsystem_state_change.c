@@ -58,7 +58,7 @@ int poll_subsystem_state_change(cls_105b9458 *mode_obj)
     else {
       state_offset = 0;
     }
-    dispatch_event_and_return_offset(mode_obj, (void *)((int)mode_obj + 0x68), state_offset);
+    dispatch_event_and_return_offset(mode_obj, (char *)((int)mode_obj + 0x68), state_offset);
     state_ptr = *(void **)((int)mode_obj + 0x68);
     if (state_ptr == 0) break;
     current_state_lo = *(ushort *)((int)state_ptr + 4);

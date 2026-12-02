@@ -36,7 +36,7 @@ int lookup_entry_in_table(int param_1,uint param_2)
       if (*(char *)(param_1 + 0x1e) != '\0') {
         iVar5 = iVar3;
       }
-      cVar2 = read_byte_at_offset_1051ed64((void *)(param_1 + 0x2c4c + iVar1),iVar5);
+      cVar2 = read_byte_at_offset_1051ed64((char *)(param_1 + 0x2c4c + iVar1),iVar5);
       if (cVar2 != '\0') {
         iStack_1c = find_first_active_entry((param_2 & 0xffff) * 0xb34 + param_1 + 0x2c4c,iVar5);
         break;

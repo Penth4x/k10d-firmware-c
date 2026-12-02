@@ -98,7 +98,7 @@ void allocate_and_init_buffer_struct_104f711e(int param_1, int param_2, uint32_t
     _cfg_5c.uStack_c = 0;
     _cfg_5c.pvStack_50 = pvVar3;
     eventflag_clr_flg(puVar5,1);
-    build_and_send_param_struct_10505a10((int)(*(uint32_t *)(param_1 + 0x28)),(int)(0),(void *)(param_1 + 4),(int *)(&_cfg_5c.uStack_5c));
+    build_and_send_param_struct_10505a10((int)(*(uint32_t *)(param_1 + 0x28)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_5c.uStack_5c));
     eventflag_wai_flg(puVar5,1,&_cfg_5c.uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar5,1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),0);
@@ -113,7 +113,7 @@ void allocate_and_init_buffer_struct_104f711e(int param_1, int param_2, uint32_t
     _cfg_5c.uStack_16 = *(uint16_t *)(param_2 + 0x14);
     _cfg_5c.pvStack_24 = pvVar3;
     eventflag_clr_flg(puVar5,1);
-    imgp_c_program_and_start_104fe5ce((int)(*(uint32_t *)(param_1 + 0x24)),(void *)(param_1 + 4),(uint32_t *)(&_cfg_5c.pvStack_24));
+    imgp_c_program_and_start_104fe5ce((int)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(uint32_t *)(&_cfg_5c.pvStack_24));
     eventflag_wai_flg(puVar5,1,&_cfg_5c.uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar5,1);
     imgp_a_stop_and_reset(*(uint32_t *)(param_1 + 0x24));

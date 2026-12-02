@@ -33,9 +33,9 @@ void test_item_handler_5_focus_corr_init(void)
                        exposure_cfg_loader called with mode=6 instead of mode=0/2/3/4. Same vtable
                        dispatch, same frame geometry calc, same sensor config reads.\nParams: r8 =
                        state object (caller_r8).\nReturns: void. */
-  test_mode_state_reset((void *)(caller_r8 + 0x148));
+  test_mode_state_reset((char *)(caller_r8 + 0x148));
   uVar1 = test_mode_config_singleton();
-  exposure_cfg_loader(uVar1,(void *)(caller_r8 + 0x148),6);
+  exposure_cfg_loader(uVar1,(char *)(caller_r8 + 0x148),6);
   *(uint8_t *)(caller_r8 + 0x654) = *(uint8_t *)(caller_r8 + 0x6b8);
   *(uint8_t *)(caller_r8 + 0x28) = caller_r9;
   *(uint8_t *)(caller_r8 + 0x29) = caller_r9;

@@ -60,7 +60,7 @@ void toggle_state_machine(void *param_1,int param_2)
       clear_gpio_pin_bits(*(void **)((int)param_1 + 100));
       call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),1);
       call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),0);
-      call_helper_with_two_twos((void *)(*(uint32_t *)((int)param_1 + 100)));
+      call_helper_with_two_twos((char *)(*(uint32_t *)((int)param_1 + 100)));
       apply_range_swap_if_inverted(*(void **)((int)param_1 + 100),0,0x457,0x30a);
       puVar2 = (uint32_t *)((int)param_1 + 0x74);
       eventflag_clr_flg(puVar2,1);
@@ -80,7 +80,7 @@ void toggle_state_machine(void *param_1,int param_2)
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[5].fn)(*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[5].adj);
       call_single_helper_1043ed1e(*(uint32_t *)((int)param_1 + 100));
-      call_helper_with_zero_and_two_1043ed7c((void *)(*(uint32_t *)((int)param_1 + 100)));
+      call_helper_with_zero_and_two_1043ed7c((char *)(*(uint32_t *)((int)param_1 + 100)));
       call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),0);
       call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),1);
     }

@@ -159,7 +159,7 @@ code_r0x1050b9be:
         }
         puVar7 = (uint32_t *)(param_1 + 0x68);
         eventflag_clr_flg(puVar7,0x10000);
-        reg_framework_send(*(int *)(param_1 + 0x30) + 8, (void *)(iVar9 + 8), 0x2);
+        reg_framework_send(*(int *)(param_1 + 0x30) + 8, (char *)(iVar9 + 8), 0x2);
         eventflag_wai_flg(puVar7,0x10000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
         eventflag_clr_flg(puVar7,0x10000);
         cVar3 = '\x01';

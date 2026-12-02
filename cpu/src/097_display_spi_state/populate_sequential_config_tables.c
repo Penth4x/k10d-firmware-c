@@ -169,7 +169,7 @@ void populate_sequential_config_tables(int param_1)
     write_two_words_to_struct_10513bca(pvVar3,0x17,0x14,0);
     iVar2 = 0x18;
   }
-  write_two_words_to_struct_10513bca((void *)(param_1 + 800),iVar2,0x13,0);
+  write_two_words_to_struct_10513bca((char *)(param_1 + 800),iVar2,0x13,0);
   pvVar3 = (void *)(param_1 + 0x462);
   *(uint16_t *)(param_1 + 0x5a2) = 1;
   write_two_words_to_struct_10513bca(pvVar3,0,2,1);
@@ -616,7 +616,7 @@ void populate_sequential_config_tables(int param_1)
   write_two_words_to_struct_10513bca(pvVar3,0xb,0x14,0);
   write_two_words_to_struct_10513bca(pvVar3,0xc,0x13,0);
   *(uint16_t *)(param_1 + 0x14ba) = 1;
-  write_two_words_to_struct_10513bca((void *)(param_1 + 0x137a),0,0x14,0);
-  write_two_words_to_struct_10513bca((void *)(param_1 + 0x137a),1,0x13,0);
+  write_two_words_to_struct_10513bca((char *)(param_1 + 0x137a),0,0x14,0);
+  write_two_words_to_struct_10513bca((char *)(param_1 + 0x137a),1,0x13,0);
   return;
 }

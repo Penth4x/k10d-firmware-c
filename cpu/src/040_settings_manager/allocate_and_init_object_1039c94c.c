@@ -23,7 +23,7 @@ int allocate_and_init_object_1039c94c(int param_1,int param_2,void *param_3,shor
   void *pvVar2;
   
   pvVar2 = (void *)((param_5 + -1) * 0x18 + 0x18U & 0xffff);
-  pvVar1 = (void *)app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20),(void *)(uint32_t)param_4);
+  pvVar1 = (void *)app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(char *)((param_4 + -1) * 0x18 + 0x20),(void *)(uint32_t)param_4);
   if (param_6 != 0) {
     call_helper_and_set_flag_104b7726(pvVar1,param_7 * 0x18, (uint32_t)param_3);
   }

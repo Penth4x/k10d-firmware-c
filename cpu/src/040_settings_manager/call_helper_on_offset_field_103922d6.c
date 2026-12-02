@@ -16,6 +16,6 @@
 void call_helper_on_offset_field_103922d6(void *param_1)
 
 {
-  decrement_short_and_dispatch((void *)((int)param_1 + 0xc));
+  decrement_short_and_dispatch((char *)((int)param_1 + 0xc));
   return;
 }

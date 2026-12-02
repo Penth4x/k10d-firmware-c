@@ -10,7 +10,7 @@ void call_subroutine_if_flag_set_103922fe(void *param_1)
 
 {
   if (*(char *)((int)param_1 + 0x88) != '\0') {
-    toggle_flag_and_update_two_fields_10397cee((void *)((int)param_1 + 0xc));
+    toggle_flag_and_update_two_fields_10397cee((char *)((int)param_1 + 0xc));
   }
   return;
 }

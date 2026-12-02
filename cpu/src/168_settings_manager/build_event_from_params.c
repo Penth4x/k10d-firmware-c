@@ -41,7 +41,7 @@ build_event_from_params(int param_1,uint16_t *param_2,uint32_t param_3,ushort *p
   uStack_14 = (uint16_t)param_5[0x67];
   uStack_1c = param_3;
   copy_eight_bytes_1045c584(auStack_12,(uint16_t *)(param_5 + 0x6a));
-  copy_null_terminated_string(auStack_6c,(void *)(*param_5 + 0x19));
+  copy_null_terminated_string(auStack_6c,(char *)(*param_5 + 0x19));
   _cfg_70.uStack_70 = *param_4;
   if (99 < _cfg_70.uStack_70) {
     _cfg_70.uStack_70 = 0;

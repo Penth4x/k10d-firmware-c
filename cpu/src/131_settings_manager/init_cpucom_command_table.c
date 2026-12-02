@@ -15,7 +15,7 @@ uint32_t init_cpucom_command_table(void *param_1)
   int iVar4;
   
   init_object_with_buffer(param_1);
-  forward_three_args_to_helper_10459d64((void *)((int)param_1 + 0xa4),1,0x1f);
+  forward_three_args_to_helper_10459d64((char *)((int)param_1 + 0xa4),1,0x1f);
   iVar4 = 4;
   iVar3 = 0;
   do {

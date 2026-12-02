@@ -20,7 +20,7 @@ void cls_105a6a14_delete(uint32_t *param_1,uint param_2)
     cls_105a2be0_delete(param_1 + 0x29,2);
     cls_105a7bf0_delete(param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

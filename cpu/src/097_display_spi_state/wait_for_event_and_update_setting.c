@@ -27,14 +27,14 @@ void wait_for_event_and_update_setting(int param_1)
   *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;
   set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
   check_kernel_call_success_10459fea(0xfa);
-  process_entry_list_until_sentinel((int)(*(uint32_t *)(param_1 + 0x50)),(void *)(*(uint32_t *)(param_1 + 0x14f8)));
+  process_entry_list_until_sentinel((int)(*(uint32_t *)(param_1 + 0x50)),(char *)(*(uint32_t *)(param_1 + 0x14f8)));
   while( true ) {
     iVar1 = (uintptr_t)(alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x54),param_1 + 0x40));
     *(int *)(param_1 + 0x84) = iVar1;
     if (iVar1 != 0) break;
     check_kernel_call_success_10459fea(0xa);
   }
-  set_object_field_0x20(*(int *)(param_1 + 0x84),(void *)(param_1 + 0x137a));
+  set_object_field_0x20(*(int *)(param_1 + 0x84),(char *)(param_1 + 0x137a));
   call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50));
   check_kernel_call_success_10459fea(0xfa);
   *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;

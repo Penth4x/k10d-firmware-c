@@ -51,7 +51,7 @@ int clone_object_with_sem_guard(int param_1,void *param_2)
     if ((iVar4 == 0) && (pcVar2 != (cls_1059f170 *)0x0)) {
       cls_1059f170_destructor(pcVar2 + 1,2);
       cls_1059f170_destructor(pcVar2,2);
-      heap_free((int)pcVar2);
+      heap_free((void *)pcVar2);
     }
   }
   return iVar1;

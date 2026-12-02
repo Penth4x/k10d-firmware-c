@@ -23,7 +23,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
   
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((void*)(*(uint32_t *)(param_1 + 0x18)),1);
+  iVar3 = read_virtual_property_field((char *)(*(uint32_t *)(param_1 + 0x18)),1);
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;
@@ -53,7 +53,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
       uVar4 = 0;
     }
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),1);
-    iVar5 = send_cpucom_command_1045cfdc((void*)(*(uint32_t *)(param_1 + 0x1c)),(void*)(param_1 + 8),1,uVar4);
+    iVar5 = send_cpucom_command_1045cfdc((char *)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 8),1,uVar4);
     iVar3 = 0;
     if (iVar5 == 0) {
       iVar3 = 0x82;
@@ -78,7 +78,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     }
     break;
   case 5:
-    iVar3 = read_virtual_property_field((void*)(*(uint32_t *)(param_1 + 0x18)),2);
+    iVar3 = read_virtual_property_field((char *)(*(uint32_t *)(param_1 + 0x18)),2);
     if ((iVar3 == 0) && (iVar3 = read_virtual_property_field((void*)(*(uint32_t *)(param_1 + 0x18)),0), iVar3 == 2)) {
       iVar3 = **(int **)(param_1 + 0x28);
       iVar3 = (((vtbl_entry*)(iVar3))[8].fn)
@@ -109,8 +109,8 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     break;
   case 7:
     set_struct_field_at_offset_4(param_3,0);
-    eventflag_clr_flg((void*)(param_1 + 0x2c),1);
-    iVar3 = send_cpucom_command_sequence_1046132a((void*)(*(uint32_t *)(param_1 + 0x14)),(void*)(param_1 + 8));
+    eventflag_clr_flg((char *)(param_1 + 0x2c),1);
+    iVar3 = send_cpucom_command_sequence_1046132a((char *)(*(uint32_t *)(param_1 + 0x14)),(char *)(param_1 + 8));
     iVar5 = 0;
     if (iVar3 == 0) {
       iVar5 = 0x82;
@@ -205,10 +205,10 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     break;
   case 0x13:
     set_struct_field_at_offset_4(param_3,0);
-    eventflag_clr_flg((void*)(param_1 + 0x2c),2);
+    eventflag_clr_flg((char *)(param_1 + 0x2c),2);
     uVar4 = *(uint32_t *)(param_1 + 0x14);
     iVar3 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar3 = send_cpucom_command_sequence_10461b02((void*)(uVar4),(void*)(param_1 + 8),iVar3 != 0);
+    iVar3 = send_cpucom_command_sequence_10461b02((void*)(uVar4),(char *)(param_1 + 8),iVar3 != 0);
     iVar5 = 0;
     if (iVar3 == 0) {
       iVar5 = 0x82;

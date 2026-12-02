@@ -41,9 +41,9 @@ void dispatch_state_based_on_setting(int *param_1)
   }
   call_two_helpers_with_byte(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),
                (uint)*(byte *)((int)param_1 + 0x22),cVar3 != '\0');
-  bVar6 = read_byte_at_offset_5((void *)((int)param_1 + 0x2a));
+  bVar6 = read_byte_at_offset_5((char *)((int)param_1 + 0x2a));
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar6;
-  bVar6 = read_byte_at_offset_six((void *)((int)param_1 + 0x2a));
+  bVar6 = read_byte_at_offset_six((char *)((int)param_1 + 0x2a));
   *(ushort *)(param_1 + 10) = (ushort)bVar6;
   iVar4 = setting_get(param_1[2],0xa4);
   *(char *)((int)param_1 + 0x25) = (char)iVar4;

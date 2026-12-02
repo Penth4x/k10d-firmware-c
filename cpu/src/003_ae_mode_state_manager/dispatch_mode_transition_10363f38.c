@@ -25,7 +25,7 @@ void dispatch_mode_transition_10363f38(cls_105575b0 *mode_mgr)
   }
   mode_id = mode_mgr->field_0x208;
   if (mode_id == 0) {
-    read_two_words_from_buffer((int)mode_mgr);
+    read_two_words_from_buffer((void *)mode_mgr);
   }
   else if (mode_id == 1) {
     vtbl_ptr = *(int *)mode_mgr->field_0x70;

@@ -26,7 +26,7 @@ uint32_t compute_three_values_from_object(int param_1)
   uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
-  bVar4 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar4 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   uVar5 = 0;
   if (bVar4) {
     cls_105a6d8c_new(acStack_24);

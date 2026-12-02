@@ -20,7 +20,7 @@ void init_two_pointers_via_helper(void *param_1,uint8_t param_2)
 {
   *(uint32_t *)((int)param_1 + 0x1c) = 0;
   *(uint32_t *)((int)param_1 + 0x20) = 0;
-  lookup_table_entry_by_index_104e31de(*(uint32_t *)((int)param_1 + 0xc),0x1008,(void *)((int)param_1 + 0x1c),(void *)((int)param_1 + 0x20));
+  lookup_table_entry_by_index_104e31de(*(uint32_t *)((int)param_1 + 0xc),0x1008,(char *)((int)param_1 + 0x1c),(char *)((int)param_1 + 0x20));
   if (*(int *)((int)param_1 + 0x1c) != 0) {
     DAT_8001090c/*SDRAM*/ = param_2;
   }

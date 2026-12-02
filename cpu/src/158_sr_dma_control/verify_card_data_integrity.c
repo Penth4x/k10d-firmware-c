@@ -153,12 +153,12 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
               puVar9 = puVar10;
             } while ((int)pvVar12 < (int)pvVar6 / 2);
           }
-          heap_free_2(iVar7);
+          heap_free_2((cls_105c0074 *)iVar7);
         }
-        heap_free_2(iVar4);
+        heap_free_2((cls_105c0074 *)iVar4);
         reset_subobject_at_offset_0x2c_104706b2(param_1);
       }
-      heap_free_2((int)puVar5);
+      heap_free_2((void *)puVar5);
       if ((uStack_9c != 0) && (param_3 != 0)) {
         *(uint16_t *)((int)puVar16 + 2) = 0;
         *(uint16_t *)((int)puVar16 + 6) = 0xff;

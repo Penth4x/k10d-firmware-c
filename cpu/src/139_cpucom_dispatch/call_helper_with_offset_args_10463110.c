@@ -22,6 +22,6 @@ void call_helper_with_offset_args_10463110(int *param_1,uint32_t param_2)
   uint32_t uStack_4;
   
   uStack_4 = param_2;
-  issue_indexed_command_and_wait(param_1,param_1 + 1,0x28,(void *)((int)&uStack_4 + 3),0);
+  issue_indexed_command_and_wait(param_1,param_1 + 1,0x28,(char *)((int)&uStack_4 + 3),0);
   return;
 }

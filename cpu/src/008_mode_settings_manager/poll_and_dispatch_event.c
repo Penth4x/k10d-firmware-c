@@ -46,7 +46,7 @@ int poll_and_dispatch_event(cls_105b9458 *ctx)
     else {
       dispatch_param = 0;
     }
-    dispatch_event_and_return_offset(ctx,(void *)((int)ctx + 0x68),dispatch_param);
+    dispatch_event_and_return_offset(ctx,(char *)((int)ctx + 0x68),dispatch_param);
     event = *(void **)((int)ctx + 0x68);
     if (event == 0) break;
     sram_result = (uint)*(ushort *)((int)event + 4);

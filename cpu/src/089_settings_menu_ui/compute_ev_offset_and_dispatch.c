@@ -47,9 +47,9 @@ void compute_ev_offset_and_dispatch(int *param_1)
   pvVar12 = (void *)(uint)bVar14;
   call_two_helpers_with_byte(*(uint32_t *)(iVar6 + 4),(uint16_t *)((int)param_1 + 0x2e),
                (uint)*(byte *)((int)param_1 + 0x22),bVar14);
-  bVar10 = read_byte_at_offset_5((void *)((int)param_1 + 0x2e));
+  bVar10 = read_byte_at_offset_5((char *)((int)param_1 + 0x2e));
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar10;
-  bVar10 = read_byte_at_offset_six((void *)((int)param_1 + 0x2e));
+  bVar10 = read_byte_at_offset_six((char *)((int)param_1 + 0x2e));
   *(ushort *)(param_1 + 10) = (ushort)bVar10;
   iVar6 = setting_get(param_1[2],0xa4);
   *(char *)((int)param_1 + 0x25) = (char)iVar6;
@@ -213,7 +213,7 @@ void compute_ev_offset_and_dispatch(int *param_1)
   else {
     pcVar11 = (char *)0x10597db0/*ROM*/;
   }
-  format_string_to_buffer_10545140(abStack_19,pcVar11,(void *)(uint)*(ushort *)((int)param_1 + 0x2a),pvVar12);
+  format_string_to_buffer_10545140(abStack_19,pcVar11,(char *)(uint)*(ushort *)((int)param_1 + 0x2a),pvVar12);
   glyph_draw(pvVar9,abStack_19);
   uVar7 = menu_item_register(*param_1);
   menu_list_build((int *)(uVar7),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));

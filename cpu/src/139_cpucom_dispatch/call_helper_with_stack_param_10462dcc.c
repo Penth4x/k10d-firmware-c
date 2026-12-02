@@ -21,6 +21,6 @@ int call_helper_with_stack_param_10462dcc(int *param_1,uint32_t param_2)
   uint32_t uStack_4;
   
   uStack_4 = param_2;
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0xc,(void *)((int)&uStack_4 + 3),0);
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0xc,(char *)((int)&uStack_4 + 3),0);
   return iVar1;
 }

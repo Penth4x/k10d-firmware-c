@@ -58,7 +58,7 @@ uint32_t parse_and_store_exposure_params(cls_105c1150 *param_1,int param_2)
       iVar2 = iVar6;
     } while (iVar6 != 0);
     copy_eight_bytes_1045c584(auStack_20,(uint16_t *)((int)auStack_19 + 1U));
-    free_heap_if_flag_set_1045c56c((void *)((int)auStack_19 + 1U),2);
+    free_heap_if_flag_set_1045c56c((char *)((int)auStack_19 + 1U),2);
     uVar3 = read_first_word_1045c66c(auStack_20);
     *(uint16_t *)(param_2 + 0x2aa) = uVar3;
     bVar4 = read_byte_at_offset_two(auStack_20);

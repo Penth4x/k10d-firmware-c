@@ -61,13 +61,13 @@ void screen_mgr_render(int param_1)
     iVar16 = iVar16 + -1;
     *(uint8_t *)(iVar16 + param_1 + 0xfc) = *(uint8_t *)(iVar16 + param_1 + 0xe0);
   } while (iVar16 != 0);
-  copy_status_block_bytes(*(int *)(param_1 + 0xb8),(void *)(param_1 + 0xdc));
+  copy_status_block_bytes(*(int *)(param_1 + 0xb8),(char *)(param_1 + 0xdc));
   iVar16 = 0x45;
   do {
     iVar16 = iVar16 + -1;
     *(uint8_t *)(iVar16 + param_1 + 0x164) = *(uint8_t *)(iVar16 + param_1 + 0x118);
   } while (iVar16 != 0);
-  copy_0x45_byte_block(*(int *)(param_1 + 0xb8),(void *)(param_1 + 0x114));
+  copy_0x45_byte_block(*(int *)(param_1 + 0xb8),(char *)(param_1 + 0x114));
   (((vtbl_entry*)(*piVar14))[4].fn)((int)((vtbl_entry*)(*piVar14))[4].adj + (int)piVar14,abStack_20);
   (((vtbl_entry*)(*(int *)(param_1 + 0xcc)))[4].fn)
             ((int)piVar14 + ((vtbl_entry*)(*(int *)(param_1 + 0xcc)))[4].adj + 0x10,abStack_17);

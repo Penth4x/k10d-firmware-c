@@ -81,7 +81,7 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
     iStack_60 = 0;
     iStack_64 = 0x840000;
   }
-  bVar3 = call_helper_with_temp_object((int)param_1,(void *)(iVar6 + (int)param_1),&iStack_c);
+  bVar3 = call_helper_with_temp_object((int)param_1,(char *)(iVar6 + (int)param_1),&iStack_c);
   if ((bVar3) &&
      (iVar7 = **(int **)((int)param_1 + 0x248),
      iVar6 = (((vtbl_entry*)(iVar7))[5].fn)

@@ -20,10 +20,10 @@ void release_object_and_free_heap(void *param_1,uint param_2)
 {
   if (param_1 != 0) {
     if ((*(int *)((int)param_1 + 0xc) != 0) && (*(int *)((int)param_1 + 4) != 0)) {
-      heap_free_2(*(int *)((int)param_1 + 4));
+      heap_free_2((cls_105c0074 *)*(int *)((int)param_1 + 4));
     }
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

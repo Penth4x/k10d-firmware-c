@@ -25,12 +25,12 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   void *table_base;
 
   send_mailbox_message((int *)((int)obj + 0x64));
-  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x6c), 2, 2);
-  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x74), 1, 1);
-  wait_flg_obj((void *)((int)obj + 0x7c), 0);
-  wait_flg_obj((void *)((int)obj + 0x84), 0);
+  forward_three_args_to_helper_10459edc((char *)((int)obj + 0x6c), 2, 2);
+  forward_three_args_to_helper_10459edc((char *)((int)obj + 0x74), 1, 1);
+  wait_flg_obj((char *)((int)obj + 0x7c), 0);
+  wait_flg_obj((char *)((int)obj + 0x84), 0);
   alloc_pool_and_init_task((int *)((int)obj + 8), 10, 0x2000, 4);
-  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x44), 1, 1);
+  forward_three_args_to_helper_10459edc((char *)((int)obj + 0x44), 1, 1);
   heap_ptr = heap_alloc((void *)0x40);
   if (heap_ptr == 0) {
     heap_ptr = 0;
@@ -39,7 +39,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
     cls_105a8a1c_new((cls_105a8a1c *)heap_ptr);
   }
   *(int *)((int)obj + 0x98) = heap_ptr;
-  forward_three_args_to_helper_10459edc((void *)((int)obj + 0x90), 1, 1);
+  forward_three_args_to_helper_10459edc((char *)((int)obj + 0x90), 1, 1);
   create_kernel_object((int *)((int)obj + 0x24));
   table_base = *(void **)(initialize_singleton_object_1045d6a0() + 0x1c);
   allocate_free_slot_in_table_1045e7f2(table_base, 9, (int)obj + 4);

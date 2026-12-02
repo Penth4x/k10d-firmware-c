@@ -27,14 +27,14 @@ int send_command_with_timeout_104b87e8(int param_1,uint param_2)
   uintptr_t sp;
   uint8_t uStack_9;
   
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar4 = 0;
   if (bVar3) {
     uVar1 = get_or_init_heap_block();
     uVar2 = clamp_byte_plus_one(uVar1,param_2 & 0xff);
     uStack_9 = (char)uVar2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = forward_with_mode_three(*(int **)(param_1 + 0x18),(void *)(param_1 + 4),0xd,&uStack_9);
+    iVar4 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0xd,&uStack_9);
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

@@ -27,8 +27,8 @@ uint32_t mode_ctrl_on_event(int param_1,int param_2,uint32_t *param_3)
   else if (param_2 < 0xa000a) {
     if (param_2 == 0x10001) {
       pvVar2 = (void *)param_3[4];
-      console_printf(&DAT_1059f180/*ROM*/,(void *)*param_3,(void *)(uint)*(byte *)(param_3 + 3),pvVar2);
-      console_printf(&DAT_1059f1b4/*ROM*/,(void *)(uint)*(byte *)(param_3 + 1),(void *)param_3[2],pvVar2);
+      console_printf(&DAT_1059f180/*ROM*/,(void *)*param_3,(char *)(uint)*(byte *)(param_3 + 3),pvVar2);
+      console_printf(&DAT_1059f1b4/*ROM*/,(char *)(uint)*(byte *)(param_3 + 1),(void *)param_3[2],pvVar2);
     }
     else if (param_2 == 0x10002) {
       /* B-15 FIX (d329): the original 0x10002 and 0x10003 cases set DIFFERENT flag bits (asm

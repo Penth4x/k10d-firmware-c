@@ -25,7 +25,7 @@ bool push_entry_to_ring_buffer(int param_1)
     *(int *)(param_1 + 0x1f0) = *(int *)(param_1 + 0x1f0) + 1;
   }
   else {
-    cmd_error_report((void *)(*(uint32_t *)(param_1 + 4)),0x90);
+    cmd_error_report((char *)(*(uint32_t *)(param_1 + 4)),0x90);
   }
   return uVar1 < 8;
 }

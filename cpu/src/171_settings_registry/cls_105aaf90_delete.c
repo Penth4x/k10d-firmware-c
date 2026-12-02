@@ -19,7 +19,7 @@ void cls_105aaf90_delete(cls_105aaf90 *param_1,uint param_2)
     initialize_object_header((cls_105aaf60 *)param_1);
     cls_105aaf60_delete((int)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

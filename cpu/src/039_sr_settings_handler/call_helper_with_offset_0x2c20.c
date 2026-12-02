@@ -16,6 +16,6 @@
 void call_helper_with_offset_0x2c20(int param_1)
 
 {
-  check_kernel_object_id_valid((void *)(param_1 + 0x2c20));
+  check_kernel_object_id_valid((char *)(param_1 + 0x2c20));
   return;
 }

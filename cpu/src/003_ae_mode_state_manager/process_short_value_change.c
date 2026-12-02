@@ -66,7 +66,7 @@ uint32_t process_short_value_change(int *obj)
     if (*(int *)((int)obj + 0x204) == 0) {
       *(int *)((int)obj + 0x208) = 0;
       (((vtbl_entry *)(*obj))[8].fn)((int)((vtbl_entry *)(*obj))[8].adj + (int)obj);
-      request_ui_sync_code_4((void *)*(int *)((int)obj + 0x70));
+      request_ui_sync_code_4((char *)*(int *)((int)obj + 0x70));
     }
     else if (*(int *)((int)obj + 0x204) == 2) {
       ret_val = read_array_element_at_offset((int)src_ptr, src_byte_u);
@@ -79,8 +79,8 @@ uint32_t process_short_value_change(int *obj)
           ret_val = 1;
         }
       }
-      set_menu_item_flags((void *)((int)obj + 0x1b4), (uint)src_byte, ret_val);
-      request_ui_sync_code_4((void *)((int)obj + 0x1b4));
+      set_menu_item_flags((char *)((int)obj + 0x1b4), (uint)src_byte, ret_val);
+      request_ui_sync_code_4((char *)((int)obj + 0x1b4));
     }
   }
   return 1;

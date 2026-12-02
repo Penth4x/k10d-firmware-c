@@ -37,7 +37,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
   puVar7 = (uint32_t *)auStack_3c;
   iVar5 = *(int *)((int)param_2 + 0x18);
   *(uint8_t *)(param_1 + 0x219) = 0;
-  cVar4 = read_byte_at_offset_104c2842((void *)((int)param_2 + 0x34),iVar5);
+  cVar4 = read_byte_at_offset_104c2842((char *)((int)param_2 + 0x34),iVar5);
   if (cVar4 == '\0') {
     *(uint8_t *)((int)param_2 + 0x210) = 0;
     iVar5 = 0;

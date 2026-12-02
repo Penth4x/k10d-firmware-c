@@ -24,7 +24,7 @@ cls_10557a18 * dispatch_mode_command_10368336(cls_10557a18 *obj, int *cmd)
   cls_10557a18 *result;
   uint32_t array_index;
 
-  update_index_from_lookup((int)obj);
+  update_index_from_lookup((void *)obj);
   cmd_code = (uint32_t)*cmd;
   result = obj;
 
@@ -80,7 +80,7 @@ cls_10557a18 * dispatch_mode_command_10368336(cls_10557a18 *obj, int *cmd)
     singleton_ptr = get_or_create_singleton_object_1036c796();
     array_index = 1;
 fetch_array_element:
-    result = (cls_10557a18 *)read_array_element_bounded(singleton_ptr, array_index);
+    result = (cls_10557a18 *)read_array_element_bounded((uint32_t *)singleton_ptr, array_index);
   }
 
 epilogue:

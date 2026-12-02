@@ -16,6 +16,6 @@
 void write_field_at_offset_0x1a(int param_1)
 
 {
-  copy_null_terminated_string((void *)(param_1 + 0x1a),(void *)pvRam8000ff44);
+  copy_null_terminated_string((char *)(param_1 + 0x1a),(void *)pvRam8000ff44);
   return;
 }

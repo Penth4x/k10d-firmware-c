@@ -23,11 +23,11 @@ uint32_t guarded_call_with_lock_104ba4c0(int param_1,uint32_t param_2,uint32_t p
   bool bVar1;
   uint32_t uVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   uVar2 = 0;
   if (bVar1) {
     copy_buffer_with_padding(param_1,param_2,*(uint32_t *)(param_1 + 0x48),param_3);
-    uVar2 = forward_to_virtual_slot_2(*(int **)(param_1 + 0x18),(void *)(param_1 + 4),*(void **)(param_1 + 0x48))
+    uVar2 = forward_to_virtual_slot_2(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),*(void **)(param_1 + 0x48))
     ;
     delete_signal_semaphore((int *)(param_1 + 0x2c));
   }

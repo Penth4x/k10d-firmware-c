@@ -9,6 +9,6 @@
 void copy_struct_field_to_offset(int param_1,void *param_2)
 
 {
-  copy_bytes_to_struct_field((int)param_2,(void *)(param_1 + 0x2c),0x14);
+  copy_bytes_to_struct_field((int)param_2,(char *)(param_1 + 0x2c),0x14);
   return;
 }

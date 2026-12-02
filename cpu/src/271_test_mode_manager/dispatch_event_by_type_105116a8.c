@@ -85,6 +85,6 @@ void dispatch_event_by_type_105116a8(int param_1,void *param_2,uint32_t param_3,
     *(uint32_t *)(*(int *)(param_1 + 0x818) + 4) = *(uint32_t *)(param_1 + 0xdc);
     **(uint32_t **)(param_1 + 0x818) = *(uint32_t *)(param_1 + 0x134);
   }
-  copy_null_terminated_string((void *)(*(int *)(param_1 + 0x818) + 8),puVar2);
+  copy_null_terminated_string((char *)(*(int *)(param_1 + 0x818) + 8),puVar2);
   return;
 }

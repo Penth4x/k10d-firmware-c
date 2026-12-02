@@ -20,9 +20,9 @@ void test_mode_capture_direct(int param_1)
 {
   uint32_t uVar1;
   
-  test_mode_state_reset((void *)(param_1 + 0x148));
+  test_mode_state_reset((char *)(param_1 + 0x148));
   uVar1 = test_mode_config_singleton();
-  exposure_cfg_loader(uVar1,(void *)(param_1 + 0x148),0);
+  exposure_cfg_loader(uVar1,(char *)(param_1 + 0x148),0);
   *(uint8_t *)(param_1 + 0x29) = 0;
   *(uint8_t *)(param_1 + 0x2f) = 0;
   (((vtbl_entry*)(*(int *)(param_1 + 0x8d4)))[47].fn)

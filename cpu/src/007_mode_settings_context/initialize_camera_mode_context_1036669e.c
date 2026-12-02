@@ -75,7 +75,7 @@ cls_105577f8 * initialize_camera_mode_context_1036669e(cls_105577f8 *param_1)
   }
   uVar3 = 0;
   dispatch_event_and_return_offset(param_1,&param_1->field_0x68,uVar2);
-  iVar4 = read_field_at_offset_100((uint32_t)(param_1));
+  iVar4 = read_field_at_offset_100((void *)(param_1));
   pvVar5 = (char*)(param_1) ->field_0x68;
   iVar1 = *(int *)((int)pvVar5 + 8);
   if (iVar4 == 0xb) {
@@ -136,14 +136,14 @@ LAB_103668ea:
   }
   if (param_1->field_0x1c == 0) {
     if (param_1->field_0x15 != '\0') {
-      iVar1 = read_field_at_offset_100((uint32_t)(param_1));
+      iVar1 = read_field_at_offset_100((void *)(param_1));
       if (iVar1 != 0xb) {
         (((vtbl_entry*)(param_1->field_0x0))[10].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[10].adj);
         uVar2 = get_or_create_singleton_object_1036c796();
         uVar7 = 2;
 code_r0x10366974:
-        pcVar6 = (cls_105577f8 *)read_array_element_bounded(uVar2,uVar7);
+        pcVar6 = (cls_105577f8 *)read_array_element_bounded((uint32_t *)uVar2,uVar7);
         return pcVar6;
       }
       forward_param_to_global_offset(param_1,_DAT_105bb5ac/*ROM*/);

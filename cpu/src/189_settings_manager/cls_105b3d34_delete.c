@@ -25,7 +25,7 @@ void cls_105b3d34_delete(cls_105b3d34 *param_1,uint param_2)
     }
     reset_vtable_and_free_if_owned_1048c4e4((int)(param_1),(uint)(0));
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

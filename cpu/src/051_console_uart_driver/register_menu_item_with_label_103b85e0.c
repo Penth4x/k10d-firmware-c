@@ -30,8 +30,8 @@ void register_menu_item_with_label_103b85e0(void *param_1)
     (&stack0xffffffe3)[iVar2] = *(uint8_t *)(iVar2 + 0x1056ad23/*ROM*/);
     iVar2 = iVar3;
   } while (iVar3 != 0);
-  format_string_to_buffer_10545140(abStack_1c,&DAT_1056ad38/*ROM*/,(void *)(*(uint *)((int)param_1 + 0x44) >> 0x10),
-               (void *)(*(uint *)((int)param_1 + 0x44) & 0xffff));
+  format_string_to_buffer_10545140(abStack_1c,&DAT_1056ad38/*ROM*/,(char *)(*(uint *)((int)param_1 + 0x44) >> 0x10),
+               (char *)(*(uint *)((int)param_1 + 0x44) & 0xffff));
   iVar3 = (int)param_1 + 8;
   pvVar1 = (void *)menu_item_register(iVar3);
   glyph_draw(pvVar1,abStack_1c);

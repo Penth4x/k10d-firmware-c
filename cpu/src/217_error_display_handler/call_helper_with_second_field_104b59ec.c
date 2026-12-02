@@ -16,6 +16,6 @@
 void call_helper_with_second_field_104b59ec(int param_1)
 
 {
-  call_single_helper_with_arg((void *)(*(uint32_t *)(param_1 + 4)));
+  call_single_helper_with_arg((char *)(*(uint32_t *)(param_1 + 4)));
   return;
 }

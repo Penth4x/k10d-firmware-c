@@ -41,7 +41,7 @@ uint32_t write_data_to_stream_object(int param_1)
                         ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[7].adj,uStack_c,
                          *(uint32_t *)(param_1 + 0x18),cStack_2c.field_0x10);
       if (iVar1 != 0) {
-        iVar1 = parse_eeprom_calibration_data(param_1,(void*)(*(uint32_t *)(param_1 + 0x18)));
+        iVar1 = parse_eeprom_calibration_data(param_1,(char *)(*(uint32_t *)(param_1 + 0x18)));
         if (iVar1 == 0) {
           clear_struct_fields_and_subblock(param_1);
         }

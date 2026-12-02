@@ -20,7 +20,7 @@ uint32_t * cls_105b4254_new(uint32_t *obj)
      (obj = (uint32_t *)heap_alloc((void *)0x20), obj != (uint32_t *)0x0)) {
     cls_105b51ec_new((void *)obj);
     cls_1059e4e0_new(obj + 1);
-    cls_1059e458_new((void *)(obj + 2));
+    cls_1059e458_new((char *)(obj + 2));
     obj[0] = (uint32_t)&DAT_105b4254/*ROM*/;
     obj[1] = (uint32_t)&DAT_105b42b4/*ROM*/;
     obj[2] = (uint32_t)&DAT_105b42dc/*ROM*/;

@@ -17,6 +17,6 @@
 void copy_block_at_offset_0x40(int param_1,void *param_2)
 
 {
-  copy_bytes_to_struct_field((int)param_2,(void *)(param_1 + 0x40),0x18);
+  copy_bytes_to_struct_field((int)param_2,(char *)(param_1 + 0x40),0x18);
   return;
 }

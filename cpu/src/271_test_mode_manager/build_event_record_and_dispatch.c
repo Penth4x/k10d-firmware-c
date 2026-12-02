@@ -123,7 +123,7 @@ void build_event_record_and_dispatch(int param_1,int param_2,int param_3,int par
   if (iVar2 != 0) {
     *(uint32_t *)(*(int *)(param_1 + 0x818) + 4) = *(uint32_t *)(param_1 + 0x34);
     **(uint32_t **)(param_1 + 0x818) = *(uint32_t *)(param_1 + 0x104);
-    copy_null_terminated_string((void *)(*(int *)(param_1 + 0x818) + 8),(void *)0x105d5f54/*ROM*/);
+    copy_null_terminated_string((char *)(*(int *)(param_1 + 0x818) + 8),(void *)0x105d5f54/*ROM*/);
     *(uint32_t *)(*(int *)(param_1 + 0x818) + 0x5c) = 0;
     *(uint32_t *)(*(int *)(param_1 + 0x818) + 0x58) = 0;
     *(uint8_t *)(*(int *)(param_1 + 0x804) + 0x1c) = 1;

@@ -27,7 +27,7 @@ void init_three_stage_object(cls_10557f3c *obj)
   obj->field_0xb9 = 0;
   stage_param_ptr = (uint32_t *)((int)obj + 0xa8);
   stack_arg_buf = (uint32_t *)&stack0xffffffd8; /* stack arg area for 5th/6th call args */
-  retry_result = retry_operation_five_times_1036f156((int)obj, 0, stage_param_ptr,
+  retry_result = retry_operation_five_times_1036f156((void *)obj, 0, stage_param_ptr,
                                                      0x80015d04/*SDRAM*/,
                                                      0x80015af0/*SDRAM*/,
                                                      0x800158dc/*SDRAM*/);
@@ -35,14 +35,14 @@ void init_three_stage_object(cls_10557f3c *obj)
     obj->field_0xb9 = 1;
     stack_arg_buf[0] = 0x80015af0/*SDRAM*/;
     stack_arg_buf[1] = 0x800158dc/*SDRAM*/;
-    retry_result = retry_operation_five_times_1036f156((int)obj, 1, stage_param_ptr,
+    retry_result = retry_operation_five_times_1036f156((void *)obj, 1, stage_param_ptr,
                                                        0x80015d04/*SDRAM*/,
                                                        stack_arg_buf[0],
                                                        stack_arg_buf[1]);
     if (retry_result == 0) {
       stack_arg_buf[0] = 0x80015af0/*SDRAM*/;
       stack_arg_buf[1] = 0x800158dc/*SDRAM*/;
-      retry_result = retry_operation_five_times_1036f156((int)obj, 2, stage_param_ptr,
+      retry_result = retry_operation_five_times_1036f156((void *)obj, 2, stage_param_ptr,
                                                          0x80015d04/*SDRAM*/,
                                                          stack_arg_buf[0],
                                                          stack_arg_buf[1]);

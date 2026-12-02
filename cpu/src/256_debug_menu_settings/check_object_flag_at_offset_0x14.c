@@ -19,6 +19,6 @@ bool check_object_flag_at_offset_0x14(int param_1)
 {
   int iVar1;
   
-  iVar1 = read_virtual_property_field((void *)(*(uint32_t *)(param_1 + 0x10)),0x14);
+  iVar1 = read_virtual_property_field((char *)(*(uint32_t *)(param_1 + 0x10)),0x14);
   return iVar1 == 1;
 }

@@ -17,6 +17,6 @@
 void set_flag_at_offset_0x10(int param_1,int param_2)
 
 {
-  write_object_field_byte((void *)(*(uint32_t *)(param_1 + 0x10)),0x14,param_2 != 0);
+  write_object_field_byte((char *)(*(uint32_t *)(param_1 + 0x10)),0x14,param_2 != 0);
   return;
 }

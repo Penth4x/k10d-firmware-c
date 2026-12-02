@@ -42,11 +42,11 @@ void handle_object_state_transition(int *param_1,int param_2)
     *(uint8_t *)((int)param_1 + 0xb9) = 0;
     *puVar4 = 0x80015af0/*SDRAM*/;
     puVar4[1] = 0x800158dc/*SDRAM*/;
-    iVar2 = retry_operation_five_times_1036f156((int)param_1,1,param_1 + 0x2a,0x80015d04/*SDRAM*/,*puVar4,puVar4[1]);
+    iVar2 = retry_operation_five_times_1036f156((void *)param_1,1,param_1 + 0x2a,0x80015d04/*SDRAM*/,*puVar4,puVar4[1]);
     if (iVar2 == 0) {
       *puVar4 = 0x80015af0/*SDRAM*/;
       puVar4[1] = 0x800158dc/*SDRAM*/;
-      retry_operation_five_times_1036f156((int)param_1,2,param_1 + 0x2a,0x80015d04/*SDRAM*/,*puVar4,puVar4[1]);
+      retry_operation_five_times_1036f156((void *)param_1,2,param_1 + 0x2a,0x80015d04/*SDRAM*/,*puVar4,puVar4[1]);
     }
     dispatch_event_with_state_check_1036f384(param_1,0);
     (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);

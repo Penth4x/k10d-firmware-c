@@ -16,7 +16,7 @@ void call_helper_when_second_arg_zero(int param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    write_twelve_bytes_to_mmio_block(param_1,(void *)(param_1 + 4));
+    write_twelve_bytes_to_mmio_block(param_1,(char *)(param_1 + 4));
   }
   return;
 }

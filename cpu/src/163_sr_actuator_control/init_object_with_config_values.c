@@ -23,7 +23,7 @@ uint32_t init_object_with_config_values(void *param_1)
   uint32_t uVar2;
   int iVar3;
   
-  wait_flg_obj((void *)((int)param_1 + 0x4c),0);
+  wait_flg_obj((char *)((int)param_1 + 0x4c),0);
   alloc_pool_and_init_task((int *)((int)param_1 + 8),0xf,0x1000,4);
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   uVar2 = read_table_entry_field(pvVar1,0x72);

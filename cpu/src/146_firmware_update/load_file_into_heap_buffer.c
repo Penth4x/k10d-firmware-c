@@ -50,7 +50,7 @@ void load_file_into_heap_buffer(void *param_1)
                        uStack_10,pbVar1);
     if (iVar5 != 0) {
       pbVar1[(int)pvStack_c] = 0;
-      count_lens_fw_update_chars(pbVar1,(void*)(&DAT_105a8070/*ROM*/),(void *)((int)param_1 + 0x25c),pvVar4);
+      count_lens_fw_update_chars(pbVar1,(void*)(&DAT_105a8070/*ROM*/),(char *)((int)param_1 + 0x25c),pvVar4);
       uVar3 = _DAT_800042d0/*SDRAM*/ + 1;
       *(uint16_t *)((int)puVar6 + 2) = 4;
       forward_params_to_helper_1046a5be(param_1,2,(uint)uVar3,(void*)(&DAT_105a8074/*ROM*/),*(uint16_t *)((int)puVar6 + 2));
@@ -66,7 +66,7 @@ void load_file_into_heap_buffer(void *param_1)
     iVar5 = **(int **)((int)param_1 + 0x248);
     (((vtbl_entry*)(iVar5))[6].fn)
               ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar5))[6].adj,uStack_10);
-    heap_free_2((int)pbVar1);
+    heap_free_2((void *)pbVar1);
   }
   return;
 }

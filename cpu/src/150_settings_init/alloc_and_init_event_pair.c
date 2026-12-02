@@ -16,7 +16,7 @@ uint32_t alloc_and_init_event_pair(int param_1,uint32_t param_2,uint32_t param_3
   uint32_t *puVar3;
   uint32_t uVar4;
   
-  iVar1 = twai_sem_obj((void *)(param_1 + 0xb8),_DAT_105a2bf4/*ROM*/);
+  iVar1 = twai_sem_obj((char *)(param_1 + 0xb8),_DAT_105a2bf4/*ROM*/);
   if (iVar1 == 0) {
     uVar4 = 0x82;
   }

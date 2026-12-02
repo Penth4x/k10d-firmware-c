@@ -20,7 +20,7 @@ int dispatch_on_state_check(int param_1,int param_2)
 {
   int iVar1;
   
-  iVar1 = read_virtual_property_field((void *)(*(uint32_t *)(param_1 + 0x14)),1);
+  iVar1 = read_virtual_property_field((char *)(*(uint32_t *)(param_1 + 0x14)),1);
   if ((iVar1 == 2) && (iVar1 = read_virtual_property_field((void *)(*(uint32_t *)(param_1 + 0x14)),5), iVar1 != 1)) {
     iVar1 = read_field_at_offset_0xc((void *)param_1);
   }

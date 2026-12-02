@@ -17,7 +17,7 @@ void increment_counter_and_reset_flag(int param_1)
     iVar1 = *(int *)(param_1 + 0x14e0) + 1;
     *(int *)(param_1 + 0x14e0) = iVar1;
     if (1 < iVar1) {
-      set_object_flag_and_reset((void *)(param_1 + 0x14bc),0);
+      set_object_flag_and_reset((char *)(param_1 + 0x14bc),0);
     }
   }
   return;

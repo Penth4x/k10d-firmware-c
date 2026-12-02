@@ -124,7 +124,7 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
                               puVar17[2],puVar17[3],*(uint8_t *)((int)puVar17 + 0x13));
         if (iVar16 == 1) {
 code_r0x1036486a:
-          dispatch_event_with_payload_103649e6((int)param_1);
+          dispatch_event_with_payload_103649e6((void *)param_1);
         }
         else {
           (((vtbl_entry*)(*(int *)(iVar14 + -0x7ffea0d4)))[2].fn)

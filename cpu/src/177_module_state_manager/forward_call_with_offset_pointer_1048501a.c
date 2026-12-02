@@ -18,6 +18,6 @@
 void forward_call_with_offset_pointer_1048501a(int param_1,void *param_2,int param_3,int param_4)
 
 {
-  copy_rgb_triplets_from_struct((void *)(param_1 + 0x14),param_2,param_3,param_4);
+  copy_rgb_triplets_from_struct((char *)(param_1 + 0x14),param_2,param_3,param_4);
   return;
 }

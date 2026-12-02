@@ -22,7 +22,7 @@ int dispatch_event_with_timeout_1046f1d8(int param_1,void *param_2)
   int iVar1;
   
   eventflag_clr_flg((uint32_t *)(param_1 + 0x44),1);
-  iVar1 = send_buffer_in_chunks((void *)(*(uint32_t *)(param_1 + 0x34)),(void *)(param_1 + 4),param_2);
+  iVar1 = send_buffer_in_chunks((char *)(*(uint32_t *)(param_1 + 0x34)),(char *)(param_1 + 4),param_2);
   if (iVar1 != 0) {
     twai_flg_obj((uint32_t *)(param_1 + 0x44),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }

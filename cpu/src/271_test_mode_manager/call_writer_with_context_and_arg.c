@@ -20,6 +20,6 @@ void call_writer_with_context_and_arg(void)
   void *r5_in;
   int caller_r8;
   
-  copy_null_terminated_string((void *)(*(int *)(caller_r8 + 0x818) + 8),r5_in);
+  copy_null_terminated_string((char *)(*(int *)(caller_r8 + 0x818) + 8),r5_in);
   return;
 }

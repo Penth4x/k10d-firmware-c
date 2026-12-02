@@ -36,7 +36,7 @@ void process_four_entry_list(int param_1,void *param_2,void *param_3)
       if ((*(int *)((int)param_2 + iVar2 + 0x20) != 0) &&
          (**(int **)((int)param_2 + iVar2 + 0x20) != 0)) {
         format_string_to_buffer_10545140(auStack_5c,(char *)0x105d52d4/*ROM*/,
-                     (void *)(*(int *)((int)param_2 + iVar2 + 0x20) + 8),param_3);
+                     (char *)(*(int *)((int)param_2 + iVar2 + 0x20) + 8),param_3);
         iVar4 = **(int **)(param_1 + 0x300);
         iVar4 = (((vtbl_entry*)(iVar4))[5].fn)
                           ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[5].adj,

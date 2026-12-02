@@ -17,6 +17,6 @@
 void forward_param_to_helper_104d8b04(int param_1,void *param_2)
 
 {
-  copy_null_terminated_string((void *)(param_1 + 0xbc),param_2);
+  copy_null_terminated_string((char *)(param_1 + 0xbc),param_2);
   return;
 }

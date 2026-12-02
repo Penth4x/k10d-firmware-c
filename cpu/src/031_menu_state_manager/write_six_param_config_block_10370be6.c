@@ -47,7 +47,7 @@ void write_six_param_config_block_10370be6(int param_1)
   dispatch_six_param_object_ops((void *)(param_1 + 0x78), hw_val_a & 0xffff, hw_val_b & 0xffff,
                                 buf_val_a & 0xffff,
                                 *(uint16_t *)(scratch_ptr + 2), *(uint16_t *)(scratch_ptr + 6));
-  transform_and_store_value((void *)(param_1 + 0x78), fifth_param);
+  transform_and_store_value((char *)(param_1 + 0x78), fifth_param);
   free_heap_if_flagged_1045c402(buf, 2);
   return;
 }

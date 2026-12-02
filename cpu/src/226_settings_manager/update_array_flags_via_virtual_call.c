@@ -48,7 +48,7 @@ int update_array_flags_via_virtual_call(int param_1)
         iVar4 = iVar8;
       }
       iVar2 = param_1 + 0x2118;
-      cVar5 = read_byte_at_offset_1051ed64((void *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2),iVar4);
+      cVar5 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2),iVar4);
       if (cVar5 != '\0') {
         iVar4 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2,iVar4);
         iVar9 = **(int **)(param_1 + 0x48);
@@ -60,7 +60,7 @@ int update_array_flags_via_virtual_call(int param_1)
       if (*(char *)(param_1 + 0x1e) == '\0') {
         iVar4 = iVar7 + -1;
       }
-      cVar5 = read_byte_at_offset_1051ed64((void *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2),iVar4);
+      cVar5 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2),iVar4);
       if (cVar5 != '\0') {
         iVar4 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2,iVar4);
         iVar9 = **(int **)(param_1 + 0x48);
@@ -72,7 +72,7 @@ int update_array_flags_via_virtual_call(int param_1)
       if (*(char *)(param_1 + 0x1e) == '\0') {
         iVar4 = iVar7 + -2;
       }
-      cVar5 = read_byte_at_offset_1051ed64((void *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2),iVar4);
+      cVar5 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2),iVar4);
       if (cVar5 != '\0') {
         iVar4 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2,iVar4);
         iVar2 = **(int **)(param_1 + 0x48);

@@ -39,7 +39,7 @@ void * process_sensor_readout_cycle_10363d4c(void *param_1)
     init_struct_and_notify_1036bf0e(param_1, (uint)half_0x21c, (int)param_1 + 0x224);
     obj->field_0x210 = 0x2e;
     obj->field_0x16 = 1;
-    while (iVar2 = register_and_activate_event((int)param_1), iVar2 == 0xb) {
+    while (iVar2 = register_and_activate_event((cls_105579a8 *)param_1), iVar2 == 0xb) {
       uVar3 = get_sram_field_at_offset_0x3c((uint32_t)(param_1));
       register_menu_item_with_limit(0x80018060/*SDRAM*/, uVar3);
     }
@@ -51,23 +51,23 @@ void * process_sensor_readout_cycle_10363d4c(void *param_1)
       iVar2 = 1;
     }
     check_kernel_call_success_10459fea(0x3e8);
-    set_field_and_call_helper_1036510e((int)param_1);
+    set_field_and_call_helper_1036510e((void *)param_1);
     write_second_field_of_struct(param_1, 1);
     if (iVar2 == 1) {
       uStack_c = 0;
       iVar2 = dispatch_event_and_return_offset(param_1, &uStack_c, 0xffffffff);
       if (iVar2 == 1) {
         uVar3 = get_or_create_singleton_object_1036c796();
-        pvVar4 = (void *)read_array_element_bounded(uVar3, 3);
+        pvVar4 = (void *)read_array_element_bounded((uint32_t *)uVar3, 3);
       }
       else {
         uVar3 = get_or_create_singleton_object_1036c796();
-        pvVar4 = (void *)read_array_element_bounded(uVar3, 1);
+        pvVar4 = (void *)read_array_element_bounded((uint32_t *)uVar3, 1);
       }
     }
     else {
       uVar3 = get_or_create_singleton_object_1036c796();
-      uVar3 = read_array_element_bounded(uVar3, 1);
+      uVar3 = read_array_element_bounded((uint32_t *)uVar3, 1);
       obj->field_0x18 = uVar3;
       pvVar4 = param_1;
     }
@@ -92,7 +92,7 @@ void * process_sensor_readout_cycle_10363d4c(void *param_1)
   }
   else {
     uVar3 = get_or_create_singleton_object_1036c796();
-    pvVar4 = (void *)read_array_element_bounded(uVar3, 3);
+    pvVar4 = (void *)read_array_element_bounded((uint32_t *)uVar3, 3);
   }
   return pvVar4;
 }

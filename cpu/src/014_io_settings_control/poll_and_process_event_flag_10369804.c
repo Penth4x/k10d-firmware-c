@@ -39,7 +39,7 @@ void poll_and_process_event_flag_10369804(void *param_1)
       }
     }
     else {
-      iVar2 = dispatch_by_mode_field_104bb922((void *)((int)param_1 + 0x3c));
+      iVar2 = dispatch_by_mode_field_104bb922((char *)((int)param_1 + 0x3c));
       if (iVar2 != 0) {
         invoke_object_teardown_sequence(param_1);
       }

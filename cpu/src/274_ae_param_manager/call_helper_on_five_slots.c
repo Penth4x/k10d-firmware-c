@@ -23,11 +23,11 @@ void call_helper_on_five_slots(int param_1)
   iVar2 = 1;
   iVar1 = 0;
   do {
-    release_heap_block_and_null((void *)(param_1 + iVar1));
-    release_heap_block_and_null((void *)(param_1 + iVar1 + 0xc));
-    release_heap_block_and_null((void *)(param_1 + iVar1 + 0x18));
-    release_heap_block_and_null((void *)(param_1 + iVar1 + 0x24));
-    release_heap_block_and_null((void *)(param_1 + iVar1 + 0x30));
+    release_heap_block_and_null((char *)(param_1 + iVar1));
+    release_heap_block_and_null((char *)(param_1 + iVar1 + 0xc));
+    release_heap_block_and_null((char *)(param_1 + iVar1 + 0x18));
+    release_heap_block_and_null((char *)(param_1 + iVar1 + 0x24));
+    release_heap_block_and_null((char *)(param_1 + iVar1 + 0x30));
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 0x3c;
   } while (-1 < iVar2);

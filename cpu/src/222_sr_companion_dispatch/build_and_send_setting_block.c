@@ -17,7 +17,7 @@ int build_and_send_setting_block(int param_1,int param_2)
   uint32_t uVar3;
   int iVar5;
   
-  bVar4 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar4 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar5 = 0;
   if (bVar4) {
     pvVar2 = (void *)heap_alloc_2(_DAT_80048314/*SDRAM*/);
@@ -40,11 +40,11 @@ int build_and_send_setting_block(int param_1,int param_2)
     uVar3 = setting_get(param_2,0x6c);
     *(char *)((int)pvVar2 + 8) = (char)uVar3;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar5 = invoke_transaction_with_length_two(*(int **)(param_1 + 0x18),(void *)(param_1 + 4),pvVar2);
+    iVar5 = invoke_transaction_with_length_two(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),pvVar2);
     if (iVar5 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    heap_free_2((int)pvVar2);
+    heap_free_2((void *)pvVar2);
     delete_signal_semaphore((int *)(param_1 + 0x2c));
   }
   return iVar5;

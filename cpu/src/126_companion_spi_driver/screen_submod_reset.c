@@ -18,10 +18,10 @@
 void screen_submod_reset(void *param_1)
 
 {
-  clear_sixteen_bytes((void *)((int)param_1 + 0x165));
-  zero_sixteen_bytes((void *)((int)param_1 + 0x17d));
-  clear_four_bytes((void *)((int)param_1 + 0x161));
-  descriptor8_zero((void *)((int)param_1 + 0x175));
+  clear_sixteen_bytes((char *)((int)param_1 + 0x165));
+  zero_sixteen_bytes((char *)((int)param_1 + 0x17d));
+  clear_four_bytes((char *)((int)param_1 + 0x161));
+  descriptor8_zero((char *)((int)param_1 + 0x175));
   *(uint8_t *)((int)param_1 + 0xf8) = 0;
   *(uint8_t *)((int)param_1 + 0xdc) = 0;
   *(uint32_t *)((int)param_1 + 0x104) = 8000;

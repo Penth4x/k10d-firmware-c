@@ -34,7 +34,7 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
   cls_105a6d8c acStack_24 [7];
   
   puVar5 = auStack_70;
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(void *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar4 = 0;
   if (bVar3) {
     cls_105a6abc_new(acStack_38);
@@ -50,7 +50,7 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
     uStack_3a = (char)uVar1;
     uStack_39 = param_2 != 0;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = forward_with_mode_three(*(int **)(param_1 + 0x18),(void *)(param_1 + 4),3,&uStack_3a);
+    iVar4 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),3,&uStack_3a);
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

@@ -35,7 +35,7 @@ int build_backslash_separated_path(uint32_t param_1,uint32_t param_2,char *param
     iVar2 = -0x4e;
   }
   else {
-    copy_null_terminated_string(param_3,(void *)(in_stack_00000010 + 1));
+    copy_null_terminated_string(param_3,(char *)(in_stack_00000010 + 1));
     param_3[iVar1] = ':';
     iVar2 = iVar1 + 1;
     param_3[iVar2] = '\0';

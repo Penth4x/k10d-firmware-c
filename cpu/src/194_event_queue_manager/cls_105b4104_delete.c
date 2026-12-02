@@ -26,7 +26,7 @@ void cls_105b4104_delete(cls_105b4104 *param_1,uint param_2)
     mempool_release_block(pvVar1,(char*)(param_1) ->field_0x8);
     free_heap_if_flagged_1045c402(&param_1->field_0x10,2);
     if ((param_2 & 1) != 0) {
-      heap_free((int)param_1);
+      heap_free((void *)param_1);
     }
   }
   return;

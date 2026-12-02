@@ -331,10 +331,10 @@ LAB_104f5298:
   uVar4 = _cfg_11.uStack_a >> 8;
   iVar9 = (uint)uVar4 * 0x20;
   pvVar13 = (void *)get_system_heap();
-  pvVar13 = (void *)mempool_get_block(pvVar13,(void *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
+  pvVar13 = (void *)mempool_get_block(pvVar13,(char *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
                                                       ),0);
   pvVar10 = (void *)get_system_heap();
-  pvVar10 = (void *)mempool_get_block(pvVar10,(void *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
+  pvVar10 = (void *)mempool_get_block(pvVar10,(char *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
                                                       ),0);
   pvVar11 = (void *)get_system_heap();
   pvVar11 = (void *)mempool_get_block(pvVar11,(void *)(iVar20 * iVar9),0);

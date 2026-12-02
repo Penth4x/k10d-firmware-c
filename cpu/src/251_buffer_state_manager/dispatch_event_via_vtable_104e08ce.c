@@ -44,6 +44,6 @@ uint32_t dispatch_event_via_vtable_104e08ce(int param_1)
     (((vtbl_entry*)(iVar1))[4].fn)((int)*(int **)(param_1 + 0x24) + (int)((vtbl_entry*)(iVar1))[4].adj);
     return 2;
   }
-  build_and_send_packet((void*)(*(uint32_t *)(param_1 + 0x18)));
+  build_and_send_packet((char *)(*(uint32_t *)(param_1 + 0x18)));
   return 3;
 }

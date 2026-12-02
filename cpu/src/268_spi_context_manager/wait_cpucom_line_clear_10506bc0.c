@@ -11,6 +11,6 @@
 void wait_cpucom_line_clear_10506bc0(int param_1)
 
 {
-  cpucom_wait_line_clear((void *)(*(uint32_t *)(param_1 + 0x18)),_DAT_105a7de4/*ROM*/);
+  cpucom_wait_line_clear((char *)(*(uint32_t *)(param_1 + 0x18)),_DAT_105a7de4/*ROM*/);
   return;
 }

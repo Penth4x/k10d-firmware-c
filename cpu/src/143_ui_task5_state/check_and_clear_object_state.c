@@ -21,7 +21,7 @@ void check_and_clear_object_state(void *param_1)
   
   cVar1 = read_byte_at_offset_0x29(param_1);
   if (cVar1 != '\0') {
-    check_kernel_object_id_valid((void *)((int)param_1 + 0xc));
+    check_kernel_object_id_valid((char *)((int)param_1 + 0xc));
     set_byte_at_offset_0x29(param_1,0);
   }
   return;

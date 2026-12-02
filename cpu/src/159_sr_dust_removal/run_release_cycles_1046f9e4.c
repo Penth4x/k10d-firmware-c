@@ -77,7 +77,7 @@ void run_release_cycles_1046f9e4(int param_1,uint8_t *param_2,int param_3,uint8_
       }
       release_three_sub_objects(*(uint32_t *)(param_1 + 0x38));
       if (bVar2) {
-        dispatch_mode_transition_104b7cd0((int)(uVar4),(void *)(param_1 + 4),(int)(0));
+        dispatch_mode_transition_104b7cd0((int)(uVar4),(char *)(param_1 + 4),(int)(0));
       }
       iVar3 = check_transaction_context_flag(*(int *)(param_1 + 0x38));
       if (iVar3 != 0) {
