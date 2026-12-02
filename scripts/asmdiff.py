@@ -12,10 +12,19 @@ with register numbers and immediate values abstracted away (fcc allocates regist
 only the *shape* of the computation is comparable). Aligning those IR streams finds where fcc added
 or dropped real work -- not where it merely picked r8 instead of r12.
 
+The recompiled side is run through strip_spills.clean(cross_call=True) first, so fcc's spill spam
+does not drown the real differences.
+
+Beyond the structural (spill / alignment) diff, asmdiff flags SEMANTIC divergences that compile
+cleanly but change behaviour -- a wrong memory-access WIDTH (lduh->ld), a dropped/extra CALL
+(arity), or a different BRANCH count (control flow). These are heuristic triage signals (and are
+unreliable when the original-side disassembly window is truncated -- shown as insn counts).
+
 Usage:
-  asmdiff.py <function-name|origVA> [...]     # diff one or more functions
+  asmdiff.py <function-name|origVA> [...]     # diff one or more functions (+ fidelity flags)
   asmdiff.py --worst [N]                      # rank all built functions by spill bloat / divergence
-  asmdiff.py <fn> -v                          # also print the aligned instruction listing
+  asmdiff.py --fidelity [UNIT_SUBSTR]         # scan for width/arity/control-flow divergences
+  asmdiff.py <fn> -v                          # also print the aligned instruction listing + flags
 """
 import os, re, sys, subprocess, sqlite3, glob, difflib, argparse
 
@@ -148,13 +157,53 @@ def is_spill(tok):
     return (op == 'st' and ('@frame' in sh or '@push' in sh)) or \
            (op == 'ld' and ('@frame' in sh or '@pop' in sh))
 
+# ---- fidelity checks: SEMANTIC divergences that pass the compiler but change behaviour ------------
+# These compare the RAW instruction streams (not the width-collapsed IR), so they catch the classes
+# a structural diff hides: a wrong memory-access WIDTH (lduh->ld reads 4 bytes where the original
+# read 2), a dropped/extra CALL (arity / dropped-arg), and a different number of BRANCHES (control
+# flow). They are heuristic triage signals -- fcc can legitimately differ (inlining, 32-bit load +
+# mask vs lduh) -- so they rank suspects for a human/asmdiff -v look, they do not prove a bug.
+import collections
+_WIDTH = {'ld':'r32','lduh':'r16','ldub':'r8','st':'w32','sth':'w16','stb':'w8',
+          'ldm0':'rm','ldm1':'rm','stm0':'wm','stm1':'wm'}
+def _mnem(s):
+    m = s.split(None, 1)[0].lower()
+    return m[:-2] if m.endswith(':d') else m
+def _widths(insns):
+    c = collections.Counter()
+    for s in insns:
+        w = _WIDTH.get(_mnem(s))
+        if w: c[w] += 1
+    return c
+def _calls(insns):  return sum(1 for s in insns if _mnem(s).startswith('call'))
+def _branches(insns):
+    return sum(1 for s in insns if _mnem(s) == 'bra'
+               or re.match(r'b(ne|eq|c|nc|n|p|v|nv|lt|le|gt|ge|ls|hi)\d*$', _mnem(s)))
+def fidelity_flags(orig_insns, rec_insns):
+    """Return a list of (class, detail) semantic-divergence flags between the two raw streams."""
+    flags = []
+    ow, rw = _widths(orig_insns), _widths(rec_insns)
+    # sub-word accesses are the dangerous ones: a byte/halfword field read/written at the wrong width
+    for w, label in (('r16','read16'), ('r8','read8'), ('w16','write16'), ('w8','write8')):
+        if ow[w] != rw[w]:
+            flags.append(('width', f"{label} orig={ow[w]} rec={rw[w]}"))
+    oc, rc = _calls(orig_insns), _calls(rec_insns)
+    if oc != rc:
+        flags.append(('arity/calls', f"calls orig={oc} rec={rc}"))
+    ob, rb = _branches(orig_insns), _branches(rec_insns)
+    if ob != rb:
+        flags.append(('control-flow', f"branches orig={ob} rec={rb}"))
+    return flags
+
 # ---- compare --------------------------------------------------------------------------------------
 def compare(name, va, verbose=False):
     end  = orig_end(va)
-    orig = to_ir(disasm_stock(va, end))
-    rec_lines = load_fcc_asm(name)
+    orig_raw = disasm_stock(va, end)
+    orig = to_ir(orig_raw)
+    rec_lines = load_fcc_asm(name)   # strip_spills.clean(cross_call=True) already applied inside
     if rec_lines is None: return None
     rec  = to_ir(rec_lines)
+    flags = fidelity_flags(orig_raw, rec_lines)
     # align on op-class only (operand shapes are compared within matched blocks)
     a = [t[0] for t in orig]; b = [t[0] for t in rec]
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
@@ -174,7 +223,11 @@ def compare(name, va, verbose=False):
     res = dict(name=name, va=va, n_orig=len(orig), n_rec=len(rec), added=added, removed=removed,
                changed=changed, orig_spills=orig_spills, rec_spills=rec_spills,
                spill_bloat=rec_spills - orig_spills,
+               flags=flags,
                ratio=round(sm.ratio(), 3))
+    if flags and verbose:
+        print(f"\n!! {name} @ {hex(va)} FIDELITY FLAGS:")
+        for cls, detail in flags: print(f"     [{cls}] {detail}")
     if verbose:
         print(f"\n==== {name} @ {hex(va)}  (orig {len(orig)} insns / recompiled {len(rec)}) ====")
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -191,10 +244,31 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("targets", nargs="*")
     ap.add_argument("--worst", nargs="?", type=int, const=30)
+    ap.add_argument("--fidelity", nargs="?", metavar="UNIT_SUBSTR", const="",
+                    help="scan all built functions (or those whose unit path contains UNIT_SUBSTR) "
+                         "for width / arity / control-flow divergences; rank by flag count")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
-    name2va, _ = build_index()
+    name2va, name2c = build_index()
     va2name = {v: k for k, v in name2va.items()}
+
+    if a.fidelity is not None:
+        rows = []
+        for name, va in name2va.items():
+            if not os.path.isfile(os.path.join(OBJ, name + ".asm")): continue
+            if a.fidelity and a.fidelity not in name2c.get(name, ""): continue
+            r = compare(name, va)
+            if r and r["flags"]: rows.append(r)
+        rows.sort(key=lambda r: (len(r["flags"]), 1 - r["ratio"]), reverse=True)
+        print(f"{len(rows)} functions with fidelity flags"
+              f"{' in unit ~'+a.fidelity if a.fidelity else ''}:")
+        for r in rows:
+            trunc = " [orig likely TRUNCATED — flags unreliable]" if r["n_orig"] < 5 <= r["n_rec"] else ""
+            print(f"\n{r['name']} @ {hex(r['va'])}  (orig {r['n_orig']} / rec {r['n_rec']} insns, "
+                  f"similarity {r['ratio']}){trunc}")
+            for cls, detail in r["flags"]:
+                print(f"    !! [{cls}] {detail}")
+        return
 
     def resolve(t):
         if t in name2va: return t, name2va[t]
@@ -227,6 +301,8 @@ def main():
             print(f"{name} @ {hex(va)}: orig {r['n_orig']} / rec {r['n_rec']} insns | "
                   f"+{r['added']} -{r['removed']} ~{r['changed']} | spills {r['orig_spills']}->"
                   f"{r['rec_spills']} (Δ{r['spill_bloat']:+}) | similarity {r['ratio']}")
+            for cls, detail in r['flags']:
+                print(f"    !! [{cls}] {detail}")
 
 if __name__ == "__main__":
     main()
