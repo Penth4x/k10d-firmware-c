@@ -46,24 +46,27 @@ def build_index():
     return name2va, name2c
 
 def orig_end(va):
+    """Return (end_va, exact). exact=True when the catalog gives the real body_end, so the whole
+    [va,end) range IS the function and must NOT be ret-trimmed (multi-return functions have RETs
+    before the end; trimming at the first one truncated them and produced false fidelity flags)."""
     try:
         con = sqlite3.connect(f"file:{CATALOG}?mode=ro", uri=True)
         row = con.execute("SELECT body_end FROM ranges WHERE va=?", (va,)).fetchone()
         con.close()
-        if row and row[0]: return int(row[0])
+        if row and row[0]: return int(row[0]), True
     except sqlite3.Error:
         pass
-    return va + 0x400          # fallback window; the RET-trim below bounds it
+    return va + 0x400, False    # fallback window; ret-trim below bounds it
 
 # ---- front-end 1: stock, via frdis (qemu dialect) -------------------------------------------------
-def disasm_stock(va, end):
+def disasm_stock(va, end, exact=False):
     out = subprocess.run([sys.executable, FRDIS, hex(va), hex(end)],
                          capture_output=True, text=True, timeout=60).stdout
     insns = []
     for ln in out.splitlines():
         m = re.match(r'\s*[0-9a-f]+:\s*(.*)', ln)
         if m and m.group(1).strip(): insns.append(m.group(1).strip())
-    return trim_at_ret(insns)
+    return insns if exact else trim_at_ret(insns)
 
 # ---- front-end 2: recompiled, from fcc .asm -------------------------------------------------------
 import strip_spills   # same dir; spill-cleaning so the diff shows real differences, not fcc spam
@@ -80,12 +83,15 @@ def load_fcc_asm(name, clean=True):
         if s.startswith('.') or s.endswith(':'): continue  # directive / label
         if re.match(r'^(SECTION|EXPORT|IMPORT|GLOBAL|END|ALIGN|DATA|PROGRAM|FDATA)\b', s, re.I): continue
         insns.append(re.sub(r'\s+', ' ', s))
-    return insns
+    return trim_at_ret(insns)   # drop any trailing literal pool after the LAST return
 
 def trim_at_ret(insns):
+    """Trim to the LAST ret -- keeps every return path of a multi-return function (trimming at the
+    FIRST ret truncated them), while dropping a trailing literal pool / tail after the function."""
+    last = -1
     for i, s in enumerate(insns):
-        if re.match(r'(ret|RET)\b', s): return insns[:i+1]
-    return insns
+        if re.match(r'(ret|RET)\b', s): last = i
+    return insns[:last+1] if last >= 0 else insns
 
 # ---- the one IR: (op-class, (operand-shape, ...)) -------------------------------------------------
 MUL_WORD = re.compile(r'\.word 0x(af|ab|bf|bb)[0-9a-f]{2}', re.I)
@@ -197,8 +203,8 @@ def fidelity_flags(orig_insns, rec_insns):
 
 # ---- compare --------------------------------------------------------------------------------------
 def compare(name, va, verbose=False):
-    end  = orig_end(va)
-    orig_raw = disasm_stock(va, end)
+    end, exact = orig_end(va)
+    orig_raw = disasm_stock(va, end, exact)
     orig = to_ir(orig_raw)
     rec_lines = load_fcc_asm(name)   # strip_spills.clean(cross_call=True) already applied inside
     if rec_lines is None: return None
