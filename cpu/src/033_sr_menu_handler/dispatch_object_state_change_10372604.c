@@ -16,32 +16,34 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool dispatch_object_state_change_10372604(void *param_1,int param_2)
+bool dispatch_object_state_change_10372604(void *obj,int state_flag)
 
 {
-  int iVar1;
-  uintptr_t sp;
-  uint8_t *puVar2;
-  uint32_t *puVar3;
-  uint8_t local_14 [8];
-  
-  puVar3 = (uint32_t *)local_14;
-  puVar2 = local_14;
-  if (param_2 == 0) {
-    iVar1 = (int)param_1 + 0x294;
+  int subobj_base;
+  uint8_t scratch[8];
+  uint32_t *buf_word;
+  uint8_t *buf;
+
+  buf_word = (uint32_t *)scratch;
+  buf = scratch;
+  if (state_flag == 0) {
+    subobj_base = (int)obj + 0x294;
   }
   else {
-    copy_config_fields_to_struct((int)param_1);
-    copy_struct_bytes_to_sram(param_1);
-    copy_status_flags_to_buffer((int)param_1 + 0x4a8);
-    iVar1 = (int)param_1 + 0x80;
-    puVar3 = (uint32_t *)puVar2;
+    copy_config_fields_to_struct((int)obj);
+    copy_struct_bytes_to_sram(obj);
+    copy_status_flags_to_buffer((int)obj + 0x4a8);
+    subobj_base = (int)obj + 0x80;
+    buf_word = (uint32_t *)buf;
   }
-  (((vtbl_entry*)(*(int *)(iVar1 + 0x14)))[2].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0x14)))[2].adj + iVar1);
-  write_ten_fields_to_subobject((int)param_1);
-  *puVar3 = 3;
-  *(uint8_t *)((int)puVar3 + 7) = DAT_800043a0/*SDRAM*/;
-  iVar1 = forward_params_to_helper_1036c258(param_1,(int)param_1 + 0x4a8,-0x7ffe7fa8,iVar1,*puVar3,
-                       *(uint8_t *)((int)puVar3 + 7));
-  return iVar1 == 1;
+  /* Virtual call: vtable at *(subobj_base+0x14), entry[2] (offset 0x10), this = adj + subobj_base */
+  (((vtbl_entry *)(*(int *)(subobj_base + 0x14)))[2].fn)(
+      ((vtbl_entry *)(*(int *)(subobj_base + 0x14)))[2].adj + subobj_base);
+  write_ten_fields_to_subobject((int)obj);
+  /* 5th arg (word) and 6th arg (byte) passed via stack slots [sp] and [sp+7] */
+  *buf_word = 3;
+  *(uint8_t *)((int)buf_word + 7) = DAT_800043a0/*SDRAM*/;
+  subobj_base = forward_params_to_helper_1036c258(obj,(int)obj + 0x4a8,-0x7ffe7fa8,subobj_base,
+                       *buf_word,*(uint8_t *)((int)buf_word + 7));
+  return subobj_base == 1;
 }

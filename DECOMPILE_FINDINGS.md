@@ -2535,3 +2535,31 @@ The fcc output (compiled from the C) reproduces the same two calls with the same
 ## cls_10558104_new  (`cpu/src/032_sr_fl_capture_settings/cls_10558104_new.c`)
 - [none] word-store/byte-store width mismatch at tail zeroing block @ `field1649_0x6fc = 0; field65_0x6c = 0; field66_0x6d = 0; field_0x6e = 0; ... field_0x74 = 0; field70_0x75 = 0; field71_0x76 = 0;` vs `stb r9,@(r13,r8)` at 0x6FC (byte), `st r10,@r12` at 0x6C (word), `st r10,@(r13,r12)` at 0x70/0x74/0x78 (words) -> C widens the 0x6FC byte store to a word (extra 3 bytes written at 0x6FD–0x6FF) and splits the 0x6C and 0x74 word stores into 3 byte stores each (bytes 0x6F and 0x77 never zeroed). Net: 2 bytes left un-zeroed, 3 bytes extra-zeroed.
 - [type] opaque object param_1: fields at 0x0, 0x14, 0x15, 0x18, 0x1c, 0x20, 0x4c, 0x50, 0x54, 0x58, 0x5c–0x6b, 0x7c, 0x80, 0x294, 0x4a8, 0x6c–0x78, 0x6fc dereferenced but no struct type `cls_10558104` in headers; the vtable pointer stored at offset 0 is `&DAT_10558104` (ROM) which identifies the class — define `struct cls_10558104 { uint32_t vtable; ... }` in structs.h with `field_0xNN` members matching the offsets above, then retype the parameter.
+
+## dispatch_mode_state_update_103719ce  (`cpu/src/032_sr_fl_capture_settings/dispatch_mode_state_update_103719ce.c`)
+- [type] opaque object `param_1`: fields at 0x20, 0x4c, 0x54, 0x58, 0x64–0x6b, 0x6c, 0x70, 0x74, 0x78, 0x7c, 0x80, 0x294, 0x4a8 dereferenced; struct `cls_10558104` is already recovered and used in the signature — no further recovery needed.
+- none
+
+## empty_noop_stub_103719cc  (`cpu/src/032_sr_fl_capture_settings/empty_noop_stub_103719cc.c`)
+- none
+
+The original is a single `ret` (0x103719cc: `9720`), and the decompiled C is an empty body that returns immediately. No memory accesses, no side effects, no control flow — the fcc output (`RET`) is behaviour-identical. The sole argument (r4, the `cls_10558104 *` object pointer from the caller `init_object_with_three_subcalls`) is never read, which matches the machine code exactly. No bug class applies.
+
+## init_object_with_three_subcalls  (`cpu/src/032_sr_fl_capture_settings/init_object_with_three_subcalls.c`)
+- none
+
+The decompiled C matches the disassembly exactly. Tracing each `call:d`'s argument at its own delay slot:
+- Call 1 (`0x104c3e6a`): delay slot `addn r8,r4` with r4=0x80, r8=param_1 → r4 = param_1+0x80. C passes `&param_1->field_0x80`. ✓
+- Call 2 (`0x104c3e6a`): delay slot `addn r8,r4` with r4=0x294 → r4 = param_1+0x294. C passes `&param_1->field_0x294`. ✓
+- Call 3 (`0x1052cfd2`): delay slot `addn r8,r4` with r4=0x4a8 → r4 = param_1+0x4a8. C passes `&param_1->field_0x4a8`. ✓
+- Call 4 (`0x103719cc`): delay slot `mov r8,r4` → r4 = param_1. C passes `param_1`. ✓
+
+The `st sr1`/`ld sr1` and `st r8`/`ld r8` are compiler prologue/epilogue (callee-saved r8 + a status register), not data operations — correctly absent from the C. No bug-class hits, no unrecovered types (param_1 is `cls_10558104 *`, all fields are known struct members).
+
+## process_state_machine_event  (`cpu/src/032_sr_fl_capture_settings/process_state_machine_event.c`)
+- [B-3] `init_object_with_fixed_state_1037228c` called with `param_1` in C, but asm passes `iVar1` (the return value of `register_and_activate_event`) @ `init_object_with_fixed_state_1037228c(param_1)` vs `0x103718f2: call:d @r12` where r4 = iVar1 (set by the preceding `call:d @r12` at 0x103718e2 which returns in r4; the delay slot `mov r8,r4` at 0x103718f4 saves iVar1 to r8 but does NOT restore param_1 into r4) -> the decompiler incorrectly assumed the loop-body call receives the object pointer; the original passes the event result code as the sole argument.
+- [type] opaque object `param_1`: fields at 0x50 (word read), 0x4a8 (address passed as 2nd arg to `init_object_with_size_and_callback`) dereferenced; the known struct `cls_10558104` covers both offsets (`field_0x50`, `field_0x4a8`) and the caller `dispatch_mode_event_handler_10370f4a` passes a `cls_10558104 *`, so the type is recoverable — retype the parameter to `cls_10558104 *`.
+
+## dispatch_object_state_change_10372604  (`cpu/src/033_sr_menu_handler/dispatch_object_state_change_10372604.c`)
+- [type] opaque object param_1: fields at 0x14 (vtable ptr), 0x80, 0x294, 0x4a8 dereferenced but no struct type; the vtable at offset 0x14 identifies the class — callers pass `cls_10558104 *` (see `dispatch_mode_event_handler_10370f4a`, `initialize_object_with_mode_dispatch`), so param_1 is `cls_10558104 *`; recover by retyping param_1 to `cls_10558104 *` and mapping offsets to its `field_0xNN` members.
+- [none] unused local `uintptr_t sp` declared but never read or written @ `uintptr_t sp;` vs no corresponding stack slot in original disasm (only the 8-byte `local_14` buffer is used) -> dead variable, no behavioural divergence but a code smell.

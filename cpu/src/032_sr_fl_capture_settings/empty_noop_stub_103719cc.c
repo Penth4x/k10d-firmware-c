@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_noop_stub_103719cc(uint32_t param_x0)
+void empty_noop_stub_103719cc(cls_10558104 *obj)
 
 {
   return;

@@ -8,66 +8,66 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_event_by_type_and_code_103730b0(cls_105584bc *param_1,int *param_2)
-
+void dispatch_event_by_type_and_code_103730b0(cls_105584bc *obj, int *event)
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  
-  iVar1 = *param_2;
-  if (iVar1 == 1) {
+  int event_type;
+  uint event_code;
+  uint32_t global_offset;
+  int field_offset;
+
+  event_type = *event;
+  if (event_type == 1) {
     return;
   }
-  if (iVar1 == 2) {
+  if (event_type == 2) {
     return;
   }
-  if (iVar1 == 4) {
-    uVar2 = param_2[1];
-    uVar3 = _DAT_105bb5f4/*ROM*/;
-    if (uVar2 != 7) {
-      if (uVar2 < 8) {
-        if (((uVar2 != 0) && (uVar2 != 1)) && (uVar2 != 3)) {
+  if (event_type == 4) {
+    event_code = event[1];
+    global_offset = _DAT_105bb5f4/*ROM*/;
+    if (event_code != 7) {
+      if (event_code < 8) {
+        if (((event_code != 0) && (event_code != 1)) && (event_code != 3)) {
           return;
         }
       }
-      else if (uVar2 != 10) {
-        if (uVar2 == 0xc) {
+      else if (event_code != 10) {
+        if (event_code == 0xc) {
           invoke_callback_at_8000439c();
-          param_1->field_0x14 = 1;
-          iVar1 = 0x15;
-          goto LAB_1037316a;
+          obj->field_0x14 = 1;
+          field_offset = 0x15;
+          goto store_field;
         }
-        if (uVar2 != 0x29) {
+        if (event_code != 0x29) {
           return;
         }
         if (DAT_800043a1/*SDRAM*/ != '\0') {
-          uVar3 = _DAT_105bb5f8/*ROM*/;
+          global_offset = _DAT_105bb5f8/*ROM*/;
         }
       }
     }
-    forward_param_to_global_offset(param_1,uVar3);
+    forward_param_to_global_offset(obj, global_offset);
   }
   else {
-    if (iVar1 == 5) {
-      if (param_2[1] == 0xe) {
-        iVar1 = 0x1d;
+    if (event_type == 5) {
+      if (event[1] == 0xe) {
+        field_offset = 0x1d;
       }
       else {
-        if (param_2[1] != 0xd) {
+        if (event[1] != 0xd) {
           return;
         }
-        iVar1 = 0x1e;
+        field_offset = 0x1e;
       }
     }
     else {
-      if (iVar1 != 6) {
+      if (event_type != 6) {
         return;
       }
-      iVar1 = 0x28;
+      field_offset = 0x28;
     }
-LAB_1037316a:
-    *(uint8_t *)((int)&param_1->field_0x0 + iVar1) = 1;
+store_field:
+    ((uint8_t *)obj)[field_offset] = 1;
   }
   return;
 }

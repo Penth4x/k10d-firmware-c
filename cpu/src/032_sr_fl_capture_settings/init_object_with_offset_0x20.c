@@ -6,11 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_offset_0x20(void *param_1)
+void init_object_with_offset_0x20(cls_10598538 *obj)
 
 {
+  cls_10598538 *sub_obj = (cls_10598538 *)((uint8_t *)obj + 0x20);
+
   call_helper_on_struct_field_1036c46c();
-  compute_and_send_two_point_offsets_10403366((cls_10598538 *)((int)param_1 + 0x20));
-  call_helper_on_struct_field_1036c41a(param_1,(cls_10598538 *)((int)param_1 + 0x20),1);
+  compute_and_send_two_point_offsets_10403366(sub_obj);
+  call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
   return;
 }
