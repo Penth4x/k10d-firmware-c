@@ -18,10 +18,10 @@ void insert_into_timeout_queue_1000fcd4(uint32_t *param_1)
   uint uVar3;
   
   if (_DAT_6a0036bc == (uint32_t *)&DAT_6a0036bc) {
-    *param_1 = &DAT_6a0036bc;
+    *param_1 = (uint32_t)&DAT_6a0036bc;
     param_1[1] = &DAT_6a0036bc;
-    _DAT_6a0036bc = param_1;
-    _DAT_6a0036c0 = param_1;
+    _DAT_6a0036bc = (uint32_t)param_1;
+    _DAT_6a0036c0 = (uint32_t)param_1;
   }
   else {
     puVar1 = _DAT_6a0036bc;

@@ -129,8 +129,8 @@ void initialize_rtos_kernel_state_1000ea00(void)
     zero_two_word_struct((uint32_t *)0x6a0036c8);
     _DAT_6a0036c6 = 0xffff;
     _DAT_6a0036c4 = 0xffff;
-    _DAT_6a0036c0 = &DAT_6a0036bc;
-    _DAT_6a0036bc = &DAT_6a0036bc;
+    _DAT_6a0036c0 = (uint32_t)&DAT_6a0036bc;
+    _DAT_6a0036bc = (uint32_t)&DAT_6a0036bc;
     init_kernel_timer_struct();
     if (0 < DAT_10011d4a/*ROM*/) {
       iVar4 = 0x44;
