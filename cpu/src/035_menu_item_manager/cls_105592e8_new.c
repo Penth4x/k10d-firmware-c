@@ -11,39 +11,39 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_10559c4c * cls_105592e8_new(cls_105592e8 *param_1)
+cls_10559c4c * cls_105592e8_new(cls_105592e8 *obj)
 
 {
-  if ((param_1 != (cls_105592e8 *)0x0) ||
-     (param_1 = (cls_105592e8 *)heap_alloc((void *)0x70), (cls_10559c4c *)param_1 != (cls_10559c4c *)0x0)) {
-    cls_10559c4c_new((cls_10559c4c *)param_1);
-    ((cls_10559c4c *)param_1)->field_0x0 = (uintptr_t)(&DAT_105592e8/*ROM*/);
-    ((cls_10559c4c *)param_1)->field_0x4 = (uintptr_t)(&DAT_10559400/*ROM*/);
-    ((cls_10559c4c *)param_1)->field_0x8 = (uintptr_t)(&DAT_10559428/*ROM*/);
-    ((cls_10559c4c *)param_1)->field_0x30 = 0;
-    *(uint16_t *)&((cls_10559c4c *)param_1)->field_0x48 = 0;
-    ((cls_10559c4c *)param_1)->field_0x4a = 0;
-    ((cls_10559c4c *)param_1)->field_0x4c = 0;
-    ((cls_10559c4c *)param_1)->field_0x50 = 0;
-    ((cls_10559c4c *)param_1)->field_0x54 = 0;
-    *(uint32_t *)&((cls_10559c4c *)param_1)->field_0x58 = 0;
-    ((cls_10559c4c *)param_1)->field_0x5c = 0;
-    *(uint32_t *)&((cls_10559c4c *)param_1)->field_0x60 = 0;
-    ((cls_10559c4c *)param_1)->field_0x64 = 0;
-    ((cls_10559c4c *)param_1)->field_0x68 = 0;
-    ((cls_10559c4c *)param_1)->field_0x6c = 0;
-    *(uint16_t *)&((cls_10559c4c *)param_1)->field_0x34 = 0;
-    ((cls_10559c4c *)param_1)->field_0x3c = 0;
-    ((cls_10559c4c *)param_1)->field_0x44 = 0;
-    *(uint16_t *)&((cls_10559c4c *)param_1)->field_0x36 = 0;
-    ((cls_10559c4c *)param_1)->field_0x3e = 0;
-    ((cls_10559c4c *)param_1)->field_0x45 = 0;
-    ((cls_10559c4c *)param_1)->field_0x38 = 0;
-    *(uint16_t *)&((cls_10559c4c *)param_1)->field_0x40 = 0;
-    ((cls_10559c4c *)param_1)->field_0x46 = 0;
-    ((cls_10559c4c *)param_1)->field_0x3a = 0;
-    ((cls_10559c4c *)param_1)->field_0x42 = 0;
-    ((cls_10559c4c *)param_1)->field_0x47 = 0;
+  if ((obj != (cls_105592e8 *)0x0) ||
+     (obj = (cls_105592e8 *)heap_alloc((void *)0x70), (cls_10559c4c *)obj != (cls_10559c4c *)0x0)) {
+    cls_10559c4c_new((cls_10559c4c *)obj);
+    ((cls_10559c4c *)obj)->field_0x0  = (uintptr_t)(&DAT_105592e8/*ROM*/);
+    ((cls_10559c4c *)obj)->field_0x4  = (uintptr_t)(&DAT_10559400/*ROM*/);
+    ((cls_10559c4c *)obj)->field_0x8  = (uintptr_t)(&DAT_10559428/*ROM*/);
+    ((cls_10559c4c *)obj)->field_0x30 = 0;
+    *(uint16_t *)&((cls_10559c4c *)obj)->field_0x48 = 0;
+    ((cls_10559c4c *)obj)->field_0x4a = 0;
+    ((cls_10559c4c *)obj)->field_0x4c = 0;
+    ((cls_10559c4c *)obj)->field_0x50 = 0;
+    ((cls_10559c4c *)obj)->field_0x54 = 0;
+    *(uint32_t *)&((cls_10559c4c *)obj)->field_0x58 = 0;
+    ((cls_10559c4c *)obj)->field_0x5c = 0;
+    *(uint32_t *)&((cls_10559c4c *)obj)->field_0x60 = 0;
+    ((cls_10559c4c *)obj)->field_0x64 = 0;
+    ((cls_10559c4c *)obj)->field_0x68 = 0;
+    ((cls_10559c4c *)obj)->field_0x6c = 0;
+    *(uint16_t *)&((cls_10559c4c *)obj)->field_0x34 = 0;
+    ((cls_10559c4c *)obj)->field_0x3c = 0;
+    ((cls_10559c4c *)obj)->field_0x44 = 0;
+    *(uint16_t *)&((cls_10559c4c *)obj)->field_0x36 = 0;
+    ((cls_10559c4c *)obj)->field_0x3e = 0;
+    ((cls_10559c4c *)obj)->field_0x45 = 0;
+    ((cls_10559c4c *)obj)->field_0x38 = 0;
+    *(uint16_t *)&((cls_10559c4c *)obj)->field_0x40 = 0;
+    ((cls_10559c4c *)obj)->field_0x46 = 0;
+    ((cls_10559c4c *)obj)->field_0x3a = 0;
+    ((cls_10559c4c *)obj)->field_0x42 = 0;
+    ((cls_10559c4c *)obj)->field_0x47 = 0;
   }
-  return (cls_10559c4c *)param_1;
+  return (cls_10559c4c *)obj;
 }
