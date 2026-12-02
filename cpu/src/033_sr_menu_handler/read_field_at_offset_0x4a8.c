@@ -13,11 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_field_at_offset_0x4a8(int param_1)
+uint32_t read_field_at_offset_0x4a8(cls_10558104 *mode_obj)
 
 {
-  uint32_t uVar1;
-  
-  uVar1 = invoke_virtual_slot_3_with_arg_16(param_1 + 0x4a8);
-  return uVar1;
+  return invoke_virtual_slot_3_with_arg_16((int)&mode_obj->field_0x4a8);
 }

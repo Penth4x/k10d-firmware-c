@@ -2563,3 +2563,14 @@ The `st sr1`/`ld sr1` and `st r8`/`ld r8` are compiler prologue/epilogue (callee
 ## dispatch_object_state_change_10372604  (`cpu/src/033_sr_menu_handler/dispatch_object_state_change_10372604.c`)
 - [type] opaque object param_1: fields at 0x14 (vtable ptr), 0x80, 0x294, 0x4a8 dereferenced but no struct type; the vtable at offset 0x14 identifies the class — callers pass `cls_10558104 *` (see `dispatch_mode_event_handler_10370f4a`, `initialize_object_with_mode_dispatch`), so param_1 is `cls_10558104 *`; recover by retyping param_1 to `cls_10558104 *` and mapping offsets to its `field_0xNN` members.
 - [none] unused local `uintptr_t sp` declared but never read or written @ `uintptr_t sp;` vs no corresponding stack slot in original disasm (only the 8-byte `local_14` buffer is used) -> dead variable, no behavioural divergence but a code smell.
+
+## poll_for_matching_event_103724dc  (`cpu/src/033_sr_menu_handler/poll_for_matching_event_103724dc.c`)
+- [none] The decompiled C faithfully represents the original machine code. All data accesses (offsets, widths, sign/zero extension), call arguments (verified at each delay slot), control flow (loop structure, break conditions, the bit-2/bit-3 index mapping with `extsb` sign-extension of 0xff → -1), and the return value match the disassembly. The `cmp2 #-1,r6` (16-bit compare) is behaviorally equivalent to the C's 32-bit `iVar5 == -1` since r6 is 0xFFFFFFFF after `extsb`. No B-NN class hits.
+
+## poll_sensor_status_change  (`cpu/src/033_sr_menu_handler/poll_sensor_status_change.c`)
+- [type] opaque object `pvVar7` (loaded from `*(uint32_t*)((int)param_1 + 0x7c)`): fields at +0x4, +0x6 (uint16_t), +0x28, +0x29 (uint32_t), +0x3 (uint8_t) dereferenced but no struct type; the pointer is stored at offset 0x7c of `cls_105b9458` (within its pad region — no named field). Recover by inspecting the callee at 0x1036bbc8 (`dispatch_event_and_return_offset`) to see what pointer it writes into `param_1+0x7c`, or by finding the struct with uint16_t at +4/+6 and uint32_t at +0x28/+0x29.
+
+## read_byte_at_offset_0x290  (`cpu/src/033_sr_menu_handler/read_byte_at_offset_0x290.c`)
+- none
+
+The disasm is `ldi:8 #0x80,r12 / addn r4,r12` (r12 = 0x80 + param, dest is the rightmost operand) / `ldi:20 #0x210,r13` / `ret:d` with delay slot `ldub @(r13,r12),r4` — i.e. return the zero-extended byte at `param + (0x80 + 0x210) = param + 0x290`. The C reads exactly `*(uint8_t*)(param_1 + 0x290)` and returns it as `uint8_t` (zero-extended, matching `ldub` with no `extsb`). The fcc output (`LDI #656,R0 / MOV R0,R13 / RET:D / LDUB @(R13,R4),R4`) is the same single byte load. No width, offset, sign-extension, or control-flow divergence.

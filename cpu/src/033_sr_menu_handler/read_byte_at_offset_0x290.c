@@ -6,8 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t read_byte_at_offset_0x290(void *param_1)
-
+uint8_t read_byte_at_offset_0x290(cls_10558104 *obj)
 {
-  return *(uint8_t *)((int)param_1 + 0x290);
+  return ((uint8_t *)obj)[0x290];
 }

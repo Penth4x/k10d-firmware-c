@@ -19,67 +19,74 @@
 #include "globals.h"
 #include "funcs.h"
 
-int poll_for_matching_event_103724dc(void *param_1)
+int poll_for_matching_event_103724dc(cls_105b9458 *obj)
 
 {
-  ushort uVar1;
-  ushort uVar2;
-  bool bVar3;
-  bool bVar4;
-  int iVar5;
-  uint uVar6;
-  void *pvVar7;
-  char cVar8;
-  bool bVar9;
-  uint uVar10;
-  uint uVar11;
-  uint uVar12;
-  
-  uVar10 = (uint)*(ushort *)(*(int *)((int)param_1 + 0x7c) + 4);
-  uVar11 = (uint)*(ushort *)(*(int *)((int)param_1 + 0x7c) + 6);
-  uVar12 = 0;
-  bVar3 = false;
-  bVar4 = false;
+  ushort cur_field_4;
+  ushort cur_field_6;
+  bool confirmed_match;
+  bool dispatch_succeeded;
+  int dispatch_mode;
+  uint sram_state;
+  void *event_ptr;
+  char byte_val;
+  bool state_change_ok;
+  uint state_change_result;
+  uint saved_field_4;
+  uint saved_field_6;
+
+  saved_field_4 = (uint)*(ushort *)((int)obj->field_0x210 + 4);
+  saved_field_6 = (uint)*(ushort *)((int)obj->field_0x210 + 6);
+  state_change_result = 0;
+  confirmed_match = false;
+  dispatch_succeeded = false;
   do {
-    if ((*(char *)((int)param_1 + 0x14) != '\0') || (iVar5 = dispatch_event_and_return_field(param_1,0xc), iVar5 != 1))
-    break;
-    bVar4 = true;
-    uVar6 = init_sram_block_and_store_param(param_1);
-    uVar12 = 0;
-    iVar5 = -1;
-    if ((uVar6 & 4) == 0) {
-      if ((uVar6 & 8) == 0) goto LAB_1037253c;
-      iVar5 = 3;
+    if ((*(char *)((int)obj + 0x14) != '\0') ||
+        (dispatch_mode = dispatch_event_and_return_field(obj, 0xc), dispatch_mode != 1))
+      break;
+    dispatch_succeeded = true;
+    sram_state = init_sram_block_and_store_param(obj);
+    state_change_result = 0;
+    dispatch_mode = -1;
+    if ((sram_state & 4) == 0) {
+      if ((sram_state & 8) == 0)
+        goto check_mode;
+      dispatch_mode = 3;
     }
     else {
-      iVar5 = 2;
-LAB_1037253c:
-      if (iVar5 == -1) break;
+      dispatch_mode = 2;
+    check_mode:
+      if (dispatch_mode == -1)
+        break;
     }
-    dispatch_event_and_return_offset(param_1,(void *)((int)param_1 + 0x7c),iVar5);
-    pvVar7 = *(void **)((int)param_1 + 0x7c);
-    if (pvVar7 == 0) break;
-    uVar1 = *(ushort *)((int)pvVar7 + 4);
-    uVar2 = *(ushort *)((int)pvVar7 + 6);
-    if (((uVar1 == uVar10) && (uVar2 == uVar11)) && (!bVar3)) goto LAB_103725d6;
-    iVar5 = read_struct_field_at_index_104c2890(pvVar7,0x28);
-    if (((iVar5 == 1) && (iVar5 = read_struct_field_at_index_104c2890(*(void **)((int)param_1 + 0x7c),0x29), iVar5 == 1))
-       && (cVar8 = read_byte_at_offset_104c2842(*(void **)((int)param_1 + 0x7c),3), cVar8 != '\0')) {
-      bVar3 = true;
-      bVar9 = dispatch_object_state_change_10372604(param_1,1);
-      uVar12 = (uint)bVar9;
-      if (uVar12 != 0) {
-        bVar3 = false;
+    dispatch_event_and_return_offset(obj, (void *)((int)obj + 0x7c), dispatch_mode);
+    event_ptr = *(void **)((int)obj + 0x7c);
+    if (event_ptr == 0)
+      break;
+    cur_field_4 = *(ushort *)((int)event_ptr + 4);
+    cur_field_6 = *(ushort *)((int)event_ptr + 6);
+    if (((cur_field_4 == saved_field_4) && (cur_field_6 == saved_field_6)) && (!confirmed_match))
+      goto after_loop;
+    dispatch_mode = read_struct_field_at_index_104c2890(event_ptr, 0x28);
+    if (((dispatch_mode == 1) &&
+         (dispatch_mode = read_struct_field_at_index_104c2890(*(void **)((int)obj + 0x7c), 0x29),
+          dispatch_mode == 1)) &&
+        (byte_val = read_byte_at_offset_104c2842(*(void **)((int)obj + 0x7c), 3), byte_val != '\0')) {
+      confirmed_match = true;
+      state_change_ok = dispatch_object_state_change_10372604(obj, 1);
+      state_change_result = (uint)state_change_ok;
+      if (state_change_result != 0) {
+        confirmed_match = false;
         break;
       }
     }
-  } while ((uVar1 != uVar10) || (uVar2 != uVar11));
-  if (bVar3) {
-    reset_object_fields_and_call_base((cls_105b9458 *)((int)param_1 + 0x80));
+  } while ((cur_field_4 != saved_field_4) || (cur_field_6 != saved_field_6));
+  if (confirmed_match) {
+    reset_object_fields_and_call_base((cls_105b9458 *)((int)obj + 0x80));
   }
-LAB_103725d6:
-  if ((uVar12 == 0) && (bVar4)) {
-    dispatch_three_params_and_return_offset(param_1,uVar10,uVar11);
+after_loop:
+  if ((state_change_result == 0) && (dispatch_succeeded)) {
+    dispatch_three_params_and_return_offset(obj, saved_field_4, saved_field_6);
   }
-  return uVar12;
+  return state_change_result;
 }

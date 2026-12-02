@@ -18,67 +18,78 @@
 #include "globals.h"
 #include "funcs.h"
 
-int poll_sensor_status_change(void *param_1)
+int poll_sensor_status_change(cls_105b9458 *sensor_obj)
 
 {
-  ushort uVar1;
-  ushort uVar2;
-  bool bVar3;
-  bool bVar4;
-  int iVar5;
-  uint uVar6;
-  void *pvVar7;
-  char cVar8;
-  bool bVar9;
-  uint uVar10;
-  uint uVar11;
-  uint uVar12;
-  
-  uVar10 = (uint)*(ushort *)(*(int *)((int)param_1 + 0x7c) + 4);
-  uVar11 = (uint)*(ushort *)(*(int *)((int)param_1 + 0x7c) + 6);
-  uVar12 = 0;
-  bVar3 = false;
-  bVar4 = false;
+  ushort initial_status_lo;
+  ushort initial_status_hi;
+  bool state_change_dispatched;
+  bool sram_block_initialized;
+  int status_index;
+  uint sram_status_bits;
+  void *status_record;
+  char record_byte_3;
+  bool state_change_ok;
+  uint dispatch_result;
+  ushort current_status_lo;
+  ushort current_status_hi;
+
+  initial_status_lo = *(ushort *)(*(uint32_t *)((int)sensor_obj + 0x7c) + 4);
+  initial_status_hi = *(ushort *)(*(uint32_t *)((int)sensor_obj + 0x7c) + 6);
+  dispatch_result = 0;
+  state_change_dispatched = false;
+  sram_block_initialized = false;
   do {
-    if ((*(char *)((int)param_1 + 0x14) != '\0') || (iVar5 = read_field_at_offset_eight_1036ba06(param_1,0xc), iVar5 != 1))
-    break;
-    bVar4 = true;
-    uVar6 = init_sram_block_and_store_param(param_1);
-    uVar12 = 0;
-    iVar5 = -1;
-    if ((uVar6 & 4) == 0) {
-      if ((uVar6 & 8) == 0) goto LAB_10372420;
-      iVar5 = 3;
+    if ((*(uint8_t *)((int)sensor_obj + 0x14) != 0) ||
+        (status_index = read_field_at_offset_eight_1036ba06(sensor_obj, 0xc), status_index != 1))
+      break;
+    sram_block_initialized = true;
+    sram_status_bits = init_sram_block_and_store_param(sensor_obj);
+    dispatch_result = 0;
+    status_index = -1;
+    if ((sram_status_bits & 4) == 0) {
+      if ((sram_status_bits & 8) == 0)
+        goto LAB_10372420;
+      status_index = 3;
     }
     else {
-      iVar5 = 2;
+      status_index = 2;
 LAB_10372420:
-      if (iVar5 == -1) break;
+      if (status_index == -1)
+        break;
     }
-    dispatch_event_and_return_offset(param_1,(void *)((int)param_1 + 0x7c),iVar5);
-    pvVar7 = *(void **)((int)param_1 + 0x7c);
-    if (pvVar7 == 0) break;
-    uVar1 = *(ushort *)((int)pvVar7 + 4);
-    uVar2 = *(ushort *)((int)pvVar7 + 6);
-    if (((uVar1 == uVar10) && (uVar2 == uVar11)) && (!bVar3)) goto LAB_103724ba;
-    iVar5 = read_struct_field_at_index_104c2890(pvVar7,0x28);
-    if (((iVar5 == 1) && (iVar5 = read_struct_field_at_index_104c2890(*(void **)((int)param_1 + 0x7c),0x29), iVar5 == 1))
-       && (cVar8 = read_byte_at_offset_104c2842(*(void **)((int)param_1 + 0x7c),3), cVar8 != '\0')) {
-      bVar3 = true;
-      bVar9 = dispatch_object_state_change_10372604(param_1,1);
-      uVar12 = (uint)bVar9;
-      if (uVar12 != 0) {
-        bVar3 = false;
+    dispatch_event_and_return_offset(sensor_obj, (void *)((int)sensor_obj + 0x7c), status_index);
+    status_record = (void *)*(uint32_t *)((int)sensor_obj + 0x7c);
+    if (status_record == 0)
+      break;
+    current_status_lo = *(ushort *)((int)status_record + 4);
+    current_status_hi = *(ushort *)((int)status_record + 6);
+    if (((current_status_lo == initial_status_lo) && (current_status_hi == initial_status_hi)) &&
+        (!state_change_dispatched))
+      goto LAB_103724ba;
+    status_index = read_struct_field_at_index_104c2890(status_record, 0x28);
+    if (((status_index == 1) &&
+         (status_index = read_struct_field_at_index_104c2890(
+             (void *)*(uint32_t *)((int)sensor_obj + 0x7c), 0x29),
+          status_index == 1)) &&
+        (record_byte_3 = read_byte_at_offset_104c2842(
+             (void *)*(uint32_t *)((int)sensor_obj + 0x7c), 3),
+         record_byte_3 != '\0')) {
+      state_change_dispatched = true;
+      state_change_ok = dispatch_object_state_change_10372604(sensor_obj, 1);
+      dispatch_result = (uint)state_change_ok;
+      if (dispatch_result != 0) {
+        state_change_dispatched = false;
         break;
       }
     }
-  } while ((uVar1 != uVar10) || (uVar2 != uVar11));
-  if (bVar3) {
-    reset_object_fields_and_call_base((cls_105b9458 *)((int)param_1 + 0x80));
+  } while ((current_status_lo != initial_status_lo) || (current_status_hi != initial_status_hi));
+  if (state_change_dispatched) {
+    reset_object_fields_and_call_base((cls_105b9458 *)((int)sensor_obj + 0x80));
   }
 LAB_103724ba:
-  if ((uVar12 == 0) && (bVar4)) {
-    dispatch_three_params_and_return_offset(param_1,uVar10,uVar11);
+  if ((dispatch_result == 0) && sram_block_initialized) {
+    dispatch_three_params_and_return_offset(sensor_obj, initial_status_lo, initial_status_hi);
   }
-  return uVar12;
+  return dispatch_result;
 }
