@@ -16,29 +16,39 @@
 #include "globals.h"
 #include "funcs.h"
 
-void format_and_register_menu_item_10382b60(int param_1,int param_2)
+void format_and_register_menu_item_10382b60(int menu_id, int value)
 
 {
-  int iVar1;
-  char *pcVar2;
-  void *pvVar3;
-  void *pvVar4;
-  
-  pvVar3 = (void *)(param_2 / 100 & 0xffff);
-  if ((void *)0x63 < pvVar3) {
-    pvVar3 = (void *)0x63;
+  int str_len;
+  char *fmt_str;
+  int hundreds_digit;
+  int tens_digit;
+
+  /* hundreds digit: (value / 100) & 0xffff, clamped to 99 */
+  hundreds_digit = (value / 100) & 0xffff;
+  if (hundreds_digit > 99) {
+    hundreds_digit = 99;
   }
-  pvVar4 = (void *)((param_2 % 100 & 0xffffU) / 10);
-  if (pvVar4 == 0) {
-    pcVar2 = (char *)0x105590ac/*ROM*/;
+
+  /* tens digit: (value % 100 & 0xffff) / 10 */
+  tens_digit = ((value % 100) & 0xffff) / 10;
+
+  /* select format string based on whether tens digit is zero */
+  if (tens_digit == 0) {
+    fmt_str = (char *)0x105590ac/*ROM*/;
   }
   else {
-    pcVar2 = (char *)0x105590a4/*ROM*/;
+    fmt_str = (char *)0x105590a4/*ROM*/;
   }
-  format_string_to_buffer_10545140((uint8_t *)0x8001959c/*SDRAM*/,pcVar2,pvVar3,pvVar4);
-  iVar1 = count_string_bytes((char *)0x8001959c/*SDRAM*/);
-  copy_string_with_limit((char *)0x8001959c/*SDRAM*/,(void *)0x105590b0/*ROM*/,5 - iVar1);
-  pvVar3 = (void *)menu_item_register(param_1);
-  glyph_draw(pvVar3,(byte *)0x8001959c/*SDRAM*/);
-  return;
+
+  format_string_to_buffer_10545140((uint8_t *)0x8001959c/*SDRAM*/, fmt_str,
+                                   (void *)hundreds_digit, (void *)tens_digit);
+
+  str_len = count_string_bytes((char *)0x8001959c/*SDRAM*/);
+  copy_string_with_limit((char *)0x8001959c/*SDRAM*/, (void *)0x105590b0/*ROM*/, 5 - str_len);
+
+  {
+    void *handle = (void *)menu_item_register(menu_id);
+    glyph_draw(handle, (byte *)0x8001959c/*SDRAM*/);
+  }
 }

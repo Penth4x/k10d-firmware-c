@@ -17,72 +17,76 @@
 #include "globals.h"
 #include "funcs.h"
 
-void format_and_log_error_code(int param_1,uint param_2,uint ***param_3)
+void format_and_log_error_code(int menu_item_id, uint status_code, uint ***sub_status)
 
 {
-  int iVar1;
-  void *pvVar2;
-  char *pcVar3;
-  uint ***pppuVar4;
-  uintptr_t sp;
-  int *piVar5;
-  uint8_t auStack_34 [4];
-  char acStack_1b [10];
-  uint8_t uStack_11;
-  uint **ppuStack_10;
-  uint **ppuStack_c;
-  
-  piVar5 = (int *)auStack_34;
-  alloc_one_byte_if_null_10409cf6(&uStack_11);
-  ppuStack_10 = (uint **)0x0;
-  ppuStack_c = (uint **)0x0;
-  pppuVar4 = &ppuStack_10;
-  *piVar5 = (int)&ppuStack_c;
-  compute_aspect_ratio_components(&uStack_11,param_2,(uint)param_3,(uint *)pppuVar4,(uint *)*piVar5);
-  if (((uint ***)ppuStack_c == (uint ***)0x0) ||
-     (pppuVar4 = (uint ***)ppuStack_10, (uint ***)ppuStack_10 == (uint ***)0x0)) {
-    pcVar3 = (char *)0x10559f4c/*ROM*/;
+  int buf_len;
+  void *menu_item;
+  char *msg_str;
+  uint ***out_second;
+  int *out_first_addr;
+  uint8_t out_first_slot[4];
+  char msg_buf[10];
+  uint8_t alloc_flag;
+  uint **out_second_val;
+  uint **out_first_val;
+
+  out_first_addr = (int *)out_first_slot;
+  alloc_one_byte_if_null_10409cf6(&alloc_flag);
+  out_second_val = (uint **)0x0;
+  out_first_val = (uint **)0x0;
+  out_second = &out_second_val;
+  *out_first_addr = (int)&out_first_val;
+  compute_aspect_ratio_components(&alloc_flag, status_code, (uint)sub_status,
+                                  (uint *)out_second, (uint *)*out_first_addr);
+  if (((uint ***)out_first_val == (uint ***)0x0) ||
+     (out_second = (uint ***)out_second_val, (uint ***)out_second_val == (uint ***)0x0)) {
+    msg_str = (char *)0x10559f4c/*ROM*/;
   }
-  else if ((uint ***)ppuStack_c == (uint ***)0x1) {
-    if (ppuStack_10 < (uint ***)0x186a0) {
-      pcVar3 = (char *)0x10559f5c/*ROM*/;
-      param_3 = (uint ***)ppuStack_10;
+  else if ((uint ***)out_first_val == (uint ***)0x1) {
+    if (out_second_val < (uint ***)0x186a0) {
+      msg_str = (char *)0x10559f5c/*ROM*/;
+      sub_status = (uint ***)out_second_val;
     }
     else {
-      pcVar3 = (char *)0x10559f54/*ROM*/;
+      msg_str = (char *)0x10559f54/*ROM*/;
     }
   }
-  else if ((uint ***)ppuStack_c == (uint ***)0xa) {
-    if ((uint ***)ppuStack_10 == (uint ***)0x1) {
-      pcVar3 = (char *)0x10559f60/*ROM*/;
+  else if ((uint ***)out_first_val == (uint ***)0xa) {
+    if ((uint ***)out_second_val == (uint ***)0x1) {
+      msg_str = (char *)0x10559f60/*ROM*/;
     }
     else {
-      pcVar3 = (char *)0x10559f68/*ROM*/;
-      param_3 = (uint ***)((uint)ppuStack_10 / 10);
-      pppuVar4 = (uint ***)((uint)ppuStack_10 % 10);
+      msg_str = (char *)0x10559f68/*ROM*/;
+      sub_status = (uint ***)((uint)out_second_val / 10);
+      out_second = (uint ***)((uint)out_second_val % 10);
     }
   }
   else {
-    if ((uint ***)ppuStack_10 != (uint ***)0x1) goto LAB_1038e3fa;
-    if (ppuStack_c < (uint ***)0x2710) {
-      pcVar3 = (char *)0x10559f78/*ROM*/;
-      param_3 = (uint ***)ppuStack_c;
+    if ((uint ***)out_second_val != (uint ***)0x1) goto LAB_1038e3fa;
+    if (out_first_val < (uint ***)0x2710) {
+      msg_str = (char *)0x10559f78/*ROM*/;
+      sub_status = (uint ***)out_first_val;
     }
     else {
-      pcVar3 = (char *)0x10559f70/*ROM*/;
+      msg_str = (char *)0x10559f70/*ROM*/;
     }
   }
-  format_string_to_buffer_10545140(acStack_1b,pcVar3,param_3,pppuVar4);
+  format_string_to_buffer_10545140(msg_buf, msg_str, sub_status, out_second);
 LAB_1038e3fa:
-  format_string_to_buffer_10545140((uint8_t *)0x8001981c/*SDRAM*/,(char *)0x10559f80/*ROM*/,param_3,pppuVar4);
-  iVar1 = count_string_bytes(acStack_1b);
-  copy_string_with_limit((char *)0x8001981c/*SDRAM*/,acStack_1b,iVar1);
-  iVar1 = count_string_bytes(acStack_1b);
-  copy_string_with_limit((char *)0x8001981c/*SDRAM*/,(void *)0x10559f84/*ROM*/,6 - iVar1);
-  pvVar2 = (void *)menu_item_register(param_1);
-  glyph_draw(pvVar2,(byte *)0x8001981c/*SDRAM*/);
-  (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
-            ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8),1);
-  free_heap_if_flagged_10409d0a(&uStack_11,2);
+  format_string_to_buffer_10545140((uint8_t *)0x8001981c/*SDRAM*/, (char *)0x10559f80/*ROM*/,
+                                   sub_status, out_second);
+  buf_len = count_string_bytes(msg_buf);
+  copy_string_with_limit((char *)0x8001981c/*SDRAM*/, msg_buf, buf_len);
+  buf_len = count_string_bytes(msg_buf);
+  copy_string_with_limit((char *)0x8001981c/*SDRAM*/, (void *)0x10559f84/*ROM*/, 6 - buf_len);
+  menu_item = (void *)menu_item_register(menu_item_id);
+  glyph_draw(menu_item, (byte *)0x8001981c/*SDRAM*/);
+  {
+    int vtbl_base = *(int *)((int)menu_item + 0xc);
+    int this_adj = *(short *)(vtbl_base + 8);  /* 16-bit this-adjustment, sign-extended */
+    ((vtbl_entry *)vtbl_base)[1].fn((int)menu_item + this_adj, 1);
+  }
+  free_heap_if_flagged_10409d0a(&alloc_flag, 2);
   return;
 }

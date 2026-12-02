@@ -17,66 +17,66 @@
 #include "globals.h"
 #include "funcs.h"
 
-void format_and_render_menu_item_10389774(int param_1,uint param_2,uint ***param_3)
+void format_and_render_menu_item_10389774(int menu_item_id, uint status_code, uint ***status_detail)
 
 {
-  int iVar1;
-  void *pvVar2;
-  char *pcVar3;
-  uint ***pppuVar4;
-  uintptr_t sp;
-  int *piVar5;
-  uint8_t auStack_28 [4];
-  uint8_t uStack_11;
-  uint **ppuStack_10;
-  uint **ppuStack_c;
-  
-  piVar5 = (int *)auStack_28;
-  alloc_one_byte_if_null_10409cf6(&uStack_11);
-  ppuStack_10 = (uint **)0x0;
-  ppuStack_c = (uint **)0x0;
-  pppuVar4 = &ppuStack_10;
-  *piVar5 = (int)&ppuStack_c;
-  compute_aspect_ratio_components(&uStack_11,param_2,(uint)param_3,(uint *)pppuVar4,(uint *)*piVar5);
-  if (((uint ***)ppuStack_c == (uint ***)0x0) ||
-     (pppuVar4 = (uint ***)ppuStack_10, (uint ***)ppuStack_10 == (uint ***)0x0)) {
-    pcVar3 = (char *)0x10559830/*ROM*/;
+  int buf_len;
+  void *glyph_handle;
+  char *fmt_string;
+  uint ***fmt_arg2;
+  int *pair_addr_slot;
+  uint8_t pair_addr_buf[4];
+  uint8_t heap_flag;
+  uint **ratio_b;
+  uint **ratio_a;
+
+  pair_addr_slot = (int *)pair_addr_buf;
+  alloc_one_byte_if_null_10409cf6(&heap_flag);
+  ratio_b = (uint **)0x0;
+  ratio_a = (uint **)0x0;
+  fmt_arg2 = &ratio_b;
+  *pair_addr_slot = (int)&ratio_a;
+  compute_aspect_ratio_components(&heap_flag, status_code, (uint)status_detail,
+                                  (uint *)fmt_arg2, (uint *)*pair_addr_slot);
+  if (((uint ***)ratio_a == (uint ***)0x0) ||
+     (fmt_arg2 = (uint ***)ratio_b, (uint ***)ratio_b == (uint ***)0x0)) {
+    fmt_string = (char *)0x10559830/*ROM*/;
   }
-  else if ((uint ***)ppuStack_c == (uint ***)0x1) {
-    if (ppuStack_10 < (uint ***)0x186a0) {
-      pcVar3 = (char *)0x10559840/*ROM*/;
-      param_3 = (uint ***)ppuStack_10;
+  else if ((uint ***)ratio_a == (uint ***)0x1) {
+    if (ratio_b < (uint ***)0x186a0) {
+      fmt_string = (char *)0x10559840/*ROM*/;
+      status_detail = (uint ***)ratio_b;
     }
     else {
-      pcVar3 = (char *)0x10559838/*ROM*/;
+      fmt_string = (char *)0x10559838/*ROM*/;
     }
   }
-  else if ((uint ***)ppuStack_c == (uint ***)0xa) {
-    if ((uint ***)ppuStack_10 == (uint ***)0x1) {
-      pcVar3 = (char *)0x10559844/*ROM*/;
+  else if ((uint ***)ratio_a == (uint ***)0xa) {
+    if ((uint ***)ratio_b == (uint ***)0x1) {
+      fmt_string = (char *)0x10559844/*ROM*/;
     }
     else {
-      pcVar3 = (char *)0x1055984c/*ROM*/;
-      param_3 = (uint ***)((uint)ppuStack_10 / 10);
-      pppuVar4 = (uint ***)((uint)ppuStack_10 % 10);
+      fmt_string = (char *)0x1055984c/*ROM*/;
+      status_detail = (uint ***)((uint)ratio_b / 10);
+      fmt_arg2 = (uint ***)((uint)ratio_b % 10);
     }
   }
   else {
-    if ((uint ***)ppuStack_10 != (uint ***)0x1) goto LAB_10389882;
-    if (ppuStack_c < (uint ***)0x2710) {
-      pcVar3 = (char *)0x1055985c/*ROM*/;
-      param_3 = (uint ***)ppuStack_c;
+    if ((uint ***)ratio_b != (uint ***)0x1) goto LAB_10389882;
+    if (ratio_a < (uint ***)0x2710) {
+      fmt_string = (char *)0x1055985c/*ROM*/;
+      status_detail = (uint ***)ratio_a;
     }
     else {
-      pcVar3 = (char *)0x10559854/*ROM*/;
+      fmt_string = (char *)0x10559854/*ROM*/;
     }
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197a4/*SDRAM*/,pcVar3,param_3,pppuVar4);
+  format_string_to_buffer_10545140((uint8_t *)0x800197a4/*SDRAM*/, fmt_string, status_detail, fmt_arg2);
 LAB_10389882:
-  iVar1 = count_string_bytes((char *)0x800197a4/*SDRAM*/);
-  copy_string_with_limit((char *)0x800197a4/*SDRAM*/,(void *)0x10559864/*ROM*/,6 - iVar1);
-  pvVar2 = (void *)menu_item_register(param_1);
-  glyph_draw(pvVar2,(byte *)0x800197a4/*SDRAM*/);
-  free_heap_if_flagged_10409d0a(&uStack_11,2);
+  buf_len = count_string_bytes((char *)0x800197a4/*SDRAM*/);
+  copy_string_with_limit((char *)0x800197a4/*SDRAM*/, (void *)0x10559864/*ROM*/, 6 - buf_len);
+  glyph_handle = (void *)menu_item_register(menu_item_id);
+  glyph_draw(glyph_handle, (byte *)0x800197a4/*SDRAM*/);
+  free_heap_if_flagged_10409d0a(&heap_flag, 2);
   return;
 }

@@ -15,35 +15,35 @@
 #include "globals.h"
 #include "funcs.h"
 
-void draw_ui_element_by_index(int param_1,int param_2)
+void draw_ui_element_by_index(int item_base, int item_index)
 
 {
-  short sVar1;
-  uint32_t *puVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
+  short vtbl_adj;
+  uint32_t *pair_buf;
+  int obj_a;
+  int obj_b;
+  int word_lo;
+  int word_hi;
+  int copy_stride;
   uintptr_t sp;
-  uint32_t uStack_38;
-  uint32_t auStack_34 [4];
-  uint32_t uStack_24;
-  uint8_t local_20 [4];
-  uint32_t uStack_1c;
-  uint8_t local_18 [4];
-  uint32_t uStack_14;
-  uint8_t local_10 [8];
-  
-  iVar3 = menu_item_register(param_1);
-  iVar4 = menu_item_register(param_1);
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);
-  (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
-            (&uStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  puVar2 = auStack_34 + 1;
-  alloc_two_word_pair_1045bc2e(puVar2,0,0);
-  switch(param_2) {
+  uint32_t pair_word0;
+  uint32_t src_words[4];
+  uint32_t dst_buf_a;
+  uint8_t this_a[4];
+  uint32_t dst_buf_b;
+  uint8_t this_b[4];
+  uint32_t dst_buf_c;
+  uint8_t this_c[8];
+
+  obj_a = menu_item_register(item_base);
+  obj_b = menu_item_register(item_base);
+  (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 0);
+  (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 0);
+  (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].fn)
+            (&pair_word0, ((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].adj + obj_a);
+  pair_buf = src_words + 1;
+  alloc_two_word_pair_1045bc2e(pair_buf, 0, 0);
+  switch (item_index) {
   case 0:
   case 1:
   case 2:
@@ -52,40 +52,38 @@ void draw_ui_element_by_index(int param_1,int param_2)
   case 5:
   case 6:
   case 7:
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar5 = read_first_word_1045bd4c(&uStack_38);
-    iVar6 = get_second_word_of_struct(&uStack_38);
-    store_two_words_to_memory(puVar2,iVar5 + ((8 - param_2) * -8 + 0x9eU & 0xffff),iVar6 + 0x14);
-    iVar6 = *(int *)(iVar4 + 0xc);
-    sVar1 = *(short *)(iVar6 + 0x10);
-    iVar5 = 8;
+    (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 6);
+    word_lo = read_first_word_1045bd4c(&pair_word0);
+    word_hi = get_second_word_of_struct(&pair_word0);
+    store_two_words_to_memory(pair_buf, word_lo + ((8 - item_index) * -8 + 0x9eU & 0xffff), word_hi + 0x14);
+    word_hi = *(int *)(obj_b + 0xc);
+    vtbl_adj = *(short *)(word_hi + 0x10);
+    copy_stride = 8;
     do {
-      iVar7 = iVar5 + -4;
-      *(uint32_t *)((int)&uStack_24 + iVar5) = *(uint32_t *)((int)auStack_34 + iVar5);
-      iVar5 = iVar7;
-    } while (iVar7 != 0);
-    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,local_20);
-    free_heap_block_if_flagged_1045bc54(local_20,2);
-    (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
+      copy_stride = copy_stride + -4;
+      *(uint32_t *)((int)&dst_buf_a + copy_stride) = *(uint32_t *)((int)src_words + copy_stride);
+    } while (copy_stride != 0);
+    (((vtbl_entry *)(word_hi))[2].fn)(vtbl_adj + obj_b, this_a);
+    free_heap_block_if_flagged_1045bc54(this_a, 2);
+    (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
+    (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 8:
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,2);
-    iVar5 = read_first_word_1045bd4c(&uStack_38);
-    iVar6 = get_second_word_of_struct(&uStack_38);
-    store_two_words_to_memory(puVar2,iVar5 + 0x9c,iVar6 + 0x14);
-    iVar6 = *(int *)(iVar4 + 0xc);
-    sVar1 = *(short *)(iVar6 + 0x10);
-    iVar5 = 8;
+    (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
+    word_lo = read_first_word_1045bd4c(&pair_word0);
+    word_hi = get_second_word_of_struct(&pair_word0);
+    store_two_words_to_memory(pair_buf, word_lo + 0x9c, word_hi + 0x14);
+    word_hi = *(int *)(obj_b + 0xc);
+    vtbl_adj = *(short *)(word_hi + 0x10);
+    copy_stride = 8;
     do {
-      iVar7 = iVar5 + -4;
-      *(uint32_t *)((int)&uStack_1c + iVar5) = *(uint32_t *)((int)auStack_34 + iVar5);
-      iVar5 = iVar7;
-    } while (iVar7 != 0);
-    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,local_18);
-    free_heap_block_if_flagged_1045bc54(local_18,2);
-    (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
+      copy_stride = copy_stride + -4;
+      *(uint32_t *)((int)&dst_buf_b + copy_stride) = *(uint32_t *)((int)src_words + copy_stride);
+    } while (copy_stride != 0);
+    (((vtbl_entry *)(word_hi))[2].fn)(vtbl_adj + obj_b, this_b);
+    free_heap_block_if_flagged_1045bc54(this_b, 2);
+    (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
+    (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 9:
   case 10:
@@ -95,26 +93,26 @@ void draw_ui_element_by_index(int param_1,int param_2)
   case 0xe:
   case 0xf:
   case 0x10:
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar5 = read_first_word_1045bd4c(&uStack_38);
-    iVar6 = get_second_word_of_struct(&uStack_38);
-    store_two_words_to_memory(puVar2,iVar5 + ((param_2 + -8) * 8 + 0x9aU & 0xffff),iVar6 + 0x14);
-    iVar6 = *(int *)(iVar4 + 0xc);
-    sVar1 = *(short *)(iVar6 + 0x10);
-    iVar5 = 8;
+    (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 6);
+    word_lo = read_first_word_1045bd4c(&pair_word0);
+    word_hi = get_second_word_of_struct(&pair_word0);
+    store_two_words_to_memory(pair_buf, word_lo + ((item_index + -8) * 8 + 0x9aU & 0xffff), word_hi + 0x14);
+    word_hi = *(int *)(obj_b + 0xc);
+    vtbl_adj = *(short *)(word_hi + 0x10);
+    copy_stride = 8;
     do {
-      iVar7 = iVar5 + -4;
-      *(uint32_t *)((int)&uStack_14 + iVar5) = *(uint32_t *)((int)auStack_34 + iVar5);
-      iVar5 = iVar7;
-    } while (iVar7 != 0);
-    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,local_10);
-    free_heap_block_if_flagged_1045bc54(local_10,2);
-    (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
+      copy_stride = copy_stride + -4;
+      *(uint32_t *)((int)&dst_buf_c + copy_stride) = *(uint32_t *)((int)src_words + copy_stride);
+    } while (copy_stride != 0);
+    (((vtbl_entry *)(word_hi))[2].fn)(vtbl_adj + obj_b, this_c);
+    free_heap_block_if_flagged_1045bc54(this_c, 2);
+    (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
+    (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   default:
+    break;
   }
-  free_heap_block_if_flagged_1045bc54(puVar2,2);
-  free_heap_block_if_flagged_1045bc54(&uStack_38,2);
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  free_heap_block_if_flagged_1045bc54(&pair_word0, 2);
   return;
 }

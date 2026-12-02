@@ -16,23 +16,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-void format_and_register_menu_item_1038ac7e(int param_1,void *param_2,uint32_t param_3,void *param_4)
+void format_and_register_menu_item_1038ac7e(int menu_item_id, void *field_value, uint32_t unused_param, void *format_arg)
 
 {
-  void *pvVar1;
-  char *pcVar2;
-  
-  if (param_2 == 0) {
-    pcVar2 = (char *)0x10559958/*ROM*/;
+  void *registered_handle;
+  char *selected_string;
+
+  if (field_value == 0) {
+    selected_string = (char *)0x10559958/*ROM*/;
   }
-  else if (param_2 < (void *)0x2710) {
-    pcVar2 = (char *)0x10559968/*ROM*/;
+  else if (field_value < (void *)0x2710) {
+    selected_string = (char *)0x10559968/*ROM*/;
   }
   else {
-    pcVar2 = (char *)0x10559960/*ROM*/;
+    selected_string = (char *)0x10559960/*ROM*/;
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197cd/*SDRAM*/,pcVar2,param_2,param_4);
-  pvVar1 = (void *)menu_item_register(param_1);
-  glyph_draw(pvVar1,(byte *)0x800197cd/*SDRAM*/);
+
+  format_string_to_buffer_10545140((uint8_t *)0x800197cd/*SDRAM*/, selected_string, field_value, format_arg);
+  registered_handle = (void *)menu_item_register(menu_item_id);
+  glyph_draw(registered_handle, (byte *)0x800197cd/*SDRAM*/);
   return;
 }

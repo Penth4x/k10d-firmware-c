@@ -18,52 +18,52 @@
 #include "globals.h"
 #include "funcs.h"
 
-void format_and_log_buffer_state(int param_1,uint param_2,void *param_3)
+void format_and_log_buffer_state(int menu_item_id, uint divisor, void *source_ptr)
 
 {
-  int iVar1;
-  void *pvVar2;
-  char *pcVar3;
-  void **ppvVar4;
-  uintptr_t sp;
-  int *piVar5;
-  uint8_t auStack_28 [4];
-  uint8_t uStack_11;
-  void *pvStack_10;
-  void **ppvStack_c;
-  
-  piVar5 = (int *)auStack_28;
-  alloc_one_byte_if_null_10409cf6(&uStack_11);
-  pvStack_10 = (void *)0x0;
-  ppvStack_c = (void **)0x0;
-  ppvVar4 = &pvStack_10;
-  *piVar5 = (int)&ppvStack_c;
-  pvVar2 = param_3;
-  compute_division_quotient_remainder(&uStack_11,param_2,(uint)param_3,(uint *)ppvVar4,(uint *)*piVar5);
-  if (param_3 == 0) {
-    pcVar3 = (char *)0x105598a0/*ROM*/;
+  int str_len;
+  void *fmt_arg3;
+  char *msg_str;
+  void **fmt_arg4;
+  int *slot_ptr;
+  uint8_t slot_buf[4];
+  uint8_t alloc_flag;
+  void *quot_out;
+  void **rem_out;
+
+  slot_ptr = (int *)slot_buf;
+  alloc_one_byte_if_null_10409cf6(&alloc_flag);
+  quot_out = (void *)0x0;
+  rem_out = (void **)0x0;
+  fmt_arg4 = &quot_out;
+  *slot_ptr = (int)&rem_out;
+  fmt_arg3 = source_ptr;
+  compute_division_quotient_remainder(&alloc_flag, divisor, (uint)source_ptr,
+                                      (uint *)fmt_arg4, (uint *)*slot_ptr);
+  if (source_ptr == 0) {
+    msg_str = (char *)0x105598a0/*ROM*/;
   }
   else {
-    pvVar2 = pvStack_10;
-    if ((pvStack_10 == 0) && (ppvStack_c == (void **)0x0)) {
-      pcVar3 = (char *)0x105598a8/*ROM*/;
+    fmt_arg3 = quot_out;
+    if ((quot_out == 0) && (rem_out == (void **)0x0)) {
+      msg_str = (char *)0x105598a8/*ROM*/;
     }
-    else if (pvStack_10 < (void *)0xa) {
-      pcVar3 = (char *)0x105598b0/*ROM*/;
-      ppvVar4 = ppvStack_c;
+    else if (quot_out < (void *)0xa) {
+      msg_str = (char *)0x105598b0/*ROM*/;
+      fmt_arg4 = rem_out;
     }
-    else if (pvStack_10 < (void *)0x3e8) {
-      pcVar3 = (char *)0x105598c4/*ROM*/;
+    else if (quot_out < (void *)0x3e8) {
+      msg_str = (char *)0x105598c4/*ROM*/;
     }
     else {
-      pcVar3 = (char *)0x105598bc/*ROM*/;
+      msg_str = (char *)0x105598bc/*ROM*/;
     }
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197b2/*SDRAM*/,pcVar3,pvVar2,ppvVar4);
-  iVar1 = count_string_bytes((char *)0x800197b2/*SDRAM*/);
-  copy_string_with_limit((char *)0x800197b2/*SDRAM*/,(void *)0x105598c8/*ROM*/,4 - iVar1);
-  pvVar2 = (void *)menu_item_register(param_1);
-  glyph_draw(pvVar2,(byte *)0x800197b2/*SDRAM*/);
-  free_heap_if_flagged_10409d0a(&uStack_11,2);
+  format_string_to_buffer_10545140((uint8_t *)0x800197b2/*SDRAM*/, msg_str, fmt_arg3, fmt_arg4);
+  str_len = count_string_bytes((char *)0x800197b2/*SDRAM*/);
+  copy_string_with_limit((char *)0x800197b2/*SDRAM*/, (void *)0x105598c8/*ROM*/, 4 - str_len);
+  fmt_arg3 = (void *)menu_item_register(menu_item_id);
+  glyph_draw(fmt_arg3, (byte *)0x800197b2/*SDRAM*/);
+  free_heap_if_flagged_10409d0a(&alloc_flag, 2);
   return;
 }
