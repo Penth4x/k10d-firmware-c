@@ -15,19 +15,29 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_two_menu_lists(cls_105590b8 *param_1,int param_2)
+void build_two_menu_lists(cls_105590b8 *menu_mgr, int entry_count)
 
 {
-  int iVar1;
-  
-  param_1->field_0x30 = param_2;
-  iVar1 = menu_item_register((int)param_1);
-  menu_list_build((int *)(iVar1),(uint16_t *)(&param_1->field_0x34 + param_2 * 2),(uint8_t)(3),(uint8_t)(0));
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register((int)param_1);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register((int)param_1);
-  menu_list_build((int *)(iVar1),(uint16_t *)((int)&param_1->field_0x54 + param_2 * 2),(uint8_t)(4),(uint8_t)(0));
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  return;
+  int sub_obj;
+
+  menu_mgr->field_0x30 = entry_count;
+
+  sub_obj = menu_item_register((int)menu_mgr);
+  menu_list_build((int *)sub_obj,
+                  (uint16_t *)(&menu_mgr->field_0x34 + entry_count * 2),
+                  (uint8_t)3, (uint8_t)0);
+  /* vtable slot 1 dispatch; this-adjustment is a sign-extended 16-bit offset */
+  ((vtbl_entry *)(*(int *)(sub_obj + 0xc)))[1].fn(
+      sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8), 1);
+
+  sub_obj = menu_item_register((int)menu_mgr);
+  ((vtbl_entry *)(*(int *)(sub_obj + 0xc)))[1].fn(
+      sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8), 1);
+
+  sub_obj = menu_item_register((int)menu_mgr);
+  menu_list_build((int *)sub_obj,
+                  (uint16_t *)(&menu_mgr->field_0x54 + entry_count * 2),
+                  (uint8_t)4, (uint8_t)0);
+  ((vtbl_entry *)(*(int *)(sub_obj + 0xc)))[1].fn(
+      sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8), 1);
 }

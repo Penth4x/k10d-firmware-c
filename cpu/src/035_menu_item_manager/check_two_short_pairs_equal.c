@@ -14,18 +14,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_two_short_pairs_equal(void *param_1)
+uint32_t check_two_short_pairs_equal(cls_105584bc *obj)
 
 {
-  uint32_t uVar1;
-  uint32_t r5_in;
-  
-  if ((*(short *)(*(int *)((int)param_1 + 0x34) + 4) == *(short *)((int)param_1 + 0x30)) &&
-     (*(short *)(*(int *)((int)param_1 + 0x34) + 6) == *(short *)((int)param_1 + 0x32))) {
-    uVar1 = poll_and_update_state_entry(param_1,r5_in);
+  uint32_t result;
+  uint32_t caller_r5;
+
+  if ((*(short *)((int)obj->field_0x34 + 4) == *(short *)((int)obj + 0x30)) &&
+      (*(short *)((int)obj->field_0x34 + 6) == *(short *)((int)obj + 0x32))) {
+    result = poll_and_update_state_entry(obj, caller_r5);
   }
   else {
-    uVar1 = 1;
+    result = 1;
   }
-  return uVar1;
+  return result;
 }

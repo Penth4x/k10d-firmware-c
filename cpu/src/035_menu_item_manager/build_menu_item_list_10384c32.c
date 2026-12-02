@@ -14,21 +14,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_menu_item_list_10384c32(cls_105590b8 *param_1,int param_2)
+void build_menu_item_list_10384c32(cls_105590b8 *menu_obj,int item_count)
 
 {
-  int iVar1;
-  
-  param_1->field_0x30 = param_2;
-  iVar1 = menu_item_register((int)param_1);
-  menu_list_build((int *)(iVar1),(uint16_t *)(&param_1->field_0x34 + param_2 * 2),(uint8_t)(3),(uint8_t)(0));
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register((int)param_1);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register((int)param_1);
-  menu_list_build((int *)(iVar1),(uint16_t *)((int)&param_1->field_0x54 + param_2 * 2),(uint8_t)(4),(uint8_t)(0));
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  register_and_configure_menu_items((int)(param_1));
-  invoke_virtual_slot_twice_10384fde((int)(param_1));
+  int reg_result;
+
+  menu_obj->field_0x30 = item_count;
+  reg_result = menu_item_register((int)menu_obj);
+  menu_list_build((int *)(reg_result),(uint16_t *)(&menu_obj->field_0x34 + item_count * 2),(uint8_t)(3),(uint8_t)(0));
+  (((vtbl_entry*)(*(int *)(reg_result + 0xc)))[1].fn)(reg_result + *(short *)(*(int *)(reg_result + 0xc) + 8),1);
+  reg_result = menu_item_register((int)menu_obj);
+  (((vtbl_entry*)(*(int *)(reg_result + 0xc)))[1].fn)(reg_result + *(short *)(*(int *)(reg_result + 0xc) + 8),1);
+  reg_result = menu_item_register((int)menu_obj);
+  menu_list_build((int *)(reg_result),(uint16_t *)((int)&menu_obj->field_0x54 + item_count * 2),(uint8_t)(4),(uint8_t)(0));
+  (((vtbl_entry*)(*(int *)(reg_result + 0xc)))[1].fn)(reg_result + *(short *)(*(int *)(reg_result + 0xc) + 8),1);
+  register_and_configure_menu_items((int)(menu_obj));
+  invoke_virtual_slot_twice_10384fde((int)(menu_obj));
   return;
 }

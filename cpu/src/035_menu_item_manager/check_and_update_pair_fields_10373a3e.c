@@ -17,20 +17,30 @@
 #include "globals.h"
 #include "funcs.h"
 
-void check_and_update_pair_fields_10373a3e(void *param_1)
+void check_and_update_pair_fields_10373a3e(cls_105584bc *obj)
 
 {
-  uintptr_t sp;
-  int iStack_c;
-  
-  if ((*(short *)((int)param_1 + 0x2c) != 0) && (*(short *)((int)param_1 + 0x2e) != 0)) {
-    iStack_c = 0;
-    dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
-    if (iStack_c != 0) {
-      if (((uint)*(ushort *)(iStack_c + 4) != (uint)*(ushort *)((int)param_1 + 0x2c)) ||
-         (*(short *)(iStack_c + 6) != *(short *)((int)param_1 + 0x2e))) {
-        dispatch_three_params_and_return_offset(param_1,(uint)*(ushort *)((int)param_1 + 0x2c),
-                     (uint)*(ushort *)((int)param_1 + 0x2e));
+  int source_handle;
+  uint16_t pair_lo;
+  uint16_t pair_hi;
+
+  /* 16-bit reads at 0x2c/0x2e — struct fields are uint8_t, so cast is required */
+  pair_lo = *(uint16_t *)((int)obj + 0x2c);
+  pair_hi = *(uint16_t *)((int)obj + 0x2e);
+
+  if ((pair_lo != 0) && (pair_hi != 0)) {
+    source_handle = 0;
+    dispatch_event_and_return_offset(obj, &source_handle, 0xffffffff);
+    if (source_handle != 0) {
+      /* re-read obj fields after the dispatch call (original re-loads them) */
+      pair_lo = *(uint16_t *)((int)obj + 0x2c);
+      pair_hi = *(uint16_t *)((int)obj + 0x2e);
+      if ((*(uint16_t *)(source_handle + 4) != pair_lo) ||
+          (*(uint16_t *)(source_handle + 6) != pair_hi)) {
+        /* volatile prevents fcc from CSE-ing this lduh with the compare load above;
+           original emits a separate lduh @(r13,r8) at 0x10373a8c for the 3rd arg */
+        dispatch_three_params_and_return_offset(obj, pair_lo,
+                     *(volatile uint16_t *)((int)obj + 0x2e));
       }
     }
   }

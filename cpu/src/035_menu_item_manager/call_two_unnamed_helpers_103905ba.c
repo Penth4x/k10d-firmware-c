@@ -14,9 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_unnamed_helpers_103905ba(uint32_t param_x0)
+void call_two_unnamed_helpers_103905ba(cls_1055a304 *obj)
 {
   get_or_create_singleton_object_1036c796();
-  invoke_virtual_slot_on_four_object_arrays((uint32_t)param_x0);
+  invoke_virtual_slot_on_four_object_arrays((uint32_t)obj);
   return;
 }
