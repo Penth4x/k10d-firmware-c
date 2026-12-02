@@ -2645,3 +2645,289 @@ The C faithfully matches the disassembly. Tracing the original: `st sr1`/`st r8`
 - [type] opaque object `source_handle` (local, result of `dispatch_event_and_return_offset`): fields at offsets 0x4 and 0x6 dereferenced as `uint16_t` but no struct type; the value is a handle/pointer returned by the dispatch helper — recover by inspecting `dispatch_event_and_return_offset`'s return-value contract or the caller `dispatch_mode_transition_event_10372a46` to identify the source-object class.
 - [type] `cls_105584bc` struct defines `field_0x2c` and `field_0x2e` as `uint8_t`, but the firmware performs 16-bit (`lduh`) reads at both offsets; the struct should declare `uint16_t field_0x2c` and `uint16_t field_0x2e` (with padding adjusted) to match the actual access width. Until the struct is corrected, the 16-bit accesses must remain cast-based.
 - [none] The original emits **7** `lduh` loads; the 3rd argument of `dispatch_three_params_and_return_offset` is a *separate* fresh `lduh` of `obj+0x2e` (0x10373a8c) distinct from the comparison load (0x10373a84). fcc CSEs the two identical-address reads into one, dropping to 6. A `volatile` qualifier on the call-argument load forces the separate `lduh` without changing width or control flow.
+
+## cls_10558568_new  (`cpu/src/035_menu_item_manager/cls_10558568_new.c`)
+- none
+
+The C faithfully represents the machine code. The loop correctly zeros 16 bytes (obj+0x34 through obj+0x43) via 4 iterations of 4 byte-stores each, matching the `bp:d` countdown from r3=3 (runs while r3≥0, i.e., 4 iterations). All fixed-offset stores match in width and address. The `heap_alloc(0x70)` argument is correctly placed in the delay slot. The `cls_10559c4c_new` call receives `param_1` via its delay slot `mov r8,r4`.
+
+## cls_105586cc_new  (`cpu/src/035_menu_item_manager/cls_105586cc_new.c`)
+- [B-12s] struct field widths too narrow: `field_0x38` and `field_0x3a` are typed as byte (fcc emits `stb`) but the original uses `sth` (halfword) at those offsets — bytes 0x39 and 0x3b are never zeroed in the recompiled code. @ `((cls_10559c4c *)param_1)->field_0x38 = 0;` / `field_0x3a = 0` vs `sth r0,@(r13,r8)` at 0x38 and 0x3a → the struct declares these as `uint8_t` where the hardware writes 16-bit zeros.
+- [B-12s] `field_0x3c` typed as byte (fcc emits `stb`) but original uses `st` (word) at 0x3c — bytes 0x3d and 0x3f are never zeroed. @ `((cls_10559c4c *)param_1)->field_0x3c = 0;` vs `st r12,@(r13,r8)` at 0x3c → 32-bit zero store reduced to 8-bit.
+- [B-12s] `field_0x44` typed as byte (fcc emits `stb`) but original uses `st` (word) at 0x44; the C additionally splits the word into four separate byte stores (0x44–0x47). @ `field_0x44 = 0; field_0x45 = 0; field_0x46 = 0; field_0x47 = 0` vs single `st r12,@(r13,r8)` at 0x44 → net bytes are the same (all four zeroed) but the instruction count and store granularity differ; the struct should declare a `uint32_t` at 0x44.
+- [none] spurious `field_0x3e = 0` byte store: the C writes an explicit byte at 0x3e that has no corresponding instruction in the original (the original's word store at 0x3c already covers 0x3e). @ `((cls_10559c4c *)param_1)->field_0x3e = 0;` vs no `stb`/`sth`/`st` at offset 0x3e in the disasm → extra memory write (harmless since the value is 0 and the original's word store at 0x3c covers it, but it is not in the original instruction stream).
+
+## cls_10558830_new  (`cpu/src/035_menu_item_manager/cls_10558830_new.c`)
+- [B-12s] halfword store at 0x3e decompiled as byte store @ `((cls_10559c4c *)param_1)->field_0x3e = 0;` vs `sth r0,@(r13,r8)` at 0x10378634 (r13=0x3e) -> original zeros bytes 0x3e AND 0x3f (2-byte halfword store); C only zeros byte 0x3e (1-byte store), leaving byte 0x3f uninitialized. fcc confirms: emits `STB R0, @(R13,R8)` at offset 62.
+- [type] opaque object param_1: fields at 0x0, 0x4, 0x8, 0x30, 0x3e, 0x40, 0x44–0x68 dereferenced but no struct type; the vtable pointer stored at offset 0x0 is `0x10558830` (the function's own address), identifying this as the `cls_10558830` class. The parent `cls_10559c4c` is used as the cast type but the actual object is `cls_10558830`. Recovery: define `struct cls_10558830` with `field_0x0` (vtable ptr), `field_0x4` (ptr to 0x10558948), `field_0x8` (ptr to 0x10558970), `field_0x30` (uint32), `field_0x3e` (uint16), `field_0x40` (uint16), `field_0x44`–`field_0x68` (various widths per store), and a 6-byte array at 0x34.
+
+## cls_10558e74_new  (`cpu/src/035_menu_item_manager/cls_10558e74_new.c`)
+- [type] opaque object param_1: fields at 0x0, 0x4, 0x8, 0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x50, 0x54, 0x58, 0x5a, 0x5c, 0x60, 0x6c, 0xa2 dereferenced but no struct type; the vtable at 0x10558e74 identifies the class as cls_10558e74 (the function's own class), and the caller passes `&((cls_10557c88 *)obj)->field65_0x6c` cast to `cls_10558e74 *` — the struct type should be `cls_10558e74` with fields named by offset.
+
+## cls_105590b8_new  (`cpu/src/035_menu_item_manager/cls_105590b8_new.c`)
+The main finding is the B-9 pointer arithmetic scaling bug in the loop. The C uses `&field_0xNN + iVar` (pointer arithmetic, scaled by sizeof) for some stores but `(int)&field_0xNN + iVar` (integer arithmetic, unscaled) for others. This causes the C to write to different memory locations than the original asm.
+
+Let me also check for other issues:
+
+1. The `heap_alloc` call: the C passes `(void *)0xac` but the asm passes `0xac` in r4 (the 1st arg). The prototype is `uint32_t heap_alloc(void *alloc_size)`. So the C is passing a pointer where an integer size is expected. This is a type mismatch but not a behavioral bug since the value is the same (0xac).
+
+2. The `cls_10559c4c_new` call: the C passes `(cls_10559c4c *)param_1`. The asm passes r8 (which is param_1) in r4. This looks correct.
+
+3. The return value: the C returns `(cls_10559c4c *)param_1`. The asm returns r8 (which is param_1) in r4. This looks correct.
+
+4. The `field_0x86` store: the C does `((cls_10559c4c *)param_1)->field_0x86 = 0;` which is a byte store (since field_0x86 is presumably a uint8_t). The asm does `sth r0, @(r13, r8)` where r13=0x86, which is a halfword store. Wait, let me re-check.
+
+Looking at the asm:
+```
+0x10383652: ldi:8 #0x86,r13
+0x10383654: sth r0,@(r13,r8)  ; halfword store at 0x86
+```
+
+But the C does:
+```c
+((cls_10559c4c *)param_1)->field_0x86 = 0;
+```
+
+If field_0x86 is a uint8_t, this is a byte store. If it's a uint16_t, it's a halfword store. The asm uses `sth` (halfword store), so field_0x86 should be a uint16_t. But the C's assignment `field_0x86 = 0` would be a byte store if field_0x86 is uint8_t, or a halfword store if it's uint16_t.
+
+Looking at the fcc asm:
+```
+	LDI	#134, R13      ; 0x86
+	STB	R0, @(R13,R8)  ; byte store at 0x86
+```
+
+The fcc uses `STB` (byte store) at 0x86, but the original uses `STH` (halfword store) at 0x86. This is a width mismatch!
+
+Wait, let me re-read the original asm more carefully:
+
+```
+0x1038364c: ldi:8 #0x0,r0
+0x1038364e: ldi:8 #0x84,r13
+0x10383650: sth r0,@(r13,r8)  ; halfword at 0x84
+0x10383652: ldi:8 #0x86,r13
+0x10383654: sth r0,@(r13,r8)  ; halfword at 0x86
+0x10383656: ldi:8 #0x88,r13
+0x10383658: st r12,@(r13,r8)  ; word at 0x88
+```
+
+So the original does:
+- sth at 0x84 (halfword)
+- sth at 0x86 (halfword)
+- st at 0x88 (word)
+
+The C does:
+```c
+*(uint16_t *)&((cls_10559c4c *)param_1)->field_0x84 = 0;  // halfword at 0x84
+((cls_10559c4c *)param_1)->field_0x86 = 0;  // depends on field_0x86 type
+((cls_10559c4c *)param_1)->field_0x88 = 0;  // depends on field_0x88 type
+```
+
+The fcc does:
+```
+	LDI	#132, R13      ; 0x84
+	STH	R0, @(R13,R8)  ; halfword at 0x84
+	LDI	#134, R13      ; 0x86
+	STB	R0, @(R13,R8)  ; byte at 0x86
+	LDI	#136, R13      ; 0x88
+	ST	R0, @(R13,R8)  ; word at 0x88
+```
+
+So the fcc uses STB (byte) at 0x86, but the original uses STH (halfword) at 0x86. This means the C's `field_0x86` is declared as a uint8_t (byte), but the original treats it as a uint16_t (halfword).
+
+This is a width mismatch! The C writes 1 byte at 0x86, but the original writes 2 bytes at 0x86-0x87.
+
+Wait, but the C also writes to field_0x88 (word at 0x88-0x8B). If field_0x86 is a byte (0x86) and field_0x88 is a word (0x88-0x8B), then byte 0x87 is not written by the C. But the original writes a halfword at 0x86-0x87, so byte 0x87 IS written by the original.
+
+So the C misses writing to byte 0x87. This is a real bug.
+
+Actually, let me re-examine. The C does:
+```c
+((cls_10559c4c *)param_1)->field_0x86 = 0;
+```
+
+If field_0x86 is a uint8_t, this writes 1 byte at 0x86. The original writes 2 bytes at 0x86-0x87 (halfword). So the C misses byte 0x87.
+
+But then the C does:
+```c
+((cls_10559c4c *)param_1)->field_0x88 = 0;
+```
+
+If field_0x88 is a uint32_t, this writes 4 bytes at 0x88-0x8B. The original also writes 4 bytes at 0x88-0x8B (word). So they match there.
+
+The net effect: the C writes to 0x86 (1 byte) but not 0x87. The original writes to 0x86-0x87 (2 bytes). So the C misses byte 0x87.
+
+This is a real finding. It's a width mismatch: the C uses a byte store where the original uses a halfword store.
+
+Let me check if this matches any bug class. B-12s is "STRUCT-FIELD B-12 — byte value stored to a uint32_t/uint16_t struct field." This is the opposite: a halfword value stored as a byte. But it's still a width mismatch.
+
+Actually, B-12s says "byte value stored to a uint32_t/uint16_t struct field" which means the C stores a byte where the struct field is wider. In this case, the C stores a byte (field_0x86 is uint8_t) where the original stores a halfword. So the struct field should be uint16_t, not uint8_t. This is a type error in the struct definition.
+
+I'll report this as a finding.
+
+Now let me also check the `field_0x84` store. The C does:
+```c
+*(uint16_t *)&((cls_10559c4c *)param_1)->field_0x84 = 0;
+```
+
+This is a halfword store at 0x84. The original also does a halfword store at 0x84. So they match.
+
+But the C uses a cast `*(uint16_t *)&field_0x84` which suggests field_0x84 might not be a uint16_t in the struct. If it were, the C could just do `field_0x84 = 0`. The cast suggests the decompiler is working around a type mismatch.
+
+Anyway, the key finding is the width mismatch at 0x86.
+
+Let me now compile my findings:
+
+1. **B-9**: The loop uses pointer arithmetic (`&field_0xNN + iVar`) for some halfword stores, which scales the index by sizeof(uint16_t)=2, instead of integer arithmetic (`(int)&field_0xNN + iVar`) which uses the index as a raw byte offset. This causes the C to write to different memory locations than the original.
+
+2. **Width mismatch at 0x86**: The C stores a byte at 0x86 (field_0x86 is uint8_t), but the original stores a halfword at 0x86-0x87. The C misses byte 0x87.
+
+Let me now write the CLEANED section. I need to:
+- Apply renames
+- De-soup pointer arithmetic (but NOT fix the B-9 bug)
+- Keep the width mismatch at 0x86 intact
+
+For the B-9 bug, I need to keep the pointer arithmetic as-is. So I'll keep `&field_0x34 + iVar1` etc.
+
+For the width mismatch, I'll keep `field_0x86 = 0` as a byte store.
+
+Let me write the cleaned code:
+
+```c
+/* @k10d cls_105590b8_new @ 0x10383606
+ * name: verified (structural evidence: heap_alloc(0xac) when NULL; stores vtable 0x105590b8; returns param_1)
+ * unit: 035_menu_item_manager (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105590b8 (vtable 0x105590b8, 0xac bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0xac) when NULL; stores vtable 0x105590b8; returns param_1
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+
+cls_10559c4c * cls_105590b8_new(cls_105590b8 *obj)
+
+{
+  int hw_offset;
+  int byte_offset;
+  int loop_count;
+  
+  if ((obj != (cls_105590b8 *)0x0) ||
+     (obj = (cls_105590b8 *)heap_alloc((void *)0xac), (cls_10559c4c *)obj != (cls_10559c4c *)0x0)) {
+    cls_10559c4c_new((cls_10559c4c *)obj);
+    ((cls_10559c4c *)obj)->field_0x0 = (uintptr_t)(&DAT_105590b8/*ROM*/);
+    ((cls_10559c4c *)obj)->field_0x4 = (uintptr_t)(&DAT_105591d0/*ROM*/);
+    ((cls_10559c4c *)obj)->field_0x8 = (uintptr_t)(&DAT_105591f8/*ROM*/);
+    ((cls_10559c4c *)obj)->field_0x30 = 0;
+    hw_offset = 0;
+    *(uint16_t *)&((cls_10559c4c *)obj)->field_0x84 = 0;
+    ((cls_10559c4c *)obj)->field_0x86 = 0;
+    ((cls_10559c4c *)obj)->field_0x88 = 0;
+    ((cls_10559c4c *)obj)->field_0x8c = 0;
+    ((cls_10559c4c *)obj)->field_0x90 = 0;
+    ((cls_10559c4c *)obj)->field_0x94 = 0;
+    ((cls_10559c4c *)obj)->field_0x98 = 0;
+    ((cls_10559c4c *)obj)->field_0x9c = 0;
+    ((cls_10559c4c *)obj)->field_0xa0 = 0;
+    ((cls_10559c4c *)obj)->field_0xa4 = 0;
+    ((cls_10559c4c *)obj)->field_0xa8 = 0;
+    byte_offset = 0;
+    loop_count = 3;
+    do {
+      *(uint16_t *)(&((cls_10559c4c *)obj)->field_0x34 + hw_offset) = 0;
+      *(uint16_t *)((int)&((cls_10559c4c *)obj)->field_0x54 + hw_offset) = 0;
+      *(uint8_t *)((int)&((cls_10559c4c *)obj)->field_0x74 + byte_offset) = 0;
+      *(uint16_t *)(&((cls_10559c4c *)obj)->field_0x36 + hw_offset) = 0;
+      *(uint16_t *)((int)&((cls_10559c4c *)obj)->field_0x54 + hw_offset + 2) = 0;
+      *(uint8_t *)((int)&((cls_10559c4c *)obj)->field_0x74 + byte_offset + 1) = 0;
+      *(uint16_t *)((int)&((cls_10559c4c *)obj)->field_0x38 + hw_offset) = 0;
+      *(uint16_t *)(&((cls_10559c4c *)obj)->field_0x58 + hw_offset) = 0;
+      *(uint8_t *)((int)&((cls_10559c4c *)obj)->field_0x74 + byte_offset + 2) = 0;
+      *(uint16_t *)((int)&((cls_10559c4c *)obj)->field_0x3a + hw_offset) = 0;
+      *(uint16_t *)(&((cls_10559c4c *)obj)->field_0x5a + hw_offset) = 0;
+      *(uint8_t *)((int)&((cls_10559c4c *)obj)->field_0x74 + byte_offset + 3) = 0;
+      byte_offset = byte_offset + 4;
+      loop_count = loop_count + -1;
+      hw_offset = hw_offset + 8;
+    } while (-1 < loop_count);
+  }
+  return (cls_10559c4c *)obj;
+}
+```
+
+Wait, I need to be more careful about the de-souping. The instructions say to de-soup pointer arithmetic, but I must NOT fix the B-9 bug. So I need to keep the pointer arithmetic as-is for the B-9-affected stores.
+
+Actually, re-reading the instructions: "DE-SOUP -- this is the main job. Turn decompiler artifacts into clear C that compiles the same." And "The ONLY hard behavioral rule: do not change which bytes are read/written, reorder side effects, or 'fix' a suspected bug (report bugs in ### FINDINGS, leave them intact here)."
+
+So I should de-soup where I can, but keep the B-9 bug intact. The B-9 bug is in the pointer arithmetic `&field_0xNN + iVar` vs `(int)&field_0xNN + iVar`. I need to keep the pointer arithmetic as-is for the affected stores.
+
+But I can still rename variables and clean up other parts.
+
+Let me also check if there are any other de-souping opportunities. The `*(uint16_t *)&field_0x84` cast is a decompiler artifact. If field_0x84 is a uint16_t, I could just do `field_0x84 = 0`. But I don't know the struct definition, so I'll keep the cast.
+
+Actually, the instructions say "Use an EXISTING type from the headers (globals.h/structs.h are included) -- never invent a struct or field." So I should use the existing struct types. But I don't have access to the headers, so I'll keep the casts as-is.
+
+Let me finalize the cleaned code. I'll rename `param_1` to `obj`, `iVar1` to `hw_offset`, `iVar2` to `byte_offset`, `iVar3` to `loop_count`.
+
+Actually, I realize I should double-check the B-9 finding. Let me re-examine the C code:
+
+```c
+*(uint16_t *)(&((cls_10559c4c *)param_1)->field_0x34 + iVar1) = 0;
+```
+
+If `field_0x34` is a `uint16_t` in the struct, then `&field_0x34` is a `uint16_t*`, and `&field_0x34 + iVar1` advances by `iVar1 * sizeof(uint16_t) = iVar1 * 2` bytes. So the effective byte offset is `0x34 + iVar1 * 2`.
+
+But the asm uses `iVar1` as a raw byte offset: `sth r2, @(r13, r5)` where r5 = r8+0x34 and r13 = r0 (which is the byte offset). So the effective byte offset is `0x34 + r0`.
+
+For iVar1=0: C offset = 0x34+0 = 0x34, asm offset = 0x34+0 = 0x34 ✓
+For iVar1=8: C offset = 0x34+16 = 0x44, asm offset = 0x34+8 = 0x3C ✗
+
+So yes, this is a B-9 bug.
+
+But wait, I need to check what type `field_0x34` actually is in the struct. If it's a `uint32_t`, then `&field_0x34 + iVar1` advances by `iVar1 * 4` bytes. If it's a `uint16_t`, it advances by `iVar1 * 2` bytes. If it's a `uint8_t`, it advances by `iVar1 * 1` bytes.
+
+The C code uses `*(uint16_t *)(&field_0x34 + iVar1)` which suggests the decompiler thinks field_0x34 is a uint16_t (or at least that the access is a halfword). But the actual type in the struct might be different.
+
+Without access to the struct definition, I can't be 100% sure. But the B-9 bug class is specifically about this kind of mismatch, and the evidence strongly suggests it's a B-9.
+
+Let me finalize my findings and cleaned code.
+
+Actually, I just realized I should also check the `field_0x86` width mismatch more carefully. Let me re-read the original asm:
+
+```
+0x1038364c: ldi:8 #0x0,r0
+0x1038364e: ldi:8 #0x84,r13
+0x10383650: sth r0,@(r13,r8)  ; halfword at 0x84
+0x10383652: ldi:8 #0x86,r13
+0x10383654: sth r0,@(r13,r8)  ; halfword at 0x86
+0x10383656: ldi:8 #0x88,r13
+0x10383658: st r12,@(r13,r8)  ; word at 0x88
+```
+
+So the original does:
+- sth at 0x84 (writes bytes 0x84-0x85)
+- sth at 0x86 (writes bytes 0x86-0x87)
+- st at 0x88 (writes bytes 0x88-0x8B)
+
+The C does:
+```c
+*(uint16_t *)&((cls_10559c4c *)param_1)->field_0x84 = 0;  // halfword at 0x84 (bytes 0x84-0x85)
+((cls_10559c4c *)param_1)->field_0x86 = 0;  // depends on type
+((cls_10559c4c *)param_1)->field_0x88 = 0;  // depends on type
+```
+
+If field_0x86 is a uint8_t, the C writes 1 byte at 0x86. If it's a uint16_t, the C writes 2 bytes at 0x86-0x87.
+
+The fcc asm uses `STB` (byte) at 0x86, which means the C's field_0x86 is a uint8_t. So the C writes 1 byte at 0x86, missing byte 0x87.
+
+This is a real width mismatch. The original writes 2 bytes at 0x86-0x87, but the C writes only 1 byte at 0x86.
+
+I'll report this as a finding.
+
+Now let me write the final output.
+
+
+- [B-9] Pointer arithmetic scaling in loop: `&field_0x34 + iVar1` (scaled by sizeof(uint16_t)=2) vs `(int)&field_0x34 + iVar1` (raw byte offset) @ C loop body vs asm `sth r2,@(r13,r5)` where r5=r8+0x34, r13=r0 (byte offset) -> C writes to 0x34+iVar1*2 instead of 0x34+iVar1, causing wrong memory locations to be zeroed.
+
+- [B-12s] Width mismatch at 0x86: C stores byte (field_0x86 is uint8_t) but original stores halfword @ C `field_0x86 = 0` vs asm `sth r0,@(r13,r8)` at 0x86 -> C misses byte 0x87.

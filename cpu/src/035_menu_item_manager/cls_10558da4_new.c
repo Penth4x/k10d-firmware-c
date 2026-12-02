@@ -11,15 +11,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_10559fc0 * cls_10558da4_new(cls_10558da4 *param_1)
+cls_10559fc0 * cls_10558da4_new(cls_10558da4 *obj)
 
 {
-  if ((param_1 != (cls_10558da4 *)0x0) ||
-     (param_1 = (cls_10558da4 *)heap_alloc((void *)0x28), (cls_10559fc0 *)param_1 != (cls_10559fc0 *)0x0)) {
-    cls_10559fc0_new((cls_10559fc0 *)param_1);
-    ((cls_10559fc0 *)param_1)->field_0x0 = (uint32_t)&DAT_10558da4/*ROM*/;
-    ((cls_10559fc0 *)param_1)->field_0x4 = (uint32_t)&DAT_10558e2c/*ROM*/;
-    ((cls_10559fc0 *)param_1)->field_0x8 = (uint32_t)&DAT_10558e54/*ROM*/;
+  cls_10559fc0 *base;
+
+  if ((obj != NULL) ||
+      (obj = (cls_10558da4 *)heap_alloc((void *)0x28), obj != NULL)) {
+    base = (cls_10559fc0 *)obj;
+    cls_10559fc0_new(base);
+    base->field_0x0 = (uint32_t)&DAT_10558da4/*ROM*/;
+    base->field_0x4 = (uint32_t)&DAT_10558e2c/*ROM*/;
+    base->field_0x8 = (uint32_t)&DAT_10558e54/*ROM*/;
   }
-  return (cls_10559fc0 *)param_1;
+  return (cls_10559fc0 *)obj;
 }

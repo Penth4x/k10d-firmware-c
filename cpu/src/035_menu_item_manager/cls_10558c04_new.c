@@ -11,16 +11,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_10559fc0 * cls_10558c04_new(cls_10558c04 *param_1)
+cls_10559fc0 * cls_10558c04_new(cls_10558c04 *obj)
 
 {
-  if ((param_1 != (cls_10558c04 *)0x0) ||
-     (param_1 = (cls_10558c04 *)heap_alloc((void *)0x2c), (cls_10559fc0 *)param_1 != (cls_10559fc0 *)0x0)) {
-    cls_10559fc0_new((cls_10559fc0 *)param_1);
-    ((cls_10559fc0 *)param_1)->field_0x0 = (uint32_t)&DAT_10558c04/*ROM*/;
-    ((cls_10559fc0 *)param_1)->field_0x4 = (uint32_t)&DAT_10558c8c/*ROM*/;
-    ((cls_10559fc0 *)param_1)->field_0x8 = (uint32_t)&DAT_10558cb4/*ROM*/;
-    ((cls_10559fc0 *)param_1)->field_0x28 = 1;
+  if ((obj != (cls_10558c04 *)0x0) ||
+     (obj = (cls_10558c04 *)heap_alloc((void *)0x2c), (cls_10559fc0 *)obj != (cls_10559fc0 *)0x0)) {
+    cls_10559fc0_new((cls_10559fc0 *)obj);
+    ((cls_10559fc0 *)obj)->field_0x0 = (uint32_t)&DAT_10558c04/*ROM*/;
+    ((cls_10559fc0 *)obj)->field_0x4 = (uint32_t)&DAT_10558c8c/*ROM*/;
+    ((cls_10559fc0 *)obj)->field_0x8 = (uint32_t)&DAT_10558cb4/*ROM*/;
+    ((cls_10559fc0 *)obj)->field_0x28 = 1;
   }
-  return (cls_10559fc0 *)param_1;
+  return (cls_10559fc0 *)obj;
 }
