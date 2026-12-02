@@ -15,43 +15,59 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_mode_state_change_1038adc6(int param_1,uint param_2)
+void dispatch_mode_state_change_1038adc6(int obj_base, uint mode_mask)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
-  iVar4 = menu_item_register(param_1);
-  iVar5 = menu_item_register(param_1);
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
-  (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
-  (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
-  (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,0);
-  if ((param_2 & 4) == 0) {
-    if ((param_2 & 8) == 0) {
-      if ((param_2 & 3) != 0) {
-        (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
+  int obj_a;
+  int obj_b;
+  int obj_c;
+  int obj_d;
+  int obj_e;
+
+  obj_a = menu_item_register(obj_base);
+  obj_b = menu_item_register(obj_base);
+  obj_c = menu_item_register(obj_base);
+  obj_d = menu_item_register(obj_base);
+  obj_e = menu_item_register(obj_base);
+
+  /* Reset all five objects: vtable slot 1, arg 0 */
+  (((vtbl_entry *)(*(int *)(obj_c + 0xc)))[1].fn)(
+      *(short *)(*(int *)(obj_c + 0xc) + 8) + obj_c, 0);
+  (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(
+      *(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 0);
+  (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(
+      *(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 0);
+  (((vtbl_entry *)(*(int *)(obj_d + 0xc)))[1].fn)(
+      *(short *)(*(int *)(obj_d + 0xc) + 8) + obj_d, 0);
+  (((vtbl_entry *)(*(int *)(obj_e + 0xc)))[1].fn)(
+      *(short *)(*(int *)(obj_e + 0xc) + 8) + obj_e, 0);
+
+  /* Mode-select: bits 2,3 and 0,1 of mode_mask pick which object to activate */
+  if ((mode_mask & 4) == 0) {
+    if ((mode_mask & 8) == 0) {
+      if ((mode_mask & 3) != 0) {
+        (((vtbl_entry *)(*(int *)(obj_c + 0xc)))[1].fn)(
+            *(short *)(*(int *)(obj_c + 0xc) + 8) + obj_c, 1);
       }
     }
-    else if ((param_2 & 3) == 0) {
-      (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
+    else if ((mode_mask & 3) == 0) {
+      (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(
+          *(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     }
     else {
-      (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5);
+      /* B-3: original passes r5=1 here; C omits it */
+      (((vtbl_entry *)(*(int *)(obj_e + 0xc)))[1].fn)(
+          *(short *)(*(int *)(obj_e + 0xc) + 8) + obj_e);
     }
   }
-  else if ((param_2 & 3) == 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
+  else if ((mode_mask & 3) == 0) {
+    (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(
+        *(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
   }
   else {
-    (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4);
+    /* B-3: original passes r5=1 here; C omits it */
+    (((vtbl_entry *)(*(int *)(obj_d + 0xc)))[1].fn)(
+        *(short *)(*(int *)(obj_d + 0xc) + 8) + obj_d);
   }
   return;
 }

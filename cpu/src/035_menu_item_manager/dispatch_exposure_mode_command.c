@@ -16,91 +16,114 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_exposure_mode_command(int param_1,int param_2,int param_3,int param_4)
+void dispatch_exposure_mode_command(int obj_base, int mode_code, int sub_mode, int cmd_flag)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  uint32_t uVar5;
-  uintptr_t sp;
-  uint32_t *puVar6;
-  uint8_t auStack_3c [4];
-  uint32_t auStack_18 [4];
-  
-  puVar6 = (uint32_t *)auStack_3c;
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
-  iVar4 = menu_item_register(param_1);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[3].fn)
-            (auStack_18,((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[3].adj + iVar1);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
-  (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
-  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);
-  (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
-  if (param_4 == 1) {
-    if (((param_3 == 3) || (param_3 == 2)) || (param_3 == 1)) {
-      (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
-      (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-      *puVar6 = 7;
-      compute_indexed_pair_offsets(param_1,iVar4,auStack_18,5,*puVar6);
-      (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
+  int item_a;
+  int item_b;
+  int item_c;
+  int item_d;
+  uint32_t mapped_index;
+  uint32_t *scratch_word;
+  uint8_t scratch_buf[4];
+  uint32_t pair_buf[4];
+
+  scratch_word = (uint32_t *)scratch_buf;
+
+  item_a = menu_item_register(obj_base);
+  item_b = menu_item_register(obj_base);
+  item_c = menu_item_register(obj_base);
+  item_d = menu_item_register(obj_base);
+
+  /* Virtual slot 3 (offset 0x18) on item_a: pass pair_buf as 1st arg, this-adjusted ptr as 2nd */
+  ((vtbl_entry *)(*(int *)(item_a + 0xc)))[3].fn(
+      pair_buf,
+      ((vtbl_entry *)(*(int *)(item_a + 0xc)))[3].adj + item_a);
+
+  /* Virtual slot 1 (offset 0x08) on each item: this-adjusted ptr, arg 0 */
+  ((vtbl_entry *)(*(int *)(item_a + 0xc)))[1].fn(
+      *(short *)(*(int *)(item_a + 0xc) + 8) + item_a, 0);
+  ((vtbl_entry *)(*(int *)(item_b + 0xc)))[1].fn(
+      *(short *)(*(int *)(item_b + 0xc) + 8) + item_b, 0);
+  ((vtbl_entry *)(*(int *)(item_c + 0xc)))[1].fn(
+      *(short *)(*(int *)(item_c + 0xc) + 8) + item_c, 0);
+  ((vtbl_entry *)(*(int *)(item_d + 0xc)))[1].fn(
+      *(short *)(*(int *)(item_d + 0xc) + 8) + item_d, 0);
+
+  if (cmd_flag == 1) {
+    if ((sub_mode == 3) || (sub_mode == 2) || (sub_mode == 1)) {
+      ((vtbl_entry *)(*(int *)(item_a + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_a + 0xc) + 8) + item_a, 1);
+      ((vtbl_entry *)(*(int *)(item_c + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_c + 0xc) + 8) + item_c, 1);
+      *scratch_word = 7;
+      compute_indexed_pair_offsets(obj_base, item_d, pair_buf, 5, *scratch_word);
+      ((vtbl_entry *)(*(int *)(item_d + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_d + 0xc) + 8) + item_d, 1);
     }
-    else if (param_2 == 0xfffe) {
-      (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
-      (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-      *puVar6 = 7;
-      compute_indexed_pair_offsets(param_1,iVar4,auStack_18,5,*puVar6);
-      (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
+    else if (mode_code == 0xfffe) {
+      ((vtbl_entry *)(*(int *)(item_a + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_a + 0xc) + 8) + item_a, 1);
+      ((vtbl_entry *)(*(int *)(item_c + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_c + 0xc) + 8) + item_c, 1);
+      *scratch_word = 7;
+      compute_indexed_pair_offsets(obj_base, item_d, pair_buf, 5, *scratch_word);
+      ((vtbl_entry *)(*(int *)(item_d + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_d + 0xc) + 8) + item_d, 1);
     }
-    else if (param_2 == 0xffff) {
-      (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
-      (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
+    else if (mode_code == 0xffff) {
+      ((vtbl_entry *)(*(int *)(item_a + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_a + 0xc) + 8) + item_a, 1);
+      ((vtbl_entry *)(*(int *)(item_b + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_b + 0xc) + 8) + item_b, 1);
     }
-    else if ((0 < param_2) && (param_2 < 0xc)) {
-      uVar5 = 5;
-      if (param_2 == 1) {
-        uVar5 = 0;
+    else if ((0 < mode_code) && (mode_code < 0xc)) {
+      /* Map mode_code 1..11 to index 0..10 (default 5 for code 6) */
+      mapped_index = 5;
+      if (mode_code == 1) {
+        mapped_index = 0;
       }
-      else if (param_2 == 2) {
-        uVar5 = 1;
+      else if (mode_code == 2) {
+        mapped_index = 1;
       }
-      else if (param_2 == 3) {
-        uVar5 = 2;
+      else if (mode_code == 3) {
+        mapped_index = 2;
       }
-      else if (param_2 == 4) {
-        uVar5 = 3;
+      else if (mode_code == 4) {
+        mapped_index = 3;
       }
-      else if (param_2 == 5) {
-        uVar5 = 4;
+      else if (mode_code == 5) {
+        mapped_index = 4;
       }
-      else if (param_2 == 6) {
-        uVar5 = 5;
+      else if (mode_code == 6) {
+        mapped_index = 5;
       }
-      else if (param_2 == 7) {
-        uVar5 = 6;
+      else if (mode_code == 7) {
+        mapped_index = 6;
       }
-      else if (param_2 == 8) {
-        uVar5 = 7;
+      else if (mode_code == 8) {
+        mapped_index = 7;
       }
-      else if (param_2 == 9) {
-        uVar5 = 8;
+      else if (mode_code == 9) {
+        mapped_index = 8;
       }
-      else if (param_2 == 10) {
-        uVar5 = 9;
+      else if (mode_code == 10) {
+        mapped_index = 9;
       }
-      else if (param_2 == 0xb) {
-        uVar5 = 10;
+      else if (mode_code == 0xb) {
+        mapped_index = 10;
       }
-      (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
-      (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-      *puVar6 = 4;
-      compute_indexed_pair_offsets(param_1,iVar4,auStack_18,uVar5,*puVar6);
-      (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
+      ((vtbl_entry *)(*(int *)(item_a + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_a + 0xc) + 8) + item_a, 1);
+      ((vtbl_entry *)(*(int *)(item_c + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_c + 0xc) + 8) + item_c, 1);
+      *scratch_word = 4;
+      compute_indexed_pair_offsets(obj_base, item_d, pair_buf, mapped_index, *scratch_word);
+      ((vtbl_entry *)(*(int *)(item_d + 0xc)))[1].fn(
+          *(short *)(*(int *)(item_d + 0xc) + 8) + item_d, 1);
     }
   }
-  free_heap_block_if_flagged_1045bc54(auStack_18,2);
+
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   return;
 }

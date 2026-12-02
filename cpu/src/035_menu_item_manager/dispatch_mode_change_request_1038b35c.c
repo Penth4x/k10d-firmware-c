@@ -15,50 +15,50 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_mode_change_request_1038b35c(int param_1,uint32_t param_2)
+void dispatch_mode_change_request_1038b35c(int obj_ptr, uint32_t mode_index)
 
 {
-  int iVar1;
-  int iVar2;
-  uint32_t uVar3;
-  uintptr_t sp;
-  uint8_t auStack_18 [16];
-  
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[3].fn)
-            (auStack_18,((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[3].adj + iVar1);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
-  switch(param_2) {
-  case 1:
-    uVar3 = 1;
-    break;
-  case 2:
-    uVar3 = 3;
-    break;
-  case 3:
-    uVar3 = 5;
-    break;
-  case 4:
-    uVar3 = 2;
-    break;
-  case 5:
-    uVar3 = 4;
-    break;
-  case 6:
-    uVar3 = 0;
-    break;
-  case 7:
-    uVar3 = 6;
-    break;
+  int first_obj;
+  int second_obj;
+  uint32_t mapped_code;
+  uint8_t work_buf[16];
+
+  first_obj  = menu_item_register(obj_ptr);
+  second_obj = menu_item_register(obj_ptr);
+
+  /* vtable slot 3: prepare work_buf with this-adjusted self */
+  ((vtbl_entry *)(*(int *)(first_obj + 0xc)))[3].fn(
+      work_buf,
+      ((vtbl_entry *)(*(int *)(first_obj + 0xc)))[3].adj + first_obj);
+
+  /* vtable slot 1: notify with flag=1 */
+  ((vtbl_entry *)(*(int *)(first_obj + 0xc)))[1].fn(
+      *(short *)(*(int *)(first_obj + 0xc) + 8) + first_obj, 1);
+
+  switch (mode_index) {
+  case 1:  mapped_code = 1; break;
+  case 2:  mapped_code = 3; break;
+  case 3:  mapped_code = 5; break;
+  case 4:  mapped_code = 2; break;
+  case 5:  mapped_code = 4; break;
+  case 6:  mapped_code = 0; break;
+  case 7:  mapped_code = 6; break;
   default:
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
-    (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
-    goto LAB_1038b42c;
+    /* out-of-range: reset both objects via vtable slot 1 with flag=0 */
+    ((vtbl_entry *)(*(int *)(first_obj + 0xc)))[1].fn(
+        *(short *)(*(int *)(first_obj + 0xc) + 8) + first_obj, 0);
+    ((vtbl_entry *)(*(int *)(second_obj + 0xc)))[1].fn(
+        *(short *)(*(int *)(second_obj + 0xc) + 8) + second_obj, 0);
+    goto finalize;
   }
-  dispatch_mode_update_request_1038b660(param_1,iVar2,auStack_18,uVar3);
-  (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
-LAB_1038b42c:
-  free_heap_block_if_flagged_1045bc54(auStack_18,2);
+
+  dispatch_mode_update_request_1038b660(obj_ptr, second_obj, work_buf, mapped_code);
+
+  /* vtable slot 1 on second object: confirm with flag=1 */
+  ((vtbl_entry *)(*(int *)(second_obj + 0xc)))[1].fn(
+      *(short *)(*(int *)(second_obj + 0xc) + 8) + second_obj, 1);
+
+finalize:
+  free_heap_block_if_flagged_1045bc54(work_buf, 2);
   return;
 }

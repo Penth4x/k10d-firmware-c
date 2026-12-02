@@ -16,30 +16,36 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_event_to_object_slot(int param_1,int param_2,uint32_t param_3)
+void dispatch_event_to_object_slot(int menu_item_id, int event_code, uint32_t event_data)
 
 {
-  int iVar1;
-  
-  if (param_2 == 0x305000e) {
-    iVar1 = menu_item_register(param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)
-              (iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),param_3);
+  int obj;
+  int vtbl_base;
+  int this_adj;
+
+  if (event_code == 0x305000e) {
+    obj = menu_item_register(menu_item_id);
+    vtbl_base = *(int *)(obj + 0xc);
+    this_adj = *(short *)(vtbl_base + 8);
+    ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);
   }
-  else if (param_2 == 0x305000f) {
-    iVar1 = menu_item_register(param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)
-              (iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),param_3);
+  else if (event_code == 0x305000f) {
+    obj = menu_item_register(menu_item_id);
+    vtbl_base = *(int *)(obj + 0xc);
+    this_adj = *(short *)(vtbl_base + 8);
+    ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);
   }
-  else if (param_2 == 0x3050010) {
-    iVar1 = menu_item_register(param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)
-              (iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),param_3);
+  else if (event_code == 0x3050010) {
+    obj = menu_item_register(menu_item_id);
+    vtbl_base = *(int *)(obj + 0xc);
+    this_adj = *(short *)(vtbl_base + 8);
+    ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);
   }
-  else if (param_2 == 0x3050011) {
-    iVar1 = menu_item_register(param_1);
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)
-              (iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),param_3);
+  else if (event_code == 0x3050011) {
+    obj = menu_item_register(menu_item_id);
+    vtbl_base = *(int *)(obj + 0xc);
+    this_adj = *(short *)(vtbl_base + 8);
+    ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);
   }
   return;
 }
