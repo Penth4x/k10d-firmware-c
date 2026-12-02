@@ -8,49 +8,48 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_object_event_by_type_103713da(cls_10558104 *param_1,int *param_2)
-
+void dispatch_object_event_by_type_103713da(cls_10558104 *obj, int *event)
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  
-  iVar1 = *param_2;
-  if (iVar1 == 1) {
-    param_1->field_0x50 = param_2[1];
+  int event_type;
+  uint sub_type;
+  uint32_t forward_value;
+
+  event_type = *event;
+  if (event_type == 1) {
+    obj->field_0x50 = event[1];
   }
-  else if (iVar1 != 2) {
-    if (iVar1 == 4) {
-      uVar2 = param_2[1];
-      uVar3 = _DAT_105bb5f4/*ROM*/;
-      if (uVar2 != 7) {
-        if (uVar2 < 8) {
-          if (((uVar2 != 0) && (uVar2 != 1)) && (uVar2 != 3)) {
+  else if (event_type != 2) {
+    if (event_type == 4) {
+      sub_type = event[1];
+      forward_value = _DAT_105bb5f4/*ROM*/;
+      if (sub_type != 7) {
+        if (sub_type < 8) {
+          if (((sub_type != 0) && (sub_type != 1)) && (sub_type != 3)) {
             return;
           }
         }
-        else if (uVar2 != 10) {
-          if (uVar2 == 0xc) {
-            if (param_1->field_0x18 != 0) {
+        else if (sub_type != 10) {
+          if (sub_type == 0xc) {
+            if (obj->field_0x18 != 0) {
               return;
             }
             invoke_callback_at_8000439c();
-            param_1->field_0x14 = 1;
-            param_1->field_0x15 = 1;
+            obj->field_0x14 = 1;
+            obj->field_0x15 = 1;
             return;
           }
-          if (uVar2 != 0x29) {
+          if (sub_type != 0x29) {
             return;
           }
           if (DAT_800043a1/*SDRAM*/ != '\0') {
-            uVar3 = _DAT_105bb5f8/*ROM*/;
+            forward_value = _DAT_105bb5f8/*ROM*/;
           }
         }
       }
-      forward_param_to_global_offset(param_1,uVar3);
+      forward_param_to_global_offset(obj, forward_value);
     }
-    else if ((iVar1 != 5) && (iVar1 == 6)) {
-      param_1->field_0x6fc = 1;
+    else if ((event_type != 5) && (event_type == 6)) {
+      obj->field_0x6fc = 1;
     }
   }
   return;

@@ -13,12 +13,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_sram_ref_10370b1e(void *param_1)
+void init_object_with_sram_ref_10370b1e(cls_10557fec *menu_state)
 
 {
-  *(uint32_t *)((int)param_1 + 0x14) = 2;
-  register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,0x15,2,1,1);
+  menu_state->field_0x14 = 2;
+  register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/, 0x15, 2, 1, 1);
   call_helper_on_struct_field_1036c46c();
-  call_helper_on_struct_field_1036c41a(param_1,(void *)0x80018060/*SDRAM*/,1);
+  call_helper_on_struct_field_1036c41a(menu_state, (void *)0x80018060/*SDRAM*/, 1);
   return;
 }

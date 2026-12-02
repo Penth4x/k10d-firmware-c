@@ -8,66 +8,65 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_mode_change_request_10370416(cls_10557fec *param_1,int *param_2)
-
+void dispatch_mode_change_request_10370416(cls_10557fec *mode_obj, int *mode_params)
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  
-  iVar1 = *param_2;
-  if (iVar1 == 1) {
-    param_1->field_0x68 = param_2[1];
+  int mode_id;
+  uint sub_mode;
+  uint32_t global_offset_value;
+
+  mode_id = *mode_params;
+  if (mode_id == 1) {
+    mode_obj->field_0x68 = mode_params[1];
     return;
   }
-  if (iVar1 == 2) {
+  if (mode_id == 2) {
     return;
   }
-  if (iVar1 != 4) {
-    if (iVar1 == 5) {
+  if (mode_id != 4) {
+    if (mode_id == 5) {
       return;
     }
-    if (iVar1 != 6) {
+    if (mode_id != 6) {
       return;
     }
-    param_1->field_0x75 = 1;
+    mode_obj->field_0x75 = 1;
     return;
   }
-  uVar2 = param_2[1];
-  uVar3 = _DAT_105bb5f4/*ROM*/;
-  if (uVar2 != 7) {
-    if (uVar2 < 8) {
-      if (((uVar2 != 0) && (uVar2 != 1)) && (uVar2 != 3)) {
+  sub_mode = (uint)mode_params[1];
+  global_offset_value = _DAT_105bb5f4/*ROM*/;
+  if (sub_mode != 7) {
+    if (sub_mode < 8) {
+      if (((sub_mode != 0) && (sub_mode != 1)) && (sub_mode != 3)) {
         return;
       }
     }
-    else if (uVar2 != 10) {
-      if (uVar2 == 0xc) {
-        if (param_1->field_0xd4 == '\0') {
+    else if (sub_mode != 10) {
+      if (sub_mode == 0xc) {
+        if (mode_obj->field_0xd4 == '\0') {
           return;
         }
-        *(uint32_t *)&param_1->field_0x6c = 0xc;
+        mode_obj->field_0x6c = 0xc;
         invoke_callback_at_8000439c();
         return;
       }
-      if (uVar2 != 0x29) {
+      if (sub_mode != 0x29) {
         return;
       }
-      if (param_1->field_0xd4 != '\0') {
-        *(uint32_t *)&param_1->field_0x6c = 0x29;
+      if (mode_obj->field_0xd4 != '\0') {
+        mode_obj->field_0x6c = 0x29;
         return;
       }
       if (DAT_800043a1/*SDRAM*/ != '\0') {
-        uVar3 = _DAT_105bb5f8/*ROM*/;
+        global_offset_value = _DAT_105bb5f8/*ROM*/;
       }
       goto LAB_103704c2;
     }
   }
-  if (param_1->field_0xd4 != '\0') {
-    *(uint *)&param_1->field_0x6c = uVar2;
+  if (mode_obj->field_0xd4 != '\0') {
+    mode_obj->field_0x6c = sub_mode;
     return;
   }
 LAB_103704c2:
-  forward_param_to_global_offset(param_1,uVar3);
+  forward_param_to_global_offset(mode_obj, global_offset_value);
   return;
 }

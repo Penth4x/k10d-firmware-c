@@ -15,12 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_three_helpers_10370a68(void *param_1)
+void init_object_with_three_helpers_10370a68(cls_1055a164 *obj)
 
 {
-  *(uint32_t *)((int)param_1 + 0x14) = 0;
+  cls_1055a164 *sub_obj;
+  // zero the 4-byte word at offset 0x14 (within struct padding region 0xc–0x23)
+  *(uint32_t *)((int)obj + 0x14) = 0;
   call_helper_on_struct_field_1036c46c();
-  compute_and_send_two_channel_offsets((cls_1055a164 *)((int)param_1 + 0x18));
-  call_helper_on_struct_field_1036c41a(param_1,(cls_1055a164 *)((int)param_1 + 0x18),1);
+  sub_obj = (cls_1055a164 *)((int)obj + 0x18);
+  compute_and_send_two_channel_offsets(sub_obj);
+  call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
   return;
 }
