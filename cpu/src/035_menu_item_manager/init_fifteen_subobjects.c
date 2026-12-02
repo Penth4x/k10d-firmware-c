@@ -16,62 +16,66 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_fifteen_subobjects(cls_105595a8 *param_1,uint32_t param_2,void *param_3,void *param_4)
+void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, void *match_lo, void *match_hi)
 
 {
-  void *pvVar1;
-  void *pvVar2;
-  void *pvVar3;
-  void *pvVar4;
-  void *pvVar5;
-  void *pvVar6;
-  void *pvVar7;
-  void *pvVar8;
-  void *pvVar9;
-  void *pvVar10;
-  void *pvVar11;
-  void *pvVar12;
-  void *pvVar13;
-  void *pvVar14;
-  void *pvVar15;
-  void *pvVar16;
-  uint8_t *puVar17;
-  void *pvVar18;
-  
-  iterate_range_and_call_match((char*)(param_1) ->field_0x24,(uint *)0x1055f964/*ROM*/,param_3,param_4);
-  pvVar1 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0000,(void *)(0),(void *)(0));
-  pvVar2 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0001,(void *)(0),(void *)(0));
-  pvVar3 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0002,(void *)0xe0,(void *)0x78);
-  pvVar4 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0003,(void *)0x20,(void *)0x18);
-  pvVar5 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0004,(void *)0x110,(void *)0x30);
-  pvVar6 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0005,(void *)0x1b8,(void *)0xb4);
-  pvVar7 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0006,(void *)0x68,(void *)0xb4);
-  pvVar8 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0007,(void *)200,(void *)0x138);
-  pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0008,(void *)0x128,(void *)0x138);
-  pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e0009,(void *)0x158,(void *)0x138);
-  pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e000a,(void *)0x128,(void *)0x78);
-  pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e000b,(void *)0x170,(void *)0xc0);
-  pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e000c,(void *)0xe0,(void *)0xc0);
-  pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e000d,(void *)0x128,(void *)0x108);
-  pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e000e,(void *)0x1b8,(void *)0x198);
-  puVar17 = &DAT_00000200;
-  pvVar18 = (void *)0x198;
-  pvVar16 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30e000f,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar11,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar12,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar13,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar14,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar15,puVar17,pvVar18);
-  iterate_and_remove_list_entry(pvVar1,pvVar16,puVar17,pvVar18);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  void *subobj_0;
+  void *subobj_1;
+  void *subobj_2;
+  void *subobj_3;
+  void *subobj_4;
+  void *subobj_5;
+  void *subobj_6;
+  void *subobj_7;
+  void *subobj_8;
+  void *subobj_9;
+  void *subobj_10;
+  void *subobj_11;
+  void *subobj_12;
+  void *subobj_13;
+  void *subobj_14;
+  void *subobj_15;
+  void *match_table;
+  void *match_table_size;
+
+  iterate_range_and_call_match((char *)menu_mgr->field_0x24, (uint *)0x1055f964 /* ROM */, match_lo, match_hi);
+
+  subobj_0  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0000, (void *)0,     (void *)0);
+  subobj_1  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0001, (void *)0,     (void *)0);
+  subobj_2  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0002, (void *)0xe0,  (void *)0x78);
+  subobj_3  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0003, (void *)0x20,  (void *)0x18);
+  subobj_4  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0004, (void *)0x110, (void *)0x30);
+  subobj_5  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0005, (void *)0x1b8, (void *)0xb4);
+  subobj_6  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0006, (void *)0x68,  (void *)0xb4);
+  subobj_7  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0007, (void *)0xc8,  (void *)0x138);
+  subobj_8  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0008, (void *)0x128, (void *)0x138);
+  subobj_9  = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0009, (void *)0x158, (void *)0x138);
+  subobj_10 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000a, (void *)0x128, (void *)0x78);
+  subobj_11 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000b, (void *)0x170, (void *)0xc0);
+  subobj_12 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000c, (void *)0xe0,  (void *)0xc0);
+  subobj_13 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000d, (void *)0x128, (void *)0x108);
+  subobj_14 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000e, (void *)0x1b8, (void *)0x198);
+  subobj_15 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000f, (void *)(uint32_t)match_lo, (void *)(uint32_t)match_hi);
+
+  match_table      = &DAT_00000200;
+  match_table_size = (void *)0x198;
+
+  iterate_and_remove_list_entry(subobj_0,  subobj_1,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_2,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_3,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_4,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_5,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_6,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_7,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_8,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_9,  match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_10, match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_11, match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_12, match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_13, match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_14, match_table, match_table_size);
+  iterate_and_remove_list_entry(subobj_0,  subobj_15, match_table, match_table_size);
+
+  set_object_field_at_offset_0x10(menu_mgr, subobj_0);
   return;
 }

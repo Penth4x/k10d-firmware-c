@@ -18,75 +18,89 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_event_queue_structure(cls_1055a164 *param_1,uint32_t param_2,void *param_3,void *param_4)
+void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2,
+                                void *factory_arg_c, void *factory_arg_d)
 
 {
-  void *pvVar1;
-  void *pvVar2;
-  void *pvVar3;
-  void *pvVar4;
-  void *pvVar5;
-  void *pvVar6;
-  void *pvVar7;
-  void *pvVar8;
-  void *pvVar9;
-  void *pvVar10;
-  void *pvVar11;
-  uint32_t uVar12;
-  void *pvVar13;
-  int iVar14;
-  int iVar15;
-  uint32_t uVar16;
-  void *pvVar17;
-  int iVar18;
-  int iVar19;
-  void *pvVar20;
-  void *pvVar21;
-  
-  iterate_range_and_call_match((char*)(param_1) ->field_0x24,(uint *)0x1056088c/*ROM*/,param_3,param_4);
-  pvVar1 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150000,(void *)(0),(void *)(0));
-  pvVar2 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150001,(void *)0x20,(void *)0x18);
-  pvVar3 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150002,(void *)(0),(void *)(0));
-  pvVar4 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150003,(void *)0x1a0,(void *)0x18);
-  pvVar5 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150004,(void *)0x1e8,(void *)0x18);
-  pvVar6 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150005,(void *)0x200,(void *)0x18);
-  pvVar7 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150006,(void *)0x218,(void *)0x48);
-  pvVar8 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150007,(void *)0x20,(void *)0x198);
-  pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150008,(void *)0x68,(void *)0x198);
-  pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150009,(void *)0x1b8,(void *)0x198);
-  pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x315000a,(void *)0x200,(void *)0x198);
-  uVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x315000b,(void *)0x50,(void *)0x120));
-  pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x315000d,(void *)(0),(void *)(0));
-  call_helper_and_set_flag_104b7726((uint32_t *)(uVar12),(uint16_t)(0x1e0),(uint16_t)(1));
-  iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x315000f,(void *)0x50,(void *)0x120));
-  iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150011,(void *)0x50,(void *)0x120));
-  uVar16 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x315000c,(void *)0x50,(void *)0x150));
-  pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x315000e,(void *)(0),(void *)(0));
-  call_helper_and_set_flag_104b7726((uint32_t *)(uVar16),(uint16_t)(0x1e0),(uint16_t)(1));
-  iVar18 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150010,(void *)0x50,(void *)0x150));
-  pvVar21 = (void *)0x150;
-  pvVar20 = (void *)0x50;
-  iVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3150012,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
-  write_field_at_offset_0x48(pvVar13,uVar12);
-  write_field_at_offset_0x48(pvVar17,uVar16);
-  invoke_virtual_then_call_helper_10494188((int)pvVar13,iVar14);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17,iVar18);
-  invoke_virtual_then_call_helper_10494188((int)pvVar13,iVar19);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17,iVar15);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar11,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar20,pvVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar17,pvVar20,pvVar21);
-  graph_link_nextprev((int)pvVar13,(int)pvVar17,0xf,pvVar21);
-  graph_link_nextprev((int)pvVar17,(int)pvVar13,0x10,pvVar21);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  void *evt_root;
+  void *evt_0x01;
+  void *evt_0x02;
+  void *evt_0x03;
+  void *evt_0x04;
+  void *evt_0x05;
+  void *evt_0x06;
+  void *evt_0x07;
+  void *evt_0x08;
+  void *evt_0x09;
+  void *evt_0x0a;
+  uint32_t evt_0x0b_ptr;
+  void *evt_0x0d;
+  uint32_t evt_0x0f_ptr;
+  uint32_t evt_0x11_ptr;
+  uint32_t evt_0x0c_ptr;
+  void *evt_0x0e;
+  uint32_t evt_0x10_ptr;
+  uint32_t evt_0x12_ptr;
+  void *arg_size_0x50;
+  void *arg_size_0x150;
+
+  iterate_range_and_call_match((char *)queue_obj->field_0x24,
+                               (uint *)0x1056088c, factory_arg_c, factory_arg_d);
+
+  evt_root   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150000, (void *)0, (void *)0);
+  evt_0x01   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150001, (void *)0x20,  (void *)0x18);
+  evt_0x02   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150002, (void *)0,     (void *)0);
+  evt_0x03   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150003, (void *)0x1a0, (void *)0x18);
+  evt_0x04   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150004, (void *)0x1e8, (void *)0x18);
+  evt_0x05   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150005, (void *)0x200, (void *)0x18);
+  evt_0x06   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150006, (void *)0x218, (void *)0x48);
+  evt_0x07   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150007, (void *)0x20,  (void *)0x198);
+  evt_0x08   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150008, (void *)0x68,  (void *)0x198);
+  evt_0x09   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150009, (void *)0x1b8, (void *)0x198);
+  evt_0x0a   = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000a, (void *)0x200, (void *)0x198);
+  evt_0x0b_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000b, (void *)0x50, (void *)0x120);
+
+  evt_0x0d = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000d, (void *)0, (void *)0);
+  call_helper_and_set_flag_104b7726((uint32_t *)evt_0x0b_ptr, (uint16_t)0x1e0, (uint16_t)1);
+
+  evt_0x0f_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000f, (void *)0x50, (void *)0x120);
+  evt_0x11_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150011, (void *)0x50, (void *)0x120);
+  evt_0x0c_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000c, (void *)0x50, (void *)0x150);
+
+  evt_0x0e = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000e, (void *)0, (void *)0);
+  call_helper_and_set_flag_104b7726((uint32_t *)evt_0x0c_ptr, (uint16_t)0x1e0, (uint16_t)1);
+
+  evt_0x10_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150010, (void *)0x50, (void *)0x150);
+  evt_0x12_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150012,
+                                            (void *)(uint32_t)factory_arg_c, (void *)(uint32_t)factory_arg_d);
+
+  write_field_at_offset_0x48(evt_0x0d, evt_0x0b_ptr);
+  write_field_at_offset_0x48(evt_0x0e, evt_0x0c_ptr);
+
+  invoke_virtual_then_call_helper_10494188((int)evt_0x0d, evt_0x0f_ptr);
+  invoke_virtual_then_call_helper_10494188((int)evt_0x0e, evt_0x10_ptr);
+  invoke_virtual_then_call_helper_10494188((int)evt_0x0d, evt_0x12_ptr);
+  invoke_virtual_then_call_helper_10494188((int)evt_0x0e, evt_0x11_ptr);
+
+  arg_size_0x50  = (void *)0x50;
+  arg_size_0x150 = (void *)0x150;
+
+  iterate_and_remove_list_entry(evt_root, evt_0x01, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x02, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x03, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x04, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x05, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x06, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x07, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x08, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x09, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x0a, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x0d, arg_size_0x50, arg_size_0x150);
+  iterate_and_remove_list_entry(evt_root, evt_0x0e, arg_size_0x50, arg_size_0x150);
+
+  graph_link_nextprev((int)evt_0x0d, (int)evt_0x0e, 0xf, arg_size_0x150);
+  graph_link_nextprev((int)evt_0x0e, (int)evt_0x0d, 0x10, arg_size_0x150);
+
+  set_object_field_at_offset_0x10(queue_obj, evt_root);
   return;
 }

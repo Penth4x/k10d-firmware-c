@@ -16,43 +16,50 @@
 #include "globals.h"
 #include "funcs.h"
 
-void format_two_menu_items(int param_1,void *param_2,void *param_3,void *param_4)
+void format_two_menu_items(int menu_id, void *first_value, void *second_value, void *format_arg)
 
 {
-  void *pvVar1;
-  char *pcVar2;
-  
-  if (((int)param_2 < 1) || (7 < (int)param_2)) {
-    if (((int)param_2 < -7) || (param_2 < (void *)0x80000000/*SDRAM*/)) {
-      pcVar2 = (char *)0x10559920/*ROM*/;
-      param_2 = param_3;
+  void *register_result;
+  char *format_string;
+  void *format_value;
+
+  /* Normalize first_value: 1..7 -> identity, -7..-1 -> negate, else -> pass second_value */
+  if (((int)first_value < 1) || (7 < (int)first_value)) {
+    if (((int)first_value < -7) || (first_value < (void *)0x80000000)) {
+      format_string = (char *)0x10559920;
+      format_value = second_value;
     }
     else {
-      pcVar2 = (char *)0x10559918/*ROM*/;
-      param_2 = (void *)-(int)param_2;
+      format_string = (char *)0x10559918;
+      format_value = (void *)-(int)first_value;
     }
   }
   else {
-    pcVar2 = (char *)0x10559910/*ROM*/;
+    format_string = (char *)0x10559910;
+    format_value = first_value;
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197c2/*SDRAM*/,pcVar2,param_2,param_4);
-  pvVar1 = (void *)menu_item_register(param_1);
-  glyph_draw(pvVar1,(byte *)0x800197c2/*SDRAM*/);
-  if (((int)param_3 < 1) || (7 < (int)param_3)) {
-    if (((int)param_3 < -7) || (param_3 < (void *)0x80000000/*SDRAM*/)) {
-      pcVar2 = (char *)0x10559934/*ROM*/;
+
+  format_string_to_buffer_10545140((uint8_t *)0x800197c2, format_string, format_value, format_arg);
+  register_result = (void *)menu_item_register(menu_id);
+  glyph_draw(register_result, (byte *)0x800197c2);
+
+  /* Normalize second_value: 1..7 -> identity, -7..-1 -> negate, else -> retain prior format_value */
+  if (((int)second_value < 1) || (7 < (int)second_value)) {
+    if (((int)second_value < -7) || (second_value < (void *)0x80000000)) {
+      format_string = (char *)0x10559934;
     }
     else {
-      pcVar2 = (char *)0x1055992c/*ROM*/;
-      param_2 = (void *)-(int)param_3;
+      format_string = (char *)0x1055992c;
+      format_value = (void *)-(int)second_value;
     }
   }
   else {
-    pcVar2 = (char *)0x10559924/*ROM*/;
-    param_2 = param_3;
+    format_string = (char *)0x10559924;
+    format_value = second_value;
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197c5/*SDRAM*/,pcVar2,param_2,param_4);
-  pvVar1 = (void *)menu_item_register(param_1);
-  glyph_draw(pvVar1,(byte *)0x800197c5/*SDRAM*/);
+
+  format_string_to_buffer_10545140((uint8_t *)0x800197c5, format_string, format_value, format_arg);
+  register_result = (void *)menu_item_register(menu_id);
+  glyph_draw(register_result, (byte *)0x800197c5);
   return;
 }
