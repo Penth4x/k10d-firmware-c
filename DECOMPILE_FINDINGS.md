@@ -2512,3 +2512,26 @@ Actually, re-reading the original more carefully: the `ldi:32 #0x80015d04,r5` fo
 
 ## init_object_with_fixed_state_10370b68  (`cpu/src/031_menu_state_manager/init_object_with_fixed_state_10370b68.c`)
 - [B-3] 5th stack arg to `register_and_select_menu_items_1038c638` is only partially zeroed in the original: `addsp #-4` allocates a 4-byte slot and `stb r0,@(r13,r15)` (r13=3) writes 0 to only SP+3 (the LSB in big-endian), leaving SP+0..SP+2 as stale stack data. The C renders this as a clean `0` literal, which is behaviour-equivalent only because the callee's `uint8_t param_5` reads the low byte; if the callee ever reads the full 32-bit word the upper 24 bits diverge. @ `register_and_select_menu_items_1038c638(0x80018060,6,1,0,0)` vs `addsp #-4 / stb r0,@(r13,r15)` (r13=3, only 1 byte zeroed) -> the original leaves 3 bytes of the 5th-arg slot uninitialized; the C's `0` is a faithful rendering of the *intended* value but not of the *actual* bytes on the stack.
+
+## initialize_subobject_with_flags  (`cpu/src/031_menu_state_manager/initialize_subobject_with_flags.c`)
+- [none] All data operations, call arguments, control flow, and side effects in the decompiled C match the original disassembly. The `__frv_reg_unset(5)` correctly forwards the byte value loaded at 0x10370e6c as the 2nd argument to `invoke_virtual_method_on_object_1038f332`. The `copy_two_words_from_param2` 2nd argument `-0x7ffea2fc` is the signed-32-bit rendering of `0x80015d04` (loaded at 0x10370e7c). The `beq` at 0x10370e92 correctly maps to `if (DAT_80015f14 == 0)`. The `extsb r6` + `addn r14,r6` at 0x10370ed4/ed6 correctly computes `FP - 32` (the `_cfg_28` struct base) for the 3rd argument to `register_menu_item_with_data_1038f248`.
+- [type] opaque object `param_1`: fields at 0x70 (word load, pointer to source struct), 0x74 (byte store) dereferenced but no struct type; the caller `initialize_object_with_three_entries` passes `cls_10557fec *` — recover the parent type from that caller's argument. The sub-object at offset 0x18 is already typed as `cls_1055a164 *`.
+
+## process_sensor_readout_cycle_103708ca  (`cpu/src/031_menu_state_manager/process_sensor_readout_cycle_103708ca.c`)
+- [type] opaque object `param_1`: fields at 0x68, 0x6c, 0xd4 dereferenced but no struct type; the caller `dispatch_state_transition_1037035c` passes a `cls_10557fec *`, and the callee `init_object_with_sram_ref_10370b1e` also takes `cls_10557fec *` — retype to `cls_10557fec *` and use `field_0x68`, `field_0x6c`, and a byte-width cast for `0xd4` because the machine code stores a byte there.
+
+## write_six_param_config_block_10370be6  (`cpu/src/031_menu_state_manager/write_six_param_config_block_10370be6.c`)
+- [none] The decompiled C faithfully represents the original machine code. All call arguments, delay-slot register setups, `extuh` 16-bit truncations, halfword stack stores (SP+2, SP+6), and the `param_1 + 0x78` pointer arithmetic match the disassembly. The r14 repurposing (B-14 pattern) is correctly handled: the "stack locals" are actually at `param_1 - 16` and `param_1 - 20` in the original, but the data flow is preserved identically. No semantic divergence found.
+
+## call_two_helpers_with_param_1037197a  (`cpu/src/032_sr_fl_capture_settings/call_two_helpers_with_param_1037197a.c`)
+- none
+
+The decompiled C faithfully matches the machine code. Tracing the delay slots per the argument-reading procedure:
+- **First call** (`call:d @r12` → `0x1036c4a8`): its own delay slot is `mov r4,r8` (r8 = r4, a *save* of param_1 into callee-saved r8; r4 is untouched). The callee `call_helper_on_struct_field_1036c4a8` is declared 0-arg in funcs.h, so this is a register save, not a dropped argument (the classic false-B-3 trap). C's no-arg call is correct.
+- **Second call** (`call:d @r12` → `0x1036c486`): its own delay slot is `mov r8,r4` (r4 = r8 = param_1 → 1st arg), and `ldi:20 #0x2bf20,r5` (r5 = 180000 → 2nd arg). C's `write_second_field_via_helper_1036c486(param_1, 180000)` is correct. 0x2bf20 = 180000 exactly.
+
+The fcc output (compiled from the C) reproduces the same two calls with the same save/restore delay slots and the same constant — no semantic divergence in data ops or control flow.
+
+## cls_10558104_new  (`cpu/src/032_sr_fl_capture_settings/cls_10558104_new.c`)
+- [none] word-store/byte-store width mismatch at tail zeroing block @ `field1649_0x6fc = 0; field65_0x6c = 0; field66_0x6d = 0; field_0x6e = 0; ... field_0x74 = 0; field70_0x75 = 0; field71_0x76 = 0;` vs `stb r9,@(r13,r8)` at 0x6FC (byte), `st r10,@r12` at 0x6C (word), `st r10,@(r13,r12)` at 0x70/0x74/0x78 (words) -> C widens the 0x6FC byte store to a word (extra 3 bytes written at 0x6FD–0x6FF) and splits the 0x6C and 0x74 word stores into 3 byte stores each (bytes 0x6F and 0x77 never zeroed). Net: 2 bytes left un-zeroed, 3 bytes extra-zeroed.
+- [type] opaque object param_1: fields at 0x0, 0x14, 0x15, 0x18, 0x1c, 0x20, 0x4c, 0x50, 0x54, 0x58, 0x5c–0x6b, 0x7c, 0x80, 0x294, 0x4a8, 0x6c–0x78, 0x6fc dereferenced but no struct type `cls_10558104` in headers; the vtable pointer stored at offset 0 is `&DAT_10558104` (ROM) which identifies the class — define `struct cls_10558104 { uint32_t vtable; ... }` in structs.h with `field_0xNN` members matching the offsets above, then retype the parameter.

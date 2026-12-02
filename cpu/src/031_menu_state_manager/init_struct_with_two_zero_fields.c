@@ -6,13 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_struct_with_two_zero_fields(void *param_1)
+void init_struct_with_two_zero_fields(cls_1055a164 *obj)
 
 {
-  *(uint32_t *)((int)param_1 + 0x68) = 0;
-  *(uint32_t *)((int)param_1 + 0x14) = 0;
+  // offsets 0x14 and 0x68 fall inside the unnamed pad/tail regions of cls_1055a164
+  *(uint32_t *)((int)obj + 0x68) = 0;
+  *(uint32_t *)((int)obj + 0x14) = 0;
   call_helper_on_struct_field_1036c46c();
-  compute_and_send_two_channel_offsets((cls_1055a164 *)((int)param_1 + 0x18));
-  call_helper_on_struct_field_1036c41a(param_1,(cls_1055a164 *)((int)param_1 + 0x18),1);
+  compute_and_send_two_channel_offsets((cls_1055a164 *)((int)obj + 0x18));
+  call_helper_on_struct_field_1036c41a(obj, (cls_1055a164 *)((int)obj + 0x18), 1);
   return;
 }

@@ -12,16 +12,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t init_object_with_three_params_10370ca6(int param_1)
+uint32_t init_object_with_three_params_10370ca6(cls_10557fec *obj)
 
 {
-  uintptr_t sp;
-  uint32_t *puVar1;
-  uint8_t auStack_10 [4];
-  
-  puVar1 = (uint32_t *)auStack_10;
   reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
-  *puVar1 = 3;
-  retry_virtual_call_five_times_10370d7a(param_1,param_1 + 0x78,0x80015af0/*SDRAM*/,-0x7ffea2fc,*puVar1);
+  retry_virtual_call_five_times_10370d7a((int)obj, (int)&obj->field_0x78, 0x80015af0/*SDRAM*/, -0x7ffea2fc, 3);
   return 1;
 }

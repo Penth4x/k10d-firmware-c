@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_field_and_call_helper_10370bbc(int param_1)
+void set_field_and_call_helper_10370bbc(cls_10557fec *obj)
 
 {
-  *(uint32_t *)(param_1 + 0x14) = 4;
-  register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,0x18,0,0,0);
+  obj->field_0x14 = 4;
+  register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/, 0x18, 0, 0, 0);
   return;
 }

@@ -21,33 +21,33 @@
 void write_six_param_config_block_10370be6(int param_1)
 
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint32_t uVar4;
-  uintptr_t sp;
-  uint8_t *puVar5;
-  uint8_t auStack_38 [8];
-  uint32_t uStack_1c;
-  uint32_t auStack_18 [4];
-  
-  puVar5 = auStack_38;
-  copy_two_words_from_param2((int)auStack_18,-0x7ffea510);
+  uint32_t hw_val_a;
+  uint32_t hw_val_b;
+  uint32_t buf_val_a;
+  uint32_t buf_val_b;
+  uint32_t fifth_param;
+  uint32_t buf[4];
+  uint8_t scratch[8];
+  uint8_t *scratch_ptr;
+
+  scratch_ptr = scratch;
+  copy_two_words_from_param2((int)buf, -0x7ffea510);
   if (DAT_800043a0/*SDRAM*/ == '\0') {
-    uStack_1c = 5;
+    fifth_param = 5;
   }
   else {
-    uStack_1c = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
+    fifth_param = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
   }
-  uVar1 = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-  uVar2 = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-  uVar3 = return_first_word_1045c514(auStack_18);
-  uVar4 = read_struct_field_at_offset_4(auStack_18);
-  *(short *)(puVar5 + 2) = (short)uVar4;
-  *(uint16_t *)(puVar5 + 6) = 100;
-  dispatch_six_param_object_ops((void *)(param_1 + 0x78),uVar1 & 0xffff,uVar2 & 0xffff,uVar3 & 0xffff,
-               *(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6));
-  transform_and_store_value((void *)(param_1 + 0x78),uStack_1c);
-  free_heap_if_flagged_1045c402(auStack_18,2);
+  hw_val_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
+  hw_val_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
+  buf_val_a = return_first_word_1045c514(buf);
+  buf_val_b = read_struct_field_at_offset_4(buf);
+  *(uint16_t *)(scratch_ptr + 2) = (uint16_t)buf_val_b;
+  *(uint16_t *)(scratch_ptr + 6) = 100;
+  dispatch_six_param_object_ops((void *)(param_1 + 0x78), hw_val_a & 0xffff, hw_val_b & 0xffff,
+                                buf_val_a & 0xffff,
+                                *(uint16_t *)(scratch_ptr + 2), *(uint16_t *)(scratch_ptr + 6));
+  transform_and_store_value((void *)(param_1 + 0x78), fifth_param);
+  free_heap_if_flagged_1045c402(buf, 2);
   return;
 }

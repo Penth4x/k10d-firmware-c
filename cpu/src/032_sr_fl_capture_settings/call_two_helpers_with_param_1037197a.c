@@ -14,10 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_with_param_1037197a(void *param_1)
-
+void call_two_helpers_with_param_1037197a(cls_10558104 *this)
 {
+  /* Global helper: operates on a struct field, takes no arguments. */
   call_helper_on_struct_field_1036c4a8();
-  write_second_field_via_helper_1036c486(param_1,180000);
+  /* Write the constant 180000 into a field of the capture-settings object. */
+  write_second_field_via_helper_1036c486(this, 180000);
   return;
 }

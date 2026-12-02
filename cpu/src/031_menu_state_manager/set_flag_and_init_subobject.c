@@ -17,12 +17,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag_and_init_subobject(void *param_1)
+void set_flag_and_init_subobject(cls_1055a090 *obj)
 
 {
-  *(uint32_t *)((int)param_1 + 0x14) = 1;
+  cls_1055a090 *sub_obj = (cls_1055a090 *)((uint8_t *)obj + 0x40);
+  *(uint32_t *)((uint8_t *)obj + 0x14) = 1;
   call_helper_on_struct_field_1036c46c();
-  compute_and_send_two_point_offsets_1038eab4((cls_1055a090 *)((int)param_1 + 0x40));
-  call_helper_on_struct_field_1036c41a(param_1,(cls_1055a090 *)((int)param_1 + 0x40),1);
+  compute_and_send_two_point_offsets_1038eab4(sub_obj);
+  call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
   return;
 }
