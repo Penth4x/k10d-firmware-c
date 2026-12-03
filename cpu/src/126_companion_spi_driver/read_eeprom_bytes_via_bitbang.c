@@ -75,7 +75,7 @@ uint32_t read_eeprom_bytes_via_bitbang(int param_1,uint8_t *param_2)
             }
             iVar2 = test_bit7_of_offset_0x1c(*(uint32_t *)(param_1 + 0x10));
             if (iVar2 != 0) goto code_r0x10444ec6;
-            uVar3 = (*(code *)0x1043fcdc/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
+            uVar3 = (*(code *)&dev2_recv)(*(uint32_t *)(param_1 + 0x10));
             param_2[iVar1] = uVar3;
             if (iVar1 == 0xe) {
               (*(code *)0x1043fdea/*ROM*/)(*(uint32_t *)(param_1 + 0x10));

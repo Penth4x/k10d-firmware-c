@@ -34,7 +34,7 @@ uint32_t init_three_objects_and_dispatch_104dbc5e(uint32_t param_1,void *param_2
     iVar1 = check_flag_and_call_helper_104de66e(param_2);
     if (iVar1 == 0) {
       uVar2 = add_offset_by_flag(param_3,0);
-      (*(code *)0x104d7eb2/*ROM*/)(uVar2,4);
+      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
     }
     else {
       iVar1 = add_offset_to_pointer_104d6862(param_3);

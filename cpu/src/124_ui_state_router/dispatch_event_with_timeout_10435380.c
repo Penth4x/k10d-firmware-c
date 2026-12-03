@@ -30,7 +30,7 @@ void dispatch_event_with_timeout_10435380(int param_1,int param_2,int param_3)
     uVar2 = 1;
   }
   else if (param_2 == 2) {
-    iVar1 = (*(code *)0x10433ce8/*ROM*/)(param_1);
+    iVar1 = (*(code *)&read_byte_at_offset_0x14)(param_1);
     if (iVar1 == 0) {
       uVar2 = 2;
     }

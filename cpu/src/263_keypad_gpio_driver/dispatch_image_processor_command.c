@@ -119,7 +119,7 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
         init_object_and_dispatch_mode(param_1->field_0x30,(int)&param_1->field_0x4,&_cfg_5c.uStack_5c);
         eventflag_wai_flg(puVar9,1,&_cfg_5c.uStack_14,_DAT_105a2af0/*ROM*/);
         eventflag_clr_flg(puVar9,1);
-        iVar6 = (*(code *)0x104fff62/*ROM*/)(param_1,param_1->field_0x28);
+        iVar6 = (*(code *)&clamp_index_to_fifteen_104fff62)(param_1,param_1->field_0x28);
       }
       puVar7[7] = iVar6;
       reset_object_fields_and_call_vtable(param_1->field_0x30);

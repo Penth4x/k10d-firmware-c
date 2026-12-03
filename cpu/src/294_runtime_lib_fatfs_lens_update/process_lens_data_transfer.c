@@ -53,7 +53,7 @@ int process_lens_data_transfer(void *param_1)
     }
     iStack_10 = 0;
   }
-  iVar2 = (*(code *)0x1053dc22/*ROM*/)(param_1);
+  iVar2 = (*(code *)&dispatch_by_mode_field_1053dc22)(param_1);
   if (iVar2 == 0) {
     clear_lens_fw_update_info((int)param_1);
     if ((*(uint *)((int)param_1 + 0x48) & 3) == 0) {

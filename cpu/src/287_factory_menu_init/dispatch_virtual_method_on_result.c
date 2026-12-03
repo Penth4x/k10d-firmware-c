@@ -27,11 +27,11 @@ uint32_t dispatch_virtual_method_on_result(uint32_t param_1,uint32_t param_2,cha
   uint32_t uStack_c;
   
   uStack_c = 0;
-  uVar1 = (*(code *)0x104de4e6/*ROM*/)(param_2,&uStack_c);
+  uVar1 = (*(code *)&copy_second_word_and_return_first)(param_2,&uStack_c);
   cls_105bb0b8_new(&cStack_2c);
   initialize_pointer_pair_struct_104de052(&cStack_2c,param_3);
   get_or_create_singleton_object_10521e8e();
-  piVar2 = (int *)(*(code *)0x10521ff0/*ROM*/)();
+  piVar2 = (int *)(*(code *)&compute_offset_from_field)();
   iVar3 = validate_and_copy_string((uint32_t *)(&cStack_2c),(char *)(0x105f9fdc/*ROM*/));
   if (iVar3 == 0) {
     (((vtbl_entry*)(*piVar2))[3].fn)((int)((vtbl_entry*)(*piVar2))[3].adj + (int)piVar2,uVar1,uStack_c);

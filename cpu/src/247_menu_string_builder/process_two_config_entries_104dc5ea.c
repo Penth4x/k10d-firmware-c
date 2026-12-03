@@ -59,7 +59,7 @@ uint32_t process_two_config_entries_104dc5ea(uint32_t param_1,void *param_2,uint
       uVar2 = add_offset_by_flag(param_3,0);
       uVar4 = 3;
     }
-    (*(code *)0x104d7eb2/*ROM*/)(uVar2,uVar4);
+    (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,uVar4);
   }
 LAB_104dc6c4:
   reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);

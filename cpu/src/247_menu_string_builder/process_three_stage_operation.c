@@ -38,11 +38,11 @@ uint32_t process_three_stage_operation(uint32_t param_1,void *param_2,uint32_t p
   if (iVar1 == 0) {
 LAB_104dde96:
     uVar2 = add_offset_by_flag(param_3,0);
-    (*(code *)0x104d7eb2/*ROM*/)(uVar2,4);
+    (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
   }
   else {
     iStack_c = 0;
-    (*(code *)0x104de4e6/*ROM*/)(&cStack_4c,&iStack_c);
+    (*(code *)&copy_second_word_and_return_first)(&cStack_4c,&iStack_c);
     if (iStack_c == 0) goto LAB_104dde96;
     iVar1 = add_offset_to_param_104d6ef6(param_3);
     forward_two_params_to_helper_104d79f0(iVar1,&cStack_4c);

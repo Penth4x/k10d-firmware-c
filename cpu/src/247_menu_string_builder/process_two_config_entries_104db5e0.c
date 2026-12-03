@@ -40,7 +40,7 @@ uint32_t process_two_config_entries_104db5e0(uint32_t param_1,void *param_2,uint
       uVar3 = (*(code *)0x104d795a/*ROM*/)();
       get_next_item_from_list((int *)(uVar3),(int)(uStack_c));
       uVar2 = (*(code *)0x104d795a/*ROM*/)(uVar2);
-      (*(code *)0x104d762e/*ROM*/)(uVar2,1);
+      (*(code *)&store_byte_at_offset_0xc_104d762e)(uVar2,1);
       cls_105bb0b8_new(&cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&cStack_2c,(char *)0x105baa8c/*ROM*/);
       if (iVar1 != 0) {
@@ -52,7 +52,7 @@ uint32_t process_two_config_entries_104db5e0(uint32_t param_1,void *param_2,uint
     }
     else {
       uVar2 = add_offset_by_flag(param_3,0);
-      (*(code *)0x104d7eb2/*ROM*/)(uVar2,4);
+      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
     }
   }
   reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);

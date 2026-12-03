@@ -56,7 +56,7 @@ void iterate_and_dispatch_buffer_entries(void *param_1)
       *(uint16_t *)((int)param_1 + 0x218) = *puVar2;
       iVar3 = read_array_element_at_offset(iVar11,uVar10);
       *(uint16_t *)((int)param_1 + 0x21a) = *(uint16_t *)(iVar3 + 2);
-      (*(code *)0x10364aa0/*ROM*/)(param_1);
+      (*(code *)&empty_noop_function_10364aa0)(param_1);
       dispatch_event_to_handler_103653a0((int)param_1,uVar10,(uint)*(ushort *)((int)param_1 + 0x218),
                    (uint)*(ushort *)((int)param_1 + 0x21a));
       uVar10 = uVar10 + 1 & 0xff;

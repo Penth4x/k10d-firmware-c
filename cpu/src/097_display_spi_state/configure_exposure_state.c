@@ -91,7 +91,7 @@ LAB_10416762:
                 (*(int *)(param_1 + 0x84) + (int)((vtbl_entry*)(iVar3))[6].adj,
                  *(uint32_t *)(param_1 + 0x156c));
       set_object_field_0x20(*(int *)(param_1 + 0x84),(char *)(param_1 + 0x10f6));
-      iVar3 = (*(code *)0x1041a6a2/*ROM*/)(param_1,*(uint32_t *)(param_1 + 0x84));
+      iVar3 = (*(code *)&find_index_in_struct_array)(param_1,*(uint32_t *)(param_1 + 0x84));
       *(int *)(param_1 + 0x15d0) = iVar3;
       if (iVar3 == -1) {
         *(uint32_t *)(param_1 + 0x15d0) = 100;

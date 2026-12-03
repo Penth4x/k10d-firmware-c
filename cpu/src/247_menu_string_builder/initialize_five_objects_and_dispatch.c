@@ -43,7 +43,7 @@ uint32_t initialize_five_objects_and_dispatch(uint32_t param_1,void *param_2,uin
       iVar1 = scan_byte_array_for_value(&cStack_88,&cStack_68,0x2f);
       if ((iVar1 == 0) || (iVar1 = scan_byte_array_for_value(&cStack_88,&cStack_48,0x2f), iVar1 == 0)) {
         uVar2 = add_offset_by_flag(param_3,0);
-        (*(code *)0x104d7eb2/*ROM*/)(uVar2,4);
+        (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
       }
       else {
         uVar2 = add_offset_to_pointer_104d6862(param_3);

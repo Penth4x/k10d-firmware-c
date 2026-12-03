@@ -97,6 +97,12 @@ if [ "$WP_POOL" -gt 0 ]; then
   if [ ! -d "$GOLDEN/drive_c" ]; then
     echo "   (booting golden wine prefix once: $GOLDEN)"
     WINEPREFIX="$GOLDEN" WINEDLLOVERRIDES="mscoree,mshtml=" WINEDEBUG=-all wineboot -i >/dev/null 2>&1
+    # Disable winedbg crash-launch: a crashing FASM/FLNK otherwise spawns winedbg, which grabs the
+    # ntdll loader_section and deadlocks the whole prefix ("E1460 loader_section wait timed out").
+    # Blank AeDebug\Debugger so NO debugger launches; clones inherit this from the golden prefix.
+    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "HKCU\\Software\\Wine\\WineDbg" /v ShowCrashDialog /t REG_DWORD /d 0 /f >/dev/null 2>&1
+    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug" /v Debugger /t REG_SZ /d "" /f >/dev/null 2>&1
+    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug" /v Auto /t REG_SZ /d 0 /f >/dev/null 2>&1
     WINEPREFIX="$GOLDEN" wineserver -w 2>/dev/null
   fi
   wp_teardown(){

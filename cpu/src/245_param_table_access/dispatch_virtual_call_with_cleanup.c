@@ -38,7 +38,7 @@ uint32_t dispatch_virtual_call_with_cleanup(int param_1,uint32_t param_2)
   (*(code *)0x104d7a0a/*ROM*/)(uVar2,iVar3);
   if (iVar3 == 0) {
     uVar2 = add_offset_by_flag(param_1,0);
-    (*(code *)0x104d7eb2/*ROM*/)(uVar2,1);
+    (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,1);
   }
   cls_105ba0ac_new(&cStack_28);
   cStack_28.field_0x1c = 0x105ba1d8/*ROM*/;

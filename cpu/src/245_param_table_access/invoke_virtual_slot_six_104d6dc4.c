@@ -16,7 +16,7 @@ int invoke_virtual_slot_six_104d6dc4(uint32_t param_1,void *param_2)
   cls_105ba0ac cStack_28;
   
   uVar1 = add_offset_by_flag(param_1,0);
-  (*(code *)0x104d7eb2/*ROM*/)(uVar1,0);
+  (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar1,0);
   cls_105ba0ac_new(&cStack_28);
   cStack_28.field_0x1c = 0x105ba1d8/*ROM*/;
   iVar2 = invoke_virtual_slot_on_two_objects_104d8bf4(&cStack_28,param_2,param_1);
@@ -25,7 +25,7 @@ int invoke_virtual_slot_six_104d6dc4(uint32_t param_1,void *param_2)
     iVar3 = (*(code *)0x104d7eda/*ROM*/)();
     if (iVar3 == 0) {
       uVar1 = add_offset_by_flag(param_1,0);
-      (*(code *)0x104d7eb2/*ROM*/)(uVar1,7);
+      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar1,7);
     }
   }
   cStack_28.field_0x1c = 0x105ba1d8/*ROM*/;

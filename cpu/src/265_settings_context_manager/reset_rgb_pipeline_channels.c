@@ -25,11 +25,11 @@ uint32_t reset_rgb_pipeline_channels(cls_105d4d68 *param_1)
   
   iVar1 = test_high_bit_of_first_word((uint32_t *)(param_1->field_0x20));
   if (iVar1 != 0) {
-    (*(code *)0x1045453e/*ROM*/)(param_1->field_0x20,0);
+    (*(code *)&set_bit15_of_first_word)(param_1->field_0x20,0);
   }
   iVar1 = test_high_bit_of_first_word((uint32_t *)(param_1->field_0x24));
   if (iVar1 != 0) {
-    (*(code *)0x1045453e/*ROM*/)(param_1->field_0x24,0);
+    (*(code *)&set_bit15_of_first_word)(param_1->field_0x24,0);
   }
   set_flag_bit_8_in_object_field((int *)(param_1->field_0x1c),(int)(0));
   set_flag_bit_8_in_object_field((int *)(param_1->field_0x20),(int)(0));

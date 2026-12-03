@@ -58,7 +58,7 @@ uint32_t query_two_config_strings(uint32_t param_1,void *param_2,uint32_t param_
       uVar2 = add_offset_by_flag(param_3,0);
       uVar3 = 4;
     }
-    (*(code *)0x104d7eb2/*ROM*/)(uVar2,uVar3);
+    (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,uVar3);
   }
 LAB_104dc8d0:
   reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);

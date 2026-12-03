@@ -25,7 +25,7 @@ void dispatch_mode_specific_setup(uint32_t param_1,int *param_2,int param_3)
   
   append_string_to_buffer((int *)(param_2),(char *)(0x105ba89c/*ROM*/));
   append_string_to_buffer((int *)(param_2),(char *)(0x105ba8b0/*ROM*/));
-  uVar1 = (*(code *)0x104d68f8/*ROM*/)(param_3);
+  uVar1 = (*(code *)&read_word_at_offset_0x2b10)(param_3);
   switch(uVar1) {
   case 0:
     puVar2 = &DAT_105ba8c0/*ROM*/;

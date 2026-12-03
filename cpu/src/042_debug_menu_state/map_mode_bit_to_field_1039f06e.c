@@ -1,6 +1,6 @@
 /* @k10d map_mode_bit_to_field_1039f06e @ 0x1039f06e
  * name: ghidra (decompiled d327 to close a missing-decompile leak: it was called via a hardcoded
- *   (*(code*)0x1039f06e)() literal in dispatch_event_flags_loop, which jumped back into ORIGINAL
+ *   (*(code *)&map_mode_bit_to_field_1039f06e)() literal in dispatch_event_flags_loop, which jumped back into ORIGINAL
  *   code. Now recompiled + referenced by symbol.)
  * unit: 042_debug_menu_state (unit names are model-proposed)
  * purpose:

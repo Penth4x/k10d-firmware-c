@@ -131,7 +131,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
          (iVar3 = (**(code **)(pcVar7->field_0x0 + 0x14))
                             ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,0xc
                             ), iVar3 == 0)))) &&
-       (iVar3 = (*(code *)0x10433ce8/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30)), iVar3 == 0)) {
+       (iVar3 = (*(code *)&read_byte_at_offset_0x14)(*(uint32_t *)((int)param_1 + 0x30)), iVar3 == 0)) {
       send_message_with_optional_payload(*(uint32_t *)((int)param_1 + 0x30),&cStack_84,1);
     }
     else {
@@ -143,7 +143,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
            ((iVar3 = (((vtbl_entry*)(pcVar7->field_0x0))[2].fn)
                                ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,
                                 0xc), iVar3 != 0 ||
-            (iVar3 = (*(code *)0x10433ce8/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30)), iVar3 != 0)))) {
+            (iVar3 = (*(code *)&read_byte_at_offset_0x14)(*(uint32_t *)((int)param_1 + 0x30)), iVar3 != 0)))) {
           uStack_10 = 0;
           write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
           iVar3 = (*(code *)0x10433cfa/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30));

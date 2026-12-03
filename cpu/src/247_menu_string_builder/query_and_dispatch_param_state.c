@@ -35,7 +35,7 @@ uint32_t query_and_dispatch_param_state(uint32_t param_1,void *param_2,uint32_t 
     iVar1 = query_status_and_store_result(param_2,&uStack_c);
     if (iVar1 == 0) {
       uVar2 = add_offset_by_flag(param_3,0);
-      (*(code *)0x104d7eb2/*ROM*/)(uVar2,4);
+      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
     }
     else {
       uVar2 = add_offset_to_pointer_104d6862(param_3);

@@ -22,7 +22,7 @@ uint32_t release_object_resource(cls_105d5370 *param_1)
   
   iVar1 = test_high_bit_of_first_word((void *)param_1->field_0x18);
   if (iVar1 != 0) {
-    (*(code *)0x1045453e/*ROM*/)(param_1->field_0x18,0);
+    (*(code *)&set_bit15_of_first_word)(param_1->field_0x18,0);
   }
   set_object_flag_bits_0x110((void *)param_1->field_0x18,0,0);
   return 1;

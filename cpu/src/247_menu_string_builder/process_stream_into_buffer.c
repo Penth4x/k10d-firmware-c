@@ -60,7 +60,7 @@ uint32_t process_stream_into_buffer(uint32_t param_1,int *param_2,uint32_t param
           }
           if (iVar6 == 0) {
             uVar2 = add_offset_by_flag(param_3,0);
-            (*(code *)0x104d7eb2/*ROM*/)(uVar2,1);
+            (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,1);
           }
           else {
             (*(code *)0x104d5c94/*ROM*/)(iVar1,1);

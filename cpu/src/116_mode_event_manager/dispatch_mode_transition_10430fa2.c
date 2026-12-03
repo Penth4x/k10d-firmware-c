@@ -23,7 +23,7 @@ int dispatch_mode_transition_10430fa2(int param_1,int param_2,int param_3,int pa
   uint8_t uStack_10;
   uint32_t uStack_c;
   
-  iVar1 = mode_ctrl_lock(param_1,0);
+  iVar1 = mode_ctrl_lock((cls_1059f088 *)param_1,0);
   if (iVar1 == 0) {
     return 0;
   }
@@ -46,7 +46,7 @@ code_r0x104310d2:
   }
   else {
     if (param_4 == 2) {
-      iVar1 = (*(code *)0x10433ce8/*ROM*/)(*(uint32_t *)(param_1 + 0x30));
+      iVar1 = (*(code *)&read_byte_at_offset_0x14)(*(uint32_t *)(param_1 + 0x30));
       if (iVar1 == 0) {
         uVar3 = *(uint32_t *)(param_1 + 0x30);
         iVar1 = 1;
