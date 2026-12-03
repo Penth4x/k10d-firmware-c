@@ -1,0 +1,158 @@
+/* @k10d initialize_kernel_task_tables_1000f17a @ 0x1000f17a
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 000_rtos_kernel (unit names are model-proposed)
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void initialize_kernel_task_tables_1000f17a(uint16_t param_1,int *param_2)
+
+{
+  short sVar1;
+  int r0_in;
+  code *pcVar2;
+  short *r1_in;
+  int iVar3;
+  void *puVar4;
+  uint uVar5;
+  uint32_t uVar6;
+  int caller_r8;
+  int iVar7;
+  uint32_t *puVar8;
+  short *psVar9;
+  int iVar10;
+  int caller_r14;
+  
+  do {
+    caller_r8 = caller_r8 + 1;
+    *(uint16_t *)(*param_2 + r0_in) = param_1;
+    r0_in = r0_in + 0x20;
+  } while (caller_r8 < *r1_in);
+  *(short **)(caller_r14 + -0x5c) = &DAT_10011d20/*ROM*/;
+  iVar7 = 0;
+  if (0 < DAT_10011d20/*ROM*/) {
+    iVar10 = 0;
+    *(uint32_t **)(caller_r14 + -0x2c) = &DAT_10011c90/*ROM*/;
+    *(uint32_t *)(caller_r14 + -0x40) = 0xffff5fff;
+    do {
+      uVar5 = (*(code *)**(uint32_t **)(caller_r14 + -0x2c))
+                        ((int)*(short *)(DAT_10011cc8/*ROM*/ + iVar10),(short *)(DAT_10011cc8/*ROM*/ + iVar10) + 2
+                        );
+      if (uVar5 != 0) {
+                    /* WARNING: Subroutine does not return */
+        iterate_virtual_callback_table(uVar5 & *(uint *)(caller_r14 + -0x40),(int)*(short *)(DAT_10011cc8/*ROM*/ + iVar10));
+      }
+      iVar10 = iVar10 + 0x14;
+      sVar1 = **(short **)(caller_r14 + -0x5c);
+      iVar7 = iVar7 + 1;
+      *(int *)(caller_r14 + -0x88) = (int)sVar1;
+    } while (iVar7 < sVar1);
+  }
+  iVar10 = 0;
+  iVar7 = (int)DAT_10011d38/*ROM*/;
+  *(int *)(caller_r14 + -0x4c) = iVar7;
+  if (0 < iVar7) {
+    iVar7 = 0;
+    do {
+      puVar8 = (uint32_t *)(DAT_10011cf4/*ROM*/ + iVar7);
+      *(uint32_t *)(caller_r14 + -100) = 0;
+      *puVar8 = 0;
+      iVar7 = iVar7 + 0x1c;
+      *(int *)(caller_r14 + -0x7c) = iVar7;
+      iVar10 = iVar10 + 1;
+    } while (iVar10 < DAT_10011d38/*ROM*/);
+  }
+  *(short **)(caller_r14 + -0x44) = &DAT_10011d1e/*ROM*/;
+  iVar7 = 0;
+  if (0 < DAT_10011d1e/*ROM*/) {
+    *(uint32_t *)(caller_r14 + -0x84) = 0;
+    *(uint32_t **)(caller_r14 + -0x4c) = &DAT_10011cc4/*ROM*/;
+    *(uint32_t **)(caller_r14 + -0x54) = &DAT_10011c8c/*ROM*/;
+    *(uint32_t *)(caller_r14 + -0x50) = 0xffffb1ff;
+    do {
+      psVar9 = (short *)(**(int **)(caller_r14 + -0x4c) + *(int *)(caller_r14 + -0x84));
+      uVar5 = (*(code *)**(uint32_t **)(caller_r14 + -0x54))((int)*psVar9,psVar9 + 2);
+      if (uVar5 != 0) {
+                    /* WARNING: Subroutine does not return */
+        iterate_virtual_callback_table(uVar5 & *(uint *)(caller_r14 + -0x50),
+                     (int)*(short *)(**(int **)(caller_r14 + -0x4c) + *(int *)(caller_r14 + -0x84)));
+      }
+      iVar10 = *(int *)(caller_r14 + -0x84) + 0x18;
+      *(int *)(caller_r14 + -0x68) = iVar10;
+      *(int *)(caller_r14 + -0x84) = iVar10;
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < **(short **)(caller_r14 + -0x44));
+  }
+  iVar10 = 0;
+  iVar7 = (int)DAT_10011d36/*ROM*/;
+  *(int *)(caller_r14 + -0x44) = iVar7;
+  if (0 < iVar7) {
+    iVar7 = 0;
+    do {
+      puVar8 = (uint32_t *)(DAT_10011cf0/*ROM*/ + iVar7);
+      *(uint32_t *)(caller_r14 + -0x5c) = 0;
+      *puVar8 = 0;
+      iVar7 = iVar7 + 0x18;
+      iVar10 = iVar10 + 1;
+      iVar3 = (int)DAT_10011d36/*ROM*/;
+      *(int *)(caller_r14 + -0x74) = iVar3;
+    } while (iVar10 < iVar3);
+  }
+  *(short **)(caller_r14 + -0x68) = &DAT_10011d1c/*ROM*/;
+  iVar7 = 0;
+  if (0 < DAT_10011d1c/*ROM*/) {
+    iVar10 = 0;
+    *(uint32_t **)(caller_r14 + -0x88) = &DAT_10011cc0/*ROM*/;
+    *(uint32_t **)(caller_r14 + -0x58) = &DAT_10011c88/*ROM*/;
+    *(uint32_t *)(caller_r14 + -0x80) = 0xffff57ff;
+    do {
+      psVar9 = (short *)(**(int **)(caller_r14 + -0x88) + iVar10);
+      sVar1 = *psVar9;
+      pcVar2 = (code *)**(uint32_t **)(caller_r14 + -0x58);
+      *(code **)(caller_r14 + -0x60) = pcVar2;
+      uVar5 = (*pcVar2)((int)sVar1,psVar9 + 2);
+      if (uVar5 != 0) {
+        psVar9 = (short *)(**(int **)(caller_r14 + -0x88) + iVar10);
+        *(short **)(caller_r14 + -0x70) = psVar9;
+                    /* WARNING: Subroutine does not return */
+        iterate_virtual_callback_table(uVar5 & *(uint *)(caller_r14 + -0x80),(int)*psVar9);
+      }
+      iVar10 = iVar10 + 0x10;
+      *(int *)(caller_r14 + -0x6c) = iVar10;
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < **(short **)(caller_r14 + -0x68));
+  }
+  _DAT_6a000030 = 0x6a000000;
+  iVar7 = 1;
+  iVar10 = 0;
+  do {
+    *(int *)(iVar10 + 0x6a000000) = iVar10 + 0x6a000000;
+    *(int *)(iVar10 + 0x6a000008) = iVar10 + 0x6a000008;
+    *(int *)(iVar10 + 0x6a000010) = iVar10 + 0x6a000010;
+    iVar7 = iVar7 + -1;
+    iVar10 = iVar10 + 0x18;
+  } while (-1 < iVar7);
+  iVar10 = 0;
+  iVar7 = (int)DAT_10011d1a/*ROM*/;
+  *(int *)(caller_r14 + -0x48) = iVar7;
+  if (0 < iVar7) {
+    iVar7 = 0;
+    do {
+      puVar4 = (char*)PTR_DAT_10011cbc + iVar7;
+      *(void **)(caller_r14 + -0x80) = puVar4;
+      *(uint32_t *)(caller_r14 + -0x58) = 4;
+      uVar6 = *(uint32_t *)((char*)puVar4 + 4);
+      *(uint32_t *)(caller_r14 + -0x50) = 8;
+      pcVar2 = *(code **)((char*)puVar4 + 8);
+      iVar7 = iVar7 + 0xc;
+      *(code **)(caller_r14 + -0x54) = pcVar2;
+      (*pcVar2)(uVar6);
+      iVar10 = iVar10 + 1;
+    } while (iVar10 < DAT_10011d1a/*ROM*/);
+  }
+  svc_raise_dicr_thunk();
+  return;
+}
