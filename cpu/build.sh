@@ -17,6 +17,10 @@ export DISPLAY=${DISPLAY:-:0}
 # address loads, which OVERFLOW for this target's real address space (ROM 0x105xxxxx, RAM 0x6A00xxxx /
 # 0x8xxxxxxx, packed code 0x106-0x107xxxxx) -> E4329L "value out of range" at LINK, silently for days.
 CPU=MB91F128; COPT=${COPT:--O1 -KSIZE -B -KLONGADDRESS}; J=${J:-$(nproc)}; CODEBASE=0x10622400
+# wine needs XDG_RUNTIME_DIR; when it is unset (cron/detached/after a wineserver purge) FLNK crashes
+# at FINALIZATION with "XDG_RUNTIME_DIR is invalid or not set" -- AFTER an 8-minute link, writing no
+# .abs. Guarantee it up front so no expensive step is wasted on this trivial env gap.
+: "${XDG_RUNTIME_DIR:=/tmp/xdg-$(id -u)}"; mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"; export XDG_RUNTIME_DIR
 OUT="$HERE/out"; OBJ="$OUT/obj"; mkdir -p "$OBJ"; : > "$OUT/warnings.txt"
 PERMFAIL="$OUT/permfail.txt"; : > "$PERMFAIL"   # files with a REAL fcc compile error (not retried)
 INC="-I Z:${HERE//\//\\}\\include"
@@ -176,6 +180,14 @@ for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm)
   fi
 done
 echo "[3] link (pack code at $CODEBASE)"
+# FAIL FAST on a broken wine env BEFORE the ~8-minute link. FLNK crashing at finalization (e.g. a
+# missing XDG_RUNTIME_DIR, a purged wineserver) otherwise burns the whole link and writes no .abs.
+# A 1-second `cmd /c exit` in the SAME prefix FLNK will use catches it up front.
+if ! ( wine cmd /c exit ) >/dev/null 2>&1; then
+  echo "   ABORT: wine is unhealthy in this prefix (WINEPREFIX=${WINEPREFIX:-default}, XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR)"
+  echo "   -> fix the wine env (warm a wineserver / set XDG_RUNTIME_DIR) and re-run; not wasting the link."
+  exit 1
+fi
 OPT="$OUT/link.opt"; { echo "-cpu $CPU"; echo "-a"; echo "-e _reset_entry"; echo "-sc CODE=$CODEBASE";
   # -dt + wide -pw: emit FULL (non-abbreviated) symbol names in the map. Long recompiled-function
   # names are otherwise truncated at the column width, which drops their origVA suffix and breaks
