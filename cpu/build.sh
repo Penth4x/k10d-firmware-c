@@ -172,6 +172,11 @@ fi
 python3 "$HERE/../scripts/gen_rodata_fnptrs.py" 2>/dev/null || echo "   (gen_rodata_fnptrs.py failed — rodata_fnptrs.asm may be stale)"
 echo "[2] assemble hand-written / harvested asm (crt0, vtables, syms, syscall_traps, + every cpu/gen/*.asm: hand-asm'd fcc-can't-recompile functions from scripts/harvest_asm.py)"
 for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm)
+  # Skip unchanged asm (obj present, valid 0xfa terminator, newer than the .asm) -- phase [2] used to
+  # re-assemble ALL ~50 gen files every build even when nothing changed. rodata_fnptrs.asm is
+  # regenerated just above so it is always newer and re-assembled; the rest skip.
+  if [ -s "$OBJ/$a.obj" ] && [ "$OBJ/$a.obj" -nt "$g" ] \
+     && [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "fa" ]; then continue; fi
   ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" ) >/dev/null 2>&1
   # same truncated-obj guard as the C path: a valid obj ends in the 0xfa terminator, else it is a
   # wine-crash partial -> delete + report so it is visibly missing (link gate catches the gap).
