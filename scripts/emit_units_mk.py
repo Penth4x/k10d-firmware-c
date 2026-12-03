@@ -43,7 +43,11 @@ for o in glob.glob(OBJ + "/*.obj"):
 # <unit>.<n> chunks so the max -r link stays bounded and the chunks link in parallel. Chunks are
 # a stable, deterministic slice of the unit's sorted objs, so make's per-chunk cache still holds
 # (a change to one obj relinks only its chunk). Safe now that stale-orphan duplicates are swept.
-CAP = int(os.environ.get("REL_CAP", "150"))
+# Default uncapped (one .rel per unit): this is the verified-correct config (candidate == flat
+# baseline). Capping into smaller chunks speeds a full build but re-chunking renames .rel and
+# invalidates the cache, and an incremental build relinks only changed units anyway (big units
+# like companion stay cached). Set REL_CAP=<n> to opt into chunking once it's verified.
+CAP = int(os.environ.get("REL_CAP", "100000000"))
 rels, rules = [], []
 for u in sorted(groups):
     objs = sorted(groups[u])
