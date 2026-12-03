@@ -44,12 +44,28 @@ def main():
     img = bytearray(open(stock, 'rb').read())
     BASE = 0x10000000
     recs = parse_srec(mhx)
-    n = tot = 0
+    # Grow the image if any linked span extends past the stock ROM size. The recompiled CODE +
+    # CONST + SYSTRAP thunks link contiguously past 0x840000 (end-room); the stock-sized image
+    # truncates there, so spans above it (e.g. the int#0x40 trap thunks at 0x840830+) would be
+    # SILENTLY dropped — a call into a missing thunk then sleds through blank ROM and goes wild.
+    # A bigger blob is intended: 0xff-fill (ROM erase value) out to the highest span end.
+    stock_size = len(img)
+    max_end = max((addr - BASE + len(data)) for addr, data in recs) if recs else 0
+    if max_end > len(img):
+        img.extend(b'\xff' * (max_end - len(img)))
+        print('extended image %d -> %d bytes to hold spans past stock ROM end 0x%x'
+              % (stock_size, len(img), stock_size))
+    n = tot = skipped = 0
     for addr, data in recs:
         off = addr - BASE
         if 0 <= off and off + len(data) <= len(img):
             img[off:off+len(data)] = data; n += 1; tot += len(data)
+        else:
+            skipped += 1
     print('overlaid %d S-record spans, %d bytes (code@packed + vtables@addr)' % (n, tot))
+    if skipped:
+        print('WARN %d S-record span(s) SKIPPED (negative offset / unmappable) — NOT silently ok'
+              % skipped)
     # crt0 is LOCATEd at its original address (0x100f0000), so the relinked entry bytes are
     # overlaid IN PLACE above and the reset vector (file 0xffffc = addr 0x100ffffc) still points
     # at it — the linker lays the boot entry out without a vector patch. We only VERIFY, and the
