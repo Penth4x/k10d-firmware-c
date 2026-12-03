@@ -48,7 +48,15 @@ one(){ f="$1"; b=$(basename "$f" .c)
   # also omitted it (decided per-function from the source's @k10d origVA vs the reference binary;
   # see scripts/strip_frameptr.py). Set NO_FPSTRIP=1 to disable.
   [ -n "$NO_FPSTRIP" ] || python3 "$HERE/../scripts/strip_frameptr.py" "$asm" --src "$f" >/dev/null 2>&1
-  ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "Z:${obj}" "Z:${asm}" ) >/dev/null 2>&1 || echo "ASM FAIL $b"; }
+  ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "Z:${obj}" "Z:${asm}" ) >/dev/null 2>&1
+  # VALIDATE the object. FASM911S under wine can crash (ntdll loader_section timeout) yet exit 0 and
+  # leave a TRUNCATED .obj; the staleness check (line 27) then accepts it as success, so the corrupt
+  # obj persists silently and only FLNK catches it (F9033L "illegal file format") at link time -- after
+  # a full ~15min link. A valid SOFTUNE object ends in the 0xfa module-terminator byte; if it doesn't,
+  # delete it and report ASM FAIL so the low-parallelism retry pass re-assembles it.
+  if [ ! -s "$obj" ] || [ "$(tail -c1 "$obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" != "fa" ]; then
+    rm -f "$obj"; echo "ASM FAIL $b"
+  fi; }
 export -f one w
 # Per-slot wrapper for GNU parallel: $1 = slot number ({%}), $2 = source file ({}). parallel
 # re-parses nested `bash -c '...'` quoting (unlike xargs), which silently ate the filename; a plain
@@ -159,7 +167,14 @@ fi
 # stale rodata_fnptrs.asm is assembled instead, so added fnptr redirects never land). Found d329.
 python3 "$HERE/../scripts/gen_rodata_fnptrs.py" 2>/dev/null || echo "   (gen_rodata_fnptrs.py failed — rodata_fnptrs.asm may be stale)"
 echo "[2] assemble hand-written / harvested asm (crt0, vtables, syms, syscall_traps, + every cpu/gen/*.asm: hand-asm'd fcc-can't-recompile functions from scripts/harvest_asm.py)"
-for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm); ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" ) >/dev/null 2>&1 || echo "   ASM FAIL $a"; done
+for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm)
+  ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" ) >/dev/null 2>&1
+  # same truncated-obj guard as the C path: a valid obj ends in the 0xfa terminator, else it is a
+  # wine-crash partial -> delete + report so it is visibly missing (link gate catches the gap).
+  if [ ! -s "$OBJ/$a.obj" ] || [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" != "fa" ]; then
+    rm -f "$OBJ/$a.obj"; echo "   ASM FAIL $a"
+  fi
+done
 echo "[3] link (pack code at $CODEBASE)"
 OPT="$OUT/link.opt"; { echo "-cpu $CPU"; echo "-a"; echo "-e _reset_entry"; echo "-sc CODE=$CODEBASE";
   # -dt + wide -pw: emit FULL (non-abbreviated) symbol names in the map. Long recompiled-function
