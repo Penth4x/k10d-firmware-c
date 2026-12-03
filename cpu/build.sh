@@ -190,96 +190,36 @@ for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm)
     rm -f "$OBJ/$a.obj"; echo "   ASM FAIL $a"
   fi
 done
-echo "[3] link (pack code at $CODEBASE)"
-# FAIL FAST on a broken wine env BEFORE the ~8-minute link. FLNK crashing at finalization (e.g. a
-# missing XDG_RUNTIME_DIR, a purged wineserver) otherwise burns the whole link and writes no .abs.
-# A 1-second `cmd /c exit` in the SAME prefix FLNK will use catches it up front.
+# Sweep STALE ORPHAN objs: an obj whose source .c/.asm was deleted or renamed (duplicate .c
+# placements removed, or .c -> .c.handasm at harvest) otherwise lingers in out/obj and is linked
+# anyway, injecting phantom/DUPLICATE symbols (W1327L) that defeat the per-unit split. An obj is
+# live iff cpu/src/*/<name>.c (compiles) or cpu/gen/<name>.asm (assembles) exists.
+STALE=$(python3 - "$HERE" <<'PY'
+import glob,os,sys
+H=sys.argv[1]; live=set()
+for f in glob.glob(H+"/src/*.c")+glob.glob(H+"/src/*/*.c"): live.add(os.path.basename(f)[:-2])
+for f in glob.glob(H+"/gen/*.asm"): live.add(os.path.basename(f)[:-4])
+n=0
+for o in glob.glob(H+"/out/obj/*.obj"):
+    if os.path.basename(o)[:-4] not in live: os.remove(o); n+=1
+print(n)
+PY
+)
+[ "${STALE:-0}" -gt 0 ] && echo "   swept $STALE stale orphan obj(s) (deleted/renamed source)"
+echo "[3] link + overlay (per-unit relocatables via make -j)"
+# Fail fast on a broken wine env before the link (a dead wineserver otherwise burns the link).
 if ! ( wine cmd /c exit ) >/dev/null 2>&1; then
-  echo "   ABORT: wine is unhealthy in this prefix (WINEPREFIX=${WINEPREFIX:-default}, XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR)"
-  echo "   -> fix the wine env (warm a wineserver / set XDG_RUNTIME_DIR) and re-run; not wasting the link."
+  echo "   ABORT: wine unhealthy (WINEPREFIX=${WINEPREFIX:-default}, XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR)"; exit 1
+fi
+# Regenerate the unit->objs dependency file, then let make do the mtime dependency-solving:
+# relink only the units whose objs changed, final -a link, F2MS, overlay. No-change build = no-op.
+python3 "$ROOT/scripts/emit_units_mk.py"
+# FLNK -r is CPU-bound and concurrency-safe on the shared golden prefix, so use ALL cores — the
+# relocatable links are embarrassingly parallel and this is what makes the first/full build fast.
+MKJ=${REL_J:-$(nproc)}; [ "$MKJ" -ge 1 ] 2>/dev/null || MKJ=8
+if ! make -f "$HERE/link.mk" -j"$MKJ" SOFTUNE="$SOFTUNE" FW131="$FW131"; then
+  echo "   LINK FAILED (see out/link.log + out/rel/*.log):"
+  grep -iE 'E[0-9]+L:|unresolved' "$OUT/link.log" 2>/dev/null | head -8 | sed 's/^/     /'
   exit 1
 fi
-rm -f "$OUT/firmware.abs"          # force a stale abs to be ABSENT: never silently overlay old code
-# PER-UNIT RELOCATABLE LINK (cached + parallel). A flat -a link of all ~13k objs opens 13k files
-# in one FLNK run and F9998L-flakes (wine's intermittent "Can not open file ()") ~2/3 of the time,
-# burning the whole ~9-min link. Instead each compilation UNIT (cpu/src/<unit>/ and cpu/gen->'gen')
-# is -r-linked into a cached <unit>.rel (no address/map, fast, F9998 = 2s retry). A unit relinks
-# only when a member .obj is newer than its .rel, so an incremental change relinks ONE unit in
-# seconds. Stale units link in PARALLEL across the wine-prefix pool (serial fallback when off). The
-# final -a link combines the ~300 unit .rel (few inputs -> no F9998) and places every section
-# (CODE@CODEBASE, crt0 LOCATE, VT_/SYSTRAP/CONST) exactly as the flat link did. REL_NOCACHE=1 forces
-# a full relink; the duplicate-symbol W1327L warnings are pre-existing (one def wins, as in -a).
-RELDIR="$OUT/rel"; mkdir -p "$RELDIR"; [ -n "${REL_NOCACHE:-}" ] && rm -f "$RELDIR"/*.rel
-declare -A UNITOF UOBJS
-for sf in "$HERE"/src/*/*.c "$HERE"/src/*/*.c.handasm "$HERE"/gen/*.asm; do
-  [ -e "$sf" ] || continue
-  d=${sf%/*}; bn=${sf##*/}; bn=${bn%.asm}; bn=${bn%.handasm}; bn=${bn%.c}   # pure-bash, no subprocess
-  UNITOF["$bn"]=${d##*/}
-done
-for o in "$OBJ"/*.obj; do bn=${o##*/}; bn=${bn%.obj}; u="${UNITOF[$bn]:-_misc}"; UOBJS["$u"]+="$o"$'\n'; done
-relfiles=(); stale_units=()
-for u in "${!UOBJS[@]}"; do
-  rel="$RELDIR/$u.rel"; relfiles+=("$rel"); fresh=1; [ -s "$rel" ] || fresh=0
-  if [ "$fresh" = 1 ]; then
-    while IFS= read -r o; do [ -n "$o" ] && [ "$o" -nt "$rel" ] && { fresh=0; break; }; done <<< "${UOBJS[$u]}"
-  fi
-  [ "$fresh" = 0 ] && stale_units+=("$u")
-done
-link_unit(){ local u="$1" slot="$2" rel="$RELDIR/$u.rel" ropt="$RELDIR/$u.opt"
-  { echo "-cpu $CPU"; echo "-r"; echo "-Xm"; echo "-o $(w "$rel")"
-    while IFS= read -r o; do [ -n "$o" ] && echo "$(w "$o")"; done <<< "${UOBJS[$u]}"; } > "$ropt"
-  local t; for t in 1 2 3 4; do rm -f "$rel"
-    ( [ -n "$slot" ] && export WINEPREFIX="$POOL/$slot"; wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w $ropt)" ) > "$RELDIR/$u.log" 2>&1
-    [ -s "$rel" ] && return 0
-    grep -qi 'F9998' "$RELDIR/$u.log" && { sleep 1; continue; }; return 1
-  done; return 1; }
-# Parallelize across the compile pool when it is already warm (clean builds); else serial. The
-# first full -r (empty cache) is a one-time serial cost; every later build relinks only the units
-# whose objs changed, so serial is fine there. (A proper Makefile with `make -j` is the right home
-# for parallel full relinks — this bash is the interim.)
-LPOOL=""; nslots=0; [ -z "$WPDISABLED" ] && [ "${WP_POOL:-0}" -gt 0 ] && nslots=$WP_POOL
-echo "   per-unit -r: ${#stale_units[@]} stale / ${#relfiles[@]} units ($([ "$nslots" -gt 0 ] && echo "parallel x$nslots" || echo serial))"
-if [ "$nslots" -gt 0 ]; then
-  si=0
-  for u in "${stale_units[@]}"; do
-    link_unit "$u" $(( si % nslots + 1 )) & si=$((si+1))
-    while [ "$(jobs -r | wc -l)" -ge "$nslots" ]; do wait -n; done
-  done; wait
-else
-  for u in "${stale_units[@]}"; do link_unit "$u" "" || { echo "   REL UNIT $u FAILED:"; head -4 "$RELDIR/$u.log"; exit 1; }; done
-fi
-for u in "${!UOBJS[@]}"; do [ -s "$RELDIR/$u.rel" ] || { echo "   REL UNIT $u MISSING (see $RELDIR/$u.log):"; head -4 "$RELDIR/$u.log"; exit 1; }; done
-OPT="$OUT/link.opt"; { echo "-cpu $CPU"; echo "-a"; echo "-e _reset_entry"; echo "-sc CODE=$CODEBASE";
-  # -dt + wide -pw: emit FULL (non-abbreviated) symbol names in the map. Long recompiled-function
-  # names are otherwise truncated at the column width, which drops their origVA suffix and breaks
-  # the packed->origVA mapping used by the trace reducer (harness2/fnseq.py) -> silent undercount.
-  echo "-dt"; echo "-pw 1023"
-  echo "-m $(w $OUT/firmware.map)"; echo "-o $(w $OUT/firmware.abs)"
-  for r in "${relfiles[@]}"; do echo "$(w "$r")"; done; } > "$OPT"
-for try in 1 2 3 4; do
-  rm -f "$OUT/firmware.abs"; ( wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w $OPT)" ) > "$OUT/link.log" 2>&1
-  [ -s "$OUT/firmware.abs" ] && break
-  grep -qi 'F9998' "$OUT/link.log" && { sleep 2; continue; }
-  break
-done
-if [ -n "$LPOOL" ]; then   # tear down the dedicated link-pool
-  for p in $(ps -eo pid,comm 2>/dev/null | awk '/wineserver/{print $1}'); do
-    grep -qzae "WINEPREFIX=$LPOOL" "/proc/$p/environ" 2>/dev/null && kill -9 "$p" 2>/dev/null; done
-  rm -rf "$LPOOL"
-fi
-# FLNK can exit having written NO (or a partial) .abs while reporting real errors (E####L:
-# unresolved / value-out-of-range). The old gate only checked the .abs EXISTED, so a left-over
-# stale .abs sailed through and the candidate was built from OLD code with a FRESH map -> every
-# downstream diff (codiff) was comparing against phantom code. Gate on: a fresh .abs AND no link
-# errors in the log.
-if [ ! -s "$OUT/firmware.abs" ] || grep -qiE 'E[0-9]+L:|unresolved' "$OUT/link.log"; then
-  echo "   LINK FAILED — $(grep -ciE 'E[0-9]+L:' "$OUT/link.log") error(s) (see out/link.log):"
-  grep -oE 'E[0-9]+L: [^(]*' "$OUT/link.log" | sort | uniq -c | sort -rn | head
-  grep -iE 'E[0-9]+L:|unresolved' "$OUT/link.log" | head -8 | sed 's/^/     /'
-  exit 1
-fi
-echo "   LINKED: $(stat -c%s $OUT/firmware.abs) bytes"
-echo "[4] S-records + overlay onto a copy of the 1.31 firmware (harvest non-code data)"
-( wine "$SOFTUNE/BIN/F2MS.EXE" -o "$(w $OUT/firmware.mhx)" "$(w $OUT/firmware.abs)" ) >/dev/null 2>&1
-python3 "$ROOT/scripts/overlay_fr.py" "$OUT/firmware.mhx" "$FW131" 0x100f0000 0x100f0000 "$OUT/candidate_FWDC162B.BIN"
 echo "   -> $OUT/candidate_FWDC162B.BIN"

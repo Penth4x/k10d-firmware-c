@@ -108,5 +108,12 @@ if skipped:
     print(f"  skipped {len(skipped)} instruction-immediate (non-rodata) addrs: "
           + " ".join(f"0x{a:08x}" for a in skipped))
 out.append("\t.END")
-open(ROOT+"/cpu/gen/rodata_fnptrs.asm","w").write("\n".join(out)+"\n")
-print(f"wrote cpu/gen/rodata_fnptrs.asm: {n} function-pointer relocations")
+# Write only if changed — an unconditional rewrite bumps the mtime every build, forcing the gen
+# obj to reassemble and the whole link to re-run even when nothing changed (defeats make's no-op).
+_dst = ROOT+"/cpu/gen/rodata_fnptrs.asm"; _new = "\n".join(out)+"\n"
+try: _old = open(_dst, encoding="latin-1").read()
+except OSError: _old = None
+if _old != _new:
+    open(_dst, "w").write(_new); print(f"wrote cpu/gen/rodata_fnptrs.asm: {n} function-pointer relocations")
+else:
+    print(f"cpu/gen/rodata_fnptrs.asm unchanged ({n} relocations)")
