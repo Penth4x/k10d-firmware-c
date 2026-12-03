@@ -199,15 +199,74 @@ if ! ( wine cmd /c exit ) >/dev/null 2>&1; then
   echo "   -> fix the wine env (warm a wineserver / set XDG_RUNTIME_DIR) and re-run; not wasting the link."
   exit 1
 fi
+rm -f "$OUT/firmware.abs"          # force a stale abs to be ABSENT: never silently overlay old code
+# PER-UNIT RELOCATABLE LINK (cached + parallel). A flat -a link of all ~13k objs opens 13k files
+# in one FLNK run and F9998L-flakes (wine's intermittent "Can not open file ()") ~2/3 of the time,
+# burning the whole ~9-min link. Instead each compilation UNIT (cpu/src/<unit>/ and cpu/gen->'gen')
+# is -r-linked into a cached <unit>.rel (no address/map, fast, F9998 = 2s retry). A unit relinks
+# only when a member .obj is newer than its .rel, so an incremental change relinks ONE unit in
+# seconds. Stale units link in PARALLEL across the wine-prefix pool (serial fallback when off). The
+# final -a link combines the ~300 unit .rel (few inputs -> no F9998) and places every section
+# (CODE@CODEBASE, crt0 LOCATE, VT_/SYSTRAP/CONST) exactly as the flat link did. REL_NOCACHE=1 forces
+# a full relink; the duplicate-symbol W1327L warnings are pre-existing (one def wins, as in -a).
+RELDIR="$OUT/rel"; mkdir -p "$RELDIR"; [ -n "${REL_NOCACHE:-}" ] && rm -f "$RELDIR"/*.rel
+declare -A UNITOF UOBJS
+for sf in "$HERE"/src/*/*.c "$HERE"/src/*/*.c.handasm "$HERE"/gen/*.asm; do
+  [ -e "$sf" ] || continue
+  d=${sf%/*}; bn=${sf##*/}; bn=${bn%.asm}; bn=${bn%.handasm}; bn=${bn%.c}   # pure-bash, no subprocess
+  UNITOF["$bn"]=${d##*/}
+done
+for o in "$OBJ"/*.obj; do bn=${o##*/}; bn=${bn%.obj}; u="${UNITOF[$bn]:-_misc}"; UOBJS["$u"]+="$o"$'\n'; done
+relfiles=(); stale_units=()
+for u in "${!UOBJS[@]}"; do
+  rel="$RELDIR/$u.rel"; relfiles+=("$rel"); fresh=1; [ -s "$rel" ] || fresh=0
+  if [ "$fresh" = 1 ]; then
+    while IFS= read -r o; do [ -n "$o" ] && [ "$o" -nt "$rel" ] && { fresh=0; break; }; done <<< "${UOBJS[$u]}"
+  fi
+  [ "$fresh" = 0 ] && stale_units+=("$u")
+done
+link_unit(){ local u="$1" slot="$2" rel="$RELDIR/$u.rel" ropt="$RELDIR/$u.opt"
+  { echo "-cpu $CPU"; echo "-r"; echo "-Xm"; echo "-o $(w "$rel")"
+    while IFS= read -r o; do [ -n "$o" ] && echo "$(w "$o")"; done <<< "${UOBJS[$u]}"; } > "$ropt"
+  local t; for t in 1 2 3 4; do rm -f "$rel"
+    ( [ -n "$slot" ] && export WINEPREFIX="$POOL/$slot"; wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w $ropt)" ) > "$RELDIR/$u.log" 2>&1
+    [ -s "$rel" ] && return 0
+    grep -qi 'F9998' "$RELDIR/$u.log" && { sleep 1; continue; }; return 1
+  done; return 1; }
+# Parallelize across the compile pool when it is already warm (clean builds); else serial. The
+# first full -r (empty cache) is a one-time serial cost; every later build relinks only the units
+# whose objs changed, so serial is fine there. (A proper Makefile with `make -j` is the right home
+# for parallel full relinks — this bash is the interim.)
+LPOOL=""; nslots=0; [ -z "$WPDISABLED" ] && [ "${WP_POOL:-0}" -gt 0 ] && nslots=$WP_POOL
+echo "   per-unit -r: ${#stale_units[@]} stale / ${#relfiles[@]} units ($([ "$nslots" -gt 0 ] && echo "parallel x$nslots" || echo serial))"
+if [ "$nslots" -gt 0 ]; then
+  si=0
+  for u in "${stale_units[@]}"; do
+    link_unit "$u" $(( si % nslots + 1 )) & si=$((si+1))
+    while [ "$(jobs -r | wc -l)" -ge "$nslots" ]; do wait -n; done
+  done; wait
+else
+  for u in "${stale_units[@]}"; do link_unit "$u" "" || { echo "   REL UNIT $u FAILED:"; head -4 "$RELDIR/$u.log"; exit 1; }; done
+fi
+for u in "${!UOBJS[@]}"; do [ -s "$RELDIR/$u.rel" ] || { echo "   REL UNIT $u MISSING (see $RELDIR/$u.log):"; head -4 "$RELDIR/$u.log"; exit 1; }; done
 OPT="$OUT/link.opt"; { echo "-cpu $CPU"; echo "-a"; echo "-e _reset_entry"; echo "-sc CODE=$CODEBASE";
   # -dt + wide -pw: emit FULL (non-abbreviated) symbol names in the map. Long recompiled-function
   # names are otherwise truncated at the column width, which drops their origVA suffix and breaks
   # the packed->origVA mapping used by the trace reducer (harness2/fnseq.py) -> silent undercount.
   echo "-dt"; echo "-pw 1023"
   echo "-m $(w $OUT/firmware.map)"; echo "-o $(w $OUT/firmware.abs)"
-  for o in "$OBJ"/*.obj; do echo "$(w "$o")"; done; } > "$OPT"
-rm -f "$OUT/firmware.abs"          # force a stale abs to be ABSENT: never silently overlay old code
-( wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w $OPT)" ) > "$OUT/link.log" 2>&1
+  for r in "${relfiles[@]}"; do echo "$(w "$r")"; done; } > "$OPT"
+for try in 1 2 3 4; do
+  rm -f "$OUT/firmware.abs"; ( wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w $OPT)" ) > "$OUT/link.log" 2>&1
+  [ -s "$OUT/firmware.abs" ] && break
+  grep -qi 'F9998' "$OUT/link.log" && { sleep 2; continue; }
+  break
+done
+if [ -n "$LPOOL" ]; then   # tear down the dedicated link-pool
+  for p in $(ps -eo pid,comm 2>/dev/null | awk '/wineserver/{print $1}'); do
+    grep -qzae "WINEPREFIX=$LPOOL" "/proc/$p/environ" 2>/dev/null && kill -9 "$p" 2>/dev/null; done
+  rm -rf "$LPOOL"
+fi
 # FLNK can exit having written NO (or a partial) .abs while reporting real errors (E####L:
 # unresolved / value-out-of-range). The old gate only checked the .abs EXISTED, so a left-over
 # stale .abs sailed through and the candidate was built from OLD code with a FRESH map -> every
