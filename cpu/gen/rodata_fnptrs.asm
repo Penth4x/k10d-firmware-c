@@ -81,8 +81,6 @@
 	.DATA.L	_copy_sysparam_defaults
 	.SECTION	FP_10011fe0, CONST, LOCATE=0x10011fe0
 	.DATA.L	_allocate_sysparam_sections
-	.SECTION	FP_10011ff0, CONST, LOCATE=0x10011ff0
-	.DATA.L	_cls_105575b0_delete
 	.SECTION	FP_1055772c, CONST, LOCATE=0x1055772c
 	.DATA.L	_initialize_device_context
 	.SECTION	FP_10557734, CONST, LOCATE=0x10557734

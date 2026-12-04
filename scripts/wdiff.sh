@@ -53,8 +53,41 @@ echo "[wdiff] WALL=${WALL}s  co-running stock + candidate, diffing real-value me
 run "$FW131" "$T/stock.w" stock & run "$CAND" "$T/cand.w" cand & wait
 echo "[wdiff] stock real-writes: $(wc -l < "$T/stock.w")   cand: $(wc -l < "$T/cand.w")"
 
+# Reloc-swap map: our fn-ptr relocations make the candidate STORE a packed address (0x1062xxxx+)
+# where stock stores the ORIGINAL address of the SAME function — an INTENTIONAL divergence, not a
+# bug. Build origVA->packedVA for every function (origVA from @k10d headers / gen asm, packed from
+# the link map) so the diff skips a write that is exactly such a swap and reports the first REAL
+# divergence. Without this, wdiff stops on the idle-task / dispatch-table relocations.
+python3 - "$HERE" > "$T/reloc.map" <<'PY'
+import glob,re,sys
+ROOT=sys.argv[1]
+va2name={}
+for p in glob.glob(ROOT+'/cpu/src/**/*.c',recursive=True)+glob.glob(ROOT+'/cpu/src/**/*.c.handasm',recursive=True):
+    m=re.search(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-fA-F]{8})',open(p,encoding='latin-1').read(400))
+    if m: va2name[int(m.group(2),16)]=m.group(1)
+for p in glob.glob(ROOT+'/cpu/gen/*.asm'):
+    for m in re.finditer(r';\s*(\w+)\s+@\s+(0x[0-9a-fA-F]{8})',open(p,encoding='latin-1').read(4000)):
+        va2name[int(m.group(2),16)]=m.group(1)
+n2p={}
+for l in open(ROOT+'/cpu/out/firmware.map',encoding='latin-1',errors='ignore'):
+    m=re.search(r'([0-9A-Fa-f]{8})\(ABS\)\s+Addr\.',l)
+    if m: n2p[l.rstrip().split()[-1].lstrip('@_')]=int(m.group(1),16)
+for va,nm in va2name.items():
+    pk=n2p.get(nm)
+    if pk and pk!=va: print('%08x %08x'%(va,pk))
+PY
 # first positional divergence in the WRITE-KEY ($1 = addr=val); $2 is the PC, for reporting only.
-D=$(awk 'NR==FNR{k[NR]=$1; p[NR]=$2; next}{ if($1!=k[FNR]){ print FNR"\t"k[FNR]"\t"p[FNR]"\t"$1"\t"$2; exit } }' "$T/stock.w" "$T/cand.w")
+# A mismatch that is exactly an intentional stock->packed relocation swap (same ADDR, cand VAL ==
+# packed(stock VAL)) is skipped; the first surviving mismatch is the real divergence.
+D=$(awk -v RM="$T/reloc.map" '
+  BEGIN { while ((getline line < RM) > 0) { split(line,a," "); rel[strtonum("0x"a[1])]=strtonum("0x"a[2]) } }
+  NR==FNR { k[FNR]=$1; p[FNR]=$2; next }
+  { if($1!=k[FNR]){
+      na=index(k[FNR],"="); saddr=substr(k[FNR],1,na-1); sval=substr(k[FNR],na+3)
+      ma=index($1,"=");     caddr=substr($1,1,ma-1);     cval=substr($1,ma+3)
+      if (saddr==caddr && rel[strtonum("0x"sval)]==strtonum("0x"cval)) next
+      print FNR"\t"k[FNR]"\t"p[FNR]"\t"$1"\t"$2; exit
+    } }' "$T/stock.w" "$T/cand.w")
 if [ -z "$D" ]; then echo "[wdiff] NO real-value write divergence in ${WALL}s (identical, or diverges only in stack/SP noise)"; rm -rf "$T"; exit 0; fi
 IDX=$(echo "$D" | cut -f1); SW=$(echo "$D" | cut -f2); SPC=$(echo "$D" | cut -f3); CW=$(echo "$D" | cut -f4); CPC=$(echo "$D" | cut -f5)
 echo ""
