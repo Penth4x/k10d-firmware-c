@@ -31,9 +31,9 @@ configure_parameter_array(int param_1,int param_2,uint32_t param_3,uint32_t para
   if (*(char *)(param_1 + 0x18) != '\0') {
     do {
       iVar2 = uVar3 * 4;
-      (*(code *)0x104b3f8c/*ROM*/)(*(uint32_t *)(param_2 + iVar2),param_3);
-      (*(code *)0x104b3f9c/*ROM*/)(*(uint32_t *)(param_2 + iVar2),param_4);
-      (*(code *)0x104b3fac/*ROM*/)(*(uint32_t *)(param_2 + iVar2),param_5);
+      cond_store_field_0x4_104b3f8c(*(uint32_t *)(param_2 + iVar2),param_3);
+      cond_store_field_0x8_104b3f9c(*(uint32_t *)(param_2 + iVar2),param_4);
+      cond_store_field_0xc_104b3fac(*(uint32_t *)(param_2 + iVar2),param_5);
       uVar3 = uVar3 + 1 & 0xff;
     } while (uVar3 < *(byte *)(param_1 + 0x18));
   }

@@ -9457,6 +9457,9 @@ uint8_t * alloc_and_init_28_byte_struct(uint8_t *param_1,uint8_t param_2,uint8_t
 void free_heap_if_flag_set_104b3eda(int param_1,uint param_2);
 uint32_t allocate_struct_buffers(byte *param_1);
 void release_three_pointers(int param_1);
+uint32_t cond_store_field_0x4_104b3f8c(uint32_t param_1,uint32_t param_2);
+uint32_t cond_store_field_0x8_104b3f9c(uint32_t param_1,uint32_t param_2);
+uint32_t cond_store_field_0xc_104b3fac(uint32_t param_1,uint32_t param_2);
 uint32_t process_three_object_lists(byte *param_1);
 uint8_t * alloc_two_byte_pair_record(uint8_t *param_1,uint8_t param_2,uint8_t param_3);
 void free_heap_block_if_flagged_104b4186(int param_1,uint param_2);
