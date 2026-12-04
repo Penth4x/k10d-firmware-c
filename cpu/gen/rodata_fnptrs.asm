@@ -3,230 +3,4074 @@
 ; address: places the PACKED symbol at the original rodata address so packed code dispatching
 ; through the table reaches the recompiled function. Gated on CONFIRMED_TABLES +
 ; scripts/confirmed_fnptrs.txt (emulator-proven) — NOT blanket (that regresses boot).
+	.SECTION	FP_10011c14, CONST, LOCATE=0x10011c14
+	.DATA.L	_idle_task
+	.SECTION	FP_10011c20, CONST, LOCATE=0x10011c20
+	.DATA.L	_hw_init_runner
+	.SECTION	FP_10011c30, CONST, LOCATE=0x10011c30
+	.DATA.L	_ready_list_insert_spin
+	.SECTION	FP_10011c4c, CONST, LOCATE=0x10011c4c
+	.DATA.L	_app_main_task1
+	.SECTION	FP_10011c70, CONST, LOCATE=0x10011c70
+	.DATA.L	_empty_noop_stub_10491510
+	.SECTION	FP_10011c74, CONST, LOCATE=0x10011c74
+	.DATA.L	_terminate_task_chain
+	.SECTION	FP_10011c78, CONST, LOCATE=0x10011c78
+	.DATA.L	_adjust_task_priority
+	.SECTION	FP_10011c7c, CONST, LOCATE=0x10011c7c
+	.DATA.L	_dequeue_timeout_entry
+	.SECTION	FP_10011c84, CONST, LOCATE=0x10011c84
+	.DATA.L	_process_task_timeout_queue
+	.SECTION	FP_10011ff0, CONST, LOCATE=0x10011ff0
+	.DATA.L	_cls_105575b0_delete
+	.SECTION	FP_1055772c, CONST, LOCATE=0x1055772c
+	.DATA.L	_initialize_device_context
+	.SECTION	FP_10557734, CONST, LOCATE=0x10557734
+	.DATA.L	_call_two_helpers_with_param_10365838
+	.SECTION	FP_1055773c, CONST, LOCATE=0x1055773c
+	.DATA.L	_invoke_virtual_slot_7_on_two_members
+	.SECTION	FP_10557744, CONST, LOCATE=0x10557744
+	.DATA.L	_invoke_virtual_slot_8_on_two_members_1036588e
+	.SECTION	FP_1055774c, CONST, LOCATE=0x1055774c
+	.DATA.L	_invoke_virtual_slot_on_two_objects_103658cc
+	.SECTION	FP_1055783c, CONST, LOCATE=0x1055783c
+	.DATA.L	_dispatch_state_transition_10366cbc
+	.SECTION	FP_10557844, CONST, LOCATE=0x10557844
+	.DATA.L	_initialize_camera_mode_context_1036669e
+	.SECTION	FP_1055784c, CONST, LOCATE=0x1055784c
+	.DATA.L	_init_object_with_two_ids_103669b2
+	.SECTION	FP_10557854, CONST, LOCATE=0x10557854
+	.DATA.L	_invoke_virtual_slot_7_103669dc
+	.SECTION	FP_1055785c, CONST, LOCATE=0x1055785c
+	.DATA.L	_invoke_virtual_slot_10_103669fe
+	.SECTION	FP_10557864, CONST, LOCATE=0x10557864
+	.DATA.L	_invoke_virtual_slot_13_10366a20
+	.SECTION	FP_105579ec, CONST, LOCATE=0x105579ec
+	.DATA.L	_dispatch_state_two_with_flag_toggle_10367cd4
+	.SECTION	FP_105579f4, CONST, LOCATE=0x105579f4
+	.DATA.L	_initialize_object_with_timeout
+	.SECTION	FP_105579fc, CONST, LOCATE=0x105579fc
+	.DATA.L	_call_two_helpers_on_object_10367a3c
+	.SECTION	FP_10557a04, CONST, LOCATE=0x10557a04
+	.DATA.L	_invoke_virtual_slot_7_10367a56
+	.SECTION	FP_10557a0c, CONST, LOCATE=0x10557a0c
+	.DATA.L	_invoke_virtual_slot_10_10367a78
+	.SECTION	FP_10557a14, CONST, LOCATE=0x10557a14
+	.DATA.L	_invoke_virtual_slot_13_10367a9a
+	.SECTION	FP_10557a4c, CONST, LOCATE=0x10557a4c
+	.DATA.L	_invoke_virtual_slot_9_103684ca
+	.SECTION	FP_10557a54, CONST, LOCATE=0x10557a54
+	.DATA.L	_call_callback_with_offset_value
+	.SECTION	FP_10557a64, CONST, LOCATE=0x10557a64
+	.DATA.L	_init_object_with_timeout_and_callback
+	.SECTION	FP_10557a6c, CONST, LOCATE=0x10557a6c
+	.DATA.L	_init_object_and_call_virtual_slot2
+	.SECTION	FP_10557a74, CONST, LOCATE=0x10557a74
+	.DATA.L	_invoke_virtual_slot_7_103686ac
+	.SECTION	FP_10557a7c, CONST, LOCATE=0x10557a7c
+	.DATA.L	_invoke_virtual_slot_10_103686ce
+	.SECTION	FP_10557a84, CONST, LOCATE=0x10557a84
+	.DATA.L	_invoke_virtual_slot_12_103686f0
+	.SECTION	FP_10557b6c, CONST, LOCATE=0x10557b6c
+	.DATA.L	_invoke_virtual_slot_11_1036925a
+	.SECTION	FP_10557b7c, CONST, LOCATE=0x10557b7c
+	.DATA.L	_dispatch_state_two_with_flag_toggle_1036a440
+	.SECTION	FP_10557b84, CONST, LOCATE=0x10557b84
+	.DATA.L	_initialize_object_with_virtual_call_1036927e
+	.SECTION	FP_10557b8c, CONST, LOCATE=0x10557b8c
+	.DATA.L	_invoke_three_helpers_on_object
+	.SECTION	FP_10557b94, CONST, LOCATE=0x10557b94
+	.DATA.L	_invoke_virtual_slot_7_10369348
+	.SECTION	FP_10557b9c, CONST, LOCATE=0x10557b9c
+	.DATA.L	_invoke_virtual_slot_10_1036936a
+	.SECTION	FP_10557ba4, CONST, LOCATE=0x10557ba4
+	.DATA.L	_invoke_virtual_slot_3_1036938c
+	.SECTION	FP_10557bdc, CONST, LOCATE=0x10557bdc
+	.DATA.L	_invoke_virtual_slot_9_1036aa2a
+	.SECTION	FP_10557bec, CONST, LOCATE=0x10557bec
+	.DATA.L	_update_three_values_in_subobject
+	.SECTION	FP_10557bf4, CONST, LOCATE=0x10557bf4
+	.DATA.L	_dispatch_three_param_sequence
+	.SECTION	FP_10557bfc, CONST, LOCATE=0x10557bfc
+	.DATA.L	_call_two_helpers_on_object_1036ab2a
+	.SECTION	FP_10557c04, CONST, LOCATE=0x10557c04
+	.DATA.L	_invoke_virtual_slot_7_1036ab44
+	.SECTION	FP_10557c0c, CONST, LOCATE=0x10557c0c
+	.DATA.L	_invoke_virtual_slot_10_1036ab66
+	.SECTION	FP_10557c14, CONST, LOCATE=0x10557c14
+	.DATA.L	_invoke_virtual_slot_3_1036ab88
+	.SECTION	FP_10557c4c, CONST, LOCATE=0x10557c4c
+	.DATA.L	_invoke_virtual_slot_9_1036b110
+	.SECTION	FP_10557c5c, CONST, LOCATE=0x10557c5c
+	.DATA.L	_map_source_value_to_index_and_write
+	.SECTION	FP_10557c64, CONST, LOCATE=0x10557c64
+	.DATA.L	_invoke_virtual_slot_8_then_call_helper
+	.SECTION	FP_10557c6c, CONST, LOCATE=0x10557c6c
+	.DATA.L	_call_single_helper_1036b158
+	.SECTION	FP_10557c74, CONST, LOCATE=0x10557c74
+	.DATA.L	_invoke_virtual_slot_7_with_zero
+	.SECTION	FP_10557c7c, CONST, LOCATE=0x10557c7c
+	.DATA.L	_invoke_virtual_slot_10_1036b182
+	.SECTION	FP_10557c84, CONST, LOCATE=0x10557c84
+	.DATA.L	_invoke_virtual_slot_3_1036b1a4
+	.SECTION	FP_10557cbc, CONST, LOCATE=0x10557cbc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10557ccc, CONST, LOCATE=0x10557ccc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10557cd4, CONST, LOCATE=0x10557cd4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10557cdc, CONST, LOCATE=0x10557cdc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10557ce4, CONST, LOCATE=0x10557ce4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10557cec, CONST, LOCATE=0x10557cec
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10557cf4, CONST, LOCATE=0x10557cf4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10557db4, CONST, LOCATE=0x10557db4
+	.DATA.L	_invoke_virtual_slot_on_four_objects_1036cc12
+	.SECTION	FP_10557dbc, CONST, LOCATE=0x10557dbc
+	.DATA.L	_invoke_object_method_if_flag_clear
+	.SECTION	FP_10557dcc, CONST, LOCATE=0x10557dcc
+	.DATA.L	_initialize_object_with_vtable_1036ccc6
+	.SECTION	FP_10557dd4, CONST, LOCATE=0x10557dd4
+	.DATA.L	_update_state_on_value_change
+	.SECTION	FP_10557ddc, CONST, LOCATE=0x10557ddc
+	.DATA.L	_invoke_virtual_slot_on_four_objects_1036cec2
+	.SECTION	FP_10557de4, CONST, LOCATE=0x10557de4
+	.DATA.L	_invoke_virtual_slot_8_on_four_members
+	.SECTION	FP_10557dec, CONST, LOCATE=0x10557dec
+	.DATA.L	_invoke_virtual_slot_on_four_objects_1036cfae
+	.SECTION	FP_10557f00, CONST, LOCATE=0x10557f00
+	.DATA.L	_invoke_virtual_slot_9_1036dd8a
+	.SECTION	FP_10557f10, CONST, LOCATE=0x10557f10
+	.DATA.L	_toggle_flag_and_run_handler
+	.SECTION	FP_10557f18, CONST, LOCATE=0x10557f18
+	.DATA.L	_dispatch_object_state_transition
+	.SECTION	FP_10557f20, CONST, LOCATE=0x10557f20
+	.DATA.L	_call_three_helpers_on_object_1036de5e
+	.SECTION	FP_10557f28, CONST, LOCATE=0x10557f28
+	.DATA.L	_invoke_virtual_slot_7_1036de80
+	.SECTION	FP_10557f30, CONST, LOCATE=0x10557f30
+	.DATA.L	_invoke_virtual_slot_10_1036dea2
+	.SECTION	FP_10557f38, CONST, LOCATE=0x10557f38
+	.DATA.L	_invoke_virtual_slot_13_1036dec4
+	.SECTION	FP_10557f70, CONST, LOCATE=0x10557f70
+	.DATA.L	_invoke_virtual_slot_on_three_objects_1036e8fe
+	.SECTION	FP_10557f80, CONST, LOCATE=0x10557f80
+	.DATA.L	_dispatch_mode_handler_1036f306
+	.SECTION	FP_10557f88, CONST, LOCATE=0x10557f88
+	.DATA.L	_initialize_object_state_and_dispatch
+	.SECTION	FP_10557f90, CONST, LOCATE=0x10557f90
+	.DATA.L	_call_three_helpers_on_object_1036ec8a
+	.SECTION	FP_10557f98, CONST, LOCATE=0x10557f98
+	.DATA.L	_invoke_virtual_slot_on_three_objects_1036eca8
+	.SECTION	FP_10557fa0, CONST, LOCATE=0x10557fa0
+	.DATA.L	_invoke_virtual_slot_on_three_objects_1036ecfe
+	.SECTION	FP_10557fa8, CONST, LOCATE=0x10557fa8
+	.DATA.L	_invoke_virtual_slot_on_three_objects_1036ed54
+	.SECTION	FP_10557fb0, CONST, LOCATE=0x10557fb0
+	.DATA.L	_poll_flag_and_dispatch_1036eda4
+	.SECTION	FP_10557fc0, CONST, LOCATE=0x10557fc0
+	.DATA.L	_cls_10557f3c_delete
+	.SECTION	FP_10557fc8, CONST, LOCATE=0x10557fc8
+	.DATA.L	_poll_flag_and_dispatch_1036eda4
+	.SECTION	FP_10558038, CONST, LOCATE=0x10558038
+	.DATA.L	_initialize_object_with_three_entries
+	.SECTION	FP_10558040, CONST, LOCATE=0x10558040
+	.DATA.L	_call_two_helpers_with_param_10370652
+	.SECTION	FP_10558048, CONST, LOCATE=0x10558048
+	.DATA.L	_invoke_two_virtual_methods_1037066a
+	.SECTION	FP_10558050, CONST, LOCATE=0x10558050
+	.DATA.L	_invoke_virtual_slot_8_on_two_members_103706a8
+	.SECTION	FP_10558058, CONST, LOCATE=0x10558058
+	.DATA.L	_invoke_two_virtual_methods_103706e6
+	.SECTION	FP_10558148, CONST, LOCATE=0x10558148
+	.DATA.L	_dispatch_mode_state_update_103719ce
+	.SECTION	FP_10558150, CONST, LOCATE=0x10558150
+	.DATA.L	_initialize_object_with_mode_dispatch
+	.SECTION	FP_10558158, CONST, LOCATE=0x10558158
+	.DATA.L	_init_object_with_three_subcalls
+	.SECTION	FP_10558160, CONST, LOCATE=0x10558160
+	.DATA.L	_invoke_virtual_slot_7_103716de
+	.SECTION	FP_10558168, CONST, LOCATE=0x10558168
+	.DATA.L	_invoke_virtual_slot_10_10371700
+	.SECTION	FP_10558170, CONST, LOCATE=0x10558170
+	.DATA.L	_invoke_virtual_slot_13_10371722
+	.SECTION	FP_10558500, CONST, LOCATE=0x10558500
+	.DATA.L	_dispatch_state_transition_103736b8
+	.SECTION	FP_10558508, CONST, LOCATE=0x10558508
+	.DATA.L	_init_and_wait_for_event_change
+	.SECTION	FP_10558510, CONST, LOCATE=0x10558510
+	.DATA.L	_initialize_object_with_delay
+	.SECTION	FP_10558518, CONST, LOCATE=0x10558518
+	.DATA.L	_invoke_virtual_slot_7_103733c8
+	.SECTION	FP_10558520, CONST, LOCATE=0x10558520
+	.DATA.L	_invoke_virtual_slot_10_103733ee
+	.SECTION	FP_10558528, CONST, LOCATE=0x10558528
+	.DATA.L	_invoke_virtual_slot_12_10373414
+	.SECTION	FP_10558584, CONST, LOCATE=0x10558584
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055858c, CONST, LOCATE=0x1055858c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10558594, CONST, LOCATE=0x10558594
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1055859c, CONST, LOCATE=0x1055859c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105585a4, CONST, LOCATE=0x105585a4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105585ac, CONST, LOCATE=0x105585ac
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105585b4, CONST, LOCATE=0x105585b4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105585bc, CONST, LOCATE=0x105585bc
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105585cc, CONST, LOCATE=0x105585cc
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_105585d4, CONST, LOCATE=0x105585d4
+	.DATA.L	_compute_and_send_two_offsets_10375936
+	.SECTION	FP_105585ec, CONST, LOCATE=0x105585ec
+	.DATA.L	_build_grid_object_graph_10373d6e
+	.SECTION	FP_105585f4, CONST, LOCATE=0x105585f4
+	.DATA.L	_register_menu_items_in_bulk
+	.SECTION	FP_10558604, CONST, LOCATE=0x10558604
+	.DATA.L	_register_menu_item_entry_10375f24
+	.SECTION	FP_1055860c, CONST, LOCATE=0x1055860c
+	.DATA.L	_invoke_virtual_slot_and_clear_flag_10375f94
+	.SECTION	FP_10558614, CONST, LOCATE=0x10558614
+	.DATA.L	_dispatch_virtual_slot_two_10375ff6
+	.SECTION	FP_10558624, CONST, LOCATE=0x10558624
+	.DATA.L	_store_param_and_call_two_helpers_10376060
+	.SECTION	FP_1055864c, CONST, LOCATE=0x1055864c
+	.DATA.L	_register_three_menu_items_103760d0
+	.SECTION	FP_10558654, CONST, LOCATE=0x10558654
+	.DATA.L	_propagate_flag_to_subobjects
+	.SECTION	FP_1055868c, CONST, LOCATE=0x1055868c
+	.DATA.L	_cls_10558568_delete
+	.SECTION	FP_10558694, CONST, LOCATE=0x10558694
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055869c, CONST, LOCATE=0x1055869c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105586a4, CONST, LOCATE=0x105586a4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105586b4, CONST, LOCATE=0x105586b4
+	.DATA.L	_cls_10558568_delete
+	.SECTION	FP_105586c4, CONST, LOCATE=0x105586c4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105586e8, CONST, LOCATE=0x105586e8
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105586f0, CONST, LOCATE=0x105586f0
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105586f8, CONST, LOCATE=0x105586f8
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10558700, CONST, LOCATE=0x10558700
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10558708, CONST, LOCATE=0x10558708
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558710, CONST, LOCATE=0x10558710
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558718, CONST, LOCATE=0x10558718
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558720, CONST, LOCATE=0x10558720
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558730, CONST, LOCATE=0x10558730
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10558738, CONST, LOCATE=0x10558738
+	.DATA.L	_compute_and_send_two_offsets_103778fa
+	.SECTION	FP_10558750, CONST, LOCATE=0x10558750
+	.DATA.L	_build_grid_object_tree
+	.SECTION	FP_10558758, CONST, LOCATE=0x10558758
+	.DATA.L	_register_menu_items_in_batches_10377ae6
+	.SECTION	FP_10558768, CONST, LOCATE=0x10558768
+	.DATA.L	_register_menu_item_entry_10377ee8
+	.SECTION	FP_10558770, CONST, LOCATE=0x10558770
+	.DATA.L	_invoke_virtual_slot_and_clear_flag_10377f58
+	.SECTION	FP_10558778, CONST, LOCATE=0x10558778
+	.DATA.L	_invoke_virtual_slot_one_10377fba
+	.SECTION	FP_10558788, CONST, LOCATE=0x10558788
+	.DATA.L	_store_param_and_call_two_helpers_10378024
+	.SECTION	FP_105587b0, CONST, LOCATE=0x105587b0
+	.DATA.L	_register_three_menu_items_10378094
+	.SECTION	FP_105587b8, CONST, LOCATE=0x105587b8
+	.DATA.L	_propagate_flag_to_twelve_subobjects
+	.SECTION	FP_105587f0, CONST, LOCATE=0x105587f0
+	.DATA.L	_cls_105586cc_delete
+	.SECTION	FP_105587f8, CONST, LOCATE=0x105587f8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558800, CONST, LOCATE=0x10558800
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558808, CONST, LOCATE=0x10558808
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558818, CONST, LOCATE=0x10558818
+	.DATA.L	_cls_105586cc_delete
+	.SECTION	FP_10558828, CONST, LOCATE=0x10558828
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055884c, CONST, LOCATE=0x1055884c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10558854, CONST, LOCATE=0x10558854
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1055885c, CONST, LOCATE=0x1055885c
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10558864, CONST, LOCATE=0x10558864
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1055886c, CONST, LOCATE=0x1055886c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558874, CONST, LOCATE=0x10558874
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055887c, CONST, LOCATE=0x1055887c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558884, CONST, LOCATE=0x10558884
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558894, CONST, LOCATE=0x10558894
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055889c, CONST, LOCATE=0x1055889c
+	.DATA.L	_register_menu_item_pair_10379ee8
+	.SECTION	FP_105588b4, CONST, LOCATE=0x105588b4
+	.DATA.L	_build_grid_object_graph_103786d4
+	.SECTION	FP_105588bc, CONST, LOCATE=0x105588bc
+	.DATA.L	_register_menu_items_in_batches_1037a0d4
+	.SECTION	FP_105588cc, CONST, LOCATE=0x105588cc
+	.DATA.L	_register_menu_item_entry_1037a4d6
+	.SECTION	FP_105588d4, CONST, LOCATE=0x105588d4
+	.DATA.L	_invoke_virtual_slot_and_clear_byte_1037a546
+	.SECTION	FP_105588dc, CONST, LOCATE=0x105588dc
+	.DATA.L	_register_menu_item_and_set_flag_1037a5a8
+	.SECTION	FP_105588ec, CONST, LOCATE=0x105588ec
+	.DATA.L	_store_value_and_call_two_helpers
+	.SECTION	FP_10558914, CONST, LOCATE=0x10558914
+	.DATA.L	_register_three_menu_items_1037a682
+	.SECTION	FP_1055891c, CONST, LOCATE=0x1055891c
+	.DATA.L	_propagate_flag_to_child_objects
+	.SECTION	FP_10558954, CONST, LOCATE=0x10558954
+	.DATA.L	_cls_10558830_delete
+	.SECTION	FP_1055895c, CONST, LOCATE=0x1055895c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558964, CONST, LOCATE=0x10558964
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055896c, CONST, LOCATE=0x1055896c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055897c, CONST, LOCATE=0x1055897c
+	.DATA.L	_cls_10558830_delete
+	.SECTION	FP_1055898c, CONST, LOCATE=0x1055898c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105589ac, CONST, LOCATE=0x105589ac
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105589b4, CONST, LOCATE=0x105589b4
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105589bc, CONST, LOCATE=0x105589bc
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105589c4, CONST, LOCATE=0x105589c4
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105589cc, CONST, LOCATE=0x105589cc
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105589d4, CONST, LOCATE=0x105589d4
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105589dc, CONST, LOCATE=0x105589dc
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105589e4, CONST, LOCATE=0x105589e4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105589f4, CONST, LOCATE=0x105589f4
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_105589fc, CONST, LOCATE=0x105589fc
+	.DATA.L	_compute_and_send_two_point_offsets_1037aecc
+	.SECTION	FP_10558a14, CONST, LOCATE=0x10558a14
+	.DATA.L	_init_object_with_seventeen_subobjects
+	.SECTION	FP_10558a24, CONST, LOCATE=0x10558a24
+	.DATA.L	_cls_10558990_delete
+	.SECTION	FP_10558a2c, CONST, LOCATE=0x10558a2c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558a34, CONST, LOCATE=0x10558a34
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558a3c, CONST, LOCATE=0x10558a3c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558a4c, CONST, LOCATE=0x10558a4c
+	.DATA.L	_cls_10558990_delete
+	.SECTION	FP_10558a5c, CONST, LOCATE=0x10558a5c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558a7c, CONST, LOCATE=0x10558a7c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10558a84, CONST, LOCATE=0x10558a84
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10558a8c, CONST, LOCATE=0x10558a8c
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10558a94, CONST, LOCATE=0x10558a94
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10558a9c, CONST, LOCATE=0x10558a9c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558aa4, CONST, LOCATE=0x10558aa4
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558aac, CONST, LOCATE=0x10558aac
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558ab4, CONST, LOCATE=0x10558ab4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558ac4, CONST, LOCATE=0x10558ac4
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10558acc, CONST, LOCATE=0x10558acc
+	.DATA.L	_compute_and_store_pair_deltas
+	.SECTION	FP_10558ae4, CONST, LOCATE=0x10558ae4
+	.DATA.L	_init_object_with_subobjects_1037b14a
+	.SECTION	FP_10558af4, CONST, LOCATE=0x10558af4
+	.DATA.L	_cls_10558a60_delete
+	.SECTION	FP_10558afc, CONST, LOCATE=0x10558afc
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558b04, CONST, LOCATE=0x10558b04
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558b0c, CONST, LOCATE=0x10558b0c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558b1c, CONST, LOCATE=0x10558b1c
+	.DATA.L	_cls_10558a60_delete
+	.SECTION	FP_10558b2c, CONST, LOCATE=0x10558b2c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558b50, CONST, LOCATE=0x10558b50
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10558b58, CONST, LOCATE=0x10558b58
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10558b60, CONST, LOCATE=0x10558b60
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10558b68, CONST, LOCATE=0x10558b68
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10558b70, CONST, LOCATE=0x10558b70
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558b78, CONST, LOCATE=0x10558b78
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558b80, CONST, LOCATE=0x10558b80
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558b88, CONST, LOCATE=0x10558b88
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558b98, CONST, LOCATE=0x10558b98
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10558ba0, CONST, LOCATE=0x10558ba0
+	.DATA.L	_register_two_menu_items_1037bc0e
+	.SECTION	FP_10558ba8, CONST, LOCATE=0x10558ba8
+	.DATA.L	_register_menu_item_with_data_1037bdfa
+	.SECTION	FP_10558bb8, CONST, LOCATE=0x10558bb8
+	.DATA.L	_init_object_with_sub_entries
+	.SECTION	FP_10558bc8, CONST, LOCATE=0x10558bc8
+	.DATA.L	_cls_10558b34_delete
+	.SECTION	FP_10558bd0, CONST, LOCATE=0x10558bd0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558bd8, CONST, LOCATE=0x10558bd8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558be0, CONST, LOCATE=0x10558be0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558bf0, CONST, LOCATE=0x10558bf0
+	.DATA.L	_cls_10558b34_delete
+	.SECTION	FP_10558c00, CONST, LOCATE=0x10558c00
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558c20, CONST, LOCATE=0x10558c20
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10558c28, CONST, LOCATE=0x10558c28
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10558c30, CONST, LOCATE=0x10558c30
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10558c38, CONST, LOCATE=0x10558c38
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10558c40, CONST, LOCATE=0x10558c40
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558c48, CONST, LOCATE=0x10558c48
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558c50, CONST, LOCATE=0x10558c50
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558c58, CONST, LOCATE=0x10558c58
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558c68, CONST, LOCATE=0x10558c68
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10558c70, CONST, LOCATE=0x10558c70
+	.DATA.L	_compute_and_send_two_channel_values_1037cc36
+	.SECTION	FP_10558c78, CONST, LOCATE=0x10558c78
+	.DATA.L	_register_menu_item_with_data_1037dab4
+	.SECTION	FP_10558c88, CONST, LOCATE=0x10558c88
+	.DATA.L	_instantiate_object_array_and_link
+	.SECTION	FP_10558c98, CONST, LOCATE=0x10558c98
+	.DATA.L	_cls_10558c04_delete
+	.SECTION	FP_10558ca0, CONST, LOCATE=0x10558ca0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558ca8, CONST, LOCATE=0x10558ca8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558cb0, CONST, LOCATE=0x10558cb0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558cc0, CONST, LOCATE=0x10558cc0
+	.DATA.L	_cls_10558c04_delete
+	.SECTION	FP_10558cd0, CONST, LOCATE=0x10558cd0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558dc0, CONST, LOCATE=0x10558dc0
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10558dc8, CONST, LOCATE=0x10558dc8
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10558dd0, CONST, LOCATE=0x10558dd0
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10558dd8, CONST, LOCATE=0x10558dd8
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10558de0, CONST, LOCATE=0x10558de0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558de8, CONST, LOCATE=0x10558de8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558df0, CONST, LOCATE=0x10558df0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558df8, CONST, LOCATE=0x10558df8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558e08, CONST, LOCATE=0x10558e08
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10558e10, CONST, LOCATE=0x10558e10
+	.DATA.L	_compute_and_send_two_value_pairs_1037f606
+	.SECTION	FP_10558e18, CONST, LOCATE=0x10558e18
+	.DATA.L	_copy_menu_item_and_register_1037fa30
+	.SECTION	FP_10558e28, CONST, LOCATE=0x10558e28
+	.DATA.L	_instantiate_and_link_object_array
+	.SECTION	FP_10558e38, CONST, LOCATE=0x10558e38
+	.DATA.L	_cls_10558da4_delete
+	.SECTION	FP_10558e40, CONST, LOCATE=0x10558e40
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558e48, CONST, LOCATE=0x10558e48
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558e50, CONST, LOCATE=0x10558e50
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558e60, CONST, LOCATE=0x10558e60
+	.DATA.L	_cls_10558da4_delete
+	.SECTION	FP_10558e70, CONST, LOCATE=0x10558e70
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558e90, CONST, LOCATE=0x10558e90
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10558e98, CONST, LOCATE=0x10558e98
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10558ea0, CONST, LOCATE=0x10558ea0
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10558ea8, CONST, LOCATE=0x10558ea8
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10558eb0, CONST, LOCATE=0x10558eb0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558eb8, CONST, LOCATE=0x10558eb8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558ec0, CONST, LOCATE=0x10558ec0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558ec8, CONST, LOCATE=0x10558ec8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558ed8, CONST, LOCATE=0x10558ed8
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10558ef8, CONST, LOCATE=0x10558ef8
+	.DATA.L	_build_viewfinder_overlay_grid
+	.SECTION	FP_10558f00, CONST, LOCATE=0x10558f00
+	.DATA.L	_register_menu_item_groups
+	.SECTION	FP_10558f10, CONST, LOCATE=0x10558f10
+	.DATA.L	_register_menu_item_entry_10381d32
+	.SECTION	FP_10558f18, CONST, LOCATE=0x10558f18
+	.DATA.L	_register_menu_item_and_clear_flag_10381da2
+	.SECTION	FP_10558f20, CONST, LOCATE=0x10558f20
+	.DATA.L	_invoke_virtual_slot_one_10381e04
+	.SECTION	FP_10558f28, CONST, LOCATE=0x10558f28
+	.DATA.L	_write_two_words_to_struct_10381f44
+	.SECTION	FP_10558f30, CONST, LOCATE=0x10558f30
+	.DATA.L	_register_menu_item_with_label_10381f4e
+	.SECTION	FP_10558f38, CONST, LOCATE=0x10558f38
+	.DATA.L	_set_index_and_dispatch_event
+	.SECTION	FP_10558f98, CONST, LOCATE=0x10558f98
+	.DATA.L	_cls_10558e74_delete
+	.SECTION	FP_10558fa0, CONST, LOCATE=0x10558fa0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10558fa8, CONST, LOCATE=0x10558fa8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10558fb0, CONST, LOCATE=0x10558fb0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10558fc0, CONST, LOCATE=0x10558fc0
+	.DATA.L	_cls_10558e74_delete
+	.SECTION	FP_10558fd0, CONST, LOCATE=0x10558fd0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10558ff0, CONST, LOCATE=0x10558ff0
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10558ff8, CONST, LOCATE=0x10558ff8
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559000, CONST, LOCATE=0x10559000
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10559008, CONST, LOCATE=0x10559008
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559010, CONST, LOCATE=0x10559010
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559018, CONST, LOCATE=0x10559018
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559020, CONST, LOCATE=0x10559020
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559028, CONST, LOCATE=0x10559028
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559038, CONST, LOCATE=0x10559038
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10559048, CONST, LOCATE=0x10559048
+	.DATA.L	_register_menu_item_and_update_10382a9c
+	.SECTION	FP_10559050, CONST, LOCATE=0x10559050
+	.DATA.L	_register_thirteen_menu_items
+	.SECTION	FP_10559058, CONST, LOCATE=0x10559058
+	.DATA.L	_init_object_with_twenty_subentries
+	.SECTION	FP_10559068, CONST, LOCATE=0x10559068
+	.DATA.L	_cls_10558fd4_delete
+	.SECTION	FP_10559070, CONST, LOCATE=0x10559070
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559078, CONST, LOCATE=0x10559078
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559080, CONST, LOCATE=0x10559080
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559090, CONST, LOCATE=0x10559090
+	.DATA.L	_cls_10558fd4_delete
+	.SECTION	FP_105590a0, CONST, LOCATE=0x105590a0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105590d4, CONST, LOCATE=0x105590d4
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105590dc, CONST, LOCATE=0x105590dc
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105590e4, CONST, LOCATE=0x105590e4
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105590ec, CONST, LOCATE=0x105590ec
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105590f4, CONST, LOCATE=0x105590f4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105590fc, CONST, LOCATE=0x105590fc
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559104, CONST, LOCATE=0x10559104
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055910c, CONST, LOCATE=0x1055910c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055911c, CONST, LOCATE=0x1055911c
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055913c, CONST, LOCATE=0x1055913c
+	.DATA.L	_create_grid_of_child_objects
+	.SECTION	FP_10559144, CONST, LOCATE=0x10559144
+	.DATA.L	_register_menu_items_in_batches_10384872
+	.SECTION	FP_10559154, CONST, LOCATE=0x10559154
+	.DATA.L	_register_menu_item_entry_10384ae4
+	.SECTION	FP_1055915c, CONST, LOCATE=0x1055915c
+	.DATA.L	_invoke_virtual_slot_and_clear_byte_10384b54
+	.SECTION	FP_10559164, CONST, LOCATE=0x10559164
+	.DATA.L	_invoke_virtual_slot_two_with_one
+	.SECTION	FP_10559174, CONST, LOCATE=0x10559174
+	.DATA.L	_build_menu_item_list_10384c32
+	.SECTION	FP_1055917c, CONST, LOCATE=0x1055917c
+	.DATA.L	_build_two_menu_lists
+	.SECTION	FP_105591dc, CONST, LOCATE=0x105591dc
+	.DATA.L	_cls_105590b8_delete
+	.SECTION	FP_105591e4, CONST, LOCATE=0x105591e4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105591ec, CONST, LOCATE=0x105591ec
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105591f4, CONST, LOCATE=0x105591f4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559204, CONST, LOCATE=0x10559204
+	.DATA.L	_cls_105590b8_delete
+	.SECTION	FP_10559214, CONST, LOCATE=0x10559214
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559234, CONST, LOCATE=0x10559234
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055923c, CONST, LOCATE=0x1055923c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559244, CONST, LOCATE=0x10559244
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1055924c, CONST, LOCATE=0x1055924c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559254, CONST, LOCATE=0x10559254
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055925c, CONST, LOCATE=0x1055925c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559264, CONST, LOCATE=0x10559264
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055926c, CONST, LOCATE=0x1055926c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055927c, CONST, LOCATE=0x1055927c
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055928c, CONST, LOCATE=0x1055928c
+	.DATA.L	_register_menu_item_with_data_10385198
+	.SECTION	FP_1055929c, CONST, LOCATE=0x1055929c
+	.DATA.L	_init_object_with_four_subentries
+	.SECTION	FP_105592ac, CONST, LOCATE=0x105592ac
+	.DATA.L	_cls_10559218_delete
+	.SECTION	FP_105592b4, CONST, LOCATE=0x105592b4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105592bc, CONST, LOCATE=0x105592bc
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105592c4, CONST, LOCATE=0x105592c4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105592d4, CONST, LOCATE=0x105592d4
+	.DATA.L	_cls_10559218_delete
+	.SECTION	FP_105592e4, CONST, LOCATE=0x105592e4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559304, CONST, LOCATE=0x10559304
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055930c, CONST, LOCATE=0x1055930c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559314, CONST, LOCATE=0x10559314
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1055931c, CONST, LOCATE=0x1055931c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559324, CONST, LOCATE=0x10559324
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055932c, CONST, LOCATE=0x1055932c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559334, CONST, LOCATE=0x10559334
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055933c, CONST, LOCATE=0x1055933c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055934c, CONST, LOCATE=0x1055934c
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055936c, CONST, LOCATE=0x1055936c
+	.DATA.L	_init_grid_of_subobjects
+	.SECTION	FP_10559374, CONST, LOCATE=0x10559374
+	.DATA.L	_invoke_virtual_slot_on_objects
+	.SECTION	FP_10559384, CONST, LOCATE=0x10559384
+	.DATA.L	_register_menu_item_entry_10386070
+	.SECTION	FP_1055938c, CONST, LOCATE=0x1055938c
+	.DATA.L	_register_menu_item_and_clear_flag_103860e0
+	.SECTION	FP_10559394, CONST, LOCATE=0x10559394
+	.DATA.L	_invoke_virtual_slot_one_10386142
+	.SECTION	FP_105593a4, CONST, LOCATE=0x105593a4
+	.DATA.L	_build_menu_item_list_103861be
+	.SECTION	FP_105593ac, CONST, LOCATE=0x105593ac
+	.DATA.L	_build_menu_item_groups
+	.SECTION	FP_1055940c, CONST, LOCATE=0x1055940c
+	.DATA.L	_cls_105592e8_delete
+	.SECTION	FP_10559414, CONST, LOCATE=0x10559414
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055941c, CONST, LOCATE=0x1055941c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559424, CONST, LOCATE=0x10559424
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559434, CONST, LOCATE=0x10559434
+	.DATA.L	_cls_105592e8_delete
+	.SECTION	FP_10559444, CONST, LOCATE=0x10559444
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559464, CONST, LOCATE=0x10559464
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055946c, CONST, LOCATE=0x1055946c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559474, CONST, LOCATE=0x10559474
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1055947c, CONST, LOCATE=0x1055947c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559484, CONST, LOCATE=0x10559484
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055948c, CONST, LOCATE=0x1055948c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559494, CONST, LOCATE=0x10559494
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055949c, CONST, LOCATE=0x1055949c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105594ac, CONST, LOCATE=0x105594ac
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_105594cc, CONST, LOCATE=0x105594cc
+	.DATA.L	_init_grid_of_allocated_handles
+	.SECTION	FP_105594d4, CONST, LOCATE=0x105594d4
+	.DATA.L	_register_menu_items_and_invoke_slot
+	.SECTION	FP_105594e4, CONST, LOCATE=0x105594e4
+	.DATA.L	_register_menu_item_entry_103874dc
+	.SECTION	FP_105594ec, CONST, LOCATE=0x105594ec
+	.DATA.L	_invoke_virtual_slot_and_clear_byte_1038754c
+	.SECTION	FP_105594f4, CONST, LOCATE=0x105594f4
+	.DATA.L	_dispatch_virtual_slot_two_103875ae
+	.SECTION	FP_10559504, CONST, LOCATE=0x10559504
+	.DATA.L	_build_menu_structure
+	.SECTION	FP_1055950c, CONST, LOCATE=0x1055950c
+	.DATA.L	_build_menu_item_list_103876dc
+	.SECTION	FP_1055956c, CONST, LOCATE=0x1055956c
+	.DATA.L	_cls_10559448_delete
+	.SECTION	FP_10559574, CONST, LOCATE=0x10559574
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055957c, CONST, LOCATE=0x1055957c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559584, CONST, LOCATE=0x10559584
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559594, CONST, LOCATE=0x10559594
+	.DATA.L	_cls_10559448_delete
+	.SECTION	FP_105595a4, CONST, LOCATE=0x105595a4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105595c4, CONST, LOCATE=0x105595c4
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105595cc, CONST, LOCATE=0x105595cc
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105595d4, CONST, LOCATE=0x105595d4
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105595dc, CONST, LOCATE=0x105595dc
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105595e4, CONST, LOCATE=0x105595e4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105595ec, CONST, LOCATE=0x105595ec
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105595f4, CONST, LOCATE=0x105595f4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105595fc, CONST, LOCATE=0x105595fc
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055960c, CONST, LOCATE=0x1055960c
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10559614, CONST, LOCATE=0x10559614
+	.DATA.L	_compute_and_send_two_channel_values_10387d3a
+	.SECTION	FP_1055961c, CONST, LOCATE=0x1055961c
+	.DATA.L	_copy_menu_item_and_register_10387f26
+	.SECTION	FP_1055962c, CONST, LOCATE=0x1055962c
+	.DATA.L	_init_fifteen_subobjects
+	.SECTION	FP_1055963c, CONST, LOCATE=0x1055963c
+	.DATA.L	_cls_105595a8_delete
+	.SECTION	FP_10559644, CONST, LOCATE=0x10559644
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055964c, CONST, LOCATE=0x1055964c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559654, CONST, LOCATE=0x10559654
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559664, CONST, LOCATE=0x10559664
+	.DATA.L	_cls_105595a8_delete
+	.SECTION	FP_10559674, CONST, LOCATE=0x10559674
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559694, CONST, LOCATE=0x10559694
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055969c, CONST, LOCATE=0x1055969c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105596a4, CONST, LOCATE=0x105596a4
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105596ac, CONST, LOCATE=0x105596ac
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105596b4, CONST, LOCATE=0x105596b4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105596bc, CONST, LOCATE=0x105596bc
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105596c4, CONST, LOCATE=0x105596c4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105596cc, CONST, LOCATE=0x105596cc
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105596dc, CONST, LOCATE=0x105596dc
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_105596fc, CONST, LOCATE=0x105596fc
+	.DATA.L	_init_six_buffer_channels
+	.SECTION	FP_1055970c, CONST, LOCATE=0x1055970c
+	.DATA.L	_cls_10559678_delete
+	.SECTION	FP_10559714, CONST, LOCATE=0x10559714
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055971c, CONST, LOCATE=0x1055971c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559724, CONST, LOCATE=0x10559724
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559734, CONST, LOCATE=0x10559734
+	.DATA.L	_cls_10559678_delete
+	.SECTION	FP_10559744, CONST, LOCATE=0x10559744
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055977c, CONST, LOCATE=0x1055977c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10559784, CONST, LOCATE=0x10559784
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1055978c, CONST, LOCATE=0x1055978c
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10559794, CONST, LOCATE=0x10559794
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1055979c, CONST, LOCATE=0x1055979c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105597a4, CONST, LOCATE=0x105597a4
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105597ac, CONST, LOCATE=0x105597ac
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105597b4, CONST, LOCATE=0x105597b4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105597c4, CONST, LOCATE=0x105597c4
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_105597d4, CONST, LOCATE=0x105597d4
+	.DATA.L	_register_menu_item_and_set_state_10389238
+	.SECTION	FP_105597dc, CONST, LOCATE=0x105597dc
+	.DATA.L	_toggle_two_menu_items_1038b5dc
+	.SECTION	FP_105597e4, CONST, LOCATE=0x105597e4
+	.DATA.L	_create_and_link_eighty_eight_children
+	.SECTION	FP_105597f4, CONST, LOCATE=0x105597f4
+	.DATA.L	_cls_10559760_delete
+	.SECTION	FP_105597fc, CONST, LOCATE=0x105597fc
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559804, CONST, LOCATE=0x10559804
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055980c, CONST, LOCATE=0x1055980c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055981c, CONST, LOCATE=0x1055981c
+	.DATA.L	_cls_10559760_delete
+	.SECTION	FP_1055982c, CONST, LOCATE=0x1055982c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559b38, CONST, LOCATE=0x10559b38
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10559b40, CONST, LOCATE=0x10559b40
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559b48, CONST, LOCATE=0x10559b48
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10559b50, CONST, LOCATE=0x10559b50
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559b58, CONST, LOCATE=0x10559b58
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559b60, CONST, LOCATE=0x10559b60
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559b68, CONST, LOCATE=0x10559b68
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559b70, CONST, LOCATE=0x10559b70
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559b80, CONST, LOCATE=0x10559b80
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10559b88, CONST, LOCATE=0x10559b88
+	.DATA.L	_compute_and_send_two_value_pairs_1038c44c
+	.SECTION	FP_10559b90, CONST, LOCATE=0x10559b90
+	.DATA.L	_register_menu_item_with_data_1038cbee
+	.SECTION	FP_10559ba0, CONST, LOCATE=0x10559ba0
+	.DATA.L	_allocate_and_register_object_array
+	.SECTION	FP_10559bb0, CONST, LOCATE=0x10559bb0
+	.DATA.L	_cls_10559b1c_delete
+	.SECTION	FP_10559bb8, CONST, LOCATE=0x10559bb8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559bc0, CONST, LOCATE=0x10559bc0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559bc8, CONST, LOCATE=0x10559bc8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559bd8, CONST, LOCATE=0x10559bd8
+	.DATA.L	_cls_10559b1c_delete
+	.SECTION	FP_10559be8, CONST, LOCATE=0x10559be8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559c68, CONST, LOCATE=0x10559c68
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10559c70, CONST, LOCATE=0x10559c70
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559c78, CONST, LOCATE=0x10559c78
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10559c80, CONST, LOCATE=0x10559c80
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559c88, CONST, LOCATE=0x10559c88
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559c90, CONST, LOCATE=0x10559c90
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559c98, CONST, LOCATE=0x10559c98
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559ca0, CONST, LOCATE=0x10559ca0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559cb0, CONST, LOCATE=0x10559cb0
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10559cd0, CONST, LOCATE=0x10559cd0
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559cd8, CONST, LOCATE=0x10559cd8
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559ce0, CONST, LOCATE=0x10559ce0
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559ce8, CONST, LOCATE=0x10559ce8
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559cf0, CONST, LOCATE=0x10559cf0
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559cf8, CONST, LOCATE=0x10559cf8
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559d00, CONST, LOCATE=0x10559d00
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559d08, CONST, LOCATE=0x10559d08
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559d10, CONST, LOCATE=0x10559d10
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559d18, CONST, LOCATE=0x10559d18
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559d20, CONST, LOCATE=0x10559d20
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10559d70, CONST, LOCATE=0x10559d70
+	.DATA.L	_cls_10559c4c_delete
+	.SECTION	FP_10559d78, CONST, LOCATE=0x10559d78
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559d80, CONST, LOCATE=0x10559d80
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559d88, CONST, LOCATE=0x10559d88
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559d98, CONST, LOCATE=0x10559d98
+	.DATA.L	_cls_10559c4c_delete
+	.SECTION	FP_10559da8, CONST, LOCATE=0x10559da8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559dc8, CONST, LOCATE=0x10559dc8
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10559dd0, CONST, LOCATE=0x10559dd0
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559dd8, CONST, LOCATE=0x10559dd8
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10559de0, CONST, LOCATE=0x10559de0
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559de8, CONST, LOCATE=0x10559de8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559df0, CONST, LOCATE=0x10559df0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559df8, CONST, LOCATE=0x10559df8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559e00, CONST, LOCATE=0x10559e00
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559e10, CONST, LOCATE=0x10559e10
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10559e18, CONST, LOCATE=0x10559e18
+	.DATA.L	_compute_and_store_pair_offsets
+	.SECTION	FP_10559e20, CONST, LOCATE=0x10559e20
+	.DATA.L	_register_menu_item_and_update_1038d246
+	.SECTION	FP_10559e30, CONST, LOCATE=0x10559e30
+	.DATA.L	_init_object_with_eight_handles
+	.SECTION	FP_10559e40, CONST, LOCATE=0x10559e40
+	.DATA.L	_cls_10559dac_delete
+	.SECTION	FP_10559e48, CONST, LOCATE=0x10559e48
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559e50, CONST, LOCATE=0x10559e50
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559e58, CONST, LOCATE=0x10559e58
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559e68, CONST, LOCATE=0x10559e68
+	.DATA.L	_cls_10559dac_delete
+	.SECTION	FP_10559e78, CONST, LOCATE=0x10559e78
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559e98, CONST, LOCATE=0x10559e98
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10559ea0, CONST, LOCATE=0x10559ea0
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559ea8, CONST, LOCATE=0x10559ea8
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10559eb0, CONST, LOCATE=0x10559eb0
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559eb8, CONST, LOCATE=0x10559eb8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559ec0, CONST, LOCATE=0x10559ec0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559ec8, CONST, LOCATE=0x10559ec8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559ed0, CONST, LOCATE=0x10559ed0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559ee0, CONST, LOCATE=0x10559ee0
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_10559ef0, CONST, LOCATE=0x10559ef0
+	.DATA.L	_register_menu_item_and_update_1038de4c
+	.SECTION	FP_10559ef8, CONST, LOCATE=0x10559ef8
+	.DATA.L	_register_five_menu_items
+	.SECTION	FP_10559f00, CONST, LOCATE=0x10559f00
+	.DATA.L	_create_and_link_twenty_two_objects
+	.SECTION	FP_10559f10, CONST, LOCATE=0x10559f10
+	.DATA.L	_cls_10559e7c_delete
+	.SECTION	FP_10559f18, CONST, LOCATE=0x10559f18
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10559f20, CONST, LOCATE=0x10559f20
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10559f28, CONST, LOCATE=0x10559f28
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10559f38, CONST, LOCATE=0x10559f38
+	.DATA.L	_cls_10559e7c_delete
+	.SECTION	FP_10559f48, CONST, LOCATE=0x10559f48
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10559fdc, CONST, LOCATE=0x10559fdc
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10559fe4, CONST, LOCATE=0x10559fe4
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10559fec, CONST, LOCATE=0x10559fec
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10559ff4, CONST, LOCATE=0x10559ff4
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10559ffc, CONST, LOCATE=0x10559ffc
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a004, CONST, LOCATE=0x1055a004
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a00c, CONST, LOCATE=0x1055a00c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a014, CONST, LOCATE=0x1055a014
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a024, CONST, LOCATE=0x1055a024
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055a044, CONST, LOCATE=0x1055a044
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_1055a054, CONST, LOCATE=0x1055a054
+	.DATA.L	_cls_10559fc0_delete
+	.SECTION	FP_1055a05c, CONST, LOCATE=0x1055a05c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a064, CONST, LOCATE=0x1055a064
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a06c, CONST, LOCATE=0x1055a06c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a07c, CONST, LOCATE=0x1055a07c
+	.DATA.L	_cls_10559fc0_delete
+	.SECTION	FP_1055a08c, CONST, LOCATE=0x1055a08c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a0ac, CONST, LOCATE=0x1055a0ac
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055a0b4, CONST, LOCATE=0x1055a0b4
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1055a0bc, CONST, LOCATE=0x1055a0bc
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1055a0c4, CONST, LOCATE=0x1055a0c4
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1055a0cc, CONST, LOCATE=0x1055a0cc
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a0d4, CONST, LOCATE=0x1055a0d4
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a0dc, CONST, LOCATE=0x1055a0dc
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a0e4, CONST, LOCATE=0x1055a0e4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a0f4, CONST, LOCATE=0x1055a0f4
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055a0fc, CONST, LOCATE=0x1055a0fc
+	.DATA.L	_compute_and_send_two_point_offsets_1038eab4
+	.SECTION	FP_1055a114, CONST, LOCATE=0x1055a114
+	.DATA.L	_init_event_queue_chain
+	.SECTION	FP_1055a124, CONST, LOCATE=0x1055a124
+	.DATA.L	_cls_1055a090_delete
+	.SECTION	FP_1055a12c, CONST, LOCATE=0x1055a12c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a134, CONST, LOCATE=0x1055a134
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a13c, CONST, LOCATE=0x1055a13c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a14c, CONST, LOCATE=0x1055a14c
+	.DATA.L	_cls_1055a090_delete
+	.SECTION	FP_1055a15c, CONST, LOCATE=0x1055a15c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a180, CONST, LOCATE=0x1055a180
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055a188, CONST, LOCATE=0x1055a188
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1055a190, CONST, LOCATE=0x1055a190
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1055a198, CONST, LOCATE=0x1055a198
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1055a1a0, CONST, LOCATE=0x1055a1a0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a1a8, CONST, LOCATE=0x1055a1a8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a1b0, CONST, LOCATE=0x1055a1b0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a1b8, CONST, LOCATE=0x1055a1b8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a1c8, CONST, LOCATE=0x1055a1c8
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055a1d0, CONST, LOCATE=0x1055a1d0
+	.DATA.L	_compute_and_send_two_channel_offsets
+	.SECTION	FP_1055a1d8, CONST, LOCATE=0x1055a1d8
+	.DATA.L	_register_menu_item_with_data_1038f248
+	.SECTION	FP_1055a1e8, CONST, LOCATE=0x1055a1e8
+	.DATA.L	_init_event_queue_structure
+	.SECTION	FP_1055a1f8, CONST, LOCATE=0x1055a1f8
+	.DATA.L	_cls_1055a164_delete
+	.SECTION	FP_1055a200, CONST, LOCATE=0x1055a200
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a208, CONST, LOCATE=0x1055a208
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a210, CONST, LOCATE=0x1055a210
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a220, CONST, LOCATE=0x1055a220
+	.DATA.L	_cls_1055a164_delete
+	.SECTION	FP_1055a230, CONST, LOCATE=0x1055a230
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a250, CONST, LOCATE=0x1055a250
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1055a258, CONST, LOCATE=0x1055a258
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1055a260, CONST, LOCATE=0x1055a260
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1055a268, CONST, LOCATE=0x1055a268
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1055a270, CONST, LOCATE=0x1055a270
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a278, CONST, LOCATE=0x1055a278
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a280, CONST, LOCATE=0x1055a280
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a288, CONST, LOCATE=0x1055a288
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a298, CONST, LOCATE=0x1055a298
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1055a2a8, CONST, LOCATE=0x1055a2a8
+	.DATA.L	_register_menu_item_with_data_1038f780
+	.SECTION	FP_1055a2b8, CONST, LOCATE=0x1055a2b8
+	.DATA.L	_init_twenty_one_subobjects
+	.SECTION	FP_1055a2c8, CONST, LOCATE=0x1055a2c8
+	.DATA.L	_cls_1055a234_delete
+	.SECTION	FP_1055a2d0, CONST, LOCATE=0x1055a2d0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1055a2d8, CONST, LOCATE=0x1055a2d8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1055a2e0, CONST, LOCATE=0x1055a2e0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1055a2f0, CONST, LOCATE=0x1055a2f0
+	.DATA.L	_cls_1055a234_delete
+	.SECTION	FP_1055a300, CONST, LOCATE=0x1055a300
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1055a328, CONST, LOCATE=0x1055a328
+	.DATA.L	_call_two_unnamed_helpers_103905ba
+	.SECTION	FP_1055a338, CONST, LOCATE=0x1055a338
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_1055a348, CONST, LOCATE=0x1055a348
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_1055a368, CONST, LOCATE=0x1055a368
+	.DATA.L	_process_event_queue_loop
+	.SECTION	FP_1055a370, CONST, LOCATE=0x1055a370
+	.DATA.L	_invoke_virtual_slot_7_103905e0
+	.SECTION	FP_1055a378, CONST, LOCATE=0x1055a378
+	.DATA.L	_invoke_callback_if_flag_clear_10390606
+	.SECTION	FP_1055a380, CONST, LOCATE=0x1055a380
+	.DATA.L	_invoke_object_callback_if_flag_clear
+	.SECTION	FP_1055a388, CONST, LOCATE=0x1055a388
+	.DATA.L	_invoke_callback_if_flag_clear_103906ca
+	.SECTION	FP_1055a390, CONST, LOCATE=0x1055a390
+	.DATA.L	_dispatch_event_by_state_flag
+	.SECTION	FP_1055a398, CONST, LOCATE=0x1055a398
+	.DATA.L	_dispatch_virtual_on_linked_obj
+	.SECTION	FP_1055a3b8, CONST, LOCATE=0x1055a3b8
+	.DATA.L	_reset_state_and_invoke_callback
+	.SECTION	FP_1055a3c0, CONST, LOCATE=0x1055a3c0
+	.DATA.L	_set_flag_and_invoke_virtual
+	.SECTION	FP_1055a3d8, CONST, LOCATE=0x1055a3d8
+	.DATA.L	_cls_1055a304_delete
+	.SECTION	FP_1055a3f8, CONST, LOCATE=0x1055a3f8
+	.DATA.L	_cls_1055a304_delete
+	.SECTION	FP_1055a400, CONST, LOCATE=0x1055a400
+	.DATA.L	_set_flag_and_invoke_virtual
+	.SECTION	FP_1055a428, CONST, LOCATE=0x1055a428
+	.DATA.L	_cls_1055a304_delete
+	.SECTION	FP_1055a430, CONST, LOCATE=0x1055a430
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_1055a440, CONST, LOCATE=0x1055a440
+	.DATA.L	_cls_1055a304_delete
+	.SECTION	FP_1055a450, CONST, LOCATE=0x1055a450
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_1055a460, CONST, LOCATE=0x1055a460
+	.DATA.L	_cls_1055a304_delete
+	.SECTION	FP_1055a468, CONST, LOCATE=0x1055a468
+	.DATA.L	_invoke_virtual_slot_7_103905e0
+	.SECTION	FP_1055a470, CONST, LOCATE=0x1055a470
+	.DATA.L	_invoke_callback_if_flag_clear_10390606
+	.SECTION	FP_1055a478, CONST, LOCATE=0x1055a478
+	.DATA.L	_invoke_object_callback_if_flag_clear
+	.SECTION	FP_1055a480, CONST, LOCATE=0x1055a480
+	.DATA.L	_invoke_callback_if_flag_clear_103906ca
+	.SECTION	FP_1055a488, CONST, LOCATE=0x1055a488
+	.DATA.L	_dispatch_event_by_state_flag
+	.SECTION	FP_1055a490, CONST, LOCATE=0x1055a490
+	.DATA.L	_dispatch_virtual_on_linked_obj
+	.SECTION	FP_1055a4a0, CONST, LOCATE=0x1055a4a0
+	.DATA.L	_cls_1055a304_delete
+	.SECTION	FP_1055a4b8, CONST, LOCATE=0x1055a4b8
+	.DATA.L	_cls_1055a304_delete
+	.SECTION	FP_1055a4c0, CONST, LOCATE=0x1055a4c0
+	.DATA.L	_reset_state_and_invoke_callback
+	.SECTION	FP_10562434, CONST, LOCATE=0x10562434
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_10562444, CONST, LOCATE=0x10562444
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_1056244c, CONST, LOCATE=0x1056244c
+	.DATA.L	_call_single_helper_10391388
+	.SECTION	FP_10562454, CONST, LOCATE=0x10562454
+	.DATA.L	_set_two_byte_flag_pair
+	.SECTION	FP_1056245c, CONST, LOCATE=0x1056245c
+	.DATA.L	_check_flag_then_call_two_helpers
+	.SECTION	FP_10562464, CONST, LOCATE=0x10562464
+	.DATA.L	_process_state_flag_transition
+	.SECTION	FP_1056246c, CONST, LOCATE=0x1056246c
+	.DATA.L	_invoke_virtual_slot_11_1039174e
+	.SECTION	FP_10562474, CONST, LOCATE=0x10562474
+	.DATA.L	_dispatch_event_if_flag_clear_10391798
+	.SECTION	FP_1056247c, CONST, LOCATE=0x1056247c
+	.DATA.L	_dispatch_virtual_method_on_object_103917fc
+	.SECTION	FP_10562484, CONST, LOCATE=0x10562484
+	.DATA.L	_invoke_virtual_slot_12_10391776
+	.SECTION	FP_1056248c, CONST, LOCATE=0x1056248c
+	.DATA.L	_dispatch_event_if_flag_clear_10391860
+	.SECTION	FP_10562494, CONST, LOCATE=0x10562494
+	.DATA.L	_dispatch_event_if_flag_clear_103918c6
+	.SECTION	FP_1056249c, CONST, LOCATE=0x1056249c
+	.DATA.L	_call_single_helper_103912f4
+	.SECTION	FP_105624a4, CONST, LOCATE=0x105624a4
+	.DATA.L	_call_single_helper_10391302
+	.SECTION	FP_105624ac, CONST, LOCATE=0x105624ac
+	.DATA.L	_process_object_state_change_10391310
+	.SECTION	FP_105624b4, CONST, LOCATE=0x105624b4
+	.DATA.L	_store_value_and_set_flag_104dee4a
+	.SECTION	FP_105624bc, CONST, LOCATE=0x105624bc
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104dee68
+	.SECTION	FP_105624c4, CONST, LOCATE=0x105624c4
+	.DATA.L	_store_value_and_set_flag_104dee82
+	.SECTION	FP_105624cc, CONST, LOCATE=0x105624cc
+	.DATA.L	_store_two_values_and_set_flag_104deea0
+	.SECTION	FP_105624d4, CONST, LOCATE=0x105624d4
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104deec2
+	.SECTION	FP_105624dc, CONST, LOCATE=0x105624dc
+	.DATA.L	_set_flag_on_nested_object_104deedc
+	.SECTION	FP_105624e4, CONST, LOCATE=0x105624e4
+	.DATA.L	_store_value_and_set_flag_104deef6
+	.SECTION	FP_105624ec, CONST, LOCATE=0x105624ec
+	.DATA.L	_dispatch_virtual_call_on_object_103919e8
+	.SECTION	FP_105624f4, CONST, LOCATE=0x105624f4
+	.DATA.L	_dispatch_event_via_vtable_10391a4a
+	.SECTION	FP_10562504, CONST, LOCATE=0x10562504
+	.DATA.L	_call_subroutine_with_offset_156
+	.SECTION	FP_10562514, CONST, LOCATE=0x10562514
+	.DATA.L	_call_virtual_slot_23
+	.SECTION	FP_1056251c, CONST, LOCATE=0x1056251c
+	.DATA.L	_reset_field_at_offset_0x9c
+	.SECTION	FP_10562524, CONST, LOCATE=0x10562524
+	.DATA.L	_call_virtual_slot_61
+	.SECTION	FP_1056252c, CONST, LOCATE=0x1056252c
+	.DATA.L	_call_subroutine_on_struct_offset_0x9c
+	.SECTION	FP_10562534, CONST, LOCATE=0x10562534
+	.DATA.L	_dispatch_virtual_call_and_notify
+	.SECTION	FP_1056254c, CONST, LOCATE=0x1056254c
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_10562554, CONST, LOCATE=0x10562554
+	.DATA.L	_call_single_helper_103912f4
+	.SECTION	FP_1056255c, CONST, LOCATE=0x1056255c
+	.DATA.L	_call_single_helper_10391302
+	.SECTION	FP_1056256c, CONST, LOCATE=0x1056256c
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_10562574, CONST, LOCATE=0x10562574
+	.DATA.L	_process_object_state_change_10391310
+	.SECTION	FP_1056259c, CONST, LOCATE=0x1056259c
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_105625a4, CONST, LOCATE=0x105625a4
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105625b4, CONST, LOCATE=0x105625b4
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_105625c4, CONST, LOCATE=0x105625c4
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_105625d4, CONST, LOCATE=0x105625d4
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_105625dc, CONST, LOCATE=0x105625dc
+	.DATA.L	_invoke_virtual_slot_11_1039174e
+	.SECTION	FP_105625e4, CONST, LOCATE=0x105625e4
+	.DATA.L	_dispatch_event_if_flag_clear_10391798
+	.SECTION	FP_105625ec, CONST, LOCATE=0x105625ec
+	.DATA.L	_dispatch_virtual_method_on_object_103917fc
+	.SECTION	FP_105625f4, CONST, LOCATE=0x105625f4
+	.DATA.L	_invoke_virtual_slot_12_10391776
+	.SECTION	FP_105625fc, CONST, LOCATE=0x105625fc
+	.DATA.L	_dispatch_event_if_flag_clear_10391860
+	.SECTION	FP_10562604, CONST, LOCATE=0x10562604
+	.DATA.L	_dispatch_event_if_flag_clear_103918c6
+	.SECTION	FP_10562614, CONST, LOCATE=0x10562614
+	.DATA.L	_store_value_and_set_flag_104dee4a
+	.SECTION	FP_1056261c, CONST, LOCATE=0x1056261c
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104dee68
+	.SECTION	FP_10562624, CONST, LOCATE=0x10562624
+	.DATA.L	_store_value_and_set_flag_104dee82
+	.SECTION	FP_1056262c, CONST, LOCATE=0x1056262c
+	.DATA.L	_store_two_values_and_set_flag_104deea0
+	.SECTION	FP_10562634, CONST, LOCATE=0x10562634
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104deec2
+	.SECTION	FP_1056263c, CONST, LOCATE=0x1056263c
+	.DATA.L	_set_flag_on_nested_object_104deedc
+	.SECTION	FP_10562644, CONST, LOCATE=0x10562644
+	.DATA.L	_store_value_and_set_flag_104deef6
+	.SECTION	FP_1056264c, CONST, LOCATE=0x1056264c
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_1056265c, CONST, LOCATE=0x1056265c
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_1056266c, CONST, LOCATE=0x1056266c
+	.DATA.L	_call_subroutine_with_offset_156
+	.SECTION	FP_10562674, CONST, LOCATE=0x10562674
+	.DATA.L	_call_virtual_slot_23
+	.SECTION	FP_1056267c, CONST, LOCATE=0x1056267c
+	.DATA.L	_call_virtual_slot_61
+	.SECTION	FP_10562684, CONST, LOCATE=0x10562684
+	.DATA.L	_reset_field_at_offset_0x9c
+	.SECTION	FP_1056268c, CONST, LOCATE=0x1056268c
+	.DATA.L	_call_subroutine_on_struct_offset_0x9c
+	.SECTION	FP_105626a4, CONST, LOCATE=0x105626a4
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_105626bc, CONST, LOCATE=0x105626bc
+	.DATA.L	_cls_10562400_delete
+	.SECTION	FP_105626c4, CONST, LOCATE=0x105626c4
+	.DATA.L	_dispatch_virtual_call_and_notify
+	.SECTION	FP_105626f8, CONST, LOCATE=0x105626f8
+	.DATA.L	_dispatch_object_query_by_type
+	.SECTION	FP_10562708, CONST, LOCATE=0x10562708
+	.DATA.L	_init_object_and_dispatch_10391e62
+	.SECTION	FP_10562710, CONST, LOCATE=0x10562710
+	.DATA.L	_call_single_helper_10391ed2
+	.SECTION	FP_10562718, CONST, LOCATE=0x10562718
+	.DATA.L	_call_helper_with_offset_eight_10391dd6
+	.SECTION	FP_10562720, CONST, LOCATE=0x10562720
+	.DATA.L	_call_helper_with_offset_eight_10391de6
+	.SECTION	FP_10562728, CONST, LOCATE=0x10562728
+	.DATA.L	_call_helper_with_offset_eight_10391df6
+	.SECTION	FP_10562730, CONST, LOCATE=0x10562730
+	.DATA.L	_call_helper_with_offset_eight_10391e06
+	.SECTION	FP_10562738, CONST, LOCATE=0x10562738
+	.DATA.L	_invoke_virtual_slot_12_10391eda
+	.SECTION	FP_10562748, CONST, LOCATE=0x10562748
+	.DATA.L	_dispatch_param_two_six
+	.SECTION	FP_10562774, CONST, LOCATE=0x10562774
+	.DATA.L	_dispatch_event_by_type_and_id_1039208e
+	.SECTION	FP_10562784, CONST, LOCATE=0x10562784
+	.DATA.L	_init_object_and_dispatch_state_10392166
+	.SECTION	FP_1056278c, CONST, LOCATE=0x1056278c
+	.DATA.L	_call_four_initialization_routines_103921fc
+	.SECTION	FP_10562794, CONST, LOCATE=0x10562794
+	.DATA.L	_call_helper_with_offset_arg_1039204e
+	.SECTION	FP_1056279c, CONST, LOCATE=0x1056279c
+	.DATA.L	_call_subroutine_with_offset_1039205e
+	.SECTION	FP_105627a4, CONST, LOCATE=0x105627a4
+	.DATA.L	_call_helper_on_offset_field_1039206e
+	.SECTION	FP_105627ac, CONST, LOCATE=0x105627ac
+	.DATA.L	_call_subroutine_with_offset_1039207e
+	.SECTION	FP_105627b4, CONST, LOCATE=0x105627b4
+	.DATA.L	_invoke_virtual_slot_12_10392224
+	.SECTION	FP_105627c4, CONST, LOCATE=0x105627c4
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_105627f0, CONST, LOCATE=0x105627f0
+	.DATA.L	_dispatch_object_event_by_type_103926e2
+	.SECTION	FP_10562800, CONST, LOCATE=0x10562800
+	.DATA.L	_init_struct_with_next_ptr_1039273e
+	.SECTION	FP_10562808, CONST, LOCATE=0x10562808
+	.DATA.L	_call_single_helper_10392756
+	.SECTION	FP_10562810, CONST, LOCATE=0x10562810
+	.DATA.L	_call_helper_with_offset_eight_103926a2
+	.SECTION	FP_10562818, CONST, LOCATE=0x10562818
+	.DATA.L	_call_helper_with_offset_eight_103926b2
+	.SECTION	FP_10562820, CONST, LOCATE=0x10562820
+	.DATA.L	_call_helper_with_offset_eight_103926c2
+	.SECTION	FP_10562828, CONST, LOCATE=0x10562828
+	.DATA.L	_call_helper_with_offset_eight_103926d2
+	.SECTION	FP_10562830, CONST, LOCATE=0x10562830
+	.DATA.L	_dispatch_virtual_slot_twelve
+	.SECTION	FP_10562840, CONST, LOCATE=0x10562840
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_1056286c, CONST, LOCATE=0x1056286c
+	.DATA.L	_dispatch_event_by_type_and_id_1039298e
+	.SECTION	FP_1056287c, CONST, LOCATE=0x1056287c
+	.DATA.L	_init_object_with_vtable_and_data
+	.SECTION	FP_10562884, CONST, LOCATE=0x10562884
+	.DATA.L	_call_five_initialization_routines
+	.SECTION	FP_1056288c, CONST, LOCATE=0x1056288c
+	.DATA.L	_call_subroutine_with_offset_1039294e
+	.SECTION	FP_10562894, CONST, LOCATE=0x10562894
+	.DATA.L	_call_helper_with_offset_arg_1039295e
+	.SECTION	FP_1056289c, CONST, LOCATE=0x1056289c
+	.DATA.L	_call_subroutine_on_offset_field_1039296e
+	.SECTION	FP_105628a4, CONST, LOCATE=0x105628a4
+	.DATA.L	_call_subroutine_with_offset_1039297e
+	.SECTION	FP_105628ac, CONST, LOCATE=0x105628ac
+	.DATA.L	_invoke_virtual_slot_12_10392b68
+	.SECTION	FP_105628bc, CONST, LOCATE=0x105628bc
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_105628e8, CONST, LOCATE=0x105628e8
+	.DATA.L	_dispatch_object_event_by_type_10392f08
+	.SECTION	FP_105628f0, CONST, LOCATE=0x105628f0
+	.DATA.L	_store_value_if_flag_one
+	.SECTION	FP_105628f8, CONST, LOCATE=0x105628f8
+	.DATA.L	_init_struct_with_next_ptr_10392f7c
+	.SECTION	FP_10562900, CONST, LOCATE=0x10562900
+	.DATA.L	_call_single_helper_10392f94
+	.SECTION	FP_10562908, CONST, LOCATE=0x10562908
+	.DATA.L	_call_helper_with_offset_eight_10392ec8
+	.SECTION	FP_10562910, CONST, LOCATE=0x10562910
+	.DATA.L	_call_helper_with_offset_eight_10392ed8
+	.SECTION	FP_10562918, CONST, LOCATE=0x10562918
+	.DATA.L	_call_helper_with_offset_eight_10392ee8
+	.SECTION	FP_10562920, CONST, LOCATE=0x10562920
+	.DATA.L	_call_helper_with_offset_eight_10392ef8
+	.SECTION	FP_10562928, CONST, LOCATE=0x10562928
+	.DATA.L	_invoke_virtual_slot_12_10392f9c
+	.SECTION	FP_10562930, CONST, LOCATE=0x10562930
+	.DATA.L	_check_param_and_call_subroutine
+	.SECTION	FP_10562938, CONST, LOCATE=0x10562938
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_105629c4, CONST, LOCATE=0x105629c4
+	.DATA.L	_dispatch_event_by_type_and_code_10393954
+	.SECTION	FP_105629d4, CONST, LOCATE=0x105629d4
+	.DATA.L	_init_struct_with_next_ptr_103939bc
+	.SECTION	FP_105629dc, CONST, LOCATE=0x105629dc
+	.DATA.L	_call_single_helper_103939d4
+	.SECTION	FP_105629e4, CONST, LOCATE=0x105629e4
+	.DATA.L	_call_helper_with_offset_eight_10393914
+	.SECTION	FP_105629ec, CONST, LOCATE=0x105629ec
+	.DATA.L	_call_helper_with_offset_eight_10393924
+	.SECTION	FP_105629f4, CONST, LOCATE=0x105629f4
+	.DATA.L	_call_helper_with_offset_eight_10393934
+	.SECTION	FP_105629fc, CONST, LOCATE=0x105629fc
+	.DATA.L	_call_helper_with_offset_eight_10393944
+	.SECTION	FP_10562a04, CONST, LOCATE=0x10562a04
+	.DATA.L	_invoke_virtual_slot_12_103939dc
+	.SECTION	FP_10562a14, CONST, LOCATE=0x10562a14
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10562a40, CONST, LOCATE=0x10562a40
+	.DATA.L	_dispatch_mode_change_event_10393c10
+	.SECTION	FP_10562a50, CONST, LOCATE=0x10562a50
+	.DATA.L	_init_object_with_next_ptr
+	.SECTION	FP_10562a58, CONST, LOCATE=0x10562a58
+	.DATA.L	_call_two_helpers_with_param_10393d66
+	.SECTION	FP_10562a60, CONST, LOCATE=0x10562a60
+	.DATA.L	_call_helper_with_offset_eight_10393bd0
+	.SECTION	FP_10562a68, CONST, LOCATE=0x10562a68
+	.DATA.L	_call_helper_with_offset_eight_10393be0
+	.SECTION	FP_10562a70, CONST, LOCATE=0x10562a70
+	.DATA.L	_call_helper_with_offset_eight_10393bf0
+	.SECTION	FP_10562a78, CONST, LOCATE=0x10562a78
+	.DATA.L	_call_helper_with_offset_eight_10393c00
+	.SECTION	FP_10562a80, CONST, LOCATE=0x10562a80
+	.DATA.L	_invoke_virtual_slot_12_10393d7e
+	.SECTION	FP_10562a90, CONST, LOCATE=0x10562a90
+	.DATA.L	_resolve_object_state_pointer
+	.SECTION	FP_10562abc, CONST, LOCATE=0x10562abc
+	.DATA.L	_dispatch_mode_handler_1039402e
+	.SECTION	FP_10562acc, CONST, LOCATE=0x10562acc
+	.DATA.L	_init_struct_with_next_ptr_10394074
+	.SECTION	FP_10562ad4, CONST, LOCATE=0x10562ad4
+	.DATA.L	_call_single_helper_1039408c
+	.SECTION	FP_10562adc, CONST, LOCATE=0x10562adc
+	.DATA.L	_call_helper_with_offset_eight_10393fee
+	.SECTION	FP_10562ae4, CONST, LOCATE=0x10562ae4
+	.DATA.L	_call_helper_with_offset_eight_10393ffe
+	.SECTION	FP_10562aec, CONST, LOCATE=0x10562aec
+	.DATA.L	_call_helper_with_offset_eight_1039400e
+	.SECTION	FP_10562af4, CONST, LOCATE=0x10562af4
+	.DATA.L	_call_helper_with_offset_eight_1039401e
+	.SECTION	FP_10562afc, CONST, LOCATE=0x10562afc
+	.DATA.L	_invoke_virtual_slot_12_10394094
+	.SECTION	FP_10562b0c, CONST, LOCATE=0x10562b0c
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10562b38, CONST, LOCATE=0x10562b38
+	.DATA.L	_dispatch_mode_handler_1039419e
+	.SECTION	FP_10562b48, CONST, LOCATE=0x10562b48
+	.DATA.L	_init_object_with_callback_103941e4
+	.SECTION	FP_10562b50, CONST, LOCATE=0x10562b50
+	.DATA.L	_clear_byte_at_offset_0x4d_1039420e
+	.SECTION	FP_10562b58, CONST, LOCATE=0x10562b58
+	.DATA.L	_call_helper_with_offset_arg_10394222
+	.SECTION	FP_10562b60, CONST, LOCATE=0x10562b60
+	.DATA.L	_call_helper_with_offset_arg_10394232
+	.SECTION	FP_10562b68, CONST, LOCATE=0x10562b68
+	.DATA.L	_call_helper_with_offset_arg_10394242
+	.SECTION	FP_10562b70, CONST, LOCATE=0x10562b70
+	.DATA.L	_call_helper_with_offset_arg_10394252
+	.SECTION	FP_10562b78, CONST, LOCATE=0x10562b78
+	.DATA.L	_call_subroutine_with_offset_arg_10394262
+	.SECTION	FP_10562b88, CONST, LOCATE=0x10562b88
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10562bb4, CONST, LOCATE=0x10562bb4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10562bd4, CONST, LOCATE=0x10562bd4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10562bdc, CONST, LOCATE=0x10562bdc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10562be4, CONST, LOCATE=0x10562be4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10562bec, CONST, LOCATE=0x10562bec
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10562c04, CONST, LOCATE=0x10562c04
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10562cd8, CONST, LOCATE=0x10562cd8
+	.DATA.L	_dispatch_object_event_by_type_103953c6
+	.SECTION	FP_10562ce8, CONST, LOCATE=0x10562ce8
+	.DATA.L	_init_struct_with_next_ptr_1039543e
+	.SECTION	FP_10562cf0, CONST, LOCATE=0x10562cf0
+	.DATA.L	_call_single_helper_10395456
+	.SECTION	FP_10562cf8, CONST, LOCATE=0x10562cf8
+	.DATA.L	_call_helper_with_offset_eight_10395386
+	.SECTION	FP_10562d00, CONST, LOCATE=0x10562d00
+	.DATA.L	_call_helper_with_offset_eight_10395396
+	.SECTION	FP_10562d08, CONST, LOCATE=0x10562d08
+	.DATA.L	_call_helper_with_offset_eight_103953a6
+	.SECTION	FP_10562d10, CONST, LOCATE=0x10562d10
+	.DATA.L	_call_helper_with_offset_eight_103953b6
+	.SECTION	FP_10562d18, CONST, LOCATE=0x10562d18
+	.DATA.L	_invoke_virtual_slot_12_1039545e
+	.SECTION	FP_10562d28, CONST, LOCATE=0x10562d28
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10562db0, CONST, LOCATE=0x10562db0
+	.DATA.L	_dispatch_event_by_type_10395858
+	.SECTION	FP_10562dc0, CONST, LOCATE=0x10562dc0
+	.DATA.L	_init_object_and_schedule_delay
+	.SECTION	FP_10562dc8, CONST, LOCATE=0x10562dc8
+	.DATA.L	_initialize_subsystem_sequence
+	.SECTION	FP_10562dd0, CONST, LOCATE=0x10562dd0
+	.DATA.L	_call_helper_with_offset_eight_10395818
+	.SECTION	FP_10562dd8, CONST, LOCATE=0x10562dd8
+	.DATA.L	_call_helper_with_offset_eight_10395828
+	.SECTION	FP_10562de0, CONST, LOCATE=0x10562de0
+	.DATA.L	_call_helper_with_offset_eight_10395838
+	.SECTION	FP_10562de8, CONST, LOCATE=0x10562de8
+	.DATA.L	_call_helper_with_offset_eight_10395848
+	.SECTION	FP_10562df0, CONST, LOCATE=0x10562df0
+	.DATA.L	_invoke_virtual_slot_12_103959f4
+	.SECTION	FP_10562e00, CONST, LOCATE=0x10562e00
+	.DATA.L	_dispatch_state_transition_10395ac4
+	.SECTION	FP_10562e2c, CONST, LOCATE=0x10562e2c
+	.DATA.L	_dispatch_event_by_type_and_code_10395c48
+	.SECTION	FP_10562e3c, CONST, LOCATE=0x10562e3c
+	.DATA.L	_init_object_with_table_copy
+	.SECTION	FP_10562e44, CONST, LOCATE=0x10562e44
+	.DATA.L	_call_two_unnamed_helpers_10395d5a
+	.SECTION	FP_10562e4c, CONST, LOCATE=0x10562e4c
+	.DATA.L	_call_helper_with_offset_eight_10395c08
+	.SECTION	FP_10562e54, CONST, LOCATE=0x10562e54
+	.DATA.L	_call_helper_with_offset_eight_10395c18
+	.SECTION	FP_10562e5c, CONST, LOCATE=0x10562e5c
+	.DATA.L	_call_helper_with_offset_eight_10395c28
+	.SECTION	FP_10562e64, CONST, LOCATE=0x10562e64
+	.DATA.L	_call_helper_with_offset_eight_10395c38
+	.SECTION	FP_10562e6c, CONST, LOCATE=0x10562e6c
+	.DATA.L	_invoke_virtual_slot_12_10395d6a
+	.SECTION	FP_10562e7c, CONST, LOCATE=0x10562e7c
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10562f08, CONST, LOCATE=0x10562f08
+	.DATA.L	_dispatch_event_by_type_and_id_1039656a
+	.SECTION	FP_10562f18, CONST, LOCATE=0x10562f18
+	.DATA.L	_init_object_with_vtable_and_dispatch
+	.SECTION	FP_10562f20, CONST, LOCATE=0x10562f20
+	.DATA.L	_call_four_initialization_routines_103966d8
+	.SECTION	FP_10562f28, CONST, LOCATE=0x10562f28
+	.DATA.L	_call_helper_with_offset_arg_1039652a
+	.SECTION	FP_10562f30, CONST, LOCATE=0x10562f30
+	.DATA.L	_call_subroutine_with_offset_1039653a
+	.SECTION	FP_10562f38, CONST, LOCATE=0x10562f38
+	.DATA.L	_call_subroutine_with_offset_1039654a
+	.SECTION	FP_10562f40, CONST, LOCATE=0x10562f40
+	.DATA.L	_call_subroutine_with_offset_1039655a
+	.SECTION	FP_10562f48, CONST, LOCATE=0x10562f48
+	.DATA.L	_invoke_virtual_slot_12_10396700
+	.SECTION	FP_10562f58, CONST, LOCATE=0x10562f58
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10562f84, CONST, LOCATE=0x10562f84
+	.DATA.L	_invoke_virtual_slot_13_10396b6a
+	.SECTION	FP_10562f94, CONST, LOCATE=0x10562f94
+	.DATA.L	_init_object_and_dispatch_state_10396b9e
+	.SECTION	FP_10562f9c, CONST, LOCATE=0x10562f9c
+	.DATA.L	_call_single_helper_10396cfc
+	.SECTION	FP_10562fa4, CONST, LOCATE=0x10562fa4
+	.DATA.L	_call_helper_with_offset_eight_10396b2a
+	.SECTION	FP_10562fac, CONST, LOCATE=0x10562fac
+	.DATA.L	_call_helper_with_offset_eight_10396b3a
+	.SECTION	FP_10562fb4, CONST, LOCATE=0x10562fb4
+	.DATA.L	_call_helper_with_offset_eight_10396b4a
+	.SECTION	FP_10562fbc, CONST, LOCATE=0x10562fbc
+	.DATA.L	_call_helper_with_offset_eight_10396b5a
+	.SECTION	FP_10562fc4, CONST, LOCATE=0x10562fc4
+	.DATA.L	_invoke_virtual_slot_12_10396d04
+	.SECTION	FP_10562fd4, CONST, LOCATE=0x10562fd4
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10563008, CONST, LOCATE=0x10563008
+	.DATA.L	_dispatch_object_handler_by_type
+	.SECTION	FP_10563018, CONST, LOCATE=0x10563018
+	.DATA.L	_init_object_and_dispatch_10396e8c
+	.SECTION	FP_10563020, CONST, LOCATE=0x10563020
+	.DATA.L	_call_single_helper_10396f1c
+	.SECTION	FP_10563028, CONST, LOCATE=0x10563028
+	.DATA.L	_call_helper_with_offset_eight_10396e06
+	.SECTION	FP_10563030, CONST, LOCATE=0x10563030
+	.DATA.L	_call_helper_with_offset_eight_10396e16
+	.SECTION	FP_10563038, CONST, LOCATE=0x10563038
+	.DATA.L	_call_helper_with_offset_eight_10396e26
+	.SECTION	FP_10563040, CONST, LOCATE=0x10563040
+	.DATA.L	_call_helper_with_offset_eight_10396e36
+	.SECTION	FP_10563048, CONST, LOCATE=0x10563048
+	.DATA.L	_invoke_virtual_slot_12_10396f24
+	.SECTION	FP_10563058, CONST, LOCATE=0x10563058
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_105630b4, CONST, LOCATE=0x105630b4
+	.DATA.L	_dispatch_object_event_by_type_10397436
+	.SECTION	FP_105630bc, CONST, LOCATE=0x105630bc
+	.DATA.L	_store_value_if_flag_is_one
+	.SECTION	FP_105630c4, CONST, LOCATE=0x105630c4
+	.DATA.L	_init_object_and_call_five_helpers
+	.SECTION	FP_105630cc, CONST, LOCATE=0x105630cc
+	.DATA.L	_call_single_helper_103974ca
+	.SECTION	FP_105630d4, CONST, LOCATE=0x105630d4
+	.DATA.L	_call_helper_with_offset_eight_103973f6
+	.SECTION	FP_105630dc, CONST, LOCATE=0x105630dc
+	.DATA.L	_call_helper_with_offset_eight_10397406
+	.SECTION	FP_105630e4, CONST, LOCATE=0x105630e4
+	.DATA.L	_call_helper_with_offset_eight_10397416
+	.SECTION	FP_105630ec, CONST, LOCATE=0x105630ec
+	.DATA.L	_call_helper_with_offset_eight_10397426
+	.SECTION	FP_105630f4, CONST, LOCATE=0x105630f4
+	.DATA.L	_invoke_virtual_slot_12_103974d2
+	.SECTION	FP_10563104, CONST, LOCATE=0x10563104
+	.DATA.L	_dispatch_state_transition_10394958
+	.SECTION	FP_10563130, CONST, LOCATE=0x10563130
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563138, CONST, LOCATE=0x10563138
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563140, CONST, LOCATE=0x10563140
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563148, CONST, LOCATE=0x10563148
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563150, CONST, LOCATE=0x10563150
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563158, CONST, LOCATE=0x10563158
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563160, CONST, LOCATE=0x10563160
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563168, CONST, LOCATE=0x10563168
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563180, CONST, LOCATE=0x10563180
+	.DATA.L	_configure_two_control_blocks
+	.SECTION	FP_10563190, CONST, LOCATE=0x10563190
+	.DATA.L	_cls_10563114_delete
+	.SECTION	FP_10563198, CONST, LOCATE=0x10563198
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105631a0, CONST, LOCATE=0x105631a0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105631a8, CONST, LOCATE=0x105631a8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105631b8, CONST, LOCATE=0x105631b8
+	.DATA.L	_cls_10563114_delete
+	.SECTION	FP_105631c8, CONST, LOCATE=0x105631c8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105631ec, CONST, LOCATE=0x105631ec
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105631f4, CONST, LOCATE=0x105631f4
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105631fc, CONST, LOCATE=0x105631fc
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563204, CONST, LOCATE=0x10563204
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1056320c, CONST, LOCATE=0x1056320c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563214, CONST, LOCATE=0x10563214
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1056321c, CONST, LOCATE=0x1056321c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563224, CONST, LOCATE=0x10563224
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1056323c, CONST, LOCATE=0x1056323c
+	.DATA.L	_init_object_with_seventeen_handles_10397862
+	.SECTION	FP_1056324c, CONST, LOCATE=0x1056324c
+	.DATA.L	_cls_105631d0_delete
+	.SECTION	FP_10563254, CONST, LOCATE=0x10563254
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1056325c, CONST, LOCATE=0x1056325c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563264, CONST, LOCATE=0x10563264
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563274, CONST, LOCATE=0x10563274
+	.DATA.L	_cls_105631d0_delete
+	.SECTION	FP_10563284, CONST, LOCATE=0x10563284
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105632a8, CONST, LOCATE=0x105632a8
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105632b0, CONST, LOCATE=0x105632b0
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105632b8, CONST, LOCATE=0x105632b8
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105632c0, CONST, LOCATE=0x105632c0
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105632c8, CONST, LOCATE=0x105632c8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105632d0, CONST, LOCATE=0x105632d0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105632d8, CONST, LOCATE=0x105632d8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105632e0, CONST, LOCATE=0x105632e0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105632f8, CONST, LOCATE=0x105632f8
+	.DATA.L	_configure_four_channel_io
+	.SECTION	FP_10563308, CONST, LOCATE=0x10563308
+	.DATA.L	_cls_1056328c_delete
+	.SECTION	FP_10563310, CONST, LOCATE=0x10563310
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563318, CONST, LOCATE=0x10563318
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563320, CONST, LOCATE=0x10563320
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563330, CONST, LOCATE=0x10563330
+	.DATA.L	_cls_1056328c_delete
+	.SECTION	FP_10563340, CONST, LOCATE=0x10563340
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563364, CONST, LOCATE=0x10563364
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1056336c, CONST, LOCATE=0x1056336c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563374, CONST, LOCATE=0x10563374
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1056337c, CONST, LOCATE=0x1056337c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563384, CONST, LOCATE=0x10563384
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1056338c, CONST, LOCATE=0x1056338c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563394, CONST, LOCATE=0x10563394
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1056339c, CONST, LOCATE=0x1056339c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105633b4, CONST, LOCATE=0x105633b4
+	.DATA.L	_init_object_with_many_subhandles
+	.SECTION	FP_105633c4, CONST, LOCATE=0x105633c4
+	.DATA.L	_cls_10563348_delete
+	.SECTION	FP_105633cc, CONST, LOCATE=0x105633cc
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105633d4, CONST, LOCATE=0x105633d4
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105633dc, CONST, LOCATE=0x105633dc
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105633ec, CONST, LOCATE=0x105633ec
+	.DATA.L	_cls_10563348_delete
+	.SECTION	FP_105633fc, CONST, LOCATE=0x105633fc
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563420, CONST, LOCATE=0x10563420
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563428, CONST, LOCATE=0x10563428
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563430, CONST, LOCATE=0x10563430
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563438, CONST, LOCATE=0x10563438
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563440, CONST, LOCATE=0x10563440
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563448, CONST, LOCATE=0x10563448
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563450, CONST, LOCATE=0x10563450
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563458, CONST, LOCATE=0x10563458
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563468, CONST, LOCATE=0x10563468
+	.DATA.L	_dispatch_command_by_code_10398960
+	.SECTION	FP_10563470, CONST, LOCATE=0x10563470
+	.DATA.L	_configure_sensor_readout_params_1039877e
+	.SECTION	FP_10563480, CONST, LOCATE=0x10563480
+	.DATA.L	_cls_10563404_delete
+	.SECTION	FP_10563488, CONST, LOCATE=0x10563488
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563490, CONST, LOCATE=0x10563490
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563498, CONST, LOCATE=0x10563498
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105634a8, CONST, LOCATE=0x105634a8
+	.DATA.L	_cls_10563404_delete
+	.SECTION	FP_105634b8, CONST, LOCATE=0x105634b8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1056350c, CONST, LOCATE=0x1056350c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563514, CONST, LOCATE=0x10563514
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1056351c, CONST, LOCATE=0x1056351c
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563524, CONST, LOCATE=0x10563524
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1056352c, CONST, LOCATE=0x1056352c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563534, CONST, LOCATE=0x10563534
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1056353c, CONST, LOCATE=0x1056353c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563544, CONST, LOCATE=0x10563544
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1056355c, CONST, LOCATE=0x1056355c
+	.DATA.L	_init_seven_config_blocks
+	.SECTION	FP_1056356c, CONST, LOCATE=0x1056356c
+	.DATA.L	_cls_105634f0_delete
+	.SECTION	FP_10563574, CONST, LOCATE=0x10563574
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1056357c, CONST, LOCATE=0x1056357c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563584, CONST, LOCATE=0x10563584
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563594, CONST, LOCATE=0x10563594
+	.DATA.L	_cls_105634f0_delete
+	.SECTION	FP_105635a4, CONST, LOCATE=0x105635a4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105635c8, CONST, LOCATE=0x105635c8
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105635d0, CONST, LOCATE=0x105635d0
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105635d8, CONST, LOCATE=0x105635d8
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105635e0, CONST, LOCATE=0x105635e0
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105635e8, CONST, LOCATE=0x105635e8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105635f0, CONST, LOCATE=0x105635f0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105635f8, CONST, LOCATE=0x105635f8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563600, CONST, LOCATE=0x10563600
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563618, CONST, LOCATE=0x10563618
+	.DATA.L	_init_object_with_eleven_handles
+	.SECTION	FP_10563628, CONST, LOCATE=0x10563628
+	.DATA.L	_cls_105635ac_delete
+	.SECTION	FP_10563630, CONST, LOCATE=0x10563630
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563638, CONST, LOCATE=0x10563638
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563640, CONST, LOCATE=0x10563640
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563650, CONST, LOCATE=0x10563650
+	.DATA.L	_cls_105635ac_delete
+	.SECTION	FP_10563660, CONST, LOCATE=0x10563660
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105636b0, CONST, LOCATE=0x105636b0
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105636b8, CONST, LOCATE=0x105636b8
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105636c0, CONST, LOCATE=0x105636c0
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105636c8, CONST, LOCATE=0x105636c8
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105636d0, CONST, LOCATE=0x105636d0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105636d8, CONST, LOCATE=0x105636d8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105636e0, CONST, LOCATE=0x105636e0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105636e8, CONST, LOCATE=0x105636e8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563700, CONST, LOCATE=0x10563700
+	.DATA.L	_configure_context_with_two_commands
+	.SECTION	FP_10563710, CONST, LOCATE=0x10563710
+	.DATA.L	_cls_10563694_delete
+	.SECTION	FP_10563718, CONST, LOCATE=0x10563718
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563720, CONST, LOCATE=0x10563720
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563728, CONST, LOCATE=0x10563728
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563738, CONST, LOCATE=0x10563738
+	.DATA.L	_cls_10563694_delete
+	.SECTION	FP_10563748, CONST, LOCATE=0x10563748
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1056376c, CONST, LOCATE=0x1056376c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563774, CONST, LOCATE=0x10563774
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1056377c, CONST, LOCATE=0x1056377c
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563784, CONST, LOCATE=0x10563784
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1056378c, CONST, LOCATE=0x1056378c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563794, CONST, LOCATE=0x10563794
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1056379c, CONST, LOCATE=0x1056379c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105637a4, CONST, LOCATE=0x105637a4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105637bc, CONST, LOCATE=0x105637bc
+	.DATA.L	_create_seven_channel_handles
+	.SECTION	FP_105637cc, CONST, LOCATE=0x105637cc
+	.DATA.L	_cls_10563750_delete
+	.SECTION	FP_105637d4, CONST, LOCATE=0x105637d4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105637dc, CONST, LOCATE=0x105637dc
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105637e4, CONST, LOCATE=0x105637e4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105637f4, CONST, LOCATE=0x105637f4
+	.DATA.L	_cls_10563750_delete
+	.SECTION	FP_10563804, CONST, LOCATE=0x10563804
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563840, CONST, LOCATE=0x10563840
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563848, CONST, LOCATE=0x10563848
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563850, CONST, LOCATE=0x10563850
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563858, CONST, LOCATE=0x10563858
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563860, CONST, LOCATE=0x10563860
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563868, CONST, LOCATE=0x10563868
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563870, CONST, LOCATE=0x10563870
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563878, CONST, LOCATE=0x10563878
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563888, CONST, LOCATE=0x10563888
+	.DATA.L	_dispatch_on_magic_param
+	.SECTION	FP_10563890, CONST, LOCATE=0x10563890
+	.DATA.L	_init_buffer_chain_with_handles
+	.SECTION	FP_105638a0, CONST, LOCATE=0x105638a0
+	.DATA.L	_cls_10563824_delete
+	.SECTION	FP_105638a8, CONST, LOCATE=0x105638a8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105638b0, CONST, LOCATE=0x105638b0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105638b8, CONST, LOCATE=0x105638b8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105638c8, CONST, LOCATE=0x105638c8
+	.DATA.L	_cls_10563824_delete
+	.SECTION	FP_105638d8, CONST, LOCATE=0x105638d8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1056395c, CONST, LOCATE=0x1056395c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563964, CONST, LOCATE=0x10563964
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1056396c, CONST, LOCATE=0x1056396c
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563974, CONST, LOCATE=0x10563974
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1056397c, CONST, LOCATE=0x1056397c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563984, CONST, LOCATE=0x10563984
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1056398c, CONST, LOCATE=0x1056398c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563994, CONST, LOCATE=0x10563994
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105639ac, CONST, LOCATE=0x105639ac
+	.DATA.L	_initialize_device_control_sequence
+	.SECTION	FP_105639bc, CONST, LOCATE=0x105639bc
+	.DATA.L	_cls_10563940_delete
+	.SECTION	FP_105639c4, CONST, LOCATE=0x105639c4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105639cc, CONST, LOCATE=0x105639cc
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105639d4, CONST, LOCATE=0x105639d4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105639e4, CONST, LOCATE=0x105639e4
+	.DATA.L	_cls_10563940_delete
+	.SECTION	FP_105639f4, CONST, LOCATE=0x105639f4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563a18, CONST, LOCATE=0x10563a18
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563a20, CONST, LOCATE=0x10563a20
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563a28, CONST, LOCATE=0x10563a28
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563a30, CONST, LOCATE=0x10563a30
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563a38, CONST, LOCATE=0x10563a38
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563a40, CONST, LOCATE=0x10563a40
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563a48, CONST, LOCATE=0x10563a48
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563a50, CONST, LOCATE=0x10563a50
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563a68, CONST, LOCATE=0x10563a68
+	.DATA.L	_init_object_with_seventeen_subcalls
+	.SECTION	FP_10563a78, CONST, LOCATE=0x10563a78
+	.DATA.L	_cls_105639fc_delete
+	.SECTION	FP_10563a80, CONST, LOCATE=0x10563a80
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563a88, CONST, LOCATE=0x10563a88
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563a90, CONST, LOCATE=0x10563a90
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563aa0, CONST, LOCATE=0x10563aa0
+	.DATA.L	_cls_105639fc_delete
+	.SECTION	FP_10563ab0, CONST, LOCATE=0x10563ab0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563b04, CONST, LOCATE=0x10563b04
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563b0c, CONST, LOCATE=0x10563b0c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563b14, CONST, LOCATE=0x10563b14
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563b1c, CONST, LOCATE=0x10563b1c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563b24, CONST, LOCATE=0x10563b24
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563b2c, CONST, LOCATE=0x10563b2c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563b34, CONST, LOCATE=0x10563b34
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563b3c, CONST, LOCATE=0x10563b3c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563b54, CONST, LOCATE=0x10563b54
+	.DATA.L	_init_object_with_seventeen_handles_1039ba32
+	.SECTION	FP_10563b64, CONST, LOCATE=0x10563b64
+	.DATA.L	_cls_10563ae8_delete
+	.SECTION	FP_10563b6c, CONST, LOCATE=0x10563b6c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563b74, CONST, LOCATE=0x10563b74
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563b7c, CONST, LOCATE=0x10563b7c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563b8c, CONST, LOCATE=0x10563b8c
+	.DATA.L	_cls_10563ae8_delete
+	.SECTION	FP_10563b9c, CONST, LOCATE=0x10563b9c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563bc0, CONST, LOCATE=0x10563bc0
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563bc8, CONST, LOCATE=0x10563bc8
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563bd0, CONST, LOCATE=0x10563bd0
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563bd8, CONST, LOCATE=0x10563bd8
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563be0, CONST, LOCATE=0x10563be0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563be8, CONST, LOCATE=0x10563be8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563bf0, CONST, LOCATE=0x10563bf0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563bf8, CONST, LOCATE=0x10563bf8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563c10, CONST, LOCATE=0x10563c10
+	.DATA.L	_init_object_with_fixed_params
+	.SECTION	FP_10563c20, CONST, LOCATE=0x10563c20
+	.DATA.L	_cls_10563ba4_delete
+	.SECTION	FP_10563c28, CONST, LOCATE=0x10563c28
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563c30, CONST, LOCATE=0x10563c30
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563c38, CONST, LOCATE=0x10563c38
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563c48, CONST, LOCATE=0x10563c48
+	.DATA.L	_cls_10563ba4_delete
+	.SECTION	FP_10563c58, CONST, LOCATE=0x10563c58
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563c7c, CONST, LOCATE=0x10563c7c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563c84, CONST, LOCATE=0x10563c84
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563c8c, CONST, LOCATE=0x10563c8c
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563c94, CONST, LOCATE=0x10563c94
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563c9c, CONST, LOCATE=0x10563c9c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563ca4, CONST, LOCATE=0x10563ca4
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563cac, CONST, LOCATE=0x10563cac
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563cb4, CONST, LOCATE=0x10563cb4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563ccc, CONST, LOCATE=0x10563ccc
+	.DATA.L	_configure_device_with_two_params
+	.SECTION	FP_10563cdc, CONST, LOCATE=0x10563cdc
+	.DATA.L	_cls_10563c60_delete
+	.SECTION	FP_10563ce4, CONST, LOCATE=0x10563ce4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563cec, CONST, LOCATE=0x10563cec
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563cf4, CONST, LOCATE=0x10563cf4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563d04, CONST, LOCATE=0x10563d04
+	.DATA.L	_cls_10563c60_delete
+	.SECTION	FP_10563d14, CONST, LOCATE=0x10563d14
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563d38, CONST, LOCATE=0x10563d38
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563d40, CONST, LOCATE=0x10563d40
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563d48, CONST, LOCATE=0x10563d48
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563d50, CONST, LOCATE=0x10563d50
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563d58, CONST, LOCATE=0x10563d58
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563d60, CONST, LOCATE=0x10563d60
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563d68, CONST, LOCATE=0x10563d68
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563d70, CONST, LOCATE=0x10563d70
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563d88, CONST, LOCATE=0x10563d88
+	.DATA.L	_init_object_with_seven_handles
+	.SECTION	FP_10563d98, CONST, LOCATE=0x10563d98
+	.DATA.L	_cls_10563d1c_delete
+	.SECTION	FP_10563da0, CONST, LOCATE=0x10563da0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563da8, CONST, LOCATE=0x10563da8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563db0, CONST, LOCATE=0x10563db0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563dc0, CONST, LOCATE=0x10563dc0
+	.DATA.L	_cls_10563d1c_delete
+	.SECTION	FP_10563dd0, CONST, LOCATE=0x10563dd0
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563df4, CONST, LOCATE=0x10563df4
+	.DATA.L	_ui_post_input
+	.SECTION	FP_10563dfc, CONST, LOCATE=0x10563dfc
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10563e04, CONST, LOCATE=0x10563e04
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_10563e0c, CONST, LOCATE=0x10563e0c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10563e14, CONST, LOCATE=0x10563e14
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563e1c, CONST, LOCATE=0x10563e1c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563e24, CONST, LOCATE=0x10563e24
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563e2c, CONST, LOCATE=0x10563e2c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10563e44, CONST, LOCATE=0x10563e44
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_10563e54, CONST, LOCATE=0x10563e54
+	.DATA.L	_cls_10563dd8_delete
+	.SECTION	FP_10563e5c, CONST, LOCATE=0x10563e5c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10563e64, CONST, LOCATE=0x10563e64
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10563e6c, CONST, LOCATE=0x10563e6c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_10563e7c, CONST, LOCATE=0x10563e7c
+	.DATA.L	_cls_10563dd8_delete
+	.SECTION	FP_10563e8c, CONST, LOCATE=0x10563e8c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10564194, CONST, LOCATE=0x10564194
+	.DATA.L	_update_object_status_bytes
+	.SECTION	FP_1056419c, CONST, LOCATE=0x1056419c
+	.DATA.L	_dispatch_event_to_object_1039e58c
 	.SECTION	FP_105641ac, CONST, LOCATE=0x105641ac
 	.DATA.L	_gate_1039ed32
+	.SECTION	FP_105641b4, CONST, LOCATE=0x105641b4
+	.DATA.L	_init_object_with_flag_and_state
+	.SECTION	FP_105641bc, CONST, LOCATE=0x105641bc
+	.DATA.L	_set_flag_and_flag_object
+	.SECTION	FP_105641cc, CONST, LOCATE=0x105641cc
+	.DATA.L	_cls_10564150_delete
 	.SECTION	FP_105641d4, CONST, LOCATE=0x105641d4
 	.DATA.L	_dispatch_event_flags_loop
+	.SECTION	FP_105641e4, CONST, LOCATE=0x105641e4
+	.DATA.L	_cls_10564150_delete
+	.SECTION	FP_105641f4, CONST, LOCATE=0x105641f4
+	.DATA.L	_update_object_status_bytes
+	.SECTION	FP_10564204, CONST, LOCATE=0x10564204
+	.DATA.L	_cls_10564150_delete
+	.SECTION	FP_1056420c, CONST, LOCATE=0x1056420c
+	.DATA.L	_dispatch_event_to_object_1039e58c
+	.SECTION	FP_1056421c, CONST, LOCATE=0x1056421c
+	.DATA.L	_cls_10564150_delete
+	.SECTION	FP_10564224, CONST, LOCATE=0x10564224
+	.DATA.L	_set_flag_at_offset_0xcc
+	.SECTION	FP_10564234, CONST, LOCATE=0x10564234
+	.DATA.L	_cls_10564150_delete
+	.SECTION	FP_10564244, CONST, LOCATE=0x10564244
+	.DATA.L	_gate_1039ed32
+	.SECTION	FP_10564404, CONST, LOCATE=0x10564404
+	.DATA.L	_dispatch_event_0x29_via_vtable
+	.SECTION	FP_1056441c, CONST, LOCATE=0x1056441c
+	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10564424, CONST, LOCATE=0x10564424
+	.DATA.L	_post_input_event
+	.SECTION	FP_1056442c, CONST, LOCATE=0x1056442c
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10564434, CONST, LOCATE=0x10564434
+	.DATA.L	_dispatch_object_teardown_1039fcfa
+	.SECTION	FP_1056443c, CONST, LOCATE=0x1056443c
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_10564444, CONST, LOCATE=0x10564444
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_10564454, CONST, LOCATE=0x10564454
+	.DATA.L	_clear_struct_field_at_offset_8
+	.SECTION	FP_1056445c, CONST, LOCATE=0x1056445c
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_10564464, CONST, LOCATE=0x10564464
+	.DATA.L	_invoke_virtual_slot_14_1039fdf8
+	.SECTION	FP_10564564, CONST, LOCATE=0x10564564
+	.DATA.L	_step_metering_zone_counters
+	.SECTION	FP_10564574, CONST, LOCATE=0x10564574
+	.DATA.L	_init_object_with_two_ids_1039ff4c
 	.SECTION	FP_1056457c, CONST, LOCATE=0x1056457c
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10564584, CONST, LOCATE=0x10564584
+	.DATA.L	_post_input_event
+	.SECTION	FP_1056458c, CONST, LOCATE=0x1056458c
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10564594, CONST, LOCATE=0x10564594
+	.DATA.L	_init_struct_and_set_four_flags
+	.SECTION	FP_1056459c, CONST, LOCATE=0x1056459c
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_105645a4, CONST, LOCATE=0x105645a4
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_105645b4, CONST, LOCATE=0x105645b4
+	.DATA.L	_write_four_bytes_to_mmio_block_103a06d2
+	.SECTION	FP_105645bc, CONST, LOCATE=0x105645bc
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_105645c4, CONST, LOCATE=0x105645c4
+	.DATA.L	_invoke_virtual_slot_14_1039fdf8
+	.SECTION	FP_10564860, CONST, LOCATE=0x10564860
+	.DATA.L	_dispatch_event_to_virtual_handler
+	.SECTION	FP_10564868, CONST, LOCATE=0x10564868
+	.DATA.L	_set_flag_and_invoke_virtual_slot_14
+	.SECTION	FP_10564870, CONST, LOCATE=0x10564870
+	.DATA.L	_build_object_graph_with_links
 	.SECTION	FP_10564878, CONST, LOCATE=0x10564878
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10564880, CONST, LOCATE=0x10564880
+	.DATA.L	_post_input_event
+	.SECTION	FP_10564888, CONST, LOCATE=0x10564888
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10564890, CONST, LOCATE=0x10564890
+	.DATA.L	_initialize_menu_item_context_103a0d50
+	.SECTION	FP_10564898, CONST, LOCATE=0x10564898
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_105648a0, CONST, LOCATE=0x105648a0
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_105648b0, CONST, LOCATE=0x105648b0
+	.DATA.L	_initialize_object_with_three_calls_103a0e62
+	.SECTION	FP_105648b8, CONST, LOCATE=0x105648b8
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_105648c0, CONST, LOCATE=0x105648c0
+	.DATA.L	_invoke_virtual_slot_14_1039fdf8
+	.SECTION	FP_10564a00, CONST, LOCATE=0x10564a00
+	.DATA.L	_dispatch_mode_change_event_103a2d76
+	.SECTION	FP_10564a08, CONST, LOCATE=0x10564a08
+	.DATA.L	_send_virtual_event_if_flag_clear
+	.SECTION	FP_10564a10, CONST, LOCATE=0x10564a10
+	.DATA.L	_instantiate_and_link_object_tree_103a1436
 	.SECTION	FP_10564a18, CONST, LOCATE=0x10564a18
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10564a20, CONST, LOCATE=0x10564a20
+	.DATA.L	_post_input_event
+	.SECTION	FP_10564a28, CONST, LOCATE=0x10564a28
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10564a30, CONST, LOCATE=0x10564a30
+	.DATA.L	_initialize_exposure_state
+	.SECTION	FP_10564a38, CONST, LOCATE=0x10564a38
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_10564a40, CONST, LOCATE=0x10564a40
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_10564a50, CONST, LOCATE=0x10564a50
+	.DATA.L	_call_two_helpers_and_return_zero
+	.SECTION	FP_10564a58, CONST, LOCATE=0x10564a58
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_10564a60, CONST, LOCATE=0x10564a60
+	.DATA.L	_invoke_virtual_slot_if_flag_clear
+	.SECTION	FP_10564cb4, CONST, LOCATE=0x10564cb4
+	.DATA.L	_dispatch_event_to_object_103a4926
+	.SECTION	FP_10564cbc, CONST, LOCATE=0x10564cbc
+	.DATA.L	_invoke_virtual_slot_14_if_flags_clear
+	.SECTION	FP_10564cc4, CONST, LOCATE=0x10564cc4
+	.DATA.L	_build_object_tree_from_ids_103a4394
 	.SECTION	FP_10564ccc, CONST, LOCATE=0x10564ccc
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10564cd4, CONST, LOCATE=0x10564cd4
+	.DATA.L	_post_input_event
+	.SECTION	FP_10564cdc, CONST, LOCATE=0x10564cdc
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10564ce4, CONST, LOCATE=0x10564ce4
+	.DATA.L	_init_object_with_timer_and_vcalls_103a47f4
+	.SECTION	FP_10564cec, CONST, LOCATE=0x10564cec
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_10564cf4, CONST, LOCATE=0x10564cf4
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_10564cfc, CONST, LOCATE=0x10564cfc
+	.DATA.L	_invoke_virtual_method_on_subobject_103a4bdc
+	.SECTION	FP_10564d04, CONST, LOCATE=0x10564d04
+	.DATA.L	_clear_flag_and_invoke_virtual_103a48e2
+	.SECTION	FP_10564d0c, CONST, LOCATE=0x10564d0c
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_10564d14, CONST, LOCATE=0x10564d14
+	.DATA.L	_dispatch_event_on_state_match
+	.SECTION	FP_10564ec4, CONST, LOCATE=0x10564ec4
+	.DATA.L	_idle_screen_key_dispatch
 	.SECTION	FP_10564edc, CONST, LOCATE=0x10564edc
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10564ee4, CONST, LOCATE=0x10564ee4
+	.DATA.L	_post_input_event
+	.SECTION	FP_10564eec, CONST, LOCATE=0x10564eec
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
 	.SECTION	FP_10564ef4, CONST, LOCATE=0x10564ef4
 	.DATA.L	_dispatch_object_teardown_103a5702
+	.SECTION	FP_10564efc, CONST, LOCATE=0x10564efc
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_10564f04, CONST, LOCATE=0x10564f04
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_10564f14, CONST, LOCATE=0x10564f14
+	.DATA.L	_clear_struct_field_at_offset_8
+	.SECTION	FP_10564f1c, CONST, LOCATE=0x10564f1c
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_10564f24, CONST, LOCATE=0x10564f24
+	.DATA.L	_invoke_virtual_slot_14_103a57ca
+	.SECTION	FP_10565064, CONST, LOCATE=0x10565064
+	.DATA.L	_call_helper_on_state_five
+	.SECTION	FP_10565074, CONST, LOCATE=0x10565074
+	.DATA.L	_dispatch_mode_change_event_103a6390
+	.SECTION	FP_1056507c, CONST, LOCATE=0x1056507c
+	.DATA.L	_register_menu_item_for_state
+	.SECTION	FP_10565084, CONST, LOCATE=0x10565084
+	.DATA.L	_init_struct_with_subobject_pool
 	.SECTION	FP_1056508c, CONST, LOCATE=0x1056508c
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10565094, CONST, LOCATE=0x10565094
+	.DATA.L	_post_input_event
+	.SECTION	FP_1056509c, CONST, LOCATE=0x1056509c
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_105650a4, CONST, LOCATE=0x105650a4
+	.DATA.L	_init_timer_object_with_flags
+	.SECTION	FP_105650ac, CONST, LOCATE=0x105650ac
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_105650b4, CONST, LOCATE=0x105650b4
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_105650c4, CONST, LOCATE=0x105650c4
+	.DATA.L	_init_struct_and_call_helper_103a6c5e
+	.SECTION	FP_105650cc, CONST, LOCATE=0x105650cc
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_105650d4, CONST, LOCATE=0x105650d4
+	.DATA.L	_invoke_virtual_slot_14_103a6b32
+	.SECTION	FP_1056549c, CONST, LOCATE=0x1056549c
+	.DATA.L	_dispatch_event_to_object_103a98f2
+	.SECTION	FP_105654a4, CONST, LOCATE=0x105654a4
+	.DATA.L	_invoke_virtual_slot_14_if_param_2_is_26
+	.SECTION	FP_105654ac, CONST, LOCATE=0x105654ac
+	.DATA.L	_init_object_graph_with_links
 	.SECTION	FP_105654b4, CONST, LOCATE=0x105654b4
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_105654bc, CONST, LOCATE=0x105654bc
+	.DATA.L	_post_input_event
+	.SECTION	FP_105654c4, CONST, LOCATE=0x105654c4
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_105654cc, CONST, LOCATE=0x105654cc
+	.DATA.L	_initialize_menu_item_state
+	.SECTION	FP_105654d4, CONST, LOCATE=0x105654d4
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_105654dc, CONST, LOCATE=0x105654dc
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_105654ec, CONST, LOCATE=0x105654ec
+	.DATA.L	_invoke_virtual_slot_two_103a98b0
+	.SECTION	FP_105654f4, CONST, LOCATE=0x105654f4
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_105654fc, CONST, LOCATE=0x105654fc
+	.DATA.L	_invoke_virtual_slot_14_103a99fc
+	.SECTION	FP_105657a4, CONST, LOCATE=0x105657a4
+	.DATA.L	_dispatch_event_by_type_103abf16
+	.SECTION	FP_105657ac, CONST, LOCATE=0x105657ac
+	.DATA.L	_invoke_virtual_slot_14_on_event_103abfda
+	.SECTION	FP_105657b4, CONST, LOCATE=0x105657b4
+	.DATA.L	_build_object_tree_from_type_ids
 	.SECTION	FP_105657bc, CONST, LOCATE=0x105657bc
 	.DATA.L	_call_two_initializers_on_struct
+	.SECTION	FP_105657c4, CONST, LOCATE=0x105657c4
+	.DATA.L	_post_input_event
+	.SECTION	FP_105657cc, CONST, LOCATE=0x105657cc
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_105657d4, CONST, LOCATE=0x105657d4
+	.DATA.L	_initialize_menu_item_context_103abd22
+	.SECTION	FP_105657dc, CONST, LOCATE=0x105657dc
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_105657e4, CONST, LOCATE=0x105657e4
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_105657f4, CONST, LOCATE=0x105657f4
+	.DATA.L	_initialize_object_with_four_calls
+	.SECTION	FP_105657fc, CONST, LOCATE=0x105657fc
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_10565804, CONST, LOCATE=0x10565804
+	.DATA.L	_invoke_virtual_slot_14_103abfb8
+	.SECTION	FP_1056580c, CONST, LOCATE=0x1056580c
+	.DATA.L	_invoke_virtual_slot_two_103ac16a
+	.SECTION	FP_1056581c, CONST, LOCATE=0x1056581c
+	.DATA.L	_cls_10565770_delete
+	.SECTION	FP_10565824, CONST, LOCATE=0x10565824
+	.DATA.L	_invoke_virtual_slot_two_103ac16a
+	.SECTION	FP_10565d3c, CONST, LOCATE=0x10565d3c
+	.DATA.L	_dispatch_mode_change_event_103b0252
+	.SECTION	FP_10565d44, CONST, LOCATE=0x10565d44
+	.DATA.L	_invoke_virtual_slot_14_on_event_103b0392
+	.SECTION	FP_10565d4c, CONST, LOCATE=0x10565d4c
+	.DATA.L	_build_object_tree_from_ids_103adb80
 	.SECTION	FP_10565d54, CONST, LOCATE=0x10565d54
 	.DATA.L	_call_single_helper_103adb72
+	.SECTION	FP_10565d5c, CONST, LOCATE=0x10565d5c
+	.DATA.L	_post_input_event
+	.SECTION	FP_10565d64, CONST, LOCATE=0x10565d64
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10565d6c, CONST, LOCATE=0x10565d6c
+	.DATA.L	_initialize_object_with_subsystem_hooks
+	.SECTION	FP_10565d74, CONST, LOCATE=0x10565d74
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_10565d7c, CONST, LOCATE=0x10565d7c
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_10565d8c, CONST, LOCATE=0x10565d8c
+	.DATA.L	_init_struct_at_offset_eight
+	.SECTION	FP_10565d94, CONST, LOCATE=0x10565d94
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_10565d9c, CONST, LOCATE=0x10565d9c
+	.DATA.L	_invoke_virtual_slot_14_103b0370
+	.SECTION	FP_10565da4, CONST, LOCATE=0x10565da4
+	.DATA.L	_invoke_virtual_slot_two_103b03ce
+	.SECTION	FP_10565db4, CONST, LOCATE=0x10565db4
+	.DATA.L	_cls_10565d08_delete
+	.SECTION	FP_10565dbc, CONST, LOCATE=0x10565dbc
+	.DATA.L	_invoke_virtual_slot_two_103b03ce
+	.SECTION	FP_10566494, CONST, LOCATE=0x10566494
+	.DATA.L	_dispatch_event_to_handler_103b3e88
+	.SECTION	FP_105664ac, CONST, LOCATE=0x105664ac
+	.DATA.L	_dispatch_event_by_type_103b3f44
+	.SECTION	FP_105664b4, CONST, LOCATE=0x105664b4
+	.DATA.L	_set_flag_and_invoke_virtual_slot_103b405c
+	.SECTION	FP_105664bc, CONST, LOCATE=0x105664bc
+	.DATA.L	_init_object_hierarchy_from_pool
 	.SECTION	FP_105664c4, CONST, LOCATE=0x105664c4
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_105664cc, CONST, LOCATE=0x105664cc
+	.DATA.L	_post_input_event
+	.SECTION	FP_105664d4, CONST, LOCATE=0x105664d4
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_105664dc, CONST, LOCATE=0x105664dc
+	.DATA.L	_initialize_object_with_virtual_call_103b3c76
+	.SECTION	FP_105664e4, CONST, LOCATE=0x105664e4
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_105664ec, CONST, LOCATE=0x105664ec
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_105664fc, CONST, LOCATE=0x105664fc
+	.DATA.L	_call_three_init_helpers_103b3d7a
+	.SECTION	FP_10566504, CONST, LOCATE=0x10566504
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_1056650c, CONST, LOCATE=0x1056650c
+	.DATA.L	_invoke_virtual_slot_14_1039fdf8
+	.SECTION	FP_10566758, CONST, LOCATE=0x10566758
+	.DATA.L	_dispatch_event_with_state_flag
+	.SECTION	FP_10566760, CONST, LOCATE=0x10566760
+	.DATA.L	_dispatch_event_if_flag_clear_103b68e6
+	.SECTION	FP_10566768, CONST, LOCATE=0x10566768
+	.DATA.L	_instantiate_object_graph
 	.SECTION	FP_10566770, CONST, LOCATE=0x10566770
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10566778, CONST, LOCATE=0x10566778
+	.DATA.L	_post_input_event
+	.SECTION	FP_10566780, CONST, LOCATE=0x10566780
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10566788, CONST, LOCATE=0x10566788
+	.DATA.L	_initialize_ui_menu_item
+	.SECTION	FP_10566790, CONST, LOCATE=0x10566790
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_10566798, CONST, LOCATE=0x10566798
+	.DATA.L	_call_single_helper_103b692e
+	.SECTION	FP_105667a8, CONST, LOCATE=0x105667a8
+	.DATA.L	_init_object_and_call_helpers
+	.SECTION	FP_105667b0, CONST, LOCATE=0x105667b0
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_105667b8, CONST, LOCATE=0x105667b8
+	.DATA.L	_invoke_virtual_slot_14_1039fdf8
+	.SECTION	FP_105667c0, CONST, LOCATE=0x105667c0
+	.DATA.L	_clear_flag_and_invoke_virtual_103b7586
+	.SECTION	FP_105667d0, CONST, LOCATE=0x105667d0
+	.DATA.L	_cls_10566724_delete
+	.SECTION	FP_105667d8, CONST, LOCATE=0x105667d8
+	.DATA.L	_clear_flag_and_invoke_virtual_103b7586
+	.SECTION	FP_1056acc0, CONST, LOCATE=0x1056acc0
+	.DATA.L	_dispatch_mode_event_by_state
+	.SECTION	FP_1056acc8, CONST, LOCATE=0x1056acc8
+	.DATA.L	_dispatch_state_event_by_id_103b84ce
+	.SECTION	FP_1056acd0, CONST, LOCATE=0x1056acd0
+	.DATA.L	_build_object_tree_with_18_nodes
 	.SECTION	FP_1056acd8, CONST, LOCATE=0x1056acd8
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_1056ace0, CONST, LOCATE=0x1056ace0
+	.DATA.L	_post_input_event
+	.SECTION	FP_1056ace8, CONST, LOCATE=0x1056ace8
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_1056acf0, CONST, LOCATE=0x1056acf0
+	.DATA.L	_configure_timer_event_handler
+	.SECTION	FP_1056acf8, CONST, LOCATE=0x1056acf8
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_1056ad00, CONST, LOCATE=0x1056ad00
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_1056ad08, CONST, LOCATE=0x1056ad08
+	.DATA.L	_check_state_and_dispatch_event
+	.SECTION	FP_1056ad10, CONST, LOCATE=0x1056ad10
+	.DATA.L	_call_single_helper_103b7eb8
+	.SECTION	FP_1056ad18, CONST, LOCATE=0x1056ad18
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_1056ad20, CONST, LOCATE=0x1056ad20
+	.DATA.L	_dispatch_mode_change_event_103b8432
+	.SECTION	FP_1056b170, CONST, LOCATE=0x1056b170
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1056b178, CONST, LOCATE=0x1056b178
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_1056b180, CONST, LOCATE=0x1056b180
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1056b188, CONST, LOCATE=0x1056b188
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_1056b190, CONST, LOCATE=0x1056b190
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1056b198, CONST, LOCATE=0x1056b198
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1056b1a0, CONST, LOCATE=0x1056b1a0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1056b1a8, CONST, LOCATE=0x1056b1a8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1056b1b8, CONST, LOCATE=0x1056b1b8
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_1056b1d8, CONST, LOCATE=0x1056b1d8
+	.DATA.L	_create_and_register_ten_objects
+	.SECTION	FP_1056b1e8, CONST, LOCATE=0x1056b1e8
+	.DATA.L	_cls_1056b154_delete
+	.SECTION	FP_1056b1f0, CONST, LOCATE=0x1056b1f0
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1056b1f8, CONST, LOCATE=0x1056b1f8
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1056b200, CONST, LOCATE=0x1056b200
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1056b210, CONST, LOCATE=0x1056b210
+	.DATA.L	_cls_1056b154_delete
+	.SECTION	FP_1056b220, CONST, LOCATE=0x1056b220
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10594c88, CONST, LOCATE=0x10594c88
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_10594c98, CONST, LOCATE=0x10594c98
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_10594ca8, CONST, LOCATE=0x10594ca8
+	.DATA.L	_screen_launch_by_id
+	.SECTION	FP_10594cb0, CONST, LOCATE=0x10594cb0
+	.DATA.L	_release_object_and_clear_slot
+	.SECTION	FP_10594cb8, CONST, LOCATE=0x10594cb8
+	.DATA.L	_process_mode_transition_event_103b8ea8
+	.SECTION	FP_10594cc0, CONST, LOCATE=0x10594cc0
+	.DATA.L	_invoke_virtual_slot_8_103b915a
+	.SECTION	FP_10594cc8, CONST, LOCATE=0x10594cc8
+	.DATA.L	_invoke_virtual_then_set_flag_103b90ee
+	.SECTION	FP_10594cd0, CONST, LOCATE=0x10594cd0
+	.DATA.L	_invoke_virtual_then_set_flag_103b9124
+	.SECTION	FP_10594cd8, CONST, LOCATE=0x10594cd8
+	.DATA.L	_dispatch_virtual_method_on_subobject_103b9334
+	.SECTION	FP_10594ce0, CONST, LOCATE=0x10594ce0
+	.DATA.L	_process_event_with_state_check
+	.SECTION	FP_10594ce8, CONST, LOCATE=0x10594ce8
+	.DATA.L	_process_event_with_setting_check
+	.SECTION	FP_10594d00, CONST, LOCATE=0x10594d00
+	.DATA.L	_set_flag_at_offset_0x48_103b8aa8
+	.SECTION	FP_10594d20, CONST, LOCATE=0x10594d20
+	.DATA.L	_select_value_by_flag_and_call
+	.SECTION	FP_10594d30, CONST, LOCATE=0x10594d30
+	.DATA.L	_cls_10594c54_delete
+	.SECTION	FP_10594d50, CONST, LOCATE=0x10594d50
+	.DATA.L	_cls_10594c54_delete
+	.SECTION	FP_10594d58, CONST, LOCATE=0x10594d58
+	.DATA.L	_set_flag_at_offset_0x48_103b8aa8
+	.SECTION	FP_10594d80, CONST, LOCATE=0x10594d80
+	.DATA.L	_cls_10594c54_delete
+	.SECTION	FP_10594d88, CONST, LOCATE=0x10594d88
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_10594d98, CONST, LOCATE=0x10594d98
+	.DATA.L	_cls_10594c54_delete
+	.SECTION	FP_10594da8, CONST, LOCATE=0x10594da8
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_10594db8, CONST, LOCATE=0x10594db8
+	.DATA.L	_cls_10594c54_delete
+	.SECTION	FP_10594dc0, CONST, LOCATE=0x10594dc0
+	.DATA.L	_invoke_virtual_slot_8_103b915a
+	.SECTION	FP_10594dc8, CONST, LOCATE=0x10594dc8
+	.DATA.L	_invoke_virtual_then_set_flag_103b90ee
+	.SECTION	FP_10594dd0, CONST, LOCATE=0x10594dd0
+	.DATA.L	_invoke_virtual_then_set_flag_103b9124
+	.SECTION	FP_10594dd8, CONST, LOCATE=0x10594dd8
+	.DATA.L	_dispatch_virtual_method_on_subobject_103b9334
+	.SECTION	FP_10594de0, CONST, LOCATE=0x10594de0
+	.DATA.L	_process_event_with_state_check
+	.SECTION	FP_10594de8, CONST, LOCATE=0x10594de8
+	.DATA.L	_process_event_with_setting_check
+	.SECTION	FP_10594df8, CONST, LOCATE=0x10594df8
+	.DATA.L	_cls_10594c54_delete
+	.SECTION	FP_10594e00, CONST, LOCATE=0x10594e00
+	.DATA.L	_select_value_by_flag_and_call
+	.SECTION	FP_10594ee4, CONST, LOCATE=0x10594ee4
+	.DATA.L	_dispatch_mode_transition_103bcbca
+	.SECTION	FP_10594ef4, CONST, LOCATE=0x10594ef4
+	.DATA.L	_dispatch_key_event
+	.SECTION	FP_10594efc, CONST, LOCATE=0x10594efc
+	.DATA.L	_handle_ui_event_by_id_103bd014
+	.SECTION	FP_10594f0c, CONST, LOCATE=0x10594f0c
+	.DATA.L	_cls_10594e70_delete
+	.SECTION	FP_10594f14, CONST, LOCATE=0x10594f14
+	.DATA.L	_handle_ui_event_by_id_103bd014
+	.SECTION	FP_10595000, CONST, LOCATE=0x10595000
+	.DATA.L	_dispatch_mode_transition_103c0586
+	.SECTION	FP_10595010, CONST, LOCATE=0x10595010
+	.DATA.L	_handle_mode_change_event_103c07de
+	.SECTION	FP_10595018, CONST, LOCATE=0x10595018
+	.DATA.L	_handle_ui_event_by_id_103c08e8
+	.SECTION	FP_10595028, CONST, LOCATE=0x10595028
+	.DATA.L	_cls_10594f8c_delete
+	.SECTION	FP_10595030, CONST, LOCATE=0x10595030
+	.DATA.L	_handle_ui_event_by_id_103c08e8
+	.SECTION	FP_1059588c, CONST, LOCATE=0x1059588c
+	.DATA.L	_dispatch_mode_transition_103c8c3a
+	.SECTION	FP_105958a4, CONST, LOCATE=0x105958a4
+	.DATA.L	_register_menu_item_if_enabled_103c8ed4
+	.SECTION	FP_105958b4, CONST, LOCATE=0x105958b4
+	.DATA.L	_cls_10595818_delete
+	.SECTION	FP_105958bc, CONST, LOCATE=0x105958bc
+	.DATA.L	_register_menu_item_if_enabled_103c8ed4
+	.SECTION	FP_1059595c, CONST, LOCATE=0x1059595c
+	.DATA.L	_dispatch_mode_transition_event_103cb96c
+	.SECTION	FP_1059596c, CONST, LOCATE=0x1059596c
+	.DATA.L	_apply_setting_change_by_id
+	.SECTION	FP_10595a24, CONST, LOCATE=0x10595a24
+	.DATA.L	_dispatch_mode_transition_103cc674
+	.SECTION	FP_10595a3c, CONST, LOCATE=0x10595a3c
+	.DATA.L	_dispatch_virtual_method_on_flag_clear
+	.SECTION	FP_10595a4c, CONST, LOCATE=0x10595a4c
+	.DATA.L	_cls_105959b0_delete
+	.SECTION	FP_10595a54, CONST, LOCATE=0x10595a54
+	.DATA.L	_dispatch_virtual_method_on_flag_clear
+	.SECTION	FP_10595ee8, CONST, LOCATE=0x10595ee8
+	.DATA.L	_set_mode_and_timeout_value_103d0770
+	.SECTION	FP_10595ef8, CONST, LOCATE=0x10595ef8
+	.DATA.L	_update_setting_0x9d_on_event
+	.SECTION	FP_105965e0, CONST, LOCATE=0x105965e0
+	.DATA.L	_set_state_and_timeout_value
+	.SECTION	FP_105965f0, CONST, LOCATE=0x105965f0
+	.DATA.L	_dispatch_state_update_by_id
+	.SECTION	FP_10596e38, CONST, LOCATE=0x10596e38
+	.DATA.L	_set_mode_and_timeout_value_103e2f52
+	.SECTION	FP_10596e48, CONST, LOCATE=0x10596e48
+	.DATA.L	_update_object_field_and_dispatch
+	.SECTION	FP_10596ff0, CONST, LOCATE=0x10596ff0
+	.DATA.L	_set_mode_and_update_byte
+	.SECTION	FP_10597008, CONST, LOCATE=0x10597008
+	.DATA.L	_dispatch_timer_event_handler
+	.SECTION	FP_10597010, CONST, LOCATE=0x10597010
+	.DATA.L	_free_object_at_offset_0x4c
+	.SECTION	FP_10597020, CONST, LOCATE=0x10597020
+	.DATA.L	_cls_10596f7c_delete
+	.SECTION	FP_10597028, CONST, LOCATE=0x10597028
+	.DATA.L	_dispatch_timer_event_handler
+	.SECTION	FP_10597038, CONST, LOCATE=0x10597038
+	.DATA.L	_cls_10596f7c_delete
+	.SECTION	FP_10597040, CONST, LOCATE=0x10597040
+	.DATA.L	_free_object_at_offset_0x4c
+	.SECTION	FP_10597288, CONST, LOCATE=0x10597288
+	.DATA.L	_set_mode_and_timeout_103e6f44
+	.SECTION	FP_10597298, CONST, LOCATE=0x10597298
+	.DATA.L	_update_setting_and_persist
+	.SECTION	FP_10597820, CONST, LOCATE=0x10597820
+	.DATA.L	_set_mode_and_timeout_103ea0ba
+	.SECTION	FP_10597830, CONST, LOCATE=0x10597830
+	.DATA.L	_update_setting_and_apply
+	.SECTION	FP_10598554, CONST, LOCATE=0x10598554
+	.DATA.L	_ui_post_input
+	.SECTION	FP_1059855c, CONST, LOCATE=0x1059855c
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_10598564, CONST, LOCATE=0x10598564
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_1059856c, CONST, LOCATE=0x1059856c
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_10598574, CONST, LOCATE=0x10598574
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_1059857c, CONST, LOCATE=0x1059857c
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_10598584, CONST, LOCATE=0x10598584
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1059858c, CONST, LOCATE=0x1059858c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_1059859c, CONST, LOCATE=0x1059859c
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_105985a4, CONST, LOCATE=0x105985a4
+	.DATA.L	_compute_and_send_two_point_offsets_10403366
+	.SECTION	FP_105985ac, CONST, LOCATE=0x105985ac
+	.DATA.L	_copy_buffer_and_dispatch_event_10404858
+	.SECTION	FP_105985bc, CONST, LOCATE=0x105985bc
+	.DATA.L	_create_and_register_object_set
+	.SECTION	FP_105985cc, CONST, LOCATE=0x105985cc
+	.DATA.L	_cls_10598538_delete
+	.SECTION	FP_105985d4, CONST, LOCATE=0x105985d4
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105985dc, CONST, LOCATE=0x105985dc
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105985e4, CONST, LOCATE=0x105985e4
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105985f4, CONST, LOCATE=0x105985f4
+	.DATA.L	_cls_10598538_delete
+	.SECTION	FP_10598604, CONST, LOCATE=0x10598604
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10599308, CONST, LOCATE=0x10599308
+	.DATA.L	_dispatch_exposure_mode_change
+	.SECTION	FP_10599310, CONST, LOCATE=0x10599310
+	.DATA.L	_invoke_virtual_slot_14_if_flag_clear
+	.SECTION	FP_10599318, CONST, LOCATE=0x10599318
+	.DATA.L	_init_object_with_many_subobjects_10406802
 	.SECTION	FP_10599320, CONST, LOCATE=0x10599320
 	.DATA.L	_init_subobject_at_offset_8
+	.SECTION	FP_10599328, CONST, LOCATE=0x10599328
+	.DATA.L	_post_input_event
+	.SECTION	FP_10599330, CONST, LOCATE=0x10599330
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_10599338, CONST, LOCATE=0x10599338
+	.DATA.L	_initialize_object_with_flags
+	.SECTION	FP_10599340, CONST, LOCATE=0x10599340
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_10599348, CONST, LOCATE=0x10599348
+	.DATA.L	_call_single_helper_104075e0
+	.SECTION	FP_10599358, CONST, LOCATE=0x10599358
+	.DATA.L	_clear_byte_and_call_two_helpers
+	.SECTION	FP_10599360, CONST, LOCATE=0x10599360
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_10599368, CONST, LOCATE=0x10599368
+	.DATA.L	_dispatch_event_by_state_byte
+	.SECTION	FP_10599370, CONST, LOCATE=0x10599370
+	.DATA.L	_clear_flag_and_invoke_virtual_10408604
+	.SECTION	FP_10599380, CONST, LOCATE=0x10599380
+	.DATA.L	_cls_105992d4_delete
+	.SECTION	FP_10599388, CONST, LOCATE=0x10599388
+	.DATA.L	_clear_flag_and_invoke_virtual_10408604
+	.SECTION	FP_1059979c, CONST, LOCATE=0x1059979c
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105997a4, CONST, LOCATE=0x105997a4
+	.DATA.L	_dispatch_event_to_object_10492252
+	.SECTION	FP_105997ac, CONST, LOCATE=0x105997ac
+	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105997b4, CONST, LOCATE=0x105997b4
+	.DATA.L	_reset_flag_and_sync_ui
+	.SECTION	FP_105997bc, CONST, LOCATE=0x105997bc
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105997c4, CONST, LOCATE=0x105997c4
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105997cc, CONST, LOCATE=0x105997cc
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105997d4, CONST, LOCATE=0x105997d4
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105997e4, CONST, LOCATE=0x105997e4
+	.DATA.L	_invoke_virtual_if_flag_set_1038e782
+	.SECTION	FP_105997f4, CONST, LOCATE=0x105997f4
+	.DATA.L	_copy_twelve_words_and_dispatch
+	.SECTION	FP_105997fc, CONST, LOCATE=0x105997fc
+	.DATA.L	_toggle_two_menu_items_10408eb0
+	.SECTION	FP_10599804, CONST, LOCATE=0x10599804
+	.DATA.L	_init_event_queue_with_18_slots
+	.SECTION	FP_10599814, CONST, LOCATE=0x10599814
+	.DATA.L	_cls_10599780_delete
+	.SECTION	FP_1059981c, CONST, LOCATE=0x1059981c
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_10599824, CONST, LOCATE=0x10599824
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_1059982c, CONST, LOCATE=0x1059982c
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_1059983c, CONST, LOCATE=0x1059983c
+	.DATA.L	_cls_10599780_delete
+	.SECTION	FP_1059984c, CONST, LOCATE=0x1059984c
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10599b40, CONST, LOCATE=0x10599b40
+	.DATA.L	_cls_10599b14_delete
+	.SECTION	FP_10599b48, CONST, LOCATE=0x10599b48
+	.DATA.L	_poll_flag_and_dispatch_1040ac98
+	.SECTION	FP_10599c68, CONST, LOCATE=0x10599c68
+	.DATA.L	_update_sram_flag_from_status
+	.SECTION	FP_10599c70, CONST, LOCATE=0x10599c70
+	.DATA.L	_deactivate_object_via_virtual_call
+	.SECTION	FP_10599c78, CONST, LOCATE=0x10599c78
+	.DATA.L	_call_helper_and_clear_offset_0x14
+	.SECTION	FP_1059a3e8, CONST, LOCATE=0x1059a3e8
+	.DATA.L	_dispatch_event_by_type_1040dbbe
+	.SECTION	FP_1059a3f8, CONST, LOCATE=0x1059a3f8
+	.DATA.L	_init_nested_object_tree
 	.SECTION	FP_1059a400, CONST, LOCATE=0x1059a400
 	.DATA.L	_init_object_with_two_helpers_1040c89a
+	.SECTION	FP_1059a408, CONST, LOCATE=0x1059a408
+	.DATA.L	_post_input_event
+	.SECTION	FP_1059a410, CONST, LOCATE=0x1059a410
+	.DATA.L	_call_helper_with_offset_pointer_1039fcea
+	.SECTION	FP_1059a418, CONST, LOCATE=0x1059a418
+	.DATA.L	_init_object_and_schedule_timer
+	.SECTION	FP_1059a420, CONST, LOCATE=0x1059a420
+	.DATA.L	_call_helper_with_offset_pointer_1039fd48
+	.SECTION	FP_1059a428, CONST, LOCATE=0x1059a428
+	.DATA.L	_invoke_virtual_slot_two_1039fd58
+	.SECTION	FP_1059a438, CONST, LOCATE=0x1059a438
+	.DATA.L	_call_two_helpers_on_object_1040db9a
+	.SECTION	FP_1059a440, CONST, LOCATE=0x1059a440
+	.DATA.L	_call_helper_with_offset_eight_1039fd9e
+	.SECTION	FP_1059a448, CONST, LOCATE=0x1059a448
+	.DATA.L	_invoke_virtual_slot_14_1040dc4c
+	.SECTION	FP_1059a450, CONST, LOCATE=0x1059a450
+	.DATA.L	_invoke_virtual_slot_two_1040dc6e
+	.SECTION	FP_1059a460, CONST, LOCATE=0x1059a460
+	.DATA.L	_cls_1059a3b4_delete
+	.SECTION	FP_1059a468, CONST, LOCATE=0x1059a468
+	.DATA.L	_invoke_virtual_slot_two_1040dc6e
+	.SECTION	FP_1059be44, CONST, LOCATE=0x1059be44
+	.DATA.L	_cls_1059bcc8_delete
+	.SECTION	FP_1059be4c, CONST, LOCATE=0x1059be4c
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_1059be54, CONST, LOCATE=0x1059be54
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059be6c, CONST, LOCATE=0x1059be6c
+	.DATA.L	_free_object_if_flag_set_1040f668
+	.SECTION	FP_1059befc, CONST, LOCATE=0x1059befc
+	.DATA.L	_set_mode_config_flags
+	.SECTION	FP_1059bf04, CONST, LOCATE=0x1059bf04
+	.DATA.L	_manage_object_state_transition
+	.SECTION	FP_1059bf0c, CONST, LOCATE=0x1059bf0c
+	.DATA.L	_store_six_values_and_notify
+	.SECTION	FP_1059bf14, CONST, LOCATE=0x1059bf14
+	.DATA.L	_store_and_notify_seven_values
+	.SECTION	FP_1059bf54, CONST, LOCATE=0x1059bf54
+	.DATA.L	_read_four_values_via_helper_10410730
+	.SECTION	FP_1059bf5c, CONST, LOCATE=0x1059bf5c
+	.DATA.L	_read_four_values_via_helper_104107e2
 	.SECTION	FP_1059bf6c, CONST, LOCATE=0x1059bf6c
 	.DATA.L	_measure_and_calibrate_sensor_timing
 	.SECTION	FP_1059bf8c, CONST, LOCATE=0x1059bf8c
 	.DATA.L	_write_low_nibble_and_call_helper
+	.SECTION	FP_1059bfc4, CONST, LOCATE=0x1059bfc4
+	.DATA.L	_dispatch_object_state_change_10410c0e
+	.SECTION	FP_1059bfd4, CONST, LOCATE=0x1059bfd4
+	.DATA.L	_call_helper_and_read_offset_30
+	.SECTION	FP_1059bfe4, CONST, LOCATE=0x1059bfe4
+	.DATA.L	_handle_event_0x2e
+	.SECTION	FP_1059bff4, CONST, LOCATE=0x1059bff4
+	.DATA.L	_cls_1059be70_delete
+	.SECTION	FP_1059bffc, CONST, LOCATE=0x1059bffc
+	.DATA.L	_handle_event_0x2e
+	.SECTION	FP_1059c004, CONST, LOCATE=0x1059c004
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059c140, CONST, LOCATE=0x1059c140
+	.DATA.L	_poll_input_and_update_state
+	.SECTION	FP_1059c148, CONST, LOCATE=0x1059c148
+	.DATA.L	_check_status_flag_condition
+	.SECTION	FP_1059c150, CONST, LOCATE=0x1059c150
+	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_1059c158, CONST, LOCATE=0x1059c158
 	.DATA.L	_empty_noop_function_104139c4
+	.SECTION	FP_1059c160, CONST, LOCATE=0x1059c160
+	.DATA.L	_call_helper_with_flag_one_104139c6
+	.SECTION	FP_1059c170, CONST, LOCATE=0x1059c170
+	.DATA.L	_run_mode_event_loop
+	.SECTION	FP_1059c1b0, CONST, LOCATE=0x1059c1b0
+	.DATA.L	_dispatch_event_by_id_104130aa
+	.SECTION	FP_1059c1c0, CONST, LOCATE=0x1059c1c0
+	.DATA.L	_mode_nav_request
+	.SECTION	FP_1059c1c8, CONST, LOCATE=0x1059c1c8
+	.DATA.L	_set_flag_and_init_object
+	.SECTION	FP_1059c1d8, CONST, LOCATE=0x1059c1d8
+	.DATA.L	_cls_1059c10c_delete
 	.SECTION	FP_1059c1e8, CONST, LOCATE=0x1059c1e8
 	.DATA.L	_mode_nav_request
+	.SECTION	FP_1059c1f8, CONST, LOCATE=0x1059c1f8
+	.DATA.L	_cls_1059c10c_delete
+	.SECTION	FP_1059c200, CONST, LOCATE=0x1059c200
+	.DATA.L	_set_flag_and_init_object
+	.SECTION	FP_1059c228, CONST, LOCATE=0x1059c228
+	.DATA.L	_cls_1059c10c_delete
 	.SECTION	FP_1059c230, CONST, LOCATE=0x1059c230
 	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_1059c240, CONST, LOCATE=0x1059c240
+	.DATA.L	_cls_1059c10c_delete
+	.SECTION	FP_1059c250, CONST, LOCATE=0x1059c250
+	.DATA.L	_poll_input_and_update_state
+	.SECTION	FP_1059c260, CONST, LOCATE=0x1059c260
+	.DATA.L	_cls_1059c10c_delete
+	.SECTION	FP_1059c2a0, CONST, LOCATE=0x1059c2a0
+	.DATA.L	_cls_1059c10c_delete
 	.SECTION	FP_1059c2a8, CONST, LOCATE=0x1059c2a8
 	.DATA.L	_dispatch_event_by_id_104130aa
+	.SECTION	FP_1059c2b8, CONST, LOCATE=0x1059c2b8
+	.DATA.L	_cls_1059c10c_delete
+	.SECTION	FP_1059c2c8, CONST, LOCATE=0x1059c2c8
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059c450, CONST, LOCATE=0x1059c450
+	.DATA.L	_cls_1059c2d4_delete
+	.SECTION	FP_1059c458, CONST, LOCATE=0x1059c458
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_1059c460, CONST, LOCATE=0x1059c460
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059c478, CONST, LOCATE=0x1059c478
+	.DATA.L	_free_object_if_flag_set_1041a7d8
+	.SECTION	FP_1059c488, CONST, LOCATE=0x1059c488
+	.DATA.L	_store_vtable_and_free_if_flagged_1041a7fa
+	.SECTION	FP_1059c934, CONST, LOCATE=0x1059c934
+	.DATA.L	_cls_1059c7b8_delete
+	.SECTION	FP_1059c93c, CONST, LOCATE=0x1059c93c
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_1059c944, CONST, LOCATE=0x1059c944
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059c95c, CONST, LOCATE=0x1059c95c
+	.DATA.L	_free_object_if_flag_set_1041a9ec
+	.SECTION	FP_1059c96c, CONST, LOCATE=0x1059c96c
+	.DATA.L	_store_vtable_and_free_if_flagged_1041aa0e
+	.SECTION	FP_1059cc2c, CONST, LOCATE=0x1059cc2c
+	.DATA.L	_handle_object_event_flags
+	.SECTION	FP_1059cc34, CONST, LOCATE=0x1059cc34
+	.DATA.L	_store_value_and_set_flag_1041b06c
+	.SECTION	FP_1059cc3c, CONST, LOCATE=0x1059cc3c
+	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.SECTION	FP_1059cc44, CONST, LOCATE=0x1059cc44
+	.DATA.L	_store_value_and_set_flag_1041b444
+	.SECTION	FP_1059cc84, CONST, LOCATE=0x1059cc84
+	.DATA.L	_dispatch_sequential_state_transitions
+	.SECTION	FP_1059ccec, CONST, LOCATE=0x1059ccec
+	.DATA.L	_cls_1059cbf0_delete
+	.SECTION	FP_1059ccfc, CONST, LOCATE=0x1059ccfc
+	.DATA.L	_handle_object_event_flags
+	.SECTION	FP_1059cd0c, CONST, LOCATE=0x1059cd0c
+	.DATA.L	_cls_1059cbf0_delete
+	.SECTION	FP_1059cd14, CONST, LOCATE=0x1059cd14
+	.DATA.L	_state_accessor_disp
+	.SECTION	FP_1059cd1c, CONST, LOCATE=0x1059cd1c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059cd34, CONST, LOCATE=0x1059cd34
+	.DATA.L	_cls_1059cbf0_delete
+	.SECTION	FP_1059cd3c, CONST, LOCATE=0x1059cd3c
+	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.SECTION	FP_1059cf1c, CONST, LOCATE=0x1059cf1c
+	.DATA.L	_cls_1059cda0_delete
+	.SECTION	FP_1059cf24, CONST, LOCATE=0x1059cf24
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_1059cf2c, CONST, LOCATE=0x1059cf2c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059cf44, CONST, LOCATE=0x1059cf44
+	.DATA.L	_free_object_if_flag_set_1041b7ee
+	.SECTION	FP_1059cf54, CONST, LOCATE=0x1059cf54
+	.DATA.L	_store_vtable_and_free_if_flagged_1041b810
+	.SECTION	FP_1059d214, CONST, LOCATE=0x1059d214
+	.DATA.L	_handle_object_event_flags
+	.SECTION	FP_1059d21c, CONST, LOCATE=0x1059d21c
+	.DATA.L	_store_value_and_set_flag_1041b06c
+	.SECTION	FP_1059d224, CONST, LOCATE=0x1059d224
+	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.SECTION	FP_1059d22c, CONST, LOCATE=0x1059d22c
+	.DATA.L	_store_value_and_set_flag_1041b444
+	.SECTION	FP_1059d234, CONST, LOCATE=0x1059d234
+	.DATA.L	_query_object_state_via_virtual_calls
+	.SECTION	FP_1059d23c, CONST, LOCATE=0x1059d23c
+	.DATA.L	_invoke_virtual_slot_28
+	.SECTION	FP_1059d244, CONST, LOCATE=0x1059d244
+	.DATA.L	_invoke_virtual_slot_29
+	.SECTION	FP_1059d24c, CONST, LOCATE=0x1059d24c
+	.DATA.L	_call_virtual_slots_with_flags
+	.SECTION	FP_1059d254, CONST, LOCATE=0x1059d254
+	.DATA.L	_invoke_virtual_slot_two_1041bd2e
+	.SECTION	FP_1059d264, CONST, LOCATE=0x1059d264
+	.DATA.L	_call_single_helper_1041bd54
+	.SECTION	FP_1059d26c, CONST, LOCATE=0x1059d26c
+	.DATA.L	_execute_capture_sequence
+	.SECTION	FP_1059d274, CONST, LOCATE=0x1059d274
+	.DATA.L	_execute_two_phase_state_transition
+	.SECTION	FP_1059d27c, CONST, LOCATE=0x1059d27c
+	.DATA.L	_run_exposure_sequence_1041cd02
+	.SECTION	FP_1059d284, CONST, LOCATE=0x1059d284
+	.DATA.L	_accumulate_and_flush_sensor_offsets
+	.SECTION	FP_1059d294, CONST, LOCATE=0x1059d294
+	.DATA.L	_compute_two_normalized_ratios
+	.SECTION	FP_1059d29c, CONST, LOCATE=0x1059d29c
+	.DATA.L	_set_flag_and_increment_counter
 	.SECTION	FP_1059d2a4, CONST, LOCATE=0x1059d2a4
 	.DATA.L	_set_flag_at_offset_0xc4_1041da40
+	.SECTION	FP_1059d2ac, CONST, LOCATE=0x1059d2ac
+	.DATA.L	_wait_on_object_with_timeout
 	.SECTION	FP_1059d2b4, CONST, LOCATE=0x1059d2b4
 	.DATA.L	_dispatch_object_state_update_1041db34
+	.SECTION	FP_1059d2bc, CONST, LOCATE=0x1059d2bc
+	.DATA.L	_populate_config_struct_from_object
+	.SECTION	FP_1059d2c4, CONST, LOCATE=0x1059d2c4
+	.DATA.L	_invoke_two_virtual_methods_and_update_flags
+	.SECTION	FP_1059d2cc, CONST, LOCATE=0x1059d2cc
+	.DATA.L	_dispatch_on_state_field_1041bbb4
+	.SECTION	FP_1059d2dc, CONST, LOCATE=0x1059d2dc
+	.DATA.L	_cls_1059d1d8_delete
+	.SECTION	FP_1059d2ec, CONST, LOCATE=0x1059d2ec
+	.DATA.L	_handle_object_event_flags
+	.SECTION	FP_1059d2fc, CONST, LOCATE=0x1059d2fc
+	.DATA.L	_cls_1059d1d8_delete
+	.SECTION	FP_1059d304, CONST, LOCATE=0x1059d304
+	.DATA.L	_state_accessor_disp
+	.SECTION	FP_1059d30c, CONST, LOCATE=0x1059d30c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059d324, CONST, LOCATE=0x1059d324
+	.DATA.L	_cls_1059d1d8_delete
 	.SECTION	FP_1059d32c, CONST, LOCATE=0x1059d32c
 	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.SECTION	FP_1059d33c, CONST, LOCATE=0x1059d33c
+	.DATA.L	_cls_1059d1d8_delete
+	.SECTION	FP_1059d344, CONST, LOCATE=0x1059d344
+	.DATA.L	_dispatch_on_state_field_1041bbb4
+	.SECTION	FP_1059d714, CONST, LOCATE=0x1059d714
+	.DATA.L	_cls_1059d598_delete
+	.SECTION	FP_1059d71c, CONST, LOCATE=0x1059d71c
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_1059d724, CONST, LOCATE=0x1059d724
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059d73c, CONST, LOCATE=0x1059d73c
+	.DATA.L	_free_object_if_flag_set_1042280c
+	.SECTION	FP_1059d74c, CONST, LOCATE=0x1059d74c
+	.DATA.L	_store_vtable_and_free_if_flagged_1042282e
+	.SECTION	FP_1059df3c, CONST, LOCATE=0x1059df3c
+	.DATA.L	_set_mode_and_timeout_value_10425f40
+	.SECTION	FP_1059df7c, CONST, LOCATE=0x1059df7c
+	.DATA.L	_dispatch_on_magic_id
+	.SECTION	FP_1059df84, CONST, LOCATE=0x1059df84
+	.DATA.L	_dispatch_virtual_message_with_state
+	.SECTION	FP_1059df94, CONST, LOCATE=0x1059df94
+	.DATA.L	_cls_1059df50_delete
+	.SECTION	FP_1059df9c, CONST, LOCATE=0x1059df9c
+	.DATA.L	_dispatch_on_magic_id
+	.SECTION	FP_1059dfac, CONST, LOCATE=0x1059dfac
+	.DATA.L	_cls_1059df50_delete
 	.SECTION	FP_1059dfb4, CONST, LOCATE=0x1059dfb4
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_1059dfbc, CONST, LOCATE=0x1059dfbc
+	.DATA.L	_dispatch_virtual_message_with_state
+	.SECTION	FP_1059e15c, CONST, LOCATE=0x1059e15c
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_1059e16c, CONST, LOCATE=0x1059e16c
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_1059e1cc, CONST, LOCATE=0x1059e1cc
+	.DATA.L	_cls_1059e128_delete
+	.SECTION	FP_1059e1d4, CONST, LOCATE=0x1059e1d4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_1059e1dc, CONST, LOCATE=0x1059e1dc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_1059e1ec, CONST, LOCATE=0x1059e1ec
+	.DATA.L	_cls_1059e128_delete
+	.SECTION	FP_1059e21c, CONST, LOCATE=0x1059e21c
+	.DATA.L	_cls_1059e128_delete
+	.SECTION	FP_1059e224, CONST, LOCATE=0x1059e224
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_1059e234, CONST, LOCATE=0x1059e234
+	.DATA.L	_cls_1059e128_delete
+	.SECTION	FP_1059e244, CONST, LOCATE=0x1059e244
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_1059e254, CONST, LOCATE=0x1059e254
+	.DATA.L	_cls_1059e128_delete
+	.SECTION	FP_1059e314, CONST, LOCATE=0x1059e314
+	.DATA.L	_cls_1059e2e0_delete
+	.SECTION	FP_1059e31c, CONST, LOCATE=0x1059e31c
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_1059e324, CONST, LOCATE=0x1059e324
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059e364, CONST, LOCATE=0x1059e364
+	.DATA.L	_cls_1059e330_delete
+	.SECTION	FP_1059e36c, CONST, LOCATE=0x1059e36c
+	.DATA.L	_irq_dispatch_broadcast32
+	.SECTION	FP_1059e374, CONST, LOCATE=0x1059e374
+	.DATA.L	_allocate_free_slot_in_table_10427ec6
 	.SECTION	FP_1059e544, CONST, LOCATE=0x1059e544
 	.DATA.L	_settings_load_from_flash
+	.SECTION	FP_1059e564, CONST, LOCATE=0x1059e564
+	.DATA.L	_call_helper_with_constant_and_param
+	.SECTION	FP_1059e56c, CONST, LOCATE=0x1059e56c
+	.DATA.L	_call_helper_with_fixed_arg
+	.SECTION	FP_1059e5d4, CONST, LOCATE=0x1059e5d4
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059e5dc, CONST, LOCATE=0x1059e5dc
+	.DATA.L	_dispatch_mode_transition_10429c9a
+	.SECTION	FP_1059e5e4, CONST, LOCATE=0x1059e5e4
+	.DATA.L	_dispatch_sensor_readout_mode
+	.SECTION	FP_1059e5ec, CONST, LOCATE=0x1059e5ec
+	.DATA.L	_set_flag_if_param2_is_0xa0017
+	.SECTION	FP_1059e5fc, CONST, LOCATE=0x1059e5fc
+	.DATA.L	_cls_1059e5b8_delete
+	.SECTION	FP_1059e604, CONST, LOCATE=0x1059e604
+	.DATA.L	_set_flag_if_param2_is_0xa0017
+	.SECTION	FP_1059e67c, CONST, LOCATE=0x1059e67c
+	.DATA.L	_free_object_if_flag_set_1042a81c
+	.SECTION	FP_1059e69c, CONST, LOCATE=0x1059e69c
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059e6ac, CONST, LOCATE=0x1059e6ac
+	.DATA.L	_dispatch_mode_command_1042a3c6
+	.SECTION	FP_1059e744, CONST, LOCATE=0x1059e744
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059e74c, CONST, LOCATE=0x1059e74c
+	.DATA.L	_check_state_and_dispatch_1042a8ee
+	.SECTION	FP_1059e754, CONST, LOCATE=0x1059e754
+	.DATA.L	_dispatch_mode_data_transfer
+	.SECTION	FP_1059e7e4, CONST, LOCATE=0x1059e7e4
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059e7ec, CONST, LOCATE=0x1059e7ec
+	.DATA.L	_check_state_and_return_code
+	.SECTION	FP_1059e7f4, CONST, LOCATE=0x1059e7f4
+	.DATA.L	_dispatch_command_by_type_1042b546
+	.SECTION	FP_1059e9b0, CONST, LOCATE=0x1059e9b0
+	.DATA.L	_free_object_if_flag_set_1042d8fe
+	.SECTION	FP_1059e9d0, CONST, LOCATE=0x1059e9d0
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059e9d8, CONST, LOCATE=0x1059e9d8
+	.DATA.L	_dispatch_mode_command_1042bce0
+	.SECTION	FP_1059e9e0, CONST, LOCATE=0x1059e9e0
+	.DATA.L	_dispatch_command_by_id_1042c170
+	.SECTION	FP_1059e9e8, CONST, LOCATE=0x1059e9e8
+	.DATA.L	_validate_id_and_set_flag_1042bc28
+	.SECTION	FP_1059e9f8, CONST, LOCATE=0x1059e9f8
+	.DATA.L	_cls_1059e9b4_delete
+	.SECTION	FP_1059ea00, CONST, LOCATE=0x1059ea00
+	.DATA.L	_validate_id_and_set_flag_1042bc28
+	.SECTION	FP_1059ec94, CONST, LOCATE=0x1059ec94
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059eca4, CONST, LOCATE=0x1059eca4
+	.DATA.L	_dispatch_mode_transition_request_1042e26c
+	.SECTION	FP_1059ecac, CONST, LOCATE=0x1059ecac
+	.DATA.L	_set_flag_on_event_10008
+	.SECTION	FP_1059ecbc, CONST, LOCATE=0x1059ecbc
+	.DATA.L	_cls_1059ec78_delete
+	.SECTION	FP_1059ecc4, CONST, LOCATE=0x1059ecc4
+	.DATA.L	_set_flag_on_event_10008
+	.SECTION	FP_1059ed28, CONST, LOCATE=0x1059ed28
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059ed38, CONST, LOCATE=0x1059ed38
+	.DATA.L	_dispatch_command_by_type_1042e402
+	.SECTION	FP_1059edb0, CONST, LOCATE=0x1059edb0
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059edb8, CONST, LOCATE=0x1059edb8
+	.DATA.L	_check_mode_and_dispatch_1042e6ae
+	.SECTION	FP_1059edc0, CONST, LOCATE=0x1059edc0
+	.DATA.L	_check_state_and_dispatch_1042e6ea
+	.SECTION	FP_1059eee0, CONST, LOCATE=0x1059eee0
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_1059eee8, CONST, LOCATE=0x1059eee8
+	.DATA.L	_dispatch_mode_transition_request_1042e884
+	.SECTION	FP_1059eef0, CONST, LOCATE=0x1059eef0
+	.DATA.L	_dispatch_display_mode_command
+	.SECTION	FP_1059ef00, CONST, LOCATE=0x1059ef00
+	.DATA.L	_free_object_if_flag_set_1042f318
+	.SECTION	FP_1059efd8, CONST, LOCATE=0x1059efd8
+	.DATA.L	_release_object_and_signal_semaphore
+	.SECTION	FP_1059efe8, CONST, LOCATE=0x1059efe8
+	.DATA.L	_cls_1059efac_delete
 	.SECTION	FP_1059eff0, CONST, LOCATE=0x1059eff0
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_1059eff8, CONST, LOCATE=0x1059eff8
+	.DATA.L	_release_object_and_signal_semaphore
 	.SECTION	FP_1059f0bc, CONST, LOCATE=0x1059f0bc
 	.DATA.L	_mode_ctrl_on_event
+	.SECTION	FP_1059f0cc, CONST, LOCATE=0x1059f0cc
+	.DATA.L	_dispatch_mode_transition_1043068c
+	.SECTION	FP_1059f0d4, CONST, LOCATE=0x1059f0d4
+	.DATA.L	_dispatch_mode_event_handler_10430944
+	.SECTION	FP_1059f0dc, CONST, LOCATE=0x1059f0dc
+	.DATA.L	_set_flag_at_offset_0x84_10430ea0
+	.SECTION	FP_1059f0e4, CONST, LOCATE=0x1059f0e4
+	.DATA.L	_loop_receive_and_dispatch_message
+	.SECTION	FP_1059f0f4, CONST, LOCATE=0x1059f0f4
+	.DATA.L	_cls_1059f088_delete
 	.SECTION	FP_1059f104, CONST, LOCATE=0x1059f104
 	.DATA.L	_mode_ctrl_on_event
+	.SECTION	FP_1059f114, CONST, LOCATE=0x1059f114
+	.DATA.L	_cls_1059f088_delete
 	.SECTION	FP_1059f11c, CONST, LOCATE=0x1059f11c
 	.DATA.L	_loop_receive_and_dispatch_message
+	.SECTION	FP_1059f12c, CONST, LOCATE=0x1059f12c
+	.DATA.L	_cls_1059f088_delete
+	.SECTION	FP_1059f13c, CONST, LOCATE=0x1059f13c
+	.DATA.L	_dispatch_mode_transition_1043068c
+	.SECTION	FP_1059f14c, CONST, LOCATE=0x1059f14c
+	.DATA.L	_cls_1059f088_delete
+	.SECTION	FP_1059f154, CONST, LOCATE=0x1059f154
+	.DATA.L	_dispatch_mode_event_handler_10430944
+	.SECTION	FP_1059f164, CONST, LOCATE=0x1059f164
+	.DATA.L	_cls_1059f088_delete
+	.SECTION	FP_1059f16c, CONST, LOCATE=0x1059f16c
+	.DATA.L	_set_flag_at_offset_0x84_10430ea0
+	.SECTION	FP_1059f3e0, CONST, LOCATE=0x1059f3e0
+	.DATA.L	_startup_completion_to_flag
+	.SECTION	FP_1059f400, CONST, LOCATE=0x1059f400
+	.DATA.L	_cls_1059f3b4_delete
+	.SECTION	FP_1059f408, CONST, LOCATE=0x1059f408
+	.DATA.L	_startup_completion_to_flag
+	.SECTION	FP_1059f418, CONST, LOCATE=0x1059f418
+	.DATA.L	_cls_1059f3b4_delete
+	.SECTION	FP_1059f438, CONST, LOCATE=0x1059f438
+	.DATA.L	_free_object_if_flag_set_10435560
+	.SECTION	FP_1059f5b8, CONST, LOCATE=0x1059f5b8
+	.DATA.L	_cls_1059f43c_delete
+	.SECTION	FP_1059f5c0, CONST, LOCATE=0x1059f5c0
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_1059f5c8, CONST, LOCATE=0x1059f5c8
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_1059f5e0, CONST, LOCATE=0x1059f5e0
+	.DATA.L	_free_object_if_flag_set_104355c4
 	.SECTION	FP_1059f618, CONST, LOCATE=0x1059f618
 	.DATA.L	_call_init_with_static_arg
+	.SECTION	FP_1059f620, CONST, LOCATE=0x1059f620
+	.DATA.L	_call_helper_with_sram_address_1043578c
+	.SECTION	FP_1059f628, CONST, LOCATE=0x1059f628
+	.DATA.L	_call_helper_with_sram_address_1043579a
 	.SECTION	FP_1059f630, CONST, LOCATE=0x1059f630
 	.DATA.L	_copy_16_words_from_rom_to_sram_104357a8
+	.SECTION	FP_1059f658, CONST, LOCATE=0x1059f658
+	.DATA.L	_call_helper_with_sram_address_10435804
+	.SECTION	FP_1059f660, CONST, LOCATE=0x1059f660
+	.DATA.L	_call_helper_with_sram_address_10435812
 	.SECTION	FP_1059f680, CONST, LOCATE=0x1059f680
 	.DATA.L	_call_single_address_helper_10435a76
+	.SECTION	FP_1059f688, CONST, LOCATE=0x1059f688
+	.DATA.L	_call_helper_with_sram_address_10435a84
+	.SECTION	FP_1059f690, CONST, LOCATE=0x1059f690
+	.DATA.L	_call_helper_with_sram_address_10435a92
 	.SECTION	FP_1059f698, CONST, LOCATE=0x1059f698
 	.DATA.L	_copy_32_bytes_to_dat_block
+	.SECTION	FP_1059f6c0, CONST, LOCATE=0x1059f6c0
+	.DATA.L	_call_helper_with_sram_address_10435afc
+	.SECTION	FP_1059f6c8, CONST, LOCATE=0x1059f6c8
+	.DATA.L	_call_helper_with_sram_address_10435b0a
 	.SECTION	FP_1059f6e8, CONST, LOCATE=0x1059f6e8
 	.DATA.L	_call_helper_with_constant_arg_10435bdc
+	.SECTION	FP_1059f6f0, CONST, LOCATE=0x1059f6f0
+	.DATA.L	_call_helper_with_sram_address_10435bea
+	.SECTION	FP_1059f6f8, CONST, LOCATE=0x1059f6f8
+	.DATA.L	_call_helper_with_sram_address_10435bf8
 	.SECTION	FP_1059f700, CONST, LOCATE=0x1059f700
 	.DATA.L	_copy_32_bytes_from_rom_10435c06
+	.SECTION	FP_1059f728, CONST, LOCATE=0x1059f728
+	.DATA.L	_call_helper_with_sram_address_10435c62
+	.SECTION	FP_1059f730, CONST, LOCATE=0x1059f730
+	.DATA.L	_call_helper_with_sram_address_10435c70
 	.SECTION	FP_1059f750, CONST, LOCATE=0x1059f750
 	.DATA.L	_call_single_address_helper_10435e54
+	.SECTION	FP_1059f758, CONST, LOCATE=0x1059f758
+	.DATA.L	_call_helper_with_sram_address_10435e62
+	.SECTION	FP_1059f760, CONST, LOCATE=0x1059f760
+	.DATA.L	_call_helper_with_sram_address_10435e70
 	.SECTION	FP_1059f768, CONST, LOCATE=0x1059f768
 	.DATA.L	_copy_sixteen_words_to_dat_block_10435e7e
+	.SECTION	FP_1059f790, CONST, LOCATE=0x1059f790
+	.DATA.L	_call_helper_with_sram_address_10435eda
+	.SECTION	FP_1059f798, CONST, LOCATE=0x1059f798
+	.DATA.L	_call_helper_with_sram_address_10435ee8
 	.SECTION	FP_1059f7b8, CONST, LOCATE=0x1059f7b8
 	.DATA.L	_call_single_address_helper_10435f60
+	.SECTION	FP_1059f7c0, CONST, LOCATE=0x1059f7c0
+	.DATA.L	_call_helper_with_sram_address_10435f6e
+	.SECTION	FP_1059f7c8, CONST, LOCATE=0x1059f7c8
+	.DATA.L	_call_single_helper_with_sram_arg_10435f7c
 	.SECTION	FP_1059f7d0, CONST, LOCATE=0x1059f7d0
 	.DATA.L	_copy_16_words_from_rom_10435f8a
+	.SECTION	FP_1059f7f8, CONST, LOCATE=0x1059f7f8
+	.DATA.L	_call_helper_with_sram_arg
+	.SECTION	FP_1059f800, CONST, LOCATE=0x1059f800
+	.DATA.L	_call_helper_with_sram_address_10435ff4
 	.SECTION	FP_1059f820, CONST, LOCATE=0x1059f820
 	.DATA.L	_call_single_helper_with_constant_1043628a
+	.SECTION	FP_1059f828, CONST, LOCATE=0x1059f828
+	.DATA.L	_call_helper_with_sram_address_10436298
+	.SECTION	FP_1059f830, CONST, LOCATE=0x1059f830
+	.DATA.L	_call_helper_with_sram_address_104362a6
 	.SECTION	FP_1059f838, CONST, LOCATE=0x1059f838
 	.DATA.L	_copy_160_words_to_dat_block
+	.SECTION	FP_1059f860, CONST, LOCATE=0x1059f860
+	.DATA.L	_call_helper_with_sram_address_10436316
+	.SECTION	FP_1059f868, CONST, LOCATE=0x1059f868
+	.DATA.L	_call_init_with_sram_address_10436324
 	.SECTION	FP_1059f888, CONST, LOCATE=0x1059f888
 	.DATA.L	_call_helper_with_address_0x10006040
+	.SECTION	FP_1059f890, CONST, LOCATE=0x1059f890
+	.DATA.L	_call_helper_with_sram_address_1043640a
+	.SECTION	FP_1059f898, CONST, LOCATE=0x1059f898
+	.DATA.L	_call_helper_with_sram_address_10436418
 	.SECTION	FP_1059f8a0, CONST, LOCATE=0x1059f8a0
 	.DATA.L	_copy_16_words_from_rom_10436426
+	.SECTION	FP_1059f8c8, CONST, LOCATE=0x1059f8c8
+	.DATA.L	_call_helper_with_sram_address_10436482
+	.SECTION	FP_1059f8d0, CONST, LOCATE=0x1059f8d0
+	.DATA.L	_call_helper_with_sram_address_10436490
 	.SECTION	FP_1059f8f0, CONST, LOCATE=0x1059f8f0
 	.DATA.L	_call_single_helper_with_constant_10436c86
+	.SECTION	FP_1059f8f8, CONST, LOCATE=0x1059f8f8
+	.DATA.L	_call_helper_with_sram_address_10436c94
+	.SECTION	FP_1059f900, CONST, LOCATE=0x1059f900
+	.DATA.L	_call_helper_with_sram_address_10436ca2
 	.SECTION	FP_1059f908, CONST, LOCATE=0x1059f908
 	.DATA.L	_copy_32_bytes_to_sram
+	.SECTION	FP_1059f930, CONST, LOCATE=0x1059f930
+	.DATA.L	_call_helper_with_sram_address_10436d0c
+	.SECTION	FP_1059f938, CONST, LOCATE=0x1059f938
+	.DATA.L	_call_helper_with_sram_address_10436d1a
 	.SECTION	FP_1059f958, CONST, LOCATE=0x1059f958
 	.DATA.L	_call_init_with_rodata_ptr
+	.SECTION	FP_1059f960, CONST, LOCATE=0x1059f960
+	.DATA.L	_call_helper_with_sram_address_10436e7a
+	.SECTION	FP_1059f968, CONST, LOCATE=0x1059f968
+	.DATA.L	_call_helper_with_sram_address_10436e88
 	.SECTION	FP_1059f970, CONST, LOCATE=0x1059f970
 	.DATA.L	_copy_16_words_from_rom_10436e96
+	.SECTION	FP_1059f998, CONST, LOCATE=0x1059f998
+	.DATA.L	_call_helper_with_sram_address_10436ef2
+	.SECTION	FP_1059f9a0, CONST, LOCATE=0x1059f9a0
+	.DATA.L	_call_helper_with_sram_address_10436f00
 	.SECTION	FP_1059f9c0, CONST, LOCATE=0x1059f9c0
 	.DATA.L	_call_single_helper_with_constant_10437036
+	.SECTION	FP_1059f9c8, CONST, LOCATE=0x1059f9c8
+	.DATA.L	_call_helper_with_sram_address_10437044
+	.SECTION	FP_1059f9d0, CONST, LOCATE=0x1059f9d0
+	.DATA.L	_call_single_helper_with_sram_arg_10437052
 	.SECTION	FP_1059f9d8, CONST, LOCATE=0x1059f9d8
 	.DATA.L	_copy_sixteen_words_to_dat_block_10437060
+	.SECTION	FP_1059fa00, CONST, LOCATE=0x1059fa00
+	.DATA.L	_call_helper_with_sram_address_104370bc
+	.SECTION	FP_1059fa08, CONST, LOCATE=0x1059fa08
+	.DATA.L	_call_helper_with_sram_address_104370ca
 	.SECTION	FP_1059fa28, CONST, LOCATE=0x1059fa28
 	.DATA.L	_call_single_helper_with_constant_10437142
+	.SECTION	FP_1059fa30, CONST, LOCATE=0x1059fa30
+	.DATA.L	_call_single_helper_with_sram_arg_10437150
+	.SECTION	FP_1059fa38, CONST, LOCATE=0x1059fa38
+	.DATA.L	_call_single_helper_with_sram_arg_1043715e
 	.SECTION	FP_1059fa40, CONST, LOCATE=0x1059fa40
 	.DATA.L	_copy_sixteen_words_to_dat_block_1043716c
+	.SECTION	FP_1059fa68, CONST, LOCATE=0x1059fa68
+	.DATA.L	_call_single_helper_with_sram_arg_104371c8
+	.SECTION	FP_1059fa70, CONST, LOCATE=0x1059fa70
+	.DATA.L	_call_single_helper_with_sram_arg_104371d6
 	.SECTION	FP_1059fa90, CONST, LOCATE=0x1059fa90
 	.DATA.L	_call_helper_with_address_0x10006600
+	.SECTION	FP_1059fa98, CONST, LOCATE=0x1059fa98
+	.DATA.L	_call_single_helper_with_sram_arg_1043725c
+	.SECTION	FP_1059faa0, CONST, LOCATE=0x1059faa0
+	.DATA.L	_call_helper_with_sram_address_1043726a
 	.SECTION	FP_1059faa8, CONST, LOCATE=0x1059faa8
 	.DATA.L	_copy_32_bytes_from_rom_10437278
+	.SECTION	FP_1059fad0, CONST, LOCATE=0x1059fad0
+	.DATA.L	_call_single_helper_with_sram_arg_104372d4
+	.SECTION	FP_1059fad8, CONST, LOCATE=0x1059fad8
+	.DATA.L	_call_single_helper_with_sram_arg_104372e2
 	.SECTION	FP_1059faf8, CONST, LOCATE=0x1059faf8
 	.DATA.L	_call_single_address_helper_1043735a
+	.SECTION	FP_1059fb00, CONST, LOCATE=0x1059fb00
+	.DATA.L	_call_single_sdram_address_10437368
+	.SECTION	FP_1059fb08, CONST, LOCATE=0x1059fb08
+	.DATA.L	_call_helper_with_sram_address_10437376
 	.SECTION	FP_1059fb10, CONST, LOCATE=0x1059fb10
 	.DATA.L	_copy_sixteen_words_from_rom_10437384
+	.SECTION	FP_1059fb38, CONST, LOCATE=0x1059fb38
+	.DATA.L	_call_helper_with_sram_address_104373e0
+	.SECTION	FP_1059fb40, CONST, LOCATE=0x1059fb40
+	.DATA.L	_call_helper_with_sram_address_104373ee
 	.SECTION	FP_1059fb60, CONST, LOCATE=0x1059fb60
 	.DATA.L	_call_single_helper_with_constant_10437466
+	.SECTION	FP_1059fb68, CONST, LOCATE=0x1059fb68
+	.DATA.L	_call_helper_with_sram_address_10437474
+	.SECTION	FP_1059fb70, CONST, LOCATE=0x1059fb70
+	.DATA.L	_call_helper_with_sram_address_10437482
 	.SECTION	FP_1059fb78, CONST, LOCATE=0x1059fb78
 	.DATA.L	_copy_sixteen_words_from_rom_10437490
+	.SECTION	FP_1059fba0, CONST, LOCATE=0x1059fba0
+	.DATA.L	_call_single_helper_with_sram_arg_104374ec
+	.SECTION	FP_1059fba8, CONST, LOCATE=0x1059fba8
+	.DATA.L	_call_helper_with_sram_address_104374fa
 	.SECTION	FP_1059fbc8, CONST, LOCATE=0x1059fbc8
 	.DATA.L	_call_single_helper_with_address_10437572
+	.SECTION	FP_1059fbd0, CONST, LOCATE=0x1059fbd0
+	.DATA.L	_call_helper_with_sram_address_10437580
+	.SECTION	FP_1059fbd8, CONST, LOCATE=0x1059fbd8
+	.DATA.L	_call_single_helper_with_sram_arg_1043758e
 	.SECTION	FP_1059fbe0, CONST, LOCATE=0x1059fbe0
 	.DATA.L	_copy_16_words_from_rom_1043759c
+	.SECTION	FP_1059fc08, CONST, LOCATE=0x1059fc08
+	.DATA.L	_call_single_helper_with_sram_arg_104375f8
+	.SECTION	FP_1059fc10, CONST, LOCATE=0x1059fc10
+	.DATA.L	_call_single_helper_with_sram_arg_10437606
 	.SECTION	FP_1059fc30, CONST, LOCATE=0x1059fc30
 	.DATA.L	_call_single_argument_helper_1043767e
+	.SECTION	FP_1059fc38, CONST, LOCATE=0x1059fc38
+	.DATA.L	_call_single_helper_with_sram_arg_1043768c
+	.SECTION	FP_1059fc40, CONST, LOCATE=0x1059fc40
+	.DATA.L	_call_single_helper_with_sram_arg_1043769a
 	.SECTION	FP_1059fc48, CONST, LOCATE=0x1059fc48
 	.DATA.L	_copy_sixteen_words_from_rom_104376a8
+	.SECTION	FP_1059fc70, CONST, LOCATE=0x1059fc70
+	.DATA.L	_call_single_helper_with_sram_arg_10437704
+	.SECTION	FP_1059fc78, CONST, LOCATE=0x1059fc78
+	.DATA.L	_call_single_helper_with_sram_arg_10437712
 	.SECTION	FP_1059fc98, CONST, LOCATE=0x1059fc98
 	.DATA.L	_call_single_address_helper_1043778a
+	.SECTION	FP_1059fca0, CONST, LOCATE=0x1059fca0
+	.DATA.L	_call_single_helper_with_sram_arg_1043779e
+	.SECTION	FP_1059fca8, CONST, LOCATE=0x1059fca8
+	.DATA.L	_call_single_helper_with_sram_arg_104377b2
 	.SECTION	FP_1059fcb0, CONST, LOCATE=0x1059fcb0
 	.DATA.L	_copy_sixteen_words_from_rom_104377c6
+	.SECTION	FP_1059fcd8, CONST, LOCATE=0x1059fcd8
+	.DATA.L	_call_single_helper_with_sram_arg_10437822
+	.SECTION	FP_1059fce0, CONST, LOCATE=0x1059fce0
+	.DATA.L	_call_single_helper_with_sram_arg_10437836
 	.SECTION	FP_1059fd00, CONST, LOCATE=0x1059fd00
 	.DATA.L	_call_single_helper_with_address_104378b4
+	.SECTION	FP_1059fd08, CONST, LOCATE=0x1059fd08
+	.DATA.L	_call_single_helper_with_sram_arg_104378c8
+	.SECTION	FP_1059fd10, CONST, LOCATE=0x1059fd10
+	.DATA.L	_call_single_helper_with_sram_arg_104378dc
 	.SECTION	FP_1059fd18, CONST, LOCATE=0x1059fd18
 	.DATA.L	_copy_16_words_from_rom_to_sram_104378f0
+	.SECTION	FP_1059fd40, CONST, LOCATE=0x1059fd40
+	.DATA.L	_call_single_helper_with_sram_arg_1043794c
+	.SECTION	FP_1059fd48, CONST, LOCATE=0x1059fd48
+	.DATA.L	_call_single_helper_with_sram_arg_10437960
 	.SECTION	FP_1059fd68, CONST, LOCATE=0x1059fd68
 	.DATA.L	_call_single_helper_with_constant_104379de
+	.SECTION	FP_1059fd70, CONST, LOCATE=0x1059fd70
+	.DATA.L	_call_helper_with_sram_address_104379f2
+	.SECTION	FP_1059fd78, CONST, LOCATE=0x1059fd78
+	.DATA.L	_call_single_helper_with_sram_arg_10437a06
 	.SECTION	FP_1059fd80, CONST, LOCATE=0x1059fd80
 	.DATA.L	_copy_sixteen_words_from_rom_10437a1a
+	.SECTION	FP_1059fda8, CONST, LOCATE=0x1059fda8
+	.DATA.L	_call_helper_with_sram_address_10437a76
+	.SECTION	FP_1059fdb0, CONST, LOCATE=0x1059fdb0
+	.DATA.L	_call_single_sdr_address_10437a8a
 	.SECTION	FP_1059fdd0, CONST, LOCATE=0x1059fdd0
 	.DATA.L	_call_single_address_helper_10437b08
+	.SECTION	FP_1059fdd8, CONST, LOCATE=0x1059fdd8
+	.DATA.L	_call_single_helper_with_sram_arg_10437b1c
+	.SECTION	FP_1059fde0, CONST, LOCATE=0x1059fde0
+	.DATA.L	_call_single_helper_with_sram_arg_10437b30
 	.SECTION	FP_1059fde8, CONST, LOCATE=0x1059fde8
 	.DATA.L	_copy_16_words_from_rom_10437b44
+	.SECTION	FP_1059fe10, CONST, LOCATE=0x1059fe10
+	.DATA.L	_call_single_helper_with_sram_arg_10437ba0
+	.SECTION	FP_1059fe18, CONST, LOCATE=0x1059fe18
+	.DATA.L	_call_single_helper_with_sram_arg_10437bb4
 	.SECTION	FP_1059fe38, CONST, LOCATE=0x1059fe38
 	.DATA.L	_call_single_helper_with_constant_10437c32
+	.SECTION	FP_1059fe40, CONST, LOCATE=0x1059fe40
+	.DATA.L	_call_init_with_sram_address_10437c46
+	.SECTION	FP_1059fe48, CONST, LOCATE=0x1059fe48
+	.DATA.L	_call_single_helper_with_sram_arg_10437c5a
 	.SECTION	FP_1059fe50, CONST, LOCATE=0x1059fe50
 	.DATA.L	_copy_16_words_from_rom_10437c6e
+	.SECTION	FP_1059fe78, CONST, LOCATE=0x1059fe78
+	.DATA.L	_call_single_helper_with_sram_arg_10437cca
+	.SECTION	FP_1059fe80, CONST, LOCATE=0x1059fe80
+	.DATA.L	_call_single_helper_with_sram_arg_10437cde
 	.SECTION	FP_1059fea0, CONST, LOCATE=0x1059fea0
 	.DATA.L	_call_single_helper_with_address_10437d5c
+	.SECTION	FP_1059fea8, CONST, LOCATE=0x1059fea8
+	.DATA.L	_call_helper_with_sram_address_10437d70
+	.SECTION	FP_1059feb0, CONST, LOCATE=0x1059feb0
+	.DATA.L	_call_single_helper_with_sram_arg_10437d84
 	.SECTION	FP_1059feb8, CONST, LOCATE=0x1059feb8
 	.DATA.L	_copy_32_bytes_from_rom_10437d98
+	.SECTION	FP_1059fee0, CONST, LOCATE=0x1059fee0
+	.DATA.L	_call_helper_with_sram_address_10437df4
+	.SECTION	FP_1059fee8, CONST, LOCATE=0x1059fee8
+	.DATA.L	_call_single_helper_with_sram_arg_10437e08
 	.SECTION	FP_1059ff08, CONST, LOCATE=0x1059ff08
 	.DATA.L	_call_single_helper_with_address_10437e86
+	.SECTION	FP_1059ff10, CONST, LOCATE=0x1059ff10
+	.DATA.L	_call_single_helper_with_sram_arg_10437e9a
+	.SECTION	FP_1059ff18, CONST, LOCATE=0x1059ff18
+	.DATA.L	_call_single_helper_with_sram_arg_10437eae
 	.SECTION	FP_1059ff20, CONST, LOCATE=0x1059ff20
 	.DATA.L	_copy_16_words_from_rom_to_sram_10437ec2
+	.SECTION	FP_1059ff48, CONST, LOCATE=0x1059ff48
+	.DATA.L	_call_single_helper_with_sram_arg_10437f1e
+	.SECTION	FP_1059ff50, CONST, LOCATE=0x1059ff50
+	.DATA.L	_call_single_helper_with_sram_arg_10437f32
 	.SECTION	FP_1059ff70, CONST, LOCATE=0x1059ff70
 	.DATA.L	_call_single_address_helper_10437fb0
+	.SECTION	FP_1059ff78, CONST, LOCATE=0x1059ff78
+	.DATA.L	_call_single_helper_with_sram_arg_10437fc4
+	.SECTION	FP_1059ff80, CONST, LOCATE=0x1059ff80
+	.DATA.L	_call_single_helper_with_sram_arg_10437fd8
 	.SECTION	FP_1059ff88, CONST, LOCATE=0x1059ff88
 	.DATA.L	_copy_sixteen_words_to_dat_block_10437fec
+	.SECTION	FP_1059ffb0, CONST, LOCATE=0x1059ffb0
+	.DATA.L	_call_single_helper_with_sram_arg_10438048
+	.SECTION	FP_1059ffb8, CONST, LOCATE=0x1059ffb8
+	.DATA.L	_call_single_helper_with_sram_arg_1043805c
 	.SECTION	FP_1059ffd8, CONST, LOCATE=0x1059ffd8
 	.DATA.L	_call_single_address_helper_104380da
+	.SECTION	FP_1059ffe0, CONST, LOCATE=0x1059ffe0
+	.DATA.L	_call_helper_with_sram_address_104380ee
+	.SECTION	FP_1059ffe8, CONST, LOCATE=0x1059ffe8
+	.DATA.L	_call_single_helper_with_sram_arg_10438102
 	.SECTION	FP_1059fff0, CONST, LOCATE=0x1059fff0
 	.DATA.L	_copy_sixteen_words_to_dat_block_10438116
+	.SECTION	FP_105a0018, CONST, LOCATE=0x105a0018
+	.DATA.L	_call_single_helper_with_sram_arg_10438172
+	.SECTION	FP_105a0020, CONST, LOCATE=0x105a0020
+	.DATA.L	_call_single_helper_with_sram_arg_10438186
 	.SECTION	FP_105a0040, CONST, LOCATE=0x105a0040
 	.DATA.L	_call_helper_with_constant_arg_10438242
+	.SECTION	FP_105a0048, CONST, LOCATE=0x105a0048
+	.DATA.L	_call_helper_with_sram_address_10438250
+	.SECTION	FP_105a0050, CONST, LOCATE=0x105a0050
+	.DATA.L	_call_helper_with_sram_address_1043825e
 	.SECTION	FP_105a0058, CONST, LOCATE=0x105a0058
 	.DATA.L	_copy_sixteen_words_to_dat_block_1043826c
+	.SECTION	FP_105a0080, CONST, LOCATE=0x105a0080
+	.DATA.L	_call_helper_with_sram_address_104382c8
+	.SECTION	FP_105a0088, CONST, LOCATE=0x105a0088
+	.DATA.L	_call_helper_with_sram_address_104382d6
 	.SECTION	FP_105a00a8, CONST, LOCATE=0x105a00a8
 	.DATA.L	_query_status_at_0x107e0000
+	.SECTION	FP_105a00b0, CONST, LOCATE=0x105a00b0
+	.DATA.L	_call_init_with_sram_address_104386ea
+	.SECTION	FP_105a00b8, CONST, LOCATE=0x105a00b8
+	.DATA.L	_call_init_with_sram_address_104386f8
 	.SECTION	FP_105a00c0, CONST, LOCATE=0x105a00c0
 	.DATA.L	_copy_0x3848_bytes_to_0x10000000
+	.SECTION	FP_105a00e8, CONST, LOCATE=0x105a00e8
+	.DATA.L	_call_init_with_sram_address_10438768
+	.SECTION	FP_105a00f0, CONST, LOCATE=0x105a00f0
+	.DATA.L	_call_init_with_sram_address_10438776
 	.SECTION	FP_105a0110, CONST, LOCATE=0x105a0110
 	.DATA.L	_query_status_at_0x107e3848
+	.SECTION	FP_105a0118, CONST, LOCATE=0x105a0118
+	.DATA.L	_call_single_helper_with_sram_arg_104387fc
+	.SECTION	FP_105a0120, CONST, LOCATE=0x105a0120
+	.DATA.L	_call_single_sdr_address_1043880a
 	.SECTION	FP_105a0128, CONST, LOCATE=0x105a0128
 	.DATA.L	_copy_512_bytes_from_rom
+	.SECTION	FP_105a0150, CONST, LOCATE=0x105a0150
+	.DATA.L	_call_helper_with_sram_address_1043887a
+	.SECTION	FP_105a0158, CONST, LOCATE=0x105a0158
+	.DATA.L	_call_helper_with_sram_address_10438888
 	.SECTION	FP_105a0178, CONST, LOCATE=0x105a0178
 	.DATA.L	_call_helper_with_address_0x10006100
+	.SECTION	FP_105a0180, CONST, LOCATE=0x105a0180
+	.DATA.L	_call_init_with_sram_address_104389c4
+	.SECTION	FP_105a0188, CONST, LOCATE=0x105a0188
+	.DATA.L	_call_helper_with_sram_address_104389d2
 	.SECTION	FP_105a0190, CONST, LOCATE=0x105a0190
 	.DATA.L	_copy_16_words_to_dat_block
+	.SECTION	FP_105a01b8, CONST, LOCATE=0x105a01b8
+	.DATA.L	_call_single_helper_with_sram_arg_10438a3c
+	.SECTION	FP_105a01c0, CONST, LOCATE=0x105a01c0
+	.DATA.L	_call_helper_with_sram_address_10438a4a
+	.SECTION	FP_105a0208, CONST, LOCATE=0x105a0208
+	.DATA.L	_free_object_if_flag_set_104393f2
 	.SECTION	FP_105a0238, CONST, LOCATE=0x105a0238
 	.DATA.L	_appmain_init_method3
+	.SECTION	FP_105a0270, CONST, LOCATE=0x105a0270
+	.DATA.L	_cls_105a023c_delete
+	.SECTION	FP_105a0278, CONST, LOCATE=0x105a0278
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a0280, CONST, LOCATE=0x105a0280
+	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105a04f8, CONST, LOCATE=0x105a04f8
 	.DATA.L	_clear_word_at_offset_0x18
+	.SECTION	FP_105a0500, CONST, LOCATE=0x105a0500
+	.DATA.L	_cpucom_sci_seek_cmd
+	.SECTION	FP_105a0508, CONST, LOCATE=0x105a0508
+	.DATA.L	_dispatch_virtual_and_call_helper
+	.SECTION	FP_105a0510, CONST, LOCATE=0x105a0510
+	.DATA.L	_configure_object_if_below_threshold
+	.SECTION	FP_105a0518, CONST, LOCATE=0x105a0518
+	.DATA.L	_configure_object_with_six_params
+	.SECTION	FP_105a0520, CONST, LOCATE=0x105a0520
+	.DATA.L	_call_single_helper_1043be78
+	.SECTION	FP_105a0528, CONST, LOCATE=0x105a0528
+	.DATA.L	_call_helper_and_return_one_1043be80
+	.SECTION	FP_105a0530, CONST, LOCATE=0x105a0530
+	.DATA.L	_call_helper_with_zero_arg_1043be8a
+	.SECTION	FP_105a0538, CONST, LOCATE=0x105a0538
+	.DATA.L	_return_constant_0x3f
+	.SECTION	FP_105a0548, CONST, LOCATE=0x105a0548
+	.DATA.L	_cpucom_rx_isr_method
+	.SECTION	FP_105a0558, CONST, LOCATE=0x105a0558
+	.DATA.L	_cls_105a04cc_delete
+	.SECTION	FP_105a0560, CONST, LOCATE=0x105a0560
+	.DATA.L	_cpucom_rx_isr_method
+	.SECTION	FP_105a0568, CONST, LOCATE=0x105a0568
+	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105a05cc, CONST, LOCATE=0x105a05cc
 	.DATA.L	_clear_offset_0x18_field
+	.SECTION	FP_105a05d4, CONST, LOCATE=0x105a05d4
+	.DATA.L	_virtual_call_then_delay_1043c352
+	.SECTION	FP_105a05dc, CONST, LOCATE=0x105a05dc
+	.DATA.L	_virtual_call_then_delay_1043c38c
+	.SECTION	FP_105a05e4, CONST, LOCATE=0x105a05e4
+	.DATA.L	_configure_object_with_virtual_call
 	.SECTION	FP_105a05ec, CONST, LOCATE=0x105a05ec
 	.DATA.L	_dispatch_event_if_below_threshold
 	.SECTION	FP_105a05f4, CONST, LOCATE=0x105a05f4
 	.DATA.L	_forward_bool_to_helper
+	.SECTION	FP_105a05fc, CONST, LOCATE=0x105a05fc
+	.DATA.L	_call_helper_and_return_one_1043c49e
+	.SECTION	FP_105a0604, CONST, LOCATE=0x105a0604
+	.DATA.L	_call_helper_with_zero_arg_1043c4a8
+	.SECTION	FP_105a061c, CONST, LOCATE=0x105a061c
+	.DATA.L	_call_two_object_methods
+	.SECTION	FP_105a062c, CONST, LOCATE=0x105a062c
+	.DATA.L	_cls_105a05a0_delete
+	.SECTION	FP_105a0634, CONST, LOCATE=0x105a0634
+	.DATA.L	_call_two_object_methods
 	.SECTION	FP_105a063c, CONST, LOCATE=0x105a063c
 	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a06cc, CONST, LOCATE=0x105a06cc
+	.DATA.L	_cls_105a0648_delete
+	.SECTION	FP_105a06d4, CONST, LOCATE=0x105a06d4
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a06dc, CONST, LOCATE=0x105a06dc
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0748, CONST, LOCATE=0x105a0748
+	.DATA.L	_reload_timer_irq_dispatch
+	.SECTION	FP_105a0758, CONST, LOCATE=0x105a0758
+	.DATA.L	_cls_105a071c_delete
+	.SECTION	FP_105a0760, CONST, LOCATE=0x105a0760
+	.DATA.L	_reload_timer_irq_dispatch
 	.SECTION	FP_105a0768, CONST, LOCATE=0x105a0768
 	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.SECTION	FP_105a07a0, CONST, LOCATE=0x105a07a0
+	.DATA.L	_dispatch_status_bit_handlers
+	.SECTION	FP_105a07b0, CONST, LOCATE=0x105a07b0
+	.DATA.L	_cls_105a0774_delete
+	.SECTION	FP_105a07b8, CONST, LOCATE=0x105a07b8
+	.DATA.L	_dispatch_status_bit_handlers
 	.SECTION	FP_105a07c0, CONST, LOCATE=0x105a07c0
 	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.SECTION	FP_105a07f8, CONST, LOCATE=0x105a07f8
+	.DATA.L	_imaging_isr_vec48
+	.SECTION	FP_105a0808, CONST, LOCATE=0x105a0808
+	.DATA.L	_cls_105a07cc_delete
+	.SECTION	FP_105a0810, CONST, LOCATE=0x105a0810
+	.DATA.L	_imaging_isr_vec48
 	.SECTION	FP_105a0818, CONST, LOCATE=0x105a0818
 	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.SECTION	FP_105a0854, CONST, LOCATE=0x105a0854
+	.DATA.L	_invoke_virtual_slot_then_helper
+	.SECTION	FP_105a085c, CONST, LOCATE=0x105a085c
+	.DATA.L	_shift_and_call_helper
+	.SECTION	FP_105a0864, CONST, LOCATE=0x105a0864
+	.DATA.L	_call_helper_with_shifted_byte_1043d646
+	.SECTION	FP_105a086c, CONST, LOCATE=0x105a086c
+	.DATA.L	_call_helper_with_shifted_byte_1043d65e
 	.SECTION	FP_105a0874, CONST, LOCATE=0x105a0874
 	.DATA.L	_call_helper_with_shifted_byte_1043d676
 	.SECTION	FP_105a087c, CONST, LOCATE=0x105a087c
 	.DATA.L	_call_helper_with_shifted_byte_1043d68e
+	.SECTION	FP_105a0884, CONST, LOCATE=0x105a0884
+	.DATA.L	_extract_field_from_status_word
 	.SECTION	FP_105a088c, CONST, LOCATE=0x105a088c
 	.DATA.L	_call_helper_with_byte_at_offset_0x126
 	.SECTION	FP_105a0894, CONST, LOCATE=0x105a0894
 	.DATA.L	_toggle_byte_and_call_helper
+	.SECTION	FP_105a089c, CONST, LOCATE=0x105a089c
+	.DATA.L	_invoke_virtual_slot_and_toggle_byte
+	.SECTION	FP_105a08a4, CONST, LOCATE=0x105a08a4
+	.DATA.L	_test_flag_against_byte_mask
 	.SECTION	FP_105a08ac, CONST, LOCATE=0x105a08ac
 	.DATA.L	_invert_byte_at_offset_0x127
+	.SECTION	FP_105a08c4, CONST, LOCATE=0x105a08c4
+	.DATA.L	_cls_105a0828_delete
+	.SECTION	FP_105a08cc, CONST, LOCATE=0x105a08cc
+	.DATA.L	_invoke_virtual_slot_then_helper
 	.SECTION	FP_105a08d4, CONST, LOCATE=0x105a08d4
 	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.SECTION	FP_105a094c, CONST, LOCATE=0x105a094c
+	.DATA.L	_dispatch_status_group_events
+	.SECTION	FP_105a095c, CONST, LOCATE=0x105a095c
+	.DATA.L	_cls_105a0920_delete
+	.SECTION	FP_105a0964, CONST, LOCATE=0x105a0964
+	.DATA.L	_dispatch_status_group_events
 	.SECTION	FP_105a096c, CONST, LOCATE=0x105a096c
 	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.SECTION	FP_105a09a4, CONST, LOCATE=0x105a09a4
+	.DATA.L	_imaging_isr_vec50
+	.SECTION	FP_105a09b4, CONST, LOCATE=0x105a09b4
+	.DATA.L	_cls_105a0978_delete
+	.SECTION	FP_105a09bc, CONST, LOCATE=0x105a09bc
+	.DATA.L	_imaging_isr_vec50
 	.SECTION	FP_105a09c4, CONST, LOCATE=0x105a09c4
 	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.SECTION	FP_105a0a28, CONST, LOCATE=0x105a0a28
+	.DATA.L	_call_two_helpers_with_offset
+	.SECTION	FP_105a0a38, CONST, LOCATE=0x105a0a38
+	.DATA.L	_cls_105a09fc_delete
+	.SECTION	FP_105a0a40, CONST, LOCATE=0x105a0a40
+	.DATA.L	_call_two_helpers_with_offset
+	.SECTION	FP_105a0a48, CONST, LOCATE=0x105a0a48
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0ab0, CONST, LOCATE=0x105a0ab0
+	.DATA.L	_call_virtual_slot_two_and_two_helpers
+	.SECTION	FP_105a0ac0, CONST, LOCATE=0x105a0ac0
+	.DATA.L	_cls_105a0a84_delete
+	.SECTION	FP_105a0ac8, CONST, LOCATE=0x105a0ac8
+	.DATA.L	_call_virtual_slot_two_and_two_helpers
+	.SECTION	FP_105a0ad0, CONST, LOCATE=0x105a0ad0
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0b38, CONST, LOCATE=0x105a0b38
+	.DATA.L	_call_virtual_slot_two_then_helper_10440460
+	.SECTION	FP_105a0b48, CONST, LOCATE=0x105a0b48
+	.DATA.L	_cls_105a0b0c_delete
+	.SECTION	FP_105a0b50, CONST, LOCATE=0x105a0b50
+	.DATA.L	_call_virtual_slot_two_then_helper_10440460
+	.SECTION	FP_105a0b58, CONST, LOCATE=0x105a0b58
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0bc0, CONST, LOCATE=0x105a0bc0
+	.DATA.L	_dispatch_object_state_flags
+	.SECTION	FP_105a0bd0, CONST, LOCATE=0x105a0bd0
+	.DATA.L	_cls_105a0b94_delete
+	.SECTION	FP_105a0bd8, CONST, LOCATE=0x105a0bd8
+	.DATA.L	_dispatch_object_state_flags
+	.SECTION	FP_105a0be0, CONST, LOCATE=0x105a0be0
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0c48, CONST, LOCATE=0x105a0c48
+	.DATA.L	_call_virtual_slot_two_then_helper_1044173c
+	.SECTION	FP_105a0c58, CONST, LOCATE=0x105a0c58
+	.DATA.L	_cls_105a0c1c_delete
+	.SECTION	FP_105a0c60, CONST, LOCATE=0x105a0c60
+	.DATA.L	_call_virtual_slot_two_then_helper_1044173c
+	.SECTION	FP_105a0c68, CONST, LOCATE=0x105a0c68
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0cfc, CONST, LOCATE=0x105a0cfc
+	.DATA.L	_osdc_sub_isr_vec56
+	.SECTION	FP_105a0d0c, CONST, LOCATE=0x105a0d0c
+	.DATA.L	_cls_105a0cd0_delete
+	.SECTION	FP_105a0d14, CONST, LOCATE=0x105a0d14
+	.DATA.L	_osdc_sub_isr_vec56
+	.SECTION	FP_105a0d1c, CONST, LOCATE=0x105a0d1c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0d88, CONST, LOCATE=0x105a0d88
+	.DATA.L	_dispatch_three_flagged_actions
+	.SECTION	FP_105a0d98, CONST, LOCATE=0x105a0d98
+	.DATA.L	_cls_105a0d5c_delete
+	.SECTION	FP_105a0da0, CONST, LOCATE=0x105a0da0
+	.DATA.L	_dispatch_three_flagged_actions
+	.SECTION	FP_105a0da8, CONST, LOCATE=0x105a0da8
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0e2c, CONST, LOCATE=0x105a0e2c
+	.DATA.L	_cls_105a0df8_delete
+	.SECTION	FP_105a0e34, CONST, LOCATE=0x105a0e34
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a0e3c, CONST, LOCATE=0x105a0e3c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0f3c, CONST, LOCATE=0x105a0f3c
+	.DATA.L	_cls_105a0f08_delete
+	.SECTION	FP_105a0f44, CONST, LOCATE=0x105a0f44
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a0f4c, CONST, LOCATE=0x105a0f4c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a13fc, CONST, LOCATE=0x105a13fc
+	.DATA.L	_cls_105a13c8_delete
+	.SECTION	FP_105a1404, CONST, LOCATE=0x105a1404
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a140c, CONST, LOCATE=0x105a140c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a167c, CONST, LOCATE=0x105a167c
+	.DATA.L	_cls_105a1648_delete
+	.SECTION	FP_105a1684, CONST, LOCATE=0x105a1684
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a168c, CONST, LOCATE=0x105a168c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a16fc, CONST, LOCATE=0x105a16fc
+	.DATA.L	_cls_105a16c8_delete
+	.SECTION	FP_105a1704, CONST, LOCATE=0x105a1704
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a170c, CONST, LOCATE=0x105a170c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a177c, CONST, LOCATE=0x105a177c
+	.DATA.L	_cls_105a1748_delete
+	.SECTION	FP_105a1784, CONST, LOCATE=0x105a1784
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a178c, CONST, LOCATE=0x105a178c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a181c, CONST, LOCATE=0x105a181c
+	.DATA.L	_cls_105a1798_delete
+	.SECTION	FP_105a1824, CONST, LOCATE=0x105a1824
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a182c, CONST, LOCATE=0x105a182c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a19e0, CONST, LOCATE=0x105a19e0
+	.DATA.L	_menu_build_substep0
+	.SECTION	FP_105a19e8, CONST, LOCATE=0x105a19e8
+	.DATA.L	_query_value_if_flag_set
+	.SECTION	FP_105a19f0, CONST, LOCATE=0x105a19f0
+	.DATA.L	_sd_cmd3_get_rca
+	.SECTION	FP_105a19f8, CONST, LOCATE=0x105a19f8
+	.DATA.L	_dispatch_on_short_field
+	.SECTION	FP_105a1a00, CONST, LOCATE=0x105a1a00
+	.DATA.L	_check_and_set_state_flag
+	.SECTION	FP_105a1a08, CONST, LOCATE=0x105a1a08
+	.DATA.L	_build_substep_371a
+	.SECTION	FP_105a1a10, CONST, LOCATE=0x105a1a10
+	.DATA.L	_build_substep_lens_query
+	.SECTION	FP_105a1a18, CONST, LOCATE=0x105a1a18
+	.DATA.L	_sd_send_acmd_after_app_cmd
+	.SECTION	FP_105a1a20, CONST, LOCATE=0x105a1a20
+	.DATA.L	_send_sd_acmd_after_app_cmd
+	.SECTION	FP_105a1a28, CONST, LOCATE=0x105a1a28
+	.DATA.L	_set_sdhc_block_size_512
+	.SECTION	FP_105a1a30, CONST, LOCATE=0x105a1a30
+	.DATA.L	_sd_select_bus_width
+	.SECTION	FP_105a1a38, CONST, LOCATE=0x105a1a38
+	.DATA.L	_call_two_helpers_with_struct_fields_1044a87e
+	.SECTION	FP_105a1a40, CONST, LOCATE=0x105a1a40
+	.DATA.L	_poll_status_with_retry_1044a574
+	.SECTION	FP_105a1a48, CONST, LOCATE=0x105a1a48
+	.DATA.L	_check_and_get_value
+	.SECTION	FP_105a1a50, CONST, LOCATE=0x105a1a50
+	.DATA.L	_set_field_and_call_helper_1044a60e
+	.SECTION	FP_105a1a58, CONST, LOCATE=0x105a1a58
+	.DATA.L	_call_helper_then_followup
+	.SECTION	FP_105a1a60, CONST, LOCATE=0x105a1a60
+	.DATA.L	_iterate_virtual_method_table
+	.SECTION	FP_105a1a68, CONST, LOCATE=0x105a1a68
+	.DATA.L	_check_sd_card_csd_valid
+	.SECTION	FP_105a1a70, CONST, LOCATE=0x105a1a70
+	.DATA.L	_init_object_with_two_ids_1044a72c
+	.SECTION	FP_105a1a78, CONST, LOCATE=0x105a1a78
+	.DATA.L	_init_sdhc_data_width
+	.SECTION	FP_105a1a80, CONST, LOCATE=0x105a1a80
+	.DATA.L	_poll_sd_card_response
 	.SECTION	FP_105a1ad0, CONST, LOCATE=0x105a1ad0
 	.DATA.L	_layout_wait_ready
+	.SECTION	FP_105a1ad8, CONST, LOCATE=0x105a1ad8
+	.DATA.L	_wait_for_flag_then_acknowledge
 	.SECTION	FP_105a1ae0, CONST, LOCATE=0x105a1ae0
 	.DATA.L	_toggle_control_flag_and_notify
+	.SECTION	FP_105a1b00, CONST, LOCATE=0x105a1b00
+	.DATA.L	_sdhc_interrupt_handler
+	.SECTION	FP_105a1b10, CONST, LOCATE=0x105a1b10
+	.DATA.L	_cls_105a1a84_delete
 	.SECTION	FP_105a1b18, CONST, LOCATE=0x105a1b18
 	.DATA.L	_sdhc_interrupt_handler
 	.SECTION	FP_105a1b20, CONST, LOCATE=0x105a1b20
 	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a1c20, CONST, LOCATE=0x105a1c20
+	.DATA.L	_cls_105a1bec_delete
+	.SECTION	FP_105a1c28, CONST, LOCATE=0x105a1c28
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a1c30, CONST, LOCATE=0x105a1c30
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a1de8, CONST, LOCATE=0x105a1de8
+	.DATA.L	_cls_105a1c6c_delete
+	.SECTION	FP_105a1df0, CONST, LOCATE=0x105a1df0
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a1df8, CONST, LOCATE=0x105a1df8
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a1e10, CONST, LOCATE=0x105a1e10
+	.DATA.L	_free_object_if_flag_set_1044ce88
+	.SECTION	FP_105a1e68, CONST, LOCATE=0x105a1e68
+	.DATA.L	_call_virtual_slot_two_on_offset_1044cf36
+	.SECTION	FP_105a1e78, CONST, LOCATE=0x105a1e78
+	.DATA.L	_cls_105a1e3c_delete
+	.SECTION	FP_105a1e80, CONST, LOCATE=0x105a1e80
+	.DATA.L	_call_virtual_slot_two_on_offset_1044cf36
+	.SECTION	FP_105a1e88, CONST, LOCATE=0x105a1e88
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a1f38, CONST, LOCATE=0x105a1f38
+	.DATA.L	_call_virtual_slot_two_on_offset_field
+	.SECTION	FP_105a1f48, CONST, LOCATE=0x105a1f48
+	.DATA.L	_cls_105a1f0c_delete
+	.SECTION	FP_105a1f50, CONST, LOCATE=0x105a1f50
+	.DATA.L	_call_virtual_slot_two_on_offset_field
+	.SECTION	FP_105a1f58, CONST, LOCATE=0x105a1f58
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a203c, CONST, LOCATE=0x105a203c
+	.DATA.L	_call_virtual_slot_two_on_offset_1044e1fc
+	.SECTION	FP_105a204c, CONST, LOCATE=0x105a204c
+	.DATA.L	_cls_105a2010_delete
+	.SECTION	FP_105a2054, CONST, LOCATE=0x105a2054
+	.DATA.L	_call_virtual_slot_two_on_offset_1044e1fc
+	.SECTION	FP_105a205c, CONST, LOCATE=0x105a205c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a20f8, CONST, LOCATE=0x105a20f8
+	.DATA.L	_call_virtual_slot_two_on_member_10450f5c
+	.SECTION	FP_105a2108, CONST, LOCATE=0x105a2108
+	.DATA.L	_cls_105a20cc_delete
+	.SECTION	FP_105a2110, CONST, LOCATE=0x105a2110
+	.DATA.L	_call_virtual_slot_two_on_member_10450f5c
+	.SECTION	FP_105a2118, CONST, LOCATE=0x105a2118
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a228c, CONST, LOCATE=0x105a228c
+	.DATA.L	_call_virtual_slot_two_on_member_10451792
+	.SECTION	FP_105a229c, CONST, LOCATE=0x105a229c
+	.DATA.L	_cls_105a2260_delete
+	.SECTION	FP_105a22a4, CONST, LOCATE=0x105a22a4
+	.DATA.L	_call_virtual_slot_two_on_member_10451792
+	.SECTION	FP_105a22ac, CONST, LOCATE=0x105a22ac
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a2310, CONST, LOCATE=0x105a2310
+	.DATA.L	_call_virtual_slot_two_on_member_10451c2a
+	.SECTION	FP_105a2320, CONST, LOCATE=0x105a2320
+	.DATA.L	_cls_105a22e4_delete
+	.SECTION	FP_105a2328, CONST, LOCATE=0x105a2328
+	.DATA.L	_call_virtual_slot_two_on_member_10451c2a
+	.SECTION	FP_105a2330, CONST, LOCATE=0x105a2330
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a23b4, CONST, LOCATE=0x105a23b4
+	.DATA.L	_call_virtual_slot_two_on_member_1045207e
+	.SECTION	FP_105a23c4, CONST, LOCATE=0x105a23c4
+	.DATA.L	_cls_105a2388_delete
+	.SECTION	FP_105a23cc, CONST, LOCATE=0x105a23cc
+	.DATA.L	_call_virtual_slot_two_on_member_1045207e
+	.SECTION	FP_105a23d4, CONST, LOCATE=0x105a23d4
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a247c, CONST, LOCATE=0x105a247c
+	.DATA.L	_call_virtual_slot_two_on_member_10452b04
+	.SECTION	FP_105a248c, CONST, LOCATE=0x105a248c
+	.DATA.L	_cls_105a2450_delete
+	.SECTION	FP_105a2494, CONST, LOCATE=0x105a2494
+	.DATA.L	_call_virtual_slot_two_on_member_10452b04
+	.SECTION	FP_105a249c, CONST, LOCATE=0x105a249c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a2550, CONST, LOCATE=0x105a2550
+	.DATA.L	_call_virtual_slot_two_on_member_104537e0
+	.SECTION	FP_105a2560, CONST, LOCATE=0x105a2560
+	.DATA.L	_cls_105a2524_delete
+	.SECTION	FP_105a2568, CONST, LOCATE=0x105a2568
+	.DATA.L	_call_virtual_slot_two_on_member_104537e0
+	.SECTION	FP_105a2570, CONST, LOCATE=0x105a2570
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a2754, CONST, LOCATE=0x105a2754
+	.DATA.L	_call_virtual_slot_two_on_member_10453c7c
+	.SECTION	FP_105a2764, CONST, LOCATE=0x105a2764
+	.DATA.L	_cls_105a2728_delete
+	.SECTION	FP_105a276c, CONST, LOCATE=0x105a276c
+	.DATA.L	_call_virtual_slot_two_on_member_10453c7c
+	.SECTION	FP_105a2774, CONST, LOCATE=0x105a2774
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a27d4, CONST, LOCATE=0x105a27d4
+	.DATA.L	_call_virtual_slot_two_on_member_10456f82
+	.SECTION	FP_105a27e4, CONST, LOCATE=0x105a27e4
+	.DATA.L	_cls_105a27a8_delete
+	.SECTION	FP_105a27ec, CONST, LOCATE=0x105a27ec
+	.DATA.L	_call_virtual_slot_two_on_member_10456f82
+	.SECTION	FP_105a27f4, CONST, LOCATE=0x105a27f4
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a284c, CONST, LOCATE=0x105a284c
+	.DATA.L	_call_virtual_slot_two_on_member_104574f2
+	.SECTION	FP_105a285c, CONST, LOCATE=0x105a285c
+	.DATA.L	_cls_105a2820_delete
+	.SECTION	FP_105a2864, CONST, LOCATE=0x105a2864
+	.DATA.L	_call_virtual_slot_two_on_member_104574f2
+	.SECTION	FP_105a286c, CONST, LOCATE=0x105a286c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a28e0, CONST, LOCATE=0x105a28e0
+	.DATA.L	_call_virtual_slot_two_on_member_1045782a
+	.SECTION	FP_105a28f0, CONST, LOCATE=0x105a28f0
+	.DATA.L	_cls_105a28b4_delete
+	.SECTION	FP_105a28f8, CONST, LOCATE=0x105a28f8
+	.DATA.L	_call_virtual_slot_two_on_member_1045782a
+	.SECTION	FP_105a2900, CONST, LOCATE=0x105a2900
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a2954, CONST, LOCATE=0x105a2954
+	.DATA.L	_call_virtual_slot_two_on_member_104581dc
+	.SECTION	FP_105a2964, CONST, LOCATE=0x105a2964
+	.DATA.L	_cls_105a2928_delete
+	.SECTION	FP_105a296c, CONST, LOCATE=0x105a296c
+	.DATA.L	_call_virtual_slot_two_on_member_104581dc
+	.SECTION	FP_105a2974, CONST, LOCATE=0x105a2974
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a29e0, CONST, LOCATE=0x105a29e0
+	.DATA.L	_call_virtual_slot_two_on_member_104583c2
+	.SECTION	FP_105a29f0, CONST, LOCATE=0x105a29f0
+	.DATA.L	_cls_105a29b4_delete
+	.SECTION	FP_105a29f8, CONST, LOCATE=0x105a29f8
+	.DATA.L	_call_virtual_slot_two_on_member_104583c2
+	.SECTION	FP_105a2a00, CONST, LOCATE=0x105a2a00
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a2a60, CONST, LOCATE=0x105a2a60
+	.DATA.L	_call_virtual_slot_two_on_member_10458ff8
+	.SECTION	FP_105a2a70, CONST, LOCATE=0x105a2a70
+	.DATA.L	_cls_105a2a34_delete
+	.SECTION	FP_105a2a78, CONST, LOCATE=0x105a2a78
+	.DATA.L	_call_virtual_slot_two_on_member_10458ff8
+	.SECTION	FP_105a2a80, CONST, LOCATE=0x105a2a80
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a5d50, CONST, LOCATE=0x105a5d50
+	.DATA.L	_cls_105a5cb4_delete
+	.SECTION	FP_105a5d58, CONST, LOCATE=0x105a5d58
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a6ab0, CONST, LOCATE=0x105a6ab0
+	.DATA.L	_cls_105a6a14_delete
+	.SECTION	FP_105a6ab8, CONST, LOCATE=0x105a6ab8
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a6af0, CONST, LOCATE=0x105a6af0
+	.DATA.L	_read_byte_and_mask_1045f2ec
+	.SECTION	FP_105a72cc, CONST, LOCATE=0x105a72cc
+	.DATA.L	_cls_105a7230_delete
+	.SECTION	FP_105a72d4, CONST, LOCATE=0x105a72d4
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a73bc, CONST, LOCATE=0x105a73bc
+	.DATA.L	_cls_105a7320_delete
+	.SECTION	FP_105a73c4, CONST, LOCATE=0x105a73c4
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a76dc, CONST, LOCATE=0x105a76dc
+	.DATA.L	_cls_105a7640_delete
+	.SECTION	FP_105a76e4, CONST, LOCATE=0x105a76e4
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a7808, CONST, LOCATE=0x105a7808
+	.DATA.L	_cls_105a776c_delete
+	.SECTION	FP_105a7810, CONST, LOCATE=0x105a7810
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a78b4, CONST, LOCATE=0x105a78b4
+	.DATA.L	_cls_105a7818_delete
+	.SECTION	FP_105a78bc, CONST, LOCATE=0x105a78bc
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a7a30, CONST, LOCATE=0x105a7a30
+	.DATA.L	_cls_105a7994_delete
+	.SECTION	FP_105a7a38, CONST, LOCATE=0x105a7a38
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a7b38, CONST, LOCATE=0x105a7b38
+	.DATA.L	_cls_105a7a9c_delete
+	.SECTION	FP_105a7b40, CONST, LOCATE=0x105a7b40
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a7be4, CONST, LOCATE=0x105a7be4
+	.DATA.L	_cls_105a7b48_delete
+	.SECTION	FP_105a7bec, CONST, LOCATE=0x105a7bec
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a7c8c, CONST, LOCATE=0x105a7c8c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105a7c94, CONST, LOCATE=0x105a7c94
+	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a7d40, CONST, LOCATE=0x105a7d40
+	.DATA.L	_dispatch_virtual_slot_two_on_offset
+	.SECTION	FP_105a7d50, CONST, LOCATE=0x105a7d50
+	.DATA.L	_cls_105a7d14_delete
+	.SECTION	FP_105a7d58, CONST, LOCATE=0x105a7d58
+	.DATA.L	_dispatch_virtual_slot_two_on_offset
 	.SECTION	FP_105a7d60, CONST, LOCATE=0x105a7d60
 	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a7d98, CONST, LOCATE=0x105a7d98
+	.DATA.L	_ui_task6_body
+	.SECTION	FP_105a7da8, CONST, LOCATE=0x105a7da8
+	.DATA.L	_cls_105a7d6c_delete
 	.SECTION	FP_105a7db0, CONST, LOCATE=0x105a7db0
 	.DATA.L	_ui_task6_body
 	.SECTION	FP_105a7e24, CONST, LOCATE=0x105a7e24
@@ -271,120 +4115,2500 @@
 	.DATA.L	_cpucom_poll_on_irq15
 	.SECTION	FP_105a7f5c, CONST, LOCATE=0x105a7f5c
 	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a8b68, CONST, LOCATE=0x105a8b68
+	.DATA.L	_screen_mgr_on_status_a
+	.SECTION	FP_105a8b70, CONST, LOCATE=0x105a8b70
+	.DATA.L	_screen_mgr_task
+	.SECTION	FP_105a8b80, CONST, LOCATE=0x105a8b80
+	.DATA.L	_cls_105a8b34_delete
+	.SECTION	FP_105a8b90, CONST, LOCATE=0x105a8b90
+	.DATA.L	_screen_mgr_on_status_a
+	.SECTION	FP_105a8ba0, CONST, LOCATE=0x105a8ba0
+	.DATA.L	_cls_105a8b34_delete
 	.SECTION	FP_105a8ba8, CONST, LOCATE=0x105a8ba8
 	.DATA.L	_screen_mgr_task
+	.SECTION	FP_105a8d2c, CONST, LOCATE=0x105a8d2c
+	.DATA.L	_alloc_and_init_event_pair
+	.SECTION	FP_105a8d34, CONST, LOCATE=0x105a8d34
+	.DATA.L	_set_flag_if_check_passes_1046c206
+	.SECTION	FP_105a8d3c, CONST, LOCATE=0x105a8d3c
+	.DATA.L	_signal_completion_and_notify
+	.SECTION	FP_105a8d54, CONST, LOCATE=0x105a8d54
+	.DATA.L	_cls_105a8d00_delete
 	.SECTION	FP_105a8d5c, CONST, LOCATE=0x105a8d5c
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105a8d64, CONST, LOCATE=0x105a8d64
+	.DATA.L	_signal_completion_and_notify
+	.SECTION	FP_105a8d74, CONST, LOCATE=0x105a8d74
+	.DATA.L	_cls_105a8d00_delete
+	.SECTION	FP_105a8d7c, CONST, LOCATE=0x105a8d7c
+	.DATA.L	_set_flag_if_check_passes_1046c206
+	.SECTION	FP_105a8d8c, CONST, LOCATE=0x105a8d8c
+	.DATA.L	_cls_105a8d00_delete
+	.SECTION	FP_105a8d9c, CONST, LOCATE=0x105a8d9c
+	.DATA.L	_alloc_and_init_event_pair
+	.SECTION	FP_105a9094, CONST, LOCATE=0x105a9094
+	.DATA.L	_set_flag_on_event_id
+	.SECTION	FP_105a909c, CONST, LOCATE=0x105a909c
+	.DATA.L	_advance_timer_on_event_0x2d
+	.SECTION	FP_105a90ac, CONST, LOCATE=0x105a90ac
+	.DATA.L	_cls_105a9068_delete
+	.SECTION	FP_105a90b4, CONST, LOCATE=0x105a90b4
+	.DATA.L	_set_flag_on_event_id
+	.SECTION	FP_105a90c4, CONST, LOCATE=0x105a90c4
+	.DATA.L	_cls_105a9068_delete
+	.SECTION	FP_105a90cc, CONST, LOCATE=0x105a90cc
+	.DATA.L	_advance_timer_on_event_0x2d
+	.SECTION	FP_105a90d4, CONST, LOCATE=0x105a90d4
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a9a9c, CONST, LOCATE=0x105a9a9c
+	.DATA.L	_cls_105a9920_delete
+	.SECTION	FP_105a9aa4, CONST, LOCATE=0x105a9aa4
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105a9aac, CONST, LOCATE=0x105a9aac
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a9ac4, CONST, LOCATE=0x105a9ac4
+	.DATA.L	_free_object_if_flag_set_1047314a
+	.SECTION	FP_105a9b0c, CONST, LOCATE=0x105a9b0c
+	.DATA.L	_cls_105a9ac8_delete
+	.SECTION	FP_105a9b14, CONST, LOCATE=0x105a9b14
+	.DATA.L	_set_flag_if_event_id_matches_10471116
+	.SECTION	FP_105a9b24, CONST, LOCATE=0x105a9b24
+	.DATA.L	_cls_105a9ac8_delete
 	.SECTION	FP_105a9b2c, CONST, LOCATE=0x105a9b2c
 	.DATA.L	_run_infinite_event_loop
+	.SECTION	FP_105aa4dc, CONST, LOCATE=0x105aa4dc
+	.DATA.L	_test_two_bit_flags
+	.SECTION	FP_105aa4e4, CONST, LOCATE=0x105aa4e4
+	.DATA.L	_iterate_virtual_method_until_nonzero
+	.SECTION	FP_105aa4ec, CONST, LOCATE=0x105aa4ec
+	.DATA.L	_poll_virtual_method_until_nonzero
+	.SECTION	FP_105aa594, CONST, LOCATE=0x105aa594
+	.DATA.L	_dispatch_command_by_id_10477d70
+	.SECTION	FP_105aa5a4, CONST, LOCATE=0x105aa5a4
+	.DATA.L	_cls_105aa568_delete
+	.SECTION	FP_105aa5ac, CONST, LOCATE=0x105aa5ac
+	.DATA.L	_dispatch_command_by_id_10477d70
+	.SECTION	FP_105aa74c, CONST, LOCATE=0x105aa74c
+	.DATA.L	_build_and_send_status_packet_1047b38a
+	.SECTION	FP_105aa75c, CONST, LOCATE=0x105aa75c
+	.DATA.L	_clear_flag_if_two_checks_pass_1047b49a
+	.SECTION	FP_105aa76c, CONST, LOCATE=0x105aa76c
+	.DATA.L	_process_event_queue_entry_1047b4d8
+	.SECTION	FP_105aa77c, CONST, LOCATE=0x105aa77c
+	.DATA.L	_clear_field_if_two_checks_pass_1047b55e
+	.SECTION	FP_105aa78c, CONST, LOCATE=0x105aa78c
+	.DATA.L	_copy_four_bytes_and_check_state
+	.SECTION	FP_105aa79c, CONST, LOCATE=0x105aa79c
+	.DATA.L	_clear_field_if_two_checks_pass_1047b606
+	.SECTION	FP_105aa7ac, CONST, LOCATE=0x105aa7ac
+	.DATA.L	_clear_field_if_two_checks_pass_1047b648
+	.SECTION	FP_105aa7bc, CONST, LOCATE=0x105aa7bc
+	.DATA.L	_clear_flag_if_two_checks_pass_1047b68e
+	.SECTION	FP_105aa7cc, CONST, LOCATE=0x105aa7cc
+	.DATA.L	_register_object_with_callback
+	.SECTION	FP_105aa7dc, CONST, LOCATE=0x105aa7dc
+	.DATA.L	_process_object_state_transition_1047b754
+	.SECTION	FP_105aa7ec, CONST, LOCATE=0x105aa7ec
+	.DATA.L	_submit_request_and_handle_result
+	.SECTION	FP_105aa7fc, CONST, LOCATE=0x105aa7fc
+	.DATA.L	_clear_field_if_two_checks_pass_1047b6d2
+	.SECTION	FP_105aa80c, CONST, LOCATE=0x105aa80c
+	.DATA.L	_clear_flag_if_two_checks_pass_1047b716
+	.SECTION	FP_105aa81c, CONST, LOCATE=0x105aa81c
+	.DATA.L	_process_object_event_1047b918
+	.SECTION	FP_105aa82c, CONST, LOCATE=0x105aa82c
+	.DATA.L	_process_object_state_change_1047b99e
+	.SECTION	FP_105aa83c, CONST, LOCATE=0x105aa83c
+	.DATA.L	_clear_field_on_two_checks
+	.SECTION	FP_105aa84c, CONST, LOCATE=0x105aa84c
+	.DATA.L	_copy_and_init_struct_block
 	.SECTION	FP_105aa85c, CONST, LOCATE=0x105aa85c
 	.DATA.L	_init_object_with_flag_and_zero
+	.SECTION	FP_105aa86c, CONST, LOCATE=0x105aa86c
+	.DATA.L	_clear_offset_if_predicate_true
+	.SECTION	FP_105aa87c, CONST, LOCATE=0x105aa87c
+	.DATA.L	_clear_flag_if_check_passes
+	.SECTION	FP_105aa89c, CONST, LOCATE=0x105aa89c
+	.DATA.L	_clear_field_if_two_checks_pass_1047bc58
+	.SECTION	FP_105aa8e8, CONST, LOCATE=0x105aa8e8
+	.DATA.L	_allocate_and_init_event_struct_1047ac40
+	.SECTION	FP_105aa8f0, CONST, LOCATE=0x105aa8f0
+	.DATA.L	_allocate_and_init_struct_with_params_1047ac7c
+	.SECTION	FP_105aa8f8, CONST, LOCATE=0x105aa8f8
+	.DATA.L	_allocate_and_init_struct_with_params_1047acb8
+	.SECTION	FP_105aa900, CONST, LOCATE=0x105aa900
+	.DATA.L	_init_struct_with_params_1047acf4
+	.SECTION	FP_105aa908, CONST, LOCATE=0x105aa908
+	.DATA.L	_allocate_and_init_struct_1047ad30
+	.SECTION	FP_105aa910, CONST, LOCATE=0x105aa910
+	.DATA.L	_allocate_and_fill_struct_1047ad78
+	.SECTION	FP_105aa918, CONST, LOCATE=0x105aa918
+	.DATA.L	_allocate_and_fill_struct_1047adc0
+	.SECTION	FP_105aa920, CONST, LOCATE=0x105aa920
+	.DATA.L	_allocate_and_init_struct_with_params_1047ae12
+	.SECTION	FP_105aa928, CONST, LOCATE=0x105aa928
+	.DATA.L	_allocate_and_init_struct_with_params_1047ae5a
+	.SECTION	FP_105aa930, CONST, LOCATE=0x105aa930
+	.DATA.L	_allocate_and_init_struct_1047ae98
+	.SECTION	FP_105aa938, CONST, LOCATE=0x105aa938
+	.DATA.L	_allocate_and_init_struct_with_params_1047aed6
 	.SECTION	FP_105aa940, CONST, LOCATE=0x105aa940
 	.DATA.L	_init_struct_with_flag_and_param
+	.SECTION	FP_105aa948, CONST, LOCATE=0x105aa948
+	.DATA.L	_init_struct_with_timeout
+	.SECTION	FP_105aa950, CONST, LOCATE=0x105aa950
+	.DATA.L	_init_struct_with_offset_and_flag
+	.SECTION	FP_105aa958, CONST, LOCATE=0x105aa958
+	.DATA.L	_check_flag_and_copy_or_queue
+	.SECTION	FP_105aa960, CONST, LOCATE=0x105aa960
+	.DATA.L	_init_struct_with_fixed_size
+	.SECTION	FP_105aa968, CONST, LOCATE=0x105aa968
+	.DATA.L	_allocate_and_init_struct_with_params_1047b074
+	.SECTION	FP_105aa970, CONST, LOCATE=0x105aa970
+	.DATA.L	_allocate_and_init_struct_1047b0be
+	.SECTION	FP_105aa978, CONST, LOCATE=0x105aa978
+	.DATA.L	_allocate_and_init_struct_1047b0fc
+	.SECTION	FP_105aa980, CONST, LOCATE=0x105aa980
+	.DATA.L	_init_struct_with_params_1047b146
+	.SECTION	FP_105aa988, CONST, LOCATE=0x105aa988
+	.DATA.L	_allocate_and_init_struct_1047b184
+	.SECTION	FP_105aa990, CONST, LOCATE=0x105aa990
+	.DATA.L	_copy_block_and_dispatch_or_queue
+	.SECTION	FP_105aa998, CONST, LOCATE=0x105aa998
+	.DATA.L	_dispatch_command_by_type_1047abb6
+	.SECTION	FP_105aa9a0, CONST, LOCATE=0x105aa9a0
+	.DATA.L	_dispatch_event_handler
+	.SECTION	FP_105aa9b0, CONST, LOCATE=0x105aa9b0
+	.DATA.L	_cls_105aa8bc_delete
 	.SECTION	FP_105aa9b8, CONST, LOCATE=0x105aa9b8
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_105aa9c0, CONST, LOCATE=0x105aa9c0
 	.DATA.L	_dispatch_event_handler
+	.SECTION	FP_105aa9d0, CONST, LOCATE=0x105aa9d0
+	.DATA.L	_cls_105aa8bc_delete
+	.SECTION	FP_105aa9d8, CONST, LOCATE=0x105aa9d8
+	.DATA.L	_dispatch_command_by_type_1047abb6
+	.SECTION	FP_105aaa8c, CONST, LOCATE=0x105aaa8c
+	.DATA.L	_allocate_and_init_struct_1047cca4
+	.SECTION	FP_105aaa94, CONST, LOCATE=0x105aaa94
+	.DATA.L	_allocate_and_init_struct_with_params_1047cce0
+	.SECTION	FP_105aaa9c, CONST, LOCATE=0x105aaa9c
+	.DATA.L	_init_struct_and_notify_1047cd1c
+	.SECTION	FP_105aaaa4, CONST, LOCATE=0x105aaaa4
+	.DATA.L	_allocate_and_init_struct_with_params_1047cd58
+	.SECTION	FP_105aaaac, CONST, LOCATE=0x105aaaac
+	.DATA.L	_call_helper_with_field_0x28
+	.SECTION	FP_105aaab4, CONST, LOCATE=0x105aaab4
+	.DATA.L	_call_subobject_method_1047cda6
+	.SECTION	FP_105aaabc, CONST, LOCATE=0x105aaabc
+	.DATA.L	_dispatch_mode_change_event_1047cdb8
+	.SECTION	FP_105aaacc, CONST, LOCATE=0x105aaacc
+	.DATA.L	_cls_105aaa50_delete
+	.SECTION	FP_105aaad4, CONST, LOCATE=0x105aaad4
+	.DATA.L	_store_value_and_check_allocation
+	.SECTION	FP_105aaadc, CONST, LOCATE=0x105aaadc
+	.DATA.L	_reset_object_state_fields_1047cbe2
+	.SECTION	FP_105aaaec, CONST, LOCATE=0x105aaaec
+	.DATA.L	_allocate_and_init_struct_1047cca4
+	.SECTION	FP_105aaaf4, CONST, LOCATE=0x105aaaf4
+	.DATA.L	_call_helper_with_flag_0x10001
+	.SECTION	FP_105aaafc, CONST, LOCATE=0x105aaafc
+	.DATA.L	_allocate_and_init_struct_with_params_1047cce0
+	.SECTION	FP_105aab04, CONST, LOCATE=0x105aab04
+	.DATA.L	_call_helper_with_flag_0x10003
+	.SECTION	FP_105aab0c, CONST, LOCATE=0x105aab0c
+	.DATA.L	_call_helper_with_flag_0x10004
+	.SECTION	FP_105aab14, CONST, LOCATE=0x105aab14
+	.DATA.L	_call_helper_with_constant_0x10005
+	.SECTION	FP_105aab1c, CONST, LOCATE=0x105aab1c
+	.DATA.L	_call_helper_with_flag_0x10006
+	.SECTION	FP_105aab24, CONST, LOCATE=0x105aab24
+	.DATA.L	_call_helper_with_flag_0x10007
+	.SECTION	FP_105aab2c, CONST, LOCATE=0x105aab2c
+	.DATA.L	_call_helper_with_constant_0x10009
+	.SECTION	FP_105aab34, CONST, LOCATE=0x105aab34
+	.DATA.L	_call_helper_with_flag_0x10008_1047d79c
+	.SECTION	FP_105aab3c, CONST, LOCATE=0x105aab3c
+	.DATA.L	_call_helper_with_flag_0x10008_1047d7a8
+	.SECTION	FP_105aab44, CONST, LOCATE=0x105aab44
+	.DATA.L	_call_helper_with_field_0x28
 	.SECTION	FP_105aab4c, CONST, LOCATE=0x105aab4c
 	.DATA.L	_call_subobject_method_1047cda6
+	.SECTION	FP_105aab54, CONST, LOCATE=0x105aab54
+	.DATA.L	_call_helper_with_constant_0x10034
+	.SECTION	FP_105aab5c, CONST, LOCATE=0x105aab5c
+	.DATA.L	_init_struct_and_notify_1047cd1c
+	.SECTION	FP_105aab64, CONST, LOCATE=0x105aab64
+	.DATA.L	_call_helper_with_constant_0x10035
+	.SECTION	FP_105aab6c, CONST, LOCATE=0x105aab6c
+	.DATA.L	_call_helper_with_constant_0x1000a
+	.SECTION	FP_105aab74, CONST, LOCATE=0x105aab74
+	.DATA.L	_call_helper_with_constant_0x1000b
+	.SECTION	FP_105aab7c, CONST, LOCATE=0x105aab7c
+	.DATA.L	_call_helper_with_constant_0x1000c
+	.SECTION	FP_105aab84, CONST, LOCATE=0x105aab84
+	.DATA.L	_call_helper_with_constant_0x1000d
+	.SECTION	FP_105aab8c, CONST, LOCATE=0x105aab8c
+	.DATA.L	_call_helper_with_constant_0x1000e
+	.SECTION	FP_105aab94, CONST, LOCATE=0x105aab94
+	.DATA.L	_allocate_and_init_struct_with_params_1047cd58
+	.SECTION	FP_105aaba4, CONST, LOCATE=0x105aaba4
+	.DATA.L	_cls_105aaa50_delete
 	.SECTION	FP_105aabac, CONST, LOCATE=0x105aabac
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105aabb4, CONST, LOCATE=0x105aabb4
+	.DATA.L	_dispatch_mode_change_event_1047cdb8
+	.SECTION	FP_105aac2c, CONST, LOCATE=0x105aac2c
+	.DATA.L	_dispatch_virtual_call_via_helper_1047d21a
+	.SECTION	FP_105aac34, CONST, LOCATE=0x105aac34
+	.DATA.L	_dispatch_virtual_call_via_helper_1047d244
+	.SECTION	FP_105aac3c, CONST, LOCATE=0x105aac3c
+	.DATA.L	_dispatch_virtual_call_via_helper_1047d26e
+	.SECTION	FP_105aac44, CONST, LOCATE=0x105aac44
+	.DATA.L	_dispatch_virtual_method_on_object_1047d298
+	.SECTION	FP_105aac4c, CONST, LOCATE=0x105aac4c
+	.DATA.L	_invoke_virtual_method_on_object_1047d2c2
+	.SECTION	FP_105aac54, CONST, LOCATE=0x105aac54
+	.DATA.L	_invoke_virtual_method_with_offset_1047d2fa
+	.SECTION	FP_105aac5c, CONST, LOCATE=0x105aac5c
+	.DATA.L	_invoke_virtual_method_with_offset_1047d332
+	.SECTION	FP_105aac64, CONST, LOCATE=0x105aac64
+	.DATA.L	_invoke_virtual_method_with_offset_1047d36e
+	.SECTION	FP_105aac6c, CONST, LOCATE=0x105aac6c
+	.DATA.L	_dispatch_virtual_slot_13
+	.SECTION	FP_105aac74, CONST, LOCATE=0x105aac74
+	.DATA.L	_dispatch_virtual_slot_14
+	.SECTION	FP_105aac7c, CONST, LOCATE=0x105aac7c
+	.DATA.L	_dispatch_virtual_slot_15_1047d3fe
 	.SECTION	FP_105aac84, CONST, LOCATE=0x105aac84
 	.DATA.L	_dispatch_two_virtual_calls_1047d42a
+	.SECTION	FP_105aac8c, CONST, LOCATE=0x105aac8c
+	.DATA.L	_dispatch_virtual_call_on_two_objects
+	.SECTION	FP_105aac94, CONST, LOCATE=0x105aac94
+	.DATA.L	_dispatch_virtual_slot_18
+	.SECTION	FP_105aac9c, CONST, LOCATE=0x105aac9c
+	.DATA.L	_dispatch_virtual_slot_15_1047d4da
+	.SECTION	FP_105aaca4, CONST, LOCATE=0x105aaca4
+	.DATA.L	_dispatch_virtual_slot_20
+	.SECTION	FP_105aacac, CONST, LOCATE=0x105aacac
+	.DATA.L	_dispatch_virtual_call_via_object_1047d506
+	.SECTION	FP_105aacb4, CONST, LOCATE=0x105aacb4
+	.DATA.L	_dispatch_virtual_method_slot_45
+	.SECTION	FP_105aacbc, CONST, LOCATE=0x105aacbc
+	.DATA.L	_dispatch_virtual_call_with_offset
+	.SECTION	FP_105aacc4, CONST, LOCATE=0x105aacc4
+	.DATA.L	_dispatch_virtual_method_slot_24
+	.SECTION	FP_105aaccc, CONST, LOCATE=0x105aaccc
+	.DATA.L	_dispatch_virtual_method_via_vtable
+	.SECTION	FP_105aacd4, CONST, LOCATE=0x105aacd4
+	.DATA.L	_dispatch_virtual_slot_21
+	.SECTION	FP_105aad04, CONST, LOCATE=0x105aad04
+	.DATA.L	_call_helper_with_0x10000
+	.SECTION	FP_105aad0c, CONST, LOCATE=0x105aad0c
+	.DATA.L	_call_helper_with_flag_0x10001
+	.SECTION	FP_105aad14, CONST, LOCATE=0x105aad14
+	.DATA.L	_call_helper_with_flag_0x10002
+	.SECTION	FP_105aad1c, CONST, LOCATE=0x105aad1c
+	.DATA.L	_call_helper_with_flag_0x10003
+	.SECTION	FP_105aad24, CONST, LOCATE=0x105aad24
+	.DATA.L	_call_helper_with_flag_0x10004
+	.SECTION	FP_105aad2c, CONST, LOCATE=0x105aad2c
+	.DATA.L	_call_helper_with_constant_0x10005
+	.SECTION	FP_105aad34, CONST, LOCATE=0x105aad34
+	.DATA.L	_call_helper_with_flag_0x10006
+	.SECTION	FP_105aad3c, CONST, LOCATE=0x105aad3c
+	.DATA.L	_call_helper_with_flag_0x10007
+	.SECTION	FP_105aad44, CONST, LOCATE=0x105aad44
+	.DATA.L	_call_helper_with_constant_0x10009
+	.SECTION	FP_105aad4c, CONST, LOCATE=0x105aad4c
+	.DATA.L	_call_helper_with_flag_0x10008_1047d79c
+	.SECTION	FP_105aad54, CONST, LOCATE=0x105aad54
+	.DATA.L	_call_helper_with_flag_0x10008_1047d7a8
+	.SECTION	FP_105aad5c, CONST, LOCATE=0x105aad5c
+	.DATA.L	_call_helper_with_constant_0x10032
+	.SECTION	FP_105aad64, CONST, LOCATE=0x105aad64
+	.DATA.L	_call_helper_with_constant_0x10033
+	.SECTION	FP_105aad6c, CONST, LOCATE=0x105aad6c
+	.DATA.L	_call_helper_with_constant_0x10034
+	.SECTION	FP_105aad74, CONST, LOCATE=0x105aad74
+	.DATA.L	_call_helper_with_constant_0x10036
+	.SECTION	FP_105aad7c, CONST, LOCATE=0x105aad7c
+	.DATA.L	_call_helper_with_constant_0x10035
+	.SECTION	FP_105aad84, CONST, LOCATE=0x105aad84
+	.DATA.L	_call_helper_with_constant_0x1000a
+	.SECTION	FP_105aad8c, CONST, LOCATE=0x105aad8c
+	.DATA.L	_call_helper_with_constant_0x1000b
+	.SECTION	FP_105aad94, CONST, LOCATE=0x105aad94
+	.DATA.L	_call_helper_with_constant_0x1000c
+	.SECTION	FP_105aad9c, CONST, LOCATE=0x105aad9c
+	.DATA.L	_call_helper_with_constant_0x1000d
+	.SECTION	FP_105aada4, CONST, LOCATE=0x105aada4
+	.DATA.L	_call_helper_with_constant_0x1000e
+	.SECTION	FP_105aadac, CONST, LOCATE=0x105aadac
+	.DATA.L	_call_helper_with_flag_0x1000f
+	.SECTION	FP_105aaee8, CONST, LOCATE=0x105aaee8
+	.DATA.L	_dispatch_event_with_params
+	.SECTION	FP_105aaef0, CONST, LOCATE=0x105aaef0
+	.DATA.L	_branch_on_short_field_0x28
+	.SECTION	FP_105aaef8, CONST, LOCATE=0x105aaef8
+	.DATA.L	_build_raw_header_if_mode_0x20
+	.SECTION	FP_105aaf00, CONST, LOCATE=0x105aaf00
+	.DATA.L	_dispatch_virtual_with_computed_arg
+	.SECTION	FP_105aaf08, CONST, LOCATE=0x105aaf08
+	.DATA.L	_build_and_verify_buffer_header
+	.SECTION	FP_105ab4a8, CONST, LOCATE=0x105ab4a8
+	.DATA.L	_call_with_two_byte_lock
+	.SECTION	FP_105ab4b0, CONST, LOCATE=0x105ab4b0
+	.DATA.L	_call_helper_with_lock_pair
+	.SECTION	FP_105ab4b8, CONST, LOCATE=0x105ab4b8
+	.DATA.L	_call_helper_with_lock_10480d58
+	.SECTION	FP_105ab4c0, CONST, LOCATE=0x105ab4c0
+	.DATA.L	_call_handler_with_lock_10480da2
+	.SECTION	FP_105ab4c8, CONST, LOCATE=0x105ab4c8
+	.DATA.L	_call_with_critical_section_10480dee
+	.SECTION	FP_105ab4d8, CONST, LOCATE=0x105ab4d8
+	.DATA.L	_cls_105ab47c_delete
+	.SECTION	FP_105ab4e0, CONST, LOCATE=0x105ab4e0
+	.DATA.L	_call_with_two_byte_lock
+	.SECTION	FP_105ab4e8, CONST, LOCATE=0x105ab4e8
+	.DATA.L	_call_helper_with_lock_pair
+	.SECTION	FP_105ab4f0, CONST, LOCATE=0x105ab4f0
+	.DATA.L	_call_helper_with_lock_10480d58
+	.SECTION	FP_105ab4f8, CONST, LOCATE=0x105ab4f8
+	.DATA.L	_call_handler_with_lock_10480da2
+	.SECTION	FP_105ab500, CONST, LOCATE=0x105ab500
+	.DATA.L	_call_with_critical_section_10480dee
+	.SECTION	FP_105ab55c, CONST, LOCATE=0x105ab55c
+	.DATA.L	_copy_data_in_chunks
+	.SECTION	FP_105ab59c, CONST, LOCATE=0x105ab59c
+	.DATA.L	_cls_105ab560_delete
+	.SECTION	FP_105ab5a4, CONST, LOCATE=0x105ab5a4
+	.DATA.L	_dispatch_two_case_handler
+	.SECTION	FP_105ab5e4, CONST, LOCATE=0x105ab5e4
+	.DATA.L	_cls_105ab5a8_delete
+	.SECTION	FP_105ab5ec, CONST, LOCATE=0x105ab5ec
+	.DATA.L	_call_slot2_on_offset4
+	.SECTION	FP_105ab5f4, CONST, LOCATE=0x105ab5f4
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105ab684, CONST, LOCATE=0x105ab684
+	.DATA.L	_cls_105ab600_delete
+	.SECTION	FP_105ab68c, CONST, LOCATE=0x105ab68c
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105ab694, CONST, LOCATE=0x105ab694
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105ab74c, CONST, LOCATE=0x105ab74c
+	.DATA.L	_dispatch_virtual_slot_10_10482bc4
+	.SECTION	FP_105ab754, CONST, LOCATE=0x105ab754
+	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c14
+	.SECTION	FP_105ab75c, CONST, LOCATE=0x105ab75c
+	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c62
+	.SECTION	FP_105ab764, CONST, LOCATE=0x105ab764
+	.DATA.L	_dispatch_virtual_slot_10_10482cb0
+	.SECTION	FP_105ab76c, CONST, LOCATE=0x105ab76c
+	.DATA.L	_dispatch_virtual_slot_10_10482d06
+	.SECTION	FP_105ab77c, CONST, LOCATE=0x105ab77c
+	.DATA.L	_dispatch_virtual_state_handler
+	.SECTION	FP_105ab78c, CONST, LOCATE=0x105ab78c
+	.DATA.L	_cls_105ab720_delete
+	.SECTION	FP_105ab794, CONST, LOCATE=0x105ab794
+	.DATA.L	_dispatch_virtual_slot_10_10482bc4
+	.SECTION	FP_105ab79c, CONST, LOCATE=0x105ab79c
+	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c14
+	.SECTION	FP_105ab7a4, CONST, LOCATE=0x105ab7a4
+	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c62
+	.SECTION	FP_105ab7ac, CONST, LOCATE=0x105ab7ac
+	.DATA.L	_dispatch_virtual_slot_10_10482cb0
+	.SECTION	FP_105ab7b4, CONST, LOCATE=0x105ab7b4
+	.DATA.L	_dispatch_virtual_slot_10_10482d06
+	.SECTION	FP_105ab7c4, CONST, LOCATE=0x105ab7c4
+	.DATA.L	_cls_105ab720_delete
+	.SECTION	FP_105ab7d4, CONST, LOCATE=0x105ab7d4
+	.DATA.L	_dispatch_virtual_state_handler
+	.SECTION	FP_105ab864, CONST, LOCATE=0x105ab864
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105ab86c, CONST, LOCATE=0x105ab86c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105ab874, CONST, LOCATE=0x105ab874
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105ab87c, CONST, LOCATE=0x105ab87c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105ab884, CONST, LOCATE=0x105ab884
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105ab88c, CONST, LOCATE=0x105ab88c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105ab894, CONST, LOCATE=0x105ab894
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b2ba4, CONST, LOCATE=0x105b2ba4
+	.DATA.L	_copy_fourteen_byte_blocks
+	.SECTION	FP_105b2bb4, CONST, LOCATE=0x105b2bb4
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105b2bd4, CONST, LOCATE=0x105b2bd4
+	.DATA.L	_poll_event_loop_with_timeout
+	.SECTION	FP_105b2c24, CONST, LOCATE=0x105b2c24
+	.DATA.L	_set_flag_at_offset_0x48_1048619c
+	.SECTION	FP_105b2c3c, CONST, LOCATE=0x105b2c3c
+	.DATA.L	_cls_105b2b70_delete
+	.SECTION	FP_105b2c5c, CONST, LOCATE=0x105b2c5c
+	.DATA.L	_cls_105b2b70_delete
+	.SECTION	FP_105b2c64, CONST, LOCATE=0x105b2c64
+	.DATA.L	_set_flag_at_offset_0x48_1048619c
+	.SECTION	FP_105b2c8c, CONST, LOCATE=0x105b2c8c
+	.DATA.L	_cls_105b2b70_delete
+	.SECTION	FP_105b2c94, CONST, LOCATE=0x105b2c94
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105b2ca4, CONST, LOCATE=0x105b2ca4
+	.DATA.L	_cls_105b2b70_delete
+	.SECTION	FP_105b2cb4, CONST, LOCATE=0x105b2cb4
+	.DATA.L	_copy_fourteen_byte_blocks
+	.SECTION	FP_105b2cc4, CONST, LOCATE=0x105b2cc4
+	.DATA.L	_cls_105b2b70_delete
+	.SECTION	FP_105b2d04, CONST, LOCATE=0x105b2d04
+	.DATA.L	_cls_105b2b70_delete
+	.SECTION	FP_105b2f14, CONST, LOCATE=0x105b2f14
+	.DATA.L	_cls_105b2ed8_delete
+	.SECTION	FP_105b2f1c, CONST, LOCATE=0x105b2f1c
+	.DATA.L	_poll_flag_and_dispatch_10486c86
+	.SECTION	FP_105b2f5c, CONST, LOCATE=0x105b2f5c
+	.DATA.L	_cls_105b2f20_delete
+	.SECTION	FP_105b2fa4, CONST, LOCATE=0x105b2fa4
+	.DATA.L	_cls_105b2f68_delete
+	.SECTION	FP_105b2fac, CONST, LOCATE=0x105b2fac
+	.DATA.L	_poll_flag_and_dispatch_104870b0
+	.SECTION	FP_105b2ff4, CONST, LOCATE=0x105b2ff4
+	.DATA.L	_modset_parse_and_post
+	.SECTION	FP_105b2ffc, CONST, LOCATE=0x105b2ffc
+	.DATA.L	_call_two_init_routines_10487330
+	.SECTION	FP_105b300c, CONST, LOCATE=0x105b300c
+	.DATA.L	_modset_task_body
+	.SECTION	FP_105b301c, CONST, LOCATE=0x105b301c
+	.DATA.L	_cls_105b2fd8_delete
+	.SECTION	FP_105b3024, CONST, LOCATE=0x105b3024
+	.DATA.L	_modset_task_body
+	.SECTION	FP_105b3034, CONST, LOCATE=0x105b3034
+	.DATA.L	_cls_105b2fd8_delete
+	.SECTION	FP_105b3964, CONST, LOCATE=0x105b3964
+	.DATA.L	_cls_105b3928_delete
+	.SECTION	FP_105b396c, CONST, LOCATE=0x105b396c
+	.DATA.L	_poll_flag_and_dispatch_10489c44
+	.SECTION	FP_105b3ac0, CONST, LOCATE=0x105b3ac0
+	.DATA.L	_cls_105b3a84_delete
+	.SECTION	FP_105b3ac8, CONST, LOCATE=0x105b3ac8
+	.DATA.L	_poll_flag_and_dispatch_1048a8ba
+	.SECTION	FP_105b3d30, CONST, LOCATE=0x105b3d30
+	.DATA.L	_issue_three_region_draw_commands
+	.SECTION	FP_105b3d60, CONST, LOCATE=0x105b3d60
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b3ff8, CONST, LOCATE=0x105b3ff8
+	.DATA.L	_cls_105b3fbc_delete
+	.SECTION	FP_105b4000, CONST, LOCATE=0x105b4000
+	.DATA.L	_reset_field_at_offset_0x24_1048f352
+	.SECTION	FP_105b4008, CONST, LOCATE=0x105b4008
+	.DATA.L	_initialize_object_state_1048f36a
+	.SECTION	FP_105b41ac, CONST, LOCATE=0x105b41ac
+	.DATA.L	_iterate_range_and_call_virtual_10491c22
+	.SECTION	FP_105b41b4, CONST, LOCATE=0x105b41b4
+	.DATA.L	_iterate_vtable_callers
+	.SECTION	FP_105b41bc, CONST, LOCATE=0x105b41bc
+	.DATA.L	_call_virtual_slot_6_10491e2a
+	.SECTION	FP_105b41c4, CONST, LOCATE=0x105b41c4
+	.DATA.L	_invoke_virtual_slot_seven_10491e4a
+	.SECTION	FP_105b41cc, CONST, LOCATE=0x105b41cc
+	.DATA.L	_write_field_at_offset_c
+	.SECTION	FP_105b41fc, CONST, LOCATE=0x105b41fc
+	.DATA.L	_dispatch_virtual_by_offset
+	.SECTION	FP_105b4204, CONST, LOCATE=0x105b4204
+	.DATA.L	_call_virtual_slot_6_10491e2a
+	.SECTION	FP_105b420c, CONST, LOCATE=0x105b420c
+	.DATA.L	_invoke_virtual_slot_seven_10491e4a
+	.SECTION	FP_105b4270, CONST, LOCATE=0x105b4270
+	.DATA.L	_ui_post_input
+	.SECTION	FP_105b4278, CONST, LOCATE=0x105b4278
+	.DATA.L	_dispatch_event_to_object_10492252
 	.SECTION	FP_105b4280, CONST, LOCATE=0x105b4280
 	.DATA.L	_request_ui_sync_and_set_flag
+	.SECTION	FP_105b4288, CONST, LOCATE=0x105b4288
+	.DATA.L	_reset_flag_and_sync_ui
 	.SECTION	FP_105b4290, CONST, LOCATE=0x105b4290
 	.DATA.L	_return_one_constant_1049229a
 	.SECTION	FP_105b4298, CONST, LOCATE=0x105b4298
 	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105b42a0, CONST, LOCATE=0x105b42a0
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105b42a8, CONST, LOCATE=0x105b42a8
+	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105b42c0, CONST, LOCATE=0x105b42c0
+	.DATA.L	_cls_105b4254_delete
+	.SECTION	FP_105b42c8, CONST, LOCATE=0x105b42c8
+	.DATA.L	_return_one_constant_1049229a
+	.SECTION	FP_105b42d0, CONST, LOCATE=0x105b42d0
+	.DATA.L	_store_two_values_at_offsets
+	.SECTION	FP_105b42d8, CONST, LOCATE=0x105b42d8
+	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.SECTION	FP_105b42e8, CONST, LOCATE=0x105b42e8
+	.DATA.L	_cls_105b4254_delete
 	.SECTION	FP_105b42f8, CONST, LOCATE=0x105b42f8
 	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_105b4358, CONST, LOCATE=0x105b4358
+	.DATA.L	_process_object_event_with_semaphores
+	.SECTION	FP_105b4368, CONST, LOCATE=0x105b4368
+	.DATA.L	_cls_105b432c_delete
 	.SECTION	FP_105b4370, CONST, LOCATE=0x105b4370
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_105b4378, CONST, LOCATE=0x105b4378
 	.DATA.L	_process_object_event_with_semaphores
+	.SECTION	FP_105b4400, CONST, LOCATE=0x105b4400
+	.DATA.L	_cls_105b43cc_delete
+	.SECTION	FP_105b4410, CONST, LOCATE=0x105b4410
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4420, CONST, LOCATE=0x105b4420
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b4450, CONST, LOCATE=0x105b4450
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4498, CONST, LOCATE=0x105b4498
+	.DATA.L	_match_obj_by_field4_10493dc4
 	.SECTION	FP_105b44a8, CONST, LOCATE=0x105b44a8
 	.DATA.L	_store_value_at_offset_0x30_104933ba
+	.SECTION	FP_105b44b0, CONST, LOCATE=0x105b44b0
+	.DATA.L	_process_object_array_with_virtual_calls
+	.SECTION	FP_105b44e8, CONST, LOCATE=0x105b44e8
+	.DATA.L	_cls_105b44b4_delete
+	.SECTION	FP_105b44f0, CONST, LOCATE=0x105b44f0
+	.DATA.L	_initialize_object_and_invoke_callback
+	.SECTION	FP_105b44f8, CONST, LOCATE=0x105b44f8
+	.DATA.L	_iterate_and_dispatch_object_list
+	.SECTION	FP_105b4500, CONST, LOCATE=0x105b4500
+	.DATA.L	_iterate_object_list_and_call_virtual
+	.SECTION	FP_105b4508, CONST, LOCATE=0x105b4508
+	.DATA.L	_destroy_object_list_entries
+	.SECTION	FP_105b4510, CONST, LOCATE=0x105b4510
+	.DATA.L	_invoke_virtual_method_on_range_104938a2
+	.SECTION	FP_105b4518, CONST, LOCATE=0x105b4518
+	.DATA.L	_iterate_vtable_call_on_range_1049343a
+	.SECTION	FP_105b4528, CONST, LOCATE=0x105b4528
+	.DATA.L	_iterate_vtable_callback
+	.SECTION	FP_105b4538, CONST, LOCATE=0x105b4538
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4548, CONST, LOCATE=0x105b4548
+	.DATA.L	_call_virtual_slot_if_flag_set_104939d8
+	.SECTION	FP_105b4550, CONST, LOCATE=0x105b4550
+	.DATA.L	_iterate_vtable_call_on_range_1049380e
+	.SECTION	FP_105b4558, CONST, LOCATE=0x105b4558
+	.DATA.L	_invoke_virtual_method_and_loop
 	.SECTION	FP_105b4560, CONST, LOCATE=0x105b4560
 	.DATA.L	_invoke_virtual_on_range_items_10493858
+	.SECTION	FP_105b4568, CONST, LOCATE=0x105b4568
+	.DATA.L	_iterate_vtable_check_range
+	.SECTION	FP_105b4570, CONST, LOCATE=0x105b4570
+	.DATA.L	_iterate_vtable_entries_1049373e
+	.SECTION	FP_105b4578, CONST, LOCATE=0x105b4578
+	.DATA.L	_iterate_range_and_call_virtual_1049463e
 	.SECTION	FP_105b4580, CONST, LOCATE=0x105b4580
 	.DATA.L	_iterate_and_call_virtual_method
 	.SECTION	FP_105b4590, CONST, LOCATE=0x105b4590
 	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4598, CONST, LOCATE=0x105b4598
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b45a8, CONST, LOCATE=0x105b45a8
+	.DATA.L	_invoke_virtual_slot_six_10493ad4
+	.SECTION	FP_105b45b0, CONST, LOCATE=0x105b45b0
+	.DATA.L	_invoke_virtual_slot_six_10493af4
+	.SECTION	FP_105b4618, CONST, LOCATE=0x105b4618
+	.DATA.L	_cls_105b45e4_delete
+	.SECTION	FP_105b4620, CONST, LOCATE=0x105b4620
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b4628, CONST, LOCATE=0x105b4628
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b4630, CONST, LOCATE=0x105b4630
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b4638, CONST, LOCATE=0x105b4638
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b4650, CONST, LOCATE=0x105b4650
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b4660, CONST, LOCATE=0x105b4660
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b4668, CONST, LOCATE=0x105b4668
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4680, CONST, LOCATE=0x105b4680
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b46b0, CONST, LOCATE=0x105b46b0
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b46b8, CONST, LOCATE=0x105b46b8
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b46c0, CONST, LOCATE=0x105b46c0
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b46c8, CONST, LOCATE=0x105b46c8
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4700, CONST, LOCATE=0x105b4700
+	.DATA.L	_cls_105b46cc_delete
+	.SECTION	FP_105b4710, CONST, LOCATE=0x105b4710
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4720, CONST, LOCATE=0x105b4720
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b4750, CONST, LOCATE=0x105b4750
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4798, CONST, LOCATE=0x105b4798
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b47a8, CONST, LOCATE=0x105b47a8
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b47b0, CONST, LOCATE=0x105b47b0
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b47e8, CONST, LOCATE=0x105b47e8
+	.DATA.L	_cls_105b47b4_delete
+	.SECTION	FP_105b47f0, CONST, LOCATE=0x105b47f0
+	.DATA.L	_attach_object_and_invoke_slot
+	.SECTION	FP_105b47f8, CONST, LOCATE=0x105b47f8
+	.DATA.L	_process_object_list_and_dispatch
+	.SECTION	FP_105b4800, CONST, LOCATE=0x105b4800
+	.DATA.L	_iterate_object_list_and_call_virtual
+	.SECTION	FP_105b4808, CONST, LOCATE=0x105b4808
+	.DATA.L	_deactivate_object_and_release_children
+	.SECTION	FP_105b4810, CONST, LOCATE=0x105b4810
+	.DATA.L	_invoke_virtual_method_on_range_104938a2
+	.SECTION	FP_105b4818, CONST, LOCATE=0x105b4818
+	.DATA.L	_iterate_vtable_call_on_range_1049343a
+	.SECTION	FP_105b4828, CONST, LOCATE=0x105b4828
+	.DATA.L	_iterate_vtable_callback
+	.SECTION	FP_105b4838, CONST, LOCATE=0x105b4838
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4848, CONST, LOCATE=0x105b4848
+	.DATA.L	_call_virtual_slot_if_flag_set_104939d8
+	.SECTION	FP_105b4850, CONST, LOCATE=0x105b4850
+	.DATA.L	_iterate_vtable_call_on_range_1049380e
+	.SECTION	FP_105b4858, CONST, LOCATE=0x105b4858
+	.DATA.L	_invoke_virtual_method_and_loop
+	.SECTION	FP_105b4860, CONST, LOCATE=0x105b4860
+	.DATA.L	_invoke_virtual_on_range_items_10493858
+	.SECTION	FP_105b4868, CONST, LOCATE=0x105b4868
+	.DATA.L	_iterate_vtable_check_range
+	.SECTION	FP_105b4870, CONST, LOCATE=0x105b4870
+	.DATA.L	_iterate_vtable_entries_1049373e
+	.SECTION	FP_105b4878, CONST, LOCATE=0x105b4878
+	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.SECTION	FP_105b4880, CONST, LOCATE=0x105b4880
+	.DATA.L	_iterate_and_call_virtual_method
+	.SECTION	FP_105b4890, CONST, LOCATE=0x105b4890
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4898, CONST, LOCATE=0x105b4898
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b48a8, CONST, LOCATE=0x105b48a8
+	.DATA.L	_invoke_virtual_slot_six_10493ad4
+	.SECTION	FP_105b48b0, CONST, LOCATE=0x105b48b0
+	.DATA.L	_invoke_virtual_slot_six_10493af4
+	.SECTION	FP_105b4910, CONST, LOCATE=0x105b4910
+	.DATA.L	_cls_105b48dc_delete
+	.SECTION	FP_105b4918, CONST, LOCATE=0x105b4918
+	.DATA.L	_activate_object_list_items
+	.SECTION	FP_105b4920, CONST, LOCATE=0x105b4920
+	.DATA.L	_invoke_virtual_destroy_on_range
+	.SECTION	FP_105b4928, CONST, LOCATE=0x105b4928
+	.DATA.L	_any_item_predicate_true
+	.SECTION	FP_105b4930, CONST, LOCATE=0x105b4930
+	.DATA.L	_dispatch_object_event_and_notify
+	.SECTION	FP_105b4960, CONST, LOCATE=0x105b4960
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4988, CONST, LOCATE=0x105b4988
+	.DATA.L	_invoke_virtual_method_on_range_10494388
+	.SECTION	FP_105b49a0, CONST, LOCATE=0x105b49a0
+	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.SECTION	FP_105b49a8, CONST, LOCATE=0x105b49a8
+	.DATA.L	_iterate_virtual_handlers
+	.SECTION	FP_105b49b8, CONST, LOCATE=0x105b49b8
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b49c0, CONST, LOCATE=0x105b49c0
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4a20, CONST, LOCATE=0x105b4a20
+	.DATA.L	_cls_105b49ec_delete
+	.SECTION	FP_105b4a30, CONST, LOCATE=0x105b4a30
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4a40, CONST, LOCATE=0x105b4a40
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b4a70, CONST, LOCATE=0x105b4a70
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4ab8, CONST, LOCATE=0x105b4ab8
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b4ac8, CONST, LOCATE=0x105b4ac8
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4ad0, CONST, LOCATE=0x105b4ad0
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4b08, CONST, LOCATE=0x105b4b08
+	.DATA.L	_cls_105b4ad4_delete
+	.SECTION	FP_105b4b10, CONST, LOCATE=0x105b4b10
+	.DATA.L	_activate_object_list_items
+	.SECTION	FP_105b4b18, CONST, LOCATE=0x105b4b18
+	.DATA.L	_call_virtual_then_helper
+	.SECTION	FP_105b4b20, CONST, LOCATE=0x105b4b20
+	.DATA.L	_check_two_object_flags_10494892
+	.SECTION	FP_105b4b28, CONST, LOCATE=0x105b4b28
+	.DATA.L	_invoke_virtual_then_call_helper_104948ca
+	.SECTION	FP_105b4b58, CONST, LOCATE=0x105b4b58
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4b68, CONST, LOCATE=0x105b4b68
+	.DATA.L	_invoke_virtual_slot_if_flag_set_10494962
+	.SECTION	FP_105b4b80, CONST, LOCATE=0x105b4b80
+	.DATA.L	_dispatch_virtual_call_on_nested_object
+	.SECTION	FP_105b4b88, CONST, LOCATE=0x105b4b88
+	.DATA.L	_invoke_virtual_method_if_flag_clear_104949c6
+	.SECTION	FP_105b4b98, CONST, LOCATE=0x105b4b98
+	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.SECTION	FP_105b4ba0, CONST, LOCATE=0x105b4ba0
+	.DATA.L	_dispatch_virtual_call_if_flag_clear
+	.SECTION	FP_105b4bb0, CONST, LOCATE=0x105b4bb0
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4bb8, CONST, LOCATE=0x105b4bb8
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4bf0, CONST, LOCATE=0x105b4bf0
+	.DATA.L	_cls_105b4bbc_delete
+	.SECTION	FP_105b4c00, CONST, LOCATE=0x105b4c00
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4c10, CONST, LOCATE=0x105b4c10
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b4c40, CONST, LOCATE=0x105b4c40
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4c88, CONST, LOCATE=0x105b4c88
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b4c98, CONST, LOCATE=0x105b4c98
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4ca0, CONST, LOCATE=0x105b4ca0
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4ca8, CONST, LOCATE=0x105b4ca8
+	.DATA.L	_invoke_virtual_slot_5_104949f6
+	.SECTION	FP_105b4cb0, CONST, LOCATE=0x105b4cb0
+	.DATA.L	_dispatch_three_virtual_calls_10494a7a
+	.SECTION	FP_105b4cf0, CONST, LOCATE=0x105b4cf0
+	.DATA.L	_cls_105b4cbc_delete
+	.SECTION	FP_105b4d00, CONST, LOCATE=0x105b4d00
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4d10, CONST, LOCATE=0x105b4d10
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b4d40, CONST, LOCATE=0x105b4d40
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4d88, CONST, LOCATE=0x105b4d88
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b4d98, CONST, LOCATE=0x105b4d98
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4da0, CONST, LOCATE=0x105b4da0
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4de0, CONST, LOCATE=0x105b4de0
+	.DATA.L	_cls_105b4dac_delete
+	.SECTION	FP_105b4de8, CONST, LOCATE=0x105b4de8
+	.DATA.L	_init_object_if_flag_clear
+	.SECTION	FP_105b4df0, CONST, LOCATE=0x105b4df0
+	.DATA.L	_finalize_object_and_invoke_virtual
+	.SECTION	FP_105b4df8, CONST, LOCATE=0x105b4df8
+	.DATA.L	_check_condition_with_virtual_call
+	.SECTION	FP_105b4e00, CONST, LOCATE=0x105b4e00
+	.DATA.L	_dispatch_object_method_if_flags_set
+	.SECTION	FP_105b4e08, CONST, LOCATE=0x105b4e08
+	.DATA.L	_clear_flag_and_call_handler
+	.SECTION	FP_105b4e10, CONST, LOCATE=0x105b4e10
+	.DATA.L	_iterate_vtable_call_on_range_1049343a
+	.SECTION	FP_105b4e20, CONST, LOCATE=0x105b4e20
+	.DATA.L	_iterate_vtable_callback
+	.SECTION	FP_105b4e30, CONST, LOCATE=0x105b4e30
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4e40, CONST, LOCATE=0x105b4e40
+	.DATA.L	_call_virtual_slot_if_flag_set_104939d8
+	.SECTION	FP_105b4e48, CONST, LOCATE=0x105b4e48
+	.DATA.L	_iterate_vtable_call_on_range_1049380e
+	.SECTION	FP_105b4e50, CONST, LOCATE=0x105b4e50
+	.DATA.L	_invoke_virtual_method_and_loop
+	.SECTION	FP_105b4e58, CONST, LOCATE=0x105b4e58
+	.DATA.L	_invoke_virtual_on_range_items_10493858
+	.SECTION	FP_105b4e60, CONST, LOCATE=0x105b4e60
+	.DATA.L	_iterate_vtable_check_range
+	.SECTION	FP_105b4e68, CONST, LOCATE=0x105b4e68
+	.DATA.L	_deactivate_object_if_flag_set
+	.SECTION	FP_105b4e70, CONST, LOCATE=0x105b4e70
+	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.SECTION	FP_105b4e78, CONST, LOCATE=0x105b4e78
+	.DATA.L	_iterate_and_call_virtual_method
+	.SECTION	FP_105b4e80, CONST, LOCATE=0x105b4e80
+	.DATA.L	_store_value_if_check_passes
+	.SECTION	FP_105b4e88, CONST, LOCATE=0x105b4e88
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4e90, CONST, LOCATE=0x105b4e90
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4ea0, CONST, LOCATE=0x105b4ea0
+	.DATA.L	_invoke_virtual_slot_six_10493ad4
+	.SECTION	FP_105b4ea8, CONST, LOCATE=0x105b4ea8
+	.DATA.L	_invoke_virtual_slot_six_10493af4
+	.SECTION	FP_105b4f24, CONST, LOCATE=0x105b4f24
+	.DATA.L	_cls_105b4ef0_delete
+	.SECTION	FP_105b4f34, CONST, LOCATE=0x105b4f34
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4f44, CONST, LOCATE=0x105b4f44
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b4f74, CONST, LOCATE=0x105b4f74
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b4fbc, CONST, LOCATE=0x105b4fbc
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b4fcc, CONST, LOCATE=0x105b4fcc
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b4fd4, CONST, LOCATE=0x105b4fd4
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b4fdc, CONST, LOCATE=0x105b4fdc
+	.DATA.L	_invoke_virtual_slot_5_104949f6
+	.SECTION	FP_105b4fe4, CONST, LOCATE=0x105b4fe4
+	.DATA.L	_dispatch_three_virtual_calls_10494a7a
+	.SECTION	FP_105b5024, CONST, LOCATE=0x105b5024
+	.DATA.L	_cls_105b4ff0_delete
+	.SECTION	FP_105b5034, CONST, LOCATE=0x105b5034
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b5044, CONST, LOCATE=0x105b5044
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b5074, CONST, LOCATE=0x105b5074
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b50bc, CONST, LOCATE=0x105b50bc
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b50cc, CONST, LOCATE=0x105b50cc
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b50d4, CONST, LOCATE=0x105b50d4
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b5464, CONST, LOCATE=0x105b5464
+	.DATA.L	_find_first_asserted_status_item
+	.SECTION	FP_105b546c, CONST, LOCATE=0x105b546c
+	.DATA.L	_poll_virtual_status_flag
+	.SECTION	FP_105b5540, CONST, LOCATE=0x105b5540
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_105b5550, CONST, LOCATE=0x105b5550
+	.DATA.L	_dispatch_command_by_type_id
+	.SECTION	FP_105b5654, CONST, LOCATE=0x105b5654
+	.DATA.L	_dispatch_event_by_type_1049902a
+	.SECTION	FP_105b565c, CONST, LOCATE=0x105b565c
+	.DATA.L	_init_object_with_callback_104990dc
+	.SECTION	FP_105b5664, CONST, LOCATE=0x105b5664
+	.DATA.L	_dispatch_virtual_method_on_object_10499132
+	.SECTION	FP_105b56c0, CONST, LOCATE=0x105b56c0
+	.DATA.L	_dispatch_mode_transition_10499b02
+	.SECTION	FP_105b56c8, CONST, LOCATE=0x105b56c8
+	.DATA.L	_init_object_and_call_constructor
+	.SECTION	FP_105b56d0, CONST, LOCATE=0x105b56d0
+	.DATA.L	_dispatch_virtual_method_on_object_10499c06
+	.SECTION	FP_105b5780, CONST, LOCATE=0x105b5780
+	.DATA.L	_cls_105b573c_delete
+	.SECTION	FP_105b5788, CONST, LOCATE=0x105b5788
+	.DATA.L	_dispatch_on_code_0x41100
+	.SECTION	FP_105b5798, CONST, LOCATE=0x105b5798
+	.DATA.L	_cls_105b573c_delete
+	.SECTION	FP_105b57a0, CONST, LOCATE=0x105b57a0
+	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105b57a8, CONST, LOCATE=0x105b57a8
+	.DATA.L	_dispatch_mode_change_event_1049aab6
+	.SECTION	FP_105b5870, CONST, LOCATE=0x105b5870
+	.DATA.L	_cls_105b5834_delete
+	.SECTION	FP_105b5878, CONST, LOCATE=0x105b5878
+	.DATA.L	_init_object_with_offset_and_call
+	.SECTION	FP_105b5880, CONST, LOCATE=0x105b5880
+	.DATA.L	_dispatch_key_event_by_code
+	.SECTION	FP_105b5b30, CONST, LOCATE=0x105b5b30
+	.DATA.L	_call_helper_on_five_struct_fields
+	.SECTION	FP_105b5b38, CONST, LOCATE=0x105b5b38
+	.DATA.L	_init_and_validate_object_fields
+	.SECTION	FP_105b5b90, CONST, LOCATE=0x105b5b90
+	.DATA.L	_call_helper_on_five_offsets_1049e28a
+	.SECTION	FP_105b5b98, CONST, LOCATE=0x105b5b98
+	.DATA.L	_init_object_and_dispatch_slot2_1049e2d4
+	.SECTION	FP_105b5bfc, CONST, LOCATE=0x105b5bfc
+	.DATA.L	_init_object_with_pointer_and_vcall_1049f6ce
+	.SECTION	FP_105b5c04, CONST, LOCATE=0x105b5c04
+	.DATA.L	_init_object_with_pointer_and_vcall_1049f70a
+	.SECTION	FP_105b5c14, CONST, LOCATE=0x105b5c14
+	.DATA.L	_iterate_and_apply_virtual_ops
+	.SECTION	FP_105b5c58, CONST, LOCATE=0x105b5c58
+	.DATA.L	_call_helper_on_five_offsets_1049fb80
+	.SECTION	FP_105b5c60, CONST, LOCATE=0x105b5c60
+	.DATA.L	_init_object_and_dispatch_slot2_1049fbca
+	.SECTION	FP_105b5c98, CONST, LOCATE=0x105b5c98
+	.DATA.L	_dispatch_virtual_call_by_index_104a11f0
+	.SECTION	FP_105b5ca0, CONST, LOCATE=0x105b5ca0
+	.DATA.L	_dispatch_virtual_then_conditional_call_104a1268
+	.SECTION	FP_105b5cb0, CONST, LOCATE=0x105b5cb0
+	.DATA.L	_store_three_query_results
+	.SECTION	FP_105b5cb8, CONST, LOCATE=0x105b5cb8
+	.DATA.L	_dispatch_on_type_0x103
+	.SECTION	FP_105b5ce8, CONST, LOCATE=0x105b5ce8
+	.DATA.L	_dispatch_virtual_slot_by_mode_104a199e
+	.SECTION	FP_105b5cf0, CONST, LOCATE=0x105b5cf0
+	.DATA.L	_dispatch_virtual_then_conditional_call_104a13cc
+	.SECTION	FP_105b5d08, CONST, LOCATE=0x105b5d08
+	.DATA.L	_check_flag_and_dispatch_104a1416
+	.SECTION	FP_105b5d10, CONST, LOCATE=0x105b5d10
+	.DATA.L	_dispatch_two_state_actions
+	.SECTION	FP_105b5d68, CONST, LOCATE=0x105b5d68
+	.DATA.L	_init_object_with_pointer_and_vcall_104a159c
+	.SECTION	FP_105b5d80, CONST, LOCATE=0x105b5d80
+	.DATA.L	_iterate_and_apply_virtual_ops
+	.SECTION	FP_105b61a0, CONST, LOCATE=0x105b61a0
+	.DATA.L	_dispatch_virtual_slot_by_mode_104a199e
+	.SECTION	FP_105b61a8, CONST, LOCATE=0x105b61a8
+	.DATA.L	_call_init_then_query_param
+	.SECTION	FP_105b61b0, CONST, LOCATE=0x105b61b0
+	.DATA.L	_clear_struct_fields_104a1a02
+	.SECTION	FP_105b61b8, CONST, LOCATE=0x105b61b8
+	.DATA.L	_initialize_struct_offsets
+	.SECTION	FP_105b61c0, CONST, LOCATE=0x105b61c0
+	.DATA.L	_dispatch_event_by_code_104a1a96
+	.SECTION	FP_105b61c8, CONST, LOCATE=0x105b61c8
+	.DATA.L	_dispatch_two_state_actions
+	.SECTION	FP_105b63e4, CONST, LOCATE=0x105b63e4
+	.DATA.L	_dispatch_event_to_object_104a2e78
+	.SECTION	FP_105b63f4, CONST, LOCATE=0x105b63f4
+	.DATA.L	_cls_105b63b0_delete
+	.SECTION	FP_105b640c, CONST, LOCATE=0x105b640c
+	.DATA.L	_cls_105b63b0_delete
+	.SECTION	FP_105b6414, CONST, LOCATE=0x105b6414
+	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105b641c, CONST, LOCATE=0x105b641c
+	.DATA.L	_dispatch_event_to_object_104a2e78
+	.SECTION	FP_105b6578, CONST, LOCATE=0x105b6578
+	.DATA.L	_release_two_handles
+	.SECTION	FP_105b6580, CONST, LOCATE=0x105b6580
+	.DATA.L	_dispatch_event_by_code_104a38f0
+	.SECTION	FP_105b6588, CONST, LOCATE=0x105b6588
+	.DATA.L	_dispatch_virtual_slot_with_guard
+	.SECTION	FP_105b6598, CONST, LOCATE=0x105b6598
+	.DATA.L	_init_struct_with_offset_table
+	.SECTION	FP_105b6884, CONST, LOCATE=0x105b6884
+	.DATA.L	_dispatch_virtual_call_with_four_args
+	.SECTION	FP_105b689c, CONST, LOCATE=0x105b689c
+	.DATA.L	_iterate_and_apply_virtual_ops
 	.SECTION	FP_105b69f4, CONST, LOCATE=0x105b69f4
 	.DATA.L	_handle_message_0xa005_104a7e30
+	.SECTION	FP_105b6dc8, CONST, LOCATE=0x105b6dc8
+	.DATA.L	_dispatch_event_to_object_slots
+	.SECTION	FP_105b6dd8, CONST, LOCATE=0x105b6dd8
+	.DATA.L	_set_flag_and_invoke_virtual_slot_104aa1f4
+	.SECTION	FP_105b6de8, CONST, LOCATE=0x105b6de8
+	.DATA.L	_cls_105b6d94_delete
+	.SECTION	FP_105b6df8, CONST, LOCATE=0x105b6df8
+	.DATA.L	_dispatch_event_to_object_slots
+	.SECTION	FP_105b6e08, CONST, LOCATE=0x105b6e08
+	.DATA.L	_cls_105b6d94_delete
+	.SECTION	FP_105b6e20, CONST, LOCATE=0x105b6e20
+	.DATA.L	_cls_105b6d94_delete
+	.SECTION	FP_105b6e28, CONST, LOCATE=0x105b6e28
+	.DATA.L	_set_flag_and_invoke_virtual_slot_104aa1f4
+	.SECTION	FP_105b6e90, CONST, LOCATE=0x105b6e90
+	.DATA.L	_handle_event_0x90001
+	.SECTION	FP_105b6e98, CONST, LOCATE=0x105b6e98
+	.DATA.L	_handle_event_0x1020002
+	.SECTION	FP_105b6ea8, CONST, LOCATE=0x105b6ea8
+	.DATA.L	_cls_105b6e5c_delete
+	.SECTION	FP_105b6eb8, CONST, LOCATE=0x105b6eb8
+	.DATA.L	_handle_event_0x90001
+	.SECTION	FP_105b6ec8, CONST, LOCATE=0x105b6ec8
+	.DATA.L	_cls_105b6e5c_delete
+	.SECTION	FP_105b6ed0, CONST, LOCATE=0x105b6ed0
+	.DATA.L	_handle_event_0x1020002
+	.SECTION	FP_105b7230, CONST, LOCATE=0x105b7230
+	.DATA.L	_cls_105b71d4_delete
 	.SECTION	FP_105b7238, CONST, LOCATE=0x105b7238
 	.DATA.L	_check_and_handle_condition
+	.SECTION	FP_105b7240, CONST, LOCATE=0x105b7240
+	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105b72b4, CONST, LOCATE=0x105b72b4
 	.DATA.L	_reset_and_unlink_list_nodes
+	.SECTION	FP_105b72bc, CONST, LOCATE=0x105b72bc
+	.DATA.L	_set_state_flag_and_dispatch
 	.SECTION	FP_105b730c, CONST, LOCATE=0x105b730c
 	.DATA.L	_reset_object_state_and_release_refs
+	.SECTION	FP_105b7314, CONST, LOCATE=0x105b7314
+	.DATA.L	_dispatch_on_param_two
+	.SECTION	FP_105b73fc, CONST, LOCATE=0x105b73fc
+	.DATA.L	_cls_105b73a8_delete
+	.SECTION	FP_105b7404, CONST, LOCATE=0x105b7404
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105b740c, CONST, LOCATE=0x105b740c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105b7484, CONST, LOCATE=0x105b7484
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b748c, CONST, LOCATE=0x105b748c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b7494, CONST, LOCATE=0x105b7494
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b74c4, CONST, LOCATE=0x105b74c4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b74cc, CONST, LOCATE=0x105b74cc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b74d4, CONST, LOCATE=0x105b74d4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b7864, CONST, LOCATE=0x105b7864
+	.DATA.L	_call_helper_with_fixed_args_104af79e
+	.SECTION	FP_105b786c, CONST, LOCATE=0x105b786c
+	.DATA.L	_call_helper_with_fixed_args_104af7aa
+	.SECTION	FP_105b7874, CONST, LOCATE=0x105b7874
+	.DATA.L	_call_helper_with_one_and_param
+	.SECTION	FP_105b787c, CONST, LOCATE=0x105b787c
+	.DATA.L	_call_helper_with_constant_two_104af7c2
+	.SECTION	FP_105b7884, CONST, LOCATE=0x105b7884
+	.DATA.L	_call_helper_with_three_args_104af7ce
+	.SECTION	FP_105b788c, CONST, LOCATE=0x105b788c
+	.DATA.L	_call_helper_with_fixed_args_104af7da
+	.SECTION	FP_105b7a38, CONST, LOCATE=0x105b7a38
+	.DATA.L	_set_flag_on_object_field_104afe7c
+	.SECTION	FP_105b7a48, CONST, LOCATE=0x105b7a48
+	.DATA.L	_cls_105b7994_delete
+	.SECTION	FP_105b7a50, CONST, LOCATE=0x105b7a50
+	.DATA.L	_init_three_byte_arrays
+	.SECTION	FP_105b7a58, CONST, LOCATE=0x105b7a58
+	.DATA.L	_iterate_and_call_virtual_slot_two
+	.SECTION	FP_105b7a60, CONST, LOCATE=0x105b7a60
+	.DATA.L	_release_two_object_members
+	.SECTION	FP_105b7a70, CONST, LOCATE=0x105b7a70
+	.DATA.L	_set_flag_on_nested_object_104afd06
+	.SECTION	FP_105b7a78, CONST, LOCATE=0x105b7a78
+	.DATA.L	_set_flag_on_nested_object_104afd1a
+	.SECTION	FP_105b7a80, CONST, LOCATE=0x105b7a80
+	.DATA.L	_store_value_and_set_flag_104afd2e
+	.SECTION	FP_105b7a88, CONST, LOCATE=0x105b7a88
+	.DATA.L	_set_flag_on_nested_object_104afd46
+	.SECTION	FP_105b7a90, CONST, LOCATE=0x105b7a90
+	.DATA.L	_store_value_and_set_flag_104afd5a
+	.SECTION	FP_105b7a98, CONST, LOCATE=0x105b7a98
+	.DATA.L	_store_value_and_set_flag_104afd72
+	.SECTION	FP_105b7aa0, CONST, LOCATE=0x105b7aa0
+	.DATA.L	_set_flag_on_nested_object_104afd8a
+	.SECTION	FP_105b7aa8, CONST, LOCATE=0x105b7aa8
+	.DATA.L	_set_flag_on_nested_object_104afd9e
+	.SECTION	FP_105b7ab0, CONST, LOCATE=0x105b7ab0
+	.DATA.L	_store_result_and_set_flag_104afdb2
+	.SECTION	FP_105b7ab8, CONST, LOCATE=0x105b7ab8
+	.DATA.L	_set_object_fields_and_flag_104afde2
+	.SECTION	FP_105b7ac0, CONST, LOCATE=0x105b7ac0
+	.DATA.L	_set_object_fields_and_flag_104afe00
+	.SECTION	FP_105b7ac8, CONST, LOCATE=0x105b7ac8
+	.DATA.L	_store_result_and_set_flag_104afe1e
+	.SECTION	FP_105b7ae0, CONST, LOCATE=0x105b7ae0
+	.DATA.L	_cls_105b7994_delete
+	.SECTION	FP_105b7af0, CONST, LOCATE=0x105b7af0
+	.DATA.L	_cls_105b7994_delete
+	.SECTION	FP_105b7af8, CONST, LOCATE=0x105b7af8
+	.DATA.L	_set_flag_on_object_field_104afe7c
+	.SECTION	FP_105b7d88, CONST, LOCATE=0x105b7d88
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b7d90, CONST, LOCATE=0x105b7d90
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b7d98, CONST, LOCATE=0x105b7d98
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b7da0, CONST, LOCATE=0x105b7da0
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b801c, CONST, LOCATE=0x105b801c
+	.DATA.L	_call_two_object_helpers_104b35ae
+	.SECTION	FP_105b8024, CONST, LOCATE=0x105b8024
+	.DATA.L	_release_and_set_flag_on_object_104b35d6
+	.SECTION	FP_105b802c, CONST, LOCATE=0x105b802c
+	.DATA.L	_set_flag_on_object_field_104b35fe
+	.SECTION	FP_105b8034, CONST, LOCATE=0x105b8034
+	.DATA.L	_set_flag_on_object_field_104b3614
+	.SECTION	FP_105b803c, CONST, LOCATE=0x105b803c
+	.DATA.L	_call_two_object_helpers_104b362a
+	.SECTION	FP_105b8044, CONST, LOCATE=0x105b8044
+	.DATA.L	_release_and_set_flag_on_object_104b3652
+	.SECTION	FP_105b804c, CONST, LOCATE=0x105b804c
+	.DATA.L	_store_value_and_set_flag_104b367a
+	.SECTION	FP_105b8054, CONST, LOCATE=0x105b8054
+	.DATA.L	_set_flag_on_object_field_104b3696
+	.SECTION	FP_105b805c, CONST, LOCATE=0x105b805c
+	.DATA.L	_store_two_values_and_set_flag_104b36ae
+	.SECTION	FP_105b8064, CONST, LOCATE=0x105b8064
+	.DATA.L	_poll_and_process_queue_items
+	.SECTION	FP_105b8074, CONST, LOCATE=0x105b8074
+	.DATA.L	_cls_105b7f68_delete
+	.SECTION	FP_105b807c, CONST, LOCATE=0x105b807c
+	.DATA.L	_poll_and_process_queue_items
+	.SECTION	FP_105b808c, CONST, LOCATE=0x105b808c
+	.DATA.L	_cls_105b7f68_delete
+	.SECTION	FP_105b8094, CONST, LOCATE=0x105b8094
+	.DATA.L	_store_value_and_set_flag_104b33fe
+	.SECTION	FP_105b809c, CONST, LOCATE=0x105b809c
+	.DATA.L	_set_flag_on_nested_object_104b3418
+	.SECTION	FP_105b80a4, CONST, LOCATE=0x105b80a4
+	.DATA.L	_set_flag_on_nested_object_104b342e
+	.SECTION	FP_105b80ac, CONST, LOCATE=0x105b80ac
+	.DATA.L	_store_value_and_set_flag_104b3446
+	.SECTION	FP_105b80b4, CONST, LOCATE=0x105b80b4
+	.DATA.L	_call_helper_and_set_flag_104b3462
+	.SECTION	FP_105b80bc, CONST, LOCATE=0x105b80bc
+	.DATA.L	_set_flag_on_nested_object_104b3482
+	.SECTION	FP_105b80c4, CONST, LOCATE=0x105b80c4
+	.DATA.L	_set_flag_on_nested_object_104b3496
+	.SECTION	FP_105b80cc, CONST, LOCATE=0x105b80cc
+	.DATA.L	_set_flag_on_nested_object_104b34aa
+	.SECTION	FP_105b80d4, CONST, LOCATE=0x105b80d4
+	.DATA.L	_set_flag_on_nested_object_104b34be
+	.SECTION	FP_105b80dc, CONST, LOCATE=0x105b80dc
+	.DATA.L	_set_flag_on_nested_object_104b34d2
+	.SECTION	FP_105b80e4, CONST, LOCATE=0x105b80e4
+	.DATA.L	_set_flag_on_nested_object_104b34e6
+	.SECTION	FP_105b80ec, CONST, LOCATE=0x105b80ec
+	.DATA.L	_call_subobject_if_flag_set
+	.SECTION	FP_105b80f4, CONST, LOCATE=0x105b80f4
+	.DATA.L	_set_flag_on_nested_object_104b352e
+	.SECTION	FP_105b80fc, CONST, LOCATE=0x105b80fc
+	.DATA.L	_set_flag_on_nested_object_104b3542
+	.SECTION	FP_105b8104, CONST, LOCATE=0x105b8104
+	.DATA.L	_call_subobject_then_set_flag
+	.SECTION	FP_105b8114, CONST, LOCATE=0x105b8114
+	.DATA.L	_call_two_object_helpers_104b35ae
+	.SECTION	FP_105b811c, CONST, LOCATE=0x105b811c
+	.DATA.L	_release_and_set_flag_on_object_104b35d6
+	.SECTION	FP_105b8124, CONST, LOCATE=0x105b8124
+	.DATA.L	_set_flag_on_object_field_104b35fe
+	.SECTION	FP_105b812c, CONST, LOCATE=0x105b812c
+	.DATA.L	_set_flag_on_object_field_104b3614
+	.SECTION	FP_105b8134, CONST, LOCATE=0x105b8134
+	.DATA.L	_call_two_object_helpers_104b362a
+	.SECTION	FP_105b813c, CONST, LOCATE=0x105b813c
+	.DATA.L	_release_and_set_flag_on_object_104b3652
+	.SECTION	FP_105b8144, CONST, LOCATE=0x105b8144
+	.DATA.L	_store_value_and_set_flag_104b367a
+	.SECTION	FP_105b814c, CONST, LOCATE=0x105b814c
+	.DATA.L	_set_flag_on_object_field_104b3696
+	.SECTION	FP_105b8154, CONST, LOCATE=0x105b8154
+	.DATA.L	_store_two_values_and_set_flag_104b36ae
+	.SECTION	FP_105b815c, CONST, LOCATE=0x105b815c
+	.DATA.L	_cls_105b7f68_delete
+	.SECTION	FP_105b817c, CONST, LOCATE=0x105b817c
+	.DATA.L	_check_two_virtual_slots
+	.SECTION	FP_105b8194, CONST, LOCATE=0x105b8194
+	.DATA.L	_invoke_virtual_slot_13_104b3cd4
+	.SECTION	FP_105b819c, CONST, LOCATE=0x105b819c
+	.DATA.L	_invoke_virtual_slot_seven_104b3cee
+	.SECTION	FP_105b81a4, CONST, LOCATE=0x105b81a4
+	.DATA.L	_invoke_virtual_slot_13_104b3d08
+	.SECTION	FP_105b81ac, CONST, LOCATE=0x105b81ac
+	.DATA.L	_invoke_virtual_slot_seven_104b3d24
+	.SECTION	FP_105b8380, CONST, LOCATE=0x105b8380
+	.DATA.L	_call_function_with_offset_0x58
+	.SECTION	FP_105b8388, CONST, LOCATE=0x105b8388
+	.DATA.L	_store_value_and_set_flag_104b4a0a
+	.SECTION	FP_105b8398, CONST, LOCATE=0x105b8398
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105b83a8, CONST, LOCATE=0x105b83a8
+	.DATA.L	_call_helper_with_field_0x58
+	.SECTION	FP_105b83b8, CONST, LOCATE=0x105b83b8
+	.DATA.L	_poll_state_machine_until_done
+	.SECTION	FP_105b83f0, CONST, LOCATE=0x105b83f0
+	.DATA.L	_call_function_with_offset_0x5c
+	.SECTION	FP_105b83f8, CONST, LOCATE=0x105b83f8
+	.DATA.L	_set_flag_at_offset_100_104b49da
+	.SECTION	FP_105b8410, CONST, LOCATE=0x105b8410
+	.DATA.L	_set_flag_at_offset_100_104b4ac8
+	.SECTION	FP_105b8428, CONST, LOCATE=0x105b8428
+	.DATA.L	_cls_105b8354_delete
+	.SECTION	FP_105b8448, CONST, LOCATE=0x105b8448
+	.DATA.L	_cls_105b8354_delete
+	.SECTION	FP_105b8450, CONST, LOCATE=0x105b8450
+	.DATA.L	_set_flag_at_offset_100_104b4ac8
+	.SECTION	FP_105b8478, CONST, LOCATE=0x105b8478
+	.DATA.L	_cls_105b8354_delete
+	.SECTION	FP_105b8480, CONST, LOCATE=0x105b8480
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105b8490, CONST, LOCATE=0x105b8490
+	.DATA.L	_cls_105b8354_delete
+	.SECTION	FP_105b8498, CONST, LOCATE=0x105b8498
+	.DATA.L	_call_function_with_offset_0x58
+	.SECTION	FP_105b84a0, CONST, LOCATE=0x105b84a0
+	.DATA.L	_store_value_and_set_flag_104b4a0a
+	.SECTION	FP_105b84b0, CONST, LOCATE=0x105b84b0
+	.DATA.L	_cls_105b8354_delete
+	.SECTION	FP_105b84f0, CONST, LOCATE=0x105b84f0
+	.DATA.L	_cls_105b8354_delete
+	.SECTION	FP_105b84f8, CONST, LOCATE=0x105b84f8
+	.DATA.L	_call_function_with_offset_0x5c
+	.SECTION	FP_105b8508, CONST, LOCATE=0x105b8508
+	.DATA.L	_cls_105b8354_delete
+	.SECTION	FP_105b8510, CONST, LOCATE=0x105b8510
+	.DATA.L	_set_flag_at_offset_100_104b49da
+	.SECTION	FP_105b8540, CONST, LOCATE=0x105b8540
+	.DATA.L	_trampoline_to_handler
+	.SECTION	FP_105b8544, CONST, LOCATE=0x105b8544
+	.DATA.L	_call_single_helper_104b4dac
+	.SECTION	FP_105b8548, CONST, LOCATE=0x105b8548
+	.DATA.L	_call_single_helper_104b4db4
+	.SECTION	FP_105b854c, CONST, LOCATE=0x105b854c
+	.DATA.L	_call_single_helper_with_two_args_104b4dbc
+	.SECTION	FP_105b8550, CONST, LOCATE=0x105b8550
+	.DATA.L	_call_single_helper_104b4dc4
+	.SECTION	FP_105b8554, CONST, LOCATE=0x105b8554
+	.DATA.L	_call_single_helper_104b4dcc
+	.SECTION	FP_105b8558, CONST, LOCATE=0x105b8558
+	.DATA.L	_call_single_helper_104b4dd2
+	.SECTION	FP_105b855c, CONST, LOCATE=0x105b855c
+	.DATA.L	_call_single_helper_104b4dda
+	.SECTION	FP_105b8560, CONST, LOCATE=0x105b8560
+	.DATA.L	_call_single_helper_104b4de2
+	.SECTION	FP_105b8564, CONST, LOCATE=0x105b8564
+	.DATA.L	_call_single_helper_104b4dea
+	.SECTION	FP_105b8568, CONST, LOCATE=0x105b8568
+	.DATA.L	_call_single_helper_104b4df2
+	.SECTION	FP_105b856c, CONST, LOCATE=0x105b856c
+	.DATA.L	_call_single_helper_104b4dfa
+	.SECTION	FP_105b8570, CONST, LOCATE=0x105b8570
+	.DATA.L	_call_single_helper_104b4e02
+	.SECTION	FP_105b8574, CONST, LOCATE=0x105b8574
+	.DATA.L	_call_single_helper_104b4e0a
+	.SECTION	FP_105b8578, CONST, LOCATE=0x105b8578
+	.DATA.L	_call_single_helper_104b4e12
+	.SECTION	FP_105b8ad0, CONST, LOCATE=0x105b8ad0
+	.DATA.L	_cls_105b8a9c_delete
+	.SECTION	FP_105b8ae0, CONST, LOCATE=0x105b8ae0
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b8af0, CONST, LOCATE=0x105b8af0
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b8b20, CONST, LOCATE=0x105b8b20
 	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b8b68, CONST, LOCATE=0x105b8b68
+	.DATA.L	_match_obj_by_field4_10493dc4
 	.SECTION	FP_105b8b78, CONST, LOCATE=0x105b8b78
 	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b8b80, CONST, LOCATE=0x105b8b80
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b8bf8, CONST, LOCATE=0x105b8bf8
+	.DATA.L	_cls_105b8bc4_delete
+	.SECTION	FP_105b8c08, CONST, LOCATE=0x105b8c08
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b8c18, CONST, LOCATE=0x105b8c18
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b8c48, CONST, LOCATE=0x105b8c48
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b8c90, CONST, LOCATE=0x105b8c90
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b8ca0, CONST, LOCATE=0x105b8ca0
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b8ca8, CONST, LOCATE=0x105b8ca8
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b92c0, CONST, LOCATE=0x105b92c0
+	.DATA.L	_cls_105b9274_delete
+	.SECTION	FP_105b92c8, CONST, LOCATE=0x105b92c8
+	.DATA.L	_dispatch_event_and_set_flag
+	.SECTION	FP_105b92d8, CONST, LOCATE=0x105b92d8
+	.DATA.L	_cls_105b9274_delete
+	.SECTION	FP_105b95a0, CONST, LOCATE=0x105b95a0
+	.DATA.L	_store_exposure_value_from_params
+	.SECTION	FP_105b95a8, CONST, LOCATE=0x105b95a8
+	.DATA.L	_dispatch_pending_event_flags_104c4ca8
+	.SECTION	FP_105b95b8, CONST, LOCATE=0x105b95b8
+	.DATA.L	_cls_105b9574_delete
+	.SECTION	FP_105b95c0, CONST, LOCATE=0x105b95c0
+	.DATA.L	_dispatch_pending_event_flags_104c4ca8
+	.SECTION	FP_105b95d0, CONST, LOCATE=0x105b95d0
+	.DATA.L	_cls_105b9574_delete
+	.SECTION	FP_105b95d8, CONST, LOCATE=0x105b95d8
+	.DATA.L	_store_exposure_value_from_params
+	.SECTION	FP_105b96a0, CONST, LOCATE=0x105b96a0
+	.DATA.L	_map_code_to_bitmask_and_call
+	.SECTION	FP_105b96a8, CONST, LOCATE=0x105b96a8
+	.DATA.L	_release_object_reference
+	.SECTION	FP_105b96b8, CONST, LOCATE=0x105b96b8
+	.DATA.L	_cls_105b9674_delete
+	.SECTION	FP_105b96c0, CONST, LOCATE=0x105b96c0
+	.DATA.L	_map_code_to_bitmask_and_call
+	.SECTION	FP_105b96d0, CONST, LOCATE=0x105b96d0
+	.DATA.L	_cls_105b9674_delete
+	.SECTION	FP_105b96d8, CONST, LOCATE=0x105b96d8
+	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105b96e0, CONST, LOCATE=0x105b96e0
+	.DATA.L	_release_object_reference
+	.SECTION	FP_105b97d8, CONST, LOCATE=0x105b97d8
+	.DATA.L	_cls_105b979c_delete
 	.SECTION	FP_105b97e0, CONST, LOCATE=0x105b97e0
 	.DATA.L	_poll_display_state_and_dispatch
+	.SECTION	FP_105b98d0, CONST, LOCATE=0x105b98d0
+	.DATA.L	_cls_105b989c_delete
+	.SECTION	FP_105b98e0, CONST, LOCATE=0x105b98e0
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b98f0, CONST, LOCATE=0x105b98f0
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105b9920, CONST, LOCATE=0x105b9920
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105b9968, CONST, LOCATE=0x105b9968
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105b9978, CONST, LOCATE=0x105b9978
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105b9980, CONST, LOCATE=0x105b9980
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105b9988, CONST, LOCATE=0x105b9988
+	.DATA.L	_invoke_virtual_slot_5_104949f6
+	.SECTION	FP_105b9990, CONST, LOCATE=0x105b9990
+	.DATA.L	_dispatch_three_virtual_calls_10494a7a
+	.SECTION	FP_105b9bcc, CONST, LOCATE=0x105b9bcc
+	.DATA.L	_free_object_if_flag_set_104d1c10
+	.SECTION	FP_105b9bec, CONST, LOCATE=0x105b9bec
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_105b9bf4, CONST, LOCATE=0x105b9bf4
+	.DATA.L	_dispatch_settings_ui_command
+	.SECTION	FP_105b9bfc, CONST, LOCATE=0x105b9bfc
+	.DATA.L	_dispatch_settings_command
+	.SECTION	FP_105b9e88, CONST, LOCATE=0x105b9e88
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_105b9e90, CONST, LOCATE=0x105b9e90
+	.DATA.L	_dispatch_settings_change_command
+	.SECTION	FP_105b9e98, CONST, LOCATE=0x105b9e98
+	.DATA.L	_dispatch_command_by_type_byte
+	.SECTION	FP_105bb120, CONST, LOCATE=0x105bb120
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_105bb130, CONST, LOCATE=0x105bb130
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105bb150, CONST, LOCATE=0x105bb150
+	.DATA.L	_drain_flagged_queue
+	.SECTION	FP_105bb190, CONST, LOCATE=0x105bb190
+	.DATA.L	_handle_event_0x50001
+	.SECTION	FP_105bb198, CONST, LOCATE=0x105bb198
+	.DATA.L	_call_single_helper_104dec7a
+	.SECTION	FP_105bb1a0, CONST, LOCATE=0x105bb1a0
+	.DATA.L	_store_value_and_set_flag_104dee4a
+	.SECTION	FP_105bb1a8, CONST, LOCATE=0x105bb1a8
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104dee68
+	.SECTION	FP_105bb1b0, CONST, LOCATE=0x105bb1b0
+	.DATA.L	_store_value_and_set_flag_104dee82
+	.SECTION	FP_105bb1b8, CONST, LOCATE=0x105bb1b8
+	.DATA.L	_store_two_values_and_set_flag_104deea0
+	.SECTION	FP_105bb1c0, CONST, LOCATE=0x105bb1c0
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104deec2
+	.SECTION	FP_105bb1c8, CONST, LOCATE=0x105bb1c8
+	.DATA.L	_set_flag_on_nested_object_104deedc
+	.SECTION	FP_105bb1d0, CONST, LOCATE=0x105bb1d0
+	.DATA.L	_store_value_and_set_flag_104deef6
+	.SECTION	FP_105bb1e0, CONST, LOCATE=0x105bb1e0
+	.DATA.L	_cls_105bb0ec_delete
+	.SECTION	FP_105bb1f0, CONST, LOCATE=0x105bb1f0
+	.DATA.L	_handle_event_0x50001
+	.SECTION	FP_105bb200, CONST, LOCATE=0x105bb200
+	.DATA.L	_cls_105bb0ec_delete
+	.SECTION	FP_105bb208, CONST, LOCATE=0x105bb208
+	.DATA.L	_call_single_helper_104dec7a
+	.SECTION	FP_105bb230, CONST, LOCATE=0x105bb230
+	.DATA.L	_cls_105bb0ec_delete
+	.SECTION	FP_105bb238, CONST, LOCATE=0x105bb238
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105bb248, CONST, LOCATE=0x105bb248
+	.DATA.L	_cls_105bb0ec_delete
+	.SECTION	FP_105bb258, CONST, LOCATE=0x105bb258
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_105bb268, CONST, LOCATE=0x105bb268
+	.DATA.L	_cls_105bb0ec_delete
+	.SECTION	FP_105bb2a8, CONST, LOCATE=0x105bb2a8
+	.DATA.L	_store_value_and_set_flag_104dee4a
+	.SECTION	FP_105bb2b0, CONST, LOCATE=0x105bb2b0
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104dee68
+	.SECTION	FP_105bb2b8, CONST, LOCATE=0x105bb2b8
+	.DATA.L	_store_value_and_set_flag_104dee82
+	.SECTION	FP_105bb2c0, CONST, LOCATE=0x105bb2c0
+	.DATA.L	_store_two_values_and_set_flag_104deea0
+	.SECTION	FP_105bb2c8, CONST, LOCATE=0x105bb2c8
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104deec2
+	.SECTION	FP_105bb2d0, CONST, LOCATE=0x105bb2d0
+	.DATA.L	_set_flag_on_nested_object_104deedc
+	.SECTION	FP_105bb2d8, CONST, LOCATE=0x105bb2d8
+	.DATA.L	_store_value_and_set_flag_104deef6
+	.SECTION	FP_105bb2e0, CONST, LOCATE=0x105bb2e0
+	.DATA.L	_cls_105bb0ec_delete
+	.SECTION	FP_105bb348, CONST, LOCATE=0x105bb348
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_105bb358, CONST, LOCATE=0x105bb358
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105bb360, CONST, LOCATE=0x105bb360
+	.DATA.L	_call_single_helper_104df330
+	.SECTION	FP_105bb368, CONST, LOCATE=0x105bb368
+	.DATA.L	_call_single_function_104df33e
+	.SECTION	FP_105bb370, CONST, LOCATE=0x105bb370
+	.DATA.L	_call_single_helper_104df34c
+	.SECTION	FP_105bb378, CONST, LOCATE=0x105bb378
+	.DATA.L	_call_single_helper_104df35a
+	.SECTION	FP_105bb3b0, CONST, LOCATE=0x105bb3b0
+	.DATA.L	_call_single_function_104df368
+	.SECTION	FP_105bb3b8, CONST, LOCATE=0x105bb3b8
+	.DATA.L	_call_single_helper_104df376
+	.SECTION	FP_105bb3c0, CONST, LOCATE=0x105bb3c0
+	.DATA.L	_call_single_helper_104df384
+	.SECTION	FP_105bb3c8, CONST, LOCATE=0x105bb3c8
+	.DATA.L	_store_value_and_set_flag_104dee4a
+	.SECTION	FP_105bb3d0, CONST, LOCATE=0x105bb3d0
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104dee68
+	.SECTION	FP_105bb3d8, CONST, LOCATE=0x105bb3d8
+	.DATA.L	_store_value_and_set_flag_104dee82
+	.SECTION	FP_105bb3e0, CONST, LOCATE=0x105bb3e0
+	.DATA.L	_store_two_values_and_set_flag_104deea0
+	.SECTION	FP_105bb3e8, CONST, LOCATE=0x105bb3e8
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104deec2
+	.SECTION	FP_105bb3f0, CONST, LOCATE=0x105bb3f0
+	.DATA.L	_set_flag_on_nested_object_104deedc
+	.SECTION	FP_105bb3f8, CONST, LOCATE=0x105bb3f8
+	.DATA.L	_store_value_and_set_flag_104deef6
+	.SECTION	FP_105bb418, CONST, LOCATE=0x105bb418
+	.DATA.L	_call_subroutine_with_offset_156
+	.SECTION	FP_105bb428, CONST, LOCATE=0x105bb428
+	.DATA.L	_call_virtual_slot_23
+	.SECTION	FP_105bb430, CONST, LOCATE=0x105bb430
+	.DATA.L	_reset_field_at_offset_0x9c
+	.SECTION	FP_105bb438, CONST, LOCATE=0x105bb438
+	.DATA.L	_call_virtual_slot_61
+	.SECTION	FP_105bb440, CONST, LOCATE=0x105bb440
+	.DATA.L	_call_subroutine_on_struct_offset_0x9c
+	.SECTION	FP_105bb450, CONST, LOCATE=0x105bb450
+	.DATA.L	_cls_105bb314_delete
+	.SECTION	FP_105bb458, CONST, LOCATE=0x105bb458
+	.DATA.L	_call_single_function_104df368
+	.SECTION	FP_105bb460, CONST, LOCATE=0x105bb460
+	.DATA.L	_call_single_helper_104df376
+	.SECTION	FP_105bb470, CONST, LOCATE=0x105bb470
+	.DATA.L	_cls_105bb314_delete
+	.SECTION	FP_105bb478, CONST, LOCATE=0x105bb478
+	.DATA.L	_call_single_helper_104df384
+	.SECTION	FP_105bb4a0, CONST, LOCATE=0x105bb4a0
+	.DATA.L	_cls_105bb314_delete
+	.SECTION	FP_105bb4a8, CONST, LOCATE=0x105bb4a8
+	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105bb4b8, CONST, LOCATE=0x105bb4b8
+	.DATA.L	_cls_105bb314_delete
+	.SECTION	FP_105bb4c8, CONST, LOCATE=0x105bb4c8
+	.DATA.L	_invoke_virtual_method_on_object_10427008
+	.SECTION	FP_105bb4d8, CONST, LOCATE=0x105bb4d8
+	.DATA.L	_cls_105bb314_delete
+	.SECTION	FP_105bb518, CONST, LOCATE=0x105bb518
+	.DATA.L	_store_value_and_set_flag_104dee4a
+	.SECTION	FP_105bb520, CONST, LOCATE=0x105bb520
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104dee68
+	.SECTION	FP_105bb528, CONST, LOCATE=0x105bb528
+	.DATA.L	_store_value_and_set_flag_104dee82
+	.SECTION	FP_105bb530, CONST, LOCATE=0x105bb530
+	.DATA.L	_store_two_values_and_set_flag_104deea0
+	.SECTION	FP_105bb538, CONST, LOCATE=0x105bb538
+	.DATA.L	_set_flag_on_object_at_offset_0x70_104deec2
+	.SECTION	FP_105bb540, CONST, LOCATE=0x105bb540
+	.DATA.L	_set_flag_on_nested_object_104deedc
+	.SECTION	FP_105bb548, CONST, LOCATE=0x105bb548
+	.DATA.L	_store_value_and_set_flag_104deef6
+	.SECTION	FP_105bb550, CONST, LOCATE=0x105bb550
+	.DATA.L	_cls_105bb314_delete
+	.SECTION	FP_105bb560, CONST, LOCATE=0x105bb560
+	.DATA.L	_cls_105bb314_delete
+	.SECTION	FP_105bb570, CONST, LOCATE=0x105bb570
+	.DATA.L	_call_subroutine_with_offset_156
+	.SECTION	FP_105bb578, CONST, LOCATE=0x105bb578
+	.DATA.L	_call_virtual_slot_23
+	.SECTION	FP_105bb580, CONST, LOCATE=0x105bb580
+	.DATA.L	_call_virtual_slot_61
+	.SECTION	FP_105bb588, CONST, LOCATE=0x105bb588
+	.DATA.L	_reset_field_at_offset_0x9c
+	.SECTION	FP_105bb590, CONST, LOCATE=0x105bb590
+	.DATA.L	_call_subroutine_on_struct_offset_0x9c
+	.SECTION	FP_105bb6b8, CONST, LOCATE=0x105bb6b8
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
+	.SECTION	FP_105bb6c0, CONST, LOCATE=0x105bb6c0
+	.DATA.L	_check_mode_and_dispatch_104df726
+	.SECTION	FP_105bb6c8, CONST, LOCATE=0x105bb6c8
+	.DATA.L	_dispatch_based_on_state_check
+	.SECTION	FP_105bbedc, CONST, LOCATE=0x105bbedc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105bbee4, CONST, LOCATE=0x105bbee4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105bca9c, CONST, LOCATE=0x105bca9c
+	.DATA.L	_process_pending_object_request
+	.SECTION	FP_105bcaac, CONST, LOCATE=0x105bcaac
+	.DATA.L	_set_object_field_and_invoke_virtual_104e066a
+	.SECTION	FP_105bcab4, CONST, LOCATE=0x105bcab4
+	.DATA.L	_select_and_call_handler_by_index
+	.SECTION	FP_105bcac4, CONST, LOCATE=0x105bcac4
+	.DATA.L	_cls_105bca70_delete
+	.SECTION	FP_105bcacc, CONST, LOCATE=0x105bcacc
+	.DATA.L	_set_object_field_and_invoke_virtual_104e066a
+	.SECTION	FP_105bcadc, CONST, LOCATE=0x105bcadc
+	.DATA.L	_cls_105bca70_delete
+	.SECTION	FP_105bcae4, CONST, LOCATE=0x105bcae4
+	.DATA.L	_select_and_call_handler_by_index
+	.SECTION	FP_105bce34, CONST, LOCATE=0x105bce34
+	.DATA.L	_store_vtable_and_free_if_flagged_104e0c4e
+	.SECTION	FP_105bce3c, CONST, LOCATE=0x105bce3c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105bce4c, CONST, LOCATE=0x105bce4c
+	.DATA.L	_store_vtable_and_free_if_flagged_104e0c6e
+	.SECTION	FP_105bce54, CONST, LOCATE=0x105bce54
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105c0098, CONST, LOCATE=0x105c0098
+	.DATA.L	_parse_and_store_exposure_params
+	.SECTION	FP_105c00a0, CONST, LOCATE=0x105c00a0
+	.DATA.L	_get_next_index_from_object
+	.SECTION	FP_105c00a8, CONST, LOCATE=0x105c00a8
+	.DATA.L	_copy_bytes_from_buffer_104e35e2
+	.SECTION	FP_105c00b8, CONST, LOCATE=0x105c00b8
+	.DATA.L	_call_subroutine_on_field
+	.SECTION	FP_105c00d0, CONST, LOCATE=0x105c00d0
+	.DATA.L	_build_buffer_with_virtual_prefix
+	.SECTION	FP_105c03ec, CONST, LOCATE=0x105c03ec
+	.DATA.L	_parse_and_store_exposure_params
+	.SECTION	FP_105c03f4, CONST, LOCATE=0x105c03f4
+	.DATA.L	_get_next_index_from_object
+	.SECTION	FP_105c03fc, CONST, LOCATE=0x105c03fc
+	.DATA.L	_copy_bytes_from_buffer_104e35e2
+	.SECTION	FP_105c040c, CONST, LOCATE=0x105c040c
+	.DATA.L	_call_subroutine_on_field
+	.SECTION	FP_105c0424, CONST, LOCATE=0x105c0424
+	.DATA.L	_write_object_id_and_string
+	.SECTION	FP_105c042c, CONST, LOCATE=0x105c042c
+	.DATA.L	_process_sensor_readout_request_104e3a44
+	.SECTION	FP_105c0434, CONST, LOCATE=0x105c0434
+	.DATA.L	_invoke_virtual_and_check_result
+	.SECTION	FP_105c044c, CONST, LOCATE=0x105c044c
+	.DATA.L	_free_object_if_flag_set_104e434c
+	.SECTION	FP_105c0454, CONST, LOCATE=0x105c0454
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105c0464, CONST, LOCATE=0x105c0464
+	.DATA.L	_free_object_if_flag_set_104e436c
+	.SECTION	FP_105c046c, CONST, LOCATE=0x105c046c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105c0a2c, CONST, LOCATE=0x105c0a2c
+	.DATA.L	_free_object_if_flag_set_104e6166
+	.SECTION	FP_105c0a34, CONST, LOCATE=0x105c0a34
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105c0d9c, CONST, LOCATE=0x105c0d9c
+	.DATA.L	_parse_and_store_exposure_params
+	.SECTION	FP_105c0da4, CONST, LOCATE=0x105c0da4
+	.DATA.L	_get_next_index_from_object
+	.SECTION	FP_105c0dac, CONST, LOCATE=0x105c0dac
+	.DATA.L	_copy_bytes_from_buffer_104e35e2
+	.SECTION	FP_105c0dbc, CONST, LOCATE=0x105c0dbc
+	.DATA.L	_call_subroutine_on_field
+	.SECTION	FP_105c0dd4, CONST, LOCATE=0x105c0dd4
+	.DATA.L	_build_buffer_with_virtual_prefix
+	.SECTION	FP_105c1174, CONST, LOCATE=0x105c1174
+	.DATA.L	_parse_and_store_exposure_params
+	.SECTION	FP_105c117c, CONST, LOCATE=0x105c117c
+	.DATA.L	_get_next_index_from_object
+	.SECTION	FP_105c1184, CONST, LOCATE=0x105c1184
+	.DATA.L	_copy_bytes_from_buffer_104e35e2
+	.SECTION	FP_105c1194, CONST, LOCATE=0x105c1194
+	.DATA.L	_call_subroutine_on_field
+	.SECTION	FP_105c124c, CONST, LOCATE=0x105c124c
+	.DATA.L	_sd_dma_start
+	.SECTION	FP_105c1254, CONST, LOCATE=0x105c1254
+	.DATA.L	_check_object_state_flags_104e6974
+	.SECTION	FP_105c13a0, CONST, LOCATE=0x105c13a0
+	.DATA.L	_cls_105c136c_delete
+	.SECTION	FP_105c13b0, CONST, LOCATE=0x105c13b0
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105c13c0, CONST, LOCATE=0x105c13c0
+	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.SECTION	FP_105c13f0, CONST, LOCATE=0x105c13f0
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105c1438, CONST, LOCATE=0x105c1438
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105c1448, CONST, LOCATE=0x105c1448
+	.DATA.L	_invoke_virtual_slot_on_three_members_104e7b12
+	.SECTION	FP_105c1450, CONST, LOCATE=0x105c1450
+	.DATA.L	_invoke_virtual_slot_on_three_members_104e7abc
+	.SECTION	FP_105c163c, CONST, LOCATE=0x105c163c
+	.DATA.L	_check_id_and_set_flag
+	.SECTION	FP_105c165c, CONST, LOCATE=0x105c165c
+	.DATA.L	_dispatch_lens_comm_command
+	.SECTION	FP_105c1664, CONST, LOCATE=0x105c1664
+	.DATA.L	_dispatch_mode_change_event_104e8e04
+	.SECTION	FP_105c1674, CONST, LOCATE=0x105c1674
+	.DATA.L	_cls_105c1610_delete
+	.SECTION	FP_105c167c, CONST, LOCATE=0x105c167c
+	.DATA.L	_check_id_and_set_flag
+	.SECTION	FP_105c168c, CONST, LOCATE=0x105c168c
+	.DATA.L	_cls_105c1610_delete
+	.SECTION	FP_105c16ac, CONST, LOCATE=0x105c16ac
+	.DATA.L	_cls_105c1610_delete
+	.SECTION	FP_105c16bc, CONST, LOCATE=0x105c16bc
+	.DATA.L	_dispatch_lens_comm_command
+	.SECTION	FP_105c16cc, CONST, LOCATE=0x105c16cc
+	.DATA.L	_cls_105c1610_delete
 	.SECTION	FP_105c16d4, CONST, LOCATE=0x105c16d4
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105c16dc, CONST, LOCATE=0x105c16dc
+	.DATA.L	_dispatch_mode_change_event_104e8e04
+	.SECTION	FP_105c185c, CONST, LOCATE=0x105c185c
+	.DATA.L	_cls_105c16e0_delete
+	.SECTION	FP_105c1864, CONST, LOCATE=0x105c1864
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105c186c, CONST, LOCATE=0x105c186c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105c1884, CONST, LOCATE=0x105c1884
+	.DATA.L	_free_object_if_flag_set_104ea042
+	.SECTION	FP_105c1894, CONST, LOCATE=0x105c1894
+	.DATA.L	_free_object_if_flag_set_104ea064
+	.SECTION	FP_105c2084, CONST, LOCATE=0x105c2084
+	.DATA.L	_dispatch_mode_event_request
+	.SECTION	FP_105c208c, CONST, LOCATE=0x105c208c
+	.DATA.L	_invoke_virtual_slot_12_104ea3ae
+	.SECTION	FP_105c2094, CONST, LOCATE=0x105c2094
+	.DATA.L	_invoke_virtual_slot_13_104ea3ca
+	.SECTION	FP_105c20a4, CONST, LOCATE=0x105c20a4
+	.DATA.L	_cls_105c2050_delete
+	.SECTION	FP_105c20ac, CONST, LOCATE=0x105c20ac
+	.DATA.L	_dispatch_virtual_call_on_flag
+	.SECTION	FP_105c20bc, CONST, LOCATE=0x105c20bc
+	.DATA.L	_cls_105c2050_delete
+	.SECTION	FP_105c20cc, CONST, LOCATE=0x105c20cc
+	.DATA.L	_dispatch_mode_event_request
+	.SECTION	FP_105c20ec, CONST, LOCATE=0x105c20ec
+	.DATA.L	_invoke_object_method_if_enabled
+	.SECTION	FP_105c2104, CONST, LOCATE=0x105c2104
+	.DATA.L	_get_status_or_default_five
+	.SECTION	FP_105c210c, CONST, LOCATE=0x105c210c
+	.DATA.L	_call_virtual_slot_and_fallback_104ea4d6
+	.SECTION	FP_105c211c, CONST, LOCATE=0x105c211c
+	.DATA.L	_call_virtual_slot_and_fallback_104ea508
+	.SECTION	FP_105c2154, CONST, LOCATE=0x105c2154
+	.DATA.L	_cls_105c2120_delete
+	.SECTION	FP_105c215c, CONST, LOCATE=0x105c215c
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105c2164, CONST, LOCATE=0x105c2164
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105c2664, CONST, LOCATE=0x105c2664
+	.DATA.L	_store_ptr_and_free_if_flagged
+	.SECTION	FP_105c266c, CONST, LOCATE=0x105c266c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105c267c, CONST, LOCATE=0x105c267c
+	.DATA.L	_free_object_if_flag_set_104eb8f6
+	.SECTION	FP_105c2684, CONST, LOCATE=0x105c2684
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105c274c, CONST, LOCATE=0x105c274c
+	.DATA.L	_write_parameter_block_to_target
+	.SECTION	FP_105c275c, CONST, LOCATE=0x105c275c
+	.DATA.L	_cls_105c2720_delete
+	.SECTION	FP_105c2764, CONST, LOCATE=0x105c2764
+	.DATA.L	_write_parameter_block_to_target
+	.SECTION	FP_105c2994, CONST, LOCATE=0x105c2994
+	.DATA.L	_write_sensor_config_block
+	.SECTION	FP_105c29a4, CONST, LOCATE=0x105c29a4
+	.DATA.L	_cls_105c2968_delete
+	.SECTION	FP_105c29ac, CONST, LOCATE=0x105c29ac
+	.DATA.L	_write_sensor_config_block
+	.SECTION	FP_105c29dc, CONST, LOCATE=0x105c29dc
+	.DATA.L	_write_three_values_to_target_104ebeaa
+	.SECTION	FP_105c29ec, CONST, LOCATE=0x105c29ec
+	.DATA.L	_cls_105c29b0_delete
+	.SECTION	FP_105c29f4, CONST, LOCATE=0x105c29f4
+	.DATA.L	_write_three_values_to_target_104ebeaa
+	.SECTION	FP_105c2a24, CONST, LOCATE=0x105c2a24
+	.DATA.L	_apply_wb_gain_matrix
+	.SECTION	FP_105c2a34, CONST, LOCATE=0x105c2a34
+	.DATA.L	_cls_105c29f8_delete
+	.SECTION	FP_105c2a3c, CONST, LOCATE=0x105c2a3c
+	.DATA.L	_apply_wb_gain_matrix
+	.SECTION	FP_105c2a84, CONST, LOCATE=0x105c2a84
+	.DATA.L	_write_sensor_frame_data
+	.SECTION	FP_105c2a94, CONST, LOCATE=0x105c2a94
+	.DATA.L	_cls_105c2a58_delete
+	.SECTION	FP_105c2a9c, CONST, LOCATE=0x105c2a9c
+	.DATA.L	_write_sensor_frame_data
+	.SECTION	FP_105c2c10, CONST, LOCATE=0x105c2c10
+	.DATA.L	_call_virtual_with_six_short_args
+	.SECTION	FP_105c2c20, CONST, LOCATE=0x105c2c20
+	.DATA.L	_cls_105c2be4_delete
+	.SECTION	FP_105c2c28, CONST, LOCATE=0x105c2c28
+	.DATA.L	_call_virtual_with_six_short_args
+	.SECTION	FP_105c2c58, CONST, LOCATE=0x105c2c58
+	.DATA.L	_invoke_virtual_method_on_pair
+	.SECTION	FP_105c2c68, CONST, LOCATE=0x105c2c68
+	.DATA.L	_cls_105c2c2c_delete
+	.SECTION	FP_105c2c70, CONST, LOCATE=0x105c2c70
+	.DATA.L	_invoke_virtual_method_on_pair
+	.SECTION	FP_105c2ca0, CONST, LOCATE=0x105c2ca0
+	.DATA.L	_write_struct_fields_to_object
+	.SECTION	FP_105c2cb0, CONST, LOCATE=0x105c2cb0
+	.DATA.L	_cls_105c2c74_delete
+	.SECTION	FP_105c2cb8, CONST, LOCATE=0x105c2cb8
+	.DATA.L	_write_struct_fields_to_object
+	.SECTION	FP_105c2cc8, CONST, LOCATE=0x105c2cc8
+	.DATA.L	_free_object_if_flag_set_104ed8f8
+	.SECTION	FP_105c2cd8, CONST, LOCATE=0x105c2cd8
+	.DATA.L	_free_object_if_flag_set_104ed91a
+	.SECTION	FP_105c2d08, CONST, LOCATE=0x105c2d08
+	.DATA.L	_read_two_values_via_handle
+	.SECTION	FP_105c2d18, CONST, LOCATE=0x105c2d18
+	.DATA.L	_cls_105c2cdc_delete
+	.SECTION	FP_105c2d20, CONST, LOCATE=0x105c2d20
+	.DATA.L	_read_two_values_via_handle
+	.SECTION	FP_105c2e5c, CONST, LOCATE=0x105c2e5c
+	.DATA.L	_cls_105c2e20_delete
+	.SECTION	FP_105c2e64, CONST, LOCATE=0x105c2e64
+	.DATA.L	_call_helper_on_offset_field_104ef4a4
+	.SECTION	FP_105c2e6c, CONST, LOCATE=0x105c2e6c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105c2ebc, CONST, LOCATE=0x105c2ebc
+	.DATA.L	_validate_event_id_and_set_flag
+	.SECTION	FP_105c2ecc, CONST, LOCATE=0x105c2ecc
+	.DATA.L	_cls_105c2e90_delete
+	.SECTION	FP_105c2ed4, CONST, LOCATE=0x105c2ed4
+	.DATA.L	_validate_event_id_and_set_flag
+	.SECTION	FP_105c39d0, CONST, LOCATE=0x105c39d0
+	.DATA.L	_handle_event_0x200001
+	.SECTION	FP_105c39d8, CONST, LOCATE=0x105c39d8
+	.DATA.L	_process_event_0x600001
+	.SECTION	FP_105c39e8, CONST, LOCATE=0x105c39e8
+	.DATA.L	_cls_105c39a4_delete
+	.SECTION	FP_105c39f0, CONST, LOCATE=0x105c39f0
+	.DATA.L	_handle_event_0x200001
+	.SECTION	FP_105c3a00, CONST, LOCATE=0x105c3a00
+	.DATA.L	_cls_105c39a4_delete
 	.SECTION	FP_105c3a08, CONST, LOCATE=0x105c3a08
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105c3a10, CONST, LOCATE=0x105c3a10
+	.DATA.L	_process_event_0x600001
+	.SECTION	FP_105c3a20, CONST, LOCATE=0x105c3a20
+	.DATA.L	_free_object_if_flag_set_104f3a8c
+	.SECTION	FP_105c3a30, CONST, LOCATE=0x105c3a30
+	.DATA.L	_free_object_if_flag_set_104f3aae
+	.SECTION	FP_105c3a70, CONST, LOCATE=0x105c3a70
+	.DATA.L	_cls_105c3a34_delete
+	.SECTION	FP_105c3a78, CONST, LOCATE=0x105c3a78
+	.DATA.L	_set_two_flags_on_object_104f3d8e
+	.SECTION	FP_105c3a80, CONST, LOCATE=0x105c3a80
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d3f4c, CONST, LOCATE=0x105d3f4c
+	.DATA.L	_set_flag_for_event_ids
+	.SECTION	FP_105d3f54, CONST, LOCATE=0x105d3f54
+	.DATA.L	_dispatch_event_by_type_104f4e0c
+	.SECTION	FP_105d3f64, CONST, LOCATE=0x105d3f64
+	.DATA.L	_cls_105d3f20_delete
+	.SECTION	FP_105d3f6c, CONST, LOCATE=0x105d3f6c
+	.DATA.L	_set_flag_for_event_ids
+	.SECTION	FP_105d3f7c, CONST, LOCATE=0x105d3f7c
+	.DATA.L	_cls_105d3f20_delete
 	.SECTION	FP_105d3f84, CONST, LOCATE=0x105d3f84
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d3f8c, CONST, LOCATE=0x105d3f8c
+	.DATA.L	_dispatch_event_by_type_104f4e0c
+	.SECTION	FP_105d40d4, CONST, LOCATE=0x105d40d4
+	.DATA.L	_invoke_virtual_slot_on_nested_object_104f8b58
+	.SECTION	FP_105d40dc, CONST, LOCATE=0x105d40dc
+	.DATA.L	_call_helper_on_flagged_param
+	.SECTION	FP_105d40ec, CONST, LOCATE=0x105d40ec
+	.DATA.L	_cls_105d40b0_delete
+	.SECTION	FP_105d40f4, CONST, LOCATE=0x105d40f4
+	.DATA.L	_call_helper_on_flagged_param
+	.SECTION	FP_105d40fc, CONST, LOCATE=0x105d40fc
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d4134, CONST, LOCATE=0x105d4134
+	.DATA.L	_set_flag_on_two_event_codes
+	.SECTION	FP_105d413c, CONST, LOCATE=0x105d413c
+	.DATA.L	_dispatch_three_event_types
+	.SECTION	FP_105d414c, CONST, LOCATE=0x105d414c
+	.DATA.L	_cls_105d4108_delete
+	.SECTION	FP_105d4154, CONST, LOCATE=0x105d4154
+	.DATA.L	_set_flag_on_two_event_codes
+	.SECTION	FP_105d4164, CONST, LOCATE=0x105d4164
+	.DATA.L	_cls_105d4108_delete
 	.SECTION	FP_105d416c, CONST, LOCATE=0x105d416c
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d4174, CONST, LOCATE=0x105d4174
+	.DATA.L	_dispatch_three_event_types
+	.SECTION	FP_105d41bc, CONST, LOCATE=0x105d41bc
+	.DATA.L	_hw_irq_source_demux
+	.SECTION	FP_105d41cc, CONST, LOCATE=0x105d41cc
+	.DATA.L	_cls_105d4190_delete
 	.SECTION	FP_105d41d4, CONST, LOCATE=0x105d41d4
 	.DATA.L	_hw_irq_source_demux
 	.SECTION	FP_105d41dc, CONST, LOCATE=0x105d41dc
 	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.SECTION	FP_105d4518, CONST, LOCATE=0x105d4518
+	.DATA.L	_cls_105d439c_delete
+	.SECTION	FP_105d4520, CONST, LOCATE=0x105d4520
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105d4528, CONST, LOCATE=0x105d4528
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d4540, CONST, LOCATE=0x105d4540
+	.DATA.L	_cls_105d4534_delete
+	.SECTION	FP_105d4550, CONST, LOCATE=0x105d4550
+	.DATA.L	_cls_105d4544_delete
+	.SECTION	FP_105d4800, CONST, LOCATE=0x105d4800
+	.DATA.L	_imgp_client_on_done
+	.SECTION	FP_105d4808, CONST, LOCATE=0x105d4808
+	.DATA.L	_dispatch_image_processor_event
+	.SECTION	FP_105d4818, CONST, LOCATE=0x105d4818
+	.DATA.L	_cls_105d47d4_delete
+	.SECTION	FP_105d4820, CONST, LOCATE=0x105d4820
+	.DATA.L	_imgp_client_on_done
+	.SECTION	FP_105d4830, CONST, LOCATE=0x105d4830
+	.DATA.L	_cls_105d47d4_delete
 	.SECTION	FP_105d4838, CONST, LOCATE=0x105d4838
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d4840, CONST, LOCATE=0x105d4840
+	.DATA.L	_dispatch_image_processor_event
+	.SECTION	FP_105d4920, CONST, LOCATE=0x105d4920
+	.DATA.L	_cls_105d48e4_delete
+	.SECTION	FP_105d4928, CONST, LOCATE=0x105d4928
+	.DATA.L	_imgp_done_to_events
+	.SECTION	FP_105d4930, CONST, LOCATE=0x105d4930
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d4a08, CONST, LOCATE=0x105d4a08
+	.DATA.L	_set_image_processor_param
+	.SECTION	FP_105d4a10, CONST, LOCATE=0x105d4a10
+	.DATA.L	_dispatch_image_processor_command
+	.SECTION	FP_105d4a20, CONST, LOCATE=0x105d4a20
+	.DATA.L	_cls_105d49dc_delete
+	.SECTION	FP_105d4a28, CONST, LOCATE=0x105d4a28
+	.DATA.L	_set_image_processor_param
+	.SECTION	FP_105d4a38, CONST, LOCATE=0x105d4a38
+	.DATA.L	_cls_105d49dc_delete
 	.SECTION	FP_105d4a40, CONST, LOCATE=0x105d4a40
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d4a48, CONST, LOCATE=0x105d4a48
+	.DATA.L	_dispatch_image_processor_command
+	.SECTION	FP_105d4c9c, CONST, LOCATE=0x105d4c9c
+	.DATA.L	_init_object_with_three_calls_105001d0
+	.SECTION	FP_105d4ca4, CONST, LOCATE=0x105d4ca4
+	.DATA.L	_dispatch_apex_mode_events
+	.SECTION	FP_105d4cb4, CONST, LOCATE=0x105d4cb4
+	.DATA.L	_cls_105d4c70_delete
+	.SECTION	FP_105d4cbc, CONST, LOCATE=0x105d4cbc
+	.DATA.L	_dispatch_apex_mode_events
+	.SECTION	FP_105d4cc4, CONST, LOCATE=0x105d4cc4
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d4cdc, CONST, LOCATE=0x105d4cdc
+	.DATA.L	_cls_105d4c70_delete
+	.SECTION	FP_105d4ce4, CONST, LOCATE=0x105d4ce4
+	.DATA.L	_init_object_with_three_calls_105001d0
+	.SECTION	FP_105d4d4c, CONST, LOCATE=0x105d4d4c
+	.DATA.L	_cls_105d4d10_delete
+	.SECTION	FP_105d4d5c, CONST, LOCATE=0x105d4d5c
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d4da4, CONST, LOCATE=0x105d4da4
+	.DATA.L	_cls_105d4d68_delete
+	.SECTION	FP_105d4db4, CONST, LOCATE=0x105d4db4
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d4e3c, CONST, LOCATE=0x105d4e3c
+	.DATA.L	_set_flag_if_param_is_0x20001
+	.SECTION	FP_105d4e44, CONST, LOCATE=0x105d4e44
+	.DATA.L	_dispatch_event_by_type_10503594
+	.SECTION	FP_105d4e54, CONST, LOCATE=0x105d4e54
+	.DATA.L	_cls_105d4e10_delete
+	.SECTION	FP_105d4e5c, CONST, LOCATE=0x105d4e5c
+	.DATA.L	_set_flag_if_param_is_0x20001
+	.SECTION	FP_105d4e6c, CONST, LOCATE=0x105d4e6c
+	.DATA.L	_cls_105d4e10_delete
 	.SECTION	FP_105d4e74, CONST, LOCATE=0x105d4e74
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d4e7c, CONST, LOCATE=0x105d4e7c
+	.DATA.L	_dispatch_event_by_type_10503594
+	.SECTION	FP_105d4eac, CONST, LOCATE=0x105d4eac
+	.DATA.L	_call_helper_and_write_result
+	.SECTION	FP_105d4ebc, CONST, LOCATE=0x105d4ebc
+	.DATA.L	_cls_105d4e80_delete
+	.SECTION	FP_105d4ec4, CONST, LOCATE=0x105d4ec4
+	.DATA.L	_call_helper_and_write_result
+	.SECTION	FP_105d4ecc, CONST, LOCATE=0x105d4ecc
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d4f04, CONST, LOCATE=0x105d4f04
+	.DATA.L	_set_flag_on_param_one
+	.SECTION	FP_105d4f0c, CONST, LOCATE=0x105d4f0c
+	.DATA.L	_dispatch_event_by_type_1050411a
+	.SECTION	FP_105d4f1c, CONST, LOCATE=0x105d4f1c
+	.DATA.L	_cls_105d4ed8_delete
+	.SECTION	FP_105d4f24, CONST, LOCATE=0x105d4f24
+	.DATA.L	_set_flag_on_param_one
+	.SECTION	FP_105d4f34, CONST, LOCATE=0x105d4f34
+	.DATA.L	_cls_105d4ed8_delete
 	.SECTION	FP_105d4f3c, CONST, LOCATE=0x105d4f3c
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d4f44, CONST, LOCATE=0x105d4f44
+	.DATA.L	_dispatch_event_by_type_1050411a
+	.SECTION	FP_105d4fb0, CONST, LOCATE=0x105d4fb0
+	.DATA.L	_cls_105d4f74_delete
+	.SECTION	FP_105d4fb8, CONST, LOCATE=0x105d4fb8
+	.DATA.L	_rescon_done_to_events
+	.SECTION	FP_105d4fc0, CONST, LOCATE=0x105d4fc0
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d50c0, CONST, LOCATE=0x105d50c0
+	.DATA.L	_set_flag_if_param2_is_0x400002
+	.SECTION	FP_105d50c8, CONST, LOCATE=0x105d50c8
+	.DATA.L	_dispatch_b00001_event
+	.SECTION	FP_105d50d8, CONST, LOCATE=0x105d50d8
+	.DATA.L	_cls_105d5094_delete
+	.SECTION	FP_105d50e0, CONST, LOCATE=0x105d50e0
+	.DATA.L	_set_flag_if_param2_is_0x400002
+	.SECTION	FP_105d50f0, CONST, LOCATE=0x105d50f0
+	.DATA.L	_cls_105d5094_delete
 	.SECTION	FP_105d50f8, CONST, LOCATE=0x105d50f8
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d5100, CONST, LOCATE=0x105d5100
+	.DATA.L	_dispatch_b00001_event
 	.SECTION	FP_105d5140, CONST, LOCATE=0x105d5140
 	.DATA.L	_dispatch_event_to_subobject
+	.SECTION	FP_105d5150, CONST, LOCATE=0x105d5150
+	.DATA.L	_cls_105d5104_delete
 	.SECTION	FP_105d5160, CONST, LOCATE=0x105d5160
 	.DATA.L	_dispatch_event_to_subobject
+	.SECTION	FP_105d5170, CONST, LOCATE=0x105d5170
+	.DATA.L	_cls_105d5104_delete
+	.SECTION	FP_105d5180, CONST, LOCATE=0x105d5180
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d51c8, CONST, LOCATE=0x105d51c8
+	.DATA.L	_cls_105d518c_delete
+	.SECTION	FP_105d51d0, CONST, LOCATE=0x105d51d0
+	.DATA.L	_conditionally_call_helper_with_magic_guard
+	.SECTION	FP_105d51d8, CONST, LOCATE=0x105d51d8
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d5240, CONST, LOCATE=0x105d5240
+	.DATA.L	_cls_105d51fc_delete
+	.SECTION	FP_105d5248, CONST, LOCATE=0x105d5248
+	.DATA.L	_set_status_flag_by_code
+	.SECTION	FP_105d5258, CONST, LOCATE=0x105d5258
+	.DATA.L	_cls_105d51fc_delete
 	.SECTION	FP_105d5260, CONST, LOCATE=0x105d5260
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d5268, CONST, LOCATE=0x105d5268
+	.DATA.L	_dispatch_event_by_type_105076d8
+	.SECTION	FP_105d532c, CONST, LOCATE=0x105d532c
+	.DATA.L	_set_flag_on_two_event_ids_10508d82
+	.SECTION	FP_105d5334, CONST, LOCATE=0x105d5334
+	.DATA.L	_dispatch_event_900001
+	.SECTION	FP_105d5344, CONST, LOCATE=0x105d5344
+	.DATA.L	_cls_105d5300_delete
+	.SECTION	FP_105d534c, CONST, LOCATE=0x105d534c
+	.DATA.L	_set_flag_on_two_event_ids_10508d82
+	.SECTION	FP_105d535c, CONST, LOCATE=0x105d535c
+	.DATA.L	_cls_105d5300_delete
 	.SECTION	FP_105d5364, CONST, LOCATE=0x105d5364
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d536c, CONST, LOCATE=0x105d536c
+	.DATA.L	_dispatch_event_900001
+	.SECTION	FP_105d5454, CONST, LOCATE=0x105d5454
+	.DATA.L	_reset_six_config_slots
+	.SECTION	FP_105d5464, CONST, LOCATE=0x105d5464
+	.DATA.L	_cls_105d5428_delete
+	.SECTION	FP_105d546c, CONST, LOCATE=0x105d546c
+	.DATA.L	_reset_six_config_slots
+	.SECTION	FP_105d549c, CONST, LOCATE=0x105d549c
+	.DATA.L	_set_flag_on_two_event_ids_1050aa30
+	.SECTION	FP_105d54a4, CONST, LOCATE=0x105d54a4
+	.DATA.L	_dispatch_virtual_event_with_guard
+	.SECTION	FP_105d54b4, CONST, LOCATE=0x105d54b4
+	.DATA.L	_cls_105d5470_delete
+	.SECTION	FP_105d54bc, CONST, LOCATE=0x105d54bc
+	.DATA.L	_set_flag_on_two_event_ids_1050aa30
+	.SECTION	FP_105d54cc, CONST, LOCATE=0x105d54cc
+	.DATA.L	_cls_105d5470_delete
 	.SECTION	FP_105d54d4, CONST, LOCATE=0x105d54d4
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d54dc, CONST, LOCATE=0x105d54dc
+	.DATA.L	_dispatch_virtual_event_with_guard
+	.SECTION	FP_105d55d8, CONST, LOCATE=0x105d55d8
+	.DATA.L	_cls_105d5584_delete
 	.SECTION	FP_105d55e0, CONST, LOCATE=0x105d55e0
 	.DATA.L	_dispatch_event_by_id_1050b652
+	.SECTION	FP_105d55f0, CONST, LOCATE=0x105d55f0
+	.DATA.L	_cls_105d5584_delete
+	.SECTION	FP_105d5610, CONST, LOCATE=0x105d5610
+	.DATA.L	_cls_105d5584_delete
 	.SECTION	FP_105d5618, CONST, LOCATE=0x105d5618
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_105d5910, CONST, LOCATE=0x105d5910
+	.DATA.L	_destroy_ui_screen_object
+	.SECTION	FP_105d5918, CONST, LOCATE=0x105d5918
+	.DATA.L	_dispatch_state_change_virtual
+	.SECTION	FP_105d5928, CONST, LOCATE=0x105d5928
+	.DATA.L	_update_three_offsets_from_base
+	.SECTION	FP_105d5930, CONST, LOCATE=0x105d5930
+	.DATA.L	_init_struct_offsets_with_helper
+	.SECTION	FP_105d5938, CONST, LOCATE=0x105d5938
+	.DATA.L	_store_two_fields_in_struct
+	.SECTION	FP_105d5940, CONST, LOCATE=0x105d5940
+	.DATA.L	_update_three_offset_fields
+	.SECTION	FP_105d5948, CONST, LOCATE=0x105d5948
+	.DATA.L	_store_param_and_call_virtual_slot
+	.SECTION	FP_105d5950, CONST, LOCATE=0x105d5950
+	.DATA.L	_set_field_and_invoke_virtual_1050eb28
+	.SECTION	FP_105d5958, CONST, LOCATE=0x105d5958
+	.DATA.L	_set_field_and_invoke_virtual_1050eb50
+	.SECTION	FP_105d5970, CONST, LOCATE=0x105d5970
+	.DATA.L	_init_buffer_struct_with_offsets
+	.SECTION	FP_105d5978, CONST, LOCATE=0x105d5978
+	.DATA.L	_test_item_dispatch_capture
+	.SECTION	FP_105d5980, CONST, LOCATE=0x105d5980
+	.DATA.L	_init_exposure_config_block
+	.SECTION	FP_105d5988, CONST, LOCATE=0x105d5988
+	.DATA.L	_test_mode_capture_direct
+	.SECTION	FP_105d5990, CONST, LOCATE=0x105d5990
+	.DATA.L	_populate_exposure_params_and_log
+	.SECTION	FP_105d59a0, CONST, LOCATE=0x105d59a0
+	.DATA.L	_populate_viewfinder_overlay_struct
+	.SECTION	FP_105d59a8, CONST, LOCATE=0x105d59a8
+	.DATA.L	_dispatch_two_virtual_flags_1050fac2
+	.SECTION	FP_105d59b8, CONST, LOCATE=0x105d59b8
+	.DATA.L	_populate_struct_from_params_and_table
+	.SECTION	FP_105d59c0, CONST, LOCATE=0x105d59c0
+	.DATA.L	_fill_descriptor_with_scaled_values
+	.SECTION	FP_105d59c8, CONST, LOCATE=0x105d59c8
+	.DATA.L	_populate_exposure_event_struct
+	.SECTION	FP_105d59f0, CONST, LOCATE=0x105d59f0
+	.DATA.L	_init_subobject_with_pointers
+	.SECTION	FP_105d5a08, CONST, LOCATE=0x105d5a08
+	.DATA.L	_build_event_record_and_dispatch
+	.SECTION	FP_105d5a10, CONST, LOCATE=0x105d5a10
+	.DATA.L	_populate_struct_from_source_offsets
+	.SECTION	FP_105d5a20, CONST, LOCATE=0x105d5a20
+	.DATA.L	_populate_mode_config_struct
+	.SECTION	FP_105d5a30, CONST, LOCATE=0x105d5a30
+	.DATA.L	_dispatch_event_by_type_105116a8
+	.SECTION	FP_105d5a58, CONST, LOCATE=0x105d5a58
+	.DATA.L	_copy_object_fields_to_target
+	.SECTION	FP_105d5a68, CONST, LOCATE=0x105d5a68
+	.DATA.L	_copy_or_compute_pair_from_flags
+	.SECTION	FP_105d5a70, CONST, LOCATE=0x105d5a70
+	.DATA.L	_init_sr_state_from_params
+	.SECTION	FP_105d5a78, CONST, LOCATE=0x105d5a78
+	.DATA.L	_update_mode_flags_from_lookup
+	.SECTION	FP_105d5a80, CONST, LOCATE=0x105d5a80
+	.DATA.L	_evaluate_flash_readiness_flags
+	.SECTION	FP_105d5a88, CONST, LOCATE=0x105d5a88
+	.DATA.L	_compute_exposure_metering_values
+	.SECTION	FP_105d5a90, CONST, LOCATE=0x105d5a90
+	.DATA.L	_dispatch_status_code_by_index
+	.SECTION	FP_105d5a98, CONST, LOCATE=0x105d5a98
+	.DATA.L	_set_flag_and_count_from_byte
+	.SECTION	FP_105d5aa0, CONST, LOCATE=0x105d5aa0
+	.DATA.L	_compute_sensor_region_offsets
+	.SECTION	FP_105d5aa8, CONST, LOCATE=0x105d5aa8
+	.DATA.L	_compute_pointer_offsets_and_init_struct
+	.SECTION	FP_105d5c28, CONST, LOCATE=0x105d5c28
+	.DATA.L	_cls_105d5aac_delete
+	.SECTION	FP_105d5c30, CONST, LOCATE=0x105d5c30
+	.DATA.L	_dispatch_single_subobj
+	.SECTION	FP_105d5c38, CONST, LOCATE=0x105d5c38
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d5c50, CONST, LOCATE=0x105d5c50
+	.DATA.L	_free_object_if_flag_set_105130aa
+	.SECTION	FP_105d5c60, CONST, LOCATE=0x105d5c60
+	.DATA.L	_store_vtable_and_free_if_flagged_105130cc
+	.SECTION	FP_105d5fe8, CONST, LOCATE=0x105d5fe8
+	.DATA.L	_test_item_handler_0_capture_init
+	.SECTION	FP_105d5fec, CONST, LOCATE=0x105d5fec
+	.DATA.L	_test_item_handler_1_system_init
+	.SECTION	FP_105d5ff0, CONST, LOCATE=0x105d5ff0
+	.DATA.L	_test_item_handler_2_af_test_init
+	.SECTION	FP_105d5ff4, CONST, LOCATE=0x105d5ff4
+	.DATA.L	_test_item_handler_3_strings_disp_init
+	.SECTION	FP_105d5ff8, CONST, LOCATE=0x105d5ff8
+	.DATA.L	_test_item_handler_4_af_area_test_init
+	.SECTION	FP_105d5ffc, CONST, LOCATE=0x105d5ffc
+	.DATA.L	_test_item_handler_5_focus_corr_init
+	.SECTION	FP_105d6000, CONST, LOCATE=0x105d6000
+	.DATA.L	_telemetry_cluster_B_handler_0
+	.SECTION	FP_105d603c, CONST, LOCATE=0x105d603c
+	.DATA.L	_telemetry_cluster_C_handler_0
+	.SECTION	FP_105d6060, CONST, LOCATE=0x105d6060
+	.DATA.L	_telemetry_cluster_D_handler_0
+	.SECTION	FP_105d6280, CONST, LOCATE=0x105d6280
+	.DATA.L	_dispatch_event_by_id_10514056
+	.SECTION	FP_105d6290, CONST, LOCATE=0x105d6290
+	.DATA.L	_set_two_flags_and_call_helper_twice
+	.SECTION	FP_105d6298, CONST, LOCATE=0x105d6298
+	.DATA.L	_dispatch_event_queue_items
+	.SECTION	FP_105d62b0, CONST, LOCATE=0x105d62b0
+	.DATA.L	_cls_105d624c_delete
+	.SECTION	FP_105d62b8, CONST, LOCATE=0x105d62b8
+	.DATA.L	_dispatch_event_by_id_10514056
+	.SECTION	FP_105d62c8, CONST, LOCATE=0x105d62c8
+	.DATA.L	_cls_105d624c_delete
+	.SECTION	FP_105d62d8, CONST, LOCATE=0x105d62d8
+	.DATA.L	_set_two_flags_and_call_helper_twice
+	.SECTION	FP_105d62e8, CONST, LOCATE=0x105d62e8
+	.DATA.L	_cls_105d624c_delete
+	.SECTION	FP_105d62f8, CONST, LOCATE=0x105d62f8
+	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105d6310, CONST, LOCATE=0x105d6310
+	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d6318, CONST, LOCATE=0x105d6318
 	.DATA.L	_dispatch_event_queue_items
+	.SECTION	FP_105d6328, CONST, LOCATE=0x105d6328
+	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d64c8, CONST, LOCATE=0x105d64c8
 	.DATA.L	_set_pointer_by_type_id_10517166
+	.SECTION	FP_105d6560, CONST, LOCATE=0x105d6560
+	.DATA.L	_invoke_virtual_slot_seven_10517632
+	.SECTION	FP_105d6570, CONST, LOCATE=0x105d6570
+	.DATA.L	_invoke_virtual_slot_if_param2_not_330_1051764c
+	.SECTION	FP_105d65a0, CONST, LOCATE=0x105d65a0
+	.DATA.L	_init_object_with_pointer_and_virtual_call
+	.SECTION	FP_105d65b8, CONST, LOCATE=0x105d65b8
+	.DATA.L	_iterate_and_apply_virtual_ops
+	.SECTION	FP_105d65f4, CONST, LOCATE=0x105d65f4
+	.DATA.L	_initialize_struct_fields_105182a6
+	.SECTION	FP_105d65fc, CONST, LOCATE=0x105d65fc
+	.DATA.L	_init_object_and_check_fields
+	.SECTION	FP_105d662c, CONST, LOCATE=0x105d662c
+	.DATA.L	_call_with_field_at_offset_0x70
+	.SECTION	FP_105d6634, CONST, LOCATE=0x105d6634
+	.DATA.L	_dispatch_virtual_slot_9_10519f72
+	.SECTION	FP_105d663c, CONST, LOCATE=0x105d663c
+	.DATA.L	_call_helper_if_check_passes_10519ffa
+	.SECTION	FP_105d6644, CONST, LOCATE=0x105d6644
+	.DATA.L	_clear_five_word_fields
+	.SECTION	FP_105d664c, CONST, LOCATE=0x105d664c
+	.DATA.L	_populate_struct_from_object
+	.SECTION	FP_105d6654, CONST, LOCATE=0x105d6654
+	.DATA.L	_dispatch_event_by_code_1051a08a
+	.SECTION	FP_105d66b0, CONST, LOCATE=0x105d66b0
+	.DATA.L	_dispatch_mode_transition_1051a964
+	.SECTION	FP_105d66b8, CONST, LOCATE=0x105d66b8
+	.DATA.L	_init_object_with_callback_1051aa12
+	.SECTION	FP_105d66c0, CONST, LOCATE=0x105d66c0
+	.DATA.L	_dispatch_virtual_method_on_object_1051aa68
+	.SECTION	FP_105d67b8, CONST, LOCATE=0x105d67b8
+	.DATA.L	_set_byte_at_offset_0x20_1051b64a
+	.SECTION	FP_105d67c0, CONST, LOCATE=0x105d67c0
+	.DATA.L	_read_byte_at_offset_0x20_1051b650
+	.SECTION	FP_105d6830, CONST, LOCATE=0x105d6830
+	.DATA.L	_cls_105d67fc_delete
+	.SECTION	FP_105d6840, CONST, LOCATE=0x105d6840
+	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105d6880, CONST, LOCATE=0x105d6880
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_105d68c0, CONST, LOCATE=0x105d68c0
+	.DATA.L	_call_single_helper_1051b986
+	.SECTION	FP_105d68c8, CONST, LOCATE=0x105d68c8
+	.DATA.L	_match_obj_by_field4_10493dc4
+	.SECTION	FP_105d68d8, CONST, LOCATE=0x105d68d8
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_105d68e0, CONST, LOCATE=0x105d68e0
+	.DATA.L	_call_helper_if_pointer_nonzero
+	.SECTION	FP_105d6b30, CONST, LOCATE=0x105d6b30
+	.DATA.L	_compute_and_dispatch_pixel_offset
+	.SECTION	FP_105d6b38, CONST, LOCATE=0x105d6b38
+	.DATA.L	_set_flag_on_event_0x10f0001
+	.SECTION	FP_105d6b48, CONST, LOCATE=0x105d6b48
+	.DATA.L	_cls_105d6afc_delete
+	.SECTION	FP_105d6b50, CONST, LOCATE=0x105d6b50
+	.DATA.L	_set_flag_on_event_0x10f0001
+	.SECTION	FP_105d6c60, CONST, LOCATE=0x105d6c60
+	.DATA.L	_call_helper_and_branch_on_result
+	.SECTION	FP_105d6c68, CONST, LOCATE=0x105d6c68
+	.DATA.L	_clear_four_word_fields
+	.SECTION	FP_105d6c70, CONST, LOCATE=0x105d6c70
+	.DATA.L	_initialize_buffer_offsets
+	.SECTION	FP_105d6c78, CONST, LOCATE=0x105d6c78
+	.DATA.L	_dispatch_command_by_id_1051c540
+	.SECTION	FP_105d6cb4, CONST, LOCATE=0x105d6cb4
+	.DATA.L	_dispatch_virtual_slot_by_mode_1051ce00
+	.SECTION	FP_105d6cbc, CONST, LOCATE=0x105d6cbc
+	.DATA.L	_call_helper_if_check_passes_1051ce40
+	.SECTION	FP_105d6cc4, CONST, LOCATE=0x105d6cc4
+	.DATA.L	_clear_field_at_offset_0x30
+	.SECTION	FP_105d6ccc, CONST, LOCATE=0x105d6ccc
+	.DATA.L	_store_second_field_result
+	.SECTION	FP_105d6cd4, CONST, LOCATE=0x105d6cd4
+	.DATA.L	_dispatch_three_short_codes
+	.SECTION	FP_105d6cdc, CONST, LOCATE=0x105d6cdc
+	.DATA.L	_dispatch_two_state_actions
+	.SECTION	FP_105d6d0c, CONST, LOCATE=0x105d6d0c
+	.DATA.L	_dispatch_virtual_slot_9_1051cfae
+	.SECTION	FP_105d6d14, CONST, LOCATE=0x105d6d14
+	.DATA.L	_dispatch_param_after_init
+	.SECTION	FP_105d6d1c, CONST, LOCATE=0x105d6d1c
+	.DATA.L	_clear_two_word_fields_1051d02a
+	.SECTION	FP_105d6d24, CONST, LOCATE=0x105d6d24
+	.DATA.L	_read_two_status_words
+	.SECTION	FP_105d6d2c, CONST, LOCATE=0x105d6d2c
+	.DATA.L	_dispatch_two_magic_codes
+	.SECTION	FP_105d6d64, CONST, LOCATE=0x105d6d64
+	.DATA.L	_dispatch_virtual_message_0x118001
+	.SECTION	FP_105d7134, CONST, LOCATE=0x105d7134
+	.DATA.L	_query_object_slot_three_1052049a
+	.SECTION	FP_105d714c, CONST, LOCATE=0x105d714c
+	.DATA.L	_invoke_virtual_slot_and_branch
+	.SECTION	FP_105d7154, CONST, LOCATE=0x105d7154
+	.DATA.L	_invoke_virtual_slot_and_conditional_callback_10520562
+	.SECTION	FP_105d715c, CONST, LOCATE=0x105d715c
+	.DATA.L	_invoke_virtual_slot_and_branch_on_two
+	.SECTION	FP_105d7164, CONST, LOCATE=0x105d7164
+	.DATA.L	_invoke_virtual_slot_and_conditional_callback_105204fe
 	.SECTION	FP_105d71a4, CONST, LOCATE=0x105d71a4
 	.DATA.L	_copy_64_words_from_rom
+	.SECTION	FP_105d71c4, CONST, LOCATE=0x105d71c4
+	.DATA.L	_call_single_sdr_address_10520b22
+	.SECTION	FP_105d71cc, CONST, LOCATE=0x105d71cc
+	.DATA.L	_call_single_sdram_address_10520b36
+	.SECTION	FP_105d77f8, CONST, LOCATE=0x105d77f8
+	.DATA.L	_invoke_virtual_slot_10_on_state
+	.SECTION	FP_105d7800, CONST, LOCATE=0x105d7800
+	.DATA.L	_invoke_virtual_slot_11_if_flag_set
+	.SECTION	FP_105d7808, CONST, LOCATE=0x105d7808
+	.DATA.L	_transition_state_if_virtual_call_succeeds
+	.SECTION	FP_105d7810, CONST, LOCATE=0x105d7810
+	.DATA.L	_reset_state_and_invoke_virtual_10521dd6
+	.SECTION	FP_105d7818, CONST, LOCATE=0x105d7818
+	.DATA.L	_reset_state_and_invoke_virtual_10521e08
+	.SECTION	FP_105d7828, CONST, LOCATE=0x105d7828
+	.DATA.L	_invoke_virtual_slot_16
+	.SECTION	FP_105d7830, CONST, LOCATE=0x105d7830
+	.DATA.L	_call_virtual_slot_17
+	.SECTION	FP_105d7840, CONST, LOCATE=0x105d7840
+	.DATA.L	_invoke_virtual_slot_18_105219f0
+	.SECTION	FP_105d7848, CONST, LOCATE=0x105d7848
+	.DATA.L	_call_virtual_slot_19_10521a0c
+	.SECTION	FP_105d7850, CONST, LOCATE=0x105d7850
+	.DATA.L	_select_first_matching_ram_entry
+	.SECTION	FP_105d7858, CONST, LOCATE=0x105d7858
+	.DATA.L	_transition_state_via_virtual_call
+	.SECTION	FP_105d7860, CONST, LOCATE=0x105d7860
+	.DATA.L	_dispatch_state_transition_105215ae
+	.SECTION	FP_105d7b70, CONST, LOCATE=0x105d7b70
+	.DATA.L	_store_vtable_and_free_if_flagged_10521650
+	.SECTION	FP_105d7b78, CONST, LOCATE=0x105d7b78
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d7be0, CONST, LOCATE=0x105d7be0
+	.DATA.L	_invoke_virtual_slot_18_10521bb0
+	.SECTION	FP_105d7bf0, CONST, LOCATE=0x105d7bf0
+	.DATA.L	_call_virtual_slot_19_10521bcc
+	.SECTION	FP_105d7bf8, CONST, LOCATE=0x105d7bf8
+	.DATA.L	_call_virtual_slot_16
+	.SECTION	FP_105d7c00, CONST, LOCATE=0x105d7c00
+	.DATA.L	_dispatch_virtual_slot_two_10521be8
+	.SECTION	FP_105d7c10, CONST, LOCATE=0x105d7c10
+	.DATA.L	_clear_flag_and_call_callback
+	.SECTION	FP_105d7c18, CONST, LOCATE=0x105d7c18
+	.DATA.L	_dispatch_state_transition_event_10521812
+	.SECTION	FP_105d7c20, CONST, LOCATE=0x105d7c20
+	.DATA.L	_dispatch_state_transition_event_105218c8
+	.SECTION	FP_105d7c28, CONST, LOCATE=0x105d7c28
+	.DATA.L	_invoke_virtual_slot_two_1052174e
+	.SECTION	FP_105d7c30, CONST, LOCATE=0x105d7c30
+	.DATA.L	_dispatch_virtual_method_on_two_objects
+	.SECTION	FP_105d7c38, CONST, LOCATE=0x105d7c38
+	.DATA.L	_call_virtual_slot_with_arg_three
+	.SECTION	FP_105d7c40, CONST, LOCATE=0x105d7c40
+	.DATA.L	_call_virtual_slot_with_arg_five
+	.SECTION	FP_105d7c50, CONST, LOCATE=0x105d7c50
+	.DATA.L	_cls_105d7b7c_delete
+	.SECTION	FP_105d7c58, CONST, LOCATE=0x105d7c58
+	.DATA.L	_dispatch_virtual_slot_two_10521be8
+	.SECTION	FP_105d7c68, CONST, LOCATE=0x105d7c68
+	.DATA.L	_cls_105d7b7c_delete
+	.SECTION	FP_105d7c70, CONST, LOCATE=0x105d7c70
+	.DATA.L	_call_virtual_slot_with_arg_three
+	.SECTION	FP_105d7c78, CONST, LOCATE=0x105d7c78
+	.DATA.L	_call_virtual_slot_with_arg_five
+	.SECTION	FP_105d7f84, CONST, LOCATE=0x105d7f84
+	.DATA.L	_invoke_virtual_slot_10_on_state
+	.SECTION	FP_105d7f8c, CONST, LOCATE=0x105d7f8c
+	.DATA.L	_invoke_virtual_slot_11_if_flag_set
+	.SECTION	FP_105d7f94, CONST, LOCATE=0x105d7f94
+	.DATA.L	_transition_state_if_virtual_call_succeeds
+	.SECTION	FP_105d7f9c, CONST, LOCATE=0x105d7f9c
+	.DATA.L	_reset_state_and_invoke_virtual_10521dd6
+	.SECTION	FP_105d7fa4, CONST, LOCATE=0x105d7fa4
+	.DATA.L	_reset_state_and_invoke_virtual_10521e08
+	.SECTION	FP_105d7fb4, CONST, LOCATE=0x105d7fb4
+	.DATA.L	_invoke_virtual_slot_16
+	.SECTION	FP_105d7fbc, CONST, LOCATE=0x105d7fbc
+	.DATA.L	_call_virtual_slot_17
+	.SECTION	FP_105d7fcc, CONST, LOCATE=0x105d7fcc
+	.DATA.L	_invoke_virtual_slot_18_105219f0
+	.SECTION	FP_105d7fd4, CONST, LOCATE=0x105d7fd4
+	.DATA.L	_call_virtual_slot_19_10521a0c
+	.SECTION	FP_105d7fdc, CONST, LOCATE=0x105d7fdc
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d7fe4, CONST, LOCATE=0x105d7fe4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d7fec, CONST, LOCATE=0x105d7fec
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d7ff4, CONST, LOCATE=0x105d7ff4
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d8004, CONST, LOCATE=0x105d8004
+	.DATA.L	_store_vtable_and_free_if_flagged_10521a28
+	.SECTION	FP_105d800c, CONST, LOCATE=0x105d800c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d801c, CONST, LOCATE=0x105d801c
+	.DATA.L	_store_vtable_and_free_if_flagged_10521a48
+	.SECTION	FP_105d8024, CONST, LOCATE=0x105d8024
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d8380, CONST, LOCATE=0x105d8380
+	.DATA.L	_invoke_virtual_slot_18_10521bb0
+	.SECTION	FP_105d8390, CONST, LOCATE=0x105d8390
+	.DATA.L	_call_virtual_slot_19_10521bcc
+	.SECTION	FP_105d8398, CONST, LOCATE=0x105d8398
+	.DATA.L	_call_virtual_slot_16
+	.SECTION	FP_105d83a0, CONST, LOCATE=0x105d83a0
+	.DATA.L	_dispatch_virtual_slot_two_10521be8
+	.SECTION	FP_105d83a8, CONST, LOCATE=0x105d83a8
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d83b0, CONST, LOCATE=0x105d83b0
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d83b8, CONST, LOCATE=0x105d83b8
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d83c0, CONST, LOCATE=0x105d83c0
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d83c8, CONST, LOCATE=0x105d83c8
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d83d0, CONST, LOCATE=0x105d83d0
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d83e0, CONST, LOCATE=0x105d83e0
+	.DATA.L	_cls_105d831c_delete
+	.SECTION	FP_105d83e8, CONST, LOCATE=0x105d83e8
+	.DATA.L	_dispatch_virtual_slot_two_10521be8
+	.SECTION	FP_105d83f8, CONST, LOCATE=0x105d83f8
+	.DATA.L	_store_vtable_and_free_if_flagged_10521c48
+	.SECTION	FP_105d8400, CONST, LOCATE=0x105d8400
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d870c, CONST, LOCATE=0x105d870c
+	.DATA.L	_invoke_virtual_slot_10_on_state
+	.SECTION	FP_105d8714, CONST, LOCATE=0x105d8714
+	.DATA.L	_invoke_virtual_slot_11_if_flag_set
+	.SECTION	FP_105d871c, CONST, LOCATE=0x105d871c
+	.DATA.L	_transition_state_if_virtual_call_succeeds
+	.SECTION	FP_105d8724, CONST, LOCATE=0x105d8724
+	.DATA.L	_reset_state_and_invoke_virtual_10521dd6
+	.SECTION	FP_105d872c, CONST, LOCATE=0x105d872c
+	.DATA.L	_reset_state_and_invoke_virtual_10521e08
+	.SECTION	FP_105d8734, CONST, LOCATE=0x105d8734
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d873c, CONST, LOCATE=0x105d873c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d8744, CONST, LOCATE=0x105d8744
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d8754, CONST, LOCATE=0x105d8754
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d875c, CONST, LOCATE=0x105d875c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d876c, CONST, LOCATE=0x105d876c
+	.DATA.L	_store_vtable_and_free_if_flagged_10521e4e
+	.SECTION	FP_105d8774, CONST, LOCATE=0x105d8774
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d8784, CONST, LOCATE=0x105d8784
+	.DATA.L	_store_vtable_and_free_if_flagged_10521e6e
+	.SECTION	FP_105d878c, CONST, LOCATE=0x105d878c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d8824, CONST, LOCATE=0x105d8824
+	.DATA.L	_store_vtable_and_free_if_flagged_1052208a
+	.SECTION	FP_105d882c, CONST, LOCATE=0x105d882c
+	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105d8b6c, CONST, LOCATE=0x105d8b6c
+	.DATA.L	_cls_105d8b38_delete
+	.SECTION	FP_105d8b7c, CONST, LOCATE=0x105d8b7c
+	.DATA.L	_call_single_helper_and_return_zero_105226ba
+	.SECTION	FP_105d8b84, CONST, LOCATE=0x105d8b84
+	.DATA.L	_dispatch_param_based_on_two_flags
+	.SECTION	FP_105d8b8c, CONST, LOCATE=0x105d8b8c
+	.DATA.L	_call_helper_with_object_and_value
+	.SECTION	FP_105d8b94, CONST, LOCATE=0x105d8b94
+	.DATA.L	_extract_and_dispatch_two_byte_pairs
+	.SECTION	FP_105d8b9c, CONST, LOCATE=0x105d8b9c
+	.DATA.L	_update_entry_and_dispatch
+	.SECTION	FP_105d8ba4, CONST, LOCATE=0x105d8ba4
+	.DATA.L	_call_single_helper_and_return_zero_1052287e
+	.SECTION	FP_105d8bac, CONST, LOCATE=0x105d8bac
+	.DATA.L	_call_single_helper_and_return_zero_105228ec
+	.SECTION	FP_105d8bb4, CONST, LOCATE=0x105d8bb4
+	.DATA.L	_call_single_helper_and_return_zero_105228ec
+	.SECTION	FP_105d8bbc, CONST, LOCATE=0x105d8bbc
+	.DATA.L	_call_single_helper_and_return_zero_105228ec
+	.SECTION	FP_105d8bc4, CONST, LOCATE=0x105d8bc4
+	.DATA.L	_build_and_send_two_byte_command
 	.SECTION	FP_105f923c, CONST, LOCATE=0x105f923c
 	.DATA.L	_store_value_to_pointer_10527820
 	.SECTION	FP_105f924c, CONST, LOCATE=0x105f924c
 	.DATA.L	_fill_struct_from_lookup_table
+	.SECTION	FP_105f926c, CONST, LOCATE=0x105f926c
+	.DATA.L	_sum_loop_over_struct_array
+	.SECTION	FP_105f9274, CONST, LOCATE=0x105f9274
+	.DATA.L	_sum_call_results_over_array
+	.SECTION	FP_105f927c, CONST, LOCATE=0x105f927c
+	.DATA.L	_sum_pointer_table_entries
+	.SECTION	FP_105f9284, CONST, LOCATE=0x105f9284
+	.DATA.L	_sum_pointer_array_entries
+	.SECTION	FP_105f928c, CONST, LOCATE=0x105f928c
+	.DATA.L	_sum_virtual_method_results
+	.SECTION	FP_105f9294, CONST, LOCATE=0x105f9294
+	.DATA.L	_compute_weighted_virtual_sum
+	.SECTION	FP_105f929c, CONST, LOCATE=0x105f929c
+	.DATA.L	_accumulate_virtual_call_results_10527e56
+	.SECTION	FP_105f92a4, CONST, LOCATE=0x105f92a4
+	.DATA.L	_accumulate_virtual_call_results_10527eb8
 	.SECTION	FP_105f92cc, CONST, LOCATE=0x105f92cc
 	.DATA.L	_store_value_to_pointer_10527aee
 	.SECTION	FP_105f92dc, CONST, LOCATE=0x105f92dc
 	.DATA.L	_fill_struct_from_lookup_table
 	.SECTION	FP_105fa7dc, CONST, LOCATE=0x105fa7dc
 	.DATA.L	_call_single_address_helper_1052e87a
+	.SECTION	FP_105fa7e4, CONST, LOCATE=0x105fa7e4
+	.DATA.L	_call_single_helper_with_address_1052e888
+	.SECTION	FP_105fa7ec, CONST, LOCATE=0x105fa7ec
+	.DATA.L	_call_single_helper_with_sram_arg_1052e896
 	.SECTION	FP_105fa7f4, CONST, LOCATE=0x105fa7f4
 	.DATA.L	_copy_16_words_from_rom_to_sram_1052e8a4
+	.SECTION	FP_105fa81c, CONST, LOCATE=0x105fa81c
+	.DATA.L	_call_helper_with_sram_address_1052e900
+	.SECTION	FP_105fa824, CONST, LOCATE=0x105fa824
+	.DATA.L	_call_single_sram_address
+	.SECTION	FP_10602e70, CONST, LOCATE=0x10602e70
+	.DATA.L	_free_object_if_flag_set_105302e8
+	.SECTION	FP_10602e80, CONST, LOCATE=0x10602e80
+	.DATA.L	_free_object_if_flag_set_1053030a
+	.SECTION	FP_1061e128, CONST, LOCATE=0x1061e128
+	.DATA.L	_dispatch_event_0x1180001
+	.SECTION	FP_1061e138, CONST, LOCATE=0x1061e138
+	.DATA.L	_cls_1061e0fc_delete
 	.SECTION	FP_1061e140, CONST, LOCATE=0x1061e140
 	.DATA.L	_app_task_generic_waitloop
+	.SECTION	FP_1061e148, CONST, LOCATE=0x1061e148
+	.DATA.L	_dispatch_event_0x1180001
+	.SECTION	FP_1061e168, CONST, LOCATE=0x1061e168
+	.DATA.L	_invoke_virtual_slot_and_clear_fields_105316ce
+	.SECTION	FP_1061e180, CONST, LOCATE=0x1061e180
+	.DATA.L	_dispatch_buffer_update_event
+	.SECTION	FP_1061e188, CONST, LOCATE=0x1061e188
+	.DATA.L	_dispatch_buffer_event_via_vtable
+	.SECTION	FP_1061e190, CONST, LOCATE=0x1061e190
+	.DATA.L	_dispatch_virtual_slot_8_1053171c
+	.SECTION	FP_1061e198, CONST, LOCATE=0x1061e198
+	.DATA.L	_invoke_virtual_slot_seven_10531736
+	.SECTION	FP_1061e1c8, CONST, LOCATE=0x1061e1c8
+	.DATA.L	_set_flag_on_two_event_ids_105319ae
+	.SECTION	FP_1061e1d8, CONST, LOCATE=0x1061e1d8
+	.DATA.L	_cls_1061e19c_delete
+	.SECTION	FP_1061e1e0, CONST, LOCATE=0x1061e1e0
+	.DATA.L	_set_flag_on_two_event_ids_105319ae
+	.SECTION	FP_1061e250, CONST, LOCATE=0x1061e250
+	.DATA.L	_dispatch_event_by_code_10531b9c
+	.SECTION	FP_1061e268, CONST, LOCATE=0x1061e268
+	.DATA.L	_cls_1061e22c_delete
+	.SECTION	FP_1061e278, CONST, LOCATE=0x1061e278
+	.DATA.L	_dispatch_event_by_code_10531b9c
+	.SECTION	FP_1061e3ac, CONST, LOCATE=0x1061e3ac
+	.DATA.L	_invoke_virtual_slot_11_10533990
+	.SECTION	FP_1061e3bc, CONST, LOCATE=0x1061e3bc
+	.DATA.L	_invoke_virtual_slot_seven_105339b8
+	.SECTION	FP_1061e3cc, CONST, LOCATE=0x1061e3cc
+	.DATA.L	_invoke_virtual_slot_if_param2_not_330_105339d2
 	.SECTION	FP_1061e414, CONST, LOCATE=0x1061e414
 	.DATA.L	_handle_message_0xa005_10533b6a
 	.SECTION	FP_1061e4b4, CONST, LOCATE=0x1061e4b4
 	.DATA.L	_set_pointer_by_type_id_10533f1e
+	.SECTION	FP_1061e4f4, CONST, LOCATE=0x1061e4f4
+	.DATA.L	_cls_1061e4c0_delete
+	.SECTION	FP_1061e504, CONST, LOCATE=0x1061e504
+	.DATA.L	_invoke_virtual_slot_8_on_nested_object
+	.SECTION	FP_1061e50c, CONST, LOCATE=0x1061e50c
+	.DATA.L	_dispatch_object_state_change_10534156
+	.SECTION	FP_1061e514, CONST, LOCATE=0x1061e514
+	.DATA.L	_invoke_virtual_then_call_helper_105341d4
+	.SECTION	FP_1061e544, CONST, LOCATE=0x1061e544
+	.DATA.L	_store_two_words_to_buffer
+	.SECTION	FP_1061e554, CONST, LOCATE=0x1061e554
+	.DATA.L	_invoke_virtual_slot_if_flag_set_1053426c
+	.SECTION	FP_1061e56c, CONST, LOCATE=0x1061e56c
+	.DATA.L	_invoke_virtual_method_on_nested_object_10534202
+	.SECTION	FP_1061e574, CONST, LOCATE=0x1061e574
+	.DATA.L	_invoke_virtual_method_if_flag_clear_105342ce
+	.SECTION	FP_1061e58c, CONST, LOCATE=0x1061e58c
+	.DATA.L	_dispatch_virtual_if_flag_clear
+	.SECTION	FP_1061e59c, CONST, LOCATE=0x1061e59c
+	.DATA.L	_call_if_pointer_non_null
+	.SECTION	FP_1061e5a4, CONST, LOCATE=0x1061e5a4
+	.DATA.L	_call_helper_if_pointer_nonzero
 	.SECTION	FP_10621118, CONST, LOCATE=0x10621118
 	.DATA.L	_reset_sysparam_store_state
+	.SECTION	FP_10621120, CONST, LOCATE=0x10621120
+	.DATA.L	_apply_sysparam_override
+	.SECTION	FP_10621d5c, CONST, LOCATE=0x10621d5c
+	.DATA.L	_cls_10621d20_delete
+	.SECTION	FP_10621d64, CONST, LOCATE=0x10621d64
+	.DATA.L	_set_flag_on_lens_update_object
 	.END
