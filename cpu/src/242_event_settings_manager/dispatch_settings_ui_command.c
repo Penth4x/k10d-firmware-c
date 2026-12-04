@@ -285,7 +285,7 @@ LAB_104d0eca:
         iVar16 = iVar16 + 1;
       }
       call_helper_on_two_pointers_10484c6c((int)param_1->field_0x8,iVar11,pvVar10,0);
-      heap_free_2(iVar11);
+      heap_free_2((cls_105c0074 *)iVar11);
       return 0;
     }
     return 0x83;

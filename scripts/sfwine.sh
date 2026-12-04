@@ -7,20 +7,26 @@
 # a hard non-zero exit so the build aborts at the point of failure instead of masking it.
 #
 # Usage:
-#   sfwine.sh [--out <file>] [--obj] -- <TOOL.EXE> <wine args...>
+#   sfwine.sh [--out <file>] [--obj] [--asm] -- <TOOL.EXE> <wine args...>
 #     --out <file>   require <file> to exist and be non-empty after the run
 #     --obj          additionally require <file> to end in SOFTUNE's 0xfa module-terminator byte
 #                    (a valid relocatable/object; a truncated wine-crash obj lacks it)
+#     --asm          additionally require <file> to contain fcc's `.END` completion marker. fcc under
+#                    a wine loader-timeout can exit 0 after writing only the .GLOBAL boilerplate and
+#                    NONE of the function body (cut off mid-line), leaving a large-but-truncated .asm
+#                    that assembles to a symbol-less obj and only surfaces as an E4305L unresolved at
+#                    the final link. A complete fcc .asm always ends with `.END`.
 # Only ERROR (E####) and FATAL (F####) diagnostics fail the run; W#### warnings are passed through
 # untouched (the decompiled sources emit unavoidable W1450B "long long" and W1167B approximate-type
 # noise — warnings are not failures). Stdout/stderr of the tool are passed through unchanged so
 # existing log scraping still works.
 set -u
-OUT=""; OBJ=0
+OUT=""; OBJ=0; ASM=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --out) OUT="$2"; shift 2;;
     --obj) OBJ=1; shift;;
+    --asm) ASM=1; shift;;
     --) shift; break;;
     *) break;;
   esac
@@ -55,6 +61,13 @@ if [ -n "$OUT" ]; then
     if [ "$last" != "fa" ]; then
       echo "sfwine.sh: FAIL — '$OUT' is truncated (no 0xfa SOFTUNE terminator; last byte=$last)" >&2
       exit 5
+    fi
+  fi
+  if [ "$ASM" -eq 1 ]; then
+    # fcc completed only if the .asm carries its `.END` marker; a wine-timeout truncation omits it.
+    if ! grep -q '^[[:space:]]*\.END\b' "$OUT" 2>/dev/null; then
+      echo "sfwine.sh: FAIL — '$OUT' is a truncated fcc output (no .END marker; function body missing)" >&2
+      exit 6
     fi
   fi
 fi

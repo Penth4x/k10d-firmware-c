@@ -38,7 +38,7 @@ one(){ f="$1"; b=$(basename "$f" .c)
   # (fcc911s: no __int64, no per-message -w, no pragma) and pure noise. (The old USES_64_BIT gate was
   # removed: it only "worked" because cached .objs predated it; the 64-bit types are now unconditional.)
   # Strip ONLY W1450B; log every OTHER diagnostic to out/warnings.txt, surfaced prominently after the pass.
-  cerr=$( bash "$HERE/../scripts/sfwine.sh" --out "$asm" -- "$SOFTUNE/BIN/fcc911s.exe" -S $COPT -cpu $CPU $INC -o "$(echo "Z:${asm//\//\\}")" "$(echo "Z:${f//\//\\}")" 2>&1 ); rc=$?
+  cerr=$( bash "$HERE/../scripts/sfwine.sh" --out "$asm" --asm -- "$SOFTUNE/BIN/fcc911s.exe" -S $COPT -cpu $CPU $INC -o "$(echo "Z:${asm//\//\\}")" "$(echo "Z:${f//\//\\}")" 2>&1 ); rc=$?
   echo "$cerr" | grep -v 'W1450B' | grep -F '***' | sed "s|^|[$b] |" >> "$(dirname "$OBJ")/warnings.txt"
   if [ $rc -ne 0 ]; then
     # A real fcc compile-error diagnostic is PERMANENT -- retrying it every pass is wasted; record it
