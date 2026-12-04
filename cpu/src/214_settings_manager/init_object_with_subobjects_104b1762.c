@@ -111,7 +111,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   piVar7 = (int *)param_1[0x12];
   iVar4 = *piVar7;
   sVar1 = *(short *)(iVar4 + 0xa8);
-  uVar2 = (*(code *)0x104abed0/*ROM*/)(pbVar3);
+  uVar2 = FUN_104abed0(pbVar3);
   (((vtbl_entry*)(iVar4))[21].fn)((int)piVar7 + (int)sVar1,uVar2);
   *(int *)(param_1[0x12] + 0x28) = param_1[0xf];
   *(int *)(param_1[0x12] + 0x2c) = param_1[0x10];
@@ -123,7 +123,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   else {
     iVar4 = param_1[0x12] + 0x1c;
   }
-  (*(code *)0x104b29de/*ROM*/)(param_1[0xf],iVar4);
+  FUN_104b29de(param_1[0xf],iVar4);
   if (param_1[0x12] == 0) {
     iVar4 = 0;
   }

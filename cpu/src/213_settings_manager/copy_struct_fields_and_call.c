@@ -9,7 +9,7 @@
 void copy_struct_fields_and_call(int param_1,int param_2)
 
 {
-  (*(code *)0x105361fc/*ROM*/)(param_2,0xd,*(uint32_t *)(param_1 + 4),*(uint32_t *)(param_1 + 8));
+  FUN_105361fc(param_2,0xd,*(uint32_t *)(param_1 + 4),*(uint32_t *)(param_1 + 8));
   *(uint32_t *)(param_2 + 0x20) = *(uint32_t *)(param_1 + 0xc);
   *(uint32_t *)(param_2 + 0x24) = *(uint32_t *)(param_1 + 0x10);
   return;

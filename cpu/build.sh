@@ -90,6 +90,11 @@ WPDISABLED=""
 # pool entirely and compile serially on the shared prefix — no setup, and serial has no wineserver
 # contention with only a handful of files. Threshold is WP_MIN (default 24); WP_POOL=0 forces off.
 STALE_N=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo x; done | wc -l)
+# Also count gen asm needing re-assembly: phase [2] now parallelizes through the pool too, so a
+# bulk asm rebuild (e.g. re-stamping all headers) must ARM the pool even when no .c changed —
+# otherwise it falls back to serial J=1 and times out on hundreds of files.
+GENSTALE_N=$(for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm); { [ -s "$OBJ/$a.obj" ] && [ "$OBJ/$a.obj" -nt "$g" ] && [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "fa" ]; } || echo x; done | wc -l)
+STALE_N=$((STALE_N + GENSTALE_N))
 if [ "$STALE_N" -le "${WP_MIN:-8}" ]; then
   # Few files: skip the pool AND go fully serial (J=1). The shared prefix only melts down under
   # PARALLEL wine; one-at-a-time is reliable, and a handful of files finishes in well under the
@@ -182,18 +187,26 @@ fi
 # assembling cpu/gen/*.asm — otherwise an edit to confirmed_fnptrs.txt silently has no effect (the
 # stale rodata_fnptrs.asm is assembled instead, so added fnptr redirects never land). Found d329.
 python3 "$HERE/../scripts/gen_rodata_fnptrs.py" 2>/dev/null || echo "   (gen_rodata_fnptrs.py failed — rodata_fnptrs.asm may be stale)"
-echo "[2] assemble hand-written / harvested asm (crt0, vtables, syms, syscall_traps, + every cpu/gen/*.asm: hand-asm'd fcc-can't-recompile functions from scripts/harvest_asm.py)"
-for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm)
-  # Skip unchanged asm (obj present, valid 0xfa terminator, newer than the .asm) -- phase [2] used to
-  # re-assemble ALL ~50 gen files every build even when nothing changed. rodata_fnptrs.asm is
-  # regenerated just above so it is always newer and re-assembled; the rest skip.
+echo "[2] assemble hand-written / harvested asm (parallel via wine pool, J=$J; crt0, vtables, syms, syscall_traps + every cpu/gen/*.asm)"
+# one_asm: assemble ONE gen .asm, skipping if its obj is present, valid (0xfa terminator) and newer.
+# Phase [2] used to be a SERIAL loop (one wine startup per file): fine when only a few asm change,
+# but a bulk edit (e.g. re-stamping all ~307 @k10d headers) meant 307 serial wine startups (~1.5s
+# each) — minutes, timing the build out. Now it runs through the SAME warm wine-prefix pool phase
+# [1] built, J-parallel, so a full re-assemble is ~J× faster.
+one_asm(){ local g="$1" a; a=$(basename "$g" .asm)
   if [ -s "$OBJ/$a.obj" ] && [ "$OBJ/$a.obj" -nt "$g" ] \
-     && [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "fa" ]; then continue; fi
-  # sfwine.sh fails on an E/F diagnostic or a missing/truncated obj (0xfa terminator required).
+     && [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "fa" ]; then return 0; fi
   if ! bash "$HERE/../scripts/sfwine.sh" --out "$OBJ/$a.obj" --obj -- "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" >/dev/null 2>&1; then
     rm -f "$OBJ/$a.obj"; echo "   ASM FAIL $a"
-  fi
-done
+  fi; }
+export -f one_asm
+runone_asm(){ WINEPREFIX="$POOL/$1" WINEDLLOVERRIDES="winemenubuilder.exe=d" DISPLAY="$DISPLAY" one_asm "$2"; }
+export -f runone_asm
+if [ -z "$WPDISABLED" ]; then
+  printf '%s\n' "$HERE"/gen/*.asm | parallel -j"$J" --line-buffer runone_asm {%} {}
+else
+  printf '%s\n' "$HERE"/gen/*.asm | xargs -P"$J" -I{} env DISPLAY="$DISPLAY" WINEPREFIX="${WINEPREFIX:-$GOLDEN}" bash -c 'one_asm "$@"' _ {}
+fi
 # Sweep STALE ORPHAN objs: an obj whose source .c/.asm was deleted or renamed (duplicate .c
 # placements removed, or .c -> .c.handasm at harvest) otherwise lingers in out/obj and is linked
 # anyway, injecting phantom/DUPLICATE symbols (W1327L) that defeat the per-unit split. An obj is

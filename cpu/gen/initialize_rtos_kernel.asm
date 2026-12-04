@@ -1,3 +1,4 @@
+; @k10d initialize_rtos_kernel @ 0x10008000  (byte-faithful harvest; fcc-can-not-recompile, B-8)
 ; initialize_rtos_kernel @ 0x10008000 — hand-written, byte-faithful, symbolic call targets.
 ;
 ; Kernel boot trampoline (152 bytes in the original). It:

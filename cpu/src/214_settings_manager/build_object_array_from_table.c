@@ -48,7 +48,7 @@ uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_
       iVar6 = cls_105b7e94_new((cls_105b7e94 *)0x0,bVar1,cVar2,uVar7 & 0xff,
                                *(uint16_t *)(puVar11 + 2),puVar11[7]);
       *(int *)(iVar5 + iVar9) = iVar6;
-      (*(code *)0x105207b2/*ROM*/)(uVar4,iVar6,uVar8,0);
+      FUN_105207b2(uVar4,iVar6,uVar8,0);
       uVar8 = uVar8 + 1 & 0xff;
     } while (uVar8 < uVar10);
   }

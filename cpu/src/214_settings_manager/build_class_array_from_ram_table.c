@@ -55,7 +55,7 @@ uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int par
       puVar10[0xf] = 0;
       iVar7 = cls_105b7eac_new((cls_105b7eac *)0x0,uVar4,uVar4,uVar9,puVar10[3],puVar10[7], puVar10[0xb],puVar10[0xf]);
       *(int *)(iVar6 + uVar4 * 4) = iVar7;
-      (*(code *)0x105207b2/*ROM*/)(uVar5,iVar7,uVar4,0);
+      FUN_105207b2(uVar5,iVar7,uVar4,0);
       uVar4 = uVar4 + 1 & 0xff;
     } while (uVar4 < uVar8);
   }

@@ -45,7 +45,7 @@ build_event_list_from_arrays_104b12f2(void *param_1,int param_2,int param_3,int 
       iVar2 = cls_105b7dfc_new((cls_105b7dfc *)0x0,(char)uVar6,(uint)bVar1,1,*piVar8,piVar8[1],
                                piVar8[2],piVar8[3]);
       *(int *)(iVar5 + iVar7) = iVar2;
-      (*(code *)0x105207b2/*ROM*/)(uVar4,iVar2,uVar6,0);
+      FUN_105207b2(uVar4,iVar2,uVar6,0);
       uVar6 = uVar6 + 1 & 0xff;
     } while ((int)uVar6 < param_2);
   }

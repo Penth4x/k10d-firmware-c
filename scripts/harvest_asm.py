@@ -32,23 +32,58 @@ def r32(a): o=a-BASE; return struct.unpack(">I", FW[o:o+4])[0]
 VA2NAME = {}
 NAME2SRC = {}
 hdr = re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+(0x[0-9a-f]+)')
-for dp,_,fns in os.walk(SRC):
-    for fn in fns:
-        if not fn.endswith(".c"): continue
-        p = os.path.join(dp, fn)
-        try: t = open(p, encoding="latin-1").read(4000)
-        except OSError: continue
-        m = hdr.search(t)
-        if m:
-            va = int(m.group(2), 16)
-            VA2NAME[va] = m.group(1)
-            NAME2SRC[m.group(1)] = p
+# Scan BOTH the C tree AND cpu/gen/*.asm: harvested/hand-asm functions carry @k10d entries too
+# (added so extent() sees them as real function boundaries — otherwise it ran past them, and the
+# leak classifier mistook already-defined gen functions for "missing", creating duplicates).
+GEN = os.path.join(ROOT, "cpu", "gen")
+for base in (SRC, GEN):
+    for dp,_,fns in os.walk(base):
+        for fn in fns:
+            if not (fn.endswith(".c") or fn.endswith(".asm")): continue
+            p = os.path.join(dp, fn)
+            try: t = open(p, encoding="latin-1").read(4000)
+            except OSError: continue
+            m = hdr.search(t)
+            if m:
+                va = int(m.group(2), 16)
+                VA2NAME[va] = m.group(1)
+                NAME2SRC.setdefault(m.group(1), p)
 FUNC_VAS = sorted(VA2NAME)
 
+def _isize(w):
+    if ((w>>4)&0xFFF) == 0x9F8: return 6      # ldi:32
+    if (w>>8) == 0x9B:          return 4      # ldi:20
+    return 2
+def _sext8(b): return b-0x100 if b & 0x80 else b
 def extent(va):
+    # Flow-follow: scan linearly tracking the furthest forward branch target (maxtgt). The body
+    # ends at the first TERMINATOR (ret/reti/ret:d / unconditional bra/jmp) past which nothing in
+    # the body branches (maxtgt <= here). Capped by the next known function entry (FUNC_VAS, which
+    # now includes gen asm). This replaces the old "next entry" heuristic that ran hundreds of
+    # bytes past a reti into following functions (e.g. 738B for a 40B isr stub).
     import bisect
     i = bisect.bisect_right(FUNC_VAS, va)
-    return FUNC_VAS[i] if i < len(FUNC_VAS) else va+0x400
+    cap = FUNC_VAS[i] if i < len(FUNC_VAS) else va+0x800
+    pc = va; maxtgt = va
+    while pc < cap:
+        w = r16(pc); sz = _isize(w)
+        hi8 = w >> 8
+        # branch target (bra/bcc d8): pc+2 + sext8*2
+        if 0xE0 <= hi8 <= 0xFF:
+            tgt = pc + 2 + _sext8(w & 0xff) * 2
+            if tgt > maxtgt: maxtgt = tgt
+        na = pc + sz
+        # delay-slot forms (:d) execute na before transferring; include it in the body
+        term = w in (0x9720, 0x9730)                 # ret, reti
+        term |= w == 0x9F20                          # ret:d
+        term |= ((w>>4)&0xFFF) in (0x970, 0x9F0)     # jmp @ri, jmp:d @ri
+        term |= hi8 in (0xE0, 0xF0)                   # bra, bra:d (unconditional)
+        delay = (w == 0x9F20) or (hi8 == 0xF0) or (((w>>4)&0xFFF) == 0x9F0)
+        end = na + (2 if delay else 0)               # include delay slot
+        if term and maxtgt <= end:
+            return max(end, maxtgt)
+        pc = na
+    return min(cap, max(maxtgt, pc))
 
 def is_ldi32(w): return ((w>>4)&0xFFF) == 0x9F8     # ldi:32 #imm32, rI
 

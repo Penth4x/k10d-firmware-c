@@ -23,7 +23,7 @@ void dispatch_virtual_slot_3(cls_105d7078 *param_1,uint param_2,uint32_t param_3
   int iVar3;
   
   puVar1 = (uint32_t *)
-           (*(code *)0x1052081e/*ROM*/)
+           FUN_1052081e
                      (*(uint32_t *)
                        (param_1->field_0x8 + (((int)(param_2 & 0xff00) >> 8) - 1U & 0xff) * 4),
                       param_2 & 0xff);

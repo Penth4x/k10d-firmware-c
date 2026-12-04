@@ -57,7 +57,7 @@ uint32_t read_eeprom_bytes_via_bitbang(int param_1,uint8_t *param_2)
       iVar1 = serdev_status_err(param_1);
       if (iVar1 == 0) {
         dev2_send(*(uint32_t *)(param_1 + 0x10),0x65);
-        (*(code *)0x1043fd8a/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
+        FUN_1043fd8a(*(uint32_t *)(param_1 + 0x10));
         iVar1 = dev2_ready(*(uint32_t *)(param_1 + 0x10));
         while (iVar1 == 0) {
           iVar1 = dev2_ready(*(uint32_t *)(param_1 + 0x10));
@@ -78,7 +78,7 @@ uint32_t read_eeprom_bytes_via_bitbang(int param_1,uint8_t *param_2)
             uVar3 = (*(code *)&dev2_recv)(*(uint32_t *)(param_1 + 0x10));
             param_2[iVar1] = uVar3;
             if (iVar1 == 0xe) {
-              (*(code *)0x1043fdea/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
+              FUN_1043fdea(*(uint32_t *)(param_1 + 0x10));
             }
             iVar1 = iVar1 + 1;
           } while (iVar1 < 0x10);

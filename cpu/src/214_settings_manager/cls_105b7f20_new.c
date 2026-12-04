@@ -28,7 +28,7 @@ cls_105b7f08 * cls_105b7f20_new(cls_105b7f20 *param_1,uint32_t param_2)
     ((cls_105b7f08 *)param_1)->field3_0xc = uVar2;
     uVar2 = (uintptr_t)(alloc_and_zero_small_object((uint32_t *)0x0));
     ((cls_105b7f08 *)param_1)->field4_0x10 = uVar2;
-    (*(code *)0x104ad2d4/*ROM*/)(uVar2,((cls_105b7f08 *)param_1)->field3_0xc,param_2,0);
+    FUN_104ad2d4(uVar2,((cls_105b7f08 *)param_1)->field3_0xc,param_2,0);
     clear_two_fields_and_reset((uint32_t *)(((cls_105b7f08 *)param_1)->field4_0x10),(int)(1));
   }
   return (cls_105b7f08 *)param_1;

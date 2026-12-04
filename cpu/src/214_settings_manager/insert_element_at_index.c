@@ -23,7 +23,7 @@ uint32_t insert_element_at_index(int *param_1,uint32_t param_2,uint param_3,int 
   uVar1 = 0;
   if ((param_3 < *(byte *)(param_1 + 1)) && ((param_3 & 1) == 0)) {
     if (param_4 == 0) {
-      (*(code *)0x104acb86/*ROM*/)(*param_1 + param_3,param_2,2);
+      FUN_104acb86(*param_1 + param_3,param_2,2);
       uVar1 = 1;
     }
     else {

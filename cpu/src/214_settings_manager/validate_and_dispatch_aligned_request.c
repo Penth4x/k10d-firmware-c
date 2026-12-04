@@ -22,7 +22,7 @@ uint32_t validate_and_dispatch_aligned_request(int *param_1,uint32_t param_2,uin
   uVar1 = 0;
   if ((param_3 < *(byte *)(param_1 + 1)) && ((param_3 & 3) == 0)) {
     if (param_4 == 0) {
-      (*(code *)0x104acb86/*ROM*/)(*param_1 + param_3,param_2,4);
+      FUN_104acb86(*param_1 + param_3,param_2,4);
       uVar1 = 1;
     }
     else {

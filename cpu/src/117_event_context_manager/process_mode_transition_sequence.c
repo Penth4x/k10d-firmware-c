@@ -66,12 +66,12 @@ uint32_t process_mode_transition_sequence(void *param_1)
   write_field_at_offset_four_104330a0(&cStack_70,0);
   store_value_at_offset_eight_104330a6(&cStack_70,0);
   set_byte_at_offset_0xc(&cStack_70,0);
-  iVar1 = (*(code *)0x104aa1ee/*ROM*/)(*(uint32_t *)((int)param_1 + 0x34));
+  iVar1 = FUN_104aa1ee(*(uint32_t *)((int)param_1 + 0x34));
   dispatch_param_three_action((int)param_1,&cStack_84,iVar1);
   if (iVar1 == 1) {
     execute_power_off_sequence_1043274e(param_1);
   }
-  iVar1 = (*(code *)0x104aa1aa/*ROM*/)(*(uint32_t *)((int)param_1 + 0x34));
+  iVar1 = FUN_104aa1aa(*(uint32_t *)((int)param_1 + 0x34));
   if ((iVar1 != 3) && (iVar1 != 1)) {
     refresh_settings_if_dirty_10434368(*(uint32_t *)((int)param_1 + 0x30));
   }

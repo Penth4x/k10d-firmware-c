@@ -34,7 +34,7 @@ int * allocate_and_init_six_field_struct(int *param_1)
     iVar2 = heap_alloc_2(8);
     param_1[4] = iVar2;
     param_1[5] = 0;
-    (*(code *)0x104ad2d4/*ROM*/)(param_1[2],param_1[1],8,0);
+    FUN_104ad2d4(param_1[2],param_1[1],8,0);
     clear_two_fields_and_reset((uint32_t *)(param_1[2]),(int)(1));
     iVar1 = 3;
     iVar2 = 0;

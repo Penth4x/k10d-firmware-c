@@ -13,8 +13,8 @@ void encode_two_byte_value(uint16_t *param_1,uint param_2)
   ushort uVar2;
   
   *param_1 = (short)param_2;
-  sVar1 = (*(code *)0x104acae4/*ROM*/)((int)param_2 >> 8 & 0xff);
-  uVar2 = (*(code *)0x104acae4/*ROM*/)(param_2 & 0xff);
+  sVar1 = FUN_104acae4((int)param_2 >> 8 & 0xff);
+  uVar2 = FUN_104acae4(param_2 & 0xff);
   param_1[1] = sVar1 << 8 | uVar2;
   return;
 }
