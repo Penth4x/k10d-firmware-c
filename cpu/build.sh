@@ -218,8 +218,8 @@ python3 "$ROOT/scripts/emit_units_mk.py"
 # relocatable links are embarrassingly parallel and this is what makes the first/full build fast.
 MKJ=${REL_J:-$(nproc)}; [ "$MKJ" -ge 1 ] 2>/dev/null || MKJ=8
 if ! make -f "$HERE/link.mk" -j"$MKJ" SOFTUNE="$SOFTUNE" FW131="$FW131"; then
-  echo "   LINK FAILED (see out/link.log + out/rel/*.log):"
-  grep -iE 'E[0-9]+L:|unresolved' "$OUT/link.log" 2>/dev/null | head -8 | sed 's/^/     /'
+  echo "   LINK FAILED (see out/firmware.abs.log + out/rel/*.log):"
+  grep -iE 'E[0-9]+L:|unresolved' "$OUT/firmware.abs.log" 2>/dev/null | head -8 | sed 's/^/     /'
   exit 1
 fi
 echo "   -> $OUT/candidate_FWDC162B.BIN"

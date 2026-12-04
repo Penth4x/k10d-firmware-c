@@ -48,7 +48,7 @@ $(OUT)/firmware.abs: $(RELS)
 	   echo "-m $(call W,$(OUT)/firmware.map)"; echo "-o $(call W,$@)"; \
 	   for r in $^; do echo "Z:$${r//\//\\}"; done; } > $(OUT)/link.opt
 	@$(call FLNK,$(OUT)/link.opt,$@)
-	@grep -qiE 'E[0-9]+L:|unresolved' $(OUT)/link.log && { echo "LINK ERRORS:"; grep -iE 'E[0-9]+L:' $(OUT)/link.log|head; exit 1; } || true
+	@grep -qiE 'E[0-9]+L:|unresolved' $@.log && { echo "LINK ERRORS:"; grep -iE 'E[0-9]+L:' $@.log|head; exit 1; } || true
 	@echo "   LINKED: $$(stat -c%s $@) bytes"
 
 $(OUT)/firmware.mhx: $(OUT)/firmware.abs
