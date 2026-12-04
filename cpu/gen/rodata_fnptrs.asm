@@ -21,6 +21,66 @@
 	.DATA.L	_dequeue_timeout_entry
 	.SECTION	FP_10011c84, CONST, LOCATE=0x10011c84
 	.DATA.L	_process_task_timeout_queue
+	.SECTION	FP_10011f6c, CONST, LOCATE=0x10011f6c
+	.DATA.L	_initialize_object_pointers
+	.SECTION	FP_10011f70, CONST, LOCATE=0x10011f70
+	.DATA.L	_initialize_six_sram_objects
+	.SECTION	FP_10011f74, CONST, LOCATE=0x10011f74
+	.DATA.L	_populate_sram_lookup_table
+	.SECTION	FP_10011f78, CONST, LOCATE=0x10011f78
+	.DATA.L	_copy_two_rodata_words_to_sram
+	.SECTION	FP_10011f7c, CONST, LOCATE=0x10011f7c
+	.DATA.L	_compute_two_derived_values
+	.SECTION	FP_10011f80, CONST, LOCATE=0x10011f80
+	.DATA.L	_initialize_object_array_1048439c
+	.SECTION	FP_10011f84, CONST, LOCATE=0x10011f84
+	.DATA.L	_init_two_objects_with_ids
+	.SECTION	FP_10011f88, CONST, LOCATE=0x10011f88
+	.DATA.L	_init_object_and_call_helper
+	.SECTION	FP_10011f8c, CONST, LOCATE=0x10011f8c
+	.DATA.L	_store_result_of_helper_call_1049b712
+	.SECTION	FP_10011f90, CONST, LOCATE=0x10011f90
+	.DATA.L	_initialize_heap_pointers
+	.SECTION	FP_10011f94, CONST, LOCATE=0x10011f94
+	.DATA.L	_store_result_in_global_104a93ba
+	.SECTION	FP_10011f98, CONST, LOCATE=0x10011f98
+	.DATA.L	_initialize_sram_pointer_block
+	.SECTION	FP_10011f9c, CONST, LOCATE=0x10011f9c
+	.DATA.L	_copy_rodata_to_sram_104aabfe
+	.SECTION	FP_10011fa0, CONST, LOCATE=0x10011fa0
+	.DATA.L	_copy_rodata_block_to_sram
+	.SECTION	FP_10011fa4, CONST, LOCATE=0x10011fa4
+	.DATA.L	_copy_rodata_table_to_sram
+	.SECTION	FP_10011fa8, CONST, LOCATE=0x10011fa8
+	.DATA.L	_copy_two_words_to_sram
+	.SECTION	FP_10011fac, CONST, LOCATE=0x10011fac
+	.DATA.L	_copy_three_words_from_rom
+	.SECTION	FP_10011fb0, CONST, LOCATE=0x10011fb0
+	.DATA.L	_store_byte_from_helper
+	.SECTION	FP_10011fb4, CONST, LOCATE=0x10011fb4
+	.DATA.L	_initialize_two_sram_objects
+	.SECTION	FP_10011fb8, CONST, LOCATE=0x10011fb8
+	.DATA.L	_initialize_pointer_table_array
+	.SECTION	FP_10011fbc, CONST, LOCATE=0x10011fbc
+	.DATA.L	_init_five_pointer_arrays
+	.SECTION	FP_10011fc0, CONST, LOCATE=0x10011fc0
+	.DATA.L	_initialize_two_sram_structs
+	.SECTION	FP_10011fc4, CONST, LOCATE=0x10011fc4
+	.DATA.L	_init_four_sram_structs
+	.SECTION	FP_10011fc8, CONST, LOCATE=0x10011fc8
+	.DATA.L	_populate_sdr_table_and_register_entries
+	.SECTION	FP_10011fcc, CONST, LOCATE=0x10011fcc
+	.DATA.L	_init_sram_struct_from_rom
+	.SECTION	FP_10011fd0, CONST, LOCATE=0x10011fd0
+	.DATA.L	_init_twelve_pointer_arrays
+	.SECTION	FP_10011fd4, CONST, LOCATE=0x10011fd4
+	.DATA.L	_initialize_pointer_table
+	.SECTION	FP_10011fd8, CONST, LOCATE=0x10011fd8
+	.DATA.L	_init_three_sram_structs
+	.SECTION	FP_10011fdc, CONST, LOCATE=0x10011fdc
+	.DATA.L	_copy_sysparam_defaults
+	.SECTION	FP_10011fe0, CONST, LOCATE=0x10011fe0
+	.DATA.L	_allocate_sysparam_sections
 	.SECTION	FP_10011ff0, CONST, LOCATE=0x10011ff0
 	.DATA.L	_cls_105575b0_delete
 	.SECTION	FP_1055772c, CONST, LOCATE=0x1055772c
