@@ -23,8 +23,17 @@ void hw_init_runner(void)
   void **table_end;
 
   DAT_00000448 = 0x10;
-  DAT_00000048 = 0xe7;
-  DAT_0000004e = 0x1b;
+  /* B-12 width + truncated value: the ORIGINAL (0x100080a2) writes the Milbeaut reload-timer reload
+   * register (0x48) and its CSR (0x4e) as 16-bit HALFWORDS: `ldi:20 #0x80e7,r13; sth r13,@0x48` and
+   * `ldi:8 #0x1b,r13; sth r13,@0x4e`. The decompiler emitted BYTE stores and truncated the reload to
+   * 0xe7 (dropped the 0x80 high byte). So the candidate wrote 0x48=0xe7 (wrong reload) and 0x4e=0x1b
+   * into the HIGH byte of the 16-bit CSR, which `frn_timer_reg_written` reads as CSR=(0x4e<<8)|0x4f =
+   * 0x1b00 -> cnte=bit1=0, trg=bit0=0 -> the reload timer never started -> vec24 (the system tick that
+   * decrements dly_tsk timeouts) never fired -> every timed wait (the cpucom poll's dly_tsk(1)) blocked
+   * forever -> set_flg(0x37) never fired -> mode-pump/menu deadlock. Write both as 16-bit halfwords so
+   * CSR=0x001b (cnte+trg set) and reload=0x80e7, exactly as stock. */
+  *(volatile uint16_t *)0x48 = 0x80e7;
+  *(volatile uint16_t *)0x4e = 0x001b;
 
   table_ptr = (void **)&PTR_FUN_10011f6c;
   table_end = (void **)0x10011fe4;
