@@ -37,26 +37,104 @@ CATALOG = "/home/memorai/k10d-re/harness2/catalog.sqlite"
 def build_index():
     hdr = re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+(0x[0-9a-f]+)')
     name2va, name2c = {}, {}
-    for f in glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c")):
+    # BOTH compiled .c and harvested .c.handasm declare an origVA; both bound the function BELOW.
+    for f in glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c")) + \
+             glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c.handasm")):
         try: t = open(f, encoding="latin-1").read(4000)
         except OSError: continue
         m = hdr.search(t)
         if m:
-            name2va[m.group(1)] = int(m.group(2), 16); name2c[m.group(1)] = f
+            name = m.group(1); va = int(m.group(2), 16)
+            if f.endswith(".c"):      # a compiled .c is the diffable source; prefer it in the maps
+                name2va[name] = va; name2c[name] = f
+            else:
+                name2va.setdefault(name, va)
     return name2va, name2c
 
+# Every known original function start VA (compiled + harvested), sorted, to bound a function ABOVE by
+# the NEXT function's start. This is the reliable end: the stale harness catalog returns bogus tiny
+# body_end values for some functions (e.g. a stub-misdetection gives body_end = va+3 = 1 insn), which
+# made asmdiff read ~1 original insn and report a FALSE near-zero fidelity. Never trust a catalog
+# body_end that undershoots the next-function boundary.
+_ALL_VAS = None
+def _all_vas():
+    global _ALL_VAS
+    if _ALL_VAS is None:
+        hdr = re.compile(r'@k10d\s+[A-Za-z0-9_]+\s+@\s+(0x[0-9a-f]+)')
+        s = set()
+        for f in glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c")) + \
+                 glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c.handasm")):
+            try: m = hdr.search(open(f, encoding="latin-1").read(400))
+            except OSError: m = None
+            if m: s.add(int(m.group(1), 16))
+        _ALL_VAS = sorted(s)
+    return _ALL_VAS
+
+def _next_va(va):
+    import bisect
+    vas = _all_vas(); i = bisect.bisect_right(vas, va)
+    return vas[i] if i < len(vas) else va + 0x800
+
 def orig_end(va):
-    """Return (end_va, exact). exact=True when the catalog gives the real body_end, so the whole
-    [va,end) range IS the function and must NOT be ret-trimmed (multi-return functions have RETs
-    before the end; trimming at the first one truncated them and produced false fidelity flags)."""
+    """Return (end_va, exact). _func_end gives the real end — it stops at the first terminator
+    (ret/bra/jmp) that is followed by a NEW FUNCTION (a known next-function VA OR a stack-frame
+    prologue), and keeps going past a boundary the original FALLS THROUGH (a decompiler-merged
+    pair like ena_dsp -> initialize_scheduler_state). The harness catalog's body_end is consulted
+    only to confirm/shorten within that, never trusted blindly: a stale/garbage catalog value
+    (unaligned, or far short of the terminator-marked end) is ignored, which is what produced the
+    false 'orig = 1-2 insns, fidelity ~0' readings. ret-trim then drops any trailing literal pool."""
+    fe = _func_end(va)
     try:
         con = sqlite3.connect(f"file:{CATALOG}?mode=ro", uri=True)
         row = con.execute("SELECT body_end FROM ranges WHERE va=?", (va,)).fetchone()
         con.close()
-        if row and row[0]: return int(row[0]), True
+        if row and row[0]:
+            be = int(row[0])
+            # use the catalog only when it agrees with the terminator-marked end (within one insn):
+            # it then refines a trailing literal pool; a bogus short/unaligned value is dropped.
+            if (be & 1) == 0 and fe - 4 <= be <= fe:
+                return be, True
     except sqlite3.Error:
         pass
-    return va + 0x400, False    # fallback window; ret-trim below bounds it
+    return fe, False
+
+# The true end of an original function. A function ends at a terminator (ret/reti/bra/jmp) that a NEW
+# FUNCTION follows; a new function is marked by a known next-function VA from the index OR by a
+# stack-frame prologue (st sr1/rp,@-r15 ; enter ; stm). A terminator NOT followed by a new-function
+# marker is an early/conditional return mid-body -> keep going. A known VA NOT preceded by a
+# terminator is a FALL-THROUGH merge (ena_dsp -> initialize_scheduler_state) -> keep going (read
+# both, as the decompiler did). This fixes both artifacts: the 'orig=2, fidelity~0' on fall-through
+# functions AND the 'orig=974, rec=1' over-read on tiny functions whose successor isn't indexed.
+_TERM = re.compile(r'^\s*(ret|RET|reti|RETI|bra\b|BRA\b|jmp\b|JMP\b|\.word 0x8f)')   # 0x8f.. = jmp @Ri
+_PROLOGUE = re.compile(r'^\s*(st\s+(sr1|rp)\s*,\s*@-r15|enter\b|stm[01]\b|st\s+rp,@-sp)', re.I)
+def _func_end(va):
+    starts = set(_all_vas())
+    out = subprocess.run([sys.executable, FRDIS, hex(va), hex(va + 0x1200)],
+                         capture_output=True, text=True, timeout=60).stdout
+    rows = []
+    for ln in out.splitlines():
+        m = re.match(r'\s*([0-9a-f]+):\s*(.*)', ln)
+        if m and m.group(2).strip(): rows.append((int(m.group(1), 16), m.group(2).strip()))
+    if not rows: return _next_va(va)
+    maxtgt = va                            # furthest branch target seen so far (code reached within fn)
+    for i, (a, s) in enumerate(rows):
+        bt = re.search(r'\b0x([0-9a-f]+)\b', s)   # branch/jump target, if any
+        if bt and re.search(r'\b(b[a-z]+|call)', s):
+            t = int(bt.group(1), 16)
+            if va <= t <= va + 0x1200: maxtgt = max(maxtgt, t)
+        if not _TERM.match(s): continue
+        # a terminator T ends the function IFF nothing earlier branches PAST T (maxtgt <= a): a target
+        # beyond T means later code is live (a mid-body early return, or the overlap trick where a
+        # jmp:d's delay slot is itself the branch target — the "Instruction overlaps" functions).
+        # A DELAYED terminator runs one delay slot after it, so the post-body address is i+2 (delayed)
+        # or i+1. A clearly-marked new function (known VA / prologue) always ends it.
+        j = i + (2 if re.search(r':d\b', s) else 1)
+        if j >= len(rows): break
+        na, ns = rows[j]
+        if na <= va: continue
+        if maxtgt <= a or na in starts or _PROLOGUE.match(ns):
+            return na
+    return rows[-1][0] + 4                 # ran the whole window without a clean boundary
 
 # ---- front-end 1: stock, via frdis (qemu dialect) -------------------------------------------------
 def disasm_stock(va, end, exact=False):
