@@ -23,7 +23,15 @@ int alloc_pool_and_init_task(cls_105b7994 *task_ctrl, int task_id, int pool_idx,
   int result;
 
   heap_desc = get_system_heap();
-  block_ptr = (uint32_t *)mempool_get_block((uint8_t *)heap_desc, (void *)pool_idx, pool_idx);
+  /* B-3 dropped-arg: the decompiler emitted mempool_get_block(heap, pool_idx, pool_idx) leaving the
+   * 4th parameter (stack_size) unused. The ORIGINAL (0x1045a072 disasm) passes p3 as arg2 and p4 as
+   * arg3: `mov r6,r8; ... mov r8,r5` (arg2=p3) then `mov r7,r9; ... mov r9,r6` (arg3=p4). arg3 is the
+   * bounds-checked pool index mempool_get_block uses to pick the heap pool entry; passing pool_idx
+   * (p3) instead of stack_size (p4) selected the wrong/empty pool, the alloc returned 0, the
+   * block_ptr==0 branch was taken, create_message_box was SKIPPED, the task-ID field (obj+0) stayed
+   * 0, and kernel_diag_taskstack's `if (0 < *task_obj)` guard then skipped sta_tsk -> the task was
+   * never activated (no act_tsk, dead event layer, no menu). Pass the 4th param as arg3. */
+  block_ptr = (uint32_t *)mempool_get_block((uint8_t *)heap_desc, (void *)pool_idx, stack_size);
   if (block_ptr == (uint32_t *)0x0) {
     result = -1;
   }
