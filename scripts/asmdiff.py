@@ -348,21 +348,41 @@ def main():
     va2name = {v: k for k, v in name2va.items()}
 
     if a.fidelity is not None:
-        rows = []
+        # DIVERGENT_FLOOR: a function whose recompiled form differs from the original
+        # (similarity below this) is surfaced EVEN IF it tripped no categorized flag class.
+        # Hiding a <1.0 function because its divergence is uncategorized is a silent miss — a
+        # real logic bug can diverge in insn count without matching width/arity/control-flow.
+        DIVERGENT_FLOOR = 0.98
+        rows = []; unbounded = []; faithful = 0; divergent_unflagged = 0
         for name, va in name2va.items():
             if not os.path.isfile(os.path.join(OBJ, name + ".asm")): continue
             if a.fidelity and a.fidelity not in name2c.get(name, ""): continue
             r = compare(name, va)
-            if r and r["flags"]: rows.append(r)
+            if r is None:
+                unbounded.append((name, va)); continue   # could not bound/disassemble orig
+            diverges = r["ratio"] < DIVERGENT_FLOOR
+            if not r["flags"] and not diverges: faithful += 1
+            elif not r["flags"] and diverges: divergent_unflagged += 1
+            if r["flags"] or diverges or a.verbose: rows.append(r)
         rows.sort(key=lambda r: (len(r["flags"]), 1 - r["ratio"]), reverse=True)
-        print(f"{len(rows)} functions with fidelity flags"
-              f"{' in unit ~'+a.fidelity if a.fidelity else ''}:")
+        print(f"{len(rows)} functions surfaced"
+              f"{' in unit ~'+a.fidelity if a.fidelity else ''} "
+              f"({faithful} faithful hidden, {divergent_unflagged} divergent-unflagged, "
+              f"{len(unbounded)} UNBOUNDED):")
         for r in rows:
             trunc = " [orig likely TRUNCATED — flags unreliable]" if r["n_orig"] < 5 <= r["n_rec"] else ""
+            tag = "" if r["flags"] else (
+                "  [DIVERGENT: ratio<1.0, no categorized flag]" if r["ratio"] < 1.0 else "  [faithful]")
             print(f"\n{r['name']} @ {hex(r['va'])}  (orig {r['n_orig']} / rec {r['n_rec']} insns, "
-                  f"similarity {r['ratio']}){trunc}")
+                  f"similarity {r['ratio']}){trunc}{tag}")
             for cls, detail in r["flags"]:
                 print(f"    !! [{cls}] {detail}")
+        if unbounded:
+            # These are the real silent-skip class: asmdiff could not establish the orig function
+            # body, so it never compared them. Report them loudly instead of dropping them.
+            print(f"\n!!! {len(unbounded)} function(s) asmdiff COULD NOT BOUND (never compared):")
+            for name, va in unbounded:
+                print(f"    {name} @ {hex(va)}")
         return
 
     def resolve(t):
