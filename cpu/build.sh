@@ -16,7 +16,11 @@ export DISPLAY=${DISPLAY:-:0}
 # -KLONGADDRESS: force 32-bit (LDI:32) address loads. fcc defaults to short (LDI:20, 20-bit) data/code
 # address loads, which OVERFLOW for this target's real address space (ROM 0x105xxxxx, RAM 0x6A00xxxx /
 # 0x8xxxxxxx, packed code 0x106-0x107xxxxx) -> E4329L "value out of range" at LINK, silently for days.
-CPU=MB91F128; COPT=${COPT:--O1 -KSIZE -B -KLONGADDRESS}; J=${J:-$(nproc)}; CODEBASE=0x10622400
+# J caps parallel wine compiles. Running one fcc/FASM per core OVERSUBSCRIBES wine: at full nproc its
+# ntdll loader_section lock times out (60s waits), which the compile then reports as a failure. Use
+# nproc/2 (each wine process is itself multi-threaded, so half the cores keeps them busy without the
+# loader contention); scales across machines instead of a magic constant. Floor of 1.
+CPU=MB91F128; COPT=${COPT:--O1 -KSIZE -B -KLONGADDRESS}; J=${J:-$(( $(nproc) / 2 ))}; [ "$J" -lt 1 ] && J=1; CODEBASE=0x10622400
 # wine needs XDG_RUNTIME_DIR; when it is unset (cron/detached/after a wineserver purge) FLNK crashes
 # at FINALIZATION with "XDG_RUNTIME_DIR is invalid or not set" -- AFTER an 8-minute link, writing no
 # .abs. Guarantee it up front so no expensive step is wasted on this trivial env gap.
@@ -34,14 +38,17 @@ one(){ f="$1"; b=$(basename "$f" .c)
   # (fcc911s: no __int64, no per-message -w, no pragma) and pure noise. (The old USES_64_BIT gate was
   # removed: it only "worked" because cached .objs predated it; the 64-bit types are now unconditional.)
   # Strip ONLY W1450B; log every OTHER diagnostic to out/warnings.txt, surfaced prominently after the pass.
-  cerr=$( wine "$SOFTUNE/BIN/fcc911s.exe" -S $COPT -cpu $CPU $INC -o "$(echo "Z:${asm//\//\\}")" "$(echo "Z:${f//\//\\}")" 2>&1 ); rc=$?
+  cerr=$( bash "$HERE/../scripts/sfwine.sh" --out "$asm" -- "$SOFTUNE/BIN/fcc911s.exe" -S $COPT -cpu $CPU $INC -o "$(echo "Z:${asm//\//\\}")" "$(echo "Z:${f//\//\\}")" 2>&1 ); rc=$?
   echo "$cerr" | grep -v 'W1450B' | grep -F '***' | sed "s|^|[$b] |" >> "$(dirname "$OBJ")/warnings.txt"
   if [ $rc -ne 0 ]; then
-    # A real fcc compile-error diagnostic (E#### ) is PERMANENT -- retrying it every pass is wasted;
-    # record it so the driver fails fast. Anything else (wineserver contention, F9003B can't-open-file,
-    # a dropped wine launch) is flaky and left to the low-parallelism retry.
-    if echo "$cerr" | grep -qE 'E[0-9]{4}'; then
-      printf '%s\t%s\n' "$b" "$(echo "$cerr" | grep -oE 'E[0-9]{4}[A-Z]?.*' | head -1)" >> "$PERMFAIL"
+    # A real fcc compile-error diagnostic is PERMANENT -- retrying it every pass is wasted; record it
+    # so the driver fails fast. A real SOFTUNE error has the exact form `E####<letter>:` (e.g.
+    # E4020B:) -- four digits, a severity letter, a colon. Match ONLY that: wine's own loader-timeout
+    # stderr ("...loader_section wait timed out...", with bare digit runs like E53121460) is NOT a
+    # compile error -- it is flaky contention that must fall through to the low-parallelism retry, not
+    # be recorded as a permanent failure (doing so aborted the build on files that compile fine alone).
+    if echo "$cerr" | grep -qE '[EF][0-9]{4}[A-Z]:'; then
+      printf '%s\t%s\n' "$b" "$(echo "$cerr" | grep -oE '[EF][0-9]{4}[A-Z]:.*' | head -1)" >> "$PERMFAIL"
       echo "CC PERM $b"
     else
       echo "CC FAIL $b"
@@ -52,13 +59,12 @@ one(){ f="$1"; b=$(basename "$f" .c)
   # also omitted it (decided per-function from the source's @k10d origVA vs the reference binary;
   # see scripts/strip_frameptr.py). Set NO_FPSTRIP=1 to disable.
   [ -n "$NO_FPSTRIP" ] || python3 "$HERE/../scripts/strip_frameptr.py" "$asm" --src "$f" >/dev/null 2>&1
-  ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "Z:${obj}" "Z:${asm}" ) >/dev/null 2>&1
-  # VALIDATE the object. FASM911S under wine can crash (ntdll loader_section timeout) yet exit 0 and
-  # leave a TRUNCATED .obj; the staleness check (line 27) then accepts it as success, so the corrupt
-  # obj persists silently and only FLNK catches it (F9033L "illegal file format") at link time -- after
-  # a full ~15min link. A valid SOFTUNE object ends in the 0xfa module-terminator byte; if it doesn't,
-  # delete it and report ASM FAIL so the low-parallelism retry pass re-assembles it.
-  if [ ! -s "$obj" ] || [ "$(tail -c1 "$obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" != "fa" ]; then
+  # sfwine.sh FAILS (non-zero) if FASM emits an E/F diagnostic OR leaves a missing/truncated obj
+  # (FASM911S under wine can crash on an ntdll loader_section timeout yet exit 0 with a TRUNCATED
+  # .obj; --obj requires the 0xfa module-terminator byte). On any such failure, delete the obj and
+  # report ASM FAIL so the low-parallelism retry re-assembles it instead of linking a stale/corrupt
+  # object silently. (The explicit terminator re-check is kept as a belt-and-braces backstop.)
+  if ! bash "$HERE/../scripts/sfwine.sh" --out "$obj" --obj -- "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "Z:${obj}" "Z:${asm}" >/dev/null 2>&1; then
     rm -f "$obj"; echo "ASM FAIL $b"
   fi; }
 export -f one w
@@ -183,10 +189,8 @@ for g in "$HERE"/gen/*.asm; do a=$(basename "$g" .asm)
   # regenerated just above so it is always newer and re-assembled; the rest skip.
   if [ -s "$OBJ/$a.obj" ] && [ "$OBJ/$a.obj" -nt "$g" ] \
      && [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "fa" ]; then continue; fi
-  ( wine "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" ) >/dev/null 2>&1
-  # same truncated-obj guard as the C path: a valid obj ends in the 0xfa terminator, else it is a
-  # wine-crash partial -> delete + report so it is visibly missing (link gate catches the gap).
-  if [ ! -s "$OBJ/$a.obj" ] || [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" != "fa" ]; then
+  # sfwine.sh fails on an E/F diagnostic or a missing/truncated obj (0xfa terminator required).
+  if ! bash "$HERE/../scripts/sfwine.sh" --out "$OBJ/$a.obj" --obj -- "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" >/dev/null 2>&1; then
     rm -f "$OBJ/$a.obj"; echo "   ASM FAIL $a"
   fi
 done
