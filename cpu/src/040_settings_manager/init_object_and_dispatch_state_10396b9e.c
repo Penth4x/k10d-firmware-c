@@ -40,7 +40,7 @@ cls_10562f68 * init_object_and_dispatch_state_10396b9e(cls_10562f68 *param_1)
   iVar1 = get_value_from_object();
   iVar1 = add_offset_to_pointer_104df392(iVar1);
   pcVar3 = (char *)return_pentax_corp_string_ptr((uint32_t)(auStack_d));
-  pcVar4 = (char *)(*(code *)0x10459346/*ROM*/)(auStack_d);
+  pcVar4 = (char *)return_ptr_1000008a(auStack_d);
   set_three_object_properties(iVar1,pcVar3,auStack_1a,pcVar4);
   cStack_9 = '\0';
   iVar1 = get_value_from_object();

@@ -26,11 +26,11 @@ uint32_t check_string_has_trailing_space(uint32_t param_1,void *param_2,int para
   uint8_t uStack_9;
   
   heap_alloc_one_byte_1045926e((int)&uStack_9);
-  pcVar1 = (char *)(*(code *)0x10459346/*ROM*/)(&uStack_9);
+  pcVar1 = (char *)return_ptr_1000008a(&uStack_9);
   iVar2 = count_string_bytes(pcVar1);
   uVar5 = 0;
   if (iVar2 < param_3) {
-    pvVar3 = (void *)(*(code *)0x10459346/*ROM*/)(&uStack_9);
+    pvVar3 = (void *)return_ptr_1000008a(&uStack_9);
     iVar4 = compare_byte_arrays(pvVar3,param_2,iVar2);
     if ((iVar4 == 0) && (*(char *)((int)param_2 + iVar2) == ' ')) {
       uVar5 = 1;

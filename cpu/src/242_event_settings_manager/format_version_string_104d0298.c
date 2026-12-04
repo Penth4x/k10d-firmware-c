@@ -45,14 +45,14 @@ uint32_t format_version_string_104d0298(uint32_t param_1, int param_2, uint32_t 
     acStack_2e[7] = cVar1 + '0';
     acStack_2e[8] = (char)uVar6 + cVar1 * -10 + '0';
     fill_byte_array(acStack_2e + 10,0x20,0x18);
-    iVar2 = (*(code *)0x10459346/*ROM*/)(&uStack_9);
-    pcVar3 = (char *)(*(code *)0x10459346/*ROM*/)(&uStack_9);
+    iVar2 = return_ptr_1000008a(&uStack_9);
+    pcVar3 = (char *)return_ptr_1000008a(&uStack_9);
     iVar4 = count_string_bytes(pcVar3);
     while (iVar4 != 0) {
       acStack_2e[iVar4 + 9] = *(char *)(iVar4 + -1 + iVar2);
       iVar4 = iVar4 + -1;
     }
-    pcVar3 = (char *)(*(code *)0x10459346/*ROM*/)(&uStack_9);
+    pcVar3 = (char *)return_ptr_1000008a(&uStack_9);
     iVar2 = count_string_bytes(pcVar3);
     iVar4 = count_string_bytes(acStack_2e + 1);
     while (iVar4 != 0) {

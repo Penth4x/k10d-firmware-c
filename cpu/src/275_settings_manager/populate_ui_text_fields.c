@@ -57,14 +57,14 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   acStack_16[7] = acStack_16[7] + '0';
   puVar5 = &param_1->field_0x40;
   fill_byte_array(puVar5,0x20,0x18);
-  iVar1 = (*(code *)0x10459346/*ROM*/)(&uStack_9);
-  pcVar2 = (char *)(*(code *)0x10459346/*ROM*/)(&uStack_9);
+  iVar1 = return_ptr_1000008a(&uStack_9);
+  pcVar2 = (char *)return_ptr_1000008a(&uStack_9);
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
     puVar5[iVar3] = *(uint8_t *)(iVar3 + iVar1);
   }
-  pcVar2 = (char *)(*(code *)0x10459346/*ROM*/)(&uStack_9);
+  pcVar2 = (char *)return_ptr_1000008a(&uStack_9);
   iVar1 = count_string_bytes(pcVar2);
   iVar3 = count_string_bytes(acStack_16 + 1);
   while (iVar3 != 0) {
