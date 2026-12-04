@@ -50,6 +50,16 @@ hdr = re.compile(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-fA-F]{8})')
 for p in glob.glob(ROOT+"/cpu/src/**/*.c", recursive=True):
     m = hdr.search(open(p, encoding="latin-1").read(300))
     if m: va2name[int(m.group(2),16)] = m.group(1)
+# ALSO map HARVESTED functions (.c -> .c.handasm at harvest; body is in cpu/gen/<name>.asm). Their
+# packed symbol still links, so a fn-ptr/vector that targets a harvested function's origVA can be
+# relocated to it (e.g. the TBR vector-table entries that point at rtos_dispatch_entry). Without this
+# gen could only relocate pointers to COMPILED functions.
+for p in glob.glob(ROOT+"/cpu/src/**/*.c.handasm", recursive=True):
+    m = hdr.search(open(p, encoding="latin-1").read(300))
+    if m: va2name.setdefault(int(m.group(2),16), m.group(1))
+for p in glob.glob(ROOT+"/cpu/gen/*.asm"):
+    hm = re.search(r';\s*(\w+)\s+@\s+0x([0-9a-fA-F]{8})', open(p, encoding="latin-1").read(200))
+    if hm: va2name.setdefault(int(hm.group(2),16), hm.group(1))
 
 # ranges already covered by vtables.asm (don't double-emit)
 vt = []; cur = None
