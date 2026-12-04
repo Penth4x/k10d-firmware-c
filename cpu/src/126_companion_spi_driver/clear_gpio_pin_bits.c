@@ -24,29 +24,29 @@ void clear_gpio_pin_bits(void *param_1)
   uint uVar3;
   uint32_t uVar4;
   
-  **(ushort **)((int)param_1 + 0x2c) = **(ushort **)((int)param_1 + 0x2c) & 0x100;
+  *(volatile ushort *)*(ushort **)((int)param_1 + 0x2c) = *(volatile ushort *)*(ushort **)((int)param_1 + 0x2c) & 0x100;
   uVar3 = *(uint *)((int)param_1 + 0x48);
   bVar1 = (byte)*(uint32_t *)((int)param_1 + 0x50);
   uVar2 = (ushort)(0xf << (bVar1 & 0xf));
   call_helper_on_field_0x58_1043ef36(param_1);
-  **(ushort **)((int)param_1 + 0x18) =
-       **(ushort **)((int)param_1 + 0x18) & (uVar2 ^ 0xffff) |
+  *(volatile ushort *)*(ushort **)((int)param_1 + 0x18) =
+       *(volatile ushort *)*(ushort **)((int)param_1 + 0x18) & (uVar2 ^ 0xffff) |
        (ushort)((uVar3 & 0xf) << (bVar1 & 0xf)) & uVar2;
   call_helper_on_field_0x58_1043ef48(param_1);
   uVar4 = *(uint32_t *)((int)param_1 + 0x48);
   call_helper_on_field_0x58_1043ef36(param_1);
-  **(ushort **)((int)param_1 + 0x1c) =
-       **(ushort **)((int)param_1 + 0x1c) & ((ushort)(0x1101 << ((byte)uVar4 & 0xf)) ^ 0xffff);
+  *(volatile ushort *)*(ushort **)((int)param_1 + 0x1c) =
+       *(volatile ushort *)*(ushort **)((int)param_1 + 0x1c) & ((ushort)(0x1101 << ((byte)uVar4 & 0xf)) ^ 0xffff);
   call_helper_on_field_0x58_1043ef48(param_1);
   uVar4 = *(uint32_t *)((int)param_1 + 0x4c);
   call_helper_on_field_0x58_1043ef36(param_1);
-  **(byte **)((int)param_1 + 0x30) =
-       **(byte **)((int)param_1 + 0x30) & ((byte)(3 << ((byte)uVar4 & 0xf)) ^ 0xff);
+  *(volatile byte *)*(byte **)((int)param_1 + 0x30) =
+       *(volatile byte *)*(byte **)((int)param_1 + 0x30) & ((byte)(3 << ((byte)uVar4 & 0xf)) ^ 0xff);
   call_helper_on_field_0x58_1043ef48(param_1);
   uVar4 = *(uint32_t *)((int)param_1 + 0x48);
   call_helper_on_field_0x58_1043ef36(param_1);
-  **(ushort **)((int)param_1 + 0x44) =
-       **(ushort **)((int)param_1 + 0x44) & ((ushort)(0x100 << ((byte)uVar4 & 0xf)) ^ 0xffff);
+  *(volatile ushort *)*(ushort **)((int)param_1 + 0x44) =
+       *(volatile ushort *)*(ushort **)((int)param_1 + 0x44) & ((ushort)(0x100 << ((byte)uVar4 & 0xf)) ^ 0xffff);
   call_helper_on_field_0x58_1043ef48(param_1);
   return;
 }
