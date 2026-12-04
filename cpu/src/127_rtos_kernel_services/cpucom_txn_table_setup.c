@@ -32,7 +32,16 @@ void cpucom_txn_table_setup(void *param_1)
   int iStack_7c;
   int aiStack_78 [29];
 
-  puVar5 = &stack0xfffffffc;
+  /* B-14/frame-ref bug: the decompiler's `&stack0xfffffffc` (meant to be the frame top, r14, from
+   * which the original forms the task-descriptor pointer r14-0x70) compiled to the LITERAL address
+   * 0xfffffffc, so puVar3 = 0xfffffffc-0x70 = 0xffffff8c — a garbage pointer. The int#0x40
+   * allocate_kernel_task_slot trap then got a bogus descriptor, returned <0, every cpucom txn entry
+   * was built empty, and the empty table led to a null handler table / B-6 crash downstream.
+   * aiStack_78 is int[29]=0x74 bytes and sits at r14-0x74 in the original, so &aiStack_78[29] IS the
+   * frame top r14 — derive puVar5 from the real local so puVar3 = puVar5-0x70 = &aiStack_78[1], the
+   * template buffer the copy above filled. Confirmed by FULLREGS: r4 goes from 0xffffff8c to a real
+   * stack address. */
+  puVar5 = (uint8_t *)aiStack_78 + 0x74;
   iVar4 = 0x70;
   do {
     iVar6 = iVar4 + -4;
