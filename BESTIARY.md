@@ -742,6 +742,33 @@ Reliable measurement (prerequisite for all localization):
   `if (P != 0)`; excludes the constructor top-guard idiom; flags sibling-asymmetry = strongest signal).
   22 more single-pointer candidates tree-wide (latent OOM; guards are no-ops when non-null, safe to add).
 
+## B-19 (d356): `&stack0xNNN` FRAME-REF compiled to a LITERAL ADDRESS ← **the hw_init-relocation crash root; 253 sites tree-wide**
+- **Shape:** Ghidra names an unrecovered stack slot `stack0xNNN` (NNN = the signed frame offset, e.g.
+  `stack0xfffffffc` = frame top, `stack0xffffffe4` = r14-0x1c). The decompile takes its ADDRESS,
+  `&stack0xNNN`, to mean a frame-relative pointer (a buffer base / the frame top). But globals.h
+  declares every such name as `extern uint8_t stack0xNNN;`, and the linker places it AT its literal
+  named address — so `&stack0xfffffffc` compiles to the constant `0xfffffffc`, not r14. Any pointer
+  derived from it (`&stack0xNNN + i`, `&stack0xNNN - k`) is then garbage (0xffffffNN…), and a store
+  through it corrupts memory / a struct passed by it is read as garbage by the callee.
+- **ROOT instance (VERIFIED, measured):** cpucom_txn_table_setup (0x10459c74). `puVar5 =
+  &stack0xfffffffc; ... puVar3 = puVar5 + aiStack_78[0](-0x70)` was meant to be `r14 - 0x70`, the
+  task-slot descriptor the original passes to the `allocate_kernel_task_slot` int#0x40 trap. fcc made
+  puVar5 = 0xfffffffc, so puVar3 = 0xffffff8c (FULLREGS at the trap site: r4 = 0xffffff8c, stepping
+  +0x10). The trap got a bogus descriptor and returned <0 for all 7 entries -> the cpucom txn table
+  was built empty -> a later null handler table -> B-6 null-vtable crash. This was the crash that
+  blocked the hw_init-table fn-ptr relocation (it only fires in the PACKED copy; stock inlines r14).
+- **Fix:** derive the pointer from a REAL local. aiStack_78 is int[29]=0x74 bytes at r14-0x74, so
+  `(uint8_t*)aiStack_78 + 0x74` IS the frame top — `puVar5 = (uint8_t*)aiStack_78 + 0x74` makes
+  puVar3 = &aiStack_78[1] (the template buffer the copy filled). FULLREGS confirms r4 -> 0x8658+
+  (valid), crash gone, boots to idle, TRUE stock 8311 -> 3257. NOTE: asmdiff similarity does NOT
+  move on this fix — it is a runtime ADDRESS bug fcc resolves at link, invisible to an instruction
+  diff; confirm with a FULLREGS capture of the pointer, not asmdiff.
+- **Detector / systematic scope:** scripts/detect_stack_frameref.py — every `&stack0xNNN` is a
+  latent instance (253 sites, ~30 files; the `stack0xNNN` externs live in globals.h ~line 6011+).
+  Most are dormant (function not on a reached path, or the bogus base cancels between a paired
+  src/dst copy). Fix the ones a reached path derails; each needs the frame-relative local it stood
+  for (the offset NNN names it). Do NOT blanket-edit — the correct local is per-function.
+
 ## B-14 · repurposed r14 misread as frame pointer (param-relative addresses become stack locals) ← **sweep-discovered**
 - **Symptom:** the original firmware overwrites r14 (the FR frame pointer) with a data value
   (e.g. `mov r14,r4` to use r14 as a working register), then does r14-relative memory accesses
@@ -801,6 +828,7 @@ Reliable measurement (prerequisite for all localization):
 | B-16 | `__frv_reg_unset` stub clobbers | Stub returns 0 + kills r4-r7 | 475 forwarders, root harvested (reverted) |
 | B-17 | improper-split stack buffer | Dead-eliminated tail overflows frame | call_two_helpers_with_zeroed_pair fixed |
 | B-18 | dropped null-guard on vcall | Heap-alloc'd ptr deref without check | 22 candidates, root fixed |
+| B-19 | `&stack0xNNN` → literal addr | Frame-ref compiled as constant 0xffffffNN | cpucom root fixed, 253 sites, detector |
 
 **Note:** B-14 was added from the cleanup_sweep findings (d351). The sweep labeled it [B-4] in its
 per-function reports (a mislabel — B-4 is the ENTER-codegen class). The numbering gap between B-13
