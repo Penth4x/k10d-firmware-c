@@ -154,7 +154,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     *puVar15 = param_1->field_0x10;
     puVar15[1] = (uintptr_t)(puVar1);
     puVar15[2] = (uintptr_t)(puVar13);
-    (*(code *)0x104e07ca/*ROM*/)(puVar2,uStack_c,puVar10,puVar11);
+    (*(code *)0x104e07ca/*ROM*/)(puVar2,uStack_c,puVar10,puVar11,*puVar15,puVar15[1],puVar15[2]);
   }
   if (param_1->field_0xc != 0) {
     (*(code *)0x104e0620/*ROM*/)(param_1->field_0xc,param_1->field_0x10);
@@ -174,7 +174,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     puVar11 = (void *)((uintptr_t)(param_1->field_0x34));
     *puVar15 = uStack_c;
     puVar15[1] = (uintptr_t)(puVar11);
-    uStack_10 = (*(code *)0x104dfad6/*ROM*/)(pcVar8,puVar2,puVar1,puVar10);
+    uStack_10 = (*(code *)0x104dfad6/*ROM*/)(pcVar8,puVar2,puVar1,puVar10,*puVar15,puVar15[1]);
   }
   if (param_1->field_0x4 != 0) {
     uStack_10 = (*(code *)0x104e32d6/*ROM*/)(param_1->field_0x4,param_1->field_0x38);
@@ -194,7 +194,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     puVar11 = (void *)((uintptr_t)(param_1->field_0x34));
     *puVar15 = uStack_c;
     puVar15[1] = (uintptr_t)(puVar11);
-    uStack_10 = (*(code *)0x104dfad6/*ROM*/)(pcVar9,puVar2,puVar1,puVar10);
+    uStack_10 = (*(code *)0x104dfad6/*ROM*/)(pcVar9,puVar2,puVar1,puVar10,*puVar15,puVar15[1]);
   }
   if (param_1->field_0x4 != 0) {
     uStack_10 = (*(code *)0x104e32e6/*ROM*/)(param_1->field_0x4,param_1->field_0x3c);

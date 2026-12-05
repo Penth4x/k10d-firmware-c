@@ -135,7 +135,7 @@ int write_data_block_to_device(char *param_1,uint param_2)
           pvVar1 = _cfg_20.pvStack_20;
           iVar2 = param_2 - uStack_34;
           *piVar6 = (int)&_cfg_2c.uStack_24;
-          iVar4 = (*(code *)0x10543452/*ROM*/)(pvVar1,uVar3,iVar2,auStack_b0);
+          iVar4 = (*(code *)0x10543452/*ROM*/)(pvVar1,uVar3,iVar2,auStack_b0,*piVar6);
           uStack_54 = uStack_d8;
           if (uStack_d8 == 0) {
             uStack_d8 = _cfg_2c.uStack_24;

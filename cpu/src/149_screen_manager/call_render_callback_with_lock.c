@@ -27,7 +27,7 @@ void call_render_callback_with_lock(int param_1,uint32_t param_2,uint32_t param_
   puVar1 = (uint32_t *)auStack_20;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x1ac));
   *puVar1 = param_5;
-  (*(code *)0x1046b38a/*ROM*/)(param_1 + 0x78,param_2,param_3,param_4);
+  (*(code *)0x1046b38a/*ROM*/)(param_1 + 0x78,param_2,param_3,param_4,*puVar1);
   check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1ac));
   return;
 }

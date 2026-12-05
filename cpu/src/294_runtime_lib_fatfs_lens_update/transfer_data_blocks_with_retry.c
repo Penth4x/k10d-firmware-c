@@ -119,7 +119,7 @@ code_r0x105424ca:
         param_5[1] = _cfg_48.uStack_2c;
         iVar1 = _cfg_48.iStack_48 + _cfg_48.iStack_44;
         *piVar5 = (int)&_cfg_48.iStack_24;
-        iVar1 = (*(code *)0x10542b28/*ROM*/)(param_1,iVar1 + -1,uVar2,param_5);
+        iVar1 = (*(code *)0x10542b28/*ROM*/)(param_1,iVar1 + -1,uVar2,param_5,*piVar5);
         if (-1 < iVar1) {
           param_5[1] = _cfg_48.iStack_34;
           *param_6 = _cfg_48.iStack_48 + _cfg_48.iStack_44 + -1;

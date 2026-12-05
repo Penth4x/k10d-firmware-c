@@ -104,7 +104,7 @@ int write_data_to_connected_device(uint32_t param_1)
     _cfg_38.uStack_30 = _cfg_38.piStack_38[6];
     uVar3 = compute_modulo_10544c28(uStack_3c,uVar8);
     *piVar9 = (int)&_cfg_38.uStack_30;
-    iVar2 = (*(code *)0x10543452/*ROM*/)(pvVar7,uVar3,iVar2,&_cfg_8c.uStack_8c);
+    iVar2 = (*(code *)0x10543452/*ROM*/)(pvVar7,uVar3,iVar2,&_cfg_8c.uStack_8c,*piVar9);
     uStack_58 = _cfg_38.piStack_38[5];
     if (uStack_58 == 0) {
       _cfg_38.piStack_38[5] = _cfg_38.uStack_30;
