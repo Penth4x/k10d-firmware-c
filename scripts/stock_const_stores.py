@@ -18,6 +18,9 @@ def stores(va, n=0x200, base='r8'):
         t, L = frdis.dis1(pc); pc += L
         m = re.match(r'ldi(?::\d+)? #(0x[0-9a-f]+|\d+),(r\d+)', t)
         if m: regs[m.group(2)] = int(m.group(1), 0); continue
+        m = re.match(r'(?:addn|add)2? #(-?\d+|0x[0-9a-f]+),(r\d+)', t)   # rX += K (e.g. addn #1,r13)
+        if m and isinstance(regs.get(m.group(2)), int):
+            regs[m.group(2)] += int(m.group(1), 0); continue
         m = re.match(r'mov (r\d+),(r\d+)', t)
         if m:
             regs[m.group(2)] = regs.get(m.group(1)); bases.pop(m.group(2), None)
