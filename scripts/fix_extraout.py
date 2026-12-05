@@ -39,7 +39,8 @@ def main():
         c = calls[-1]
         # a call that ASSIGNS (x = f(...);) between the bare call and the first use would be nearer
         between = t[c.end():pos]
-        if re.search(r'\b[A-Za-z_]\w*\s*\(', re.sub(r'\((?:\w+\s*\**)\)', '', between)):
+        if [w for w in re.findall(r'\b([A-Za-z_]\w*)\s*\(', re.sub(r'\((?:\w+\s*\**)\)', '', between))
+              if w not in ('if', 'while', 'for', 'switch', 'return', 'sizeof')]:
             report.append('INTERVENING-CALL %s (%s)' % (os.path.basename(p), c.group(2))); continue
         rt = ret_type(c.group(2))
         if rt is None or rt == 'void':

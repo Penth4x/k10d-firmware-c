@@ -28,7 +28,7 @@ void dispatch_two_param_operations(uint32_t *param_1,int param_2)
   
   if (param_2 != 0) {
     puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
-    call_single_helper_on_param(puVar1);
+    extraout_r4 = (int)call_single_helper_on_param(puVar1);
     if (extraout_r4 == 0) {
       uVar2 = get_or_init_sram_block_1052b6fc();
       uVar3 = select_channel_by_index((uint32_t *)(param_1[1]));
