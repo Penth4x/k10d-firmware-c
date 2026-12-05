@@ -46,11 +46,9 @@ void init_object_with_two_ids_1052b824(void *obj, uint32_t *id_ptr)
   build_mode_config_block(cfg_block + 1, (void *)*id_ptr);
   copy_struct_via_stack(tmp_buf, cfg_word1);
   destroy_text_widget(cfg_word1, 2);
-  off = 8;
-  do {
-    next_off = off + -4;
-    *(uint32_t *)((int)obj + next_off) = *(uint32_t *)((int)cfg_block + off + 0x10);
-    off = next_off;
-  } while (next_off != 0);
+  /* the result is the 8-byte struct copy_struct_via_stack left in tmp_buf (stock: cfg_block and
+   * tmp_buf are adjacent frame slots, and the decompile read it as cfg_block + 0x14 / + 0x18) */
+  ((uint32_t *)obj)[1] = ((uint32_t *)tmp_buf)[1];
+  ((uint32_t *)obj)[0] = ((uint32_t *)tmp_buf)[0];
   return;
 }

@@ -28,10 +28,12 @@ void copy_and_dispatch_two_params(void *dest_buf, void *src_ptr)
 
   alloc_two_word_pair_1045c3dc(&pair_hi, 1, 1);
   clamp_difference_to_two_words(clamp_dest, src_ptr, &pair_hi);
+  /* copy the clamped pair into dst_buf (stock: pair_lo and clamp_dest are adjacent frame slots, and the
+   * decompile read clamp_dest as &pair_lo + 4 / + 8) */
   idx = 8;
   do {
     off = idx - 4;
-    *(uint32_t *)(dst_buf + off) = *(uint32_t *)((int)&pair_lo + idx);
+    *(uint32_t *)(dst_buf + off) = *(uint32_t *)(clamp_dest + off);
     idx = off;
   } while (off != 0);
   copy_four_words(dest_buf, dst_buf);
