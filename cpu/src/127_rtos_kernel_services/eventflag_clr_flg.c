@@ -20,7 +20,7 @@ bool eventflag_clr_flg(uint32_t *pflg_id, uint flg_bits)
 
 {
   int kernel_ret;
-
-  kernel_ret = __trap_clear_task_flag_bits((int)(short)*pflg_id, ~flg_bits);
+  
+  kernel_ret = __trap_clear_task_flag_bits((int)(short)*pflg_id,flg_bits ^ 0xffffffff);
   return kernel_ret == 0;
 }

@@ -31,12 +31,12 @@ int poll_for_matching_event_103724dc(cls_105b9458 *obj)
   void *event_ptr;
   char byte_val;
   bool state_change_ok;
-  uint state_change_result;
   uint saved_field_4;
   uint saved_field_6;
-
-  saved_field_4 = (uint)*(ushort *)((int)obj->field_0x210 + 4);
-  saved_field_6 = (uint)*(ushort *)((int)obj->field_0x210 + 6);
+  uint state_change_result;
+  
+  saved_field_4 = (uint)*(ushort *)(*(int *)((int)obj + 0x7c) + 4);
+  saved_field_6 = (uint)*(ushort *)(*(int *)((int)obj + 0x7c) + 6);
   state_change_result = 0;
   confirmed_match = false;
   dispatch_succeeded = false;
@@ -49,15 +49,13 @@ int poll_for_matching_event_103724dc(cls_105b9458 *obj)
     state_change_result = 0;
     dispatch_mode = -1;
     if ((sram_state & 4) == 0) {
-      if ((sram_state & 8) == 0)
-        goto check_mode;
+      if ((sram_state & 8) == 0) goto LAB_1037253c;
       dispatch_mode = 3;
     }
     else {
       dispatch_mode = 2;
-    check_mode:
-      if (dispatch_mode == -1)
-        break;
+LAB_1037253c:
+      if (dispatch_mode == -1) break;
     }
     dispatch_event_and_return_offset(obj, (char *)((int)obj + 0x7c), dispatch_mode);
     event_ptr = *(void **)((int)obj + 0x7c);
@@ -65,13 +63,10 @@ int poll_for_matching_event_103724dc(cls_105b9458 *obj)
       break;
     cur_field_4 = *(ushort *)((int)event_ptr + 4);
     cur_field_6 = *(ushort *)((int)event_ptr + 6);
-    if (((cur_field_4 == saved_field_4) && (cur_field_6 == saved_field_6)) && (!confirmed_match))
-      goto after_loop;
-    dispatch_mode = read_struct_field_at_index_104c2890(event_ptr, 0x28);
-    if (((dispatch_mode == 1) &&
-         (dispatch_mode = read_struct_field_at_index_104c2890(*(void **)((int)obj + 0x7c), 0x29),
-          dispatch_mode == 1)) &&
-        (byte_val = read_byte_at_offset_104c2842(*(void **)((int)obj + 0x7c), 3), byte_val != '\0')) {
+    if (((cur_field_4 == saved_field_4) && (cur_field_6 == saved_field_6)) && (!confirmed_match)) goto LAB_103725d6;
+    dispatch_mode = read_struct_field_at_index_104c2890(event_ptr,0x28);
+    if (((dispatch_mode == 1) && (dispatch_mode = read_struct_field_at_index_104c2890(*(void **)((int)obj + 0x7c),0x29), dispatch_mode == 1))
+       && (byte_val = read_byte_at_offset_104c2842(*(void **)((int)obj + 0x7c),3), byte_val != '\0')) {
       confirmed_match = true;
       state_change_ok = dispatch_object_state_change_10372604(obj, 1);
       state_change_result = (uint)state_change_ok;
@@ -84,7 +79,7 @@ int poll_for_matching_event_103724dc(cls_105b9458 *obj)
   if (confirmed_match) {
     reset_object_fields_and_call_base((cls_105b9458 *)((int)obj + 0x80));
   }
-after_loop:
+LAB_103725d6:
   if ((state_change_result == 0) && (dispatch_succeeded)) {
     dispatch_three_params_and_return_offset(obj, saved_field_4, saved_field_6);
   }

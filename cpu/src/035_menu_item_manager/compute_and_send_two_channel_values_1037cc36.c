@@ -19,12 +19,12 @@
 void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
 
 {
-  short this_adj;
+  short sVar1;
   short *vtbl_slot3;
-  int reg_r9_obj;
-  int reg_r11_obj;
-  int pair_a;
-  int pair_b;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
   uint32_t second_word;
   int copy_idx;
   int copy_idx2;
@@ -37,66 +37,50 @@ void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
   uint8_t auStack_38 [8];
   uint8_t auStack_30 [4];
   uint32_t auStack_2c [9];
-
-  reg_r9_obj  = menu_item_register((int)menu_ctx);
-  reg_r11_obj = menu_item_register((int)menu_ctx);
-
-  /* vtable slot 5 on r9 object: fill auStack_48 buffer */
-  (((vtbl_entry *)(*(int *)(reg_r9_obj + 0xc)))[5].fn)
-    (auStack_48, ((vtbl_entry *)(*(int *)(reg_r9_obj + 0xc)))[5].adj + reg_r9_obj);
-
-  /* vtable slot 5 on r11 object: fill auStack_40 buffer */
-  (((vtbl_entry *)(*(int *)(reg_r11_obj + 0xc)))[5].fn)
-    (auStack_40, ((vtbl_entry *)(*(int *)(reg_r11_obj + 0xc)))[5].adj + reg_r11_obj);
-
+  
+  iVar3 = menu_item_register((int)menu_ctx);
+  iVar4 = menu_item_register((int)menu_ctx);
+  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
+            (auStack_48,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
+  (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
+            (auStack_40,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   iStack_54 = 0x18;
-
-  /* vtable slot 3 on r9 object: fill auStack_38 buffer */
-  (((vtbl_entry *)(*(int *)(reg_r9_obj + 0xc)))[3].fn)
-    (auStack_38, ((vtbl_entry *)(*(int *)(reg_r9_obj + 0xc)))[3].adj + reg_r9_obj);
-
-  /* vtable slot 3 on r11 object (via +0x18 offset): fill auStack_30 buffer */
-  vtbl_slot3 = (short *)(*(int *)(reg_r11_obj + 0xc) + iStack_54);
-  (**(code **)(vtbl_slot3 + 2))(auStack_30, *vtbl_slot3 + reg_r11_obj);
-
-  pair_a = return_first_word_1045c514(auStack_40);
-  pair_b = return_first_word_1045c514(auStack_48);
+  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
+            (auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
+  vtbl_slot3 = (short *)(*(int *)(iVar4 + 0xc) + iStack_54);
+  (**(code **)(vtbl_slot3 + 2))(auStack_30,*vtbl_slot3 + iVar4);
+  iVar5 = return_first_word_1045c514(auStack_40);
+  iVar6 = return_first_word_1045c514(auStack_48);
   second_word = get_second_word_of_struct(auStack_38);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 1, (0x260 - pair_a) - pair_b, second_word);
-
-  pair_a = return_first_word_1045c514(auStack_40);
+  alloc_two_word_pair_1045bc2e(auStack_2c + 1,(0x260 - iVar5) - iVar6,second_word);
+  iVar5 = return_first_word_1045c514(auStack_40);
   second_word = get_second_word_of_struct(auStack_30);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 3, 0x260 - pair_a, second_word);
-
-  /* Copy first 8 bytes of auStack_2c into local_50, dispatch via vtable slot 2 on r9 */
-  reg_r9_obj = *(int *)(reg_r9_obj + 0xc);
-  this_adj = *(short *)(reg_r9_obj + 0x10);
-  copy_idx = 8;
+  alloc_two_word_pair_1045bc2e(auStack_2c + 3,0x260 - iVar5,second_word);
+  iVar6 = *(int *)(iVar3 + 0xc);
+  sVar1 = *(short *)(iVar6 + 0x10);
+  iVar5 = 8;
   do {
-    copy_idx2 = copy_idx - 4;
-    *(uint32_t *)(local_50 + copy_idx2) = *(uint32_t *)((int)auStack_2c + copy_idx);
-    copy_idx = copy_idx2;
+    copy_idx2 = iVar5 + -4;
+    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5);
+    iVar5 = copy_idx2;
   } while (copy_idx2 != 0);
-  (((vtbl_entry *)(reg_r9_obj))[2].fn)(reg_r9_obj - this_adj, local_50);
-  free_heap_block_if_flagged_1045bc54(local_50, 2);
-
-  /* Copy second 8 bytes of auStack_2c into local_50, dispatch via vtable slot 2 on r11 */
-  reg_r11_obj = *(int *)(reg_r11_obj + 0xc);
-  this_adj = *(short *)(reg_r11_obj + 0x10);
-  copy_idx = 8;
+  (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + sVar1,local_50);
+  free_heap_block_if_flagged_1045bc54(local_50,2);
+  iVar6 = *(int *)(iVar4 + 0xc);
+  sVar1 = *(short *)(iVar6 + 0x10);
+  iVar5 = 8;
   do {
-    copy_idx2 = copy_idx - 4;
-    *(uint32_t *)(local_50 + copy_idx2) = *(uint32_t *)((int)auStack_2c + copy_idx + 8);
-    copy_idx = copy_idx2;
-  } while (copy_idx2 != 0);
-  (((vtbl_entry *)(reg_r11_obj))[2].fn)(reg_r11_obj - this_adj, local_50);
-  free_heap_block_if_flagged_1045bc54(local_50, 2);
-
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 3, 2);
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 1, 2);
-  free_heap_block_if_flagged_1045bc54(auStack_30, 2);
-  free_heap_block_if_flagged_1045bc54(auStack_38, 2);
-  free_heap_if_flagged_1045c402(auStack_40, 2);
-  free_heap_if_flagged_1045c402(auStack_48, 2);
+    iVar3 = iVar5 + -4;
+    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5 + 8);
+    iVar5 = iVar3;
+  } while (iVar3 != 0);
+  (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,local_50);
+  free_heap_block_if_flagged_1045bc54(local_50,2);
+  free_heap_block_if_flagged_1045bc54(auStack_2c + 3,2);
+  free_heap_block_if_flagged_1045bc54(auStack_2c + 1,2);
+  free_heap_block_if_flagged_1045bc54(auStack_30,2);
+  free_heap_block_if_flagged_1045bc54(auStack_38,2);
+  free_heap_if_flagged_1045c402(auStack_40,2);
+  free_heap_if_flagged_1045c402(auStack_48,2);
   return;
 }

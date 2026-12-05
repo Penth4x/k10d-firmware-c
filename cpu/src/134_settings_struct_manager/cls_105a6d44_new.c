@@ -11,26 +11,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b5264 * cls_105a6d44_new(cls_105a6d44 *obj)
+cls_105b5264 * cls_105a6d44_new(cls_105a6d44 *obj_ptr)
 
 {
-  uint8_t *data_ptr;
-  int words_left;
+  int byte_offset;
+  int remaining_words;
 
-  if ((obj != (cls_105a6d44 *)0x0) ||
-     (obj = (cls_105a6d44 *)heap_alloc((void *)0x14), obj != (cls_105a6d44 *)0x0)) {
-    cls_105b5264_new((cls_105b5264 *)obj);
-    ((cls_105b5264 *)obj)->field_0x0 = (uintptr_t)(&DAT_105a6d44/*ROM*/);
-    data_ptr = (uint8_t *)obj + 4;
-    words_left = 3;
+  if ((obj_ptr != (cls_105a6d44 *)0x0) ||
+     (obj_ptr = (cls_105a6d44 *)heap_alloc((void *)0x14), obj_ptr != (cls_105a6d44 *)0x0)) {
+    cls_105b5264_new((cls_105b5264 *)obj_ptr);
+    ((cls_105b5264 *)obj_ptr)->field_0x0 = (uintptr_t)(&DAT_105a6d44/*ROM*/);
+    byte_offset = 0;
+    remaining_words = 3;
     do {
-      data_ptr[0] = 0;
-      data_ptr[1] = 0;
-      data_ptr[2] = 0;
-      data_ptr[3] = 0;
-      words_left = words_left + -1;
-      data_ptr = data_ptr + 4;
-    } while (-1 < words_left);
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj_ptr + 1))->field_0x0 + byte_offset) = 0;
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj_ptr + 1))->field_0x0 + byte_offset + 1) = 0;
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj_ptr + 1))->field_0x0 + byte_offset + 2) = 0;
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj_ptr + 1))->field_0x0 + byte_offset + 3) = 0;
+      remaining_words = remaining_words + -1;
+      byte_offset = byte_offset + 4;
+    } while (-1 < remaining_words);
   }
-  return (cls_105b5264 *)obj;
+  return (cls_105b5264 *)obj_ptr;
 }

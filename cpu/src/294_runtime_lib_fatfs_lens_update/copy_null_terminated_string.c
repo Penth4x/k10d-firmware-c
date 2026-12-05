@@ -14,8 +14,8 @@ void copy_null_terminated_string(char *dest, char *src)
 
   offset = 0;
   do {
-    ch = src[offset];
-    dest[offset] = ch;
+    ch = *(char *)(offset + (int)src);
+    *(char *)(offset + (int)dest) = ch;
     offset = offset + 1;
   } while (ch != '\0');
   return;

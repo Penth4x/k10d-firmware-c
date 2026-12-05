@@ -29,7 +29,7 @@ void glyph_draw(void *ctx, byte *glyph_str)
     cur_glyph = *glyph_str;
     while (glyph_code = (uint)cur_glyph, glyph_code != 0) {
       offset_steps = 0;
-      table_entry = (void *)(*(uint32_t *)0x80048f7c);
+      table_entry = (void *)((uintptr_t)(_DAT_80048f7c/*SDRAM*/));
       if (0x20 < glyph_code) {
         do {
           offset_steps = offset_steps + 1;

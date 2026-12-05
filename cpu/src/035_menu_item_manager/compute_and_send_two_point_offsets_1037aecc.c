@@ -20,79 +20,66 @@
 void compute_and_send_two_point_offsets_1037aecc(cls_10558990 *obj)
 
 {
-  short vtbl_adj;
+  short sVar1;
   short *vtbl_ptr;
-  int sub_obj_a;
-  int sub_obj_b;
-  int word_a;
-  int word_b;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
   uint32_t second_word;
   int copy_idx;
-  uint32_t pair_buf[9];
-  uint32_t buf_a[2];
-  uint32_t buf_b[2];
-  uint8_t buf_a2[8];
-  uint8_t buf_b2[4];
-  uint8_t scratch[8];
+  uintptr_t sp;
   int vtbl_off_0x18;
-
-  sub_obj_a = menu_item_register((int)obj);
-  sub_obj_b = menu_item_register((int)obj);
-
-  /* Virtual call: entry[5] on sub_obj_a, fills buf_a */
-  (((vtbl_entry *)(*(int *)(sub_obj_a + 0xc)))[5].fn)
-    (buf_a, ((vtbl_entry *)(*(int *)(sub_obj_a + 0xc)))[5].adj + sub_obj_a);
-
-  /* Virtual call: entry[5] on sub_obj_b, fills buf_b */
-  (((vtbl_entry *)(*(int *)(sub_obj_b + 0xc)))[5].fn)
-    (buf_b, ((vtbl_entry *)(*(int *)(sub_obj_b + 0xc)))[5].adj + sub_obj_b);
-
+  uint8_t scratch [8];
+  uint32_t buf_a [2];
+  uint32_t buf_b [2];
+  uint8_t buf_a2 [8];
+  uint8_t buf_b2 [4];
+  uint32_t pair_buf [9];
+  
+  iVar3 = menu_item_register((int)obj);
+  iVar4 = menu_item_register((int)obj);
+  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
+            (buf_a,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
+  (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
+            (buf_b,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   vtbl_off_0x18 = 0x18;
-
-  /* Virtual call: entry[3] on sub_obj_a, fills buf_a2 */
-  (((vtbl_entry *)(*(int *)(sub_obj_a + 0xc)))[3].fn)
-    (buf_a2, ((vtbl_entry *)(*(int *)(sub_obj_a + 0xc)))[3].adj + sub_obj_a);
-
-  /* Virtual call: entry[3] on sub_obj_b, fills buf_b2 */
-  vtbl_ptr = (short *)(*(int *)(sub_obj_b + 0xc) + vtbl_off_0x18);
-  (**(code **)(vtbl_ptr + 2))(buf_b2, *vtbl_ptr + sub_obj_b);
-
-  word_a = return_first_word_1045c514(buf_b);
-  word_b = return_first_word_1045c514(buf_a);
+  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
+            (buf_a2,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
+  vtbl_ptr = (short *)(*(int *)(iVar4 + 0xc) + vtbl_off_0x18);
+  (**(code **)(vtbl_ptr + 2))(buf_b2,*vtbl_ptr + iVar4);
+  iVar5 = return_first_word_1045c514(buf_b);
+  iVar6 = return_first_word_1045c514(buf_a);
   second_word = get_second_word_of_struct(buf_a2);
-  alloc_two_word_pair_1045bc2e(pair_buf + 1, (0x260 - word_a) - word_b, second_word);
-
-  word_a = return_first_word_1045c514(buf_b);
+  alloc_two_word_pair_1045bc2e(pair_buf + 1,(0x260 - iVar5) - iVar6,second_word);
+  iVar5 = return_first_word_1045c514(buf_b);
   second_word = get_second_word_of_struct(buf_b2);
-  alloc_two_word_pair_1045bc2e(pair_buf + 3, 0x260 - word_a, second_word);
-
-  /* Copy pair_buf[0..1] into scratch, dispatch via entry[2] on sub_obj_a */
-  sub_obj_a = *(int *)(sub_obj_a + 0xc);
-  vtbl_adj = *(short *)(sub_obj_a + 0x10);
-  copy_idx = 8;
+  alloc_two_word_pair_1045bc2e(pair_buf + 3,0x260 - iVar5,second_word);
+  iVar6 = *(int *)(iVar3 + 0xc);
+  sVar1 = *(short *)(iVar6 + 0x10);
+  iVar5 = 8;
   do {
-    copy_idx -= 4;
-    *(uint32_t *)(scratch + copy_idx) = *(uint32_t *)((int)pair_buf + copy_idx);
+    copy_idx = iVar5 + -4;
+    *(uint32_t *)(scratch + iVar5 + -4) = *(uint32_t *)((int)pair_buf + iVar5);
+    iVar5 = copy_idx;
   } while (copy_idx != 0);
-  (((vtbl_entry *)(sub_obj_a))[2].fn)(sub_obj_a + vtbl_adj, scratch);
-  free_heap_block_if_flagged_1045bc54(scratch, 2);
-
-  /* Copy pair_buf[2..3] into scratch, dispatch via entry[2] on sub_obj_b */
-  sub_obj_b = *(int *)(sub_obj_b + 0xc);
-  vtbl_adj = *(short *)(sub_obj_b + 0x10);
-  copy_idx = 8;
+  (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + sVar1,scratch);
+  free_heap_block_if_flagged_1045bc54(scratch,2);
+  iVar6 = *(int *)(iVar4 + 0xc);
+  sVar1 = *(short *)(iVar6 + 0x10);
+  iVar5 = 8;
   do {
-    copy_idx -= 4;
-    *(uint32_t *)(scratch + copy_idx) = *(uint32_t *)((int)pair_buf + copy_idx + 8);
-  } while (copy_idx != 0);
-  (((vtbl_entry *)(sub_obj_b))[2].fn)(sub_obj_b + vtbl_adj, scratch);
-  free_heap_block_if_flagged_1045bc54(scratch, 2);
-
-  /* Cleanup: free all allocated buffers */
-  free_heap_block_if_flagged_1045bc54(pair_buf + 3, 2);
-  free_heap_block_if_flagged_1045bc54(pair_buf + 1, 2);
-  free_heap_block_if_flagged_1045bc54(buf_b2, 2);
-  free_heap_block_if_flagged_1045bc54(buf_a2, 2);
-  free_heap_if_flagged_1045c402(buf_b, 2);
-  free_heap_if_flagged_1045c402(buf_a, 2);
+    iVar3 = iVar5 + -4;
+    *(uint32_t *)(scratch + iVar5 + -4) = *(uint32_t *)((int)pair_buf + iVar5 + 8);
+    iVar5 = iVar3;
+  } while (iVar3 != 0);
+  (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,scratch);
+  free_heap_block_if_flagged_1045bc54(scratch,2);
+  free_heap_block_if_flagged_1045bc54(pair_buf + 3,2);
+  free_heap_block_if_flagged_1045bc54(pair_buf + 1,2);
+  free_heap_block_if_flagged_1045bc54(buf_b2,2);
+  free_heap_block_if_flagged_1045bc54(buf_a2,2);
+  free_heap_if_flagged_1045c402(buf_b,2);
+  free_heap_if_flagged_1045c402(buf_a,2);
+  return;
 }

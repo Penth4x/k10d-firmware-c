@@ -40,18 +40,12 @@ cls_105b41d0 * construct_event_handler_list(cls_105b41d0 *existing_obj)
   table_offset = 0;
   do {
     entry_ptr = handler_table + table_offset;
-    /* vtable dispatch: entry[2] at vtable+0x10, adj is signed 16-bit this-adjustment */
-    {
-      vtbl_entry *vt = (vtbl_entry *)(*(int *)(entry_ptr + 8));
-      vt[2].fn(vt[2].adj + entry_ptr, handler_index);
-    }
-    write_field_at_offset_c(obj, entry_ptr);
+    (((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].fn)(((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].adj + entry_ptr,handler_index);
+    write_field_at_offset_c(obj,entry_ptr);
     entry_ptr = handler_table + table_offset + 0xc;
-    {
-      vtbl_entry *vt = (vtbl_entry *)(*(int *)(entry_ptr + 8));
-      vt[2].fn(vt[2].adj + entry_ptr, handler_index + 1);
-    }
-    write_field_at_offset_c(obj, entry_ptr);
+    (((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].fn)
+              (((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].adj + entry_ptr,handler_index + 1);
+    write_field_at_offset_c(obj,entry_ptr);
     handler_index = handler_index + 2;
     table_offset = table_offset + 0x18;
     remaining = remaining + -1;

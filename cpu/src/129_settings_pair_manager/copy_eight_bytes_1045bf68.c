@@ -16,7 +16,7 @@ void copy_eight_bytes_1045bf68(uint32_t *dest,uint32_t *src)
   byte_off = 8;
   do {
     byte_off = byte_off + -4;
-    dest[byte_off >> 2] = src[byte_off >> 2];
+    *(uint32_t *)(byte_off + (int)dest) = *(uint32_t *)(byte_off + (int)src);
   } while (byte_off != 0);
   return;
 }

@@ -6,42 +6,31 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_on_four_object_arrays(int obj_array)
+void invoke_virtual_slot_on_four_object_arrays(int param_1)
 
 {
-  int **obj_ptrs = (int **)obj_array;
-  int block_word_off;
-  int blocks_left;
+  int *obj_ptrs;
+  int iVar2;
+  int iVar3;
   int obj;
-  vtbl_entry *vtbl;
-  int adj;
-
-  blocks_left = 3;
-  block_word_off = 0;
+  
+  iVar3 = 3;
+  iVar2 = 0;
   do {
-    obj = (int)obj_ptrs[block_word_off + 0];
-    vtbl = (vtbl_entry *)(*(int *)obj);
-    adj = (int)(short)vtbl[6].adj;
-    vtbl[6].fn(obj + adj);
-
-    obj = (int)obj_ptrs[block_word_off + 1];
-    vtbl = (vtbl_entry *)(*(int *)obj);
-    adj = (int)(short)vtbl[6].adj;
-    vtbl[6].fn(obj + adj);
-
-    obj = (int)obj_ptrs[block_word_off + 2];
-    vtbl = (vtbl_entry *)(*(int *)obj);
-    adj = (int)(short)vtbl[6].adj;
-    vtbl[6].fn(obj + adj);
-
-    obj = (int)obj_ptrs[block_word_off + 3];
-    vtbl = (vtbl_entry *)(*(int *)obj);
-    adj = (int)(short)vtbl[6].adj;
-    block_word_off = block_word_off + 4;
-    vtbl[6].fn(obj + adj);
-
-    blocks_left = blocks_left + -1;
-  } while (-1 < blocks_left);
+    obj = **(int **)(param_1 + iVar2);
+    (((vtbl_entry*)(obj))[6].fn)((int)*(int **)(param_1 + iVar2) + (int)((vtbl_entry*)(obj))[6].adj);
+    obj_ptrs = *(int **)(param_1 + iVar2 + 4);
+    obj = *obj_ptrs;
+    (((vtbl_entry*)(obj))[6].fn)((int)obj_ptrs + (int)((vtbl_entry*)(obj))[6].adj);
+    obj_ptrs = *(int **)(param_1 + iVar2 + 8);
+    obj = *obj_ptrs;
+    (((vtbl_entry*)(obj))[6].fn)((int)obj_ptrs + (int)((vtbl_entry*)(obj))[6].adj);
+    obj_ptrs = *(int **)(param_1 + iVar2 + 0xc);
+    obj = *obj_ptrs;
+    iVar2 = iVar2 + 0x10;
+    (((vtbl_entry*)(obj))[6].fn)((int)obj_ptrs + (int)((vtbl_entry*)(obj))[6].adj);
+    iVar3 = iVar3 + -1;
+  } while (-1 < iVar3);
   invoke_virtual_slot_9_1036c3f8();
   return;
 }

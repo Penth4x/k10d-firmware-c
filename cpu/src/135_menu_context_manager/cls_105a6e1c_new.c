@@ -11,27 +11,26 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b5264 * cls_105a6e1c_new(cls_105a6e1c *this_ptr)
+cls_105b5264 * cls_105a6e1c_new(cls_105a6e1c *obj)
 
 {
-  uint8_t *data_base;
-  int remaining_words;
+  int byte_off;
+  int iter;
 
-  if ((this_ptr != (cls_105a6e1c *)0x0) ||
-     (this_ptr = (cls_105a6e1c *)heap_alloc((void *)0x14), this_ptr != (cls_105a6e1c *)0x0)) {
-    cls_105b5264_new((cls_105b5264 *)this_ptr);
-    ((cls_105b5264 *)this_ptr)->field_0x0 = (uintptr_t)(&DAT_105a6e1c/*ROM*/);
-    /* zero the 16 data bytes at offsets 4..19 (4 words after the vtable pointer) */
-    data_base = (uint8_t *)((int)this_ptr + 4);
-    remaining_words = 3;
+  if ((obj != (cls_105a6e1c *)0x0) ||
+     (obj = (cls_105a6e1c *)heap_alloc((void *)0x14), obj != (cls_105a6e1c *)0x0)) {
+    cls_105b5264_new((cls_105b5264 *)obj);
+    ((cls_105b5264 *)obj)->field_0x0 = (uintptr_t)(&DAT_105a6e1c/*ROM*/);
+    byte_off = 0;
+    iter = 3;
     do {
-      data_base[0] = 0;
-      data_base[1] = 0;
-      data_base[2] = 0;
-      data_base[3] = 0;
-      remaining_words = remaining_words + -1;
-      data_base = data_base + 4;
-    } while (-1 < remaining_words);
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj + 1))->field_0x0 + byte_off) = 0;
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj + 1))->field_0x0 + byte_off + 1) = 0;
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj + 1))->field_0x0 + byte_off + 2) = 0;
+      *(uint8_t *)((int)&((cls_105b5264 *)(obj + 1))->field_0x0 + byte_off + 3) = 0;
+      iter = iter + -1;
+      byte_off = byte_off + 4;
+    } while (-1 < iter);
   }
-  return (cls_105b5264 *)this_ptr;
+  return (cls_105b5264 *)obj;
 }

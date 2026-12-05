@@ -21,32 +21,34 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
 {
   uint16_t lookup_half;
   uint8_t overlay_code;
-  int status_code;
+  int iVar3;
   uint coord_a;
   uint coord_b;
   uint pair_word0;
   uint32_t pair_word1;
   uint32_t *pair_ptr;
-  int loop_idx;
-  int loop_prev;
-  uint8_t scratch_buf[8];
-  uint32_t pair_buf[3];
-  uint8_t copy_dst[16];
-
-  status_code = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);
-  if (status_code == 0) {
+  int iVar9;
+  uintptr_t sp;
+  uint8_t *scratch_buf;
+  uint8_t auStack_44 [8];
+  uint32_t pair_buf [3];
+  uint8_t copy_dst [16];
+  
+  scratch_buf = auStack_44;
+  iVar3 = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);
+  if (iVar3 == 0) {
     overlay_code = 1;
   }
-  else if (status_code == 1) {
+  else if (iVar3 == 1) {
     overlay_code = 5;
   }
-  else if (status_code == 2) {
+  else if (iVar3 == 2) {
     overlay_code = 10;
   }
-  else if (status_code == 3) {
+  else if (iVar3 == 3) {
     overlay_code = 0xd;
   }
-  else if (status_code == 4) {
+  else if (iVar3 == 4) {
     overlay_code = 0x10;
   }
   else {
@@ -56,14 +58,14 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   pair_ptr = pair_buf + 1;
   alloc_two_word_pair_1045c3dc(pair_ptr, 0, 0);
   if ((iRam80015b08 == 2) && (cRam80015d00 != '\0')) {
-    copy_two_words_from_param2((int)copy_dst, -0x7ffea510);
-    loop_idx = 8;
+    copy_two_words_from_param2((int)copy_dst,-0x7ffea510);
+    iVar3 = 8;
     do {
-      loop_prev = loop_idx - 4;
-      *(uint32_t *)((int)pair_buf + loop_idx) = *(uint32_t *)((int)pair_buf + loop_idx + 8);
-      loop_idx = loop_prev;
-    } while (loop_prev != 0);
-    free_heap_if_flagged_1045c402(copy_dst, 2);
+      iVar9 = iVar3 + -4;
+      *(uint32_t *)((int)pair_buf + iVar3) = *(uint32_t *)((int)pair_buf + iVar3 + 8);
+      iVar3 = iVar9;
+    } while (iVar9 != 0);
+    free_heap_if_flagged_1045c402(copy_dst,2);
     if (DAT_800043a0/*SDRAM*/ == '\0') {
       pair_buf[0] = 5;
     }
@@ -77,18 +79,17 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
     lookup_half = *(uint16_t *)((uint)*(uint8_t *)((int)obj + 0x2b0) * 2 + 0x10557b14/*ROM*/);
     *(uint16_t *)(scratch_buf + 2) = (uint16_t)pair_word1;
     *(uint16_t *)(scratch_buf + 6) = lookup_half;
-    dispatch_six_param_object_ops((void *)&obj->field_0x3c, coord_a & 0xffff, coord_b & 0xffff,
-                                  pair_word0 & 0xffff,
-                                  *(uint16_t *)(scratch_buf + 2), *(uint16_t *)(scratch_buf + 6));
-    transform_and_store_value((void *)&obj->field_0x3c, pair_buf[0]);
+    dispatch_six_param_object_ops((void *)((int)obj + 0x3c),coord_a & 0xffff,coord_b & 0xffff,pair_word0 & 0xffff,
+                 *(uint16_t *)(scratch_buf + 2),*(uint16_t *)(scratch_buf + 6));
+    transform_and_store_value((void *)((int)obj + 0x3c),pair_buf[0]);
   }
   else {
-    loop_idx = 8;
+    iVar3 = 8;
     do {
-      loop_prev = loop_idx - 4;
-      *(uint32_t *)((int)pair_buf + loop_idx) = *(uint32_t *)(loop_idx - 0x7ffe7fac);
-      loop_idx = loop_prev;
-    } while (loop_prev != 0);
+      iVar9 = iVar3 + -4;
+      *(uint32_t *)((int)pair_buf + iVar3) = *(uint32_t *)(iVar3 + -0x7ffe7fac);
+      iVar3 = iVar9;
+    } while (iVar9 != 0);
     coord_a = return_first_word_1045c514(pair_ptr);
     *(uint32_t *)((int)obj + 0x74) = coord_a >> 1;
     coord_a = read_struct_field_at_offset_4(pair_ptr);

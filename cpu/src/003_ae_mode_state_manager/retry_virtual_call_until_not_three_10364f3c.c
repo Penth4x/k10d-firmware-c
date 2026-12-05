@@ -11,14 +11,17 @@ int retry_virtual_call_until_not_three_10364f3c(cls_10559218 *obj, int arg2, int
 {
   int handler_result;
   int retry_count;
-  uint32_t mode_id_slot;
-
+  uintptr_t sp;
+  int *mode_id_slot;
+  uint8_t local_24 [4];
+  
+  mode_id_slot = (int *)local_24;
   retry_count = 0;
   do {
-    vtbl_entry *entry = (vtbl_entry *)(*(int *)(vtbl_base + 0x14)) + 2;
-    entry->fn(entry->adj + vtbl_base);
-    mode_id_slot = mode_id;
-    handler_result = call_handler_with_two_args(obj, arg2, arg3, vtbl_base, mode_id_slot);
+    (((vtbl_entry*)(*(int *)(vtbl_base + 0x14)))[2].fn)
+              (((vtbl_entry*)(*(int *)(vtbl_base + 0x14)))[2].adj + vtbl_base);
+    *mode_id_slot = mode_id;
+    handler_result = call_handler_with_two_args(obj,arg2,arg3,vtbl_base,*mode_id_slot);
     if (handler_result != 3) break;
     retry_count++;
   } while (retry_count < 5);

@@ -25,31 +25,30 @@ void write_four_values_and_interval(cls_10557ba8 *obj)
   uint val_a;
   uint val_b;
   uint val_c;
-  uint val_d;
-  uint32_t interval;
-  uint8_t pair_buf[8];
-  uint8_t *pair_ptr;
-
-  pair_ptr = pair_buf;
-  /* BUG (B-3): original passes (int)(obj - 0x10) as 1st arg, not a local address */
-  copy_two_words_from_param2((int)pair_ptr, -0x7ffea510);
+  uint32_t uVar4;
+  uintptr_t sp;
+  uint8_t *puVar5;
+  uint8_t auStack_38 [8];
+  uint32_t uStack_1c;
+  uint32_t pair_ptr [4];
+  
+  puVar5 = auStack_38;
+  copy_two_words_from_param2((int)pair_ptr,-0x7ffea510);
   if (DAT_800043a0/*SDRAM*/ == '\0') {
-    interval = 5;
+    uStack_1c = 5;
   }
   else {
-    interval = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
+    uStack_1c = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
   }
   val_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
   val_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-  val_c = return_first_word_1045c514((uint32_t *)pair_ptr);
-  val_d = read_struct_field_at_offset_4((void *)pair_ptr);
-  *(uint16_t *)(pair_ptr + 2) = (uint16_t)val_d;
-  *(uint16_t *)(pair_ptr + 6) = 100;
-  dispatch_six_param_object_ops(&obj->field_0x3c, val_a & 0xffff, val_b & 0xffff,
-                                val_c & 0xffff, *(uint16_t *)(pair_ptr + 2),
-                                *(uint16_t *)(pair_ptr + 6));
-  transform_and_store_value(&obj->field_0x3c, interval);
-  /* BUG (B-3): original passes obj (param_1) as 1st arg, not the local buffer */
-  free_heap_if_flagged_1045c402(pair_ptr, 2);
+  val_c = return_first_word_1045c514(pair_ptr);
+  uVar4 = read_struct_field_at_offset_4(pair_ptr);
+  *(short *)(puVar5 + 2) = (short)uVar4;
+  *(uint16_t *)(puVar5 + 6) = 100;
+  dispatch_six_param_object_ops((void *)((int)obj + 0x3c),val_a & 0xffff,val_b & 0xffff,val_c & 0xffff,
+               *(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6));
+  transform_and_store_value((void *)((int)obj + 0x3c),uStack_1c);
+  free_heap_if_flagged_1045c402(pair_ptr,2);
   return;
 }

@@ -10,19 +10,18 @@
 
 void dispatch_event_by_type_and_code_103730b0(cls_105584bc *obj, int *event)
 {
-  int event_type;
+  int iVar1;
   uint event_code;
   uint32_t global_offset;
-  int field_offset;
-
-  event_type = *event;
-  if (event_type == 1) {
+  
+  iVar1 = *event;
+  if (iVar1 == 1) {
     return;
   }
-  if (event_type == 2) {
+  if (iVar1 == 2) {
     return;
   }
-  if (event_type == 4) {
+  if (iVar1 == 4) {
     event_code = event[1];
     global_offset = _DAT_105bb5f4/*ROM*/;
     if (event_code != 7) {
@@ -35,8 +34,8 @@ void dispatch_event_by_type_and_code_103730b0(cls_105584bc *obj, int *event)
         if (event_code == 0xc) {
           invoke_callback_at_8000439c();
           obj->field_0x14 = 1;
-          field_offset = 0x15;
-          goto store_field;
+          iVar1 = 0x15;
+          goto LAB_1037316a;
         }
         if (event_code != 0x29) {
           return;
@@ -49,25 +48,25 @@ void dispatch_event_by_type_and_code_103730b0(cls_105584bc *obj, int *event)
     forward_param_to_global_offset(obj, global_offset);
   }
   else {
-    if (event_type == 5) {
+    if (iVar1 == 5) {
       if (event[1] == 0xe) {
-        field_offset = 0x1d;
+        iVar1 = 0x1d;
       }
       else {
         if (event[1] != 0xd) {
           return;
         }
-        field_offset = 0x1e;
+        iVar1 = 0x1e;
       }
     }
     else {
-      if (event_type != 6) {
+      if (iVar1 != 6) {
         return;
       }
-      field_offset = 0x28;
+      iVar1 = 0x28;
     }
-store_field:
-    ((uint8_t *)obj)[field_offset] = 1;
+LAB_1037316a:
+    *(uint8_t *)((int)&obj->field_0x0 + iVar1) = 1;
   }
   return;
 }

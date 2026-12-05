@@ -19,21 +19,12 @@ bool call_virtual_method_on_param1(int param_1)
 
 {
   int retry_result;
-  int target_obj;
-  int vtable_ptr;
-  int vtbl_adj;
-  int vtbl_fn;
-
-  retry_result = retry_virtual_call_with_timeout_10373b24(
-      param_1, 0, (void *)0x80018058, *(int *)(param_1 + 0x38), 0, 0);
-
+  int iVar2;
+  
+  retry_result = retry_virtual_call_with_timeout_10373b24((int)(param_1),(uint32_t)(0),(void *)(0x80018058/*SDRAM*/),(int)(*(int *)(param_1 + 0x38)),(int)(0),(int)(0));
   if (retry_result != 1) {
-    target_obj = *(int *)(param_1 + 0x38);
-    vtable_ptr = *(int *)(target_obj + 0x14);
-    /* vtable entry[2]: adj at +0x10 (signed 16-bit), fn at +0x14 */
-    vtbl_adj = (int)(short)*(uint16_t *)(vtable_ptr + 0x10);
-    vtbl_fn  = *(int *)(vtable_ptr + 0x14);
-    ((void (*)(int))vtbl_fn)(target_obj + vtbl_adj);
+    iVar2 = *(int *)(*(int *)(param_1 + 0x38) + 0x14);
+    (((vtbl_entry*)(iVar2))[2].fn)(*(int *)(param_1 + 0x38) + (int)((vtbl_entry*)(iVar2))[2].adj);
   }
 
   return retry_result == 1;

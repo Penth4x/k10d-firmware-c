@@ -9,12 +9,13 @@
 void copy_four_words_from_source_1045bfe8(uint32_t *dest, uint32_t *src)
 {
   int idx;
-  int next_idx;
-
-  idx = 2;
+  int iVar2;
+  
+  iVar2 = 8;
   do {
-    next_idx = idx - 1;
-    dest[next_idx] = src[idx + 1];
-    idx = next_idx;
-  } while (next_idx != 0);
+    idx = iVar2 + -4;
+    *(uint32_t *)(idx + (int)dest) = *(uint32_t *)((int)src + iVar2 + 4);
+    iVar2 = idx;
+  } while (idx != 0);
+  return;
 }

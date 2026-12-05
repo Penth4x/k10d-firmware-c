@@ -23,10 +23,10 @@ uint32_t read_and_ack_irq_status_104fafea(cls_105d4190 *obj)
   uint first_status;
   uint second_status;
   uint32_t dispatch_result;
-
-  first_status = read_mmio_status_bits_10452a56(obj->field_0x108);
-  write_masked_value_to_400403f6(obj->field_0x108, first_status);
-  second_status = read_mmio_status_bits_10452a44(obj->field_0x108);
+  
+  first_status = read_mmio_status_bits_10452a56(*(uint32_t *)((int)obj + 0x108));
+  write_masked_value_to_400403f6(*(uint32_t *)((int)obj + 0x108),first_status);
+  second_status = read_mmio_status_bits_10452a44(*(uint32_t *)((int)obj + 0x108));
   first_status = first_status & second_status & 0xffff;
   if (first_status == 0) {
     dispatch_result = 0;

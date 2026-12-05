@@ -16,32 +16,33 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 
-int send_or_create_mailbox_message(int *mailbox_id_out, int mailbox_id, uint16_t code_hi, uint16_t code_lo)
+int send_or_create_mailbox_message(int *mailbox_id_ptr,int mailbox_id,uint16_t code_hi,uint16_t code_lo)
 
 {
   struct {
-    uint32_t packed_code;
-    uint32_t zero;
+    uint16_t packed_code;
+    uint16_t uStack_a;
+    uint32_t uStack_8;
   } frame;
-  int trap_ret;
-  int ret;
-
-  frame.zero = 0;
-  frame.packed_code = ((uint32_t)code_hi << 16) | code_lo;
-  *mailbox_id_out = mailbox_id;
+  int syscall_ret;
+  int result;
+  uintptr_t sp;
+  frame.uStack_8 = 0;
+  *(uint32_t *)&frame.packed_code = CONCAT22(code_hi,code_lo);
+  *mailbox_id_ptr = mailbox_id;
   if (mailbox_id == 0) {
-    trap_ret = __trap_allocate_free_task_slot(&frame.packed_code);
-    if (0 < trap_ret) {
-      *mailbox_id_out = trap_ret;
-      return trap_ret;
+    syscall_ret = __trap_allocate_free_task_slot(&frame.packed_code);
+    if (0 < syscall_ret) {
+      *mailbox_id_ptr = syscall_ret;
+      return syscall_ret;
     }
   }
   else {
-    trap_ret = __trap_validate_and_store_task_param((int)(short)mailbox_id, &frame.packed_code);
+    syscall_ret = __trap_validate_and_store_task_param((int)(short)mailbox_id,&frame.packed_code);
   }
-  ret = 0;
-  if (trap_ret != 0) {
-    ret = -3;
+  result = 0;
+  if (syscall_ret != 0) {
+    result = -3;
   }
-  return ret;
+  return result;
 }

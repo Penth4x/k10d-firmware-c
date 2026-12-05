@@ -19,30 +19,21 @@
 void dispatch_virtual_call_on_pair(int menu_base, int flag_zero, int flag_one)
 
 {
-  int obj_first;
+  int iVar1;
   int obj_second;
-  int vtbl;
-
-  obj_first  = menu_item_register(menu_base);
+  
+  iVar1 = menu_item_register(menu_base);
   obj_second = menu_item_register(menu_base);
 
   if (flag_zero == 0) {
-    vtbl = *(int *)(obj_first + 0xc);
-    (*(void (**)(int, int))(vtbl + 12))(
-        *(short *)(vtbl + 8) + obj_first, 0);
-    vtbl = *(int *)(obj_second + 0xc);
-    (*(void (**)(int, int))(vtbl + 12))(
-        *(short *)(vtbl + 8) + obj_second, 0);
+    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
+    (((vtbl_entry*)(*(int *)(obj_second + 0xc)))[1].fn)(*(short *)(*(int *)(obj_second + 0xc) + 8) + obj_second,0);
   }
   else if (flag_one == 0) {
-    vtbl = *(int *)(obj_first + 0xc);
-    (*(void (**)(int, int))(vtbl + 12))(
-        *(short *)(vtbl + 8) + obj_first, 1);
+    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
   }
   else {
-    vtbl = *(int *)(obj_second + 0xc);
-    (*(void (**)(int))(vtbl + 12))(
-        *(short *)(vtbl + 8) + obj_second);
+    (((vtbl_entry*)(*(int *)(obj_second + 0xc)))[1].fn)(*(short *)(*(int *)(obj_second + 0xc) + 8) + obj_second);
   }
   return;
 }

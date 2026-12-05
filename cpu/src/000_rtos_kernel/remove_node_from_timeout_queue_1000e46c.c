@@ -25,7 +25,7 @@ uint32_t remove_node_from_timeout_queue_1000e46c(int node_index)
       result = E_NOEXS;
     }
     else {
-      if (prev_ptr != node_addr + -0x1c) {
+      if (*(int *)(node_addr + -0x1c) != node_addr + -0x1c) {
         insert_into_timeout_queue_10011644((int *)(node_addr + -0x1c));
       }
       *(uint32_t *)(DAT_10011cf4/*ROM*/ + node_byte_offset + -0x1c) = 0;
