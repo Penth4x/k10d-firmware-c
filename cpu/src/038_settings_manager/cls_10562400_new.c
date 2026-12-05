@@ -31,13 +31,13 @@ uint32_t * cls_10562400_new(uint32_t *param_1)
     param_1[0x26] = 0x10562650/*ROM*/;
     param_1[0xb07] = 0x10562698/*ROM*/;
     param_1[0xb09] = 0x105626b0/*ROM*/;
-    uVar1 = call_single_helper_and_return(__frv_reg_unset(4));
+    uVar1 = call_single_helper_and_return((void *)(__frv_reg_unset(4)));
     param_1[0xb0a] = uVar1;
-    uVar1 = call_single_helper_and_return(__frv_reg_unset(4));
+    uVar1 = call_single_helper_and_return((void *)(__frv_reg_unset(4)));
     param_1[0xb0b] = uVar1;
-    uVar1 = call_single_helper_and_return(__frv_reg_unset(4));
+    uVar1 = call_single_helper_and_return((void *)(__frv_reg_unset(4)));
     param_1[0xb0c] = uVar1;
-    uVar1 = call_single_helper_and_return(__frv_reg_unset(4));
+    uVar1 = call_single_helper_and_return((void *)(__frv_reg_unset(4)));
     param_1[0xb0d] = uVar1;
     *(uint8_t *)(param_1 + 0xb0e) = 0;
     param_1[0xb0f] = 0;

@@ -57,6 +57,6 @@ int * dispatch_state_transition_1037354a(int *param_1)
     }
   }
   uVar2 = get_or_create_singleton_object_1036c796();
-  piVar3 = (int *)read_array_element_bounded(uVar2,2);
+  piVar3 = (int *)read_array_element_bounded((uint32_t *)(uVar2),2);
   return piVar3;
 }

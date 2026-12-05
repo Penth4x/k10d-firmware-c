@@ -142,7 +142,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
     *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
     type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495d1a(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495d1a(desc,(uint16_t)__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     result = (void *)ctor_ret;
     break;
   case 9:

@@ -21,7 +21,7 @@ void decrement_or_init_counter(int param_1,void *param_2)
     }
   }
   else {
-    uVar1 = divide_result_by_field_0x30(param_1,param_2,__frv_reg_unset(6),__frv_reg_unset(7));
+    uVar1 = divide_result_by_field_0x30(param_1,param_2,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
     *(uint *)(param_1 + 0x34) = uVar1;
     *(uint8_t *)(param_1 + 0x18) = 1;
     *(uint32_t *)(param_1 + 0x1c) = 3;

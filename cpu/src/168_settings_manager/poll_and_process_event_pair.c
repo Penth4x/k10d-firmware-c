@@ -51,7 +51,7 @@ void poll_and_process_event_pair(int param_1,ushort *param_2,ushort *param_3)
       iVar4 = *piVar2;
       (((vtbl_entry*)(iVar4))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar4))[2].adj,0x1000d);
     }
-    forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,__frv_reg_unset(6));
+    forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,(void *)(__frv_reg_unset(6)));
     if ((auStack_c[0] <= *param_2) && (auStack_c[1] <= param_2[1])) break;
     cls_105b572c_delete(&cStack_37c,2);
     if ((iVar3 != 1) || (*(char *)(param_1 + 0x44) != '\0')) {
@@ -62,7 +62,7 @@ LAB_1047c25c:
           auStack_c[0] = *param_2;
           auStack_c[1] = param_2[1];
         }
-        forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x2,__frv_reg_unset(6));
+        forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x2,(void *)(__frv_reg_unset(6)));
         iVar3 = 1;
         while( true ) {
           cls_105b572c_new(&cStack_1c4);
@@ -75,7 +75,7 @@ LAB_1047c25c:
             iVar4 = *piVar2;
             (((vtbl_entry*)(iVar4))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar4))[2].adj,0x1000d);
           }
-          forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x2,__frv_reg_unset(6));
+          forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x2,(void *)(__frv_reg_unset(6)));
           if ((*param_2 == auStack_c[0]) && (param_2[1] == auStack_c[1])) break;
           cls_105b572c_delete(&cStack_1c4,2);
           if (iVar3 != 1) {

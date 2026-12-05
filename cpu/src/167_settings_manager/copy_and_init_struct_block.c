@@ -72,7 +72,7 @@ void copy_and_init_struct_block(int param_1)
       uStack_18 = check_setting_0x3d_is_zero((uint32_t)get_or_init_sram_object_10483206());
       uStack_14 = 0;
       uStack_16 = 0;
-      iVar3 = call_helper_with_field_0x1c(*(int *)(param_1 + 0x50),__frv_reg_unset(5));
+      iVar3 = call_helper_with_field_0x1c(*(int *)(param_1 + 0x50),(char *)(__frv_reg_unset(5)));
       *(int *)(iVar1 + 0x10) = iVar3;
       *(bool *)(iVar1 + 0xc) = iVar3 != 0;
       uVar2 = get_or_init_sram_object_10483206();

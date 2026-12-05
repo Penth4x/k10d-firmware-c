@@ -87,7 +87,7 @@ void step_clamped_index_and_notify(void *param_1,int param_2,uint param_3)
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   }
   else {
-    pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),(uint)*(byte *)((int)param_1 + 0x5b),__frv_reg_unset(6),__frv_reg_unset(7));
+    pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),(uint)*(byte *)((int)param_1 + 0x5b),(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     pvVar4 = (void *)menu_item_register(iVar1);
     glyph_draw(pvVar4,pbVar3);
     iVar5 = menu_item_register(iVar1);

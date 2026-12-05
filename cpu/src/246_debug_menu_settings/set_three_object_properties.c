@@ -31,17 +31,17 @@ void set_three_object_properties(uint32_t param_1,char *param_2,void *param_3,ch
   
   cls_105bb0b8_new(&cStack_68);
   initialize_pointer_pair_struct_104de052(&cStack_68,param_2);
-  uVar1 = return_r4_passthrough_104d800e((return)param_1);
+  uVar1 = return_r4_passthrough_104d800e((uint32_t)param_1);
   iVar2 = adjust_pointer_by_offset(uVar1,0);
   call_helper_with_offset_arg_104d7d02(iVar2,&cStack_68);
   cls_105bb0b8_new(&cStack_48);
   initialize_pointer_pair_struct_104de052(&cStack_48,param_3);
-  uVar1 = return_r4_passthrough_104d800e((return)param_1);
+  uVar1 = return_r4_passthrough_104d800e((uint32_t)param_1);
   iVar2 = adjust_pointer_by_offset(uVar1,0);
   call_helper_with_offset_arg_104d7d34(iVar2,&cStack_48);
   cls_105bb0b8_new(&cStack_28);
   initialize_pointer_pair_struct_104de052(&cStack_28,param_4);
-  uVar1 = return_r4_passthrough_104d800e((return)param_1);
+  uVar1 = return_r4_passthrough_104d800e((uint32_t)param_1);
   iVar2 = adjust_pointer_by_offset(uVar1,0);
   call_helper_with_offset_arg_104d7d66(iVar2,&cStack_28);
   reset_vtable_and_free_if_flagged_104ddfe6(&cStack_28,2);

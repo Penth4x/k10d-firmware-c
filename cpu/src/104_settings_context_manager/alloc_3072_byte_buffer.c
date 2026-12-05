@@ -24,7 +24,7 @@ int alloc_3072_byte_buffer(int param_1)
        as 0x100 elements of 0xc bytes, each zeroed by alloc_and_zero_struct_104278ce. Call it via
        the forwarder (not the callee directly) so the frame sequence matches stock. (0x100*0xc ==
        0xc00 == the heap_alloc size.) */
-    get_lens_fw_update_status(param_1, 0x100, 0xc, (code *)alloc_and_zero_struct_104278ce);
+    get_lens_fw_update_status((cls_105a2be0 *)(param_1),0x100,0xc,(code *)alloc_and_zero_struct_104278ce);
   }
   return param_1;
 }

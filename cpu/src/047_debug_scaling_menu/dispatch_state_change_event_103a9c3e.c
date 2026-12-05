@@ -64,7 +64,7 @@ void dispatch_state_change_event_103a9c3e(void *param_1)
     iVar7 = *(int *)((int)param_1 + 0x28);
     iVar2 = get_setting_by_mode_flag_104f0946(iVar7);
     uVar3 = get_setting_by_mode_index_104f0e20(iVar7,iVar2);
-    pbVar4 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),uVar3,__frv_reg_unset(6),__frv_reg_unset(7));
+    pbVar4 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),uVar3,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     pvVar5 = (void *)menu_item_register(iVar6);
     glyph_draw(pvVar5,pbVar4);
   }

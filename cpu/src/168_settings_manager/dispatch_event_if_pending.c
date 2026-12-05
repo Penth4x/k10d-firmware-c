@@ -23,7 +23,7 @@ uint32_t dispatch_event_if_pending(int param_1,uint16_t *param_2)
     uStack_18 = *param_2;
     uStack_16 = param_2[1];
     auStack_70[0] = 0;
-    call_helper_with_second_field_1047a608(*(int *)(param_1 + 0x54),__frv_reg_unset(5));
+    call_helper_with_second_field_1047a608(*(int *)(param_1 + 0x54),(short *)(__frv_reg_unset(5)));
     free_object_if_flag_set_1047a4c0(auStack_70,2);
   }
   return 0;

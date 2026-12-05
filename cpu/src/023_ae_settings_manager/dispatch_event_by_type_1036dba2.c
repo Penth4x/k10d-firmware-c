@@ -60,7 +60,7 @@ cls_10557ecc * dispatch_event_by_type_1036dba2(cls_10557ecc *param_1,int *param_
     if (iVar1 != 0x11) {
       if (iVar1 == 9) {
         uVar2 = get_or_create_singleton_object_1036c796();
-        pcVar3 = (cls_10557ecc *)read_array_element_bounded(uVar2,2);
+        pcVar3 = (cls_10557ecc *)read_array_element_bounded((uint32_t *)(uVar2),2);
         normalize_mode_index_and_notify((int)pcVar3);
         return pcVar3;
       }
@@ -109,6 +109,6 @@ cls_10557ecc * dispatch_event_by_type_1036dba2(cls_10557ecc *param_1,int *param_
   uVar2 = get_or_create_singleton_object_1036c796();
   uVar4 = 2;
 LAB_1036dcf0:
-  pcVar3 = (cls_10557ecc *)read_array_element_bounded(uVar2,uVar4);
+  pcVar3 = (cls_10557ecc *)read_array_element_bounded((uint32_t *)(uVar2),uVar4);
   return pcVar3;
 }

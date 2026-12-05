@@ -27,7 +27,7 @@ int call_helper_with_two_params_1046357e(int *param_1,void *param_2)
   uint8_t local_18 [4];
   
   piVar3 = (int *)local_18;
-  pvVar1 = (void *)return_r4_passthrough_10463a38((return)param_2);
+  pvVar1 = (void *)return_r4_passthrough_10463a38((uint32_t)param_2);
   iVar2 = add_offset_to_param_10463b5c((int)param_2);
   *piVar3 = iVar2;
   iVar2 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x49,pvVar1,*piVar3);

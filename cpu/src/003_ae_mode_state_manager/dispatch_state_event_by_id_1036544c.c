@@ -79,7 +79,7 @@ code_r0x103654f6:
     uVar3 = get_or_create_singleton_object_1036c796();
     uVar4 = 2;
 LAB_1036549e:
-    param_1 = (cls_105576e0 *)read_array_element_bounded(uVar3,uVar4);
+    param_1 = (cls_105576e0 *)read_array_element_bounded((uint32_t *)(uVar3),uVar4);
   }
   return param_1;
 }

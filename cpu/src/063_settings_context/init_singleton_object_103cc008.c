@@ -21,7 +21,7 @@ uint32_t init_singleton_object_103cc008(void)
 {
   if (_DAT_8001bf64/*SDRAM*/ == 0) {
     _DAT_8001bf64/*SDRAM*/ = 1;
-    cls_105959b0_new((cls_105959b0 *)0x8001bf3c/*SDRAM*/,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    cls_105959b0_new((cls_105959b0 *)0x8001bf3c/*SDRAM*/,__frv_reg_unset(5),(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     prepend_to_singly_linked_list((uint32_t *)(0x8000f678/*SDRAM*/));
   }
   return 0x8001bf3c/*SDRAM*/;

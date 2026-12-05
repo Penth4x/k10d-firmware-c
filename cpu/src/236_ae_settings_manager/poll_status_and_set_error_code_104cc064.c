@@ -44,7 +44,7 @@ LAB_104cc162:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    iVar2 = call_single_helper_104be79e(__frv_reg_unset(4),__frv_reg_unset(5),__frv_reg_unset(6));
+    iVar2 = call_single_helper_104be79e(__frv_reg_unset(4),(void *)(__frv_reg_unset(5)),__frv_reg_unset(6));
     if (iVar2 != 0) {
       uStack_c = 0;
       while( true ) {

@@ -34,7 +34,7 @@ void conditional_init_with_callback(void *param_1)
     iVar1 = get_value_from_object();
     uVar2 = add_offset_to_pointer_104d6862((uint32_t)return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1)));
     (*(code *)0x104d7b46/*ROM*/)(uVar2,&auStack_10[0],&auStack_10[1]);
-    call_subroutine_with_offset_args((int)param_1,__frv_reg_unset(5),__frv_reg_unset(6));
+    call_subroutine_with_offset_args((int)param_1,(uint16_t)__frv_reg_unset(5),(uint16_t)__frv_reg_unset(6));
   }
   return;
 }

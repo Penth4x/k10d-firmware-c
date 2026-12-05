@@ -30,7 +30,7 @@ void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)
     cls_105aadf4_delete((cls_105aadf4 *)&param_1->field_0x94,2);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(__frv_reg_unset(4),0x2,0x34,__frv_reg_unset(7));
+    lens_fw_update_teardown(__frv_reg_unset(4),0x2,0x34,(void *)(__frv_reg_unset(7)));
     cls_105a2b50_delete(&param_1->field_0x8,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->field_0x4,0);
     reset_vtable_and_free_if_flagged_10428264(param_1,0);

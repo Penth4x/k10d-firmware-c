@@ -23,7 +23,7 @@ void dispatch_event_flag_0x20000000(int param_1,uint param_2)
   while (param_2 != 0) {
     if ((param_2 & 0x20000000) != 0) {
       param_2 = param_2 & 0xdfffffff;
-      iVar1 = check_entry_condition_in_table(*(byte **)(param_1 + 0x34),__frv_reg_unset(5),__frv_reg_unset(6));
+      iVar1 = check_entry_condition_in_table(*(byte **)(param_1 + 0x34),(ushort)__frv_reg_unset(5),(short)__frv_reg_unset(6));
       if (iVar1 != 0) {
         iVar1 = **(int **)(param_1 + 0x48);
         (((vtbl_entry*)(iVar1))[4].fn)

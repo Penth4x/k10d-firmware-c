@@ -9,9 +9,8 @@
 void dispatch_on_first_char(uint32_t param_x0,uint32_t param_x1,uint32_t param_x2,uint32_t param_x3)
 
 {
-  char *param_x3;
   
-  if (*param_x3 == '\0') {
+  if (*(char *)param_x3 == '\0') {
     call_init_then_dispatch_two_params((uint32_t)param_x0, (uint32_t)param_x1);
   }
   else {

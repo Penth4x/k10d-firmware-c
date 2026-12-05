@@ -37,7 +37,7 @@ void dispatch_virtual_slot_two_103b6fe0(void *param_1)
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else {
-    pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,__frv_reg_unset(6),__frv_reg_unset(7));
+    pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     pvVar4 = (void *)menu_item_register(iVar5);
     glyph_draw(pvVar4,pbVar3);
     iVar1 = menu_item_register(iVar5);

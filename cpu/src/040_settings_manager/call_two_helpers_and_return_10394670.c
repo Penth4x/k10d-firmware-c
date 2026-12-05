@@ -18,6 +18,6 @@ uint32_t call_two_helpers_and_return_10394670(void)
 {
   uint32_t uVar1;
   
-  uVar1 = call_single_helper_1040a63a(get_or_create_sram_object_1040a240());
+  uVar1 = call_single_helper_1040a63a((void *)(get_or_create_sram_object_1040a240()));
   return uVar1;
 }

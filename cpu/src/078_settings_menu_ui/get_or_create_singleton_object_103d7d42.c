@@ -11,7 +11,7 @@ uint32_t get_or_create_singleton_object_103d7d42(void)
 {
   if (iRam8001c29c == 0) {
     iRam8001c29c = 1;
-    cls_1059656c_new((cls_1059656c *)0x8001c274/*SDRAM*/,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    cls_1059656c_new((cls_1059656c *)0x8001c274/*SDRAM*/,__frv_reg_unset(5),(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     prepend_to_singly_linked_list((void *)0x8000f808/*SDRAM*/);
   }
   return 0x8001c274/*SDRAM*/;

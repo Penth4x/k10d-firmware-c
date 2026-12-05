@@ -80,7 +80,7 @@ code_r0x10370400:
     uVar3 = get_or_create_singleton_object_1036c796();
     uVar4 = 2;
 LAB_103703a8:
-    param_1 = (cls_10557fec *)read_array_element_bounded(uVar3,uVar4);
+    param_1 = (cls_10557fec *)read_array_element_bounded((uint32_t *)(uVar3),uVar4);
   }
   return param_1;
 }

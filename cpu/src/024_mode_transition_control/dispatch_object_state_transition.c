@@ -42,6 +42,6 @@ cls_10557ecc * dispatch_object_state_transition(cls_10557ecc *param_1)
     uVar2 = get_or_create_singleton_object_1036c796();
     uVar4 = 1;
   }
-  pcVar3 = (cls_10557ecc *)read_array_element_bounded(uVar2,uVar4);
+  pcVar3 = (cls_10557ecc *)read_array_element_bounded((uint32_t *)(uVar2),uVar4);
   return pcVar3;
 }

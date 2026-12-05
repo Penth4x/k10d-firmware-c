@@ -28,14 +28,14 @@ uint32_t dispatch_virtual_method_on_param(int param_1)
   
   iVar1 = check_flag_bit2_in_struct((uint32_t)param_1);
   if (iVar1 != 0) {
-    uVar2 = return_r4_passthrough_104d800e((return)param_1);
+    uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
     pvVar3 = (void *)add_offset_by_flag(uVar2,1);
     clear_two_fields_at_offset_0x20(pvVar3);
     cls_105bb0b8_new(&cStack_28);
     iVar1 = (((vtbl_entry*)(*(int *)(param_1 + 0x2b18)))[12].fn)
                       (((vtbl_entry*)(*(int *)(param_1 + 0x2b18)))[12].adj + param_1,&cStack_28);
     if (iVar1 != 0) {
-      uVar2 = return_r4_passthrough_104d800e((return)param_1);
+      uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
       iVar1 = invoke_virtual_slot_six_104d6dc4(uVar2,&cStack_28);
       if (iVar1 != 0) {
         reset_vtable_and_free_if_flagged_104ddfe6(&cStack_28,2);

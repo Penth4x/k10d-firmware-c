@@ -9,6 +9,6 @@
 uint32_t call_subroutine_with_offset_5c_104b4ee4(int param_1,void *param_2)
 
 {
-  iterate_three_step_range(*(int *)(param_1 + 0x5c),param_2,__frv_reg_unset(6),__frv_reg_unset(7));
+  iterate_three_step_range(*(int *)(param_1 + 0x5c),param_2,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
   return 1;
 }

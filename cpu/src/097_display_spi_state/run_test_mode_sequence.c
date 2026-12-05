@@ -59,7 +59,7 @@ void run_test_mode_sequence(int param_1)
     iStack_18 = 1;
     do {
       iVar4 = 1;
-      invoke_virtual_method_on_object_10419b48(param_1, __frv_reg_unset(5));
+      invoke_virtual_method_on_object_10419b48(param_1,(uint16_t)__frv_reg_unset(5));
       check_kernel_call_success_10459fea(0xa);
       iStack_20 = 4;
       while( true ) {
