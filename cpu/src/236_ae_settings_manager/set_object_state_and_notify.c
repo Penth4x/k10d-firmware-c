@@ -37,7 +37,7 @@ uint32_t set_object_state_and_notify(int param_1,int param_2,uint32_t param_3,ui
       *(uint32_t *)(param_1 + 0x210) = param_3;
       iVar2 = **(int **)(param_1 + 0x1c);
       (((vtbl_entry*)(iVar2))[2].fn)
-                ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[2].adj,param_3,param_4);
+                ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[2].adj,param_3,param_4,param_4);
       uVar1 = 1;
     }
   }

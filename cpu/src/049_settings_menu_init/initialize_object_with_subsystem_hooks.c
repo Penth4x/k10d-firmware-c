@@ -27,7 +27,7 @@ void initialize_object_with_subsystem_hooks(cls_10565d08 *param_1,uint32_t param
   param_1->field_0x34 = 15000;
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);
+              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0,param_3,param_4);
   }
   uVar3 = query_object_property_via_temp_104f2482(param_1->field_0x28);
   *(uint8_t *)&param_1->field_0x50 = uVar3;

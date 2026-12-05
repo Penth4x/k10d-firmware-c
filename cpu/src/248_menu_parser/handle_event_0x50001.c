@@ -28,7 +28,7 @@ uint32_t handle_event_0x50001(cls_105bb0ec *param_1,int param_2,int param_3)
     param_1->field_0x92 = (char)((uint)param_3 >> 8);
     param_1->field_0x93 = (char)param_3;
     iVar1 = *(int *)param_1->field_0x7c;
-    (((vtbl_entry*)(iVar1))[1].fn)((int)param_1->field_0x7c + (int)*(short *)(iVar1 + 8),param_3 != 0);
+    (((vtbl_entry*)(iVar1))[1].fn)((int)param_1->field_0x7c + (int)*(short *)(iVar1 + 8),param_3 != 0,param_3);
   }
   return 1;
 }

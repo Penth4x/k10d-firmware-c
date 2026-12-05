@@ -26,7 +26,7 @@ void queue_event_with_state(int param_1,void *param_2)
   }
   else {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[38].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[38].adj + (int)param_2);
+              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[38].adj + (int)param_2,param_2);
     *(uint32_t *)((int)param_2 + 0x10) = 1;
     *(int *)((int)param_2 + 8) = param_1 + 4;
     uVar1 = *(uint32_t *)((int)param_2 + 0x828);

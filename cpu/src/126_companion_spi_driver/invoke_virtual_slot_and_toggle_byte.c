@@ -10,7 +10,7 @@ void invoke_virtual_slot_and_toggle_byte(cls_105a0828 *param_1,uint32_t param_2,
 
 {
   (((vtbl_entry*)(param_1->field_0x4))[6].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[6].adj);
+            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[6].adj,param_2,param_3);
   if (param_3 != 0) {
     *(byte *)param_1->field_0x118 = param_1->field_0x127 ^ 0xff;
   }

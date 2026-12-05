@@ -16,7 +16,7 @@ uint32_t invoke_virtual_slot_5_and_store_param(cls_105b7458 *param_1,int param_2
   }
   else {
     uVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj);
+                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2);
     param_1->field_0x8 = param_2;
   }
   return uVar1;

@@ -33,7 +33,7 @@ void dispatch_event_via_vtable_chain(cls_1061e380 *param_1,uint32_t param_2,uint
   
   puVar5 = (uint32_t *)auStack_1c;
   iVar3 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
   if (iVar3 == 0) {
     iVar3 = (((vtbl_entry*)(param_1->field_0x0))[6].fn)
                       ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj,param_2

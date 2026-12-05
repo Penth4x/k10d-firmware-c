@@ -22,7 +22,7 @@ void dispatch_virtual_slot_3_or_call_helper(cls_105d6524 *param_1,int param_2)
   if (param_2 < 0xc000) {
     iVar1 = *(int *)param_1->field_0x4;
     (((vtbl_entry*)(iVar1))[4].fn)
-              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[4].adj));
+              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[4].adj),param_2);
   }
   else {
     dispatch_event_to_object_10517672((uint32_t)param_1, (uint32_t)param_2);

@@ -32,7 +32,7 @@ uint32_t iterate_vtable_entries_104e506e(int param_1,int param_2,uint32_t param_
       iVar3 = 0;
       do {
         uVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 0x18)))[10].fn)
-                          (((vtbl_entry*)(*(int *)(iVar1 + 0x18)))[10].adj + iVar1);
+                          (((vtbl_entry*)(*(int *)(iVar1 + 0x18)))[10].adj + iVar1,param_2,param_3);
         *(uint32_t *)(param_2 + iVar3) = uVar2;
         iVar1 = *(int *)(iVar1 + 0xc);
         iVar3 = iVar3 + 4;

@@ -12,7 +12,7 @@ void accumulate_three_virtual_offsets(uint32_t param_1,int *param_2,int param_3)
   int iVar1;
   
   iVar1 = (((vtbl_entry*)(*(int *)(param_3 + 0x208)))[8].fn)
-                    (((vtbl_entry*)(*(int *)(param_3 + 0x208)))[8].adj + param_3);
+                    (((vtbl_entry*)(*(int *)(param_3 + 0x208)))[8].adj + param_3,param_2,param_3);
   *param_2 = *param_2 + iVar1;
   iVar1 = (((vtbl_entry*)(*(int *)(param_3 + 0x208)))[9].fn)
                     (((vtbl_entry*)(*(int *)(param_3 + 0x208)))[9].adj + param_3);

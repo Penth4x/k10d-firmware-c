@@ -15,7 +15,7 @@ int advance_state_machine(int *param_1,int param_2)
   if (param_1[1] == 3) {
     if (*param_1 == param_2) {
       param_1[1] = 4;
-      iVar1 = (((vtbl_entry*)(param_1[3]))[13].fn)((int)((vtbl_entry*)(param_1[3]))[13].adj + (int)param_1);
+      iVar1 = (((vtbl_entry*)(param_1[3]))[13].fn)((int)((vtbl_entry*)(param_1[3]))[13].adj + (int)param_1,param_2);
     }
   }
   else if ((param_1[1] == 2) &&

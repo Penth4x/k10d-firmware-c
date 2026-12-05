@@ -16,7 +16,7 @@ uint32_t iterate_and_process_list_entries(int param_1,int param_2)
   uint32_t uVar5;
   
   iVar2 = (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].fn)
-                    (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].adj + param_2);
+                    (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].adj + param_2,param_2);
   uVar5 = 0;
   if (iVar2 != 0) {
     bVar1 = true;

@@ -13,7 +13,7 @@ uint32_t dispatch_virtual_slot_by_mode_1051ce00(cls_105d6c88 *param_1,uint32_t p
   
   if (param_3 == 1) {
     uVar1 = (((vtbl_entry*)(param_1->field_0x4))[9].fn)
-                      ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[9].adj);
+                      ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[9].adj,param_2,param_3);
   }
   else if (param_3 == 2) {
     uVar1 = (((vtbl_entry*)(param_1->field_0x4))[10].fn)

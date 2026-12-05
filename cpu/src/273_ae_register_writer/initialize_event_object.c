@@ -19,7 +19,7 @@ void initialize_event_object(int param_1,void *param_2)
 
 {
   (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[40].fn)
-            ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[40].adj + (int)param_2);
+            ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[40].adj + (int)param_2,param_2);
   *(uint32_t *)((int)param_2 + 0x10) = 2;
   *(int *)((int)param_2 + 8) = param_1 + 4;
   *(uint32_t *)((int)param_2 + 0xc) = *(uint32_t *)((int)param_2 + 0x828);

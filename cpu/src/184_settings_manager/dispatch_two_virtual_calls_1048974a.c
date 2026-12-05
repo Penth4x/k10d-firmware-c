@@ -22,7 +22,7 @@ cls_105b3870 * dispatch_two_virtual_calls_1048974a(cls_105b3870 *param_1,int *pa
   int iVar1;
   
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[3].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[3].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[3].adj,param_2);
   if (iVar1 != 0) {
     iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0x1f);
     if (iVar1 == 0) {

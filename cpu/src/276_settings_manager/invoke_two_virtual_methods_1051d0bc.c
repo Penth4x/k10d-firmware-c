@@ -24,7 +24,7 @@ void invoke_two_virtual_methods_1051d0bc(int param_1,int param_2)
   
   iVar3 = **(int **)(param_1 + 0x60);
   pvVar1 = (void *)(((vtbl_entry*)(iVar3))[3].fn)
-                             ((int)*(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[3].adj);
+                             ((int)*(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[3].adj,param_2);
   iVar3 = **(int **)(param_1 + 0x60);
   uVar2 = (((vtbl_entry*)(iVar3))[2].fn)
                     ((int)*(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[2].adj);

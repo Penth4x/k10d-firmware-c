@@ -29,7 +29,7 @@ cls_105b2f20 * dispatch_virtual_slot_two_10486dea(cls_105b2f20 *param_1,int para
   if (param_2 == 2) {
     iVar4 = *(uint32_t*)(param_1->field_0x54);
     piVar1 = (int *)(((vtbl_entry*)(iVar4))[2].fn)
-                              ((int)param_1->field_0x54 + (int)((vtbl_entry*)(iVar4))[2].adj,param_3);
+                              ((int)param_1->field_0x54 + (int)((vtbl_entry*)(iVar4))[2].adj,param_3,param_3);
     param_1->field_0x54 = (uint32_t)(piVar1);
     piVar2 = (int *)get_or_create_singleton_object_10489a38();
     if (piVar1 == piVar2) {

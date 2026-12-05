@@ -24,7 +24,7 @@ void call_virtual_slot_and_forward_104a5f72(int param_1,int param_2)
   
   iVar2 = **(int **)(param_1 + 0x1c);
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[5].adj);
+                             ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   copy_bytes_to_struct_field(param_2,pvVar1,0x1b);
   return;
 }

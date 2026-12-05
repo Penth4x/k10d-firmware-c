@@ -35,7 +35,7 @@ uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uin
   puVar9 = (uint32_t *)local_28;
   uVar8 = 0;
   iVar3 = (((vtbl_entry*)(*(int *)(param_1 + 4)))[2].fn)
-                    (((vtbl_entry*)(*(int *)(param_1 + 4)))[2].adj + param_1);
+                    (((vtbl_entry*)(*(int *)(param_1 + 4)))[2].adj + param_1,param_2,param_3,param_4);
   if ((iVar3 != 0) && (param_2 != 0)) {
     puVar4 = (uint16_t *)peek_queue_head(param_2);
     while (puVar4 != (uint16_t *)0x0) {

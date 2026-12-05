@@ -13,7 +13,7 @@ void query_object_state_via_virtual_calls(cls_1059d1d8 *param_1,uint *param_2,ui
   int iVar2;
   
   iVar2 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar2))[32].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[32].adj,1);
+  (((vtbl_entry*)(iVar2))[32].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[32].adj,1,param_3,param_4);
   iVar2 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar2))[31].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[31].adj);
   iVar2 = *(int *)(param_1->field_0x2c + 4);

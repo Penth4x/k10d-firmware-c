@@ -17,7 +17,7 @@ void read_exposure_params_via_vtable(int param_1,uint16_t *param_2)
   
   iVar4 = **(int **)(param_1 + 0x30);
   iVar4 = (((vtbl_entry*)(iVar4))[2].fn)
-                    ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar4))[2].adj);
+                    ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar4))[2].adj,param_2);
   *param_2 = (short)((iVar4 * 3) / 2);
   iVar4 = **(int **)(param_1 + 0x30);
   uVar2 = (((vtbl_entry*)(iVar4))[3].fn)

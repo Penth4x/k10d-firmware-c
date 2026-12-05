@@ -14,7 +14,7 @@ void invoke_virtual_slot_if_param2_not_330_1051764c(cls_105d6524 *param_1,int pa
   if (param_2 != 0x14a) {
     iVar1 = *(int *)param_1->field_0x4;
     (((vtbl_entry*)(iVar1))[9].fn)
-              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[9].adj));
+              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[9].adj),param_2);
   }
   return;
 }

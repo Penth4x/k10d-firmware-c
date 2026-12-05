@@ -13,7 +13,7 @@ uint32_t set_object_state_flags(int *param_1,int param_2,int param_3)
   int iVar2;
   
   iVar2 = *(int *)(*param_1 + 4);
-  iVar2 = (((vtbl_entry*)(iVar2))[9].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[9].adj);
+  iVar2 = (((vtbl_entry*)(iVar2))[9].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[9].adj,param_2,param_3);
   if (iVar2 == 0) {
     uVar1 = 3;
   }

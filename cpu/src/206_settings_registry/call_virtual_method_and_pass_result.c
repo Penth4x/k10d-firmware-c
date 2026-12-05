@@ -14,7 +14,7 @@ void call_virtual_method_and_pass_result(int param_1,int param_2)
   
   iVar2 = **(int **)(param_1 + 0x2c);
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar2))[5].adj);
+                             ((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   copy_bytes_to_struct_field(param_2,pvVar1,0x10);
   return;
 }

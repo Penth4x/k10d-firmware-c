@@ -25,7 +25,7 @@ uint32_t transition_state_via_virtual_call(cls_105d77cc *param_1,int param_2)
   if (((param_1->field_0x10 == 2) && (param_1->field_0x14 == 1)) && (param_2 == 2)) {
     param_1->field_0x14 = 2;
     iVar2 = *(int *)param_1->field_0x18;
-    (((vtbl_entry*)(iVar2))[4].fn)((int)param_1->field_0x18 + (int)((vtbl_entry*)(iVar2))[4].adj);
+    (((vtbl_entry*)(iVar2))[4].fn)((int)param_1->field_0x18 + (int)((vtbl_entry*)(iVar2))[4].adj,param_2);
     param_1->field_0x10 = 0;
     uVar1 = 0;
   }

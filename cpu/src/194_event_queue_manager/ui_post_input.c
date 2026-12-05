@@ -19,7 +19,7 @@ uint32_t ui_post_input(cls_105b4254 *param_1,uint32_t param_2)
   uint32_t uVar2;
   
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[2].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj,param_2);
   uVar2 = 0;
   if (iVar1 != 0) {
     uVar2 = get_ui_root_object();

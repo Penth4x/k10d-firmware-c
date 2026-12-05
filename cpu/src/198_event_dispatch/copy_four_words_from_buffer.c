@@ -26,7 +26,7 @@ void copy_four_words_from_buffer(uint32_t param_1,int *param_2,uint32_t param_3,
   uint8_t auStack_28 [32];
   
   iVar1 = *(int *)(*param_2 + 0x20);
-  (((vtbl_entry*)(iVar1))[3].fn)(auStack_38,*param_2 + (int)((vtbl_entry*)(iVar1))[3].adj);
+  (((vtbl_entry*)(iVar1))[3].fn)(auStack_38,*param_2 + (int)((vtbl_entry*)(iVar1))[3].adj,param_3,param_4);
   copy_four_words_from_source_1045bfe8(auStack_28,auStack_38);
   destroy_text_widget(auStack_38,2);
   iVar1 = 8;

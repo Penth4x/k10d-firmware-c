@@ -25,7 +25,7 @@ uint32_t dispatch_virtual_slot_two_by_flag(cls_105aaa50 *param_1,uint32_t param_
   uint32_t uVar3;
   
   iVar2 = (((vtbl_entry*)(param_1->field_0x0))[2].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj,param_2,param_3);
   uVar3 = 0x82;
   if (iVar2 != 0) {
     cVar1 = *(char *)(param_3 + 0x859);

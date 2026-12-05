@@ -10,6 +10,6 @@ void invoke_virtual_slot_14_104e6148(void *param_1,void *param_2)
 
 {
   (((vtbl_entry*)(*(int *)((int)param_2 + 0x18)))[14].fn)
-            ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x18)))[14].adj + (int)param_2);
+            ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x18)))[14].adj + (int)param_2,param_2);
   return;
 }

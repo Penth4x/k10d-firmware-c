@@ -27,7 +27,7 @@ void dispatch_virtual_slot5_with_branch(cls_105d6484 *param_1,uint32_t param_2,u
   
   puVar2 = (uint32_t *)auStack_18;
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
   if (iVar1 == 0) {
     *puVar2 = param_5;
     construct_object_with_vtable((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar2);

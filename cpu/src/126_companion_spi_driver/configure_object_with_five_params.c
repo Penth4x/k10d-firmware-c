@@ -10,7 +10,7 @@ void configure_object_with_five_params(void *param_1,uint32_t param_2,uint32_t p
 
 {
   (((vtbl_entry*)(*(int *)((int)param_1 + 4)))[5].fn)
-            ((int)((vtbl_entry*)(*(int *)((int)param_1 + 4)))[5].adj + (int)param_1);
+            ((int)((vtbl_entry*)(*(int *)((int)param_1 + 4)))[5].adj + (int)param_1,param_2,param_3,param_4);
   call_helper_with_0x1000(param_1,0x1000);
   **(uint32_t **)((int)param_1 + 0x1c) = param_2;
   call_helper_with_0x1000(param_1,0);

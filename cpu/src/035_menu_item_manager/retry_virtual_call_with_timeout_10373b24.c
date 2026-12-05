@@ -28,7 +28,7 @@ int retry_virtual_call_with_timeout_10373b24(int param_1,uint32_t param_2,void *
   iVar2 = 0;
   do {
     (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].fn)
-              (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].adj + param_4);
+              (((vtbl_entry*)(*(int *)(param_4 + 0x14)))[2].adj + param_4,param_2,param_3,param_4);
     if (param_5 != 0) {
       (((vtbl_entry*)(*(int *)(param_5 + 0x14)))[2].fn)
                 (param_5 + ((vtbl_entry*)(*(int *)(param_5 + 0x14)))[2].adj);

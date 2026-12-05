@@ -29,7 +29,7 @@ uint dispatch_virtual_slot5_or_init(cls_1061e470 *param_1,int param_2,uint32_t p
   puVar4 = (uint32_t *)auStack_20;
   uVar3 = 0;
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
   if (iVar1 == 0) {
     iVar1 = check_event_code_validity(param_1,param_2);
     if (iVar1 != 0) {

@@ -23,7 +23,7 @@ void call_virtual_slots_with_flags(cls_1059d1d8 *param_1,uint32_t *param_2,uint3
   int iVar2;
   
   iVar2 = *(int *)(param_1->field_0x2c + 4);
-  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[34].adj,1);
+  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[34].adj,1,param_3);
   *param_2 = uVar1;
   iVar2 = *(int *)(param_1->field_0x2c + 4);
   uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[34].adj,0);

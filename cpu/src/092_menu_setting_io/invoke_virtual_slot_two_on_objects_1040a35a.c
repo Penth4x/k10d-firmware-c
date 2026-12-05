@@ -11,7 +11,7 @@ void invoke_virtual_slot_two_on_objects_1040a35a(void *param_1,int param_2,int p
 {
   if (param_2 != 0) {
     (((vtbl_entry*)(*(int *)(param_2 + 0x14)))[2].fn)
-              (((vtbl_entry*)(*(int *)(param_2 + 0x14)))[2].adj + param_2);
+              (((vtbl_entry*)(*(int *)(param_2 + 0x14)))[2].adj + param_2,param_2,param_3,param_4);
   }
   if (param_3 != 0) {
     (((vtbl_entry*)(*(int *)(param_3 + 0x14)))[2].fn)

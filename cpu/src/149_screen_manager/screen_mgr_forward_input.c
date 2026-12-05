@@ -19,7 +19,7 @@ void screen_mgr_forward_input(int param_1,uint32_t param_2)
   
   piVar1 = *(int **)(param_1 + 0x58);
   if ((piVar1 != (int *)0x0) &&
-     (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),
+     (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,param_2),
      iVar2 != 0)) {
     piVar1 = *(int **)(param_1 + 0x58);
     iVar2 = *piVar1;

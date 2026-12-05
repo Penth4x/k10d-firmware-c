@@ -25,7 +25,7 @@ uint32_t invoke_virtual_slot_7_104df79e(int param_1, uint32_t param_x1, uint32_t
     uVar2 = 0x81;
   }
   else {
-    uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1);
+    uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,param_x1,param_x2);
   }
   return uVar2;
 }

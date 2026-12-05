@@ -28,7 +28,7 @@ void dispatch_virtual_slot_three_104a7d2e(cls_105b69b0 *param_1,uint32_t param_2
   
   puVar2 = (uint32_t *)auStack_1c;
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
   if (iVar1 == 0) {
     iVar1 = (((vtbl_entry*)(param_1->field_0x0))[6].fn)
                       ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj,param_2

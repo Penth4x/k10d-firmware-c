@@ -19,7 +19,7 @@ int retry_virtual_call_until_not_three_10364f3c(cls_10559218 *obj, int arg2, int
   retry_count = 0;
   do {
     (((vtbl_entry*)(*(int *)(vtbl_base + 0x14)))[2].fn)
-              (((vtbl_entry*)(*(int *)(vtbl_base + 0x14)))[2].adj + vtbl_base);
+              (((vtbl_entry*)(*(int *)(vtbl_base + 0x14)))[2].adj + vtbl_base,arg2,arg3,vtbl_base);
     *mode_id_slot = mode_id;
     handler_result = call_handler_with_two_args(obj,arg2,arg3,vtbl_base,*mode_id_slot);
     if (handler_result != 3) break;

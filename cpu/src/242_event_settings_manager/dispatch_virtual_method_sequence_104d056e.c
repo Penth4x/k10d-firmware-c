@@ -28,7 +28,7 @@ uint32_t dispatch_virtual_method_sequence_104d056e(int param_1, int param_2, uin
   uVar1 = 1;
   if ((param_2 != 0) && (piVar4 != (int *)0x0)) {
     (((vtbl_entry*)(*piVar4))[3].fn)
-              ((int)((vtbl_entry*)(*piVar4))[3].adj + (int)piVar4,*(uint32_t *)(param_2 + 8));
+              ((int)((vtbl_entry*)(*piVar4))[3].adj + (int)piVar4,*(uint32_t *)(param_2 + 8),param_x2);
     iVar3 = piVar4[1];
     uVar1 = (uint32_t)(find_entry_by_ushort_key(iVar3,3));
     iVar2 = find_entry_by_id_in_table(iVar3,3);

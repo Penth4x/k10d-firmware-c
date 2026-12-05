@@ -35,7 +35,7 @@ int iterate_and_process_entries(char *param_1,uint16_t *param_2,int *param_3,int
   if (*(int *)(param_2 + 2) != 0) {
     do {
       iVar1 = (((vtbl_entry*)(*param_4))[9].fn)
-                        ((int)((vtbl_entry*)(*param_4))[9].adj + (int)param_4,*param_2);
+                        ((int)((vtbl_entry*)(*param_4))[9].adj + (int)param_4,*param_2,param_3,param_4);
       piVar2 = (int *)(((vtbl_entry*)(*param_4))[7].fn)
                                 ((int)((vtbl_entry*)(*param_4))[7].adj + (int)param_4,*param_2);
       iVar3 = read_table_entry_by_index(param_2,uVar5);

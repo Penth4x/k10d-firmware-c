@@ -10,7 +10,7 @@ void invoke_virtual_slot_5_and_copy_field_104ac0fe(cls_105b7288 *param_1,int par
 
 {
   (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj);
+            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2);
   param_1->field_0x28 = param_1->field_0x30;
   if (param_2 == 1) {
     param_1->field_0x28 = param_1->field_0x2c;

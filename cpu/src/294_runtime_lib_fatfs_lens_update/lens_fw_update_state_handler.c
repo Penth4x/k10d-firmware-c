@@ -24,7 +24,7 @@ int lens_fw_update_state_handler(cls_10621d20 *param_1,int param_2,int *param_3)
   
   if (param_2 == 2) {
     if (param_1->field_0x6c == '\0') {
-      iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x15);
+      iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x15,param_3);
       if (iVar1 == 0) {
         iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x17)
         ;

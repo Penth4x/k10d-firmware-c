@@ -24,7 +24,7 @@ cls_105b38b0 * dispatch_virtual_slot_two_10489824(cls_105b38b0 *param_1,int *par
   int iVar1;
   
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[3].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[3].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[3].adj,param_2);
   if (iVar1 != 0) {
     iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0xd);
     if (iVar1 == 0) {

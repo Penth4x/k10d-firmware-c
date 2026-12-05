@@ -22,7 +22,7 @@ uint32_t state_accessor_disp(cls_1059d1d8 *param_1,uint32_t param_2)
   switch(param_2) {
   case 0x80000003/*SDRAM*/:
     (((vtbl_entry*)(param_1->field_0x0))[21].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[21].adj);
+              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[21].adj,param_2);
     break;
   case 0x80000004/*SDRAM*/:
     (((vtbl_entry*)(param_1->field_0x0))[21].fn)

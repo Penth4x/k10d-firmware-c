@@ -28,7 +28,7 @@ uint32_t iterate_linked_list_until_null(int param_1, uint32_t param_x1, uint32_t
   uVar3 = 1;
   if (iVar2 != 0) {
     iVar1 = (((vtbl_entry*)(*(int *)(iVar2 + 0x48)))[2].fn)
-                      (((vtbl_entry*)(*(int *)(iVar2 + 0x48)))[2].adj + iVar2);
+                      (((vtbl_entry*)(*(int *)(iVar2 + 0x48)))[2].adj + iVar2,param_x1,param_x2);
     while (*(int *)(param_1 + 0x54) = iVar1, iVar1 != iVar2) {
       (((vtbl_entry*)(*(int *)(iVar2 + 0x48)))[4].fn)
                 (((vtbl_entry*)(*(int *)(iVar2 + 0x48)))[4].adj + iVar2);

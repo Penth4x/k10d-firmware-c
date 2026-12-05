@@ -24,7 +24,7 @@ cls_105b3850 * check_and_execute_virtual_sequence(cls_105b3850 *param_1,int *par
   int iVar2;
   
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[3].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[3].adj);
+                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[3].adj,param_2);
   if (iVar1 != 0) {
     iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0x1f);
     if (iVar1 == 0) {

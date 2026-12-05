@@ -24,7 +24,7 @@ uint8_t dispatch_state_change_callbacks(int param_1,uint param_2)
   if ((*(uint *)(param_1 + 0x68) & param_2) == 0) {
     if ((*(uint *)(param_1 + 0x54) & param_2) != 0) {
       iVar1 = **(int **)(param_1 + 0x78);
-      (((vtbl_entry*)(iVar1))[4].fn)((int)*(int **)(param_1 + 0x78) + (int)((vtbl_entry*)(iVar1))[4].adj);
+      (((vtbl_entry*)(iVar1))[4].fn)((int)*(int **)(param_1 + 0x78) + (int)((vtbl_entry*)(iVar1))[4].adj,param_2);
     }
     if ((*(uint *)(param_1 + 0x4c) & param_2) != 0) {
       iVar1 = **(int **)(param_1 + 0x78);

@@ -22,7 +22,7 @@ uint32_t write_two_byte_status_to_object(int param_1,int *param_2)
   int iVar1;
   void *puVar2;
   
-  iVar1 = (((vtbl_entry*)(*param_2))[8].fn)((int)((vtbl_entry*)(*param_2))[8].adj + (int)param_2);
+  iVar1 = (((vtbl_entry*)(*param_2))[8].fn)((int)((vtbl_entry*)(*param_2))[8].adj + (int)param_2,param_2);
   if (iVar1 == 0) {
     puVar2 = &DAT_105b5ad8/*ROM*/;
     iVar1 = *param_2;

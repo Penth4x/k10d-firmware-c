@@ -19,7 +19,7 @@ void invoke_virtual_slot_then_helper(cls_105a0828 *param_1,uint32_t param_2,uint
 
 {
   (((vtbl_entry*)(param_1->field_0x4))[16].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[16].adj);
+            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[16].adj,param_2,param_3);
   irq_dispatch_broadcast32(&param_1->field_0x8,param_2,param_3);
   return;
 }

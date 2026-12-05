@@ -15,7 +15,7 @@ cls_105b3928 * set_flag_and_call_virtual(cls_105b3928 *param_1,int param_2,int *
     if (param_1->field_0x68 != '\0') {
       return (cls_105b3928 *)0x0;
     }
-    iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x17);
+    iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x17,param_3);
     if (iVar1 == 0) {
       return param_1;
     }

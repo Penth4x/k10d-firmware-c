@@ -23,7 +23,7 @@ cls_105b2ed8 * dispatch_virtual_slot_4(cls_105b2ed8 *param_1,int param_2,int *pa
   uint32_t uVar2;
   
   if (param_2 == 2) {
-    iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x17);
+    iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x17,param_3);
     if (iVar1 != 0) {
       param_1->field_0x31 = 1;
       set_flag_at_offset_0x12(param_1->field_0x0);

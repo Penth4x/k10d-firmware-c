@@ -10,6 +10,6 @@ void set_object_field_and_invoke_virtual_104a29b0(uint32_t *param_1,void *param_
 
 {
   *param_1 = (uintptr_t)(param_2);
-  (((vtbl_entry*)(param_1[1]))[6].fn)((int)((vtbl_entry*)(param_1[1]))[6].adj + (int)param_1);
+  (((vtbl_entry*)(param_1[1]))[6].fn)((int)((vtbl_entry*)(param_1[1]))[6].adj + (int)param_1,param_2);
   return;
 }
