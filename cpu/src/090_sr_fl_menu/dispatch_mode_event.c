@@ -73,7 +73,7 @@ uint32_t dispatch_mode_event(cls_105983cc *param_1,int param_2)
   else {
     uVar6 = 0;
     if (param_2 == 0x1840015) {
-      if (param_1->field_0x21 == -1) {
+      if (param_1->field_0x21 == 0xff) {
         uVar5 = get_setting_by_index((int)param_1,0x12);
         param_1->field_0x21 = (char)uVar5;
       }

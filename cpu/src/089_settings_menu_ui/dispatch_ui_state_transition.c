@@ -38,7 +38,7 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
   puVar9 = auStack_4c;
   uVar7 = 0;
   puVar10 = auStack_4c;
-  if (param_1->field_0x22 == -1) {
+  if (param_1->field_0x22 == 0xff) {
     uVar5 = setting_get(param_1->field_0x8,0xa6);
     param_1->field_0x22 = (char)uVar5;
     puVar10 = puVar9;
@@ -110,7 +110,7 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
   }
   if (param_2 == 0x18f0064) {
-    if (param_1->field_0x24 == -1) {
+    if (param_1->field_0x24 == 0xff) {
       uVar7 = setting_get(param_1->field_0x8,0xa8);
       param_1->field_0x24 = (char)uVar7;
     }

@@ -33,11 +33,11 @@ uint32_t dispatch_mode_transition_event_103f502c(cls_10597c80 *param_1,int param
   uint32_t auStack_10 [2];
   
   uVar5 = 0;
-  if (param_1->field_0x23 == -1) {
+  if (param_1->field_0x23 == 0xff) {
     uVar2 = setting_get(param_1->field_0x8,0xa6);
     param_1->field_0x23 = (char)uVar2;
   }
-  if (param_1->field_0x22 == -1) {
+  if (param_1->field_0x22 == 0xff) {
     uVar2 = setting_get(param_1->field_0x8,0xa5);
     param_1->field_0x22 = (char)uVar2;
   }

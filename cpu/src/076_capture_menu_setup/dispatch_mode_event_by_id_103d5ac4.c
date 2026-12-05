@@ -69,7 +69,7 @@ uint32_t dispatch_mode_event_by_id_103d5ac4(cls_1059639c *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     }
     copy_five_fields_from_subobject(param_1);
-    if (param_1->field_0x23 == -1) {
+    if (param_1->field_0x23 == 0xff) {
       if (param_1->field_0x21 == '>') {
         param_1->field_0x23 = 2;
         iVar3 = setting_get(param_1->field_0x8,0xa9);
@@ -110,7 +110,7 @@ uint32_t dispatch_mode_event_by_id_103d5ac4(cls_1059639c *param_1,int param_2)
   else {
     uVar5 = 0;
     if (param_2 == 0x18c0011) {
-      if (param_1->field_0x23 == -1) {
+      if (param_1->field_0x23 == 0xff) {
         if (param_1->field_0x21 == '>') {
           param_1->field_0x23 = 2;
           iVar3 = setting_get(param_1->field_0x8,0xa9);
@@ -141,7 +141,7 @@ uint32_t dispatch_mode_event_by_id_103d5ac4(cls_1059639c *param_1,int param_2)
       }
     }
     else if (param_2 == 0x18c0018) {
-      if (param_1->field_0x22 == -1) {
+      if (param_1->field_0x22 == 0xff) {
         uVar5 = setting_get(param_1->field_0x8,0xa4);
         param_1->field_0x22 = (char)uVar5;
       }

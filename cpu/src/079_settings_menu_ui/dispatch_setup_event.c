@@ -70,7 +70,7 @@ int dispatch_setup_event(cls_10596808 *param_1,int param_2)
     if (param_2 != 0x195005c) {
       return 0;
     }
-    if (param_1->field_0x22 == -1) {
+    if (param_1->field_0x22 == 0xff) {
       iVar5 = first_run_flag_b_done(param_1->field_0x8);
       if (iVar5 == 0) {
         param_1->field_0x22 = 0;
