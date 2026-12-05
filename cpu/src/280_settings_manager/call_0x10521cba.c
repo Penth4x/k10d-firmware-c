@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_0x10521cba(void)
+void call_0x10521cba(uint32_t param_1)
 
 {
-  (*(code *)0x10521cba/*ROM*/)();
+  ((void (*)(uint32_t))0x10521cba/*ROM*/)(param_1);
   return;
 }

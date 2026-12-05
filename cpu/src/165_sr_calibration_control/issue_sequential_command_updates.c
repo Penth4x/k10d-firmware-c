@@ -56,7 +56,7 @@ void issue_sequential_command_updates(int param_1)
   } while (iVar7 != 0);
   forward_param_to_helper_1046c8e8(iVar1,auStack_19 + 1);
   free_heap_if_flag_set_1045c56c(auStack_19 + 1,2);
-  uVar3 = call_helper_with_second_arg_1046c8d6(iVar1);
+  uVar3 = call_helper_with_second_arg_1046c8d6(iVar1,puVar6);
   bVar4 = read_byte_at_offset_six(puVar6);
   bVar5 = read_byte_at_offset_seven(puVar6);
   format_string_to_buffer_10545140(auStack_68,&DAT_105a9b74/*ROM*/,(void *)(uint)bVar4,(void *)(uint)bVar5);

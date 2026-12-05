@@ -31,6 +31,6 @@ uint32_t issue_object_command_sequence(int *param_1,void *param_2,int param_3)
   set_ptr_if_field_is_null(pvVar3,pvVar1);
   set_object_field_at_offset_0x14((void *)param_1[6],param_2);
   write_word_at_offset_16((void *)param_1[6],0x104000e);
-  uVar2 = get_registered_reply_code(param_1);
+  uVar2 = get_registered_reply_code(param_1,param_1[6]);
   return uVar2;
 }

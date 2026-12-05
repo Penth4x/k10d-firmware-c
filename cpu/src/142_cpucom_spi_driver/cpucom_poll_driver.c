@@ -26,20 +26,21 @@ void cpucom_poll_driver(void *param_1,uint8_t *param_2)
   int *piVar3;
   uint32_t uVar4;
   bool bVar5;
+  uint32_t evt[5];
   
   iVar2 = cpucom_spi_xfer(*(void **)((int)param_1 + 0x24),param_2,
                           *(uint8_t **)((int)param_1 + 0x28));
   *(int *)((int)param_1 + 0x130) = iVar2;
   bVar5 = iVar2 != _DAT_105a7ce8/*ROM*/;
   if (bVar5) {
-    cpucom_resp_get_byte0(param_2);
-    get_cpucom_msg_data_ptr_104655b6(param_2);
-    cpucom_resp_get_byte0((uint8_t *)(*(uint32_t *)((int)param_1 + 0x28)));
-    get_cpucom_msg_data_ptr_104655b6(*(void **)((int)param_1 + 0x28));
-    /* B-3v FIX (d329): original sets r5=0x10001 (the EVENT) before this call (asm 0x10466590:
-     * ldi #0x10001,r5), forwarded through invoke_virtual_slot_3 to mode_ctrl_on_event. Dropped by
-     * the decompiler. */
-    invoke_virtual_slot_3_on_member_10466604(param_1, 0x10001);
+    /* the event record passed (r6) to the mode controller: transfer status, then the type byte
+     * and data pointer of the request (field 0x28) and of the response (param_2) */
+    evt[0] = *(uint32_t *)((int)param_1 + 0x130);
+    evt[3] = cpucom_resp_get_byte0(param_2);
+    evt[4] = get_cpucom_msg_data_ptr_104655b6(param_2);
+    evt[1] = cpucom_resp_get_byte0((uint8_t *)(*(uint32_t *)((int)param_1 + 0x28)));
+    evt[2] = get_cpucom_msg_data_ptr_104655b6(*(void **)((int)param_1 + 0x28));
+    invoke_virtual_slot_3_on_member_10466604(param_1, 0x10001, (uint32_t)evt);
   }
   piVar3 = (int *)read_struct_field_at_offset_0x14(param_2);
   iVar2 = *piVar3;

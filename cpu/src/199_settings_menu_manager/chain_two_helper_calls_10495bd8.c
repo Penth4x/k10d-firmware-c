@@ -17,15 +17,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int chain_two_helper_calls_10495bd8(void *param_1)
+int chain_two_helper_calls_10495bd8(void *param_1,int param_2,void *param_3,void *param_4)
 
 {
   int iVar1;
-  int r5_in;
-  void *r6_in;
-  void *r7_in;
   
-  iVar1 = allocate_and_init_object_1049635c(param_1,r5_in,r6_in,r7_in);
+  iVar1 = allocate_and_init_object_1049635c(param_1,param_2,param_3,param_4);
   iVar1 = create_object_with_init_call_10496128(param_1,iVar1);
   return iVar1;
 }

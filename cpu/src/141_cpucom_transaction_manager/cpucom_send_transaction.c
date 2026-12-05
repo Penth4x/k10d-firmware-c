@@ -43,7 +43,7 @@ uint32_t cpucom_send_transaction(int *param_1,int param_2,int param_3,void *para
     set_ptr_if_field_is_null(pvVar6,pvVar2);
     set_object_field_at_offset_0x14((void *)param_1[6],(void *)param_2);
     write_word_at_offset_16((void *)param_1[6],0x10a0001);
-    uVar4 = get_registered_reply_code(param_1);
+    uVar4 = get_registered_reply_code(param_1,param_1[6]);
     delete_signal_semaphore(param_1 + 7);
   }
   return uVar4;

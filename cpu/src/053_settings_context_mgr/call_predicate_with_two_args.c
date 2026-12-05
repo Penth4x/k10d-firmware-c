@@ -13,13 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint call_predicate_with_two_args(void)
+uint call_predicate_with_two_args(uint param_1,int *param_2)
 
 {
-  uint r4_in;
   bool bVar1;
-  int *r5_in;
   
-  bVar1 = set_object_reference_and_check_flags(r4_in,r5_in);
+  bVar1 = set_object_reference_and_check_flags(param_1,param_2);
   return (uint)bVar1;
 }

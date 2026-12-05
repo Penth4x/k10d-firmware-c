@@ -29,10 +29,10 @@ void wait_and_copy_status_word(int param_1)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4);
+  iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
   while (iVar1 != 0) {
     destroy_virtual_object((int *)(uStack_c),(uint)(3));
-    iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4);
+    iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
   }
   do {
     iVar1 = get_ui_root_object();

@@ -42,7 +42,7 @@ int issue_indexed_command_and_wait(int *param_1,void *param_2,int param_3,void *
     set_object_field_at_offset_0x14((void *)param_1[6],param_1 + 1);
     write_word_at_offset_16((void *)param_1[6],0x1060000);
     eventflag_clr_flg(param_1 + 0xd,3);
-    iVar4 = get_registered_reply_code(param_1);
+    iVar4 = get_registered_reply_code(param_1,param_1[6]);
     if (iVar4 != 0) {
       twai_flg_obj(param_1 + 0xd,2,(void *)0x0,_DAT_105a2af0/*ROM*/);
       if (param_5 != 0) {

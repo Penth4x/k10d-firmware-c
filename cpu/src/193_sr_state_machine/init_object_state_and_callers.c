@@ -20,7 +20,7 @@
 void init_object_state_and_callers(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  set_display_layer_b_frame_1048f96e(param_1);
+  set_display_layer_b_frame_1048f96e(param_1,param_2);
   write_param_to_object_offset_0x14(param_1,param_3);
   write_fixed_values_to_register_block(*(uint32_t *)(param_1 + 0x10));
   call_helper_with_0xc000_104453e6(*(uint32_t *)(param_1 + 0x14));

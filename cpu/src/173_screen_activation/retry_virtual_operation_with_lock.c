@@ -16,7 +16,7 @@ uint32_t retry_virtual_operation_with_lock(void *param_1,int param_2,uint32_t pa
   int iVar3;
   uint32_t uStack_10;
   
-  iVar1 = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/));
+  iVar1 = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);
   if (iVar2 == 0) {
     uStack_10 = 0xffffffed;

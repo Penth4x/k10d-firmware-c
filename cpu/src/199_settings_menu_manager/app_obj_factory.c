@@ -103,26 +103,26 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   switch(obj_fields[6]) {
   case 1:
     type_id = (uint)field_44 & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495bd8(desc);
+    ctor_ret = chain_two_helper_calls_10495bd8(desc,type_id,arg_c,arg_d);
     result = (void *)ctor_ret;
     break;
   case 2:
     type_id = (uint)field_44 & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495bc4(desc);
+    ctor_ret = chain_two_helper_calls_10495bc4(desc,type_id,arg_c,arg_d);
     result = (void *)ctor_ret;
     break;
   case 3:
     *(ushort *)((int)local_base + 2) = field_3c;
     *(ushort *)((int)local_base + 6) = field_3a;
     type_id = (uint)field_44 & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495c06(desc);
+    ctor_ret = chain_two_helper_calls_10495c06(desc,type_id,(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 4:
     *(ushort *)((int)local_base + 2) = field_3c;
     *(ushort *)((int)local_base + 6) = field_3a;
     type_id = (uint)field_44 & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495c2e(desc);
+    ctor_ret = chain_two_helper_calls_10495c2e(desc,type_id,(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 5:
@@ -234,7 +234,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_b;
     break;
   case 0x16:
-    ctor_ret = chain_two_helper_calls_10495db2(desc);
+    ctor_ret = chain_two_helper_calls_10495db2(desc,(int)(field_44),(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 0x17:

@@ -51,7 +51,7 @@ void process_mode_transition_event_1042f7f0(int param_1,int *param_2)
   iVar7 = param_2[2];
   uVar1 = *(uint8_t *)(param_2 + 8);
   piVar15 = (int *)param_2[10];
-  iVar14 = call_two_helpers_and_return_10430102(param_1);
+  iVar14 = call_two_helpers_and_return_10430102(param_1,iVar8);
   twai_sem_obj((char *)(param_1 + 0x28),_DAT_105a2bf0/*ROM*/);
   if (iVar14 == 0) {
     (((vtbl_entry*)(*piVar15))[2].fn)((int)((vtbl_entry*)(*piVar15))[2].adj + (int)piVar15,0x2000000,2);

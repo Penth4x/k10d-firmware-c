@@ -21,7 +21,7 @@ uint32_t dispatch_virtual_method_chain_10481c96(int param_1, uint32_t param_x1)
   uintptr_t sp;
   uint16_t uStack_a;
   
-  iVar1 = lookup_table_entry_by_index_10482026(*(void **)(param_1 + 8));
+  iVar1 = lookup_table_entry_by_index_10482026(*(void **)(param_1 + 8),(uint8_t *)(param_x1));
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);
   if ((iVar2 == 0) ||
      (iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[10].fn)

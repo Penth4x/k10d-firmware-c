@@ -26,11 +26,17 @@ uint32_t init_33_byte_buffer_with_descending_values(int param_1)
   uint32_t *puVar2;
   byte bVar3;
   int iStack_10;
-  
-  iVar1 = call_kernel_with_offset_arg(param_1 + 4);
+  int iStack_c;                    /* out: object returned by call_kernel_with_offset_arg */
+
+  iStack_c = 0;
+  iVar1 = call_kernel_with_offset_arg(param_1 + 4,&iStack_c);
   while (iVar1 != 0) {
+    if (iStack_c != 0) {
+      (((vtbl_entry*)(*(int *)(iStack_c + 0x10)))[1].fn)
+                ((int)((vtbl_entry*)(*(int *)(iStack_c + 0x10)))[1].adj + iStack_c,3);
+    }
     check_kernel_call_success_10459fea(0x1);
-    iVar1 = call_kernel_with_offset_arg(param_1 + 4);
+    iVar1 = call_kernel_with_offset_arg(param_1 + 4,&iStack_c);
   }
   puVar2 = (uint32_t *)heap_alloc((void *)0x85c);
   if (puVar2 == (uint32_t *)0x0) {

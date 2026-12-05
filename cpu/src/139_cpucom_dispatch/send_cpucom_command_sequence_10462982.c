@@ -35,7 +35,7 @@ int send_cpucom_command_sequence_10462982(void *param_1,void *param_2)
     set_object_field_at_offset_0x14(*(void **)((int)param_1 + 0x18),(char *)((int)param_1 + 4));
     write_word_at_offset_16(*(void **)((int)param_1 + 0x18),0x1050006);
     eventflag_clr_flg((uint32_t *)((int)param_1 + 0x34),3);
-    iVar2 = get_registered_reply_code(param_1);
+    iVar2 = get_registered_reply_code(param_1,*(uint32_t *)((int)param_1 + 0x18));
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)((int)param_1 + 0x34),3,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

@@ -15,21 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int chain_two_helper_calls_10495db2(void *reg_r4)
+/* r5..r7 are the caller's arguments, forwarded to the first helper (qemu FRN_ARITY: arity 4). */
+int chain_two_helper_calls_10495db2(void *obj, int param_2, uint32_t param_3, uint32_t param_4)
 
 {
   int first_alloc_ret;
-  int reg_r5;
-  uint32_t reg_r6;
-  uint32_t reg_r7;
 
-  /* asm: delay-slot mov r4,r8 → 1st arg is r8, not reg_r4;
-     r5/r6/r7 are the caller's register args (undeclared in C) */
-  first_alloc_ret = allocate_and_init_object_104962ea(reg_r4, reg_r5, reg_r6, reg_r7);
-
-  /* asm: mov r4,r5 → 1st arg is r5, not reg_r4;
-     r5 is whatever the first callee left (V1 in r4 was overwritten) */
-  first_alloc_ret = allocate_and_init_object_104962b8(reg_r4, first_alloc_ret);
-
-  return first_alloc_ret;
+  first_alloc_ret = allocate_and_init_object_104962ea(obj, param_2, param_3, param_4);
+  return allocate_and_init_object_104962b8(obj, first_alloc_ret);
 }

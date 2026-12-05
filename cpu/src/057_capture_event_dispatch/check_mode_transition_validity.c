@@ -22,8 +22,8 @@
 bool check_mode_transition_validity(uint32_t *param_1,int param_2)
 
 {
-  uint uVar1;
-  int iVar2;
+  int iVar1;
+  uint uVar2;
   uint uVar3;
   void *pvVar4;
   
@@ -40,24 +40,24 @@ bool check_mode_transition_validity(uint32_t *param_1,int param_2)
   forward_two_params_via_helper((void *)*param_1,7,1);
   forward_two_params_via_helper((void *)*param_1,0x1e,1);
   forward_two_params_via_helper((void *)*param_1,0x1f,1);
-  get_or_create_singleton_object_103b9478();
-  uVar1 = call_predicate_with_two_args();
-  iVar2 = call_two_helpers_in_sequence_10491ff0();
-  if (iVar2 == 0) {
+  iVar1 = get_or_create_singleton_object_103b9478();
+  uVar2 = call_predicate_with_two_args(*(uint32_t *)(iVar1 + 4),(int *)(*param_1));
+  iVar1 = call_two_helpers_in_sequence_10491ff0();
+  if (iVar1 == 0) {
     uVar3 = request_ui_sync_with_flag_10491f5c((void *)*param_1,1);
-    uVar3 = uVar3 & uVar1;
-    uVar1 = 1;
+    uVar3 = uVar3 & uVar2;
+    uVar2 = 1;
     if (uVar3 == 0) {
-      uVar1 = 0;
+      uVar2 = 0;
     }
   }
-  iVar2 = call_helper_on_field_0x18_10491fde(*param_1);
+  iVar1 = call_helper_on_field_0x18_10491fde(*param_1);
   pvVar4 = (void *)*param_1;
-  if (param_2 != iVar2) {
+  if (param_2 != iVar1) {
     uVar3 = request_ui_sync_with_flag_10491f36(pvVar4,param_2);
-    uVar1 = (uint)((uVar3 & uVar1) != 0);
+    uVar2 = (uint)((uVar3 & uVar2) != 0);
     pvVar4 = (void *)*param_1;
   }
   uVar3 = set_byte_at_offset_0x1c((int)pvVar4,1);
-  return (uVar3 & uVar1) != 0;
+  return (uVar3 & uVar2) != 0;
 }

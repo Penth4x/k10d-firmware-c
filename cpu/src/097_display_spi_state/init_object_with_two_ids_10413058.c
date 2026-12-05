@@ -25,6 +25,6 @@ uint32_t init_object_with_two_ids_10413058(cls_1059c10c *param_1)
   param_1->field_0x6c = (int)&param_1->field_0x4;
   param_1->field_0x70 = (int)&param_1->field_0x40;
   copy_fields_into_linked_object(&param_1->field_0x60);
-  dispatch_mode_event_request((cls_105c2050 *)&param_1->field_0x60,0x130005);
+  dispatch_mode_event_request((cls_105c2050 *)&param_1->field_0x60,0x130005,(uint32_t)((uint8_t *)param_1 + 0x98));
   return 1;
 }

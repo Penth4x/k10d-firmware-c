@@ -14,12 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_kernel_with_offset_arg(int param_1)
+uint32_t call_kernel_with_offset_arg(int param_1,uint32_t *param_2)
 
 {
   uint32_t uVar1;
-  uint32_t *r5_in;
   
-  uVar1 = mbx_receive_message_1045994c((uint32_t *)(param_1 + 0x14),r5_in);
+  uVar1 = mbx_receive_message_1045994c((uint32_t *)(param_1 + 0x14),param_2);
   return uVar1;
 }

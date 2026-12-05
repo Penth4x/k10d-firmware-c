@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_registered_reply_code(void *param_1)
+uint32_t get_registered_reply_code(void *param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -30,7 +30,7 @@ uint32_t get_registered_reply_code(void *param_1)
      * B-6 crash (MENU LAYER-3). The message is NOT a fresh register: it is this context's message field
      * param_1[6] (every companion sender builds it via cpucom_msg_set_cmd(param_1[6],..)). VERIFIED vs stock:
      * invoke_context_handler r5 = execute_cpucom_transaction's param_1[6]. Pass it explicitly. */
-    uVar1 = invoke_context_handler(*(int *)((int)param_1 + 0x44), (uint8_t *)((int *)param_1)[6]);
+    uVar1 = invoke_context_handler(*(int *)((int)param_1 + 0x44), (uint8_t *)param_2);   /* stock forwards r5 unchanged */
   }
   return uVar1;
 }

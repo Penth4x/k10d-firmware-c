@@ -26,7 +26,7 @@ uint32_t init_object_with_two_members(void *param_1)
   iVar2 = get_or_create_sram_object_104816ee();
   _cfg_14.uStack_14 = *(uint32_t *)(iVar2 + 0xc);
   iVar2 = get_or_create_sram_object_104816ee();
-  _cfg_14.iStack_10 = forward_second_field_call(*(void **)(iVar2 + 0xc));
+  _cfg_14.iStack_10 = forward_second_field_call(*(void **)(iVar2 + 0xc), 0);
   piVar3 = *(int **)((int)param_1 + 8);
   iVar2 = *piVar3;
   (((vtbl_entry*)(iVar2))[2].fn)((int)piVar3 + (int)((vtbl_entry*)(iVar2))[2].adj,&_cfg_14.uStack_14);

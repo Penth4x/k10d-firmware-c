@@ -2713,6 +2713,8 @@ extern uint32_t DAT_105b9d08;
 extern uint32_t _DAT_105b9d08;
 extern uint32_t DAT_105b9d0c;
 extern uint32_t _DAT_105b9d0c;
+extern uint32_t DAT_1056b224;
+extern uint32_t _DAT_1056b224;
 extern uint32_t DAT_105b9dbc;
 extern uint32_t _DAT_105b9dbc;
 extern uint32_t DAT_105b9dc0;

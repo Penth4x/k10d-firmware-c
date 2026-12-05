@@ -37,7 +37,7 @@ int check_and_update_state_flag(uint32_t param_1,int param_2)
   puVar3[0xb] = 0;
   puVar3[0xf] = 0;
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],puVar3[0xb],puVar3[0xf]);
-  iVar1 = call_helper_with_second_arg_1046c8d6(iVar2);
+  iVar1 = call_helper_with_second_arg_1046c8d6(iVar2,auStack_10);
   if ((iVar1 == 0) || (param_2 != 0)) {
     iVar1 = 1;
   }

@@ -136,7 +136,8 @@ void run_mode_event_loop(cls_1059c10c *param_1)
           set_mode_state_flag((uint32_t)(param_1),0,0);
         }
         else {
-          dispatch_mode_event_request((cls_105c2050 *)&param_1->field_0x60,0x130007);
+          dispatch_mode_event_request((cls_105c2050 *)&param_1->field_0x60,0x130007,
+                       *(uint32_t *)&param_1[1].field_0x55c);
           param_1[1].field_0x56a = 0;
         }
         iVar5 = check_status_bit1(*(uint32_t *)&param_1->field_0x5c);

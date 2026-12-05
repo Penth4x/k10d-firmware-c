@@ -6,11 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t lookup_table_entry_by_index_10482026(void *reg)
+/* key_out is the caller's r5, forwarded to screen_key_find (qemu FRN_ARITY: arity 2). */
+uint32_t lookup_table_entry_by_index_10482026(void *reg, uint8_t *key_out)
 {
   int idx;
   uint32_t result;
-  uint8_t *key_out;
 
   idx = screen_key_find(reg, key_out);
   if (idx < 0) {

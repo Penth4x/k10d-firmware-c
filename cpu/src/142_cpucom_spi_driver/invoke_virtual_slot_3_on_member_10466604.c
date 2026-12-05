@@ -12,14 +12,16 @@
  * (mode_ctrl_on_event, which reads it as param_2). The decompiler emitted a 1-arg call, so fcc
  * clobbers r5 and the event arrives as garbage (a stack pointer) -> mode_ctrl_on_event matches no
  * case -> flag 0x37 never set -> menu deadlock. Take the event as a parameter and forward it. */
-void invoke_virtual_slot_3_on_member_10466604(void *param_1, uint32_t event)
+/* Stock forwards the caller's r5 and r6 unchanged into the virtual call (qemu FRN_ARITY observed
+ * arity 3); both are parameters and are passed on. */
+void invoke_virtual_slot_3_on_member_10466604(void *param_1, uint32_t event, uint32_t param_3)
 
 {
   int *piVar1;
 
   piVar1 = *(int **)((int)param_1 + 0x134);
   if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1, event);
+    (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1, event, param_3);
   }
   return;
 }

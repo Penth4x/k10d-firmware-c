@@ -20,7 +20,7 @@ int send_cpucom_command_sequence_1045f174(int param_1,void *param_2,int param_3)
     cpucom_resp_set_insize(*(void **)(param_1 + 0x18),(uint)*(byte *)(param_3 * 2 + 0x105a5dd5/*ROM*/));
     set_object_field_at_offset_0x14(*(void **)(param_1 + 0x18),param_2);
     write_word_at_offset_16(*(void **)(param_1 + 0x18),0x1030001);
-    iVar2 = get_registered_reply_code((void *)param_1);
+    iVar2 = get_registered_reply_code((void *)param_1,*(uint32_t *)(param_1 + 0x18));
     if (iVar2 == 0) {
       delete_signal_semaphore((int *)(param_1 + 0x1c));
     }

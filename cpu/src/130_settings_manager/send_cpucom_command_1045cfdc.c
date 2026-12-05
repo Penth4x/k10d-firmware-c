@@ -34,7 +34,7 @@ uint32_t send_cpucom_command_1045cfdc(int *param_1,void *param_2,int param_3,uin
     set_object_field_at_offset_0x14((void *)param_1[6],param_1 + 1);
     write_word_at_offset_16((void *)param_1[6],0x1020001);
     eventflag_clr_flg(param_1 + 0xd,1);
-    iVar4 = get_registered_reply_code(param_1);
+    iVar4 = get_registered_reply_code(param_1,param_1[6]);
     if (iVar4 == 0) {
       invoke_virtual_slot_two_104272e4(piVar5,0x1020001,0);
       invoke_listener_slot_two(piVar5);

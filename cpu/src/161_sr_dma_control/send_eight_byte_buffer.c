@@ -37,6 +37,6 @@ void send_eight_byte_buffer(uint32_t param_1,int param_2,int param_3)
     forward_param_to_helper_1046c8e8(iVar1,auStack_10);
     free_heap_if_flag_set_1045c56c(auStack_10,2);
   }
-  call_helper_with_second_arg_1046c8d6(iVar1);
+  call_helper_with_second_arg_1046c8d6(iVar1,(uint16_t *)(param_2));
   return;
 }

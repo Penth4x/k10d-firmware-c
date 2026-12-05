@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_subobject_slot_two(cls_105c2b6c *param_1)
+uint32_t invoke_subobject_slot_two(cls_105c2b6c *param_1,uint32_t param_2)
 
 {
   store_query_result_at_offset_8_104eb9c4(&param_1->field_0x4);

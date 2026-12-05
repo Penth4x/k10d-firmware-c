@@ -17,18 +17,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_mode_event_request(cls_105c2050 *param_1,uint param_2)
+/* forwards the event code (r5) and its argument (r6) unchanged into the virtual call
+ * (stock touches only r4; qemu FRN_ARITY arity 3) */
+void dispatch_mode_event_request(cls_105c2050 *param_1,uint param_2,uint32_t param_3)
 
 {
   int iVar1;
   
   if ((param_2 & 0xffff0000) == 0x130000) {
     iVar1 = *(uint32_t *)(param_1->field_0x14);
-    (((vtbl_entry*)(iVar1))[11].fn)((int)param_1->field_0x14 + (int)((vtbl_entry*)(iVar1))[11].adj);
+    (((vtbl_entry*)(iVar1))[11].fn)((int)param_1->field_0x14 + (int)((vtbl_entry*)(iVar1))[11].adj, param_2, param_3);
   }
   else {
     iVar1 = *(uint32_t *)(param_1->field_0xc);
-    (((vtbl_entry*)(iVar1))[3].fn)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar1))[3].adj);
+    (((vtbl_entry*)(iVar1))[3].fn)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar1))[3].adj, param_2, param_3);
   }
   return;
 }

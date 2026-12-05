@@ -68,7 +68,7 @@ int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
         set_object_field_at_offset_0x14((void *)param_1[6],param_1 + 1);
         write_word_at_offset_16((void *)param_1[6],0x1050001);
         eventflag_clr_flg(param_1 + 0xd,3);
-        iStack_30 = get_registered_reply_code(param_1);
+        iStack_30 = get_registered_reply_code(param_1,param_1[6]);
         if (iStack_30 == 0) break;
         twai_flg_obj(param_1 + 0xd,3,(void *)0x0,_DAT_105a2af0/*ROM*/);
         cVar8 = '\0';

@@ -19,7 +19,7 @@
 void init_object_with_two_ids_1048fe52(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  set_display_layer_b_frame_1048f96e(param_1);
+  set_display_layer_b_frame_1048f96e(param_1,param_2);
   write_param_to_object_offset_0x14(param_1,param_3);
   write_fixed_register_values_10445f42(*(uint32_t *)(param_1 + 0x10));
   call_helper_with_0x4000_104453da(*(uint32_t *)(param_1 + 0x14));

@@ -13,12 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-int call_helper_with_second_arg_1046c8d6(int param_1)
+int call_helper_with_second_arg_1046c8d6(int param_1,uint16_t *param_2)
 
 {
   int iVar1;
-  uint16_t *r5_in;
   
-  iVar1 = apply_param_table_to_target(*(int *)(param_1 + 4),r5_in);
+  iVar1 = apply_param_table_to_target(*(int *)(param_1 + 4),param_2);
   return iVar1;
 }

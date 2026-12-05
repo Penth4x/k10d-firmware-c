@@ -34,7 +34,7 @@ uint32_t send_command_and_get_result(int *param_1,void *param_2)
     set_ptr_if_field_is_null(pvVar4,pvVar1);
     set_object_field_at_offset_0x14((void *)param_1[6],param_2);
     write_word_at_offset_16((void *)param_1[6],0x1040007);
-    uVar3 = get_registered_reply_code(param_1);
+    uVar3 = get_registered_reply_code(param_1,param_1[6]);
     delete_signal_semaphore(param_1 + 7);
   }
   return uVar3;

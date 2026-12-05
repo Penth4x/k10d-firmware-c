@@ -48,7 +48,7 @@ uint32_t iterate_and_check_queue_items(int param_1)
   } while (-1 < iVar3);
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x24));
   iVar5 = param_1 + 4;
-  iVar3 = call_kernel_with_offset_arg(iVar5);
+  iVar3 = call_kernel_with_offset_arg(iVar5,&iStack_c);
   puVar6 = puVar1;
   iVar2 = iStack_c;
   while (iStack_c = iVar2, iVar3 != 0) {
@@ -60,7 +60,7 @@ uint32_t iterate_and_check_queue_items(int param_1)
         uVar7 = 1;
       }
     }
-    iVar3 = call_kernel_with_offset_arg(iVar5);
+    iVar3 = call_kernel_with_offset_arg(iVar5,&iStack_c);
     iVar2 = iStack_c;
   }
   while (aiStack_19c[0] != 0) {

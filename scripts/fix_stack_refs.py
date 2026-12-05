@@ -20,8 +20,13 @@ def s32(h):
     v = int(h, 16)
     return v - (1 << 32) if v & 0x80000000 else v
 
+def code_only(text):
+    """the text with comments blanked (same length): the tool's own declaration comment names the
+    original stack0x range, and must never be read back as a reference (re-runs must be no-ops)"""
+    return re.sub(r'/\*.*?\*/|//[^\n]*', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text, flags=re.S)
+
 def fix(text, fname):
-    offs = sorted({s32(h) for h in NAME.findall(text)})
+    offs = sorted({s32(h) for h in NAME.findall(code_only(text))})
     neg = [o for o in offs if o < 0]
     if not neg: return text, 0, [o for o in offs if o >= 0]
     lo, hi = neg[0], neg[-1]
@@ -29,11 +34,15 @@ def fix(text, fname):
     m = re.search(r'^[\w \*]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(fname), text, re.M | re.S)
     if not m: return text, -1, []
     body = text[m.end():]
+    code = code_only(body)
     def amp(k): return '((uint8_t *)stk_frame + 0x%x)' % (s32(k.group(1)) - lo)
     def bare(k): return '((uint8_t *)stk_frame)[0x%x]' % (s32(k.group(1)) - lo)
-    n = len(re.findall(r'&\s*stack0xf[0-9a-f]{7}\b', body)) + len(re.findall(r'(?<!&)\bstack0xf[0-9a-f]{7}\b', body))
-    body = re.sub(r'&\s*stack0x(f[0-9a-f]{7})\b', amp, body)
-    body = re.sub(r'(?<![&\w])stack0x(f[0-9a-f]{7})\b', bare, body)
+    n = len(re.findall(r'&\s*stack0xf[0-9a-f]{7}\b', code)) + len(re.findall(r'(?<!&)\bstack0xf[0-9a-f]{7}\b', code))
+    # rewrite only occurrences OUTSIDE comments
+    spans = [(m.start(), m.end()) for m in re.finditer(r'/\*.*?\*/|//[^\n]*', body, re.S)]
+    incom = lambda i: any(a <= i < b for a, b in spans)
+    body = re.sub(r'&\s*stack0x(f[0-9a-f]{7})\b', lambda k: k.group(0) if incom(k.start()) else amp(k), body)
+    body = re.sub(r'(?<![&\w])stack0x(f[0-9a-f]{7})\b', lambda k: k.group(0) if incom(k.start()) else bare(k), body)
     decl = '\n  uint32_t stk_frame[%d];   /* frame slots Ghidra left untyped (stack0x%08x..) */' % (words, lo & 0xffffffff)
     return text[:m.end()] + decl + body, n, [o for o in offs if o >= 0]
 

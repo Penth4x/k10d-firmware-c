@@ -44,7 +44,7 @@ void send_two_config_blocks_and_compare(int param_1)
   puVar5[0xb] = 0;
   puVar5[0xf] = 0;
   alloc_and_init_small_struct_1045c524(auStack_18,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
-  iVar1 = call_helper_with_second_arg_1046c8d6(iVar1);
+  iVar1 = call_helper_with_second_arg_1046c8d6(iVar1,auStack_18);
   bVar2 = read_byte_at_offset_six(auStack_18);
   bVar3 = read_byte_at_offset_seven(auStack_18);
   format_string_to_buffer_10545140(auStack_68,&DAT_105a9fd8/*ROM*/,(void *)(uint)bVar2,(void *)(uint)bVar3);

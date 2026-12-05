@@ -35,7 +35,7 @@ void clear_flag_and_dispatch_event(int param_1)
   iVar4 = test_bit_in_object_field(*(uint32_t *)(param_1 + 0x5c));
   if ((iVar4 != 0) || (iVar4 = check_status_bit1(*(uint32_t *)(param_1 + 0x5c)), iVar4 != 0)) {
     set_mode_state_flag(param_1,1,0);
-    dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130006);
+    dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130006,*(uint32_t *)(param_1 + 0x1518));
   }
   return;
 }

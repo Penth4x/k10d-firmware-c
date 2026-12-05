@@ -34,7 +34,7 @@ bool screen_activate_ondemand(void *container,void *screen_ctx)
 
   block = (void *)get_system_heap();
   block = (void *)mempool_get_block(block,(void *)(&DAT_00000200),2);
-  obj = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/));
+  obj = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/),screen_ctx);
   bVar1 = true;
   vret = (((vtbl_entry*)(*(int *)(obj + 4)))[3].fn)
                  (((vtbl_entry*)(*(int *)(obj + 4)))[3].adj + obj,0);

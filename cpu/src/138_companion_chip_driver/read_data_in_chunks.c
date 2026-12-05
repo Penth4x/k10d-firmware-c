@@ -87,7 +87,7 @@ int read_data_in_chunks(int *param_1,void *param_2,uint *param_3,int param_4)
         set_object_field_at_offset_0x14((void *)param_1[6],param_1 + 1);
         write_word_at_offset_16((void *)param_1[6],0x1050003);
         eventflag_clr_flg(param_1 + 0xd,3);
-        iStack_20 = get_registered_reply_code(param_1);
+        iStack_20 = get_registered_reply_code(param_1,param_1[6]);
         if (iStack_20 == 0) break;
         cVar11 = '\0';
         twai_flg_obj(param_1 + 0xd,3,(void *)0x0,_DAT_105a2af0/*ROM*/);

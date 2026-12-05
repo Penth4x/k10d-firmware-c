@@ -18,7 +18,7 @@ void call_three_helpers_on_struct_1052b9e4(int *param_1, uint32_t param_x1)
 
 {
   call_kernel_with_short_id(param_1 + 1);
-  set_display_layer_b_frame_1048f96e(*param_1);
+  set_display_layer_b_frame_1048f96e(*param_1,param_x1);
   check_kernel_call_success_10459d88(param_1 + 1);
   return;
 }

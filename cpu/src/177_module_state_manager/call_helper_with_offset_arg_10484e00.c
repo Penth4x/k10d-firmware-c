@@ -13,12 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-int call_helper_with_offset_arg_10484e00(int param_1)
+int call_helper_with_offset_arg_10484e00(int param_1,int param_2)
 
 {
   int iVar1;
-  int r5_in;
   
-  iVar1 = compute_struct_offset_10428532(param_1 + 0x14,r5_in);
+  iVar1 = compute_struct_offset_10428532(param_1 + 0x14,param_2);
   return iVar1;
 }

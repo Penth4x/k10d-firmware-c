@@ -93,19 +93,19 @@ void apply_mode_setting_defaults_103e8d02(int param_1)
   }
   if (*(int *)(param_1 + 0x24) != 9) {
     iVar2 = *(int *)(param_1 + 8);
-    uVar1 = call_helper_with_offset_arg_10484e00(iVar2);
+    uVar1 = call_helper_with_offset_arg_10484e00(iVar2,0);
     *puVar5 = 0;
     call_helper_on_two_pointers_10484ba2(iVar2,0,uVar1,4,*puVar5);
   }
   if (*(int *)(param_1 + 0x24) != 10) {
     iVar2 = *(int *)(param_1 + 8);
-    uVar1 = call_helper_with_offset_arg_10484e00(iVar2);
+    uVar1 = call_helper_with_offset_arg_10484e00(iVar2,1);
     *puVar5 = 0;
     call_helper_on_two_pointers_10484ba2(iVar2,1,uVar1,4,*puVar5);
   }
   if (*(int *)(param_1 + 0x24) != 0xb) {
     iVar2 = *(int *)(param_1 + 8);
-    uVar1 = call_helper_with_offset_arg_10484e00(iVar2);
+    uVar1 = call_helper_with_offset_arg_10484e00(iVar2,2);
     *puVar5 = 0;
     call_helper_on_two_pointers_10484ba2(iVar2,2,uVar1,4,*puVar5);
   }
