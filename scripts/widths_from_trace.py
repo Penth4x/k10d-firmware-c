@@ -81,15 +81,21 @@ def first_param_types():
     return res
 
 def naming_functions():
-    """function va -> set of absolute addresses its source NAMES (DAT_x / _DAT_x / <p>Ram<x>).
-    A global's declared width is the width the code that names it uses; accesses from code that
-    does not name it (crt0's RAM clear, fill/copy helpers, reused heap) say nothing about its type."""
+    """function va -> {absolute address: set of the NAMES its source uses for it} (DAT_x / _DAT_x /
+    <p>Ram<x>). A global's declared width is the width the code that names it uses; accesses from
+    code that does not name it (crt0's RAM clear, fill/copy helpers, reused heap) say nothing about
+    its type. Per NAME, not per address: Ghidra's `_DAT_x` exists because some code accesses x
+    wider than the byte `DAT_x` -- a byte store by a DAT_x user is no evidence about _DAT_x
+    (_DAT_8001053c, the pending-key word, was narrowed to uint8_t that way and the rear buttons died)."""
     sys.path.insert(0, HERE); import k10d_headers
     out = {}
-    rx = re.compile(r'\b(?:_?DAT_|[a-z]+Ram)([0-9a-f]{8})\b')
+    rx = re.compile(r'\b((?:_?DAT_|[a-z]+Ram)([0-9a-f]{8}))\b')
     for n, va, p in k10d_headers.all_entries(asm=False):
         if k10d_headers.entries(p)[0][1] != va: continue
-        out[va] = {int(a, 16) for a in rx.findall(open(p, encoding='utf-8', errors='replace').read())}
+        d = collections.defaultdict(set)
+        for name, a in rx.findall(open(p, encoding='utf-8', errors='replace').read()):
+            d[int(a, 16)].add(name)
+        out[va] = d
     return out
 
 def address_arith_uses():
@@ -123,7 +129,7 @@ def main():
     users = field_users()
     fnoff = collections.defaultdict(collections.Counter)    # (func va, offset) -> Counter(width)
     fld = collections.defaultdict(collections.Counter)     # (struct, off) -> Counter(width)
-    glb = collections.defaultdict(collections.Counter)     # addr -> Counter(width)
+    glb = collections.defaultdict(collections.Counter)     # global name -> Counter(width)
     # ctx -> stack of [struct, base, size, pending]  (None = not a cls_X method). A constructor called
     # with this == NULL allocates the object itself: its base is only known at RET (the return value),
     # so its own accesses are buffered in `pending` and mapped to offsets when it returns.
@@ -148,8 +154,9 @@ def main():
             a, w = r[3], t & 0xf
             # absolute addresses (IO/MMIO, internal RAM, SDRAM globals): only accesses made by a
             # function whose source names that address count
-            if fstack[ctx] and a in names.get(fstack[ctx][-1], ()):
-                glb[a][w] += 1
+            if fstack[ctx]:
+                for nm in names.get(fstack[ctx][-1], {}).get(a, ()):
+                    glb[nm][w] += 1
             top = open_[ctx][-1] if open_[ctx] else None
             if top and top[3] is not None:
                 top[3].append((a, w))
@@ -225,15 +232,19 @@ def main():
     decls = collections.defaultdict(list)
     for m in re.finditer(r'^extern\s+(?:volatile\s+)?(uint8_t|uint16_t|uint32_t)\s+((?:_?DAT_|[a-z]+Ram)([0-9a-f]{8}));', gtext, re.M):
         decls[int(m.group(3), 16)].append((m.group(1), m.group(2)))
-    for a, ws in sorted(glb.items()):
-        if a not in decls: continue
+    byname = {name: ty for lst in decls.values() for ty, name in lst}
+    if '--dump-globals' in sys.argv:
+        import json
+        json.dump({n: {str(w): c for w, c in ws.items()} for n, ws in glb.items()},
+                  open(sys.argv[sys.argv.index('--dump-globals') + 1], 'w'), indent=0, sort_keys=True)
+    for name, ws in sorted(glb.items()):
+        if name not in byname: continue
         if len(ws) > 1: gskip['multi-width'] += 1; continue
-        w = next(iter(ws))
-        for ty, name in decls[a]:           # DAT_x, _DAT_x, and Ghidra typed-RAM <p>Ram<x> names
-            if name in arith_globs:
-                gskip['address-arithmetic (array-style) use'] += 1; continue
-            if ty != TY[w]: gedits.append((name, ty, TY[w], sum(ws.values())))
-    print('address-named globals: %d traced addresses declared, %d declaration corrections, skipped: %s' % (sum(1 for a in glb if a in decls), len(gedits), dict(gskip)))
+        w = next(iter(ws)); ty = byname[name]
+        if name in arith_globs:
+            gskip['address-arithmetic (array-style) use'] += 1; continue
+        if ty != TY[w]: gedits.append((name, ty, TY[w], sum(ws.values())))
+    print('address-named globals: %d traced names declared, %d declaration corrections, skipped: %s' % (sum(1 for n in glb if n in byname), len(gedits), dict(gskip)))
     for g in gedits[:40]: print('   %-16s %s -> %s   (%d stock accesses)' % g)
     if apply:
         # OFFSET-PRESERVING rewrite: only the field line and the padding right after it change.
