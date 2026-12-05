@@ -1,0 +1,87 @@
+# Makefile — K10D firmware via fr30-elf-gcc/as/ld (no Softune). Mode A packed-overlay.
+# Builds ALL cpu/src/*.c + cpu/gen/*.asm, links into gnu-out/firmware_gnu.elf.
+# Outputs go to gnu-out/ (never touches cpu/out/ — the fcc build).
+
+export PATH := /home/memorai/fr30-toolchain/bin:$(PATH)
+CC      = fr30-elf-gcc
+AS      = fr30-elf-as
+LD      = fr30-elf-ld
+OBJCOPY = fr30-elf-objcopy
+OBJDUMP = fr30-elf-objdump
+
+CODEBASE ?= 0x10840000
+CFLAGS   = -O1 -std=c11 -ffreestanding -funsigned-char -fleading-underscore \
+           -Wno-implicit-function-declaration \
+           -Wno-error=incompatible-pointer-types \
+           -Wno-error=int-conversion \
+           -Wno-error=int-to-pointer-cast \
+           -Wno-error=pointer-to-int-cast \
+           -Wno-error=switch-outside-range \
+           -Wno-error=overflow \
+           -Wno-error=shift-count-overflow \
+           -Wno-error=compare-distinct-pointer-types \
+           -I gnu-compat/include -I cpu/include
+GEN      = $(wildcard cpu/gen/*.asm)
+CSRC     = $(wildcard cpu/src/*/*.c)
+OUT      = gnu-out
+COBJ     = $(OUT)/obj
+GENOBJ   = $(OUT)/genobj
+CFLAGS_S = $(CFLAGS) -S
+
+# C objects: one .o per .c
+COBJS    = $(patsubst cpu/src/%.c,$(COBJ)/%.o,$(CSRC))
+# Gen asm: convert to .s then assemble to .o
+GENOBJS  = $(patsubst cpu/gen/%.asm,$(GENOBJ)/%.o,$(GEN))
+# libgcc shim (divsi3/modsi3/frv_reg_unset) — this GCC mirror has no libgcc.a
+SHIMOBJ  = $(OUT)/libgcc_shim.o
+# libc shim (strncpy) — freestanding build, no libc
+LIBCOBJ  = $(OUT)/libc_shim.o
+
+.PHONY: all clean link
+all: $(OUT)/firmware_gnu.elf
+
+$(SHIMOBJ): gnu-compat/libgcc_shim.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(LIBCOBJ): gnu-compat/libc_shim.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.cmd
+	@echo "=== BUILD SUMMARY ==="
+	@echo "C objects:   $(shell find $(COBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(CSRC))"
+	@echo "Gen objects: $(shell find $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(GEN))"
+	@echo "C failures:  $(shell find $(COBJ) -name '*.FAIL' 2>/dev/null | wc -l)"
+	@echo "Gen failures:$(shell find $(GENOBJ) -name '*.FAIL' 2>/dev/null | wc -l)"
+	@echo "incompatible-pointer-types warnings: $(shell cat $(COBJ)/*/*.err 2>/dev/null | grep -c 'incompatible pointer type')"
+	@echo "implicit-function-declaration warnings: $(shell cat $(COBJ)/*/*.err 2>/dev/null | grep -c 'implicit declaration')"
+	@# Link only objects that exist (skip .FAIL) — use a RESPONSE FILE (too many for argv)
+	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst; \
+	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst; \
+	echo "$(LIBCOBJ)" >> $(OUT)/objects.lst; \
+	echo "LINKING $$(wc -l < $(OUT)/objects.lst) objects..." ; \
+	{ cat $(OUT)/link.cmd; echo "@$(OUT)/objects.lst"; } > $(OUT)/ldfull.cmd; \
+	$(LD) @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
+	rc=$$?; \
+	if [ $$rc -ne 0 ]; then echo "LINK FAILED (rc=$$rc):"; head -15 $(OUT)/link.err; else \
+	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|CRT0|ENTRY|SYSTRAP" | head -6; fi
+
+# Generate the ld command (section-start for every LOCATEd section + CODE base + entry)
+$(OUT)/link.cmd: $(GEN)
+	@python3 scripts/gen_link_cmd.py $(CODEBASE) > $@
+	@echo "link.cmd: $(shell wc -l < $@) section-start args"
+
+# C compile — record failures, don't halt (we want the full failure count)
+$(COBJ)/%.o: cpu/src/%.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+
+# Gen asm: convert FASM->gas, assemble (record failures too)
+$(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
+	@mkdir -p $(dir $@)
+	@python3 scripts/fasm2gas.py $< $(dir $@)/$*.s
+	@$(AS) -o $@ $(dir $@)/$*.s 2> $@.err || { echo "ASM FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+
+clean:
+	rm -rf $(OUT)

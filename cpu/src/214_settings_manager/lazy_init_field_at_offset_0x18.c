@@ -22,7 +22,7 @@ bool lazy_init_field_at_offset_0x18(int param_1)
   
   bVar1 = *(int *)(param_1 + 0x18) == 0;
   if (bVar1) {
-    FUN_104ad2d4(*(uint32_t *)(param_1 + 0xc));
+    FUN_104ad2d4((uint32_t *)(*(uint32_t *)(param_1 + 0xc)),0,0,0);
     *(uint32_t *)(param_1 + 0x18) = 1;
   }
   return bVar1;
