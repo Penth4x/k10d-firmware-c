@@ -86,6 +86,17 @@ def origin(insns, j, t, reg):
                 if not mk: return ('OTHER', t)
                 off = int(mk.group(1), 0)
             return ('FIELD', (src, off))
+    # `ld/lduh/ldub @rB,reg` where rB was last set to an absolute address (ldi:32): a GLOBAL's value
+    # (poll_virtual_status_flag keeps the pending-key word *0x8001053c in r5 for its vtable call)
+    m = re.match(r'(ld|lduh|ldub) @(r\d+),%s$' % reg, t)
+    if m:
+        rb = m.group(2)
+        for _, x, _ in reversed(insns[:j]):
+            if x.startswith('call'): break
+            if writes(x, rb):
+                ma = re.match(r'ldi:32 #(0x[0-9a-f]+)(?: <[^>]*>)?,%s$' % rb, x)
+                if ma: return ('GLOBAL', (int(ma.group(1), 16), {'ld': 4, 'lduh': 2, 'ldub': 1}[m.group(1)]))
+                break
     m = re.match(r'mov (r(?:8|9|10|11)),%s$' % reg, t)
     if m:
         rs = m.group(1)

@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_single_subobj(cls_1059e408 *param_1)
+uint32_t dispatch_single_subobj(cls_1059e408 *param_1,uint32_t param_2)
 
 {
   int *piVar1;
@@ -24,7 +24,7 @@ uint32_t dispatch_single_subobj(cls_1059e408 *param_1)
     uVar2 = 0;
   }
   else {
-    uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
+    uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,param_2);
   }
   return uVar2;
 }

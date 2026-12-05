@@ -22,6 +22,6 @@ void call_two_object_methods(cls_105a05a0 *param_1)
 
 {
   clear_bit_2_of_word_at_offset_0x18_1043c6d8((int)param_1);
-  dispatch_single_subobj((void *)&param_1->field_0x8);
+  dispatch_single_subobj((void *)&param_1->field_0x8,__frv_reg_unset(5));
   return;
 }

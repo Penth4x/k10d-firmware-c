@@ -26,11 +26,11 @@ uint32_t dispatch_object_state_flags(cls_105a0b94 *param_1)
   
   uVar2 = 0;
   bVar1 = *(byte *)param_1->field_0x2c;
-  if (((bVar1 & 2) != 0) && (uVar2 = dispatch_single_subobj(&param_1->field_0x8), (bVar1 & 0xe0) != 0)) {
+  if (((bVar1 & 2) != 0) && (uVar2 = dispatch_single_subobj(&param_1->field_0x8,__frv_reg_unset(5)), (bVar1 & 0xe0) != 0)) {
     clear_bit_2_of_flag_at_offset_0x24((int)(param_1));
   }
   if (((bVar1 & 1) != 0) && ((bVar1 & 8) != 0)) {
-    uVar2 = dispatch_single_subobj(&param_1->field_0x8);
+    uVar2 = dispatch_single_subobj(&param_1->field_0x8,__frv_reg_unset(5));
   }
   return uVar2;
 }

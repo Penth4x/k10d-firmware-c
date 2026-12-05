@@ -31,7 +31,7 @@ void cls_105c2d24_delete(cls_105c2d24 *param_1,uint param_2)
     param_1->field_0x4 = 0x105f9a44/*ROM*/;
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(__frv_reg_unset(4),0x10,0x20c,(void *)(__frv_reg_unset(7)),__frv_reg_unset(0));
+    lens_fw_update_teardown(__frv_reg_unset(4),0x10,0x20c,(void *)(__frv_reg_unset(7)),0x0);
     *(void **)&param_1[1].field_0x250 = &DAT_105f9250/*ROM*/;
     *(void **)&param_1[1].field_0x250 = &DAT_105f91c0/*ROM*/;
     *puVar1 = 0;

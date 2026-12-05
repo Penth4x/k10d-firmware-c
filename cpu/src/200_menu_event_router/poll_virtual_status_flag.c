@@ -27,7 +27,7 @@ int poll_virtual_status_flag(cls_105b5410 *param_1)
   iVar3 = 0xffff;
   if ((_DAT_8001053c/*SDRAM*/ != 0xffff) &&
      (iVar2 = (((vtbl_entry*)(param_1->field_0x0))[2].fn)
-                        ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj),
+                        ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj,(uint32_t)_DAT_8001053c),
      iVar1 = _DAT_8001053c/*SDRAM*/, iVar2 == 0)) {
     _DAT_8001053c/*SDRAM*/ = 0xffff;
     iVar3 = iVar1;

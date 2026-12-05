@@ -21,7 +21,7 @@ uint32_t dispatch_virtual_slot_two_on_offset(cls_105a7d14 *param_1,int param_2)
   
   uVar1 = 0;
   if (param_2 == 0xf) {
-    uVar1 = dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x4);
+    uVar1 = dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x4,0xf);
   }
   return uVar1;
 }

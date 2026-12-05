@@ -16,6 +16,6 @@
 void call_virtual_slot_two_on_member_10450f5c(cls_105a20cc *param_1)
 
 {
-  dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x8);
+  dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x8,__frv_reg_unset(5));
   return;
 }
