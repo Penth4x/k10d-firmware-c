@@ -9,35 +9,34 @@
 uint32_t validate_and_set_flag_on_event(cls_10599b14 *param_1,uint32_t param_2,int *param_3)
 
 {
-  int iVar1;
-  
+  uint32_t bit;
+
   param_1->field_0x40 = param_2;
   param_1->field_0x44 = (uintptr_t)(param_3);
-  iVar1 = param_1->field_0x40;
-  if (iVar1 == 0xc0004) goto LAB_1040a348;
-  if (iVar1 < 0xc0005) {
-    if (iVar1 == 0x1000e) {
-      set_flag_from_pointer((int)(param_1),(int *)(param_3));
-      goto LAB_1040a348;
-    }
-    if (iVar1 != 0xc0001) {
-      if ((iVar1 != 0xc0002) && (iVar1 != 0xc0003)) {
-        return 0;
-      }
-      goto LAB_1040a348;
-    }
-  }
-  else {
-    if (((iVar1 == 0xc0005) || (iVar1 == 0xc0006)) || (iVar1 == 0xc0007)) goto LAB_1040a348;
-    if (iVar1 != 0xc0008) {
-      return 0;
-    }
-  }
-  if (((param_3 != (int *)0x0) && (param_3 != (int *)0x1)) &&
-     ((param_3 != (int *)0x2 && (param_3 != (int *)0x3)))) {
+  /* stock: each event id raises its own bit (set in the branch delay slot before the shared
+     set_flg_obj tail) */
+  switch (param_1->field_0x40) {
+  case 0xc0001:
+    if ((uint)param_3 > 3) return 0;
+    bit = 0x1;
+    break;
+  case 0xc0002: bit = 0x2; break;
+  case 0xc0003: bit = 0x4; break;
+  case 0xc0004: bit = 0x8; break;
+  case 0xc0005: bit = 0x10; break;
+  case 0xc0006: bit = 0x20; break;
+  case 0x1000e:
+    set_flag_from_pointer((int)(param_1),(int *)(param_3));
+    bit = 0x80;
+    break;
+  case 0xc0007: bit = 0x100; break;
+  case 0xc0008:
+    if ((uint)param_3 > 3) return 0;
+    bit = 0x200;
+    break;
+  default:
     return 0;
   }
-LAB_1040a348:
-  set_flg_obj(&param_1->field_0x18, 0x80);
+  set_flg_obj(&param_1->field_0x18, bit);
   return 0;
 }

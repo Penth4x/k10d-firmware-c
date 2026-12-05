@@ -114,6 +114,10 @@ uint32_t validate_event_id_and_set_flag(cls_105c2e90 *param_1,int param_2)
     }
   }
 code_r0x104efcf8:
-  set_flg_obj(&param_1->field_0x28, 0x2);
+  /* stock enters this tail from each group with its own bit in r5 (sim_case_table.py --func) */
+  set_flg_obj(&param_1->field_0x28,
+              param_2 == 0x10036 ? 0x2 :
+              param_2 == 0x1020002 ? 0x8 :
+              (0xa0001 <= param_2 && param_2 <= 0xa000a) ? 0x4 : 0x1);
   return 0;
 }

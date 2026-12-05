@@ -24,6 +24,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
 {
   uint32_t uVar1;
   int iVar2;
+  uint32_t bit;
   
   if (param_2 == 0xd00010) {
     iVar2 = 0x1540;
@@ -185,6 +186,21 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
       iVar2 = 0x1540;
     }
   }
-  set_flg_obj((uint32_t *)((int)&param_1->field_0x0 + iVar2), 0x2);
+  /* stock enters this tail with a per-event bit in r5 (sim_case_table.py --func 104130aa --all) */
+  switch (param_2) {
+  case 0x1140001: case 0x1170001: bit = 0x1; break;
+  case 0x1140002: case 0x1170002: bit = 0x2; break;
+  case 0x1170003: bit = 0x4; break;
+  case 0x1170004: bit = 0x8; break;
+  case 0xf00005: bit = 0x10; break;
+  case 0xd00005: case 0xd00009: bit = 0x20; break;
+  case 0xd00010: bit = 0x100; break;
+  case 0xf00001: bit = 0x400; break;
+  case 0xf00004: bit = 0x1000; break;
+  case 0xf00003: bit = 0x2000; break;
+  case 0xf0000b: bit = 0x4000; break;
+  default: bit = 0x8000; break;          /* 0xf00006, 0xf00007 */
+  }
+  set_flg_obj((uint32_t *)((int)&param_1->field_0x0 + iVar2), bit);
   return 0;
 }

@@ -14,10 +14,13 @@
 #include "funcs.h"
 
 uint32_t set_flag_on_param_one(cls_105d4ed8 *param_1,int param_2)
-
 {
-  if (((param_2 == 0x300001) || (param_2 == 0x300002)) || (param_2 == 0x400001)) {
-    set_flg_obj((void *)&param_1->field_0x2c, 0x4);
-  }
+  uint32_t bit;
+
+  if (param_2 == 0x300001) bit = 1;
+  else if (param_2 == 0x300002) bit = 2;
+  else if (param_2 == 0x400001) bit = 4;
+  else return 0;
+  set_flg_obj((void *)&param_1->field_0x2c, bit);
   return 0;
 }

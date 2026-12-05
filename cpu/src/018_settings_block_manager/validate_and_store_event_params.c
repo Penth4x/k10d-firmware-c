@@ -6,97 +6,36 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Instruction at (ram,0x1036b3e8) overlaps instruction at (ram,0x1036b3e6)
-    */
-/* WARNING: Type propagation algorithm not settling */
-
 uint32_t validate_and_store_event_params(cls_10599c24 *event_rec, int event_id, int sub_id)
-
 {
+  uint32_t n;
+  int ok;
+
   event_rec->field_0x4 = event_id;
-  if (0x16 < event_id - 0xc0001U) {
-    event_rec->field_0x8 = sub_id;
+  event_rec->field_0x8 = sub_id;
+  n = event_id - 0xc0001U;
+  if (0x16 < n) {
     return 0;
   }
-  event_rec->field_0x8 = sub_id;
-  switch(event_id) {
-  case 0xc0001:
-    if ((sub_id == 0) || (sub_id == 1)) goto LAB_1036b6d2;
-    goto joined_r0x1036b6c6;
-  case 0xc0002:
-    break;
-  case 0xc0003:
-    break;
-  case 0xc0004:
-    break;
-  case 0xc0005:
-    break;
+  /* stock: jump table 0x10557cf8; event 0xc0001+n raises bit n in the event flag at 0x80018088 when
+     sub_id is one it accepts (table from scripts/sim_case_table.py) */
+  switch (event_id) {
   case 0xc0006:
-    goto LAB_1036b6d2;
-  case 0xc0007:
-    break;
-  case 0xc0008:
-    break;
   case 0xc0009:
-    goto LAB_1036b6d2;
-  case 0xc000a:
+    ok = 1;
     break;
-  case 0xc000b:
+  case 0xc000d: case 0xc000e: case 0xc000f: case 0xc0010:
+    ok = ((uint)sub_id <= 3) || (sub_id == 11);
     break;
-  case 0xc000c:
-    goto joined_r0x1036b6be;
-  case 0xc000d:
-    if ((sub_id == 0) || (sub_id == 1)) goto LAB_1036b6d2;
-    goto joined_r0x1036b5f8;
-  case 0xc000e:
-    if (sub_id == 0) goto LAB_1036b6d2;
-    goto joined_r0x1036b5f4;
-  case 0xc000f:
-    goto joined_r0x1036b5f0;
-  case 0xc0010:
-joined_r0x1036b5f0:
-    if (sub_id != 0) {
-joined_r0x1036b5f4:
-      if (sub_id != 1) {
-joined_r0x1036b5f8:
-        if ((sub_id != 2) && ((sub_id != 3 && (sub_id != 0xb)))) {
-          return 0;
-        }
-      }
-    }
-    goto LAB_1036b6d2;
-  case 0xc0011:
-    goto joined_r0x1036b6be;
-  case 0xc0012:
+  case 0xc0014: case 0xc0016:
+    ok = ((uint)sub_id <= 5) || (sub_id == 10);
     break;
-  case 0xc0013:
+  default:
+    ok = ((uint)sub_id <= 3);
     break;
-  case 0xc0014:
-    goto joined_r0x1036b692;
-  case 0xc0015:
-    goto joined_r0x1036b6be;
-  case 0xc0016:
-joined_r0x1036b692:
-    if (((((sub_id != 0) && (sub_id != 1)) && (sub_id != 2)) &&
-        ((sub_id != 3 && (sub_id != 4)))) && ((sub_id != 5 && (sub_id != 10)))) {
-      return 0;
-    }
-    goto LAB_1036b6d2;
-  case 0xc0017:
-joined_r0x1036b6be:
-    if (sub_id == 0) goto LAB_1036b6d2;
-    goto joined_r0x1036b6c2;
   }
-  if (sub_id != 0) {
-joined_r0x1036b6c2:
-    if (sub_id != 1) {
-joined_r0x1036b6c6:
-      if ((sub_id != 2) && (sub_id != 3)) {
-        return 0;
-      }
-    }
+  if (ok) {
+    set_flg_obj((uint32_t *)0x80018088/*SDRAM*/, 1u << n);
   }
-LAB_1036b6d2:
-  set_flg_obj((uint32_t *)0x80018088/*SDRAM*/, 0x400000);
   return 0;
 }

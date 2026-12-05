@@ -16,123 +16,36 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Instruction at (ram,0x1050749a) overlaps instruction at (ram,0x10507498)
-    */
-
 uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
 
 {
-  uint32_t *puVar1;
-  uint32_t *puVar2;
+  uint32_t *status;
+  uint32_t bit;
   int iVar3;
-  
+
   iVar3 = dispatch_mode_update_request_10507fb0((int)(param_1),(int *)(param_3));
+  status = (uint32_t *)0x0;
+  if (param_1->field_0x8c < 2) {
+    status = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
+  }
   if (iVar3 == 0) {
-    puVar1 = (uint32_t *)0x0;
-    if (param_1->field_0x8c < 2) {
-      puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-    }
-    puVar1[0xc] = 0;
+    status[0xc] = 0;
   }
-  if (param_2 == 0x10008) {
-    if (iVar3 != 0) {
-      puVar1 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar2 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar2 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar1[0xc] = puVar2[0xc] | 0x40;
-    }
+  /* stock: every case jumps into one shared tail with its own bit in r5 (set in the branch delay
+     slot), whether or not the request succeeded; an unknown code returns without raising a flag */
+  switch (param_2) {
+  case 0x10000: bit = 0x01; break;
+  case 0x10002: bit = 0x02; break;
+  case 0x10003: bit = 0x04; break;
+  case 0x42000: bit = 0x08; break;
+  case 0x10036: bit = 0x10; break;
+  case 0x1000f: bit = 0x20; break;
+  case 0x10008: bit = 0x40; break;
+  default: return 0;
   }
-  else if (param_2 < 0x10009) {
-    if (param_2 == 0x10000) {
-      if (iVar3 != 0) {
-        puVar1 = (uint32_t *)0x0;
-        if (param_1->field_0x8c < 2) {
-          puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-        }
-        puVar2 = (uint32_t *)0x0;
-        if (param_1->field_0x8c < 2) {
-          puVar2 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-        }
-        puVar1[0xc] = puVar2[0xc] | 1;
-      }
-    }
-    else if (param_2 == 0x10002) {
-      if (iVar3 != 0) {
-        puVar1 = (uint32_t *)0x0;
-        if (param_1->field_0x8c < 2) {
-          puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-        }
-        puVar2 = (uint32_t *)0x0;
-        if (param_1->field_0x8c < 2) {
-          puVar2 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-        }
-        puVar1[0xc] = puVar2[0xc] | 2;
-      }
-    }
-    else {
-      if (param_2 != 0x10003) {
-        return 0;
-      }
-      if (iVar3 != 0) {
-        puVar1 = (uint32_t *)0x0;
-        if (param_1->field_0x8c < 2) {
-          puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-        }
-        puVar2 = (uint32_t *)0x0;
-        if (param_1->field_0x8c < 2) {
-          puVar2 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-        }
-        puVar1[0xc] = puVar2[0xc] | 4;
-      }
-    }
+  if (iVar3 != 0) {
+    status[0xc] |= bit;
   }
-  else if (param_2 == 0x1000f) {
-    if (iVar3 != 0) {
-      puVar1 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar2 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar2 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar1[0xc] = puVar2[0xc] | 0x20;
-    }
-  }
-  else if (param_2 == 0x10036) {
-    if (iVar3 != 0) {
-      puVar1 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar2 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar2 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar1[0xc] = puVar2[0xc] | 0x10;
-    }
-  }
-  else {
-    if (param_2 != 0x42000) {
-      return 0;
-    }
-    if (iVar3 != 0) {
-      puVar1 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar1 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar2 = (uint32_t *)0x0;
-      if (param_1->field_0x8c < 2) {
-        puVar2 = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
-      }
-      puVar1[0xc] = puVar2[0xc] | 8;
-    }
-  }
-  set_flg_obj(&param_1->field_0x328, 0x40);
+  set_flg_obj(&param_1->field_0x328, bit);
   return 0;
 }
