@@ -220,10 +220,22 @@ switchD_1050506e_default:
   uVar3 = *(ushort *)(param_4 + 0x1c);
   *(uint16_t *)(puVar13 + 2) = *(uint16_t *)((int)param_4 + 0x72);
   write_packed_nibble_word(iVar7,uVar1,uVar2,uVar3,*(ushort *)(puVar13 + 2));
-  if ((param_4[0x1d] != 0) && (iVar12 - 2U < 6)) {
-                    /* WARNING: Could not recover jumptable at 0x105053e8. Too many branches */
-    (((vtbl_entry*)((iVar12 - 2U) * 4))[34318854].fn)();
-    return;
+  /* stock: jump table 0x105d5034 indexed by iVar12 - 2; every case then joins the common tail */
+  if (param_4[0x1d] != 0) {
+    switch (iVar12) {
+    case 2:
+    case 4:
+    case 5:
+      store_nine_masked_words(uVar8,(ushort *)param_4[0x1d]);
+      break;
+    case 6:
+      store_twelve_masked_words(uVar8,(ushort *)param_4[0x1d]);
+      break;
+    case 3:
+    case 7:
+      copy_sixteen_masked_words(uVar8,(ushort *)param_4[0x1d]);
+      break;
+    }
   }
   set_object_mode_flags((int)(param_1),(int)(param_2),(uint32_t)(param_3));
   return;
