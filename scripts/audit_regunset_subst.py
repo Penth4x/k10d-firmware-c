@@ -13,14 +13,17 @@ included) the stock code is scanned BACKWARD for the last write of rN in the sam
     LITERAL K  -> the substitution is wrong; the fix is the literal (applied with --apply)
     FORWARD    -> no write back to the function entry: the parameter is right
     OTHER      -> rN set from something else: reported for hand review
-  audit_regunset_subst.py [--apply]
+  audit_regunset_subst.py [--apply] [--json rows.json]
 """
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
 import frdis, k10d_headers as K
 from emit_tree import split_args
-COMMIT = '8873ea2e'
+# every commit that replaced placeholders with parameters (7eb3ffc5 passed param_1 where
+# check_and_update_state_flag's stock code passes r9, the singleton's +4 field)
+COMMITS = ['8873ea2e', '7eb3ffc5', 'ee5e88fa', '618070de', '0333aafa', '56fa7602', '5fdc59d3', '35f69e03',
+           '39f0fa73', '10c79a5e', '4e2ee616', '86bd3e13', '42e8c8c3', '7a7fc85c', 'dde172d4']
 
 def calls(text, name):
     out = []
@@ -63,26 +66,49 @@ def writes(t, reg):
     if op.startswith(('st', 'cmp', 'btst', 'call', 'b', 'jmp', 'ret')): return False
     return re.search(r',%s$' % reg, ops) is not None
 
+def origin(insns, j, t, reg):
+    """the value a write `t` (at index j) puts in reg: LITERAL K; PARAM rP when it copies a callee-saved
+    register whose ONLY write in the function is `mov rP,rS` (rP an argument register) before the first
+    call (the prologue's parameter save); otherwise OTHER"""
+    m = re.match(r'ldi(?::\d+)? #(0x[0-9a-f]+|-?\d+),%s$' % reg, t)
+    if m: return ('LITERAL', int(m.group(1), 0))
+    m = re.match(r'mov (r(?:8|9|10|11)),%s$' % reg, t)
+    if m:
+        rs = m.group(1)
+        ws = [(k, x) for k, (_, x, _) in enumerate(insns) if writes(x, rs) and not x.startswith(('stm', 'ldm'))]
+        first_call = next((k for k, (_, x, _) in enumerate(insns) if x.startswith('call')), len(insns))
+        if len(ws) == 1:
+            k, x = ws[0]
+            mp = re.match(r'mov (r[4-7]),%s$' % rs, x)
+            # a call:d's delay slot runs before the call, so it still sees the incoming argument
+            if mp and (k < first_call or (k == first_call + 1 and insns[first_call][1].startswith('call:d'))):
+                return ('PARAM', mp.group(1))
+        return ('OTHER', '%s  [%s = %s]' % (t, rs, '; '.join(x for _, x in ws)[:60]))
+    return ('OTHER', t)
+
 def classify(insns, ci, reg):
     # the delay slot of call:d executes before the target
     if insns[ci][1].startswith('call:d') and ci + 1 < len(insns):
         t = insns[ci + 1][1]
-        if writes(t, reg):
-            m = re.match(r'ldi(?::\d+)? #(0x[0-9a-f]+|-?\d+),%s$' % reg, t)
-            return ('LITERAL', int(m.group(1), 0)) if m else ('OTHER', t)
+        if writes(t, reg): return origin(insns, ci + 1, t, reg)
     for j in range(ci - 1, -1, -1):
         t = insns[j][1]
+        # the delay slot of an EARLIER call:d runs before that call: reached it, the register holds that
+        # call's result (r4) or is clobbered
+        if j > 0 and insns[j - 1][1].startswith('call:d'):
+            return ('RETVAL', None) if reg == 'r4' else ('OTHER', 'clobbered by call')
+        if t.startswith('call') and reg == 'r4':
+            return ('RETVAL', None)
         if t.startswith('call') or re.match(r'b\w*', t.split()[0]) and not t.startswith(('band', 'bor', 'beor', 'btst')):
             # a call clobbers r4..r7; a branch target may join paths: stop, undecidable statically
             return ('OTHER', 'crosses ' + t.split()[0])
-        if writes(t, reg):
-            m = re.match(r'ldi(?::\d+)? #(0x[0-9a-f]+|-?\d+),%s$' % reg, t)
-            return ('LITERAL', int(m.group(1), 0)) if m else ('OTHER', t)
+        if writes(t, reg): return origin(insns, j, t, reg)
     return ('FORWARD', None)
 
 def main():
     apply = '--apply' in sys.argv
-    diff = subprocess.run(['git', '-C', ROOT, 'show', COMMIT, '--', 'cpu/src'], capture_output=True, text=True).stdout
+    diff = ''.join(subprocess.run(['git', '-C', ROOT, 'show', c, '--', 'cpu/src'], capture_output=True, text=True).stdout
+                   for c in COMMITS)
     by_file = {}; cur = None; minus = []
     for l in diff.split('\n'):
         if l.startswith('+++ b/'): cur = l[6:]; minus = []; continue
@@ -120,8 +146,17 @@ def main():
                 for ai in hit:
                     reg = 'r%d' % (4 + ai)
                     kind, val = classify(insns, sc[k], reg)
+                    if kind == 'PARAM':
+                        pm = re.search(r'\bparam_(\d)\b', args[ai])
+                        if pm and 'r%d' % (int(pm.group(1)) + 3) == val: kind = 'FORWARD'
+                        else: kind, val = 'WRONGPARAM', 'param_%d (%s)' % (int(val[1:]) - 3, val)
                     tally[kind] = tally.get(kind, 0) + 1
-                    rows.append((kind, path, cm, k, ai, args[ai].strip()[:40], val))
+                    rows.append((kind, path, cm, k, ai, args[ai].strip()[:40], val, caller_va, name2va[cm], insns[sc[k]][0]))
+                    if kind == 'WRONGPARAM':
+                        want = val.split()[0]
+                        sig = re.search(r'\b%s\s*\(([^)]*)\)\s*\{' % re.escape(hm.group(1)), text)
+                        if sig and re.search(r'\b%s\b' % want, sig.group(1)):
+                            fixes.setdefault(full, []).append((a, b, ai, ('param', want)))
                     if kind == 'LITERAL' and re.fullmatch(r'\(?\s*(\(\w+\s*\*?\)\s*)?\(?\s*(\(\w+\)\s*)?%s\s*\)?' % pname, args[ai].strip()):
                         fixes.setdefault(full, []).append((a, b, ai, val))
     seen = set(); out_rows = []
@@ -129,6 +164,10 @@ def main():
         key = r[1:6]
         if key in seen: continue
         seen.add(key); out_rows.append(r)
+    if '--json' in sys.argv:
+        import json
+        json.dump([dict(kind=r[0], path=r[1], callee=r[2], k=r[3], arg=r[4], text=r[5], caller_va=r[7], callee_va=r[8], call_pc=r[9])
+                   for r in out_rows if r[0] != 'FORWARD'], open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=0)
     for r in out_rows:
         if r[0] != 'FORWARD': print('  %-8s %s  %s() call#%d arg%d=%s  stock: %s' % (r[0], os.path.basename(r[1]), r[2], r[3], r[4] + 1, r[5], hex(r[6]) if isinstance(r[6], int) else r[6]))
     print('audit_regunset_subst: %s' % tally)
@@ -138,7 +177,10 @@ def main():
         for a, b, ai, val in sorted(set(fx), reverse=True):
             args = split_args(text[a:b])
             if ai >= len(args): continue
-            args[ai] = '0x%x' % val if val >= 0 else str(val)
+            if isinstance(val, tuple):           # WRONGPARAM: swap only the parameter token, keep the casts
+                args[ai] = re.sub(r'\bparam_\d\b', val[1], args[ai])
+            else:
+                args[ai] = '0x%x' % val if val >= 0 else str(val)
             text = text[:a] + ','.join(args) + text[b:]; nfix += 1
         if apply: open(full, 'w', encoding='utf-8').write(text)
     print('literal fixes: %d%s' % (nfix, '' if apply else ' (dry run)'))

@@ -12,8 +12,7 @@ void ensure_subobject_initialized(int param_1)
   uint32_t uVar1;
   
   if (*(int *)(param_1 + 8) == 0) {
-    get_or_create_singleton_object_104a2fde();
-    uVar1 = invoke_virtual_slots_on_object_104a335a((int *)(uint32_t)param_1);
+    uVar1 = invoke_virtual_slots_on_object_104a335a((int *)get_or_create_singleton_object_104a2fde());
     *(uint32_t *)(param_1 + 8) = uVar1;
   }
   return;
