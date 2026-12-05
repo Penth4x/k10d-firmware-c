@@ -11,13 +11,16 @@
 void process_state_flag_transition(cls_10562400 *param_1,uint32_t param_2)
 
 {
-  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[4];
+    uint32_t auStack_20[6];
+    uint8_t _pad_1c[8];
+  } _frm;
   int iVar1;
   uint uVar2;
   uint32_t uVar3;
   int iVar4;
   uintptr_t sp;
-  uint32_t auStack_20 [6];
   
   if ((char)param_1[0x46].field_0x8c != '\0') {
     *(uint8_t *)((int)&param_1[0x46].field_0x8c + 3) = 0;
@@ -41,25 +44,25 @@ void process_state_flag_transition(cls_10562400 *param_1,uint32_t param_2)
   if ((param_1[0x46].field_0x68 & uVar2) == 0) {
     if (((uint)param_1[0x46].field_0x74 & uVar2) != 0) {
       update_three_field_struct(&param_1[0x46].field_0x90,5,0,0);
-      swap_three_words_with_callbacks_10391b84(auStack_20 + 3,(int)&param_1[0x46].field_0x90);
+      swap_three_words_with_callbacks_10391b84(_frm.auStack_20 + 3,(int)&param_1[0x46].field_0x90);
       iVar1 = 0xc;
       do {
         iVar4 = iVar1 + -4;
-        *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)((int)auStack_20 + iVar1 + 8);
+        *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)((int)_frm.auStack_20 + iVar1 + 8);
         iVar1 = iVar4;
       } while (iVar4 != 0);
-      update_object_list_entry((int)param_1,auStack_20);
+      update_object_list_entry((int)param_1,_frm.auStack_20);
     }
   }
   else {
-    swap_three_words_with_callbacks_10391b84(auStack_20,(int)&param_1[0x46].field_0x90);
+    swap_three_words_with_callbacks_10391b84(_frm.auStack_20,(int)&param_1[0x46].field_0x90);
     iVar1 = 0xc;
     do {
       iVar4 = iVar1 + -4;
-      *(uint32_t *)((int)auStack_20 + iVar1 + 8) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
+      *(uint32_t *)((int)_frm.auStack_20 + iVar1 + 8) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
       iVar1 = iVar4;
     } while (iVar4 != 0);
-    uVar3 = update_object_list_entry((int)param_1,auStack_20 + 3);
+    uVar3 = update_object_list_entry((int)param_1,_frm.auStack_20 + 3);
     *(char *)&param_1[0x46].field_0x84 = (char)uVar3;
     *(uint8_t *)((int)&param_1[0x46].field_0x8c + 1) = 0;
   }

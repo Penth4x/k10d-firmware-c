@@ -9,12 +9,14 @@
 uint32_t get_setting_index_by_id_103d188a(cls_10595f9c *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  struct {   /* the stock frame: SP-0x30 .. SP+0x0, every local at its stock offset */
+    uint32_t auStack_30[10];
+    uint8_t _pad_28[8];
+  } _frm;
   int iVar1;
   uint uVar2;
   char cVar3;
   uintptr_t sp;
-  uint32_t auStack_30 [10];
   
   if (param_2 == 0x18b0012) {
     uVar2 = setting_get(param_1->field_0x8,0x91);
@@ -74,5 +76,5 @@ uint32_t get_setting_index_by_id_103d188a(cls_10595f9c *param_1,int param_2)
     }
     cVar3 = -8;
   }
-  return *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar3 + iVar1 * 4);
+  return *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x28)) + 0x0) + (int)cVar3 + iVar1 * 4);
 }

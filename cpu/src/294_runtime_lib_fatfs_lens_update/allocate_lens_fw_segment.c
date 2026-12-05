@@ -21,7 +21,13 @@
 int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param_4,int *param_5)
 
 {
-  uint32_t stk_frame[15];   /* frame slots Ghidra left untyped (stack0xffffffc4..) */
+  struct {   /* the stock frame: SP-0x3c .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[16];
+    uint uStack_2c;
+    uint8_t _pad_14[4];
+    uint uStack_24;
+    uint8_t _pad_1c[32];
+  } _frm;
   uint uVar1;
   int iVar2;
   uint uVar3;
@@ -31,12 +37,10 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
   uintptr_t sp;
   uint8_t *puVar7;
   int *piVar8;
-  uint uStack_2c;
-  uint uStack_24;
   
-  piVar8 = (int *)((uint8_t *)stk_frame + 0x0);
-  puVar7 = ((uint8_t *)stk_frame + 0x0);
-  uStack_24 = 0xffffffff;
+  piVar8 = (int *)((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0);
+  puVar7 = ((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0);
+  _frm.uStack_24 = 0xffffffff;
   for (uVar1 = 0; uVar1 < *param_2; uVar1 = uVar1 + puVar5[1]) {
     puVar5 = (uint *)(param_2[9] + uVar1 * 0x14);
     uVar3 = *puVar5;
@@ -47,17 +51,17 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
       *(int *)(*param_5 + 0x10) = *(int *)(*param_5 + 0x10) + 1;
       return 0;
     }
-    if (((param_3 < uVar3) && (uVar3 < param_4 + param_3)) && (uVar3 < uStack_24)) {
-      uStack_24 = uVar3;
+    if (((param_3 < uVar3) && (uVar3 < param_4 + param_3)) && (uVar3 < _frm.uStack_24)) {
+      _frm.uStack_24 = uVar3;
     }
     if (puVar5[1] == 0) {
       return -999;
     }
   }
-  if (uStack_24 == 0xffffffff) {
+  if (_frm.uStack_24 == 0xffffffff) {
     if (param_4 < *param_2) {
       uVar1 = 0;
-      uStack_2c = 0xffffffff;
+      _frm.uStack_2c = 0xffffffff;
       merge_overlapping_fw_blocks(param_1,param_2);
       for (uVar3 = 0; uVar3 < *param_2; uVar3 = uVar3 + piVar6[1]) {
         piVar6 = (int *)(param_2[9] + uVar3 * 0x14);
@@ -66,16 +70,16 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
           if (*param_2 <= uVar1) {
             uVar1 = 0;
           }
-          uStack_2c = 0xffffffff;
+          _frm.uStack_2c = 0xffffffff;
           break;
         }
-        if ((uint)piVar6[4] < uStack_2c) {
+        if ((uint)piVar6[4] < _frm.uStack_2c) {
           uVar1 = uVar3;
-          uStack_2c = piVar6[4];
+          _frm.uStack_2c = piVar6[4];
         }
       }
       puVar5 = (uint *)(param_2[9] + uVar1 * 0x14);
-      if ((uStack_2c != 0xffffffff) && (param_2[4] == uVar1)) {
+      if ((_frm.uStack_2c != 0xffffffff) && (param_2[4] == uVar1)) {
         uVar1 = uVar1 + puVar5[1];
         if (*param_2 <= uVar1) {
           uVar1 = 0;
@@ -96,7 +100,7 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
       }
     }
     else {
-      piVar8 = (int *)((uint8_t *)stk_frame + 0x0);
+      piVar8 = (int *)((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0);
       if ((param_2[1] != *param_2) &&
          (iVar2 = iterate_struct_array_entries(param_1,param_2), piVar8 = (int *)puVar7, iVar2 != 0)) {
         return iVar2;
@@ -108,7 +112,7 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
     puVar5[3] = 0xffffffff;
     uVar1 = puVar5[1];
     pvVar4 = (void *)puVar5[2];
-    *piVar8 = (int)&uStack_24;
+    *piVar8 = (int)&_frm.uStack_24;
     iVar2 = write_buffer_via_virtual_method(param_1,param_3,uVar1,pvVar4,(int *)*piVar8);
     if (iVar2 == 0) {
       *puVar5 = param_3;
@@ -129,7 +133,7 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
     }
   }
   else {
-    iVar2 = allocate_lens_fw_segment(param_1,param_2,param_3,uStack_24 - param_3,param_5);
+    iVar2 = allocate_lens_fw_segment(param_1,param_2,param_3,_frm.uStack_24 - param_3,param_5);
   }
   return iVar2;
 }

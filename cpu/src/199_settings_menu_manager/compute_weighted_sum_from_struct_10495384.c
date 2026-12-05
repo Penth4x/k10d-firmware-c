@@ -9,7 +9,12 @@
 int compute_weighted_sum_from_struct_10495384(int param_1)
 
 {
-  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[4];
+    uint8_t auStack_20[4];
+    uint32_t auStack_1c[5];
+    uint8_t _pad_1c[8];
+  } _frm;
   int iVar1;
   int iVar2;
   int iVar3;
@@ -17,31 +22,29 @@ int compute_weighted_sum_from_struct_10495384(int param_1)
   uint32_t *puVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t auStack_20 [4];
-  uint32_t auStack_1c [5];
   
-  puVar5 = auStack_1c + 1;
+  puVar5 = _frm.auStack_1c + 1;
   alloc_and_zero_two_words_1045c3bc(puVar5);
   iVar1 = *(int *)(*(int *)(param_1 + 0xb0) + 4);
   iVar2 = 8;
   do {
     iVar6 = iVar2 + -4;
-    *(uint32_t *)((int)auStack_1c + iVar2 + 8) = *(uint32_t *)(iVar6 + iVar1 + 0x10);
+    *(uint32_t *)((int)_frm.auStack_1c + iVar2 + 8) = *(uint32_t *)(iVar6 + iVar1 + 0x10);
     iVar2 = iVar6;
   } while (iVar6 != 0);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2) = *(uint32_t *)((int)auStack_1c + iVar2 + 8);
+    *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar2) = *(uint32_t *)((int)_frm.auStack_1c + iVar2 + 8);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)auStack_1c + iVar2) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2);
+    *(uint32_t *)((int)_frm.auStack_1c + iVar2) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_if_flagged_1045c402(auStack_20,2);
+  free_heap_if_flagged_1045c402(_frm.auStack_20,2);
   iVar2 = return_first_word_1045c514(puVar5);
   iVar1 = read_struct_field_at_offset_4(puVar5);
   iVar6 = call_single_helper_1045c0f2((uint32_t *)(param_1 + 0x80));

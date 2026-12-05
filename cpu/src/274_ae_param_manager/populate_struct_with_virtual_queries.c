@@ -20,7 +20,10 @@
 void populate_struct_with_virtual_queries(int param_1)
 
 {
-  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
+    uint8_t auStack_24[4];
+    uint8_t _pad_4[32];
+  } _frm;
   short sVar1;
   int *piVar2;
   uint32_t uVar3;
@@ -29,16 +32,15 @@ void populate_struct_with_virtual_queries(int param_1)
   int iVar6;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_24 [4];
   int iVar7;
   
-  puVar8 = (uint32_t *)auStack_24;
+  puVar8 = (uint32_t *)_frm.auStack_24;
   piVar2 = (int *)get_or_init_singleton_object_10517512();
   iVar4 = param_1 + 0x7c;
   iVar7 = 8;
   do {
     iVar6 = iVar7 + -4;
-    *(uint32_t *)(iVar6 + param_1 + 0x9c) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar7);
+    *(uint32_t *)(iVar6 + param_1 + 0x9c) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x10)) + 0x0) + iVar7);
     iVar7 = iVar6;
   } while (iVar6 != 0);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xfe);

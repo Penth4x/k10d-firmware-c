@@ -19,13 +19,15 @@
 uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  struct {   /* the stock frame: SP-0x38 .. SP+0x0, every local at its stock offset */
+    uint32_t auStack_38[12];
+    uint8_t _pad_30[8];
+  } _frm;
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
   char cVar4;
   uintptr_t sp;
-  uint32_t auStack_38 [12];
   
   if (param_2 == 0x1820033) {
     if (param_1->field_0x21 == ',') {
@@ -105,7 +107,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       }
       cVar4 = -8;
     }
-    uVar2 = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar4 + iVar1 * 4);
+    uVar2 = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x30)) + 0x0) + (int)cVar4 + iVar1 * 4);
   }
   return uVar2;
 }

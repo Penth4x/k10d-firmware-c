@@ -26,7 +26,11 @@
 uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,void *param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  struct {   /* the stock frame: SP-0x60 .. SP+0x0, every local at its stock offset */
+    char acStack_60[80];
+    byte abStack_10[8];
+    uint8_t _pad_58[8];
+  } _frm;
   char cVar1;
   char cVar2;
   uint uVar3;
@@ -35,31 +39,29 @@ uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,vo
   uint8_t *puVar6;
   uint uVar7;
   uintptr_t sp;
-  char acStack_60 [80];
-  byte abStack_10 [8];
   
-  abStack_10[3] = 0x46;
-  abStack_10[0] = 0x23;
-  abStack_10[4] = 0x49;
-  abStack_10[1] = 0x44;
-  abStack_10[5] = 0x4e;
+  _frm.abStack_10[3] = 0x46;
+  _frm.abStack_10[0] = 0x23;
+  _frm.abStack_10[4] = 0x49;
+  _frm.abStack_10[1] = 0x44;
+  _frm.abStack_10[5] = 0x4e;
   iVar5 = 0;
-  abStack_10[2] = 0x45;
-  abStack_10[6] = 0x45;
-  abStack_10[7] = 0;
+  _frm.abStack_10[2] = 0x45;
+  _frm.abStack_10[6] = 0x45;
+  _frm.abStack_10[7] = 0;
   uVar7 = 0;
   if (param_1[3] != 0) {
     iVar4 = 0;
     do {
       if (iVar5 == 0) {
-        if (*(byte *)(param_1[2] + uVar7) == abStack_10[iVar4]) {
+        if (*(byte *)(param_1[2] + uVar7) == _frm.abStack_10[iVar4]) {
           iVar5 = 1;
           iVar4 = iVar4 + 1;
         }
       }
       else if (iVar5 == 1) {
-        if (((uint)*(byte *)(param_1[2] + uVar7) == (uint)abStack_10[iVar4]) ||
-           ((uint)*(byte *)(param_1[2] + uVar7) == abStack_10[iVar4] + 0x20)) {
+        if (((uint)*(byte *)(param_1[2] + uVar7) == (uint)_frm.abStack_10[iVar4]) ||
+           ((uint)*(byte *)(param_1[2] + uVar7) == _frm.abStack_10[iVar4] + 0x20)) {
           iVar4 = iVar4 + 1;
         }
         else {
@@ -73,30 +75,30 @@ uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,vo
       else if (iVar5 == 2) {
         if (uVar7 < (uint)param_1[3]) {
           iVar5 = param_1[2];
-          puVar6 = ((uint8_t *)acStack_60 + 0x58);
+          puVar6 = ((uint8_t *)_frm.acStack_60 + 0x58);
           uVar3 = uVar7;
           do {
             uVar3 = uVar3 + 1;
             puVar6[-0x58] = *(uint8_t *)(iVar5 + uVar7);
             iVar5 = param_1[2];
             if ((*(char *)(iVar5 + uVar7) == '\r') && (*(char *)(iVar5 + uVar3) == '\n')) {
-              puVar6[(int)(acStack_60 + -(int)((uint8_t *)stk_frame + 0x0))] = 0;
+              puVar6[(int)(_frm.acStack_60 + -(int)((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x58)) + 0x0))] = 0;
               break;
             }
             uVar7 = uVar7 + 1;
             puVar6 = puVar6 + 1;
           } while (uVar7 < (uint)param_1[3]);
         }
-        strip_whitespace_and_check_comment(param_1,acStack_60);
+        strip_whitespace_and_check_comment(param_1,_frm.acStack_60);
         iVar5 = 0;
-        if (*param_2 == acStack_60[0]) {
+        if (*param_2 == _frm.acStack_60[0]) {
           do {
-            acStack_60[iVar5] = ' ';
+            _frm.acStack_60[iVar5] = ' ';
             iVar4 = iVar5 + 1;
-            cVar1 = acStack_60[iVar5 + 1];
+            cVar1 = _frm.acStack_60[iVar5 + 1];
             if (((cVar1 == ' ') || (cVar1 == '\t')) &&
                ((cVar2 = param_2[iVar4], cVar2 == '\0' || ((cVar2 == '\t' || (cVar2 == ' ')))))) {
-              uVar7 = parse_numeric_expression(param_1,0,acStack_60,param_4);
+              uVar7 = parse_numeric_expression(param_1,0,_frm.acStack_60,param_4);
               return uVar7;
             }
             iVar5 = iVar4;

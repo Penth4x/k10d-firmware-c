@@ -21,28 +21,31 @@
 void copy_and_dispatch_stack_block(void)
 
 {
-  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[4];
+    uint8_t auStack_20[4];
+    uint32_t auStack_1c[5];
+    uint8_t _pad_1c[8];
+  } _frm;
   uint32_t *puVar1;
   uint32_t uVar2;
   uint32_t uVar3;
   uint32_t *puVar4;
   int iVar5;
   uintptr_t sp;
-  uint8_t auStack_20 [4];
-  uint32_t auStack_1c [5];
   int iVar6;
   
-  puVar4 = auStack_1c + 1;
+  puVar4 = _frm.auStack_1c + 1;
   alloc_and_zero_two_words_1045c3bc(puVar4);
   puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
-  init_object_with_two_ids_1052b824(auStack_20,puVar1);
+  init_object_with_two_ids_1052b824(_frm.auStack_20,puVar1);
   iVar6 = 8;
   do {
     iVar5 = iVar6 + -4;
-    *(uint32_t *)((int)auStack_1c + iVar6) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar6);
+    *(uint32_t *)((int)_frm.auStack_1c + iVar6) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar6);
     iVar6 = iVar5;
   } while (iVar5 != 0);
-  free_heap_if_flagged_1045c402(auStack_20,2);
+  free_heap_if_flagged_1045c402(_frm.auStack_20,2);
   uVar2 = return_first_word_1045c514(puVar4);
   uVar3 = read_struct_field_at_offset_4(puVar4);
   write_two_words_to_memory((uint32_t *)(0x8001a4a8/*SDRAM*/),(uint32_t)(uVar2),(uint32_t)(uVar3));

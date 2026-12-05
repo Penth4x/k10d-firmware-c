@@ -20,7 +20,11 @@
 uint32_t iterate_and_check_queue_items(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  struct {   /* the stock frame: SP-0x19c .. SP+0x0, every local at its stock offset */
+    int aiStack_19c[100];
+    int iStack_c;
+    uint8_t _pad_194[8];
+  } _frm;
   uint8_t *puVar1;
   int iVar2;
   int iVar3;
@@ -29,29 +33,27 @@ uint32_t iterate_and_check_queue_items(int param_1)
   uint8_t *puVar6;
   uint32_t uVar7;
   uintptr_t sp;
-  int aiStack_19c [100];
-  int iStack_c;
   
-  puVar1 = ((uint8_t *)stk_frame + 0x0);
+  puVar1 = ((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x194)) + 0x0);
   uVar7 = 0;
-  iStack_c = 0;
+  _frm.iStack_c = 0;
   iVar3 = 0x13;
   iVar2 = 0;
   do {
-    *(uint32_t *)((int)aiStack_19c + iVar2) = 0;
-    *(uint32_t *)((int)aiStack_19c + iVar2 + 4) = 0;
-    *(uint32_t *)((int)aiStack_19c + iVar2 + 8) = 0;
-    *(uint32_t *)((int)aiStack_19c + iVar2 + 0xc) = 0;
-    *(uint32_t *)((int)aiStack_19c + iVar2 + 0x10) = 0;
+    *(uint32_t *)((int)_frm.aiStack_19c + iVar2) = 0;
+    *(uint32_t *)((int)_frm.aiStack_19c + iVar2 + 4) = 0;
+    *(uint32_t *)((int)_frm.aiStack_19c + iVar2 + 8) = 0;
+    *(uint32_t *)((int)_frm.aiStack_19c + iVar2 + 0xc) = 0;
+    *(uint32_t *)((int)_frm.aiStack_19c + iVar2 + 0x10) = 0;
     iVar3 = iVar3 + -1;
     iVar2 = iVar2 + 0x14;
   } while (-1 < iVar3);
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x24));
   iVar5 = param_1 + 4;
-  iVar3 = call_kernel_with_offset_arg(iVar5,&iStack_c);
+  iVar3 = call_kernel_with_offset_arg(iVar5,&_frm.iStack_c);
   puVar6 = puVar1;
-  iVar2 = iStack_c;
-  while (iStack_c = iVar2, iVar3 != 0) {
+  iVar2 = _frm.iStack_c;
+  while (_frm.iStack_c = iVar2, iVar3 != 0) {
     if (iVar2 != 0) {
       *(int *)(puVar6 + -0x194) = iVar2;
       bVar4 = test_flag_bits_in_struct(iVar2,0x10);
@@ -60,12 +62,12 @@ uint32_t iterate_and_check_queue_items(int param_1)
         uVar7 = 1;
       }
     }
-    iVar3 = call_kernel_with_offset_arg(iVar5,&iStack_c);
-    iVar2 = iStack_c;
+    iVar3 = call_kernel_with_offset_arg(iVar5,&_frm.iStack_c);
+    iVar2 = _frm.iStack_c;
   }
-  while (aiStack_19c[0] != 0) {
-    reg_framework_send(iVar5, (void *)aiStack_19c[0], 0x2);
-    aiStack_19c[0] = *(int *)(puVar1 + -400);
+  while (_frm.aiStack_19c[0] != 0) {
+    reg_framework_send(iVar5, (void *)_frm.aiStack_19c[0], 0x2);
+    _frm.aiStack_19c[0] = *(int *)(puVar1 + -400);
     puVar1 = puVar1 + 4;
   }
   check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x24));

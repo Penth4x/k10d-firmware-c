@@ -21,12 +21,15 @@
 void compute_percent_from_two_values(void *param_1,int param_2)
 
 {
-  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[8];
+    uint32_t auStack_18[3];
+    uint8_t _pad_14[12];
+  } _frm;
   int iVar1;
   int iVar2;
   uintptr_t sp;
   uint uVar3;
-  uint32_t auStack_18 [3];
   
   if ((*(int *)(param_2 + 0x2c) == 1) || (*(int *)(param_2 + 0x2c) == 3)) {
     iVar1 = return_first_word_1045c514((uint32_t *)(param_2 + 0x10));
@@ -38,19 +41,19 @@ void compute_percent_from_two_values(void *param_1,int param_2)
     uVar3 = (uint)(iVar1 * 100) / (uint)*(ushort *)(param_2 + 0x32);
     iVar1 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 8));
   }
-  alloc_two_word_pair_1045c3dc(auStack_18 + 1,uVar3 & 0xfffffffe,
+  alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar3 & 0xfffffffe,
                (uint)(iVar1 * 100) / (uint)*(ushort *)(param_2 + 0x32) & 0xfffffffe);
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
+    *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)((int)_frm.auStack_18 + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
-  free_heap_if_flagged_1045c402(auStack_18 + 1,2);
+  free_heap_if_flagged_1045c402(_frm.auStack_18 + 1,2);
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
+    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   return;

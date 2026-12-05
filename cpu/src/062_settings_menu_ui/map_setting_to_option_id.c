@@ -19,7 +19,10 @@
 uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  struct {   /* the stock frame: SP-0x6c .. SP+0x0, every local at its stock offset */
+    uint32_t auStack_6c[25];
+    uint8_t _pad_64[8];
+  } _frm;
   uint uVar1;
   int iVar2;
   uint uVar3;
@@ -27,7 +30,6 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
   uint32_t uVar5;
   char cVar6;
   uintptr_t sp;
-  uint32_t auStack_6c [25];
   
   if (param_2 == 0x1050080) {
     if (param_1->field_0x21 == '\v') {
@@ -85,30 +87,30 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
       return 0x1050037;
     }
     if (param_2 == 0x1050037) {
-      auStack_6c[0] = 0x1050038;
-      auStack_6c[1] = 0x105003a;
-      auStack_6c[2] = 0x105003c;
-      auStack_6c[3] = 0x105003e;
-      auStack_6c[4] = 0x1050040;
-      auStack_6c[5] = 0x1050042;
-      auStack_6c[6] = 0x1050044;
-      auStack_6c[7] = 0x1050046;
-      auStack_6c[8] = 0x1050048;
-      auStack_6c[9] = 0x105004a;
-      auStack_6c[10] = 0x105004c;
-      auStack_6c[0xb] = 0x105004e;
-      auStack_6c[0xc] = 0x1050050;
-      auStack_6c[0xd] = 0x1050052;
-      auStack_6c[0xe] = 0x1050054;
-      return auStack_6c[(byte)param_1->field_0x23];
+      _frm.auStack_6c[0] = 0x1050038;
+      _frm.auStack_6c[1] = 0x105003a;
+      _frm.auStack_6c[2] = 0x105003c;
+      _frm.auStack_6c[3] = 0x105003e;
+      _frm.auStack_6c[4] = 0x1050040;
+      _frm.auStack_6c[5] = 0x1050042;
+      _frm.auStack_6c[6] = 0x1050044;
+      _frm.auStack_6c[7] = 0x1050046;
+      _frm.auStack_6c[8] = 0x1050048;
+      _frm.auStack_6c[9] = 0x105004a;
+      _frm.auStack_6c[10] = 0x105004c;
+      _frm.auStack_6c[0xb] = 0x105004e;
+      _frm.auStack_6c[0xc] = 0x1050050;
+      _frm.auStack_6c[0xd] = 0x1050052;
+      _frm.auStack_6c[0xe] = 0x1050054;
+      return _frm.auStack_6c[(byte)param_1->field_0x23];
     }
     if (param_2 == 0x1050070) {
-      auStack_6c[0xf] = 0x1050062;
-      auStack_6c[0x10] = 0x1050064;
-      auStack_6c[0x11] = 0x1050066;
-      auStack_6c[0x12] = 0x1050068;
-      auStack_6c[0x13] = 0x105006a;
-      auStack_6c[0x14] = 0x105006c;
+      _frm.auStack_6c[0xf] = 0x1050062;
+      _frm.auStack_6c[0x10] = 0x1050064;
+      _frm.auStack_6c[0x11] = 0x1050066;
+      _frm.auStack_6c[0x12] = 0x1050068;
+      _frm.auStack_6c[0x13] = 0x105006a;
+      _frm.auStack_6c[0x14] = 0x105006c;
       uVar4 = setting_get(param_1->field_0x8,0x9b);
       uVar1 = 0xff;
       uVar3 = 0;
@@ -126,15 +128,15 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
         iVar2 = iVar2 + -1;
         uVar3 = uVar3 + 3;
       } while (-1 < iVar2);
-      return auStack_6c[uVar1 + 0xf];
+      return _frm.auStack_6c[uVar1 + 0xf];
     }
     if (param_2 != 0x105007e) {
       return 0;
     }
-    auStack_6c[0x15] = 0x1050075;
-    auStack_6c[0x16] = 0x1050077;
-    auStack_6c[0x17] = 0x1050079;
-    auStack_6c[0x18] = 0x105007b;
+    _frm.auStack_6c[0x15] = 0x1050075;
+    _frm.auStack_6c[0x16] = 0x1050077;
+    _frm.auStack_6c[0x17] = 0x1050079;
+    _frm.auStack_6c[0x18] = 0x105007b;
     uVar3 = setting_get(param_1->field_0x8,0x97);
     iVar2 = 0xff;
     if (bRam105958d5 == uVar3) {
@@ -151,5 +153,5 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     }
     cVar6 = -0x10;
   }
-  return *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar6 + iVar2 * 4);
+  return *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x64)) + 0x0) + (int)cVar6 + iVar2 * 4);
 }

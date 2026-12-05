@@ -151,6 +151,32 @@ Pick the new screen's constructor / `get_*_screen`, or a function that only runs
 9. **Commit** one class per commit on `master`, authored as Andrew, no co-author trailers; the message
    carries the evidence (stock instruction, trace numbers). Never push without Andrew's sign-off.
 
+### 3a. The loop as a harness (`scripts/divergence_harness.py`)
+
+The local model (qwen on llama-server, `:8841`) runs steps 4–7; a deterministic driver runs the rest
+and is the only judge:
+
+```bash
+python3 scripts/divergence_harness.py [--cases N] [--attempts K] [--turns T] [--commit]
+```
+
+1. The driver builds, gates (stock share, 43/43, no `[BADPC]`) and runs the scenario. On a failing step
+   it traces that step on stock (cached per script) and candidate and diffs them — the CASE.
+2. The model gets the case and tools: `diff_detail`, `calls`, `effects` (trace records of a call),
+   `read_source`, `stock_disasm`, `candidate_asm`, `find`, `prototype`, `bestiary`, `run_fixer` (the
+   class fixers, dry run or apply), `write_source` (one function file, compiled on write), `compile`,
+   `uninit`, and `submit(class, summary, stock evidence)`. Its guidance is §4 and §5 of this file, the
+   bestiary index and `docs/FR_ARCHITECTURE.md`, read at run time — improving these docs improves the
+   harness.
+3. After `submit` the driver rebuilds and re-gates: the build must succeed, the boot regression must
+   hold, the scenario must get no worse, and the targeted divergence must move or disappear. Otherwise
+   every edit is reverted and the verdict goes back to the model for the next attempt.
+4. Accepted fixes are committed only with `--commit` (repo's configured author, the model's summary and
+   stock evidence in the message). The `cpu/` tree must be clean when the harness starts. Logs and
+   session transcripts: `cpu/out/harness/`.
+
+When the model keeps meeting the same class, write a fixer for it and add it to the harness's `FIXERS`.
+
 ---
 
 ## 4. Reading a divergence (what is and is not a difference)

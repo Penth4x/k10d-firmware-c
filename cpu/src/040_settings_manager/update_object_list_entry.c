@@ -21,7 +21,11 @@
 uint32_t update_object_list_entry(int param_1,void *param_2)
 
 {
-  uint32_t stk_frame[6];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
+  struct {   /* the stock frame: SP-0x18 .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[4];
+    uint32_t auStack_14[3];
+    uint8_t _pad_10[8];
+  } _frm;
   short sVar1;
   int iVar2;
   uint32_t uVar3;
@@ -29,7 +33,6 @@ uint32_t update_object_list_entry(int param_1,void *param_2)
   int *piVar5;
   int iVar6;
   uintptr_t sp;
-  uint32_t auStack_14 [3];
   int iVar7;
   
   piVar5 = *(int **)(param_1 + 0x2c48);
@@ -40,10 +43,10 @@ uint32_t update_object_list_entry(int param_1,void *param_2)
     iVar7 = 0xc;
     do {
       iVar6 = iVar7 + -4;
-      *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar7) = *(uint32_t *)(iVar6 + (int)param_2);
+      *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar7) = *(uint32_t *)(iVar6 + (int)param_2);
       iVar7 = iVar6;
     } while (iVar6 != 0);
-    piVar4 = (int *)(((vtbl_entry*)(iVar2))[3].fn)((int)sVar1 + (int)piVar5,auStack_14);
+    piVar4 = (int *)(((vtbl_entry*)(iVar2))[3].fn)((int)sVar1 + (int)piVar5,_frm.auStack_14);
     if ((piVar4 != piVar5) && (*(char *)(param_1 + 0x2c4e) == '\0')) {
       *(uint32_t *)(param_1 + 0x2c48) = 0;
       set_byte_at_offset_0x1c(*(int *)(param_1 + 0x3c),0);

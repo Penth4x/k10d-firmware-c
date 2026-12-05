@@ -19,7 +19,23 @@
 void parse_sysparam_store_sections(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  struct {   /* the stock frame: SP-0xbd0 .. SP+0x0, every local at its stock offset */
+    char *pcStack_bd0;
+    char *pcStack_bcc;
+    char *pcStack_bc8;
+    uint8_t _pad_c[12];
+    int iStack_bb8;
+    uint8_t _pad_1c[4];
+    uint32_t uStack_bb0;
+    char acStack_bac[128];
+    char acStack_b2c[128];
+    uint8_t auStack_aac[128];
+    uint8_t auStack_a2c[128];
+    uint8_t auStack_9ac[2432];
+    cls_105ab468 cStack_2c;
+    uint32_t uStack_c;
+    uint8_t _pad_bc8[8];
+  } _frm;
   char cVar1;
   bool bVar2;
   bool bVar3;
@@ -33,95 +49,83 @@ void parse_sysparam_store_sections(int param_1)
   int iVar11;
   uintptr_t sp;
   bool bVar12;
-  char *pcStack_bd0;
-  char *pcStack_bcc;
-  char *pcStack_bc8;
-  int iStack_bb8;
-  uint32_t uStack_bb0;
-  char acStack_bac [128];
-  char acStack_b2c [128];
-  uint8_t auStack_aac [128];
-  uint8_t auStack_a2c [128];
-  uint8_t auStack_9ac [2432];
-  cls_105ab468 cStack_2c;
-  uint32_t uStack_c;
   
   iVar6 = get_or_create_camera_object();
   piVar4 = *(int **)(iVar6 + 0xc);
-  uStack_c = 0;
-  uStack_bb0 = (uint32_t)(&cStack_2c);
-  cls_105ab468_new((void*)(uStack_bb0));
-  iVar6 = call_with_offset_lock_1048101c(piVar4,s_S_TC__SYSPARAM_TXT_10621139 + 3,(void*)(uStack_bb0));
+  _frm.uStack_c = 0;
+  _frm.uStack_bb0 = (uint32_t)(&_frm.cStack_2c);
+  cls_105ab468_new((void*)(_frm.uStack_bb0));
+  iVar6 = call_with_offset_lock_1048101c(piVar4,s_S_TC__SYSPARAM_TXT_10621139 + 3,(void*)(_frm.uStack_bb0));
   if (iVar6 != 0) {
-    iStack_bb8 = cStack_2c.field_0x10;
-    if (0x400 < cStack_2c.field_0x10) {
-      iStack_bb8 = 0x400;
+    _frm.iStack_bb8 = _frm.cStack_2c.field_0x10;
+    if (0x400 < _frm.cStack_2c.field_0x10) {
+      _frm.iStack_bb8 = 0x400;
     }
     iVar6 = (((vtbl_entry*)(*piVar4))[5].fn)
                       ((int)((vtbl_entry*)(*piVar4))[5].adj + (int)piVar4,s_C__SYSPARAM_TXT_1062114c,1,
-                       &uStack_c);
+                       &_frm.uStack_c);
     if (iVar6 != 0) {
-      pcVar7 = (char *)heap_alloc_2(iStack_bb8);
+      pcVar7 = (char *)heap_alloc_2(_frm.iStack_bb8);
       if (pcVar7 != (char *)0x0) {
         iVar6 = 0x80;
         do {
           iVar11 = iVar6 + -1;
-          acStack_bac[iVar6 + -1] = s_C__SYSPARAM_TXT_1062114c[iVar6 + 0xf];
+          _frm.acStack_bac[iVar6 + -1] = s_C__SYSPARAM_TXT_1062114c[iVar6 + 0xf];
           iVar6 = iVar11;
         } while (iVar11 != 0);
         iVar6 = (((vtbl_entry*)(*piVar4))[7].fn)
-                          ((int)((vtbl_entry*)(*piVar4))[7].adj + (int)piVar4,uStack_c,pcVar7,iStack_bb8)
+                          ((int)((vtbl_entry*)(*piVar4))[7].adj + (int)piVar4,_frm.uStack_c,pcVar7,_frm.iStack_bb8)
         ;
         if (iVar6 != 0) {
           bVar2 = false;
           bVar3 = false;
           iVar6 = 0;
-          pcStack_bcc = pcVar7;
-          if (pcVar7 < pcVar7 + iStack_bb8) {
+          _frm.pcStack_bcc = pcVar7;
+          if (pcVar7 < pcVar7 + _frm.iStack_bb8) {
             do {
-              cVar1 = *pcStack_bcc;
+              cVar1 = *_frm.pcStack_bcc;
               if (cVar1 == '#') break;
               if (cVar1 == '[') {
-                pcStack_bc8 = acStack_bac;
+                _frm.pcStack_bc8 = _frm.acStack_bac;
                 bVar2 = true;
                 pcVar5 = (char *)0x0;
                 iVar11 = -0xbbc;
 LAB_105359c6:
-                *(char **)(((uint8_t *)stk_frame + 0x0) + iVar11) = pcVar5;
+                *(char **)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0xbc8)) + 0x0) + iVar11) = pcVar5;
               }
               else {
                 if (cVar1 == ']') {
-                  *pcStack_bc8 = '\0';
+                  *_frm.pcStack_bc8 = '\0';
                   bVar2 = false;
                   bVar3 = true;
                   iVar6 = 0;
-                  pcVar5 = acStack_b2c;
+                  pcVar5 = _frm.acStack_b2c;
                   iVar11 = -0xbc8;
                   goto LAB_105359c6;
                 }
                 if (bVar2) {
                   iVar11 = -0xbc0;
-                  *pcStack_bc8 = cVar1;
-                  pcVar5 = pcStack_bc8 + 1;
+                  *_frm.pcStack_bc8 = cVar1;
+                  pcVar5 = _frm.pcStack_bc8 + 1;
                   goto LAB_105359c6;
                 }
                 if (((cVar1 != '\r') && (cVar1 != '\n')) && (cVar1 != ' ')) {
                   if (bVar3) {
                     if (cVar1 == ',') {
                       iVar11 = -0xbc8;
-                      *pcStack_bd0 = '\0';
+                      *_frm.pcStack_bd0 = '\0';
                       iVar6 = iVar6 + 1;
-                      pcVar5 = acStack_b2c + iVar6 * 0x80;
+                      pcVar5 = _frm.acStack_b2c + iVar6 * 0x80;
                     }
                     else {
                       if (cVar1 == '@') {
-                        *pcStack_bd0 = '\0';
+                        *_frm.pcStack_bd0 = '\0';
                         iVar6 = iVar6 + 1;
-                        pcStack_bd0 = acStack_b2c + iVar6 * 0x80;
+                        _frm.pcStack_bd0 = _frm.acStack_b2c + iVar6 * 0x80;
                         bVar3 = false;
-                        iVar11 = compare_null_terminated_strings(acStack_bac,s_STOREPREBAYER_106211dc);
+                        iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STOREPREBAYER_106211dc);
                         if (iVar11 == 0) {
-                          iVar11 = parse_signed_decimal_token(acStack_b2c);
+                          iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                           *(bool *)(param_1 + 0x12) = iVar11 != 0;
                           *(uint8_t *)(param_1 + 1) = 1;
                           iVar11 = 2;
@@ -131,193 +135,193 @@ LAB_1053534c:
                           iVar11 = 5;
                         }
                         else {
-                          iVar11 = compare_null_terminated_strings(acStack_bac,s_STOREGEN_106211ec);
+                          iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STOREGEN_106211ec);
                           if (iVar11 == 0) goto LAB_10535490;
-                          iVar11 = compare_null_terminated_strings(acStack_bac,s_STORECPU_106211f8);
+                          iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STORECPU_106211f8);
                           if (iVar11 == 0) {
                             *(uint8_t *)(param_1 + 1) = 1;
-                            iVar11 = parse_signed_decimal_token(acStack_b2c);
+                            iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                             bVar12 = iVar11 != 0;
                             iVar11 = 2;
                             goto LAB_10535878;
                           }
-                          iVar11 = compare_null_terminated_strings(acStack_bac,s_STOREAE_10621204);
+                          iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STOREAE_10621204);
                           if (iVar11 == 0) {
                             *(uint8_t *)(param_1 + 1) = 1;
-                            iVar11 = parse_signed_decimal_token(acStack_b2c);
+                            iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                             bVar12 = iVar11 != 0;
                             iVar11 = 3;
 LAB_10535822:
                             *(bool *)(iVar11 + param_1) = bVar12;
                             goto LAB_105359d0;
                           }
-                          iVar11 = compare_null_terminated_strings(acStack_bac,s_STOREAF_1062120c);
+                          iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STOREAF_1062120c);
                           if (iVar11 != 0) {
-                            iVar11 = compare_null_terminated_strings(acStack_bac,s_STOREWD_10621214);
+                            iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STOREWD_10621214);
                             if (iVar11 == 0) {
-                              iVar11 = parse_signed_decimal_token(acStack_b2c);
+                              iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                               *(bool *)(param_1 + 0x17) = iVar11 != 0;
                             }
                             else {
-                              iVar11 = compare_null_terminated_strings(acStack_bac,s_STOREDP_1062121c);
+                              iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STOREDP_1062121c);
                               if (iVar11 != 0) {
-                                iVar11 = compare_null_terminated_strings(acStack_bac,s_STOREDEFECTPIXELDATA_10621224);
+                                iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_STOREDEFECTPIXELDATA_10621224);
                                 if (iVar11 == 0) {
                                   *(uint8_t *)(param_1 + 1) = 1;
-                                  iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                  iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                   bVar12 = iVar11 != 0;
                                   iVar11 = 0x14;
 LAB_10535878:
                                   *(bool *)(iVar11 + param_1) = bVar12;
                                 }
                                 else {
-                                  iVar11 = compare_null_terminated_strings(acStack_bac,s_FORCENR_1062123c);
+                                  iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_FORCENR_1062123c);
                                   if (iVar11 == 0) {
-                                    iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                    iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                     bVar12 = iVar11 != 0;
                                     iVar11 = 0x1a;
                                     goto LAB_10535822;
                                   }
-                                  iVar11 = compare_null_terminated_strings(acStack_bac,&DAT_10621244);
+                                  iVar11 = compare_null_terminated_strings(_frm.acStack_bac,&DAT_10621244);
                                   if (iVar11 == 0) {
-                                    iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                    iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                     *(bool *)(param_1 + 10) = iVar11 != 0;
-                                    uVar9 = parse_signed_decimal_token(auStack_aac);
+                                    uVar9 = parse_signed_decimal_token(_frm.auStack_aac);
                                     uVar9 = (uVar9 & 0xf) << 4;
                                     iVar11 = 0x20;
                                   }
                                   else {
-                                    iVar11 = compare_null_terminated_strings(acStack_bac,s_GRAYCODE_1062124c);
+                                    iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_GRAYCODE_1062124c);
                                     if (iVar11 == 0) {
-                                      iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                      iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                       bVar12 = iVar11 != 0;
                                       iVar11 = 0xc;
                                       goto LAB_10535878;
                                     }
-                                    iVar11 = compare_null_terminated_strings(acStack_bac,s_AFECDS_10621258);
+                                    iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_AFECDS_10621258);
                                     if (iVar11 != 0) {
-                                      iVar11 = compare_null_terminated_strings(acStack_bac,s_AFEVOFSOFFSET_10621260);
+                                      iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_AFEVOFSOFFSET_10621260);
                                       if (iVar11 == 0) {
                                         *(uint8_t *)(param_1 + 0xe) = 1;
-                                        uVar8 = parse_signed_decimal_token(acStack_b2c);
+                                        uVar8 = parse_signed_decimal_token(_frm.acStack_b2c);
                                         *(uint32_t *)(param_1 + 0x24) = uVar8;
-                                        uVar8 = parse_signed_decimal_token(auStack_aac);
+                                        uVar8 = parse_signed_decimal_token(_frm.auStack_aac);
                                         *(uint32_t *)(param_1 + 0x28) = uVar8;
                                       }
                                       else {
-                                        iVar11 = compare_null_terminated_strings(acStack_bac,s_AFEDIFFMODE_10621270);
+                                        iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_AFEDIFFMODE_10621270);
                                         if (iVar11 == 0) {
-                                          iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                          iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                           bVar12 = iVar11 != 0;
                                           iVar11 = 0xf;
                                           goto LAB_105358b8;
                                         }
-                                        iVar11 = compare_null_terminated_strings(acStack_bac,s_DISABLEBLC_1062127c);
+                                        iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_DISABLEBLC_1062127c);
                                         if (iVar11 != 0) {
-                                          iVar11 = compare_null_terminated_strings(acStack_bac,s_OBCORRECT_10621288);
+                                          iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_OBCORRECT_10621288);
                                           if (iVar11 == 0) {
-                                            iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                            iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                             bVar12 = iVar11 != 0;
                                             iVar11 = 0x1b;
                                             goto LAB_10535822;
                                           }
-                                          iVar11 = compare_null_terminated_strings(acStack_bac,s_OBVALIDBIT_10621294);
+                                          iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_OBVALIDBIT_10621294);
                                           if (iVar11 == 0) {
-                                            uVar9 = parse_signed_decimal_token(acStack_b2c);
+                                            uVar9 = parse_signed_decimal_token(_frm.acStack_b2c);
                                             iVar11 = 0x32;
                                           }
                                           else {
-                                            iVar11 = compare_null_terminated_strings(acStack_bac,s_LINEOB_106212a0);
+                                            iVar11 = compare_null_terminated_strings(_frm.acStack_bac,s_LINEOB_106212a0);
                                             if (iVar11 != 0) {
-                                              iVar11 = compare_null_terminated_strings(acStack_bac,
+                                              iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                     s_ENABLEDPCFULL_106212a8);
                                               if (iVar11 == 0) {
-                                                iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                                iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                 bVar12 = iVar11 != 0;
                                                 iVar11 = 0x1d;
                                               }
                                               else {
-                                                iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                       s_DISABLEDPC_106212b8);
                                                 if (iVar11 == 0) {
-                                                  iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                                  iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                   bVar12 = iVar11 != 0;
                                                   iVar11 = 0x15;
                                                 }
                                                 else {
-                                                  iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                  iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                         s_DISABLEBAYFLT_106212c4);
                                                   if (iVar11 == 0) {
-                                                    iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                                    iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                     bVar12 = iVar11 != 0;
                                                     iVar11 = 0x16;
                                                   }
                                                   else {
-                                                    iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                    iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                           s_ENABLEFLATIMAGE_106212d4
                                                                          );
                                                     if (iVar11 == 0) {
-                                                      iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                                      iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                       bVar12 = iVar11 != 0;
                                                       iVar11 = 0x1e;
                                                       goto LAB_10535822;
                                                     }
-                                                    iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                    iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                           s_ADCCALIB_106212e4);
                                                     if (iVar11 != 0) {
-                                                      iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                      iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                             s_ADCCALTEST_106212f0);
                                                       if (iVar11 == 0) {
-                                                        iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                                        iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                         *(bool *)(param_1 + 0x11) = iVar11 != 0;
                                                         bVar12 = true;
                                                         iVar11 = 1;
                                                         goto LAB_105358b8;
                                                       }
-                                                      iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                      iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                             s_AFEPOWERCTRL_106212fc)
                                                       ;
                                                       if (iVar11 == 0) {
-                                                        uVar9 = parse_signed_decimal_token(acStack_b2c);
+                                                        uVar9 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                         uVar9 = uVar9 & 0xf;
                                                         iVar11 = 0x34;
                                                       }
                                                       else {
-                                                        iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                        iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                               s_BFTOFFSET_1062130c);
                                                         if (iVar11 == 0) {
                                                           *(uint8_t *)(param_1 + 0x1f) = 1;
-                                                          uVar10 = parse_signed_decimal_token(acStack_b2c);
+                                                          uVar10 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                           *(uint16_t *)(param_1 + 0x3a) = uVar10;
-                                                          uVar10 = parse_signed_decimal_token(auStack_aac);
+                                                          uVar10 = parse_signed_decimal_token(_frm.auStack_aac);
                                                           *(uint16_t *)(param_1 + 0x3c) = uVar10;
-                                                          uVar10 = parse_signed_decimal_token(auStack_a2c);
+                                                          uVar10 = parse_signed_decimal_token(_frm.auStack_a2c);
                                                           *(uint16_t *)(param_1 + 0x3e) = uVar10;
-                                                          uVar9 = parse_signed_decimal_token(auStack_9ac);
+                                                          uVar9 = parse_signed_decimal_token(_frm.auStack_9ac);
                                                           iVar11 = 0x40;
                                                         }
                                                         else {
-                                                          iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                          iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                                                                                                                 
                                                   s_TGMAININDEX_10621318);
                                                   if (iVar11 == 0) {
-                                                    uVar9 = parse_signed_decimal_token(acStack_b2c);
+                                                    uVar9 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                     iVar11 = 0x36;
                                                   }
                                                   else {
-                                                    iVar11 = compare_null_terminated_strings(acStack_bac,
+                                                    iVar11 = compare_null_terminated_strings(_frm.acStack_bac,
                                                                           s_TGSUBINDEX_10621324);
                                                     if (iVar11 != 0) goto LAB_105359d0;
-                                                    uVar9 = parse_signed_decimal_token(acStack_b2c);
+                                                    uVar9 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                     iVar11 = 0x38;
                                                   }
                                                   }
                                                   }
                                                   goto LAB_105359b0;
                                                   }
-                                                  iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                                  iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                                   *(bool *)(param_1 + 6) = iVar11 != 0;
-                                                  iVar11 = parse_signed_decimal_token(auStack_aac);
+                                                  iVar11 = parse_signed_decimal_token(_frm.auStack_aac);
                                                   bVar12 = iVar11 != 0;
                                                   iVar11 = 0x10;
                                                   }
@@ -325,24 +329,24 @@ LAB_10535878:
                                               }
                                               goto LAB_10535878;
                                             }
-                                            iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                            iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                             *(bool *)(param_1 + 0x1c) = iVar11 != 0;
-                                            uVar10 = parse_signed_decimal_token(auStack_aac);
+                                            uVar10 = parse_signed_decimal_token(_frm.auStack_aac);
                                             *(uint16_t *)(param_1 + 0x2c) = uVar10;
-                                            uVar10 = parse_signed_decimal_token(auStack_a2c);
+                                            uVar10 = parse_signed_decimal_token(_frm.auStack_a2c);
                                             *(uint16_t *)(param_1 + 0x2e) = uVar10;
-                                            uVar9 = parse_signed_decimal_token(auStack_9ac);
+                                            uVar9 = parse_signed_decimal_token(_frm.auStack_9ac);
                                             iVar11 = 0x30;
                                           }
                                           goto LAB_105359b0;
                                         }
-                                        iVar11 = parse_signed_decimal_token(acStack_b2c);
+                                        iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                                         *(bool *)(param_1 + 7) = iVar11 != 0;
                                       }
                                       goto LAB_105359d0;
                                     }
                                     *(uint8_t *)(param_1 + 0xd) = 1;
-                                    uVar9 = parse_signed_decimal_token(acStack_b2c);
+                                    uVar9 = parse_signed_decimal_token(_frm.acStack_b2c);
                                     iVar11 = 0x22;
                                   }
 LAB_105359b0:
@@ -350,7 +354,7 @@ LAB_105359b0:
                                 }
                                 goto LAB_105359d0;
                               }
-                              iVar11 = parse_signed_decimal_token(acStack_b2c);
+                              iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                               *(bool *)(param_1 + 0x13) = iVar11 != 0;
                             }
 LAB_10535490:
@@ -358,7 +362,7 @@ LAB_10535490:
                             goto LAB_1053534c;
                           }
                           *(uint8_t *)(param_1 + 1) = 1;
-                          iVar11 = parse_signed_decimal_token(acStack_b2c);
+                          iVar11 = parse_signed_decimal_token(_frm.acStack_b2c);
                           bVar12 = iVar11 != 0;
                           iVar11 = 4;
                         }
@@ -367,8 +371,8 @@ LAB_105358b8:
                         goto LAB_105359d0;
                       }
                       iVar11 = -0xbc8;
-                      *pcStack_bd0 = *pcStack_bcc;
-                      pcVar5 = pcStack_bd0 + 1;
+                      *_frm.pcStack_bd0 = *_frm.pcStack_bcc;
+                      pcVar5 = _frm.pcStack_bd0 + 1;
                     }
                     goto LAB_105359c6;
                   }
@@ -376,15 +380,15 @@ LAB_105358b8:
                 }
               }
 LAB_105359d0:
-              pcStack_bcc = pcStack_bcc + 1;
-            } while (pcStack_bcc < pcVar7 + iStack_bb8);
+              _frm.pcStack_bcc = _frm.pcStack_bcc + 1;
+            } while (_frm.pcStack_bcc < pcVar7 + _frm.iStack_bb8);
           }
         }
       }
       heap_free_2((void *)pcVar7);
     }
-    (((vtbl_entry*)(*piVar4))[6].fn)((int)((vtbl_entry*)(*piVar4))[6].adj + (int)piVar4,uStack_c);
+    (((vtbl_entry*)(*piVar4))[6].fn)((int)((vtbl_entry*)(*piVar4))[6].adj + (int)piVar4,_frm.uStack_c);
   }
-  cls_105ab468_delete((void*)(uStack_bb0),2);
+  cls_105ab468_delete((void*)(_frm.uStack_bb0),2);
   return;
 }

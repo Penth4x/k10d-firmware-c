@@ -20,15 +20,18 @@
 void compute_two_16bit_deltas(void *param_1,uint32_t *param_2)
 
 {
-  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[8];
+    uint32_t auStack_18[3];
+    uint8_t _pad_14[12];
+  } _frm;
   int iVar1;
   uint uVar2;
   uint32_t *puVar3;
   int iVar4;
   uintptr_t sp;
-  uint32_t auStack_18 [3];
   
-  puVar3 = auStack_18 + 1;
+  puVar3 = _frm.auStack_18 + 1;
   alloc_two_word_pair_1045bc2e(puVar3,0,0);
   iVar1 = param_2[0xb];
   if (iVar1 == 0) {
@@ -59,14 +62,14 @@ LAB_104bbe38:
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
+    *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)((int)_frm.auStack_18 + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   free_heap_block_if_flagged_1045bc54(puVar3,2);
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
+    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   return;

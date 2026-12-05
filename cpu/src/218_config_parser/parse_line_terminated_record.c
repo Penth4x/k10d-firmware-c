@@ -20,14 +20,16 @@
 uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,uint *param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  struct {   /* the stock frame: SP-0x58 .. SP+0x0, every local at its stock offset */
+    uint8_t auStack_58[80];
+    uint8_t _pad_50[8];
+  } _frm;
   uint uVar1;
   uint8_t *puVar2;
   int iVar3;
   int iVar4;
   uint uVar5;
   uintptr_t sp;
-  uint8_t auStack_58 [80];
   
   *param_3 = *(uint *)(param_1 + 0x1e0);
   iVar4 = (uintptr_t)(find_common_string_prefix(param_2,&DAT_105b8910/*ROM*/));
@@ -35,7 +37,7 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
     uVar5 = *(uint *)(param_1 + 0x1e0);
     if (uVar5 < *(uint *)(param_1 + 0xc)) {
       iVar4 = *(int *)(param_1 + 8);
-      puVar2 = ((uint8_t *)auStack_58 + 0x50);
+      puVar2 = ((uint8_t *)_frm.auStack_58 + 0x50);
       uVar1 = uVar5;
       do {
         uVar1 = uVar1 + 1;
@@ -49,7 +51,7 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
         puVar2 = puVar2 + 1;
       } while (uVar5 < *(uint *)(param_1 + 0xc));
     }
-    iVar4 = (uintptr_t)(find_common_string_prefix(auStack_58,&DAT_105b8914/*ROM*/));
+    iVar4 = (uintptr_t)(find_common_string_prefix(_frm.auStack_58,&DAT_105b8914/*ROM*/));
     if (iVar4 == 0) {
       iVar4 = 0;
     }
@@ -67,14 +69,14 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
     do {
       if (uVar5 < uVar1) {
         iVar3 = *(int *)(param_1 + 8);
-        puVar2 = ((uint8_t *)auStack_58 + 0x50);
+        puVar2 = ((uint8_t *)_frm.auStack_58 + 0x50);
         uVar1 = uVar5;
         do {
           uVar1 = uVar1 + 1;
           puVar2[-0x50] = *(uint8_t *)(iVar3 + uVar5);
           iVar3 = *(int *)(param_1 + 8);
           if ((*(char *)(iVar3 + uVar5) == '\r') && (*(char *)(iVar3 + uVar1) == '\n')) {
-            puVar2[(int)(auStack_58 + -(int)((uint8_t *)stk_frame + 0x0))] = 0;
+            puVar2[(int)(_frm.auStack_58 + -(int)((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x50)) + 0x0))] = 0;
             uVar5 = uVar5 + 2;
             break;
           }
@@ -82,9 +84,9 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
           puVar2 = puVar2 + 1;
         } while (uVar5 < *(uint *)(param_1 + 0xc));
       }
-      iVar3 = (uintptr_t)(find_common_string_prefix(auStack_58,&DAT_105b8918/*ROM*/));
+      iVar3 = (uintptr_t)(find_common_string_prefix(_frm.auStack_58,&DAT_105b8918/*ROM*/));
       if (iVar3 == 0) {
-        iVar3 = (uintptr_t)(find_common_string_prefix(auStack_58,&DAT_105b891c/*ROM*/));
+        iVar3 = (uintptr_t)(find_common_string_prefix(_frm.auStack_58,&DAT_105b891c/*ROM*/));
         if (iVar3 != 0) {
           iVar4 = iVar4 + -1;
         }
