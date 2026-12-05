@@ -6,13 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_method_on_object_10520240(cls_105d70a0 *param_1)
+void invoke_virtual_method_on_object_10520240(cls_105d70a0 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 
 {
   int iVar1;
-  uint32_t in_stack_00000000;
   
-  param_1->field_0x4 = in_stack_00000000;
+  param_1->field_0x4 = param_5;
   (*(code *)0x104ad2ea/*ROM*/)(param_1->field_0x10,&param_1->field_0x8,1,0);
   iVar1 = *(int *)param_1->field_0x4;
   (((vtbl_entry*)(iVar1))[8].fn)

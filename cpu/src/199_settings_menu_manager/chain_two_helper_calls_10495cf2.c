@@ -15,14 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int chain_two_helper_calls_10495cf2(void *param_1,int r5_in,uint32_t r6_in,uint32_t r7_in)
+int chain_two_helper_calls_10495cf2(void *param_1,int r5_in,uint32_t r6_in,uint32_t r7_in,uint8_t param_5,char param_6)
 
 {
   int iVar1;
-  uint8_t in_stack_00000003;
-  char in_stack_00000007;
   
-  iVar1 = allocate_and_init_object_104964de(param_1,r5_in,r6_in,r7_in,in_stack_00000003,in_stack_00000007);
+  iVar1 = allocate_and_init_object_104964de(param_1,r5_in,r6_in,r7_in,param_5,param_6);
   iVar1 = allocate_and_init_object_1049615a(param_1,iVar1);
   return iVar1;
 }

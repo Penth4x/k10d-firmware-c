@@ -15,6 +15,6 @@
 void call_single_helper_1036c660(void)
 
 {
-  lens_fw_update_teardown(0x80015f18,0x10,0x214,(void *)(__frv_reg_unset(7)));
+  lens_fw_update_teardown(0x80015f18,0x10,0x214,(void *)(__frv_reg_unset(7)),__frv_reg_unset(0));
   return;
 }

@@ -14,14 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_5_and_2(cls_105fa6fc *param_1)
+void invoke_virtual_slot_5_and_2(cls_105fa6fc *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 
 {
   int iVar1;
-  uint32_t in_stack_00000000;
   
   param_1->field_0x14 = 1;
-  param_1->field_0x4 = in_stack_00000000;
+  param_1->field_0x4 = param_5;
   FUN_104ad2d4((uint32_t *)(param_1->field_0x10),param_1->field_0xc,6,0);
   iVar1 = *(int *)param_1->field_0x4;
   iVar1 = (((vtbl_entry*)(iVar1))[6].fn)

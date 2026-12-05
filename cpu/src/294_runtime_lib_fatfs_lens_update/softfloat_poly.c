@@ -18,7 +18,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint softfloat_poly(void)
+uint softfloat_poly(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,void *param_8)
 
 {
   ushort uVar1;
@@ -65,7 +65,6 @@ uint softfloat_poly(void)
   uint64_t uVar9;
   ushort uStack00000008;
   uint16_t uStack0000000a;
-  void *in_stack_0000000c;
   
   uVar2 = (uint)(short)uStack00000008;
   if ((uVar2 & 0x7ff0) == 0x7ff0) {
@@ -89,7 +88,7 @@ uint softfloat_poly(void)
     uVar1 = uStack00000008 & 0xf;
     _uStack00000008 = CONCAT22(uVar1 + 0x3fe0,uStack0000000a);
     cVar7 = '\0';
-    compute_lens_fw_block_offset_10544502(_uStack00000008,in_stack_0000000c,DAT_106221f4);
+    compute_lens_fw_block_offset_10544502(_uStack00000008,param_8,DAT_106221f4);
     if (cVar7 == '\x01') {
       _uStack00000008 = CONCAT22(uVar1 + 0x3ff0,uStack0000000a);
     }
@@ -98,21 +97,21 @@ uint softfloat_poly(void)
     }
     uVar8 = abs_uint32(iVar5);
     uVar2 = (uint)((ulonglong)uVar8 >> 0x20);
-    compare_64_bit_integers(_uStack00000008,in_stack_0000000c,0x3ff00000,0);
-    add_two_64_bit_integers(_uStack00000008,in_stack_0000000c,0x3ff00000,0);
+    compare_64_bit_integers(_uStack00000008,param_8,0x3ff00000,0);
+    add_two_64_bit_integers(_uStack00000008,param_8,0x3ff00000,0);
     uVar9 = multiply_fixed_point_values_105445a2(extraout_r4,extraout_r5,extraout_r4_00,extraout_r5_00);
     uVar3 = (uint)((ulonglong)uVar9 >> 0x20);
     uVar4 = (uint)uVar9;
     multiply_two_floats(uVar3,uVar4,uVar3,uVar4);
     _uStack00000008 = DAT_1062222c;
-    in_stack_0000000c = (void *)DAT_10622230;
+    param_8 = (void *)DAT_10622230;
     for (puVar6 = &DAT_10622224; (uint *)((int)&DAT_106221f8 + 3) < puVar6; puVar6 = puVar6 + -2) {
-      multiply_two_floats(_uStack00000008,(uint)in_stack_0000000c,extraout_r4_01,extraout_r5_01);
+      multiply_two_floats(_uStack00000008,(uint)param_8,extraout_r4_01,extraout_r5_01);
       add_two_64_bit_integers(extraout_r4_02,extraout_r5_02,*puVar6,puVar6[1]);
       _uStack00000008 = extraout_r4_03;
-      in_stack_0000000c = (void *)extraout_r5_03;
+      param_8 = (void *)extraout_r5_03;
     }
-    multiply_two_floats(_uStack00000008,(uint)in_stack_0000000c,extraout_r4_01,extraout_r5_01);
+    multiply_two_floats(_uStack00000008,(uint)param_8,extraout_r4_01,extraout_r5_01);
     multiply_two_floats(extraout_r4_04,extraout_r5_04,uVar3,uVar4);
     multiply_two_floats(extraout_r4,extraout_r5,uVar3,uVar4);
     compare_64_bit_integers(extraout_r4_05,extraout_r5_05,extraout_r4_06,extraout_r5_06);

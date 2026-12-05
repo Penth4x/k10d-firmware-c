@@ -14,12 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_with_fixed_last_arg(int r4_in,int r5_in,uint16_t r6_in,uint8_t r7_in)
+uint32_t call_helper_with_fixed_last_arg(int r4_in,int r5_in,uint16_t r6_in,uint8_t r7_in,uint8_t param_5)
 
 {
   uint32_t uVar1;
-  uint8_t in_stack_00000003;
   
-  uVar1 = init_object_with_params_and_dispatch(r4_in,r5_in,r6_in,r7_in,in_stack_00000003,'\x01');
+  uVar1 = init_object_with_params_and_dispatch(r4_in,r5_in,r6_in,r7_in,param_5,'\x01');
   return uVar1;
 }

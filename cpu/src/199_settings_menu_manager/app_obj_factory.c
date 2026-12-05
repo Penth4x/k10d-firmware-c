@@ -120,7 +120,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
     *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
     type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495c2e(desc,type_id,(uint32_t)arg_c,(uint32_t)arg_d);
+    ctor_ret = chain_two_helper_calls_10495c2e(desc,type_id,(uint32_t)arg_c,(uint32_t)arg_d,(ushort)((*(ushort *)&obj_fields[9])),(ushort)((*((ushort *)&obj_fields[9] + 1))));
     result = (void *)ctor_ret;
     break;
   case 5:
@@ -132,28 +132,28 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_c;
     break;
   case 6:
-    ctor_ret = chain_two_helper_calls_10495bb0(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495bb0(desc,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 7:
-    ctor_ret = chain_two_helper_calls_10495b9c(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495b9c(desc,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 8:
     *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
     *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
     type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495d1a(desc,(uint16_t)__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495d1a(desc,(uint16_t)((*(uint32_t *)&obj_fields[7]) & 0xffff),(uint32_t)arg_c,(uint32_t)arg_d,(ushort)((*(ushort *)&obj_fields[9])),(ushort)((*((ushort *)&obj_fields[9] + 1))));
     result = (void *)ctor_ret;
     break;
   case 9:
     *(uint8_t *)((int)local_base + 3) = 5;
     *(uint8_t *)((int)local_base + 7) = 1;
-    ctor_ret = chain_two_helper_calls_10495cf2(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495cf2(desc,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d,(uint8_t)(5),(uint8_t)(1));
     result = (void *)ctor_ret;
     break;
   case 10:
-    ctor_ret = chain_two_helper_calls_10495d48(desc,__frv_reg_unset(5),__frv_reg_unset(6));
+    ctor_ret = chain_two_helper_calls_10495d48(desc,(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     arg_c = arg_d;
     arg_d = tmp_b;
@@ -162,7 +162,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     *(short *)((int)local_base + 2) = (short)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d62(desc,__frv_reg_unset(5),0x7,__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495d62(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)arg_d));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;
@@ -170,12 +170,12 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     *(short *)((int)local_base + 2) = (short)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d8a(desc,__frv_reg_unset(5),0x7,__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495d8a(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)arg_d));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;
   case 0xd:
-    ctor_ret = chain_two_helper_calls_10495bec(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
+    ctor_ret = chain_two_helper_calls_10495bec(desc,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 0xe:

@@ -17,21 +17,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-void loop_until_flag_then_lookup(void)
+void loop_until_flag_then_lookup(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint param_5)
 
 {
   uint uVar1;
   uint32_t uVar2;
   byte in_CF;
   byte in_ZF;
-  uint in_stack_00000000;
   
   uVar2 = 0;
-  while (pack_lens_fw_update_word(in_stack_00000000,0x42c80000), (in_CF | in_ZF) != 1) {
+  while (pack_lens_fw_update_word(param_5,0x42c80000), (in_CF | in_ZF) != 1) {
     uVar2 = multiply_fixed_point_values_10544412(uVar2,0x40549fe5);
-    in_stack_00000000 = compute_float_division(in_stack_00000000,0x3dcccccd);
+    param_5 = compute_float_division(param_5,0x3dcccccd);
   }
-  uVar1 = count_leading_zeros(in_stack_00000000);
+  uVar1 = count_leading_zeros(param_5);
   multiply_fixed_point_values_10544412(uVar2,*(uint32_t *)((uVar1 & 0xffff) * 4 + 0x105a2ce0/*ROM*/));
   return;
 }

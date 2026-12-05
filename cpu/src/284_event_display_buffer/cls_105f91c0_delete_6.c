@@ -23,10 +23,10 @@ void cls_105f91c0_delete_6(int param_1,uint param_2)
     *(void **)(param_1 + 0x208) = &DAT_105f91c0/*ROM*/;
     auStack_18[0] = 0;
     auStack_18[1] = 0;
-    lens_fw_update_teardown(__frv_reg_unset(4),0x10,0x10,(void *)(__frv_reg_unset(7)));
+    lens_fw_update_teardown(__frv_reg_unset(4),0x10,0x10,(void *)(__frv_reg_unset(7)),__frv_reg_unset(0));
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(__frv_reg_unset(4),0x10,0x10,(void *)(__frv_reg_unset(7)));
+    lens_fw_update_teardown(__frv_reg_unset(4),0x10,0x10,(void *)(__frv_reg_unset(7)),__frv_reg_unset(0));
     if ((param_2 & 1) != 0) {
       heap_free((void *)(param_1));
     }
