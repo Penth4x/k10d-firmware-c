@@ -11,9 +11,11 @@
 void clear_and_set_flag_bit_1044df9c(uint32_t param_1,int param_2)
 
 {
-  _DAT_40128120 = _DAT_40128120 & 0x273;
+  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
+  uMmio = _DAT_40128120 & 0x273;
   if (param_2 == 0) {
-    _DAT_40128120 = _DAT_40128120 | 0x100;
+    uMmio = uMmio | 0x100;
   }
+  _DAT_40128120 = uMmio;
   return;
 }

@@ -16,9 +16,11 @@
 void imgp_b_start(uint32_t param_1,int param_2)
 
 {
-  _DAT_40060100 = _DAT_40060100 & 0x1f;
+  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
+  uMmio = _DAT_40060100 & 0x1f;
   if (param_2 != 0) {
-    _DAT_40060100 = _DAT_40060100 | 0x4000;
+    uMmio = uMmio | 0x4000;
   }
+  _DAT_40060100 = uMmio;
   return;
 }

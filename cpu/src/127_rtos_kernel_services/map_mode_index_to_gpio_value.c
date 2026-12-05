@@ -11,18 +11,20 @@
 void map_mode_index_to_gpio_value(uint32_t param_1,int param_2)
 
 {
-  _DAT_400600d8 = 0;
+  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
+  uMmio = 0;
   if (param_2 == 0) {
-    _DAT_400600d8 = 0;
+    uMmio = 0;
   }
   else if (param_2 == 1) {
-    _DAT_400600d8 = 2;
+    uMmio = 2;
   }
   else if (param_2 == 2) {
-    _DAT_400600d8 = 3;
+    uMmio = 3;
   }
   else if (param_2 == 3) {
-    _DAT_400600d8 = 1;
+    uMmio = 1;
   }
+  _DAT_400600d8 = uMmio;
   return;
 }

@@ -18,10 +18,12 @@
 void set_bit15_of_dat_40100d00(uint32_t reserved, int enable_bit15)
 
 {
+  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
   /* 0x77 = 0b01110111: clears bits 7,8,9,10 of the 16-bit control word */
-  _DAT_40100d00 = _DAT_40100d00 & 0x77;
+  uMmio = _DAT_40100d00 & 0x77;
   if (enable_bit15 != 0) {
-    _DAT_40100d00 = _DAT_40100d00 | 0x8000;
+    uMmio = uMmio | 0x8000;
   }
+  _DAT_40100d00 = uMmio;
   return;
 }

@@ -18,9 +18,11 @@
 void write_byte_to_mmio_40100000(uint32_t param_1,int param_2)
 
 {
-  _DAT_40100000 = 0x40;
+  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
+  uMmio = 0x40;
   if (param_2 == 0) {
-    _DAT_40100000 = 0;
+    uMmio = 0;
   }
+  _DAT_40100000 = uMmio;
   return;
 }

@@ -11,9 +11,11 @@
 void set_bit15_of_dat_40100e00(uint32_t param_1,int param_2)
 
 {
-  _DAT_40100e00 = _DAT_40100e00 & 0x3333;
+  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
+  uMmio = _DAT_40100e00 & 0x3333;
   if (param_2 != 0) {
-    _DAT_40100e00 = _DAT_40100e00 | 0x8000;
+    uMmio = uMmio | 0x8000;
   }
+  _DAT_40100e00 = uMmio;
   return;
 }

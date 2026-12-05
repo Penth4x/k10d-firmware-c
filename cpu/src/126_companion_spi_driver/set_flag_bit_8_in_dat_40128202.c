@@ -11,9 +11,11 @@
 void set_flag_bit_8_in_dat_40128202(uint32_t param_1,int param_2)
 
 {
-  _DAT_40128202 = _DAT_40128202 & 3;
+  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
+  uMmio = _DAT_40128202 & 3;
   if (param_2 != 0) {
-    _DAT_40128202 = _DAT_40128202 | 0x100;
+    uMmio = uMmio | 0x100;
   }
+  _DAT_40128202 = uMmio;
   return;
 }

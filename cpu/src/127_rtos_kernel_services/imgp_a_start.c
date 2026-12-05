@@ -16,9 +16,13 @@
 void imgp_a_start(uint32_t param_1,int param_2)
 
 {
-  _DAT_40060080 = _DAT_40060080 & 0x7ff;
+  uint16_t uVar1;
+
+  /* one read and ONE store, as stock: an intermediate store to the control register is an event */
+  uVar1 = _DAT_40060080 & 0x7ff;
   if (param_2 != 0) {
-    _DAT_40060080 = _DAT_40060080 | 0x4000;
+    uVar1 = uVar1 | 0x4000;
   }
+  _DAT_40060080 = uVar1;
   return;
 }
