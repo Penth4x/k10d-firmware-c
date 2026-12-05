@@ -35,11 +35,11 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   struct {   /* stock frame layout: the callee reads past auStack_40 */
     uint32_t auStack_40[4];
     uint16_t uStack_30;
+    uint16_t uStack_2e;
+    uint16_t uStack_2c;
+    uint16_t uStack_2a;
+    uint16_t uStack_28;
   } _cfg_40;
-  uint16_t uStack_2e;
-  uint16_t uStack_2c;
-  uint16_t uStack_2a;
-  uint16_t uStack_28;
   uint16_t uVar5;
   uint16_t extraout_r4;
   
@@ -52,10 +52,10 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   uVar9 = read_struct_field_at_offset_4(puVar3);
   extraout_r4 = (uint16_t)uVar9;
   _cfg_40.uStack_30 = 0;
-  uStack_2e = 0;
-  uStack_2c = 0;
-  uStack_2a = 0;
-  uStack_28 = 0;
+  _cfg_40.uStack_2e = 0;
+  _cfg_40.uStack_2c = 0;
+  _cfg_40.uStack_2a = 0;
+  _cfg_40.uStack_28 = 0;
   _cfg_40.auStack_40[0] = 1;
   _cfg_40.auStack_40[1] = 0;
   _cfg_40.auStack_40[2] = 0;
@@ -73,8 +73,8 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_40.auStack_40[2] = *(uint32_t *)(param_2 + 0x24);
     _cfg_40.auStack_40[3] = *(uint32_t *)(param_2 + 0x28);
     _cfg_40.auStack_40[0] = *(uint32_t *)(param_2 + 0x1c);
-    uStack_2a = 0;
-    uStack_28 = 0;
+    _cfg_40.uStack_2a = 0;
+    _cfg_40.uStack_28 = 0;
     _cfg_24.uStack_20 = *(uint32_t *)(param_3 + 0x20);
     _cfg_24.uStack_1c = *(uint32_t *)(param_3 + 0x24);
     _cfg_24.uStack_18 = *(uint32_t *)(param_3 + 0x28);
@@ -82,8 +82,8 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_24.uStack_e = 0;
     _cfg_24.uStack_c = 0;
     _cfg_40.uStack_30 = uVar4;
-    uStack_2e = (short)uVar7;
-    uStack_2c = uVar4;
+    _cfg_40.uStack_2e = (short)uVar7;
+    _cfg_40.uStack_2c = uVar4;
   }
   else {
     *(uint16_t *)(param_1 + 0x1d8) = *(uint16_t *)(param_1 + 0x1d0);
@@ -106,15 +106,15 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_40.auStack_40[2] = *(uint32_t *)(param_2 + 0x24);
     _cfg_40.auStack_40[3] = *(uint32_t *)(param_2 + 0x28);
     _cfg_40.auStack_40[0] = *(uint32_t *)(param_2 + 0x1c);
-    uStack_2a = 0;
-    uStack_28 = 0;
+    _cfg_40.uStack_2a = 0;
+    _cfg_40.uStack_28 = 0;
     _cfg_24.uStack_20 = *(uint32_t *)(param_3 + 0x20);
     _cfg_24.uStack_1c = *(uint32_t *)(param_3 + 0x24);
     _cfg_24.uStack_18 = *(uint32_t *)(param_3 + 0x28);
     _cfg_24.uStack_24 = *puVar10;
     _cfg_40.uStack_30 = uVar4;
-    uStack_2e = (short)uVar7;
-    uStack_2c = uVar4;
+    _cfg_40.uStack_2e = (short)uVar7;
+    _cfg_40.uStack_2c = uVar4;
     return_first_word_1045c514(puVar3);
     _cfg_24.uStack_12 = *(uint16_t *)(param_1 + 0x1d6);
     _cfg_24.uStack_e = *(uint16_t *)(param_1 + 0x1d0);

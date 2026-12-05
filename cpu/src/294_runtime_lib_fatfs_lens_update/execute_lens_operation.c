@@ -27,9 +27,11 @@ int execute_lens_operation(char *param_1,int param_2)
   uint auStack_7c [3];
   uint32_t uStack_70;
   byte bStack_5d;
-  int *piStack_48;
-  uint16_t uStack_44;
-  uint16_t uStack_42;
+  struct {   /* stock frame layout: the callee reads past piStack_48 */
+    int * piStack_48;
+    uint16_t uStack_44;
+    uint16_t uStack_42;
+  } _cfg_48;
   uint32_t uStack_38;
   uint32_t uStack_34;
   uint32_t uStack_2c;
@@ -60,10 +62,10 @@ int execute_lens_operation(char *param_1,int param_2)
             iVar2 = -0x14;
           }
           else {
-            iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0x14,(int *)&piStack_48,auStack_7c);
+            iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0x14,(int *)&_cfg_48.piStack_48,auStack_7c);
             if (iVar2 == 0) {
-              uStack_42 = 0;
-              uStack_44 = 0x14;
+              _cfg_48.uStack_42 = 0;
+              _cfg_48.uStack_44 = 0x14;
               uStack_38 = 0;
               uStack_34 = uStack_70;
               uStack_2c = 1;
@@ -72,12 +74,12 @@ int execute_lens_operation(char *param_1,int param_2)
               uStack_20 = 0;
               uStack_1c = 0;
               uStack_18 = 0;
-              iVar2 = (*(code *)0x10538b86/*ROM*/)(pvStack_c,&piStack_48,param_2);
+              iVar2 = (*(code *)0x10538b86/*ROM*/)(pvStack_c,&_cfg_48.piStack_48,param_2);
               if (iVar2 == 0) {
                 iVar2 = 0;
               }
               else {
-                decrement_lens_update_step(0x14,piStack_48);
+                decrement_lens_update_step(0x14,_cfg_48.piStack_48);
               }
             }
           }

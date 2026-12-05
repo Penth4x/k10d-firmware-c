@@ -21,30 +21,29 @@ void collect_eight_values_and_send(int param_1,int param_2)
 
 {
   uintptr_t sp;
-  struct {   /* stock frame layout: the callee reads past auStack_1a */
-    uint8_t pad_lead[2];
-    uint8_t auStack_1a[2];
-    uint8_t auStack_18[2];
-    uint8_t auStack_16[2];
-    uint8_t auStack_14[2];
-    uint8_t auStack_12[2];
-    uint8_t auStack_10[2];
-    uint8_t auStack_e[2];
+  uint8_t auStack_1a [2];
+  uint8_t auStack_18 [2];
+  uint8_t auStack_16 [2];
+  uint8_t auStack_14 [2];
+  uint8_t auStack_12 [2];
+  uint8_t auStack_10 [2];
+  uint8_t auStack_e [2];
+  struct {   /* stock frame layout: the callee reads past auStack_c */
     uint8_t auStack_c[2];
     uint8_t uStack_a;
-  } _cfg_1a;
-  uint8_t uStack_9;
+    uint8_t uStack_9;
+  } _cfg_c;
   
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_1a,*(uint16_t *)(*(int *)(param_1 + 100) + 0x10),1);
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_18,*(uint16_t *)(*(int *)(param_1 + 100) + 0x12),1);
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_16,*(uint16_t *)(*(int *)(param_1 + 100) + 0x14),1);
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_14,*(uint16_t *)(*(int *)(param_1 + 100) + 0x16),1);
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_12,*(uint16_t *)(*(int *)(param_1 + 100) + 0x18),1);
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_10,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1a),1);
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_e,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1c),1);
-  write_two_byte_value_104a7246(param_1,_cfg_1a.auStack_c,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1e),1);
-  _cfg_1a.uStack_a = query_status_by_index(param_1);
-  uStack_9 = query_parameter_by_index(param_1);
-  copy_bytes_to_struct_field(param_2,_cfg_1a.auStack_1a,0x12);
+  write_two_byte_value_104a7246(param_1,auStack_1a,*(uint16_t *)(*(int *)(param_1 + 100) + 0x10),1);
+  write_two_byte_value_104a7246(param_1,auStack_18,*(uint16_t *)(*(int *)(param_1 + 100) + 0x12),1);
+  write_two_byte_value_104a7246(param_1,auStack_16,*(uint16_t *)(*(int *)(param_1 + 100) + 0x14),1);
+  write_two_byte_value_104a7246(param_1,auStack_14,*(uint16_t *)(*(int *)(param_1 + 100) + 0x16),1);
+  write_two_byte_value_104a7246(param_1,auStack_12,*(uint16_t *)(*(int *)(param_1 + 100) + 0x18),1);
+  write_two_byte_value_104a7246(param_1,auStack_10,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1a),1);
+  write_two_byte_value_104a7246(param_1,auStack_e,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1c),1);
+  write_two_byte_value_104a7246(param_1,_cfg_c.auStack_c,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1e),1);
+  _cfg_c.uStack_a = query_status_by_index(param_1);
+  _cfg_c.uStack_9 = query_parameter_by_index(param_1);
+  copy_bytes_to_struct_field(param_2,auStack_1a,0x12);
   return;
 }

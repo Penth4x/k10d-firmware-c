@@ -35,11 +35,11 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   struct {   /* stock frame layout: the callee reads past auStack_28 */
     uint32_t auStack_28[4];
     uint16_t uStack_18;
+    uint16_t uStack_16;
+    uint16_t uStack_14;
+    uint16_t uStack_12;
+    uint16_t uStack_10;
   } _cfg_28;
-  uint16_t uStack_16;
-  uint16_t uStack_14;
-  uint16_t uStack_12;
-  uint16_t uStack_10;
   uint8_t uStack_9;
   uint16_t extraout_r4;
   
@@ -51,8 +51,8 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uVar3 = read_struct_field_at_offset_4((uint32_t *)(param_3 + 0x2c));
   uStack_2e = 0;
   uStack_2c = 0;
-  uStack_12 = 0;
-  uStack_10 = 0;
+  _cfg_28.uStack_12 = 0;
+  _cfg_28.uStack_10 = 0;
   auStack_44[1] = *(uint32_t *)((int)param_2 + 0x20);
   auStack_44[2] = *(uint32_t *)((int)param_2 + 0x24);
   auStack_44[3] = *(uint32_t *)((int)param_2 + 0x28);
@@ -67,8 +67,8 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   *(uint16_t *)(param_1 + 0x1d2) = extraout_r4;
   uStack_30 = uStack_34;
   _cfg_28.uStack_18 = extraout_r4;
-  uStack_16 = (short)uVar3;
-  uStack_14 = extraout_r4;
+  _cfg_28.uStack_16 = (short)uVar3;
+  _cfg_28.uStack_14 = extraout_r4;
   *piVar4 = param_1 + 0x1d6;
   compute_centered_range_bounds(&uStack_9,(int)&auStack_44[0],(int)&_cfg_28.auStack_28[0],(short *)(param_1 + 0x1d4),(short *)*piVar4
               );

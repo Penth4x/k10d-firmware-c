@@ -68,13 +68,12 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uint32_t uStack_24;
   struct {   /* stock frame layout: the callee reads past iStack_20 */
     int iStack_20;
-    uint8_t pad_1c[4];
+    uint32_t * puStack_1c;
     uint32_t uStack_18;
+    uint32_t * puStack_14;
+    void * puStack_10;
+    uint32_t uStack_c;
   } _cfg_20;
-  uint32_t *puStack_1c;
-  uint32_t *puStack_14;
-  void *puStack_10;
-  uint32_t uStack_c;
   
   iVar8 = (int)(((uint)(param_3 >> 1) >> 0x1e) + param_3) >> 2;
   pvVar6 = (void *)(iVar8 * param_4);
@@ -131,9 +130,9 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_28 = 0x10599e94/*ROM*/;
   uStack_24 = 0x10599f94/*ROM*/;
   uStack_38 = 0;
-  puStack_10 = &DAT_1059e4d0/*ROM*/;
+  _cfg_20.puStack_10 = &DAT_1059e4d0/*ROM*/;
   puVar7 = (uint32_t *)(param_1 + 0x14);
-  uStack_c = 0;
+  _cfg_20.uStack_c = 0;
   pvStack_84 = param_2;
   pvStack_80 = param_2;
   pvStack_7c = param_2;
@@ -148,11 +147,11 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_5a = (short)param_4;
   puStack_40 = &auStack_a8[0];
   _cfg_20.iStack_20 = param_1;
-  puStack_1c = &uStack_88;
-  puStack_14 = &uStack_88;
+  _cfg_20.puStack_1c = &uStack_88;
+  _cfg_20.puStack_14 = &uStack_88;
   eventflag_clr_flg(puVar7,1);
   reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_20.iStack_20, 0x2);
-  eventflag_wai_flg(puVar7,1,&uStack_c,_DAT_105a2af0/*ROM*/);
+  eventflag_wai_flg(puVar7,1,&_cfg_20.uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar7,1);
   uStack_88 = 0x11;
   pvStack_74 = (void *)param_5;
@@ -182,8 +181,8 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_5a = (short)param_4;
   puStack_40 = &auStack_a8[0];
   _cfg_20.iStack_20 = param_1;
-  puStack_1c = &uStack_88;
-  puStack_14 = &uStack_88;
+  _cfg_20.puStack_1c = &uStack_88;
+  _cfg_20.puStack_14 = &uStack_88;
   eventflag_clr_flg(puVar7,1);
   reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_20.iStack_20, 0x2);
   eventflag_wai_flg(puVar7,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);

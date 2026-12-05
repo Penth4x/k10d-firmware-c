@@ -26,13 +26,12 @@ void build_default_path_string(uint32_t param_1,void *param_2,void *param_3)
     uint8_t pad_lead[3];
     uint8_t auStack_55[4];
     uint8_t uStack_51;
-    uint8_t pad_50[8];
-    uint8_t uStack_48;
   } _cfg_55;
+  uint8_t uStack_48;
   uint8_t uStack_3b;
   
   copy_null_terminated_string(auStack_58,(char *)((int)param_3 + 4));
-  _cfg_55.uStack_48 = 0x2f;
+  uStack_48 = 0x2f;
   _cfg_55.uStack_51 = 0x2f;
   uStack_56 = 0x2f;
   uStack_3b = 0;

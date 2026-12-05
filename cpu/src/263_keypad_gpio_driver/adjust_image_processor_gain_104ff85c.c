@@ -48,17 +48,20 @@ void adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
   struct {   /* stock frame layout: the callee reads past auStack_6c */
     uint32_t auStack_6c[4];
     uint16_t uStack_5c;
+    uint16_t uStack_5a;
+    uint16_t uStack_58;
+    uint8_t pad_56[2];
+    uint32_t uStack_54;
+    uint8_t uStack_50;
+    uint8_t uStack_4f;
+    uint8_t pad_4e[2];
+    uint uStack_4c;
+    uint8_t uStack_48;
+    uint8_t uStack_47;
+    uint8_t pad_46[2];
+    uint32_t uStack_44;
+    uint8_t uStack_40;
   } _cfg_6c;
-  uint16_t uStack_5a;
-  uint16_t uStack_58;
-  uint32_t uStack_54;
-  uint8_t uStack_50;
-  uint8_t uStack_4f;
-  uint uStack_4c;
-  uint8_t uStack_48;
-  uint8_t uStack_47;
-  uint32_t uStack_44;
-  uint8_t uStack_40;
   _cfg_3c.uStack_c = 0;
   uVar1 = 0;
   uVar5 = 0x251c;
@@ -125,30 +128,30 @@ void adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
   }
   uVar5 = 100;
 LAB_104ffac8:
-  uStack_50 = 0;
-  uStack_4f = 0;
-  uStack_48 = 0;
-  uStack_40 = 0;
-  uStack_47 = 0;
+  _cfg_6c.uStack_50 = 0;
+  _cfg_6c.uStack_4f = 0;
+  _cfg_6c.uStack_48 = 0;
+  _cfg_6c.uStack_40 = 0;
+  _cfg_6c.uStack_47 = 0;
   _cfg_6c.auStack_6c[1] = param_2[1];
   _cfg_6c.auStack_6c[2] = param_2[2];
   _cfg_6c.auStack_6c[3] = param_2[3];
-  uStack_58 = *(uint16_t *)(param_2 + 5);
+  _cfg_6c.uStack_58 = *(uint16_t *)(param_2 + 5);
   if (param_2[9] == 2) {
-    uStack_44 = 2;
+    _cfg_6c.uStack_44 = 2;
   }
   else if (param_2[9] == 1) {
-    uStack_44 = 1;
+    _cfg_6c.uStack_44 = 1;
   }
   else {
-    uStack_44 = 1;
+    _cfg_6c.uStack_44 = 1;
   }
   _cfg_6c.uStack_5c = *(uint16_t *)(param_2 + 4);
-  uStack_5a = *(uint16_t *)((int)param_2 + 0x12);
-  uStack_54 = param_2[6];
+  _cfg_6c.uStack_5a = *(uint16_t *)((int)param_2 + 0x12);
+  _cfg_6c.uStack_54 = param_2[6];
   _cfg_6c.auStack_6c[0] = *param_2;
   puVar4 = (uint32_t *)(param_1 + 0x3c);
-  uStack_4c = uVar5;
+  _cfg_6c.uStack_4c = uVar5;
   eventflag_clr_flg(puVar4,1);
   configure_object_with_mode_flags(*(int *)(param_1 + 0x30),param_1 + 4,&_cfg_6c.auStack_6c[0]);
   eventflag_wai_flg(puVar4,1,&_cfg_3c.uStack_c,_DAT_105a2af0/*ROM*/);

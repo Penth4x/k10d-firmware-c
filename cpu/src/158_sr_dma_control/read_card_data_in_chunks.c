@@ -34,8 +34,8 @@ int read_card_data_in_chunks(int param_1,void *param_2)
     uint16_t uStack_14;
     uint8_t pad_12[2];
     int iStack_10;
+    uint32_t uStack_c;
   } _cfg_18;
-  uint32_t uStack_c;
   
   puVar7 = auStack_3c;
   _cfg_18.iStack_18 = 0;
@@ -43,9 +43,9 @@ int read_card_data_in_chunks(int param_1,void *param_2)
   _cfg_18.iStack_10 = 0;
   iVar1 = get_or_create_camera_object();
   piVar5 = *(int **)(iVar1 + 0xc);
-  uStack_c = 0;
+  _cfg_18.uStack_c = 0;
   iVar2 = (((vtbl_entry*)(*piVar5))[5].fn)
-                    ((int)((vtbl_entry*)(*piVar5))[5].adj + (int)piVar5,param_2,0,&uStack_c);
+                    ((int)((vtbl_entry*)(*piVar5))[5].adj + (int)piVar5,param_2,0,&_cfg_18.uStack_c);
   iVar1 = 0;
   if (iVar2 != 0) {
     reset_subobject_at_offset_0x2c_104706a0(param_1);
@@ -59,14 +59,14 @@ int read_card_data_in_chunks(int param_1,void *param_2)
       iVar1 = dispatch_event_with_timeout_1046f01e(param_1,&_cfg_18.iStack_18);
       iVar6 = *piVar5;
       if (iVar1 == 0) goto LAB_1046ef52;
-      (((vtbl_entry*)(iVar6))[8].fn)((int)((vtbl_entry*)(iVar6))[8].adj + (int)piVar5,uStack_c,iVar2,0x4000)
+      (((vtbl_entry*)(iVar6))[8].fn)((int)((vtbl_entry*)(iVar6))[8].adj + (int)piVar5,_cfg_18.uStack_c,iVar2,0x4000)
       ;
       iVar3 = iVar3 + 0x4000;
       iVar4 = iVar4 + 1;
     } while (iVar4 < 0x10);
     iVar6 = *piVar5;
 LAB_1046ef52:
-    (((vtbl_entry*)(iVar6))[6].fn)((int)((vtbl_entry*)(iVar6))[6].adj + (int)piVar5,uStack_c);
+    (((vtbl_entry*)(iVar6))[6].fn)((int)((vtbl_entry*)(iVar6))[6].adj + (int)piVar5,_cfg_18.uStack_c);
     heap_free_2((cls_105c0074 *)(iVar2));
     reset_subobject_at_offset_0x2c_104706b2(param_1);
   }

@@ -38,12 +38,11 @@ int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
   uint uStack_68;
   struct {   /* stock frame layout: the callee reads past auStack_64 */
     uint auStack_64[2];
-    uint8_t pad_5c[4];
+    void * pvStack_5c;
     uint uStack_58;
     uint32_t uStack_54;
+    int auStack_50[2];
   } _cfg_64;
-  void *pvStack_5c;
-  int auStack_50[2];
   uint uStack_48;
   uint uStack_44;
   void *pvStack_40;
@@ -81,7 +80,7 @@ int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
 LAB_105377b6:
         uStack_6c = uStack_38 - uVar1;
         if (uVar1 != 0) {
-          pvStack_5c = pvStack_40;
+          _cfg_64.pvStack_5c = pvStack_40;
           _cfg_64.uStack_54 = 0;
           _cfg_64.uStack_58 = uVar1;
           uStack_48 = unsigned_divide(uVar1,uStack_44);
@@ -92,13 +91,13 @@ LAB_105377b6:
           uVar1 = uStack_48;
           *piVar6 = (int)&_cfg_34.uStack_30;
           piVar6[1] = 1;
-          iVar2 = send_data_chunk_with_retry(param_1,uVar1,(int *)&pvStack_5c,&auStack_50[0],(int *)*piVar6,
+          iVar2 = send_data_chunk_with_retry(param_1,uVar1,(int *)&_cfg_64.pvStack_5c,&_cfg_64.auStack_50[0],(int *)*piVar6,
                                *(byte *)((int)piVar6 + 7));
           if (iVar2 != 0) {
             if (iVar2 == -6) {
               return -6;
             }
-            if (auStack_50[1] != 0) {
+            if (_cfg_64.auStack_50[1] != 0) {
               dispatch_lens_fw_update_step_1053d138(param_1,_cfg_34.uStack_30,*(uint32_t *)((int)param_1 + 0x54),0);
             }
             if (uStack_6c == 0) {

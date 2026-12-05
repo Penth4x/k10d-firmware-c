@@ -38,9 +38,9 @@ bool compare_two_read_buffers(int param_1,void *param_2)
     uint16_t uStack_34;
     uint8_t pad_32[2];
     int iStack_30;
+    cls_105ab468 cStack_2c;
+    uint32_t uStack_c;
   } _cfg_38;
-  cls_105ab468 cStack_2c;
-  uint32_t uStack_c;
   
   puVar8 = auStackY_cc;
   _cfg_38.uStack_34 = 0;
@@ -49,26 +49,26 @@ bool compare_two_read_buffers(int param_1,void *param_2)
   sr_dma_command(param_1,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
   iVar1 = get_or_create_camera_object();
   piVar6 = *(int **)(iVar1 + 0xc);
-  cls_105ab468_new(&cStack_2c);
-  iVar1 = call_with_offset_lock_1048101c(piVar6,param_2,&cStack_2c);
+  cls_105ab468_new(&_cfg_38.cStack_2c);
+  iVar1 = call_with_offset_lock_1048101c(piVar6,param_2,&_cfg_38.cStack_2c);
   if (iVar1 == 0) {
     bVar4 = false;
   }
   else {
-    uStack_c = 0;
+    _cfg_38.uStack_c = 0;
     iVar1 = (((vtbl_entry*)(*piVar6))[5].fn)
-                      ((int)((vtbl_entry*)(*piVar6))[5].adj + (int)piVar6,param_2,1,&uStack_c);
+                      ((int)((vtbl_entry*)(*piVar6))[5].adj + (int)piVar6,param_2,1,&_cfg_38.uStack_c);
     if (iVar1 == 0) {
       bVar4 = false;
     }
     else {
-      puVar2 = (uint8_t *)heap_alloc_2(cStack_2c.field_0x10 + 1);
+      puVar2 = (uint8_t *)heap_alloc_2(_cfg_38.cStack_2c.field_0x10 + 1);
       (((vtbl_entry*)(*piVar6))[7].fn)
-                ((int)((vtbl_entry*)(*piVar6))[7].adj + (int)piVar6,uStack_c,puVar2,cStack_2c.field_0x10)
+                ((int)((vtbl_entry*)(*piVar6))[7].adj + (int)piVar6,_cfg_38.uStack_c,puVar2,_cfg_38.cStack_2c.field_0x10)
       ;
-      (((vtbl_entry*)(*piVar6))[6].fn)((int)((vtbl_entry*)(*piVar6))[6].adj + (int)piVar6,uStack_c);
+      (((vtbl_entry*)(*piVar6))[6].fn)((int)((vtbl_entry*)(*piVar6))[6].adj + (int)piVar6,_cfg_38.uStack_c);
       reset_subobject_at_offset_0x2c_104706a0(param_1);
-      puVar2[cStack_2c.field_0x10] = 0;
+      puVar2[_cfg_38.cStack_2c.field_0x10] = 0;
       iVar1 = heap_alloc_2(0x800);
       _cfg_38.uStack_38 = 0;
       _cfg_38.uStack_34 = 0x800;
@@ -133,6 +133,6 @@ bool compare_two_read_buffers(int param_1,void *param_2)
   }
   check_kernel_call_success_10459fea(0x7d0);
   update_field_at_offset_0x20(param_1);
-  cls_105ab468_delete(&cStack_2c,2);
+  cls_105ab468_delete(&_cfg_38.cStack_2c,2);
   return bVar4;
 }

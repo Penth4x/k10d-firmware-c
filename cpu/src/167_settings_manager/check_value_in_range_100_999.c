@@ -31,10 +31,9 @@ uint32_t check_value_in_range_100_999(int param_1)
   uint8_t auStack_40 [16];
   struct {   /* stock frame layout: the callee reads past auStack_20 */
     uint8_t auStack_20[4];
-    uint8_t pad_1c[4];
+    uint16_t * puStack_1c;
     uint8_t uStack_18;
   } _cfg_20;
-  uint16_t *puStack_1c;
   uint16_t auStack_10 [4];
   
   puVar3 = auStack_40;
@@ -49,7 +48,7 @@ uint32_t check_value_in_range_100_999(int param_1)
   uVar2 = 1;
   iVar1 = get_or_create_singleton_object_1046d20c();
   collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),auStack_10);
-  puStack_1c = auStack_10;
+  _cfg_20.puStack_1c = auStack_10;
   iVar1 = call_function_at_offset_8_104767f8(*(int *)(param_1 + 8));
   if (0x3e5 < iVar1) {
     get_or_init_sram_buffer_10478858();
