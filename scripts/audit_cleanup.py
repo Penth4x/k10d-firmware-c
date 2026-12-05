@@ -43,7 +43,7 @@ def check(job):
     if a is None: return (commit, path, 'UNCHECKABLE', 'parent does not compile now')
     if b is None: return (commit, path, 'SUSPECT', 'cleaned version does not compile now')
     x, y = FC.intent_sig(a), FC.intent_sig(b)
-    if x == y: return (commit, path, 'OK', '')
+    if FC.semantic_equal(x, y): return (commit, path, 'OK', '')
     ks = sorted(set(x) | set(y))
     return (commit, path, 'SUSPECT', ', '.join('%s:%d->%d' % (k, x.get(k, 0), y.get(k, 0)) for k in ks if x.get(k, 0) != y.get(k, 0))[:400])
 

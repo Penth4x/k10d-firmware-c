@@ -418,6 +418,14 @@ def intent_sig(asm_lines):
             for r in re.findall(r'\b(r\d+)\b', s.split(',')[-1]): pending.pop(r, None)
     return +c
 
+def semantic_equal(sa, sb):
+    """Compare two intent_sig signatures for MEANING: everything must match EXACTLY (counts included:
+    cls_105ab92c_new kept #16 but used it once instead of twice) except negative immediates, which are
+    frame / pointer-step arithmetic that moves whenever locals change. Constant-reload noise (#52 1->2)
+    is still reported -- a false HOLD is safe, a false pass is not."""
+    keep = lambda s: {k: v for k, v in s.items() if not k.startswith('#-')}
+    return keep(sa) == keep(sb)
+
 def codegen_check(src, cleaned, gcc_only, de_soup=False):
     """Compare the CLEANED function to the ORIGINAL decompiled C under the SAME compiler (fcc), isolating
     the cleanup's effect from compiler noise (NOT a compare vs the firmware disasm). Two modes:
@@ -437,7 +445,7 @@ def codegen_check(src, cleaned, gcc_only, de_soup=False):
         if a is None or b is None:                            # fcc unavailable for the original too -> can't check
             return None, None, "intent"
         sa, sb = intent_sig(a), intent_sig(b)
-        if sa == sb:
+        if semantic_equal(sa, sb):
             return True, "", "intent"
         diff = "\n".join(f"    {k}: original={sa.get(k,0)} vs yours={sb.get(k,0)}"
                           for k in sorted(set(sa) | set(sb)) if sa.get(k,0) != sb.get(k,0))
