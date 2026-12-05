@@ -85,7 +85,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   int iStack_30;
   int aiStack_2c [9];
   
-  puVar20 = ((uint8_t *)stk_frame + 0x0);
+  puVar20 = ((uint8_t *)aiStack_50 + 0x48);
   param_1->field_0x68 = 0x20;
   param_1->field_0x6c = 0x18;
   param_1->field_0x70 = 0xc0;

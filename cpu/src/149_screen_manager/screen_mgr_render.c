@@ -19,12 +19,10 @@
 void screen_mgr_render(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   bool bVar1;
   int iVar2;
   byte bVar3;
   int iVar4;
-  uint8_t *puVar5;
   int iVar6;
   int iVar7;
   uint uVar8;
@@ -47,7 +45,6 @@ void screen_mgr_render(int param_1)
   byte bStack_b;
   byte auStack_a[2];
   
-  puVar5 = ((uint8_t *)stk_frame + 0x0);
   piVar17 = (int *)auStack_74;
   piVar14 = (int *)(param_1 + 0xbc);
   iVar16 = 9;
@@ -76,21 +73,20 @@ void screen_mgr_render(int param_1)
   do {
     if ((((iVar2 == iRam105a69b4) || (iVar2 == iRam105a69bc)) || (iVar2 == iRam105a68a4)) ||
        (iVar2 == iRam105a68ac)) {
-      *(uint8_t *)(iVar2 + param_1 + 0x1c) = puVar5[-0x18];
+      *(uint8_t *)(iVar2 + param_1 + 0x1c) = abStack_20[iVar2];
       *(uint8_t *)(iVar2 + param_1 + 0x2b) = 0;
       *(uint8_t *)(iVar2 + param_1 + 0x3a) = 0;
-      *(uint8_t *)(param_1 + 0x49 + iVar2) = puVar5[-0x18] ^ puVar5[-0xf];
+      *(uint8_t *)(param_1 + 0x49 + iVar2) = abStack_20[iVar2] ^ abStack_17[iVar2];
     }
     else {
-      *(uint8_t *)(param_1 + 0x1c + iVar2) = puVar5[-0x18];
-      *(byte *)(param_1 + 0x2b + iVar2) = (puVar5[-0x18] ^ 0xff) & puVar5[-0xf];
-      *(byte *)(param_1 + 0x3a + iVar2) = (puVar5[-0xf] ^ 0xff) & puVar5[-0x18];
-      *(uint8_t *)(param_1 + 0x49 + iVar2) = puVar5[-0x18] ^ puVar5[-0xf];
+      *(uint8_t *)(param_1 + 0x1c + iVar2) = abStack_20[iVar2];
+      *(byte *)(param_1 + 0x2b + iVar2) = (abStack_20[iVar2] ^ 0xff) & abStack_17[iVar2];
+      *(byte *)(param_1 + 0x3a + iVar2) = (abStack_17[iVar2] ^ 0xff) & abStack_20[iVar2];
+      *(uint8_t *)(param_1 + 0x49 + iVar2) = abStack_20[iVar2] ^ abStack_17[iVar2];
     }
     iVar2 = iVar2 + 1;
     iVar11 = iVar16 + -1;
     bVar1 = 0 < iVar16;
-    puVar5 = puVar5 + 1;
     iVar16 = iVar11;
   } while (bVar1 && iVar11 != 0);
   uVar8 = resolve_status_segment_mask(param_1,*(uint8_t *)(param_1 + 0x1c + iRam105a6934));

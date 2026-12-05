@@ -285,7 +285,7 @@ bool build_key_event_queue(int param_1,int *param_2)
         }
         iVar6 = iVar6 + 2;
         if (-1 < iVar6) {
-          puVar7 = ((uint8_t *)stk_frame + 0x0) + iVar8;
+          puVar7 = ((uint8_t *)aiStack_c0 + 0xb8) + iVar8;
           do {
             piVar5 = (int *)(param_1 + 0x170 + iVar10);
             if ((*piVar5 == *(int *)(puVar7 + -0xb8)) &&

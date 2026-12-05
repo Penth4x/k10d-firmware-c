@@ -30,7 +30,7 @@ void wait_for_flag_then_toggle_state(int param_1)
   int aiStack_20 [5];
   int iStack_c;
   
-  puVar3 = ((uint8_t *)stk_frame + 0x0);
+  puVar3 = ((uint8_t *)aiStack_20 + 0x18);
   iStack_c = 0;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x24));
   iVar1 = call_kernel_with_offset_arg(param_1 + 4,&iStack_c);

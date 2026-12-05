@@ -90,7 +90,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   uint32_t auStack_2c [2];
   uint8_t auStack_24 [28];
   
-  puVar27 = ((uint8_t *)stk_frame + 0x0);
+  puVar27 = ((uint8_t *)auStack_2c + 0x24);
   *(uint32_t *)&param_1->field_0x44 = 0x20;
   param_1->field_0x48 = 0x18;
   param_1->field_0x4c = 0xc0;

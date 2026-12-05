@@ -35,7 +35,7 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
     uVar5 = *(uint *)(param_1 + 0x1e0);
     if (uVar5 < *(uint *)(param_1 + 0xc)) {
       iVar4 = *(int *)(param_1 + 8);
-      puVar2 = ((uint8_t *)stk_frame + 0x0);
+      puVar2 = ((uint8_t *)auStack_58 + 0x50);
       uVar1 = uVar5;
       do {
         uVar1 = uVar1 + 1;
@@ -67,7 +67,7 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
     do {
       if (uVar5 < uVar1) {
         iVar3 = *(int *)(param_1 + 8);
-        puVar2 = ((uint8_t *)stk_frame + 0x0);
+        puVar2 = ((uint8_t *)auStack_58 + 0x50);
         uVar1 = uVar5;
         do {
           uVar1 = uVar1 + 1;

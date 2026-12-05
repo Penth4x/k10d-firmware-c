@@ -30,7 +30,7 @@ void parse_and_store_buffered_records(int param_1,void *param_2,uint param_3,int
   uintptr_t sp;
   char acStack_58 [80];
   
-  puVar7 = ((uint8_t *)stk_frame + 0x0);
+  puVar7 = ((uint8_t *)acStack_58 + 0x50);
   if (((*(char *)(param_1 + 0x40) != '\0') && (param_4 < 4)) &&
      (pvVar6 = (void *)param_4, uVar2 = compute_indexed_difference(param_1,param_4), 9 < uVar2)) {
     if (param_3 == 0) {

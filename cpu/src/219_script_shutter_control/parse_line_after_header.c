@@ -73,7 +73,7 @@ uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,vo
       else if (iVar5 == 2) {
         if (uVar7 < (uint)param_1[3]) {
           iVar5 = param_1[2];
-          puVar6 = ((uint8_t *)stk_frame + 0x0);
+          puVar6 = ((uint8_t *)acStack_60 + 0x58);
           uVar3 = uVar7;
           do {
             uVar3 = uVar3 + 1;

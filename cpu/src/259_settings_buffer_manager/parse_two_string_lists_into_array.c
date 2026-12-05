@@ -39,7 +39,7 @@ void parse_two_string_lists_into_array(int param_1,void *param_2,int param_3,voi
     uVar1 = 0;
     if (iVar2 != 0) {
       iVar2 = (int)param_4 * 4;
-      puVar5 = ((uint8_t *)stk_frame + 0x0);
+      puVar5 = ((uint8_t *)acStack_6c + 0x64);
       do {
         iVar6 = param_1 + 0x30;
         **(uint8_t **)(iVar6 + iVar2) = puVar5[-100];
@@ -56,7 +56,7 @@ void parse_two_string_lists_into_array(int param_1,void *param_2,int param_3,voi
                   );
       iVar6 = count_string_bytes(acStack_6c);
       uVar1 = 0;
-      puVar5 = ((uint8_t *)stk_frame + 0x0);
+      puVar5 = ((uint8_t *)acStack_6c + 0x64);
       if (iVar6 != 0) {
         do {
           iVar6 = param_1 + 0x30;

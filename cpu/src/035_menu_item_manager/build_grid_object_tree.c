@@ -94,7 +94,7 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   uint32_t auStack_28 [4];
   uint32_t auStack_18 [4];
   
-  puVar24 = ((uint8_t *)stk_frame + 0x0);
+  puVar24 = ((uint8_t *)auStack_18 + 0x10);
   param_1->field_0x3c = 0x20;
   param_1->field_0x40 = 0x18;
   *(uint32_t *)&param_1->field_0x44 = 0x120;

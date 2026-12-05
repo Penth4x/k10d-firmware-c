@@ -16,7 +16,7 @@ void copy_and_decode_status_flags(int param_1,int param_2)
   uintptr_t sp;
   byte abStack_17 [15];
   
-  puVar1 = ((uint8_t *)stk_frame + 0x0);
+  puVar1 = ((uint8_t *)abStack_17 + 0xf);
   iVar3 = 0xf;
   do {
     iVar3 = iVar3 + -1;

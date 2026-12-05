@@ -74,7 +74,7 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
   int aiStack_28 [4];
   int aiStack_18 [4];
   
-  puVar20 = ((uint8_t *)stk_frame + 0x0);
+  puVar20 = ((uint8_t *)aiStack_28 + 0x20);
   param_1->field_0x4c = 0x20;
   param_1->field_0x50 = 0x18;
   param_1->field_0x54 = 0x120;
