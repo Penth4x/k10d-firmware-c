@@ -22,9 +22,6 @@ cls_105643d0 * cls_1056482c_new(cls_1056482c *param_1)
     ((cls_105643d0 *)param_1)->field41_0x41 = '\0';
     ((cls_105643d0 *)param_1)->field42_0x42 = 0;
     *(uint32_t *)&((cls_105643d0 *)param_1)->field44_0x44 = 0;
-    ((cls_105643d0 *)param_1)->field45_0x45 = 0;
-    ((cls_105643d0 *)param_1)->field46_0x46 = 0;
-    ((cls_105643d0 *)param_1)->field47_0x47 = 0;
   }
   return (cls_105643d0 *)param_1;
 }

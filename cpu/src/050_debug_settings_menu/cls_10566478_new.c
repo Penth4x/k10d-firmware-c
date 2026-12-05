@@ -19,9 +19,6 @@ cls_105643d0 * cls_10566478_new(cls_10566478 *param_1)
     cls_105643d0_new((cls_105643d0 *)param_1);
     ((cls_105643d0 *)param_1)->field_0x0 = (uintptr_t)((void *)0x10566478/*ROM*/);
     *(uint32_t *)&((cls_105643d0 *)param_1)->field40_0x40 = 0;
-    ((cls_105643d0 *)param_1)->field41_0x41 = '\0';
-    ((cls_105643d0 *)param_1)->field42_0x42 = 0;
-    ((cls_105643d0 *)param_1)->field43_0x43 = 0;
     ((cls_105643d0 *)param_1)->field44_0x44 = 0;
     ((cls_105643d0 *)param_1)->field45_0x45 = 0;
     *(uint16_t *)&((cls_105643d0 *)param_1)->field46_0x46 = 0;
@@ -33,7 +30,6 @@ cls_105643d0 * cls_10566478_new(cls_10566478 *param_1)
     *(uint8_t *)&((cls_105643d0 *)param_1)->field69_0x66 = 0;
     *(uint8_t *)((int)&((cls_105643d0 *)param_1)->field69_0x66 + 1) = 0;
     *(uint32_t *)&((cls_105643d0 *)param_1)->field70_0x68 = 0;
-    ((cls_105643d0 *)param_1)->field71_0x6a = 0;
     *(uint16_t *)&((cls_105643d0 *)param_1)->field68_0x64 = 0x24;
     ((cls_105643d0 *)param_1)->field67_0x62 = 0x22;
     *(uint16_t *)&((cls_105643d0 *)param_1)->field66_0x60 = 0x21;

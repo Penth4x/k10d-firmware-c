@@ -19,10 +19,7 @@ cls_105643d0 * cls_10565770_new(cls_10565770 *param_1)
     cls_105643d0_new((cls_105643d0 *)param_1);
     cls_105a2a8c_new((cls_105a2a8c *)&((cls_105643d0 *)param_1)->field40_0x40);
     ((cls_105643d0 *)param_1)->field_0x0 = (uintptr_t)((void *)0x10565770/*ROM*/);
-    *(uint32_t *)&((cls_105643d0 *)param_1)->field44_0x44 = 0x10;
-    ((cls_105643d0 *)param_1)->field45_0x45 = 0x56;
-    ((cls_105643d0 *)param_1)->field46_0x46 = 0x58;
-    ((cls_105643d0 *)param_1)->field47_0x47 = 0x10;
+    *(uint32_t *)&((cls_105643d0 *)param_1)->field44_0x44 = 0x10565810;   /* stock: one word store */
     ((cls_105643d0 *)param_1)->field48_0x48 = 0;
     ((cls_105643d0 *)param_1)->field49_0x49 = 0;
     ((cls_105643d0 *)param_1)->field50_0x4a = 0;

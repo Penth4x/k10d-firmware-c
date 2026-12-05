@@ -21,8 +21,6 @@ cls_105643d0 * cls_10564c80_new(cls_10564c80 *param_1)
     initialize_lens_update_object(&((cls_105643d0 *)param_1)->field40_0x40,0x10);
     *(uint8_t *)&((cls_105643d0 *)param_1)->field56_0x50 = 0;
     *(uint32_t *)&((cls_105643d0 *)param_1)->field57_0x54 = 0;
-    ((cls_105643d0 *)param_1)->field58_0x56 = 0;
-    ((cls_105643d0 *)param_1)->field59_0x57 = '\0';
     *(uint32_t *)&((cls_105643d0 *)param_1)->field_0x58 = 0;
     *(uint16_t *)&((cls_105643d0 *)param_1)->field64_0x5c = 0x140;
     ((cls_105643d0 *)param_1)->field65_0x5e = 0xf0;
