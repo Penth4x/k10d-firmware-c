@@ -19,7 +19,8 @@ void dispatch_virtual_slot_if_flags_clear(cls_105b3d9c *param_1)
 
 {
   if (param_1->field_0x4 != 0) {
-    if (((param_1->field_0x0 & 0x1f) == 0) || (param_1->field_0x0 == 0)) {
+    /* stock reads the first HALFWORD (lduh @r4), not the word field_0x0 */
+    if (((*(uint16_t *)&param_1->field_0x0 & 0x1f) == 0) || (*(uint16_t *)&param_1->field_0x0 == 0)) {
       if ((param_1->field_0x26 & 0x1f) == 0) {
         (((vtbl_entry*)(param_1->field_0x20))[6].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x20))[6].adj);
