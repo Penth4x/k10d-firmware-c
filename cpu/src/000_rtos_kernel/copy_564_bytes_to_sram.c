@@ -17,7 +17,7 @@ void copy_564_bytes_to_sram(void)
   idx = 0x234;
   do {
     next_idx = idx + -1;
-    (&DAT_80000447/*SDRAM*/)[idx] = *(uint8_t *)(idx + 0x10008153/*ROM*/);
+    ((uint8_t *)&DAT_80000447/*SDRAM*/)[idx] = *(uint8_t *)(idx + 0x10008153/*ROM*/);
     idx = next_idx;
   } while (next_idx != 0);
   return;

@@ -123,7 +123,7 @@ def fix_fields(gpath, apply):
     at +4 -> undefined1), C scales it by the tree's uint32_t."""
     gs = {}
     for l in open(gpath):
-        s, off, es, _ = l.rstrip('\n').split('\t')
+        s, off, es = l.rstrip('\n').split('\t')[:3]
         gs[(s, int(off, 16))] = int(es)
     gstructs = {s for s, _ in gs}
     TF = tree_fields()

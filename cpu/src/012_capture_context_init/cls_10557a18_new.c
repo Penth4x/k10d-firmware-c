@@ -36,7 +36,7 @@ cls_10557c88 * cls_10557a18_new(cls_10557a18 *obj)
     do {
       *(uint16_t *)(&((cls_10557c88 *)obj)->field_0x130 + byte_off) = 0;
       *(uint16_t *)(&((cls_10557c88 *)obj)->field_0x132 + byte_off) = 0;
-      *(uint16_t *)(&((cls_10557c88 *)obj)->field_0x134 + byte_off) = 0;
+      *(uint16_t *)((uint8_t *)&((cls_10557c88 *)obj)->field_0x134 + byte_off) = 0;
       iter = iter + -1;
       byte_off = byte_off + 6;
     } while (-1 < iter);
