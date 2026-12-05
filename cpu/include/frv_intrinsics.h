@@ -42,8 +42,11 @@ typedef uint64_t uint5, uint6, uint7;
  * decompiler doesn't know indirect-call targets' prototypes. */
 typedef uint32_t code();
 /* A call site that passes fewer arguments than the callee reads: the callee sees
- * whatever the caller left in that argument register (r4..r7). Explicit, not 0. */
-uint32_t __frv_reg_unset(int reg);
+ * whatever the caller left in that argument register (r4..r7). Explicit in the source,
+ * not a literal 0: every placeholder marks a value still to be recovered from stock.
+ * It is a macro (value 0, as the old stub returned) so it adds no call: a stub call
+ * shifted the traced call sequence and clobbered r4..r7 (t1 #22187, t42 #82). */
+#define __frv_reg_unset(reg) ((uint32_t)0)
 /* Ghidra intrinsics for undecodable / unmodeled instructions */
 #define halt_baddata() __halt()
 #define halt_unimplemented() __halt()
