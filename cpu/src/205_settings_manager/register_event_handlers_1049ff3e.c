@@ -58,7 +58,7 @@ void register_event_handlers_1049ff3e(int param_1)
   *puVar8 = 0;
   uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0x927c,7,0x13000);
   *(uint32_t *)(aiStack_14[0] + 0x138) = uVar3;
-  forward_two_params_to_helper_104a874a(iVar4, __frv_reg_unset(5));
+  forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xa217);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xa302);

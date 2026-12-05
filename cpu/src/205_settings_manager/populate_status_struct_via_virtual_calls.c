@@ -86,6 +86,6 @@ void populate_status_struct_via_virtual_calls(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x8769);
   *(uint32_t *)(aiStack_14[0] + 0x134) = uVar3;
-  forward_two_params_to_helper_104a874a(iVar4, __frv_reg_unset(5));
+  forward_two_params_to_helper_104a874a(iVar4,uVar3);
   return;
 }

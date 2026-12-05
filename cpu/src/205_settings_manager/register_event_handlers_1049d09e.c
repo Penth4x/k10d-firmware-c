@@ -63,7 +63,7 @@ void register_event_handlers_1049d09e(int param_1)
   *puVar8 = auStack_14[0];
   uVar4 = (*pcVar2)((int)sVar1 + (int)piVar3,0x927c,7,uVar4);
   *(uint32_t *)(param_1 + 0x13c) = uVar4;
-  forward_two_params_to_helper_104a874a(iVar5, __frv_reg_unset(5));
+  forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa000);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa001);
@@ -74,7 +74,7 @@ void register_event_handlers_1049d09e(int param_1)
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa005);
   *(uint32_t *)(param_1 + 0x138) = uVar4;
-  forward_two_params_to_helper_104a874a(iVar5, __frv_reg_unset(5));
+  forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa217);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa300);

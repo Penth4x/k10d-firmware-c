@@ -53,7 +53,7 @@ void init_object_with_virtual_queries(int param_1)
   forward_two_params_to_helper_104a874a(iVar6,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x8769);
   *(uint32_t *)(param_1 + 0x134) = uVar4;
-  forward_two_params_to_helper_104a874a(iVar6, __frv_reg_unset(5));
+  forward_two_params_to_helper_104a874a(iVar6,uVar4);
   get_or_init_sram_block_104a184c();
   iVar5 = check_file_exists();
   if (iVar5 != 0) {
