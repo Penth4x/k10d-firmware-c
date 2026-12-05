@@ -37,14 +37,14 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
     init_struct_with_offset_field_10373690(param_1);
     param_1->field_0x28 = 0;
     write_second_field_via_helper_1036c486(param_1,1000);
-    param_1->field_0x29 = 0;
-    param_1->field_0x2a = 0;
-    *(uint16_t *)&param_1->field_0x2c = 0;
-    param_1->field_0x2e = 0;
-    *(uint16_t *)&param_1->field_0x30 = 0;
-    param_1->field_0x32 = 0;
-    param_1->field_0x34 = 0;
-    param_1->field_0x38 = 0;
+    *(uint8_t *)((uint8_t *)param_1 + 0x29) = 0x0;
+    *(uint8_t *)((uint8_t *)param_1 + 0x2a) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x2c) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x2e) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x30) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x32) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x34) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x38) = 0x0;
     toggle_pointer_between_two_offsets((int)param_1);
     iStack_c = 0;
     dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
@@ -74,7 +74,7 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
   }
   else {
     uVar4 = get_or_create_singleton_object_1036c796();
-    param_1 = (cls_105584bc *)read_array_element_bounded(uVar4,1);
+    param_1 = (cls_105584bc *)read_array_element_bounded((uint32_t *)(uVar4),1);
   }
   return param_1;
 }

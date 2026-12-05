@@ -21,14 +21,17 @@ import fix_elem_arith as FE
 TYW = {'uint8_t': 1, 'char': 1, 'byte': 1, 'uint16_t': 2, 'short': 2, 'ushort': 2, 'uint32_t': 4, 'int': 4, 'uint': 4}
 TYN = {1: 'uint8_t', 2: 'uint16_t', 4: 'uint32_t'}
 LIT = r"(0x[0-9a-fA-F]+|\d+|'\\0'|'\\x[0-9a-fA-F]{2}'|'.')"
-P = r'\(\(\s*(cls_\w+)\s*\*\s*\)\s*param_1\s*\)'
+# the object pointer: ((cls_X *)param_1), or a variable / member path (obj, _cfg_14.pcStack_14)
+P = r'(?:\(\(\s*(cls_\w+)\s*\*\s*\)\s*param_1\s*\)|([A-Za-z_][\w.]*))'
 FORMS = [
     re.compile(r'^\s*\*\((\w+) \*\)\(\(int\)&%s->field\w*?_0x([0-9a-f]+) \+ (\d+)\) = %s;' % (P, LIT)),   # *(T *)((int)&p->f + k)
     re.compile(r'^\s*\*\((\w+) \*\)&%s->field\w*?_0x([0-9a-f]+) = %s;' % (P, LIT)),                     # *(T *)&p->f
     re.compile(r'^\s*%s->field\w*?_0x([0-9a-f]+) = %s;' % (P, LIT)),                                    # p->f
-    re.compile(r'^\s*\*\((\w+) \*\)\(\(uint8_t \*\)param_1 \+ 0x([0-9a-f]+)\) = %s;' % LIT),            # *(T *)((uint8_t *)p + o)
+    re.compile(r'^\s*\*\((\w+) \*\)\(\(uint8_t \*\)(?:param_1|[A-Za-z_][\w.]*) \+ 0x([0-9a-f]+)\) = %s;' % LIT),   # *(T *)((uint8_t *)p + o)
+    re.compile(r'^\s*\(\*\((\w+) \*\)\(\(uint8_t \*\)[A-Za-z_][\w.]* \+ 0x([0-9a-f]+)\)\) = %s;' % LIT),           # (*(T *)((uint8_t *)p + o))
+    re.compile(r'^\s*\*\((\w+) \*\)\(\(int\)\(\(uint8_t \*\)[A-Za-z_][\w.]* \+ 0x([0-9a-f]+)\) \+ (\d+)\) = %s;' % LIT),   # *(T *)((int)((uint8_t *)p + o) + k)
 ]
-
+VARTY = {}     # variable/member name -> struct type, filled per file
 def lit(s):
     if s == "'\\0'": return 0
     m = re.fullmatch(r"'\\x([0-9a-fA-F]{2})'", s)
@@ -39,17 +42,22 @@ def lit(s):
 
 def parse(line, TF):
     """-> (offset, width, value) or None"""
+    def st_of(m, gi):
+        return m.group(gi) or VARTY.get((m.group(gi + 1) or '').split('.')[-1])
     m = FORMS[0].match(line)
-    if m: return (int(m.group(3), 16) + int(m.group(4)), TYW.get(m.group(1)), lit(m.group(5)))
+    if m: return (int(m.group(4), 16) + int(m.group(5)), TYW.get(m.group(1)), lit(m.group(6)))
     m = FORMS[1].match(line)
-    if m: return (int(m.group(3), 16), TYW.get(m.group(1)), lit(m.group(4)))
+    if m: return (int(m.group(4), 16), TYW.get(m.group(1)), lit(m.group(5)))
     m = FORMS[2].match(line)
     if m:
-        st, off = m.group(1), int(m.group(2), 16)
+        st, off = st_of(m, 1), int(m.group(3), 16)
         w = next((s for f, s in TF.get(st, {}).items() if f.endswith('_0x%x' % off)), None)
-        return (off, w, lit(m.group(3)))
-    m = FORMS[3].match(line)
-    if m: return (int(m.group(2), 16), TYW.get(m.group(1)), lit(m.group(3)))
+        return (off, w, lit(m.group(4)))
+    m = FORMS[5].match(line)
+    if m: return (int(m.group(2), 16) + int(m.group(3)), TYW.get(m.group(1)), lit(m.group(4)))
+    for f in (FORMS[3], FORMS[4]):
+        m = f.match(line)
+        if m: return (int(m.group(2), 16), TYW.get(m.group(1)), lit(m.group(3)))
     return None
 
 def image(stores):
@@ -65,9 +73,9 @@ def main():
     fixed = runs_seen = 0; report = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
         t = open(p, encoding='utf-8', errors='replace').read()
-        if 'param_1' not in t: continue
         hm = re.search(r'@k10d \S+ @ 0x([0-9a-f]+)', t)
         if not hm: continue
+        VARTY.clear(); VARTY.update({v: ty for ty, v in re.findall(r'\b(cls_\w+)\s*\*\s*(\w+)\s*[,;)=]', t)})
         L = t.split('\n'); i = 0; edits = []; stock = None
         while i < len(L):
             if parse(L[i], TF) is None: i += 1; continue
@@ -80,19 +88,32 @@ def main():
                 tim = image(run)
                 if tim:
                     lo, hi = min(tim), max(tim)
-                    sst = [s for s in stock if s[2] is not None and lo <= s[0] and s[0] + s[1] - 1 <= hi]
-                    sim = image(sst)
-                    # stock covers MORE bytes of the run's range with every shared byte equal: the tree
-                    # run dropped stores (byte store of a halfword field) -> adopt stock's stores too
-                    superset = (sim is not None and set(tim) <= set(sim)
-                                and all(sim[o] == tim[o] for o in tim) and '--superset' in sys.argv)
-                    if (sim == tim or superset) and [ (o,w,v) for o,w,v in run ] != sst:
+                    bm = re.search(r'([A-Za-z_][\w.]*)(?:->|\s*\+ 0x)', L[i])
+                    own = 'param_1' in L[i] or bool(bm and re.search(r'^\s*%s\s*=\s*param_1\s*;' % re.escape(bm.group(1)), t, re.M))
+                    # a CONTIGUOUS window of stock's stores (program order) inside the run's byte range: the
+                    # same offsets may be written more than once in stock (zero-init first, values later), and
+                    # only the window that corresponds to THIS run may replace it
+                    best = None
+                    k = 0
+                    while k < len(stock):
+                        if stock[k] is None or stock[k][2] is None or not (lo <= stock[k][0] and stock[k][0] + stock[k][1] - 1 <= hi):
+                            k += 1; continue
+                        e = k
+                        while e < len(stock) and stock[e] is not None and stock[e][2] is not None and lo <= stock[e][0] and stock[e][0] + stock[e][1] - 1 <= hi:
+                            e += 1
+                        win = stock[k:e]; sim = image(win)
+                        if sim == tim: best = win; break
+                        if ('--superset' in sys.argv and own and sim and set(tim) <= set(sim)
+                                and all(sim[o] == tim[o] for o in tim)):
+                            best = best or win
+                        k = e
+                    if best is not None and [tuple(r) for r in run] != [tuple(s) for s in best]:
                         ind = re.match(r'\s*', L[i]).group(0)
-                        new = ['%s*(%s *)((uint8_t *)param_1 + 0x%x) = 0x%x;' % (ind, TYN[w], o, v) for o, w, v in sst]
+                        bx = bm.group(1) if (bm and not 'param_1' in L[i]) else 'param_1'
+                        new = ['%s*(%s *)((uint8_t *)%s + 0x%x) = 0x%x;' % (ind, TYN[w], bx, o, v) for o, w, v in best]
                         edits.append((i, j, new))
-                    elif sim != tim and not superset:
-                        report.append('%s: run at line %d differs from stock (tree %d bytes, stock %d)'
-                                      % (os.path.basename(p), i + 1, len(tim), len(sim or {})))
+                    elif best is None:
+                        report.append('%s: run at line %d has no matching stock store window' % (os.path.basename(p), i + 1))
             i = j
         if edits:
             for a, b, new in sorted(edits, reverse=True): L[a:b] = new

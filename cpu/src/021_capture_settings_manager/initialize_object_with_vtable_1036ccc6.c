@@ -50,7 +50,7 @@ cls_10557d80 * initialize_object_with_vtable_1036ccc6(cls_10557d80 *param_1)
         iVar1 = process_object_state_transition_1036d23a((void *)(uint32_t)param_1);
         if (iVar1 == 0) {
           uVar2 = get_or_create_singleton_object_1036c796();
-          uVar2 = read_array_element_bounded(uVar2,1);
+          uVar2 = read_array_element_bounded((uint32_t *)(uVar2),1);
           param_1->field_0x18 = uVar2;
           (((vtbl_entry*)(param_1->field_0x0))[10].fn)
                     ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[10].adj);
@@ -70,6 +70,6 @@ cls_10557d80 * initialize_object_with_vtable_1036ccc6(cls_10557d80 *param_1)
     }
   }
   uVar2 = get_or_create_singleton_object_1036c796();
-  pcVar3 = (cls_10557d80 *)read_array_element_bounded(uVar2,1);
+  pcVar3 = (cls_10557d80 *)read_array_element_bounded((uint32_t *)(uVar2),1);
   return pcVar3;
 }

@@ -25,50 +25,30 @@ cls_105643d0 * init_large_struct_with_subobjects(cls_105643d0 *param_1,uint32_t 
     cls_105643d0_new(_cfg_14.pcStack_14);
     cls_105a2a8c_new((cls_105a2a8c *)&_cfg_14.pcStack_14->field40_0x40);
     _cfg_14.pcStack_14->field_0x0 = (uintptr_t)((void *)0x1059a3b4/*ROM*/);
-    _cfg_14.pcStack_14->field44_0x44 = 0x10;
-    _cfg_14.pcStack_14->field45_0x45 = 0x59;
-    _cfg_14.pcStack_14->field46_0x46 = 0xa4;
-    _cfg_14.pcStack_14->field47_0x47 = 0x54;
-    _cfg_14.pcStack_14->field48_0x48 = 0;
-    _cfg_14.pcStack_14->field49_0x49 = 0;
-    _cfg_14.pcStack_14->field50_0x4a = 0;
-    _cfg_14.pcStack_14->field51_0x4b = 0;
-    _cfg_14.pcStack_14->field52_0x4c = '\0';
-    _cfg_14.pcStack_14->field53_0x4d = 0;
-    _cfg_14.pcStack_14->field54_0x4e = 0;
-    _cfg_14.pcStack_14->field55_0x4f = 0;
-    _cfg_14.pcStack_14->field56_0x50 = 200;
-    *(uint8_t *)&_cfg_14.pcStack_14->field57_0x54 = 1;
-    _cfg_14.pcStack_14->field58_0x56 = 0;
-    _cfg_14.pcStack_14->field59_0x57 = '\0';
-    *(uint16_t *)&_cfg_14.pcStack_14->field_0x58 = 0;
-    _cfg_14.pcStack_14->field62_0x5a = 0;
-    _cfg_14.pcStack_14->field63_0x5b = 0;
-    _cfg_14.pcStack_14->field64_0x5c = 0;
-    _cfg_14.pcStack_14->field65_0x5e = 0;
-    *(uint32_t *)((int)&_cfg_14.pcStack_14[1].field_0x3c + 2) = 0;
-    _cfg_14.pcStack_14[1].field42_0x42 = 0;
-    _cfg_14.pcStack_14[1].field43_0x43 = 0;
-    _cfg_14.pcStack_14[1].field44_0x44 = 0;
-    _cfg_14.pcStack_14[1].field45_0x45 = 200;
-    _cfg_14.pcStack_14[1].field46_0x46 = 1;
-    _cfg_14.pcStack_14[1].field154_0xea = 0;
-    _cfg_14.pcStack_14[1].field155_0xeb = 0;
-    _cfg_14.pcStack_14[1].field156_0xec = 0;
-    _cfg_14.pcStack_14[1].field157_0xed = 0;
-    _cfg_14.pcStack_14[1].field158_0xee = 0;
-    _cfg_14.pcStack_14[1].field159_0xef = 0;
-    _cfg_14.pcStack_14[1].field160_0xf0 = 0;
-    ((uint8_t *)&_cfg_14.pcStack_14[1].field160_0xf0)[1] = 200;
-    ((uint8_t *)&_cfg_14.pcStack_14[1].field160_0xf0)[2] = 1;
-    _cfg_14.pcStack_14[2].field66_0x60 = 0;
-    _cfg_14.pcStack_14[2].field67_0x62 = 200;
-    *(uint8_t *)&_cfg_14.pcStack_14[2].field68_0x64 = 1;
-    *(uint32_t *)&_cfg_14.pcStack_14[2].field_0x108 = 0;
-    *(uint32_t *)&_cfg_14.pcStack_14[2].field_0x10c = 200;
-    *(uint8_t *)&_cfg_14.pcStack_14[2].field192_0x110 = 1;
-    _cfg_14.pcStack_14[4].field_0x30 = 200;
-    *(uint8_t *)&_cfg_14.pcStack_14[4].field_0x34 = 1;
+    /* constant initialisation exactly as stock 0x1040c4e6 stores it (offset, width, value) */
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x44) = 0x1059a454;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x48) = 0x0;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x4c) = 0x0;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x50) = 0xc8;
+    *(uint8_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x54) = 0x1;
+    *(uint16_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x56) = 0x0;
+    *(uint16_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x58) = 0x0;
+    *(uint16_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x5a) = 0x0;
+    *(uint16_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x5c) = 0x0;
+    *(uint16_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x5e) = 0x0;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x178) = 0x0;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x17c) = 0xc8;
+    *(uint8_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x180) = 0x1;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x224) = 0x0;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x228) = 0xc8;
+    *(uint8_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x22c) = 0x1;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x2d4) = 0xc8;
+    *(uint8_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x2d8) = 0x1;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x37c) = 0x0;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x380) = 0xc8;
+    *(uint8_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x384) = 0x1;
+    *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x518) = 0xc8;
+    *(uint8_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x51c) = 0x1;
     iVar2 = 3;
     iVar1 = 0;
     do {
@@ -86,11 +66,11 @@ cls_105643d0 * init_large_struct_with_subobjects(cls_105643d0 *param_1,uint32_t 
     iVar2 = 3;
     iVar1 = 0;
     do {
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14[1].field47_0x47 + iVar1,(char *)0x1059a474/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[1].field56_0x50 + iVar1 + 1),(char *)0x1059a474/*ROM*/,
+      format_string_to_buffer_10545140(((uint8_t *)_cfg_14.pcStack_14 + 0x181) + iVar1,(char *)0x1059a474/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x18a) + iVar1 + 1),(char *)0x1059a474/*ROM*/,
                    param_3,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14[1].field63_0x5b + iVar1,(char *)0x1059a474/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[1].field68_0x64 + iVar1 + 1),(char *)0x1059a474/*ROM*/,
+      format_string_to_buffer_10545140(((uint8_t *)_cfg_14.pcStack_14 + 0x195) + iVar1,(char *)0x1059a474/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x19e) + iVar1 + 1),(char *)0x1059a474/*ROM*/,
                    param_3,param_4);
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 0x28;
@@ -98,32 +78,32 @@ cls_105643d0 * init_large_struct_with_subobjects(cls_105643d0 *param_1,uint32_t 
     iVar2 = 3;
     iVar1 = 0;
     do {
-      format_string_to_buffer_10545140(((uint8_t *)&_cfg_14.pcStack_14[1].field160_0xf0 + 3) + iVar1,(char *)0x1059a47c/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14[1].field_0xfd + iVar1,(char *)0x1059a47c/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14[1].field_0x107 + iVar1,(char *)0x1059a47c/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[1].field192_0x110 + iVar1 + 1),(char *)0x1059a47c/*ROM*/
+      format_string_to_buffer_10545140(((uint8_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x22a) + 3) + iVar1,(char *)0x1059a47c/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140(((uint8_t *)_cfg_14.pcStack_14 + 0x237) + iVar1,(char *)0x1059a47c/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140(((uint8_t *)_cfg_14.pcStack_14 + 0x241) + iVar1,(char *)0x1059a47c/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x24a) + iVar1 + 1),(char *)0x1059a47c/*ROM*/
                    ,param_3,param_4);
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 0x28;
     } while (-1 < iVar2);
-    format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[2].field68_0x64 + 1),(char *)0x1059a484/*ROM*/,param_3,
+    format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x2d8) + 1),(char *)0x1059a484/*ROM*/,param_3,
                  param_4);
-    format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[2].field73_0x6e + 1),(char *)0x1059a484/*ROM*/,param_3,
+    format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x2e2) + 1),(char *)0x1059a484/*ROM*/,param_3,
                  param_4);
-    format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[2].field79_0x78 + 1),(char *)0x1059a484/*ROM*/,param_3,
+    format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x2ec) + 1),(char *)0x1059a484/*ROM*/,param_3,
                  param_4);
-    format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[2].field84_0x82 + 1),(char *)0x1059a484/*ROM*/,param_3,
+    format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x2f6) + 1),(char *)0x1059a484/*ROM*/,param_3,
                  param_4);
     _cfg_14.iStack_10 = 1;
     iVar1 = 0;
     do {
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[2].field192_0x110 + iVar1 + 1),(char *)0x1059a48c/*ROM*/
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x384) + iVar1 + 1),(char *)0x1059a48c/*ROM*/
                    ,param_3,param_4);
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[2].field208_0x138 + iVar1 + 1),(char *)0x1059a48c/*ROM*/
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x3ac) + iVar1 + 1),(char *)0x1059a48c/*ROM*/
                    ,param_3,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14[3].field_0x27 + iVar1,(char *)0x1059a48c/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14[3].field55_0x4f + iVar1,(char *)0x1059a48c/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[3].field78_0x76 + iVar1 + 1),(char *)0x1059a48c/*ROM*/,
+      format_string_to_buffer_10545140(((uint8_t *)_cfg_14.pcStack_14 + 0x3d5) + iVar1,(char *)0x1059a48c/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140(((uint8_t *)_cfg_14.pcStack_14 + 0x3fd) + iVar1,(char *)0x1059a48c/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x424) + iVar1 + 1),(char *)0x1059a48c/*ROM*/,
                    param_3,param_4);
       iVar1 = iVar1 + 200;
       _cfg_14.iStack_10 = _cfg_14.iStack_10 + -1;
@@ -132,15 +112,15 @@ cls_105643d0 * init_large_struct_with_subobjects(cls_105643d0 *param_1,uint32_t 
     iVar1 = 0;
     do {
       iVar2 = iVar1;
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[4].field_0x34 + iVar2 + 1),(char *)0x1059a494/*ROM*/,
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x51c) + iVar2 + 1),(char *)0x1059a494/*ROM*/,
                    param_3,param_4);
-      format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[4].field64_0x5c + iVar2 + 1),(char *)0x1059a494/*ROM*/,
+      format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x544) + iVar2 + 1),(char *)0x1059a494/*ROM*/,
                    param_3,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14[4].field86_0x85 + iVar2,(char *)0x1059a494/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140(((uint8_t *)_cfg_14.pcStack_14 + 0x56d) + iVar2,(char *)0x1059a494/*ROM*/,param_3,param_4);
       _cfg_14.iStack_c = _cfg_14.iStack_c + -1;
       iVar1 = iVar2 + 0x78;
     } while (-1 < _cfg_14.iStack_c);
-    format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14[4].field116_0xac + iVar2 + 1),(char *)0x1059a494/*ROM*/,
+    format_string_to_buffer_10545140((uint8_t *)((int)((uint8_t *)_cfg_14.pcStack_14 + 0x594) + iVar2 + 1),(char *)0x1059a494/*ROM*/,
                  param_3,param_4);
   }
   return _cfg_14.pcStack_14;
