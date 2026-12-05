@@ -47,7 +47,7 @@ void setup_menu_item_with_split(int param_1)
   uVar8 = get_second_word_of_struct(auStack_28);
   uVar9 = return_first_word_1045c514(auStack_20);
   iVar6 = read_struct_field_at_offset_4(auStack_20);
-  compute_window_split_offsets(param_1,iVar6,*(uint16_t *)(param_1 + 0x62),*(uint16_t *)(param_1 + 100));
+  compute_window_split_offsets((uint32_t *)(param_1),iVar6,*(uint16_t *)(param_1 + 0x62),*(uint16_t *)(param_1 + 100));
   uVar2 = *(uint *)(param_1 + 0x28);
   uVar3 = *(uint *)(param_1 + 0x2c);
   iVar10 = menu_item_register(param_1);
