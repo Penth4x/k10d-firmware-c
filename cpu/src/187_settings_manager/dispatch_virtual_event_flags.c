@@ -23,7 +23,7 @@ void dispatch_virtual_event_flags(int *param_1,int *param_2)
   int iVar1;
   int iVar2;
   
-  poll_key_states_and_update_counters(param_1,(int *)__frv_reg_unset(5));
+  poll_key_states_and_update_counters((int)(param_1),(int *)__frv_reg_unset(5));
   iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0xd);
   if (iVar1 == 0) {
     iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0xe);
