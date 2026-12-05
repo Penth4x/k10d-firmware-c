@@ -24,10 +24,10 @@ cls_1059e380 * cls_105ab92c_new(cls_105ab92c *obj)
     iter_count = 1;
     byte_offset = 0;
     do {
-      ((cls_1059e380 *)obj)->field1_0x4 = 0;
-      ((cls_1059e380 *)obj)->field2_0x8 = 0;
-      ((cls_1059e380 *)obj)->field3_0xc = 0;
-      ((cls_1059e380 *)obj)->field4_0x10 = 0;
+      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field1_0x4 + byte_offset) = 0;
+      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field2_0x8 + byte_offset) = 0;
+      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field3_0xc + byte_offset) = 0;
+      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field4_0x10 + byte_offset) = 0;
       iter_count = iter_count + -1;
       byte_offset = byte_offset + 0x10;
     } while (-1 < iter_count);
