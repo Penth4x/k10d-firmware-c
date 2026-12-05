@@ -377,33 +377,55 @@ def call_llm(messages, timeout=1800):
 
 MAX_ROUNDS = 4   # 1 initial + up to 3 self-fixes of its own compile errors
 
+_STACK = ('@(fp', '@(sp', '@(r15', '@(r14', '@-r15', '@r15+', 'r15,', ',r15', ',sp', 'sp,')
+_FRAME_OPS = ('enter', 'leave', 'addsp', 'stm0', 'stm1', 'ldm0', 'ldm1', 'st rp', 'ld @r15+')
+
 def intent_sig(asm_lines):
-    """ASM INTENT signature: DATA memory ops by width + call/branch counts, EXCLUDING frame/stack
-    spills. Robust to the register allocation / spilling that de-soup (and fcc) legitimately change;
-    catches a changed load/store WIDTH, a dropped/added real memory access, or a control-flow change.
-    (It does NOT catch a wrong offset at the same width -- that is covered by the model reading the asm
-    and by the end-to-end boot test.)"""
-    c = Counter()
+    """ASM SEMANTIC signature, invariant under the register allocation / spilling that de-soup (and fcc)
+    legitimately change, but NOT under semantic drift. Three parts, all one Counter:
+      mem:<op>     DATA loads/stores by width (stack/frame traffic excluded)
+      call / br    calls and branches
+      #<n>         every immediate operand (an `ldi #n,Rx` later added to FP/R14/SP is a local's frame
+                   address, not a semantic constant, and is discounted)
+      @<op>+<n>    numeric displacement of every non-stack @(Rx,n) access (index REGISTERS ignored)
+    The earlier version counted only mem/call/br, so a cleanup that dropped `+ iVar1` from four stores
+    in a loop (cls_105ab92c_new: +0x14..0x20 became +0x4..0x10 twice) kept 4 x `st` and PASSED as
+    codegen-identical; the immediates (a lost #16) and displacements catch it.
+    (scripts/audit_cleanup.py re-checks past rewrites with this same function.)"""
+    c = Counter(); pending = {}
     for ln in asm_lines or []:
-        low = ln.lower(); t = low.split()
-        if not t: continue
-        op = t[0]
-        spill = any(x in low for x in ("@(fp", "@(sp", "@(r15", "@(r14"))
-        if op in ("ldub", "lduh", "ld", "stb", "sth", "st", "dmov", "dmovb") and not spill:
-            c["data:" + op] += 1
-        elif op.startswith("call"):
-            c["call"] += 1
-        elif op.startswith(("bne","beq","bp","bn","blt","bge","ble","bgt","bls","bhi","bc","bnc","bra","bno","bv","bnv")):
-            c["branch"] += 1
-    return c
+        s = re.sub(r'\s+', ' ', ln.strip().lower())
+        if not s: continue
+        op = s.split()[0]
+        stack = any(x in s for x in _STACK)
+        m = re.match(r'add (fp|r14|r15|sp) ?, ?(r\d+)', s)
+        if m and m.group(2) in pending:
+            c['#' + pending.pop(m.group(2))] -= 1; continue
+        if op.startswith(_FRAME_OPS) or s.startswith(_FRAME_OPS): continue
+        if op in ('ldub', 'lduh', 'ld', 'stb', 'sth', 'st', 'dmov', 'dmovb', 'dmovh') and not stack:
+            c['mem:' + op] += 1
+            m = re.search(r'@\((r\d+), ?#?(-?\d+)\)', s)
+            if m: c['@%s+%s' % (op, m.group(2))] += 1
+        elif op.startswith('call'):
+            c['call'] += 1
+        elif op.startswith('b') and op not in ('band', 'bor', 'beor', 'btstl', 'btsth'):
+            c['br'] += 1
+        if not stack:
+            for n in re.findall(r'#(-?\w+)', s): c['#' + n] += 1
+        m = re.match(r'ldi(?::\d+)? #(-?\w+) ?, ?(r\d+)', s)
+        if m: pending[m.group(2)] = m.group(1)
+        elif ',' in s:
+            for r in re.findall(r'\b(r\d+)\b', s.split(',')[-1]): pending.pop(r, None)
+    return +c
 
 def codegen_check(src, cleaned, gcc_only, de_soup=False):
     """Compare the CLEANED function to the ORIGINAL decompiled C under the SAME compiler (fcc), isolating
     the cleanup's effect from compiler noise (NOT a compare vs the firmware disasm). Two modes:
       strict  -- exact fcc instructions (or .text) must match: a rename/reformat-only cleanup.
-      de_soup -- only the ASM INTENT must match (data memory-op widths + control flow, ignoring fcc
-                 spills/register allocation): lets a leaner de-soup through while still catching a changed
-                 width / dropped memory op / control-flow change.
+      de_soup -- the ASM SEMANTIC signature must match (intent_sig: data memory-op widths, control flow,
+                 every immediate and every numeric displacement, ignoring fcc spills/register allocation):
+                 lets a leaner de-soup through while catching a changed width, offset, constant, dropped
+                 memory op or control-flow change.
     Returns (matches, human_diff, label): matches True/False, or None when the gate cannot run."""
     if de_soup:
         if gcc_only:
@@ -419,8 +441,9 @@ def codegen_check(src, cleaned, gcc_only, de_soup=False):
             return True, "", "intent"
         diff = "\n".join(f"    {k}: original={sa.get(k,0)} vs yours={sb.get(k,0)}"
                           for k in sorted(set(sa) | set(sb)) if sa.get(k,0) != sb.get(k,0))
-        return False, ("asm INTENT differs -- a de-soup must preserve every data load/store WIDTH and the "
-                       "control flow; these changed:\n" + diff), "intent"
+        return False, ("asm SEMANTICS differ -- a de-soup must preserve every data load/store width, every "
+                       "offset/displacement, every constant and the control flow; these changed "
+                       "(#n = immediate, @op+n = displacement):\n" + diff), "intent"
     a = b = None; label = "fcc-asm"
     if not gcc_only:
         a, b = asm_insns(fcc_asm(src)), asm_insns(fcc_asm(cleaned))
