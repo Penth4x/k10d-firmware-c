@@ -13,9 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_unnamed_helpers_1052bf5c(uint32_t param_x0)
+void call_two_unnamed_helpers_1052bf5c(void)
 {
-  get_shared_sram_buffer();
-  invoke_virtual_slot_10_104e4ca6((uint32_t)param_x0);
+  invoke_virtual_slot_10_104e4ca6((uint32_t)get_shared_sram_buffer());
   return;
 }

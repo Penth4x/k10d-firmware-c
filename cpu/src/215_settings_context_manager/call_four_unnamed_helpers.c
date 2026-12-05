@@ -13,11 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_four_unnamed_helpers(uint32_t param_x0)
+void call_four_unnamed_helpers(void)
 {
   get_or_init_sram_block_104b3d52();
   call_two_unnamed_helpers_104b3dda();
-  get_sram_buffer_pointer();
-  call_single_helper_on_object_104b0406((uint32_t *)(uint32_t)param_x0);
+  call_single_helper_on_object_104b0406((uint32_t *)get_sram_buffer_pointer());
   return;
 }
