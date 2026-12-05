@@ -42,8 +42,7 @@ cls_105643d0 * cls_105649cc_new(cls_105649cc *param_1)
     ((cls_105643d0 *)param_1)->field58_0x56 = 0;
     ((cls_105643d0 *)param_1)->field59_0x57 = '\x1b';
     *(uint16_t *)&((cls_105643d0 *)param_1)->field_0x58 = 0x1c;
-    ((cls_105643d0 *)param_1)->field62_0x5a = 0;
-    ((cls_105643d0 *)param_1)->field63_0x5b = 0x1e;
+    *(uint16_t *)&((cls_105643d0 *)param_1)->field62_0x5a = 0x1e;   /* stock: one 2-byte store */
     *(uint16_t *)&((cls_105643d0 *)param_1)->field64_0x5c = 0x20;
     ((cls_105643d0 *)param_1)->field65_0x5e = 0x21;
     *(uint16_t *)&((cls_105643d0 *)param_1)->field66_0x60 = 0x22;

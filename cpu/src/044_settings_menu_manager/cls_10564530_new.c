@@ -24,8 +24,7 @@ cls_105643d0 * cls_10564530_new(cls_10564530 *param_1)
     ((cls_105643d0 *)param_1)->field58_0x56 = 0;
     ((cls_105643d0 *)param_1)->field59_0x57 = '0';
     *(uint16_t *)&((cls_105643d0 *)param_1)->field_0x58 = 0x23;
-    ((cls_105643d0 *)param_1)->field62_0x5a = 0;
-    ((cls_105643d0 *)param_1)->field63_0x5b = 2;
+    *(uint16_t *)&((cls_105643d0 *)param_1)->field62_0x5a = 0x2;   /* stock: one 2-byte store */
     *(uint16_t *)&((cls_105643d0 *)param_1)->field64_0x5c = 2;
     ((cls_105643d0 *)param_1)->field65_0x5e = 0x23;
     *(uint16_t *)&((cls_105643d0 *)param_1)->field66_0x60 = 0x27;
@@ -49,27 +48,16 @@ cls_105643d0 * cls_10564530_new(cls_10564530 *param_1)
     ((cls_105643d0 *)param_1)->field84_0x82 = 0x25;
     *(uint16_t *)&((cls_105643d0 *)param_1)->field85_0x84 = 0;
     ((cls_105643d0 *)param_1)->field86_0x85 = 0;
-    ((cls_105643d0 *)param_1)->field87_0x86 = 0;
-    ((cls_105643d0 *)param_1)->field88_0x87 = 0x24;
+    *(uint16_t *)&((cls_105643d0 *)param_1)->field87_0x86 = 0x24;   /* stock: one 2-byte store */
     *(uint16_t *)&((cls_105643d0 *)param_1)->field89_0x88 = 0;
     ((cls_105643d0 *)param_1)->field90_0x89 = 6;
-    ((cls_105643d0 *)param_1)->field91_0x8a = 0;
-    ((cls_105643d0 *)param_1)->field92_0x8b = 0x25;
+    *(uint16_t *)&((cls_105643d0 *)param_1)->field91_0x8a = 0x25;   /* stock: one 2-byte store */
     *(uint16_t *)&((cls_105643d0 *)param_1)->field93_0x8c = 0;
     ((cls_105643d0 *)param_1)->field94_0x8d = 6;
     ((cls_105643d0 *)param_1)->field97_0x90 = 4000;
-    ((cls_105643d0 *)param_1)->field98_0x94 = 0;
-    ((cls_105643d0 *)param_1)->field99_0x95 = 0;
-    ((cls_105643d0 *)param_1)->field100_0x96 = 0xf;
-    ((cls_105643d0 *)param_1)->field101_0x97 = 0xa0;
-    ((cls_105643d0 *)param_1)->field102_0x98 = 0;
-    ((cls_105643d0 *)param_1)->field103_0x99 = 0;
-    ((cls_105643d0 *)param_1)->field104_0x9a = 0xf;
-    ((cls_105643d0 *)param_1)->field105_0x9b = 0xa0;
-    ((cls_105643d0 *)param_1)->field106_0x9c = 0;
-    ((cls_105643d0 *)param_1)->field107_0x9d = 0;
-    ((cls_105643d0 *)param_1)->field108_0x9e = 0xf;
-    ((cls_105643d0 *)param_1)->field109_0x9f = 0xa0;
+    *(uint32_t *)&((cls_105643d0 *)param_1)->field98_0x94 = 0xfa0;   /* stock: one 4-byte store */
+    *(uint32_t *)&((cls_105643d0 *)param_1)->field102_0x98 = 0xfa0;   /* stock: one 4-byte store */
+    *(uint32_t *)&((cls_105643d0 *)param_1)->field106_0x9c = 0xfa0;   /* stock: one 4-byte store */
   }
   return (cls_105643d0 *)param_1;
 }

@@ -52,10 +52,7 @@ cls_1059cbf0 * cls_1059d1d8_new(cls_1059d1d8 *param_1)
     ((cls_1059cbf0 *)param_1)->field123_0xe0 = 0;
     ((cls_1059cbf0 *)param_1)->field124_0xe4 = 0;
     ((cls_1059cbf0 *)param_1)->field125_0xe8 = 0;
-    ((cls_1059cbf0 *)param_1)->field126_0xec = 0;
-    ((cls_1059cbf0 *)param_1)->field127_0xed = 0;
-    ((cls_1059cbf0 *)param_1)->field128_0xee = 0;
-    ((cls_1059cbf0 *)param_1)->field129_0xef = 0;
+    *(uint32_t *)&((cls_1059cbf0 *)param_1)->field126_0xec = 0x0;   /* stock: one 4-byte store */
     ((cls_1059cbf0 *)param_1)->field130_0xf0 = 0;
     ((cls_1059cbf0 *)param_1)->field131_0xf4 = 0;
   }
