@@ -6,7 +6,7 @@
  *   issue_indexed_command_and_wait with a fixed length of 0x12.
  * summary:
  *   The function extracts the low and high bytes of param_2 into local stack variables
- *   uStack_9 and uStack_a. It then calls issue_indexed_command_and_wait with param_1,
+ *   auStack_a[1] and auStack_a[0]. It then calls issue_indexed_command_and_wait with param_1,
  *   param_1 + 1, the constant 0x12, a pointer to the stack buffer, and param_3. The return
  *   value of the callee is returned directly. The specific role of
  *   issue_indexed_command_and_wait is unknown, so the broader subsystem context cannot be
@@ -21,11 +21,10 @@ int write_two_byte_value_via_helper_10462e94(int *param_1,uint32_t param_2,int p
 {
   int iVar1;
   uintptr_t sp;
-  uint8_t uStack_a;
-  uint8_t uStack_9;
+  uint8_t auStack_a[2];
   
-  uStack_a = (uint8_t)((uint)param_2 >> 8);
-  uStack_9 = (uint8_t)param_2;
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x12,&uStack_a,param_3);
+  auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
+  auStack_a[1] = (uint8_t)param_2;
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x12,&auStack_a[0],param_3);
   return iVar1;
 }

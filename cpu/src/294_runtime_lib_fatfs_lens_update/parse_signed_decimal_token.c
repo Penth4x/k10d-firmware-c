@@ -14,7 +14,7 @@ int parse_signed_decimal_token(byte *param_1)
   int iVar3;
   
   bVar1 = *param_1;
-  while (((&DAT_106220f1)[bVar1] & 4) != 0) {
+  while ((((uint8_t *)&DAT_106220f1)[bVar1] & 4) != 0) {
     param_1 = param_1 + 1;
     bVar1 = *param_1;
   }
@@ -26,7 +26,7 @@ int parse_signed_decimal_token(byte *param_1)
   param_1 = param_1 + 1;
 LAB_10544ca0:
   iVar3 = 0;
-  while (((&DAT_106220f1)[*param_1] & 0x20) != 0) {
+  while ((((uint8_t *)&DAT_106220f1)[*param_1] & 0x20) != 0) {
     iVar3 = iVar3 * 10 + (uint)*param_1 + -0x30;
     param_1 = param_1 + 1;
   }

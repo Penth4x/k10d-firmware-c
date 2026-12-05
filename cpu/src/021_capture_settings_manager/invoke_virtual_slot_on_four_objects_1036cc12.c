@@ -24,5 +24,5 @@ void invoke_virtual_slot_on_four_objects_1036cc12(cls_10557d80 *obj)
   /* NOTE: this call uses pointer arithmetic (&field + adj) rather than
    * (int)&field + adj, so the offset is scaled by sizeof(uint32_t). */
   ((vtbl_entry *)(*(int *)&obj->field_0x21c))[9].fn(
-      &obj->field_0x21c + ((vtbl_entry *)(*(int *)&obj->field_0x21c))[9].adj);
+      (uint8_t *)&obj->field_0x21c + ((vtbl_entry *)(*(int *)&obj->field_0x21c))[9].adj);
 }

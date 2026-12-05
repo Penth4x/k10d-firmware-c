@@ -18,12 +18,11 @@ int compute_difference_of_two_values(int param_1,uint32_t param_2)
 
 {
   uintptr_t sp;
-  int iStack_10;
-  int iStack_c;
+  int auStack_10[2];
   
-  iStack_10 = 0;
-  iStack_c = 0;
-  check_and_fetch_value_10476550(*(uint32_t *)(param_1 + 8),param_2,&iStack_10);
-  check_and_fetch_value_104765a4(*(uint32_t *)(param_1 + 8),param_2,&iStack_c);
-  return iStack_10 - iStack_c;
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
+  check_and_fetch_value_10476550(*(uint32_t *)(param_1 + 8),param_2,&auStack_10[0]);
+  check_and_fetch_value_104765a4(*(uint32_t *)(param_1 + 8),param_2,&auStack_10[1]);
+  return auStack_10[0] - auStack_10[1];
 }

@@ -32,8 +32,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
   uint32_t *puVar7;
   uint8_t auStack_64 [4];
   int iStack_4c;
-  uint32_t uStack_40;
-  uint32_t uStack_3c;
+  uint32_t auStack_40[2];
   uint8_t uStack_38;
   cls_105ab468 cStack_28;
   
@@ -52,15 +51,15 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
       uVar4 = get_or_create_sram_object_1047dd7a();
       uVar4 = (uint32_t)(find_entry_in_pointer_list(uVar4,param_3));
       (*(code *)0x104778ee/*ROM*/)(uVar5,uVar4,3);
-      uStack_40 = 0;
-      uStack_3c = 0;
+      auStack_40[0] = 0;
+      auStack_40[1] = 0;
       cls_105ab468_new(&cStack_28);
       uStack_38 = 0;
       iStack_4c = 0;
       iVar2 = *(int *)(param_1 + 4);
       pvVar3 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
       uVar4 = (*(code *)0x10477aaa/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
-      *puVar7 = (uint32_t)(&uStack_40);
+      *puVar7 = (uint32_t)(&auStack_40[0]);
       iVar2 = call_inner_with_lock_pair(iVar2,pvVar3,(void*)(uVar4),0,*puVar7);
       if (iVar2 != 0) {
         iVar2 = validate_iso_code_string(*(uint32_t *)(param_1 + 0xc),&cStack_28,(ushort *)0x0);
@@ -71,7 +70,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
           iStack_4c = call_with_offset_lock_10480e32(pvVar6,pvVar3);
         }
       }
-      call_three_helpers_on_param(*(int *)(param_1 + 4),&uStack_40);
+      call_three_helpers_on_param(*(int *)(param_1 + 4),&auStack_40[0]);
       if (iStack_4c == 0) {
         uVar4 = 1;
       }

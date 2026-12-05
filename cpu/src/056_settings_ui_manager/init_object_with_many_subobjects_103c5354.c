@@ -96,7 +96,7 @@ void init_object_with_many_subobjects_103c5354(cls_10595334 *param_1,uint32_t pa
   pvVar28 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10b0019,(void *)0x218,(void *)0x60);
   pvVar29 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10b001a,(void *)0x218,(void *)0x60);
   pvVar32 = (void *)0x248;
-  puVar36 = &DAT_00000060;
+  puVar36 = (uint8_t *)&DAT_00000060;
   iVar27 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x10b001b,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar26,pvVar28,pvVar32,puVar36);
   iterate_and_remove_list_entry(pvVar26,pvVar29,pvVar32,puVar36);
@@ -107,7 +107,7 @@ void init_object_with_many_subobjects_103c5354(cls_10595334 *param_1,uint32_t pa
   pvVar29 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10b001e,(void *)0x218,(void *)0x90);
   pvVar32 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10b001f,(void *)0x218,(void *)0x90);
   pvVar33 = (void *)0x248;
-  puVar36 = &DAT_00000090;
+  puVar36 = (uint8_t *)&DAT_00000090;
   iVar27 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x10b0020,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar28,pvVar29,pvVar33,puVar36);
   iterate_and_remove_list_entry(pvVar28,pvVar32,pvVar33,puVar36);

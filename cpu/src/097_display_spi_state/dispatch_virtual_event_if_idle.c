@@ -25,9 +25,9 @@ void dispatch_virtual_event_if_idle(cls_1059be70 *param_1)
   cVar2 = read_sysparam_byte(puVar1);
   if ((cVar2 == '\0') && (param_1->field_0x9f == '\0')) {
     (((vtbl_entry*)(param_1->field_0x4))[35].fn)
-              (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[35].adj,0xf);
+              ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[35].adj,0xf);
     (((vtbl_entry*)(param_1->field_0x4))[31].fn)
-              (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[31].adj);
+              ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[31].adj);
   }
   send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x1428),(uint32_t)(3),(int)(1));
   return;

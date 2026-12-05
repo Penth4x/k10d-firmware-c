@@ -22,12 +22,12 @@ void set_index_and_dispatch_event(cls_10558e74 *param_1,int param_2)
   
   param_1->field_0x5c = param_2;
   pvVar1 = (void *)menu_item_register((int)param_1);
-  if ((&param_1->field_0x6c)[param_2 * 9] == '\0') {
+  if (((uint8_t *)&param_1->field_0x6c)[param_2 * 9] == '\0') {
     (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8) + (int)pvVar1,0);
   }
   else {
-    glyph_draw(pvVar1,&param_1->field_0x6c + param_2 * 9);
+    glyph_draw(pvVar1,(uint8_t *)&param_1->field_0x6c + param_2 * 9);
     (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8) + (int)pvVar1,1);
   }

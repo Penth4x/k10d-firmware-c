@@ -59,7 +59,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   }
   param_1->field_0x8 = (uintptr_t)((void *)pcVar3);
   if (pcVar3 != (cls_105bce58 *)0x0) {
-    FUN_104e07f0(pcVar3,param_1->field_0x4);
+    FUN_104e07f0((int)(pcVar3),param_1->field_0x4);
   }
   pcVar4 = (cls_105bca40 *)heap_alloc((void *)0x102c);
   if (pcVar4 == (cls_105bca40 *)0x0) {

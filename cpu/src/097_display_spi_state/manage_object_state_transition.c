@@ -12,7 +12,7 @@ void manage_object_state_transition(cls_1059be70 *param_1,int param_2)
   if (param_2 == 0) {
     if (param_1->field_0x10 != 0) {
       (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-                (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
+                ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
       toggle_state_machine(param_1,1);
       param_1->field_0x10 = 0;
     }

@@ -26,19 +26,13 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uintptr_t sp;
   int *piVar4;
   uint8_t auStack_68 [4];
-  uint32_t uStack_44;
-  uint32_t uStack_40;
-  uint32_t uStack_3c;
-  uint32_t uStack_38;
+  uint32_t auStack_44[4];
   uint16_t uStack_34;
   uint16_t uStack_32;
   uint16_t uStack_30;
   uint16_t uStack_2e;
   uint16_t uStack_2c;
-  uint32_t uStack_28;
-  uint32_t uStack_24;
-  uint32_t uStack_20;
-  uint32_t uStack_1c;
+  uint32_t auStack_28[4];
   uint16_t uStack_18;
   uint16_t uStack_16;
   uint16_t uStack_14;
@@ -57,16 +51,16 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uStack_2c = 0;
   uStack_12 = 0;
   uStack_10 = 0;
-  uStack_40 = *(uint32_t *)((int)param_2 + 0x20);
-  uStack_3c = *(uint32_t *)((int)param_2 + 0x24);
-  uStack_38 = *(uint32_t *)((int)param_2 + 0x28);
-  uStack_44 = *(uint32_t *)((int)param_2 + 0x1c);
+  auStack_44[1] = *(uint32_t *)((int)param_2 + 0x20);
+  auStack_44[2] = *(uint32_t *)((int)param_2 + 0x24);
+  auStack_44[3] = *(uint32_t *)((int)param_2 + 0x28);
+  auStack_44[0] = *(uint32_t *)((int)param_2 + 0x1c);
   uStack_34 = (uint16_t)uVar1;
   uStack_32 = (uint16_t)uVar2;
-  uStack_24 = *(uint32_t *)(param_3 + 0x20);
-  uStack_20 = *(uint32_t *)(param_3 + 0x24);
-  uStack_1c = *(uint32_t *)(param_3 + 0x28);
-  uStack_28 = *(uint32_t *)(param_3 + 0x1c);
+  auStack_28[1] = *(uint32_t *)(param_3 + 0x20);
+  auStack_28[2] = *(uint32_t *)(param_3 + 0x24);
+  auStack_28[3] = *(uint32_t *)(param_3 + 0x28);
+  auStack_28[0] = *(uint32_t *)(param_3 + 0x1c);
   *(uint16_t *)(param_1 + 0x1d0) = 0;
   *(uint16_t *)(param_1 + 0x1d2) = extraout_r4;
   uStack_30 = uStack_34;
@@ -74,7 +68,7 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uStack_16 = (short)uVar3;
   uStack_14 = extraout_r4;
   *piVar4 = param_1 + 0x1d6;
-  compute_centered_range_bounds(&uStack_9,(int)&uStack_44,(int)&uStack_28,(short *)(param_1 + 0x1d4),(short *)*piVar4
+  compute_centered_range_bounds(&uStack_9,(int)&auStack_44[0],(int)&auStack_28[0],(short *)(param_1 + 0x1d4),(short *)*piVar4
               );
   return;
 }

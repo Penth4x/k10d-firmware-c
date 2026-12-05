@@ -27,7 +27,7 @@ void reset_state_and_invoke_callback(cls_1055a304 *param_1)
     iVar5 = 0xc;
     do {
       iVar4 = iVar5 + -4;
-      *(uint32_t *)(&stack0xffffffe8 + iVar5) = *(uint32_t *)(&DAT_80019844/*SDRAM*/ + iVar5);
+      *(uint32_t *)(&stack0xffffffe8 + iVar5) = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + iVar5);
       iVar5 = iVar4;
     } while (iVar4 != 0);
     (((vtbl_entry*)(iVar3))[4].fn)((int)sVar1 + (int)piVar2,auStack_14);

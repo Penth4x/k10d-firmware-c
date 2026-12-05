@@ -22,8 +22,7 @@ int cls_105b71d4_new(cls_105b71d4 *param_1,uint8_t param_2,uint8_t param_3)
     *(uint8_t *)((int)&((cls_105b73a8 *)param_1)->field_0x14 + 1) = param_3;
     *(uint8_t *)((int)&((cls_105b73a8 *)param_1)->field_0x14 + 2) = 0;
     *(uint8_t *)((int)&((cls_105b73a8 *)param_1)->field_0x14 + 3) = 0;
-    ((cls_105b73a8 *)param_1)->field_0x18 = 0;
-    ((cls_105b73a8 *)param_1)->field_0x1a = 0;
+    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x18 = 0;   /* stock: one st at +0x18 */
     *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x1c = 0;
     *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x20 = 0;
     *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x24 = uRam105b8cac;

@@ -21,14 +21,12 @@ void call_helper_with_first_word_1045b792(uint32_t *param_1)
   uint32_t *puVar1;
   uintptr_t sp;
   uint32_t auStack_1c [2];
-  uint32_t uStack_14;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_14[3];
   
   auStack_1c[0] = *param_1;
-  uStack_c = auStack_1c[0];
+  auStack_14[2] = auStack_1c[0];
   puVar1 = (uint32_t *)dereference_first_pointer_1045ba02(auStack_1c);
-  uStack_14 = *puVar1;
-  unlink_and_copy_pointer(&uStack_10,param_1,&uStack_14);
+  auStack_14[0] = *puVar1;
+  unlink_and_copy_pointer(&auStack_14[1],param_1,&auStack_14[0]);
   return;
 }

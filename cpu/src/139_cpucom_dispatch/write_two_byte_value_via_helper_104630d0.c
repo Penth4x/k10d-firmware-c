@@ -18,11 +18,10 @@ void write_two_byte_value_via_helper_104630d0(int *param_1,uint32_t param_2)
 
 {
   uintptr_t sp;
-  uint8_t uStack_a;
-  uint8_t uStack_9;
+  uint8_t auStack_a[2];
   
-  uStack_9 = (uint8_t)param_2;
-  uStack_a = (uint8_t)((uint)param_2 >> 8);
-  issue_indexed_command_and_wait(param_1,param_1 + 1,0x26,&uStack_a,0);
+  auStack_a[1] = (uint8_t)param_2;
+  auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
+  issue_indexed_command_and_wait(param_1,param_1 + 1,0x26,&auStack_a[0],0);
   return;
 }

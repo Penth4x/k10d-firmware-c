@@ -15,20 +15,19 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void toggle_bit2_in_struct_field(void *param_1,int param_2)
 
 {
   ushort uVar1;
   
+  DAT_00000300 = 0;
   if (param_2 == 0) {
     uVar1 = *(ushort *)(*(int *)((int)param_1 + 8) + 0x2c) & 0xfffb;
   }
   else {
     uVar1 = *(ushort *)(*(int *)((int)param_1 + 8) + 0x2c) | 4;
   }
-  _DAT_00000300 = 0;
+  DAT_00000300 = 0;
   *(ushort *)(*(int *)((int)param_1 + 8) + 0x2c) = uVar1;
   return;
 }

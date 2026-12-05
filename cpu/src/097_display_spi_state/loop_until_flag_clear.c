@@ -45,10 +45,10 @@ void loop_until_flag_clear(cls_1059be70 *param_1)
     init_sensor_readout_params((int)(param_1));
     if (param_1->field_0xce != '\0') {
       (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-                (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,0);
+                ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,0);
       check_kernel_call_success_10459fea(0x64);
       (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-                (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
+                ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
     }
   } while (param_1->field_0xce != '\0');
   return;

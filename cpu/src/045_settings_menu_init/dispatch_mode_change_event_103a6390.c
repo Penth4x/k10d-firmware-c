@@ -82,8 +82,8 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
       goto LAB_103a6ad8;
     case 0xf:
       send_virtual_command_0x1120065(param_1);
-      iVar8 = (iVar8 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 0);
-      iVar8 = (iVar8 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 16);
+      iVar8 = (iVar8 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 16);
+      iVar8 = (iVar8 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 0);
       if (iVar8 == 2) {
         iVar5 = *(int *)(*(int *)&param_1->field_0xdc + 0xc);
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xdc + (int)*(short *)(iVar5 + 8),0);
@@ -99,8 +99,8 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
       break;
     case 0x10:
       send_virtual_command_0x1120065(param_1);
-      iVar6 = (iVar6 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 0);
-      iVar6 = (iVar6 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 16);
+      iVar6 = (iVar6 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 16);
+      iVar6 = (iVar6 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 0);
       if (iVar6 == 1) {
         iVar5 = *(int *)(*(int *)&param_1->field_0xdc + 0xc);
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xdc + (int)*(short *)(iVar5 + 8),1);
@@ -115,8 +115,8 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
       }
       break;
     case 0x11:
-      iVar5 = (iVar5 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 0);
-      iVar5 = (iVar5 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 16);
+      iVar5 = (iVar5 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 16);
+      iVar5 = (iVar5 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 0);
       if (iVar5 == 2) {
         (((vtbl_entry*)(param_1->field_0x0))[14].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x112000d,

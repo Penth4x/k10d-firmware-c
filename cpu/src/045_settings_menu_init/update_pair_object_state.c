@@ -36,8 +36,7 @@ void update_pair_object_state(void *param_1)
   uint8_t auStack_30 [8];
   uint8_t auStack_28 [8];
   uint32_t auStack_20 [2];
-  uint32_t uStack_18;
-  uint32_t uStack_14;
+  uint32_t auStack_18[2];
   uint8_t auStack_10 [8];
   
   iVar3 = (int)param_1 + 8;
@@ -48,7 +47,7 @@ void update_pair_object_state(void *param_1)
   iVar6 = 8;
   do {
     iVar8 = iVar6 + -4;
-    *(uint32_t *)((int)auStack_54 + iVar6) = *(uint32_t *)((int)&uStack_14 + iVar6);
+    *(uint32_t *)((int)auStack_54 + iVar6) = *(uint32_t *)((int)&auStack_18[1] + iVar6);
     iVar6 = iVar8;
   } while (iVar8 != 0);
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].fn)
@@ -56,7 +55,7 @@ void update_pair_object_state(void *param_1)
   iVar6 = 8;
   do {
     iVar8 = iVar6 + -4;
-    *(uint32_t *)((int)auStack_54 + iVar6 + 8) = *(uint32_t *)((int)&uStack_14 + iVar6);
+    *(uint32_t *)((int)auStack_54 + iVar6 + 8) = *(uint32_t *)((int)&auStack_18[1] + iVar6);
     iVar6 = iVar8;
   } while (iVar8 != 0);
   puVar2 = auStack_54 + 3;
@@ -97,7 +96,7 @@ void update_pair_object_state(void *param_1)
   iVar3 = return_first_word_1045c514(puVar7);
   alloc_two_word_pair_1045bc2e(auStack_20,(0x260 - iVar6) - iVar3,0x198);
   iVar6 = return_first_word_1045c514(puVar2);
-  alloc_two_word_pair_1045bc2e(&uStack_18,0x260 - iVar6,0x198);
+  alloc_two_word_pair_1045bc2e(&auStack_18[0],0x260 - iVar6,0x198);
   iVar3 = *(int *)(iVar4 + 0xc);
   sVar1 = *(short *)(iVar3 + 0x10);
   iVar6 = 8;
@@ -118,7 +117,7 @@ void update_pair_object_state(void *param_1)
   } while (iVar4 != 0);
   (((vtbl_entry*)(iVar3))[2].fn)(sVar1 + iVar5,auStack_58);
   free_heap_block_if_flagged_1045bc54(auStack_58,2);
-  free_heap_block_if_flagged_1045bc54(&uStack_18,2);
+  free_heap_block_if_flagged_1045bc54(&auStack_18[0],2);
   free_heap_block_if_flagged_1045bc54(auStack_20,2);
   free_heap_if_flagged_1045c402(&stack0xfffffff8 + iStack_5c,2);
   free_heap_if_flagged_1045c402(auStack_30,2);

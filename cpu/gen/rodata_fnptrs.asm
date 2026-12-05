@@ -3,6 +3,516 @@
 ; address: places the PACKED symbol at the original rodata address so packed code dispatching
 ; through the table reaches the recompiled function. Gated on CONFIRMED_TABLES +
 ; scripts/confirmed_fnptrs.txt (emulator-proven) — NOT blanket (that regresses boot).
+	.SECTION	FP_10003c00, CONST, LOCATE=0x10003c00
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c04, CONST, LOCATE=0x10003c04
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c08, CONST, LOCATE=0x10003c08
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c0c, CONST, LOCATE=0x10003c0c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c10, CONST, LOCATE=0x10003c10
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c14, CONST, LOCATE=0x10003c14
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c18, CONST, LOCATE=0x10003c18
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c1c, CONST, LOCATE=0x10003c1c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c20, CONST, LOCATE=0x10003c20
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c24, CONST, LOCATE=0x10003c24
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c28, CONST, LOCATE=0x10003c28
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c2c, CONST, LOCATE=0x10003c2c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c30, CONST, LOCATE=0x10003c30
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c34, CONST, LOCATE=0x10003c34
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c38, CONST, LOCATE=0x10003c38
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c3c, CONST, LOCATE=0x10003c3c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c40, CONST, LOCATE=0x10003c40
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c44, CONST, LOCATE=0x10003c44
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c48, CONST, LOCATE=0x10003c48
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c4c, CONST, LOCATE=0x10003c4c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c50, CONST, LOCATE=0x10003c50
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c54, CONST, LOCATE=0x10003c54
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c58, CONST, LOCATE=0x10003c58
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c5c, CONST, LOCATE=0x10003c5c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c60, CONST, LOCATE=0x10003c60
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c64, CONST, LOCATE=0x10003c64
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c68, CONST, LOCATE=0x10003c68
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c6c, CONST, LOCATE=0x10003c6c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c70, CONST, LOCATE=0x10003c70
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c74, CONST, LOCATE=0x10003c74
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c78, CONST, LOCATE=0x10003c78
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c7c, CONST, LOCATE=0x10003c7c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c80, CONST, LOCATE=0x10003c80
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c84, CONST, LOCATE=0x10003c84
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c88, CONST, LOCATE=0x10003c88
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c8c, CONST, LOCATE=0x10003c8c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c90, CONST, LOCATE=0x10003c90
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c94, CONST, LOCATE=0x10003c94
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c98, CONST, LOCATE=0x10003c98
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003c9c, CONST, LOCATE=0x10003c9c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ca0, CONST, LOCATE=0x10003ca0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ca4, CONST, LOCATE=0x10003ca4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ca8, CONST, LOCATE=0x10003ca8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cac, CONST, LOCATE=0x10003cac
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cb0, CONST, LOCATE=0x10003cb0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cb4, CONST, LOCATE=0x10003cb4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cb8, CONST, LOCATE=0x10003cb8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cbc, CONST, LOCATE=0x10003cbc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cc0, CONST, LOCATE=0x10003cc0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cc4, CONST, LOCATE=0x10003cc4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cc8, CONST, LOCATE=0x10003cc8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ccc, CONST, LOCATE=0x10003ccc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cd0, CONST, LOCATE=0x10003cd0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cd4, CONST, LOCATE=0x10003cd4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cd8, CONST, LOCATE=0x10003cd8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cdc, CONST, LOCATE=0x10003cdc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ce0, CONST, LOCATE=0x10003ce0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ce4, CONST, LOCATE=0x10003ce4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ce8, CONST, LOCATE=0x10003ce8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cec, CONST, LOCATE=0x10003cec
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cf0, CONST, LOCATE=0x10003cf0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cf4, CONST, LOCATE=0x10003cf4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cf8, CONST, LOCATE=0x10003cf8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003cfc, CONST, LOCATE=0x10003cfc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d00, CONST, LOCATE=0x10003d00
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d04, CONST, LOCATE=0x10003d04
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d08, CONST, LOCATE=0x10003d08
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d0c, CONST, LOCATE=0x10003d0c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d10, CONST, LOCATE=0x10003d10
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d14, CONST, LOCATE=0x10003d14
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d18, CONST, LOCATE=0x10003d18
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d1c, CONST, LOCATE=0x10003d1c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d20, CONST, LOCATE=0x10003d20
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d24, CONST, LOCATE=0x10003d24
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d28, CONST, LOCATE=0x10003d28
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d2c, CONST, LOCATE=0x10003d2c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d30, CONST, LOCATE=0x10003d30
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d34, CONST, LOCATE=0x10003d34
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d38, CONST, LOCATE=0x10003d38
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d3c, CONST, LOCATE=0x10003d3c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d40, CONST, LOCATE=0x10003d40
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d44, CONST, LOCATE=0x10003d44
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d48, CONST, LOCATE=0x10003d48
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d4c, CONST, LOCATE=0x10003d4c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d50, CONST, LOCATE=0x10003d50
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d54, CONST, LOCATE=0x10003d54
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d58, CONST, LOCATE=0x10003d58
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d5c, CONST, LOCATE=0x10003d5c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d60, CONST, LOCATE=0x10003d60
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d64, CONST, LOCATE=0x10003d64
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d68, CONST, LOCATE=0x10003d68
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d6c, CONST, LOCATE=0x10003d6c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d70, CONST, LOCATE=0x10003d70
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d74, CONST, LOCATE=0x10003d74
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d78, CONST, LOCATE=0x10003d78
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d7c, CONST, LOCATE=0x10003d7c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d80, CONST, LOCATE=0x10003d80
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d84, CONST, LOCATE=0x10003d84
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d88, CONST, LOCATE=0x10003d88
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d8c, CONST, LOCATE=0x10003d8c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d90, CONST, LOCATE=0x10003d90
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d94, CONST, LOCATE=0x10003d94
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d98, CONST, LOCATE=0x10003d98
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003d9c, CONST, LOCATE=0x10003d9c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003da0, CONST, LOCATE=0x10003da0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003da4, CONST, LOCATE=0x10003da4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003da8, CONST, LOCATE=0x10003da8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dac, CONST, LOCATE=0x10003dac
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003db0, CONST, LOCATE=0x10003db0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003db4, CONST, LOCATE=0x10003db4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003db8, CONST, LOCATE=0x10003db8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dbc, CONST, LOCATE=0x10003dbc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dc0, CONST, LOCATE=0x10003dc0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dc4, CONST, LOCATE=0x10003dc4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dc8, CONST, LOCATE=0x10003dc8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dcc, CONST, LOCATE=0x10003dcc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dd0, CONST, LOCATE=0x10003dd0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dd4, CONST, LOCATE=0x10003dd4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dd8, CONST, LOCATE=0x10003dd8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ddc, CONST, LOCATE=0x10003ddc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003de0, CONST, LOCATE=0x10003de0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003de4, CONST, LOCATE=0x10003de4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003de8, CONST, LOCATE=0x10003de8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dec, CONST, LOCATE=0x10003dec
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003df0, CONST, LOCATE=0x10003df0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003df4, CONST, LOCATE=0x10003df4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003df8, CONST, LOCATE=0x10003df8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003dfc, CONST, LOCATE=0x10003dfc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e00, CONST, LOCATE=0x10003e00
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e04, CONST, LOCATE=0x10003e04
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e08, CONST, LOCATE=0x10003e08
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e0c, CONST, LOCATE=0x10003e0c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e10, CONST, LOCATE=0x10003e10
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e14, CONST, LOCATE=0x10003e14
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e18, CONST, LOCATE=0x10003e18
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e1c, CONST, LOCATE=0x10003e1c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e20, CONST, LOCATE=0x10003e20
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e24, CONST, LOCATE=0x10003e24
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e28, CONST, LOCATE=0x10003e28
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e2c, CONST, LOCATE=0x10003e2c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e30, CONST, LOCATE=0x10003e30
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e34, CONST, LOCATE=0x10003e34
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e38, CONST, LOCATE=0x10003e38
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e3c, CONST, LOCATE=0x10003e3c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e40, CONST, LOCATE=0x10003e40
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e44, CONST, LOCATE=0x10003e44
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e48, CONST, LOCATE=0x10003e48
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e4c, CONST, LOCATE=0x10003e4c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e50, CONST, LOCATE=0x10003e50
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e54, CONST, LOCATE=0x10003e54
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e58, CONST, LOCATE=0x10003e58
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e5c, CONST, LOCATE=0x10003e5c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e60, CONST, LOCATE=0x10003e60
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e64, CONST, LOCATE=0x10003e64
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e68, CONST, LOCATE=0x10003e68
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e6c, CONST, LOCATE=0x10003e6c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e70, CONST, LOCATE=0x10003e70
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e74, CONST, LOCATE=0x10003e74
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e78, CONST, LOCATE=0x10003e78
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e7c, CONST, LOCATE=0x10003e7c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e80, CONST, LOCATE=0x10003e80
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e84, CONST, LOCATE=0x10003e84
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e88, CONST, LOCATE=0x10003e88
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e8c, CONST, LOCATE=0x10003e8c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e90, CONST, LOCATE=0x10003e90
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e94, CONST, LOCATE=0x10003e94
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e98, CONST, LOCATE=0x10003e98
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003e9c, CONST, LOCATE=0x10003e9c
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ea0, CONST, LOCATE=0x10003ea0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ea4, CONST, LOCATE=0x10003ea4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ea8, CONST, LOCATE=0x10003ea8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003eac, CONST, LOCATE=0x10003eac
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003eb0, CONST, LOCATE=0x10003eb0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003eb4, CONST, LOCATE=0x10003eb4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003eb8, CONST, LOCATE=0x10003eb8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ebc, CONST, LOCATE=0x10003ebc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ec0, CONST, LOCATE=0x10003ec0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ec4, CONST, LOCATE=0x10003ec4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ec8, CONST, LOCATE=0x10003ec8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ecc, CONST, LOCATE=0x10003ecc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ed0, CONST, LOCATE=0x10003ed0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ed4, CONST, LOCATE=0x10003ed4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ed8, CONST, LOCATE=0x10003ed8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003edc, CONST, LOCATE=0x10003edc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ee0, CONST, LOCATE=0x10003ee0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ee4, CONST, LOCATE=0x10003ee4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ee8, CONST, LOCATE=0x10003ee8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003eec, CONST, LOCATE=0x10003eec
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ef0, CONST, LOCATE=0x10003ef0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ef4, CONST, LOCATE=0x10003ef4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ef8, CONST, LOCATE=0x10003ef8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003efc, CONST, LOCATE=0x10003efc
+	.DATA.L	_rtos_dispatch_entry
+	.SECTION	FP_10003f00, CONST, LOCATE=0x10003f00
+	.DATA.L	_dicr_dispatch_handler
+	.SECTION	FP_10003f04, CONST, LOCATE=0x10003f04
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003f08, CONST, LOCATE=0x10003f08
+	.DATA.L	_isr_stub_104914d6
+	.SECTION	FP_10003f0c, CONST, LOCATE=0x10003f0c
+	.DATA.L	_isr_stub_104914ae
+	.SECTION	FP_10003f10, CONST, LOCATE=0x10003f10
+	.DATA.L	_isr_stub_10491486
+	.SECTION	FP_10003f14, CONST, LOCATE=0x10003f14
+	.DATA.L	_isr_stub_1049145e
+	.SECTION	FP_10003f18, CONST, LOCATE=0x10003f18
+	.DATA.L	_isr_stub_10491436
+	.SECTION	FP_10003f1c, CONST, LOCATE=0x10003f1c
+	.DATA.L	_isr_stub_1049140e
+	.SECTION	FP_10003f20, CONST, LOCATE=0x10003f20
+	.DATA.L	_isr_stub_104913e6
+	.SECTION	FP_10003f24, CONST, LOCATE=0x10003f24
+	.DATA.L	_isr_stub_104913be
+	.SECTION	FP_10003f28, CONST, LOCATE=0x10003f28
+	.DATA.L	_isr_stub_10491396
+	.SECTION	FP_10003f2c, CONST, LOCATE=0x10003f2c
+	.DATA.L	_isr_stub_1049136e
+	.SECTION	FP_10003f30, CONST, LOCATE=0x10003f30
+	.DATA.L	_isr_stub_10491346
+	.SECTION	FP_10003f34, CONST, LOCATE=0x10003f34
+	.DATA.L	_isr_stub_vec50_basetimer45
+	.SECTION	FP_10003f38, CONST, LOCATE=0x10003f38
+	.DATA.L	_isr_stub_vec49_basetimer3
+	.SECTION	FP_10003f3c, CONST, LOCATE=0x10003f3c
+	.DATA.L	_isr_stub_vec48_basetimer2
+	.SECTION	FP_10003f40, CONST, LOCATE=0x10003f40
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003f44, CONST, LOCATE=0x10003f44
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003f48, CONST, LOCATE=0x10003f48
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003f4c, CONST, LOCATE=0x10003f4c
+	.DATA.L	_isr_vec44_dmalast
+	.SECTION	FP_10003f50, CONST, LOCATE=0x10003f50
+	.DATA.L	_isr_stub_vec43_freerun
+	.SECTION	FP_10003f54, CONST, LOCATE=0x10003f54
+	.DATA.L	_isr_stub_10491256
+	.SECTION	FP_10003f58, CONST, LOCATE=0x10003f58
+	.DATA.L	_isr_stub_vec41_maintimer
+	.SECTION	FP_10003f5c, CONST, LOCATE=0x10003f5c
+	.DATA.L	_isr_stub_10491206
+	.SECTION	FP_10003f60, CONST, LOCATE=0x10003f60
+	.DATA.L	_isr_stub_104911de
+	.SECTION	FP_10003f64, CONST, LOCATE=0x10003f64
+	.DATA.L	_isr_stub_104911b6
+	.SECTION	FP_10003f68, CONST, LOCATE=0x10003f68
+	.DATA.L	_isr_stub_1049118e
+	.SECTION	FP_10003f6c, CONST, LOCATE=0x10003f6c
+	.DATA.L	_isr_stub_10491166
+	.SECTION	FP_10003f70, CONST, LOCATE=0x10003f70
+	.DATA.L	_isr_stub_1049113e
+	.SECTION	FP_10003f74, CONST, LOCATE=0x10003f74
+	.DATA.L	_isr_vec34_dma0
+	.SECTION	FP_10003f78, CONST, LOCATE=0x10003f78
+	.DATA.L	_isr_stub_104910ee
+	.SECTION	FP_10003f7c, CONST, LOCATE=0x10003f7c
+	.DATA.L	_isr_vec32_periph
+	.SECTION	FP_10003f80, CONST, LOCATE=0x10003f80
+	.DATA.L	_isr_vec31_periph
+	.SECTION	FP_10003f84, CONST, LOCATE=0x10003f84
+	.DATA.L	_isr_vec30_periph
+	.SECTION	FP_10003f88, CONST, LOCATE=0x10003f88
+	.DATA.L	_isr_stub_1049104e
+	.SECTION	FP_10003f8c, CONST, LOCATE=0x10003f8c
+	.DATA.L	_isr_stub_10491026
+	.SECTION	FP_10003f90, CONST, LOCATE=0x10003f90
+	.DATA.L	_isr_stub_10490ffe
+	.SECTION	FP_10003f94, CONST, LOCATE=0x10003f94
+	.DATA.L	_isr_vec26_periph
+	.SECTION	FP_10003f98, CONST, LOCATE=0x10003f98
+	.DATA.L	_isr_vec25_periph
+	.SECTION	FP_10003f9c, CONST, LOCATE=0x10003f9c
+	.DATA.L	_timer_interrupt_handler
+	.SECTION	FP_10003fa0, CONST, LOCATE=0x10003fa0
+	.DATA.L	_isr_stub_10490f5e
+	.SECTION	FP_10003fa4, CONST, LOCATE=0x10003fa4
+	.DATA.L	_isr_stub_10490f36
+	.SECTION	FP_10003fa8, CONST, LOCATE=0x10003fa8
+	.DATA.L	_isr_stub_10490f0e
+	.SECTION	FP_10003fac, CONST, LOCATE=0x10003fac
+	.DATA.L	_isr_stub_10490ee6
+	.SECTION	FP_10003fb0, CONST, LOCATE=0x10003fb0
+	.DATA.L	_isr_stub_10490ebe
+	.SECTION	FP_10003fb4, CONST, LOCATE=0x10003fb4
+	.DATA.L	_isr_stub_10490e96
+	.SECTION	FP_10003fb8, CONST, LOCATE=0x10003fb8
+	.DATA.L	_isr_stub_10490e6e
+	.SECTION	FP_10003fbc, CONST, LOCATE=0x10003fbc
+	.DATA.L	_isr_stub_10490e46
+	.SECTION	FP_10003fc0, CONST, LOCATE=0x10003fc0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fc4, CONST, LOCATE=0x10003fc4
+	.DATA.L	_call_kernel_service_with_four_args
+	.SECTION	FP_10003fc8, CONST, LOCATE=0x10003fc8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fcc, CONST, LOCATE=0x10003fcc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fd0, CONST, LOCATE=0x10003fd0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fd4, CONST, LOCATE=0x10003fd4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fd8, CONST, LOCATE=0x10003fd8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fdc, CONST, LOCATE=0x10003fdc
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fe0, CONST, LOCATE=0x10003fe0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fe4, CONST, LOCATE=0x10003fe4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fe8, CONST, LOCATE=0x10003fe8
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003fec, CONST, LOCATE=0x10003fec
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ff0, CONST, LOCATE=0x10003ff0
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ff4, CONST, LOCATE=0x10003ff4
+	.DATA.L	_kernel_cyclic_tick_isr
+	.SECTION	FP_10003ff8, CONST, LOCATE=0x10003ff8
+	.DATA.L	_kernel_cyclic_tick_isr
 	.SECTION	FP_10011c14, CONST, LOCATE=0x10011c14
 	.DATA.L	_idle_task
 	.SECTION	FP_10011c20, CONST, LOCATE=0x10011c20
@@ -2707,6 +3217,20 @@
 	.DATA.L	_cls_10594f8c_delete
 	.SECTION	FP_10595030, CONST, LOCATE=0x10595030
 	.DATA.L	_handle_ui_event_by_id_103c08e8
+	.SECTION	FP_10595120, CONST, LOCATE=0x10595120
+	.DATA.L	_dispatch_mode_transition_103c1ee6
+	.SECTION	FP_105951c0, CONST, LOCATE=0x105951c0
+	.DATA.L	_dispatch_mode_handler_103c2e14
+	.SECTION	FP_10595260, CONST, LOCATE=0x10595260
+	.DATA.L	_dispatch_mode_transition_103c3e10
+	.SECTION	FP_10595308, CONST, LOCATE=0x10595308
+	.DATA.L	_dispatch_mode_specific_handler_103c5074
+	.SECTION	FP_105953a8, CONST, LOCATE=0x105953a8
+	.DATA.L	_dispatch_mode_state_change_103c60f8
+	.SECTION	FP_10595440, CONST, LOCATE=0x10595440
+	.DATA.L	_dispatch_mode_transition_handler_103c6f0a
+	.SECTION	FP_105957fc, CONST, LOCATE=0x105957fc
+	.DATA.L	_dispatch_mode_handler_103c7ea0
 	.SECTION	FP_1059588c, CONST, LOCATE=0x1059588c
 	.DATA.L	_dispatch_mode_transition_103c8c3a
 	.SECTION	FP_105958a4, CONST, LOCATE=0x105958a4
@@ -2727,18 +3251,82 @@
 	.DATA.L	_cls_105959b0_delete
 	.SECTION	FP_10595a54, CONST, LOCATE=0x10595a54
 	.DATA.L	_dispatch_virtual_method_on_flag_clear
+	.SECTION	FP_10595ad8, CONST, LOCATE=0x10595ad8
+	.DATA.L	_apply_mode_setting_value_103cce32
+	.SECTION	FP_10595b6c, CONST, LOCATE=0x10595b6c
+	.DATA.L	_apply_mode_setting_value_103cd530
+	.SECTION	FP_10595c00, CONST, LOCATE=0x10595c00
+	.DATA.L	_update_setting_based_on_mode_103cdb9c
+	.SECTION	FP_10595c94, CONST, LOCATE=0x10595c94
+	.DATA.L	_apply_setting_based_on_mode_103ce1b8
+	.SECTION	FP_10595d28, CONST, LOCATE=0x10595d28
+	.DATA.L	_update_setting_based_on_mode_103ce7d4
+	.SECTION	FP_10595dc0, CONST, LOCATE=0x10595dc0
+	.DATA.L	_apply_setting_value_by_mode_103cf2dc
+	.SECTION	FP_10595e54, CONST, LOCATE=0x10595e54
+	.DATA.L	_update_setting_based_on_mode_103cf9a6
 	.SECTION	FP_10595ee8, CONST, LOCATE=0x10595ee8
 	.DATA.L	_set_mode_and_timeout_value_103d0770
 	.SECTION	FP_10595ef8, CONST, LOCATE=0x10595ef8
 	.DATA.L	_update_setting_0x9d_on_event
+	.SECTION	FP_10595f7c, CONST, LOCATE=0x10595f7c
+	.DATA.L	_set_mode_and_update_timeout
+	.SECTION	FP_10596010, CONST, LOCATE=0x10596010
+	.DATA.L	_update_mode_state_and_timeout
+	.SECTION	FP_105960a4, CONST, LOCATE=0x105960a4
+	.DATA.L	_apply_mode_setting_value_103d2296
+	.SECTION	FP_10596134, CONST, LOCATE=0x10596134
+	.DATA.L	_dispatch_mode_change_event_103d2ad8
+	.SECTION	FP_105961c8, CONST, LOCATE=0x105961c8
+	.DATA.L	_update_mode_parameter_state
+	.SECTION	FP_1059625c, CONST, LOCATE=0x1059625c
+	.DATA.L	_apply_setting_based_on_mode_103d36f4
+	.SECTION	FP_105962ec, CONST, LOCATE=0x105962ec
+	.DATA.L	_set_state_and_update_byte
+	.SECTION	FP_10596380, CONST, LOCATE=0x10596380
+	.DATA.L	_dispatch_mode_change_action
+	.SECTION	FP_10596410, CONST, LOCATE=0x10596410
+	.DATA.L	_update_apex_parameter_value
+	.SECTION	FP_105964a4, CONST, LOCATE=0x105964a4
+	.DATA.L	_set_mode_and_timeout_103d75bc
+	.SECTION	FP_10596538, CONST, LOCATE=0x10596538
+	.DATA.L	_apply_mode_setting_value_103d7b1e
 	.SECTION	FP_105965e0, CONST, LOCATE=0x105965e0
 	.DATA.L	_set_state_and_timeout_value
 	.SECTION	FP_105965f0, CONST, LOCATE=0x105965f0
 	.DATA.L	_dispatch_state_update_by_id
+	.SECTION	FP_10596670, CONST, LOCATE=0x10596670
+	.DATA.L	_set_mode_and_timeout_103da31a
+	.SECTION	FP_10596704, CONST, LOCATE=0x10596704
+	.DATA.L	_apply_setting_based_on_mode_103da98e
+	.SECTION	FP_10596798, CONST, LOCATE=0x10596798
+	.DATA.L	_update_setting_based_on_mode_103daffa
+	.SECTION	FP_1059687c, CONST, LOCATE=0x1059687c
+	.DATA.L	_dispatch_mode_change_request_103dd22e
+	.SECTION	FP_10596948, CONST, LOCATE=0x10596948
+	.DATA.L	_update_setting_based_on_mode_103dda0e
+	.SECTION	FP_105969dc, CONST, LOCATE=0x105969dc
+	.DATA.L	_update_setting_based_on_mode_103de0ca
+	.SECTION	FP_10596a6c, CONST, LOCATE=0x10596a6c
+	.DATA.L	_language_screen_on_event
+	.SECTION	FP_10596b38, CONST, LOCATE=0x10596b38
+	.DATA.L	_update_setting_based_on_mode_103df7c8
+	.SECTION	FP_10596bcc, CONST, LOCATE=0x10596bcc
+	.DATA.L	_update_mode_status_byte_103dfde4
+	.SECTION	FP_10596c64, CONST, LOCATE=0x10596c64
+	.DATA.L	_apply_setting_based_on_mode_103e06b6
+	.SECTION	FP_10596cf8, CONST, LOCATE=0x10596cf8
+	.DATA.L	_update_mode_status_byte_103e0ea6
+	.SECTION	FP_10596d94, CONST, LOCATE=0x10596d94
+	.DATA.L	_set_mode_and_init_timer_103e1e66
 	.SECTION	FP_10596e38, CONST, LOCATE=0x10596e38
 	.DATA.L	_set_mode_and_timeout_value_103e2f52
 	.SECTION	FP_10596e48, CONST, LOCATE=0x10596e48
 	.DATA.L	_update_object_field_and_dispatch
+	.SECTION	FP_10596ecc, CONST, LOCATE=0x10596ecc
+	.DATA.L	_apply_mode_setting_value_103e3716
+	.SECTION	FP_10596f60, CONST, LOCATE=0x10596f60
+	.DATA.L	_apply_mode_setting_value_103e3d32
 	.SECTION	FP_10596ff0, CONST, LOCATE=0x10596ff0
 	.DATA.L	_set_mode_and_update_byte
 	.SECTION	FP_10597008, CONST, LOCATE=0x10597008
@@ -2753,14 +3341,48 @@
 	.DATA.L	_cls_10596f7c_delete
 	.SECTION	FP_10597040, CONST, LOCATE=0x10597040
 	.DATA.L	_free_object_at_offset_0x4c
+	.SECTION	FP_105970c8, CONST, LOCATE=0x105970c8
+	.DATA.L	_apply_setting_based_on_mode_103e52ca
+	.SECTION	FP_1059715c, CONST, LOCATE=0x1059715c
+	.DATA.L	_apply_setting_value_by_id_103e59dc
+	.SECTION	FP_105971f0, CONST, LOCATE=0x105971f0
+	.DATA.L	_apply_mode_setting_defaults_103e61bc
 	.SECTION	FP_10597288, CONST, LOCATE=0x10597288
 	.DATA.L	_set_mode_and_timeout_103e6f44
 	.SECTION	FP_10597298, CONST, LOCATE=0x10597298
 	.DATA.L	_update_setting_and_persist
+	.SECTION	FP_1059731c, CONST, LOCATE=0x1059731c
+	.DATA.L	_apply_setting_value_by_id_103e76ba
+	.SECTION	FP_105973b0, CONST, LOCATE=0x105973b0
+	.DATA.L	_update_setting_based_on_mode_103e7cd6
+	.SECTION	FP_10597444, CONST, LOCATE=0x10597444
+	.DATA.L	_update_setting_based_on_mode_103e82f2
+	.SECTION	FP_105976f4, CONST, LOCATE=0x105976f4
+	.DATA.L	_dispatch_mode_state_change_103e8a78
+	.SECTION	FP_10597788, CONST, LOCATE=0x10597788
+	.DATA.L	_apply_mode_dependent_setting_103e9578
 	.SECTION	FP_10597820, CONST, LOCATE=0x10597820
 	.DATA.L	_set_mode_and_timeout_103ea0ba
 	.SECTION	FP_10597830, CONST, LOCATE=0x10597830
 	.DATA.L	_update_setting_and_apply
+	.SECTION	FP_105978b4, CONST, LOCATE=0x105978b4
+	.DATA.L	_apply_setting_value_by_id_103ea826
+	.SECTION	FP_10597948, CONST, LOCATE=0x10597948
+	.DATA.L	_apply_setting_value_by_id_103eb074
+	.SECTION	FP_105979e0, CONST, LOCATE=0x105979e0
+	.DATA.L	_apply_setting_value_by_mode_103ebbcc
+	.SECTION	FP_10597bd0, CONST, LOCATE=0x10597bd0
+	.DATA.L	_set_state_and_timeout
+	.SECTION	FP_10597c64, CONST, LOCATE=0x10597c64
+	.DATA.L	_update_setting_based_on_mode_103f1f82
+	.SECTION	FP_10597cf4, CONST, LOCATE=0x10597cf4
+	.DATA.L	_dispatch_mode_by_id
+	.SECTION	FP_10597d90, CONST, LOCATE=0x10597d90
+	.DATA.L	_dispatch_mode_change_event_103f8d26
+	.SECTION	FP_10597e40, CONST, LOCATE=0x10597e40
+	.DATA.L	_dispatch_mode_change_event_103fc4e6
+	.SECTION	FP_10598440, CONST, LOCATE=0x10598440
+	.DATA.L	_update_state_and_set_timeout_flags
 	.SECTION	FP_10598554, CONST, LOCATE=0x10598554
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1059855c, CONST, LOCATE=0x1059855c
@@ -2863,10 +3485,16 @@
 	.DATA.L	_cls_10599780_delete
 	.SECTION	FP_1059984c, CONST, LOCATE=0x1059984c
 	.DATA.L	_ui_request_dispatch
+	.SECTION	FP_10599a60, CONST, LOCATE=0x10599a60
+	.DATA.L	_set_mode_and_timeout_value_10409318
+	.SECTION	FP_10599afc, CONST, LOCATE=0x10599afc
+	.DATA.L	_set_mode_and_init_timer_10409b04
 	.SECTION	FP_10599b40, CONST, LOCATE=0x10599b40
 	.DATA.L	_cls_10599b14_delete
 	.SECTION	FP_10599b48, CONST, LOCATE=0x10599b48
 	.DATA.L	_poll_flag_and_dispatch_1040ac98
+	.SECTION	FP_10599c10, CONST, LOCATE=0x10599c10
+	.DATA.L	_set_mode_and_timeout_1040b2f4
 	.SECTION	FP_10599c68, CONST, LOCATE=0x10599c68
 	.DATA.L	_update_sram_flag_from_status
 	.SECTION	FP_10599c70, CONST, LOCATE=0x10599c70
@@ -3107,6 +3735,14 @@
 	.DATA.L	_free_object_if_flag_set_1042280c
 	.SECTION	FP_1059d74c, CONST, LOCATE=0x1059d74c
 	.DATA.L	_store_vtable_and_free_if_flagged_1042282e
+	.SECTION	FP_1059dcd8, CONST, LOCATE=0x1059dcd8
+	.DATA.L	_dispatch_on_value_0x11
+	.SECTION	FP_1059dd98, CONST, LOCATE=0x1059dd98
+	.DATA.L	_process_apex_mode_change
+	.SECTION	FP_1059de24, CONST, LOCATE=0x1059de24
+	.DATA.L	_update_five_cyclic_counters
+	.SECTION	FP_1059deb0, CONST, LOCATE=0x1059deb0
+	.DATA.L	_dispatch_mode_transition_10424c7a
 	.SECTION	FP_1059df3c, CONST, LOCATE=0x1059df3c
 	.DATA.L	_set_mode_and_timeout_value_10425f40
 	.SECTION	FP_1059df7c, CONST, LOCATE=0x1059df7c
@@ -3123,6 +3759,8 @@
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_1059dfbc, CONST, LOCATE=0x1059dfbc
 	.DATA.L	_dispatch_virtual_message_with_state
+	.SECTION	FP_1059e0ec, CONST, LOCATE=0x1059e0ec
+	.DATA.L	_apply_mode_dependent_setting_10426c32
 	.SECTION	FP_1059e15c, CONST, LOCATE=0x1059e15c
 	.DATA.L	_invoke_virtual_method_on_object_10427008
 	.SECTION	FP_1059e16c, CONST, LOCATE=0x1059e16c
@@ -3193,6 +3831,8 @@
 	.DATA.L	_check_state_and_return_code
 	.SECTION	FP_1059e7f4, CONST, LOCATE=0x1059e7f4
 	.DATA.L	_dispatch_command_by_type_1042b546
+	.SECTION	FP_1059e898, CONST, LOCATE=0x1059e898
+	.DATA.L	_set_flag_and_call_helper_1042b9cc
 	.SECTION	FP_1059e9b0, CONST, LOCATE=0x1059e9b0
 	.DATA.L	_free_object_if_flag_set_1042d8fe
 	.SECTION	FP_1059e9d0, CONST, LOCATE=0x1059e9d0
@@ -3235,6 +3875,8 @@
 	.DATA.L	_dispatch_display_mode_command
 	.SECTION	FP_1059ef00, CONST, LOCATE=0x1059ef00
 	.DATA.L	_free_object_if_flag_set_1042f318
+	.SECTION	FP_1059ef78, CONST, LOCATE=0x1059ef78
+	.DATA.L	_free_object_if_flag_set_1042f33a
 	.SECTION	FP_1059efd8, CONST, LOCATE=0x1059efd8
 	.DATA.L	_release_object_and_signal_semaphore
 	.SECTION	FP_1059efe8, CONST, LOCATE=0x1059efe8
@@ -3273,14 +3915,20 @@
 	.DATA.L	_cls_1059f088_delete
 	.SECTION	FP_1059f16c, CONST, LOCATE=0x1059f16c
 	.DATA.L	_set_flag_at_offset_0x84_10430ea0
+	.SECTION	FP_1059f280, CONST, LOCATE=0x1059f280
+	.DATA.L	_free_object_if_flag_set_1043315e
 	.SECTION	FP_1059f3e0, CONST, LOCATE=0x1059f3e0
 	.DATA.L	_startup_completion_to_flag
+	.SECTION	FP_1059f3e8, CONST, LOCATE=0x1059f3e8
+	.DATA.L	_FUN_10433c70
 	.SECTION	FP_1059f400, CONST, LOCATE=0x1059f400
 	.DATA.L	_cls_1059f3b4_delete
 	.SECTION	FP_1059f408, CONST, LOCATE=0x1059f408
 	.DATA.L	_startup_completion_to_flag
 	.SECTION	FP_1059f418, CONST, LOCATE=0x1059f418
 	.DATA.L	_cls_1059f3b4_delete
+	.SECTION	FP_1059f420, CONST, LOCATE=0x1059f420
+	.DATA.L	_FUN_10433c70
 	.SECTION	FP_1059f438, CONST, LOCATE=0x1059f438
 	.DATA.L	_free_object_if_flag_set_10435560
 	.SECTION	FP_1059f5b8, CONST, LOCATE=0x1059f5b8
@@ -3843,6 +4491,12 @@
 	.DATA.L	_dispatch_single_subobj
 	.SECTION	FP_105a0f4c, CONST, LOCATE=0x105a0f4c
 	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a0f98, CONST, LOCATE=0x105a0f98
+	.DATA.L	_initialize_rtos_kernel
+	.SECTION	FP_105a0fa4, CONST, LOCATE=0x105a0fa4
+	.DATA.L	_schedule_task_event_1000e000
+	.SECTION	FP_105a0fa8, CONST, LOCATE=0x105a0fa8
+	.DATA.L	_caseD_d_10010000
 	.SECTION	FP_105a13fc, CONST, LOCATE=0x105a13fc
 	.DATA.L	_cls_105a13c8_delete
 	.SECTION	FP_105a1404, CONST, LOCATE=0x105a1404
@@ -4075,12 +4729,36 @@
 	.DATA.L	_cls_105a5cb4_delete
 	.SECTION	FP_105a5d58, CONST, LOCATE=0x105a5d58
 	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.SECTION	FP_105a5da0, CONST, LOCATE=0x105a5da0
+	.DATA.L	_copy_seven_bytes
 	.SECTION	FP_105a6ab0, CONST, LOCATE=0x105a6ab0
 	.DATA.L	_cls_105a6a14_delete
 	.SECTION	FP_105a6ab8, CONST, LOCATE=0x105a6ab8
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a6af0, CONST, LOCATE=0x105a6af0
 	.DATA.L	_read_byte_and_mask_1045f2ec
+	.SECTION	FP_105a6bc8, CONST, LOCATE=0x105a6bc8
+	.DATA.L	_read_byte_and_mask_1045f750
+	.SECTION	FP_105a6c10, CONST, LOCATE=0x105a6c10
+	.DATA.L	_read_byte_and_mask_1045f872
+	.SECTION	FP_105a6c58, CONST, LOCATE=0x105a6c58
+	.DATA.L	_read_byte_and_mask_1045f994
+	.SECTION	FP_105a6d30, CONST, LOCATE=0x105a6d30
+	.DATA.L	_read_byte_and_mask_1045fd04
+	.SECTION	FP_105a6d78, CONST, LOCATE=0x105a6d78
+	.DATA.L	_read_and_mask_byte_1045fe48
+	.SECTION	FP_105a6e08, CONST, LOCATE=0x105a6e08
+	.DATA.L	_read_masked_byte_at_offset_104600b4
+	.SECTION	FP_105a6e50, CONST, LOCATE=0x105a6e50
+	.DATA.L	_read_masked_byte_at_offset_1046019a
+	.SECTION	FP_105a6f28, CONST, LOCATE=0x105a6f28
+	.DATA.L	_read_byte_and_mask_1046059c
+	.SECTION	FP_105a7028, CONST, LOCATE=0x105a7028
+	.DATA.L	_FUN_10460bb2
+	.SECTION	FP_105a7058, CONST, LOCATE=0x105a7058
+	.DATA.L	_FUN_10460c1c
+	.SECTION	FP_105a70a0, CONST, LOCATE=0x105a70a0
+	.DATA.L	_FUN_10460d20
 	.SECTION	FP_105a72cc, CONST, LOCATE=0x105a72cc
 	.DATA.L	_cls_105a7230_delete
 	.SECTION	FP_105a72d4, CONST, LOCATE=0x105a72d4
@@ -4173,12 +4851,16 @@
 	.DATA.L	_cpucom_poll_on_irq15
 	.SECTION	FP_105a7f5c, CONST, LOCATE=0x105a7f5c
 	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105a8b60, CONST, LOCATE=0x105a8b60
+	.DATA.L	_FUN_1046b6d4
 	.SECTION	FP_105a8b68, CONST, LOCATE=0x105a8b68
 	.DATA.L	_screen_mgr_on_status_a
 	.SECTION	FP_105a8b70, CONST, LOCATE=0x105a8b70
 	.DATA.L	_screen_mgr_task
 	.SECTION	FP_105a8b80, CONST, LOCATE=0x105a8b80
 	.DATA.L	_cls_105a8b34_delete
+	.SECTION	FP_105a8b88, CONST, LOCATE=0x105a8b88
+	.DATA.L	_FUN_1046b6d4
 	.SECTION	FP_105a8b90, CONST, LOCATE=0x105a8b90
 	.DATA.L	_screen_mgr_on_status_a
 	.SECTION	FP_105a8ba0, CONST, LOCATE=0x105a8ba0
@@ -4549,6 +5231,8 @@
 	.DATA.L	_call_slot2_on_offset4
 	.SECTION	FP_105ab5f4, CONST, LOCATE=0x105ab5f4
 	.DATA.L	_set_next_pointer_if_null
+	.SECTION	FP_105ab64c, CONST, LOCATE=0x105ab64c
+	.DATA.L	_FUN_1048222c
 	.SECTION	FP_105ab684, CONST, LOCATE=0x105ab684
 	.DATA.L	_cls_105ab600_delete
 	.SECTION	FP_105ab68c, CONST, LOCATE=0x105ab68c
@@ -4623,6 +5307,8 @@
 	.DATA.L	_cls_105b2b70_delete
 	.SECTION	FP_105b2d04, CONST, LOCATE=0x105b2d04
 	.DATA.L	_cls_105b2b70_delete
+	.SECTION	FP_105b2ebc, CONST, LOCATE=0x105b2ebc
+	.DATA.L	_call_single_helper_10486794
 	.SECTION	FP_105b2f14, CONST, LOCATE=0x105b2f14
 	.DATA.L	_cls_105b2ed8_delete
 	.SECTION	FP_105b2f1c, CONST, LOCATE=0x105b2f1c
@@ -4645,6 +5331,10 @@
 	.DATA.L	_modset_task_body
 	.SECTION	FP_105b3034, CONST, LOCATE=0x105b3034
 	.DATA.L	_cls_105b2fd8_delete
+	.SECTION	FP_105b38ac, CONST, LOCATE=0x105b38ac
+	.DATA.L	_iterate_virtual_method_on_array
+	.SECTION	FP_105b390c, CONST, LOCATE=0x105b390c
+	.DATA.L	_iterate_virtual_method_on_array
 	.SECTION	FP_105b3964, CONST, LOCATE=0x105b3964
 	.DATA.L	_cls_105b3928_delete
 	.SECTION	FP_105b396c, CONST, LOCATE=0x105b396c
@@ -4657,6 +5347,10 @@
 	.DATA.L	_issue_three_region_draw_commands
 	.SECTION	FP_105b3d60, CONST, LOCATE=0x105b3d60
 	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b3dd0, CONST, LOCATE=0x105b3dd0
+	.DATA.L	_issue_three_region_draw_commands
+	.SECTION	FP_105b3e9c, CONST, LOCATE=0x105b3e9c
+	.DATA.L	_issue_three_region_draw_commands
 	.SECTION	FP_105b3ff8, CONST, LOCATE=0x105b3ff8
 	.DATA.L	_cls_105b3fbc_delete
 	.SECTION	FP_105b4000, CONST, LOCATE=0x105b4000
@@ -5109,6 +5803,8 @@
 	.DATA.L	_dispatch_event_by_code_104a1a96
 	.SECTION	FP_105b61c8, CONST, LOCATE=0x105b61c8
 	.DATA.L	_dispatch_two_state_actions
+	.SECTION	FP_105b639c, CONST, LOCATE=0x105b639c
+	.DATA.L	_iterate_and_apply_virtual_ops
 	.SECTION	FP_105b63e4, CONST, LOCATE=0x105b63e4
 	.DATA.L	_dispatch_event_to_object_104a2e78
 	.SECTION	FP_105b63f4, CONST, LOCATE=0x105b63f4
@@ -5133,12 +5829,16 @@
 	.DATA.L	_iterate_and_apply_virtual_ops
 	.SECTION	FP_105b69f4, CONST, LOCATE=0x105b69f4
 	.DATA.L	_handle_message_0xa005_104a7e30
+	.SECTION	FP_105b6dc0, CONST, LOCATE=0x105b6dc0
+	.DATA.L	_FUN_104a9e84
 	.SECTION	FP_105b6dc8, CONST, LOCATE=0x105b6dc8
 	.DATA.L	_dispatch_event_to_object_slots
 	.SECTION	FP_105b6dd8, CONST, LOCATE=0x105b6dd8
 	.DATA.L	_set_flag_and_invoke_virtual_slot_104aa1f4
 	.SECTION	FP_105b6de8, CONST, LOCATE=0x105b6de8
 	.DATA.L	_cls_105b6d94_delete
+	.SECTION	FP_105b6df0, CONST, LOCATE=0x105b6df0
+	.DATA.L	_FUN_104a9e84
 	.SECTION	FP_105b6df8, CONST, LOCATE=0x105b6df8
 	.DATA.L	_dispatch_event_to_object_slots
 	.SECTION	FP_105b6e08, CONST, LOCATE=0x105b6e08
@@ -5191,6 +5891,8 @@
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b74d4, CONST, LOCATE=0x105b74d4
 	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b7724, CONST, LOCATE=0x105b7724
+	.DATA.L	_cls_105b76e8_delete
 	.SECTION	FP_105b7864, CONST, LOCATE=0x105b7864
 	.DATA.L	_call_helper_with_fixed_args_104af79e
 	.SECTION	FP_105b786c, CONST, LOCATE=0x105b786c
@@ -5251,6 +5953,8 @@
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b7da0, CONST, LOCATE=0x105b7da0
 	.DATA.L	_call_lens_update_helper_10547090
+	.SECTION	FP_105b8014, CONST, LOCATE=0x105b8014
+	.DATA.L	_FUN_104b359e
 	.SECTION	FP_105b801c, CONST, LOCATE=0x105b801c
 	.DATA.L	_call_two_object_helpers_104b35ae
 	.SECTION	FP_105b8024, CONST, LOCATE=0x105b8024
@@ -5443,6 +6147,8 @@
 	.DATA.L	_dispatch_event_and_set_flag
 	.SECTION	FP_105b92d8, CONST, LOCATE=0x105b92d8
 	.DATA.L	_cls_105b9274_delete
+	.SECTION	FP_105b9590, CONST, LOCATE=0x105b9590
+	.DATA.L	_FUN_104c447a
 	.SECTION	FP_105b95a0, CONST, LOCATE=0x105b95a0
 	.DATA.L	_store_exposure_value_from_params
 	.SECTION	FP_105b95a8, CONST, LOCATE=0x105b95a8
@@ -5491,6 +6197,10 @@
 	.DATA.L	_invoke_virtual_slot_5_104949f6
 	.SECTION	FP_105b9990, CONST, LOCATE=0x105b9990
 	.DATA.L	_dispatch_three_virtual_calls_10494a7a
+	.SECTION	FP_105b9aa8, CONST, LOCATE=0x105b9aa8
+	.DATA.L	_call_helper_if_flag_set_104cf916
+	.SECTION	FP_105b9b58, CONST, LOCATE=0x105b9b58
+	.DATA.L	_init_object_with_two_params
 	.SECTION	FP_105b9bcc, CONST, LOCATE=0x105b9bcc
 	.DATA.L	_free_object_if_flag_set_104d1c10
 	.SECTION	FP_105b9bec, CONST, LOCATE=0x105b9bec
@@ -5509,6 +6219,10 @@
 	.DATA.L	_invoke_virtual_method_on_object_10427008
 	.SECTION	FP_105bb130, CONST, LOCATE=0x105bb130
 	.DATA.L	_loop_virtual_ops_on_object
+	.SECTION	FP_105bb138, CONST, LOCATE=0x105bb138
+	.DATA.L	_call_single_helper_104dec86
+	.SECTION	FP_105bb148, CONST, LOCATE=0x105bb148
+	.DATA.L	_call_single_helper_104dec90
 	.SECTION	FP_105bb150, CONST, LOCATE=0x105bb150
 	.DATA.L	_drain_flagged_queue
 	.SECTION	FP_105bb190, CONST, LOCATE=0x105bb190
@@ -5743,6 +6457,10 @@
 	.DATA.L	_sd_dma_start
 	.SECTION	FP_105c1254, CONST, LOCATE=0x105c1254
 	.DATA.L	_check_object_state_flags_104e6974
+	.SECTION	FP_105c129c, CONST, LOCATE=0x105c129c
+	.DATA.L	_init_and_dispatch_two_stage
+	.SECTION	FP_105c1340, CONST, LOCATE=0x105c1340
+	.DATA.L	_free_object_if_flag_set_104e7132
 	.SECTION	FP_105c13a0, CONST, LOCATE=0x105c13a0
 	.DATA.L	_cls_105c136c_delete
 	.SECTION	FP_105c13b0, CONST, LOCATE=0x105c13b0
@@ -5855,6 +6573,8 @@
 	.DATA.L	_cls_105c2a58_delete
 	.SECTION	FP_105c2a9c, CONST, LOCATE=0x105c2a9c
 	.DATA.L	_write_sensor_frame_data
+	.SECTION	FP_105c2b58, CONST, LOCATE=0x105c2b58
+	.DATA.L	_free_object_if_flag_set_104ec594
 	.SECTION	FP_105c2c10, CONST, LOCATE=0x105c2c10
 	.DATA.L	_call_virtual_with_six_short_args
 	.SECTION	FP_105c2c20, CONST, LOCATE=0x105c2c20
@@ -6367,6 +7087,8 @@
 	.DATA.L	_dispatch_two_magic_codes
 	.SECTION	FP_105d6d64, CONST, LOCATE=0x105d6d64
 	.DATA.L	_dispatch_virtual_message_0x118001
+	.SECTION	FP_105d70bc, CONST, LOCATE=0x105d70bc
+	.DATA.L	_invoke_virtual_method_on_object_10520240
 	.SECTION	FP_105d7134, CONST, LOCATE=0x105d7134
 	.DATA.L	_query_object_slot_three_1052049a
 	.SECTION	FP_105d714c, CONST, LOCATE=0x105d714c
@@ -6583,6 +7305,8 @@
 	.DATA.L	_store_value_to_pointer_10527aee
 	.SECTION	FP_105f92dc, CONST, LOCATE=0x105f92dc
 	.DATA.L	_fill_struct_from_lookup_table
+	.SECTION	FP_105fa6f0, CONST, LOCATE=0x105fa6f0
+	.DATA.L	_invoke_virtual_slot_13_1052ca38
 	.SECTION	FP_105fa7dc, CONST, LOCATE=0x105fa7dc
 	.DATA.L	_call_single_address_helper_1052e87a
 	.SECTION	FP_105fa7e4, CONST, LOCATE=0x105fa7e4
@@ -6599,6 +7323,10 @@
 	.DATA.L	_free_object_if_flag_set_105302e8
 	.SECTION	FP_10602e80, CONST, LOCATE=0x10602e80
 	.DATA.L	_free_object_if_flag_set_1053030a
+	.SECTION	FP_1060e048, CONST, LOCATE=0x1060e048
+	.DATA.L	_free_object_if_flag_set_1053070a
+	.SECTION	FP_1061e068, CONST, LOCATE=0x1061e068
+	.DATA.L	_free_object_if_flag_set_10530896
 	.SECTION	FP_1061e128, CONST, LOCATE=0x1061e128
 	.DATA.L	_dispatch_event_0x1180001
 	.SECTION	FP_1061e138, CONST, LOCATE=0x1061e138

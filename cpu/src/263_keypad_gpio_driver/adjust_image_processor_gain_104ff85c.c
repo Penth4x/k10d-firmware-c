@@ -45,10 +45,7 @@ void adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
   uint32_t *puVar4;
   uint uVar5;
   uintptr_t sp;
-  uint32_t uStack_6c;
-  uint32_t uStack_68;
-  uint32_t uStack_64;
-  uint32_t uStack_60;
+  uint32_t auStack_6c[4];
   uint16_t uStack_5c;
   uint16_t uStack_5a;
   uint16_t uStack_58;
@@ -131,9 +128,9 @@ LAB_104ffac8:
   uStack_48 = 0;
   uStack_40 = 0;
   uStack_47 = 0;
-  uStack_68 = param_2[1];
-  uStack_64 = param_2[2];
-  uStack_60 = param_2[3];
+  auStack_6c[1] = param_2[1];
+  auStack_6c[2] = param_2[2];
+  auStack_6c[3] = param_2[3];
   uStack_58 = *(uint16_t *)(param_2 + 5);
   if (param_2[9] == 2) {
     uStack_44 = 2;
@@ -147,11 +144,11 @@ LAB_104ffac8:
   uStack_5c = *(uint16_t *)(param_2 + 4);
   uStack_5a = *(uint16_t *)((int)param_2 + 0x12);
   uStack_54 = param_2[6];
-  uStack_6c = *param_2;
+  auStack_6c[0] = *param_2;
   puVar4 = (uint32_t *)(param_1 + 0x3c);
   uStack_4c = uVar5;
   eventflag_clr_flg(puVar4,1);
-  configure_object_with_mode_flags(*(int *)(param_1 + 0x30),param_1 + 4,&uStack_6c);
+  configure_object_with_mode_flags(*(int *)(param_1 + 0x30),param_1 + 4,&auStack_6c[0]);
   eventflag_wai_flg(puVar4,1,&_cfg_3c.uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar4,1);
   reset_object_fields_and_call_vtable(*(uint32_t *)(param_1 + 0x30));

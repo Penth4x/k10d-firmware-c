@@ -22,7 +22,7 @@ cls_105b7748 * cls_105d8bc8_new(cls_105d8bc8 *param_1,uint32_t *param_2)
     *(uint16_t *)&((cls_105b7748 *)param_1)->field_0x24 = 0;
     ((cls_105b7748 *)param_1)->field16_0x28 = 0;
     ((cls_105b7748 *)param_1)->field17_0x2c = (uint32_t)param_2;
-    ((cls_105b7748 *)param_1)->field18_0x30 = 0;
+    *(uint8_t *)&((cls_105b7748 *)param_1)->field18_0x30 = 0;
   }
   return (cls_105b7748 *)param_1;
 }

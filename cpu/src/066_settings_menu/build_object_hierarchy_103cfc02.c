@@ -117,9 +117,9 @@ void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void
             ((int)*(short *)(*(int *)((int)pvVar28 + 0xc) + 8) + (int)pvVar28,0);
   iVar29 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920018,(void *)100,(void *)0x60));
   iVar30 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920019,(void *)0x7c,(void *)0x5c));
-  puVar34 = &DAT_0000005c;
+  puVar34 = (uint8_t *)&DAT_0000005c;
   pvVar31 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x192001a,(void *)0x7c,(void *)(uint32_t)param_4);
-  puVar33 = &DAT_00000060;
+  puVar33 = (uint8_t *)&DAT_00000060;
   iVar32 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x80,0x60));
   copy_four_words_to_offset_0xa0(pvVar31,iVar32);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);

@@ -29,7 +29,7 @@ int apply_param_table_to_target(int param_1,uint16_t *param_2)
       store_clamped_byte_at_offset_7(param_2,(uint)(byte)(&DAT_105a1548/*ROM*/)[*(byte *)(param_1 + 0x26)]);
       store_clamped_byte_at_offset_6(param_2,(uint)(byte)(&DAT_105a1548/*ROM*/)[*(byte *)(param_1 + 0x27)]);
       store_capped_byte_at_offset(param_2,(uint)(byte)(&DAT_105a1548/*ROM*/)[*(byte *)(param_1 + 0x28)]);
-      clamp_and_store_byte_at_offset3(param_2,(&DAT_105a1548/*ROM*/)[*(byte *)(param_1 + 0x2a)],0);
+      clamp_and_store_byte_at_offset3(param_2,((uint8_t *)&DAT_105a1548/*ROM*/)[*(byte *)(param_1 + 0x2a)],0);
       set_clamped_byte_field(param_2,(uint)(byte)(&DAT_105a1548/*ROM*/)[*(byte *)(param_1 + 0x2b)]);
       store_second_word(param_2,(byte)(&DAT_105a1548/*ROM*/)[*(byte *)(param_1 + 0x2c)] + 2000);
     }

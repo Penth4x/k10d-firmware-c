@@ -10,8 +10,8 @@
  *   extract_and_check_struct_fields with two pointers to local variables, then calls
  *   write_two_stage_command with values read from the object structure. It returns 1 if
  *   write_two_stage_command returns a value other than 0 or 2. The loop continues as long
- *   as the local variables (sStack_10/sStack_e) differ from the new values
- *   (sStack_c/sStack_a), effectively retrying until the state converges or an error is
+ *   as the local variables (auStack_10[0]/auStack_10[1]) differ from the new values
+ *   (auStack_10[2]/auStack_10[3]), effectively retrying until the state converges or an error is
  *   detected.
  * @end */
 #include "frv_intrinsics.h"
@@ -30,20 +30,17 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
   uintptr_t sp;
   int *piVar5;
   uint8_t auStack_30 [8];
-  short sStack_10;
-  short sStack_e;
-  short sStack_c;
-  short sStack_a;
+  short auStack_10[4];
   
   piVar5 = (int *)auStack_30;
-  sStack_10 = 0;
-  sStack_e = 0;
-  sStack_c = 0;
-  sStack_a = 0;
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
+  auStack_10[2] = 0;
+  auStack_10[3] = 0;
   bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48));
   if (bVar1) {
-    *piVar5 = (int)&sStack_10;
-    piVar5[1] = (int)&sStack_e;
+    *piVar5 = (int)&auStack_10[0];
+    piVar5[1] = (int)&auStack_10[1];
     bVar1 = extract_and_check_struct_fields((int)param_1,param_2,param_3,param_4,(uint16_t *)*piVar5,
                          (uint16_t *)piVar5[1]);
     if (bVar1) {
@@ -61,8 +58,8 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
   do {
     bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48));
     if (bVar1) {
-      *piVar5 = (int)&sStack_c;
-      piVar5[1] = (int)&sStack_a;
+      *piVar5 = (int)&auStack_10[2];
+      piVar5[1] = (int)&auStack_10[3];
       bVar1 = extract_and_check_struct_fields((int)param_1,param_2,param_3,param_4,(uint16_t *)*piVar5,
                            (uint16_t *)piVar5[1]);
       if (bVar1) {
@@ -77,6 +74,6 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
         }
       }
     }
-  } while ((sStack_10 != sStack_c) || (sStack_e != sStack_a));
+  } while ((auStack_10[0] != auStack_10[2]) || (auStack_10[1] != auStack_10[3]));
   return 0;
 }

@@ -277,7 +277,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d0097,(void *)0x68,(void *)0x198);
   pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d0098,(void *)0x1a0,(void *)0x198);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d0099,(void *)0x1e8,(void *)0x198);
-  puVar19 = &DAT_00000200;
+  puVar19 = (uint8_t *)&DAT_00000200;
   pvVar15 = (void *)0x198;
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d009a,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
   iterate_and_remove_list_entry(pvVar2,pvVar3,puVar19,pvVar15);

@@ -35,7 +35,7 @@ bool mbx_receive_message_104598e8(uint32_t *param_1, uint32_t *param_2, uint32_t
                         CONCAT12(*(uint8_t *)(iStack_c + 10),
                                  CONCAT11(*(uint8_t *)(iStack_c + 9),
                                           *(uint8_t *)(iStack_c + 8))));
-    heap_free(iStack_c);
+    heap_free((void *)(iStack_c));
   }
   return iVar1 == 0;
 }

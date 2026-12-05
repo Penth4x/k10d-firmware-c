@@ -26,6 +26,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
     uint32_t uStack_18;
     uint32_t uStack_14;
     uint32_t uStack_10;
+    uint32_t ppuStack_c;
   } _cfg_28;
   void **ppuVar1;
   void **ppuVar2;
@@ -40,8 +41,6 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   cls_105a0978 *pcVar11;
   int iVar12;
   uintptr_t sp;
-  void **ppuStack_c;
-  
   pvVar5 = (void *)get_or_init_sram_buffer_104277bc();
   ppuVar1 = (void*)(&param_1->field_0x34);
   forward_three_args_to_helper_10459d64(ppuVar1,1,0x1f);
@@ -55,7 +54,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_18 = 0;
   _cfg_28.uStack_14 = 0;
   _cfg_28.uStack_10 = 0;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x4 = (uint32_t)(puVar6);
   iVar12 = *(int *)(param_1->field_0x4 + 4);
@@ -67,7 +66,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_18 = 1;
   _cfg_28.uStack_14 = 1;
   _cfg_28.uStack_10 = 1;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x8 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)(param_1->field_0x8 + 4)))[2].fn)
@@ -79,7 +78,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_18 = 2;
   _cfg_28.uStack_14 = 2;
   _cfg_28.uStack_10 = 2;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0xc = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)(param_1->field_0xc + 4)))[2].fn)
@@ -91,7 +90,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_18 = 3;
   _cfg_28.uStack_14 = 3;
   _cfg_28.uStack_10 = 3;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x10 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -103,7 +102,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_1c = 0x40;
   _cfg_28.uStack_14 = 4;
   _cfg_28.uStack_10 = 4;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x14 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -115,7 +114,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_1c = 0x40;
   _cfg_28.uStack_14 = 5;
   _cfg_28.uStack_10 = 5;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x18 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -127,7 +126,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_1c = 0x40;
   _cfg_28.uStack_14 = 6;
   _cfg_28.uStack_10 = 6;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x1c = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -139,7 +138,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_1c = 0x40;
   _cfg_28.uStack_14 = 7;
   _cfg_28.uStack_10 = 7;
-  ppuStack_c = ppuVar1;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar1);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x20 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -153,7 +152,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_10 = 0xe;
   _cfg_28.uStack_24 = uVar3;
   _cfg_28.uStack_20 = uVar4;
-  ppuStack_c = ppuVar2;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar2);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x24 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -165,7 +164,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_10 = 0xf;
   _cfg_28.uStack_24 = uVar3;
   _cfg_28.uStack_20 = uVar4;
-  ppuStack_c = ppuVar2;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar2);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x28 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -177,7 +176,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_18 = 2;
   _cfg_28.uStack_24 = uVar3;
   _cfg_28.uStack_20 = uVar4;
-  ppuStack_c = ppuVar2;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar2);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x2c = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)
@@ -189,7 +188,7 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   _cfg_28.uStack_18 = 3;
   _cfg_28.uStack_24 = uVar3;
   _cfg_28.uStack_20 = uVar4;
-  ppuStack_c = ppuVar2;
+  _cfg_28.ppuStack_c = (uint32_t)(ppuVar2);
   puVar6 = (void *)cls_105a0828_new((cls_105a0828 *)0x0,&_cfg_28.uStack_28);
   param_1->field_0x30 = (uint32_t)(puVar6);
   (((vtbl_entry*)(*(int *)((char*)puVar6 + 4)))[2].fn)

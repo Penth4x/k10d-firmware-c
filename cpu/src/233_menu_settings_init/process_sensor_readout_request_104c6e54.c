@@ -53,10 +53,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
   uint16_t uStack_98;
   uint16_t uStack_96;
   uint16_t uStack_94;
-  uint32_t uStack_90;
-  uint32_t uStack_8c;
-  uint32_t uStack_88;
-  uint32_t uStack_84;
+  uint32_t auStack_90[4];
   uint16_t uStack_80;
   uint16_t uStack_7e;
   uint16_t uStack_7c;
@@ -135,18 +132,18 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     uStack_9a = (short)uVar4;
     uStack_96 = 0;
     uStack_94 = 0;
-    uStack_90 = 1;
-    uStack_8c = 0;
-    uStack_88 = 0;
-    uStack_84 = 0;
+    auStack_90[0] = 1;
+    auStack_90[1] = 0;
+    auStack_90[2] = 0;
+    auStack_90[3] = 0;
     uStack_80 = 0;
     uStack_7e = 0;
     uStack_7c = 0;
     uStack_7a = 0;
     uStack_78 = 0;
-    uStack_8c = cStack_2d8.field_0x20;
-    uStack_88 = cStack_2d8.field_0x24;
-    uStack_84 = cStack_2d8.field_0x28;
+    auStack_90[1] = cStack_2d8.field_0x20;
+    auStack_90[2] = cStack_2d8.field_0x24;
+    auStack_90[3] = cStack_2d8.field_0x28;
     ppuVar10 = &cStack_2d8.field_0x2c;
     uVar4 = return_first_word_1045c514(ppuVar10);
     uStack_7c = (short)uVar4;
@@ -156,7 +153,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     uStack_7a = 0;
     uStack_78 = 0;
     uStack_7e = (short)uVar4;
-    iVar6 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),auStack_b8 + 3,&uStack_90);
+    iVar6 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),auStack_b8 + 3,&auStack_90[0]);
     if (iVar6 == 0) {
       free_heap_if_flagged_1045c402(puVar1,2);
       free_heap_if_flagged_1045c402(&uStack_bc,2);

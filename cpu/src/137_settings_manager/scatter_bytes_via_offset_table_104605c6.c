@@ -20,13 +20,13 @@ void scatter_bytes_via_offset_table_104605c6(void *param_1,int param_2)
   iVar4 = 8;
   do {
     iVar5 = iVar4;
-    *(uint8_t *)((int)param_1 + *(int *)(&DAT_105a6820/*ROM*/ + iVar2) + 4) =
+    *(uint8_t *)((int)param_1 + *(int *)((uint8_t *)&DAT_105a6820/*ROM*/ + iVar2) + 4) =
          *(uint8_t *)(param_2 + iVar3);
-    *(uint8_t *)((int)param_1 + *(int *)(&DAT_105a6824/*ROM*/ + iVar2) + 4) =
+    *(uint8_t *)((int)param_1 + *(int *)((uint8_t *)&DAT_105a6824/*ROM*/ + iVar2) + 4) =
          *(uint8_t *)(param_2 + iVar3 + 1);
     iVar4 = iVar3 + 2;
     iVar3 = iVar3 + 3;
-    *(uint8_t *)((int)param_1 + *(int *)(&DAT_105a6828/*ROM*/ + iVar2) + 4) =
+    *(uint8_t *)((int)param_1 + *(int *)((uint8_t *)&DAT_105a6828/*ROM*/ + iVar2) + 4) =
          *(uint8_t *)(param_2 + iVar4);
     iVar4 = iVar5 + -3;
     iVar2 = iVar2 + 0xc;
@@ -35,7 +35,7 @@ void scatter_bytes_via_offset_table_104605c6(void *param_1,int param_2)
   do {
     puVar1 = (uint8_t *)(param_2 + iVar3);
     iVar3 = iVar3 + 1;
-    *(uint8_t *)((int)param_1 + *(int *)(&DAT_105a6820/*ROM*/ + iVar2) + 4) = *puVar1;
+    *(uint8_t *)((int)param_1 + *(int *)((uint8_t *)&DAT_105a6820/*ROM*/ + iVar2) + 4) = *puVar1;
     iVar5 = iVar5 + -1;
     iVar2 = iVar2 + 4;
   } while (-1 < iVar5);

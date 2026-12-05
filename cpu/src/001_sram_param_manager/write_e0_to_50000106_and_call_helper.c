@@ -15,6 +15,7 @@
 
 void write_e0_to_50000106_and_call_helper(void)
 {
+  DAT_50000106 = 0xc0;
   DAT_50000106 = 0xe0;
   set_error_flag_and_halt(10);
   return;

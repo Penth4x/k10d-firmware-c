@@ -61,7 +61,7 @@ uint32_t parse_lens_fw_update_format(int *param_1,int *param_2,uint32_t *param_3
     pbVar11 = (byte *)(*param_2 + 2);
   }
   uStack_24 = (uint)(bVar5 == 0x2a);
-  if (((&DAT_106220f1)[*pbVar11] & 0x20) == 0) {
+  if ((((uint8_t *)&DAT_106220f1)[*pbVar11] & 0x20) == 0) {
     iStack_2c = 0;
   }
   else {
@@ -69,7 +69,7 @@ uint32_t parse_lens_fw_update_format(int *param_1,int *param_2,uint32_t *param_3
     do {
       caller_r9 = (caller_r9 * 10 + (uint)*pbVar11) - 0x30;
       pbVar11 = pbVar11 + 1;
-    } while (((&DAT_106220f1)[*pbVar11] & 0x20) != 0);
+    } while ((((uint8_t *)&DAT_106220f1)[*pbVar11] & 0x20) != 0);
     iStack_2c = 1;
     if (caller_r9 == 0) {
       return 0xffffffff;
@@ -182,10 +182,10 @@ LAB_105461f8:
     if (bVar5 != 0x70) {
       if (bVar5 == 0x73) {
         uStack_3c = 2;
-        while (pbStack_50 = pbVar9, ((&DAT_106220f1)[*pbVar9] & 4) != 0) {
+        while (pbStack_50 = pbVar9, (((uint8_t *)&DAT_106220f1)[*pbVar9] & 4) != 0) {
           pbVar9 = pbVar9 + 1;
         }
-        for (; (((&DAT_106220f1)[*pbStack_50] & 4) == 0 && (*pbStack_50 != 0));
+        for (; ((((uint8_t *)&DAT_106220f1)[*pbStack_50] & 4) == 0 && (*pbStack_50 != 0));
             pbStack_50 = pbStack_50 + 1) {
         }
         pbStack_50 = (byte *)((int)pbStack_50 - (int)pbVar9);
@@ -206,7 +206,7 @@ LAB_1054636a:
   puVar1 = puStack_54;
   if (3 < (int)uStack_3c) {
     bVar5 = *pbVar9;
-    while (((&DAT_106220f1)[bVar5] & 4) != 0) {
+    while ((((uint8_t *)&DAT_106220f1)[bVar5] & 4) != 0) {
       pbVar9 = pbVar9 + 1;
       bVar5 = *pbVar9;
     }
@@ -231,7 +231,7 @@ LAB_105463ba:
     }
     bVar5 = *pbVar9;
     pbVar4 = local_254;
-    if (((&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
+    if ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
       local_254[0] = *pbVar9;
       if (bVar5 != 0x2e) {
         if (local_254[0] != 0) {
@@ -241,7 +241,7 @@ LAB_105463ba:
       }
       pbVar9 = pbVar9 + 1;
       caller_r9 = caller_r9 - 1;
-      if (((&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
         uVar6 = (uint)*pbVar9;
       }
       else {
@@ -262,7 +262,7 @@ LAB_105463ba:
       *pbStack_50 = bVar5;
       pbVar4 = pbStack_50 + 1;
       caller_r9 = uVar10 - 1;
-      if (((&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
         bVar5 = *pbVar9;
         break;
       }
@@ -283,7 +283,7 @@ LAB_105463ba:
       pbVar4 = pbStack_50;
 LAB_105466b2:
       pbStack_50 = pbVar4;
-      if (((&DAT_106220f1)[uVar6] & 0x20) == 0) break;
+      if ((((uint8_t *)&DAT_106220f1)[uVar6] & 0x20) == 0) break;
       bVar5 = *pbVar9;
       if (caller_r9 == 0) goto code_r0x105466c4;
       pbVar9 = pbVar9 + 1;
@@ -306,7 +306,7 @@ code_r0x105466c4:
       }
       pbStack_50 = pbVar8;
       pbVar9 = pbVar4;
-      if (((&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
         bVar5 = *pbVar9;
 code_r0x10546716:
         if (bVar5 != 0) {
@@ -321,7 +321,7 @@ code_r0x10546716:
         *pbStack_50 = bVar5;
         pbStack_50 = pbStack_50 + 1;
         iVar3 = iVar3 + -1;
-        if ((((&DAT_106220f1)[*pbVar9] & 0x20) == 0) || (iVar3 == 0)) break;
+        if (((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) == 0) || (iVar3 == 0)) break;
         bVar5 = *pbVar9;
       }
     }
@@ -391,7 +391,7 @@ LAB_1054648e:
       if (uStack_3c != 0x10) goto LAB_105467a0;
       goto LAB_1054648e;
     }
-    if (((&DAT_106220f1)[*pbVar9] & 0x30) == 0) {
+    if ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x30) == 0) {
       if (*pbVar9 != 0) {
         return 0xfffffffe;
       }
@@ -413,7 +413,7 @@ LAB_1054648e:
       caller_r9 = caller_r9 - 1;
     }
     while (((pbVar9 = pbVar9 + 1, iStack_2c == 0 || (caller_r9 != 0)) &&
-           (((&DAT_106220f1)[*pbVar9] & 0x30) != 0))) {
+           ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x30) != 0))) {
       if ((*pbVar9 & 0xdf) < 0x41) {
         pbStack_50 = (byte *)(*pbVar9 - 0x30);
       }

@@ -26,12 +26,12 @@ int compute_exposure_value_from_table(uint32_t param_1,int param_2,uint param_3,
   }
   if (param_4 == 7) {
     if ((param_3 & 0x80) == 0) {
-      iVar1 = *(int *)(&DAT_105a30e4/*ROM*/ + (param_2 + -0x40) * 4) +
-              *(int *)(&DAT_105a3564/*ROM*/ + (param_3 & 0x7f) * 4);
+      iVar1 = *(int *)((uint8_t *)&DAT_105a30e4/*ROM*/ + (param_2 + -0x40) * 4) +
+              *(int *)((uint8_t *)&DAT_105a3564/*ROM*/ + (param_3 & 0x7f) * 4);
     }
     else {
-      iVar1 = *(int *)(&DAT_105a30e4/*ROM*/ + (param_2 + -0x40) * 4) -
-              *(int *)(&DAT_105a3564/*ROM*/ + (param_3 & 0x7f) * 4);
+      iVar1 = *(int *)((uint8_t *)&DAT_105a30e4/*ROM*/ + (param_2 + -0x40) * 4) -
+              *(int *)((uint8_t *)&DAT_105a3564/*ROM*/ + (param_3 & 0x7f) * 4);
     }
   }
   if (((param_4 == 2) || (param_4 == 1)) || (param_4 == 0)) {

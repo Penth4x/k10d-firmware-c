@@ -44,10 +44,7 @@ void run_two_image_processor_passes(int param_1,int param_2)
   uint32_t uVar3;
   uint32_t uVar4;
   uintptr_t sp;
-  uint16_t uStack_54;
-  uint16_t uStack_52;
-  uint16_t uStack_50;
-  uint16_t uStack_4e;
+  uint16_t auStack_54[4];
   uVar2 = *(uint32_t *)(param_2 + 0x10);
   uVar3 = *(uint32_t *)(param_2 + 0x14);
   uVar4 = *(uint32_t *)(param_2 + 0x18);
@@ -73,11 +70,11 @@ void run_two_image_processor_passes(int param_1,int param_2)
   _cfg_4c.uStack_30 = *(uint32_t *)(param_2 + 0x1c);
   _cfg_4c.uStack_18 = 0x10;
   _cfg_4c.uStack_16 = 0x10;
-  uStack_54 = 0x20;
-  uStack_52 = 8;
-  uStack_50 = 8;
-  uStack_4e = 0;
-  _cfg_4c.puStack_10 = &uStack_54;
+  auStack_54[0] = 0x20;
+  auStack_54[1] = 8;
+  auStack_54[2] = 8;
+  auStack_54[3] = 0;
+  _cfg_4c.puStack_10 = &auStack_54[0];
   puVar1 = (uint32_t *)(param_1 + 0x2c);
   _cfg_4c.uStack_3c = uVar2;
   _cfg_4c.uStack_34 = uVar3;

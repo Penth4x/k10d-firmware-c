@@ -29,7 +29,7 @@ cls_106210ec_new(cls_106210ec *param_1,int param_2,int param_3,uint32_t param_4,
     cls_105b7458_new((cls_105b7458 *)param_1,param_6,param_7);
     param_1->field_0x0 = 0x106210ec;
     iVar3 = param_2 * 4;
-    param_1->field_0x10 = *(uint32_t *)(&DAT_8005b158/*SDRAM*/ + iVar3);
+    param_1->field_0x10 = *(uint32_t *)((uint8_t *)&DAT_8005b158/*SDRAM*/ + iVar3);
     param_1->field_0x14 = param_3;
     param_1->field_0x18 = param_4;
     param_1->field_0x1c = param_5;

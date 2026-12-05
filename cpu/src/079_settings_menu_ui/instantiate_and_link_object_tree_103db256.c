@@ -432,7 +432,7 @@ void instantiate_and_link_object_tree_103db256(cls_10596808 *param_1,uint32_t pa
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x195005e,(void *)0x110,(void *)0x138);
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x195005f,(void *)0x110,(void *)0x138);
   iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1950060,(void *)0x158,(void *)0x138));
-  puVar90 = &DAT_000000e0;
+  puVar90 = (uint8_t *)&DAT_000000e0;
   pvVar20 = (void *)0x138;
   iVar88 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1950061,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar17,pvVar18,puVar90,pvVar20);

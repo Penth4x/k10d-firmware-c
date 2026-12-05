@@ -37,5 +37,5 @@ uint32_t lookup_table_entry(void *param_1,int param_2,int param_3)
   else {
     iVar1 = 0;
   }
-  return *(uint32_t *)(&DAT_1059dfcc/*ROM*/ + iVar1 * 4 + iVar2 * 0xc);
+  return *(uint32_t *)((uint8_t *)&DAT_1059dfcc/*ROM*/ + iVar1 * 4 + iVar2 * 0xc);
 }

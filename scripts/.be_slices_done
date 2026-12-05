@@ -1,0 +1,13 @@
+cpu/src/014_io_settings_control/compute_exposure_compensation.c
+cpu/src/045_settings_menu_init/dispatch_mode_change_event_103a6390.c
+cpu/src/097_display_spi_state/call_helper_and_read_offset_30.c
+cpu/src/097_display_spi_state/measure_and_calibrate_sensor_timing.c
+cpu/src/126_companion_spi_driver/cls_105a023c_new.c
+cpu/src/212_settings_parser/FUN_104ac858.c
+cpu/src/271_test_mode_manager/populate_exposure_params_and_log.c
+cpu/src/275_settings_manager/swap_byte_order.c
+cpu/src/294_runtime_lib_fatfs_lens_update/build_lens_update_packet_10544cd0.c
+cpu/src/294_runtime_lib_fatfs_lens_update/format_value_into_buffer.c
+cpu/src/294_runtime_lib_fatfs_lens_update/insert_list_node_by_name.c
+cpu/src/294_runtime_lib_fatfs_lens_update/normalize_fixed_point_value_10546d6a.c
+cpu/src/294_runtime_lib_fatfs_lens_update/parse_float_string_to_fixed.c

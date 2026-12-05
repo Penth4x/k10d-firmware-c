@@ -26,10 +26,9 @@ int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *p
   uintptr_t sp;
   int local_3c [3];
   uint32_t uStack_30;
-  uint uStack_2c;
-  uint uStack_28;
+  uint auStack_2c[2];
   
-  iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_3,1,&uStack_28);
+  iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_3,1,&auStack_2c[1]);
   if (iVar1 == 0) {
     uStack_30 = 1;
     local_3c[2] = param_3;
@@ -39,9 +38,9 @@ int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *p
       iVar3 = 2;
       do {
         iVar1 = allocate_lens_fw_buffer_1053d612(param_1,1,local_3c);
-        if ((iVar1 != 0) || (iVar1 = dispatch_lens_update_step((int)param_1,local_3c[0],uStack_28), iVar1 != 0))
+        if ((iVar1 != 0) || (iVar1 = dispatch_lens_update_step((int)param_1,local_3c[0],auStack_2c[1]), iVar1 != 0))
         goto LAB_1054262a;
-        iVar1 = compute_indexed_lookup_value((int)param_1,param_2,local_3c,&uStack_2c);
+        iVar1 = compute_indexed_lookup_value((int)param_1,param_2,local_3c,&auStack_2c[0]);
         iVar2 = 0;
         if (iVar1 != 0) {
           if (((iVar1 == -6) || (iVar1 = merge_lens_fw_block_entry(param_1,local_3c), iVar1 != 0)) ||

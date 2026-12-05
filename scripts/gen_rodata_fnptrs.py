@@ -38,7 +38,7 @@ CONFIRMED_TABLES = [
     (0x105f92dc, 0x105f92e0),   # cls_105f9250 vtbl slot -> fill_struct_from_lookup_table (10527828)
     (0x10564ef4, 0x10564ef8),   # dispatch table -> dispatch_object_teardown_103a5702
 ]
-import os, re, struct, glob, bisect
+import os, re, struct, glob, bisect, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FW   = open("/home/memorai/k10d-re/FWDC162B.BIN","rb").read()
 BASE = 0x10000000
@@ -47,19 +47,18 @@ def r32(a): return struct.unpack(">I", FW[a-BASE:a-BASE+4])[0]
 
 va2name = {}
 hdr = re.compile(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-fA-F]{8})')
-for p in glob.glob(ROOT+"/cpu/src/**/*.c", recursive=True):
-    m = hdr.search(open(p, encoding="latin-1").read(300))
-    if m: va2name[int(m.group(2),16)] = m.group(1)
-# ALSO map HARVESTED functions (.c -> .c.handasm at harvest; body is in cpu/gen/<name>.asm). Their
-# packed symbol still links, so a fn-ptr/vector that targets a harvested function's origVA can be
-# relocated to it (e.g. the TBR vector-table entries that point at rtos_dispatch_entry). Without this
-# gen could only relocate pointers to COMPILED functions.
-for p in glob.glob(ROOT+"/cpu/src/**/*.c.handasm", recursive=True):
-    m = hdr.search(open(p, encoding="latin-1").read(300))
-    if m: va2name.setdefault(int(m.group(2),16), m.group(1))
-for p in glob.glob(ROOT+"/cpu/gen/*.asm"):
-    hm = re.search(r';\s*(\w+)\s+@\s+0x([0-9a-fA-F]{8})', open(p, encoding="latin-1").read(200))
-    if hm: va2name.setdefault(int(hm.group(2),16), hm.group(1))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import k10d_headers
+for _n, _va, _p in k10d_headers.all_entries(asm=False):
+    va2name[_va] = _n
+# ALSO map HARVESTED functions — their body is in cpu/gen/<name>.asm, which now carries the SAME
+# @k10d header as the C files (added when the valueless .c.handasm were deleted). Their packed symbol
+# still links, so a fn-ptr/vector that targets a harvested function's origVA can be relocated to it
+# (e.g. the TBR vector-table entries pointing at rtos_dispatch_entry / the ISR stubs). Without this
+# gen could only relocate pointers to COMPILED functions, leaving the whole harvested kernel/ISR set
+# dispatched through raw original addresses.
+for _n, _va, _p in k10d_headers.all_entries(c=False):
+    va2name.setdefault(_va, _n)
 
 # ranges already covered by vtables.asm (don't double-emit)
 vt = []; cur = None

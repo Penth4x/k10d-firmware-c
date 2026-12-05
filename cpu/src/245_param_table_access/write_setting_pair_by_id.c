@@ -35,11 +35,11 @@ uint32_t write_setting_pair_by_id(int param_1,int param_2,uint param_3,uint para
   iVar2 = (uint)(0 < iVar3) * 0xb4;
   iVar5 = iVar2 + 0xb4;
   do {
-    if (*(int *)(&DAT_105b9d04/*ROM*/ + iVar2) == param_2) {
+    if (*(int *)((uint8_t *)&DAT_105b9d04/*ROM*/ + iVar2) == param_2) {
       iVar3 = iVar1 * 0xc + (uint)(0 < iVar3) * 0xb4;
-      setting_set(*(int *)(param_1 + 0x14),*(int *)(&DAT_105b9d08/*ROM*/ + iVar3) + iStack_34,
+      setting_set(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9d08/*ROM*/ + iVar3) + iStack_34,
                    param_3 & 0xff);
-      setting_set(*(int *)(param_1 + 0x14),*(int *)(&DAT_105b9d0c/*ROM*/ + iVar3) + iStack_34,
+      setting_set(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9d0c/*ROM*/ + iVar3) + iStack_34,
                    param_4 & 0xff);
       uVar4 = 0;
       break;

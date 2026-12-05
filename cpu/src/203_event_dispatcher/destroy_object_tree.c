@@ -26,8 +26,7 @@ void destroy_object_tree(void *param_1,int *param_2)
   uint uVar3;
   int *piVar4;
   uintptr_t sp;
-  int iStack_10;
-  int iStack_c;
+  int auStack_10[2];
   
   iVar1 = *param_2;
   if ((iVar1 != 0) && (piVar4 = *(int **)(iVar1 + 0x30), piVar4 != (int *)0x0)) {
@@ -38,16 +37,16 @@ void destroy_object_tree(void *param_1,int *param_2)
         ;
         if ((iVar1 != 0) && (uVar3 = 0, *(int *)(puVar2 + 2) != 0)) {
           do {
-            iStack_10 = read_array_element_by_index((int)puVar2,uVar3);
-            destroy_object_tree(param_1,&iStack_10);
+            auStack_10[0] = read_array_element_by_index((int)puVar2,uVar3);
+            destroy_object_tree(param_1,&auStack_10[0]);
             uVar3 = uVar3 + 1;
           } while (uVar3 < *(uint *)(puVar2 + 2));
         }
         puVar2 = (uint16_t *)pop_queue_head(*param_2);
       } while (puVar2 != (uint16_t *)0x0);
     }
-    iStack_c = *(int *)(*param_2 + 0x2c);
-    destroy_object_tree(param_1,&iStack_c);
+    auStack_10[1] = *(int *)(*param_2 + 0x2c);
+    destroy_object_tree(param_1,&auStack_10[1]);
     iterate_and_invoke_virtual_method(*param_2);
     iVar1 = *param_2;
     if (iVar1 != 0) {

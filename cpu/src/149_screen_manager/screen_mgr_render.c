@@ -44,8 +44,7 @@ void screen_mgr_render(int param_1)
   byte bStack_d;
   byte bStack_c;
   byte bStack_b;
-  byte bStack_a;
-  byte bStack_9;
+  byte auStack_a[2];
   
   puVar5 = &stack0xfffffff8;
   piVar17 = (int *)auStack_74;
@@ -145,12 +144,12 @@ void screen_mgr_render(int param_1)
   bStack_e = (((vtbl_entry*)(iVar2))[2].fn)((int)((vtbl_entry*)(iVar2))[2].adj + param_1 + 0xdc,0);
   piVar14 = (int *)(param_1 + 0x114);
   bStack_c = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,1);
-  bStack_a = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,5);
+  auStack_a[0] = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,5);
   iVar2 = *(int *)(param_1 + 0xf8);
   bStack_d = (((vtbl_entry*)(iVar2))[2].fn)(param_1 + 0xf8 + (int)((vtbl_entry*)(iVar2))[2].adj,0);
   piVar14 = (int *)(param_1 + 0x160);
   bStack_b = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,1);
-  bStack_9 = (((vtbl_entry*)(*piVar14))[2].fn)((int)piVar14 + (int)((vtbl_entry*)(*piVar14))[2].adj,5);
+  auStack_a[1] = (((vtbl_entry*)(*piVar14))[2].fn)((int)piVar14 + (int)((vtbl_entry*)(*piVar14))[2].adj,5);
   piVar14 = (int *)status_item_location(0x30);
   iVar2 = *piVar14;
   *(byte *)(iVar2 + iVar15) = bStack_e;
@@ -167,10 +166,10 @@ void screen_mgr_render(int param_1)
   iVar13 = *piVar14;
   iVar2 = status_item_location(0x32);
   bVar3 = *(byte *)(iVar2 + 4);
-  *(byte *)(iVar13 + iVar15) = bStack_a;
-  *(byte *)(iVar13 + iVar16) = (bStack_a ^ bVar3) & bStack_9;
-  *(byte *)(iVar13 + iVar12) = (bVar3 ^ bStack_9) & bStack_a;
-  *(byte *)(iVar13 + iVar11) = bStack_a ^ bStack_9;
+  *(byte *)(iVar13 + iVar15) = auStack_a[0];
+  *(byte *)(iVar13 + iVar16) = (auStack_a[0] ^ bVar3) &auStack_a[1];
+  *(byte *)(iVar13 + iVar12) = (bVar3 ^ auStack_a[1]) &auStack_a[0];
+  *(byte *)(iVar13 + iVar11) = auStack_a[0] ^ auStack_a[1];
   if (*(char *)(param_1 + 0x74) != '\0') {
     iVar2 = 0;
     iVar13 = 2;

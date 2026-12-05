@@ -66,7 +66,7 @@ void build_object_graph_from_ids_1040ade4(cls_10599b9c *param_1,uint32_t param_2
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000f,(void *)0x1e8,(void *)0x90);
   iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb0011,(void *)0x230,(void *)0x90));
   pvVar19 = (void *)0x1b8;
-  puVar20 = &DAT_00000090;
+  puVar20 = (uint8_t *)&DAT_00000090;
   iVar18 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb0012,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar15,pvVar16,pvVar19,puVar20);
   iterate_and_remove_list_entry(pvVar15,pvVar17,pvVar19,puVar20);

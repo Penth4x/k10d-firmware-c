@@ -28,8 +28,7 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
   uintptr_t sp;
   uint8_t *puVar5;
   uint8_t auStack_70 [8];
-  uint8_t uStack_3a;
-  uint8_t uStack_39;
+  uint8_t auStack_3a[2];
   cls_105a6abc acStack_38 [5];
   cls_105a6d8c acStack_24 [7];
   
@@ -47,10 +46,10 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
     puVar5[3] = param_2 != 0;
     puVar5[7] = (char)iVar4;
     uVar1 = lookup_aperture_value_index(uVar2,param_3,param_4,uVar1 & 0xff,puVar5[3],puVar5[7]);
-    uStack_3a = (char)uVar1;
-    uStack_39 = param_2 != 0;
+    auStack_3a[0] = (char)uVar1;
+    auStack_3a[1] = param_2 != 0;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),3,&uStack_3a);
+    iVar4 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),3,&auStack_3a[0]);
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

@@ -49,7 +49,7 @@ bool read_eeprom_blocks_to_heap(uint32_t param_1,void *param_2)
       copy_buffer_with_clamped_length(uVar3,3,iVar1,0x1000);
       iVar4 = copy_buffer_with_clamped_length(uVar3,0x85,iVar1 + 0x2000,0x8000);
       bVar6 = iVar4 == 0;
-      heap_free_2(iVar1);
+      heap_free_2((cls_105c0074 *)(iVar1));
     }
   }
   cls_105ab468_delete(&cStack_2c,2);

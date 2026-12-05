@@ -33,12 +33,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   uintptr_t sp;
   uint32_t *puVar8;
   uint8_t auStack_40 [12];
-  uint16_t uStack_14;
-  uint16_t uStack_12;
-  uint16_t uStack_10;
-  uint16_t uStack_e;
-  uint16_t uStack_c;
-  uint16_t uStack_a;
+  uint16_t metering_keys[6];          /* contiguous: passed to the class ctors as a uint16_t table */
   
   puVar8 = (uint32_t *)auStack_40;
   uVar1 = get_or_init_sram_block_1052b652();
@@ -109,13 +104,13 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   *(uint32_t *)(param_1 + 0x20) = uVar2;
   uVar2 = heap_alloc_2((uint)*param_1 << 2);
   *(uint32_t *)(param_1 + 0x24) = uVar2;
-  puVar7 = &uStack_14;
-  uStack_14 = lookup_table_entry_by_key(uVar1,0,0,1);
-  uStack_12 = lookup_table_entry_by_key(uVar1,0,1,1);
-  uStack_10 = lookup_table_entry_by_key(uVar1,2,0,1);
-  uStack_e = lookup_table_entry_by_key(uVar1,2,1,1);
-  uStack_c = lookup_table_entry_by_key(uVar1,3,0,1);
-  uStack_a = lookup_table_entry_by_key(uVar1,3,1,1);
+  puVar7 = metering_keys;
+  metering_keys[0] = lookup_table_entry_by_key(uVar1,0,0,1);
+  metering_keys[1] = lookup_table_entry_by_key(uVar1,0,1,1);
+  metering_keys[2] = lookup_table_entry_by_key(uVar1,2,0,1);
+  metering_keys[3] = lookup_table_entry_by_key(uVar1,2,1,1);
+  metering_keys[4] = lookup_table_entry_by_key(uVar1,3,0,1);
+  metering_keys[5] = lookup_table_entry_by_key(uVar1,3,1,1);
   uVar1 = **(uint32_t **)(param_1 + 4);
   uVar2 = **(uint32_t **)(param_1 + 0xc);
   uVar4 = 0;

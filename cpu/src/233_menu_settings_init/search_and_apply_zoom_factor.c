@@ -48,19 +48,13 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
   uint32_t auStack_2e4 [3];
   cls_105b9458 cStack_2d8;
   uint32_t auStack_c4 [2];
-  uint32_t uStack_bc;
-  uint32_t uStack_b8;
-  uint32_t uStack_b4;
-  uint32_t uStack_b0;
+  uint32_t auStack_bc[4];
   uint16_t uStack_ac;
   uint16_t uStack_aa;
   uint16_t uStack_a8;
   uint16_t uStack_a6;
   uint16_t uStack_a4;
-  uint32_t uStack_a0;
-  uint32_t uStack_9c;
-  uint32_t uStack_98;
-  uint32_t uStack_94;
+  uint32_t auStack_a0[4];
   uint16_t uStack_90;
   uint16_t uStack_8e;
   uint16_t uStack_8c;
@@ -73,26 +67,17 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
   uint16_t uStack_68;
   uint16_t uStack_66;
   uint16_t uStack_64;
-  uint32_t uStack_60;
-  uint32_t uStack_5c;
-  uint32_t uStack_58;
-  uint32_t uStack_54;
+  uint32_t auStack_60[4];
   uint16_t uStack_50;
   uint16_t uStack_4e;
   uint16_t uStack_4c;
   uint16_t uStack_4a;
   uint16_t auStack_48 [2];
   uint32_t local_44 [2];
-  uint32_t uStack_3c;
-  uint32_t uStack_38;
-  uint32_t uStack_34;
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
-  uint32_t uStack_28;
+  uint32_t auStack_3c[6];
   uint uStack_24;
   uint auStack_20 [5];
-  uint16_t uStack_c;
-  uint16_t uStack_a;
+  uint16_t auStack_c[2];
   
   piVar20 = (int *)local_394;
   *(uint8_t *)(param_1 + 0x219) = 0;
@@ -129,10 +114,10 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     uStack_a8 = 0;
     uStack_a6 = 0;
     uStack_a4 = 0;
-    uStack_b8 = cStack_2d8.field_0x20;
-    uStack_b4 = cStack_2d8.field_0x24;
-    uStack_b0 = cStack_2d8.field_0x28;
-    uStack_bc = cStack_2d8.field_0x1c;
+    auStack_bc[1] = cStack_2d8.field_0x20;
+    auStack_bc[2] = cStack_2d8.field_0x24;
+    auStack_bc[3] = cStack_2d8.field_0x28;
+    auStack_bc[0] = cStack_2d8.field_0x1c;
     ppuVar12 = &cStack_2d8.field_0x2c;
     uVar6 = return_first_word_1045c514(ppuVar12);
     uStack_a8 = (uint16_t)uVar6;
@@ -147,16 +132,16 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     bVar2 = (&DAT_105b94e1/*ROM*/)[iVar10];
     bVar1 = (&DAT_105b94e0/*ROM*/)[iVar10];
     *(ushort *)((int)piVar20 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar10];
-    forward_event_with_payload(uVar6,&uStack_bc,(ushort)bVar1,(ushort)bVar2,*(uint16_t *)((int)piVar20 + 2));
+    forward_event_with_payload(uVar6,&auStack_bc[0],(ushort)bVar1,(ushort)bVar2,*(uint16_t *)((int)piVar20 + 2));
     uStack_90 = 0;
     uStack_8e = 0;
     uStack_8c = 0;
     uStack_8a = 0;
     auStack_88[0] = 0;
-    uStack_9c = *(uint32_t *)(param_4 + 0x20);
-    uStack_98 = *(uint32_t *)(param_4 + 0x24);
-    uStack_94 = *(uint32_t *)(param_4 + 0x28);
-    uStack_a0 = *(uint32_t *)(param_4 + 0x1c);
+    auStack_a0[1] = *(uint32_t *)(param_4 + 0x20);
+    auStack_a0[2] = *(uint32_t *)(param_4 + 0x24);
+    auStack_a0[3] = *(uint32_t *)(param_4 + 0x28);
+    auStack_a0[0] = *(uint32_t *)(param_4 + 0x1c);
     puVar15 = (uint32_t *)(param_4 + 0x2c);
     uVar6 = return_first_word_1045c514(puVar15);
     uStack_8c = (uint16_t)uVar6;
@@ -205,18 +190,18 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     } while (iVar19 != 0);
     iVar11 = read_struct_field_at_offset_4(puVar15);
     free_heap_if_flagged_1045c402(puVar15,2);
-    uStack_c = (short)((int)(uint)*(ushort *)(param_3 + 0x50) / (int)uVar5);
-    uStack_a = (short)((int)(uint)*(ushort *)(param_3 + 0x52) / (int)uVar5);
-    uStack_3c = *(uint32_t *)(param_3 + 0x38);
-    uStack_38 = *(uint32_t *)(param_3 + 0x3c);
-    uStack_34 = 0;
-    uStack_30 = 0;
-    uStack_2c = 0;
-    uStack_28 = 0;
-    *piVar20 = (int)&uStack_c;
-    piVar20[1] = (int)&uStack_a;
-    piVar20[2] = (int)&uStack_3c;
-    piVar20[3] = (int)&uStack_38;
+    auStack_c[0] = (short)((int)(uint)*(ushort *)(param_3 + 0x50) / (int)uVar5);
+    auStack_c[1] = (short)((int)(uint)*(ushort *)(param_3 + 0x52) / (int)uVar5);
+    auStack_3c[0] = *(uint32_t *)(param_3 + 0x38);
+    auStack_3c[1] = *(uint32_t *)(param_3 + 0x3c);
+    auStack_3c[2] = 0;
+    auStack_3c[3] = 0;
+    auStack_3c[4] = 0;
+    auStack_3c[5] = 0;
+    *piVar20 = (int)&auStack_c[0];
+    piVar20[1] = (int)&auStack_c[1];
+    piVar20[2] = (int)&auStack_3c[0];
+    piVar20[3] = (int)&auStack_3c[1];
     clamp_crop_to_sensor_bounds(param_1,param_4,iVar16 * uVar5 & 0xffff,iVar17 * uVar5 & 0xffff,(ushort *)*piVar20,
                  (ushort *)piVar20[1],(uint *)piVar20[2],(uint *)piVar20[3]);
     uVar6 = return_first_word_1045c514(ppuVar12);
@@ -229,17 +214,17 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     bVar3 = (&DAT_105b94e2/*ROM*/)[iVar10];
     uVar6 = *(uint32_t *)(param_1 + 0x4c);
     bVar1 = (&DAT_105b94e0/*ROM*/)[iVar10];
-    *(uint16_t *)((int)piVar20 + 2) = uStack_a;
-    *(uint32_t **)((int)piVar20 + 4) = &uStack_3c;
-    *(uint32_t **)((int)piVar20 + 8) = &uStack_38;
-    *(uint32_t **)((int)piVar20 + 0xc) = &uStack_34;
-    *(uint32_t **)((int)piVar20 + 0x10) = &uStack_30;
-    *(uint32_t **)((int)piVar20 + 0x14) = &uStack_2c;
-    *(uint32_t **)((int)piVar20 + 0x18) = &uStack_28;
+    *(uint16_t *)((int)piVar20 + 2) = auStack_c[1];
+    *(uint32_t **)((int)piVar20 + 4) = &auStack_3c[0];
+    *(uint32_t **)((int)piVar20 + 8) = &auStack_3c[1];
+    *(uint32_t **)((int)piVar20 + 0xc) = &auStack_3c[2];
+    *(uint32_t **)((int)piVar20 + 0x10) = &auStack_3c[3];
+    *(uint32_t **)((int)piVar20 + 0x14) = &auStack_3c[4];
+    *(uint32_t **)((int)piVar20 + 0x18) = &auStack_3c[5];
     *(ushort *)((int)piVar20 + 0x1e) = (ushort)bVar1;
     *(ushort *)((int)piVar20 + 0x22) = (ushort)bVar2;
     *(ushort *)((int)piVar20 + 0x26) = (ushort)bVar3;
-    iVar10 = compute_six_fixed_point_values(uVar6,&uStack_a0,&uStack_bc,uStack_c,*(uint16_t *)((int)piVar20 + 2),
+    iVar10 = compute_six_fixed_point_values(uVar6,&auStack_a0[0],&auStack_bc[0],auStack_c[0],*(uint16_t *)((int)piVar20 + 2),
                           *(int **)((int)piVar20 + 4),*(int **)((int)piVar20 + 8),
                           *(int **)((int)piVar20 + 0xc),*(int **)((int)piVar20 + 0x10),
                           *(int **)((int)piVar20 + 0x14),*(int **)((int)piVar20 + 0x18),
@@ -275,10 +260,10 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
         auStack_20[3] = 0;
         auStack_20[4] = 0;
         uStack_50 = 0;
-        uStack_5c = *(uint32_t *)(param_5 + 0x20);
-        uStack_58 = *(uint32_t *)(param_5 + 0x24);
-        uStack_54 = *(uint32_t *)(param_5 + 0x28);
-        uStack_60 = *(uint32_t *)(param_5 + 0x1c);
+        auStack_60[1] = *(uint32_t *)(param_5 + 0x20);
+        auStack_60[2] = *(uint32_t *)(param_5 + 0x24);
+        auStack_60[3] = *(uint32_t *)(param_5 + 0x28);
+        auStack_60[0] = *(uint32_t *)(param_5 + 0x1c);
         uStack_4e = uStack_50;
         uStack_4c = uStack_50;
         uStack_4a = uStack_50;
@@ -313,7 +298,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
         *(uint16_t *)((int)piVar20 + 0x1e) = 0;
         *(uint16_t *)((int)piVar20 + 0x22) = 0x80;
         *(uint16_t *)((int)piVar20 + 0x26) = 0x80;
-        iVar10 = compute_six_fixed_point_values(uVar6,auStack_7c,&uStack_60,uVar4,*(uint16_t *)((int)piVar20 + 2),
+        iVar10 = compute_six_fixed_point_values(uVar6,auStack_7c,&auStack_60[0],uVar4,*(uint16_t *)((int)piVar20 + 2),
                               *(int **)((int)piVar20 + 4),*(int **)((int)piVar20 + 8),
                               *(int **)((int)piVar20 + 0xc),*(int **)((int)piVar20 + 0x10),
                               *(int **)((int)piVar20 + 0x14),*(int **)((int)piVar20 + 0x18),
@@ -321,14 +306,14 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
                               *(uint16_t *)((int)piVar20 + 0x22),
                               *(uint16_t *)((int)piVar20 + 0x26));
         if (iVar10 != 0) {
-          *(uint16_t *)((int)piVar20 + 2) = uStack_a;
-          *(uint32_t *)((int)piVar20 + 4) = uStack_3c;
-          *(uint32_t *)((int)piVar20 + 8) = uStack_38;
-          *(uint32_t *)((int)piVar20 + 0xc) = uStack_34;
-          *(uint32_t *)((int)piVar20 + 0x10) = uStack_30;
-          *(uint32_t *)((int)piVar20 + 0x14) = uStack_2c;
-          *(uint32_t *)((int)piVar20 + 0x18) = uStack_28;
-          update_viewfinder_overlay_bounds(param_3,&uStack_a0);
+          *(uint16_t *)((int)piVar20 + 2) = auStack_c[1];
+          *(uint32_t *)((int)piVar20 + 4) = auStack_3c[0];
+          *(uint32_t *)((int)piVar20 + 8) = auStack_3c[1];
+          *(uint32_t *)((int)piVar20 + 0xc) = auStack_3c[2];
+          *(uint32_t *)((int)piVar20 + 0x10) = auStack_3c[3];
+          *(uint32_t *)((int)piVar20 + 0x14) = auStack_3c[4];
+          *(uint32_t *)((int)piVar20 + 0x18) = auStack_3c[5];
+          update_viewfinder_overlay_bounds(param_3,&auStack_a0[0]);
           free_heap_if_flagged_1045c402(auStack_c4,2);
           cls_105b9458_delete(&cStack_2d8,2);
           return iVar10;

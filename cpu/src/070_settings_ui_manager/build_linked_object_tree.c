@@ -69,7 +69,7 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0014,(void *)0x1e8,(void *)0x60);
   iVar11 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0016,(void *)0x230,(void *)0x60));
   pvVar17 = (void *)0x1b8;
-  puVar20 = &DAT_00000060;
+  puVar20 = (uint8_t *)&DAT_00000060;
   iVar16 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0017,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar13,pvVar14,pvVar17,puVar20);
   iterate_and_remove_list_entry(pvVar13,pvVar15,pvVar17,puVar20);
@@ -86,7 +86,7 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001a,(void *)0x1e8,(void *)0x90);
   iVar11 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001c,(void *)0x230,(void *)0x90));
   pvVar18 = (void *)0x1b8;
-  puVar20 = &DAT_00000090;
+  puVar20 = (uint8_t *)&DAT_00000090;
   iVar16 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001d,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar14,pvVar15,pvVar18,puVar20);
   iterate_and_remove_list_entry(pvVar14,pvVar17,pvVar18,puVar20);

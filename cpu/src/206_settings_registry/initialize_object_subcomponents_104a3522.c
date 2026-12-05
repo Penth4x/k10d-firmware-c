@@ -24,18 +24,17 @@ uint32_t initialize_object_subcomponents_104a3522(int param_1)
   int iVar3;
   uint32_t uVar4;
   uintptr_t sp;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
   iVar1 = (uint32_t)(cls_105b5d3c_new((cls_105b5d3c *)0x0));
   iVar2 = cls_105b5c34_new((cls_105b5c34 *)0x0);
   *(int *)(param_1 + 0x10) = iVar1;
   *(int *)(param_1 + 0x28) = iVar2;
-  uStack_10 = *(uint32_t *)(param_1 + 0x38);
+  auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
   uVar4 = 0;
-  uStack_c = 0x30000;
+  auStack_10[1] = 0x30000;
   iVar3 = (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)
-                    (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].adj + iVar1,&uStack_10);
+                    (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].adj + iVar1,&auStack_10[0]);
   if ((iVar3 != 0) &&
      (iVar3 = (((vtbl_entry*)(*(int *)(iVar2 + 8)))[2].fn)
                         (((vtbl_entry*)(*(int *)(iVar2 + 8)))[2].adj + iVar2,0), iVar3 != 0)) {

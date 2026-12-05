@@ -18,14 +18,13 @@ int compute_delta_and_call_virtuals(uint32_t param_1,int param_2,int param_3)
   uintptr_t sp;
   uint32_t *puStack_34;
   uint8_t auStack_30 [8];
-  uint32_t uStack_28;
-  uint32_t uStack_24;
+  uint32_t auStack_28[2];
   uint8_t auStack_20 [24];
   int iVar5;
   
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].fn)
-            (&uStack_28,((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].adj + param_2);
-  puStack_34 = &uStack_28;
+            (&auStack_28[0],((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].adj + param_2);
+  puStack_34 = &auStack_28[0];
   iVar3 = return_first_word_1045c514(puStack_34);
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].fn)
             (auStack_20,((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].adj + param_2);
@@ -35,7 +34,7 @@ int compute_delta_and_call_virtuals(uint32_t param_1,int param_2,int param_3)
   iVar5 = 8;
   do {
     iVar4 = iVar5 + -4;
-    *(uint32_t *)(auStack_30 + iVar5 + -4) = *(uint32_t *)((int)&uStack_24 + iVar5);
+    *(uint32_t *)(auStack_30 + iVar5 + -4) = *(uint32_t *)((int)&auStack_28[1] + iVar5);
     iVar5 = iVar4;
   } while (iVar4 != 0);
   (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + param_2,auStack_30);

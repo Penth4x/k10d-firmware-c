@@ -19,7 +19,7 @@ void dispatch_virtual_slot_two_103875ae(cls_10559448 *menu_obj, int item_idx)
     int vtable_base;
     short this_adj;
 
-    if ((&menu_obj->field_0x58)[item_idx] == '\0') {
+    if (((uint8_t *)&menu_obj->field_0x58)[item_idx] == '\0') {
         obj_ptr = menu_item_register((int)menu_obj);
         vtable_base = *(int *)(obj_ptr + 0xc);
         this_adj = *(short *)(vtable_base + 8);

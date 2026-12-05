@@ -10,9 +10,9 @@ void set_bitfield_in_table_entry(int param_1,int param_2,int param_3)
 
 {
   param_2 = param_2 * 8;
-  *(byte *)(*(int *)(&DAT_105b6d44/*ROM*/ + param_2) + param_1 + 0x34) =
-       *(byte *)(*(int *)(&DAT_105b6d44/*ROM*/ + param_2) + param_1 + 0x34) &
-       ((&DAT_105b6d48/*ROM*/)[param_2] ^ 0xff) |
-       (byte)(param_3 << ((&DAT_105b6d49/*ROM*/)[param_2] & 0xf)) & (&DAT_105b6d48/*ROM*/)[param_2];
+  *(byte *)(*(int *)((uint8_t *)&DAT_105b6d44/*ROM*/ + param_2) + param_1 + 0x34) =
+       *(byte *)(*(int *)((uint8_t *)&DAT_105b6d44/*ROM*/ + param_2) + param_1 + 0x34) &
+       (((uint8_t *)&DAT_105b6d48/*ROM*/)[param_2] ^ 0xff) |
+       (byte)(param_3 << (((uint8_t *)&DAT_105b6d49/*ROM*/)[param_2] & 0xf)) & ((uint8_t *)&DAT_105b6d48/*ROM*/)[param_2];
   return;
 }

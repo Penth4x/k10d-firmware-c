@@ -22,16 +22,16 @@ uint32_t parse_three_digit_numeric_fields(uint32_t param_1,int param_2,short *pa
   
   *param_3 = 0;
   *param_4 = 0;
-  if (((((&DAT_106220f1)[*(byte *)(param_2 + 0x12)] & 0x20) != 0) &&
-      (((&DAT_106220f1)[*(byte *)(param_2 + 0x13)] & 0x20) != 0)) &&
-     (((&DAT_106220f1)[*(byte *)(param_2 + 0x14)] & 0x20) != 0)) {
+  if ((((((uint8_t *)&DAT_106220f1)[*(byte *)(param_2 + 0x12)] & 0x20) != 0) &&
+      ((((uint8_t *)&DAT_106220f1)[*(byte *)(param_2 + 0x13)] & 0x20) != 0)) &&
+     ((((uint8_t *)&DAT_106220f1)[*(byte *)(param_2 + 0x14)] & 0x20) != 0)) {
     *param_3 = (*(byte *)(param_2 + 0x12) - 0x30) * 100 + (*(byte *)(param_2 + 0x13) - 0x30) * 10 +
                (*(byte *)(param_2 + 0x14) - 0x30);
   }
-  if (((((&DAT_106220f1)[*(byte *)(param_2 + 0x1f)] & 0x20) != 0) &&
-      (((&DAT_106220f1)[*(byte *)(param_2 + 0x20)] & 0x20) != 0)) &&
-     ((((&DAT_106220f1)[*(byte *)(param_2 + 0x21)] & 0x20) != 0 &&
-      (((&DAT_106220f1)[*(byte *)(param_2 + 0x22)] & 0x20) != 0)))) {
+  if ((((((uint8_t *)&DAT_106220f1)[*(byte *)(param_2 + 0x1f)] & 0x20) != 0) &&
+      ((((uint8_t *)&DAT_106220f1)[*(byte *)(param_2 + 0x20)] & 0x20) != 0)) &&
+     (((((uint8_t *)&DAT_106220f1)[*(byte *)(param_2 + 0x21)] & 0x20) != 0 &&
+      ((((uint8_t *)&DAT_106220f1)[*(byte *)(param_2 + 0x22)] & 0x20) != 0)))) {
     *param_4 = (*(byte *)(param_2 + 0x1f) - 0x30) * 1000 + (*(byte *)(param_2 + 0x20) - 0x30) * 100
                + (*(byte *)(param_2 + 0x21) - 0x30) * 10 + (*(byte *)(param_2 + 0x22) - 0x30);
   }

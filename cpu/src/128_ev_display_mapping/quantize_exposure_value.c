@@ -41,16 +41,16 @@ uint quantize_exposure_value(uint32_t ev_num,uint ev_den,uint ev_mode,uint ev_ta
   }
   else {
     ev_table_offset = (ev_mode & 0xffff) * 0x102;
-    if (ev_scaled == *(ushort *)(&DAT_105a46f2/*ROM*/ + ev_table_offset)) {
+    if (ev_scaled == *(ushort *)((uint8_t *)&DAT_105a46f2/*ROM*/ + ev_table_offset)) {
       return 0x10;
     }
-    if (ev_scaled == *(ushort *)(&DAT_105a46fa/*ROM*/ + ev_table_offset)) {
+    if (ev_scaled == *(ushort *)((uint8_t *)&DAT_105a46fa/*ROM*/ + ev_table_offset)) {
       return 0xc;
     }
-    if (ev_scaled == *(ushort *)(&DAT_105a4702/*ROM*/ + ev_table_offset)) {
+    if (ev_scaled == *(ushort *)((uint8_t *)&DAT_105a4702/*ROM*/ + ev_table_offset)) {
       return 8;
     }
-    if (ev_scaled == *(ushort *)(&DAT_105a470a/*ROM*/ + ev_table_offset)) {
+    if (ev_scaled == *(ushort *)((uint8_t *)&DAT_105a470a/*ROM*/ + ev_table_offset)) {
       return 4;
     }
   }

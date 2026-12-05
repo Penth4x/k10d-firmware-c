@@ -19,14 +19,13 @@ void cls_105f9a44_delete(uint32_t *param_1,uint param_2)
 {
   uintptr_t sp;
   uint32_t *puVar1;
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
+  uint32_t auStack_30[2];
   
-  puVar1 = &uStack_30;
+  puVar1 = &auStack_30[0];
   if (param_1 != (uint32_t *)0x0) {
     *param_1 = 0x105f9a44/*ROM*/;
-    uStack_30 = 0;
-    uStack_2c = 0;
+    auStack_30[0] = 0;
+    auStack_30[1] = 0;
     lens_fw_update_teardown();
     param_1[0x402] = (uintptr_t)(&DAT_105f9250/*ROM*/);
     param_1[0x402] = (uintptr_t)(&DAT_105f91c0/*ROM*/);

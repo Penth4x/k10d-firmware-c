@@ -92,9 +92,9 @@ void build_object_hierarchy_103e2096(cls_10596dc4 *param_1,uint32_t param_2,void
   iVar22 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1810029,(void *)0x1b4,(void *)0x5c));
   iVar23 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x181001a,(void *)0x260,(void *)0x60));
   iVar24 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x181001b,(void *)0x260,(void *)0xd8));
-  puVar28 = &DAT_0000005c;
+  puVar28 = (uint8_t *)&DAT_0000005c;
   pvVar25 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x181002a,(void *)0x1b4,(void *)(uint32_t)param_4);
-  puVar27 = &DAT_00000060;
+  puVar27 = (uint8_t *)&DAT_00000060;
   iVar26 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60));
   copy_four_words_to_offset_0xa0(pvVar25,iVar26);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
@@ -139,9 +139,9 @@ void build_object_hierarchy_103e2096(cls_10596dc4 *param_1,uint32_t param_2,void
   iVar22 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1810029,(void *)0x1b4,(void *)0x5c));
   iVar23 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1810026,(void *)0x260,(void *)0x60));
   iVar24 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1810027,(void *)0x260,(void *)0xd8));
-  puVar28 = &DAT_0000005c;
+  puVar28 = (uint8_t *)&DAT_0000005c;
   pvVar20 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x181002b,(void *)0x1b4,(void *)(uint32_t)param_4);
-  puVar27 = &DAT_00000060;
+  puVar27 = (uint8_t *)&DAT_00000060;
   iVar26 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60));
   copy_four_words_to_offset_0xa0(pvVar20,iVar26);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
@@ -190,7 +190,7 @@ void build_object_hierarchy_103e2096(cls_10596dc4 *param_1,uint32_t param_2,void
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x181002f,(void *)0x1e8,(void *)0x90);
   iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1810031,(void *)0x230,(void *)0x90));
   pvVar20 = (void *)0x1b8;
-  puVar27 = &DAT_00000090;
+  puVar27 = (uint8_t *)&DAT_00000090;
   iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1810032,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar17,pvVar18,pvVar20,puVar27);
   iterate_and_remove_list_entry(pvVar17,pvVar19,pvVar20,puVar27);

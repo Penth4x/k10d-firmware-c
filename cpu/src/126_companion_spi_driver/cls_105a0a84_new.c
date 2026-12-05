@@ -38,7 +38,7 @@ int cls_105a0a84_new(cls_105a0a84 *param_1,uint32_t *param_2)
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x34 = param_2[9];
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x38 = param_2[10];
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x3c = param_2[0xc];
-    ((cls_1059e2e0 *)param_1)->field_0x40 = 0x1f;
+    *(uint8_t *)&((cls_1059e2e0 *)param_1)->field_0x40 = 0x1f;
     store_value_if_valid(param_1,param_2[0xb]);
     iVar2 = *(int *)(*(int *)&((cls_1059e2e0 *)param_1)->field5_0x18 + 8);
     (((vtbl_entry*)(iVar2))[3].fn)

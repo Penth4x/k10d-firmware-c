@@ -37,8 +37,7 @@ void format_and_send_message_1048f158(uint16_t *param_1,uint32_t param_2,uint32_
   uint16_t uStack_2e;
   uint16_t uStack_2c;
   uint16_t uStack_2a;
-  uint16_t uStack_28;
-  uint16_t uStack_26;
+  uint16_t auStack_28[2];
   uint32_t auStack_24 [7];
   
   iVar3 = (*(byte *)(param_1 + 0x13) - 1) * 4;
@@ -74,15 +73,15 @@ void format_and_send_message_1048f158(uint16_t *param_1,uint32_t param_2,uint32_
   uStack_34 = param_1[10];
   uStack_32 = param_1[0xb];
   uStack_30 = *(uint8_t *)(param_1 + 0xc);
-  uStack_26 = param_1[0x14];
+  auStack_28[1] = param_1[0x14];
   uStack_2e = param_1[0x15];
   uStack_2c = param_1[0x16];
   uStack_2a = 0;
-  uStack_28 = 3;
+  auStack_28[0] = 3;
   iVar3 = 0x1c;
   do {
     iVar4 = iVar3 + -4;
-    *(uint32_t *)((int)&uStack_28 + iVar3) = *(uint32_t *)((int)apcStack_44 + iVar3);
+    *(uint32_t *)((int)&auStack_28[0] + iVar3) = *(uint32_t *)((int)apcStack_44 + iVar3);
     iVar3 = iVar4;
   } while (iVar4 != 0);
   process_event_queue_entry_103fe55a((uint32_t *)(uVar2),(uint32_t *)(auStack_24));

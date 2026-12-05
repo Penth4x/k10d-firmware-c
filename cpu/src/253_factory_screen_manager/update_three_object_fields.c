@@ -69,7 +69,7 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
     *(uint32_t *)((int)auStack_1c + iVar8) = *(uint32_t *)(iVar7 + param_2);
     iVar8 = iVar7;
   } while (iVar7 != 0);
-  (((vtbl_entry*)(iVar6))[2].fn)(&param_1->field_0x20 + sVar1,puVar4);
+  (((vtbl_entry*)(iVar6))[2].fn)((uint8_t *)&param_1->field_0x20 + sVar1,puVar4);
   free_heap_block_if_flagged_1045bc54(puVar4,2);
   param_1->field_0x9 = 1;
   return;

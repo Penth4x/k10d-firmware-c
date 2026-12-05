@@ -415,7 +415,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   invoke_virtual_then_call_helper_10494188((int)pvVar17,iVar3);
   invoke_virtual_then_call_helper_10494188((int)pvVar17,iVar24);
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30200fc,(void *)0x78,(void *)0xa0);
-  puVar28 = &DAT_00000078;
+  puVar28 = (uint8_t *)&DAT_00000078;
   pvVar20 = (void *)0xa0;
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30200fd,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
   call_helper_and_set_flag_104cf6c8(pvVar19,8);
@@ -427,7 +427,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3020106,(void *)0x20,(void *)0x198);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3020107,(void *)0x80,(void *)0x198);
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3020108,(void *)0x1b8,(void *)0x198);
-  puVar28 = &DAT_00000200;
+  puVar28 = (uint8_t *)&DAT_00000200;
   pvVar21 = (void *)0x198;
   pvVar20 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3020109,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
   iterate_and_remove_list_entry(pvVar1,pvVar2,puVar28,pvVar21);

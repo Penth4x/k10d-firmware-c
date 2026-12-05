@@ -15,6 +15,7 @@
 void write_byte_and_call_helper_100f098c(void)
 
 {
+  DAT_50000106 = 0xa0;
   DAT_50000106 = 0x80;
   set_error_flag_and_halt(10);
   return;

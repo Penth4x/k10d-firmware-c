@@ -24,24 +24,17 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
   uint uVar2;
   uint32_t *puVar3;
   uintptr_t sp;
-  uint32_t uStack_28;
-  uint32_t uStack_24;
-  uint32_t uStack_20;
-  uint32_t uStack_1c;
-  uint32_t uStack_18;
-  uint32_t uStack_14;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_28[8];
   
   iVar1 = menu_item_register((int)param_1->field_0x0);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register((int)param_1->field_0x0);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   if (param_2 == 0x185001c) {
-    uStack_28 = 0x1850012;
-    uStack_24 = 0x1850014;
-    uStack_20 = 0x1850016;
-    uStack_1c = 0x1850018;
+    auStack_28[0] = 0x1850012;
+    auStack_28[1] = 0x1850014;
+    auStack_28[2] = 0x1850016;
+    auStack_28[3] = 0x1850018;
     uVar2 = setting_get(param_1->field_0x8,0x73);
     iVar1 = 0xff;
     if (bRam1059720c == uVar2) {
@@ -56,11 +49,11 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
     if (bRam1059720f == uVar2) {
       iVar1 = 3;
     }
-    puVar3 = &uStack_28;
+    puVar3 = &auStack_28[0];
   }
   else if (param_2 == 0x185001d) {
-    uStack_18 = 0x1850020;
-    uStack_14 = 0x185001f;
+    auStack_28[4] = 0x1850020;
+    auStack_28[5] = 0x185001f;
     uVar2 = setting_get(param_1->field_0x8,0x74);
     iVar1 = 0xff;
     if (bRam10597210 == uVar2) {
@@ -69,14 +62,14 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
     if (bRam10597211 == uVar2) {
       iVar1 = 1;
     }
-    puVar3 = &uStack_18;
+    puVar3 = &auStack_28[4];
   }
   else {
     if (param_2 != 0x1850023) {
       return 0x185000f;
     }
-    uStack_10 = 0x1850026;
-    uStack_c = 0x1850025;
+    auStack_28[6] = 0x1850026;
+    auStack_28[7] = 0x1850025;
     uVar2 = setting_get(param_1->field_0x8,0x75);
     iVar1 = 0xff;
     if (bRam10597212 == uVar2) {
@@ -85,7 +78,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
     if (bRam10597213 == uVar2) {
       iVar1 = 1;
     }
-    puVar3 = &uStack_10;
+    puVar3 = &auStack_28[6];
   }
   return puVar3[iVar1];
 }

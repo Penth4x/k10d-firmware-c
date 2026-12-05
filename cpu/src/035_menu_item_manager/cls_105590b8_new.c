@@ -50,7 +50,7 @@ cls_10559c4c * cls_105590b8_new(cls_105590b8 *obj)
       *(uint16_t *)(&((cls_10559c4c *)obj)->field_0x58 + hw_offset) = 0;
       *(uint8_t *)((int)&((cls_10559c4c *)obj)->field_0x74 + byte_offset + 2) = 0;
       *(uint16_t *)((int)&((cls_10559c4c *)obj)->field_0x3a + hw_offset) = 0;
-      *(uint16_t *)(&((cls_10559c4c *)obj)->field_0x5a + hw_offset) = 0;
+      *(uint16_t *)((uint16_t *)&((cls_10559c4c *)obj)->field_0x5a + hw_offset) = 0;
       *(uint8_t *)((int)&((cls_10559c4c *)obj)->field_0x74 + byte_offset + 3) = 0;
       byte_offset = byte_offset + 4;
       loop_count = loop_count + -1;

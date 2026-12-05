@@ -25,5 +25,5 @@ int read_table_entry_with_offset(uint32_t param_1,int param_2,int param_3)
   else {
     iVar1 = 0xe10;
   }
-  return *(int *)(&DAT_105a8eb0/*ROM*/ + param_2 * 4) + iVar1;
+  return *(int *)((uint8_t *)&DAT_105a8eb0/*ROM*/ + param_2 * 4) + iVar1;
 }

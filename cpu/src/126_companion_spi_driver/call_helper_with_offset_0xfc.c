@@ -16,6 +16,6 @@
 void call_helper_with_offset_0xfc(cls_105a1a84 *param_1)
 
 {
-  heap_free_2(param_1->field_0xfc);
+  heap_free_2((cls_105c0074 *)(param_1->field_0xfc));
   return;
 }

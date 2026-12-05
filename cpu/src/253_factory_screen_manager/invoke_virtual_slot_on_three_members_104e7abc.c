@@ -14,6 +14,6 @@ void invoke_virtual_slot_on_three_members_104e7abc(cls_105c136c *param_1,uint32_
   (((vtbl_entry*)(param_1->field_0x3c))[28].fn)
             ((int)&param_1->field_0x30 + (int)((vtbl_entry*)(param_1->field_0x3c))[28].adj,param_2);
   (((vtbl_entry*)(param_1->field_0x2c))[28].fn)
-            (&param_1->field_0x20 + ((vtbl_entry*)(param_1->field_0x2c))[28].adj,param_2);
+            ((uint8_t *)&param_1->field_0x20 + ((vtbl_entry*)(param_1->field_0x2c))[28].adj,param_2);
   return;
 }

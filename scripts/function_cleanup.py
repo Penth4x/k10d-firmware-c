@@ -35,7 +35,7 @@ import shutil
 
 ROOT      = "/home/memorai/k10d-firmware-c"
 CATALOG   = "/home/memorai/k10d-re/harness2/catalog.sqlite"
-FRDIS     = "/home/memorai/k10d-re/frdis.py"
+FRDIS     = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frdis.py")   # the ONE FR decoder
 FUNCS_H   = os.path.join(ROOT, "cpu/include/funcs.h")
 BESTIARY  = os.path.join(ROOT, "BESTIARY.md")
 FR_PRIMER_MD = os.path.join(ROOT, "docs/FR_ARCHITECTURE.md")   # obscure-ISA reference, injected into the prompt

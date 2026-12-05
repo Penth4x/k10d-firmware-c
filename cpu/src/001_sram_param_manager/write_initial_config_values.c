@@ -14,17 +14,27 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void write_initial_config_values(void)
 
 {
+  ushort uVar1;
+  
+  uVar1 = DAT_50000000;
+  DAT_50000000 = uVar1 | 1;
+  uVar1 = DAT_50000000;
+  DAT_50000000 = uVar1 & 0xff7f;
   DAT_00000488 = 0xf;
   DAT_00000489 = 0xf;
   DAT_0000048a = 0xf;
-  _DAT_50000002 = 0x3fc7;
-  _DAT_50000004 = 0x50;
-  _DAT_50000006 = 0x71d;
-  _DAT_50000000 = _DAT_50000000 & 0xff7e;
+  DAT_50000002 = 0x3fc7;
+  DAT_50000004 = 0x50;
+  DAT_50000006 = 0x471d;
+  uVar1 = DAT_50000006;
+  DAT_50000006 = uVar1 & 0xbfff;
+  uVar1 = DAT_50000000;
+  if ((uVar1 & 1) != 0) {
+    uVar1 = DAT_50000000;
+    DAT_50000000 = uVar1 & 0xfffe;
+  }
   return;
 }

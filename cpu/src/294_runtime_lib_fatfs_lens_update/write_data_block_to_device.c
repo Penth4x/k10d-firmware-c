@@ -59,9 +59,7 @@ int write_data_block_to_device(char *param_1,uint param_2)
   byte bStack_c5;
   uint8_t auStack_b0 [4];
   int iStack_ac;
-  int iStack_84;
-  int iStack_80;
-  int iStack_7c;
+  int auStack_84[3];
   ushort uStack_76;
   short sStack_72;
   short sStack_6e;
@@ -171,9 +169,9 @@ int write_data_block_to_device(char *param_1,uint param_2)
         }
         else {
           uStack_d4 = param_2;
-          call_single_helper_1047f97e((uint32_t)(&iStack_84));
-          uStack_ce = (ushort)(iStack_84 / 2) | (ushort)(iStack_80 << 5) |
-                      (ushort)(iStack_7c << 0xb);
+          call_single_helper_1047f97e((uint32_t)(&auStack_84[0]));
+          uStack_ce = (ushort)(auStack_84[0] / 2) | (ushort)(auStack_84[1] << 5) |
+                      (ushort)(auStack_84[2] << 0xb);
           uStack_d0 = (sStack_72 + 1) * 0x20 | uStack_76 | (sStack_6e + -0x50) * 0x200;
           if (param_2 == 0) {
             _cfg_2c.uStack_24 = uStack_d8;

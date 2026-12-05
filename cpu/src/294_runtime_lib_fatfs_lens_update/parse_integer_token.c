@@ -17,7 +17,7 @@ uint parse_integer_token(uint32_t *param_1,uint param_2,uint *param_3)
   uint uStack_24;
   
   pbVar5 = (byte *)*param_1;
-  while (((&DAT_106220f1)[*pbVar5] & 4) != 0) {
+  while ((((uint8_t *)&DAT_106220f1)[*pbVar5] & 4) != 0) {
     pbVar5 = pbVar5 + 1;
   }
   uStack_24 = 0;
@@ -49,10 +49,10 @@ LAB_10546868:
   uVar2 = 0;
   *param_1 = (uintptr_t)(pbVar5);
   uVar4 = 0;
-  while (((&DAT_106220f1)[*pbVar5] & 0xe0) != 0) {
-    if (((&DAT_106220f1)[*pbVar5] & 0x20) == 0) {
+  while ((((uint8_t *)&DAT_106220f1)[*pbVar5] & 0xe0) != 0) {
+    if ((((uint8_t *)&DAT_106220f1)[*pbVar5] & 0x20) == 0) {
       iVar3 = 0x57;
-      if (((&DAT_106220f1)[*pbVar5] & 0x40) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*pbVar5] & 0x40) == 0) {
         iVar3 = 0x37;
       }
     }

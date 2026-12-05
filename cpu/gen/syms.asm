@@ -50183,26 +50183,6 @@ _FUN_10488cc4	.EQU	0x10488cc4
 _FUN_1048c036	.EQU	0x1048c036
 	.GLOBAL	_FUN_10490e46
 _FUN_10490e46	.EQU	0x10490e46
-	.GLOBAL	_isr_vec25_periph
-_isr_vec25_periph	.EQU	0x10490fae
-	.GLOBAL	_isr_vec26_periph
-_isr_vec26_periph	.EQU	0x10490fd6
-	.GLOBAL	_isr_vec30_periph
-_isr_vec30_periph	.EQU	0x10491076
-	.GLOBAL	_isr_vec32_periph
-_isr_vec32_periph	.EQU	0x104910c6
-	.GLOBAL	_isr_vec34_dma0
-_isr_vec34_dma0	.EQU	0x10491116
-	.GLOBAL	_isr_stub_vec43_freerun
-_isr_stub_vec43_freerun	.EQU	0x1049127e
-	.GLOBAL	_isr_vec44_dmalast
-_isr_vec44_dmalast	.EQU	0x104912a6
-	.GLOBAL	_isr_stub_vec48_basetimer2
-_isr_stub_vec48_basetimer2	.EQU	0x104912ce
-	.GLOBAL	_isr_stub_vec49_basetimer3
-_isr_stub_vec49_basetimer3	.EQU	0x104912f6
-	.GLOBAL	_isr_stub_vec50_basetimer45
-_isr_stub_vec50_basetimer45	.EQU	0x1049131e
 	.GLOBAL	_FUN_1049140e
 _FUN_1049140e	.EQU	0x1049140e
 	.GLOBAL	_FUN_104bbc80

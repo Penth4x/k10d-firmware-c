@@ -56,9 +56,7 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
   uint32_t uStack_50;
   void *pvStack_4c;
   uint32_t uStack_48;
-  int iStack_44;
-  int iStack_40;
-  int iStack_3c;
+  int auStack_44[3];
   ushort uStack_36;
   short sStack_32;
   short sStack_2e;
@@ -135,9 +133,9 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                     uStack_8d = (uint8_t)in_stack_00000012;
                     iStack_9c = 0;
                     uStack_a0 = 0;
-                    call_single_helper_1047f97e((uint32_t)(&iStack_44));
-                    uStack_96 = (ushort)(iStack_44 / 2) | (ushort)(iStack_40 << 5) |
-                                (ushort)(iStack_3c << 0xb);
+                    call_single_helper_1047f97e((uint32_t)(&auStack_44[0]));
+                    uStack_96 = (ushort)(auStack_44[0] / 2) | (ushort)(auStack_44[1] << 5) |
+                                (ushort)(auStack_44[2] << 0xb);
                     uStack_98 = (sStack_32 + 1) * 0x20 | uStack_36 | (sStack_2e + -0x50) * 0x200;
                     uStack_94 = uStack_98;
                     uStack_92 = uStack_96;

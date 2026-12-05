@@ -19,8 +19,7 @@ void compute_exposure_time_value(int param_1,int param_2)
   uintptr_t sp;
   int *piVar8;
   uint8_t auStack_34 [12];
-  ushort uStack_c;
-  ushort uStack_a;
+  ushort auStack_c[2];
   
   piVar8 = (int *)auStack_34;
   uVar6 = 0;
@@ -37,8 +36,8 @@ void compute_exposure_time_value(int param_1,int param_2)
     uVar6 = 0x22b;
   }
   else {
-    uStack_c = 0;
-    uStack_a = 0;
+    auStack_c[0] = 0;
+    auStack_c[1] = 0;
     uVar1 = *(uint32_t *)(param_1 + 0x50);
     iVar7 = **(int **)(param_1 + 0x14);
     uVar2 = (((vtbl_entry*)(iVar7))[2].fn)
@@ -48,13 +47,13 @@ void compute_exposure_time_value(int param_1,int param_2)
     uVar4 = (((vtbl_entry*)(iVar7))[2].fn)
                       ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar7))[2].adj,5);
     iVar7 = *(int *)(param_1 + 0x1c);
-    *piVar8 = (int)&uStack_c;
-    piVar8[1] = (int)&uStack_a;
+    *piVar8 = (int)&auStack_c[0];
+    piVar8[1] = (int)&auStack_c[1];
     piVar8[2] = iVar7;
     validate_and_lookup_pair(uVar1,uVar2 & 0xff,uVar3,uVar4 & 0xff,(uint16_t *)*piVar8,(uint16_t *)piVar8[1]
                  ,(int *)piVar8[2]);
-    if (uStack_a != 0) {
-      uVar6 = (int)((uint)uStack_c * 100000) / (int)(uint)uStack_a;
+    if (auStack_c[1] != 0) {
+      uVar6 = (int)((uint)auStack_c[0] * 100000) / (int)(uint)auStack_c[1];
     }
   }
   write_to_dynamic_array(param_2,0,uVar6);

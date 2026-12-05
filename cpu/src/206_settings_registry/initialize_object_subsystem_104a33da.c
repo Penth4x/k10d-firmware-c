@@ -25,17 +25,16 @@ uint32_t initialize_object_subsystem_104a33da(int param_1)
   int iVar4;
   uint32_t uVar5;
   uintptr_t sp;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
   iVar1 = (uint32_t)(cls_105b5bd0_new((cls_105b5bd0 *)0x0));
   iVar2 = cls_105b5b6c_new((cls_105b5b6c *)0x0);
   uVar3 = (uint32_t)(cls_105b609c_new((cls_105b609c *)0x0));
-  uStack_10 = *(uint32_t *)(param_1 + 0x38);
+  auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
   uVar5 = 0;
-  uStack_c = 0x30000;
+  auStack_10[1] = 0x30000;
   iVar4 = (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)
-                    (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].adj + iVar1,&uStack_10);
+                    (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].adj + iVar1,&auStack_10[0]);
   if (iVar4 != 0) {
     *(uint32_t *)(iVar2 + 0x140) = uVar3;
     iVar4 = (((vtbl_entry*)(*(int *)(iVar2 + 8)))[2].fn)

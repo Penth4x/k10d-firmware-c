@@ -11,11 +11,10 @@ uint32_t send_two_byte_payload(int *param_1,void *param_2,uint8_t param_3,uint8_
 {
   uint32_t uVar1;
   uintptr_t sp;
-  uint8_t uStack_a;
-  uint8_t uStack_9;
+  uint8_t auStack_a[2];
   
-  uStack_a = param_3;
-  uStack_9 = param_4;
-  uVar1 = cpucom_send_transaction(param_1,(int)param_2,1,&uStack_a,0);
+  auStack_a[0] = param_3;
+  auStack_a[1] = param_4;
+  uVar1 = cpucom_send_transaction(param_1,(int)param_2,1,&auStack_a[0],0);
   return uVar1;
 }

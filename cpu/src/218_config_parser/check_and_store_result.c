@@ -22,20 +22,19 @@ uint32_t check_and_store_result(uint32_t *param_1,byte *param_2)
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  uint uStack_10;
-  uint uStack_c;
+  uint auStack_10[2];
   
-  uStack_10 = 0;
-  uStack_c = 0;
-  iVar1 = parse_line_terminated_record((int)param_1,param_2,&uStack_10,&uStack_c);
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
+  iVar1 = parse_line_terminated_record((int)param_1,param_2,&auStack_10[0],&auStack_10[1]);
   uVar2 = 0;
   if (iVar1 != 0) {
     iVar1 = evaluate_comparison_expression(param_1,param_2,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     *(char *)(param_1 + 0x85) = (char)iVar1;
     if (iVar1 == 1) {
-      uStack_c = uStack_10;
+      auStack_10[1] = auStack_10[0];
     }
-    param_1[0x78] = uStack_c;
+    param_1[0x78] = auStack_10[1];
     uVar2 = 1;
   }
   return uVar2;

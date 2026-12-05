@@ -13,10 +13,10 @@ uint32_t get_setting_by_index(int param_1,int param_2)
   int iVar2;
   
   if ((*(ushort *)(param_1 + 0xc) & 1) == 1) {
-    iVar2 = *(int *)(&DAT_1059559c/*ROM*/ + param_2 * 4);
+    iVar2 = *(int *)((uint8_t *)&DAT_1059559c/*ROM*/ + param_2 * 4);
   }
   else {
-    iVar2 = *(int *)(&DAT_10595458/*ROM*/ + param_2 * 4);
+    iVar2 = *(int *)((uint8_t *)&DAT_10595458/*ROM*/ + param_2 * 4);
   }
   uVar1 = setting_get(*(int *)(param_1 + 8),iVar2);
   return uVar1;

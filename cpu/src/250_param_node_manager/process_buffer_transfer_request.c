@@ -18,8 +18,7 @@ int process_buffer_transfer_request(cls_105bc4d8 *param_1)
   int iVar7;
   uintptr_t sp;
   bool bVar8;
-  int iStack_10;
-  int iStack_c;
+  int auStack_10[2];
   
   iVar5 = 1;
   uVar1 = *(uint *)param_1->field_0x38;
@@ -44,16 +43,16 @@ int process_buffer_transfer_request(cls_105bc4d8 *param_1)
     }
     else {
       if (iVar2 == 2) {
-        iStack_10 = 0;
-        iStack_c = 0;
-        iVar5 = indirect_call_via_table(param_1->field_0x34,&iStack_c,&iStack_10,param_1->field_0x28);
-        iStack_c = iStack_c + param_1->field_0x50;
+        auStack_10[0] = 0;
+        auStack_10[1] = 0;
+        iVar5 = indirect_call_via_table(param_1->field_0x34,&auStack_10[1],&auStack_10[0],param_1->field_0x28);
+        auStack_10[1] = auStack_10[1] + param_1->field_0x50;
         iVar4 = *(int *)(param_1->field_0x38 + 8);
         iVar7 = param_1->field_0x58;
         iVar2 = iVar6;
-        while (iVar6 = iStack_10, iVar2 != 0) {
+        while (iVar6 = auStack_10[0], iVar2 != 0) {
           iVar2 = iVar2 + -1;
-          *(uint8_t *)(iVar2 + iVar4 + iVar7) = *(uint8_t *)(iVar2 + iStack_c);
+          *(uint8_t *)(iVar2 + iVar4 + iVar7) = *(uint8_t *)(iVar2 + auStack_10[1]);
         }
       }
       bVar8 = iVar5 == 0;

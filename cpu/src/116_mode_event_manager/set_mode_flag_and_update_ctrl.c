@@ -30,7 +30,7 @@ int set_mode_flag_and_update_ctrl(int param_1,int param_2,int param_3,uint32_t p
   uint32_t uStack_c;
   
   iStack_48 = 0;
-  iVar1 = mode_ctrl_lock(param_1,0);
+  iVar1 = mode_ctrl_lock((cls_1059f088 *)(param_1),0);
   if (iVar1 == 0) {
     return 0;
   }

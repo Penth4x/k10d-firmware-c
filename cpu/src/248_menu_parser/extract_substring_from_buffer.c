@@ -23,18 +23,17 @@ uint32_t extract_substring_from_buffer(int *param_1,int *param_2)
   uint32_t uVar1;
   int iVar2;
   uintptr_t sp;
-  int iStack_10;
-  int iStack_c;
+  int auStack_10[2];
   
   if (*(char *)(param_1 + 4) == '\0') {
     zero_struct_seven_words(param_2);
-    iStack_10 = 0;
-    iStack_c = 0;
-    iVar2 = search_byte_in_buffer(param_1,0x3c,&iStack_10);
-    if (((iVar2 != 0) && (iVar2 = search_byte_in_buffer(param_1,0x3e,&iStack_c), iVar2 != 0)) &&
-       (2 < iStack_c - iStack_10)) {
-      *param_2 = *param_1 + iStack_10 + 1;
-      param_2[1] = iStack_c - iStack_10;
+    auStack_10[0] = 0;
+    auStack_10[1] = 0;
+    iVar2 = search_byte_in_buffer(param_1,0x3c,&auStack_10[0]);
+    if (((iVar2 != 0) && (iVar2 = search_byte_in_buffer(param_1,0x3e,&auStack_10[1]), iVar2 != 0)) &&
+       (2 < auStack_10[1] - auStack_10[0])) {
+      *param_2 = *param_1 + auStack_10[0] + 1;
+      param_2[1] = auStack_10[1] - auStack_10[0];
       drain_byte_queue(param_2);
       iVar2 = trim_buffer_by_byte_value(param_2,0x2f,0);
       if (iVar2 != 0) {

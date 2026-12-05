@@ -48,10 +48,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   cls_105a6cfc acStack_98 [19];
   cls_105a6d8c acStack_4c [7];
   cls_105a6ef4 acStack_30 [8];
-  ushort uStack_10;
-  ushort uStack_e;
-  ushort uStack_c;
-  ushort uStack_a;
+  ushort auStack_10[4];
   
   piVar21 = (int *)local_110;
   uVar8 = get_or_init_heap_block();
@@ -73,16 +70,16 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
     uVar11 = 0xb4;
   }
   else {
-    uStack_c = 0;
-    uStack_a = 0;
+    auStack_10[2] = 0;
+    auStack_10[3] = 0;
     uVar11 = extract_bitfield_from_byte_array(acStack_ac,0);
-    *piVar21 = (int)&uStack_c;
-    piVar21[1] = (int)&uStack_a;
+    *piVar21 = (int)&auStack_10[2];
+    piVar21[1] = (int)&auStack_10[3];
     piVar21[2] = (int)acStack_30;
     validate_and_lookup_pair(uVar8,uVar11 & 0xff,uVar9,uVar10,(uint16_t *)*piVar21,(uint16_t *)piVar21[1],
                  (int *)piVar21[2]);
-    *param_2 = (uint)uStack_c;
-    uVar11 = (uint)uStack_a;
+    *param_2 = (uint)auStack_10[2];
+    uVar11 = (uint)auStack_10[3];
   }
   param_2[1] = uVar11;
   uVar11 = extract_bitfield_from_byte_array(acStack_ac,1);
@@ -111,15 +108,15 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   uVar11 = map_code_to_value(uVar8,uVar11 & 0xff);
   param_2[6] = uVar11;
   param_2[7] = 10;
-  uStack_10 = 0;
-  uStack_e = 0;
-  *piVar21 = (int)&uStack_10;
-  piVar21[1] = (int)&uStack_e;
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
+  *piVar21 = (int)&auStack_10[0];
+  piVar21[1] = (int)&auStack_10[1];
   piVar21[2] = (int)acStack_30;
   validate_and_lookup_pair(uVar8,uVar10,uVar9,uVar10,(uint16_t *)*piVar21,(uint16_t *)piVar21[1],
                (int *)piVar21[2]);
-  param_2[8] = (uint)uStack_10;
-  param_2[9] = (uint)uStack_e;
+  param_2[8] = (uint)auStack_10[0];
+  param_2[9] = (uint)auStack_10[1];
   uVar10 = extract_field_from_struct_1045ff0e(acStack_4c,0x29);
   uVar11 = extract_bitfield_from_byte_array(acStack_ac,2);
   iVar13 = extract_field_from_struct_1045ff0e(acStack_4c,0);

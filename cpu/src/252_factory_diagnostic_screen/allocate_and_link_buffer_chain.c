@@ -45,7 +45,7 @@ uint32_t allocate_and_link_buffer_chain(int param_1)
       *(int *)(iVar7 + iVar5) = iVar1 + iVar6;
       if (uVar4 < 6) {
                     /* WARNING: Could not recover jumptable at 0x104e57cc. Too many branches */
-        uVar2 = (**(code **)(&switchD_104e57cc__switchdataD_105c0a58 + uVar4 * 4))();
+        uVar2 = (**(code **)((uint8_t *)&switchD_104e57cc__switchdataD_105c0a58 + uVar4 * 4))();
         return uVar2;
       }
       copy_string_to_struct_offset(iVar1 + iVar6,0);
@@ -53,7 +53,7 @@ uint32_t allocate_and_link_buffer_chain(int param_1)
       *(int *)(iVar7 + iVar5 + 4) = iVar3;
       if (uVar4 + 1 < 6) {
                     /* WARNING: Could not recover jumptable at 0x104e5826. Too many branches */
-        uVar2 = (**(code **)(&switchD_104e5826__switchdataD_105c0a70 + (uVar4 + 1) * 4))();
+        uVar2 = (**(code **)((uint8_t *)&switchD_104e5826__switchdataD_105c0a70 + (uVar4 + 1) * 4))();
         return uVar2;
       }
       copy_string_to_struct_offset(iVar3,0);
@@ -61,7 +61,7 @@ uint32_t allocate_and_link_buffer_chain(int param_1)
       *(int *)(iVar7 + iVar5 + 8) = iVar3;
       if (uVar4 + 2 < 6) {
                     /* WARNING: Could not recover jumptable at 0x104e587c. Too many branches */
-        uVar2 = (**(code **)(&switchD_104e587c__switchdataD_105c0a88 + (uVar4 + 2) * 4))();
+        uVar2 = (**(code **)((uint8_t *)&switchD_104e587c__switchdataD_105c0a88 + (uVar4 + 2) * 4))();
         return uVar2;
       }
       copy_string_to_struct_offset(iVar3,0);

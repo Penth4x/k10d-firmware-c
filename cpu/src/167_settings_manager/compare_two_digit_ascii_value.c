@@ -12,7 +12,7 @@ uint32_t compare_two_digit_ascii_value(uint32_t param_1,byte *param_2,uint param
   uint32_t uVar1;
   
   uVar1 = 0;
-  if (((((&DAT_106220f1)[*param_2] & 0x20) != 0) && (((&DAT_106220f1)[param_2[1]] & 0x20) != 0)) &&
+  if ((((((uint8_t *)&DAT_106220f1)[*param_2] & 0x20) != 0) && ((((uint8_t *)&DAT_106220f1)[param_2[1]] & 0x20) != 0)) &&
      (uVar1 = 1, ((*param_2 - 0x30) * 10 + (param_2[1] - 0x30) & 0xffff) != param_3)) {
     uVar1 = 0;
   }

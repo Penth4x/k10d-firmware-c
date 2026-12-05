@@ -16,9 +16,18 @@
 void uart_init(void)
 
 {
+  uint8_t uVar1;
+  byte bVar2;
+  
+  uVar1 = DAT_00000061;
+  uRam00000062 = 0;
   uRam00000064 = 0x10;
-  uRam00000066 = 0;
-  uRam00000067 = 0x83;
+  bRam00000066 = 0;
+  uRam00000067 = 0;
+  bVar2 = uRam00000067;
+  uRam00000067 = bVar2 | 0x80;
+  bVar2 = uRam00000067;
+  uRam00000067 = bVar2 | 3;
   uRam00000063 = 0x30;
   uRam00000062 = 0x13;
   DAT_00000060 = 0;

@@ -36,8 +36,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
   uint8_t uStack_58;
   uint32_t uStack_54;
   cls_105a8a1c acStack_50 [16];
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
   mode_ctrl_lock((void *)param_1,0);
   copy_sr_debug_flags_to_struct(*(void **)((int)param_1 + 0x30));
@@ -88,13 +87,13 @@ uint32_t process_mode_transition_sequence(void *param_1)
     refresh_settings_and_propagate_mode(*(uint32_t *)((int)param_1 + 0x30),0, __frv_reg_unset(6));
     if (bVar5 == false) {
       write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
-      uStack_c = 0;
-      iVar2 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&uStack_c);
+      auStack_10[1] = 0;
+      iVar2 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&auStack_10[1]);
       if (iVar2 == 0) {
         init_and_set_value_10434d94(*(uint32_t *)((int)param_1 + 0x30),&cStack_84,2);
       }
       else {
-        write_field_at_offset_four_104330a0(&cStack_84,uStack_c);
+        write_field_at_offset_four_104330a0(&cStack_84,auStack_10[1]);
         send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&cStack_84,0);
       }
       write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&cStack_84,1);
@@ -144,14 +143,14 @@ uint32_t process_mode_transition_sequence(void *param_1)
                                ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,
                                 0xc), iVar3 != 0 ||
             (iVar3 = (*(code *)&read_byte_at_offset_0x14)(*(uint32_t *)((int)param_1 + 0x30)), iVar3 != 0)))) {
-          uStack_10 = 0;
+          auStack_10[0] = 0;
           write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
           iVar3 = (*(code *)0x10433cfa/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30));
           if ((iVar3 == 0) ||
              (iVar3 = get_value_if_flag_set_1042fdbe(*(uint32_t *)((int)param_1 + 0x38)), iVar3 == 0)) {
-            iVar3 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&uStack_10);
+            iVar3 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&auStack_10[0]);
             if (iVar3 != 0) {
-              write_field_at_offset_four_104330a0(&cStack_84,uStack_10);
+              write_field_at_offset_four_104330a0(&cStack_84,auStack_10[0]);
               send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&cStack_84,0);
             }
           }

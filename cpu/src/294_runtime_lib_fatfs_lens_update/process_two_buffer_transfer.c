@@ -68,9 +68,7 @@ int process_two_buffer_transfer(char *param_1)
   uint32_t uStack_6c;
   uint8_t auStack_68 [4];
   uint8_t auStack_64 [12];
-  int iStack_58;
-  int iStack_54;
-  int iStack_50;
+  int auStack_58[3];
   ushort uStack_4a;
   short sStack_46;
   short sStack_42;
@@ -198,8 +196,8 @@ LAB_10540b8c:
       bStack_6d = bStack_a1;
       uStack_78 = uStack_ac;
       uStack_76 = uStack_aa;
-      call_single_helper_1047f97e((uint32_t)(&iStack_58));
-      uStack_72 = (ushort)(iStack_58 / 2) | (ushort)(iStack_54 << 5) | (ushort)(iStack_50 << 0xb);
+      call_single_helper_1047f97e((uint32_t)(&auStack_58[0]));
+      uStack_72 = (ushort)(auStack_58[0] / 2) | (ushort)(auStack_58[1] << 5) | (ushort)(auStack_58[2] << 0xb);
       uStack_74 = (sStack_46 + 1) * 0x20 | uStack_4a | (sStack_42 + -0x50) * 0x200;
       uStack_6e = uStack_a2;
       uStack_7c = uStack_b0;

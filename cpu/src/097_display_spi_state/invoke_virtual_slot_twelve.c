@@ -22,6 +22,6 @@ void invoke_virtual_slot_twelve(cls_1059be70 *param_1)
   invoke_fourteen_helpers_on_subobject(param_1);
   release_subobject_triplets(param_1);
   (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-            (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
+            ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
   return;
 }

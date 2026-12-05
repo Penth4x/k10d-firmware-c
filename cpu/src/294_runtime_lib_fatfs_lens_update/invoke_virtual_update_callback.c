@@ -20,12 +20,11 @@ void invoke_virtual_update_callback(int param_1)
 {
   int iVar1;
   uintptr_t sp;
-  uint32_t uStack_18;
-  uint32_t uStack_14;
+  uint32_t auStack_18[2];
   
-  copy_sysparam_record(&uStack_18,*(uint32_t **)(param_1 + 0x10));
+  copy_sysparam_record(&auStack_18[0],*(uint32_t **)(param_1 + 0x10));
   iVar1 = **(int **)(param_1 + 0xc);
   (((vtbl_entry*)(iVar1))[1].fn)
-            ((int)*(int **)(param_1 + 0xc) + (int)*(short *)(iVar1 + 8),uStack_18,uStack_14,0);
+            ((int)*(int **)(param_1 + 0xc) + (int)*(short *)(iVar1 + 8),auStack_18[0],auStack_18[1],0);
   return;
 }

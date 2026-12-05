@@ -21,12 +21,11 @@ int compute_two_byte_result(int *param_1,ushort *param_2)
   int iVar1;
   ushort uVar2;
   uintptr_t sp;
-  byte bStack_a;
-  byte bStack_9;
+  byte auStack_a[2];
   
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x3d,(void *)0x0,(int)&bStack_a);
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x3d,(void *)0x0,(int)&auStack_a[0]);
   if (iVar1 != 0) {
-    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)bStack_9,(ushort)bStack_a);
+    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)auStack_a[1],(ushort)auStack_a[0]);
     *param_2 = uVar2;
   }
   return iVar1;

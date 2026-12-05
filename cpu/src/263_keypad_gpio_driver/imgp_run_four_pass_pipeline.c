@@ -55,10 +55,7 @@ void imgp_run_four_pass_pipeline(int param_1,int param_2)
   int iVar4;
   uint32_t *puVar5;
   uintptr_t sp;
-  uint16_t uStack_54;
-  uint16_t uStack_52;
-  uint16_t uStack_50;
-  uint16_t uStack_4e;
+  uint16_t auStack_54[4];
   uVar1 = *(uint32_t *)(param_2 + 0x10);
   iVar2 = *(int *)(param_2 + 0x14);
   uVar3 = *(uint32_t *)(param_2 + 0x18);
@@ -84,11 +81,11 @@ void imgp_run_four_pass_pipeline(int param_1,int param_2)
   _cfg_4c.uStack_30 = *(uint32_t *)(param_2 + 0x1c);
   _cfg_4c.uStack_18 = 0xfff;
   _cfg_4c.uStack_16 = 0xfff;
-  uStack_54 = 8;
-  uStack_52 = 7;
-  uStack_50 = 7;
-  uStack_4e = 7;
-  _cfg_4c.puStack_10 = &uStack_54;
+  auStack_54[0] = 8;
+  auStack_54[1] = 7;
+  auStack_54[2] = 7;
+  auStack_54[3] = 7;
+  _cfg_4c.puStack_10 = &auStack_54[0];
   puVar5 = (uint32_t *)(param_1 + 0x2c);
   _cfg_4c.iStack_3c = uVar1;
   _cfg_4c.iStack_34 = iVar2 + 0x40;

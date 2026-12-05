@@ -15,11 +15,11 @@ void invoke_virtual_slot_on_three_objects_1036e8fe(cls_10557f3c *obj)
 
   /* Slot 2: vtable at obj+0x58, entry[9] */
   (((vtbl_entry *)(*(int *)&obj->field_0x58))[9].fn)
-      (&obj->field_0x58 + ((vtbl_entry *)(*(int *)&obj->field_0x58))[9].adj);
+      ((uint8_t *)&obj->field_0x58 + ((vtbl_entry *)(*(int *)&obj->field_0x58))[9].adj);
 
   /* Slot 3: vtable at obj+0x80, entry[9] */
   (((vtbl_entry *)(*(int *)&obj->field_0x80))[9].fn)
-      (&obj->field_0x80 + ((vtbl_entry *)(*(int *)&obj->field_0x80))[9].adj);
+      ((uint8_t *)&obj->field_0x80 + ((vtbl_entry *)(*(int *)&obj->field_0x80))[9].adj);
 
   return;
 }

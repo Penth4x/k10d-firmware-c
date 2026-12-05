@@ -18,12 +18,10 @@ void call_helper_with_object_and_field_1045b75a(int *param_1)
 
 {
   uintptr_t sp;
-  uint32_t uStack_14;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_14[3];
   
-  uStack_14 = *(uint32_t *)(*param_1 + 4);
-  uStack_c = uStack_14;
-  unlink_and_copy_pointer(&uStack_10,param_1,&uStack_14);
+  auStack_14[0] = *(uint32_t *)(*param_1 + 4);
+  auStack_14[2] = auStack_14[0];
+  unlink_and_copy_pointer(&auStack_14[1],param_1,&auStack_14[0]);
   return;
 }

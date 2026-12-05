@@ -21,7 +21,7 @@ uint32_t set_object_flags_and_call_virtual(cls_105b71d4 *param_1)
 {
   *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 | 0x20;
   (((vtbl_entry*)(param_1->field_0x4))[3].fn)
-            (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[3].adj,0);
+            ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[3].adj,0);
   invoke_virtual_on_two_object_lists((int)param_1,0);
   *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 | 0x4000;
   param_1->field_0x18 = 0;

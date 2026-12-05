@@ -37,17 +37,15 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
   bool bVar21;
   bool bVar22;
   uint8_t local_64 [12];
-  int iStack_1c;
-  int iStack_18;
-  int iStack_14;
+  int auStack_1c[3];
   uint16_t uStack_10;
   uint8_t uStack_9;
   
   piVar20 = (int *)local_64;
   invoke_virtual_slot2_on_four_objects_105294d2(param_1);
-  iStack_1c = 0;
-  iStack_18 = 0;
-  iStack_14 = 0;
+  auStack_1c[0] = 0;
+  auStack_1c[1] = 0;
+  auStack_1c[2] = 0;
   uStack_10 = 0;
   bVar21 = false;
   bVar22 = false;
@@ -134,18 +132,18 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
     *(uint32_t *)(param_1 + 0xb68) = 0;
     *(uint32_t *)(param_1 + 0xdbc) = 0;
   }
-  accumulate_three_virtual_offsets(param_1,&iStack_1c,param_1 + 8);
-  accumulate_three_virtual_offsets(param_1,&iStack_1c,param_1 + 0x704);
-  accumulate_three_virtual_offsets(param_1,&iStack_1c,param_1 + 0x958);
-  accumulate_three_virtual_offsets(param_1,&iStack_1c,param_1 + 0xbac);
-  accumulate_three_virtual_offsets(param_1,&iStack_1c,param_1 + 0x25c);
-  accumulate_three_virtual_offsets(param_1,&iStack_1c,param_1 + 0x4b0);
-  accumulate_three_virtual_offsets(param_1,&iStack_1c,param_1 + 0xe00);
-  uVar15 = (uint)(_DAT_105f9784/*ROM*/ * iStack_1c + _DAT_105f9788/*ROM*/ * iStack_18 + _DAT_105f978c/*ROM*/ * iStack_14)
+  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 8);
+  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x704);
+  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x958);
+  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0xbac);
+  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x25c);
+  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x4b0);
+  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0xe00);
+  uVar15 = (uint)(_DAT_105f9784/*ROM*/ * auStack_1c[0] + _DAT_105f9788/*ROM*/ * auStack_1c[1] + _DAT_105f978c/*ROM*/ * auStack_1c[2])
            >> 8;
-  uVar7 = (uint)(_DAT_105f9790/*ROM*/ * iStack_1c + _DAT_105f9794/*ROM*/ * iStack_18 + _DAT_105f9798/*ROM*/ * iStack_14)
+  uVar7 = (uint)(_DAT_105f9790/*ROM*/ * auStack_1c[0] + _DAT_105f9794/*ROM*/ * auStack_1c[1] + _DAT_105f9798/*ROM*/ * auStack_1c[2])
           >> 8;
-  uVar13 = (uint)(_DAT_105f979c/*ROM*/ * iStack_1c + _DAT_105f97a0/*ROM*/ * iStack_18 + _DAT_105f97a4/*ROM*/ * iStack_14)
+  uVar13 = (uint)(_DAT_105f979c/*ROM*/ * auStack_1c[0] + _DAT_105f97a0/*ROM*/ * auStack_1c[1] + _DAT_105f97a4/*ROM*/ * auStack_1c[2])
            >> 8;
   if (((uVar15 == 0) || (uVar7 == 0)) || (uVar13 == 0)) {
     *(uint16_t *)((int)param_3 + 8) = *(uint16_t *)(param_2 + 6);
@@ -167,7 +165,7 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
     iVar14 = _DAT_105f9778/*ROM*/ * uVar15 + _DAT_105f977c/*ROM*/ * 0x100 + _DAT_105f9780/*ROM*/ * uVar7;
     uVar8 = (uint16_t)
             *(uint32_t *)
-             (&DAT_105f99a8/*ROM*/ +
+             ((uint8_t *)&DAT_105f99a8/*ROM*/ +
              (uint)*(byte *)(*(int *)(param_1 + 0x3118) +
                             (((int)(((uint)(iVar16 >> 0xb) >> 0x14) + iVar16) >> 0xc) * 0x36) /
                             iVar9 + ((((int)(((uint)(iVar14 >> 0xb) >> 0x14) + iVar14) >> 0xc) *

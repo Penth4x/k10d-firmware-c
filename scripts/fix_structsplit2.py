@@ -14,7 +14,8 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S='/home/memorai/k10d-re/softune'; INC=['-I','Z:\\home\\memorai\\k10d-firmware-c\\cpu\\include']
 STRUCT=re.compile(r'(struct\s*\{\n)(.*?)(\n\s*\}\s*(_cfg_\w+)\s*;)',re.S)
 FIELD=re.compile(r'^\s*[\w ]+\s+((?:pp?u?|u|i|c)Stack_([0-9a-f]+))\s*;\s*$',re.M)
-DECL=re.compile(r'^(\s+)([\w ]+?\*?\*?)\s+((?:pp?u?|u|i|c)Stack_([0-9a-f]+))\s*;\s*$',re.M)
+# type and name separated by whitespace and/or the pointer stars: `uint32_t uStack_10;`, `void **ppuStack_c;`
+DECL=re.compile(r'^(\s+)([\w ]*?\w(?:\s+|\s*\*+\s*))((?:pp?u?|u|i|c)Stack_([0-9a-f]+))\s*;\s*$',re.M)
 def fcc_ok(p):
     r=subprocess.run(['wine','BIN/fcc911s.exe','-S','-O1','-cpu','MB91F128',*INC,'-o','nul','Z:'+os.path.abspath(p).replace('/','\\')],cwd=S,capture_output=True,text=True,timeout=120)
     return not re.search(r' E\d+B:| F\d+B:',r.stdout+r.stderr)

@@ -33,7 +33,7 @@ int scan_key_table_and_report(int param_1,int *param_2)
     do {
       iVar1 = (((vtbl_entry*)(*param_2))[2].fn)
                         ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,
-                         *(uint32_t *)(&DAT_1059f2cc/*ROM*/ + iVar2));
+                         *(uint32_t *)((uint8_t *)&DAT_1059f2cc/*ROM*/ + iVar2));
       if (iVar1 != 0) {
         iVar3 = 1;
         break;
@@ -47,7 +47,7 @@ int scan_key_table_and_report(int param_1,int *param_2)
     do {
       iVar3 = (((vtbl_entry*)(*param_2))[6].fn)
                         ((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,
-                         *(uint32_t *)(&DAT_1059f328/*ROM*/ + iVar2));
+                         *(uint32_t *)((uint8_t *)&DAT_1059f328/*ROM*/ + iVar2));
       if (iVar3 != 0) {
         iVar3 = 1;
         break;

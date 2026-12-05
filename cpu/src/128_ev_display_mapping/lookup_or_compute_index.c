@@ -43,7 +43,7 @@ uint lookup_or_compute_index(uint32_t first_param,uint expected_field_a,uint exp
   else {
     do {
       table_offset = index * 4 + (table_stride_mode & 0xffff) * 0x228;
-      if ((expected_field_a == *(ushort *)(&DAT_105a3980/*ROM*/ + table_offset)) &&
+      if ((expected_field_a == *(ushort *)((uint8_t *)&DAT_105a3980/*ROM*/ + table_offset)) &&
           (expected_field_b == *(ushort *)(table_offset + 0x105a3982/*ROM*/))) {
         if (index <= max_index) {
           return index;

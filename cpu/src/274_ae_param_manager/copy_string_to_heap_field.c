@@ -19,7 +19,7 @@ uint32_t copy_string_to_heap_field(cls_105d6608 *param_1)
   if (0 < iVar3) {
     iVar1 = iVar3 + -1;
     do {
-      if ((&param_1->field_0x2c)[iVar1] != ' ') break;
+      if (((uint8_t *)&param_1->field_0x2c)[iVar1] != ' ') break;
       iVar1 = iVar1 + -1;
       iVar3 = iVar3 + -1;
     } while (-1 < iVar1);
@@ -29,7 +29,7 @@ uint32_t copy_string_to_heap_field(cls_105d6608 *param_1)
   iVar1 = iVar3;
   while (iVar1 != 0) {
     iVar1 = iVar1 + -1;
-    *(uint8_t *)(iVar1 + iVar4) = (&param_1->field_0x2c)[iVar1];
+    *(uint8_t *)(iVar1 + iVar4) = ((uint8_t *)&param_1->field_0x2c)[iVar1];
   }
   *(uint8_t *)(param_1->field_0x70 + iVar3) = 0;
   return uVar2;

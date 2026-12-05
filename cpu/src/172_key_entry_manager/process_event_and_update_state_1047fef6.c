@@ -30,7 +30,7 @@ bool process_event_and_update_state_1047fef6(int param_1,uint32_t param_2,void *
   iVar4 = 0x218;
   do {
     iVar3 = iVar4 + -4;
-    *(uint32_t *)((int)auStack_228 + iVar4 + -4) = *(uint32_t *)(&DAT_105ab214/*ROM*/ + iVar4);
+    *(uint32_t *)((int)auStack_228 + iVar4 + -4) = *(uint32_t *)((uint8_t *)&DAT_105ab214/*ROM*/ + iVar4);
     iVar4 = iVar3;
   } while (iVar3 != 0);
   bVar2 = store_result_and_check_zero_104804bc(param_1,param_2,auStack_228);

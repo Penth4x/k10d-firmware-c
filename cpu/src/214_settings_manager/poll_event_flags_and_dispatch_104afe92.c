@@ -155,7 +155,7 @@ LAB_104b018e:
   if (bVar1) {
 LAB_104b0190:
     (((vtbl_entry*)(param_1->field_0x10))[4].fn)
-              (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x10))[4].adj,0);
+              ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x10))[4].adj,0);
     param_1->field_0x28 = '\0';
     iVar3 = *(uint32_t*)(param_1->field_0x2c);
     (((vtbl_entry*)(iVar3))[6].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[6].adj);

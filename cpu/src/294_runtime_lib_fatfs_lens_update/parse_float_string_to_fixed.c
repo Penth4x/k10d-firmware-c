@@ -40,7 +40,7 @@ ulonglong parse_float_string_to_fixed(byte *param_1)
   uint32_t uStack_28;
   uint uStack_24;
   
-  while (((&DAT_106220f1)[*param_1] & 4) != 0) {
+  while ((((uint8_t *)&DAT_106220f1)[*param_1] & 4) != 0) {
     param_1 = param_1 + 1;
   }
   bVar2 = false;
@@ -54,8 +54,8 @@ LAB_105469b2:
     if (*param_1 == 0x2b) goto LAB_105469b2;
     bVar7 = *param_1;
   }
-  if ((((&DAT_106220f1)[bVar7] & 0x20) != 0) ||
-     ((*param_1 == 0x2e && (((&DAT_106220f1)[param_1[1]] & 0x20) != 0)))) {
+  if (((((uint8_t *)&DAT_106220f1)[bVar7] & 0x20) != 0) ||
+     ((*param_1 == 0x2e && ((((uint8_t *)&DAT_106220f1)[param_1[1]] & 0x20) != 0)))) {
     uVar12 = 0;
     uVar4 = 0;
     iStack_30 = 0;
@@ -64,7 +64,7 @@ LAB_105469b2:
     }
     iVar10 = 0;
     while (iVar10 < 9) {
-      if (((&DAT_106220f1)[*param_1] & 0x20) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*param_1] & 0x20) == 0) {
         if ((*param_1 != 0x2e) || (bVar3)) break;
         bVar3 = true;
         param_1 = param_1 + 1;
@@ -84,7 +84,7 @@ LAB_105469b2:
     }
     do {
       if (0x12 < iVar10) goto LAB_10546ad2;
-      if (((&DAT_106220f1)[*param_1] & 0x20) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*param_1] & 0x20) == 0) {
         if ((*param_1 != 0x2e) || (bVar3)) goto LAB_10546ad2;
         bVar3 = true;
         iStack_30 = iVar10;
@@ -110,7 +110,7 @@ LAB_105469b2:
 LAB_10546ad2:
   bVar7 = 0x30;
   do {
-    if (((&DAT_106220f1)[*param_1] & 0x20) == 0) {
+    if ((((uint8_t *)&DAT_106220f1)[*param_1] & 0x20) == 0) {
       if ((*param_1 != 0x2e) || (bVar3)) break;
       bVar3 = true;
       iStack_30 = iVar10;
@@ -131,9 +131,9 @@ LAB_10546ad2:
   }
   else {
     compute_lens_fw_crc32(uVar4);
-    uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)((short)((uint)extraout_r4 >> 0x10))) & ((uint64_t)0xffff)) << 0);
-    uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((uint16_t)extraout_r4)) & ((uint64_t)0xffff)) << 16);
-    uStack_28 = CONCAT22(((uint16_t)((uint64_t)(uStack_28) >> 0)) + 0x200,((uint16_t)((uint64_t)(uStack_28) >> 16)));
+    uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((short)((uint)extraout_r4 >> 0x10))) & ((uint64_t)0xffff)) << 16);
+    uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)((uint16_t)extraout_r4)) & ((uint64_t)0xffff)) << 0);
+    uStack_28 = CONCAT22(((uint16_t)((uint64_t)(uStack_28) >> 16)) + 0x200,((uint16_t)((uint64_t)(uStack_28) >> 0)));
     compute_lens_fw_crc32(uVar12);
     add_two_64_bit_integers(extraout_r4_00,extraout_r5_00,uStack_28,extraout_r5);
     uStack_24 = extraout_r5_01;
@@ -153,11 +153,11 @@ LAB_10546b7c:
       if (*pbVar8 == 0x2b) goto LAB_10546b7c;
       bVar7 = *pbVar8;
     }
-    if (((&DAT_106220f1)[bVar7] & 0x20) == 0) goto LAB_10546bd4;
+    if ((((uint8_t *)&DAT_106220f1)[bVar7] & 0x20) == 0) goto LAB_10546bd4;
     uVar12 = *pbVar8 - 0x30;
     do {
       pbVar8 = pbVar8 + 1;
-      if (((&DAT_106220f1)[*pbVar8] & 0x20) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*pbVar8] & 0x20) == 0) {
         if (bVar13) {
           uVar12 = -uVar12;
         }
@@ -206,15 +206,15 @@ LAB_10546bd4:
         do {
           if ((uVar12 & 1) != 0) {
             multiply_two_floats(uStack_28,uStack_24,*(uint *)(psVar11 + 2),*(uint *)(psVar11 + 4));
-            uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)((short)(extraout_r4_03 >> 0x10))) & ((uint64_t)0xffff)) << 0);
-            uVar9 = ((uint16_t)((uint64_t)(uStack_28) >> 0)) + (uVar9 & 0x7ff0) + *psVar11;
+            uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((short)(extraout_r4_03 >> 0x10))) & ((uint64_t)0xffff)) << 16);
+            uVar9 = ((uint16_t)((uint64_t)(uStack_28) >> 16)) + (uVar9 & 0x7ff0) + *psVar11;
             uStack_28 = extraout_r4_03 & 0x800fffff/*SDRAM*/ | 0x3ff00000;
             if ((0x7fef < uVar9) || (uStack_24 = extraout_r5_03, uVar9 == 0)) goto LAB_10546c8a;
           }
           uVar12 = uVar12 >> 1;
           psVar11 = psVar11 + 6;
         } while (uVar12 != 0);
-        uStack_28 = CONCAT22(uVar9,((uint16_t)((uint64_t)(uStack_28) >> 16)));
+        uStack_28 = CONCAT22(uVar9,((uint16_t)((uint64_t)(uStack_28) >> 0)));
       }
     }
     if (bVar2) {

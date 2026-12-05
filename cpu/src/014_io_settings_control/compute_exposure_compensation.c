@@ -226,7 +226,7 @@ void compute_exposure_compensation(void *param_1)
       uVar18 = compute_lens_fw_crc32(uVar9);
       uVar9 = (uint)((ulonglong)uVar18 >> 0x20);
       lVar16 = multiply_two_floats(uVar9,(uint)uVar18,0x3fe00000,0);
-      uVar19 = compare_64_bit_integers((uint)(((uint32_t)((uint64_t)(uStack_60) >> 0))),(void *)(((uint32_t)((uint64_t)(uStack_60) >> 32))),(uint)(uVar9),(uint)uVar18);
+      uVar19 = compare_64_bit_integers((uint)(((uint32_t)((uint64_t)(uStack_60) >> 32))),(void *)(((uint32_t)((uint64_t)(uStack_60) >> 0))),(uint)(uVar9),(uint)uVar18);
       uStack_68 = (uint)((ulonglong)lVar16 >> 0x20);
       uStack_64 = (uint)lVar16;
       uVar20 = add_two_64_bit_integers(0x3fe00000,(void *)0x0,uStack_68,uStack_64);

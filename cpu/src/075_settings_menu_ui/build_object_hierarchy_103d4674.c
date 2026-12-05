@@ -99,7 +99,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   pvVar16 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0013,(void *)0x158,(void *)0x78);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0014,(void *)0x158,(void *)0x78);
   pvVar35 = (void *)0x158;
-  puVar39 = &DAT_00000078;
+  puVar39 = (uint8_t *)&DAT_00000078;
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0015,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
   iterate_and_remove_list_entry(pvVar15,pvVar16,pvVar35,puVar39);
   iterate_and_remove_list_entry(pvVar15,pvVar17,pvVar35,puVar39);
@@ -118,8 +118,8 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c001c,(void *)0x230,(void *)0x60));
   invoke_virtual_then_call_helper_10494188((int)pvVar16,iVar14);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c001a,(void *)0x230,(void *)0x78);
-  puVar39 = &DAT_00000230;
-  puVar40 = &DAT_00000078;
+  puVar39 = (uint8_t *)&DAT_00000230;
+  puVar40 = (uint8_t *)&DAT_00000078;
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c001b,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
   iterate_and_remove_list_entry(pvVar16,pvVar17,puVar39,puVar40);
   iterate_and_remove_list_entry(pvVar16,pvVar18,puVar39,puVar40);
@@ -164,7 +164,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   pvVar21 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0033,(void *)(0),(void *)(0));
   pvVar22 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0034,(void *)(0),(void *)(0));
   pvVar23 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0031,(void *)0x1b8,(void *)0xd8);
-  puVar39 = &DAT_00000200;
+  puVar39 = (uint8_t *)&DAT_00000200;
   pvVar41 = (void *)0xd8;
   pvVar24 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0032,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
   iterate_and_remove_list_entry(pvVar21,pvVar23,puVar39,pvVar41);

@@ -12,19 +12,25 @@ recompiled-function origVA (from the tree's @k10d headers) but which fall OUTSID
 section already emitted. It clusters nearby hits into tables and prints each with the symbol each
 pointer should be relocated to — ready to emit as a symbolic `.SECTION ... LOCATE=` block.
 """
-import os, re, struct, glob, bisect
+import os, re, struct, glob, bisect, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FW   = open("/home/memorai/k10d-re/FWDC162B.BIN","rb").read()
 BASE = 0x10000000
 CODE_LO, CODE_HI = 0x10008000, 0x10622400   # original code region (packed base = 0x10622400)
 def r32(a): return struct.unpack(">I", FW[a-BASE:a-BASE+4])[0]
 
-# origVA -> recompiled function name (@k10d headers)
+# origVA -> recompiled function name (@k10d headers). Scan every BUILT recompiled form: compiled C
+# (*.c) AND the gen/hand-asm (*.asm) — a function harvested to byte-faithful asm is just as
+# recompiled as a .c, so a vtable slot pointing at it is equally a raw-address leak that must become
+# symbolic; reading only *.c hid the ~307 harvested functions. NOT *.c.handasm: those are the parked
+# (un-faithful) C that was REPLACED by the asm — valueless, and some (false-split epilogues like
+# loop_write_seven_pointers) have no built symbol at all, so relocating a slot to them would dangle.
 va2name = {}
 hdr = re.compile(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-fA-F]{8})')
-for p in glob.glob(ROOT+"/cpu/src/**/*.c", recursive=True):
-    m = hdr.search(open(p, encoding="latin-1").read(300))
-    if m: va2name[int(m.group(2),16)] = m.group(1)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import k10d_headers
+for _n, _va, _p in k10d_headers.all_entries():
+    va2name.setdefault(_va, _n)
 
 # VT_ sections already covered by vtables.asm: (locate, end)
 vt = []

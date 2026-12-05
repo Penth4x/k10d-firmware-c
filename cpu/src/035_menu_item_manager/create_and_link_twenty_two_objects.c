@@ -71,7 +71,7 @@ void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_
   obj_0x3130013 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130013, (void *)0x80, (void *)0x120);
   obj_0x3130014 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130014, (void *)0x20, (void *)0x198);
   obj_0x3130015 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130015, (void *)0x38, (void *)0x198);
-  link_target = &DAT_00000078;
+  link_target = (void *)&DAT_00000078;
   obj_0x3130016 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130016, (void *)0x20, (void *)(uint32_t)init_flags);
 
   call_helper_and_set_flag_104b7726(obj_0x3130016, 0x240, 1);

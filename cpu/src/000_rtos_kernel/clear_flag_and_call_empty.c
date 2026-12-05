@@ -10,6 +10,6 @@ void clear_flag_and_call_empty(void)
 
 {
   DAT_6a003aa8 = 0;
-  empty_kernel_stub_1000d320();
+  empty_kernel_stub_1000d320(task_ctx_table[0]);
   return;
 }

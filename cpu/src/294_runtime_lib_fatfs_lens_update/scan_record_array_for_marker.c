@@ -23,8 +23,7 @@ int scan_record_array_for_marker(void *param_1,uint32_t *param_2,void *param_3)
   char acStack_2d8 [672];
   uint uStack_38;
   int iStack_34;
-  uint uStack_30;
-  uint uStack_2c;
+  uint auStack_30[2];
   char *pcStack_28;
   
   piVar6 = (int *)auStack_2e0;
@@ -32,25 +31,25 @@ int scan_record_array_for_marker(void *param_1,uint32_t *param_2,void *param_3)
   iVar5 = 0;
   uStack_38 = 0;
   uVar3 = 1;
-  uStack_2c = *(uint *)((int)param_1 + 0x28);
+  auStack_30[1] = *(uint *)((int)param_1 + 0x28);
   uVar2 = 1;
 LAB_1053a4ec:
   do {
-    uVar1 = uStack_2c;
+    uVar1 = auStack_30[1];
     if (*(int *)((int)param_1 + 0x28) == 0) {
       if ((*(uint *)((int)param_1 + 0x48) & 3) == 0) {
         return -999;
       }
       pcStack_28 = acStack_2d8;
-      iStack_34 = validate_and_dispatch_lens_write(param_1,uVar3,&pcStack_28,&uStack_30);
-      uVar1 = compute_modulo_10544c28(uVar3 - 1,uStack_30);
+      iStack_34 = validate_and_dispatch_lens_write(param_1,uVar3,&pcStack_28,&auStack_30[0]);
+      uVar1 = compute_modulo_10544c28(uVar3 - 1,auStack_30[0]);
     }
     else {
-      *piVar6 = (int)&uStack_30;
-      piVar6[1] = (int)&uStack_2c;
+      *piVar6 = (int)&auStack_30[0];
+      piVar6[1] = (int)&auStack_30[1];
       iStack_34 = write_block_with_offset_check(param_1,uVar1,uVar2,(int *)&pcStack_28,(uint32_t *)*piVar6,
                                (uint *)piVar6[1]);
-      for (; uStack_30 < uVar2; uVar2 = uVar2 - uStack_30) {
+      for (; auStack_30[0] < uVar2; uVar2 = uVar2 - auStack_30[0]) {
       }
       uVar1 = uVar2 - 1;
     }
@@ -83,7 +82,7 @@ LAB_1053a646:
       return -0x38f;
     }
     pcStack_28 = pcStack_28 + uVar1 * 0x20;
-    uVar1 = uStack_30 - uVar1;
+    uVar1 = auStack_30[0] - uVar1;
     do {
       for (; *pcStack_28 != -0x1b; pcStack_28 = pcStack_28 + 0x20) {
         if (*pcStack_28 == '\0') goto LAB_1053a646;

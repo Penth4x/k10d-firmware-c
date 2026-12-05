@@ -22,7 +22,7 @@ void dispatch_virtual_slot_two_10375ff6(cls_10558568 *menu_ctx, int index)
   vtbl_entry *vtbl;
   int16_t this_adj;
 
-  if ((&menu_ctx->field_0x34)[index] == '\0') {
+  if (((uint8_t *)&menu_ctx->field_0x34)[index] == '\0') {
     item = menu_item_register((int)menu_ctx);
     vtbl = (vtbl_entry *)*(int *)(item + 0xc);
     this_adj = *(int16_t *)((int)vtbl + 8);

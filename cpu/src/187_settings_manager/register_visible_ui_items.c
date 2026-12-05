@@ -179,7 +179,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     *(uint16_t *)(puVar13 + 2) = 7;
     *(uint16_t *)(puVar13 + 6) = uVar1;
     puVar13[0xb] = 0;
-    puVar7 = &DAT_0000000c;
+    puVar7 = (uint8_t *)&DAT_0000000c;
     build_and_dispatch_draw_params(param_1,3,0xc,(void*)(0x105b3b68/*ROM*/),*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
                  puVar13[0xb]);
   }

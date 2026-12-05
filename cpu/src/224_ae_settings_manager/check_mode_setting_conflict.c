@@ -44,20 +44,20 @@ uint32_t check_mode_setting_conflict(uint32_t param_1,void *param_2,int param_3)
   iStack_c = 4;
   iVar3 = (uint)(0 < param_3) * 0xf0;
   do {
-    if (*(int *)(&DAT_105b8e84/*ROM*/ + iVar3) == iVar1) {
-      if (*(int *)(&DAT_105b8e88/*ROM*/ + iVar3) == -1) {
+    if (*(int *)((uint8_t *)&DAT_105b8e84/*ROM*/ + iVar3) == iVar1) {
+      if (*(int *)((uint8_t *)&DAT_105b8e88/*ROM*/ + iVar3) == -1) {
         iVar2 = setting_get((int)param_2,*(int *)(iVar3 + 0x105b8e8c/*ROM*/) + iVar4);
         if ((iVar2 != 7) ||
-           (iVar2 = setting_get((int)param_2,*(int *)(&DAT_105b8e90/*ROM*/ + iVar3) + iVar4), iVar2 != 7))
+           (iVar2 = setting_get((int)param_2,*(int *)((uint8_t *)&DAT_105b8e90/*ROM*/ + iVar3) + iVar4), iVar2 != 7))
         {
           uStack_20 = 1;
         }
       }
       else {
-        iVar2 = setting_get((int)param_2,*(int *)(&DAT_105b8e88/*ROM*/ + iVar3) + iVar4);
+        iVar2 = setting_get((int)param_2,*(int *)((uint8_t *)&DAT_105b8e88/*ROM*/ + iVar3) + iVar4);
         if ((iVar2 == 1) &&
            ((iVar2 = setting_get((int)param_2,*(int *)(iVar3 + 0x105b8e8c/*ROM*/) + iVar4), iVar2 != 7 ||
-            (iVar2 = setting_get((int)param_2,*(int *)(&DAT_105b8e90/*ROM*/ + iVar3) + iVar4), iVar2 != 7)
+            (iVar2 = setting_get((int)param_2,*(int *)((uint8_t *)&DAT_105b8e90/*ROM*/ + iVar3) + iVar4), iVar2 != 7)
             ))) {
           uStack_20 = 1;
         }

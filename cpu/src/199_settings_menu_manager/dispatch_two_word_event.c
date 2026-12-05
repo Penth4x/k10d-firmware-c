@@ -21,16 +21,15 @@ void dispatch_two_word_event(uint32_t *param_1,uint32_t *param_2)
 {
   uint32_t uVar1;
   uintptr_t sp;
-  uint16_t local_c;
-  uint16_t local_a;
+  uint16_t auStack_c[2];
   
   uVar1 = return_first_word_1045c514(param_2);
-  local_c = (short)uVar1;
+  auStack_c[0] = (short)uVar1;
   uVar1 = read_struct_field_at_offset_4(param_2);
-  local_a = (short)uVar1;
+  auStack_c[1] = (short)uVar1;
   (((vtbl_entry*)(param_1[3]))[31].fn)
-            ((int)((vtbl_entry*)(param_1[3]))[31].adj + (int)param_1,&local_c,&local_a);
-  write_two_words_to_struct_1048d4d6(*param_1,local_c,local_a);
+            ((int)((vtbl_entry*)(param_1[3]))[31].adj + (int)param_1,&auStack_c[0],&auStack_c[1]);
+  write_two_words_to_struct_1048d4d6(*param_1,auStack_c[0],auStack_c[1]);
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;
 }

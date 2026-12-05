@@ -18,8 +18,8 @@ int extract_field_by_index_10460366(cls_105a6eac *param_1,int param_2)
   }
   else {
     iVar2 = param_2 * 8;
-    uVar1 = (int)(uint)(byte)((&param_1->field_0x4)[*(int *)(&DAT_105a6638/*ROM*/ + iVar2)] &
-                             (&DAT_105a663c/*ROM*/)[iVar2]) >> ((byte)(&DAT_105a663d/*ROM*/)[iVar2] & 0x1f);
+    uVar1 = (int)(uint)(byte)((&param_1->field_0x4)[*(int *)((uint8_t *)&DAT_105a6638/*ROM*/ + iVar2)] &
+                             ((uint8_t *)&DAT_105a663c/*ROM*/)[iVar2]) >> ((byte)(&DAT_105a663d/*ROM*/)[iVar2] & 0x1f);
   }
   return uVar1;
 }

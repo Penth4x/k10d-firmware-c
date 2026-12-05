@@ -23,20 +23,19 @@ uint8_t dispatch_event_via_virtual_call(int param_1)
   int iVar1;
   int *piVar2;
   uintptr_t sp;
-  uint8_t uStack_e;
-  uint8_t uStack_d;
+  uint8_t auStack_e[2];
   
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
-  zero_init_six_bytes(&uStack_e);
+  zero_init_six_bytes(&auStack_e[0]);
   iVar1 = get_or_create_camera_object();
   piVar2 = *(int **)(iVar1 + 4);
   eventflag_clr_flg((uint32_t *)(param_1 + 8),4);
   iVar1 = *piVar2;
   (((vtbl_entry*)(iVar1))[19].fn)
             ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[19].adj,param_1,*(uint32_t *)(param_1 + 4),
-             &uStack_e);
+             &auStack_e[0]);
   twai_flg_obj((uint32_t *)(param_1 + 8),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
   sig_sem_obj((uint32_t *)(param_1 + 0x18));
-  free_heap_if_flag_set_1047e5d2(&uStack_e,2);
-  return uStack_d;
+  free_heap_if_flag_set_1047e5d2(&auStack_e[0],2);
+  return auStack_e[1];
 }

@@ -20,11 +20,10 @@ int write_two_bytes_to_buffer(int *param_1,uint32_t param_2)
 {
   int iVar1;
   uintptr_t sp;
-  uint8_t uStack_a;
-  uint8_t uStack_9;
+  uint8_t auStack_a[2];
   
-  uStack_9 = (uint8_t)param_2;
-  uStack_a = (uint8_t)((uint)param_2 >> 8);
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x32,&uStack_a,0);
+  auStack_a[1] = (uint8_t)param_2;
+  auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x32,&auStack_a[0],0);
   return iVar1;
 }

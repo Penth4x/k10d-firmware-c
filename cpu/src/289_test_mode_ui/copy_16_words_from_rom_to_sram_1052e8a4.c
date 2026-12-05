@@ -15,7 +15,7 @@ void copy_16_words_from_rom_to_sram_1052e8a4(void)
   iVar2 = 0x40;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(&DAT_8005a8f0/*SDRAM*/ + iVar2) = *(uint32_t *)(iVar2 + 0x1000c954/*ROM*/);
+    *(uint32_t *)((uint8_t *)&DAT_8005a8f0/*SDRAM*/ + iVar2) = *(uint32_t *)(iVar2 + 0x1000c954/*ROM*/);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

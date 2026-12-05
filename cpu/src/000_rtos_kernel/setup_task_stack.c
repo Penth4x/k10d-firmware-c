@@ -25,7 +25,7 @@ void setup_task_stack(int param_1,uint32_t param_2)
   
   iVar1 = (short)param_1 * 0x44;
   puVar2 = (uint32_t *)(*(int *)(iVar1 + 0x6a001bf8) + *(int *)(iVar1 + 0x6a001bfc) + -0x50);
-  *(uint32_t **)(&DAT_6a0018c0 + param_1 * 4) = puVar2;
+  task_ctx_table[param_1] = puVar2;
   task_frame_init(*(uint32_t *)(iVar1 + 0x6a001bf4),puVar2,param_2);
   return;
 }

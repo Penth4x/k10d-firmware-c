@@ -13,11 +13,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void write_two_bytes_to_dat(uint32_t param_1,short param_2,ushort param_3)
 
 {
-  _DAT_40128282 = param_2 << 8 | param_3 & 0xff;
+  ushort uVar1;
+  
+  uVar1 = DAT_40128282;
+  DAT_40128282 = uVar1 & 0xff | param_2 << 8;
+  uVar1 = DAT_40128282;
+  DAT_40128282 = uVar1 & 0xff00 | param_3 & 0xff;
   return;
 }

@@ -56,7 +56,7 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000d,(void *)0x1e8,(void *)0x60);
   iVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000f,(void *)0x230,(void *)0x60));
   pvVar16 = (void *)0x1b8;
-  puVar17 = &DAT_00000060;
+  puVar17 = (uint8_t *)&DAT_00000060;
   iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba0010,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar11,pvVar13,pvVar16,puVar17);
   iterate_and_remove_list_entry(pvVar11,pvVar14,pvVar16,puVar17);

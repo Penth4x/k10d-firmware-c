@@ -24,19 +24,19 @@ uint32_t fwupdate_check_wordsum_1046869c(void *param_1,int param_2)
   int iVar5;
   
   iVar5 = param_2 * 4;
-  if (*(int *)(*(int *)(&DAT_105a8028/*ROM*/ + iVar5) * 2 + _DAT_800042c0/*SDRAM*/) == -1) {
+  if (*(int *)(*(int *)((uint8_t *)&DAT_105a8028/*ROM*/ + iVar5) * 2 + _DAT_800042c0/*SDRAM*/) == -1) {
     uVar4 = 1;
   }
   else {
     uVar3 = 0;
-    piVar2 = (int *)(*(int *)(&DAT_105a8030/*ROM*/ + iVar5) * 2 + _DAT_800042c0/*SDRAM*/);
+    piVar2 = (int *)(*(int *)((uint8_t *)&DAT_105a8030/*ROM*/ + iVar5) * 2 + _DAT_800042c0/*SDRAM*/);
     iVar1 = 0;
-    if (*(uint *)(&DAT_105a8038/*ROM*/ + iVar5) != 0) {
+    if (*(uint *)((uint8_t *)&DAT_105a8038/*ROM*/ + iVar5) != 0) {
       do {
         iVar1 = *piVar2 + iVar1;
         uVar3 = uVar3 + 1;
         piVar2 = piVar2 + 1;
-      } while (uVar3 < *(uint *)(&DAT_105a8038/*ROM*/ + iVar5));
+      } while (uVar3 < *(uint *)((uint8_t *)&DAT_105a8038/*ROM*/ + iVar5));
     }
     if (iVar1 == 0) {
       uVar4 = 1;

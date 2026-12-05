@@ -24,7 +24,7 @@ void invoke_virtual_slot_8_on_four_members(cls_10557d80 *self)
   /* B-9: original uses raw byte addition (addn r0,r4); the pointer form
    * &self->field_0x21c + adj would scale adj by 4.  Kept as-is for fidelity. */
   ((vtbl_entry *)(*(int *)&self->field_0x21c))[8].fn(
-      &self->field_0x21c + ((vtbl_entry *)(*(int *)&self->field_0x21c))[8].adj, 0);
+      (uint8_t *)&self->field_0x21c + ((vtbl_entry *)(*(int *)&self->field_0x21c))[8].adj, 0);
 
   return;
 }

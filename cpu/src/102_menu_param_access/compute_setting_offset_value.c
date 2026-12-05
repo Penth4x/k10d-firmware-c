@@ -18,5 +18,5 @@ int compute_setting_offset_value(void)
   settings_refresh_working_copy(pvVar3);
   iVar1 = setting_get((int)pvVar3,0x52);
   iVar2 = setting_get((int)pvVar3,0x53);
-  return *(int *)(&DAT_1059e014/*ROM*/ + (2 - iVar2) * 4 + iVar1 * 0xc) + -63000;
+  return *(int *)((uint8_t *)&DAT_1059e014/*ROM*/ + (2 - iVar2) * 4 + iVar1 * 0xc) + -63000;
 }

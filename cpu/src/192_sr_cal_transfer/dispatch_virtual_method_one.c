@@ -28,8 +28,7 @@ void dispatch_virtual_method_one(int param_1,uint32_t param_2,uint32_t param_3,u
   uint32_t uStack_30;
   uint32_t uStack_2c;
   void *puStack_28;
-  uint32_t uStack_24;
-  uint32_t uStack_20;
+  uint32_t auStack_24[2];
   uint16_t uStack_1c;
   uint16_t uStack_1a;
   uint16_t uStack_18;
@@ -48,14 +47,14 @@ void dispatch_virtual_method_one(int param_1,uint32_t param_2,uint32_t param_3,u
   uStack_2c = 0;
   uStack_1a = param_5;
   uStack_18 = param_6;
-  puStack_34 = &uStack_24;
+  puStack_34 = &auStack_24[0];
   uStack_16 = param_7;
   uStack_c = 0;
   uStack_30 = 0xa00001;
   puVar1 = (uint32_t *)(param_1 + 0x24);
   iStack_38 = param_1;
-  uStack_24 = param_2;
-  uStack_20 = param_3;
+  auStack_24[0] = param_2;
+  auStack_24[1] = param_3;
   uStack_1c = param_4;
   eventflag_clr_flg(puVar1,0x20000);
   reg_framework_send(*(int *)(param_1 + 0x30) + 8, &iStack_38, 0x2);

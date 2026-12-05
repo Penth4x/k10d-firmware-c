@@ -16,7 +16,7 @@ uint32_t parse_three_digit_ascii_value(uint32_t param_1,byte *param_2,ushort *pa
   
   iVar4 = 0;
   do {
-    if (((&DAT_106220f1)[param_2[iVar4]] & 0x20) == 0) {
+    if ((((uint8_t *)&DAT_106220f1)[param_2[iVar4]] & 0x20) == 0) {
       return 0;
     }
     iVar4 = iVar4 + 1;

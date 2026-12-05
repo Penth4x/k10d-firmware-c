@@ -24,7 +24,7 @@ void invoke_virtual_slot_on_objects(cls_105592e8 *param_1)
     do {
       iVar1 = menu_item_register((int)param_1);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-      (&param_1->field_0x44)[iVar2] = 0;
+      ((uint8_t *)&param_1->field_0x44)[iVar2] = 0;
       iVar2 = iVar2 + 1;
     } while (iVar2 < (int)param_1->field_0x6c);
   }

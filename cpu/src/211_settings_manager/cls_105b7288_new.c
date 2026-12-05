@@ -26,7 +26,7 @@ cls_105b7288_new(cls_105b7288 *param_1,int param_2,uint32_t param_3,uint32_t par
     cls_105b7458_new((cls_105b7458 *)param_1,param_6,param_7);
     param_1->field_0x0 = 0x105b7288/*ROM*/;
     iVar1 = param_2 * 4;
-    param_1->field_0x10 = *(uint32_t *)(&DAT_800491a0/*SDRAM*/ + iVar1);
+    param_1->field_0x10 = *(uint32_t *)((uint8_t *)&DAT_800491a0/*SDRAM*/ + iVar1);
     param_1->field_0x14 = param_3;
     param_1->field_0x18 = param_4;
     param_1->field_0x1c = param_5;

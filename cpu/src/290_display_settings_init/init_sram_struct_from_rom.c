@@ -21,7 +21,7 @@ void init_sram_struct_from_rom(void)
 {
   _DAT_8005af50/*SDRAM*/ = (uint32_t)&DAT_10602e84;
   _DAT_8005af54/*SDRAM*/ = (uint32_t)u__10602e92;
-  _DAT_8005af58/*SDRAM*/ = (uint32_t)(u__10602e92 + 7);
+  _DAT_8005af58/*SDRAM*/ = (uint32_t)((uint16_t *)u__10602e92 + 7);
   _DAT_8005af5c/*SDRAM*/ = (uint32_t)&DAT_10602eae;
   _DAT_8005af60/*SDRAM*/ = (uint32_t)&DAT_10602ebc;
   prepend_to_singly_linked_list((void *)0x80014538/*SDRAM*/);

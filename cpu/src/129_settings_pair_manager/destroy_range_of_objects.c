@@ -26,18 +26,17 @@ void destroy_range_of_objects(int *param_1)
     int iStack_c;
   } _cfg_1c;
   uintptr_t sp;
-  int iStack_24;
-  int iStack_20;
-  iStack_24 = *(int *)(*param_1 + 4);
-  iStack_20 = *param_1;
-  if (iStack_24 != iStack_20) {
-    _cfg_1c.iStack_10 = iStack_24;
-    _cfg_1c.iStack_c = iStack_20;
+  int auStack_24[2];
+  auStack_24[0] = *(int *)(*param_1 + 4);
+  auStack_24[1] = *param_1;
+  if (auStack_24[0] != auStack_24[1]) {
+    _cfg_1c.iStack_10 = auStack_24[0];
+    _cfg_1c.iStack_c = auStack_24[1];
     do {
-      swap_first_word_and_call_helper_1045b9e2(&_cfg_1c.uStack_1c,&iStack_24,0);
+      swap_first_word_and_call_helper_1045b9e2(&_cfg_1c.uStack_1c,&auStack_24[0],0);
       _cfg_1c.uStack_18 = _cfg_1c.uStack_1c;
       unlink_and_copy_pointer(&_cfg_1c.uStack_14,param_1,&_cfg_1c.uStack_18);
-    } while (iStack_24 != iStack_20);
+    } while (auStack_24[0] != auStack_24[1]);
   }
   return;
 }

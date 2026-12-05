@@ -24,16 +24,15 @@ int send_two_byte_command(int param_1,uint32_t param_2)
   bool bVar1;
   int iVar2;
   uintptr_t sp;
-  uint8_t uStack_a;
-  uint8_t uStack_9;
+  uint8_t auStack_a[2];
   
   bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar2 = 0;
   if (bVar1) {
-    uStack_a = (uint8_t)((uint)param_2 >> 8);
-    uStack_9 = (uint8_t)param_2;
+    auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
+    auStack_a[1] = (uint8_t)param_2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0xe,&uStack_a);
+    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0xe,&auStack_a[0]);
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

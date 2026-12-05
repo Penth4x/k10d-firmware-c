@@ -12,7 +12,7 @@ void release_two_object_members(cls_105b7994 *param_1)
   uint32_t *puVar1;
   
   if (param_1->field_0x40 != 0) {
-    heap_free_2(param_1->field_0x40);
+    heap_free_2((cls_105c0074 *)(param_1->field_0x40));
   }
   puVar1 = (uint32_t *)(param_1->field_0x34);
   if (puVar1 != (uint32_t *)0x0) {

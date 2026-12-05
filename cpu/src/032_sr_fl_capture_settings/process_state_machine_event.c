@@ -27,7 +27,7 @@ int process_state_machine_event(void *param_1)
     write_second_field_of_struct(param_1,0);
     write_ten_fields_to_subobject((int)param_1);
     init_object_with_size_and_callback(param_1,(int)param_1 + 0x4a8);
-    while (iVar1 = register_and_activate_event((int)param_1), iVar1 == 10) {
+    while (iVar1 = register_and_activate_event((cls_105579a8 *)((int)param_1)), iVar1 == 10) {
       init_object_with_fixed_state_1037228c(param_1);
     }
     check_kernel_call_success_10459fea(0x3e8);
@@ -54,6 +54,6 @@ int process_state_machine_event(void *param_1)
     uVar2 = get_or_create_singleton_object_1036c796();
     uVar3 = 0xd;
   }
-  iVar1 = read_array_element_bounded(uVar2,uVar3);
+  iVar1 = read_array_element_bounded((uint32_t *)(uVar2),uVar3);
   return iVar1;
 }

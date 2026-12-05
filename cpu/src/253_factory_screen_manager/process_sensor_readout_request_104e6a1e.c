@@ -26,8 +26,7 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
   void *pvVar4;
   ushort uVar5;
   uintptr_t sp;
-  int iStack_2bc;
-  int iStack_2b8;
+  int auStack_2bc[2];
   uint uStack_2b0;
   int iStack_2ac;
   uint16_t uStack_2a8;
@@ -47,8 +46,7 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
   uint32_t uStack_58;
   void *pvStack_54;
   uint32_t uStack_50;
-  int iStack_4c;
-  int iStack_48;
+  int auStack_4c[2];
   uint32_t uStack_44;
   uint8_t auStack_40 [32];
   uint8_t *puStack_20;
@@ -77,16 +75,16 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                 iVar1 = -0x334;
               }
               else {
-                iStack_4c = piStack_10[8];
-                iStack_48 = piStack_10[9] + -1;
+                auStack_4c[0] = piStack_10[8];
+                auStack_4c[1] = piStack_10[9] + -1;
                 uStack_44 = 1;
                 puStack_20 = auStack_40;
-                iVar1 = dispatch_param2_command((int)pvVar4,&iStack_4c,puStack_20);
+                iVar1 = dispatch_param2_command((int)pvVar4,&auStack_4c[0],puStack_20);
                 if (iVar1 == 0) {
-                  piStack_1c = &iStack_2bc;
+                  piStack_1c = &auStack_2bc[0];
                   swap_lens_info_fields(puStack_20,1,piStack_1c);
-                  iStack_2bc = piStack_10[5];
-                  iStack_2b8 = piStack_10[7] + -1;
+                  auStack_2bc[0] = piStack_10[5];
+                  auStack_2bc[1] = piStack_10[7] + -1;
                   iVar1 = check_flag_and_dispatch_104e6dd0(pvVar4,piStack_1c,param_2);
                   if ((iVar1 == 0) &&
                      (iVar1 = allocate_and_link_event_node_105382e4((int)pvVar4,uVar5,(int *)&piStack_80,piStack_1c),

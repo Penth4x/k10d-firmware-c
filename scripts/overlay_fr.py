@@ -55,6 +55,21 @@ def main():
         img.extend(b'\xff' * (max_end - len(img)))
         print('extended image %d -> %d bytes to hold spans past stock ROM end 0x%x'
               % (stock_size, len(img), stock_size))
+    # GUARD: a linked span at/above the end of original code (0x10622400) is RELOCATED code/data and
+    # must land only on ERASED stock bytes (0xff). Stock keeps live data up there — flash data blocks
+    # at 0x107d0000/0x107e0000 and the DSP image at 0x10800000 (whose checksum word at 0x1080007c
+    # then got stamped into our code) — and the packed block silently grew over all of it (d338).
+    # Spans below 0x10622400 are pointer/vector relocations at original slots: intended overwrites.
+    clobber = []
+    for addr, data in recs:
+        off = addr - BASE
+        if addr >= 0x10622400 and off < stock_size:
+            seg = img[off:min(off + len(data), stock_size)]
+            if any(x != 0xff for x in seg): clobber.append(addr)
+    if clobber:
+        print('FATAL %d relocated span(s) overwrite LIVE stock data above 0x10622400, first at %#x '
+              '(flash data blocks / DSP image) — move CODEBASE' % (len(clobber), clobber[0]))
+        sys.exit(1)
     n = tot = skipped = 0
     for addr, data in recs:
         off = addr - BASE

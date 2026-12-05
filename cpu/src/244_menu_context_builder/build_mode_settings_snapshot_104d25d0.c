@@ -53,10 +53,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   cls_105a6abc acStack_90 [5];
   cls_105a6cfc acStack_7c [19];
   cls_105a6ef4 acStack_30 [8];
-  ushort uStack_10;
-  ushort uStack_e;
-  ushort local_c;
-  ushort uStack_a;
+  ushort auStack_10[4];
   
   piVar19 = (int *)local_178;
   settings_refresh_working_copy(*(void **)(param_1 + 0x14));
@@ -104,17 +101,17 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
       uVar6 = 0xb4;
     }
     else {
-      uStack_10 = 0;
-      uStack_e = 0;
+      auStack_10[0] = 0;
+      auStack_10[1] = 0;
       uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2e);
       uVar13 = extract_bitfield_from_byte_array(acStack_90,5);
-      *piVar19 = (int)&uStack_10;
-      piVar19[1] = (int)&uStack_e;
+      *piVar19 = (int)&auStack_10[0];
+      piVar19[1] = (int)&auStack_10[1];
       piVar19[2] = (int)acStack_30;
       validate_and_lookup_pair(uVar2,uVar6 & 0xff,uVar3,uVar13 & 0xff,(uint16_t *)*piVar19,
                    (uint16_t *)piVar19[1],(int *)piVar19[2]);
-      param_2[4] = (uint)uStack_10;
-      uVar6 = (uint)uStack_e;
+      param_2[4] = (uint)auStack_10[0];
+      uVar6 = (uint)auStack_10[1];
     }
     param_2[5] = uVar6;
     uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2f);
@@ -218,10 +215,10 @@ code_r0x104d295c:
     do {
       if (*(int *)((char*)puVar1 + 0xb4) == iVar5) {
         iVar5 = setting_get(*(int *)(param_1 + 0x14),
-                             *(int *)(&DAT_105b9dbc/*ROM*/ + iVar11 * 0xc) + iVar10);
+                             *(int *)((uint8_t *)&DAT_105b9dbc/*ROM*/ + iVar11 * 0xc) + iVar10);
         param_2[0x15] = iVar5;
         iVar5 = setting_get(*(int *)(param_1 + 0x14),
-                             *(int *)(&DAT_105b9dc0/*ROM*/ + iVar11 * 0xc) + iVar10);
+                             *(int *)((uint8_t *)&DAT_105b9dc0/*ROM*/ + iVar11 * 0xc) + iVar10);
         param_2[0x16] = iVar5;
         break;
       }
@@ -328,17 +325,17 @@ code_r0x104d295c:
     uVar6 = 0xb4;
   }
   else {
-    local_c = 0;
-    uStack_a = 0;
+    auStack_10[2] = 0;
+    auStack_10[3] = 0;
     uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2e);
     uVar13 = extract_bitfield_from_byte_array(acStack_90,5);
-    *piVar19 = (int)&local_c;
-    piVar19[1] = (int)&uStack_a;
+    *piVar19 = (int)&auStack_10[2];
+    piVar19[1] = (int)&auStack_10[3];
     piVar19[2] = (int)acStack_30;
     validate_and_lookup_pair(uVar2,uVar6 & 0xff,uVar3,uVar13 & 0xff,(uint16_t *)*piVar19,
                  (uint16_t *)piVar19[1],(int *)piVar19[2]);
-    param_2[4] = (uint)local_c;
-    uVar6 = (uint)uStack_a;
+    param_2[4] = (uint)auStack_10[2];
+    uVar6 = (uint)auStack_10[3];
   }
   param_2[5] = uVar6;
   uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2f);
@@ -439,10 +436,10 @@ LAB_104d307c:
   iVar5 = 0;
   iVar10 = 0;
   do {
-    if (*(int *)(&DAT_105b9d04/*ROM*/ + iVar10) == iVar8) {
-      iVar8 = setting_get(*(int *)(param_1 + 0x14),*(int *)(&DAT_105b9d08/*ROM*/ + iVar5 * 0xc));
+    if (*(int *)((uint8_t *)&DAT_105b9d04/*ROM*/ + iVar10) == iVar8) {
+      iVar8 = setting_get(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9d08/*ROM*/ + iVar5 * 0xc));
       param_2[0x15] = iVar8;
-      iVar5 = setting_get(*(int *)(param_1 + 0x14),*(int *)(&DAT_105b9d0c/*ROM*/ + iVar5 * 0xc));
+      iVar5 = setting_get(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9d0c/*ROM*/ + iVar5 * 0xc));
       param_2[0x16] = iVar5;
       break;
     }

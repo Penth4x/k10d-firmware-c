@@ -37,7 +37,7 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
-    (&param_1->field_0x18)[iVar3] = *(uint8_t *)(iVar3 + iVar1);
+    ((uint8_t *)&param_1->field_0x18)[iVar3] = *(uint8_t *)(iVar3 + iVar1);
   }
   param_1->field_0x2b = 0;
   fill_byte_array(&param_1->field_0x2c,0x20,0x14);
@@ -46,7 +46,7 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
-    (&param_1->field_0x2c)[iVar3] = *(uint8_t *)(iVar3 + iVar1);
+    ((uint8_t *)&param_1->field_0x2c)[iVar3] = *(uint8_t *)(iVar3 + iVar1);
   }
   param_1->field_0x3f = 0;
   builtin_strncpy(acStack_16 + 1,"Ver  .  ",9);

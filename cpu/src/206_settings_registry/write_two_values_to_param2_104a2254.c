@@ -19,11 +19,10 @@ void write_two_values_to_param2_104a2254(uint32_t param_1,int param_2)
 
 {
   uintptr_t sp;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
-  query_exposure_compensation(param_1,&uStack_10);
-  write_to_dynamic_array(param_2,0,uStack_10);
-  write_to_dynamic_array(param_2,1,uStack_c);
+  query_exposure_compensation(param_1,&auStack_10[0]);
+  write_to_dynamic_array(param_2,0,auStack_10[0]);
+  write_to_dynamic_array(param_2,1,auStack_10[1]);
   return;
 }

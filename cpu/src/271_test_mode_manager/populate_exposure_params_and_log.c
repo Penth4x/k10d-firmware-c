@@ -37,8 +37,7 @@ void populate_exposure_params_and_log(int param_1)
   uintptr_t sp;
   uint *puVar26;
   uint8_t local_6c [32];
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
   puVar26 = (uint *)local_6c;
   iVar25 = *(int *)(param_1 + 0x148);
@@ -89,8 +88,8 @@ void populate_exposure_params_and_log(int param_1)
   uVar14 = get_SVD((void*)(iVar24));
   *(uint16_t *)(*(int *)(param_1 + 0x7e4) + 0x12) = uVar14;
   *(uint16_t *)(*(int *)(param_1 + 0x7e4) + 0x16) = uVar14;
-  uStack_10 = 0x20002000;
-  uStack_c = 0x20002000;
+  auStack_10[0] = 0x20002000;
+  auStack_10[1] = 0x20002000;
   iVar25 = sr_driver_singleton();
   pvVar7 = *(void **)(iVar25 + 4);
   module_array_getter(pvVar7,9);
@@ -99,18 +98,18 @@ void populate_exposure_params_and_log(int param_1)
   uVar13 = get_field_at_offset_four_10435b56(iVar25);
   iVar25 = return_sram_address_104357ec();
   uVar15 = read_offset_four_10435660(iVar25);
-  uStack_10 = (uStack_10 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(uVar15)) & ((uint64_t)0xffff)) << 0);
+  auStack_10[0] = (auStack_10[0] & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(uVar15)) & ((uint64_t)0xffff)) << 16);
   iVar25 = return_sram_address_104357ec();
   uVar14 = read_offset_six_word_10435666(iVar25);
-  uStack_10 = CONCAT22(((uint16_t)((uint64_t)(uStack_10) >> 0)),uVar14);
+  auStack_10[0] = CONCAT22(((uint16_t)((uint64_t)(auStack_10[0]) >> 16)),uVar14);
   iVar25 = return_sram_address_104357ec();
   uVar14 = read_offset_eight_word(iVar25);
-  uStack_c = (uStack_c & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(uVar14)) & ((uint64_t)0xffff)) << 0);
+  auStack_10[1] = (auStack_10[1] & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(uVar14)) & ((uint64_t)0xffff)) << 16);
   iVar25 = return_sram_address_104357ec();
   uVar14 = read_offset_10_field(iVar25);
-  uStack_c = CONCAT22(((uint16_t)((uint64_t)(uStack_c) >> 0)),uVar14);
+  auStack_10[1] = CONCAT22(((uint16_t)((uint64_t)(auStack_10[1]) >> 16)),uVar14);
   iVar25 = get_SVD((void*)(iVar24));
-  uVar8 = *(uint *)(&DAT_105d5698/*ROM*/ + iVar25 * 4);
+  uVar8 = *(uint *)((uint8_t *)&DAT_105d5698/*ROM*/ + iVar25 * 4);
   iVar25 = param_1 + 0x2ac;
   uVar17 = settings_getter(iVar25,0x51);
   cVar16 = settings_getter(iVar25,0xba);
@@ -132,7 +131,7 @@ void populate_exposure_params_and_log(int param_1)
   *(uint8_t *)((int)puVar26 + 0x17) = uVar22;
   *(uint8_t *)((int)puVar26 + 0x1b) = uVar17;
   *(uint8_t *)((int)puVar26 + 0x1f) = uVar6;
-  compute_exposure_apex_values(puVar9,uVar13 & 0xffff,(ushort *)&uStack_10,uVar8,*puVar26,
+  compute_exposure_apex_values(puVar9,uVar13 & 0xffff,(ushort *)&auStack_10[0],uVar8,*puVar26,
                *(byte *)((int)puVar26 + 7),*(uint8_t *)((int)puVar26 + 0xb),
                *(byte *)((int)puVar26 + 0xf),*(byte *)((int)puVar26 + 0x13),
                *(byte *)((int)puVar26 + 0x17),*(char *)((int)puVar26 + 0x1b),
@@ -180,7 +179,7 @@ void populate_exposure_params_and_log(int param_1)
   *(uint32_t *)(*(int *)(param_1 + 0x7e4) + 0x54) = *(uint32_t *)(param_1 + 0x6c4);
   *(uint32_t *)(*(int *)(param_1 + 0x7e4) + 0x58) = *(uint32_t *)(param_1 + 0x6c8);
   *(uint *)(param_1 + 0x668) = uVar13;
-  *(uint32_t *)(param_1 + 0x66c) = uStack_10;
-  *(uint32_t *)(param_1 + 0x670) = uStack_c;
+  *(uint32_t *)(param_1 + 0x66c) = auStack_10[0];
+  *(uint32_t *)(param_1 + 0x670) = auStack_10[1];
   return;
 }

@@ -9,7 +9,7 @@
  *   calls extract_and_check_struct_fields with the stack variables as output parameters. If
  *   that succeeds, it reads several fields from the object pointed to by param_1 and calls
  *   write_two_stage_command. The loop continues as long as the values in the first pair of
- *   shorts (sStack_10, sStack_e) differ from the second pair (sStack_c, sStack_a). It
+ *   shorts (auStack_10[0], auStack_10[1]) differ from the second pair (auStack_10[2], auStack_10[3]). It
  *   returns 1 if write_two_stage_command returns a value other than 0 or 2, and 0 upon
  *   successful convergence.
  * @end */
@@ -29,20 +29,17 @@ uint32_t retry_apply_two_value_update(void *param_1,uint8_t *param_2,uint *param
   uintptr_t sp;
   int *piVar5;
   uint8_t auStack_30 [8];
-  short sStack_10;
-  short sStack_e;
-  short sStack_c;
-  short sStack_a;
+  short auStack_10[4];
   
   piVar5 = (int *)auStack_30;
-  sStack_10 = 0;
-  sStack_e = 0;
-  sStack_c = 0;
-  sStack_a = 0;
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
+  auStack_10[2] = 0;
+  auStack_10[3] = 0;
   bVar1 = decrement_and_signal_counter((int *)((int)param_1 + 0x48));
   if (bVar1) {
-    *piVar5 = (int)&sStack_10;
-    piVar5[1] = (int)&sStack_e;
+    *piVar5 = (int)&auStack_10[0];
+    piVar5[1] = (int)&auStack_10[1];
     bVar1 = extract_and_check_struct_fields((int)param_1,param_2,param_3,param_4,(uint16_t *)*piVar5,
                          (uint16_t *)piVar5[1]);
     if (bVar1) {
@@ -60,8 +57,8 @@ uint32_t retry_apply_two_value_update(void *param_1,uint8_t *param_2,uint *param
   do {
     bVar1 = decrement_and_signal_counter((int *)((int)param_1 + 0x48));
     if (bVar1) {
-      *piVar5 = (int)&sStack_c;
-      piVar5[1] = (int)&sStack_a;
+      *piVar5 = (int)&auStack_10[2];
+      piVar5[1] = (int)&auStack_10[3];
       bVar1 = extract_and_check_struct_fields((int)param_1,param_2,param_3,param_4,(uint16_t *)*piVar5,
                            (uint16_t *)piVar5[1]);
       if (bVar1) {
@@ -76,6 +73,6 @@ uint32_t retry_apply_two_value_update(void *param_1,uint8_t *param_2,uint *param
         }
       }
     }
-  } while ((sStack_10 != sStack_c) || (sStack_e != sStack_a));
+  } while ((auStack_10[0] != auStack_10[2]) || (auStack_10[1] != auStack_10[3]));
   return 0;
 }

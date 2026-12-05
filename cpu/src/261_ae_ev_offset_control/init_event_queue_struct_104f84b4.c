@@ -5,7 +5,7 @@
  *   Initializes a queue control block on the stack and registers it with a queue management
  *   subsystem.
  * summary:
- *   The function constructs a large structure on the stack (local_8c) containing fixed
+ *   The function constructs a large structure on the stack (auStack_8c[0]) containing fixed
  *   constants (0x100, 0x167, 0xfe99) and copies parameters into specific fields. It then
  *   calls eventflag_clr_flg, build_and_send_structured_packet, eventflag_wai_flg, and
  *   configure_timer_channel_state, passing pointers to the stack structure and fields from
@@ -70,18 +70,7 @@ void init_event_queue_struct_104f84b4(int param_1,uint32_t param_2,uint32_t para
   } _cfg_74;
   uint32_t *puVar1;
   uintptr_t sp;
-  uint16_t local_8c;
-  uint16_t uStack_8a;
-  uint16_t uStack_88;
-  uint16_t uStack_86;
-  uint16_t uStack_84;
-  uint16_t uStack_82;
-  uint16_t uStack_80;
-  uint16_t uStack_7e;
-  uint16_t uStack_7c;
-  uint16_t uStack_7a;
-  uint16_t uStack_78;
-  uint16_t uStack_76;
+  uint16_t auStack_8c[12];
   _cfg_74.uStack_54 = 0;
   _cfg_74.uStack_1e = 0;
   _cfg_74.uStack_10 = 0;
@@ -114,19 +103,19 @@ void init_event_queue_struct_104f84b4(int param_1,uint32_t param_2,uint32_t para
   _cfg_74.iStack_1c = param_10;
   _cfg_74.iStack_18 = param_11;
   _cfg_74.iStack_14 = param_12;
-  local_8c = 0x100;
-  uStack_8a = 0;
-  uStack_88 = 0x167;
-  uStack_86 = 0xfe99;
-  uStack_84 = 0x100;
-  uStack_82 = 0xffa8;
-  uStack_80 = 0xff49;
-  uStack_7e = 0x10f;
-  uStack_7c = 0x100;
-  uStack_7a = 0x1c6;
-  uStack_78 = 0;
-  uStack_76 = 0xfe3a;
-  _cfg_74.puStack_2c = &local_8c;
+  auStack_8c[0] = 0x100;
+  auStack_8c[1] = 0;
+  auStack_8c[2] = 0x167;
+  auStack_8c[3] = 0xfe99;
+  auStack_8c[4] = 0x100;
+  auStack_8c[5] = 0xffa8;
+  auStack_8c[6] = 0xff49;
+  auStack_8c[7] = 0x10f;
+  auStack_8c[8] = 0x100;
+  auStack_8c[9] = 0x1c6;
+  auStack_8c[10] = 0;
+  auStack_8c[11] = 0xfe3a;
+  _cfg_74.puStack_2c = &auStack_8c[0];
   _cfg_74.uStack_c = 0;
   puVar1 = (uint32_t *)(param_1 + 0x38);
   _cfg_74.uStack_3c = 0;

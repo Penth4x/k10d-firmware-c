@@ -1,0 +1,5 @@
+# named_data.txt — the ONE list of named original-address data (kernel/firmware globals that the
+# decompiler only knew as DAT_<addr>). scripts/gen_named_data.py turns each line into a linker symbol
+# at the original address (cpu/gen/named_data.asm) and a typed extern (cpu/include/named_data.h).
+# Columns: name  address  C declarator (with {} where the name goes)   # evidence
+task_ctx_table  0x6a0018c0  uint32_t *{}[64]   # setup_task_stack stores task id N's saved-context frame at +N*4 (stock trace: 43 contiguous slots); the dispatcher loads element 0 into r4 for the context-restore routine at 0x1000d320

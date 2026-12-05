@@ -39,10 +39,7 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   int iVar4;
   int iVar5;
   uintptr_t sp;
-  uint32_t uStack_5c;
-  uint32_t uStack_58;
-  uint32_t uStack_54;
-  uint32_t uStack_50;
+  uint32_t auStack_5c[4];
   uint16_t uStack_4c;
   uint32_t uStack_48;
   uint32_t uStack_44;
@@ -53,10 +50,10 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   char cStack_30;
   iVar2 = get_or_create_singleton_object_104fb12e();
   iVar2 = *(int *)(iVar2 + 0x78);
-  uStack_5c = 0;
-  uStack_58 = 0;
-  uStack_54 = 0;
-  uStack_50 = 0;
+  auStack_5c[0] = 0;
+  auStack_5c[1] = 0;
+  auStack_5c[2] = 0;
+  auStack_5c[3] = 0;
   uStack_4c = 0;
   uStack_48 = 0;
   uStack_44 = 0;
@@ -67,10 +64,10 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   cStack_30 = '\0';
   alloc_and_zero_struct_1041a95a(&_cfg_2c.uStack_2c);
   _cfg_2c.iStack_c = 0;
-  uStack_5c = *(uint32_t *)(iVar2 + 0x30);
-  uStack_58 = *(uint32_t *)(iVar2 + 0x34);
-  uStack_54 = *(uint32_t *)(iVar2 + 0x38);
-  uStack_50 = *(uint32_t *)(iVar2 + 0x3c);
+  auStack_5c[0] = *(uint32_t *)(iVar2 + 0x30);
+  auStack_5c[1] = *(uint32_t *)(iVar2 + 0x34);
+  auStack_5c[2] = *(uint32_t *)(iVar2 + 0x38);
+  auStack_5c[3] = *(uint32_t *)(iVar2 + 0x3c);
   uStack_48 = 0x2b00;
   if (*(int *)(param_1 + 0x84) != 0) {
     _cfg_2c.iStack_c = *(int *)(param_1 + 0x84) + 0x880;
@@ -84,7 +81,7 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),0x100);
   iVar5 = **(int **)(param_1 + 0x4c);
   (((vtbl_entry*)(iVar5))[10].fn)
-            ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[10].adj,&uStack_5c);
+            ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[10].adj,&auStack_5c[0]);
   eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),0x100,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   cVar1 = cStack_30;
   if (cStack_30 == '\0') {

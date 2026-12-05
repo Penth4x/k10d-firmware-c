@@ -54,7 +54,10 @@ def dis1(pc):
     if t12==0x979: return (f"extub {R(ri)}",2)
     if hi4==0xE or hi4==0xF:
         op_b=(w>>8)&0xf; disp=sx8(td); tgt=pc+2+disp*2
-        cc={0:"ra",1:"no",6:"eq",7:"ne",2:"c",3:"nc",4:"n",5:"p",8:"v",9:"nv",0xA:"lt",0xB:"ge",0xC:"le",0xD:"gt",0xE:"ls",0xF:"hi"}.get(op_b,str(op_b))
+        # condition field per qemu-frn cond() (op_helper.c) and Ghidra's FujitsuFR fr.sinc. This table
+        # had 2..7 scrambled (eq/ne printed for cc 6/7, c/nc/n/p for 2..5) from its creation until
+        # d338: a 0xF7 BP:D loop test read as BNE:D, hiding an off-by-one in decompiled C.
+        cc={0:"ra",1:"no",2:"eq",3:"ne",4:"c",5:"nc",6:"n",7:"p",8:"v",9:"nv",0xA:"lt",0xB:"ge",0xC:"le",0xD:"gt",0xE:"ls",0xF:"hi"}.get(op_b,str(op_b))
         d="d " if hi4==0xF else ""
         return (f"b{cc}:{d}0x{tgt:08x}",2)
     if (w>>11)==0x1A: d=w&0x7ff; d=d-0x800 if d&0x400 else d; return (f"call 0x{pc+2+d*2:08x}",2)
@@ -129,7 +132,78 @@ def dis1(pc):
     if op==0xB8: return (f"asr #{xc},{R(ri)}",2)
     if op==0xB6: return (f"lsl {R(rj)},{R(ri)}",2)
     if op==0xB2: return (f"lsr {R(rj)},{R(ri)}",2)
+    x = _ext(pc, w)
+    if x: return (x, 2)
     return (f".word 0x{w:04x}",2)
+
+# Opcode groups merged in from the retired k10d-re/frdis.py fork (d338): the two decoders had
+# diverged, each missing groups the other had (this one lacked the div steps, mul*, addsp,
+# ccr/ilm ops, int, dmov, special-register moves...). ONE decoder now; anything reaching here is
+# tried against these tables before being declared undefined.
+def _ext(pc, w):
+    hi8=(w>>8)&0xff; t12=(w>>4)&0xfff; ri=w&0xf; rj=(w>>4)&0xf; td=w&0xff
+    R=lambda n:f"r{n}"
+    fw={0x9720:'ret',0x9F20:'ret:d',0x9730:'reti',0x9FA0:'nop',0x9F90:'leave',
+        0x0790:'ld @r15+,ps',0x1790:'st ps,@-r15',0x9F60:'div3',0x9F70:'div4s',0x9F30:'u_inte'}
+    if w in fw: return fw[w]
+    one={0x970:'jmp @%s',0x9F0:'jmp:d @%s',0x971:'call @%s',0x9F1:'call:d @%s',0x070:'ld @r15+,%s',
+         0x170:'st %s,@-r15',0x171:'mov ps,%s',0x071:'mov %s,ps'}
+    if t12 in one: return one[t12]%R(ri)
+    if t12==0x078: return 'ld @r15+,sr%d'%ri
+    if t12==0x178: return 'st sr%d,@-r15'%ri
+    ext={0x974:'div0s',0x975:'div0u',0x976:'div1',0x977:'div2',0x978:'extsb',0x979:'extub',
+         0x97A:'extsh',0x97B:'extuh',0x97C:'srch0',0x97D:'srch1'}
+    if t12 in ext: return '%s %s'%(ext[t12],R(ri))
+    two={0xAF:'mul',0xAB:'mulu',0xBF:'mulh',0xBB:'muluh'}
+    if hi8 in two: return '%s %s,%s'%(two[hi8],R(rj),R(ri))
+    bit={0x80:'bandl',0x81:'bandh',0x90:'borl',0x91:'borh',0x98:'beorl',0x99:'beorh',0x88:'btstl',0x89:'btsth'}
+    if hi8 in bit: return '%s #0x%x,@%s'%(bit[hi8],rj,R(ri))
+    if hi8==0xB7: return 'mov sr%d,%s'%(rj,R(ri))
+    if hi8==0xB3: return 'mov %s,sr%d'%(R(ri),rj)
+    if hi8==0x1F: return 'int #0x%x'%td
+    # direct-address moves: the 8-bit field is SCALED by the access size (word x4, half x2, byte x1)
+    # to the byte address FASM writes (DMOV @0x90,R13 = 0x0824). Verified by FASM round-trip d338;
+    # the unscaled form printed a different address than the instruction accesses.
+    dmov={0x08:('dmov',4,'@{a},r13'),0x18:('dmov',4,'r13,@{a}'),0x0C:('dmov',4,'@{a},@r13+'),0x1C:('dmov',4,'@r13+,@{a}'),
+          0x0B:('dmov',4,'@{a},@-r15'),0x1B:('dmov',4,'@r15+,@{a}'),
+          0x09:('dmovh',2,'@{a},r13'),0x19:('dmovh',2,'r13,@{a}'),0x0D:('dmovh',2,'@{a},@r13+'),0x1D:('dmovh',2,'@r13+,@{a}'),
+          0x0A:('dmovb',1,'@{a},r13'),0x1A:('dmovb',1,'r13,@{a}'),0x0E:('dmovb',1,'@{a},@r13+'),0x1E:('dmovb',1,'@r13+,@{a}')}
+    if hi8 in dmov:
+        mn, sc, ops = dmov[hi8]; return '%s %s' % (mn, ops.format(a='0x%x' % (td * sc)))
+    if hi8==0x83: return 'andccr #0x%x'%td
+    if hi8==0x93: return 'orccr #0x%x'%td
+    if hi8==0x87: return 'stilm #0x%x'%td
+    if hi8==0xA3: return 'addsp #%d'%(sx8(td)*4)
+    if hi8==0x8A: return 'xchb @%s,%s'%(R(rj),R(ri))
+    if hi8==0xBC: return 'ldres @%s+,#%d'%(R(ri),rj)          # resource load (u4)
+    if hi8==0xBD: return 'stres #%d,@%s+'%(rj,R(ri))          # resource store (u4)
+    reg={0xA7:'addc',0xAD:'subc',0xBA:'asr'}
+    if hi8 in reg: return '%s %s,%s'%(reg[hi8],R(rj),R(ri))
+    if hi8==0xB9: return 'asr #%d,%s'%(rj+16,R(ri))      # asr2: shift 16..31
+    return None
+
+# ---- control-flow view: the ONE place instruction length / transfer kind / target is decided.
+# harvest_asm (extent, relative-transfer emission) and catalog_check (fall-through, branch-into,
+# return sites) both use this; they used to carry private partial decoders that could disagree.
+def flow(pc):
+    """-> (kind, target, delayed, length)
+    kind: 'ret' (ret/ret:d/reti), 'jmp' (jmp @ri), 'bra' (unconditional bra), 'bcc' (conditional),
+          'call' (call label12), 'callr' (call @ri), 'other'.
+    target: absolute destination for bra/bcc/call label forms, else None.
+    delayed: True for the :D forms (the next instruction executes before the transfer)."""
+    w = r16(pc); hi8 = w >> 8; t12 = (w >> 4) & 0xFFF
+    L = 6 if t12 == 0x9F8 else 4 if hi8 == 0x9B else 2
+    if w in (0x9720, 0x9730): return ('ret', None, False, L)
+    if w == 0x9F20: return ('ret', None, True, L)
+    if t12 in (0x970, 0x9F0): return ('jmp', None, t12 == 0x9F0, L)
+    if t12 in (0x971, 0x9F1): return ('callr', None, t12 == 0x9F1, L)
+    if 0xE0 <= hi8 <= 0xFF:
+        tgt = pc + 2 + sx8(w & 0xFF) * 2
+        return ('bra' if hi8 in (0xE0, 0xF0) else 'bcc', tgt, hi8 >= 0xF0, L)
+    if 0xD0 <= hi8 <= 0xDF:
+        d = w & 0x7FF; d = d - 0x800 if d & 0x400 else d
+        return ('call', pc + 2 + d * 2, hi8 >= 0xD8, L)
+    return ('other', None, False, L)
 
 def main():
     va=int(sys.argv[1],16)
@@ -141,8 +215,7 @@ def main():
     pc=va
     while pc<end:
         t,sz=dis1(pc)
-        mark="   <<<" if ("0x10459abe" in t) else ""
-        print(f"  {pc:08x}: {t}{mark}")
+        print(f"  {pc:08x}: {t}")
         pc+=sz
 
 if __name__=="__main__": main()

@@ -50,8 +50,8 @@ void render_decimal_digits_to_object(int param_1,uint32_t param_2,int param_3,ui
   iStack_50 = 0;
   uStack_4c = iVar2 * 3 + param_3;
   do {
-    if (iVar3 / *(int *)(&DAT_105649bc/*ROM*/ + iStack_50) != 0) {
-      iVar6 = (iVar3 / *(int *)(&DAT_105649bc/*ROM*/ + iStack_50)) % 10;
+    if (iVar3 / *(int *)((uint8_t *)&DAT_105649bc/*ROM*/ + iStack_50) != 0) {
+      iVar6 = (iVar3 / *(int *)((uint8_t *)&DAT_105649bc/*ROM*/ + iStack_50)) % 10;
       if (param_5 == '\0') {
         if (iVar4 == 0) {
           map_mode_index_to_event_id_103a3d4a(param_1,iVar6,iVar7);
@@ -86,8 +86,8 @@ void render_decimal_digits_to_object(int param_1,uint32_t param_2,int param_3,ui
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     }
     iVar6 = iVar7 + 1;
-    if (iVar3 / *(int *)(&DAT_105649c0/*ROM*/ + iStack_50) != 0) {
-      iVar8 = (iVar3 / *(int *)(&DAT_105649c0/*ROM*/ + iStack_50)) % 10;
+    if (iVar3 / *(int *)((uint8_t *)&DAT_105649c0/*ROM*/ + iStack_50) != 0) {
+      iVar8 = (iVar3 / *(int *)((uint8_t *)&DAT_105649c0/*ROM*/ + iStack_50)) % 10;
       if (param_5 == '\0') {
         if (iVar4 == 0) {
           map_mode_index_to_event_id_103a3d4a(param_1,iVar8,iVar6);

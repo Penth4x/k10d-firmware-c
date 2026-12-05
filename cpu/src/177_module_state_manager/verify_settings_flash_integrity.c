@@ -30,12 +30,12 @@ int verify_settings_flash_integrity(int param_1)
   uVar4 = 0;
   iVar3 = 0;
   do {
-    write_field_at_offset_four_104282f8(uVar1,*(uint32_t *)(&DAT_105ab898/*ROM*/ + iVar3));
+    write_field_at_offset_four_104282f8(uVar1,*(uint32_t *)((uint8_t *)&DAT_105ab898/*ROM*/ + iVar3));
     settings_save_block0(param_1);
     write_field_at_offset_four_104282f8(uVar1,0xa55a5aa5);
     invoke_virtual_slot_15_1048360c(param_1);
     iVar2 = get_field_at_offset_four_104282fe(uVar1);
-    if (iVar2 != *(int *)(&DAT_105ab898/*ROM*/ + iVar3)) {
+    if (iVar2 != *(int *)((uint8_t *)&DAT_105ab898/*ROM*/ + iVar3)) {
       iStack_c = 0;
       break;
     }

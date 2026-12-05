@@ -15,12 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void set_bit_3_in_offset_0x29(void *param_1,byte param_2)
 
 {
-  _DAT_00000300 = 0;
+  DAT_00000300 = 0;
+  DAT_00000300 = 0;
   *(byte *)(*(int *)((int)param_1 + 8) + 0x29) =
        *(byte *)(*(int *)((int)param_1 + 8) + 0x29) & 0xf1 | param_2 & 0xe;
   return;

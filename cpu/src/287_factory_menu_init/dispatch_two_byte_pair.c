@@ -22,11 +22,10 @@ uint32_t dispatch_two_byte_pair(int param_1,uint32_t param_2)
   uint32_t uVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
-  uStack_10 = 0;
-  uStack_c = 0;
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
   if (*(char *)(param_1 + 0x2b70) == '\0') {
     uVar1 = get_shared_sram_buffer();
     uVar2 = 0x105f9ffc/*ROM*/;
@@ -35,7 +34,7 @@ uint32_t dispatch_two_byte_pair(int param_1,uint32_t param_2)
     uVar1 = get_shared_sram_buffer();
     uVar2 = 0x105f9fec/*ROM*/;
   }
-  dispatch_by_two_state_flags((int)(uVar1),(uint32_t *)(&uStack_10),(uint32_t *)(&uStack_c),(void *)(uVar2));
-  (*(code *)0x104de008/*ROM*/)(param_2,uStack_10,uStack_c,uStack_c);
+  dispatch_by_two_state_flags((int)(uVar1),(uint32_t *)(&auStack_10[0]),(uint32_t *)(&auStack_10[1]),(void *)(uVar2));
+  (*(code *)0x104de008/*ROM*/)(param_2,auStack_10[0],auStack_10[1],auStack_10[1]);
   return 1;
 }

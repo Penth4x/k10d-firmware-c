@@ -201,8 +201,8 @@ void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserv
   child_85 = app_obj_factory((int *)parent->field_0x24, (void *)0x3100055, (void *)0x20,  (void *)0x168);
   child_86 = app_obj_factory((int *)parent->field_0x24, (void *)0x3100056, (void *)0x20,  (void *)0x168);
   child_87 = app_obj_factory((int *)parent->field_0x24, (void *)0x3100057, (void *)0x20,  (void *)0x168);
-  cfg_pair_lo = &DAT_00000080;
-  cfg_pair_hi = &DAT_00000048;
+  cfg_pair_lo = (uint8_t *)&DAT_00000080;
+  cfg_pair_hi = (uint8_t *)&DAT_00000048;
   child_88 = app_obj_factory((int *)parent->field_0x24, (void *)0x3100058, (void *)(uint32_t)range_lo, (void *)(uint32_t)range_hi);
 
   iterate_and_remove_list_entry(child_0, child_1,  cfg_pair_lo, cfg_pair_hi);

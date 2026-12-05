@@ -29,8 +29,8 @@ validate_and_lookup_pair(uint32_t param_1,int param_2,uint param_3,int param_4,u
   cVar2 = (((vtbl_entry*)(*param_7))[2].fn)((int)((vtbl_entry*)(*param_7))[2].adj + (int)param_7,7);
   cVar3 = (((vtbl_entry*)(*param_7))[2].fn)((int)param_7 + (int)((vtbl_entry*)(*param_7))[2].adj,9);
   iVar1 = (param_2 + -0x1b) * 4 + (param_3 & 0xffff) * 0x228;
-  *param_5 = *(uint16_t *)(&DAT_105a39ec/*ROM*/ + iVar1);
-  *param_6 = *(uint16_t *)(&DAT_105a39ee/*ROM*/ + iVar1);
+  *param_5 = *(uint16_t *)((uint8_t *)&DAT_105a39ec/*ROM*/ + iVar1);
+  *param_6 = *(uint16_t *)((uint8_t *)&DAT_105a39ee/*ROM*/ + iVar1);
   if ((param_2 == param_4) && (param_4 == 0x80)) {
     *param_5 = 1;
     *param_6 = 0xb4;

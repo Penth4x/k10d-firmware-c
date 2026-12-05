@@ -20,11 +20,10 @@ int build_two_byte_stack_arg(int *param_1,int param_2,uint8_t param_3)
 {
   int iVar1;
   uintptr_t sp;
-  uint8_t uStack_a;
-  uint8_t uStack_9;
+  uint8_t auStack_a[2];
   
-  uStack_a = param_2 != 0;
-  uStack_9 = param_3;
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0xe,&uStack_a,0);
+  auStack_a[0] = param_2 != 0;
+  auStack_a[1] = param_3;
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0xe,&auStack_a[0],0);
   return iVar1;
 }

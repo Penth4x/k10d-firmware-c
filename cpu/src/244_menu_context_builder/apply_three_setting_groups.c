@@ -29,15 +29,7 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   uint8_t local_6c [12];
   int iStack_50;
   cls_105a6d8c acStack_30 [7];
-  byte bStack_11;
-  byte bStack_10;
-  byte bStack_f;
-  byte bStack_e;
-  byte bStack_d;
-  byte bStack_c;
-  byte bStack_b;
-  byte bStack_a;
-  byte bStack_9;
+  byte auStack_11[9];
   
   piVar7 = (int *)local_6c;
   cls_105a6d8c_new(acStack_30);
@@ -49,37 +41,37 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   uVar4 = extract_field_from_struct_1045ff0e(acStack_30,0x29);
   uVar4 = uVar4 & 0xff;
   uVar5 = get_or_init_heap_block();
-  bStack_11 = 0;
+  auStack_11[0] = 0;
   iStack_50 = 0xff;
-  bStack_f = 0;
-  bStack_10 = 0;
+  auStack_11[2] = 0;
+  auStack_11[1] = 0;
   if (0 < (int)param_2) {
     iStack_50 = map_keycode_to_index(uVar5,param_2 & 0xffff);
-    *piVar7 = (int)&bStack_11;
-    piVar7[1] = (int)&bStack_f;
-    piVar7[2] = (int)&bStack_10;
+    *piVar7 = (int)&auStack_11[0];
+    piVar7[1] = (int)&auStack_11[2];
+    piVar7[2] = (int)&auStack_11[1];
     lookup_three_byte_table_entry_1045a78c(uVar5,iStack_50,uVar4,uVar3,(uint8_t *)*piVar7,(uint8_t *)piVar7[1],
                  (uint8_t *)piVar7[2]);
   }
-  bStack_e = 0;
-  bStack_c = 0;
-  bStack_d = 0;
+  auStack_11[3] = 0;
+  auStack_11[5] = 0;
+  auStack_11[4] = 0;
   if (0 < (int)param_3) {
     iVar6 = map_keycode_to_index(uVar5,param_3 & 0xffff);
-    *piVar7 = (int)&bStack_e;
-    piVar7[1] = (int)&bStack_c;
-    piVar7[2] = (int)&bStack_d;
+    *piVar7 = (int)&auStack_11[3];
+    piVar7[1] = (int)&auStack_11[5];
+    piVar7[2] = (int)&auStack_11[4];
     lookup_three_byte_table_entry_1045a814(uVar5,iVar6,uVar4,uVar3,(uint8_t *)*piVar7,(uint8_t *)piVar7[1],
                  (uint8_t *)piVar7[2]);
   }
-  bStack_b = 0;
-  bStack_9 = 0;
-  bStack_a = 0;
+  auStack_11[6] = 0;
+  auStack_11[8] = 0;
+  auStack_11[7] = 0;
   if (0 < (int)param_4) {
     iVar6 = map_keycode_to_index(uVar5,param_4 & 0xffff);
-    *piVar7 = (int)&bStack_b;
-    piVar7[1] = (int)&bStack_9;
-    piVar7[2] = (int)&bStack_a;
+    *piVar7 = (int)&auStack_11[6];
+    piVar7[1] = (int)&auStack_11[8];
+    piVar7[2] = (int)&auStack_11[7];
     lookup_three_byte_table_entry_1045a78c(uVar5,iVar6,uVar4,uVar3,(uint8_t *)*piVar7,(uint8_t *)piVar7[1],
                  (uint8_t *)piVar7[2]);
   }
@@ -90,19 +82,19 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
       }
     }
     else {
-      setting_set(*(int *)(param_1 + 0x14),4,(uint)bStack_11);
-      setting_set(*(int *)(param_1 + 0x14),7,(uint)bStack_10);
-      setting_set(*(int *)(param_1 + 0x14),10,(uint)bStack_f);
+      setting_set(*(int *)(param_1 + 0x14),4,(uint)auStack_11[0]);
+      setting_set(*(int *)(param_1 + 0x14),7,(uint)auStack_11[1]);
+      setting_set(*(int *)(param_1 + 0x14),10,(uint)auStack_11[2]);
     }
     if (0 < (int)param_3) {
-      setting_set(*(int *)(param_1 + 0x14),5,(uint)bStack_e);
-      setting_set(*(int *)(param_1 + 0x14),8,(uint)bStack_d);
-      setting_set(*(int *)(param_1 + 0x14),0xb,(uint)bStack_c);
+      setting_set(*(int *)(param_1 + 0x14),5,(uint)auStack_11[3]);
+      setting_set(*(int *)(param_1 + 0x14),8,(uint)auStack_11[4]);
+      setting_set(*(int *)(param_1 + 0x14),0xb,(uint)auStack_11[5]);
     }
     if (0 < (int)param_4) {
-      setting_set(*(int *)(param_1 + 0x14),6,(uint)bStack_b);
-      setting_set(*(int *)(param_1 + 0x14),9,(uint)bStack_a);
-      setting_set(*(int *)(param_1 + 0x14),0xc,(uint)bStack_9);
+      setting_set(*(int *)(param_1 + 0x14),6,(uint)auStack_11[6]);
+      setting_set(*(int *)(param_1 + 0x14),9,(uint)auStack_11[7]);
+      setting_set(*(int *)(param_1 + 0x14),0xc,(uint)auStack_11[8]);
     }
   }
   else {
@@ -113,19 +105,19 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
       }
     }
     else {
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 300,(uint)bStack_11);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12f,(uint)bStack_10);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x132,(uint)bStack_f);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 300,(uint)auStack_11[0]);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12f,(uint)auStack_11[1]);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x132,(uint)auStack_11[2]);
     }
     if (0 < (int)param_3) {
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12d,(uint)bStack_e);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x130,(uint)bStack_d);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x133,(uint)bStack_c);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12d,(uint)auStack_11[3]);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x130,(uint)auStack_11[4]);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x133,(uint)auStack_11[5]);
     }
     if (0 < (int)param_4) {
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12e,(uint)bStack_b);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x131,(uint)bStack_a);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x134,(uint)bStack_9);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12e,(uint)auStack_11[6]);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x131,(uint)auStack_11[7]);
+      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x134,(uint)auStack_11[8]);
     }
   }
   cls_105a6d8c_delete(acStack_30,2);

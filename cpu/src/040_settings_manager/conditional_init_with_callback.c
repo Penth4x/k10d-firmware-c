@@ -23,8 +23,7 @@ void conditional_init_with_callback(void *param_1)
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
   iVar1 = get_value_from_object();
   add_offset_to_pointer_104df392(iVar1);
@@ -32,13 +31,13 @@ void conditional_init_with_callback(void *param_1)
   add_offset_to_pointer_104d6862((uint32_t)param_1);
   iVar1 = (*(code *)0x104d7b5e/*ROM*/)();
   if (iVar1 != 0) {
-    uStack_10 = 0;
-    uStack_c = 0;
+    auStack_10[0] = 0;
+    auStack_10[1] = 0;
     iVar1 = get_value_from_object();
     add_offset_to_pointer_104df392(iVar1);
     return_r4_passthrough_104d800e();
     uVar2 = add_offset_to_pointer_104d6862((uint32_t)param_1);
-    (*(code *)0x104d7b46/*ROM*/)(uVar2,&uStack_10,&uStack_c);
+    (*(code *)0x104d7b46/*ROM*/)(uVar2,&auStack_10[0],&auStack_10[1]);
     call_subroutine_with_offset_args((int)param_1);
   }
   return;

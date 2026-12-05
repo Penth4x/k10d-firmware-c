@@ -28,8 +28,7 @@ int cls_105a0c1c_new(cls_105a0c1c *param_1,uint32_t *param_2)
     uVar1 = param_2[3];
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field5_0x18 = uVar1;
     store_value_if_valid(param_1,param_2[2]);
-    uVar1 = (uVar1 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(((cls_1059e2e0 *)param_1)->field5_0x18)) & ((uint64_t)0xffff)) << 0);
-    uVar1 = (uVar1 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(((cls_1059e2e0 *)param_1)->field6_0x1a)) & ((uint64_t)0xffff)) << 16);
+    uVar1 = *(uint32_t *)&((cls_1059e2e0 *)param_1)->field5_0x18;   /* ld @(r13,r8),r5 with r13=0x18: ONE big-endian word */
     init_object_field_via_helper((int)param_1,uVar1);
   }
   return (int)(cls_1059e2e0 *)param_1;

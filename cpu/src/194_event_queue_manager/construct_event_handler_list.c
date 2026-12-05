@@ -55,6 +55,6 @@ cls_105b41d0 * construct_event_handler_list(cls_105b41d0 *existing_obj)
     handler_index = handler_index + 2;
     table_offset = table_offset + 0x18;
     remaining = remaining + -1;
-  } while (0 < remaining);
+  } while (-1 < remaining);   /* BP:D (0xF7): loop while the decremented count is >= 0 -> 23 iterations x2 = 46 entries, matching the 0x2e-entry table */
   return obj;
 }

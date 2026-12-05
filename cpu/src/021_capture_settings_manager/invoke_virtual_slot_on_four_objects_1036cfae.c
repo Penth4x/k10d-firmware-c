@@ -18,6 +18,6 @@ void invoke_virtual_slot_on_four_objects_1036cfae(cls_10557d80 *obj)
   (((vtbl_entry *)(obj->field_0x170))[12].fn)
       ((int)&obj->field_0x170 + (int)((vtbl_entry *)(obj->field_0x170))[12].adj);
   (((vtbl_entry *)(*(int *)&obj->field_0x21c))[12].fn)
-      (&obj->field_0x21c + ((vtbl_entry *)(*(int *)&obj->field_0x21c))[12].adj);
+      ((uint8_t *)&obj->field_0x21c + ((vtbl_entry *)(*(int *)&obj->field_0x21c))[12].adj);
   return;
 }

@@ -9,6 +9,11 @@
 void set_ram_flag_40030001(uint32_t param_1,int param_2)
 
 {
-  bRam40030001 = param_2 != 0;
+  if (param_2 == 0) {
+    bRam40030001 = 0;
+  }
+  else {
+    bRam40030001 = 1;
+  }
   return;
 }

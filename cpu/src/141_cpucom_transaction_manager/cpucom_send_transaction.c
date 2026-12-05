@@ -23,7 +23,7 @@ uint32_t cpucom_send_transaction(int *param_1,int param_2,int param_3,void *para
     cpucom_msg_set_cmd((void*)(param_1[6]),*(uint8_t *)(param_3 * 2 + 0x105a7a3c/*ROM*/));
     uVar7 = (uint)(byte)(&DAT_105a7a3d/*ROM*/)[param_3 * 2];
     if (uVar7 == 0xff) {
-      uVar5 = *(uint *)(&DAT_105a7a48/*ROM*/ + param_5 * 4) & 0xff;
+      uVar5 = *(uint *)((uint8_t *)&DAT_105a7a48/*ROM*/ + param_5 * 4) & 0xff;
       uVar7 = uVar5 + 1;
       (((vtbl_entry*)(*param_1))[9].fn)
                 ((int)((vtbl_entry*)(*param_1))[9].adj + (int)param_1,0,param_5 & 0xff,0xff);

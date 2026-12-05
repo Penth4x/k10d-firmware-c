@@ -137,7 +137,7 @@ LAB_10488ce2:
     build_and_dispatch_draw_params((int)param_1,1,7,&DAT_105b356c/*ROM*/,*(uint16_t *)(puVar10 + 2),
                  *(uint16_t *)(puVar10 + 6),puVar10[0xb]);
     iVar3 = uVar2 * 2;
-    uVar1 = *(uint16_t *)(&DAT_105b2df0/*ROM*/ + iVar3);
+    uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2df0/*ROM*/ + iVar3);
     *(uint16_t *)(puVar10 + 2) = 7;
     *(uint16_t *)(puVar10 + 6) = uVar1;
     puVar10[0xb] = 0;
@@ -149,31 +149,31 @@ LAB_10488ce2:
     else {
       puVar8 = &DAT_105b3594/*ROM*/;
     }
-    uVar1 = *(uint16_t *)(&DAT_105b2e04/*ROM*/ + iVar3);
+    uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e04/*ROM*/ + iVar3);
     *(uint16_t *)(puVar10 + 2) = 7;
     *(uint16_t *)(puVar10 + 6) = uVar1;
     puVar10[0xb] = 0;
     build_and_dispatch_draw_params((int)param_1,3,2,puVar8,*(uint16_t *)(puVar10 + 2),*(uint16_t *)(puVar10 + 6),
                  puVar10[0xb]);
-    uVar1 = *(uint16_t *)(&DAT_105b2e18/*ROM*/ + iVar3);
+    uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e18/*ROM*/ + iVar3);
     *(uint16_t *)(puVar10 + 2) = 7;
     *(uint16_t *)(puVar10 + 6) = uVar1;
     puVar10[0xb] = 0;
     build_and_dispatch_draw_params((int)param_1,4,2,&DAT_105b35c4/*ROM*/,*(uint16_t *)(puVar10 + 2),
                  *(uint16_t *)(puVar10 + 6),puVar10[0xb]);
-    uVar1 = *(uint16_t *)(&DAT_105b2e2c/*ROM*/ + iVar3);
+    uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e2c/*ROM*/ + iVar3);
     *(uint16_t *)(puVar10 + 2) = 7;
     *(uint16_t *)(puVar10 + 6) = uVar1;
     puVar10[0xb] = 0;
     build_and_dispatch_draw_params((int)param_1,5,2,&DAT_105b35dc/*ROM*/,*(uint16_t *)(puVar10 + 2),
                  *(uint16_t *)(puVar10 + 6),puVar10[0xb]);
-    uVar1 = *(uint16_t *)(&DAT_105b2e40/*ROM*/ + iVar3);
+    uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e40/*ROM*/ + iVar3);
     *(uint16_t *)(puVar10 + 2) = 7;
     *(uint16_t *)(puVar10 + 6) = uVar1;
     puVar10[0xb] = 0;
     build_and_dispatch_draw_params((int)param_1,6,2,&DAT_105b35f4/*ROM*/,*(uint16_t *)(puVar10 + 2),
                  *(uint16_t *)(puVar10 + 6),puVar10[0xb]);
-    uVar1 = *(uint16_t *)(&DAT_105b2e54/*ROM*/ + iVar3);
+    uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e54/*ROM*/ + iVar3);
     *(uint16_t *)(puVar10 + 2) = 7;
     *(uint16_t *)(puVar10 + 6) = uVar1;
     puVar10[0xb] = 0;

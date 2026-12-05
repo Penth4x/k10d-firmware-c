@@ -12,11 +12,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Removing unreachable block (ram,0x100f0a04) */
-
 void write_byte_to_dat_50000106(void)
 
 {
+  byte bVar1;
+  
+  DAT_50000106 = 0xc0;
+  bVar1 = DAT_50000106;
+  while ((bVar1 & 1) == 1) {
+    bVar1 = DAT_50000106;
+  }
   DAT_50000106 = 0x80;
   return;
 }

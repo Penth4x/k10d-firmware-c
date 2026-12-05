@@ -29,8 +29,8 @@ void write_byte_to_virtual_object(int *param_1,int param_2,uint param_3)
     param_2 = param_2 * 8;
     (((vtbl_entry*)(*param_1))[9].fn)
               ((int)((vtbl_entry*)(*param_1))[9].adj + (int)param_1,
-               *(uint *)(&DAT_105a76ec/*ROM*/ + param_2) & 0xff,
-               param_3 << ((&DAT_105a76f1/*ROM*/)[param_2] & 0xf) & 0xff,(&DAT_105a76f0/*ROM*/)[param_2]);
+               *(uint *)((uint8_t *)&DAT_105a76ec/*ROM*/ + param_2) & 0xff,
+               param_3 << (((uint8_t *)&DAT_105a76f1/*ROM*/)[param_2] & 0xf) & 0xff,((uint8_t *)&DAT_105a76f0/*ROM*/)[param_2]);
   }
   return;
 }

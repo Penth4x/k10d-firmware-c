@@ -145,9 +145,9 @@ code_r0x104d4f32:
   puVar1 = &DAT_105b9d04/*ROM*/;
   do {
     if (*(int *)((char*)puVar1 + 0xb4) == iVar6) {
-      iVar3 = (*(code *)0x1051db2e/*ROM*/)(uVar9,*(uint32_t *)(&DAT_105b9dbc/*ROM*/ + iVar5 * 0xc),param_2);
+      iVar3 = (*(code *)0x1051db2e/*ROM*/)(uVar9,*(uint32_t *)((uint8_t *)&DAT_105b9dbc/*ROM*/ + iVar5 * 0xc),param_2);
       param_4[0x11] = iVar3;
-      iVar3 = (*(code *)0x1051db2e/*ROM*/)(uVar9,*(uint32_t *)(&DAT_105b9dc0/*ROM*/ + iVar5 * 0xc),param_2);
+      iVar3 = (*(code *)0x1051db2e/*ROM*/)(uVar9,*(uint32_t *)((uint8_t *)&DAT_105b9dc0/*ROM*/ + iVar5 * 0xc),param_2);
       param_4[0x12] = iVar3;
       uVar4 = 0;
       break;

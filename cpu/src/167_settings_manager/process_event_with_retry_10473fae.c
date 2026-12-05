@@ -33,8 +33,7 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
   uintptr_t sp;
   uint32_t *puVar8;
   uint8_t auStack_64 [4];
-  uint32_t uStack_40;
-  uint32_t uStack_3c;
+  uint32_t auStack_40[2];
   uint8_t uStack_38;
   cls_105ab468 cStack_28;
   
@@ -50,14 +49,14 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
       format_integer_as_four_digits_10477702(*(void **)(param_1 + 0x14),param_2);
       copy_string_to_offset_10477b94(*(void **)(param_1 + 0x14));
       write_field_at_offset_0x1a(*(uint32_t *)(param_1 + 0x14));
-      uStack_40 = 0;
-      uStack_3c = 0;
+      auStack_40[0] = 0;
+      auStack_40[1] = 0;
       cls_105ab468_new(&cStack_28);
       uStack_38 = 0;
       iVar2 = *(int *)(param_1 + 4);
       pvVar3 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
       uVar4 = (*(code *)0x10477aaa/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
-      *puVar8 = (uint32_t)(&uStack_40);
+      *puVar8 = (uint32_t)(&auStack_40[0]);
       iVar2 = call_inner_with_lock_pair(iVar2,pvVar3,(void*)(uVar4),0,*puVar8);
       if (iVar2 != 0) {
         iVar2 = 1;
@@ -69,7 +68,7 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
             pvVar3 = (void *)(*(code *)0x10477a62/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
             iVar2 = call_with_offset_lock_10480e32(pvVar7,pvVar3);
           }
-          iVar5 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&uStack_40);
+          iVar5 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&auStack_40[0]);
         } while ((iVar5 != 0) && (iVar2 == 1));
         if (iVar2 == 0) {
           uVar6 = 1;
@@ -86,7 +85,7 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
           }
         }
       }
-      call_three_helpers_on_param(*(int *)(param_1 + 4),&uStack_40);
+      call_three_helpers_on_param(*(int *)(param_1 + 4),&auStack_40[0]);
       cls_105ab468_delete(&cStack_28,2);
     }
   }

@@ -1,4 +1,8 @@
 ; @k10d initialize_rtos_kernel @ 0x10008000  (byte-faithful harvest; fcc-can-not-recompile, B-8)
+; @k10d initialize_rtos_kernel @ 0x10008000
+; name: unnamed (no name assigned (model abstained or not yet seen))
+; unit: 000_rtos_kernel (unit names are model-proposed)
+; @end
 ; initialize_rtos_kernel @ 0x10008000 — hand-written, byte-faithful, symbolic call targets.
 ;
 ; Kernel boot trampoline (152 bytes in the original). It:
@@ -23,7 +27,7 @@
 ; This file OVERRIDES src/000_rtos_kernel/initialize_rtos_kernel.c (the .c is kept as a decompiled
 ; reference and excluded from the C build by cpu/build.sh's gen/*.asm override rule).
 
-	.SECTION	CODE, CODE, ALIGN=2
+	.SECTION	ENTRY, CODE, LOCATE=0x10008000	; loader enters here (K10D_ENTRY); recompiled entry linked at its original addr, like crt0
 	.GLOBAL	_initialize_rtos_kernel
 _initialize_rtos_kernel:
 	; --- 7 peripheral-init calls (ldi:32 #target,r12 ; call @r12) ---

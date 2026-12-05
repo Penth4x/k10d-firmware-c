@@ -27,7 +27,7 @@ uint8_t dispatch_virtual_slot_5(cls_105b71d4 *param_1,int param_2)
   
   puVar4 = (uint *)auStack_18;
   iVar2 = (((vtbl_entry*)(param_1->field_0x4))[7].fn)
-                    (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[7].adj);
+                    ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[7].adj);
   if (iVar2 == 0) {
     param_1->field_0x16 = 0;
     *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 & 0xffffbfff;
@@ -47,7 +47,7 @@ uint8_t dispatch_virtual_slot_5(cls_105b71d4 *param_1,int param_2)
         }
         *(uint *)param_1->field_0x28 = uVar1;
         (((vtbl_entry*)(param_1->field_0x4))[3].fn)
-                  (&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[3].adj,0);
+                  ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[3].adj,0);
         clear_object_flags(param_1,param_2);
         param_1->field_0x17 = 1;
         *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 & 0xffffffdf;

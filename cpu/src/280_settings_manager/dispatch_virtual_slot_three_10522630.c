@@ -24,10 +24,10 @@ void dispatch_virtual_slot_three_10522630(cls_105d8bc8 *param_1)
   short *psVar4;
   
   iVar3 = (uint)(byte)param_1->field_0x30 * 8;
-  iVar2 = (int)&param_1->field_0x0 + (int)*(short *)(&DAT_105d8ba0/*ROM*/ + iVar3);
-  pcVar1 = *(code **)(&DAT_105d8ba4/*ROM*/ + iVar3);
-  if (-1 < *(short *)(&DAT_105d8ba2/*ROM*/ + iVar3)) {
-    psVar4 = (short *)(*(int *)((short)pcVar1 + iVar2) + *(short *)(&DAT_105d8ba2/*ROM*/ + iVar3) * 8);
+  iVar2 = (int)&param_1->field_0x0 + (int)*(short *)((uint8_t *)&DAT_105d8ba0/*ROM*/ + iVar3);
+  pcVar1 = *(code **)((uint8_t *)&DAT_105d8ba4/*ROM*/ + iVar3);
+  if (-1 < *(short *)((uint8_t *)&DAT_105d8ba2/*ROM*/ + iVar3)) {
+    psVar4 = (short *)(*(int *)((short)pcVar1 + iVar2) + *(short *)((uint8_t *)&DAT_105d8ba2/*ROM*/ + iVar3) * 8);
     iVar2 = *psVar4 + iVar2;
     pcVar1 = *(code **)(psVar4 + 2);
   }

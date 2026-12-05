@@ -22,19 +22,18 @@ int iterate_until_condition_met(int param_1,int param_2)
 {
   int iVar1;
   uintptr_t sp;
-  int iStack_10;
-  int iStack_c;
+  int auStack_10[2];
   
-  iStack_10 = 0;
-  read_field_at_offset_eight_104766f6(*(uint32_t *)(param_1 + 8),&iStack_10);
+  auStack_10[0] = 0;
+  read_field_at_offset_eight_104766f6(*(uint32_t *)(param_1 + 8),&auStack_10[0]);
   iVar1 = param_2;
-  if (iStack_10 != 1) {
+  if (auStack_10[0] != 1) {
     do {
       iVar1 = call_subroutine_with_offset8(*(int *)(param_1 + 8));
       invoke_virtual_slot_two_and_store_result(*(uint32_t *)(param_1 + 8),iVar1,*(uint32_t *)(param_1 + 0xc));
-      iStack_c = 0;
-      check_and_fetch_value_10476550(*(uint32_t *)(param_1 + 8),iVar1,&iStack_c);
-      if (iStack_c != 0) {
+      auStack_10[1] = 0;
+      check_and_fetch_value_10476550(*(uint32_t *)(param_1 + 8),iVar1,&auStack_10[1]);
+      if (auStack_10[1] != 0) {
         return iVar1;
       }
     } while (iVar1 != param_2);

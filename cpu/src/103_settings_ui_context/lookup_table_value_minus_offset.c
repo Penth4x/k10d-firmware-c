@@ -30,5 +30,5 @@ int lookup_table_value_minus_offset(void *param_1,int param_2,int param_3)
   else {
     iVar1 = 0;
   }
-  return *(int *)(&DAT_1059e014/*ROM*/ + iVar1 * 4 + iVar2 * 0xc) + -63000;
+  return *(int *)((uint8_t *)&DAT_1059e014/*ROM*/ + iVar1 * 4 + iVar2 * 0xc) + -63000;
 }

@@ -51,32 +51,28 @@ void process_sensor_readout_buffers(int param_1)
   uint uStack_388;
   uint32_t auStack_310 [3];
   cls_105b9458 cStack_304;
-  uint32_t uStack_f0;
-  uint32_t uStack_ec;
+  uint32_t auStack_f0[2];
   uint8_t auStack_e8 [8];
   uint8_t auStack_e0 [88];
   uint32_t auStack_88 [22];
   uint32_t auStack_30 [7];
   uint8_t uStack_11;
-  ushort uStack_10;
-  ushort uStack_e;
-  ushort uStack_c;
-  ushort uStack_a;
+  ushort auStack_10[4];
   
   piVar17 = (int *)auStack_3b4;
   piVar7 = (int *)heap_alloc_2(0x400);
   piVar8 = (int *)heap_alloc_2(0x400);
   piVar9 = (int *)heap_alloc_2(0x400);
   piVar10 = (int *)heap_alloc_2(0x400);
-  uStack_10 = 0;
-  uStack_e = 0;
-  uStack_c = 0;
-  uStack_a = 0;
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
+  auStack_10[2] = 0;
+  auStack_10[3] = 0;
   copy_two_words_from_param2((int)auStack_e8,*(int *)(param_1 + 0x1f8));
   iVar13 = 8;
   do {
     iVar15 = iVar13 + -4;
-    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&uStack_ec + iVar13);
+    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
     iVar13 = iVar15;
   } while (iVar15 != 0);
   puVar14 = auStack_310 + 1;
@@ -86,7 +82,7 @@ void process_sensor_readout_buffers(int param_1)
   iVar13 = 8;
   do {
     iVar15 = iVar13 + -4;
-    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&uStack_ec + iVar13);
+    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
     iVar13 = iVar15;
   } while (iVar15 != 0);
   uVar12 = read_struct_field_at_offset_4(puVar14);
@@ -112,7 +108,7 @@ void process_sensor_readout_buffers(int param_1)
     iVar13 = 8;
     do {
       iVar15 = iVar13 + -4;
-      *(uint32_t *)((int)auStack_88 + iVar13) = *(uint32_t *)((int)&uStack_ec + iVar13);
+      *(uint32_t *)((int)auStack_88 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
       iVar13 = iVar15;
     } while (iVar15 != 0);
     puVar14 = auStack_88 + 1;
@@ -122,7 +118,7 @@ void process_sensor_readout_buffers(int param_1)
     iVar13 = 8;
     do {
       iVar15 = iVar13 + -4;
-      *(uint32_t *)((int)auStack_88 + iVar13) = *(uint32_t *)((int)&uStack_ec + iVar13);
+      *(uint32_t *)((int)auStack_88 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
       iVar13 = iVar15;
     } while (iVar15 != 0);
     uStack_388 = read_struct_field_at_offset_4(puVar14);
@@ -130,8 +126,8 @@ void process_sensor_readout_buffers(int param_1)
     destroy_five_member_objects(auStack_e0,2);
   }
   cls_105b9458_new(&cStack_304);
-  alloc_two_word_pair_1045c3dc(&uStack_f0,uStack_38c,uStack_388);
-  iVar13 = process_two_point_event(param_1,&uStack_f0,*(uint8_t **)(param_1 + 0x1f8),&cStack_304);
+  alloc_two_word_pair_1045c3dc(&auStack_f0[0],uStack_38c,uStack_388);
+  iVar13 = process_two_point_event(param_1,&auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&cStack_304);
   if (iVar13 != 0) {
     if (((*(uint *)(param_1 + 0x1fc) & 1) != 0) && (*(int *)(param_1 + 0x200) != 0)) {
       uVar3 = *(uint32_t *)(param_1 + 0x4c);
@@ -139,13 +135,13 @@ void process_sensor_readout_buffers(int param_1)
       iVar15 = 8;
       do {
         iVar16 = iVar15 + -4;
-        *(uint32_t *)((int)auStack_88 + iVar15 + 8) = *(uint32_t *)((int)&uStack_ec + iVar15);
+        *(uint32_t *)((int)auStack_88 + iVar15 + 8) = *(uint32_t *)((int)&auStack_f0[1] + iVar15);
         iVar15 = iVar16;
       } while (iVar16 != 0);
-      *piVar17 = (int)&uStack_10;
+      *piVar17 = (int)&auStack_10[0];
       build_exposure_param_block(uVar3,cStack_304.field_0x20,auStack_88 + 3,piVar7,(uint16_t *)*piVar17);
       free_heap_if_flagged_1045c402(auStack_88 + 3,2);
-      uVar11 = piVar7[uStack_10];
+      uVar11 = piVar7[auStack_10[0]];
       puVar14 = *(uint32_t **)(param_1 + 0x200);
       uVar1 = *(uint16_t *)(puVar14 + 1);
       uVar2 = *(uint16_t *)((int)puVar14 + 6);
@@ -173,14 +169,14 @@ void process_sensor_readout_buffers(int param_1)
           iVar15 = 8;
           do {
             iVar16 = iVar15 + -4;
-            *(uint32_t *)((int)auStack_30 + iVar15) = *(uint32_t *)((int)&uStack_ec + iVar15);
+            *(uint32_t *)((int)auStack_30 + iVar15) = *(uint32_t *)((int)&auStack_f0[1] + iVar15);
             iVar15 = iVar16;
           } while (iVar16 != 0);
-          *piVar17 = (int)&uStack_e;
+          *piVar17 = (int)&auStack_10[1];
           build_exposure_param_block(uVar3,uVar12,auStack_30 + 1,piVar8,(uint16_t *)*piVar17);
           free_heap_if_flagged_1045c402(auStack_30 + 1,2);
-          if (piVar8[uStack_e] != 0) {
-            uVar11 = piVar8[uStack_e];
+          if (piVar8[auStack_10[1]] != 0) {
+            uVar11 = piVar8[auStack_10[1]];
           }
         }
         if (((*(uint *)(param_1 + 0x1fc) & 4) != 0) && (*(int *)(param_1 + 0x208) != 0)) {
@@ -191,25 +187,25 @@ void process_sensor_readout_buffers(int param_1)
           do {
             iVar16 = iVar15 + -4;
             *(uint32_t *)((int)auStack_30 + iVar15 + 8) =
-                 *(uint32_t *)((int)&uStack_ec + iVar15);
+                 *(uint32_t *)((int)&auStack_f0[1] + iVar15);
             iVar15 = iVar16;
           } while (iVar16 != 0);
-          *piVar17 = (int)&uStack_c;
+          *piVar17 = (int)&auStack_10[2];
           build_exposure_param_block(uVar3,uVar12,auStack_30 + 3,piVar9,(uint16_t *)*piVar17);
           free_heap_if_flagged_1045c402(auStack_30 + 3,2);
-          if (uVar11 < (uint)piVar9[uStack_c]) {
-            uVar11 = piVar9[uStack_c];
+          if (uVar11 < (uint)piVar9[auStack_10[2]]) {
+            uVar11 = piVar9[auStack_10[2]];
           }
         }
         if (((*(uint *)(param_1 + 0x1fc) & 8) != 0) && (*(int *)(param_1 + 0x20c) != 0)) {
           auStack_310[0] = *(uint32_t *)(param_1 + 0x4c);
           uVar12 = get_aligned_next_pointer((int)pcVar6);
           copy_two_words_from_param2((int)(auStack_30 + 5),(int)&cStack_304);
-          *piVar17 = (int)&uStack_a;
+          *piVar17 = (int)&auStack_10[3];
           build_exposure_param_block(auStack_310[0],uVar12,auStack_30 + 5,piVar10,(uint16_t *)*piVar17);
           free_heap_if_flagged_1045c402(auStack_30 + 5,2);
-          if (uVar11 < (uint)piVar10[uStack_a]) {
-            uVar11 = piVar10[uStack_a];
+          if (uVar11 < (uint)piVar10[auStack_10[3]]) {
+            uVar11 = piVar10[auStack_10[3]];
           }
         }
         if (((*(uint *)(param_1 + 0x1fc) & 2) != 0) &&
@@ -302,7 +298,7 @@ void process_sensor_readout_buffers(int param_1)
     *(uint32_t *)(param_1 + 0x214) = 1;
   }
   *(uint32_t *)(param_1 + 0x210) = 0xc0017;
-  free_heap_if_flagged_1045c402(&uStack_f0,2);
+  free_heap_if_flagged_1045c402(&auStack_f0[0],2);
   cls_105b9458_delete(&cStack_304,2);
   return;
 }

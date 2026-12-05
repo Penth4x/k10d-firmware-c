@@ -34,7 +34,7 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     iVar3 = 0;
     iVar1 = 0;
     do {
-      if (*(int *)(&DAT_105b5374/*ROM*/ + iVar1) == _DAT_8001051c/*SDRAM*/) {
+      if (*(int *)((uint8_t *)&DAT_105b5374/*ROM*/ + iVar1) == _DAT_8001051c/*SDRAM*/) {
         return iVar3;
       }
       iVar1 = iVar1 + 4;
@@ -46,7 +46,7 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     iVar3 = 0;
     iVar1 = 0;
     do {
-      if (*(int *)(&DAT_105b5380/*ROM*/ + iVar1) == _DAT_80010520/*SDRAM*/) {
+      if (*(int *)((uint8_t *)&DAT_105b5380/*ROM*/ + iVar1) == _DAT_80010520/*SDRAM*/) {
         return iVar3;
       }
       iVar1 = iVar1 + 4;
@@ -58,7 +58,7 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     iVar3 = 0;
     iVar1 = 0;
     do {
-      if (*(int *)(&DAT_105b538c/*ROM*/ + iVar1) == _DAT_80010524/*SDRAM*/) {
+      if (*(int *)((uint8_t *)&DAT_105b538c/*ROM*/ + iVar1) == _DAT_80010524/*SDRAM*/) {
         return iVar3;
       }
       iVar1 = iVar1 + 4;
@@ -84,7 +84,7 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     iVar3 = 0;
     iVar1 = 0;
     do {
-      if (*(int *)(&DAT_105b534c/*ROM*/ + iVar1) == _DAT_80010518/*SDRAM*/) {
+      if (*(int *)((uint8_t *)&DAT_105b534c/*ROM*/ + iVar1) == _DAT_80010518/*SDRAM*/) {
         uVar2 = get_or_init_sram_block_105342fe();
         write_field_by_id((uint32_t *)(uVar2),(int)(0x29),(uint32_t)(iVar3));
         return iVar3;
@@ -98,7 +98,7 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     iVar3 = 0;
     iVar1 = 0;
     do {
-      if (*(int *)(&DAT_105b5398/*ROM*/ + iVar1) == _DAT_80010528/*SDRAM*/) {
+      if (*(int *)((uint8_t *)&DAT_105b5398/*ROM*/ + iVar1) == _DAT_80010528/*SDRAM*/) {
         return iVar3;
       }
       iVar1 = iVar1 + 4;
@@ -110,7 +110,7 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     iVar3 = 0;
     iVar1 = 0;
     do {
-      if (*(int *)(&DAT_105b53a8/*ROM*/ + iVar1) == _DAT_8001052c/*SDRAM*/) {
+      if (*(int *)((uint8_t *)&DAT_105b53a8/*ROM*/ + iVar1) == _DAT_8001052c/*SDRAM*/) {
         return iVar3;
       }
       iVar1 = iVar1 + 4;
@@ -125,7 +125,7 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     iVar3 = 0;
     iVar1 = 0;
     do {
-      if (*(int *)(&DAT_105b53f4/*ROM*/ + iVar1) == _DAT_80010540/*SDRAM*/) {
+      if (*(int *)((uint8_t *)&DAT_105b53f4/*ROM*/ + iVar1) == _DAT_80010540/*SDRAM*/) {
         return iVar3;
       }
       iVar1 = iVar1 + 4;

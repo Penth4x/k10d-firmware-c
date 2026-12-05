@@ -31,6 +31,6 @@ void register_menu_item_entry_10386070(cls_105592e8 *param_1,int param_2,int par
   call_helper_and_set_flag_10494b88(puVar1);
   iVar2 = menu_item_register((int)param_1);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-  (&param_1->field_0x44)[param_2] = 1;
+  ((uint8_t *)&param_1->field_0x44)[param_2] = 1;
   return;
 }

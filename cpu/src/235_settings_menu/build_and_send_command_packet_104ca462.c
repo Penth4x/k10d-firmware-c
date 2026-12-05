@@ -32,10 +32,7 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   uintptr_t sp;
   uint8_t *puVar11;
   uint8_t auStack_78 [4];
-  uint32_t uStack_40;
-  uint32_t uStack_3c;
-  uint32_t uStack_38;
-  uint32_t uStack_34;
+  uint32_t auStack_40[4];
   uint16_t uStack_30;
   uint16_t uStack_2e;
   uint16_t uStack_2c;
@@ -57,10 +54,10 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   uStack_2c = 0;
   uStack_2a = 0;
   uStack_28 = 0;
-  uStack_40 = 1;
-  uStack_3c = 0;
-  uStack_38 = 0;
-  uStack_34 = 0;
+  auStack_40[0] = 1;
+  auStack_40[1] = 0;
+  auStack_40[2] = 0;
+  auStack_40[3] = 0;
   uVar4 = (uint16_t)uVar6;
   uVar5 = (uint16_t)uVar8;
   _cfg_24.uStack_14 = uVar5;
@@ -70,10 +67,10 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     *(uint16_t *)(param_1 + 0x1da) = uVar5;
     *(uint16_t *)(param_1 + 0x1dc) = 0;
     *(uint16_t *)(param_1 + 0x1de) = extraout_r4;
-    uStack_3c = *(uint32_t *)(param_2 + 0x20);
-    uStack_38 = *(uint32_t *)(param_2 + 0x24);
-    uStack_34 = *(uint32_t *)(param_2 + 0x28);
-    uStack_40 = *(uint32_t *)(param_2 + 0x1c);
+    auStack_40[1] = *(uint32_t *)(param_2 + 0x20);
+    auStack_40[2] = *(uint32_t *)(param_2 + 0x24);
+    auStack_40[3] = *(uint32_t *)(param_2 + 0x28);
+    auStack_40[0] = *(uint32_t *)(param_2 + 0x1c);
     uStack_2a = 0;
     uStack_28 = 0;
     _cfg_24.uStack_20 = *(uint32_t *)(param_3 + 0x20);
@@ -103,10 +100,10 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_24.uStack_10 = uVar5;
     *(ushort *)(puVar11 + 2) = (ushort)DAT_105b94e2/*ROM*/;
     forward_event_with_payload(uVar6,&_cfg_24.uStack_24,(ushort)bVar1,(ushort)bVar2,*(uint16_t *)(puVar11 + 2));
-    uStack_3c = *(uint32_t *)(param_2 + 0x20);
-    uStack_38 = *(uint32_t *)(param_2 + 0x24);
-    uStack_34 = *(uint32_t *)(param_2 + 0x28);
-    uStack_40 = *(uint32_t *)(param_2 + 0x1c);
+    auStack_40[1] = *(uint32_t *)(param_2 + 0x20);
+    auStack_40[2] = *(uint32_t *)(param_2 + 0x24);
+    auStack_40[3] = *(uint32_t *)(param_2 + 0x28);
+    auStack_40[0] = *(uint32_t *)(param_2 + 0x1c);
     uStack_2a = 0;
     uStack_28 = 0;
     _cfg_24.uStack_20 = *(uint32_t *)(param_3 + 0x20);
@@ -123,6 +120,6 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_24.uStack_14 = *(uint16_t *)(param_1 + 0x1d2);
   }
   _cfg_24.uStack_10 = uVar5;
-  uVar6 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),&uStack_40,&_cfg_24.uStack_24);
+  uVar6 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),&auStack_40[0],&_cfg_24.uStack_24);
   return uVar6;
 }

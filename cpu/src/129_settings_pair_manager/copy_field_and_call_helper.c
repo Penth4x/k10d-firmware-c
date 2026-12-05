@@ -18,11 +18,10 @@ void copy_field_and_call_helper(int *param_1,int *param_2)
 
 {
   uintptr_t sp;
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
-  uStack_10 = *(uint32_t *)(*param_1 + 4);
-  uStack_c = uStack_10;
-  insert_node_at_head(param_1,&uStack_10,param_2);
+  auStack_10[0] = *(uint32_t *)(*param_1 + 4);
+  auStack_10[1] = auStack_10[0];
+  insert_node_at_head(param_1,&auStack_10[0],param_2);
   return;
 }

@@ -26,13 +26,13 @@ uint32_t fwupdate_check_markers_1046861c(void *param_1,int param_2)
   int *piVar5;
   
   bVar2 = false;
-  if (*(int *)(_DAT_800042c0/*SDRAM*/ + *(int *)(&DAT_105a8008/*ROM*/ + param_2 * 4) * 2) ==
+  if (*(int *)(_DAT_800042c0/*SDRAM*/ + *(int *)((uint8_t *)&DAT_105a8008/*ROM*/ + param_2 * 4) * 2) ==
       *(int *)((int)param_1 + 0x254)) {
     bVar2 = true;
     iVar3 = param_2 * 0xc;
     iVar1 = iVar3 + 0xc;
     do {
-      piVar5 = (int *)(_DAT_800042c0/*SDRAM*/ + *(int *)(&DAT_105a8010/*ROM*/ + iVar3) * 2);
+      piVar5 = (int *)(_DAT_800042c0/*SDRAM*/ + *(int *)((uint8_t *)&DAT_105a8010/*ROM*/ + iVar3) * 2);
       if (*piVar5 != *(int *)((int)param_1 + 0x254) * 0x10001) {
         bVar2 = false;
         break;

@@ -26,7 +26,7 @@ void register_menu_items_in_bulk(cls_10558568 *param_1)
     do {
       iVar1 = menu_item_register((int)param_1);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-      (&param_1->field_0x34)[iVar2] = 0;
+      ((uint8_t *)&param_1->field_0x34)[iVar2] = 0;
       iVar2 = iVar2 + 1;
     } while (iVar2 < (int)param_1->field_0x68);
   }

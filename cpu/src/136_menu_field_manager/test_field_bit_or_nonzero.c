@@ -33,7 +33,7 @@ uint32_t test_field_bit_or_nonzero(cls_105a6eac *param_1,int param_2)
   }
   else {
     uVar1 = 1;
-    if (((&param_1->field_0x4)[*(int *)(&DAT_105a6638/*ROM*/ + param_2 * 8)] & (&DAT_105a663c/*ROM*/)[param_2 * 8]
+    if (((&param_1->field_0x4)[*(int *)((uint8_t *)&DAT_105a6638/*ROM*/ + param_2 * 8)] & ((uint8_t *)&DAT_105a663c/*ROM*/)[param_2 * 8]
         ) == 0) {
       uVar1 = 0;
     }

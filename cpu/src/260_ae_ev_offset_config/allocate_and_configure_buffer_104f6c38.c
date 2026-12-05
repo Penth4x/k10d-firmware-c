@@ -29,15 +29,7 @@ void allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
   uintptr_t sp;
   uint8_t *puVar7;
   uint8_t auStack_4c [32];
-  uint16_t local_1a;
-  uint16_t uStack_18;
-  uint16_t uStack_16;
-  uint16_t uStack_14;
-  uint16_t uStack_12;
-  uint16_t uStack_10;
-  uint16_t uStack_e;
-  uint16_t uStack_c;
-  uint16_t uStack_a;
+  uint16_t auStack_1a[9];
   
   puVar7 = auStack_4c;
   call_helper_with_128_128(param_1,param_2);
@@ -46,19 +38,19 @@ void allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
   pvVar4 = (void *)get_system_heap();
   pvVar4 = (void *)mempool_get_block(pvVar4,(void *)((uint)uVar1 * (uint)uVar2),0);
   if (pvVar4 != 0) {
-    local_1a = 0xff00;
-    uStack_18 = 0;
-    uStack_16 = 0x100;
-    uStack_14 = 0xff00;
-    uStack_12 = 0;
-    uStack_10 = 0x100;
-    uStack_e = 0xff00;
-    uStack_c = 0;
-    uStack_a = 0x100;
+    auStack_1a[0] = 0xff00;
+    auStack_1a[1] = 0;
+    auStack_1a[2] = 0x100;
+    auStack_1a[3] = 0xff00;
+    auStack_1a[4] = 0;
+    auStack_1a[5] = 0x100;
+    auStack_1a[6] = 0xff00;
+    auStack_1a[7] = 0;
+    auStack_1a[8] = 0x100;
     iVar6 = param_2[1];
     uVar3 = *(uint16_t *)(param_2 + 4);
     *(uint16_t *)(puVar7 + 2) = *(uint16_t *)((int)param_2 + 0x12);
-    *(uint16_t **)(puVar7 + 4) = &local_1a;
+    *(uint16_t **)(puVar7 + 4) = &auStack_1a[0];
     *(uint16_t *)(puVar7 + 10) = 0;
     *(uint16_t *)(puVar7 + 0xe) = 0;
     *(uint16_t *)(puVar7 + 0x12) = 0;

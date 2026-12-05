@@ -47,59 +47,59 @@ void copy_settings_per_mode(uint32_t param_1,int param_2)
     iStack_24 = 2;
     iVar3 = 0;
     do {
-      if (*(int *)(&DAT_105b9094/*ROM*/ + iVar3) != iVar1) {
-        iVar4 = *(int *)(&DAT_105b9188/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b9098/*ROM*/ + iVar3));
+      if (*(int *)((uint8_t *)&DAT_105b9094/*ROM*/ + iVar3) != iVar1) {
+        iVar4 = *(int *)((uint8_t *)&DAT_105b9188/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b9098/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b918c/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b909c/*ROM*/ + iVar3));
+        iVar4 = *(int *)((uint8_t *)&DAT_105b918c/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b909c/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b9190/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90a0/*ROM*/ + iVar3));
-        setting_set(param_2,iVar4 + iStack_34,uVar2);
-      }
-      if (*(int *)(&DAT_105b90a4/*ROM*/ + iVar3) != iVar1) {
-        iVar4 = *(int *)(&DAT_105b9198/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90a8/*ROM*/ + iVar3));
-        setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b919c/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90ac/*ROM*/ + iVar3));
-        setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b91a0/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90b0/*ROM*/ + iVar3));
+        iVar4 = *(int *)((uint8_t *)&DAT_105b9190/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90a0/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
       }
-      if (*(int *)(&DAT_105b90b4/*ROM*/ + iVar3) != iVar1) {
-        iVar4 = *(int *)(&DAT_105b91a8/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90b8/*ROM*/ + iVar3));
+      if (*(int *)((uint8_t *)&DAT_105b90a4/*ROM*/ + iVar3) != iVar1) {
+        iVar4 = *(int *)((uint8_t *)&DAT_105b9198/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90a8/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b91ac/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90bc/*ROM*/ + iVar3));
+        iVar4 = *(int *)((uint8_t *)&DAT_105b919c/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90ac/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b91b0/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90c0/*ROM*/ + iVar3));
-        setting_set(param_2,iVar4 + iStack_34,uVar2);
-      }
-      if (*(int *)(&DAT_105b90c4/*ROM*/ + iVar3) != iVar1) {
-        iVar4 = *(int *)(&DAT_105b91b8/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90c8/*ROM*/ + iVar3));
-        setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b91bc/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90cc/*ROM*/ + iVar3));
-        setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b91c0/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90d0/*ROM*/ + iVar3));
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91a0/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90b0/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
       }
-      if (*(int *)(&DAT_105b90d4/*ROM*/ + iVar3) != iVar1) {
-        iVar4 = *(int *)(&DAT_105b91c8/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90d8/*ROM*/ + iVar3));
+      if (*(int *)((uint8_t *)&DAT_105b90b4/*ROM*/ + iVar3) != iVar1) {
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91a8/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90b8/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b91cc/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90dc/*ROM*/ + iVar3));
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91ac/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90bc/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
-        iVar4 = *(int *)(&DAT_105b91d0/*ROM*/ + iVar3);
-        uVar2 = setting_get(param_2,*(int *)(&DAT_105b90e0/*ROM*/ + iVar3));
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91b0/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90c0/*ROM*/ + iVar3));
+        setting_set(param_2,iVar4 + iStack_34,uVar2);
+      }
+      if (*(int *)((uint8_t *)&DAT_105b90c4/*ROM*/ + iVar3) != iVar1) {
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91b8/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90c8/*ROM*/ + iVar3));
+        setting_set(param_2,iVar4 + iStack_34,uVar2);
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91bc/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90cc/*ROM*/ + iVar3));
+        setting_set(param_2,iVar4 + iStack_34,uVar2);
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91c0/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90d0/*ROM*/ + iVar3));
+        setting_set(param_2,iVar4 + iStack_34,uVar2);
+      }
+      if (*(int *)((uint8_t *)&DAT_105b90d4/*ROM*/ + iVar3) != iVar1) {
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91c8/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90d8/*ROM*/ + iVar3));
+        setting_set(param_2,iVar4 + iStack_34,uVar2);
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91cc/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90dc/*ROM*/ + iVar3));
+        setting_set(param_2,iVar4 + iStack_34,uVar2);
+        iVar4 = *(int *)((uint8_t *)&DAT_105b91d0/*ROM*/ + iVar3);
+        uVar2 = setting_get(param_2,*(int *)((uint8_t *)&DAT_105b90e0/*ROM*/ + iVar3));
         setting_set(param_2,iVar4 + iStack_34,uVar2);
       }
       iVar3 = iVar3 + 0x50;

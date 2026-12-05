@@ -36,13 +36,13 @@ void actuator_drive
   bVar1 = *param_2;
   while (uVar2 = (uint)bVar1, uVar2 != 0) {
     if ((0x1f < uVar2) && (uVar2 < 0x87)) {
-      iVar3 = *(int *)(&DAT_1061e5a8 + (uVar2 - 0x20) * 4);
+      iVar3 = *(int *)((uint8_t *)&DAT_1061e5a8 + (uVar2 - 0x20) * 4);
       *piVar5 = param_5;
       *(uint16_t *)((int)piVar5 + 6) = param_6;
       *(uint16_t *)((int)piVar5 + 10) = param_7;
       *(uint16_t *)((int)piVar5 + 0xe) = param_8;
       *(uint16_t *)((int)piVar5 + 0x12) = param_9;
-      expand_bayer_macro_to_rgb(param_1,&DAT_1061e744 + iVar3,uVar4,(uint)(ushort)param_4 * 0x30 & 0xffff,*piVar5
+      expand_bayer_macro_to_rgb(param_1,(uint8_t *)&DAT_1061e744 + iVar3,uVar4,(uint)(ushort)param_4 * 0x30 & 0xffff,*piVar5
                    ,*(ushort *)((int)piVar5 + 6),*(ushort *)((int)piVar5 + 10),
                    *(ushort *)((int)piVar5 + 0xe),*(ushort *)((int)piVar5 + 0x12));
       uVar4 = uVar4 + 0x18 & 0xffff;

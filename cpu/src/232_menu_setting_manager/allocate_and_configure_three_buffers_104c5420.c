@@ -47,8 +47,7 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
   uint8_t uStack_23f;
   uint8_t uStack_23e;
   uint8_t uStack_23d;
-  uint16_t uStack_23c;
-  uint16_t uStack_23a;
+  uint16_t auStack_23c[2];
   uint32_t uStack_238;
   uint32_t uStack_234;
   uint32_t auStack_230 [122];
@@ -105,7 +104,7 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
         uVar9 = get_aligned_next_pointer((int)auStack_274);
         uVar1 = uStack_234;
         uVar16 = uStack_238;
-        *puVar17 = *(uint32_t *)&uStack_23c;
+        *puVar17 = *(uint32_t *)&auStack_23c[0];
         puVar17[1] = uVar16;
         puVar17[2] = uVar1;
         *(ushort *)((int)puVar17 + 0xe) = uVar12;
@@ -125,8 +124,8 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
         uStack_2c = 0;
         uStack_2a = 0;
         uStack_28 = 0;
-        *(uint16_t*)((char*)&(auStack_40[1])+0) = uStack_23c;
-        *(uint16_t*)((char*)&(auStack_40[1])+2) = uStack_23a;
+        *(uint16_t*)((char*)&(auStack_40[1])+0) = auStack_23c[0];
+        *(uint16_t*)((char*)&(auStack_40[1])+2) = auStack_23c[1];
         auStack_40[2] = uStack_238;
         auStack_40[3] = uStack_234;
         *(uint8_t*)((char*)&(auStack_40[0])+0) = uStack_240;

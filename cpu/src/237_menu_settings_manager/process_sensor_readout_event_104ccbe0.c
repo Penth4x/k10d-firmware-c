@@ -40,10 +40,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
   uint8_t auStack_540 [4];
   int iStack_514;
   cls_105b9458 cStack_4e0;
-  uint32_t uStack_2cc;
-  uint32_t uStack_2c8;
-  uint32_t uStack_2c4;
-  uint32_t uStack_2c0;
+  uint32_t auStack_2cc[4];
   uint16_t uStack_2bc;
   uint16_t uStack_2ba;
   uint16_t uStack_2b8;
@@ -51,19 +48,13 @@ void process_sensor_readout_event_104ccbe0(int param_1)
   uint16_t uStack_2b4;
   uint8_t auStack_2b0 [92];
   cls_105b9458 cStack_254;
-  uint32_t uStack_40;
-  uint32_t uStack_3c;
-  uint32_t uStack_38;
-  uint32_t uStack_34;
+  uint32_t auStack_40[4];
   uint16_t uStack_30;
   uint16_t uStack_2e;
   uint16_t uStack_2c;
   uint16_t uStack_2a;
   uint16_t uStack_28;
-  uint32_t uStack_24;
-  uint32_t uStack_20;
-  uint32_t uStack_1c;
-  uint32_t uStack_18;
+  uint32_t auStack_24[4];
   uint16_t uStack_14;
   uint16_t uStack_12;
   uint16_t uStack_10;
@@ -101,11 +92,11 @@ void process_sensor_readout_event_104ccbe0(int param_1)
           uStack_2b8 = 0;
           uStack_2b6 = 0;
           uStack_2b4 = 0;
-          uStack_2c8 = cStack_4e0.field_0x20;
-          uStack_2c4 = cStack_4e0.field_0x24;
-          uStack_2c0 = cStack_4e0.field_0x28;
+          auStack_2cc[1] = cStack_4e0.field_0x20;
+          auStack_2cc[2] = cStack_4e0.field_0x24;
+          auStack_2cc[3] = cStack_4e0.field_0x28;
           ppuVar11 = &cStack_4e0.field_0x2c;
-          uStack_2cc = cStack_4e0.field_0x1c;
+          auStack_2cc[0] = cStack_4e0.field_0x1c;
           uVar3 = return_first_word_1045c514(ppuVar11);
           uStack_2b8 = (short)uVar3;
           uVar3 = return_first_word_1045c514(ppuVar11);
@@ -130,7 +121,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
           uVar7 = get_aligned_next_pointer(iVar6);
           uVar3 = (*(code *)0x1052d626/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
           *piVar12 = uVar3;
-          bVar10 = initialize_sensor_object_from_config(iVar4,iStack_514,uVar7,(int)&uStack_2cc,*piVar12);
+          bVar10 = initialize_sensor_object_from_config(iVar4,iStack_514,uVar7,(int)&auStack_2cc[0],*piVar12);
           if (bVar10) {
             if (*(char *)(param_1 + 500) == '\0') {
               iVar4 = compare_two_structs_by_mode(param_1,0,&cStack_4e0,*(void **)(param_1 + 0x1e4));
@@ -165,10 +156,10 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                     destroy_five_member_objects(auStack_2b0,2);
                     goto LAB_104cd368;
                   }
-                  uStack_40 = 1;
-                  uStack_3c = 0;
-                  uStack_38 = 0;
-                  uStack_34 = 0;
+                  auStack_40[0] = 1;
+                  auStack_40[1] = 0;
+                  auStack_40[2] = 0;
+                  auStack_40[3] = 0;
                   uStack_30 = 0;
                   uStack_2e = 0;
                   uStack_2c = 0;
@@ -179,10 +170,10 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   uStack_10 = 0;
                   uStack_e = 0;
                   uStack_c = 0;
-                  uStack_20 = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x20);
-                  uStack_1c = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x24);
-                  uStack_18 = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x28);
-                  uStack_24 = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x1c);
+                  auStack_24[1] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x20);
+                  auStack_24[2] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x24);
+                  auStack_24[3] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x28);
+                  auStack_24[0] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x1c);
                   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   uStack_10 = (short)uVar3;
                   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x2c));
@@ -196,12 +187,12 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   bVar1 = (&DAT_105b94e0/*ROM*/)[iVar4];
                   bVar2 = (&DAT_105b94e1/*ROM*/)[iVar4];
                   *(ushort *)((int)piVar12 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar4];
-                  forward_event_with_payload(uVar3,&uStack_24,(ushort)bVar1,(ushort)bVar2,
+                  forward_event_with_payload(uVar3,&auStack_24[0],(ushort)bVar1,(ushort)bVar2,
                                *(uint16_t *)((int)piVar12 + 2));
-                  uStack_3c = cStack_254.field_0x20;
-                  uStack_38 = cStack_254.field_0x24;
-                  uStack_34 = cStack_254.field_0x28;
-                  uStack_40 = cStack_254.field_0x1c;
+                  auStack_40[1] = cStack_254.field_0x20;
+                  auStack_40[2] = cStack_254.field_0x24;
+                  auStack_40[3] = cStack_254.field_0x28;
+                  auStack_40[0] = cStack_254.field_0x1c;
                   ppuVar11 = &cStack_254.field_0x2c;
                   uVar3 = return_first_word_1045c514(ppuVar11);
                   uStack_2c = (short)uVar3;
@@ -223,10 +214,10 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                                (uint)((ulonglong)uVar14 >> 0x20),(uint)uVar14);
                   uVar7 = normalize_fixed_point_value_105448ac(extraout_r4,extraout_r5);
                   uVar8 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x2c));
-                  uStack_20 = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x20);
-                  uStack_1c = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x24);
-                  uStack_18 = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x28);
-                  uStack_24 = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x1c);
+                  auStack_24[1] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x20);
+                  auStack_24[2] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x24);
+                  auStack_24[3] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x28);
+                  auStack_24[0] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x1c);
                   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   uStack_14 = (uint16_t)(uVar7 & 0xfffe);
                   uStack_10 = (short)uVar3;
@@ -234,7 +225,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   uStack_c = 0;
                   uStack_12 = (short)uVar3;
                   uStack_e = (ushort)((int)((uVar8 & 0xffff) - (uVar7 & 0xfffe)) / 2) & 0xfffe;
-                  iVar4 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),&uStack_40,&uStack_24);
+                  iVar4 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),&auStack_40[0],&auStack_24[0]);
                   if (iVar4 != 0) {
                     *(uint8_t *)(*(int *)(param_1 + 0x1e4) + 0x210) = 1;
                     copy_large_struct((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x34),puVar5);

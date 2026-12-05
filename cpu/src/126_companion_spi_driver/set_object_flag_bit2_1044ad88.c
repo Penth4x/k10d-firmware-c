@@ -16,21 +16,20 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void set_object_flag_bit2_1044ad88(uint32_t *param_1,int param_2)
 
 {
   byte bVar1;
   
   call_kernel_with_short_id(param_1);
+  DAT_00000300 = 0;
   if (param_2 == 0) {
     bVar1 = *(byte *)(param_1[2] + 0x28) & 0xfb;
   }
   else {
     bVar1 = *(byte *)(param_1[2] + 0x28) | 4;
   }
-  _DAT_00000300 = 0;
+  DAT_00000300 = 0;
   *(byte *)(param_1[2] + 0x28) = bVar1;
   check_kernel_call_success_10459d88(param_1);
   return;

@@ -14,12 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void clear_status_bit_mask(void *param_1,ushort param_2)
 
 {
-  _DAT_00000300 = 0;
+  DAT_00000300 = 0;
+  DAT_00000300 = 0;
   *(ushort *)(*(int *)((int)param_1 + 8) + 0x3a) =
        *(ushort *)(*(int *)((int)param_1 + 8) + 0x3a) & (param_2 & 0x1ff ^ 0xffff);
   return;

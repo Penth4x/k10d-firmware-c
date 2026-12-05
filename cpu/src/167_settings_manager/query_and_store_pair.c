@@ -26,18 +26,17 @@ uint32_t query_and_store_pair(int param_1,uint16_t *param_2)
   int iVar2;
   uint32_t uVar3;
   uintptr_t sp;
-  int iStack_10;
-  int iStack_c;
+  int auStack_10[2];
   
-  iStack_10 = 0;
-  iStack_c = 0;
-  read_field_at_offset_eight_104766f6(*(uint32_t *)(param_1 + 8),&iStack_10);
+  auStack_10[0] = 0;
+  auStack_10[1] = 0;
+  read_field_at_offset_eight_104766f6(*(uint32_t *)(param_1 + 8),&auStack_10[0]);
   uVar3 = 0;
-  if (iStack_10 != 0) {
+  if (auStack_10[0] != 0) {
     iVar1 = call_helper_with_field_at_offset_8_104767e6(*(int *)(param_1 + 8));
     invoke_virtual_slot_two_and_store_result(*(uint32_t *)(param_1 + 8),iVar1,*(uint32_t *)(param_1 + 0xc));
-    check_and_fetch_value_10476550(*(uint32_t *)(param_1 + 8),iVar1,&iStack_c);
-    if (iStack_c == 0) {
+    check_and_fetch_value_10476550(*(uint32_t *)(param_1 + 8),iVar1,&auStack_10[1]);
+    if (auStack_10[1] == 0) {
       iVar1 = iterate_until_condition_met(param_1,iVar1);
       iVar2 = call_helper_with_field_at_offset_8_104767e6(*(int *)(param_1 + 8));
       if (iVar1 == iVar2) {

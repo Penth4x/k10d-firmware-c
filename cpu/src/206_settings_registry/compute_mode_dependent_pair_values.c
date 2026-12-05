@@ -27,8 +27,7 @@ void compute_mode_dependent_pair_values(int param_1,int param_2)
   uintptr_t sp;
   int *piVar6;
   uint8_t auStack_30 [12];
-  ushort uStack_c;
-  ushort uStack_a;
+  ushort auStack_c[2];
   
   piVar6 = (int *)auStack_30;
   iVar1 = call_virtual_slot_two_104a290e((uint32_t)param_1);
@@ -41,8 +40,8 @@ void compute_mode_dependent_pair_values(int param_1,int param_2)
     uVar4 = 0xb4;
   }
   else {
-    uStack_c = 0;
-    uStack_a = 0;
+    auStack_c[0] = 0;
+    auStack_c[1] = 0;
     uVar2 = *(uint32_t *)(param_1 + 0x2c);
     iVar1 = **(int **)(param_1 + 0x14);
     uVar3 = (((vtbl_entry*)(iVar1))[2].fn)
@@ -52,13 +51,13 @@ void compute_mode_dependent_pair_values(int param_1,int param_2)
     uVar5 = (((vtbl_entry*)(iVar1))[2].fn)
                       ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[2].adj,5);
     iVar1 = *(int *)(param_1 + 0x18);
-    *piVar6 = (int)&uStack_c;
-    piVar6[1] = (int)&uStack_a;
+    *piVar6 = (int)&auStack_c[0];
+    piVar6[1] = (int)&auStack_c[1];
     piVar6[2] = iVar1;
     validate_and_lookup_pair(uVar2,uVar3 & 0xff,uVar4,uVar5 & 0xff,(uint16_t *)*piVar6,(uint16_t *)piVar6[1]
                  ,(int *)piVar6[2]);
-    uVar3 = (uint)uStack_c;
-    uVar4 = (uint)uStack_a;
+    uVar3 = (uint)auStack_c[0];
+    uVar4 = (uint)auStack_c[1];
   }
   write_to_dynamic_array(param_2,0,uVar3);
   write_to_dynamic_array(param_2,1,uVar4);

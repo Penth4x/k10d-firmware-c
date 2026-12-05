@@ -8,7 +8,7 @@
  *   0x7c) and proceeds through a series of helper calls: resolve_file_path_and_read, a
  *   direct call at 0x10539f70, allocate_and_link_event_node_105382e4,
  *   send_lens_command_block, and process_buffered_data_block. It constructs a parameter
- *   block on the stack (uStack_52..uStack_64) from values returned by
+ *   block on the stack (uStack_52..auStack_64[0]) from values returned by
  *   call_single_helper_1047f97e. On success, it calls decrement_lens_update_step and
  *   try_primary_then_fallback_loader; on failure, it invokes cleanup routines like
  *   dispatch_lens_fw_update_step_1053d138. The module context suggests lens firmware
@@ -30,8 +30,7 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
   int *piVar5;
   uint8_t auStack_74 [4];
   uint auStack_70 [3];
-  uint32_t uStack_64;
-  uint32_t uStack_60;
+  uint32_t auStack_64[2];
   ushort uStack_5c;
   ushort uStack_5a;
   ushort uStack_58;
@@ -39,9 +38,7 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
   ushort uStack_54;
   uint8_t uStack_52;
   byte bStack_51;
-  int iStack_3c;
-  int iStack_38;
-  int iStack_34;
+  int auStack_3c[3];
   ushort uStack_2e;
   short sStack_2a;
   short sStack_26;
@@ -68,19 +65,19 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
              (iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0x13,(int *)&piStack_14,auStack_70), iVar2 == 0))
           {
             bStack_51 = bStack_51 | 0x10;
-            call_single_helper_1047f97e((uint32_t)(&iStack_3c));
+            call_single_helper_1047f97e((uint32_t)(&auStack_3c[0]));
             pvVar1 = pvStack_c;
-            uStack_5a = (ushort)(iStack_3c / 2) | (ushort)(iStack_38 << 5) |
-                        (ushort)(iStack_34 << 0xb);
+            uStack_5a = (ushort)(auStack_3c[0] / 2) | (ushort)(auStack_3c[1] << 5) |
+                        (ushort)(auStack_3c[2] << 0xb);
             uVar4 = (uint)uStack_5a;
             uStack_5c = (sStack_2a + 1) * 0x20 | uStack_2e | (sStack_26 + -0x50) * 0x200;
             uStack_52 = 0;
             uVar3 = (uint)uStack_5c;
-            uStack_60 = 0;
+            auStack_64[1] = 0;
             uStack_58 = uStack_5c;
             uStack_56 = uStack_5a;
             uStack_54 = uStack_5c;
-            *piVar5 = (int)&uStack_64;
+            *piVar5 = (int)&auStack_64[0];
             iVar2 = send_lens_command_block(pvVar1,uVar3,uVar4,auStack_70[0],(uint *)*piVar5);
             if (iVar2 == 0) {
               iVar2 = process_buffered_data_block(pvStack_c,auStack_70);
@@ -94,7 +91,7 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
                 }
               }
               else {
-                dispatch_lens_fw_update_step_1053d138(pvStack_c,uStack_64,*(uint32_t *)((int)pvStack_c + 0x54),0);
+                dispatch_lens_fw_update_step_1053d138(pvStack_c,auStack_64[0],*(uint32_t *)((int)pvStack_c + 0x54),0);
                 decrement_lens_update_step(0x13,piStack_14);
                 try_primary_then_fallback_loader(pvStack_c);
               }

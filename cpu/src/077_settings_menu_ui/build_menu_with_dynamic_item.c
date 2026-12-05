@@ -23,8 +23,7 @@ void build_menu_with_dynamic_item(int *param_1)
   uint32_t uVar2;
   short *psVar3;
   uintptr_t sp;
-  short sStack_c;
-  short sStack_a;
+  short auStack_c[2];
   
   uVar2 = menu_item_register(*param_1);
   psVar3 = (short *)((int)param_1 + 0x2a);
@@ -33,9 +32,9 @@ void build_menu_with_dynamic_item(int *param_1)
   menu_list_build((int *)(uVar2),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
   uVar1 = *(ushort *)((int)param_1 + 0x2a);
   if (uVar1 == 0) {
-    sStack_c = 0xc;
+    auStack_c[0] = 0xc;
     uVar2 = menu_item_register(*param_1);
-    psVar3 = &sStack_c;
+    psVar3 = &auStack_c[0];
   }
   else if (uVar1 < 0xc) {
     uVar2 = menu_item_register(*param_1);
@@ -44,9 +43,9 @@ void build_menu_with_dynamic_item(int *param_1)
     uVar2 = menu_item_register(*param_1);
   }
   else {
-    sStack_a = uVar1 - 0xc;
+    auStack_c[1] = uVar1 - 0xc;
     uVar2 = menu_item_register(*param_1);
-    psVar3 = &sStack_a;
+    psVar3 = &auStack_c[1];
   }
   menu_list_build((int *)(uVar2),(uint16_t *)(psVar3),(uint8_t)(2),(uint8_t)(0));
   uVar2 = menu_item_register(*param_1);

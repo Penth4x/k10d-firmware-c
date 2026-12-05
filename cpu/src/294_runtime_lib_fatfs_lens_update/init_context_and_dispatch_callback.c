@@ -20,27 +20,26 @@ int init_context_and_dispatch_callback(void *param_1,uint8_t *param_2,int param_
 {
   int iVar1;
   uintptr_t sp;
-  int iStack_10;
-  int iStack_c;
+  int auStack_10[2];
   
   if ((param_2 == (uint8_t *)0x0) || (param_3 == 0)) {
     iVar1 = -0x16;
   }
   else {
     *param_2 = 0;
-    iVar1 = allocate_lens_update_slot(&iStack_c);
+    iVar1 = allocate_lens_update_slot(&auStack_10[1]);
     if (iVar1 == 0) {
       if (param_1 == 0) {
-        iStack_10 = *(int *)(iStack_c + 8);
+        auStack_10[0] = *(int *)(auStack_10[1] + 8);
       }
       else {
-        iVar1 = lookup_table_entry_by_match(param_1,&iStack_10);
+        iVar1 = lookup_table_entry_by_match(param_1,&auStack_10[0]);
         if (iVar1 != 0) {
           return iVar1;
         }
       }
-      if (*(short *)(*(int *)(iStack_10 + 100) + 0xe) == 0) {
-        iVar1 = (*(code *)0x1053ed6c/*ROM*/)(iStack_10,iStack_c,param_2,param_3);
+      if (*(short *)(*(int *)(auStack_10[0] + 100) + 0xe) == 0) {
+        iVar1 = (*(code *)0x1053ed6c/*ROM*/)(auStack_10[0],auStack_10[1],param_2,param_3);
         if (iVar1 < 0) {
           *param_2 = 0;
         }

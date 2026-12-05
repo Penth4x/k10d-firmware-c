@@ -63,8 +63,8 @@ void init_object_substructures_103d4076(cls_1059630c *param_1,uint32_t param_2,v
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1960011,(void *)0x218,(void *)0x60);
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1960012,(void *)0x20,(void *)0xc0);
   iVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1960013,(void *)0x248,(void *)0x60));
-  puVar17 = &DAT_00000200;
-  puVar18 = &DAT_00000060;
+  puVar17 = (uint8_t *)&DAT_00000200;
+  puVar18 = (uint8_t *)&DAT_00000060;
   iVar16 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1960014,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
   iterate_and_remove_list_entry(pvVar13,pvVar14,puVar17,puVar18);
   iterate_and_remove_list_entry(pvVar13,pvVar15,puVar17,puVar18);

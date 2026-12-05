@@ -40,8 +40,7 @@ int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
   void *pvStack_5c;
   uint uStack_58;
   uint32_t uStack_54;
-  int iStack_50;
-  int iStack_4c;
+  int auStack_50[2];
   uint uStack_48;
   uint uStack_44;
   void *pvStack_40;
@@ -90,13 +89,13 @@ LAB_105377b6:
           uVar1 = uStack_48;
           *piVar6 = (int)&_cfg_34.uStack_30;
           piVar6[1] = 1;
-          iVar2 = send_data_chunk_with_retry(param_1,uVar1,(int *)&pvStack_5c,&iStack_50,(int *)*piVar6,
+          iVar2 = send_data_chunk_with_retry(param_1,uVar1,(int *)&pvStack_5c,&auStack_50[0],(int *)*piVar6,
                                *(byte *)((int)piVar6 + 7));
           if (iVar2 != 0) {
             if (iVar2 == -6) {
               return -6;
             }
-            if (iStack_4c != 0) {
+            if (auStack_50[1] != 0) {
               dispatch_lens_fw_update_step_1053d138(param_1,_cfg_34.uStack_30,*(uint32_t *)((int)param_1 + 0x54),0);
             }
             if (uStack_6c == 0) {

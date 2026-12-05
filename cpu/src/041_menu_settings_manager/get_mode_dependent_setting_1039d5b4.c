@@ -59,5 +59,5 @@ uint32_t get_mode_dependent_setting_1039d5b4(int *param_1,int param_2)
   }
   iVar1 = setting_get(iVar1,iVar4);
 LAB_1039d630:
-  return *(uint32_t *)(&DAT_10563e90/*ROM*/ + iVar1 * 4);
+  return *(uint32_t *)((uint8_t *)&DAT_10563e90/*ROM*/ + iVar1 * 4);
 }

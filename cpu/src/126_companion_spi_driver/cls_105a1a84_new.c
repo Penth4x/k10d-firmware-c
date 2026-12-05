@@ -68,7 +68,6 @@ int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
     param_1->field_0x3c4 = 0;
     param_1->field_0x3c8 = 0;
     param_1->field_0x3b4 = 0;
-    param_1->field_0x3b6 = 0;
     param_1->field_0x3b8 = 0;
     param_1->field_0x3bc = 0;
     param_1->field_0x3c0 = 0;

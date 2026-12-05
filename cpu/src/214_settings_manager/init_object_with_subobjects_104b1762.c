@@ -33,8 +33,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   uintptr_t sp;
   int *piVar12;
   uint8_t auStack_24 [4];
-  uint32_t uStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
   piVar12 = (int *)auStack_24;
   uVar2 = get_or_init_sram_block_104b0a5e();
@@ -49,11 +48,11 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   param_1[0xb] = iVar4;
   iVar4 = (uintptr_t)(cls_105fa6ac_new((cls_105fa6ac *)0x0));
   param_1[0xc] = iVar4;
-  uStack_10 = 0;
-  uStack_c = 1;
-  iVar4 = map_array_with_helper(param_1,0,&uStack_10,2);
+  auStack_10[0] = 0;
+  auStack_10[1] = 1;
+  iVar4 = map_array_with_helper(param_1,0,&auStack_10[0],2);
   *param_1 = iVar4;
-  iVar4 = map_array_with_helper(param_1,1,&uStack_10,2);
+  iVar4 = map_array_with_helper(param_1,1,&auStack_10[0],2);
   param_1[1] = iVar4;
   uVar8 = lookup_table_entry_by_key(uVar2,0,0,1);
   uVar9 = lookup_table_entry_by_key(uVar2,0,1,1);
@@ -111,7 +110,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   piVar7 = (int *)param_1[0x12];
   iVar4 = *piVar7;
   sVar1 = *(short *)(iVar4 + 0xa8);
-  uVar2 = FUN_104abed0(pbVar3);
+  uVar2 = FUN_104abed0((int)(pbVar3));
   (((vtbl_entry*)(iVar4))[21].fn)((int)piVar7 + (int)sVar1,uVar2);
   *(int *)(param_1[0x12] + 0x28) = param_1[0xf];
   *(int *)(param_1[0x12] + 0x2c) = param_1[0x10];

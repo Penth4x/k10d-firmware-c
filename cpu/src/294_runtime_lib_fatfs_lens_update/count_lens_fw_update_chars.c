@@ -51,7 +51,7 @@ LAB_105452a6:
       return iVar2;
     }
     if (*_cfg_10.pbStack_c != 0x25) {
-      if (((&DAT_106220f1)[*_cfg_10.pbStack_c] & 4) == 0) {
+      if ((((uint8_t *)&DAT_106220f1)[*_cfg_10.pbStack_c] & 4) == 0) {
         if (*_cfg_10.pbStack_c != *_cfg_10.pbStack_10) {
           if (*_cfg_10.pbStack_10 == 0) {
             iVar1 = -1;
@@ -65,8 +65,8 @@ LAB_105452a6:
       else {
         do {
           _cfg_10.pbStack_c = _cfg_10.pbStack_c + 1;
-        } while (((&DAT_106220f1)[*_cfg_10.pbStack_c] & 4) != 0);
-        while (((&DAT_106220f1)[*_cfg_10.pbStack_10] & 4) != 0) {
+        } while ((((uint8_t *)&DAT_106220f1)[*_cfg_10.pbStack_c] & 4) != 0);
+        while ((((uint8_t *)&DAT_106220f1)[*_cfg_10.pbStack_10] & 4) != 0) {
           _cfg_10.pbStack_10 = _cfg_10.pbStack_10 + 1;
           *(uint *)_DAT_80014a6c/*SDRAM*/ = *(uint *)_DAT_80014a6c/*SDRAM*/ + 1;
         }

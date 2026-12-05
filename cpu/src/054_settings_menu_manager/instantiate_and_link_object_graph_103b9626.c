@@ -187,9 +187,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   iVar38 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1010030,(void *)0x1b4,(void *)0x44));
   iVar39 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1010021,(void *)0x260,(void *)0x48));
   iVar40 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1010022,(void *)0x260,(void *)200));
-  puVar55 = &DAT_00000044;
+  puVar55 = (uint8_t *)&DAT_00000044;
   pvVar41 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1010031,(void *)0x1b4,(void *)(uint32_t)param_4);
-  puVar51 = &DAT_00000048;
+  puVar51 = (uint8_t *)&DAT_00000048;
   iVar42 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x48));
   copy_four_words_to_offset_0xa0(pvVar41,iVar42);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
@@ -234,9 +234,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   iVar38 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1010030,(void *)0x1b4,(void *)0x44));
   iVar39 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x101002d,(void *)0x260,(void *)0x48));
   iVar40 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x101002e,(void *)0x260,(void *)0xc4));
-  puVar55 = &DAT_00000044;
+  puVar55 = (uint8_t *)&DAT_00000044;
   pvVar37 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1010032,(void *)0x1b4,(void *)(uint32_t)param_4);
-  puVar51 = &DAT_00000048;
+  puVar51 = (uint8_t *)&DAT_00000048;
   iVar42 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x48));
   copy_four_words_to_offset_0xa0(pvVar37,iVar42);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
@@ -301,9 +301,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   invoke_virtual_then_call_helper_10494188((int)pvVar37,iVar34);
   pvVar41 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x101003e,(void *)0x19c,(void *)0x60);
   iVar34 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1010040,(void *)0x1b4,(void *)0x5c));
-  puVar55 = &DAT_0000005c;
+  puVar55 = (uint8_t *)&DAT_0000005c;
   pvVar43 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x101003f,(void *)0x1b4,(void *)(uint32_t)param_4);
-  puVar51 = &DAT_00000060;
+  puVar51 = (uint8_t *)&DAT_00000060;
   iVar38 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60));
   copy_four_words_to_offset_0xa0(pvVar43,iVar38);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
@@ -346,9 +346,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   invoke_virtual_then_call_helper_10494188((int)pvVar41,iVar34);
   iVar34 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x101004b,(void *)0x19c,(void *)0x90));
   iVar38 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x101004d,(void *)0x1b4,(void *)0x8c));
-  puVar55 = &DAT_0000008c;
+  puVar55 = (uint8_t *)&DAT_0000008c;
   pvVar44 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x101004c,(void *)0x1b4,(void *)(uint32_t)param_4);
-  puVar51 = &DAT_00000090;
+  puVar51 = (uint8_t *)&DAT_00000090;
   iVar39 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x90));
   copy_four_words_to_offset_0xa0(pvVar44,iVar39);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);

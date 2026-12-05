@@ -30,19 +30,18 @@ void build_and_send_buffered_message(uint32_t param_1,int param_2,int param_3,in
   uintptr_t sp;
   int iStack_34;
   uint8_t auStack_30 [8];
-  uint32_t uStack_28;
-  uint32_t uStack_24;
+  uint32_t auStack_28[2];
   uint8_t auStack_20 [24];
   
   iStack_34 = param_4;
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].fn)
-            (&uStack_28,((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].adj + param_2);
+            (&auStack_28[0],((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].adj + param_2);
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].fn)
             (auStack_20,((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].adj + param_2);
-  uVar3 = return_first_word_1045c514(&uStack_28);
+  uVar3 = return_first_word_1045c514(&auStack_28[0]);
   if (((iStack_34 + -1) * 0x18 + 0x20U & 0xffff) < uVar3) {
     param_3 = param_3 + iStack_34;
-    iVar4 = return_first_word_1045c514(&uStack_28);
+    iVar4 = return_first_word_1045c514(&auStack_28[0]);
     uVar3 = ((param_3 + -1) * 0x18 + 0x20U & 0xffff) - iVar4;
   }
   else {
@@ -54,12 +53,12 @@ void build_and_send_buffered_message(uint32_t param_1,int param_2,int param_3,in
   iVar4 = 8;
   do {
     iVar5 = iVar4 + -4;
-    *(uint32_t *)(auStack_30 + iVar4 + -4) = *(uint32_t *)((int)&uStack_24 + iVar4);
+    *(uint32_t *)(auStack_30 + iVar4 + -4) = *(uint32_t *)((int)&auStack_28[1] + iVar4);
     iVar4 = iVar5;
   } while (iVar5 != 0);
   (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + param_2,auStack_30);
   free_heap_block_if_flagged_1045bc54(auStack_30,2);
   free_heap_block_if_flagged_1045bc54(auStack_20,2);
-  free_heap_if_flagged_1045c402(&uStack_28,2);
+  free_heap_if_flagged_1045c402(&auStack_28[0],2);
   return;
 }

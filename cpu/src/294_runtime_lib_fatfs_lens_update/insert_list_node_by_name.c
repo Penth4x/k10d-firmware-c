@@ -51,7 +51,7 @@ int insert_list_node_by_name(void *param_1,int param_2,char *param_3)
   else {
     iVar6 = *(int *)((uint)*(ushort *)((int)param_1 + 10) * 8 + param_2 + 0xc);
   }
-  uStack_90 = (uStack_90 & ~(((uint64_t)0xff) << 16)) | ((((uint64_t)(0)) & ((uint64_t)0xff)) << 16);
+  uStack_90 = (uStack_90 & ~(((uint64_t)0xff) << 8)) | ((((uint64_t)(0)) & ((uint64_t)0xff)) << 8);
   pcVar2 = (char *)parse_delimited_token(param_3,(char *)((int)&uStack_90 + 2),&_cfg_20.iStack_20,&_cfg_20.iStack_1c);
   if (_cfg_20.iStack_20 != 0) {
     for (pcVar3 = (char *)((int)&uStack_90 + 1); *pcVar3 == '\0'; pcVar3 = pcVar3 + -1) {

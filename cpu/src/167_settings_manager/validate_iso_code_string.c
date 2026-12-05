@@ -30,7 +30,7 @@ uint32_t validate_iso_code_string(uint32_t param_1,void *param_2,ushort *param_3
     iVar3 = iVar3 + 1;
   } while (iVar3 < 4);
   for (; iVar3 < 8; iVar3 = iVar3 + 1) {
-    if (((&DAT_106220f1)[*(byte *)((int)param_2 + iVar3)] & 0x20) == 0) {
+    if ((((uint8_t *)&DAT_106220f1)[*(byte *)((int)param_2 + iVar3)] & 0x20) == 0) {
       return 0;
     }
   }

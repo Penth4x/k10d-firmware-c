@@ -18,7 +18,7 @@ void mode_ctrl_process_event(int param_1,void *param_2)
   char cStack_10;
   void *pvStack_c;
   
-  iVar1 = mode_ctrl_lock(param_1,0);
+  iVar1 = mode_ctrl_lock((cls_1059f088 *)(param_1),0);
   if (iVar1 != 0) {
     iVar1 = check_two_conditions_on_object((void *)param_1);
     if (iVar1 == 0) {

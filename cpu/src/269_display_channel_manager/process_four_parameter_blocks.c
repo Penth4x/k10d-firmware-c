@@ -34,8 +34,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
   uintptr_t sp;
   uint8_t auStack_14 [4];
   uint32_t uStack_10;
-  uint8_t uStack_a;
-  uint8_t uStack_9;
+  uint8_t auStack_a[2];
   
   uVar6 = 0;
   if (*(char *)(param_2 + 2) != '\0') {
@@ -98,24 +97,24 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
           uVar6 = 0;
         }
         (*(code *)0x10530a48/*ROM*/)
-                  (&uStack_a,*(uint32_t *)(param_1 + 0x310),
+                  (&auStack_a[0],*(uint32_t *)(param_1 + 0x310),
                    *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc));
         (*(code *)0x10530c06/*ROM*/)
-                  (&uStack_a,*(uint32_t *)(param_1 + 0x314),
+                  (&auStack_a[0],*(uint32_t *)(param_1 + 0x314),
                    *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8));
         (*(code *)0x1053109c/*ROM*/)
-                  (&uStack_a,*(uint32_t *)(param_1 + 0x318),
+                  (&auStack_a[0],*(uint32_t *)(param_1 + 0x318),
                    *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4));
         iVar3 = *(int *)(iVar5 + 0xe4);
-        uVar4 = return_constant_0x33((uint32_t)(&uStack_a));
+        uVar4 = return_constant_0x33((uint32_t)(&auStack_a[0]));
         *(uint32_t *)(iVar3 + 0x4ec) = uVar4;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = *(uint32_t *)(param_1 + 0x310);
         iVar3 = *(int *)(iVar5 + 0xe4);
-        uVar4 = return_constant_0x5468((uint32_t)(&uStack_a));
+        uVar4 = return_constant_0x5468((uint32_t)(&auStack_a[0]));
         *(uint32_t *)(iVar3 + 0x4fc) = uVar4;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f8) = *(uint32_t *)(param_1 + 0x314);
         iVar3 = *(int *)(iVar5 + 0xe4);
-        uVar4 = call_subroutine_and_return_0x2026((uint32_t)(&uStack_a));
+        uVar4 = call_subroutine_and_return_0x2026((uint32_t)(&auStack_a[0]));
         *(uint32_t *)(iVar3 + 0x4f4) = uVar4;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f0) = *(uint32_t *)(param_1 + 0x318);
         iVar3 = initialize_exposure_state_block(param_1,iVar5,uVar6);
@@ -145,24 +144,24 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
           uVar6 = 0;
         }
         (*(code *)0x10530a48/*ROM*/)
-                  (&uStack_9,*(uint32_t *)(param_1 + 0x310),
+                  (&auStack_a[1],*(uint32_t *)(param_1 + 0x310),
                    *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc));
         (*(code *)0x10530c06/*ROM*/)
-                  (&uStack_9,*(uint32_t *)(param_1 + 0x314),
+                  (&auStack_a[1],*(uint32_t *)(param_1 + 0x314),
                    *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8));
         (*(code *)0x1053109c/*ROM*/)
-                  (&uStack_9,*(uint32_t *)(param_1 + 0x318),
+                  (&auStack_a[1],*(uint32_t *)(param_1 + 0x318),
                    *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4));
         iVar3 = *(int *)(iVar5 + 0xe4);
-        uVar4 = return_constant_0x33((uint32_t)(&uStack_9));
+        uVar4 = return_constant_0x33((uint32_t)(&auStack_a[1]));
         *(uint32_t *)(iVar3 + 0x4ec) = uVar4;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = *(uint32_t *)(param_1 + 0x310);
         iVar3 = *(int *)(iVar5 + 0xe4);
-        uVar4 = return_constant_0x5468((uint32_t)(&uStack_9));
+        uVar4 = return_constant_0x5468((uint32_t)(&auStack_a[1]));
         *(uint32_t *)(iVar3 + 0x4fc) = uVar4;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f8) = *(uint32_t *)(param_1 + 0x314);
         iVar3 = *(int *)(iVar5 + 0xe4);
-        uVar4 = call_subroutine_and_return_0x2026((uint32_t)(&uStack_9));
+        uVar4 = call_subroutine_and_return_0x2026((uint32_t)(&auStack_a[1]));
         *(uint32_t *)(iVar3 + 0x4f4) = uVar4;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f0) = *(uint32_t *)(param_1 + 0x318);
         iVar3 = initialize_exposure_state_block(param_1,iVar5,uVar6);

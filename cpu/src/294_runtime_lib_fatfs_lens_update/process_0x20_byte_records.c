@@ -37,9 +37,7 @@ int process_0x20_byte_records(void *param_1,uint param_2,uint *param_3)
   int *piVar6;
   uint8_t auStack_2ec [8];
   byte abStack_2e4 [672];
-  uint uStack_44;
-  uint uStack_40;
-  uint uStack_3c;
+  uint auStack_44[3];
   int iStack_38;
   uint uStack_34;
   piVar6 = (int *)auStack_2ec;
@@ -104,10 +102,10 @@ LAB_10539838:
             goto LAB_10539838;
           }
           if (uVar1 < uVar4) {
-            uStack_44 = _cfg_30.uStack_2c;
-            uStack_40 = uVar3;
-            uStack_3c = uVar4;
-            iStack_38 = dispatch_param2_command((int)param_1,(int *)&uStack_44,abStack_2e4);
+            auStack_44[0] = _cfg_30.uStack_2c;
+            auStack_44[1] = uVar3;
+            auStack_44[2] = uVar4;
+            iStack_38 = dispatch_param2_command((int)param_1,(int *)&auStack_44[0],abStack_2e4);
             if (iStack_38 != 0) {
               return iStack_38;
             }

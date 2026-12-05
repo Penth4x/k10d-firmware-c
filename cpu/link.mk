@@ -8,7 +8,10 @@ SHELL    := /bin/bash
 SOFTUNE  ?= /home/memorai/k10d-re/softune
 FW131    ?= /home/memorai/k10d-re/FWDC162B.BIN
 CPU      := MB91F128
-CODEBASE := 0x10622400
+# set by cpu/build.sh (the ONE definition). The relocated CODE/CONST/SYSTRAP block goes PAST the end
+# of the stock image (0x10840000): 0x10622400.. overlaps flash data blocks at 0x107d0000/0x107e0000
+# and the DSP image at 0x10800000, which the 2 MB packed block had grown into (d338).
+CODEBASE ?= 0x10840000
 HERE     := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 OUT      := $(HERE)/out
 OBJDIR   := $(OUT)/obj

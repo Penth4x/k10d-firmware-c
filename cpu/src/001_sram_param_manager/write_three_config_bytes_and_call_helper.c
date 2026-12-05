@@ -16,7 +16,10 @@
 void write_three_config_bytes_and_call_helper(void)
 
 {
+  DAT_50000106 = 0;
+  DAT_50000206 = 0xf0;
   DAT_50000306 = 0;
+  DAT_50000106 = 0xd0;
   DAT_50000206 = 0xf0;
   DAT_50000106 = 0xe0;
   set_error_flag_and_halt(10);

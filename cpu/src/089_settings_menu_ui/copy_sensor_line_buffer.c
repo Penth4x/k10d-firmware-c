@@ -117,19 +117,19 @@ void copy_sensor_line_buffer(void *param_1)
     iVar3 = 1;
     iVar9 = 0;
     do {
-      if (uVar2 == *(ushort *)(&DAT_10598326/*ROM*/ + iVar9)) {
+      if (uVar2 == *(ushort *)((uint8_t *)&DAT_10598326/*ROM*/ + iVar9)) {
         *(uint8_t *)((int)param_1 + 0x5a) = 1;
       }
-      if (uVar2 == *(ushort *)(&DAT_10598328/*ROM*/ + iVar9)) {
+      if (uVar2 == *(ushort *)((uint8_t *)&DAT_10598328/*ROM*/ + iVar9)) {
         *(uint8_t *)((int)param_1 + 0x5a) = 1;
       }
-      if (uVar2 == *(ushort *)(&DAT_1059832a/*ROM*/ + iVar9)) {
+      if (uVar2 == *(ushort *)((uint8_t *)&DAT_1059832a/*ROM*/ + iVar9)) {
         *(uint8_t *)((int)param_1 + 0x5a) = 1;
       }
-      if (uVar2 == *(ushort *)(&DAT_1059832c/*ROM*/ + iVar9)) {
+      if (uVar2 == *(ushort *)((uint8_t *)&DAT_1059832c/*ROM*/ + iVar9)) {
         *(uint8_t *)((int)param_1 + 0x5a) = 1;
       }
-      if (uVar2 == *(ushort *)(&DAT_1059832e/*ROM*/ + iVar9)) {
+      if (uVar2 == *(ushort *)((uint8_t *)&DAT_1059832e/*ROM*/ + iVar9)) {
         *(uint8_t *)((int)param_1 + 0x5a) = 1;
       }
       iVar3 = iVar3 + -1;

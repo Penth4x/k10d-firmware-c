@@ -32,8 +32,7 @@ void copy_and_init_struct_block(int param_1)
   uint8_t *puVar4;
   uint8_t auStack_54 [16];
   uint8_t *apuStack_30 [4];
-  uint8_t uStack_20;
-  uint8_t uStack_1f;
+  uint8_t auStack_20[2];
   uint16_t *puStack_1c;
   uint8_t uStack_18;
   uint16_t uStack_16;
@@ -65,13 +64,13 @@ void copy_and_init_struct_block(int param_1)
       alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],puVar4[0xb],puVar4[0xf]);
       iVar3 = get_or_create_singleton_object_1046d20c();
       collect_and_forward_object_state(*(uint32_t *)(iVar3 + 4),auStack_10);
-      apuStack_30[0] = &uStack_20;
+      apuStack_30[0] = &auStack_20[0];
       init_small_struct_or_alloc((uint8_t *)(uint32_t)param_1);
       puStack_1c = auStack_10;
       get_or_init_sram_object_10483206();
-      uStack_20 = check_setting_0x9c_is_one((uint32_t)param_1);
+      auStack_20[0] = check_setting_0x9c_is_one((uint32_t)param_1);
       get_or_init_sram_object_10483206();
-      uStack_1f = check_setting_0xa3_not_two((uint32_t)param_1);
+      auStack_20[1] = check_setting_0xa3_not_two((uint32_t)param_1);
       get_or_init_sram_object_10483206();
       uStack_18 = check_setting_0x3d_is_zero((uint32_t)param_1);
       uStack_14 = 0;

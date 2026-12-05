@@ -10,6 +10,6 @@ void invoke_virtual_slot_9_1036b110(cls_10557c18 *param_1)
 
 {
   (((vtbl_entry*)(*(int *)&param_1->field_0x14))[9].fn)
-            (&param_1->field_0x14 + ((vtbl_entry*)(*(int *)&param_1->field_0x14))[9].adj);
+            ((uint8_t *)&param_1->field_0x14 + ((vtbl_entry*)(*(int *)&param_1->field_0x14))[9].adj);
   return;
 }

@@ -40,8 +40,7 @@ int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int
   uintptr_t sp;
   byte local_250 [510];
   byte local_52 [6];
-  uint uStack_4c;
-  uint uStack_48;
+  uint auStack_4c[2];
   uint *puStack_44;
   byte *pbStack_40;
   uint uStack_3c;
@@ -88,7 +87,7 @@ int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int
     local_52[2] = local_52[2] | 8;
     pbVar10 = pbVar9;
   }
-  if (((&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
+  if ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
     if (*pbVar9 == 0x2a) {
       piVar3 = (int *)*param_3;
       pbVar9 = pbVar10 + 2;
@@ -105,11 +104,11 @@ int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int
     do {
       iStack_34 = iStack_34 * 10 + (uint)*pbVar9 + -0x30;
       pbVar9 = pbVar9 + 1;
-    } while (((&DAT_106220f1)[*pbVar9] & 0x20) != 0);
+    } while ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) != 0);
   }
   if (*pbVar9 == 0x2e) {
     pbVar10 = pbVar9 + 1;
-    if (((&DAT_106220f1)[*pbVar10] & 0x20) == 0) {
+    if ((((uint8_t *)&DAT_106220f1)[*pbVar10] & 0x20) == 0) {
       if (*pbVar10 == 0x2a) {
         puVar4 = (uint32_t *)*param_3;
         *param_3 = (int)(puVar4 + 1);
@@ -121,7 +120,7 @@ int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int
       do {
         pbVar11 = (byte *)((int)pbVar11 * 10 + (uint)*pbVar10 + -0x30);
         pbVar10 = pbVar10 + 1;
-      } while (((&DAT_106220f1)[*pbVar10] & 0x20) != 0);
+      } while ((((uint8_t *)&DAT_106220f1)[*pbVar10] & 0x20) != 0);
     }
     uVar13 = 0;
     pbVar9 = pbVar10;
@@ -204,18 +203,18 @@ LAB_10545d7a:
           local_52[2] = local_52[2] & 0xdf;
           puVar5 = (uint *)*param_3;
           *param_3 = (int)(puVar5 + 1);
-          uStack_4c = *puVar5;
+          auStack_4c[0] = *puVar5;
           pbStack_30 = (byte *)0x8;
           for (iVar6 = 8; 0 < iVar6; iVar6 = iVar6 + -1) {
             pbStack_2c = pbStack_2c + -1;
-            if ((uStack_4c & 0xf) < 10) {
+            if ((auStack_4c[0] & 0xf) < 10) {
               cVar7 = '0';
             }
             else {
               cVar7 = '7';
             }
-            *pbStack_2c = (char)(uStack_4c & 0xf) + cVar7;
-            uStack_4c = uStack_4c >> 4;
+            *pbStack_2c = (char)(auStack_4c[0] & 0xf) + cVar7;
+            auStack_4c[0] = auStack_4c[0] >> 4;
           }
           local_28 = 0x2307800;
           goto LAB_10545db2;
@@ -255,19 +254,19 @@ LAB_10545d7a:
 LAB_1054577e:
       puVar5 = (uint *)*param_3;
       *param_3 = (int)(puVar5 + 1);
-      uStack_4c = *puVar5;
+      auStack_4c[0] = *puVar5;
       if (*pbVar9 == 0x75) {
         if (bVar8 == 0x68) {
-          uStack_4c = uStack_4c & 0xffff;
+          auStack_4c[0] = auStack_4c[0] & 0xffff;
         }
       }
       else {
         if (bVar8 == 0x68) {
-          uStack_4c = (uint)(short)uStack_4c;
+          auStack_4c[0] = (uint)(short)auStack_4c[0];
         }
-        if ((int)uStack_4c < 0) {
+        if ((int)auStack_4c[0] < 0) {
           local_28 = 0x12d0000;
-          uStack_4c = -uStack_4c;
+          auStack_4c[0] = -auStack_4c[0];
         }
         else if (((local_52[2] & 0x40) != 0) || ((local_52[2] & 0x10) != 0)) {
           local_28 = local_28 | 0x1000000;
@@ -280,11 +279,11 @@ LAB_1054577e:
       if (0x1ff < (int)uVar12) {
         uVar12 = 0x1ff;
       }
-      for (; (uStack_4c != 0 || (0 < (int)uVar12)); uVar12 = uVar12 - 1) {
+      for (; (auStack_4c[0] != 0 || (0 < (int)uVar12)); uVar12 = uVar12 - 1) {
         pbStack_2c = pbStack_2c + -1;
-        uVar13 = compute_modulo_10544c28(uStack_4c,10);
+        uVar13 = compute_modulo_10544c28(auStack_4c[0],10);
         *pbStack_2c = (char)uVar13 + 0x30;
-        uStack_4c = unsigned_divide(uStack_4c,10);
+        auStack_4c[0] = unsigned_divide(auStack_4c[0],10);
       }
       if (*pbStack_2c == 0) {
         local_28 = 0;
@@ -296,9 +295,9 @@ LAB_1054577e:
 LAB_1054585c:
     puVar5 = (uint *)*param_3;
     *param_3 = (int)(puVar5 + 1);
-    uStack_4c = *puVar5;
+    auStack_4c[0] = *puVar5;
     if (bVar8 == 0x68) {
-      uStack_4c = uStack_4c & 0xffff;
+      auStack_4c[0] = auStack_4c[0] & 0xffff;
     }
     uVar12 = (uint)pbVar11 | uVar13 & 1;
     if (uVar13 == 0) {
@@ -308,32 +307,32 @@ LAB_1054585c:
       if (0x1ff < (int)uVar12) {
         uVar12 = 0x1ff;
       }
-      for (; (uStack_4c != 0 || (0 < (int)uVar12)); uVar12 = uVar12 - 1) {
+      for (; (auStack_4c[0] != 0 || (0 < (int)uVar12)); uVar12 = uVar12 - 1) {
         pbStack_2c = pbStack_2c + -1;
-        *pbStack_2c = ((byte)uStack_4c & 7) + 0x30;
-        uStack_4c = uStack_4c >> 3;
+        *pbStack_2c = ((byte)auStack_4c[0] & 7) + 0x30;
+        auStack_4c[0] = auStack_4c[0] >> 3;
       }
       if (((local_52[2] & 8) != 0) && (*pbStack_2c != 0x30)) {
         local_28 = 0x1300000;
       }
     }
     else {
-      if (uStack_4c == 0) {
+      if (auStack_4c[0] == 0) {
         local_52[2] = local_52[2] & 0xf7;
       }
       if (0x1fe < (int)uVar12) {
         uVar12 = 0x1fe;
       }
-      for (; (uStack_4c != 0 || (0 < (int)uVar12)); uVar12 = uVar12 - 1) {
+      for (; (auStack_4c[0] != 0 || (0 < (int)uVar12)); uVar12 = uVar12 - 1) {
         pbStack_2c = pbStack_2c + -1;
-        if ((uStack_4c & 0xf) < 10) {
+        if ((auStack_4c[0] & 0xf) < 10) {
           cVar7 = '0';
         }
         else {
           cVar7 = *pbVar9 - 0x21;
         }
-        *pbStack_2c = (char)(uStack_4c & 0xf) + cVar7;
-        uStack_4c = uStack_4c >> 4;
+        *pbStack_2c = (char)(auStack_4c[0] & 0xf) + cVar7;
+        auStack_4c[0] = auStack_4c[0] >> 4;
       }
       if (((local_52[2] & 8) != 0) && (*pbStack_2c != 0)) {
         local_28 = CONCAT22(0x230,(ushort)*pbVar9 << 8);
@@ -346,26 +345,26 @@ LAB_10545962:
   puVar5 = (uint *)*param_3;
   *param_3 = (int)(puVar5 + 2);
   uVar12 = *puVar5;
-  uStack_48 = puVar5[1];
-  uStack_4c = (uStack_4c & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)((ushort)(uVar12 >> 0x10))) & ((uint64_t)0xffff)) << 0);
+  auStack_4c[1] = puVar5[1];
+  auStack_4c[0] = (auStack_4c[0] & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((ushort)(uVar12 >> 0x10))) & ((uint64_t)0xffff)) << 16);
   if ((uVar12 & 0x80000000/*SDRAM*/) == 0) {
 LAB_105459ba:
-    uStack_4c = uVar12;
+    auStack_4c[0] = uVar12;
     if (((local_52[2] & 0x40) != 0) || ((local_52[2] & 0x10) != 0)) {
       local_28 = local_28 | 0x1000000;
     }
   }
   else {
     bVar2 = false;
-    if (((((uint16_t)((uint64_t)(uStack_4c) >> 0)) & 0x7ff0) == 0x7ff0) && (((uVar12 & 0xfffff) != 0 || (uStack_48 != 0)))) {
+    if (((((uint16_t)((uint64_t)(auStack_4c[0]) >> 16)) & 0x7ff0) == 0x7ff0) && (((uVar12 & 0xfffff) != 0 || (auStack_4c[1] != 0)))) {
       bVar2 = true;
     }
     if (bVar2) goto LAB_105459ba;
     local_28 = 0x12d0000;
-    uStack_4c = uVar12 ^ 0x80000000/*SDRAM*/;
+    auStack_4c[0] = uVar12 ^ 0x80000000/*SDRAM*/;
   }
-  if ((((uint16_t)((uint64_t)(uStack_4c) >> 0)) & 0x7ff0) == 0x7ff0) {
-    if (((uStack_4c & 0xfffff) == 0) && (uStack_48 == 0)) {
+  if ((((uint16_t)((uint64_t)(auStack_4c[0]) >> 16)) & 0x7ff0) == 0x7ff0) {
+    if (((auStack_4c[0] & 0xfffff) == 0) && (auStack_4c[1] == 0)) {
       pbStack_2c = &DAT_10622234;
     }
     else {
@@ -374,7 +373,7 @@ LAB_105459ba:
     pbStack_30 = (byte *)0x3;
     goto LAB_10545db2;
   }
-  puStack_44 = &uStack_4c;
+  puStack_44 = &auStack_4c[0];
   iStack_38 = normalize_fixed_point_value_10546d6a(puStack_44);
   uVar13 = (uint)pbVar11 | uVar13 & 6;
   iVar6 = iStack_38;
@@ -473,7 +472,7 @@ LAB_10545db2:
   if ((param_4 != 0) && (0x1ff < iStack_34)) {
     iStack_34 = 0x1ff;
   }
-  iVar6 = (iStack_34 - (int)pbStack_30) - (uint)((uint8_t)((uint64_t)(local_28) >> 0));
+  iVar6 = (iStack_34 - (int)pbStack_30) - (uint)((uint8_t)((uint64_t)(local_28) >> 24));
   puVar15 = param_1;
   if (((local_52[2] & 0x20) == 0) && (iVar14 = iVar6, (local_52[2] & 0x80) == 0)) {
     while (iVar6 = iVar14 + -1, 0 < iVar14) {
@@ -482,8 +481,8 @@ LAB_10545db2:
       puVar15 = puVar15 + 1;
     }
   }
-  if (((uint8_t)((uint64_t)(local_28) >> 0)) != 0) {
-    memcpy_bytes(puVar15,(char *)((int)&local_28 + 1),(uint)((uint8_t)((uint64_t)(local_28) >> 0)));
+  if (((uint8_t)((uint64_t)(local_28) >> 24)) != 0) {
+    memcpy_bytes(puVar15,(char *)((int)&local_28 + 1),(uint)((uint8_t)((uint64_t)(local_28) >> 24)));
     puVar15 = puVar15 + (local_28 >> 0x18);
   }
   pbVar10 = pbStack_30;

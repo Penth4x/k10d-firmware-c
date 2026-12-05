@@ -64,7 +64,7 @@ uint parse_numeric_expression(uint32_t *param_1,int param_2,char *param_3,void *
     else {
       iVar3 = 2;
     }
-    iVar3 = count_lens_fw_update_chars((byte *)(param_3 + param_2),&DAT_105b88eb/*ROM*/ + iVar3 * 3,&uStack_c,param_4);
+    iVar3 = count_lens_fw_update_chars((byte *)(param_3 + param_2),(uint8_t *)&DAT_105b88eb/*ROM*/ + iVar3 * 3,&uStack_c,param_4);
     if (iVar3 == -1) {
       cmd_error_report((uint32_t *)(param_1[1]),(uint32_t)(0x90));
     }

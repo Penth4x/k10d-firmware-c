@@ -32,7 +32,7 @@ int issue_indexed_command_and_wait(int *param_1,void *param_2,int param_3,void *
   if (bVar2) {
     iVar4 = param_3 * 2;
     (((vtbl_entry*)(*param_1))[10].fn)
-              ((int)((vtbl_entry*)(*param_1))[10].adj + (int)param_1,param_4,(&DAT_105a73c9/*ROM*/)[iVar4]);
+              ((int)((vtbl_entry*)(*param_1))[10].adj + (int)param_1,param_4,((uint8_t *)&DAT_105a73c9/*ROM*/)[iVar4]);
     cpucom_msg_set_cmd((void*)(param_1[6]),*(uint8_t *)(iVar4 + 0x105a73c8/*ROM*/));
     cpucom_resp_set_insize((void *)param_1[6],(uint)(byte)(&DAT_105a73c9/*ROM*/)[iVar4]);
     pvVar3 = (void *)param_1[6];
@@ -48,7 +48,7 @@ int issue_indexed_command_and_wait(int *param_1,void *param_2,int param_3,void *
       if (param_5 != 0) {
         (((vtbl_entry*)(*param_1))[6].fn)
                   ((int)((vtbl_entry*)(*param_1))[6].adj + (int)param_1,param_5,
-                   (&DAT_105a7467/*ROM*/)[*(int *)(&DAT_105a7504/*ROM*/ + param_3 * 4) * 2]);
+                   ((uint8_t *)&DAT_105a7467/*ROM*/)[*(int *)((uint8_t *)&DAT_105a7504/*ROM*/ + param_3 * 4) * 2]);
       }
     }
     delete_signal_semaphore(param_1 + 7);

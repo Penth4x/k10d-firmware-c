@@ -57,7 +57,7 @@ void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, voi
   subobj_14 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000e, (void *)0x1b8, (void *)0x198);
   subobj_15 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000f, (void *)(uint32_t)match_lo, (void *)(uint32_t)match_hi);
 
-  match_table      = &DAT_00000200;
+  match_table      = (void *)&DAT_00000200;
   match_table_size = (void *)0x198;
 
   iterate_and_remove_list_entry(subobj_0,  subobj_1,  match_table, match_table_size);

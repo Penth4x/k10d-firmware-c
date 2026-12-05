@@ -11,16 +11,15 @@ void process_object_state_change_1047b99e(int param_1, uint32_t param_2, uint32_
   int iVar1;
   uintptr_t sp;
   bool bVar2;
-  uint16_t uStack_c;
-  uint16_t uStack_a;
+  uint16_t auStack_c[2];
   
   iVar1 = check_flag_and_null_byte(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar1 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
-    uStack_c = *(uint16_t *)(iVar1 + 8);
-    uStack_a = *(uint16_t *)(iVar1 + 10);
+    auStack_c[0] = *(uint16_t *)(iVar1 + 8);
+    auStack_c[1] = *(uint16_t *)(iVar1 + 10);
     if (*(int *)(iVar1 + 4) == 1) {
-      iVar1 = process_object_with_helper_chain((int)(param_1),(uint16_t *)(&uStack_c),(ushort *)(*(uint32_t *)(iVar1 + 0xc)));
+      iVar1 = process_object_with_helper_chain((int)(param_1),(uint16_t *)(&auStack_c[0]),(ushort *)(*(uint32_t *)(iVar1 + 0xc)));
       bVar2 = iVar1 == 0;
     }
     else if (*(int *)(iVar1 + 4) == 3) {

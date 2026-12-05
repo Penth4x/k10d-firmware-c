@@ -7,7 +7,7 @@
  * summary:
  *   The function calls issue_indexed_command_and_wait with a command code of 0x45 and a
  *   boolean flag derived from param_2. If the query succeeds, it calls
- *   pack_two_byte_value_10465228 to process two bytes (bStack_d and bStack_e) and stores
+ *   pack_two_byte_value_10465228 to process two bytes (auStack_e[1] and auStack_e[0]) and stores
  *   the resulting ushort in *param_3. The specific device or subsystem is not identifiable
  *   from the provided pseudocode and unknown callees.
  * @end */
@@ -21,14 +21,13 @@ int query_two_byte_value(int *param_1,int param_2,ushort *param_3)
   int iVar1;
   ushort uVar2;
   uintptr_t sp;
-  byte bStack_e;
-  byte bStack_d;
+  byte auStack_e[2];
   uint8_t uStack_9;
   
   uStack_9 = param_2 != 0;
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x45,&uStack_9,(int)&bStack_e);
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x45,&uStack_9,(int)&auStack_e[0]);
   if (iVar1 != 0) {
-    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)bStack_d,(ushort)bStack_e);
+    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)auStack_e[1],(ushort)auStack_e[0]);
     *param_3 = uVar2;
   }
   return iVar1;

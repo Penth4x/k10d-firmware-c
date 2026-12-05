@@ -18,9 +18,9 @@ uint32_t check_key_state_bit(uint32_t param_1,int param_2)
 {
   uint32_t uVar1;
   
-  if (((&DAT_106220f1)[param_2] & 0x20) == 0) {
+  if ((((uint8_t *)&DAT_106220f1)[param_2] & 0x20) == 0) {
     uVar1 = 1;
-    if ((((&DAT_106220f1)[param_2] & 0x80) == 0) && (param_2 != 0x5f)) {
+    if (((((uint8_t *)&DAT_106220f1)[param_2] & 0x80) == 0) && (param_2 != 0x5f)) {
       uVar1 = 0;
     }
   }

@@ -15,20 +15,19 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void toggle_bit0_of_struct_field_1044b2e2(void *param_1,int param_2)
 
 {
   byte bVar1;
   
+  DAT_00000300 = 0;
   if (param_2 == 0) {
     bVar1 = *(byte *)(*(int *)((int)param_1 + 8) + 0x2f) & 0xfe;
   }
   else {
     bVar1 = *(byte *)(*(int *)((int)param_1 + 8) + 0x2f) | 1;
   }
-  _DAT_00000300 = 0;
+  DAT_00000300 = 0;
   *(byte *)(*(int *)((int)param_1 + 8) + 0x2f) = bVar1;
   return;
 }

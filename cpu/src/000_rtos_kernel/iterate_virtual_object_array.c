@@ -1,4 +1,4 @@
-/* @k10d iterate_virtual_object_array @ 0x10011d18
+/* @k10d iterate_virtual_object_array @ 0x1000f4f0
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * purpose:

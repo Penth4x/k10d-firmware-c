@@ -83,8 +83,8 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     iVar1 = 0;
   }
   else {
-    uVar8 = *(uint *)(&DAT_105b94ec/*ROM*/ + param_5 * 4);
-    uStack_9c = *(uint *)(&DAT_105b9530/*ROM*/ + param_5 * 4);
+    uVar8 = *(uint *)((uint8_t *)&DAT_105b94ec/*ROM*/ + param_5 * 4);
+    uStack_9c = *(uint *)((uint8_t *)&DAT_105b9530/*ROM*/ + param_5 * 4);
     if (*(char *)(param_1 + 0xe0) == '\0') {
       iVar1 = 5;
       bVar11 = false;

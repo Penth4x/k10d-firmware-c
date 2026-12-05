@@ -30,10 +30,7 @@ uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int 
   uint16_t uStack_40;
   uint16_t uStack_3e;
   uint16_t uStack_3c;
-  uint32_t uStack_38;
-  uint32_t uStack_34;
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
+  uint32_t auStack_38[4];
   uint16_t uStack_28;
   uint16_t uStack_26;
   uint16_t uStack_24;
@@ -55,15 +52,15 @@ uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int 
     puStack_48 = (uint32_t *)(iVar1 + 0x704);
     if (param_3 != 0) {
       uStack_22 = 0;
-      uStack_38 = *puStack_48;
-      uStack_34 = *(uint32_t *)(iVar1 + 0x708);
-      uStack_30 = *(uint32_t *)(iVar1 + 0x70c);
-      uStack_2c = *(uint32_t *)(iVar1 + 0x710);
+      auStack_38[0] = *puStack_48;
+      auStack_38[1] = *(uint32_t *)(iVar1 + 0x708);
+      auStack_38[2] = *(uint32_t *)(iVar1 + 0x70c);
+      auStack_38[3] = *(uint32_t *)(iVar1 + 0x710);
       uStack_28 = *(uint16_t *)(iVar1 + 0x714);
       uStack_26 = *(uint16_t *)(iVar1 + 0x6a8);
       uStack_24 = *(uint16_t *)(iVar1 + 0x718);
       uStack_20 = *(uint16_t *)(iVar1 + 0x6a6);
-      puStack_48 = &uStack_38;
+      puStack_48 = &auStack_38[0];
     }
     puStack_c = &DAT_1059e4d0/*ROM*/;
     uStack_14 = 0x900001;

@@ -38,17 +38,17 @@ uint run_memory_write_tests(int param_1)
   uVar6 = 0;
   do {
     uVar5 = 0;
-    cVar2 = (&DAT_105a988c/*ROM*/)[uVar6];
+    cVar2 = ((uint8_t *)&DAT_105a988c/*ROM*/)[uVar6];
     iVar3 = 0;
     do {
-      *(char *)(uVar8 + *(int *)(&DAT_105a9824/*ROM*/ + iVar3)) = cVar2;
+      *(char *)(uVar8 + *(int *)((uint8_t *)&DAT_105a9824/*ROM*/ + iVar3)) = cVar2;
       uVar5 = uVar5 + 1;
       iVar3 = iVar3 + 4;
     } while (uVar5 < 0x18);
     uVar5 = 0;
     iVar3 = 0;
     do {
-      if (*(char *)(uVar8 + *(int *)(&DAT_105a9824/*ROM*/ + iVar3)) != cVar2) {
+      if (*(char *)(uVar8 + *(int *)((uint8_t *)&DAT_105a9824/*ROM*/ + iVar3)) != cVar2) {
         uVar12 = uVar12 & 0xfffffffe;
         break;
       }
@@ -101,17 +101,17 @@ uint run_memory_write_tests(int param_1)
     iVar3 = 0;
     do {
       uVar5 = 0;
-      sVar1 = *(short *)(&DAT_105a98c8/*ROM*/ + iVar3);
+      sVar1 = *(short *)((uint8_t *)&DAT_105a98c8/*ROM*/ + iVar3);
       iVar4 = 0;
       do {
         uVar5 = uVar5 + 1;
-        *(short *)(uVar8 + *(int *)(&DAT_105a9890/*ROM*/ + iVar4)) = sVar1;
+        *(short *)(uVar8 + *(int *)((uint8_t *)&DAT_105a9890/*ROM*/ + iVar4)) = sVar1;
         iVar4 = iVar4 + 4;
       } while (uVar5 < 0xc);
       uVar5 = 0;
       iVar4 = 0;
       do {
-        if (*(short *)(uVar8 + *(int *)(&DAT_105a9890/*ROM*/ + iVar4)) != sVar1) {
+        if (*(short *)(uVar8 + *(int *)((uint8_t *)&DAT_105a9890/*ROM*/ + iVar4)) != sVar1) {
           uVar12 = uVar12 & 0xfffffffd;
           break;
         }
@@ -170,17 +170,17 @@ uint run_memory_write_tests(int param_1)
     iVar3 = 0;
     do {
       uVar5 = 0;
-      iVar9 = *(int *)(&DAT_105a9908/*ROM*/ + iVar3);
+      iVar9 = *(int *)((uint8_t *)&DAT_105a9908/*ROM*/ + iVar3);
       iVar4 = 0;
       do {
         uVar5 = uVar5 + 1;
-        *(int *)(uVar8 + *(int *)(&DAT_105a98d0/*ROM*/ + iVar4)) = iVar9;
+        *(int *)(uVar8 + *(int *)((uint8_t *)&DAT_105a98d0/*ROM*/ + iVar4)) = iVar9;
         iVar4 = iVar4 + 4;
       } while (uVar5 < 0xc);
       uVar5 = 0;
       iVar4 = 0;
       do {
-        if (*(int *)(uVar8 + *(int *)(&DAT_105a98d0/*ROM*/ + iVar4)) != iVar9) {
+        if (*(int *)(uVar8 + *(int *)((uint8_t *)&DAT_105a98d0/*ROM*/ + iVar4)) != iVar9) {
           uVar12 = uVar12 & 0xfffffffb;
           break;
         }

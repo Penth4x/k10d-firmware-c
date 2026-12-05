@@ -89,13 +89,13 @@ uint32_t parse_eeprom_calibration_data(int param_1,void *param_2)
                 if (iVar2 != 0) {
                   return 0;
                 }
-                if (((&DAT_106220f1)[*(byte *)((int)pvStack_4 + 8)] & 0x20) == 0) {
+                if ((((uint8_t *)&DAT_106220f1)[*(byte *)((int)pvStack_4 + 8)] & 0x20) == 0) {
                   return 0;
                 }
-                if (((&DAT_106220f1)[*(byte *)((int)pvStack_4 + 9)] & 0x20) == 0) {
+                if ((((uint8_t *)&DAT_106220f1)[*(byte *)((int)pvStack_4 + 9)] & 0x20) == 0) {
                   return 0;
                 }
-                if (((&DAT_106220f1)[*(byte *)((int)pvStack_4 + 10)] & 0x20) == 0) {
+                if ((((uint8_t *)&DAT_106220f1)[*(byte *)((int)pvStack_4 + 10)] & 0x20) == 0) {
                   return 0;
                 }
                 psVar7 = (short *)(param_1 + 0x20 + iStack_28);

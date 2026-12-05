@@ -20,14 +20,13 @@ int read_two_byte_value_104634a0(int *param_1,uint32_t param_2,ushort *param_3)
   int iVar1;
   ushort uVar2;
   uintptr_t sp;
-  byte bStack_e;
-  byte bStack_d;
+  byte auStack_e[2];
   uint32_t uStack_4;
   
   uStack_4 = param_2;
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x44,(char *)((int)&uStack_4 + 3),(int)&bStack_e);
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x44,(char *)((int)&uStack_4 + 3),(int)&auStack_e[0]);
   if (iVar1 != 0) {
-    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)bStack_d,(ushort)bStack_e);
+    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)auStack_e[1],(ushort)auStack_e[0]);
     *param_3 = uVar2;
   }
   return iVar1;

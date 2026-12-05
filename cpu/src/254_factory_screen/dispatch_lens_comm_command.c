@@ -42,11 +42,7 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
   uintptr_t sp;
   uint32_t *puVar13;
   uint8_t auStack_6c [4];
-  uint32_t uStack_38;
-  uint32_t uStack_34;
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
-  uint32_t uStack_28;
+  uint32_t auStack_38[5];
   uint uStack_24;
   puVar13 = (uint32_t *)auStack_6c;
   cVar1 = *(char *)(param_3 + 0x858);
@@ -445,19 +441,19 @@ LAB_104e8dbe:
     }
     goto LAB_104e8d86;
   case '\v':
-    uStack_38 = 0;
-    uStack_34 = 0;
-    uStack_30 = 0;
-    uStack_2c = 0;
-    uStack_28 = 0;
+    auStack_38[0] = 0;
+    auStack_38[1] = 0;
+    auStack_38[2] = 0;
+    auStack_38[3] = 0;
+    auStack_38[4] = 0;
     uStack_24 = 0;
-    copy_six_fields_from_struct(param_1->field_0x38,&uStack_38);
+    copy_six_fields_from_struct(param_1->field_0x38,&auStack_38[0]);
     set_struct_field_at_offset_4(param_3,6);
-    write_word_to_struct_array(param_3,uStack_38,0);
-    write_word_to_struct_array(param_3,uStack_34,1);
-    write_word_to_struct_array(param_3,uStack_30,2);
-    write_word_to_struct_array(param_3,uStack_2c,3);
-    write_word_to_struct_array(param_3,uStack_28,4);
+    write_word_to_struct_array(param_3,auStack_38[0],0);
+    write_word_to_struct_array(param_3,auStack_38[1],1);
+    write_word_to_struct_array(param_3,auStack_38[2],2);
+    write_word_to_struct_array(param_3,auStack_38[3],3);
+    write_word_to_struct_array(param_3,auStack_38[4],4);
     iVar11 = 5;
     uVar7 = uStack_24;
 LAB_104e8182:

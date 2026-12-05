@@ -104,7 +104,7 @@ int * build_exposure_param_table(int *param_1)
   format_string_to_buffer_10545140(auStack_58,(char *)0x105d7018/*ROM*/,pvVar10,pvVar11);
   iVar7 = uVar2 * 2;
   puVar5 = (uint8_t *)(iVar7 + 0x105b2dc8/*ROM*/);
-  uVar1 = *(uint16_t *)(&DAT_105b2df0/*ROM*/ + iVar7);
+  uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2df0/*ROM*/ + iVar7);
   *(uint16_t *)(puVar16 + 2) = 7;
   *(uint16_t *)(puVar16 + 6) = uVar1;
   puVar16[0xb] = 0;
@@ -172,7 +172,7 @@ int * build_exposure_param_table(int *param_1)
   pvVar10 = (void *)0x15;
   build_and_dispatch_draw_params((int)param_1,2,0x15,puVar12,*(uint16_t *)(puVar16 + 2),*(uint16_t *)(puVar16 + 6) ,puVar16[0xb]);
   format_string_to_buffer_10545140(auStack_58,(char *)0x105d7040/*ROM*/,pvVar10,puVar12);
-  uVar1 = *(uint16_t *)(&DAT_105b2e18/*ROM*/ + iVar7);
+  uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e18/*ROM*/ + iVar7);
   *(uint16_t *)(puVar16 + 2) = 7;
   *(uint16_t *)(puVar16 + 6) = uVar1;
   puVar16[0xb] = 0;
@@ -206,12 +206,12 @@ int * build_exposure_param_table(int *param_1)
   *(uint16_t *)(puVar16 + 6) = uVar1;
   puVar16[0xb] = 0;
   build_and_dispatch_draw_params((int)param_1,4,0x13,auStack_58,*(uint16_t *)(puVar16 + 2), *(uint16_t *)(puVar16 + 6),puVar16[0xb]);
-  uVar1 = *(uint16_t *)(&DAT_105b2e40/*ROM*/ + iVar7);
+  uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e40/*ROM*/ + iVar7);
   *(uint16_t *)(puVar16 + 2) = 7;
   *(uint16_t *)(puVar16 + 6) = uVar1;
   puVar16[0xb] = 0;
   build_and_dispatch_draw_params((int)param_1,(uint32_t)(6),(uint32_t)(2),(byte *)(0x105d7058/*ROM*/),(uint16_t)(*(uint16_t *)(puVar16 + 2)),(uint16_t)(*(uint16_t *)(puVar16 + 6)),(char)(puVar16[0xb]));
-  uVar1 = *(uint16_t *)(&DAT_105b2e54/*ROM*/ + iVar7);
+  uVar1 = *(uint16_t *)((uint8_t *)&DAT_105b2e54/*ROM*/ + iVar7);
   *(uint16_t *)(puVar16 + 2) = 7;
   *(uint16_t *)(puVar16 + 6) = uVar1;
   puVar16[0xb] = 0;

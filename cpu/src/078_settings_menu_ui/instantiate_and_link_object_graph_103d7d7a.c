@@ -130,9 +130,9 @@ void instantiate_and_link_object_graph_103d7d7a(cls_1059656c *param_1,uint32_t p
   invoke_virtual_then_call_helper_10494188((int)pvVar31,iVar22);
   iVar22 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1800025,(void *)0x1c,(void *)0x60));
   iVar33 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1800026,(void *)0x34,(void *)0x5c));
-  puVar41 = &DAT_0000005c;
+  puVar41 = (uint8_t *)&DAT_0000005c;
   pvVar34 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1800027,(void *)0x34,(void *)(uint32_t)param_4);
-  puVar39 = &DAT_00000060;
+  puVar39 = (uint8_t *)&DAT_00000060;
   iVar35 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x80,0x60));
   copy_four_words_to_offset_0xa0(pvVar34,iVar35);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);

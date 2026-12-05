@@ -59,8 +59,8 @@ void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void 
   pvVar16 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x319000f,(void *)0x140,(void *)0x150);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3190010,(void *)0x20,(void *)0x120);
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3190011,(void *)0x38,(void *)0x120);
-  puVar20 = &DAT_00000080;
-  puVar21 = &DAT_00000090;
+  puVar20 = (uint8_t *)&DAT_00000080;
+  puVar21 = (uint8_t *)&DAT_00000090;
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3190012,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
   iterate_and_remove_list_entry(pvVar1,pvVar2,puVar20,puVar21);
   iterate_and_remove_list_entry(pvVar1,pvVar3,puVar20,puVar21);

@@ -32,7 +32,7 @@ void cls_105f9ab0_new(cls_105f9ab0 *self)
     byte_stride = 0;
     word_stride = 0;
     do {
-      entry = (uint32_t *)(&self->field_0x4 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x4 + byte_stride);
       *(uint8_t *)(entry + 1) = 0;
       *entry = 0xffff;
       *(uint8_t *)((int)entry + idx + 0x14) = 0;
@@ -50,23 +50,23 @@ void cls_105f9ab0_new(cls_105f9ab0 *self)
     idx = 2;
     byte_stride = 0;
     do {
-      entry = (uint32_t *)(&self->field_0x170 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x170 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
       entry[2] = 0;
-      entry = (uint32_t *)(&self->field_0x17c + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x17c + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
       entry[2] = 0;
-      entry = (uint32_t *)(&self->field_0x188 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x188 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
       entry[2] = 0;
-      entry = (uint32_t *)(&self->field_0x194 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x194 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
       entry[2] = 0;
-      entry = (uint32_t *)(&self->field_0x1a0 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x1a0 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
       entry[2] = 0;
@@ -78,19 +78,19 @@ void cls_105f9ab0_new(cls_105f9ab0 *self)
     idx = 2;
     byte_stride = 0;
     do {
-      entry = (uint32_t *)(&self->field_0x228 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x228 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
-      entry = (uint32_t *)(&self->field_0x230 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x230 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
-      entry = (uint32_t *)(&self->field_0x238 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x238 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
-      entry = (uint32_t *)(&self->field_0x240 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x240 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
-      entry = (uint32_t *)(&self->field_0x248 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x248 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
       idx = idx + -1;
@@ -101,10 +101,10 @@ void cls_105f9ab0_new(cls_105f9ab0 *self)
     idx = 0x16;
     byte_stride = 0;
     do {
-      entry = (uint32_t *)(&self->field_0x2a0 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x2a0 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
-      entry = (uint32_t *)(&self->field_0x2a8 + byte_stride);
+      entry = (uint32_t *)((uint8_t *)&self->field_0x2a8 + byte_stride);
       *entry = 0xffff;
       entry[1] = 0;
       idx = idx + -1;

@@ -18,14 +18,13 @@ void send_lens_fw_update_packet(int param_1)
 {
   int iVar1;
   uintptr_t sp;
-  uint32_t uStack_18;
-  uint32_t uStack_14;
+  uint32_t auStack_18[2];
   
-  store_sysparam_entry(&uStack_18,*(int *)(param_1 + 0x10),(uint)*(byte *)(*(int *)(param_1 + 8) + 0x14),
+  store_sysparam_entry(&auStack_18[0],*(int *)(param_1 + 0x10),(uint)*(byte *)(*(int *)(param_1 + 8) + 0x14),
                *(uint *)(*(int *)(param_1 + 8) + 0x10));
   *(uint32_t *)(param_1 + 8) = 0;
   iVar1 = **(int **)(param_1 + 0xc);
   (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar1))[2].adj,uStack_18,uStack_14,0);
+            ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar1))[2].adj,auStack_18[0],auStack_18[1],0);
   return;
 }

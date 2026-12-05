@@ -27,7 +27,7 @@ void mark_invalid_pixel_pairs(uint32_t param_1,int *param_2)
       pbVar4 = (byte *)(iVar3 + iVar5 * ((int)(uint)*(ushort *)(param_2 + 5) >> 1));
       if ((int)(uint)*(ushort *)(param_2 + 4) >> 1 != 0) {
         do {
-          if ((&DAT_105c3f20/*ROM*/)[(uint)*pbVar4 + (uint)*pbVar2 * 0x100] != '\x02') {
+          if (((uint8_t *)&DAT_105c3f20/*ROM*/)[(uint)*pbVar4 + (uint)*pbVar2 * 0x100] != '\x02') {
             *pbVar2 = 0x80;
             *pbVar4 = 0x80;
           }

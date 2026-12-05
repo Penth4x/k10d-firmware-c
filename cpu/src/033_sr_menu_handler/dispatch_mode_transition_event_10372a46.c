@@ -278,7 +278,7 @@ LAB_10372e42:
         }
 code_r0x10372d7c:
         uVar4 = get_or_create_singleton_object_1036c796();
-        pcVar2 = (cls_105584bc *)read_array_element_bounded(uVar4,2);
+        pcVar2 = (cls_105584bc *)read_array_element_bounded((uint32_t *)(uVar4),2);
       }
       goto code_r0x10373090;
     }

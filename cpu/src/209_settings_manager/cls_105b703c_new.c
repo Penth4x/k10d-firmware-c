@@ -39,7 +39,7 @@ cls_105b703c * cls_105b703c_new(cls_105b703c *param_1,int param_2)
      (param_1 = (cls_105b703c *)heap_alloc((void *)0x5c), puVar16 = (uint *)puVar15,
      param_1 != (cls_105b703c *)0x0)) {
     iVar12 = param_2 * 4;
-    pvVar5 = *(void **)(&DAT_800490a4/*SDRAM*/ + iVar12);
+    pvVar5 = *(void **)((uint8_t *)&DAT_800490a4/*SDRAM*/ + iVar12);
     iVar14 = *(int *)(iVar12 + -0x7ffef9f0);
     uVar6 = *(uint *)(iVar14 + 0x1c);
     uVar7 = *(uint *)(iVar14 + 0x20);

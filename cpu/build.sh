@@ -20,7 +20,7 @@ export DISPLAY=${DISPLAY:-:0}
 # ntdll loader_section lock times out (60s waits), which the compile then reports as a failure. Use
 # nproc/2 (each wine process is itself multi-threaded, so half the cores keeps them busy without the
 # loader contention); scales across machines instead of a magic constant. Floor of 1.
-CPU=MB91F128; COPT=${COPT:--O1 -KSIZE -B -KLONGADDRESS}; J=${J:-$(( $(nproc) / 2 ))}; [ "$J" -lt 1 ] && J=1; CODEBASE=0x10622400
+CPU=MB91F128; COPT=${COPT:--O1 -KSIZE -B -KLONGADDRESS}; J=${J:-$(( $(nproc) / 2 ))}; [ "$J" -lt 1 ] && J=1; CODEBASE=0x10840000
 # wine needs XDG_RUNTIME_DIR; when it is unset (cron/detached/after a wineserver purge) FLNK crashes
 # at FINALIZATION with "XDG_RUNTIME_DIR is invalid or not set" -- AFTER an 8-minute link, writing no
 # .abs. Guarantee it up front so no expensive step is wasted on this trivial env gap.
@@ -29,6 +29,27 @@ OUT="$HERE/out"; OBJ="$OUT/obj"; mkdir -p "$OBJ"; : > "$OUT/warnings.txt"
 PERMFAIL="$OUT/permfail.txt"; : > "$PERMFAIL"   # files with a REAL fcc compile error (not retried)
 INC="-I Z:${HERE//\//\\}\\include"
 w(){ echo "Z:${1//\//\\}"; }
+# fasm <src.asm> <out.obj>: assemble ONE file in a PRIVATE scratch dir, then move the obj into place.
+# FASM911S writes its scratch files (_STa<id>, _DSTa<id>) NEXT TO THE OUTPUT obj, named by the wine
+# process id. Every pool prefix has its own wineserver and identically-warmed prefixes hand out the
+# same small ids, so concurrent FASMs writing into the shared out/obj used the SAME scratch names and
+# clobbered each other: terminate_task_by_id_100114c0.obj came out holding test_task_state_bit's
+# module (truncated) — a "valid" obj (0xfa terminator) of the WRONG function, caught only as an
+# E4312L at link. Isolation removes the collision; the source check makes any recurrence fatal.
+# FASM_TIMEOUT: a FASM under wine can HANG (not crash) in a wedged prefix — d338 one job sat 13 min
+# and stalled the whole parallel phase. Each attempt is time-boxed; on timeout/failure the prefix's
+# wineserver is killed (clears the wedge) and the file retried, up to 3 attempts, then a loud failure.
+fasm(){ local src="$1" out="$2" d rc=1 try; d=$(mktemp -d "$(dirname "$out")/.fasm.XXXXXX") || return 1
+  for try in 1 2 3; do
+    rm -f "$d/x.obj"
+    if timeout -k 5 "${FASM_TIMEOUT:-90}" bash "$HERE/../scripts/sfwine.sh" --out "$d/x.obj" --obj -- "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$d/x.obj")" "$(w "$src")" >/dev/null 2>&1; then rc=0; break; fi
+    echo "   FASM attempt $try failed/timed out: $(basename "$src")" >&2
+    wineserver -k 2>/dev/null; sleep 1
+  done
+  # the obj records the path of the source it was assembled from: it must be OUR source
+  [ $rc -eq 0 ] && { grep -aqF "$(basename "$src")" "$d/x.obj" || { echo "   FASM CROSSTALK: $(basename "$out") does not name $(basename "$src")" >&2; rc=1; }; }
+  [ $rc -eq 0 ] && mv -f "$d/x.obj" "$out"
+  rm -rf "$d"; return $rc; }
 export SOFTUNE CPU COPT INC OBJ HERE PERMFAIL
 one(){ f="$1"; b=$(basename "$f" .c)
   asm="$OBJ/$b.asm"; obj="$OBJ/$b.obj"
@@ -64,10 +85,10 @@ one(){ f="$1"; b=$(basename "$f" .c)
   # .obj; --obj requires the 0xfa module-terminator byte). On any such failure, delete the obj and
   # report ASM FAIL so the low-parallelism retry re-assembles it instead of linking a stale/corrupt
   # object silently. (The explicit terminator re-check is kept as a belt-and-braces backstop.)
-  if ! bash "$HERE/../scripts/sfwine.sh" --out "$obj" --obj -- "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "Z:${obj}" "Z:${asm}" >/dev/null 2>&1; then
+  if ! fasm "$asm" "$obj"; then
     rm -f "$obj"; echo "ASM FAIL $b"
   fi; }
-export -f one w
+export -f one w fasm
 # Per-slot wrapper for GNU parallel: $1 = slot number ({%}), $2 = source file ({}). parallel
 # re-parses nested `bash -c '...'` quoting (unlike xargs), which silently ate the filename; a plain
 # exported function called as `parallel runone {%} {}` is the robust form.
@@ -89,6 +110,11 @@ WPDISABLED=""
 # which only pays off on a large rebuild. For a small incremental build (few stale .c), skip the
 # pool entirely and compile serially on the shared prefix — no setup, and serial has no wineserver
 # contention with only a handful of files. Threshold is WP_MIN (default 24); WP_POOL=0 forces off.
+# named original-address data (scripts/named_data.txt) -> named_data.asm + named_data.h, then
+# invalidate exactly the objects whose .c uses a header symbol that changed (staleness below is
+# .c-vs-.obj mtime only and would otherwise never see a header edit).
+python3 "$HERE/../scripts/gen_named_data.py" || { echo "   gen_named_data.py FAILED"; exit 1; }
+python3 "$HERE/../scripts/header_deps.py" invalidate || { echo "   header_deps.py FAILED"; exit 1; }
 STALE_N=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo x; done | wc -l)
 # Also count gen asm needing re-assembly: phase [2] now parallelizes through the pool too, so a
 # bulk asm rebuild (e.g. re-stamping all headers) must ARM the pool even when no .c changed —
@@ -170,6 +196,7 @@ done
 # Gate the link on a COMPLETE object set — a partial link only floods unresolved-symbol errors.
 STILL=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo "$b"; done)
 if [ -n "$STILL" ]; then echo "   ABORT: $(echo "$STILL"|wc -l) functions still fail to compile:"; echo "$STILL"|sed 's/^/     /'|head; exit 1; fi
+python3 "$HERE/../scripts/header_deps.py" snapshot    # every object now matches the current headers
 # The remaining sequential wine steps (gen asm, link, S-records) need a reliable prefix. Use a pool
 # slot if we have one, else the booted GOLDEN prefix directly (serial use => no contention) — NOT
 # the default ~/.wine, which is the flaky shared prefix that caused the whole pool rework.
@@ -187,6 +214,8 @@ fi
 # assembling cpu/gen/*.asm — otherwise an edit to confirmed_fnptrs.txt silently has no effect (the
 # stale rodata_fnptrs.asm is assembled instead, so added fnptr redirects never land). Found d329.
 python3 "$HERE/../scripts/gen_rodata_fnptrs.py" 2>/dev/null || echo "   (gen_rodata_fnptrs.py failed — rodata_fnptrs.asm may be stale)"
+# Drop syms.asm .EQUs for functions an object now defines (else FLNK null-derefs on the dup).
+python3 "$HERE/../scripts/prune_syms.py" || { echo "   prune_syms.py FAILED"; exit 1; }
 echo "[2] assemble hand-written / harvested asm (parallel via wine pool, J=$J; crt0, vtables, syms, syscall_traps + every cpu/gen/*.asm)"
 # one_asm: assemble ONE gen .asm, skipping if its obj is present, valid (0xfa terminator) and newer.
 # Phase [2] used to be a SERIAL loop (one wine startup per file): fine when only a few asm change,
@@ -196,7 +225,7 @@ echo "[2] assemble hand-written / harvested asm (parallel via wine pool, J=$J; c
 one_asm(){ local g="$1" a; a=$(basename "$g" .asm)
   if [ -s "$OBJ/$a.obj" ] && [ "$OBJ/$a.obj" -nt "$g" ] \
      && [ "$(tail -c1 "$OBJ/$a.obj" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "fa" ]; then return 0; fi
-  if ! bash "$HERE/../scripts/sfwine.sh" --out "$OBJ/$a.obj" --obj -- "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$OBJ/$a.obj")" "$(w "$g")" >/dev/null 2>&1; then
+  if ! fasm "$g" "$OBJ/$a.obj"; then
     rm -f "$OBJ/$a.obj"; echo "   ASM FAIL $a"
   fi; }
 export -f one_asm
@@ -234,7 +263,7 @@ python3 "$ROOT/scripts/emit_units_mk.py"
 # FLNK -r is CPU-bound and concurrency-safe on the shared golden prefix, so use ALL cores — the
 # relocatable links are embarrassingly parallel and this is what makes the first/full build fast.
 MKJ=${REL_J:-$(nproc)}; [ "$MKJ" -ge 1 ] 2>/dev/null || MKJ=8
-if ! make -f "$HERE/link.mk" -j"$MKJ" SOFTUNE="$SOFTUNE" FW131="$FW131"; then
+if ! make -f "$HERE/link.mk" -j"$MKJ" SOFTUNE="$SOFTUNE" FW131="$FW131" CODEBASE="$CODEBASE"; then
   echo "   LINK FAILED (see out/firmware.abs.log + out/rel/*.log):"
   grep -iE 'E[0-9]+L:|unresolved' "$OUT/firmware.abs.log" 2>/dev/null | head -8 | sed 's/^/     /'
   exit 1

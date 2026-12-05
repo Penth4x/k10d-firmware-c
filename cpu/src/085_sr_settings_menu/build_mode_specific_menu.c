@@ -36,15 +36,14 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
   int iStack_f4;
   uint32_t auStack_1c [2];
   uint32_t auStack_14 [2];
-  ushort uStack_c;
-  ushort uStack_a;
+  ushort auStack_c[2];
   
   iVar2 = get_or_create_singleton_object_104bb22a();
   write_exposure_settings_from_object(*(uint32_t *)(iVar2 + 4),param_1->field_0x8);
   uVar3 = get_or_init_heap_block();
-  uStack_c = 0;
+  auStack_c[0] = 0;
   if (param_2 == 0x19100a9) {
-    uStack_a = 0;
+    auStack_c[1] = 0;
     iVar2 = setting_get(param_1->field_0x8,0xa9);
     if (iVar2 < 10) {
       iVar2 = menu_item_register((int)param_1->field_0x0);
@@ -104,7 +103,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
       iVar8 = menu_item_register((int)param_1->field_0x0);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      uStack_c = -(ushort)iVar2;
+      auStack_c[0] = -(ushort)iVar2;
     }
     else if (iVar2 < 1) {
       iVar2 = menu_item_register((int)param_1->field_0x0);
@@ -117,16 +116,16 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
       iVar8 = menu_item_register((int)param_1->field_0x0);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      uStack_c = (ushort)iVar2;
+      auStack_c[0] = (ushort)iVar2;
     }
-    uStack_a = uStack_c / 10;
+    auStack_c[1] = auStack_c[0] / 10;
     uVar4 = menu_item_register((int)param_1->field_0x0);
-    menu_list_build((int *)(uVar4),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(1));
+    menu_list_build((int *)(uVar4),(uint16_t *)(&auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
     iVar2 = menu_item_register((int)param_1->field_0x0);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-    uStack_a = uStack_c % 10;
+    auStack_c[1] = auStack_c[0] % 10;
     uVar4 = menu_item_register((int)param_1->field_0x0);
-    menu_list_build((int *)(uVar4),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(1));
+    menu_list_build((int *)(uVar4),(uint16_t *)(&auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
     iVar2 = menu_item_register((int)param_1->field_0x0);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     iStack_f4 = 2;
@@ -198,9 +197,9 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
     uVar4 = get_setting_by_index((int)param_1,0x50);
-    uStack_c = (ushort)uVar4;
+    auStack_c[0] = (ushort)uVar4;
     uVar5 = menu_item_register((int)param_1->field_0x0);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&uStack_c),(uint8_t)(1),(uint8_t)(1));
+    menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar2 = menu_item_register((int)param_1->field_0x0);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     iVar2 = setting_get(param_1->field_0x8,0xb2);
@@ -214,14 +213,14 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     }
     iVar2 = map_index_to_offset_1045a954(uVar3,uVar4,uVar5);
     uVar7 = (ushort)(iVar2 / 10);
-    uStack_c = uVar7;
+    auStack_c[0] = uVar7;
     uVar3 = menu_item_register((int)param_1->field_0x0);
-    menu_list_build((int *)(uVar3),(uint16_t *)(&uStack_c),(uint8_t)(1),(uint8_t)(1));
+    menu_list_build((int *)(uVar3),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar8 = menu_item_register((int)param_1->field_0x0);
     (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
-    uStack_c = (short)iVar2 + uVar7 * -10;
+    auStack_c[0] = (short)iVar2 + uVar7 * -10;
     uVar3 = menu_item_register((int)param_1->field_0x0);
-    menu_list_build((int *)(uVar3),(uint16_t *)(&uStack_c),(uint8_t)(1),(uint8_t)(1));
+    menu_list_build((int *)(uVar3),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar2 = menu_item_register((int)param_1->field_0x0);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     build_menu_items_for_mode_103efe12(param_1);

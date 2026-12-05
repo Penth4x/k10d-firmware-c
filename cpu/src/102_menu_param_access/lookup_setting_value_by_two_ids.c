@@ -18,5 +18,5 @@ uint32_t lookup_setting_value_by_two_ids(void)
   settings_refresh_working_copy(pvVar3);
   iVar1 = setting_get((int)pvVar3,0x52);
   iVar2 = setting_get((int)pvVar3,0x53);
-  return *(uint32_t *)(&DAT_1059dfcc/*ROM*/ + (2 - iVar2) * 4 + iVar1 * 0xc);
+  return *(uint32_t *)((uint8_t *)&DAT_1059dfcc/*ROM*/ + (2 - iVar2) * 4 + iVar1 * 0xc);
 }

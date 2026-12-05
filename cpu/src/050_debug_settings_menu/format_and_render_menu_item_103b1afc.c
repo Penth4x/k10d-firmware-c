@@ -27,8 +27,7 @@ void format_and_render_menu_item_103b1afc(void *param_1)
   int *piVar6;
   uint8_t auStack_20 [4];
   byte abStack_13 [7];
-  ushort uStack_c;
-  ushort uStack_a;
+  ushort auStack_c[2];
   
   piVar6 = (int *)auStack_20;
   pvVar1 = (void *)query_object_property_via_temp_104f1e76(*(uint32_t *)((int)param_1 + 0x28));
@@ -40,12 +39,12 @@ void format_and_render_menu_item_103b1afc(void *param_1)
   abStack_13[4] = 0x39;
   abStack_13[5] = 0x73;
   abStack_13[6] = 0;
-  uStack_c = 0;
-  uStack_a = 0;
+  auStack_c[0] = 0;
+  auStack_c[1] = 0;
   iVar3 = *(int *)((int)param_1 + 0x28);
-  puVar5 = &uStack_c;
+  puVar5 = &auStack_c[0];
   if (*(char *)((int)param_1 + 0x50) == '\0') {
-    *piVar6 = (int)&uStack_a;
+    *piVar6 = (int)&auStack_c[1];
     dispatch_event_with_two_objects_104f1dd8(iVar3,uVar2,(int)pvVar1,puVar5,*piVar6);
     switch(*(uint8_t *)((int)param_1 + 0x48)) {
     case 6:
@@ -55,7 +54,7 @@ void format_and_render_menu_item_103b1afc(void *param_1)
       pcVar4 = &DAT_10565ecc/*ROM*/;
       break;
     default:
-      format_ratio_with_special_cases(param_1,(void *)(uint)uStack_c,(void *)(uint)uStack_a,abStack_13);
+      format_ratio_with_special_cases(param_1,(void *)(uint)auStack_c[0],(void *)(uint)auStack_c[1],abStack_13);
       goto LAB_103b1be6;
     case 0x18:
       pcVar4 = (char *)0x10565ed4/*ROM*/;
@@ -65,14 +64,14 @@ void format_and_render_menu_item_103b1afc(void *param_1)
     }
   }
   else {
-    *piVar6 = (int)&uStack_a;
+    *piVar6 = (int)&auStack_c[1];
     dispatch_event_with_two_objects_104f1d3a(iVar3,uVar2,(int)pvVar1,puVar5,*piVar6);
     if (*(char *)((int)param_1 + 0x48) == '\x1c') {
       pcVar4 = (char *)0x10565ec0/*ROM*/;
     }
     else {
       if (*(char *)((int)param_1 + 0x48) != '\x18') {
-        format_ratio_with_special_cases(param_1,(void *)(uint)uStack_c,(void *)(uint)uStack_a,abStack_13);
+        format_ratio_with_special_cases(param_1,(void *)(uint)auStack_c[0],(void *)(uint)auStack_c[1],abStack_13);
         goto LAB_103b1be6;
       }
       pcVar4 = (char *)0x10565ec4/*ROM*/;
