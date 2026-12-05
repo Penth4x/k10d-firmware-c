@@ -103,7 +103,7 @@ def main():
 STRUCTS = os.path.join(ROOT, 'cpu', 'include', 'structs.h')
 # &((cls_X *)expr)->field_0xNN   or   &var->field_0xNN   (then + / - / ), with (&...)[i] handled by the
 # closing-paren alternative)
-FLD = re.compile(r'(?<![\w)])(\(\s*)?&\s*(\(\s*\(\s*(\w+)\s*\*\s*\)\s*[\w.\[\]]+\s*\)|([A-Za-z_]\w*))\s*->\s*'
+FLD = re.compile(r'(?<![\w)])(\(\s*)?&\s*(\(\s*\(\s*(\w+)\s*\*\s*\)\s*[\w.\[\]]+\s*\)|([A-Za-z_][\w.]*))\s*->\s*'
                  r'(field\w*_0x([0-9a-f]+))\b(?![.\[])(\s*\))?(\s*(?:\+|-(?![->=])|\[))')
 
 def tree_fields():
@@ -139,7 +139,7 @@ def fix_fields(gpath, apply):
             op = m.group(8).strip()
             if op == '[' and not (m.group(1) and m.group(7)): continue
             if op != '[' and m.group(7): continue
-            st = m.group(3) or vt.get(m.group(4))
+            st = m.group(3) or vt.get(m.group(4)) or vt.get((m.group(4) or '').split('.')[-1])   # member path: its last name
             fname, off = m.group(5), int(m.group(6), 16)
             if st not in TF or st not in gstructs or fname not in TF[st]: unres += 1; continue
             tsz, gsz = TF[st][fname], gs.get((st, off), 1)

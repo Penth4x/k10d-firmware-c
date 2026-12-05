@@ -58,8 +58,8 @@ cls_105643d0 * init_large_struct_with_subobjects(cls_105643d0 *param_1,uint32_t 
                    ,param_4);
       format_string_to_buffer_10545140((uint8_t *)((int)&_cfg_14.pcStack_14->field81_0x7c + iVar1),(char *)0x1059a46c/*ROM*/,param_3
                    ,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14->field91_0x8a + iVar1,(char *)0x1059a46c/*ROM*/,param_3,param_4);
-      format_string_to_buffer_10545140(&_cfg_14.pcStack_14->field102_0x98 + iVar1,(char *)0x1059a46c/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140((uint8_t *)&_cfg_14.pcStack_14->field91_0x8a + iVar1,(char *)0x1059a46c/*ROM*/,param_3,param_4);
+      format_string_to_buffer_10545140((uint8_t *)&_cfg_14.pcStack_14->field102_0x98 + iVar1,(char *)0x1059a46c/*ROM*/,param_3,param_4);
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 0x46;
     } while (-1 < iVar2);
