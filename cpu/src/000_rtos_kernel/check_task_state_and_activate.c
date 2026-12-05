@@ -7,7 +7,9 @@
 #include "funcs.h"
 #include "uitron.h"
 
-uint32_t check_task_state_and_activate(int task_id)
+/* reached by a tail jump from check_task_state_transition (asm), which leaves the start argument in r5;
+ * stock keeps it in r9 and passes it to cre_tsk_insert_setup */
+uint32_t check_task_state_and_activate(int task_id, uint32_t stacd)
 {
   int elem_offset;
   uint32_t result;
@@ -23,7 +25,7 @@ uint32_t check_task_state_and_activate(int task_id)
       result = E_NOEXS;
     }
     else if (*(char *)(elem_offset + 0x6a001c06) == '\x10') {
-      cre_tsk_insert_setup(task_id, 0);
+      cre_tsk_insert_setup(task_id, stacd);
       result = 0;
     }
     else {

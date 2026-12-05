@@ -174,7 +174,7 @@ void schedule_task_event_10011714(short task_index, uint32_t event_data, uint8_t
 void release_twai_sem_unit(short sem_id);
 void terminate_task_if_flag_set(short task_id);
 uint32_t validate_and_dispatch_task_request(int task_index, ushort *req);
-uint32_t check_task_state_and_activate(int task_id);
+uint32_t check_task_state_and_activate(int task_id, uint32_t stacd);
 uint32_t check_bitmask_overlap(uint base_mask, uint test_mask, uint mode_flags);
 void dispatch_kernel_service_100119d8(int service_index);
 uint32_t return_one_constant_100119e4(void);
