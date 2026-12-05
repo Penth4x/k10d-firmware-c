@@ -3,4 +3,5 @@
 #define K10D_NAMED_DATA_H
 #include <stdint.h>
 extern uint32_t *task_ctx_table[64];   /* @ 0x6a0018c0 */
+extern char *factory_diag_strings[6];   /* @ 0x80010ba0 */
 #endif

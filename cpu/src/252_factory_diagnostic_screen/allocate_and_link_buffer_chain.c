@@ -16,62 +16,21 @@
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Instruction at (ram,0x104e58c8) overlaps instruction at (ram,0x104e58c6)
-    */
-
 uint32_t allocate_and_link_buffer_chain(int param_1)
 
 {
-  int iVar1;
-  uint32_t uVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iStack_10;
-  
-  iVar1 = get_lens_fw_update_status(0, 7, 0x320, (code *)cls_105c1150_new);
-  if (iVar1 == 0) {
-    uVar2 = 0;
+  int buf;
+  uint i;
+
+  buf = get_lens_fw_update_status(0, 7, 0x320, (code *)cls_105c1150_new);
+  if (buf == 0) {
+    return 0;
   }
-  else {
-    iStack_10 = 1;
-    iVar5 = 4;
-    iVar6 = 800;
-    uVar4 = 0;
-    while( true ) {
-      iVar7 = param_1 + 0x54;
-      *(int *)(iVar7 + iVar5) = iVar1 + iVar6;
-      if (uVar4 < 6) {
-                    /* WARNING: Could not recover jumptable at 0x104e57cc. Too many branches */
-        uVar2 = (**(code **)((uint8_t *)&switchD_104e57cc__switchdataD_105c0a58 + uVar4 * 4))();
-        return uVar2;
-      }
-      copy_string_to_struct_offset(iVar1 + iVar6,0);
-      iVar3 = iVar1 + iVar6 + 800;
-      *(int *)(iVar7 + iVar5 + 4) = iVar3;
-      if (uVar4 + 1 < 6) {
-                    /* WARNING: Could not recover jumptable at 0x104e5826. Too many branches */
-        uVar2 = (**(code **)((uint8_t *)&switchD_104e5826__switchdataD_105c0a70 + (uVar4 + 1) * 4))();
-        return uVar2;
-      }
-      copy_string_to_struct_offset(iVar3,0);
-      iVar3 = iVar1 + iVar6 + 0x640;
-      *(int *)(iVar7 + iVar5 + 8) = iVar3;
-      if (uVar4 + 2 < 6) {
-                    /* WARNING: Could not recover jumptable at 0x104e587c. Too many branches */
-        uVar2 = (**(code **)((uint8_t *)&switchD_104e587c__switchdataD_105c0a88 + (uVar4 + 2) * 4))();
-        return uVar2;
-      }
-      copy_string_to_struct_offset(iVar3,0);
-      uVar4 = uVar4 + 3;
-      iVar6 = iVar6 + 0x960;
-      iStack_10 = iStack_10 + -1;
-      if (iStack_10 < 0) break;
-      iVar5 = iVar5 + 0xc;
-    }
-    uVar2 = 1;
+  /* six 800-byte records after the first, each linked at param_1 + 0x58 + 4*i and named from
+     factory_diag_strings[i] (stock: an unrolled-by-3 loop that picks the name through a jump table) */
+  for (i = 0; i < 6; i++) {
+    *(int *)(param_1 + 0x58 + i * 4) = buf + 800 * (i + 1);
+    copy_string_to_struct_offset(buf + 800 * (i + 1), factory_diag_strings[i]);
   }
-  return uVar2;
+  return 1;
 }
