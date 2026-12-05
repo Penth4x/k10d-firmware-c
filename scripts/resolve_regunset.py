@@ -17,6 +17,17 @@ sys.path.insert(0, HERE)
 import audit_regunset_subst as A
 from emit_tree import split_args
 
+PROTOS = None
+def callee_param_type(name, i):
+    global PROTOS
+    if PROTOS is None: PROTOS = open(os.path.join(ROOT, 'cpu', 'include', 'funcs.h')).read()
+    m = re.search(r'\b%s\s*\(([^)]*)\)\s*;' % re.escape(name), PROTOS)
+    if not m: return None
+    ps = split_args(m.group(1))
+    if i >= len(ps): return None
+    t = re.sub(r'\s*\b\w+\s*$', '', ps[i].strip()).strip()
+    return t or None
+
 def main():
     apply = '--apply' in sys.argv
     name2va = {n: va for n, va, p in A.K.all_entries(asm=True) if A.K.entries(p)[0][1] == va}
@@ -58,6 +69,9 @@ def main():
                     elif kind == 'FORWARD':
                         if ai < len(params) and params[ai]: rep = params[ai]
                     tally[kind if rep else kind + '-unresolved'] = tally.get(kind if rep else kind + '-unresolved', 0) + 1
+                    if rep and kind in ('PARAM', 'FORWARD'):
+                        ty = callee_param_type(cm, ai)
+                        if ty: rep = '(%s)%s' % (ty, rep)      # the parameter's own type may differ
                     if rep: new[ai] = rep; changed = True
                     else: report.append('%-8s %s %s() call#%d arg%d  stock: %s' % (kind, os.path.basename(p), cm, k, ai + 1, val))
                 if changed: edits.append((a, b, ','.join(new)))

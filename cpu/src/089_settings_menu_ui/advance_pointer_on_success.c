@@ -23,7 +23,7 @@ uint8_t advance_pointer_on_success(int *param_1)
   int iVar2;
   
   uVar1 = *(uint8_t *)*param_1;
-  iVar2 = check_counter_at_limit(param_1,__frv_reg_unset(5));
+  iVar2 = check_counter_at_limit((int)param_1,*param_1);
   if (iVar2 == 0) {
     *param_1 = *param_1 + 1;
   }
