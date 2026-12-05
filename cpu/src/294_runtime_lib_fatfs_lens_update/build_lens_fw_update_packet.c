@@ -19,8 +19,10 @@ void build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
 
 {
   uintptr_t sp;
-  uint8_t auStack_4c [11];
-  uint8_t uStack_41;
+  struct {   /* stock frame layout: the callee reads past auStack_4c */
+    uint8_t auStack_4c[11];
+    uint8_t uStack_41;
+  } _cfg_4c;
   uint16_t uStack_3e;
   uint16_t uStack_3c;
   uint16_t uStack_3a;
@@ -30,15 +32,15 @@ void build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
   uint uStack_20;
   int iStack_1c;
   
-  fill_byte_array(auStack_4c,0,0x20);
-  memcpy_bytes(auStack_4c,param_3,0xb);
-  uStack_41 = 8;
+  fill_byte_array(_cfg_4c.auStack_4c,0,0x20);
+  memcpy_bytes(_cfg_4c.auStack_4c,param_3,0xb);
+  _cfg_4c.uStack_41 = 8;
   call_single_helper_1047f97e((uint32_t)(&auStack_2c[0]));
   uStack_3c = (uint16_t)(((uStack_20 | (iStack_1c + 1) * 0x20) & 0xff) << 8);
   uStack_3e = (uint16_t)(((auStack_2c[0] / 2 | auStack_2c[1] << 5) & 0xffU) << 8);
   uStack_3a = uStack_3c;
   uStack_36 = uStack_3e;
   uStack_34 = uStack_3c;
-  write_data_block_to_buffer(param_1,param_2,auStack_4c);
+  write_data_block_to_buffer(param_1,param_2,_cfg_4c.auStack_4c);
   return;
 }

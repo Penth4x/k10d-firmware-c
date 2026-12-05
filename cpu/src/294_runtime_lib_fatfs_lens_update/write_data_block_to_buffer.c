@@ -36,8 +36,10 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
   uint8_t *puVar4;
   uint32_t *puVar5;
   uint8_t auStack_5c [8];
-  int aiStack_48 [3];
-  uint uStack_3c;
+  struct {   /* stock frame layout: the callee reads past aiStack_48 */
+    int aiStack_48[3];
+    uint uStack_3c;
+  } _cfg_48;
   uint uStack_38;
   uint uStack_34;
   uint uStack_30;
@@ -51,9 +53,9 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
   else {
     _cfg_54.uStack_50 = param_2[2] * 0x20;
     _cfg_54.uStack_4c = (param_2[1] + -1) * 0x20;
-    aiStack_48[2] = *param_2;
+    _cfg_48.aiStack_48[2] = *param_2;
     _cfg_54.pvStack_54 = param_3;
-    if (aiStack_48[2] == 0) {
+    if (_cfg_48.aiStack_48[2] == 0) {
       if ((*(uint *)((int)param_1 + 0x48) & 3) == 0) {
         iVar1 = -0x16;
       }
@@ -65,7 +67,7 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
       uVar3 = *(uint *)((int)param_1 + 0x10);
       puVar5 = (uint32_t *)auStack_5c;
       if ((_cfg_54.uStack_4c + _cfg_54.uStack_50 <= uVar3) ||
-         (iVar1 = transfer_buffer_to_device(param_1,aiStack_48[2],(int *)&_cfg_54.pvStack_54),
+         (iVar1 = transfer_buffer_to_device(param_1,_cfg_48.aiStack_48[2],(int *)&_cfg_54.pvStack_54),
          puVar5 = (uint32_t *)puVar4, iVar1 == 0)) {
         if (_cfg_54.uStack_4c < uVar3) {
           iVar2 = *param_2;
@@ -75,15 +77,15 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
           }
           uStack_34 = _cfg_54.uStack_4c;
           uStack_38 = uVar3 - _cfg_54.uStack_4c;
-          uStack_3c = _cfg_54.uStack_50;
+          _cfg_48.uStack_3c = _cfg_54.uStack_50;
           uStack_2c = uStack_38;
           if (_cfg_54.uStack_50 < uStack_38) {
             uStack_2c = _cfg_54.uStack_50;
           }
           memcpy_bytes((char *)(_cfg_24.iStack_24 + 8 + _cfg_54.uStack_4c),_cfg_54.pvStack_54,uStack_2c);
-          aiStack_48[1] = 1;
-          aiStack_48[0] = iVar2;
-          iVar1 = compute_indexed_lookup_value((int)param_1,_cfg_24.iStack_24 + 8,aiStack_48,&uStack_28);
+          _cfg_48.aiStack_48[1] = 1;
+          _cfg_48.aiStack_48[0] = iVar2;
+          iVar1 = compute_indexed_lookup_value((int)param_1,_cfg_24.iStack_24 + 8,_cfg_48.aiStack_48,&uStack_28);
           if (iVar1 != 0) {
             uStack_30 = *(uint *)((int)param_1 + 0x28);
             if (iVar1 == -6) {

@@ -10,11 +10,13 @@ void call_helper_with_zeroed_pair(uint32_t param_1)
 
 {
   uintptr_t sp;
-  uint16_t auStack_10 [2];
-  uint32_t uStack_c;
+  struct {   /* stock frame layout: the callee reads past auStack_10 */
+    uint16_t auStack_10[2];
+    uint32_t uStack_c;
+  } _cfg_10;
   
-  uStack_c = 0;
-  auStack_10[0] = 0;
-  call_helper_with_two_word_struct(param_1,auStack_10);
+  _cfg_10.uStack_c = 0;
+  _cfg_10.auStack_10[0] = 0;
+  call_helper_with_two_word_struct(param_1,_cfg_10.auStack_10);
   return;
 }

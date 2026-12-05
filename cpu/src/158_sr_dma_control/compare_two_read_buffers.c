@@ -33,16 +33,19 @@ bool compare_two_read_buffers(int param_1,void *param_2)
   uint8_t *puVar8;
   uint8_t auStackY_cc [2];
   uint8_t auStack_88 [80];
-  uint32_t uStack_38;
-  uint16_t uStack_34;
-  int iStack_30;
+  struct {   /* stock frame layout: the callee reads past uStack_38 */
+    uint32_t uStack_38;
+    uint16_t uStack_34;
+    uint8_t pad_32[2];
+    int iStack_30;
+  } _cfg_38;
   cls_105ab468 cStack_2c;
   uint32_t uStack_c;
   
   puVar8 = auStackY_cc;
-  uStack_34 = 0;
-  uStack_38 = 0;
-  iStack_30 = 0;
+  _cfg_38.uStack_34 = 0;
+  _cfg_38.uStack_38 = 0;
+  _cfg_38.iStack_30 = 0;
   sr_dma_command(param_1,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
   iVar1 = get_or_create_camera_object();
   piVar6 = *(int **)(iVar1 + 0xc);
@@ -67,22 +70,22 @@ bool compare_two_read_buffers(int param_1,void *param_2)
       reset_subobject_at_offset_0x2c_104706a0(param_1);
       puVar2[cStack_2c.field_0x10] = 0;
       iVar1 = heap_alloc_2(0x800);
-      uStack_38 = 0;
-      uStack_34 = 0x800;
-      iStack_30 = iVar1;
-      call_subroutine_and_flag_on_error(param_1,&uStack_38,1);
+      _cfg_38.uStack_38 = 0;
+      _cfg_38.uStack_34 = 0x800;
+      _cfg_38.iStack_30 = iVar1;
+      call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,1);
       puVar5 = puVar2;
       bVar4 = parse_quoted_token_stream(param_1,iVar1,0x800,(int)puVar2);
       if (bVar4) {
-        uStack_38 = 0;
-        uStack_34 = 0x800;
-        iStack_30 = iVar1;
-        call_subroutine_and_set_flag(param_1,&uStack_38,1);
+        _cfg_38.uStack_38 = 0;
+        _cfg_38.uStack_34 = 0x800;
+        _cfg_38.iStack_30 = iVar1;
+        call_subroutine_and_set_flag(param_1,&_cfg_38.uStack_38,1);
         iVar3 = heap_alloc_2(0x800);
-        uStack_38 = 0;
-        uStack_34 = 0x800;
-        iStack_30 = iVar3;
-        call_subroutine_and_flag_on_error(param_1,&uStack_38,1);
+        _cfg_38.uStack_38 = 0;
+        _cfg_38.uStack_34 = 0x800;
+        _cfg_38.iStack_30 = iVar3;
+        call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,1);
         pvVar7 = (void *)0x0;
         do {
           format_string_to_buffer_10545140(auStack_88,(char *)0x105a9560/*ROM*/,pvVar7,puVar5);

@@ -28,8 +28,10 @@ uint32_t update_state_on_mismatch(int param_1,uint32_t param_2)
   uintptr_t sp;
   uint32_t *puVar6;
   uint8_t auStack_5c [4];
-  uint32_t auStack_40[2];
-  uint8_t uStack_38;
+  struct {   /* stock frame layout: the callee reads past auStack_40 */
+    uint32_t auStack_40[2];
+    uint8_t uStack_38;
+  } _cfg_40;
   cls_105ab468 cStack_28;
   
   puVar6 = (uint32_t *)auStack_5c;
@@ -39,21 +41,21 @@ uint32_t update_state_on_mismatch(int param_1,uint32_t param_2)
     iterate_and_invoke_slot_two(param_1);
     uVar5 = (*(code *)0x10477a34/*ROM*/)(param_2);
     *(uint16_t *)(param_1 + 0x2c) = uVar5;
-    auStack_40[0] = 0;
-    auStack_40[1] = 0;
+    _cfg_40.auStack_40[0] = 0;
+    _cfg_40.auStack_40[1] = 0;
     cls_105ab468_new(&cStack_28);
-    uStack_38 = 0;
+    _cfg_40.uStack_38 = 0;
     pvVar3 = (void *)(*(code *)0x104779aa/*ROM*/)(param_2);
     iVar4 = *(int *)(param_1 + 4);
-    *puVar6 = (uintptr_t)(&auStack_40[0]);
+    *puVar6 = (uintptr_t)(&_cfg_40.auStack_40[0]);
     iVar4 = call_inner_with_lock_pair((int)(iVar4),(void *)(pvVar3),(char *)(uRam8000ff2c),(uint32_t)(0),(uint32_t)(*puVar6));
     if (iVar4 != 0) {
       do {
         allocate_and_link_event_object(param_1,&cStack_28);
-        iVar4 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&auStack_40[0]);
+        iVar4 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
       } while (iVar4 != 0);
     }
-    call_three_helpers_on_param(*(int *)(param_1 + 4),&auStack_40[0]);
+    call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
     iterate_and_process_range_items(param_1);
     cls_105ab468_delete(&cStack_28,2);
   }

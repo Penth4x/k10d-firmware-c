@@ -52,8 +52,10 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
   uint32_t uStack_234;
   uint32_t auStack_230 [122];
   uint32_t auStack_48 [2];
-  uint32_t auStack_40 [4];
-  uint16_t uStack_30;
+  struct {   /* stock frame layout: the callee reads past auStack_40 */
+    uint32_t auStack_40[4];
+    uint16_t uStack_30;
+  } _cfg_40;
   uint16_t uStack_2e;
   uint16_t uStack_2c;
   uint16_t uStack_2a;
@@ -119,23 +121,23 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
       }
       iVar11 = compute_buffer_size_and_init(param_3,auStack_48,2);
       if (iVar11 != 0) {
-        uStack_30 = 0;
+        _cfg_40.uStack_30 = 0;
         uStack_2e = 0;
         uStack_2c = 0;
         uStack_2a = 0;
         uStack_28 = 0;
-        *(uint16_t*)((char*)&(auStack_40[1])+0) = auStack_23c[0];
-        *(uint16_t*)((char*)&(auStack_40[1])+2) = auStack_23c[1];
-        auStack_40[2] = uStack_238;
-        auStack_40[3] = uStack_234;
-        *(uint8_t*)((char*)&(auStack_40[0])+0) = uStack_240;
-        *(uint8_t*)((char*)&(auStack_40[0])+1) = uStack_23f;
-        *(uint8_t*)((char*)&(auStack_40[0])+2) = uStack_23e;
-        *(uint8_t*)((char*)&(auStack_40[0])+3) = uStack_23d;
+        *(uint16_t*)((char*)&(_cfg_40.auStack_40[1])+0) = auStack_23c[0];
+        *(uint16_t*)((char*)&(_cfg_40.auStack_40[1])+2) = auStack_23c[1];
+        _cfg_40.auStack_40[2] = uStack_238;
+        _cfg_40.auStack_40[3] = uStack_234;
+        *(uint8_t*)((char*)&(_cfg_40.auStack_40[0])+0) = uStack_240;
+        *(uint8_t*)((char*)&(_cfg_40.auStack_40[0])+1) = uStack_23f;
+        *(uint8_t*)((char*)&(_cfg_40.auStack_40[0])+2) = uStack_23e;
+        *(uint8_t*)((char*)&(_cfg_40.auStack_40[0])+3) = uStack_23d;
         uVar16 = return_first_word_1045c514(auStack_230);
         uStack_2c = (short)uVar16;
         uVar16 = return_first_word_1045c514(auStack_230);
-        uStack_30 = (short)uVar16;
+        _cfg_40.uStack_30 = (short)uVar16;
         uVar16 = read_struct_field_at_offset_4(auStack_230);
         uStack_2a = 0;
         uStack_28 = 0;
@@ -159,7 +161,7 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
         _cfg_24.uStack_c = 0;
         _cfg_24.uStack_12 = (short)uVar16;
         if (iStack_2c0 != 0) {
-          iStack_2c0 = build_and_send_two_param_blocks_104c319c(*(uint32_t *)(param_1 + 0x4c),auStack_40,&_cfg_24.uStack_24);
+          iStack_2c0 = build_and_send_two_param_blocks_104c319c(*(uint32_t *)(param_1 + 0x4c),_cfg_40.auStack_40,&_cfg_24.uStack_24);
         }
         free_heap_if_flagged_1045c402(auStack_48,2);
         cls_105b9458_delete(pcVar3,2);

@@ -66,9 +66,12 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uint32_t uStack_2c;
   uint32_t uStack_28;
   uint32_t uStack_24;
-  int iStack_20;
+  struct {   /* stock frame layout: the callee reads past iStack_20 */
+    int iStack_20;
+    uint8_t pad_1c[4];
+    uint32_t uStack_18;
+  } _cfg_20;
   uint32_t *puStack_1c;
-  uint32_t uStack_18;
   uint32_t *puStack_14;
   void *puStack_10;
   uint32_t uStack_c;
@@ -124,7 +127,7 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_34 = 2;
   uStack_32 = 3;
   uStack_2c = 0x10599d94/*ROM*/;
-  uStack_18 = 0xa00006;
+  _cfg_20.uStack_18 = 0xa00006;
   uStack_28 = 0x10599e94/*ROM*/;
   uStack_24 = 0x10599f94/*ROM*/;
   uStack_38 = 0;
@@ -144,11 +147,11 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_5c = uVar1;
   uStack_5a = (short)param_4;
   puStack_40 = &auStack_a8[0];
-  iStack_20 = param_1;
+  _cfg_20.iStack_20 = param_1;
   puStack_1c = &uStack_88;
   puStack_14 = &uStack_88;
   eventflag_clr_flg(puVar7,1);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &iStack_20, 0x2);
+  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_20.iStack_20, 0x2);
   eventflag_wai_flg(puVar7,1,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar7,1);
   uStack_88 = 0x11;
@@ -168,7 +171,7 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_3c = 0;
   uStack_3b = 0;
   uStack_3a = 0;
-  uStack_18 = 0xa00006;
+  _cfg_20.uStack_18 = 0xa00006;
   uStack_39 = 0;
   pvStack_84 = pvVar2;
   pvStack_80 = pvVar3;
@@ -178,11 +181,11 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_5c = uVar1;
   uStack_5a = (short)param_4;
   puStack_40 = &auStack_a8[0];
-  iStack_20 = param_1;
+  _cfg_20.iStack_20 = param_1;
   puStack_1c = &uStack_88;
   puStack_14 = &uStack_88;
   eventflag_clr_flg(puVar7,1);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &iStack_20, 0x2);
+  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_20.iStack_20, 0x2);
   eventflag_wai_flg(puVar7,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar7,1);
   pvVar5 = (void *)get_system_heap();
@@ -193,6 +196,6 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   mempool_release_block(pvVar2,pvVar4);
   pvVar2 = (void *)get_system_heap();
   mempool_release_block(pvVar2,pvVar6);
-  virtual_destructor_free_10428222(&iStack_20,2);
+  virtual_destructor_free_10428222(&_cfg_20.iStack_20,2);
   return;
 }

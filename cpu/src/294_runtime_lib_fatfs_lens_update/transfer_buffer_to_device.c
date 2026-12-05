@@ -36,10 +36,13 @@ int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
   void *pvStack_70;
   uint uStack_6c;
   uint uStack_68;
-  uint auStack_64 [2];
+  struct {   /* stock frame layout: the callee reads past auStack_64 */
+    uint auStack_64[2];
+    uint8_t pad_5c[4];
+    uint uStack_58;
+    uint32_t uStack_54;
+  } _cfg_64;
   void *pvStack_5c;
-  uint uStack_58;
-  uint32_t uStack_54;
   int auStack_50[2];
   uint uStack_48;
   uint uStack_44;
@@ -79,8 +82,8 @@ LAB_105377b6:
         uStack_6c = uStack_38 - uVar1;
         if (uVar1 != 0) {
           pvStack_5c = pvStack_40;
-          uStack_54 = 0;
-          uStack_58 = uVar1;
+          _cfg_64.uStack_54 = 0;
+          _cfg_64.uStack_58 = uVar1;
           uStack_48 = unsigned_divide(uVar1,uStack_44);
           uVar1 = compute_modulo_10544c28(uVar1,uVar4);
           if (uVar1 != 0) {
@@ -132,9 +135,9 @@ LAB_105377b6:
         uVar4 = uStack_44 - uStack_3c;
       }
       memcpy_bytes((char *)(_cfg_34.iStack_24 + 8 + uStack_3c),pvStack_40,uVar4);
-      auStack_64[0] = _cfg_34.uStack_2c;
-      auStack_64[1] = 1;
-      iVar2 = compute_indexed_lookup_value((int)param_1,_cfg_34.iStack_24 + 8,(int *)auStack_64,&_cfg_34.uStack_28);
+      _cfg_64.auStack_64[0] = _cfg_34.uStack_2c;
+      _cfg_64.auStack_64[1] = 1;
+      iVar2 = compute_indexed_lookup_value((int)param_1,_cfg_34.iStack_24 + 8,(int *)_cfg_64.auStack_64,&_cfg_34.uStack_28);
       if (iVar2 != 0) {
         if (iVar2 == -6) {
           return -6;

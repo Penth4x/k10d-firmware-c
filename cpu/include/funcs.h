@@ -8868,7 +8868,7 @@ void allocate_heap_block_by_index(uint32_t param_1,int param_2);
 void release_heap_block_104a8b22(uint32_t param_1,void *param_2);
 uint clamp_value_to_max_104a8b40(uint param_1,uint param_2);
 uint return_max_of_two_104a8b48(uint param_1,uint param_2);
-uint16_t construct_object_with_vtable(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
+uint16_t * construct_object_with_vtable(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
             uint32_t param_5);
 void release_object_and_free_payload(void *param_1,uint param_2);
 void write_byte_to_struct_offset_104a8be2(int param_1,int param_2,uint8_t param_3);

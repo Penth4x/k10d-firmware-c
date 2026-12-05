@@ -168,8 +168,10 @@ void populate_and_send_four_property_structs(void *param_1)
   uint8_t uStack_35;
   uint8_t uStack_34;
   uint8_t uStack_33;
-  uint16_t auStack_30[8];
-  uint32_t uStack_20;
+  struct {   /* stock frame layout: the callee reads past auStack_30 */
+    uint16_t auStack_30[8];
+    uint32_t uStack_20;
+  } _cfg_30;
   uint32_t uStack_1c;
   uint32_t uStack_18;
   uint32_t uStack_14;
@@ -713,21 +715,21 @@ void populate_and_send_four_property_structs(void *param_1)
   uStack_33 = 0;
   apply_pipeline_config_to_channels(*(int *)((int)param_1 + 0x28),*(int **)((int)param_1 + 0xec),aiStack_78);
   apply_pipeline_config_to_channels(*(int *)((int)param_1 + 0x28),*(int **)((int)param_1 + 0xf0),aiStack_54);
-  auStack_30[4] = 0;
-  auStack_30[5] = 0;
-  auStack_30[6] = 0;
-  auStack_30[7] = 0;
-  auStack_30[0] = 0;
-  auStack_30[1] = 0;
-  auStack_30[2] = 0;
-  auStack_30[3] = 0;
-  uStack_20 = 0x2000;
+  _cfg_30.auStack_30[4] = 0;
+  _cfg_30.auStack_30[5] = 0;
+  _cfg_30.auStack_30[6] = 0;
+  _cfg_30.auStack_30[7] = 0;
+  _cfg_30.auStack_30[0] = 0;
+  _cfg_30.auStack_30[1] = 0;
+  _cfg_30.auStack_30[2] = 0;
+  _cfg_30.auStack_30[3] = 0;
+  _cfg_30.uStack_20 = 0x2000;
   uStack_1c = 0x2000;
   uStack_18 = 0x2000;
   uStack_14 = 0x2000;
-  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xec),&auStack_30[0])
+  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xec),&_cfg_30.auStack_30[0])
   ;
-  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xf0),&auStack_30[0])
+  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xf0),&_cfg_30.auStack_30[0])
   ;
   iVar4 = *(int *)((int)param_1 + 0x28);
   iVar1 = *(int *)(*(int *)((int)param_1 + 0x2c) + 4);

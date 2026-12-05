@@ -44,16 +44,19 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
   uint8_t auStackY_c4 [2];
   uint uStack_9c;
   uint8_t auStack_88 [80];
-  uint32_t uStack_38;
-  uint16_t uStack_34;
-  int iStack_30;
+  struct {   /* stock frame layout: the callee reads past uStack_38 */
+    uint32_t uStack_38;
+    uint16_t uStack_34;
+    uint8_t pad_32[2];
+    int iStack_30;
+  } _cfg_38;
   cls_105ab468 cStack_2c;
   uint32_t uStack_c;
   
   puVar15 = auStackY_c4;
-  uStack_34 = 0;
-  uStack_38 = 0;
-  iStack_30 = 0;
+  _cfg_38.uStack_34 = 0;
+  _cfg_38.uStack_38 = 0;
+  _cfg_38.iStack_30 = 0;
   puVar16 = (uint *)auStackY_c4;
   if (param_3 != 0) {
     sr_dma_command(param_1,3,5,(void*)(&DAT_105a9340/*ROM*/),7,0xff);
@@ -84,11 +87,11 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
         reset_subobject_at_offset_0x2c_104706a0(param_1);
         puVar5[cStack_2c.field_0x10] = 0;
         iVar4 = heap_alloc_2((int)pvVar6);
-        uStack_38 = 0;
+        _cfg_38.uStack_38 = 0;
         uVar13 = SUB42(pvVar6,0);
-        uStack_34 = uVar13;
-        iStack_30 = iVar4;
-        call_subroutine_and_flag_on_error(param_1,&uStack_38,0);
+        _cfg_38.uStack_34 = uVar13;
+        _cfg_38.iStack_30 = iVar4;
+        call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,0);
         puVar9 = puVar5;
         bVar8 = parse_quoted_token_stream(param_1,iVar4,(int)pvVar6,(int)puVar5);
         uStack_9c = (uint)bVar8;
@@ -102,16 +105,16 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
           }
         }
         else {
-          uStack_38 = 0;
-          uStack_34 = uVar13;
-          iStack_30 = iVar4;
-          call_subroutine_and_set_flag(param_1,&uStack_38,0);
+          _cfg_38.uStack_38 = 0;
+          _cfg_38.uStack_34 = uVar13;
+          _cfg_38.iStack_30 = iVar4;
+          call_subroutine_and_set_flag(param_1,&_cfg_38.uStack_38,0);
           request_twai_object(param_1);
           iVar7 = heap_alloc_2((int)pvVar6);
-          uStack_38 = 0;
-          uStack_34 = uVar13;
-          iStack_30 = iVar7;
-          call_subroutine_and_flag_on_error(param_1,&uStack_38,0);
+          _cfg_38.uStack_38 = 0;
+          _cfg_38.uStack_34 = uVar13;
+          _cfg_38.iStack_30 = iVar7;
+          call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,0);
           pvVar12 = (void *)0x0;
           if (0 < (int)pvVar6 / 2) {
             iVar14 = 1;

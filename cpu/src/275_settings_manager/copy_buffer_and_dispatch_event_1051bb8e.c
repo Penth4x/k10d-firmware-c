@@ -34,9 +34,12 @@ void copy_buffer_and_dispatch_event_1051bb8e(int param_1,int param_2,int param_3
   uint16_t uStack_28;
   uint8_t uStack_26;
   uint32_t uStack_24;
-  int iStack_20;
+  struct {   /* stock frame layout: the callee reads past iStack_20 */
+    int iStack_20;
+    uint8_t pad_1c[4];
+    uint32_t uStack_18;
+  } _cfg_20;
   uint32_t *puStack_1c;
-  uint32_t uStack_18;
   uint32_t *puStack_14;
   void *puStack_10;
   uint32_t uStack_c;
@@ -87,14 +90,14 @@ void copy_buffer_and_dispatch_event_1051bb8e(int param_1,int param_2,int param_3
   uStack_24 = 0x105d68fc/*ROM*/;
   puStack_10 = &DAT_1059e4d0/*ROM*/;
   uStack_26 = 1;
-  uStack_18 = 0x10f0001;
-  iStack_20 = param_1 + 0x2c;
+  _cfg_20.uStack_18 = 0x10f0001;
+  _cfg_20.iStack_20 = param_1 + 0x2c;
   uStack_c = 0;
   (*(int *)&auStack_4c[1]) = param_3;
   iStack_40 = param_3;
   puStack_14 = puStack_1c;
   eventflag_clr_flg((uint32_t *)(0x8005a15c/*SDRAM*/),(uint)(1));
-  reg_framework_send(iVar7 + 8, &iStack_20, 0x2);
+  reg_framework_send(iVar7 + 8, &_cfg_20.iStack_20, 0x2);
   eventflag_wai_flg((uint32_t *)0x8005a15c/*SDRAM*/,1,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg((uint32_t *)(0x8005a15c/*SDRAM*/),(uint)(1));
   iVar3 = 0;
@@ -117,6 +120,6 @@ void copy_buffer_and_dispatch_event_1051bb8e(int param_1,int param_2,int param_3
       iVar3 = iVar3 + 1;
     } while (iVar3 < (int)(uint)*(ushort *)(param_1 + 0x28));
   }
-  virtual_destructor_free_10428222(&iStack_20,2);
+  virtual_destructor_free_10428222(&_cfg_20.iStack_20,2);
   return;
 }

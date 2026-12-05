@@ -49,9 +49,12 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uint32_t uStack_94;
   uint32_t uStack_90;
   uint16_t uStack_8c;
-  int iStack_88;
+  struct {   /* stock frame layout: the callee reads past iStack_88 */
+    int iStack_88;
+    uint8_t pad_84[4];
+    uint32_t uStack_80;
+  } _cfg_88;
   uint32_t *puStack_84;
-  uint32_t uStack_80;
   uint32_t *puStack_7c;
   void *puStack_78;
   uint32_t uStack_74;
@@ -116,7 +119,7 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_98 = 0xaaaaaaaa;
   uStack_94 = 0xffffffff;
   puStack_78 = &DAT_1059e4d0/*ROM*/;
-  uStack_80 = 0xa00002;
+  _cfg_88.uStack_80 = 0xa00002;
   uStack_c = 0;
   puVar13 = (uint32_t *)(param_1 + 0x14);
   pvStack_b8 = param_2;
@@ -126,11 +129,11 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_ac = uVar5;
   uStack_aa = uVar1;
   uStack_9c = uStack_9e;
-  iStack_88 = param_1;
+  _cfg_88.iStack_88 = param_1;
   puStack_84 = &uStack_bc;
   puStack_7c = &uStack_bc;
   eventflag_clr_flg(puVar13,2);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &iStack_88, 0x2);
+  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_88.iStack_88, 0x2);
   eventflag_wai_flg(puVar13,2,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar13,2);
   pvVar7 = (void *)get_system_heap();
@@ -142,7 +145,7 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_a4 = 0;
   uStack_94 = 0xffffffff;
   uStack_a2 = 0;
-  uStack_80 = 0xa00002;
+  _cfg_88.uStack_80 = 0xa00002;
   uStack_a0 = 0;
   uStack_98 = 0x55555555;
   pvStack_b8 = param_2;
@@ -152,11 +155,11 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_ac = uVar5;
   uStack_aa = uVar1;
   uStack_9c = uStack_9e;
-  iStack_88 = param_1;
+  _cfg_88.iStack_88 = param_1;
   puStack_84 = &uStack_bc;
   puStack_7c = &uStack_bc;
   eventflag_clr_flg(puVar13,2);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &iStack_88, 0x2);
+  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_88.iStack_88, 0x2);
   eventflag_wai_flg(puVar13,2,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar13,2);
   pvVar8 = (void *)get_system_heap();
@@ -210,9 +213,9 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_18 = 0x1059a194/*ROM*/;
   uStack_14 = 0x1059a094/*ROM*/;
   uStack_1e = 3;
-  uStack_80 = 0xa00006;
+  _cfg_88.uStack_80 = 0xa00006;
   uStack_10 = 0x1059a194/*ROM*/;
-  iStack_88 = param_1;
+  _cfg_88.iStack_88 = param_1;
   puStack_84 = &uStack_74;
   puStack_7c = &uStack_74;
   pvStack_70 = pvVar6;
@@ -229,7 +232,7 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_46 = uVar4;
   puStack_2c = &auStack_dc[0];
   eventflag_clr_flg(puVar13,1);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &iStack_88, 0x2);
+  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_88.iStack_88, 0x2);
   eventflag_wai_flg(puVar13,1,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar13,1);
   uStack_74 = 0x11;
@@ -245,10 +248,10 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_42 = 0;
   uStack_28 = 0;
   uStack_40 = 0;
-  uStack_80 = 0xa00006;
+  _cfg_88.uStack_80 = 0xa00006;
   uStack_3e = 0;
   uStack_34 = 0;
-  iStack_88 = param_1;
+  _cfg_88.iStack_88 = param_1;
   puStack_84 = &uStack_74;
   puStack_7c = &uStack_74;
   pvStack_70 = pvVar8;
@@ -263,7 +266,7 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uStack_26 = uStack_28;
   uStack_25 = uStack_28;
   eventflag_clr_flg(puVar13,1);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &iStack_88, 0x2);
+  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_88.iStack_88, 0x2);
   eventflag_wai_flg(puVar13,1,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar13,1);
   pvVar11 = (void *)get_system_heap();
@@ -278,6 +281,6 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   mempool_release_block(pvVar6,pvVar10);
   pvVar6 = (void *)get_system_heap();
   mempool_release_block(pvVar6,pvVar12);
-  virtual_destructor_free_10428222(&iStack_88,2);
+  virtual_destructor_free_10428222(&_cfg_88.iStack_88,2);
   return;
 }

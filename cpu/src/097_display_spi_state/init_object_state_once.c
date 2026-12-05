@@ -43,10 +43,12 @@ void init_object_state_once(int param_1)
     uint32_t uStack_38;
   } _cfg_50;
   uintptr_t sp;
-  uint8_t auStack_34 [4];
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
-  uint32_t uStack_28;
+  struct {   /* stock frame layout: the callee reads past auStack_34 */
+    uint8_t auStack_34[4];
+    uint32_t uStack_30;
+    uint32_t uStack_2c;
+    uint32_t uStack_28;
+  } _cfg_34;
   if (*(char *)(param_1 + 0x80) == '\0') {
     *(uint8_t *)(param_1 + 0x80) = 1;
     _cfg_50.iStack_44 = 8;
@@ -62,10 +64,10 @@ void init_object_state_once(int param_1)
     read_exposure_params_via_vtable(*(uint32_t *)(param_1 + 0x4c),&_cfg_50.uStack_50);
     _cfg_24.uStack_20 = 4;
     _cfg_24.uStack_1a = 0;
-    uStack_30 = 2;
-    uStack_2c = 3;
-    uStack_28 = 0;
-    auStack_34[0] = 0;
+    _cfg_34.uStack_30 = 2;
+    _cfg_34.uStack_2c = 3;
+    _cfg_34.uStack_28 = 0;
+    _cfg_34.auStack_34[0] = 0;
     _cfg_24.uStack_24 = _cfg_50.uStack_48;
     if (_cfg_50.iStack_44 == 8) {
       _cfg_24.uStack_20 = 4;
@@ -82,7 +84,7 @@ void init_object_state_once(int param_1)
     _cfg_24.uStack_14 = _cfg_50.uStack_3c;
     _cfg_24.uStack_c = _cfg_50.uStack_4c;
     _cfg_24.uStack_a = _cfg_50.uStack_4a;
-    init_three_buffer_pools(*(int *)(param_1 + 0x50),auStack_34,&_cfg_24.uStack_24);
+    init_three_buffer_pools(*(int *)(param_1 + 0x50),_cfg_34.auStack_34,&_cfg_24.uStack_24);
     *(int *)(*(int *)(param_1 + 0x50) + 0x68) = param_1 + 0x40;
     (*(code *)0x10514e52/*ROM*/)(*(uint32_t *)(param_1 + 0x50),1);
   }

@@ -37,16 +37,18 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
   bool bVar21;
   bool bVar22;
   uint8_t local_64 [12];
-  int auStack_1c[3];
-  uint16_t uStack_10;
+  struct {   /* stock frame layout: the callee reads past auStack_1c */
+    int auStack_1c[3];
+    uint16_t uStack_10;
+  } _cfg_1c;
   uint8_t uStack_9;
   
   piVar20 = (int *)local_64;
   invoke_virtual_slot2_on_four_objects_105294d2(param_1);
-  auStack_1c[0] = 0;
-  auStack_1c[1] = 0;
-  auStack_1c[2] = 0;
-  uStack_10 = 0;
+  _cfg_1c.auStack_1c[0] = 0;
+  _cfg_1c.auStack_1c[1] = 0;
+  _cfg_1c.auStack_1c[2] = 0;
+  _cfg_1c.uStack_10 = 0;
   bVar21 = false;
   bVar22 = false;
   iVar16 = (param_2[0x10] + *param_2) * 0x20;
@@ -132,18 +134,18 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
     *(uint32_t *)(param_1 + 0xb68) = 0;
     *(uint32_t *)(param_1 + 0xdbc) = 0;
   }
-  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 8);
-  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x704);
-  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x958);
-  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0xbac);
-  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x25c);
-  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0x4b0);
-  accumulate_three_virtual_offsets(param_1,&auStack_1c[0],param_1 + 0xe00);
-  uVar15 = (uint)(_DAT_105f9784/*ROM*/ * auStack_1c[0] + _DAT_105f9788/*ROM*/ * auStack_1c[1] + _DAT_105f978c/*ROM*/ * auStack_1c[2])
+  accumulate_three_virtual_offsets(param_1,&_cfg_1c.auStack_1c[0],param_1 + 8);
+  accumulate_three_virtual_offsets(param_1,&_cfg_1c.auStack_1c[0],param_1 + 0x704);
+  accumulate_three_virtual_offsets(param_1,&_cfg_1c.auStack_1c[0],param_1 + 0x958);
+  accumulate_three_virtual_offsets(param_1,&_cfg_1c.auStack_1c[0],param_1 + 0xbac);
+  accumulate_three_virtual_offsets(param_1,&_cfg_1c.auStack_1c[0],param_1 + 0x25c);
+  accumulate_three_virtual_offsets(param_1,&_cfg_1c.auStack_1c[0],param_1 + 0x4b0);
+  accumulate_three_virtual_offsets(param_1,&_cfg_1c.auStack_1c[0],param_1 + 0xe00);
+  uVar15 = (uint)(_DAT_105f9784/*ROM*/ * _cfg_1c.auStack_1c[0] + _DAT_105f9788/*ROM*/ * _cfg_1c.auStack_1c[1] + _DAT_105f978c/*ROM*/ * _cfg_1c.auStack_1c[2])
            >> 8;
-  uVar7 = (uint)(_DAT_105f9790/*ROM*/ * auStack_1c[0] + _DAT_105f9794/*ROM*/ * auStack_1c[1] + _DAT_105f9798/*ROM*/ * auStack_1c[2])
+  uVar7 = (uint)(_DAT_105f9790/*ROM*/ * _cfg_1c.auStack_1c[0] + _DAT_105f9794/*ROM*/ * _cfg_1c.auStack_1c[1] + _DAT_105f9798/*ROM*/ * _cfg_1c.auStack_1c[2])
           >> 8;
-  uVar13 = (uint)(_DAT_105f979c/*ROM*/ * auStack_1c[0] + _DAT_105f97a0/*ROM*/ * auStack_1c[1] + _DAT_105f97a4/*ROM*/ * auStack_1c[2])
+  uVar13 = (uint)(_DAT_105f979c/*ROM*/ * _cfg_1c.auStack_1c[0] + _DAT_105f97a0/*ROM*/ * _cfg_1c.auStack_1c[1] + _DAT_105f97a4/*ROM*/ * _cfg_1c.auStack_1c[2])
            >> 8;
   if (((uVar15 == 0) || (uVar7 == 0)) || (uVar13 == 0)) {
     *(uint16_t *)((int)param_3 + 8) = *(uint16_t *)(param_2 + 6);

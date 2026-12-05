@@ -32,8 +32,10 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
   uint32_t *puVar7;
   uint8_t auStack_68 [4];
   uint32_t uStack_48;
-  uint32_t auStack_40[2];
-  uint8_t uStack_38;
+  struct {   /* stock frame layout: the callee reads past auStack_40 */
+    uint32_t auStack_40[2];
+    uint8_t uStack_38;
+  } _cfg_40;
   cls_105ab468 cStack_28;
   
   puVar7 = (uint32_t *)auStack_68;
@@ -41,14 +43,14 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
   iVar1 = call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8));
   if (iVar1 != 0) {
     format_integer_as_four_digits_10477702(*(void **)(param_1 + 0x14),param_2);
-    auStack_40[0] = 0;
-    auStack_40[1] = 0;
+    _cfg_40.auStack_40[0] = 0;
+    _cfg_40.auStack_40[1] = 0;
     cls_105ab468_new(&cStack_28);
-    uStack_38 = 0;
+    _cfg_40.uStack_38 = 0;
     iVar6 = *(int *)(param_1 + 4);
     pvVar2 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
     uVar3 = (*(code *)0x10477aaa/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
-    *puVar7 = (uintptr_t)(&auStack_40[0]);
+    *puVar7 = (uintptr_t)(&_cfg_40.auStack_40[0]);
     iVar6 = call_inner_with_lock_pair((int)(iVar6),(void *)(pvVar2),(char *)(uVar3),(uint32_t)(0),(uint32_t)(*puVar7));
     if (iVar6 != 0) {
       iVar6 = 1;
@@ -66,7 +68,7 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
           pvVar2 = (void *)(*(code *)0x10477a62/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
           iVar6 = call_with_critical_section_10480f2c(iVar6,pvVar2,(uint)bVar5);
         }
-        iVar4 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&auStack_40[0]);
+        iVar4 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
       } while ((iVar4 != 0) && (iVar6 == 1));
       if (iVar6 != 0) {
         *(char *)(iVar1 + 0xc) = (char)param_3;
@@ -78,7 +80,7 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
         }
       }
     }
-    call_three_helpers_on_param(*(int *)(param_1 + 4),&auStack_40[0]);
+    call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
     cls_105ab468_delete(&cStack_28,2);
   }
   return uStack_48;

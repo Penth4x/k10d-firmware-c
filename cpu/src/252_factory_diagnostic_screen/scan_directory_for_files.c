@@ -30,8 +30,10 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
   uint uStack_160;
   uint32_t uStack_150;
   char acStack_148 [256];
-  uint32_t auStack_48[2];
-  uint8_t uStack_40;
+  struct {   /* stock frame layout: the callee reads past auStack_48 */
+    uint32_t auStack_48[2];
+    uint8_t uStack_40;
+  } _cfg_48;
   cls_105ab468 cStack_30;
   int iStack_10;
   uint16_t uStack_a;
@@ -47,15 +49,15 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
   if (iVar4 < 0x100) {
     acStack_148[iVar4] = '\\';
     uStack_150 = 1;
-    auStack_48[0] = 0;
-    auStack_48[1] = 0;
+    _cfg_48.auStack_48[0] = 0;
+    _cfg_48.auStack_48[1] = 0;
     cls_105ab468_new(&cStack_30);
-    uStack_40 = 0;
+    _cfg_48.uStack_40 = 0;
     uStack_164 = 0;
     uStack_160 = 0;
     iStack_10 = 0;
     iVar4 = *(int *)((int)param_1 + 0x4c);
-    *puVar6 = (uintptr_t)(&auStack_48[0]);
+    *puVar6 = (uintptr_t)(&_cfg_48.auStack_48[0]);
     iVar4 = call_inner_with_lock_pair((int)(iVar4),(void *)(acStack_148),(char *)(uRam80010b9c),(uint32_t)(0),(uint32_t)(*puVar6));
     if (iVar4 == 1) {
       uStack_164 = 0;
@@ -91,9 +93,9 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
             insert_sorted_list_entry(param_1,uStack_164,uVar3,&iStack_10);
           }
         }
-        iVar4 = call_helper_with_lock_guard(*(int *)((int)param_1 + 0x4c),&auStack_48[0]);
+        iVar4 = call_helper_with_lock_guard(*(int *)((int)param_1 + 0x4c),&_cfg_48.auStack_48[0]);
       } while (iVar4 != 0);
-      call_three_helpers_on_param(*(int *)((int)param_1 + 0x4c),&auStack_48[0]);
+      call_three_helpers_on_param(*(int *)((int)param_1 + 0x4c),&_cfg_48.auStack_48[0]);
     }
     *param_3 = (*param_3 + uStack_164) - iStack_10;
     process_pending_event_list(param_1,param_2,uStack_160,uStack_164);

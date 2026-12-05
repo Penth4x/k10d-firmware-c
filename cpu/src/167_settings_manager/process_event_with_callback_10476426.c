@@ -27,8 +27,10 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
   uint32_t *puVar5;
   uint8_t auStack_a0 [4];
   uint32_t uStack_8c;
-  uint32_t auStack_7c[2];
-  uint8_t uStack_74;
+  struct {   /* stock frame layout: the callee reads past auStack_7c */
+    uint32_t auStack_7c[2];
+    uint8_t uStack_74;
+  } _cfg_7c;
   cls_105ab468 cStack_64;
   uint8_t auStack_44 [60];
   
@@ -45,16 +47,16 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
     uVar3 = get_or_create_sram_object_1047dd7a();
     uVar3 = (uint32_t)(find_entry_in_pointer_list(uVar3,param_3));
     (*(code *)0x104778ee/*ROM*/)(auStack_44,uVar3,3);
-    auStack_7c[0] = 0;
-    auStack_7c[1] = 0;
+    _cfg_7c.auStack_7c[0] = 0;
+    _cfg_7c.auStack_7c[1] = 0;
     cls_105ab468_new(&cStack_64);
-    uStack_74 = 0;
+    _cfg_7c.uStack_74 = 0;
     iVar1 = *(int *)(param_1 + 4);
     pvVar4 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
     uVar3 = (*(code *)0x10477aaa/*ROM*/)(auStack_44);
-    *puVar5 = (uint32_t)(&auStack_7c[0]);
+    *puVar5 = (uint32_t)(&_cfg_7c.auStack_7c[0]);
     call_inner_with_lock_pair(iVar1,pvVar4,(void*)(uVar3),0,*puVar5);
-    call_three_helpers_on_param(*(int *)(param_1 + 4),&auStack_7c[0]);
+    call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_7c.auStack_7c[0]);
     copy_struct_with_offset(param_4,&cStack_64);
     uStack_8c = 1;
     cls_105ab468_delete(&cStack_64,2);

@@ -42,8 +42,10 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
   uint32_t auStack_68[5];
   void *pvStack_54;
   uint32_t uStack_50;
-  int auStack_4c[2];
-  uint32_t uStack_44;
+  struct {   /* stock frame layout: the callee reads past auStack_4c */
+    int auStack_4c[2];
+    uint32_t uStack_44;
+  } _cfg_4c;
   uint8_t auStack_40 [32];
   uint8_t *puStack_20;
   int *piStack_1c;
@@ -71,11 +73,11 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                 iVar1 = -0x334;
               }
               else {
-                auStack_4c[0] = piStack_10[8];
-                auStack_4c[1] = piStack_10[9] + -1;
-                uStack_44 = 1;
+                _cfg_4c.auStack_4c[0] = piStack_10[8];
+                _cfg_4c.auStack_4c[1] = piStack_10[9] + -1;
+                _cfg_4c.uStack_44 = 1;
                 puStack_20 = auStack_40;
-                iVar1 = dispatch_param2_command((int)pvVar4,&auStack_4c[0],puStack_20);
+                iVar1 = dispatch_param2_command((int)pvVar4,&_cfg_4c.auStack_4c[0],puStack_20);
                 if (iVar1 == 0) {
                   piStack_1c = &auStack_2bc[0];
                   swap_lens_info_fields(puStack_20,1,piStack_1c);

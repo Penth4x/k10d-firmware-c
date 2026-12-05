@@ -22,20 +22,24 @@ void build_default_path_string(uint32_t param_1,void *param_2,void *param_3)
   uintptr_t sp;
   uint8_t auStack_58 [2];
   uint8_t uStack_56;
-  uint8_t auStack_55 [4];
-  uint8_t uStack_51;
-  uint8_t uStack_48;
+  struct {   /* stock frame layout: the callee reads past auStack_55 */
+    uint8_t pad_lead[3];
+    uint8_t auStack_55[4];
+    uint8_t uStack_51;
+    uint8_t pad_50[8];
+    uint8_t uStack_48;
+  } _cfg_55;
   uint8_t uStack_3b;
   
   copy_null_terminated_string(auStack_58,(char *)((int)param_3 + 4));
-  uStack_48 = 0x2f;
-  uStack_51 = 0x2f;
+  _cfg_55.uStack_48 = 0x2f;
+  _cfg_55.uStack_51 = 0x2f;
   uStack_56 = 0x2f;
   uStack_3b = 0;
   *(uint8_t *)((int)param_2 + 8) = 0x2e;
   *(uint8_t *)((int)param_2 + 9) = 0x2e;
   *(uint8_t *)((int)param_2 + 10) = 0x2f;
   *(uint8_t *)((int)param_2 + 0xb) = 0;
-  copy_string_to_buffer((char *)((int)param_2 + 8),auStack_55);
+  copy_string_to_buffer((char *)((int)param_2 + 8),_cfg_55.auStack_55);
   return;
 }

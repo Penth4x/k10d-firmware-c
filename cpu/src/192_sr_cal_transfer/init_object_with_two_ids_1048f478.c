@@ -24,10 +24,13 @@ void init_object_with_two_ids_1048f478(int param_1,uint32_t param_2,uint16_t par
 {
   uint32_t *puVar1;
   uintptr_t sp;
-  int iStack_30;
+  struct {   /* stock frame layout: the callee reads past iStack_30 */
+    int iStack_30;
+    uint8_t pad_2c[4];
+    uint32_t uStack_28;
+    uint32_t uStack_24;
+  } _cfg_30;
   uint32_t *puStack_2c;
-  uint32_t uStack_28;
-  uint32_t uStack_24;
   void *puStack_20;
   uint32_t uStack_1c;
   uint16_t uStack_18;
@@ -42,20 +45,20 @@ void init_object_with_two_ids_1048f478(int param_1,uint32_t param_2,uint16_t par
   puStack_2c = &uStack_1c;
   uStack_12 = 0;
   uStack_10 = 0;
-  uStack_24 = 0;
+  _cfg_30.uStack_24 = 0;
   uStack_16 = param_5;
   uStack_14 = param_6;
   uStack_c = 0;
-  uStack_28 = 0xa00003;
+  _cfg_30.uStack_28 = 0xa00003;
   puVar1 = (uint32_t *)(param_1 + 0x24);
-  iStack_30 = param_1;
+  _cfg_30.iStack_30 = param_1;
   uStack_1c = param_2;
   uStack_18 = param_4;
   uStack_e = param_3;
   eventflag_clr_flg(puVar1,0x10000);
-  reg_framework_send(*(int *)(param_1 + 0x30) + 8, &iStack_30, 0x2);
+  reg_framework_send(*(int *)(param_1 + 0x30) + 8, &_cfg_30.iStack_30, 0x2);
   eventflag_wai_flg(puVar1,0x10000,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar1,0x10000);
-  virtual_destructor_free_10428222(&iStack_30,2);
+  virtual_destructor_free_10428222(&_cfg_30.iStack_30,2);
   return;
 }

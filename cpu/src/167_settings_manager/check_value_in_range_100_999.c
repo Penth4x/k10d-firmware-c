@@ -29,15 +29,18 @@ uint32_t check_value_in_range_100_999(int param_1)
   uintptr_t sp;
   uint8_t *puVar3;
   uint8_t auStack_40 [16];
-  uint8_t auStack_20 [4];
+  struct {   /* stock frame layout: the callee reads past auStack_20 */
+    uint8_t auStack_20[4];
+    uint8_t pad_1c[4];
+    uint8_t uStack_18;
+  } _cfg_20;
   uint16_t *puStack_1c;
-  uint8_t uStack_18;
   uint16_t auStack_10 [4];
   
   puVar3 = auStack_40;
-  init_small_struct_or_alloc(auStack_20);
-  auStack_20[0] = check_setting_0x9c_is_one((uint32_t)get_or_init_sram_object_10483206());
-  uStack_18 = check_setting_0x3d_is_zero((uint32_t)get_or_init_sram_object_10483206());
+  init_small_struct_or_alloc(_cfg_20.auStack_20);
+  _cfg_20.auStack_20[0] = check_setting_0x9c_is_one((uint32_t)get_or_init_sram_object_10483206());
+  _cfg_20.uStack_18 = check_setting_0x3d_is_zero((uint32_t)get_or_init_sram_object_10483206());
   puVar3[3] = 0;
   puVar3[7] = 0;
   puVar3[0xb] = 0;
@@ -50,12 +53,12 @@ uint32_t check_value_in_range_100_999(int param_1)
   iVar1 = call_function_at_offset_8_104767f8(*(int *)(param_1 + 8));
   if (0x3e5 < iVar1) {
     get_or_init_sram_buffer_10478858();
-    iVar1 = increment_file_number_if_needed(param_1,auStack_20);
+    iVar1 = increment_file_number_if_needed(param_1,_cfg_20.auStack_20);
     if ((iVar1 < 100) || (uVar2 = 1, 999 < iVar1)) {
       uVar2 = 0;
     }
   }
   free_heap_if_flag_set_1045c56c(auStack_10,2);
-  free_if_flag_set_1051d1de(auStack_20,2);
+  free_if_flag_set_1051d1de(_cfg_20.auStack_20,2);
   return uVar2;
 }

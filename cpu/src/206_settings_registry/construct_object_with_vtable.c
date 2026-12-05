@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint16_t
+uint16_t *
 construct_object_with_vtable(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
             uint32_t param_5)
 
@@ -37,5 +37,5 @@ construct_object_with_vtable(uint16_t *param_1,uint16_t param_2,uint16_t param_3
       allocate_and_init_buffer_104a906e((void *)(param_1),(void *)(iVar1));
     }
   }
-  return (short)param_1;
+  return param_1;
 }

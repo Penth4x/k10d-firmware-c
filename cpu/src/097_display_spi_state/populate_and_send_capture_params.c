@@ -171,8 +171,10 @@ void populate_and_send_capture_params(void *param_1)
   uint8_t uStack_35;
   uint8_t uStack_34;
   uint8_t uStack_33;
-  uint16_t auStack_30[8];
-  uint32_t uStack_20;
+  struct {   /* stock frame layout: the callee reads past auStack_30 */
+    uint16_t auStack_30[8];
+    uint32_t uStack_20;
+  } _cfg_30;
   uint32_t uStack_1c;
   uint32_t uStack_18;
   uint32_t uStack_14;
@@ -726,21 +728,21 @@ void populate_and_send_capture_params(void *param_1)
   }
   apply_pipeline_config_to_channels(*(int *)((int)param_1 + 0x28),*(int **)((int)param_1 + 0xec),aiStack_78);
   apply_pipeline_config_to_channels(*(int *)((int)param_1 + 0x28),*(int **)((int)param_1 + 0xf0),aiStack_54);
-  auStack_30[4] = 0;
-  auStack_30[5] = 0;
-  auStack_30[6] = 0;
-  auStack_30[7] = 0;
-  auStack_30[0] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x38);
-  auStack_30[1] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x3a);
-  auStack_30[2] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x3c);
-  auStack_30[3] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x3e);
-  uStack_20 = *(uint32_t *)(*(int *)((int)param_1 + 0x54) + 0x28);
+  _cfg_30.auStack_30[4] = 0;
+  _cfg_30.auStack_30[5] = 0;
+  _cfg_30.auStack_30[6] = 0;
+  _cfg_30.auStack_30[7] = 0;
+  _cfg_30.auStack_30[0] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x38);
+  _cfg_30.auStack_30[1] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x3a);
+  _cfg_30.auStack_30[2] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x3c);
+  _cfg_30.auStack_30[3] = *(uint16_t *)(*(int *)((int)param_1 + 0x54) + 0x3e);
+  _cfg_30.uStack_20 = *(uint32_t *)(*(int *)((int)param_1 + 0x54) + 0x28);
   uStack_1c = *(uint32_t *)(*(int *)((int)param_1 + 0x54) + 0x2c);
   uStack_18 = *(uint32_t *)(*(int *)((int)param_1 + 0x54) + 0x30);
   uStack_14 = *(uint32_t *)(*(int *)((int)param_1 + 0x54) + 0x34);
-  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xec),&auStack_30[0])
+  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xec),&_cfg_30.auStack_30[0])
   ;
-  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xf0),&auStack_30[0])
+  write_fourteen_mmio_values(*(uint32_t *)((int)param_1 + 0x28),*(uint32_t *)((int)param_1 + 0xf0),&_cfg_30.auStack_30[0])
   ;
   iVar5 = *(int *)((int)param_1 + 0x28);
   iVar4 = *(int *)(*(int *)((int)param_1 + 0x2c) + 4);

@@ -35,8 +35,10 @@ int compare_two_memory_blocks(int param_1)
   uint8_t *puVar13;
   uint8_t auStack_90 [8];
   uint8_t auStack_60 [80];
-  uint16_t auStack_10 [2];
-  uint32_t uStack_c;
+  struct {   /* stock frame layout: the callee reads past auStack_10 */
+    uint16_t auStack_10[2];
+    uint32_t uStack_c;
+  } _cfg_10;
   
   puVar13 = auStack_90;
   pvVar4 = (void *)get_or_init_sram_buffer_104277bc();
@@ -63,13 +65,13 @@ int compare_two_memory_blocks(int param_1)
   } while (-1 < iVar3);
   iVar2 = get_or_create_singleton_object_1046d20c();
   uVar1 = *(uint32_t *)(iVar2 + 4);
-  auStack_10[0] = 0;
-  uStack_c = 0;
-  call_single_helper_1046cadc((uint32_t)(uVar1),(uint32_t)(auStack_10));
+  _cfg_10.auStack_10[0] = 0;
+  _cfg_10.uStack_c = 0;
+  call_single_helper_1046cadc((uint32_t)(uVar1),(uint32_t)(_cfg_10.auStack_10));
   pvVar8 = (void *)0x100000;
   pvVar11 = pvVar6;
   iVar2 = split_copy_by_alignment(uVar5,(uint)pvVar4,(uint)pvVar6,0x100000);
-  pvVar7 = (void *)init_and_process_param_pair(uVar1,auStack_10);
+  pvVar7 = (void *)init_and_process_param_pair(uVar1,_cfg_10.auStack_10);
   if (iVar2 == 0) {
     puVar10 = auStack_60;
     format_string_to_buffer_10545140(puVar10,(char *)0x105a96b4/*ROM*/,pvVar11,pvVar8);

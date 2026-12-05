@@ -33,13 +33,15 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
   ushort in_stack_00000012;
   uint8_t auStack_b0 [4];
   uint auStack_ac [3];
-  uint uStack_a0;
-  int iStack_9c;
-  ushort uStack_98;
-  ushort uStack_96;
-  ushort uStack_94;
-  ushort uStack_92;
-  ushort uStack_90;
+  struct {   /* stock frame layout: the callee reads past uStack_a0 */
+    uint uStack_a0;
+    int iStack_9c;
+    ushort uStack_98;
+    ushort uStack_96;
+    ushort uStack_94;
+    ushort uStack_92;
+    ushort uStack_90;
+  } _cfg_a0;
   uint8_t uStack_8d;
   int *piStack_78;
   ushort uStack_74;
@@ -127,15 +129,15 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                       return iVar2;
                     }
                     uStack_8d = (uint8_t)in_stack_00000012;
-                    iStack_9c = 0;
-                    uStack_a0 = 0;
+                    _cfg_a0.iStack_9c = 0;
+                    _cfg_a0.uStack_a0 = 0;
                     call_single_helper_1047f97e((uint32_t)(&auStack_44[0]));
-                    uStack_96 = (ushort)(auStack_44[0] / 2) | (ushort)(auStack_44[1] << 5) |
+                    _cfg_a0.uStack_96 = (ushort)(auStack_44[0] / 2) | (ushort)(auStack_44[1] << 5) |
                                 (ushort)(auStack_44[2] << 0xb);
-                    uStack_98 = (sStack_32 + 1) * 0x20 | uStack_36 | (sStack_2e + -0x50) * 0x200;
-                    uStack_94 = uStack_98;
-                    uStack_92 = uStack_96;
-                    uStack_90 = uStack_98;
+                    _cfg_a0.uStack_98 = (sStack_32 + 1) * 0x20 | uStack_36 | (sStack_2e + -0x50) * 0x200;
+                    _cfg_a0.uStack_94 = _cfg_a0.uStack_98;
+                    _cfg_a0.uStack_92 = _cfg_a0.uStack_96;
+                    _cfg_a0.uStack_90 = _cfg_a0.uStack_98;
                     iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_10,uVar5,(int *)&piStack_78,auStack_ac);
                     if (iVar2 != 0) {
                       return iVar2;
@@ -149,23 +151,23 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                   }
                 }
                 uStack_70 = 1;
-                uStack_6c = uStack_98;
+                uStack_6c = _cfg_a0.uStack_98;
                 uStack_72 = (uint16_t)param_2;
-                uStack_6a = uStack_96;
-                iStack_68 = iStack_9c;
-                uStack_64 = uStack_a0;
+                uStack_6a = _cfg_a0.uStack_96;
+                iStack_68 = _cfg_a0.iStack_9c;
+                uStack_64 = _cfg_a0.uStack_a0;
                 auStack_60[0] = 0;
                 auStack_60[4] = 0;
                 pvStack_4c = (void *)0x0;
                 uStack_48 = 0;
                 uStack_74 = uVar5;
-                if (iStack_9c != 0) {
+                if (_cfg_a0.iStack_9c != 0) {
                   if (param_2 == 0) {
                     iVar2 = (*(code *)0x1053d3a6/*ROM*/)(pvStack_10,&piStack_78);
                   }
                   else {
-                    uVar3 = unsigned_divide(iStack_9c - 1,*(uint *)((int)pvStack_10 + 0x10));
-                    iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)pvStack_10,uStack_a0,uVar3,&auStack_60[0]);
+                    uVar3 = unsigned_divide(_cfg_a0.iStack_9c - 1,*(uint *)((int)pvStack_10 + 0x10));
+                    iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)pvStack_10,_cfg_a0.uStack_a0,uVar3,&auStack_60[0]);
                   }
                   if (iVar2 != 0) {
                     if (iVar2 == -0x1f5) {
@@ -195,10 +197,10 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                 }
                 if ((param_2 & 8) == 0) {
                   (*(int *)&auStack_60[1]) = 0;
-                  auStack_60[2] = uStack_a0;
+                  auStack_60[2] = _cfg_a0.uStack_a0;
                 }
                 else {
-                  (*(int *)&auStack_60[1]) = iStack_9c;
+                  (*(int *)&auStack_60[1]) = _cfg_a0.iStack_9c;
                   auStack_60[2] = auStack_60[0];
                 }
                 auStack_60[3] = 0;

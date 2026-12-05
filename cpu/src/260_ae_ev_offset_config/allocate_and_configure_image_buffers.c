@@ -113,10 +113,13 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   ushort uStack_d4;
   uint16_t uStack_d2;
   uint16_t uStack_d0;
-  int iStack_cc;
+  struct {   /* stock frame layout: the callee reads past iStack_cc */
+    int iStack_cc;
+    uint8_t pad_c8[4];
+    uint32_t uStack_c4;
+    uint32_t uStack_c0;
+  } _cfg_cc;
   uint32_t **ppuStack_c8;
-  uint32_t uStack_c4;
-  uint32_t uStack_c0;
   void *puStack_bc;
   uint32_t *puStack_b8;
   uint32_t *puStack_b4;
@@ -136,7 +139,7 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   uint16_t uStack_8a;
   uint16_t uStack_88;
   puVar18 = (uint32_t *)auStack_1cc;
-  uStack_c4 = 0;
+  _cfg_cc.uStack_c4 = 0;
   auStack_104[0] = 1;
   uStack_e8 = 1;
   auStack_104[1] = 0;
@@ -156,9 +159,9 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   uStack_d2 = 0;
   uStack_d0 = 0;
   puStack_bc = &DAT_1059e4d0/*ROM*/;
-  iStack_cc = 0;
+  _cfg_cc.iStack_cc = 0;
   ppuStack_c8 = (uint32_t **)0x0;
-  uStack_c0 = 0;
+  _cfg_cc.uStack_c0 = 0;
   puStack_b8 = (uint32_t *)0x0;
   puStack_b4 = (uint32_t *)0x0;
   uStack_b0 = 0x100;
@@ -323,8 +326,8 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       uStack_aa = uVar3 >> 1;
       uStack_a8 = 1;
       uStack_a7 = 1;
-      uStack_c4 = 0x1130001;
-      uStack_c0 = 0;
+      _cfg_cc.uStack_c4 = 0x1130001;
+      _cfg_cc.uStack_c0 = 0;
       auStack_104[1] = uVar6;
       auStack_104[2] = uVar7;
       auStack_104[3] = uVar8;
@@ -337,12 +340,12 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       uStack_d8 = uVar2;
       uStack_d6 = uVar3;
       uStack_d4 = uVar2;
-      iStack_cc = iVar4;
+      _cfg_cc.iStack_cc = iVar4;
       ppuStack_c8 = &puStack_b8;
       puStack_b8 = &auStack_104[0];
       puStack_b4 = &uStack_e8;
       eventflag_clr_flg(puVar9,1);
-      reg_framework_send(*(int *)(param_1 + 0x30) + 8, &iStack_cc, 0x2);
+      reg_framework_send(*(int *)(param_1 + 0x30) + 8, &_cfg_cc.iStack_cc, 0x2);
       eventflag_wai_flg(puVar9,1,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar9,1);
       *puVar18 = uVar6;
@@ -357,6 +360,6 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
     pvVar15 = (void *)get_system_heap();
     mempool_release_block(pvVar15,pvVar14);
   }
-  virtual_destructor_free_10428222(&iStack_cc,2);
+  virtual_destructor_free_10428222(&_cfg_cc.iStack_cc,2);
   return;
 }

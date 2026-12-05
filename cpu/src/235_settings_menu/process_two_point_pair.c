@@ -37,14 +37,18 @@ uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,i
   uint32_t auStack_60 [2];
   uint32_t auStack_58 [2];
   uint32_t auStack_50 [4];
-  uint32_t auStack_40[4];
-  uint16_t uStack_30;
+  struct {   /* stock frame layout: the callee reads past auStack_40 */
+    uint32_t auStack_40[4];
+    uint16_t uStack_30;
+  } _cfg_40;
   uint16_t uStack_2e;
   uint16_t uStack_2c;
   uint16_t uStack_2a;
   uint16_t uStack_28;
-  uint32_t auStack_24[4];
-  uint16_t uStack_14;
+  struct {   /* stock frame layout: the callee reads past auStack_24 */
+    uint32_t auStack_24[4];
+    uint16_t uStack_14;
+  } _cfg_24;
   uint16_t uStack_12;
   uint16_t uStack_10;
   uint16_t uStack_e;
@@ -75,42 +79,42 @@ uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,i
       }
     }
     else {
-      uStack_30 = 0;
+      _cfg_40.uStack_30 = 0;
       uStack_2e = 0;
       uStack_2c = 0;
       uStack_2a = 0;
       uStack_28 = 0;
-      auStack_40[1] = *(uint32_t *)(param_2 + 0x20);
-      auStack_40[2] = *(uint32_t *)(param_2 + 0x24);
-      auStack_40[3] = *(uint32_t *)(param_2 + 0x28);
-      auStack_40[0] = *(uint32_t *)(param_2 + 0x1c);
+      _cfg_40.auStack_40[1] = *(uint32_t *)(param_2 + 0x20);
+      _cfg_40.auStack_40[2] = *(uint32_t *)(param_2 + 0x24);
+      _cfg_40.auStack_40[3] = *(uint32_t *)(param_2 + 0x28);
+      _cfg_40.auStack_40[0] = *(uint32_t *)(param_2 + 0x1c);
       uVar8 = return_first_word_1045c514(puVar1);
       uStack_2c = (short)uVar8;
       uVar8 = return_first_word_1045c514(puVar1);
-      uStack_30 = (short)uVar8;
+      _cfg_40.uStack_30 = (short)uVar8;
       uVar8 = read_struct_field_at_offset_4(puVar1);
       uStack_2a = 0;
       uStack_28 = 0;
-      uStack_14 = 0;
+      _cfg_24.uStack_14 = 0;
       uStack_12 = 0;
       uStack_10 = 0;
       uStack_e = 0;
       uStack_c = 0;
-      auStack_24[1] = cStack_274.field_0x20;
-      auStack_24[2] = cStack_274.field_0x24;
-      auStack_24[3] = cStack_274.field_0x28;
-      auStack_24[0] = cStack_274.field_0x1c;
+      _cfg_24.auStack_24[1] = cStack_274.field_0x20;
+      _cfg_24.auStack_24[2] = cStack_274.field_0x24;
+      _cfg_24.auStack_24[3] = cStack_274.field_0x28;
+      _cfg_24.auStack_24[0] = cStack_274.field_0x1c;
       ppuVar12 = &cStack_274.field_0x2c;
       uStack_2e = (short)uVar8;
       uVar8 = return_first_word_1045c514(ppuVar12);
       uStack_10 = (short)uVar8;
       uVar8 = return_first_word_1045c514(ppuVar12);
-      uStack_14 = (short)uVar8;
+      _cfg_24.uStack_14 = (short)uVar8;
       uVar8 = read_struct_field_at_offset_4(ppuVar12);
       uStack_e = 0;
       uStack_c = 0;
       uStack_12 = (short)uVar8;
-      iVar10 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),&auStack_40[0],&auStack_24[0]);
+      iVar10 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),&_cfg_40.auStack_40[0],&_cfg_24.auStack_24[0]);
       if (iVar10 != 0) {
         pcStack_294 = &cStack_274;
         free_heap_if_flagged_1045c402(auStack_50,2);

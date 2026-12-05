@@ -29,15 +29,18 @@ int read_card_data_in_chunks(int param_1,void *param_2)
   uintptr_t sp;
   uint8_t *puVar7;
   uint8_t auStack_3c [8];
-  int iStack_18;
-  uint16_t uStack_14;
-  int iStack_10;
+  struct {   /* stock frame layout: the callee reads past iStack_18 */
+    int iStack_18;
+    uint16_t uStack_14;
+    uint8_t pad_12[2];
+    int iStack_10;
+  } _cfg_18;
   uint32_t uStack_c;
   
   puVar7 = auStack_3c;
-  iStack_18 = 0;
-  uStack_14 = 0;
-  iStack_10 = 0;
+  _cfg_18.iStack_18 = 0;
+  _cfg_18.uStack_14 = 0;
+  _cfg_18.iStack_10 = 0;
   iVar1 = get_or_create_camera_object();
   piVar5 = *(int **)(iVar1 + 0xc);
   uStack_c = 0;
@@ -49,11 +52,11 @@ int read_card_data_in_chunks(int param_1,void *param_2)
     iVar4 = 0;
     iVar2 = heap_alloc_2(0x4000);
     iVar3 = 0xc0000;
-    uStack_14 = 0x4000;
-    iStack_10 = iVar2;
+    _cfg_18.uStack_14 = 0x4000;
+    _cfg_18.iStack_10 = iVar2;
     do {
-      iStack_18 = iVar3;
-      iVar1 = dispatch_event_with_timeout_1046f01e(param_1,&iStack_18);
+      _cfg_18.iStack_18 = iVar3;
+      iVar1 = dispatch_event_with_timeout_1046f01e(param_1,&_cfg_18.iStack_18);
       iVar6 = *piVar5;
       if (iVar1 == 0) goto LAB_1046ef52;
       (((vtbl_entry*)(iVar6))[8].fn)((int)((vtbl_entry*)(iVar6))[8].adj + (int)piVar5,uStack_c,iVar2,0x4000)
