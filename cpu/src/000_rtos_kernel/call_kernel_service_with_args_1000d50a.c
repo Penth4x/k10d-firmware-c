@@ -20,7 +20,7 @@ uint64_t call_kernel_service_with_args_1000d50a(uint32_t param_1,uint32_t param_
 {
   uintptr_t sp;
   uint8_t *puVar1;
-  uint8_t auStack_40 [16];
+  uint8_t auStack_40[20];   /* grown: written through an alias up to +20 */
   uint32_t uStack_30;
   uint32_t uStack_2c;
   uint32_t uStack_28;

@@ -16,7 +16,7 @@ void write_two_config_entries_1046919e(void *param_1,int param_2)
   uint16_t uVar3;
   uintptr_t sp;
   uint8_t *puVar4;
-  uint8_t auStackY_1c [2];
+  uint8_t auStackY_1c[8];   /* grown: written through an alias up to +8 */
   
   puVar4 = auStackY_1c;
   if (param_2 == 0) {

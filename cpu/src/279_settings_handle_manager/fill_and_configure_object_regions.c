@@ -34,7 +34,7 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
   byte *pbVar12;
   uintptr_t sp;
   uint8_t *puVar13;
-  uint8_t auStackY_28 [2];
+  uint8_t auStackY_28[8];   /* grown: written through an alias up to +8 */
   
   puVar13 = auStackY_28;
   if (param_1->field_0x4 != 0) {

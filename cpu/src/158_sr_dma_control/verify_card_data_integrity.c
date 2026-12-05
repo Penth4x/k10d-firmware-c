@@ -41,7 +41,7 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
   uintptr_t sp;
   uint8_t *puVar15;
   uint *puVar16;
-  uint8_t auStackY_c4 [2];
+  uint8_t auStackY_c4[8];   /* grown: written through an alias up to +8 */
   uint uStack_9c;
   uint8_t auStack_88 [80];
   struct {   /* stock frame layout: the callee reads past uStack_38 */

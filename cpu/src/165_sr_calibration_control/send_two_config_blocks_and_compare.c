@@ -30,7 +30,7 @@ void send_two_config_blocks_and_compare(int param_1)
   uint32_t uVar4;
   uintptr_t sp;
   uint8_t *puVar5;
-  uint8_t auStackY_a8 [2];
+  uint8_t auStackY_a8[16];   /* grown: written through an alias up to +16 */
   uint8_t auStack_68 [80];
   uint16_t auStack_18 [4];
   uint16_t auStack_10 [4];

@@ -29,7 +29,7 @@ void compute_and_write_scaled_offset(ushort *param_1)
   int iVar6;
   uintptr_t sp;
   uint8_t *puVar7;
-  uint8_t auStack_18 [3];
+  uint8_t auStack_18[8];   /* grown: written through an alias up to +8 */
   uint8_t uStack_15;
   uint8_t uStack_11;
   

@@ -28,7 +28,7 @@ void send_sequential_command_blocks(void *param_1,int param_2,int param_3)
   uintptr_t sp;
   uint32_t *puVar4;
   uint8_t *puVar5;
-  uint8_t auStackY_28 [2];
+  uint8_t auStackY_28[8];   /* grown: written through an alias up to +8 */
   
   puVar4 = (uint32_t *)auStackY_28;
   puVar5 = auStackY_28;

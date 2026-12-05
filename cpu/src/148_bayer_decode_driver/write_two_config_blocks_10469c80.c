@@ -27,7 +27,7 @@ void write_two_config_blocks_10469c80(void *param_1,int param_2)
   uintptr_t sp;
   uint8_t *puVar4;
   uint8_t *puVar5;
-  uint8_t auStackY_14 [2];
+  uint8_t auStackY_14[4];   /* grown: written through an alias up to +4 */
   
   puVar5 = auStackY_14;
   puVar4 = auStackY_14;

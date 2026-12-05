@@ -12,7 +12,7 @@ void store_two_params_and_notify(void *param_1,uint16_t param_2,uint16_t param_3
   int *piVar1;
   uintptr_t sp;
   uint8_t *puVar2;
-  uint8_t auStackY_14 [3];
+  uint8_t auStackY_14[8];   /* grown: written through an alias up to +8 */
   
   puVar2 = auStackY_14;
   *(uint16_t *)((int)param_1 + 100) = param_2;

@@ -25,7 +25,7 @@ void send_two_config_packets_10472824(int param_1)
   uint32_t uVar2;
   uintptr_t sp;
   uint8_t *puVar3;
-  uint8_t auStackY_28 [2];
+  uint8_t auStackY_28[12];   /* grown: written through an alias up to +12 */
   
   puVar3 = auStackY_28;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f70/*ROM*/,6,0xff,'\0');

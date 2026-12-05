@@ -39,7 +39,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   uint16_t *puVar13;
   uintptr_t sp;
   uint *puVar14;
-  uint8_t auStackY_138 [2];
+  uint8_t auStackY_138[12];   /* grown: written through an alias up to +12 */
   uint uStack_11c;
   uint8_t auStack_ec [80];
   uint8_t auStack_9c[16];

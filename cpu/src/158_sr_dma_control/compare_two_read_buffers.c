@@ -31,7 +31,7 @@ bool compare_two_read_buffers(int param_1,void *param_2)
   void *pvVar7;
   uintptr_t sp;
   uint8_t *puVar8;
-  uint8_t auStackY_cc [2];
+  uint8_t auStackY_cc[8];   /* grown: written through an alias up to +8 */
   uint8_t auStack_88 [80];
   struct {   /* stock frame layout: the callee reads past uStack_38 */
     uint32_t uStack_38;

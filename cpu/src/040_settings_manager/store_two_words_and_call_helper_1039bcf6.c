@@ -12,7 +12,7 @@ void store_two_words_and_call_helper_1039bcf6(void *param_1,uint16_t param_2,uin
   int *piVar1;
   uintptr_t sp;
   uint8_t *puVar2;
-  uint8_t auStackY_14 [3];
+  uint8_t auStackY_14[8];   /* grown: written through an alias up to +8 */
   
   puVar2 = auStackY_14;
   *(uint16_t *)((int)param_1 + 0x60) = param_2;

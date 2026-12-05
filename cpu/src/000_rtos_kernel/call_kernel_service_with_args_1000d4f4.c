@@ -19,7 +19,7 @@ uint64_t call_kernel_service_with_args_1000d4f4(uint32_t param_1,uint32_t param_
 
 {
   uint8_t *arg_block;
-  uint8_t arg_block_buf [16];
+  uint8_t arg_block_buf[20];   /* grown: written through an alias up to +20 */
 
   arg_block = arg_block_buf;
   *(uint32_t *)(arg_block + 0)  = param_1;

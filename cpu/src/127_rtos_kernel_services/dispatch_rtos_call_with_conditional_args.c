@@ -25,7 +25,7 @@ uint dispatch_rtos_call_with_conditional_args(uint32_t param_1,uint param_2,uint
   uint uVar1;
   uintptr_t sp;
   uint8_t *puVar3;
-  uint8_t auStack_24 [3];
+  uint8_t auStack_24[12];   /* grown: written through an alias up to +12 */
   
   puVar3 = auStack_24;
   uVar2 = lookup_table_entry_by_index_1045a478(param_1,param_2,param_3,(uint)param_9,param_5);

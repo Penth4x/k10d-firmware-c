@@ -22,7 +22,7 @@ void cmd_error_report(uint32_t *param_1,uint32_t param_2)
   void *puVar1;
   uintptr_t sp;
   uint8_t *puVar2;
-  uint8_t auStackY_14 [2];
+  uint8_t auStackY_14[12];   /* grown: written through an alias up to +12 */
   
   puVar2 = auStackY_14;
   switch(param_2) {

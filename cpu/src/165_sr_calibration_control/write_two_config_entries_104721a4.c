@@ -20,7 +20,7 @@ void write_two_config_entries_104721a4(int param_1)
 {
   uintptr_t sp;
   uint8_t *puVar1;
-  uint8_t auStackY_20 [2];
+  uint8_t auStackY_20[12];   /* grown: written through an alias up to +12 */
   
   puVar1 = auStackY_20;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9d30/*ROM*/,6,0xff,'\0');

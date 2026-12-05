@@ -20,27 +20,11 @@
 void sr_cal_transfer(int param_1,int param_2,int param_3)
 
 {
-  uintptr_t sp;
-  uint8_t *puVar1;
-  uint8_t *puVar2;
-  uint8_t auStackY_24 [2];
-  
-  puVar1 = auStackY_24;
-  puVar2 = auStackY_24;
   if (param_3 != 0) {
     init_object_with_two_ids_1048f478(param_1,param_2 + 0x70800,0,0x140,0x1e0,0x140);
-    puVar2 = puVar1;
   }
-  *(uint16_t *)(puVar2 + 2) = 0x1e0;
-  *(uint16_t *)(puVar2 + 6) = 0x280;
-  init_object_with_two_ids_1048f478(param_1,param_2,0,0x280,*(uint16_t *)(puVar2 + 2),*(uint16_t *)(puVar2 + 6));
-  *(uint16_t *)(puVar2 + 2) = 0xf0;
-  *(uint16_t *)(puVar2 + 6) = 0x140;
-  init_object_with_two_ids_1048f478(param_1,param_2 + 0x4b000,0x80,0x140,*(uint16_t *)(puVar2 + 2),
-               *(uint16_t *)(puVar2 + 6));
-  *(uint16_t *)(puVar2 + 2) = 0xf0;
-  *(uint16_t *)(puVar2 + 6) = 0x140;
-  init_object_with_two_ids_1048f478(param_1,param_2 + 0x5dc00,0x80,0x140,*(uint16_t *)(puVar2 + 2),
-               *(uint16_t *)(puVar2 + 6));
+  init_object_with_two_ids_1048f478(param_1,param_2,0,0x280,0x1e0,0x280);
+  init_object_with_two_ids_1048f478(param_1,param_2 + 0x4b000,0x80,0x140,0xf0,0x140);
+  init_object_with_two_ids_1048f478(param_1,param_2 + 0x5dc00,0x80,0x140,0xf0,0x140);
   return;
 }
