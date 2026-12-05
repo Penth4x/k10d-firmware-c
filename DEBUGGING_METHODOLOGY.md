@@ -131,8 +131,11 @@ Pick the new screen's constructor / `get_*_screen`, or a function that only runs
 
 1. **Build** in the background (`cpu/build.sh`, §6). Never run two builds at once; never edit sources
    while one is compiling.
-2. **Regression**: 1.2G trace of the candidate, `etr.py diff stock_1g2.etr cand_1g2.etr`: all 43 task
-   contexts identical, no `[BADPC]`. A fix that breaks this is wrong or incomplete.
+2. **Regression**: 1.2G trace of the candidate. First `stock_share.py cand_1g2.etr`: the share of calls
+   into stock code must stay ~0.3% (kernel paths kept by design) — a candidate running stock code
+   "matches" stock trivially (a GNU image once matched in all 53 contexts while running 100% stock
+   code). Then `etr.py diff stock_1g2.etr cand_1g2.etr`: all 43 task contexts identical, no `[BADPC]`.
+   A fix that breaks this is wrong or incomplete.
 3. **Scenario**: `input_run.py` with `first_boot.txt` — only if the build succeeded (a failed build
    leaves the old image on disk). It reports the first step that misses its deadline.
 4. **Trace the failing step on both** with the same script (`--trace`), then `etr.py diff`. Find the
@@ -208,6 +211,11 @@ Worked chains (d339; details in `BESTIARY.md`):
   remainder as a task.
 - **Validate a checker on a known answer** before trusting its count: it must flag the instance found
   by hand, and must not flag what stock also does.
+- **Uninitialised reads are lost data flows.** `scripts/check_uninit.sh` compiles the tree with gcc
+  `-O2 -Wuninitialized` and groups every local read before it is written (d339: 319 definite —
+  `caller_r*` pass-throughs, `iStack_*` split structs / dropped stores, `extraout_r*`, `in_stack_*`,
+  `stk_frame`). Each is a stock data flow the C lost; triage them against stock by class, and rerun the
+  scan after large source changes.
 - **Touch callers after prototype changes** — the incremental build's header dependencies are not
   complete; stale objects hide errors (E4167B) until a later rebuild exposes them.
 
