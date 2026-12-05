@@ -16,7 +16,7 @@
 void call_helper_if_offset_0x14_set(int param_1, uint32_t param_x1)
 {
   if (*(int *)(param_1 + 0x14) != 0) {
-    set_bit_in_pointer_target((uint32_t)param_1, (uint32_t)param_x1);
+    set_bit_in_pointer_target((uint32_t)(*(uint32_t *)((uint8_t *)param_1 + 0x14)),(uint32_t)param_x1);
   }
   return;
 }

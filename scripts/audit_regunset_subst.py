@@ -72,6 +72,20 @@ def origin(insns, j, t, reg):
     call (the prologue's parameter save); otherwise OTHER"""
     m = re.match(r'ldi(?::\d+)? #(0x[0-9a-f]+|-?\d+),%s$' % reg, t)
     if m: return ('LITERAL', int(m.group(1), 0))
+    # `ld @(r13,rN),rN` / `ld @rN,rN` while rN still holds the INCOMING parameter: a field of the
+    # parameter object (call_helper_if_field_c_nonzero passes param_1->field_0xc, not param_1)
+    m = re.match(r'ld @(?:\(r13,(r[4-7])\)|(r[4-7])),%s$' % reg, t)
+    if m:
+        src = m.group(1) or m.group(2)
+        before = insns[:j]
+        if not any(writes(x, src) or x.startswith('call') for _, x, _ in before):
+            off = 0
+            if m.group(1):
+                k = next((x for _, x, _ in reversed(before) if re.search(r',r13$', x)), '')
+                mk = re.match(r'ldi(?::\d+)? #(0x[0-9a-f]+|\d+),r13$', k)
+                if not mk: return ('OTHER', t)
+                off = int(mk.group(1), 0)
+            return ('FIELD', (src, off))
     m = re.match(r'mov (r(?:8|9|10|11)),%s$' % reg, t)
     if m:
         rs = m.group(1)
@@ -142,6 +156,20 @@ def main():
             for m in re.finditer(r'__frv_reg_unset\((\d)\)', old):
                 by_file.setdefault(cur, []).append((int(m.group(1)), old, l[1:]))
     name2va = {n: va for n, va, p in K.all_entries(asm=True) if K.entries(p)[0][1] == va}
+    # files those commits CREATED or renamed from .c.handasm (asm forwarders converted to C, 5fdc59d3/35f69e03/56fa7602): they have
+    # no '-' lines, but every `param_K` call argument in them was written from a guess
+    # (call_helper_if_field_c_nonzero passed param_1; stock passes param_1->field_0xc)
+    for c in COMMITS:
+        added = subprocess.run(['git', '-C', ROOT, 'show', '--diff-filter=AR', '--name-only', '--format=', c, '--', 'cpu/src'],
+                               capture_output=True, text=True).stdout.split()
+        for path in added:
+            full = os.path.join(ROOT, path)
+            if not os.path.exists(full): continue
+            t = open(full, encoding='utf-8', errors='replace').read()
+            t = t[t.find('@end */'):] if '@end */' in t else t
+            for m in re.finditer(r'\b([A-Za-z_]\w*)\s*\(([^;{}]*)\)\s*[;,)]', t):
+                for pk in set(re.findall(r'\bparam_([1-4])\b', m.group(2))):
+                    by_file.setdefault(path, []).append((int(pk) + 3, '%s(__frv_reg_unset(%d))' % (m.group(1), int(pk) + 3), ''))
     tally = {}; fixes = {}; rows = []
     for path, subs in sorted(by_file.items()):
         full = os.path.join(ROOT, path)
@@ -170,12 +198,23 @@ def main():
                 for ai in hit:
                     reg = 'r%d' % (4 + ai)
                     kind, val = classify(insns, sc[k], reg)
+                    if kind == 'FIELD':
+                        src, off = val; pn = 'param_%d' % (int(src[1:]) - 3)
+                        a_ = args[ai].strip()
+                        if re.fullmatch(r'[\s()\w*]*\b%s\b[\s)]*' % pn, a_):
+                            # byte arithmetic: param may be a struct pointer (cls_X *), whose + scales
+                            kind, val = 'FIELDFIX', '(*(uint32_t *)((uint8_t *)%s + 0x%x))' % (pn, off)
+                        elif re.search(r'\b%s\b' % pn, a_) and (re.search(r'\+\s*(0x%x|%d)\b' % (off, off), a_) or re.search(r'field\w*_0x%x\b' % off, a_)
+                                                                or (off == 0 and re.search(r'^\*|->field\w*_0x0\b', a_))):
+                            kind = 'FORWARD'
                     if kind == 'PARAM':
                         pm = re.search(r'\bparam_(\d)\b', args[ai])
                         if pm and 'r%d' % (int(pm.group(1)) + 3) == val: kind = 'FORWARD'
                         else: kind, val = 'WRONGPARAM', 'param_%d (%s)' % (int(val[1:]) - 3, val)
                     tally[kind] = tally.get(kind, 0) + 1
                     rows.append((kind, path, cm, k, ai, args[ai].strip()[:40], val, caller_va, name2va[cm], insns[sc[k]][0]))
+                    if kind == 'FIELDFIX':
+                        fixes.setdefault(full, []).append((a, b, ai, ('field', val)))
                     if kind == 'WRONGPARAM':
                         want = val.split()[0]
                         sig = re.search(r'\b%s\s*\(([^)]*)\)\s*\{' % re.escape(hm.group(1)), text)
@@ -201,8 +240,8 @@ def main():
         for a, b, ai, val in sorted(set(fx), reverse=True):
             args = split_args(text[a:b])
             if ai >= len(args): continue
-            if isinstance(val, tuple):           # WRONGPARAM: swap only the parameter token, keep the casts
-                args[ai] = re.sub(r'\bparam_\d\b', val[1], args[ai])
+            if isinstance(val, tuple):           # WRONGPARAM / FIELDFIX: swap only the parameter token, keep the casts
+                args[ai] = re.sub(r'\bparam_\d\b', lambda _m: val[1], args[ai], count=1)
             else:
                 args[ai] = '0x%x' % val if val >= 0 else str(val)
             text = text[:a] + ','.join(args) + text[b:]; nfix += 1

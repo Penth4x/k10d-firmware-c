@@ -15,7 +15,7 @@
 void call_helper_if_flag_set_1043ee1a(int param_1, uint32_t param_2)
 {
   if (*(int *)(param_1 + 0x10) != 0) {
-    set_bit_in_mmio_register((uint32_t)param_1, (uint32_t)param_2);
+    set_bit_in_mmio_register((uint32_t)(*(uint32_t *)((uint8_t *)param_1 + 0x10)),(uint32_t)param_2);
   }
   return;
 }

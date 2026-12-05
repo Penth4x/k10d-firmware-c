@@ -16,7 +16,7 @@
 void call_helper_if_field_c_nonzero(cls_105b7838 *param_1)
 {
   if (param_1->field_0xc != 0) {
-    destroy_lens_update_objects((uint32_t)param_1);
+    destroy_lens_update_objects(param_1->field_0xc);
   }
   return;
 }

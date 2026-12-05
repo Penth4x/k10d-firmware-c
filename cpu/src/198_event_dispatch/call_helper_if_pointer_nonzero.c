@@ -15,7 +15,7 @@
 void call_helper_if_pointer_nonzero(cls_1061e4c0 *param_1, uint32_t param_2)
 {
   if (param_1->field_0x0 != 0) {
-    apply_bayer_pixel_mask((uint32_t)param_1, (uint32_t)param_2);
+    apply_bayer_pixel_mask(param_1->field_0x0, (uint32_t)param_2);
   }
   return;
 }
