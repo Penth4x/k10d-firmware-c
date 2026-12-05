@@ -67,7 +67,7 @@ int read_card_data_in_chunks(int param_1,void *param_2)
     iVar6 = *piVar5;
 LAB_1046ef52:
     (((vtbl_entry*)(iVar6))[6].fn)((int)((vtbl_entry*)(iVar6))[6].adj + (int)piVar5,uStack_c);
-    heap_free_2(iVar2);
+    heap_free_2((cls_105c0074 *)(iVar2));
     reset_subobject_at_offset_0x2c_104706b2(param_1);
   }
   if (iVar1 == 0) {
