@@ -11,7 +11,7 @@ bool call_helper_and_store_result_10480496(int param_1,char *param_2,void *param
 {
   int extraout_r4;
   
-  process_buffer_with_status_check(param_2,param_3);
+  extraout_r4 = (int)process_buffer_with_status_check(param_2,param_3);
   *(int *)(param_1 + 4) = extraout_r4;
   return extraout_r4 == 0;
 }

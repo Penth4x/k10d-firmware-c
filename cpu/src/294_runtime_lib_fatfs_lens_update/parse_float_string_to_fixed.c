@@ -130,7 +130,7 @@ LAB_10546ad2:
     uStack_28 = extraout_r4_02;
   }
   else {
-    compute_lens_fw_crc32(uVar4);
+    extraout_r4 = (uint32_t)compute_lens_fw_crc32(uVar4);
     uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((short)((uint)extraout_r4 >> 0x10))) & ((uint64_t)0xffff)) << 16);
     uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)((uint16_t)extraout_r4)) & ((uint64_t)0xffff)) << 0);
     uStack_28 = CONCAT22(((uint16_t)((uint64_t)(uStack_28) >> 16)) + 0x200,((uint16_t)((uint64_t)(uStack_28) >> 0)));

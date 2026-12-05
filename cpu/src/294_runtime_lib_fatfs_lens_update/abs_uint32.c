@@ -23,6 +23,6 @@ uint abs_uint32(uint param_1)
   
   uVar1 = (int)param_1 >> 0x1f;
   uVar2 = uVar1 << 0x1f;
-  compute_lens_fw_crc32((param_1 ^ uVar1) - uVar1);
+  extraout_r4 = (uint)compute_lens_fw_crc32((param_1 ^ uVar1) - uVar1);
   return extraout_r4 | uVar2;
 }

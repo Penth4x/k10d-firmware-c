@@ -28,7 +28,7 @@ int read_byte_via_helper(char *param_1,uint8_t *param_2)
     iVar1 = -0x16;
   }
   else {
-    process_buffer_with_status_check(param_1,auStack_224);
+    extraout_r4 = (int)process_buffer_with_status_check(param_1,auStack_224);
     iVar1 = extraout_r4;
     if (extraout_r4 == 0) {
       iVar1 = 0;
