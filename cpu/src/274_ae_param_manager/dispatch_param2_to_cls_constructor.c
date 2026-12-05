@@ -18,7 +18,7 @@ uint dispatch_param2_to_cls_constructor(uint32_t param_1,uint param_2)
 
 {
   uint uVar1;
-  ushort uVar2;
+  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
   uint16_t uVar3;
   uint32_t uVar4;
   
@@ -49,7 +49,7 @@ LAB_105173c2:
     uVar3 = 4;
     uVar4 = 0;
   }
-  uVar2 = construct_object_with_vtable((uint16_t *)0x0,(short)param_2,uVar3,uVar4,0);
+  uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,(short)param_2,uVar3,uVar4,0);
   uVar1 = (uint)uVar2;
 LAB_105173fe:
   return uVar1;

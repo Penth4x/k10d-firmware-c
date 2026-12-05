@@ -19,15 +19,15 @@ uint dispatch_class_constructor_by_id_104a7e56(uint32_t param_1,int param_2)
 
 {
   uint uVar1;
-  ushort uVar2;
+  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
   
   uVar1 = 0;
   if (param_2 == 1) {
-    uVar2 = construct_object_with_vtable((uint16_t *)0x0,1,2,4,0);
+    uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,1,2,4,0);
     uVar1 = (uint)uVar2;
   }
   else if (param_2 == 2) {
-    uVar2 = construct_object_with_vtable((uint16_t *)0x0,2,7,4,0);
+    uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,2,7,4,0);
     uVar1 = (uint)uVar2;
   }
   return uVar1;

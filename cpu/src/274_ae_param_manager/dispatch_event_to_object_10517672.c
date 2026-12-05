@@ -19,7 +19,7 @@
 uint16_t dispatch_event_to_object_10517672(uint32_t param_1,int param_2)
 
 {
-  uint16_t uVar1;
+  uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */
   uint16_t uVar2;
   uint32_t uVar3;
   
@@ -324,6 +324,6 @@ code_r0x10517d5a:
 code_r0x10517aa4:
   uVar3 = 0;
 code_r0x10517d78:
-  uVar1 = construct_object_with_vtable((uint16_t *)0x0,uVar1,uVar2,uVar3,0);
+  uVar1 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar1,uVar2,uVar3,0);
   return uVar1;
 }

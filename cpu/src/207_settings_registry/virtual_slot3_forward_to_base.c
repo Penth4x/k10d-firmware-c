@@ -21,8 +21,8 @@ virtual_slot3_forward_to_base(uint32_t param_1,uint16_t param_2,uint16_t param_3
             uint32_t param_5)
 
 {
-  uint16_t uVar1;
+  uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */
   
-  uVar1 = construct_object_with_vtable((uint16_t *)0x0,param_2,param_3,param_4,param_5);
+  uVar1 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,param_2,param_3,param_4,param_5);
   return uVar1;
 }

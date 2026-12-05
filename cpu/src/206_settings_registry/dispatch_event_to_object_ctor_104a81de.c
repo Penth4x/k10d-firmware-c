@@ -21,7 +21,7 @@ uint dispatch_event_to_object_ctor_104a81de(uint32_t param_1,int param_2)
 
 {
   int iVar1;
-  ushort uVar2;
+  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
   uint16_t uVar3;
   uint16_t uVar4;
   uint32_t uVar5;
@@ -204,6 +204,6 @@ code_r0x104a860a:
 code_r0x104a8460:
   uVar5 = 1;
 code_r0x104a8614:
-  uVar2 = construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
   return (uint)uVar2;
 }

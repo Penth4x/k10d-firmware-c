@@ -17,7 +17,7 @@ uint dispatch_class_constructor(uint32_t param_1,uint32_t param_2)
 
 {
   uint uVar1;
-  ushort uVar2;
+  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
   uint16_t uVar3;
   uint16_t uVar4;
   
@@ -50,7 +50,7 @@ uint dispatch_class_constructor(uint32_t param_1,uint32_t param_2)
   }
   uVar4 = 3;
 LAB_104a97b0:
-  uVar2 = construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,1,0);
+  uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,1,0);
   uVar1 = (uint)uVar2;
 LAB_104a97ba:
   return uVar1;

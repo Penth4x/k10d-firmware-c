@@ -20,7 +20,7 @@
 uint dispatch_event_to_class_ctor(uint32_t param_1,uint param_2)
 
 {
-  ushort uVar2;
+  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
   int iVar1;
   uint16_t uVar3;
   uint16_t uVar4;
@@ -123,6 +123,6 @@ code_r0x105172e8:
 code_r0x105172bc:
   uVar5 = 1;
 code_r0x1051737a:
-  uVar2 = construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
   return (uint)uVar2;
 }

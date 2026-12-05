@@ -18,7 +18,7 @@
 uint16_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
 
 {
-  uint16_t uVar1;
+  uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */
   int iVar2;
   uintptr_t sp;
   uint32_t *puVar3;
@@ -55,6 +55,6 @@ uint16_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
     puVar3 = (uint32_t *)auStack_14;
   }
   *puVar3 = 0;
-  uVar1 = construct_object_with_vtable((uint16_t *)0x0,uVar1,7,iVar2,*puVar3);
+  uVar1 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar1,7,iVar2,*puVar3);
   return uVar1;
 }

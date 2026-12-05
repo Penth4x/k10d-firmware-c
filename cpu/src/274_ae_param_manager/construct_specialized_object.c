@@ -9,7 +9,7 @@
 uint construct_specialized_object(uint32_t param_1,int param_2)
 
 {
-  ushort uVar1;
+  uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */
   uint16_t uVar2;
   uint16_t uVar3;
   
@@ -24,6 +24,6 @@ uint construct_specialized_object(uint32_t param_1,int param_2)
     uVar2 = 0xff;
     uVar3 = 3;
   }
-  uVar1 = construct_object_with_vtable((uint16_t *)0x0,uVar2,uVar3,1,0);
+  uVar1 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar2,uVar3,1,0);
   return (uint)uVar1;
 }
