@@ -25,11 +25,9 @@ cls_10562b98 * cls_10562a24_new(cls_10562a24 *param_1)
     ((cls_10562b98 *)param_1)->field_0x71 = 0;
     ((cls_10562b98 *)param_1)->field_0x72 = 0;
     ((cls_10562b98 *)param_1)->field_0x74 = (uintptr_t)((void *)0x0);
-    ((cls_10562b98 *)param_1)->field90_0x78 = 0;
-    *(uint8_t *)&((cls_10562b98 *)param_1)->field_0x7c = 0;
-    ((cls_10562b98 *)param_1)->field_0x80 = 0;
-    ((cls_10562b98 *)param_1)->field93_0x81 = 0;
-    *(uint16_t *)&((cls_10562b98 *)param_1)->field_0x82 = 2000;
+    *(uint32_t *)((uint8_t *)param_1 + 0x78) = 0x0;
+    *(uint8_t *)((uint8_t *)param_1 + 0x7c) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x80) = 0x7d0;
   }
   return (cls_10562b98 *)param_1;
 }

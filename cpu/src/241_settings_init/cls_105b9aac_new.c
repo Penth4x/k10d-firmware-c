@@ -18,11 +18,11 @@ cls_105b99ec * cls_105b9aac_new(cls_105b9aac *param_1)
      (param_1 = (cls_105b9aac *)heap_alloc((void *)0x14), (cls_105b99ec *)param_1 != (cls_105b99ec *)0x0)) {
     cls_105b99ec_new((cls_105b99ec *)param_1);
     ((cls_105b99ec *)param_1)->field_0x0 = 0x105b9aac/*ROM*/;
-    ((cls_105b99ec *)param_1)->field1_0x4 = 0;
-    ((cls_105b99ec *)param_1)->field2_0x5 = 0;
-    ((cls_105b99ec *)param_1)->field5_0x8 = 0;
-    ((cls_105b99ec *)param_1)->field6_0xc = 0;
-    ((cls_105b99ec *)param_1)->field7_0x10 = 0;
+    *(uint8_t *)((uint8_t *)param_1 + 0x4) = 0x0;
+    *(uint8_t *)((uint8_t *)param_1 + 0x5) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x8) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0xc) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x10) = 0x0;
   }
   return (cls_105b99ec *)param_1;
 }
