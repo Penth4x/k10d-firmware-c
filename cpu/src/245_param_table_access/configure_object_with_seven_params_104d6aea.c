@@ -43,8 +43,7 @@ configure_object_with_seven_params_104d6aea(uint32_t param_1,uint32_t param_2,in
     uVar3 = 2;
   }
   (*(code *)0x104d5a0e/*ROM*/)(uVar1,uVar3);
-  add_offset_to_pointer_104d6882(param_1);
-  iVar2 = add_offset_to_pointer_104d8ad0(__frv_reg_unset(4));
+  iVar2 = add_offset_to_pointer_104d8ad0(add_offset_to_pointer_104d6882(param_1));
   store_value_at_offset_0x794(iVar2,param_7);
   uVar1 = (*(code *)0x104d8ad8/*ROM*/)(add_offset_to_pointer_104d6882(param_1));
   (*(code *)0x104d5c7c/*ROM*/)(uVar1,param_8);

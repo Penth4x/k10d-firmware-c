@@ -16,7 +16,6 @@
 void call_two_initializers_1039459e(void)
 
 {
-  get_or_create_sram_object_1040a240();
-  clear_flag_and_call_subroutine_1040a3d2(__frv_reg_unset(4));
+  clear_flag_and_call_subroutine_1040a3d2(get_or_create_sram_object_1040a240());
   return;
 }

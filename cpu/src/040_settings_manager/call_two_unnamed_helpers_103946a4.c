@@ -9,7 +9,6 @@
 void call_two_unnamed_helpers_103946a4(void)
 
 {
-  get_value_from_object();
-  clear_flag_if_set_103919d0(__frv_reg_unset(4));
+  clear_flag_if_set_103919d0(get_value_from_object());
   return;
 }

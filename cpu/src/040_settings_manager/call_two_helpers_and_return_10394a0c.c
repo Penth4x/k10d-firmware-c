@@ -19,7 +19,6 @@ uint32_t call_two_helpers_and_return_10394a0c(void)
 {
   uint32_t uVar1;
   
-  get_or_create_sram_object_1040a240();
-  uVar1 = init_object_with_virtual_call_1040a676(__frv_reg_unset(4));
+  uVar1 = init_object_with_virtual_call_1040a676(get_or_create_sram_object_1040a240());
   return uVar1;
 }

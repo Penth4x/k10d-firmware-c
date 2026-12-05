@@ -9,7 +9,6 @@
 void call_two_unnamed_helpers_10394af0(void)
 
 {
-  get_value_from_object();
-  call_helper_with_offset_0x2c20(__frv_reg_unset(4));
+  call_helper_with_offset_0x2c20(get_value_from_object());
   return;
 }

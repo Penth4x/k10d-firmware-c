@@ -18,7 +18,6 @@ uint32_t call_two_helpers_and_return_second(void)
 {
   uint32_t uVar1;
   
-  get_or_create_sram_object_1040a240();
-  uVar1 = init_object_subsystem_1040a438(__frv_reg_unset(4));
+  uVar1 = init_object_subsystem_1040a438(get_or_create_sram_object_1040a240());
   return uVar1;
 }

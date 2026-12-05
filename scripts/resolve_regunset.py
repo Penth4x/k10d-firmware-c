@@ -17,6 +17,17 @@ sys.path.insert(0, HERE)
 import audit_regunset_subst as A
 from emit_tree import split_args
 
+def RF_nm(caller_va, call_pc):
+    import fix_retval_forward as RF
+    t = RF.prev_call_target(caller_va, call_pc)
+    return A.frdis.nm(t) if t else None
+
+def returns_value(name):
+    global PROTOS
+    if PROTOS is None: PROTOS = open(os.path.join(ROOT, 'cpu', 'include', 'funcs.h')).read()
+    m = re.search(r'^(.*?)\b%s\s*\(' % re.escape(name), PROTOS, re.M)
+    return bool(m) and m.group(1).strip() != 'void'
+
 PROTOS = None
 def callee_param_type(name, i):
     global PROTOS
@@ -41,7 +52,7 @@ def main():
         sig = re.search(r'\b%s\s*\(([^)]*)\)\s*\{' % re.escape(fname), text)
         params = [re.findall(r'(\w+)\s*$', x.strip())[0] if re.findall(r'(\w+)\s*$', x.strip()) else None
                   for x in split_args(sig.group(1))] if sig and sig.group(1).strip() not in ('', 'void') else []
-        insns = None; edits = []
+        insns = None; edits = []; drops = []
         body_from = text.find('@end */')
         for m in re.finditer(r'\b([A-Za-z_]\w*)\s*\(', text[body_from:]):
             cm = m.group(1)
@@ -68,6 +79,17 @@ def main():
                         if i < len(params) and params[i]: rep = params[i]
                     elif kind == 'FORWARD':
                         if ai < len(params) and params[ai]: rep = params[ai]
+                    elif kind == 'FIELD':
+                        i = int(val[0][1:]) - 4
+                        if i < len(params) and params[i]: rep = '*(uint32_t *)((uint8_t *)%s + 0x%x)' % (params[i], val[1])
+                    elif kind == 'RETVAL' and ai == 0:
+                        # stock passes the previous call's r4: nest the producer when C has it as the bare
+                        # statement right before this call (call_two_unnamed_helpers_104b3dda, t31 #6819)
+                        prod = RF_nm(caller_va, insns[sc[k]][0])
+                        line0 = text.rfind('\n', 0, a)
+                        pm = re.search(r'\n([ \t]*)%s\s*\(([^;]*)\);[ \t]*$' % re.escape(prod), text[:line0]) if prod else None
+                        if pm and returns_value(prod):
+                            rep = '%s(%s)' % (prod, pm.group(2).strip()); drops.append((pm.start(), pm.end()))
                     tally[kind if rep else kind + '-unresolved'] = tally.get(kind if rep else kind + '-unresolved', 0) + 1
                     if rep and kind in ('PARAM', 'FORWARD'):
                         ty = callee_param_type(cm, ai)
@@ -76,7 +98,8 @@ def main():
                     else: report.append('%-8s %s %s() call#%d arg%d  stock: %s' % (kind, os.path.basename(p), cm, k, ai + 1, val))
                 if changed: edits.append((a, b, ','.join(new)))
         if edits:
-            for a, b, s in sorted(edits, reverse=True): text = text[:a] + s + text[b:]
+            for a, b, s in sorted(edits + [(x, y, None) for x, y in drops], reverse=True):
+                text = text[:a] + (s if s is not None else '') + text[b:]
             nfix += len(edits)
             if apply: open(p, 'w', encoding='utf-8').write(text)
     for r in report[:None if '--list' in sys.argv else 30]: print('  ' + r)

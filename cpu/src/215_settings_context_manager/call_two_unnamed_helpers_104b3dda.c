@@ -9,7 +9,6 @@
 void call_two_unnamed_helpers_104b3dda(void)
 
 {
-  get_or_init_ram_buffer_104b172a();
-  call_helper_with_offset_field_104b1e62(__frv_reg_unset(4));
+  call_helper_with_offset_field_104b1e62(get_or_init_ram_buffer_104b172a());
   return;
 }

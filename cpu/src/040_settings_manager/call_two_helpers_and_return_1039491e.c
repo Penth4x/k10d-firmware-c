@@ -13,8 +13,7 @@ uint32_t call_two_helpers_and_return_1039491e(void)
   uint32_t uVar2;
   
   iVar1 = get_value_from_object();
-  add_offset_to_pointer_104df392(iVar1);
-  call_single_helper_104d8492(__frv_reg_unset(4));
+  call_single_helper_104d8492(add_offset_to_pointer_104df392(iVar1));
   iVar1 = get_value_from_object();
   add_offset_to_pointer_104df392(iVar1);
   return_r4_passthrough_104d800e();

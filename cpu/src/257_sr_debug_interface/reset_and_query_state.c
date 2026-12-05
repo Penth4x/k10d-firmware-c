@@ -22,7 +22,6 @@ uint32_t reset_and_query_state(void)
   
   iVar1 = sr_driver_singleton();
   module_array_getter(*(void **)(iVar1 + 4),0);
-  return_sram_address_0x8001e720();
-  uVar2 = read_offset_0x14(__frv_reg_unset(4));
+  uVar2 = read_offset_0x14(return_sram_address_0x8001e720());
   return uVar2;
 }
