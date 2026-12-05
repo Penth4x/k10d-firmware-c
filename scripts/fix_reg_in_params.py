@@ -14,8 +14,8 @@ stock's dataflow; the rest stay visible placeholders.
 """
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
-from emit_tree import split_args
+sys.path.insert(0, HERE)
+from c_args import split_args
 import audit_regunset_subst as A
 
 def main():

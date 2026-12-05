@@ -24,9 +24,9 @@ those are reported / fixed; a register the targets ignore is a dead leftover.
 """
 import glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, HERE)
 import audit_regunset_subst as A
-from emit_tree import split_args
+from c_args import split_args
 import frdis
 
 TRACES = ['/home/memorai/k10d-re/traces/stock_6g.etr', '/home/memorai/k10d-re/traces/stock_key.etr']

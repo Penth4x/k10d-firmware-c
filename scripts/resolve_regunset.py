@@ -15,7 +15,7 @@ import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import audit_regunset_subst as A
-from emit_tree import split_args
+from c_args import split_args
 
 def RF_nm(caller_va, call_pc):
     import fix_retval_forward as RF

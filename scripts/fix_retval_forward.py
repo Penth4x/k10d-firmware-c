@@ -10,9 +10,9 @@ prototype returns a value (a `void` producer means the prototype or the site nee
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, HERE)
 import frdis, k10d_headers as K
-from emit_tree import split_args
+from c_args import split_args
 
 def prev_call_target(caller_va, call_pc):
     pc, prev, r12 = caller_va, None, None

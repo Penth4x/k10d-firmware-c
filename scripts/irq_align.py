@@ -14,7 +14,7 @@ mismatching block (stock vs candidate signatures).
 """
 import difflib, os, sys
 from collections import defaultdict
-sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import etr
 
 def invocations(path, cand, want):

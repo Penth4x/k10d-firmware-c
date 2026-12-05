@@ -17,9 +17,9 @@ included) the stock code is scanned BACKWARD for the last write of rN in the sam
 """
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, HERE)
 import frdis, k10d_headers as K
-from emit_tree import split_args
+from c_args import split_args
 # every commit that replaced placeholders with parameters (7eb3ffc5 passed param_1 where
 # check_and_update_state_flag's stock code passes r9, the singleton's +4 field)
 COMMITS = ['8873ea2e', '7eb3ffc5', 'ee5e88fa', '618070de', '0333aafa', '56fa7602', '5fdc59d3', '35f69e03',

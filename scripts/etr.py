@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""etr.py — decode + diff FRN_ETRACE binary effect traces (stock vs candidate).
+
+The trace records EFFECTS (loads, stores, calls with r4-r7, returns with r4, reti, irq, int)
+with raw addresses. Stock (Pentax compiler) and candidate (fcc) code differ instruction by
+instruction, so everything is normalized to the ORIGINAL function address space first:
+
+  code address in stock      -> containing catalog function (origVA)
+  code address in candidate  -> packed symbol (link map) -> @k10d header origVA
+                                (addresses below CODEBASE are original code = still origVA)
+
+Inputs: ETR_MAP (link map of the candidate, default cpu/out/firmware.map), ETR_CAND (the candidate
+image, for veneer resolution, default cpu/out/candidate_FWDC162B.BIN), ETR_CATALOG (optional Ghidra
+catalog database; default: scripts/data/stock_functions.tsv). All three must come from ONE build.
+
+Views:
+  etr.py dump  <trace> [--cand] [--from N] [--count N]       text, normalized + named
+  etr.py calls <trace> [--cand] [--task T]                    per-task call/ret tree
+  etr.py tail  <trace> [--cand] [--n N]                       last N effects per task (stall)
+  etr.py diff  <stock.etr> <cand.etr> [--ctx N]               first divergence per task
+
+Stack traffic (addresses within the current task stack window) is RECORDED like everything else;
+the diff view classifies it as 'stk' and compares it separately because frame layouts legitimately
+differ across compilers.
+"""
+import bisect, glob, os, re, sqlite3, struct, sys
+from collections import defaultdict
+
+H = os.path.dirname(os.path.abspath(__file__))
+FWC = os.path.dirname(H)                             # this repository
+# stock function ranges + names: the exported table in the repo; ETR_CATALOG may point at the full
+# Ghidra catalog database (k10d-re harness2/catalog.sqlite) instead
+FUNCS_TSV = os.path.join(H, 'data', 'stock_functions.tsv')
+DB = os.environ.get('ETR_CATALOG', '')
+MAPF = os.environ.get('ETR_MAP', os.path.join(FWC, 'cpu', 'out', 'firmware.map'))
+CODEBASE = 0x10622400
+CAND_BIN = os.environ.get('ETR_CAND', os.path.join(FWC, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
+ROM_LO, ROM_HI = 0x10000000, 0x11000000   # flash window; relocated code lives past the stock image end (0x10840000+)
+
+LEN = {0x01: 9, 0x02: 9, 0x04: 9, 0x11: 9, 0x12: 9, 0x14: 9, 0x20: 25, 0x21: 9,
+       0x22: 5, 0x23: 6, 0x24: 6, 0x30: 5, 0x31: 9, 0x32: 3}
+
+
+def decode(path):
+    """yield (ic, ctx, type, fields...) — ic = last instruction-count marker.
+
+    ctx is the EXECUTION CONTEXT the effect belongs to:
+      'irq<vec>'  inside a hardware interrupt handler (innermost IRQ frame), else
+      't<id>'     the RTOS current task (0x32 records: the kernel's current-task variable),
+      'boot'      before the kernel first sets it.
+    Frames: IRQ entry pushes the vector, int #n (syscall trap) pushes None (synchronous: stays in
+    the calling task's stream), reti pops. A trace without 0x32 records falls back to the stack
+    page (0x30), which merges tasks that share a page — legacy only."""
+    data = open(path, 'rb').read()
+    assert data[:4] == b'ETR1', 'not an ETR1 trace'
+    i, n, ic = 4, len(data), 0
+    curtask, sppg, have_task, frames = None, 0, False, []
+    stkframes = []          # stack page live at each open trap/irq entry (the interrupted stack)
+    def ctxkey():
+        for f in reversed(frames):
+            if f is not None: return 'irq%d' % f
+        if have_task: return 't%d' % curtask
+        return 'boot' if not sppg else 'sp%08x' % sppg
+    task = 'boot'
+    u = struct.unpack_from
+    while i < n:
+        t = data[i]
+        L = LEN.get(t)
+        if L is None or i + L > n:
+            break
+        if t < 0x20:
+            a, v = u('<II', data, i + 1)
+            yield (ic, task, t, a, v)
+        elif t == 0x20:
+            tg, rt, r4, r5, r6, r7 = u('<6I', data, i + 1)
+            yield (ic, task, t, tg, rt, r4, r5, r6, r7, tuple([sppg] + stkframes))
+        elif t == 0x21:
+            to, r4 = u('<II', data, i + 1)
+            yield (ic, task, t, to, r4)
+        elif t == 0x22:
+            yield (ic, task, t, u('<I', data, i + 1)[0])
+            if frames: frames.pop()
+            if stkframes: stkframes.pop()
+            task = ctxkey()
+        elif t in (0x23, 0x24):
+            frames.append(data[i + 1] if t == 0x23 else None)
+            stkframes.append(sppg)
+            task = ctxkey()
+            yield (ic, task, t, data[i + 1], u('<I', data, i + 2)[0])
+        elif t == 0x30:
+            sppg = u('<I', data, i + 1)[0]; task = ctxkey()
+        elif t == 0x32:
+            curtask = u('<H', data, i + 1)[0]; have_task = True; task = ctxkey()
+        elif t == 0x31:
+            ic = u('<Q', data, i + 1)[0]
+        i += L
+
+
+class Maps:
+    def __init__(self):
+        self.name = {}
+        if DB:
+            c = sqlite3.connect(DB)
+            rows = sorted(c.execute('SELECT f.va, r.body_start, r.body_end FROM functions f JOIN ranges r USING(va)'))
+            for va, a, s in c.execute('SELECT va, name_auto, name_assigned FROM functions'):
+                self.name[va] = s or a
+        else:
+            rows = []
+            for line in open(FUNCS_TSV):
+                if line.startswith('#'): continue
+                va, bs, be, nm = line.rstrip('\n').split('\t')
+                va = int(va, 16)
+                if bs != '-': rows.append((va, int(bs, 16), int(be, 16)))
+                if nm: self.name[va] = nm
+            rows.sort()
+        self.starts = [r[0] for r in rows]
+        self.ends = [r[2] if r[2] else r[0] for r in rows]
+        # @k10d headers: canonical names + origVA, and name -> origVA
+        sys.path.insert(0, os.path.join(FWC, 'scripts'))
+        import k10d_headers                      # root AND interior entries (merged harvests)
+        n2o = {}
+        for nm, va, _p in k10d_headers.all_entries():
+            n2o[nm] = va; self.name[va] = nm
+        for va, nm in list(self.name.items()):
+            n2o.setdefault(nm, va)
+        # link map: packed symbol addresses
+        sym = re.compile(r'^\s*([0-9A-Fa-f]{8})\(ABS\)\s+Addr\.\s+\S+\s+@?_(\w+)')
+        pk = {}
+        self.traps = set()       # TRANSPARENT candidate callees: syscall trap thunks (stock issues
+                                 # INT #0x40 inline; we call a LDI:32/INT/RET thunk) and fcc runtime
+                                 # LIB helpers (__divi/__modi...: stock uses div steps inline)
+        if os.path.exists(MAPF):
+            for line in open(MAPF, encoding='latin-1'):
+                m = sym.match(line)
+                if not m: continue
+                a = int(m.group(1), 16)
+                if a < CODEBASE or a >= ROM_HI: continue
+                nm = m.group(2)
+                if nm.startswith('__trap_'): self.traps.add(a)
+                if re.search(r'\bAddr\.\s+LIB\b', line): self.traps.add(a)   # fcc runtime (__divi/__modi/...): stock does it inline
+                ov = n2o.get(nm)
+                if ov is None:
+                    mm = re.match(r'(?:FUN|thunk_FUN|isr_stub)_([0-9a-fA-F]{8})$', nm)
+                    if mm: ov = int(mm.group(1), 16)
+                pk.setdefault(a, ov)          # None = packed label we can't place
+        self.pstarts = sorted(pk)
+        self.porig = [pk[a] for a in self.pstarts]
+        self.cbin = open(CAND_BIN, 'rb').read() if os.path.exists(CAND_BIN) else b''
+
+    def veneer(self, a):
+        """harvested asm reaches out-of-range callees through a VENEER after its body:
+        LDI:32 #target,R12 ; JMP @R12 (9f8c tttt tttt 970c). A call into one IS a call to target."""
+        o = a - 0x10000000
+        b = self.cbin[o:o + 8]
+        if len(b) == 8 and b[0:2] == b'\x9f\x8c' and b[6:8] == b'\x97\x0c':
+            return struct.unpack('>I', b[2:6])[0]
+        return None
+
+    def fn(self, a, cand):
+        """code address -> (origVA function, exact_entry) or (None, False)."""
+        if not (ROM_LO <= a < ROM_HI):
+            return None, False
+        if cand and a >= CODEBASE:
+            v = self.veneer(a)
+            if v is not None: return self.fn(v, cand)
+            k = bisect.bisect_right(self.pstarts, a) - 1
+            if k < 0: return None, False
+            return self.porig[k], self.pstarts[k] == a
+        k = bisect.bisect_right(self.starts, a) - 1
+        if k < 0 or a > self.ends[k]: return None, False      # past the body: data, not code
+        return self.starts[k], self.starts[k] == a
+
+    def label(self, a, cand):
+        f, exact = self.fn(a, cand)
+        if f is None:
+            return '0x%08x' % a
+        nm = self.name.get(f, 'FUN_%08x' % f)
+        return nm if exact else nm + '+?'
+
+
+_R4 = {}
+def reads_r4(va):
+    """does the ORIGINAL function at va read r4 before writing it? (entry liveness, straight-line
+    from the entry up to the first transfer). Decides whether an r4 difference is a real argument
+    difference or a dead leftover register."""
+    if va in _R4: return _R4[va]
+    sys.path.insert(0, os.path.join(FWC, 'scripts')); import frdis
+    pc, res = va, False
+    for _ in range(64):
+        t, L = frdis.dis1(pc); k = frdis.flow(pc)[0]
+        ops = t.split(None, 1)[1] if ' ' in t else ''
+        parts = [x.strip() for x in re.split(r',(?![^()]*\))', ops)] if ops else []
+        srcs, dst = (parts[:-1], parts[-1]) if len(parts) > 1 else (parts, None)
+        if any(re.search(r'\br4\b', x) for x in srcs) or (dst and '@' in dst and re.search(r'\br4\b', dst)):
+            res = True; break
+        if dst and re.fullmatch(r'r4', dst) and not t.startswith(('st ', 'sth ', 'stb ', 'cmp', 'btst')):
+            break                                   # written first
+        if k != 'other': break
+        pc += L
+    _R4[va] = res
+    return res
+
+_SP = {}
+def is_stack(task, a, sp=None):
+    # stack-local = within the live stack window; uses the stack page the decoder last saw
+    p = _SP.get('cur', 0)
+    return p and p - 0x4000 <= a < p + 0x8000
+
+
+def norm_val(M, v, cand):
+    """values that are code pointers normalize to function names; others stay raw."""
+    if ROM_LO <= v < ROM_HI:
+        f, exact = M.fn(v, cand)
+        if f is not None:
+            return '&' + M.name.get(f, 'FUN_%08x' % f) + ('' if exact else '+?')
+    return '0x%x' % v
+
+
+def fmt(M, r, cand):
+    ic, task, t = r[0], r[1], r[2]
+    if t < 0x20:
+        a, v = r[3], r[4]
+        w = t & 0xf; k = 'ST' if t & 0x10 else 'LD'
+        loc = 'stk' if is_stack(task, a) else ('rom:' + M.label(a, cand) if ROM_LO <= a < ROM_HI else '0x%08x' % a)
+        return '%s%d %s = %s' % (k, w * 8, loc, norm_val(M, v, cand))
+    if t == 0x20:
+        return 'CALL %s(%s) ret->%s' % (M.label(r[3], cand), ', '.join(norm_val(M, x, cand) for x in r[5:9]), M.label(r[4], cand))
+    if t == 0x21:
+        return 'RET  ->%s r4=%s' % (M.label(r[3], cand), norm_val(M, r[4], cand))
+    if t == 0x22:
+        return 'RETI ->%s' % M.label(r[3], cand)
+    if t == 0x23:
+        return 'IRQ  vec%d -> %s' % (r[3], M.label(r[4], cand))
+    if t == 0x24:
+        return 'INT  #0x%x r12=%s' % (r[3], M.label(r[4], cand))
+    return '?'
+
+
+def arg(flag, default=None, conv=str):
+    if flag in sys.argv:
+        return conv(sys.argv[sys.argv.index(flag) + 1])
+    return default
+
+
+def main():
+    cmd = sys.argv[1]
+    cand = '--cand' in sys.argv
+    M = Maps()
+    if cmd == 'dump':
+        fr, cnt = arg('--from', 0, int), arg('--count', 10 ** 12, int)
+        for k, r in enumerate(decode(sys.argv[2])):
+            if k < fr: continue
+            if k >= fr + cnt: break
+            print('%10d %-7s %s' % (r[0], r[1], fmt(M, r, cand)))
+    elif cmd == 'tail':
+        N = arg('--n', 60, int)
+        from collections import deque
+        per = defaultdict(lambda: deque(maxlen=N)); last = 0; tot = 0
+        for r in decode(sys.argv[2]):
+            per[r[1]].append(r); last = r[0]; tot += 1
+        print('records=%d last-icount=%d tasks=%d' % (tot, last, len(per)))
+        for task, dq in sorted(per.items(), key=lambda kv: kv[1][-1][0]):
+            print('=== %s  last ic=%d' % (task, dq[-1][0]))
+            for r in dq:
+                print('  %10d %s' % (r[0], fmt(M, r, cand)))
+    elif cmd == 'calls':
+        want = arg('--task', None)
+        depth = defaultdict(int)
+        for r in decode(sys.argv[2]):
+            if want is not None and r[1] != want: continue
+            if r[2] == 0x20:
+                print('%10d %-7s %s%s' % (r[0], r[1], '  ' * min(depth[r[1]], 40), fmt(M, r, cand))); depth[r[1]] += 1
+            elif r[2] == 0x21:
+                depth[r[1]] = max(0, depth[r[1]] - 1)
+    elif cmd == 'fdiff':
+        # FRAME-LEVEL effect diff: align calls per context (by function), then compare each matched
+        # call's OWN stores (excluding nested calls, which get their own frames). Stack accesses are
+        # dropped (layouts differ), code-pointer values compare by function, order is ignored
+        # (compilers schedule stores differently) — width, address and value are not.
+        from collections import Counter
+        def stack_pages(path):
+            # every page the trace ever used as a stack (SPPG records): task stacks, the boot stack
+            # and the SYSTEM stack a syscall switches to after the call frame was opened
+            data = open(path, 'rb').read(); pages = set(); i = 4
+            while i < len(data):
+                t = data[i]; L = LEN.get(t)
+                if L is None: break
+                if t == 0x30: pages.add(struct.unpack_from('<I', data, i + 1)[0])
+                i += L
+            return pages
+        ALLPAGES = stack_pages(sys.argv[2]) | stack_pages(sys.argv[3])   # union: a stack one run never used is still a stack
+        def frames(path, c):
+            pages = ALLPAGES
+            in_stack = lambda a: any(p - 0x4000 <= a < p + 0x8000 for p in pages)
+            per = defaultdict(list)          # ctx -> [(fn, callrec, Counter(stores), ret_r4)]
+            open_ = defaultdict(list)        # ctx -> stack of frame indices (None = transparent)
+            for r in decode(path):
+                ctx = r[1]
+                if r[2] == 0x20:
+                    if c and r[3] in M.traps:
+                        open_[ctx].append(None); continue
+                    f, _ = M.fn(r[3], c)
+                    per[ctx].append([f, r, Counter(), None])
+                    open_[ctx].append(len(per[ctx]) - 1)
+                elif r[2] == 0x21:
+                    if open_[ctx]:
+                        i = open_[ctx].pop()
+                        if i is not None: per[ctx][i][3] = r[4]
+                elif r[2] & 0x10 and r[2] < 0x20:
+                    st = [x for x in open_[ctx] if x is not None]
+                    if not st: continue
+                    callrec = per[ctx][st[-1]][1]
+                    if in_stack(r[3]): continue
+                    v = r[4]
+                    if ROM_LO <= v < ROM_HI:
+                        f, _ = M.fn(v, c); v = ('fn', f) if f is not None else v
+                    elif in_stack(v):
+                        v = ('stk', 0)                 # a stack address stored as data (saved SP)
+                    per[ctx][st[-1]][2][((r[2] & 0xf) * 8, r[3], v)] += 1
+            return per
+        S = frames(sys.argv[2], False); C = frames(sys.argv[3], True)
+        for ctx in sorted(set(S) & set(C)):
+            s, c = S[ctx], C[ctx]; n = min(len(s), len(c)); k = 0
+            while k < n and s[k][0] == c[k][0]: k += 1
+            for j in range(k):
+                if s[j][2] != c[j][2]:
+                    only_s = s[j][2] - c[j][2]; only_c = c[j][2] - s[j][2]
+                    fmtst = lambda d: ', '.join('ST%d %08x=%s' % (w, a, ('stk' if v[0] == 'stk' else '&' + M.name.get(v[1], '?')) if isinstance(v, tuple) else hex(v)) for (w, a, v) in sorted(d, key=str))[:300]
+                    print('%s: first STORE divergence in matched call #%d %s' % (ctx, j, fmt(M, s[j][1], False)[:70]))
+                    print('     stock only: %s' % fmtst(only_s))
+                    print('     cand  only: %s' % fmtst(only_c))
+                    break
+            else:
+                print('%s: %d matched calls, stores identical' % (ctx, k))
+    elif cmd == 'diff':
+        ctx = arg('--ctx', 12, int)
+        seqs = []
+        for path, c in ((sys.argv[2], False), (sys.argv[3], True)):
+            per = defaultdict(list)
+            for r in decode(path):
+                if r[2] == 0x20:
+                    if c and r[3] in M.traps: continue
+                    f, _ = M.fn(r[3], c)
+                    per[r[1]].append((f, r))
+            seqs.append(per)
+        S, C = seqs
+        for task in sorted(set(S) | set(C)):
+            s, c = S.get(task, []), C.get(task, [])
+            n = min(len(s), len(c)); k = 0
+            while k < n and s[k][0] == c[k][0]:
+                k += 1
+            # first ARGUMENT divergence among calls that match by function: r4 only (r5..r7 are often
+            # dead leftovers). Stack addresses differ by frame layout and code pointers by packing, so
+            # those compare by stack-ness / by the function they point to.
+            def argkey(v, cand, sps):
+                # a pointer into ANY live stack (the current one, or one interrupted by an open
+                # trap/irq frame — a syscall passes pointers into the issuing task's stack): frame
+                # layouts differ across compilers, so stack addresses compare only as 'stk'
+                if any(sp and sp - 0x4000 <= v < sp + 0x8000 for sp in sps): return 'stk'
+                if ROM_LO <= v < ROM_HI:
+                    f, _ = M.fn(v, cand)
+                    return ('fn', f) if f is not None else v
+                return v
+            ad = next((j for j in range(k) if s[j][0] is not None and reads_r4(s[j][0])
+                       and s[j][1][5] != c[j][1][5]
+                       and argkey(s[j][1][5], False, s[j][1][9]) != argkey(c[j][1][5], True, c[j][1][9])), None)
+            if ad is not None:
+                print('%s: first r4 ARG divergence at call #%d:  S: %s   C: %s' % (task, ad, fmt(M, s[ad][1], False)[:80], fmt(M, c[ad][1], True)[:80]))
+            if k == n and len(s) == len(c):
+                print('%s: %d calls identical' % (task, n)); continue
+            print('%s: stock %d calls, cand %d calls, first divergence at call #%d' % (task, len(s), len(c), k))
+            for j in range(max(0, k - ctx), min(max(len(s), len(c)), k + ctx)):
+                a = fmt(M, s[j][1], False) if j < len(s) else '-'
+                b = fmt(M, c[j][1], True) if j < len(c) else '-'
+                print('  %s %6d  S: %-70s  C: %s' % ('>>' if j == k else '  ', j, a[:70], b))
+    else:
+        print(__doc__)
+
+
+if __name__ == '__main__':
+    main()

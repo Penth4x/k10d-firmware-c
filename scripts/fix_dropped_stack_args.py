@@ -16,9 +16,9 @@ appended; slot i is P[i] (or the byte expression when only its low byte was writ
 """
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, HERE)
 import frdis
-from emit_tree import split_args
+from c_args import split_args
 
 def stock_stack_slots(va):
     """number of incoming stack-argument slots the function at va reads (0 if none / unknown)"""

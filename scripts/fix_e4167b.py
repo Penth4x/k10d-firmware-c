@@ -15,8 +15,8 @@ wrapped as (P)(arg). Ambiguous sites (no unique candidate) are reported, not edi
 """
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, '/home/memorai/k10d-re/harness2')
-from emit_tree import split_args          # the tree's own argument splitter (nesting-aware)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from c_args import split_args
 
 ERR = re.compile(r'\*\*\* Z:(?P<f>[^()]+)\((?P<l>\d+)\) E4167B: argument of type "(?P<a>[^"]+)" is '
                  r'incompatible with parameter of type "(?P<p>[^"]+)"')

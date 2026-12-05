@@ -21,7 +21,7 @@ wider field are REPORTED (they need a layout change, not a type swap).
 import collections, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import etr
 
 STRUCTS = os.path.join(ROOT, 'cpu', 'include', 'structs.h')

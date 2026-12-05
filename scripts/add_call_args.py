@@ -11,9 +11,9 @@ types and FUN_ names translated to the tree's). Unmatched sites are reported, ne
 """
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, HERE)
 import k10d_headers as K
-from emit_tree import split_args
+from c_args import split_args
 ERR = re.compile(r'\*\*\* Z:(?P<f>[^()]+)\((?P<l>\d+)\) E4165B')
 TYMAP = [(r'\bundefined4\b', 'uint32_t'), (r'\bundefined2\b', 'uint16_t'), (r'\bundefined1\b', 'uint8_t'),
          (r'\bundefined\b', 'uint8_t')]

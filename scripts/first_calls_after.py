@@ -7,8 +7,8 @@ screen or reaction (a screen's constructor / event method), to use as an fn= tri
 Prints: ic  task  function   (in first-call order; constructors and *_screen names are the usual
 screen markers). Names come from the stock map unless ETR_MAP points elsewhere.
 """
-import sys
-sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import etr
 
 def main():

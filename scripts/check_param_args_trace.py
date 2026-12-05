@@ -13,7 +13,7 @@ site's), the argument register is compared with the CALLER's incoming rK (from t
 """
 import json, os, re, sys
 from collections import defaultdict
-sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import etr
 
 def main():

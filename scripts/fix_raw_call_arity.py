@@ -15,9 +15,9 @@ audit_regunset_subst.classify). An argument it cannot decide becomes a visible _
 """
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, HERE)
 import check_asm_forward_arity as C, audit_regunset_subst as A, fix_retval_forward as RF, frdis
-from emit_tree import split_args
+from c_args import split_args
 RAW = re.compile(r'\(\*\(code \*\)0x([0-9a-f]{8})(?:/\*ROM\*/)?\)\(')
 
 def needed(va, protos):

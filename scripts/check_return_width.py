@@ -14,7 +14,7 @@ type is 8/16-bit (uint8_t, char, byte, bool, uint16_t, ushort, short, ...) but s
 import glob, os, re, sys
 from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import etr
 NARROW = {'uint8_t': 0xff, 'int8_t': 0xff, 'char': 0xff, 'byte': 0xff, 'bool': 0xff, 'undefined1': 0xff,
           'uint16_t': 0xffff, 'int16_t': 0xffff, 'ushort': 0xffff, 'short': 0xffff, 'undefined2': 0xffff}

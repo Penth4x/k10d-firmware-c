@@ -17,7 +17,7 @@ of r4..r7 read after the call before being written (reads_reg on the code after 
 """
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, '/home/memorai/k10d-re/harness2')
+sys.path.insert(0, HERE)
 import audit_regunset_subst as A
 import check_vcall_forward as V
 import frdis, k10d_headers as K
