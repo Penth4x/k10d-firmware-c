@@ -19,7 +19,7 @@
 void wait_and_copy_status_word(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;

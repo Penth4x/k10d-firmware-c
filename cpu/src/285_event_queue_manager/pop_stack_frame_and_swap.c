@@ -19,7 +19,7 @@
 void pop_stack_frame_and_swap(void *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int iVar1;
   int *piVar2;
   int *piVar3;

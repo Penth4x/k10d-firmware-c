@@ -18,7 +18,7 @@
 void create_and_configure_object_1047c406(void *param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
+  uint32_t stk_frame[6];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   int iVar1;
   uintptr_t sp;
   

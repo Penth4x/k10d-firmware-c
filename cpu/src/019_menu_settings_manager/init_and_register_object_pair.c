@@ -9,7 +9,7 @@
 void init_and_register_object_pair(void)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   uint32_t *pair_buf;
   uint32_t first_word;
   uint32_t field_at_4;

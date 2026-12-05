@@ -18,7 +18,7 @@
 uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_3)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc8..) */
+  uint32_t stk_frame[14];   /* frame slots Ghidra left untyped (stack0xffffffc8..) */
   byte bVar1;
   char cVar2;
   uint8_t uVar3;

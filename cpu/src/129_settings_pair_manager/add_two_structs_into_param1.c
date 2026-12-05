@@ -11,7 +11,7 @@
 void add_two_structs_into_param1(void *dst, int *src_a, int *src_b)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int next_off;
   int off;
   int pair_buf[3];

@@ -18,7 +18,7 @@
 void copy_stack_and_dispatch_virtual_calls(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int *piVar1;
   uint32_t uVar2;
   int iVar3;

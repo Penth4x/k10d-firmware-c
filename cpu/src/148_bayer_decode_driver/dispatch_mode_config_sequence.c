@@ -11,7 +11,7 @@
 void dispatch_mode_config_sequence(void *param_1,void *param_2,int param_3,int param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   short sVar1;
   ushort uVar2;
   uintptr_t sp;

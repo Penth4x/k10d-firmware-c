@@ -10,7 +10,7 @@ void compute_and_store_two_offsets(uint32_t param_1,uint32_t *param_2,uint32_t p
                  int param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   int iVar1;
   uint uVar2;
   uint32_t *puVar3;

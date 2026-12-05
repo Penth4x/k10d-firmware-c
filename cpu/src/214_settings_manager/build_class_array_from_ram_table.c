@@ -17,7 +17,7 @@
 uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int param_3)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
+  uint32_t stk_frame[16];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
   int iVar1;
   uint8_t uVar2;
   uint8_t uVar3;

@@ -19,7 +19,7 @@
 
 void copy_four_bytes_and_check_state(int param_1, uint32_t param_2)
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff3..) */
+  uint32_t stk_frame[4];   /* frame slots Ghidra left untyped (stack0xfffffff3..) */
   int iVar1;
   short *psVar2;
   int iVar3;

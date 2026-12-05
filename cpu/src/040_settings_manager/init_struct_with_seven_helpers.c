@@ -22,7 +22,7 @@
 int init_struct_with_seven_helpers(void *param_1,int param_2,int param_3)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffcc..) */
+  uint32_t stk_frame[13];   /* frame slots Ghidra left untyped (stack0xffffffcc..) */
   int iVar1;
   int iVar2;
   int iVar3;

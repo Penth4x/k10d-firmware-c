@@ -21,7 +21,7 @@
 int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param_4,int *param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc4..) */
+  uint32_t stk_frame[15];   /* frame slots Ghidra left untyped (stack0xffffffc4..) */
   uint uVar1;
   int iVar2;
   uint uVar3;

@@ -19,7 +19,7 @@
 void init_three_stage_object(cls_10557f3c *obj)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
+  uint32_t stk_frame[10];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
   int retry_result;
   uint32_t *stage_param_ptr;
   uint32_t *stack_arg_buf;

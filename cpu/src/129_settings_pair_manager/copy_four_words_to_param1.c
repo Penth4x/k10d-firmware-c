@@ -9,7 +9,7 @@
 void copy_four_words_to_param1(int param_1,uint32_t param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   int iVar1;
   uintptr_t sp;
   uint8_t auStack_18 [16];

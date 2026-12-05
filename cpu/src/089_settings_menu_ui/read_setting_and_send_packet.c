@@ -19,7 +19,7 @@
 void read_setting_and_send_packet(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   uint32_t uVar2;
   int iVar3;

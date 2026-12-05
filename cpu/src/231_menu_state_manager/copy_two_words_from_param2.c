@@ -9,7 +9,7 @@
 void copy_two_words_from_param2(int param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   uint uVar1;
   uint uVar2;
   int iVar3;

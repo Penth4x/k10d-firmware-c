@@ -18,7 +18,7 @@
 void dispatch_virtual_call_and_notify(cls_10562400 *param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
+  uint32_t stk_frame[6];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   short sVar1;
   int *piVar2;
   int iVar3;

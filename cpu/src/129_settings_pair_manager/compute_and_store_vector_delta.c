@@ -20,7 +20,7 @@
 void compute_and_store_vector_delta(uint32_t param_1,int *param_2,int *param_3,uint32_t param_4,int param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;

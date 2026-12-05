@@ -9,7 +9,7 @@
 void copy_two_word_block_via_helper(void)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   int idx_next;
   int idx;
   uintptr_t unused_sp;

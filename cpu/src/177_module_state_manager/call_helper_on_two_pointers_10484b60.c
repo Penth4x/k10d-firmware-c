@@ -19,7 +19,7 @@
 void call_helper_on_two_pointers_10484b60(int param_1,int param_2,int param_3,uint32_t param_4,int param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   uintptr_t sp;
   int *piVar2;

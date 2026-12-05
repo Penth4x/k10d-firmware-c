@@ -18,7 +18,7 @@
 void send_eight_byte_buffer(uint32_t param_1,int param_2,int param_3)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;

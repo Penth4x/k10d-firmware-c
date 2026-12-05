@@ -20,7 +20,7 @@
 void initialize_settings_block(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int iVar1;
   uintptr_t sp;
   int *piVar2;

@@ -19,7 +19,7 @@
 void write_structured_data_blocks(void *param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   void *pvVar1;
   uintptr_t sp;
   int *piVar2;

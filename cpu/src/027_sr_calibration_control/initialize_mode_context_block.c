@@ -21,7 +21,7 @@
 void initialize_mode_context_block(cls_10557f3c *ctx)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int copy_offset;
   int next_offset;
   uint8_t mode2_result_buf[12];

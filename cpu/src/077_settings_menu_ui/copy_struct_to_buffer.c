@@ -20,7 +20,7 @@
 void copy_struct_to_buffer(void *param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   int iVar2;
   void *pvVar3;

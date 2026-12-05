@@ -23,7 +23,7 @@ create_object_with_five_params(void *param_1,uint32_t param_2,uint32_t param_3,u
             uint32_t param_9)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd4..) */
+  uint32_t stk_frame[11];   /* frame slots Ghidra left untyped (stack0xffffffd4..) */
   uint32_t uVar1;
   int iVar2;
   uintptr_t sp;

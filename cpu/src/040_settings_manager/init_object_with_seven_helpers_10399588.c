@@ -21,7 +21,7 @@
 int init_object_with_seven_helpers_10399588(void *param_1,int param_2,int param_3)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc4..) */
+  uint32_t stk_frame[15];   /* frame slots Ghidra left untyped (stack0xffffffc4..) */
   int iVar1;
   int iVar2;
   int iVar3;

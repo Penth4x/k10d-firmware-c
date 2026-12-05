@@ -20,7 +20,7 @@
 void dispatch_parameter_update(int param_1,ushort *param_2,int param_3,int param_4,ushort *param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
+  uint32_t stk_frame[6];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   uint32_t uVar1;
   uint32_t uVar2;
   uint32_t uVar3;

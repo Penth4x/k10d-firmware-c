@@ -18,7 +18,7 @@
 int construct_object_from_two_buffers(void *param_1,void *param_2,uint32_t param_3,void *param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;

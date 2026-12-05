@@ -20,7 +20,7 @@
 int lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
+  uint32_t stk_frame[10];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
   bool bVar1;
   int iVar2;
   uint uVar3;

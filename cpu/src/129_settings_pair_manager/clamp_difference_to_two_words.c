@@ -22,7 +22,7 @@
 void clamp_difference_to_two_words(void *dest_ptr, uint *src_hi_ptr, uint *src_lo_ptr)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int loop_offset;
   int loop_count;
   uint32_t local_result[3];

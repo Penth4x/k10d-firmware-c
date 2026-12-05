@@ -20,7 +20,7 @@
 void parse_usb_sysparam_record(void *param_1,int *param_2,int param_3)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
+  uint32_t stk_frame[10];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
   uint uVar1;
   uint uVar2;
   void *pvVar3;

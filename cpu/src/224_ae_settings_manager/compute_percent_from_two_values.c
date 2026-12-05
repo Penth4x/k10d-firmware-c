@@ -21,7 +21,7 @@
 void compute_percent_from_two_values(void *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;

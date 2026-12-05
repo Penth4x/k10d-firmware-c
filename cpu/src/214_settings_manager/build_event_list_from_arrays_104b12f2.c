@@ -18,7 +18,7 @@ uint32_t
 build_event_list_from_arrays_104b12f2(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
+  uint32_t stk_frame[16];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
   byte bVar1;
   int iVar2;
   int iVar3;

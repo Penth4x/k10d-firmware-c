@@ -9,7 +9,7 @@
 void init_object_with_two_ids_1048caee(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   int iVar1;
   uint32_t uVar2;
   int iVar3;

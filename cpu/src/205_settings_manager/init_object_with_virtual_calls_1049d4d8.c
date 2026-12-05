@@ -9,7 +9,7 @@
 void init_object_with_virtual_calls_1049d4d8(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int *piVar1;
   uint32_t uVar2;
   int iVar3;

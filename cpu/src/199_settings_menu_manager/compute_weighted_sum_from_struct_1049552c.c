@@ -9,7 +9,7 @@
 int compute_weighted_sum_from_struct_1049552c(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int iVar1;
   int iVar2;
   int iVar3;

@@ -20,7 +20,7 @@
 void populate_struct_with_virtual_queries(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   short sVar1;
   int *piVar2;
   uint32_t uVar3;

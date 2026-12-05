@@ -21,7 +21,7 @@ void copy_two_word_pair_to_buffer(uint32_t param_1,uint32_t *param_2,uint32_t pa
                  int param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   int iVar1;
   uint32_t uVar2;
   uint32_t *puVar3;

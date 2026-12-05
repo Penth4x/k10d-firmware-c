@@ -20,7 +20,7 @@
 void swap_three_words_with_callbacks_10391b84(void *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   bool bVar1;
   int iVar2;
   int iVar3;

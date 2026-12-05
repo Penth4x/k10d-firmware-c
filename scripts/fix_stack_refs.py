@@ -25,12 +25,28 @@ def code_only(text):
     original stack0x range, and must never be read back as a reference (re-runs must be no-ops)"""
     return re.sub(r'/\*.*?\*/|//[^\n]*', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text, flags=re.S)
 
+def frame_words(lo, hi):
+    """the buffer covers [lo, entry SP): the named slots are only where Ghidra put a NAME; the code then
+    indexes past them through an alias (build_class_array_from_ram_table: stack0xffffffc0 is the
+    outgoing-argument area, written as puVar10[3..0xf] — 16 bytes into an 8-byte stk_frame, over uVar5)"""
+    return max(((hi - lo) + 8 + 3) // 4, (-lo + 3) // 4)
+
+DECL = re.compile(r'uint32_t stk_frame\[(\d+)\];(\s*/\* frame slots Ghidra left untyped \(stack0x([0-9a-f]{8})\.\.\) \*/)')
+
+def resize(text):
+    """already-converted files: grow stk_frame to frame_words (idempotent)"""
+    def sub(m):
+        need = frame_words(s32(m.group(3)), s32(m.group(3)))
+        return 'uint32_t stk_frame[%d];%s' % (max(int(m.group(1)), need), m.group(2))
+    new = DECL.sub(sub, text)
+    return new, new != text
+
 def fix(text, fname):
     offs = sorted({s32(h) for h in NAME.findall(code_only(text))})
     neg = [o for o in offs if o < 0]
     if not neg: return text, 0, [o for o in offs if o >= 0]
     lo, hi = neg[0], neg[-1]
-    words = ((hi - lo) + 8 + 3) // 4
+    words = frame_words(lo, hi)
     m = re.search(r'^[\w \*]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(fname), text, re.M | re.S)
     if not m: return text, -1, []
     body = text[m.end():]
@@ -49,16 +65,23 @@ def fix(text, fname):
 def main():
     apply = '--apply' in sys.argv
     tot = files = 0; pos = []; bad = []
+    grown = 0
     for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
         t = open(p, encoding='utf-8', errors='replace').read()
-        if 'stack0x' not in t: continue
+        t2, ch = resize(t)
+        if ch:
+            grown += 1
+            if apply: open(p, 'w', encoding='utf-8').write(t2)
+            t = t2
+        if not re.search(r'\bstack0x', code_only(t)): continue
         new, n, positive = fix(t, os.path.splitext(os.path.basename(p))[0])
         if positive: pos.append(os.path.relpath(p, ROOT))
         if n < 0: bad.append(os.path.relpath(p, ROOT)); continue
         if n:
             tot += n; files += 1
             if apply: open(p, 'w', encoding='utf-8').write(new)
-    print('fix_stack_refs: %d reference(s) in %d file(s) -> local stk_frame%s' % (tot, files, '' if apply else ' (dry run)'))
+    print('fix_stack_refs: %d reference(s) in %d file(s) -> local stk_frame; %d stk_frame(s) grown to the frame%s'
+          % (tot, files, grown, '' if apply else ' (dry run)'))
     for p in pos: print('  POSITIVE offset (incoming stack arg), hand repair: ' + p)
     for p in bad: print('  no function definition found: ' + p)
 

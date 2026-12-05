@@ -20,7 +20,7 @@
 void copy_two_word_pair(void *param_1,void *param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   uint32_t uVar1;
   uint32_t uVar2;
   int iVar3;

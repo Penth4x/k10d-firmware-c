@@ -18,7 +18,7 @@
 void register_menu_item_with_label_103b85e0(void *param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe3..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe3..) */
   void *pvVar1;
   int iVar2;
   int iVar3;

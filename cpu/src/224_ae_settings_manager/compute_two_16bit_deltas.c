@@ -20,7 +20,7 @@
 void compute_two_16bit_deltas(void *param_1,uint32_t *param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
+  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   uint uVar2;
   uint32_t *puVar3;

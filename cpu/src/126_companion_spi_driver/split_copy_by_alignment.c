@@ -12,7 +12,7 @@
 uint32_t split_copy_by_alignment(uint32_t param_1,uint param_2,uint param_3,uint param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc8..) */
+  uint32_t stk_frame[14];   /* frame slots Ghidra left untyped (stack0xffffffc8..) */
   int iVar1;
   uint uVar2;
   uint uVar3;

@@ -23,7 +23,7 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
                                   uint32_t cmd_index, uint32_t dst_base)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   short this_adj;
   int iVar2;
   int iVar3;

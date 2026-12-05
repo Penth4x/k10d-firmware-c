@@ -10,7 +10,7 @@ void copy_two_words_to_buffer(uint32_t param_1,ushort *param_2,uint32_t param_3,
                  int param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
+  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   uint32_t *puVar1;
   int iVar2;
   int iVar3;

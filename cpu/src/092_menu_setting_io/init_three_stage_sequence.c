@@ -19,7 +19,7 @@
 void init_three_stage_sequence(void *param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff0..) */
+  uint32_t stk_frame[4];   /* frame slots Ghidra left untyped (stack0xfffffff0..) */
   int iVar1;
   uint32_t *puVar2;
   uint32_t uVar3;

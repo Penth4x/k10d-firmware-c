@@ -21,7 +21,7 @@
 void copy_and_dispatch_stack_block(void)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
+  uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   uint32_t *puVar1;
   uint32_t uVar2;
   uint32_t uVar3;
