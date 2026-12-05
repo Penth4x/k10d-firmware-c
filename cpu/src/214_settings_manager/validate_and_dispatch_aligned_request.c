@@ -26,7 +26,7 @@ uint32_t validate_and_dispatch_aligned_request(int *param_1,uint32_t param_2,uin
       uVar1 = 1;
     }
     else {
-      write_little_endian_bytes((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+      write_little_endian_bytes((uint32_t)param_1,(uint32_t)param_2,0x4);
       uVar1 = 1;
     }
   }

@@ -147,7 +147,7 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   pvVar31 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311001c,(void *)0x80,(void *)0x198);
   pvVar33 = (void *)0x50;
   reg_height = (void *)0xf0;
-  pvVar32 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311001d,(void *)(uint32_t)param_3,(void *)(uint32_t)alloc_height);
+  pvVar32 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311001d,(void *)(0x50),(void *)(uint32_t)alloc_height);
   iterate_and_remove_list_entry(base_obj,template_obj,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,item_02,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,item_03,pvVar33,reg_height);

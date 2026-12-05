@@ -130,7 +130,7 @@ LAB_104f4070:
     uVar7 = 0x122;
   }
   else {
-    set_dat_40100b00_flag((uint32_t)param_1, (uint32_t)param_2);
+    set_dat_40100b00_flag((uint32_t)param_1,0x0);
     set_two_bit_field_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),param_3[2]);
     iVar2 = param_3[2];
     if (iVar2 != 2) {

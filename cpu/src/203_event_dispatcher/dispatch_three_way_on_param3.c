@@ -20,7 +20,7 @@ uint32_t dispatch_three_way_on_param3(uint32_t param_1,void *param_2,int param_3
   uint32_t uVar1;
   
   if (param_3 == 0) {
-    uVar1 = dispatch_command_by_code_104996aa((uint32_t)param_1,(ushort *)(uint32_t)param_2);
+    uVar1 = dispatch_command_by_code_104996aa(0x1,(ushort *)(uint32_t)param_2);
   }
   else if (param_3 == 1) {
     uVar1 = dispatch_command_by_type_104997fa((uint32_t)param_1,(short *)(uint32_t)param_2);

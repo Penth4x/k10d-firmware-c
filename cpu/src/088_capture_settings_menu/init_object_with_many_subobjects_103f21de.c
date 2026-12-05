@@ -208,7 +208,7 @@ void init_object_with_many_subobjects_103f21de(cls_10597c80 *param_1,uint32_t pa
   iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18d000e,(void *)0x1e8,(void *)0x18));
   pvVar168 = (void *)0x1a0;
   pvVar170 = (void *)0x18;
-  iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18d000f,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4));
+  iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18d000f,(void *)0x1a0,(void *)0x18));
   iterate_and_remove_list_entry(pvVar11,pvVar12,pvVar168,pvVar170);
   iterate_and_remove_list_entry(pvVar11,pvVar13,pvVar168,pvVar170);
   invoke_virtual_then_call_helper_10494188((int)pvVar11,iVar14);

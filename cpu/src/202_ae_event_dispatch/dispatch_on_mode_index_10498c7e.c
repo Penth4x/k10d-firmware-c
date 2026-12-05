@@ -20,7 +20,7 @@ uint32_t dispatch_on_mode_index_10498c7e(uint32_t param_1,uint32_t param_2,int p
   uint32_t uVar1;
   
   if (param_3 == 0) {
-    uVar1 = dispatch_three_param_handlers((uint32_t)param_1,(short *)(uint32_t)param_2);
+    uVar1 = dispatch_three_param_handlers(0x1,(short *)(uint32_t)param_2);
   }
   else if (param_3 == 1) {
     uVar1 = dispatch_message_by_type_10498d02((uint32_t)param_1,(short *)(uint32_t)param_2);
