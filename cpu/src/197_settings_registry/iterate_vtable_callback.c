@@ -22,7 +22,7 @@ void iterate_vtable_callback(cls_105b4dac *param_1,uint32_t param_2)
   int *piVar1;
   int iVar2;
   
-  (*(code *)0x1049417c/*ROM*/)();
+  (*(code *)0x1049417c/*ROM*/)(param_1,param_2);
   piVar1 = *(int **)&param_1->field_0x48;
   if ((uint32_t)(piVar1) != param_1->field_0x4c) {
     do {

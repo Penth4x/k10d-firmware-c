@@ -22,7 +22,7 @@ uint32_t initialize_object_with_params_104d695e(uint32_t param_1,uint32_t param_
   uintptr_t sp;
   cls_105ba0ac cStack_28;
   
-  (*(code *)0x104de094/*ROM*/)();
+  (*(code *)0x104de094/*ROM*/)(__frv_reg_unset(4));
   write_field_at_offset_0x2370(param_1,1);
   store_value_at_offset_0x2b10(param_1,param_3);
   write_offset_0x2374_field(param_1,param_4);

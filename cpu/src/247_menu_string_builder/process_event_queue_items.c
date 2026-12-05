@@ -34,7 +34,7 @@ uint32_t process_event_queue_items(uint32_t param_1,void *param_2,uint32_t param
   if (iVar1 != 0) {
     adjust_pointer_by_flag(param_3,1);
     iVar5 = 0;
-    iVar1 = (*(code *)0x104d6596/*ROM*/)();
+    iVar1 = (*(code *)0x104d6596/*ROM*/)(__frv_reg_unset(4));
     fill_byte_array_with_value(iVar1,0);
     uStack_c = 0;
     while (bVar4 = get_upper_half_of_result(param_2,&uStack_c), bVar4) {

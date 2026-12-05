@@ -29,7 +29,7 @@ void initialize_object_subsystem_104eb5da(int param_1)
   *(uint32_t *)(param_1 + 0x98) = uVar3;
   uVar3 = (*(code *)0x10522002/*ROM*/)(*(uint32_t *)(param_1 + 0x90));
   *(uint32_t *)(param_1 + 0x94) = uVar3;
-  (*(code *)0x104e0d42/*ROM*/)(*(uint32_t *)(param_1 + 0x34),*(uint32_t *)(param_1 + 0x98));
+  (*(code *)0x104e0d42/*ROM*/)(*(uint32_t *)(param_1 + 0x34),*(uint32_t *)(param_1 + 0x98),uVar3);
   if (*(int *)(param_1 + 0xc) == 0) {
     iVar1 = 0;
   }

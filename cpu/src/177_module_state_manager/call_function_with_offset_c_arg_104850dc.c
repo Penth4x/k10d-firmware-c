@@ -9,6 +9,6 @@
 void call_function_with_offset_c_arg_104850dc(int param_1)
 
 {
-  (*(code *)0x1042984e/*ROM*/)(*(uint32_t *)(param_1 + 0xc));
+  (*(code *)0x1042984e/*ROM*/)(*(uint32_t *)(param_1 + 0xc),__frv_reg_unset(5));
   return;
 }

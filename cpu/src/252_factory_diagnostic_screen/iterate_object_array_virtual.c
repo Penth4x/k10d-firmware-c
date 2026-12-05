@@ -33,7 +33,7 @@ uint32_t iterate_object_array_virtual(int param_1,uint32_t param_2,uint32_t para
     iVar3 = 0;
     do {
       if ((*(int *)(*(int *)(param_1 + 0x40) + iVar3) != 0) &&
-         (iVar1 = (*(code *)0x104e3858/*ROM*/)(), iVar1 != 0)) {
+         (iVar1 = (*(code *)0x104e3858/*ROM*/)(__frv_reg_unset(4)), iVar1 != 0)) {
         iVar1 = *(int *)(*(int *)(param_1 + 0x40) + iVar3);
         iVar6 = *(int *)(iVar1 + 0x18);
         iVar1 = (((vtbl_entry*)(iVar6))[3].fn)(iVar1 + ((vtbl_entry*)(iVar6))[3].adj);

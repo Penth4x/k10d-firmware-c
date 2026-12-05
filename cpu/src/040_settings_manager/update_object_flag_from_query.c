@@ -15,8 +15,7 @@ void update_object_flag_from_query(int param_1)
   iVar1 = get_value_from_object();
   add_offset_to_pointer_104df392(iVar1);
   uVar2 = return_r4_passthrough_104d800e();
-  adjust_pointer_by_flag(uVar2,1);
-  uVar2 = (*(code *)0x104d659e/*ROM*/)();
+  uVar2 = (*(code *)0x104d659e/*ROM*/)(adjust_pointer_by_flag(uVar2,1));
   iVar1 = read_byte_from_struct_offset_104d590e(uVar2,2);
   *(bool *)(param_1 + 0x80) = iVar1 != 0;
   apply_param_to_four_offsets_1039be8e((char *)(param_1 + 0xc),iVar1 != 0);

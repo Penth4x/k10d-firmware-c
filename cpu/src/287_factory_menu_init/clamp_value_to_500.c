@@ -11,8 +11,7 @@ uint clamp_value_to_500(int param_1)
 {
   uint uVar1;
   
-  get_shared_sram_buffer();
-  uVar1 = (*(code *)0x104e4bb6/*ROM*/)();
+  uVar1 = (*(code *)0x104e4bb6/*ROM*/)(get_shared_sram_buffer());
   *(uint8_t *)(param_1 + 0x2b7c) = 0;
   if (500 < uVar1) {
     uVar1 = 500;

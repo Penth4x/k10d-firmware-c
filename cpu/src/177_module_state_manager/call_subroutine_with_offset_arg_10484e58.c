@@ -16,6 +16,6 @@
 void call_subroutine_with_offset_arg_10484e58(int param_1)
 
 {
-  (*(code *)0x104288bc/*ROM*/)(param_1 + 0x14);
+  (*(code *)0x104288bc/*ROM*/)(param_1 + 0x14,__frv_reg_unset(5),__frv_reg_unset(6));
   return;
 }

@@ -37,7 +37,7 @@ uint32_t process_two_config_entries_104dc9ee(uint32_t param_1,void *param_2,uint
     bVar4 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar4) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar3 = (*(code *)0x104d7962/*ROM*/)();
+      uVar3 = (*(code *)0x104d7962/*ROM*/)(__frv_reg_unset(4));
       call_helper_and_store_result_104d76d4((int *)(uVar3),(int)(uStack_c));
       uVar2 = (*(code *)0x104d7962/*ROM*/)(uVar2);
       (*(code *)0x104d772c/*ROM*/)(uVar2,1);

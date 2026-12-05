@@ -40,7 +40,7 @@ uint32_t process_event_with_two_handlers(uint32_t param_1,void *param_2,uint32_t
     }
     else {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar3 = (*(code *)0x104d7952/*ROM*/)();
+      uVar3 = (*(code *)0x104d7952/*ROM*/)(__frv_reg_unset(4));
       iVar1 = call_helper_and_store_result_104d74d6((int *)(uVar3),(int)(uStack_c));
       if (iVar1 != 0) {
         uVar2 = (*(code *)0x104d7952/*ROM*/)(uVar2);

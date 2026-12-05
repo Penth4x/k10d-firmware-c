@@ -24,7 +24,7 @@ void init_object_with_mode_and_flags(int param_1,uint param_2,byte param_3,byte 
     uVar1 = param_2 - 2 & 0xffff;
   }
   if ((uVar1 & 1) == 0) {
-    (*(code *)0x10441824/*ROM*/)();
+    (*(code *)0x10441824/*ROM*/)(__frv_reg_unset(4));
   }
   else {
     (*(code *)0x10441836/*ROM*/)(*(uint32_t *)(param_1 + 0x1c));

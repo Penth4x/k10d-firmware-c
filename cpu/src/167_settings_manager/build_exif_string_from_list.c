@@ -249,7 +249,7 @@ bool build_exif_string_from_list(int param_1,char *param_2)
       cVar1 = *pcVar2;
     }
     *pcStack_14 = '\0';
-    pcVar2 = (char *)(*(code *)0x105309aa/*ROM*/)(*(uint32_t *)(param_1 + 0xea50));
+    pcVar2 = (char *)(*(code *)0x105309aa/*ROM*/)(*(uint32_t *)(param_1 + 0xea50),__frv_reg_unset(5));
     cVar1 = *pcVar2;
     while (cVar1 != '\0') {
       cVar1 = *pcVar2;

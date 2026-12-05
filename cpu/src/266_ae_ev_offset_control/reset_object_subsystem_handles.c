@@ -56,13 +56,13 @@ void reset_object_subsystem_handles(int param_1,uint param_2)
     (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x30),bVar6,0);
   }
   else {
-    (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x28),0);
+    (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x28),0,__frv_reg_unset(6));
     (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x2c),0,0);
     (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x30),0,0);
   }
   (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x34),!bVar8 && bVar6,0);
   if (bVar8) {
-    (*(code *)0x10456d0a/*ROM*/)();
+    (*(code *)0x10456d0a/*ROM*/)(__frv_reg_unset(4),0x0);
     (*(code *)0x10456d0a/*ROM*/)(*(uint32_t *)(param_1 + 0x3c),0);
     (*(code *)0x10456d0a/*ROM*/)(*(uint32_t *)(param_1 + 0x40),0);
     iVar2 = (*(code *)0x10456d36/*ROM*/)(*(uint32_t *)(param_1 + 0x38));

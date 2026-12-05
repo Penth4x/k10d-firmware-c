@@ -207,7 +207,7 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                   if (((param_2 & 0x200) == 0) || (iVar4 = try_primary_then_fallback_loader(pvStack_10), iVar4 == 0)) {
                     iVar2 = iStack_1c;
                     if (iVar4 < 0) {
-                      (*(code *)0x10538c98/*ROM*/)();
+                      (*(code *)0x10538c98/*ROM*/)(__frv_reg_unset(4));
                       decrement_lens_update_step(uVar5,piStack_78);
                       iVar2 = iVar4;
                     }

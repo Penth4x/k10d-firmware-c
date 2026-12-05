@@ -69,7 +69,7 @@ void compute_exposure_compensation(void *param_1)
       uVar5 = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
     }
     pvVar13 = (void *)((int)param_1 + 0x3c);
-    (*(code *)0x104bbe6e/*ROM*/)(auStack_54 + 3);
+    (*(code *)0x104bbe6e/*ROM*/)(auStack_54 + 3,__frv_reg_unset(5));
     compute_signed_16bit_deltas(auStack_18,(int)pvVar13);
     iVar6 = 8;
     do {

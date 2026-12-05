@@ -15,7 +15,7 @@
 void dispatch_two_callbacks(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  (*(code *)0x104283aa/*ROM*/)(param_1 + 0x14);
+  (*(code *)0x104283aa/*ROM*/)(param_1 + 0x14,param_2,param_3);
   (*(code *)0x104283aa/*ROM*/)(*(uint32_t *)(param_1 + 0xc),param_2,param_3);
   return;
 }

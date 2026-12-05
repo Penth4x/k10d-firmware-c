@@ -19,6 +19,6 @@ uint32_t dereference_and_call_pointer(int param_1,uint32_t param_2,uint32_t para
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x104e64ea/*ROM*/)(*(uint32_t *)(param_1 + 0x54 + param_4 * 4));
+  uVar1 = (*(code *)0x104e64ea/*ROM*/)(*(uint32_t *)(param_1 + 0x54 + param_4 * 4),param_2,param_3);
   return uVar1;
 }

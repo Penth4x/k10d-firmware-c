@@ -19,7 +19,7 @@ int store_value_if_check_passes(cls_105b4dac *param_1,uint32_t param_2)
 {
   int iVar1;
   
-  iVar1 = (*(code *)0x1049460e/*ROM*/)();
+  iVar1 = (*(code *)0x1049460e/*ROM*/)(param_1,param_2);
   if (iVar1 != 0) {
     param_1->field_0x7c = param_2;
     dispatch_virtual_event_callback((int)param_1);

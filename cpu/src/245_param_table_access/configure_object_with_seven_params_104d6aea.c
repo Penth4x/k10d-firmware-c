@@ -18,7 +18,7 @@ configure_object_with_seven_params_104d6aea(uint32_t param_1,uint32_t param_2,in
   uintptr_t sp;
   cls_105ba0ac cStack_28;
   
-  (*(code *)0x104de094/*ROM*/)();
+  (*(code *)0x104de094/*ROM*/)(__frv_reg_unset(4));
   write_field_at_offset_0x2370(param_1,4);
   store_value_at_offset_0x2b14(param_1,param_3);
   if (param_3 == 2) {
@@ -35,27 +35,22 @@ configure_object_with_seven_params_104d6aea(uint32_t param_1,uint32_t param_2,in
   uVar1 = add_offset_to_pointer_104d6882(param_1);
   (*(code *)0x104d8ac4/*ROM*/)(uVar1,param_4);
   if (param_5 == '\0') {
-    add_offset_to_pointer_104d6882(param_1);
-    uVar1 = (*(code *)0x104d8aec/*ROM*/)();
+    uVar1 = (*(code *)0x104d8aec/*ROM*/)(add_offset_to_pointer_104d6882(param_1));
     uVar3 = 1;
   }
   else {
-    add_offset_to_pointer_104d6882(param_1);
-    uVar1 = (*(code *)0x104d8aec/*ROM*/)();
+    uVar1 = (*(code *)0x104d8aec/*ROM*/)(add_offset_to_pointer_104d6882(param_1));
     uVar3 = 2;
   }
   (*(code *)0x104d5a0e/*ROM*/)(uVar1,uVar3);
   add_offset_to_pointer_104d6882(param_1);
   iVar2 = add_offset_to_pointer_104d8ad0(__frv_reg_unset(4));
   store_value_at_offset_0x794(iVar2,param_7);
-  add_offset_to_pointer_104d6882(param_1);
-  uVar1 = (*(code *)0x104d8ad8/*ROM*/)();
+  uVar1 = (*(code *)0x104d8ad8/*ROM*/)(add_offset_to_pointer_104d6882(param_1));
   (*(code *)0x104d5c7c/*ROM*/)(uVar1,param_8);
-  add_offset_to_pointer_104d6882(param_1);
-  uVar1 = (*(code *)0x104d8ae2/*ROM*/)();
+  uVar1 = (*(code *)0x104d8ae2/*ROM*/)(add_offset_to_pointer_104d6882(param_1));
   (*(code *)0x104d5454/*ROM*/)(uVar1,param_9);
-  add_offset_to_pointer_104d6882(param_1);
-  uVar1 = (*(code *)0x104d8b22/*ROM*/)();
+  uVar1 = (*(code *)0x104d8b22/*ROM*/)(add_offset_to_pointer_104d6882(param_1));
   (*(code *)0x104d5e8e/*ROM*/)(uVar1,param_10);
   uVar1 = add_offset_to_pointer_104d6882(param_1);
   forward_param_to_helper_104d8b04(uVar1,param_6);

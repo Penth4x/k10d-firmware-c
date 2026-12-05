@@ -19,6 +19,6 @@ uint32_t call_virtual_slot_2_10484db0(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1042844c/*ROM*/)(param_1 + 0x14);
+  uVar1 = (*(code *)0x1042844c/*ROM*/)(param_1 + 0x14,__frv_reg_unset(5));
   return uVar1;
 }

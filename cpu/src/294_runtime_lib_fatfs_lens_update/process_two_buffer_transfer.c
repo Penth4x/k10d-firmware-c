@@ -119,7 +119,7 @@ int process_two_buffer_transfer(char *param_1)
     iVar4 = resolve_file_path_and_read((int)pvVar3,_cfg_28.pcStack_24,(int *)puVar2,(int *)&auStack_8c[0],(int *)*puVar5);
   }
   else {
-    iVar4 = (*(code *)0x1053e6ee/*ROM*/)();
+    iVar4 = (*(code *)0x1053e6ee/*ROM*/)(__frv_reg_unset(4),__frv_reg_unset(5));
     pvVar3 = _cfg_14.pvStack_10;
     puVar2 = puStack_34;
     if (iVar4 != 0) goto LAB_10540d26;

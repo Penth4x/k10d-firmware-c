@@ -19,7 +19,6 @@ uint32_t call_two_helpers_and_return_104b45d0(void)
 {
   uint32_t uVar1;
   
-  get_sram_buffer_pointer();
-  uVar1 = (*(code *)0x104b0426/*ROM*/)();
+  uVar1 = (*(code *)0x104b0426/*ROM*/)(get_sram_buffer_pointer());
   return uVar1;
 }

@@ -17,7 +17,7 @@
 void reset_field_at_offset_0x24_10521734(cls_105d7b7c *param_1)
 
 {
-  (*(code *)0x10521cba/*ROM*/)();
+  (*(code *)0x10521cba/*ROM*/)(param_1);
   param_1->field_0x24 = 0;
   return;
 }

@@ -9,6 +9,6 @@
 void call_0x1048c3f4(uint32_t param_x0)
 
 {
-  (*(code *)0x1048c3f4/*ROM*/)();
+  (*(code *)0x1048c3f4/*ROM*/)(param_x0);
   return;
 }

@@ -34,16 +34,16 @@ void process_pending_event_list(void *param_1,int param_2,uint param_3,int param
       if (2 < iVar4) {
         do {
           if ((*(int *)(*(int *)((int)param_1 + 0x40) + iVar3) != 0) &&
-             (iVar1 = (*(code *)0x104e3858/*ROM*/)(), iVar1 != 0)) {
+             (iVar1 = (*(code *)0x104e3858/*ROM*/)(__frv_reg_unset(4)), iVar1 != 0)) {
             (*(code *)0x104e62b2/*ROM*/)(uVar5,*(uint32_t *)(*(int *)((int)param_1 + 0x40) + iVar3));
           }
           if ((*(int *)(*(int *)((int)param_1 + 0x40) + iVar3 + -4) != 0) &&
-             (iVar1 = (*(code *)0x104e3858/*ROM*/)(), iVar1 != 0)) {
+             (iVar1 = (*(code *)0x104e3858/*ROM*/)(__frv_reg_unset(4)), iVar1 != 0)) {
             (*(code *)0x104e62b2/*ROM*/)(uVar5,*(uint32_t *)(*(int *)((int)param_1 + 0x40) + iVar3 + -4))
             ;
           }
           if ((*(int *)(*(int *)((int)param_1 + 0x40) + iVar3 + -8) != 0) &&
-             (iVar1 = (*(code *)0x104e3858/*ROM*/)(), iVar1 != 0)) {
+             (iVar1 = (*(code *)0x104e3858/*ROM*/)(__frv_reg_unset(4)), iVar1 != 0)) {
             (*(code *)0x104e62b2/*ROM*/)(uVar5,*(uint32_t *)(*(int *)((int)param_1 + 0x40) + iVar3 + -8))
             ;
           }
@@ -53,7 +53,7 @@ void process_pending_event_list(void *param_1,int param_2,uint param_3,int param
       }
       for (iVar4 = iVar4 + 2; -1 < iVar4; iVar4 = iVar4 + -1) {
         if ((*(int *)(*(int *)((int)param_1 + 0x40) + iVar3) != 0) &&
-           (iVar1 = (*(code *)0x104e3858/*ROM*/)(), iVar1 != 0)) {
+           (iVar1 = (*(code *)0x104e3858/*ROM*/)(__frv_reg_unset(4)), iVar1 != 0)) {
           (*(code *)0x104e62b2/*ROM*/)(uVar5,*(uint32_t *)(*(int *)((int)param_1 + 0x40) + iVar3));
         }
         iVar3 = iVar3 + -4;

@@ -16,6 +16,6 @@
 uint32_t invoke_callback_at_offset_4(int param_1, uint32_t param_x1)
 
 {
-  (*(code *)0x10478d98/*ROM*/)(*(uint32_t *)(param_1 + 4));
+  (*(code *)0x10478d98/*ROM*/)(*(uint32_t *)(param_1 + 4),param_x1);
   return 1;
 }

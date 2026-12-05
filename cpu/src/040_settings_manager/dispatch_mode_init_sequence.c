@@ -42,11 +42,11 @@ void dispatch_mode_init_sequence(uint32_t param_x0)
   return_r4_passthrough_104d800e();
   add_offset_to_pointer_104d6882((uint32_t)param_x0);
   if (iVar4 == 0) {
-    uVar2 = (*(code *)0x104d8aec/*ROM*/)();
+    uVar2 = (*(code *)0x104d8aec/*ROM*/)(__frv_reg_unset(4));
     uVar3 = 1;
   }
   else {
-    uVar2 = (*(code *)0x104d8aec/*ROM*/)();
+    uVar2 = (*(code *)0x104d8aec/*ROM*/)(__frv_reg_unset(4));
     uVar3 = 2;
   }
   (*(code *)0x104d5a0e/*ROM*/)(uVar2,uVar3);

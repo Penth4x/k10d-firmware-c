@@ -38,7 +38,7 @@ uint32_t process_two_config_entries_104dcae0(uint32_t param_1,void *param_2,uint
     bVar4 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar4) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar3 = (*(code *)0x104d796a/*ROM*/)();
+      uVar3 = (*(code *)0x104d796a/*ROM*/)(__frv_reg_unset(4));
       lookup_and_store_index((int *)(uVar3),(int)(uStack_c));
       uVar2 = (*(code *)0x104d796a/*ROM*/)(uVar2);
       (*(code *)&write_byte_at_offset_0xc)(uVar2,1);

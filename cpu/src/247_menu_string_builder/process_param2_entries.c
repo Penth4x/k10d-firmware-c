@@ -24,7 +24,7 @@ uint32_t process_param2_entries(uint32_t param_1,void *param_2,uint32_t param_3)
   if (iVar1 != 0) {
     adjust_pointer_by_flag(param_3,1);
     iVar5 = 0;
-    iVar1 = (*(code *)0x104d659e/*ROM*/)();
+    iVar1 = (*(code *)0x104d659e/*ROM*/)(__frv_reg_unset(4));
     write_three_bytes_to_struct_104d5900(iVar1,0);
     uStack_c = 0;
     while (bVar4 = get_upper_half_of_result(param_2,&uStack_c), bVar4) {

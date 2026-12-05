@@ -19,6 +19,6 @@ uint32_t indirect_call_via_table(int param_1,void *param_2,void *param_3,int par
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x104e652e/*ROM*/)(*(uint32_t *)(param_1 + 0x54 + param_4 * 4));
+  uVar1 = (*(code *)0x104e652e/*ROM*/)(*(uint32_t *)(param_1 + 0x54 + param_4 * 4),param_2);
   return uVar1;
 }
