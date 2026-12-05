@@ -40,11 +40,8 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   uint64_t sub_ret;
   void *result;
   uint8_t local_buf [8];
-  int obj_fields [7];
-  byte *field_44;
-  int field_40;
-  ushort field_3c;
-  ushort field_3a;
+  int obj_fields [10];             /* stock frame Stack_60..Stack_3a: the descriptor copy loop fills all of it;
+                                     [7] = field_44, [8] = field_40, [9] = field_3c:field_3a (big-endian halves) */
   uint8_t scratch_buf [8];
   uint32_t pair_buf [2];
   uint32_t pair_lo;
@@ -102,32 +99,32 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   } while (off2 != 0);
   switch(obj_fields[6]) {
   case 1:
-    type_id = (uint)field_44 & 0xffff;
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     ctor_ret = chain_two_helper_calls_10495bd8(desc,type_id,arg_c,arg_d);
     result = (void *)ctor_ret;
     break;
   case 2:
-    type_id = (uint)field_44 & 0xffff;
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     ctor_ret = chain_two_helper_calls_10495bc4(desc,type_id,arg_c,arg_d);
     result = (void *)ctor_ret;
     break;
   case 3:
-    *(ushort *)((int)local_base + 2) = field_3c;
-    *(ushort *)((int)local_base + 6) = field_3a;
-    type_id = (uint)field_44 & 0xffff;
+    *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     ctor_ret = chain_two_helper_calls_10495c06(desc,type_id,(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 4:
-    *(ushort *)((int)local_base + 2) = field_3c;
-    *(ushort *)((int)local_base + 6) = field_3a;
-    type_id = (uint)field_44 & 0xffff;
+    *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     ctor_ret = chain_two_helper_calls_10495c2e(desc,type_id,(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 5:
-    tmp_c = (void *)(uint)field_3c;
-    *(ushort *)((int)local_base + 2) = field_3a;
+    tmp_c = (void *)(uint)(*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 2) = (*((ushort *)&obj_fields[9] + 1));
     count = allocate_and_initialize_object(desc,arg_c,arg_d,tmp_c,*(ushort *)((int)local_base + 2));
     result = (void *)count;
     arg_c = arg_d;
@@ -142,9 +139,9 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     result = (void *)ctor_ret;
     break;
   case 8:
-    *(ushort *)((int)local_base + 2) = field_3c;
-    *(ushort *)((int)local_base + 6) = field_3a;
-    type_id = (uint)field_44 & 0xffff;
+    *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     ctor_ret = chain_two_helper_calls_10495d1a(desc);
     result = (void *)ctor_ret;
     break;
@@ -184,8 +181,8 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     tmp_c = (void *)alloc_two_word_pair_1045bc2e((uint32_t *)(pair_buf),(uint32_t)(arg_c),(uint32_t)(arg_d));
     copy_eight_bytes_1045bf68(obj_fields_plus1,tmp_c);
     free_heap_block_if_flagged_1045bc54(pair_buf,2);
-    arg_c = (void *)(uint)field_3a;
-    tmp_c = (void *)alloc_two_word_pair_1045c3dc((uint32_t *)(&pair_lo),(uint32_t)((uint)field_3c),(uint32_t)(arg_c));
+    arg_c = (void *)(uint)(*((ushort *)&obj_fields[9] + 1));
+    tmp_c = (void *)alloc_two_word_pair_1045c3dc((uint32_t *)(&pair_lo),(uint32_t)((uint)(*(ushort *)&obj_fields[9])),(uint32_t)(arg_c));
     copy_and_dispatch_two_params(obj_fields_plus1,tmp_c);
     free_heap_if_flagged_1045c402(&pair_lo,2);
     count = 0x10;
@@ -201,11 +198,11 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_b;
     break;
   case 0xf:
-    count = create_object_with_init_call_10495f06(desc,(int)field_44,arg_c,arg_d);
+    count = create_object_with_init_call_10495f06(desc,(int)(*(byte **)&obj_fields[7]),arg_c,arg_d);
     result = (void *)count;
     break;
   case 0x10:
-    type_id = (uint)field_44 & 0xffff;
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     count = create_object_with_heap_alloc(desc,type_id,arg_c,arg_d);
     result = (void *)count;
     break;
@@ -215,7 +212,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_b;
     break;
   case 0x12:
-    count = draw_string_at(desc,field_44,arg_c,arg_d);
+    count = draw_string_at(desc,(*(byte **)&obj_fields[7]),arg_c,arg_d);
     result = (void *)count;
     break;
   case 0x13:
@@ -234,11 +231,11 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_b;
     break;
   case 0x16:
-    ctor_ret = chain_two_helper_calls_10495db2(desc,(int)(field_44),(uint32_t)arg_c,(uint32_t)arg_d);
+    ctor_ret = chain_two_helper_calls_10495db2(desc,(int)((*(byte **)&obj_fields[7])),(uint32_t)arg_c,(uint32_t)arg_d);
     result = (void *)ctor_ret;
     break;
   case 0x17:
-    type_id = (uint)field_44 & 0xffff;
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     count = allocate_and_init_object_1049600e(desc,type_id,arg_c,arg_d);
     result = (void *)count;
     break;
@@ -251,7 +248,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     console_printf(&DAT_105b5158/*ROM*/,result,arg_c,arg_d);
   }
   write_field_at_offset_four_10493da0(tmp_c,obj_fields[5]);
-  if ((field_40 == 2) || (obj_fields[6] == 5)) {
+  if ((obj_fields[8] == 2) || (obj_fields[6] == 5)) {
     (((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].fn)
               ((int)((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].adj + (int)tmp_c,
                *(uint32_t *)(*desc + 4));
