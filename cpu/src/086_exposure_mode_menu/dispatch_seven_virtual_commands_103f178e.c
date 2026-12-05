@@ -26,7 +26,7 @@ void dispatch_seven_virtual_commands_103f178e(int *param_1,int param_2)
   uint8_t auStack_14 [8];
   
   puVar4 = auStack_14;
-  iVar3 = menu_item_register(*param_1);
+  iVar3 = menu_item_register(*param_1,0x19100a8);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);
   if (param_2 == 0) {
     pcVar2 = *(code **)(*(int *)(iVar3 + 0xc) + 0xf4);

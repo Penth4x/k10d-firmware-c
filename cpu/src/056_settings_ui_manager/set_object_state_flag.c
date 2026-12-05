@@ -21,16 +21,16 @@ void set_object_state_flag(cls_10595294 *param_1,int param_2)
   
   param_1->field_0x18 = param_2;
   if (param_2 == 0x10a0017) {
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x10a000f);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x10a000b);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else if ((((param_2 == 0x10a001c) || (param_2 == 0x10a0024)) || (param_2 == 0x10a002a)) ||
           ((param_2 == 0x10a0032 || (param_2 == 0x10a003a)))) {
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x10a000f);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x10a000b);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   }
   return;

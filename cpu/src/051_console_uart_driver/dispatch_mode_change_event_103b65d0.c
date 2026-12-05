@@ -67,7 +67,7 @@ LAB_103b66ae:
   case 0x2030012:
     uVar3 = 9;
     if (param_1->field_0x56 != '\0') {
-      iVar4 = menu_item_register((int)&param_1->field5_0x8);
+      iVar4 = menu_item_register((int)&param_1->field5_0x8,0x2030050);
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
     }
     set_object_and_three_substates(param_1,0);
@@ -76,7 +76,7 @@ LAB_103b66ae:
   case 0x2030013:
     set_object_and_three_substates(param_1,1);
     uVar3 = get_setting_by_mode_flag_104f0946(param_1->field_0x28);
-    iVar4 = menu_item_register((int)&param_1->field5_0x8);
+    iVar4 = menu_item_register((int)&param_1->field5_0x8,0x2030033);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
 LAB_103b6736:
     bVar1 = true;

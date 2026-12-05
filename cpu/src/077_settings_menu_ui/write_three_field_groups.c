@@ -24,26 +24,26 @@ void write_three_field_groups(int *param_1)
   int *piVar3;
   int *piVar4;
   
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c0022);
   piVar4 = param_1 + 9;
   menu_list_build((int *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c0027);
   piVar3 = param_1 + 10;
   menu_list_build((int *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c002c);
   iVar2 = (int)param_1 + 0x26;
   menu_list_build((int *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c003f);
   menu_list_build((int *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c003a);
   menu_list_build((int *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c0035);
   menu_list_build((int *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c004c);
   menu_list_build((int *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c0048);
   menu_list_build((int *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
-  uVar1 = menu_item_register(*param_1);
+  uVar1 = menu_item_register(*param_1,0x18c004a);
   menu_list_build((int *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
   return;
 }

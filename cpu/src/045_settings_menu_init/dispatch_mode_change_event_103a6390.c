@@ -326,7 +326,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     goto LAB_103a6ad8;
   case 0xd:
     send_virtual_command_0x1120065(param_1);
-    iVar5 = menu_item_register((int)&param_1->field_0x8);
+    iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000a);
     iVar6 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar6 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0xa0);
@@ -339,7 +339,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     break;
   case 0xe:
     send_virtual_command_0x1120065(param_1);
-    iVar6 = menu_item_register((int)&param_1->field_0x8);
+    iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000b);
     iVar8 = *(int *)(iVar6 + 0xc);
     sVar1 = *(short *)(iVar8 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0x9c);
@@ -354,7 +354,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     break;
   case 0xf:
     send_virtual_command_0x1120065(param_1);
-    iVar5 = menu_item_register((int)&param_1->field_0x8);
+    iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000c);
     iVar6 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar6 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0x98);
@@ -367,7 +367,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     break;
   case 0x10:
     send_virtual_command_0x1120065(param_1);
-    iVar6 = menu_item_register((int)&param_1->field_0x8);
+    iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000d);
     iVar8 = *(int *)(iVar6 + 0xc);
     sVar1 = *(short *)(iVar8 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0x94);

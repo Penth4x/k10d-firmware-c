@@ -41,14 +41,14 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
   iVar9 = *(int *)(iVar2 + 0x74);
   param_1->field_0xc = param_2;
   param_1->field_0x32 = 0xff;
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x1020037);
   if (((param_1->field_0xc & 2) == 2) || ((param_1->field_0xc & 4) == 4)) {
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,0);
   }
   else {
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,1);
   }
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x1020043);
   if ((param_1->field_0xc & 1) == 1) {
     uVar3 = get_or_init_heap_block();
     uVar4 = get_setting_by_index((int)param_1,0x48);
@@ -57,9 +57,9 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
       param_1->field_0x32 = 0;
     }
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x102000e);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x102000f);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     pvVar5 = (void *)(param_1->field_0x0);
   }
@@ -69,13 +69,13 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
       param_1->field_0x32 = 0;
     }
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,1);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x102000e);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x102000f);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     pvVar5 = (void *)(param_1->field_0x0);
   }
-  iVar2 = menu_item_register((int)pvVar5);
+  iVar2 = menu_item_register((int)pvVar5,0x1020046);
   uVar3 = get_or_init_sram_block_105342fe();
   iVar9 = (*(code *)0x10534358/*ROM*/)(uVar3,0x2c);
   uVar3 = get_or_init_sram_block_105342fe();
@@ -91,25 +91,25 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
     uVar1 = 0;
   }
   param_1->field_0x35 = uVar1;
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x102004b);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x102004c);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x1020049);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x102004a);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x102004d);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x102004e);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x102004f);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x1020050);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x1020051);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x1020052);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   check_mode_transition_validity(&param_1->field_0x0,0);
   iVar2 = get_or_create_singleton_object_1050b118();

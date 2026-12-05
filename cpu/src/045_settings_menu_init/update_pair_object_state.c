@@ -41,8 +41,8 @@ void update_pair_object_state(void *param_1)
   uint8_t auStack_10 [8];
   
   iVar3 = (int)param_1 + 8;
-  iVar4 = menu_item_register(iVar3);
-  iVar5 = menu_item_register(iVar3);
+  iVar4 = menu_item_register(iVar3,0x2080016);
+  iVar5 = menu_item_register(iVar3,0x2080017);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
             (auStack_10,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   iVar6 = 8;
@@ -86,8 +86,8 @@ void update_pair_object_state(void *param_1)
   } while (iVar8 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar5,auStack_58);
   free_heap_block_if_flagged_1045bc54(auStack_58,2);
-  iVar4 = menu_item_register(iVar3);
-  iVar5 = menu_item_register(iVar3);
+  iVar4 = menu_item_register(iVar3,0x2080019);
+  iVar5 = menu_item_register(iVar3,0x208001a);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
             (auStack_30,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   iStack_5c = -0x20;

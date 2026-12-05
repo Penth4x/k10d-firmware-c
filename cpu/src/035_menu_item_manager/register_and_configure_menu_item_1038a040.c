@@ -27,8 +27,8 @@ void register_and_configure_menu_item_1038a040(int param_1,uint32_t param_2,int 
   int iVar1;
   int iVar2;
   
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3100023);
+  iVar2 = menu_item_register(param_1,0x3100024);
   if (param_3 == 2) {
     set_object_flag_via_virtual_call(param_1,2);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);

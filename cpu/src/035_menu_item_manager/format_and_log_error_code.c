@@ -80,7 +80,7 @@ LAB_1038e3fa:
   copy_string_with_limit((char *)0x8001981c/*SDRAM*/, msg_buf, buf_len);
   buf_len = count_string_bytes(msg_buf);
   copy_string_with_limit((char *)0x8001981c/*SDRAM*/, (void *)0x10559f84/*ROM*/, 6 - buf_len);
-  menu_item = (void *)menu_item_register(menu_item_id);
+  menu_item = (void *)menu_item_register(menu_item_id,0x3130011);
   glyph_draw(menu_item, (byte *)0x8001981c/*SDRAM*/);
   {
     int vtbl_base = *(int *)((int)menu_item + 0xc);

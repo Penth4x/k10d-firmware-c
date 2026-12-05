@@ -22,9 +22,9 @@ void store_value_and_invoke_virtual_zero(cls_10595788 *param_1,int param_2)
   
   param_1->field_0x1c = param_2;
   if (param_2 == 0x1030020) {
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x1030027);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x1030028);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   }
   return;

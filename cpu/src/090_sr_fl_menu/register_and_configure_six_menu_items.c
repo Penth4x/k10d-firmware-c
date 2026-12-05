@@ -26,12 +26,12 @@ void register_and_configure_six_menu_items(void *param_1,int param_2)
   int iVar5;
   int iVar6;
   
-  iVar1 = menu_item_register((int)param_1);
-  iVar2 = menu_item_register((int)param_1);
-  iVar3 = menu_item_register((int)param_1);
-  iVar4 = menu_item_register((int)param_1);
-  iVar5 = menu_item_register((int)param_1);
-  iVar6 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,0x3160005);
+  iVar2 = menu_item_register((int)param_1,0x3160006);
+  iVar3 = menu_item_register((int)param_1,0x3160007);
+  iVar4 = menu_item_register((int)param_1,0x3160008);
+  iVar5 = menu_item_register((int)param_1,0x3160009);
+  iVar6 = menu_item_register((int)param_1,0x316000a);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);

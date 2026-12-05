@@ -28,11 +28,11 @@ void dispatch_mode_state_transition_103acf06(void *param_1)
   int iVar3;
   
   iVar3 = (int)param_1 + 8;
-  iVar2 = menu_item_register(iVar3);
+  iVar2 = menu_item_register(iVar3,0x209000c);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(iVar3);
+  iVar2 = menu_item_register(iVar3,0x2090079);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-  iVar2 = menu_item_register(iVar3);
+  iVar2 = menu_item_register(iVar3,0x2090080);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   switch(*(uint8_t *)((int)param_1 + 0x48)) {
   case 6:
@@ -104,9 +104,9 @@ joined_r0x103ad1aa:
   default:
   }
 LAB_103ad1fa:
-  iVar2 = menu_item_register(iVar3);
+  iVar2 = menu_item_register(iVar3,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-  iVar2 = menu_item_register(iVar3);
+  iVar2 = menu_item_register(iVar3,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 LAB_103acfa0:

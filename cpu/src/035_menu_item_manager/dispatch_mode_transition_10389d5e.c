@@ -26,13 +26,13 @@ void dispatch_mode_transition_10389d5e(int mode_id,int select_flag,uint32_t arg_
   int item_6;
   int item_7;
 
-  item_1 = menu_item_register(mode_id);
-  item_2 = menu_item_register(mode_id);
-  item_3 = menu_item_register(mode_id);
-  item_4 = menu_item_register(mode_id);
-  item_5 = menu_item_register(mode_id);
-  item_6 = menu_item_register(mode_id);
-  item_7 = menu_item_register(mode_id);
+  item_1 = menu_item_register(mode_id,0x3100023);
+  item_2 = menu_item_register(mode_id,0x310001d);
+  item_3 = menu_item_register(mode_id,0x310001e);
+  item_4 = menu_item_register(mode_id,0x310001f);
+  item_5 = menu_item_register(mode_id,0x3100020);
+  item_6 = menu_item_register(mode_id,0x3100021);
+  item_7 = menu_item_register(mode_id,0x3100022);
   if (select_flag == 1) {
     register_and_select_menu_items_10389e9a(mode_id,arg_a,arg_b,arg_c);
     /* Cfront vtable slot-2 dispatch: this-adjustment is a signed 16-bit offset at vtbl+0x14 */

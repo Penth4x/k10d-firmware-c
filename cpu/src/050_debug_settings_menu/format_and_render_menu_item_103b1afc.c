@@ -79,7 +79,7 @@ void format_and_render_menu_item_103b1afc(void *param_1)
   }
   format_string_to_buffer_10545140(abStack_13,pcVar4,pvVar1,puVar5);
 LAB_103b1be6:
-  pvVar1 = (void *)menu_item_register((int)param_1 + 8);
+  pvVar1 = (void *)menu_item_register((int)param_1 + 8,0x20a0074);
   glyph_draw(pvVar1,abStack_13);
   return;
 }

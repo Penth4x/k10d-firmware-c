@@ -31,15 +31,15 @@ void register_and_select_menu_items_1038936a(int param_1, uint32_t param_2, uint
   int iVar8;
   int iVar9;
   
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
-  iVar4 = menu_item_register(param_1);
-  iVar5 = menu_item_register(param_1);
-  iVar6 = menu_item_register(param_1);
-  iVar7 = menu_item_register(param_1);
-  iVar8 = menu_item_register(param_1);
-  iVar9 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3100005);
+  iVar2 = menu_item_register(param_1,0x3100006);
+  iVar3 = menu_item_register(param_1,0x3100007);
+  iVar4 = menu_item_register(param_1,0x3100008);
+  iVar5 = menu_item_register(param_1,0x3100009);
+  iVar6 = menu_item_register(param_1,0x310000a);
+  iVar7 = menu_item_register(param_1,0x310000b);
+  iVar8 = menu_item_register(param_1,0x310000c);
+  iVar9 = menu_item_register(param_1,0x310000d);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);

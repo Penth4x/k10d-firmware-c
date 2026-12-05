@@ -33,9 +33,9 @@ void register_and_select_menu_items_1038af1c(int param_1,uint param_2,uint param
   int iVar2;
   int iVar3;
   uintptr_t sp;
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x310004b);
+  iVar2 = menu_item_register(param_1,0x310004c);
+  iVar3 = menu_item_register(param_1,0x310004d);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);

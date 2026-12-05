@@ -23,8 +23,8 @@ void dispatch_mode_change_request_1038b35c(int obj_ptr, uint32_t mode_index)
   uint32_t mapped_code;
   uint8_t work_buf[16];
 
-  first_obj  = menu_item_register(obj_ptr);
-  second_obj = menu_item_register(obj_ptr);
+  first_obj  = menu_item_register(obj_ptr,0x3100049);
+  second_obj = menu_item_register(obj_ptr,0x310004a);
 
   /* vtable slot 3: prepare work_buf with this-adjusted self */
   ((vtbl_entry *)(*(int *)(first_obj + 0xc)))[3].fn(

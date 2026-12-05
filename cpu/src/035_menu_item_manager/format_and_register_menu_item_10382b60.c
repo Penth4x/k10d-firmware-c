@@ -48,7 +48,7 @@ void format_and_register_menu_item_10382b60(int menu_id, int value)
   copy_string_with_limit((char *)0x8001959c/*SDRAM*/, (void *)0x105590b0/*ROM*/, 5 - str_len);
 
   {
-    void *handle = (void *)menu_item_register(menu_id);
+    void *handle = (void *)menu_item_register(menu_id,0x3090007);
     glyph_draw(handle, (byte *)0x8001959c/*SDRAM*/);
   }
 }

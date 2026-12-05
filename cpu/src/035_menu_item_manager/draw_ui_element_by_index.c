@@ -35,8 +35,8 @@ void draw_ui_element_by_index(int item_base, int item_index)
   uint32_t dst_buf_c;
   uint8_t this_c[8];
 
-  obj_a = menu_item_register(item_base);
-  obj_b = menu_item_register(item_base);
+  obj_a = menu_item_register(item_base,0x3060027);
+  obj_b = menu_item_register(item_base,0x3060028);
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 0);
   (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 0);
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].fn)

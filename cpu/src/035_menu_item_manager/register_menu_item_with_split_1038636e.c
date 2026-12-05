@@ -36,7 +36,7 @@ void register_menu_item_with_split_1038636e(int param_1)
   uint32_t auStack_20 [6];
   
   puVar11 = auStack_60;
-  iVar6 = menu_item_register(param_1);
+  iVar6 = menu_item_register(param_1,0x30b0026);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,1);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[3].fn)
             (auStack_28,((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[3].adj + iVar6);
@@ -49,7 +49,7 @@ void register_menu_item_with_split_1038636e(int param_1)
   compute_window_split_offsets((uint32_t *)(param_1),iVar6,*(uint16_t *)(param_1 + 0x48),*(uint16_t *)(param_1 + 0x4a));
   uVar2 = *(uint *)(param_1 + 0x28);
   uVar3 = *(uint *)(param_1 + 0x2c);
-  iVar10 = menu_item_register(param_1);
+  iVar10 = menu_item_register(param_1,0x30b0027);
   uVar7 = uVar7 & 0xffff;
   uVar4 = (uint16_t)uVar9;
   if ((uVar2 & 0xffff) != 0) {
@@ -60,7 +60,7 @@ void register_menu_item_with_split_1038636e(int param_1)
     (*pcVar5)(sVar1 + iVar10,0,uVar7,uVar8 & 0xffff);
     (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,1);
   }
-  iVar10 = menu_item_register(param_1);
+  iVar10 = menu_item_register(param_1,0x30b0028);
   uVar8 = (uVar8 & 0xffff) + (uVar2 & 0xffff) & 0xffff;
   if ((uVar3 & 0xffff) != 0) {
     pcVar5 = *(code **)(*(int *)(iVar10 + 0xc) + 0xf4);
@@ -70,7 +70,7 @@ void register_menu_item_with_split_1038636e(int param_1)
     (*pcVar5)(sVar1 + iVar10,0x19,uVar7,uVar8);
     (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,1);
   }
-  iVar10 = menu_item_register(param_1);
+  iVar10 = menu_item_register(param_1,0x30b0029);
   uVar2 = iVar6 - (uVar2 + uVar3);
   if ((uVar2 & 0xffff) != 0) {
     sVar1 = *(short *)(*(int *)(iVar10 + 0xc) + 0xf0);

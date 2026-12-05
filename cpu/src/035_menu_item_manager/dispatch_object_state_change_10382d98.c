@@ -26,8 +26,8 @@ void dispatch_object_state_change_10382d98(int owner_id, int state_flag_a, int s
   int this_adj_a;
   int this_adj_b;
 
-  obj_a = menu_item_register(owner_id);
-  obj_b = menu_item_register(owner_id);
+  obj_a = menu_item_register(owner_id,0x309000b);
+  obj_b = menu_item_register(owner_id,0x309000f);
 
   if (state_flag_a == 0) {
     /* Cfront vtable dispatch: entry[1] (offset 8), 16-bit this-adjustment */

@@ -37,7 +37,7 @@ void dispatch_event_with_status(int param_1,uint8_t param_2)
   _cfg_1c.uStack_18 = *(uint32_t *)(param_1 + 0x3c);
   pvVar3 = (void *)(param_1 + 8);
   _cfg_1c.uStack_1b = param_2;
-  puVar1 = (uint32_t *)menu_item_register((int)pvVar3);
+  puVar1 = (uint32_t *)menu_item_register((int)pvVar3,0x2030005);
   request_ui_sync_code_4(pvVar3);
   dispatch_object_state_update_10491fb2((int)pvVar3,1);
   iVar2 = configure_pipeline_with_settings(*(uint32_t *)(param_1 + 0x38),&_cfg_1c.uStack_1c);

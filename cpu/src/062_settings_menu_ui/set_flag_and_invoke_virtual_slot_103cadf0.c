@@ -25,7 +25,7 @@ void set_flag_and_invoke_virtual_slot_103cadf0(cls_105958e8 *param_1,uint16_t pa
   int iVar1;
   
   param_1->field_0xc = param_2;
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x105001b);
   if (((param_1->field_0xc & 2) == 2) || ((param_1->field_0xc & 4) == 4)) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,0);
   }

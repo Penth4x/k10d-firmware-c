@@ -20,7 +20,7 @@ void register_and_set_menu_item_flag(int param_1, int param_2, uint32_t param_x2
 {
   int iVar1;
   
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x310001c);
   if (param_2 == 2) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
   }

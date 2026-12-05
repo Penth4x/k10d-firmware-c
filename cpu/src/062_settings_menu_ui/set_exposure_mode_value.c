@@ -26,20 +26,20 @@ void set_exposure_mode_value(cls_105958e8 *param_1,int param_2)
   param_1->field_0x18 = param_2;
   if ((((param_2 == 0x1050027) || (param_2 == 0x1050032)) || (param_2 == 0x1050070)) ||
      ((param_2 == 0x105007e || (param_2 == 0x105001a)))) {
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1050008);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1050009);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     return;
   }
   if (param_2 == 0x105005d) {
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1050008);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1050009);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1050032);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1050027);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     return;
   }

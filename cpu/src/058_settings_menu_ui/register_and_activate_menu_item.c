@@ -24,8 +24,8 @@ void register_and_activate_menu_item(cls_10595788 *param_1,uint16_t param_2)
   bool bVar3;
   
   param_1->field_0xc = param_2;
-  iVar1 = menu_item_register((int)param_1->field_0x0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x103001d);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x1030020);
   if ((param_1->field_0xc & 2) == 2) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,0);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,0);

@@ -58,9 +58,9 @@ void format_and_register_menu_item_103b1ed8(void *param_1,uint32_t param_2,void 
   }
   format_string_to_buffer_10545140(abStack_d,pcVar6,pvVar4,param_4);
 LAB_103b1fb4:
-  pvVar4 = (void *)menu_item_register((int)param_1 + 8);
+  pvVar4 = (void *)menu_item_register((int)param_1 + 8,0x20a0077);
   glyph_draw(pvVar4,abStack_d);
-  pvVar4 = (void *)menu_item_register((int)param_1 + 8);
+  pvVar4 = (void *)menu_item_register((int)param_1 + 8,0x20a0077);
   set_struct_fields_and_flag(pvVar4,0x60,2);
   return;
 }

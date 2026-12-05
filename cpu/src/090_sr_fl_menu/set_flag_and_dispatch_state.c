@@ -14,7 +14,7 @@ void set_flag_and_dispatch_state(cls_105983cc *param_1,uint16_t param_2)
   
   param_1->field_0xc = param_2;
   get_or_create_singleton_object_104fb12e();
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x1840015);
   iVar2 = debug_mode_wrapper();
   if (iVar2 == 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);

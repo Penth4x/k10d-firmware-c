@@ -49,9 +49,9 @@ void dispatch_event_with_timeout_103a5214(int *param_1)
   if (iVar1 == 0) {
     *(uint8_t *)((int)param_1 + 0x65) = 1;
     register_seven_menu_items(param_1);
-    iVar1 = menu_item_register((int)(param_1 + 2));
+    iVar1 = menu_item_register((int)(param_1 + 2),0x2080004);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-    iVar1 = menu_item_register((int)(param_1 + 2));
+    iVar1 = menu_item_register((int)(param_1 + 2),0x2080005);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
     *(uint8_t *)(param_1 + 0x19) = 0;
     param_1[0xd] = 60000;

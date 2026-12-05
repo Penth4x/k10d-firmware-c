@@ -29,15 +29,15 @@ void dispatch_virtual_calls_on_nine_objects(int menu_id,int dispatch_mode)
   int obj_h;
   int obj_i;
 
-  obj_a = menu_item_register(menu_id);
-  obj_b = menu_item_register(menu_id);
-  obj_c = menu_item_register(menu_id);
-  obj_d = menu_item_register(menu_id);
-  obj_e = menu_item_register(menu_id);
-  obj_f = menu_item_register(menu_id);
-  obj_g = menu_item_register(menu_id);
-  obj_h = menu_item_register(menu_id);
-  obj_i = menu_item_register(menu_id);
+  obj_a = menu_item_register(menu_id,0x3070001);
+  obj_b = menu_item_register(menu_id,0x3070003);
+  obj_c = menu_item_register(menu_id,0x3070004);
+  obj_d = menu_item_register(menu_id,0x3070005);
+  obj_e = menu_item_register(menu_id,0x3070007);
+  obj_f = menu_item_register(menu_id,0x3070017);
+  obj_g = menu_item_register(menu_id,0x3070018);
+  obj_h = menu_item_register(menu_id,0x3070019);
+  obj_i = menu_item_register(menu_id,0x307001a);
 
   /* Virtual dispatch: vtable slot 1 (offset 8), 16-bit this-adjustment */
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(

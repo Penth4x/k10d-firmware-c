@@ -33,7 +33,7 @@ void register_menu_item_with_label_1038ace0(int param_1,int param_2,void *param_
     pcVar2 = (char *)0x1055997c/*ROM*/;
   }
   format_string_to_buffer_10545140((uint8_t *)0x800197d2/*SDRAM*/,pcVar2,param_3,param_4);
-  pvVar1 = (void *)menu_item_register(param_1);
+  pvVar1 = (void *)menu_item_register(param_1,0x3100042);
   glyph_draw(pvVar1,(byte *)0x800197d2/*SDRAM*/);
   return;
 }

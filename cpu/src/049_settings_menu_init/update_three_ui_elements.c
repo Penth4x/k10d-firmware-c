@@ -37,7 +37,7 @@ void update_three_ui_elements(void *param_1)
   uStack_14 = 6;
   uVar2 = 0x22eU - ((int)(uint)uRam10568dc8 >> 1) & 0xffff;
   iVar3 = (int)param_1 + 8;
-  iVar4 = menu_item_register(iVar3);
+  iVar4 = menu_item_register(iVar3,0x20a0054);
   uVar5 = get_setting_by_mode_flag_104f2180(*(int *)((int)param_1 + 0x28));
   switch(uVar5) {
   case 0:
@@ -73,7 +73,7 @@ LAB_103b0c4e:
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
   uStack_18 = 6;
   uVar2 = 0x22eU - ((int)(uint)uRam10568dc8 >> 1) & 0xffff;
-  iVar4 = menu_item_register(iVar3);
+  iVar4 = menu_item_register(iVar3,0x20a0055);
   uVar5 = get_setting_by_mode_flag_104f21dc(*(int *)((int)param_1 + 0x28));
   switch(uVar5) {
   case 0:
@@ -109,7 +109,7 @@ LAB_103b0d30:
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
   uStack_1c = 6;
   uVar2 = 0x22eU - ((int)(uint)uRam10568dc8 >> 1) & 0xffff;
-  iVar3 = menu_item_register(iVar3);
+  iVar3 = menu_item_register(iVar3,0x20a0056);
   uVar5 = get_setting_by_mode_flag_104f2238(*(int *)((int)param_1 + 0x28));
   switch(uVar5) {
   case 0:

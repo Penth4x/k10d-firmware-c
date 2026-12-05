@@ -38,8 +38,8 @@ void dispatch_five_mode_variants(int param_1,int param_2)
   uint32_t uStack_14;
   uint8_t local_10 [8];
   
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
+  iVar2 = menu_item_register(param_1,0x3160036);
+  iVar3 = menu_item_register(param_1,0x3160037);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[3].fn)
             (&uStack_48,iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[3].adj);

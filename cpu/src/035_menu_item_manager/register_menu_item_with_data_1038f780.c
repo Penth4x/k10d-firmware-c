@@ -23,7 +23,7 @@ void register_menu_item_with_data_1038f780(cls_1055a234 *param_1,int param_2,voi
   int iVar2;
   int iVar3;
   
-  puVar1 = (uint32_t *)menu_item_register((int)param_1);
+  puVar1 = (uint32_t *)menu_item_register((int)param_1,0x317000c);
   if (param_2 == 0) {
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }

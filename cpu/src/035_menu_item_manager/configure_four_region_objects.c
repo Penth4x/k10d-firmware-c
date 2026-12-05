@@ -50,9 +50,9 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   uint8_t scratch_c [8];
 
   region_buf[0] = src_region_b;
-  handle_a = menu_item_register(register_id);
-  handle_b = menu_item_register(register_id);
-  handle_c = menu_item_register(register_id);
+  handle_a = menu_item_register(register_id,0x3090013);
+  handle_b = menu_item_register(register_id,0x3090014);
+  handle_c = menu_item_register(register_id,0x3090015);
   (((vtbl_entry*)(*(int *)(handle_a + 0xc)))[1].fn)(*(short *)(*(int *)(handle_a + 0xc) + 8) + handle_a,0);
   (((vtbl_entry*)(*(int *)(handle_b + 0xc)))[1].fn)(*(short *)(*(int *)(handle_b + 0xc) + 8) + handle_b,0);
   (((vtbl_entry*)(*(int *)(handle_c + 0xc)))[1].fn)(*(short *)(*(int *)(handle_c + 0xc) + 8) + handle_c,0);

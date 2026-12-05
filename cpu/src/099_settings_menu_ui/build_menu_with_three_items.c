@@ -33,47 +33,47 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
   iVar3 = get_or_create_singleton_object_104fb12e();
   iVar3 = *(int *)(iVar3 + 0x74);
   sStack_a = 0;
-  uVar4 = menu_item_register((int)param_1->field_0x0);
+  uVar4 = menu_item_register((int)param_1->field_0x0,0x1bf0009);
   uVar5 = get_setting_0xa0(iVar3);
   param_1->field_0x20 = (char)uVar5;
   sStack_a = (short)uVar5;
   menu_list_build((int *)(uVar4),(uint16_t *)(&sStack_a),(uint8_t)(1),(uint8_t)(0));
-  uVar4 = menu_item_register((int)param_1->field_0x0);
+  uVar4 = menu_item_register((int)param_1->field_0x0,0x1bf000f);
   iVar3 = query_object_via_temp_buffer_104f2e7a(iVar3);
   sStack_a = (short)iVar3;
   if (iVar3 < 1) {
     if (iVar3 < 0) {
       sStack_a = -sStack_a;
-      iVar3 = menu_item_register((int)param_1->field_0x0);
+      iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0018);
       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
-      iVar3 = menu_item_register((int)param_1->field_0x0);
+      iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0019);
       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     }
     else {
       sStack_a = 0;
-      iVar3 = menu_item_register((int)param_1->field_0x0);
+      iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0019);
       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-      iVar3 = menu_item_register((int)param_1->field_0x0);
+      iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0018);
       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     }
   }
   else {
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0019);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0018);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   }
   menu_list_build((int *)(uVar4),(uint16_t *)(&sStack_a),(uint8_t)(3),(uint8_t)(0));
   *(uint32_t *)&param_1->field_0x24 = 0;
   sStack_a = 0;
-  iVar3 = menu_item_register((int)param_1->field_0x0);
+  iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0017);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-  iVar3 = menu_item_register((int)param_1->field_0x0);
+  iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0016);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   sStack_a = (short)*(uint32_t *)&param_1->field_0x24;
-  uVar4 = menu_item_register((int)param_1->field_0x0);
+  uVar4 = menu_item_register((int)param_1->field_0x0,0x1bf000e);
   menu_list_build((int *)(uVar4),(uint16_t *)(&sStack_a),(uint8_t)(3),(uint8_t)(1));
-  iVar3 = menu_item_register((int)param_1->field_0x0);
+  iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0011);
   pcVar2 = *(code **)(*(int *)(iVar3 + 0xc) + 0xf4);
   sVar1 = *(short *)(*(int *)(iVar3 + 0xc) + 0xf0);
   *(uint16_t *)(puVar6 + 2) = 0x18;

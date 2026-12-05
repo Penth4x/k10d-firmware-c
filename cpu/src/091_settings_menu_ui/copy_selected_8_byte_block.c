@@ -29,10 +29,10 @@ void copy_selected_8_byte_block(uint32_t param_1,int param_2,int param_3,uint32_
   uint8_t auStack_10 [8];
   int iVar6;
   
-  piVar1 = (int *)menu_item_register(param_2);
-  piStack_14 = (int *)menu_item_register(param_2);
-  piVar2 = (int *)menu_item_register(param_2);
-  piVar3 = (int *)menu_item_register(param_2);
+  piVar1 = (int *)menu_item_register(param_2,0x319000c);
+  piStack_14 = (int *)menu_item_register(param_2,0x319000d);
+  piVar2 = (int *)menu_item_register(param_2,0x319000e);
+  piVar3 = (int *)menu_item_register(param_2,0x319000f);
   piVar4 = piVar1;
   if ((((param_3 != 0) && (piVar4 = piStack_14, param_3 != 1)) && (piVar4 = piVar2, param_3 != 2))
      && (piVar4 = piVar3, param_3 != 3)) {

@@ -21,7 +21,7 @@ void set_index_and_dispatch_event(cls_10558e74 *param_1,int param_2)
   void *pvVar1;
   
   param_1->field_0x5c = param_2;
-  pvVar1 = (void *)menu_item_register((int)param_1);
+  pvVar1 = (void *)menu_item_register((int)param_1,0x3080056);
   if (((uint8_t *)&param_1->field_0x6c)[param_2 * 9] == '\0') {
     (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8) + (int)pvVar1,0);

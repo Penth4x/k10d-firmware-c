@@ -69,13 +69,13 @@ void invoke_virtual_slot_on_object_array(int param_1)
   iVar2 = *(int *)(*(int *)(param_1 + 0xa0) + 0xc);
   (((vtbl_entry*)(iVar2))[1].fn)(*(int *)(param_1 + 0xa0) + (int)*(short *)(iVar2 + 8),0);
   iVar1 = param_1 + 8;
-  iVar2 = menu_item_register(iVar1);
+  iVar2 = menu_item_register(iVar1,0x205000a);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(iVar1);
+  iVar2 = menu_item_register(iVar1,0x205000b);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(iVar1);
+  iVar2 = menu_item_register(iVar1,0x205000c);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(iVar1);
+  iVar2 = menu_item_register(iVar1,0x205000d);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   iVar2 = *(int *)(*(int *)(param_1 + 0xa4) + 0xc);
   (((vtbl_entry*)(iVar2))[1].fn)(*(int *)(param_1 + 0xa4) + (int)*(short *)(iVar2 + 8),0);

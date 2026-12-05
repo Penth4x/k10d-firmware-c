@@ -21,12 +21,12 @@ void build_menu_item_groups(cls_105592e8 *menu_obj,int item_count)
   int sub_obj;
 
   menu_obj->field_0x30 = item_count;
-  sub_obj = menu_item_register((int)menu_obj);
+  sub_obj = menu_item_register((int)menu_obj,0x30b002c);
   menu_list_build((int *)(sub_obj),(uint16_t *)((uint8_t *)&menu_obj->field_0x34 + item_count * 2),(uint8_t)(3),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(sub_obj + 0xc)))[1].fn)(sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8),1);
-  sub_obj = menu_item_register((int)menu_obj);
+  sub_obj = menu_item_register((int)menu_obj,0x30b002d);
   (((vtbl_entry*)(*(int *)(sub_obj + 0xc)))[1].fn)(sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8),1);
-  sub_obj = menu_item_register((int)menu_obj);
+  sub_obj = menu_item_register((int)menu_obj,0x30b002e);
   menu_list_build((int *)(sub_obj),(uint16_t *)((uint16_t *)&menu_obj->field_0x3c + item_count),(uint8_t)(4),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(sub_obj + 0xc)))[1].fn)(sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8),1);
   return;

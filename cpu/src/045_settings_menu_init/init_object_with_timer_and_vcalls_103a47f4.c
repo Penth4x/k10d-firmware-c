@@ -42,7 +42,7 @@ void init_object_with_timer_and_vcalls_103a47f4(cls_10564c80 *param_1)
   param_1->field_0x62 = 0x861;
   register_seven_menu_items(param_1);
   puVar4 = &param_1->field5_0x8;
-  iVar3 = menu_item_register((int)puVar4);
+  iVar3 = menu_item_register((int)puVar4,0x2080005);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   register_menu_items_and_update_view(param_1);
   update_pair_object_state(param_1);

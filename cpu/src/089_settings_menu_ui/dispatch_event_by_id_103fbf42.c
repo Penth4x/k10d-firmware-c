@@ -35,14 +35,14 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
   if (param_2 == 0x18e006f) {
     iVar6 = setting_get(param_1->field_0x8,0xa9);
     if (iVar6 < 10) {
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x18e000a);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_18,0x128,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar6,uVar7);
       free_heap_block_if_flagged_1045bc54(auStack_18,2);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x18e000b);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_18,0x170,0x198));
@@ -51,14 +51,14 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     }
     else {
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x18e000a);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0xf8,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar6,uVar7);
       free_heap_block_if_flagged_1045bc54(auStack_10,2);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x18e000b);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x140,0x198));
@@ -70,7 +70,7 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
   }
   if (param_2 == 0x18e0011) {
     set_exposure_mode_state(param_1,param_1->field_0x22);
-    iVar6 = menu_item_register((int)param_1->field_0x0);
+    iVar6 = menu_item_register((int)param_1->field_0x0,0x18e005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
     pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
@@ -80,12 +80,12 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
     (*pcVar4)(sVar1 + iVar6,0x10,uVar2,uVar3);
     forward_two_args_to_helper_10493bf8((int *)(iVar6),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-    iVar6 = menu_item_register((int)param_1->field_0x0);
+    iVar6 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
   }
   if (param_2 == 0x18e005d) {
     set_exposure_mode_state(param_1,param_1->field_0x22);
-    iVar6 = menu_item_register((int)param_1->field_0x0);
+    iVar6 = menu_item_register((int)param_1->field_0x0,0x18e005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
     pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
@@ -95,7 +95,7 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
     (*pcVar4)(sVar1 + iVar6,0x10,uVar2,uVar3);
     forward_two_args_to_helper_10493bf8((int *)(iVar6),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-    iVar6 = menu_item_register((int)param_1->field_0x0);
+    iVar6 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
   }
   if (param_2 == 0x18e0064) {

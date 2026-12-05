@@ -30,19 +30,19 @@ void update_two_values_with_digit_count(int *param_1)
   
   uStack_a = 0;
   uVar3 = (uint)*(byte *)(param_1 + 8);
-  iVar1 = menu_item_register(*param_1);
+  iVar1 = menu_item_register(*param_1,0x1840011);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register(*param_1);
+  iVar1 = menu_item_register(*param_1,0x1840010);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   if (uVar3 == 0) {
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1840012);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1840011);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   }
   else {
     uStack_a = *(ushort *)(DAT_10598388/*ROM*/ + (uVar3 - 1) * 2);
-    uVar4 = menu_item_register(*param_1);
+    uVar4 = menu_item_register(*param_1,0x1840012);
     uVar2 = 3;
     if ((uStack_a < 100) && (9 < uStack_a)) {
       uVar2 = 2;
@@ -51,14 +51,14 @@ void update_two_values_with_digit_count(int *param_1)
       uVar2 = 1;
     }
     menu_list_build((int *)(uVar4),(uint16_t *)(&uStack_a),(uint8_t)(uVar2),(uint8_t)(1));
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1840012);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   send_mode_specific_commands(param_1,uVar3);
   if (uVar3 == 0x21) {
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1840014);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1840010);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   }
   else {
@@ -70,9 +70,9 @@ void update_two_values_with_digit_count(int *param_1)
     else if (uStack_a < 10) {
       uVar4 = 1;
     }
-    uVar2 = menu_item_register(*param_1);
+    uVar2 = menu_item_register(*param_1,0x1840014);
     menu_list_build((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(uVar4),(uint8_t)(1));
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1840014);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

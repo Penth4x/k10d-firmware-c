@@ -29,7 +29,7 @@ void register_menu_item_with_value(int *param_1,uint32_t param_2,int param_3)
   uint32_t auStack_20 [2];
   uint32_t auStack_18 [4];
   
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,(uint32_t)param_2);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[3].fn)
             (auStack_18,((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[3].adj + iVar2);
   iVar5 = *(int *)(iVar2 + 0xc);

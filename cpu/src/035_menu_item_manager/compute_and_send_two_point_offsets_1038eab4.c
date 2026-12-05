@@ -38,8 +38,8 @@ void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *menu_obj)
   uint8_t buf_d [4];
   uint32_t pair_buf [9];
   
-  iVar3 = menu_item_register((int)menu_obj);
-  reg_ret2 = menu_item_register((int)menu_obj);
+  iVar3 = menu_item_register((int)menu_obj,0x3140005);
+  reg_ret2 = menu_item_register((int)menu_obj,0x3140006);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
             (buf_a,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
   (((vtbl_entry*)(*(int *)(reg_ret2 + 0xc)))[5].fn)

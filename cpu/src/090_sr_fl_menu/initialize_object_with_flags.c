@@ -55,11 +55,11 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   param_1->field_0x56 = (char)uVar2;
   set_mode_index_and_dispatch_10407a52(param_1,(uint)(byte)param_1->field_0x57);
   set_mode_index_and_dispatch_10407c62(param_1,(uint)(byte)param_1->field_0x58);
-  iVar1 = menu_item_register((int)puVar6);
+  iVar1 = menu_item_register((int)puVar6,0x2070002);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = check_mode_byte_is_special(param_1);
   if (iVar1 != 0) {
-    iVar1 = menu_item_register((int)puVar6);
+    iVar1 = menu_item_register((int)puVar6,0x2070002);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     uVar2 = get_setting_by_mode_flag_104f0946(param_1->field_0x28);
     param_1->field_0x5a = (char)uVar2;
@@ -70,28 +70,28 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
     *(byte *)&param_1->field_0x5c = (byte)uVar2;
     pbVar4 = (byte *)select_and_copy_rodata_entry(param_1->field_0x28,uVar2,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     if (param_1->field_0x5b == 0x58) {
-      iVar1 = menu_item_register((int)puVar6);
+      iVar1 = menu_item_register((int)puVar6,0x207002a);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-      iVar1 = menu_item_register((int)puVar6);
+      iVar1 = menu_item_register((int)puVar6,0x2070029);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
     }
     else {
-      iVar1 = menu_item_register((int)puVar6);
+      iVar1 = menu_item_register((int)puVar6,0x207002a);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-      pvVar5 = (void *)menu_item_register((int)puVar6);
+      pvVar5 = (void *)menu_item_register((int)puVar6,0x2070029);
       glyph_draw(pvVar5,pbVar4);
-      iVar1 = menu_item_register((int)puVar6);
+      iVar1 = menu_item_register((int)puVar6,0x2070029);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }
   }
   configure_menu_items_by_mode(param_1);
   update_viewfinder_overlay(param_1);
   if (((param_2 & 2) == 0) || ((param_2 & 8) == 0)) {
-    iVar1 = menu_item_register((int)puVar6);
+    iVar1 = menu_item_register((int)puVar6,0x2070005);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   }
   else {
-    iVar1 = menu_item_register((int)puVar6);
+    iVar1 = menu_item_register((int)puVar6,0x2070005);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   iVar1 = *(int *)(param_1->field_0x2c);

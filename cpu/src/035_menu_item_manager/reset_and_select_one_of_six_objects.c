@@ -26,12 +26,12 @@ void reset_and_select_one_of_six_objects(int param_1,uint32_t param_2)
   int iVar5;
   int iVar6;
   
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
-  iVar4 = menu_item_register(param_1);
-  iVar5 = menu_item_register(param_1);
-  iVar6 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x30f0001);
+  iVar2 = menu_item_register(param_1,0x30f0002);
+  iVar3 = menu_item_register(param_1,0x30f0003);
+  iVar4 = menu_item_register(param_1,0x30f0004);
+  iVar5 = menu_item_register(param_1,0x30f0005);
+  iVar6 = menu_item_register(param_1,0x30f0006);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);

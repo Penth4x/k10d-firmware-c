@@ -22,7 +22,7 @@ void dispatch_mode_state_transition_103a9b0a(void *param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = menu_item_register((int)param_1 + 8);
+  iVar1 = menu_item_register((int)param_1 + 8,0x2000001);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   if (param_2 == 0) {
     uVar2 = query_object_property_via_temp_104f15c4(*(uint32_t *)((int)param_1 + 0x28));
@@ -110,7 +110,7 @@ switchD_103a9bfc_caseD_0:
       break;
     }
   }
-  iVar1 = menu_item_register((int)param_1 + 8);
+  iVar1 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   return;
 }

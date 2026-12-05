@@ -29,7 +29,7 @@ void compute_exposure_timing_params(int param_1)
   uint32_t auStack_18 [2];
   uint32_t auStack_10 [2];
   
-  iVar4 = menu_item_register(param_1 + 8);
+  iVar4 = menu_item_register(param_1 + 8,0x2010025);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
   uVar3 = (uint)*(byte *)(param_1 + 0x42);
   if (((uVar3 == 0) || (*(char *)(param_1 + 0x41) == '\x01')) ||

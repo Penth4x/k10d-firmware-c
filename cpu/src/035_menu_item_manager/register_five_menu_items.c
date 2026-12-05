@@ -25,11 +25,11 @@ void register_five_menu_items(cls_10559e7c *param_1,int param_2)
   int iVar4;
   int iVar5;
   
-  iVar1 = menu_item_register((int)param_1);
-  iVar2 = menu_item_register((int)param_1);
-  iVar3 = menu_item_register((int)param_1);
-  iVar4 = menu_item_register((int)param_1);
-  iVar5 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,0x3130001);
+  iVar2 = menu_item_register((int)param_1,0x3130013);
+  iVar3 = menu_item_register((int)param_1,0x3130014);
+  iVar4 = menu_item_register((int)param_1,0x3130015);
+  iVar5 = menu_item_register((int)param_1,0x3130016);
   if (param_2 == 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,0);

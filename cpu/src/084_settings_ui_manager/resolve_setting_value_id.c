@@ -25,10 +25,10 @@ uint32_t resolve_setting_value_id(cls_105977ac *param_1,int param_2)
   uintptr_t sp;
   uint32_t auStack_20 [6];
   
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x187000b);
   uVar3 = 0x187000f;
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x187000c);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   if (param_2 == 0x187001c) {
     auStack_20[0] = 0x1870012;

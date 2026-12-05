@@ -46,74 +46,74 @@ void dispatch_mode_state_update_103b4092(void *param_1)
     *(uint32_t *)((int)param_1 + 0x40) = 3;
   }
   iVar4 = (int)param_1 + 8;
-  iVar2 = menu_item_register(iVar4);
+  iVar2 = menu_item_register(iVar4,0x2040002);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(iVar4);
+  iVar2 = menu_item_register(iVar4,0x2040004);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(iVar4);
+  iVar2 = menu_item_register(iVar4,0x2040003);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(iVar4);
+  iVar2 = menu_item_register(iVar4,0x2040005);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   iVar2 = get_setting_by_mode_flag_104f147e(*(uint32_t *)((int)param_1 + 0x28),0);
   bVar5 = iVar2 != 5;
   iVar2 = *(int *)((int)param_1 + 0x40);
   if (iVar2 == 0) {
-    iVar2 = menu_item_register(iVar4);
+    iVar2 = menu_item_register(iVar4,0x2040002);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     uVar3 = query_object_byte_property_104f1ab6(*(int *)((int)param_1 + 0x28));
     if (uVar3 == 10) {
-      iVar2 = menu_item_register(iVar4);
+      iVar2 = menu_item_register(iVar4,0x204000d);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
-      iVar2 = menu_item_register(iVar4);
+      iVar2 = menu_item_register(iVar4,0x204000c);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
     }
     else {
-      iVar2 = menu_item_register(iVar4);
+      iVar2 = menu_item_register(iVar4,0x204000d);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,bVar5);
-      iVar2 = menu_item_register(iVar4);
+      iVar2 = menu_item_register(iVar4,0x204000c);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,1);
     }
   }
   else if (iVar2 == 1) {
-    iVar2 = menu_item_register(iVar4);
+    iVar2 = menu_item_register(iVar4,0x2040004);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   }
   else if (iVar2 == 2) {
-    iVar2 = menu_item_register(iVar4);
+    iVar2 = menu_item_register(iVar4,0x2040003);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     uVar3 = query_object_byte_property_104f1ab6(*(int *)((int)param_1 + 0x28));
     if ((uVar3 == 0xb) || (uVar3 = query_object_byte_property_104f1ab6(*(int *)((int)param_1 + 0x28)), uVar3 == 0xc)) {
-      iVar2 = menu_item_register(iVar4);
+      iVar2 = menu_item_register(iVar4,0x2040011);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
-      iVar2 = menu_item_register(iVar4);
+      iVar2 = menu_item_register(iVar4,0x2040010);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
     }
     else {
-      iVar2 = menu_item_register((int)param_1 + 8);
+      iVar2 = menu_item_register((int)param_1 + 8,0x2040011);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,bVar5);
-      iVar2 = menu_item_register((int)param_1 + 8);
+      iVar2 = menu_item_register((int)param_1 + 8,0x2040010);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,1);
     }
   }
   else if (iVar2 == 3) {
-    iVar2 = menu_item_register(iVar4);
+    iVar2 = menu_item_register(iVar4,0x2040005);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     uVar3 = query_object_byte_property_104f1ab6(*(int *)((int)param_1 + 0x28));
     if (uVar3 == 0x11) {
-      iVar2 = menu_item_register((int)param_1 + 8);
+      iVar2 = menu_item_register((int)param_1 + 8,0x2040014);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
     }
     else {
-      iVar2 = menu_item_register((int)param_1 + 8);
+      iVar2 = menu_item_register((int)param_1 + 8,0x2040014);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)
                 (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,bVar5);
     }

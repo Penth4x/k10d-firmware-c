@@ -20,21 +20,21 @@ void register_eight_menu_items_1038faee(int param_1)
 {
   int iVar1;
   
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x317000d);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x317000e);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x317000f);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3170010);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3170011);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3170012);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3170013);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3170014);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   *(uint32_t *)(param_1 + 0x28) = 3;
   return;

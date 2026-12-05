@@ -30,7 +30,7 @@ void register_menu_item_and_update_10382a9c(cls_10558fd4 *param_1,int param_2,vo
     *(uint32_t *)(iVar3 + -0x7ffe6a78) = *(uint32_t *)(iVar2 + (int)param_3);
     iVar3 = iVar2;
   } while (iVar2 != 0);
-  puVar1 = (uint32_t *)menu_item_register((int)param_1);
+  puVar1 = (uint32_t *)menu_item_register((int)param_1,0x3090001);
   if (param_2 == 0) {
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }

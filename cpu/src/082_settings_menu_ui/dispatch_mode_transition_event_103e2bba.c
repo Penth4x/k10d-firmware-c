@@ -29,10 +29,10 @@ uint32_t dispatch_mode_transition_event_103e2bba(cls_10596dc4 *param_1,int param
   uintptr_t sp;
   uint32_t auStack_34 [11];
   
-  iVar3 = menu_item_register((int)param_1->field_0x0);
+  iVar3 = menu_item_register((int)param_1->field_0x0,0x181000b);
   uVar5 = 0x181000f;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-  iVar3 = menu_item_register((int)param_1->field_0x0);
+  iVar3 = menu_item_register((int)param_1->field_0x0,0x181000c);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   if (param_2 == 0x181002c) {
     param_1->field_0x26 = 0;

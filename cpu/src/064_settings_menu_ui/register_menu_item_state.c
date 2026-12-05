@@ -22,17 +22,17 @@ void register_menu_item_state(cls_105959b0 *param_1,uint16_t param_2)
   
   iVar1 = get_or_create_singleton_object_1050b118();
   *(void ***)(iVar1 + 0x58) = &param_1->field_0x14;
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x1060016);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj,0);
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x1060013);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj,0);
   param_1->field_0xc = param_2;
   iVar1 = get_or_create_singleton_object_1050b118();
   iVar1 = get_field_at_offset_0x28(iVar1);
   if (iVar1 == 0) {
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x1060016);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj,1);
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x1060013);
     if (((param_1->field_0xc & 2) != 2) || ((param_1->field_0xc & 4) != 4)) {
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)
                 (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);

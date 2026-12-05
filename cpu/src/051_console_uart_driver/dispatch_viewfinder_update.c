@@ -35,19 +35,19 @@ void dispatch_viewfinder_update(int param_1,uint param_2)
   read_setting_by_index(*(int *)(param_1 + 0x28),param_2);
   iVar2 = get_setting_by_index_and_mode(*(int *)(param_1 + 0x28),param_2);
   iVar7 = param_1 + 8;
-  iVar3 = menu_item_register(iVar7);
-  iVar4 = menu_item_register(iVar7);
+  iVar3 = menu_item_register(iVar7,0x2030056);
+  iVar4 = menu_item_register(iVar7,0x2030057);
   if ((param_2 == 0) && (iVar5 = check_setting_0xbb_is_one(*(uint32_t *)(param_1 + 0x28)), iVar5 == 0)) {
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);
-    iVar2 = menu_item_register(iVar7);
+    iVar2 = menu_item_register(iVar7,0x2030046);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
-    iVar2 = menu_item_register(iVar7);
+    iVar2 = menu_item_register(iVar7,0x2030055);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   }
   else {
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-    iVar7 = menu_item_register(iVar7);
+    iVar7 = menu_item_register(iVar7,0x2030055);
     (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
     iVar7 = *(int *)(iVar3 + 0xc);
     sVar1 = *(short *)(iVar7 + 0x10);

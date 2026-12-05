@@ -26,8 +26,8 @@ void register_and_dispatch_menu_mode_1038b278(int param_1,uint32_t param_2)
   uintptr_t sp;
   uint8_t auStack_18 [16];
   
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3100047);
+  iVar2 = menu_item_register(param_1,0x3100048);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[3].fn)
             (auStack_18,((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[3].adj + iVar1);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);

@@ -64,7 +64,7 @@ void log_buffer_allocation_result(int param_1,uint param_2,void *param_3)
   copy_string_with_limit((char *)0x80019823/*SDRAM*/,acStack_19,iVar1);
   iVar1 = count_string_bytes(acStack_19);
   copy_string_with_limit((char *)0x80019823/*SDRAM*/,(void *)0x10559fb8/*ROM*/,4 - iVar1);
-  pvVar2 = (void *)menu_item_register(param_1);
+  pvVar2 = (void *)menu_item_register(param_1,0x3130012);
   glyph_draw(pvVar2,(byte *)0x80019823/*SDRAM*/);
   (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
             ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8),1);

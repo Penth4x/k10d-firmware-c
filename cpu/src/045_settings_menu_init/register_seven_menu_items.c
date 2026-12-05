@@ -22,19 +22,19 @@ void register_seven_menu_items(void *param_1)
   int iVar2;
   
   iVar2 = (int)param_1 + 8;
-  iVar1 = menu_item_register(iVar2);
+  iVar1 = menu_item_register(iVar2,0x2080002);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(iVar2);
+  iVar1 = menu_item_register(iVar2,0x2080003);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(iVar2);
+  iVar1 = menu_item_register(iVar2,0x2080004);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(iVar2);
+  iVar1 = menu_item_register(iVar2,0x2080012);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(iVar2);
+  iVar1 = menu_item_register(iVar2,0x2080013);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(iVar2);
+  iVar1 = menu_item_register(iVar2,0x2080016);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(iVar2);
+  iVar1 = menu_item_register(iVar2,0x2080017);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   return;
 }

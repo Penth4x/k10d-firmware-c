@@ -37,8 +37,8 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   uint8_t buf_d[4];
   uint32_t pair_buf[9];
 
-  obj_a = menu_item_register((int)menu_ctx);
-  obj_b = menu_item_register((int)menu_ctx);
+  obj_a = menu_item_register((int)menu_ctx,0x3020108);
+  obj_b = menu_item_register((int)menu_ctx,0x3020109);
 
   /* vtbl[5] on obj_a: fill buf_a with this-adjusted self */
   vtbl_a = *(int *)(obj_a + 0xc);

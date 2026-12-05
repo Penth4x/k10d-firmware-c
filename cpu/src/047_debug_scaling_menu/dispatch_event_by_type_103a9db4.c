@@ -28,7 +28,7 @@ void dispatch_event_by_type_103a9db4(void *param_1,uint32_t param_2)
   int iVar6;
   
   iVar6 = (int)param_1 + 8;
-  iVar2 = menu_item_register(iVar6);
+  iVar2 = menu_item_register(iVar6,0x2000004);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   if (*(char *)((int)param_1 + 0x40) == '\f') {
     uVar4 = *(uint32_t *)((int)param_1 + 0x28);
@@ -48,19 +48,19 @@ void dispatch_event_by_type_103a9db4(void *param_1,uint32_t param_2)
   }
   else {
     if (cVar1 == '\x16') {
-      iVar2 = menu_item_register(iVar6);
+      iVar2 = menu_item_register(iVar6,0x2000007);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
       goto LAB_103a9eac;
     }
     if (iVar2 == 0) {
-      iVar2 = menu_item_register((int)param_1 + 8);
+      iVar2 = menu_item_register((int)param_1 + 8,0x2000007);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
       goto LAB_103a9eac;
     }
   }
   render_exposure_value_digits_103a9ed6((int)param_1,iVar2);
 LAB_103a9eac:
-  iVar2 = menu_item_register(iVar6);
+  iVar2 = menu_item_register(iVar6,0x2000006);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

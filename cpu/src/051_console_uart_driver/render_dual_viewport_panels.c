@@ -37,8 +37,8 @@ void render_dual_viewport_panels(void *param_1)
   uint8_t auStack_10 [8];
   
   iVar3 = (int)param_1 + 8;
-  iVar4 = menu_item_register(iVar3);
-  iVar5 = menu_item_register(iVar3);
+  iVar4 = menu_item_register(iVar3,0x2030058);
+  iVar5 = menu_item_register(iVar3,0x203005a);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
             (auStack_10,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   iVar6 = 8;
@@ -82,8 +82,8 @@ void render_dual_viewport_panels(void *param_1)
   } while (iVar7 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar5,auStack_58);
   free_heap_block_if_flagged_1045bc54(auStack_58,2);
-  iVar4 = menu_item_register(iVar3);
-  iVar5 = menu_item_register(iVar3);
+  iVar4 = menu_item_register(iVar3,0x2030059);
+  iVar5 = menu_item_register(iVar3,0x203005b);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
             (auStack_54 + 9,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].fn)

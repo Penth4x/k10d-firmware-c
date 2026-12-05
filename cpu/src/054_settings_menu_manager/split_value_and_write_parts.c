@@ -36,25 +36,25 @@ void split_value_and_write_parts(int *param_1,uint8_t param_2,uint32_t param_3)
     do {
       iVar1 = iVar1 + -1;
     } while (-1 < iVar1);
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else if (auStack_c[0] == 0) {
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1010082);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-    uVar2 = menu_item_register(*param_1);
+    uVar2 = menu_item_register(*param_1,0x1010082);
     menu_list_build((int *)(uVar2),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(1));
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1010083);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else {
-    uVar2 = menu_item_register(*param_1);
+    uVar2 = menu_item_register(*param_1,0x1010083);
     menu_list_build((int *)(uVar2),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1010082);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-    uVar2 = menu_item_register(*param_1);
+    uVar2 = menu_item_register(*param_1,0x1010083);
     menu_list_build((int *)(uVar2),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(0));
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1010083);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

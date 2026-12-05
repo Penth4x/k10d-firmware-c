@@ -32,7 +32,7 @@ void render_menu_item_labels(void *param_1)
   
   iVar1 = get_setting_by_mode_flag_104f07f4(*(int *)((int)param_1 + 0x28));
   iVar8 = (int)param_1 + 8;
-  iVar2 = menu_item_register(iVar8);
+  iVar2 = menu_item_register(iVar8,0x20a000e);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   switch(iVar1) {
   case 0:
@@ -62,12 +62,12 @@ void render_menu_item_labels(void *param_1)
   case 0xe:
     iVar1 = get_setting_by_mode_index_104f0e20(*(int *)((int)param_1 + 0x28),iVar1);
     if (iVar1 != 0x58) {
-      pvVar6 = (void *)menu_item_register(iVar8);
+      pvVar6 = (void *)menu_item_register(iVar8,0x20a004a);
       pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
       glyph_draw(pvVar6,pbVar3);
     }
   }
-  iVar1 = menu_item_register(iVar8);
+  iVar1 = menu_item_register(iVar8,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   iVar1 = *(int *)((int)param_1 + 0x28);
   uVar4 = get_setting_by_mode_flag_104f07f4(iVar1);
@@ -75,8 +75,8 @@ void render_menu_item_labels(void *param_1)
   iVar1 = *(int *)((int)param_1 + 0x28);
   uVar4 = get_setting_by_mode_flag_104f07f4(iVar1);
   uVar5 = get_setting_by_index_and_mode(iVar1,uVar4);
-  pvVar6 = (void *)menu_item_register(iVar8);
-  pvVar7 = (void *)menu_item_register(iVar8);
+  pvVar6 = (void *)menu_item_register(iVar8,0x20a004c);
+  pvVar7 = (void *)menu_item_register(iVar8,0x20a004d);
   switch(extraout_r4) {
   case 0:
     pbVar3 = &DAT_10565dc0/*ROM*/;

@@ -24,9 +24,9 @@ uint32_t dispatch_virtual_method_on_flag_clear(cls_105959b0 *param_1,int param_2
   int iVar1;
   
   if ((param_1->field_0x27 != '\0') && (param_2 == 0x1160002)) {
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x1060016);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj,1);
-    iVar1 = menu_item_register((int)param_1->field_0x0);
+    iVar1 = menu_item_register((int)param_1->field_0x0,0x1060013);
     if (((param_1->field_0xc & 2) != 2) || ((param_1->field_0xc & 4) != 4)) {
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)
                 (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);

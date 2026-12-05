@@ -26,10 +26,10 @@ void set_mode_index_and_dispatch_10407c62(void *param_1,uint32_t param_2)
   int iVar5;
   
   iVar5 = (int)param_1 + 8;
-  iVar2 = menu_item_register(iVar5);
+  iVar2 = menu_item_register(iVar5,0x2070004);
   bVar1 = false;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  pvVar3 = (void *)menu_item_register(iVar5);
+  pvVar3 = (void *)menu_item_register(iVar5,0x2070027);
   switch(param_2) {
   case 0:
     pbVar4 = &DAT_105993c8/*ROM*/;
@@ -62,7 +62,7 @@ void set_mode_index_and_dispatch_10407c62(void *param_1,uint32_t param_2)
   case 7:
     *(uint8_t *)((int)param_1 + 0x58) = 7;
     glyph_draw(pvVar3,&DAT_105993e4/*ROM*/);
-    iVar2 = menu_item_register(iVar5);
+    iVar2 = menu_item_register(iVar5,0x2070028);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     goto LAB_10407dd0;
   case 8:
@@ -104,14 +104,14 @@ void set_mode_index_and_dispatch_10407c62(void *param_1,uint32_t param_2)
   }
   glyph_draw(pvVar3,pbVar4);
 LAB_10407dd0:
-  iVar2 = menu_item_register(iVar5);
+  iVar2 = menu_item_register(iVar5,0x2070027);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   if (*(char *)((int)param_1 + 0x58) != '\x0e') {
-    iVar2 = menu_item_register(iVar5);
+    iVar2 = menu_item_register(iVar5,0x2070025);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   }
   if (*(char *)((int)param_1 + 0x58) != '\0') {
-    iVar2 = menu_item_register(iVar5);
+    iVar2 = menu_item_register(iVar5,0x2070026);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   }
   if (!bVar1) {

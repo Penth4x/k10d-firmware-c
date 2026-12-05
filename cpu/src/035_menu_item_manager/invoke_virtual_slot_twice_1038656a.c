@@ -19,9 +19,9 @@ void invoke_virtual_slot_twice_1038656a(int param_1)
 {
   int iVar1;
   
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x30b002a);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x30b002b);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   return;
 }

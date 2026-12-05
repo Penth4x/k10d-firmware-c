@@ -46,14 +46,14 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     auStack_c[1] = 0;
     iVar2 = setting_get(param_1->field_0x8,0xa9);
     if (iVar2 < 10) {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1910006);
       iVar8 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar4 = (uint32_t)(alloc_two_word_pair_1045bc2e(auStack_1c,0x1e8,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar2,uVar4);
       free_heap_block_if_flagged_1045bc54(auStack_1c,2);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1910007);
       iVar8 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar4 = (uint32_t)(alloc_two_word_pair_1045bc2e(auStack_1c,0x230,0x198));
@@ -62,14 +62,14 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
     else {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1910006);
       iVar8 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar4 = (uint32_t)(alloc_two_word_pair_1045bc2e(auStack_14,0x1b8,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar2,uVar4);
       free_heap_block_if_flagged_1045bc54(auStack_14,2);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1910007);
       iVar8 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
       uVar4 = (uint32_t)(alloc_two_word_pair_1045bc2e(auStack_14,0x200,0x198));
@@ -79,11 +79,11 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     }
     iVar2 = 2;
     do {
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       iVar2 = iVar2 + -1;
     } while (-1 < iVar2);
@@ -93,48 +93,48 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     do {
       iVar2 = iVar2 + -1;
     } while (-1 < iVar2);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     uVar4 = setting_get(param_1->field_0x8,0xb2);
     uVar5 = get_setting_by_index((int)param_1,0x4c);
     iVar2 = lookup_two_byte_table_entry_1045a89c(uVar3,uVar4,uVar5);
     if (iVar2 < 0) {
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,0x1910017);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,0x1910016);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       auStack_c[0] = -(ushort)iVar2;
     }
     else if (iVar2 < 1) {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1910016);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1910017);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     }
     else {
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,0x1910017);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,0x1910016);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       auStack_c[0] = (ushort)iVar2;
     }
     auStack_c[1] = auStack_c[0] / 10;
-    uVar4 = menu_item_register((int)param_1->field_0x0);
+    uVar4 = menu_item_register((int)param_1->field_0x0,0x1910013);
     menu_list_build((int *)(uVar4),(uint16_t *)(&auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1910013);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     auStack_c[1] = auStack_c[0] % 10;
-    uVar4 = menu_item_register((int)param_1->field_0x0);
+    uVar4 = menu_item_register((int)param_1->field_0x0,0x1910014);
     menu_list_build((int *)(uVar4),(uint16_t *)(&auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1910014);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     iStack_f4 = 2;
     do {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
       iStack_f4 = iStack_f4 + -1;
     } while (-1 < iStack_f4);
@@ -143,39 +143,39 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     do {
       iVar2 = iVar2 + -1;
     } while (-1 < iVar2);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     iVar2 = 1;
     do {
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      iVar8 = menu_item_register((int)param_1->field_0x0);
+      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       iVar2 = iVar2 + -1;
     } while (-1 < iVar2);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     get_setting_by_index((int)param_1,0x14);
     iVar2 = 1;
     do {
       iVar2 = iVar2 + -1;
     } while (-1 < iVar2);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     register_menu_items_with_settings(param_1);
     iStack_fc = 3;
     do {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
       iStack_fc = iStack_fc + -1;
     } while (-1 < iStack_fc);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     iVar2 = setting_get(param_1->field_0x8,0xb2);
     if (iVar2 == 0) {
@@ -184,7 +184,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
       do {
         iVar2 = iVar2 + -1;
       } while (-1 < iVar2);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
     else if (iVar2 == 1) {
@@ -193,14 +193,14 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
       do {
         iVar2 = iVar2 + -1;
       } while (-1 < iVar2);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
     uVar4 = get_setting_by_index((int)param_1,0x50);
     auStack_c[0] = (ushort)uVar4;
-    uVar5 = menu_item_register((int)param_1->field_0x0);
+    uVar5 = menu_item_register((int)param_1->field_0x0,0x191004a);
     menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x191004a);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     iVar2 = setting_get(param_1->field_0x8,0xb2);
     if (iVar2 == 1) {
@@ -214,14 +214,14 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     iVar2 = map_index_to_offset_1045a954(uVar3,uVar4,uVar5);
     uVar7 = (ushort)(iVar2 / 10);
     auStack_c[0] = uVar7;
-    uVar3 = menu_item_register((int)param_1->field_0x0);
+    uVar3 = menu_item_register((int)param_1->field_0x0,0x1910048);
     menu_list_build((int *)(uVar3),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
-    iVar8 = menu_item_register((int)param_1->field_0x0);
+    iVar8 = menu_item_register((int)param_1->field_0x0,0x1910048);
     (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
     auStack_c[0] = (short)iVar2 + uVar7 * -10;
-    uVar3 = menu_item_register((int)param_1->field_0x0);
+    uVar3 = menu_item_register((int)param_1->field_0x0,0x1910049);
     menu_list_build((int *)(uVar3),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1910049);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     build_menu_items_for_mode_103efe12(param_1);
     iVar2 = get_setting_by_index((int)param_1,8);
@@ -239,50 +239,50 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     map_byte_to_index_and_call_103f1a02(param_1,uVar6);
     iVar2 = get_setting_by_index((int)param_1,0x47);
     if (iVar2 == 0) {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x191009d);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x191009e);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     }
     else {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x191009b);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x191009c);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     }
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     get_setting_by_index((int)param_1,5);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x19100a1);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     get_setting_by_index((int)param_1,6);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x19100a4);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     get_setting_by_index((int)param_1,7);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x19100a6);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     get_setting_by_index((int)param_1,8);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     iVar2 = get_setting_by_index((int)param_1,8);
     if (iVar2 == 0) {

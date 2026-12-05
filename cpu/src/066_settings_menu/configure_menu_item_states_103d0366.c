@@ -28,10 +28,10 @@ uint32_t configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
   
   iVar1 = get_or_init_singleton_104aa272();
   uVar6 = *(uint32_t *)(iVar1 + 8);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x192000b);
   uVar5 = 0x192000f;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register((int)param_1->field_0x0);
+  iVar2 = menu_item_register((int)param_1->field_0x0,0x192000c);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   if (param_2 == 0x192001a) {
     auStack_3c[0] = 0x1920012;
@@ -39,21 +39,21 @@ uint32_t configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
     auStack_3c[2] = 0x1920016;
     uVar3 = setting_get(param_1->field_0x8,0x9d);
     if (uVar3 == 0) {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1920025);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1920024);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
     else if (uVar3 == 1) {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1920025);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1920024);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
     else if (uVar3 == 2) {
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1920025);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-      iVar2 = menu_item_register((int)param_1->field_0x0);
+      iVar2 = menu_item_register((int)param_1->field_0x0,0x1920024);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     }
     iVar2 = 0xff;
@@ -67,13 +67,13 @@ uint32_t configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
       iVar2 = 2;
     }
     uVar5 = auStack_3c[iVar2];
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x192001e);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x192001d);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x192001c);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x192001b);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     auStack_3c[3] = 0x192001e;
     auStack_3c[4] = 0x192001e;
@@ -82,15 +82,15 @@ uint32_t configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
     auStack_3c[7] = 0x192001b;
     pvVar4 = (void *)(param_1->field_0x0);
     query_class_property_value(uVar6);
-    iVar2 = menu_item_register((int)pvVar4);
+    iVar2 = menu_item_register((int)pvVar4,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1920022);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1920021);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1920020);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x192001f);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     auStack_3c[8] = 0x1920022;
     auStack_3c[9] = 0x1920022;
@@ -99,7 +99,7 @@ uint32_t configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
     auStack_3c[0xc] = 0x192001f;
     pvVar4 = (void *)(param_1->field_0x0);
     query_class_state_value_104aa7c2(*(uint32_t *)(iVar1 + 8));
-    iVar1 = menu_item_register((int)pvVar4);
+    iVar1 = menu_item_register((int)pvVar4,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return uVar5;

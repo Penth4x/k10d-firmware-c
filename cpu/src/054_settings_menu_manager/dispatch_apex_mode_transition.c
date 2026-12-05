@@ -71,14 +71,14 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
     else {
       uVar6 = 0x1020011;
     }
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1020008);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
-    iVar3 = menu_item_register((int)param_1->field_0x0);
+    iVar3 = menu_item_register((int)param_1->field_0x0,0x1020009);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   }
-  iVar3 = menu_item_register((int)param_1->field_0x0);
+  iVar3 = menu_item_register((int)param_1->field_0x0,0x1020022);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-  iVar3 = menu_item_register((int)param_1->field_0x0);
+  iVar3 = menu_item_register((int)param_1->field_0x0,0x1020023);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   if (param_2 == 0x1020020) {
     iVar3 = get_setting_by_index((int)param_1,0x47);
@@ -144,7 +144,7 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
             iVar3 = 4;
           }
           uVar6 = auStack_40[iVar3];
-          iVar3 = menu_item_register((int)param_1->field_0x0);
+          iVar3 = menu_item_register((int)param_1->field_0x0,0x102002f);
           if (param_1->field_0x32 == '\0') {
             (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[14].fn)
                       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[14].adj + iVar3,0);
@@ -184,7 +184,7 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
           uVar4 = uVar4 + 3;
         } while (-1 < iVar3);
         uVar6 = auStack_40[uVar2 + 5];
-        iVar3 = menu_item_register((int)param_1->field_0x0);
+        iVar3 = menu_item_register((int)param_1->field_0x0,0x1020037);
         if (((param_1->field_0x32 != '\0') && ((param_1->field_0xc & 2) != 2)) &&
            ((param_1->field_0xc & 4) != 4)) {
           (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[14].fn)

@@ -34,8 +34,8 @@ void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_
   uint8_t uStack_9;
   
   uVar4 = param_4;
-  iVar1 = menu_item_register(param_1);
-  pvVar2 = (void *)menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x310003a);
+  pvVar2 = (void *)menu_item_register(param_1,0x310003b);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8) + (int)pvVar2,0);

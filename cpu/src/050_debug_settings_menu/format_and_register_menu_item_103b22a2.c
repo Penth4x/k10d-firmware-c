@@ -39,7 +39,7 @@ void format_and_register_menu_item_103b22a2(void *param_1,uint32_t param_2,uint 
   abStack_f[5] = 0x20;
   abStack_f[6] = 0;
   iVar1 = (int)param_1 + 8;
-  iVar3 = menu_item_register(iVar1);
+  iVar3 = menu_item_register(iVar1,0x20a0012);
   bVar10 = false;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   if (uVar2 < 0xf41dd) {
@@ -107,14 +107,14 @@ code_r0x103b244e:
   bVar10 = true;
 LAB_103b2516:
   if (bVar10) {
-    pvVar6 = (void *)menu_item_register(iVar1);
+    pvVar6 = (void *)menu_item_register(iVar1,0x20a0080);
     glyph_draw(pvVar6,abStack_f);
     (((vtbl_entry*)(*(int *)((int)pvVar6 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar6 + 0xc) + 8) + (int)pvVar6,1);
     set_struct_fields_and_flag(pvVar6,0x90,2);
   }
   else {
-    iVar1 = menu_item_register(iVar1);
+    iVar1 = menu_item_register(iVar1,0x20a0081);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

@@ -120,9 +120,9 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
     }
   }
   format_string_to_buffer_10545140((uint8_t *)0x800197e3/*SDRAM*/,template_ptr,fmt_arg2_suffix,fmt_arg3_suffix);
-  glyph_handle = (void *)menu_item_register(item_data_base);
+  glyph_handle = (void *)menu_item_register(item_data_base,0x3100051);
   glyph_draw(glyph_handle,(byte *)0x800197d8/*SDRAM*/);
-  glyph_handle = (void *)menu_item_register(item_data_base);
+  glyph_handle = (void *)menu_item_register(item_data_base,0x3100052);
   glyph_draw(glyph_handle,(byte *)0x800197e3/*SDRAM*/);
   return;
 }

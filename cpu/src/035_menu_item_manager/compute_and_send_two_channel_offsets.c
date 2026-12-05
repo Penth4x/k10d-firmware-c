@@ -37,8 +37,8 @@ void compute_and_send_two_channel_offsets(cls_1055a164 *param_1)
   uint8_t auStack_30 [4];
   uint32_t auStack_2c [9];
   
-  iVar3 = menu_item_register((int)param_1);
-  iVar4 = menu_item_register((int)param_1);
+  iVar3 = menu_item_register((int)param_1,0x3150009);
+  iVar4 = menu_item_register((int)param_1,0x315000a);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
             (auStack_48,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)

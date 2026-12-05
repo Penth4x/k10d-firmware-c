@@ -68,7 +68,7 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   dispatch_mode_state_update_103ac6a8(param_1);
   toggle_object_state_via_virtual_call_103ac2a0(param_1);
   dispatch_object_state_update_103ad5b2(param_1);
-  iVar1 = menu_item_register((int)puVar5);
+  iVar1 = menu_item_register((int)puVar5,0x2090002);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   forward_two_params_via_helper(puVar5,0x29,1);
   forward_two_params_via_helper(puVar5,0x2b,2);

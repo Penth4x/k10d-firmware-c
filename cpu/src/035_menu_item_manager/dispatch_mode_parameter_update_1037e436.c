@@ -35,8 +35,8 @@ void dispatch_mode_parameter_update_1037e436(int menu_id, uint32_t case_index)
   uint8_t scratch_1[4];
   uint8_t scratch_3[8];
 
-  obj_a = menu_item_register(menu_id);
-  obj_b = menu_item_register(menu_id);
+  obj_a = menu_item_register(menu_id,0x306001d);
+  obj_b = menu_item_register(menu_id,0x306001e);
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
   (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 0);
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].fn)

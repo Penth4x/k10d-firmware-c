@@ -22,7 +22,7 @@ void dispatch_state_transition_103ac18e(void *param_1)
   int iVar2;
   
   uVar1 = query_object_property_via_temp_104f15c4(*(uint32_t *)((int)param_1 + 0x28));
-  iVar2 = menu_item_register((int)param_1 + 8);
+  iVar2 = menu_item_register((int)param_1 + 8,0x2090003);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   switch(*(uint8_t *)((int)param_1 + 0x48)) {
   case 6:
@@ -102,7 +102,7 @@ switchD_103ac220_caseD_0:
       break;
     }
   }
-  iVar2 = menu_item_register((int)param_1 + 8);
+  iVar2 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

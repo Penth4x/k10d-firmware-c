@@ -40,11 +40,11 @@ void set_menu_item_flags(void *param_1,int param_2,int param_3)
   else {
     uVar2 = 1;
   }
-  iVar1 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,0x30a0002);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),uVar2);
-  iVar1 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,0x30a0003);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),uVar4);
-  iVar1 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,0x30a0004);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),uVar3);
   return;
 }

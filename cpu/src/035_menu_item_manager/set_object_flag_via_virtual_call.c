@@ -20,7 +20,7 @@ void set_object_flag_via_virtual_call(int param_1,int param_2)
 {
   int iVar1;
   
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3100024);
   if (param_2 == 2) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
   }

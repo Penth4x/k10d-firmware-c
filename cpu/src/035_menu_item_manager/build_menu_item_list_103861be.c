@@ -22,12 +22,12 @@ void build_menu_item_list_103861be(cls_105592e8 *obj,int value)
   int reg_ret;
 
   obj->field_0x30 = value;
-  reg_ret = menu_item_register((int)obj);
+  reg_ret = menu_item_register((int)obj,0x30b002c);
   menu_list_build((int *)(reg_ret),(uint16_t *)((uint8_t *)&obj->field_0x34 + value * 2),(uint8_t)(3),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(reg_ret + 0xc)))[1].fn)(reg_ret + *(short *)(*(int *)(reg_ret + 0xc) + 8),1);
-  reg_ret = menu_item_register((int)obj);
+  reg_ret = menu_item_register((int)obj,0x30b002d);
   (((vtbl_entry*)(*(int *)(reg_ret + 0xc)))[1].fn)(reg_ret + *(short *)(*(int *)(reg_ret + 0xc) + 8),1);
-  reg_ret = menu_item_register((int)obj);
+  reg_ret = menu_item_register((int)obj,0x30b002e);
   menu_list_build((int *)(reg_ret),(uint16_t *)((uint16_t *)&obj->field_0x3c + value),(uint8_t)(4),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(reg_ret + 0xc)))[1].fn)(reg_ret + *(short *)(*(int *)(reg_ret + 0xc) + 8),1);
   register_menu_item_with_split_1038636e((int)(obj));

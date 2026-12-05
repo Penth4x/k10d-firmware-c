@@ -40,7 +40,7 @@ void format_two_menu_items(int menu_id, void *first_value, void *second_value, v
   }
 
   format_string_to_buffer_10545140((uint8_t *)0x800197c2, format_string, format_value, format_arg);
-  register_result = (void *)menu_item_register(menu_id);
+  register_result = (void *)menu_item_register(menu_id,0x3100038);
   glyph_draw(register_result, (byte *)0x800197c2);
 
   /* Normalize second_value: 1..7 -> identity, -7..-1 -> negate, else -> retain prior format_value */
@@ -59,7 +59,7 @@ void format_two_menu_items(int menu_id, void *first_value, void *second_value, v
   }
 
   format_string_to_buffer_10545140((uint8_t *)0x800197c5, format_string, format_value, format_arg);
-  register_result = (void *)menu_item_register(menu_id);
+  register_result = (void *)menu_item_register(menu_id,0x3100039);
   glyph_draw(register_result, (byte *)0x800197c5);
   return;
 }

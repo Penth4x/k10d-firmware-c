@@ -37,8 +37,8 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
   int obj_b_ptr;
   int offset_0x18;
 
-  obj_a_ptr = menu_item_register((int)obj_a);
-  obj_b_ptr = menu_item_register((int)obj_a);
+  obj_a_ptr = menu_item_register((int)obj_a,0x30e000e);
+  obj_b_ptr = menu_item_register((int)obj_a,0x30e000f);
 
   /* vtable entry[5] on obj_a: fill buf_a */
   (((vtbl_entry *)(*(int *)(obj_a_ptr + 0xc)))[5].fn)(

@@ -22,8 +22,8 @@ void dispatch_virtual_call_on_pair(int menu_base, int flag_zero, int flag_one)
   int iVar1;
   int obj_second;
   
-  iVar1 = menu_item_register(menu_base);
-  obj_second = menu_item_register(menu_base);
+  iVar1 = menu_item_register(menu_base,0x3090009);
+  obj_second = menu_item_register(menu_base,0x309000d);
 
   if (flag_zero == 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);

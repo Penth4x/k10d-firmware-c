@@ -75,7 +75,7 @@ void format_and_render_menu_item_10389774(int menu_item_id, uint status_code, ui
 LAB_10389882:
   buf_len = count_string_bytes((char *)0x800197a4/*SDRAM*/);
   copy_string_with_limit((char *)0x800197a4/*SDRAM*/, (void *)0x10559864/*ROM*/, 6 - buf_len);
-  glyph_handle = (void *)menu_item_register(menu_item_id);
+  glyph_handle = (void *)menu_item_register(menu_item_id,0x3100013);
   glyph_draw(glyph_handle, (byte *)0x800197a4/*SDRAM*/);
   free_heap_if_flagged_10409d0a(&heap_flag, 2);
   return;

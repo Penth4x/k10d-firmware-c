@@ -24,11 +24,11 @@ void dispatch_mode_state_change_1038adc6(int obj_base, uint mode_mask)
   int obj_d;
   int obj_e;
 
-  obj_a = menu_item_register(obj_base);
-  obj_b = menu_item_register(obj_base);
-  obj_c = menu_item_register(obj_base);
-  obj_d = menu_item_register(obj_base);
-  obj_e = menu_item_register(obj_base);
+  obj_a = menu_item_register(obj_base,0x3100053);
+  obj_b = menu_item_register(obj_base,0x3100056);
+  obj_c = menu_item_register(obj_base,0x3100054);
+  obj_d = menu_item_register(obj_base,0x3100055);
+  obj_e = menu_item_register(obj_base,0x3100057);
 
   /* Reset all five objects: vtable slot 1, arg 0 */
   (((vtbl_entry *)(*(int *)(obj_c + 0xc)))[1].fn)(

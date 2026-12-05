@@ -20,8 +20,8 @@ void register_and_set_two_menu_items(int param_1,int param_2)
   int iVar1;
   int iVar2;
   
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3070015);
+  iVar2 = menu_item_register(param_1,0x3070016);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),param_2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)
             (iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),param_2 == 0);

@@ -22,8 +22,8 @@ void store_two_values_and_copy(int param_1,uint16_t param_2,uint16_t param_3)
   
   uRam800044cc = param_2;
   uRam800044ce = param_3;
-  uVar1 = menu_item_register(param_1);
-  uVar2 = menu_item_register(param_1);
+  uVar1 = menu_item_register(param_1,0x3130007);
+  uVar2 = menu_item_register(param_1,0x3130009);
   menu_list_build((void *)uVar1,(void *)0x800044cc/*SDRAM*/,3,0);
   menu_list_build((void *)uVar2,(void *)0x800044ce/*SDRAM*/,4,0);
   return;

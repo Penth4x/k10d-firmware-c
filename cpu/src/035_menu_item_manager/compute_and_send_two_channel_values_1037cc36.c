@@ -38,8 +38,8 @@ void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
   uint8_t auStack_30 [4];
   uint32_t auStack_2c [9];
   
-  iVar3 = menu_item_register((int)menu_ctx);
-  iVar4 = menu_item_register((int)menu_ctx);
+  iVar3 = menu_item_register((int)menu_ctx,0x306002c);
+  iVar4 = menu_item_register((int)menu_ctx,0x306002d);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
             (auStack_48,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)

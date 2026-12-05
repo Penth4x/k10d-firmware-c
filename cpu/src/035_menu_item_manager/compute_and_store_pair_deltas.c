@@ -38,8 +38,8 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
   uint8_t delta_b [4];
   uint32_t pair_result [9];
   
-  iVar3 = menu_item_register((int)menu_ctx);
-  obj_b = menu_item_register((int)menu_ctx);
+  iVar3 = menu_item_register((int)menu_ctx,0x3040005);
+  obj_b = menu_item_register((int)menu_ctx,0x3040006);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
             (block_a,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
   (((vtbl_entry*)(*(int *)(obj_b + 0xc)))[5].fn)

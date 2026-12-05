@@ -23,7 +23,7 @@ void invoke_virtual_slot_two_1038a0ae(int param_1,int param_2)
 {
   int iVar1;
   
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3100023);
   if ((param_2 == 1) || (param_2 == 0)) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   }

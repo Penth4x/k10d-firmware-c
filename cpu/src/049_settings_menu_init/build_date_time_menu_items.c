@@ -84,7 +84,7 @@ LAB_103b1996:
     }
   }
   iVar1 = (int)param_1 + 8;
-  pvVar2 = (void *)menu_item_register(iVar1);
+  pvVar2 = (void *)menu_item_register(iVar1,0x20a0072);
   glyph_draw(pvVar2,abStack_27);
   abStack_27[0xb] = 0x30;
   abStack_27[0xc] = 0x30;
@@ -130,9 +130,9 @@ LAB_103b1996:
   }
   format_string_to_buffer_10545140(abStack_27 + 0xb,pcVar8,pvVar2,(void *)(uint)bVar7);
 LAB_103b1aa6:
-  pvVar2 = (void *)menu_item_register(iVar1);
+  pvVar2 = (void *)menu_item_register(iVar1,0x20a0073);
   glyph_draw(pvVar2,abStack_27 + 0xb);
-  iVar1 = menu_item_register(iVar1);
+  iVar1 = menu_item_register(iVar1,0x20a001a);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   free_heap_if_flag_set_1045c56c(auStack_10,2);
   return;

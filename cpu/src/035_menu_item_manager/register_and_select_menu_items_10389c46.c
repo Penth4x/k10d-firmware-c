@@ -21,9 +21,9 @@ void register_and_select_menu_items_10389c46(int param_1,int param_2)
   int iVar2;
   int iVar3;
   
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3100019);
+  iVar2 = menu_item_register(param_1,0x310001a);
+  iVar3 = menu_item_register(param_1,0x310001b);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);

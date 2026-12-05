@@ -20,7 +20,7 @@ void dispatch_virtual_call_on_object_1038e19e(int item_id, uint32_t active_flag)
     int obj;
     int vtable;
 
-    obj = menu_item_register(item_id);
+    obj = menu_item_register(item_id,0x313000e);
     vtable = *(int *)(obj + 0xc);
     ((vtbl_entry *)vtable)[1].fn(obj + *(short *)(vtable + 8), active_flag);
     return;

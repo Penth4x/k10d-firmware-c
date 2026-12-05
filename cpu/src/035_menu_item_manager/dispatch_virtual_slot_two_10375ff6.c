@@ -23,13 +23,13 @@ void dispatch_virtual_slot_two_10375ff6(cls_10558568 *menu_ctx, int index)
   int16_t this_adj;
 
   if (((uint8_t *)&menu_ctx->field_0x34)[index] == '\0') {
-    item = menu_item_register((int)menu_ctx);
+    item = menu_item_register((int)menu_ctx,0x3020022 + (uint32_t)index);
     vtbl = (vtbl_entry *)*(int *)(item + 0xc);
     this_adj = *(int16_t *)((int)vtbl + 8);
     vtbl[1].fn(item + this_adj, 1);
   }
   else {
-    item = menu_item_register((int)menu_ctx);
+    item = menu_item_register((int)menu_ctx,0x3020072 + (uint32_t)index);
     vtbl = (vtbl_entry *)*(int *)(item + 0xc);
     this_adj = *(int16_t *)((int)vtbl + 8);
     vtbl[1].fn(item + this_adj, 1);

@@ -33,7 +33,7 @@ void format_and_register_menu_item_1038ac7e(int menu_item_id, void *field_value,
   }
 
   format_string_to_buffer_10545140((uint8_t *)0x800197cd/*SDRAM*/, selected_string, field_value, format_arg);
-  registered_handle = (void *)menu_item_register(menu_item_id);
+  registered_handle = (void *)menu_item_register(menu_item_id,0x3100041);
   glyph_draw(registered_handle, (byte *)0x800197cd/*SDRAM*/);
   return;
 }

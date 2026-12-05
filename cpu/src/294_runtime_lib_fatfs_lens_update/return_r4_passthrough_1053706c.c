@@ -6,11 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t return_r4_passthrough_1053706c(void)
+uint32_t return_r4_passthrough_1053706c(uint32_t r4_in)
 {
   // No-op trampoline: the body never writes r4, so the caller's r4
   // passes through unchanged (original asm: st sr1 / enter / leave /
   // ld sr1 / ret -- no r4 store).
-  uint32_t r4_value;
-  return r4_value;
+  return r4_in;   /* stock never writes r4: the kernel trap path gets its r4 back */
 }

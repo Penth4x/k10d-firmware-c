@@ -62,7 +62,7 @@ void format_and_log_buffer_state(int menu_item_id, uint divisor, void *source_pt
   format_string_to_buffer_10545140((uint8_t *)0x800197b2/*SDRAM*/, msg_str, fmt_arg3, fmt_arg4);
   str_len = count_string_bytes((char *)0x800197b2/*SDRAM*/);
   copy_string_with_limit((char *)0x800197b2/*SDRAM*/, (void *)0x105598c8/*ROM*/, 4 - str_len);
-  fmt_arg3 = (void *)menu_item_register(menu_item_id);
+  fmt_arg3 = (void *)menu_item_register(menu_item_id,0x3100015);
   glyph_draw(fmt_arg3, (byte *)0x800197b2/*SDRAM*/);
   free_heap_if_flagged_10409d0a(&alloc_flag, 2);
   return;

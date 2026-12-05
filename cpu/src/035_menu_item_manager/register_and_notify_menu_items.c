@@ -29,9 +29,9 @@ void register_and_notify_menu_items(int param_1,int param_2,void *param_3)
   int iVar5;
   
   aiStack_14[0] = param_2;
-  piVar1 = (int *)menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
-  iVar3 = menu_item_register(param_1);
+  piVar1 = (int *)menu_item_register(param_1,0x3130013);
+  iVar2 = menu_item_register(param_1,0x3130014);
+  iVar3 = menu_item_register(param_1,0x3130015);
   (((vtbl_entry*)(piVar1[3]))[1].fn)((int)*(short *)(piVar1[3] + 8) + (int)piVar1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);

@@ -39,15 +39,15 @@ void build_and_register_menu_items(int param_1,uint32_t param_2,uint32_t param_3
   format_string_to_buffer_10545140((byte *)(param_1 + 0x2f7),(char *)0x1059a60c/*ROM*/,
                (char *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 6),param_4);
   iVar3 = param_1 + 8;
-  pvVar2 = (void *)menu_item_register(iVar3);
+  pvVar2 = (void *)menu_item_register(iVar3,0x20d005a);
   glyph_draw(pvVar2,(byte *)(param_1 + 0x2d9));
-  pvVar2 = (void *)menu_item_register(iVar3);
+  pvVar2 = (void *)menu_item_register(iVar3,0x20d005b);
   glyph_draw(pvVar2,(byte *)(param_1 + 0x2e3));
-  pvVar2 = (void *)menu_item_register(iVar3);
+  pvVar2 = (void *)menu_item_register(iVar3,0x20d005c);
   glyph_draw(pvVar2,(byte *)(param_1 + 0x2ed));
-  pvVar2 = (void *)menu_item_register(iVar3);
+  pvVar2 = (void *)menu_item_register(iVar3,0x20d005d);
   glyph_draw(pvVar2,(byte *)(param_1 + 0x2f7));
-  iVar3 = menu_item_register(iVar3);
+  iVar3 = menu_item_register(iVar3,0x20d0054);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   return;
 }

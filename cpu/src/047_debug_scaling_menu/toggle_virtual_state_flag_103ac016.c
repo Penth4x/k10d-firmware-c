@@ -23,7 +23,7 @@ void toggle_virtual_state_flag_103ac016(int param_1,int param_2)
   int iVar2;
   
   uVar1 = get_setting_by_mode_flag_104f147e(*(uint32_t *)(param_1 + 0x28),0);
-  iVar2 = menu_item_register(param_1 + 8);
+  iVar2 = menu_item_register(param_1 + 8,0x2090004);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   if (param_2 == 0) {
     switch(uVar1) {
@@ -40,7 +40,7 @@ void toggle_virtual_state_flag_103ac016(int param_1,int param_2)
     case 5:
     }
   }
-  iVar2 = menu_item_register(param_1 + 8);
+  iVar2 = menu_item_register(param_1 + 8,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

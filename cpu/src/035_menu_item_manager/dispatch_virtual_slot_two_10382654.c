@@ -37,24 +37,24 @@ void dispatch_virtual_slot_two_10382654(int register_key,int dispatch_mode)
   int item_17;
   int item_18;
 
-  item_01 = menu_item_register(register_key);
-  item_02 = menu_item_register(register_key);
-  item_03 = menu_item_register(register_key);
-  item_04 = menu_item_register(register_key);
-  item_05 = menu_item_register(register_key);
-  item_06 = menu_item_register(register_key);
-  item_07 = menu_item_register(register_key);
-  item_08 = menu_item_register(register_key);
-  item_09 = menu_item_register(register_key);
-  item_10 = menu_item_register(register_key);
-  item_11 = menu_item_register(register_key);
-  item_12 = menu_item_register(register_key);
-  item_13 = menu_item_register(register_key);
-  item_14 = menu_item_register(register_key);
-  item_15 = menu_item_register(register_key);
-  item_16 = menu_item_register(register_key);
-  item_17 = menu_item_register(register_key);
-  item_18 = menu_item_register(register_key);
+  item_01 = menu_item_register(register_key,0x3090002);
+  item_02 = menu_item_register(register_key,0x3090003);
+  item_03 = menu_item_register(register_key,0x3090004);
+  item_04 = menu_item_register(register_key,0x3090005);
+  item_05 = menu_item_register(register_key,0x3090007);
+  item_06 = menu_item_register(register_key,0x3090008);
+  item_07 = menu_item_register(register_key,0x3090009);
+  item_08 = menu_item_register(register_key,0x309000a);
+  item_09 = menu_item_register(register_key,0x309000b);
+  item_10 = menu_item_register(register_key,0x309000c);
+  item_11 = menu_item_register(register_key,0x309000d);
+  item_12 = menu_item_register(register_key,0x309000e);
+  item_13 = menu_item_register(register_key,0x309000f);
+  item_14 = menu_item_register(register_key,0x3090010);
+  item_15 = menu_item_register(register_key,0x3090011);
+  item_16 = menu_item_register(register_key,0x3090014);
+  item_17 = menu_item_register(register_key,0x3090013);
+  item_18 = menu_item_register(register_key,0x3090015);
 
   if (dispatch_mode == 0) {
     /* vtable slot 2: this = obj + *(int16*)(vtable_base + 8), arg = 1 */

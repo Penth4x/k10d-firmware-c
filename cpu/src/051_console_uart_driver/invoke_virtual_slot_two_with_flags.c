@@ -21,9 +21,9 @@ void invoke_virtual_slot_two_with_flags(int param_1)
 {
   int iVar1;
   
-  iVar1 = menu_item_register(param_1 + 8);
+  iVar1 = menu_item_register(param_1 + 8,0x2030002);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1 + 8);
+  iVar1 = menu_item_register(param_1 + 8,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   return;
 }

@@ -39,14 +39,14 @@ uint32_t dispatch_mode_state_transition_103bb970(cls_10594e70 *param_1,int param
     else {
       uVar6 = 0x101000f;
     }
-    iVar4 = menu_item_register((int)param_1->field_0x0);
+    iVar4 = menu_item_register((int)param_1->field_0x0,0x1010008);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
-    iVar4 = menu_item_register((int)param_1->field_0x0);
+    iVar4 = menu_item_register((int)param_1->field_0x0,0x1010009);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
-  iVar4 = menu_item_register((int)param_1->field_0x0);
+  iVar4 = menu_item_register((int)param_1->field_0x0,0x1010056);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
-  iVar4 = menu_item_register((int)param_1->field_0x0);
+  iVar4 = menu_item_register((int)param_1->field_0x0,0x1010057);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
   if (param_2 == 0x1010033) {
     param_1->field_0x37 = 0;

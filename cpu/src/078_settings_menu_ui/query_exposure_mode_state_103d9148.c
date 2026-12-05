@@ -28,9 +28,9 @@ uint32_t query_exposure_mode_state_103d9148(cls_1059656c *param_1,int param_2)
   uintptr_t sp;
   uint32_t auStack_44 [15];
   
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x180000b);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x180000c);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   uVar2 = get_setting_by_index((int)param_1,0xb);
   if (param_2 == 0x1800027) {

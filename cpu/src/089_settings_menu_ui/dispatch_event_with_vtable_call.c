@@ -36,7 +36,7 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
   if (param_2 == 0x18e0011) {
     set_exposure_mode_state(param_1,param_1->field_0x22);
     dispatch_state_based_on_setting(param_1);
-    iVar5 = menu_item_register((int)param_1->field_0x0);
+    iVar5 = menu_item_register((int)param_1->field_0x0,0x18e005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
     pcVar4 = *(code **)(*(int *)(iVar5 + 0xc) + 0xf4);
@@ -46,13 +46,13 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
     (*pcVar4)(sVar1 + iVar5,0x10,uVar2,uVar3);
     forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
-    iVar5 = menu_item_register((int)param_1->field_0x0);
+    iVar5 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   }
   else if (param_2 == 0x18e005d) {
     set_exposure_mode_state(param_1,param_1->field_0x22);
     dispatch_state_based_on_setting(param_1);
-    iVar5 = menu_item_register((int)param_1->field_0x0);
+    iVar5 = menu_item_register((int)param_1->field_0x0,0x18e005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
     pcVar4 = *(code **)(*(int *)(iVar5 + 0xc) + 0xf4);
@@ -62,10 +62,10 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
     (*pcVar4)(sVar1 + iVar5,0x10,uVar2,uVar3);
     forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
-    iVar5 = menu_item_register((int)param_1->field_0x0);
+    iVar5 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   }
-  iVar5 = menu_item_register((int)param_1->field_0x0);
+  iVar5 = menu_item_register((int)param_1->field_0x0,0x18e005b);
   forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),0);
   if (param_1->field_0x18 == 0x18e0067) {

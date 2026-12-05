@@ -35,19 +35,19 @@ void register_thirteen_menu_items(cls_10558fd4 *param_1,int param_2)
   int iVar12;
   int iVar13;
   
-  iVar1 = menu_item_register((int)param_1);
-  iVar2 = menu_item_register((int)param_1);
-  iVar3 = menu_item_register((int)param_1);
-  iVar4 = menu_item_register((int)param_1);
-  iVar5 = menu_item_register((int)param_1);
-  iVar6 = menu_item_register((int)param_1);
-  iVar7 = menu_item_register((int)param_1);
-  iVar8 = menu_item_register((int)param_1);
-  iVar9 = menu_item_register((int)param_1);
-  iVar10 = menu_item_register((int)param_1);
-  iVar11 = menu_item_register((int)param_1);
-  iVar12 = menu_item_register((int)param_1);
-  iVar13 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,0x3090001);
+  iVar2 = menu_item_register((int)param_1,0x3090005);
+  iVar3 = menu_item_register((int)param_1,0x3090007);
+  iVar4 = menu_item_register((int)param_1,0x3090008);
+  iVar5 = menu_item_register((int)param_1,0x3090009);
+  iVar6 = menu_item_register((int)param_1,0x309000a);
+  iVar7 = menu_item_register((int)param_1,0x309000b);
+  iVar8 = menu_item_register((int)param_1,0x309000c);
+  iVar9 = menu_item_register((int)param_1,0x309000d);
+  iVar10 = menu_item_register((int)param_1,0x309000e);
+  iVar11 = menu_item_register((int)param_1,0x309000f);
+  iVar12 = menu_item_register((int)param_1,0x3090011);
+  iVar13 = menu_item_register((int)param_1,0x3090012);
   if (param_2 == 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
     (((vtbl_entry*)(*(int *)(iVar13 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar13 + 0xc) + 8) + iVar13,0);

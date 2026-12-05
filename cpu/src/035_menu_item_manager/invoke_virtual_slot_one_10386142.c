@@ -20,11 +20,11 @@ void invoke_virtual_slot_one_10386142(cls_105592e8 *param_1,int param_2)
   int iVar1;
   
   if (((uint8_t *)&param_1->field_0x44)[param_2] == '\0') {
-    iVar1 = menu_item_register((int)param_1);
+    iVar1 = menu_item_register((int)param_1,0x30b000a + (uint32_t)param_2);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else {
-    iVar1 = menu_item_register((int)param_1);
+    iVar1 = menu_item_register((int)param_1,0x30b001e + (uint32_t)param_2);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

@@ -34,54 +34,54 @@ void configure_timer_event_handler(cls_1056ac8c *param_1,int param_2)
   }
   puVar2 = &param_1->field5_0x8;
   param_1->field_0x34 = 15000;
-  iVar1 = menu_item_register((int)puVar2);
+  iVar1 = menu_item_register((int)puVar2,0x20c0001);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   if (param_2 - 1U < 0x65) {
     *(int *)&param_1->field_0x40 = param_2;
     switch(param_2) {
     case 1:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0003);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 2:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0004);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 3:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0005);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 4:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0006);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 5:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0007);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 6:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0008);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 7:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0009);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 8:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c000a);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 9:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c000b);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 10:
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c000c);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 100:
       param_1->field_0x34 = 60000;
-      iVar1 = menu_item_register((int)puVar2);
+      iVar1 = menu_item_register((int)puVar2,0x20c0002);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       break;
     case 0x65:

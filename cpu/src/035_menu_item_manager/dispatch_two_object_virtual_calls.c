@@ -22,8 +22,8 @@ void dispatch_two_object_virtual_calls(int param_1,int param_2,int param_3)
   int iVar1;
   int iVar2;
   
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3090008);
+  iVar2 = menu_item_register(param_1,0x309000c);
   if (param_2 == 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,0);

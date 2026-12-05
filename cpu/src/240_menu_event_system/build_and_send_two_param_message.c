@@ -50,7 +50,7 @@ void build_and_send_two_param_message(int param_1,int param_2)
     pcVar6 = (char *)0x105b980c/*ROM*/;
   }
   format_string_to_buffer_10545140(abStack_64,pcVar6,pvVar2,pvVar3);
-  pvVar2 = (void *)menu_item_register(*(int *)(param_1 + 0x38));
+  pvVar2 = (void *)menu_item_register(*(int *)(param_1 + 0x38),0x4000002);
   glyph_draw(pvVar2,abStack_64);
   (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
             ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8),1);

@@ -36,9 +36,9 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     else {
       uVar5 = 0x1050071;
     }
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1050008);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
-    iVar2 = menu_item_register((int)param_1->field_0x0);
+    iVar2 = menu_item_register((int)param_1->field_0x0,0x1050009);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     return uVar5;
   }

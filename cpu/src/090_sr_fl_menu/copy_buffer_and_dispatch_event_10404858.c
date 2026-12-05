@@ -24,7 +24,7 @@ void copy_buffer_and_dispatch_event_10404858(cls_10598538 *param_1,int param_2,v
   int iVar2;
   int iVar3;
   
-  puVar1 = (uint32_t *)menu_item_register((int)param_1);
+  puVar1 = (uint32_t *)menu_item_register((int)param_1,0x3160001);
   if (param_2 == 0) {
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }

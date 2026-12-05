@@ -20,9 +20,9 @@ void register_menu_item_and_clear_flag_10381da2(cls_10558e74 *param_1,int param_
 {
   int iVar1;
   
-  iVar1 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register((int)param_1);
+  iVar1 = menu_item_register((int)param_1,0x3080032 + (uint32_t)param_2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   ((uint8_t *)&param_1[1] + 0x35)[param_2] = 0;
   return;

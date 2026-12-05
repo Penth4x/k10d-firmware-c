@@ -29,7 +29,7 @@ void copy_menu_item_and_register_1037fa30(cls_10558da4 *param_1,int param_2,void
     *(uint32_t *)(iVar3 + -0x7ffe6ae8) = *(uint32_t *)(iVar2 + (int)param_3);
     iVar3 = iVar2;
   } while (iVar2 != 0);
-  puVar1 = (uint32_t *)menu_item_register((int)param_1);
+  puVar1 = (uint32_t *)menu_item_register((int)param_1,0x3070001);
   if (param_2 == 0) {
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }

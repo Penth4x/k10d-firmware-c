@@ -22,32 +22,32 @@ void invoke_virtual_slot_one_on_objects(int *param_1,int param_2)
   int iVar1;
   int iVar2;
   
-  iVar1 = menu_item_register(*param_1);
-  iVar2 = menu_item_register(*param_1);
+  iVar1 = menu_item_register(*param_1,0x1800028);
+  iVar2 = menu_item_register(*param_1,0x1800013);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x1800014);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x1800015);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x1800016);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x1800049);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x180004a);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x180004b);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x180005a);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x1800034);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x180003e);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  iVar2 = menu_item_register(*param_1);
+  iVar2 = menu_item_register(*param_1,0x1800048);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   if (param_2 == 1) {
-    iVar2 = menu_item_register(*param_1);
+    iVar2 = menu_item_register(*param_1,0x1800013);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
     setting_get(param_1[2],0x5c);
@@ -56,28 +56,28 @@ void invoke_virtual_slot_one_on_objects(int *param_1,int param_2)
       iVar1 = iVar1 + -1;
     } while (-1 < iVar1);
     empty_virtual_method();
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x180005a);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else if (param_2 == 2) {
-    iVar2 = menu_item_register(*param_1);
+    iVar2 = menu_item_register(*param_1,0x1800014);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1800034);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else if (param_2 == 3) {
-    iVar2 = menu_item_register(*param_1);
+    iVar2 = menu_item_register(*param_1,0x1800015);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x180003e);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else if (param_2 == 4) {
-    iVar2 = menu_item_register(*param_1);
+    iVar2 = menu_item_register(*param_1,0x1800016);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
-    iVar1 = menu_item_register(*param_1);
+    iVar1 = menu_item_register(*param_1,0x1800048);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

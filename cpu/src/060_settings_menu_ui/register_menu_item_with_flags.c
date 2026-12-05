@@ -25,7 +25,7 @@ void register_menu_item_with_flags(cls_10595818 *param_1,ushort param_2)
   
   iVar1 = get_or_create_singleton_object_1050b118();
   *(void ***)(iVar1 + 0x58) = &param_1->field_0x14;
-  iVar1 = menu_item_register((int)param_1->field_0x0);
+  iVar1 = menu_item_register((int)param_1->field_0x0,0x1040015);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,0);
   param_1->field_0xc = param_2;
   if ((param_2 & 2) != 2) {

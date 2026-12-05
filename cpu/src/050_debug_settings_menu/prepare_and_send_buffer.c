@@ -29,9 +29,9 @@ void prepare_and_send_buffer(void *param_1)
     uVar2 = 8;
   }
   pbVar3 = (byte *)select_and_copy_string_by_index(*(uint32_t *)((int)param_1 + 0x28),uVar2,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
-  pvVar4 = (void *)menu_item_register((int)param_1 + 8);
+  pvVar4 = (void *)menu_item_register((int)param_1 + 8,0x20a0079);
   glyph_draw(pvVar4,pbVar3);
-  pvVar4 = (void *)menu_item_register((int)param_1 + 8);
+  pvVar4 = (void *)menu_item_register((int)param_1 + 8,0x20a0079);
   set_struct_fields_and_flag(pvVar4,0x60,2);
   return;
 }

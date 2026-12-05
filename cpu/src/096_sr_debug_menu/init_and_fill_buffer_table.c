@@ -48,87 +48,87 @@ void init_and_fill_buffer_table(int param_1)
                          *(uint16_t *)(param_1 + 0x58),*(void **)(param_1 + 0x178));
     if (iVar7 != 0) {
       iVar9 = param_1 + 8;
-      iVar7 = menu_item_register(iVar9);
+      iVar7 = menu_item_register(iVar9,0x20d0003);
       (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),0);
       switch(*(uint8_t *)(*(int *)(param_1 + 0x178) + (uint)*(ushort *)(param_1 + 0x5e))) {
       case 1:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0018);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 2:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0019);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 3:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d001a);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 4:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d001b);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 5:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d001c);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 6:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d001d);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 7:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d001e);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 8:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d001f);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 9:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0020);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 10:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0021);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0xb:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0022);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0xc:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0023);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0xd:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0024);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0xe:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0025);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0xf:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0026);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0x10:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0027);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0x11:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0028);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0x12:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d0029);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0x13:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d002a);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       case 0x14:
-        iVar7 = menu_item_register(iVar9);
+        iVar7 = menu_item_register(iVar9,0x20d002b);
         (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
         break;
       default:
@@ -176,47 +176,47 @@ void init_and_fill_buffer_table(int param_1)
         iStack_18 = iStack_18 + -1;
       } while (-1 < iStack_18);
       iVar9 = param_1 + 8;
-      iVar7 = menu_item_register(iVar9);
+      iVar7 = menu_item_register(iVar9,0x20d0002);
       (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0004);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x60));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0005);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x6e));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0006);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x7c));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0007);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x8a));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0008);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x98));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0009);
       glyph_draw(pvVar10,(byte *)(param_1 + 0xa6));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d000a);
       glyph_draw(pvVar10,(byte *)(param_1 + 0xb4));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d000b);
       glyph_draw(pvVar10,(byte *)(param_1 + 0xc2));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d000c);
       glyph_draw(pvVar10,(byte *)(param_1 + 0xd0));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d000d);
       glyph_draw(pvVar10,(byte *)(param_1 + 0xde));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d000e);
       glyph_draw(pvVar10,(byte *)(param_1 + 0xec));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d000f);
       glyph_draw(pvVar10,(byte *)(param_1 + 0xfa));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0010);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x108));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0011);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x116));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0012);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x124));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0013);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x132));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0014);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x140));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0015);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x14e));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0016);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x15c));
-      pvVar10 = (void *)menu_item_register(iVar9);
+      pvVar10 = (void *)menu_item_register(iVar9,0x20d0017);
       glyph_draw(pvVar10,(byte *)(param_1 + 0x16a));
     }
   }

@@ -23,21 +23,21 @@ void register_menu_item_for_state(cls_10565040 *param_1,uint32_t param_2)
   if ((*(int *)&param_1->field_0x40 == 5) || (*(int *)&param_1->field_0x40 != 4)) goto LAB_103a6c12;
   switch(param_2) {
   case 0xd:
-    iVar1 = menu_item_register((int)&param_1->field_0x8);
+    iVar1 = menu_item_register((int)&param_1->field_0x8,0x205000a);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
     break;
   case 0xe:
-    iVar1 = menu_item_register((int)&param_1->field_0x8);
+    iVar1 = menu_item_register((int)&param_1->field_0x8,0x205000b);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   default:
 LAB_103a6c12:
     break;
   case 0xf:
-    iVar1 = menu_item_register((int)&param_1->field_0x8);
+    iVar1 = menu_item_register((int)&param_1->field_0x8,0x205000d);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
     break;
   case 0x10:
-    iVar1 = menu_item_register((int)&param_1->field_0x8);
+    iVar1 = menu_item_register((int)&param_1->field_0x8,0x205000c);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   }
   return;

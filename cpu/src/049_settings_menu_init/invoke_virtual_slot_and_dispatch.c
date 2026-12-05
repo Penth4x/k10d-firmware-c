@@ -22,9 +22,9 @@ bool invoke_virtual_slot_and_dispatch(void *param_1,uint32_t param_2,void *param
   bool bVar2;
   uint32_t extraout_r5;
   
-  iVar1 = menu_item_register((int)param_1 + 8);
+  iVar1 = menu_item_register((int)param_1 + 8,0x20a0007);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  iVar1 = menu_item_register((int)param_1 + 8);
+  iVar1 = menu_item_register((int)param_1 + 8,0x20a0006);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   register_error_menu_item(param_1,extraout_r5,param_3,param_4);
   format_and_render_menu_item_103b1afc(param_1);

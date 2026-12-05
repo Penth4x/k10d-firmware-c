@@ -21,7 +21,7 @@ uint32_t register_menu_item_if_enabled_103c8ed4(cls_10595818 *param_1,int param_
   int iVar1;
   
   if (((param_1->field_0x27 != '\0') && ((param_1->field_0xc & 2) != 2)) &&
-     (iVar1 = menu_item_register((int)param_1->field_0x0), param_2 == 0x1160002)) {
+     (iVar1 = menu_item_register((int)param_1->field_0x0,0x1040015), param_2 == 0x1160002)) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
     param_1->field_0x27 = 0;
   }

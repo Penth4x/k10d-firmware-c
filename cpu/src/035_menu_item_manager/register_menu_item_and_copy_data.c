@@ -24,7 +24,7 @@ void register_menu_item_and_copy_data(uint32_t param_1,int param_2,uint32_t para
   uint8_t auStack_10 [8];
   int iVar3;
   
-  piVar1 = (int *)menu_item_register(param_2);
+  piVar1 = (int *)menu_item_register(param_2,0x3130013);
   copy_virtual_result_to_buffer_10493ea4(auStack_10,piVar1);
   iVar3 = 8;
   do {

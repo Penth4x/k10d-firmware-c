@@ -23,7 +23,7 @@ void register_menu_item_with_limit(int param_1,uint param_2)
     if (100 < (int)param_2) {
       param_2 = 100;
     }
-    pvVar1 = (void *)menu_item_register(param_1);
+    pvVar1 = (void *)menu_item_register(param_1,0x311001d);
     init_object_with_hash_and_flag(pvVar1,param_2 & 0xffff);
   }
   return;

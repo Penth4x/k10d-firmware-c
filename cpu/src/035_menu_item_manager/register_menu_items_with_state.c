@@ -20,22 +20,22 @@ void register_menu_items_with_state(int param_1,int param_2)
 {
   int iVar1;
   
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x306001a);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x306001b);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x306001c);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   if (param_2 == 0) {
-    iVar1 = menu_item_register(param_1);
+    iVar1 = menu_item_register(param_1,0x306001a);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else if (param_2 == 1) {
-    iVar1 = menu_item_register(param_1);
+    iVar1 = menu_item_register(param_1,0x306001b);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else if (param_2 == 2) {
-    iVar1 = menu_item_register(param_1);
+    iVar1 = menu_item_register(param_1,0x306001c);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

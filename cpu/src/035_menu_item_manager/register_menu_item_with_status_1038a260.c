@@ -35,8 +35,8 @@ void register_menu_item_with_status_1038a260(int param_1,int param_2,uint param_
   uint8_t uStack_9;
   
   uVar4 = param_4;
-  iVar1 = menu_item_register(param_1);
-  iVar2 = menu_item_register(param_1);
+  iVar1 = menu_item_register(param_1,0x3100029);
+  iVar2 = menu_item_register(param_1,0x310002a);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   if (param_2 == 0) {
@@ -77,7 +77,7 @@ void register_menu_item_with_status_1038a260(int param_1,int param_2,uint param_
   uVar12 = CONCAT44(uVar7,uVar4);
 LAB_1038a35c:
   format_string_to_buffer_10545140((uint8_t *)0x800197b7/*SDRAM*/,pcVar6,(void *)((ulonglong)uVar12 >> 0x20),(void *)uVar12);
-  pvVar5 = (void *)menu_item_register(param_1);
+  pvVar5 = (void *)menu_item_register(param_1,0x310002a);
   glyph_draw(pvVar5,(byte *)0x800197b7/*SDRAM*/);
   set_struct_fields_and_flag(pvVar5,0x60,2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);

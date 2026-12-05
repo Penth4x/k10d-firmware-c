@@ -87,7 +87,7 @@ LAB_10423ad8:
     }
     goto LAB_10423ad8;
   }
-  uVar5 = menu_item_register((int)param_1->field_0x0);
+  uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf0009);
   uStack_a = (ushort)(byte)param_1->field_0x20;
   menu_list_build((int *)(uVar5),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
 LAB_10423b02:
@@ -109,28 +109,28 @@ LAB_10423b02:
       }
     }
     if (*(int *)&param_1->field_0x24 < 0) {
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0017);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
       uStack_a = -(short)*(uint32_t *)&param_1->field_0x24;
     }
     else if (*(int *)&param_1->field_0x24 < 1) {
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0016);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0017);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
     }
     else {
-      iVar6 = menu_item_register((int)param_1->field_0x0);
+      iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0016);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
       uStack_a = (ushort)*(uint32_t *)&param_1->field_0x24;
     }
     iVar8 = 0;
-    uVar5 = menu_item_register((int)param_1->field_0x0);
+    uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf000e);
     menu_list_build((int *)(uVar5),(uint16_t *)(&uStack_a),(uint8_t)(3),(uint8_t)(1));
     iVar6 = 0;
     do {
       if ((int)*(short *)(iVar6 + 0x1059dcf0/*ROM*/) == *(int *)&param_1->field_0x24) {
-        iVar6 = menu_item_register((int)param_1->field_0x0);
+        iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0011);
         uVar2 = *(uint16_t *)(iVar8 * 2 + -0x7ffe2ecc);
         pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
         sVar1 = *(short *)(*(int *)(iVar6 + 0xc) + 0xf0);

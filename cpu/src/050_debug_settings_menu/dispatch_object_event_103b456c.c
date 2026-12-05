@@ -28,11 +28,11 @@ void dispatch_object_event_103b456c(void *param_1)
   uVar1 = get_setting_by_mode_flag_104f16cc(iVar4,(uint)*(byte *)((int)param_1 + 0x45));
   pbVar2 = (byte *)select_and_copy_string_by_index(iVar4,uVar1,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
   iVar4 = (int)param_1 + 8;
-  pvVar3 = (void *)menu_item_register(iVar4);
+  pvVar3 = (void *)menu_item_register(iVar4,0x2040034);
   glyph_draw(pvVar3,pbVar2);
-  pvVar3 = (void *)menu_item_register(iVar4);
+  pvVar3 = (void *)menu_item_register(iVar4,0x2040034);
   set_struct_fields_and_flag(pvVar3,0x60,2);
-  iVar4 = menu_item_register(iVar4);
+  iVar4 = menu_item_register(iVar4,0x2040034);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   return;
 }

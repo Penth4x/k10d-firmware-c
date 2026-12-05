@@ -22,11 +22,11 @@ void register_menu_item_and_set_flag_1037a5a8(cls_10558830 *param_1,int param_2)
   int iVar1;
   
   if ((&param_1->field_0x34)[param_2] == '\0') {
-    iVar1 = menu_item_register((int)param_1);
+    iVar1 = menu_item_register((int)param_1,0x3010014 + (uint32_t)param_2);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   else {
-    iVar1 = menu_item_register((int)param_1);
+    iVar1 = menu_item_register((int)param_1,0x3010041 + (uint32_t)param_2);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

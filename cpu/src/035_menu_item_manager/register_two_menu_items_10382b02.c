@@ -23,8 +23,8 @@ void register_two_menu_items_10382b02(int param_1,uint16_t param_2,uint16_t para
   
   uRam800044c4 = param_2;
   uRam800044c6 = param_3;
-  uVar1 = menu_item_register(param_1);
-  uVar2 = menu_item_register(param_1);
+  uVar1 = menu_item_register(param_1,0x3090002);
+  uVar2 = menu_item_register(param_1,0x3090004);
   menu_list_build((void *)uVar1,(void *)0x800044c4/*SDRAM*/,3,0);
   menu_list_build((void *)uVar2,(void *)0x800044c6/*SDRAM*/,4,0);
   return;

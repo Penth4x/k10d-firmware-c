@@ -24,25 +24,25 @@ void dispatch_event_to_object_slot(int menu_item_id, int event_code, uint32_t ev
   int this_adj;
 
   if (event_code == 0x305000e) {
-    obj = menu_item_register(menu_item_id);
+    obj = menu_item_register(menu_item_id,0x3050016);
     vtbl_base = *(int *)(obj + 0xc);
     this_adj = *(short *)(vtbl_base + 8);
     ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);
   }
   else if (event_code == 0x305000f) {
-    obj = menu_item_register(menu_item_id);
+    obj = menu_item_register(menu_item_id,0x3050017);
     vtbl_base = *(int *)(obj + 0xc);
     this_adj = *(short *)(vtbl_base + 8);
     ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);
   }
   else if (event_code == 0x3050010) {
-    obj = menu_item_register(menu_item_id);
+    obj = menu_item_register(menu_item_id,0x3050018);
     vtbl_base = *(int *)(obj + 0xc);
     this_adj = *(short *)(vtbl_base + 8);
     ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);
   }
   else if (event_code == 0x3050011) {
-    obj = menu_item_register(menu_item_id);
+    obj = menu_item_register(menu_item_id,0x3050019);
     vtbl_base = *(int *)(obj + 0xc);
     this_adj = *(short *)(vtbl_base + 8);
     ((vtbl_entry *)vtbl_base)[1].fn(obj + this_adj, event_data);

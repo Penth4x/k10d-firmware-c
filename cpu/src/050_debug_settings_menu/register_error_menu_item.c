@@ -64,7 +64,7 @@ void register_error_menu_item(void *param_1,uint32_t param_2,void *param_3,void 
   }
   format_string_to_buffer_10545140(abStack_d,pcVar4,param_3,param_4);
 LAB_103b1dc6:
-  pvVar3 = (void *)menu_item_register((int)param_1 + 8);
+  pvVar3 = (void *)menu_item_register((int)param_1 + 8,0x20a0075);
   glyph_draw(pvVar3,abStack_d);
   return;
 }

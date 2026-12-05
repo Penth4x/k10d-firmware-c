@@ -30,10 +30,10 @@ void dispatch_exposure_mode_command(int obj_base, int mode_code, int sub_mode, i
 
   scratch_word = (uint32_t *)scratch_buf;
 
-  item_a = menu_item_register(obj_base);
-  item_b = menu_item_register(obj_base);
-  item_c = menu_item_register(obj_base);
-  item_d = menu_item_register(obj_base);
+  item_a = menu_item_register(obj_base,0x310003c);
+  item_b = menu_item_register(obj_base,0x310003d);
+  item_c = menu_item_register(obj_base,0x310003e);
+  item_d = menu_item_register(obj_base,0x310003f);
 
   /* Virtual slot 3 (offset 0x18) on item_a: pass pair_buf as 1st arg, this-adjusted ptr as 2nd */
   ((vtbl_entry *)(*(int *)(item_a + 0xc)))[3].fn(

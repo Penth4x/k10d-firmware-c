@@ -20,9 +20,9 @@ void register_two_menu_items_1038f2dc(int param_1,uint16_t param_2,uint16_t para
   
   uRam800044d0 = param_2;
   uRam800044d2 = param_3;
-  uVar1 = menu_item_register(param_1);
+  uVar1 = menu_item_register(param_1,0x3150003);
   menu_list_build((void *)uVar1,(void *)0x800044d0/*SDRAM*/,3,0);
-  uVar1 = menu_item_register(param_1);
+  uVar1 = menu_item_register(param_1,0x3150005);
   menu_list_build((void *)uVar1,(void *)0x800044d2/*SDRAM*/,4,0);
   return;
 }

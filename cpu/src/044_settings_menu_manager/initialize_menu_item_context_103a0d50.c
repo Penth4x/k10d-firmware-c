@@ -41,10 +41,10 @@ void initialize_menu_item_context_103a0d50(cls_1056482c *param_1)
   uVar1 = call_two_helpers_in_sequence_104f1b02(param_1->field_0x28);
   param_1->field_0x40 = (char)uVar1;
   compute_and_send_two_offsets_103a10c8(param_1);
-  iVar2 = menu_item_register((int)puVar3);
+  iVar2 = menu_item_register((int)puVar3,0x2020002);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,1);
   if (param_1->field_0x40 == '\x1c') {
-    iVar2 = menu_item_register((int)puVar3);
+    iVar2 = menu_item_register((int)puVar3,0x2020002);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
   }
   forward_two_params_via_helper(puVar3,0x11,1);
