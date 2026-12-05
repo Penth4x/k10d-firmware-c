@@ -42,10 +42,10 @@ int dispatch_buffer_event_via_vtable(cls_1061e14c *param_1)
     }
     if ((uVar1 == 0) || (uVar2 == 0)) {
       param_1->field_0x1c = 0;
-      FUN_104ad2d4(param_1->field_0x18,0,0,0);
+      FUN_104ad2d4((uint32_t *)(param_1->field_0x18),0,0,0);
     }
     else {
-      FUN_104ad2d4(param_1->field_0x18,param_1->field_0x10,uVar2,0);
+      FUN_104ad2d4((uint32_t *)(param_1->field_0x18),param_1->field_0x10,uVar2,0);
       iVar5 = *(int *)param_1->field_0x4;
       iVar5 = (((vtbl_entry*)(iVar5))[6].fn)
                         (param_1->field_0x4 + (int)((vtbl_entry*)(iVar5))[6].adj,1,param_1->field_0x18);

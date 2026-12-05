@@ -27,7 +27,7 @@ uint8_t * allocate_and_init_buffer_struct_1051c0a8(uint8_t *param_1,byte *param_
     *(uint32_t *)(param_1 + 4) = uVar1;
     uVar1 = heap_alloc_2((int)param_3 << 1);
     *(uint32_t *)(param_1 + 8) = uVar1;
-    FUN_104aca1e(*(uint32_t *)(param_1 + 4),param_2,param_3,0);
+    FUN_104aca1e((uint8_t *)*(uint32_t *)(param_1 + 4),(uint8_t *)param_2,(uint)param_3,0);
     copy_byte_array_with_optional_transform(*(ushort **)(param_1 + 8),param_2,param_3,0);
   }
   return param_1;

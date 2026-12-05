@@ -12,6 +12,6 @@ void clamp_and_call_helper(int param_1,uint32_t param_2,int param_3)
   if (8 < param_3) {
     param_3 = 8;
   }
-  FUN_104aca1e(*(int *)(param_1 + 0x20) + 8,param_2,param_3,0);
+  FUN_104aca1e((uint8_t *)(*(int *)(param_1 + 0x20) + 8),(uint8_t *)param_2,param_3,0);
   return;
 }

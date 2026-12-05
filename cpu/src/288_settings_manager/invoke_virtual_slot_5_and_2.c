@@ -22,7 +22,7 @@ void invoke_virtual_slot_5_and_2(cls_105fa6fc *param_1)
   
   param_1->field_0x14 = 1;
   param_1->field_0x4 = in_stack_00000000;
-  FUN_104ad2d4(param_1->field_0x10,param_1->field_0xc,6,0);
+  FUN_104ad2d4((uint32_t *)(param_1->field_0x10),param_1->field_0xc,6,0);
   iVar1 = *(int *)param_1->field_0x4;
   iVar1 = (((vtbl_entry*)(iVar1))[6].fn)
                     ((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[6].adj,1,param_1->field_0x10);

@@ -21,6 +21,6 @@ uint32_t create_object_with_helper(void *param_1,int param_2,uint32_t param_3,in
   
   uVar1 = (uint32_t)allocate_pixel_buffer_struct((uint32_t *)0x0,1,0,0,(uint16_t *)0x0);
   iVar2 = cls_105b7e7c_new((cls_105b7e7c *)0x0,param_2,param_3,param_4);
-  FUN_105207b2(uVar1,iVar2,0,0);
+  FUN_105207b2((int *)(uVar1),iVar2,0,0);
   return uVar1;
 }

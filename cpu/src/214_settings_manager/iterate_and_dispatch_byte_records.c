@@ -27,7 +27,7 @@ uint iterate_and_dispatch_byte_records(int *param_1,int param_2,uint param_3)
   bVar3 = 0;
   if (*(char *)(param_2 + 5) != '\0') {
     do {
-      puVar2 = (uint32_t *)FUN_1052081e(param_2,bVar3,0);
+      puVar2 = (uint32_t *)FUN_1052081e((int *)(param_2),bVar3,0);
       bVar1 = *(byte *)(puVar2 + 1);
       check_and_copy_buffer_region(param_1,(uint8_t *)*puVar2,(uint)bVar1,param_3);
       param_3 = bVar1 + param_3 & 0xff;

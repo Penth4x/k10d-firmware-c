@@ -32,6 +32,6 @@ void format_version_string_104ad8da(int param_1,uint param_2)
   if (pbVar1 + 3 < pbVar2 + 4) {
     pbVar1[3] = (byte)param_2 & 0xf | 0x30;
   }
-  FUN_104aca1e(*(int *)(param_1 + 0x20) + 0x20,pbVar2,4,0);
+  FUN_104aca1e((uint8_t *)(*(int *)(param_1 + 0x20) + 0x20),pbVar2,4,0);
   return;
 }

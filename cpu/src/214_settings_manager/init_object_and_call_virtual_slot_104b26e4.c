@@ -24,7 +24,7 @@ uint32_t init_object_and_call_virtual_slot_104b26e4(int param_1,uint32_t param_2
   int iVar2;
   
   *(uint32_t *)(param_1 + 0xc) = param_2;
-  FUN_104ad2d4(*(uint32_t *)(param_1 + 8),*(uint32_t *)(param_1 + 4),8,0);
+  FUN_104ad2d4((uint32_t *)(*(uint32_t *)(param_1 + 8)),*(uint32_t *)(param_1 + 4),8,0);
   clear_two_fields_and_reset((char *)(*(uint32_t *)(param_1 + 8)),1);
   iVar2 = **(int **)(param_1 + 0xc);
   uVar1 = (((vtbl_entry*)(iVar2))[6].fn)

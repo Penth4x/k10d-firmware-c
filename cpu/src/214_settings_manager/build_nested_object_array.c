@@ -57,7 +57,7 @@ build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_
         do {
           iVar4 = cls_105d6d30_new((cls_105d6d30 *)0x0,(uint16_t *)*param_6,(uint)(byte)*param_5);
           *(int *)(iVar3 + uVar6 * 4) = iVar4;
-          FUN_105207b2(uVar2,iVar4,uVar6,*puStack_24);
+          FUN_105207b2((int *)(uVar2),iVar4,uVar6,*puStack_24);
           param_6 = param_6 + 1;
           param_5 = param_5 + 1;
           uVar6 = uVar6 + 1 & 0xff;
