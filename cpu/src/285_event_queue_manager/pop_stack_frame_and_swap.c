@@ -19,7 +19,7 @@
 void pop_stack_frame_and_swap(void *param_1,int param_2)
 
 {
-  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  uint32_t result[2];      /* the popped (event id, parameter); (0xffff, 0) when the queue is empty */
   int iVar1;
   int *piVar2;
   int *piVar3;
@@ -31,6 +31,8 @@ void pop_stack_frame_and_swap(void *param_1,int param_2)
   int iVar9;
   uintptr_t sp;
   
+  result[0] = 0xffff;
+  result[1] = 0;
   iVar9 = 0;
   if (0 < *(int *)(param_2 + 0x410)) {
     iVar8 = 0;
@@ -69,13 +71,12 @@ void pop_stack_frame_and_swap(void *param_1,int param_2)
     } while (iVar9 < *(int *)(param_2 + 0x410));
   }
   if (0 < *(int *)(param_2 + 0x410)) {
-    *(int *)(param_2 + 0x410) = *(int *)(param_2 + 0x410) + -1;
+    iVar1 = *(int *)(param_2 + 0x410) + -1;
+    result[0] = *(uint32_t *)(param_2 + 0x2a0 + iVar1 * 8);
+    result[1] = *(uint32_t *)(param_2 + 0x2a4 + iVar1 * 8);
+    *(int *)(param_2 + 0x410) = iVar1;
   }
-  iVar9 = 8;
-  do {
-    iVar1 = iVar9 + -4;
-    *(uint32_t *)(iVar1 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar9);
-    iVar9 = iVar1;
-  } while (iVar1 != 0);
+  ((uint32_t *)param_1)[1] = result[1];
+  ((uint32_t *)param_1)[0] = result[0];
   return;
 }
