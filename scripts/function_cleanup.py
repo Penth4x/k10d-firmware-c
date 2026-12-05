@@ -422,7 +422,11 @@ def semantic_equal(sa, sb):
     """Compare two intent_sig signatures for MEANING: everything must match EXACTLY (counts included:
     cls_105ab92c_new kept #16 but used it once instead of twice) except negative immediates, which are
     frame / pointer-step arithmetic that moves whenever locals change. Constant-reload noise (#52 1->2)
-    is still reported -- a false HOLD is safe, a false pass is not."""
+    is still reported -- a false HOLD is safe, a false pass is not.
+    KNOWN BLIND SPOT: a rewrite that changes WHICH stack object is addressed (format_string_to_buffer:
+    the spilled-varargs struct replaced by &param, so the cursor advanced by format_value_into_buffer
+    was no longer the one the loop read) shows up ONLY in negative immediates and passes. The stock
+    effect trace (etr.py fdiff) is the check for that class.""" 
     keep = lambda s: {k: v for k, v in s.items() if not k.startswith('#-')}
     return keep(sa) == keep(sb)
 
