@@ -13,10 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_object_helpers_104b35ae(cls_105b7f68 *param_1)
+/* virtual method; forwards its incoming r5..r7 to lazy_init_field_at_offset_0x18 (stock never sets them) */
+void call_two_object_helpers_104b35ae(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
-  lazy_init_field_at_offset_0x18(param_1->field_0x2c);
+  lazy_init_field_at_offset_0x18(param_1->field_0x2c,param_2,param_3,param_4);
   set_flg_obj((void *)param_1->field_0x44, 0x400);
   return;
 }

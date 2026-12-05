@@ -10,7 +10,7 @@
  *   method on an object at param_1+0x248 to prepare the layer, enables the display output,
  *   and calls forward_params_to_helper_1046a5be to write the string data to the display.
  *   Finally, it calls another virtual method to finalize the layer and checks if the
- *   operation succeeded by comparing iStack_c to a threshold.
+ *   operation succeeded by comparing (*(int *)&auStack_10[1]) to a threshold.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -35,13 +35,12 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
   int iStack_64;
   int iStack_60;
   byte abStack_56 [70];
-  uint32_t uStack_10;
-  int iStack_c;
+  uint32_t auStack_10[2];
   
   puVar8 = auStack_7c;
   bVar1 = false;
-  uStack_10 = 0;
-  iStack_c = 0;
+  auStack_10[0] = 0;
+  (*(int *)&auStack_10[1]) = 0;
   iVar6 = 0x17;
   do {
     iVar7 = iVar6 + -1;
@@ -81,12 +80,12 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
     iStack_60 = 0;
     iStack_64 = 0x840000;
   }
-  bVar3 = call_helper_with_temp_object((int)param_1,(char *)(iVar6 + (int)param_1),&iStack_c);
+  bVar3 = call_helper_with_temp_object((int)param_1,(char *)(iVar6 + (int)param_1),(int *)&auStack_10[1]);
   if ((bVar3) &&
      (iVar7 = **(int **)((int)param_1 + 0x248),
      iVar6 = (((vtbl_entry*)(iVar7))[5].fn)
                        ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar7))[5].adj,
-                        (void *)(iVar6 + (int)param_1),1,&uStack_10), iVar6 != 0)) {
+                        (void *)(iVar6 + (int)param_1),1,&auStack_10[0]), iVar6 != 0)) {
     zero_and_fill_sram_buffers((uint32_t)(param_1));
     sr_state_machine(*(int *)((int)param_1 + 0x24c),_DAT_800042c8/*SDRAM*/,_DAT_800042c4/*SDRAM*/);
     display_output_enable(*(uint32_t *)((int)param_1 + 0x24c));
@@ -99,7 +98,7 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
     iVar6 = **(int **)((int)param_1 + 0x248);
     iVar6 = (((vtbl_entry*)(iVar6))[7].fn)
                       ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar6))[7].adj,
-                       uStack_10,iStack_60 * 2 + param_3,iStack_c);
+                       auStack_10[0],iStack_60 * 2 + param_3,(*(int *)&auStack_10[1]));
     uVar4 = _DAT_800042d0/*SDRAM*/ + 1;
     if (iVar6 == 0) {
       pbVar5 = (void*)(&DAT_105a8514/*ROM*/);
@@ -114,9 +113,9 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
     forward_params_to_helper_1046a5be(param_1,2,(uint)uVar4,pbVar5,*(uint16_t *)(puVar8 + 2));
     iVar6 = **(int **)((int)param_1 + 0x248);
     (((vtbl_entry*)(iVar6))[6].fn)
-              ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar6))[6].adj,uStack_10);
+              ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar6))[6].adj,auStack_10[0]);
   }
-  if (iStack_64 == iStack_c) {
+  if (iStack_64 == (*(int *)&auStack_10[1])) {
     if (bVar1) {
       load_file_into_heap_buffer(param_1);
     }

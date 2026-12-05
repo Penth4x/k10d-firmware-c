@@ -32,8 +32,7 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
   int iVar1;
   uint32_t *puVar2;
   uintptr_t sp;
-  int iStack_50;
-  uint32_t uStack_4c;
+  uint32_t auStack_50[2];
   uint16_t uStack_48;
   uint16_t uStack_46;
   uint16_t uStack_44;
@@ -55,7 +54,7 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
     uStack_24 = 0;
     uStack_22 = 0x80;
     uStack_20 = 0x80;
-    iStack_50 = iVar1 + 0x6e8;
+    (*(int *)&auStack_50[0]) = iVar1 + 0x6e8;
     uStack_40 = 1;
     uStack_3f = 0;
     uStack_3c = 0;
@@ -64,8 +63,8 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
     uStack_30 = 0;
     uStack_2c = 0;
     uStack_28 = 0;
-    uStack_4c = *(uint32_t *)(param_2 + 4);
-    _cfg_1c.piStack_18 = &iStack_50;
+    auStack_50[1] = *(uint32_t *)(param_2 + 4);
+    _cfg_1c.piStack_18 = (int *)&auStack_50[0];
     uStack_48 = param_2[2];
     uStack_46 = param_2[3];
     uStack_44 = *param_2;

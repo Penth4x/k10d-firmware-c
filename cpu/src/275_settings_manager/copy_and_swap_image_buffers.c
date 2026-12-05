@@ -20,8 +20,7 @@ void copy_and_swap_image_buffers(int param_1,int param_2,int param_3)
   int iVar7;
   uintptr_t sp;
   uint16_t auStack_5e[9];
-  uint32_t uStack_4c;
-  int iStack_48;
+  uint32_t auStack_4c[2];
   uint16_t uStack_44;
   int iStack_40;
   uint16_t uStack_3c;
@@ -69,8 +68,8 @@ void copy_and_swap_image_buffers(int param_1,int param_2,int param_3)
   uStack_32 = 0;
   uStack_30 = 0;
   uStack_28 = 0;
-  uStack_4c = 0;
-  puStack_1c = &uStack_4c;
+  auStack_4c[0] = 0;
+  puStack_1c = &auStack_4c[0];
   uStack_44 = (uint16_t)((int)(uint)*(ushort *)(param_1 + 0x26) >> 1);
   uStack_3c = (uint16_t)((int)(uint)*(ushort *)(param_1 + 0x26) >> 1);
   uStack_3a = (uint16_t)((int)(uint)*(ushort *)(param_1 + 0x26) >> 1);
@@ -91,7 +90,7 @@ void copy_and_swap_image_buffers(int param_1,int param_2,int param_3)
   uStack_18 = 0x10f0001;
   iStack_20 = param_1 + 0x2c;
   uStack_c = 0;
-  iStack_48 = param_3;
+  (*(int *)&auStack_4c[1]) = param_3;
   iStack_40 = param_3;
   puStack_14 = puStack_1c;
   eventflag_clr_flg((uint32_t *)(0x8005a15c/*SDRAM*/),(uint)(1));

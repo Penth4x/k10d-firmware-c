@@ -15,14 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool lazy_init_field_at_offset_0x18(int param_1)
+/* forwards its incoming r5..r7 to FUN_104ad2d4 (stock never sets them) */
+bool lazy_init_field_at_offset_0x18(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
   bool bVar1;
   
   bVar1 = *(int *)(param_1 + 0x18) == 0;
   if (bVar1) {
-    FUN_104ad2d4((uint32_t *)(*(uint32_t *)(param_1 + 0xc)),0,0,0);
+    FUN_104ad2d4((uint32_t *)(*(uint32_t *)(param_1 + 0xc)),param_2,param_3,param_4);
     *(uint32_t *)(param_1 + 0x18) = 1;
   }
   return bVar1;

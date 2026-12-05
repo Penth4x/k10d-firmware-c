@@ -62,8 +62,7 @@ void compute_exposure_adjustment(int param_1)
   uint16_t uStack_16;
   uint16_t uStack_14;
   uint8_t uStack_d;
-  ushort uStack_c;
-  uint16_t uStack_a;
+  uint16_t auStack_c[2];
   
   puVar14 = local_b8;
   if (*(short *)(param_1 + 0x32) != 0) {
@@ -179,8 +178,8 @@ void compute_exposure_adjustment(int param_1)
     }
     cVar16 = *(ushort *)(param_1 + 0x32) < 100;
     if ((*(ushort *)(param_1 + 0x32) == 100) && (pack_lens_fw_update_word(uVar7,uVar8), cVar16 != '\0')) {
-      uStack_c = 0;
-      uStack_a = 0;
+      auStack_c[0] = 0;
+      auStack_c[1] = 0;
       auStack_48[0] = 1;
       auStack_48[1] = 0;
       auStack_48[2] = 0;
@@ -205,13 +204,13 @@ void compute_exposure_adjustment(int param_1)
       uStack_1c = (short)uVar4;
       uStack_36 = (short)uVar7;
       uStack_1a = (short)uVar3;
-      *piVar15 = (int)&uStack_a;
-      compute_centered_range_bounds(&uStack_d,(int)&auStack_48[0],(int)&auStack_2c[0],(short *)&uStack_c,(short *)*piVar15);
-      uVar13 = uVar3 + (uint)uStack_c * -2;
+      *piVar15 = (int)&auStack_c[1];
+      compute_centered_range_bounds(&uStack_d,(int)&auStack_48[0],(int)&auStack_2c[0],(short *)&auStack_c[0],(short *)*piVar15);
+      uVar13 = uVar3 + (uint)auStack_c[0] * -2;
       iVar6 = read_struct_field_at_offset_4((void *)param_1);
       *(short *)(param_1 + 0x52) = (short)((uint)(iVar6 << 8) / uVar13);
-      *(ushort *)(param_1 + 0x58) = uStack_c;
-      *(uint16_t *)(param_1 + 0x5a) = uStack_a;
+      *(ushort *)(param_1 + 0x58) = auStack_c[0];
+      *(uint16_t *)(param_1 + 0x5a) = auStack_c[1];
     }
     bVar2 = false;
     uStack_6c = read_struct_field_at_offset_4((void *)param_1);

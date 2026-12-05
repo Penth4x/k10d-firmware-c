@@ -17,11 +17,10 @@ void serialize_and_send_object(cls_10621600 *param_1)
   uint8_t auStack_2e [2];
   uint8_t auStack_2c [4];
   uint8_t auStack_28 [20];
-  uint32_t uStack_14;
-  int iStack_10;
+  uint32_t auStack_14[2];
   uint16_t uStack_a;
   
-  uStack_14 = 0xffffffff;
+  auStack_14[0] = 0xffffffff;
   uStack_a = 4;
   param_1->field_0x10 = 0;
   param_1->field_0x14 = (uintptr_t)((void *)0x0);
@@ -29,11 +28,11 @@ void serialize_and_send_object(cls_10621600 *param_1)
   param_1->field_0x1c = 0;
   (((vtbl_entry*)(param_1->field_0x8))[4].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x8))[4].adj);
-  iStack_10 = (int)param_1->field_0x20 * 4 + 0xc;
-  copy_bytes_forward(&iStack_10,auStack_34,4);
+  (*(int *)&auStack_14[1]) = (int)param_1->field_0x20 * 4 + 0xc;
+  copy_bytes_forward((int *)&auStack_14[1],auStack_34,4);
   copy_bytes_forward(&uStack_a,auStack_30,2);
   copy_bytes_forward(&param_1->field_0xc,auStack_2e,2);
-  copy_bytes_forward(&uStack_14,auStack_2c,4);
+  copy_bytes_forward(&auStack_14[0],auStack_2c,4);
   iVar2 = 0;
   if (0 < (int)param_1->field_0x20) {
     iVar1 = 0;
@@ -45,7 +44,7 @@ void serialize_and_send_object(cls_10621600 *param_1)
   }
   iVar2 = bounded_byte_copy((uint *)(param_1->field_0x0),(void *)(auStack_34),(int)param_1->field_0x20 * 4 + 0xc,(int)(0));
   if (iVar2 == 1) {
-    invoke_virtual_slot_5_104e18cc(param_1,iStack_10);
+    invoke_virtual_slot_5_104e18cc(param_1,(*(int *)&auStack_14[1]));
   }
   return;
 }

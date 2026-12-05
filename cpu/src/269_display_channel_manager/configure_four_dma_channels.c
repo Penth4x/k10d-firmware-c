@@ -45,15 +45,14 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
   int iVar2;
   uint32_t *puVar3;
   uintptr_t sp;
-  int iStack_44;
-  uint32_t uStack_40;
+  uint32_t auStack_44[2];
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
   iVar2 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar2 != 0) {
-    iStack_44 = iVar2 + 0x704;
-    uStack_40 = *(uint32_t *)(param_1 + 0x5c);
+    (*(int *)&auStack_44[0]) = iVar2 + 0x704;
+    auStack_44[1] = *(uint32_t *)(param_1 + 0x5c);
     _cfg_3c.puStack_2c = &DAT_1059e4d0/*ROM*/;
-    _cfg_3c.piStack_38 = &iStack_44;
+    _cfg_3c.piStack_38 = (int *)&auStack_44[0];
     _cfg_3c.uStack_34 = 0x700004;
     iVar1 = param_1 + 4;
     puVar3 = (uint32_t *)(param_1 + 0x68);

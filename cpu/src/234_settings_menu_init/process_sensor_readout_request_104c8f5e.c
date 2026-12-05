@@ -26,8 +26,7 @@ bool process_sensor_readout_request_104c8f5e(int param_1)
   uint8_t auStack_260 [20];
   cls_105b9458 cStack_22c;
   uint32_t auStack_18 [2];
-  int iStack_10;
-  uint uStack_c;
+  uint32_t auStack_10[2];
   
   piVar10 = (int *)auStack_260;
   cls_105b9458_new(&cStack_22c);
@@ -61,11 +60,11 @@ LAB_104c91d8:
   prepare_and_dispatch_event_104be6aa(iVar2,param_1 + 0x18,2,uVar3,*piVar10,piVar10[1]);
   bVar6 = false;
   if (extraout_r4 != 0) {
-    uStack_c = 0;
+    auStack_10[1] = 0;
     do {
-      eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x34),uStack_c);
-    } while ((uStack_c & 0xe000000) == 0);
+      eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&auStack_10[1],_DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg((uint32_t *)(param_1 + 0x34),auStack_10[1]);
+    } while ((auStack_10[1] & 0xe000000) == 0);
     branch_on_byte_at_fd98(*(uint32_t *)(param_1 + 0x48));
     bVar6 = true;
     if (*(int *)(param_1 + 0x40) == 0) {
@@ -86,15 +85,15 @@ LAB_104c91d8:
     goto LAB_104c91d8;
   }
   alloc_and_zero_two_words_1045c3bc(auStack_18);
-  iStack_10 = 1;
+  (*(int *)&auStack_10[0]) = 1;
   uVar8 = *(uint32_t *)(param_1 + 0x4c);
   uVar3 = get_aligned_next_pointer((int)&cStack_22c);
   uVar1 = (*(code *)0x104bcd52/*ROM*/)(&cStack_22c);
-  *piVar10 = (int)&iStack_10;
+  *piVar10 = (int)(int *)&auStack_10[0];
   bVar5 = init_struct_and_call_two_helpers(uVar8,uVar3,uVar1,auStack_18,(uint32_t *)*piVar10);
   bVar6 = false;
   if (bVar5) {
-    iVar2 = compute_buffer_size_and_init(*(void **)(param_1 + 0xbc),auStack_18,iStack_10);
+    iVar2 = compute_buffer_size_and_init(*(void **)(param_1 + 0xbc),auStack_18,(*(int *)&auStack_10[0]));
     if (iVar2 == 0) {
       if (*(int *)(*(int *)(param_1 + 0xbc) + 0x10) == 2) {
         *(uint8_t *)(param_1 + 0x219) = 1;
@@ -113,7 +112,7 @@ LAB_104c91d8:
     uVar9 = *(uint32_t *)(iVar2 + 0x28);
     *piVar10 = *(uint32_t *)(iVar2 + 0x20);
     piVar10[2] = uVar9;
-    iVar2 = iStack_10;
+    iVar2 = (*(int *)&auStack_10[0]);
     piVar10[1] = uVar1;
     piVar10[3] = iVar2;
     piVar10[4] = iVar2;

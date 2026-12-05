@@ -88,8 +88,7 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
   uint16_t uStack_d4;
   uint16_t uStack_d2;
   uint16_t uStack_d0;
-  uint32_t uStack_cc;
-  int iStack_c8;
+  uint32_t auStack_cc[2];
   short sStack_c4;
   ushort uStack_c2;
   ushort uStack_c0;
@@ -350,7 +349,7 @@ LAB_104f5298:
       reg_framework_send(*(int *)(param_1 + 0x34) + 8, &iStack_124, 0x2);
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
-      uStack_cc = 0;
+      auStack_cc[0] = 0;
       uStack_a8 = 0;
       pvStack_a4 = (void *)0x0;
       uStack_a0 = 0;
@@ -390,7 +389,7 @@ LAB_104f5298:
         uStack_a7 = 1;
         pvStack_a4 = pvVar12;
       }
-      iStack_c8 = iVar21;
+      (*(int *)&auStack_cc[1]) = iVar21;
       pvStack_bc = pvVar11;
       uStack_b8 = uStack_88;
       uStack_b6 = uStack_88;
@@ -398,7 +397,7 @@ LAB_104f5298:
       uStack_9f = uStack_a0;
       uStack_98 = uStack_9e;
       eventflag_clr_flg(puVar15,1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&uStack_cc));
+      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&auStack_cc[0]));
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);

@@ -34,26 +34,23 @@ int resolve_file_path_and_read(int param_1,char *param_2,int *param_3,int *param
   int iStack_40;
   int *piStack_3c;
   int iStack_38;
-  uint uStack_34;
-  int iStack_30;
-  uint uStack_2c;
-  int iStack_28;
+  uint32_t auStack_34[4];
   
   *(uint8_t *)(param_4 + 9) = 0;
   if ((*param_2 == '\\') || (*param_2 == '/')) {
     piStack_3c = (int *)0x0;
   }
   else {
-    iVar4 = allocate_lens_update_slot(&iStack_28);
+    iVar4 = allocate_lens_update_slot((int *)&auStack_34[3]);
     if (iVar4 != 0) {
       return iVar4;
     }
-    piStack_3c = *(int **)((uint)*(ushort *)(param_1 + 10) * 8 + iStack_28 + 0xc);
+    piStack_3c = *(int **)((uint)*(ushort *)(param_1 + 10) * 8 + (*(int *)&auStack_34[3]) + 0xc);
   }
   piVar5 = piStack_3c;
   local_2e3[1] = 0;
-  pcVar2 = (char *)parse_delimited_token(param_2,local_2e3 + 1,(int *)&uStack_34,&iStack_30);
-  if (uStack_34 != 0) {
+  pcVar2 = (char *)parse_delimited_token(param_2,local_2e3 + 1,(int *)&auStack_34[0],(int *)&auStack_34[1]);
+  if (auStack_34[0] != 0) {
     for (pcVar3 = local_2e3; *pcVar3 == '\0'; pcVar3 = pcVar3 + -1) {
     }
     while ((*pcVar3 == '.' || (*pcVar3 == ' '))) {
@@ -71,7 +68,7 @@ int resolve_file_path_and_read(int param_1,char *param_2,int *param_3,int *param
     if (piVar5 == (int *)0x0) {
 LAB_1053afba:
       *param_3 = *(int *)(param_1 + 0x28);
-      if (uStack_34 == 0) {
+      if (auStack_34[0] == 0) {
         *param_4 = *param_3;
         param_4[1] = 0;
         param_4[2] = 0;
@@ -91,7 +88,7 @@ LAB_1053afba:
       }
 LAB_1053b098:
       while( true ) {
-        if (uStack_34 < 2) {
+        if (auStack_34[0] < 2) {
           iVar4 = init_lens_update_context_1053b0ae(pcVar2,param_4);
           return iVar4;
         }
@@ -110,19 +107,19 @@ LAB_1053b098:
         }
         *param_3 = param_4[3];
         pcVar2 = pcVar2 + iStack_38 + 1;
-        uStack_34 = uStack_34 - 1;
+        auStack_34[0] = auStack_34[0] - 1;
       }
       return -0x14;
     }
-    if (iStack_30 == 0) {
+    if ((*(int *)&auStack_34[1]) == 0) {
       if (piVar5 != (int *)0x0) {
         *param_3 = piVar5[3];
-        if (uStack_34 == 0) {
+        if (auStack_34[0] == 0) {
           iVar4 = dispatch_param2_command(param_1,piVar5,local_2e3 + 3);
           if (iVar4 != 0) {
             return iVar4;
           }
-          iVar4 = validate_block_sequence(local_2e3 + 3,piVar5[2],&uStack_2c);
+          iVar4 = validate_block_sequence(local_2e3 + 3,piVar5[2],&auStack_34[2]);
           if (iVar4 != 0) {
             return -0x38f;
           }
@@ -152,6 +149,6 @@ LAB_1053b098:
       goto LAB_1053afba;
     }
     piVar5 = (int *)piVar5[4];
-    iStack_30 = iStack_30 + -1;
+    (*(int *)&auStack_34[1]) = (*(int *)&auStack_34[1]) + -1;
   } while( true );
 }

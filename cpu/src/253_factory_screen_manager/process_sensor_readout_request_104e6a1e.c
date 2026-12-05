@@ -39,11 +39,7 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
   uint16_t uStack_72;
   int iStack_70;
   uint uStack_6c;
-  uint uStack_68;
-  int iStack_64;
-  uint uStack_60;
-  uint32_t uStack_5c;
-  uint32_t uStack_58;
+  uint32_t auStack_68[5];
   void *pvStack_54;
   uint32_t uStack_50;
   int auStack_4c[2];
@@ -98,8 +94,8 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                       uStack_72 = uStack_2a6;
                       iStack_70 = iStack_2ac;
                       uStack_6c = uStack_2b0;
-                      uStack_68 = 0;
-                      uStack_58 = 0;
+                      auStack_68[0] = 0;
+                      auStack_68[4] = 0;
                       pvStack_54 = (void *)0x0;
                       uStack_50 = 0;
                       uStack_7c = uVar5;
@@ -109,7 +105,7 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                         }
                         else {
                           uVar2 = unsigned_divide(iStack_2ac - 1,*(uint *)((int)pvVar4 + 0x10));
-                          iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)pvVar4,uStack_2b0,uVar2,&uStack_68);
+                          iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)pvVar4,uStack_2b0,uVar2,&auStack_68[0]);
                         }
                         if (iVar1 != 0) {
                           if (iVar1 == -0x1f5) {
@@ -121,7 +117,7 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                           decrement_lens_update_step(uVar5,piStack_80);
                           return iVar1;
                         }
-                        iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)pvVar4,uStack_68,1,&uStack_c);
+                        iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)pvVar4,auStack_68[0],1,&uStack_c);
                         if (iVar1 != 0) {
                           release_heap_block_1047f9bc(pvStack_54);
                           pvStack_54 = (void *)0x0;
@@ -138,14 +134,14 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                         }
                       }
                       if ((param_2 & 8) == 0) {
-                        iStack_64 = 0;
-                        uStack_60 = uStack_2b0;
+                        (*(int *)&auStack_68[1]) = 0;
+                        auStack_68[2] = uStack_2b0;
                       }
                       else {
-                        iStack_64 = iStack_2ac;
-                        uStack_60 = uStack_68;
+                        (*(int *)&auStack_68[1]) = iStack_2ac;
+                        auStack_68[2] = auStack_68[0];
                       }
-                      uStack_5c = 0;
+                      auStack_68[3] = 0;
                       iVar3 = (*(code *)0x10538b86/*ROM*/)(pvVar4,&piStack_80,&iStack_14);
                       if (iVar3 == 0) {
                         if ((uStack_18 == 0) || (iVar3 = try_primary_then_fallback_loader(pvVar4), iVar3 == 0)) {

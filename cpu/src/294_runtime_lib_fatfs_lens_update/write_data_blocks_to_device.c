@@ -29,9 +29,7 @@ int write_data_blocks_to_device(uint32_t param_1)
   int in_stack_00000010;
   uint in_stack_00000014;
   int *in_stack_00000018;
-  int iStack_44;
-  uint uStack_40;
-  uint uStack_3c;
+  uint32_t auStack_44[3];
   uint auStack_38[3];
   int auStack_2c[3];
   uint32_t uStack_20;
@@ -61,20 +59,20 @@ int write_data_blocks_to_device(uint32_t param_1)
               iStack_10 = *(int *)(*piStack_c + 0xc);
               if (*(short *)(*(int *)(iStack_10 + 100) + 0xe) == 0) {
                 iVar1 = 0;
-                iStack_44 = in_stack_00000010;
+                (*(int *)&auStack_44[0]) = in_stack_00000010;
                 auStack_2c[1] = 0;
                 if (piStack_c[7] == 0) {
                   auStack_38[0] = piStack_c[5];
-                  uStack_3c = 0;
+                  auStack_44[2] = 0;
                 }
                 else {
-                  uStack_3c = compute_modulo_10544c28(piStack_c[7],*(uint *)(iStack_10 + 0x10));
-                  if (uStack_3c == 0) {
+                  auStack_44[2] = compute_modulo_10544c28(piStack_c[7],*(uint *)(iStack_10 + 0x10));
+                  if (auStack_44[2] == 0) {
                     iVar1 = dispatch_lens_fw_update_step_1053d2bc(iStack_10,piStack_c[8],1,&auStack_38[0]);
                     if (iVar1 != 0) {
 LAB_10540650:
-                      *in_stack_00000018 = iStack_44 - in_stack_00000010;
-                      if (iStack_44 - in_stack_00000010 == 0) {
+                      *in_stack_00000018 = (*(int *)&auStack_44[0]) - in_stack_00000010;
+                      if ((*(int *)&auStack_44[0]) - in_stack_00000010 == 0) {
                         return iVar1;
                       }
                       piStack_c[8] = auStack_2c[0];
@@ -92,9 +90,9 @@ LAB_10540650:
                 }
                 auStack_38[1] = 0;
                 auStack_38[2] = 0;
-                uStack_40 = in_stack_00000014;
-                uVar2 = unsigned_divide(uStack_3c + in_stack_00000014,*(uint *)(iStack_10 + 0x10));
-                uVar3 = compute_modulo_10544c28(uStack_3c + uStack_40,*(uint *)(iVar4 + 0x10));
+                auStack_44[1] = in_stack_00000014;
+                uVar2 = unsigned_divide(auStack_44[2] + in_stack_00000014,*(uint *)(iStack_10 + 0x10));
+                uVar3 = compute_modulo_10544c28(auStack_44[2] + auStack_44[1],*(uint *)(iVar4 + 0x10));
                 if (uVar3 != 0) {
                   uVar2 = uVar2 + 1;
                 }
@@ -113,13 +111,13 @@ LAB_10540650:
                       if (uVar2 < auStack_38[1]) {
                         auStack_38[1] = uVar2;
                       }
-                      iVar1 = (*(code *)0x105431d4/*ROM*/)(iStack_10,&auStack_38[0],&iStack_44,&auStack_2c[0]);
-                      uStack_3c = 0;
-                      iStack_44 = iStack_44 + auStack_2c[1];
-                      uStack_40 = uStack_40 - auStack_2c[1];
+                      iVar1 = (*(code *)0x105431d4/*ROM*/)(iStack_10,&auStack_38[0],(int *)&auStack_44[0],&auStack_2c[0]);
+                      auStack_44[2] = 0;
+                      (*(int *)&auStack_44[0]) = (*(int *)&auStack_44[0]) + auStack_2c[1];
+                      auStack_44[1] = auStack_44[1] - auStack_2c[1];
                       uVar2 = uVar2 - auStack_38[1];
                       if (iVar1 < 0) goto LAB_10540650;
-                      if (uStack_40 == 0) break;
+                      if (auStack_44[1] == 0) break;
                       if (auStack_2c[2] == 0x40) {
                         auStack_38[0] = piStack_c[0xc];
                         auStack_38[1] = 0;
@@ -137,7 +135,7 @@ LAB_10540650:
                   } while (auStack_2c[2] < 0x48);
                 }
                 do {
-                  if (uStack_40 == 0) goto LAB_10540650;
+                  if (auStack_44[1] == 0) goto LAB_10540650;
                   uStack_1c = auStack_38[0];
                   if ((auStack_38[0] < 2) || (*(uint *)(iStack_10 + 0x4c) < auStack_38[0])) {
                     iVar1 = -0x390;
@@ -149,10 +147,10 @@ LAB_10540650:
                     auStack_38[1] = uVar2;
                   }
                   puStack_18 = &auStack_38[0];
-                  iVar1 = (*(code *)0x105431d4/*ROM*/)(iStack_10,&auStack_38[0],&iStack_44,&auStack_2c[0]);
-                  uStack_3c = 0;
-                  iStack_44 = iStack_44 + auStack_2c[1];
-                  uStack_40 = uStack_40 - auStack_2c[1];
+                  iVar1 = (*(code *)0x105431d4/*ROM*/)(iStack_10,&auStack_38[0],(int *)&auStack_44[0],&auStack_2c[0]);
+                  auStack_44[2] = 0;
+                  (*(int *)&auStack_44[0]) = (*(int *)&auStack_44[0]) + auStack_2c[1];
+                  auStack_44[1] = auStack_44[1] - auStack_2c[1];
                   uVar2 = uVar2 - auStack_38[1];
                   if (iVar1 < 0) goto LAB_10540650;
                   auStack_38[0] = auStack_38[2];

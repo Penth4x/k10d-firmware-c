@@ -31,10 +31,7 @@ int iterate_32byte_records(uint32_t param_1,int param_2)
   uint32_t in_stack_00000014;
   uint8_t auStack_2c8 [8];
   byte abStack_2c0 [672];
-  int iStack_20;
-  uint32_t uStack_1c;
-  uint uStack_18;
-  uint uStack_14;
+  uint32_t auStack_20[4];
   byte *pbStack_10;
   uint uStack_c;
   
@@ -45,19 +42,19 @@ int iterate_32byte_records(uint32_t param_1,int param_2)
         return -999;
       }
       pbStack_10 = abStack_2c0;
-      iVar2 = validate_and_dispatch_lens_write(in_stack_00000010,*(uint32_t *)(param_2 + 0x1c),&pbStack_10,&uStack_14)
+      iVar2 = validate_and_dispatch_lens_write(in_stack_00000010,*(uint32_t *)(param_2 + 0x1c),&pbStack_10,&auStack_20[3])
       ;
-      uVar1 = compute_modulo_10544c28(*(int *)(param_2 + 0x1c) - 1,uStack_14);
+      uVar1 = compute_modulo_10544c28(*(int *)(param_2 + 0x1c) - 1,auStack_20[3]);
     }
     else {
       uVar1 = *(uint *)(param_2 + 0x20);
       iVar2 = *(int *)(param_2 + 0x24);
-      *piVar4 = (int)&uStack_14;
+      *piVar4 = (int)&auStack_20[3];
       piVar4[1] = param_2 + 0x20;
       iVar2 = write_block_with_offset_check(in_stack_00000010,uVar1,iVar2,(int *)&pbStack_10,(uint32_t *)*piVar4,
                            (uint *)piVar4[1]);
-      while (uStack_14 < *(uint *)(param_2 + 0x24)) {
-        *(uint *)(param_2 + 0x24) = *(uint *)(param_2 + 0x24) - uStack_14;
+      while (auStack_20[3] < *(uint *)(param_2 + 0x24)) {
+        *(uint *)(param_2 + 0x24) = *(uint *)(param_2 + 0x24) - auStack_20[3];
       }
       uVar1 = *(int *)(param_2 + 0x24) - 1;
     }
@@ -68,7 +65,7 @@ int iterate_32byte_records(uint32_t param_1,int param_2)
       return -0x38f;
     }
     pbStack_10 = pbStack_10 + uVar1 * 0x20;
-    uVar1 = uStack_14 - uVar1;
+    uVar1 = auStack_20[3] - uVar1;
 LAB_10539b4a:
     do {
       if (*pbStack_10 != 0xe5) {
@@ -102,10 +99,10 @@ LAB_10539b4a:
             goto LAB_10539b4a;
           }
           if (uVar1 < uVar3) {
-            iStack_20 = *(int *)(param_2 + 0x20);
-            uStack_1c = *(uint32_t *)(param_2 + 0x24);
-            uStack_18 = uVar3;
-            iVar2 = dispatch_param2_command((int)in_stack_00000010,&iStack_20,abStack_2c0);
+            (*(int *)&auStack_20[0]) = *(int *)(param_2 + 0x20);
+            auStack_20[1] = *(uint32_t *)(param_2 + 0x24);
+            auStack_20[2] = uVar3;
+            iVar2 = dispatch_param2_command((int)in_stack_00000010,(int *)&auStack_20[0],abStack_2c0);
             if (iVar2 != 0) {
               return iVar2;
             }

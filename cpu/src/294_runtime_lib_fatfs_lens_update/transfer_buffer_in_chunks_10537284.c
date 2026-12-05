@@ -25,27 +25,26 @@ int transfer_buffer_in_chunks_10537284(void *param_1,uint param_2,uint32_t *para
   uint uVar4;
   void *pvVar5;
   uintptr_t sp;
-  uint uStack_28;
-  int iStack_24;
+  uint32_t auStack_28[2];
   
   uVar4 = *(uint *)((int)param_1 + 0x10);
   uVar2 = param_2;
   if (uVar4 <= (uint)param_3[2]) {
     uVar2 = unsigned_divide(param_3[2],uVar4);
-    iVar3 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_2,uVar2,&uStack_28);
+    iVar3 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_2,uVar2,&auStack_28[0]);
     if (iVar3 != 0) {
       return iVar3;
     }
-    uVar2 = uStack_28;
-    if (*(uint *)((int)param_1 + 0x50) < uStack_28) {
+    uVar2 = auStack_28[0];
+    if (*(uint *)((int)param_1 + 0x50) < auStack_28[0]) {
       return -2;
     }
   }
-  uStack_28 = uVar2;
+  auStack_28[0] = uVar2;
   uVar2 = compute_modulo_10544c28(param_3[2],uVar4);
   pvVar5 = (void *)*param_3;
   while( true ) {
-    iVar3 = lens_fw_get_block_ptr(param_1,uStack_28,&iStack_24);
+    iVar3 = lens_fw_get_block_ptr(param_1,auStack_28[0],(int *)&auStack_28[1]);
     if (iVar3 < 0) {
       return iVar3;
     }
@@ -53,12 +52,12 @@ int transfer_buffer_in_chunks_10537284(void *param_1,uint param_2,uint32_t *para
     if (uVar4 < uVar2 + iVar3) {
       iVar3 = uVar4 - uVar2;
     }
-    memcpy_bytes(pvVar5,(char *)(iStack_24 + 8 + uVar2),iVar3);
+    memcpy_bytes(pvVar5,(char *)((*(int *)&auStack_28[1]) + 8 + uVar2),iVar3);
     iVar1 = param_3[1];
     pvVar5 = (void *)((int)pvVar5 + iVar3);
     param_3[1] = iVar1 - iVar3;
     if ((iVar1 - iVar3 != 0) &&
-       (iVar3 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,uStack_28,1,&uStack_28), iVar3 != 0)) break;
+       (iVar3 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,auStack_28[0],1,&auStack_28[0]), iVar3 != 0)) break;
     uVar2 = 0;
     if (param_3[1] == 0) {
       return 0;

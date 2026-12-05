@@ -21,14 +21,13 @@ void copy_and_dispatch_two_params(void *dest_buf, void *src_ptr)
 {
   int off;
   uint8_t dst_buf[8];
-  uint pair_hi;
-  uint32_t pair_lo;
+  uint32_t pair[2];               /* 8-byte pair filled by alloc_two_word_pair */
   uint8_t clamp_dest[8];
   int idx;
 
-  alloc_two_word_pair_1045c3dc(&pair_hi, 1, 1);
-  clamp_difference_to_two_words(clamp_dest, src_ptr, &pair_hi);
-  /* copy the clamped pair into dst_buf (stock: pair_lo and clamp_dest are adjacent frame slots, and the
+  alloc_two_word_pair_1045c3dc(pair, 1, 1);
+  clamp_difference_to_two_words(clamp_dest, src_ptr, pair);
+  /* copy the clamped pair into dst_buf (stock: the pair and clamp_dest are adjacent frame slots, and the
    * decompile read clamp_dest as &pair_lo + 4 / + 8) */
   idx = 8;
   do {
@@ -38,6 +37,6 @@ void copy_and_dispatch_two_params(void *dest_buf, void *src_ptr)
   } while (off != 0);
   copy_four_words(dest_buf, dst_buf);
   free_heap_if_flagged_1045c402(dst_buf, 2);
-  free_heap_if_flagged_1045c402(&pair_hi, 2);
+  free_heap_if_flagged_1045c402(pair, 2);
   return;
 }

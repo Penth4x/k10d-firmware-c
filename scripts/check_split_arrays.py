@@ -29,13 +29,14 @@ def runs(text):
         if ty not in SZ: continue
         off = int(m.group(3) or m.group(4), 16)
         locs[name] = (ty, off)
-    byoff = {(ty, off): n for n, (ty, off) in locs.items()}
+    # group by element SIZE, not type name: `uint pair_hi; uint32_t pair_lo;` is one 8-byte pair
+    byoff = {(SZ[ty], off): n for n, (ty, off) in locs.items()}
     out = []
     for n, (ty, off) in locs.items():
         if not re.search(r'&\s*%s\b' % n, text): continue
         es, run, o = SZ[ty], [n], off - SZ[ty]
-        while (ty, o) in byoff:
-            run.append(byoff[(ty, o)]); o -= es
+        while (es, o) in byoff:
+            run.append(byoff[(es, o)]); o -= es
         if len(run) >= 2: out.append((ty, run))
     return out
 
@@ -53,14 +54,25 @@ def fix(text):
         arr = 'auStack_%s' % off
         while re.search(r'\b%s\b' % arr, text): arr += '_'
         lines = text.split('\n')
-        idx = [i for i, l in enumerate(lines) if re.fullmatch(r'\s+%s\s+(%s)\s*;' % (ty, '|'.join(run)), l)]
-        if len(idx) != len(run): continue
-        lines[idx[0]] = '  %s %s[%d];' % (ty, arr, len(run))
+        decl = {}
+        for i, l in enumerate(lines):
+            m = re.fullmatch(r'\s+(\w+)\s+(%s)\s*;' % '|'.join(run), l)
+            if m: decl[m.group(2)] = (i, m.group(1))
+        if len(decl) != len(run): continue
+        # one element type for the array (the unsigned one of that size); an element whose own type
+        # differs (int beside uint32_t) keeps it through a typed access, so signedness never changes
+        es = SZ[decl[run[0]][1]]
+        aty = {1: 'uint8_t', 2: 'uint16_t', 4: 'uint32_t'}[es]
+        idx = sorted(i for i, _ in decl.values())
+        lines[idx[0]] = '  %s %s[%d];' % (aty, arr, len(run))
         for i in reversed(idx[1:]): del lines[i]
         text = '\n'.join(lines)
         for i, v in enumerate(run):
-            text = re.sub(r'&\s*%s\b' % v, '&%s[%d]' % (arr, i), text)
-            text = re.sub(r'\b%s\b' % v, '%s[%d]' % (arr, i), text)
+            vt = decl[v][1]
+            same = vt == aty or (vt, aty) in (('uint', 'uint32_t'), ('ushort', 'uint16_t'), ('byte', 'uint8_t'))
+            ref = '%s[%d]' % (arr, i) if same else '(*(%s *)&%s[%d])' % (vt, arr, i)
+            text = re.sub(r'&\s*%s\b' % v, '&' + ref if same else '(%s *)&%s[%d]' % (vt, arr, i), text)
+            text = re.sub(r'\b%s\b' % v, ref, text)
         n += 1
     return text, n
 

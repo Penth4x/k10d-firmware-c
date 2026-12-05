@@ -50,19 +50,13 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
   uint8_t auStack_324 [40];
   cls_105b9458 cStack_27c;
   uint32_t auStack_68 [2];
-  uint32_t uStack_60;
-  int iStack_5c;
-  int iStack_58;
-  int iStack_54;
+  uint32_t auStack_60[4];
   uint16_t uStack_50;
   uint16_t uStack_4e;
   uint16_t uStack_4c;
   uint16_t uStack_4a;
   uint16_t uStack_48;
-  uint32_t uStack_44;
-  int iStack_40;
-  int iStack_3c;
-  int iStack_38;
+  uint32_t auStack_44[4];
   uint16_t uStack_34;
   uint16_t uStack_32;
   uint16_t uStack_30;
@@ -91,10 +85,10 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     uStack_4c = 0;
     uStack_4a = 0;
     uStack_48 = 0;
-    iStack_5c = cStack_27c.field_0x20;
-    iStack_58 = cStack_27c.field_0x24;
-    iStack_54 = cStack_27c.field_0x28;
-    uStack_60 = cStack_27c.field_0x1c;
+    (*(int *)&auStack_60[1]) = cStack_27c.field_0x20;
+    (*(int *)&auStack_60[2]) = cStack_27c.field_0x24;
+    (*(int *)&auStack_60[3]) = cStack_27c.field_0x28;
+    auStack_60[0] = cStack_27c.field_0x1c;
     ppuVar17 = &cStack_27c.field_0x2c;
     uVar18 = return_first_word_1045c514(ppuVar17);
     uStack_4c = (uint16_t)uVar18;
@@ -110,12 +104,12 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     bVar1 = *pbVar7;
     uStack_48 = uStack_4a;
     *(ushort *)(puVar24 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[param_4];
-    forward_event_with_payload(uVar18,&uStack_60,(ushort)bVar1,(ushort)bVar3,*(uint16_t *)(puVar24 + 2));
+    forward_event_with_payload(uVar18,&auStack_60[0],(ushort)bVar1,(ushort)bVar3,*(uint16_t *)(puVar24 + 2));
     uStack_34 = 0;
-    iStack_40 = *(int *)(param_2 + 0x20);
-    iStack_3c = *(int *)(param_2 + 0x24);
-    iStack_38 = *(int *)(param_2 + 0x28);
-    uStack_44 = *(uint32_t *)(param_2 + 0x1c);
+    (*(int *)&auStack_44[1]) = *(int *)(param_2 + 0x20);
+    (*(int *)&auStack_44[2]) = *(int *)(param_2 + 0x24);
+    (*(int *)&auStack_44[3]) = *(int *)(param_2 + 0x28);
+    auStack_44[0] = *(uint32_t *)(param_2 + 0x1c);
     uStack_32 = uStack_34;
     uStack_30 = uStack_34;
     uStack_2e = uStack_34;
@@ -150,7 +144,7 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     *(ushort *)(puVar24 + 0x1e) = (ushort)bVar1;
     *(ushort *)(puVar24 + 0x22) = (ushort)bVar3;
     *(ushort *)(puVar24 + 0x26) = (ushort)bVar4;
-    iVar16 = compute_six_fixed_point_values(uVar18,&uStack_44,&uStack_60,0x100,*(uint16_t *)(puVar24 + 2),
+    iVar16 = compute_six_fixed_point_values(uVar18,&auStack_44[0],&auStack_60[0],0x100,*(uint16_t *)(puVar24 + 2),
                           *(int **)(puVar24 + 4),*(int **)(puVar24 + 8),*(int **)(puVar24 + 0xc),
                           *(int **)(puVar24 + 0x10),*(int **)(puVar24 + 0x14),
                           *(int **)(puVar24 + 0x18),*(uint16_t *)(puVar24 + 0x1e),
@@ -166,10 +160,10 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
         }
       }
       else {
-        iStack_5c = *(int *)((int)param_3 + 0x20);
-        iStack_58 = *(int *)((int)param_3 + 0x24);
-        iStack_54 = *(int *)((int)param_3 + 0x28);
-        uStack_60 = *(uint32_t *)((int)param_3 + 0x1c);
+        (*(int *)&auStack_60[1]) = *(int *)((int)param_3 + 0x20);
+        (*(int *)&auStack_60[2]) = *(int *)((int)param_3 + 0x24);
+        (*(int *)&auStack_60[3]) = *(int *)((int)param_3 + 0x28);
+        auStack_60[0] = *(uint32_t *)((int)param_3 + 0x1c);
         puVar13 = (uint32_t *)((int)param_3 + 0x2c);
         uVar18 = return_first_word_1045c514(puVar13);
         uStack_4c = (uint16_t)uVar18;
@@ -183,11 +177,11 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
         bVar2 = *pbVar7;
         uStack_48 = uStack_4a;
         *(ushort *)(puVar24 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[param_4];
-        forward_event_with_payload(uVar18,&uStack_60,(ushort)bVar2,(ushort)bVar5,*(uint16_t *)(puVar24 + 2));
-        iStack_40 = cStack_27c.field_0x20;
-        iStack_3c = cStack_27c.field_0x24;
-        iStack_38 = cStack_27c.field_0x28;
-        uStack_44 = cStack_27c.field_0x1c;
+        forward_event_with_payload(uVar18,&auStack_60[0],(ushort)bVar2,(ushort)bVar5,*(uint16_t *)(puVar24 + 2));
+        (*(int *)&auStack_44[1]) = cStack_27c.field_0x20;
+        (*(int *)&auStack_44[2]) = cStack_27c.field_0x24;
+        (*(int *)&auStack_44[3]) = cStack_27c.field_0x28;
+        auStack_44[0] = cStack_27c.field_0x1c;
         uVar18 = return_first_word_1045c514(ppuVar17);
         uStack_30 = (uint16_t)uVar18;
         uVar18 = return_first_word_1045c514(ppuVar17);
@@ -215,7 +209,7 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
         *(ushort *)(puVar24 + 0x1e) = (ushort)bVar1;
         *(ushort *)(puVar24 + 0x22) = (ushort)bVar3;
         *(ushort *)(puVar24 + 0x26) = (ushort)bVar4;
-        iVar16 = compute_six_fixed_point_values(uVar18,&uStack_44,&uStack_60,0x100,*(uint16_t *)(puVar24 + 2),
+        iVar16 = compute_six_fixed_point_values(uVar18,&auStack_44[0],&auStack_60[0],0x100,*(uint16_t *)(puVar24 + 2),
                               *(int **)(puVar24 + 4),*(int **)(puVar24 + 8),*(int **)(puVar24 + 0xc)
                               ,*(int **)(puVar24 + 0x10),*(int **)(puVar24 + 0x14),
                               *(int **)(puVar24 + 0x18),*(uint16_t *)(puVar24 + 0x1e),

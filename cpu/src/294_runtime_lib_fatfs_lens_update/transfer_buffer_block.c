@@ -28,8 +28,7 @@ int transfer_buffer_block(void)
   uint in_stack_00000018;
   uint *in_stack_0000001c;
   uint uStack_18;
-  int iStack_10;
-  uint uStack_c;
+  uint32_t auStack_10[2];
   
   uVar1 = *(uint *)((int)in_stack_00000010 + 0x10);
   *r7_in = *in_stack_0000001c;
@@ -41,17 +40,17 @@ int transfer_buffer_block(void)
       if (iVar2 != -5) {
         return iVar2;
       }
-      iVar2 = lens_fw_get_block_ptr(in_stack_00000010,*in_stack_0000001c,&iStack_10);
+      iVar2 = lens_fw_get_block_ptr(in_stack_00000010,*in_stack_0000001c,(int *)&auStack_10[0]);
       if (iVar2 != 0) {
         return -0x389;
       }
-      fill_byte_array((char *)(iStack_10 + 8 + in_stack_00000014),0,uVar1 - in_stack_00000014);
-      iVar2 = transmit_data_block_with_retry(in_stack_00000010,iStack_10 + 8,*in_stack_0000001c,(int *)&uStack_c);
+      fill_byte_array((char *)((*(int *)&auStack_10[0]) + 8 + in_stack_00000014),0,uVar1 - in_stack_00000014);
+      iVar2 = transmit_data_block_with_retry(in_stack_00000010,(*(int *)&auStack_10[0]) + 8,*in_stack_0000001c,(int *)&auStack_10[1]);
       clear_lens_update_entry(in_stack_00000010,*in_stack_0000001c);
       if (iVar2 != 0) {
         return iVar2;
       }
-      *in_stack_0000001c = uStack_c;
+      *in_stack_0000001c = auStack_10[1];
     }
     *r7_in = *in_stack_0000001c;
     if (uVar1 - in_stack_00000014 < in_stack_00000018) {

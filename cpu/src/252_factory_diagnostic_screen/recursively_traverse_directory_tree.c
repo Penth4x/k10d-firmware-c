@@ -29,8 +29,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
   uint32_t uStack_150;
   char acStack_14c [256];
   char acStack_35 [33];
-  uint uStack_14;
-  int iStack_10;
+  uint32_t auStack_14[2];
   uint16_t uStack_a;
   
   puVar6 = (uint32_t *)auStack_18c;
@@ -49,9 +48,9 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     uStack_150 = -0x2c;
     cls_105ab468_new((cls_105ab468 *)((int)acStack_35 + 1));
     _cfg_4c.uStack_44 = 0;
-    uStack_14 = 0;
+    auStack_14[0] = 0;
     uStack_170 = 0;
-    iStack_10 = 0;
+    (*(int *)&auStack_14[1]) = 0;
     if (*(int *)(param_1 + 0x38) < *(int *)(param_1 + 0x34)) {
       iVar3 = *(int *)(param_1 + 0x4c);
       *puVar6 = (uintptr_t)(&_cfg_4c.uStack_4c);
@@ -64,7 +63,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
           if (iVar3 == 1) {
             uVar4 = allocate_queue_slot(param_1);
             if (uVar4 == 0xffffffff) break;
-            uStack_14 = uStack_14 + 1;
+            auStack_14[0] = auStack_14[0] + 1;
             if (uStack_170 == 0) {
               uStack_170 = uVar4;
             }
@@ -73,15 +72,15 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
             *piVar5 = uVar4 + 100;
             (((vtbl_entry*)(piVar5[6]))[8].fn)((int)((vtbl_entry*)(piVar5[6]))[8].adj + (int)piVar5,uVar2);
             invoke_virtual_slot_14_104e6148((void *)param_1,piVar5);
-            insert_sorted_list_entry((void *)param_1,uStack_14,uVar4,&iStack_10);
+            insert_sorted_list_entry((void *)param_1,auStack_14[0],uVar4,(int *)&auStack_14[1]);
             iVar3 = count_string_bytes((char *)uVar2);
             fill_byte_array(acStack_14c + iVar1 + 1,0,0xff - iVar1);
             while (iVar3 != 0) {
               iVar3 = iVar3 + -1;
               (acStack_14c + iVar1 + 1)[iVar3] = *(char *)(uVar2 + iVar3);
             }
-            *puVar6 = (uintptr_t)(&iStack_10);
-            iVar3 = recursively_traverse_directory_tree(param_1,acStack_14c,uVar4,(int *)&uStack_14,(int *)*puVar6);
+            *puVar6 = (uintptr_t)((int *)&auStack_14[1]);
+            iVar3 = recursively_traverse_directory_tree(param_1,acStack_14c,uVar4,(int *)&auStack_14[0],(int *)*puVar6);
             if (iVar3 == 0) break;
           }
           iVar3 = call_helper_with_lock_guard(*(int *)(param_1 + 0x4c),&_cfg_4c.uStack_4c);
@@ -89,10 +88,10 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
         call_three_helpers_on_param(*(int *)(param_1 + 0x4c),&_cfg_4c.uStack_4c);
       }
     }
-    empty_noop_stub_104e6164(param_1,uStack_170,uStack_14);
-    *param_4 = *param_4 + uStack_14;
-    *param_5 = *param_5 + iStack_10;
-    process_pending_event_list((void *)param_1,param_3,uStack_170,uStack_14);
+    empty_noop_stub_104e6164(param_1,uStack_170,auStack_14[0]);
+    *param_4 = *param_4 + auStack_14[0];
+    *param_5 = *param_5 + (*(int *)&auStack_14[1]);
+    process_pending_event_list((void *)param_1,param_3,uStack_170,auStack_14[0]);
     *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + -1;
     cls_105ab468_delete((cls_105ab468 *)(((uint8_t *)stk_frame + 0x0) + uStack_150),2);
     uVar2 = 1;

@@ -24,9 +24,9 @@ void dispatch_virtual_slot_3(cls_105d7078 *param_1,uint param_2,uint32_t param_3
   
   puVar1 = (uint32_t *)
            FUN_1052081e
-                     (*(uint32_t *)
+                     ((int *)*(uint32_t *)
                        (param_1->field_0x8 + (((int)(param_2 & 0xff00) >> 8) - 1U & 0xff) * 4),
-                      param_2 & 0xff, 0);
+                      param_2 & 0xff, (uint)param_3);   /* stock: r6 untouched = param_3 */
   uVar2 = 0;
   param_1->field_0xc = param_5;
   if (puVar1 != (uint32_t *)0x0) {

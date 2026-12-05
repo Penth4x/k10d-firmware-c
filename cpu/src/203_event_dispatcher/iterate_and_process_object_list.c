@@ -6,9 +6,9 @@
  *   process each, with recursive handling for nested structures.
  * summary:
  *   The function first calls a virtual method on param_4 (slot at offset 0x1c) to retrieve
- *   a count into local_c. It then allocates a structure via cls_105b6a00_new (constructor
+ *   a count into auStack_c[0]. It then allocates a structure via cls_105b6a00_new (constructor
  *   for cls_105b6a00) and initializes its fields with param_2, param_3, and param_5. It
- *   loops local_c times, calling virtual methods on param_4 and param_5 to process each
+ *   loops auStack_c[0] times, calling virtual methods on param_4 and param_5 to process each
  *   item. If a specific condition is met (iVar8 != 0 and subsequent checks), it may
  *   recursively call itself with a new count derived from param_4. Finally, it calls
  *   destroy_object_tree to finalize or commit the state.
@@ -37,22 +37,21 @@ int iterate_and_process_object_list(char *param_1,int *param_2,int param_3,int *
   int iStack_20;
   int *piStack_1c;
   int auStack_14[2];
-  ushort local_c;
-  uint16_t uStack_a;
+  uint16_t auStack_c[2];
   
   puVar9 = (uint32_t *)auStack_4c;
   iStack_20 = 0;
   auStack_14[0] = 0;
   bVar2 = false;
-  local_c = 0;
-  (((vtbl_entry*)(*param_4))[3].fn)((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&local_c,1,param_3)
+  auStack_c[0] = 0;
+  (((vtbl_entry*)(*param_4))[3].fn)((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&auStack_c[0],1,param_3)
   ;
-  iVar4 = validate_range_1_to_100(param_1,(uint)local_c);
+  iVar4 = validate_range_1_to_100(param_1,(uint)auStack_c[0]);
   if (iVar4 == 0) {
     return auStack_14[0];
   }
   iVar6 = param_3 + 2;
-  auStack_14[0] = cls_105b6a00_new((uint32_t *)0x0,(uint)local_c);
+  auStack_14[0] = cls_105b6a00_new((uint32_t *)0x0,(uint)auStack_c[0]);
   piStack_1c = param_2;
   iVar4 = 8;
   do {
@@ -63,23 +62,23 @@ int iterate_and_process_object_list(char *param_1,int *param_2,int param_3,int *
   *(int *)(auStack_14[0] + 0x28) = param_3;
   *(int **)(auStack_14[0] + 0x30) = param_5;
   uVar3 = 0;
-  if (local_c != 0) {
+  if (auStack_c[0] != 0) {
     iVar4 = iVar6;
     do {
-      uStack_a = 0;
+      auStack_c[1] = 0;
       (((vtbl_entry*)(*param_4))[3].fn)
-                ((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&uStack_a,1,iVar4);
+                ((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&auStack_c[1],1,iVar4);
       sVar1 = *(short *)(*param_5 + 0x18);
       pcVar7 = *(code **)(*param_5 + 0x1c);
       *puVar9 = 0;
-      iVar8 = (*pcVar7)((int)sVar1 + (int)param_5,uStack_a,0,0);
+      iVar8 = (*pcVar7)((int)sVar1 + (int)param_5,auStack_c[1],0,0);
       if (iVar8 != 0) {
         (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].fn)
                   (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].adj + iVar8,param_4,iVar4);
         forward_two_params_to_helper_104a874a(auStack_14[0],iVar8);
         iVar6 = iVar4 + 0xc;
         iVar5 = (((vtbl_entry*)(*param_5))[5].fn)
-                          ((int)((vtbl_entry*)(*param_5))[5].adj + (int)param_5,uStack_a);
+                          ((int)((vtbl_entry*)(*param_5))[5].adj + (int)param_5,auStack_c[1]);
         if ((iVar5 != 0) && (iVar8 = iterate_and_process_entries(param_1,(void*)(iVar8),param_4,param_5), iVar8 == 0)) {
           bVar2 = true;
           break;
@@ -88,7 +87,7 @@ int iterate_and_process_object_list(char *param_1,int *param_2,int param_3,int *
       iVar6 = iVar4 + 0xc;
       uVar3 = uVar3 + 1;
       iVar4 = iVar6;
-    } while (uVar3 < local_c);
+    } while (uVar3 < auStack_c[0]);
   }
   if (!bVar2) {
     auStack_14[1] = iStack_20;

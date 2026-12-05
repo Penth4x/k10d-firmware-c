@@ -16,40 +16,26 @@
 #include "globals.h"
 #include "funcs.h"
 
+/* dest = src's (x2, y2) + (1, 1): the size of the rectangle at src.
+ * Stock keeps the sum in one frame slot and moves it through two more before copying it out; the
+ * decompile expressed those moves as reads before/after a split local array (garbage in C). */
 void copy_struct_via_stack(void *dest,void *src)
 
 {
-  int *alloc_dst;
-  int loop_off;
-  int loop_cnt;
-  uint8_t tmp_buf [8];
-  int pair_buf [2];
-  int work_buf [11];
+  uint32_t one[2];                 /* the pair (1, 1) */
+  uint32_t pair[2];                /* copy_four_words_from_source: 8 bytes from src */
+  uint32_t sum[2];                 /* pair + one */
+  uint32_t result[2];
 
-  alloc_dst = work_buf + 5;
-  alloc_two_word_pair_1045c3dc((uint32_t *)alloc_dst,1,1);
-  copy_four_words_from_source_1045bfe8(pair_buf,src);
-  add_two_structs_into_param1(tmp_buf,pair_buf,alloc_dst);
-  loop_cnt = 8;
-  do {
-    loop_off = loop_cnt + -4;
-    *(uint32_t *)((int)work_buf + loop_cnt) = *(uint32_t *)((int)work_buf + loop_cnt + -0x10);
-    loop_cnt = loop_off;
-  } while (loop_off != 0);
-  free_heap_if_flagged_1045c402(tmp_buf,2);
-  free_heap_if_flagged_1045c402(pair_buf,2);
-  loop_cnt = 8;
-  do {
-    loop_off = loop_cnt + -4;
-    *(uint32_t *)((int)work_buf + loop_cnt + 8) = *(uint32_t *)((int)work_buf + loop_cnt);
-    loop_cnt = loop_off;
-  } while (loop_off != 0);
-  free_heap_if_flagged_1045c402(alloc_dst,2);
-  loop_cnt = 8;
-  do {
-    loop_off = loop_cnt + -4;
-    *(uint32_t *)(loop_off + (int)dest) = *(uint32_t *)((int)work_buf + loop_cnt + 8);
-    loop_cnt = loop_off;
-  } while (loop_off != 0);
+  alloc_two_word_pair_1045c3dc(one,1,1);
+  copy_four_words_from_source_1045bfe8(pair,src);
+  add_two_structs_into_param1(sum,(int *)pair,(int *)one);
+  result[0] = sum[0];
+  result[1] = sum[1];
+  free_heap_if_flagged_1045c402(sum,2);
+  free_heap_if_flagged_1045c402(pair,2);
+  free_heap_if_flagged_1045c402(one,2);
+  ((uint32_t *)dest)[0] = result[0];
+  ((uint32_t *)dest)[1] = result[1];
   return;
 }

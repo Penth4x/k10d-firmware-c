@@ -9333,7 +9333,7 @@ void cls_105b7f38_delete(cls_105b7f38 *param_1,uint param_2);
 uint32_t query_child_state_flag(cls_105b7f38 *param_1);
 uint32_t check_and_dispatch_event_104b2bb8(int param_1);
 uint32_t process_object_state_transition_104b2c12(int param_1);
-bool lazy_init_field_at_offset_0x18(int param_1);
+bool lazy_init_field_at_offset_0x18(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4);
 bool check_and_set_flag_if_zero_104b2c9a(int param_1);
 uint32_t process_pending_state_transition_104b2cc6(int param_1);
 uint32_t process_state_transition_104b2d26(int param_1);
@@ -9372,7 +9372,7 @@ bool call_subobject_if_flag_set(cls_105b7f68 *param_1,uint32_t *param_2,uint32_t
 void set_flag_on_nested_object_104b352e(cls_105b7f68 *param_1);
 void set_flag_on_nested_object_104b3542(cls_105b7f68 *param_1);
 bool call_subobject_then_set_flag(cls_105b7f68 *param_1,uint32_t *param_2,uint32_t param_3);
-void call_two_object_helpers_104b35ae(cls_105b7f68 *param_1);
+void call_two_object_helpers_104b35ae(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4);
 void release_and_set_flag_on_object_104b35d6(cls_105b7f68 *param_1);
 void set_flag_on_object_field_104b35fe(cls_105b7f68 *param_1);
 void set_flag_on_object_field_104b3614(cls_105b7f68 *param_1);

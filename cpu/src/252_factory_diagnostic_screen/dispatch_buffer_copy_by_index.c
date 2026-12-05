@@ -22,18 +22,17 @@ uint32_t dispatch_buffer_copy_by_index(int param_1,uint param_2,int param_3,int 
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  uint32_t uStack_10;
-  int iStack_c;
+  uint32_t auStack_10[2];
   
   uVar2 = 0;
   if ((param_2 < 100) || (*(int *)(param_1 + 0x1c) + 100U <= param_2)) {
     if ((param_2 == 3) || (param_2 == 5)) {
-      uStack_10 = 0;
-      iStack_c = 0;
-      uVar2 = indirect_call_via_table(param_1,&iStack_c,&uStack_10,param_2);
+      auStack_10[0] = 0;
+      (*(int *)&auStack_10[1]) = 0;
+      uVar2 = indirect_call_via_table(param_1,(int *)&auStack_10[1],&auStack_10[0],param_2);
       while (param_5 != 0) {
         param_5 = param_5 + -1;
-        *(uint8_t *)(param_5 + param_4) = *(uint8_t *)(param_5 + iStack_c + param_3);
+        *(uint8_t *)(param_5 + param_4) = *(uint8_t *)(param_5 + (*(int *)&auStack_10[1]) + param_3);
       }
     }
   }

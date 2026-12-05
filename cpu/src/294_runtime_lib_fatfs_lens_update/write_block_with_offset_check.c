@@ -23,8 +23,7 @@ int write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *pa
   int iVar1;
   uint uVar2;
   uintptr_t sp;
-  uint uStack_20;
-  int iStack_1c;
+  uint32_t auStack_20[2];
   
   *param_5 = *(uint32_t *)((int)param_1 + 0x18);
   uVar2 = (param_3 + -1) * 0x20;
@@ -32,8 +31,8 @@ int write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *pa
     *param_6 = param_2;
   }
   else {
-    uStack_20 = unsigned_divide(uVar2,*(uint *)((int)param_1 + 0x10));
-    iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_2,uStack_20,param_6);
+    auStack_20[0] = unsigned_divide(uVar2,*(uint *)((int)param_1 + 0x10));
+    iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_2,auStack_20[0],param_6);
     if (iVar1 < 0) {
       return iVar1;
     }
@@ -41,9 +40,9 @@ int write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *pa
       return -2;
     }
   }
-  iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,*param_6,1,&uStack_20);
-  if ((iVar1 == 0) && (iVar1 = lens_fw_get_block_ptr(param_1,*param_6,&iStack_1c), iVar1 == 0)) {
-    *param_4 = iStack_1c + 8;
+  iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,*param_6,1,&auStack_20[0]);
+  if ((iVar1 == 0) && (iVar1 = lens_fw_get_block_ptr(param_1,*param_6,(int *)&auStack_20[1]), iVar1 == 0)) {
+    *param_4 = (*(int *)&auStack_20[1]) + 8;
   }
   return iVar1;
 }

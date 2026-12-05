@@ -54,10 +54,9 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
   uint8_t uStack_13;
   uint8_t uStack_12;
   uint8_t uStack_11;
-  int iStack_10;
-  uint32_t uStack_c;
+  uint32_t auStack_10[2];
   
-  iStack_10 = 0;
+  (*(int *)&auStack_10[0]) = 0;
   bVar2 = false;
   pcVar4 = (char *)heap_alloc_2(0x400);
   iVar5 = heap_alloc_2(0x80);
@@ -71,18 +70,18 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
     uStack_58 = 0;
   }
   else {
-    uStack_c = 0;
+    auStack_10[1] = 0;
     iVar7 = (((vtbl_entry*)(*piVar9))[5].fn)
-                      ((int)((vtbl_entry*)(*piVar9))[5].adj + (int)piVar9,pvVar6,1,&uStack_c);
+                      ((int)((vtbl_entry*)(*piVar9))[5].adj + (int)piVar9,pvVar6,1,&auStack_10[1]);
     if (iVar7 == 0) {
       uStack_58 = 0;
     }
     else {
       pcVar8 = (char *)heap_alloc_2(cStack_48.field_0x10 + 1);
       uStack_58 = (((vtbl_entry*)(*piVar9))[7].fn)
-                            ((int)((vtbl_entry*)(*piVar9))[7].adj + (int)piVar9,uStack_c,pcVar8,
+                            ((int)((vtbl_entry*)(*piVar9))[7].adj + (int)piVar9,auStack_10[1],pcVar8,
                              cStack_48.field_0x10);
-      (((vtbl_entry*)(*piVar9))[6].fn)((int)((vtbl_entry*)(*piVar9))[6].adj + (int)piVar9,uStack_c);
+      (((vtbl_entry*)(*piVar9))[6].fn)((int)((vtbl_entry*)(*piVar9))[6].adj + (int)piVar9,auStack_10[1]);
       pcVar8[cStack_48.field_0x10] = '\0';
       uStack_27 = 0;
       pcStack_5c = pcVar8;
@@ -108,7 +107,7 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
       uStack_13 = uStack_27;
       uStack_12 = uStack_27;
       uStack_11 = uStack_27;
-      while (iVar7 = copy_line_until_crlf(*param_1,pcStack_5c,&iStack_10,pcVar4), iVar7 != 0) {
+      while (iVar7 = copy_line_until_crlf(*param_1,pcStack_5c,(int *)&auStack_10[0],pcVar4), iVar7 != 0) {
         iVar7 = 0;
         cVar1 = *pcVar4;
         while (cVar1 != '\0') {
@@ -139,7 +138,7 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
           iVar7 = iVar7 + 1;
           cVar1 = pcVar4[iVar7];
         }
-        pcStack_5c = pcStack_5c + iStack_10;
+        pcStack_5c = pcStack_5c + (*(int *)&auStack_10[0]);
       }
       heap_free_2((void *)pcVar8);
     }
