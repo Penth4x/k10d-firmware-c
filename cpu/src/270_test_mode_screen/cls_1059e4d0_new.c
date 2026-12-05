@@ -804,8 +804,8 @@ cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
       uVar1 = uVar1 + 1 & 0xffff;
       *(uint16_t *)((int)&param_1->field_0x686 + iVar4) = 0;
     } while (uVar1 < 5);
-    param_1->field_0x60c = (int)(param_1->field_0x7f8 + 0x48);
-    param_1->field_0x610 = (int)(param_1->field_0x7f8 + 0xf);
+    param_1->field_0x60c = (int)((uint32_t *)param_1->field_0x7f8 + 0x48);
+    param_1->field_0x610 = (int)((uint32_t *)param_1->field_0x7f8 + 0xf);
     param_1->field_0x614 = param_1->field_0x828;
     ((uint32_t *)(param_1->field_0x7f8))[0x36] = param_1->field_0x838;
     *(uint32_t *)(param_1->field_0x7e8) = param_1->field_0x7ec;

@@ -154,8 +154,53 @@ def fix_fields(gpath, apply):
           % (n, nf, '' if apply else ' (dry run)', unres))
     for c in changed[:15]: print('   %s (%d)' % c)
 
+# value arithmetic on a field Ghidra typed as a POINTER:  p->field_0x7f8 + 0x48   /   n + p->field
+BASE = r'(?:\(\s*\(\s*(\w+)\s*\*\s*\)\s*[\w.\[\]]+\s*\)|\b([A-Za-z_]\w*))'
+PV_L = re.compile(r'(?<![&\w.>)])' + BASE + r'\s*->\s*(field\w*_0x([0-9a-f]+))\b(?![.\[(])(?=\s*(?:\+(?![+=])|-(?![->=])))')
+PV_R = re.compile(r'(?<=\+)(\s*)' + BASE + r'\s*->\s*(field\w*_0x([0-9a-f]+))\b(?![.\[(])')
+
+def fix_ptr_values(gpath, apply):
+    """Ghidra's `p->field_0x7f8 + 0x48` with field_0x7f8 typed `undefined4 *` is +0x48 ELEMENTS
+    (+0x120 bytes); the tree flattened the field to uint32_t, so C adds 0x48 BYTES (t1 #9154,
+    cls_1059e4d0_new stored 0x80513640 where stock stores 0x80513718). The field operand is cast to
+    the pointee type so the step is Ghidra's again; the expression's VALUE is cast back to uint32_t
+    so the surrounding code still sees an integer."""
+    ptr = {}
+    for l in open(gpath):
+        f = l.rstrip('\n').split('\t')
+        if len(f) >= 5 and int(f[4]) > 1: ptr[(f[0], int(f[1], 16))] = int(f[4])
+    TF = tree_fields()
+    decl = re.compile(r'\b(cls_\w+)\s*\*\s*(\w+)\s*[,;)=]')
+    n = nf = 0; changed = []
+    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+        t = open(p, encoding='utf-8', errors='replace').read()
+        vt = {v: ty for ty, v in decl.findall(t)}
+        spans = [(m.start(), m.end()) for m in re.finditer(r'/\*.*?\*/', t, re.S) if '\n' in m.group(0) or ' ' in m.group(0)]
+        edits = []
+        for rx, side in ((PV_L, 'L'), (PV_R, 'R')):
+            for m in rx.finditer(t):
+                if any(a <= m.start() < b for a, b in spans): continue
+                g = m.groups() if side == 'L' else m.groups()[1:]
+                st = g[0] or vt.get(g[1]); fname, off = g[2], int(g[3], 16)
+                if st not in TF or fname not in TF[st]: continue
+                ps = ptr.get((st, off))
+                if not ps or ps not in TY or TF[st][fname] is None: continue
+                s0 = m.start() if side == 'L' else m.start() + len(m.group(1))
+                edits.append((s0, m.end(), ps))
+        if not edits: continue
+        # wrap each field operand; the enclosing +/- expression then steps by the pointee
+        for s0, e0, ps in sorted(edits, reverse=True):
+            t = t[:s0] + '(%s *)%s' % (TY[ps], t[s0:e0]) + t[e0:]
+        n += len(edits); nf += 1; changed.append((os.path.relpath(p, ROOT), len(edits)))
+        if apply: open(p, 'w', encoding='utf-8').write(t)
+    print('fix_elem_arith ptrvalues: %d field operand(s) in %d file(s) cast to Ghidra pointee type%s'
+          % (n, nf, '' if apply else ' (dry run)'))
+    for c in changed[:15]: print('   %s (%d)' % c)
+
 if __name__ == '__main__':
-    if sys.argv[1] == 'fields':
+    if sys.argv[1] == 'ptrvalues':
+        fix_ptr_values(sys.argv[2], '--apply' in sys.argv)
+    elif sys.argv[1] == 'fields':
         fix_fields(sys.argv[2], '--apply' in sys.argv)
     else:
         main()
