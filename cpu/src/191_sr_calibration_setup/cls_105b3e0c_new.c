@@ -18,8 +18,7 @@ int cls_105b3e0c_new(cls_105b3e0c *param_1)
      (param_1 = (cls_105b3e0c *)heap_alloc((void *)0x28), (cls_105b3cdc *)param_1 != (cls_105b3cdc *)0x0)) {
     cls_105b3cdc_new((cls_105b3cdc *)param_1);
     ((cls_105b3cdc *)param_1)->field_0x20 = (uint32_t)&DAT_105b3e0c/*ROM*/;
-    ((cls_105b3cdc *)param_1)->field14_0x24 = 0;
-    ((cls_105b3cdc *)param_1)->field15_0x26 = 0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x24) = 0x0;
   }
   return (int)(cls_105b3cdc *)param_1;
 }

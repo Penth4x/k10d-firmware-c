@@ -28,11 +28,11 @@ cls_10557c88 * cls_10557d80_new(cls_10557d80 *param_1)
     cls_10559448_new((cls_10559448 *)&((cls_10557c88 *)param_1)->field149_0xe4);
     cls_105590b8_new((cls_105590b8 *)&((cls_10557c88 *)param_1)->field277_0x170);
     cls_1056b154_new((cls_1056b154 *)&((cls_10557c88 *)param_1)->field_0x21c);
-    ((cls_10557c88 *)param_1)->field458_0x244 = 0;
-    ((cls_10557c88 *)param_1)->field459_0x248 = 0;
-    ((cls_10557c88 *)param_1)->field460_0x24c = 0;
-    ((cls_10557c88 *)param_1)->field461_0x250 = 0;
-    ((cls_10557c88 *)param_1)->field462_0x252 = 0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x244) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x248) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x24c) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x250) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x252) = 0x0;
   }
   return (cls_10557c88 *)param_1;
 }

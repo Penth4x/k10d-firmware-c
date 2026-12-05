@@ -26,8 +26,8 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
   iVar3 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
   if ((iVar3 == 0) && (iVar3 = process_event_and_return_field_1036bb6e(param_1,0xffffffff), iVar3 == 1)) {
     write_second_field_of_struct(param_1,0);
-    *(uint16_t *)&param_1->field_0x2c = 0;
-    param_1->field_0x2e = 0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x2c) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x2e) = 0x0;
     uVar4 = get_setting_timeout_ms((int *)(0x800158d4/*SDRAM*/));
     param_1->field_0x18 = uVar4;
     uVar5 = check_and_refresh_setting_0x80((int *)(0x800158d4/*SDRAM*/));

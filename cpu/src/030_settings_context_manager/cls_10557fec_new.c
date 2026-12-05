@@ -17,9 +17,7 @@ cls_10557c88 * cls_10557fec_new(cls_10557fec *param_1)
   if ((param_1 != (cls_10557fec *)0x0) || (param_1 = (cls_10557fec *)heap_alloc((void *)0xd8), (cls_10557c88 *)param_1 != (cls_10557c88 *)0x0)) {
     cls_10557c88_new((cls_10557c88 *)param_1);
     ((cls_10557c88 *)param_1)->field_0x0 = (uint32_t)(&DAT_10557fec/*ROM*/);
-    ((cls_10557c88 *)param_1)->field8_0x14 = 0;
-    ((cls_10557c88 *)param_1)->field_0x15 = 0;
-    ((cls_10557c88 *)param_1)->field_0x16 = 0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x14) = 0x0;
     cls_1055a164_new((cls_1055a164 *)&((cls_10557c88 *)param_1)->field_0x18);
     cls_1055a090_new((cls_1055a090 *)&((cls_10557c88 *)param_1)->field_0x40);
     ((cls_10557c88 *)param_1)->field_0x68 = 0;

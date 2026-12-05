@@ -20,10 +20,10 @@ cls_10563dd8 * cls_10563940_new(cls_10563940 *param_1)
     ((cls_10563dd8 *)param_1)->field_0x0 = (uint32_t)&DAT_10563940/*ROM*/;
     ((cls_10563dd8 *)param_1)->field_0x4 = (uint32_t)&DAT_105639b0/*ROM*/;
     ((cls_10563dd8 *)param_1)->field_0x8 = (uint32_t)&DAT_105639d8/*ROM*/;
-    ((cls_10563dd8 *)param_1)->field_0x24 = 0;
-    ((cls_10563dd8 *)param_1)->field_0x28 = 0;
-    *(uint16_t *)&((cls_10563dd8 *)param_1)->field_0x2c = 0;
-    ((cls_10563dd8 *)param_1)->field_0x2e = 0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x24) = 0x0;
+    *(uint32_t *)((uint8_t *)param_1 + 0x28) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x2c) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x2e) = 0x0;
   }
   return (cls_10563dd8 *)param_1;
 }

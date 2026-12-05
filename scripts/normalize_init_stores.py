@@ -76,6 +76,9 @@ def main():
         hm = re.search(r'@k10d \S+ @ 0x([0-9a-f]+)', t)
         if not hm: continue
         VARTY.clear(); VARTY.update({v: ty for ty, v in re.findall(r'\b(cls_\w+)\s*\*\s*(\w+)\s*[,;)=]', t)})
+        fname_ = re.search(r'@k10d (\S+)', t).group(1)
+        sm = re.search(r'\b%s\s*\(\s*[\w\s]*?\*?\s*(\w+)\s*[,)]' % re.escape(fname_), t[t.find('@end */'):] if '@end */' in t else t)
+        p1 = sm.group(1) if sm else None          # the first parameter's name (the function's own object)
         L = t.split('\n'); i = 0; edits = []; stock = None
         while i < len(L):
             if parse(L[i], TF) is None: i += 1; continue
@@ -89,17 +92,18 @@ def main():
                 if tim:
                     lo, hi = min(tim), max(tim)
                     bm = re.search(r'([A-Za-z_][\w.]*)(?:->|\s*\+ 0x)', L[i])
-                    own = 'param_1' in L[i] or bool(bm and re.search(r'^\s*%s\s*=\s*param_1\s*;' % re.escape(bm.group(1)), t, re.M))
+                    own = ('param_1' in L[i] or bool(bm and (bm.group(1) == p1 or
+                           re.search(r'^\s*%s\s*=\s*(param_1|%s)\s*;' % (re.escape(bm.group(1)), re.escape(p1 or 'param_1')), t, re.M))))
                     # a CONTIGUOUS window of stock's stores (program order) inside the run's byte range: the
                     # same offsets may be written more than once in stock (zero-init first, values later), and
                     # only the window that corresponds to THIS run may replace it
                     best = None
                     k = 0
                     while k < len(stock):
-                        if stock[k] is None or stock[k][2] is None or not (lo <= stock[k][0] and stock[k][0] + stock[k][1] - 1 <= hi):
+                        if stock[k] is None or stock[k][2] is None or not (lo <= stock[k][0] <= hi):
                             k += 1; continue
                         e = k
-                        while e < len(stock) and stock[e] is not None and stock[e][2] is not None and lo <= stock[e][0] and stock[e][0] + stock[e][1] - 1 <= hi:
+                        while e < len(stock) and stock[e] is not None and stock[e][2] is not None and lo <= stock[e][0] <= hi:
                             e += 1
                         win = stock[k:e]; sim = image(win)
                         if sim == tim: best = win; break

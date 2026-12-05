@@ -18,13 +18,12 @@ int cls_105b3ee0_new(cls_105b3ee0 *self)
      (self = (cls_105b3ee0 *)heap_alloc((void *)0x34), self != NULL)) {
     cls_105b3cdc_new((cls_105b3cdc *)self);
     self->field_0x20 = (uint32_t)&DAT_105b3ee0/*ROM*/;
-    self->field_0x24 = 7;
-    self->field_0x26 = 0;
-    self->field_0x28 = 0;
-    self->field_0x2a = 0;
-    self->field_0x2c = 0;
-    self->field_0x30 = 0;
-    self->field_0x32 = 0;
+    *(uint16_t *)((uint8_t *)self + 0x24) = 0x7;
+    *(uint16_t *)((uint8_t *)self + 0x26) = 0x0;
+    *(uint16_t *)((uint8_t *)self + 0x28) = 0x0;
+    *(uint16_t *)((uint8_t *)self + 0x2a) = 0x0;
+    *(uint16_t *)((uint8_t *)self + 0x2c) = 0x0;
+    *(uint32_t *)((uint8_t *)self + 0x30) = 0x0;
   }
   return (int)self;
 }

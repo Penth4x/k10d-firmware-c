@@ -40,8 +40,8 @@ uint32_t initialize_object_with_size_check(cls_105ab6c0 *param_1,int param_2)
     }
     else {
       compute_windowed_offset((int)(param_1));
-      param_1->field_0x22 = 0;
-      param_1->field_0x20 = 2;
+      *(uint16_t *)((uint8_t *)param_1 + 0x22) = 0x0;
+      *(uint8_t *)((uint8_t *)param_1 + 0x20) = 0x2;
     }
     uVar1 = 1;
   }

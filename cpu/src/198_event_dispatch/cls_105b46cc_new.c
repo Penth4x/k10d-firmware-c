@@ -22,9 +22,8 @@ cls_105b49ec * cls_105b46cc_new(cls_105b46cc *param_1)
     ((cls_105b49ec *)param_1)->field_0xc = (uintptr_t)(&DAT_105b46cc/*ROM*/);
     iVar1 = heap_alloc_2(0x280);
     ((cls_105b49ec *)param_1)->field_0x10 = iVar1;
-    ((cls_105b49ec *)param_1)->field_0x16 = 0;
-    ((cls_105b49ec *)param_1)->field_0x14 = 0;
-    ((cls_105b49ec *)param_1)->field_0x15 = 0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x16) = 0x0;
+    *(uint16_t *)((uint8_t *)param_1 + 0x14) = 0x0;
   }
   return (cls_105b49ec *)param_1;
 }
