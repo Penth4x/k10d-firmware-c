@@ -190,7 +190,7 @@ class Session:
         return ('## ' + '\n## '.join(hits))[:10000] if hits else 'no bestiary section mentions %r' % query
 
     def _snapshot(self):
-        rc, out = sh(['git', 'status', '--porcelain', '--', 'cpu/src', 'cpu/include'])
+        rc, out = sh(['git', 'status', '--porcelain', '--untracked-files=no', '--', 'cpu/src', 'cpu/include'])
         return set(l[3:] for l in out.splitlines())
 
     def t_run_fixer(self, name, apply=False):
@@ -338,7 +338,7 @@ def main():
     ap.add_argument('--scenario', default=os.path.join(HERE, 'scenarios', 'first_boot.txt'))
     a = ap.parse_args()
     os.makedirs(WORK, exist_ok=True)
-    rc, dirty = sh(['git', 'status', '--porcelain', '--', 'cpu'])
+    rc, dirty = sh(['git', 'status', '--porcelain', '--untracked-files=no', '--', 'cpu'])
     if dirty.strip(): sys.exit('cpu/ has uncommitted changes; commit or stash them first:\n' + dirty)
     steps = scenario_steps(a.scenario)
     ok, errs, _ = build()
