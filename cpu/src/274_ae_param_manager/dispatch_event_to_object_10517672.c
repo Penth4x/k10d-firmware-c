@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint16_t dispatch_event_to_object_10517672(uint32_t param_1,int param_2)
+uint32_t dispatch_event_to_object_10517672(uint32_t param_1,int param_2)
 
 {
   uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */

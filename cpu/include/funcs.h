@@ -8905,7 +8905,7 @@ void store_result_in_global_104a93ba(void);
 uint32_t get_or_create_singleton_object_104a93d0(void);
 uint32_t store_two_values_into_object(cls_105b6ac8 *param_1);
 uint32_t dispatch_by_range_id(cls_105b6ac8 *param_1,int param_2);
-uint16_t virtual_slot3_forward_to_base(uint32_t param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
+uint32_t virtual_slot3_forward_to_base(uint32_t param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
             uint32_t param_5);
 uint dispatch_class_constructor_by_index(uint32_t param_1,uint32_t param_2);
 uint dispatch_class_constructor_by_id_104a95be(uint32_t param_1,uint32_t param_2);
@@ -8916,7 +8916,7 @@ uint dispatch_key_code_to_class(uint32_t param_1,uint32_t param_2);
 uint query_class_105b6a30_state(uint32_t param_1,int param_2);
 uint dispatch_event_to_class_constructor_104a9860(uint32_t param_1,uint32_t param_2);
 uint dispatch_event_to_class_constructor_104a992e(uint32_t param_1,uint32_t param_2);
-uint16_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2);
+uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2);
 uint query_class_105b6a30_status(uint32_t param_1,int param_2);
 uint dispatch_class_105b6a30_ctor(int param_1,int param_2);
 cls_105b6a50 * cls_105b6ac8_new(cls_105b6ac8 *param_1);
@@ -11930,7 +11930,7 @@ void dispatch_virtual_slot_3_or_call_helper(cls_105d6524 *param_1,int param_2);
 void invoke_virtual_slot_5_on_member(cls_105d6524 *param_1,uint32_t param_2);
 void invoke_virtual_slot_seven_10517632(cls_105d6524 *param_1);
 void invoke_virtual_slot_if_param2_not_330_1051764c(cls_105d6524 *param_1,int param_2);
-uint16_t dispatch_event_to_object_10517672(uint32_t param_1,int param_2);
+uint32_t dispatch_event_to_object_10517672(uint32_t param_1,int param_2);
 cls_105b6a50 * cls_105d6524_new(cls_105d6524 *obj);
 void cls_105d6524_delete(cls_105d6524 *param_1,uint param_2);
 void alloc_and_zero_twelve_bytes_10517dfa(uint32_t *param_1);
