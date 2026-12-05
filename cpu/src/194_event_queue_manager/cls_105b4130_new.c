@@ -14,7 +14,6 @@
 cls_105b4104 * cls_105b4130_new(cls_105b4130 *obj)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   uint32_t *sram_cfg;
   void     *heap_desc;
   int       src_idx;
@@ -33,28 +32,28 @@ cls_105b4104 * cls_105b4130_new(cls_105b4130 *obj)
     do {
       dst_idx = src_idx + -4;
       *(uint32_t *)(dst_idx + (int)&((cls_105b4104 *)obj)->field_0x10)
-        = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + src_idx);
+        = *(uint32_t *)(id_scratch + src_idx + -4);   /* as cls_105b4160_new: the result pair in id_scratch */
       src_idx = dst_idx;
     } while (dst_idx != 0);
     free_heap_if_flagged_1045c402(id_scratch, 2);
     heap_desc = (void *)get_system_heap();
     {
-      int word0 = return_first_word_1045c514(sram_cfg);
-      int word1 = read_struct_field_at_offset_4(sram_cfg);
+      int word0 = return_first_word_1045c514(&((cls_105b4104 *)obj)->field_0x10);
+      int word1 = read_struct_field_at_offset_4(&((cls_105b4104 *)obj)->field_0x10);
       pool_block = mempool_get_block(heap_desc, (void *)(word0 * word1 * 2), 0);
     }
     ((cls_105b4104 *)obj)->field_0x0 = pool_block;
     heap_desc = (void *)get_system_heap();
     {
-      int word0 = return_first_word_1045c514(sram_cfg);
-      int word1 = read_struct_field_at_offset_4(sram_cfg);
+      int word0 = return_first_word_1045c514(&((cls_105b4104 *)obj)->field_0x10);
+      int word1 = read_struct_field_at_offset_4(&((cls_105b4104 *)obj)->field_0x10);
       pool_block = mempool_get_block(heap_desc, (void *)(word0 * word1 * 2), 0);
     }
     ((cls_105b4104 *)obj)->field_0x4 = pool_block;
     heap_desc = (void *)get_system_heap();
     {
-      int word0 = return_first_word_1045c514(sram_cfg);
-      int word1 = read_struct_field_at_offset_4(sram_cfg);
+      int word0 = return_first_word_1045c514(&((cls_105b4104 *)obj)->field_0x10);
+      int word1 = read_struct_field_at_offset_4(&((cls_105b4104 *)obj)->field_0x10);
       pool_block = mempool_get_block(heap_desc, (void *)(word0 * word1 * 2), 0);
     }
     ((cls_105b4104 *)obj)->field_0x8 = pool_block;
