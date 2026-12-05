@@ -25,12 +25,39 @@ from emit_tree import split_args
 COMMITS = ['8873ea2e', '7eb3ffc5', 'ee5e88fa', '618070de', '0333aafa', '56fa7602', '5fdc59d3', '35f69e03',
            '39f0fa73', '10c79a5e', '4e2ee616', '86bd3e13', '42e8c8c3', '7a7fc85c', 'dde172d4']
 
+def mask_comments(text):
+    """text with every comment (/* */, //) and string/char literal body blanked to spaces: same length
+    and offsets, so a match position is valid in the original. Every tool analyses CODE only -- a
+    callee named in a header comment counted as an extra call and broke call matching."""
+    out = list(text); i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if text.startswith('/*', i):
+            j = text.find('*/', i + 2); j = n if j < 0 else j + 2
+            for k in range(i, j):
+                if out[k] != '\n': out[k] = ' '
+            i = j; continue
+        if text.startswith('//', i):
+            j = text.find('\n', i); j = n if j < 0 else j
+            for k in range(i, j): out[k] = ' '
+            i = j; continue
+        if c in '"\'':
+            j = i + 1
+            while j < n and text[j] != c:
+                j += 2 if text[j] == '\\' else 1
+            for k in range(i + 1, min(j, n)): out[k] = ' '
+            i = j + 1; continue
+        i += 1
+    return ''.join(out)
+
 def calls(text, name):
-    out = []
-    for m in re.finditer(r'\b%s\s*\(' % re.escape(name), text):
+    """(args start, args end, [args]) for every CALL of name in the code (comments and strings ignored;
+    the arguments are returned from the original text)"""
+    code = mask_comments(text); out = []
+    for m in re.finditer(r'\b%s\s*\(' % re.escape(name), code):
         i, d = m.end(), 1
-        while i < len(text) and d:
-            d += (text[i] == '(') - (text[i] == ')'); i += 1
+        while i < len(code) and d:
+            d += (code[i] == '(') - (code[i] == ')'); i += 1
         if not d: out.append((m.end(), i - 1, split_args(text[m.end():i - 1])))
     return out
 
@@ -57,6 +84,22 @@ def stock_calls(insns, target):
                 if mm and insns[j][1].endswith(',r12'):
                     if int(mm.group(1), 16) == target: res.append(i)
                     break
+    return res
+
+def all_stock_calls(insns):
+    """[(insn index, target va or None)] for every call, in address order"""
+    res = []
+    for i, (pc, t, L) in enumerate(insns):
+        if not t.startswith('call'): continue
+        m = re.search(r'0x([0-9a-f]{8})', t)
+        if m: res.append((i, int(m.group(1), 16))); continue
+        tg = None
+        if '@r12' in t:
+            for j in range(i - 1, max(-1, i - 6), -1):
+                mm = re.match(r'ldi:32 #0x([0-9a-f]{8})', insns[j][1])
+                if mm and insns[j][1].endswith(',r12'):
+                    tg = int(mm.group(1), 16); break
+        res.append((i, tg))
     return res
 
 def writes(t, reg):
@@ -108,30 +151,81 @@ def origin(insns, j, t, reg):
             # a call:d's delay slot runs before the call, so it still sees the incoming argument
             if mp and (k < first_call or (k == first_call + 1 and insns[first_call][1].startswith('call:d'))):
                 return ('PARAM', mp.group(1))
-        return ('OTHER', '%s  [%s = %s]' % (t, rs, '; '.join(x for _, x in ws)[:60]))
+    # `mov rA,reg`: whatever rA holds there
+    m = re.match(r'mov (r\d+),%s$' % reg, t)
+    if m:
+        v = _as_param(_back(insns, j, m.group(1), 1, False), m.group(1))
+        if v[0] in ('LITERAL', 'PARAM', 'FIELD', 'GLOBAL', 'SUM'): return v
+        return ('OTHER', t)
+    # `addn rS,reg` with one side a constant: SUM (an item id = base + the caller's index:
+    # ldi #0x03010026,r5 ; addn r8,r5 with r8 = param_2)
+    m = re.match(r'addn (r\d+),%s$' % reg, t)
+    if m:
+        a = _as_param(_back(insns, j, reg, 1, False), reg)
+        b = _as_param(_back(insns, j, m.group(1), 1, False), m.group(1))
+        for k_, v_ in ((a, b), (b, a)):
+            if k_[0] == 'LITERAL' and v_[0] in ('PARAM', 'FIELD', 'GLOBAL'):
+                return ('SUM', (k_[1], v_))
     return ('OTHER', t)
+
+def _as_param(v, reg):
+    """an argument register still holding its incoming value is that parameter"""
+    return ('PARAM', reg) if v[0] == 'FORWARD' and reg in ('r4', 'r5', 'r6', 'r7') else v
+
+CALLEE_SAVED = ('r8', 'r9', 'r10', 'r11', 'r14', 'r15')
 
 def classify(insns, ci, reg):
     # the delay slot of call:d executes before the target
     if insns[ci][1].startswith('call:d') and ci + 1 < len(insns):
         t = insns[ci + 1][1]
         if writes(t, reg): return origin(insns, ci + 1, t, reg)
+    return _back(insns, ci, reg, 0, False)
+
+def _flow(insns, k):
+    return frdis.flow(insns[k][0])
+
+def _join(insns, p, reg, depth):
+    """value of reg on entry to insns[p], a branch target: every predecessor must agree.
+    dispatch_setup_event loads r5 = 0x0195000a before `cmp; bge` and both paths reach the
+    menu_item_register call with it."""
+    if depth >= 4: return ('OTHER', 'join at %x (depth)' % insns[p][0])
+    vals = []
+    # fall-through into p: not when p-1 is an unconditional transfer, or the delay slot of a delayed one
+    k1 = _flow(insns, p - 1) if p >= 1 else None
+    k2 = _flow(insns, p - 2) if p >= 2 else None
+    if p >= 1 and not (k1[0] in ('bra', 'jmp', 'ret') and not k1[2]) and \
+       not (k2 and k2[0] in ('bra', 'jmp', 'ret') and k2[2]):
+        vals.append(_back(insns, p, reg, depth + 1, True))
+    for b in range(len(insns)):
+        kind, tgt, delayed, _ = _flow(insns, b)
+        if kind in ('bra', 'bcc') and tgt == insns[p][0]:
+            vals.append(_back(insns, b + 2 if delayed else b + 1, reg, depth + 1, True))
+    if not vals: return ('OTHER', 'join at %x' % insns[p][0])
+    if all(v == vals[0] for v in vals) and vals[0][0] in ('LITERAL', 'PARAM', 'FIELD', 'GLOBAL', 'FORWARD'):
+        return vals[0]
+    return ('OTHER', 'join at %x' % insns[p][0])
+
+def _back(insns, ci, reg, depth, skip_first_join):
+    """value of reg just before insns[ci], walking back"""
     targets = branch_targets(insns)
     for j in range(ci - 1, -1, -1):
         t = insns[j][1]
         # stepping back from j+1 to j: only valid if j+1 is reached by fall-through ALONE — a branch target
-        # is a join of paths whose values may differ
-        if insns[j + 1][0] in targets:
-            return ('OTHER', 'join at %x' % insns[j + 1][0])
+        # is a join of paths whose values may differ: resolve it from all its predecessors
+        if insns[j + 1][0] in targets and not (skip_first_join and j + 1 == ci):
+            return _join(insns, j + 1, reg, depth)
         # the delay slot of an EARLIER call:d runs before that call: reached it, the register holds that
         # call's result (r4) or is clobbered
-        if j > 0 and insns[j - 1][1].startswith('call:d'):
+        # (r8-r11/r14/r15 are callee-saved: a call leaves them alone -- param_2 saved in r8 survives)
+        if j > 0 and insns[j - 1][1].startswith('call:d') and reg not in CALLEE_SAVED:
             return ('RETVAL', None) if reg == 'r4' else ('OTHER', 'clobbered by call')
         if t.startswith('call') and reg == 'r4':
             return ('RETVAL', None)
         mn = t.split()[0].split(':')[0]
-        if t.startswith('call'):
+        if t.startswith('call') and reg not in CALLEE_SAVED:
             return ('OTHER', 'clobbered by call')
+        if t.startswith('call'):
+            continue
         if mn in ('bra', 'jmp', 'ret', 'reti'):
             # no fall-through out of an unconditional transfer (its own delay slot is j+1 and was handled)
             return ('OTHER', 'after ' + mn)

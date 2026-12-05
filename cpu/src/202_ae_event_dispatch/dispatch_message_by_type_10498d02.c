@@ -22,7 +22,7 @@ uint32_t dispatch_message_by_type_10498d02(int param_1,short *param_2)
   
   sVar1 = *param_2;
   if (sVar1 == 0x103) {
-    query_status_code_and_map(param_1 + 0x14,*(uint32_t *)(param_1 + 0x10), __frv_reg_unset(6));
+    query_status_code_and_map(param_1 + 0x14,*(uint32_t *)(param_1 + 0x10),(int)param_2);
   }
   else if (sVar1 == 0x201) {
     compute_offset_if_type_four(param_1 + 0x14,*(int *)(param_1 + 0x10),param_2,0);

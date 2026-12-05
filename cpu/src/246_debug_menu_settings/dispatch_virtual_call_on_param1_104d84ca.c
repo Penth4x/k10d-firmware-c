@@ -31,26 +31,26 @@ uint32_t dispatch_virtual_call_on_param1_104d84ca(int param_1)
   iVar1 = (((vtbl_entry*)(*(int *)(param_1 + 0x2b18)))[12].fn)
                     (((vtbl_entry*)(*(int *)(param_1 + 0x2b18)))[12].adj + param_1,&cStack_28);
   if (iVar1 != 0) {
-    uVar2 = return_r4_passthrough_104d800e(__frv_reg_unset(4));
+    uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
     iVar1 = invoke_virtual_slot_six_104d6dc4(uVar2,&cStack_28);
     if (iVar1 == 0) {
-      uVar2 = return_r4_passthrough_104d800e(__frv_reg_unset(4));
+      uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
       iVar1 = invoke_virtual_slot_seven_104d6d54(uVar2,param_1 + 0x2b1c);
     }
     else {
-      return_r4_passthrough_104d800e(__frv_reg_unset(4));
+      return_r4_passthrough_104d800e((uint32_t)param_1);
       iVar1 = (*(code *)0x104d689e/*ROM*/)();
       if (iVar1 == 6) {
-        uVar2 = return_r4_passthrough_104d800e(__frv_reg_unset(4));
+        uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
         iVar1 = invoke_virtual_slot_seven_104d6e3a(uVar2,param_1 + 0x2b1c);
       }
       else if (iVar1 == 7) {
-        uVar2 = return_r4_passthrough_104d800e(__frv_reg_unset(4));
+        uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
         iVar1 = invoke_virtual_slot_seven_104d6e98(uVar2,param_1 + 0x2b1c);
       }
       else {
         if (iVar1 != 8) goto LAB_104d8586;
-        uVar2 = return_r4_passthrough_104d800e(__frv_reg_unset(4));
+        uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
         iVar1 = dispatch_virtual_call_with_cleanup(uVar2,param_1 + 0x2b1c);
       }
     }

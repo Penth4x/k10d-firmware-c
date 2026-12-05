@@ -16,7 +16,7 @@ void free_heap_if_flagged_1051ec9e(void *param_1,uint param_2)
 
 {
   if (param_1 != 0) {
-    lens_fw_update_teardown(__frv_reg_unset(4),0x6,0x1dc,(void *)(__frv_reg_unset(7)),__frv_reg_unset(0));
+    lens_fw_update_teardown(__frv_reg_unset(4),0x6,0x1dc,(void *)(__frv_reg_unset(7)),(int)param_1);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

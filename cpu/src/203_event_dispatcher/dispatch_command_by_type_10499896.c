@@ -26,7 +26,7 @@ uint32_t dispatch_command_by_type_10499896(int param_1,short *param_2)
     read_value_by_type_1051de34(param_1 + 0x18,*(uint32_t *)(param_1 + 0xc),(void *)__frv_reg_unset(6));
   }
   else if (sVar1 == 0x103) {
-    query_status_code_and_map(param_1 + 0x18,*(uint32_t *)(param_1 + 0xc), __frv_reg_unset(6));
+    query_status_code_and_map(param_1 + 0x18,*(uint32_t *)(param_1 + 0xc),(int)param_2);
   }
   else if (sVar1 == 0x201) {
     compute_offset_if_type_four(param_1 + 0x18,*(int *)(param_1 + 0xc),param_2,0);

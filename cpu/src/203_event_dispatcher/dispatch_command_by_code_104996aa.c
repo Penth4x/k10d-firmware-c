@@ -13,7 +13,7 @@ uint32_t dispatch_command_by_code_104996aa(int param_1,ushort *param_2)
   
   uVar1 = *param_2;
   if (uVar1 == 0x110) {
-    process_type2_event_and_store_result(param_1 + 0x18,*(uint32_t *)(param_1 + 8), __frv_reg_unset(6));
+    process_type2_event_and_store_result(param_1 + 0x18,*(uint32_t *)(param_1 + 8),(int)param_2);
   }
   else if (uVar1 < 0x111) {
     if (uVar1 == 0x100) {
@@ -23,10 +23,10 @@ uint32_t dispatch_command_by_code_104996aa(int param_1,ushort *param_2)
       read_value_by_type_1051de34(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),(void *)__frv_reg_unset(6));
     }
     else if (uVar1 == 0x103) {
-      query_status_code_and_map(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14), __frv_reg_unset(6));
+      query_status_code_and_map(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),(int)param_2);
     }
     else if (uVar1 == 0x106) {
-      check_status_and_set_result(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14), __frv_reg_unset(6));
+      check_status_and_set_result(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),(int)param_2);
     }
   }
   else if (uVar1 == 0x117) {
@@ -41,10 +41,10 @@ uint32_t dispatch_command_by_code_104996aa(int param_1,ushort *param_2)
     }
   }
   else if (uVar1 == 0x11c) {
-    check_status_and_set_flag(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14), __frv_reg_unset(6));
+    check_status_and_set_flag(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),(int)param_2);
   }
   else if (uVar1 == 0x131) {
-    dispatch_param3_handler(param_1 + 0x18,*(uint32_t *)(param_1 + 8), __frv_reg_unset(6));
+    dispatch_param3_handler(param_1 + 0x18,*(uint32_t *)(param_1 + 8),(int)param_2);
   }
   return 1;
 }

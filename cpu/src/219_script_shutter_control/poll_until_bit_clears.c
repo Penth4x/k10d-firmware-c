@@ -24,7 +24,7 @@ uint32_t poll_until_bit_clears(int *param_1,int param_2,int param_3)
     script_dispatcher(param_1,0,1);
     uVar1 = 0;
     if ((param_2 == 0x10) && (param_3 == 5)) {
-      uVar1 = read_state_at_offset_16(*param_1,__frv_reg_unset(5));
+      uVar1 = read_state_at_offset_16(*param_1,0x3);
       uVar1 = uVar1 >> 0xb & 1;
     }
   } while (uVar1 != 0);

@@ -176,7 +176,7 @@ void init_object_with_many_subobjects_10406802(cls_105992d4 *param_1,uint32_t pa
   iterate_and_remove_list_entry(pvVar2,pvVar51,pvVar52,pvVar53);
   iterate_and_remove_list_entry(pvVar2,pvVar1,pvVar52,pvVar53);
   set_object_field_at_offset_0x10(&param_1->field_0x8,pvVar2);
-  call_helper_and_set_flag_10494b88(puVar7,__frv_reg_unset(5));
+  call_helper_and_set_flag_10494b88(puVar7,0x44 + (uint32_t)param_1);
   (((vtbl_entry*)(puVar7[3]))[1].fn)((int)puVar7 + (int)*(short *)(puVar7[3] + 8),0);
   return;
 }

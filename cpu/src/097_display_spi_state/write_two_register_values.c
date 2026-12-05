@@ -26,7 +26,7 @@ void write_two_register_values(uint32_t param_1,int param_2)
     uVar1 = 0;
   }
   else {
-    send_two_word_pair_over_ch2(param_1,0x140d,0x4924, __frv_reg_unset(7));
+    send_two_word_pair_over_ch2(param_1,0x140d,0x4924,0x1);
     uVar1 = 0x924;
   }
   send_two_word_pair_over_ch2(param_1,0x140e,uVar1,1);
