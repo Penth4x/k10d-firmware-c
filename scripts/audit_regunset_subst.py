@@ -91,19 +91,43 @@ def classify(insns, ci, reg):
     if insns[ci][1].startswith('call:d') and ci + 1 < len(insns):
         t = insns[ci + 1][1]
         if writes(t, reg): return origin(insns, ci + 1, t, reg)
+    targets = branch_targets(insns)
     for j in range(ci - 1, -1, -1):
         t = insns[j][1]
+        # stepping back from j+1 to j: only valid if j+1 is reached by fall-through ALONE — a branch target
+        # is a join of paths whose values may differ
+        if insns[j + 1][0] in targets:
+            return ('OTHER', 'join at %x' % insns[j + 1][0])
         # the delay slot of an EARLIER call:d runs before that call: reached it, the register holds that
         # call's result (r4) or is clobbered
         if j > 0 and insns[j - 1][1].startswith('call:d'):
             return ('RETVAL', None) if reg == 'r4' else ('OTHER', 'clobbered by call')
         if t.startswith('call') and reg == 'r4':
             return ('RETVAL', None)
-        if t.startswith('call') or re.match(r'b\w*', t.split()[0]) and not t.startswith(('band', 'bor', 'beor', 'btst')):
-            # a call clobbers r4..r7; a branch target may join paths: stop, undecidable statically
-            return ('OTHER', 'crosses ' + t.split()[0])
+        mn = t.split()[0].split(':')[0]
+        if t.startswith('call'):
+            return ('OTHER', 'clobbered by call')
+        if mn in ('bra', 'jmp', 'ret', 'reti'):
+            # no fall-through out of an unconditional transfer (its own delay slot is j+1 and was handled)
+            return ('OTHER', 'after ' + mn)
+        # a conditional branch falls through to j+1: its fall-through path is a predecessor; continue
         if writes(t, reg): return origin(insns, j, t, reg)
     return ('FORWARD', None)
+
+_TG = {}
+def branch_targets(insns):
+    key = (insns[0][0], len(insns))
+    if key not in _TG:
+        s = set()
+        lo, hi = insns[0][0], insns[-1][0] + 2
+        for _, t, _ in insns:
+            m = re.match(r'ldi:32 #0x([0-9a-f]{8})', t)   # `ldi:32 #X,r12; jmp @r12`: X may be a target
+            if m and lo <= int(m.group(1), 16) < hi: s.add(int(m.group(1), 16))
+            mn = t.split()[0]
+            if mn.startswith(('b', 'jmp')) and not mn.startswith(('band', 'bor', 'beor', 'btst')):
+                for m in re.finditer(r'0x([0-9a-f]{8})', t): s.add(int(m.group(1), 16))
+        _TG[key] = s
+    return _TG[key]
 
 def main():
     apply = '--apply' in sys.argv

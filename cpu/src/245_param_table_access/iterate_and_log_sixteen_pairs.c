@@ -46,8 +46,7 @@ int iterate_and_log_sixteen_pairs(uint32_t param_1,char *param_2,void *param_3,v
       format_string_to_buffer_10545140(auStack_148,(char *)0x105ba088/*ROM*/,pvVar2,param_4);
       copy_string_to_buffer(param_2,auStack_148);
       uVar3 = read_array_element_104d63c8(param_1,iStack_170);
-      find_entry_by_key_in_table(param_1,uVar3);
-      iVar4 = build_multi_entry_list((uint32_t)param_1,(char *)(uint32_t)param_2,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
+      iVar4 = build_multi_entry_list((uint32_t)find_entry_by_key_in_table(param_1,uVar3),(char *)(uint32_t)param_2,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
       if (iVar4 != 0) {
         format_string_to_buffer_10545140(auStack_148,(char *)0x105ba090/*ROM*/,auStack_108,param_4);
         copy_string_to_buffer(param_2,auStack_148);
@@ -71,8 +70,7 @@ int iterate_and_log_sixteen_pairs(uint32_t param_1,char *param_2,void *param_3,v
       format_string_to_buffer_10545140(auStack_148,(char *)0x105ba088/*ROM*/,pvVar2,param_4);
       copy_string_to_buffer(param_2,auStack_148);
       uVar3 = read_array_element_104d63c8(param_1,iVar5);
-      find_entry_by_key_in_table(param_1,uVar3);
-      iVar4 = build_multi_entry_list((uint32_t)param_1,(char *)(uint32_t)param_2,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
+      iVar4 = build_multi_entry_list((uint32_t)find_entry_by_key_in_table(param_1,uVar3),(char *)(uint32_t)param_2,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
       if (iVar4 != 0) {
         format_string_to_buffer_10545140(auStack_148,(char *)0x105ba090/*ROM*/,auStack_108,param_4);
         copy_string_to_buffer(param_2,auStack_148);

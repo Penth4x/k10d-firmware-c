@@ -20,7 +20,7 @@ uint32_t call_two_helpers_and_return_10427b54(uint32_t param_1)
 {
   uint32_t uVar1;
   
-  dispatch_virtual_slot_two_and_set_flag(__frv_reg_unset(4), __frv_reg_unset(5));
+  dispatch_virtual_slot_two_and_set_flag(param_1,__frv_reg_unset(5));
   uVar1 = check_flag_in_struct_field(param_1);
   return uVar1;
 }

@@ -27,8 +27,7 @@ void invoke_virtual_and_check_flag(int param_1)
   }
   iVar1 = test_mode_config_singleton();
   if (*(char *)(iVar1 + 5) != '\0') {
-    test_mode_config_singleton();
-    update_setting_pair_from_working_copy((uint32_t)param_1);
+    update_setting_pair_from_working_copy((uint32_t)test_mode_config_singleton());
   }
   return;
 }

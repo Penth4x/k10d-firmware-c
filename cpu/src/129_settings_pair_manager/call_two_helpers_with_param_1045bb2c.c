@@ -20,7 +20,6 @@ void call_two_helpers_with_param_1045bb2c(uint32_t *param_1)
   uint32_t uStack_c;
   
   uStack_c = *param_1;
-  dereference_first_pointer_1045ba02(&uStack_c);
-  get_pointer_offset_eight_1045ba2a((int *)(uint32_t)param_1);
+  get_pointer_offset_eight_1045ba2a((int *)(uint32_t)dereference_first_pointer_1045ba02(&uStack_c));
   return;
 }

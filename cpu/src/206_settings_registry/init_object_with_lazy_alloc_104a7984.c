@@ -23,8 +23,7 @@ void init_object_with_lazy_alloc_104a7984(int param_1)
   ensure_pointer_field_initialized((uint32_t)param_1);
   ensure_subobject_initialized(param_1);
   if (*(int *)(param_1 + 0xc) == 0) {
-    get_or_create_singleton_104ceb32();
-    uVar1 = invoke_object_virtual_methods((int *)(uint32_t)param_1);
+    uVar1 = invoke_object_virtual_methods((int *)(uint32_t)get_or_create_singleton_104ceb32());
     *(uint32_t *)(param_1 + 0xc) = uVar1;
   }
   return;

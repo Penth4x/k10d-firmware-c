@@ -32,8 +32,7 @@ void process_event_and_cleanup(void *param_1)
     set_three_fields_at_offset_c(param_1,(uint)bStack_9,(short)auStack_14[0],(short)auStack_14[1]);
     call_three_init_helpers_10392d02(param_1);
     request_ui_sync_code_4(*(void **)((int)param_1 + 8));
-    get_or_create_sram_object_1040a240();
-    init_object_flag_and_subobj((uint32_t)param_1);
+    init_object_flag_and_subobj((uint32_t)get_or_create_sram_object_1040a240());
   }
   return;
 }

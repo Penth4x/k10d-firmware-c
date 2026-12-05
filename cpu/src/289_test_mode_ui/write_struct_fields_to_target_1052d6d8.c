@@ -32,7 +32,7 @@ void write_struct_fields_to_target_1052d6d8(int param_1)
   field_setter(*(int *)(param_1 + 500) + 0x164,0x53,*(uint8_t *)(param_1 + 0x206));
   cVar1 = *(char *)(param_1 + 0x207);
   if (cVar1 == *(char *)(param_1 + 0x22d)) {
-    send_thirty_three_bytes_1052dd40(__frv_reg_unset(4), __frv_reg_unset(5));
+    send_thirty_three_bytes_1052dd40(param_1,__frv_reg_unset(5));
   }
   else {
     send_thirty_three_bytes_1052d880(param_1,*(int *)(param_1 + 500) + 0x164);

@@ -17,8 +17,7 @@
 void call_four_initialization_routines_103921fc(cls_10562758 *param_1)
 
 {
-  get_or_create_sram_object_1040a240();
-  set_flag_and_call_two_helpers_1040ad90((uint32_t)param_1);
+  set_flag_and_call_two_helpers_1040ad90((uint32_t)get_or_create_sram_object_1040a240());
   clear_flag_and_call_helper_103923d6((int)param_1);
   call_two_initializers_1039459e();
   return;

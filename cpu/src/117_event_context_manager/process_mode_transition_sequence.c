@@ -84,7 +84,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
     pcVar7 = acStack_50;
   }
   if (pcVar7 == (cls_105a8a1c *)0x0) {
-    refresh_settings_and_propagate_mode(*(uint32_t *)((int)param_1 + 0x30),0, __frv_reg_unset(6));
+    refresh_settings_and_propagate_mode(*(uint32_t *)((int)param_1 + 0x30),0,1);
     if (bVar5 == false) {
       write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
       auStack_10[1] = 0;

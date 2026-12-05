@@ -19,11 +19,9 @@
 void initialize_object_and_call_handler(void *param_1)
 
 {
-  get_or_create_sram_object_1040a240();
-  poll_until_two_shorts_change((void *)(uint32_t)param_1);
+  poll_until_two_shorts_change((void *)(uint32_t)get_or_create_sram_object_1040a240());
   call_three_helpers_in_sequence_103968d6(param_1,0);
   request_ui_sync_code_4(*(void **)((int)param_1 + 8));
-  get_or_create_sram_object_1040a240();
-  init_object_flag_and_subobj((uint32_t)param_1);
+  init_object_flag_and_subobj((uint32_t)get_or_create_sram_object_1040a240());
   return;
 }

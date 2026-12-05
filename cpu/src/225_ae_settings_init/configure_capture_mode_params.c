@@ -28,7 +28,7 @@ configure_capture_mode_params(int param_1,uint32_t param_2,int param_3,uint32_t 
   cls_105aadf4 *pcVar5;
   uint32_t uVar6;
   
-  iVar3 = init_buffer_with_size_0x10000(__frv_reg_unset(4));
+  iVar3 = init_buffer_with_size_0x10000(param_1);
   if (iVar3 == 0) {
     *(uint8_t *)(param_1 + 0x30) = 1;
     return 0;

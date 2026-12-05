@@ -26,8 +26,7 @@ uint32_t process_34_entry_sequence(uint32_t param_1)
   int iVar3;
   
   uVar1 = return_r4_passthrough_104d800e();
-  adjust_pointer_by_flag(uVar1,1);
-  init_six_struct_members((void *)(uint32_t)param_1);
+  init_six_struct_members((void *)(uint32_t)adjust_pointer_by_flag(uVar1,1));
   iVar2 = attempt_operation_with_fallbacks_104d827e(param_1,3);
   if (((iVar2 != 0) && (iVar2 = attempt_operation_with_fallbacks_104d827e(param_1,4), iVar2 != 0)) &&
      (iVar2 = attempt_operation_with_fallbacks_104d827e(param_1,1), iVar2 != 0)) {

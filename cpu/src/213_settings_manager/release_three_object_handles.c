@@ -29,7 +29,6 @@ void release_three_object_handles(int *param_1)
   param_1[1] = 0;
   heap_free_2(param_1[2]);
   param_1[2] = 0;
-  get_or_init_sram_buffer_104ae40c();
-  destroy_object_and_free_members((uint32_t)param_1);
+  destroy_object_and_free_members((uint32_t)get_or_init_sram_buffer_104ae40c());
   return;
 }

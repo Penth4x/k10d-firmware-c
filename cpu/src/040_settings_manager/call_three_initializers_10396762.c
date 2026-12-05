@@ -17,8 +17,7 @@
 void call_three_initializers_10396762(void *param_1)
 
 {
-  get_or_create_sram_object_1040a240();
-  set_flag_and_call_two_helpers_1040ad90((uint32_t)param_1);
+  set_flag_and_call_two_helpers_1040ad90((uint32_t)get_or_create_sram_object_1040a240());
   initialize_object_and_dispatch(param_1);
   return;
 }

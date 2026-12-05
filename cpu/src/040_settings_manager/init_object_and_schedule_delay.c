@@ -30,16 +30,14 @@ cls_10562d94 * init_object_and_schedule_delay(cls_10562d94 *param_1)
   if (param_1->field_0x3c == '\0') {
     iVar1 = get_value_from_object();
     add_offset_to_pointer_104df392(iVar1);
-    return_r4_passthrough_104d800e();
-    add_offset_to_pointer_104d6862((uint32_t)param_1);
+    add_offset_to_pointer_104d6862((uint32_t)return_r4_passthrough_104d800e());
     iVar1 = (*(code *)0x104d7b5e/*ROM*/)();
     if (iVar1 != 0) {
       auStack_10[0] = 0;
       auStack_10[1] = 0;
       iVar1 = get_value_from_object();
       add_offset_to_pointer_104df392(iVar1);
-      return_r4_passthrough_104d800e();
-      uVar2 = add_offset_to_pointer_104d6862((uint32_t)param_1);
+      uVar2 = add_offset_to_pointer_104d6862((uint32_t)return_r4_passthrough_104d800e());
       (*(code *)0x104d7b46/*ROM*/)(uVar2,&auStack_10[0],&auStack_10[1]);
       call_subroutine_with_offset_args((int)param_1);
     }
