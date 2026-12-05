@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_single_helper_103b692e(cls_10566724 *param_1)
+void call_single_helper_103b692e(cls_10566724 *param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  invoke_virtual_slot_two_1039fd58((cls_1056ac8c *)param_1);
+  invoke_virtual_slot_two_1039fd58((cls_1056ac8c *)param_1,param_2,param_3);
   return;
 }

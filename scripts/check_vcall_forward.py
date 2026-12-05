@@ -20,7 +20,7 @@ those are reported / fixed; a register the targets ignore is a dead leftover.
 --widen also gives the function the parameter when its signature lacks it (`uint32_t param_N`,
   funcs.h follows), and every C caller of a widened function gets `__frv_reg_unset(N)` for the new
   position — run resolve_regunset.py --apply afterwards to replace those with what stock passes.
-  check_vcall_forward.py [--apply] [--widen] [--list] [--trace F.etr ...]
+  check_vcall_forward.py [--apply] [--widen] [--list] [--trace F.etr ...] [--skip NAME ...]
 """
 import glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -153,6 +153,9 @@ def value_expr(ins, ci, reg, params):
 
 def main():
     apply = '--apply' in sys.argv; widen = '--widen' in sys.argv
+    # --skip NAME: leave a function for separate work (menu_item_register: ~1650 callers whose
+    # values stock computes; widening it would leave hundreds of placeholders)
+    skip = {sys.argv[i + 1] for i, x in enumerate(sys.argv) if x == '--skip'}
     traces = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == '--trace'] or TRACES
     VT = vcall_targets(traces)
     fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h'); protos = open(fh).read()
@@ -164,7 +167,7 @@ def main():
         texts[p] = t
         if '].fn)' not in t: continue
         hm = re.search(r'@k10d (\S+) @ 0x([0-9a-f]+)', t)
-        if not hm: continue
+        if not hm or hm.group(1) in skip: continue
         sig = re.search(r'\b%s\s*\(([^)]*)\)\s*\{' % re.escape(hm.group(1)), t)
         params = []
         if sig and sig.group(1).strip() not in ('', 'void'):
@@ -172,7 +175,7 @@ def main():
                 w = re.findall(r'(\w+)\s*$', x.strip()); params.append(w[0] if w else None)
         ins, sv = stock_vcalls(int(hm.group(2), 16))
         cv = []
-        for m in re.finditer(r'\]\.fn\)\s*\(', t):
+        for m in re.finditer(r'\]\.fn\)\s*\(', A.mask_comments(t)):
             a = m.end(); j, d = a, 1
             while j < len(t) and d:
                 d += (t[j] == '(') - (t[j] == ')'); j += 1

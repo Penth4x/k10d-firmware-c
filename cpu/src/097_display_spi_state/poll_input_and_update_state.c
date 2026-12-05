@@ -89,7 +89,7 @@ LAB_1041375e:
   }
   iVar3 = invoke_virtual_slot_7_104ea29c((cls_105c2050 *)&param_1->field_0x60);
   if (iVar3 != 0) {
-    uStack_1c = invoke_virtual_slot_8_on_member((cls_105c2050 *)&param_1->field_0x60);
+    uStack_1c = invoke_virtual_slot_8_on_member((cls_105c2050 *)&param_1->field_0x60,(uint32_t)param_2);
   }
   return uStack_1c;
 }

@@ -6,13 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-int * virtual_call_slot_14(int *param_1)
+int * virtual_call_slot_14(int *param_1,uint32_t param_2)
 
 {
   int *piVar1;
   
   piVar1 = (int *)(((vtbl_entry*)(param_1[4]))[14].fn)
-                            ((int)((vtbl_entry*)(param_1[4]))[14].adj + (int)param_1);
+                            ((int)((vtbl_entry*)(param_1[4]))[14].adj + (int)param_1,param_2);
   if (piVar1 != param_1) {
     set_byte_at_offset_0x1c(*param_1,0);
   }

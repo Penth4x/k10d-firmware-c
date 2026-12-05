@@ -42,7 +42,7 @@ void process_event_with_state_check(cls_10594c54 *param_1,int param_2)
       }
     }
     else {
-      iVar1 = (uint32_t)(virtual_call_slot_14((void*)(param_1->field_0x50)));
+      iVar1 = (uint32_t)(virtual_call_slot_14((void*)(param_1->field_0x50),(uint32_t)param_2));
       if (iVar1 != param_1->field_0x50) {
         param_1->field_0x54 = iVar1;
       }

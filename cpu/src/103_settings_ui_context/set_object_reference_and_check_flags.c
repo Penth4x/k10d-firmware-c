@@ -37,7 +37,7 @@ bool set_object_reference_and_check_flags(uint param_1,int *param_2)
   else {
     uVar1 = (((vtbl_entry*)(*param_2))[4].fn)
                       ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_1 + 0x34);
-    bVar2 = (((vtbl_entry*)(*param_2))[5].fn)((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2);
+    bVar2 = (((vtbl_entry*)(*param_2))[5].fn)((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,0x0);
     bVar4 = (bVar2 & (uVar1 & 1) != 0) != 0;
     *(int **)(param_1 + 0x3c) = param_2;
   }

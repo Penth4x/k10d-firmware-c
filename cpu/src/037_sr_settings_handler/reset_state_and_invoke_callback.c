@@ -9,7 +9,6 @@
 void reset_state_and_invoke_callback(cls_1055a304 *param_1)
 
 {
-  uint32_t stk_frame[6];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   short sVar1;
   int *piVar2;
   int iVar3;
@@ -25,12 +24,9 @@ void reset_state_and_invoke_callback(cls_1055a304 *param_1)
   if (piVar2 != (int *)0x0) {
     iVar3 = *piVar2;
     sVar1 = *(short *)(iVar3 + 0x20);
-    iVar5 = 0xc;
-    do {
-      iVar4 = iVar5 + -4;
-      *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar5) = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + iVar5);
-      iVar5 = iVar4;
-    } while (iVar4 != 0);
+    auStack_14[2] = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + 12);
+    auStack_14[1] = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + 8);
+    auStack_14[0] = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + 4);
     (((vtbl_entry*)(iVar3))[4].fn)((int)sVar1 + (int)piVar2,auStack_14);
   }
   set_flg_obj(&param_1->field_0x4c, 0x8);

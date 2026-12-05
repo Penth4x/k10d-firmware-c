@@ -105,7 +105,11 @@ def main():
     print(text)
     # PASS = every step ran (the script always ends in exit); FAIL = a step missed its deadline
     # (exit 3) or the emulator died / hung
-    ok = rc == 0 and '[input] FAIL' not in text
+    # ...and the emulator must have got to the script's final step: a guest power-off or crash can
+    # also exit 0 part-way (build 108 stopped after step 6 and was reported PASS)
+    nsteps = len([s for s in script.rstrip(';').split(';') if s.strip()])
+    ok = rc == 0 and '[input] FAIL' not in text and \
+         re.search(r'\[input\] step %d .*:exit ' % (nsteps - 1), text) is not None
     print('RESULT: %s (emulator exit %s)' % ('PASS' if ok else 'FAIL', rc))
     sys.exit(0 if ok else 1)
 

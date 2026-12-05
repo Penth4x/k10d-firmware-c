@@ -33,7 +33,7 @@ void dispatch_mode_event_flags(int param_1)
   dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130009,(uint)(*(int *)(param_1 + 0x1564) == 1));
   puVar2 = (uint32_t *)(param_1 + 0x1540);
   eventflag_clr_flg(puVar2,1);
-  invoke_virtual_slot_12_104ea3ae((cls_105c2050 *)(param_1 + 0x60));
+  invoke_virtual_slot_12_104ea3ae((cls_105c2050 *)(param_1 + 0x60),*(uint32_t *)(param_1 + 8));
   eventflag_wai_flg(puVar2,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar2,1);
   return;

@@ -18,7 +18,6 @@
 int write_sequential_data_blocks(int param_1,void *param_2,int *param_3)
 
 {
-  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   int iVar2;
   uint uVar3;
@@ -28,7 +27,7 @@ int write_sequential_data_blocks(int param_1,void *param_2,int *param_3)
   int *piVar6;
   int iStack_1c;
   
-  piVar6 = (int *)((uint8_t *)stk_frame + 0x0);
+  piVar6 = (int *)((uint8_t *)iStack_1c + -0x4);
   iVar1 = transfer_data_via_virtual_method(param_1,*param_3,param_3[1],param_3[2],&iStack_1c);
   if (iVar1 == 0) {
     for (uVar5 = 1; uVar5 < *(uint *)(param_1 + 0x24); uVar5 = uVar5 + 1) {

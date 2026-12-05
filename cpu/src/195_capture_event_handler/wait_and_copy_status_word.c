@@ -19,7 +19,6 @@
 void wait_and_copy_status_word(int param_1)
 
 {
-  uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
@@ -37,12 +36,9 @@ void wait_and_copy_status_word(int param_1)
   do {
     iVar1 = get_ui_root_object();
     pop_stack_frame_and_swap(local_14,iVar1);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)(local_14 + iVar2);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
+    /* stock copies the popped (event id, parameter) into the frame words local_1c / uStack_18 */
+    uStack_18 = *(uint32_t *)(local_14 + 4);
+    local_1c = *(int *)(local_14 + 0);
   } while (local_1c != 0xffff);
   return;
 }
