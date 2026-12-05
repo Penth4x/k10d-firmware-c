@@ -8290,7 +8290,7 @@ int chain_two_helper_calls_10495bb0(void *param_1,int r5_in,uint32_t r6_in,uint3
 int chain_two_helper_calls_10495bc4(void *param_1,int param_2,void *param_3,void *param_4);
 int chain_two_helper_calls_10495bd8(void *param_1,int param_2,void *param_3,void *param_4);
 int chain_two_helper_calls_10495bec(void *param_1,int r5_in,uint32_t r6_in,uint32_t r7_in);
-int chain_two_helper_calls_10495c06(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4);
+int chain_two_helper_calls_10495c06(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,ushort param_5,ushort param_6);
 int chain_two_helper_calls_10495c2e(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4);
 int allocate_and_initialize_object(void *param_1,void *param_2,void *param_3,void *param_4,ushort param_5);
 int chain_two_helper_calls_10495cf2(void *param_1,int r5_in,uint32_t r6_in,uint32_t r7_in);
