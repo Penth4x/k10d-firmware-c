@@ -19,6 +19,6 @@ void dispatch_kernel_service_1000e6e0(short service_index)
 {
   /* handler field at offset +0xc within each 0x44-byte kernel-service table entry */
   uint32_t handler = *(uint32_t *)(0x6a001bf4 + service_index * 0x44);
-  enqueue_timeout_event_1000d42e(handler);
+  enqueue_timeout_event_1000d42e(handler,__frv_reg_unset(5));
   return;
 }

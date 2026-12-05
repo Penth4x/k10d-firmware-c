@@ -37,7 +37,7 @@ void process_state_flag_transition(cls_10562400 *param_1,uint32_t param_2)
     }
     update_dual_object_state_flags((int)(param_1));
   }
-  uVar2 = call_single_helper_104df442();
+  uVar2 = call_single_helper_104df442((uint32_t)param_1,__frv_reg_unset(5),0x0);
   if ((param_1[0x46].field_0x68 & uVar2) == 0) {
     if (((uint)param_1[0x46].field_0x74 & uVar2) != 0) {
       update_three_field_struct(&param_1[0x46].field_0x90,5,0,0);

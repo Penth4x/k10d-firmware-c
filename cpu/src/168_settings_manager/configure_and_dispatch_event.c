@@ -30,7 +30,7 @@ uint8_t configure_and_dispatch_event(int param_1,uint16_t *param_2,uint32_t para
   
   uVar1 = 0;
   cls_105ab468_new(&cStack_28);
-  iVar2 = call_subroutine_with_offset_c_10477e8c(*(int *)(param_1 + 0x50));
+  iVar2 = call_subroutine_with_offset_c_10477e8c(*(int *)(param_1 + 0x50),__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
   if (iVar2 != 0) {
     if ((uint16_t *)(param_1 + 0x90) != param_2) {
       *(uint16_t *)(param_1 + 0x90) = *param_2;

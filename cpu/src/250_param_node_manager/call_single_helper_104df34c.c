@@ -9,6 +9,6 @@
 void call_single_helper_104df34c(uint32_t param_x0, uint32_t param_x1)
 
 {
-  call_single_helper_104dec90();
+  call_single_helper_104dec90((uint32_t)param_x0);
   return;
 }

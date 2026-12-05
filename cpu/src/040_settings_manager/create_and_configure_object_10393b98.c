@@ -21,7 +21,7 @@ int create_and_configure_object_10393b98(uint32_t param_1,void *param_2,uint32_t
   int iVar1;
   
   iVar1 = get_or_init_singleton_object_10393b16();
-  call_helper_with_offset_eight_10393de4(iVar1);
+  call_helper_with_offset_eight_10393de4(iVar1,(uint32_t)param_1);
   set_byte_and_call_helper_10393e04(iVar1,0);
   set_byte_and_call_helper_10393e18(iVar1,0);
   store_byte_at_offset_0x72(iVar1,1);

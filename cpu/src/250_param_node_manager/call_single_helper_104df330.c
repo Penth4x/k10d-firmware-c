@@ -9,6 +9,6 @@
 void call_single_helper_104df330(void)
 
 {
-  call_single_helper_104dec86();
+  call_single_helper_104dec86(__frv_reg_unset(4));
   return;
 }

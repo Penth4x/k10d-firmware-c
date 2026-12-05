@@ -47,6 +47,6 @@ void init_object_with_two_ids_104b02ba(int *param_1,uint32_t param_2)
     iVar3 = *param_1 + 0x1c;
   }
   (*(code *)0x104eab7a/*ROM*/)(piVar2,iVar3);
-  call_helper_on_field_at_offset_0x40(piVar2);
+  call_helper_on_field_at_offset_0x40(piVar2,param_2);
   return;
 }
