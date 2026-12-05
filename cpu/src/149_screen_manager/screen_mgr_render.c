@@ -19,6 +19,7 @@
 void screen_mgr_render(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   bool bVar1;
   int iVar2;
   byte bVar3;
@@ -46,7 +47,7 @@ void screen_mgr_render(int param_1)
   byte bStack_b;
   byte auStack_a[2];
   
-  puVar5 = &stack0xfffffff8;
+  puVar5 = ((uint8_t *)stk_frame + 0x0);
   piVar17 = (int *)auStack_74;
   piVar14 = (int *)(param_1 + 0xbc);
   iVar16 = 9;

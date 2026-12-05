@@ -21,6 +21,7 @@
 void initialize_mode_context_block(cls_10557f3c *ctx)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int copy_offset;
   int next_offset;
   uint8_t mode2_result_buf[12];
@@ -31,7 +32,7 @@ void initialize_mode_context_block(cls_10557f3c *ctx)
     copy_offset = 8;
     do {
       next_offset = copy_offset - 4;
-      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)(&stack0xffffffdc + copy_offset);
+      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + copy_offset);
       copy_offset = next_offset;
     } while (next_offset != 0);
     free_heap_if_flagged_1045c402(mode2_result_buf, 2);

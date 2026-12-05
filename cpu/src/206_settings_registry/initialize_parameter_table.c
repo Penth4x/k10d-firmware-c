@@ -18,6 +18,7 @@
 void initialize_parameter_table(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint32_t uVar1;
   int iVar2;
   int iVar3;
@@ -27,7 +28,7 @@ void initialize_parameter_table(int param_1)
   uint8_t *puStack_18;
   int iStack_14;
   
-  puStack_18 = &stack0xfffffff8;
+  puStack_18 = ((uint8_t *)stk_frame + 0x0);
   uVar1 = heap_alloc_2(0x26);
   *(uint32_t *)(param_1 + 0x6c) = uVar1;
   write_two_byte_value_104a7246((uint32_t)(param_1),(uint8_t *)(uVar1),(int)(5),(int)(1));

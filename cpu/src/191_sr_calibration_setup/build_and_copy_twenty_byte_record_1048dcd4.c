@@ -10,6 +10,7 @@ void build_and_copy_twenty_byte_record_1048dcd4(uint32_t param_1,uint16_t *param
                  int param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
@@ -27,7 +28,7 @@ void build_and_copy_twenty_byte_record_1048dcd4(uint32_t param_1,uint16_t *param
   alloc_and_zero_two_words_1045c3bc(auStack_10);
   write_two_words_to_memory(auStack_10,param_2[0x13],param_2[0x14]);
   copy_four_words(auStack_20,auStack_10);
-  apuStack_3c[0] = &stack0xfffffff8 + (int)apuStack_3c[0];
+  apuStack_3c[0] = ((uint8_t *)stk_frame + 0x0) + (int)apuStack_3c[0];
   iVar2 = 0x10;
   do {
     iVar1 = iVar2 + -4;

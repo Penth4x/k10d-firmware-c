@@ -20,6 +20,7 @@
 void transform_and_write_vector(uint32_t param_1,int param_2,uint32_t param_3,uint32_t param_4,int param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
@@ -30,14 +31,14 @@ void transform_and_write_vector(uint32_t param_1,int param_2,uint32_t param_3,ui
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(&stack0xffffffe4 + iVar2) = *(uint32_t *)((int)auStack_14 + iVar2);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2) = *(uint32_t *)((int)auStack_14 + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   free_heap_if_flagged_1045c402(auStack_14 + 1,2);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + param_5) = *(uint32_t *)(&stack0xffffffe4 + iVar2);
+    *(uint32_t *)(iVar1 + param_5) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

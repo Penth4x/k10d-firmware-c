@@ -19,6 +19,7 @@ uint32_t
 build_event_list_from_arrays_104b125a(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
   byte bVar1;
   int iVar2;
   int iVar3;
@@ -29,7 +30,7 @@ build_event_list_from_arrays_104b125a(void *param_1,int param_2,int param_3,int 
   uintptr_t sp;
   int *piVar8;
   
-  piVar8 = (int *)&stack0xffffffc0;
+  piVar8 = (int *)((uint8_t *)stk_frame + 0x0);
   uVar4 = (uintptr_t)(allocate_pixel_buffer_struct((uint32_t *)0x0,(short)param_2,0,0,(uint16_t *)0x0));
   iVar5 = heap_alloc_2(param_2 << 2);
   uVar6 = 0;
@@ -46,7 +47,7 @@ build_event_list_from_arrays_104b125a(void *param_1,int param_2,int param_3,int 
       iVar2 = cls_105b7dfc_new((cls_105b7dfc *)0x0,(char)uVar6,(uint)bVar1,0,*piVar8,piVar8[1],
                                piVar8[2],piVar8[3]);
       *(int *)(iVar5 + iVar7) = iVar2;
-      FUN_105207b2(uVar4,iVar2,uVar6,0);
+      FUN_105207b2((int *)(uVar4),iVar2,uVar6,0);
       uVar6 = uVar6 + 1 & 0xff;
     } while ((int)uVar6 < param_2);
   }

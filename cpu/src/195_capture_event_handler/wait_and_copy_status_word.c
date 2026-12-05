@@ -19,6 +19,7 @@
 void wait_and_copy_status_word(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
@@ -39,7 +40,7 @@ void wait_and_copy_status_word(int param_1)
     iVar1 = 8;
     do {
       iVar2 = iVar1 + -4;
-      *(uint32_t *)(&stack0xffffffe0 + iVar1) = *(uint32_t *)(local_14 + iVar2);
+      *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)(local_14 + iVar2);
       iVar1 = iVar2;
     } while (iVar2 != 0);
   } while (local_1c != 0xffff);

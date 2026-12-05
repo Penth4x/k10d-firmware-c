@@ -21,6 +21,7 @@
 uint32_t update_object_list_entry(int param_1,void *param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   short sVar1;
   int iVar2;
   uint32_t uVar3;
@@ -39,7 +40,7 @@ uint32_t update_object_list_entry(int param_1,void *param_2)
     iVar7 = 0xc;
     do {
       iVar6 = iVar7 + -4;
-      *(uint32_t *)(&stack0xffffffe8 + iVar7) = *(uint32_t *)(iVar6 + (int)param_2);
+      *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar7) = *(uint32_t *)(iVar6 + (int)param_2);
       iVar7 = iVar6;
     } while (iVar6 != 0);
     piVar4 = (int *)(((vtbl_entry*)(iVar2))[3].fn)((int)sVar1 + (int)piVar5,auStack_14);

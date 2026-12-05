@@ -11,6 +11,7 @@
 void process_state_flag_transition(cls_10562400 *param_1,uint32_t param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int iVar1;
   uint uVar2;
   uint32_t uVar3;
@@ -44,7 +45,7 @@ void process_state_flag_transition(cls_10562400 *param_1,uint32_t param_2)
       iVar1 = 0xc;
       do {
         iVar4 = iVar1 + -4;
-        *(uint32_t *)(&stack0xffffffdc + iVar1) = *(uint32_t *)((int)auStack_20 + iVar1 + 8);
+        *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)((int)auStack_20 + iVar1 + 8);
         iVar1 = iVar4;
       } while (iVar4 != 0);
       update_object_list_entry((int)param_1,auStack_20);
@@ -55,7 +56,7 @@ void process_state_flag_transition(cls_10562400 *param_1,uint32_t param_2)
     iVar1 = 0xc;
     do {
       iVar4 = iVar1 + -4;
-      *(uint32_t *)((int)auStack_20 + iVar1 + 8) = *(uint32_t *)(&stack0xffffffdc + iVar1);
+      *(uint32_t *)((int)auStack_20 + iVar1 + 8) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
       iVar1 = iVar4;
     } while (iVar4 != 0);
     uVar3 = update_object_list_entry((int)param_1,auStack_20 + 3);

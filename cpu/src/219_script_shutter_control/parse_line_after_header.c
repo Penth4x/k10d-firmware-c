@@ -26,6 +26,7 @@
 uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,void *param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   char cVar1;
   char cVar2;
   uint uVar3;
@@ -72,14 +73,14 @@ uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,vo
       else if (iVar5 == 2) {
         if (uVar7 < (uint)param_1[3]) {
           iVar5 = param_1[2];
-          puVar6 = &stack0xfffffff8;
+          puVar6 = ((uint8_t *)stk_frame + 0x0);
           uVar3 = uVar7;
           do {
             uVar3 = uVar3 + 1;
             puVar6[-0x58] = *(uint8_t *)(iVar5 + uVar7);
             iVar5 = param_1[2];
             if ((*(char *)(iVar5 + uVar7) == '\r') && (*(char *)(iVar5 + uVar3) == '\n')) {
-              puVar6[(int)(acStack_60 + -(int)&stack0xfffffff8)] = 0;
+              puVar6[(int)(acStack_60 + -(int)((uint8_t *)stk_frame + 0x0))] = 0;
               break;
             }
             uVar7 = uVar7 + 1;

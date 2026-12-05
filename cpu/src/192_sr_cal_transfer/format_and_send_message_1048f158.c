@@ -20,6 +20,7 @@
 void format_and_send_message_1048f158(uint16_t *param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint8_t *puVar1;
   uint32_t uVar2;
   int iVar3;
@@ -49,7 +50,7 @@ void format_and_send_message_1048f158(uint16_t *param_1,uint32_t param_2,uint32_
     format_string_to_buffer_10545140(acStack_4c,*(char **)(iVar3 + -0x7ffefbc8),(void *)(uint)(ushort)param_1[0x12],
                  param_4);
     iVar3 = 0;
-    puVar1 = &stack0xfffffff8;
+    puVar1 = ((uint8_t *)stk_frame + 0x0);
     while (acStack_4c[0] != '\0') {
       if (puVar1[-0x44] == ' ') {
         acStack_58[iVar3] = ' ';

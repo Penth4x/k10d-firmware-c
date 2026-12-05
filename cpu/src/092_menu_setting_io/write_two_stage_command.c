@@ -19,11 +19,12 @@ void write_two_stage_command(void *param_1,uint32_t param_2,uint32_t param_3,uin
                  uint32_t param_5,uint32_t param_6)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int iVar1;
   uintptr_t sp;
   uint32_t *puVar2;
   
-  puVar2 = (uint32_t *)&stack0xffffffdc;
+  puVar2 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
   *(uint8_t *)((int)param_1 + 0x69) = 0;
   iVar1 = retry_operation_five_times_1040ab6e(param_1,1,param_3,param_4,param_5,param_6);
   if (iVar1 == 0) {

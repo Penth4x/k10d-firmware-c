@@ -19,11 +19,12 @@
 void call_helper_on_two_pointers_10484b60(int param_1,int param_2,int param_3,uint32_t param_4,int param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   uintptr_t sp;
   int *piVar2;
   
-  piVar2 = (int *)&stack0xffffffe0;
+  piVar2 = (int *)((uint8_t *)stk_frame + 0x0);
   write_u16_to_indexed_table(param_1 + 0x14,param_2,param_3,((uint16_t)param_4),param_5);
   iVar1 = *(int *)(param_1 + 0xc);
   *piVar2 = param_5;

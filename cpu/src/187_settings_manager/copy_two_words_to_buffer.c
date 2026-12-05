@@ -10,6 +10,7 @@ void copy_two_words_to_buffer(uint32_t param_1,ushort *param_2,uint32_t param_3,
                  int param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   uint32_t *puVar1;
   int iVar2;
   int iVar3;
@@ -23,14 +24,14 @@ void copy_two_words_to_buffer(uint32_t param_1,ushort *param_2,uint32_t param_3,
   iVar3 = 8;
   do {
     iVar2 = iVar3 + -4;
-    *(uint32_t *)(&stack0xffffffe4 + iVar3) = *(uint32_t *)((int)auStack_14 + iVar3);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar3) = *(uint32_t *)((int)auStack_14 + iVar3);
     iVar3 = iVar2;
   } while (iVar2 != 0);
   free_heap_block_if_flagged_1045bc54(puVar1,2);
   iVar3 = 8;
   do {
     iVar2 = iVar3 + -4;
-    *(uint32_t *)(iVar2 + param_5) = *(uint32_t *)(&stack0xffffffe4 + iVar3);
+    *(uint32_t *)(iVar2 + param_5) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar3);
     iVar3 = iVar2;
   } while (iVar2 != 0);
   return;

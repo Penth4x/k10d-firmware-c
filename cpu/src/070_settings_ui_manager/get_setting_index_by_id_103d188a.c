@@ -9,6 +9,7 @@
 uint32_t get_setting_index_by_id_103d188a(cls_10595f9c *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   uint uVar2;
   char cVar3;
@@ -73,5 +74,5 @@ uint32_t get_setting_index_by_id_103d188a(cls_10595f9c *param_1,int param_2)
     }
     cVar3 = -8;
   }
-  return *(uint32_t *)(&stack0xfffffff8 + (int)cVar3 + iVar1 * 4);
+  return *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar3 + iVar1 * 4);
 }

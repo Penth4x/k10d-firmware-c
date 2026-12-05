@@ -18,11 +18,12 @@
 void call_helper_on_two_pointers_10484ba2(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   uintptr_t sp;
   int *piVar2;
   
-  piVar2 = (int *)&stack0xffffffe0;
+  piVar2 = (int *)((uint8_t *)stk_frame + 0x0);
   copy_words_to_struct_offset_10428576(param_1 + 0x14,param_2,param_3,param_4,param_5);
   iVar1 = *(int *)(param_1 + 0xc);
   *piVar2 = param_5;

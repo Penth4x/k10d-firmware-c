@@ -17,6 +17,7 @@
 uint32_t resolve_setting_value_index(cls_10595334 *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
@@ -130,7 +131,7 @@ uint32_t resolve_setting_value_index(cls_10595334 *param_1,int param_2)
       }
       cVar4 = -0x14;
     }
-    uVar2 = *(uint32_t *)(&stack0xfffffff8 + (int)cVar4 + iVar1 * 4);
+    uVar2 = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar4 + iVar1 * 4);
   }
   return uVar2;
 }

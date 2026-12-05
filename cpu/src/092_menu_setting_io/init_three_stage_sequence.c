@@ -19,6 +19,7 @@
 void init_three_stage_sequence(void *param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff0..) */
   int iVar1;
   uint32_t *puVar2;
   uint32_t uVar3;
@@ -27,7 +28,7 @@ void init_three_stage_sequence(void *param_1)
   uintptr_t sp;
   uint32_t *puVar6;
   
-  puVar6 = (uint32_t *)&stack0xfffffff0;
+  puVar6 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
   if (*(char *)((int)param_1 + 0x68) == '\0') {
     iVar1 = retry_operation_five_times_1040ab6e(param_1,0,*(uint32_t *)((int)param_1 + 0x58),
                          *(uint32_t *)((int)param_1 + 0x3c),*(uint32_t *)((int)param_1 + 0x34),

@@ -19,6 +19,7 @@
 void copy_stream_bytes_into_struct(int param_1,void *param_2,int param_3,void *param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   uint uVar2;
   int iVar3;
@@ -29,7 +30,7 @@ void copy_stream_bytes_into_struct(int param_1,void *param_2,int param_3,void *p
   uintptr_t sp;
   char acStack_58 [80];
   
-  puVar7 = &stack0xfffffff8;
+  puVar7 = ((uint8_t *)stk_frame + 0x0);
   if (((*(char *)(param_1 + 0x40) != '\0') && ((int)param_4 < 4)) &&
      (pvVar6 = param_4, uVar2 = compute_indexed_difference(param_1,(int)param_4), 9 < uVar2)) {
     if (param_3 == 0) {

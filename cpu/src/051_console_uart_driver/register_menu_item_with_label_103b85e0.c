@@ -18,6 +18,7 @@
 void register_menu_item_with_label_103b85e0(void *param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe3..) */
   void *pvVar1;
   int iVar2;
   int iVar3;
@@ -27,7 +28,7 @@ void register_menu_item_with_label_103b85e0(void *param_1)
   iVar2 = 0x14;
   do {
     iVar3 = iVar2 + -1;
-    (&stack0xffffffe3)[iVar2] = *(uint8_t *)(iVar2 + 0x1056ad23/*ROM*/);
+    (((uint8_t *)stk_frame + 0x0))[iVar2] = *(uint8_t *)(iVar2 + 0x1056ad23/*ROM*/);
     iVar2 = iVar3;
   } while (iVar3 != 0);
   format_string_to_buffer_10545140(abStack_1c,&DAT_1056ad38/*ROM*/,(char *)(*(uint *)((int)param_1 + 0x44) >> 0x10),

@@ -19,6 +19,7 @@
 void parse_sysparam_store_sections(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   char cVar1;
   bool bVar2;
   bool bVar3;
@@ -86,7 +87,7 @@ void parse_sysparam_store_sections(int param_1)
                 pcVar5 = (char *)0x0;
                 iVar11 = -0xbbc;
 LAB_105359c6:
-                *(char **)(&stack0xfffffff8 + iVar11) = pcVar5;
+                *(char **)(((uint8_t *)stk_frame + 0x0) + iVar11) = pcVar5;
               }
               else {
                 if (cVar1 == ']') {

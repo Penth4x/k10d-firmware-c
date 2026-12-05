@@ -9,6 +9,7 @@
 int compute_weighted_sum_from_struct_10495384(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int iVar1;
   int iVar2;
   int iVar3;
@@ -31,13 +32,13 @@ int compute_weighted_sum_from_struct_10495384(int param_1)
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(&stack0xffffffdc + iVar2) = *(uint32_t *)((int)auStack_1c + iVar2 + 8);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2) = *(uint32_t *)((int)auStack_1c + iVar2 + 8);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)auStack_1c + iVar2) = *(uint32_t *)(&stack0xffffffdc + iVar2);
+    *(uint32_t *)((int)auStack_1c + iVar2) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   free_heap_if_flagged_1045c402(auStack_20,2);

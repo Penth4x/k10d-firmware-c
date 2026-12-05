@@ -18,6 +18,7 @@
 int construct_object_from_two_buffers(void *param_1,void *param_2,uint32_t param_3,void *param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
@@ -26,7 +27,7 @@ int construct_object_from_two_buffers(void *param_1,void *param_2,uint32_t param
   iVar1 = 0x10;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(&stack0xffffffdc + iVar1) = *(uint32_t *)(iVar2 + (int)param_2);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)(iVar2 + (int)param_2);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   iVar1 = 8;

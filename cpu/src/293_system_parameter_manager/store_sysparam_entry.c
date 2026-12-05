@@ -19,6 +19,7 @@
 void store_sysparam_entry(void *param_1,int param_2,int param_3,uint param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
@@ -40,7 +41,7 @@ void store_sysparam_entry(void *param_1,int param_2,int param_3,uint param_4)
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(&stack0xffffffe8 + iVar1);
+    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   return;

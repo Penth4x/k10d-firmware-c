@@ -12,6 +12,7 @@
 void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   void *pvVar1;
   void *pvVar2;
   uint32_t uVar3;
@@ -89,7 +90,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   uint32_t auStack_2c [2];
   uint8_t auStack_24 [28];
   
-  puVar27 = &stack0xfffffff8;
+  puVar27 = ((uint8_t *)stk_frame + 0x0);
   *(uint32_t *)&param_1->field_0x44 = 0x20;
   param_1->field_0x48 = 0x18;
   param_1->field_0x4c = 0xc0;

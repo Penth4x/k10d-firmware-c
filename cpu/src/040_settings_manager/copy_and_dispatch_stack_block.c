@@ -21,6 +21,7 @@
 void copy_and_dispatch_stack_block(void)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   uint32_t *puVar1;
   uint32_t uVar2;
   uint32_t uVar3;
@@ -38,7 +39,7 @@ void copy_and_dispatch_stack_block(void)
   iVar6 = 8;
   do {
     iVar5 = iVar6 + -4;
-    *(uint32_t *)((int)auStack_1c + iVar6) = *(uint32_t *)(&stack0xffffffdc + iVar6);
+    *(uint32_t *)((int)auStack_1c + iVar6) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar6);
     iVar6 = iVar5;
   } while (iVar5 != 0);
   free_heap_if_flagged_1045c402(auStack_20,2);

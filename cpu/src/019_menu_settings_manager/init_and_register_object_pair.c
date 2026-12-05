@@ -9,6 +9,7 @@
 void init_and_register_object_pair(void)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   uint32_t *pair_buf;
   uint32_t first_word;
   uint32_t field_at_4;
@@ -26,7 +27,7 @@ void init_and_register_object_pair(void)
   do {
     loop_offset_next = loop_offset + -4;
     *(uint32_t *)((int)pair_buf_storage + loop_offset) =
-        *(uint32_t *)(&stack0xffffffdc + loop_offset);
+        *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + loop_offset);
     loop_offset = loop_offset_next;
   } while (loop_offset_next != 0);
   free_heap_if_flagged_1045c402(obj_slot, 2);

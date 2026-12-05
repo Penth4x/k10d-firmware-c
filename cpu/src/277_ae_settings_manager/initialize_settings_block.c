@@ -20,11 +20,12 @@
 void initialize_settings_block(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int iVar1;
   uintptr_t sp;
   int *piVar2;
   
-  piVar2 = (int *)&stack0xffffffec;
+  piVar2 = (int *)((uint8_t *)stk_frame + 0x0);
   copy_words_to_struct_offset_10428576(*(int *)(param_1 + 8),0,param_1 + 0xc,4,0);
   iVar1 = *(int *)(param_1 + 8);
   *piVar2 = 0;

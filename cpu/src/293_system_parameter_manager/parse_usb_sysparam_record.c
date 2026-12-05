@@ -20,6 +20,7 @@
 void parse_usb_sysparam_record(void *param_1,int *param_2,int param_3)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
   uint uVar1;
   uint uVar2;
   void *pvVar3;
@@ -44,7 +45,7 @@ void parse_usb_sysparam_record(void *param_1,int *param_2,int param_3)
   iVar5 = 0x18;
   do {
     iVar4 = iVar5 + -4;
-    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(&stack0xffffffd8 + iVar5);
+    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar5);
     iVar5 = iVar4;
   } while (iVar4 != 0);
   return;

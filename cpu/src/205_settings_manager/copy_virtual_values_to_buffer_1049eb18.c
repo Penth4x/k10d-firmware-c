@@ -20,6 +20,7 @@
 void copy_virtual_values_to_buffer_1049eb18(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int *piVar1;
   uint32_t uVar2;
   int iVar3;
@@ -32,7 +33,7 @@ void copy_virtual_values_to_buffer_1049eb18(int param_1)
   iVar3 = 8;
   do {
     iVar5 = iVar3 + -4;
-    *(uint32_t *)(iVar5 + param_1 + 0x11c) = *(uint32_t *)(&stack0xffffffec + iVar3);
+    *(uint32_t *)(iVar5 + param_1 + 0x11c) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar3);
     iVar3 = iVar5;
   } while (iVar5 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0);

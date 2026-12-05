@@ -21,10 +21,11 @@ void call_helper_four_times_rotating_params(void *param_1,int param_2,int param_
                  uint32_t param_7,uint32_t param_8)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd4..) */
   uintptr_t sp;
   int *piVar1;
   
-  piVar1 = (int *)&stack0xffffffd4;
+  piVar1 = (int *)((uint8_t *)stk_frame + 0x0);
   dispatch_six_optional_items(param_1,param_2,param_5,param_3,0,0,0,0);
   *piVar1 = param_6;
   piVar1[1] = 0;

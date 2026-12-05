@@ -18,7 +18,10 @@ void call_helper_with_fixed_args_104630b4(int *param_1)
 
 {
   uintptr_t sp;
+  /* stock passes entry-SP+3 (FP+11), a byte in the CALLER's frame, as the reply buffer;
+   * C cannot name the caller's frame, so the reply lands in a local slot instead */
+  uint32_t reply_slot;
   
-  issue_indexed_command_and_wait(param_1,param_1 + 1,0x25,&stack0x00000003,0);
+  issue_indexed_command_and_wait(param_1,param_1 + 1,0x25,((uint8_t *)&reply_slot + 3),0);
   return;
 }

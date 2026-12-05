@@ -21,6 +21,7 @@
 int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param_4,int *param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc4..) */
   uint uVar1;
   int iVar2;
   uint uVar3;
@@ -33,8 +34,8 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
   uint uStack_2c;
   uint uStack_24;
   
-  piVar8 = (int *)&stack0xffffffc4;
-  puVar7 = &stack0xffffffc4;
+  piVar8 = (int *)((uint8_t *)stk_frame + 0x0);
+  puVar7 = ((uint8_t *)stk_frame + 0x0);
   uStack_24 = 0xffffffff;
   for (uVar1 = 0; uVar1 < *param_2; uVar1 = uVar1 + puVar5[1]) {
     puVar5 = (uint *)(param_2[9] + uVar1 * 0x14);
@@ -95,7 +96,7 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
       }
     }
     else {
-      piVar8 = (int *)&stack0xffffffc4;
+      piVar8 = (int *)((uint8_t *)stk_frame + 0x0);
       if ((param_2[1] != *param_2) &&
          (iVar2 = iterate_struct_array_entries(param_1,param_2), piVar8 = (int *)puVar7, iVar2 != 0)) {
         return iVar2;

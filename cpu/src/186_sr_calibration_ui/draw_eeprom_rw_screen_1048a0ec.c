@@ -15,6 +15,7 @@
 int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint uVar1;
   int iVar2;
   int iVar3;
@@ -130,7 +131,7 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
   puVar12 = auStack_58;
   if (uVar1 == 2) {
     iVar16 = -0x58;
-    puVar5 = &stack0xfffffff8 + iVar2 * 2;
+    puVar5 = ((uint8_t *)stk_frame + 0x0) + iVar2 * 2;
   }
   else {
     iVar16 = 0x28;
@@ -145,7 +146,7 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
   puVar12 = auStack_58;
   if (uVar1 == 2) {
     iVar16 = -0x60;
-    puVar5 = &stack0xfffffff8 + iVar2 * 2;
+    puVar5 = ((uint8_t *)stk_frame + 0x0) + iVar2 * 2;
   }
   else {
     iVar16 = 0x28;
@@ -160,7 +161,7 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
   puVar12 = auStack_58;
   if (uVar1 == 2) {
     iVar16 = -0x68;
-    puVar5 = &stack0xfffffff8 + iVar2 * 2;
+    puVar5 = ((uint8_t *)stk_frame + 0x0) + iVar2 * 2;
   }
   else {
     iVar16 = 0x28;
@@ -175,7 +176,7 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
   puVar12 = auStack_58;
   if (uVar1 == 2) {
     iVar16 = -0x70;
-    puVar5 = &stack0xfffffff8 + iVar2 * 2;
+    puVar5 = ((uint8_t *)stk_frame + 0x0) + iVar2 * 2;
   }
   else {
     iVar16 = 0x28;
@@ -197,7 +198,7 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
   format_string_to_buffer_10545140(auStack_58,(char *)0x105b3a44/*ROM*/,(void *)param_1[0x20],puVar12);
   puVar12 = auStack_58;
   if (uVar1 == 4) {
-    puVar4 = &stack0xfffffff8 + iVar3 * 2;
+    puVar4 = ((uint8_t *)stk_frame + 0x0) + iVar3 * 2;
     iVar2 = -0x58;
   }
   else {

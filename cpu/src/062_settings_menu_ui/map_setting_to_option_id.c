@@ -19,6 +19,7 @@
 uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint uVar1;
   int iVar2;
   uint uVar3;
@@ -150,5 +151,5 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     }
     cVar6 = -0x10;
   }
-  return *(uint32_t *)(&stack0xfffffff8 + (int)cVar6 + iVar2 * 4);
+  return *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar6 + iVar2 * 4);
 }

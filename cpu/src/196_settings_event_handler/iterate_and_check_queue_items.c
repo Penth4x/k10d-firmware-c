@@ -20,6 +20,7 @@
 uint32_t iterate_and_check_queue_items(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint8_t *puVar1;
   int iVar2;
   int iVar3;
@@ -31,7 +32,7 @@ uint32_t iterate_and_check_queue_items(int param_1)
   int aiStack_19c [100];
   int iStack_c;
   
-  puVar1 = &stack0xfffffff8;
+  puVar1 = ((uint8_t *)stk_frame + 0x0);
   uVar7 = 0;
   iStack_c = 0;
   iVar3 = 0x13;

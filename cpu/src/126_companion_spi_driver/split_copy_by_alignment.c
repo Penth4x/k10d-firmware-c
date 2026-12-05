@@ -12,6 +12,7 @@
 uint32_t split_copy_by_alignment(uint32_t param_1,uint param_2,uint param_3,uint param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc8..) */
   int iVar1;
   uint uVar2;
   uint uVar3;
@@ -24,12 +25,12 @@ uint32_t split_copy_by_alignment(uint32_t param_1,uint param_2,uint param_3,uint
   uint32_t *puVar9;
   uint32_t uVar10;
   
-  puVar6 = (uint32_t *)&stack0xffffffc8;
-  puVar5 = (uint32_t *)&stack0xffffffc8;
-  puVar4 = (uint32_t *)&stack0xffffffc8;
-  puVar8 = (uint32_t *)&stack0xffffffc8;
-  puVar7 = (uint32_t *)&stack0xffffffc8;
-  puVar9 = (uint32_t *)&stack0xffffffc8;
+  puVar6 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
+  puVar5 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
+  puVar4 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
+  puVar8 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
+  puVar7 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
+  puVar9 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
   if (((param_2 & 0x1f) == 0) && ((param_3 & 0x1f) == 0)) {
     if (param_4 < 0x20) {
       if (param_4 < 4) {

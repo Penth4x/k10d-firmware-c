@@ -9,6 +9,7 @@
 void compute_signed_16bit_deltas(void *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   uint uVar2;
   uint32_t *puVar3;
@@ -33,14 +34,14 @@ LAB_104bbd04:
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(&stack0xffffffe0 + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   free_heap_if_flagged_1045c402(puVar3,2);
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(&stack0xffffffe0 + iVar1);
+    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   return;

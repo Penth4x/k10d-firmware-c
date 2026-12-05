@@ -17,6 +17,7 @@
 uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int param_3)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
   int iVar1;
   uint8_t uVar2;
   uint8_t uVar3;
@@ -29,7 +30,7 @@ uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int par
   uintptr_t sp;
   uint8_t *puVar10;
   
-  puVar10 = &stack0xffffffc0;
+  puVar10 = ((uint8_t *)stk_frame + 0x0);
   uVar8 = (uint)*(byte *)(param_3 + 0x105f9bf1/*ROM*/);
   uVar5 = (uint32_t)(allocate_pixel_buffer_struct((uint32_t *)0x0,(ushort)*(byte *)(param_3 + 0x105f9bf1/*ROM*/),0,0, (uint16_t *)0x0));
   iVar6 = heap_alloc_2(uVar8 << 2);
@@ -55,7 +56,7 @@ uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int par
       puVar10[0xf] = 0;
       iVar7 = cls_105b7eac_new((cls_105b7eac *)0x0,uVar4,uVar4,uVar9,puVar10[3],puVar10[7], puVar10[0xb],puVar10[0xf]);
       *(int *)(iVar6 + uVar4 * 4) = iVar7;
-      FUN_105207b2(uVar5,iVar7,uVar4,0);
+      FUN_105207b2((int *)(uVar5),iVar7,uVar4,0);
       uVar4 = uVar4 + 1 & 0xff;
     } while (uVar4 < uVar8);
   }

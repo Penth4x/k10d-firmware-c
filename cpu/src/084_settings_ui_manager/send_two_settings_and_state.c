@@ -19,6 +19,7 @@
 void send_two_settings_and_state(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   uint32_t uVar1;
   int iVar2;
   int iVar3;
@@ -40,7 +41,7 @@ void send_two_settings_and_state(int param_1)
   iVar2 = 8;
   do {
     iVar4 = iVar2 + -1;
-    (&stack0xffffffef)[iVar2] = *(uint8_t *)(iVar4 + param_1 + 0x2c);
+    (((uint8_t *)stk_frame + 0x0))[iVar2] = *(uint8_t *)(iVar4 + param_1 + 0x2c);
     iVar2 = iVar4;
   } while (iVar4 != 0);
   forward_param_to_helper_1046c8e8(iVar3,auStack_10);

@@ -22,6 +22,7 @@
 void clamp_difference_to_two_words(void *dest_ptr, uint *src_hi_ptr, uint *src_lo_ptr)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int loop_offset;
   int loop_count;
   uint32_t local_result[3];
@@ -48,7 +49,7 @@ void clamp_difference_to_two_words(void *dest_ptr, uint *src_hi_ptr, uint *src_l
   loop_count = 8;
   do {
     loop_offset = loop_count - 4;
-    *(uint32_t *)(&stack0xffffffe0 + loop_count) = *(uint32_t *)((int)local_result + loop_count);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + loop_count) = *(uint32_t *)((int)local_result + loop_count);
     loop_count = loop_offset;
   } while (loop_offset != 0);
 
@@ -58,7 +59,7 @@ void clamp_difference_to_two_words(void *dest_ptr, uint *src_hi_ptr, uint *src_l
   loop_count = 8;
   do {
     loop_offset = loop_count - 4;
-    *(uint32_t *)(loop_offset + (int)dest_ptr) = *(uint32_t *)(&stack0xffffffe0 + loop_count);
+    *(uint32_t *)(loop_offset + (int)dest_ptr) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + loop_count);
     loop_count = loop_offset;
   } while (loop_offset != 0);
 

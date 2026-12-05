@@ -20,6 +20,7 @@
 uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   ushort uVar1;
   uint uVar2;
   int iVar3;
@@ -204,7 +205,7 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
       }
       cVar7 = -0x40;
     }
-    uVar6 = *(uint32_t *)(&stack0xfffffff8 + (int)cVar7 + iVar3 * 4);
+    uVar6 = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar7 + iVar3 * 4);
   }
   return uVar6;
 }

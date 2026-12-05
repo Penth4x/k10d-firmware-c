@@ -21,6 +21,7 @@
 int * build_exposure_param_table(int *param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint16_t uVar1;
   uint uVar2;
   int iVar3;
@@ -114,7 +115,7 @@ int * build_exposure_param_table(int *param_1)
   puVar12 = auStack_58;
   if (uVar2 == 2) {
     iVar15 = -0x58;
-    puVar6 = &stack0xfffffff8 + iVar3 * 2;
+    puVar6 = ((uint8_t *)stk_frame + 0x0) + iVar3 * 2;
   }
   else {
     iVar15 = 0x28;
@@ -129,7 +130,7 @@ int * build_exposure_param_table(int *param_1)
   puVar12 = auStack_58;
   if (uVar2 == 2) {
     iVar15 = -0x60;
-    puVar6 = &stack0xfffffff8 + iVar3 * 2;
+    puVar6 = ((uint8_t *)stk_frame + 0x0) + iVar3 * 2;
   }
   else {
     iVar15 = 0x28;
@@ -144,7 +145,7 @@ int * build_exposure_param_table(int *param_1)
   puVar12 = auStack_58;
   if (uVar2 == 2) {
     iVar15 = -0x68;
-    puVar6 = &stack0xfffffff8 + iVar3 * 2;
+    puVar6 = ((uint8_t *)stk_frame + 0x0) + iVar3 * 2;
   }
   else {
     iVar15 = 0x28;
@@ -159,7 +160,7 @@ int * build_exposure_param_table(int *param_1)
   puVar12 = auStack_58;
   if (uVar2 == 2) {
     iVar15 = -0x70;
-    puVar6 = &stack0xfffffff8 + iVar3 * 2;
+    puVar6 = ((uint8_t *)stk_frame + 0x0) + iVar3 * 2;
   }
   else {
     iVar15 = 0x28;
@@ -182,7 +183,7 @@ int * build_exposure_param_table(int *param_1)
   puVar12 = auStack_58;
   if (uVar2 == 4) {
     iVar3 = -0x68;
-    puVar6 = &stack0xfffffff8 + iVar4 * 2;
+    puVar6 = ((uint8_t *)stk_frame + 0x0) + iVar4 * 2;
   }
   else {
     iVar3 = 0x50;
@@ -195,7 +196,7 @@ int * build_exposure_param_table(int *param_1)
   build_and_dispatch_draw_params((int)param_1,4,0x12,puVar12,*(uint16_t *)(puVar16 + 2),*(uint16_t *)(puVar16 + 6) ,puVar16[0xb]);
   format_string_to_buffer_10545140(auStack_58,(char *)0x105d7050/*ROM*/,(void *)param_1[0x1d],puVar12);
   if (uVar2 == 4) {
-    puVar5 = &stack0xfffffff8 + iVar4 * 2;
+    puVar5 = ((uint8_t *)stk_frame + 0x0) + iVar4 * 2;
     iVar3 = -0x70;
   }
   else {

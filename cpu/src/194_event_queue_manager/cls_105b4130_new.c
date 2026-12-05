@@ -14,6 +14,7 @@
 cls_105b4104 * cls_105b4130_new(cls_105b4130 *obj)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   uint32_t *sram_cfg;
   void     *heap_desc;
   int       src_idx;
@@ -32,7 +33,7 @@ cls_105b4104 * cls_105b4130_new(cls_105b4130 *obj)
     do {
       dst_idx = src_idx + -4;
       *(uint32_t *)(dst_idx + (int)&((cls_105b4104 *)obj)->field_0x10)
-        = *(uint32_t *)(&stack0xffffffe4 + src_idx);
+        = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + src_idx);
       src_idx = dst_idx;
     } while (dst_idx != 0);
     free_heap_if_flagged_1045c402(id_scratch, 2);

@@ -9,6 +9,7 @@
 void init_object_with_stack_copy_and_vcall(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int *piVar1;
   uint32_t uVar2;
   int iVar3;
@@ -19,7 +20,7 @@ void init_object_with_stack_copy_and_vcall(int param_1)
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
-    *(uint32_t *)(iVar3 + param_1 + 0x9c) = *(uint32_t *)(&stack0xffffffec + iVar4);
+    *(uint32_t *)(iVar3 + param_1 + 0x9c) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar4);
     iVar4 = iVar3;
   } while (iVar3 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,1);

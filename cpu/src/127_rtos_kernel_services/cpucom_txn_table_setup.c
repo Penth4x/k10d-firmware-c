@@ -22,6 +22,7 @@
 void cpucom_txn_table_setup(void *param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffffc..) */
   bool bVar1;
   uint8_t *puVar2;
   uint8_t *puVar3;
@@ -32,7 +33,7 @@ void cpucom_txn_table_setup(void *param_1)
   int iStack_7c;
   int aiStack_78 [29];
 
-  /* B-14/frame-ref bug: the decompiler's `&stack0xfffffffc` (meant to be the frame top, r14, from
+  /* B-14/frame-ref bug: the decompiler's `((uint8_t *)stk_frame + 0x0)` (meant to be the frame top, r14, from
    * which the original forms the task-descriptor pointer r14-0x70) compiled to the LITERAL address
    * 0xfffffffc, so puVar3 = 0xfffffffc-0x70 = 0xffffff8c — a garbage pointer. The int#0x40
    * allocate_kernel_task_slot trap then got a bogus descriptor, returned <0, every cpucom txn entry

@@ -11,6 +11,7 @@
 void dispatch_mode_config_sequence(void *param_1,void *param_2,int param_3,int param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   short sVar1;
   ushort uVar2;
   uintptr_t sp;
@@ -18,9 +19,9 @@ void dispatch_mode_config_sequence(void *param_1,void *param_2,int param_3,int p
   uint8_t *puVar4;
   uint8_t *puVar5;
   
-  puVar5 = &stack0xffffffe4;
-  puVar4 = &stack0xffffffe4;
-  puVar3 = &stack0xffffffe4;
+  puVar5 = ((uint8_t *)stk_frame + 0x0);
+  puVar4 = ((uint8_t *)stk_frame + 0x0);
+  puVar3 = ((uint8_t *)stk_frame + 0x0);
   if (param_4 == 1) {
     if (param_2 == 0) {
       send_twenty_identical_entries(param_1);

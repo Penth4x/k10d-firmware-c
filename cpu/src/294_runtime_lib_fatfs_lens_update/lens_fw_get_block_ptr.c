@@ -20,6 +20,7 @@
 int lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
   bool bVar1;
   int iVar2;
   uint uVar3;
@@ -30,7 +31,7 @@ int lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3)
   int *piVar7;
   int iStack_20;
   
-  puVar6 = &stack0xffffffd8;
+  puVar6 = ((uint8_t *)stk_frame + 0x0);
   bVar1 = false;
   if ((1 < param_2) && (param_2 <= *(uint *)((int)param_1 + 0x4c))) {
     bVar1 = true;
@@ -39,7 +40,7 @@ int lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3)
     iVar5 = *(int *)((int)param_1 + 0x38) + (param_2 - 2) * *(uint *)((int)param_1 + 0x14);
     piVar4 = *(int **)(*(int *)((int)param_1 + 0x6c) + 8);
     if (iVar5 != *piVar4) {
-      piVar7 = (int *)&stack0xffffffd8;
+      piVar7 = (int *)((uint8_t *)stk_frame + 0x0);
       if ((piVar4[1] == 1) &&
          (iVar2 = transfer_data_via_virtual_method((int)param_1,*piVar4,*(uint *)((int)param_1 + 0x14),(int)(piVar4 + 2)
                                ,&iStack_20), piVar7 = (int *)puVar6, iVar2 != 0)) {

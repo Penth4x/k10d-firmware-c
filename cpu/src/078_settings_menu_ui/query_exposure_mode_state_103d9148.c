@@ -18,6 +18,7 @@
 uint32_t query_exposure_mode_state_103d9148(cls_1059656c *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   uint uVar2;
   uint uVar3;
@@ -135,5 +136,5 @@ uint32_t query_exposure_mode_state_103d9148(cls_1059656c *param_1,int param_2)
       cVar6 = -0xc;
     }
   }
-  return *(uint32_t *)(&stack0xfffffff8 + (int)cVar6 + iVar1 * 4);
+  return *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar6 + iVar1 * 4);
 }

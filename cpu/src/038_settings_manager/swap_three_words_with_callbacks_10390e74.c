@@ -20,6 +20,7 @@
 void swap_three_words_with_callbacks_10390e74(void *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   bool bVar1;
   int iVar2;
   int iVar3;
@@ -33,7 +34,7 @@ void swap_three_words_with_callbacks_10390e74(void *param_1,int param_2)
   iVar3 = 0xc;
   do {
     iVar2 = iVar3 + -4;
-    *(uint32_t *)(&stack0xffffffe4 + iVar3) = *(uint32_t *)(iVar2 + param_2);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar3) = *(uint32_t *)(iVar2 + param_2);
     iVar3 = iVar2;
   } while (iVar2 != 0);
   bVar1 = check_offset_c_nonzero_10390edc((void *)param_2);
@@ -43,7 +44,7 @@ void swap_three_words_with_callbacks_10390e74(void *param_1,int param_2)
   iVar3 = 0xc;
   do {
     iVar2 = iVar3 + -4;
-    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(&stack0xffffffe4 + iVar3);
+    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar3);
     iVar3 = iVar2;
   } while (iVar2 != 0);
   return;

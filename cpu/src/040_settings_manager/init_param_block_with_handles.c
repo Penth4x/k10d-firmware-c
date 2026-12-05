@@ -22,6 +22,7 @@
 int init_param_block_with_handles(void *param_1,int param_2,int param_3)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffcc..) */
   int iVar1;
   int iVar2;
   int iVar3;
@@ -29,7 +30,7 @@ int init_param_block_with_handles(void *param_1,int param_2,int param_3)
   uintptr_t sp;
   int *piVar5;
   
-  piVar5 = (int *)&stack0xffffffcc;
+  piVar5 = (int *)((uint8_t *)stk_frame + 0x0);
   iVar1 = allocate_and_init_object_1039c94c((int)param_1,param_2,(void *)0x5060022,1,8,0,0);
   *piVar5 = 8;
   iVar2 = allocate_and_store_buffer((int)param_1,iVar1,(void *)0x506002d,1,*(short *)((int)piVar5 + 2));

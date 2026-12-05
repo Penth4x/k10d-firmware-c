@@ -18,6 +18,7 @@
 uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_3)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffc8..) */
   byte bVar1;
   char cVar2;
   uint8_t uVar3;
@@ -31,7 +32,7 @@ uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_
   uintptr_t sp;
   uint8_t *puVar11;
   
-  puVar11 = &stack0xffffffc8;
+  puVar11 = ((uint8_t *)stk_frame + 0x0);
   uVar10 = (uint)bRam105f9bcb;
   uVar4 = (uintptr_t)(allocate_pixel_buffer_struct((uint32_t *)0x0,(ushort)bRam105f9bcb,0,0,(uint16_t *)0x0));
   iVar5 = heap_alloc_2(uVar10 << 2);
@@ -48,7 +49,7 @@ uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_
       iVar6 = cls_105b7e94_new((cls_105b7e94 *)0x0,bVar1,cVar2,uVar7 & 0xff,
                                *(uint16_t *)(puVar11 + 2),puVar11[7]);
       *(int *)(iVar5 + iVar9) = iVar6;
-      FUN_105207b2(uVar4,iVar6,uVar8,0);
+      FUN_105207b2((int *)(uVar4),iVar6,uVar8,0);
       uVar8 = uVar8 + 1 & 0xff;
     } while (uVar8 < uVar10);
   }

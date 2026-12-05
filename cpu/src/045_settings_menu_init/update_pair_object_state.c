@@ -20,6 +20,7 @@
 void update_pair_object_state(void *param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   short sVar1;
   uint32_t *puVar2;
   int iVar3;
@@ -119,7 +120,7 @@ void update_pair_object_state(void *param_1)
   free_heap_block_if_flagged_1045bc54(auStack_58,2);
   free_heap_block_if_flagged_1045bc54(&auStack_18[0],2);
   free_heap_block_if_flagged_1045bc54(auStack_20,2);
-  free_heap_if_flagged_1045c402(&stack0xfffffff8 + iStack_5c,2);
+  free_heap_if_flagged_1045c402(((uint8_t *)stk_frame + 0x0) + iStack_5c,2);
   free_heap_if_flagged_1045c402(auStack_30,2);
   free_heap_block_if_flagged_1045bc54(auStack_54 + 7,2);
   free_heap_block_if_flagged_1045bc54(auStack_54 + 5,2);

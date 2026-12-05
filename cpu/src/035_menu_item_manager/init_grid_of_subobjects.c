@@ -23,6 +23,7 @@
 void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   int iVar2;
   void *pvVar3;
@@ -73,7 +74,7 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
   int aiStack_28 [4];
   int aiStack_18 [4];
   
-  puVar20 = &stack0xfffffff8;
+  puVar20 = ((uint8_t *)stk_frame + 0x0);
   param_1->field_0x4c = 0x20;
   param_1->field_0x50 = 0x18;
   param_1->field_0x54 = 0x120;

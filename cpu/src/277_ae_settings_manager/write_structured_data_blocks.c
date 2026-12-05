@@ -19,11 +19,12 @@
 void write_structured_data_blocks(void *param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   void *pvVar1;
   uintptr_t sp;
   int *piVar2;
   
-  piVar2 = (int *)&stack0xffffffec;
+  piVar2 = (int *)((uint8_t *)stk_frame + 0x0);
   copy_structured_field_array(*(void **)((int)param_1 + 8),0,(char *)((int)param_1 + 0xc),4,0);
   pvVar1 = *(void **)((int)param_1 + 8);
   *piVar2 = 0;

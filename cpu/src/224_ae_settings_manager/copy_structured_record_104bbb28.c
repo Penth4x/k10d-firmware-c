@@ -19,6 +19,7 @@
 void copy_structured_record_104bbb28(void *param_1,void *param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   uint32_t *puVar2;
   int iVar3;
@@ -42,14 +43,14 @@ LAB_104bbb8c:
   iVar1 = 8;
   do {
     iVar3 = iVar1 + -4;
-    *(uint32_t *)(&stack0xffffffe0 + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
+    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
     iVar1 = iVar3;
   } while (iVar3 != 0);
   free_heap_if_flagged_1045c402(puVar2,2);
   iVar1 = 8;
   do {
     iVar3 = iVar1 + -4;
-    *(uint32_t *)(iVar3 + (int)param_1) = *(uint32_t *)(&stack0xffffffe0 + iVar1);
+    *(uint32_t *)(iVar3 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
     iVar1 = iVar3;
   } while (iVar3 != 0);
   return;

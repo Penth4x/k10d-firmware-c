@@ -19,6 +19,7 @@
 void register_twelve_event_handlers(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   int *piVar1;
   uint32_t uVar2;
   int iVar3;
@@ -31,7 +32,7 @@ void register_twelve_event_handlers(int param_1)
   iVar5 = 8;
   do {
     iVar4 = iVar5 + -4;
-    *(uint32_t *)(iVar4 + param_1 + 0xd4) = *(uint32_t *)(&stack0xffffffec + iVar5);
+    *(uint32_t *)(iVar4 + param_1 + 0xd4) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar5);
     iVar5 = iVar4;
   } while (iVar4 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x829a);

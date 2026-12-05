@@ -19,6 +19,7 @@
 void init_three_stage_object(cls_10557f3c *obj)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
   int retry_result;
   uint32_t *stage_param_ptr;
   uint32_t *stack_arg_buf;
@@ -26,7 +27,7 @@ void init_three_stage_object(cls_10557f3c *obj)
   obj->field_0xb8 = 0;
   obj->field_0xb9 = 0;
   stage_param_ptr = (uint32_t *)((int)obj + 0xa8);
-  stack_arg_buf = (uint32_t *)&stack0xffffffd8; /* stack arg area for 5th/6th call args */
+  stack_arg_buf = (uint32_t *)((uint8_t *)stk_frame + 0x0); /* stack arg area for 5th/6th call args */
   retry_result = retry_operation_five_times_1036f156((void *)obj, 0, stage_param_ptr,
                                                      0x80015d04/*SDRAM*/,
                                                      0x80015af0/*SDRAM*/,

@@ -18,12 +18,13 @@
 int init_object_with_fourteen_handles(void *param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffd0..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
   int *piVar3;
   
-  piVar3 = (int *)&stack0xffffffd0;
+  piVar3 = (int *)((uint8_t *)stk_frame + 0x0);
   iVar1 = allocate_and_init_object_1039c94c((int)param_1,param_2,(void *)0x5060003,1,4,0,0);
   *piVar3 = 4;
   *(uint8_t *)((int)piVar3 + 7) = 1;

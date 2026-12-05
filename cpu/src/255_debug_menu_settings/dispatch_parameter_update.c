@@ -20,6 +20,7 @@
 void dispatch_parameter_update(int param_1,ushort *param_2,int param_3,int param_4,ushort *param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   uint32_t uVar1;
   uint32_t uVar2;
   uint32_t uVar3;
@@ -28,9 +29,9 @@ void dispatch_parameter_update(int param_1,ushort *param_2,int param_3,int param
   uint32_t *puVar5;
   uint8_t *puVar6;
   
-  puVar5 = (uint32_t *)&stack0xffffffe8;
-  puVar6 = &stack0xffffffe8;
-  puVar4 = &stack0xffffffe8;
+  puVar5 = (uint32_t *)((uint8_t *)stk_frame + 0x0);
+  puVar6 = ((uint8_t *)stk_frame + 0x0);
+  puVar4 = ((uint8_t *)stk_frame + 0x0);
   if (*(char *)(param_3 + 0x61) == '\0') {
     if (*(int *)(param_3 + 0x20) == 0) {
       compute_sensor_readout_params(param_1,param_2,param_3,param_4,param_5);

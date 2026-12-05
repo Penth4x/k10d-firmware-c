@@ -20,6 +20,7 @@
 void populate_struct_with_virtual_queries(int param_1)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   short sVar1;
   int *piVar2;
   uint32_t uVar3;
@@ -37,7 +38,7 @@ void populate_struct_with_virtual_queries(int param_1)
   iVar7 = 8;
   do {
     iVar6 = iVar7 + -4;
-    *(uint32_t *)(iVar6 + param_1 + 0x9c) = *(uint32_t *)(&stack0xffffffec + iVar7);
+    *(uint32_t *)(iVar6 + param_1 + 0x9c) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar7);
     iVar7 = iVar6;
   } while (iVar6 != 0);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xfe);

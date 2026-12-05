@@ -20,6 +20,7 @@
 uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,uint *param_4)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint uVar1;
   uint8_t *puVar2;
   int iVar3;
@@ -34,7 +35,7 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
     uVar5 = *(uint *)(param_1 + 0x1e0);
     if (uVar5 < *(uint *)(param_1 + 0xc)) {
       iVar4 = *(int *)(param_1 + 8);
-      puVar2 = &stack0xfffffff8;
+      puVar2 = ((uint8_t *)stk_frame + 0x0);
       uVar1 = uVar5;
       do {
         uVar1 = uVar1 + 1;
@@ -66,14 +67,14 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
     do {
       if (uVar5 < uVar1) {
         iVar3 = *(int *)(param_1 + 8);
-        puVar2 = &stack0xfffffff8;
+        puVar2 = ((uint8_t *)stk_frame + 0x0);
         uVar1 = uVar5;
         do {
           uVar1 = uVar1 + 1;
           puVar2[-0x50] = *(uint8_t *)(iVar3 + uVar5);
           iVar3 = *(int *)(param_1 + 8);
           if ((*(char *)(iVar3 + uVar5) == '\r') && (*(char *)(iVar3 + uVar1) == '\n')) {
-            puVar2[(int)(auStack_58 + -(int)&stack0xfffffff8)] = 0;
+            puVar2[(int)(auStack_58 + -(int)((uint8_t *)stk_frame + 0x0))] = 0;
             uVar5 = uVar5 + 2;
             break;
           }

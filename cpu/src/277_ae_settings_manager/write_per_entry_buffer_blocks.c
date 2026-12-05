@@ -19,12 +19,13 @@
 void write_per_entry_buffer_blocks(int param_1,int param_2)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   void *pvVar1;
   void *pvVar2;
   uintptr_t sp;
   int *piVar3;
   
-  piVar3 = (int *)&stack0xffffffec;
+  piVar3 = (int *)((uint8_t *)stk_frame + 0x0);
   pvVar2 = (void *)(param_1 + 0xc + param_2 * 0x18);
   copy_structured_field_array(*(void **)(param_1 + 8),0,pvVar2,4,param_2);
   pvVar1 = *(void **)(param_1 + 8);

@@ -11,6 +11,7 @@
 uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param_3,int *param_4,int *param_5)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   struct {
     uint32_t uStack_4c;
     uint32_t uStack_48;
@@ -93,7 +94,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     *param_5 = *param_5 + iStack_10;
     process_pending_event_list((void *)param_1,param_3,uStack_170,uStack_14);
     *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + -1;
-    cls_105ab468_delete((cls_105ab468 *)(&stack0xfffffff8 + uStack_150),2);
+    cls_105ab468_delete((cls_105ab468 *)(((uint8_t *)stk_frame + 0x0) + uStack_150),2);
     uVar2 = 1;
   }
   else {

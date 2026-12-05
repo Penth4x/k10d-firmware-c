@@ -18,6 +18,7 @@
 void send_eight_byte_buffer(uint32_t param_1,int param_2,int param_3)
 
 {
+  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   int iVar2;
   uintptr_t sp;
@@ -30,7 +31,7 @@ void send_eight_byte_buffer(uint32_t param_1,int param_2,int param_3)
     iVar3 = 8;
     do {
       iVar2 = iVar3 + -1;
-      (&stack0xffffffef)[iVar3] = *(uint8_t *)(iVar2 + param_2);
+      (((uint8_t *)stk_frame + 0x0))[iVar3] = *(uint8_t *)(iVar2 + param_2);
       iVar3 = iVar2;
     } while (iVar2 != 0);
     forward_param_to_helper_1046c8e8(iVar1,auStack_10);
