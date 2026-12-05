@@ -27,12 +27,12 @@ void dispatch_virtual_method_sequence_104dd538(uint32_t param_1,int *param_2,int
   
   append_string_to_buffer(param_2,(void*)(0x105baeb8/*ROM*/));
   append_string_to_buffer(param_2,(void*)(0x105baec4/*ROM*/));
-  handle_state_two_event(param_1,param_2,param_3);
-  handle_status_two_failure_104dd7a0(param_1,param_2,param_3);
-  dispatch_virtual_slot_51_104dd8b0(param_1,param_2,param_3);
-  dispatch_virtual_slot_51_104dd85a(param_1,param_2,param_3);
-  dispatch_virtual_slot_51_104dd804(param_1,param_2,param_3);
-  dispatch_virtual_slot_51_104dd96e(param_1,param_2,param_3);
+  handle_state_two_event(param_1,param_2,param_3,__frv_reg_unset(7));
+  handle_status_two_failure_104dd7a0(param_1,param_2,param_3,__frv_reg_unset(7));
+  dispatch_virtual_slot_51_104dd8b0(param_1,param_2,param_3,__frv_reg_unset(7));
+  dispatch_virtual_slot_51_104dd85a(param_1,param_2,param_3,__frv_reg_unset(7));
+  dispatch_virtual_slot_51_104dd804(param_1,param_2,param_3,__frv_reg_unset(7));
+  dispatch_virtual_slot_51_104dd96e(param_1,param_2,param_3,__frv_reg_unset(7));
   empty_virtual_slot_51_104dd96a(param_1,(uint32_t)(param_2),param_3);
   empty_virtual_slot_51_104dd96c(param_1,(uint32_t)(param_2),param_3);
   empty_virtual_slot_104dd9c4(param_1,(uint32_t)(param_2),param_3);

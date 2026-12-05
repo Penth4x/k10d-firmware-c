@@ -16,14 +16,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool execute_repeat_shutter_script(uint32_t *param_1,char *param_2)
+bool execute_repeat_shutter_script(uint32_t *param_1,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
   uint uVar2;
   uint uVar3;
   int iVar4;
-  void *r7_in;
   int iVar5;
   uint32_t uVar6;
   

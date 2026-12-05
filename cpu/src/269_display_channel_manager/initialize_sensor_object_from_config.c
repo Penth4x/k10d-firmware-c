@@ -365,7 +365,7 @@ LAB_1050cf78:
     puVar1 = (uint32_t *)(param_1 + 0x68);
     *(uint8_t *)(param_1 + 0x80) = 0;
     eventflag_clr_flg(puVar1,0x200000);
-    call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28));
+    call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28),__frv_reg_unset(5));
     eventflag_wai_flg(puVar1,0x200000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar1,0x200000);
     if (param_4 != 0) {

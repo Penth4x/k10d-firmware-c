@@ -9,7 +9,7 @@
 uint32_t call_two_initializers_and_return_one(void)
 
 {
-  return_r4_passthrough_104d800e();
+  return_r4_passthrough_104d800e(__frv_reg_unset(4));
   (*(code *)0x104d6dbc/*ROM*/)();
   return 1;
 }

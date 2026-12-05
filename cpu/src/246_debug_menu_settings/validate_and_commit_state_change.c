@@ -26,20 +26,20 @@ uint32_t validate_and_commit_state_change(int param_1)
   int iVar3;
   int iVar4;
   
-  uVar1 = return_r4_passthrough_104d800e();
+  uVar1 = return_r4_passthrough_104d800e((return)param_1);
   pvVar2 = (void *)adjust_pointer_by_offset(uVar1,1);
   clear_struct_fields_104d7c58(pvVar2);
-  uVar1 = return_r4_passthrough_104d800e();
+  uVar1 = return_r4_passthrough_104d800e((return)param_1);
   iVar3 = invoke_virtual_slot_seven_104d6900(uVar1,param_1 + 0x2b1c);
   if ((iVar3 != 0) && (iVar3 = dispatch_event_with_status_check(param_1,param_1 + 0x2b1c), iVar3 != 0)) {
-    return_r4_passthrough_104d800e();
+    return_r4_passthrough_104d800e((return)param_1);
     iVar3 = (*(code *)0x104d689e/*ROM*/)();
     iVar4 = dispatch_virtual_method_on_param(param_1);
     if (iVar4 != 0) {
-      return_r4_passthrough_104d800e();
+      return_r4_passthrough_104d800e((return)param_1);
       iVar4 = (*(code *)0x104d689e/*ROM*/)();
       if (iVar4 == iVar3) {
-        uVar1 = return_r4_passthrough_104d800e();
+        uVar1 = return_r4_passthrough_104d800e((return)param_1);
         add_offset_by_flag(uVar1,1);
         iVar3 = (*(code *)0x104d7eda/*ROM*/)();
         if (iVar3 == 0) {

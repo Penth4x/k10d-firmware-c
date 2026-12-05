@@ -24,14 +24,14 @@ uint32_t attempt_operation_with_fallbacks_104d82e0(int param_1,uint32_t param_2,
   int iVar2;
   
   toggle_object_state_flag(param_1,1);
-  uVar1 = return_r4_passthrough_104d800e();
+  uVar1 = return_r4_passthrough_104d800e((return)param_1);
   iVar2 = initialize_object_with_params_104d695e(uVar1,param_1 + 0x2b1c,param_2,param_3);
   if (((iVar2 == 0) || (iVar2 = dispatch_event_with_status_check(param_1,param_1 + 0x2b1c), iVar2 == 0)) ||
      (iVar2 = dispatch_virtual_method_on_param(param_1), iVar2 == 0)) {
     uVar1 = 0;
   }
   else {
-    uVar1 = return_r4_passthrough_104d800e();
+    uVar1 = return_r4_passthrough_104d800e((return)param_1);
     add_offset_by_flag(uVar1,1);
     iVar2 = (*(code *)0x104d7eda/*ROM*/)();
     uVar1 = 1;

@@ -14,12 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t forward_field_at_offset_0x10(int param_1)
+uint32_t forward_field_at_offset_0x10(int param_1,int r5_in,void *r6_in)
 
 {
   uint32_t uVar1;
-  int r5_in;
-  void *r6_in;
   
   uVar1 = dispatch_three_way_on_param2(*(uint32_t *)(param_1 + 0x10),r5_in,r6_in);
   return uVar1;

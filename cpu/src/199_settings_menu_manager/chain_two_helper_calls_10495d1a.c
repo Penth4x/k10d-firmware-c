@@ -15,13 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-int chain_two_helper_calls_10495d1a(void *param_1)
+int chain_two_helper_calls_10495d1a(void *param_1,uint16_t r5_in,int r6_in,int r7_in)
 
 {
   int iVar1;
-  uint16_t r5_in;
-  int r6_in;
-  int r7_in;
   uint16_t in_stack_00000002;
   uint16_t in_stack_00000006;
   

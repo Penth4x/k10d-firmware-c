@@ -52,7 +52,7 @@ void setup_object_with_two_subobjects(int *param_1,int param_2)
         param_1[0x3c] = *(int *)(param_1[0xf] + 4);
         param_1[0x3d] = *(int *)(param_1[0xf] + 8);
         param_1[0x3e] = *(int *)(param_1[0xf] + 0xc);
-        call_helper_and_set_flag_10494b88((uint32_t *)param_1[0x14]);
+        call_helper_and_set_flag_10494b88((uint32_t *)param_1[0x14],__frv_reg_unset(5));
         iVar1 = *(int *)(param_1[0x14] + 0xc);
         (((vtbl_entry*)(iVar1))[1].fn)(param_1[0x14] + (int)*(short *)(iVar1 + 8),1);
         iVar1 = *(int *)(param_1[0x13] + 0xc);
@@ -83,7 +83,7 @@ void setup_object_with_two_subobjects(int *param_1,int param_2)
         param_1[0x40] = *(int *)(param_1[0xf] + 4);
         param_1[0x41] = *(int *)(param_1[0xf] + 8);
         param_1[0x42] = *(int *)(param_1[0xf] + 0xc);
-        call_helper_and_set_flag_10494b88((uint32_t *)param_1[0x22]);
+        call_helper_and_set_flag_10494b88((uint32_t *)param_1[0x22],__frv_reg_unset(5));
         iVar1 = *(int *)(param_1[0x22] + 0xc);
         (((vtbl_entry*)(iVar1))[1].fn)(param_1[0x22] + (int)*(short *)(iVar1 + 8),1);
         iVar1 = *(int *)(param_1[0x23] + 0xc);

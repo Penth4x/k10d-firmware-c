@@ -31,7 +31,7 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
   else {
     iVar1 = 0;
   }
-  uVar2 = combine_two_helper_results((char *)(iVar1 + 4));
+  uVar2 = combine_two_helper_results((char *)(iVar1 + 4),__frv_reg_unset(5),__frv_reg_unset(6));
   if (param_2 < 2) {
     iVar1 = param_1 + 0x24 + param_2 * 0x34;
   }
@@ -49,7 +49,7 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
     else {
       uVar2 = 0;
       if (param_8 <= uVar3) {
-        uVar4 = call_helper_with_three_args_104ce518();
+        uVar4 = call_helper_with_three_args_104ce518(__frv_reg_unset(4),__frv_reg_unset(5),__frv_reg_unset(6));
         uVar2 = uVar3 / param_8;
         if (uVar4 <= uVar3 / param_8) {
           uVar2 = uVar4;

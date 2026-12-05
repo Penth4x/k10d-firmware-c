@@ -48,7 +48,7 @@ build_event_from_params(int param_1,uint16_t *param_2,uint32_t param_3,ushort *p
   }
   _cfg_70.uStack_6e = *(uint8_t *)((int)param_4 + 3);
   _cfg_70.uStack_6d = *(uint8_t *)(param_4 + 1);
-  uVar1 = call_helper_with_second_field_1047a608(*(int *)(param_1 + 0x54));
+  uVar1 = call_helper_with_second_field_1047a608(*(int *)(param_1 + 0x54),__frv_reg_unset(5));
   free_object_if_flag_set_1047a4c0(&_cfg_70.uStack_70,2);
   return uVar1;
 }

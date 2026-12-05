@@ -14,11 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t query_and_store_bool_result(int param_1)
+uint32_t query_and_store_bool_result(int param_1,void *r5_in)
 
 {
   bool bVar1;
-  void *r5_in;
   
   bVar1 = invoke_virtual_method_with_result(*(int **)(param_1 + 0x60),r5_in);
   set_shutter_trigger_state((char *)(*(uint32_t *)(param_1 + 0x5c)),bVar1);

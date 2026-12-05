@@ -12,10 +12,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint call_single_helper_and_return(void)
+uint call_single_helper_and_return(void *r4_in)
 
 {
-  void *r4_in;
   uint uVar1;
   
   uVar1 = find_first_free_bit(r4_in);

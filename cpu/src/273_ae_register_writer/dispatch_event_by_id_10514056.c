@@ -93,7 +93,7 @@ code_r0x10514390:
       }
     }
   }
-  call_two_helpers_on_object_10514cfa((int)param_1);
+  call_two_helpers_on_object_10514cfa((int)param_1,__frv_reg_unset(5));
 code_r0x105143aa:
   check_kernel_call_success_10459d88(&param_1->field_0x344);
   return 0;

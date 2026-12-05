@@ -13,7 +13,7 @@ uint32_t get_or_create_singleton_object_103ebe9e(void)
 {
   if (_DAT_8001c790/*SDRAM*/ == 0) {
     _DAT_8001c790/*SDRAM*/ = 1;
-    cls_10597b5c_new((cls_10597b5c *)0x8001c76c/*SDRAM*/);
+    cls_10597b5c_new((cls_10597b5c *)0x8001c76c/*SDRAM*/,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     prepend_to_singly_linked_list((void *)0x8000fa60/*SDRAM*/);
   }
   return 0x8001c76c/*SDRAM*/;

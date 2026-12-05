@@ -13,7 +13,7 @@ void update_object_state_and_dispatch_104b3ade(int param_1,int param_2)
   
   if (param_2 != *(int *)(param_1 + 0x40)) {
     *(int *)(param_1 + 0x40) = param_2;
-    check_entry_condition_in_table(*(byte **)(param_1 + 0x34));
+    check_entry_condition_in_table(*(byte **)(param_1 + 0x34),__frv_reg_unset(5),__frv_reg_unset(6));
   }
   invoke_virtual_slot_two_and_notify((int *)(*(uint32_t *)(param_1 + 0x28)));
   iVar1 = **(int **)(param_1 + 0x2c);

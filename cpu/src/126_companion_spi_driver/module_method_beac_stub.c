@@ -13,10 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t module_method_beac_stub(void)
+uint32_t module_method_beac_stub(uint32_t r4_in)
 
 {
-  uint32_t r4_in;
   
   return r4_in;
 }

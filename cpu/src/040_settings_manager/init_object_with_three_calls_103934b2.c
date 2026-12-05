@@ -24,8 +24,7 @@ void init_object_with_three_calls_103934b2(void *param_1)
   uint32_t uVar2;
   
   iVar1 = get_value_from_object();
-  add_offset_to_pointer_104df392(iVar1);
-  uVar2 = return_r4_passthrough_104d800e();
+  uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
   uVar2 = adjust_pointer_by_flag(uVar2,1);
   copy_four_values_to_struct(param_1,uVar2);
   copy_four_words_from_source_10393586(param_1,uVar2);

@@ -44,7 +44,7 @@ void init_display_buffers_and_enable(int param_1)
       uVar2 = query_object_flag_at_offset_0x1c_1046d6f8(param_1);
       iVar3 = 2;
     }
-    dispatch_two_param_operation(param_1,iVar3,uVar2);
+    dispatch_two_param_operation(param_1,iVar3,uVar2,__frv_reg_unset(7));
     display_output_enable(*(uint32_t *)(param_1 + 0x20));
     check_kernel_call_success_10459fea(0x1388);
     deactivate_display_state(*(int *)(param_1 + 0x20));

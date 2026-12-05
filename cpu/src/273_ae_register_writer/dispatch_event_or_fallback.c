@@ -14,7 +14,7 @@ void dispatch_event_or_fallback(int param_1,int *param_2)
   if (((*(char *)((int)param_2 + 0x2d) == '\0') ||
       (*(short *)(param_2 + 0x1a4) == *(short *)((int)param_2 + 0x692))) ||
      (iVar1 = find_index_in_ushort_array(param_2,0x15), iVar1 == 0)) {
-    call_two_helpers_on_object_10514cfa(param_1);
+    call_two_helpers_on_object_10514cfa(param_1,(int)param_2);
   }
   else {
     iVar1 = *(int *)*param_2;

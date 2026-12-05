@@ -15,13 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_sub_and_store_result(int param_1)
+uint32_t call_sub_and_store_result(int param_1,uint32_t r5_in)
 
 {
   uint32_t uVar1;
-  uint32_t r5_in;
   
-  uVar1 = clamp_value_to_max_5000(*(int *)(param_1 + 0x5c),(void *)r5_in);
+  uVar1 = clamp_value_to_max_5000(*(int *)(param_1 + 0x5c),(void *)r5_in,__frv_reg_unset(6),__frv_reg_unset(7));
   forward_call_with_offset_0x48(param_1,uVar1);
   return 1;
 }

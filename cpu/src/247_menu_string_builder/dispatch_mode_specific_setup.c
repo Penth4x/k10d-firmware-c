@@ -16,12 +16,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_mode_specific_setup(uint32_t param_1,int *param_2,int param_3)
+void dispatch_mode_specific_setup(uint32_t param_1,int *param_2,int param_3,uint32_t r7_in)
 
 {
   uint32_t uVar1;
   void *puVar2;
-  uint32_t r7_in;
   
   append_string_to_buffer((int *)(param_2),(char *)(0x105ba89c/*ROM*/));
   append_string_to_buffer((int *)(param_2),(char *)(0x105ba8b0/*ROM*/));

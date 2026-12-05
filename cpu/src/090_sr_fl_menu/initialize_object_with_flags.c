@@ -68,7 +68,7 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
     uVar2 = get_setting_by_mode_index_104f0e20(param_1->field_0x28,(uint)(byte)param_1->field_0x5a);
     param_1->field_0x5b = (byte)uVar2;
     *(byte *)&param_1->field_0x5c = (byte)uVar2;
-    pbVar4 = (byte *)select_and_copy_rodata_entry(param_1->field_0x28,uVar2);
+    pbVar4 = (byte *)select_and_copy_rodata_entry(param_1->field_0x28,uVar2,__frv_reg_unset(6),__frv_reg_unset(7));
     if (param_1->field_0x5b == 0x58) {
       iVar1 = menu_item_register((int)puVar6);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);

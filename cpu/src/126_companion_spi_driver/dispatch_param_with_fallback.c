@@ -26,8 +26,8 @@ uint32_t dispatch_param_with_fallback(uint32_t param_1,char *param_2)
   uVar3 = 4;
   iVar1 = check_sram_address_range(param_1,param_2);
   if (iVar1 != 0) {
-    uVar3 = call_two_helpers_in_sequence_104446fc(param_1);
-    uVar2 = call_two_helpers_in_sequence_10444750(param_1);
+    uVar3 = call_two_helpers_in_sequence_104446fc(param_1,__frv_reg_unset(5));
+    uVar2 = call_two_helpers_in_sequence_10444750(param_1,__frv_reg_unset(5));
     uVar3 = retry_flash_program_on_error(param_1,uVar3,uVar2);
   }
   return uVar3;

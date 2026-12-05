@@ -38,9 +38,9 @@ void poll_state_until_stable(int param_1,ushort *param_2)
   puVar4 = (uint32_t *)auStack_1e4;
   sStack_10 = 0;
   _cfg_e.uStack_e = 0;
-  iVar1 = forward_field_at_offset_0x10(*(int *)(param_1 + 0x50));
+  iVar1 = forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x0,__frv_reg_unset(6));
   if (iVar1 != 0) {
-    forward_field_at_offset_0x10(*(int *)(param_1 + 0x50));
+    forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,__frv_reg_unset(6));
     iStack_1d0 = 1;
     iVar1 = 4;
     do {
@@ -61,7 +61,7 @@ void poll_state_until_stable(int param_1,ushort *param_2)
       iVar1 = *piVar2;
       (((vtbl_entry*)(iVar1))[2].fn)
                 ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0x1000d,param_1 + 0x34);
-      forward_field_at_offset_0x10(*(int *)(param_1 + 0x50));
+      forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,__frv_reg_unset(6));
       cls_105b572c_delete(&cStack_1c8,2);
     } while ((((_cfg_e.sStack_c != sStack_10) || (_cfg_e.sStack_a != _cfg_e.uStack_e)) && (iStack_1d0 == 1)) &&
             (*(char *)(param_1 + 0x44) == '\0'));

@@ -26,7 +26,7 @@ void destroy_member_and_free_object(int param_1,uint param_2)
     cls_105a2be0_delete((char *)(param_1 + 0x161cc),2);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown();
+    lens_fw_update_teardown((int)param_1,0x28,0x8d8,__frv_reg_unset(7));
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

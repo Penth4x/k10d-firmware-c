@@ -110,13 +110,13 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
       iVar2 = increment_callee_result_1045c1de(piVar6);
       if (iVar2 != 0) {
         do {
-          iVar2 = increment_callee_result_1045c1c4();
+          iVar2 = increment_callee_result_1045c1c4(__frv_reg_unset(4));
           uVar4 = 0;
           if (iVar2 != 0) {
             do {
               *(char *)(uVar4 + iVar8) = (char)((int)(uint)*(byte *)(uVar4 + iVar8) >> 1);
               uVar4 = uVar4 + 1;
-              uVar7 = increment_callee_result_1045c1c4();
+              uVar7 = increment_callee_result_1045c1c4(__frv_reg_unset(4));
             } while (uVar4 < uVar7);
           }
           iVar8 = (uint)*(ushort *)(param_1 + 0x14) + iVar8;
@@ -162,14 +162,14 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
       iVar8 = increment_callee_result_1045c1de(piVar6);
       if (iVar8 != 0) {
         do {
-          uVar4 = increment_callee_result_1045c1c4();
+          uVar4 = increment_callee_result_1045c1c4(__frv_reg_unset(4));
           uVar7 = 0;
           if (uVar4 >> 3 != 0) {
             iVar8 = 0;
             do {
               *(uint *)(iVar8 + iVar2) = *(uint *)(iVar8 + iVar2) & 0x44444444;
               uVar7 = uVar7 + 1;
-              uVar4 = increment_callee_result_1045c1c4();
+              uVar4 = increment_callee_result_1045c1c4(__frv_reg_unset(4));
               iVar8 = iVar8 + 4;
             } while (uVar7 < uVar4 >> 3);
           }
@@ -220,14 +220,14 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
     iVar8 = increment_callee_result_1045c1de(auStack_28);
     if (iVar8 != 0) {
       do {
-        uVar4 = increment_callee_result_1045c1c4();
+        uVar4 = increment_callee_result_1045c1c4(__frv_reg_unset(4));
         uVar7 = 0;
         if (uVar4 >> 3 != 0) {
           iVar8 = 0;
           do {
             *(uint *)(iVar8 + iVar2) = *(uint *)(iVar8 + iVar2) | 0x11111111;
             uVar7 = uVar7 + 1;
-            uVar4 = increment_callee_result_1045c1c4();
+            uVar4 = increment_callee_result_1045c1c4(__frv_reg_unset(4));
             iVar8 = iVar8 + 4;
           } while (uVar7 < uVar4 >> 3);
         }

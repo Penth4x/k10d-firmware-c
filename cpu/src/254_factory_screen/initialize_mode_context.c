@@ -382,7 +382,7 @@ LAB_104e9e46:
   puVar6 = (uint32_t *)(param_1 + 0x188);
   *(int **)(param_1 + 0x180) = param_2;
   eventflag_clr_flg(puVar6,0x10);
-  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x2c));
+  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x2c),(int)param_2);
   eventflag_wai_flg(puVar6,0x10,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar6,0x10);
   reg_framework_send(param_1 + 0x10, (void *)(uintptr_t)param_3, 0x2);

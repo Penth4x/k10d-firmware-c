@@ -12,9 +12,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_single_helper_on_param(uint32_t *param_1)
+uint8_t call_single_helper_on_param(uint32_t *param_1)
 
 {
-  read_display_on_flag(*param_1);
-  return;
+  return read_display_on_flag(*param_1);
 }

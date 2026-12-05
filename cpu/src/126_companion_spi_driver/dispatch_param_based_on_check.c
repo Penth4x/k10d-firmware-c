@@ -27,8 +27,8 @@ uint32_t dispatch_param_based_on_check(uint32_t param_1,char *param_2)
     uVar2 = 4;
   }
   else {
-    uVar2 = call_two_helpers_in_sequence_104446fc(param_1);
-    uVar3 = call_two_helpers_in_sequence_10444750(param_1);
+    uVar2 = call_two_helpers_in_sequence_104446fc(param_1,__frv_reg_unset(5));
+    uVar3 = call_two_helpers_in_sequence_10444750(param_1,__frv_reg_unset(5));
     copy_halfwords_to_stack(param_1,uVar2,uVar3);
     uVar2 = 0;
   }

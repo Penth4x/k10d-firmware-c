@@ -15,11 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t clamp_value_to_max_5000(int param_1,char *param_2)
+uint32_t clamp_value_to_max_5000(int param_1,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
-  void *r7_in;
   
   uVar1 = parse_numeric_expression((uint32_t *)param_1,0,param_2,r7_in);
   *(uint *)(param_1 + 0x30) = uVar1;

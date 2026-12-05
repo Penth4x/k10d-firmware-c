@@ -65,7 +65,7 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
     }
     else if (uVar5 == 7) {
       trigger_sr_cal_transfer_104867c0((int)param_1);
-      dispatch_two_param_operation(*param_1,3,0);
+      dispatch_two_param_operation(*param_1,3,0,__frv_reg_unset(7));
       check_kernel_call_success_10459fea(0x7d0);
     }
   }

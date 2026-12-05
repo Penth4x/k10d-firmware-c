@@ -13,7 +13,7 @@ uint32_t check_four_conditions_in_order(uint32_t param_1,uint32_t param_2)
   int iVar2;
   
   uVar1 = compute_struct_offset_104d6852(param_2,1);
-  return_r4_passthrough_104d7940();
+  return_r4_passthrough_104d7940(__frv_reg_unset(4));
   iVar2 = (*(code *)0x104d7118/*ROM*/)();
   if (iVar2 != 0) {
     (*(code *)0x104d794a/*ROM*/)(uVar1);

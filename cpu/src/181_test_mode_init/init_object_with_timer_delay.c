@@ -33,7 +33,7 @@ cls_105b2f20 * init_object_with_timer_delay(cls_105b2f20 *param_1)
   else {
     iVar3 = 2;
   }
-  dispatch_two_param_operation(param_1->field_0x0,iVar3,iVar2);
+  dispatch_two_param_operation(param_1->field_0x0,iVar3,iVar2,__frv_reg_unset(7));
   clear_byte_and_call_helper(param_1,5000);
   return param_1;
 }

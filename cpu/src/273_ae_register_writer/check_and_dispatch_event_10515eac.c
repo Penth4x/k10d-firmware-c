@@ -22,6 +22,6 @@ void check_and_dispatch_event_10515eac(int param_1,void *param_2)
      (*(short *)((int)param_2 + 0x678) != *(short *)((int)param_2 + 0x67a))) {
     find_index_in_ushort_array(param_2,0x17);
   }
-  call_two_helpers_on_object_10514cfa(param_1);
+  call_two_helpers_on_object_10514cfa(param_1,(int)param_2);
   return;
 }

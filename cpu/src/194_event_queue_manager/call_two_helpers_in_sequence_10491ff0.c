@@ -19,9 +19,7 @@ uint32_t call_two_helpers_in_sequence_10491ff0(void)
 
 {
   uint32_t *puVar1;
-  uint32_t extraout_r4;
   
   puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
-  call_single_helper_on_param(puVar1);
-  return extraout_r4;
+  return call_single_helper_on_param(puVar1);
 }

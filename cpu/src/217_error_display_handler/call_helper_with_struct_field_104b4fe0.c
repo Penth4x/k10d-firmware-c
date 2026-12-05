@@ -13,10 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_with_struct_field_104b4fe0(int param_1)
+void call_helper_with_struct_field_104b4fe0(int param_1,char *r5_in)
 
 {
-  char *r5_in;
   
   process_if_command_string(*(uint32_t **)(param_1 + 0x5c),r5_in);
   return;

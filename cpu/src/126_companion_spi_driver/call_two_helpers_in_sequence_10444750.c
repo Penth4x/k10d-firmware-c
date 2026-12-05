@@ -14,12 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_two_helpers_in_sequence_10444750(uint32_t param_1)
+uint32_t call_two_helpers_in_sequence_10444750(uint32_t param_1,uint r5_in)
 
 {
   int iVar1;
   uint32_t uVar2;
-  uint r5_in;
   
   iVar1 = classify_value_against_threshold_table(param_1,r5_in);
   uVar2 = lookup_table_entry_by_index_10444730(param_1,iVar1);

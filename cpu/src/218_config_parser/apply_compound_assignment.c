@@ -6,15 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void apply_compound_assignment(uint32_t *param_1,char *param_2)
+void apply_compound_assignment(uint32_t *param_1,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   char cVar1;
   uint uVar2;
   uint uVar3;
-  void *r7_in;
   
-  uVar2 = parse_exposure_mode_char(param_1,(byte *)param_2);
+  uVar2 = parse_exposure_mode_char(param_1,(byte *)param_2,(uint32_t)param_3,(uint32_t)r7_in);
   cVar1 = *param_2;
   if (cVar1 == '=') {
     uVar3 = parse_numeric_expression(param_1,1,param_2,r7_in);

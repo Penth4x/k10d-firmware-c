@@ -17,11 +17,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void register_two_rodata_pointers_and_call_helper(uint32_t param_1,int *param_2,uint32_t param_3)
+void register_two_rodata_pointers_and_call_helper(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t r7_in)
 
 {
   uint32_t uVar1;
-  uint32_t r7_in;
   
   append_string_to_buffer((int *)(param_2),(char *)(0x105bb058/*ROM*/));
   append_string_to_buffer((int *)(param_2),(char *)(0x105bb068/*ROM*/));

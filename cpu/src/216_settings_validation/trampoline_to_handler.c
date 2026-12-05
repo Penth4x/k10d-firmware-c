@@ -18,6 +18,6 @@ void trampoline_to_handler(void)
 {
   int caller_r8;
   
-  call_subroutine_with_offset_5c_104b4f40(caller_r8);
+  call_subroutine_with_offset_5c_104b4f40(caller_r8,__frv_reg_unset(5));
   return;
 }

@@ -16,7 +16,7 @@ void cls_105b5bd0_delete(cls_105b5bd0 *param_1,uint param_2)
 {
   if (param_1 != (cls_105b5bd0 *)0x0) {
     param_1->field_0x1c = 0x105b5bd0/*ROM*/;
-    lens_fw_update_teardown();
+    lens_fw_update_teardown(__frv_reg_unset(4),0x2,0xc,__frv_reg_unset(7));
     cls_105b68e8_delete((cls_105b68e8 *)&param_1->field_0x28,2);
     cls_105b6358_delete((int)param_1,0);
     if ((param_2 & 1) != 0) {

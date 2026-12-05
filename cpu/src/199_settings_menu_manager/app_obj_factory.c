@@ -131,28 +131,28 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_c;
     break;
   case 6:
-    ctor_ret = chain_two_helper_calls_10495bb0(desc);
+    ctor_ret = chain_two_helper_calls_10495bb0(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     result = (void *)ctor_ret;
     break;
   case 7:
-    ctor_ret = chain_two_helper_calls_10495b9c(desc);
+    ctor_ret = chain_two_helper_calls_10495b9c(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     result = (void *)ctor_ret;
     break;
   case 8:
     *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
     *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
     type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
-    ctor_ret = chain_two_helper_calls_10495d1a(desc);
+    ctor_ret = chain_two_helper_calls_10495d1a(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     result = (void *)ctor_ret;
     break;
   case 9:
     *(uint8_t *)((int)local_base + 3) = 5;
     *(uint8_t *)((int)local_base + 7) = 1;
-    ctor_ret = chain_two_helper_calls_10495cf2(desc);
+    ctor_ret = chain_two_helper_calls_10495cf2(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     result = (void *)ctor_ret;
     break;
   case 10:
-    ctor_ret = chain_two_helper_calls_10495d48(desc);
+    ctor_ret = chain_two_helper_calls_10495d48(desc,__frv_reg_unset(5),__frv_reg_unset(6));
     result = (void *)ctor_ret;
     arg_c = arg_d;
     arg_d = tmp_b;
@@ -161,7 +161,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     *(short *)((int)local_base + 2) = (short)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d62(desc);
+    ctor_ret = chain_two_helper_calls_10495d62(desc,__frv_reg_unset(5),0x7,__frv_reg_unset(7));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;
@@ -169,12 +169,12 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     *(short *)((int)local_base + 2) = (short)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d8a(desc);
+    ctor_ret = chain_two_helper_calls_10495d8a(desc,__frv_reg_unset(5),0x7,__frv_reg_unset(7));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;
   case 0xd:
-    ctor_ret = chain_two_helper_calls_10495bec(desc);
+    ctor_ret = chain_two_helper_calls_10495bec(desc,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     result = (void *)ctor_ret;
     break;
   case 0xe:

@@ -28,7 +28,7 @@ void register_menu_item_entry_10377ee8(cls_105586cc *param_1,int param_2,int par
     *(uint32_t *)(iVar2 + param_2 * 0x10 + -0x7ffe6bd4) = *(uint32_t *)(iVar2 + param_3);
   } while (iVar2 != 0);
   puVar1 = (uint32_t *)menu_item_register((int)param_1);
-  call_helper_and_set_flag_10494b88(puVar1);
+  call_helper_and_set_flag_10494b88(puVar1,__frv_reg_unset(5));
   iVar2 = menu_item_register((int)param_1);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   (&param_1->field_0x34)[param_2] = 1;

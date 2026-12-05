@@ -13,14 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint forward_five_args_to_helper_1045a57a(void)
+uint forward_five_args_to_helper_1045a57a(uint32_t r4_in,int r5_in,uint r6_in,int r7_in)
 
 {
-  uint32_t r4_in;
   ushort uVar1;
-  int r5_in;
-  uint r6_in;
-  int r7_in;
   byte in_stack_00000003;
   
   uVar1 = lookup_table_entry_by_index_1045a478(r4_in,r5_in,r6_in,r7_in,in_stack_00000003);

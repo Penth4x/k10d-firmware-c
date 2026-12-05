@@ -15,12 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t select_and_copy_rodata_entry(uint32_t param_1,uint32_t param_2)
+uint32_t select_and_copy_rodata_entry(uint32_t param_1,uint32_t param_2,void *r6_in,void *r7_in)
 
 {
   char *pcVar1;
-  void *r6_in;
-  void *r7_in;
   
   switch(param_2) {
   case 0:

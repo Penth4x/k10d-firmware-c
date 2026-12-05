@@ -16,6 +16,6 @@
 void call_single_helper_with_two_args_1039c652(uint32_t param_1,uint32_t *param_2)
 
 {
-  call_helper_and_set_flag_10494b88(param_2);
+  call_helper_and_set_flag_10494b88(param_2,__frv_reg_unset(5));
   return;
 }

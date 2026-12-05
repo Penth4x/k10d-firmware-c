@@ -28,7 +28,7 @@ void dispatch_state_transition_104d95b4(uint32_t param_1,int *param_2,uint32_t p
   }
   else {
     append_string_to_buffer((int *)(param_2),(char *)(0x105ba4f0/*ROM*/));
-    dispatch_two_event_ids(param_1,param_2,param_3);
+    dispatch_two_event_ids(param_1,param_2,param_3,__frv_reg_unset(7));
   }
   dispatch_virtual_call_by_index_104d967a(param_1,param_2,param_3);
   iVar1 = (*(code *)0x104d68a6/*ROM*/)(param_3);

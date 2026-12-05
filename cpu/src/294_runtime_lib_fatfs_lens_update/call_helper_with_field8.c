@@ -14,11 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_with_field8(int param_1)
+uint32_t call_helper_with_field8(int param_1,int r5_in)
 
 {
   uint32_t extraout_r4;
-  int r5_in;
   
   increment_field_and_invoke_virtual(*(int *)(param_1 + 8),r5_in);
   return extraout_r4;

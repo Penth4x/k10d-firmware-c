@@ -24,7 +24,7 @@ void cls_105b572c_delete(cls_105b572c *param_1,uint param_2)
     free_object_if_flag_set_1049b220((int)&param_1->field_0xf4,2);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown();
+    lens_fw_update_teardown(__frv_reg_unset(4),0x4,0x38,__frv_reg_unset(7));
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

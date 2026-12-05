@@ -18,15 +18,13 @@
 /* WARNING: Instruction at (ram,0x104b42e0) overlaps instruction at (ram,0x104b42de)
     */
 
-uint32_t check_entry_condition_in_table(byte *param_1)
+uint32_t check_entry_condition_in_table(byte *param_1,ushort r5_in,short r6_in)
 
 {
   uint uVar1;
   ushort uVar3;
   ushort uVar4;
   int iVar2;
-  ushort r5_in;
-  short r6_in;
   
   uVar3 = pack_two_bytes_into_short(param_1,r5_in,r6_in);
   uVar4 = read_second_word_from_struct(param_1);

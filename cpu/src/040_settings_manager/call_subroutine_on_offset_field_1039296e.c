@@ -13,12 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_on_offset_field_1039296e(cls_10562850 *param_1)
+void call_subroutine_on_offset_field_1039296e(cls_10562850 *param_1,uint32_t r5_in,void *r6_in,void *r7_in)
 
 {
-  uint32_t r5_in;
-  void *r6_in;
-  void *r7_in;
   
   init_object_with_many_subhandles((cls_10563348 *)&param_1->field_0xc,r5_in,r6_in,r7_in);
   return;

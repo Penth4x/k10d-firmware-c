@@ -16,10 +16,9 @@
 
 /* WARNING: Switch with 1 destination removed at 0x1040a64e : 7 cases all go to same destination */
 
-uint32_t call_single_helper_1040a63a(void)
+uint32_t call_single_helper_1040a63a(void *r4_in)
 
 {
-  void *r4_in;
   uint32_t uVar1;
   
   uVar1 = init_object_with_two_ids_1040a5ea(r4_in);

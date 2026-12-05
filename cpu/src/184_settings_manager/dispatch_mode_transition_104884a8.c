@@ -63,7 +63,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       deactivate_app_mode_context(*param_1);
       store_four_status_bytes(param_1);
       trigger_sr_cal_transfer_104867c0((int)param_1);
-      dispatch_two_param_operation(*param_1,2,1);
+      dispatch_two_param_operation(*param_1,2,1,__frv_reg_unset(7));
       set_byte_at_offset_0x52(param_1,1);
       break;
     case 7:

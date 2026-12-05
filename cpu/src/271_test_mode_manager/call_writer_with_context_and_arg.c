@@ -14,10 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_writer_with_context_and_arg(void)
+void call_writer_with_context_and_arg(uint32_t param_1,void *r5_in)
 
 {
-  void *r5_in;
   int caller_r8;
   
   copy_null_terminated_string((char *)(*(int *)(caller_r8 + 0x818) + 8),r5_in);

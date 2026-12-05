@@ -18,6 +18,6 @@ void call_single_helper_104b4df2(void)
 {
   int caller_r8;
   
-  call_sub_and_store_result(caller_r8);
+  call_sub_and_store_result(caller_r8,__frv_reg_unset(5));
   return;
 }

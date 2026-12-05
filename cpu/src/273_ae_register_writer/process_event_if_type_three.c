@@ -22,7 +22,7 @@ void process_event_if_type_three(int param_1,void *param_2)
     *(uint16_t *)((int)param_2 + 0x690) = *(uint16_t *)((int)param_2 + 0x692);
     find_index_in_ushort_array(param_2,0x16);
     *(int *)((int)param_2 + 0x24) = *(int *)((int)param_2 + 0x24) + 2;
-    call_two_helpers_on_object_10514cfa(param_1);
+    call_two_helpers_on_object_10514cfa(param_1,(int)param_2);
   }
   return;
 }

@@ -14,10 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_two_param_operation(int param_1,int param_2,uint32_t param_3)
+void dispatch_two_param_operation(int param_1,int param_2,uint32_t param_3,uint32_t r7_in)
 
 {
-  uint32_t r7_in;
   
   if (param_2 == 0) {
     build_and_send_two_byte_payload_10470c54(param_1,param_3);

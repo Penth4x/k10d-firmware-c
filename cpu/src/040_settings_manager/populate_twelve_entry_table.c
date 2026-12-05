@@ -26,8 +26,7 @@ void populate_twelve_entry_table(void *param_1)
   uint32_t uVar3;
   
   iVar1 = get_value_from_object();
-  add_offset_to_pointer_104df392(iVar1);
-  uVar2 = return_r4_passthrough_104d800e();
+  uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
   uVar2 = adjust_pointer_by_flag(uVar2,1);
   iVar1 = (int)param_1 + 8;
   uVar3 = add_offset_to_pointer_104d65b6((uint32_t)param_1);

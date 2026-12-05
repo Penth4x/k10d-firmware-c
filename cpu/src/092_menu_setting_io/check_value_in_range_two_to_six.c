@@ -21,7 +21,7 @@ uint32_t check_value_in_range_two_to_six(void)
   uint32_t uVar2;
   
   uVar2 = 0;
-  uVar1 = call_single_helper_1040a63a();
+  uVar1 = call_single_helper_1040a63a(__frv_reg_unset(4));
   switch(uVar1) {
   case 2:
   case 3:

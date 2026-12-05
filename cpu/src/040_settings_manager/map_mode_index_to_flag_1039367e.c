@@ -26,8 +26,7 @@ uint32_t map_mode_index_to_flag_1039367e(void *param_1)
   uint32_t uVar3;
   
   iVar1 = get_value_from_object();
-  add_offset_to_pointer_104df392(iVar1);
-  uVar2 = return_r4_passthrough_104d800e();
+  uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
   uVar2 = adjust_pointer_by_flag(uVar2,1);
   uVar3 = read_offset_0x24_field((int)param_1 + 8);
   switch(uVar3) {

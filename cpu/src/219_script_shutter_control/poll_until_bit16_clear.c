@@ -21,7 +21,7 @@ uint32_t poll_until_bit16_clear(uint32_t *param_1)
   
   do {
     script_dispatcher(param_1,0,1);
-    uVar1 = read_state_at_offset_16(*param_1);
+    uVar1 = read_state_at_offset_16(*param_1,__frv_reg_unset(5));
   } while ((uVar1 >> 0x10 & 1) != 0);
   return 1;
 }

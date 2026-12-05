@@ -12,13 +12,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint call_helper_with_three_args_104ce518(void)
+uint call_helper_with_three_args_104ce518(int r4_in,int r5_in,uint32_t r6_in)
 
 {
-  int r4_in;
   uint uVar1;
-  int r5_in;
-  uint32_t r6_in;
   
   uVar1 = compute_division_ratio(r4_in,r5_in,r6_in);
   return uVar1;

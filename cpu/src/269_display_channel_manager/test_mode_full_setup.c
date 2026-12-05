@@ -406,7 +406,7 @@ LAB_1050cf86:
     puVar6 = (uint32_t *)(iVar2 + 0x68);
     *(uint8_t *)(iVar2 + 0x80) = 0;
     eventflag_clr_flg(puVar6,0x200000);
-    call_two_helpers_on_object_10514cfa(*(int *)(*(int *)(caller_r14 + -0x3c) + 0x28));
+    call_two_helpers_on_object_10514cfa(*(int *)(*(int *)(caller_r14 + -0x3c) + 0x28),__frv_reg_unset(5));
     eventflag_wai_flg(puVar6,0x200000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar6,0x200000);
     if (*(int *)(caller_r14 + -0xc) != 0) {

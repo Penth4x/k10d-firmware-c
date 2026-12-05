@@ -36,7 +36,7 @@ void set_object_and_three_substates(void *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }
     else {
-      pbVar2 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1);
+      pbVar2 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,__frv_reg_unset(6),__frv_reg_unset(7));
       pvVar3 = (void *)menu_item_register(iVar4);
       glyph_draw(pvVar3,pbVar2);
       iVar1 = menu_item_register(iVar4);
@@ -48,7 +48,7 @@ void set_object_and_three_substates(void *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }
     else {
-      pbVar2 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1);
+      pbVar2 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,__frv_reg_unset(6),__frv_reg_unset(7));
       pvVar3 = (void *)menu_item_register(iVar4);
       glyph_draw(pvVar3,pbVar2);
       iVar1 = menu_item_register(iVar4);
@@ -60,7 +60,7 @@ void set_object_and_three_substates(void *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }
     else {
-      pbVar2 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1);
+      pbVar2 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,__frv_reg_unset(6),__frv_reg_unset(7));
       pvVar3 = (void *)menu_item_register(iVar4);
       glyph_draw(pvVar3,pbVar2);
       iVar1 = menu_item_register(iVar4);

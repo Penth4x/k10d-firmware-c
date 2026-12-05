@@ -14,11 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_with_second_field_1047a608(int param_1)
+uint32_t call_helper_with_second_field_1047a608(int param_1,short *r5_in)
 
 {
   uint32_t uVar1;
-  short *r5_in;
   
   uVar1 = dispatch_on_short_flag(*(uint32_t *)(param_1 + 4),r5_in);
   return uVar1;

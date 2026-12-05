@@ -18,14 +18,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint parse_exposure_mode_char(uint32_t *param_1,byte *param_2)
+uint parse_exposure_mode_char(uint32_t *param_1,byte *param_2,uint32_t r6_in,uint32_t r7_in)
 
 {
   uint uVar1;
   int iVar2;
   uint32_t uVar3;
-  uint32_t r6_in;
-  uint32_t r7_in;
   uint uVar4;
   
   uVar1 = (uint)*param_2;
@@ -65,7 +63,7 @@ uint parse_exposure_mode_char(uint32_t *param_1,byte *param_2)
       uVar4 = 0x11;
     }
     else {
-      uVar3 = read_state_at_offset_16(*param_1);
+      uVar3 = read_state_at_offset_16(*param_1,__frv_reg_unset(5));
       param_1[0x20] = uVar3;
       uVar4 = 0x12;
     }

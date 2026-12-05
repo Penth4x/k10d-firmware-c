@@ -6,10 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t return_r4_passthrough_10463852(void)
+uint32_t return_r4_passthrough_10463852(uint32_t r4_in)
 
 {
-  uint32_t r4_in;
   
   return r4_in;
 }

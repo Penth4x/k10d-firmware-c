@@ -23,7 +23,7 @@ uint32_t evaluate_comparison_expression(uint32_t *param_1,byte *param_2,uint32_t
   }
   param_2[iVar2] = 0x20;
   strip_whitespace_and_check_comment(param_1,(char *)param_2);
-  uVar3 = parse_exposure_mode_char(param_1,param_2);
+  uVar3 = parse_exposure_mode_char(param_1,param_2,__frv_reg_unset(6),__frv_reg_unset(7));
   iVar2 = 0;
   bVar1 = *param_2;
   while (bVar1 != 0x29) {

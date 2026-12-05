@@ -19,7 +19,7 @@ int compute_half_distance_from_base(uint32_t param_1,void *param_2)
 {
   int iVar1;
   
-  iVar1 = call_two_helpers_in_sequence_104446fc(param_1);
+  iVar1 = call_two_helpers_in_sequence_104446fc(param_1,(uint)param_2);
   if (iVar1 == 0) {
     iVar1 = 0;
   }

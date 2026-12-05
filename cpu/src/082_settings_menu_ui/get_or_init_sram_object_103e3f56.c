@@ -11,7 +11,7 @@ uint32_t get_or_init_sram_object_103e3f56(void)
 {
   if (iRam8001c550 == 0) {
     iRam8001c550 = 1;
-    cls_10596f7c_new((cls_10596f7c *)0x8001c500/*SDRAM*/);
+    cls_10596f7c_new((cls_10596f7c *)0x8001c500/*SDRAM*/,__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
     prepend_to_singly_linked_list((uint32_t *)(0x8000f948/*SDRAM*/));
   }
   return 0x8001c500/*SDRAM*/;

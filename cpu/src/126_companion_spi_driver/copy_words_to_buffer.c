@@ -17,7 +17,7 @@ uint32_t copy_words_to_buffer(uint32_t param_1,char *param_2,int param_3,uint pa
   uVar4 = 4;
   iVar2 = check_sram_address_range(param_1,param_2);
   if (iVar2 != 0) {
-    iVar3 = call_two_helpers_in_sequence_10444750(param_1);
+    iVar3 = call_two_helpers_in_sequence_10444750(param_1,(uint)param_2);
     iVar2 = compute_half_distance_from_base(param_1,param_2);
     if ((uint)(iVar3 - iVar2) < param_4) {
       param_4 = iVar3 - iVar2;

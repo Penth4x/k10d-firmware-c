@@ -14,11 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_with_offset_args(int param_1)
+void call_subroutine_with_offset_args(int param_1,uint16_t r5_in,uint16_t r6_in)
 
 {
-  uint16_t r5_in;
-  uint16_t r6_in;
   
   store_two_words_and_call_helper_1039ae84((char *)(param_1 + 8),r5_in,r6_in);
   return;

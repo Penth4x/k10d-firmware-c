@@ -6,11 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_byte_at_offset_0x20(int param_1,char *param_2)
+void store_byte_at_offset_0x20(int param_1,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
-  void *r7_in;
   
   uVar1 = parse_numeric_expression((uint32_t *)param_1,0,param_2,r7_in);
   *(char *)(param_1 + 0x20) = (char)uVar1;

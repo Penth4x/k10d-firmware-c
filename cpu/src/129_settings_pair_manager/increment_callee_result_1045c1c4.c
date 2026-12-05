@@ -14,10 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-int increment_callee_result_1045c1c4(void)
+int increment_callee_result_1045c1c4(int r4_in)
 
 {
-  int r4_in;
   int iVar1;
   
   iVar1 = read_field_at_offset_8_1045c1b4(r4_in);

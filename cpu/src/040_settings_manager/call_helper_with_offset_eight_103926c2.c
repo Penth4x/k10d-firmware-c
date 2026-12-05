@@ -13,12 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_with_offset_eight_103926c2(cls_105627d4 *param_1)
+void call_helper_with_offset_eight_103926c2(cls_105627d4 *param_1,uint32_t r5_in,void *r6_in,void *r7_in)
 
 {
-  uint32_t r5_in;
-  void *r6_in;
-  void *r7_in;
   
   configure_four_channel_io((cls_1056328c *)&param_1->field_0x8,r5_in,r6_in,r7_in);
   return;

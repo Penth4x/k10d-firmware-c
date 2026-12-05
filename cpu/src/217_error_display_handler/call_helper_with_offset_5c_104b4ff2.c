@@ -13,10 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_with_offset_5c_104b4ff2(int param_1)
+void call_helper_with_offset_5c_104b4ff2(int param_1,byte *r5_in)
 
 {
-  byte *r5_in;
   
   process_two_stage_operation_104b6674(*(uint32_t **)(param_1 + 0x5c),r5_in);
   return;

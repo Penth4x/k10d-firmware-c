@@ -18,6 +18,6 @@ void call_single_helper_104b4db4(void)
 {
   int caller_r8;
   
-  call_subroutine_with_offset_5c_104b4f66(caller_r8);
+  call_subroutine_with_offset_5c_104b4f66(caller_r8,__frv_reg_unset(5));
   return;
 }

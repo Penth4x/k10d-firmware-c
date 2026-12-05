@@ -13,13 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_single_helper_104be79e(void)
+uint32_t call_single_helper_104be79e(int r4_in,void *r5_in,int r6_in)
 
 {
-  int r4_in;
   uint32_t uVar1;
-  void *r5_in;
-  int r6_in;
   
   uVar1 = configure_state_block_and_dispatch(r4_in,r5_in,r6_in,1);
   return uVar1;

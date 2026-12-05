@@ -43,7 +43,7 @@ uint32_t dispatch_virtual_method_with_sem(int param_1, uint32_t param_x1, uint32
     uVar2 = 0;
   }
   else {
-    uVar2 = combine_two_helper_results(auStack_20);
+    uVar2 = combine_two_helper_results(auStack_20,__frv_reg_unset(5),__frv_reg_unset(6));
   }
   sig_sem_obj((uint32_t *)(param_1 + 0x18));
   destroy_and_maybe_free_object(auStack_20,2);

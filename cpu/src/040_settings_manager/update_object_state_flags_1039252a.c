@@ -14,8 +14,7 @@ void update_object_state_flags_1039252a(int param_1)
   uint16_t uVar3;
   
   iVar1 = get_value_from_object();
-  add_offset_to_pointer_104df392(iVar1);
-  uVar2 = return_r4_passthrough_104d800e();
+  uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
   uVar2 = (*(code *)0x104d659e/*ROM*/)(adjust_pointer_by_flag(uVar2,1));
   iVar1 = read_byte_from_struct_offset_104d590e(uVar2,2);
   *(bool *)(param_1 + 0x88) = iVar1 != 0;

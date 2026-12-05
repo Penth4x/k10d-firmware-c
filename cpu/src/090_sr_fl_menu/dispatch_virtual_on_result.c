@@ -46,7 +46,7 @@ void dispatch_virtual_on_result(int param_1,uint8_t param_2)
     *(uint32_t *)(param_1 + 0x44) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 4);
     *(uint32_t *)(param_1 + 0x48) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 8);
     *(uint32_t *)(param_1 + 0x4c) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 0xc);
-    call_helper_and_set_flag_10494b88(puVar1);
+    call_helper_and_set_flag_10494b88(puVar1,__frv_reg_unset(5));
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

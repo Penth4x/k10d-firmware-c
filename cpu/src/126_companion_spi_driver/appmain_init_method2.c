@@ -27,7 +27,7 @@ uint32_t appmain_init_method2(cls_105a020c *param_1)
   piVar1 = (int *)display_mgr_getter();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   iVar2 = display_mgr_getter();
-  firmware_update_handler(*(void **)(iVar2 + 4));
+  firmware_update_handler(*(void **)(iVar2 + 4),__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7));
   invoke_virtual_slot_two_on_two_objects_1043930a((uint32_t)(param_1),(uint32_t)(0));
   return 1;
 }

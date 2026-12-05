@@ -19,6 +19,6 @@ void call_single_helper_104b4dac(void)
 {
   int caller_r8;
   
-  call_helper_with_offset_5c_104b4f54(caller_r8);
+  call_helper_with_offset_5c_104b4f54(caller_r8,__frv_reg_unset(5));
   return;
 }

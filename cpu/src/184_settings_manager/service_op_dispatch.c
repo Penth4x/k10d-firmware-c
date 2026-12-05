@@ -302,7 +302,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
   }
   else {
     deactivate_app_mode_context(*param_1);
-    dispatch_two_param_operation(*param_1,2,1);
+    dispatch_two_param_operation(*param_1,2,1,__frv_reg_unset(7));
     cVar1 = *(char *)((int)param_1 + 0x31);
     while (cVar1 == '\0') {
       cVar1 = *(char *)((int)param_1 + 0x31);

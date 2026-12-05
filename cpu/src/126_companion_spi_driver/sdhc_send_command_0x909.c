@@ -27,7 +27,7 @@ uint32_t sdhc_send_command_0x909(void *param_1,int param_2)
   uVar3 = 0;
   if (iVar1 != 0) {
     if (*(int *)((int)param_1 + 0x3c4) == 0) {
-      pvVar2 = (void *)return_r4_passthrough_1044bb2e();
+      pvVar2 = (void *)return_r4_passthrough_1044bb2e(__frv_reg_unset(4));
     }
     else {
       pvVar2 = (void *)(*(code *)0x104470cc/*ROM*/)((int)param_1 + 0x1a4);

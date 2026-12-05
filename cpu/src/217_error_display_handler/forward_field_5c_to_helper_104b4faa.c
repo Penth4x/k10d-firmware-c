@@ -15,10 +15,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_field_5c_to_helper_104b4faa(int param_1)
+void forward_field_5c_to_helper_104b4faa(int param_1,uint32_t r5_in)
 
 {
-  uint32_t r5_in;
   
   check_condition_then_evaluate(*(uint32_t *)(param_1 + 0x5c),r5_in);
   return;

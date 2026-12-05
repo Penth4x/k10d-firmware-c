@@ -15,11 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_and_store_result_104b50a4(int param_1,void *param_2)
+uint32_t call_helper_and_store_result_104b50a4(int param_1,void *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
-  void *r7_in;
   
   uVar1 = parse_numeric_expression(*(uint32_t **)(param_1 + 0x5c),0,param_2,r7_in);
   call_two_helpers_on_struct_104b4ae0(param_1,uVar1);

@@ -17,15 +17,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void iterate_three_step_range(int param_1,char *param_2)
+void iterate_three_step_range(int param_1,char *param_2,void *r6_in,void *r7_in)
 
 {
   uint uVar1;
   uint uVar2;
   uint uVar3;
   uint32_t *puVar4;
-  void *r6_in;
-  void *r7_in;
   uintptr_t sp;
   uint8_t *puVar5;
   uint8_t auStack_84 [12];

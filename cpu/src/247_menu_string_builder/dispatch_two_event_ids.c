@@ -15,12 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_two_event_ids(uint32_t param_1,int *param_2,uint32_t param_3)
+void dispatch_two_event_ids(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t r7_in)
 
 {
   int iVar1;
   uint32_t uVar2;
-  uint32_t r7_in;
   
   append_string_to_buffer((int *)(param_2),(char *)(0x105ba514/*ROM*/));
   iVar1 = add_offset_by_flag(param_3,0);

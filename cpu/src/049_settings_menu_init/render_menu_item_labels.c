@@ -63,7 +63,7 @@ void render_menu_item_labels(void *param_1)
     iVar1 = get_setting_by_mode_index_104f0e20(*(int *)((int)param_1 + 0x28),iVar1);
     if (iVar1 != 0x58) {
       pvVar6 = (void *)menu_item_register(iVar8);
-      pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1);
+      pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,__frv_reg_unset(6),__frv_reg_unset(7));
       glyph_draw(pvVar6,pbVar3);
     }
   }

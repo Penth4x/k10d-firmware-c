@@ -15,10 +15,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_on_object_10514cfa(int param_1)
+void call_two_helpers_on_object_10514cfa(int param_1,int r5_in)
 
 {
-  int r5_in;
   
   link_object_into_list_1051332e(*(int *)(param_1 + 0x58),r5_in);
   set_flag_at_offset_0x34c(param_1);

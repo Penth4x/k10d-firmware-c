@@ -15,10 +15,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t process_param_with_two_helpers(int param_1,void *param_2)
+uint32_t process_param_with_two_helpers(int param_1,void *param_2,uint32_t param_3,uint32_t r7_in)
 
 {
-  uint32_t r7_in;
   uintptr_t sp;
   char acStack_58 [80];
   

@@ -119,7 +119,7 @@ void build_object_tree_from_ids_103a4394(cls_10564c80 *param_1,uint32_t param_2,
   iterate_and_remove_list_entry(pvVar4,pvVar25,pvVar29,pvVar30);
   iterate_and_remove_list_entry(pvVar4,pvVar26,pvVar29,pvVar30);
   set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar4);
-  call_helper_and_set_flag_10494b88(puVar8);
+  call_helper_and_set_flag_10494b88(puVar8,__frv_reg_unset(5));
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)
             ((int)pvVar5 + (int)*(short *)(*(int *)((int)pvVar5 + 0xc) + 8),0);
   (((vtbl_entry*)(*(int *)((int)pvVar6 + 0xc)))[1].fn)

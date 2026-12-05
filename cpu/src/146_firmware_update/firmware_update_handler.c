@@ -19,15 +19,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t firmware_update_handler(void *param_1)
+uint32_t firmware_update_handler(void *param_1,uint32_t param_2,uint32_t r6_in,void *r7_in)
 
 {
   uint uVar1;
   int iVar2;
   uint32_t extraout_r5;
   uint32_t extraout_r5_00;
-  uint32_t r6_in;
-  void *r7_in;
   
   release_struct_fields_10466d8a(*(void **)((int)param_1 + 0x244));
   uVar1 = fwupdate_mode_flag_test(param_1);

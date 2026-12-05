@@ -111,7 +111,7 @@ void process_exposure_status_update(int *param_1)
       param_1[0x3c] = *(int *)(param_1[0xf] + 4);
       param_1[0x3d] = *(int *)(param_1[0xf] + 8);
       param_1[0x3e] = *(int *)(param_1[0xf] + 0xc);
-      call_helper_and_set_flag_10494b88((uint32_t *)param_1[0x14]);
+      call_helper_and_set_flag_10494b88((uint32_t *)param_1[0x14],__frv_reg_unset(5));
       iVar3 = *(int *)(param_1[0x14] + 0xc);
       (((vtbl_entry*)(iVar3))[1].fn)(param_1[0x14] + (int)*(short *)(iVar3 + 8),1);
       iVar3 = *(int *)(param_1[0x13] + 0xc);

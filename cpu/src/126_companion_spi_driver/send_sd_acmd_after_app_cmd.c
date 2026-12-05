@@ -31,7 +31,7 @@ int send_sd_acmd_after_app_cmd(void *param_1)
   iVar4 = 0;
   if (iVar1 != 0) {
     alloc_and_init_65_byte_buffer(auStack_49);
-    puVar2 = (uint32_t *)return_r4_passthrough_1044b752();
+    puVar2 = (uint32_t *)return_r4_passthrough_1044b752(__frv_reg_unset(4));
     iVar1 = sdhc_read_single_block(param_1,puVar2);
     if ((iVar1 != 0) && (sVar3 = get_value_if_flag_set_1044b784(auStack_49), sVar3 == 0)) {
       iVar4 = 1;

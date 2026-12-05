@@ -27,14 +27,12 @@ void dispatch_status_to_handler_10396fb8(void)
   iVar1 = call_function_at_offset_8_10397540(iVar1);
   if (iVar1 == 0) {
     iVar1 = get_value_from_object();
-    add_offset_to_pointer_104df392(iVar1);
-    uVar2 = return_r4_passthrough_104d800e();
+    uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
     uVar3 = 0;
   }
   else if (iVar1 == 1) {
     iVar1 = get_value_from_object();
-    add_offset_to_pointer_104df392(iVar1);
-    uVar2 = return_r4_passthrough_104d800e();
+    uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
     uVar3 = 1;
   }
   else {
@@ -42,8 +40,7 @@ void dispatch_status_to_handler_10396fb8(void)
       return;
     }
     iVar1 = get_value_from_object();
-    add_offset_to_pointer_104df392(iVar1);
-    uVar2 = return_r4_passthrough_104d800e();
+    uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
     uVar3 = 2;
   }
   store_value_at_offset_0x2b14(uVar2,uVar3);

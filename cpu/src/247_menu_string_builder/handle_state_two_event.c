@@ -17,12 +17,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void handle_state_two_event(uint32_t param_1,int *param_2,uint32_t param_3)
+void handle_state_two_event(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t r7_in)
 
 {
   int iVar1;
   uint32_t uVar2;
-  uint32_t r7_in;
   
   iVar1 = (*(code *)0x104d6dbc/*ROM*/)(param_3);
   if (iVar1 == 2) {

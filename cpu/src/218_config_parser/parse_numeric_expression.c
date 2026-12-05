@@ -43,7 +43,7 @@ uint parse_numeric_expression(uint32_t *param_1,int param_2,char *param_3,void *
   if ((bVar2 < 0x30) || (0x39 < bVar2)) {
     if (bVar2 == 0x25) {
       param_2 = param_2 + 1;
-      uVar4 = parse_exposure_mode_char(param_1,(byte *)(param_3 + param_2));
+      uVar4 = parse_exposure_mode_char(param_1,(byte *)(param_3 + param_2),__frv_reg_unset(6),__frv_reg_unset(7));
       uStack_c = param_1[uVar4 + 0xe];
       bVar7 = param_2 < 0;
       bVar6 = param_2 == 0;

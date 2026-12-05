@@ -190,8 +190,8 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb0,pvVar9,puVar10);
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb4,pvVar9,puVar10);
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb8,pvVar9,puVar10);
-  call_helper_and_set_flag_10494b88((uint32_t *)param_1->field_0x50);
-  call_helper_and_set_flag_10494b88(*(uint32_t **)&param_1->field_0x88);
+  call_helper_and_set_flag_10494b88((uint32_t *)param_1->field_0x50,__frv_reg_unset(5));
+  call_helper_and_set_flag_10494b88(*(uint32_t **)&param_1->field_0x88,__frv_reg_unset(5));
   set_object_field_at_offset_0x10(&param_1->field_0x8,pvVar2);
   return;
 }

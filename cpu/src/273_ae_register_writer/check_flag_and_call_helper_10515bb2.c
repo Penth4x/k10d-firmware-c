@@ -13,7 +13,7 @@ bool check_flag_and_call_helper_10515bb2(int param_1,void *param_2)
   
   bVar1 = *(char *)((int)param_2 + 0x30) != '\0';
   if (bVar1) {
-    call_two_helpers_on_object_10514cfa(param_1);
+    call_two_helpers_on_object_10514cfa(param_1,(int)param_2);
   }
   return bVar1;
 }

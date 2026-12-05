@@ -24,11 +24,11 @@ uint32_t dispatch_event_with_status_check(int param_1,uint32_t param_2)
   int iVar3;
   void *pvVar4;
   
-  uVar2 = return_r4_passthrough_104d800e();
+  uVar2 = return_r4_passthrough_104d800e((return)param_1);
   adjust_pointer_by_offset(uVar2,1);
   iVar3 = (*(code *)0x104d7d90/*ROM*/)();
   if (iVar3 != 0) {
-    uVar2 = return_r4_passthrough_104d800e();
+    uVar2 = return_r4_passthrough_104d800e((return)param_1);
     pvVar4 = (void *)(*(code *)0x104d7d7e/*ROM*/)(adjust_pointer_by_offset(uVar2,1));
     iVar3 = compare_null_terminated_strings(pvVar4,(void *)0x105ba18c/*ROM*/);
     uVar1 = 1;

@@ -16,12 +16,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_slot_51_104dd85a(uint32_t param_1,int *param_2,uint32_t param_3)
+void dispatch_virtual_slot_51_104dd85a(uint32_t param_1,int *param_2,uint32_t param_3,uint32_t r7_in)
 
 {
   int iVar1;
   uint32_t uVar2;
-  uint32_t r7_in;
   
   append_string_to_buffer((int *)(param_2),(char *)(0x105baf28/*ROM*/));
   iVar1 = (*(code *)0x104d8ad8/*ROM*/)(add_offset_to_pointer_104d6882(param_3));

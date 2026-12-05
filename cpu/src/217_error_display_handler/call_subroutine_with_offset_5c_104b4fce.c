@@ -13,10 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_with_offset_5c_104b4fce(int param_1)
+void call_subroutine_with_offset_5c_104b4fce(int param_1,byte *r5_in)
 
 {
-  byte *r5_in;
   
   check_and_store_result(*(uint32_t **)(param_1 + 0x5c),r5_in);
   return;

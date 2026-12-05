@@ -25,8 +25,8 @@ uint32_t flash_program_block(uint32_t param_1,char *param_2,int param_3,uint par
   uVar6 = 4;
   iVar2 = check_sram_address_range(param_1,param_2);
   if (iVar2 != 0) {
-    iVar3 = call_two_helpers_in_sequence_104446fc(param_1);
-    iVar4 = call_two_helpers_in_sequence_10444750(param_1);
+    iVar3 = call_two_helpers_in_sequence_104446fc(param_1,__frv_reg_unset(5));
+    iVar4 = call_two_helpers_in_sequence_10444750(param_1,__frv_reg_unset(5));
     iVar2 = ((int)param_2 - iVar3) / 2;
     if ((uint)(iVar4 - iVar2) < param_4) {
       param_4 = iVar4 - iVar2;

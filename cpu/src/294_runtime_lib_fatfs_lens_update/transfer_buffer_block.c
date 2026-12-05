@@ -15,12 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-int transfer_buffer_block(void)
+int transfer_buffer_block(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint *r7_in)
 
 {
   uint uVar1;
   int iVar2;
-  uint *r7_in;
   uint uVar3;
   uintptr_t sp;
   void *in_stack_00000010;
