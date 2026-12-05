@@ -799,6 +799,73 @@ Reliable measurement (prerequisite for all localization):
   (HOLD) because the de-soup couldn't resolve the r14-repurpose without understanding the
   param-relative addressing.
 
+## B-20 (d339): vtable call drops a register its target reads (forwarded OR set by the caller) ← **the rear-button / language-OK chain**
+Ghidra emits a vtable call with only the arguments it saw. Stock often leaves r5..r7 alive across the
+call: either forwarded unchanged from the caller's own entry (`dispatch_single_subobj` passes IRQ 0xf
+on to `cpucom_poll_on_irq15`, which tests `param_2 == 0xf`), or loaded by the caller just before it
+(`poll_virtual_status_flag` keeps the pending key `*0x8001053c` in r5 for `query_status_item_by_index`).
+The C passes leftovers. `menu_item_register(obj)` is the widest instance: stock forwards the item id
+(r5) to its slot-25 lookup; ~2530 callers. **Detector/fix:** `check_vcall_forward.py --widen --trace
+<all stock traces>` — the vtable call's targets come from stock CALL records (by return address); a
+register is fixed only when a reached target reads it before writing (`reads_reg`, following branches
+and direct calls). Forwarded → the caller gains that parameter (callers resolved by
+`resolve_regunset.py`); set → stock's value as C (literal / field / GLOBAL / SUM). Coverage matters:
+targets never reached in a trace cannot be judged — add the traces of new scenarios.
+
+## B-21 (d339): global/field narrowed by partial-coverage, per-address width evidence ← **a TOOL bug that made the pending-key word a byte**
+`widths_from_trace.py` counted accesses per ADDRESS by any function naming it, then retyped every name
+there. Ghidra's `_DAT_x` exists because some code reads x wider than the byte `DAT_x`; a byte store by a
+`DAT_x` user narrowed `_DAT_8001053c` to `uint8_t`, and `== 0xffff` was never true (no key scanned). The
+word reads only run after a key press, which the boot trace never contained. Also the reverse:
+`_DAT_400f000e/0010/1ffc/1ffe` (resize-converter status) were 32-bit since decompilation; stock reads
+halfwords; a 32-bit read joined two registers (status 0x8008 instead of 0x8000) and irq40 re-fired
+~430k times. **Fix:** evidence per NAME (`--dump-globals`), never narrow from absence, rerun on every
+new stock trace (the boot-to-idle discovery trace found the rescon registers).
+
+## B-22 (d339): `stk_frame` buffer that is really another frame local (dropped frame writes / alias)
+`fix_stack_refs` turned Ghidra's untyped `stack0xNNNNNNNN` slots into a local `stk_frame[]`. Where the
+slots alias a named local (same frame bytes, two names) the separate buffer breaks the data flow:
+- read-only alias (`copy_four_words_to_param1` copies 8 bytes out of `stk_frame+8/+4` = `auStack_18+4/+0`);
+- copy-loop WRITE alias (`wait_and_copy_status_word` copies the popped event into `stk_frame` while
+  looping on `local_1c != 0xffff` — stock's copy lands on `local_1c`; t2 spun ~725k times);
+- dropped frame writes (`pop_stack_frame_and_swap`: stock builds the result `(0xffff,0)` / last entry in
+  the frame then copies it out; the C kept only the count decrement) — hand fix from stock.
+**Fix:** `fix_stk_frame_alias.py` (names encode offsets: `auStack_18` = entry SP − 0x18, the
+`stk_frame` comment gives its base). 66 functions use `stk_frame` as the FRAME BASE to compute
+pointers to other locals — those need the stock-layout frame struct (task #14).
+
+## B-23 (d339): I/O read-modify-write stored twice (Ghidra folded the temporary into the global)
+Stock: `lduh reg; and; [cond: or]; sth reg` — one store. C: `G = G & K; if (c) G = G | K2;` — two
+stores when `c`; the first is an event on a control register. `imgp_a_start`'s intermediate store left
+an extra resize/convert interrupt source pending. **Fix:** `fix_mmio_single_store.py` — local
+temporary, one store before each return — only where the stock function stores exactly once (the
+companion-SPI toggles store 3x and must stay).
+
+## B-24 (d339): unrecovered jump table emitted as a garbage call + early return
+`configure_sensor_readout_params_10505030`: Ghidra wrote `(((vtbl_entry*)((iVar12-2U)*4))[34318854].fn)();
+return;`. Stock's table (0x105d5034, read from the image) maps each case to a helper, and every case
+joins a common tail (`set_object_mode_flags`) the C skipped. **Fix:** read the table words from the
+image, disassemble each target to its join, write the switch + the tail. Grep `Could not recover
+jumptable`; two remain off the boot path (test mode; a dead fragment).
+
+## B-25 (d339): unsigned narrow field compared with a negative literal
+`param_1->field_0x22 == -1` where the field is `uint8_t` (retyped from Ghidra's `char` by width
+evidence): always false. Stock: `ldub; ldi #0xff; cmp`. The first-run setup never called
+`first_run_flag_b_done`. **Fix:** `fix_unsigned_negative_compare.py` (-1 → 0xff / 0xffff); rerun after
+every width retype.
+
+## B-26 (d339): uninitialised return used as a register pass-through (gcc-exposed)
+`uint32_t return_r4_passthrough_1053706c(void){ uint32_t r4_value; return r4_value; }` — stock's body
+never writes r4, so the caller's r4 comes back; fcc happens to do the same, gcc returns 0. The kernel
+trap path (harvested asm) relies on it. **Fix:** take `r4_in` and return it. Guard:
+`check_asm_reg_preserve.py` (harvested asm reading r4..r7 after calling a C function).
+
+## TOOLCHAIN-1 (d339): fr30 gcc `*addsi_for_reload` missing earlyclobber
+Alternatives 2/3 (`ldi:20` / `ldi:32` then `addn %1,%0`) had `=r`, so reload could pick dst == src and the
+ldi destroyed the base (`ldi:20 0x20,r4; addn r4,r4`): 659 instances in the GNU ELF, among them a loop
+that zeroed every ICR (no irq63, no task dispatch). Fixed in `gcc-src` branch `fr30-earlyclobber-fix`
+(`"=&r,&r,&r"`). Not a source bug; flags (`-fno-ivopts`) only moved it around.
+
 ## BUG CLASS INDEX (complete reference)
 
 | ID | Name | One-liner | Status |
@@ -829,6 +896,14 @@ Reliable measurement (prerequisite for all localization):
 | B-17 | improper-split stack buffer | Dead-eliminated tail overflows frame | call_two_helpers_with_zeroed_pair fixed |
 | B-18 | dropped null-guard on vcall | Heap-alloc'd ptr deref without check | 22 candidates, root fixed |
 | B-19 | `&stack0xNNN` → literal addr | Frame-ref compiled as constant 0xffffffNN | cpucom root fixed, 253 sites, detector |
+| B-20 | vtable call drops a target-read register | Forwarded or caller-set r5..r7 not passed | trace-gated tool; menu_item_register widened (333 loop sites open) |
+| B-21 | per-address / partial-coverage width | Narrowed `_DAT_` alias; 32-bit read of 16-bit regs | per-name evidence; 73 + 13 retyped |
+| B-22 | `stk_frame` alias / dropped frame writes | Separate buffer for frame bytes a named local owns | 7 by tool, 2 by hand; 66 frame-base uses open |
+| B-23 | I/O RMW stored twice | Temporary folded into the register global | 12 fixed (stock single-store gate) |
+| B-24 | unrecovered jump table | Garbage call + early return; tail skipped | configure_sensor_readout_params fixed |
+| B-25 | unsigned field vs negative literal | `uint8 == -1` always false | 11 fixed |
+| B-26 | uninitialised-return pass-through | fcc leaks caller r4, gcc returns 0 | 2 fixed; guard checker |
+| TC-1 | fr30 gcc addsi_for_reload earlyclobber | `ldi K,rX; addn rX,rX` | fixed in gcc-src branch |
 
 **Note:** B-14 was added from the cleanup_sweep findings (d351). The sweep labeled it [B-4] in its
 per-function reports (a mislabel — B-4 is the ENTER-codegen class). The numbering gap between B-13
