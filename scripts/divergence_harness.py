@@ -358,10 +358,25 @@ class Session:
             # its loads show the value the branch decision read
             d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
             if par is None: return 'stock call #%d has no candidate counterpart and no parent in %s' % (k, context)
+            pc_ = self.t_compare_call(context, par, include_stack)
+            # the DECISION WINDOW: the parent's own loads between its last call both builds made and the point
+            # where they part -- exactly the values the branch read (run 11 spent 3 turns hand-computing that
+            # address: the C's int* + 0xb read byte 0x2c, which this window shows as a different load)
+            L = pc_.splitlines(); body = [i for i, l in enumerate(L) if l[:2] in ('!=', '  ', '~ ')]
+            first = next((i for i in body if L[i].startswith('!=') and 'CALL' in L[i]), None)
+            win = ''
+            if first is not None:
+                prev = max([i for i in body if i < first and L[i].startswith('  ') and 'CALL' in L[i]] or [body[0] - 1])
+                rows = L[prev + 1:first + 1]
+                win = ('DECISION WINDOW -- what the parent read between its last common call and the point where the '
+                       'builds part (stock | candidate). A load at a DIFFERENT ADDRESS in the candidate means its C '
+                       'computes the address differently (pointer scaling B-9, wrong offset or width); the same address '
+                       'with a different VALUE means the data differs (last_writer it); identical loads mean the C '
+                       'condition itself differs:\n' + '\n'.join(rows or ['  (no loads between them: the decision '
+                       'used a register -- a returned value or argument)']) + '\n\n')
             return ('stock call #%d (%s) has no candidate counterpart: the candidate skipped it, so the decision was '
-                    'made in its parent, stock call #%d. Comparing the parent:\n\n%s'
-                    % (k, self._M.name.get(s[k][0], '?') if hasattr(self, '_M') else '?', par,
-                       self.t_compare_call(context, par, include_stack)) +
+                    'made in its parent, stock call #%d.\n\n%sFull comparison of the parent:\n%s'
+                    % (k, self._M.name.get(s[k][0], '?') if hasattr(self, '_M') else '?', par, win, pc_) +
                     '\n\nIf no load, store or returned value above differs (other than the skipped call), the inputs '
                     'are the same and the candidate\'s C DECIDES differently: compare the parent\'s C (read_source) '
                     'with its stock branch around the call (stock_disasm of the parent) -- a wrong condition, a '
@@ -1237,6 +1252,7 @@ def guidance():
         "not relink.\n"
         "- Lead vanished or moved later, crash gone or moved: submit. No effect: undo or adjust and try again.\n"
         "- Trust the tools' annotations -- '(traced)' values and computed constants are facts from the run.\n"
+        "- The FIRST tool on any divergence is compare_call on the function where the two builds part (the parent whose child calls differ): its first != rows are the decision inputs -- a different value (last_writer it), a different address (pointer scaling / offset), or a different returned r4 (uninitialised return, B-26). Do not trace bytes by hand before you have looked at it.\n"
         "- At most 6 turns of investigation before your first try_fix.\n\n"
         "SYSTEM OVERVIEW (do not re-derive these):\n"
         "- The candidate image IS the stock image (FWDC162B.BIN) with the recompiled code overlaid: recompiled code is "
@@ -1316,6 +1332,10 @@ def guidance():
         "that use stk_frame.\n"
         "- A callee reads a register the candidate never set (garbage r5..r7) -> DROPPED ARGUMENT (B-3 / B-20): add "
         "the parameter and pass what stock passes (run_fixer check_vcall_forward for vtable calls).\n"
+        "- The candidate reads/writes a DIFFERENT ADDRESS than stock for the same field (e.g. +0xb vs +0x2c) -> "
+        "POINTER SCALING (B-9): in C, `p + k` with p an `int *` / struct pointer moves k * sizeof(*p) bytes. A "
+        "decompiled `*(char *)(param_2 + 0xb)` with `int *param_2` reads byte 0x2c. Use byte arithmetic "
+        "`*(uint8_t *)((uint8_t *)param_2 + 0x2c)` (or the right field) so the C says the byte offset stock uses.\n"
         "- A load/store of the right address with the wrong width or sign-extension -> WIDTH (B-12 / B-21): fix the "
         "type of the global/field.\n"
         "- `field == -1` on an unsigned narrow field never true -> B-25 (run_fixer fix_unsigned_negative_compare).\n"
