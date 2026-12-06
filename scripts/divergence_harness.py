@@ -1143,10 +1143,35 @@ class Session:
 
     def t_candidate_asm(self, function):
         p = os.path.join(ROOT, 'cpu', 'out', 'obj', function + '.asm')
+        sp = src_path(function)
+        rel = os.path.relpath(sp, ROOT) if sp else None
+        fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h')
+        src_note = 'from last full build'
+        if sp and (rel in self.touched or 'cpu/include/funcs.h' in self.touched):
+            mtimes = [os.path.getmtime(sp)]
+            if 'cpu/include/funcs.h' in self.touched and os.path.exists(fh):
+                mtimes.append(os.path.getmtime(fh))
+            src_mtime = max(mtimes)
+            if not (os.path.exists(p) and os.path.getmtime(p) > src_mtime):
+                chk = os.path.join(WORK, 'check_obj', function + '.asm')
+                if not (os.path.exists(chk) and os.path.getmtime(chk) >= src_mtime):
+                    r = self.t_compile(function)
+                    if not r.startswith('compiles'):
+                        return 'latest edit of %s does not compile:\n%s' % (function, r)
+                    cc = os.path.join(WORK, 'compile_check.asm')
+                    if os.path.exists(cc) and not (os.path.exists(chk) and os.path.getmtime(chk) >= src_mtime):
+                        p = cc
+                    else:
+                        p = chk
+                else:
+                    p = chk
+                src_note = 'from latest edit'
         if not os.path.exists(p): return 'no fcc output for %s' % function
-        code = [l for l in open(p, errors='replace').read().splitlines()
+        with open(p, errors='replace') as fh_asm:
+            lines = fh_asm.read().splitlines()
+        code = [l for l in lines
                 if not re.match(r'\s*\.(GLOBAL|IMPORT|PROGRAM|LIBRARY|SECTION|ALIGN|DEBUG|FILE|LINE)\b', l)]
-        return ('(all numbers hex; FP = r14, SP = r15)\n' + '\n'.join(hexify(l) for l in code))[:6000]
+        return ('(all numbers hex; FP = r14, SP = r15; %s)\n' % src_note + '\n'.join(hexify(l) for l in code))[:6000]
 
     def t_find(self, pattern):
         rc, out = sh(['grep', '-rnE', pattern, 'cpu/src', 'cpu/gen', 'cpu/include', '--include=*.c', '--include=*.asm', '--include=*.h'])
@@ -1339,6 +1364,11 @@ class Session:
                 return ('COMPILE FAILED: a comparison that is always true or always false (plain char is UNSIGNED in '
                         'fcc). Write the byte\'s unsigned value (`c == 0xd4`, not `c == -0x2c`), or `(ushort)s != '
                         '0xffff` for a halfword:\n' + '\n'.join(rows))
+            if os.path.exists(asm):
+                chk = os.path.join(WORK, 'check_obj')
+                os.makedirs(chk, exist_ok=True)
+                with open(asm, 'rb') as src_fh, open(os.path.join(chk, function + '.asm'), 'wb') as dst_fh:
+                    dst_fh.write(src_fh.read())
         return ('compiles' if rc == 0 else 'COMPILE FAILED') + ('\n' + '\n'.join(diags[:20]) if diags else '')
 
     def t_uninit(self, function):
@@ -1618,7 +1648,7 @@ TOOLS_SPEC = [
     ('read_source', 'The source of a function: its C file (header gives its stock address), or, for code that is not C '
      '(__trap_* syscall stubs, kernel pieces, crt0), its assembly in cpu/gen.', {'function': 'string'}, ['function']),
     ('stock_disasm', 'Stock (original) disassembly of a function name or 8-hex-digit address.', {'function_or_address': 'string', 'length': 'integer'}, ['function_or_address']),
-    ('candidate_asm', 'What fcc generated for a function (cpu/out/obj/<fn>.asm).', {'function': 'string'}, ['function']),
+    ('candidate_asm', 'What fcc generated for a function (freshly compiled asm if you edited the function or funcs.h, otherwise cpu/out/obj/<fn>.asm).', {'function': 'string'}, ['function']),
     ('find', 'grep -E over cpu/src/*.c, cpu/gen/*.asm and cpu/include/*.h (first 40 hits).', {'pattern': 'string'}, ['pattern']),
     ('prototype', 'funcs.h prototype, structs.h typedef, or globals.h declaration of a name.', {'name': 'string'}, ['name']),
     ('bestiary', 'BESTIARY.md sections mentioning a class id (e.g. B-22) or keyword.', {'query': 'string'}, ['query']),

@@ -193,5 +193,110 @@ class TestTryFixSubmitGate(unittest.TestCase):
         self.assertTrue(self._submit(s).startswith('submitted;'))
 
 
+class TestCandidateAsmFreshness(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = self.td.name
+        self.work = os.path.join(self.root, 'work')
+        os.makedirs(os.path.join(self.root, 'cpu', 'src', 'g0'), exist_ok=True)
+        os.makedirs(os.path.join(self.root, 'cpu', 'out', 'obj'), exist_ok=True)
+        os.makedirs(os.path.join(self.root, 'cpu', 'include'), exist_ok=True)
+        os.makedirs(os.path.join(self.work, 'check_obj'), exist_ok=True)
+        self.rel = 'cpu/src/g0/foo.c'
+        self.src = os.path.join(self.root, self.rel)
+        self.obj = os.path.join(self.root, 'cpu', 'out', 'obj', 'foo.asm')
+        self.chk = os.path.join(self.work, 'check_obj', 'foo.asm')
+        self.fh = os.path.join(self.root, 'cpu', 'include', 'funcs.h')
+        with open(self.src, 'w') as f:
+            f.write('/* @k10d foo @ 0x10400000 @end */\nint foo(void) { return 1; }\n')
+        with open(self.obj, 'w') as f:
+            f.write('_foo:\n  LDI:8 #-44, R4\n  RET\n')
+        with open(self.fh, 'w') as f:
+            f.write('int foo(void);\n')
+        os.utime(self.obj, (100, 100))
+        os.utime(self.src, (100, 100))
+        os.utime(self.fh, (100, 100))
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def test_untouched_reads_full_build_obj(self):
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s.t_compile = mock.MagicMock(side_effect=AssertionError('should not compile'))
+        with mock.patch.object(dh, 'ROOT', self.root), mock.patch.object(dh, 'WORK', self.work):
+            out = s.t_candidate_asm('foo')
+        self.assertIn('from last full build', out)
+        self.assertIn('-0x2c', out)
+
+    def test_touched_prefers_fresh_check_obj(self):
+        os.utime(self.src, (200, 200))
+        with open(self.chk, 'w') as f:
+            f.write('_foo:\n  LDI:8 #212, R4\n  RET\n')
+        os.utime(self.chk, (201, 201))
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s.touched.add(self.rel)
+        s.t_compile = mock.MagicMock(side_effect=AssertionError('should reuse fresh check_obj'))
+        with mock.patch.object(dh, 'ROOT', self.root), mock.patch.object(dh, 'WORK', self.work):
+            out = s.t_candidate_asm('foo')
+        self.assertIn('from latest edit', out)
+        self.assertIn('0xd4', out)
+        self.assertNotIn('-0x2c', out)
+
+    def test_touched_without_check_obj_compiles_fresh(self):
+        os.utime(self.src, (200, 200))
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s.touched.add(self.rel)
+
+        def fake_compile(fn):
+            with open(os.path.join(self.work, 'compile_check.asm'), 'w') as f:
+                f.write('_foo:\n  LDI:8 #16, R4\n  RET\n')
+            return 'compiles'
+
+        s.t_compile = mock.MagicMock(side_effect=fake_compile)
+        with mock.patch.object(dh, 'ROOT', self.root), mock.patch.object(dh, 'WORK', self.work):
+            out = s.t_candidate_asm('foo')
+        s.t_compile.assert_called_once_with('foo')
+        self.assertIn('from latest edit', out)
+        self.assertIn('0x10', out)
+
+    def test_funcs_h_touched_recompiles_caller(self):
+        os.utime(self.fh, (250, 250))
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s.touched.add('cpu/include/funcs.h')
+
+        def fake_compile(fn):
+            with open(self.chk, 'w') as f:
+                f.write('_foo:\n  MOV R5, R4\n  RET\n')
+            os.utime(self.chk, (251, 251))
+            return 'compiles'
+
+        s.t_compile = mock.MagicMock(side_effect=fake_compile)
+        with mock.patch.object(dh, 'ROOT', self.root), mock.patch.object(dh, 'WORK', self.work):
+            out = s.t_candidate_asm('foo')
+        s.t_compile.assert_called_once_with('foo')
+        self.assertIn('from latest edit', out)
+        self.assertIn('MOV R5, R4', out)
+
+    def test_compile_failure_reports_error_instead_of_stale_asm(self):
+        os.utime(self.src, (200, 200))
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s.touched.add(self.rel)
+        s.t_compile = mock.MagicMock(return_value='COMPILE FAILED\nE1234: syntax error')
+        with mock.patch.object(dh, 'ROOT', self.root), mock.patch.object(dh, 'WORK', self.work):
+            out = s.t_candidate_asm('foo')
+        self.assertIn('does not compile', out)
+        self.assertNotIn('-0x2c', out)
+
+    def test_newer_full_build_obj_takes_precedence(self):
+        os.utime(self.src, (200, 200))
+        os.utime(self.obj, (300, 300))
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s.touched.add(self.rel)
+        s.t_compile = mock.MagicMock(side_effect=AssertionError('obj is newer than edit'))
+        with mock.patch.object(dh, 'ROOT', self.root), mock.patch.object(dh, 'WORK', self.work):
+            out = s.t_candidate_asm('foo')
+        self.assertIn('from last full build', out)
+
+
 if __name__ == '__main__':
     unittest.main()
