@@ -405,10 +405,18 @@ def agent(case, prior, turns):
                          '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
         elif left == 2 and not s.submitted:
             msgs.append({'role': 'user', 'content': 'Last turns: call submit now.'})
-        try:
-            m = llm(msgs, turn)
-        except Exception as e:
-            log('llm error', e); time.sleep(20); continue
+        m = None
+        while m is None:
+            try:
+                m = llm(msgs, turn)
+            except Exception as e:      # the server is down / restarting: wait, do not burn a turn
+                log('llm error (%s); waiting for the model server' % e)
+                while True:
+                    time.sleep(30)
+                    try:
+                        urllib.request.urlopen(LLM.replace('/v1/chat/completions', '/health'), timeout=5); break
+                    except Exception:
+                        pass
         msgs.append({k: m[k] for k in ('role', 'content', 'tool_calls') if m.get(k) is not None})
         tcs = m.get('tool_calls') or []
         if not tcs:
