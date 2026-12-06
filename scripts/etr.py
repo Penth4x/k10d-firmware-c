@@ -342,45 +342,80 @@ def main():
                 print('%s: %d matched calls, stores identical' % (ctx, k))
     elif cmd == 'diff':
         ctx = arg('--ctx', 12, int)
+        # --deref: an r4 that is a RAM pointer in BOTH builds diverges only if the objects it points to
+        # differ (memreplay: RAM replayed from the traces' CPU + hardware stores). Without it, an equal
+        # object at a different heap address (allocation order) is a divergence, and that noise could
+        # become the lead or fail the boot gate.
+        deref = '--deref' in sys.argv
         seqs = []
         for path, c in ((sys.argv[2], False), (sys.argv[3], True)):
             per = defaultdict(list)
-            for r in decode(path):
+            for pos, r in enumerate(decode(path)):
                 if r[2] == 0x20:
                     if c and r[3] in M.traps: continue
                     f, _ = M.fn(r[3], c)
-                    per[r[1]].append((f, r))
+                    per[r[1]].append((f, r, pos))
             seqs.append(per)
         S, C = seqs
+        def argkey(v, cand, sps):
+            # a pointer into ANY live stack (the current one, or one interrupted by an open trap/irq
+            # frame -- a syscall passes pointers into the issuing task's stack): frame layouts differ
+            # across compilers, so stack addresses compare only as 'stk'
+            if any(sp and sp - 0x4000 <= v < sp + 0x8000 for sp in sps): return 'stk'
+            if ROM_LO <= v < ROM_HI:
+                f, _ = M.fn(v, cand)
+                return ('fn', f) if f is not None else v
+            return v
+        def ram(v): return 0x80000000 <= v < 0x90000000 or 0x6a000000 <= v < 0x6a100000
+        plan = {}; req_s = []; req_c = []
         for task in sorted(set(S) | set(C)):
             s, c = S.get(task, []), C.get(task, [])
             n = min(len(s), len(c)); k = 0
             while k < n and s[k][0] == c[k][0]:
                 k += 1
-            # first ARGUMENT divergence among calls that match by function: r4 only (r5..r7 are often
-            # dead leftovers). Stack addresses differ by frame layout and code pointers by packing, so
-            # those compare by stack-ness / by the function they point to.
-            def argkey(v, cand, sps):
-                # a pointer into ANY live stack (the current one, or one interrupted by an open
-                # trap/irq frame — a syscall passes pointers into the issuing task's stack): frame
-                # layouts differ across compilers, so stack addresses compare only as 'stk'
-                if any(sp and sp - 0x4000 <= v < sp + 0x8000 for sp in sps): return 'stk'
-                if ROM_LO <= v < ROM_HI:
-                    f, _ = M.fn(v, cand)
-                    return ('fn', f) if f is not None else v
-                return v
-            ad = next((j for j in range(k) if s[j][0] is not None and reads_r4(s[j][0])
-                       and s[j][1][5] != c[j][1][5]
-                       and argkey(s[j][1][5], False, s[j][1][9]) != argkey(c[j][1][5], True, c[j][1][9])), None)
+            # ARGUMENT divergences among calls that match by function: r4 only (r5..r7 are often dead
+            # leftovers); stack addresses compare by stack-ness, code pointers by function
+            cands = []
+            for j in range(k):
+                if s[j][0] is None or not reads_r4(s[j][0]): continue
+                vs, vc = s[j][1][5], c[j][1][5]
+                if vs == vc or argkey(vs, False, s[j][1][9]) == argkey(vc, True, c[j][1][9]): continue
+                both = deref and ram(vs) and ram(vc)
+                cands.append((j, both))
+                if both:
+                    req_s.append((s[j][2], vs)); req_c.append((c[j][2], vc))
+                if not both or len(cands) >= 40: break       # a non-pointer difference is final; cap the checks
+            plan[task] = (s, c, n, k, cands)
+        same = {}
+        if deref and req_s:
+            import memreplay
+            ss = memreplay.snapshots(sys.argv[2], req_s); sc = memreplay.snapshots(sys.argv[3], req_c)
+            # words compare like arguments: code pointers by function, stack addresses as 'stk' (the
+            # stack pages live at the call), plain values raw
+            sp_of = {}
+            for task in plan:
+                s_, c_, *_ = plan[task]
+                for e in s_: sp_of[('s', e[2])] = e[1][9]
+                for e in c_: sp_of[('c', e[2])] = e[1][9]
+            for (ps, vs), (pc, vc) in zip(req_s, req_c):
+                same[(ps, pc)] = memreplay.same_object(ss[(ps, vs)], sc[(pc, vc)],
+                                                       lambda v, _p=sp_of[('s', ps)]: argkey(v, False, _p),
+                                                       lambda v, _p=sp_of[('c', pc)]: argkey(v, True, _p))
+        for task in sorted(plan):
+            s, c, n, k, cands = plan[task]
+            ad = None
+            for j, both in cands:
+                if both and same.get((s[j][2], c[j][2])): continue    # different address, same object
+                ad = j; break
             if ad is not None:
                 print('%s: first r4 ARG divergence at call #%d:  S: %s   C: %s' % (task, ad, fmt(M, s[ad][1], False)[:80], fmt(M, c[ad][1], True)[:80]))
             if k == n and len(s) == len(c):
                 print('%s: %d calls identical' % (task, n)); continue
             print('%s: stock %d calls, cand %d calls, first divergence at call #%d' % (task, len(s), len(c), k))
             for j in range(max(0, k - ctx), min(max(len(s), len(c)), k + ctx)):
-                a = fmt(M, s[j][1], False) if j < len(s) else '-'
-                b = fmt(M, c[j][1], True) if j < len(c) else '-'
-                print('  %s %6d  S: %-70s  C: %s' % ('>>' if j == k else '  ', j, a[:70], b))
+                a_ = fmt(M, s[j][1], False) if j < len(s) else '-'
+                b_ = fmt(M, c[j][1], True) if j < len(c) else '-'
+                print('  %s %6d  S: %-70s  C: %s' % ('>>' if j == k else '  ', j, a_[:70], b_))
     else:
         print(__doc__)
 

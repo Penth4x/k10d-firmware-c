@@ -96,7 +96,8 @@ def gate():
     settled = rc == 0
     rc, share = sh(['python3', os.path.join(HERE, 'stock_share.py'), et, '--top', '0'], timeout=3600)
     m = re.search(r'\(([\d.]+)%\)', share); pct = float(m.group(1)) if m else 100.0
-    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', STOCK_BOOT, et, '--ctx', '6'], timeout=3600)
+    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', STOCK_BOOT, et, '--ctx', '6', '--deref'], timeout=3600,
+                  env=dict(ENV, ETR_MAP=et + '.map'))
     bad = [l for l in diff.splitlines() if re.match(r'^t\d+:', l) and 'identical' not in l]
     ident = len(re.findall(r'^t\d+: \d+ calls identical', diff, re.M))
     ok = settled and not badpc and pct < 1.0 and not bad
@@ -129,7 +130,8 @@ def case_for_step(steps, k):
     ct = os.path.join(WORK, 'cand_case.etr')
     r = run_scenario(script, os.path.join(WORK, 'cand_' + h), trace=ct)
     cm = snapshot_map(ct)
-    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8'], timeout=3600)
+    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8', '--deref'], timeout=3600,
+                  env=dict(ENV, ETR_MAP=cm))
     return dict(stock=st, cand=ct, cand_map=cm, script=script, diff=diff, run=r)
 
 _CMAP = None
@@ -212,7 +214,7 @@ class Session:
     def t_diff_detail(self, context, lines=20):
         bad = self._check_ctx(context)
         if bad: return bad
-        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines))], env=etr_env(self.case), timeout=3600)
+        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines)), '--deref'], env=etr_env(self.case), timeout=3600)
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
     SEQ = {}        # (trace path) -> {ctx: [(fn, depth, record)]}: decoded once per trace, shared by sessions
@@ -341,7 +343,7 @@ class Session:
                 if 0x10000000 <= v < 0x10c00000:        # a code pointer: compare by function (relocated code)
                     f, off = self._M.fn(v, side != 'stock')
                     if f is not None: v = '&%s+0x%x' % (self._M.name.get(f, hex(f)), off) if off else '&' + self._M.name.get(f, hex(f))
-                out.append((k, 'stk' if in_stk(r[3]) else r[3], v, r[3]))
+                out.append((k, 'stk' if in_stk(r[3]) else r[3], v, r[3], pos))
             if len(out) >= cap: break
         return out
 
@@ -406,6 +408,26 @@ class Session:
                        or (a[0] == 'CALL' and retv(a[3]) != retv(b[3]) and not (
                            any(p_ and p_ - 0x4000 <= (a[3] or 0) < p_ + 0x8000 for p_ in s[k][2][9])))
                 rows.append([('!=' if diff else '  '), a, b])
+        # pointers that differ only in ADDRESS: same object behind them (allocation order) -> '≈', not '!='
+        import memreplay as MR
+        cand_rows = [r for r in rows if r[0] == '!=' and r[1] and r[2] and r[1][0][:2] in ('LD', 'ST')
+                     and r[1][0] == r[2][0] and isinstance(r[1][2], int) and isinstance(r[2][2], int)
+                     and MR.is_ram(r[1][2]) and MR.is_ram(r[2][2]) and len(r[1]) > 4 and len(r[2]) > 4][:40]
+        if cand_rows:
+            pg_s, pg_c = s[k][2][9], c[y][2][9]
+            def key_(v, cand, pages):
+                if any(p_ and p_ - 0x4000 <= v < p_ + 0x8000 for p_ in pages): return 'stk'
+                if 0x10000000 <= v < 0x10c00000:
+                    f_, _ = self._M.fn(v, cand); return ('fn', f_) if f_ is not None else v
+                return v
+            ss = MR.snapshots(self.case['stock'], [(r[1][4], r[1][2]) for r in cand_rows])
+            sc = MR.snapshots(self.case['cand'], [(r[2][4], r[2][2]) for r in cand_rows])
+            for r in cand_rows:
+                if key_(r[1][2], False, pg_s) == 'stk' and key_(r[2][2], True, pg_c) == 'stk':
+                    r[0] = '≈ '; continue
+                if MR.same_object(ss[(r[1][4], r[1][2])], sc[(r[2][4], r[2][2])],
+                                  lambda v: key_(v, False, pg_s), lambda v: key_(v, True, pg_c)):
+                    r[0] = '≈ '
         # the same access on both sides, only in a different order (scheduling): '~', not a difference
         for n, r in enumerate(rows):
             if r[0] != '!=' or (r[1] is None) == (r[2] is None): continue
@@ -420,7 +442,8 @@ class Session:
         for r in rows:
             if r[0] == '!=' and first is None: first = len(out)
             out.append('%s %-44s | %s' % (r[0], fmt(r[1]) if r[1] else '-', fmt(r[2]) if r[2] else '-'))
-        if first: out.insert(1, '(first difference at line %d; "~" = same access, different order)' % first)
+        if first: out.insert(1, '(first difference at line %d; "~" = same access, different order; "≈" = a pointer to the '
+                                'same object at a different address)' % first)
         else: out.insert(1, '(NO memory value differs in this call: any difference in what it passes on is computed in '
                             'REGISTERS -- call_site on the call it passes them to shows both builds\' instructions)')
         return '\n'.join(out)[:8000]
@@ -1114,7 +1137,7 @@ class Session:
         ct = os.path.join(WORK, 'try_case.etr')
         r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct)
         tmap = snapshot_map(ct)
-        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4'], timeout=3600,
+        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4', '--deref'], timeout=3600,
                       env=dict(ENV, ETR_MAP=tmap))
         crash = crash_of(r['out'])
         # the baseline is ALWAYS the case's original run (before any edit), never the previous try: run 10 got
