@@ -555,5 +555,63 @@ class TestToolOutputClarity(unittest.TestCase):
         self.assertIn('(int)*(signed char*)', fr)
 
 
+class TestSourceKindTagging(unittest.TestCase):
+    def test_real_repo_suffixed_c_vs_gen_asm_classification(self):
+        # All 4 functions Qwen wrongly dismissed in Run 15 are editable C in cpu/src/
+        for fn in ('imgp_a_program_and_start_104fe398', 'imgp_a_program_and_start_104fe526',
+                   'submit_image_processor_job_104fd2c8', 'configure_sensor_readout_params_10505030'):
+            kind, rel = dh.source_kind(fn)
+            self.assertEqual(kind, 'C', fn)
+            self.assertTrue(rel.startswith('cpu/src/') and rel.endswith('.c'), rel)
+            self.assertEqual(dh.source_tag(fn), '[C]')
+            self.assertIn('(C source, editable: cpu/src/', dh.source_banner(fn))
+        # Kernel wrapper in cpu/gen/ is assembly
+        kind, rel = dh.source_kind('allocate_kernel_object_10010fe0')
+        self.assertEqual(kind, 'asm')
+        self.assertEqual(rel, 'cpu/gen/allocate_kernel_object_10010fe0.asm')
+        self.assertEqual(dh.source_tag('allocate_kernel_object_10010fe0'), '[asm]')
+        self.assertEqual(dh.source_banner('allocate_kernel_object_10010fe0'),
+                         '(ASSEMBLY, cpu/gen/allocate_kernel_object_10010fe0.asm)')
+
+    def test_tools_tag_c_vs_asm_and_accept_paths(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, 'cpu', 'src', 'u0'), exist_ok=True)
+            os.makedirs(os.path.join(root, 'cpu', 'gen'), exist_ok=True)
+            os.makedirs(os.path.join(root, 'cpu', 'out', 'obj'), exist_ok=True)
+            c_rel = 'cpu/src/u0/foo_104fe398.c'
+            with open(os.path.join(root, c_rel), 'w') as fh:
+                fh.write('/* @k10d foo_104fe398 @ 0x104fe398\n * @end */\nint foo_104fe398(void) { return 1; }\n')
+            with open(os.path.join(root, 'cpu', 'gen', 'kern_10010fe0.asm'), 'w') as fh:
+                fh.write('_kern_10010fe0:\n\tRET\n')
+            with open(os.path.join(root, 'cpu', 'out', 'obj', 'foo_104fe398.asm'), 'w') as fh:
+                fh.write('_foo_104fe398:\n\tRET\n')
+            s = dh.Session({'stock': 's', 'cand': 'c'})
+            s.t_check_compiled = lambda fn: 'compiles.'
+            with mock.patch.object(dh, 'ROOT', root):
+                rs_c = s.t_read_source('foo_104fe398')
+                rs_asm = s.t_read_source('kern_10010fe0')
+                ca_c = s.t_candidate_asm('foo_104fe398')
+                ca_asm = s.t_candidate_asm('kern_10010fe0')
+                # edit_source and write_source accept both bare name and cpu/src/... path
+                ed = s.t_edit_source(c_rel, 'return 1;', 'return 2;')
+                wr = s.t_write_source('_foo_104fe398', 'int foo_104fe398(void) { return 3; }\n')
+                self.assertTrue(rs_c.startswith('(C source, editable: %s)\n' % c_rel))
+                self.assertTrue(rs_asm.startswith('(ASSEMBLY, cpu/gen/kern_10010fe0.asm)\n'))
+                self.assertIn('(C source, editable: %s)' % c_rel, ca_c)
+                self.assertIn('(ASSEMBLY, cpu/gen/kern_10010fe0.asm)', ca_asm)
+                self.assertTrue(ed.startswith('edited.'))
+                self.assertTrue(wr.startswith('written.'))
+                # _row tags [C] vs [asm]
+                fake_m = mock.MagicMock()
+                fake_m.name = {0x104fe398: 'foo_104fe398', 0x10010fe0: 'kern_10010fe0'}
+                fake_m.fn.side_effect = lambda a, c=False: (a, 0)
+                fake_m.label.side_effect = lambda a, c=False: hex(a)
+                with mock.patch.object(dh, 'maps_for', return_value=fake_m):
+                    r_c = s._row('stock', 10, (0x104fe398, 0, (1000, 't14', 0x20, 0x104fe398, 0x1000, 0, 0, 0, 0, ())))
+                    r_a = s._row('stock', 11, (0x10010fe0, 0, (1000, 't14', 0x20, 0x10010fe0, 0x1000, 0, 0, 0, 0, ())))
+                self.assertIn('[C]', r_c)
+                self.assertIn('[asm]', r_a)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -218,11 +218,117 @@ def context_block(diff, ctx):
     return '\n'.join(out)
 
 # ---------------------------------------------------------------- the model's tools
+_SRC_INDEX_CACHE = {}
+
+
+def _fn_stem(fn):
+    """normalize a function name, symbol (_foo), or cpu/src path (cpu/src/.../foo.c) to its bare stem"""
+    s = (fn or '').strip()
+    if '/' in s or s.endswith('.c'):
+        s = os.path.basename(s)
+        if s.endswith('.c'):
+            s = s[:-2]
+    return s
+
+
+def _src_index():
+    """cached (c_map, asm_map) for current ROOT:
+    c_map[stem] = 'cpu/src/<unit>/<stem>.c'; asm_map[stem_or_label] = 'cpu/gen/<file>.asm'"""
+    cached = _SRC_INDEX_CACHE.get(ROOT)
+    if cached is not None:
+        return cached
+    c_map = {}
+    src_root = os.path.join(ROOT, 'cpu', 'src')
+    if os.path.isdir(src_root):
+        try:
+            for unit in os.scandir(src_root):
+                if not unit.is_dir():
+                    continue
+                for ent in os.scandir(unit.path):
+                    if ent.name.endswith('.c') and ent.is_file():
+                        c_map[ent.name[:-2]] = os.path.relpath(ent.path, ROOT)
+        except OSError:
+            pass
+    asm_map = {}
+    gen_root = os.path.join(ROOT, 'cpu', 'gen')
+    if os.path.isdir(gen_root):
+        try:
+            for ent in sorted(os.scandir(gen_root), key=lambda e: e.name):
+                if not (ent.name.endswith('.asm') and ent.is_file()):
+                    continue
+                rel = os.path.relpath(ent.path, ROOT)
+                stem = ent.name[:-4]
+                asm_map.setdefault(stem, rel)
+                try:
+                    with open(ent.path, errors='replace') as fh:
+                        txt = fh.read()
+                    for m in re.finditer(r'(?m)^_+(\w+):\s*$', txt):
+                        asm_map.setdefault(m.group(1), rel)
+                except OSError:
+                    pass
+        except OSError:
+            pass
+    _SRC_INDEX_CACHE[ROOT] = (c_map, asm_map)
+    return c_map, asm_map
+
+
 def src_path(fn):
-    m = glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', fn + '.c'))
-    if m: return m[0]
-    rc, out = sh(['grep', '-rl', '@k10d %s @' % fn, 'cpu/src'])
-    return os.path.join(ROOT, out.split()[0]) if out.strip() else None
+    s = (fn or '').strip()
+    if not s:
+        return None
+    src_root = os.path.abspath(os.path.join(ROOT, 'cpu', 'src'))
+    if '/' in s and s.endswith('.c'):
+        cand = os.path.abspath(os.path.join(ROOT, s))
+        if cand.startswith(src_root + os.sep) and os.path.isfile(cand):
+            return cand
+    c_map, _ = _src_index()
+    stem = _fn_stem(s)
+    for k in (stem, stem.lstrip('_')):
+        rel = c_map.get(k)
+        if rel:
+            p = os.path.join(ROOT, rel)
+            if os.path.isfile(p):
+                return p
+    m = glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', stem + '.c'))
+    if m:
+        return m[0]
+    if os.path.isdir(src_root):
+        rc, out = sh(['grep', '-rl', '@k10d %s @' % stem, 'cpu/src'])
+        if out.strip():
+            return os.path.join(ROOT, out.split()[0])
+    return None
+
+
+def source_kind(fn):
+    """classify a function name: ('C', relpath) | ('asm', relpath) | ('stock', None)"""
+    s = (fn or '').strip()
+    if not s or s == '?' or re.fullmatch(r'0x[0-9a-fA-F]+', s):
+        return 'stock', None
+    c_map, asm_map = _src_index()
+    stem = _fn_stem(s)
+    for k in (stem, stem.lstrip('_')):
+        if k in c_map:
+            return 'C', c_map[k]
+    for k in (stem, stem.lstrip('_')):
+        if k in asm_map:
+            return 'asm', asm_map[k]
+    return 'stock', None
+
+
+def source_tag(fn):
+    """compact inline source tag for call lists: '[C]' (editable C in cpu/src) or '[asm]'"""
+    kind, _ = source_kind(fn)
+    return '[C]' if kind == 'C' else '[asm]'
+
+
+def source_banner(fn):
+    """human-readable source origin for headers: editable C path vs assembly/stock"""
+    kind, rel = source_kind(fn)
+    if kind == 'C':
+        return '(C source, editable: %s)' % rel
+    if kind == 'asm':
+        return '(ASSEMBLY, %s)' % rel
+    return '(ASSEMBLY / stock ROM, not C)'
 
 def stock_va(fn):
     p = src_path(fn)
@@ -399,7 +505,8 @@ class Session:
         import etr
         self._M = maps_for(self.case.get('cand_map'))
         f, d, r = e[:3]
-        return '#%-6d %10d %s%s' % (j, r[0], '  ' * min(d, 30), etr.fmt(self._M, r, side != 'stock'))
+        fn_name = self._M.name.get(f) if f is not None else None
+        return '#%-6d %10d %-5s %s%s' % (j, r[0], source_tag(fn_name), '  ' * min(d, 30), etr.fmt(self._M, r, side != 'stock'))
 
     def t_calls(self, side, context, start=0, count=30):
         seq = self._seq(side).get(context)
@@ -408,7 +515,7 @@ class Session:
         rows = seq[start:start + n]
         foot = ('\n(count=%d clamped to 60; showing #%d..#%d of %d total calls)' % (req, start, start + len(rows) - 1, len(seq))
                 if req > 60 and rows else '')
-        return ('#index (same numbering as diff_detail; %d total calls)  icount  call (indent = call depth)\n' % len(seq) +
+        return ('#index (same numbering as diff_detail; %d total calls; [C]=editable C in cpu/src, [asm]=assembly/stock)  icount  call (indent = call depth)\n' % len(seq) +
                 '\n'.join(self._row(side, start + i, e) for i, e in enumerate(rows)) + foot)[:8000]
 
     def t_find_calls(self, side, context, pattern='', around_icount=0, count=30):
@@ -434,7 +541,7 @@ class Session:
             pos = bisect.bisect_left(seq, ic, key=lambda e: e[2][0])
             lo = max(0, min(pos - cap // 2, len(seq) - cap))
             idxs = list(range(lo, min(len(seq), lo + cap)))
-            hdr = '#index (around icount %d; %d total calls in %s)' % (ic, len(seq), context)
+            hdr = '#index (around icount %d; %d total calls in %s; [C]=editable C in cpu/src, [asm]=assembly/stock)' % (ic, len(seq), context)
             foot = ''
         else:
             hits = [j for j, e in enumerate(seq) if rx.search(fn_name(e))]
@@ -443,11 +550,11 @@ class Session:
             if ic > 0:
                 nearest = sorted(hits, key=lambda j: abs(seq[j][2][0] - ic))[:cap]
                 idxs = sorted(nearest)
-                hdr = '#index (%d matches for %r in %s; showing %d closest to icount %d)' % (len(hits), pattern, context, len(idxs), ic)
+                hdr = '#index (%d matches for %r in %s; showing %d closest to icount %d; [C]=editable C in cpu/src, [asm]=assembly/stock)' % (len(hits), pattern, context, len(idxs), ic)
                 foot = ''
             else:
                 idxs = hits[:cap]
-                hdr = '#index (%d matches for %r in %s; showing first %d)' % (len(hits), pattern, context, len(idxs))
+                hdr = '#index (%d matches for %r in %s; showing first %d; [C]=editable C in cpu/src, [asm]=assembly/stock)' % (len(hits), pattern, context, len(idxs))
                 foot = ('\n(%d more matches; pass around_icount=N to focus near an icount)' % (len(hits) - len(idxs))
                         if len(hits) > len(idxs) else '')
         return (hdr + '\n' + '\n'.join(self._row(side, j, seq[j]) for j in idxs) + foot)[:8000]
@@ -517,7 +624,7 @@ class Session:
         k = int(stock_index); s, c, pairs = self._pairs(context, k)
         at = next((n for n, (x, _) in enumerate(pairs) if x == k), None)
         if at is None: return 'stock call #%d not in context %s' % (k, context)
-        half = max(2, int(count) // 2); out = ['stock #  |  cand #  (a "-" side = that call has no counterpart there)']
+        half = max(2, int(count) // 2); out = ['stock #  |  cand #  (a "-" side = that call has no counterpart there; [C]=editable C in cpu/src, [asm]=assembly/stock)']
         for x, y in pairs[max(0, at - half):at + half]:
             mark = '>>' if x == k else '  '
             out.append('%s S %s' % (mark, self._row('stock', x, s[x]) if x is not None else '-'))
@@ -607,10 +714,12 @@ class Session:
         fmt = lambda e: ('%s %s%s' % (e[0], e[2], ' -> r4=0x%x' % e[3] if e[3] is not None else ' -> (never returned / crashed)') if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
                          else '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2]))
         d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
-        out = ['stock call #%d (cand #%d): %s -- own loads/stores, stock | candidate%s' % (
-            k, y, s[k][0] and self._M.name.get(s[k][0], '?'),
-            '\n(called by stock call #%d %s: compare_call that index to see how the caller computed the arguments)'
-            % (par, self._M.name.get(s[par][0], '?')) if par is not None else '')]
+        fn_name = self._M.name.get(s[k][0], '?') if s[k][0] else '?'
+        par_name = self._M.name.get(s[par][0], '?') if par is not None else None
+        out = ['stock call #%d (cand #%d): %s %s -- own loads/stores, stock | candidate%s' % (
+            k, y, fn_name, source_banner(fn_name),
+            '\n(called by stock call #%d %s %s: compare_call that index to see how the caller computed the arguments)'
+            % (par, par_name, source_tag(par_name)) if par is not None else '')]
         rows = []
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             for t in range(max(i2 - i1, j2 - j1)):
@@ -686,7 +795,7 @@ class Session:
         if hw:
             return ('%10d %-8s HWST%d 0x%08x = 0x%x   HARDWARE store (DMA / IMGP / RESCON -- may fire asynchronously; task running at DMA time: %s%s -- check which task armed the engine just before this icount)'
                     % (r[0], r[1], w * 8, a, v, fn_name, (', %s #%d' % (r[1], j)) if j is not None else ''))
-        return ('%10d %-8s ST%d 0x%08x = 0x%x   in %s' % (r[0], r[1], w * 8, a, v, fn_name)
+        return ('%10d %-8s ST%d 0x%08x = 0x%x   in %s %s' % (r[0], r[1], w * 8, a, v, fn_name, source_banner(fn_name))
                 + ('   (%s call #%d -- calls / effects / compare_call take this index)' % (r[1], j) if j is not None else ''))
 
     def _last_stores(self, side, a0, pos0, nbytes=4, want=8):
@@ -1174,21 +1283,36 @@ class Session:
         if re.search(r'\.(asm|c|h)$', function):          # a file name: cpu/gen, cpu/src/*/, cpu/include
             for g in [os.path.join(ROOT, function)] + glob.glob(os.path.join(ROOT, 'cpu', '*', function)) + \
                      glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', function)):
-                if os.path.isfile(g): return '%s\n%s' % (os.path.relpath(g, ROOT), open(g, errors='replace').read()[:16000])
+                if os.path.isfile(g):
+                    rel = os.path.relpath(g, ROOT)
+                    if rel.startswith('cpu/src/') and rel.endswith('.c'):
+                        hdr = '(C source, editable: %s)' % rel
+                    elif rel.startswith('cpu/gen/') and rel.endswith('.asm'):
+                        hdr = '(ASSEMBLY, %s)' % rel
+                    else:
+                        hdr = rel
+                    with open(g, errors='replace') as fh:
+                        return '%s\n%s' % (hdr, fh.read()[:16000])
         p = src_path(function)
-        if p: return open(p, errors='replace').read()[:16000]
+        if p:
+            rel = os.path.relpath(p, ROOT)
+            with open(p, errors='replace') as fh:
+                return '(C source, editable: %s)\n%s' % (rel, fh.read()[:16000])
         # not C: hand-written / harvested / generated assembly in cpu/gen (syscall trap stubs, kernel, crt0)
-        name = function.lstrip('_')
+        name = _fn_stem(function).lstrip('_')
         g = os.path.join(ROOT, 'cpu', 'gen', name + '.asm')
-        if os.path.exists(g): return 'ASSEMBLY (not C) -- %s\n%s' % (os.path.relpath(g, ROOT), open(g, errors='replace').read()[:16000])
+        if os.path.exists(g):
+            with open(g, errors='replace') as fh:
+                return '(ASSEMBLY, %s)\n%s' % (os.path.relpath(g, ROOT), fh.read()[:16000])
         for g in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm'))):
-            t_ = open(g, errors='replace').read()
+            with open(g, errors='replace') as fh:
+                t_ = fh.read()
             m = re.search(r'(?m)^_+%s:\s*$' % re.escape(name), t_)
             if m:
                 head = ''.join(l for l in t_.splitlines(True)[:4] if l.startswith(';'))
                 nxt = re.search(r'(?m)^\s*\.GLOBAL|^_\w+:', t_[m.end():])
                 body = t_[m.start():m.end() + (nxt.start() if nxt else 2000)]
-                return 'ASSEMBLY (not C) -- %s, label %s\n%s\n%s' % (os.path.relpath(g, ROOT), m.group(0).strip(), head, body[:4000])
+                return '(ASSEMBLY, %s, label %s)\n%s\n%s' % (os.path.relpath(g, ROOT), m.group(0).strip(), head, body[:4000])
         return 'no C or assembly source for %s (searched cpu/src/*.c and cpu/gen/*.asm)' % function
 
     def t_stock_disasm(self, function_or_address, length=None):
@@ -1202,12 +1326,16 @@ class Session:
         lines = self._disasm('stock', va, va + max(2, nbytes))
         f, off = self._M.fn(va, False)
         if f is not None: lines = self._annotate_frame(lines, f, self._M.name.get(f))
-        return '\n'.join(lines)[:12000]
+        fn_name = self._M.name.get(f) if (is_addr and f is not None) else (None if is_addr else _fn_stem(function_or_address))
+        hdr = ('%s %s:\n' % (fn_name, source_banner(fn_name))) if fn_name else ''
+        return (hdr + '\n'.join(lines))[:12000]
 
     def t_candidate_asm(self, function):
-        p = os.path.join(ROOT, 'cpu', 'out', 'obj', function + '.asm')
+        fn = _fn_stem(function).lstrip('_') if function else function
+        p = os.path.join(ROOT, 'cpu', 'out', 'obj', fn + '.asm')
         sp = src_path(function)
         rel = os.path.relpath(sp, ROOT) if sp else None
+        kind_note = '(C source, editable: %s)' % rel if rel else source_banner(fn)
         fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h')
         src_note = 'from last full build'
         if sp and (rel in self.touched or 'cpu/include/funcs.h' in self.touched):
@@ -1216,11 +1344,11 @@ class Session:
                 mtimes.append(os.path.getmtime(fh))
             src_mtime = max(mtimes)
             if not (os.path.exists(p) and os.path.getmtime(p) > src_mtime):
-                chk = os.path.join(WORK, 'check_obj', function + '.asm')
+                chk = os.path.join(WORK, 'check_obj', fn + '.asm')
                 if not (os.path.exists(chk) and os.path.getmtime(chk) >= src_mtime):
-                    r = self.t_compile(function)
+                    r = self.t_compile(fn)
                     if not r.startswith('compiles'):
-                        return 'latest edit of %s does not compile:\n%s' % (function, r)
+                        return 'latest edit of %s does not compile:\n%s' % (fn, r)
                     cc = os.path.join(WORK, 'compile_check.asm')
                     if os.path.exists(cc) and not (os.path.exists(chk) and os.path.getmtime(chk) >= src_mtime):
                         p = cc
@@ -1229,13 +1357,13 @@ class Session:
                 else:
                     p = chk
                 src_note = 'from latest edit'
-        if not os.path.exists(p): return 'no fcc output for %s' % function
+        if not os.path.exists(p): return 'no fcc output for %s %s' % (fn, kind_note)
         with open(p, errors='replace') as fh_asm:
             lines = fh_asm.read().splitlines()
         code = [l for l in lines
                 if not re.match(r'\s*\.(GLOBAL|IMPORT|PROGRAM|LIBRARY|SECTION|ALIGN|DEBUG|FILE|LINE)\b', l)]
         code = _annotate_fcc_delay_slots([hexify(l) for l in code])
-        return ('(all numbers hex; FP = r14, SP = r15; %s)\n' % src_note + '\n'.join(code))[:6000]
+        return ('%s (all numbers hex; FP = r14, SP = r15; %s)\n' % (kind_note, src_note) + '\n'.join(code))[:6000]
 
     def t_find(self, pattern):
         rc, out = sh(['grep', '-rnE', pattern, 'cpu/src', 'cpu/gen', 'cpu/include', '--include=*.c', '--include=*.asm', '--include=*.h'])
@@ -1295,17 +1423,20 @@ class Session:
         with open(p, 'w') as fh:
             fh.write(head + code.lstrip('\n'))
         self.touched.add(os.path.relpath(p, ROOT))
+        fn = _fn_stem(function).lstrip('_') if function else function
         try:
-            return 'written. ' + self.t_check_compiled(function)
+            return 'written. ' + self.t_check_compiled(fn)
         except Exception as e:
-            return 'written. ' + self.t_compile(function) + ' (call check failed: %s)' % e
+            return 'written. ' + self.t_compile(fn) + ' (call check failed: %s)' % e
 
     def t_edit_source(self, function, old, new):
         """replace ONE exact snippet of a function's source (old -> new) -- change a statement or an argument
         without rewriting (or even having seen) the rest of the function. Whitespace in `old` may differ."""
         p = src_path(function)
         if not p: return 'no source file for %s' % function
-        t = open(p, errors='replace').read(); k = t.find('@end */'); k = k + len('@end */') if k >= 0 else 0
+        with open(p, errors='replace') as fh:
+            t = fh.read()
+        k = t.find('@end */'); k = k + len('@end */') if k >= 0 else 0
         body = t[k:]
         n = body.count(old)
         if n == 1:
@@ -1322,12 +1453,14 @@ class Session:
                                                          if near else ' (read_source shows the current code)'))
                 return '`old` occurs %d times in %s: include more surrounding text so it is unique' % (len(ms), function)
             body = body[:ms[0].start()] + new + body[ms[0].end():]
-        open(p, 'w').write(t[:k] + body)
+        with open(p, 'w') as fh:
+            fh.write(t[:k] + body)
         self.touched.add(os.path.relpath(p, ROOT))
+        fn = _fn_stem(function).lstrip('_') if function else function
         try:
-            return 'edited. ' + self.t_check_compiled(function)
+            return 'edited. ' + self.t_check_compiled(fn)
         except Exception as e:
-            return 'edited. ' + self.t_compile(function) + ' (call check failed: %s)' % e
+            return 'edited. ' + self.t_compile(fn) + ' (call check failed: %s)' % e
 
     _RANGES = None
     _VA_RANGES = None
@@ -1354,17 +1487,19 @@ class Session:
         before try_fix -- if the compiled call sequence does not now match stock where you meant to fix it, the
         edit did not do what you think."""
         import difflib
-        r = self.t_compile(function)
+        fn = _fn_stem(function).lstrip('_') if function else function
+        r = self.t_compile(fn)
         if not r.startswith('compiles'): return r
-        asm = open(os.path.join(WORK, 'compile_check.asm'), errors='replace').read()
-        m = re.search(r'(?m)^_%s:\s*$' % re.escape(function), asm)
+        with open(os.path.join(WORK, 'compile_check.asm'), errors='replace') as fh:
+            asm = fh.read()
+        m = re.search(r'(?m)^_%s:\s*$' % re.escape(fn), asm)
         body = asm[m.end():] if m else asm
         e = re.search(r'(?m)^_\w+:\s*$|^\s*\.END', body); body = body[:e.start()] if e else body
         cand = []
         for c in re.finditer(r'(?m)^\s*CALL(?:32)?(?::D)?\s+(@?\w+)', body):
             tgt = c.group(1); cand.append('(indirect %s)' % tgt.lstrip('@') if tgt.startswith('@') else tgt.lstrip('_'))
-        ext = self._stock_extent(function)
-        if not ext: return 'compiles; no stock extent known for %s -- compiled calls: %s' % (function, ', '.join(cand))
+        ext = self._stock_extent(fn)
+        if not ext: return 'compiles; no stock extent known for %s -- compiled calls: %s' % (fn, ', '.join(cand))
         stock = []
         for a, b in ext:
             loaded = {}                                      # register -> function named by the last ldi:32 into it
@@ -1391,8 +1526,9 @@ class Session:
                 rows.append('%s %-44s | %s' % ('  ' if op == 'equal' else '!=', a, b))
         # the instruction-level check: asmdiff on the freshly compiled (unlinked) object vs stock
         chk = os.path.join(WORK, 'check_obj'); os.makedirs(chk, exist_ok=True)
-        open(os.path.join(chk, function + '.asm'), 'w').write(asm)
-        r_ = subprocess.run(['python3', os.path.join(HERE, 'asmdiff.py'), function, '-v'], capture_output=True, text=True,
+        with open(os.path.join(chk, fn + '.asm'), 'w') as fh:
+            fh.write(asm)
+        r_ = subprocess.run(['python3', os.path.join(HERE, 'asmdiff.py'), fn, '-v'], capture_output=True, text=True,
                             env=dict(ENV, ASMDIFF_OBJ=chk), cwd=ROOT, timeout=300)
         ad = (r_.stdout + r_.stderr).strip()
         # a branch-count difference is a missing / extra CONDITION -- show both sets so it can be located
@@ -1447,7 +1583,8 @@ class Session:
             if os.path.exists(asm):
                 chk = os.path.join(WORK, 'check_obj')
                 os.makedirs(chk, exist_ok=True)
-                with open(asm, 'rb') as src_fh, open(os.path.join(chk, function + '.asm'), 'wb') as dst_fh:
+                fn = _fn_stem(function).lstrip('_') if function else function
+                with open(asm, 'rb') as src_fh, open(os.path.join(chk, fn + '.asm'), 'wb') as dst_fh:
                     dst_fh.write(src_fh.read())
         return ('compiles' if rc == 0 else 'COMPILE FAILED') + ('\n' + '\n'.join(diags[:20]) if diags else '')
 
