@@ -106,29 +106,58 @@ def gate():
 def scenario_steps(path):
     return [s for s in ''.join(l for l in open(path) if not l.startswith('#')).replace('\n', '').split(';') if s.strip()]
 
-def run_scenario(steps, prefix, trace=None, image=CAND_BIN, extra_env=None):
+def run_scenario(steps, prefix, trace=None, image=CAND_BIN, extra_env=None, frames=None):
+    """frames=<dir>: also capture every screen shown (qemu-frn FRN_FRAMES; frames.py compares them)"""
     cmd = ['python3', os.path.join(HERE, 'input_run.py'), image, prefix, ';'.join(steps), '--timeout', '1200']
     if trace: cmd += ['--trace', trace]
-    rc, out = sh(cmd, timeout=1800, env=dict(ENV, **(extra_env or {})))
+    env = dict(ENV, **(extra_env or {}))
+    if frames:
+        import shutil
+        shutil.rmtree(frames, ignore_errors=True); env['FRN_FRAMES'] = frames
+    rc, out = sh(cmd, timeout=1800, env=env)
     done = [int(x) for x in re.findall(r'\[input\] step (\d+) ', out)]
     fail = re.search(r'FAIL step (\d+)', out)
-    return dict(passed='RESULT: PASS' in out, reached=max(done) if done else -1,
+    step_ic = {int(k): int(v) for k, v in re.findall(r'\[input\] step (\d+) .*? ic=(\d+)', out)}
+    return dict(passed='RESULT: PASS' in out, reached=max(done) if done else -1, step_ic=step_ic, frames=frames,
                 fail_step=int(fail.group(1)) if fail else None, badpc='[BADPC]' in out, out=out[-4000:])
 
-def case_for_step(steps, k):
-    """trace the scenario up to the failing step k on stock and candidate (same script) and diff"""
+
+def stock_frames(steps):
+    """the screens stock shows for this scenario (run once per script, kept with the stock traces):
+    (frames dir, step -> icount)"""
+    h = hashlib.sha1(';'.join(steps).encode()).hexdigest()[:10]
+    d = os.path.join(TRACES, 'harness_frames_%s' % h)
+    meta = d + '.steps.json'
+    if not (os.path.exists(os.path.join(d, 'frames.txt')) and os.path.exists(meta)):
+        r = run_scenario(steps, os.path.join(WORK, 'stock_frames_' + h), image=STOCK_BIN, frames=d)
+        json.dump(r['step_ic'], open(meta, 'w'))
+    return d, {int(k): v for k, v in json.load(open(meta)).items()}
+
+
+def screen_step(steps, j, stock_dir, stock_ic):
+    """the scenario step to trace up to so that screen j has been shown: the first step stock fired after it"""
+    import frames as FR
+    sf = FR.load(stock_dir)
+    ic = sf[j][1] if j < len(sf) else (sf[-1][1] if sf else 0)
+    later = [k for k, v in sorted(stock_ic.items()) if v > ic]
+    return min(later[0] + 1 if later else len(steps), len(steps))
+
+def case_for_step(steps, k, frames=False):
+    """trace the scenario up to the failing step k on stock and candidate (same script) and diff.
+    frames=True: both runs also capture their screens (<trace>.frames/), FRAME records mark them in the traces"""
     script = [s.split('~')[0] if i == k else s for i, s in enumerate(steps[:k])] + ['idle=30000000:mark']
     script = [re.sub(r':pause$', ':mark', s) for s in script]
     h = hashlib.sha1(';'.join(script).encode()).hexdigest()[:10]
     st = os.path.join(TRACES, 'harness_stock_%s.etr' % h)
-    if not os.path.exists(st):
-        run_scenario(script, os.path.join(WORK, 'stock_' + h), trace=st, image=STOCK_BIN)
+    if not os.path.exists(st) or (frames and not os.path.exists(os.path.join(st + '.frames', 'frames.txt'))):
+        run_scenario(script, os.path.join(WORK, 'stock_' + h), trace=st, image=STOCK_BIN,
+                     frames=st + '.frames' if frames else None)
     ar = st[:-4] + '.arity'
     if not os.path.exists(ar):      # which argument registers each stock function actually reads (arity_check)
         run_scenario(script, os.path.join(WORK, 'stock_ar_' + h), trace=os.path.join(WORK, 'stock_arity_tmp.etr'),
                      image=STOCK_BIN, extra_env={'FRN_ARITY': ar, 'FRN_ETRACE_REGS': '0'})
     ct = os.path.join(WORK, 'cand_case.etr')
-    r = run_scenario(script, os.path.join(WORK, 'cand_' + h), trace=ct)
+    r = run_scenario(script, os.path.join(WORK, 'cand_' + h), trace=ct, frames=ct + '.frames' if frames else None)
     cm = snapshot_map(ct)
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8', '--deref'], timeout=3600,
                   env=dict(ENV, ETR_MAP=cm))
@@ -220,6 +249,7 @@ class Session:
     SEQ = {}        # (trace path, mtime) -> {ctx: [(fn, depth, record, pos, token)]}: decoded once per trace
     RETS = {}       # same key -> {ctx: [position of each _seq call's RET, None while it never returned]}
     MARKS = {}      # same key -> [(pos, token)] of a CALL every ~MARK records, any context: resume points
+    FRAMEPOS = {}   # same key -> {screen number: position of its FRAME record} (traces captured with frames)
     MARK = 200000
 
     def _ck(self, side):
@@ -242,14 +272,15 @@ class Session:
         cache = os.path.join(WORK, 'seqcache', hashlib.sha1(key.encode()).hexdigest()[:20] + '.pkl')
         if os.path.exists(cache):
             try:
-                with open(cache, 'rb') as fh: Session.SEQ[ck], Session.RETS[ck], Session.MARKS[ck] = pickle.load(fh)
+                with open(cache, 'rb') as fh: Session.SEQ[ck], Session.RETS[ck], Session.MARKS[ck], Session.FRAMEPOS[ck] = pickle.load(fh)
                 return Session.SEQ[ck]
             except Exception: pass
         cand = side != 'stock'; M = maps_for(self.case.get('cand_map')); per = {}; depth = {}; skip = {}
-        rets = {}; opened = {}; marks = []
+        rets = {}; opened = {}; marks = []; fpos = {}
         for pos, tok, r in etr.decode_from(tr, tokens=True):
             ctx = r[1]
-            if r[2] == 0x20:
+            if r[2] == 0x27: fpos[r[3]] = pos
+            elif r[2] == 0x20:
                 if not marks or pos >= marks[-1][0] + Session.MARK: marks.append((pos, tok))
                 st = skip.setdefault(ctx, []); op = opened.setdefault(ctx, [])
                 if cand and r[3] in M.traps: st.append(True); op.append(None); continue
@@ -266,12 +297,12 @@ class Session:
                 if op:
                     j = op.pop()
                     if j is not None: rets[ctx][j] = pos
-        Session.SEQ[ck] = per; Session.RETS[ck] = rets; Session.MARKS[ck] = marks
+        Session.SEQ[ck] = per; Session.RETS[ck] = rets; Session.MARKS[ck] = marks; Session.FRAMEPOS[ck] = fpos
         try:
             os.makedirs(os.path.dirname(cache), exist_ok=True)
             for old in sorted(glob.glob(os.path.join(os.path.dirname(cache), '*.pkl')), key=os.path.getmtime)[:-6]:
                 os.remove(old)                                   # keep the few newest traces' caches
-            with open(cache + '.tmp', 'wb') as fh: pickle.dump((per, rets, marks), fh, protocol=pickle.HIGHEST_PROTOCOL)
+            with open(cache + '.tmp', 'wb') as fh: pickle.dump((per, rets, marks, fpos), fh, protocol=pickle.HIGHEST_PROTOCOL)
             os.replace(cache + '.tmp', cache)
         except OSError: pass
         return per
@@ -514,8 +545,30 @@ class Session:
         seq = self._seq(side).get(context) or []
         if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s' % (call_index, context)
         pos0 = seq[int(call_index)][3]
+        found, partial = self._last_stores(side, a0, pos0, 4)
+        cand = side != 'stock'
+        hits = [self._store_line(side, *f) for f in found[-8:]]
+        if partial is not None:
+            hits.insert(0, '(searched only the %d trace records before the call: stores older than that are not listed)'
+                        % (pos0 - partial))
+        return ('last stores to 0x%08x (word) before %s call #%s, %s side, newest last:\n' % (a0, context, call_index, side)
+                + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x before that call (initial data / never written)' % a0
+
+    def _store_line(self, side, r, w, fn, j):
+        cand = side != 'stock'
+        hw = r[2] == 0x26
+        a, v = (r[4], r[5]) if hw else (r[3], r[4])
+        return ('%10d %-8s %s%d 0x%08x = 0x%x   %s %s' % (r[0], r[1], 'HWST' if hw else 'ST', w * 8, a, v,
+                'HARDWARE store (DMA / image processor) while running' if hw else 'in',
+                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?')
+                + ('   (%s call #%d -- calls / effects / compare_call take this index)' % (r[1], j) if j is not None else ''))
+
+    def _last_stores(self, side, a0, pos0, nbytes=4, want=8):
+        """the stores (CPU and hardware) overlapping [a0, a0+nbytes) before record #pos0, oldest first, each as
+        (record, width, function running, its call index); and where the search stopped early (else None)"""
+        import etr
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        cand = side != 'stock'; found = []; partial = None
+        found = []; partial = None
         # backwards in windows that double from a resume mark: recent writers cost a short decode, an
         # address written only at boot costs one pass. Inside a window the context's call stack is
         # tracked; a store under a call opened before the window gets it from the call sequence.
@@ -533,25 +586,43 @@ class Session:
                     stk.setdefault(r[1], []).append(r[3])
                 elif r[2] == 0x21:
                     if stk.get(r[1]): stk[r[1]].pop()
-                elif r[2] & 0x10 and r[2] < 0x20:
-                    w = r[2] & 0xf
-                    if r[3] < a0 + 4 and r[3] + w > a0:
+                elif (r[2] & 0x10 and r[2] < 0x20) or r[2] == 0x26:
+                    w, a_ = (r[3], r[4]) if r[2] == 0x26 else (r[2] & 0xf, r[3])
+                    if a_ < a0 + nbytes and a_ + w > a0:
                         fn = stk[r[1]][-1] if stk.get(r[1]) else self._open_call(side, r[1], pos)
                         win.append((r, w, fn, self._open_idx(side, r[1], pos)))
             found = win + found
-            if len(found) >= 8 or start == 0: break
+            if len(found) >= want or start == 0: break
             if found and pos0 - start >= 16 * Session.MARK:      # the newest writers are what matters
                 partial = start; break
             end, span = start, span * 2
-        hits = ['%10d %-8s ST%d 0x%08x = 0x%x   in %s' % (r[0], r[1], w * 8, r[3], r[4],
-                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?')
-                + ('   (%s call #%d -- calls / effects / compare_call take this index)' % (r[1], j) if j is not None else '')
-                for r, w, fn, j in found[-8:]]
-        if partial is not None:
-            hits.insert(0, '(searched only the %d trace records before the call: stores older than that are not listed)'
-                        % (pos0 - partial))
-        return ('last stores to 0x%08x (word) before %s call #%s, %s side, newest last:\n' % (a0, context, call_index, side)
-                + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x before that call (initial data / never written)' % a0
+        return found, partial
+
+    def t_who_drew(self, screen, x, y):
+        """who drew pixel (x, y) of a screen: the last stores (CPU or hardware) to that pixel's framebuffer
+        bytes -- layer B (overlay) brightness, its alpha nibble, layer A (background) brightness -- before the
+        screen was shown, in each build, with the function and call index that wrote them"""
+        import frames as FR
+        self._M = maps_for(self.case.get('cand_map'))
+        n, x, y = int(screen), int(x), int(y)
+        if not (0 <= x < FR.W and 0 <= y < FR.H): return 'x must be 0..639 and y 0..479'
+        out = ['pixel (%d, %d) of screen %d -- the last writes to its framebuffer bytes before the screen was shown, '
+               'newest last:' % (x, y, n)]
+        for side in ('stock', 'candidate'):
+            tr = self.case['stock'] if side == 'stock' else self.case['cand']
+            meta = {f[0]: f for f in FR.load(tr + '.frames')}
+            if n not in meta: out.append('--- %s: no screen %d captured in this trace' % (side, n)); continue
+            self._seq(side)
+            pos0 = Session.FRAMEPOS.get(self._ck(side), {}).get(n)
+            if pos0 is None: out.append('--- %s: screen %d has no FRAME record in the trace' % (side, n)); continue
+            pa = FR.rgb(tr + '.frames', n)
+            o = (y * FR.W + x) * 3
+            out.append('--- %s (pixel RGB %s) ---' % (side, tuple(pa[o:o + 3]) if pa else '?'))
+            for what, addr in FR.addresses(meta[n][3], x, y).items():
+                found, partial = self._last_stores(side, addr, pos0, 1, 3)
+                out.append('  %s 0x%08x:%s' % (what, addr, '' if found else ' never written in the trace'))
+                out += ['    ' + self._store_line(side, *f) for f in found[-3:]]
+        return '\n'.join(out)[:7000]
 
     def _icall_targets(self, side):
         """return address -> Counter(callee name) over every call the trace saw: names what an indirect
@@ -1214,7 +1285,8 @@ class Session:
         ok, errs, tail = build()
         if not ok: return 'BUILD FAILED -- fix the code: %s' % (errs[:6] or tail[-800:])
         ct = os.path.join(WORK, 'try_case.etr')
-        r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct)
+        scr = self.case.get('screen_sig')
+        r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct, frames=ct + '.frames' if scr else None)
         tmap = snapshot_map(ct)
         rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4', '--deref'], timeout=3600,
                       env=dict(ENV, ETR_MAP=tmap))
@@ -1250,6 +1322,19 @@ class Session:
                           'lost?) and fix that before anything else.' % ', '.join(worse))
         elif better:
             out.insert(1, 'VERDICT: better -- %s moved later or match stock now.' % ', '.join(better))
+        if scr:
+            import frames as FR
+            sd = (self.case.get('stock')) + '.frames'
+            now = screen_sig(sd, ct + '.frames')
+            if now is None: sv = 'SCREEN FIXED: every screen now matches stock'
+            elif now[0] > scr[0]: sv = 'SCREEN progress: screen %d now matches; the first differing screen is now %d' % (scr[0], now[0])
+            elif now[0] < scr[0]: sv = 'SCREEN REGRESSION: screen %d now differs (before, the first difference was screen %d)' % (now[0], scr[0])
+            elif now[1] < scr[1]: sv = 'SCREEN progress: screen %d still differs, in %d pixels (was %d)' % (now[0], now[1], scr[1])
+            elif now[1] == scr[1]: sv = 'SCREEN unchanged: screen %d differs in exactly the same %d pixels -- the edit did not touch what is drawn' % tuple(now)
+            else: sv = 'SCREEN REGRESSION: screen %d differs in MORE pixels (%d, was %d)' % (now[0], now[1], scr[1])
+            out.insert(1, sv)
+            if now is not None:
+                out.append(FR.describe(sd, ct + '.frames')[1][:2500])
         if len(out) == 2: out.append('no task context changed: the edit had no effect on the divergence')
         self.last_try = diff
         # from now on every tool (compare_call, call_site, align, effects, ...) reads THIS run's trace
@@ -1349,6 +1434,11 @@ TOOLS_SPEC = [
      'semaphores, task starts) marked <<, and whether the candidate ran each of them. The bug is usually in the '
      'waker that did not run, not in the waiting task.',
      {'context': 'string', 'stock_index': 'integer'}, ['context', 'stock_index']),
+    ('who_drew', 'For a SCREEN difference: who drew pixel (x, y) of screen N -- the last writes (CPU stores and '
+     'hardware stores: DMA, image processor fills/blits) to the pixel\'s framebuffer bytes (overlay layer brightness, '
+     'its alpha, background layer) before the screen was shown, in stock and candidate, with the function and call '
+     'index that wrote each. The case text gives the screen and a differing pixel.',
+     {'screen': 'integer', 'x': 'integer', 'y': 'integer'}, ['screen', 'x', 'y']),
     ('restore_rejected', 'Re-apply the edit an earlier attempt submitted (rejected by the judge) -- when the prior-attempts '
      'text shows it was more faithful to stock than the original, start from it and fix what it broke.',
      {'attempt': 'string'}, ['attempt']),
@@ -1590,6 +1680,12 @@ def case_text(case, s):
     the trace), so the lead is the EARLIEST divergence in the crashing context -- or in the first
     diverging task context -- and the crash is shown as its downstream symptom, not a second lead."""
     parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
+    if case.get('screen'):
+        parts.append('THE LEAD -- THE SCREEN DIFFERS from stock (screens are compared in the order they are shown; this '
+                     'is the first one that differs). A drawing bug changes PIXELS: the call sequences can match '
+                     'exactly while the candidate draws wrong. who_drew on a differing pixel names the code that wrote '
+                     'it in each build; follow that call (compare_call / call_site / compare_args) to the value that '
+                     'differs.\n' + case['screen'][:6000])
     cr = case.get('crash')
     tasks = list(case['contexts'])
     crash_ctx, tail = (None, '')
@@ -1608,7 +1704,7 @@ def case_text(case, s):
                for m in [re.search(rx, blk)] if m]
         if pts:
             idx, what = min(pts); lead = (ctx, idx)
-            parts.append('THE LEAD -- chase this: %s in context %s, at call #%d. It is the earliest point where '
+            parts.append(('CALL-LEVEL DIFFERENCE (secondary: the SCREEN above is the lead; this may be its cause or unrelated) -- ' if case.get('screen') else 'THE LEAD -- chase this: ') + '%s in context %s, at call #%d. It is the earliest point where '
                          'the candidate does something stock does not%s. Find why: which value differs, where '
                          'the candidate computes it, and what the stock code computes instead.\n%s'
                          % (what, ctx, idx,
@@ -1677,7 +1773,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'compare_args', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'who_drew', 'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'compare_args', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
@@ -1837,19 +1933,50 @@ def dirty_files():
     rc, out = sh(['git', 'status', '--porcelain', '--untracked-files=no', '--', 'cpu'])
     return set(l[3:] for l in out.splitlines() if l.strip())
 
+def screen_check(steps, sc):
+    """(first differing screen | None, its description, (screen, pixels) signature) of a scenario run vs stock"""
+    import frames as FR
+    sd, _ = stock_frames(steps)
+    j, text = FR.describe(sd, sc['frames'])
+    return j, text, screen_sig(sd, sc['frames'])
+
+def screen_sig(sd, cd):
+    """(first differing screen, differing pixels) -- what judge and try_fix compare; None when equal"""
+    import frames as FR
+    S, C = FR.load(sd), FR.load(cd)
+    j = FR.first_diff(S, C)
+    if j is None: return None
+    if j >= len(S) or j >= len(C): return (j, -1)
+    pa, pb = FR.rgb(sd, j), FR.rgb(cd, j)
+    return (j, FR.regions(pa, pb)[1] if pa and pb else -1)
+
 def new_case(state, steps):
-    sc = run_scenario(steps, os.path.join(WORK, 'scenario'))
-    if sc['passed']: return False
+    sc = run_scenario(steps, os.path.join(WORK, 'scenario'), frames=os.path.join(WORK, 'scenario_frames'))
+    sj, stext, ssig = screen_check(steps, sc)
+    if sc['passed'] and sj is None: return False
     k = sc['fail_step'] if sc['fail_step'] is not None else sc['reached'] + 1
-    log('case %d: scenario fails at step %d (%s)%s' % (state['n'], k, steps[k] if k < len(steps) else '?',
-                                                      ' after a [BADPC]' if sc['badpc'] else ''))
-    case = case_for_step(steps, k)
+    screen = None
+    if sj is not None:
+        sd, sic = stock_frames(steps)
+        ks = screen_step(steps, sj, sd, sic)
+        if sc['passed'] or ks <= k:
+            k = ks; screen = sj
+    log('case %d: scenario fails at step %d (%s)%s%s' % (state['n'], k, steps[k] if k < len(steps) else '?',
+                                                        ' after a [BADPC]' if sc['badpc'] else '',
+                                                        ' -- the SCREEN differs first (screen %d)' % screen if screen is not None else ''))
+    case = case_for_step(steps, k, frames=screen is not None)
     case.update(step=k, step_text=steps[k] if k < len(steps) else '?')
+    if screen is not None:
+        import frames as FR
+        j2, t2 = FR.describe(case['stock'] + '.frames', case['cand'] + '.frames')
+        case['screen'] = t2 if j2 is not None else stext
+        case['screen_sig'] = list(screen_sig(case['stock'] + '.frames', case['cand'] + '.frames') or ssig)
     case['contexts'] = [l.split(':')[0] for l in summary_lines(case['diff']) if l.startswith('t')][:4]
     case['crash'] = crash_of(sc['out']) or crash_of(case['run']['out'])
     mem = case_memory_load(case)
     if mem: log('case memory: %d earlier run(s) of this case -- their findings start the prior' % mem.count('\n=== run'))
-    state.update(case=case, sc=dict(reached=sc['reached'], fail_step=sc['fail_step'], passed=sc['passed']),
+    state.update(case=case, sc=dict(reached=sc['reached'], fail_step=sc['fail_step'], passed=sc['passed'],
+                                    screen=list(ssig) if ssig else None),
                  before_sig='\n'.join(summary_lines(case['diff'])), prior=mem, att=0, msgs=None, turn=0,
                  touched=[], submitted=None, phase='session')
     save(state)
@@ -1865,8 +1992,13 @@ def judge(state, steps, a):
         g_ok, g = gate()
         if not g_ok: verdict = 'boot regression gate failed: settled %s, share %.2f%%, badpc %s, diverging %s' % (g['settled'], g['stock_share'], g['badpc'], g['diverging'][:4])
         else:
-            sc2 = run_scenario(steps, os.path.join(WORK, 'scenario'))
+            sc2 = run_scenario(steps, os.path.join(WORK, 'scenario'), frames=os.path.join(WORK, 'scenario_frames'))
+            sig2 = screen_check(steps, sc2)[2]; sig = sc.get('screen')
             if sc2['reached'] < sc['reached']: verdict = 'scenario got worse: reached step %d, was %d' % (sc2['reached'], sc['reached'])
+            elif sig and sig2 and tuple(sig2) == tuple(sig): verdict = 'no effect: the screen differs exactly as before (screen %d, %d pixels)' % tuple(sig)
+            elif sig and sig2 and sig2[0] < sig[0]: verdict = 'screens got worse: screen %d now differs, was %d' % (sig2[0], sig[0])
+            elif sig and not (sig2 and sig2[0] == sig[0] and sig2[1] > sig[1]): pass      # the screen moved on or matches now
+            elif sig: verdict = 'screens got worse: screen %d differs in %d pixels, was %d' % (sig2[0], sig2[1], sig[1])
             elif sc2['reached'] == sc['reached'] and not sc2['passed']:
                 c2 = case_for_step(steps, k)
                 if '\n'.join(summary_lines(c2['diff'])) == state['before_sig']: verdict = 'no effect: the divergence is unchanged'
