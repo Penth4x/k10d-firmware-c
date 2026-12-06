@@ -391,19 +391,34 @@ def case_text(case, s):
                  'task context diverges. All summary lines:\n' + '\n'.join(summary_lines(case['diff'])))
     return '\n\n'.join(parts)
 
-def agent(case, prior, turns):
-    s = Session(case)
-    live('\n\n#################### CASE: scenario step %d (%s) ####################\n' % (case['step'], case['step_text']))
-    msgs = [{'role': 'system', 'content': guidance()},
-            {'role': 'user', 'content': case_text(case, s) +
-             ('\n\nEARLIER ATTEMPTS (rejected):\n' + prior if prior else '') +
-             '\n\nYou have %d turns. Follow the PROTOCOL.' % turns}]
-    for turn in range(turns):
-        left = turns - turn
+CKPT = None
+def save(state):
+    """checkpoint after every turn / phase: the harness can be killed and resumed (--resume)"""
+    tmp = CKPT + '.tmp'
+    json.dump(state, open(tmp, 'w'))
+    os.replace(tmp, CKPT)
+
+def agent(state, turns):
+    """run (or continue) the model session held in state['msgs']"""
+    case = state['case']; s = Session(case)
+    s.touched = set(state.get('touched', []))
+    if not state.get('msgs'):
+        live('\n\n#################### CASE: scenario step %d (%s), attempt %d ####################\n'
+             % (case['step'], case['step_text'], state['att']))
+        state['msgs'] = [{'role': 'system', 'content': guidance()},
+                         {'role': 'user', 'content': case_text(case, s) +
+                          ('\n\nEARLIER ATTEMPTS (rejected):\n' + state['prior'] if state['prior'] else '') +
+                          '\n\nYou have %d turns. Follow the PROTOCOL.' % turns}]
+        state['turn'] = 0
+    else:
+        live('\n\n#################### RESUMED at turn %d ####################\n' % state['turn'])
+    msgs = state['msgs']
+    while state['turn'] < turns and not state.get('submitted'):
+        turn = state['turn']; left = turns - turn
         if left == 8:
             msgs.append({'role': 'user', 'content': '8 turns left. Stop investigating: make your best-supported fix '
                          '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
-        elif left == 2 and not s.submitted:
+        elif left == 2:
             msgs.append({'role': 'user', 'content': 'Last turns: call submit now.'})
         m = None
         while m is None:
@@ -420,7 +435,7 @@ def agent(case, prior, turns):
         msgs.append({k: m[k] for k in ('role', 'content', 'tool_calls') if m.get(k) is not None})
         tcs = m.get('tool_calls') or []
         if not tcs:
-            msgs.append({'role': 'user', 'content': 'Use the tools; call submit when you have a fix.'}); continue
+            msgs.append({'role': 'user', 'content': 'Use the tools; call submit when you have a fix.'})
         for tc in tcs:
             name = tc['function']['name']; args = {}
             try:
@@ -431,8 +446,10 @@ def agent(case, prior, turns):
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
             live('\n--- tool %s %s ---\n%s\n' % (name, json.dumps(args)[:400], str(res)[:6000]))
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:16000]})
-        if s.submitted: break
+        state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['submitted'] = s.submitted
+        save(state)
     json.dump(msgs, open(os.path.join(WORK, 'session_%d.json' % int(time.time())), 'w'), indent=1)
+    s.submitted = state.get('submitted')
     return s
 
 def revert(paths):
@@ -440,59 +457,104 @@ def revert(paths):
         sh(['git', 'checkout', '--'] + sorted(paths))
         sh(['git', 'checkout', '--', 'cpu/include'])
 
+def dirty_files():
+    rc, out = sh(['git', 'status', '--porcelain', '--untracked-files=no', '--', 'cpu'])
+    return set(l[3:] for l in out.splitlines() if l.strip())
+
+def new_case(state, steps):
+    sc = run_scenario(steps, os.path.join(WORK, 'scenario'))
+    if sc['passed']: return False
+    k = sc['fail_step'] if sc['fail_step'] is not None else sc['reached'] + 1
+    log('case %d: scenario fails at step %d (%s)%s' % (state['n'], k, steps[k] if k < len(steps) else '?',
+                                                      ' after a [BADPC]' if sc['badpc'] else ''))
+    case = case_for_step(steps, k)
+    case.update(step=k, step_text=steps[k] if k < len(steps) else '?')
+    case['contexts'] = [l.split(':')[0] for l in summary_lines(case['diff']) if l.startswith('t')][:4]
+    case['crash'] = crash_of(sc['out']) or crash_of(case['run']['out'])
+    state.update(case=case, sc=dict(reached=sc['reached'], fail_step=sc['fail_step'], passed=sc['passed']),
+                 before_sig='\n'.join(summary_lines(case['diff'])), prior='', att=0, msgs=None, turn=0,
+                 touched=[], submitted=None, phase='session')
+    save(state)
+    return True
+
+def judge(state, steps, a):
+    """rebuild + gate + scenario; accept (commit) or revert. Returns True when accepted."""
+    s_sub = state['submitted']; touched = state['touched']; k = state['case']['step']; sc = state['sc']
+    ok, errs, tail = build()
+    verdict = None
+    if not ok: verdict = 'build failed: %s' % errs[:5]
+    else:
+        g_ok, g = gate()
+        if not g_ok: verdict = 'boot regression gate failed: share %.2f%%, badpc %s, diverging %s' % (g['stock_share'], g['badpc'], g['diverging'][:4])
+        else:
+            sc2 = run_scenario(steps, os.path.join(WORK, 'scenario'))
+            if sc2['reached'] < sc['reached']: verdict = 'scenario got worse: reached step %d, was %d' % (sc2['reached'], sc['reached'])
+            elif sc2['reached'] == sc['reached'] and not sc2['passed']:
+                c2 = case_for_step(steps, k)
+                if '\n'.join(summary_lines(c2['diff'])) == state['before_sig']: verdict = 'no effect: the divergence is unchanged'
+    if verdict:
+        log('  REJECTED:', verdict); revert(touched)
+        state['prior'] += '\n- attempt %d (%s: %s) rejected: %s' % (state['att'], s_sub['class_id'], s_sub['summary'][:300], verdict)
+        build()
+        return False
+    log('  ACCEPTED:', s_sub['class_id'], s_sub['summary'][:200])
+    if a.commit and touched:
+        msg = '%s\n\n%s\n\nStock evidence:\n%s\n\nFound by divergence_harness: scenario step %d (%s).' % (
+            s_sub['summary'].split('\n')[0][:72], s_sub['summary'], s_sub['evidence'], k, state['case']['step_text'])
+        sh(['git', 'add'] + sorted(touched) + ['cpu/include']); sh(['git', 'commit', '-q', '-m', msg])
+    return True
+
 def main():
+    global CKPT
     ap = argparse.ArgumentParser()
     ap.add_argument('--cases', type=int, default=3); ap.add_argument('--attempts', type=int, default=3)
     ap.add_argument('--turns', type=int, default=40); ap.add_argument('--commit', action='store_true')
+    ap.add_argument('--resume', action='store_true', help='continue the checkpointed session (edits kept)')
     ap.add_argument('--scenario', default=os.path.join(HERE, 'scenarios', 'first_boot.txt'))
     a = ap.parse_args()
     os.makedirs(WORK, exist_ok=True)
-    rc, dirty = sh(['git', 'status', '--porcelain', '--untracked-files=no', '--', 'cpu'])
-    if dirty.strip(): sys.exit('cpu/ has uncommitted changes; commit or stash them first:\n' + dirty)
+    CKPT = os.path.join(WORK, 'checkpoint.json')
     steps = scenario_steps(a.scenario)
-    ok, errs, _ = build()
-    if not ok: sys.exit('build fails before the harness starts: %s' % errs[:5])
-    g_ok, g = gate()
-    if not g_ok: sys.exit('the boot regression gate fails before the harness starts: %s' % {k: v for k, v in g.items() if k != 'diff'})
-    for n in range(a.cases):
-        sc = run_scenario(steps, os.path.join(WORK, 'scenario'))
-        if sc['passed']: log('scenario PASSES:', a.scenario); return
-        k = sc['fail_step'] if sc['fail_step'] is not None else sc['reached'] + 1
-        log('case %d: scenario fails at step %d (%s)%s' % (n, k, steps[k] if k < len(steps) else '?', ' after a [BADPC]' if sc['badpc'] else ''))
-        case = case_for_step(steps, k)
-        case.update(step=k, step_text=steps[k] if k < len(steps) else '?')
-        case['contexts'] = [l.split(':')[0] for l in summary_lines(case['diff']) if l.startswith('t')][:4]
-        case['crash'] = crash_of(sc['out']) or crash_of(case['run']['out'])
-        before_sig = '\n'.join(summary_lines(case['diff']))
-        prior = ''
-        for att in range(a.attempts):
-            s = agent(case, prior, a.turns)
+    ck = json.load(open(CKPT)) if os.path.exists(CKPT) else None
+    dirty = dirty_files()
+    if a.resume:
+        if not ck: sys.exit('--resume: no checkpoint at %s' % CKPT)
+        if not dirty <= set(ck.get('touched', [])) | {'cpu/include/funcs.h'}:
+            sys.exit('--resume: cpu/ has changes the checkpoint does not account for: %s' % sorted(dirty))
+        state = ck
+        log('RESUMING case %d attempt %d, phase %s, turn %d' % (state['n'], state['att'], state['phase'], state.get('turn', 0)))
+    else:
+        if ck and dirty and dirty <= set(ck.get('touched', [])) | {'cpu/include/funcs.h'}:
+            log('reverting the edits of an interrupted session (checkpoint): %s' % sorted(dirty))
+            revert(ck.get('touched', [])); dirty = dirty_files()
+        if dirty: sys.exit('cpu/ has uncommitted changes; commit or stash them first:\n' + '\n'.join(sorted(dirty)))
+        ok, errs, _ = build()
+        if not ok: sys.exit('build fails before the harness starts: %s' % errs[:5])
+        g_ok, g = gate()
+        if not g_ok: sys.exit('the boot regression gate fails before the harness starts: %s' % {k: v for k, v in g.items() if k != 'diff'})
+        state = dict(n=0, phase='new_case')
+    while state['n'] < a.cases:
+        if state['phase'] == 'new_case':
+            if not new_case(state, steps):
+                log('scenario PASSES:', a.scenario); os.remove(CKPT); return
+        if state['phase'] == 'session':
+            s = agent(state, a.turns)
             if not s.submitted:
-                revert(s.touched); prior += '\n- attempt %d: no submit' % att; continue
-            ok, errs, tail = build()
-            verdict = None
-            if not ok: verdict = 'build failed: %s' % errs[:5]
+                revert(state['touched'])
+                state['prior'] += '\n- attempt %d: no submit' % state['att']
+                state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None)
             else:
-                g_ok, g = gate()
-                if not g_ok: verdict = 'boot regression gate failed: share %.2f%%, badpc %s, diverging %s' % (g['stock_share'], g['badpc'], g['diverging'][:4])
-                else:
-                    sc2 = run_scenario(steps, os.path.join(WORK, 'scenario'))
-                    if sc2['reached'] < sc['reached']: verdict = 'scenario got worse: reached step %d, was %d' % (sc2['reached'], sc['reached'])
-                    elif sc2['reached'] == sc['reached'] and not sc2['passed']:
-                        c2 = case_for_step(steps, k)
-                        if '\n'.join(summary_lines(c2['diff'])) == before_sig: verdict = 'no effect: the divergence is unchanged'
-            if verdict:
-                log('  REJECTED:', verdict); revert(s.touched)
-                prior += '\n- attempt %d (%s: %s) rejected: %s' % (att, s.submitted['class_id'], s.submitted['summary'][:300], verdict)
-                ok, _, _ = build(); continue
-            log('  ACCEPTED:', s.submitted['class_id'], s.submitted['summary'][:200])
-            if a.commit and s.touched:
-                msg = '%s\n\n%s\n\nStock evidence:\n%s\n\nFound by divergence_harness: scenario step %d (%s).' % (
-                    s.submitted['summary'].split('\n')[0][:72], s.submitted['summary'], s.submitted['evidence'], k, case['step_text'])
-                sh(['git', 'add'] + sorted(s.touched) + ['cpu/include']); sh(['git', 'commit', '-q', '-m', msg])
-            break
-        else:
-            log('case %d: no accepted fix after %d attempts' % (n, a.attempts)); return
+                state['phase'] = 'judging'
+            save(state)
+        if state['phase'] == 'judging':
+            if judge(state, steps, a):
+                state.update(n=state['n'] + 1, phase='new_case'); save(state); continue
+            state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None, phase='session')
+            save(state)
+        if state['phase'] == 'session' and state['att'] >= a.attempts:
+            log('case %d: no accepted fix after %d attempts' % (state['n'], a.attempts))
+            os.remove(CKPT); return
+    if os.path.exists(CKPT): os.remove(CKPT)
 
 if __name__ == '__main__':
     main()

@@ -173,7 +173,13 @@ python3 scripts/divergence_harness.py [--cases N] [--attempts K] [--turns T] [--
    every edit is reverted and the verdict goes back to the model for the next attempt.
 4. Accepted fixes are committed only with `--commit` (repo's configured author, the model's summary and
    stock evidence in the message). The `cpu/` tree must be clean when the harness starts. Logs and
-   session transcripts: `cpu/out/harness/`.
+   session transcripts: `cpu/out/harness/` — `harness.log` (driver + tool calls), `live.log` (the model's
+   reasoning and tool results as they stream; `tail -f` it), `session_*.json` (full transcripts).
+5. **Interruptions.** The state (case, attempt, rejection notes, every message, touched files, a
+   submission) is checkpointed to `cpu/out/harness/checkpoint.json` after every turn. `--resume`
+   continues the same session with its edits in place; a plain start reverts an interrupted session's
+   edits (only files the checkpoint lists) and begins fresh. Model-server restarts are waited out
+   without losing a turn.
 
 When the model keeps meeting the same class, write a fixer for it and add it to the harness's `FIXERS`.
 
