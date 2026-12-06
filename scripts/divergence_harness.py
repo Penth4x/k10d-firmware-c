@@ -227,7 +227,8 @@ def src_path(fn):
 def stock_va(fn):
     p = src_path(fn)
     if not p: return None
-    m = re.search(r'@k10d \S+ @ 0x([0-9a-f]+)', open(p, errors='replace').read())
+    with open(p, errors='replace') as fh:
+        m = re.search(r'@k10d \S+ @ 0x([0-9a-f]+)', fh.read())
     return int(m.group(1), 16) if m else None
 
 class _CenteredMatcher(difflib.SequenceMatcher):
@@ -1312,13 +1313,22 @@ class Session:
             return 'edited. ' + self.t_compile(function) + ' (call check failed: %s)' % e
 
     _RANGES = None
+    _VA_RANGES = None
     def _stock_extent(self, name):
         if Session._RANGES is None:
             Session._RANGES = {}
-            for line in open(os.path.join(HERE, 'data', 'stock_functions.tsv')):
-                if line.startswith('#'): continue
-                f = line.rstrip('\n').split('\t')
-                if len(f) >= 4: Session._RANGES.setdefault(f[3], []).append((int(f[1], 16), int(f[2], 16)))
+            Session._VA_RANGES = {}
+            with open(os.path.join(HERE, 'data', 'stock_functions.tsv')) as fh:
+                for line in fh:
+                    if line.startswith('#'): continue
+                    f = line.rstrip('\n').split('\t')
+                    if len(f) >= 4:
+                        rng = (int(f[1], 16), int(f[2], 16))
+                        Session._RANGES.setdefault(f[3], []).append(rng)
+                        Session._VA_RANGES.setdefault(int(f[0], 16), []).append(rng)
+        va = stock_va(name)
+        if va is not None and va in Session._VA_RANGES:
+            return Session._VA_RANGES[va]
         return Session._RANGES.get(name)
 
     def t_check_compiled(self, function):

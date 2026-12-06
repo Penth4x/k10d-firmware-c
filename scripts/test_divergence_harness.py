@@ -403,5 +403,24 @@ class TestCompactNotes(unittest.TestCase):
         self.assertNotIn('note 000:', v[-1]['content'])
 
 
+class TestStockExtentByVA(unittest.TestCase):
+    def test_renamed_and_disambiguated_functions_resolve_exact_va_extent(self):
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        # mode_ctrl_on_status_h has TWO distinct functions in stock_functions.tsv (0x10432030 and 0x104329b0);
+        # VA lookup must return ONLY the exact function's extent, not the other duplicate-named function.
+        ext1 = s._stock_extent('mode_ctrl_on_status_h_104329b0')
+        ext2 = s._stock_extent('mode_ctrl_on_status_h_10432030')
+        ext3 = s._stock_extent('eventflag_wai_flg')
+        self.assertEqual(ext1, [(0x104329b0, 0x10432a9b)])
+        self.assertEqual(ext2, [(0x10432030, 0x10432045)])
+        self.assertEqual(ext3, [(0x10459708, 0x10459759)])
+
+    def test_name_fallback_when_no_source_va(self):
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        with mock.patch.object(dh, 'stock_va', return_value=None):
+            ext = s._stock_extent('wai_flg_obj')
+        self.assertEqual(ext, [(0x10459708, 0x10459759)])
+
+
 if __name__ == '__main__':
     unittest.main()
