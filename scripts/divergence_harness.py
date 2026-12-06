@@ -443,6 +443,84 @@ class Session:
         return getattr(self, key)
 
     @staticmethod
+    def _gloss(lines):
+        """append a C-style reading of every FR instruction, destination FIRST. FR writes the destination LAST
+        (`mov r11,r5` sets r5; `addn r14,r11` sets r11) and `cmp rA,rB` compares rB with rA -- the model kept
+        tripping on both. Conditional branches are read through the last cmp."""
+        sr = lambda r: {'sr1': 'rp', 'sr0': 'tbr', 'sr2': 'ssp', 'sr3': 'usp'}.get(r, r)
+        COND = {'beq': '==', 'bne': '!=', 'blt': '<', 'bge': '>=', 'ble': '<=', 'bgt': '>', 'bc': '<u', 'bnc': '>=u',
+                'bls': '<=u', 'bhi': '>u', 'bn': '<0', 'bp': '>=0', 'bv': 'overflow', 'bnv': 'no overflow'}
+        SZ = {'ld': 'u32', 'lduh': 'u16', 'ldub': 'u8', 'st': 'u32', 'sth': 'u16', 'stb': 'u8'}
+        def mem(a):
+            a = a.strip()
+            m = re.fullmatch(r'@\(r13,(r\d+)\)', a)
+            if m: return '(r13 + %s)' % m.group(1)
+            m = re.fullmatch(r'@\((r1[45]),(-?\d+)\)', a)
+            if m: return '(%s %s %d)' % (m.group(1), '-' if int(m.group(2)) < 0 else '+', abs(int(m.group(2))))
+            m = re.fullmatch(r'@(r\d+)', a)
+            if m: return m.group(1)
+            return None
+        last_cmp = None; out = []; prev_delay = None
+        for l in lines:
+            m = re.match(r'(.*?[0-9a-f]{8}:\s*)(\S+)\s*([^;]*?)\s*(;.*)?$', l)
+            if not m: out.append(l); prev_delay = None; continue
+            op, args = m.group(2), m.group(3).strip()
+            ops = [x.strip() for x in re.split(r',(?![^(]*\))', args)] if args else []
+            base = op.split(':')[0]; dly = op.endswith(':d') or op.startswith('call:d')
+            g = None
+            try:
+                if base in ('ld', 'lduh', 'ldub') and len(ops) == 2:
+                    if ops[0] == '@r15+': g = '%s = pop' % sr(ops[1])
+                    else:
+                        a = mem(ops[0]); g = a and '%s = *(%s *)%s' % (ops[1], SZ[base], a)
+                elif base in ('st', 'sth', 'stb') and len(ops) == 2:
+                    if ops[1] == '@-r15': g = 'push %s' % sr(ops[0])
+                    else:
+                        a = mem(ops[1]); g = a and '*(%s *)%s = %s' % (SZ[base], a, sr(ops[0]))
+                elif base == 'mov' and len(ops) == 2: g = '%s = %s' % (sr(ops[1]), sr(ops[0]))
+                elif base == 'ldi' and len(ops) == 2:
+                    k = ops[0].lstrip('#').split()[0]
+                    g = '%s = %s%s' % (ops[1], k, ' (8-bit, zero-extended)' if op == 'ldi:8' else '')
+                elif base in ('add', 'addn', 'add2', 'addn2') and len(ops) == 2: g = '%s += %s' % (ops[1], ops[0].lstrip('#'))
+                elif base in ('sub', 'subn') and len(ops) == 2: g = '%s -= %s' % (ops[1], ops[0])
+                elif base in ('and', 'or', 'eor') and len(ops) == 2:
+                    g = '%s %s= %s' % (ops[1], {'and': '&', 'or': '|', 'eor': '^'}[base], ops[0])
+                elif base in ('lsl', 'lsr', 'asr') and len(ops) == 2:
+                    g = '%s %s= %s' % (ops[1], {'lsl': '<<', 'lsr': '>>', 'asr': '>>'}[base], ops[0].lstrip('#')) + (' (arith)' if base == 'asr' else '')
+                elif base in ('extsb', 'extsh', 'extub', 'extuh') and ops:
+                    g = '%s = (%s)%s' % (ops[0], {'extsb': 's8', 'extsh': 's16', 'extub': 'u8', 'extuh': 'u16'}[base], ops[0])
+                elif base == 'cmp' and len(ops) == 2:
+                    last_cmp = (ops[1], ops[0].lstrip('#')); g = 'compare %s with %s' % last_cmp
+                elif base in COND:
+                    tgt = (ops[0] if ops else op.split(':', 1)[-1]).replace('d ', '').strip()
+                    c = COND[base]
+                    cond = ('%s %s %s' % (last_cmp[0], c, last_cmp[1]) if last_cmp and c not in ('<0', '>=0', 'overflow', 'no overflow')
+                            else '(flags %s)' % c)
+                    g = 'if (%s) goto %s%s' % (cond, tgt, ' -- after the next instruction (delay slot) runs' if dly else '')
+                elif base == 'bra': g = 'goto %s%s' % (ops[0] if ops else '', ' after the delay slot' if dly else '')
+                elif base == 'jmp': g = 'goto %s%s' % (ops[0].lstrip('@') if ops else '', ' after the delay slot' if dly else '')
+                elif base == 'call':
+                    g = 'call %s%s' % (ops[0].lstrip('@') if ops else '', ' -- the NEXT instruction (delay slot) runs first' if dly else '')
+                elif base == 'ret': g = 'return%s' % (' after the delay slot' if dly else '')
+                elif base == 'reti': g = 'return from interrupt / resume task'
+                elif base == 'int': g = 'syscall trap %s (service in r12)' % (ops[0] if ops else '')
+                elif base == 'enter' and ops: g = 'frame: push r14; r14 = sp; sp -= %s' % ops[0].lstrip('#')
+                elif base == 'leave': g = 'frame: sp = r14; pop r14'
+                elif base in ('stm0', 'stm1'): g = 'push registers %s' % args
+                elif base in ('ldm0', 'ldm1'): g = 'pop registers %s' % args
+                elif base == 'addsp' and ops: g = 'sp += %s' % ops[0].lstrip('#')
+                elif base in ('mul', 'mulu', 'mulh', 'muluh') and len(ops) == 2: g = 'mdl = %s * %s' % (ops[1], ops[0])
+            except Exception:
+                g = None
+            if op.startswith(('b', 'call', 'jmp', 'ret')) and not op.startswith('bandl'):
+                last_cmp = None if not base in COND else last_cmp
+            if prev_delay and g:
+                g = '[delay slot of the %s above: runs BEFORE it] %s' % (prev_delay, g)
+            out.append(l + ('      => ' + g if g else ''))
+            prev_delay = (base if base in ('call', 'jmp', 'ret', 'bra') else 'branch') if dly else None
+        return out
+
+    @staticmethod
     def _consts(lines):
         """annotate what straight-line constant setup computes, so nobody does it in their head:
         `ldi:8 #0xd8,r11; extsb r11` -> r11 = -0x28 ; `ldi:8 #0x4,r13; ld @(r13,r0),r12` -> @(r0+0x4)"""
@@ -486,7 +564,7 @@ class Session:
                 hit = tg.get(a + (4 if ins.startswith('call:d') else 2))
                 if hit: l += '      ; -> ' + ', '.join('%s (%dx)' % kv for kv in hit.most_common(3)) + ' (traced)'
             lines.append(('>> ' if mark is not None and a == mark else '   ') + l.strip())
-        return self._consts(lines)
+        return self._gloss(self._consts(lines))
 
     def _traced_values(self, side, context, e, lines, idx):
         """the loads/stores just before a call, paired backwards with the trace's memory records:
@@ -959,6 +1037,10 @@ def guidance():
         "its own (smaller frame, short spills packed next to words), so any access that runs past a local's end -- "
         "`*(uint32_t *)((int)&uStack_2c + i)`, `(int)auStack_18 + 4` on a 4-byte array, a copy loop over 'adjacent' "
         "locals -- lands on a DIFFERENT neighbour than in stock and clobbers it.\n"
+        "- Every disassembly line ends with `=> <C reading>`, destination first (FR writes the destination LAST: "
+        "`mov r11,r5` sets r5; `cmp rA,rB` compares rB with rA), conditional branches read through the last cmp, "
+        "delay-slot lines marked as running BEFORE the call/branch above them. Read the => column; do not re-derive "
+        "FR operand order.\n"
         "- FR: `@(r14,disp)` is a byte displacement from the frame pointer r14; `@(r13,rX)` addresses r13+rX. "
         "`ldi:8 #0xd8,rX; extsb rX` is -0x28 (the listings compute these for you). `call:d`/`bra:d`/`ret:d` run the "
         "next instruction (delay slot) before transferring. r8-r11 are callee-saved; r4-r7 are arguments; a value "
