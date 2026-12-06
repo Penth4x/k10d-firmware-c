@@ -192,6 +192,29 @@ class TestTryFixSubmitGate(unittest.TestCase):
         s.t_compile = lambda fn: 'compiles'
         self.assertTrue(self._submit(s).startswith('submitted;'))
 
+    def test_hand_reverted_edit_back_to_head_is_refused(self):
+        import subprocess
+        git = lambda *args: subprocess.run(['git', *args], cwd=self.root, check=True, capture_output=True)
+        git('init')
+        git('config', 'user.name', 'Test')
+        git('config', 'user.email', 'test@example.com')
+        git('add', self.rel)
+        git('commit', '-m', 'init')
+
+        # Edit, get blocked by unchanged try_fix, then hand-revert back to HEAD
+        with open(self.fpath, 'w') as fh:
+            fh.write('int foo(void) { return 2; }\n')
+        case = {'stock': 's.etr', 'cand': 'c.etr', 'script': [], 'diff': '', 'screen_sig': [4, 19126], 'contexts': [], 'crash': None}
+        s, _ = self._run_try(case, screen_now=(4, 19126))
+        self.assertTrue(self._submit(s).startswith('NOT SUBMITTED:'))
+
+        with open(self.fpath, 'w') as fh:
+            fh.write('int foo(void) { return 1; }\n')
+        res = self._submit(s)
+        self.assertTrue(res.startswith('NOT SUBMITTED:'))
+        self.assertIn('reverted back to HEAD', res)
+        self.assertIsNone(s.submitted)
+
 
 class TestCandidateAsmFreshness(unittest.TestCase):
     def setUp(self):

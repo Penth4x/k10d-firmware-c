@@ -278,6 +278,15 @@ class Session:
             h.update(b'\0')
         return h.hexdigest()
 
+    def _has_net_diff(self):
+        """True if at least one touched file currently differs from git HEAD"""
+        if not self.touched:
+            return False
+        rc, out = sh(['git', 'diff', 'HEAD', '--', *sorted(self.touched)], cwd=ROOT)
+        if rc != 0:
+            return True
+        return bool(out.strip())
+
     def _try_fix_blocks_submit(self):
         """return a refusal reason if current edits match a try_fix that showed no effect, regression, or crash"""
         info = self.last_try_info
@@ -1612,9 +1621,10 @@ class Session:
         return 'funcs.h: %s  ->  %s\n%s' % (hits[0].strip(), proto, self.t_compile(name) if src_path(name) else '')
 
     def t_submit(self, class_id, summary, evidence):
-        if not self.touched:
-            return ('NOT SUBMITTED: you have not changed anything -- the judge would rebuild the same candidate and '
-                    'reject it. Make your best fix (edit_source / write_source), try_fix it, then submit.')
+        if not self.touched or not self._has_net_diff():
+            return ('NOT SUBMITTED: you have not changed anything (or reverted back to HEAD) -- the judge would '
+                    'rebuild the same candidate and reject it. Make your best fix (edit_source / write_source), '
+                    'try_fix it, then submit.')
         blocked = self._try_fix_blocks_submit()
         if blocked:
             return ('NOT SUBMITTED: your last try_fix on these exact edits showed no improvement (%s) and '
