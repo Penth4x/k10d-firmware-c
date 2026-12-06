@@ -455,8 +455,8 @@ class Session:
             a = a.strip()
             m = re.fullmatch(r'@\(r13,(r\d+)\)', a)
             if m: return '(r13 + %s)' % m.group(1)
-            m = re.fullmatch(r'@\((r1[45]),(-?\d+)\)', a)
-            if m: return '(%s %s %d)' % (m.group(1), '-' if int(m.group(2)) < 0 else '+', abs(int(m.group(2))))
+            m = re.fullmatch(r'@\((r1[45]),(-?(?:0x[0-9a-f]+|\d+))\)', a)
+            if m: return '(%s %s 0x%x)' % (m.group(1), '-' if int(m.group(2), 0) < 0 else '+', abs(int(m.group(2), 0)))
             m = re.fullmatch(r'@(r\d+)', a)
             if m: return m.group(1)
             return None
@@ -563,7 +563,7 @@ class Session:
             if re.match(r'call(:d)?\s+@r\d+', ins):
                 hit = tg.get(a + (4 if ins.startswith('call:d') else 2))
                 if hit: l += '      ; -> ' + ', '.join('%s (%dx)' % kv for kv in hit.most_common(3)) + ' (traced)'
-            lines.append(('>> ' if mark is not None and a == mark else '   ') + l.strip())
+            lines.append(('>> ' if mark is not None and a == mark else '   ') + hexify(l.strip()))
         return self._gloss(self._consts(lines))
 
     def _traced_values(self, side, context, e, lines, idx):
@@ -738,7 +738,7 @@ class Session:
         if not os.path.exists(p): return 'no fcc output for %s' % function
         code = [l for l in open(p, errors='replace').read().splitlines()
                 if not re.match(r'\s*\.(GLOBAL|IMPORT|PROGRAM|LIBRARY|SECTION|ALIGN|DEBUG|FILE|LINE)\b', l)]
-        return '\n'.join(code)[:6000]
+        return ('(all numbers hex; FP = r14, SP = r15)\n' + '\n'.join(hexify(l) for l in code))[:6000]
 
     def t_find(self, pattern):
         rc, out = sh(['grep', '-rnE', pattern, 'cpu/src', 'cpu/gen', 'cpu/include', '--include=*.c', '--include=*.asm', '--include=*.h'])
@@ -909,10 +909,10 @@ class Session:
         if not fn: return lines
         pushed, locs = fn; out = []
         for l in lines:
-            m = re.search(r'@\(r14,(-?\d+)\)', l)
-            if m and int(m.group(1)) < 0:
-                k = pushed + 4 - int(m.group(1))
-                hit = next(('%s+%d' % (nm, off - k) if off != k else nm for off, sz, nm in locs if off >= k > off - sz), None)
+            m = re.search(r'@\(r14,(-?(?:0x[0-9a-f]+|\d+))\)', l)
+            if m and int(m.group(1), 0) < 0:
+                k = pushed + 4 - int(m.group(1), 0)
+                hit = next(('%s+0x%x' % (nm, off - k) if off != k else nm for off, sz, nm in locs if off >= k > off - sz), None)
                 l += '      ; [frame name 0x%x = %s]' % (k, hit or 'no C local there')
             out.append(l)
         return out
@@ -1109,6 +1109,9 @@ def guidance():
         "its own (smaller frame, short spills packed next to words), so any access that runs past a local's end -- "
         "`*(uint32_t *)((int)&uStack_2c + i)`, `(int)auStack_18 + 4` on a 4-byte array, a copy loop over 'adjacent' "
         "locals -- lands on a DIFFERENT neighbour than in stock and clobbers it.\n"
+        "- ALL numbers in tool output are HEX (displacements, immediates, frame names, offsets, addresses) -- "
+        "stock listings, fcc assembly and annotations alike. The C source is the only place with decimal "
+        "literals; never mix the two without converting.\n"
         "- Every disassembly line ends with `=> <C reading>`, destination first (FR writes the destination LAST: "
         "`mov r11,r5` sets r5; `cmp rA,rB` compares rB with rA), conditional branches read through the last cmp, "
         "delay-slot lines marked as running BEFORE the call/branch above them. Read the => column; do not re-derive "
@@ -1528,6 +1531,16 @@ def check_reasoning_budget():
         log('llama-server on :%s: reasoning budget %s' % (port, 'unlimited' if rb < 0 else rb))
         return
     log('WARNING: no local llama-server on :%s found; cannot check its reasoning budget' % port)
+
+def hexify(line):
+    """ONE number base in everything the model reads: frdis prints frame displacements in decimal
+    (@(r14,-24)) and fcc assembly is decimal throughout (@(FP,-2), LDI #16, ENTER #92), while addresses,
+    frame names and ldi immediates are hex -- the model kept converting (and mis-converting). Decimal
+    displacements and immediates become hex; hex stays."""
+    h = lambda v: ('-0x%x' % -v) if v < 0 else ('0x%x' % v)
+    line = re.sub(r'@\(\s*(r1[345]|FP|SP|R1[345])\s*,\s*(-?\d+)\s*\)', lambda m: '@(%s,%s)' % (m.group(1), h(int(m.group(2)))), line)
+    line = re.sub(r'#(-?\d+)(?![\dxXa-fA-F])', lambda m: '#' + h(int(m.group(1))), line)
+    return line
 
 SELF = os.path.abspath(__file__)
 SELF_MTIME = os.path.getmtime(SELF)
