@@ -30,7 +30,9 @@ import os, re, sys, subprocess, sqlite3, glob, difflib, argparse
 
 ROOT    = "/home/memorai/k10d-firmware-c"
 FRDIS   = os.path.join(ROOT, "scripts", "frdis.py")
-OBJ     = os.path.join(ROOT, "cpu", "out", "obj")
+# ASMDIFF_OBJ: where the recompiled .asm lives (default: the build's objects). The divergence harness
+# points it at a freshly compiled, not-yet-linked edit to check it before relinking.
+OBJ     = os.environ.get("ASMDIFF_OBJ") or os.path.join(ROOT, "cpu", "out", "obj")
 CATALOG = "/home/memorai/k10d-re/harness2/catalog.sqlite"
 
 # ---- function table: name <-> origVA, and the source .c path --------------------------------------

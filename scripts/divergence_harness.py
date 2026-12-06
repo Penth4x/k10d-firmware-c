@@ -847,7 +847,15 @@ class Session:
             for k in range(max(i2 - i1, j2 - j1)):
                 a = stock[i1 + k] if i1 + k < i2 else '-'; b = cand[j1 + k] if j1 + k < j2 else '-'
                 rows.append('%s %-44s | %s' % ('  ' if op == 'equal' else '!=', a, b))
-        return 'compiles.\n' + '\n'.join(rows)[:5000]
+        # the instruction-level check: asmdiff on the freshly compiled (unlinked) object vs stock
+        chk = os.path.join(WORK, 'check_obj'); os.makedirs(chk, exist_ok=True)
+        open(os.path.join(chk, function + '.asm'), 'w').write(asm)
+        r_ = subprocess.run(['python3', os.path.join(HERE, 'asmdiff.py'), function, '-v'], capture_output=True, text=True,
+                            env=dict(ENV, ASMDIFF_OBJ=chk), cwd=ROOT, timeout=300)
+        ad = (r_.stdout + r_.stderr).strip()
+        return ('compiles.\n' + '\n'.join(rows)[:2500] +
+                '\n\nINSTRUCTION-LEVEL (asmdiff: your compiled object vs stock; registers abstracted, fcc spills '
+                'stripped; flags = width / arity / control-flow divergences):\n' + ad[:4500])
 
     def t_compile(self, function):
         p = src_path(function)
