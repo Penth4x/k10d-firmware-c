@@ -81,28 +81,18 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
       sVar1 = *(short *)(iVar4 + 0x10);
       uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0));
       (*(code *)0x1045bc90/*ROM*/)(auStack_18,&param_1->field_0x10,uVar2);
-      iVar5 = 8;
-      do {
-        iVar7 = iVar5 + -4;
-        *(uint32_t *)((int)&uStack_2c + iVar5) = *(uint32_t *)(auStack_18 + iVar7);
-        iVar5 = iVar7;
-      } while (iVar7 != 0);
-      iVar5 = 8;
-      do {
-        iVar7 = iVar5 + -4;
-        *(uint32_t *)((int)&uStack_34 + iVar5) = *(uint32_t *)((int)&uStack_2c + iVar5);
-        iVar5 = iVar7;
-      } while (iVar7 != 0);
-      (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar6,auStack_30);
+      *(uint32_t *)auStack_20 = *(uint32_t *)auStack_28;
+      auStack_20[1] = uStack_2c;
+      (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar6,auStack_30,uVar2);
       free_heap_block_if_flagged_1045bc54(auStack_30,2);
       free_heap_block_if_flagged_1045bc54(auStack_28,2);
       free_heap_block_if_flagged_1045bc54(&auStack_20[0],2);
-      (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[27].fn)
-                (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[27].adj + iVar6,param_1->field_0x30);
-      (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[28].fn)
-                (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[28].adj + iVar6,param_2);
-      (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[5].fn)
-                (auStack_38,((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[5].adj + iVar6);
+      (((vtbl_entry*)(iVar4))[27].fn)
+                (((vtbl_entry*)(iVar4))[27].adj + iVar6,param_1->field_0x30);
+      (((vtbl_entry*)(iVar4))[28].fn)
+                (((vtbl_entry*)(iVar4))[28].adj + iVar6,param_2);
+      (((vtbl_entry*)(iVar4))[5].fn)
+                (auStack_38,((vtbl_entry*)(iVar4))[5].adj + iVar6);
       iVar5 = 8;
       do {
         iVar4 = iVar5 + -4;
