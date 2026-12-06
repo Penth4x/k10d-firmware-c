@@ -1,17 +1,12 @@
-/* @k10d configure_timer_event_handler @ 0x103b7b72
- * name: model (proposed by the local model from the decompile, confidence 0.85)
+/* @k10d show_status_message @ 0x103b7b72
+ * name: traced (first_boot: its one call, param_2 = 3, shows "No card in the camera")
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * purpose:
- *   Initializes a timer object with a timeout value and dispatches a virtual call to set
- *   its state based on the input parameter.
- * summary:
- *   The function calls two initialization helpers, then sets a timeout field (param_1[0xd])
- *   to 15000 or 60000 depending on the input. It retrieves a timer object via
- *   menu_item_register and invokes a virtual method (slot 3) to configure it. A switch
- *   statement on param_2 handles specific cases (1-10, 100, 0x65) with similar virtual
- *   calls. For param_2 == 10, it performs additional virtual calls with specific constants
- *   (0x1120069, etc.) and checks a status via query_object_property_via_temp_104f2570.
- *   Finally, it calls three cleanup/finalization functions on the timer object.
+ *   Shows status message screen param_2 (1..10, 100, 0x65): sets the message object's display
+ *   timeout (param_1[0xd] = 15000, 60000 for some messages), selects the message's item
+ *   0x20c0000 + k through menu_item_register and makes it visible via its vtable slot 1.
+ *   Stock calls it from t28 (dispatch_state_transition_1039ed80) when the camera finds no card;
+ *   the screen is then drawn by t2 through request_ui_sync_and_set_flag / ui_request_dispatch.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -20,7 +15,7 @@
 /* WARNING: Instruction at (ram,0x103b7bea) overlaps instruction at (ram,0x103b7be8)
     */
 
-void configure_timer_event_handler(cls_1056ac8c *param_1,int param_2)
+void show_status_message(cls_1056ac8c *param_1,int param_2)
 
 {
   int iVar1;

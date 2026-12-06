@@ -3094,7 +3094,7 @@
 	.SECTION	FP_1056ace8, CONST, LOCATE=0x1056ace8
 	.DATA.L	_call_helper_with_offset_pointer_1039fcea
 	.SECTION	FP_1056acf0, CONST, LOCATE=0x1056acf0
-	.DATA.L	_configure_timer_event_handler
+	.DATA.L	_show_status_message
 	.SECTION	FP_1056acf8, CONST, LOCATE=0x1056acf8
 	.DATA.L	_call_helper_with_offset_pointer_1039fd48
 	.SECTION	FP_1056ad00, CONST, LOCATE=0x1056ad00

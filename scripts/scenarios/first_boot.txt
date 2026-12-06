@@ -1,4 +1,6 @@
-# First boot: language -> Initial Setting (hometown, DST) -> Date Adjust -> camera idle -> MENU opens the main menu.
+# First boot: language -> Initial Setting (hometown, DST) -> Date Adjust -> camera idle (Program Automatic
+# Exposure info) -> "No card in the camera" (show_status_message, on a timeout) -> MENU opens the
+# main menu -> right x3 pages through its tabs -> MENU closes it.
 # input_run.py BIOS OUT "$(grep -v '^#' scripts/scenarios/first_boot.txt | tr -d '\n')"
 # Each screen is entered on its own function, keys fire when the firmware has settled, and each
 # next screen must appear within its deadline or the run FAILS.
@@ -20,5 +22,11 @@ idle=20000000:pause;
 idle=20000000:key=ret;
 fn=run_mode_event_loop~200000000:mark;
 idle=20000000:pause;
+fn=show_status_message~1000000000:mark;
+idle=20000000:pause;
+idle=20000000:key=m;
+idle=20000000:key=right;
+idle=20000000:key=right;
+idle=20000000:key=right;
 idle=20000000:key=m;
 idle=30000000:mark

@@ -2023,7 +2023,7 @@ void empty_noop_stub_103b76f2(void);
 cls_105643d0 * cls_1056ac8c_new(cls_1056ac8c *param_1);
 void cls_1056ac8c_delete(cls_1056ac8c *param_1,uint param_2);
 void build_object_tree_with_18_nodes(cls_1056ac8c *param_1,uint32_t param_2,void *param_3,void *param_4);
-void configure_timer_event_handler(cls_1056ac8c *param_1,int param_2);
+void show_status_message(cls_1056ac8c *param_1,int param_2);
 void call_single_helper_103b7eb8(cls_1056ac8c *param_1);
 uint32_t check_state_and_dispatch_event(cls_1056ac8c *param_1);
 void dispatch_mode_event_by_state(cls_1056ac8c *param_1,uint param_2,uint32_t param_3);
