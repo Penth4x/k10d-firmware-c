@@ -1295,7 +1295,7 @@ class Session:
         # 'VERDICT: better' for going back to the unedited code, compared with its own crashing try
         before = [l for l in summary_lines(self.case.get('diff_orig') or self.case['diff']) if l.startswith('t')]
         after = [l for l in summary_lines(diff) if l.startswith('t')]
-        lead = self.case.get('contexts', [None])[0]
+        lead = (self.case.get('contexts') or [None])[0]       # a screen case can have no diverging task context
         out = ['try_fix (%.0f s): build OK; case re-run %s  [compared with the ORIGINAL run, before any edit]' % (time.time() - t0,
                'CRASHED: ' + crash['text'].splitlines()[0] if crash else 'did NOT crash')]
         out.append('was crash before: %s' % ('yes' if self.case.get('crash') else 'no'))
