@@ -244,7 +244,7 @@ check the declared element width against the load/store width actually used.
 signed-load opcode. A *signed* byte/halfword value is produced by an **explicit** following
 `extsb` / `extsh` (and `extub`/`extuh` zero-extend). So:
 - `ldub @rj,ri` alone → `ri = (uint8)` zero-extended. C should read `(uint)*(byte*)…`.
-- `ldub …` **then** `extsb ri` → signed byte. C should read `(int)*(char*)…`.
+- `ldub …` **then** `extsb ri` → signed byte. C should read `(int)*(signed char*)…` (plain `char` is unsigned in fcc).
 When the C's signedness disagrees with the presence/absence of an `extsb`/`extsh`, that is a
 real finding. When it agrees, it is not.
 
