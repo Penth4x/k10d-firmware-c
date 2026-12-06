@@ -471,7 +471,10 @@ def llm(messages, turn=0):
     # no max_tokens: it counts thinking too, and a cap cuts the analysis off mid-way (the server's
     # --reasoning-budget bounds thinking; check_reasoning_budget() refuses a small one at startup)
     payload = json.dumps({'model': MODEL, 'messages': messages, 'tools': TOOLS,
-                          'temperature': 0.3, 'stream': True,
+                          # Qwen3.8 thinking-mode sampling (model card). Low temperature in thinking
+                          # mode loops: at 0.3, five turns repeated one paragraph to the 32k budget.
+                          'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0,
+                          'stream': True,
                           'chat_template_kwargs': {'enable_thinking': True}}).encode()
     req = urllib.request.Request(LLM, data=payload, headers={'Content-Type': 'application/json'})
     content, reasoning, tool_acc, mode = [], [], {}, [None]
@@ -565,8 +568,22 @@ def case_text(case, s):
     return '\n\n'.join(parts)
 
 KEEP_TOOL_RESULTS = 8       # tool results sent in full; older ones are elided (the model can re-run a tool)
-KEEP_THINKING = 6           # assistant turns whose thinking is passed back in full
-THINK_TAIL = 2000           # older turns keep this many chars of the END of their thinking
+KEEP_THINKING = 1           # assistant turns whose thinking is passed back in full. Each turn's
+                            # thinking changes form exactly once (full -> tail) as the NEXT turn is sent,
+                            # so the history prefix stays stable for the server's prompt cache; 6 full
+                            # turns of 30-150k chars each pushed the context to ~250k tokens (two crashes)
+THINK_TAIL = 2500           # older turns keep this many chars of the END of their thinking
+
+def collapse_repeats(r):
+    """drop every sentence the thinking already said: a looping turn repeats one paragraph until the
+    budget runs out, and passed back verbatim it teaches the next turn to keep looping"""
+    out, seen, dropped = [], set(), 0
+    for s in re.split(r'(?<=[.!?\n])\s+', r):
+        k = re.sub(r'\W+', ' ', s).strip().lower()
+        if len(k) > 25 and k in seen: dropped += 1; continue
+        seen.add(k); out.append(s)
+    t = ' '.join(out)
+    return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 15               # turn at which a session that has written nothing is told to test its hypothesis
 READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'read_source', 'stock_disasm', 'candidate_asm',
@@ -651,6 +668,10 @@ def agent(state, turns):
                         urllib.request.urlopen(LLM.replace('/v1/chat/completions', '/health'), timeout=5); break
                     except Exception:
                         pass
+        looped = 0
+        if m.get('reasoning_content'):
+            m['reasoning_content'], looped = collapse_repeats(m['reasoning_content'])
+            if looped > 3: log('  turn %d: thinking looped (%d repeated sentences removed)' % (turn, looped))
         msgs.append({k: m[k] for k in ('role', 'content', 'reasoning_content', 'tool_calls') if m.get(k) is not None})
         tcs = m.get('tool_calls') or []
         if not tcs:
@@ -675,6 +696,10 @@ def agent(state, turns):
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
             live('\n--- tool %s %s ---\n%s\n' % (name, json.dumps(args)[:400], str(res)[:6000]))
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:TOOL_RESULT_CAP], 'sig': sig})
+        if looped > 20:     # after the tool results: a user message must not split a call from its results
+            msgs.append({'role': 'user', 'content': 'Your last thinking went round in a loop (the same sentences '
+                         'repeated %d times). Stop re-deriving: note what you have established, then take the '
+                         'next concrete step (a tool call that tests your hypothesis, or a fix).' % looped})
         state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['submitted'] = s.submitted
         state['notes'] = s.notes
         save(state)
