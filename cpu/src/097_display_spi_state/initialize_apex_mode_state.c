@@ -41,12 +41,12 @@ uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
   param_1->field_0xc0 = uVar2;
   cVar1 = param_1->field_0xbe;
   uVar2 = 0;
-  if (((cVar1 == -0x30) || (cVar1 == -0x50)) || (cVar1 == 'p')) {
+  if (((cVar1 == 0xd0) || (cVar1 == 0xb0)) || (cVar1 == 'p')) {
     uVar2 = 1;
   }
   param_1->field_0xc1 = uVar2;
   uVar2 = 0;
-  if (((param_1->field_0xc0 != '\0') && (cVar1 = param_1->field_0xbe, cVar1 != -0x20)) &&
+  if (((param_1->field_0xc0 != '\0') && (cVar1 = param_1->field_0xbe, cVar1 != 0xe0)) &&
      ((cVar1 != '0' && ((cVar1 != ' ' && (param_1->field_0xc1 == '\0')))))) {
     uVar2 = 1;
   }

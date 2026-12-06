@@ -1225,6 +1225,22 @@ class Session:
                       os.path.join(ENV['SOFTUNE'], 'BIN', 'fcc911s.exe'), '-S', '-O1', '-KSIZE', '-B', '-KLONGADDRESS',
                       '-cpu', 'MB91F128', '-I', w(os.path.join(ROOT, 'cpu', 'include')), '-o', w(asm), w(p)], timeout=300)
         diags = [l for l in out.splitlines() if re.search(r'[EW]\d{4}[A-Z]:', l) and 'W1450B' not in l]
+        if rc == 0:
+            # a comparison that can never change the outcome under fcc's types (plain char is unsigned) is a
+            # decompile type bug -- stock's compiler never emits one. Refused like a compile error.
+            r2 = subprocess.run([os.path.join(HERE, 'type_limits.sh'), os.path.relpath(p, ROOT)], capture_output=True,
+                                text=True, cwd=ROOT)
+            dead = [l for l in r2.stdout.splitlines() if 'Wtype-limits' in l]
+            if dead:
+                src = open(p, encoding='latin-1').read().split('\n')
+                rows = []
+                for l in dead[:10]:
+                    m = re.match(r'[^:]+:(\d+):', l)
+                    rows.append('  line %s: %s   (%s)' % (m.group(1), src[int(m.group(1)) - 1].strip(), l.split('warning: ')[-1])
+                                if m else '  ' + l)
+                return ('COMPILE FAILED: a comparison that is always true or always false (plain char is UNSIGNED in '
+                        'fcc). Write the byte\'s unsigned value (`c == 0xd4`, not `c == -0x2c`), or `(ushort)s != '
+                        '0xffff` for a halfword:\n' + '\n'.join(rows))
         return ('compiles' if rc == 0 else 'COMPILE FAILED') + ('\n' + '\n'.join(diags[:20]) if diags else '')
 
     def t_uninit(self, function):

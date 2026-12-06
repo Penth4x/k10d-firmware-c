@@ -21,7 +21,7 @@ int validate_and_swap_block_fields(void *param_1,int *param_2,void *param_3)
     iVar2 = validate_block_sequence(acStack_2bc,param_2[2],&uStack_1c);
     if (iVar2 == 0) {
       iVar2 = param_2[2] + -1;
-      if ((acStack_2bc[iVar2 * 0x20] == -0x1b) || (acStack_2bc[iVar2 * 0x20] == '\0')) {
+      if ((acStack_2bc[iVar2 * 0x20] == 0xe5) || (acStack_2bc[iVar2 * 0x20] == '\0')) {
         iVar2 = -0x38f;
       }
       else {

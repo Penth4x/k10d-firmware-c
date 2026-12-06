@@ -48,10 +48,10 @@ uint32_t check_three_byte_pair_conditions(int param_1)
     bVar1 = true;
     bVar2 = true;
     bVar3 = true;
-    if ((_cfg_14.cStack_14 != -1) || (_cfg_14.cStack_13 != -0x28)) {
+    if ((_cfg_14.cStack_14 != 0xff) || (_cfg_14.cStack_13 != 0xd8)) {
       bVar1 = false;
     }
-    if ((_cfg_14.cStack_12 != -1) || (_cfg_14.cStack_11 != -0x1f)) {
+    if ((_cfg_14.cStack_12 != 0xff) || (_cfg_14.cStack_11 != 0xe1)) {
       bVar2 = false;
     }
     if ((_cfg_14.cStack_10 == '\0') && (_cfg_14.cStack_f == '\0')) {

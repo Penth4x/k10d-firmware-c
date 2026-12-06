@@ -36,7 +36,7 @@ uint32_t scan_buffer_for_termination(int *param_1,char *param_2)
         param_2[iVar5] = *(char *)(iVar5 + iVar2 + iVar3);
       } while (iVar5 != 0);
       bVar1 = false;
-      if ((*param_2 == -0x80) || (*param_2 == '\0')) {
+      if ((*param_2 == 0x80) || (*param_2 == '\0')) {
         bVar1 = true;
       }
       if ((bVar1) && (iVar2 = read_little_endian_word_1047f216(param_2,param_2 + 8), iVar2 != 0)) {

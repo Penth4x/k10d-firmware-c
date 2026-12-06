@@ -29,18 +29,18 @@ uint32_t strip_whitespace_and_check_comment(void *param_1,char *param_2)
   if (cVar1 == ' ') goto LAB_104b6a54;
   if (cVar1 == ',') goto LAB_104b6a54;
   if (cVar1 == '\t') goto LAB_104b6a54;
-  if (cVar1 == -0x7f) {
+  if (cVar1 == 0x81) {
     cVar2 = param_2[1];
     while (cVar2 == '@') {
 LAB_104b6a54:
       do {
         iVar4 = iVar3;
-        if ((param_2[iVar3] == -0x7f) && (param_2[iVar3 + 1] == '@')) {
+        if ((param_2[iVar3] == 0x81) && (param_2[iVar3 + 1] == '@')) {
           iVar4 = iVar3 + 1;
         }
         iVar3 = iVar4 + 1;
       } while (((param_2[iVar3] == ' ') || (param_2[iVar3] == ',')) || (param_2[iVar3] == '\t'));
-      if (param_2[iVar3] != -0x7f) break;
+      if (param_2[iVar3] != 0x81) break;
       cVar2 = param_2[iVar4 + 2];
     }
   }

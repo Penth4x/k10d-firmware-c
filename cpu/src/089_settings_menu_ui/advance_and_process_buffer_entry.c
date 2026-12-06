@@ -21,7 +21,7 @@ bool advance_and_process_buffer_entry(int *param_1)
   
   sVar1 = decode_character_code(param_1,(byte *)*param_1);
   *(short *)(param_1 + 0xb) = sVar1;
-  if (sVar1 != 0xffff) {
+  if ((ushort)sVar1 != 0xffff) {
     *(uint8_t *)((int)param_1 + 0x2e) = 0;
     param_1[7] = param_1[0x10];
     param_1[8] = param_1[0x11];
@@ -30,5 +30,5 @@ bool advance_and_process_buffer_entry(int *param_1)
     copy_sensor_line_buffer(param_1);
   }
   *param_1 = *param_1 + 1;
-  return sVar1 != 0xffff;
+  return (ushort)sVar1 != 0xffff;
 }

@@ -125,7 +125,7 @@ void decode_rle_image_rows(ushort *param_1)
             uVar14 = (uint)CONCAT11(pcVar17[1],pcVar17[2]);
             pcVar17 = pcVar17 + 3;
           }
-          if (cVar3 == -0x2c) {
+          if (cVar3 == 0xd4) {
             pcVar9 = pcVar9 + uVar14;
           }
           else {
@@ -155,7 +155,7 @@ void decode_rle_image_rows(ushort *param_1)
             uVar14 = (uint)CONCAT11(pcVar15[1],pcVar15[2]);
             pcVar15 = pcVar15 + 3;
           }
-          if (cVar3 == -0x16) {
+          if (cVar3 == 0xea) {
             pcVar9 = pcVar9 + uVar14;
           }
           else {

@@ -24,7 +24,7 @@ void format_lens_fw_info_line(char *param_1,int param_2,uint8_t *param_3)
   uint uVar2;
   
   uVar2 = 0;
-  if (*param_1 == -0x1b) {
+  if (*param_1 == 0xe5) {
     *param_3 = 5;
     uVar2 = 1;
   }

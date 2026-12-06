@@ -142,7 +142,7 @@ void decode_rle_pattern_to_buffer(ushort *param_1)
             uVar18 = (uint)CONCAT11(pcVar20[1],pcVar20[2]);
             pcVar20 = pcVar20 + 3;
           }
-          if (cVar3 == -0x2c) {
+          if (cVar3 == 0xd4) {
             pcVar8 = pcVar8 + uVar18;
           }
           else {
@@ -172,7 +172,7 @@ void decode_rle_pattern_to_buffer(ushort *param_1)
             uVar18 = (uint)CONCAT11(pcVar23[1],pcVar23[2]);
             pcVar23 = pcVar23 + 3;
           }
-          if (cVar3 == -0x16) {
+          if (cVar3 == 0xea) {
             pcVar8 = pcVar8 + uVar18;
           }
           else {

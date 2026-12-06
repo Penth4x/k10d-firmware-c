@@ -35,7 +35,7 @@ uint32_t validate_block_sequence(void *param_1,uint param_2,uint *param_3)
     iVar2 = 0;
     uVar4 = param_2;
     while (uVar4 = uVar4 - 1, uVar3 < param_2 - 1) {
-      if ((*(char *)(iVar2 + (int)param_1) == -0x1b) || (*(char *)(iVar2 + (int)param_1) == '\0')) {
+      if ((*(char *)(iVar2 + (int)param_1) == 0xe5) || (*(char *)(iVar2 + (int)param_1) == '\0')) {
         *param_3 = uVar3;
         return 0xfffffe70;
       }
@@ -58,7 +58,7 @@ uint32_t validate_block_sequence(void *param_1,uint param_2,uint *param_3)
       }
       iVar2 = iVar2 + 0x20;
     }
-    if ((*(char *)((param_2 - 1) * 0x20 + (int)param_1) == -0x1b) ||
+    if ((*(char *)((param_2 - 1) * 0x20 + (int)param_1) == 0xe5) ||
        (*(char *)((param_2 - 1) * 0x20 + (int)param_1) == '\0')) {
       *param_3 = param_2 - 1;
       return 0xfffffe70;

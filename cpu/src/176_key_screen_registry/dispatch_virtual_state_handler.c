@@ -33,7 +33,7 @@ uint32_t dispatch_virtual_state_handler(int *param_1,uint32_t param_2,int param_
     else if (cVar1 == '\0') {
       uVar3 = send_three_struct_fields(param_1,param_3);
     }
-    else if (cVar1 == -1) {
+    else if (cVar1 == 0xff) {
       uVar3 = init_object_with_flag_and_zero_byte(param_1);
     }
     else {

@@ -97,7 +97,7 @@ void process_mode_setting_updates(int param_1,int param_2)
       *(uint8_t *)(param_1 + 0x55) = 0;
     }
     if ((*(char *)(param_1 + 0x56) != '\0') && (*(char *)(param_1 + 0x5a) != '\0')) {
-      if (*(char *)(param_1 + 0x57) == -1) {
+      if (*(char *)(param_1 + 0x57) == 0xff) {
         _cfg_c.bStack_b = 0;
         _cfg_c.bStack_a = 0;
         _cfg_c.bStack_9 = 0;

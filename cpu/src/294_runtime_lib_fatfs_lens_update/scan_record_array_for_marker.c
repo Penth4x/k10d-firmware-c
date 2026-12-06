@@ -84,7 +84,7 @@ LAB_1053a646:
     pcStack_28 = pcStack_28 + uVar1 * 0x20;
     uVar1 = auStack_30[0] - uVar1;
     do {
-      for (; *pcStack_28 != -0x1b; pcStack_28 = pcStack_28 + 0x20) {
+      for (; *pcStack_28 != 0xe5; pcStack_28 = pcStack_28 + 0x20) {
         if (*pcStack_28 == '\0') goto LAB_1053a646;
         if (((uStack_38 == 0) && (uVar4 != 0)) && (iVar5 != 0)) {
           uStack_38 = uVar4;

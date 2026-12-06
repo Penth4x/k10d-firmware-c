@@ -65,7 +65,7 @@ int validate_update_parameter_block(uint8_t *cfg)
 
   status = write_buffer_via_virtual_method(cfg, 0, 1, buf, &out_val);
   if (status == 0) {
-    if ((magic1 == 'U') && (magic2 == -0x56)) {
+    if ((magic1 == 'U') && (magic2 == 0xaa)) {
       if ((version == 0xf0) || (0xf7 < version)) {
         *(uint *)(cfg + 0xc) = (uint)CONCAT11(buf_hi, buf_lo);
         if (CONCAT11(buf_hi, buf_lo) == 0x200) {

@@ -30,7 +30,7 @@ uint32_t match_lens_fw_info_fields(void *param_1,void *param_2,int param_3)
   if (*pcVar3 == '\x05') {
     cVar1 = *pcVar5;
     pcVar5 = (char *)((int)param_1 + 0x29);
-    if (cVar1 != -0x1b) {
+    if (cVar1 != 0xe5) {
       return 0xffffffff;
     }
     iVar2 = 1;

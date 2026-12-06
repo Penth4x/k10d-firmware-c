@@ -24,7 +24,7 @@ bool decode_and_advance_token(int *param_1)
   
   sVar2 = decode_character_code(param_1,(byte *)*param_1);
   *(short *)(param_1 + 0xb) = sVar2;
-  if (sVar2 != 0xffff) {
+  if ((ushort)sVar2 != 0xffff) {
     param_1[7] = param_1[0xc];
     param_1[8] = param_1[0xd];
     param_1[9] = param_1[0xe];
@@ -39,5 +39,5 @@ bool decode_and_advance_token(int *param_1)
   else {
     *param_1 = *param_1 + 1;
   }
-  return sVar2 != 0xffff;
+  return (ushort)sVar2 != 0xffff;
 }
