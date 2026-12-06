@@ -533,7 +533,20 @@ class Session:
 
     def t_read_source(self, function):
         p = src_path(function)
-        return open(p, errors='replace').read()[:16000] if p else 'no source file for %s' % function
+        if p: return open(p, errors='replace').read()[:16000]
+        # not C: hand-written / harvested / generated assembly in cpu/gen (syscall trap stubs, kernel, crt0)
+        name = function.lstrip('_')
+        g = os.path.join(ROOT, 'cpu', 'gen', name + '.asm')
+        if os.path.exists(g): return 'ASSEMBLY (not C) -- %s\n%s' % (os.path.relpath(g, ROOT), open(g, errors='replace').read()[:16000])
+        for g in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm'))):
+            t_ = open(g, errors='replace').read()
+            m = re.search(r'(?m)^_+%s:\s*$' % re.escape(name), t_)
+            if m:
+                head = ''.join(l for l in t_.splitlines(True)[:4] if l.startswith(';'))
+                nxt = re.search(r'(?m)^\s*\.GLOBAL|^_\w+:', t_[m.end():])
+                body = t_[m.start():m.end() + (nxt.start() if nxt else 2000)]
+                return 'ASSEMBLY (not C) -- %s, label %s\n%s\n%s' % (os.path.relpath(g, ROOT), m.group(0).strip(), head, body[:4000])
+        return 'no C or assembly source for %s (searched cpu/src/*.c and cpu/gen/*.asm)' % function
 
     def t_stock_disasm(self, function_or_address, length=0x100):
         length = int(length) or 0x100
@@ -552,8 +565,8 @@ class Session:
         return '\n'.join(code)[:6000]
 
     def t_find(self, pattern):
-        rc, out = sh(['grep', '-rnE', pattern, 'cpu/src', '--include=*.c'])
-        return '\n'.join(out.splitlines()[:40]) or 'no matches'
+        rc, out = sh(['grep', '-rnE', pattern, 'cpu/src', 'cpu/gen', 'cpu/include', '--include=*.c', '--include=*.asm', '--include=*.h'])
+        return '\n'.join(out.splitlines()[:40]) or 'no matches in cpu/src (C), cpu/gen (asm) or cpu/include (headers)'
 
     def t_prototype(self, name):
         """the declaration of a name in ANY cpu/include header: function prototype, typedef (every
@@ -729,10 +742,11 @@ TOOLS_SPEC = [
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
-    ('read_source', 'The C source file of a function (header gives its stock address).', {'function': 'string'}, ['function']),
+    ('read_source', 'The source of a function: its C file (header gives its stock address), or, for code that is not C '
+     '(__trap_* syscall stubs, kernel pieces, crt0), its assembly in cpu/gen.', {'function': 'string'}, ['function']),
     ('stock_disasm', 'Stock (original) disassembly of a function name or 8-hex-digit address.', {'function_or_address': 'string', 'length': 'integer'}, ['function_or_address']),
     ('candidate_asm', 'What fcc generated for a function (cpu/out/obj/<fn>.asm).', {'function': 'string'}, ['function']),
-    ('find', 'grep -E over cpu/src/*.c (first 40 hits).', {'pattern': 'string'}, ['pattern']),
+    ('find', 'grep -E over cpu/src/*.c, cpu/gen/*.asm and cpu/include/*.h (first 40 hits).', {'pattern': 'string'}, ['pattern']),
     ('prototype', 'funcs.h prototype, structs.h typedef, or globals.h declaration of a name.', {'name': 'string'}, ['name']),
     ('bestiary', 'BESTIARY.md sections mentioning a class id (e.g. B-22) or keyword.', {'query': 'string'}, ['query']),
     ('run_fixer', 'Run a class fixer tree-wide. apply=false is a dry run (shows what it would change). Fixers: ' + ', '.join(FIXERS),
@@ -791,6 +805,12 @@ def guidance():
         "`ldi:8 #0xd8,rX; extsb rX` is -0x28 (the listings compute these for you). `call:d`/`bra:d`/`ret:d` run the "
         "next instruction (delay slot) before transferring. r8-r11 are callee-saved; r4-r7 are arguments; a value "
         "in r5-r7 beyond a callee's parameters is dead and may differ.\n"
+        "- Code that is not C lives in cpu/gen/*.asm (read_source / find cover it). `__trap_X(...)` in the C is a "
+        "syscall stub in cpu/gen/syscall_traps.asm: `ldi:32 #X,r12; int #0x40; ret` -- byte-identical to the trap stock "
+        "has inline, plus a call and a ret around it. Arguments pass through in r4-r7 untouched; what the kernel saves "
+        "on entry (return pc, sp, rp) differs between builds because of that extra call and the different code "
+        "addresses -- that is expected. The trace treats calls into these stubs as transparent. A trap is only the "
+        "bug if the ARGUMENTS reaching it differ (call_site on it shows them).\n"
         "- Addresses near the current r14/r15 (e.g. 0x801f8xxx in t2) are stack: they differ between builds "
         "legitimately (frame sizes differ). 0x80xxxxxx otherwise is RAM data/heap; 0x10xxxxxx is ROM code/data; "
         "candidate code lives at >= 0x10840000 and maps back to the same function names.\n\n"
