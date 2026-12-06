@@ -515,6 +515,7 @@ class Session:
             else:
                 fname, off, _ = cand_fn(ret); fstart = ret - off if fname else ret - 0x40
             lines = self._disasm(side, fstart, ret + 6)
+            if side == 'stock' and f is not None: lines = self._annotate_frame(lines, fstart, fname)
             # the call instruction: the last call before ret (ret-2 for call, ret-4 for call:d)
             idx = max((i for i, l in enumerate(lines) if re.search(r'([0-9a-f]{8}):\s*call', l)
                        and int(re.search(r'([0-9a-f]{8}):', l).group(1), 16) in (ret - 2, ret - 4)), default=len(lines) - 1)
@@ -538,7 +539,10 @@ class Session:
         length = int(length) or 0x100
         va = int(function_or_address, 16) if re.fullmatch(r'(0x)?[0-9a-fA-F]{8}', str(function_or_address)) else stock_va(function_or_address)
         if va is None: return 'unknown function'
-        return '\n'.join(self._disasm('stock', va, va + int(length)))[:12000]
+        lines = self._disasm('stock', va, va + int(length))
+        f, off = self._M.fn(va, False)
+        if f is not None: lines = self._annotate_frame(lines, f, self._M.name.get(f))
+        return '\n'.join(lines)[:12000]
 
     def t_candidate_asm(self, function):
         p = os.path.join(ROOT, 'cpu', 'out', 'obj', function + '.asm')
@@ -619,6 +623,46 @@ class Session:
                       '-I', '/home/memorai/k10d-firmware-gnu/gnu-compat/include', '-I', 'cpu/include', '-c', p, '-o', '/dev/null'])
         hits = [l for l in out.splitlines() if 'uninitialized' in l]
         return '\n'.join(hits) or 'no uninitialised reads'
+
+    def _frame_names(self, fstart, fname):
+        """stock frame slot -> Ghidra name offset and the C local declared there. Ghidra names locals by
+        their offset below the stack pointer at function ENTRY; FR `enter #n` sets r14 = (sp before enter)
+        - 4, and the prologue may push registers before it, so name offset = pushed + 4 - disp."""
+        lines = subprocess.run(['python3', os.path.join(HERE, 'frdis.py'), '%x' % fstart, '+0x40'],
+                               capture_output=True, text=True, env=ENV, cwd=ROOT).stdout.splitlines()
+        pushed = None; acc = 0
+        for l in lines:
+            ins = l.split(':', 1)[-1].strip()
+            if ins.startswith('enter'): pushed = acc; break
+            if re.match(r'st\s+\S+,@-r15', ins): acc += 4
+            m = re.match(r'stm[01]\s+\(0x([0-9a-f]+)\)', ins)
+            if m: acc += 4 * bin(int(m.group(1), 16)).count('1')
+        if pushed is None: return None
+        locs = []
+        p = src_path(fname) if fname else None
+        if p:
+            body = A_mask(open(p, errors='replace').read())
+            for m in re.finditer(r'\b(\w+)\s*\**\s*((?:a?[a-z]{1,3}Stack|local)_([0-9a-f]+))\s*(\[\s*(0x[0-9a-f]+|\d+)\s*\])?\s*;', body):
+                ty, name, off = m.group(1), m.group(2), int(m.group(3), 16)
+                n = int(m.group(5), 0) if m.group(5) else 1
+                sz = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'byte': 1, 'short': 2, 'ushort': 2, 'uint16_t': 2,
+                      'int16_t': 2}.get(ty, 4) * n
+                if '*' in m.group(0).split(name)[0]: sz = 4 * n
+                locs.append((off, sz, name))
+        return pushed, locs
+
+    def _annotate_frame(self, lines, fstart, fname):
+        fn = self._frame_names(fstart, fname)
+        if not fn: return lines
+        pushed, locs = fn; out = []
+        for l in lines:
+            m = re.search(r'@\(r14,(-?\d+)\)', l)
+            if m and int(m.group(1)) < 0:
+                k = pushed + 4 - int(m.group(1))
+                hit = next(('%s+%d' % (nm, off - k) if off != k else nm for off, sz, nm in locs if off >= k > off - sz), None)
+                l += '      ; [frame name 0x%x = %s]' % (k, hit or 'no C local there')
+            out.append(l)
+        return out
 
     def t_try_fix(self):
         """rebuild with your edits and re-run the case to the failing step: did the lead move, vanish, or
@@ -736,8 +780,10 @@ def guidance():
         "vt+8N: adj = signed halfword at vt+8N, fn = word at vt+8N+4. The vtable pointer is usually at obj+0xc. "
         "Stock often precomputes &entry and adj+this into frame slots before the call. The decompiler's index N is "
         "correct; read vtables with rom_words, never with stock_disasm.\n"
-        "- Ghidra names frame locals by their STOCK offset below the frame top: auStack_30 / uStack_2c / local_10 "
-        "live 0x30 / 0x2c / 0x10 below it in stock, i.e. stock's layout IS the names. fcc lays the C locals out on "
+        "- Ghidra names frame locals by their STOCK offset below the stack pointer at function ENTRY: auStack_30 "
+        "lives 0x30 below it. r14 sits lower than the entry SP by what the prologue pushed before `enter` plus 4, "
+        "so the r14 displacement is NOT the name -- the stock listings annotate every @(r14,d) with its frame name "
+        "and the C local declared there ('no C local' = a slot stock uses for a precomputed value). fcc lays the C locals out on "
         "its own (smaller frame, short spills packed next to words), so any access that runs past a local's end -- "
         "`*(uint32_t *)((int)&uStack_2c + i)`, `(int)auStack_18 + 4` on a 4-byte array, a copy loop over 'adjacent' "
         "locals -- lands on a DIFFERENT neighbour than in stock and clobbers it.\n"
@@ -748,6 +794,18 @@ def guidance():
         "- Addresses near the current r14/r15 (e.g. 0x801f8xxx in t2) are stack: they differ between builds "
         "legitimately (frame sizes differ). 0x80xxxxxx otherwise is RAM data/heap; 0x10xxxxxx is ROM code/data; "
         "candidate code lives at >= 0x10840000 and maps back to the same function names.\n\n"
+        "EXPERIMENTS -- the first try is the SMALLEST edit that tests your hypothesis, not a faithful rewrite:\n"
+        "- Never rewrite or re-decode a whole function before your first try_fix. Change the one or two statements "
+        "your hypothesis names, try_fix, and let the result tell you what is next.\n"
+        "- Suspect a value is clobbered between where it is computed and where it is used (spill overwritten by a "
+        "copy / overrun)? Compute it at the use instead: e.g. pass `*(short *)(vt + 8*N) + obj` straight into "
+        "the call, or keep it in a local that nothing overruns. If the lead moves, the clobber hypothesis is "
+        "confirmed; then make the frame layout right.\n"
+        "- Suspect a copy loop over 'adjacent' locals writes where stock does not? Delete it or replace it with the "
+        "word moves into one properly sized buffer, try_fix, and see.\n"
+        "- Suspect a dropped argument? Pass it, try_fix.\n"
+        "An experiment that changes the lead -- even to a new, later divergence -- is progress: submit it or build "
+        "on it.\n\n"
         "PLAYBOOK -- symptom -> class -> fix:\n"
         "- A value reloaded from the candidate's frame differs from what was stored (a spill clobbered), or a copy "
         "loop / pointer walk runs off a named local -> FRAME-LAYOUT ALIAS (B-1 / B-17 / B-22). Fix: give the locals "
@@ -949,10 +1007,12 @@ def agent(state, turns):
                          {'role': 'user', 'content': case_text(case, s) +
                           ('\n\nEARLIER ATTEMPTS on this case (their notes are established findings: build on '
                            'them, do not redo them):\n' + state['prior'] if state['prior'] else '') +
-                          '\n\nYou have %d turns. Follow the PROTOCOL.' % turns}]
+                          '\n\nYou have %d turns. Follow HOW TO WORK: short turns, FINDING/NEXT, smallest edit + try_fix early.' % turns}]
         state['turn'] = 0
     else:
         live('\n\n#################### RESUMED at turn %d ####################\n' % state['turn'])
+        if state['msgs'] and state['msgs'][0].get('role') == 'system':
+            state['msgs'][0]['content'] = guidance()      # harness improvements apply to a resumed session
     msgs = state['msgs']
     s.notes = list(state.get('notes', []))
     seen = state.setdefault('seen', {})          # tool call signature -> turn it was first made
