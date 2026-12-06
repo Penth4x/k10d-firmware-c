@@ -407,6 +407,34 @@ class Session:
             setattr(self, key, d)
         return getattr(self, key)
 
+    @staticmethod
+    def _consts(lines):
+        """annotate what straight-line constant setup computes, so nobody does it in their head:
+        `ldi:8 #0xd8,r11; extsb r11` -> r11 = -0x28 ; `ldi:8 #0x4,r13; ld @(r13,r0),r12` -> @(r0+0x4)"""
+        known = {}; out = []
+        for l in lines:
+            m = re.match(r'(.*?[0-9a-f]{8}:\s*)(\S+)\s*(.*)$', l)
+            if not m: out.append(l); known.clear(); continue
+            op, args = m.group(2), m.group(3); note = ''
+            regs = re.findall(r'\br(\d+)\b', args)
+            for a, b in re.findall(r'@\(r(\d+),r(\d+)\)', args):
+                for x, y in ((a, b), (b, a)):
+                    if x in known and x not in ('14', '15'):
+                        v = known[x]; note = '@(r%s%s0x%x)' % (y, '-' if v < 0 else '+', abs(v)); break
+            mi = re.match(r'#(-?0x[0-9a-f]+|-?\d+)', args)
+            if op.startswith('ldi') and mi and regs:
+                known[regs[-1]] = int(mi.group(1), 0)
+            elif op in ('extsb', 'extsh') and regs and regs[0] in known:
+                b = 8 if op == 'extsb' else 16; v = known[regs[0]] & ((1 << b) - 1)
+                known[regs[0]] = v - (1 << b) if v & (1 << (b - 1)) else v
+                note = 'r%s = %s0x%x' % (regs[0], '-' if known[regs[0]] < 0 else '', abs(known[regs[0]]))
+            elif op.startswith(('b', 'call', 'jmp', 'ret')) and not op.startswith('bandl'):
+                known.clear()
+            elif regs and not op.startswith(('st', 'cmp', 'btst')):
+                known.pop(regs[-1], None)            # the destination register changed
+            out.append(l + ('      ; ' + note if note else ''))
+        return out
+
     def _disasm(self, side, start, end, mark=None):
         """frdis listing of [start, end) on one image, indirect calls annotated with their traced targets"""
         import etr
@@ -423,7 +451,50 @@ class Session:
                 hit = tg.get(a + (4 if ins.startswith('call:d') else 2))
                 if hit: l += '      ; -> ' + ', '.join('%s (%dx)' % kv for kv in hit.most_common(3)) + ' (traced)'
             lines.append(('>> ' if mark is not None and a == mark else '   ') + l.strip())
-        return lines
+        return self._consts(lines)
+
+    def _traced_values(self, side, context, e, lines, idx):
+        """the loads/stores just before a call, paired backwards with the trace's memory records:
+        shows the VALUE each instruction read or wrote. Straight-line code only (stops at a branch,
+        call or ldm/stm), plus the call's delay slot."""
+        import etr, collections
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        ic0, tgt = e[2][0], e[2][3]; recent = collections.deque(maxlen=40)
+        for r in etr.decode(tr):
+            if r[1] != context: continue
+            if r[2] == 0x20:
+                if r[0] == ic0 and r[3] == tgt: break
+                recent.clear()                          # a nested call: its effects are not ours
+            elif r[2] < 0x20: recent.append(r)
+        recs = list(recent)
+        def mem(l):
+            m = re.search(r'[0-9a-f]{8}:\s*(\S+)\s*(.*)', l)
+            return m and '@' in m.group(2) and m.group(1)[:3] not in ('ldm', 'stm') and not m.group(1).startswith('call')
+        order = [idx + 1] if idx + 1 < len(lines) and mem(lines[idx + 1]) else []      # delay slot runs last
+        for i in range(idx - 1, -1, -1):
+            if re.search(r'[0-9a-f]{8}:\s*(b\w*:|b\w* |call|jmp|ret|ldm|stm)', lines[i]): break
+            if mem(lines[i]): order.append(i)
+        for i, r in zip(order, reversed(recs)):
+            kind = 'ST' if r[2] & 0x10 else 'LD'
+            lines[i] += '      ; %s 0x%08x = 0x%x (traced)' % ('wrote' if kind == 'ST' else 'read', r[3], r[4])
+
+    def t_rom_words(self, side, address, count=16):
+        """32-bit words of the stock or candidate IMAGE (ROM data: vtables, tables, constants), code
+        pointers named. Not for RAM (0x8xxxxxxx): use the trace (compare_call / last_writer)."""
+        import etr, struct
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        a0 = int(str(address), 16) & ~3
+        if not 0x10000000 <= a0 < 0x10c00000: return 'only the firmware image (0x10000000..0x10bfffff) is readable; RAM values come from the trace'
+        img = open(CAND_BIN if side != 'stock' else STOCK_BIN, 'rb').read(); out = []
+        for k in range(min(int(count), 64)):
+            a = a0 + 4 * k; o = a - 0x10000000
+            if o + 4 > len(img): break
+            v = struct.unpack('>I', img[o:o + 4])[0]; n = ''
+            if 0x10000000 <= v < 0x10c00000:
+                f, off = self._M.fn(v, side != 'stock')
+                if f is not None: n = '  -> %s%s' % (self._M.name.get(f, hex(f)), '+0x%x' % off if off else '')
+            out.append('  %08x: %08x  (hi16 %5d / lo16 %5d)%s' % (a, v, v >> 16, v & 0xffff if v & 0xffff < 0x8000 else (v & 0xffff) - 0x10000, n))
+        return '\n'.join(out)
 
     def t_call_site(self, context, stock_index, before=24):
         """the instructions that MADE call #stock_index, in stock and in the candidate (its aligned call):
@@ -448,6 +519,7 @@ class Session:
             idx = max((i for i, l in enumerate(lines) if re.search(r'([0-9a-f]{8}):\s*call', l)
                        and int(re.search(r'([0-9a-f]{8}):', l).group(1), 16) in (ret - 2, ret - 4)), default=len(lines) - 1)
             lines[idx] = '>>' + lines[idx][2:]
+            self._traced_values(side, context, e, lines, idx)
             out.append('--- %s: %s, call #%s (returns to 0x%08x) ---' % (side, fname, k if side == 'stock' else y, ret))
             out += lines[max(0, idx - int(before)):idx + 3]
         return '\n'.join(out)[:9000]
@@ -463,6 +535,7 @@ class Session:
         return open(p, errors='replace').read()[:16000] if p else 'no source file for %s' % function
 
     def t_stock_disasm(self, function_or_address, length=0x100):
+        length = int(length) or 0x100
         va = int(function_or_address, 16) if re.fullmatch(r'(0x)?[0-9a-fA-F]{8}', str(function_or_address)) else stock_va(function_or_address)
         if va is None: return 'unknown function'
         return '\n'.join(self._disasm('stock', va, va + int(length)))[:12000]
@@ -575,6 +648,9 @@ TOOLS_SPEC = [
     ('call_site', 'The instructions that MADE call #stock_index of a context, stock and candidate side by side: how each '
      'build computes the arguments. Indirect calls (call @rX) show the function the trace saw them reach.',
      {'context': 'string', 'stock_index': 'integer', 'before': 'integer'}, ['context', 'stock_index']),
+    ('rom_words', 'Data words of the stock or candidate firmware IMAGE at an address (vtables, tables, constants), '
+     'code pointers named, each word also as two signed halfwords. Never stock_disasm data.',
+     {'side': 'string', 'address': 'string', 'count': 'integer'}, ['side', 'address']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -770,7 +846,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 15               # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
