@@ -792,6 +792,77 @@ class Session:
         return ('%s: stock reads %s (arity %d, %s calls); C prototype has %d parameter(s): %s\n  -> %s'
                 % (function, ', '.join(regs) or 'no argument registers', a, row[3], n, proto, verdict))
 
+    MEMS = {}
+    def _mem(self, side):
+        """replayed memory of a side's trace (memreplay.Mem), cached per trace file + mtime"""
+        import memreplay
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        img = STOCK_BIN if side == 'stock' else (tr + '.bin' if os.path.exists(tr + '.bin') else CAND_BIN)
+        k = (tr, os.path.getmtime(tr))
+        if k not in Session.MEMS: Session.MEMS[k] = memreplay.Mem(tr, img)
+        return Session.MEMS[k]
+
+    def t_compare_args(self, context, stock_index, words=12):
+        """the arguments of one aligned call, FOLLOWED THROUGH POINTERS: for every r4..r7 that points into RAM
+        in both builds, the first `words` words of the object it points to (RAM replayed from the traces'
+        stores, hardware stores included), compared word by word -- nested RAM pointers by what THEY point
+        to (one level), code pointers by function, stack addresses as 'stack'. Two pointers to equal
+        objects at different addresses (allocation order) are equal; the same pointer to different
+        contents is not."""
+        self._M = maps_for(self.case.get('cand_map'))
+        k = int(stock_index); s, c, pairs = self._pairs(context, k)
+        if k >= len(s): return 'no stock call #%d in %s' % (k, context)
+        y = next((yy for xx, yy in pairs if xx == k), None)
+        if y is None: return 'stock call #%d has no candidate counterpart (see align / compare_call)' % k
+        es, ec = s[k], c[y]
+        ms = self._mem('stock').at(es[3]); mc = self._mem('candidate').at(ec[3])
+        def kind(v, pages):
+            if any(p_ and p_ - 0x4000 <= v < p_ + 0x8000 for p_ in pages): return 'stack'
+            if 0x80000000 <= v < 0x90000000 or 0x6a000000 <= v < 0x6a100000: return 'ram'
+            if 0x10000000 <= v < 0x10c00000: return 'code'
+            return 'scalar'
+        def fname(v, cand):
+            f, off = self._M.fn(v, cand)
+            return (self._M.name.get(f, hex(f)) + ('+0x%x' % off if off else '')) if f is not None else hex(v)
+        def eq(a, b, pa, pb, depth):
+            if a is None or b is None: return '?'
+            ka, kb = kind(a, pa), kind(b, pb)
+            if ka != kb: return '!='
+            if ka == 'stack': return '='
+            if ka == 'code': return '=' if fname(a, False) == fname(b, True) else '!='
+            if ka == 'ram' and depth > 0:
+                if a == b and ms.words(a, 4) == mc.words(b, 4): return '='
+                sub = [eq(x, z, pa, pb, depth - 1) for x, z in zip(ms.words(a, 4), mc.words(b, 4))]
+                return '=' if all(x in ('=', '~') for x in sub) else ('?' if '?' in sub else '!=')
+            return '=' if a == b else '!='
+        def show(v, pa, cand):
+            if v is None: return '?'
+            kd = kind(v, pa)
+            return 'stack' if kd == 'stack' else fname(v, cand) if kd == 'code' else '0x%x' % v
+        out = ['stock call #%d (cand #%d) %s -- arguments followed through pointers (RAM replayed from the '
+               'traces; ? = never written in the trace)' % (k, y, self._M.name.get(es[0], '?'))]
+        n = max(1, min(int(words), 32))
+        for j in range(4):
+            vs, vc = es[2][5 + j], ec[2][5 + j]
+            ks, kc = kind(vs, es[2][9]), kind(vc, ec[2][9])
+            if ks == 'ram' and kc == 'ram':
+                ws, wc = ms.words(vs, n), mc.words(vc, n)
+                rows = []; unknown = []
+                for o, (a, b) in enumerate(zip(ws, wc)):
+                    r_ = eq(a, b, es[2][9], ec[2][9], 1)
+                    if r_ == '!=': rows.append('     +0x%02x: %-28s | %-28s' % (4 * o, show(a, es[2][9], False), show(b, ec[2][9], True)))
+                    elif r_ == '?': unknown.append('+0x%02x' % (4 * o))
+                same = 'same address' if vs == vc else 'different addresses'
+                out.append('  r%d: stock 0x%x | cand 0x%x (%s) -> %s%s' % (4 + j, vs, vc, same,
+                           'contents DIFFER:' if rows else 'contents equal over %d words' % n,
+                           ('  [unknown, never written in the trace: %s]' % ' '.join(unknown)) if unknown else ''))
+                out += rows
+            else:
+                r_ = eq(vs, vc, es[2][9], ec[2][9], 1)
+                out.append('  r%d: stock %s | cand %s  %s' % (4 + j, show(vs, es[2][9], False), show(vc, ec[2][9], True),
+                           '' if r_ == '=' else r_ + (' (a value in r%d beyond the callee\'s parameters is dead)' % (4 + j) if j else '')))
+        return '\n'.join(out)[:6000]
+
     def t_note(self, finding):
         """a finding that must survive: it is kept in full when old tool results are elided, and handed
         to the next attempt if this one is rejected or runs out of turns"""
@@ -1186,6 +1257,11 @@ TOOLS_SPEC = [
     ('arity_check', 'Which argument registers stock\'s function actually reads (measured in the stock run) vs the number '
      'of parameters its C prototype declares: finds dropped or extra arguments (B-3 / B-20).',
      {'function': 'string'}, ['function']),
+    ('compare_args', 'The arguments of one aligned call FOLLOWED THROUGH POINTERS: every r4..r7 pointing into RAM in '
+     'both builds is compared by the CONTENTS of the object it points to (RAM replayed from the traces, hardware '
+     'writes included; nested pointers one level deep, code pointers by function). Equal objects at different '
+     'addresses compare equal; the same pointer to different contents does not -- shows which field differs.',
+     {'context': 'string', 'stock_index': 'integer', 'words': 'integer'}, ['context', 'stock_index']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -1341,6 +1417,7 @@ def guidance():
         "- `field == -1` on an unsigned narrow field never true -> B-25 (run_fixer fix_unsigned_negative_compare).\n"
         "- A hardware register written twice where stock writes once -> B-23 (run_fixer fix_mmio_single_store).\n"
         "- A garbage call followed by an early return -> unrecovered jump table B-24: rewrite as the switch stock has.\n"
+        "- Arguments that are POINTERS: the differs compare pointer values, not what they point to. compare_args follows them: equal objects at different addresses (allocation order) are equal, and the SAME pointer to DIFFERENT contents shows the differing field -- use it whenever a call gets an object pointer and behaves differently.\n"
         "- A value kept in r8-r11 is garbage after a call -> clobber_check names the call that changed it (or "
         "shows none did: then the value was already wrong when the function was entered -- follow its caller).\n"
         "- A callee works on an argument its caller never set, or a C prototype looks wrong -> arity_check "
@@ -1498,7 +1575,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'compare_args', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
@@ -1745,6 +1822,7 @@ def snapshot_map(trace):
     addresses -> function names): every rebuild moves functions. Keep a copy beside the trace."""
     import shutil
     shutil.copy(MAP_LIVE, trace + '.map')
+    if os.path.exists(CAND_BIN): shutil.copy(CAND_BIN, trace + '.bin')     # the image the trace ran on (memreplay)
     return trace + '.map'
 
 _MAPS = {}
