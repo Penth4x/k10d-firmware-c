@@ -156,31 +156,97 @@ def stock_va(fn):
 
 class Session:
     def __init__(self, case):
-        self.case = case; self.touched = set(); self.submitted = None
+        self.case = case; self.touched = set(); self.submitted = None; self.notes = []
 
     def t_diff_detail(self, context, lines=20):
         rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines))], timeout=3600)
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
-    def t_calls(self, side, context, start=0, count=30):
+    SEQ = {}        # (trace path) -> {ctx: [(fn, depth, record)]}: decoded once per trace, shared by sessions
+
+    def _seq(self, side):
+        """every context's calls in the SAME numbering as `etr.py diff`: candidate calls into
+        transparent thunks (syscall traps, fcc runtime __divi/...) are not counted, because stock does
+        that work inline. calls / effects / align all index with this, so 'call #N' means one call."""
+        import etr
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        rc, out = sh(['python3', os.path.join(HERE, 'etr.py'), 'calls', tr, '--task', context] + (['--cand'] if side != 'stock' else []), timeout=3600)
-        rows = [l for l in out.splitlines() if ' CALL ' in l]
-        return '\n'.join(rows[int(start):int(start) + min(int(count), 60)])[:8000]
+        if tr in Session.SEQ: return Session.SEQ[tr]
+        cand = side != 'stock'; M = etr.Maps(); per = {}; depth = {}; skip = {}
+        for r in etr.decode(tr):
+            ctx = r[1]
+            if r[2] == 0x20:
+                st = skip.setdefault(ctx, [])
+                if cand and r[3] in M.traps: st.append(True); continue
+                st.append(False)
+                f, _ = M.fn(r[3], cand)
+                per.setdefault(ctx, []).append((f, depth.get(ctx, 0), r))
+                depth[ctx] = depth.get(ctx, 0) + 1
+            elif r[2] == 0x21:
+                st = skip.get(ctx) or [False]
+                if not st.pop(): depth[ctx] = max(0, depth.get(ctx, 0) - 1)
+        Session.SEQ[tr] = per
+        return per
+
+    def _row(self, side, j, e):
+        import etr
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        f, d, r = e
+        return '#%-6d %10d %s%s' % (j, r[0], '  ' * min(d, 30), etr.fmt(self._M, r, side != 'stock'))
+
+    def t_calls(self, side, context, start=0, count=30):
+        seq = self._seq(side).get(context)
+        if not seq: return 'no calls in context %s on the %s side' % (context, side)
+        start = max(0, int(start)); rows = seq[start:start + min(int(count), 60)]
+        return ('#index (same numbering as diff_detail)  icount  call (indent = call depth)\n' +
+                '\n'.join(self._row(side, start + i, e) for i, e in enumerate(rows)))[:8000]
 
     def t_effects(self, side, context, call_index, max_records=80):
         import etr
+        seq = self._seq(side).get(context) or []
+        if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s (it has %d)' % (call_index, context, len(seq))
+        ic0 = seq[int(call_index)][2][0]
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        M = etr.Maps(); n = -1; out = []; depth = 0; on = False
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        out = []; on = False
         for r in etr.decode(tr):
             if r[1] != context: continue
-            if r[2] == 0x20:
-                n += 1
-                if n == int(call_index): on = True
+            if not on and r[2] == 0x20 and r[0] == ic0:
+                on = r[3] == seq[int(call_index)][2][3]
             if not on: continue
-            out.append('%10d %s' % (r[0], etr.fmt(M, r, side != 'stock')))
+            out.append('%10d %s' % (r[0], etr.fmt(self._M, r, side != 'stock')))
             if len(out) >= int(max_records): break
         return '\n'.join(out) or 'no such call'
+
+    def t_align(self, context, stock_index, count=20):
+        """stock calls around stock_index next to the candidate calls the sequences align them with
+        (by function, difflib over a window): where the candidate skipped, added or reordered a call."""
+        import difflib
+        s = self._seq('stock').get(context) or []; c = self._seq('candidate').get(context) or []
+        k = int(stock_index); W = 400
+        lo_s, hi_s = max(0, k - W), min(len(s), k + W)
+        lo_c, hi_c = max(0, k - 3 * W), min(len(c), k + 3 * W)
+        a = [e[0] for e in s[lo_s:hi_s]]; b = [e[0] for e in c[lo_c:hi_c]]
+        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        pairs = []          # (stock idx or None, cand idx or None)
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op == 'equal':
+                pairs += [(lo_s + i1 + t, lo_c + j1 + t) for t in range(i2 - i1)]
+            else:
+                pairs += [(lo_s + i, None) for i in range(i1, i2)] + [(None, lo_c + j) for j in range(j1, j2)]
+        at = next((n for n, (x, _) in enumerate(pairs) if x == k), None)
+        if at is None: return 'stock call #%d not in context %s' % (k, context)
+        half = max(2, int(count) // 2); out = ['stock #  |  cand #  (a "-" side = that call has no counterpart there)']
+        for x, y in pairs[max(0, at - half):at + half]:
+            mark = '>>' if x == k else '  '
+            out.append('%s S %s' % (mark, self._row('stock', x, s[x]) if x is not None else '-'))
+            out.append('%s C %s' % (mark, self._row('candidate', y, c[y]) if y is not None else '-'))
+        return '\n'.join(out)[:9000]
+
+    def t_note(self, finding):
+        """a finding that must survive: it is kept in full when old tool results are elided, and handed
+        to the next attempt if this one is rejected or runs out of turns"""
+        self.notes.append(finding.strip())
+        return 'noted (%d notes)' % len(self.notes)
 
     def t_read_source(self, function):
         p = src_path(function)
@@ -263,10 +329,18 @@ class Session:
 TOOLS_SPEC = [
     ('diff_detail', 'The divergence of one context with N lines of surrounding calls (stock S: vs candidate C:).',
      {'context': 'string', 'lines': 'integer'}, ['context']),
-    ('calls', 'Calls of one context, in order, with r4..r7 (side = stock | candidate). Use start/count to page.',
+    ('calls', 'Calls of one context, in order, with r4..r7 (side = stock | candidate). #index uses the SAME numbering '
+     'as diff_detail. The two sides drift apart after a divergence: use align to pair them, not equal indexes.',
      {'side': 'string', 'context': 'string', 'start': 'integer', 'count': 'integer'}, ['side', 'context']),
-    ('effects', 'Every load/store/call/return from the call_index-th call of a context onward (side = stock | candidate).',
+    ('align', 'Stock calls around stock_index paired with the candidate calls they correspond to (sequence alignment '
+     'by function). Shows which call the candidate skipped, added or reordered.',
+     {'context': 'string', 'stock_index': 'integer', 'count': 'integer'}, ['context', 'stock_index']),
+    ('effects', 'Every load/store/call/return from call #call_index of a context onward (side = stock | candidate; '
+     'same numbering as diff_detail and calls).',
      {'side': 'string', 'context': 'string', 'call_index': 'integer', 'max_records': 'integer'}, ['side', 'context', 'call_index']),
+    ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
+     'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
+     {'finding': 'string'}, ['finding']),
     ('read_source', 'The C source file of a function (header gives its stock address).', {'function': 'string'}, ['function']),
     ('stock_disasm', 'Stock (original) disassembly of a function name or 8-hex-digit address.', {'function_or_address': 'string', 'length': 'integer'}, ['function_or_address']),
     ('candidate_asm', 'What fcc generated for a function (cpu/out/obj/<fn>.asm).', {'function': 'string'}, ['function']),
@@ -315,7 +389,11 @@ def guidance():
         "1. In your first reply, name the ONE thing you are chasing: the crash's suspect function if the case "
         "has a crash, otherwise the first divergence in the first diverging task context. Say why it is first.\n"
         "2. read_source + stock_disasm of that function. Write down where the C differs from what stock does "
-        "(a local written past its end, a value stock passes that the C drops, a wrong width, a missing call).\n"
+        "(a local written past its end, a value stock passes that the C drops, a wrong width, a missing call). "
+        "note every finding as you establish it (and every hypothesis you rule out): old tool results are "
+        "elided from your context, notes are not, and the next attempt starts from your notes.\n"
+        "   Call indexes are the same in diff_detail, calls, align and effects. After a divergence the two "
+        "sides drift: compare them with align, never by giving both sides the same index.\n"
         "3. If the difference is a known class (bestiary), run that class's fixer (dry run, then apply). "
         "Otherwise write_source the function so it does what stock does; compile; uninit.\n"
         "4. submit with the class, a one-paragraph summary, and the stock instructions that prove it.\n"
@@ -385,7 +463,17 @@ def case_text(case, s):
             parts.append('--- stock disassembly of %s ---\n%s' % (cr['culprit'], s.t_stock_disasm(cr['culprit'], 0x140)[:5000]))
     tasks = case['contexts']
     if tasks:
-        parts.append('FIRST DIVERGING TASK CONTEXT: %s\n%s' % (tasks[0], context_block(case['diff'], tasks[0])[:3500]))
+        blk = context_block(case['diff'], tasks[0])
+        parts.append('FIRST DIVERGING TASK CONTEXT: %s\n%s' % (tasks[0], blk[:3500]))
+        for what, rx in (('first r4 argument divergence', r'first r4 ARG divergence at call #(\d+)'),
+                         ('first call-sequence divergence', r'first divergence at call #(\d+)')):
+            m = re.search(rx, blk)
+            if m:
+                try:
+                    parts.append('%s of %s, aligned and untruncated (align tool):\n%s'
+                                 % (what, tasks[0], s.t_align(tasks[0], int(m.group(1)), 12)))
+                except Exception as e:
+                    log('case align failed: %s' % e)
         if len(tasks) > 1: parts.append('Other diverging task contexts: ' + ', '.join(tasks[1:]))
     parts.append('IRQ contexts (irqNN) differing early are timing jitter between builds: ignore them unless no '
                  'task context diverges. All summary lines:\n' + '\n'.join(summary_lines(case['diff'])))
@@ -393,6 +481,13 @@ def case_text(case, s):
 
 KEEP_TOOL_RESULTS = 8       # tool results sent in full; older ones are elided (the model can re-run a tool)
 TOOL_RESULT_CAP = 6000
+WRITE_BY = 15               # turn at which a session that has written nothing is told to test its hypothesis
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'read_source', 'stock_disasm', 'candidate_asm',
+             'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
+
+def notes_text(state):
+    n = state.get('notes') or []
+    return ''.join('\n    * %s' % x.replace('\n', '\n      ') for x in n)
 
 def compact(msgs):
     """what is SENT each turn: the system prompt, the case and every model message in full, the last
@@ -402,6 +497,7 @@ def compact(msgs):
     old = set(tool_idx[:-KEEP_TOOL_RESULTS])
     out = []
     for i, m in enumerate(msgs):
+        m = {k: v for k, v in m.items() if k != 'sig'}       # harness bookkeeping, not for the server
         if i in old:
             c = m.get('content') or ''
             m = dict(m, content=c[:400] + ('\n[... %d chars elided to save context; call the tool again if you need it]' % (len(c) - 400) if len(c) > 400 else ''))
@@ -424,14 +520,21 @@ def agent(state, turns):
              % (case['step'], case['step_text'], state['att']))
         state['msgs'] = [{'role': 'system', 'content': guidance()},
                          {'role': 'user', 'content': case_text(case, s) +
-                          ('\n\nEARLIER ATTEMPTS (rejected):\n' + state['prior'] if state['prior'] else '') +
+                          ('\n\nEARLIER ATTEMPTS on this case (their notes are established findings: build on '
+                           'them, do not redo them):\n' + state['prior'] if state['prior'] else '') +
                           '\n\nYou have %d turns. Follow the PROTOCOL.' % turns}]
         state['turn'] = 0
     else:
         live('\n\n#################### RESUMED at turn %d ####################\n' % state['turn'])
     msgs = state['msgs']
+    s.notes = list(state.get('notes', []))
+    seen = state.setdefault('seen', {})          # tool call signature -> turn it was first made
     while state['turn'] < turns and not state.get('submitted'):
         turn = state['turn']; left = turns - turn
+        if turn == WRITE_BY and not s.touched:
+            msgs.append({'role': 'user', 'content': '%d turns used and nothing written yet. Name your best hypothesis '
+                         'now (note it), then test it: write_source / run_fixer the change it implies. A rejected fix '
+                         'still teaches the next attempt; another turn of reading does not.' % turn})
         if left == 8:
             msgs.append({'role': 'user', 'content': '8 turns left. Stop investigating: make your best-supported fix '
                          '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
@@ -461,14 +564,42 @@ def agent(state, turns):
             name = tc['function']['name']; args = {}
             try:
                 args = json.loads(tc['function'].get('arguments') or '{}')
-                res = getattr(s, 't_' + name)(**args)
+                sig = name + json.dumps(args, sort_keys=True)
+                prev = seen.get(sig)
+                recent = [i for i, x in enumerate(msgs) if x.get('role') == 'tool'][-KEEP_TOOL_RESULTS:]
+                if (prev is not None and name in READ_ONLY
+                        and any(msgs[i].get('sig') == sig for i in recent)):
+                    res = ('REPEAT: you made this exact call at turn %d and its full result is still above. '
+                           'Re-reading it will not change it: act on it (note what it shows, or test a fix).' % prev)
+                else:
+                    seen.setdefault(sig, turn)
+                    res = getattr(s, 't_' + name)(**args)
+                    if name in ('write_source', 'run_fixer'): seen.clear()     # sources changed: reads may differ
             except Exception as e:
-                res = 'tool error: %s' % e
+                res = 'tool error: %s' % e; sig = None
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
             live('\n--- tool %s %s ---\n%s\n' % (name, json.dumps(args)[:400], str(res)[:6000]))
-            msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:TOOL_RESULT_CAP]})
+            msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:TOOL_RESULT_CAP], 'sig': sig})
         state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['submitted'] = s.submitted
+        state['notes'] = s.notes
         save(state)
+    if not state.get('submitted') and not state.get('handoff_done'):
+        # out of turns: one more turn, only to hand the findings on (the next attempt starts from them)
+        msgs.append({'role': 'user', 'content': 'Out of turns. Call note (one or more times) with everything you '
+                     'established and everything you ruled out, with the evidence, so the next attempt does not '
+                     'repeat your work. No other tool.'})
+        try:
+            m = llm(compact(msgs), state['turn'])
+            msgs.append({k: m[k] for k in ('role', 'content', 'tool_calls') if m.get(k) is not None})
+            for tc in m.get('tool_calls') or []:
+                if tc['function']['name'] == 'note':
+                    try: s.t_note(**json.loads(tc['function'].get('arguments') or '{}'))
+                    except Exception: pass
+            if not (m.get('tool_calls')) and (m.get('content') or '').strip():
+                s.notes.append(m['content'].strip()[:1500])
+        except Exception as e:
+            log('handoff turn failed: %s' % e)
+        state['notes'] = s.notes; state['handoff_done'] = True; save(state)
     json.dump(msgs, open(os.path.join(WORK, 'session_%d.json' % int(time.time())), 'w'), indent=1)
     s.submitted = state.get('submitted')
     return s
@@ -515,7 +646,8 @@ def judge(state, steps, a):
                 if '\n'.join(summary_lines(c2['diff'])) == state['before_sig']: verdict = 'no effect: the divergence is unchanged'
     if verdict:
         log('  REJECTED:', verdict); revert(touched)
-        state['prior'] += '\n- attempt %d (%s: %s) rejected: %s' % (state['att'], s_sub['class_id'], s_sub['summary'][:300], verdict)
+        state['prior'] += '\n- attempt %d (%s: %s) rejected: %s%s' % (state['att'], s_sub['class_id'], s_sub['summary'][:300], verdict,
+                                                                    ('\n  its notes:' + notes_text(state)) if state.get('notes') else '')
         build()
         return False
     log('  ACCEPTED:', s_sub['class_id'], s_sub['summary'][:200])
@@ -562,15 +694,18 @@ def main():
             s = agent(state, a.turns)
             if not s.submitted:
                 revert(state['touched'])
-                state['prior'] += '\n- attempt %d: no submit' % state['att']
-                state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None)
+                state['prior'] += '\n- attempt %d: ran out of turns without a fix.%s' % (
+                    state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.')
+                state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None,
+                             notes=[], seen={}, handoff_done=False)
             else:
                 state['phase'] = 'judging'
             save(state)
         if state['phase'] == 'judging':
             if judge(state, steps, a):
                 state.update(n=state['n'] + 1, phase='new_case'); save(state); continue
-            state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None, phase='session')
+            state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None, phase='session',
+                         notes=[], seen={}, handoff_done=False)
             save(state)
         if state['phase'] == 'session' and state['att'] >= a.attempts:
             log('case %d: no accepted fix after %d attempts' % (state['n'], a.attempts))
