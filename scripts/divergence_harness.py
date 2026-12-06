@@ -21,7 +21,7 @@ reverted on rejection. The cpu/ tree must be clean (committed) when the harness 
   divergence_harness.py [--cases N] [--attempts K] [--commit] [--turns T] [--scenario FILE]
 Logs and session transcripts: cpu/out/harness/.
 """
-import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys, time, urllib.request
+import argparse, datetime, difflib, glob, hashlib, json, os, re, subprocess, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -230,9 +230,41 @@ def stock_va(fn):
     m = re.search(r'@k10d \S+ @ 0x([0-9a-f]+)', open(p, errors='replace').read())
     return int(m.group(1), 16) if m else None
 
+class _CenteredMatcher(difflib.SequenceMatcher):
+    """SequenceMatcher that breaks equal-length ties by smallest |cand - stock| index shift
+    instead of leftmost, so repetitive call loops do not phase-shift to an earlier iteration."""
+    def __init__(self, a, b, lo_s, lo_c):
+        super().__init__(None, a, b, autojunk=False)
+        self._lo_s = lo_s
+        self._lo_c = lo_c
+
+    def find_longest_match(self, alo=0, ahi=None, blo=0, bhi=None):
+        a, b, b2j = self.a, self.b, self.b2j
+        if ahi is None: ahi = len(a)
+        if bhi is None: bhi = len(b)
+        besti, bestj, bestsize = alo, blo, 0
+        bestshift = 1 << 30
+        j2len = {}
+        nothing = []
+        lo_s, lo_c = self._lo_s, self._lo_c
+        for i in range(alo, ahi):
+            newj2len = {}
+            for j in b2j.get(a[i], nothing):
+                if j < blo: continue
+                if j >= bhi: break
+                k = newj2len[j] = j2len.get(j - 1, 0) + 1
+                if k >= bestsize:
+                    si = i - k + 1; sj = j - k + 1
+                    shift = abs((lo_c + sj) - (lo_s + si))
+                    if k > bestsize or shift < bestshift:
+                        besti, bestj, bestsize, bestshift = si, sj, k, shift
+            j2len = newj2len
+        return difflib.Match(besti, bestj, bestsize)
+
 class Session:
     def __init__(self, case):
         self.case = case; self.touched = set(); self.submitted = None; self.notes = []
+        self._first_div_cache = {}
 
     def _check_ctx(self, context):
         ok = set(self._seq('stock')) | set(self._seq('candidate'))
@@ -369,21 +401,37 @@ class Session:
             if len(out) >= int(max_records): break
         return '\n'.join(out) or 'no such call'
 
+    def _first_div(self, context, s, c):
+        """first call index where stock and candidate differ in function"""
+        if context not in self._first_div_cache:
+            self._first_div_cache[context] = next(
+                (i for i, (se, ce) in enumerate(zip(s, c)) if se[0] != ce[0]),
+                min(len(s), len(c)),
+            )
+        return self._first_div_cache[context]
+
     def _pairs(self, context, k):
         """(stock idx | None, cand idx | None) pairs around stock call #k, aligned by function"""
-        import difflib
         s = self._seq('stock').get(context) or []; c = self._seq('candidate').get(context) or []
         W = 400
         lo_s, hi_s = max(0, k - W), min(len(s), k + W)
-        lo_c, hi_c = max(0, k - 3 * W), min(len(c), k + 3 * W)
-        a = [e[0] for e in s[lo_s:hi_s]]; b = [e[0] for e in c[lo_c:hi_c]]
-        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-        pairs = []
+        first_div = self._first_div(context, s, c)
+        pre_hi = min(hi_s, first_div)
+        pairs = [(i, i) for i in range(lo_s, pre_hi)] if lo_s < pre_hi else []
+        if pre_hi >= hi_s:
+            if pre_hi == len(s) < len(c):
+                pairs += [(None, j) for j in range(pre_hi, min(len(c), k + W))]
+            return s, c, pairs
+        tail_lo_s = max(lo_s, first_div)
+        lo_c = max(first_div, k - 3 * W)
+        hi_c = min(len(c), k + 3 * W)
+        a = [e[0] for e in s[tail_lo_s:hi_s]]; b = [e[0] for e in c[lo_c:hi_c]]
+        sm = _CenteredMatcher(a, b, tail_lo_s, lo_c)
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             if op == 'equal':
-                pairs += [(lo_s + i1 + t, lo_c + j1 + t) for t in range(i2 - i1)]
+                pairs += [(tail_lo_s + i1 + t, lo_c + j1 + t) for t in range(i2 - i1)]
             else:
-                pairs += [(lo_s + i, None) for i in range(i1, i2)] + [(None, lo_c + j) for j in range(j1, j2)]
+                pairs += [(tail_lo_s + i, None) for i in range(i1, i2)] + [(None, lo_c + j) for j in range(j1, j2)]
         return s, c, pairs
 
     def t_align(self, context, stock_index, count=20):
@@ -1386,6 +1434,7 @@ class Session:
         self.case.setdefault('cand_orig', self.case['cand']); self.case.setdefault('diff_orig', self.case['diff'])
         self.case.setdefault('cand_map_orig', self.case.get('cand_map'))
         self.case['cand'] = ct; self.case['diff'] = diff; self.case['cand_map'] = tmap
+        self._first_div_cache.clear()
         for k_ in [k_ for k_ in vars(self) if k_.startswith('_ict_')]: delattr(self, k_)
         out.append('(the tools now read THIS run\'s trace: compare_call / call_site / align / diff_detail show the '
                    'candidate as it is with your edit)')
