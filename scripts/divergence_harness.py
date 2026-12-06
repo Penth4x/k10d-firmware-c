@@ -69,19 +69,36 @@ def build():
     errs = re.findall(r'^\s+(\w+)\s+(E\d{4}\w:.*)$', out, re.M)
     return rc == 0, errs, out[-3000:]
 
+# The boot is over when the firmware stops running NEW code: quiet=N exits once no function has
+# been called for the first time in N instructions (both images end at the same STATE, not at an
+# instruction count -- the candidate needs more instructions for the same work). N must exceed the
+# longest boot sleep: stock has three timed waits of 33.0M instructions with no new function; the
+# last new function runs at 107.4M (stock) / 112.7M (candidate). The deadline fails a boot that
+# never settles (a hang or a loop that keeps reaching new code).
+BOOT_INPUT = 'quiet=50000000~400000000:exit'
+STOCK_BOOT = os.path.join(TRACES, 'stock_boot_quiet50m.etr')
+
+def boot_trace(image, et):
+    rc, out = sh('FRN_INPUT=%s FRN_ETRACE=%s %s -machine k10d -bios %s -display none -serial null -monitor none'
+                 % (BOOT_INPUT, et, QEMU, image), timeout=3600)
+    return rc, out
+
 def gate():
-    """regression over the boot: stock share, etr diff, BADPC"""
-    et = os.path.join(WORK, 'cand_1g2.etr')
-    rc, out = sh('FRN_ETRACE=%s FRN_ETRACE_MAXINSN=1200000000 %s -machine k10d -bios %s -display none -serial null -monitor none'
-                 % (et, QEMU, CAND_BIN), timeout=3600)
+    """regression over the boot (until it has settled): stock share, etr diff, BADPC"""
+    if not os.path.exists(STOCK_BOOT):
+        rc, out = boot_trace(STOCK_BIN, STOCK_BOOT)
+        if rc != 0: sys.exit('stock boot did not settle (%s): %s' % (BOOT_INPUT, out[-500:]))
+    et = os.path.join(WORK, 'cand_boot.etr')
+    rc, out = boot_trace(CAND_BIN, et)
     badpc = '[BADPC]' in out
+    settled = rc == 0
     rc, share = sh(['python3', os.path.join(HERE, 'stock_share.py'), et, '--top', '0'], timeout=3600)
     m = re.search(r'\(([\d.]+)%\)', share); pct = float(m.group(1)) if m else 100.0
-    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', os.path.join(TRACES, 'stock_1g2.etr'), et, '--ctx', '6'], timeout=3600)
+    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', STOCK_BOOT, et, '--ctx', '6'], timeout=3600)
     bad = [l for l in diff.splitlines() if re.match(r'^t\d+:', l) and 'identical' not in l]
     ident = len(re.findall(r'^t\d+: \d+ calls identical', diff, re.M))
-    ok = not badpc and pct < 1.0 and not bad
-    return ok, dict(badpc=badpc, stock_share=pct, identical=ident, diverging=bad, diff=diff)
+    ok = settled and not badpc and pct < 1.0 and not bad
+    return ok, dict(settled=settled, badpc=badpc, stock_share=pct, identical=ident, diverging=bad, diff=diff)
 
 def scenario_steps(path):
     return [s for s in ''.join(l for l in open(path) if not l.startswith('#')).replace('\n', '').split(';') if s.strip()]
@@ -715,7 +732,7 @@ def judge(state, steps, a):
     if not ok: verdict = 'build failed: %s' % errs[:5]
     else:
         g_ok, g = gate()
-        if not g_ok: verdict = 'boot regression gate failed: share %.2f%%, badpc %s, diverging %s' % (g['stock_share'], g['badpc'], g['diverging'][:4])
+        if not g_ok: verdict = 'boot regression gate failed: settled %s, share %.2f%%, badpc %s, diverging %s' % (g['settled'], g['stock_share'], g['badpc'], g['diverging'][:4])
         else:
             sc2 = run_scenario(steps, os.path.join(WORK, 'scenario'))
             if sc2['reached'] < sc['reached']: verdict = 'scenario got worse: reached step %d, was %d' % (sc2['reached'], sc['reached'])
