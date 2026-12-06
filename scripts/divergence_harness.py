@@ -33,7 +33,8 @@ CAND_BIN = os.path.join(ROOT, 'cpu', 'out', 'candidate_FWDC162B.BIN')
 WORK = os.path.join(ROOT, 'cpu', 'out', 'harness')
 LLM = os.environ.get('HARNESS_LLM', 'http://localhost:8841/v1/chat/completions')
 MODEL = os.environ.get('HARNESS_MODEL', 'qwen3.8-27b')
-ENV = dict(os.environ, SOFTUNE='/home/memorai/k10d-re/softune', FW131=STOCK_BIN)
+ENV = dict(os.environ, SOFTUNE='/home/memorai/k10d-re/softune', FW131=STOCK_BIN,
+           FRN_ETRACE_REGS='1')     # traces carry r8-r11 at every call/return (clobber_check)
 FIXERS = {   # class fixers the model may run (name -> argv after the script); dry run unless apply
     'fix_frame_struct': ['fix_frame_struct.py'],
     'fix_stk_frame_alias': ['fix_stk_frame_alias.py'],
@@ -104,10 +105,10 @@ def gate():
 def scenario_steps(path):
     return [s for s in ''.join(l for l in open(path) if not l.startswith('#')).replace('\n', '').split(';') if s.strip()]
 
-def run_scenario(steps, prefix, trace=None, image=CAND_BIN):
+def run_scenario(steps, prefix, trace=None, image=CAND_BIN, extra_env=None):
     cmd = ['python3', os.path.join(HERE, 'input_run.py'), image, prefix, ';'.join(steps), '--timeout', '1200']
     if trace: cmd += ['--trace', trace]
-    rc, out = sh(cmd, timeout=1800)
+    rc, out = sh(cmd, timeout=1800, env=dict(ENV, **(extra_env or {})))
     done = [int(x) for x in re.findall(r'\[input\] step (\d+) ', out)]
     fail = re.search(r'FAIL step (\d+)', out)
     return dict(passed='RESULT: PASS' in out, reached=max(done) if done else -1,
@@ -121,6 +122,10 @@ def case_for_step(steps, k):
     st = os.path.join(TRACES, 'harness_stock_%s.etr' % h)
     if not os.path.exists(st):
         run_scenario(script, os.path.join(WORK, 'stock_' + h), trace=st, image=STOCK_BIN)
+    ar = st[:-4] + '.arity'
+    if not os.path.exists(ar):      # which argument registers each stock function actually reads (arity_check)
+        run_scenario(script, os.path.join(WORK, 'stock_ar_' + h), trace=os.path.join(WORK, 'stock_arity_tmp.etr'),
+                     image=STOCK_BIN, extra_env={'FRN_ARITY': ar, 'FRN_ETRACE_REGS': '0'})
     ct = os.path.join(WORK, 'cand_case.etr')
     r = run_scenario(script, os.path.join(WORK, 'cand_' + h), trace=ct)
     cm = snapshot_map(ct)
@@ -221,14 +226,14 @@ class Session:
         ck = (tr, os.path.getmtime(tr))
         if ck in Session.SEQ: return Session.SEQ[ck]
         cand = side != 'stock'; M = maps_for(self.case.get('cand_map')); per = {}; depth = {}; skip = {}
-        for r in etr.decode(tr):
+        for pos, r in enumerate(etr.decode(tr)):
             ctx = r[1]
             if r[2] == 0x20:
                 st = skip.setdefault(ctx, [])
                 if cand and r[3] in M.traps: st.append(True); continue
                 st.append(False)
                 f, _ = M.fn(r[3], cand)
-                per.setdefault(ctx, []).append((f, depth.get(ctx, 0), r))
+                per.setdefault(ctx, []).append((f, depth.get(ctx, 0), r, pos))
                 depth[ctx] = depth.get(ctx, 0) + 1
             elif r[2] == 0x21:
                 st = skip.get(ctx) or [False]
@@ -239,7 +244,7 @@ class Session:
     def _row(self, side, j, e):
         import etr
         self._M = maps_for(self.case.get('cand_map'))
-        f, d, r = e
+        f, d, r = e[:3]
         return '#%-6d %10d %s%s' % (j, r[0], '  ' * min(d, 30), etr.fmt(self._M, r, side != 'stock'))
 
     def t_calls(self, side, context, start=0, count=30):
@@ -255,20 +260,21 @@ class Session:
         if bad: return bad
         seq = self._seq(side).get(context) or []
         if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s (it has %d)' % (call_index, context, len(seq))
-        ic0 = seq[int(call_index)][2][0]
+        pos0 = seq[int(call_index)][3]     # the exact record: icounts repeat within a 64K-instruction window
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         self._M = maps_for(self.case.get('cand_map'))
         out = []; on = False; prev = collections.deque(maxlen=max(0, int(before)))
-        for r in etr.decode(tr):
+        for pos, r in enumerate(etr.decode(tr)):
             if r[1] != context: continue
-            if not on and r[2] == 0x20 and r[0] == ic0:
-                on = r[3] == seq[int(call_index)][2][3]
+            if not on and pos == pos0:
+                on = True
                 if on and prev:
                     out += ['%10d %s' % (q[0], etr.fmt(self._M, q, side != 'stock')) for q in prev]
                     out.append('---- call #%s ----' % call_index)
             if not on:
                 if before: prev.append(r)
                 continue
+            if r[2] == 0x25: continue          # r8-r11 snapshots: clobber_check reads them
             out.append('%10d %s' % (r[0], etr.fmt(self._M, r, side != 'stock')))
             if len(out) >= int(max_records): break
         return '\n'.join(out) or 'no such call'
@@ -313,13 +319,13 @@ class Session:
         import etr
         self._M = maps_for(self.case.get('cand_map'))
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        ic0, tgt = entry[2][0], entry[2][3]; pages = entry[2][9]
+        pos0 = entry[3]; pages = entry[2][9]
         in_stk = lambda a: any(p and p - 0x4000 <= a < p + 0x8000 for p in pages)
         on = False; depth = 0; out = []
-        for r in etr.decode(tr):
+        for pos, r in enumerate(etr.decode(tr)):
             if r[1] != context: continue
             if not on:
-                on = r[2] == 0x20 and r[0] == ic0 and r[3] == tgt
+                on = pos == pos0
                 continue
             if r[2] == 0x20:
                 if depth == 0: out.append(['CALL', None, self._M.name.get(self._M.fn(r[3], side != 'stock')[0], '0x%x' % r[3]), None])
@@ -412,12 +418,12 @@ class Session:
         a0 = int(str(address), 16) if isinstance(address, str) else int(address)
         seq = self._seq(side).get(context) or []
         if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s' % (call_index, context)
-        ic0, tgt = seq[int(call_index)][2][0], seq[int(call_index)][2][3]
+        pos0 = seq[int(call_index)][3]
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         cand = side != 'stock'; stk = {}; hits = []
-        for r in etr.decode(tr):
+        for pos, r in enumerate(etr.decode(tr)):
             if r[2] == 0x20:
-                if r[1] == context and r[0] == ic0 and r[3] == tgt: break
+                if pos == pos0: break
                 stk.setdefault(r[1], []).append(r[3])
             elif r[2] == 0x21:
                 if stk.get(r[1]): stk[r[1]].pop()
@@ -441,7 +447,7 @@ class Session:
         if not hasattr(self, key):
             d = collections.defaultdict(collections.Counter)
             for ctx, seq in self._seq(side).items():
-                for f, _, r in seq:
+                for f, _, r, *_ in seq:
                     d[r[4]][self._M.name.get(f, hex(r[3])) if f is not None else hex(r[3])] += 1
             setattr(self, key, d)
         return getattr(self, key)
@@ -576,11 +582,11 @@ class Session:
         call or ldm/stm), plus the call's delay slot."""
         import etr, collections
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        ic0, tgt = e[2][0], e[2][3]; recent = collections.deque(maxlen=40)
-        for r in etr.decode(tr):
+        pos0 = e[3]; recent = collections.deque(maxlen=40)
+        for pos, r in enumerate(etr.decode(tr)):
             if r[1] != context: continue
             if r[2] == 0x20:
-                if r[0] == ic0 and r[3] == tgt: break
+                if pos == pos0: break
                 recent.clear()                          # a nested call: its effects are not ours
             elif r[2] < 0x20: recent.append(r)
         recs = list(recent)
@@ -655,18 +661,18 @@ class Session:
         if bad: return bad
         s = self._seq('stock').get(context) or []; k = int(stock_index)
         if not 0 < k < len(s): return 'need a stock call index > 0 in %s (it has %d calls)' % (context, len(s))
-        a_ic, a_t = s[k - 1][2][0], s[k - 1][2][3]; b_ic, b_t = s[k][2][0], s[k][2][3]
+        a_pos, b_pos = s[k - 1][3], s[k][3]
         between = []; state = 0
-        for r in etr.decode(self.case['stock']):
+        for pos, r in enumerate(etr.decode(self.case['stock'])):
             if state == 0:
-                if r[1] == context and r[2] == 0x20 and r[0] == a_ic and r[3] == a_t: state = 1
+                if pos == a_pos: state = 1
                 continue
-            if r[1] == context and r[2] == 0x20 and r[0] == b_ic and r[3] == b_t: break
+            if pos == b_pos: break
             if r[2] == 0x20 and r[1] != context: between.append(r)
         if not between: return 'nothing ran in other contexts between stock calls #%d and #%d of %s: it did not block there' % (k - 1, k, context)
         cand_fns = collections.Counter()
         for ctx, seq in self._seq('candidate').items():
-            for f, _, _ in seq: cand_fns[f] += 1
+            for f, *_ in seq: cand_fns[f] += 1
         # what identifies the wait: the object/id the task blocked on (r4 of its last calls before blocking,
         # small ids included) and the values it uses right after resuming (the message a send delivers)
         def nonstk(e, v): return v and v != 0xffffffff and not any(p_ and p_ - 0x4000 <= v < p_ + 0x8000 for p_ in e[2][9])
@@ -700,6 +706,76 @@ class Session:
         out.append('\nLast wake-ups before it resumed:')
         out += tail[-12:]
         return '\n'.join(out)[:5800]
+
+    def t_clobber_check(self, context, call_index, side='candidate'):
+        """callee-saved registers (r8-r11) across one call and every call nested in it: lists each call that
+        RETURNS with r8-r11 different from what it had on entry (a function that does not preserve them,
+        or whose saved copy on the stack was overwritten -- a frame overrun). Deepest first: the deepest one
+        is the clobberer. Needs a trace recorded with FRN_ETRACE_REGS=1 (case / try_fix traces are)."""
+        import etr
+        self._M = maps_for(self.case.get('cand_map'))
+        bad = self._check_ctx(context)
+        if bad: return bad
+        seq = self._seq(side).get(context) or []
+        if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s' % (call_index, context)
+        pos0 = seq[int(call_index)][3]
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        stack = []; state = 0; changed = []; pending = None; nregs = 0; cand = side != 'stock'
+        for pos, r in enumerate(etr.decode(tr)):
+            if r[1] != context: continue
+            if state == 0:
+                if pos == pos0:
+                    state = 1; pending = ('call', r)
+                continue
+            if r[2] == 0x25:
+                nregs += 1
+                if pending and pending[0] == 'call':
+                    stack.append([pending[1], r[3:7]])
+                elif pending and pending[0] == 'ret' and pending[2]:
+                    fr = pending[2]
+                    if tuple(r[3:7]) != tuple(fr[1]):
+                        diffs = ['r%d 0x%x -> 0x%x' % (8 + k, a, b) for k, (a, b) in enumerate(zip(fr[1], r[3:7])) if a != b]
+                        f, _ = self._M.fn(fr[0][3], cand)
+                        changed.append((len(stack), self._M.name.get(f, hex(fr[0][3])), ', '.join(diffs), fr[0][0]))
+                    if not stack: break
+                pending = None
+            elif r[2] == 0x20:
+                pending = ('call', r)
+            elif r[2] == 0x21:
+                pending = ('ret', r, stack.pop() if stack else None)
+        if not nregs:
+            return 'this trace has no register records (recorded without FRN_ETRACE_REGS=1); try_fix records them'
+        if not changed:
+            return 'every call under %s #%s returned with r8-r11 unchanged: no callee-saved clobber here' % (context, call_index)
+        changed.sort(key=lambda c: -c[0])
+        return ('calls under %s #%s that RETURN with callee-saved registers changed (deepest first -- the deepest '
+                'is the clobberer; its callers just pass the damage up):\n%s'
+                % (context, call_index, '\n'.join('  depth %d  %-44s %s   (icount ~%d)' % c for c in changed[:20])))
+
+    def t_arity_check(self, function):
+        """which argument registers (r4..r7) STOCK's function actually reads, measured in the stock run of this
+        case, against the number of parameters the C prototype declares: a C prototype with fewer parameters
+        drops arguments stock passes (callers never set them); with more, it reads garbage"""
+        st = self.case['stock'][:-4] + '.arity'
+        if not os.path.exists(st): return 'no stock arity data for this case yet (it is recorded with the case)'
+        va = stock_va(function)
+        if va is None: return 'unknown function %s' % function
+        row = None
+        for line in open(st):
+            f = line.split()
+            if len(f) >= 4 and int(f[0], 16) == va: row = f; break
+        rc, proto = sh(['grep', '-hE', r'\b%s\s*\(' % re.escape(function), 'cpu/include/funcs.h'])
+        proto = proto.strip().splitlines()[0] if proto.strip() else '(no prototype)'
+        m = re.search(r'\((.*)\)', proto); params = m.group(1).strip() if m else ''
+        n = 0 if params in ('', 'void') else len(params.split(','))
+        if not row: return '%s was not executed in the stock run of this case; prototype: %s' % (function, proto)
+        used = int(row[2], 16); a = int(row[1])
+        regs = [('r%d' % (4 + k)) for k in range(4) if used & (1 << k)]
+        verdict = ('MATCH' if a == min(n, 4) else
+                   'C DECLARES FEWER (%d) than stock reads (%d): callers drop arguments stock passes' % (n, a) if n < a else
+                   'C declares more (%d) than stock reads (%d): extra parameters are unused or read garbage' % (n, a))
+        return ('%s: stock reads %s (arity %d, %s calls); C prototype has %d parameter(s): %s\n  -> %s'
+                % (function, ', '.join(regs) or 'no argument registers', a, row[3], n, proto, verdict))
 
     def t_note(self, finding):
         """a finding that must survive: it is kept in full when old tool results are elided, and handed
@@ -1088,6 +1164,13 @@ TOOLS_SPEC = [
     ('restore_rejected', 'Re-apply the edit an earlier attempt submitted (rejected by the judge) -- when the prior-attempts '
      'text shows it was more faithful to stock than the original, start from it and fix what it broke.',
      {'attempt': 'string'}, ['attempt']),
+    ('clobber_check', 'Callee-saved registers (r8-r11) across one call and everything nested in it: lists each call that '
+     'returns with r8-r11 changed, deepest first -- the deepest is the function that clobbers them (no save, or a '
+     'frame overrun over its saved copy). Use it when a value held in r8-r11 is garbage after a call.',
+     {'context': 'string', 'call_index': 'integer', 'side': 'string'}, ['context', 'call_index']),
+    ('arity_check', 'Which argument registers stock\'s function actually reads (measured in the stock run) vs the number '
+     'of parameters its C prototype declares: finds dropped or extra arguments (B-3 / B-20).',
+     {'function': 'string'}, ['function']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -1391,7 +1474,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
