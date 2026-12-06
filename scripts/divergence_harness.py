@@ -319,11 +319,13 @@ class Session:
                 on = r[2] == 0x20 and r[0] == ic0 and r[3] == tgt
                 continue
             if r[2] == 0x20:
-                if depth == 0: out.append(('CALL', None, self._M.name.get(self._M.fn(r[3], side != 'stock')[0], '0x%x' % r[3]), None))
+                if depth == 0: out.append(['CALL', None, self._M.name.get(self._M.fn(r[3], side != 'stock')[0], '0x%x' % r[3]), None])
                 depth += 1
             elif r[2] == 0x21:
                 if depth == 0: out.append(('RET', None, r[4], None)); break
                 depth -= 1
+                if depth == 0 and out and out[-1][0] == 'CALL':      # what the nested call returned (branches read it)
+                    out[-1][3] = r[4]
             elif r[2] < 0x20 and depth == 0:
                 k = ('ST' if r[2] & 0x10 else 'LD') + str((r[2] & 0xf) * 8)
                 v = r[4]
@@ -342,13 +344,29 @@ class Session:
         k = int(stock_index); s, c, pairs = self._pairs(context, k)
         y = next((yy for xx, yy in pairs if xx == k), None)
         if k >= len(s): return 'no stock call #%d in %s' % (k, context)
-        if y is None: return 'stock call #%d has no candidate counterpart (see align)' % k
+        if y is None:
+            # a call the candidate SKIPPED (or added) was decided in its parent: compare the parent instead --
+            # its loads show the value the branch decision read
+            d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
+            if par is None: return 'stock call #%d has no candidate counterpart and no parent in %s' % (k, context)
+            return ('stock call #%d (%s) has no candidate counterpart: the candidate skipped it, so the decision was '
+                    'made in its parent, stock call #%d. Comparing the parent:\n\n%s'
+                    % (k, self._M.name.get(s[k][0], '?') if hasattr(self, '_M') else '?', par,
+                       self.t_compare_call(context, par, include_stack)) +
+                    '\n\nIf no load, store or returned value above differs (other than the skipped call), the inputs '
+                    'are the same and the candidate\'s C DECIDES differently: compare the parent\'s C (read_source) '
+                    'with its stock branch around the call (stock_disasm of the parent) -- a wrong condition, a '
+                    'missing call, or a call the decompiler folded into a different branch.')
         A = self._own('stock', context, s[k], 2000); B = self._own('candidate', context, c[y], 2000)
         if not include_stack:    # frame layouts and spills differ by compiler: stack traffic never lines up
             A = [e for e in A if e[1] != 'stk']; B = [e for e in B if e[1] != 'stk']
         key = lambda e: (e[0], e[1] if e[1] == 'stk' or e[0] in ('CALL', 'RET') else e[1], e[2] if e[0] == 'CALL' else None)
+        def retv(v):        # a returned code pointer / stack address compares by kind, not raw value
+            if v is None: return None
+            if 0x10000000 <= v < 0x10c00000: return 'code'
+            return v
         sm = difflib.SequenceMatcher(None, [key(e) for e in A], [key(e) for e in B], autojunk=False)
-        fmt = lambda e: ('%s %s' % (e[0], e[2]) if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
+        fmt = lambda e: ('%s %s%s' % (e[0], e[2], ' -> r4=0x%x' % e[3] if e[3] is not None else '') if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
                          else '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2]))
         d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
         out = ['stock call #%d (cand #%d): %s -- own loads/stores, stock | candidate%s' % (
@@ -360,7 +378,9 @@ class Session:
             for t in range(max(i2 - i1, j2 - j1)):
                 a = A[i1 + t] if i1 + t < i2 else None; b = B[j1 + t] if j1 + t < j2 else None
                 diff = op != 'equal' or (a[0] in ('LD8', 'LD16', 'LD32', 'ST8', 'ST16', 'ST32', 'RET')
-                                         and a[2] != b[2] and not (a[1] == 'stk' and b[1] == 'stk' and a[0].startswith('ST')))
+                                         and a[2] != b[2] and not (a[1] == 'stk' and b[1] == 'stk' and a[0].startswith('ST'))) \
+                       or (a[0] == 'CALL' and retv(a[3]) != retv(b[3]) and not (
+                           any(p_ and p_ - 0x4000 <= (a[3] or 0) < p_ + 0x8000 for p_ in s[k][2][9])))
                 rows.append([('!=' if diff else '  '), a, b])
         # the same access on both sides, only in a different order (scheduling): '~', not a difference
         for n, r in enumerate(rows):
