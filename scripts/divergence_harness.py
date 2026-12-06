@@ -1847,6 +1847,11 @@ def agent(state, turns):
                          '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
         elif left == 2:
             msgs.append({'role': 'user', 'content': 'Last turns: call submit now.'})
+        # the guidance as the code says NOW: a hot reload resumes with the saved messages, and a guidance fix
+        # made mid-session must reach the running model (unchanged text keeps the server's prompt cache)
+        if msgs and msgs[0].get('role') == 'system':
+            g_ = guidance()
+            if msgs[0]['content'] != g_: msgs[0]['content'] = g_; log('  guidance updated in the running session')
         m = None
         while m is None:
             try:
