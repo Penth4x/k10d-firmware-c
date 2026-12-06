@@ -2067,10 +2067,13 @@ def notes_text(state):
     n = state.get('notes') or []
     return ''.join('\n    * %s' % x.replace('\n', '\n      ') for x in n)
 
-def compact(msgs):
+NOTES_CAP = 3500
+
+def compact(msgs, notes=None):
     """what is SENT each turn: the system prompt, the case and every model message in full, the last
-    KEEP_TOOL_RESULTS tool results in full, older tool results cut to their head. The full history stays
-    in the checkpoint and the transcript."""
+    KEEP_TOOL_RESULTS tool results in full, older tool results cut to their head. When notes exist,
+    append a bounded ESTABLISHED NOTES block to the final message only so the earlier prefix stays
+    unchanged for the server's KV prompt cache. The full history stays in the checkpoint and transcript."""
     tool_idx = [i for i, m in enumerate(msgs) if m.get('role') == 'tool']
     old = set(tool_idx[:-KEEP_TOOL_RESULTS])
     # the model's own thinking is passed back (the template renders every assistant turn's <think>):
@@ -2088,6 +2091,18 @@ def compact(msgs):
             c = m.get('content') or ''
             m = dict(m, content=c[:400] + ('\n[... %d chars elided to save context; call the tool again if you need it]' % (len(c) - 400) if len(c) > 400 else ''))
         out.append(m)
+    if notes and len(out) > 2 and out[-1].get('role') in ('tool', 'user'):
+        kept = []; total = 0
+        for n in reversed(notes):
+            line = '  * ' + n.replace('\n', ' ')
+            if kept and total + len(line) + 1 > NOTES_CAP:
+                break
+            kept.append(line); total += len(line) + 1
+        kept.reverse()
+        omitted = len(notes) - len(kept)
+        hdr = '\n\n[ESTABLISHED NOTES (%d%s) -- already established this attempt; build on them, do not re-derive:]\n' % (
+            len(notes), (', showing newest %d' % len(kept)) if omitted else '')
+        out[-1] = dict(out[-1], content=(out[-1].get('content') or '') + hdr + '\n'.join(kept))
     return out
 
 CKPT = None
@@ -2144,7 +2159,7 @@ def agent(state, turns):
         m = None
         while m is None:
             try:
-                view = compact(msgs)
+                view = compact(msgs, s.notes)
                 size = sum(len(json.dumps(x)) for x in view)
                 log('  turn %d: sending %d messages, %d chars (~%dk tokens)' % (turn, len(view), size, size // 3500))
                 live('\n[context: %d messages, %d chars, ~%dk tokens]' % (len(view), size, size // 3500))
@@ -2210,7 +2225,7 @@ def agent(state, turns):
                      'established and everything you ruled out, with the evidence, so the next attempt does not '
                      'repeat your work. No other tool.'})
         try:
-            m = llm(compact(msgs), state['turn'])
+            m = llm(compact(msgs, s.notes), state['turn'])
             msgs.append({k: m[k] for k in ('role', 'content', 'reasoning_content', 'tool_calls') if m.get(k) is not None})
             for tc in m.get('tool_calls') or []:
                 if tc['function']['name'] == 'note':

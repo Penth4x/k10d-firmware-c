@@ -371,5 +371,37 @@ class TestFindCallsAndCallsUX(unittest.TestCase):
         self.assertIn('find_calls', dh.READ_ONLY)
 
 
+class TestCompactNotes(unittest.TestCase):
+    def test_notes_attached_to_last_message_only_keeping_prefix_stable(self):
+        msgs = [
+            {'role': 'system', 'content': 'sys'},
+            {'role': 'user', 'content': 'case'},
+            {'role': 'assistant', 'content': 'a1'},
+            {'role': 'tool', 'content': 'res1', 'sig': 's1'},
+        ]
+        v1 = dh.compact(msgs, ['fact A'])
+        v2 = dh.compact(msgs, ['fact A', 'fact B'])
+        # Prefix messages 0..-2 are byte-identical regardless of notes growth
+        self.assertEqual(v1[:-1], v2[:-1])
+        self.assertNotIn('ESTABLISHED NOTES', v1[0]['content'])
+        self.assertNotIn('ESTABLISHED NOTES', v1[1]['content'])
+        self.assertIn('fact A', v1[-1]['content'])
+        self.assertIn('fact B', v2[-1]['content'])
+        # Original msgs not mutated
+        self.assertEqual(msgs[-1]['content'], 'res1')
+
+    def test_notes_bounded_keeping_newest(self):
+        msgs = [
+            {'role': 'system', 'content': 'sys'},
+            {'role': 'user', 'content': 'case'},
+            {'role': 'tool', 'content': 'res'},
+        ]
+        many = ['note %03d: ' % i + ('x' * 200) for i in range(40)]
+        v = dh.compact(msgs, many)
+        self.assertIn('showing newest', v[-1]['content'])
+        self.assertIn('note 039:', v[-1]['content'])
+        self.assertNotIn('note 000:', v[-1]['content'])
+
+
 if __name__ == '__main__':
     unittest.main()
