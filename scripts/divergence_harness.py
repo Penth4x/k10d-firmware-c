@@ -1522,20 +1522,26 @@ class Session:
             if v is None: return '?'
             kd = kind(v, pa)
             return 'stack' if kd == 'stack' else fname(v, cand) if kd == 'code' else '0x%x' % v
-        out = ['stock call #%d (cand #%d) %s -- arguments followed through pointers (RAM replayed from the '
-               'traces; ? = never written in the trace)' % (k, y, self._M.name.get(es[0], '?'))]
+        fn_name = self._M.name.get(es[0], '?') if es[0] is not None else '?'
+        d0 = s[k][1]; par = next((j_ for j_ in range(k - 1, max(-1, k - 20000), -1) if s[j_][1] < d0), None)
+        par_name = self._M.name.get(s[par][0], '?') if par is not None else None
+        out = ['stock call #%d (cand #%d) %s %s -- arguments followed through pointers (RAM & stack structs replayed from the '
+               'traces; ? = never written in the trace)%s' % (
+                   k, y, fn_name, source_banner(fn_name),
+                   '\n(called by stock call #%d %s %s)' % (par, par_name, source_tag(par_name)) if par is not None else '')]
         n = max(1, min(int(words), 32))
         for j in range(4):
             vs, vc = es[2][5 + j], ec[2][5 + j]
             ks, kc = kind(vs, es[2][9]), kind(vc, ec[2][9])
-            if ks == 'ram' and kc == 'ram':
+            if ks in ('ram', 'stack') and kc in ('ram', 'stack'):
                 ws, wc = ms.words(vs, n), mc.words(vc, n)
                 rows = []; unknown = []
                 for o, (a, b) in enumerate(zip(ws, wc)):
                     r_ = eq(a, b, es[2][9], ec[2][9], 1)
                     if r_ == '!=': rows.append('     +0x%02x: %-28s | %-28s' % (4 * o, show(a, es[2][9], False), show(b, ec[2][9], True)))
                     elif r_ == '?': unknown.append('+0x%02x' % (4 * o))
-                same = 'same address' if vs == vc else 'different addresses'
+                where = 'stack struct, ' if (ks == 'stack' or kc == 'stack') else ''
+                same = where + ('same address' if vs == vc else 'different addresses')
                 out.append('  r%d: stock 0x%x | cand 0x%x (%s) -> %s%s' % (4 + j, vs, vc, same,
                            'contents DIFFER:' if rows else 'contents equal over %d words' % n,
                            ('  [unknown, never written in the trace: %s]' % ' '.join(unknown)) if unknown else ''))

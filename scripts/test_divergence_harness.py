@@ -792,5 +792,41 @@ class TestHwstArmingResolution(unittest.TestCase):
             self.assertIn('dst 0x80869480', out_img)
 
 
+class TestCompareArgsStackStruct(unittest.TestCase):
+    def test_compare_args_dereferences_stack_struct_arguments(self):
+        s = dh.Session({'stock': 's.etr', 'cand': 'c.etr'})
+        # Call #0 parent (depth 0), call #1 child (depth 1) with r7 pointing into stack page 0x801ec000
+        es_seq = [
+            (0x10505000, 0, (1000, 't14', 0x20, 0x10505000, 0, 0, 0, 0, 0, (0x801ec000,)), 10, None),
+            (0x10505030, 1, (1000, 't14', 0x20, 0x10505030, 0, 0x8052c29c, 1, 0, 0x801eca58, (0x801ec000,)), 20, None),
+        ]
+        ec_seq = [
+            (0x10505000, 0, (1000, 't14', 0x20, 0x10505000, 0, 0, 0, 0, 0, (0x801ec000,)), 10, None),
+            (0x10505030, 1, (1000, 't14', 0x20, 0x10505030, 0, 0x8052c29c, 1, 0, 0x801eca50, (0x801ec000,)), 20, None),
+        ]
+        s._pairs = lambda ctx, k: (es_seq, ec_seq, [(0, 0), (1, 1)])
+        class FakeMem:
+            def __init__(self, data):
+                self._data = data
+            def at(self, pos):
+                return self
+            def words(self, addr, n):
+                return self._data.get(addr, [None] * n)[:n]
+        ms = FakeMem({0x8052c29c: [1, 2, 3, 4], 0x801eca58: [0x16, 0, 0x120, 0x89f97000]})
+        mc = FakeMem({0x8052c29c: [1, 2, 3, 4], 0x801eca50: [0x16, 0, 0x8000000, 0x80684d14]})
+        s._mem = lambda side: ms if side == 'stock' else mc
+        fake_m = mock.MagicMock()
+        fake_m.name = {0x10505000: 'build_and_send_structured_packet',
+                       0x10505030: 'configure_sensor_readout_params_10505030'}
+        fake_m.fn.side_effect = lambda a, c=False: (a, 0)
+        with mock.patch.object(dh, 'maps_for', return_value=fake_m):
+            out = s.t_compare_args('t14', 1, words=4)
+        self.assertIn('stack struct, different addresses', out)
+        self.assertIn('contents DIFFER:', out)
+        self.assertIn('+0x08: 0x120', out)
+        self.assertIn('0x8000000', out)
+        self.assertIn('called by stock call #0 build_and_send_structured_packet [C]', out)
+
+
 if __name__ == '__main__':
     unittest.main()
