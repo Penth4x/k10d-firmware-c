@@ -620,6 +620,34 @@ class Session:
         hits = [l for l in out.splitlines() if 'uninitialized' in l]
         return '\n'.join(hits) or 'no uninitialised reads'
 
+    def t_try_fix(self):
+        """rebuild with your edits and re-run the case to the failing step: did the lead move, vanish, or
+        did the crash change? NOT final -- the session continues, your edits stay; revert or refine and try
+        again. Costs ~3-5 minutes. Use it the moment you can name the wrong statement."""
+        if not self.touched: return 'nothing written yet: write_source (or run_fixer apply) first'
+        t0 = time.time()
+        ok, errs, tail = build()
+        if not ok: return 'BUILD FAILED -- fix the code: %s' % (errs[:6] or tail[-800:])
+        ct = os.path.join(WORK, 'try_case.etr')
+        r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct)
+        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4'], timeout=3600)
+        crash = crash_of(r['out'])
+        before = [l for l in summary_lines(self.case['diff']) if l.startswith('t')]
+        after = [l for l in summary_lines(diff) if l.startswith('t')]
+        lead = self.case.get('contexts', [None])[0]
+        out = ['try_fix (%.0f s): build OK; case re-run %s' % (time.time() - t0,
+               'CRASHED: ' + crash['text'].splitlines()[0] if crash else 'did NOT crash')]
+        out.append('was crash before: %s' % ('yes' if self.case.get('crash') else 'no'))
+        for ctx in sorted(set(l.split(':')[0] for l in before + after)):
+            b = [l for l in before if l.startswith(ctx + ':')]; a = [l for l in after if l.startswith(ctx + ':')]
+            if b != a:
+                out.append('%s%s:\n   before: %s\n   after:  %s' % (ctx, ' (THE LEAD context)' if ctx == lead else '',
+                                                             ' | '.join(x[len(ctx) + 2:] for x in b) or 'identical',
+                                                             ' | '.join(x[len(ctx) + 2:] for x in a) or 'IDENTICAL'))
+        if len(out) == 2: out.append('no task context changed: the edit had no effect on the divergence')
+        self.last_try = diff
+        return '\n'.join(out)[:5000]
+
     def t_submit(self, class_id, summary, evidence):
         self.submitted = dict(class_id=class_id, summary=summary, evidence=evidence)
         return 'submitted; the driver will rebuild and judge it'
@@ -651,6 +679,9 @@ TOOLS_SPEC = [
     ('rom_words', 'Data words of the stock or candidate firmware IMAGE at an address (vtables, tables, constants), '
      'code pointers named, each word also as two signed halfwords. Never stock_disasm data.',
      {'side': 'string', 'address': 'string', 'count': 'integer'}, ['side', 'address']),
+    ('try_fix', 'Rebuild with your edits and re-run the case to the failing step; reports whether the lead divergence '
+     'moved or vanished and whether the crash changed. NOT final: the session continues. ~3-5 minutes. Use it as soon '
+     'as you can name the wrong statement -- trying is cheaper than another turn of reasoning.', {}, []),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -681,42 +712,66 @@ def guidance():
     index = best[best.find('## BUG CLASS INDEX'):]
     fr = open(os.path.join(ROOT, 'docs', 'FR_ARCHITECTURE.md'), errors='replace').read()
     return (
-        "You are fixing the recompiled firmware of the Pentax K10D camera (Fujitsu FR CPU, big-endian, "
-        "uITRON RTOS). The C in cpu/src is decompiled from the original ROM and recompiled; it must behave "
-        "exactly like the original (stock). The driver has booted both, pressed the same keys at the same "
-        "firmware state, recorded effect traces (calls with r4..r7, loads, stores) and diffed them. You are "
-        "given the first divergences. Your job: find the FIRST thing the candidate does differently, prove "
-        "from STOCK (stock_disasm, trace records) what it should do, name the bug class, fix it, submit.\n\n"
-        "Rules:\n"
-        "- Stock is the oracle. Every change must be justified by stock instructions or stock trace records; "
-        "quote them in submit(evidence).\n"
-        "- Fix the CLASS when a fixer covers it (run_fixer dry run first, then apply). Write a function by "
-        "hand only when no fixer applies; then write it so it does what the stock disassembly does.\n"
-        "- Keep C89 (fcc dialect). Never add __frv_reg_unset placeholders. Do not rename functions or change "
-        "unrelated code.\n"
-        "- A difference is not a divergence until you have checked it (read section 4 below): dead registers, "
-        "stack addresses, E_OK=0 returns, veneers, delay slots.\n"
-        "- When you are done, call submit. The driver rebuilds and checks the boot regression and the "
-        "scenario; it reverts your change if it does not help.\n\n"
-        "PROTOCOL (follow it in order, one step per turn or two):\n"
-        "0. Your earlier thinking is shown back to you: the last few turns in full, older turns only their "
-        "end. So finish each turn's thinking with its conclusion, and note every conclusion you reach (a "
-        "value that differs, a function that matches stock, a hypothesis ruled out): notes are never cut "
-        "and are handed to the next attempt. Build on what you already concluded; do not re-derive it.\n"
-        "1. Chase THE LEAD the case names: the earliest divergence. A crash is the downstream symptom of "
-        "the lead, not a second lead; work from the lead toward the crash, never the other way round.\n"
-        "2. read_source + stock_disasm of that function. Write down where the C differs from what stock does "
-        "(a local written past its end, a value stock passes that the C drops, a wrong width, a missing call). "
-        "note every finding as you establish it (and every hypothesis you rule out): old tool results are "
-        "elided from your context, notes are not, and the next attempt starts from your notes.\n"
-        "   TRACE THE VALUE, DO NOT REASON ABOUT IT: compare_call on the lead shows which loaded/stored value differs; its header names the caller -- compare_call the caller to see how the argument was computed; last_writer finds who stored a differing value. If NO memory value differs, the difference is register arithmetic: call_site shows the instructions that made the call in BOTH builds side by side (never page through stock_disasm looking for a call site); find the C expression that compiles differently.\n"
-        "   Call indexes are the same in diff_detail, calls, align and effects. After a divergence the two "
-        "sides drift: compare them with align, never by giving both sides the same index.\n"
-        "3. If the difference is a known class (bestiary), run that class's fixer (dry run, then apply). "
-        "Otherwise write_source the function so it does what stock does; compile; uninit.\n"
-        "4. submit with the class, a one-paragraph summary, and the stock instructions that prove it.\n"
-        "Do not wander: no more than ~10 turns of investigation before step 3.\n\n"
-        + sec(4) + '\n' + sec(5) + '\n\n' + index + '\n\n==== FR ARCHITECTURE ====\n' + fr[:12000])
+        "You are fixing the recompiled firmware of the Pentax K10D camera (Fujitsu FR CPU, big-endian, uITRON "
+        "RTOS). The C in cpu/src was decompiled from the original ROM (stock) and is recompiled with fcc; it must "
+        "behave exactly like stock. The camera currently CRASHES on a key press that stock handles. Every fix you "
+        "land moves the recompiled firmware one step closer to booting the real camera UI. The driver has traced "
+        "both builds through the same key presses and hands you the earliest divergence (THE LEAD).\n\n"
+        "HOW TO WORK -- act, do not deliberate:\n"
+        "- Keep each turn's thinking short: a few paragraphs, not pages. End EVERY reply with two lines:\n"
+        "    FINDING: <what you now know, one sentence>\n"
+        "    NEXT: <the one action you take now>\n"
+        "  FINDING lines are saved as notes automatically and shown back to you; never re-derive one.\n"
+        "- The moment you can name the C statement that produces the wrong value, CHANGE IT (write_source) and run "
+        "try_fix -- in the same turn or the next. try_fix rebuilds and re-runs the case in ~4 minutes and tells you "
+        "whether the lead moved or vanished; it is NOT final. Do not re-verify the whole function first: try_fix IS "
+        "the verification. A wrong try costs one try and teaches you something; another turn of reasoning costs as "
+        "much and teaches nothing.\n"
+        "- Lead vanished or moved later, crash gone or moved: submit. No effect: undo or adjust and try again.\n"
+        "- Trust the tools' annotations -- '(traced)' values and computed constants are facts from the run.\n"
+        "- At most 6 turns of investigation before your first try_fix.\n\n"
+        "DOMAIN PRIMER (do not re-derive these):\n"
+        "- Virtual calls: `((vtbl_entry*)vt)[N].fn(((vtbl_entry*)vt)[N].adj + this, ...)` is a C++ virtual call "
+        "with this-adjustment. vtbl_entry = { int16_t adj; (2 bytes pad); fn at +4 } = 8 bytes, so entry N is at "
+        "vt+8N: adj = signed halfword at vt+8N, fn = word at vt+8N+4. The vtable pointer is usually at obj+0xc. "
+        "Stock often precomputes &entry and adj+this into frame slots before the call. The decompiler's index N is "
+        "correct; read vtables with rom_words, never with stock_disasm.\n"
+        "- Ghidra names frame locals by their STOCK offset below the frame top: auStack_30 / uStack_2c / local_10 "
+        "live 0x30 / 0x2c / 0x10 below it in stock, i.e. stock's layout IS the names. fcc lays the C locals out on "
+        "its own (smaller frame, short spills packed next to words), so any access that runs past a local's end -- "
+        "`*(uint32_t *)((int)&uStack_2c + i)`, `(int)auStack_18 + 4` on a 4-byte array, a copy loop over 'adjacent' "
+        "locals -- lands on a DIFFERENT neighbour than in stock and clobbers it.\n"
+        "- FR: `@(r14,disp)` is a byte displacement from the frame pointer r14; `@(r13,rX)` addresses r13+rX. "
+        "`ldi:8 #0xd8,rX; extsb rX` is -0x28 (the listings compute these for you). `call:d`/`bra:d`/`ret:d` run the "
+        "next instruction (delay slot) before transferring. r8-r11 are callee-saved; r4-r7 are arguments; a value "
+        "in r5-r7 beyond a callee's parameters is dead and may differ.\n"
+        "- Addresses near the current r14/r15 (e.g. 0x801f8xxx in t2) are stack: they differ between builds "
+        "legitimately (frame sizes differ). 0x80xxxxxx otherwise is RAM data/heap; 0x10xxxxxx is ROM code/data; "
+        "candidate code lives at >= 0x10840000 and maps back to the same function names.\n\n"
+        "PLAYBOOK -- symptom -> class -> fix:\n"
+        "- A value reloaded from the candidate's frame differs from what was stored (a spill clobbered), or a copy "
+        "loop / pointer walk runs off a named local -> FRAME-LAYOUT ALIAS (B-1 / B-17 / B-22). Fix: give the locals "
+        "that the access spans the stock layout -- replace them with ONE local of the real size in stock order "
+        "(e.g. an 8-byte copy into uStack_2c means `uint32_t buf[2]` at that spot, or one struct whose members sit "
+        "at the stock offsets the names give), and write the copy as the plain word moves stock does. A copy whose "
+        "destination is never read afterwards may simply be deleted. run_fixer fix_frame_struct covers functions "
+        "that use stk_frame.\n"
+        "- A callee reads a register the candidate never set (garbage r5..r7) -> DROPPED ARGUMENT (B-3 / B-20): add "
+        "the parameter and pass what stock passes (run_fixer check_vcall_forward for vtable calls).\n"
+        "- A load/store of the right address with the wrong width or sign-extension -> WIDTH (B-12 / B-21): fix the "
+        "type of the global/field.\n"
+        "- `field == -1` on an unsigned narrow field never true -> B-25 (run_fixer fix_unsigned_negative_compare).\n"
+        "- A hardware register written twice where stock writes once -> B-23 (run_fixer fix_mmio_single_store).\n"
+        "- A garbage call followed by an early return -> unrecovered jump table B-24: rewrite as the switch stock has.\n"
+        "- A wild ret (rp=0 / pc below 0x10000000) -> a saved return address was overwritten: the same "
+        "FRAME-LAYOUT ALIAS as above, in the function that stored it.\n\n"
+        "TOOLS for the lead: call_site (both builds' instructions that made the call, with traced values), "
+        "compare_call (both builds' memory traffic in one call, '!=' where values differ; names the caller), "
+        "last_writer (who stored a value), rom_words (ROM data), align/calls/effects (the call sequence). Call "
+        "indexes are the same in every tool.\n\n"
+        "RULES: stock is the oracle -- quote the stock instructions or trace records in submit(evidence). Keep C89 "
+        "(fcc dialect). Never add __frv_reg_unset placeholders. Do not rename functions or touch unrelated code.\n\n"
+        + sec(4) + '\n\n' + index + '\n\n==== FR ARCHITECTURE ====\n' + fr[:12000])
 
 # ---------------------------------------------------------------- llm
 LIVE = None
@@ -845,7 +900,7 @@ def collapse_repeats(r):
     t = ' '.join(out)
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
-WRITE_BY = 15               # turn at which a session that has written nothing is told to test its hypothesis
+WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
 READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
@@ -904,9 +959,9 @@ def agent(state, turns):
     while state['turn'] < turns and not state.get('submitted'):
         turn = state['turn']; left = turns - turn
         if turn == WRITE_BY and not s.touched:
-            msgs.append({'role': 'user', 'content': '%d turns used and nothing written yet. Name your best hypothesis '
-                         'now (note it), then test it: write_source / run_fixer the change it implies. A rejected fix '
-                         'still teaches the next attempt; another turn of reading does not.' % turn})
+            msgs.append({'role': 'user', 'content': '%d turns used and nothing tried yet. Take your best hypothesis '
+                         'NOW: write_source the change it implies and run try_fix (not final, ~4 minutes). A wrong '
+                         'try teaches you something; another turn of reading does not.' % turn})
         if left == 8:
             msgs.append({'role': 'user', 'content': '8 turns left. Stop investigating: make your best-supported fix '
                          '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
@@ -934,6 +989,10 @@ def agent(state, turns):
             if looped > 3: log('  turn %d: thinking looped (%d repeated sentences removed)' % (turn, looped))
         msgs.append({k: m[k] for k in ('role', 'content', 'reasoning_content', 'tool_calls') if m.get(k) is not None})
         tcs = m.get('tool_calls') or []
+        # FINDING lines become notes (they survive thinking-trim and are handed to the next attempt)
+        found = re.findall(r'(?im)^\s*\**FINDING:?\**:?\s*(.+)$', m.get('content') or '')
+        for f in found:
+            if f.strip() and f.strip() not in s.notes: s.notes.append(f.strip())
         if not tcs:
             msgs.append({'role': 'user', 'content': 'Use the tools; call submit when you have a fix.'})
         for tc in tcs:
@@ -956,6 +1015,9 @@ def agent(state, turns):
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
             live('\n--- tool %s %s ---\n%s\n' % (name, json.dumps(args)[:400], str(res)[:6000]))
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:TOOL_RESULT_CAP], 'sig': sig})
+        if not found and not s.submitted:
+            msgs.append({'role': 'user', 'content': 'End every reply with FINDING: <one sentence> and NEXT: <one '
+                         'action>. If you can name the wrong statement, NEXT is write_source + try_fix.'})
         if looped > 20:     # after the tool results: a user message must not split a call from its results
             msgs.append({'role': 'user', 'content': 'Your last thinking went round in a loop (the same sentences '
                          'repeated %d times). Stop re-deriving: note what you have established, then take the '
