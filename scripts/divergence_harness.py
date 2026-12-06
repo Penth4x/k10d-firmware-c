@@ -255,22 +255,28 @@ class Session:
             if len(out) >= int(max_records): break
         return '\n'.join(out) or 'no such call'
 
-    def t_align(self, context, stock_index, count=20):
-        """stock calls around stock_index next to the candidate calls the sequences align them with
-        (by function, difflib over a window): where the candidate skipped, added or reordered a call."""
+    def _pairs(self, context, k):
+        """(stock idx | None, cand idx | None) pairs around stock call #k, aligned by function"""
         import difflib
         s = self._seq('stock').get(context) or []; c = self._seq('candidate').get(context) or []
-        k = int(stock_index); W = 400
+        W = 400
         lo_s, hi_s = max(0, k - W), min(len(s), k + W)
         lo_c, hi_c = max(0, k - 3 * W), min(len(c), k + 3 * W)
         a = [e[0] for e in s[lo_s:hi_s]]; b = [e[0] for e in c[lo_c:hi_c]]
         sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-        pairs = []          # (stock idx or None, cand idx or None)
+        pairs = []
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             if op == 'equal':
                 pairs += [(lo_s + i1 + t, lo_c + j1 + t) for t in range(i2 - i1)]
             else:
                 pairs += [(lo_s + i, None) for i in range(i1, i2)] + [(None, lo_c + j) for j in range(j1, j2)]
+        return s, c, pairs
+
+    def t_align(self, context, stock_index, count=20):
+        """stock calls around stock_index next to the candidate calls the sequences align them with
+        (by function, difflib over a window): where the candidate skipped, added or reordered a call.
+        Arguments that differ are listed with their difference (cand - stock), computed, not guessed."""
+        k = int(stock_index); s, c, pairs = self._pairs(context, k)
         at = next((n for n, (x, _) in enumerate(pairs) if x == k), None)
         if at is None: return 'stock call #%d not in context %s' % (k, context)
         half = max(2, int(count) // 2); out = ['stock #  |  cand #  (a "-" side = that call has no counterpart there)']
@@ -278,7 +284,114 @@ class Session:
             mark = '>>' if x == k else '  '
             out.append('%s S %s' % (mark, self._row('stock', x, s[x]) if x is not None else '-'))
             out.append('%s C %s' % (mark, self._row('candidate', y, c[y]) if y is not None else '-'))
+            if x is not None and y is not None:
+                d = ['r%d: cand-stock = %s0x%x' % (4 + j, '-' if cv < sv else '+', abs(cv - sv))
+                     for j, (sv, cv) in enumerate(zip(s[x][2][5:9], c[y][2][5:9])) if sv != cv and j == 0]
+                if d: out.append('     %s' % '; '.join(d))
         return '\n'.join(out)[:9000]
+
+    def _own(self, side, context, entry, cap=300):
+        """a call's OWN loads/stores (nested calls shown as one line, their effects excluded), in order"""
+        import etr
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        ic0, tgt = entry[2][0], entry[2][3]; pages = entry[2][9]
+        in_stk = lambda a: any(p and p - 0x4000 <= a < p + 0x8000 for p in pages)
+        on = False; depth = 0; out = []
+        for r in etr.decode(tr):
+            if r[1] != context: continue
+            if not on:
+                on = r[2] == 0x20 and r[0] == ic0 and r[3] == tgt
+                continue
+            if r[2] == 0x20:
+                if depth == 0: out.append(('CALL', None, self._M.name.get(self._M.fn(r[3], side != 'stock')[0], '0x%x' % r[3]), None))
+                depth += 1
+            elif r[2] == 0x21:
+                if depth == 0: out.append(('RET', None, r[4], None)); break
+                depth -= 1
+            elif r[2] < 0x20 and depth == 0:
+                k = ('ST' if r[2] & 0x10 else 'LD') + str((r[2] & 0xf) * 8)
+                v = r[4]
+                if 0x10000000 <= v < 0x10c00000:        # a code pointer: compare by function (relocated code)
+                    f, off = self._M.fn(v, side != 'stock')
+                    if f is not None: v = '&%s+0x%x' % (self._M.name.get(f, hex(f)), off) if off else '&' + self._M.name.get(f, hex(f))
+                out.append((k, 'stk' if in_stk(r[3]) else r[3], v, r[3]))
+            if len(out) >= cap: break
+        return out
+
+    def t_compare_call(self, context, stock_index, include_stack=False):
+        """stock call #stock_index and its aligned candidate call, side by side: each one's OWN loads and
+        stores in order (address, value), nested calls as one line. The first line marked '!=' is the
+        first value the two builds disagree on -- trace that value backwards (last_writer)."""
+        import difflib
+        k = int(stock_index); s, c, pairs = self._pairs(context, k)
+        y = next((yy for xx, yy in pairs if xx == k), None)
+        if k >= len(s): return 'no stock call #%d in %s' % (k, context)
+        if y is None: return 'stock call #%d has no candidate counterpart (see align)' % k
+        A = self._own('stock', context, s[k], 2000); B = self._own('candidate', context, c[y], 2000)
+        if not include_stack:    # frame layouts and spills differ by compiler: stack traffic never lines up
+            A = [e for e in A if e[1] != 'stk']; B = [e for e in B if e[1] != 'stk']
+        key = lambda e: (e[0], e[1] if e[1] == 'stk' or e[0] in ('CALL', 'RET') else e[1], e[2] if e[0] == 'CALL' else None)
+        sm = difflib.SequenceMatcher(None, [key(e) for e in A], [key(e) for e in B], autojunk=False)
+        fmt = lambda e: ('%s %s' % (e[0], e[2]) if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
+                         else '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2]))
+        d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
+        out = ['stock call #%d (cand #%d): %s -- own loads/stores, stock | candidate%s' % (
+            k, y, s[k][0] and self._M.name.get(s[k][0], '?'),
+            '\n(called by stock call #%d %s: compare_call that index to see how the caller computed the arguments)'
+            % (par, self._M.name.get(s[par][0], '?')) if par is not None else '')]
+        rows = []
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            for t in range(max(i2 - i1, j2 - j1)):
+                a = A[i1 + t] if i1 + t < i2 else None; b = B[j1 + t] if j1 + t < j2 else None
+                diff = op != 'equal' or (a[0] in ('LD8', 'LD16', 'LD32', 'ST8', 'ST16', 'ST32', 'RET')
+                                         and a[2] != b[2] and not (a[1] == 'stk' and b[1] == 'stk' and a[0].startswith('ST')))
+                rows.append([('!=' if diff else '  '), a, b])
+        # the same access on both sides, only in a different order (scheduling): '~', not a difference
+        for n, r in enumerate(rows):
+            if r[0] != '!=' or (r[1] is None) == (r[2] is None): continue
+            mine = r[1] or r[2]
+            for m in range(max(0, n - 4), min(len(rows), n + 5)):
+                o = rows[m]
+                if o is r or o[0] != '!=' or (o[1] is None) == (o[2] is None): continue
+                other = o[1] or o[2]
+                if (r[1] is None) != (o[1] is None) and fmt(other) == fmt(mine):
+                    r[0] = o[0] = '~ '; break
+        first = None
+        for r in rows:
+            if r[0] == '!=' and first is None: first = len(out)
+            out.append('%s %-44s | %s' % (r[0], fmt(r[1]) if r[1] else '-', fmt(r[2]) if r[2] else '-'))
+        if first: out.insert(1, '(first difference at line %d; "~" = same access, different order)' % first)
+        else: out.insert(1, '(NO memory value differs in this call: any difference in what it passes on is computed in '
+                            'REGISTERS -- compare candidate_asm with stock_disasm for this function around that call)')
+        return '\n'.join(out)[:8000]
+
+    def t_last_writer(self, side, address, context, call_index):
+        """who last STORED to an address before call #call_index of a context (any context may have
+        written it): the stores, newest last, with the value and the function that executed each"""
+        import etr
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        a0 = int(str(address), 16) if isinstance(address, str) else int(address)
+        seq = self._seq(side).get(context) or []
+        if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s' % (call_index, context)
+        ic0, tgt = seq[int(call_index)][2][0], seq[int(call_index)][2][3]
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        cand = side != 'stock'; stk = {}; hits = []
+        for r in etr.decode(tr):
+            if r[2] == 0x20:
+                if r[1] == context and r[0] == ic0 and r[3] == tgt: break
+                stk.setdefault(r[1], []).append(r[3])
+            elif r[2] == 0x21:
+                if stk.get(r[1]): stk[r[1]].pop()
+            elif r[2] & 0x10 and r[2] < 0x20:
+                w = r[2] & 0xf
+                if r[3] < a0 + 4 and r[3] + w > a0:
+                    fn = stk.get(r[1]) and stk[r[1]][-1]
+                    hits.append('%10d %-8s ST%d 0x%08x = 0x%x   in %s' % (r[0], r[1], w * 8, r[3], r[4],
+                                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?'))
+                    hits = hits[-8:]
+        return ('last stores to 0x%08x (word) before %s call #%s, %s side, newest last:\n' % (a0, context, call_index, side)
+                + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x before that call (initial data / never written)' % a0
 
     def t_note(self, finding):
         """a finding that must survive: it is kept in full when old tool results are elided, and handed
@@ -392,6 +505,15 @@ TOOLS_SPEC = [
     ('effects', 'Every load/store/call/return from call #call_index of a context onward (side = stock | candidate; '
      'same numbering as diff_detail and calls).',
      {'side': 'string', 'context': 'string', 'call_index': 'integer', 'max_records': 'integer'}, ['side', 'context', 'call_index']),
+    ('compare_call', 'ONE call, both builds side by side: the function\'s own loads and stores in order (address = value), '
+     'nested calls as one line; stack accesses hidden unless include_stack (frame layouts differ by compiler). '
+     '"!=" marks values that differ: the first one is where the data diverged. Use it to '
+     'ANSWER "which value differs" instead of reasoning about it.',
+     {'context': 'string', 'stock_index': 'integer', 'include_stack': 'boolean'}, ['context', 'stock_index']),
+    ('last_writer', 'The last stores to an address (hex string) before call #call_index of a context, on one side, '
+     'with the value and the function that stored it: where a wrong value came from.',
+     {'side': 'string', 'address': 'string', 'context': 'string', 'call_index': 'integer'},
+     ['side', 'address', 'context', 'call_index']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -450,6 +572,7 @@ def guidance():
         "(a local written past its end, a value stock passes that the C drops, a wrong width, a missing call). "
         "note every finding as you establish it (and every hypothesis you rule out): old tool results are "
         "elided from your context, notes are not, and the next attempt starts from your notes.\n"
+        "   TRACE THE VALUE, DO NOT REASON ABOUT IT: compare_call on the lead shows which loaded/stored value differs; its header names the caller -- compare_call the caller to see how the argument was computed; last_writer finds who stored a differing value. If NO memory value differs, the difference is register arithmetic: compare candidate_asm with stock_disasm at that call site and find the C expression that compiles differently.\n"
         "   Call indexes are the same in diff_detail, calls, align and effects. After a divergence the two "
         "sides drift: compare them with align, never by giving both sides the same index.\n"
         "3. If the difference is a known class (bestiary), run that class's fixer (dry run, then apply). "
@@ -586,7 +709,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 15               # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
