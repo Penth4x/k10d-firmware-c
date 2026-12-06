@@ -169,7 +169,7 @@ def describe(sd, cd, stock=None, cand=None):
         out += ['  differs   |' + r for r in diffmap(pa, pb, view, 48)]
         for side, lay in (('stock', stock[j][3]), ('candidate', cand[j][3])):
             ad = addresses(lay, *px)
-            out.append('  %s framebuffer bytes of (%d, %d): %s' % (side, px[0], px[1], ', '.join('%s 0x%08x' % kv for kv in ad.items()) or 'unknown'))
+            out.append('  %s framebuffer byte ADDRESSES of (%d, %d) (addresses, not values): %s' % (side, px[0], px[1], ', '.join('%s 0x%08x' % kv for kv in ad.items()) or 'unknown'))
         out.append('  who_drew(%d, %d, %d) names the code that last wrote them in each build.' % (j, px[0], px[1]))
     if len(regs) > 3: out.append('\n(%d smaller areas not shown)' % (len(regs) - 3))
     return j, '\n'.join(out)

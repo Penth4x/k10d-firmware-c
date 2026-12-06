@@ -204,7 +204,7 @@ def crash_tail(trace, n=24, mapf=None):
         if r[2] in (0x20, 0x21, 0x22, 0x23):
             per[r[1]].append(r); last = r[1]
     if last is None: return None, ''
-    return last, '\n'.join('%10d %s' % (r[0], etr.fmt(M, r, True)) for r in per[last])
+    return last, '    icount  event\n' + '\n'.join('%10d %s' % (r[0], etr.fmt(M, r, True)) for r in per[last])
 
 def summary_lines(diff):
     return [l for l in diff.splitlines() if re.match(r'^(t\d+|irq\d+|boot|sp[0-9a-f]+):', l) and 'identical' not in l]
@@ -306,7 +306,8 @@ class Session:
     def t_diff_detail(self, context, lines=20):
         bad = self._check_ctx(context)
         if bad: return bad
-        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines)), '--deref'], env=etr_env(self.case), timeout=3600)
+        n = max(1, min(int(lines), 40))
+        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(n), '--deref'], env=etr_env(self.case), timeout=3600)
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
     SEQ = {}        # (trace path, mtime) -> {ctx: [(fn, depth, record, pos, token)]}: decoded once per trace
@@ -603,7 +604,7 @@ class Session:
             if 0x10000000 <= v < 0x10c00000: return 'code'
             return v
         sm = difflib.SequenceMatcher(None, [key(e) for e in A], [key(e) for e in B], autojunk=False)
-        fmt = lambda e: ('%s %s%s' % (e[0], e[2], ' -> r4=0x%x' % e[3] if e[3] is not None else '') if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
+        fmt = lambda e: ('%s %s%s' % (e[0], e[2], ' -> r4=0x%x' % e[3] if e[3] is not None else ' -> (never returned / crashed)') if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
                          else '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2]))
         d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
         out = ['stock call #%d (cand #%d): %s -- own loads/stores, stock | candidate%s' % (
@@ -674,16 +675,18 @@ class Session:
         if partial is not None:
             hits.insert(0, '(searched only the %d trace records before the call: stores older than that are not listed)'
                         % (pos0 - partial))
-        return ('last stores to 0x%08x (word) before %s call #%s, %s side, newest last:\n' % (a0, context, call_index, side)
-                + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x before that call (initial data / never written)' % a0
+        return ('last stores overlapping 0x%08x..0x%08x (4-byte query only; neighboring bytes not shown) before %s call #%s, %s side, newest last:\n' % (a0, a0 + 3, context, call_index, side)
+                + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x..0x%08x anywhere in the trace before that call (searched back to record 0)' % (a0, a0 + 3)
 
     def _store_line(self, side, r, w, fn, j):
         cand = side != 'stock'
         hw = r[2] == 0x26
         a, v = (r[4], r[5]) if hw else (r[3], r[4])
-        return ('%10d %-8s %s%d 0x%08x = 0x%x   %s %s' % (r[0], r[1], 'HWST' if hw else 'ST', w * 8, a, v,
-                'HARDWARE store (DMA / image processor) while running' if hw else 'in',
-                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?')
+        fn_name = self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?'
+        if hw:
+            return ('%10d %-8s HWST%d 0x%08x = 0x%x   HARDWARE store (DMA / IMGP / RESCON -- may fire asynchronously; task running at DMA time: %s%s -- check which task armed the engine just before this icount)'
+                    % (r[0], r[1], w * 8, a, v, fn_name, (', %s #%d' % (r[1], j)) if j is not None else ''))
+        return ('%10d %-8s ST%d 0x%08x = 0x%x   in %s' % (r[0], r[1], w * 8, a, v, fn_name)
                 + ('   (%s call #%d -- calls / effects / compare_call take this index)' % (r[1], j) if j is not None else ''))
 
     def _last_stores(self, side, a0, pos0, nbytes=4, want=8):
@@ -1188,11 +1191,15 @@ class Session:
                 return 'ASSEMBLY (not C) -- %s, label %s\n%s\n%s' % (os.path.relpath(g, ROOT), m.group(0).strip(), head, body[:4000])
         return 'no C or assembly source for %s (searched cpu/src/*.c and cpu/gen/*.asm)' % function
 
-    def t_stock_disasm(self, function_or_address, length=0x100):
-        length = int(length) or 0x100
-        va = int(function_or_address, 16) if re.fullmatch(r'(0x)?[0-9a-fA-F]{8}', str(function_or_address)) else stock_va(function_or_address)
+    def t_stock_disasm(self, function_or_address, length=None):
+        is_addr = bool(re.fullmatch(r'(0x)?[0-9a-fA-F]{8}', str(function_or_address)))
+        va = int(function_or_address, 16) if is_addr else stock_va(function_or_address)
         if va is None: return 'unknown function'
-        lines = self._disasm('stock', va, va + int(length))
+        nbytes = int(length) if length else 0
+        if not nbytes:
+            ext = None if is_addr else self._stock_extent(function_or_address)
+            nbytes = min(max(b for _, b in ext) - va + 2, 0x400) if ext else 0x100
+        lines = self._disasm('stock', va, va + max(2, nbytes))
         f, off = self._M.fn(va, False)
         if f is not None: lines = self._annotate_frame(lines, f, self._M.name.get(f))
         return '\n'.join(lines)[:12000]
@@ -1227,7 +1234,8 @@ class Session:
             lines = fh_asm.read().splitlines()
         code = [l for l in lines
                 if not re.match(r'\s*\.(GLOBAL|IMPORT|PROGRAM|LIBRARY|SECTION|ALIGN|DEBUG|FILE|LINE)\b', l)]
-        return ('(all numbers hex; FP = r14, SP = r15; %s)\n' % src_note + '\n'.join(hexify(l) for l in code))[:6000]
+        code = _annotate_fcc_delay_slots([hexify(l) for l in code])
+        return ('(all numbers hex; FP = r14, SP = r15; %s)\n' % src_note + '\n'.join(code))[:6000]
 
     def t_find(self, pattern):
         rc, out = sh(['grep', '-rnE', pattern, 'cpu/src', 'cpu/gen', 'cpu/include', '--include=*.c', '--include=*.asm', '--include=*.h'])
@@ -1521,10 +1529,11 @@ class Session:
         def first_div(lines):
             ks = [int(m.group(1)) for l in lines for m in [re.search(r'(?:divergence at call|ARG divergence at call) #(\d+)', l)] if m]
             return min(ks) if ks else None
-        worse = []; better = []
+        worse = []; better = []; changed = False
         for ctx in sorted(set(l.split(':')[0] for l in before + after)):
             b = [l for l in before if l.startswith(ctx + ':')]; a = [l for l in after if l.startswith(ctx + ':')]
             if b != a:
+                changed = True
                 fb, fa = first_div(b), first_div(a)
                 if fa is None: verdict = 'FIXED: now identical to stock'
                 elif fb is None: verdict = 'REGRESSION: was identical, now diverges at #%d' % fa
@@ -1535,6 +1544,9 @@ class Session:
                 out.append('%s%s: %s\n   before: %s\n   after:  %s' % (ctx, ' (THE LEAD context)' if ctx == lead else '', verdict,
                                                              ' | '.join(x[len(ctx) + 2:] for x in b) or 'identical',
                                                              ' | '.join(x[len(ctx) + 2:] for x in a) or 'IDENTICAL'))
+            elif ctx == lead and b:
+                out.append('%s (THE LEAD context): UNCHANGED -- still diverges at the same point:\n   %s'
+                           % (ctx, ' | '.join(x[len(ctx) + 2:] for x in a)))
         if worse:
             out.insert(1, 'VERDICT: WORSE -- %s now diverge EARLIER than before (or newly). The edit broke a path that '
                           'worked; the judge will reject it. Check it with check_compiled (did a branch/condition get '
@@ -1554,7 +1566,7 @@ class Session:
             out.insert(1, sv)
             if now is not None:
                 out.append(FR.describe(sd, ct + '.frames')[1][:2500])
-        if len(out) == 2: out.append('no task context changed: the edit had no effect on the divergence')
+        if not changed and not scr: out.append('no task context changed: the edit had no effect on the divergence')
         was_crash = bool(self.case.get('crash'))
         if scr:
             if crash and not was_crash:
@@ -1665,8 +1677,8 @@ TOOLS_SPEC = [
     ('calls', 'Calls of one context, in order, with r4..r7 (side = stock | candidate). #index uses the SAME numbering '
      'as diff_detail (max 60 per call). The two sides drift apart after a divergence: use align to pair them, not equal indexes.',
      {'side': 'string', 'context': 'string', 'start': 'integer', 'count': 'integer'}, ['side', 'context', 'start']),
-    ('find_calls', 'Search a context\'s call sequence by function-name substring/regex and/or nearest icount (no manual '
-     'paging with calls). Returns matching #index rows in chronological order.',
+    ('find_calls', 'Search a context\'s call sequence by function-name substring/regex (matches function NAME only, not '
+     'argument values) and/or nearest icount. Combine pattern + around_icount to focus near a timestamp.',
      {'side': 'string', 'context': 'string', 'pattern': 'string', 'around_icount': 'integer', 'count': 'integer'},
      ['side', 'context']),
     ('align', 'Stock calls around stock_index paired with the candidate calls they correspond to (sequence alignment '
@@ -1724,7 +1736,7 @@ TOOLS_SPEC = [
      {'finding': 'string'}, ['finding']),
     ('read_source', 'The source of a function: its C file (header gives its stock address), or, for code that is not C '
      '(__trap_* syscall stubs, kernel pieces, crt0), its assembly in cpu/gen.', {'function': 'string'}, ['function']),
-    ('stock_disasm', 'Stock (original) disassembly of a function name or 8-hex-digit address.', {'function_or_address': 'string', 'length': 'integer'}, ['function_or_address']),
+    ('stock_disasm', 'Stock (original) disassembly of a function name or 8-hex-digit address. `length` is in BYTES (not instructions); omit `length` when passing a function name to disassemble the whole function.', {'function_or_address': 'string', 'length': 'integer'}, ['function_or_address']),
     ('candidate_asm', 'What fcc generated for a function (freshly compiled asm if you edited the function or funcs.h, otherwise cpu/out/obj/<fn>.asm).', {'function': 'string'}, ['function']),
     ('find', 'grep -E over cpu/src/*.c, cpu/gen/*.asm and cpu/include/*.h (first 40 hits).', {'pattern': 'string'}, ['pattern']),
     ('prototype', 'funcs.h prototype, structs.h typedef, or globals.h declaration of a name.', {'name': 'string'}, ['name']),
@@ -2456,6 +2468,20 @@ def restore_case(state):
     if 'cand_orig' in c: c['cand'] = c.pop('cand_orig')
     if 'diff_orig' in c: c['diff'] = c.pop('diff_orig')
     if 'cand_map_orig' in c: c['cand_map'] = c.pop('cand_map_orig')
+
+_FCC_DELAYED_RE = re.compile(r'^\s*(?:CALL|BRA|JMP|RET|B(?:EQ|NE|LT|GE|LE|GT|C|NC|LS|HI|N|P|V|NV))\w*:D(?:\s|$)', re.I)
+
+def _annotate_fcc_delay_slots(lines):
+    out = []; delay = False
+    for l in lines:
+        s = l.strip()
+        if delay and s and not s.startswith(';') and not s.endswith(':'):
+            l = l + '    ; [delay slot: runs BEFORE the call/branch above]'
+            delay = False
+        elif _FCC_DELAYED_RE.match(l):
+            delay = True
+        out.append(l)
+    return out
 
 def hexify(line):
     """ONE number base in everything the model reads: frdis prints frame displacements in decimal

@@ -452,5 +452,98 @@ class TestEditFriction(unittest.TestCase):
         self.assertEqual(s.notes, ['alpha'])
 
 
+class TestToolOutputClarity(unittest.TestCase):
+    def test_candidate_asm_annotates_fcc_delay_slots(self):
+        lines = [
+            '_mbx_send_message:',
+            '\tLDI:32\t#0x10010c18, R12',
+            '\tCALL32:D\t___trap_insert_into_timeout_queue_10010c18, R12',
+            '\tMOV\tR8, R5',
+            '\tCMP\t#0x0, R4',
+            '\tBNE32:D\tL_2, R12',
+            '\tLDI:8\t#0x1, R4',
+            '\tRET',
+        ]
+        out = dh._annotate_fcc_delay_slots(lines)
+        self.assertIn('[delay slot: runs BEFORE the call/branch above]', out[3])
+        self.assertNotIn('[delay slot:', out[4])
+        self.assertIn('[delay slot: runs BEFORE the call/branch above]', out[6])
+        self.assertNotIn('[delay slot:', out[7])
+
+    def test_try_fix_explicitly_reports_unchanged_lead_context(self):
+        with tempfile.TemporaryDirectory() as root:
+            work = os.path.join(root, 'work')
+            os.makedirs(os.path.join(root, 'cpu', 'src', 'g0'), exist_ok=True)
+            os.makedirs(work, exist_ok=True)
+            rel = 'cpu/src/g0/foo.c'
+            with open(os.path.join(root, rel), 'w') as fh:
+                fh.write('int foo(void) { return 1; }\n')
+            base_diff = (
+                't13: stock 300 calls, cand 251 calls, first divergence at call #251\n'
+                't2: stock 100 calls, cand 100 calls, first divergence at call #50\n'
+            )
+            after_diff = (
+                't13: stock 300 calls, cand 251 calls, first divergence at call #251\n'
+                't2: stock 100 calls, cand 100 calls, first divergence at call #80\n'
+            )
+            case = {'stock': 's.etr', 'cand': 'c.etr', 'script': [], 'diff': base_diff, 'contexts': ['t13', 't2'], 'crash': None}
+            s = dh.Session(case)
+            s.touched.add(rel)
+            with mock.patch.object(dh, 'ROOT', root), \
+                 mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'run_scenario', return_value={'out': 'PASS'}), \
+                 mock.patch.object(dh, 'snapshot_map', return_value='try.map'), \
+                 mock.patch.object(dh, 'sh', return_value=(0, after_diff)), \
+                 mock.patch.object(dh, 'crash_of', return_value=None):
+                out = s.t_try_fix()
+            self.assertIn('t13 (THE LEAD context): UNCHANGED -- still diverges at the same point:', out)
+            self.assertIn('first divergence at call #251', out)
+
+    def test_last_writer_headers_and_hwst_clarified(self):
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s._seq = lambda side: {'t2': [(0, 0, (0, 't2', 0x20, 0, 0, 0, 0, 0, 0, ()), 100, None)]}
+        fake_m = mock.MagicMock()
+        fake_m.fn.return_value = (0x1000d320, 0)
+        fake_m.name = {0x1000d320: 'empty_kernel_stub_1000d320'}
+        with mock.patch.object(dh, 'maps_for', return_value=fake_m):
+            s._last_stores = lambda *a, **kw: ([], None)
+            empty_out = s.t_last_writer('candidate', '0x8084c0e4', 't2', 0)
+            self.assertIn('searched back to record 0', empty_out)
+            hw_rec = (199688192, 't0', 0x26, 1, 0x8084c0e4, 0xff)
+            s._last_stores = lambda *a, **kw: ([(hw_rec, 1, 0x1000d320, 1253)], None)
+            hw_out = s.t_last_writer('stock', '0x8084c0e4', 't2', 0)
+            self.assertIn('4-byte query only', hw_out)
+            self.assertIn('may fire asynchronously', hw_out)
+            self.assertNotIn('calls / effects / compare_call take this index', hw_out)
+
+    def test_stock_disasm_defaults_to_full_extent_for_named_function(self):
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        seen_span = []
+        s._disasm = lambda side, a, b: (seen_span.append((a, b)) or ['10459708: ret'])
+        s._M = mock.MagicMock()
+        s._M.fn.return_value = (None, 0)
+        s.t_stock_disasm('eventflag_wai_flg')
+        self.assertEqual(seen_span, [(0x10459708, 0x10459759 + 2)])
+
+    def test_diff_detail_clamps_lines_to_40(self):
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        s._seq = lambda side: {'t29': [(0, 0, (), 0, None)]}
+        seen_cmd = []
+        def fake_sh(cmd, **kw):
+            seen_cmd.append(cmd)
+            return 0, 't29: stock 10 calls, cand 5 calls, first divergence at call #5\n'
+        with mock.patch.object(dh, 'sh', side_effect=fake_sh):
+            s.t_diff_detail('t29', lines=100)
+        self.assertIn('40', seen_cmd[0])
+        self.assertNotIn('100', seen_cmd[0])
+
+    def test_frames_describe_labels_framebuffer_addresses(self):
+        import frames as FR
+        with open(FR.__file__) as fh:
+            src = fh.read()
+        self.assertIn('framebuffer byte ADDRESSES of (%d, %d) (addresses, not values):', src)
+
+
 if __name__ == '__main__':
     unittest.main()
