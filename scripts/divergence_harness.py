@@ -51,8 +51,8 @@ def log(*a):
     print(s, flush=True)
     with open(os.path.join(WORK, 'harness.log'), 'a') as f: f.write(s + '\n')
 
-def sh(cmd, timeout=None, cwd=ROOT):
-    p = subprocess.run(cmd, shell=isinstance(cmd, str), cwd=cwd, env=ENV, capture_output=True, text=True,
+def sh(cmd, timeout=None, cwd=ROOT, env=None):
+    p = subprocess.run(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env or ENV, capture_output=True, text=True,
                        errors='replace', timeout=timeout)
     return p.returncode, p.stdout + p.stderr
 
@@ -122,8 +122,9 @@ def case_for_step(steps, k):
         run_scenario(script, os.path.join(WORK, 'stock_' + h), trace=st, image=STOCK_BIN)
     ct = os.path.join(WORK, 'cand_case.etr')
     r = run_scenario(script, os.path.join(WORK, 'cand_' + h), trace=ct)
+    cm = snapshot_map(ct)
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8'], timeout=3600)
-    return dict(stock=st, cand=ct, script=script, diff=diff, run=r)
+    return dict(stock=st, cand=ct, cand_map=cm, script=script, diff=diff, run=r)
 
 _CMAP = None
 def cand_fn(addr):
@@ -158,10 +159,10 @@ def crash_of(out):
     culprit = None if bare else (prev if (kind == 'ret' and off == 0) else fn)
     return dict(text=m.group(0), kind=kind, pc=pc, pc_fn='%s+0x%x' % (fn, off), fn=fn, bare=bare, culprit=culprit)
 
-def crash_tail(trace, n=24):
+def crash_tail(trace, n=24, mapf=None):
     """the last calls/returns of the context that was running when the candidate crashed"""
     import etr, collections
-    M = etr.Maps(); per = collections.defaultdict(lambda: collections.deque(maxlen=n)); last = None
+    M = maps_for(mapf or (trace + '.map')); per = collections.defaultdict(lambda: collections.deque(maxlen=n)); last = None
     for r in etr.decode(trace):
         if r[2] in (0x20, 0x21, 0x22, 0x23):
             per[r[1]].append(r); last = r[1]
@@ -205,7 +206,7 @@ class Session:
     def t_diff_detail(self, context, lines=20):
         bad = self._check_ctx(context)
         if bad: return bad
-        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines))], timeout=3600)
+        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines))], env=etr_env(self.case), timeout=3600)
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
     SEQ = {}        # (trace path) -> {ctx: [(fn, depth, record)]}: decoded once per trace, shared by sessions
@@ -216,8 +217,9 @@ class Session:
         that work inline. calls / effects / align all index with this, so 'call #N' means one call."""
         import etr
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        if tr in Session.SEQ: return Session.SEQ[tr]
-        cand = side != 'stock'; M = etr.Maps(); per = {}; depth = {}; skip = {}
+        ck = (tr, os.path.getmtime(tr))
+        if ck in Session.SEQ: return Session.SEQ[ck]
+        cand = side != 'stock'; M = maps_for(self.case.get('cand_map')); per = {}; depth = {}; skip = {}
         for r in etr.decode(tr):
             ctx = r[1]
             if r[2] == 0x20:
@@ -230,12 +232,12 @@ class Session:
             elif r[2] == 0x21:
                 st = skip.get(ctx) or [False]
                 if not st.pop(): depth[ctx] = max(0, depth.get(ctx, 0) - 1)
-        Session.SEQ[tr] = per
+        Session.SEQ[ck] = per
         return per
 
     def _row(self, side, j, e):
         import etr
-        if not hasattr(self, '_M'): self._M = etr.Maps()
+        self._M = maps_for(self.case.get('cand_map'))
         f, d, r = e
         return '#%-6d %10d %s%s' % (j, r[0], '  ' * min(d, 30), etr.fmt(self._M, r, side != 'stock'))
 
@@ -254,7 +256,7 @@ class Session:
         if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s (it has %d)' % (call_index, context, len(seq))
         ic0 = seq[int(call_index)][2][0]
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        if not hasattr(self, '_M'): self._M = etr.Maps()
+        self._M = maps_for(self.case.get('cand_map'))
         out = []; on = False; prev = collections.deque(maxlen=max(0, int(before)))
         for r in etr.decode(tr):
             if r[1] != context: continue
@@ -308,7 +310,7 @@ class Session:
     def _own(self, side, context, entry, cap=300):
         """a call's OWN loads/stores (nested calls shown as one line, their effects excluded), in order"""
         import etr
-        if not hasattr(self, '_M'): self._M = etr.Maps()
+        self._M = maps_for(self.case.get('cand_map'))
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         ic0, tgt = entry[2][0], entry[2][3]; pages = entry[2][9]
         in_stk = lambda a: any(p and p - 0x4000 <= a < p + 0x8000 for p in pages)
@@ -405,7 +407,7 @@ class Session:
         """who last STORED to an address before call #call_index of a context (any context may have
         written it): the stores, newest last, with the value and the function that executed each"""
         import etr
-        if not hasattr(self, '_M'): self._M = etr.Maps()
+        self._M = maps_for(self.case.get('cand_map'))
         a0 = int(str(address), 16) if isinstance(address, str) else int(address)
         seq = self._seq(side).get(context) or []
         if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s' % (call_index, context)
@@ -432,8 +434,9 @@ class Session:
         """return address -> Counter(callee name) over every call the trace saw: names what an indirect
         `call @rX` actually reached (a vtable / function-pointer call has no target in the listing)"""
         import collections, etr
-        if not hasattr(self, '_M'): self._M = etr.Maps()
-        key = '_ict_' + side
+        self._M = maps_for(self.case.get('cand_map'))
+        tr_ = self.case['stock'] if side == 'stock' else self.case['cand']
+        key = '_ict_%s_%s' % (side, os.path.getmtime(tr_))
         if not hasattr(self, key):
             d = collections.defaultdict(collections.Counter)
             for ctx, seq in self._seq(side).items():
@@ -551,7 +554,7 @@ class Session:
     def _disasm(self, side, start, end, mark=None):
         """frdis listing of [start, end) on one image, indirect calls annotated with their traced targets"""
         import etr
-        if not hasattr(self, '_M'): self._M = etr.Maps()
+        self._M = maps_for(self.case.get('cand_map'))
         env = dict(ENV, K10D_BIN=CAND_BIN) if side != 'stock' else ENV
         out = subprocess.run(['python3', os.path.join(HERE, 'frdis.py'), '%x' % start, '%x' % end],
                              capture_output=True, text=True, env=env, cwd=ROOT).stdout
@@ -595,7 +598,7 @@ class Session:
         """32-bit words of the stock or candidate IMAGE (ROM data: vtables, tables, constants), code
         pointers named. Not for RAM (0x8xxxxxxx): use the trace (compare_call / last_writer)."""
         import etr, struct
-        if not hasattr(self, '_M'): self._M = etr.Maps()
+        self._M = maps_for(self.case.get('cand_map'))
         a0 = int(str(address), 16) & ~3
         if not 0x10000000 <= a0 < 0x10c00000: return 'only the firmware image (0x10000000..0x10bfffff) is readable; RAM values come from the trace'
         img = open(CAND_BIN if side != 'stock' else STOCK_BIN, 'rb').read(); out = []
@@ -614,7 +617,7 @@ class Session:
         how each build computes the arguments. The call instruction is marked >>; indirect calls show the
         function the trace saw them reach."""
         import etr
-        if not hasattr(self, '_M'): self._M = etr.Maps()
+        self._M = maps_for(self.case.get('cand_map'))
         k = int(stock_index); s, c, pairs = self._pairs(context, k)
         if k >= len(s): return 'no stock call #%d in %s' % (k, context)
         y = next((yy for xx, yy in pairs if xx == k), None)
@@ -927,7 +930,9 @@ class Session:
         if not ok: return 'BUILD FAILED -- fix the code: %s' % (errs[:6] or tail[-800:])
         ct = os.path.join(WORK, 'try_case.etr')
         r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct)
-        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4'], timeout=3600)
+        tmap = snapshot_map(ct)
+        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4'], timeout=3600,
+                      env=dict(ENV, ETR_MAP=tmap))
         crash = crash_of(r['out'])
         before = [l for l in summary_lines(self.case['diff']) if l.startswith('t')]
         after = [l for l in summary_lines(diff) if l.startswith('t')]
@@ -943,7 +948,26 @@ class Session:
                                                              ' | '.join(x[len(ctx) + 2:] for x in a) or 'IDENTICAL'))
         if len(out) == 2: out.append('no task context changed: the edit had no effect on the divergence')
         self.last_try = diff
-        return '\n'.join(out)[:5000]
+        # from now on every tool (compare_call, call_site, align, effects, ...) reads THIS run's trace
+        self.case.setdefault('cand_orig', self.case['cand']); self.case.setdefault('diff_orig', self.case['diff'])
+        self.case.setdefault('cand_map_orig', self.case.get('cand_map'))
+        self.case['cand'] = ct; self.case['diff'] = diff; self.case['cand_map'] = tmap
+        for k_ in [k_ for k_ in vars(self) if k_.startswith('_ict_')]: delattr(self, k_)
+        out.append('(the tools now read THIS run\'s trace: compare_call / call_site / align / diff_detail show the '
+                   'candidate as it is with your edit)')
+        if crash:
+            out.append('\nNEW CRASH:\n%s\npc is in the candidate build of %s%s.' % (crash['text'], crash['pc_fn'],
+                       ' (a bare ret stub: entered with a bad rp)' if crash.get('bare') else ''))
+            try:
+                ctx_, tail_ = crash_tail(ct)
+                if tail_: out.append('Last calls/returns of %s before the crash:\n%s' % (ctx_, tail_))
+            except Exception as e_:
+                out.append('(crash tail failed: %s)' % e_)
+        # where each changed task context now first diverges -- the next lead if this one moved
+        for l in summary_lines(diff):
+            if l.startswith('t') and 'first' in l and l not in before:
+                out.append('now: ' + l[:300])
+        return '\n'.join(out)[:6000]
 
     def t_set_prototype(self, name, prototype):
         """replace a function's prototype in cpu/include/funcs.h (needed when a fix adds or changes
@@ -1532,6 +1556,37 @@ def check_reasoning_budget():
         return
     log('WARNING: no local llama-server on :%s found; cannot check its reasoning budget' % port)
 
+MAP_LIVE = os.path.join(ROOT, 'cpu', 'out', 'firmware.map')
+
+def snapshot_map(trace):
+    """a candidate trace is only readable with the link map of the build that produced it (candidate
+    addresses -> function names): every rebuild moves functions. Keep a copy beside the trace."""
+    import shutil
+    shutil.copy(MAP_LIVE, trace + '.map')
+    return trace + '.map'
+
+_MAPS = {}
+def maps_for(mapf):
+    """etr.Maps for a given candidate link map (cached per file + mtime)"""
+    import etr
+    mapf = mapf if mapf and os.path.exists(mapf) else MAP_LIVE
+    k = (mapf, os.path.getmtime(mapf))
+    if k not in _MAPS:
+        old = etr.MAPF; etr.MAPF = mapf
+        try: _MAPS[k] = etr.Maps()
+        finally: etr.MAPF = old
+    return _MAPS[k]
+
+def etr_env(case):
+    return dict(ENV, ETR_MAP=case.get('cand_map') or MAP_LIVE)
+
+def restore_case(state):
+    """an attempt's edits are reverted: its tools must read the ORIGINAL candidate trace again, not its tries"""
+    c = state.get('case') or {}
+    if 'cand_orig' in c: c['cand'] = c.pop('cand_orig')
+    if 'diff_orig' in c: c['diff'] = c.pop('diff_orig')
+    if 'cand_map_orig' in c: c['cand_map'] = c.pop('cand_map_orig')
+
 def hexify(line):
     """ONE number base in everything the model reads: frdis prints frame displacements in decimal
     (@(r14,-24)) and fcc assembly is decimal throughout (@(FP,-2), LDI #16, ENTER #92), while addresses,
@@ -1601,6 +1656,7 @@ def main():
                 revert(state['touched'])
                 state['prior'] += '\n- attempt %d: ran out of turns without a fix.%s' % (
                     state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.')
+                restore_case(state)
                 state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None,
                              notes=[], seen={}, handoff_done=False)
             else:
@@ -1609,6 +1665,7 @@ def main():
         if state['phase'] == 'judging':
             if judge(state, steps, a):
                 state.update(n=state['n'] + 1, phase='new_case'); save(state); continue
+            restore_case(state)
             state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None, phase='session',
                          notes=[], seen={}, handoff_done=False)
             save(state)
