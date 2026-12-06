@@ -857,6 +857,26 @@ class Session:
         r_ = subprocess.run(['python3', os.path.join(HERE, 'asmdiff.py'), function, '-v'], capture_output=True, text=True,
                             env=dict(ENV, ASMDIFF_OBJ=chk), cwd=ROOT, timeout=300)
         ad = (r_.stdout + r_.stderr).strip()
+        # a branch-count difference is a missing / extra CONDITION -- show both sets so it can be located
+        # (run 10: 'branches orig=7 rec=6 is just loop shape, no problem' -> a boot path broke twice)
+        bm = re.search(r'branches orig=(\d+) rec=(\d+)', ad)
+        if bm and bm.group(1) != bm.group(2):
+            sb = []
+            for a_, b_ in ext:
+                for l in self._disasm('stock', a_, b_ + 1):
+                    if re.search(r'=> if \(', l): sb.append('  ' + re.sub(r'\s+', ' ', l.strip())[:150])
+            cb = []; last = ''
+            for l in body.splitlines():
+                s_ = l.strip()
+                if re.match(r'CMP\b', s_): last = s_
+                mb = re.match(r'(B(?:EQ|NE|LT|GE|LE|GT|C|NC|LS|HI|N|P|V|NV)(?:32)?(?::D)?)\s+(\w+)', s_)
+                if mb: cb.append('  %-12s %-8s after %s' % (mb.group(1), mb.group(2), hexify(last) or '?'))
+            ad = ('BRANCH COUNT DIFFERS (asmdiff, conditional + unconditional: stock %s, yours %s) -- a control-flow '
+                  'difference, NOT loop shape. Compare the CONDITIONS below pair by pair (order may differ with code layout, '
+                  'and beq/bne may swap with it): a condition stock does not test (e.g. a counter / bound) or one it tests '
+                  'that yours lacks is a behaviour change. Restore stock\'s conditions before try_fix.\n'
+                  'stock conditional branches, in order:\n%s\nyour compiled conditional branches, in order:\n%s\n\n%s'
+                  % (bm.group(1), bm.group(2), '\n'.join(sb), '\n'.join(hexify(x) for x in cb), ad))
         return ('compiles.\n' + '\n'.join(rows)[:2500] +
                 '\n\nINSTRUCTION-LEVEL (asmdiff: your compiled object vs stock; registers abstracted, fcc spills '
                 'stripped; flags = width / arity / control-flow divergences):\n' + ad[:4500])
