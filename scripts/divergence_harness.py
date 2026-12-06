@@ -276,16 +276,21 @@ class Session:
         except OSError: pass
         return per
 
-    def _open_call(self, side, ctx, pos):
-        """the innermost call of a context still open at record #pos (the latest-started one that had not
-        returned yet), as a target address; None before the context's first call"""
+    def _open_idx(self, side, ctx, pos):
+        """index (calls / effects numbering) of the innermost call of a context still open at record #pos:
+        the latest-started one that had not returned yet; None before the context's first call"""
         import bisect
         seq = self._seq(side).get(ctx) or []; rets = Session.RETS[self._ck(side)].get(ctx) or []
         j = bisect.bisect_left(seq, pos, key=lambda x: x[3]) - 1
         while j >= 0:
-            if rets[j] is None or rets[j] > pos: return seq[j][2][3]
+            if rets[j] is None or rets[j] > pos: return j
             j -= 1
         return None
+
+    def _open_call(self, side, ctx, pos):
+        """the innermost call of a context still open at record #pos, as a target address"""
+        j = self._open_idx(side, ctx, pos)
+        return None if j is None else self._seq(side)[ctx][j][2][3]
 
     def _from(self, side, entry=None):
         """(pos, record) from a _seq entry's call onwards (the whole trace when entry is None): the decoder
@@ -532,14 +537,16 @@ class Session:
                     w = r[2] & 0xf
                     if r[3] < a0 + 4 and r[3] + w > a0:
                         fn = stk[r[1]][-1] if stk.get(r[1]) else self._open_call(side, r[1], pos)
-                        win.append((r, w, fn))
+                        win.append((r, w, fn, self._open_idx(side, r[1], pos)))
             found = win + found
             if len(found) >= 8 or start == 0: break
             if found and pos0 - start >= 16 * Session.MARK:      # the newest writers are what matters
                 partial = start; break
             end, span = start, span * 2
         hits = ['%10d %-8s ST%d 0x%08x = 0x%x   in %s' % (r[0], r[1], w * 8, r[3], r[4],
-                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?') for r, w, fn in found[-8:]]
+                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?')
+                + ('   (%s call #%d -- calls / effects / compare_call take this index)' % (r[1], j) if j is not None else '')
+                for r, w, fn, j in found[-8:]]
         if partial is not None:
             hits.insert(0, '(searched only the %d trace records before the call: stores older than that are not listed)'
                         % (pos0 - partial))
@@ -1770,7 +1777,8 @@ def agent(state, turns):
             name = tc['function']['name']; args = {}
             try:
                 args = json.loads(tc['function'].get('arguments') or '{}')
-                fnd = (args.pop('finding', None) or '').strip()
+                fnd = (args.pop('finding', None) if name != 'note' else None) or ''     # note's finding is its argument
+                fnd = fnd.strip() if isinstance(fnd, str) else ''
                 if fnd and fnd not in s.notes: s.notes.append(fnd)
                 sig = name + json.dumps(args, sort_keys=True)
                 prev = seen.get(sig)
