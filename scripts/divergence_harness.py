@@ -264,7 +264,28 @@ class _CenteredMatcher(difflib.SequenceMatcher):
 class Session:
     def __init__(self, case):
         self.case = case; self.touched = set(); self.submitted = None; self.notes = []
-        self._first_div_cache = {}
+        self._first_div_cache = {}; self.last_try_info = None
+
+    def _edit_sig(self):
+        """hash of current contents of all touched files, to detect whether edits changed since try_fix"""
+        h = hashlib.sha1()
+        for rel in sorted(self.touched):
+            h.update(rel.encode('utf-8') + b'\0')
+            p = os.path.join(ROOT, rel)
+            if os.path.isfile(p):
+                with open(p, 'rb') as fh:
+                    h.update(fh.read())
+            h.update(b'\0')
+        return h.hexdigest()
+
+    def _try_fix_blocks_submit(self):
+        """return a refusal reason if current edits match a try_fix that showed no effect, regression, or crash"""
+        info = self.last_try_info
+        if not info or info.get('sig') != self._edit_sig():
+            return None
+        if info.get('verdict') in ('unchanged', 'worse', 'crashed', 'build_failed'):
+            return info.get('reason') or info['verdict']
+        return None
 
     def _check_ctx(self, context):
         ok = set(self._seq('stock')) | set(self._seq('candidate'))
@@ -1374,9 +1395,12 @@ class Session:
         did the crash change? NOT final -- the session continues, your edits stay; revert or refine and try
         again. Costs ~3-5 minutes. Use it the moment you can name the wrong statement."""
         if not self.touched: return 'nothing written yet: write_source (or run_fixer apply) first'
+        edit_sig = self._edit_sig()
         t0 = time.time()
         ok, errs, tail = build()
-        if not ok: return 'BUILD FAILED -- fix the code: %s' % (errs[:6] or tail[-800:])
+        if not ok:
+            self.last_try_info = {'sig': edit_sig, 'verdict': 'build_failed', 'reason': 'build failed'}
+            return 'BUILD FAILED -- fix the code: %s' % (errs[:6] or tail[-800:])
         ct = os.path.join(WORK, 'try_case.etr')
         scr = self.case.get('screen_sig')
         r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct, frames=ct + '.frames' if scr else None)
@@ -1429,6 +1453,38 @@ class Session:
             if now is not None:
                 out.append(FR.describe(sd, ct + '.frames')[1][:2500])
         if len(out) == 2: out.append('no task context changed: the edit had no effect on the divergence')
+        was_crash = bool(self.case.get('crash'))
+        if scr:
+            if crash and not was_crash:
+                v_kind, v_reason = 'crashed', 'CRASHED: ' + crash['text'].splitlines()[0]
+            elif now is None:
+                v_kind, v_reason = 'fixed', 'all screens match stock'
+            elif now[0] < scr[0] or (now[0] == scr[0] and now[1] > scr[1]):
+                v_kind, v_reason = 'worse', sv
+            elif now[0] == scr[0] and now[1] == scr[1]:
+                v_kind, v_reason = 'unchanged', sv
+            elif worse:
+                v_kind, v_reason = 'worse', 'task context regression: ' + ', '.join(worse)
+            else:
+                v_kind, v_reason = 'better', sv
+        else:
+            if worse:
+                v_kind, v_reason = 'worse', 'task context regression: ' + ', '.join(worse)
+            elif crash and not was_crash:
+                v_kind, v_reason = 'crashed', 'CRASHED: ' + crash['text'].splitlines()[0]
+            elif crash and was_crash:
+                prev_crash_line = (self.case['crash'].get('text') or '').splitlines()[0]
+                if not better and before == after and crash['text'].splitlines()[0] == prev_crash_line:
+                    v_kind, v_reason = 'crashed', 'same crash and unchanged divergence'
+                else:
+                    v_kind, v_reason = 'better', 'crash or divergence moved'
+            elif better or was_crash:
+                v_kind, v_reason = 'better', 'divergence moved later or crash resolved'
+            elif before == after:
+                v_kind, v_reason = 'unchanged', 'no task context changed: the edit had no effect on the divergence'
+            else:
+                v_kind, v_reason = 'changed', 'divergence details changed'
+        self.last_try_info = {'sig': edit_sig, 'verdict': v_kind, 'reason': v_reason}
         self.last_try = diff
         # from now on every tool (compare_call, call_site, align, effects, ...) reads THIS run's trace
         self.case.setdefault('cand_orig', self.case['cand']); self.case.setdefault('diff_orig', self.case['diff'])
@@ -1485,6 +1541,11 @@ class Session:
         if not self.touched:
             return ('NOT SUBMITTED: you have not changed anything -- the judge would rebuild the same candidate and '
                     'reject it. Make your best fix (edit_source / write_source), try_fix it, then submit.')
+        blocked = self._try_fix_blocks_submit()
+        if blocked:
+            return ('NOT SUBMITTED: your last try_fix on these exact edits showed no improvement (%s) and '
+                    'nothing changed since -- the judge would reject it and spend the attempt. '
+                    'Revise or revert your edit and try_fix again.' % blocked)
         bad = []
         for f in sorted(x for x in self.touched if x.endswith('.c')):
             r = self.t_compile(os.path.basename(f)[:-2])
@@ -1952,6 +2013,7 @@ def agent(state, turns):
     """run (or continue) the model session held in state['msgs']"""
     case = state['case']; s = Session(case)
     s.touched = set(state.get('touched', []))
+    s.last_try_info = state.get('last_try_info')
     if not state.get('msgs'):
         live('\n\n#################### CASE: scenario step %d (%s), attempt %d ####################\n'
              % (case['step'], case['step_text'], state['att']))
@@ -1978,7 +2040,14 @@ def agent(state, turns):
             msgs.append({'role': 'user', 'content': '8 turns left. Stop investigating: make your best-supported fix '
                          '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
         elif left == 2:
-            msgs.append({'role': 'user', 'content': 'Last turns: call submit now.'})
+            blocked = s._try_fix_blocks_submit()
+            if blocked:
+                msgs.append({'role': 'user', 'content': 'Last turns: your current edit did not improve the lead (%s), '
+                             'so submit will refuse it. Either revise the edit or call note with what you established '
+                             'for the next attempt.' % blocked})
+            else:
+                msgs.append({'role': 'user', 'content': 'Last turns: call submit now if your edit improves the lead; '
+                             'otherwise call note with what you established.'})
         # the guidance as the code says NOW: a hot reload resumes with the saved messages, and a guidance fix
         # made mid-session must reach the running model (unchanged text keeps the server's prompt cache)
         if msgs and msgs[0].get('role') == 'system':
@@ -2029,7 +2098,7 @@ def agent(state, turns):
                 else:
                     seen.setdefault(sig, turn)
                     res = getattr(s, 't_' + name)(**args)
-                    if name in ('write_source', 'edit_source', 'run_fixer', 'set_prototype', 'restore_rejected'): seen.clear()     # sources changed: reads may differ
+                    if name in ('write_source', 'edit_source', 'run_fixer', 'set_prototype', 'restore_rejected', 'try_fix'): seen.clear()     # sources/trace changed: reads may differ
             except Exception as e:
                 res = 'tool error: %s' % e; sig = None
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
@@ -2043,7 +2112,7 @@ def agent(state, turns):
                          'repeated %d times). Stop re-deriving: note what you have established, then take the '
                          'next concrete step (a tool call that tests your hypothesis, or a fix).' % looped})
         state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['submitted'] = s.submitted
-        state['notes'] = s.notes
+        state['notes'] = s.notes; state['last_try_info'] = s.last_try_info
         save(state)
         hot_reload()        # a turn boundary: tools done, checkpoint saved, no model call in flight
     if not state.get('submitted') and not state.get('handoff_done'):
@@ -2121,7 +2190,7 @@ def new_case(state, steps):
     state.update(case=case, sc=dict(reached=sc['reached'], fail_step=sc['fail_step'], passed=sc['passed'],
                                     screen=list(ssig) if ssig else None),
                  before_sig='\n'.join(summary_lines(case['diff'])), prior=mem, att=0, msgs=None, turn=0,
-                 touched=[], submitted=None, phase='session')
+                 touched=[], submitted=None, last_try_info=None, phase='session')
     save(state)
     return True
 
@@ -2336,7 +2405,7 @@ def main():
                     state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.')
                 restore_case(state)
                 state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None,
-                             notes=[], seen={}, handoff_done=False)
+                             notes=[], seen={}, handoff_done=False, last_try_info=None)
             else:
                 state['phase'] = 'judging'
             save(state)
@@ -2345,7 +2414,7 @@ def main():
                 state.update(n=state['n'] + 1, phase='new_case'); save(state); continue
             restore_case(state)
             state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None, phase='session',
-                         notes=[], seen={}, handoff_done=False)
+                         notes=[], seen={}, handoff_done=False, last_try_info=None)
             save(state)
         if state['phase'] == 'session' and state['att'] >= a.attempts:
             log('case %d: no accepted fix after %d attempts' % (state['n'], a.attempts))

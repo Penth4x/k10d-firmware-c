@@ -2,7 +2,9 @@
 """Offline unit tests for scripts/divergence_harness.py (no emulator or live tree needed)."""
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -80,6 +82,115 @@ class TestPairsAlignment(unittest.TestCase):
         self.assertEqual(by_s[599], 599)
         trailing = [y for x, y in pairs if x is None]
         self.assertEqual(trailing[:5], [600, 601, 602, 603, 604])
+
+
+class TestTryFixSubmitGate(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = self.td.name
+        self.work = os.path.join(self.root, 'work')
+        os.makedirs(os.path.join(self.root, 'cpu', 'src', 'g0'), exist_ok=True)
+        os.makedirs(self.work, exist_ok=True)
+        self.rel = 'cpu/src/g0/foo.c'
+        self.fpath = os.path.join(self.root, self.rel)
+        with open(self.fpath, 'w') as fh:
+            fh.write('int foo(void) { return 1; }\n')
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def _run_try(self, case, *, build_ok=True, diff='', crash=None, screen_now=None):
+        s = dh.Session(case)
+        s.touched.add(self.rel)
+        s.t_compile = lambda fn: 'compiles'
+        fake_frames = mock.MagicMock()
+        fake_frames.describe.return_value = (4, 'screen desc')
+        with mock.patch.object(dh, 'ROOT', self.root), \
+             mock.patch.object(dh, 'WORK', self.work), \
+             mock.patch.object(dh, 'build', return_value=(build_ok, [], '')), \
+             mock.patch.object(dh, 'run_scenario', return_value={'out': 'PASS'}), \
+             mock.patch.object(dh, 'snapshot_map', return_value='try.map'), \
+             mock.patch.object(dh, 'sh', return_value=(0, diff)), \
+             mock.patch.object(dh, 'crash_of', return_value=crash), \
+             mock.patch.object(dh, 'crash_tail', return_value=(None, '')), \
+             mock.patch.object(dh, 'screen_sig', return_value=screen_now), \
+             mock.patch.dict(sys.modules, {'frames': fake_frames}):
+            out = s.t_try_fix()
+        return s, out
+
+    def _submit(self, s):
+        with mock.patch.object(dh, 'ROOT', self.root), \
+             mock.patch.object(dh, 'WORK', self.work):
+            return s.t_submit('B-1', 'summary', 'evidence')
+
+    def test_screen_unchanged_blocks_submit_until_edited(self):
+        case = {'stock': 's.etr', 'cand': 'c.etr', 'script': [], 'diff': '', 'screen_sig': [4, 19126], 'contexts': [], 'crash': None}
+        s, out = self._run_try(case, screen_now=(4, 19126))
+        self.assertIn('SCREEN unchanged', out)
+        self.assertEqual(s.last_try_info['verdict'], 'unchanged')
+
+        res = self._submit(s)
+        self.assertTrue(res.startswith('NOT SUBMITTED:'))
+        self.assertIsNone(s.submitted)
+
+        # Hot reload preserves last_try_info and still blocks submit when files did not change
+        s2 = dh.Session(case)
+        s2.touched = set(s.touched)
+        s2.last_try_info = dict(s.last_try_info)
+        s2.t_compile = lambda fn: 'compiles'
+        self.assertTrue(self._submit(s2).startswith('NOT SUBMITTED:'))
+
+        # Changing the touched file invalidates the stale try_fix block
+        with open(self.fpath, 'w') as fh:
+            fh.write('int foo(void) { return 2; }\n')
+        res2 = self._submit(s)
+        self.assertTrue(res2.startswith('submitted;'))
+        self.assertIsNotNone(s.submitted)
+
+    def test_screen_regression_blocks_and_progress_allows(self):
+        case = {'stock': 's.etr', 'cand': 'c.etr', 'script': [], 'diff': '', 'screen_sig': [4, 19126], 'contexts': [], 'crash': None}
+        s_worse, _ = self._run_try(case, screen_now=(4, 25000))
+        self.assertEqual(s_worse.last_try_info['verdict'], 'worse')
+        self.assertTrue(self._submit(s_worse).startswith('NOT SUBMITTED:'))
+
+        s_better, _ = self._run_try(dict(case), screen_now=(4, 1000))
+        self.assertEqual(s_better.last_try_info['verdict'], 'better')
+        self.assertTrue(self._submit(s_better).startswith('submitted;'))
+
+        s_fixed, _ = self._run_try(dict(case), screen_now=None)
+        self.assertEqual(s_fixed.last_try_info['verdict'], 'fixed')
+        self.assertTrue(self._submit(s_fixed).startswith('submitted;'))
+
+    def test_non_screen_crash_regression_unchanged_and_progress(self):
+        base_diff = 't2: stock 100 calls, cand 100 calls, first divergence at call #50\n'
+        case = {'stock': 's.etr', 'cand': 'c.etr', 'script': [], 'diff': base_diff, 'contexts': ['t2'], 'crash': None}
+
+        # Unchanged
+        s_same, _ = self._run_try(dict(case), diff=base_diff)
+        self.assertEqual(s_same.last_try_info['verdict'], 'unchanged')
+        self.assertTrue(self._submit(s_same).startswith('NOT SUBMITTED:'))
+
+        # New crash
+        s_crash, _ = self._run_try(dict(case), diff=base_diff, crash={'text': '[BADPC] pc=0x0', 'pc_fn': 'foo+0x0'})
+        self.assertEqual(s_crash.last_try_info['verdict'], 'crashed')
+        self.assertTrue(self._submit(s_crash).startswith('NOT SUBMITTED:'))
+
+        # Regression (diverges earlier)
+        s_reg, _ = self._run_try(dict(case), diff='t2: stock 100 calls, cand 100 calls, first divergence at call #20\n')
+        self.assertEqual(s_reg.last_try_info['verdict'], 'worse')
+        self.assertTrue(self._submit(s_reg).startswith('NOT SUBMITTED:'))
+
+        # Progress (diverges later)
+        s_ok, _ = self._run_try(dict(case), diff='t2: stock 100 calls, cand 100 calls, first divergence at call #90\n')
+        self.assertEqual(s_ok.last_try_info['verdict'], 'better')
+        self.assertTrue(self._submit(s_ok).startswith('submitted;'))
+
+    def test_submit_without_prior_try_fix_is_allowed(self):
+        case = {'stock': 's.etr', 'cand': 'c.etr', 'script': [], 'diff': '', 'contexts': [], 'crash': None}
+        s = dh.Session(case)
+        s.touched.add(self.rel)
+        s.t_compile = lambda fn: 'compiles'
+        self.assertTrue(self._submit(s).startswith('submitted;'))
 
 
 if __name__ == '__main__':
