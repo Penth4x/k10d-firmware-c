@@ -38,7 +38,7 @@ CAND_BIN = os.environ.get('ETR_CAND', os.path.join(FWC, 'cpu', 'out', 'candidate
 ROM_LO, ROM_HI = 0x10000000, 0x11000000   # flash window; relocated code lives past the stock image end (0x10840000+)
 
 LEN = {0x01: 9, 0x02: 9, 0x04: 9, 0x11: 9, 0x12: 9, 0x14: 9, 0x20: 25, 0x21: 9,
-       0x22: 5, 0x23: 6, 0x24: 6, 0x30: 5, 0x31: 9, 0x32: 3}
+       0x22: 5, 0x23: 6, 0x24: 6, 0x25: 17, 0x30: 5, 0x31: 9, 0x32: 3}
 
 
 def decode(path):
@@ -87,6 +87,8 @@ def decode(path):
             stkframes.append(sppg)
             task = ctxkey()
             yield (ic, task, t, data[i + 1], u('<I', data, i + 2)[0])
+        elif t == 0x25:      # REGS: r8..r11 after the preceding CALL / RET (FRN_ETRACE_REGS=1)
+            yield (ic, task, t) + u('<4I', data, i + 1)
         elif t == 0x30:
             sppg = u('<I', data, i + 1)[0]; task = ctxkey()
         elif t == 0x32:
@@ -233,6 +235,8 @@ def fmt(M, r, cand):
         return 'IRQ  vec%d -> %s' % (r[3], M.label(r[4], cand))
     if t == 0x24:
         return 'INT  #0x%x r12=%s' % (r[3], M.label(r[4], cand))
+    if t == 0x25:
+        return 'REGS r8=0x%x r9=0x%x r10=0x%x r11=0x%x' % r[3:7]
     return '?'
 
 
