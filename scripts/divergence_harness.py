@@ -791,7 +791,63 @@ class Session:
         if '@k10d' in code: return 'write only the code AFTER the header comment (#includes and the function)'
         open(p, 'w').write(head + code.lstrip('\n'))
         self.touched.add(os.path.relpath(p, ROOT))
-        return 'written. ' + self.t_compile(function)
+        try:
+            return 'written. ' + self.t_check_compiled(function)
+        except Exception as e:
+            return 'written. ' + self.t_compile(function) + ' (call check failed: %s)' % e
+
+    _RANGES = None
+    def _stock_extent(self, name):
+        if Session._RANGES is None:
+            Session._RANGES = {}
+            for line in open(os.path.join(HERE, 'data', 'stock_functions.tsv')):
+                if line.startswith('#'): continue
+                f = line.rstrip('\n').split('\t')
+                if len(f) >= 4: Session._RANGES.setdefault(f[3], []).append((int(f[1], 16), int(f[2], 16)))
+        return Session._RANGES.get(name)
+
+    def t_check_compiled(self, function):
+        """compile the function as it is NOW and line up the calls the compiled code makes against the calls the
+        stock function makes (indirect calls named through the trace). Cheap (seconds): use it after every edit,
+        before try_fix -- if the compiled call sequence does not now match stock where you meant to fix it, the
+        edit did not do what you think."""
+        import difflib
+        r = self.t_compile(function)
+        if not r.startswith('compiles'): return r
+        asm = open(os.path.join(WORK, 'compile_check.asm'), errors='replace').read()
+        m = re.search(r'(?m)^_%s:\s*$' % re.escape(function), asm)
+        body = asm[m.end():] if m else asm
+        e = re.search(r'(?m)^_\w+:\s*$|^\s*\.END', body); body = body[:e.start()] if e else body
+        cand = []
+        for c in re.finditer(r'(?m)^\s*CALL(?:32)?(?::D)?\s+(@?\w+)', body):
+            tgt = c.group(1); cand.append('(indirect %s)' % tgt.lstrip('@') if tgt.startswith('@') else tgt.lstrip('_'))
+        ext = self._stock_extent(function)
+        if not ext: return 'compiles; no stock extent known for %s -- compiled calls: %s' % (function, ', '.join(cand))
+        stock = []
+        for a, b in ext:
+            loaded = {}                                      # register -> function named by the last ldi:32 into it
+            for l in self._disasm('stock', a, b + 1):
+                li = re.search(r'ldi:32 #0x[0-9a-f]+ <(\w+)>,(r\d+)', l)
+                if li: loaded[li.group(2)] = li.group(1)
+                mm = re.search(r'call(?::d)?\s+(\S+)', l)
+                if not mm or 'call' not in l.split(':', 1)[-1].split()[0]: continue
+                tr = re.search(r'-> ([\w.]+) \(\d+x\)', l); named = re.search(r'<(\w+)>', l)
+                if tr: stock.append(tr.group(1) if not mm.group(1).startswith('@') else '(indirect -> %s)' % tr.group(1))
+                elif mm.group(1).startswith('@'):
+                    rg = mm.group(1).lstrip('@')
+                    stock.append(loaded[rg] if rg in loaded else '(indirect %s)' % rg)
+                else:
+                    va = int(mm.group(1), 16) if re.fullmatch(r'0x[0-9a-f]+', mm.group(1)) else None
+                    stock.append(self._M.name.get(va, mm.group(1)) if va else (named.group(1) if named else mm.group(1)))
+        # earlier ldi:32 #fn,r12 + call @r12 pairs: the listing names the loaded function via <name>
+        norm = lambda x: re.sub(r'^\(indirect -> (\w+)\)$', r'\1', x)
+        sm = difflib.SequenceMatcher(None, [norm(x) for x in stock], [norm(x) for x in cand], autojunk=False)
+        rows = ['calls in order -- stock (static, indirect calls named via the trace) | your compiled code']
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            for k in range(max(i2 - i1, j2 - j1)):
+                a = stock[i1 + k] if i1 + k < i2 else '-'; b = cand[j1 + k] if j1 + k < j2 else '-'
+                rows.append('%s %-44s | %s' % ('  ' if op == 'equal' else '!=', a, b))
+        return 'compiles.\n' + '\n'.join(rows)[:5000]
 
     def t_compile(self, function):
         p = src_path(function)
@@ -959,6 +1015,10 @@ TOOLS_SPEC = [
     ('set_prototype', 'Replace a function\'s prototype in cpu/include/funcs.h -- REQUIRED when your fix adds or '
      'changes parameters (otherwise E4147B "declaration is incompatible"). Callers are rebuilt automatically.',
      {'name': 'string', 'prototype': 'string'}, ['name', 'prototype']),
+    ('check_compiled', 'Compile a function as it is now and line up its calls against the stock function\'s calls '
+     '(seconds). Do this after every edit BEFORE try_fix: it shows whether your change made the compiled code do what '
+     'stock does (a call added/removed/reordered). write_source runs it automatically.',
+     {'function': 'string'}, ['function']),
     ('compile', 'Compile one function file with fcc and report errors.', {'function': 'string'}, ['function']),
     ('uninit', 'gcc uninitialised-read check of one function file.', {'function': 'string'}, ['function']),
     ('submit', 'Finish: the bug class (B-xx or new), what you changed, and the STOCK evidence (instructions / trace records). The driver rebuilds and judges.',
@@ -998,6 +1058,10 @@ def guidance():
         "whether the lead moved or vanished; it is NOT final. Do not re-verify the whole function first: try_fix IS "
         "the verification. A wrong try costs one try and teaches you something; another turn of reasoning costs as "
         "much and teaches nothing.\n"
+        "- The loop is: edit (write_source) -> read its compiled-call check (write_source appends it; check_compiled "
+        "any time, seconds) -> only when the compiled code now does what stock does at the spot you fixed, try_fix "
+        "(minutes). A compiled check that still differs from stock where you meant to fix it means: edit again, do "
+        "not relink.\n"
         "- Lead vanished or moved later, crash gone or moved: submit. No effect: undo or adjust and try again.\n"
         "- Trust the tools' annotations -- '(traced)' values and computed constants are facts from the run.\n"
         "- At most 6 turns of investigation before your first try_fix.\n\n"
@@ -1234,7 +1298,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
