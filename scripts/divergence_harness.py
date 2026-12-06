@@ -1159,10 +1159,12 @@ class Session:
                            '' if r_ == '=' else r_ + (' (a value in r%d beyond the callee\'s parameters is dead)' % (4 + j) if j else '')))
         return '\n'.join(out)[:6000]
 
-    def t_note(self, finding):
+    def t_note(self, finding=''):
         """a finding that must survive: it is kept in full when old tool results are elided, and handed
         to the next attempt if this one is rejected or runs out of turns"""
-        self.notes.append(finding.strip())
+        f = (finding or '').strip() if isinstance(finding, str) else str(finding).strip()
+        if not f: return 'nothing noted (empty finding)'
+        if f not in self.notes: self.notes.append(f)
         return 'noted (%d notes)' % len(self.notes)
 
     def t_read_source(self, function):
@@ -1273,10 +1275,17 @@ class Session:
     def t_write_source(self, function, code):
         p = src_path(function)
         if not p: return 'no source file for %s' % function
-        t = open(p, errors='replace').read(); k = t.find('@end */')
+        with open(p, errors='replace') as fh:
+            t = fh.read()
+        k = t.find('@end */')
         head = t[:k + len('@end */')] + '\n' if k >= 0 else ''
+        if '@k10d' in code:
+            m = re.match(r'\s*/\*[\s\S]*?@k10d[\s\S]*?@end\s*\*/\s*', code)
+            if m:
+                code = code[m.end():]
         if '@k10d' in code: return 'write only the code AFTER the header comment (#includes and the function)'
-        open(p, 'w').write(head + code.lstrip('\n'))
+        with open(p, 'w') as fh:
+            fh.write(head + code.lstrip('\n'))
         self.touched.add(os.path.relpath(p, ROOT))
         try:
             return 'written. ' + self.t_check_compiled(function)
@@ -1487,7 +1496,7 @@ class Session:
         """rebuild with your edits and re-run the case to the failing step: did the lead move, vanish, or
         did the crash change? NOT final -- the session continues, your edits stay; revert or refine and try
         again. Costs ~3-5 minutes. Use it the moment you can name the wrong statement."""
-        if not self.touched: return 'nothing written yet: write_source (or run_fixer apply) first'
+        if not self.touched: return 'nothing written yet: edit_source / write_source (or run_fixer apply) first'
         edit_sig = self._edit_sig()
         t0 = time.time()
         ok, errs, tail = build()
@@ -1733,7 +1742,7 @@ TOOLS_SPEC = [
      {'name': 'string', 'prototype': 'string'}, ['name', 'prototype']),
     ('check_compiled', 'Compile a function as it is now and line up its calls against the stock function\'s calls '
      '(seconds). Do this after every edit BEFORE try_fix: it shows whether your change made the compiled code do what '
-     'stock does (a call added/removed/reordered). write_source runs it automatically.',
+     'stock does (a call added/removed/reordered). edit_source / write_source runs it automatically.',
      {'function': 'string'}, ['function']),
     ('compile', 'Compile one function file with fcc and report errors.', {'function': 'string'}, ['function']),
     ('uninit', 'gcc uninitialised-read check of one function file.', {'function': 'string'}, ['function']),
@@ -1782,12 +1791,12 @@ def guidance():
         "- Keep each turn's thinking short: a few paragraphs, not pages. Every tool call carries a `finding`: one "
         "sentence with what you know NOW. Findings are saved as notes and shown back to you; build on them, never "
         "re-derive one.\n"
-        "- The moment you can name the C statement that produces the wrong value, CHANGE IT (write_source) and run "
+        "- The moment you can name the C statement that produces the wrong value, CHANGE IT (edit_source / write_source) and run "
         "try_fix -- in the same turn or the next. try_fix rebuilds and re-runs the case in ~4 minutes and tells you "
         "whether the lead moved or vanished; it is NOT final. Do not re-verify the whole function first: try_fix IS "
         "the verification. A wrong try costs one try and teaches you something; another turn of reasoning costs as "
         "much and teaches nothing.\n"
-        "- The loop is: edit (write_source) -> read its compiled-call check (write_source appends it; check_compiled "
+        "- The loop is: edit (edit_source / write_source) -> read its compiled-call check (appended automatically; check_compiled "
         "any time, seconds) -> only when the compiled code now does what stock does at the spot you fixed, try_fix "
         "(minutes). A compiled check that still differs from stock where you meant to fix it means: edit again, do "
         "not relink.\n"
@@ -2147,11 +2156,11 @@ def agent(state, turns):
         turn = state['turn']; left = turns - turn
         if turn == WRITE_BY and not s.touched:
             msgs.append({'role': 'user', 'content': '%d turns used and nothing tried yet. Take your best hypothesis '
-                         'NOW: write_source the change it implies and run try_fix (not final, ~4 minutes). A wrong '
+                         'NOW: edit_source / write_source the change it implies and run try_fix (not final, ~4 minutes). A wrong '
                          'try teaches you something; another turn of reading does not.' % turn})
         if left == 8:
             msgs.append({'role': 'user', 'content': '8 turns left. Stop investigating: make your best-supported fix '
-                         '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
+                         '(run_fixer apply or edit_source / write_source), compile it, and call submit with the stock evidence.'})
         elif left == 2:
             blocked = s._try_fix_blocks_submit()
             if blocked:
@@ -2220,7 +2229,7 @@ def agent(state, turns):
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:TOOL_RESULT_CAP], 'sig': sig})
         if not tcs and not found and not s.submitted:
             msgs.append({'role': 'user', 'content': 'Act with a tool call (each carries your current finding). If you '
-                         'can name the wrong statement: write_source + try_fix.'})
+                         'can name the wrong statement: edit_source / write_source + try_fix.'})
         if looped > 20:     # after the tool results: a user message must not split a call from its results
             msgs.append({'role': 'user', 'content': 'Your last thinking went round in a loop (the same sentences '
                          'repeated %d times). Stop re-deriving: note what you have established, then take the '

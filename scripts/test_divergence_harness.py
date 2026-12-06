@@ -422,5 +422,35 @@ class TestStockExtentByVA(unittest.TestCase):
         self.assertEqual(ext, [(0x10459708, 0x10459759)])
 
 
+class TestEditFriction(unittest.TestCase):
+    def test_write_source_auto_strips_leading_k10d_header(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, 'cpu', 'src', 'g0'), exist_ok=True)
+            rel = 'cpu/src/g0/bar.c'
+            fpath = os.path.join(root, rel)
+            orig_hdr = '/* @k10d bar @ 0x10400000\n * orig\n * @end */\n'
+            with open(fpath, 'w') as fh:
+                fh.write(orig_hdr + 'int bar(void) { return 0; }\n')
+            s = dh.Session({'stock': 's', 'cand': 'c'})
+            s.t_check_compiled = lambda fn: 'compiles.'
+            code_with_hdr = '/* @k10d bar @ 0x10400000\n * model copied header\n * @end */\n\nint bar(void) { return 42; }\n'
+            with mock.patch.object(dh, 'ROOT', root):
+                out = s.t_write_source('bar', code_with_hdr)
+            self.assertTrue(out.startswith('written.'))
+            with open(fpath) as fh:
+                written = fh.read()
+            self.assertEqual(written, orig_hdr + 'int bar(void) { return 42; }\n')
+            self.assertIn(rel, s.touched)
+
+    def test_note_handles_empty_finding_and_dedups(self):
+        s = dh.Session({'stock': 's', 'cand': 'c'})
+        self.assertIn('nothing noted', s.t_note(''))
+        self.assertIn('nothing noted', s.t_note())
+        self.assertEqual(s.notes, [])
+        self.assertIn('1 notes', s.t_note('alpha'))
+        self.assertIn('1 notes', s.t_note('alpha'))
+        self.assertEqual(s.notes, ['alpha'])
+
+
 if __name__ == '__main__':
     unittest.main()
