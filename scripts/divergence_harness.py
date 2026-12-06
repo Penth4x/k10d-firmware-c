@@ -1522,6 +1522,11 @@ def guidance():
         "land moves the recompiled firmware one step closer to booting the real camera UI. The driver has traced "
         "both builds through the same key presses and hands you the earliest divergence (THE LEAD).\n\n"
         "HOW TO WORK -- act, do not deliberate:\n"
+        "- A SCREEN difference (the case says THE SCREEN DIFFERS): start from who_drew, not from call lists. The case "
+        "already shows who_drew for one differing pixel; run it on a few more pixels of the differing area (a pixel "
+        "that is text in stock and wrong in the candidate). The first build-specific writer -- a function or a value "
+        "that differs between stock and candidate for the same pixel byte -- is the lead: compare_call / call_site / "
+        "compare_args on THAT call. Call-sequence offsets between the builds are usually unrelated noise here.\n"
         "- Keep each turn's thinking short: a few paragraphs, not pages. Every tool call carries a `finding`: one "
         "sentence with what you know NOW. Findings are saved as notes and shown back to you; build on them, never "
         "re-derive one.\n"
@@ -1716,6 +1721,16 @@ def case_text(case, s):
                      'exactly while the candidate draws wrong. who_drew on a differing pixel names the code that wrote '
                      'it in each build; follow that call (compare_call / call_site / compare_args) to the value that '
                      'differs.\n' + case['screen'][:6000])
+        # who_drew on the first differing pixel, run here: on a graphical bug the writers are the lead, and the
+        # model otherwise starts from call lists (run 14)
+        m_ = re.search(r'who_drew\((\d+), (\d+), (\d+)\)', case['screen'])
+        if m_:
+            try:
+                parts.append('who_drew%s -- the writes behind that pixel in each build (run it on more pixels of the '
+                             'area; the first writer or value that differs between the builds is the lead):\n%s'
+                             % (str(tuple(int(g) for g in m_.groups())), s.t_who_drew(*m_.groups())[:5000]))
+            except Exception as e_:
+                log('who_drew in case text failed: %s' % e_)
     cr = case.get('crash')
     tasks = list(case['contexts'])
     crash_ctx, tail = (None, '')
