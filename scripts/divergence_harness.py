@@ -288,16 +288,54 @@ def guidance():
         + sec(4) + '\n' + sec(5) + '\n\n' + index + '\n\n==== FR ARCHITECTURE ====\n' + fr[:12000])
 
 # ---------------------------------------------------------------- llm
-def llm(messages):
+LIVE = None
+def live(s):
+    """the live feed (cpu/out/harness/live.log): the model's reasoning and replies as they stream,
+    its tool calls and their full results. `tail -f` it to watch a session."""
+    global LIVE
+    if LIVE is None: LIVE = open(os.path.join(WORK, 'live.log'), 'a', buffering=1)
+    LIVE.write(s); LIVE.flush()
+
+def llm(messages, turn=0):
     payload = json.dumps({'model': MODEL, 'messages': messages, 'tools': TOOLS, 'max_tokens': 16000,
-                          'temperature': 0.3, 'stream': False,
+                          'temperature': 0.3, 'stream': True,
                           'chat_template_kwargs': {'enable_thinking': True}}).encode()
     req = urllib.request.Request(LLM, data=payload, headers={'Content-Type': 'application/json'})
+    content, reasoning, tool_acc, mode = [], [], {}, [None]
+    live('\n\n========== turn %d  [%s] ==========\n' % (turn, datetime.datetime.now().strftime('%H:%M:%S')))
+    def put(s, kind):
+        if mode[0] != kind:
+            live({'think': '\n--- thinking ---\n', 'say': '\n--- reply ---\n'}[kind]); mode[0] = kind
+        live(s)
     with urllib.request.urlopen(req, timeout=1800) as r:
-        return json.loads(r.read())['choices'][0]['message']
+        for raw in r:
+            line = raw.decode('utf-8', 'ignore').strip()
+            if not line.startswith('data:'): continue
+            data = line[5:].strip()
+            if data == '[DONE]': break
+            try:
+                delta = json.loads(data)['choices'][0].get('delta', {})
+            except Exception:
+                continue
+            if delta.get('reasoning_content'):
+                reasoning.append(delta['reasoning_content']); put(delta['reasoning_content'], 'think')
+            if delta.get('content'):
+                content.append(delta['content']); put(delta['content'], 'say')
+            for tc in delta.get('tool_calls') or []:
+                acc = tool_acc.setdefault(tc.get('index', 0), {'id': '', 'type': 'function',
+                                                                 'function': {'name': '', 'arguments': ''}})
+                if tc.get('id'): acc['id'] = tc['id']
+                fn = tc.get('function') or {}
+                if fn.get('name'): acc['function']['name'] = fn['name']
+                if fn.get('arguments'): acc['function']['arguments'] += fn['arguments']
+    msg = {'role': 'assistant', 'content': ''.join(content)}
+    if reasoning: msg['reasoning_content'] = ''.join(reasoning)
+    if tool_acc: msg['tool_calls'] = [tool_acc[k] for k in sorted(tool_acc)]
+    return msg
 
 def agent(case, prior, turns):
     s = Session(case)
+    live('\n\n#################### CASE: scenario step %d (%s) ####################\n' % (case['step'], case['step_text']))
     msgs = [{'role': 'system', 'content': guidance()},
             {'role': 'user', 'content':
              'CASE: scenario step %d failed (%s).\nDiverging contexts (stock vs candidate):\n%s\n\nFirst divergence detail of each task context:\n%s%s'
@@ -306,7 +344,7 @@ def agent(case, prior, turns):
                 ('\n\nEARLIER ATTEMPTS (rejected):\n' + prior) if prior else '')}]
     for turn in range(turns):
         try:
-            m = llm(msgs)
+            m = llm(msgs, turn)
         except Exception as e:
             log('llm error', e); time.sleep(20); continue
         msgs.append({k: m[k] for k in ('role', 'content', 'tool_calls') if m.get(k) is not None})
@@ -321,6 +359,7 @@ def agent(case, prior, turns):
             except Exception as e:
                 res = 'tool error: %s' % e
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
+            live('\n--- tool %s %s ---\n%s\n' % (name, json.dumps(args)[:400], str(res)[:6000]))
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:16000]})
         if s.submitted: break
     json.dump(msgs, open(os.path.join(WORK, 'session_%d.json' % int(time.time())), 'w'), indent=1)
