@@ -942,12 +942,132 @@ class Session:
         return ('last stores overlapping 0x%08x..0x%08x (4-byte query only; neighboring bytes not shown) before %s call #%s, %s side, newest last:\n' % (a0, a0 + 3, context, call_index, side)
                 + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x..0x%08x anywhere in the trace before that call (searched back to record 0)' % (a0, a0 + 3)
 
-    def _store_line(self, side, r, w, fn, j):
+    _HW_START_REGS = {
+        0x40060080: ('IMGP-A', 0x40060000),
+        0x40060100: ('IMGP-B', 0x40060000),
+        0x400600c0: ('IMGP-C', 0x40060000),
+        0x40021000: ('RESCON0', 0x40020000),
+        0x400f1000: ('RESCON1', 0x400f0000),
+    }
+    _HW_OUT_REGS = {
+        0x40060098: (0x40060000, 0),
+        0x40021008: (0x40020000, 0), 0x40021010: (0x40020000, 1),
+        0x40021018: (0x40020000, 2), 0x40021020: (0x40020000, 3),
+        0x400f1008: (0x400f0000, 0), 0x400f1010: (0x400f0000, 1),
+        0x400f1018: (0x400f0000, 2), 0x400f1020: (0x400f0000, 3),
+    }
+
+    def _call_with_parent(self, side, ctx, pos):
+        """(call_idx, fn_name, parent_idx, parent_name) for the call open in `ctx` at trace record `pos`"""
+        cj = self._open_idx(side, ctx, pos)
+        if cj is None:
+            return None, None, None, None
+        seq_t = self._seq(side).get(ctx) or []
+        fn = self._M.name.get(seq_t[cj][0], '?') if seq_t[cj][0] is not None else '?'
+        d0 = seq_t[cj][1]
+        par = next((p for p in range(cj - 1, max(-1, cj - 200), -1) if seq_t[p][1] < d0), None)
+        pfn = (self._M.name.get(seq_t[par][0], '?') if seq_t[par][0] is not None else '?') if par is not None else None
+        return cj, fn, par, pfn
+
+    def _hwst_arming(self, side, hw_pos, hw_addr):
+        """identify which hardware engine (IMGP / RESCON0 / RESCON1) produced the HWST at `hw_pos`
+        writing `hw_addr`, and which CPU call armed it (+ programmed its output address)."""
+        import bisect, etr
+        if hw_pos is None:
+            return None
+        ck = self._ck(side)
+        marks = Session.MARKS.get(ck)
+        if not marks:
+            return None
+        cache = getattr(self, '_hwst_cache', None)
+        if cache is None:
+            cache = self._hwst_cache = {}
+        # Consecutive bytes of one DMA burst share the same arming call: reuse within 64 records / 4KB
+        for (c_ck, c_pos, c_pg), val in cache.items():
+            if c_ck == ck and c_pg == (hw_addr >> 12) and abs(c_pos - hw_pos) <= 64:
+                return val
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        best = None
+        for span in (250000, 750000, 2000000):
+            mi = max(0, bisect.bisect_right(marks, max(0, hw_pos - span), key=lambda x: x[0]) - 1)
+            start_pos, tok = marks[mi] if marks[mi][0] < hw_pos else (0, None)
+            last_trig = {}
+            out_addrs = {}   # base -> {ch: (ram_addr, write_pos, write_ctx)}
+            half_hi = {}     # reg_addr -> (hi16, write_pos, write_ctx)
+            for pos, _t, rec in etr.decode_from(tr, tok):
+                if pos >= hw_pos:
+                    break
+                tp = rec[2]
+                if tp not in (0x12, 0x14):
+                    continue
+                a, v = rec[3], rec[4]
+                if tp == 0x14 and a in Session._HW_OUT_REGS:
+                    base, ch = Session._HW_OUT_REGS[a]
+                    if v & 0x3fffffff:
+                        out_addrs.setdefault(base, {})[ch] = (0x80000000 | (v & 0x3fffffff), pos, rec[1])
+                    else:
+                        out_addrs.get(base, {}).pop(ch, None)
+                elif tp == 0x12:
+                    if a in Session._HW_OUT_REGS:
+                        half_hi[a] = (v & 0xffff, pos, rec[1])
+                    elif (a - 2) in Session._HW_OUT_REGS and (a - 2) in half_hi:
+                        hi16, _, _ = half_hi[a - 2]
+                        full = (hi16 << 16) | (v & 0xffff)
+                        base, ch = Session._HW_OUT_REGS[a - 2]
+                        if full & 0x3fffffff:
+                            out_addrs.setdefault(base, {})[ch] = (0x80000000 | (full & 0x3fffffff), pos, rec[1])
+                        else:
+                            out_addrs.get(base, {}).pop(ch, None)
+                if a in Session._HW_START_REGS and (v & 0x4000):
+                    ename, base = Session._HW_START_REGS[a]
+                    last_trig[ename] = (pos, rec[0], rec[1], base, dict(out_addrs.get(base, {})))
+            for ename, info in last_trig.items():
+                tpos, tic, tctx, base, outs = info
+                matched = [(hw_addr - oa, oa, opos, octx) for oa, opos, octx in outs.values()
+                           if 0 <= hw_addr - oa < 0x200000]
+                matched.sort()
+                score = (0 if matched else 1, matched[0][0] if matched else (1 << 30), -tpos)
+                if best is None or score < best[0]:
+                    best = (score, ename, info, matched[0] if matched else None)
+            if best is not None and (best[0][0] == 0 or start_pos == 0):
+                break
+        if best is None:
+            cache[(ck, hw_pos, hw_addr >> 12)] = None
+            return None
+        _, ename, (tpos, tic, tctx, base, _outs), dst_hit = best
+        cj, fn, par, pfn = self._call_with_parent(side, tctx, tpos)
+        dst_info = None
+        if dst_hit is not None:
+            _, oa, opos, octx = dst_hit
+            oj, ofn, opar, opfn = self._call_with_parent(side, octx, opos)
+            dst_info = (oa, octx, oj, ofn, opar, opfn)
+        res = (ename, base, tic, tctx, cj, fn, par, pfn, dst_info)
+        cache[(ck, hw_pos, hw_addr >> 12)] = res
+        return res
+
+    def _store_line(self, side, r, w, fn, j, pos=None):
         cand = side != 'stock'
         hw = r[2] == 0x26
         a, v = (r[4], r[5]) if hw else (r[3], r[4])
         fn_name = self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?'
         if hw:
+            arm = self._hwst_arming(side, pos, a)
+            if arm is not None:
+                ename, base, tic, tctx, cj, afn, par, pfn, dst_info = arm
+                arm_part = ('armed by %s #%d %s %s' % (tctx, cj, afn, source_tag(afn))) if cj is not None else ('armed in %s' % tctx)
+                if par is not None and par != cj:
+                    arm_part += ' (in #%d %s %s)' % (par, pfn, source_tag(pfn))
+                dst_part = ''
+                if dst_info is not None:
+                    oa, octx, oj, ofn, opar, opfn = dst_info
+                    # Prefer the programming parent (e.g. configure_sensor_readout_params_10505030) when distinct from arming parent
+                    pick_j, pick_fn = (opar, opfn) if opar is not None else (oj, ofn)
+                    if pick_j is not None and not (octx == tctx and pick_j in (cj, par)):
+                        dst_part = '; dst 0x%08x set in %s #%d %s %s' % (oa, octx, pick_j, pick_fn, source_tag(pick_fn))
+                    elif oa is not None:
+                        dst_part = '; dst 0x%08x' % oa
+                return ('%10d %-8s HWST%d 0x%08x = 0x%x   HARDWARE store (%s @ 0x%08x; %s%s; may fire asynchronously -- CPU running %s)'
+                        % (r[0], r[1], w * 8, a, v, ename, base, arm_part, dst_part, fn_name))
             return ('%10d %-8s HWST%d 0x%08x = 0x%x   HARDWARE store (DMA / IMGP / RESCON -- may fire asynchronously; task running at DMA time: %s%s -- check which task armed the engine just before this icount)'
                     % (r[0], r[1], w * 8, a, v, fn_name, (', %s #%d' % (r[1], j)) if j is not None else ''))
         return ('%10d %-8s ST%d 0x%08x = 0x%x   in %s %s' % (r[0], r[1], w * 8, a, v, fn_name, source_banner(fn_name))
@@ -955,7 +1075,7 @@ class Session:
 
     def _last_stores(self, side, a0, pos0, nbytes=4, want=8):
         """the stores (CPU and hardware) overlapping [a0, a0+nbytes) before record #pos0, oldest first, each as
-        (record, width, function running, its call index); and where the search stopped early (else None)"""
+        (record, width, function running, its call index, trace record pos); and where the search stopped early (else None)"""
         import etr
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         found = []; partial = None
@@ -980,7 +1100,7 @@ class Session:
                     w, a_ = (r[3], r[4]) if r[2] == 0x26 else (r[2] & 0xf, r[3])
                     if a_ < a0 + nbytes and a_ + w > a0:
                         fn = stk[r[1]][-1] if stk.get(r[1]) else self._open_call(side, r[1], pos)
-                        win.append((r, w, fn, self._open_idx(side, r[1], pos)))
+                        win.append((r, w, fn, self._open_idx(side, r[1], pos), pos))
             found = win + found
             if len(found) >= want or start == 0: break
             if found and pos0 - start >= 16 * Session.MARK:      # the newest writers are what matters

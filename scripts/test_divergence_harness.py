@@ -683,5 +683,114 @@ class TestDiffDetailArgAndStoreFallback(unittest.TestCase):
         self.assertIn('not absent', eq_out)
 
 
+class TestHwstArmingResolution(unittest.TestCase):
+    def _build_trace(self, path, records):
+        """write a minimal ETR1 binary trace with the given raw record bytes"""
+        with open(path, 'wb') as fh:
+            fh.write(b'ETR1')
+            for b in records:
+                fh.write(b)
+
+    def _rec_ic(self, ic):
+        import struct
+        return struct.pack('<BQ', 0x31, ic)
+
+    def _rec_task(self, tid):
+        import struct
+        return struct.pack('<BH', 0x32, tid)
+
+    def _rec_call(self, tg, rt=0x1000, r4=0, r5=0, r6=0, r7=0):
+        import struct
+        return struct.pack('<B6I', 0x20, tg, rt, r4, r5, r6, r7)
+
+    def _rec_ret(self, to=0x1000, r4=0):
+        import struct
+        return struct.pack('<B2I', 0x21, to, r4)
+
+    def _rec_st16(self, addr, val):
+        import struct
+        return struct.pack('<B2I', 0x12, addr, val)
+
+    def _rec_st32(self, addr, val):
+        import struct
+        return struct.pack('<B2I', 0x14, addr, val)
+
+    def _rec_hwst8(self, addr, val):
+        import struct
+        return struct.pack('<BB2I', 0x26, 1, addr, val)
+
+    def test_last_writer_resolves_rescon1_and_imgp_a_arming_and_dst_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tr_path = os.path.join(tmp, 's.etr')
+            work = os.path.join(tmp, 'work')
+            os.makedirs(work, exist_ok=True)
+            # Sequence:
+            # t14 calls configure_rescon (0x10505030) -> write_dst (0x1045763a) writing 0x400f1008 = 0x00840800 (out0)
+            # and unused channel 1 0x400f1010 = 0x0; then set_mode (0x10505500) -> trigger (0x10457502) writing 0x400f1000 = 0x406c.
+            # Later t0 idle runs empty_stub (0x1000d320) while RESCON1 async HWST8 writes 0x8084c0e4 = 0xff.
+            # Also IMGP-A: t14 calls imgp_prog (0x104fe398) -> set_addr1 (0x10459100) writing 16-bit split 0x40060098/0x4006009a = 0x00869480,
+            # then imgp_start (0x10459008) writing 0x40060080 = 0x4780 -> HWST8 0x80869480 = 0x80.
+            # Finally t2 runs copy_line (0x103fe9ec).
+            recs = [
+                self._rec_ic(1000), self._rec_task(14),
+                self._rec_call(0x10505030),
+                self._rec_call(0x1045763a),
+                self._rec_st32(0x400f1008, 0x00840800),
+                self._rec_st32(0x400f1010, 0x00000000),
+                self._rec_ret(),
+                self._rec_ret(),
+                self._rec_call(0x10505500),
+                self._rec_call(0x10457502),
+                self._rec_st16(0x400f1000, 0x406c),
+                self._rec_ret(),
+                self._rec_ret(),
+                self._rec_ic(2000), self._rec_task(0),
+                self._rec_call(0x1000d320),
+                self._rec_hwst8(0x8084c0e4, 0xff),
+                self._rec_ret(),
+                self._rec_ic(3000), self._rec_task(14),
+                self._rec_call(0x104fe398),
+                self._rec_call(0x10459100),
+                self._rec_st16(0x40060098, 0x0086),
+                self._rec_st16(0x4006009a, 0x9480),
+                self._rec_ret(),
+                self._rec_call(0x10459008),
+                self._rec_st16(0x40060080, 0x4780),
+                self._rec_hwst8(0x80869480, 0x80),
+                self._rec_ret(),
+                self._rec_ret(),
+                self._rec_ic(4000), self._rec_task(2),
+                self._rec_call(0x103fe9ec),
+                self._rec_ret(),
+            ]
+            self._build_trace(tr_path, recs)
+            fake_m = mock.MagicMock()
+            fake_m.traps = set()
+            fake_m.name = {
+                0x10505030: 'configure_sensor_readout_params_10505030',
+                0x1045763a: 'write_masked_value_to_object_field_1045763a',
+                0x10505500: 'set_object_mode_flags',
+                0x10457502: 'set_flag_bit_in_object_field_10457502',
+                0x1000d320: 'empty_kernel_stub_1000d320',
+                0x104fe398: 'imgp_a_program_and_start_104fe398',
+                0x10459100: 'imgp_a_set_addr1',
+                0x10459008: 'imgp_a_start',
+                0x103fe9ec: 'copy_sensor_line_buffer',
+            }
+            fake_m.fn.side_effect = lambda a, c=False: (a, 0)
+            s = dh.Session({'stock': tr_path, 'cand': tr_path})
+            with mock.patch.object(dh, 'WORK', work), mock.patch.object(dh, 'maps_for', return_value=fake_m):
+                out_rc = s.t_last_writer('stock', '0x8084c0e4', 't2', 0)
+                out_img = s.t_last_writer('stock', '0x80869480', 't2', 0)
+            self.assertIn('RESCON1 @ 0x400f0000', out_rc)
+            self.assertIn('armed by t14 #3 set_flag_bit_in_object_field_10457502', out_rc)
+            self.assertIn('in #2 set_object_mode_flags', out_rc)
+            self.assertIn('dst 0x80840800 set in t14 #0 configure_sensor_readout_params_10505030 [C]', out_rc)
+            self.assertIn('IMGP-A @ 0x40060000', out_img)
+            self.assertIn('armed by t14 #6 imgp_a_start', out_img)
+            self.assertIn('in #4 imgp_a_program_and_start_104fe398 [C]', out_img)
+            self.assertIn('dst 0x80869480', out_img)
+
+
 if __name__ == '__main__':
     unittest.main()
