@@ -613,5 +613,75 @@ class TestSourceKindTagging(unittest.TestCase):
                 self.assertIn('[asm]', r_a)
 
 
+class TestDiffDetailArgAndStoreFallback(unittest.TestCase):
+    def _make_seq(self, r5_val, r6_val=0, stk_ptr=0x801f82a8):
+        # 0: parent (depth 0), 1: cross-task stack arg call (depth 1), 2: value setter (depth 1)
+        return [
+            (0x10505030, 0, (1000, 't14', 0x20, 0x10505030, 0x100, 0x8052c29c, 0x1, 0, 0, (0x801ec000,)), 10, None),
+            (0x104fd514, 1, (1000, 't14', 0x20, 0x104fd514, 0x100, 0x8052bd38, stk_ptr, 0, 0, (0x801ec000,)), 20, None),
+            (0x1045763a, 1, (1000, 't14', 0x20, 0x1045763a, 0x100, 0x80550ad4, r5_val, r6_val, 0, (0x801ec000,)), 30, None),
+        ]
+
+    def test_diff_detail_surfaces_r5_arg_diff_when_call_names_and_r4_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stock_etr = os.path.join(tmp, 's.etr')
+            with open(stock_etr[:-4] + '.arity', 'w') as fh:
+                # 104fd514 reads r4,r5 (mask 3); 1045763a reads r4,r5 (mask 3)
+                fh.write('104fd514 2 3 10\n1045763a 2 3 10\n')
+            s = dh.Session({'stock': stock_etr, 'cand': os.path.join(tmp, 'c.etr')})
+            # t2 has stack page 0x801f8000 so cross-task stack pointer in call #1 compares equal
+            t2_dummy = [(0x10400000, 0, (500, 't2', 0x20, 0x10400000, 0, 0, 0, 0, 0, (0x801f8000,)), 5, None)]
+            s._seq = lambda side: {
+                't2': t2_dummy,
+                't14': self._make_seq(0x80840800, stk_ptr=0x801f82a8) if side == 'stock'
+                       else self._make_seq(0x8001cf94, stk_ptr=0x801f82a4),
+            }
+            fake_m = mock.MagicMock()
+            fake_m.name = {
+                0x10505030: 'configure_sensor_readout_params_10505030',
+                0x104fd514: 'submit_image_processor_job_104fd514',
+                0x1045763a: 'write_masked_value_to_object_field_1045763a',
+            }
+            fake_m.fn.side_effect = lambda a, c=False: (a, 0)
+            fake_m.label.side_effect = lambda a, c=False: hex(a)
+            with mock.patch.object(dh, 'maps_for', return_value=fake_m), \
+                 mock.patch.object(dh, 'sh', return_value=(0, 't14: 3 calls identical\n')):
+                out = s.t_diff_detail('t14', lines=20)
+            self.assertNotIn('identical or absent', out)
+            self.assertIn('live r4..r7 ARGUMENTS', out)
+            self.assertIn('call #2', out)
+            self.assertIn('configure_sensor_readout_params_10505030', out)
+            self.assertIn('r5: S=0x80840800 C=0x8001cf94', out)
+
+    def test_diff_detail_falls_back_to_fdiff_store_divergence_when_args_match(self):
+        s = dh.Session({'stock': 'no_arity_s.etr', 'cand': 'no_arity_c.etr'})
+        seq = self._make_seq(0x120)
+        s._seq = lambda side: {'t14': seq}
+        calls_seen = []
+        def fake_sh(cmd, **kw):
+            calls_seen.append(cmd)
+            if 'fdiff' in cmd:
+                return 0, 't14: first STORE divergence in matched call #0 CALL foo\n     stock only: ST8 400f0480=0xff\n     cand  only: ST8 400f0480=0x0\n'
+            return 0, 't14: 3 calls identical\n'
+        with mock.patch.object(dh, 'sh', side_effect=fake_sh):
+            out = s.t_diff_detail('t14', lines=20)
+        self.assertIn('NON-STACK STORES diverge', out)
+        self.assertIn('400f0480=0xff', out)
+        self.assertTrue(any('--task' in c and 't14' in c for c in calls_seen))
+
+    def test_diff_detail_distinguishes_absent_vs_truly_identical(self):
+        s = dh.Session({'stock': 'no_arity_s.etr', 'cand': 'no_arity_c.etr'})
+        seq = self._make_seq(0x120)
+        s._seq = lambda side: {'t14': seq} if side == 'stock' else {}
+        with mock.patch.object(dh, 'sh', return_value=(0, '')):
+            absent_out = s.t_diff_detail('t14', lines=10)
+        self.assertIn('absent from candidate', absent_out)
+        s._seq = lambda side: {'t14': seq}
+        with mock.patch.object(dh, 'sh', return_value=(0, 't14: 3 calls identical\n')):
+            eq_out = s.t_diff_detail('t14', lines=10)
+        self.assertIn('all 3 calls match', eq_out)
+        self.assertIn('not absent', eq_out)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -326,6 +326,7 @@ def main():
                 if t == 0x30: pages.add(struct.unpack_from('<I', data, i + 1)[0])
                 i += L
             return pages
+        want = arg('--task', None)
         ALLPAGES = stack_pages(sys.argv[2]) | stack_pages(sys.argv[3])   # union: a stack one run never used is still a stack
         def frames(path, c):
             pages = ALLPAGES
@@ -334,6 +335,7 @@ def main():
             open_ = defaultdict(list)        # ctx -> stack of frame indices (None = transparent)
             for r in decode(path):
                 ctx = r[1]
+                if want is not None and ctx != want: continue
                 if r[2] == 0x20:
                     if c and r[3] in M.traps:
                         open_[ctx].append(None); continue
@@ -357,7 +359,8 @@ def main():
                     per[ctx][st[-1]][2][((r[2] & 0xf) * 8, r[3], v)] += 1
             return per
         S = frames(sys.argv[2], False); C = frames(sys.argv[3], True)
-        for ctx in sorted(set(S) & set(C)):
+        ctxs = [want] if (want is not None and want in S and want in C) else sorted(set(S) & set(C))
+        for ctx in ctxs:
             s, c = S[ctx], C[ctx]; n = min(len(s), len(c)); k = 0
             while k < n and s[k][0] == c[k][0]: k += 1
             for j in range(k):

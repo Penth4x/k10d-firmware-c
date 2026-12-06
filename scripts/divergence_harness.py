@@ -409,12 +409,167 @@ class Session:
         return ('unknown context %r. Contexts are task ids (t2, t13, ...) or irqNN -- a call is addressed by '
                 'context + index separately. Valid: %s' % (context, ', '.join(sorted(ok)[:60])))
 
+    _ARITY_CACHE = {}
+
+    def _stock_arity_masks(self):
+        """map stock function VA -> bitmask of read arg regs (bit 0=r4 .. bit 3=r7) from <stock>.arity"""
+        st = self.case.get('stock') or ''
+        ar = (st[:-4] + '.arity') if st.endswith('.etr') else ''
+        if not ar or not os.path.exists(ar):
+            return None
+        key = (ar, os.path.getmtime(ar))
+        if key not in Session._ARITY_CACHE:
+            masks = {}
+            with open(ar, errors='replace') as fh:
+                for line in fh:
+                    p = line.split()
+                    if len(p) >= 3:
+                        try:
+                            masks[int(p[0], 16)] = int(p[2], 16)
+                        except ValueError:
+                            pass
+            Session._ARITY_CACHE[key] = masks
+        return Session._ARITY_CACHE[key]
+
+    def _first_live_arg_diff(self, context, lines=20):
+        """scan matched calls in `context` for the first differing live r4..r7 argument (using stock .arity).
+        Returns (idx, formatted_report) or (None, None) when no live arg diverges (or arity is missing)."""
+        masks = self._stock_arity_masks()
+        if not masks:
+            return None, None
+        S_all = self._seq('stock'); C_all = self._seq('candidate')
+        s = S_all.get(context) or []; c = C_all.get(context) or []
+        n = min(len(s), len(c))
+        if not n:
+            return None, None
+        self._M = maps_for(self.case.get('cand_map'))
+        all_pages = set()
+        for d_ in (S_all, C_all):
+            for seq_ in d_.values():
+                for e_ in seq_:
+                    for pg in e_[2][9]:
+                        if pg:
+                            all_pages.add(pg)
+        def is_ram(v):
+            return 0x80000000 <= v < 0x90000000 or 0x6a000000 <= v < 0x6a100000
+        def argkey(v, cand):
+            if any(pg - 0x4000 <= v < pg + 0x8000 for pg in all_pages):
+                return 'stk'
+            if 0x10000000 <= v < 0x11000000:
+                f_, _ = self._M.fn(v, cand)
+                return ('fn', f_) if f_ is not None else v
+            return v
+        # Collect candidate differing (call_idx, reg_idx, vs, vc, both_ram) up to first non-RAM diff
+        cands = []
+        req_s = []; req_c = []
+        for i in range(n):
+            if s[i][0] != c[i][0]:
+                break
+            fn = s[i][0]
+            if fn is None:
+                continue
+            mask = masks.get(fn, 0)
+            if not mask:
+                continue
+            rs, rc = s[i][2], c[i][2]
+            for j in range(4):
+                if not (mask & (1 << j)):
+                    continue
+                vs, vc = rs[5 + j], rc[5 + j]
+                if vs == vc or argkey(vs, False) == argkey(vc, True):
+                    continue
+                both = is_ram(vs) and is_ram(vc)
+                cands.append((i, j, vs, vc, both))
+                if both:
+                    req_s.append((s[i][3], vs)); req_c.append((c[i][3], vc))
+                if not both or len(cands) >= 24:
+                    break
+            if cands and (not cands[-1][4] or len(cands) >= 24):
+                break
+        if not cands:
+            return None, None
+        same = {}
+        if req_s:
+            try:
+                import memreplay
+                ss = memreplay.snapshots(self.case['stock'], req_s)
+                sc = memreplay.snapshots(self.case['cand'], req_c)
+                for (ps, vs), (pc, vc) in zip(req_s, req_c):
+                    same[(ps, pc, vs, vc)] = memreplay.same_object(
+                        ss[(ps, vs)], sc[(pc, vc)],
+                        lambda v: argkey(v, False), lambda v: argkey(v, True))
+            except Exception:
+                pass
+        first_i = None
+        for i, j, vs, vc, both in cands:
+            if both and same.get((s[i][3], c[i][3], vs, vc)):
+                continue
+            first_i = i
+            break
+        if first_i is None:
+            return None, None
+        # Format surrounding window around first_i, listing every live differing arg on each call
+        lo = max(0, first_i - min(8, lines // 2))
+        hi = min(n, lo + max(10, min(lines, 40)))
+        d0 = s[first_i][1]
+        par = next((p for p in range(first_i - 1, max(-1, first_i - 20000), -1) if s[p][1] < d0), None)
+        par_note = ''
+        if par is not None:
+            pfn = self._M.name.get(s[par][0], '?') if s[par][0] is not None else '?'
+            par_note = ' (parent call #%d %s %s)' % (par, pfn, source_banner(pfn))
+        out = [
+            'context %s: call names and r4 match across all %d calls, but live r4..r7 ARGUMENTS (from stock arity) diverge starting at call #%d%s:'
+            % (context, n, first_i, par_note),
+            '([C]=editable C in cpu/src, [asm]=assembly/stock; use align / compare_call on #%d%s)'
+            % (par if par is not None else first_i, '' if par is None else ' or #%d' % first_i),
+        ]
+        for i in range(lo, hi):
+            fn = s[i][0]
+            mask = masks.get(fn, 0) if fn is not None else 0
+            rs, rc = s[i][2], c[i][2]
+            diffs = []
+            for j in range(4):
+                if not (mask & (1 << j)):
+                    continue
+                vs, vc = rs[5 + j], rc[5 + j]
+                if vs != vc and argkey(vs, False) != argkey(vc, True):
+                    diffs.append('r%d: S=0x%x C=0x%x' % (4 + j, vs, vc))
+            mark = '>>' if i == first_i else ('!=' if diffs else '  ')
+            out.append('%s S %s' % (mark, self._row('stock', i, s[i])))
+            if diffs or i == first_i:
+                out.append('%s C %s' % (mark, self._row('candidate', i, c[i])))
+                out.append('     DIFF: %s' % '; '.join(diffs))
+        return first_i, '\n'.join(out)[:12000]
+
     def t_diff_detail(self, context, lines=20):
         bad = self._check_ctx(context)
         if bad: return bad
         n = max(1, min(int(lines), 40))
         rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(n), '--deref'], env=etr_env(self.case), timeout=3600)
-        return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
+        blk = context_block(d, context)
+        if blk:
+            return blk[:12000]
+        s = self._seq('stock').get(context) or []
+        c = self._seq('candidate').get(context) or []
+        if not s and not c:
+            return 'context %s is absent from both traces' % context
+        if not s:
+            return 'context %s is absent from stock (candidate has %d calls)' % (context, len(c))
+        if not c:
+            return 'context %s is absent from candidate (stock has %d calls)' % (context, len(s))
+        # Call names and r4 matched; check live r4..r7 arguments (fast, cached) before checking stores
+        idx, arg_rep = self._first_live_arg_diff(context, n)
+        if arg_rep:
+            return arg_rep
+        has_arity = self._stock_arity_masks() is not None
+        rc2, fd = sh(['python3', os.path.join(HERE, 'etr.py'), 'fdiff', self.case['stock'], self.case['cand'], '--task', context], env=etr_env(self.case), timeout=3600)
+        if rc2 == 0 and 'first STORE divergence' in fd:
+            checked = 'call names and live r4..r7 arguments' if has_arity else 'call names and r4'
+            return ('context %s: %s match across %d calls, but NON-STACK STORES diverge:\n%s\n'
+                    'Use compare_call(%r, <call_index>) to inspect the differing stores.'
+                    % (context, checked, min(len(s), len(c)), fd.strip(), context))[:12000]
+        checked = 'call names, live r4..r7 arguments, and non-stack stores' if has_arity else 'call names, r4, and non-stack stores (stock .arity unavailable: r5..r7 unchecked)'
+        return 'context %s: all %d calls match in %s (not absent).' % (context, min(len(s), len(c)), checked)
 
     SEQ = {}        # (trace path, mtime) -> {ctx: [(fn, depth, record, pos, token)]}: decoded once per trace
     RETS = {}       # same key -> {ctx: [position of each _seq call's RET, None while it never returned]}
