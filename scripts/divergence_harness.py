@@ -1135,6 +1135,35 @@ class Session:
         except Exception as e:
             return 'written. ' + self.t_compile(function) + ' (call check failed: %s)' % e
 
+    def t_edit_source(self, function, old, new):
+        """replace ONE exact snippet of a function's source (old -> new) -- change a statement or an argument
+        without rewriting (or even having seen) the rest of the function. Whitespace in `old` may differ."""
+        p = src_path(function)
+        if not p: return 'no source file for %s' % function
+        t = open(p, errors='replace').read(); k = t.find('@end */'); k = k + len('@end */') if k >= 0 else 0
+        body = t[k:]
+        n = body.count(old)
+        if n == 1:
+            body = body.replace(old, new)
+        else:
+            toks = old.split()
+            rx = re.compile(r'\s*'.join(re.escape(x) for x in toks)) if toks else None
+            ms = list(rx.finditer(body)) if rx else []
+            if len(ms) != 1:
+                if not ms:
+                    first = toks[0] if toks else ''
+                    near = [l.strip() for l in body.splitlines() if first and first in l][:5]
+                    return ('`old` not found in %s%s' % (function, (' -- lines containing %r:\n  ' % first + '\n  '.join(near))
+                                                         if near else ' (read_source shows the current code)'))
+                return '`old` occurs %d times in %s: include more surrounding text so it is unique' % (len(ms), function)
+            body = body[:ms[0].start()] + new + body[ms[0].end():]
+        open(p, 'w').write(t[:k] + body)
+        self.touched.add(os.path.relpath(p, ROOT))
+        try:
+            return 'edited. ' + self.t_check_compiled(function)
+        except Exception as e:
+            return 'edited. ' + self.t_compile(function) + ' (call check failed: %s)' % e
+
     _RANGES = None
     def _stock_extent(self, name):
         if Session._RANGES is None:
@@ -1484,6 +1513,10 @@ TOOLS_SPEC = [
      {'name': 'string', 'apply': 'boolean'}, ['name']),
     ('write_source', 'Replace the code of ONE function file (everything after the @k10d header comment: #includes + the function). Compiles it and reports.',
      {'function': 'string', 'code': 'string'}, ['function', 'code']),
+    ('edit_source', 'Change ONE exact snippet of a function\'s source: `old` (copied from read_source; whitespace may '
+     'differ) becomes `new`. The rest of the function stays as it is -- use this for a fix of a statement, a condition '
+     'or an argument instead of rewriting the whole function with write_source. Compiles it and reports.',
+     {'function': 'string', 'old': 'string', 'new': 'string'}, ['function', 'old', 'new']),
     ('set_prototype', 'Replace a function\'s prototype in cpu/include/funcs.h -- REQUIRED when your fix adds or '
      'changes parameters (otherwise E4147B "declaration is incompatible"). Callers are rebuilt automatically.',
      {'name': 'string', 'prototype': 'string'}, ['name', 'prototype']),
@@ -1522,6 +1555,14 @@ def guidance():
         "land moves the recompiled firmware one step closer to booting the real camera UI. The driver has traced "
         "both builds through the same key presses and hands you the earliest divergence (THE LEAD).\n\n"
         "HOW TO WORK -- act, do not deliberate:\n"
+        "- THE GOAL IS PROGRESS, NOT SAFETY. NOTHING YOU TRY CAN DO HARM: everything is in git, the camera is an "
+        "emulator, every build and run is disposable, try_fix only tells you what happened, and the judge reverts "
+        "any edit that does not pass. A guess that breaks boot costs one "
+        "try_fix (~4 min) and shows you exactly what broke. Never skip a fix because it 'might break boot' or "
+        "because you are unsure of some details: write your best version and try_fix it -- that is how unknowns "
+        "become known. Never submit with no edit.\n"
+        "- To change part of a function use edit_source (old snippet -> new); you do not need to have seen or to "
+        "retype the rest of it. If a read was cut short or elided, run read_source again -- it is cheap.\n"
         "- A SCREEN difference (the case says THE SCREEN DIFFERS): start from who_drew, not from call lists. The case "
         "already shows who_drew for one differing pixel; run it on a few more pixels of the differing area (a pixel "
         "that is text in stock and wrong in the candidate). The first build-specific writer -- a function or a value "
@@ -1936,7 +1977,7 @@ def agent(state, turns):
                 else:
                     seen.setdefault(sig, turn)
                     res = getattr(s, 't_' + name)(**args)
-                    if name in ('write_source', 'run_fixer', 'set_prototype', 'restore_rejected'): seen.clear()     # sources changed: reads may differ
+                    if name in ('write_source', 'edit_source', 'run_fixer', 'set_prototype', 'restore_rejected'): seen.clear()     # sources changed: reads may differ
             except Exception as e:
                 res = 'tool error: %s' % e; sig = None
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
