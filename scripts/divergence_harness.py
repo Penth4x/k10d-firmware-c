@@ -196,7 +196,15 @@ class Session:
     def __init__(self, case):
         self.case = case; self.touched = set(); self.submitted = None; self.notes = []
 
+    def _check_ctx(self, context):
+        ok = set(self._seq('stock')) | set(self._seq('candidate'))
+        if context in ok: return None
+        return ('unknown context %r. Contexts are task ids (t2, t13, ...) or irqNN -- a call is addressed by '
+                'context + index separately. Valid: %s' % (context, ', '.join(sorted(ok)[:60])))
+
     def t_diff_detail(self, context, lines=20):
+        bad = self._check_ctx(context)
+        if bad: return bad
         rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines))], timeout=3600)
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
@@ -238,19 +246,26 @@ class Session:
         return ('#index (same numbering as diff_detail)  icount  call (indent = call depth)\n' +
                 '\n'.join(self._row(side, start + i, e) for i, e in enumerate(rows)))[:8000]
 
-    def t_effects(self, side, context, call_index, max_records=80):
-        import etr
+    def t_effects(self, side, context, call_index, max_records=80, before=0):
+        import etr, collections
+        bad = self._check_ctx(context)
+        if bad: return bad
         seq = self._seq(side).get(context) or []
         if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s (it has %d)' % (call_index, context, len(seq))
         ic0 = seq[int(call_index)][2][0]
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         if not hasattr(self, '_M'): self._M = etr.Maps()
-        out = []; on = False
+        out = []; on = False; prev = collections.deque(maxlen=max(0, int(before)))
         for r in etr.decode(tr):
             if r[1] != context: continue
             if not on and r[2] == 0x20 and r[0] == ic0:
                 on = r[3] == seq[int(call_index)][2][3]
-            if not on: continue
+                if on and prev:
+                    out += ['%10d %s' % (q[0], etr.fmt(self._M, q, side != 'stock')) for q in prev]
+                    out.append('---- call #%s ----' % call_index)
+            if not on:
+                if before: prev.append(r)
+                continue
             out.append('%10d %s' % (r[0], etr.fmt(self._M, r, side != 'stock')))
             if len(out) >= int(max_records): break
         return '\n'.join(out) or 'no such call'
@@ -525,6 +540,55 @@ class Session:
             out += lines[max(0, idx - int(before)):idx + 3]
         return '\n'.join(out)[:9000]
 
+    WAKE = re.compile(r'snd_mbx|send_mbx|mbx_send|set_flg|set_event|sig_sem|wup_tsk|act_tsk|sta_tsk|rel_wai|'
+                      r'snd_msg|psnd|isig|iset|ready_list_insert|wake', re.I)
+
+    def t_who_woke(self, context, stock_index):
+        """a task that stops early in the candidate usually never got woken: in STOCK, the task blocked at
+        some call and resumed later; this lists what the OTHER contexts did in stock while it was blocked
+        (wake-ups -- mailbox sends, event flags, semaphores, task starts -- marked <<), and whether each of
+        those calls happened in the candidate at all."""
+        import etr, collections
+        bad = self._check_ctx(context)
+        if bad: return bad
+        s = self._seq('stock').get(context) or []; k = int(stock_index)
+        if not 0 < k < len(s): return 'need a stock call index > 0 in %s (it has %d calls)' % (context, len(s))
+        a_ic, a_t = s[k - 1][2][0], s[k - 1][2][3]; b_ic, b_t = s[k][2][0], s[k][2][3]
+        between = []; state = 0
+        for r in etr.decode(self.case['stock']):
+            if state == 0:
+                if r[1] == context and r[2] == 0x20 and r[0] == a_ic and r[3] == a_t: state = 1
+                continue
+            if r[1] == context and r[2] == 0x20 and r[0] == b_ic and r[3] == b_t: break
+            if r[2] == 0x20 and r[1] != context: between.append(r)
+        if not between: return 'nothing ran in other contexts between stock calls #%d and #%d of %s: it did not block there' % (k - 1, k, context)
+        cand_fns = collections.Counter()
+        for ctx, seq in self._seq('candidate').items():
+            for f, _, _ in seq: cand_fns[f] += 1
+        # the values the task works with right after it resumes (its calls #k..#k+5, non-stack): a wake-up that
+        # passes one of them is very likely THE waker (e.g. the message pointer a mailbox send delivers)
+        used = set()
+        for e in s[k:k + 6]:
+            for v in e[2][5:9]:
+                if v and not any(p_ and p_ - 0x4000 <= v < p_ + 0x8000 for p_ in e[2][9]) and v > 0xffff and v != 0xffffffff:
+                    used.add(v)
+        rows = []; likely = []
+        for r in between:
+            f, _ = self._M.fn(r[3], False)
+            nm = self._M.name.get(f, hex(r[3]))
+            hit = [v for v in r[5:9] if v in used]
+            if self.WAKE.search(nm) or len(between) <= 40:
+                row = '%s %10d %-7s %s   [candidate ran %s %dx]' % ('<<' if self.WAKE.search(nm) else '  ', r[0], r[1],
+                       etr.fmt(self._M, r, False)[:120], nm, cand_fns.get(f, 0))
+                rows.append(row)
+                if hit and self.WAKE.search(nm):
+                    likely.append(row + '\n      ^ passes %s, which %s uses right after resuming' % (', '.join('0x%x' % v for v in hit), context))
+        return ('STOCK: %s blocked after call #%d and resumed at #%d; meanwhile %d calls ran in other contexts. '
+                'Wake-ups (<<) and, for each, how often the candidate ran that function anywhere:\n%s%s'
+                % (context, k - 1, k, len(between), '\n'.join(rows[-40:]),
+                   ('\n\nLIKELY WAKER(S) -- follow this context in the candidate (align / calls / who passes that value):\n'
+                    + '\n'.join(likely[-5:])) if likely else ''))
+
     def t_note(self, finding):
         """a finding that must survive: it is kept in full when old tool results are elided, and handed
         to the next attempt if this one is rejected or runs out of turns"""
@@ -743,9 +807,10 @@ TOOLS_SPEC = [
     ('align', 'Stock calls around stock_index paired with the candidate calls they correspond to (sequence alignment '
      'by function). Shows which call the candidate skipped, added or reordered.',
      {'context': 'string', 'stock_index': 'integer', 'count': 'integer'}, ['context', 'stock_index']),
-    ('effects', 'Every load/store/call/return from call #call_index of a context onward (side = stock | candidate; '
-     'same numbering as diff_detail and calls).',
-     {'side': 'string', 'context': 'string', 'call_index': 'integer', 'max_records': 'integer'}, ['side', 'context', 'call_index']),
+    ('effects', 'Every load/store/call/return/reti of a context from call #call_index onward (side = stock | candidate; '
+     'same numbering as diff_detail and calls); before=N also shows the N records that precede the call.',
+     {'side': 'string', 'context': 'string', 'call_index': 'integer', 'max_records': 'integer', 'before': 'integer'},
+     ['side', 'context', 'call_index']),
     ('compare_call', 'ONE call, both builds side by side: the function\'s own loads and stores in order (address = value), '
      'nested calls as one line; stack accesses hidden unless include_stack (frame layouts differ by compiler). '
      '"!=" marks values that differ: the first one is where the data diverged. Use it to '
@@ -764,6 +829,11 @@ TOOLS_SPEC = [
     ('try_fix', 'Rebuild with your edits and re-run the case to the failing step; reports whether the lead divergence '
      'moved or vanished and whether the crash changed. NOT final: the session continues. ~3-5 minutes. Use it as soon '
      'as you can name the wrong statement -- trying is cheaper than another turn of reasoning.', {}, []),
+    ('who_woke', 'For a task that STOPS early in the candidate (a hang, not a crash): what the other contexts did in '
+     'stock while that task was blocked before stock call #stock_index -- the wake-ups (mailbox sends, event flags, '
+     'semaphores, task starts) marked <<, and whether the candidate ran each of them. The bug is usually in the '
+     'waker that did not run, not in the waiting task.',
+     {'context': 'string', 'stock_index': 'integer'}, ['context', 'stock_index']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -816,6 +886,29 @@ def guidance():
         "- Lead vanished or moved later, crash gone or moved: submit. No effect: undo or adjust and try again.\n"
         "- Trust the tools' annotations -- '(traced)' values and computed constants are facts from the run.\n"
         "- At most 6 turns of investigation before your first try_fix.\n\n"
+        "SYSTEM OVERVIEW (do not re-derive these):\n"
+        "- The candidate image IS the stock image (FWDC162B.BIN) with the recompiled code overlaid: recompiled code is "
+        "linked at >= 0x10840000, the reset vector goes to the relinked crt0, and vtables and confirmed function-pointer "
+        "tables are patched to point at candidate code. The stock code is still physically present; the candidate "
+        "executes a little of it by design (~0.2-0.6% of calls, where a table or path still points there) -- a call to "
+        "a stock address from candidate code is not by itself a bug. Tools map candidate addresses back to the same "
+        "function names as stock.\n"
+        "- Kernel: Fujitsu REALOS (uITRON). Kernel and other code fcc cannot compile is HARVESTED byte-faithfully into "
+        "cpu/gen/*.asm: identical bytes, with only calls to known functions relocated (LDI:32 #_name) -- so a harvested "
+        "unit behaves exactly like stock given the same inputs. Syscalls go through __trap_X stubs (int #0x40).\n"
+        "- Memory: 0x10xxxxxx ROM (code, rodata, vtables -- data at stock addresses); 0x80000000+ SDRAM (heap, task "
+        "stacks around 0x801xxxxx, objects); 0x6a00xxxx internal RAM with kernel structures (current task id at "
+        "0x6a003758, TCB array at 0x6a001be8); low RAM 0x8xxx = kernel save areas.\n"
+        "- Trace contexts: tN = RTOS task N, irqNN = interrupt handler NN. Records: CALL (r4-r7 on arrival), RET (r4), "
+        "RETI, IRQ entry, INT (syscall), LD/ST. Call indexes count CALLs only. A task that blocks (waits on a mailbox, "
+        "event flag, semaphore, sleep) simply has NO records until the dispatcher resumes it; the resume shows as a "
+        "RETI into that task followed by RETs unwinding back to the waiting caller -- no CALL. So 'the candidate's t13 "
+        "ends at call #250' usually means t13 blocked there and nobody woke it.\n\n"
+        "HANGS (a step is not reached, nothing crashed): the lead is the task context whose calls END early. Its last "
+        "call is where it waits. Use who_woke on the stock call where it resumes: it lists what other tasks did in "
+        "stock meanwhile and marks the LIKELY WAKER (a send / set-flag that passes the value the task uses next). The "
+        "waiting task is usually fine -- follow the waker's context in the candidate (diff_detail / align on it): "
+        "its own first divergence is the real lead.\n\n"
         "DOMAIN PRIMER (do not re-derive these):\n"
         "- Virtual calls: `((vtbl_entry*)vt)[N].fn(((vtbl_entry*)vt)[N].adj + this, ...)` is a C++ virtual call "
         "with this-adjustment. vtbl_entry = { int16_t adj; (2 bytes pad); fn at +4 } = 8 bytes, so entry N is at "
@@ -983,6 +1076,21 @@ def case_text(case, s):
         if not lead and cr['culprit']:
             parts.append('--- C of %s ---\n%s' % (cr['culprit'], s.t_read_source(cr['culprit'])[:5000]))
             parts.append('--- stock disassembly of %s ---\n%s' % (cr['culprit'], s.t_stock_disasm(cr['culprit'], 0x140)[:5000]))
+    # hangs: a task whose candidate call list simply ENDS where stock continues (no crash) is blocked
+    ends = []
+    for l in summary_lines(case['diff']):
+        m = re.match(r'^(t\d+): stock (\d+) calls, cand (\d+) calls, first divergence at call #(\d+)', l)
+        if m and int(m.group(4)) == int(m.group(3)) < int(m.group(2)): ends.append((m.group(1), int(m.group(3))))
+    if ends and not cr:
+        try:
+            cs = s._seq('candidate')
+            ends.sort(key=lambda e: cs[e[0]][-1][2][0] if cs.get(e[0]) else 0)
+        except Exception as e_:
+            log('hang ordering failed: %s' % e_)
+        parts.append('HANG SIGNATURE -- these task contexts END early in the candidate while stock continues (blocked, '
+                     'never woken), in the order they stopped: %s. The one that stopped FIRST is most likely the root '
+                     '(the rest wait on it). who_woke(context, <the index where it ends>) shows its stock waker; '
+                     'follow the waker in the candidate.' % ', '.join('%s at call #%d' % e for e in ends))
     if len(tasks) > 1: parts.append('Other diverging task contexts: ' + ', '.join(tasks[1:]))
     parts.append('IRQ contexts (irqNN) differing early are timing jitter between builds: ignore them unless no '
                  'task context diverges. All summary lines:\n' + '\n'.join(summary_lines(case['diff'])))
@@ -1007,7 +1115,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
