@@ -1433,6 +1433,9 @@ class Session:
         return 'funcs.h: %s  ->  %s\n%s' % (hits[0].strip(), proto, self.t_compile(name) if src_path(name) else '')
 
     def t_submit(self, class_id, summary, evidence):
+        if not self.touched:
+            return ('NOT SUBMITTED: you have not changed anything -- the judge would rebuild the same candidate and '
+                    'reject it. Make your best fix (edit_source / write_source), try_fix it, then submit.')
         bad = []
         for f in sorted(x for x in self.touched if x.endswith('.c')):
             r = self.t_compile(os.path.basename(f)[:-2])
