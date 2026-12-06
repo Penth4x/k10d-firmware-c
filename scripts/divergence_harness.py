@@ -363,7 +363,7 @@ class Session:
             out.append('%s %-44s | %s' % (r[0], fmt(r[1]) if r[1] else '-', fmt(r[2]) if r[2] else '-'))
         if first: out.insert(1, '(first difference at line %d; "~" = same access, different order)' % first)
         else: out.insert(1, '(NO memory value differs in this call: any difference in what it passes on is computed in '
-                            'REGISTERS -- compare candidate_asm with stock_disasm for this function around that call)')
+                            'REGISTERS -- call_site on the call it passes them to shows both builds\' instructions)')
         return '\n'.join(out)[:8000]
 
     def t_last_writer(self, side, address, context, call_index):
@@ -393,6 +393,65 @@ class Session:
         return ('last stores to 0x%08x (word) before %s call #%s, %s side, newest last:\n' % (a0, context, call_index, side)
                 + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x before that call (initial data / never written)' % a0
 
+    def _icall_targets(self, side):
+        """return address -> Counter(callee name) over every call the trace saw: names what an indirect
+        `call @rX` actually reached (a vtable / function-pointer call has no target in the listing)"""
+        import collections, etr
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        key = '_ict_' + side
+        if not hasattr(self, key):
+            d = collections.defaultdict(collections.Counter)
+            for ctx, seq in self._seq(side).items():
+                for f, _, r in seq:
+                    d[r[4]][self._M.name.get(f, hex(r[3])) if f is not None else hex(r[3])] += 1
+            setattr(self, key, d)
+        return getattr(self, key)
+
+    def _disasm(self, side, start, end, mark=None):
+        """frdis listing of [start, end) on one image, indirect calls annotated with their traced targets"""
+        import etr
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        env = dict(ENV, K10D_BIN=CAND_BIN) if side != 'stock' else ENV
+        out = subprocess.run(['python3', os.path.join(HERE, 'frdis.py'), '%x' % start, '%x' % end],
+                             capture_output=True, text=True, env=env, cwd=ROOT).stdout
+        tg = self._icall_targets(side); lines = []
+        for l in out.splitlines():
+            m = re.match(r'\s*([0-9a-f]{8}):\s*(.*)', l)
+            if not m: lines.append(l); continue
+            a = int(m.group(1), 16); ins = m.group(2)
+            if re.match(r'call(:d)?\s+@r\d+', ins):
+                hit = tg.get(a + (4 if ins.startswith('call:d') else 2))
+                if hit: l += '      ; -> ' + ', '.join('%s (%dx)' % kv for kv in hit.most_common(3)) + ' (traced)'
+            lines.append(('>> ' if mark is not None and a == mark else '   ') + l.strip())
+        return lines
+
+    def t_call_site(self, context, stock_index, before=24):
+        """the instructions that MADE call #stock_index, in stock and in the candidate (its aligned call):
+        how each build computes the arguments. The call instruction is marked >>; indirect calls show the
+        function the trace saw them reach."""
+        import etr
+        if not hasattr(self, '_M'): self._M = etr.Maps()
+        k = int(stock_index); s, c, pairs = self._pairs(context, k)
+        if k >= len(s): return 'no stock call #%d in %s' % (k, context)
+        y = next((yy for xx, yy in pairs if xx == k), None)
+        out = []
+        for side, e in (('stock', s[k]), ('candidate', c[y] if y is not None else None)):
+            if e is None: out.append('--- candidate: no aligned call ---'); continue
+            ret = e[2][4]
+            if side == 'stock':
+                f, off = self._M.fn(ret, False); fstart = f if f is not None else ret - 0x40
+                fname = self._M.name.get(f, '?')
+            else:
+                fname, off, _ = cand_fn(ret); fstart = ret - off if fname else ret - 0x40
+            lines = self._disasm(side, fstart, ret + 6)
+            # the call instruction: the last call before ret (ret-2 for call, ret-4 for call:d)
+            idx = max((i for i, l in enumerate(lines) if re.search(r'([0-9a-f]{8}):\s*call', l)
+                       and int(re.search(r'([0-9a-f]{8}):', l).group(1), 16) in (ret - 2, ret - 4)), default=len(lines) - 1)
+            lines[idx] = '>>' + lines[idx][2:]
+            out.append('--- %s: %s, call #%s (returns to 0x%08x) ---' % (side, fname, k if side == 'stock' else y, ret))
+            out += lines[max(0, idx - int(before)):idx + 3]
+        return '\n'.join(out)[:9000]
+
     def t_note(self, finding):
         """a finding that must survive: it is kept in full when old tool results are elided, and handed
         to the next attempt if this one is rejected or runs out of turns"""
@@ -406,8 +465,7 @@ class Session:
     def t_stock_disasm(self, function_or_address, length=0x100):
         va = int(function_or_address, 16) if re.fullmatch(r'(0x)?[0-9a-fA-F]{8}', str(function_or_address)) else stock_va(function_or_address)
         if va is None: return 'unknown function'
-        rc, out = sh(['python3', os.path.join(HERE, 'frdis.py'), '%x' % va, '+0x%x' % int(length)])
-        return out[:12000]
+        return '\n'.join(self._disasm('stock', va, va + int(length)))[:12000]
 
     def t_candidate_asm(self, function):
         p = os.path.join(ROOT, 'cpu', 'out', 'obj', function + '.asm')
@@ -514,6 +572,9 @@ TOOLS_SPEC = [
      'with the value and the function that stored it: where a wrong value came from.',
      {'side': 'string', 'address': 'string', 'context': 'string', 'call_index': 'integer'},
      ['side', 'address', 'context', 'call_index']),
+    ('call_site', 'The instructions that MADE call #stock_index of a context, stock and candidate side by side: how each '
+     'build computes the arguments. Indirect calls (call @rX) show the function the trace saw them reach.',
+     {'context': 'string', 'stock_index': 'integer', 'before': 'integer'}, ['context', 'stock_index']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -572,7 +633,7 @@ def guidance():
         "(a local written past its end, a value stock passes that the C drops, a wrong width, a missing call). "
         "note every finding as you establish it (and every hypothesis you rule out): old tool results are "
         "elided from your context, notes are not, and the next attempt starts from your notes.\n"
-        "   TRACE THE VALUE, DO NOT REASON ABOUT IT: compare_call on the lead shows which loaded/stored value differs; its header names the caller -- compare_call the caller to see how the argument was computed; last_writer finds who stored a differing value. If NO memory value differs, the difference is register arithmetic: compare candidate_asm with stock_disasm at that call site and find the C expression that compiles differently.\n"
+        "   TRACE THE VALUE, DO NOT REASON ABOUT IT: compare_call on the lead shows which loaded/stored value differs; its header names the caller -- compare_call the caller to see how the argument was computed; last_writer finds who stored a differing value. If NO memory value differs, the difference is register arithmetic: call_site shows the instructions that made the call in BOTH builds side by side (never page through stock_disasm looking for a call site); find the C expression that compiles differently.\n"
         "   Call indexes are the same in diff_detail, calls, align and effects. After a divergence the two "
         "sides drift: compare them with align, never by giving both sides the same index.\n"
         "3. If the difference is a known class (bestiary), run that class's fixer (dry run, then apply). "
@@ -709,7 +770,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 15               # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
