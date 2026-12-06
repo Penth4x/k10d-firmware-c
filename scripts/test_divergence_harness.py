@@ -544,6 +544,16 @@ class TestToolOutputClarity(unittest.TestCase):
             src = fh.read()
         self.assertIn('framebuffer byte ADDRESSES of (%d, %d) (addresses, not values):', src)
 
+    def test_guidance_includes_anti_misconception_guards_without_char_contradiction(self):
+        g = dh.guidance()
+        self.assertIn('_10xxxxxx', g)
+        self.assertIn('short-circuits', g)
+        self.assertIn('RESCON', g)
+        with open(os.path.join(dh.ROOT, 'docs', 'FR_ARCHITECTURE.md')) as fh:
+            fr = fh.read()
+        self.assertNotIn('(int)*(char*)', fr)
+        self.assertIn('(int)*(signed char*)', fr)
+
 
 if __name__ == '__main__':
     unittest.main()

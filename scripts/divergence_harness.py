@@ -1775,15 +1775,19 @@ TOOLS = [{'type': 'function', 'function': {'name': n, 'description': d,
 
 # ---------------------------------------------------------------- guidance
 def guidance():
-    meth = open(os.path.join(ROOT, 'DEBUGGING_METHODOLOGY.md'), errors='replace').read()
+    with open(os.path.join(ROOT, 'DEBUGGING_METHODOLOGY.md'), errors='replace') as fh:
+        meth = fh.read()
     sec = lambda n: (re.search(r'(?ms)^## %d\..*?(?=^## \d+\.|\Z)' % n, meth) or re.search('', '')).group(0)
-    best = open(os.path.join(ROOT, 'BESTIARY.md'), errors='replace').read()
+    with open(os.path.join(ROOT, 'BESTIARY.md'), errors='replace') as fh:
+        best = fh.read()
     index = best[best.find('## BUG CLASS INDEX'):]
-    fr = open(os.path.join(ROOT, 'docs', 'FR_ARCHITECTURE.md'), errors='replace').read()
+    with open(os.path.join(ROOT, 'docs', 'FR_ARCHITECTURE.md'), errors='replace') as fh:
+        fr = fh.read()
     return (
         "You are fixing the recompiled firmware of the Pentax K10D camera (Fujitsu FR CPU, big-endian, uITRON "
-        "RTOS). The C in cpu/src was decompiled from the original ROM (stock) and is recompiled with fcc; it must "
-        "behave exactly like stock. The camera currently CRASHES on a key press that stock handles. Every fix you "
+        "RTOS). Stock is the original factory ROM binary (FWDC162B.BIN) -- never compiled from cpu/src. Only the "
+        "candidate is recompiled by fcc from the Ghidra-decompiled C in cpu/src, and it must behave like stock. "
+        "The camera currently CRASHES or draws wrong on a key press that stock handles. Every fix you "
         "land moves the recompiled firmware one step closer to booting the real camera UI. The driver has traced "
         "both builds through the same key presses and hands you the earliest divergence (THE LEAD).\n\n"
         "HOW TO WORK -- act, do not deliberate:\n"
@@ -1800,7 +1804,9 @@ def guidance():
         "that is text in stock and wrong in the candidate). The first build-specific writer -- a function or a value "
         "that differs between stock and candidate for the same pixel byte -- is the lead: compare_call / call_site / "
         "compare_args on THAT call. Call-sequence offsets between the builds are usually unrelated noise here.\n"
-        "- Keep each turn's thinking short: a few paragraphs, not pages. Every tool call carries a `finding`: one "
+        "- Keep each turn's thinking short: a few paragraphs, not pages. Once you name the next tool call or edit, "
+        "issue it immediately without re-debating. Never quote an instruction, offset, or call index from memory "
+        "after a tool result was elided -- re-run the tool (cheap). Every tool call carries a `finding`: one "
         "sentence with what you know NOW. Findings are saved as notes and shown back to you; build on them, never "
         "re-derive one.\n"
         "- The moment you can name the C statement that produces the wrong value, CHANGE IT (edit_source / write_source) and run "
@@ -1812,7 +1818,10 @@ def guidance():
         "any time, seconds) -> only when the compiled code now does what stock does at the spot you fixed, try_fix "
         "(minutes). A compiled check that still differs from stock where you meant to fix it means: edit again, do "
         "not relink.\n"
-        "- Lead vanished or moved later, crash gone or moved: submit. No effect: undo or adjust and try again.\n"
+        "- Lead vanished or moved later, crash gone or moved: submit. No effect: undo or adjust and try again. "
+        "Rejected attempts are ALWAYS reverted to clean HEAD; restore_rejected only patches files on disk (trace "
+        "tools keep reading the original trace until you run try_fix). Never submit a broken/unchanged edit to "
+        "'record progress' -- call note for that.\n"
         "- Trust the tools' annotations -- '(traced)' values and computed constants are facts from the run.\n"
         "- The FIRST tool on any divergence is compare_call on the function where the two builds part (the parent whose child calls differ): its first != rows are the decision inputs -- a different value (last_writer it), a different address (pointer scaling / offset), or a different returned r4 (uninitialised return, B-26). Do not trace bytes by hand before you have looked at it.\n"
         "- At most 6 turns of investigation before your first try_fix.\n\n"
@@ -1825,7 +1834,12 @@ def guidance():
         "function names as stock.\n"
         "- Kernel: Fujitsu REALOS (uITRON). Kernel and other code fcc cannot compile is HARVESTED byte-faithfully into "
         "cpu/gen/*.asm: identical bytes, with only calls to known functions relocated (LDI:32 #_name) -- so a harvested "
-        "unit behaves exactly like stock given the same inputs. Syscalls go through __trap_X stubs (int #0x40).\n"
+        "unit behaves exactly like stock given the same inputs. Syscalls go through __trap_X stubs (int #0x40). "
+        "IMPORTANT: a `_10xxxxxx` suffix on a function name is just a Ghidra disambiguation suffix on a NORMAL C file "
+        "in cpu/src/ (~5400 C files have one) -- NOT harvested asm. Only files where read_source prints 'ASSEMBLY (not C)' "
+        "live in cpu/gen/. Likewise, almost ALL function names (including kernel wrappers: e.g. terminate_task_by_id_100114c0 "
+        "is mutex unlock/signal, allocate_kernel_object_10010fe0 is lock/wait, insert_into_timeout_queue_10010c18 is snd_mbx) "
+        "were auto-proposed by a small model and are frequently wrong -- judge every function by its code/trace, NEVER its name.\n"
         "- Memory: 0x10xxxxxx ROM (code, rodata, vtables -- data at stock addresses); 0x80000000+ SDRAM (heap, task "
         "stacks around 0x801xxxxx, objects); 0x6a00xxxx internal RAM with kernel structures (current task id at "
         "0x6a003758, TCB array at 0x6a001be8); low RAM 0x8xxx = kernel save areas.\n"
@@ -1843,9 +1857,10 @@ def guidance():
         "- The K10D (a 2006 DSLR) has NO LIVE VIEW: the rear LCD shows only menus, info/status screens and image "
         "playback; the sensor is never shown on it. The screen is two 640x480 YCbCr 4:2:0 layers in SDRAM: layer A "
         "(background, opaque) and layer B (overlay) blended by B's 4-bit alpha plane. Before each redraw the firmware "
-        "clears/fills the back buffers with the IMAGE PROCESSOR (hardware stores, 'imgp_a_start' in who_drew), then "
-        "the CPU draws text and icons into them. So image-processor and CPU writes to the framebuffer are UI drawing. "
-        "Function names that say sensor / bayer / line buffer / live on that path are model-proposed MISNAMES -- "
+        "clears/fills or converts buffers with hardware engines (IMGP 0x4006xxxx, RESCON 0x400fxxxx, DMA -- all show "
+        "as HWST in traces and may fire asynchronously while t0 idle runs, so check what armed the engine just before "
+        "that icount), then the CPU draws text and icons. QEMU hardware models are 100% deterministic (never a timing "
+        "artifact). Function names that say sensor / bayer / line buffer / live on that path are model-proposed MISNAMES -- "
         "judge a function by what it writes, not by its name.\n"
         "- In fcc (this compiler, these flags) plain `char` is UNSIGNED: a char load is LDUB alone (0..255); "
         "`signed char` is LDUB then EXTSB. Ghidra's `char` means SIGNED. So a Ghidra `char` compared with a negative "
@@ -1883,6 +1898,11 @@ def guidance():
         "on entry (return pc, sp, rp) differs between builds because of that extra call and the different code "
         "addresses -- that is expected. The trace treats calls into these stubs as transparent. A trap is only the "
         "bug if the ARGUMENTS reaching it differ (call_site on it shows them).\n"
+        "- Ghidra idioms to recognize: (1) Inlined C++ constructors emit `p2 = p1; if ((p1 != 0) || (p2 = heap_alloc(...), p2 != 0))` -- "
+        "because `||` short-circuits when `p1 != 0`, `p2 == p1` (ONE single block, not 2-3 allocations). "
+        "(2) Ghidra silently deletes dead stores (like prologue zero-init `= {0}`) whenever it drops an unreachable block/loop -- "
+        "always check stock_disasm from function entry when restoring dropped code. "
+        "(3) Never invent fcc register-allocation or 'implicit K&R drops r5-r7' bugs: check delay slots and incoming live r4-r7 first.\n"
         "- Addresses near the current r14/r15 (e.g. 0x801f8xxx in t2) are stack: they differ between builds "
         "legitimately (frame sizes differ). 0x80xxxxxx otherwise is RAM data/heap; 0x10xxxxxx is ROM code/data; "
         "candidate code lives at >= 0x10840000 and maps back to the same function names.\n\n"
@@ -1896,6 +1916,7 @@ def guidance():
         "- Suspect a copy loop over 'adjacent' locals writes where stock does not? Delete it or replace it with the "
         "word moves into one properly sized buffer, try_fix, and see.\n"
         "- Suspect a dropped argument? Pass it, try_fix.\n"
+        "- Found 2-6 sibling callers with the exact same bug pattern (e.g. split stack struct)? If locating which one ran takes >2 calls, fix all matching siblings and try_fix.\n"
         "An experiment that changes the lead -- even to a new, later divergence -- is progress: submit it or build "
         "on it.\n\n"
         "PLAYBOOK -- symptom -> class -> fix:\n"
