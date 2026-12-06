@@ -218,6 +218,13 @@ class Session:
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
     SEQ = {}        # (trace path, mtime) -> {ctx: [(fn, depth, record, pos, token)]}: decoded once per trace
+    RETS = {}       # same key -> {ctx: [position of each _seq call's RET, None while it never returned]}
+    MARKS = {}      # same key -> [(pos, token)] of a CALL every ~MARK records, any context: resume points
+    MARK = 200000
+
+    def _ck(self, side):
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        return (tr, os.path.getmtime(tr))
 
     def _seq(self, side):
         """every context's calls in the SAME numbering as `etr.py diff`: candidate calls into
@@ -228,20 +235,39 @@ class Session:
         ck = (tr, os.path.getmtime(tr))
         if ck in Session.SEQ: return Session.SEQ[ck]
         cand = side != 'stock'; M = maps_for(self.case.get('cand_map')); per = {}; depth = {}; skip = {}
+        rets = {}; opened = {}; marks = []
         for pos, tok, r in etr.decode_from(tr, tokens=True):
             ctx = r[1]
             if r[2] == 0x20:
-                st = skip.setdefault(ctx, [])
-                if cand and r[3] in M.traps: st.append(True); continue
+                if not marks or pos >= marks[-1][0] + Session.MARK: marks.append((pos, tok))
+                st = skip.setdefault(ctx, []); op = opened.setdefault(ctx, [])
+                if cand and r[3] in M.traps: st.append(True); op.append(None); continue
                 st.append(False)
                 f, _ = M.fn(r[3], cand)
-                per.setdefault(ctx, []).append((f, depth.get(ctx, 0), r, pos, tok))
+                lst = per.setdefault(ctx, [])
+                op.append(len(lst)); rets.setdefault(ctx, []).append(None)
+                lst.append((f, depth.get(ctx, 0), r, pos, tok))
                 depth[ctx] = depth.get(ctx, 0) + 1
             elif r[2] == 0x21:
                 st = skip.get(ctx) or [False]
                 if not st.pop(): depth[ctx] = max(0, depth.get(ctx, 0) - 1)
-        Session.SEQ[ck] = per
+                op = opened.get(ctx)
+                if op:
+                    j = op.pop()
+                    if j is not None: rets[ctx][j] = pos
+        Session.SEQ[ck] = per; Session.RETS[ck] = rets; Session.MARKS[ck] = marks
         return per
+
+    def _open_call(self, side, ctx, pos):
+        """the innermost call of a context still open at record #pos (the latest-started one that had not
+        returned yet), as a target address; None before the context's first call"""
+        import bisect
+        seq = self._seq(side).get(ctx) or []; rets = Session.RETS[self._ck(side)].get(ctx) or []
+        j = bisect.bisect_left(seq, pos, key=lambda x: x[3]) - 1
+        while j >= 0:
+            if rets[j] is None or rets[j] > pos: return seq[j][2][3]
+            j -= 1
+        return None
 
     def _from(self, side, entry=None):
         """(pos, record) from a _seq entry's call onwards (the whole trace when entry is None): the decoder
@@ -466,20 +492,39 @@ class Session:
         if not 0 <= int(call_index) < len(seq): return 'no call #%s in %s' % (call_index, context)
         pos0 = seq[int(call_index)][3]
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
-        cand = side != 'stock'; stk = {}; hits = []
-        for pos, r in enumerate(etr.decode(tr)):
-            if r[2] == 0x20:
-                if pos == pos0: break
-                stk.setdefault(r[1], []).append(r[3])
-            elif r[2] == 0x21:
-                if stk.get(r[1]): stk[r[1]].pop()
-            elif r[2] & 0x10 and r[2] < 0x20:
-                w = r[2] & 0xf
-                if r[3] < a0 + 4 and r[3] + w > a0:
-                    fn = stk.get(r[1]) and stk[r[1]][-1]
-                    hits.append('%10d %-8s ST%d 0x%08x = 0x%x   in %s' % (r[0], r[1], w * 8, r[3], r[4],
-                                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?'))
-                    hits = hits[-8:]
+        cand = side != 'stock'; found = []; partial = None
+        # backwards in windows that double from a resume mark: recent writers cost a short decode, an
+        # address written only at boot costs one pass. Inside a window the context's call stack is
+        # tracked; a store under a call opened before the window gets it from the call sequence.
+        import bisect
+        marks = Session.MARKS[self._ck(side)]
+        end, span = pos0, Session.MARK
+        while True:
+            mi = max(0, bisect.bisect_right(marks, end - span, key=lambda x: x[0]) - 1)
+            start, tok = marks[mi] if marks and marks[mi][0] < end else (0, None)
+            if start >= end: start, tok = 0, None
+            stk = {}; win = []
+            for pos, _t, r in etr.decode_from(tr, tok):
+                if pos >= end: break
+                if r[2] == 0x20:
+                    stk.setdefault(r[1], []).append(r[3])
+                elif r[2] == 0x21:
+                    if stk.get(r[1]): stk[r[1]].pop()
+                elif r[2] & 0x10 and r[2] < 0x20:
+                    w = r[2] & 0xf
+                    if r[3] < a0 + 4 and r[3] + w > a0:
+                        fn = stk[r[1]][-1] if stk.get(r[1]) else self._open_call(side, r[1], pos)
+                        win.append((r, w, fn))
+            found = win + found
+            if len(found) >= 8 or start == 0: break
+            if found and pos0 - start >= 16 * Session.MARK:      # the newest writers are what matters
+                partial = start; break
+            end, span = start, span * 2
+        hits = ['%10d %-8s ST%d 0x%08x = 0x%x   in %s' % (r[0], r[1], w * 8, r[3], r[4],
+                self._M.name.get(self._M.fn(fn, cand)[0], hex(fn)) if fn else '?') for r, w, fn in found[-8:]]
+        if partial is not None:
+            hits.insert(0, '(searched only the %d trace records before the call: stores older than that are not listed)'
+                        % (pos0 - partial))
         return ('last stores to 0x%08x (word) before %s call #%s, %s side, newest last:\n' % (a0, context, call_index, side)
                 + '\n'.join(hits)) if hits else 'nothing stored to 0x%08x before that call (initial data / never written)' % a0
 
