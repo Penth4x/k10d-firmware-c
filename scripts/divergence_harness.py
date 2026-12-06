@@ -804,7 +804,9 @@ class Session:
                 on = pos == pos0
                 continue
             if r[2] == 0x20:
-                if depth == 0: out.append(['CALL', None, self._M.name.get(self._M.fn(r[3], side != 'stock')[0], '0x%x' % r[3]), None])
+                if depth == 0:
+                    fva, _ = self._M.fn(r[3], side != 'stock')
+                    out.append(['CALL', fva, self._M.name.get(fva, '0x%x' % r[3]), None, r[5:9], r[9]])
                 depth += 1
             elif r[2] == 0x21:
                 if depth == 0: out.append(('RET', None, r[4], None)); break
@@ -860,11 +862,37 @@ class Session:
         A = self._own('stock', context, s[k], 2000); B = self._own('candidate', context, c[y], 2000)
         if not include_stack:    # frame layouts and spills differ by compiler: stack traffic never lines up
             A = [e for e in A if e[1] != 'stk']; B = [e for e in B if e[1] != 'stk']
-        key = lambda e: (e[0], e[1] if e[1] == 'stk' or e[0] in ('CALL', 'RET') else e[1], e[2] if e[0] == 'CALL' else None)
+        key = lambda e: (e[0], e[1] if e[1] == 'stk' or e[0] != 'CALL' else None, e[2] if e[0] == 'CALL' else None)
         def retv(v):        # a returned code pointer / stack address compares by kind, not raw value
             if v is None: return None
             if 0x10000000 <= v < 0x10c00000: return 'code'
             return v
+        masks = self._stock_arity_masks() or {}
+        pg_s0, pg_c0 = s[k][2][9], c[y][2][9]
+        def _call_arg_key(v, cand, pages):
+            if any(p_ and p_ - 0x4000 <= v < p_ + 0x8000 for p_ in pages): return 'stk'
+            if 0x10000000 <= v < 0x10c00000:
+                f_, _ = self._M.fn(v, cand)
+                return ('fn', f_) if f_ is not None else v
+            return v
+        def _call_live_args(e, cand, pages):
+            if len(e) < 5 or not e[4]:
+                return []
+            mask = masks.get(e[1], 1) if e[1] is not None else 1
+            hi = max((j + 1 for j in range(4) if mask & (1 << j)), default=0)
+            out_a = []
+            for j in range(hi):
+                v = e[4][j]
+                ak = _call_arg_key(v, cand, pages)
+                if ak == 'stk': s_v = 'stk'
+                elif isinstance(ak, tuple) and ak[0] == 'fn': s_v = '&' + self._M.name.get(ak[1], hex(ak[1]))
+                else: s_v = '0x%x' % v
+                out_a.append((j, mask & (1 << j), ak, s_v))
+            return out_a
+        def _call_args_diff(a, b):
+            la = _call_live_args(a, False, a[5] if len(a) > 5 else pg_s0)
+            lb = _call_live_args(b, True, b[5] if len(b) > 5 else pg_c0)
+            return any(xa[1] and xa[2] != xb[2] for xa, xb in zip(la, lb))
         sm = difflib.SequenceMatcher(None, [key(e) for e in A], [key(e) for e in B], autojunk=False)
         s_args = s[k][2][5:9]; c_args = c[y][2][5:9]
         def _param_off(addr, args):
@@ -877,9 +905,16 @@ class Session:
                     if best is None or cand_ < best:
                         best = cand_
             return ' @(param_%d+0x%x)' % (best[1] + 1, best[0]) if best is not None else ''
-        fmt_raw = lambda e: ('%s %s%s' % (e[0], e[2], ' -> r4=0x%x' % e[3] if e[3] is not None else ' -> (never returned / crashed)') if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
-                             else '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2]))
-        fmt = lambda e, args: fmt_raw(e) + (_param_off(e[1], args) if e[0][:2] in ('LD', 'ST') else '')
+        def fmt_raw(e, cand=False):
+            if e[0] == 'CALL':
+                pgs = e[5] if len(e) > 5 else (pg_c0 if cand else pg_s0)
+                la = _call_live_args(e, cand, pgs)
+                alist = ('(%s)' % ', '.join(x[3] for x in la)) if la else ''
+                return 'CALL %s%s%s' % (e[2], alist, ' -> r4=0x%x' % e[3] if e[3] is not None else ' -> (never returned / crashed)')
+            if e[0] == 'RET':
+                return 'RET r4=0x%x' % e[2]
+            return '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2])
+        fmt = lambda e, args, cand=False: fmt_raw(e, cand) + (_param_off(e[1], args) if e[0][:2] in ('LD', 'ST') else '')
         d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
         fn_name = self._M.name.get(s[k][0], '?') if s[k][0] else '?'
         par_name = self._M.name.get(s[par][0], '?') if par is not None else None
@@ -896,8 +931,8 @@ class Session:
                 a = A[i1 + t] if i1 + t < i2 else None; b = B[j1 + t] if j1 + t < j2 else None
                 diff = op != 'equal' or (a[0] in ('LD8', 'LD16', 'LD32', 'ST8', 'ST16', 'ST32', 'RET')
                                          and a[2] != b[2] and not (a[1] == 'stk' and b[1] == 'stk' and a[0].startswith('ST'))) \
-                       or (a[0] == 'CALL' and retv(a[3]) != retv(b[3]) and not (
-                           any(p_ and p_ - 0x4000 <= (a[3] or 0) < p_ + 0x8000 for p_ in s[k][2][9])))
+                       or (a[0] == 'CALL' and (_call_args_diff(a, b) or (retv(a[3]) != retv(b[3]) and not (
+                           any(p_ and p_ - 0x4000 <= (a[3] or 0) < p_ + 0x8000 for p_ in s[k][2][9])))))
                 rows.append([('!=' if diff else '  '), a, b])
         # pointers that differ only in ADDRESS: same object behind them (allocation order) -> '≈', not '!='
         import memreplay as MR
@@ -929,15 +964,74 @@ class Session:
                 other = o[1] or o[2]
                 if (r[1] is None) != (o[1] is None) and fmt_raw(other) == fmt_raw(mine):
                     r[0] = o[0] = '~ '; break
+        def _call_arg_diffs_str(a, b):
+            la = _call_live_args(a, False, a[5] if len(a) > 5 else pg_s0)
+            lb = _call_live_args(b, True, b[5] if len(b) > 5 else pg_c0)
+            return '; '.join('r%d: %s vs %s' % (4 + xa[0], xa[3], xb[3])
+                             for xa, xb in zip(la, lb) if xa[1] and xa[2] != xb[2])
+        diff_idxs = [i for i, r in enumerate(rows) if r[0] == '!=']
+        low_hits = []
+        seen_low = set()
+        nested_arg_diffs = []
+        for i, r in enumerate(rows):
+            for side_lbl, e_ in (('stock', r[1]), ('candidate', r[2])):
+                if e_ and e_[0][:2] in ('LD', 'ST') and isinstance(e_[1], int) and 0 <= e_[1] < 0x1000:
+                    op_w = 'reads' if e_[0].startswith('LD') else 'writes'
+                    k_low = (side_lbl, op_w)
+                    if k_low not in seen_low:
+                        seen_low.add(k_low)
+                        low_hits.append((side_lbl, op_w, e_[1]))
+            if r[0] == '!=' and r[1] and r[2] and r[1][0] == 'CALL' and r[2][0] == 'CALL' and _call_args_diff(r[1], r[2]):
+                nested_arg_diffs.append('%s (%s)' % (r[1][2], _call_arg_diffs_str(r[1], r[2])))
+        # Elide long runs of matching rows so later differences are not pushed past the 8000-char cap
+        n_rows = len(rows)
+        if n_rows > 40 and diff_idxs:
+            keep = set(range(min(4, n_rows))) | set(range(max(0, n_rows - 2), n_rows))
+            for di in diff_idxs:
+                for off_ in range(-2, 3):
+                    if 0 <= di + off_ < n_rows:
+                        keep.add(di + off_)
+        else:
+            keep = set(range(n_rows))
+        body = []
         first = None
-        for r in rows:
-            if r[0] == '!=' and first is None: first = len(out)
-            out.append('%s %-48s | %s' % (r[0], fmt(r[1], s_args) if r[1] else '-', fmt(r[2], c_args) if r[2] else '-'))
-        if first: out.insert(1, '(first difference at line %d; "~" = same access, different order; "≈" = a pointer to the '
-                                'same object at a different address)' % first)
-        else: out.insert(1, '(NO memory value differs in this call: any difference in what it passes on is computed in '
-                            'REGISTERS -- call_site on the call it passes them to shows both builds\' instructions)')
-        return '\n'.join(out)[:8000]
+        i = 0
+        while i < n_rows:
+            if i not in keep:
+                j_ = i
+                while j_ < n_rows and j_ not in keep:
+                    j_ += 1
+                if j_ - i >= 5:
+                    body.append('   ... (%d matching rows elided) ...' % (j_ - i))
+                    i = j_
+                    continue
+            r = rows[i]
+            if r[0] == '!=' and first is None:
+                first = len(body) + 1
+            body.append('%s %-56s | %s' % (r[0], fmt(r[1], s_args, False) if r[1] else '-', fmt(r[2], c_args, True) if r[2] else '-'))
+            i += 1
+        meta = []
+        if diff_idxs:
+            meta.append('(first difference at line %d; "~" = same access, different order; "≈" = a pointer to the '
+                        'same object at a different address)' % (first or 1))
+        else:
+            meta.append('(NO memory value differs in this call: any difference in what it passes on is computed in '
+                        'REGISTERS -- call_site on the call it passes them to shows both builds\' instructions)')
+        for side_lbl, op_w, addr_ in low_hits:
+            meta.append('!! %s %s address 0x%x (< 0x1000: a null/garbage pointer -- NOT cosmetic; trace where that pointer came from)'
+                        % (side_lbl, op_w, addr_))
+        raw_text = '\n'.join(out + meta + body)
+        if nested_arg_diffs or len(raw_text) > 7800:
+            s_parts = ['%d differing rows' % len(diff_idxs)]
+            if nested_arg_diffs:
+                shown = nested_arg_diffs[:6]
+                more = (' (+%d more)' % (len(nested_arg_diffs) - 6)) if len(nested_arg_diffs) > 6 else ''
+                s_parts.append('nested calls with differing args: ' + '; '.join(shown) + more)
+            meta.insert(1, 'SUMMARY: ' + '; '.join(s_parts))
+        full = '\n'.join(out + meta + body)
+        if len(full) > 8000:
+            full = full[:7920] + '\n... (truncated at 8000 chars -- see SUMMARY / !! alerts above)'
+        return full
 
     def t_last_writer(self, side, address, context, call_index):
         """who last STORED to an address before call #call_index of a context (any context may have

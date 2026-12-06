@@ -848,6 +848,48 @@ class TestCompareArgsStackStruct(unittest.TestCase):
         self.assertIn('LD32 0x8001cde4=0x8087dac0 @(param_1+0x28)', out)
         self.assertIn('ST16 0x80550a90=0x1 @(param_2+0xc)', out)
 
+    def test_compare_call_shows_and_diffs_nested_call_live_args(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stock_etr = os.path.join(tmp, 's.etr')
+            with open(stock_etr[:-4] + '.arity', 'w') as fh:
+                fh.write('1045763a 2 3 10\n')
+            s = dh.Session({'stock': stock_etr, 'cand': os.path.join(tmp, 'c.etr')})
+            seq = [
+                (0x10505030, 0, (1000, 't14', 0x20, 0x10505030, 0x100, 0x8052c29c, 1, 0x8052bd3c, 0x801eca58, (0x801ec000,)), 10, None),
+            ]
+            s._pairs = lambda ctx, k: (seq, seq, [(0, 0)])
+            own_s = [['CALL', 0x1045763a, 'write_masked_value_to_object_field_1045763a', 0x80550ad4, (0x80550ad4, 0x80840800, 0, 0), (0x801ec000,)]]
+            own_c = [['CALL', 0x1045763a, 'write_masked_value_to_object_field_1045763a', 0x80550ad4, (0x80550ad4, 0x8001cf94, 0, 0), (0x801ec000,)]]
+            s._own = lambda side, ctx, entry, cap=2000: list(own_s if side == 'stock' else own_c)
+            fake_m = mock.MagicMock()
+            fake_m.name = {0x10505030: 'configure_sensor_readout_params_10505030', 0x1045763a: 'write_masked_value_to_object_field_1045763a'}
+            fake_m.fn.side_effect = lambda a, c=False: (a, 0)
+            s._M = fake_m
+            out = s.t_compare_call('t14', 0)
+            self.assertIn('!= CALL write_masked_value_to_object_field_1045763a(0x80550ad4, 0x80840800)', out)
+            self.assertIn('CALL write_masked_value_to_object_field_1045763a(0x80550ad4, 0x8001cf94)', out)
+            self.assertIn('SUMMARY: 1 differing rows; nested calls with differing args: write_masked_value_to_object_field_1045763a (r5: 0x80840800 vs 0x8001cf94)', out)
+
+    def test_compare_call_flags_null_pointer_and_elides_equal_runs(self):
+        s = dh.Session({'stock': 's.etr', 'cand': 'c.etr'})
+        seq = [(0x10505030, 0, (1000, 't14', 0x20, 0x10505030, 0x100, 0x8052c29c, 1, 0, 0, (0x801ec000,)), 10, None)]
+        s._pairs = lambda ctx, k: (seq, seq, [(0, 0)])
+        # 50 matching loads followed by a low-address read (0x91) in candidate
+        own_s = [('LD16', 0x80840000 + 2 * i, 0, 0x80840000 + 2 * i, 20 + i) for i in range(50)] + [
+            ('LD8', 0x10599c94, 0, 0x10599c94, 80),
+        ]
+        own_c = [('LD16', 0x80840000 + 2 * i, 0, 0x80840000 + 2 * i, 20 + i) for i in range(50)] + [
+            ('LD8', 0x00000091, 0, 0x00000091, 80),
+        ]
+        s._own = lambda side, ctx, entry, cap=2000: list(own_s if side == 'stock' else own_c)
+        fake_m = mock.MagicMock()
+        fake_m.name = {0x10505030: 'configure_sensor_readout_params_10505030'}
+        s._M = fake_m
+        out = s.t_compare_call('t14', 0)
+        self.assertIn('!! candidate reads address 0x91 (< 0x1000: a null/garbage pointer', out)
+        self.assertIn('matching rows elided', out)
+        self.assertIn('LD8 0x00000091=0x0', out)
+
 
 if __name__ == '__main__':
     unittest.main()
