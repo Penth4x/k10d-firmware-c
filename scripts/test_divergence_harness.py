@@ -827,6 +827,27 @@ class TestCompareArgsStackStruct(unittest.TestCase):
         self.assertIn('0x8000000', out)
         self.assertIn('called by stock call #0 build_and_send_structured_packet [C]', out)
 
+    def test_compare_call_prints_entry_args_and_param_offset_annotations(self):
+        s = dh.Session({'stock': 's.etr', 'cand': 'c.etr'})
+        seq = [
+            (0x103fe9ec, 0, (1000, 't2', 0x20, 0x103fe9ec, 0x100, 0x8001cdbc, 0x80550a84, 0, 0, (0x801f8000,)), 10, None),
+        ]
+        s._pairs = lambda ctx, k: (seq, seq, [(0, 0)])
+        own_recs = [
+            ('LD16', 0x8001cdc8, 0x280, 0x8001cdc8, 11),
+            ('LD32', 0x8001cde4, 0x8087dac0, 0x8001cde4, 12),
+            ('ST16', 0x80550a90, 0x1, 0x80550a90, 13),
+        ]
+        s._own = lambda side, ctx, entry, cap=2000: list(own_recs)
+        fake_m = mock.MagicMock()
+        fake_m.name = {0x103fe9ec: 'copy_sensor_line_buffer'}
+        s._M = fake_m
+        out = s.t_compare_call('t2', 0)
+        self.assertIn('entry args (both): r4=0x8001cdbc r5=0x80550a84 r6=0x0 r7=0x0', out)
+        self.assertIn('LD16 0x8001cdc8=0x280 @(param_1+0xc)', out)
+        self.assertIn('LD32 0x8001cde4=0x8087dac0 @(param_1+0x28)', out)
+        self.assertIn('ST16 0x80550a90=0x1 @(param_2+0xc)', out)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -866,13 +866,28 @@ class Session:
             if 0x10000000 <= v < 0x10c00000: return 'code'
             return v
         sm = difflib.SequenceMatcher(None, [key(e) for e in A], [key(e) for e in B], autojunk=False)
-        fmt = lambda e: ('%s %s%s' % (e[0], e[2], ' -> r4=0x%x' % e[3] if e[3] is not None else ' -> (never returned / crashed)') if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
-                         else '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2]))
+        s_args = s[k][2][5:9]; c_args = c[y][2][5:9]
+        def _param_off(addr, args):
+            if not isinstance(addr, int):
+                return ''
+            best = None
+            for idx_, base in enumerate(args):
+                if base >= 0x40000000 and 0 <= addr - base < 0x400:
+                    cand_ = (addr - base, idx_)
+                    if best is None or cand_ < best:
+                        best = cand_
+            return ' @(param_%d+0x%x)' % (best[1] + 1, best[0]) if best is not None else ''
+        fmt_raw = lambda e: ('%s %s%s' % (e[0], e[2], ' -> r4=0x%x' % e[3] if e[3] is not None else ' -> (never returned / crashed)') if e[0] == 'CALL' else 'RET r4=0x%x' % e[2] if e[0] == 'RET'
+                             else '%s %s=%s' % (e[0], 'stk' if e[1] == 'stk' else '0x%08x' % e[1], e[2] if isinstance(e[2], str) else '0x%x' % e[2]))
+        fmt = lambda e, args: fmt_raw(e) + (_param_off(e[1], args) if e[0][:2] in ('LD', 'ST') else '')
         d0 = s[k][1]; par = next((j for j in range(k - 1, max(-1, k - 20000), -1) if s[j][1] < d0), None)
         fn_name = self._M.name.get(s[k][0], '?') if s[k][0] else '?'
         par_name = self._M.name.get(s[par][0], '?') if par is not None else None
-        out = ['stock call #%d (cand #%d): %s %s -- own loads/stores, stock | candidate%s' % (
-            k, y, fn_name, source_banner(fn_name),
+        fmt_args = lambda a: 'r4=0x%x r5=0x%x r6=0x%x r7=0x%x' % tuple(a)
+        args_line = ('entry args (both): %s' % fmt_args(s_args) if tuple(s_args) == tuple(c_args)
+                     else 'entry args: stock (%s) | cand (%s)' % (fmt_args(s_args), fmt_args(c_args)))
+        out = ['stock call #%d (cand #%d): %s %s -- own loads/stores, stock | candidate\n%s%s' % (
+            k, y, fn_name, source_banner(fn_name), args_line,
             '\n(called by stock call #%d %s %s: compare_call that index to see how the caller computed the arguments)'
             % (par, par_name, source_tag(par_name)) if par is not None else '')]
         rows = []
@@ -912,12 +927,12 @@ class Session:
                 o = rows[m]
                 if o is r or o[0] != '!=' or (o[1] is None) == (o[2] is None): continue
                 other = o[1] or o[2]
-                if (r[1] is None) != (o[1] is None) and fmt(other) == fmt(mine):
+                if (r[1] is None) != (o[1] is None) and fmt_raw(other) == fmt_raw(mine):
                     r[0] = o[0] = '~ '; break
         first = None
         for r in rows:
             if r[0] == '!=' and first is None: first = len(out)
-            out.append('%s %-44s | %s' % (r[0], fmt(r[1]) if r[1] else '-', fmt(r[2]) if r[2] else '-'))
+            out.append('%s %-48s | %s' % (r[0], fmt(r[1], s_args) if r[1] else '-', fmt(r[2], c_args) if r[2] else '-'))
         if first: out.insert(1, '(first difference at line %d; "~" = same access, different order; "≈" = a pointer to the '
                                 'same object at a different address)' % first)
         else: out.insert(1, '(NO memory value differs in this call: any difference in what it passes on is computed in '
@@ -1344,7 +1359,9 @@ class Session:
                        and int(re.search(r'([0-9a-f]{8}):', l).group(1), 16) in (ret - 2, ret - 4)), default=len(lines) - 1)
             lines[idx] = '>>' + lines[idx][2:]
             self._traced_values(side, context, e, lines, idx)
-            out.append('--- %s: %s, call #%s (returns to 0x%08x) ---' % (side, fname, k if side == 'stock' else y, ret))
+            a4, a5, a6, a7 = e[2][5:9]
+            out.append('--- %s: %s %s, call #%s (returns to 0x%08x; entry r4=0x%x r5=0x%x r6=0x%x r7=0x%x) ---'
+                       % (side, fname, source_banner(fname), k if side == 'stock' else y, ret, a4, a5, a6, a7))
             out += lines[max(0, idx - int(before)):idx + 3]
         return '\n'.join(out)[:9000]
 
