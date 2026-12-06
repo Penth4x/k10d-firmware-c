@@ -25,6 +25,7 @@ import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys, time, u
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+from audit_regunset_subst import mask_comments as A_mask      # comments blanked, offsets kept
 TRACES = '/home/memorai/k10d-re/traces'
 STOCK_BIN = '/home/memorai/k10d-re/FWDC162B.BIN'
 QEMU = '/home/memorai/qemu-frn/build/qemu-system-frn'
@@ -120,15 +121,35 @@ def cand_fn(addr):
     if i < 0: return None, 0, None
     return _CMAP[i][1], addr - _CMAP[i][0], (_CMAP[i - 1][1] if i > 0 else None)
 
+def cand_fn_size(name):
+    """bytes from a candidate function's start to the next symbol (its size, padding included)"""
+    cand_fn(0)
+    for k, (a, n) in enumerate(_CMAP):
+        if n == name and k + 1 < len(_CMAP): return _CMAP[k + 1][0] - a
+    return None
+
 def crash_of(out):
-    """the [BADPC] block of a run, resolved to functions"""
+    """the [BADPC] block of a run, resolved to functions. A wild ret at offset 0 of a function is
+    normally the previous function's last instruction -- unless the function IS a bare ret (an empty
+    stub): then it was entered with a bad rp, by a jump / tail call, and the trace tail says from where."""
     m = re.search(r'\[BADPC\][^\n]*\n[^\n]*FROM pc=0x([0-9a-f]+)\s+rp=0x([0-9a-f]+)\s+sp=0x([0-9a-f]+)[^\n]*\n[^\n]*', out)
     if not m: return None
     pc, rp = int(m.group(1), 16), int(m.group(2), 16)
     fn, off, prev = cand_fn(pc)
     kind = 'ret' if '*** ret' in m.group(0) else 'call'
-    culprit = prev if (kind == 'ret' and off == 0) else fn
-    return dict(text=m.group(0), kind=kind, pc_fn='%s+0x%x' % (fn, off), culprit=culprit)
+    bare = kind == 'ret' and off == 0 and (cand_fn_size(fn) or 99) <= 4
+    culprit = None if bare else (prev if (kind == 'ret' and off == 0) else fn)
+    return dict(text=m.group(0), kind=kind, pc=pc, pc_fn='%s+0x%x' % (fn, off), fn=fn, bare=bare, culprit=culprit)
+
+def crash_tail(trace, n=24):
+    """the last calls/returns of the context that was running when the candidate crashed"""
+    import etr, collections
+    M = etr.Maps(); per = collections.defaultdict(lambda: collections.deque(maxlen=n)); last = None
+    for r in etr.decode(trace):
+        if r[2] in (0x20, 0x21, 0x22, 0x23):
+            per[r[1]].append(r); last = r[1]
+    if last is None: return None, ''
+    return last, '\n'.join('%10d %s' % (r[0], etr.fmt(M, r, True)) for r in per[last])
 
 def summary_lines(diff):
     return [l for l in diff.splitlines() if re.match(r'^(t\d+|irq\d+|boot|sp[0-9a-f]+):', l) and 'identical' not in l]
@@ -270,10 +291,26 @@ class Session:
         return '\n'.join(out.splitlines()[:40]) or 'no matches'
 
     def t_prototype(self, name):
-        rc, a = sh(['grep', '-nE', r'\b%s\s*\(' % re.escape(name), 'cpu/include/funcs.h'])
-        rc, b = sh(['grep', '-n', '-A40', 'typedef struct %s {' % name, 'cpu/include/structs.h'])
-        rc, c = sh(['grep', '-nE', r'\b%s;' % re.escape(name), 'cpu/include/globals.h'])
-        return (a + b[:4000] + c).strip() or 'not found'
+        """the declaration of a name in ANY cpu/include header: function prototype, typedef (every
+        form: `typedef struct N {..}`, `typedef struct {..} N;`, `typedef T N;`), macro, global"""
+        out = []; n = re.escape(name)
+        for h in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'include', '*.h'))):
+            t = open(h, errors='replace').read(); code = A_mask(t); rel = os.path.relpath(h, ROOT)
+            line = lambda i: t.count('\n', 0, i) + 1
+            for m in re.finditer(r'typedef\s+(struct|union|enum)\s*(%s\s*)?\{' % n, code):
+                end = code.find('}', m.end()); depth = 1; j = m.end()
+                while j < len(code) and depth:                       # the matching brace (nested structs)
+                    depth += {'{': 1, '}': -1}.get(code[j], 0); j += 1
+                tail = re.match(r'\s*(\w+)\s*;', code[j:])
+                if m.group(2) or (tail and tail.group(1) == name):
+                    out.append('%s:%d:\n%s' % (rel, line(m.start()), t[m.start():j + (tail.end() if tail else 0)][:3000]))
+            for m in re.finditer(r'(?m)^[^\n]*\b%s\b[^\n]*$' % n, code):
+                s_ = m.group(0)
+                if re.search(r'\b%s\s*\(' % n, s_) or re.match(r'\s*typedef\b', s_) or re.match(r'\s*#\s*define\s+%s\b' % n, s_) \
+                        or re.search(r'\b%s\s*(\[[^\]]*\])?\s*;' % n, s_):
+                    if not any(o.startswith('%s:%d:' % (rel, line(m.start()))) for o in out):
+                        out.append('%s:%d: %s' % (rel, line(m.start()), t[m.start():m.end()].strip()))
+        return '\n'.join(out)[:6000] or 'not declared in cpu/include/*.h (try find over cpu/src)'
 
     def t_bestiary(self, query):
         t = open(os.path.join(ROOT, 'BESTIARY.md'), errors='replace').read()
@@ -386,8 +423,12 @@ def guidance():
         "- When you are done, call submit. The driver rebuilds and checks the boot regression and the "
         "scenario; it reverts your change if it does not help.\n\n"
         "PROTOCOL (follow it in order, one step per turn or two):\n"
-        "1. In your first reply, name the ONE thing you are chasing: the crash's suspect function if the case "
-        "has a crash, otherwise the first divergence in the first diverging task context. Say why it is first.\n"
+        "0. Your earlier thinking is shown back to you: the last few turns in full, older turns only their "
+        "end. So finish each turn's thinking with its conclusion, and note every conclusion you reach (a "
+        "value that differs, a function that matches stock, a hypothesis ruled out): notes are never cut "
+        "and are handed to the next attempt. Build on what you already concluded; do not re-derive it.\n"
+        "1. Chase THE LEAD the case names: the earliest divergence. A crash is the downstream symptom of "
+        "the lead, not a second lead; work from the lead toward the crash, never the other way round.\n"
         "2. read_source + stock_disasm of that function. Write down where the C differs from what stock does "
         "(a local written past its end, a value stock passes that the C drops, a wrong width, a missing call). "
         "note every finding as you establish it (and every hypothesis you rule out): old tool results are "
@@ -410,7 +451,9 @@ def live(s):
     LIVE.write(s); LIVE.flush()
 
 def llm(messages, turn=0):
-    payload = json.dumps({'model': MODEL, 'messages': messages, 'tools': TOOLS, 'max_tokens': 16000,
+    # no max_tokens: it counts thinking too, and a cap cuts the analysis off mid-way (the server's
+    # --reasoning-budget bounds thinking; check_reasoning_budget() refuses a small one at startup)
+    payload = json.dumps({'model': MODEL, 'messages': messages, 'tools': TOOLS,
                           'temperature': 0.3, 'stream': True,
                           'chat_template_kwargs': {'enable_thinking': True}}).encode()
     req = urllib.request.Request(LLM, data=payload, headers={'Content-Type': 'application/json'})
@@ -447,39 +490,66 @@ def llm(messages, turn=0):
     return msg
 
 def case_text(case, s):
+    """ONE lead. A divergence in a task context comes before the crash it leads to (the crash ends
+    the trace), so the lead is the EARLIEST divergence in the crashing context -- or in the first
+    diverging task context -- and the crash is shown as its downstream symptom, not a second lead."""
     parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
     cr = case.get('crash')
+    tasks = list(case['contexts'])
+    crash_ctx, tail = (None, '')
     if cr:
-        parts.append('THE CANDIDATE CRASHED (stock does not):\n%s\n'
-                     'pc is in %s. %s The prime suspect is %s: read its C and its stock disassembly '
-                     'FIRST.' % (cr['text'], cr['pc_fn'],
-                                 'For a wild ret at the start of a function, the ret is the last instruction of the '
-                                 'function laid out before it: its saved return address was overwritten -- a local '
-                                 'buffer/record written past its end (frame-layout classes B-1, B-17, B-22).'
-                                 if cr['kind'] == 'ret' else 'A call through a null/garbage pointer (B-6 / B-18 / B-20).',
-                                 cr['culprit']))
-        if cr['culprit']:
+        try:
+            crash_ctx, tail = crash_tail(case['cand'])
+        except Exception as e:
+            log('crash tail failed: %s' % e)
+        if crash_ctx in tasks: tasks.remove(crash_ctx); tasks.insert(0, crash_ctx)
+    lead = None
+    if tasks:
+        ctx = tasks[0]; blk = context_block(case['diff'], ctx)
+        pts = [(int(m.group(1)), what) for what, rx in
+               (('the first r4 ARGUMENT divergence', r'first r4 ARG divergence at call #(\d+)'),
+                ('the first CALL-SEQUENCE divergence', r'first divergence at call #(\d+)'))
+               for m in [re.search(rx, blk)] if m]
+        if pts:
+            idx, what = min(pts); lead = (ctx, idx)
+            parts.append('THE LEAD -- chase this: %s in context %s, at call #%d. It is the earliest point where '
+                         'the candidate does something stock does not%s. Find why: which value differs, where '
+                         'the candidate computes it, and what the stock code computes instead.\n%s'
+                         % (what, ctx, idx,
+                            '; the crash below happens LATER in this same context and is its symptom' if cr else '',
+                            s.t_align(ctx, idx, 14)))
+            later = [(i, w) for i, w in pts if i != idx]
+            if later:
+                parts.append('(Later in %s, %s at call #%d -- probably a consequence of the lead.)' % (ctx, later[0][1], later[0][0]))
+            parts.append('Diff of %s:\n%s' % (ctx, blk[:2500]))
+    if cr:
+        addr = ('The candidate pc 0x%08x is in the CANDIDATE build of %s (candidate code is relocated: candidate '
+                'code starts at 0x10840000, stock code is below it; same function name = same function).' % (cr['pc'], cr['pc_fn']))
+        if cr['bare']:
+            why = ('%s is a bare `ret` (an empty stub), so this ret is its own: it was entered with rp=0, i.e. '
+                   'reached by a jump or tail call from a caller that restored a corrupted return address, or '
+                   'called through a garbage pointer. The call/return tail below shows how control got there.' % cr['fn'])
+        elif cr['kind'] == 'ret':
+            why = ('A wild ret at the start of a function is the last instruction of the function laid out before '
+                   'it (%s): its saved return address was overwritten -- a local buffer/record written past its end '
+                   '(B-1, B-17, B-22).' % cr['culprit'])
+        else:
+            why = 'A call through a null/garbage pointer (B-6 / B-18 / B-20).'
+        parts.append('%s THE CANDIDATE CRASHED (stock does not):\n%s\n%s\n%s' % (
+            'SYMPTOM --' if lead else 'THE LEAD --', cr['text'], addr, why))
+        if tail:
+            parts.append('Last calls/returns of %s before the crash (candidate):\n%s' % (crash_ctx, tail))
+        if not lead and cr['culprit']:
             parts.append('--- C of %s ---\n%s' % (cr['culprit'], s.t_read_source(cr['culprit'])[:5000]))
             parts.append('--- stock disassembly of %s ---\n%s' % (cr['culprit'], s.t_stock_disasm(cr['culprit'], 0x140)[:5000]))
-    tasks = case['contexts']
-    if tasks:
-        blk = context_block(case['diff'], tasks[0])
-        parts.append('FIRST DIVERGING TASK CONTEXT: %s\n%s' % (tasks[0], blk[:3500]))
-        for what, rx in (('first r4 argument divergence', r'first r4 ARG divergence at call #(\d+)'),
-                         ('first call-sequence divergence', r'first divergence at call #(\d+)')):
-            m = re.search(rx, blk)
-            if m:
-                try:
-                    parts.append('%s of %s, aligned and untruncated (align tool):\n%s'
-                                 % (what, tasks[0], s.t_align(tasks[0], int(m.group(1)), 12)))
-                except Exception as e:
-                    log('case align failed: %s' % e)
-        if len(tasks) > 1: parts.append('Other diverging task contexts: ' + ', '.join(tasks[1:]))
+    if len(tasks) > 1: parts.append('Other diverging task contexts: ' + ', '.join(tasks[1:]))
     parts.append('IRQ contexts (irqNN) differing early are timing jitter between builds: ignore them unless no '
                  'task context diverges. All summary lines:\n' + '\n'.join(summary_lines(case['diff'])))
     return '\n\n'.join(parts)
 
 KEEP_TOOL_RESULTS = 8       # tool results sent in full; older ones are elided (the model can re-run a tool)
+KEEP_THINKING = 6           # assistant turns whose thinking is passed back in full
+THINK_TAIL = 2000           # older turns keep this many chars of the END of their thinking
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 15               # turn at which a session that has written nothing is told to test its hypothesis
 READ_ONLY = {'diff_detail', 'calls', 'align', 'effects', 'read_source', 'stock_disasm', 'candidate_asm',
@@ -495,9 +565,17 @@ def compact(msgs):
     in the checkpoint and the transcript."""
     tool_idx = [i for i, m in enumerate(msgs) if m.get('role') == 'tool']
     old = set(tool_idx[:-KEEP_TOOL_RESULTS])
+    # the model's own thinking is passed back (the template renders every assistant turn's <think>):
+    # the last KEEP_THINKING turns in full, older ones cut to their END, where the conclusions are
+    asst = [i for i, m in enumerate(msgs) if m.get('role') == 'assistant' and m.get('reasoning_content')]
+    old_think = set(asst[:-KEEP_THINKING])
     out = []
     for i, m in enumerate(msgs):
         m = {k: v for k, v in m.items() if k != 'sig'}       # harness bookkeeping, not for the server
+        if i in old_think and len(m['reasoning_content']) > THINK_TAIL:
+            r = m['reasoning_content']
+            m = dict(m, reasoning_content='[... earlier reasoning of this turn elided (%d chars); its end:]\n%s'
+                     % (len(r) - THINK_TAIL, r[-THINK_TAIL:]))
         if i in old:
             c = m.get('content') or ''
             m = dict(m, content=c[:400] + ('\n[... %d chars elided to save context; call the tool again if you need it]' % (len(c) - 400) if len(c) > 400 else ''))
@@ -556,7 +634,7 @@ def agent(state, turns):
                         urllib.request.urlopen(LLM.replace('/v1/chat/completions', '/health'), timeout=5); break
                     except Exception:
                         pass
-        msgs.append({k: m[k] for k in ('role', 'content', 'tool_calls') if m.get(k) is not None})
+        msgs.append({k: m[k] for k in ('role', 'content', 'reasoning_content', 'tool_calls') if m.get(k) is not None})
         tcs = m.get('tool_calls') or []
         if not tcs:
             msgs.append({'role': 'user', 'content': 'Use the tools; call submit when you have a fix.'})
@@ -590,7 +668,7 @@ def agent(state, turns):
                      'repeat your work. No other tool.'})
         try:
             m = llm(compact(msgs), state['turn'])
-            msgs.append({k: m[k] for k in ('role', 'content', 'tool_calls') if m.get(k) is not None})
+            msgs.append({k: m[k] for k in ('role', 'content', 'reasoning_content', 'tool_calls') if m.get(k) is not None})
             for tc in m.get('tool_calls') or []:
                 if tc['function']['name'] == 'note':
                     try: s.t_note(**json.loads(tc['function'].get('arguments') or '{}'))
@@ -657,6 +735,26 @@ def judge(state, steps, a):
         sh(['git', 'add'] + sorted(touched) + ['cpu/include']); sh(['git', 'commit', '-q', '-m', msg])
     return True
 
+MIN_REASONING_BUDGET = 32768     # 8192 cut the 27B off mid-analysis on 5 of 8 turns (run 3)
+
+def check_reasoning_budget():
+    """refuse to run against a server that truncates thinking: find the llama-server on the LLM port
+    and read its --reasoning-budget (-1 / absent = unlimited)"""
+    port = re.search(r':(\d+)/', LLM).group(1)
+    for d in glob.glob('/proc/[0-9]*/cmdline'):
+        try: argv = open(d, 'rb').read().split(b'\0')
+        except OSError: continue
+        argv = [x.decode('utf-8', 'replace') for x in argv if x]
+        if not argv or 'llama-server' not in os.path.basename(argv[0]) or '--port' not in argv: continue
+        if argv[argv.index('--port') + 1] != port: continue
+        rb = int(argv[argv.index('--reasoning-budget') + 1]) if '--reasoning-budget' in argv else -1
+        if 0 <= rb < MIN_REASONING_BUDGET:
+            sys.exit('llama-server on :%s runs --reasoning-budget %d: it cuts the model off mid-analysis. '
+                     'Restart it with >= %d (memorai/llm.py) before running the harness.' % (port, rb, MIN_REASONING_BUDGET))
+        log('llama-server on :%s: reasoning budget %s' % (port, 'unlimited' if rb < 0 else rb))
+        return
+    log('WARNING: no local llama-server on :%s found; cannot check its reasoning budget' % port)
+
 def main():
     global CKPT
     ap = argparse.ArgumentParser()
@@ -665,6 +763,7 @@ def main():
     ap.add_argument('--resume', action='store_true', help='continue the checkpointed session (edits kept)')
     ap.add_argument('--scenario', default=os.path.join(HERE, 'scenarios', 'first_boot.txt'))
     a = ap.parse_args()
+    check_reasoning_budget()
     os.makedirs(WORK, exist_ok=True)
     CKPT = os.path.join(WORK, 'checkpoint.json')
     steps = scenario_steps(a.scenario)
