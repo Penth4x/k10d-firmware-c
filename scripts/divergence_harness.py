@@ -1768,15 +1768,19 @@ def case_memory_save(state):
     log('case memory saved: %s' % p)
 
 def commit_subject(sub, touched):
-    """'<function>: <class> -- <first clause of the summary>', cut at a word boundary within 72 chars
+    """'<function>: <class> -- <first clause of the summary>' within 72 chars, cut at a word boundary; the
+    function name is not repeated in the clause; if nothing useful fits, '<function>: <class> fix'
     (a raw 72-char cut ended run 11's subject mid-word)"""
     fns = [os.path.basename(f)[:-2] for f in sorted(touched) if f.endswith('.c')]
-    summ = re.sub(r'\s*\([^)]*\)', '', sub.get('summary', '').strip())     # paths / addresses in parentheses
-    first = re.split(r'(?<=[.;:])\s', summ)[0]
-    s = '%s: %s -- %s' % (', '.join(fns[:2]) or 'fix', sub.get('class_id', '?'), first)
-    if len(s) > 72:
-        s = s[:72].rsplit(' ', 1)[0].rstrip(',;:-') + '...'
-    return s
+    head = '%s: %s' % (', '.join(fns[:2]) or 'fix', sub.get('class_id', '?'))
+    summ = re.sub(r'\s*\([^)]*\)', '', sub.get('summary', '').strip())
+    for f in fns: summ = summ.replace(f, '').strip(' :,.')
+    summ = re.sub(r'^(Fixed|Fix|Fixes)\b\W*', '', summ, flags=re.I)
+    first = re.split(r'(?<=[.;:])\s', summ)[0].strip(' .')
+    room = 72 - len(head) - 4
+    if room < 20 or not first: return head + ' fix'
+    if len(first) > room: first = first[:room].rsplit(' ', 1)[0].rstrip(',;:-') + '...'
+    return '%s -- %s' % (head, first)
 
 def restore_case(state):
     """an attempt's edits are reverted: its tools must read the ORIGINAL candidate trace again, not its tries"""
