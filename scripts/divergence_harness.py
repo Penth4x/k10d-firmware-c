@@ -856,8 +856,16 @@ TOOLS_SPEC = [
     ('submit', 'Finish: the bug class (B-xx or new), what you changed, and the STOCK evidence (instructions / trace records). The driver rebuilds and judges.',
      {'class_id': 'string', 'summary': 'string', 'evidence': 'string'}, ['class_id', 'summary', 'evidence']),
 ]
+# every tool call carries a required `finding`: the model writes no reply text in tool turns, only thinking
+# (which is trimmed) and tool calls -- so the one-sentence conclusion rides on the call itself and is saved
+# as a note by the harness (run 10: 14 turns, 0 replies, 0 FINDING lines, 0 notes)
+FINDING_DESC = ('One sentence: what you know NOW (your current conclusion) and why this call. Saved as a note; '
+                'never repeat one you already wrote.')
 TOOLS = [{'type': 'function', 'function': {'name': n, 'description': d,
-          'parameters': {'type': 'object', 'properties': {k: {'type': v} for k, v in p.items()}, 'required': r}}}
+          'parameters': {'type': 'object',
+                         'properties': dict({k: {'type': v} for k, v in p.items()},
+                                            **({} if n == 'note' else {'finding': {'type': 'string', 'description': FINDING_DESC}})),
+                         'required': r + ([] if n == 'note' else ['finding'])}}}
          for n, d, p, r in TOOLS_SPEC]
 
 # ---------------------------------------------------------------- guidance
@@ -874,10 +882,9 @@ def guidance():
         "land moves the recompiled firmware one step closer to booting the real camera UI. The driver has traced "
         "both builds through the same key presses and hands you the earliest divergence (THE LEAD).\n\n"
         "HOW TO WORK -- act, do not deliberate:\n"
-        "- Keep each turn's thinking short: a few paragraphs, not pages. End EVERY reply with two lines:\n"
-        "    FINDING: <what you now know, one sentence>\n"
-        "    NEXT: <the one action you take now>\n"
-        "  FINDING lines are saved as notes automatically and shown back to you; never re-derive one.\n"
+        "- Keep each turn's thinking short: a few paragraphs, not pages. Every tool call carries a `finding`: one "
+        "sentence with what you know NOW. Findings are saved as notes and shown back to you; build on them, never "
+        "re-derive one.\n"
         "- The moment you can name the C statement that produces the wrong value, CHANGE IT (write_source) and run "
         "try_fix -- in the same turn or the next. try_fix rebuilds and re-runs the case in ~4 minutes and tells you "
         "whether the lead moved or vanished; it is NOT final. Do not re-verify the whole function first: try_fix IS "
@@ -1215,6 +1222,8 @@ def agent(state, turns):
             name = tc['function']['name']; args = {}
             try:
                 args = json.loads(tc['function'].get('arguments') or '{}')
+                fnd = (args.pop('finding', None) or '').strip()
+                if fnd and fnd not in s.notes: s.notes.append(fnd)
                 sig = name + json.dumps(args, sort_keys=True)
                 prev = seen.get(sig)
                 recent = [i for i, x in enumerate(msgs) if x.get('role') == 'tool'][-KEEP_TOOL_RESULTS:]
@@ -1231,9 +1240,9 @@ def agent(state, turns):
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
             live('\n--- tool %s %s ---\n%s\n' % (name, json.dumps(args)[:400], str(res)[:6000]))
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:TOOL_RESULT_CAP], 'sig': sig})
-        if not found and not s.submitted:
-            msgs.append({'role': 'user', 'content': 'End every reply with FINDING: <one sentence> and NEXT: <one '
-                         'action>. If you can name the wrong statement, NEXT is write_source + try_fix.'})
+        if not tcs and not found and not s.submitted:
+            msgs.append({'role': 'user', 'content': 'Act with a tool call (each carries your current finding). If you '
+                         'can name the wrong statement: write_source + try_fix.'})
         if looped > 20:     # after the tool results: a user message must not split a call from its results
             msgs.append({'role': 'user', 'content': 'Your last thinking went round in a loop (the same sentences '
                          'repeated %d times). Stop re-deriving: note what you have established, then take the '
