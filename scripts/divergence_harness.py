@@ -565,29 +565,39 @@ class Session:
         cand_fns = collections.Counter()
         for ctx, seq in self._seq('candidate').items():
             for f, _, _ in seq: cand_fns[f] += 1
-        # the values the task works with right after it resumes (its calls #k..#k+5, non-stack): a wake-up that
-        # passes one of them is very likely THE waker (e.g. the message pointer a mailbox send delivers)
-        used = set()
-        for e in s[k:k + 6]:
-            for v in e[2][5:9]:
-                if v and not any(p_ and p_ - 0x4000 <= v < p_ + 0x8000 for p_ in e[2][9]) and v > 0xffff and v != 0xffffffff:
-                    used.add(v)
-        rows = []; likely = []
+        # what identifies the wait: the object/id the task blocked on (r4 of its last calls before blocking,
+        # small ids included) and the values it uses right after resuming (the message a send delivers)
+        def nonstk(e, v): return v and v != 0xffffffff and not any(p_ and p_ - 0x4000 <= v < p_ + 0x8000 for p_ in e[2][9])
+        waited = set(e[2][5] for e in s[max(0, k - 4):k] if nonstk(e, e[2][5]))
+        used = set(v for e in s[k:k + 6] for v in e[2][5:9] if nonstk(e, v) and v > 0xffff)
+        likely, summary, tail = [], collections.Counter(), []
         for r in between:
             f, _ = self._M.fn(r[3], False)
             nm = self._M.name.get(f, hex(r[3]))
-            hit = [v for v in r[5:9] if v in used]
-            if self.WAKE.search(nm) or len(between) <= 40:
-                row = '%s %10d %-7s %s   [candidate ran %s %dx]' % ('<<' if self.WAKE.search(nm) else '  ', r[0], r[1],
-                       etr.fmt(self._M, r, False)[:120], nm, cand_fns.get(f, 0))
-                rows.append(row)
-                if hit and self.WAKE.search(nm):
-                    likely.append(row + '\n      ^ passes %s, which %s uses right after resuming' % (', '.join('0x%x' % v for v in hit), context))
-        return ('STOCK: %s blocked after call #%d and resumed at #%d; meanwhile %d calls ran in other contexts. '
-                'Wake-ups (<<) and, for each, how often the candidate ran that function anywhere:\n%s%s'
-                % (context, k - 1, k, len(between), '\n'.join(rows[-40:]),
-                   ('\n\nLIKELY WAKER(S) -- follow this context in the candidate (align / calls / who passes that value):\n'
-                    + '\n'.join(likely[-5:])) if likely else ''))
+            if not self.WAKE.search(nm): continue
+            summary[(r[1], nm)] += 1
+            row = '%10d %-7s %s' % (r[0], r[1], etr.fmt(self._M, r, False)[:110])
+            tail.append(row)
+            why = (['passes 0x%x, which %s uses right after resuming' % (v, context) for v in r[5:9] if v in used] +
+                   (['targets 0x%x, the object %s was waiting on' % (r[5], context)] if r[5] in waited else []))
+            if why: likely.append('%s\n      ^ %s   [candidate ran %s %dx anywhere]' % (row, '; '.join(why), nm, cand_fns.get(f, 0)))
+        out = ['STOCK: %s blocked after call #%d (%s) and resumed at #%d; %d calls ran in other contexts meanwhile.'
+               % (context, k - 1, self._M.name.get(s[k - 1][0], '?'), k, len(between))]
+        out.append('LIKELY WAKER(S) -- follow that context in the candidate:' if likely else
+                   'No wake-up passes the waited-on object or a value the task uses next; see the summary.')
+        seen_l = set()
+        for l in reversed(likely):                       # the last matching wake-up first, one per (context, call)
+            key = l.split()[1] + l.split('CALL')[1].split('(')[0] if 'CALL' in l else l
+            if key in seen_l: continue
+            seen_l.add(key); out.append(l)
+            if len(seen_l) >= 6: break
+        out.append('\nWake-ups meanwhile (count per context and function; candidate count = runs anywhere):')
+        for (ctx, nm), n in summary.most_common(25):
+            f = next((f_ for f_, nn in self._M.name.items() if nn == nm), None)
+            out.append('  %-7s %-40s %6dx   [candidate %dx]' % (ctx, nm, n, cand_fns.get(f, 0)))
+        out.append('\nLast wake-ups before it resumed:')
+        out += tail[-12:]
+        return '\n'.join(out)[:5800]
 
     def t_note(self, finding):
         """a finding that must survive: it is kept in full when old tool results are elided, and handed
