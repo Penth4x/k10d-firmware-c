@@ -393,9 +393,53 @@ class Session:
     def t_calls(self, side, context, start=0, count=30):
         seq = self._seq(side).get(context)
         if not seq: return 'no calls in context %s on the %s side' % (context, side)
-        start = max(0, int(start)); rows = seq[start:start + min(int(count), 60)]
-        return ('#index (same numbering as diff_detail)  icount  call (indent = call depth)\n' +
-                '\n'.join(self._row(side, start + i, e) for i, e in enumerate(rows)))[:8000]
+        start = max(0, int(start)); req = int(count); n = min(req, 60)
+        rows = seq[start:start + n]
+        foot = ('\n(count=%d clamped to 60; showing #%d..#%d of %d total calls)' % (req, start, start + len(rows) - 1, len(seq))
+                if req > 60 and rows else '')
+        return ('#index (same numbering as diff_detail; %d total calls)  icount  call (indent = call depth)\n' % len(seq) +
+                '\n'.join(self._row(side, start + i, e) for i, e in enumerate(rows)) + foot)[:8000]
+
+    def t_find_calls(self, side, context, pattern='', around_icount=0, count=30):
+        """locate calls in a context by function-name regex/substring and/or nearest icount"""
+        import bisect
+        bad = self._check_ctx(context)
+        if bad: return bad
+        seq = self._seq(side).get(context) or []
+        if not seq: return 'no calls in context %s on the %s side' % (context, side)
+        self._M = maps_for(self.case.get('cand_map'))
+        cap = max(1, min(int(count), 60))
+        ic = int(around_icount or 0)
+        rx = None
+        if pattern:
+            try: rx = re.compile(pattern, re.I)
+            except re.error: rx = re.compile(re.escape(pattern), re.I)
+        if rx is None and ic <= 0:
+            return ('provide pattern and/or around_icount (%s has %d calls on %s, icount %d..%d)'
+                    % (context, len(seq), side, seq[0][2][0], seq[-1][2][0]))
+        def fn_name(e):
+            return self._M.name.get(e[0], '0x%x' % e[0]) if e[0] is not None else '0x%x' % e[2][3]
+        if rx is None:
+            pos = bisect.bisect_left(seq, ic, key=lambda e: e[2][0])
+            lo = max(0, min(pos - cap // 2, len(seq) - cap))
+            idxs = list(range(lo, min(len(seq), lo + cap)))
+            hdr = '#index (around icount %d; %d total calls in %s)' % (ic, len(seq), context)
+            foot = ''
+        else:
+            hits = [j for j, e in enumerate(seq) if rx.search(fn_name(e))]
+            if not hits:
+                return 'no calls matching %r in %s on %s (%d total calls)' % (pattern, context, side, len(seq))
+            if ic > 0:
+                nearest = sorted(hits, key=lambda j: abs(seq[j][2][0] - ic))[:cap]
+                idxs = sorted(nearest)
+                hdr = '#index (%d matches for %r in %s; showing %d closest to icount %d)' % (len(hits), pattern, context, len(idxs), ic)
+                foot = ''
+            else:
+                idxs = hits[:cap]
+                hdr = '#index (%d matches for %r in %s; showing first %d)' % (len(hits), pattern, context, len(idxs))
+                foot = ('\n(%d more matches; pass around_icount=N to focus near an icount)' % (len(hits) - len(idxs))
+                        if len(hits) > len(idxs) else '')
+        return (hdr + '\n' + '\n'.join(self._row(side, j, seq[j]) for j in idxs) + foot)[:8000]
 
     def t_effects(self, side, context, call_index, max_records=80, before=0):
         import etr, collections
@@ -1590,8 +1634,12 @@ TOOLS_SPEC = [
     ('diff_detail', 'The divergence of one context with N lines of surrounding calls (stock S: vs candidate C:).',
      {'context': 'string', 'lines': 'integer'}, ['context']),
     ('calls', 'Calls of one context, in order, with r4..r7 (side = stock | candidate). #index uses the SAME numbering '
-     'as diff_detail. The two sides drift apart after a divergence: use align to pair them, not equal indexes.',
-     {'side': 'string', 'context': 'string', 'start': 'integer', 'count': 'integer'}, ['side', 'context']),
+     'as diff_detail (max 60 per call). The two sides drift apart after a divergence: use align to pair them, not equal indexes.',
+     {'side': 'string', 'context': 'string', 'start': 'integer', 'count': 'integer'}, ['side', 'context', 'start']),
+    ('find_calls', 'Search a context\'s call sequence by function-name substring/regex and/or nearest icount (no manual '
+     'paging with calls). Returns matching #index rows in chronological order.',
+     {'side': 'string', 'context': 'string', 'pattern': 'string', 'around_icount': 'integer', 'count': 'integer'},
+     ['side', 'context']),
     ('align', 'Stock calls around stock_index paired with the candidate calls they correspond to (sequence alignment '
      'by function). Shows which call the candidate skipped, added or reordered.',
      {'context': 'string', 'stock_index': 'integer', 'count': 'integer'}, ['context', 'stock_index']),
@@ -2002,7 +2050,7 @@ def collapse_repeats(r):
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
 WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
-READ_ONLY = {'who_drew', 'diff_detail', 'calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'compare_args', 'read_source', 'stock_disasm', 'candidate_asm',
+READ_ONLY = {'who_drew', 'diff_detail', 'calls', 'find_calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'compare_args', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
 
 def notes_text(state):
@@ -2123,8 +2171,9 @@ def agent(state, turns):
                 recent = [i for i, x in enumerate(msgs) if x.get('role') == 'tool'][-KEEP_TOOL_RESULTS:]
                 if (prev is not None and name in READ_ONLY
                         and any(msgs[i].get('sig') == sig for i in recent)):
-                    res = ('REPEAT: you made this exact call at turn %d and its full result is still above. '
-                           'Re-reading it will not change it: act on it (note what it shows, or test a fix).' % prev)
+                    res = ('REPEAT: you already called %s(%s) at turn %d and its full result is still above. '
+                           'Re-reading it will not change it: pass different arguments or act on it (note what it shows, or test a fix).'
+                           % (name, json.dumps(args, sort_keys=True), prev))
                 else:
                     seen.setdefault(sig, turn)
                     res = getattr(s, 't_' + name)(**args)

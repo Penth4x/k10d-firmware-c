@@ -298,5 +298,55 @@ class TestCandidateAsmFreshness(unittest.TestCase):
         self.assertIn('from last full build', out)
 
 
+class TestFindCallsAndCallsUX(unittest.TestCase):
+    def _make_session(self):
+        # 80 calls with icounts 1000, 2000, ..., 80000
+        names = {
+            0x10400000: 'alpha_init',
+            0x10400100: 'imgp_a_program_and_start',
+            0x10400200: 'wai_flg',
+        }
+        fns = [0x10400100 if i % 10 == 3 else (0x10400200 if i % 10 == 4 else 0x10400000) for i in range(80)]
+        seq = [(fn, 0, ((i + 1) * 1000, 't14', 0x20, fn, 0, 0, 0, 0, 0, ()), i, None)
+               for i, fn in enumerate(fns)]
+        s = dh.Session({'stock': 'fake_s', 'cand': 'fake_c'})
+        s._seq = lambda side: {'t14': seq}
+        fake_m = mock.MagicMock()
+        fake_m.name = names
+        s._row = lambda side, j, e: '#%-6d %10d %s' % (j, e[2][0], names[e[0]])
+        return s, fake_m
+
+    def test_calls_clamps_with_footer_and_start_is_required(self):
+        s, fake_m = self._make_session()
+        with mock.patch.object(dh, 'maps_for', return_value=fake_m):
+            out = s.t_calls('stock', 't14', start=0, count=80)
+        self.assertIn('80 total calls', out)
+        self.assertIn('count=80 clamped to 60', out)
+        calls_spec = next(spec for spec in dh.TOOLS_SPEC if spec[0] == 'calls')
+        self.assertIn('start', calls_spec[3])
+
+    def test_find_calls_by_pattern_and_around_icount(self):
+        s, fake_m = self._make_session()
+        with mock.patch.object(dh, 'maps_for', return_value=fake_m):
+            out = s.t_find_calls('stock', 't14', pattern='imgp_a_program', around_icount=54000, count=3)
+        self.assertIn('3 closest to icount 54000', out)
+        # Matches at indexes 3,13,23,33,43,53,63,73 (icounts 4k,14k,...,54k,64k,74k)
+        # Closest 3 to 54000 are #43 (44k), #53 (54k), #63 (64k), shown in chronological order
+        lines = [l for l in out.splitlines() if l.startswith('#')]
+        idxs = [int(l.split()[0][1:]) for l in lines[1:]]
+        self.assertEqual(idxs, [43, 53, 63])
+
+    def test_find_calls_by_icount_only_and_pattern_only(self):
+        s, fake_m = self._make_session()
+        with mock.patch.object(dh, 'maps_for', return_value=fake_m):
+            ic_out = s.t_find_calls('stock', 't14', around_icount=50000, count=4)
+            pat_out = s.t_find_calls('stock', 't14', pattern='wai_flg', count=3)
+        self.assertIn('around icount 50000', ic_out)
+        self.assertIn('#49', ic_out)
+        self.assertIn('8 matches for \'wai_flg\'', pat_out)
+        self.assertIn('5 more matches', pat_out)
+        self.assertIn('find_calls', dh.READ_ONLY)
+
+
 if __name__ == '__main__':
     unittest.main()
