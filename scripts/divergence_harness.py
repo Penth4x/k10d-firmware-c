@@ -1010,8 +1010,10 @@ class Session:
         return '\n'.join(out)[:6000]
 
     def t_restore_rejected(self, attempt):
-        """re-apply the edit an earlier attempt submitted and the judge rejected (saved as a patch), to build on it"""
-        patch = os.path.join(WORK, 'rejected_att%d.patch' % int(attempt))
+        """re-apply the edit an earlier attempt submitted and the judge rejected (saved as a patch), to build on it.
+        attempt = this run's attempt number, or a saved patch name from the case memory"""
+        a_ = str(attempt)
+        patch = (os.path.join(CASE_MEM, a_) if a_.endswith('.patch') else os.path.join(WORK, 'rejected_att%d.patch' % int(a_)))
         if not os.path.exists(patch) or not open(patch).read().strip(): return 'no saved patch for attempt %s' % attempt
         rc, out = sh(['git', 'apply', '--whitespace=nowarn', patch])
         if rc != 0: return 'git apply failed: %s' % out[:600]
@@ -1085,7 +1087,7 @@ TOOLS_SPEC = [
      {'context': 'string', 'stock_index': 'integer'}, ['context', 'stock_index']),
     ('restore_rejected', 'Re-apply the edit an earlier attempt submitted (rejected by the judge) -- when the prior-attempts '
      'text shows it was more faithful to stock than the original, start from it and fix what it broke.',
-     {'attempt': 'integer'}, ['attempt']),
+     {'attempt': 'string'}, ['attempt']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -1558,8 +1560,10 @@ def new_case(state, steps):
     case.update(step=k, step_text=steps[k] if k < len(steps) else '?')
     case['contexts'] = [l.split(':')[0] for l in summary_lines(case['diff']) if l.startswith('t')][:4]
     case['crash'] = crash_of(sc['out']) or crash_of(case['run']['out'])
+    mem = case_memory_load(case)
+    if mem: log('case memory: %d earlier run(s) of this case -- their findings start the prior' % mem.count('\n=== run'))
     state.update(case=case, sc=dict(reached=sc['reached'], fail_step=sc['fail_step'], passed=sc['passed']),
-                 before_sig='\n'.join(summary_lines(case['diff'])), prior='', att=0, msgs=None, turn=0,
+                 before_sig='\n'.join(summary_lines(case['diff'])), prior=mem, att=0, msgs=None, turn=0,
                  touched=[], submitted=None, phase='session')
     save(state)
     return True
@@ -1650,6 +1654,31 @@ def maps_for(mapf):
 
 def etr_env(case):
     return dict(ENV, ETR_MAP=case.get('cand_map') or MAP_LIVE)
+
+CASE_MEM = os.path.join(WORK, 'case_memory')
+
+def case_key(case):
+    """the same case across runs: the failing step plus the lead (first diverging task context + call)"""
+    lead = re.search(r'first (?:r4 ARG )?divergence at call #(\d+)', context_block(case['diff'], (case.get('contexts') or ['?'])[0]))
+    return '%s_%s_%s' % (case.get('step'), (case.get('contexts') or ['?'])[0], lead.group(1) if lead else '?')
+
+def case_memory_load(case):
+    p = os.path.join(CASE_MEM, case_key(case) + '.txt')
+    return open(p).read() if os.path.exists(p) else ''
+
+def case_memory_save(state):
+    """a run that gives up on a case keeps what it learned: the next run of the same case starts from it.
+    Rejected patches are copied beside it (restore_rejected still finds them by attempt number)."""
+    import shutil
+    os.makedirs(CASE_MEM, exist_ok=True)
+    key = case_key(state['case']); p = os.path.join(CASE_MEM, key + '.txt')
+    run = '\n=== run %s ===%s' % (datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), state.get('prior') or '')
+    # this run's attempt numbers mean nothing to the next run: point at the saved copies by name
+    run = re.sub(r'restore_rejected\((\d+)\)', lambda m: "restore_rejected('%s_rejected_att%s.patch')" % (key, m.group(1)), run)
+    open(p, 'a').write(run)
+    for f in glob.glob(os.path.join(WORK, 'rejected_att*.patch')):
+        shutil.copy(f, os.path.join(CASE_MEM, key + '_' + os.path.basename(f)))
+    log('case memory saved: %s' % p)
 
 def restore_case(state):
     """an attempt's edits are reverted: its tools must read the ORIGINAL candidate trace again, not its tries"""
@@ -1742,6 +1771,7 @@ def main():
             save(state)
         if state['phase'] == 'session' and state['att'] >= a.attempts:
             log('case %d: no accepted fix after %d attempts' % (state['n'], a.attempts))
+            case_memory_save(state)
             os.remove(CKPT); return
     if os.path.exists(CKPT): os.remove(CKPT)
 
