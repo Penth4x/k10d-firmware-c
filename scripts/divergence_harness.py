@@ -107,6 +107,29 @@ def case_for_step(steps, k):
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8'], timeout=3600)
     return dict(stock=st, cand=ct, script=script, diff=diff, run=r)
 
+_CMAP = None
+def cand_fn(addr):
+    """(name, offset, previous function's name) for a candidate code address, from the link map"""
+    global _CMAP
+    if _CMAP is None:
+        _CMAP = sorted((int(m.group(1), 16), m.group(2)) for m in re.finditer(
+            r'^\s*([0-9A-F]{8})\(ABS\)\s+Addr\.\s+\S+\s+_(\w+)\s*$',
+            open(os.path.join(ROOT, 'cpu', 'out', 'firmware.map'), encoding='latin-1').read(), re.M))
+    import bisect
+    i = bisect.bisect_right([a for a, _ in _CMAP], addr) - 1
+    if i < 0: return None, 0, None
+    return _CMAP[i][1], addr - _CMAP[i][0], (_CMAP[i - 1][1] if i > 0 else None)
+
+def crash_of(out):
+    """the [BADPC] block of a run, resolved to functions"""
+    m = re.search(r'\[BADPC\][^\n]*\n[^\n]*FROM pc=0x([0-9a-f]+)\s+rp=0x([0-9a-f]+)\s+sp=0x([0-9a-f]+)[^\n]*\n[^\n]*', out)
+    if not m: return None
+    pc, rp = int(m.group(1), 16), int(m.group(2), 16)
+    fn, off, prev = cand_fn(pc)
+    kind = 'ret' if '*** ret' in m.group(0) else 'call'
+    culprit = prev if (kind == 'ret' and off == 0) else fn
+    return dict(text=m.group(0), kind=kind, pc_fn='%s+0x%x' % (fn, off), culprit=culprit)
+
 def summary_lines(diff):
     return [l for l in diff.splitlines() if re.match(r'^(t\d+|irq\d+|boot|sp[0-9a-f]+):', l) and 'identical' not in l]
 
@@ -139,11 +162,11 @@ class Session:
         rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines))], timeout=3600)
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
-    def t_calls(self, side, context, start=0, count=60):
+    def t_calls(self, side, context, start=0, count=30):
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         rc, out = sh(['python3', os.path.join(HERE, 'etr.py'), 'calls', tr, '--task', context] + (['--cand'] if side != 'stock' else []), timeout=3600)
         rows = [l for l in out.splitlines() if ' CALL ' in l]
-        return '\n'.join(rows[int(start):int(start) + int(count)])[:12000]
+        return '\n'.join(rows[int(start):int(start) + min(int(count), 60)])[:8000]
 
     def t_effects(self, side, context, call_index, max_records=80):
         import etr
@@ -171,7 +194,10 @@ class Session:
 
     def t_candidate_asm(self, function):
         p = os.path.join(ROOT, 'cpu', 'out', 'obj', function + '.asm')
-        return open(p, errors='replace').read()[:12000] if os.path.exists(p) else 'no fcc output for %s' % function
+        if not os.path.exists(p): return 'no fcc output for %s' % function
+        code = [l for l in open(p, errors='replace').read().splitlines()
+                if not re.match(r'\s*\.(GLOBAL|IMPORT|PROGRAM|LIBRARY|SECTION|ALIGN|DEBUG|FILE|LINE)\b', l)]
+        return '\n'.join(code)[:6000]
 
     def t_find(self, pattern):
         rc, out = sh(['grep', '-rnE', pattern, 'cpu/src', '--include=*.c'])
@@ -285,6 +311,15 @@ def guidance():
         "stack addresses, E_OK=0 returns, veneers, delay slots.\n"
         "- When you are done, call submit. The driver rebuilds and checks the boot regression and the "
         "scenario; it reverts your change if it does not help.\n\n"
+        "PROTOCOL (follow it in order, one step per turn or two):\n"
+        "1. In your first reply, name the ONE thing you are chasing: the crash's suspect function if the case "
+        "has a crash, otherwise the first divergence in the first diverging task context. Say why it is first.\n"
+        "2. read_source + stock_disasm of that function. Write down where the C differs from what stock does "
+        "(a local written past its end, a value stock passes that the C drops, a wrong width, a missing call).\n"
+        "3. If the difference is a known class (bestiary), run that class's fixer (dry run, then apply). "
+        "Otherwise write_source the function so it does what stock does; compile; uninit.\n"
+        "4. submit with the class, a one-paragraph summary, and the stock instructions that prove it.\n"
+        "Do not wander: no more than ~10 turns of investigation before step 3.\n\n"
         + sec(4) + '\n' + sec(5) + '\n\n' + index + '\n\n==== FR ARCHITECTURE ====\n' + fr[:12000])
 
 # ---------------------------------------------------------------- llm
@@ -333,16 +368,43 @@ def llm(messages, turn=0):
     if tool_acc: msg['tool_calls'] = [tool_acc[k] for k in sorted(tool_acc)]
     return msg
 
+def case_text(case, s):
+    parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
+    cr = case.get('crash')
+    if cr:
+        parts.append('THE CANDIDATE CRASHED (stock does not):\n%s\n'
+                     'pc is in %s. %s The prime suspect is %s: read its C and its stock disassembly '
+                     'FIRST.' % (cr['text'], cr['pc_fn'],
+                                 'For a wild ret at the start of a function, the ret is the last instruction of the '
+                                 'function laid out before it: its saved return address was overwritten -- a local '
+                                 'buffer/record written past its end (frame-layout classes B-1, B-17, B-22).'
+                                 if cr['kind'] == 'ret' else 'A call through a null/garbage pointer (B-6 / B-18 / B-20).',
+                                 cr['culprit']))
+        if cr['culprit']:
+            parts.append('--- C of %s ---\n%s' % (cr['culprit'], s.t_read_source(cr['culprit'])[:5000]))
+            parts.append('--- stock disassembly of %s ---\n%s' % (cr['culprit'], s.t_stock_disasm(cr['culprit'], 0x140)[:5000]))
+    tasks = case['contexts']
+    if tasks:
+        parts.append('FIRST DIVERGING TASK CONTEXT: %s\n%s' % (tasks[0], context_block(case['diff'], tasks[0])[:3500]))
+        if len(tasks) > 1: parts.append('Other diverging task contexts: ' + ', '.join(tasks[1:]))
+    parts.append('IRQ contexts (irqNN) differing early are timing jitter between builds: ignore them unless no '
+                 'task context diverges. All summary lines:\n' + '\n'.join(summary_lines(case['diff'])))
+    return '\n\n'.join(parts)
+
 def agent(case, prior, turns):
     s = Session(case)
     live('\n\n#################### CASE: scenario step %d (%s) ####################\n' % (case['step'], case['step_text']))
     msgs = [{'role': 'system', 'content': guidance()},
-            {'role': 'user', 'content':
-             'CASE: scenario step %d failed (%s).\nDiverging contexts (stock vs candidate):\n%s\n\nFirst divergence detail of each task context:\n%s%s'
-             % (case['step'], case['step_text'], '\n'.join(summary_lines(case['diff'])),
-                '\n'.join(context_block(case['diff'], c)[:3000] for c in case['contexts']),
-                ('\n\nEARLIER ATTEMPTS (rejected):\n' + prior) if prior else '')}]
+            {'role': 'user', 'content': case_text(case, s) +
+             ('\n\nEARLIER ATTEMPTS (rejected):\n' + prior if prior else '') +
+             '\n\nYou have %d turns. Follow the PROTOCOL.' % turns}]
     for turn in range(turns):
+        left = turns - turn
+        if left == 8:
+            msgs.append({'role': 'user', 'content': '8 turns left. Stop investigating: make your best-supported fix '
+                         '(run_fixer apply or write_source), compile it, and call submit with the stock evidence.'})
+        elif left == 2 and not s.submitted:
+            msgs.append({'role': 'user', 'content': 'Last turns: call submit now.'})
         try:
             m = llm(msgs, turn)
         except Exception as e:
@@ -392,6 +454,7 @@ def main():
         case = case_for_step(steps, k)
         case.update(step=k, step_text=steps[k] if k < len(steps) else '?')
         case['contexts'] = [l.split(':')[0] for l in summary_lines(case['diff']) if l.startswith('t')][:4]
+        case['crash'] = crash_of(sc['out']) or crash_of(case['run']['out'])
         before_sig = '\n'.join(summary_lines(case['diff']))
         prior = ''
         for att in range(a.attempts):
