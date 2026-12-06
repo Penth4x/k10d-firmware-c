@@ -234,6 +234,17 @@ class Session:
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         ck = (tr, os.path.getmtime(tr))
         if ck in Session.SEQ: return Session.SEQ[ck]
+        # on disk too: a hot reload re-execs the harness, and decoding a trace again costs ~30s
+        import pickle, inspect
+        mp = self.case.get('cand_map') or ''
+        key = '|'.join(map(str, (tr, ck[1], os.path.getsize(tr), side, mp, os.path.getmtime(mp) if os.path.exists(mp) else 0,
+                                 Session.MARK, inspect.getsource(Session._seq))))
+        cache = os.path.join(WORK, 'seqcache', hashlib.sha1(key.encode()).hexdigest()[:20] + '.pkl')
+        if os.path.exists(cache):
+            try:
+                with open(cache, 'rb') as fh: Session.SEQ[ck], Session.RETS[ck], Session.MARKS[ck] = pickle.load(fh)
+                return Session.SEQ[ck]
+            except Exception: pass
         cand = side != 'stock'; M = maps_for(self.case.get('cand_map')); per = {}; depth = {}; skip = {}
         rets = {}; opened = {}; marks = []
         for pos, tok, r in etr.decode_from(tr, tokens=True):
@@ -256,6 +267,13 @@ class Session:
                     j = op.pop()
                     if j is not None: rets[ctx][j] = pos
         Session.SEQ[ck] = per; Session.RETS[ck] = rets; Session.MARKS[ck] = marks
+        try:
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            for old in sorted(glob.glob(os.path.join(os.path.dirname(cache), '*.pkl')), key=os.path.getmtime)[:-6]:
+                os.remove(old)                                   # keep the few newest traces' caches
+            with open(cache + '.tmp', 'wb') as fh: pickle.dump((per, rets, marks), fh, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(cache + '.tmp', cache)
+        except OSError: pass
         return per
 
     def _open_call(self, side, ctx, pos):
