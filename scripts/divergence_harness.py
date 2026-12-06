@@ -90,6 +90,7 @@ def gate():
         if rc != 0: sys.exit('stock boot did not settle (%s): %s' % (BOOT_INPUT, out[-500:]))
     et = os.path.join(WORK, 'cand_boot.etr')
     rc, out = boot_trace(CAND_BIN, et)
+    snapshot_map(et)
     badpc = '[BADPC]' in out
     settled = rc == 0
     rc, share = sh(['python3', os.path.join(HERE, 'stock_share.py'), et, '--top', '0'], timeout=3600)
@@ -986,6 +987,19 @@ class Session:
                 out.append('now: ' + l[:300])
         return '\n'.join(out)[:6000]
 
+    def t_restore_rejected(self, attempt):
+        """re-apply the edit an earlier attempt submitted and the judge rejected (saved as a patch), to build on it"""
+        patch = os.path.join(WORK, 'rejected_att%d.patch' % int(attempt))
+        if not os.path.exists(patch) or not open(patch).read().strip(): return 'no saved patch for attempt %s' % attempt
+        rc, out = sh(['git', 'apply', '--whitespace=nowarn', patch])
+        if rc != 0: return 'git apply failed: %s' % out[:600]
+        files = re.findall(r'(?m)^\+\+\+ b/(\S+)', open(patch).read())
+        self.touched |= set(files)
+        res = ['re-applied attempt %s: %s' % (attempt, ', '.join(files))]
+        for f in files:
+            if f.endswith('.c'): res.append(self.t_check_compiled(os.path.basename(f)[:-2])[:3000])
+        return '\n'.join(res)
+
     def t_set_prototype(self, name, prototype):
         """replace a function's prototype in cpu/include/funcs.h (needed when a fix adds or changes
         parameters: the definition must match its declaration). Callers are rebuilt by the build."""
@@ -1047,6 +1061,9 @@ TOOLS_SPEC = [
      'semaphores, task starts) marked <<, and whether the candidate ran each of them. The bug is usually in the '
      'waker that did not run, not in the waiting task.',
      {'context': 'string', 'stock_index': 'integer'}, ['context', 'stock_index']),
+    ('restore_rejected', 'Re-apply the edit an earlier attempt submitted (rejected by the judge) -- when the prior-attempts '
+     'text shows it was more faithful to stock than the original, start from it and fix what it broke.',
+     {'attempt': 'integer'}, ['attempt']),
     ('note', 'Record a finding you have ESTABLISHED (a fact with its evidence, or a hypothesis you ruled out). '
      'Notes are never elided and are handed to the next attempt. Note each finding as you make it.',
      {'finding': 'string'}, ['finding']),
@@ -1462,7 +1479,7 @@ def agent(state, turns):
                 else:
                     seen.setdefault(sig, turn)
                     res = getattr(s, 't_' + name)(**args)
-                    if name in ('write_source', 'run_fixer', 'set_prototype'): seen.clear()     # sources changed: reads may differ
+                    if name in ('write_source', 'run_fixer', 'set_prototype', 'restore_rejected'): seen.clear()     # sources changed: reads may differ
             except Exception as e:
                 res = 'tool error: %s' % e; sig = None
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
@@ -1541,9 +1558,24 @@ def judge(state, steps, a):
                 c2 = case_for_step(steps, k)
                 if '\n'.join(summary_lines(c2['diff'])) == state['before_sig']: verdict = 'no effect: the divergence is unchanged'
     if verdict:
+        # keep the rejected edit: a rejected fix can still be MORE faithful than what it replaced (run 10:
+        # the rewrite restored the missing reg_framework_send and 2 of 3 missing branches, then broke a boot
+        # path) -- the next attempt can restore it and build on it instead of starting over
+        patch = os.path.join(WORK, 'rejected_att%d.patch' % state['att'])
+        rc, diff = sh(['git', 'diff', '--'] + sorted(touched) + ['cpu/include'])
+        open(patch, 'w').write(diff)
+        fid = []
+        for f in sorted(x for x in touched if x.endswith('.c')):
+            fn = os.path.basename(f)[:-2]
+            r_ = subprocess.run(['python3', os.path.join(HERE, 'asmdiff.py'), fn], capture_output=True, text=True, cwd=ROOT, env=ENV)
+            fid.append('    ' + ' '.join(r_.stdout.split())[:300])
         log('  REJECTED:', verdict); revert(touched)
-        state['prior'] += '\n- attempt %d (%s: %s) rejected: %s%s' % (state['att'], s_sub['class_id'], s_sub['summary'][:300], verdict,
-                                                                    ('\n  its notes:' + notes_text(state)) if state.get('notes') else '')
+        state['prior'] += '\n- attempt %d (%s: %s) rejected: %s%s\n  its edit is saved: restore_rejected(%d) re-applies it ' \
+                          '(start from it if it was more faithful to stock than the original):\n%s\n  fidelity of its ' \
+                          'edit vs stock (asmdiff):\n%s' % (
+            state['att'], s_sub['class_id'], s_sub['summary'][:300], verdict,
+            ('\n  its notes:' + notes_text(state)) if state.get('notes') else '', state['att'],
+            '\n'.join('    ' + l for l in diff.splitlines()[:80]), '\n'.join(fid) or '    (no C file)')
         build()
         return False
     log('  ACCEPTED:', s_sub['class_id'], s_sub['summary'][:200])
