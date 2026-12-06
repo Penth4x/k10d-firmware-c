@@ -391,6 +391,23 @@ def case_text(case, s):
                  'task context diverges. All summary lines:\n' + '\n'.join(summary_lines(case['diff'])))
     return '\n\n'.join(parts)
 
+KEEP_TOOL_RESULTS = 8       # tool results sent in full; older ones are elided (the model can re-run a tool)
+TOOL_RESULT_CAP = 6000
+
+def compact(msgs):
+    """what is SENT each turn: the system prompt, the case and every model message in full, the last
+    KEEP_TOOL_RESULTS tool results in full, older tool results cut to their head. The full history stays
+    in the checkpoint and the transcript."""
+    tool_idx = [i for i, m in enumerate(msgs) if m.get('role') == 'tool']
+    old = set(tool_idx[:-KEEP_TOOL_RESULTS])
+    out = []
+    for i, m in enumerate(msgs):
+        if i in old:
+            c = m.get('content') or ''
+            m = dict(m, content=c[:400] + ('\n[... %d chars elided to save context; call the tool again if you need it]' % (len(c) - 400) if len(c) > 400 else ''))
+        out.append(m)
+    return out
+
 CKPT = None
 def save(state):
     """checkpoint after every turn / phase: the harness can be killed and resumed (--resume)"""
@@ -423,7 +440,11 @@ def agent(state, turns):
         m = None
         while m is None:
             try:
-                m = llm(msgs, turn)
+                view = compact(msgs)
+                size = sum(len(json.dumps(x)) for x in view)
+                log('  turn %d: sending %d messages, %d chars (~%dk tokens)' % (turn, len(view), size, size // 3500))
+                live('\n[context: %d messages, %d chars, ~%dk tokens]' % (len(view), size, size // 3500))
+                m = llm(view, turn)
             except Exception as e:      # the server is down / restarting: wait, do not burn a turn
                 log('llm error (%s); waiting for the model server' % e)
                 while True:
@@ -445,7 +466,7 @@ def agent(state, turns):
                 res = 'tool error: %s' % e
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
             live('\n--- tool %s %s ---\n%s\n' % (name, json.dumps(args)[:400], str(res)[:6000]))
-            msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:16000]})
+            msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:TOOL_RESULT_CAP]})
         state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['submitted'] = s.submitted
         save(state)
     json.dump(msgs, open(os.path.join(WORK, 'session_%d.json' % int(time.time())), 'w'), indent=1)
