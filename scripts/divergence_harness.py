@@ -1280,6 +1280,7 @@ def agent(state, turns):
         state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['submitted'] = s.submitted
         state['notes'] = s.notes
         save(state)
+        hot_reload()        # a turn boundary: tools done, checkpoint saved, no model call in flight
     if not state.get('submitted') and not state.get('handoff_done'):
         # out of turns: one more turn, only to hand the findings on (the next attempt starts from them)
         msgs.append({'role': 'user', 'content': 'Out of turns. Call note (one or more times) with everything you '
@@ -1373,6 +1374,25 @@ def check_reasoning_budget():
         log('llama-server on :%s: reasoning budget %s' % (port, 'unlimited' if rb < 0 else rb))
         return
     log('WARNING: no local llama-server on :%s found; cannot check its reasoning budget' % port)
+
+SELF = os.path.abspath(__file__)
+SELF_MTIME = os.path.getmtime(SELF)
+
+def hot_reload():
+    """the harness script changed on disk (tool / guidance improvements): re-exec it with --resume at a turn
+    boundary, so improvements land without killing a live session mid-turn (restarting by hand lost the
+    model's in-flight turn twice -- once as it was about to write its fix)"""
+    try:
+        if os.path.getmtime(SELF) <= SELF_MTIME: return
+        rc = subprocess.run([sys.executable, '-c', 'import ast,sys; ast.parse(open(sys.argv[1]).read())', SELF]).returncode
+        if rc != 0:
+            log('hot reload skipped: %s does not parse' % SELF); return
+    except OSError:
+        return
+    argv = [a for a in sys.argv[1:] if a != '--resume']
+    log('harness changed on disk: re-exec with --resume at this turn boundary')
+    live('\n[harness updated -- reloading at turn boundary]\n')
+    os.execv(sys.executable, [sys.executable, SELF, '--resume'] + argv)
 
 def main():
     global CKPT
