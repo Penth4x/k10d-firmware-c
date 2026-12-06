@@ -1694,7 +1694,7 @@ def judge(state, steps, a):
     log('  ACCEPTED:', s_sub['class_id'], s_sub['summary'][:200])
     if a.commit and touched:
         msg = '%s\n\n%s\n\nStock evidence:\n%s\n\nFound by divergence_harness: scenario step %d (%s).' % (
-            s_sub['summary'].split('\n')[0][:72], s_sub['summary'], s_sub['evidence'], k, state['case']['step_text'])
+            commit_subject(s_sub, touched), s_sub['summary'], s_sub['evidence'], k, state['case']['step_text'])
         sh(['git', 'add'] + sorted(touched) + ['cpu/include']); sh(['git', 'commit', '-q', '-m', msg])
     return True
 
@@ -1766,6 +1766,16 @@ def case_memory_save(state):
     for f in glob.glob(os.path.join(WORK, 'rejected_att*.patch')):
         shutil.copy(f, os.path.join(CASE_MEM, key + '_' + os.path.basename(f)))
     log('case memory saved: %s' % p)
+
+def commit_subject(sub, touched):
+    """'<function>: <class> -- <first clause of the summary>', cut at a word boundary within 72 chars
+    (a raw 72-char cut ended run 11's subject mid-word)"""
+    fns = [os.path.basename(f)[:-2] for f in sorted(touched) if f.endswith('.c')]
+    first = re.split(r'(?<=[.;:])\s', sub.get('summary', '').strip())[0]
+    s = '%s: %s -- %s' % (', '.join(fns[:2]) or 'fix', sub.get('class_id', '?'), first)
+    if len(s) > 72:
+        s = s[:72].rsplit(' ', 1)[0].rstrip(',;:-') + '...'
+    return s
 
 def restore_case(state):
     """an attempt's edits are reverted: its tools must read the ORIGINAL candidate trace again, not its tries"""
