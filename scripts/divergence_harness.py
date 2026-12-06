@@ -940,12 +940,29 @@ class Session:
         out = ['try_fix (%.0f s): build OK; case re-run %s' % (time.time() - t0,
                'CRASHED: ' + crash['text'].splitlines()[0] if crash else 'did NOT crash')]
         out.append('was crash before: %s' % ('yes' if self.case.get('crash') else 'no'))
+        def first_div(lines):
+            ks = [int(m.group(1)) for l in lines for m in [re.search(r'(?:divergence at call|ARG divergence at call) #(\d+)', l)] if m]
+            return min(ks) if ks else None
+        worse = []; better = []
         for ctx in sorted(set(l.split(':')[0] for l in before + after)):
             b = [l for l in before if l.startswith(ctx + ':')]; a = [l for l in after if l.startswith(ctx + ':')]
             if b != a:
-                out.append('%s%s:\n   before: %s\n   after:  %s' % (ctx, ' (THE LEAD context)' if ctx == lead else '',
+                fb, fa = first_div(b), first_div(a)
+                if fa is None: verdict = 'FIXED: now identical to stock'
+                elif fb is None: verdict = 'REGRESSION: was identical, now diverges at #%d' % fa
+                elif fa < fb: verdict = 'REGRESSION: diverges EARLIER (#%d, was #%d) -- your edit broke an earlier path' % (fa, fb)
+                elif fa > fb: verdict = 'progress: diverges later (#%d, was #%d)' % (fa, fb)
+                else: verdict = 'same divergence point, details changed'
+                (worse if verdict.startswith('REGRESSION') else better if verdict.startswith(('FIXED', 'progress')) else []).append(ctx)
+                out.append('%s%s: %s\n   before: %s\n   after:  %s' % (ctx, ' (THE LEAD context)' if ctx == lead else '', verdict,
                                                              ' | '.join(x[len(ctx) + 2:] for x in b) or 'identical',
                                                              ' | '.join(x[len(ctx) + 2:] for x in a) or 'IDENTICAL'))
+        if worse:
+            out.insert(1, 'VERDICT: WORSE -- %s now diverge EARLIER than before (or newly). The edit broke a path that '
+                          'worked; the judge will reject it. Check it with check_compiled (did a branch/condition get '
+                          'lost?) and fix that before anything else.' % ', '.join(worse))
+        elif better:
+            out.insert(1, 'VERDICT: better -- %s moved later or match stock now.' % ', '.join(better))
         if len(out) == 2: out.append('no task context changed: the edit had no effect on the divergence')
         self.last_try = diff
         # from now on every tool (compare_call, call_site, align, effects, ...) reads THIS run's trace
