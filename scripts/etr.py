@@ -41,6 +41,16 @@ LEN = {0x01: 9, 0x02: 9, 0x04: 9, 0x11: 9, 0x12: 9, 0x14: 9, 0x20: 25, 0x21: 9,
        0x22: 5, 0x23: 6, 0x24: 6, 0x25: 17, 0x26: 10, 0x30: 5, 0x31: 9, 0x32: 3}
 
 
+_DATA = {}
+def _data(path):
+    """trace bytes, cached per file + mtime (tools decode the same trace many times)"""
+    k = (path, os.path.getmtime(path))
+    if k not in _DATA:
+        while len(_DATA) >= 2: _DATA.pop(next(iter(_DATA)))     # stock + candidate, not every trace
+        _DATA[k] = open(path, 'rb').read()
+    return _DATA[k]
+
+
 def decode(path):
     """yield (ic, ctx, type, fields...) — ic = last instruction-count marker.
 
@@ -51,17 +61,29 @@ def decode(path):
     Frames: IRQ entry pushes the vector, int #n (syscall trap) pushes None (synchronous: stays in
     the calling task's stream), reti pops. A trace without 0x32 records falls back to the stack
     page (0x30), which merges tasks that share a page — legacy only."""
-    data = open(path, 'rb').read()
+    for _pos, _tok, r in decode_from(path):
+        yield r
+
+
+def decode_from(path, token=None, tokens=False):
+    """decode() that can RESUME: yields (pos, token, record), pos = the record's index in the full
+    stream. With tokens=True every CALL record carries a token (else None); decode_from(path, token)
+    starts exactly at that CALL record with the decoder state it had -- tools that look at one call
+    read only from there instead of the whole trace."""
+    data = _data(path)
     assert data[:4] == b'ETR1', 'not an ETR1 trace'
-    i, n, ic = 4, len(data), 0
-    curtask, sppg, have_task, frames = None, 0, False, []
-    stkframes = []          # stack page live at each open trap/irq entry (the interrupted stack)
+    n = len(data)
+    if token:
+        i, pos, ic, task, curtask, sppg, have_task, frames, stkframes = token
+        frames, stkframes = list(frames), list(stkframes)
+    else:
+        i, pos, ic, task = 4, 0, 0, 'boot'
+        curtask, sppg, have_task, frames, stkframes = None, 0, False, [], []
     def ctxkey():
         for f in reversed(frames):
             if f is not None: return 'irq%d' % f
         if have_task: return 't%d' % curtask
         return 'boot' if not sppg else 'sp%08x' % sppg
-    task = 'boot'
     u = struct.unpack_from
     while i < n:
         t = data[i]
@@ -70,15 +92,16 @@ def decode(path):
             break
         if t < 0x20:
             a, v = u('<II', data, i + 1)
-            yield (ic, task, t, a, v)
+            yield pos, None, (ic, task, t, a, v)
         elif t == 0x20:
             tg, rt, r4, r5, r6, r7 = u('<6I', data, i + 1)
-            yield (ic, task, t, tg, rt, r4, r5, r6, r7, tuple([sppg] + stkframes))
+            tok = (i, pos, ic, task, curtask, sppg, have_task, tuple(frames), tuple(stkframes)) if tokens else None
+            yield pos, tok, (ic, task, t, tg, rt, r4, r5, r6, r7, tuple([sppg] + stkframes))
         elif t == 0x21:
             to, r4 = u('<II', data, i + 1)
-            yield (ic, task, t, to, r4)
+            yield pos, None, (ic, task, t, to, r4)
         elif t == 0x22:
-            yield (ic, task, t, u('<I', data, i + 1)[0])
+            yield pos, None, (ic, task, t, u('<I', data, i + 1)[0])
             if frames: frames.pop()
             if stkframes: stkframes.pop()
             task = ctxkey()
@@ -86,18 +109,21 @@ def decode(path):
             frames.append(data[i + 1] if t == 0x23 else None)
             stkframes.append(sppg)
             task = ctxkey()
-            yield (ic, task, t, data[i + 1], u('<I', data, i + 2)[0])
+            yield pos, None, (ic, task, t, data[i + 1], u('<I', data, i + 2)[0])
         elif t == 0x26:      # HWST: a store made by hardware (DMA, image processor, flash) -- width, addr, value
-            yield (ic, task, t, data[i + 1]) + u('<II', data, i + 2)
+            yield pos, None, (ic, task, t, data[i + 1]) + u('<II', data, i + 2)
         elif t == 0x25:      # REGS: r8..r11 after the preceding CALL / RET (FRN_ETRACE_REGS=1)
-            yield (ic, task, t) + u('<4I', data, i + 1)
+            yield pos, None, (ic, task, t) + u('<4I', data, i + 1)
         elif t == 0x30:
-            sppg = u('<I', data, i + 1)[0]; task = ctxkey()
+            sppg = u('<I', data, i + 1)[0]; task = ctxkey(); pos -= 1
         elif t == 0x32:
-            curtask = u('<H', data, i + 1)[0]; have_task = True; task = ctxkey()
+            curtask = u('<H', data, i + 1)[0]; have_task = True; task = ctxkey(); pos -= 1
         elif t == 0x31:
-            ic = u('<Q', data, i + 1)[0]
+            ic = u('<Q', data, i + 1)[0]; pos -= 1
+        else:
+            pos -= 1
         i += L
+        pos += 1          # pos counts YIELDED records only (state records are not positions)
 
 
 class Maps:

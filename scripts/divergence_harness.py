@@ -217,7 +217,7 @@ class Session:
         rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(int(lines)), '--deref'], env=etr_env(self.case), timeout=3600)
         return context_block(d, context)[:12000] or 'context %s is identical or absent' % context
 
-    SEQ = {}        # (trace path) -> {ctx: [(fn, depth, record)]}: decoded once per trace, shared by sessions
+    SEQ = {}        # (trace path, mtime) -> {ctx: [(fn, depth, record, pos, token)]}: decoded once per trace
 
     def _seq(self, side):
         """every context's calls in the SAME numbering as `etr.py diff`: candidate calls into
@@ -228,20 +228,28 @@ class Session:
         ck = (tr, os.path.getmtime(tr))
         if ck in Session.SEQ: return Session.SEQ[ck]
         cand = side != 'stock'; M = maps_for(self.case.get('cand_map')); per = {}; depth = {}; skip = {}
-        for pos, r in enumerate(etr.decode(tr)):
+        for pos, tok, r in etr.decode_from(tr, tokens=True):
             ctx = r[1]
             if r[2] == 0x20:
                 st = skip.setdefault(ctx, [])
                 if cand and r[3] in M.traps: st.append(True); continue
                 st.append(False)
                 f, _ = M.fn(r[3], cand)
-                per.setdefault(ctx, []).append((f, depth.get(ctx, 0), r, pos))
+                per.setdefault(ctx, []).append((f, depth.get(ctx, 0), r, pos, tok))
                 depth[ctx] = depth.get(ctx, 0) + 1
             elif r[2] == 0x21:
                 st = skip.get(ctx) or [False]
                 if not st.pop(): depth[ctx] = max(0, depth.get(ctx, 0) - 1)
         Session.SEQ[ck] = per
         return per
+
+    def _from(self, side, entry=None):
+        """(pos, record) from a _seq entry's call onwards (the whole trace when entry is None): the decoder
+        resumes AT that call, so a tool about one call never reads the trace before it"""
+        import etr
+        tr = self.case['stock'] if side == 'stock' else self.case['cand']
+        for pos, _t, r in etr.decode_from(tr, entry[4] if entry else None):
+            yield pos, r
 
     def _row(self, side, j, e):
         import etr
@@ -266,7 +274,7 @@ class Session:
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         self._M = maps_for(self.case.get('cand_map'))
         out = []; on = False; prev = collections.deque(maxlen=max(0, int(before)))
-        for pos, r in enumerate(etr.decode(tr)):
+        for pos, r in self._from(side, seq[max(0, int(call_index) - max(0, int(before)))]):
             if r[1] != context: continue
             if not on and pos == pos0:
                 on = True
@@ -324,7 +332,7 @@ class Session:
         pos0 = entry[3]; pages = entry[2][9]
         in_stk = lambda a: any(p and p - 0x4000 <= a < p + 0x8000 for p in pages)
         on = False; depth = 0; out = []
-        for pos, r in enumerate(etr.decode(tr)):
+        for pos, r in self._from(side, entry):
             if r[1] != context: continue
             if not on:
                 on = pos == pos0
@@ -621,7 +629,10 @@ class Session:
         import etr, collections
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         pos0 = e[3]; recent = collections.deque(maxlen=40)
-        for pos, r in enumerate(etr.decode(tr)):
+        import bisect
+        seq = self._seq(side).get(context) or []
+        i0 = bisect.bisect_left(seq, pos0, key=lambda x: x[3])
+        for pos, r in self._from(side, seq[i0 - 1] if 0 < i0 <= len(seq) and seq[i0 - 1][3] < pos0 else None):
             if r[1] != context: continue
             if r[2] == 0x20:
                 if pos == pos0: break
@@ -701,7 +712,7 @@ class Session:
         if not 0 < k < len(s): return 'need a stock call index > 0 in %s (it has %d calls)' % (context, len(s))
         a_pos, b_pos = s[k - 1][3], s[k][3]
         between = []; state = 0
-        for pos, r in enumerate(etr.decode(self.case['stock'])):
+        for pos, r in self._from('stock', s[k - 1]):
             if state == 0:
                 if pos == a_pos: state = 1
                 continue
@@ -759,7 +770,7 @@ class Session:
         pos0 = seq[int(call_index)][3]
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         stack = []; state = 0; changed = []; pending = None; nregs = 0; cand = side != 'stock'
-        for pos, r in enumerate(etr.decode(tr)):
+        for pos, r in self._from(side, seq[int(call_index)]):
             if r[1] != context: continue
             if state == 0:
                 if pos == pos0:
@@ -821,9 +832,7 @@ class Session:
         import memreplay
         tr = self.case['stock'] if side == 'stock' else self.case['cand']
         img = STOCK_BIN if side == 'stock' else (tr + '.bin' if os.path.exists(tr + '.bin') else CAND_BIN)
-        k = (tr, os.path.getmtime(tr))
-        if k not in Session.MEMS: Session.MEMS[k] = memreplay.Mem(tr, img)
-        return Session.MEMS[k]
+        return memreplay.open_mem(tr, img)
 
     def t_compare_args(self, context, stock_index, words=12):
         """the arguments of one aligned call, FOLLOWED THROUGH POINTERS: for every r4..r7 that points into RAM

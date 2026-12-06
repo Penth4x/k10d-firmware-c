@@ -11,42 +11,76 @@ RAM the trace never wrote reads as UNKNOWN (None) -- never guessed.
   m.word(addr) / m.byte(addr)  # big-endian; None when unknown
 
 Positions are the indices of etr.decode(trace) records (divergence_harness._seq stores them per call).
-Replays forward incrementally; going backwards restarts from the beginning.
+Replay is incremental and CHECKPOINTED: every ~CKPT records the replay passes, it keeps a copy of memory
+and the decoder's resume token, so a later at(pos) -- forwards or backwards -- replays only from the
+nearest checkpoint at or before pos. open_mem() shares one Mem per trace file across callers.
 """
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import etr
 
 ROM_BASE = 0x10000000
+PAGE = 4096
+CKPT = 250000
+
 
 class Mem:
-    def __init__(self, trace, image):
-        self.trace, self.rom = trace, open(image, 'rb').read()
-        self._reset()
+    def __init__(self, trace, image=None):
+        self.trace = trace
+        self.rom = open(image, 'rb').read() if image and os.path.exists(image) else b''
+        self.ckpts = []        # [(pos, decoder token, pages copy)], ascending pos
+        self._restore(None)
 
-    def _reset(self):
-        self.mem = {}          # byte address -> value, for every byte the trace stored
-        self.pos = 0
-        self.gen = etr.decode(self.trace)
+    def _restore(self, ck):
+        if ck is None:
+            self.pages, self.pos, tok = {}, 0, None
+            self.dirty = set()
+        else:
+            self.pos, tok, pages = ck
+            self.pages = {k: (bytearray(v), bytearray(m)) for k, (v, m) in pages.items()}
+            self.dirty = set()
+        self.gen = etr.decode_from(self.trace, tok, tokens=True)
+        self.ahead = None      # a record read from gen but not yet applied (it is at self.pos)
 
     def _store(self, a, w, v):
         for k in range(w):                                    # big-endian: MSB at the lowest address
-            self.mem[(a + k) & 0xffffffff] = (v >> (8 * (w - 1 - k))) & 0xff
+            x = (a + k) & 0xffffffff
+            pg = self.pages.get(x >> 12)
+            if pg is None: pg = self.pages[x >> 12] = (bytearray(PAGE), bytearray(PAGE))
+            self.dirty.add(x >> 12)
+            pg[0][x & 0xfff] = (v >> (8 * (w - 1 - k))) & 0xff; pg[1][x & 0xfff] = 1
 
     def at(self, pos):
-        if pos < self.pos: self._reset()
+        best = None
+        for ck in self.ckpts:
+            if ck[0] <= pos: best = ck
+            else: break
+        if pos < self.pos or (best and best[0] > self.pos):
+            self._restore(best)
+        last = self.ckpts[-1][0] if self.ckpts else 0
         while self.pos < pos:
-            try: r = next(self.gen)
-            except StopIteration: break
+            if self.ahead is None:
+                try: self.ahead = next(self.gen)
+                except StopIteration: break
+            p_, tok, r = self.ahead
+            if tok and p_ >= last + CKPT and (not self.ckpts or p_ > self.ckpts[-1][0]):
+                # pages unchanged since the previous checkpoint share its copy: memory ~ what changed
+                prev = self.ckpts[-1][2] if self.ckpts else {}
+                self.ckpts.append((p_, tok, {k: (bytes(v), bytes(m)) if k in self.dirty or k not in prev else prev[k]
+                                             for k, (v, m) in self.pages.items()}))
+                self.dirty = set()
+                last = p_
             t = r[2]
             if 0x10 <= t < 0x20: self._store(r[3], t & 0xf, r[4])
             elif t == 0x26: self._store(r[4], r[3], r[5])
-            self.pos += 1
+            self.ahead = None
+            self.pos = p_ + 1
         return self
 
     def byte(self, a):
         a &= 0xffffffff
-        if a in self.mem: return self.mem[a]
+        pg = self.pages.get(a >> 12)
+        if pg is not None and pg[1][a & 0xfff]: return pg[0][a & 0xfff]
         if ROM_BASE <= a < ROM_BASE + len(self.rom): return self.rom[a - ROM_BASE]
         return None
 
@@ -56,6 +90,16 @@ class Mem:
 
     def words(self, a, n):
         return [self.word(a + 4 * k) for k in range(n)]
+
+
+_OPEN = {}
+def open_mem(trace, image=None):
+    """the shared Mem of a trace (one per file + mtime; its checkpoints serve every later caller)"""
+    k = (trace, os.path.getmtime(trace), image)
+    if k not in _OPEN:
+        for o in [o for o in _OPEN if o[0] == trace]: del _OPEN[o]
+        _OPEN[k] = Mem(trace, image)
+    return _OPEN[k]
 
 
 def is_ram(v):
@@ -69,9 +113,7 @@ def snapshots(trace, requests, nwords=8, image=None):
     want = sorted(set(requests))
     out = {}
     if not want: return out
-    m = Mem.__new__(Mem); m.trace = trace
-    m.rom = open(image, 'rb').read() if image and os.path.exists(image) else b''
-    m._reset()
+    m = open_mem(trace, image)
     for pos, addr in want:
         m.at(pos)
         ws = m.words(addr, nwords)
