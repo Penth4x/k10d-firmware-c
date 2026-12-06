@@ -1771,7 +1771,8 @@ def commit_subject(sub, touched):
     """'<function>: <class> -- <first clause of the summary>', cut at a word boundary within 72 chars
     (a raw 72-char cut ended run 11's subject mid-word)"""
     fns = [os.path.basename(f)[:-2] for f in sorted(touched) if f.endswith('.c')]
-    first = re.split(r'(?<=[.;:])\s', sub.get('summary', '').strip())[0]
+    summ = re.sub(r'\s*\([^)]*\)', '', sub.get('summary', '').strip())     # paths / addresses in parentheses
+    first = re.split(r'(?<=[.;:])\s', summ)[0]
     s = '%s: %s -- %s' % (', '.join(fns[:2]) or 'fix', sub.get('class_id', '?'), first)
     if len(s) > 72:
         s = s[:72].rsplit(' ', 1)[0].rstrip(',;:-') + '...'
