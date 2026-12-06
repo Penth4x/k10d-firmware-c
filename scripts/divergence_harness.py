@@ -532,6 +532,10 @@ class Session:
         return 'noted (%d notes)' % len(self.notes)
 
     def t_read_source(self, function):
+        if re.search(r'\.(asm|c|h)$', function):          # a file name: cpu/gen, cpu/src/*/, cpu/include
+            for g in [os.path.join(ROOT, function)] + glob.glob(os.path.join(ROOT, 'cpu', '*', function)) + \
+                     glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', function)):
+                if os.path.isfile(g): return '%s\n%s' % (os.path.relpath(g, ROOT), open(g, errors='replace').read()[:16000])
         p = src_path(function)
         if p: return open(p, errors='replace').read()[:16000]
         # not C: hand-written / harvested / generated assembly in cpu/gen (syscall trap stubs, kernel, crt0)
@@ -705,7 +709,28 @@ class Session:
         self.last_try = diff
         return '\n'.join(out)[:5000]
 
+    def t_set_prototype(self, name, prototype):
+        """replace a function's prototype in cpu/include/funcs.h (needed when a fix adds or changes
+        parameters: the definition must match its declaration). Callers are rebuilt by the build."""
+        proto = prototype.strip()
+        if not proto.endswith(';'): proto += ';'
+        if not re.search(r'\b%s\s*\(' % re.escape(name), proto): return 'the prototype must declare %s' % name
+        fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h'); t_ = open(fh, errors='replace').read()
+        rx = re.compile(r'(?m)^[^\n;]*\b%s\s*\([^;]*\);[^\n]*$' % re.escape(name))
+        hits = rx.findall(t_)
+        if len(hits) != 1: return '%d prototype lines for %s in funcs.h; expected exactly 1' % (len(hits), name)
+        open(fh, 'w').write(rx.sub(lambda m: proto, t_, count=1))
+        self.touched.add('cpu/include/funcs.h')
+        return 'funcs.h: %s  ->  %s\n%s' % (hits[0].strip(), proto, self.t_compile(name) if src_path(name) else '')
+
     def t_submit(self, class_id, summary, evidence):
+        bad = []
+        for f in sorted(x for x in self.touched if x.endswith('.c')):
+            r = self.t_compile(os.path.basename(f)[:-2])
+            if not r.startswith('compiles'): bad.append('%s: %s' % (f, r[:400]))
+        if bad:
+            return ('NOT SUBMITTED: edited files do not compile -- fix them first (a changed signature needs '
+                    'set_prototype too):\n' + '\n'.join(bad))
         self.submitted = dict(class_id=class_id, summary=summary, evidence=evidence)
         return 'submitted; the driver will rebuild and judge it'
 
@@ -753,6 +778,9 @@ TOOLS_SPEC = [
      {'name': 'string', 'apply': 'boolean'}, ['name']),
     ('write_source', 'Replace the code of ONE function file (everything after the @k10d header comment: #includes + the function). Compiles it and reports.',
      {'function': 'string', 'code': 'string'}, ['function', 'code']),
+    ('set_prototype', 'Replace a function\'s prototype in cpu/include/funcs.h -- REQUIRED when your fix adds or '
+     'changes parameters (otherwise E4147B "declaration is incompatible"). Callers are rebuilt automatically.',
+     {'name': 'string', 'prototype': 'string'}, ['name', 'prototype']),
     ('compile', 'Compile one function file with fcc and report errors.', {'function': 'string'}, ['function']),
     ('uninit', 'gcc uninitialised-read check of one function file.', {'function': 'string'}, ['function']),
     ('submit', 'Finish: the bug class (B-xx or new), what you changed, and the STOCK evidence (instructions / trace records). The driver rebuilds and judges.',
@@ -1089,7 +1117,7 @@ def agent(state, turns):
                 else:
                     seen.setdefault(sig, turn)
                     res = getattr(s, 't_' + name)(**args)
-                    if name in ('write_source', 'run_fixer'): seen.clear()     # sources changed: reads may differ
+                    if name in ('write_source', 'run_fixer', 'set_prototype'): seen.clear()     # sources changed: reads may differ
             except Exception as e:
                 res = 'tool error: %s' % e; sig = None
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))
