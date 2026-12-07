@@ -1092,5 +1092,68 @@ class TestCompareArgsStackStruct(unittest.TestCase):
         self.assertNotIn('+0x10:', out)
 
 
+class TestJudgeScreenTaskRegression(unittest.TestCase):
+    def _run_judge(self, orig_diff, after_diff, sig_before, sig_after, post_try_diff=None):
+        with tempfile.TemporaryDirectory() as work:
+            case = {
+                'step': 10,
+                'step_text': 'screen 4',
+                'diff': post_try_diff if post_try_diff is not None else orig_diff,
+            }
+            if post_try_diff is not None:
+                case['diff_orig'] = orig_diff
+            state = {
+                'att': 0,
+                'case': case,
+                'sc': {'reached': 10, 'fail_step': None, 'passed': True, 'screen': list(sig_before)},
+                'before_sig': '\n'.join(dh.summary_lines(orig_diff)),
+                'prior': '',
+                'touched': ['cpu/src/g0/foo.c'],
+                'submitted': {'class_id': 'B-1', 'summary': 'fix', 'evidence': 'ev'},
+            }
+            args = mock.MagicMock(commit=False)
+            reverted = []
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'gate', return_value=(True, {})), \
+                 mock.patch.object(dh, 'run_scenario', return_value={'reached': 10, 'passed': True, 'frames': 'f'}), \
+                 mock.patch.object(dh, 'screen_check', return_value=(sig_after[0] if sig_after else None, '', sig_after)), \
+                 mock.patch.object(dh, 'case_for_step', return_value={'diff': after_diff}), \
+                 mock.patch.object(dh, 'revert', side_effect=lambda t: reverted.append(list(t))), \
+                 mock.patch.object(dh, 'sh', return_value=(0, '')), \
+                 mock.patch.object(dh, 'log', lambda *a: None), \
+                 mock.patch('subprocess.run', return_value=mock.MagicMock(stdout='', stderr='')):
+                ok = dh.judge(state, ['s'] * 12, args)
+            return ok, state, reverted
+
+    def test_screen_improved_but_task_newly_diverges_is_rejected(self):
+        orig = 't2: stock 25000 calls, cand 25000 calls, identical\nt14: stock 13649 calls, cand 13649 calls, identical\n'
+        after = 't2: stock 25000 calls, cand 25000 calls, identical\nt14: stock 13649 calls, cand 13649 calls, first divergence at call #7946\n'
+        ok, state, reverted = self._run_judge(orig, after, (4, 19126), (4, 5000))
+        self.assertFalse(ok)
+        self.assertTrue(reverted)
+        self.assertIn('task context regression despite screen improvement', state['prior'])
+        self.assertIn('t14', state['prior'])
+
+    def test_screen_fixed_but_earlier_task_divergence_uses_diff_orig_and_rejects(self):
+        orig = 't2: stock 25000 calls, cand 25000 calls, first divergence at call #23483\n'
+        after = 't2: stock 25000 calls, cand 25000 calls, first divergence at call #10000\n'
+        # Simulate try_fix having already overwritten state['case']['diff'] with `after`
+        ok, state, reverted = self._run_judge(orig, after, (4, 19126), None, post_try_diff=after)
+        self.assertFalse(ok)
+        self.assertTrue(reverted)
+        self.assertIn('diverges EARLIER (#10000, was #23483)', state['prior'])
+
+    def test_screen_improved_with_no_task_regression_is_accepted(self):
+        orig = 't2: stock 25000 calls, cand 25000 calls, first divergence at call #23483\nt14: stock 13649 calls, cand 13649 calls, identical\n'
+        after = 't2: stock 25000 calls, cand 25000 calls, first divergence at call #24500\nt14: stock 13649 calls, cand 13649 calls, identical\n'
+        ok, state, reverted = self._run_judge(orig, after, (4, 19126), (4, 4000))
+        self.assertTrue(ok)
+        self.assertFalse(reverted)
+        ok2, _, reverted2 = self._run_judge(orig, orig, (4, 19126), None)
+        self.assertTrue(ok2)
+        self.assertFalse(reverted2)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -217,6 +217,31 @@ def context_block(diff, ctx):
         if on: out.append(l)
     return '\n'.join(out)
 
+
+def _compare_task_diffs(before_diff, after_diff):
+    """compare task-context (tNN) divergence points between two etr diff outputs.
+    Returns (worse, better, changed, rows) where rows holds (ctx, verdict, before_lines, after_lines)."""
+    before = [l for l in summary_lines(before_diff) if l.startswith('t')]
+    after = [l for l in summary_lines(after_diff) if l.startswith('t')]
+    def first_div(lines):
+        ks = [int(m.group(1)) for l in lines
+              for m in [re.search(r'(?:divergence at call|ARG divergence at call) #(\d+)', l)] if m]
+        return min(ks) if ks else None
+    worse = []; better = []; changed = False; rows = []
+    for ctx in sorted(set(l.split(':')[0] for l in before + after)):
+        b = [l for l in before if l.startswith(ctx + ':')]; a = [l for l in after if l.startswith(ctx + ':')]
+        if b != a:
+            changed = True
+            fb, fa = first_div(b), first_div(a)
+            if fa is None: verdict = 'FIXED: now identical to stock'
+            elif fb is None: verdict = 'REGRESSION: was identical, now diverges at #%d' % fa
+            elif fa < fb: verdict = 'REGRESSION: diverges EARLIER (#%d, was #%d) -- your edit broke an earlier path' % (fa, fb)
+            elif fa > fb: verdict = 'progress: diverges later (#%d, was #%d)' % (fa, fb)
+            else: verdict = 'same divergence point, details changed'
+            (worse if verdict.startswith('REGRESSION') else better if verdict.startswith(('FIXED', 'progress')) else []).append(ctx)
+            rows.append((ctx, verdict, b, a))
+    return worse, better, changed, rows
+
 # ---------------------------------------------------------------- the model's tools
 _SRC_INDEX_CACHE = {}
 
@@ -2334,33 +2359,25 @@ class Session:
         crash = crash_of(r['out'])
         # the baseline is ALWAYS the case's original run (before any edit), never the previous try: run 10 got
         # 'VERDICT: better' for going back to the unedited code, compared with its own crashing try
-        before = [l for l in summary_lines(self.case.get('diff_orig') or self.case['diff']) if l.startswith('t')]
+        orig_diff = self.case.get('diff_orig') or self.case['diff']
+        before = [l for l in summary_lines(orig_diff) if l.startswith('t')]
         after = [l for l in summary_lines(diff) if l.startswith('t')]
         lead = (self.case.get('contexts') or [None])[0]       # a screen case can have no diverging task context
         out = ['try_fix (%.0f s): build OK; case re-run %s  [compared with the ORIGINAL run, before any edit]' % (time.time() - t0,
                'CRASHED: ' + crash['text'].splitlines()[0] if crash else 'did NOT crash')]
         out.append('was crash before: %s' % ('yes' if self.case.get('crash') else 'no'))
-        def first_div(lines):
-            ks = [int(m.group(1)) for l in lines for m in [re.search(r'(?:divergence at call|ARG divergence at call) #(\d+)', l)] if m]
-            return min(ks) if ks else None
-        worse = []; better = []; changed = False
-        for ctx in sorted(set(l.split(':')[0] for l in before + after)):
-            b = [l for l in before if l.startswith(ctx + ':')]; a = [l for l in after if l.startswith(ctx + ':')]
-            if b != a:
-                changed = True
-                fb, fa = first_div(b), first_div(a)
-                if fa is None: verdict = 'FIXED: now identical to stock'
-                elif fb is None: verdict = 'REGRESSION: was identical, now diverges at #%d' % fa
-                elif fa < fb: verdict = 'REGRESSION: diverges EARLIER (#%d, was #%d) -- your edit broke an earlier path' % (fa, fb)
-                elif fa > fb: verdict = 'progress: diverges later (#%d, was #%d)' % (fa, fb)
-                else: verdict = 'same divergence point, details changed'
-                (worse if verdict.startswith('REGRESSION') else better if verdict.startswith(('FIXED', 'progress')) else []).append(ctx)
-                out.append('%s%s: %s\n   before: %s\n   after:  %s' % (ctx, ' (THE LEAD context)' if ctx == lead else '', verdict,
-                                                             ' | '.join(x[len(ctx) + 2:] for x in b) or 'identical',
-                                                             ' | '.join(x[len(ctx) + 2:] for x in a) or 'IDENTICAL'))
-            elif ctx == lead and b:
+        worse, better, changed, diff_rows = _compare_task_diffs(orig_diff, diff)
+        changed_ctxs = {ctx for ctx, _, _, _ in diff_rows}
+        for ctx, verdict, b, a in diff_rows:
+            out.append('%s%s: %s\n   before: %s\n   after:  %s' % (ctx, ' (THE LEAD context)' if ctx == lead else '', verdict,
+                                                         ' | '.join(x[len(ctx) + 2:] for x in b) or 'identical',
+                                                         ' | '.join(x[len(ctx) + 2:] for x in a) or 'IDENTICAL'))
+        if lead and lead not in changed_ctxs:
+            b = [l for l in before if l.startswith(lead + ':')]
+            a = [l for l in after if l.startswith(lead + ':')]
+            if b:
                 out.append('%s (THE LEAD context): UNCHANGED -- still diverges at the same point:\n   %s'
-                           % (ctx, ' | '.join(x[len(ctx) + 2:] for x in a)))
+                           % (lead, ' | '.join(x[len(lead) + 2:] for x in a)))
         if worse:
             out.insert(1, 'VERDICT: WORSE -- %s now diverge EARLIER than before (or newly). The edit broke a path that '
                           'worked; the judge will reject it. Check it with check_compiled (did a branch/condition get '
@@ -2385,14 +2402,14 @@ class Session:
         if scr:
             if crash and not was_crash:
                 v_kind, v_reason = 'crashed', 'CRASHED: ' + crash['text'].splitlines()[0]
+            elif worse:
+                v_kind, v_reason = 'worse', 'task context regression: ' + ', '.join(worse)
             elif now is None:
                 v_kind, v_reason = 'fixed', 'all screens match stock'
             elif now[0] < scr[0] or (now[0] == scr[0] and now[1] > scr[1]):
                 v_kind, v_reason = 'worse', sv
             elif now[0] == scr[0] and now[1] == scr[1]:
                 v_kind, v_reason = 'unchanged', sv
-            elif worse:
-                v_kind, v_reason = 'worse', 'task context regression: ' + ', '.join(worse)
             else:
                 v_kind, v_reason = 'better', sv
         else:
@@ -3202,7 +3219,15 @@ def judge(state, steps, a):
             if sc2['reached'] < sc['reached']: verdict = 'scenario got worse: reached step %d, was %d' % (sc2['reached'], sc['reached'])
             elif sig and sig2 and tuple(sig2) == tuple(sig): verdict = 'no effect: the screen differs exactly as before (screen %d, %d pixels)' % tuple(sig)
             elif sig and sig2 and sig2[0] < sig[0]: verdict = 'screens got worse: screen %d now differs, was %d' % (sig2[0], sig[0])
-            elif sig and not (sig2 and sig2[0] == sig[0] and sig2[1] > sig[1]): pass      # the screen moved on or matches now
+            elif sig and not (sig2 and sig2[0] == sig[0] and sig2[1] > sig[1]):
+                # Screen improved (or all screens match): also require no task context regressed
+                # (diverged earlier or newly) relative to the case's original diff.
+                c2 = case_for_step(steps, k)
+                orig_diff = state['case'].get('diff_orig') or state['case']['diff']
+                worse, _, _, diff_rows = _compare_task_diffs(orig_diff, c2['diff'])
+                if worse:
+                    details = '; '.join('%s (%s)' % (ctx, v) for ctx, v, _, _ in diff_rows if ctx in worse)
+                    verdict = 'task context regression despite screen improvement: %s' % details
             elif sig: verdict = 'screens got worse: screen %d differs in %d pixels, was %d' % (sig2[0], sig2[1], sig[1])
             elif sc2['reached'] == sc['reached'] and not sc2['passed']:
                 c2 = case_for_step(steps, k)
