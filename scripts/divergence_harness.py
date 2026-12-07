@@ -1857,6 +1857,32 @@ class Session:
         except Exception as e:
             return 'edited. ' + self.t_compile(fn) + ' (call check failed: %s)' % e
 
+    def t_revert_file(self, function):
+        """restore one function's C file in cpu/src back to git HEAD, drop it from touched, and clear try_fix verdict."""
+        raw = (function or '').strip()
+        if not raw:
+            return 'refused: revert_file requires a function name or cpu/src/.../*.c path'
+        if '/' in raw or raw.endswith(('.c', '.h', '.asm', '.py')):
+            cand = os.path.normpath(os.path.join(ROOT, raw)) if not os.path.isabs(raw) else os.path.normpath(raw)
+            rel_raw = os.path.relpath(cand, ROOT)
+            if not (rel_raw.startswith('cpu/src/') and rel_raw.endswith('.c') and os.path.isfile(cand)):
+                return 'refused: revert_file only reverts C files under cpu/src (got %s)' % raw
+            p = cand
+        else:
+            p = src_path(raw)
+            if not p:
+                return 'refused: no editable C file under cpu/src for %s' % raw
+        rel = os.path.relpath(os.path.realpath(p), os.path.realpath(ROOT))
+        if not (rel.startswith('cpu/src/') and rel.endswith('.c')):
+            return 'refused: revert_file only reverts C files under cpu/src (got %s)' % rel
+        rc, out = sh(['git', 'checkout', 'HEAD', '--', rel], cwd=ROOT)
+        if rc != 0:
+            return 'revert failed for %s: %s' % (rel, out.strip())
+        self.touched.discard(rel)
+        self.last_try_info = None
+        return ('reverted %s to git HEAD, removed it from touched, and cleared the prior try_fix verdict. '
+                'Call read_source(%r) to see the restored file.' % (rel, _fn_stem(raw) or raw))
+
     _RANGES = None
     _VA_RANGES = None
     def _stock_extent(self, name):
@@ -2281,6 +2307,9 @@ TOOLS_SPEC = [
      'differ) becomes `new`. The rest of the function stays as it is -- use this for a fix of a statement, a condition '
      'or an argument instead of rewriting the whole function with write_source. Compiles it and reports.',
      {'function': 'string', 'old': 'string', 'new': 'string'}, ['function', 'old', 'new']),
+    ('revert_file', 'Restore one function\'s C file under cpu/src back to git HEAD (discarding your edits to it), '
+     'remove it from touched, and clear the prior try_fix verdict.',
+     {'function': 'string'}, ['function']),
     ('set_prototype', 'Replace a function\'s prototype in cpu/include/funcs.h -- REQUIRED when your fix adds or '
      'changes parameters (otherwise E4147B "declaration is incompatible"). Callers are rebuilt automatically.',
      {'name': 'string', 'prototype': 'string'}, ['name', 'prototype']),
@@ -2800,7 +2829,7 @@ def agent(state, turns):
                 else:
                     seen.setdefault(sig, turn)
                     res = getattr(s, 't_' + name)(**args)
-                    if name in ('write_source', 'edit_source', 'run_fixer', 'set_prototype', 'restore_rejected', 'try_fix'): seen.clear()     # sources/trace changed: reads may differ
+                    if name in ('write_source', 'edit_source', 'revert_file', 'run_fixer', 'set_prototype', 'restore_rejected', 'try_fix'): seen.clear()     # sources/trace changed: reads may differ
             except Exception as e:
                 res = 'tool error: %s' % e; sig = None
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))

@@ -442,6 +442,46 @@ class TestEditFriction(unittest.TestCase):
             self.assertEqual(written, orig_hdr + 'int bar(void) { return 42; }\n')
             self.assertIn(rel, s.touched)
 
+    def test_revert_file_restores_head_clears_state_and_refuses_outside_src(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, 'cpu', 'src', 'g0'), exist_ok=True)
+            os.makedirs(os.path.join(root, 'cpu', 'include'), exist_ok=True)
+            os.makedirs(os.path.join(root, 'scripts'), exist_ok=True)
+            rel = 'cpu/src/g0/bar.c'
+            fpath = os.path.join(root, rel)
+            orig = '/* @k10d bar @ 0x10400000\n * @end */\nint bar(void) { return 1; }\n'
+            with open(fpath, 'w') as fh:
+                fh.write(orig)
+            with open(os.path.join(root, 'cpu', 'include', 'funcs.h'), 'w') as fh:
+                fh.write('int bar(void);\n')
+            with open(os.path.join(root, 'scripts', 'x.py'), 'w') as fh:
+                fh.write('pass\n')
+            import subprocess
+            subprocess.check_call(['git', 'init', '-q'], cwd=root)
+            subprocess.check_call(['git', 'config', 'user.email', 't@t'], cwd=root)
+            subprocess.check_call(['git', 'config', 'user.name', 't'], cwd=root)
+            subprocess.check_call(['git', 'add', '.'], cwd=root)
+            subprocess.check_call(['git', 'commit', '-q', '-m', 'init'], cwd=root)
+            # Dirty the file
+            with open(fpath, 'w') as fh:
+                fh.write(orig.replace('return 1', 'return 999'))
+            s = dh.Session({'stock': 's', 'cand': 'c'})
+            s.touched.add(rel)
+            s.last_try_info = {'verdict': 'WORSE', 'text': 'regressed'}
+            with mock.patch.object(dh, 'ROOT', root):
+                # Refuses non-cpu/src paths
+                self.assertIn('refused', s.t_revert_file('cpu/include/funcs.h'))
+                self.assertIn('refused', s.t_revert_file('scripts/x.py'))
+                self.assertIn('refused', s.t_revert_file('../outside.c'))
+                self.assertIn(rel, s.touched)
+                # Reverts cpu/src file by function name
+                out = s.t_revert_file('bar')
+            self.assertIn('reverted cpu/src/g0/bar.c to git HEAD', out)
+            self.assertNotIn(rel, s.touched)
+            self.assertIsNone(s.last_try_info)
+            with open(fpath) as fh:
+                self.assertEqual(fh.read(), orig)
+
     def test_note_handles_empty_finding_and_dedups(self):
         s = dh.Session({'stock': 's', 'cand': 'c'})
         self.assertIn('nothing noted', s.t_note(''))
