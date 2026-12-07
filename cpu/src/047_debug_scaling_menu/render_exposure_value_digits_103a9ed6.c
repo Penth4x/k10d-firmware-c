@@ -47,7 +47,7 @@ void render_exposure_value_digits_103a9ed6(int param_1,uint32_t param_2)
     iVar7 = iVar2 / *(int *)(iStack_3c + 0x10565458/*ROM*/);
     if (iVar7 != 0) {
       if (iVar3 == 0) {
-        uVar4 = map_mode_index_to_id_103aa1be(__frv_reg_unset(4), __frv_reg_unset(5), __frv_reg_unset(6));
+        uVar4 = map_mode_index_to_id_103aa1be(param_1,iVar7 % 10,iStack_44);
       }
       else {
         uVar4 = map_mode_index_to_id_103aa26c(param_1,iVar7 % 10,iStack_44);
@@ -64,7 +64,7 @@ void render_exposure_value_digits_103a9ed6(int param_1,uint32_t param_2)
     iVar7 = iVar2 / *(int *)(iStack_3c + 0x1056545c/*ROM*/);
     if (iVar7 != 0) {
       if (iVar3 == 0) {
-        uVar4 = map_mode_index_to_id_103aa1be(__frv_reg_unset(4), __frv_reg_unset(5), __frv_reg_unset(6));
+        uVar4 = map_mode_index_to_id_103aa1be(param_1,iVar7 % 10,iStack_44 + 1);
       }
       else {
         uVar4 = map_mode_index_to_id_103aa26c(param_1,iVar7 % 10,iStack_44 + 1);

@@ -21,7 +21,7 @@ void dispatch_mode_transition_10367f40(cls_105579a8 *mode_mgr)
   dispatch_result = dispatch_event_with_stack_param(mode_mgr, event_id, event_type, (char)setting_val);
   check_kernel_call_success_10459fea(0x3e8);
   if (dispatch_result == 1) {
-    lookup_and_copy_result((void *)__frv_reg_unset(4), (uint32_t *)__frv_reg_unset(5));
+    lookup_and_copy_result(mode_mgr, (uint32_t *)0x80015910);
     lookup_and_copy_result(mode_mgr, (uint32_t *)0x80015b24);
     lookup_and_copy_result(mode_mgr, (uint32_t *)0x80015d38);
   }

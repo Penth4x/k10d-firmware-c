@@ -44,7 +44,7 @@ LAB_104cc162:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    iVar2 = call_single_helper_104be79e(__frv_reg_unset(4),(void *)(__frv_reg_unset(5)),__frv_reg_unset(6));
+    iVar2 = call_single_helper_104be79e(*(uint *)(param_1 + 0x48),(void *)(param_1 + 0x18),(uint)*(byte *)(param_1 + 0xa0));
     if (iVar2 != 0) {
       uStack_c = 0;
       while( true ) {
@@ -64,7 +64,7 @@ LAB_104cc162:
         iVar2 = 0;
       }
       else {
-        iVar2 = call_single_helper_104be7ae();
+        iVar2 = call_single_helper_104be7ae(*(uint *)(param_1 + 0x48));
       }
       goto LAB_104cc162;
     }

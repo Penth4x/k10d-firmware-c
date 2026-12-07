@@ -5,7 +5,7 @@
  *   Forwards two untyped arguments to a single helper function and returns.
  * summary:
  *   The function takes no declared parameters but passes the contents of unaff_r8 and
- *   unaff_r9 to check_and_process_field_5c. It performs no other operations, side effects,
+ *   caller_r9 to check_and_process_field_5c. It performs no other operations, side effects,
  *   or state changes. The role of the callee is unknown, so the wrapper's specific purpose
  *   cannot be determined.
  * @end */

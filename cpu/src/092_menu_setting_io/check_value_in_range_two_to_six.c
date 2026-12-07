@@ -14,14 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_value_in_range_two_to_six(void)
+uint32_t check_value_in_range_two_to_six(uint32_t param_1)
 
 {
   uint32_t uVar1;
   uint32_t uVar2;
   
   uVar2 = 0;
-  uVar1 = call_single_helper_1040a63a((void *)(__frv_reg_unset(4)));
+  uVar1 = call_single_helper_1040a63a((void *)(param_1));
   switch(uVar1) {
   case 2:
   case 3:

@@ -32,7 +32,7 @@ dispatch_param5_status_handler(void *param_1,uint32_t param_2,int param_3,uint32
     uVar2 = 0;
   }
   else {
-    iVar1 = check_status_or_field_condition((int)param_5);
+    iVar1 = check_status_or_field_condition((int)param_5,param_2,param_4);
     if (iVar1 == 0) {
       iVar1 = call_virtual_method_on_object_104af572(param_5,param_2,param_4,param_3);
       if (iVar1 == 0) {

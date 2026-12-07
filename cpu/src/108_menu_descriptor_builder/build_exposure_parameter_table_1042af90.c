@@ -187,7 +187,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   param_2[0xf] = 10;
   extract_bitfield_from_byte_array(acStack_ac,0x14);
   *(uint8_t *)((int)piVar21 + 3) = uVar1;
-  uVar10 = forward_five_args_to_helper_1045a57a(__frv_reg_unset(4),__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7),(uint8_t)(uVar1));
+  uVar10 = forward_five_args_to_helper_1045a57a(uVar8,uVar10 & 0xff,uVar9,iVar17 & 0xff,(uint8_t)(uVar1));
   param_2[0x10] = uVar10;
   param_2[0x11] = 10;
   uVar10 = extract_bitfield_from_byte_array(acStack_ac,0x15);

@@ -12,12 +12,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool reset_and_reinit_if_flag_set(int *param_1)
+bool reset_and_reinit_if_flag_set(int *param_1, uint32_t param_2, uint32_t param_3)
 
 {
   if (param_1[1] != 0) {
     param_1[2] = 0;
-    copy_structured_record_104df5f2(param_1,(uint16_t *)__frv_reg_unset(5),(uint16_t *)__frv_reg_unset(6));
+    copy_structured_record_104df5f2(param_1,(uint16_t *)(param_2),(uint16_t *)(param_3));
   }
   return param_1[1] != 0;
 }

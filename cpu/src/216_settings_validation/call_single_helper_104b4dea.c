@@ -18,7 +18,8 @@ void call_single_helper_104b4dea(void)
 
 {
   int caller_r8;
+  int caller_r9;
   
-  call_subroutine_with_offset_5c_104b5004(caller_r8,__frv_reg_unset(5));
+  call_subroutine_with_offset_5c_104b5004(caller_r8,caller_r9);
   return;
 }

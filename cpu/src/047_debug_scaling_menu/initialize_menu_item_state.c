@@ -38,7 +38,7 @@ void initialize_menu_item_state(cls_10565468 *param_1,uint param_2)
   uVar1 = call_two_helpers_in_sequence_104f1b02(param_1->field_0x28);
   param_1->field_0x40 = (char)uVar1;
   compute_and_send_two_offsets_103aa31a(param_1);
-  toggle_virtual_state_flag_103a9a46(param_1);
+  toggle_virtual_state_flag_103a9a46(param_1,(uint)((param_2 & 3) != 0));
   dispatch_state_change_event_103a9c3e(param_1);
   dispatch_event_by_type_103a9db4(param_1,(uint)((param_2 & 8) != 0));
   dispatch_mode_state_transition_103a9b0a(param_1,(uint)((param_2 & 4) != 0));

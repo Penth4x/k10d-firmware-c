@@ -23,7 +23,7 @@ uint get_curve_point_value(int param_1,uint param_2)
   int iVar1;
   uint uVar2;
   
-  iVar1 = get_bounded_array_element((int *)(param_1 + 0xc));
+  iVar1 = get_bounded_array_element((int *)(param_1 + 0xc),param_2);
   uVar2 = 0;
   if (iVar1 != 0) {
     if (param_2 == ((int)*(short *)(param_1 + 0x28) + 100U & 0xffff)) {

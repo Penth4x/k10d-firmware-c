@@ -15,11 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_on_field_at_offset_8_1047681c(int param_1)
+uint32_t call_helper_on_field_at_offset_8_1047681c(int param_1, uint32_t param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = get_value_from_struct_field(*(uint32_t *)(param_1 + 8), __frv_reg_unset(5));
+  uVar1 = get_value_from_struct_field(*(uint32_t *)(param_1 + 8),param_2);
   return uVar1;
 }

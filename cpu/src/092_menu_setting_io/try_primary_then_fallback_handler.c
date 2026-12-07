@@ -31,7 +31,7 @@ uint32_t try_primary_then_fallback_handler(void *param_1,uint8_t *param_2,uint *
   uint8_t auStack_a [2];
   
   piVar5 = (int *)auStack_24;
-  bVar1 = reset_and_reinit_if_flag_set((int *)((int)param_1 + 0x48));
+  bVar1 = reset_and_reinit_if_flag_set((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
   if (bVar1) {
     *piVar5 = (int)auStack_c;
     piVar5[1] = (int)auStack_a;

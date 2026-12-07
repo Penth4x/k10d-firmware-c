@@ -28,7 +28,7 @@ int accumulate_loop_values(int param_1)
   do {
     iVar2 = compute_difference_of_two_values(param_1,iVar2);
     iVar3 = iVar2 + iVar3;
-    iVar2 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8));
+    iVar2 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),iVar3);
   } while (iVar2 != iVar1);
   return iVar3;
 }

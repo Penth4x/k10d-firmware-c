@@ -37,7 +37,7 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
   auStack_10[1] = 0;
   auStack_10[2] = 0;
   auStack_10[3] = 0;
-  bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48));
+  bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
   if (bVar1) {
     *piVar5 = (int)&auStack_10[0];
     piVar5[1] = (int)&auStack_10[1];
@@ -56,7 +56,7 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
     }
   }
   do {
-    bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48));
+    bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
     if (bVar1) {
       *piVar5 = (int)&auStack_10[2];
       piVar5[1] = (int)&auStack_10[3];

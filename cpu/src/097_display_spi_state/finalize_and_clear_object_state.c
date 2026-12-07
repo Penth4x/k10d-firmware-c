@@ -47,7 +47,7 @@ void finalize_and_clear_object_state(int param_1)
   uVar3 = (((vtbl_entry*)(iVar5))[13].fn)
                     ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[13].adj);
   *(uint32_t *)(iVar4 + 0x674) = uVar3;
-  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),__frv_reg_unset(5));
+  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),*(uint *)(param_1 + 0x8c));
   *(uint32_t *)(param_1 + 0x8c) = 0;
   return;
 }

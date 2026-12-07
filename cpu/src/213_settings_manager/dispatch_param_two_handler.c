@@ -27,7 +27,7 @@ uint32_t dispatch_param_two_handler(int *param_1,uint32_t param_2,uint32_t param
     break;
   case 1:
   case 2:
-    uVar1 = check_and_handle_status(param_1);
+    uVar1 = check_and_handle_status(param_1, param_3);
     break;
   case 3:
   case 4:

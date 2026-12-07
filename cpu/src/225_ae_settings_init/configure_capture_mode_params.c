@@ -47,7 +47,7 @@ configure_capture_mode_params(int param_1,uint32_t param_2,int param_3,uint32_t 
   uVar6 = *(uint32_t *)(param_5 + 8);
   *(uint32_t *)(param_1 + 0x3c) = uVar6;
   *(uint32_t *)(param_1 + 0x234) = uVar6;
-  iVar3 = invoke_object_method_and_check_flag_104bf71e(param_1, __frv_reg_unset(5));
+  iVar3 = invoke_object_method_and_check_flag_104bf71e(param_1,param_1 + 0x230);
   if (iVar3 == 0) {
     iVar3 = 0;
     goto code_r0x104bee14;
@@ -139,7 +139,7 @@ LAB_104bedc2:
   *(uint32_t *)(param_1 + 0x504) = param_6;
   *(uint32_t *)(param_1 + 0x4fc) = *(uint32_t *)(param_1 + 0x8c4);
   *(uint32_t *)(param_1 + 0x500) = *(uint32_t *)(param_1 + 0x8c8);
-  iVar3 = invoke_object_callback_and_check_flag(param_1, __frv_reg_unset(5));
+  iVar3 = invoke_object_callback_and_check_flag(param_1,param_1 + 0x4f0);
   invoke_virtual_method_on_object_104bf786((int)(param_1),(uint32_t)(pcVar5));
 LAB_104bee08:
   invoke_virtual_method_on_object_104bf7ee(param_1,param_1 + 0x230);

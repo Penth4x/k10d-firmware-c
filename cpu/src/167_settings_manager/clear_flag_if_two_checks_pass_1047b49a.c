@@ -19,7 +19,7 @@ void clear_flag_if_two_checks_pass_1047b49a(int param_1)
   int iVar1;
   
   iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
-  if ((iVar1 != 0) && (iVar1 = increment_counters_on_nonzero_check(*(int *)(param_1 + 0x50)), iVar1 != 0)) {
+  if ((iVar1 != 0) && (iVar1 = increment_counters_on_nonzero_check(*(int *)(param_1 + 0x50),**(uint **)(*(int *)(param_1 + 0x70) + 0xc)), iVar1 != 0)) {
     *(uint32_t *)(param_1 + 0x34) = 0;
   }
   return;

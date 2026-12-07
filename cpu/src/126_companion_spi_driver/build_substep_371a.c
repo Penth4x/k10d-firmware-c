@@ -22,7 +22,7 @@ uint32_t build_substep_371a(void *param_1)
   iVar1 = sd_cmd55_app_cmd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0));
   uVar3 = 0;
   if (iVar1 != 0) {
-    puVar2 = (uint32_t *)module_method_beac_stub(__frv_reg_unset(4));
+    puVar2 = (uint32_t *)module_method_beac_stub((int)param_1 + 0x175);
     iVar1 = sd_acmd51_read_scr(param_1,puVar2);
     if (iVar1 != 0) {
       uVar3 = 1;

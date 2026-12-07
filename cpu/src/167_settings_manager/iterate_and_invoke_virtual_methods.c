@@ -26,7 +26,7 @@ void iterate_and_invoke_virtual_methods(int param_1)
   uVar3 = *(short *)(param_1 + 0x28) + 100;
   if (uVar3 <= (ushort)(*(short *)(param_1 + 0x2a) + 100U)) {
     do {
-      piVar1 = (int *)get_bounded_array_element((int *)(param_1 + 0xc));
+      piVar1 = (int *)get_bounded_array_element((int *)(param_1 + 0xc),uVar3);
       if ((piVar1 != (int *)0x0) &&
          (iVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),
          iVar2 == 0)) {

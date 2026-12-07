@@ -16,7 +16,9 @@
 void call_two_unnamed_helpers_103949f6(void)
 
 {
-  get_or_create_sram_object_1040a240();
-  check_value_in_range_two_to_six();
+  uint uVar1;
+
+  uVar1 = get_or_create_sram_object_1040a240();
+  check_value_in_range_two_to_six(uVar1);
   return;
 }

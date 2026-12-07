@@ -34,61 +34,61 @@ uint32_t apply_setting_dependent_actions(int param_1,void *param_2)
       if ((*(int *)(iVar3 + 0x105b8de4/*ROM*/) != -1) &&
          (iVar1 = setting_get((int)param_2,*(int *)(iVar3 + 0x105b8de4/*ROM*/)), iVar1 != 0)) {
         if (*(int *)(iVar3 + 0x105b8de8/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8de8));
         }
         if (*(int *)(iVar3 + 0x105b8dec/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8dec));
         }
         if (*(int *)(iVar3 + 0x105b8df0/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8df0));
         }
         if (*(int *)(iVar3 + 0x105b8df4/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8df4));
         }
       }
       if ((*(int *)(iVar3 + 0x105b8df8/*ROM*/) != -1) &&
          (iVar1 = setting_get((int)param_2,*(int *)(iVar3 + 0x105b8df8/*ROM*/)), iVar1 != 0)) {
         if (*(int *)(iVar3 + 0x105b8dfc/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8dfc));
         }
         if (*(int *)(iVar3 + 0x105b8e00/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e00));
         }
         if (*(int *)(iVar3 + 0x105b8e04/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e04));
         }
         if (*(int *)(iVar3 + 0x105b8e08/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e08));
         }
       }
       if ((*(int *)(iVar3 + 0x105b8e0c/*ROM*/) != -1) &&
          (iVar1 = setting_get((int)param_2,*(int *)(iVar3 + 0x105b8e0c/*ROM*/)), iVar1 != 0)) {
         if (*(int *)(iVar3 + 0x105b8e10/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e10));
         }
         if (*(int *)(iVar3 + 0x105b8e14/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e14));
         }
         if (*(int *)(iVar3 + 0x105b8e18/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e18));
         }
         if (*(int *)(iVar3 + 0x105b8e1c/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e1c));
         }
       }
       if ((*(int *)(iVar3 + 0x105b8e20/*ROM*/) != -1) &&
          (iVar1 = setting_get((int)param_2,*(int *)(iVar3 + 0x105b8e20/*ROM*/)), iVar1 != 0)) {
         if (*(int *)(iVar3 + 0x105b8e24/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e24));
         }
         if (*(int *)(iVar3 + 0x105b8e28/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e28));
         }
         if (*(int *)(iVar3 + 0x105b8e2c/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e2c));
         }
         if (*(int *)(iVar3 + 0x105b8e30/*ROM*/) != -1) {
-          apply_settings_and_refresh_copy(param_2);
+          apply_settings_and_refresh_copy(param_2,*(uint *)(iVar3 + 0x105b8e30));
         }
       }
       iStack_10 = iStack_10 + -1;

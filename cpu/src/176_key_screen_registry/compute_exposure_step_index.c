@@ -45,7 +45,7 @@ void compute_exposure_step_index(int param_1)
   *(uint *)(param_1 + 0x24) = uVar8;
   *(int *)(param_1 + 0x14) = iVar5;
   *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0xc) - iVar5;
-  uVar6 = classify_size_into_category(param_1, __frv_reg_unset(5));
+  uVar6 = classify_size_into_category(param_1,uVar4);
   *(uint8_t *)(param_1 + 0x1d) = uVar6;
   *(short *)(param_1 + 0x28) = (short)iVar2;
   return;

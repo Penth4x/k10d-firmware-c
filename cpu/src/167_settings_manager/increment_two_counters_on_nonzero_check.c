@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int increment_two_counters_on_nonzero_check(int param_1)
+int increment_two_counters_on_nonzero_check(int param_1, uint32_t param_2, uint32_t param_3)
 
 {
   int iVar1;
   
-  iVar1 = process_event_and_update_state_10473420(*(uint32_t *)(param_1 + 0x1c),(uint32_t *)__frv_reg_unset(5),(char *)__frv_reg_unset(6));
+  iVar1 = process_event_and_update_state_10473420(*(uint32_t *)(param_1 + 0x1c),(uint32_t *)(param_2),(char *)(param_3));
   if (iVar1 != 0) {
     *(int *)(param_1 + 0x68) = *(int *)(param_1 + 0x68) + 1;
     *(int *)(param_1 + 0x70) = *(int *)(param_1 + 0x70) + 1;

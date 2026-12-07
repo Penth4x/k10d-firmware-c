@@ -14,12 +14,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int increment_counters_on_nonzero_check(int param_1)
+int increment_counters_on_nonzero_check(int param_1, uint32_t param_2)
 
 {
   int iVar1;
   
-  iVar1 = register_event_handler_104745d0(*(uint32_t *)(param_1 + 0x20),(uint32_t *)__frv_reg_unset(5));
+  iVar1 = register_event_handler_104745d0(*(uint32_t *)(param_1 + 0x20),(uint32_t *)(param_2));
   if (iVar1 != 0) {
     *(int *)(param_1 + 100) = *(int *)(param_1 + 100) + 1;
     *(int *)(param_1 + 0x6c) = *(int *)(param_1 + 0x6c) + 1;

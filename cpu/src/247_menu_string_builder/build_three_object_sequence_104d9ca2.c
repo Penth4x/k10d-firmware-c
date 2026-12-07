@@ -23,6 +23,7 @@ uint32_t build_three_object_sequence_104d9ca2(uint32_t param_1,void *param_2,uin
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
+  cls_105bb0b8 cStack_48;
   struct {   /* stock frame layout: SP-0x68 .. SP-0x8 (0x60 bytes) */
     cls_105bb0b8 cStack_68;  /* +0x00 */
     cls_105bb0b8 cStack_48;  /* +0x20 */
@@ -33,7 +34,7 @@ uint32_t build_three_object_sequence_104d9ca2(uint32_t param_1,void *param_2,uin
   iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_68.cStack_68,(char *)0x105ba5ec/*ROM*/);
   if (iVar1 != 0) {
     cls_105bb0b8_new(&_cfg_68.cStack_48);
-    iVar1 = check_flag_and_call_helper_104de66e(param_2);
+    iVar1 = check_flag_and_call_helper_104de66e(param_2,(uint)&cStack_48);
     if (iVar1 != 0) {
       iVar1 = adjust_pointer_by_offset(param_3,1);
       call_helper_with_offset_arg_104d7d34(iVar1,&_cfg_68.cStack_48);

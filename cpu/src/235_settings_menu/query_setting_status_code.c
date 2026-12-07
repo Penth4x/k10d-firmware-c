@@ -45,7 +45,7 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
   cStack_9 = '\0';
   uVar2 = *(uint32_t *)(param_1 + 0x48);
   *puVar3 = 0;
-  iVar1 = query_object_state_and_flag(uVar2,&iStack_10,&cStack_9,iVar1 + param_4 + param_3 + param_2);
+  iVar1 = query_object_state_and_flag(uVar2,&iStack_10,&cStack_9,iVar1 + param_4 + param_3 + param_2,*puVar4);
   if (iVar1 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
     uVar2 = 0;

@@ -39,7 +39,7 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
   puVar5 = (uint32_t *)auStack_a0;
   uStack_8c = 0;
   iVar1 = invoke_virtual_slot_two_and_store_result(param_1,*param_2,*(uint32_t *)(param_1 + 0x10));
-  if (((iVar1 != 0) && (piVar2 = (int *)read_field_at_offset_c(*(int *)(param_1 + 0xc)), piVar2 != (int *)0x0)
+  if (((iVar1 != 0) && (piVar2 = (int *)read_field_at_offset_c(*(int *)(param_1 + 0xc),(uint)(ushort)param_2[1]), piVar2 != (int *)0x0)
       ) && (iVar1 = (((vtbl_entry*)(*piVar2))[3].fn)
                               ((int)((vtbl_entry*)(*piVar2))[3].adj + (int)piVar2,param_3), iVar1 != 0))
   {

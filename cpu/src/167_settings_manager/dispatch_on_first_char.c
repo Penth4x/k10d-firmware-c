@@ -11,7 +11,7 @@ void dispatch_on_first_char(uint32_t param_x0,uint32_t param_x1,uint32_t param_x
 {
   
   if (*(char *)param_x3 == '\0') {
-    call_init_then_dispatch_two_params((uint32_t)param_x0, (uint32_t)param_x1);
+    call_init_then_dispatch_two_params((uint32_t)param_x0,(uint32_t)param_x1,param_x2);
   }
   else {
     format_two_byte_pair_as_ascii((uint32_t)param_x0, (uint32_t)param_x1, (uint32_t)param_x2, (uint32_t)param_x3);

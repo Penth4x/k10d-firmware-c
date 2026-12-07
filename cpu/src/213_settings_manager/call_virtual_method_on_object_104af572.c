@@ -22,7 +22,7 @@ int call_virtual_method_on_object_104af572(int *param_1,uint32_t param_2,uint32_
   int iVar1;
   int iVar2;
   
-  iVar1 = check_status_or_field_condition((int)param_1);
+  iVar1 = check_status_or_field_condition((int)param_1,param_2,param_3);
   if (iVar1 == 0) {
     call_subroutine_on_field_16_104ea70a((void *)param_1[1]);
     iVar2 = *(int *)(*param_1 + 4);

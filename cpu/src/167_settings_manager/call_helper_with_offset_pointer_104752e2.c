@@ -18,6 +18,6 @@ uint32_t call_helper_with_offset_pointer_104752e2(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = get_bounded_array_element((int *)(param_1 + 0xc));
+  uVar1 = get_bounded_array_element((int *)(param_1 + 0xc),__frv_reg_unset(5));
   return uVar1;
 }

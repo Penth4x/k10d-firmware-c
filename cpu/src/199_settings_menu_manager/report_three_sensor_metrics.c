@@ -64,7 +64,7 @@ void report_three_sensor_metrics(int param_1,void *param_2,void *param_3,void *p
     iVar4 = iVar3;
   } while (iVar3 != 0);
   free_heap_if_flagged_1045c402(auStack_20,2);
-  iVar4 = increment_callee_result_1045c1c4(__frv_reg_unset(4));
+  iVar4 = increment_callee_result_1045c1c4((uint)puVar8);
   uVar5 = increment_callee_result_1045c1de(puVar8);
   call_single_helper_1045c0f2(puVar8);
   iVar3 = return_first_word_1045c514(puVar2);

@@ -71,7 +71,7 @@ LAB_104e8ee4:
 LAB_104e8ee8:
     puVar3 = &param_1->field_0x188;
     eventflag_clr_flg(puVar3,0x10);
-    call_two_helpers_on_object_10514cfa(param_1->field_0x2c,__frv_reg_unset(5));
+    call_two_helpers_on_object_10514cfa(param_1->field_0x2c,param_1->field_0x180);
     eventflag_wai_flg(puVar3,0x10,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar3,0x10);
     param_1->field_0x180 = 0;

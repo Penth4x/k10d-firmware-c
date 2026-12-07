@@ -26,7 +26,7 @@ uint32_t validate_and_update_pair(int param_1,ushort *param_2)
       uVar2 = call_vtable_slot_at_offset_c(*(int *)(param_1 + 8));
     }
     else {
-      uVar2 = call_with_offset_c_field_1047668a(*(int *)(param_1 + 8));
+      uVar2 = call_with_offset_c_field_1047668a(*(int *)(param_1 + 8),uVar4);
       uStack_c = uVar3;
     }
     if ((uVar3 != uStack_c) || (uVar4 != uVar2)) {

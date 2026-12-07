@@ -48,7 +48,7 @@ LAB_104cc3b4:
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
     puVar3[3] = *(uint8_t *)(param_1 + 0xa5);
-    iVar2 = call_helper_with_fixed_last_arg(__frv_reg_unset(4),0x18 + (uint32_t)param_1,(uint16_t)__frv_reg_unset(6),(uint8_t)__frv_reg_unset(7),__frv_reg_unset(0));
+    iVar2 = call_helper_with_fixed_last_arg(*(uint32_t *)(param_1 + 0x48),0x18 + (uint32_t)param_1,(uint16_t)uVar1,*(uint8_t *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
     if (iVar2 != 0) {
       uStack_c = 0;
       while( true ) {
@@ -65,11 +65,11 @@ LAB_104cc3b4:
       }
       bVar4 = (uStack_c & 0x8000000) != 0;
       if (*(int *)(param_1 + 0x40) == 0) {
-        call_single_helper_104bea4e();
+        call_single_helper_104bea4e(*(uint *)(param_1 + 0x48));
         iVar2 = 0;
       }
       else {
-        iVar2 = call_single_helper_104bea4e();
+        iVar2 = call_single_helper_104bea4e(*(uint *)(param_1 + 0x48));
       }
       goto LAB_104cc3b4;
     }

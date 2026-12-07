@@ -112,6 +112,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
   byte abStack_8c [4];
   byte abStack_88 [4];
   byte abStack_84 [16];
+  uint8_t auStack_18 [16];
   
   puVar18 = auStack_140;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
@@ -625,7 +626,7 @@ LAB_104980cc:
     write_two_bytes_to_offset_0xc_10463836(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,7);
     write_two_bytes_to_offset_14_10463844(_cfg_74.auStack_18,uVar14 & 0xffff);
-    iVar7 = call_helper_with_zeroed_flag((int *)(param_1->field_0x8));
+    iVar7 = call_helper_with_zeroed_flag((int *)(param_1->field_0x8),(uint)auStack_18);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;

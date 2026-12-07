@@ -41,7 +41,7 @@ uint32_t process_two_config_entries_104dc4e4(uint32_t param_1,void *param_2,uint
       uVar2 = return_r4_passthrough_104d7940(compute_struct_offset_104d6852(param_3,1));
       iVar1 = call_helper_and_store_result_104d70ba((int *)(uVar2),(int)(uStack_c));
       if (iVar1 != 0) {
-        uVar2 = return_r4_passthrough_104d7940(__frv_reg_unset(4));
+        uVar2 = return_r4_passthrough_104d7940(uVar2);
         (*(code *)0x104d7112/*ROM*/)(uVar2,1);
         cls_105bb0b8_new(&_cfg_4c.cStack_2c);
         iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105bacdc/*ROM*/);

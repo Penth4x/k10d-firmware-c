@@ -5,7 +5,7 @@
  *   Calls a single helper function with two unaffined register arguments.
  * summary:
  *   This function is a thin wrapper that invokes call_helper_and_store_result_104b50a4,
- *   passing the values in unaff_r8 and unaff_r9. It performs no other operations and
+ *   passing the values in unaff_r8 and caller_r9. It performs no other operations and
  *   returns immediately. The specific role of the callee is unknown.
  * @end */
 #include "frv_intrinsics.h"

@@ -25,6 +25,7 @@ uint32_t process_three_stage_operation(uint32_t param_1,void *param_2,uint32_t p
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
+  cls_105bb0b8 cStack_4c;
   struct {   /* stock frame layout: SP-0x6c .. SP-0x8 (0x64 bytes) */
     cls_105bb0b8 cStack_6c;  /* +0x00 */
     cls_105bb0b8 cStack_4c;  /* +0x20 */
@@ -36,7 +37,7 @@ uint32_t process_three_stage_operation(uint32_t param_1,void *param_2,uint32_t p
   iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_6c.cStack_6c,(char *)0x105bb040/*ROM*/);
   if (iVar1 == 0) goto LAB_104ddefc;
   cls_105bb0b8_new(&_cfg_6c.cStack_4c);
-  iVar1 = check_flag_and_call_helper_104de66e(param_2);
+  iVar1 = check_flag_and_call_helper_104de66e(param_2,(uint)&cStack_4c);
   if (iVar1 == 0) {
 LAB_104dde96:
     uVar2 = add_offset_by_flag(param_3,0);

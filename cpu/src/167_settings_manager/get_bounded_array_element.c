@@ -14,13 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_bounded_array_element(int *param_1)
+uint32_t get_bounded_array_element(int *param_1, uint32_t param_2)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = subtract_100_from_param((uint32_t)(param_1),(short)__frv_reg_unset(5));
+  iVar1 = subtract_100_from_param((uint32_t)(param_1),(short)(param_2));
   if ((iVar1 < 0) || (899 < iVar1)) {
     uVar2 = 0;
   }

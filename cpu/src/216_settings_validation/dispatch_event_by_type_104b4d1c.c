@@ -72,20 +72,20 @@ uint dispatch_event_by_type_104b4d1c(int param_1,uint32_t param_2,uint32_t param
       uVar2 = call_subroutine_with_offset_5c_104b4f2c(param_1,auStack_5c);
       break;
     case 10:
-      uVar2 = call_subroutine_with_offset_5c_104b4f40(param_1,__frv_reg_unset(5));
+      uVar2 = call_subroutine_with_offset_5c_104b4f40(param_1,(uint)auStack_5c);
       break;
     case 0xb:
-      call_helper_with_offset_5c_104b4f54(param_1,(char *)(__frv_reg_unset(5)));
+      call_helper_with_offset_5c_104b4f54(param_1,auStack_5c);
       uVar2 = extraout_r4_00;
       break;
     case 0xc:
-      uVar2 = call_subroutine_with_offset_5c_104b4f66(param_1,(char *)(__frv_reg_unset(5)));
+      uVar2 = call_subroutine_with_offset_5c_104b4f66(param_1,auStack_5c);
       break;
     case 0xd:
       uVar2 = check_and_process_field_5c(param_1,auStack_5c);
       break;
     case 0xe:
-      forward_field_5c_to_helper_104b4faa(param_1,__frv_reg_unset(5));
+      forward_field_5c_to_helper_104b4faa(param_1,(uint)auStack_5c);
       uVar2 = extraout_r4_01;
       break;
     case 0xf:
@@ -93,28 +93,28 @@ uint dispatch_event_by_type_104b4d1c(int param_1,uint32_t param_2,uint32_t param
       uVar2 = extraout_r4_02;
       break;
     case 0x10:
-      call_subroutine_with_offset_5c_104b4fce(param_1,(byte *)(__frv_reg_unset(5)));
+      call_subroutine_with_offset_5c_104b4fce(param_1,auStack_5c);
       uVar2 = extraout_r4_03;
       break;
     case 0x11:
-      call_helper_with_struct_field_104b4fe0(param_1,(char *)(__frv_reg_unset(5)));
+      call_helper_with_struct_field_104b4fe0(param_1,auStack_5c);
       uVar2 = extraout_r4_04;
       break;
     case 0x12:
-      call_helper_with_offset_5c_104b4ff2(param_1,(byte *)(__frv_reg_unset(5)));
+      call_helper_with_offset_5c_104b4ff2(param_1,auStack_5c);
       uVar2 = extraout_r4_05;
       break;
     case 0x13:
-      uVar2 = call_subroutine_with_offset_5c_104b5004(param_1,__frv_reg_unset(5));
+      uVar2 = call_subroutine_with_offset_5c_104b5004(param_1,(uint)auStack_5c);
       break;
     case 0x14:
-      uVar2 = call_sub_and_store_result(param_1,__frv_reg_unset(5));
+      uVar2 = call_sub_and_store_result(param_1,(uint)auStack_5c);
       break;
     case 0x15:
       uVar2 = process_param_with_two_helpers(param_1,auStack_5c,__frv_reg_unset(6),__frv_reg_unset(7));
       break;
     case 0x16:
-      uVar2 = query_and_store_bool_result(param_1,(void *)(__frv_reg_unset(5)));
+      uVar2 = query_and_store_bool_result(param_1,auStack_5c);
       break;
     case 0x17:
       uVar2 = call_helper_and_store_result_104b50a4(param_1,auStack_5c,__frv_reg_unset(6),(void *)__frv_reg_unset(7));

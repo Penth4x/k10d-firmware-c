@@ -17,7 +17,8 @@ void call_single_helper_104b4dc4(void)
 
 {
   int caller_r8;
+  int caller_r9;
   
-  forward_field_5c_to_helper_104b4faa(caller_r8,__frv_reg_unset(5));
+  forward_field_5c_to_helper_104b4faa(caller_r8,caller_r9);
   return;
 }

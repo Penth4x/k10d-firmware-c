@@ -36,7 +36,7 @@ uint32_t retry_apply_two_value_update(void *param_1,uint8_t *param_2,uint *param
   auStack_10[1] = 0;
   auStack_10[2] = 0;
   auStack_10[3] = 0;
-  bVar1 = decrement_and_signal_counter((int *)((int)param_1 + 0x48));
+  bVar1 = decrement_and_signal_counter((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
   if (bVar1) {
     *piVar5 = (int)&auStack_10[0];
     piVar5[1] = (int)&auStack_10[1];
@@ -55,7 +55,7 @@ uint32_t retry_apply_two_value_update(void *param_1,uint8_t *param_2,uint *param
     }
   }
   do {
-    bVar1 = decrement_and_signal_counter((int *)((int)param_1 + 0x48));
+    bVar1 = decrement_and_signal_counter((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
     if (bVar1) {
       *piVar5 = (int)&auStack_10[2];
       piVar5[1] = (int)&auStack_10[3];

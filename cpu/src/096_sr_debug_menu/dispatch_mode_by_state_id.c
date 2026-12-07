@@ -50,7 +50,7 @@ void dispatch_mode_by_state_id(int param_1)
       invoke_virtual_slot_one_1040de5a(param_1);
       return;
     }
-    build_and_register_menu_items(__frv_reg_unset(4),__frv_reg_unset(5),__frv_reg_unset(6),(void *)__frv_reg_unset(7));
+    build_and_register_menu_items(param_1,__frv_reg_unset(5),__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     iVar1 = 0x2d4;
   }
   check_heap_alloc_success((int *)(param_1 + 0x40),*(int *)(iVar1 + param_1));

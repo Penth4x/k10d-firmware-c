@@ -41,7 +41,7 @@ cls_10562d94 * init_object_and_schedule_delay(cls_10562d94 *param_1)
     }
   }
   else {
-    call_subroutine_with_offset_args((int)param_1,(uint16_t)__frv_reg_unset(5),(uint16_t)__frv_reg_unset(6));
+    call_subroutine_with_offset_args((int)param_1,(uint16_t)(0),(uint16_t)(0));
   }
   param_1->field_0x3d = 0;
   param_1->field_0x3e = 0;

@@ -18,7 +18,7 @@ void poll_status_and_dispatch_event_104cc18c(int param_1)
   uint uStack_c;
   
   eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-  iVar2 = forward_four_args_to_helper(__frv_reg_unset(4),0x18 + (uint32_t)param_1,__frv_reg_unset(6),(int *)(__frv_reg_unset(7)));
+  iVar2 = forward_four_args_to_helper(*(uint *)(param_1 + 0x48),0x18 + (uint32_t)param_1,(uint)*(ushort *)(param_1 + 0x9e),(int *)(*(uint *)(param_1 + 0x98)));
   if (iVar2 != 0) {
     uStack_c = 0;
     while( true ) {

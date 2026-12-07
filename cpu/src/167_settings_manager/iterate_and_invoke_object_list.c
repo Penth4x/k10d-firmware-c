@@ -25,7 +25,7 @@ void iterate_and_invoke_object_list(int param_1)
   uVar2 = *(short *)(param_1 + 0x28) + 100;
   if (uVar2 <= (ushort)(*(short *)(param_1 + 0x2a) + 100U)) {
     do {
-      piVar1 = (int *)get_bounded_array_element((int *)(param_1 + 0xc));
+      piVar1 = (int *)get_bounded_array_element((int *)(param_1 + 0xc),uVar2);
       if (piVar1 != (int *)0x0) {
         (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
       }

@@ -39,7 +39,7 @@ bool poll_sd_card_response(void *param_1)
   }
   sVar1 = 200;
   while( true ) {
-    uVar2 = return_r4_passthrough_1044b8ce(__frv_reg_unset(4));
+    uVar2 = return_r4_passthrough_1044b8ce((uint)auStack_c);
     iVar3 = p67_query_check((void *)(param_1),(byte *)(uVar2));
     if ((iVar3 != 0) && (iVar3 = test_bit_7_of_byte((byte *)((int)param_1 + 0x161)), iVar3 != 0)) break;
     write_buffer_via_virtual_io(param_1,5);

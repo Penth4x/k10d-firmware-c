@@ -35,7 +35,7 @@ uint32_t iterate_list_until_error(int param_1,uint32_t param_2,uint32_t param_3)
     if (iVar2 != 0) {
       do {
         iVar4 = process_event_with_retry_10474a2e(param_1,iVar1,param_3);
-        iVar1 = call_with_offset_c_field_1047668a(*(int *)(param_1 + 8));
+        iVar1 = call_with_offset_c_field_1047668a(*(int *)(param_1 + 8),uVar3);
         bVar5 = iVar4 == 0;
         if (iVar1 == iVar2) goto LAB_10474a1a;
       } while (bVar5);

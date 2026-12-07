@@ -36,6 +36,7 @@ uint32_t process_event_queue_entries(uint32_t param_1,int *param_2,uint32_t para
     cls_105bb0b8 cStack_2c;  /* +0x60 */
   } _cfg_8c;
   uint uStack_c;
+  cls_105bb0b8 cStack_4c;
   
   cls_105bb0b8_new(&_cfg_8c.cStack_8c);
   iVar1 = retry_operation_until_success_104de540(param_2,&_cfg_8c.cStack_8c);
@@ -48,7 +49,7 @@ uint32_t process_event_queue_entries(uint32_t param_1,int *param_2,uint32_t para
       cls_105bb0b8_new(&_cfg_8c.cStack_4c);
       iVar1 = scan_buffer_for_matching_bytes(&_cfg_8c.cStack_8c,&_cfg_8c.cStack_4c);
       if (iVar1 != 0) {
-        uVar2 = allocate_buffer_via_helper();
+        uVar2 = allocate_buffer_via_helper((uint)&cStack_4c);
         uVar3 = add_offset_to_pointer_104d65b6((uint32_t)adjust_pointer_by_flag(param_3,1));
         iVar1 = find_entry_in_fixed_table(uVar3,uVar2);
         if (iVar1 != 0) {

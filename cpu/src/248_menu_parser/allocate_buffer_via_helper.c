@@ -15,13 +15,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-int allocate_buffer_via_helper(void)
+int allocate_buffer_via_helper(uint32_t param_1)
 
 {
   void *pvVar1;
   int iVar2;
   
-  pvVar1 = (void *)copy_bytes_to_sram_buffer((int *)__frv_reg_unset(4));
+  pvVar1 = (void *)copy_bytes_to_sram_buffer((int *)(param_1));
   iVar2 = allocate_buffer_with_status(pvVar1,(uint32_t *)0x0,0x10);
   return iVar2;
 }

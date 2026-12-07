@@ -14,12 +14,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_and_init_object_field(int param_1)
+bool check_and_init_object_field(int param_1, uint32_t param_2)
 
 {
   void *pvVar1;
   
-  pvVar1 = (void *)find_matching_entry_in_table((int)(param_1)/* B-3: stock r4 = param_1 */, __frv_reg_unset(5));
+  pvVar1 = (void *)find_matching_entry_in_table((int)(param_1)/* B-3: stock r4 = param_1 */,param_2);
   if ((pvVar1 != 0) && (*(short *)((int)pvVar1 + 2) != 0)) {
     *(uint8_t *)(param_1 + 0xea48) = 1;
     *(uint16_t *)((int)pvVar1 + 4) = 0;

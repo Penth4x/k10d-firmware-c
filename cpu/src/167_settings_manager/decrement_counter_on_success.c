@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int decrement_counter_on_success(int param_1)
+int decrement_counter_on_success(int param_1, uint32_t param_2)
 
 {
   int iVar1;
   
-  iVar1 = invoke_virtual_method_slot_5(*(uint32_t *)(param_1 + 0x20),(uint32_t *)__frv_reg_unset(5));
+  iVar1 = invoke_virtual_method_slot_5(*(uint32_t *)(param_1 + 0x20),(uint32_t *)(param_2));
   if (iVar1 != 0) {
     *(int *)(param_1 + 0x6c) = *(int *)(param_1 + 0x6c) + -1;
   }

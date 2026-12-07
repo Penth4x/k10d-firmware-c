@@ -17,7 +17,8 @@ void call_single_helper_104b4e02(void)
 
 {
   int caller_r8;
+  int caller_r9;
   
-  query_and_store_bool_result(caller_r8,(void *)(__frv_reg_unset(5)));
+  query_and_store_bool_result(caller_r8,(void *)(caller_r9));
   return;
 }

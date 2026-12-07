@@ -18,7 +18,8 @@ void call_single_helper_104b4dda(void)
 
 {
   int caller_r8;
+  int caller_r9;
   
-  call_helper_with_struct_field_104b4fe0(caller_r8,(char *)(__frv_reg_unset(5)));
+  call_helper_with_struct_field_104b4fe0(caller_r8,(char *)(caller_r9));
   return;
 }

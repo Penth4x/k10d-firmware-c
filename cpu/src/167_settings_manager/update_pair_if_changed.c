@@ -26,7 +26,7 @@ uint32_t update_pair_if_changed(int param_1,ushort *param_2)
       uVar2 = call_helper_with_offset_c_10476666(*(int *)(param_1 + 8));
     }
     else {
-      uVar2 = call_subroutine_with_offset_c_1047669c(*(int *)(param_1 + 8));
+      uVar2 = call_subroutine_with_offset_c_1047669c(*(int *)(param_1 + 8),uVar4);
       uStack_c = uVar3;
     }
     if ((uVar3 != uStack_c) || (uVar4 != uVar2)) {

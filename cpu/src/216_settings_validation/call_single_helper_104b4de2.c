@@ -17,7 +17,8 @@ void call_single_helper_104b4de2(void)
 
 {
   int caller_r8;
+  int caller_r9;
   
-  call_helper_with_offset_5c_104b4ff2(caller_r8,(byte *)(__frv_reg_unset(5)));
+  call_helper_with_offset_5c_104b4ff2(caller_r8,(byte *)(caller_r9));
   return;
 }

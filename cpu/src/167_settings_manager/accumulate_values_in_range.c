@@ -20,15 +20,15 @@ int accumulate_values_in_range(int param_1)
 {
   int iVar1;
   int iVar2;
-  int iVar3;
+  uint uVar3;
   
-  iVar3 = 0;
+  uVar3 = 0;
   iVar1 = call_function_at_offset_8_104767d4(*(int *)(param_1 + 8));
   iVar2 = iVar1;
   do {
     iVar2 = call_helper_with_stack_out_param(param_1,iVar2);
-    iVar3 = iVar2 + iVar3;
-    iVar2 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8));
+    uVar3 = iVar2 + uVar3;
+    iVar2 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),uVar3);
   } while (iVar2 != iVar1);
-  return iVar3;
+  return uVar3;
 }

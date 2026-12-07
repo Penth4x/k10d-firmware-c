@@ -12,11 +12,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_single_helper_104bea4e(void)
+uint32_t call_single_helper_104bea4e(uint32_t param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = copy_three_byte_state_to_array(__frv_reg_unset(4));
+  uVar1 = copy_three_byte_state_to_array(param_1);
   return uVar1;
 }

@@ -25,20 +25,20 @@ void process_event_queue_entry_1047b4d8(int param_1)
   int iVar1;
   uint32_t uVar2;
   int iVar3;
-  short sVar4;
+  uint uVar4;
   
   iVar1 = check_flag_and_null_byte(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar3 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
-    iVar1 = decrement_counter_on_nonzero_result(*(int *)(param_1 + 0x50));
+    iVar1 = decrement_counter_on_nonzero_result(*(int *)(param_1 + 0x50),uVar4);
     if (iVar1 != 0) {
       if (*(char *)(iVar3 + 0x18) == '\0') {
-        sVar4 = *(short *)(iVar3 + 10);
-        if (sVar4 == 9999) {
-          sVar4 = 0;
+        uVar4 = *(short *)(iVar3 + 10);
+        if (uVar4 == 9999) {
+          uVar4 = 0;
         }
         uVar2 = get_or_init_sram_object_10483206();
-        call_subroutine_with_offset_field_10483248(uVar2,sVar4);
+        call_subroutine_with_offset_field_10483248(uVar2,uVar4);
       }
       else {
         *(uint8_t *)(iVar3 + 0x18) = 0;

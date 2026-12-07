@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool decrement_and_signal_counter(int *param_1)
+bool decrement_and_signal_counter(int *param_1, uint32_t param_2, uint32_t param_3)
 
 {
   int iVar1;
@@ -25,7 +25,7 @@ bool decrement_and_signal_counter(int *param_1)
       iVar1 = param_1[1];
     }
     param_1[2] = iVar1 + -1;
-    copy_structured_record_104df5f2(param_1,(uint16_t *)__frv_reg_unset(5),(uint16_t *)__frv_reg_unset(6));
+    copy_structured_record_104df5f2(param_1,(uint16_t *)(param_2),(uint16_t *)(param_3));
   }
   return param_1[1] != 0;
 }

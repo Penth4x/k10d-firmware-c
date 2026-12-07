@@ -13,11 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_single_helper_104be7ae(void)
+uint32_t call_single_helper_104be7ae(uint32_t param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = update_array_flags_via_virtual_call(__frv_reg_unset(4));
+  uVar1 = update_array_flags_via_virtual_call(param_1);
   return uVar1;
 }

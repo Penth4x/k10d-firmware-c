@@ -14,11 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_with_offset_c_10477f30(int param_1)
+uint32_t call_helper_with_offset_c_10477f30(int param_1, uint32_t param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = iterate_and_process_list_entries(*(uint32_t *)(param_1 + 0xc), __frv_reg_unset(5));
+  uVar1 = iterate_and_process_list_entries(*(uint32_t *)(param_1 + 0xc),param_2);
   return uVar1;
 }

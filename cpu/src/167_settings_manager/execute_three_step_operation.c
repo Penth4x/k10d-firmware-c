@@ -34,7 +34,7 @@ uint32_t execute_three_step_operation(int param_1,uint16_t *param_2,int *param_3
       uVar2 = 0;
     }
     else {
-      iVar3 = read_field_at_offset_c(*(int *)(param_1 + 0xc));
+      iVar3 = read_field_at_offset_c(*(int *)(param_1 + 0xc),(uint)uVar2);
       *param_3 = iVar3;
       uVar2 = 1;
       if (iVar3 == 0) {

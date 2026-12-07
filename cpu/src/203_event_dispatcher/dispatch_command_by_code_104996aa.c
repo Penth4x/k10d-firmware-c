@@ -17,10 +17,10 @@ uint32_t dispatch_command_by_code_104996aa(int param_1,ushort *param_2)
   }
   else if (uVar1 < 0x111) {
     if (uVar1 == 0x100) {
-      dispatch_by_type_field_1051ddee((uint32_t)(param_1 + 0x18),(uint *)(*(uint32_t *)(param_1 + 0x14)),(void *)__frv_reg_unset(6));
+      dispatch_by_type_field_1051ddee((uint32_t)(param_1 + 0x18),(uint *)(*(uint32_t *)(param_1 + 0x14)),param_2);
     }
     else if (uVar1 == 0x101) {
-      read_value_by_type_1051de34(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),(void *)__frv_reg_unset(6));
+      read_value_by_type_1051de34(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),param_2);
     }
     else if (uVar1 == 0x103) {
       query_status_code_and_map(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),(int)param_2);
@@ -30,14 +30,14 @@ uint32_t dispatch_command_by_code_104996aa(int param_1,ushort *param_2)
     }
   }
   else if (uVar1 == 0x117) {
-    accumulate_array_values_by_type(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),(void *)__frv_reg_unset(6));
+    accumulate_array_values_by_type(param_1 + 0x18,*(uint32_t *)(param_1 + 0x14),param_2);
   }
   else if (uVar1 < 0x118) {
     if (uVar1 == 0x111) {
       compute_offset_by_type(param_1 + 0x18,*(int *)(param_1 + 0x14),param_2,0);
     }
     else if (uVar1 == 0x112) {
-      query_mode_state_if_type_three((uint32_t)(param_1 + 0x18),(int *)(*(uint32_t *)(param_1 + 8)), (int)(__frv_reg_unset(6)));
+      query_mode_state_if_type_three((uint32_t)(param_1 + 0x18),(int *)(*(uint32_t *)(param_1 + 8)),(uint)param_2);
     }
   }
   else if (uVar1 == 0x11c) {

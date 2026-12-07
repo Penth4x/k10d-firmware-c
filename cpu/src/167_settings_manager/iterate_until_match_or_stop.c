@@ -27,6 +27,7 @@ uint32_t iterate_until_match_or_stop(int param_1,uint32_t param_2)
   int iVar4;
   uint32_t uVar5;
   int iVar6;
+  uint uVar4;
   
   iVar2 = invoke_virtual_slot_two_and_store_result(*(uint32_t *)(param_1 + 8),param_2,*(uint32_t *)(param_1 + 0x10));
   uVar5 = 1;
@@ -40,7 +41,7 @@ uint32_t iterate_until_match_or_stop(int param_1,uint32_t param_2)
         if (iVar2 == iVar3) {
           bVar1 = true;
         }
-        iVar4 = call_with_offset_c_field_1047668a(*(int *)(param_1 + 8));
+        iVar4 = call_with_offset_c_field_1047668a(*(int *)(param_1 + 8),uVar4);
         iVar6 = process_event_with_retry_10473fae(param_1,iVar2);
       } while ((!bVar1) && (iVar2 = iVar4, iVar6 != 2));
     }

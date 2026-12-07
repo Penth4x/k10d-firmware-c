@@ -19,9 +19,10 @@ void clear_flag_if_two_checks_pass_1047b68e(int param_1)
 
 {
   int iVar1;
+  uint *puVar3;
   
   iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
-  if ((iVar1 != 0) && (iVar1 = call_helper_with_offset_c_10477e9e(*(int *)(param_1 + 0x50)), iVar1 != 0)) {
+  if ((iVar1 != 0) && (iVar1 = call_helper_with_offset_c_10477e9e(*(int *)(param_1 + 0x50),*puVar3 & 0xffff,puVar3[1]), iVar1 != 0)) {
     *(uint32_t *)(param_1 + 0x34) = 0;
   }
   return;

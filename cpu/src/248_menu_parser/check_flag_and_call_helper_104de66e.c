@@ -14,13 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_flag_and_call_helper_104de66e(void *param_1)
+uint32_t check_flag_and_call_helper_104de66e(void *param_1, uint32_t param_2)
 
 {
   uint32_t uVar1;
   
   if (*(char *)((int)param_1 + 0x10) == '\0') {
-    uVar1 = scan_buffer_for_match((int *)__frv_reg_unset(4),(int *)__frv_reg_unset(5));
+    uVar1 = scan_buffer_for_match((int *)param_1,(int *)(param_2));
   }
   else {
     uVar1 = 0;

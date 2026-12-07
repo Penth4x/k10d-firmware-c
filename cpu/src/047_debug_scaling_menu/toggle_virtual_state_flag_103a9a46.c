@@ -16,14 +16,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void toggle_virtual_state_flag_103a9a46(void *param_1)
+void toggle_virtual_state_flag_103a9a46(void *param_1, uint32_t param_2)
 
 {
   int iVar1;
   int iVar2;
   uint uVar3;
   
-  iVar1 = get_setting_by_mode_flag_104f147e(*(uint32_t *)((int)param_1 + 0x28), __frv_reg_unset(5));
+  iVar1 = get_setting_by_mode_flag_104f147e(*(uint32_t *)((int)param_1 + 0x28),param_2);
   iVar2 = menu_item_register((int)param_1 + 8,0x2000002);
   uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);

@@ -24,14 +24,14 @@ int retry_operation_until_state_changes(int param_1,uint32_t param_2)
 {
   int iVar1;
   int iVar2;
-  int iVar3;
+  uint uVar3;
   
   iVar1 = call_function_at_offset_8_104767d4(*(int *)(param_1 + 8));
-  iVar3 = iVar1;
+  uVar3 = iVar1;
   do {
-    iVar2 = iterate_list_until_error(param_1,iVar3,param_2);
-    iVar3 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8));
-    if (iVar3 == iVar1) {
+    iVar2 = iterate_list_until_error(param_1,uVar3,param_2);
+    uVar3 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),uVar3);
+    if (uVar3 == iVar1) {
       return iVar2;
     }
   } while (iVar2 == 1);

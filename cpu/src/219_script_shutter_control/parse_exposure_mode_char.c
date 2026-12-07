@@ -63,7 +63,7 @@ uint parse_exposure_mode_char(uint32_t *param_1,byte *param_2,uint32_t r6_in,uin
       uVar4 = 0x11;
     }
     else {
-      uVar3 = read_state_at_offset_16(*param_1,__frv_reg_unset(5));
+      uVar3 = read_state_at_offset_16(*param_1,iVar2 - 1);
       param_1[0x20] = uVar3;
       uVar4 = 0x12;
     }

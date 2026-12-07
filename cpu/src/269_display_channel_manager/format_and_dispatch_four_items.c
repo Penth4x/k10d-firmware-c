@@ -37,7 +37,7 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
     copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint32_t *)(param_1 + 800)),1,0);
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
     puVar6 = (uint32_t *)0x0;
-    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint *)(param_1 + 0x324) / *(uint *)(param_1 + 800)),1,(void *)__frv_reg_unset(7));
+    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint *)(param_1 + 0x324) / *(uint *)(param_1 + 800)),1,(void *)(0));
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
     uVar2 = *(uint32_t *)((int)param_2 + 0x18);
     pcStack_78 = (char *)0x105d52c4/*ROM*/;

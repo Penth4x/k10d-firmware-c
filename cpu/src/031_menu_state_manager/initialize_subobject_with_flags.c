@@ -43,7 +43,7 @@ void initialize_subobject_with_flags(int parent_obj)
       (uint16_t)(*(uint16_t *)(*(int *)(parent_obj + 0x70) + 4)),
       (uint16_t)(*(uint16_t *)(*(int *)(parent_obj + 0x70) + 6)));
   *(uint8_t *)(parent_obj + 0x74) = *(uint8_t *)(*(int *)(parent_obj + 0x70) + 0x28);
-  invoke_virtual_method_on_object_1038f332((int)sub_obj, (uint32_t)(__frv_reg_unset(5)));
+  invoke_virtual_method_on_object_1038f332((int)sub_obj,(uint)*(uint8_t *)(parent_obj + 0x74));
   if (DAT_80015f14/*SDRAM*/ == '\0') {
     invoke_virtual_method_on_object_1038f2ae((int)sub_obj, 0);
   }

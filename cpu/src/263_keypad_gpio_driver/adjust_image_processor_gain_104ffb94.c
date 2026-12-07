@@ -112,7 +112,7 @@ LAB_104ffd24:
       if (*(char *)(param_1 + 0x2c) == '\0') {
         if (uVar3 * 100 < (uint)(param_3[1] * 0x46) / 100) {
           _cfg_40.uStack_c = 0x251c;
-          binary_search_lookup_table(*(uint32_t *)(param_1 + 0x34),param_3[1],uStack_6c,(uint *)__frv_reg_unset(7));
+          binary_search_lookup_table(*(uint32_t *)(param_1 + 0x34),param_3[1],uStack_6c,&_cfg_40.uStack_c);
         }
         else {
           adjust_iso_sensitivity_value(*(uint32_t *)(param_1 + 0x34),param_3[1],uVar3,&_cfg_40.uStack_c);

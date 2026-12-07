@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int call_helper_with_zeroed_flag(int *param_1)
+int call_helper_with_zeroed_flag(int *param_1, uint32_t param_2)
 
 {
   void *pvVar1;
@@ -24,7 +24,7 @@ int call_helper_with_zeroed_flag(int *param_1)
   uint8_t local_10 [4];
   
   piVar3 = (int *)local_10;
-  pvVar1 = (void *)return_r4_passthrough_10463852(__frv_reg_unset(4));
+  pvVar1 = (void *)return_r4_passthrough_10463852(param_2);
   *piVar3 = 0;
   iVar2 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x38,pvVar1,*piVar3);
   return iVar2;

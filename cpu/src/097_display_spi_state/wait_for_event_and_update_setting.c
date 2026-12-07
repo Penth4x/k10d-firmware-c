@@ -35,7 +35,7 @@ void wait_for_event_and_update_setting(int param_1)
     check_kernel_call_success_10459fea(0xa);
   }
   set_object_field_0x20(*(int *)(param_1 + 0x84),(char *)(param_1 + 0x137a));
-  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),__frv_reg_unset(5));
+  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),*(uint *)(param_1 + 0x84));
   check_kernel_call_success_10459fea(0xfa);
   *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;
   set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));

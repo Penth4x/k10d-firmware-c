@@ -25,12 +25,12 @@ uint32_t poll_flag_until_timeout(int param_1,int param_2,int *param_3)
   int iVar4;
   
   uVar3 = 0;
-  iVar2 = get_bounded_array_element((int *)(param_1 + 0xc));
+  iVar2 = get_bounded_array_element((int *)(param_1 + 0xc),param_2);
   iVar4 = 0;
   if (iVar2 != 0) {
     for (uVar1 = (int)*(short *)(param_1 + 0x28) + 100; (int)(uVar1 & 0xffff) <= param_2;
         uVar1 = (uVar1 & 0xffff) + 1) {
-      iVar2 = get_bounded_array_element((int *)(param_1 + 0xc));
+      iVar2 = get_bounded_array_element((int *)(param_1 + 0xc),uVar1);
       iVar4 = iVar4 + (uint)(iVar2 != 0);
     }
     uVar3 = 1;

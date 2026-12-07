@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int decrement_counter_on_nonzero_result(int param_1)
+int decrement_counter_on_nonzero_result(int param_1, uint32_t param_2)
 
 {
   int iVar1;
   
-  iVar1 = invoke_virtual_method_on_object_10473510(*(uint32_t *)(param_1 + 0x1c),(uint32_t *)__frv_reg_unset(5));
+  iVar1 = invoke_virtual_method_on_object_10473510(*(uint32_t *)(param_1 + 0x1c),(uint32_t *)(param_2));
   if (iVar1 != 0) {
     *(int *)(param_1 + 0x70) = *(int *)(param_1 + 0x70) + -1;
   }

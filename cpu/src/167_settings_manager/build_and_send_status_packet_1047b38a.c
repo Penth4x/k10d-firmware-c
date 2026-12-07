@@ -31,6 +31,7 @@ void build_and_send_status_packet_1047b38a(int param_1)
   char cVar2;
   int iVar3;
   uintptr_t sp;
+  uint uVar4;
   iVar1 = check_flag_and_null_byte(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar3 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
@@ -59,7 +60,7 @@ void build_and_send_status_packet_1047b38a(int param_1)
       _cfg_18.uStack_17 = cVar2 != '\x02';
       cVar2 = settings_getter(iVar1,0x3d);
       _cfg_18.uStack_10 = cVar2 == '\0';
-      iVar1 = increment_two_counters_on_nonzero_check(*(int *)(param_1 + 0x50));
+      iVar1 = increment_two_counters_on_nonzero_check(*(int *)(param_1 + 0x50),iVar3,_cfg_18.uStack_18);
       if (iVar1 == 0) {
         *(uint32_t *)(param_1 + 0x34) = 1;
       }

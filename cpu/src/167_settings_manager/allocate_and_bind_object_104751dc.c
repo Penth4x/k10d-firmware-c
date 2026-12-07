@@ -30,7 +30,7 @@ uint32_t allocate_and_bind_object_104751dc(int param_1,void *param_2,int param_3
   iVar1 = parse_three_digit_ascii_value(*(uint32_t *)(param_1 + 8),param_2,&uStack_a);
   uVar2 = 0;
   if (iVar1 != 0) {
-    iVar1 = get_bounded_array_element((int *)(param_1 + 0xc));
+    iVar1 = get_bounded_array_element((int *)(param_1 + 0xc),(uint)uStack_a);
     if (iVar1 == 0) {
       iVar1 = (uintptr_t)(construct_cls_105aa3ec(0));
       write_bytes_and_clear_flag(iVar1,param_2);

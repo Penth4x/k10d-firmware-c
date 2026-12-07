@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void apply_settings_and_refresh_copy(void *param_1)
+void apply_settings_and_refresh_copy(void *param_1, uint32_t param_2)
 
 {
-  call_two_helpers_with_param_10429b46(*(uint32_t *)((int)param_1 + 8), __frv_reg_unset(5));
+  call_two_helpers_with_param_10429b46(*(uint32_t *)((int)param_1 + 8),param_2);
   settings_refresh_working_copy(param_1);
   return;
 }

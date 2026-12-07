@@ -42,7 +42,7 @@ uint32_t process_file_path_entry(int param_1)
   if (iVar3 != 0) {
     uVar4 = allocate_queue_slot(param_1);
     *(uint *)(param_1 + 0x30) = uVar4 + 100;
-    pvVar2 = (void *)insert_node_into_array(param_1,100, __frv_reg_unset(6));
+    pvVar2 = (void *)insert_node_into_array(param_1,100,uVar4);
     iVar3 = count_string_bytes(&_cfg_68.cStack_68);
     iVar5 = iVar3 + -1;
     if (*(char *)((int)&uStack_6c + iVar3 + 3) != '\\') {

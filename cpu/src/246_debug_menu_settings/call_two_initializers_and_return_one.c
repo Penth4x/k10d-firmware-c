@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_two_initializers_and_return_one(void)
+uint32_t call_two_initializers_and_return_one(uint32_t param_1)
 
 {
-  return_r4_passthrough_104d800e(__frv_reg_unset(4));
+  return_r4_passthrough_104d800e(param_1);
   (*(code *)0x104d6dbc/*ROM*/)();
   return 1;
 }
