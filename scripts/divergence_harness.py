@@ -38,7 +38,7 @@ HW_MODES = {
     'stub': {},
 }
 _HW_MODE_KEYS = sorted({k for v in HW_MODES.values() for k in v})
-HW_MODE = os.environ.get('HARNESS_HW_MODE', 'stub')
+HW_MODE = os.environ.get('HARNESS_HW_MODE', 'full')
 if HW_MODE not in HW_MODES:
     raise ValueError('unknown HW_MODE %r (expected one of %s)' % (HW_MODE, sorted(HW_MODES)))
 
