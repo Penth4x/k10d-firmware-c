@@ -19,11 +19,20 @@ void toggle_object_state_via_virtual_call_103b0b44(void *param_1)
 
 {
   int iVar1;
+  int extraout_r4;
+  uint uVar2;
   
   iVar1 = menu_item_register((int)param_1 + 8,0x20a000b);
+  uVar2 = 0;
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   read_setting_by_mode_flag(*(int *)((int)param_1 + 0x28));
-  iVar1 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  if (extraout_r4 == 1) {
+    uVar2 = 0x20a004f;
+  }
+  else if (extraout_r4 == 0) {
+    uVar2 = 0x20a0050;
+  }
+  iVar1 = menu_item_register((int)param_1 + 8,uVar2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   return;
 }

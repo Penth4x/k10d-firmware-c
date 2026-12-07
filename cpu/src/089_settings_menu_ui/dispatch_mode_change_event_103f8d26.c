@@ -49,7 +49,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
       iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
       forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(0));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+      iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       if (param_1->field_0x23 == '\x01') {
         uVar4 = 6;
@@ -70,14 +70,14 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
       (*pcVar7)(sVar1 + iVar8,0x10,uVar2,uVar3);
       forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(1));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
-      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+      iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
     }
     else if (param_1->field_0x18 == 0x18f005d) {
       iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
       forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(0));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+      iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       if (param_1->field_0x22 == '\0') {
         cVar5 = 'F';
@@ -98,7 +98,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
       (*pcVar7)(sVar1 + iVar8,0x10,uVar2,uVar3);
       forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(1));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
-      iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+      iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
     }
   }
@@ -109,7 +109,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
         iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
         forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(0));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-        iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+        iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
         if (param_1->field_0x23 == '\x06') {
           uVar4 = 1;
@@ -130,14 +130,14 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
         (*pcVar7)(sVar1 + iVar8,0x10,uVar2,uVar3);
         forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(1));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
-        iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+        iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
       }
       else if (param_1->field_0x18 == 0x18f005d) {
         iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
         forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(0));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
-        iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+        iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
         if (param_1->field_0x22 == 'F') {
           param_1->field_0x22 = 0;
@@ -157,7 +157,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
         (*pcVar7)(sVar1 + iVar8,0x10,uVar2,uVar3);
         forward_two_args_to_helper_10493bf8((int *)(iVar8),(uint8_t)(1));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
-        iVar8 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+        iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
       }
     }

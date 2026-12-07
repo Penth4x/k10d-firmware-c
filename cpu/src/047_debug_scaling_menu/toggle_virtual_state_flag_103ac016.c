@@ -21,26 +21,42 @@ void toggle_virtual_state_flag_103ac016(int param_1,int param_2)
 {
   uint32_t uVar1;
   int iVar2;
+  uint uVar3;
   
   uVar1 = get_setting_by_mode_flag_104f147e(*(uint32_t *)(param_1 + 0x28),0);
   iVar2 = menu_item_register(param_1 + 8,0x2090004);
+  uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   if (param_2 == 0) {
     switch(uVar1) {
     case 0:
+      uVar3 = 0x209001c;
       break;
     case 1:
+      if (*(char *)(param_1 + 0x48) == '\x1c') {
+        uVar3 = 0x209001c;
+      }
+      else {
+        uVar3 = 0x209001d;
+      }
       break;
     case 2:
+      uVar3 = 0x209001e;
       break;
     case 3:
+      uVar3 = 0x209001f;
       break;
     case 4:
+      uVar3 = 0x2090020;
       break;
     case 5:
+      uVar3 = 0x2090021;
     }
   }
-  iVar2 = menu_item_register(param_1 + 8,__frv_reg_unset(5));
+  else {
+    uVar3 = 0x2090022;
+  }
+  iVar2 = menu_item_register(param_1 + 8,uVar3);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

@@ -41,12 +41,12 @@ void register_three_menu_items_103760d0(cls_10558568 *param_1,uint32_t param_2,i
   else {
     uVar2 = 1;
   }
-  iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+  iVar1 = menu_item_register((int)param_1,param_2 + 0x30200c2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),uVar2);
-  iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+  iVar1 = menu_item_register((int)param_1,param_2 + 0x30200d2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),uStack_c)
   ;
-  iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+  iVar1 = menu_item_register((int)param_1,param_2 + 0x30200e2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),uVar3);
   return;
 }

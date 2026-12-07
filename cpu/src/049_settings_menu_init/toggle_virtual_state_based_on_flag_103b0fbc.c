@@ -21,8 +21,10 @@ void toggle_virtual_state_based_on_flag_103b0fbc(void *param_1)
 {
   bool bVar1;
   int iVar2;
+  uint uVar3;
   
   iVar2 = menu_item_register((int)param_1 + 8,0x20a0014);
+  uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   iVar2 = query_object_property_byte_104f2294(*(uint32_t *)((int)param_1 + 0x28));
   if (iVar2 == 1) {
@@ -31,13 +33,18 @@ void toggle_virtual_state_based_on_flag_103b0fbc(void *param_1)
   else {
     iVar2 = get_setting_with_fallback(*(int *)((int)param_1 + 0x28));
     if (iVar2 == 0) {
+      uVar3 = 0x20a005c;
       bVar1 = false;
     }
     else if (iVar2 == 1) {
+      uVar3 = 0x20a005d;
       bVar1 = false;
     }
     else {
-      if (iVar2 == 2) goto LAB_103b103c;
+      if (iVar2 == 2) {
+        uVar3 = 0x20a005e;
+        goto LAB_103b103c;
+      }
       bVar1 = true;
     }
   }
@@ -45,7 +52,7 @@ void toggle_virtual_state_based_on_flag_103b0fbc(void *param_1)
     return;
   }
 LAB_103b103c:
-  iVar2 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  iVar2 = menu_item_register((int)param_1 + 8,uVar3);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

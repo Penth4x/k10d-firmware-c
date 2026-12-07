@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void read_setting_by_id(int param_1)
+uint32_t read_setting_by_id(int param_1)
 
 {
   uint uVar1;
@@ -32,6 +32,5 @@ void read_setting_by_id(int param_1)
       iVar2 = 0x163;
     }
   }
-  setting_get(*(int *)(param_1 + 0xc),iVar2);
-  return;
+  return setting_get(*(int *)(param_1 + 0xc),iVar2);
 }

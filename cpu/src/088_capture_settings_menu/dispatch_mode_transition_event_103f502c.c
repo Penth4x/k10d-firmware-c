@@ -42,7 +42,7 @@ uint32_t dispatch_mode_transition_event_103f502c(cls_10597c80 *param_1,int param
     param_1->field_0x22 = (char)uVar2;
   }
   if (param_2 == 0x18d00af) {
-    iVar3 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+    iVar3 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x23 + 0x18d0012);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     iVar3 = setting_get(param_1->field_0x8,0xa8);
     param_1->field_0x24 = (char)iVar3;
@@ -54,7 +54,7 @@ uint32_t dispatch_mode_transition_event_103f502c(cls_10597c80 *param_1,int param
       iVar3 = menu_item_register((int)param_1->field_0x0,0x18d005a);
       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     }
-    iVar3 = menu_item_register((int)param_1->field_0x0,__frv_reg_unset(5));
+    iVar3 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18d005d);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     iVar3 = setting_get(param_1->field_0x8,0xa7);
     param_1->field_0x24 = (char)iVar3;

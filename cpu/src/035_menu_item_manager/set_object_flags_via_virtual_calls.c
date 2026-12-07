@@ -24,7 +24,7 @@ void set_object_flags_via_virtual_calls(void *param_1,int param_2)
   int iVar1;
   
   if (param_2 == 0) {
-    iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+    iVar1 = menu_item_register((int)param_1,0x3060003);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     iVar1 = menu_item_register((int)param_1,0x3060004);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
@@ -114,7 +114,7 @@ void set_object_flags_via_virtual_calls(void *param_1,int param_2)
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   }
   else {
-    iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+    iVar1 = menu_item_register((int)param_1,0x3060003);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
     iVar1 = menu_item_register((int)param_1,0x3060004);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);

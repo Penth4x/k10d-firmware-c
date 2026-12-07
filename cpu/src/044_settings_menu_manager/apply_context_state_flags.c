@@ -25,94 +25,102 @@ void apply_context_state_flags(void *param_1)
   int iVar4;
   int iVar5;
   uint32_t uVar6;
-  int iVar7;
+  uint uVar7;
   int iVar8;
-  uint uVar9;
+  int iVar9;
   uintptr_t sp;
   uint8_t *puVar10;
   uint8_t auStack_38 [4];
   uint32_t auStack_10 [2];
   
   puVar10 = auStack_38;
-  iVar7 = (int)param_1 + 8;
-  iVar4 = menu_item_register(iVar7,0x2010006);
+  iVar8 = (int)param_1 + 8;
+  iVar4 = menu_item_register(iVar8,0x2010006);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
   cVar2 = *(char *)((int)param_1 + 0x41);
   if (cVar2 == '\x02') {
-    iVar4 = menu_item_register(iVar7,0x2010022);
+    iVar4 = menu_item_register(iVar8,0x2010022);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
   else if ((cVar2 == '\0') && (*(char *)((int)param_1 + 0x42) == '\0')) {
-    iVar4 = menu_item_register(iVar7,0x2010023);
+    iVar4 = menu_item_register(iVar8,0x2010023);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
   else if (cVar2 == '\x01') {
-    iVar4 = menu_item_register(iVar7,0x2010024);
+    iVar4 = menu_item_register(iVar8,0x2010024);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
-  iVar4 = menu_item_register(iVar7,0x2010003);
+  iVar4 = menu_item_register(iVar8,0x2010003);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
-  iVar4 = menu_item_register(iVar7,0x2010004);
+  iVar4 = menu_item_register(iVar8,0x2010004);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
   if (*(char *)((int)param_1 + 0x42) == '\0') {
-    iVar4 = menu_item_register(iVar7,0x2010003);
+    iVar4 = menu_item_register(iVar8,0x2010003);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
   else if (*(char *)((int)param_1 + 0x41) != '\0') {
-    iVar4 = menu_item_register(iVar7,0x2010004);
+    iVar4 = menu_item_register(iVar8,0x2010004);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
-  iVar4 = menu_item_register(iVar7,0x2010005);
+  iVar4 = menu_item_register(iVar8,0x2010005);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
   if (*(char *)((int)param_1 + 0x42) == '\0') {
-    iVar4 = menu_item_register(iVar7,0x201007d);
+    iVar4 = menu_item_register(iVar8,0x201007d);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
   else if (*(char *)((int)param_1 + 0x41) == '\0') {
+    uVar7 = 0;
     switch(*(char *)((int)param_1 + 0x42)) {
     case '\x01':
+      uVar7 = 0x201007e;
       break;
     case '\x05':
+      uVar7 = 0x201007f;
       break;
     case '\t':
+      uVar7 = 0x2010080;
       break;
     case '\r':
+      uVar7 = 0x2010081;
       break;
     case '\x11':
+      uVar7 = 0x2010082;
       break;
     case '\x15':
+      uVar7 = 0x2010083;
       break;
     case '\x19':
+      uVar7 = 0x2010084;
     }
-    iVar4 = menu_item_register(iVar7,__frv_reg_unset(5));
+    iVar4 = menu_item_register(iVar8,uVar7);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
-  iVar4 = menu_item_register(iVar7,0x2010001);
+  iVar4 = menu_item_register(iVar8,0x2010001);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
   if (*(char *)((int)param_1 + 0x42) == '\0') {
     iVar4 = lookup_shutter_speed_value(*(uint32_t *)((int)param_1 + 0x28),(uint)*(byte *)((int)param_1 + 0x45));
-    uVar9 = (uint)(iVar4 < 1000);
+    uVar7 = (uint)(iVar4 < 1000);
     iVar4 = lookup_shutter_speed_value(*(uint32_t *)((int)param_1 + 0x28),(uint)*(byte *)((int)param_1 + 0x44));
     bVar3 = *(byte *)((int)param_1 + 0x44);
     puVar10[3] = 1;
-    render_decimal_digits_to_object((int)param_1,(uint)bVar3,(0xb - ((iVar4 < 1000) + uVar9)) * 0x18 + 0x20 & 0xffff,
+    render_decimal_digits_to_object((int)param_1,(uint)bVar3,(0xb - ((iVar4 < 1000) + uVar7)) * 0x18 + 0x20 & 0xffff,
                  0x108,puVar10[3]);
     bVar3 = *(byte *)((int)param_1 + 0x45);
     puVar10[3] = 2;
-    render_decimal_digits_to_object((int)param_1,(uint)bVar3,(6 - uVar9) * 0x18 + 0x20 & 0xffff,0x108,puVar10[3]);
-    iVar8 = (int)param_1 + 8;
-    iVar4 = menu_item_register(iVar8,0x2010026);
+    render_decimal_digits_to_object((int)param_1,(uint)bVar3,(6 - uVar7) * 0x18 + 0x20 & 0xffff,0x108,puVar10[3]);
+    iVar9 = (int)param_1 + 8;
+    iVar4 = menu_item_register(iVar9,0x2010026);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
-    iVar4 = menu_item_register(iVar8,0x2010027);
+    iVar4 = menu_item_register(iVar9,0x2010027);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
-    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,(10 - uVar9) * 0x18 + 0x20 & 0xffff,0x108));
+    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,(10 - uVar7) * 0x18 + 0x20 & 0xffff,0x108));
     (((vtbl_entry*)(iVar5))[2].fn)(iVar4 + sVar1,uVar6);
     free_heap_block_if_flagged_1045bc54(auStack_10,2);
-    iVar4 = menu_item_register(iVar8,0x2010027);
+    iVar4 = menu_item_register(iVar9,0x2010027);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }
-  iVar4 = menu_item_register(iVar7,0x2010002);
+  iVar4 = menu_item_register(iVar8,0x2010002);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
   bVar3 = *(byte *)((int)param_1 + 0x42);
   if (bVar3 != 0) {

@@ -17,7 +17,7 @@
 
 /* SR focal-length menu list builder #1 (reads u16 FL table @0x10598388, 34 entries 8-800mm). */
 
-void sr_fl_menu_build_a(void)
+void sr_fl_menu_build_a(uint32_t param_1,uint param_2)
 
 {
   ushort uVar1;
@@ -30,7 +30,7 @@ void sr_fl_menu_build_a(void)
   int caller_r14;
   
   *(uint16_t *)(caller_r14 + -2) = *(uint16_t *)(DAT_10598388/*ROM*/ + (r0_in + -1) * 2);
-  uVar2 = menu_item_register(*caller_r8,__frv_reg_unset(5));
+  uVar2 = menu_item_register(*caller_r8,param_2);
   uVar1 = *(ushort *)(caller_r14 + -2);
   uVar4 = 3;
   if ((uVar1 < 100) && (9 < uVar1)) {

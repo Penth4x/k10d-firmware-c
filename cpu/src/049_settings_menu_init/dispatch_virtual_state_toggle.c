@@ -27,26 +27,36 @@ void dispatch_virtual_state_toggle(void *param_1)
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   switch(*(uint8_t *)((int)param_1 + 0x48)) {
   case 6:
+    uVar2 = 0x20a0027;
     break;
   default:
+    uVar2 = 0x20a0025;
     break;
   case 8:
+    uVar2 = 0x20a0025;
     break;
   case 10:
+    uVar2 = 0x20a0024;
     break;
   case 0xc:
+    uVar2 = 0x20a002a;
     break;
   case 0xe:
+    uVar2 = 0x20a0026;
     break;
   case 0x16:
+    uVar2 = 0x20a002b;
     break;
   case 0x18:
+    uVar2 = 0x20a002c;
     break;
   case 0x1c:
+    uVar2 = 0x20a0029;
     break;
   case 0x1e:
+    uVar2 = 0x20a0028;
   }
-  iVar1 = menu_item_register(iVar3,__frv_reg_unset(5));
+  iVar1 = menu_item_register(iVar3,uVar2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   uVar2 = check_object_property_43(*(int *)((int)param_1 + 0x28));
   if (uVar2 != 0) {

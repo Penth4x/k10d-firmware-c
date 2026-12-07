@@ -20,49 +20,62 @@ void dispatch_mode_specific_handler_1040508a(int param_1,int param_2,void *param
 {
   int iVar1;
   void *pvVar2;
-  int iVar3;
-  byte *pbVar4;
-  bool bVar5;
+  uint uVar3;
+  int iVar4;
+  byte *pbVar5;
+  bool bVar6;
   
-  iVar3 = 4;
+  iVar4 = 4;
   if (param_2 == 0xc) {
-    iVar3 = 0;
+    iVar4 = 0;
 LAB_104050b6:
-    bVar5 = SBORROW4(iVar3,4);
-    iVar1 = iVar3 + -4;
+    bVar6 = SBORROW4(iVar4,4);
+    iVar1 = iVar4 + -4;
+LAB_104050b8:
+    if (bVar6 == iVar1 < 0) {
+      return;
+    }
   }
   else {
     if (param_2 == 0xd) {
-      iVar3 = 1;
+      iVar4 = 1;
       goto LAB_104050b6;
     }
     if (param_2 == 0xe) {
-      iVar3 = 2;
+      iVar4 = 2;
       goto LAB_104050b6;
     }
-    if (param_2 == 0xf) {
-      iVar3 = 3;
-      goto LAB_104050ba;
+    if (param_2 != 0xf) {
+      bVar6 = false;
+      iVar1 = 0;
+      goto LAB_104050b8;
     }
-    bVar5 = false;
-    iVar1 = 0;
+    iVar4 = 3;
   }
-  if (bVar5 == iVar1 < 0) {
-    return;
-  }
-LAB_104050ba:
-  pbVar4 = (byte *)(iVar3 * 7 + -0x7ffe31ac);
-  format_string_to_buffer_10545140(pbVar4,&DAT_10598608/*ROM*/,param_3,param_4);
+  pbVar5 = (byte *)(iVar4 * 7 + -0x7ffe31ac);
+  format_string_to_buffer_10545140(pbVar5,&DAT_10598608/*ROM*/,param_3,param_4);
   pvVar2 = (void *)0x0;
-  if ((((iVar3 == 0) || (iVar3 == 1)) || (iVar3 == 2)) || (iVar3 == 3)) {
-    pvVar2 = (void *)menu_item_register(param_1,__frv_reg_unset(5));
-    bVar5 = pvVar2 == 0;
+  if (iVar4 == 0) {
+    uVar3 = 0x316002e;
+  }
+  else if (iVar4 == 1) {
+    uVar3 = 0x316002f;
+  }
+  else if (iVar4 == 2) {
+    uVar3 = 0x3160030;
   }
   else {
-    bVar5 = true;
+    if (iVar4 != 3) {
+      bVar6 = true;
+      goto LAB_10405118;
+    }
+    uVar3 = 0x3160031;
   }
-  if (!bVar5) {
-    glyph_draw(pvVar2,pbVar4);
+  pvVar2 = (void *)menu_item_register(param_1,uVar3);
+  bVar6 = pvVar2 == 0;
+LAB_10405118:
+  if (!bVar6) {
+    glyph_draw(pvVar2,pbVar5);
   }
   return;
 }

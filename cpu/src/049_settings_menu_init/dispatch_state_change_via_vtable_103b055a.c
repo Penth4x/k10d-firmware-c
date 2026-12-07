@@ -21,25 +21,32 @@ void dispatch_state_change_via_vtable_103b055a(void *param_1)
   bool bVar1;
   int iVar2;
   int iVar3;
+  uint uVar4;
   
   iVar2 = query_object_byte_property_104f19c4(*(uint32_t *)((int)param_1 + 0x28));
   iVar3 = menu_item_register((int)param_1 + 8,0x20a0003);
+  uVar4 = 0;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   if (iVar2 == 0) {
+    uVar4 = 0x20a002e;
     bVar1 = false;
   }
   else if (iVar2 == 1) {
+    uVar4 = 0x20a002f;
     bVar1 = false;
   }
   else {
-    if (iVar2 == 2) goto LAB_103b05ca;
+    if (iVar2 == 2) {
+      uVar4 = 0x20a0030;
+      goto LAB_103b05ca;
+    }
     bVar1 = true;
   }
   if (bVar1) {
     return;
   }
 LAB_103b05ca:
-  iVar2 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  iVar2 = menu_item_register((int)param_1 + 8,uVar4);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

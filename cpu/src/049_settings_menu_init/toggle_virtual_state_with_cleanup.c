@@ -19,13 +19,23 @@ void toggle_virtual_state_with_cleanup(void *param_1)
 
 {
   int iVar1;
+  uint uVar2;
   
   iVar1 = menu_item_register((int)param_1 + 8,0x20a0016);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  if (*(char *)((int)param_1 + 0x48) != '\x1c') {
-    check_object_property_value(*(uint32_t *)((int)param_1 + 0x28));
+  if (*(char *)((int)param_1 + 0x48) == '\x1c') {
+    uVar2 = 0x20a0063;
   }
-  iVar1 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  else {
+    iVar1 = check_object_property_value(*(uint32_t *)((int)param_1 + 0x28));
+    if (iVar1 == 0) {
+      uVar2 = 0x20a0063;
+    }
+    else {
+      uVar2 = 0x20a0062;
+    }
+  }
+  iVar1 = menu_item_register((int)param_1 + 8,uVar2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   return;
 }

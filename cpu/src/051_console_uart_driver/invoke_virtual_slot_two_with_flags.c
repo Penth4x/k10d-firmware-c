@@ -20,10 +20,22 @@ void invoke_virtual_slot_two_with_flags(int param_1)
 
 {
   int iVar1;
+  int r5_in;
+  uint uVar2;
   
   iVar1 = menu_item_register(param_1 + 8,0x2030002);
+  uVar2 = 0;
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(param_1 + 8,__frv_reg_unset(5));
+  if (r5_in == 4) {
+    uVar2 = 0x203001a;
+  }
+  else if (r5_in == 5) {
+    uVar2 = 0x203001b;
+  }
+  else if (r5_in == 6) {
+    uVar2 = 0x203001c;
+  }
+  iVar1 = menu_item_register(param_1 + 8,uVar2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   return;
 }

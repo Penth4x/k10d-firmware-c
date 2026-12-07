@@ -28,9 +28,9 @@ void register_six_menu_items_103f6aee(int *param_1)
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register(*param_1,0x18d00a9);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(*param_1,__frv_reg_unset(5));
+  iVar1 = menu_item_register(*param_1,*(byte *)((int)param_1 + 0x23) + 0x18d0012);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = menu_item_register(*param_1,__frv_reg_unset(5));
+  iVar1 = menu_item_register(*param_1,*(byte *)((int)param_1 + 0x22) + 0x18d005d);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   return;
 }

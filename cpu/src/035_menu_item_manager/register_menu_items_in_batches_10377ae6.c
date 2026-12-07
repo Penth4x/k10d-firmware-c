@@ -20,54 +20,67 @@ void register_menu_items_in_batches_10377ae6(cls_105586cc *param_1)
 {
   int iVar1;
   int iVar2;
+  uint uVar3;
   
   iVar2 = 0;
   if (0 < (int)param_1->field_0x5c) {
+    uVar3 = 0x300000a;
     do {
-      iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+      iVar1 = menu_item_register((int)param_1,uVar3);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       (&param_1->field_0x34)[iVar2] = 0;
       iVar2 = iVar2 + 1;
+      uVar3 = uVar3 + 1;
     } while (iVar2 < (int)param_1->field_0x5c);
   }
   iVar2 = 0;
   if (0 < (int)param_1->field_0x5c) {
+    uVar3 = 0x3000012;
     do {
-      iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+      iVar1 = menu_item_register((int)param_1,uVar3);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       iVar2 = iVar2 + 1;
+      uVar3 = uVar3 + 1;
     } while (iVar2 < (int)param_1->field_0x5c);
   }
   iVar2 = 0;
   if (0 < (int)param_1->field_0x5c) {
+    uVar3 = 0x300001e;
     do {
-      iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+      iVar1 = menu_item_register((int)param_1,uVar3);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       iVar2 = iVar2 + 1;
+      uVar3 = uVar3 + 1;
     } while (iVar2 < (int)param_1->field_0x5c);
   }
   iVar2 = 0;
   if (0 < (int)param_1->field_0x5c) {
+    uVar3 = 0x3000032;
     do {
-      iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+      iVar1 = menu_item_register((int)param_1,uVar3);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       iVar2 = iVar2 + 1;
+      uVar3 = uVar3 + 1;
     } while (iVar2 < (int)param_1->field_0x5c);
   }
   iVar2 = 0;
   if (0 < (int)param_1->field_0x5c) {
+    uVar3 = 0x3000036;
     do {
-      iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+      iVar1 = menu_item_register((int)param_1,uVar3);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       iVar2 = iVar2 + 1;
+      uVar3 = uVar3 + 1;
     } while (iVar2 < (int)param_1->field_0x5c);
   }
   iVar2 = 0;
   if (0 < (int)param_1->field_0x5c) {
+    uVar3 = 0x300003a;
     do {
-      iVar1 = menu_item_register((int)param_1,__frv_reg_unset(5));
+      iVar1 = menu_item_register((int)param_1,uVar3);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       iVar2 = iVar2 + 1;
+      uVar3 = uVar3 + 1;
     } while (iVar2 < (int)param_1->field_0x5c);
   }
   iVar2 = menu_item_register((int)param_1,0x300003e);
