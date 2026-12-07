@@ -1965,5 +1965,60 @@ class TestPrototypeCallerCompilation(unittest.TestCase):
             self.assertIsNone(s.submitted)
 
 
+class TestCommitSubject(unittest.TestCase):
+    def test_backticked_path_dropped_and_non_path_backticks_kept(self):
+        sub = {
+            'class_id': 'B-3c',
+            'summary': (
+                'In `cpu/src/038_settings_manager/cls_10562400_new.c`, '
+                'the four calls to `call_single_helper_and_return` passed `__frv_reg_unset(4)` '
+                'instead of `param_1`. Second sentence.'
+            ),
+        }
+        subj = dh.commit_subject(sub, ['cpu/src/038_settings_manager/cls_10562400_new.c'])
+        self.assertEqual(subj, 'cls_10562400_new: B-3c the four calls to call_single_helper_and_return')
+        self.assertLessEqual(len(subj), 72)
+        self.assertNotIn('`', subj)
+        self.assertNotIn('cpu/src', subj)
+        self.assertNotIn('In ,', subj)
+        self.assertNotRegex(subj, r'[\s.,;:/(-]$')
+
+    def test_parenthesized_path_and_leading_location_phrases_cleaned(self):
+        sub = {
+            'class_id': 'B-3c',
+            'summary': (
+                'In cls_10562400_new (cpu/src/038_settings_manager/cls_10562400_new.c), '
+                'the four calls to call_single_helper_and_return were passed `__frv_reg_unset(4)` '
+                'as their first argument, which fcc compiled to zero.'
+            ),
+        }
+        subj = dh.commit_subject(sub, ['cpu/src/038_settings_manager/cls_10562400_new.c'])
+        self.assertEqual(subj, 'cls_10562400_new: B-3c the four calls to call_single_helper_and_return')
+        self.assertLessEqual(len(subj), 72)
+
+        sub2 = {
+            'class_id': 'B-1',
+            'summary': 'In function foo in `foo.c`, pack `uStack_20` into a struct.',
+        }
+        subj2 = dh.commit_subject(sub2, ['cpu/src/001_mod/foo.c'])
+        self.assertEqual(subj2, 'foo: B-1 pack uStack_20 into a struct')
+        self.assertLessEqual(len(subj2), 72)
+
+    def test_empty_first_sentence_with_address_paren_falls_through_to_next(self):
+        sub = {
+            'class_id': 'B-16',
+            'summary': (
+                'Fixed wait_for_flag_then_toggle_state (cpu/src/196_settings_event_handler/, @0x10492f28). '
+                'The decompiler had DROPPED the tail.'
+            ),
+        }
+        subj = dh.commit_subject(sub, ['cpu/src/196_settings_event_handler/wait_for_flag_then_toggle_state.c'])
+        self.assertEqual(subj, 'wait_for_flag_then_toggle_state: B-16 The decompiler had DROPPED the')
+        self.assertLessEqual(len(subj), 72)
+        self.assertNotIn('@0x10492f28', subj)
+        self.assertNotIn('(', subj)
+        self.assertNotRegex(subj, r'[\s.,;:/(-]$')
+
+
 if __name__ == '__main__':
     unittest.main()

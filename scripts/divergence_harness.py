@@ -4111,19 +4111,62 @@ def case_memory_save(state):
     log('case memory saved: %s' % p)
 
 def commit_subject(sub, touched):
-    """'<function>: <class> -- <first clause of the summary>' within 72 chars, cut at a word boundary; the
-    function name is not repeated in the clause; if nothing useful fits, '<function>: <class> fix'
-    (a raw 72-char cut ended run 11's subject mid-word)"""
+    """'<touched functions>: <class_id> <first meaningful clause of summary>' within 72 chars.
+    Strips markdown backticks (keeping non-path text), drops path tokens, redundant touched
+    function names, empty/address-only parentheticals, and empty leading location phrases;
+    falls through to the next sentence if the first clause becomes empty."""
     fns = [os.path.basename(f)[:-2] for f in sorted(touched) if f.endswith('.c')]
-    head = '%s: %s' % (', '.join(fns[:2]) or 'fix', sub.get('class_id', '?'))
-    summ = re.sub(r'\s*\([^)]*\)', '', sub.get('summary', '').strip())
-    for f in fns: summ = summ.replace(f, '').strip(' :,.')
-    summ = re.sub(r'^(Fixed|Fix|Fixes)\b\W*', '', summ, flags=re.I)
-    first = re.split(r'(?<=[.;:])\s', summ)[0].strip(' .')
-    room = 72 - len(head) - 4
-    if room < 20 or not first: return head + ' fix'
-    if len(first) > room: first = first[:room].rsplit(' ', 1)[0].rstrip(',;:-') + '...'
-    return '%s -- %s' % (head, first)
+    cls = (sub.get('class_id') or '?').strip()
+    head = '%s: %s' % (', '.join(fns[:2]) or 'fix', cls)
+    if len(head) > 72:
+        head = '%s: %s' % (fns[0] if fns else 'fix', cls)
+    if len(head) > 72:
+        return head[:72].rstrip(' .,;:-/')
+    summ = ' '.join((sub.get('summary') or '').replace('`', '').split())
+    # Drop path tokens (cpu/src|include|gen/..., *.c, *.h)
+    summ = re.sub(r'(?:cpu/(?:src|include|gen)/[\w/.-]+|\b[\w/.-]+\.[ch]\b)', ' ', summ)
+    # Drop touched function names from the summary so they are not repeated after the head
+    for f in sorted(fns, key=len, reverse=True):
+        summ = re.sub(r'\b%s\b' % re.escape(f), ' ', summ)
+    # Delete parenthesised groups left empty or holding only addresses/punctuation
+    summ = re.sub(r'\(\s*(?:@?0x[0-9a-fA-F]+|[,;:@\s/.-])*\s*\)', ' ', summ)
+    summ = re.sub(r'\s+', ' ', summ).strip()
+    summ = re.sub(r'\s+([,.;:])', r'\1', summ)
+
+    def clean_clause(c):
+        c = c.strip()
+        for _ in range(4):
+            prev = c
+            c = re.sub(r'^(?:In\s+(?:the\s+)?(?:file|function)\b\s*[,;:-]*\s*|In\s*(?:[,;:-]+\s*)+|In\s+(?=in\b))', '', c, flags=re.I)
+            c = re.sub(r'^(?:Fixed|Fix|Fixes)\b[\s:,-]*', '', c, flags=re.I)
+            c = c.strip(' .,;:-/')
+            if c == prev:
+                break
+        return re.sub(r'\s+([,.;:])', r'\1', re.sub(r'\s+', ' ', c)).strip(' .,;:-/')
+
+    first = ''
+    for clause in re.split(r'(?<=[.;:])\s+', summ):
+        cleaned = clean_clause(clause)
+        if cleaned:
+            first = cleaned
+            break
+    room = 72 - len(head) - 1
+    if room < 12 or not first:
+        out = (head + ' fix') if len(head) + 4 <= 72 else head
+        return out.rstrip(' .,;:-/')
+    if len(first) > room:
+        cut = first[:room]
+        if ' ' in cut:
+            word_cut = cut.rsplit(' ', 1)[0].rstrip(' .,;:-/(')
+            if len(word_cut) >= 8:
+                cut = word_cut
+        first = cut.rstrip(' .,;:-/(')
+        if first.count('(') > first.count(')'):
+            first = first[:first.rfind('(')].rstrip(' .,;:-/')
+    if not first:
+        out = (head + ' fix') if len(head) + 4 <= 72 else head
+        return out.rstrip(' .,;:-/')
+    return '%s %s' % (head, first)
 
 def restore_case(state):
     """an attempt's edits are reverted: its tools must read the ORIGINAL candidate trace again, not its tries"""
