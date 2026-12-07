@@ -39,7 +39,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   uint16_t *puVar13;
   uintptr_t sp;
   uint *puVar14;
-  uint8_t auStackY_138[12];   /* grown: written through an alias up to +12 */
+  uint32_t auStackY_138[3];   /* grown: written through an alias up to +12 */
   uint uStack_11c;
   uint8_t auStack_ec [80];
   uint8_t auStack_9c[16];
@@ -202,7 +202,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *puVar14 = (uint)*(byte *)(param_1 + 0x18);
     puVar14[1] = (uint)bVar3;
     format_string_to_buffer_10545140(auStack_ec,s_VER__01d__02d__02d__02d_10621dd4,(void *)(uint)bVar1,
-                 (void *)(uint)bVar2);
+                 (void *)(uint)bVar2,*puVar14,puVar14[1]);
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
@@ -234,7 +234,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *puVar14 = (uint)*(byte *)((int)param_1 + 0x6a);
     puVar14[1] = (uint)bVar3;
     format_string_to_buffer_10545140(auStack_ec,s_VER__01d__02d__02d__02d_10621e18,(void *)(uint)bVar1,
-                 (void *)(uint)bVar2);
+                 (void *)(uint)bVar2,*puVar14,puVar14[1]);
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;

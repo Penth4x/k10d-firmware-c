@@ -32,12 +32,13 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
   uint16_t *fmt_arg1;
   uint16_t *status_word_as_ptr;
   uint *scratch_word;
-  uint8_t scratch_buf [4];
+  uint32_t scratch_buf [1];
   uint8_t suffix_buf [3];
   byte byte_val;
   byte byte_at_6;
 
   scratch_word = (uint *)scratch_buf;
+  *scratch_word = 0;
   fmt_arg1 = config_block;
   status_word_as_ptr = (uint16_t *)status_word;
   first_word = (uint16_t *)read_first_word_1045c66c(config_block);
@@ -89,7 +90,7 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
     *scratch_word = (uint)first_word;
     fmt_arg1 = byte_at_3;
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197d8/*SDRAM*/,template_ptr,fmt_arg1,fmt_arg2);
+  format_string_to_buffer_10545140((uint8_t *)0x800197d8/*SDRAM*/,template_ptr,fmt_arg1,fmt_arg2,*scratch_word);
   if (has_suffix == '\0') {
     if (item_index == 0) {
       template_ptr = (char *)0x105599d8/*ROM*/;
@@ -119,7 +120,7 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
       *scratch_word = (uint)suffix_buf;
     }
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197e3/*SDRAM*/,template_ptr,fmt_arg2_suffix,fmt_arg3_suffix);
+  format_string_to_buffer_10545140((uint8_t *)0x800197e3/*SDRAM*/,template_ptr,fmt_arg2_suffix,fmt_arg3_suffix,*scratch_word);
   glyph_handle = (void *)menu_item_register(item_data_base,0x3100051);
   glyph_draw(glyph_handle,(byte *)0x800197d8/*SDRAM*/);
   glyph_handle = (void *)menu_item_register(item_data_base,0x3100052);

@@ -15,21 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void console_printf(void *param_1,void *param_2,void *param_3,void *param_4)
+void console_printf(void *param_1,...)
 
 {
-  struct {
-    void * pvStack_c;
-    void * pvStack_8;
-    void * pvStack_4;
-  } _cfg_c;
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_118 [256];
-  _cfg_c.pvStack_c = param_2;
-  _cfg_c.pvStack_8 = param_3;
-  _cfg_c.pvStack_4 = param_4;
-  iVar1 = format_string_to_buffer_1054542a(auStack_118,param_1,&_cfg_c.pvStack_c);
+  iVar1 = format_string_to_buffer_1054542a(auStack_118,param_1,(char *)&param_1 + 4);
   if ((0 < iVar1) && (iVar1 < 0x100)) {
     auStack_118[iVar1] = 0;
     console_puts(auStack_118);

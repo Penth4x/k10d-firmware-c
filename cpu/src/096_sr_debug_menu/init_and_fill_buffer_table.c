@@ -38,7 +38,7 @@ void init_and_fill_buffer_table(int param_1)
   int iVar12;
   uintptr_t sp;
   int *piVar13;
-  uint8_t auStack_38 [4];
+  uint32_t auStack_38 [1];
   int iStack_18;
   ushort uStack_a;
   
@@ -144,31 +144,31 @@ void init_and_fill_buffer_table(int param_1)
         bVar1 = *(byte *)(iVar12 + iVar7);
         iVar2 = (uint)*(ushort *)(param_1 + 0x5c) + iVar9;
         *piVar13 = (uint)*(byte *)(iVar2 + iVar12) * 0x100 + (uint)*(byte *)(iVar12 + iVar2 + 1);
-        format_string_to_buffer_10545140((uint8_t *)(iVar8 + iVar11),&DAT_1059a4a0/*ROM*/,pvVar10,(void *)(uint)bVar1);
+        format_string_to_buffer_10545140((uint8_t *)(iVar8 + iVar11),&DAT_1059a4a0/*ROM*/,pvVar10,(void *)(uint)bVar1,*piVar13);
         iVar12 = *(int *)(param_1 + 0x178);
         bVar1 = *(byte *)(iVar12 + iVar7 + 1);
         iVar2 = (uint)*(ushort *)(param_1 + 0x5c) + iVar9 + 2;
         *piVar13 = (uint)*(byte *)(iVar2 + iVar12) * 0x100 + (uint)*(byte *)(iVar12 + iVar2 + 1);
         format_string_to_buffer_10545140((uint8_t *)(iVar8 + iVar11 + 0xe),&DAT_1059a4a0/*ROM*/,(char *)((int)pvVar10 + 1),
-                     (void *)(uint)bVar1);
+                     (void *)(uint)bVar1,*piVar13);
         iVar12 = *(int *)(param_1 + 0x178);
         bVar1 = *(byte *)(iVar12 + iVar7 + 2);
         iVar2 = (uint)*(ushort *)(param_1 + 0x5c) + iVar9 + 4;
         *piVar13 = (uint)*(byte *)(iVar2 + iVar12) * 0x100 + (uint)*(byte *)(iVar12 + iVar2 + 1);
         format_string_to_buffer_10545140((uint8_t *)(iVar8 + iVar11 + 0x1c),&DAT_1059a4a0/*ROM*/,(char *)((int)pvVar10 + 2),
-                     (void *)(uint)bVar1);
+                     (void *)(uint)bVar1,*piVar13);
         iVar12 = *(int *)(param_1 + 0x178);
         bVar1 = *(byte *)(iVar12 + iVar7 + 3);
         iVar2 = (uint)*(ushort *)(param_1 + 0x5c) + iVar9 + 6;
         *piVar13 = (uint)*(byte *)(iVar2 + iVar12) * 0x100 + (uint)*(byte *)(iVar12 + iVar2 + 1);
         format_string_to_buffer_10545140((uint8_t *)(iVar8 + iVar11 + 0x2a),&DAT_1059a4a0/*ROM*/,(char *)((int)pvVar10 + 3),
-                     (void *)(uint)bVar1);
+                     (void *)(uint)bVar1,*piVar13);
         iVar12 = *(int *)(param_1 + 0x178);
         bVar1 = *(byte *)(iVar12 + iVar7 + 4);
         iVar2 = (uint)*(ushort *)(param_1 + 0x5c) + iVar9 + 8;
         *piVar13 = (uint)*(byte *)(iVar2 + iVar12) * 0x100 + (uint)*(byte *)(iVar12 + iVar2 + 1);
         format_string_to_buffer_10545140((uint8_t *)(iVar8 + iVar11 + 0x38),&DAT_1059a4a0/*ROM*/,(char *)((int)pvVar10 + 4),
-                     (void *)(uint)bVar1);
+                     (void *)(uint)bVar1,*piVar13);
         pvVar10 = (void *)((int)pvVar10 + 5);
         iVar9 = iVar9 + 10;
         iVar7 = iVar7 + 5;

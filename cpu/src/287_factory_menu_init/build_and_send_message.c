@@ -29,7 +29,7 @@ uint32_t build_and_send_message(uint32_t param_1,uint param_2)
   byte bVar4;
   uintptr_t sp;
   uint *puVar5;
-  uint8_t auStackY_34 [3];
+  uint32_t auStackY_34 [1];
   uint16_t auStack_10 [4];
   
   puVar5 = (uint *)auStackY_34;
@@ -40,7 +40,7 @@ uint32_t build_and_send_message(uint32_t param_1,uint param_2)
   bVar3 = read_byte_at_offset_two(auStack_10);
   bVar4 = read_byte_at_offset_three(auStack_10);
   *puVar5 = (uint)bVar4;
-  format_string_to_buffer_10545140((uint8_t *)0x8005a830/*SDRAM*/,(char *)0x105fa00c/*ROM*/,pvVar2,(void *)(uint)bVar3);
+  format_string_to_buffer_10545140((uint8_t *)0x8005a830/*SDRAM*/,(char *)0x105fa00c/*ROM*/,pvVar2,(void *)(uint)bVar3,*puVar5);
   free_heap_if_flag_set_1045c56c(auStack_10,2);
   return 0x8005a830/*SDRAM*/;
 }

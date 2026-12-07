@@ -71,7 +71,7 @@ void populate_menu_item_strings(int param_1)
   uint uVar6;
   uintptr_t sp;
   uint *puVar7;
-  uint8_t auStack_74 [16];
+  uint32_t auStack_74 [4];
   puVar7 = (uint *)auStack_74;
   _cfg_31.bStack_31 = 0;
   _cfg_31.bStack_30 = 0;
@@ -83,7 +83,7 @@ void populate_menu_item_strings(int param_1)
   pvVar3 = (void *)(uint)_cfg_31.bStack_30;
   *puVar7 = (uint)_cfg_31.bStack_2f;
   puVar7[1] = uVar5;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x385),(char *)0x1059a618/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x385),(char *)0x1059a618/*ROM*/,pvVar2,pvVar3,*puVar7,puVar7[1]);
   _cfg_31.bStack_2d = 0;
   _cfg_31.bStack_2c = 0;
   _cfg_31.bStack_2b = 0;
@@ -110,7 +110,7 @@ void populate_menu_item_strings(int param_1)
   puVar7[1] = uVar1;
   puVar7[2] = uVar5;
   puVar7[3] = uVar6;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x3ad),(char *)0x1059a64c/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x3ad),(char *)0x1059a64c/*ROM*/,pvVar2,pvVar3,*puVar7,puVar7[1],puVar7[2],puVar7[3]);
   uVar1 = (uint)_cfg_31.bStack_24;
   uVar5 = (uint)_cfg_31.bStack_23;
   uVar6 = (uint)_cfg_31.bStack_22;
@@ -120,13 +120,13 @@ void populate_menu_item_strings(int param_1)
   puVar7[1] = uVar1;
   puVar7[2] = uVar5;
   puVar7[3] = uVar6;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x3d5),(char *)0x1059a678/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x3d5),(char *)0x1059a678/*ROM*/,pvVar2,pvVar3,*puVar7,puVar7[1],puVar7[2],puVar7[3]);
   uVar5 = (uint)_cfg_31.bStack_1e;
   pvVar2 = (void *)(uint)_cfg_31.bStack_21;
   pvVar3 = (void *)(uint)_cfg_31.bStack_20;
   *puVar7 = (uint)_cfg_31.bStack_1f;
   puVar7[1] = uVar5;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x3fd),(char *)0x1059a6a4/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x3fd),(char *)0x1059a6a4/*ROM*/,pvVar2,pvVar3,*puVar7,puVar7[1]);
   _cfg_31.bStack_1d = 0;
   _cfg_31.bStack_1c = 0;
   _cfg_31.bStack_1b = 0;
@@ -149,7 +149,7 @@ void populate_menu_item_strings(int param_1)
   puVar7[1] = uVar1;
   puVar7[2] = uVar5;
   puVar7[3] = uVar6;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x425),(char *)0x1059a6d0/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x425),(char *)0x1059a6d0/*ROM*/,pvVar2,pvVar3,*puVar7,puVar7[1],puVar7[2],puVar7[3]);
   uVar1 = (uint)_cfg_31.bStack_14;
   uVar5 = (uint)_cfg_31.bStack_13;
   uVar6 = (uint)_cfg_31.bStack_12;
@@ -159,7 +159,7 @@ void populate_menu_item_strings(int param_1)
   puVar7[1] = uVar1;
   puVar7[2] = uVar5;
   puVar7[3] = uVar6;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x44d),(char *)0x1059a6fc/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x44d),(char *)0x1059a6fc/*ROM*/,pvVar2,pvVar3,*puVar7,puVar7[1],puVar7[2],puVar7[3]);
   query_object_via_temp_buffer_104f33f6(*(uint32_t *)(param_1 + 0x28));
   pvVar2 = (void *)query_object_via_temp_buffer_104f33f6(*(uint32_t *)(param_1 + 0x28));
   format_string_to_buffer_10545140((byte *)(param_1 + 0x475),(char *)0x1059a728/*ROM*/,pvVar2,pvVar3);
@@ -184,11 +184,11 @@ void populate_menu_item_strings(int param_1)
   puVar7[1] = uVar1;
   puVar7[2] = uVar5;
   puVar7[3] = uVar6;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x4c5),(char *)0x1059a750/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x4c5),(char *)0x1059a750/*ROM*/,pvVar2,pvVar3,*puVar7,puVar7[1],puVar7[2],puVar7[3]);
   pvVar2 = (void *)(uint)_cfg_31.bStack_b;
   pvVar3 = (void *)(uint)_cfg_31.bStack_a;
   *puVar7 = (uint)_cfg_31.bStack_9;
-  format_string_to_buffer_10545140((byte *)(param_1 + 0x4ed),(char *)0x1059a77c/*ROM*/,pvVar2,pvVar3);
+  format_string_to_buffer_10545140((byte *)(param_1 + 0x4ed),(char *)0x1059a77c/*ROM*/,pvVar2,pvVar3,*puVar7);
   iVar4 = param_1 + 8;
   pvVar2 = (void *)menu_item_register(iVar4,0x20d0060);
   glyph_draw(pvVar2,(byte *)(param_1 + 0x385));

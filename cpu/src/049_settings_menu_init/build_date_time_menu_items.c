@@ -32,12 +32,13 @@ void build_date_time_menu_items(void *param_1)
   void *pvVar10;
   uintptr_t sp;
   uint *puVar11;
-  uint8_t auStackY_60 [3];
+  uint32_t auStackY_60 [1];
   byte abStack_27 [23];
   uint16_t auStack_10 [4];
   byte bVar7;
   
   puVar11 = (uint *)auStackY_60;
+  *puVar11 = 0;
   pvVar9 = (void *)0x1;
   pvVar10 = (void *)0x1;
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
@@ -64,7 +65,7 @@ void build_date_time_menu_items(void *param_1)
     pcVar8 = (char *)0x10565e54/*ROM*/;
     *puVar11 = (uint)pvVar4;
 LAB_103b1996:
-    format_string_to_buffer_10545140(abStack_27,pcVar8,pvVar2,pvVar3);
+    format_string_to_buffer_10545140(abStack_27,pcVar8,pvVar2,pvVar3,*puVar11);
     pvVar9 = pvVar2;
     pvVar10 = pvVar3;
   }
@@ -128,7 +129,7 @@ LAB_103b1996:
     *puVar11 = (uint)(abStack_27 + 0x14);
     pvVar2 = (void *)(uVar6 & 0xff);
   }
-  format_string_to_buffer_10545140(abStack_27 + 0xb,pcVar8,pvVar2,(void *)(uint)bVar7);
+  format_string_to_buffer_10545140(abStack_27 + 0xb,pcVar8,pvVar2,(void *)(uint)bVar7,*puVar11);
 LAB_103b1aa6:
   pvVar2 = (void *)menu_item_register(iVar1,0x20a0073);
   glyph_draw(pvVar2,abStack_27 + 0xb);

@@ -41,7 +41,7 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
   uintptr_t sp;
   uint8_t *puVar15;
   uint *puVar16;
-  uint8_t auStackY_c4[8];   /* grown: written through an alias up to +8 */
+  uint32_t auStackY_c4[2];   /* grown: written through an alias up to +8 */
   uint uStack_9c;
   uint8_t auStack_88 [80];
   struct {   /* stock frame layout: the callee reads past uStack_38 */
@@ -53,7 +53,7 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
     uint32_t uStack_c;
   } _cfg_38;
   
-  puVar15 = auStackY_c4;
+  puVar15 = (uint8_t *)auStackY_c4;
   _cfg_38.uStack_34 = 0;
   _cfg_38.uStack_38 = 0;
   _cfg_38.iStack_30 = 0;
@@ -141,8 +141,8 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
                   bVar3 = *(byte *)((int)pvVar12 + iVar4 + 1);
                   *puVar16 = (uint)*(byte *)(iVar4 + (int)pvVar12);
                   puVar16[1] = (uint)bVar3;
-                  format_string_to_buffer_10545140(auStack_88,(char *)0x105a9370/*ROM*/,(void *)(uint)bVar1,(void *)(uint)bVar2
-                              );
+                  format_string_to_buffer_10545140(auStack_88,(char *)0x105a9370/*ROM*/,(void *)(uint)bVar1,(void *)(uint)bVar2,
+                               *puVar16,puVar16[1]);
                   *(uint16_t *)((int)puVar16 + 2) = 7;
                   *(uint16_t *)((int)puVar16 + 6) = 0xff;
                   sr_dma_command(param_1,5,1,auStack_88,*(uint16_t *)((int)puVar16 + 2),
