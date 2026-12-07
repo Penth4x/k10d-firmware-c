@@ -337,6 +337,33 @@ def context_block(diff, ctx):
     return '\n'.join(out)
 
 
+def beyond_screen_frontier(case, after_diff, ctxs, session=None):
+    """the contexts (of `ctxs`) whose first divergence in `after_diff` lies, in STOCK time, after stock showed the
+    case's first differing screen: the original candidate never got that far, so a divergence there is newly
+    reached ground (the next difference), not damage the edit did. Empty for non-screen cases."""
+    import frames as FR
+    scr = case.get('screen_sig')
+    if not scr or not ctxs:
+        return set()
+    sf = FR.load(case['stock'] + '.frames')
+    if scr[0] >= len(sf):
+        return set()
+    frontier = sf[scr[0]][1]                              # stock icount at which stock showed that screen
+    seq = (session or Session(case))._seq('stock')
+    out = set()
+    for ctx in ctxs:
+        line = next((l for l in summary_lines(after_diff) if l.startswith(ctx + ':')), '')
+        m = re.search(r'(?:divergence at call|ARG divergence at call) #(\d+)', line)
+        st = seq.get(ctx) or []
+        if not m or not st:
+            continue
+        k = int(m.group(1))
+        ic = st[k][2][0] if k < len(st) else st[-1][2][0]   # when stock reached that call
+        if ic > frontier:
+            out.add(ctx)
+    return out
+
+
 def _compare_task_diffs(before_diff, after_diff):
     """compare task-context (tNN) divergence points between two etr diff outputs.
     Returns (worse, better, changed, rows) where rows holds (ctx, verdict, before_lines, after_lines)."""
@@ -3207,6 +3234,12 @@ class Session:
                'CRASHED: ' + crash['text'].splitlines()[0] if crash else 'did NOT crash')]
         out.append('was crash before: %s' % ('yes' if self.case.get('crash') else 'no'))
         worse, better, changed, diff_rows = _compare_task_diffs(orig_diff, diff)
+        newly = beyond_screen_frontier(self.case, diff, worse, self)
+        if newly:
+            worse = [c for c in worse if c not in newly]
+            out.append('%s: NEWLY REACHED, not a regression -- they diverge only after the point where stock showed '
+                       'screen %d, which the original candidate never reached. Your edit got further; these are the '
+                       'next differences.' % (', '.join(sorted(newly)), self.case['screen_sig'][0]))
         changed_ctxs = {ctx for ctx, _, _, _ in diff_rows}
         for ctx, verdict, b, a in diff_rows:
             out.append('%s%s: %s\n   before: %s\n   after:  %s' % (ctx, ' (THE LEAD context)' if ctx == lead else '', verdict,
@@ -4349,6 +4382,11 @@ def judge(state, steps, a):
                 c2 = case_for_step(steps, k, cand_trace=os.path.join(WORK, 'judge_case.etr'))
                 orig_diff = state['case'].get('diff_orig') or state['case']['diff']
                 worse, _, _, diff_rows = _compare_task_diffs(orig_diff, c2['diff'])
+                newly = beyond_screen_frontier(state['case'], c2['diff'], worse)
+                if newly:
+                    log('  judge: %s newly reached (diverge after stock showed screen %d) -- not regressions'
+                        % (', '.join(sorted(newly)), state['case']['screen_sig'][0]))
+                    worse = [c for c in worse if c not in newly]
                 if worse:
                     details = '; '.join('%s (%s)' % (ctx, v) for ctx, v, _, _ in diff_rows if ctx in worse)
                     verdict = 'task context regression despite screen improvement: %s' % details
