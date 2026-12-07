@@ -330,6 +330,239 @@ def source_banner(fn):
         return '(ASSEMBLY, %s)' % rel
     return '(ASSEMBLY / stock ROM, not C)'
 
+
+_FRAME_PRIM_SZ = {
+    'uint8_t': 1, 'int8_t': 1, 'char': 1, 'signed char': 1, 'unsigned char': 1,
+    'byte': 1, 'undefined1': 1, 'bool': 1,
+    'uint16_t': 2, 'int16_t': 2, 'short': 2, 'ushort': 2, 'unsigned short': 2,
+    'short int': 2, 'undefined2': 2,
+    'uint32_t': 4, 'int32_t': 4, 'int': 4, 'uint': 4, 'unsigned int': 4,
+    'long': 4, 'unsigned long': 4, 'float': 4, 'uintptr_t': 4, 'undefined4': 4,
+    'uint64_t': 8, 'int64_t': 8, 'double': 8, 'long long': 8, 'unsigned long long': 8, 'undefined8': 8,
+}
+_STRUCT_LAYOUT_CACHE = {}
+_FRAME_DECL_RE = re.compile(
+    r'^[ \t]+((?:(?:const|volatile|unsigned|signed|struct)\s+)*\w+)\s*(\*+)?\s*'
+    r'((?:a?[a-z]{1,4}Stack|local)_([0-9a-fA-F]+))\s*'
+    r'(\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])?\s*;[^\n]*\n',
+    re.M,
+)
+
+
+def _c_mask(src):
+    """replace C comments and string/char literals with spaces of identical length (preserving newlines)"""
+    out = list(src)
+    i, n = 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == '/' and i + 1 < n and src[i + 1] == '*':
+            out[i] = ' '; out[i + 1] = ' '; i += 2
+            while i < n and not (src[i] == '*' and i + 1 < n and src[i + 1] == '/'):
+                if out[i] != '\n': out[i] = ' '
+                i += 1
+            if i + 1 < n:
+                out[i] = ' '; out[i + 1] = ' '; i += 2
+        elif c == '/' and i + 1 < n and src[i + 1] == '/':
+            while i < n and src[i] != '\n':
+                out[i] = ' '; i += 1
+        elif c in ('"', "'"):
+            q = c; out[i] = ' '; i += 1
+            while i < n:
+                ch = src[i]
+                if out[i] != '\n': out[i] = ' '
+                i += 1
+                if ch == '\\' and i < n:
+                    if out[i] != '\n': out[i] = ' '
+                    i += 1
+                elif ch == q:
+                    break
+        else:
+            i += 1
+    return ''.join(out)
+
+
+def _struct_layout_table(root):
+    """parse cpu/include/structs.h -> {struct_name: (size_bytes, align_bytes)}"""
+    sp = os.path.join(root, 'cpu', 'include', 'structs.h')
+    if not os.path.isfile(sp):
+        return {}
+    key = (sp, os.path.getmtime(sp))
+    if key in _STRUCT_LAYOUT_CACHE:
+        return _STRUCT_LAYOUT_CACHE[key]
+    txt = open(sp, errors='replace').read()
+    raw = {}
+    for m in re.finditer(r'typedef\s+struct\s+(\w+)\s*\{(.*?)\}\s*\1\s*;', txt, re.S):
+        fields = []
+        for fm in re.finditer(
+                r'^\s*((?:(?:const|volatile|unsigned|signed|struct)\s+)*\w+)\s*(\*+)?\s*\w+\s*'
+                r'(\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])?\s*;',
+                m.group(2), re.M):
+            fields.append((re.sub(r'\s+', ' ', fm.group(1).strip()), bool(fm.group(2)),
+                           int(fm.group(4), 0) if fm.group(4) else 1))
+        raw[m.group(1)] = fields
+    resolved = {}
+    for _ in range(4):
+        progressed = False
+        for name, fields in raw.items():
+            if name in resolved:
+                continue
+            off = 0; max_al = 1; ok = True
+            for ty, is_ptr, count in fields:
+                if is_ptr:
+                    es, al = 4, 4
+                elif ty in _FRAME_PRIM_SZ:
+                    es = _FRAME_PRIM_SZ[ty]; al = min(es, 4)
+                elif ty in resolved:
+                    es, al = resolved[ty]
+                else:
+                    ok = False; break
+                if off % al:
+                    off += al - (off % al)
+                off += es * count
+                if al > max_al:
+                    max_al = al
+            if ok:
+                if off % max_al:
+                    off += max_al - (off % max_al)
+                resolved[name] = (off, max_al)
+                progressed = True
+        if not progressed:
+            break
+    _STRUCT_LAYOUT_CACHE[key] = resolved
+    return resolved
+
+
+def _type_size_align(ty, ptr, structs):
+    if ptr:
+        return 4, 4
+    t = re.sub(r'\s+', ' ', ty.strip())
+    for pref in ('const ', 'volatile ', 'struct '):
+        if t.startswith(pref):
+            t = t[len(pref):].strip()
+    if t in _FRAME_PRIM_SZ:
+        es = _FRAME_PRIM_SZ[t]
+        return es, min(es, 4)
+    if t in structs:
+        return structs[t]
+    return None, None
+
+
+def _build_frame_struct(src_text, first_local, last_local, root=ROOT):
+    """pack top-level Ghidra frame locals between first_local and last_local (inclusive) into ONE
+    contiguous C struct in ascending address order (highest hex suffix first).
+    Returns (new_text, report, None) or (None, None, error_msg)."""
+    k = src_text.find('@end */')
+    hdr_end = k + len('@end */') if k >= 0 else 0
+    hdr, body = src_text[:hdr_end], src_text[hdr_end:]
+    masked = _c_mask(body)
+    fn_open = masked.find('{')
+    if fn_open < 0:
+        return None, None, 'could not locate function body'
+    # Identify intervals where brace depth > 1 (nested structs, inner blocks) so we only touch top-level locals.
+    nested = []
+    depth = 0; start_nest = None
+    for idx, ch in enumerate(masked):
+        if ch == '{':
+            depth += 1
+            if depth == 2:
+                start_nest = idx
+        elif ch == '}':
+            if depth == 2 and start_nest is not None:
+                nested.append((start_nest, idx + 1))
+                start_nest = None
+            depth = max(0, depth - 1)
+    structs = _struct_layout_table(root)
+    top_locs = []
+    nested_names = set()
+    for m in _FRAME_DECL_RE.finditer(body):
+        if m.start() <= fn_open:
+            continue
+        if any(a <= m.start() < b for a, b in nested):
+            nested_names.add(m.group(3))
+            continue
+        ty, ptr, name, off_s, arr_s = m.group(1), m.group(2) or '', m.group(3), m.group(4), m.group(6)
+        n = int(arr_s, 0) if arr_s else None
+        es, al = _type_size_align(ty, ptr, structs)
+        top_locs.append({
+            'ty': ty, 'ptr': ptr, 'name': name, 'off': int(off_s, 16),
+            'n': n, 'es': es, 'al': al, 'size': None if es is None else es * (n or 1),
+            'start': m.start(), 'end': m.end(),
+        })
+    by_name = {L['name']: L for L in top_locs}
+    fl = (first_local or '').strip(); ll = (last_local or '').strip()
+    for want in (fl, ll):
+        if want not in by_name:
+            if want in nested_names:
+                return None, None, '%s is already inside an existing struct block (do not re-wrap it)' % want
+            avail = ', '.join(L['name'] for L in sorted(top_locs, key=lambda x: -x['off']))
+            return None, None, 'top-level frame local %r not found (available, highest suffix first: %s)' % (
+                want, avail or 'none')
+    hi_off = max(by_name[fl]['off'], by_name[ll]['off'])
+    lo_off = min(by_name[fl]['off'], by_name[ll]['off'])
+    group = sorted([L for L in top_locs if lo_off <= L['off'] <= hi_off], key=lambda x: -x['off'])
+    if len(group) < 2:
+        return None, None, 'range %s..%s matched fewer than 2 locals' % (fl, ll)
+    base_off = group[0]['off']
+    fields = []; summary_lines = []; cur_rel = 0
+    for L in group:
+        if L['size'] is None:
+            return None, None, 'unknown size for %s %s%s' % (L['ty'], L['ptr'], L['name'])
+        rel = base_off - L['off']
+        if rel < cur_rel:
+            return None, None, 'overlap at +0x%x: %s overlaps previous field ending at +0x%x (needs a union)' % (
+                rel, L['name'], cur_rel)
+        if rel > cur_rel:
+            gap = rel - cur_rel
+            pad_name = '_pad_%02x' % cur_rel
+            fields.append('    uint8_t %s[%d];  /* +0x%02x */' % (pad_name, gap, cur_rel))
+            summary_lines.append('  +0x%02x (%2d B): uint8_t %s[%d]  (gap padding)' % (cur_rel, gap, pad_name, gap))
+            cur_rel = rel
+        if rel % L['al'] != 0:
+            return None, None, 'misaligned member %s (%s, align %d) at +0x%x' % (L['name'], L['ty'], L['al'], rel)
+        arr_suf = '[%d]' % L['n'] if L['n'] else ''
+        ptr_sp = ' ' if not L['ptr'] else ' ' + L['ptr']
+        fields.append('    %s%s%s%s;  /* +0x%02x */' % (L['ty'], ptr_sp, L['name'], arr_suf, rel))
+        summary_lines.append('  +0x%02x (%2d B): %s%s%s%s' % (rel, L['size'], L['ty'], ptr_sp, L['name'], arr_suf))
+        cur_rel = rel + L['size']
+    end_off = base_off - cur_rel
+    svar = '_cfg_%x' % base_off
+    sfx = 2
+    while re.search(r'\b%s\b' % re.escape(svar), masked):
+        svar = '_cfg_%x_%d' % (base_off, sfx); sfx += 1
+    decl_block = (
+        '  struct {   /* stock frame layout: SP-0x%x .. SP-0x%x (0x%x bytes) */\n%s\n  } %s;\n'
+        % (base_off, end_off, cur_rel, '\n'.join(fields), svar)
+    )
+    # Remove the declarations of locals in `group`, placing a marker at the first removed declaration.
+    placeholder = '@@FRAME_STRUCT_DECL@@\n'
+    group_by_pos = sorted(group, key=lambda x: x['start'])
+    parts = []; pos = 0
+    for idx_g, L in enumerate(group_by_pos):
+        parts.append(body[pos:L['start']])
+        if idx_g == 0:
+            parts.append(placeholder)
+        pos = L['end']
+    parts.append(body[pos:])
+    b2 = ''.join(parts)
+    m2 = _c_mask(b2)
+    names_set = {L['name'] for L in group}
+    rx_ref = re.compile(r'(?<!->)(?<![.\w])(%s)\b' % '|'.join(re.escape(nm) for nm in sorted(names_set, key=len, reverse=True)))
+    edits = []
+    for rm in rx_ref.finditer(m2):
+        nm = rm.group(1)
+        if b2[rm.start():rm.end()] == nm:
+            edits.append((rm.start(), rm.end(), '%s.%s' % (svar, nm)))
+    for a, b_, repl in reversed(edits):
+        b2 = b2[:a] + repl + b2[b_:]
+    b2 = b2.replace(placeholder, decl_block, 1)
+    report = (
+        'struct %s (%s..%s, %d locals, 0x%x bytes, %d references rewritten):\n%s\n'
+        '--- declaration ---\n%s'
+        % (svar, group[0]['name'], group[-1]['name'], len(group), cur_rel, len(edits),
+           '\n'.join(summary_lines), decl_block.rstrip())
+    )
+    return hdr + b2, report, None
+
 def stock_va(fn):
     p = src_path(fn)
     if not p: return None
@@ -1883,6 +2116,29 @@ class Session:
         return ('reverted %s to git HEAD, removed it from touched, and cleared the prior try_fix verdict. '
                 'Call read_source(%r) to see the restored file.' % (rel, _fn_stem(raw) or raw))
 
+    def t_frame_struct(self, function, first_local, last_local, apply=False):
+        """pack a range of Ghidra frame locals into ONE contiguous struct in stock address order."""
+        p = src_path(function)
+        if not p:
+            return 'no editable C source file for %s' % function
+        with open(p, errors='replace') as fh:
+            src_text = fh.read()
+        new_text, report, err = _build_frame_struct(src_text, first_local, last_local, root=ROOT)
+        if err:
+            return 'frame_struct refused (%s): %s' % (os.path.relpath(p, ROOT), err)
+        if not apply:
+            return ('%s (dry run -- call frame_struct(..., apply=true) to write and compile)\n%s'
+                    % (os.path.relpath(p, ROOT), report))
+        with open(p, 'w') as fh:
+            fh.write(new_text)
+        self.touched.add(os.path.relpath(p, ROOT))
+        fn = _fn_stem(function).lstrip('_') if function else function
+        try:
+            chk = self.t_check_compiled(fn)
+        except Exception as e:
+            chk = self.t_compile(fn) + ' (call check failed: %s)' % e
+        return 'applied (%s).\n%s\n%s' % (os.path.relpath(p, ROOT), report, chk)
+
     _RANGES = None
     _VA_RANGES = None
     def _stock_extent(self, name):
@@ -2310,6 +2566,11 @@ TOOLS_SPEC = [
     ('revert_file', 'Restore one function\'s C file under cpu/src back to git HEAD (discarding your edits to it), '
      'remove it from touched, and clear the prior try_fix verdict.',
      {'function': 'string'}, ['function']),
+    ('frame_struct', 'Pack a range of Ghidra frame locals (first_local..last_local; highest hex suffix = lowest '
+     'address = first field) into ONE contiguous C struct in exact stock address order with preserved widths, '
+     'explicit gap padding, and rewritten references. apply=false previews; apply=true writes and compiles it.',
+     {'function': 'string', 'first_local': 'string', 'last_local': 'string', 'apply': 'boolean'},
+     ['function', 'first_local', 'last_local']),
     ('set_prototype', 'Replace a function\'s prototype in cpu/include/funcs.h -- REQUIRED when your fix adds or '
      'changes parameters (otherwise E4147B "declaration is incompatible"). Callers are rebuilt automatically.',
      {'name': 'string', 'prototype': 'string'}, ['name', 'prototype']),
@@ -2488,7 +2749,8 @@ def guidance():
         "(e.g. an 8-byte copy into uStack_2c means `uint32_t buf[2]` at that spot, or one struct whose members sit "
         "at the stock offsets the names give), and write the copy as the plain word moves stock does. A copy whose "
         "destination is never read afterwards may simply be deleted. run_fixer fix_frame_struct covers functions "
-        "that use stk_frame. Ghidra names a frame local by its distance below ENTRY sp, so the HIGHEST hex suffix is "
+        "that use stk_frame. For any split range of Stack_XX/local_XX locals, use frame_struct(function, first_local, "
+        "last_local, apply=true) instead of hand-writing the struct. Ghidra names a frame local by its distance below ENTRY sp, so the HIGHEST hex suffix is "
         "the LOWEST address = the FIRST struct field (e.g. uStack_88 first, then pvStack_84, ..., down to uStack_24); "
         "field offset = first_suffix - this_suffix (0x88 - 0x30 = +0x58); keep each declared width exactly (never "
         "narrow a uint32_t to uint16_t on big-endian).\n"
@@ -2829,7 +3091,7 @@ def agent(state, turns):
                 else:
                     seen.setdefault(sig, turn)
                     res = getattr(s, 't_' + name)(**args)
-                    if name in ('write_source', 'edit_source', 'revert_file', 'run_fixer', 'set_prototype', 'restore_rejected', 'try_fix'): seen.clear()     # sources/trace changed: reads may differ
+                    if name in ('write_source', 'edit_source', 'revert_file', 'frame_struct', 'run_fixer', 'set_prototype', 'restore_rejected', 'try_fix'): seen.clear()     # sources/trace changed: reads may differ
             except Exception as e:
                 res = 'tool error: %s' % e; sig = None
             log('  tool', name, json.dumps(args)[:160], '->', str(res)[:120].replace('\n', ' | '))

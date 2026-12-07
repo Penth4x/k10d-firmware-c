@@ -482,6 +482,86 @@ class TestEditFriction(unittest.TestCase):
             with open(fpath) as fh:
                 self.assertEqual(fh.read(), orig)
 
+    def test_frame_struct_packs_font_expand_plane_and_mode_ctrl_layouts(self):
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        # 1. Real font_expand_plane.c (uStack_88..uStack_24) -- reverse arg order also accepted
+        fp = os.path.join(repo_root, 'cpu', 'src', '096_sr_debug_menu', 'font_expand_plane.c')
+        with open(fp) as fh:
+            src1 = fh.read()
+        new1, rep1, err1 = dh._build_frame_struct(src1, 'uStack_24', 'uStack_88', root=repo_root)
+        self.assertIsNone(err1)
+        self.assertIn('0x68 bytes', rep1)
+        self.assertIn('+0x00 ( 4 B): uint32_t uStack_88', rep1)
+        self.assertIn('+0x04 ( 4 B): void *pvStack_84', rep1)
+        self.assertIn('+0x48 ( 4 B): uint16_t *puStack_40', rep1)
+        self.assertIn('+0x58 ( 4 B): uint32_t uStack_30', rep1)
+        self.assertIn('+0x64 ( 4 B): uint32_t uStack_24', rep1)
+        self.assertIn('_cfg_20.puStack_1c = &_cfg_88.uStack_88;', new1)
+        self.assertIn('_cfg_88.uStack_30 = 0x10599c94/*ROM*/;', new1)
+        # Existing _cfg_20 struct must stay untouched; requesting iStack_20 inside it is refused
+        self.assertIn('} _cfg_20;', new1)
+        _, _, err_nested = dh._build_frame_struct(src1, 'iStack_20', 'uStack_c', root=repo_root)
+        self.assertIn('already inside an existing struct', err_nested)
+
+        # 2. Pre-fix mode_ctrl_process_event.c from git 67fd1ac9^ (matches accepted 0x34 layout + 3-byte pad)
+        import subprocess
+        src2 = subprocess.check_output(
+            ['git', '-C', repo_root, 'show', '67fd1ac9^:cpu/src/116_mode_event_manager/mode_ctrl_process_event.c'],
+            text=True,
+        )
+        new2, rep2, err2 = dh._build_frame_struct(src2, 'cStack_3c', 'pvStack_c', root=repo_root)
+        self.assertIsNone(err2)
+        self.assertIn('0x34 bytes', rep2)
+        self.assertIn('+0x00 (20 B): cls_1059f170 cStack_3c', rep2)
+        self.assertIn('+0x14 (20 B): cls_1059f170 cStack_28', rep2)
+        self.assertIn('+0x28 ( 4 B): uint32_t uStack_14', rep2)
+        self.assertIn('+0x2c ( 1 B): char cStack_10', rep2)
+        self.assertIn('+0x2d ( 3 B): uint8_t _pad_2d[3]', rep2)
+        self.assertIn('+0x30 ( 4 B): void *pvStack_c', rep2)
+        self.assertIn('read_first_word_10433098(&_cfg_3c.cStack_3c.field_0x0)', new2)
+        self.assertIn('if (_cfg_3c.cStack_10 == \'\\0\')', new2)
+        self.assertIn('mode_ctrl_on_status_h_104329b0(param_1,_cfg_3c.pvStack_c)', new2)
+
+    def test_frame_struct_tool_dry_run_apply_and_refusals(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, 'cpu', 'src', 'g0'), exist_ok=True)
+            rel = 'cpu/src/g0/foo.c'
+            fpath = os.path.join(root, rel)
+            orig = (
+                '/* @k10d foo @ 0x10400000\n * @end */\n'
+                'void foo(void) {\n'
+                '  uint32_t uStack_10;\n'
+                '  uint8_t uStack_c;\n'
+                '  uint32_t uStack_8;\n'
+                '  uStack_10 = 1;\n'
+                '  uStack_c = 2;\n'
+                '  uStack_8 = 3;\n'
+                '}\n'
+            )
+            with open(fpath, 'w') as fh:
+                fh.write(orig)
+            s = dh.Session({'stock': 's', 'cand': 'c'})
+            s.t_check_compiled = lambda fn: 'compiles.'
+            with mock.patch.object(dh, 'ROOT', root):
+                dry = s.t_frame_struct('foo', 'uStack_10', 'uStack_8', apply=False)
+                self.assertIn('dry run', dry)
+                self.assertIn('_pad_05[3]', dry)
+                self.assertNotIn(rel, s.touched)
+                with open(fpath) as fh:
+                    self.assertEqual(fh.read(), orig)
+                applied = s.t_frame_struct('foo', 'uStack_10', 'uStack_8', apply=True)
+                self.assertIn('applied (cpu/src/g0/foo.c).', applied)
+                self.assertIn('compiles.', applied)
+                self.assertIn(rel, s.touched)
+            with open(fpath) as fh:
+                written = fh.read()
+            self.assertIn('_cfg_10.uStack_10 = 1;', written)
+            self.assertIn('uint8_t _pad_05[3];', written)
+            # Refusal on misaligned member
+            bad = '/* @k10d b @ 0x1\n * @end */\nvoid b(void) {\n  uint8_t uStack_10;\n  uint32_t uStack_f;\n  uStack_10 = 1; uStack_f = 2;\n}\n'
+            _, _, err_align = dh._build_frame_struct(bad, 'uStack_10', 'uStack_f', root=root)
+            self.assertIn('misaligned', err_align)
+
     def test_note_handles_empty_finding_and_dedups(self):
         s = dh.Session({'stock': 's', 'cand': 'c'})
         self.assertIn('nothing noted', s.t_note(''))
