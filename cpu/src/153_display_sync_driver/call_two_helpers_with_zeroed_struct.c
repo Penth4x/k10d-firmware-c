@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_with_zeroed_struct(uint32_t param_1,void *param_2)
+uint32_t call_two_helpers_with_zeroed_struct(uint32_t param_1,void *param_2)
 
 {
   uintptr_t sp;
@@ -27,6 +27,5 @@ void call_two_helpers_with_zeroed_struct(uint32_t param_1,void *param_2)
   _cfg_10.auStack_10[0] = 0;
   _cfg_10.uStack_c = 0;
   query_two_word_result(param_1,_cfg_10.auStack_10);
-  convert_time_to_ticks(param_1,param_2,_cfg_10.auStack_10);
-  return;
+  return (uint32_t)convert_time_to_ticks(param_1,param_2,_cfg_10.auStack_10);
 }

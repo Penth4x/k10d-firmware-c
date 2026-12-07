@@ -34,7 +34,7 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
   uint32_t *apuStack_44 [3];
   uint8_t auStack_38 [4];
   uint32_t uStack_34;
-  uint8_t auStack_30 [4];
+  uint8_t auStack_30 [8];
   uint32_t uStack_2c;
   uint8_t auStack_28 [8];
   uint32_t auStack_20[2];
@@ -81,8 +81,10 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
       sVar1 = *(short *)(iVar4 + 0x10);
       uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0));
       (*(code *)0x1045bc90/*ROM*/)(auStack_18,&param_1->field_0x10,uVar2);
-      *(uint32_t *)auStack_20 = *(uint32_t *)auStack_28;
-      auStack_20[1] = uStack_2c;
+      *(uint32_t *)auStack_28 = *(uint32_t *)auStack_18;
+      *(uint32_t *)((uint8_t *)auStack_28 + 4) = *(uint32_t *)((uint8_t *)auStack_18 + 4);
+      *(uint32_t *)auStack_30 = *(uint32_t *)auStack_28;
+      *(uint32_t *)((uint8_t *)auStack_30 + 4) = *(uint32_t *)((uint8_t *)auStack_28 + 4);
       (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar6,auStack_30,uVar2);
       free_heap_block_if_flagged_1045bc54(auStack_30,2);
       free_heap_block_if_flagged_1045bc54(auStack_28,2);

@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void refresh_settings_if_dirty_1046cae4(int param_1)
+uint32_t refresh_settings_if_dirty_1046cae4(int param_1)
 
 {
   bool bVar1;
@@ -24,6 +24,5 @@ void refresh_settings_if_dirty_1046cae4(int param_1)
   if (bVar1) {
     settings_refresh_working_copy(*(void **)(param_1 + 8));
   }
-  setting_get(*(int *)(param_1 + 8),0xa5);
-  return;
+  return setting_get(*(int *)(param_1 + 8),0xa5);
 }

@@ -6534,10 +6534,10 @@ void call_two_helpers_with_params_1046c9cc(uint32_t param_1,ushort *param_2);
 void collect_and_forward_object_state(uint32_t param_1,void *param_2);
 void process_two_param_blocks(int param_1,uint16_t *param_2,uint16_t *param_3);
 void call_two_helpers_with_byte(uint32_t param_1,uint16_t *param_2,uint32_t param_3,uint8_t param_4);
-void call_two_helpers_with_zeroed_struct(uint32_t param_1,void *param_2);
+uint32_t call_two_helpers_with_zeroed_struct(uint32_t,void *);
 void call_single_helper_1046cadc(uint32_t param_x0, uint32_t param_x1);
-void refresh_settings_if_dirty_1046cae4(int param_1);
-void refresh_settings_if_dirty_1046cb1a(int param_1);
+uint32_t refresh_settings_if_dirty_1046cae4(int);
+uint32_t refresh_settings_if_dirty_1046cb1a(int);
 bool check_setting_0xa7_enabled(int param_1);
 bool check_setting_0xa8_enabled(int param_1);
 bool check_setting_0x96_enabled(int param_1);
@@ -6550,7 +6550,7 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
 void compute_exposure_offset_delta(uint32_t param_1,int *param_2,uint16_t *param_3,uint32_t param_4,
                  uint8_t param_5);
 void convert_ms_to_fixed_point(uint32_t param_1,uint16_t *param_2,uint param_3);
-void convert_time_to_ticks(uint32_t param_1,int *param_2,ushort *param_3);
+uint32_t convert_time_to_ticks(uint32_t,int *,ushort *);
 int read_table_entry_with_offset(uint32_t param_1,int param_2,int param_3);
 bool call_helper_with_two_word_struct(uint32_t param_1,ushort *param_2);
 bool query_two_word_result(uint32_t param_1,uint16_t *param_2);

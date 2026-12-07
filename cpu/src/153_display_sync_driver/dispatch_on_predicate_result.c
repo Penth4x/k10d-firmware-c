@@ -25,12 +25,10 @@ uint32_t dispatch_on_predicate_result(int param_1)
   
   bVar2 = check_setting_0x96_enabled(param_1);
   if (bVar2) {
-    refresh_settings_if_dirty_1046cb1a(param_1);
-    uVar1 = extraout_r4;
+    uVar1 = refresh_settings_if_dirty_1046cb1a(param_1);
   }
   else {
-    refresh_settings_if_dirty_1046cae4(param_1);
-    uVar1 = extraout_r4_00;
+    uVar1 = refresh_settings_if_dirty_1046cae4(param_1);
   }
   return uVar1;
 }

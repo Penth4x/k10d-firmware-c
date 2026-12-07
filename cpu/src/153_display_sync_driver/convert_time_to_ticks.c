@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void convert_time_to_ticks(uint32_t param_1,int *param_2,ushort *param_3)
+uint32_t convert_time_to_ticks(uint32_t param_1,int *param_2,ushort *param_3)
 
 {
   uint uVar1;
@@ -23,5 +23,5 @@ void convert_time_to_ticks(uint32_t param_1,int *param_2,ushort *param_3)
     iVar3 = -1;
   }
   *param_2 = iVar3;
-  return;
+  return (uint32_t)iVar3;
 }
