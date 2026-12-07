@@ -1593,9 +1593,13 @@ class TestHwModeAndCaching(unittest.TestCase):
     def test_default_hw_mode_is_stub_and_full_enables_subcpu(self):
         self.assertEqual(dh.HW_MODE, 'stub')
         self.assertNotIn('FRN_SUBCPU', dh.ENV)
+        self.assertNotIn('FRN_INPUT_IDLE_IGNORE', dh.ENV)
         self.assertNotIn('FRN_SUBCPU', dh.qemu_env())
+        self.assertNotIn('FRN_INPUT_IDLE_IGNORE', dh.qemu_env())
         with mock.patch.object(dh, 'HW_MODE', 'full'):
-            self.assertEqual(dh.qemu_env().get('FRN_SUBCPU'), '1')
+            qe = dh.qemu_env()
+            self.assertEqual(qe.get('FRN_SUBCPU'), '1')
+            self.assertEqual(qe.get('FRN_INPUT_IDLE_IGNORE'), '2,5,6,23')
 
     def test_all_qemu_entry_points_pass_frn_subcpu_in_full_mode(self):
         steps = ['idle=10:mark', 'idle=20:mark']
@@ -1737,6 +1741,230 @@ class TestHwModeAndCaching(unittest.TestCase):
         self.assertIn('real CPUCOM traffic', c_full)
         self.assertNotIn('companion CPU is emulated', g_stub)
         self.assertNotIn('companion CPU is emulated', c_stub)
+
+
+class TestBootGateStartupCase(unittest.TestCase):
+    def test_startup_gate_failure_becomes_case_0_instead_of_sys_exit(self):
+        badpc_out = (
+            '\n[BADPC] *** call -> 0x00000000  (below firmware base 0x10000000 = NULL / wild pointer) ***\n'
+            '        FROM pc=0x109cd4e8  rp=0x10a3bfa4  sp=0x801c635c\n'
+            '        r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            work = os.path.join(tmp, 'work')
+            os.makedirs(work)
+            stock_et = os.path.join(tmp, 'stock_boot.etr')
+            cand_et = os.path.join(work, 'cand_boot.etr')
+            cand_map = cand_et + '.map'
+            open(stock_et, 'wb').write(b'S')
+            open(cand_et, 'wb').write(b'C')
+            open(cand_map, 'w').write('M')
+            scen = os.path.join(tmp, 's.txt')
+            open(scen, 'w').write('idle=10:mark\n')
+
+            gate_res = dict(
+                settled=False, badpc=True, stock_share=0.2, identical=1,
+                diverging=['t6: stock 20 calls, cand 5 calls, first divergence at call #5'],
+                diff='t6: stock 20 calls, cand 5 calls, first divergence at call #5\n',
+                stock=stock_et, cand=cand_et, cand_map=cand_map, out=badpc_out,
+            )
+            seen_states = []
+
+            def fake_agent(state, turns):
+                seen_states.append(dict(state))
+                s = dh.Session(state['case'])
+                s.submitted = dict(class_id='B-6', summary='fix boot crash', evidence='ev')
+                state['submitted'] = s.submitted
+                return s
+
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'CASE_MEM', os.path.join(work, 'cm')), \
+                 mock.patch.object(dh, 'check_reasoning_budget'), \
+                 mock.patch.object(dh, 'dirty_files', return_value=set()), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'gate', return_value=(False, gate_res)), \
+                 mock.patch.object(dh, 'cand_fn', return_value=('check_and_clear_two_flags', 0x1e, 'prev_fn')), \
+                 mock.patch.object(dh, 'cand_fn_size', return_value=0x40), \
+                 mock.patch.object(dh, 'agent', side_effect=fake_agent), \
+                 mock.patch.object(dh, 'judge', return_value=True), \
+                 mock.patch.object(sys, 'argv', ['divergence_harness.py', '--cases', '1', '--scenario', scen]):
+                dh.main()
+
+            self.assertEqual(len(seen_states), 1)
+            case0 = seen_states[0]['case']
+            self.assertTrue(case0['is_boot_gate'])
+            self.assertEqual(case0['stock'], stock_et)
+            self.assertEqual(case0['cand'], os.path.join(work, 'cand_case.etr'))
+            self.assertTrue(os.path.exists(case0['cand']))
+            self.assertEqual(case0['contexts'], ['t6'])
+            self.assertIsNotNone(case0['crash'])
+            self.assertEqual(case0['crash']['fn'], 'check_and_clear_two_flags')
+            self.assertTrue(dh.case_key(case0).startswith('boot_t6_5'))
+
+            # case_text renders boot-gate heading and crash details
+            s = dh.Session(case0)
+            s.t_align = lambda *a: '(align)'
+            with mock.patch.object(dh, 'crash_tail', return_value=('t6', 'tail')), \
+                 mock.patch.object(dh, 'HW_MODE', 'full'):
+                txt = dh.case_text(case0, s)
+            self.assertIn('CASE: boot regression gate failed', txt)
+            self.assertIn('check_and_clear_two_flags+0x1e', txt)
+            self.assertIn('companion CPU is emulated', txt)
+
+    def test_boot_gate_try_fix_uses_boot_trace_and_judge_verdicts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = os.path.join(tmp, 'work')
+            os.makedirs(work)
+            case = dict(
+                is_boot_gate=True, step=0, step_text='boot gate',
+                stock=os.path.join(tmp, 'sb.etr'), cand=os.path.join(work, 'cand_case.etr'),
+                cand_map=os.path.join(work, 'cand_case.etr.map'), script=[dh.BOOT_INPUT],
+                diff='t6: stock 20 calls, cand 5 calls, first divergence at call #5\n',
+                contexts=['t6'],
+                crash=dict(text='[BADPC] *** call -> 0x00000000', kind='call', pc=0x109cd4e8,
+                           pc_fn='check_and_clear_two_flags+0x1e', fn='check_and_clear_two_flags',
+                           bare=False, culprit='check_and_clear_two_flags'),
+                gate=dict(settled=False, badpc=True, stock_share=0.2, identical=1, diverging=['t6']),
+            )
+            s = dh.Session(case)
+            s.touched.add('cpu/src/g0/foo.c')
+            s._edit_sig = lambda: 'sig1'
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'boot_trace', return_value=(0, '')) as m_bt, \
+                 mock.patch.object(dh, 'run_scenario', side_effect=AssertionError('must use boot_trace')), \
+                 mock.patch.object(dh, 'snapshot_map', return_value=os.path.join(work, 'try.map')), \
+                 mock.patch.object(dh, 'sh', return_value=(0, 't6: 20 calls identical\n')):
+                out = s.t_try_fix()
+            m_bt.assert_called_once()
+            self.assertIn('did NOT crash', out)
+            self.assertEqual(s.last_try_info['verdict'], 'better')
+
+            # judge() accepts when gate() now passes
+            state = dict(case=dict(case), sc=dict(reached=-1, fail_step=0, passed=False, screen=None),
+                         submitted=dict(class_id='B-6', summary='fix', evidence='ev'),
+                         touched=[], before_sig='', prior='', att=0)
+            args = mock.MagicMock(commit=False)
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'gate', return_value=(True, dict(settled=True, badpc=False, stock_share=0.2, identical=2, diverging=[], diff='t6: 20 calls identical\n', out=''))):
+                self.assertTrue(dh.judge(state, ['idle=10:mark'], args))
+
+            # judge() rejects when crash and diff are unchanged
+            same_badpc = (
+                '[BADPC] *** call -> 0x00000000\n'
+                '        FROM pc=0x109cd4e8  rp=0x10a3bfa4  sp=0x801c635c\n'
+                '        r4=00000000 r5=00000000 r6=00000000 r7=00000000\n'
+            )
+            orig_diff = case['diff_orig']
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'gate', return_value=(False, dict(settled=False, badpc=True, stock_share=0.2, identical=1, diverging=['t6'], diff=orig_diff, out=same_badpc))), \
+                 mock.patch.object(dh, 'cand_fn', return_value=('check_and_clear_two_flags', 0x1e, 'prev')), \
+                 mock.patch.object(dh, 'cand_fn_size', return_value=0x40), \
+                 mock.patch.object(dh, 'sh', return_value=(0, '')), \
+                 mock.patch.object(dh, 'revert'):
+                self.assertFalse(dh.judge(state, ['idle=10:mark'], args))
+                self.assertIn('boot regression gate still fails with no progress', state['prior'])
+
+
+class TestPrototypeCallerCompilation(unittest.TestCase):
+    def _setup_two_caller_tree(self, root):
+        os.makedirs(os.path.join(root, 'cpu', 'include'), exist_ok=True)
+        os.makedirs(os.path.join(root, 'cpu', 'src', '001_mod'), exist_ok=True)
+        with open(os.path.join(root, 'cpu', 'include', 'funcs.h'), 'w') as fh:
+            fh.write(
+                'void other_fn(void);\n'
+                'void target_fn(int a, int b);\n'
+                'void caller_a(void);\n'
+                'void caller_b(void);\n'
+            )
+        with open(os.path.join(root, 'cpu', 'src', '001_mod', 'target_fn.c'), 'w') as fh:
+            fh.write('/* @k10d target_fn @ 0x10545140\n * @end */\nvoid target_fn(int a, int b, int c) {}\n')
+        with open(os.path.join(root, 'cpu', 'src', '001_mod', 'caller_a.c'), 'w') as fh:
+            fh.write('/* @k10d caller_a @ 0x10545200\n * @end */\nvoid caller_a(void) {\n  target_fn(1, 2);\n}\n')
+        with open(os.path.join(root, 'cpu', 'src', '001_mod', 'caller_b.c'), 'w') as fh:
+            fh.write('/* @k10d caller_b @ 0x10545300\n * @end */\nvoid caller_b(void) {\n  target_fn(3, 4);\n}\n')
+        with open(os.path.join(root, 'cpu', 'src', '001_mod', 'comment_only.c'), 'w') as fh:
+            fh.write('/* @k10d comment_only @ 0x10545400\n * mentions target_fn(1, 2)\n * @end */\nvoid comment_only(void) {}\n')
+
+    def test_set_prototype_compiles_all_callers_and_submit_blocks_until_fixed(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._setup_two_caller_tree(root)
+
+            def fake_compile(fn):
+                p = os.path.join(root, 'cpu', 'src', '001_mod', fn + '.c')
+                body = open(p).read()
+                if fn in ('caller_a', 'caller_b'):
+                    # Require 3 arguments in every target_fn(...) call after prototype change
+                    m = dh.re.search(r'target_fn\(([^)]*)\)', body)
+                    if m and len([x for x in m.group(1).split(',') if x.strip()]) < 3:
+                        return 'COMPILE FAILED: E4165B: too few arguments in function call'
+                return 'compiles'
+
+            s = dh.Session({'stock': 's.etr', 'cand': 'c.etr', 'diff': ''})
+            s.t_compile = fake_compile
+            s._has_net_diff = lambda: True
+
+            with mock.patch.object(dh, 'ROOT', root), \
+                 mock.patch.object(dh, 'sh', return_value=(1, '')):
+                # 1. set_prototype checks BOTH callers and ignores comment_only.c
+                out = s.t_set_prototype('target_fn', 'void target_fn(int a, int b, int c);')
+                self.assertIn('CALLER COMPILE FAILURES (2 of 2 caller(s)', out)
+                self.assertIn('caller_a', out)
+                self.assertIn('caller_b', out)
+                self.assertIn('target_fn(1, 2);', out)
+                self.assertIn('target_fn(3, 4);', out)
+                self.assertNotIn('comment_only', out)
+
+                # 2. submit refuses while both callers fail
+                sub1 = s.t_submit('B-3', 'add 3rd arg', 'stock pushes 3rd arg')
+                self.assertTrue(sub1.startswith('NOT SUBMITTED:'))
+                self.assertIn('caller_a', sub1)
+                self.assertIn('caller_b', sub1)
+                self.assertIsNone(s.submitted)
+
+                # 3. fix caller_a only -> submit still refuses on caller_b
+                with open(os.path.join(root, 'cpu', 'src', '001_mod', 'caller_a.c'), 'w') as fh:
+                    fh.write('/* @k10d caller_a @ 0x10545200\n * @end */\nvoid caller_a(void) {\n  target_fn(1, 2, 0);\n}\n')
+                s.touched.add('cpu/src/001_mod/caller_a.c')
+                sub2 = s.t_submit('B-3', 'add 3rd arg', 'stock pushes 3rd arg')
+                self.assertTrue(sub2.startswith('NOT SUBMITTED:'))
+                self.assertNotIn('caller_a', sub2)
+                self.assertIn('caller_b', sub2)
+                self.assertIsNone(s.submitted)
+
+                # 4. fix caller_b too -> submit succeeds
+                with open(os.path.join(root, 'cpu', 'src', '001_mod', 'caller_b.c'), 'w') as fh:
+                    fh.write('/* @k10d caller_b @ 0x10545300\n * @end */\nvoid caller_b(void) {\n  target_fn(3, 4, 0);\n}\n')
+                s.touched.add('cpu/src/001_mod/caller_b.c')
+                sub3 = s.t_submit('B-3', 'add 3rd arg', 'stock pushes 3rd arg')
+                self.assertTrue(sub3.startswith('submitted'))
+                self.assertIsNotNone(s.submitted)
+
+    def test_submit_catches_funcs_h_change_from_git_diff_without_set_prototype(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._setup_two_caller_tree(root)
+            s = dh.Session({'stock': 's.etr', 'cand': 'c.etr', 'diff': ''})
+            s.touched.add('cpu/include/funcs.h')
+            s._has_net_diff = lambda: True
+            s.t_compile = lambda fn: 'COMPILE FAILED: E4165B: too few arguments' if fn == 'caller_b' else 'compiles'
+
+            fake_diff = (
+                'diff --git a/cpu/include/funcs.h b/cpu/include/funcs.h\n'
+                '--- a/cpu/include/funcs.h\n'
+                '+++ b/cpu/include/funcs.h\n'
+                '@@ -1,3 +1,3 @@\n'
+                '-void target_fn(int a, int b);\n'
+                '+void target_fn(int a, int b, int c);\n'
+            )
+            with mock.patch.object(dh, 'ROOT', root), \
+                 mock.patch.object(dh, 'sh', return_value=(0, fake_diff)):
+                sub = s.t_submit('B-3', 'add 3rd arg', 'ev')
+            self.assertTrue(sub.startswith('NOT SUBMITTED:'))
+            self.assertIn('caller_b', sub)
+            self.assertIn('target_fn(3, 4);', sub)
+            self.assertIsNone(s.submitted)
 
 
 if __name__ == '__main__':

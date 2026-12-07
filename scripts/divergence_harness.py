@@ -34,9 +34,10 @@ WORK = os.path.join(ROOT, 'cpu', 'out', 'harness')
 LLM = os.environ.get('HARNESS_LLM', 'http://localhost:8841/v1/chat/completions')
 MODEL = os.environ.get('HARNESS_MODEL', 'qwen3.8-27b')
 HW_MODES = {
-    'full': {'FRN_SUBCPU': '1'},
+    'full': {'FRN_SUBCPU': '1', 'FRN_INPUT_IDLE_IGNORE': '2,5,6,23'},
     'stub': {},
 }
+_HW_MODE_KEYS = sorted({k for v in HW_MODES.values() for k in v})
 HW_MODE = os.environ.get('HARNESS_HW_MODE', 'stub')
 if HW_MODE not in HW_MODES:
     raise ValueError('unknown HW_MODE %r (expected one of %s)' % (HW_MODE, sorted(HW_MODES)))
@@ -50,7 +51,8 @@ def hw_env(mode=None):
 def _build_env():
     e = dict(os.environ, SOFTUNE='/home/memorai/k10d-re/softune', FW131=STOCK_BIN,
              FRN_ETRACE_REGS='1')     # traces carry r8-r11 at every call/return (clobber_check)
-    e.pop('FRN_SUBCPU', None)
+    for k in _HW_MODE_KEYS:
+        e.pop(k, None)
     e.update(hw_env())
     return e
 
@@ -59,7 +61,8 @@ ENV = _build_env()
 def qemu_env(extra_env=None):
     """Environment for every QEMU invocation, always matching the active HW_MODE."""
     e = dict(ENV)
-    e.pop('FRN_SUBCPU', None)
+    for k in _HW_MODE_KEYS:
+        e.pop(k, None)
     e.update(hw_env())
     if extra_env:
         e.update(extra_env)
@@ -140,17 +143,18 @@ def gate():
         if rc != 0: sys.exit('stock boot did not settle (%s): %s' % (BOOT_INPUT, out[-500:]))
     et = os.path.join(WORK, 'cand_boot.etr')
     rc, out = boot_trace(CAND_BIN, et)
-    snapshot_map(et)
+    cm = snapshot_map(et)
     badpc = '[BADPC]' in out
     settled = rc == 0
     rc, share = sh(['python3', os.path.join(HERE, 'stock_share.py'), et, '--top', '0'], timeout=3600)
     m = re.search(r'\(([\d.]+)%\)', share); pct = float(m.group(1)) if m else 100.0
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', sb, et, '--ctx', '6', '--deref'], timeout=3600,
-                  env=dict(ENV, ETR_MAP=et + '.map'))
+                  env=dict(ENV, ETR_MAP=cm))
     bad = [l for l in diff.splitlines() if re.match(r'^t\d+:', l) and 'identical' not in l]
     ident = len(re.findall(r'^t\d+: \d+ calls identical', diff, re.M))
     ok = settled and not badpc and pct < 1.0 and not bad
-    return ok, dict(settled=settled, badpc=badpc, stock_share=pct, identical=ident, diverging=bad, diff=diff)
+    return ok, dict(settled=settled, badpc=badpc, stock_share=pct, identical=ident, diverging=bad, diff=diff,
+                    stock=sb, cand=et, cand_map=cm, out=out[-4000:])
 
 def scenario_steps(path):
     return [s for s in ''.join(l for l in open(path) if not l.startswith('#')).replace('\n', '').split(';') if s.strip()]
@@ -1037,7 +1041,7 @@ class _CenteredMatcher(difflib.SequenceMatcher):
 
 class Session:
     def __init__(self, case):
-        self.case = case; self.touched = set(); self.submitted = None; self.notes = []
+        self.case = case; self.touched = set(); self.changed_protos = set(); self.submitted = None; self.notes = []
         self._first_div_cache = {}; self.last_try_info = None
 
     def _edit_sig(self):
@@ -2572,8 +2576,15 @@ class Session:
         if name not in FIXERS: return 'unknown fixer; available: ' + ', '.join(FIXERS)
         argv = ['python3', os.path.join(HERE, FIXERS[name][0])] + FIXERS[name][1:] + (['--apply'] if apply else [])
         rc, out = sh(argv, timeout=3600)
-        if apply: self.touched |= self._snapshot()      # the tree was clean at start: every change is ours
-        return '\n'.join(out.splitlines()[-40:])
+        tail = '\n'.join(out.splitlines()[-40:])
+        if apply:
+            self.touched |= self._snapshot()      # the tree was clean at start: every change is ours
+            if 'cpu/include/funcs.h' in self.touched:
+                protos = self._all_changed_prototypes()
+                if protos:
+                    self.changed_protos |= protos
+                    tail += '\n' + self._format_proto_caller_report(protos)
+        return tail
 
     def t_write_source(self, function, code):
         p = src_path(function)
@@ -2867,7 +2878,11 @@ class Session:
             return 'BUILD FAILED -- fix the code: %s' % (errs[:6] or tail[-800:])
         ct = os.path.join(WORK, 'try_case.etr')
         scr = self.case.get('screen_sig')
-        r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct, frames=ct + '.frames' if scr else None)
+        if self.case.get('is_boot_gate'):
+            rc_b, out_b = boot_trace(CAND_BIN, ct)
+            r = dict(out=out_b[-4000:], badpc='[BADPC]' in out_b, settled=(rc_b == 0))
+        else:
+            r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct, frames=ct + '.frames' if scr else None)
         tmap = snapshot_map(ct)
         rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4', '--deref'], timeout=3600,
                       env=dict(ENV, ETR_MAP=tmap))
@@ -3047,21 +3062,111 @@ class Session:
         res = ['re-applied attempt %s: %s' % (attempt, ', '.join(files))]
         for f in files:
             if f.endswith('.c'): res.append(self.t_check_compiled(os.path.basename(f)[:-2])[:3000])
+        if 'cpu/include/funcs.h' in files:
+            protos = self._extract_proto_names(open(patch, errors='replace').read()) | self._all_changed_prototypes()
+            if protos:
+                self.changed_protos |= protos
+                res.append(self._format_proto_caller_report(protos))
         return '\n'.join(res)
+
+    @staticmethod
+    def _extract_proto_names(diff_text):
+        """Extract function names whose prototype lines were added/removed in a funcs.h diff."""
+        names = set()
+        in_funcs_h = ('diff --git' not in diff_text)
+        for line in diff_text.splitlines():
+            if line.startswith('diff --git '):
+                in_funcs_h = 'cpu/include/funcs.h' in line
+                continue
+            if not in_funcs_h:
+                continue
+            if line.startswith(('+++', '---', '@@')):
+                continue
+            if line.startswith(('+', '-')):
+                body = A_mask(line[1:]).strip()
+                m = re.match(r'^[\w\s\*]+?\b([A-Za-z_]\w*)\s*\(', body)
+                if m and m.group(1) not in ('if', 'for', 'while', 'switch', 'return', 'sizeof'):
+                    names.add(m.group(1))
+        return names
+
+    def _all_changed_prototypes(self):
+        """All function names whose prototype in cpu/include/funcs.h changed in this session."""
+        names = set(self.changed_protos)
+        if 'cpu/include/funcs.h' in self.touched:
+            rc, out = sh(['git', 'diff', 'HEAD', '--', 'cpu/include/funcs.h'], cwd=ROOT)
+            if rc == 0 and out:
+                names |= self._extract_proto_names(out)
+        return names
+
+    def _find_callers(self, name):
+        """Return sorted [(rel_path, fn_stem, [(lineno, line_text), ...])] for C files calling `name(...)`."""
+        rx = re.compile(r'\b%s\s*\(' % re.escape(name))
+        callers = []
+        src_glob = os.path.join(ROOT, 'cpu', 'src', '*', '*.c')
+        for p in sorted(glob.glob(src_glob)):
+            fn_stem = os.path.basename(p)[:-2]
+            if fn_stem == name:
+                continue
+            with open(p, errors='replace') as fh:
+                raw = fh.read()
+            masked = A_mask(raw)
+            hits = []
+            raw_lines = raw.splitlines()
+            for idx, ml in enumerate(masked.splitlines()):
+                if rx.search(ml):
+                    hits.append((idx + 1, raw_lines[idx].strip()))
+            if hits:
+                callers.append((os.path.relpath(p, ROOT), fn_stem, hits))
+        return callers
+
+    def _check_prototype_callers(self, names):
+        """Compile every caller of every function in `names`; return (total_checked, failures)."""
+        checked = set()
+        failures = []
+        for name in sorted(names):
+            for rel, fn_stem, hits in self._find_callers(name):
+                key = (name, fn_stem)
+                if key in checked:
+                    continue
+                checked.add(key)
+                r = self.t_compile(fn_stem)
+                if not r.startswith('compiles'):
+                    failures.append((name, rel, fn_stem, hits, r))
+        return len(checked), failures
+
+    def _format_proto_caller_report(self, names):
+        total, failures = self._check_prototype_callers(names)
+        if not failures:
+            return 'caller check (%s): all %d caller(s) compile cleanly.' % (', '.join(sorted(names)), total)
+        lines = ['CALLER COMPILE FAILURES (%d of %d caller(s) broken by prototype change):' % (len(failures), total)]
+        for pname, rel, fn_stem, hits, err in failures:
+            call_desc = '; '.join('L%d: %s' % (ln, txt[:140]) for ln, txt in hits[:4])
+            if len(hits) > 4:
+                call_desc += ' (+%d more)' % (len(hits) - 4)
+            lines.append('  - %s (%s) calling %s [%s]\n    %s' % (fn_stem, rel, pname, call_desc, err[:350]))
+        return '\n'.join(lines)
 
     def t_set_prototype(self, name, prototype):
         """replace a function's prototype in cpu/include/funcs.h (needed when a fix adds or changes
-        parameters: the definition must match its declaration). Callers are rebuilt by the build."""
+        parameters: the definition must match its declaration) and compile every caller of `name`."""
         proto = prototype.strip()
         if not proto.endswith(';'): proto += ';'
         if not re.search(r'\b%s\s*\(' % re.escape(name), proto): return 'the prototype must declare %s' % name
-        fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h'); t_ = open(fh, errors='replace').read()
+        fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h')
+        with open(fh, errors='replace') as fp:
+            t_ = fp.read()
         rx = re.compile(r'(?m)^[^\n;]*\b%s\s*\([^;]*\);[^\n]*$' % re.escape(name))
         hits = rx.findall(t_)
         if len(hits) != 1: return '%d prototype lines for %s in funcs.h; expected exactly 1' % (len(hits), name)
-        open(fh, 'w').write(rx.sub(lambda m: proto, t_, count=1))
+        with open(fh, 'w') as fp:
+            fp.write(rx.sub(lambda m: proto, t_, count=1))
         self.touched.add('cpu/include/funcs.h')
-        return 'funcs.h: %s  ->  %s\n%s' % (hits[0].strip(), proto, self.t_compile(name) if src_path(name) else '')
+        self.changed_protos.add(name)
+        parts = ['funcs.h: %s  ->  %s' % (hits[0].strip(), proto)]
+        if src_path(name):
+            parts.append(self.t_compile(name))
+        parts.append(self._format_proto_caller_report({name}))
+        return '\n'.join(parts)
 
     def t_submit(self, class_id, summary, evidence):
         if not self.touched or not self._has_net_diff():
@@ -3080,6 +3185,15 @@ class Session:
         if bad:
             return ('NOT SUBMITTED: edited files do not compile -- fix them first (a changed signature needs '
                     'set_prototype too):\n' + '\n'.join(bad))
+        protos = self._all_changed_prototypes()
+        if protos:
+            _, pfail = self._check_prototype_callers(protos)
+            if pfail:
+                lines = ['NOT SUBMITTED: caller(s) of changed prototype(s) do not compile -- update them first:']
+                for pname, rel, fn_stem, hits, err in pfail:
+                    call_desc = '; '.join('L%d: %s' % (ln, txt[:140]) for ln, txt in hits[:4])
+                    lines.append('  - %s (%s) calling %s [%s]\n    %s' % (fn_stem, rel, pname, call_desc, err[:350]))
+                return '\n'.join(lines)
         self.submitted = dict(class_id=class_id, summary=summary, evidence=evidence)
         return 'submitted; the driver will rebuild and judge it'
 
@@ -3444,7 +3558,10 @@ def case_text(case, s):
     """ONE lead. A divergence in a task context comes before the crash it leads to (the crash ends
     the trace), so the lead is the EARLIEST divergence in the crashing context -- or in the first
     diverging task context -- and the crash is shown as its downstream symptom, not a second lead."""
-    parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
+    if case.get('is_boot_gate'):
+        parts = ['CASE: boot regression gate failed (%s).' % case['step_text']]
+    else:
+        parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
     if hw_mode_note():
         parts.append('HARDWARE: ' + hw_mode_note())
     if case.get('screen'):
@@ -3606,6 +3723,7 @@ def agent(state, turns):
     """run (or continue) the model session held in state['msgs']"""
     case = state['case']; s = Session(case)
     s.touched = set(state.get('touched', []))
+    s.changed_protos = set(state.get('changed_protos', []))
     s.last_try_info = state.get('last_try_info')
     if not state.get('msgs'):
         live('\n\n#################### CASE: scenario step %d (%s), attempt %d ####################\n'
@@ -3705,7 +3823,7 @@ def agent(state, turns):
             msgs.append({'role': 'user', 'content': 'Your last thinking went round in a loop (the same sentences '
                          'repeated %d times). Stop re-deriving: note what you have established, then take the '
                          'next concrete step (a tool call that tests your hypothesis, or a fix).' % looped})
-        state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['submitted'] = s.submitted
+        state['turn'] = turn + 1; state['touched'] = sorted(s.touched); state['changed_protos'] = sorted(s.changed_protos); state['submitted'] = s.submitted
         state['notes'] = s.notes; state['last_try_info'] = s.last_try_info
         save(state)
         hot_reload()        # a turn boundary: tools done, checkpoint saved, no model call in flight
@@ -3761,6 +3879,48 @@ def screen_sig(sd, cd):
     pa, pb = FR.rgb(sd, j), FR.rgb(cd, j)
     return (j, FR.regions(pa, pb)[1] if pa and pb else None)
 
+def boot_gate_case(state, g):
+    """Turn a failed boot regression gate() result into a fixable case (case 0 at startup,
+    or the next case if a partial boot fix still leaves a boot failure)."""
+    import shutil
+    os.makedirs(WORK, exist_ok=True)
+    ct = os.path.join(WORK, 'cand_case.etr')
+    cm = ct + '.map'
+    src_cand = g.get('cand')
+    if src_cand and os.path.exists(src_cand) and os.path.abspath(src_cand) != os.path.abspath(ct):
+        shutil.copyfile(src_cand, ct)
+    src_map = g.get('cand_map')
+    if src_map and os.path.exists(src_map) and os.path.abspath(src_map) != os.path.abspath(cm):
+        shutil.copyfile(src_map, cm)
+    out_txt = g.get('out', '')
+    diff_txt = g.get('diff', '')
+    case = dict(
+        is_boot_gate=True,
+        step=0,
+        step_text='boot gate (%s)' % BOOT_INPUT,
+        stock=g.get('stock') or stock_boot_path(),
+        cand=ct if os.path.exists(ct) else (src_cand or ct),
+        cand_map=cm if os.path.exists(cm) else (src_map or cm),
+        script=[BOOT_INPUT],
+        diff=diff_txt,
+        run=dict(out=out_txt, badpc=g.get('badpc', False), settled=g.get('settled', False)),
+        contexts=[l.split(':')[0] for l in summary_lines(diff_txt) if l.startswith('t')][:4],
+        crash=crash_of(out_txt),
+        gate=dict(settled=g.get('settled', False), badpc=g.get('badpc', False),
+                  stock_share=g.get('stock_share', 0.0), identical=g.get('identical', 0),
+                  diverging=list(g.get('diverging') or [])),
+    )
+    log('case %d: boot regression gate failed (settled=%s badpc=%s share=%.2f%% diverging=%d)' % (
+        state['n'], case['gate']['settled'], case['gate']['badpc'], case['gate']['stock_share'],
+        len(case['gate']['diverging'])))
+    mem = case_memory_load(case)
+    if mem: log('case memory: %d earlier run(s) of this case -- their findings start the prior' % mem.count('\n=== run'))
+    state.update(case=case, sc=dict(reached=-1, fail_step=0, passed=False, screen=None),
+                 before_sig='\n'.join(summary_lines(diff_txt)), prior=mem, att=0, msgs=None, turn=0,
+                 touched=[], changed_protos=[], submitted=None, last_try_info=None, phase='session')
+    save(state)
+    return state
+
 def new_case(state, steps):
     sc = run_scenario(steps, os.path.join(WORK, 'scenario'), frames=os.path.join(WORK, 'scenario_frames'))
     sj, stext, ssig = screen_check(steps, sc)
@@ -3789,7 +3949,7 @@ def new_case(state, steps):
     state.update(case=case, sc=dict(reached=sc['reached'], fail_step=sc['fail_step'], passed=sc['passed'],
                                     screen=list(ssig) if ssig else None),
                  before_sig='\n'.join(summary_lines(case['diff'])), prior=mem, att=0, msgs=None, turn=0,
-                 touched=[], submitted=None, last_try_info=None, phase='session')
+                 touched=[], changed_protos=[], submitted=None, last_try_info=None, phase='session')
     save(state)
     return True
 
@@ -3799,6 +3959,26 @@ def judge(state, steps, a):
     ok, errs, tail = build()
     verdict = None
     if not ok: verdict = 'build failed: %s' % errs[:5]
+    elif state['case'].get('is_boot_gate'):
+        g_ok, g = gate()
+        if not g_ok:
+            orig_diff = state['case'].get('diff_orig') or state['case']['diff']
+            orig_crash = state['case'].get('crash')
+            new_crash = crash_of(g.get('out', ''))
+            worse, better, _, diff_rows = _compare_task_diffs(orig_diff, g.get('diff', ''))
+            orig_share = (state['case'].get('gate') or {}).get('stock_share', 0.0)
+            if worse:
+                details = '; '.join('%s (%s)' % (ctx, v) for ctx, v, _, _ in diff_rows if ctx in worse)
+                verdict = 'boot gate task regression: %s' % details
+            elif g.get('stock_share', 0.0) >= 1.0 and orig_share < 1.0:
+                verdict = 'boot gate stock share regressed: %.2f%%' % g['stock_share']
+            elif new_crash and not orig_crash:
+                verdict = 'boot gate introduced crash: %s' % new_crash['text'].splitlines()[0]
+            elif not ((orig_crash and not new_crash and not g.get('badpc'))
+                      or (orig_crash and new_crash and new_crash['pc'] != orig_crash['pc'])
+                      or better):
+                verdict = 'boot regression gate still fails with no progress: settled %s, share %.2f%%, badpc %s, diverging %s' % (
+                    g['settled'], g['stock_share'], g['badpc'], g['diverging'][:4])
     else:
         g_ok, g = gate()
         if not g_ok: verdict = 'boot regression gate failed: settled %s, share %.2f%%, badpc %s, diverging %s' % (g['settled'], g['stock_share'], g['badpc'], g['diverging'][:4])
@@ -3909,7 +4089,8 @@ CASE_MEM = os.path.join(WORK, 'case_memory')
 def case_key(case):
     """the same case across runs: the failing step plus the lead (first diverging task context + call)"""
     lead = re.search(r'first (?:r4 ARG )?divergence at call #(\d+)', context_block(case['diff'], (case.get('contexts') or ['?'])[0]))
-    return '%s_%s_%s' % (case.get('step'), (case.get('contexts') or ['?'])[0], lead.group(1) if lead else '?')
+    prefix = 'boot' if case.get('is_boot_gate') else str(case.get('step'))
+    return '%s_%s_%s' % (prefix, (case.get('contexts') or ['?'])[0], lead.group(1) if lead else '?')
 
 def case_memory_load(case):
     p = os.path.join(CASE_MEM, case_key(case) + '.txt')
@@ -4028,11 +4209,16 @@ def main():
         ok, errs, _ = build()
         if not ok: sys.exit('build fails before the harness starts: %s' % errs[:5])
         g_ok, g = gate()
-        if not g_ok: sys.exit('the boot regression gate fails before the harness starts: %s' % {k: v for k, v in g.items() if k != 'diff'})
         state = dict(n=0, phase='new_case')
+        if not g_ok:
+            boot_gate_case(state, g)
     while state['n'] < a.cases:
         if state['phase'] == 'new_case':
-            if not new_case(state, steps):
+            if (state.get('case') or {}).get('is_boot_gate'):
+                g_ok, g = gate()
+                if not g_ok:
+                    boot_gate_case(state, g)
+            if state['phase'] == 'new_case' and not new_case(state, steps):
                 log('scenario PASSES:', a.scenario); os.remove(CKPT); return
         if state['phase'] == 'session':
             s = agent(state, a.turns)
@@ -4041,7 +4227,7 @@ def main():
                 state['prior'] += '\n- attempt %d: ran out of turns without a fix.%s' % (
                     state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.')
                 restore_case(state)
-                state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None,
+                state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], changed_protos=[], submitted=None,
                              notes=[], seen={}, handoff_done=False, last_try_info=None)
             else:
                 state['phase'] = 'judging'
@@ -4050,7 +4236,7 @@ def main():
             if judge(state, steps, a):
                 state.update(n=state['n'] + 1, phase='new_case'); save(state); continue
             restore_case(state)
-            state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], submitted=None, phase='session',
+            state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], changed_protos=[], submitted=None, phase='session',
                          notes=[], seen={}, handoff_done=False, last_try_info=None)
             save(state)
         if state['phase'] == 'session' and state['att'] >= a.attempts:
