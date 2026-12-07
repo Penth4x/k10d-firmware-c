@@ -2516,12 +2516,15 @@ def llm(messages, turn=0):
         if mode[0] != kind:
             live({'think': '\n--- thinking ---\n', 'say': '\n--- reply ---\n'}[kind]); mode[0] = kind
         live(s)
+    got_done = False
     with urllib.request.urlopen(req, timeout=1800) as r:
         for raw in r:
             line = raw.decode('utf-8', 'ignore').strip()
             if not line.startswith('data:'): continue
             data = line[5:].strip()
-            if data == '[DONE]': break
+            if data == '[DONE]':
+                got_done = True
+                break
             try:
                 delta = json.loads(data)['choices'][0].get('delta', {})
             except Exception:
@@ -2537,6 +2540,8 @@ def llm(messages, turn=0):
                 fn = tc.get('function') or {}
                 if fn.get('name'): acc['function']['name'] = fn['name']
                 if fn.get('arguments'): acc['function']['arguments'] += fn['arguments']
+    if not got_done:
+        raise ConnectionError('truncated SSE stream (EOF before data: [DONE])')
     msg = {'role': 'assistant', 'content': ''.join(content)}
     if reasoning: msg['reasoning_content'] = ''.join(reasoning)
     if tool_acc: msg['tool_calls'] = [tool_acc[k] for k in sorted(tool_acc)]

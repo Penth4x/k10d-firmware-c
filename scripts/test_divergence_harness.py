@@ -909,6 +909,19 @@ class TestCompareArgsStackStruct(unittest.TestCase):
                          {'enable_thinking': True, 'reasoning_effort': 'medium'})
         self.assertEqual(captured['payload']['temperature'], 1.0)
 
+    def test_llm_raises_connection_error_on_truncated_sse_stream(self):
+        class TruncatedResp:
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def __iter__(self):
+                yield b'data: {"choices":[{"delta":{"reasoning_content":"half a thought..."}}]}\n'
+                # EOF without data: [DONE] (e.g. llama-server crash mid-stream)
+        with mock.patch.object(dh.urllib.request, 'urlopen', return_value=TruncatedResp()), \
+             mock.patch.object(dh, 'live', lambda s: None):
+            with self.assertRaises(ConnectionError) as ctx:
+                dh.llm([{'role': 'user', 'content': 'hi'}], turn=20)
+        self.assertIn('[DONE]', str(ctx.exception))
+
     def test_compare_args_surfaces_one_sided_writes_and_unwritten_ram_targets(self):
         s = dh.Session({'stock': 's.etr', 'cand': 'c.etr'})
         es_seq = [
