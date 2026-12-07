@@ -28,7 +28,8 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
 
   switch (cmd_code) {
   case 0x130001:
-    break;
+    set_flg_obj(&obj->field_0xcc, 0x8);
+    return 1;
   case 0x130002:
     obj->field_0xd8 = 1;
     break;

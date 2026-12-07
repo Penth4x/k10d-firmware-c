@@ -11,7 +11,7 @@ void invoke_virtual_slot_two_103ac16a(cls_10565770 *param_1)
 {
   int iVar1;
   
-  iVar1 = *(int *)(*(int *)(param_1->field_0x2c));
+  iVar1 = *(int *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120076,0);
   return;
 }

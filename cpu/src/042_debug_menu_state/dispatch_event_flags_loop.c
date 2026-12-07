@@ -133,7 +133,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
     }
     if (((uStack_c & 0xffff0000) != 0) || (uVar5 = 0, param_1->field_0x40 != '\0')) {
       if (param_1->field_0x40 == '\0') {
-        uVar5 = (*(code *)map_mode_bit_to_field_1039f06e)(param_1);
+        uVar5 = (*(code *)map_mode_bit_to_field_1039f06e)(param_1,(uint32_t)(uStack_c & 0xffff0000));
         dispatch_state_transition_1039ed80((uint32_t)(param_1),(void*)(uVar5));
         uVar5 = extraout_r5_00;
       }
@@ -186,7 +186,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
     }
     if ((uStack_c & 0x8000) != 0) {
       if (param_1->field_0x38 == param_1->field_0x84) {
-        check_and_dispatch_state_change_103ac0ee((int *)(uint32_t)param_1);
+        check_and_dispatch_state_change_103ac0ee((int *)(*(uint32_t *)((int)param_1 + 0x84)));
       }
       else {
         check_kernel_object_id_valid((char *)(param_1->field_0x84 + 0x40));
