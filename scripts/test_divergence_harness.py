@@ -1296,6 +1296,26 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
             '}\n'
         )
         self.assertEqual(dh._frame_cluster_notes(non_escape, 'f4'), [])
+        # 5. `return auStack_14[0];` must NOT be parsed as a frame-local declaration
+        ret_stmt = (
+            'int f5(int *p) {\n'
+            '  int iStack_20;\n'
+            '  int *piStack_1c;\n'
+            '  int auStack_14[2];\n'
+            '  iStack_20 = 0;\n'
+            '  piStack_1c = p;\n'
+            '  if (!p) {\n'
+            '    return auStack_14[0];\n'
+            '  }\n'
+            '  return *(int *)((int)&iStack_20 + 4);\n'
+            '}\n'
+        )
+        _, _, _, _, top_locs, _, _, _ = dh._scan_frame_locals(ret_stmt)
+        self.assertEqual([L['name'] for L in top_locs], ['iStack_20', 'piStack_1c', 'auStack_14'])
+        self.assertTrue(all(L['ty'] != 'return' for L in top_locs))
+        new_ret, _, err_ret = dh._build_frame_struct(ret_stmt, 'iStack_20', 'auStack_14')
+        self.assertIsNone(err_ret)
+        self.assertIn('return _cfg_20.auStack_14[0];', new_ret)
 
     def test_read_source_frame_cluster_note_handles_embedded_struct_subobject(self):
         with tempfile.TemporaryDirectory() as tmp:

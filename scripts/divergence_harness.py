@@ -370,7 +370,8 @@ _FRAME_PRIM_SZ = {
 }
 _STRUCT_LAYOUT_CACHE = {}
 _FRAME_DECL_RE = re.compile(
-    r'^[ \t]+((?:(?:const|volatile|unsigned|signed|struct)\s+)*\w+)\s*(\*+)?\s*'
+    r'^[ \t]+(?!return\b|goto\b|case\b|else\b|sizeof\b|break\b|continue\b|typedef\b|extern\b)'
+    r'((?:(?:const|volatile|unsigned|signed|struct)\s+)*\w+)\s*(\*+)?\s*'
     r'((?:a?[a-z]{1,4}Stack|local)_([0-9a-fA-F]+))\s*'
     r'(\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])?\s*;[^\n]*\n',
     re.M,
