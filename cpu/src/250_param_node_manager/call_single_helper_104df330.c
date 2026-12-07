@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_single_helper_104df330(void)
+void call_single_helper_104df330(int param_1)
 
 {
-  call_single_helper_104dec86(__frv_reg_unset(4));
+  call_single_helper_104dec86(param_1);
   return;
 }

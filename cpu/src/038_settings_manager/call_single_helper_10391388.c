@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_single_helper_10391388(void)
+void call_single_helper_10391388(int param_1)
 
 {
-  call_single_helper_104df330();
+  call_single_helper_104df330(param_1);
   return;
 }

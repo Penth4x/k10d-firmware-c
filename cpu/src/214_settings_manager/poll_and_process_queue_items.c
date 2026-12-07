@@ -28,7 +28,7 @@ void poll_and_process_queue_items(cls_105b7f68 *param_1, uint32_t param_2)
   while( true ) {
     iStack_c = 0;
     bVar2 = eventflag_wai_flg((uint32_t *)(param_1->field_0x44),(uint32_t)(0xffffffff),(uint32_t *)(&iStack_c),(int)(iVar1));
-    if ((iStack_c != 0) && (iVar1 = eventflag_clr_flg((uint32_t *)(param_1->field_0x44), (uint)((uint32_t)param_2)), iVar1 == 0)) break;
+    if ((iStack_c != 0) && (iVar1 = eventflag_clr_flg((uint32_t *)(param_1->field_0x44), (uint)iStack_c), iVar1 == 0)) break;
     iVar1 = _DAT_105a2af0/*ROM*/;
     if (bVar2) {
       iVar1 = dispatch_flagged_subtasks((uint32_t)(param_1),(uint)(iStack_c));
