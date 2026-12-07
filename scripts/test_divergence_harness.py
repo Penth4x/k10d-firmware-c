@@ -2091,7 +2091,7 @@ class TestCrashSourceReporting(unittest.TestCase):
             'crash_with_bomb',
             '/* mentions __frv_reg_unset in comment only */\n'
             'void crash_with_bomb(int a) {\n'
-            '  helper(a, __frv_reg_unset(5));\n'
+            '  helper(a, __frv_reg_unset(5), __frv_reg_unset(6));\n'
             '}\n',
         )
         cr = {
@@ -2112,9 +2112,9 @@ class TestCrashSourceReporting(unittest.TestCase):
             txt = dh.case_text(case, s)
 
         self.assertIn('SYMPTOM -- THE CANDIDATE CRASHED', txt)
-        # Comment-only line 1 must NOT be counted; only real code line 3
-        self.assertIn('WARNING: crash_with_bomb contains 1 __frv_reg_unset(...)', txt)
-        self.assertIn('line 3: helper(a, __frv_reg_unset(5));', txt)
+        # Comment-only line 1 must NOT be counted; two occurrences on line 3 report 2 placeholders
+        self.assertIn('WARNING: crash_with_bomb contains 2 __frv_reg_unset(...)', txt)
+        self.assertIn('line 3: helper(a, __frv_reg_unset(5), __frv_reg_unset(6));', txt)
         self.assertIn('--- C of crash_with_bomb ---', txt)
 
     def test_crash_source_clean_culprit_and_bare_stub(self):
@@ -2137,6 +2137,145 @@ class TestCrashSourceReporting(unittest.TestCase):
                 'fn': 'stub_fn', 'bare': True, 'culprit': None,
             })
             self.assertEqual(bare_out, '')
+
+
+class TestWritableGlobalGuard(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = self.td.name
+        self.work = os.path.join(self.root, 'work')
+        os.makedirs(self.work)
+        os.makedirs(os.path.join(self.root, 'cpu', 'src', '001_mod'))
+        dh._SRC_INDEX_CACHE.clear()
+
+    def tearDown(self):
+        dh._SRC_INDEX_CACHE.clear()
+        self.td.cleanup()
+
+    def _write_fn(self, name, body):
+        p = os.path.join(self.root, 'cpu', 'src', '001_mod', name + '.c')
+        with open(p, 'w') as fh:
+            fh.write(body)
+        dh._SRC_INDEX_CACHE.clear()
+        return p
+
+    def test_detector_distinguishes_writable_vs_const_and_extern(self):
+        self.assertEqual(
+            [(nm, sc) for _, nm, sc in dh._find_writable_static_or_global_vars(
+                'static int s_a = 1;\n'
+                'int g_b;\n'
+                'const char *p_mut = "hi";\n'
+                'const char * const p_ro = "hi";\n'
+                'static const uint8_t tbl[2] = {1, 2};\n'
+                'extern int ext_v;\n'
+                'typedef struct { int x; } T;\n'
+                'struct Tag { int x; };\n'
+                'static int proto(int x);\n'
+                'static void (*fp)(void) = 0;\n'
+                'static void (* const cfp)(void) = 0;\n'
+                'void f(void) {\n'
+                '  static const int k = 1;\n'
+                '  if (k) { static int cnt = 0; cnt++; }\n'
+                '}\n'
+            )],
+            [('s_a', 'file'), ('g_b', 'file'), ('p_mut', 'file'), ('fp', 'file'), ('cnt', 'local')],
+        )
+
+    def test_write_and_edit_source_refuse_new_writable_globals_without_writing(self):
+        orig = '/* @k10d foo @ 0x10100000\n * @end */\n#include "funcs.h"\nvoid foo(void) { return; }\n'
+        p = self._write_fn('foo', orig)
+        s = dh.Session({})
+        s.t_check_compiled = lambda fn: 'compiles.'
+        with mock.patch.object(dh, 'ROOT', self.root):
+            # File-scope static refused
+            r1 = s.t_write_source('foo', '#include "funcs.h"\nstatic int bad_flag = 0;\nvoid foo(void) { bad_flag = 1; }\n')
+            self.assertIn('REFUSED', r1)
+            self.assertIn('bad_flag', r1)
+            self.assertIn('0x10A4xxxx', r1)
+            with open(p) as fh:
+                self.assertEqual(fh.read(), orig)
+            self.assertEqual(s.touched, set())
+
+            # Function-scope static refused by edit_source
+            r2 = s.t_edit_source('foo', 'return;', 'static int calls = 0; calls++; return;')
+            self.assertIn('REFUSED', r2)
+            self.assertIn('calls', r2)
+            self.assertIn('link.opt', r2)
+            with open(p) as fh:
+                self.assertEqual(fh.read(), orig)
+            self.assertEqual(s.touched, set())
+
+            # Read-only static const IS allowed
+            r3 = s.t_write_source('foo', '#include "funcs.h"\nstatic const uint8_t ok_tbl[2] = {1, 2};\nvoid foo(void) { (void)ok_tbl[0]; }\n')
+            self.assertTrue(r3.startswith('written.'))
+            self.assertIn('cpu/src/001_mod/foo.c', s.touched)
+
+    def test_preexisting_writable_global_allowed_while_new_one_refused(self):
+        orig = '/* @k10d bar @ 0x10100010\n * @end */\nstatic int legacy_v = 0;\nvoid bar(void) { legacy_v = 1; }\n'
+        p = self._write_fn('bar', orig)
+        s = dh.Session({})
+        s.t_check_compiled = lambda fn: 'compiles.'
+        with mock.patch.object(dh, 'ROOT', self.root):
+            # Editing body while keeping legacy_v untouched is allowed
+            r_ok = s.t_edit_source('bar', 'legacy_v = 1;', 'legacy_v = 2;')
+            self.assertTrue(r_ok.startswith('edited.'))
+            # Adding a NEW writable global next to legacy_v is refused
+            r_bad = s.t_edit_source('bar', 'static int legacy_v = 0;', 'static int legacy_v = 0;\nstatic int brand_new = 0;')
+            self.assertIn('REFUSED', r_bad)
+            self.assertIn('brand_new', r_bad)
+            self.assertNotIn('legacy_v', r_bad)
+
+    def test_compile_refuses_source_global_and_section_data_backstop(self):
+        p = self._write_fn('baz', 'static int sneaky = 1;\nvoid baz(void) { sneaky++; }\n')
+        s = dh.Session({})
+        with mock.patch.object(dh, 'ROOT', self.root), \
+             mock.patch.object(dh, 'WORK', self.work), \
+             mock.patch.object(dh, '_git_head_source', return_value='void baz(void) {}\n'), \
+             mock.patch.object(dh, 'sh') as m_sh:
+            out = s.t_compile('baz')
+        self.assertIn('COMPILE FAILED', out)
+        self.assertIn('sneaky', out)
+        self.assertIn('0x10A4xxxx', out)
+        m_sh.assert_not_called()
+
+        # Assembler backstop: even if source looks clean (e.g. hidden via macro), .SECTION DATA/INIT is refused
+        self._write_fn('baz', 'void baz(void) {}\n')
+        asm_path = os.path.join(self.work, 'compile_check.asm')
+
+        def fake_fcc(cmd, timeout=None, cwd=None, env=None):
+            with open(asm_path, 'w') as fh:
+                fh.write('\t.SECTION\tINIT, DATA, ALIGN=4\nLI_1:\n\t.DATAB.W 1, 7\n\t.SECTION\tCODE, CODE, ALIGN=2\n_baz:\n\tRET\n\t.END\n')
+            return 0, ''
+
+        fake_tl = mock.MagicMock(stdout='', returncode=0)
+        with mock.patch.object(dh, 'ROOT', self.root), \
+             mock.patch.object(dh, 'WORK', self.work), \
+             mock.patch.object(dh, '_git_head_source', return_value='void baz(void) {}\n'), \
+             mock.patch.object(dh, 'sh', side_effect=fake_fcc), \
+             mock.patch.object(dh.subprocess, 'run', return_value=fake_tl):
+            out_asm = s.t_compile('baz')
+        self.assertIn('COMPILE FAILED', out_asm)
+        self.assertIn('DATA/INIT', out_asm)
+        self.assertIn('0x10A4xxxx', out_asm)
+
+        # .SECTION CONST, CONST compiles cleanly
+        def fake_fcc_const(cmd, timeout=None, cwd=None, env=None):
+            with open(asm_path, 'w') as fh:
+                fh.write('\t.SECTION\tCONST, CONST, ALIGN=4\nLI_1:\n\t.DATAB.W 1, 7\n\t.SECTION\tCODE, CODE, ALIGN=2\n_baz:\n\tRET\n\t.END\n')
+            return 0, ''
+
+        with mock.patch.object(dh, 'ROOT', self.root), \
+             mock.patch.object(dh, 'WORK', self.work), \
+             mock.patch.object(dh, '_git_head_source', return_value='void baz(void) {}\n'), \
+             mock.patch.object(dh, 'sh', side_effect=fake_fcc_const), \
+             mock.patch.object(dh.subprocess, 'run', return_value=fake_tl):
+            out_const = s.t_compile('baz')
+        self.assertEqual(out_const, 'compiles')
+
+    def test_guidance_warns_against_writable_globals(self):
+        g = dh.guidance()
+        self.assertIn('0x10A4xxxx', g)
+        self.assertIn('static const', g)
 
 
 if __name__ == '__main__':

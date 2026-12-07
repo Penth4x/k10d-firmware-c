@@ -287,18 +287,21 @@ def _format_crash_source(session, crash, max_chars=2400):
     masked = _c_mask(code_body)
     code_lines = code_body.splitlines()
     unset_hits = []
+    unset_count = 0
     for idx, ml in enumerate(masked.splitlines()):
-        if '__frv_reg_unset' in ml:
+        n_occ = len(re.findall(r'\b__frv_reg_unset\b', ml))
+        if n_occ:
+            unset_count += n_occ
             unset_hits.append((idx + 1, code_lines[idx].strip()))
     blocks = []
     if unset_hits:
         hit_lines = '\n'.join('  line %d: %s' % (ln, txt) for ln, txt in unset_hits[:12])
-        more = ('\n  ... (+%d more)' % (len(unset_hits) - 12)) if len(unset_hits) > 12 else ''
+        more = ('\n  ... (+%d more lines)' % (len(unset_hits) - 12)) if len(unset_hits) > 12 else ''
         blocks.append(
             'WARNING: %s contains %d __frv_reg_unset(...) placeholder(s) -- an unrecovered register '
             'argument (B-3c / decompile bomb) that passes garbage and commonly causes this crash. '
             'Check stock_disasm(%r) for the real register value(s):\n%s%s'
-            % (fn, len(unset_hits), fn, hit_lines, more)
+            % (fn, unset_count, fn, hit_lines, more)
         )
     heading = '--- C of %s ---' % fn if is_c else '--- source of %s ---' % fn
     overhead = sum(len(b) + 1 for b in blocks) + len(heading) + 1
@@ -508,6 +511,229 @@ def _c_mask(src):
         else:
             i += 1
     return ''.join(out)
+
+
+_ROM_GLOBAL_REASON = (
+    'cpu/link.opt only specifies -sc CODE=0x10840000 (no RAM DATA/BSS section), so fcc links '
+    'writable non-const statics/globals into read-only flash ROM at 0x10A4xxxx where every store '
+    'is silently lost and reads return 0/ROM. Use stack locals, existing stock SDRAM addresses '
+    '(0x80xxxxxx), or `static const` for read-only tables.'
+)
+
+
+def _strip_pp_lines(masked):
+    """Blank out preprocessor directive lines (including backslash continuations) preserving newlines."""
+    out = []
+    cont = False
+    for line in masked.splitlines(True):
+        if cont or re.match(r'^[ \t]*#', line):
+            out.append('\n' if line.endswith('\n') else '')
+            cont = line.rstrip('\r\n').endswith('\\')
+        else:
+            out.append(line)
+            cont = False
+    return ''.join(out)
+
+
+def _extract_writable_decls(stmt, lineno, scope):
+    """Given one comment/string-masked C declaration statement, return [(lineno, name, scope)]
+    for every non-const (writable) static/global variable declared by it."""
+    s = stmt.strip()
+    if not s:
+        return []
+    if s.endswith(';'):
+        s = s[:-1].strip()
+    if scope == 'local':
+        s = re.sub(r'^(?:[A-Za-z_]\w*\s*:\s*)+', '', s)
+        if not re.match(r'^static\b', s):
+            return []
+    if not s:
+        return []
+    first_tok = re.match(r'^([A-Za-z_]\w*)', s)
+    if not first_tok:
+        return []
+    if first_tok.group(1) in ('typedef', 'extern', 'return', 'goto', 'break', 'continue',
+                              'case', 'default', 'else', 'if', 'for', 'while', 'switch', 'do'):
+        return []
+    res = []
+    d = 0
+    for ch in s:
+        if ch == '{':
+            if d == 0:
+                res.append(' {} ')
+            d += 1
+        elif ch == '}':
+            d = max(0, d - 1)
+        elif d == 0:
+            res.append(ch)
+    flat = ''.join(res)
+    parts = []
+    cur = []
+    pdepth = 0
+    for ch in flat:
+        if ch == '(':
+            pdepth += 1
+        elif ch == ')':
+            pdepth = max(0, pdepth - 1)
+        if ch == ',' and pdepth == 0:
+            parts.append(''.join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    parts.append(''.join(cur))
+    first = parts[0].split('=', 1)[0].strip()
+    if re.fullmatch(r'(?:struct|union|enum)\s*(?:\w+\s*)?\{\}', first):
+        return []
+
+    def is_fn_proto(decl):
+        if '(' not in decl:
+            return False
+        if re.search(r'\(\s*\*+\s*(?:const\s+|volatile\s+)*[A-Za-z_]\w*', decl):
+            return False
+        return True
+
+    if '=' not in parts[0] and is_fn_proto(first):
+        return []
+    head_before_star = re.split(r'\*|\(', first, maxsplit=1)[0]
+    base_has_const = bool(re.search(r'\bconst\b', head_before_star))
+    skip_kw = {'void', 'int', 'char', 'short', 'long', 'unsigned', 'signed', 'float', 'double',
+               'struct', 'union', 'enum', 'const', 'volatile', 'static'}
+    found = []
+    for idx, raw_part in enumerate(parts):
+        lhs = raw_part.split('=', 1)[0].strip()
+        if not lhs:
+            continue
+        if idx > 0 and '=' not in raw_part and is_fn_proto(lhs):
+            continue
+        m_fp = re.search(
+            r'\(\s*(\*+(?:\s*(?:const|volatile))*\s*([A-Za-z_]\w*)(?:\s*\[[^\]]*\])*)\s*\)\s*\(',
+            lhs,
+        )
+        if m_fp:
+            inner = m_fp.group(1)
+            name = m_fp.group(2)
+            is_const = bool(re.search(r'\bconst\b', inner.rsplit('*', 1)[-1]))
+        else:
+            no_arr = re.sub(r'\[[^\]]*\]', '', lhs).strip()
+            m_nm = re.search(r'\b([A-Za-z_]\w*)\s*$', no_arr)
+            if not m_nm:
+                continue
+            name = m_nm.group(1)
+            if name in skip_kw:
+                continue
+            if '*' in no_arr:
+                is_const = bool(re.search(r'\bconst\b', no_arr.rsplit('*', 1)[-1]))
+            else:
+                is_const = base_has_const or bool(re.search(r'\bconst\b', no_arr[:m_nm.start()]))
+        if not is_const:
+            found.append((lineno, name, scope))
+    return found
+
+
+def _find_writable_static_or_global_vars(src):
+    """Find all non-const file-scope variables (globals/statics) and function-scope `static`
+    variables in C source `src`. Returns [(lineno, name, scope)]."""
+    masked = _strip_pp_lines(_c_mask(src))
+    hits = []
+    depth = 0
+    paren = 0
+    line = 1
+    stmt_start_line = 1
+    buf = []
+    in_fn_body = False
+    for ch in masked:
+        if ch == '\n':
+            line += 1
+        if ch == '(':
+            paren += 1
+            buf.append(ch)
+        elif ch == ')':
+            paren = max(0, paren - 1)
+            buf.append(ch)
+        elif ch == '{':
+            cur_txt = ''.join(buf).strip()
+            if depth == 0:
+                if cur_txt.endswith(')') and '=' not in cur_txt:
+                    in_fn_body = True
+                    depth = 1
+                    buf = []
+                    stmt_start_line = line
+                else:
+                    depth = 1
+                    buf.append(ch)
+            else:
+                if in_fn_body:
+                    if re.match(r'^(?:[A-Za-z_]\w*\s*:\s*)*static\b', cur_txt) and (
+                        '=' in cur_txt or re.search(r'\b(?:struct|union|enum)\b', cur_txt)
+                    ):
+                        buf.append(ch)
+                    else:
+                        buf = []
+                        stmt_start_line = line
+                else:
+                    buf.append(ch)
+                depth += 1
+        elif ch == '}':
+            if depth > 0:
+                depth -= 1
+            if in_fn_body:
+                cur_txt = ''.join(buf).strip()
+                if depth == 0:
+                    in_fn_body = False
+                    buf = []
+                    stmt_start_line = line
+                elif re.match(r'^(?:[A-Za-z_]\w*\s*:\s*)*static\b', cur_txt):
+                    buf.append(ch)
+                else:
+                    buf = []
+                    stmt_start_line = line
+            else:
+                buf.append(ch)
+        elif ch == ';' and paren == 0:
+            if not in_fn_body and depth == 0:
+                stmt = ''.join(buf).strip()
+                if stmt:
+                    hits.extend(_extract_writable_decls(stmt, stmt_start_line, 'file'))
+                buf = []
+                stmt_start_line = line
+            elif in_fn_body:
+                b_txt = ''.join(buf)
+                if b_txt.count('{') == b_txt.count('}'):
+                    stmt = b_txt.strip()
+                    if re.match(r'^(?:[A-Za-z_]\w*\s*:\s*)*static\b', stmt):
+                        hits.extend(_extract_writable_decls(stmt, stmt_start_line, 'local'))
+                    buf = []
+                    stmt_start_line = line
+                else:
+                    buf.append(ch)
+            else:
+                buf.append(ch)
+        else:
+            if not buf and ch.strip():
+                stmt_start_line = line
+            if buf or ch.strip():
+                buf.append(ch)
+    return hits
+
+
+def _check_new_writable_globals(old_src, new_src):
+    """Return an error string if `new_src` introduces any writable static/global variable not
+    already present in `old_src`; otherwise return None."""
+    old_names = {nm for _, nm, _ in _find_writable_static_or_global_vars(old_src)} if old_src else set()
+    new_hits = [(ln, nm, sc) for ln, nm, sc in _find_writable_static_or_global_vars(new_src) if nm not in old_names]
+    if not new_hits:
+        return None
+    desc = ', '.join('%s (line %d, %s-scope)' % (nm, ln, sc) for ln, nm, sc in new_hits[:8])
+    return 'REFUSED: new writable static/global variable(s) not allowed (%s). %s' % (desc, _ROM_GLOBAL_REASON)
+
+
+def _git_head_source(rel):
+    """Return file content at git HEAD for `rel` under ROOT, or None if unavailable/untracked."""
+    try:
+        r = subprocess.run(['git', 'show', 'HEAD:' + rel], capture_output=True, text=True, cwd=ROOT)
+        return r.stdout if r.returncode == 0 else None
+    except Exception:
+        return None
 
 
 def _struct_layout_table(root):
@@ -2644,8 +2870,12 @@ class Session:
             if m:
                 code = code[m.end():]
         if '@k10d' in code: return 'write only the code AFTER the header comment (#includes and the function)'
+        new_full = head + code.lstrip('\n')
+        rom_err = _check_new_writable_globals(t, new_full)
+        if rom_err:
+            return rom_err
         with open(p, 'w') as fh:
-            fh.write(head + code.lstrip('\n'))
+            fh.write(new_full)
         self.touched.add(os.path.relpath(p, ROOT))
         fn = _fn_stem(function).lstrip('_') if function else function
         try:
@@ -2677,8 +2907,12 @@ class Session:
                                                          if near else ' (read_source shows the current code)'))
                 return '`old` occurs %d times in %s: include more surrounding text so it is unique' % (len(ms), function)
             body = body[:ms[0].start()] + new + body[ms[0].end():]
+        new_full = t[:k] + body
+        rom_err = _check_new_writable_globals(t, new_full)
+        if rom_err:
+            return rom_err
         with open(p, 'w') as fh:
-            fh.write(t[:k] + body)
+            fh.write(new_full)
         self.touched.add(os.path.relpath(p, ROOT))
         fn = _fn_stem(function).lstrip('_') if function else function
         try:
@@ -2832,6 +3066,13 @@ class Session:
     def t_compile(self, function):
         p = src_path(function)
         if not p: return 'no source file'
+        rel = os.path.relpath(p, ROOT)
+        with open(p, errors='replace') as fh_src:
+            cur_src = fh_src.read()
+        head_src = _git_head_source(rel)
+        rom_err = _check_new_writable_globals(head_src or '', cur_src)
+        if rom_err:
+            return 'COMPILE FAILED: ' + rom_err
         asm = os.path.join(WORK, 'compile_check.asm')
         w = lambda x: 'Z:' + x.replace('/', '\\')
         rc, out = sh(['bash', os.path.join(HERE, 'sfwine.sh'), '--out', asm, '--asm', '--',
@@ -2841,7 +3082,7 @@ class Session:
         if rc == 0:
             # a comparison that can never change the outcome under fcc's types (plain char is unsigned) is a
             # decompile type bug -- stock's compiler never emits one. Refused like a compile error.
-            r2 = subprocess.run([os.path.join(HERE, 'type_limits.sh'), os.path.relpath(p, ROOT)], capture_output=True,
+            r2 = subprocess.run([os.path.join(HERE, 'type_limits.sh'), rel], capture_output=True,
                                 text=True, cwd=ROOT)
             dead = [l for l in r2.stdout.splitlines() if 'Wtype-limits' in l]
             if dead:
@@ -2855,6 +3096,13 @@ class Session:
                         'fcc). Write the byte\'s unsigned value (`c == 0xd4`, not `c == -0x2c`), or `(ushort)s != '
                         '0xffff` for a halfword:\n' + '\n'.join(rows))
             if os.path.exists(asm):
+                with open(asm, errors='replace') as asm_fh:
+                    asm_txt = asm_fh.read()
+                if re.search(r'(?m)^\s*\.SECTION\s+(?:DATA|INIT)\s*,', asm_txt) and not (
+                    head_src and _find_writable_static_or_global_vars(head_src)
+                ):
+                    return ('COMPILE FAILED: REFUSED: fcc emitted a writable DATA/INIT section. '
+                            + _ROM_GLOBAL_REASON)
                 chk = os.path.join(WORK, 'check_obj')
                 os.makedirs(chk, exist_ok=True)
                 fn = _fn_stem(function).lstrip('_') if function else function
@@ -3566,7 +3814,10 @@ def guidance():
         "last_writer (who stored a value), rom_words (ROM data), align/calls/effects (the call sequence). Call "
         "indexes are the same in every tool.\n\n"
         "RULES: stock is the oracle -- quote the stock instructions or trace records in submit(evidence). Keep C89 "
-        "(fcc dialect). Never add __frv_reg_unset placeholders. Do not rename functions or touch unrelated code.\n\n"
+        "(fcc dialect). Never add __frv_reg_unset placeholders. Never add new writable static or global variables "
+        "(cpu/link.opt has no RAM DATA/BSS section: non-const statics/globals land in read-only flash ROM at "
+        "0x10A4xxxx where every store is lost; use stack locals, stock SDRAM 0x80xxxxxx, or `static const`). "
+        "Do not rename functions or touch unrelated code.\n\n"
         + sec(4) + '\n\n' + index + '\n\n==== FR ARCHITECTURE ====\n' + fr[:12000])
 
 # ---------------------------------------------------------------- llm
