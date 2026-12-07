@@ -909,6 +909,55 @@ class TestCompareArgsStackStruct(unittest.TestCase):
                          {'enable_thinking': True, 'reasoning_effort': 'medium'})
         self.assertEqual(captured['payload']['temperature'], 1.0)
 
+    def test_compare_args_surfaces_one_sided_writes_and_unwritten_ram_targets(self):
+        s = dh.Session({'stock': 's.etr', 'cand': 'c.etr'})
+        es_seq = [
+            (0x104fcde8, 0, (1000, 't14', 0x20, 0x104fcde8, 0, 0, 0, 0, 0, (0x801ec000,)), 10, None),
+            (0x104fd968, 1, (1000, 't14', 0x20, 0x104fd968, 0, 0, 0x801f81e4, 0, 0, (0x801ec000,)), 20, None),
+        ]
+        ec_seq = [
+            (0x104fcde8, 0, (1000, 't14', 0x20, 0x104fcde8, 0, 0, 0, 0, 0, (0x801ec000,)), 10, None),
+            (0x104fd968, 1, (1000, 't14', 0x20, 0x104fd968, 0, 0, 0x801f8214, 0, 0, (0x801ec000,)), 20, None),
+        ]
+        s._pairs = lambda ctx, k: (es_seq, ec_seq, [(0, 0), (1, 1)])
+        class FakeMem:
+            def __init__(self, data):
+                self._data = data
+            def at(self, pos):
+                return self
+            def words(self, addr, n):
+                return self._data.get(addr, [None] * n)[:n]
+        # +0x00: both None (unknown); +0x04: stock written, cand None (one-sided diff);
+        # +0x08: different RAM ptrs with unwritten stock target vs written cand target (diff);
+        # +0x0c: different heap ptrs with identical contents (equal);
+        # +0x10: same RAM ptr with unwritten target on both sides (equal).
+        ms = FakeMem({
+            0x801f81e4: [None, 0x80840800, 0x80840800, 0x89f8cc00, 0x80841000],
+            0x80840800: [None, None, None, None],
+            0x89f8cc00: [1, 2, 3, 4],
+            0x80841000: [None, None, None, None],
+        })
+        mc = FakeMem({
+            0x801f8214: [None, None, 0x8001cf94, 0x89f8d000, 0x80841000],
+            0x8001cf94: [0x1059a294, 0x80895000, 0x80840800, 0x8052bd38],
+            0x89f8d000: [1, 2, 3, 4],
+            0x80841000: [None, None, None, None],
+        })
+        s._mem = lambda side: ms if side == 'stock' else mc
+        fake_m = mock.MagicMock()
+        fake_m.name = {0x104fcde8: 'dispatch_image_processor_event',
+                       0x104fd968: 'submit_image_processor_job_104fd968'}
+        fake_m.fn.side_effect = lambda a, c=False: (a, 0)
+        with mock.patch.object(dh, 'maps_for', return_value=fake_m):
+            out = s.t_compare_args('t14', 1, words=5)
+        self.assertIn('[unknown, never written in the trace: +0x00]', out)
+        self.assertIn('+0x04: 0x80840800', out)
+        self.assertIn('never written', out)
+        self.assertIn('+0x08: 0x80840800', out)
+        self.assertIn('0x8001cf94', out)
+        self.assertNotIn('+0x0c:', out)
+        self.assertNotIn('+0x10:', out)
+
 
 if __name__ == '__main__':
     unittest.main()

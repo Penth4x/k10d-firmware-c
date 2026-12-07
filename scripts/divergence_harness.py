@@ -1619,7 +1619,8 @@ class Session:
             f, off = self._M.fn(v, cand)
             return (self._M.name.get(f, hex(f)) + ('+0x%x' % off if off else '')) if f is not None else hex(v)
         def eq(a, b, pa, pb, depth):
-            if a is None or b is None: return '?'
+            if a is None and b is None: return '?'
+            if a is None or b is None: return '!='
             ka, kb = kind(a, pa), kind(b, pb)
             if ka != kb: return '!='
             if ka == 'stack': return '='
@@ -1627,10 +1628,12 @@ class Session:
             if ka == 'ram' and depth > 0:
                 if a == b and ms.words(a, 4) == mc.words(b, 4): return '='
                 sub = [eq(x, z, pa, pb, depth - 1) for x, z in zip(ms.words(a, 4), mc.words(b, 4))]
-                return '=' if all(x in ('=', '~') for x in sub) else ('?' if '?' in sub else '!=')
+                if '!=' in sub: return '!='
+                if all(x in ('=', '~') for x in sub): return '='
+                return '=' if a == b else '!='
             return '=' if a == b else '!='
         def show(v, pa, cand):
-            if v is None: return '?'
+            if v is None: return 'never written'
             kd = kind(v, pa)
             return 'stack' if kd == 'stack' else fname(v, cand) if kd == 'code' else '0x%x' % v
         fn_name = self._M.name.get(es[0], '?') if es[0] is not None else '?'
