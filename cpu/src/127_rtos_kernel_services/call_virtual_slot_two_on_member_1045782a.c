@@ -11,9 +11,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_virtual_slot_two_on_member_1045782a(cls_105a28b4 *param_1)
+void call_virtual_slot_two_on_member_1045782a(cls_105a28b4 *param_1,uint32_t param_2)
 
 {
-  dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x8,__frv_reg_unset(5));
+  dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x8,param_2);
   return;
 }

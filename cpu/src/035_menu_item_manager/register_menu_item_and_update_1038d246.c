@@ -35,7 +35,7 @@ void register_menu_item_and_update_1038d246(cls_10559dac *param_1,int param_2,vo
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    call_helper_and_set_flag_10494b88(puVar1,__frv_reg_unset(5));
+    call_helper_and_set_flag_10494b88(puVar1,0x800197fc);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

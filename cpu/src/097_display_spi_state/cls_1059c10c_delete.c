@@ -27,7 +27,7 @@ void cls_1059c10c_delete(cls_1059c10c *param_1,uint param_2)
     param_1->field_0x34 = (uintptr_t)((void *)0x1059c254/*ROM*/);
     param_1->field_0x40 = 0x1059c294/*ROM*/;
     param_1->field_0x44 = 0x1059c2ac/*ROM*/;
-    lens_fw_update_teardown(__frv_reg_unset(4),0x9,0x8,(void *)(__frv_reg_unset(7)),__frv_reg_unset(0));
+    lens_fw_update_teardown((int)((uint32_t)param_1 + 0x1588),0x9,0x8,(void *)free_heap_if_flag_set_1041a740,0);
     cls_105a2be0_delete(&param_1[1].field_0x5a0,2);
     cls_105a2be0_delete(&param_1[1].field_0x598,2);
     cls_105a2af8_delete(&param_1[1].field_0x590,2);

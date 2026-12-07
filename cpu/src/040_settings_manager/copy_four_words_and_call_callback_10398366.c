@@ -16,6 +16,6 @@ void copy_four_words_and_call_callback_10398366(int param_1,void *param_2)
     iVar1 = iVar1 + -4;
     *(uint32_t *)(iVar1 + param_1 + 0x28) = *(uint32_t *)(iVar1 + (int)param_2);
   } while (iVar1 != 0);
-  call_single_helper_with_two_args_1039c652(param_1,(char *)(*(uint32_t *)(param_1 + 0x24)));
+  call_single_helper_with_two_args_1039c652(param_1,(uint32_t *)(*(uint32_t *)(param_1 + 0x24)),(uint32_t)(param_1 + 0x28));
   return;
 }

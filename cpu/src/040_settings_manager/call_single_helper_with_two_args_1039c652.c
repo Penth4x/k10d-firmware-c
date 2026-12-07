@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_single_helper_with_two_args_1039c652(uint32_t param_1,uint32_t *param_2)
+void call_single_helper_with_two_args_1039c652(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
 
 {
-  call_helper_and_set_flag_10494b88(param_2,__frv_reg_unset(5));
+  call_helper_and_set_flag_10494b88(param_2,param_3);
   return;
 }

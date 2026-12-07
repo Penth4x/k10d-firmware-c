@@ -34,7 +34,7 @@ void copy_menu_item_and_register_1037fa30(cls_10558da4 *param_1,int param_2,void
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    call_helper_and_set_flag_10494b88(puVar1,__frv_reg_unset(5));
+    call_helper_and_set_flag_10494b88(puVar1,0x8001951c);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

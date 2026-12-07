@@ -32,7 +32,7 @@ void register_menu_item_with_data_1037dab4(cls_10558c04 *param_1,int param_2,voi
       *(uint32_t *)(iVar3 + -0x7ffe6af8) = *(uint32_t *)(iVar2 + (int)param_3);
       iVar3 = iVar2;
     } while (iVar2 != 0);
-    call_helper_and_set_flag_10494b88(puVar1,__frv_reg_unset(5));
+    call_helper_and_set_flag_10494b88(puVar1,0x8001950c);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

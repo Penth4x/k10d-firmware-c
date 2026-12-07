@@ -35,7 +35,7 @@ void copy_buffer_and_dispatch_event_10404858(cls_10598538 *param_1,int param_2,v
       *(uint32_t *)(iVar3 + -0x7ffe31c0) = *(uint32_t *)(iVar2 + (int)param_3);
       iVar3 = iVar2;
     } while (iVar2 != 0);
-    call_helper_and_set_flag_10494b88(puVar1,__frv_reg_unset(5));
+    call_helper_and_set_flag_10494b88(puVar1,0x8001ce44);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

@@ -27,13 +27,13 @@ void cls_105a8b34_delete(uint32_t *param_1,uint param_2)
     cls_105a2be0_delete(param_1 + 0x6b,2);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0x114 + (uint32_t)param_1,0x2,0x4c,(void *)(__frv_reg_unset(7)),(int)param_1);
+    lens_fw_update_teardown(0x114 + (uint32_t)param_1,0x2,0x4c,(void *)cls_105a6cfc_delete,0);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0xdc + (uint32_t)param_1,0x2,0x1c,(void *)(__frv_reg_unset(7)),(int)param_1);
+    lens_fw_update_teardown(0xdc + (uint32_t)param_1,0x2,0x1c,(void *)cls_105a6d8c_delete,0);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0xbc + (uint32_t)param_1,0x2,0x10,(void *)(__frv_reg_unset(7)),(int)param_1);
+    lens_fw_update_teardown(0xbc + (uint32_t)param_1,0x2,0x10,(void *)cls_105a705c_delete,0);
     cls_105a8a1c_delete(param_1 + 0x1e,2);
     cls_105a2c1c_delete(param_1 + 2,0);
     reset_vtable_and_free_if_owned_10428142(param_1 + 1,0);
