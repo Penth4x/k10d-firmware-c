@@ -1590,12 +1590,12 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
 
 
 class TestHwModeAndCaching(unittest.TestCase):
-    def test_default_hw_mode_is_full_with_subcpu_in_env(self):
-        self.assertEqual(dh.HW_MODE, 'full')
-        self.assertEqual(dh.ENV.get('FRN_SUBCPU'), '1')
-        self.assertEqual(dh.qemu_env().get('FRN_SUBCPU'), '1')
-        with mock.patch.object(dh, 'HW_MODE', 'stub'):
-            self.assertNotIn('FRN_SUBCPU', dh.qemu_env())
+    def test_default_hw_mode_is_stub_and_full_enables_subcpu(self):
+        self.assertEqual(dh.HW_MODE, 'stub')
+        self.assertNotIn('FRN_SUBCPU', dh.ENV)
+        self.assertNotIn('FRN_SUBCPU', dh.qemu_env())
+        with mock.patch.object(dh, 'HW_MODE', 'full'):
+            self.assertEqual(dh.qemu_env().get('FRN_SUBCPU'), '1')
 
     def test_all_qemu_entry_points_pass_frn_subcpu_in_full_mode(self):
         steps = ['idle=10:mark', 'idle=20:mark']
