@@ -34,51 +34,54 @@ int iterate_and_process_object_list(char *param_1,int *param_2,int param_3,int *
   uintptr_t sp;
   uint32_t *puVar9;
   uint8_t auStack_4c [4];
-  int iStack_20;
-  int *piStack_1c;
-  int auStack_14[2];
-  uint16_t auStack_c[2];
+  struct {   /* stock frame layout: SP-0x20 .. SP-0x8 (0x18 bytes) */
+    int iStack_20;  /* +0x00 */
+    int *piStack_1c;  /* +0x04 */
+    uint8_t _pad_08[4];  /* +0x08 */
+    int auStack_14[2];  /* +0x0c */
+    uint16_t auStack_c[2];  /* +0x14 */
+  } _cfg_20;
   
   puVar9 = (uint32_t *)auStack_4c;
-  iStack_20 = 0;
-  auStack_14[0] = 0;
+  _cfg_20.iStack_20 = 0;
+  _cfg_20.auStack_14[0] = 0;
   bVar2 = false;
-  auStack_c[0] = 0;
-  (((vtbl_entry*)(*param_4))[3].fn)((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&auStack_c[0],1,param_3)
+  _cfg_20.auStack_c[0] = 0;
+  (((vtbl_entry*)(*param_4))[3].fn)((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&_cfg_20.auStack_c[0],1,param_3)
   ;
-  iVar4 = validate_range_1_to_100(param_1,(uint)auStack_c[0]);
+  iVar4 = validate_range_1_to_100(param_1,(uint)_cfg_20.auStack_c[0]);
   if (iVar4 == 0) {
-    return auStack_14[0];
+    return _cfg_20.auStack_14[0];
   }
   iVar6 = param_3 + 2;
-  auStack_14[0] = cls_105b6a00_new((uint32_t *)0x0,(uint)auStack_c[0]);
-  piStack_1c = param_2;
+  _cfg_20.auStack_14[0] = cls_105b6a00_new((uint32_t *)0x0,(uint)_cfg_20.auStack_c[0]);
+  _cfg_20.piStack_1c = param_2;
   iVar4 = 8;
   do {
     iVar8 = iVar4 + -4;
-    *(uint32_t *)(iVar8 + auStack_14[0] + 0x20) = *(uint32_t *)((int)&iStack_20 + iVar4);
+    *(uint32_t *)(iVar8 + _cfg_20.auStack_14[0] + 0x20) = *(uint32_t *)((int)&_cfg_20.iStack_20 + iVar4);
     iVar4 = iVar8;
   } while (iVar8 != 0);
-  *(int *)(auStack_14[0] + 0x28) = param_3;
-  *(int **)(auStack_14[0] + 0x30) = param_5;
+  *(int *)(_cfg_20.auStack_14[0] + 0x28) = param_3;
+  *(int **)(_cfg_20.auStack_14[0] + 0x30) = param_5;
   uVar3 = 0;
-  if (auStack_c[0] != 0) {
+  if (_cfg_20.auStack_c[0] != 0) {
     iVar4 = iVar6;
     do {
-      auStack_c[1] = 0;
+      _cfg_20.auStack_c[1] = 0;
       (((vtbl_entry*)(*param_4))[3].fn)
-                ((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&auStack_c[1],1,iVar4);
+                ((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&_cfg_20.auStack_c[1],1,iVar4);
       sVar1 = *(short *)(*param_5 + 0x18);
       pcVar7 = *(code **)(*param_5 + 0x1c);
       *puVar9 = 0;
-      iVar8 = (*pcVar7)((int)sVar1 + (int)param_5,auStack_c[1],0,0);
+      iVar8 = (*pcVar7)((int)sVar1 + (int)param_5,_cfg_20.auStack_c[1],0,0);
       if (iVar8 != 0) {
         (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].fn)
                   (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].adj + iVar8,param_4,iVar4);
-        forward_two_params_to_helper_104a874a(auStack_14[0],iVar8);
+        forward_two_params_to_helper_104a874a(_cfg_20.auStack_14[0],iVar8);
         iVar6 = iVar4 + 0xc;
         iVar5 = (((vtbl_entry*)(*param_5))[5].fn)
-                          ((int)((vtbl_entry*)(*param_5))[5].adj + (int)param_5,auStack_c[1]);
+                          ((int)((vtbl_entry*)(*param_5))[5].adj + (int)param_5,_cfg_20.auStack_c[1]);
         if ((iVar5 != 0) && (iVar8 = iterate_and_process_entries(param_1,(void*)(iVar8),param_4,param_5), iVar8 == 0)) {
           bVar2 = true;
           break;
@@ -87,23 +90,23 @@ int iterate_and_process_object_list(char *param_1,int *param_2,int param_3,int *
       iVar6 = iVar4 + 0xc;
       uVar3 = uVar3 + 1;
       iVar4 = iVar6;
-    } while (uVar3 < auStack_c[0]);
+    } while (uVar3 < _cfg_20.auStack_c[0]);
   }
   if (!bVar2) {
-    auStack_14[1] = iStack_20;
+    _cfg_20.auStack_14[1] = _cfg_20.iStack_20;
     (((vtbl_entry*)(*param_4))[4].fn)
-              ((int)((vtbl_entry*)(*param_4))[4].adj + (int)param_4,&auStack_14[1],1,iVar6);
-    if ((auStack_14[1] != 0) && (*param_1 == '\0')) {
+              ((int)((vtbl_entry*)(*param_4))[4].adj + (int)param_4,&_cfg_20.auStack_14[1],1,iVar6);
+    if ((_cfg_20.auStack_14[1] != 0) && (*param_1 == '\0')) {
       *puVar9 = (uint32_t)(param_5);
-      iVar4 = iterate_and_process_object_list(param_1,(int *)0x0,auStack_14[1],param_4,(int *)*puVar9);
+      iVar4 = iterate_and_process_object_list(param_1,(int *)0x0,_cfg_20.auStack_14[1],param_4,(int *)*puVar9);
       if (iVar4 == 0) goto code_r0x1049a1b0;
-      *(int *)(auStack_14[0] + 0x2c) = iVar4;
+      *(int *)(_cfg_20.auStack_14[0] + 0x2c) = iVar4;
     }
   }
   if (!bVar2) {
-    return auStack_14[0];
+    return _cfg_20.auStack_14[0];
   }
 code_r0x1049a1b0:
-  destroy_object_tree(param_1,&auStack_14[0]);
-  return auStack_14[0];
+  destroy_object_tree(param_1,&_cfg_20.auStack_14[0]);
+  return _cfg_20.auStack_14[0];
 }
