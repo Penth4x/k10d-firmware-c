@@ -29,15 +29,17 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
   uintptr_t sp;
   bool bVar6;
   char acStack_88 [64];
-  cls_105ab468 cStack_48;
-  cls_105ab468 cStack_28;
+  struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
+    cls_105ab468 cStack_48;  /* +0x00 */
+    cls_105ab468 cStack_28;  /* +0x20 */
+  } _cfg_48;
   
-  cls_105ab468_new(&cStack_48);
+  cls_105ab468_new(&_cfg_48.cStack_48);
   bVar6 = false;
   copy_null_terminated_string((void *)(acStack_88),(void *)(pvRam80010bb8));
   copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bc4));
   copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bbc));
-  iVar1 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),acStack_88,&cStack_48);
+  iVar1 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),acStack_88,&_cfg_48.cStack_48);
   if (iVar1 != 0) {
     uVar2 = allocate_queue_slot(param_1);
     pvVar3 = (void *)insert_node_into_array(param_1,100, (uint32_t)param_3);
@@ -47,8 +49,8 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
     copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bc8));
     copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bc0));
     invoke_virtual_slot_14_104e6148((void *)param_1,pvVar3);
-    cls_105ab468_new(&cStack_28);
-    iVar1 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),acStack_88,&cStack_28);
+    cls_105ab468_new(&_cfg_48.cStack_28);
+    iVar1 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),acStack_88,&_cfg_48.cStack_28);
     bVar6 = iVar1 != 0;
     if (bVar6) {
       uVar4 = allocate_queue_slot(param_1);
@@ -64,8 +66,8 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
       (*(code *)0x104e62b2/*ROM*/)(pvVar3,*(uint32_t *)(param_1 + 0x48));
     }
     (*(code *)0x104e62b2/*ROM*/)(**(uint32_t **)(param_1 + 0x40),pvVar3);
-    cls_105ab468_delete(&cStack_28,2);
+    cls_105ab468_delete(&_cfg_48.cStack_28,2);
   }
-  cls_105ab468_delete(&cStack_48,2);
+  cls_105ab468_delete(&_cfg_48.cStack_48,2);
   return bVar6;
 }

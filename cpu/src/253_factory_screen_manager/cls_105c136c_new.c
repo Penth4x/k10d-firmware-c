@@ -33,8 +33,10 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
   cls_105b4bbc *apcStack_34 [5];
   uint8_t local_20 [8];
   uint8_t auStack_18 [4];
-  uint32_t uStack_14;
-  uint8_t local_10 [8];
+  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
+    uint32_t uStack_14;  /* +0x00 */
+    uint8_t local_10[8];  /* +0x04 */
+  } _cfg_14;
   
   if ((param_1 != (cls_105c136c *)0x0) || (param_1 = (cls_105c136c *)heap_alloc((void *)0x48), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
     cls_105b49ec_new((cls_105b49ec *)param_1);
@@ -79,11 +81,11 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     (((vtbl_entry*)(iVar12))[16].fn)((int)puVar5 + (int)sVar1,pcVar8,0);
     uVar10 = (uintptr_t)(apcStack_34 + 5);
     piVar11 = (int *)alloc_two_word_pair_1045c3dc((uint32_t *)uVar10,0x10,0x10);
-    add_two_structs_into_param1(local_10,(int *)puVar6,piVar11);
+    add_two_structs_into_param1(_cfg_14.local_10,(int *)puVar6,piVar11);
     iVar12 = 8;
     do {
       iVar13 = iVar12 + -4;
-      *(uint32_t *)(iVar13 + (int)(apcStack_34 + 3)) = *(uint32_t *)((int)&uStack_14 + iVar12);
+      *(uint32_t *)(iVar13 + (int)(apcStack_34 + 3)) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar12);
       iVar12 = iVar13;
     } while (iVar13 != 0);
     ppcVar2 = apcStack_34 + 1;

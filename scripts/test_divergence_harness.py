@@ -483,11 +483,13 @@ class TestEditFriction(unittest.TestCase):
                 self.assertEqual(fh.read(), orig)
 
     def test_frame_struct_packs_font_expand_plane_and_mode_ctrl_layouts(self):
+        import subprocess
         repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        # 1. Real font_expand_plane.c (uStack_88..uStack_24) -- reverse arg order also accepted
-        fp = os.path.join(repo_root, 'cpu', 'src', '096_sr_debug_menu', 'font_expand_plane.c')
-        with open(fp) as fh:
-            src1 = fh.read()
+        # 1. Pre-sweep font_expand_plane.c from git e8328051 (uStack_88..uStack_24) -- reverse arg order also accepted
+        src1 = subprocess.check_output(
+            ['git', '-C', repo_root, 'show', 'e8328051:cpu/src/096_sr_debug_menu/font_expand_plane.c'],
+            text=True,
+        )
         new1, rep1, err1 = dh._build_frame_struct(src1, 'uStack_24', 'uStack_88', root=repo_root)
         self.assertIsNone(err1)
         self.assertIn('0x68 bytes', rep1)
@@ -504,7 +506,6 @@ class TestEditFriction(unittest.TestCase):
         self.assertIn('already inside an existing struct', err_nested)
 
         # 2. Pre-fix mode_ctrl_process_event.c from git 67fd1ac9^ (matches accepted 0x34 layout + 3-byte pad)
-        import subprocess
         src2 = subprocess.check_output(
             ['git', '-C', repo_root, 'show', '67fd1ac9^:cpu/src/116_mode_event_manager/mode_ctrl_process_event.c'],
             text=True,
@@ -1362,10 +1363,12 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
             self.assertIn('frame_struct', out)
 
     def test_read_source_detects_both_clusters_on_font_expand_alpha_and_quiet_on_fixed_mode_ctrl(self):
-        fa_path = os.path.join(dh.ROOT, 'cpu', 'src', '096_sr_debug_menu', 'font_expand_alpha.c')
+        import subprocess
+        fa_src = subprocess.check_output(
+            ['git', '-C', dh.ROOT, 'show', 'e8328051:cpu/src/096_sr_debug_menu/font_expand_alpha.c'],
+            text=True,
+        )
         mc_path = os.path.join(dh.ROOT, 'cpu', 'src', '116_mode_event_manager', 'mode_ctrl_process_event.c')
-        with open(fa_path, errors='replace') as fh:
-            fa_src = fh.read()
         notes = dh._frame_cluster_notes(fa_src, 'font_expand_alpha', root=dh.ROOT)
         self.assertEqual(len(notes), 2)
         self.assertIn('frame_struct("font_expand_alpha", "uStack_bc", "uStack_8c")', notes[0])
@@ -1375,11 +1378,16 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
         with open(mc_path, errors='replace') as fh:
             mc_src = fh.read()
         self.assertEqual(dh._frame_cluster_notes(mc_src, 'mode_ctrl_process_event', root=dh.ROOT), [])
+        # Fixed working-tree font_expand_alpha.c also stays quiet
+        with open(os.path.join(dh.ROOT, 'cpu', 'src', '096_sr_debug_menu', 'font_expand_alpha.c'), errors='replace') as fh:
+            self.assertEqual(dh._frame_cluster_notes(fh.read(), 'font_expand_alpha', root=dh.ROOT), [])
 
     def test_frame_struct_extends_existing_struct_preserving_existing_offsets(self):
-        fa_path = os.path.join(dh.ROOT, 'cpu', 'src', '096_sr_debug_menu', 'font_expand_alpha.c')
-        with open(fa_path, errors='replace') as fh:
-            fa_src = fh.read()
+        import subprocess
+        fa_src = subprocess.check_output(
+            ['git', '-C', dh.ROOT, 'show', 'e8328051:cpu/src/096_sr_debug_menu/font_expand_alpha.c'],
+            text=True,
+        )
         _, _, _, _, _, _, _, sbs0 = dh._scan_frame_locals(fa_src, root=dh.ROOT)
         orig_cfg88 = [sb for sb in sbs0 if sb['var'] == '_cfg_88'][0]
         orig_offsets = dict(orig_cfg88['member_offsets'])

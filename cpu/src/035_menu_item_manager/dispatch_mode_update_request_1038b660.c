@@ -18,18 +18,30 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   uint32_t *pair_buf;
   uint32_t auStack_4c[3];
   uint8_t local_40[4];
-  uint32_t uStack_3c;
-  uint8_t local_38[4];
-  uint32_t uStack_34;
-  uint8_t local_30[4];
-  uint32_t uStack_2c;
-  uint8_t local_28[4];
-  uint32_t uStack_24;
-  uint8_t local_20[4];
-  uint32_t uStack_1c;
-  uint8_t local_18[4];
-  uint32_t uStack_14;
-  uint8_t local_10[8];
+  struct {   /* stock frame layout: SP-0x3c .. SP-0x34 (0x8 bytes) */
+    uint32_t uStack_3c;  /* +0x00 */
+    uint8_t local_38[4];  /* +0x04 */
+  } _cfg_3c;
+  struct {   /* stock frame layout: SP-0x34 .. SP-0x2c (0x8 bytes) */
+    uint32_t uStack_34;  /* +0x00 */
+    uint8_t local_30[4];  /* +0x04 */
+  } _cfg_34;
+  struct {   /* stock frame layout: SP-0x2c .. SP-0x24 (0x8 bytes) */
+    uint32_t uStack_2c;  /* +0x00 */
+    uint8_t local_28[4];  /* +0x04 */
+  } _cfg_2c;
+  struct {   /* stock frame layout: SP-0x24 .. SP-0x1c (0x8 bytes) */
+    uint32_t uStack_24;  /* +0x00 */
+    uint8_t local_20[4];  /* +0x04 */
+  } _cfg_24;
+  struct {   /* stock frame layout: SP-0x1c .. SP-0x14 (0x8 bytes) */
+    uint32_t uStack_1c;  /* +0x00 */
+    uint8_t local_18[4];  /* +0x04 */
+  } _cfg_1c;
+  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
+    uint32_t uStack_14;  /* +0x00 */
+    uint8_t local_10[8];  /* +0x04 */
+  } _cfg_14;
 
   pair_buf = auStack_4c + 1;
   auStack_4c[0] = mode_index;
@@ -63,10 +75,10 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
     next_offset = 8;
     do {
       next_offset -= 4;
-      *(uint32_t *)((int)&uStack_3c + next_offset) =
+      *(uint32_t *)((int)&_cfg_3c.uStack_3c + next_offset) =
           *(uint32_t *)((int)auStack_4c + next_offset);
     } while (next_offset != 0);
-    out_buf = local_38;
+    out_buf = _cfg_3c.local_38;
     ((vtbl_entry *)(vtbl_base))[2].fn(this_adj + menu_item, out_buf);
     break;
   case 2:
@@ -80,10 +92,10 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
     next_offset = 8;
     do {
       next_offset -= 4;
-      *(uint32_t *)((int)&uStack_34 + next_offset) =
+      *(uint32_t *)((int)&_cfg_34.uStack_34 + next_offset) =
           *(uint32_t *)((int)auStack_4c + next_offset);
     } while (next_offset != 0);
-    out_buf = local_30;
+    out_buf = _cfg_34.local_30;
     ((vtbl_entry *)(vtbl_base))[2].fn(this_adj + menu_item, out_buf);
     break;
   case 3:
@@ -97,10 +109,10 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
     next_offset = 8;
     do {
       next_offset -= 4;
-      *(uint32_t *)((int)&uStack_2c + next_offset) =
+      *(uint32_t *)((int)&_cfg_2c.uStack_2c + next_offset) =
           *(uint32_t *)((int)auStack_4c + next_offset);
     } while (next_offset != 0);
-    out_buf = local_28;
+    out_buf = _cfg_2c.local_28;
     ((vtbl_entry *)(vtbl_base))[2].fn(this_adj + menu_item, out_buf);
     break;
   case 4:
@@ -114,10 +126,10 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
     next_offset = 8;
     do {
       next_offset -= 4;
-      *(uint32_t *)((int)&uStack_24 + next_offset) =
+      *(uint32_t *)((int)&_cfg_24.uStack_24 + next_offset) =
           *(uint32_t *)((int)auStack_4c + next_offset);
     } while (next_offset != 0);
-    out_buf = local_20;
+    out_buf = _cfg_24.local_20;
     ((vtbl_entry *)(vtbl_base))[2].fn(this_adj + menu_item, out_buf);
     break;
   case 5:
@@ -131,10 +143,10 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
     next_offset = 8;
     do {
       next_offset -= 4;
-      *(uint32_t *)((int)&uStack_1c + next_offset) =
+      *(uint32_t *)((int)&_cfg_1c.uStack_1c + next_offset) =
           *(uint32_t *)((int)auStack_4c + next_offset);
     } while (next_offset != 0);
-    out_buf = local_18;
+    out_buf = _cfg_1c.local_18;
     ((vtbl_entry *)(vtbl_base))[2].fn(this_adj + menu_item, out_buf);
     break;
   case 6:
@@ -148,10 +160,10 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
     next_offset = 8;
     do {
       next_offset -= 4;
-      *(uint32_t *)((int)&uStack_14 + next_offset) =
+      *(uint32_t *)((int)&_cfg_14.uStack_14 + next_offset) =
           *(uint32_t *)((int)auStack_4c + next_offset);
     } while (next_offset != 0);
-    out_buf = local_10;
+    out_buf = _cfg_14.local_10;
     ((vtbl_entry *)(vtbl_base))[2].fn(this_adj + menu_item, out_buf);
     break;
   default:

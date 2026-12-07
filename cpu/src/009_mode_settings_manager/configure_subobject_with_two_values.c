@@ -30,11 +30,11 @@ void configure_subobject_with_two_values(cls_10558da4 *obj)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint16_t uStack_14;
+    uint16_t uStack_12;  /* +0x0e */
   } cfg_block;
   uint32_t word_val;
   cls_10558da4 *subobj;
   uint32_t scratch_buf[2];
-  uint16_t uStack_12;
   uint16_t field_0xa0;
   uint8_t  field_0xa2;
 
@@ -56,7 +56,7 @@ void configure_subobject_with_two_values(cls_10558da4 *obj)
   free_heap_if_flagged_1045c402(scratch_buf, 2);
   copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
   word_val = read_struct_field_at_offset_4(scratch_buf);
-  uStack_12 = (short)word_val;
+  cfg_block.uStack_12 = (short)word_val;
   free_heap_if_flagged_1045c402(scratch_buf, 2);
   copy_menu_item_and_register_1037fa30(subobj, (uint)DAT_80015f14/*SDRAM*/, &cfg_block.uStack_20);
   return;

@@ -40,6 +40,7 @@ void configure_mode_dependent_struct(void *param_1)
     int iStack_18;
     uint16_t uStack_14;
     uint16_t uStack_12;
+    uint8_t auStack_10[8];  /* +0x40 */
   } _cfg_50;
   bool bVar1;
   uint32_t uVar2;
@@ -48,7 +49,6 @@ void configure_mode_dependent_struct(void *param_1)
   int iVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t auStack_10 [8];
   
   bVar1 = false;
   _cfg_50.iStack_50 = 0;
@@ -96,7 +96,7 @@ void configure_mode_dependent_struct(void *param_1)
       *(uint32_t *)((int)&_cfg_50.uStack_14 + iVar6) = *(uint32_t *)((int)&_cfg_50.uStack_34 + iVar6);
       iVar6 = iVar5;
     } while (iVar5 != 0);
-    register_and_notify_menu_items(iVar3,iVar4,auStack_10);
+    register_and_notify_menu_items(iVar3,iVar4,_cfg_50.auStack_10);
   }
   else {
     iVar3 = (int)param_1 + 0x58;
@@ -111,28 +111,28 @@ void configure_mode_dependent_struct(void *param_1)
       *(uint32_t *)((int)&_cfg_50.uStack_14 + iVar6) = *(uint32_t *)((int)&_cfg_50.uStack_34 + iVar6);
       iVar6 = iVar5;
     } while (iVar5 != 0);
-    dispatch_event_to_object_10408d62(iVar3,iVar4,auStack_10,0);
+    dispatch_event_to_object_10408d62(iVar3,iVar4,_cfg_50.auStack_10,0);
     iVar6 = 8;
     do {
       iVar5 = iVar6 + -4;
       *(uint32_t *)((int)&_cfg_50.uStack_14 + iVar6) = *(uint32_t *)((int)&_cfg_50.uStack_2c + iVar6);
       iVar6 = iVar5;
     } while (iVar5 != 0);
-    dispatch_event_to_object_10408d62(iVar3,iVar4,auStack_10,1);
+    dispatch_event_to_object_10408d62(iVar3,iVar4,_cfg_50.auStack_10,1);
     iVar6 = 8;
     do {
       iVar5 = iVar6 + -4;
       *(uint32_t *)((int)&_cfg_50.uStack_14 + iVar6) = *(uint32_t *)((int)&_cfg_50.uStack_24 + iVar6);
       iVar6 = iVar5;
     } while (iVar5 != 0);
-    dispatch_event_to_object_10408d62(iVar3,iVar4,auStack_10,2);
+    dispatch_event_to_object_10408d62(iVar3,iVar4,_cfg_50.auStack_10,2);
     iVar6 = 8;
     do {
       iVar5 = iVar6 + -4;
       *(uint32_t *)((int)&_cfg_50.uStack_14 + iVar6) = *(uint32_t *)((int)&_cfg_50.uStack_1c + iVar6);
       iVar6 = iVar5;
     } while (iVar5 != 0);
-    dispatch_event_to_object_10408d62(iVar3,iVar4,auStack_10,3);
+    dispatch_event_to_object_10408d62(iVar3,iVar4,_cfg_50.auStack_10,3);
   }
   update_object_state_and_data((int)param_1);
   heap_free_2((cls_105c0074 *)_cfg_50.iStack_50);

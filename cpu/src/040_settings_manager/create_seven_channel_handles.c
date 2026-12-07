@@ -31,8 +31,10 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   uint8_t auStack_54 [16];
   uint32_t *puStack_2c;
   uint8_t auStack_28 [8];
-  uint32_t uStack_20;
-  uint32_t auStack_1c [5];
+  struct {   /* stock frame layout: SP-0x20 .. SP-0x8 (0x18 bytes) */
+    uint32_t uStack_20;  /* +0x00 */
+    uint32_t auStack_1c[5];  /* +0x04 */
+  } _cfg_20;
   
   piVar7 = (int *)auStack_54;
   forward_call_via_offset_0x20(param_1,(uint *)0x10561920/*ROM*/,param_3,param_4);
@@ -79,10 +81,10 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   iVar3 = allocate_and_init_2d_buffer_1039c664((int)param_1,(int)pvVar2,(void *)0x50a0007,0xb,*piVar7);
   *(int *)&param_1->field_0x38 = iVar3;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
-            (&uStack_20,iVar3 + ((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj);
-  puStack_2c = auStack_1c + 1;
-  iVar3 = return_first_word_1045c514(&uStack_20);
-  iVar4 = read_struct_field_at_offset_4(&uStack_20);
+            (&_cfg_20.uStack_20,iVar3 + ((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj);
+  puStack_2c = _cfg_20.auStack_1c + 1;
+  iVar3 = return_first_word_1045c514(&_cfg_20.uStack_20);
+  iVar4 = read_struct_field_at_offset_4(&_cfg_20.uStack_20);
   alloc_two_word_pair_1045bc2e(puStack_2c,(0x240U - iVar3 >> 1) + 0x20,(0x1b0U - iVar4 >> 1) + 0x18);
   iVar5 = *(int *)&param_1->field_0x38;
   iVar4 = *(int *)(iVar5 + 0xc);
@@ -90,7 +92,7 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   iVar3 = 8;
   do {
     iVar6 = iVar3 + -4;
-    *(uint32_t *)(auStack_28 + iVar3 + -4) = *(uint32_t *)((int)auStack_1c + iVar3);
+    *(uint32_t *)(auStack_28 + iVar3 + -4) = *(uint32_t *)((int)_cfg_20.auStack_1c + iVar3);
     iVar3 = iVar6;
   } while (iVar6 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar5 + sVar1,auStack_28);
@@ -104,6 +106,6 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   invoke_virtual_slot_two_1039ca9a(param_1,*(int *)&param_1->field_0x3c,0);
   set_object_field_at_offset_0x10(param_1,pvVar2);
   free_heap_block_if_flagged_1045bc54(puStack_2c,2);
-  free_heap_if_flagged_1045c402(&uStack_20,2);
+  free_heap_if_flagged_1045c402(&_cfg_20.uStack_20,2);
   return;
 }

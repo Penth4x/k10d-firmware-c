@@ -34,31 +34,37 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   uintptr_t sp;
   int *piVar8;
   uint8_t auStack_704 [8];
-  uint uStack_6c4;
-  uint8_t auStack_6c0 [4];
-  uint32_t uStack_6bc;
-  uint8_t auStack_6b8 [8];
-  cls_105b9458 cStack_6b0;
-  cls_105b9458 cStack_49c;
-  cls_105b9458 cStack_288;
-  uint8_t auStack_74 [44];
-  int iStack_48;
-  uint32_t uStack_1c;
-  uint8_t auStack_18 [4];
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
+  struct {   /* stock frame layout: SP-0x6c4 .. SP-0x44 (0x680 bytes) */
+    uint uStack_6c4;  /* +0x00 */
+    uint8_t auStack_6c0[4];  /* +0x04 */
+    uint32_t uStack_6bc;  /* +0x08 */
+    uint8_t auStack_6b8[8];  /* +0x0c */
+    cls_105b9458 cStack_6b0;  /* +0x14 */
+    cls_105b9458 cStack_49c;  /* +0x228 */
+    cls_105b9458 cStack_288;  /* +0x43c */
+    uint8_t auStack_74[44];  /* +0x650 */
+    int iStack_48;  /* +0x67c */
+  } _cfg_6c4;
+  struct {   /* stock frame layout: SP-0x1c .. SP-0x14 (0x8 bytes) */
+    uint32_t uStack_1c;  /* +0x00 */
+    uint8_t auStack_18[4];  /* +0x04 */
+  } _cfg_1c;
+  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
+    uint32_t uStack_14;  /* +0x00 */
+    uint8_t auStack_10[8];  /* +0x04 */
+  } _cfg_14;
   
   piVar8 = (int *)auStack_704;
-  cls_105b9458_new(&cStack_6b0);
-  cls_105b9458_new(&cStack_49c);
-  cls_105b9458_new(&cStack_288);
+  cls_105b9458_new(&_cfg_6c4.cStack_6b0);
+  cls_105b9458_new(&_cfg_6c4.cStack_49c);
+  cls_105b9458_new(&_cfg_6c4.cStack_288);
   pcVar1 = *(cls_105b9458 **)(param_1 + 100);
   if (pcVar1 == (cls_105b9458 *)0x0) {
-    pcVar1 = &cStack_6b0;
+    pcVar1 = &_cfg_6c4.cStack_6b0;
   }
   pcVar6 = *(cls_105b9458 **)(param_1 + 0x60);
   if (pcVar6 == (cls_105b9458 *)0x0) {
-    pcVar6 = &cStack_49c;
+    pcVar6 = &_cfg_6c4.cStack_49c;
   }
   propagate_state_to_three_objects(param_1,pcVar1,pcVar6,*(int *)(param_1 + 0x5c));
   iVar2 = process_sensor_readout_request_104c50e4(param_1,pcVar1);
@@ -67,66 +73,66 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   uVar3 = dispatch_param_based_on_flag(param_1,pcVar1,pcVar6);
   iVar2 = set_object_state_and_notify(param_1,uVar3,0xc0001,7);
   if (iVar2 == 0) goto code_r0x104cb3be;
-  alloc_and_zero_struct_104bb416(auStack_74);
+  alloc_and_zero_struct_104bb416(_cfg_6c4.auStack_74);
   uVar4 = return_first_word_1045c514((uint32_t *)(param_1 + 0x54));
   uVar5 = read_struct_field_at_offset_4((uint32_t *)(param_1 + 0x54));
-  copy_two_words_from_param2((int)auStack_18,(int)pcVar6);
+  copy_two_words_from_param2((int)_cfg_1c.auStack_18,(int)pcVar6);
   iVar2 = 8;
   do {
     iVar7 = iVar2 + -4;
-    *(uint32_t *)((int)&uStack_6c4 + iVar2) = *(uint32_t *)((int)&uStack_1c + iVar2);
+    *(uint32_t *)((int)&_cfg_6c4.uStack_6c4 + iVar2) = *(uint32_t *)((int)&_cfg_1c.uStack_1c + iVar2);
     iVar2 = iVar7;
   } while (iVar7 != 0);
-  uStack_6c4 = return_first_word_1045c514((uint32_t *)auStack_6c0);
-  uStack_6c4 = uStack_6c4 & 0xffff;
-  copy_two_words_from_param2((int)auStack_10,(int)pcVar6);
+  _cfg_6c4.uStack_6c4 = return_first_word_1045c514((uint32_t *)_cfg_6c4.auStack_6c0);
+  _cfg_6c4.uStack_6c4 = _cfg_6c4.uStack_6c4 & 0xffff;
+  copy_two_words_from_param2((int)_cfg_14.auStack_10,(int)pcVar6);
   iVar2 = 8;
   do {
     iVar7 = iVar2 + -4;
-    *(uint32_t *)(auStack_6b8 + iVar2 + -4) = *(uint32_t *)((int)&uStack_14 + iVar2);
+    *(uint32_t *)(_cfg_6c4.auStack_6b8 + iVar2 + -4) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar2);
     iVar2 = iVar7;
   } while (iVar7 != 0);
-  uVar3 = read_struct_field_at_offset_4(auStack_6b8);
+  uVar3 = read_struct_field_at_offset_4(_cfg_6c4.auStack_6b8);
   *(short *)((int)piVar8 + 2) = (short)uVar3;
   *(uint16_t *)((int)piVar8 + 6) = 100;
-  dispatch_six_param_object_ops(auStack_74,uVar4 & 0xffff,uVar5 & 0xffff,uStack_6c4,*(uint16_t *)((int)piVar8 + 2),
+  dispatch_six_param_object_ops(_cfg_6c4.auStack_74,uVar4 & 0xffff,uVar5 & 0xffff,_cfg_6c4.uStack_6c4,*(uint16_t *)((int)piVar8 + 2),
                *(uint16_t *)((int)piVar8 + 6));
-  free_heap_if_flagged_1045c402(auStack_6b8,2);
-  free_heap_if_flagged_1045c402(auStack_6c0,2);
+  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6b8,2);
+  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6c0,2);
   if (*(char *)(param_1 + 0x6c) == '\0') {
     uVar3 = 5;
   }
   else {
     uVar3 = read_struct_field_at_index_104c2890(&pcVar6->field_0x34,0);
   }
-  transform_and_store_value(auStack_74,uVar3);
-  copy_structured_record_104bbb28(auStack_6b8,auStack_74);
-  copy_two_words_from_param2((int)auStack_6c0,(int)pcVar6);
-  iVar2 = compare_two_int_pairs(auStack_6b8,auStack_6c0);
-  free_heap_if_flagged_1045c402(auStack_6c0,2);
-  free_heap_if_flagged_1045c402(auStack_6b8,2);
+  transform_and_store_value(_cfg_6c4.auStack_74,uVar3);
+  copy_structured_record_104bbb28(_cfg_6c4.auStack_6b8,_cfg_6c4.auStack_74);
+  copy_two_words_from_param2((int)_cfg_6c4.auStack_6c0,(int)pcVar6);
+  iVar2 = compare_two_int_pairs(_cfg_6c4.auStack_6b8,_cfg_6c4.auStack_6c0);
+  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6c0,2);
+  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6b8,2);
   if (iVar2 == 0) {
     *piVar8 = *(uint32_t *)(param_1 + 0x68);
-    iVar2 = dispatch_exposure_mode_handler(param_1,auStack_74,(int)pcVar6,(int)&cStack_288,*piVar8);
+    iVar2 = dispatch_exposure_mode_handler(param_1,_cfg_6c4.auStack_74,(int)pcVar6,(int)&_cfg_6c4.cStack_288,*piVar8);
     iVar2 = set_object_state_and_notify(param_1,iVar2,0xc0001,8);
     if (iVar2 != 0) {
-      pcVar6 = &cStack_288;
+      pcVar6 = &_cfg_6c4.cStack_288;
       goto LAB_104cb384;
     }
   }
   else {
 LAB_104cb384:
-    iVar2 = compare_two_structs_by_mode(param_1,iStack_48,pcVar6,*(void **)(param_1 + 0x5c));
+    iVar2 = compare_two_structs_by_mode(param_1,_cfg_6c4.iStack_48,pcVar6,*(void **)(param_1 + 0x5c));
     iVar2 = set_object_state_and_notify(param_1,iVar2,0xc0001,9);
     if (iVar2 != 0) {
       *(uint32_t *)(param_1 + 0x214) = 1;
       *(uint32_t *)(param_1 + 0x210) = 0xc0001;
     }
   }
-  destroy_five_member_objects(auStack_74,2);
+  destroy_five_member_objects(_cfg_6c4.auStack_74,2);
 code_r0x104cb3be:
-  cls_105b9458_delete(&cStack_288,2);
-  cls_105b9458_delete(&cStack_49c,2);
-  cls_105b9458_delete(&cStack_6b0,2);
+  cls_105b9458_delete(&_cfg_6c4.cStack_288,2);
+  cls_105b9458_delete(&_cfg_6c4.cStack_49c,2);
+  cls_105b9458_delete(&_cfg_6c4.cStack_6b0,2);
   return;
 }

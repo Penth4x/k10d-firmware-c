@@ -22,24 +22,26 @@ uint32_t write_data_to_stream_object(int param_1)
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  cls_105ab468 cStack_2c;
-  uint32_t uStack_c;
+  struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes) */
+    cls_105ab468 cStack_2c;  /* +0x00 */
+    uint32_t uStack_c;  /* +0x20 */
+  } _cfg_2c;
   
   uVar2 = 0;
   clear_struct_fields_and_subblock(param_1);
-  cls_105ab468_new(&cStack_2c);
-  iVar1 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc),&cStack_2c);
-  if ((iVar1 != 0) && (cStack_2c.field_0x10 < 150000)) {
-    uStack_c = 0;
+  cls_105ab468_new(&_cfg_2c.cStack_2c);
+  iVar1 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc),&_cfg_2c.cStack_2c);
+  if ((iVar1 != 0) && (_cfg_2c.cStack_2c.field_0x10 < 150000)) {
+    _cfg_2c.uStack_c = 0;
     iVar1 = **(int **)(param_1 + 0x14);
     iVar1 = (((vtbl_entry*)(iVar1))[5].fn)
                       ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[5].adj,
-                       *(uint32_t *)(param_1 + 0xc),1,&uStack_c);
+                       *(uint32_t *)(param_1 + 0xc),1,&_cfg_2c.uStack_c);
     if (iVar1 != 0) {
       iVar1 = **(int **)(param_1 + 0x14);
       iVar1 = (((vtbl_entry*)(iVar1))[7].fn)
-                        ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[7].adj,uStack_c,
-                         *(uint32_t *)(param_1 + 0x18),cStack_2c.field_0x10);
+                        ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[7].adj,_cfg_2c.uStack_c,
+                         *(uint32_t *)(param_1 + 0x18),_cfg_2c.cStack_2c.field_0x10);
       if (iVar1 != 0) {
         iVar1 = parse_eeprom_calibration_data(param_1,(char *)(*(uint32_t *)(param_1 + 0x18)));
         if (iVar1 == 0) {
@@ -51,9 +53,9 @@ uint32_t write_data_to_stream_object(int param_1)
       }
       iVar1 = **(int **)(param_1 + 0x14);
       (((vtbl_entry*)(iVar1))[6].fn)
-                ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[6].adj,uStack_c);
+                ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[6].adj,_cfg_2c.uStack_c);
     }
   }
-  cls_105ab468_delete(&cStack_2c,2);
+  cls_105ab468_delete(&_cfg_2c.cStack_2c,2);
   return uVar2;
 }

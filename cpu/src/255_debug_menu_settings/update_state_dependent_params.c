@@ -27,6 +27,7 @@ void update_state_dependent_params(int param_1,int param_2,int param_3,int param
     short sStack_24;
     uint16_t uStack_22;
     uint32_t uStack_20;
+    uint32_t auStack_1c[5];  /* +0x10 */
   } _cfg_2c;
   bool bVar1;
   uint uVar2;
@@ -45,7 +46,6 @@ void update_state_dependent_params(int param_1,int param_2,int param_3,int param
   int *piVar15;
   uintptr_t sp;
   bool bVar16;
-  uint32_t auStack_1c [5];
   
   uVar13 = *(uint *)(param_2 + 0x14) & 0xffff;
   bVar16 = (uint)uRam80010c8c != (*(uint *)(param_2 + 0x38) & 0xffff);
@@ -185,18 +185,18 @@ LAB_104ecbe0:
     _cfg_2c.sStack_24 = (short)*(uint32_t *)(param_1 + 0xf8);
     _cfg_2c.uStack_22 = 0x400;
     _cfg_2c.uStack_20 = 0x15e6b7;
-    auStack_1c[0] = *(uint32_t *)(param_1 + 0xf4);
+    _cfg_2c.auStack_1c[0] = *(uint32_t *)(param_1 + 0xf4);
     *(short *)(param_4 + 0x2034) = _cfg_2c.sStack_24 + 0x10;
     iVar9 = 0x10;
     do {
       iVar12 = iVar9 + -4;
-      *(uint32_t *)((int)auStack_1c + iVar9) = *(uint32_t *)((int)&_cfg_2c.iStack_2c + iVar9);
+      *(uint32_t *)((int)_cfg_2c.auStack_1c + iVar9) = *(uint32_t *)((int)&_cfg_2c.iStack_2c + iVar9);
       iVar9 = iVar12;
     } while (iVar12 != 0);
     iVar9 = 0x10;
     do {
       iVar12 = iVar9 + -4;
-      *(uint32_t *)(iVar12 + param_4 + 0x2038) = *(uint32_t *)((int)auStack_1c + iVar9);
+      *(uint32_t *)(iVar12 + param_4 + 0x2038) = *(uint32_t *)((int)_cfg_2c.auStack_1c + iVar9);
       iVar9 = iVar12;
     } while (iVar12 != 0);
   }

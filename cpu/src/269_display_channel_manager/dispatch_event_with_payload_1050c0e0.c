@@ -31,41 +31,45 @@ bool dispatch_event_with_payload_1050c0e0(int param_1,uint32_t param_2,uint *par
   int iVar1;
   uint32_t *puVar2;
   uintptr_t sp;
-  int iStack_3c;
-  uint16_t uStack_38;
-  uint16_t uStack_36;
-  uint16_t uStack_34;
-  uint32_t uStack_30;
-  ushort uStack_2c;
-  uint16_t uStack_2a;
-  uint16_t uStack_28;
-  uint32_t uStack_24;
-  uint32_t uStack_20;
+  struct {   /* stock frame layout: SP-0x3c .. SP-0x1c (0x20 bytes) */
+    int iStack_3c;  /* +0x00 */
+    uint16_t uStack_38;  /* +0x04 */
+    uint16_t uStack_36;  /* +0x06 */
+    uint16_t uStack_34;  /* +0x08 */
+    uint8_t _pad_0a[2];  /* +0x0a */
+    uint32_t uStack_30;  /* +0x0c */
+    ushort uStack_2c;  /* +0x10 */
+    uint16_t uStack_2a;  /* +0x12 */
+    uint16_t uStack_28;  /* +0x14 */
+    uint8_t _pad_16[2];  /* +0x16 */
+    uint32_t uStack_24;  /* +0x18 */
+    uint32_t uStack_20;  /* +0x1c */
+  } _cfg_3c;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
   iVar1 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar1 != 0) {
-    uStack_2c = 0;
-    uStack_2a = 0x20;
-    uStack_28 = 0x20;
-    uStack_24 = 0xffffffff;
-    uStack_20 = 0xffffffff;
-    iStack_3c = *(int *)(iVar1 + 0x708) +
+    _cfg_3c.uStack_2c = 0;
+    _cfg_3c.uStack_2a = 0x20;
+    _cfg_3c.uStack_28 = 0x20;
+    _cfg_3c.uStack_24 = 0xffffffff;
+    _cfg_3c.uStack_20 = 0xffffffff;
+    _cfg_3c.iStack_3c = *(int *)(iVar1 + 0x708) +
                 (uint)*(ushort *)(iVar1 + 0x718) * (uint)*(ushort *)(iVar1 + 0x6a6);
-    uStack_38 = *(uint16_t *)(iVar1 + 0x718);
-    uStack_36 = *(uint16_t *)(iVar1 + 0x714);
-    uStack_34 = *(uint16_t *)(iVar1 + 0x6a8);
+    _cfg_3c.uStack_38 = *(uint16_t *)(iVar1 + 0x718);
+    _cfg_3c.uStack_36 = *(uint16_t *)(iVar1 + 0x714);
+    _cfg_3c.uStack_34 = *(uint16_t *)(iVar1 + 0x6a8);
     _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
-    _cfg_1c.piStack_18 = &iStack_3c;
+    _cfg_1c.piStack_18 = &_cfg_3c.iStack_3c;
     _cfg_1c.uStack_14 = 0xa00007;
     _cfg_1c.iStack_1c = param_1 + 4;
     puVar2 = (uint32_t *)(param_1 + 0x68);
     _cfg_1c.uStack_10 = 0;
-    uStack_30 = param_2;
+    _cfg_3c.uStack_30 = param_2;
     eventflag_clr_flg(puVar2,0x80000);
     reg_framework_send(*(int *)(param_1 + 0x40) + 8, &_cfg_1c.iStack_1c, 0x2);
     eventflag_wai_flg(puVar2,0x80000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar2,0x80000);
-    *param_3 = (uint)uStack_2c;
+    *param_3 = (uint)_cfg_3c.uStack_2c;
     virtual_destructor_free_10428222(&_cfg_1c.iStack_1c,2);
   }
   check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x60));

@@ -45,8 +45,10 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
   int iStack_28;
   uint uStack_1c;
   uint8_t auStack_18 [4];
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
+  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
+    uint32_t uStack_14;  /* +0x00 */
+    uint8_t auStack_10[8];  /* +0x04 */
+  } _cfg_14;
   
   puVar17 = (uint32_t *)auStack_70;
   iVar2 = (int)param_1 + 0x1c;
@@ -107,11 +109,11 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
         dispatch_event_with_buffer_lock(param_1,2,pvVar12);
         iVar14 = **(int **)((int)param_1 + 0x70);
         (((vtbl_entry*)(iVar14))[18].fn)
-                  (auStack_10,(int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar14))[18].adj);
+                  (_cfg_14.auStack_10,(int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar14))[18].adj);
         iVar14 = 8;
         do {
           iVar16 = iVar14 + -4;
-          *(uint32_t *)(auStack_18 + iVar14 + -4) = *(uint32_t *)((int)&uStack_14 + iVar14);
+          *(uint32_t *)(auStack_18 + iVar14 + -4) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar14);
           iVar14 = iVar16;
         } while (iVar16 != 0);
         iVar14 = uVar15 * 0x214;

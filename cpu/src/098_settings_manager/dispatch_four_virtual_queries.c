@@ -29,16 +29,19 @@ void dispatch_four_virtual_queries(int param_1)
   code *pcVar4;
   uintptr_t sp;
   ushort **ppuVar5;
-  ushort *puStack_38;
-  uint8_t uStack_31;
-  ppuVar5 = &puStack_38;
+  struct {   /* stock frame layout: SP-0x38 .. SP-0x30 (0x8 bytes) */
+    ushort *puStack_38;  /* +0x00 */
+    uint8_t _pad_04[3];  /* +0x04 */
+    uint8_t uStack_31;  /* +0x07 */
+  } _cfg_38;
+  ppuVar5 = &_cfg_38.puStack_38;
   _cfg_10.uStack_10 = 0;
   _cfg_10.uStack_e = 0;
   _cfg_10.uStack_c = 0;
   _cfg_10.uStack_a = 0;
   iVar2 = *(int *)(*(int *)(param_1 + 0x2c) + 4);
-  uStack_31 = 1;
-  puStack_38 = &_cfg_10.uStack_a;
+  _cfg_38.uStack_31 = 1;
+  _cfg_38.puStack_38 = &_cfg_10.uStack_a;
   (((vtbl_entry*)(iVar2))[28].fn)
             (*(int *)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar2))[28].adj,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c
             );

@@ -23,11 +23,14 @@ int set_mode_flag_and_update_ctrl(int param_1,int param_2,int param_3,uint32_t p
   uint uVar2;
   uintptr_t sp;
   int iStack_48;
-  cls_1059f170 cStack_3c;
-  cls_1059f170 cStack_28;
-  uint32_t uStack_14;
-  uint8_t uStack_10;
-  uint32_t uStack_c;
+  struct {   /* stock frame layout: SP-0x3c .. SP-0x8 (0x34 bytes) */
+    cls_1059f170 cStack_3c;  /* +0x00 */
+    cls_1059f170 cStack_28;  /* +0x14 */
+    uint32_t uStack_14;  /* +0x28 */
+    uint8_t uStack_10;  /* +0x2c */
+    uint8_t _pad_2d[3];  /* +0x2d */
+    uint32_t uStack_c;  /* +0x30 */
+  } _cfg_3c;
   
   iStack_48 = 0;
   iVar1 = mode_ctrl_lock((cls_1059f088 *)(param_1),0);
@@ -68,16 +71,16 @@ int set_mode_flag_and_update_ctrl(int param_1,int param_2,int param_3,uint32_t p
   default:
     goto switchD_104311b2_default;
   }
-  cls_1059f170_new(&cStack_3c);
-  cls_1059f170_new(&cStack_28);
-  uStack_14 = 0;
-  uStack_10 = 0;
-  uStack_c = 0;
-  copy_five_values_between_objects(param_1,&cStack_3c);
-  store_value_at_offset_eight_104330a6(&cStack_3c,uVar2 | 1);
-  iStack_48 = clone_object_with_sem_guard(param_1,&cStack_3c);
-  cls_1059f170_destructor(&cStack_28,2);
-  cls_1059f170_destructor(&cStack_3c,2);
+  cls_1059f170_new(&_cfg_3c.cStack_3c);
+  cls_1059f170_new(&_cfg_3c.cStack_28);
+  _cfg_3c.uStack_14 = 0;
+  _cfg_3c.uStack_10 = 0;
+  _cfg_3c.uStack_c = 0;
+  copy_five_values_between_objects(param_1,&_cfg_3c.cStack_3c);
+  store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,uVar2 | 1);
+  iStack_48 = clone_object_with_sem_guard(param_1,&_cfg_3c.cStack_3c);
+  cls_1059f170_destructor(&_cfg_3c.cStack_28,2);
+  cls_1059f170_destructor(&_cfg_3c.cStack_3c,2);
 switchD_104311b2_default:
   if (iStack_48 == 0) {
     release_sem_and_clear_obj((uint32_t *)(param_1 + 0x44));

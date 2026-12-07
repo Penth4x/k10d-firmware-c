@@ -14,11 +14,11 @@ void read_two_shorts_and_store_10395f56(int param_1)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint16_t uStack_14;
+    uint16_t uStack_12;  /* +0x0e */
   } _cfg_20;
   uint32_t uVar1;
   uintptr_t sp;
   uint32_t auStack_28 [2];
-  uint16_t uStack_12;
   
   _cfg_20.uStack_20 = uRam8001a0a0;
   _cfg_20.uStack_1c = uRam8001a0a4;
@@ -29,7 +29,7 @@ void read_two_shorts_and_store_10395f56(int param_1)
   free_heap_if_flagged_1045c402(auStack_28,2);
   copy_two_words_from_param2((int)auStack_28,-0x7ffe5f80);
   uVar1 = read_struct_field_at_offset_4(auStack_28);
-  uStack_12 = (short)uVar1;
+  _cfg_20.uStack_12 = (short)uVar1;
   free_heap_if_flagged_1045c402(auStack_28,2);
   copy_four_words_and_call_callback_1039b830(param_1 + 8,&_cfg_20.uStack_20);
   return;

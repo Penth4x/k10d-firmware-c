@@ -31,24 +31,27 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   uint32_t *puVar13;
   uintptr_t sp;
   uint16_t auStack_dc[16];
-  uint32_t uStack_bc;
-  void *pvStack_b8;
-  void *pvStack_b4;
-  uint16_t uStack_b0;
-  uint16_t uStack_ae;
-  uint16_t uStack_ac;
-  uint16_t uStack_aa;
-  uint16_t uStack_a8;
-  uint16_t uStack_a6;
-  uint16_t uStack_a4;
-  uint16_t uStack_a2;
-  uint16_t uStack_a0;
-  uint16_t uStack_9e;
-  uint16_t uStack_9c;
-  uint32_t uStack_98;
-  uint32_t uStack_94;
-  uint32_t uStack_90;
-  uint16_t uStack_8c;
+  struct {   /* stock frame layout: SP-0xbc .. SP-0x8a (0x32 bytes) */
+    uint32_t uStack_bc;  /* +0x00 */
+    void *pvStack_b8;  /* +0x04 */
+    void *pvStack_b4;  /* +0x08 */
+    uint16_t uStack_b0;  /* +0x0c */
+    uint16_t uStack_ae;  /* +0x0e */
+    uint16_t uStack_ac;  /* +0x10 */
+    uint16_t uStack_aa;  /* +0x12 */
+    uint16_t uStack_a8;  /* +0x14 */
+    uint16_t uStack_a6;  /* +0x16 */
+    uint16_t uStack_a4;  /* +0x18 */
+    uint16_t uStack_a2;  /* +0x1a */
+    uint16_t uStack_a0;  /* +0x1c */
+    uint16_t uStack_9e;  /* +0x1e */
+    uint16_t uStack_9c;  /* +0x20 */
+    uint8_t _pad_22[2];  /* +0x22 */
+    uint32_t uStack_98;  /* +0x24 */
+    uint32_t uStack_94;  /* +0x28 */
+    uint32_t uStack_90;  /* +0x2c */
+    uint16_t uStack_8c;  /* +0x30 */
+  } _cfg_bc;
   struct {   /* stock frame layout: the callee reads past iStack_88 */
     int iStack_88;
     uint32_t * puStack_84;
@@ -83,19 +86,19 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
     uint16_t uStack_30;
     uint16_t uStack_2e;
     uint16_t * puStack_2c;
+    uint8_t uStack_28;  /* +0x60 */
+    uint8_t uStack_27;  /* +0x61 */
+    uint8_t uStack_26;  /* +0x62 */
+    uint8_t uStack_25;  /* +0x63 */
+    uint16_t uStack_24;  /* +0x64 */
+    uint16_t uStack_22;  /* +0x66 */
+    uint16_t uStack_20;  /* +0x68 */
+    uint16_t uStack_1e;  /* +0x6a */
+    uint32_t uStack_1c;  /* +0x6c */
+    uint32_t uStack_18;  /* +0x70 */
+    uint32_t uStack_14;  /* +0x74 */
+    uint32_t uStack_10;  /* +0x78 */
   } _cfg_88;
-  uint8_t uStack_28;
-  uint8_t uStack_27;
-  uint8_t uStack_26;
-  uint8_t uStack_25;
-  uint16_t uStack_24;
-  uint16_t uStack_22;
-  uint16_t uStack_20;
-  uint16_t uStack_1e;
-  uint32_t uStack_1c;
-  uint32_t uStack_18;
-  uint32_t uStack_14;
-  uint32_t uStack_10;
   uint32_t uStack_c;
   
   uVar2 = (int)(((uint)(param_3 >> 1) >> 0x1e) + param_3) >> 2;
@@ -103,60 +106,60 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   pvVar6 = (void *)get_system_heap();
   pvVar12 = (void *)((uVar3 / 2) * param_4);
   pvVar6 = (void *)mempool_get_block(pvVar6,pvVar12,0);
-  uStack_a8 = 0;
-  uStack_a6 = 0;
-  uStack_a4 = 0;
-  uStack_a2 = 0;
-  uStack_a0 = 0;
-  uStack_90 = 0;
-  uStack_8c = 0;
-  uStack_bc = 0;
+  _cfg_bc.uStack_a8 = 0;
+  _cfg_bc.uStack_a6 = 0;
+  _cfg_bc.uStack_a4 = 0;
+  _cfg_bc.uStack_a2 = 0;
+  _cfg_bc.uStack_a0 = 0;
+  _cfg_bc.uStack_90 = 0;
+  _cfg_bc.uStack_8c = 0;
+  _cfg_bc.uStack_bc = 0;
   uVar1 = (uint16_t)(uVar3 / 2);
   uVar4 = (uint16_t)param_4;
   uVar5 = (uint16_t)uVar2;
-  uStack_9e = 0x20;
-  uStack_98 = 0xaaaaaaaa;
-  uStack_94 = 0xffffffff;
+  _cfg_bc.uStack_9e = 0x20;
+  _cfg_bc.uStack_98 = 0xaaaaaaaa;
+  _cfg_bc.uStack_94 = 0xffffffff;
   _cfg_88.puStack_78 = &DAT_1059e4d0/*ROM*/;
   _cfg_88.uStack_80 = 0xa00002;
   uStack_c = 0;
   puVar13 = (uint32_t *)(param_1 + 0x14);
-  pvStack_b8 = param_2;
-  pvStack_b4 = pvVar6;
-  uStack_b0 = uVar1;
-  uStack_ae = uVar4;
-  uStack_ac = uVar5;
-  uStack_aa = uVar1;
-  uStack_9c = uStack_9e;
+  _cfg_bc.pvStack_b8 = param_2;
+  _cfg_bc.pvStack_b4 = pvVar6;
+  _cfg_bc.uStack_b0 = uVar1;
+  _cfg_bc.uStack_ae = uVar4;
+  _cfg_bc.uStack_ac = uVar5;
+  _cfg_bc.uStack_aa = uVar1;
+  _cfg_bc.uStack_9c = _cfg_bc.uStack_9e;
   _cfg_88.iStack_88 = param_1;
-  _cfg_88.puStack_84 = &uStack_bc;
-  _cfg_88.puStack_7c = &uStack_bc;
+  _cfg_88.puStack_84 = &_cfg_bc.uStack_bc;
+  _cfg_88.puStack_7c = &_cfg_bc.uStack_bc;
   eventflag_clr_flg(puVar13,2);
   reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_88.iStack_88, 0x2);
   eventflag_wai_flg(puVar13,2,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar13,2);
   pvVar7 = (void *)get_system_heap();
   pvVar7 = (void *)mempool_get_block(pvVar7,pvVar12,0);
-  uStack_bc = 0;
-  uStack_a8 = 0;
-  uStack_a6 = 0;
-  uStack_9e = 0x20;
-  uStack_a4 = 0;
-  uStack_94 = 0xffffffff;
-  uStack_a2 = 0;
+  _cfg_bc.uStack_bc = 0;
+  _cfg_bc.uStack_a8 = 0;
+  _cfg_bc.uStack_a6 = 0;
+  _cfg_bc.uStack_9e = 0x20;
+  _cfg_bc.uStack_a4 = 0;
+  _cfg_bc.uStack_94 = 0xffffffff;
+  _cfg_bc.uStack_a2 = 0;
   _cfg_88.uStack_80 = 0xa00002;
-  uStack_a0 = 0;
-  uStack_98 = 0x55555555;
-  pvStack_b8 = param_2;
-  pvStack_b4 = pvVar7;
-  uStack_b0 = uVar1;
-  uStack_ae = uVar4;
-  uStack_ac = uVar5;
-  uStack_aa = uVar1;
-  uStack_9c = uStack_9e;
+  _cfg_bc.uStack_a0 = 0;
+  _cfg_bc.uStack_98 = 0x55555555;
+  _cfg_bc.pvStack_b8 = param_2;
+  _cfg_bc.pvStack_b4 = pvVar7;
+  _cfg_bc.uStack_b0 = uVar1;
+  _cfg_bc.uStack_ae = uVar4;
+  _cfg_bc.uStack_ac = uVar5;
+  _cfg_bc.uStack_aa = uVar1;
+  _cfg_bc.uStack_9c = _cfg_bc.uStack_9e;
   _cfg_88.iStack_88 = param_1;
-  _cfg_88.puStack_84 = &uStack_bc;
-  _cfg_88.puStack_7c = &uStack_bc;
+  _cfg_88.puStack_84 = &_cfg_bc.uStack_bc;
+  _cfg_88.puStack_7c = &_cfg_bc.uStack_bc;
   eventflag_clr_flg(puVar13,2);
   reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_88.iStack_88, 0x2);
   eventflag_wai_flg(puVar13,2,&uStack_c,_DAT_105a2af0/*ROM*/);
@@ -201,19 +204,19 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   auStack_dc[13] = 0;
   auStack_dc[14] = 0;
   auStack_dc[15] = 0x100;
-  uStack_28 = 1;
-  uStack_27 = 1;
-  uStack_26 = 1;
-  uStack_25 = 1;
-  uStack_24 = 0;
-  uStack_22 = 1;
-  uStack_1c = 0x1059a094/*ROM*/;
-  uStack_20 = 2;
-  uStack_18 = 0x1059a194/*ROM*/;
-  uStack_14 = 0x1059a094/*ROM*/;
-  uStack_1e = 3;
+  _cfg_88.uStack_28 = 1;
+  _cfg_88.uStack_27 = 1;
+  _cfg_88.uStack_26 = 1;
+  _cfg_88.uStack_25 = 1;
+  _cfg_88.uStack_24 = 0;
+  _cfg_88.uStack_22 = 1;
+  _cfg_88.uStack_1c = 0x1059a094/*ROM*/;
+  _cfg_88.uStack_20 = 2;
+  _cfg_88.uStack_18 = 0x1059a194/*ROM*/;
+  _cfg_88.uStack_14 = 0x1059a094/*ROM*/;
+  _cfg_88.uStack_1e = 3;
   _cfg_88.uStack_80 = 0xa00006;
-  uStack_10 = 0x1059a194/*ROM*/;
+  _cfg_88.uStack_10 = 0x1059a194/*ROM*/;
   _cfg_88.iStack_88 = param_1;
   _cfg_88.puStack_84 = &_cfg_88.uStack_74;
   _cfg_88.puStack_7c = &_cfg_88.uStack_74;
@@ -245,7 +248,7 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_88.uStack_2e = 3;
   _cfg_88.uStack_44 = 0;
   _cfg_88.uStack_42 = 0;
-  uStack_28 = 0;
+  _cfg_88.uStack_28 = 0;
   _cfg_88.uStack_40 = 0;
   _cfg_88.uStack_80 = 0xa00006;
   _cfg_88.uStack_3e = 0;
@@ -261,9 +264,9 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_88.uStack_48 = uVar1;
   _cfg_88.uStack_46 = uVar4;
   _cfg_88.puStack_2c = &auStack_dc[0];
-  uStack_27 = uStack_28;
-  uStack_26 = uStack_28;
-  uStack_25 = uStack_28;
+  _cfg_88.uStack_27 = _cfg_88.uStack_28;
+  _cfg_88.uStack_26 = _cfg_88.uStack_28;
+  _cfg_88.uStack_25 = _cfg_88.uStack_28;
   eventflag_clr_flg(puVar13,1);
   reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_88.iStack_88, 0x2);
   eventflag_wai_flg(puVar13,1,&uStack_c,_DAT_105a2af0/*ROM*/);

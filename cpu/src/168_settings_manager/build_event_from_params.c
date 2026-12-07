@@ -25,23 +25,23 @@ build_event_from_params(int param_1,uint16_t *param_2,uint32_t param_3,ushort *p
     ushort uStack_70;
     uint8_t uStack_6e;
     uint8_t uStack_6d;
+    uint8_t auStack_6c[80];  /* +0x04 */
+    uint32_t uStack_1c;  /* +0x54 */
+    uint16_t uStack_18;  /* +0x58 */
+    uint16_t uStack_16;  /* +0x5a */
+    uint16_t uStack_14;  /* +0x5c */
+    uint16_t auStack_12[5];  /* +0x5e */
   } _cfg_70;
   uint32_t uVar1;
   uintptr_t sp;
-  uint8_t auStack_6c [80];
-  uint32_t uStack_1c;
-  uint16_t uStack_18;
-  uint16_t uStack_16;
-  uint16_t uStack_14;
-  uint16_t auStack_12 [5];
   
   alloc_and_init_0x68_struct(&_cfg_70.uStack_70);
-  uStack_18 = *param_2;
-  uStack_16 = param_2[1];
-  uStack_14 = (uint16_t)param_5[0x67];
-  uStack_1c = param_3;
-  copy_eight_bytes_1045c584(auStack_12,(uint16_t *)(param_5 + 0x6a));
-  copy_null_terminated_string(auStack_6c,(char *)(*param_5 + 0x19));
+  _cfg_70.uStack_18 = *param_2;
+  _cfg_70.uStack_16 = param_2[1];
+  _cfg_70.uStack_14 = (uint16_t)param_5[0x67];
+  _cfg_70.uStack_1c = param_3;
+  copy_eight_bytes_1045c584(_cfg_70.auStack_12,(uint16_t *)(param_5 + 0x6a));
+  copy_null_terminated_string(_cfg_70.auStack_6c,(char *)(*param_5 + 0x19));
   _cfg_70.uStack_70 = *param_4;
   if (99 < _cfg_70.uStack_70) {
     _cfg_70.uStack_70 = 0;

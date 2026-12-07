@@ -27,12 +27,14 @@ uint32_t process_two_config_entries_104db6d2(uint32_t param_1,void *param_2,uint
   uint32_t uVar2;
   uint32_t uVar3;
   uintptr_t sp;
-  cls_105bb0b8 cStack_4c;
-  cls_105bb0b8 cStack_2c;
+  struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
+    cls_105bb0b8 cStack_4c;  /* +0x00 */
+    cls_105bb0b8 cStack_2c;  /* +0x20 */
+  } _cfg_4c;
   uint uStack_c;
   
-  cls_105bb0b8_new(&cStack_4c);
-  iVar1 = check_two_conditions_and_return_flag(param_2,&cStack_4c,(char *)0x105baaa0/*ROM*/);
+  cls_105bb0b8_new(&_cfg_4c.cStack_4c);
+  iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_4c.cStack_4c,(char *)0x105baaa0/*ROM*/);
   if (iVar1 != 0) {
     uStack_c = 0;
     bVar4 = get_upper_half_of_result(param_2,&uStack_c);
@@ -42,20 +44,20 @@ uint32_t process_two_config_entries_104db6d2(uint32_t param_1,void *param_2,uint
       call_helper_and_store_result_104d76d4((int *)(uVar3),(int)(uStack_c));
       uVar2 = (*(code *)0x104d7962/*ROM*/)(uVar2);
       (*(code *)0x104d772c/*ROM*/)(uVar2,1);
-      cls_105bb0b8_new(&cStack_2c);
-      iVar1 = check_and_process_two_params(param_2,&cStack_2c,(char *)0x105baab4/*ROM*/);
+      cls_105bb0b8_new(&_cfg_4c.cStack_2c);
+      iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105baab4/*ROM*/);
       if (iVar1 != 0) {
-        reset_vtable_and_free_if_flagged_104ddfe6(&cStack_2c,2);
-        reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);
+        reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_2c,2);
+        reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);
         return 1;
       }
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_2c,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_2c,2);
     }
     else {
       uVar2 = add_offset_by_flag(param_3,0);
       (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
     }
   }
-  reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);
+  reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);
   return 0;
 }

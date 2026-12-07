@@ -41,14 +41,20 @@ void compute_exposure_adjustment(int param_1)
   uint8_t local_b8 [4];
   uint uStack_9c;
   uint uStack_8c;
-  uint uStack_6c;
-  uint8_t local_68 [4];
-  uint32_t uStack_64;
-  uint8_t local_60 [4];
-  uint32_t uStack_5c;
-  uint8_t local_58 [4];
-  uint32_t uStack_54;
-  uint8_t local_50 [8];
+  struct {   /* stock frame layout: SP-0x6c .. SP-0x64 (0x8 bytes) */
+    uint uStack_6c;  /* +0x00 */
+    uint8_t local_68[4];  /* +0x04 */
+  } _cfg_6c;
+  struct {   /* stock frame layout: SP-0x64 .. SP-0x54 (0x10 bytes) */
+    uint32_t uStack_64;  /* +0x00 */
+    uint8_t local_60[4];  /* +0x04 */
+    uint32_t uStack_5c;  /* +0x08 */
+    uint8_t local_58[4];  /* +0x0c */
+  } _cfg_64;
+  struct {   /* stock frame layout: SP-0x54 .. SP-0x48 (0xc bytes) */
+    uint32_t uStack_54;  /* +0x00 */
+    uint8_t local_50[8];  /* +0x04 */
+  } _cfg_54;
   struct {   /* stock frame layout: the callee reads past auStack_48 */
     uint32_t auStack_48[4];
     uint16_t uStack_38;
@@ -77,24 +83,24 @@ void compute_exposure_adjustment(int param_1)
       *(uint *)(param_1 + 0x3c) = uVar3 >> 1;
       piVar15 = (int *)puVar14;
     }
-    compute_percent_from_two_values(local_58,param_1);
+    compute_percent_from_two_values(_cfg_64.local_58,param_1);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
-      *(uint32_t *)((int)&uStack_6c + iVar6) = *(uint32_t *)(local_58 + iVar6 + -4);
+      *(uint32_t *)((int)&_cfg_6c.uStack_6c + iVar6) = *(uint32_t *)(_cfg_64.local_58 + iVar6 + -4);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    uStack_9c = return_first_word_1045c514((uint32_t *)local_68);
-    free_heap_if_flagged_1045c402(local_68,2);
-    compute_percent_from_two_values(local_58,param_1);
+    uStack_9c = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
+    free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
+    compute_percent_from_two_values(_cfg_64.local_58,param_1);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
-      *(uint32_t *)((int)&uStack_6c + iVar6) = *(uint32_t *)(local_58 + iVar6 + -4);
+      *(uint32_t *)((int)&_cfg_6c.uStack_6c + iVar6) = *(uint32_t *)(_cfg_64.local_58 + iVar6 + -4);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    uVar3 = read_struct_field_at_offset_4(local_68);
-    free_heap_if_flagged_1045c402(local_68,2);
+    uVar3 = read_struct_field_at_offset_4(_cfg_6c.local_68);
+    free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
     if (*(short *)(param_1 + 0x32) == 100) {
       uVar4 = return_first_word_1045c514((uint32_t *)param_1);
       if (uVar4 < uStack_9c) {
@@ -121,45 +127,45 @@ void compute_exposure_adjustment(int param_1)
     }
     puVar5 = (uint32_t *)(param_1 + 0x18);
     write_two_words_to_memory(puVar5,uStack_9c,uVar3);
-    compute_percent_from_two_values(local_58,param_1);
+    compute_percent_from_two_values(_cfg_64.local_58,param_1);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
-      *(uint32_t *)((int)&uStack_6c + iVar6) = *(uint32_t *)(local_58 + iVar6 + -4);
+      *(uint32_t *)((int)&_cfg_6c.uStack_6c + iVar6) = *(uint32_t *)(_cfg_64.local_58 + iVar6 + -4);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    iVar11 = return_first_word_1045c514((uint32_t *)local_68);
-    copy_structured_record_104bbb28(local_50,(void *)param_1);
+    iVar11 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
+    copy_structured_record_104bbb28(_cfg_54.local_50,(void *)param_1);
     iVar6 = 8;
     do {
       iVar12 = iVar6 + -4;
-      *(uint32_t *)((int)&uStack_64 + iVar6) = *(uint32_t *)((int)&uStack_54 + iVar6);
+      *(uint32_t *)((int)&_cfg_64.uStack_64 + iVar6) = *(uint32_t *)((int)&_cfg_54.uStack_54 + iVar6);
       iVar6 = iVar12;
     } while (iVar12 != 0);
-    uVar3 = return_first_word_1045c514((uint32_t *)local_60);
+    uVar3 = return_first_word_1045c514((uint32_t *)_cfg_64.local_60);
     *(short *)(param_1 + 0x50) = (short)((uint)(iVar11 << 8) / uVar3);
-    free_heap_if_flagged_1045c402(local_60,2);
-    free_heap_if_flagged_1045c402(local_68,2);
+    free_heap_if_flagged_1045c402(_cfg_64.local_60,2);
+    free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
     *(uint16_t *)(param_1 + 0x52) = *(uint16_t *)(param_1 + 0x50);
-    copy_structured_record_104bbb28(local_50,(void *)param_1);
+    copy_structured_record_104bbb28(_cfg_54.local_50,(void *)param_1);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
-      *(uint32_t *)((int)&uStack_64 + iVar6) = *(uint32_t *)((int)&uStack_54 + iVar6);
+      *(uint32_t *)((int)&_cfg_64.uStack_64 + iVar6) = *(uint32_t *)((int)&_cfg_54.uStack_54 + iVar6);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    uVar4 = return_first_word_1045c514((uint32_t *)local_60);
-    free_heap_if_flagged_1045c402(local_60,2);
-    copy_structured_record_104bbb28(local_50,(void *)param_1);
+    uVar4 = return_first_word_1045c514((uint32_t *)_cfg_64.local_60);
+    free_heap_if_flagged_1045c402(_cfg_64.local_60,2);
+    copy_structured_record_104bbb28(_cfg_54.local_50,(void *)param_1);
     uVar3 = 8;
     do {
       cVar16 = 3 < uVar3;
       uVar13 = uVar3 - 4;
-      *(uint32_t *)((int)&uStack_64 + uVar3) = *(uint32_t *)((int)&uStack_54 + uVar3);
+      *(uint32_t *)((int)&_cfg_64.uStack_64 + uVar3) = *(uint32_t *)((int)&_cfg_54.uStack_54 + uVar3);
       uVar3 = uVar13;
     } while (uVar13 != 0);
-    uVar3 = read_struct_field_at_offset_4(local_60);
-    free_heap_if_flagged_1045c402(local_60,2);
+    uVar3 = read_struct_field_at_offset_4(_cfg_64.local_60);
+    free_heap_if_flagged_1045c402(_cfg_64.local_60,2);
     uVar13 = read_struct_field_at_offset_4(puVar5);
     iVar6 = compute_log2_index(uVar13);
     uVar13 = return_first_word_1045c514(puVar5);
@@ -216,23 +222,23 @@ void compute_exposure_adjustment(int param_1)
       *(uint16_t *)(param_1 + 0x5a) = auStack_c[1];
     }
     bVar2 = false;
-    uStack_6c = read_struct_field_at_offset_4((void *)param_1);
+    _cfg_6c.uStack_6c = read_struct_field_at_offset_4((void *)param_1);
     bVar1 = false;
-    compute_percent_from_two_values(local_60,param_1);
-    uVar9 = read_struct_field_at_offset_4(local_60);
-    if (uVar9 <= uStack_6c) {
+    compute_percent_from_two_values(_cfg_64.local_60,param_1);
+    uVar9 = read_struct_field_at_offset_4(_cfg_64.local_60);
+    if (uVar9 <= _cfg_6c.uStack_6c) {
       uVar9 = return_first_word_1045c514((uint32_t *)param_1);
-      compute_percent_from_two_values(local_68,param_1);
+      compute_percent_from_two_values(_cfg_6c.local_68,param_1);
       bVar2 = true;
-      uVar10 = return_first_word_1045c514((uint32_t *)local_68);
+      uVar10 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
       if (uVar10 <= uVar9) {
         bVar1 = true;
       }
     }
     if (bVar2) {
-      free_heap_if_flagged_1045c402(local_68,2);
+      free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
     }
-    free_heap_if_flagged_1045c402(local_60,2);
+    free_heap_if_flagged_1045c402(_cfg_64.local_60,2);
     if (bVar1) {
       uVar13 = uVar3;
       uStack_8c = uVar4;

@@ -27,24 +27,26 @@ uint32_t process_file_path_entry(int param_1)
   int iVar5;
   uintptr_t sp;
   uint32_t uStack_6c;
-  char cStack_68;
-  uint8_t auStack_67 [63];
-  cls_105ab468 cStack_28;
+  struct {   /* stock frame layout: SP-0x68 .. SP-0x8 (0x60 bytes) */
+    char cStack_68;  /* +0x00 */
+    uint8_t auStack_67[63];  /* +0x01 */
+    cls_105ab468 cStack_28;  /* +0x40 */
+  } _cfg_68;
   
-  cls_105ab468_new(&cStack_28);
-  fill_byte_array(&cStack_68,0,0x40);
+  cls_105ab468_new(&_cfg_68.cStack_28);
+  fill_byte_array(&_cfg_68.cStack_68,0,0x40);
   uStack_6c = 0;
   pvVar2 = (void *)(*(code *)0x1047796e/*ROM*/)(*(uint32_t *)(param_1 + 0x7c));
-  copy_null_terminated_string(&cStack_68,pvVar2);
-  iVar3 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),&cStack_68,&cStack_28);
+  copy_null_terminated_string(&_cfg_68.cStack_68,pvVar2);
+  iVar3 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),&_cfg_68.cStack_68,&_cfg_68.cStack_28);
   if (iVar3 != 0) {
     uVar4 = allocate_queue_slot(param_1);
     *(uint *)(param_1 + 0x30) = uVar4 + 100;
     pvVar2 = (void *)insert_node_into_array(param_1,100, __frv_reg_unset(6));
-    iVar3 = count_string_bytes(&cStack_68);
+    iVar3 = count_string_bytes(&_cfg_68.cStack_68);
     iVar5 = iVar3 + -1;
     if (*(char *)((int)&uStack_6c + iVar3 + 3) != '\\') {
-      iVar3 = (int)&cStack_28.field_0x1c + iVar3 + 3;
+      iVar3 = (int)&_cfg_68.cStack_28.field_0x1c + iVar3 + 3;
       do {
         pcVar1 = (char *)(iVar3 + -0x61);
         iVar5 = iVar5 + -1;
@@ -52,12 +54,12 @@ uint32_t process_file_path_entry(int param_1)
       } while (*pcVar1 != '\\');
     }
     (((vtbl_entry*)(*(int *)((int)pvVar2 + 0x18)))[8].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)pvVar2 + 0x18)))[8].adj + (int)pvVar2,auStack_67 + iVar5
+              ((int)((vtbl_entry*)(*(int *)((int)pvVar2 + 0x18)))[8].adj + (int)pvVar2,_cfg_68.auStack_67 + iVar5
               );
     uStack_6c = 1;
     invoke_virtual_slot_14_104e6148((void *)param_1,pvVar2);
     (*(code *)0x104e62b2/*ROM*/)(**(uint32_t **)(param_1 + 0x40),pvVar2);
   }
-  cls_105ab468_delete(&cStack_28,2);
+  cls_105ab468_delete(&_cfg_68.cStack_28,2);
   return uStack_6c;
 }

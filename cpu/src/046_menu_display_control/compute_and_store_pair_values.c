@@ -46,17 +46,23 @@ void compute_and_store_pair_values(int *param_1,int param_2)
   uint8_t local_d4 [12];
   uint32_t uStack_60;
   uint8_t local_5c [4];
-  uint32_t uStack_58;
-  uint8_t local_54 [4];
-  uint32_t auStack_50 [3];
-  uint8_t local_44 [4];
-  uint32_t uStack_40;
-  uint8_t local_3c [4];
-  uint32_t uStack_38;
-  uint8_t local_34 [4];
-  uint32_t uStack_30;
-  uint8_t auStack_2c [8];
-  uint32_t auStack_24 [2];
+  struct {   /* stock frame layout: SP-0x58 .. SP-0x40 (0x18 bytes) */
+    uint32_t uStack_58;  /* +0x00 */
+    uint8_t local_54[4];  /* +0x04 */
+    uint32_t auStack_50[3];  /* +0x08 */
+    uint8_t local_44[4];  /* +0x14 */
+  } _cfg_58;
+  struct {   /* stock frame layout: SP-0x40 .. SP-0x38 (0x8 bytes) */
+    uint32_t uStack_40;  /* +0x00 */
+    uint8_t local_3c[4];  /* +0x04 */
+  } _cfg_40;
+  struct {   /* stock frame layout: SP-0x38 .. SP-0x1c (0x1c bytes) */
+    uint32_t uStack_38;  /* +0x00 */
+    uint8_t local_34[4];  /* +0x04 */
+    uint32_t uStack_30;  /* +0x08 */
+    uint8_t auStack_2c[8];  /* +0x0c */
+    uint32_t auStack_24[2];  /* +0x14 */
+  } _cfg_38;
   uint8_t uStack_19;
   piVar9 = (int *)local_d4;
   puVar10 = (uint32_t *)local_d4;
@@ -72,33 +78,33 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       return;
     }
     uVar5 = *(uint *)(_cfg_18.iStack_18 * 4 + -0x7ffe5344);
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1a]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1a]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)(auStack_2c + iVar1 + -4) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)(_cfg_38.auStack_2c + iVar1 + -4) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(auStack_2c);
-    copy_virtual_result_to_buffer_10493ea4(auStack_24,(int *)param_1[0x1a]);
-    uVar3 = return_first_word_1045c514(auStack_24);
+    uVar2 = read_struct_field_at_offset_4(_cfg_38.auStack_2c);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_38.auStack_24,(int *)param_1[0x1a]);
+    uVar3 = return_first_word_1045c514(_cfg_38.auStack_24);
     *puVar10 = 0x8001a7ac/*SDRAM*/;
     *(short *)((int)puVar10 + 6) = (short)uVar2;
     *(short *)((int)puVar10 + 10) = (short)uVar3;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001acbc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*puVar10,
                  *(ushort *)((int)puVar10 + 6),*(ushort *)((int)puVar10 + 10));
-    free_heap_if_flagged_1045c402(auStack_24,2);
-    free_heap_if_flagged_1045c402(auStack_2c,2);
+    free_heap_if_flagged_1045c402(_cfg_38.auStack_24,2);
+    free_heap_if_flagged_1045c402(_cfg_38.auStack_2c,2);
     puVar6 = &DAT_8001a78c/*SDRAM*/;
     _DAT_8001a78c/*SDRAM*/ = 0x8001a7ac/*SDRAM*/;
-    copy_virtual_result_to_buffer_10493ea4(auStack_24,(int *)param_1[0x1a]);
-    uVar2 = return_first_word_1045c514(auStack_24);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_38.auStack_24,(int *)param_1[0x1a]);
+    uVar2 = return_first_word_1045c514(_cfg_38.auStack_24);
     _DAT_8001a792/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(auStack_24,2);
-    copy_virtual_result_to_buffer_10493ea4(auStack_24,(int *)param_1[0x1a]);
-    uVar2 = read_struct_field_at_offset_4(auStack_24);
+    free_heap_if_flagged_1045c402(_cfg_38.auStack_24,2);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_38.auStack_24,(int *)param_1[0x1a]);
+    uVar2 = read_struct_field_at_offset_4(_cfg_38.auStack_24);
     _DAT_8001a790/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(auStack_24,2);
+    free_heap_if_flagged_1045c402(_cfg_38.auStack_24,2);
     iVar1 = 0x68;
   }
   else {
@@ -116,22 +122,22 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       return;
     }
     uVar5 = *(uint *)(_cfg_18.iStack_18 * 4 + -0x7ffe5344);
-    copy_virtual_result_to_buffer_10493ea4(local_54,(int *)param_1[0x1d]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_54,(int *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)(local_5c + iVar1 + -4) = *(uint32_t *)((int)&uStack_58 + iVar1);
+      *(uint32_t *)(local_5c + iVar1 + -4) = *(uint32_t *)((int)&_cfg_58.uStack_58 + iVar1);
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = read_struct_field_at_offset_4(local_5c);
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1d]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)auStack_50 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    puVar7 = auStack_50 + 1;
+    puVar7 = _cfg_58.auStack_50 + 1;
     uVar3 = return_first_word_1045c514(puVar7);
     *piVar9 = 0x8001a7ac/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uVar2;
@@ -141,21 +147,21 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     free_heap_if_flagged_1045c402(puVar7,2);
     free_heap_if_flagged_1045c402(local_5c,2);
     _DAT_8001a78c/*SDRAM*/ = 0x8001a7ac/*SDRAM*/;
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1d]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)auStack_50 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = return_first_word_1045c514(puVar7);
     _DAT_8001a792/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(puVar7,2);
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1d]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)auStack_50 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = read_struct_field_at_offset_4(puVar7);
@@ -192,117 +198,117 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     if (uVar5 < uVar4) {
       uVar5 = uVar4;
     }
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1e]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_40 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)&_cfg_40.uStack_40 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(local_3c);
-    copy_virtual_result_to_buffer_10493ea4(local_54,(int *)param_1[0x1e]);
+    uVar2 = read_struct_field_at_offset_4(_cfg_40.local_3c);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_54,(int *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_38 + iVar1) = *(uint32_t *)((int)&uStack_58 + iVar1);
+      *(uint32_t *)((int)&_cfg_38.uStack_38 + iVar1) = *(uint32_t *)((int)&_cfg_58.uStack_58 + iVar1);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar3 = return_first_word_1045c514((uint32_t *)local_34);
+    uVar3 = return_first_word_1045c514((uint32_t *)_cfg_38.local_34);
     *piVar9 = 0x8001a974/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uVar2;
     *(short *)((int)piVar9 + 10) = (short)uVar3;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001b0bc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*piVar9,
                  *(ushort *)((int)piVar9 + 6),*(ushort *)((int)piVar9 + 10));
-    free_heap_if_flagged_1045c402(local_34,2);
-    free_heap_if_flagged_1045c402(local_3c,2);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
+    free_heap_if_flagged_1045c402(_cfg_40.local_3c,2);
     _DAT_8001a794/*SDRAM*/ = 0x8001a974/*SDRAM*/;
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1e]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_38 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)&_cfg_38.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = return_first_word_1045c514((uint32_t *)local_34);
+    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_38.local_34);
     _DAT_8001a79a/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(local_34,2);
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1e]);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_38 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)&_cfg_38.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(local_34);
+    uVar2 = read_struct_field_at_offset_4(_cfg_38.local_34);
     _DAT_8001a798/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(local_34,2);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
     copy_four_words_and_call_helper((int *)param_1[0x1e],&DAT_8001a794/*SDRAM*/);
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1f]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1f]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_38 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)&_cfg_38.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uStack_60 = read_struct_field_at_offset_4(local_34);
-    copy_virtual_result_to_buffer_10493ea4(local_3c,(int *)param_1[0x1f]);
-    uVar2 = return_first_word_1045c514((uint32_t *)local_3c);
+    uStack_60 = read_struct_field_at_offset_4(_cfg_38.local_34);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_40.local_3c,(int *)param_1[0x1f]);
+    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_40.local_3c);
     *piVar9 = 0x8001aa8c/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uStack_60;
     *(short *)((int)piVar9 + 10) = (short)uVar2;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001b4bc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*piVar9,
                  *(ushort *)((int)piVar9 + 6),*(ushort *)((int)piVar9 + 10));
-    free_heap_if_flagged_1045c402(local_3c,2);
-    free_heap_if_flagged_1045c402(local_34,2);
+    free_heap_if_flagged_1045c402(_cfg_40.local_3c,2);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
     _DAT_8001a79c/*SDRAM*/ = 0x8001aa8c/*SDRAM*/;
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1f]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1f]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_38 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)&_cfg_38.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = return_first_word_1045c514((uint32_t *)local_34);
+    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_38.local_34);
     _DAT_8001a7a2/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(local_34,2);
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x1f]);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1f]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_38 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)&_cfg_38.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(local_34);
+    uVar2 = read_struct_field_at_offset_4(_cfg_38.local_34);
     _DAT_8001a7a0/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(local_34,2);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
     copy_four_words_and_call_helper((int *)param_1[0x1f],&DAT_8001a79c/*SDRAM*/);
-    copy_virtual_result_to_buffer_10493ea4(local_44,(int *)param_1[0x20]);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x20]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)((int)&uStack_38 + iVar1) = *(uint32_t *)((int)auStack_50 + iVar1 + 8);
+      *(uint32_t *)((int)&_cfg_38.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(local_34);
-    copy_virtual_result_to_buffer_10493ea4(local_3c,(int *)param_1[0x20]);
-    uVar3 = return_first_word_1045c514((uint32_t *)local_3c);
+    uVar2 = read_struct_field_at_offset_4(_cfg_38.local_34);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_40.local_3c,(int *)param_1[0x20]);
+    uVar3 = return_first_word_1045c514((uint32_t *)_cfg_40.local_3c);
     *piVar9 = 0x8001aba4/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uVar2;
     *(short *)((int)piVar9 + 10) = (short)uVar3;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001b8bc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*piVar9,
                  *(ushort *)((int)piVar9 + 6),*(ushort *)((int)piVar9 + 10));
-    free_heap_if_flagged_1045c402(local_3c,2);
-    free_heap_if_flagged_1045c402(local_34,2);
+    free_heap_if_flagged_1045c402(_cfg_40.local_3c,2);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
     puVar6 = &DAT_8001a7a4/*SDRAM*/;
     _DAT_8001a7a4/*SDRAM*/ = 0x8001aba4/*SDRAM*/;
-    copy_virtual_result_to_buffer_10493ea4(local_34,(int *)param_1[0x20]);
-    uVar2 = return_first_word_1045c514((uint32_t *)local_34);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_38.local_34,(int *)param_1[0x20]);
+    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_38.local_34);
     _DAT_8001a7aa/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(local_34,2);
-    copy_virtual_result_to_buffer_10493ea4(local_34,(int *)param_1[0x20]);
-    uVar2 = read_struct_field_at_offset_4(local_34);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
+    copy_virtual_result_to_buffer_10493ea4(_cfg_38.local_34,(int *)param_1[0x20]);
+    uVar2 = read_struct_field_at_offset_4(_cfg_38.local_34);
     _DAT_8001a7a8/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(local_34,2);
+    free_heap_if_flagged_1045c402(_cfg_38.local_34,2);
     iVar1 = 0x80;
   }
   copy_four_words_and_call_helper(*(int **)(iVar1 + (int)param_1),puVar6);

@@ -35,9 +35,11 @@ void configure_three_object_regions(void *param_1)
   uintptr_t sp;
   int iStack_3c;
   uint8_t local_38 [4];
-  uint32_t uStack_34;
-  uint8_t local_30 [4];
-  uint32_t auStack_2c [9];
+  struct {   /* stock frame layout: SP-0x34 .. SP-0x8 (0x2c bytes) */
+    uint32_t uStack_34;  /* +0x00 */
+    uint8_t local_30[4];  /* +0x04 */
+    uint32_t auStack_2c[9];  /* +0x08 */
+  } _cfg_34;
   
   iVar11 = *(int *)(*(int *)((int)param_1 + 0xb4) + 0xc);
   (((vtbl_entry*)(iVar11))[1].fn)(*(int *)((int)param_1 + 0xb4) + (int)*(short *)(iVar11 + 8),0);
@@ -45,14 +47,14 @@ void configure_three_object_regions(void *param_1)
   (((vtbl_entry*)(iVar11))[1].fn)(*(int *)((int)param_1 + 0xb0) + (int)*(short *)(iVar11 + 8),0);
   iVar11 = *(int *)(*(int *)((int)param_1 + 0xb8) + 0xc);
   (((vtbl_entry*)(iVar11))[1].fn)(*(int *)((int)param_1 + 0xb8) + (int)*(short *)(iVar11 + 8),0);
-  puVar5 = auStack_2c + 1;
+  puVar5 = _cfg_34.auStack_2c + 1;
   alloc_two_word_pair_1045c3dc(puVar5,0,0);
-  puVar12 = auStack_2c + 3;
+  puVar12 = _cfg_34.auStack_2c + 3;
   alloc_two_word_pair_1045c3dc(puVar12,(int)((uint)*(ushort *)((int)param_1 + 0x114) * 0x280) >> 8,
                (int)((uint)*(ushort *)((int)param_1 + 0x114) * 0x1e0) >> 8);
-  puVar2 = auStack_2c + 5;
+  puVar2 = _cfg_34.auStack_2c + 5;
   alloc_two_word_pair_1045bc2e(puVar2,0,0);
-  puVar3 = auStack_2c + 7;
+  puVar3 = _cfg_34.auStack_2c + 7;
   alloc_two_word_pair_1045bc2e(puVar3,0,0);
   uVar6 = negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x118));
   uVar7 = compute_float_division(uVar6,0x3c088889);
@@ -71,7 +73,7 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar13 = iVar11 + -4;
-    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)auStack_2c + iVar11 + 0x10);
+    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x10);
     iVar11 = iVar13;
   } while (iVar13 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar8 + sVar1,local_38);
@@ -80,18 +82,18 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar4 = iVar11 + -4;
-    *(uint32_t *)((int)&uStack_34 + iVar11) = *(uint32_t *)((int)auStack_2c + iVar11);
+    *(uint32_t *)((int)&_cfg_34.uStack_34 + iVar11) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11);
     iVar11 = iVar4;
   } while (iVar4 != 0);
-  dispatch_two_word_event((uint32_t *)(uVar9),(uint32_t *)(local_30));
-  free_heap_if_flagged_1045c402(local_30,2);
+  dispatch_two_word_event((uint32_t *)(uVar9),(uint32_t *)(_cfg_34.local_30));
+  free_heap_if_flagged_1045c402(_cfg_34.local_30,2);
   iVar8 = *(int *)((int)param_1 + 0xb0);
   iVar4 = *(int *)(iVar8 + 0xc);
   sVar1 = *(short *)(iVar4 + 0x10);
   iVar11 = 8;
   do {
     iVar13 = iVar11 + -4;
-    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)auStack_2c + iVar11 + 0x10);
+    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x10);
     iVar11 = iVar13;
   } while (iVar13 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar8 + sVar1,local_38);
@@ -100,11 +102,11 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar4 = iVar11 + -4;
-    *(uint32_t *)((int)&uStack_34 + iVar11) = *(uint32_t *)((int)auStack_2c + iVar11);
+    *(uint32_t *)((int)&_cfg_34.uStack_34 + iVar11) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11);
     iVar11 = iVar4;
   } while (iVar4 != 0);
-  dispatch_two_word_event((uint32_t *)(uVar9),(uint32_t *)(local_30));
-  free_heap_if_flagged_1045c402(local_30,2);
+  dispatch_two_word_event((uint32_t *)(uVar9),(uint32_t *)(_cfg_34.local_30));
+  free_heap_if_flagged_1045c402(_cfg_34.local_30,2);
   uVar6 = return_first_word_1045c514(puVar12);
   iVar11 = compute_log2_index(uVar6);
   uVar6 = compare_version_fields(iVar11,uVar7);
@@ -133,7 +135,7 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar13 = iVar11 + -4;
-    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)auStack_2c + iVar11 + 0x18);
+    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x18);
     iVar11 = iVar13;
   } while (iVar13 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar8 + sVar1,local_38);
@@ -142,11 +144,11 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar4 = iVar11 + -4;
-    *(uint32_t *)((int)&uStack_34 + iVar11) = *(uint32_t *)((int)auStack_2c + iVar11 + 8);
+    *(uint32_t *)((int)&_cfg_34.uStack_34 + iVar11) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 8);
     iVar11 = iVar4;
   } while (iVar4 != 0);
-  dispatch_two_word_event((uint32_t *)(uVar7),(uint32_t *)(local_30));
-  free_heap_if_flagged_1045c402(local_30,2);
+  dispatch_two_word_event((uint32_t *)(uVar7),(uint32_t *)(_cfg_34.local_30));
+  free_heap_if_flagged_1045c402(_cfg_34.local_30,2);
   iVar11 = *(int *)(*(int *)((int)param_1 + 0xb4) + 0xc);
   (((vtbl_entry*)(iVar11))[1].fn)(*(int *)((int)param_1 + 0xb4) + (int)*(short *)(iVar11 + 8),1);
   iVar11 = *(int *)(*(int *)((int)param_1 + 0xb0) + 0xc);

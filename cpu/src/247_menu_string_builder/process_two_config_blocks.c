@@ -27,12 +27,14 @@ uint32_t process_two_config_blocks(uint32_t param_1,void *param_2,uint32_t param
   uint32_t uVar2;
   uint32_t uVar4;
   uintptr_t sp;
-  cls_105bb0b8 cStack_4c;
-  cls_105bb0b8 cStack_2c;
+  struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
+    cls_105bb0b8 cStack_4c;  /* +0x00 */
+    cls_105bb0b8 cStack_2c;  /* +0x20 */
+  } _cfg_4c;
   uint uStack_c;
   
-  cls_105bb0b8_new(&cStack_4c);
-  iVar1 = check_two_conditions_and_return_flag(param_2,&cStack_4c,(char *)0x105ba9f8/*ROM*/);
+  cls_105bb0b8_new(&_cfg_4c.cStack_4c);
+  iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_4c.cStack_4c,(char *)0x105ba9f8/*ROM*/);
   if (iVar1 != 0) {
     uStack_c = 0;
     bVar3 = get_upper_half_of_result(param_2,&uStack_c);
@@ -42,14 +44,14 @@ uint32_t process_two_config_blocks(uint32_t param_1,void *param_2,uint32_t param
       if (iVar1 != 0) {
         uVar2 = return_r4_passthrough_104d7940(__frv_reg_unset(4));
         (*(code *)0x104d7112/*ROM*/)(uVar2,1);
-        cls_105bb0b8_new(&cStack_2c);
-        iVar1 = check_and_process_two_params(param_2,&cStack_2c,(char *)0x105baa10/*ROM*/);
+        cls_105bb0b8_new(&_cfg_4c.cStack_2c);
+        iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105baa10/*ROM*/);
         if (iVar1 != 0) {
-          reset_vtable_and_free_if_flagged_104ddfe6(&cStack_2c,2);
-          reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);
+          reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_2c,2);
+          reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);
           return 1;
         }
-        reset_vtable_and_free_if_flagged_104ddfe6(&cStack_2c,2);
+        reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_2c,2);
         goto LAB_104db2a2;
       }
       uVar2 = add_offset_by_flag(param_3,0);
@@ -62,6 +64,6 @@ uint32_t process_two_config_blocks(uint32_t param_1,void *param_2,uint32_t param
     (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,uVar4);
   }
 LAB_104db2a2:
-  reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);
+  reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);
   return 0;
 }

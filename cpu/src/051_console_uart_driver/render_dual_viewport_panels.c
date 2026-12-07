@@ -32,27 +32,29 @@ void render_dual_viewport_panels(void *param_1)
   uint32_t *puStack_5c;
   uint8_t auStack_58 [4];
   uint32_t auStack_54 [11];
-  uint32_t uStack_28;
-  uint32_t auStack_24 [5];
-  uint8_t auStack_10 [8];
+  struct {   /* stock frame layout: SP-0x28 .. SP-0x8 (0x20 bytes) */
+    uint32_t uStack_28;  /* +0x00 */
+    uint32_t auStack_24[5];  /* +0x04 */
+    uint8_t auStack_10[8];  /* +0x18 */
+  } _cfg_28;
   
   iVar3 = (int)param_1 + 8;
   iVar4 = menu_item_register(iVar3,0x2030058);
   iVar5 = menu_item_register(iVar3,0x203005a);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
-            (auStack_10,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
+            (_cfg_28.auStack_10,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   iVar6 = 8;
   do {
     iVar7 = iVar6 + -4;
-    *(uint32_t *)((int)auStack_54 + iVar6) = *(uint32_t *)((int)auStack_24 + iVar6 + 0x10);
+    *(uint32_t *)((int)auStack_54 + iVar6) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 0x10);
     iVar6 = iVar7;
   } while (iVar7 != 0);
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].fn)
-            (auStack_10,((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].adj + iVar5);
+            (_cfg_28.auStack_10,((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].adj + iVar5);
   iVar6 = 8;
   do {
     iVar7 = iVar6 + -4;
-    *(uint32_t *)((int)auStack_54 + iVar6 + 8) = *(uint32_t *)((int)auStack_24 + iVar6 + 0x10);
+    *(uint32_t *)((int)auStack_54 + iVar6 + 8) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 0x10);
     iVar6 = iVar7;
   } while (iVar7 != 0);
   puVar2 = auStack_54 + 3;
@@ -87,18 +89,18 @@ void render_dual_viewport_panels(void *param_1)
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
             (auStack_54 + 9,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].fn)
-            (&uStack_28,((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].adj + iVar5);
-  iVar6 = return_first_word_1045c514(&uStack_28);
+            (&_cfg_28.uStack_28,((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[5].adj + iVar5);
+  iVar6 = return_first_word_1045c514(&_cfg_28.uStack_28);
   iVar3 = return_first_word_1045c514(auStack_54 + 9);
-  alloc_two_word_pair_1045bc2e(auStack_24 + 1,(0x260 - iVar6) - iVar3,0x168);
-  iVar6 = return_first_word_1045c514(&uStack_28);
-  alloc_two_word_pair_1045bc2e(auStack_24 + 3,0x260 - iVar6,0x168);
+  alloc_two_word_pair_1045bc2e(_cfg_28.auStack_24 + 1,(0x260 - iVar6) - iVar3,0x168);
+  iVar6 = return_first_word_1045c514(&_cfg_28.uStack_28);
+  alloc_two_word_pair_1045bc2e(_cfg_28.auStack_24 + 3,0x260 - iVar6,0x168);
   iVar3 = *(int *)(iVar4 + 0xc);
   sVar1 = *(short *)(iVar3 + 0x10);
   iVar6 = 8;
   do {
     iVar7 = iVar6 + -4;
-    *(uint32_t *)(auStack_58 + iVar6 + -4) = *(uint32_t *)((int)auStack_24 + iVar6);
+    *(uint32_t *)(auStack_58 + iVar6 + -4) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6);
     iVar6 = iVar7;
   } while (iVar7 != 0);
   (((vtbl_entry*)(iVar3))[2].fn)(iVar4 + sVar1,auStack_58);
@@ -108,14 +110,14 @@ void render_dual_viewport_panels(void *param_1)
   iVar6 = 8;
   do {
     iVar4 = iVar6 + -4;
-    *(uint32_t *)(auStack_58 + iVar6 + -4) = *(uint32_t *)((int)auStack_24 + iVar6 + 8);
+    *(uint32_t *)(auStack_58 + iVar6 + -4) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
     iVar6 = iVar4;
   } while (iVar4 != 0);
   (((vtbl_entry*)(iVar3))[2].fn)(sVar1 + iVar5,auStack_58);
   free_heap_block_if_flagged_1045bc54(auStack_58,2);
-  free_heap_block_if_flagged_1045bc54(auStack_24 + 3,2);
-  free_heap_block_if_flagged_1045bc54(auStack_24 + 1,2);
-  free_heap_if_flagged_1045c402(&uStack_28,2);
+  free_heap_block_if_flagged_1045bc54(_cfg_28.auStack_24 + 3,2);
+  free_heap_block_if_flagged_1045bc54(_cfg_28.auStack_24 + 1,2);
+  free_heap_if_flagged_1045c402(&_cfg_28.uStack_28,2);
   free_heap_if_flagged_1045c402(auStack_54 + 9,2);
   free_heap_block_if_flagged_1045bc54(auStack_54 + 7,2);
   free_heap_block_if_flagged_1045bc54(auStack_54 + 5,2);

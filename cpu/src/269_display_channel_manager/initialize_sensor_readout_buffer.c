@@ -29,20 +29,22 @@ void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t para
   } _cfg_1c;
   uint32_t *puVar1;
   uintptr_t sp;
-  uint32_t uStack_28;
-  uint16_t uStack_24;
-  uint16_t uStack_22;
-  uint16_t uStack_20;
+  struct {   /* stock frame layout: SP-0x28 .. SP-0x1e (0xa bytes) */
+    uint32_t uStack_28;  /* +0x00 */
+    uint16_t uStack_24;  /* +0x04 */
+    uint16_t uStack_22;  /* +0x06 */
+    uint16_t uStack_20;  /* +0x08 */
+  } _cfg_28;
   _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
-  _cfg_1c.puStack_18 = &uStack_28;
-  uStack_20 = param_5;
+  _cfg_1c.puStack_18 = &_cfg_28.uStack_28;
+  _cfg_28.uStack_20 = param_5;
   _cfg_1c.uStack_14 = 0xa00004;
   _cfg_1c.iStack_1c = param_1 + 4;
   puVar1 = (uint32_t *)(param_1 + 0x68);
   _cfg_1c.uStack_10 = 0;
-  uStack_28 = param_2;
-  uStack_24 = param_3;
-  uStack_22 = param_4;
+  _cfg_28.uStack_28 = param_2;
+  _cfg_28.uStack_24 = param_3;
+  _cfg_28.uStack_22 = param_4;
   eventflag_clr_flg(puVar1,0x400000);
   reg_framework_send(*(int *)(param_1 + 0x40) + 8, &_cfg_1c.iStack_1c, 0x2);
   eventflag_wai_flg(puVar1,0x400000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);

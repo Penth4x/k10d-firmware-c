@@ -13,14 +13,16 @@ void release_struct_resources(int param_1)
   uintptr_t sp;
   code **ppcVar2;
   code **ppcVar3;
-  code *pcStack_10;
-  uint32_t uStack_c;
+  struct {   /* stock frame layout: SP-0x10 .. SP-0x8 (0x8 bytes) */
+    code *pcStack_10;  /* +0x00 */
+    uint32_t uStack_c;  /* +0x04 */
+  } _cfg_10;
   
-  ppcVar2 = &pcStack_10;
-  ppcVar3 = &pcStack_10;
+  ppcVar2 = &_cfg_10.pcStack_10;
+  ppcVar3 = &_cfg_10.pcStack_10;
   if (*(int *)(param_1 + 0x28) != 0) {
-    pcStack_10 = release_heap_block_if_valid;
-    uStack_c = 0;
+    _cfg_10.pcStack_10 = release_heap_block_if_valid;
+    _cfg_10.uStack_c = 0;
     (*(code *)0x1054705e/*ROM*/)(*(int *)(param_1 + 0x28),0xffffffff,8,call_helper_if_flag_set_104e438c);
     *(uint32_t *)(param_1 + 0x28) = 0;
     ppcVar3 = ppcVar2;

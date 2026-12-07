@@ -25,12 +25,14 @@ uint32_t process_param2_with_two_lookups(uint32_t param_1,void *param_2,uint32_t
   uint32_t uVar3;
   int iVar5;
   uintptr_t sp;
-  cls_105bb0b8 cStack_4c;
-  cls_105bb0b8 cStack_2c;
+  struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
+    cls_105bb0b8 cStack_4c;  /* +0x00 */
+    cls_105bb0b8 cStack_2c;  /* +0x20 */
+  } _cfg_4c;
   uint uStack_c;
   
-  cls_105bb0b8_new(&cStack_4c);
-  iVar1 = check_two_conditions_and_return_flag(param_2,&cStack_4c,(char *)0x105ba7fc/*ROM*/);
+  cls_105bb0b8_new(&_cfg_4c.cStack_4c);
+  iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_4c.cStack_4c,(char *)0x105ba7fc/*ROM*/);
   if (iVar1 != 0) {
     adjust_pointer_by_flag(param_3,1);
     iVar5 = 0;
@@ -48,17 +50,17 @@ uint32_t process_param2_with_two_lookups(uint32_t param_1,void *param_2,uint32_t
     }
     else {
       (*(code *)0x104d546c/*ROM*/)(iVar1,1);
-      cls_105bb0b8_new(&cStack_2c);
-      iVar1 = check_and_process_two_params(param_2,&cStack_2c,(char *)0x105ba808/*ROM*/);
+      cls_105bb0b8_new(&_cfg_4c.cStack_2c);
+      iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105ba808/*ROM*/);
       if (iVar1 != 0) {
-        reset_vtable_and_free_if_flagged_104ddfe6(&cStack_2c,2);
-        reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);
+        reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_2c,2);
+        reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);
         return 1;
       }
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_2c,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_2c,2);
     }
   }
 LAB_104da64a:
-  reset_vtable_and_free_if_flagged_104ddfe6(&cStack_4c,2);
+  reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);
   return 0;
 }

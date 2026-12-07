@@ -104,15 +104,17 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   ushort uStack_f0;
   uint16_t uStack_ee;
   uint16_t uStack_ec;
-  uint32_t uStack_e8;
-  void *pvStack_e4;
-  void *pvStack_e0;
-  int iStack_dc;
-  ushort uStack_d8;
-  ushort uStack_d6;
-  ushort uStack_d4;
-  uint16_t uStack_d2;
-  uint16_t uStack_d0;
+  struct {   /* stock frame layout: SP-0xe8 .. SP-0xce (0x1a bytes) */
+    uint32_t uStack_e8;  /* +0x00 */
+    void *pvStack_e4;  /* +0x04 */
+    void *pvStack_e0;  /* +0x08 */
+    int iStack_dc;  /* +0x0c */
+    ushort uStack_d8;  /* +0x10 */
+    ushort uStack_d6;  /* +0x12 */
+    ushort uStack_d4;  /* +0x14 */
+    uint16_t uStack_d2;  /* +0x16 */
+    uint16_t uStack_d0;  /* +0x18 */
+  } _cfg_e8;
   struct {   /* stock frame layout: the callee reads past iStack_cc */
     int iStack_cc;
     uint32_t ** ppuStack_c8;
@@ -141,7 +143,7 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   puVar18 = (uint32_t *)auStack_1cc;
   _cfg_cc.uStack_c4 = 0;
   auStack_104[0] = 1;
-  uStack_e8 = 1;
+  _cfg_e8.uStack_e8 = 1;
   auStack_104[1] = 0;
   auStack_104[2] = 0;
   auStack_104[3] = 0;
@@ -150,14 +152,14 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   uStack_f0 = 0;
   uStack_ee = 0;
   uStack_ec = 0;
-  pvStack_e4 = (void *)0x0;
-  pvStack_e0 = (void *)0x0;
-  iStack_dc = 0;
-  uStack_d8 = 0;
-  uStack_d6 = 0;
-  uStack_d4 = 0;
-  uStack_d2 = 0;
-  uStack_d0 = 0;
+  _cfg_e8.pvStack_e4 = (void *)0x0;
+  _cfg_e8.pvStack_e0 = (void *)0x0;
+  _cfg_e8.iStack_dc = 0;
+  _cfg_e8.uStack_d8 = 0;
+  _cfg_e8.uStack_d6 = 0;
+  _cfg_e8.uStack_d4 = 0;
+  _cfg_e8.uStack_d2 = 0;
+  _cfg_e8.uStack_d0 = 0;
   _cfg_cc.puStack_bc = &DAT_1059e4d0/*ROM*/;
   _cfg_cc.iStack_cc = 0;
   _cfg_cc.ppuStack_c8 = (uint32_t **)0x0;
@@ -316,12 +318,12 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       init_and_start_image_pipeline(param_1,uVar6,pvVar15,uVar6,*(uint16_t *)((int)puVar18 + 2), *(uint16_t *)((int)puVar18 + 6),*(uint16_t *)((int)puVar18 + 10), *(uint16_t *)((int)puVar18 + 0xe));
       uStack_ee = 0;
       uStack_ec = 0;
-      uStack_d2 = 0;
-      uStack_d0 = 0;
+      _cfg_e8.uStack_d2 = 0;
+      _cfg_e8.uStack_d0 = 0;
       _cfg_cc.uStack_b0 = 0xe8;
       _cfg_cc.uStack_ae = 0xe8;
       auStack_104[0] = 1;
-      uStack_e8 = 1;
+      _cfg_e8.uStack_e8 = 1;
       _cfg_cc.uStack_ac = uVar2 >> 1;
       _cfg_cc.uStack_aa = uVar3 >> 1;
       _cfg_cc.uStack_a8 = 1;
@@ -334,16 +336,16 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       uStack_f4 = uVar2;
       uStack_f2 = uVar3;
       uStack_f0 = uVar2;
-      pvStack_e4 = pvVar15;
-      pvStack_e0 = pvVar16;
-      iStack_dc = iVar17;
-      uStack_d8 = uVar2;
-      uStack_d6 = uVar3;
-      uStack_d4 = uVar2;
+      _cfg_e8.pvStack_e4 = pvVar15;
+      _cfg_e8.pvStack_e0 = pvVar16;
+      _cfg_e8.iStack_dc = iVar17;
+      _cfg_e8.uStack_d8 = uVar2;
+      _cfg_e8.uStack_d6 = uVar3;
+      _cfg_e8.uStack_d4 = uVar2;
       _cfg_cc.iStack_cc = iVar4;
       _cfg_cc.ppuStack_c8 = &_cfg_cc.puStack_b8;
       _cfg_cc.puStack_b8 = &auStack_104[0];
-      _cfg_cc.puStack_b4 = &uStack_e8;
+      _cfg_cc.puStack_b4 = &_cfg_e8.uStack_e8;
       eventflag_clr_flg(puVar9,1);
       reg_framework_send(*(int *)(param_1 + 0x30) + 8, &_cfg_cc.iStack_cc, 0x2);
       eventflag_wai_flg(puVar9,1,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);

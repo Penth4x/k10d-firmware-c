@@ -12,15 +12,17 @@ void copy_stack_bytes_to_buffer(uint32_t param_1,uint32_t *param_2,uint32_t para
 {
   int iVar1;
   uintptr_t sp;
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
+  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
+    uint32_t uStack_14;  /* +0x00 */
+    uint8_t auStack_10[8];  /* +0x04 */
+  } _cfg_14;
   int iVar2;
   
-  (*(code *)0x1048cbd4/*ROM*/)(auStack_10,*param_2);
+  (*(code *)0x1048cbd4/*ROM*/)(_cfg_14.auStack_10,*param_2);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + param_5) = *(uint32_t *)((int)&uStack_14 + iVar2);
+    *(uint32_t *)(iVar1 + param_5) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

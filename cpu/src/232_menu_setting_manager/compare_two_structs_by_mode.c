@@ -40,6 +40,9 @@ int compare_two_structs_by_mode(int param_1,int param_2,void *param_3,void *para
     uint16_t uStack_28;
     uint16_t uStack_26;
     uint16_t uStack_24;
+    uint8_t _pad_36[2];  /* +0x36 */
+    uint32_t auStack_20[4];  /* +0x38 */
+    uint32_t auStack_10[2];  /* +0x48 */
   } _cfg_58;
   int iVar1;
   uint32_t uVar2;
@@ -48,32 +51,30 @@ int compare_two_structs_by_mode(int param_1,int param_2,void *param_3,void *para
   uintptr_t sp;
   bool bVar4;
   uint32_t auStack_60 [2];
-  uint32_t auStack_20 [4];
-  uint32_t auStack_10 [2];
   
   *(uint8_t *)(param_1 + 0x219) = 0;
   copy_large_struct((uint32_t *)((int)param_4 + 0x34),(uint32_t *)((int)param_3 + 0x34));
   *(uint32_t *)((int)param_4 + 0x18) = *(uint32_t *)((int)param_3 + 0x18);
   alloc_and_zero_two_words_1045c3bc(auStack_60);
   if ((param_2 == 0) || (param_2 == 2)) {
-    copy_two_words_from_param2((int)auStack_20,(int)param_3);
-    puVar3 = auStack_20;
+    copy_two_words_from_param2((int)_cfg_58.auStack_20,(int)param_3);
+    puVar3 = _cfg_58.auStack_20;
     uVar2 = return_first_word_1045c514(puVar3);
     store_value_to_pointer_1045c510(auStack_60,uVar2);
     free_heap_if_flagged_1045c402(puVar3,2);
-    copy_two_words_from_param2((int)auStack_20,(int)param_3);
+    copy_two_words_from_param2((int)_cfg_58.auStack_20,(int)param_3);
     uVar2 = read_struct_field_at_offset_4(puVar3);
 LAB_104c5bbe:
     write_field_at_offset_four_1045c518(auStack_60,uVar2);
     free_heap_if_flagged_1045c402(puVar3,2);
   }
   else if ((param_2 == 1) || (param_2 == 3)) {
-    copy_two_words_from_param2((int)auStack_10,(int)param_3);
-    puVar3 = auStack_10;
+    copy_two_words_from_param2((int)_cfg_58.auStack_10,(int)param_3);
+    puVar3 = _cfg_58.auStack_10;
     uVar2 = read_struct_field_at_offset_4(puVar3);
     store_value_to_pointer_1045c510(auStack_60,uVar2);
     free_heap_if_flagged_1045c402(puVar3,2);
-    copy_two_words_from_param2((int)auStack_10,(int)param_3);
+    copy_two_words_from_param2((int)_cfg_58.auStack_10,(int)param_3);
     uVar2 = return_first_word_1045c514(puVar3);
     goto LAB_104c5bbe;
   }

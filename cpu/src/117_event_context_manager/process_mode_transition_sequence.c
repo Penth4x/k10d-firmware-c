@@ -38,9 +38,9 @@ uint32_t process_mode_transition_sequence(void *param_1)
     uint8_t uStack_58;
     uint8_t pad_57[3];
     uint32_t uStack_54;
+    cls_105a8a1c acStack_50[16];  /* +0x34 */
+    uint32_t auStack_10[2];  /* +0x74 */
   } _cfg_84;
-  cls_105a8a1c acStack_50 [16];
-  uint32_t auStack_10[2];
   
   mode_ctrl_lock((void *)param_1,0);
   copy_sr_debug_flags_to_struct(*(void **)((int)param_1 + 0x30));
@@ -80,24 +80,24 @@ uint32_t process_mode_transition_sequence(void *param_1)
   }
   iVar2 = check_first_run_flags(*(uint32_t *)((int)param_1 + 0x30));
   wait_for_flag_and_clear(param_1,1);
-  cls_105a8a1c_new(acStack_50);
+  cls_105a8a1c_new(_cfg_84.acStack_50);
   bVar6 = check_buffer_flag_bit6(param_1,1);
   pcVar7 = (cls_105a8a1c *)0x0;
   if (bVar6) {
-    copy_struct_under_semaphore((int)param_1,acStack_50);
-    pcVar7 = acStack_50;
+    copy_struct_under_semaphore((int)param_1,_cfg_84.acStack_50);
+    pcVar7 = _cfg_84.acStack_50;
   }
   if (pcVar7 == (cls_105a8a1c *)0x0) {
     refresh_settings_and_propagate_mode(*(uint32_t *)((int)param_1 + 0x30),0,1);
     if (bVar5 == false) {
       write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
-      auStack_10[1] = 0;
-      iVar2 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&auStack_10[1]);
+      _cfg_84.auStack_10[1] = 0;
+      iVar2 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&_cfg_84.auStack_10[1]);
       if (iVar2 == 0) {
         init_and_set_value_10434d94(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,2);
       }
       else {
-        write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,auStack_10[1]);
+        write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[1]);
         send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
       }
       write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
@@ -147,14 +147,14 @@ uint32_t process_mode_transition_sequence(void *param_1)
                                ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,
                                 0xc), iVar3 != 0 ||
             (iVar3 = (*(code *)&read_byte_at_offset_0x14)(*(uint32_t *)((int)param_1 + 0x30)), iVar3 != 0)))) {
-          auStack_10[0] = 0;
+          _cfg_84.auStack_10[0] = 0;
           write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
           iVar3 = (*(code *)0x10433cfa/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30));
           if ((iVar3 == 0) ||
              (iVar3 = get_value_if_flag_set_1042fdbe(*(uint32_t *)((int)param_1 + 0x38)), iVar3 == 0)) {
-            iVar3 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&auStack_10[0]);
+            iVar3 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&_cfg_84.auStack_10[0]);
             if (iVar3 != 0) {
-              write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,auStack_10[0]);
+              write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[0]);
               send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
             }
           }
@@ -229,7 +229,7 @@ code_r0x104326a8:
     call_subroutine_with_offset_0x34(*(uint32_t *)((int)param_1 + 0x30));
   }
   mode_ctrl_unlock(param_1);
-  cls_105a8a1c_delete(acStack_50,2);
+  cls_105a8a1c_delete(_cfg_84.acStack_50,2);
   cls_1059f170_destructor(&_cfg_84.cStack_70,2);
   cls_1059f170_destructor(&_cfg_84.cStack_84,2);
   return 1;

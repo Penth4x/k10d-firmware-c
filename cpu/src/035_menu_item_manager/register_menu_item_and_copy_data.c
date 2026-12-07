@@ -20,16 +20,18 @@ void register_menu_item_and_copy_data(uint32_t param_1,int param_2,uint32_t para
   int *piVar1;
   int iVar2;
   uintptr_t sp;
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
+  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
+    uint32_t uStack_14;  /* +0x00 */
+    uint8_t auStack_10[8];  /* +0x04 */
+  } _cfg_14;
   int iVar3;
   
   piVar1 = (int *)menu_item_register(param_2,0x3130013);
-  copy_virtual_result_to_buffer_10493ea4(auStack_10,piVar1);
+  copy_virtual_result_to_buffer_10493ea4(_cfg_14.auStack_10,piVar1);
   iVar3 = 8;
   do {
     iVar2 = iVar3 + -4;
-    *(uint32_t *)(iVar2 + param_5) = *(uint32_t *)((int)&uStack_14 + iVar3);
+    *(uint32_t *)(iVar2 + param_5) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar3);
     iVar3 = iVar2;
   } while (iVar2 != 0);
   return;

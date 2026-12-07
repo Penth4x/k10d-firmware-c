@@ -33,6 +33,9 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     byte bStack_63;
     byte bStack_62;
     byte bStack_61;
+    uint8_t _pad_14[2];  /* +0x14 */
+    uint8_t auStack_5e[70];  /* +0x16 */
+    uint8_t auStack_18[16];  /* +0x5c */
   } _cfg_74;
   struct {
     uint8_t uStack_b2;
@@ -109,8 +112,6 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
   byte abStack_8c [4];
   byte abStack_88 [4];
   byte abStack_84 [16];
-  uint8_t auStack_5e [70];
-  uint8_t auStack_18 [16];
   
   puVar18 = auStack_140;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
@@ -247,63 +248,63 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     break;
   case 0xb:
     set_struct_field_at_offset_4(param_3,6);
-    init_70_byte_struct(auStack_5e);
+    init_70_byte_struct(_cfg_74.auStack_5e);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    store_big_endian_word_104638f0(auStack_5e,uVar14 & 0xffff);
+    store_big_endian_word_104638f0(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,1);
-    write_two_bytes_to_offset_104638fc(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_104638fc(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,2);
-    write_two_bytes_to_offset_1046390a(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_1046390a(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,3);
-    write_two_bytes_to_offset_6(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_6(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,4);
-    write_two_bytes_to_offset_8(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_8(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,5);
-    write_two_bytes_to_struct_10463934(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_struct_10463934(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,6);
-    write_two_bytes_to_offset_0xc_10463942(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0xc_10463942(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,7);
-    write_two_bytes_to_offset_14_10463950(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_14_10463950(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,8);
-    write_two_bytes_to_offset_0x10(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0x10(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,9);
-    write_two_bytes_to_offset_0x12(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0x12(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,10);
-    write_two_bytes_to_offset_0x14(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0x14(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xb);
-    write_two_bytes_to_offset_0x16(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0x16(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xc);
-    write_two_bytes_to_offset_0x18_10463996(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0x18_10463996(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xd);
-    write_two_bytes_to_offset_0x1a(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0x1a(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xe);
-    write_two_bytes_to_struct_104639b2(auStack_5e,uVar14 & 0xffff);
+    write_two_bytes_to_struct_104639b2(_cfg_74.auStack_5e,uVar14 & 0xffff);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0xf);
-    write_u32_to_struct_offset_0x1e(auStack_5e,uVar11);
+    write_u32_to_struct_offset_0x1e(_cfg_74.auStack_5e,uVar11);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0x10);
-    store_bytes_at_offset_0x22(auStack_5e,uVar11);
+    store_bytes_at_offset_0x22(_cfg_74.auStack_5e,uVar11);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0x11);
-    store_word_big_endian(auStack_5e,uVar11);
+    store_word_big_endian(_cfg_74.auStack_5e,uVar11);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0x12);
-    store_word_at_offset_0x2a(auStack_5e,uVar11);
-    iVar7 = call_helper_with_two_params_1046357e((int *)(param_1->field_0x8),(void *)(auStack_5e));
+    store_word_at_offset_0x2a(_cfg_74.auStack_5e,uVar11);
+    iVar7 = call_helper_with_two_params_1046357e((int *)(param_1->field_0x8),(void *)(_cfg_74.auStack_5e));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
-    uVar11 = read_four_bytes_from_struct_10463a56((int)auStack_5e);
+    uVar11 = read_four_bytes_from_struct_10463a56((int)_cfg_74.auStack_5e);
     write_word_to_struct_array(param_3,uVar11,0);
-    uVar11 = read_four_bytes_from_struct_10463a78((int)auStack_5e);
+    uVar11 = read_four_bytes_from_struct_10463a78((int)_cfg_74.auStack_5e);
     write_word_to_struct_array(param_3,uVar11,1);
-    uVar11 = read_four_bytes_from_struct_10463a9c((int)auStack_5e);
+    uVar11 = read_four_bytes_from_struct_10463a9c((int)_cfg_74.auStack_5e);
     write_word_to_struct_array(param_3,uVar11,2);
-    uVar11 = call_subroutine_with_four_bytes((int)auStack_5e);
+    uVar11 = call_subroutine_with_four_bytes((int)_cfg_74.auStack_5e);
     write_word_to_struct_array(param_3,uVar11,3);
-    uVar11 = call_helper_with_four_bytes_10463ae4((int)auStack_5e);
+    uVar11 = call_helper_with_four_bytes_10463ae4((int)_cfg_74.auStack_5e);
     write_word_to_struct_array(param_3,uVar11,4);
-    uVar11 = call_helper_with_four_bytes_10463b08((int)auStack_5e);
+    uVar11 = call_helper_with_four_bytes_10463b08((int)_cfg_74.auStack_5e);
     write_word_to_struct_array(param_3,uVar11,5);
-    free_if_flag_set_104638d8(auStack_5e,2);
+    free_if_flag_set_104638d8(_cfg_74.auStack_5e,2);
     break;
   case 0xc:
     set_struct_field_at_offset_4(param_3,2);
@@ -607,29 +608,29 @@ LAB_104980cc:
     break;
   case 0x18:
     set_struct_field_at_offset_4(param_3,0);
-    alloc_and_zero_16_bytes_10463790(auStack_18);
+    alloc_and_zero_16_bytes_10463790(_cfg_74.auStack_18);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    store_big_endian_word_104637e4(auStack_18,uVar14 & 0xffff);
+    store_big_endian_word_104637e4(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,1);
-    write_two_bytes_to_offset_104637f0(auStack_18,uVar14 & 0xffff);
+    write_two_bytes_to_offset_104637f0(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,2);
-    write_two_bytes_to_struct_104637fe(auStack_18,uVar14 & 0xffff);
+    write_two_bytes_to_struct_104637fe(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,3);
-    write_two_bytes_to_offset_1046380c(auStack_18,uVar14 & 0xffff);
+    write_two_bytes_to_offset_1046380c(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,4);
-    write_two_bytes_at_offset_8(auStack_18,uVar14 & 0xffff);
+    write_two_bytes_at_offset_8(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,5);
-    write_two_bytes_to_offset_10(auStack_18,uVar14 & 0xffff);
+    write_two_bytes_to_offset_10(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,6);
-    write_two_bytes_to_offset_0xc_10463836(auStack_18,uVar14 & 0xffff);
+    write_two_bytes_to_offset_0xc_10463836(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,7);
-    write_two_bytes_to_offset_14_10463844(auStack_18,uVar14 & 0xffff);
+    write_two_bytes_to_offset_14_10463844(_cfg_74.auStack_18,uVar14 & 0xffff);
     iVar7 = call_helper_with_zeroed_flag((int *)(param_1->field_0x8));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
-    free_if_flag_set_104637cc(auStack_18,2);
+    free_if_flag_set_104637cc(_cfg_74.auStack_18,2);
     break;
   case 0x19:
     set_struct_field_at_offset_4(param_3,0);

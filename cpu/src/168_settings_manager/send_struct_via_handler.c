@@ -24,13 +24,14 @@ uint32_t send_struct_via_handler(int param_1,uint16_t *param_2,uint32_t param_3)
     uint16_t uStack_18;
     uint16_t uStack_16;
     uint32_t uStack_14;
+    uint8_t _pad_10[4];  /* +0x10 */
+    int iStack_c;  /* +0x14 */
   } _cfg_20;
   uint32_t uVar1;
   uintptr_t sp;
-  int iStack_c;
   
   init_small_struct_fields(&_cfg_20.uStack_20);
-  iStack_c = param_1 + 0x20;
+  _cfg_20.iStack_c = param_1 + 0x20;
   _cfg_20.uStack_20 = 1;
   _cfg_20.uStack_1c = 0;
   _cfg_20.uStack_18 = *param_2;

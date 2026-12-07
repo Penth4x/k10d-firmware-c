@@ -47,19 +47,21 @@ void compute_exposure_compensation(void *param_1)
   uint8_t auStack_58 [4];
   uint32_t auStack_54 [4];
   uint32_t auStack_44 [7];
-  uint32_t uStack_28;
-  uint32_t auStack_24 [3];
-  uint8_t auStack_18 [16];
+  struct {   /* stock frame layout: SP-0x28 .. SP-0x8 (0x20 bytes) */
+    uint32_t uStack_28;  /* +0x00 */
+    uint32_t auStack_24[3];  /* +0x04 */
+    uint8_t auStack_18[16];  /* +0x10 */
+  } _cfg_28;
   
   puVar15 = auStack_d8;
   uVar18 = uRam80004350;
   uVar17 = uRam80004358;
   if ((iRam80015b08 == 2) && (cRam80015d00 != '\0')) {
-    copy_two_words_from_param2((int)auStack_18,-0x7ffea510);
+    copy_two_words_from_param2((int)_cfg_28.auStack_18,-0x7ffea510);
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
-      *(uint32_t *)((int)auStack_54 + iVar6) = *(uint32_t *)((int)auStack_24 + iVar6 + 8);
+      *(uint32_t *)((int)auStack_54 + iVar6) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
       iVar6 = iVar14;
     } while (iVar14 != 0);
     if (DAT_800043a0/*SDRAM*/ == '\0') {
@@ -70,18 +72,18 @@ void compute_exposure_compensation(void *param_1)
     }
     pvVar13 = (void *)((int)param_1 + 0x3c);
     (*(code *)0x104bbe6e/*ROM*/)(auStack_54 + 3,__frv_reg_unset(5));
-    compute_signed_16bit_deltas(auStack_18,(int)pvVar13);
+    compute_signed_16bit_deltas(_cfg_28.auStack_18,(int)pvVar13);
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
-      *(uint32_t *)((int)auStack_44 + iVar6) = *(uint32_t *)((int)auStack_24 + iVar6 + 8);
+      *(uint32_t *)((int)auStack_44 + iVar6) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
       iVar6 = iVar14;
     } while (iVar14 != 0);
-    (*(code *)0x104bbbc2/*ROM*/)(auStack_18,pvVar13);
+    (*(code *)0x104bbbc2/*ROM*/)(_cfg_28.auStack_18,pvVar13);
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
-      *(uint32_t *)((int)auStack_44 + iVar6 + 8U) = *(uint32_t *)((int)auStack_24 + iVar6 + 8);
+      *(uint32_t *)((int)auStack_44 + iVar6 + 8U) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
       iVar6 = iVar14;
     } while (iVar14 != 0);
     iVar6 = dispatch_on_mode_field_104bb9c2(pvVar13);
@@ -160,7 +162,7 @@ void compute_exposure_compensation(void *param_1)
       *(uint8_t *)((int)param_1 + 0x2c1) = 1;
     }
     (*(code *)0x104bb656/*ROM*/)(auStack_44 + 5,pvVar13);
-    (*(code *)0x104bbbc2/*ROM*/)(&uStack_28,pvVar13);
+    (*(code *)0x104bbbc2/*ROM*/)(&_cfg_28.uStack_28,pvVar13);
     lVar16 = multiply_two_floats(((uint32_t)((uint64_t)(uRam80004350) >> 0)),((uint32_t)((uint64_t)(uRam80004350) >> 32)),0x408f4000,0);
     iVar6 = normalize_fixed_point_value_105448ac((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
     if (iVar6 == 0) {
@@ -169,19 +171,19 @@ void compute_exposure_compensation(void *param_1)
       uVar18 = uRam80004358;
     }
     else if (iVar6 == 500) {
-      uStack_a4 = return_first_word_1045c514(&uStack_28);
+      uStack_a4 = return_first_word_1045c514(&_cfg_28.uStack_28);
       uStack_a4 = uStack_a4 >> 1;
       uVar18 = uRam80004358;
     }
     else if (iVar6 == 1000) {
-      iVar6 = return_first_word_1045c514(&uStack_28);
+      iVar6 = return_first_word_1045c514(&_cfg_28.uStack_28);
       uVar9 = return_first_word_1045c514(auStack_44 + 5);
       iVar14 = compute_exposure_time_from_meter((int)param_1 + 0x3c);
       uStack_a4 = (iVar6 - (uVar9 >> 1)) + iVar14;
       uVar18 = uRam80004358;
     }
     else {
-      uVar9 = return_first_word_1045c514(&uStack_28);
+      uVar9 = return_first_word_1045c514(&_cfg_28.uStack_28);
       uVar18 = compute_lens_fw_crc32(uVar9);
       uVar9 = return_first_word_1045c514(auStack_44 + 5);
       uVar17 = compute_lens_fw_crc32(uVar9);
@@ -208,17 +210,17 @@ void compute_exposure_compensation(void *param_1)
       uVar9 = uVar9 >> 1;
     }
     else if (iVar6 == 500) {
-      uVar9 = read_struct_field_at_offset_4(&uStack_28);
+      uVar9 = read_struct_field_at_offset_4(&_cfg_28.uStack_28);
       uVar9 = uVar9 >> 1;
     }
     else if (iVar6 == 1000) {
-      iVar6 = read_struct_field_at_offset_4(&uStack_28);
+      iVar6 = read_struct_field_at_offset_4(&_cfg_28.uStack_28);
       uVar9 = read_struct_field_at_offset_4(auStack_44 + 5);
       iVar14 = compute_exposure_time_from_meter((int)param_1 + 0x3c);
       uVar9 = (iVar6 - (uVar9 >> 1)) + iVar14;
     }
     else {
-      uVar9 = read_struct_field_at_offset_4(&uStack_28);
+      uVar9 = read_struct_field_at_offset_4(&_cfg_28.uStack_28);
       uStack_60 = compute_lens_fw_crc32(uVar9);
       uVar9 = read_struct_field_at_offset_4(auStack_44 + 5);
       uVar18 = compute_lens_fw_crc32(uVar9);
@@ -235,17 +237,17 @@ void compute_exposure_compensation(void *param_1)
                             (uint)uVar20);
       uVar9 = normalize_fixed_point_value_105448ac((uint)(uVar19 >> 0x20),(uint)uVar19);
     }
-    alloc_two_word_pair_1045bc2e(auStack_24 + 1,uStack_a4,uVar9);
+    alloc_two_word_pair_1045bc2e(_cfg_28.auStack_24 + 1,uStack_a4,uVar9);
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
-      *(uint32_t *)(auStack_58 + iVar6 + -4) = *(uint32_t *)((int)auStack_24 + iVar6);
+      *(uint32_t *)(auStack_58 + iVar6 + -4) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6);
       iVar6 = iVar14;
     } while (iVar14 != 0);
     compute_two_deltas_by_mode((uint32_t *)((int)param_1 + 0x3c),(uint32_t *)(auStack_58));
     free_heap_block_if_flagged_1045bc54(auStack_58,2);
-    free_heap_block_if_flagged_1045bc54(auStack_24 + 1,2);
-    free_heap_if_flagged_1045c402(&uStack_28,2);
+    free_heap_block_if_flagged_1045bc54(_cfg_28.auStack_24 + 1,2);
+    free_heap_if_flagged_1045c402(&_cfg_28.uStack_28,2);
     free_heap_if_flagged_1045c402(auStack_44 + 5,2);
     free_heap_if_flagged_1045c402(auStack_44 + 3,2);
     free_heap_if_flagged_1045c402(auStack_44 + 1,2);

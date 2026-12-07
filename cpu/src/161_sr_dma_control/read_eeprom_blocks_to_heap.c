@@ -26,24 +26,26 @@ bool read_eeprom_blocks_to_heap(uint32_t param_1,void *param_2)
   int *piVar5;
   uintptr_t sp;
   bool bVar6;
-  cls_105ab468 cStack_2c;
-  uint32_t uStack_c;
+  struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes) */
+    cls_105ab468 cStack_2c;  /* +0x00 */
+    uint32_t uStack_c;  /* +0x20 */
+  } _cfg_2c;
   
   iVar1 = get_or_create_camera_object();
   piVar5 = *(int **)(iVar1 + 0xc);
-  cls_105ab468_new(&cStack_2c);
-  iVar1 = call_with_offset_lock_1048101c(piVar5,param_2,&cStack_2c);
+  cls_105ab468_new(&_cfg_2c.cStack_2c);
+  iVar1 = call_with_offset_lock_1048101c(piVar5,param_2,&_cfg_2c.cStack_2c);
   bVar6 = false;
-  if ((iVar1 != 0) && (bVar6 = false, cStack_2c.field_0x10 == 0x12000)) {
-    uStack_c = 0;
+  if ((iVar1 != 0) && (bVar6 = false, _cfg_2c.cStack_2c.field_0x10 == 0x12000)) {
+    _cfg_2c.uStack_c = 0;
     iVar1 = (((vtbl_entry*)(*piVar5))[5].fn)
-                      ((int)((vtbl_entry*)(*piVar5))[5].adj + (int)piVar5,param_2,1,&uStack_c);
+                      ((int)((vtbl_entry*)(*piVar5))[5].adj + (int)piVar5,param_2,1,&_cfg_2c.uStack_c);
     bVar6 = false;
     if (iVar1 != 0) {
       iVar1 = heap_alloc_2(0x12000);
       (((vtbl_entry*)(*piVar5))[7].fn)
-                ((int)((vtbl_entry*)(*piVar5))[7].adj + (int)piVar5,uStack_c,iVar1,0x12000);
-      (((vtbl_entry*)(*piVar5))[6].fn)((int)((vtbl_entry*)(*piVar5))[6].adj + (int)piVar5,uStack_c);
+                ((int)((vtbl_entry*)(*piVar5))[7].adj + (int)piVar5,_cfg_2c.uStack_c,iVar1,0x12000);
+      (((vtbl_entry*)(*piVar5))[6].fn)((int)((vtbl_entry*)(*piVar5))[6].adj + (int)piVar5,_cfg_2c.uStack_c);
       pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
       uVar3 = read_table_entry_field(pvVar2,0xa7);
       copy_buffer_with_clamped_length(uVar3,3,iVar1,0x1000);
@@ -52,6 +54,6 @@ bool read_eeprom_blocks_to_heap(uint32_t param_1,void *param_2)
       heap_free_2((cls_105c0074 *)(iVar1));
     }
   }
-  cls_105ab468_delete(&cStack_2c,2);
+  cls_105ab468_delete(&_cfg_2c.cStack_2c,2);
   return bVar6;
 }

@@ -30,33 +30,36 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
   uintptr_t sp;
   char *pcStack_5c;
   uint32_t uStack_58;
-  cls_105ab468 cStack_48;
-  uint8_t uStack_27;
-  uint8_t uStack_26;
-  uint8_t uStack_25;
-  uint8_t uStack_24;
-  uint8_t uStack_23;
-  uint8_t uStack_22;
-  uint8_t uStack_21;
-  uint8_t uStack_20;
-  uint8_t uStack_1f;
-  uint8_t uStack_1e;
-  uint8_t uStack_1d;
-  uint8_t uStack_1c;
-  uint8_t uStack_1b;
-  uint8_t uStack_1a;
-  uint8_t uStack_19;
-  uint8_t uStack_18;
-  uint8_t uStack_17;
-  uint8_t uStack_16;
-  uint8_t uStack_15;
-  uint8_t uStack_14;
-  uint8_t uStack_13;
-  uint8_t uStack_12;
-  uint8_t uStack_11;
-  uint32_t auStack_10[2];
+  struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
+    cls_105ab468 cStack_48;  /* +0x00 */
+    uint8_t _pad_20[1];  /* +0x20 */
+    uint8_t uStack_27;  /* +0x21 */
+    uint8_t uStack_26;  /* +0x22 */
+    uint8_t uStack_25;  /* +0x23 */
+    uint8_t uStack_24;  /* +0x24 */
+    uint8_t uStack_23;  /* +0x25 */
+    uint8_t uStack_22;  /* +0x26 */
+    uint8_t uStack_21;  /* +0x27 */
+    uint8_t uStack_20;  /* +0x28 */
+    uint8_t uStack_1f;  /* +0x29 */
+    uint8_t uStack_1e;  /* +0x2a */
+    uint8_t uStack_1d;  /* +0x2b */
+    uint8_t uStack_1c;  /* +0x2c */
+    uint8_t uStack_1b;  /* +0x2d */
+    uint8_t uStack_1a;  /* +0x2e */
+    uint8_t uStack_19;  /* +0x2f */
+    uint8_t uStack_18;  /* +0x30 */
+    uint8_t uStack_17;  /* +0x31 */
+    uint8_t uStack_16;  /* +0x32 */
+    uint8_t uStack_15;  /* +0x33 */
+    uint8_t uStack_14;  /* +0x34 */
+    uint8_t uStack_13;  /* +0x35 */
+    uint8_t uStack_12;  /* +0x36 */
+    uint8_t uStack_11;  /* +0x37 */
+    uint32_t auStack_10[2];  /* +0x38 */
+  } _cfg_48;
   
-  (*(int *)&auStack_10[0]) = 0;
+  (*(int *)&_cfg_48.auStack_10[0]) = 0;
   bVar2 = false;
   pcVar4 = (char *)heap_alloc_2(0x400);
   iVar5 = heap_alloc_2(0x80);
@@ -64,50 +67,50 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
   (*(code *)0x10486a2c/*ROM*/)(param_1,0x105b2fc8/*ROM*/,pvVar6,0xf);
   iVar7 = get_or_create_camera_object();
   piVar9 = *(int **)(iVar7 + 0xc);
-  cls_105ab468_new(&cStack_48);
-  iVar7 = call_with_offset_lock_1048101c(piVar9,pvVar6,&cStack_48);
+  cls_105ab468_new(&_cfg_48.cStack_48);
+  iVar7 = call_with_offset_lock_1048101c(piVar9,pvVar6,&_cfg_48.cStack_48);
   if (iVar7 == 0) {
     uStack_58 = 0;
   }
   else {
-    auStack_10[1] = 0;
+    _cfg_48.auStack_10[1] = 0;
     iVar7 = (((vtbl_entry*)(*piVar9))[5].fn)
-                      ((int)((vtbl_entry*)(*piVar9))[5].adj + (int)piVar9,pvVar6,1,&auStack_10[1]);
+                      ((int)((vtbl_entry*)(*piVar9))[5].adj + (int)piVar9,pvVar6,1,&_cfg_48.auStack_10[1]);
     if (iVar7 == 0) {
       uStack_58 = 0;
     }
     else {
-      pcVar8 = (char *)heap_alloc_2(cStack_48.field_0x10 + 1);
+      pcVar8 = (char *)heap_alloc_2(_cfg_48.cStack_48.field_0x10 + 1);
       uStack_58 = (((vtbl_entry*)(*piVar9))[7].fn)
-                            ((int)((vtbl_entry*)(*piVar9))[7].adj + (int)piVar9,auStack_10[1],pcVar8,
-                             cStack_48.field_0x10);
-      (((vtbl_entry*)(*piVar9))[6].fn)((int)((vtbl_entry*)(*piVar9))[6].adj + (int)piVar9,auStack_10[1]);
-      pcVar8[cStack_48.field_0x10] = '\0';
-      uStack_27 = 0;
+                            ((int)((vtbl_entry*)(*piVar9))[7].adj + (int)piVar9,_cfg_48.auStack_10[1],pcVar8,
+                             _cfg_48.cStack_48.field_0x10);
+      (((vtbl_entry*)(*piVar9))[6].fn)((int)((vtbl_entry*)(*piVar9))[6].adj + (int)piVar9,_cfg_48.auStack_10[1]);
+      pcVar8[_cfg_48.cStack_48.field_0x10] = '\0';
+      _cfg_48.uStack_27 = 0;
       pcStack_5c = pcVar8;
-      uStack_26 = uStack_27;
-      uStack_25 = uStack_27;
-      uStack_24 = uStack_27;
-      uStack_23 = uStack_27;
-      uStack_22 = uStack_27;
-      uStack_21 = uStack_27;
-      uStack_20 = uStack_27;
-      uStack_1f = uStack_27;
-      uStack_1e = uStack_27;
-      uStack_1d = uStack_27;
-      uStack_1c = uStack_27;
-      uStack_1b = uStack_27;
-      uStack_1a = uStack_27;
-      uStack_19 = uStack_27;
-      uStack_18 = uStack_27;
-      uStack_17 = uStack_27;
-      uStack_16 = uStack_27;
-      uStack_15 = uStack_27;
-      uStack_14 = uStack_27;
-      uStack_13 = uStack_27;
-      uStack_12 = uStack_27;
-      uStack_11 = uStack_27;
-      while (iVar7 = copy_line_until_crlf(*param_1,pcStack_5c,(int *)&auStack_10[0],pcVar4), iVar7 != 0) {
+      _cfg_48.uStack_26 = _cfg_48.uStack_27;
+      _cfg_48.uStack_25 = _cfg_48.uStack_27;
+      _cfg_48.uStack_24 = _cfg_48.uStack_27;
+      _cfg_48.uStack_23 = _cfg_48.uStack_27;
+      _cfg_48.uStack_22 = _cfg_48.uStack_27;
+      _cfg_48.uStack_21 = _cfg_48.uStack_27;
+      _cfg_48.uStack_20 = _cfg_48.uStack_27;
+      _cfg_48.uStack_1f = _cfg_48.uStack_27;
+      _cfg_48.uStack_1e = _cfg_48.uStack_27;
+      _cfg_48.uStack_1d = _cfg_48.uStack_27;
+      _cfg_48.uStack_1c = _cfg_48.uStack_27;
+      _cfg_48.uStack_1b = _cfg_48.uStack_27;
+      _cfg_48.uStack_1a = _cfg_48.uStack_27;
+      _cfg_48.uStack_19 = _cfg_48.uStack_27;
+      _cfg_48.uStack_18 = _cfg_48.uStack_27;
+      _cfg_48.uStack_17 = _cfg_48.uStack_27;
+      _cfg_48.uStack_16 = _cfg_48.uStack_27;
+      _cfg_48.uStack_15 = _cfg_48.uStack_27;
+      _cfg_48.uStack_14 = _cfg_48.uStack_27;
+      _cfg_48.uStack_13 = _cfg_48.uStack_27;
+      _cfg_48.uStack_12 = _cfg_48.uStack_27;
+      _cfg_48.uStack_11 = _cfg_48.uStack_27;
+      while (iVar7 = copy_line_until_crlf(*param_1,pcStack_5c,(int *)&_cfg_48.auStack_10[0],pcVar4), iVar7 != 0) {
         iVar7 = 0;
         cVar1 = *pcVar4;
         while (cVar1 != '\0') {
@@ -138,7 +141,7 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
           iVar7 = iVar7 + 1;
           cVar1 = pcVar4[iVar7];
         }
-        pcStack_5c = pcStack_5c + (*(int *)&auStack_10[0]);
+        pcStack_5c = pcStack_5c + (*(int *)&_cfg_48.auStack_10[0]);
       }
       heap_free_2((void *)pcVar8);
     }
@@ -146,6 +149,6 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
   heap_free_2((void *)pcVar4);
   heap_free_2((cls_105c0074 *)iVar5);
   heap_free_2((void *)pvVar6);
-  cls_105ab468_delete(&cStack_48,2);
+  cls_105ab468_delete(&_cfg_48.cStack_48,2);
   return uStack_58;
 }

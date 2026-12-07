@@ -28,14 +28,16 @@ uint32_t dispatch_event_with_params(cls_105aaebc *param_1,uint32_t param_2)
   uintptr_t sp;
   uint8_t *puVar6;
   uint8_t auStack_34 [12];
-  uint32_t uStack_1c;
-  uint8_t auStack_18 [16];
+  struct {   /* stock frame layout: SP-0x1c .. SP-0x8 (0x14 bytes) */
+    uint32_t uStack_1c;  /* +0x00 */
+    uint8_t auStack_18[16];  /* +0x04 */
+  } _cfg_1c;
   
   puVar6 = auStack_34;
-  alloc_and_store_pointer(&uStack_1c,(void *)0x0);
-  uStack_1c = param_2;
-  copy_or_zero_buffer(&uStack_1c,0);
-  alloc_and_zero_16_bytes_1047f12a(auStack_18);
+  alloc_and_store_pointer(&_cfg_1c.uStack_1c,(void *)0x0);
+  _cfg_1c.uStack_1c = param_2;
+  copy_or_zero_buffer(&_cfg_1c.uStack_1c,0);
+  alloc_and_zero_16_bytes_1047f12a(_cfg_1c.auStack_18);
   uVar2 = param_1->field_0x1d;
   uVar1 = param_1->field_0x12;
   iVar4 = param_1->field_0x14;
@@ -43,15 +45,15 @@ uint32_t dispatch_event_with_params(cls_105aaebc *param_1,uint32_t param_2)
   *(uint16_t *)(puVar6 + 2) = param_1->field_0x10;
   *(int *)(puVar6 + 4) = iVar4;
   *(int *)(puVar6 + 8) = iVar3;
-  init_struct_with_two_subblocks(auStack_18,1,uVar2,(uint)uVar1,*(uint16_t *)(puVar6 + 2),*(int *)(puVar6 + 4),
+  init_struct_with_two_subblocks(_cfg_1c.auStack_18,1,uVar2,(uint)uVar1,*(uint16_t *)(puVar6 + 2),*(int *)(puVar6 + 4),
                *(int *)(puVar6 + 8));
-  (*(code *)0x1047f3fa/*ROM*/)(&uStack_1c,0,auStack_18);
-  (*(code *)0x1047f3fa/*ROM*/)(&uStack_1c,1,0);
-  (*(code *)0x1047f3fa/*ROM*/)(&uStack_1c,2,0);
-  (*(code *)0x1047f3fa/*ROM*/)(&uStack_1c,3,0);
-  (*(code *)0x1047f46a/*ROM*/)(&uStack_1c);
+  (*(code *)0x1047f3fa/*ROM*/)(&_cfg_1c.uStack_1c,0,_cfg_1c.auStack_18);
+  (*(code *)0x1047f3fa/*ROM*/)(&_cfg_1c.uStack_1c,1,0);
+  (*(code *)0x1047f3fa/*ROM*/)(&_cfg_1c.uStack_1c,2,0);
+  (*(code *)0x1047f3fa/*ROM*/)(&_cfg_1c.uStack_1c,3,0);
+  (*(code *)0x1047f46a/*ROM*/)(&_cfg_1c.uStack_1c);
   uVar5 = call_virtual_slot_6_and_helper((int *)param_1,0,1);
-  free_heap_block_if_flagged_1047f182(auStack_18,2);
-  free_heap_if_flag_set_1047f3b6(&uStack_1c,2);
+  free_heap_block_if_flagged_1047f182(_cfg_1c.auStack_18,2);
+  free_heap_if_flag_set_1047f3b6(&_cfg_1c.uStack_1c,2);
   return uVar5;
 }

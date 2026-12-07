@@ -25,12 +25,12 @@ void update_two_short_fields_and_flag(int obj)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint16_t uStack_14;
+    uint16_t uStack_12;  /* +0x0e */
   } _cfg_20;
   uint32_t uVar1;
   cls_10558fd4 *pcVar2;
   uintptr_t sp;
   uint32_t auStack_28 [2];
-  uint16_t uStack_12;
 
   _cfg_20.uStack_20 = *(uint32_t *)(obj + 0xb8);
   _cfg_20.uStack_1c = *(uint32_t *)(obj + 0xbc);
@@ -41,7 +41,7 @@ void update_two_short_fields_and_flag(int obj)
   free_heap_if_flagged_1045c402(auStack_28, 2);
   copy_two_words_from_param2((int)auStack_28, obj + 0x98);
   uVar1 = read_struct_field_at_offset_4(auStack_28);
-  uStack_12 = (short)uVar1;
+  _cfg_20.uStack_12 = (short)uVar1;
   free_heap_if_flagged_1045c402(auStack_28, 2);
   pcVar2 = (cls_10558fd4 *)(obj + 0x14);
   register_thirteen_menu_items(pcVar2, 0);

@@ -50,12 +50,14 @@ void process_sensor_readout_buffers(int param_1)
   uint uStack_38c;
   uint uStack_388;
   uint32_t auStack_310 [3];
-  cls_105b9458 cStack_304;
-  uint32_t auStack_f0[2];
-  uint8_t auStack_e8 [8];
-  uint8_t auStack_e0 [88];
-  uint32_t auStack_88 [22];
-  uint32_t auStack_30 [7];
+  struct {   /* stock frame layout: SP-0x304 .. SP-0x14 (0x2f0 bytes) */
+    cls_105b9458 cStack_304;  /* +0x00 */
+    uint32_t auStack_f0[2];  /* +0x214 */
+    uint8_t auStack_e8[8];  /* +0x21c */
+    uint8_t auStack_e0[88];  /* +0x224 */
+    uint32_t auStack_88[22];  /* +0x27c */
+    uint32_t auStack_30[7];  /* +0x2d4 */
+  } _cfg_304;
   uint8_t uStack_11;
   ushort auStack_10[4];
   
@@ -68,21 +70,21 @@ void process_sensor_readout_buffers(int param_1)
   auStack_10[1] = 0;
   auStack_10[2] = 0;
   auStack_10[3] = 0;
-  copy_two_words_from_param2((int)auStack_e8,*(int *)(param_1 + 0x1f8));
+  copy_two_words_from_param2((int)_cfg_304.auStack_e8,*(int *)(param_1 + 0x1f8));
   iVar13 = 8;
   do {
     iVar15 = iVar13 + -4;
-    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
+    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar13);
     iVar13 = iVar15;
   } while (iVar15 != 0);
   puVar14 = auStack_310 + 1;
   uVar11 = return_first_word_1045c514(puVar14);
   free_heap_if_flagged_1045c402(puVar14,2);
-  copy_two_words_from_param2((int)auStack_e8,*(int *)(param_1 + 0x1f8));
+  copy_two_words_from_param2((int)_cfg_304.auStack_e8,*(int *)(param_1 + 0x1f8));
   iVar13 = 8;
   do {
     iVar15 = iVar13 + -4;
-    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
+    *(uint32_t *)((int)auStack_310 + iVar13) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar13);
     iVar13 = iVar15;
   } while (iVar15 != 0);
   uVar12 = read_struct_field_at_offset_4(puVar14);
@@ -98,49 +100,49 @@ void process_sensor_readout_buffers(int param_1)
     uStack_388 = uStack_388 & 0xfffe;
   }
   else {
-    alloc_and_zero_struct_104bb416(auStack_e0);
+    alloc_and_zero_struct_104bb416(_cfg_304.auStack_e0);
     *(short *)((int)piVar17 + 2) = (short)uVar12;
     *(uint16_t *)((int)piVar17 + 6) = 100;
-    dispatch_six_param_object_ops(auStack_e0,0x280,0x1e0,uVar11 & 0xffff,*(uint16_t *)((int)piVar17 + 2),
+    dispatch_six_param_object_ops(_cfg_304.auStack_e0,0x280,0x1e0,uVar11 & 0xffff,*(uint16_t *)((int)piVar17 + 2),
                  *(uint16_t *)((int)piVar17 + 6));
-    transform_and_store_value(auStack_e0,5);
-    copy_transformed_pair(auStack_e8,auStack_e0);
+    transform_and_store_value(_cfg_304.auStack_e0,5);
+    copy_transformed_pair(_cfg_304.auStack_e8,_cfg_304.auStack_e0);
     iVar13 = 8;
     do {
       iVar15 = iVar13 + -4;
-      *(uint32_t *)((int)auStack_88 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
+      *(uint32_t *)((int)_cfg_304.auStack_88 + iVar13) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar13);
       iVar13 = iVar15;
     } while (iVar15 != 0);
-    puVar14 = auStack_88 + 1;
+    puVar14 = _cfg_304.auStack_88 + 1;
     uStack_38c = return_first_word_1045c514(puVar14);
     free_heap_if_flagged_1045c402(puVar14,2);
-    copy_transformed_pair(auStack_e8,auStack_e0);
+    copy_transformed_pair(_cfg_304.auStack_e8,_cfg_304.auStack_e0);
     iVar13 = 8;
     do {
       iVar15 = iVar13 + -4;
-      *(uint32_t *)((int)auStack_88 + iVar13) = *(uint32_t *)((int)&auStack_f0[1] + iVar13);
+      *(uint32_t *)((int)_cfg_304.auStack_88 + iVar13) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar13);
       iVar13 = iVar15;
     } while (iVar15 != 0);
     uStack_388 = read_struct_field_at_offset_4(puVar14);
     free_heap_if_flagged_1045c402(puVar14,2);
-    destroy_five_member_objects(auStack_e0,2);
+    destroy_five_member_objects(_cfg_304.auStack_e0,2);
   }
-  cls_105b9458_new(&cStack_304);
-  alloc_two_word_pair_1045c3dc(&auStack_f0[0],uStack_38c,uStack_388);
-  iVar13 = process_two_point_event(param_1,&auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&cStack_304);
+  cls_105b9458_new(&_cfg_304.cStack_304);
+  alloc_two_word_pair_1045c3dc(&_cfg_304.auStack_f0[0],uStack_38c,uStack_388);
+  iVar13 = process_two_point_event(param_1,&_cfg_304.auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&_cfg_304.cStack_304);
   if (iVar13 != 0) {
     if (((*(uint *)(param_1 + 0x1fc) & 1) != 0) && (*(int *)(param_1 + 0x200) != 0)) {
       uVar3 = *(uint32_t *)(param_1 + 0x4c);
-      copy_two_words_from_param2((int)auStack_e8,(int)&cStack_304);
+      copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
       iVar15 = 8;
       do {
         iVar16 = iVar15 + -4;
-        *(uint32_t *)((int)auStack_88 + iVar15 + 8) = *(uint32_t *)((int)&auStack_f0[1] + iVar15);
+        *(uint32_t *)((int)_cfg_304.auStack_88 + iVar15 + 8) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar15);
         iVar15 = iVar16;
       } while (iVar16 != 0);
       *piVar17 = (int)&auStack_10[0];
-      build_exposure_param_block(uVar3,cStack_304.field_0x20,auStack_88 + 3,piVar7,(uint16_t *)*piVar17);
-      free_heap_if_flagged_1045c402(auStack_88 + 3,2);
+      build_exposure_param_block(uVar3,_cfg_304.cStack_304.field_0x20,_cfg_304.auStack_88 + 3,piVar7,(uint16_t *)*piVar17);
+      free_heap_if_flagged_1045c402(_cfg_304.auStack_88 + 3,2);
       uVar11 = piVar7[auStack_10[0]];
       puVar14 = *(uint32_t **)(param_1 + 0x200);
       uVar1 = *(uint16_t *)(puVar14 + 1);
@@ -152,29 +154,29 @@ void process_sensor_readout_buffers(int param_1)
                    *(ushort *)((int)piVar17 + 6),*(ushort *)((int)piVar17 + 10));
     }
     if ((*(uint *)(param_1 + 0x1fc) & 0xe) != 0) {
-      pcVar4 = (cls_105b934c *)(auStack_88 + 5);
+      pcVar4 = (cls_105b934c *)(_cfg_304.auStack_88 + 5);
       cls_105b934c_new(pcVar4);
-      pcVar5 = (cls_105b934c *)(auStack_88 + 0xb);
+      pcVar5 = (cls_105b934c *)(_cfg_304.auStack_88 + 0xb);
       cls_105b934c_new(pcVar5);
-      pcVar6 = (cls_105b934c *)(auStack_88 + 0x11);
+      pcVar6 = (cls_105b934c *)(_cfg_304.auStack_88 + 0x11);
       cls_105b934c_new(pcVar6);
       *piVar17 = (int)pcVar6;
-      iVar13 = compute_three_channel_metric(param_1,(int)&cStack_304,(int *)pcVar4,(int *)pcVar5,(int *)*piVar17);
+      iVar13 = compute_three_channel_metric(param_1,(int)&_cfg_304.cStack_304,(int *)pcVar4,(int *)pcVar5,(int *)*piVar17);
       if (iVar13 != 0) {
         uVar11 = 0;
         if (((*(uint *)(param_1 + 0x1fc) & 2) != 0) && (*(int *)(param_1 + 0x204) != 0)) {
           uVar3 = *(uint32_t *)(param_1 + 0x4c);
           uVar12 = get_aligned_next_pointer((int)pcVar4);
-          copy_two_words_from_param2((int)auStack_e8,(int)&cStack_304);
+          copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
           iVar15 = 8;
           do {
             iVar16 = iVar15 + -4;
-            *(uint32_t *)((int)auStack_30 + iVar15) = *(uint32_t *)((int)&auStack_f0[1] + iVar15);
+            *(uint32_t *)((int)_cfg_304.auStack_30 + iVar15) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar15);
             iVar15 = iVar16;
           } while (iVar16 != 0);
           *piVar17 = (int)&auStack_10[1];
-          build_exposure_param_block(uVar3,uVar12,auStack_30 + 1,piVar8,(uint16_t *)*piVar17);
-          free_heap_if_flagged_1045c402(auStack_30 + 1,2);
+          build_exposure_param_block(uVar3,uVar12,_cfg_304.auStack_30 + 1,piVar8,(uint16_t *)*piVar17);
+          free_heap_if_flagged_1045c402(_cfg_304.auStack_30 + 1,2);
           if (piVar8[auStack_10[1]] != 0) {
             uVar11 = piVar8[auStack_10[1]];
           }
@@ -182,17 +184,17 @@ void process_sensor_readout_buffers(int param_1)
         if (((*(uint *)(param_1 + 0x1fc) & 4) != 0) && (*(int *)(param_1 + 0x208) != 0)) {
           uVar3 = *(uint32_t *)(param_1 + 0x4c);
           uVar12 = get_aligned_next_pointer((int)pcVar5);
-          copy_two_words_from_param2((int)auStack_e8,(int)&cStack_304);
+          copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
           iVar15 = 8;
           do {
             iVar16 = iVar15 + -4;
-            *(uint32_t *)((int)auStack_30 + iVar15 + 8) =
-                 *(uint32_t *)((int)&auStack_f0[1] + iVar15);
+            *(uint32_t *)((int)_cfg_304.auStack_30 + iVar15 + 8) =
+                 *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar15);
             iVar15 = iVar16;
           } while (iVar16 != 0);
           *piVar17 = (int)&auStack_10[2];
-          build_exposure_param_block(uVar3,uVar12,auStack_30 + 3,piVar9,(uint16_t *)*piVar17);
-          free_heap_if_flagged_1045c402(auStack_30 + 3,2);
+          build_exposure_param_block(uVar3,uVar12,_cfg_304.auStack_30 + 3,piVar9,(uint16_t *)*piVar17);
+          free_heap_if_flagged_1045c402(_cfg_304.auStack_30 + 3,2);
           if (uVar11 < (uint)piVar9[auStack_10[2]]) {
             uVar11 = piVar9[auStack_10[2]];
           }
@@ -200,10 +202,10 @@ void process_sensor_readout_buffers(int param_1)
         if (((*(uint *)(param_1 + 0x1fc) & 8) != 0) && (*(int *)(param_1 + 0x20c) != 0)) {
           auStack_310[0] = *(uint32_t *)(param_1 + 0x4c);
           uVar12 = get_aligned_next_pointer((int)pcVar6);
-          copy_two_words_from_param2((int)(auStack_30 + 5),(int)&cStack_304);
+          copy_two_words_from_param2((int)(_cfg_304.auStack_30 + 5),(int)&_cfg_304.cStack_304);
           *piVar17 = (int)&auStack_10[3];
-          build_exposure_param_block(auStack_310[0],uVar12,auStack_30 + 5,piVar10,(uint16_t *)*piVar17);
-          free_heap_if_flagged_1045c402(auStack_30 + 5,2);
+          build_exposure_param_block(auStack_310[0],uVar12,_cfg_304.auStack_30 + 5,piVar10,(uint16_t *)*piVar17);
+          free_heap_if_flagged_1045c402(_cfg_304.auStack_30 + 5,2);
           if (uVar11 < (uint)piVar10[auStack_10[3]]) {
             uVar11 = piVar10[auStack_10[3]];
           }
@@ -298,7 +300,7 @@ void process_sensor_readout_buffers(int param_1)
     *(uint32_t *)(param_1 + 0x214) = 1;
   }
   *(uint32_t *)(param_1 + 0x210) = 0xc0017;
-  free_heap_if_flagged_1045c402(&auStack_f0[0],2);
-  cls_105b9458_delete(&cStack_304,2);
+  free_heap_if_flagged_1045c402(&_cfg_304.auStack_f0[0],2);
+  cls_105b9458_delete(&_cfg_304.cStack_304,2);
   return;
 }

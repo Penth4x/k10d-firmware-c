@@ -31,8 +31,10 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
     uint32_t auStack_7c[2];
     uint8_t uStack_74;
   } _cfg_7c;
-  cls_105ab468 cStack_64;
-  uint8_t auStack_44 [60];
+  struct {   /* stock frame layout: SP-0x64 .. SP-0x8 (0x5c bytes) */
+    cls_105ab468 cStack_64;  /* +0x00 */
+    uint8_t auStack_44[60];  /* +0x20 */
+  } _cfg_64;
   
   puVar5 = (uint32_t *)auStack_a0;
   uStack_8c = 0;
@@ -41,26 +43,26 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
       ) && (iVar1 = (((vtbl_entry*)(*piVar2))[3].fn)
                               ((int)((vtbl_entry*)(*piVar2))[3].adj + (int)piVar2,param_3), iVar1 != 0))
   {
-    alloc_and_init_0x3c_object(auStack_44);
-    copy_string_to_offset_10477b94(auStack_44);
-    format_integer_as_four_digits_10477702(auStack_44,(uint)(ushort)param_2[1]);
+    alloc_and_init_0x3c_object(_cfg_64.auStack_44);
+    copy_string_to_offset_10477b94(_cfg_64.auStack_44);
+    format_integer_as_four_digits_10477702(_cfg_64.auStack_44,(uint)(ushort)param_2[1]);
     uVar3 = get_or_create_sram_object_1047dd7a();
     uVar3 = (uint32_t)(find_entry_in_pointer_list(uVar3,param_3));
-    (*(code *)0x104778ee/*ROM*/)(auStack_44,uVar3,3);
+    (*(code *)0x104778ee/*ROM*/)(_cfg_64.auStack_44,uVar3,3);
     _cfg_7c.auStack_7c[0] = 0;
     _cfg_7c.auStack_7c[1] = 0;
-    cls_105ab468_new(&cStack_64);
+    cls_105ab468_new(&_cfg_64.cStack_64);
     _cfg_7c.uStack_74 = 0;
     iVar1 = *(int *)(param_1 + 4);
     pvVar4 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
-    uVar3 = (*(code *)0x10477aaa/*ROM*/)(auStack_44);
+    uVar3 = (*(code *)0x10477aaa/*ROM*/)(_cfg_64.auStack_44);
     *puVar5 = (uint32_t)(&_cfg_7c.auStack_7c[0]);
     call_inner_with_lock_pair(iVar1,pvVar4,(void*)(uVar3),0,*puVar5);
     call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_7c.auStack_7c[0]);
-    copy_struct_with_offset(param_4,&cStack_64);
+    copy_struct_with_offset(param_4,&_cfg_64.cStack_64);
     uStack_8c = 1;
-    cls_105ab468_delete(&cStack_64,2);
-    free_heap_if_flag_set_1047740c(auStack_44,2);
+    cls_105ab468_delete(&_cfg_64.cStack_64,2);
+    free_heap_if_flag_set_1047740c(_cfg_64.auStack_44,2);
   }
   return uStack_8c;
 }

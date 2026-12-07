@@ -48,6 +48,10 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
     uint16_t uStack_2a;
     uint16_t uStack_28;
     int iStack_24;
+    uint32_t **ppuStack_20;  /* +0x4c */
+    uint32_t uStack_1c;  /* +0x50 */
+    uint32_t uStack_18;  /* +0x54 */
+    void *puStack_14;  /* +0x58 */
   } _cfg_6c;
   struct {
     uint8_t uStack_d;
@@ -70,10 +74,6 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
   uintptr_t sp;
   int *piVar14;
   uint8_t auStack_e4 [4];
-  uint32_t **ppuStack_20;
-  uint32_t uStack_1c;
-  uint32_t uStack_18;
-  void *puStack_14;
   piVar14 = (int *)auStack_e4;
   cVar3 = '\0';
   iVar9 = get_field_at_offset_0x28(param_1);
@@ -217,11 +217,11 @@ code_r0x1050b9be:
         _cfg_6c.uStack_48 = *(uint32_t *)(*(int *)(param_2 + 4) + 8);
         _cfg_6c.uStack_44 = *(uint32_t *)(*(int *)(param_2 + 4) + 0xc);
         _cfg_6c.uStack_2a = 0x80;
-        puStack_14 = &DAT_1059e4d0/*ROM*/;
-        ppuStack_20 = &_cfg_6c.puStack_34;
+        _cfg_6c.puStack_14 = &DAT_1059e4d0/*ROM*/;
+        _cfg_6c.ppuStack_20 = &_cfg_6c.puStack_34;
         _cfg_6c.uStack_2c = 0;
-        uStack_1c = 0x900001;
-        uStack_18 = 0;
+        _cfg_6c.uStack_1c = 0x900001;
+        _cfg_6c.uStack_18 = 0;
         _cfg_6c.puStack_34 = &_cfg_6c.uStack_6c;
         _cfg_6c.puStack_30 = &_cfg_6c.uStack_50;
         _cfg_6c.uStack_28 = _cfg_6c.uStack_2a;

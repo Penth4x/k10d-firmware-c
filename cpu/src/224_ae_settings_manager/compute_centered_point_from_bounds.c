@@ -28,26 +28,28 @@ void compute_centered_point_from_bounds(uint32_t param_1,uint32_t *param_2,uint3
   uint32_t **ppuVar5;
   uintptr_t sp;
   uint32_t *apuStack_3c [5];
-  uint32_t uStack_28;
-  uint32_t auStack_24 [7];
+  struct {   /* stock frame layout: SP-0x28 .. SP-0x8 (0x20 bytes) */
+    uint32_t uStack_28;  /* +0x00 */
+    uint32_t auStack_24[7];  /* +0x04 */
+  } _cfg_28;
   
   compute_signed_16bit_deltas(apuStack_3c + 3,(int)param_2);
-  compute_two_16bit_deltas(&uStack_28,param_2);
-  iVar1 = read_first_word_1045bd4c(&uStack_28);
+  compute_two_16bit_deltas(&_cfg_28.uStack_28,param_2);
+  iVar1 = read_first_word_1045bd4c(&_cfg_28.uStack_28);
   ppuVar5 = apuStack_3c + 3;
   iVar2 = return_first_word_1045c514(ppuVar5);
-  iVar3 = get_second_word_of_struct(&uStack_28);
+  iVar3 = get_second_word_of_struct(&_cfg_28.uStack_28);
   iVar4 = read_struct_field_at_offset_4(ppuVar5);
-  apuStack_3c[0] = auStack_24 + 1;
+  apuStack_3c[0] = _cfg_28.auStack_24 + 1;
   alloc_two_word_pair_1045bc2e(apuStack_3c[0],iVar1 + (iVar2 - 1U >> 1),iVar3 + (iVar4 - 1U >> 1));
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)((int)apuStack_3c + iVar1) = *(uint32_t *)((int)auStack_24 + iVar1);
+    *(uint32_t *)((int)apuStack_3c + iVar1) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   free_heap_block_if_flagged_1045bc54(apuStack_3c[0],2);
-  free_heap_block_if_flagged_1045bc54(&uStack_28,2);
+  free_heap_block_if_flagged_1045bc54(&_cfg_28.uStack_28,2);
   free_heap_if_flagged_1045c402(ppuVar5,2);
   iVar1 = 8;
   do {

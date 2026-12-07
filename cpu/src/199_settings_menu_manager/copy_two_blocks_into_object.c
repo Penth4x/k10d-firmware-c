@@ -24,32 +24,36 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
   uintptr_t sp;
   int *piStack_34;
   uint8_t auStack_30 [4];
-  uint32_t uStack_2c;
-  uint8_t auStack_28 [4];
-  uint32_t uStack_24;
-  uint8_t auStack_20 [24];
+  struct {   /* stock frame layout: SP-0x2c .. SP-0x24 (0x8 bytes) */
+    uint32_t uStack_2c;  /* +0x00 */
+    uint8_t auStack_28[4];  /* +0x04 */
+  } _cfg_2c;
+  struct {   /* stock frame layout: SP-0x24 .. SP-0x8 (0x1c bytes) */
+    uint32_t uStack_24;  /* +0x00 */
+    uint8_t auStack_20[24];  /* +0x04 */
+  } _cfg_24;
   
   piStack_34 = &param_1->field_0x80;
-  (*(code *)0x1045c290/*ROM*/)(auStack_28,__frv_reg_unset(5));
-  (*(code *)0x1045bce8/*ROM*/)(auStack_30,param_2,auStack_28);
+  (*(code *)0x1045c290/*ROM*/)(_cfg_2c.auStack_28,__frv_reg_unset(5));
+  (*(code *)0x1045bce8/*ROM*/)(auStack_30,param_2,_cfg_2c.auStack_28);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)&uStack_24 + iVar2) = *(uint32_t *)(auStack_30 + iVar2 + -4);
+    *(uint32_t *)((int)&_cfg_24.uStack_24 + iVar2) = *(uint32_t *)(auStack_30 + iVar2 + -4);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   free_heap_block_if_flagged_1045bc54(auStack_30,2);
-  free_heap_block_if_flagged_1045bc54(auStack_28,2);
+  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28,2);
   copy_eight_bytes_1045bf68(piStack_34,param_2);
-  (*(code *)0x1045bc90/*ROM*/)(auStack_28,&param_1->field_0xa4,auStack_20);
+  (*(code *)0x1045bc90/*ROM*/)(_cfg_2c.auStack_28,&param_1->field_0xa4,_cfg_24.auStack_20);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + (int)&param_1->field_0xa4) = *(uint32_t *)((int)&uStack_2c + iVar2);
+    *(uint32_t *)(iVar1 + (int)&param_1->field_0xa4) = *(uint32_t *)((int)&_cfg_2c.uStack_2c + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_block_if_flagged_1045bc54(auStack_28,2);
+  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28,2);
   param_1->field_0x9 = 1;
-  free_heap_block_if_flagged_1045bc54(auStack_20,2);
+  free_heap_block_if_flagged_1045bc54(_cfg_24.auStack_20,2);
   return;
 }

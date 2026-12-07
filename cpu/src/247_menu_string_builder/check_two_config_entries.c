@@ -21,28 +21,30 @@ uint32_t check_two_config_entries(uint32_t param_1,int *param_2,uint32_t param_3
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  cls_105bb0b8 cStack_48;
-  cls_105bb0b8 cStack_28;
+  struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
+    cls_105bb0b8 cStack_48;  /* +0x00 */
+    cls_105bb0b8 cStack_28;  /* +0x20 */
+  } _cfg_48;
   
-  cls_105bb0b8_new(&cStack_48);
-  iVar1 = check_two_conditions_and_return_flag(param_2,&cStack_48,(char *)0x105babd0/*ROM*/);
+  cls_105bb0b8_new(&_cfg_48.cStack_48);
+  iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_48.cStack_48,(char *)0x105babd0/*ROM*/);
   if (iVar1 == 0) {
-    reset_vtable_and_free_if_flagged_104ddfe6(&cStack_48,2);
+    reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_48.cStack_48,2);
     uVar2 = 0;
   }
   else {
     uVar2 = add_offset_0x2254(param_3);
     (*(code *)0x104d521c/*ROM*/)(uVar2,1);
-    cls_105bb0b8_new(&cStack_28);
-    iVar1 = check_and_process_two_params(param_2,&cStack_28,(char *)0x105babdc/*ROM*/);
+    cls_105bb0b8_new(&_cfg_48.cStack_28);
+    iVar1 = check_and_process_two_params(param_2,&_cfg_48.cStack_28,(char *)0x105babdc/*ROM*/);
     if (iVar1 == 0) {
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_28,2);
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_48,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_48.cStack_28,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_48.cStack_48,2);
       uVar2 = 0;
     }
     else {
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_28,2);
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_48,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_48.cStack_28,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_48.cStack_48,2);
       uVar2 = 1;
     }
   }

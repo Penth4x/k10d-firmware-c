@@ -28,22 +28,24 @@ uint32_t run_sequential_object_pipeline(uint32_t param_1,void *param_2,uint32_t 
   uint32_t uVar3;
   uint32_t uVar4;
   uintptr_t sp;
-  cls_105bb0b8 cStack_a8;
-  cls_105bb0b8 cStack_88;
-  cls_105bb0b8 cStack_68;
-  cls_105bb0b8 cStack_48;
-  cls_105bb0b8 cStack_28;
+  struct {   /* stock frame layout: SP-0xa8 .. SP-0x8 (0xa0 bytes) */
+    cls_105bb0b8 cStack_a8;  /* +0x00 */
+    cls_105bb0b8 cStack_88;  /* +0x20 */
+    cls_105bb0b8 cStack_68;  /* +0x40 */
+    cls_105bb0b8 cStack_48;  /* +0x60 */
+    cls_105bb0b8 cStack_28;  /* +0x80 */
+  } _cfg_a8;
   
-  cls_105bb0b8_new(&cStack_a8);
-  iVar1 = check_two_conditions_and_return_flag(param_2,&cStack_a8,(char *)0x105bab84/*ROM*/);
+  cls_105bb0b8_new(&_cfg_a8.cStack_a8);
+  iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_a8.cStack_a8,(char *)0x105bab84/*ROM*/);
   if (iVar1 != 0) {
-    cls_105bb0b8_new(&cStack_88);
+    cls_105bb0b8_new(&_cfg_a8.cStack_88);
     iVar1 = check_flag_and_call_helper_104de66e(param_2);
     if (iVar1 != 0) {
-      cls_105bb0b8_new(&cStack_68);
-      cls_105bb0b8_new(&cStack_48);
-      iVar1 = scan_byte_array_for_value(&cStack_88,&cStack_68,0x2f);
-      if ((iVar1 == 0) || (iVar1 = scan_byte_array_for_value(&cStack_88,&cStack_48,0x2f), iVar1 == 0)) {
+      cls_105bb0b8_new(&_cfg_a8.cStack_68);
+      cls_105bb0b8_new(&_cfg_a8.cStack_48);
+      iVar1 = scan_byte_array_for_value(&_cfg_a8.cStack_88,&_cfg_a8.cStack_68,0x2f);
+      if ((iVar1 == 0) || (iVar1 = scan_byte_array_for_value(&_cfg_a8.cStack_88,&_cfg_a8.cStack_48,0x2f), iVar1 == 0)) {
         uVar2 = add_offset_by_flag(param_3,0);
         (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
       }
@@ -54,23 +56,23 @@ uint32_t run_sequential_object_pipeline(uint32_t param_1,void *param_2,uint32_t 
         (*(code *)0x104d7b3a/*ROM*/)(uVar2,uVar3,uVar4);
         uVar2 = add_offset_to_pointer_104d6862(param_3);
         (*(code *)0x104d7b56/*ROM*/)(uVar2,1);
-        cls_105bb0b8_new(&cStack_28);
-        iVar1 = check_and_process_two_params(param_2,&cStack_28,(char *)0x105bab90/*ROM*/);
+        cls_105bb0b8_new(&_cfg_a8.cStack_28);
+        iVar1 = check_and_process_two_params(param_2,&_cfg_a8.cStack_28,(char *)0x105bab90/*ROM*/);
         if (iVar1 != 0) {
-          reset_vtable_and_free_if_flagged_104ddfe6(&cStack_28,2);
-          reset_vtable_and_free_if_flagged_104ddfe6(&cStack_48,2);
-          reset_vtable_and_free_if_flagged_104ddfe6(&cStack_68,2);
-          reset_vtable_and_free_if_flagged_104ddfe6(&cStack_88,2);
-          reset_vtable_and_free_if_flagged_104ddfe6(&cStack_a8,2);
+          reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_28,2);
+          reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_48,2);
+          reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_68,2);
+          reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_88,2);
+          reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_a8,2);
           return 1;
         }
-        reset_vtable_and_free_if_flagged_104ddfe6(&cStack_28,2);
+        reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_28,2);
       }
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_48,2);
-      reset_vtable_and_free_if_flagged_104ddfe6(&cStack_68,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_48,2);
+      reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_68,2);
     }
-    reset_vtable_and_free_if_flagged_104ddfe6(&cStack_88,2);
+    reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_88,2);
   }
-  reset_vtable_and_free_if_flagged_104ddfe6(&cStack_a8,2);
+  reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_a8.cStack_a8,2);
   return 0;
 }

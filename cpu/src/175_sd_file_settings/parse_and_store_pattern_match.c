@@ -23,13 +23,16 @@ int parse_and_store_pattern_match(int param_1,int *param_2)
   uint8_t *puVar7;
   uint8_t auStack_254 [16];
   uint8_t auStack_228 [512];
-  byte bStack_28;
-  byte abStack_27 [12];
-  byte bStack_1b;
-  ushort uStack_1a;
-  ushort uStack_18;
-  int iStack_14;
-  uint16_t auStack_10 [4];
+  struct {   /* stock frame layout: SP-0x28 .. SP-0x8 (0x20 bytes) */
+    byte bStack_28;  /* +0x00 */
+    byte abStack_27[12];  /* +0x01 */
+    byte bStack_1b;  /* +0x0d */
+    ushort uStack_1a;  /* +0x0e */
+    ushort uStack_18;  /* +0x10 */
+    uint8_t _pad_12[2];  /* +0x12 */
+    int iStack_14;  /* +0x14 */
+    uint16_t auStack_10[4];  /* +0x18 */
+  } _cfg_28;
   
   puVar7 = auStack_254;
   iVar6 = 0;
@@ -38,14 +41,14 @@ int parse_and_store_pattern_match(int param_1,int *param_2)
     if (!bVar5) {
       return iVar6;
     }
-    if ((bStack_1b & 8) == 0) {
+    if ((_cfg_28.bStack_1b & 8) == 0) {
       if (*param_2 == 0) {
-        if ((bStack_1b & 0x10) == 0) {
+        if ((_cfg_28.bStack_1b & 0x10) == 0) {
 LAB_104813ea:
-          if (bStack_28 != 0x2e) {
+          if (_cfg_28.bStack_28 != 0x2e) {
             pbVar2 = (byte *)(param_2 + 2);
             bVar5 = true;
-            pbVar3 = &bStack_28;
+            pbVar3 = &_cfg_28.bStack_28;
             while (bVar1 = *pbVar2, bVar1 == 0x3f) {
 code_r0x10481476:
               pbVar2 = pbVar2 + 1;
@@ -82,25 +85,25 @@ code_r0x10481470:
             }
 code_r0x10481484:
             if ((*pbVar2 == 0) && (bVar5)) {
-              copy_string_with_length_limit(param_2 + 6,(char *)&bStack_28);
-              *(byte *)((int)param_2 + 0x25) = bStack_1b;
-              param_2[10] = iStack_14;
+              copy_string_with_length_limit(param_2 + 6,(char *)&_cfg_28.bStack_28);
+              *(byte *)((int)param_2 + 0x25) = _cfg_28.bStack_1b;
+              param_2[10] = _cfg_28.iStack_14;
               puVar7[3] = 0;
               puVar7[7] = 0;
               puVar7[0xb] = 0;
               puVar7[0xf] = 0;
-              alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar7[3],puVar7[7],puVar7[0xb],
+              alloc_and_init_small_struct_1045c524(_cfg_28.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar7[3],puVar7[7],puVar7[0xb],
                            puVar7[0xf]);
               uVar4 = get_or_init_global_buffer();
-              write_six_fields_to_param4(uVar4,(uint)uStack_1a,(uint)uStack_18,auStack_10);
-              copy_eight_bytes_1045c584((uint16_t *)(param_2 + 0xb),auStack_10);
+              write_six_fields_to_param4(uVar4,(uint)_cfg_28.uStack_1a,(uint)_cfg_28.uStack_18,_cfg_28.auStack_10);
+              copy_eight_bytes_1045c584((uint16_t *)(param_2 + 0xb),_cfg_28.auStack_10);
               iVar6 = 1;
-              free_heap_if_flag_set_1045c56c(auStack_10,2);
+              free_heap_if_flag_set_1045c56c(_cfg_28.auStack_10,2);
             }
           }
         }
       }
-      else if ((bStack_1b & 0x10) != 0) goto LAB_104813ea;
+      else if ((_cfg_28.bStack_1b & 0x10) != 0) goto LAB_104813ea;
     }
     if (iVar6 != 0) {
       return iVar6;

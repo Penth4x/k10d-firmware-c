@@ -38,9 +38,12 @@ int insert_list_node_by_name(void *param_1,int param_2,char *param_3)
   uintptr_t sp;
   int *piVar8;
   uint8_t auStack_29c [524];
-  uint32_t uStack_90;
-  uint32_t auStack_8c [7];
-  uint8_t uStack_6d;
+  struct {   /* stock frame layout: SP-0x90 .. SP-0x6c (0x24 bytes) */
+    uint32_t uStack_90;  /* +0x00 */
+    uint32_t auStack_8c[7];  /* +0x04 */
+    uint8_t _pad_20[3];  /* +0x20 */
+    uint8_t uStack_6d;  /* +0x23 */
+  } _cfg_90;
   uint32_t auStack_5c [8];
   uint8_t uStack_39;
   uint32_t uStack_24;
@@ -51,10 +54,10 @@ int insert_list_node_by_name(void *param_1,int param_2,char *param_3)
   else {
     iVar6 = *(int *)((uint)*(ushort *)((int)param_1 + 10) * 8 + param_2 + 0xc);
   }
-  uStack_90 = (uStack_90 & ~(((uint64_t)0xff) << 8)) | ((((uint64_t)(0)) & ((uint64_t)0xff)) << 8);
-  pcVar2 = (char *)parse_delimited_token(param_3,(char *)((int)&uStack_90 + 2),&_cfg_20.iStack_20,&_cfg_20.iStack_1c);
+  _cfg_90.uStack_90 = (_cfg_90.uStack_90 & ~(((uint64_t)0xff) << 8)) | ((((uint64_t)(0)) & ((uint64_t)0xff)) << 8);
+  pcVar2 = (char *)parse_delimited_token(param_3,(char *)((int)&_cfg_90.uStack_90 + 2),&_cfg_20.iStack_20,&_cfg_20.iStack_1c);
   if (_cfg_20.iStack_20 != 0) {
-    for (pcVar3 = (char *)((int)&uStack_90 + 1); *pcVar3 == '\0'; pcVar3 = pcVar3 + -1) {
+    for (pcVar3 = (char *)((int)&_cfg_90.uStack_90 + 1); *pcVar3 == '\0'; pcVar3 = pcVar3 + -1) {
     }
     while ((*pcVar3 == '.' || (*pcVar3 == ' '))) {
       *pcVar3 = '\0';
@@ -105,11 +108,11 @@ LAB_1053e884:
         do {
           iVar7 = iVar4 + -4;
           bVar1 = 3 < iVar4;
-          *(uint32_t *)((int)&uStack_90 + iVar4) = *(uint32_t *)(iVar7 + _cfg_20.iStack_14);
+          *(uint32_t *)((int)&_cfg_90.uStack_90 + iVar4) = *(uint32_t *)(iVar7 + _cfg_20.iStack_14);
           iVar4 = iVar7;
         } while (bVar1 && iVar7 != 0);
-        uStack_6d = 0x10;
-        iVar4 = allocate_and_link_event_node_105382e4((int)param_1,0x16,&_cfg_20.iStack_10,auStack_8c);
+        _cfg_90.uStack_6d = 0x10;
+        iVar4 = allocate_and_link_event_node_105382e4((int)param_1,0x16,&_cfg_20.iStack_10,_cfg_90.auStack_8c);
         if (iVar4 != 0) {
           free_linked_list_nodes((void *)(_cfg_20.iStack_18));
           return iVar4;

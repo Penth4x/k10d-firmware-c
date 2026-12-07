@@ -11,16 +11,18 @@ void copy_stack_buffer_to_memory_104e77d8(uint32_t param_1,int param_2,uint32_t 
 {
   int iVar1;
   uintptr_t sp;
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
+  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
+    uint32_t uStack_14;  /* +0x00 */
+    uint8_t auStack_10[8];  /* +0x04 */
+  } _cfg_14;
   int iVar2;
   
   (((vtbl_entry*)(*(int *)(param_2 + 0x1c)))[3].fn)
-            (auStack_10,param_2 + 0x10 + (int)((vtbl_entry*)(*(int *)(param_2 + 0x1c)))[3].adj);
+            (_cfg_14.auStack_10,param_2 + 0x10 + (int)((vtbl_entry*)(*(int *)(param_2 + 0x1c)))[3].adj);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + param_5) = *(uint32_t *)((int)&uStack_14 + iVar2);
+    *(uint32_t *)(iVar1 + param_5) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

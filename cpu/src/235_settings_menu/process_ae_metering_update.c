@@ -43,6 +43,7 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     uint16_t uStack_26;
     uint16_t uStack_24;
     uint uStack_20;
+    uint auStack_1c[5];  /* +0x3c */
   } _cfg_58;
   int iVar1;
   uint32_t *puVar2;
@@ -68,7 +69,6 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
   uint64_t uVar13;
   uint8_t auStack_d4 [40];
   uint uStack_9c;
-  uint auStack_1c [5];
   
   puVar10 = auStack_d4;
   copy_large_struct((uint32_t *)(param_4 + 0x34),(uint32_t *)(param_3 + 0x34));
@@ -151,19 +151,19 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     uVar7 = return_first_word_1045c514(puVar2);
     _cfg_58.uStack_20 = (uVar7 & 0xffff) / 2;
     uVar7 = read_struct_field_at_offset_4(puVar2);
-    auStack_1c[1] = 0;
-    auStack_1c[2] = 0;
-    auStack_1c[3] = 0;
-    auStack_1c[4] = 0;
-    auStack_1c[0] = (uVar7 & 0xffff) / 2;
+    _cfg_58.auStack_1c[1] = 0;
+    _cfg_58.auStack_1c[2] = 0;
+    _cfg_58.auStack_1c[3] = 0;
+    _cfg_58.auStack_1c[4] = 0;
+    _cfg_58.auStack_1c[0] = (uVar7 & 0xffff) / 2;
     uVar4 = *(uint32_t *)(param_1 + 0x4c);
     *(short *)(puVar10 + 2) = (short)(((uVar3 & 0xfffe) << 8) / (uVar6 & 0xffff));
     *(uint **)(puVar10 + 4) = &_cfg_58.uStack_20;
-    *(uint **)(puVar10 + 8) = auStack_1c;
-    *(uint **)(puVar10 + 0xc) = auStack_1c + 1;
-    *(uint **)(puVar10 + 0x10) = auStack_1c + 2;
-    *(uint **)(puVar10 + 0x14) = auStack_1c + 3;
-    *(uint **)(puVar10 + 0x18) = auStack_1c + 4;
+    *(uint **)(puVar10 + 8) = _cfg_58.auStack_1c;
+    *(uint **)(puVar10 + 0xc) = _cfg_58.auStack_1c + 1;
+    *(uint **)(puVar10 + 0x10) = _cfg_58.auStack_1c + 2;
+    *(uint **)(puVar10 + 0x14) = _cfg_58.auStack_1c + 3;
+    *(uint **)(puVar10 + 0x18) = _cfg_58.auStack_1c + 4;
     *(ushort *)(puVar10 + 0x1e) = (ushort)DAT_105b94e0/*ROM*/;
     *(ushort *)(puVar10 + 0x22) = (ushort)DAT_105b94e1/*ROM*/;
     *(ushort *)(puVar10 + 0x26) = (ushort)DAT_105b94e2/*ROM*/;
