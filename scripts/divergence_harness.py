@@ -263,6 +263,52 @@ def crash_tail(trace, n=24, mapf=None):
     if last is None: return None, ''
     return last, '    icount  event\n' + '\n'.join('%10d %s' % (r[0], etr.fmt(M, r, True)) for r in per[last])
 
+def _format_crash_source(session, crash, max_chars=2400):
+    """Return the crashing function's source (via read_source) with an explicit banner flagging any
+    __frv_reg_unset(...) placeholders in it, so latent decompile bombs at a crash site are immediately
+    visible in both case_text and try_fix."""
+    if not crash or crash.get('bare'):
+        return ''
+    fn = crash.get('culprit') or crash.get('fn') or (crash.get('pc_fn') or '').split('+')[0]
+    if not fn:
+        return ''
+    try:
+        src = session.t_read_source(fn)
+    except Exception as e_:
+        return '(read_source(%s) failed: %s)' % (fn, e_)
+    if not src or src.startswith('no C or assembly source'):
+        return ''
+    raw_lines = src.splitlines()
+    is_c = bool(raw_lines and raw_lines[0].startswith('(C source,'))
+    if raw_lines and raw_lines[0].startswith(('(C source,', '(ASSEMBLY,')):
+        code_body = '\n'.join(raw_lines[1:])
+    else:
+        code_body = src
+    masked = _c_mask(code_body)
+    code_lines = code_body.splitlines()
+    unset_hits = []
+    for idx, ml in enumerate(masked.splitlines()):
+        if '__frv_reg_unset' in ml:
+            unset_hits.append((idx + 1, code_lines[idx].strip()))
+    blocks = []
+    if unset_hits:
+        hit_lines = '\n'.join('  line %d: %s' % (ln, txt) for ln, txt in unset_hits[:12])
+        more = ('\n  ... (+%d more)' % (len(unset_hits) - 12)) if len(unset_hits) > 12 else ''
+        blocks.append(
+            'WARNING: %s contains %d __frv_reg_unset(...) placeholder(s) -- an unrecovered register '
+            'argument (B-3c / decompile bomb) that passes garbage and commonly causes this crash. '
+            'Check stock_disasm(%r) for the real register value(s):\n%s%s'
+            % (fn, len(unset_hits), fn, hit_lines, more)
+        )
+    heading = '--- C of %s ---' % fn if is_c else '--- source of %s ---' % fn
+    overhead = sum(len(b) + 1 for b in blocks) + len(heading) + 1
+    src_budget = max(400, max_chars - overhead)
+    shown = src if len(src) <= src_budget else (
+        src[:src_budget] + '\n... [truncated; call read_source(%r) for full file]' % fn
+    )
+    blocks.append('%s\n%s' % (heading, shown))
+    return '\n'.join(blocks)
+
 def summary_lines(diff):
     return [l for l in diff.splitlines() if re.match(r'^(t\d+|irq\d+|boot|sp[0-9a-f]+):', l) and 'identical' not in l]
 
@@ -3036,18 +3082,48 @@ class Session:
         out.append('(the tools now read THIS run\'s trace: compare_call / call_site / align / diff_detail show the '
                    'candidate as it is with your edit)')
         if crash:
-            out.append('\nNEW CRASH:\n%s\npc is in the candidate build of %s%s.' % (crash['text'], crash['pc_fn'],
-                       ' (a bare ret stub: entered with a bad rp)' if crash.get('bare') else ''))
+            crash_parts = [
+                '\nNEW CRASH:\n%s\npc is in the candidate build of %s%s.' % (
+                    crash['text'], crash['pc_fn'],
+                    ' (a bare ret stub: entered with a bad rp)' if crash.get('bare') else '',
+                )
+            ]
+            csrc = _format_crash_source(self, crash, max_chars=2400)
+            if csrc:
+                crash_parts.append(csrc)
             try:
                 ctx_, tail_ = crash_tail(ct)
-                if tail_: out.append('Last calls/returns of %s before the crash:\n%s' % (ctx_, tail_))
+                if tail_:
+                    tail_lines = tail_.splitlines()
+                    if len(tail_lines) > 14:
+                        tail_ = (tail_lines[0] + '\n... (%d earlier omitted)\n' % (len(tail_lines) - 13)
+                                 + '\n'.join(tail_lines[-12:]))
+                    crash_parts.append('Last calls/returns of %s before the crash:\n%s' % (ctx_, tail_))
             except Exception as e_:
-                out.append('(crash tail failed: %s)' % e_)
+                crash_parts.append('(crash tail failed: %s)' % e_)
+            crash_block = '\n'.join(crash_parts)
+        else:
+            crash_block = ''
         # where each changed task context now first diverges -- the next lead if this one moved
+        now_lines = []
         for l in summary_lines(diff):
             if l.startswith('t') and 'first' in l and l not in before:
-                out.append('now: ' + l[:300])
-        return '\n'.join(out)[:6000]
+                now_lines.append('now: ' + l[:300])
+        if not crash_block:
+            return '\n'.join(out + now_lines)[:6000]
+        full = '\n'.join(out + [crash_block] + now_lines)
+        if len(full) <= 6000:
+            return full
+        pre = '\n'.join(out)
+        post = '\n'.join(now_lines)
+        reserve = min(len(crash_block), 4200)
+        pre_budget = max(400, 6000 - reserve - (len(post) + 2 if post else 0) - 36)
+        if len(pre) > pre_budget:
+            pre = pre[:pre_budget] + '\n... [diff truncated for crash]'
+        pieces = [pre, crash_block[:reserve]]
+        if post:
+            pieces.append(post)
+        return '\n'.join(pieces)[:6000]
 
     def t_restore_rejected(self, attempt):
         """re-apply the edit an earlier attempt submitted and the judge rejected (saved as a patch), to build on it.
@@ -3625,8 +3701,10 @@ def case_text(case, s):
             'SYMPTOM --' if lead else 'THE LEAD --', cr['text'], addr, why))
         if tail:
             parts.append('Last calls/returns of %s before the crash (candidate):\n%s' % (crash_ctx, tail))
+        csrc = _format_crash_source(s, cr, max_chars=5000 if not lead else 3000)
+        if csrc:
+            parts.append(csrc)
         if not lead and cr['culprit']:
-            parts.append('--- C of %s ---\n%s' % (cr['culprit'], s.t_read_source(cr['culprit'])[:5000]))
             parts.append('--- stock disassembly of %s ---\n%s' % (cr['culprit'], s.t_stock_disasm(cr['culprit'], 0x140)[:5000]))
     # hangs: a task whose candidate call list simply ENDS where stock continues (no crash) is blocked
     ends = []

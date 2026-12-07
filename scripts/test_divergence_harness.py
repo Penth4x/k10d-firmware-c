@@ -2020,5 +2020,124 @@ class TestCommitSubject(unittest.TestCase):
         self.assertNotRegex(subj, r'[\s.,;:/(-]$')
 
 
+class TestCrashSourceReporting(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = self.td.name
+        self.work = os.path.join(self.root, 'work')
+        os.makedirs(self.work)
+        os.makedirs(os.path.join(self.root, 'cpu', 'src', '048_menu_item_builder'))
+        dh._SRC_INDEX_CACHE.clear()
+
+    def tearDown(self):
+        dh._SRC_INDEX_CACHE.clear()
+        self.td.cleanup()
+
+    def _write_fn(self, name, body):
+        p = os.path.join(self.root, 'cpu', 'src', '048_menu_item_builder', name + '.c')
+        with open(p, 'w') as fh:
+            fh.write(body)
+        dh._SRC_INDEX_CACHE.clear()
+        return p
+
+    def test_try_fix_includes_crash_c_and_flags_reg_unset_even_under_long_diff(self):
+        self._write_fn('edited_fn', 'void edited_fn(void) {}\n')
+        self._write_fn(
+            'toggle_bomb',
+            '/* @k10d toggle_bomb @ 0x103ac416\n * @end */\n'
+            'void toggle_bomb(int p) {\n'
+            '  int x = menu_item_register(p + 8, __frv_reg_unset(5));\n'
+            '  (*(void(**)(int))(x + 12))(x);\n'
+            '}\n',
+        )
+        crash = {
+            'text': '[BADPC] *** call -> 0x00000000\nFROM pc=0x10a10040 rp=0x10a10020 sp=0x801c0000\nr4=0',
+            'kind': 'call', 'pc': 0x10a10040, 'pc_fn': 'toggle_bomb+0x24',
+            'fn': 'toggle_bomb', 'bare': False, 'culprit': 'toggle_bomb',
+        }
+        case = {
+            'stock': 's.etr', 'cand': 'c.etr', 'script': [], 'diff': '',
+            'screen_sig': [11, None], 'contexts': [], 'crash': None,
+        }
+        s = dh.Session(case)
+        s.touched.add('cpu/src/048_menu_item_builder/edited_fn.c')
+        s.t_compile = lambda fn: 'compiles'
+        fake_frames = mock.MagicMock()
+        # Force a long pre-crash body so naive [:6000] truncation would have dropped the crash source
+        fake_frames.describe.return_value = (11, 'FRAME_DIFF ' + ('X' * 2400))
+        long_diff = '\n'.join('t%d: stock 50 calls, cand 10 calls, first divergence at call #%d' % (i, i)
+                              for i in range(1, 35))
+        with mock.patch.object(dh, 'ROOT', self.root), \
+             mock.patch.object(dh, 'WORK', self.work), \
+             mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+             mock.patch.object(dh, 'run_scenario', return_value={'out': crash['text']}), \
+             mock.patch.object(dh, 'snapshot_map', return_value='try.map'), \
+             mock.patch.object(dh, 'sh', return_value=(0, long_diff)), \
+             mock.patch.object(dh, 'crash_of', return_value=crash), \
+             mock.patch.object(dh, 'crash_tail', return_value=('t4', '    icount  event\n      1000 call toggle_bomb')), \
+             mock.patch.object(dh, 'screen_sig', return_value=(11, None)), \
+             mock.patch.dict(sys.modules, {'frames': fake_frames}):
+            out = s.t_try_fix()
+
+        self.assertLessEqual(len(out), 6000)
+        self.assertIn('NEW CRASH:', out)
+        self.assertIn('WARNING: toggle_bomb contains 1 __frv_reg_unset(...)', out)
+        self.assertIn('line 4: int x = menu_item_register(p + 8, __frv_reg_unset(5));', out)
+        self.assertIn('--- C of toggle_bomb ---', out)
+        self.assertIn('(*(void(**)(int))(x + 12))(x);', out)
+
+    def test_case_text_includes_crash_c_and_reg_unset_even_with_earlier_lead(self):
+        self._write_fn(
+            'crash_with_bomb',
+            '/* mentions __frv_reg_unset in comment only */\n'
+            'void crash_with_bomb(int a) {\n'
+            '  helper(a, __frv_reg_unset(5));\n'
+            '}\n',
+        )
+        cr = {
+            'text': '[BADPC] *** call -> 0x00000000',
+            'kind': 'call', 'pc': 0x10a10040, 'pc_fn': 'crash_with_bomb+0x10',
+            'fn': 'crash_with_bomb', 'bare': False, 'culprit': 'crash_with_bomb',
+        }
+        case = {
+            'step': 18, 'step_text': 'press_ok', 'stock': 's.etr', 'cand': 'c.etr',
+            'contexts': ['t4'],
+            'diff': 't4: stock 20 calls, cand 5 calls, first divergence at call #3\n',
+            'crash': cr,
+        }
+        s = dh.Session(case)
+        s.t_align = lambda *a: '(align)'
+        with mock.patch.object(dh, 'ROOT', self.root), \
+             mock.patch.object(dh, 'crash_tail', return_value=('t4', 'tail')):
+            txt = dh.case_text(case, s)
+
+        self.assertIn('SYMPTOM -- THE CANDIDATE CRASHED', txt)
+        # Comment-only line 1 must NOT be counted; only real code line 3
+        self.assertIn('WARNING: crash_with_bomb contains 1 __frv_reg_unset(...)', txt)
+        self.assertIn('line 3: helper(a, __frv_reg_unset(5));', txt)
+        self.assertIn('--- C of crash_with_bomb ---', txt)
+
+    def test_crash_source_clean_culprit_and_bare_stub(self):
+        self._write_fn(
+            'real_culprit',
+            '/* __frv_reg_unset in comment */\nvoid real_culprit(void) {\n  return;\n}\n',
+        )
+        s = dh.Session({})
+        with mock.patch.object(dh, 'ROOT', self.root):
+            # Wild ret at offset 0 of next_fn points culprit at real_culprit
+            out = dh._format_crash_source(s, {
+                'kind': 'ret', 'pc': 0x10a10100, 'pc_fn': 'next_fn+0x0',
+                'fn': 'next_fn', 'bare': False, 'culprit': 'real_culprit',
+            })
+            self.assertIn('--- C of real_culprit ---', out)
+            self.assertNotIn('WARNING:', out)
+            # Bare stub has no culprit C to dump
+            bare_out = dh._format_crash_source(s, {
+                'kind': 'ret', 'pc': 0x10a10100, 'pc_fn': 'stub_fn+0x0',
+                'fn': 'stub_fn', 'bare': True, 'culprit': None,
+            })
+            self.assertEqual(bare_out, '')
+
+
 if __name__ == '__main__':
     unittest.main()
