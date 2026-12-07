@@ -3269,7 +3269,7 @@ void call_two_unnamed_helpers_10427a84(uint32_t param_1, uint32_t param_x1);
 void dispatch_virtual_slot_two_and_set_flag(int param_1,uint32_t param_2);
 uint32_t check_flag_in_struct_field(int param_1);
 void call_helper_with_zeroed_stack_arg(int param_1);
-uint32_t call_two_helpers_and_return_10427b54(uint32_t param_1);
+uint32_t call_two_helpers_and_return_10427b54(uint32_t param_1, uint32_t param_2);
 void invoke_virtual_slots_3_and_4(int param_1);
 void set_flag_at_offset_eight_10427ba8(void *param_1);
 void init_object_with_two_ids_10427bba(void *param_1);

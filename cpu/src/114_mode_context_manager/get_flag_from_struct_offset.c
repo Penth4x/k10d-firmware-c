@@ -24,7 +24,7 @@ uint32_t get_flag_from_struct_offset(uint32_t param_1,int param_2)
   if (param_2 != 0) {
     iVar1 = check_flag_at_offset_eight(param_2 + 8);
     if (iVar1 != 0) {
-      uVar2 = call_two_helpers_and_return_10427b54(param_2 + 8);
+      uVar2 = call_two_helpers_and_return_10427b54(param_2 + 8,0);
     }
   }
   return uVar2;

@@ -47,7 +47,7 @@ void build_exposure_menu_items(int param_1,uint32_t param_2)
     iVar7 = iVar2 / *(int *)(iStack_3c + 0x10565760/*ROM*/);
     if (iVar7 != 0) {
       if (iVar3 == 0) {
-        uVar4 = map_mode_index_to_table_offset(__frv_reg_unset(4), __frv_reg_unset(5), __frv_reg_unset(6));
+        uVar4 = map_mode_index_to_table_offset(param_1,iVar7 % 10,iStack_44);
       }
       else {
         uVar4 = map_mode_index_to_resource_id_103ad9ee(param_1,iVar7 % 10,iStack_44);
@@ -64,7 +64,7 @@ void build_exposure_menu_items(int param_1,uint32_t param_2)
     iVar7 = iVar2 / *(int *)(iStack_3c + 0x10565764/*ROM*/);
     if (iVar7 != 0) {
       if (iVar3 == 0) {
-        uVar4 = map_mode_index_to_table_offset(__frv_reg_unset(4), __frv_reg_unset(5), __frv_reg_unset(6));
+        uVar4 = map_mode_index_to_table_offset(param_1,iVar7 % 10,iStack_44 + 1);
       }
       else {
         uVar4 = map_mode_index_to_resource_id_103ad9ee(param_1,iVar7 % 10,iStack_44 + 1);

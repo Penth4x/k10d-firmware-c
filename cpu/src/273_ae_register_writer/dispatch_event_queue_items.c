@@ -264,7 +264,7 @@ LAB_105146f6:
               default:
 switchD_105147bc_caseD_13:
 LAB_10514ad0:
-                call_two_helpers_on_object_10514cfa((int)param_1,__frv_reg_unset(5));
+                call_two_helpers_on_object_10514cfa((int)param_1,(int)piVar12);
               }
               if (bVar9) break;
               iVar4 = piVar12[9];

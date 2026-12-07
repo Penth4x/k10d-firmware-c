@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_two_helpers_and_return_10427b54(uint32_t param_1)
+uint32_t call_two_helpers_and_return_10427b54(uint32_t param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
   
-  dispatch_virtual_slot_two_and_set_flag(param_1,__frv_reg_unset(5));
+  dispatch_virtual_slot_two_and_set_flag(param_1,param_2);
   uVar1 = check_flag_in_struct_field(param_1);
   return uVar1;
 }
