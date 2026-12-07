@@ -142,9 +142,11 @@ def screen_step(steps, j, stock_dir, stock_ic):
     later = [k for k, v in sorted(stock_ic.items()) if v > ic]
     return min(later[0] + 1 if later else len(steps), len(steps))
 
-def case_for_step(steps, k, frames=False):
+def case_for_step(steps, k, frames=False, cand_trace=None):
     """trace the scenario up to the failing step k on stock and candidate (same script) and diff.
-    frames=True: both runs also capture their screens (<trace>.frames/), FRAME records mark them in the traces"""
+    frames=True: both runs also capture their screens (<trace>.frames/), FRAME records mark them in the traces.
+    cand_trace: output path for the candidate trace (default WORK/cand_case.etr); pass a separate path from
+    judge() so a rejected build never overwrites the case's own candidate trace."""
     script = [s.split('~')[0] if i == k else s for i, s in enumerate(steps[:k])] + ['idle=30000000:mark']
     script = [re.sub(r':pause$', ':mark', s) for s in script]
     h = hashlib.sha1(';'.join(script).encode()).hexdigest()[:10]
@@ -156,8 +158,9 @@ def case_for_step(steps, k, frames=False):
     if not os.path.exists(ar):      # which argument registers each stock function actually reads (arity_check)
         run_scenario(script, os.path.join(WORK, 'stock_ar_' + h), trace=os.path.join(WORK, 'stock_arity_tmp.etr'),
                      image=STOCK_BIN, extra_env={'FRN_ARITY': ar, 'FRN_ETRACE_REGS': '0'})
-    ct = os.path.join(WORK, 'cand_case.etr')
-    r = run_scenario(script, os.path.join(WORK, 'cand_' + h), trace=ct, frames=ct + '.frames' if frames else None)
+    ct = cand_trace or os.path.join(WORK, 'cand_case.etr')
+    run_tag = os.path.splitext(os.path.basename(ct))[0]
+    r = run_scenario(script, os.path.join(WORK, '%s_%s' % (run_tag, h)), trace=ct, frames=ct + '.frames' if frames else None)
     cm = snapshot_map(ct)
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8', '--deref'], timeout=3600,
                   env=dict(ENV, ETR_MAP=cm))
@@ -3222,7 +3225,7 @@ def judge(state, steps, a):
             elif sig and not (sig2 and sig2[0] == sig[0] and sig2[1] > sig[1]):
                 # Screen improved (or all screens match): also require no task context regressed
                 # (diverged earlier or newly) relative to the case's original diff.
-                c2 = case_for_step(steps, k)
+                c2 = case_for_step(steps, k, cand_trace=os.path.join(WORK, 'judge_case.etr'))
                 orig_diff = state['case'].get('diff_orig') or state['case']['diff']
                 worse, _, _, diff_rows = _compare_task_diffs(orig_diff, c2['diff'])
                 if worse:
@@ -3230,7 +3233,7 @@ def judge(state, steps, a):
                     verdict = 'task context regression despite screen improvement: %s' % details
             elif sig: verdict = 'screens got worse: screen %d differs in %d pixels, was %d' % (sig2[0], sig2[1], sig[1])
             elif sc2['reached'] == sc['reached'] and not sc2['passed']:
-                c2 = case_for_step(steps, k)
+                c2 = case_for_step(steps, k, cand_trace=os.path.join(WORK, 'judge_case.etr'))
                 if '\n'.join(summary_lines(c2['diff'])) == state['before_sig']: verdict = 'no effect: the divergence is unchanged'
     if verdict:
         # keep the rejected edit: a rejected fix can still be MORE faithful than what it replaced (run 10:

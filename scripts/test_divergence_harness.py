@@ -1154,6 +1154,60 @@ class TestJudgeScreenTaskRegression(unittest.TestCase):
         self.assertTrue(ok2)
         self.assertFalse(reverted2)
 
+    def test_judge_reject_does_not_overwrite_case_cand_trace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = os.path.join(tmp, 'work'); traces = os.path.join(tmp, 'traces')
+            os.makedirs(work); os.makedirs(traces)
+            cand_case = os.path.join(work, 'cand_case.etr')
+            with open(cand_case, 'wb') as fh:
+                fh.write(b'ORIGINAL_CASE_TRACE')
+            with open(cand_case + '.map', 'w') as fh:
+                fh.write('ORIGINAL_MAP\n')
+            orig_diff = 't14: stock 13649 calls, cand 13649 calls, identical\n'
+            reg_diff = 't14: stock 13649 calls, cand 13649 calls, first divergence at call #7946\n'
+            state = {
+                'att': 0,
+                'case': {'step': 1, 'step_text': 'screen 4', 'cand': cand_case, 'cand_map': cand_case + '.map', 'diff': orig_diff},
+                'sc': {'reached': 1, 'fail_step': None, 'passed': True, 'screen': [4, 19126]},
+                'before_sig': '\n'.join(dh.summary_lines(orig_diff)),
+                'prior': '',
+                'touched': ['cpu/src/g0/foo.c'],
+                'submitted': {'class_id': 'B-1', 'summary': 'hack', 'evidence': 'ev'},
+            }
+            def fake_run_scenario(script, out_prefix, trace=None, image=None, frames=None, extra_env=None):
+                if trace:
+                    with open(trace, 'wb') as fh:
+                        fh.write(b'REJECTED_OR_STOCK_TRACE')
+                return {'reached': 1, 'passed': True, 'frames': frames or 'f', 'out': ''}
+            def fake_snapshot_map(trace):
+                with open(trace + '.map', 'w') as fh:
+                    fh.write('JUDGE_MAP\n')
+                return trace + '.map'
+            def fake_sh(cmd, **kw):
+                if 'etr.py' in ' '.join(cmd):
+                    return 0, reg_diff
+                return 0, ''
+            args = mock.MagicMock(commit=False)
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'TRACES', traces), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'gate', return_value=(True, {})), \
+                 mock.patch.object(dh, 'run_scenario', side_effect=fake_run_scenario), \
+                 mock.patch.object(dh, 'snapshot_map', side_effect=fake_snapshot_map), \
+                 mock.patch.object(dh, 'screen_check', return_value=(4, '', (4, 5000))), \
+                 mock.patch.object(dh, 'revert', lambda t: None), \
+                 mock.patch.object(dh, 'sh', side_effect=fake_sh), \
+                 mock.patch.object(dh, 'log', lambda *a: None), \
+                 mock.patch('subprocess.run', return_value=mock.MagicMock(stdout='', stderr='')):
+                ok = dh.judge(state, ['step0', 'step1'], args)
+            self.assertFalse(ok)
+            self.assertTrue(os.path.exists(os.path.join(work, 'judge_case.etr')))
+            with open(cand_case, 'rb') as fh:
+                self.assertEqual(fh.read(), b'ORIGINAL_CASE_TRACE')
+            with open(cand_case + '.map') as fh:
+                self.assertEqual(fh.read(), 'ORIGINAL_MAP\n')
+            self.assertEqual(state['case']['cand'], cand_case)
+
 
 if __name__ == '__main__':
     unittest.main()
