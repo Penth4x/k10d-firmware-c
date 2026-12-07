@@ -28,13 +28,56 @@ sys.path.insert(0, HERE)
 from audit_regunset_subst import mask_comments as A_mask      # comments blanked, offsets kept
 TRACES = '/home/memorai/k10d-re/traces'
 STOCK_BIN = '/home/memorai/k10d-re/FWDC162B.BIN'
-QEMU = '/home/memorai/qemu-frn/build/qemu-system-frn'
+QEMU = os.environ.get('HARNESS_QEMU', '/home/memorai/qemu-frn/build/qemu-system-frn')
 CAND_BIN = os.path.join(ROOT, 'cpu', 'out', 'candidate_FWDC162B.BIN')
 WORK = os.path.join(ROOT, 'cpu', 'out', 'harness')
 LLM = os.environ.get('HARNESS_LLM', 'http://localhost:8841/v1/chat/completions')
 MODEL = os.environ.get('HARNESS_MODEL', 'qwen3.8-27b')
-ENV = dict(os.environ, SOFTUNE='/home/memorai/k10d-re/softune', FW131=STOCK_BIN,
-           FRN_ETRACE_REGS='1')     # traces carry r8-r11 at every call/return (clobber_check)
+HW_MODES = {
+    'full': {'FRN_SUBCPU': '1'},
+    'stub': {},
+}
+HW_MODE = os.environ.get('HARNESS_HW_MODE', 'full')
+if HW_MODE not in HW_MODES:
+    raise ValueError('unknown HW_MODE %r (expected one of %s)' % (HW_MODE, sorted(HW_MODES)))
+
+def hw_env(mode=None):
+    m = HW_MODE if mode is None else mode
+    if m not in HW_MODES:
+        raise ValueError('unknown HW_MODE %r (expected one of %s)' % (m, sorted(HW_MODES)))
+    return dict(HW_MODES[m])
+
+def _build_env():
+    e = dict(os.environ, SOFTUNE='/home/memorai/k10d-re/softune', FW131=STOCK_BIN,
+             FRN_ETRACE_REGS='1')     # traces carry r8-r11 at every call/return (clobber_check)
+    e.pop('FRN_SUBCPU', None)
+    e.update(hw_env())
+    return e
+
+ENV = _build_env()
+
+def qemu_env(extra_env=None):
+    """Environment for every QEMU invocation, always matching the active HW_MODE."""
+    e = dict(ENV)
+    e.pop('FRN_SUBCPU', None)
+    e.update(hw_env())
+    if extra_env:
+        e.update(extra_env)
+    return e
+
+def hw_mode_note():
+    if HW_MODE == 'full':
+        return ('The 0xC0000 companion CPU is emulated (real CPUCOM traffic), '
+                'so differences in that traffic are real, not stub artefacts.')
+    return ''
+
+def stock_cache_hash(script_or_steps, mode=None):
+    """Hash keying cached stock artefacts by both HW_MODE and script/steps."""
+    m = HW_MODE if mode is None else mode
+    if m not in HW_MODES:
+        raise ValueError('unknown HW_MODE %r (expected one of %s)' % (m, sorted(HW_MODES)))
+    body = ';'.join(script_or_steps) if isinstance(script_or_steps, (list, tuple)) else str(script_or_steps)
+    return hashlib.sha1(('%s\0%s' % (m, body)).encode()).hexdigest()[:10]
 FIXERS = {   # class fixers the model may run (name -> argv after the script); dry run unless apply
     'fix_frame_struct': ['fix_frame_struct.py'],
     'fix_stk_frame_alias': ['fix_stk_frame_alias.py'],
@@ -77,17 +120,23 @@ def build():
 # last new function runs at 107.4M (stock) / 112.7M (candidate). The deadline fails a boot that
 # never settles (a hang or a loop that keeps reaching new code).
 BOOT_INPUT = 'quiet=50000000~400000000:exit'
-STOCK_BOOT = os.path.join(TRACES, 'stock_boot_quiet50m.etr')
+
+def stock_boot_path(mode=None):
+    m = HW_MODE if mode is None else mode
+    return os.path.join(TRACES, 'stock_boot_quiet50m_%s_%s.etr' % (m, stock_cache_hash(BOOT_INPUT, mode=m)))
+
+STOCK_BOOT = stock_boot_path()
 
 def boot_trace(image, et):
     rc, out = sh('FRN_INPUT=%s FRN_ETRACE=%s %s -machine k10d -bios %s -display none -serial null -monitor none'
-                 % (BOOT_INPUT, et, QEMU, image), timeout=3600)
+                 % (BOOT_INPUT, et, QEMU, image), timeout=3600, env=qemu_env())
     return rc, out
 
 def gate():
     """regression over the boot (until it has settled): stock share, etr diff, BADPC"""
-    if not os.path.exists(STOCK_BOOT):
-        rc, out = boot_trace(STOCK_BIN, STOCK_BOOT)
+    sb = stock_boot_path()
+    if not os.path.exists(sb):
+        rc, out = boot_trace(STOCK_BIN, sb)
         if rc != 0: sys.exit('stock boot did not settle (%s): %s' % (BOOT_INPUT, out[-500:]))
     et = os.path.join(WORK, 'cand_boot.etr')
     rc, out = boot_trace(CAND_BIN, et)
@@ -96,7 +145,7 @@ def gate():
     settled = rc == 0
     rc, share = sh(['python3', os.path.join(HERE, 'stock_share.py'), et, '--top', '0'], timeout=3600)
     m = re.search(r'\(([\d.]+)%\)', share); pct = float(m.group(1)) if m else 100.0
-    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', STOCK_BOOT, et, '--ctx', '6', '--deref'], timeout=3600,
+    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', sb, et, '--ctx', '6', '--deref'], timeout=3600,
                   env=dict(ENV, ETR_MAP=et + '.map'))
     bad = [l for l in diff.splitlines() if re.match(r'^t\d+:', l) and 'identical' not in l]
     ident = len(re.findall(r'^t\d+: \d+ calls identical', diff, re.M))
@@ -108,9 +157,10 @@ def scenario_steps(path):
 
 def run_scenario(steps, prefix, trace=None, image=CAND_BIN, extra_env=None, frames=None):
     """frames=<dir>: also capture every screen shown (qemu-frn FRN_FRAMES; frames.py compares them)"""
-    cmd = ['python3', os.path.join(HERE, 'input_run.py'), image, prefix, ';'.join(steps), '--timeout', '1200']
+    cmd = ['python3', os.path.join(HERE, 'input_run.py'), image, prefix, ';'.join(steps),
+           '--qemu', QEMU, '--timeout', '1200']
     if trace: cmd += ['--trace', trace]
-    env = dict(ENV, **(extra_env or {}))
+    env = qemu_env(extra_env)
     if frames:
         import shutil
         shutil.rmtree(frames, ignore_errors=True); env['FRN_FRAMES'] = frames
@@ -123,9 +173,9 @@ def run_scenario(steps, prefix, trace=None, image=CAND_BIN, extra_env=None, fram
 
 
 def stock_frames(steps):
-    """the screens stock shows for this scenario (run once per script, kept with the stock traces):
+    """the screens stock shows for this scenario (run once per mode+script, kept with the stock traces):
     (frames dir, step -> icount)"""
-    h = hashlib.sha1(';'.join(steps).encode()).hexdigest()[:10]
+    h = stock_cache_hash(steps)
     d = os.path.join(TRACES, 'harness_frames_%s' % h)
     meta = d + '.steps.json'
     if not (os.path.exists(os.path.join(d, 'frames.txt')) and os.path.exists(meta)):
@@ -149,7 +199,7 @@ def case_for_step(steps, k, frames=False, cand_trace=None):
     judge() so a rejected build never overwrites the case's own candidate trace."""
     script = [s.split('~')[0] if i == k else s for i, s in enumerate(steps[:k])] + ['idle=30000000:mark']
     script = [re.sub(r':pause$', ':mark', s) for s in script]
-    h = hashlib.sha1(';'.join(script).encode()).hexdigest()[:10]
+    h = stock_cache_hash(script)
     st = os.path.join(TRACES, 'harness_stock_%s.etr' % h)
     if not os.path.exists(st) or (frames and not os.path.exists(os.path.join(st + '.frames', 'frames.txt'))):
         run_scenario(script, os.path.join(WORK, 'stock_' + h), trace=st, image=STOCK_BIN,
@@ -3214,7 +3264,8 @@ def guidance():
         "- Memory: 0x10xxxxxx ROM (code, rodata, vtables -- data at stock addresses); 0x80000000+ SDRAM (heap, task "
         "stacks around 0x801xxxxx, objects); 0x6a00xxxx internal RAM with kernel structures (current task id at "
         "0x6a003758, TCB array at 0x6a001be8); low RAM 0x8xxx = kernel save areas.\n"
-        "- Trace contexts: tN = RTOS task N, irqNN = interrupt handler NN. Records: CALL (r4-r7 on arrival), RET (r4), "
+        + ("- " + hw_mode_note() + "\n" if hw_mode_note() else "")
+        + "- Trace contexts: tN = RTOS task N, irqNN = interrupt handler NN. Records: CALL (r4-r7 on arrival), RET (r4), "
         "RETI, IRQ entry, INT (syscall), LD/ST. Call indexes count CALLs only. A task that blocks (waits on a mailbox, "
         "event flag, semaphore, sleep) simply has NO records until the dispatcher resumes it; the resume shows as a "
         "RETI into that task followed by RETs unwinding back to the waiting caller -- no CALL. So 'the candidate's t13 "
@@ -3394,6 +3445,8 @@ def case_text(case, s):
     the trace), so the lead is the EARLIEST divergence in the crashing context -- or in the first
     diverging task context -- and the crash is shown as its downstream symptom, not a second lead."""
     parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
+    if hw_mode_note():
+        parts.append('HARDWARE: ' + hw_mode_note())
     if case.get('screen'):
         parts.append('THE LEAD -- THE SCREEN DIFFERS from stock (screens are compared in the order they are shown; this '
                      'is the first one that differs). A drawing bug changes PIXELS: the call sequences can match '
@@ -3942,13 +3995,19 @@ def hot_reload():
     os.execv(sys.executable, [sys.executable, SELF, '--resume'] + argv)
 
 def main():
-    global CKPT
+    global CKPT, HW_MODE, STOCK_BOOT
     ap = argparse.ArgumentParser()
     ap.add_argument('--cases', type=int, default=3); ap.add_argument('--attempts', type=int, default=3)
     ap.add_argument('--turns', type=int, default=40); ap.add_argument('--commit', action='store_true')
     ap.add_argument('--resume', action='store_true', help='continue the checkpointed session (edits kept)')
     ap.add_argument('--scenario', default=os.path.join(HERE, 'scenarios', 'first_boot.txt'))
+    ap.add_argument('--hw-mode', choices=sorted(HW_MODES), default=None,
+                    help='hardware emulation mode (default: %s)' % HW_MODE)
     a = ap.parse_args()
+    if a.hw_mode is not None:
+        HW_MODE = a.hw_mode
+        ENV.clear(); ENV.update(_build_env())
+        STOCK_BOOT = stock_boot_path()
     check_reasoning_budget()
     os.makedirs(WORK, exist_ok=True)
     CKPT = os.path.join(WORK, 'checkpoint.json')

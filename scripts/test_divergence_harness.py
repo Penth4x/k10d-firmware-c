@@ -1589,5 +1589,155 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
             self.assertIsNone(FR.compare_change(sd, bd, ad, 4))
 
 
+class TestHwModeAndCaching(unittest.TestCase):
+    def test_default_hw_mode_is_full_with_subcpu_in_env(self):
+        self.assertEqual(dh.HW_MODE, 'full')
+        self.assertEqual(dh.ENV.get('FRN_SUBCPU'), '1')
+        self.assertEqual(dh.qemu_env().get('FRN_SUBCPU'), '1')
+        with mock.patch.object(dh, 'HW_MODE', 'stub'):
+            self.assertNotIn('FRN_SUBCPU', dh.qemu_env())
+
+    def test_all_qemu_entry_points_pass_frn_subcpu_in_full_mode(self):
+        steps = ['idle=10:mark', 'idle=20:mark']
+        with tempfile.TemporaryDirectory() as tmp:
+            traces = os.path.join(tmp, 'traces')
+            work = os.path.join(tmp, 'work')
+            os.makedirs(traces)
+            os.makedirs(work)
+            seen_envs = []
+
+            def fake_sh(cmd, timeout=None, cwd=None, env=None):
+                cmd_str = cmd if isinstance(cmd, str) else ' '.join(cmd)
+                if 'qemu-system-frn' in cmd_str or 'input_run.py' in cmd_str:
+                    seen_envs.append((cmd_str, dict(env or {})))
+                if 'stock_share.py' in cmd_str:
+                    return 0, 'stock share: (0.20%)'
+                if 'etr.py' in cmd_str:
+                    return 0, 't0: 10 calls identical\n'
+                if 'input_run.py' in cmd_str:
+                    return 0, '[input] step 0 ic=100\nRESULT: PASS\n'
+                return 0, ''
+
+            with mock.patch.object(dh, 'TRACES', traces), \
+                 mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'HW_MODE', 'full'), \
+                 mock.patch.object(dh, 'sh', side_effect=fake_sh), \
+                 mock.patch.object(dh, 'snapshot_map', return_value=os.path.join(work, 'x.map')), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')):
+                # 1. gate() -> boot_trace() (stock + cand)
+                ok, _ = dh.gate()
+                self.assertTrue(ok)
+                # 2. run_scenario()
+                dh.run_scenario(steps, os.path.join(work, 'sc'))
+                # 3. case_for_step() (stock + arity + cand)
+                case = dh.case_for_step(steps, 1)
+                # 4. try_fix()
+                s = dh.Session(dict(case, contexts=[], screen_sig=None))
+                s.touched.add('cpu/src/g0/foo.c')
+                s._edit_sig = lambda: 'sig'
+                s.t_try_fix()
+                # 5. judge()
+                state = dict(
+                    case=dict(case, step=1, step_text='idle=20:mark'),
+                    sc=dict(reached=0, fail_step=1, passed=False, screen=None),
+                    submitted=dict(class_id='B-1', summary='fix', evidence='ev'),
+                    touched=[],
+                    before_sig='',
+                    prior='',
+                    att=0,
+                )
+                args = mock.MagicMock(commit=False)
+                with mock.patch.object(dh, 'screen_check', return_value=(None, '', None)):
+                    dh.judge(state, steps, args)
+
+            self.assertGreaterEqual(len(seen_envs), 9)
+            for cmd_str, env in seen_envs:
+                self.assertEqual(env.get('FRN_SUBCPU'), '1', 'missing FRN_SUBCPU=1 for: %s' % cmd_str)
+
+    def test_stub_mode_strips_frn_subcpu_from_qemu_calls(self):
+        seen_envs = []
+
+        def fake_sh(cmd, timeout=None, cwd=None, env=None):
+            seen_envs.append(dict(env or {}))
+            return 0, 'RESULT: PASS\n'
+
+        with mock.patch.object(dh, 'HW_MODE', 'stub'), \
+             mock.patch.object(dh, 'sh', side_effect=fake_sh):
+            dh.boot_trace('/fake/bin', '/fake/out.etr')
+            dh.run_scenario(['idle=10:mark'], '/fake/pref')
+
+        self.assertEqual(len(seen_envs), 2)
+        for env in seen_envs:
+            self.assertNotIn('FRN_SUBCPU', env)
+
+    def test_stock_cache_artefacts_keyed_by_mode_and_script(self):
+        steps_a = ['idle=10:mark', 'idle=20:mark']
+        steps_b = ['idle=10:mark', 'idle=30:mark']
+
+        self.assertNotEqual(dh.stock_cache_hash(steps_a, mode='full'),
+                            dh.stock_cache_hash(steps_a, mode='stub'))
+        self.assertNotEqual(dh.stock_cache_hash(steps_a, mode='full'),
+                            dh.stock_cache_hash(steps_b, mode='full'))
+        self.assertNotEqual(dh.stock_boot_path('full'), dh.stock_boot_path('stub'))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            traces = os.path.join(tmp, 'traces')
+            work = os.path.join(tmp, 'work')
+            os.makedirs(traces)
+            os.makedirs(work)
+
+            def fake_run(steps, prefix, trace=None, image=None, extra_env=None, frames=None):
+                if trace:
+                    open(trace, 'wb').write(b'')
+                if extra_env and extra_env.get('FRN_ARITY'):
+                    open(extra_env['FRN_ARITY'], 'w').write('')
+                if frames:
+                    os.makedirs(frames, exist_ok=True)
+                    open(os.path.join(frames, 'frames.txt'), 'w').write('0000 100 aaaa a=80000000\n')
+                return dict(passed=True, reached=0, step_ic={0: 100}, frames=frames,
+                            fail_step=None, badpc=False, out='RESULT: PASS\n')
+
+            with mock.patch.object(dh, 'TRACES', traces), \
+                 mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'run_scenario', side_effect=fake_run), \
+                 mock.patch.object(dh, 'snapshot_map', return_value=os.path.join(work, 'c.map')), \
+                 mock.patch.object(dh, 'sh', return_value=(0, 't0: 1 calls identical\n')):
+                with mock.patch.object(dh, 'HW_MODE', 'full'):
+                    fd_full, _ = dh.stock_frames(steps_a)
+                    case_full = dh.case_for_step(steps_a, 1, frames=True)
+                    gate_full = dh.stock_boot_path()
+                with mock.patch.object(dh, 'HW_MODE', 'stub'):
+                    fd_stub, _ = dh.stock_frames(steps_a)
+                    case_stub = dh.case_for_step(steps_a, 1, frames=True)
+                    gate_stub = dh.stock_boot_path()
+
+            self.assertNotEqual(fd_full, fd_stub)
+            self.assertTrue(os.path.exists(fd_full + '.steps.json'))
+            self.assertTrue(os.path.exists(fd_stub + '.steps.json'))
+            self.assertNotEqual(case_full['stock'], case_stub['stock'])
+            self.assertTrue(os.path.exists(case_full['stock'][:-4] + '.arity'))
+            self.assertTrue(os.path.exists(case_stub['stock'][:-4] + '.arity'))
+            self.assertTrue(os.path.exists(os.path.join(case_full['stock'] + '.frames', 'frames.txt')))
+            self.assertTrue(os.path.exists(os.path.join(case_stub['stock'] + '.frames', 'frames.txt')))
+            self.assertNotEqual(gate_full, gate_stub)
+
+    def test_guidance_and_case_text_note_companion_cpu_in_full_mode_only(self):
+        case = dict(step=0, step_text='idle=10:mark', contexts=[], diff='', stock='s.etr', cand='c.etr')
+        s = dh.Session(case)
+        with mock.patch.object(dh, 'HW_MODE', 'full'):
+            g_full = dh.guidance()
+            c_full = dh.case_text(case, s)
+        with mock.patch.object(dh, 'HW_MODE', 'stub'):
+            g_stub = dh.guidance()
+            c_stub = dh.case_text(case, s)
+
+        self.assertIn('companion CPU is emulated', g_full)
+        self.assertIn('real CPUCOM traffic', g_full)
+        self.assertIn('companion CPU is emulated', c_full)
+        self.assertIn('real CPUCOM traffic', c_full)
+        self.assertNotIn('companion CPU is emulated', g_stub)
+        self.assertNotIn('companion CPU is emulated', c_stub)
+
+
 if __name__ == '__main__':
     unittest.main()
