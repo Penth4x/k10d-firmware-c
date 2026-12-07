@@ -1497,6 +1497,69 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
                 out = s.t_try_fix()
             self.assertIn('SCREEN REGRESSION: screen 4 differs in MORE pixels (21658, was 19126)', out)
 
+    def test_screen_sig_returns_none_pixels_when_candidate_missing_screen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sd = os.path.join(tmp, 'stock'); cd = os.path.join(tmp, 'cand')
+            os.makedirs(sd); os.makedirs(cd)
+            with open(os.path.join(sd, 'frames.txt'), 'w') as fh:
+                fh.write('0000 100 aaaa a=8fc00000\n0001 200 bbbb a=8fc00000\n')
+            with open(os.path.join(cd, 'frames.txt'), 'w') as fh:
+                fh.write('0000 100 aaaa a=8fc00000\n')
+            self.assertEqual(dh.screen_sig(sd, cd), (1, None))
+
+    def test_missing_screen_is_regression_in_try_fix_and_blocks_submit(self):
+        import frames as FR
+        for missing_sig in ((4, None), (4, -1)):
+            with tempfile.TemporaryDirectory() as work:
+                case = {
+                    'stock': os.path.join(work, 'stock.etr'),
+                    'cand': os.path.join(work, 'cand.etr'),
+                    'diff': 't14: stock 13649 calls, cand 13649 calls, identical\n',
+                    'script': 'step',
+                    'contexts': [],
+                    'screen_sig': (4, 19126),
+                }
+                s = dh.Session(case)
+                s.touched.add('cpu/src/g0/foo.c')
+                s._edit_sig = lambda: 'sig_hang'
+                s._has_net_diff = lambda: True
+                live_calls = [{'t14': 7912}, {'t14': 8240}]
+                s._live_arg_divs = lambda ctxs=None, cand_path=None, cand_map=None: live_calls.pop(0)
+                with mock.patch.object(dh, 'WORK', work), \
+                     mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                     mock.patch.object(dh, 'run_scenario', return_value={'out': ''}), \
+                     mock.patch.object(dh, 'snapshot_map', return_value=os.path.join(work, 'try.map')), \
+                     mock.patch.object(dh, 'sh', return_value=(0, case['diff'])), \
+                     mock.patch.object(dh, 'screen_sig', return_value=missing_sig), \
+                     mock.patch.object(FR, 'compare_change', side_effect=AssertionError('must not call compare_change')), \
+                     mock.patch.object(FR, 'describe', return_value=(4, 'SCREEN 4: candidate NEVER shows another screen')):
+                    out = s.t_try_fix()
+                self.assertIn('SCREEN REGRESSION: candidate never shows screen 4: it stopped drawing (hang/crash', out)
+                self.assertNotIn('SCREEN progress', out)
+                self.assertNotIn('PARTIAL PROGRESS', out)
+                self.assertEqual(s.last_try_info['verdict'], 'worse')
+                self.assertIsNotNone(s._try_fix_blocks_submit())
+
+    def test_missing_screen_is_rejected_in_judge(self):
+        orig = 't14: stock 13649 calls, cand 13649 calls, identical\n'
+        for missing_sig in ((4, None), (4, -1)):
+            ok, state, reverted = TestJudgeScreenTaskRegression()._run_judge(
+                orig, orig, (4, 19126), missing_sig)
+            self.assertFalse(ok)
+            self.assertTrue(reverted)
+            self.assertIn('candidate never shows screen 4: it stopped drawing', state['prior'])
+
+    def test_frames_compare_change_returns_none_when_after_screen_missing(self):
+        import frames as FR
+        with tempfile.TemporaryDirectory() as tmp:
+            sd = os.path.join(tmp, 's'); bd = os.path.join(tmp, 'b'); ad = os.path.join(tmp, 'a')
+            os.makedirs(sd); os.makedirs(bd); os.makedirs(ad)
+            ppm = ('P6 %d %d 255\n' % (FR.W, FR.H)).encode() + bytes(FR.W * FR.H * 3)
+            with open(os.path.join(sd, 'frame_0004.ppm'), 'wb') as fh: fh.write(ppm)
+            with open(os.path.join(bd, 'frame_0004.ppm'), 'wb') as fh: fh.write(ppm)
+            # ad lacks frame_0004.ppm
+            self.assertIsNone(FR.compare_change(sd, bd, ad, 4))
+
 
 if __name__ == '__main__':
     unittest.main()

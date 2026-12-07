@@ -2879,11 +2879,33 @@ class Session:
             sd = (self.case.get('stock')) + '.frames'
             orig_frames = (self.case.get('cand_orig') or self.case['cand']) + '.frames'
             now = screen_sig(sd, ct + '.frames')
-            chg_txt = FR.compare_change(sd, orig_frames, ct + '.frames', now[0]) if (now is not None and now[0] == scr[0]) else None
-            if now is None: sv = 'SCREEN FIXED: every screen now matches stock'
-            elif now[0] > scr[0]: sv = 'SCREEN progress: screen %d now matches; the first differing screen is now %d' % (scr[0], now[0])
-            elif now[0] < scr[0]: sv = 'SCREEN REGRESSION: screen %d now differs (before, the first difference was screen %d)' % (now[0], scr[0])
-            elif now[1] < scr[1]: sv = 'SCREEN progress: screen %d still differs, in %d pixels (was %d)' % (now[0], now[1], scr[1])
+            now_missing = _sig_missing(now)
+            scr_missing = _sig_missing(scr)
+            chg_txt = (FR.compare_change(sd, orig_frames, ct + '.frames', now[0])
+                       if (now is not None and not now_missing and not scr_missing and now[0] == scr[0]) else None)
+            if now is None:
+                sv = 'SCREEN FIXED: every screen now matches stock'
+            elif now_missing and (now[0] < scr[0] or (now[0] == scr[0] and not scr_missing)):
+                if now[0] < scr[0]:
+                    sv = ('SCREEN REGRESSION: candidate never shows screen %d: it stopped drawing '
+                          '(hang/crash; before, the first difference was screen %d)' % (now[0], scr[0]))
+                else:
+                    sv = ('SCREEN REGRESSION: candidate never shows screen %d: it stopped drawing '
+                          '(hang/crash; before, screen %d differed in %d pixels)' % (now[0], scr[0], scr[1]))
+            elif now_missing and now[0] == scr[0] and scr_missing:
+                sv = 'SCREEN unchanged: candidate still never shows screen %d' % now[0]
+            elif now[0] > scr[0]:
+                if now_missing:
+                    sv = ('SCREEN progress: screen %d now matches; candidate then never shows screen %d '
+                          '(stopped drawing)' % (scr[0], now[0]))
+                else:
+                    sv = 'SCREEN progress: screen %d now matches; the first differing screen is now %d' % (scr[0], now[0])
+            elif now[0] < scr[0]:
+                sv = 'SCREEN REGRESSION: screen %d now differs (before, the first difference was screen %d)' % (now[0], scr[0])
+            elif scr_missing:
+                sv = 'SCREEN progress: screen %d now appears, differing in %d pixels (before, candidate never showed it)' % (now[0], now[1])
+            elif now[1] < scr[1]:
+                sv = 'SCREEN progress: screen %d still differs, in %d pixels (was %d)' % (now[0], now[1], scr[1])
             elif not worse and not live_worse and live_better:
                 first_ctx = live_better[0][0]
                 mv_desc = ', '.join('%s #%d->%s' % (c_, bi_, ('match' if ai_ is None else '#%d' % ai_))
@@ -2892,8 +2914,10 @@ class Session:
                       'screen %d currently differs in %d pixels (was %d) -- keep this edit and look for the second '
                       'bug (run diff_detail(%r) on this trace; judge still requires screen %d to improve before submitting).'
                       % (mv_desc, now[0], now[1], scr[1], first_ctx, now[0]))
-            elif now[1] == scr[1]: sv = 'SCREEN unchanged: screen %d differs in exactly the same %d pixels -- the edit did not touch what is drawn' % tuple(now)
-            else: sv = 'SCREEN REGRESSION: screen %d differs in MORE pixels (%d, was %d)' % (now[0], now[1], scr[1])
+            elif now[1] == scr[1]:
+                sv = 'SCREEN unchanged: screen %d differs in exactly the same %d pixels -- the edit did not touch what is drawn' % (now[0], now[1])
+            else:
+                sv = 'SCREEN REGRESSION: screen %d differs in MORE pixels (%d, was %d)' % (now[0], now[1], scr[1])
             if isinstance(chg_txt, str) and chg_txt:
                 out.insert(1, chg_txt)
             out.insert(1, sv)
@@ -2908,9 +2932,13 @@ class Session:
                 v_kind, v_reason = 'worse', 'task context regression: ' + ', '.join(worse)
             elif now is None:
                 v_kind, v_reason = 'fixed', 'all screens match stock'
-            elif now[0] < scr[0] or (now[0] == scr[0] and now[1] > scr[1]):
+            elif now_missing and (now[0] < scr[0] or (now[0] == scr[0] and not scr_missing)):
                 v_kind, v_reason = 'worse', sv
-            elif now[0] == scr[0] and now[1] == scr[1]:
+            elif now_missing and now[0] == scr[0] and scr_missing:
+                v_kind, v_reason = 'unchanged', sv
+            elif now[0] < scr[0] or (now[0] == scr[0] and not scr_missing and now[1] > scr[1]):
+                v_kind, v_reason = 'worse', sv
+            elif now[0] == scr[0] and not scr_missing and now[1] == scr[1]:
                 v_kind, v_reason = 'unchanged', sv
             else:
                 v_kind, v_reason = 'better', sv
@@ -3664,15 +3692,20 @@ def screen_check(steps, sc):
     j, text = FR.describe(sd, sc['frames'])
     return j, text, screen_sig(sd, sc['frames'])
 
+def _sig_missing(sig):
+    """True when a screen signature denotes a missing/unavailable screen (pixels is None or legacy -1)."""
+    return sig is not None and (sig[1] is None or sig[1] < 0)
+
 def screen_sig(sd, cd):
-    """(first differing screen, differing pixels) -- what judge and try_fix compare; None when equal"""
+    """(first differing screen, differing pixels | None) -- what judge and try_fix compare; None when equal.
+    differing pixels is None when one side never showed screen j (hang/crash/missing) or pixels are unavailable."""
     import frames as FR
     S, C = FR.load(sd), FR.load(cd)
     j = FR.first_diff(S, C)
     if j is None: return None
-    if j >= len(S) or j >= len(C): return (j, -1)
+    if j >= len(S) or j >= len(C): return (j, None)
     pa, pb = FR.rgb(sd, j), FR.rgb(cd, j)
-    return (j, FR.regions(pa, pb)[1] if pa and pb else -1)
+    return (j, FR.regions(pa, pb)[1] if pa and pb else None)
 
 def new_case(state, steps):
     sc = run_scenario(steps, os.path.join(WORK, 'scenario'), frames=os.path.join(WORK, 'scenario_frames'))
@@ -3718,10 +3751,20 @@ def judge(state, steps, a):
         else:
             sc2 = run_scenario(steps, os.path.join(WORK, 'scenario'), frames=os.path.join(WORK, 'scenario_frames'))
             sig2 = screen_check(steps, sc2)[2]; sig = sc.get('screen')
+            sig_m = _sig_missing(sig); sig2_m = _sig_missing(sig2)
             if sc2['reached'] < sc['reached']: verdict = 'scenario got worse: reached step %d, was %d' % (sc2['reached'], sc['reached'])
-            elif sig and sig2 and tuple(sig2) == tuple(sig): verdict = 'no effect: the screen differs exactly as before (screen %d, %d pixels)' % tuple(sig)
+            elif sig and sig2 and sig2[0] == sig[0] and ((sig_m and sig2_m) or (not sig_m and not sig2_m and sig2[1] == sig[1])):
+                verdict = ('no effect: candidate still never shows screen %d' % sig[0] if sig_m
+                           else 'no effect: the screen differs exactly as before (screen %d, %d pixels)' % (sig[0], sig[1]))
+            elif sig and sig2 and sig2_m and (sig2[0] < sig[0] or (sig2[0] == sig[0] and not sig_m)):
+                if sig2[0] < sig[0]:
+                    verdict = ('screens got worse: candidate never shows screen %d: it stopped drawing '
+                               '(hang/crash; before, screen %d differed)' % (sig2[0], sig[0]))
+                else:
+                    verdict = ('screens got worse: candidate never shows screen %d: it stopped drawing '
+                               '(hang/crash; before, screen %d differed in %d pixels)' % (sig2[0], sig[0], sig[1]))
             elif sig and sig2 and sig2[0] < sig[0]: verdict = 'screens got worse: screen %d now differs, was %d' % (sig2[0], sig[0])
-            elif sig and not (sig2 and sig2[0] == sig[0] and sig2[1] > sig[1]):
+            elif sig and not (sig2 and sig2[0] == sig[0] and not sig_m and not sig2_m and sig2[1] > sig[1]):
                 # Screen improved (or all screens match): also require no task context regressed
                 # (diverged earlier or newly) relative to the case's original diff.
                 c2 = case_for_step(steps, k, cand_trace=os.path.join(WORK, 'judge_case.etr'))
