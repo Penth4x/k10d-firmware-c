@@ -108,12 +108,25 @@ def building():
     rc, out = sh("ps -eo args | grep -iE 'build\\.sh|FASM911|FLNK911|fcc911s|F2MS|fplnks|fcpp' | grep -viE 'winedevice|wineserver|grep'")
     return out.strip() != ''
 
+FASM_TIMEOUT_RE = re.compile(r'FASM attempt \d+ failed/timed out')
+
+def build_infra_failure(ok, errs, tail):
+    """a failed build whose only failures are wine assembler timeouts: the toolchain, not the C"""
+    return not ok and not errs and bool(FASM_TIMEOUT_RE.search(tail or ''))
+
 def build():
     while building():
         log('a build is already running; waiting'); time.sleep(30)
-    rc, out = sh('./cpu/build.sh', timeout=7200)
-    open(os.path.join(WORK, 'build.log'), 'w').write(out)
-    errs = re.findall(r'^\s+(\w+)\s+(E\d{4}\w:.*)$', out, re.M)
+    for attempt in range(2):
+        rc, out = sh('./cpu/build.sh', timeout=7200)
+        open(os.path.join(WORK, 'build.log'), 'w').write(out)
+        errs = re.findall(r'^\s+(\w+)\s+(E\d{4}\w:.*)$', out, re.M)
+        if not (attempt == 0 and build_infra_failure(rc == 0, errs, out)):
+            break
+        # wine's assembler times out under load (another tree building at the same time): that is the
+        # toolchain, not the edit -- build once more before reporting a failure
+        log('build: only wine assembler timeouts (FASM failed/timed out) -- retrying once')
+        time.sleep(30)
     return rc == 0, errs, out[-3000:]
 
 # The boot is over when the firmware stops running NEW code: quiet=N exits once no function has
@@ -3167,6 +3180,9 @@ class Session:
         edit_sig = self._edit_sig()
         t0 = time.time()
         ok, errs, tail = build()
+        if build_infra_failure(ok, errs, tail):
+            return ('BUILD INFRASTRUCTURE FAILURE -- NOT your code: the wine assembler (FASM) timed out twice, '
+                    'with no compile error in your edit. Run try_fix again; nothing to change.')
         if not ok:
             self.last_try_info = {'sig': edit_sig, 'verdict': 'build_failed', 'reason': 'build failed'}
             return 'BUILD FAILED -- fix the code: %s' % (errs[:6] or tail[-800:])
