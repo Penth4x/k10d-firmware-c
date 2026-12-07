@@ -476,16 +476,24 @@ def _type_size_align(ty, ptr, structs):
     return None, None
 
 
+_STRUCT_FIELD_RE = re.compile(
+    r'^\s*((?:(?:const|volatile|unsigned|signed|struct)\s+)*[A-Za-z_]\w*)\s*(\*+)?\s*'
+    r'([A-Za-z_]\w*)\s*(\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])?\s*;',
+    re.M)
+_GHIDRA_SUF_RE = re.compile(r'(?:Stack_|local_)([0-9a-fA-F]+)$')
+
+
 def _scan_frame_locals(src_text, root=ROOT):
-    """parse top-level Ghidra frame locals (*Stack_XX / local_XX) and nested struct offsets.
-    Returns (hdr, body, masked, fn_open, top_locs, nested_names, nested_offs)."""
+    """parse top-level Ghidra frame locals (*Stack_XX / local_XX) and anonymous top-level
+    `struct { ... } _cfg_XX;` blocks.
+    Returns (hdr, body, masked, fn_open, top_locs, nested_names, nested_offs, struct_blocks)."""
     k = src_text.find('@end */')
     hdr_end = k + len('@end */') if k >= 0 else 0
     hdr, body = src_text[:hdr_end], src_text[hdr_end:]
     masked = _c_mask(body)
     fn_open = masked.find('{')
     if fn_open < 0:
-        return hdr, body, masked, -1, [], set(), set()
+        return hdr, body, masked, -1, [], set(), set(), []
     # Identify intervals where brace depth > 1 (nested structs, inner blocks) so we only touch top-level locals.
     nested = []
     depth = 0; start_nest = None
@@ -500,6 +508,44 @@ def _scan_frame_locals(src_text, root=ROOT):
                 start_nest = None
             depth = max(0, depth - 1)
     structs = _struct_layout_table(root)
+    struct_blocks = []
+    for a, b in nested:
+        if not re.search(r'\bstruct\s*$', masked[max(fn_open, a - 40):a]):
+            continue
+        tm = re.match(r'\s*(\w+)\s*;', masked[b:])
+        if not tm:
+            continue
+        svar = tm.group(1)
+        inner_body = body[a + 1:b - 1]
+        inner_masked = masked[a + 1:b - 1]
+        members = []; off = 0; valid = True; first_ghidra = None
+        for fm in _STRUCT_FIELD_RE.finditer(inner_masked):
+            ty = re.sub(r'\s+', ' ', fm.group(1).strip())
+            ptr = fm.group(2) or ''
+            mname = fm.group(3)
+            arr_s = fm.group(5)
+            n = int(arr_s, 0) if arr_s else None
+            es, al = _type_size_align(ty, ptr, structs)
+            if es is None:
+                valid = False; break
+            if off % al:
+                off += al - (off % al)
+            gm = _GHIDRA_SUF_RE.search(mname)
+            goff = int(gm.group(1), 16) if gm else None
+            mrec = {'ty': ty, 'ptr': ptr, 'name': mname, 'n': n, 'es': es, 'al': al,
+                    'size': es * (n or 1), 'rel': off, 'off': goff}
+            if goff is not None and first_ghidra is None:
+                first_ghidra = mrec
+            members.append(mrec)
+            off += mrec['size']
+        if valid and members and first_ghidra is not None:
+            base_off = first_ghidra['off'] + first_ghidra['rel']
+            struct_blocks.append({
+                'var': svar, 'open': a, 'close': b - 1, 'end': b + tm.end(),
+                'members': members, 'member_names': {m['name'] for m in members},
+                'member_offsets': {m['name']: m['rel'] for m in members},
+                'base_off': base_off, 'cur_rel': off, 'end_off': base_off - off,
+            })
     top_locs = []
     nested_names = set()
     nested_offs = set()
@@ -519,13 +565,14 @@ def _scan_frame_locals(src_text, root=ROOT):
             'is_struct': (not ptr) and (ty.strip() in structs),
             'start': m.start(), 'end': m.end(),
         })
-    return hdr, body, masked, fn_open, top_locs, nested_names, nested_offs
+    return hdr, body, masked, fn_open, top_locs, nested_names, nested_offs, struct_blocks
 
 
 def _find_escaped_addr(masked, body, name):
     """if unary `&name` escapes (passed to a call, stored/assigned, returned, or cast/offset),
     return a short factual description of the first escape site; else None."""
-    rx = re.compile(r'&\s*(?:\(\s*)*' + re.escape(name) + r'\b')
+    name_pat = r'\s*\.\s*'.join(re.escape(part) for part in name.split('.'))
+    rx = re.compile(r'&\s*(?:\(\s*)*' + name_pat + r'\b')
     _CAST_INNER = re.compile(
         r'^\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum|\w+)\s+)*'
         r'(?:const|volatile|unsigned|signed|struct|union|enum|\w+)\s*(?:\*\s*)*$')
@@ -607,11 +654,13 @@ def _find_escaped_addr(masked, body, name):
 
 
 def _frame_cluster_notes(src_text, fn_name, root=ROOT):
-    """detect escaping &<loose *Stack_XX> locals that have adjacent loose *Stack_YY locals
-    immediately following them in stock frame order (classic B-1 / B-22 split).
+    """detect (1) escaping &<loose *Stack_XX> locals with adjacent loose *Stack_YY locals
+    immediately following them in stock frame order, and (2) existing `struct { ... } _cfg_XX`
+    blocks whose field address escapes and have adjacent loose *Stack_YY locals right after
+    the struct's end (truncated B-1/B-22 wraps).
     Returns a list of factual 1-line notes (empty when no cluster exists)."""
-    _, body, masked, fn_open, top_locs, _, nested_offs = _scan_frame_locals(src_text, root=root)
-    if fn_open < 0 or len(top_locs) < 2:
+    _, body, masked, fn_open, top_locs, _, nested_offs, struct_blocks = _scan_frame_locals(src_text, root=root)
+    if fn_open < 0 or not top_locs:
         return []
     ordered = sorted(top_locs, key=lambda x: -x['off'])
     escapes = {}
@@ -619,10 +668,9 @@ def _frame_cluster_notes(src_text, fn_name, root=ROOT):
         esc = _find_escaped_addr(masked, body, L['name'])
         if esc is not None:
             escapes[L['name']] = esc
-    if not escapes:
-        return []
     notes = []
     covered = set()
+    # 1. Loose &local followed by adjacent loose locals
     for idx, L0 in enumerate(ordered):
         if L0['name'] not in escapes or L0['name'] in covered or L0['size'] is None:
             continue
@@ -658,7 +706,57 @@ def _frame_cluster_notes(src_text, fn_name, root=ROOT):
                 tail_desc, 's' if n_after == 1 else '',
                 fn_name, L0['name'], cluster[-1]['name']))
         if len(notes) >= 3:
+            return notes
+    # 2. Existing `_cfg_XX` struct whose `&_cfg_XX.<field>` escapes and has trailing loose locals right after it
+    for sb in struct_blocks:
+        if len(notes) >= 3:
             break
+        sb_esc = None
+        # Prefer the escaping member closest to the struct tail (lowest hex suffix)
+        for m in reversed(sb['members']):
+            if m['off'] is None:
+                continue
+            expr = '%s.%s' % (sb['var'], m['name'])
+            esc = _find_escaped_addr(masked, body, expr)
+            if esc is not None:
+                sb_esc = (m['name'], expr, esc)
+                break
+        if sb_esc is None:
+            continue
+        cur_end = sb['end_off']
+        other_nested = nested_offs - {m['off'] for m in sb['members'] if m['off'] is not None}
+        trailing = []
+        for Lk in ordered:
+            if Lk['off'] > cur_end or Lk['size'] is None:
+                continue
+            if Lk['name'] in covered:
+                break
+            if Lk['name'] in escapes and not Lk['is_struct']:
+                break
+            if any(Lk['off'] < no <= cur_end for no in other_nested):
+                break
+            gap = cur_end - Lk['off']
+            if gap < 0 or gap > 4:
+                break
+            trailing.append(Lk)
+            cur_end = Lk['off'] - Lk['size']
+        if not trailing:
+            continue
+        for c in trailing:
+            covered.add(c['name'])
+        mname, expr, esc_desc = sb_esc
+        n_tr = len(trailing)
+        tail_desc = (trailing[0]['name'] if n_tr == 1
+                     else '%s..%s' % (trailing[0]['name'], trailing[-1]['name']))
+        last_existing = sb['members'][-1]['name']
+        notes.append(
+            'frame-local cluster: &%s is taken (%s) inside existing struct %s (ends at %s), and '
+            '%d loose local%s %s sit%s at the addresses right after it -- fcc lays out/dead-stores '
+            'loose locals independently, so code that reads past %s sees garbage. To extend %s '
+            'in stock layout: frame_struct("%s", "%s", "%s")' % (
+                expr, esc_desc, sb['var'], last_existing, n_tr, '' if n_tr == 1 else 's',
+                tail_desc, 's' if n_tr == 1 else '', last_existing, sb['var'],
+                fn_name, mname, trailing[-1]['name']))
     return notes
 
 
@@ -682,13 +780,99 @@ def _annotate_asmdiff_dead_stores(ad, fn_name):
 
 def _build_frame_struct(src_text, first_local, last_local, root=ROOT):
     """pack top-level Ghidra frame locals between first_local and last_local (inclusive) into ONE
-    contiguous C struct in ascending address order (highest hex suffix first).
+    contiguous C struct in ascending address order (highest hex suffix first), OR extend an
+    existing anonymous `struct { ... } _cfg_XX;` block by appending trailing loose locals after
+    its end (keeping all existing member declarations and byte offsets unchanged).
     Returns (new_text, report, None) or (None, None, error_msg)."""
-    hdr, body, masked, fn_open, top_locs, nested_names, _ = _scan_frame_locals(src_text, root=root)
+    hdr, body, masked, fn_open, top_locs, nested_names, _, struct_blocks = _scan_frame_locals(src_text, root=root)
     if fn_open < 0:
         return None, None, 'could not locate function body'
     by_name = {L['name']: L for L in top_locs}
     fl = (first_local or '').strip(); ll = (last_local or '').strip()
+    sb_by_member = {}
+    for sb in struct_blocks:
+        for mn in sb['member_names']:
+            sb_by_member[mn] = sb
+    # Extension mode: one endpoint is inside an existing struct block and the other is a trailing loose local
+    ext_sb = ext_loose = None
+    if fl in sb_by_member and ll in by_name:
+        ext_sb, ext_loose = sb_by_member[fl], by_name[ll]
+    elif ll in sb_by_member and fl in by_name:
+        ext_sb, ext_loose = sb_by_member[ll], by_name[fl]
+    if ext_sb is not None:
+        if ext_loose['off'] > ext_sb['end_off']:
+            return None, None, ('cannot extend %s upward to %s (0x%x sits before %s end 0x%x); '
+                                'only trailing loose locals after the struct can be appended'
+                                % (ext_sb['var'], ext_loose['name'], ext_loose['off'],
+                                   ext_sb['var'], ext_sb['end_off']))
+        group = sorted([L for L in top_locs if ext_loose['off'] <= L['off'] <= ext_sb['end_off']],
+                       key=lambda x: -x['off'])
+        if not group:
+            return None, None, 'no trailing loose locals found between %s and %s' % (ext_sb['var'], ext_loose['name'])
+        base_off = ext_sb['base_off']
+        cur_rel = ext_sb['cur_rel']
+        new_fields = []; summary_lines = []
+        for L in group:
+            if L['size'] is None:
+                return None, None, 'unknown size for %s %s%s' % (L['ty'], L['ptr'], L['name'])
+            rel = base_off - L['off']
+            if rel < cur_rel:
+                return None, None, 'overlap at +0x%x: %s overlaps %s ending at +0x%x (needs a union)' % (
+                    rel, L['name'], ext_sb['var'], cur_rel)
+            if rel > cur_rel:
+                gap = rel - cur_rel
+                pad_name = '_pad_%02x' % cur_rel
+                while pad_name in ext_sb['member_names']:
+                    pad_name += '_'
+                new_fields.append('    uint8_t %s[%d];  /* +0x%02x */' % (pad_name, gap, cur_rel))
+                summary_lines.append('  +0x%02x (%2d B): uint8_t %s[%d]  (gap padding)' % (cur_rel, gap, pad_name, gap))
+                cur_rel = rel
+            if rel % L['al'] != 0:
+                return None, None, 'misaligned member %s (%s, align %d) at +0x%x' % (L['name'], L['ty'], L['al'], rel)
+            arr_suf = '[%d]' % L['n'] if L['n'] else ''
+            ptr_sp = ' ' if not L['ptr'] else ' ' + L['ptr']
+            new_fields.append('    %s%s%s%s;  /* +0x%02x */' % (L['ty'], ptr_sp, L['name'], arr_suf, rel))
+            summary_lines.append('  +0x%02x (%2d B): %s%s%s%s' % (rel, L['size'], L['ty'], ptr_sp, L['name'], arr_suf))
+            cur_rel = rel + L['size']
+        svar = ext_sb['var']
+        # Insert new fields right before the closing `}` of ext_sb (preserving all existing fields verbatim)
+        # and remove the loose declarations of `group`.
+        close_idx = ext_sb['close']
+        line_start = body.rfind('\n', 0, close_idx) + 1
+        insert_pos = line_start if body[line_start:close_idx].strip() == '' else close_idx
+        placeholder = '@@FRAME_STRUCT_EXTEND@@\n'
+        ops = [(insert_pos, insert_pos, placeholder)]
+        for L in group:
+            ops.append((L['start'], L['end'], ''))
+        ops.sort(key=lambda x: (x[0], x[1]))
+        parts = []; pos = 0
+        for a, b_, rep in ops:
+            parts.append(body[pos:a])
+            parts.append(rep)
+            pos = b_
+        parts.append(body[pos:])
+        b2 = ''.join(parts)
+        m2 = _c_mask(b2)
+        names_set = {L['name'] for L in group}
+        rx_ref = re.compile(r'(?<!->)(?<![.\w])(%s)\b' % '|'.join(re.escape(nm) for nm in sorted(names_set, key=len, reverse=True)))
+        edits = []
+        for rm in rx_ref.finditer(m2):
+            nm = rm.group(1)
+            if b2[rm.start():rm.end()] == nm:
+                edits.append((rm.start(), rm.end(), '%s.%s' % (svar, nm)))
+        for a, b_, repl in reversed(edits):
+            b2 = b2[:a] + repl + b2[b_:]
+        append_block = '\n'.join(new_fields) + '\n'
+        b2 = b2.replace(placeholder, append_block, 1)
+        report = (
+            'extended existing struct %s (kept %d existing fields unchanged at +0x00..+0x%x; '
+            'appended %d locals %s..%s to 0x%x bytes, %d references rewritten):\n%s\n'
+            '--- appended fields ---\n%s'
+            % (svar, len(ext_sb['members']), ext_sb['cur_rel'], len(group),
+               group[0]['name'], group[-1]['name'], cur_rel, len(edits),
+               '\n'.join(summary_lines), append_block.rstrip())
+        )
+        return hdr + b2, report, None
     for want in (fl, ll):
         if want not in by_name:
             if want in nested_names:
@@ -972,6 +1156,100 @@ class Session:
                 out.append('%s C %s' % (mark, self._row('candidate', i, c[i])))
                 out.append('     DIFF: %s' % '; '.join(diffs))
         return first_i, '\n'.join(out)[:12000]
+
+    def _live_arg_divs(self, ctxs=None, cand_path=None, cand_map=None):
+        """batch-scan `ctxs` (or all shared t* task contexts) for their first live r4..r7 arg
+        divergence index against stock. Returns {ctx: first_idx_or_None}. Non-fatal if traces
+        or .arity are unavailable."""
+        masks = self._stock_arity_masks()
+        if not masks:
+            return {}
+        cp = cand_path or self.case.get('cand')
+        cm = cand_map if cand_map is not None else self.case.get('cand_map')
+        sp = self.case.get('stock')
+        if not (sp and cp and os.path.exists(sp) and os.path.exists(cp)):
+            return {}
+        saved_cand, saved_map = self.case.get('cand'), self.case.get('cand_map')
+        try:
+            self.case['cand'] = cp
+            self.case['cand_map'] = cm
+            S_all = self._seq('stock'); C_all = self._seq('candidate')
+            m_obj = maps_for(cm)
+            if ctxs is None:
+                ctxs = sorted(c for c in S_all if c.startswith('t') and c in C_all)
+            all_pages = set()
+            for d_ in (S_all, C_all):
+                for seq_ in d_.values():
+                    for e_ in seq_:
+                        for pg in e_[2][9]:
+                            if pg:
+                                all_pages.add(pg)
+            def is_ram(v):
+                return 0x80000000 <= v < 0x90000000 or 0x6a000000 <= v < 0x6a100000
+            def argkey(v, cand):
+                if any(pg - 0x4000 <= v < pg + 0x8000 for pg in all_pages):
+                    return 'stk'
+                if 0x10000000 <= v < 0x11000000:
+                    f_, _ = m_obj.fn(v, cand)
+                    return ('fn', f_) if f_ is not None else v
+                return v
+            out = {}
+            for ctx in ctxs:
+                s = S_all.get(ctx) or []; c = C_all.get(ctx) or []
+                n = min(len(s), len(c))
+                if not n:
+                    out[ctx] = None; continue
+                cands = []; req_s = []; req_c = []
+                for i in range(n):
+                    if s[i][0] != c[i][0]:
+                        break
+                    fn = s[i][0]
+                    if fn is None:
+                        continue
+                    mask = masks.get(fn, 0)
+                    if not mask:
+                        continue
+                    rs, rc = s[i][2], c[i][2]
+                    for j in range(4):
+                        if not (mask & (1 << j)):
+                            continue
+                        vs, vc = rs[5 + j], rc[5 + j]
+                        if vs == vc or argkey(vs, False) == argkey(vc, True):
+                            continue
+                        both = is_ram(vs) and is_ram(vc)
+                        cands.append((i, j, vs, vc, both))
+                        if both:
+                            req_s.append((s[i][3], vs)); req_c.append((c[i][3], vc))
+                        if not both or len(cands) >= 24:
+                            break
+                    if cands and (not cands[-1][4] or len(cands) >= 24):
+                        break
+                if not cands:
+                    out[ctx] = None; continue
+                same = {}
+                if req_s:
+                    try:
+                        import memreplay
+                        ss = memreplay.snapshots(sp, req_s)
+                        sc = memreplay.snapshots(cp, req_c)
+                        for (ps, vs), (pc, vc) in zip(req_s, req_c):
+                            same[(ps, pc, vs, vc)] = memreplay.same_object(
+                                ss[(ps, vs)], sc[(pc, vc)],
+                                lambda v: argkey(v, False), lambda v: argkey(v, True))
+                    except Exception:
+                        pass
+                first_i = None
+                for i, j, vs, vc, both in cands:
+                    if both and same.get((s[i][3], c[i][3], vs, vc)):
+                        continue
+                    first_i = i; break
+                out[ctx] = first_i
+            return out
+        except Exception:
+            return {}
+        finally:
+            self.case['cand'] = saved_cand
+            self.case['cand_map'] = saved_map
 
     def t_diff_detail(self, context, lines=20):
         bad = self._check_ctx(context)
@@ -2564,6 +2842,32 @@ class Session:
             if b:
                 out.append('%s (THE LEAD context): UNCHANGED -- still diverges at the same point:\n   %s'
                            % (lead, ' | '.join(x[len(lead) + 2:] for x in a)))
+        # For screen cases (where call-names+r4 often match while live r5..r7 args diverge),
+        # compare live-arg divergence indices against the original baseline so multi-bug progress
+        # is visible even if the first fix temporarily changes more pixels.
+        live_better = []; live_worse = []
+        if scr:
+            orig_cand = self.case.get('cand_orig') or self.case['cand']
+            orig_map = self.case.get('cand_map_orig') if 'cand_map_orig' in self.case else self.case.get('cand_map')
+            if 'orig_live_arg_div' not in self.case:
+                self.case['orig_live_arg_div'] = self._live_arg_divs(cand_path=orig_cand, cand_map=orig_map)
+            orig_live = self.case.get('orig_live_arg_div') or {}
+            after_live = self._live_arg_divs(ctxs=sorted(orig_live.keys()) if orig_live else None,
+                                             cand_path=ct, cand_map=tmap)
+            for ctx in sorted(set(orig_live) | set(after_live)):
+                if ctx in changed_ctxs:
+                    continue
+                bi, ai = orig_live.get(ctx), after_live.get(ctx)
+                if bi == ai:
+                    continue
+                if bi is not None and (ai is None or ai > bi):
+                    live_better.append((ctx, bi, ai))
+                    out.append('%s: live-arg divergence %s' % (
+                        ctx, ('RESOLVED (was #%d)' % bi) if ai is None else ('MOVED LATER (#%d -> #%d)' % (bi, ai))))
+                else:
+                    live_worse.append((ctx, bi, ai))
+                    out.append('%s: live-arg divergence %s' % (
+                        ctx, ('NEW (#%d, was identical)' % ai) if bi is None else ('MOVED EARLIER (#%d -> #%d)' % (bi, ai))))
         if worse:
             out.insert(1, 'VERDICT: WORSE -- %s now diverge EARLIER than before (or newly). The edit broke a path that '
                           'worked; the judge will reject it. Check it with check_compiled (did a branch/condition get '
@@ -2573,13 +2877,25 @@ class Session:
         if scr:
             import frames as FR
             sd = (self.case.get('stock')) + '.frames'
+            orig_frames = (self.case.get('cand_orig') or self.case['cand']) + '.frames'
             now = screen_sig(sd, ct + '.frames')
+            chg_txt = FR.compare_change(sd, orig_frames, ct + '.frames', now[0]) if (now is not None and now[0] == scr[0]) else None
             if now is None: sv = 'SCREEN FIXED: every screen now matches stock'
             elif now[0] > scr[0]: sv = 'SCREEN progress: screen %d now matches; the first differing screen is now %d' % (scr[0], now[0])
             elif now[0] < scr[0]: sv = 'SCREEN REGRESSION: screen %d now differs (before, the first difference was screen %d)' % (now[0], scr[0])
             elif now[1] < scr[1]: sv = 'SCREEN progress: screen %d still differs, in %d pixels (was %d)' % (now[0], now[1], scr[1])
+            elif not worse and not live_worse and live_better:
+                first_ctx = live_better[0][0]
+                mv_desc = ', '.join('%s #%d->%s' % (c_, bi_, ('match' if ai_ is None else '#%d' % ai_))
+                                    for c_, bi_, ai_ in live_better)
+                sv = ('PARTIAL PROGRESS (task live-arg divergence moved later: %s; a second screen bug remains): '
+                      'screen %d currently differs in %d pixels (was %d) -- keep this edit and look for the second '
+                      'bug (run diff_detail(%r) on this trace; judge still requires screen %d to improve before submitting).'
+                      % (mv_desc, now[0], now[1], scr[1], first_ctx, now[0]))
             elif now[1] == scr[1]: sv = 'SCREEN unchanged: screen %d differs in exactly the same %d pixels -- the edit did not touch what is drawn' % tuple(now)
             else: sv = 'SCREEN REGRESSION: screen %d differs in MORE pixels (%d, was %d)' % (now[0], now[1], scr[1])
+            if isinstance(chg_txt, str) and chg_txt:
+                out.insert(1, chg_txt)
             out.insert(1, sv)
             if now is not None:
                 out.append(FR.describe(sd, ct + '.frames')[1][:2500])

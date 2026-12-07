@@ -1361,6 +1361,142 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
             self.assertIn('DEAD-STORED WRITES (write16 orig=66 rec=0)', out)
             self.assertIn('frame_struct', out)
 
+    def test_read_source_detects_both_clusters_on_font_expand_alpha_and_quiet_on_fixed_mode_ctrl(self):
+        fa_path = os.path.join(dh.ROOT, 'cpu', 'src', '096_sr_debug_menu', 'font_expand_alpha.c')
+        mc_path = os.path.join(dh.ROOT, 'cpu', 'src', '116_mode_event_manager', 'mode_ctrl_process_event.c')
+        with open(fa_path, errors='replace') as fh:
+            fa_src = fh.read()
+        notes = dh._frame_cluster_notes(fa_src, 'font_expand_alpha', root=dh.ROOT)
+        self.assertEqual(len(notes), 2)
+        self.assertIn('frame_struct("font_expand_alpha", "uStack_bc", "uStack_8c")', notes[0])
+        self.assertIn('&_cfg_88.uStack_74', notes[1])
+        self.assertIn('12 loose locals uStack_28..uStack_10', notes[1])
+        self.assertIn('frame_struct("font_expand_alpha", "uStack_74", "uStack_10")', notes[1])
+        with open(mc_path, errors='replace') as fh:
+            mc_src = fh.read()
+        self.assertEqual(dh._frame_cluster_notes(mc_src, 'mode_ctrl_process_event', root=dh.ROOT), [])
+
+    def test_frame_struct_extends_existing_struct_preserving_existing_offsets(self):
+        fa_path = os.path.join(dh.ROOT, 'cpu', 'src', '096_sr_debug_menu', 'font_expand_alpha.c')
+        with open(fa_path, errors='replace') as fh:
+            fa_src = fh.read()
+        _, _, _, _, _, _, _, sbs0 = dh._scan_frame_locals(fa_src, root=dh.ROOT)
+        orig_cfg88 = [sb for sb in sbs0 if sb['var'] == '_cfg_88'][0]
+        orig_offsets = dict(orig_cfg88['member_offsets'])
+        # Extend upward must be refused
+        _, _, err_up = dh._build_frame_struct(fa_src, 'uStack_74', 'uStack_bc', root=dh.ROOT)
+        self.assertIsNotNone(err_up)
+        self.assertIn('cannot extend _cfg_88 upward', err_up)
+        # Step 1 + Step 2: wrap uStack_bc..uStack_8c and extend _cfg_88 with uStack_28..uStack_10
+        fa_1, _, err1 = dh._build_frame_struct(fa_src, 'uStack_bc', 'uStack_8c', root=dh.ROOT)
+        self.assertIsNone(err1)
+        fa_2, rep2, err2 = dh._build_frame_struct(fa_1, 'uStack_74', 'uStack_10', root=dh.ROOT)
+        self.assertIsNone(err2)
+        self.assertIn('extended existing struct _cfg_88', rep2)
+        self.assertIn('_cfg_88.uStack_1c = 0x1059a094', fa_2)
+        self.assertIn('&uStack_c', fa_2)
+        _, _, _, _, _, _, _, sbs1 = dh._scan_frame_locals(fa_2, root=dh.ROOT)
+        new_cfg88 = [sb for sb in sbs1 if sb['var'] == '_cfg_88'][0]
+        for k, v in orig_offsets.items():
+            self.assertEqual(new_cfg88['member_offsets'][k], v, 'existing field %s moved' % k)
+        self.assertEqual(new_cfg88['member_offsets']['uStack_28'], 0x60)
+        self.assertEqual(new_cfg88['member_offsets']['uStack_1c'], 0x6c)
+        self.assertEqual(new_cfg88['member_offsets']['uStack_10'], 0x78)
+        self.assertEqual(dh._frame_cluster_notes(fa_2, 'font_expand_alpha', root=dh.ROOT), [])
+
+    def test_frames_compare_change_reports_pixel_delta_and_new_glyph_contrast(self):
+        import frames as FR
+        def write_ppm(d, n, pixels):
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, 'frame_%04d.ppm' % n), 'wb') as fh:
+                fh.write(('P6 %d %d 255\n' % (FR.W, FR.H)).encode() + bytes(pixels))
+        with tempfile.TemporaryDirectory() as tmp:
+            sd = os.path.join(tmp, 'stock'); bd = os.path.join(tmp, 'before'); ad = os.path.join(tmp, 'after')
+            base = bytearray([100, 100, 100] * (FR.W * FR.H))
+            ps = bytearray(base); pb = bytearray(base); pa = bytearray(base)
+            # Area x=40..80, y=20..40: stock has bright glyph stripes (240) on 100 bg;
+            # before is flat darkened (50); after has glyph stripes drawn at half brightness (120 on 50 bg).
+            for y in range(20, 41):
+                for x in range(40, 81):
+                    o = (y * FR.W + x) * 3
+                    is_fg = ((x + y) % 3 == 0)
+                    if is_fg:
+                        ps[o:o + 3] = bytes([240, 240, 240])
+                        pa[o:o + 3] = bytes([120, 120, 120])
+                    else:
+                        pa[o:o + 3] = bytes([50, 50, 50])
+                    pb[o:o + 3] = bytes([50, 50, 50])
+            write_ppm(sd, 4, ps); write_ppm(bd, 4, pb); write_ppm(ad, 4, pa)
+            txt = FR.compare_change(sd, bd, ad, 4)
+            self.assertIsNotNone(txt)
+            self.assertIn('SCREEN CHANGE on screen 4', txt)
+            self.assertIn('moved closer to stock RGB', txt)
+            self.assertIn('detail/glyphs now drawn where before was flatter', txt)
+            self.assertIn('remaining differences are in alpha/colour/brightness', txt)
+
+    def test_try_fix_multi_bug_screen_reports_live_arg_progress_and_keeps_submit_strict(self):
+        import frames as FR
+        with tempfile.TemporaryDirectory() as work:
+            case = {
+                'stock': os.path.join(work, 'stock.etr'),
+                'cand': os.path.join(work, 'cand.etr'),
+                'cand_map': os.path.join(work, 'cand.etr.map'),
+                'diff': 't14: stock 13649 calls, cand 13649 calls, identical\n',
+                'script': 'step',
+                'contexts': [],
+                'screen_sig': (4, 19126),
+            }
+            s = dh.Session(case)
+            s.touched.add('cpu/src/096_sr_debug_menu/font_expand_plane.c')
+            s._edit_sig = lambda: 'sig1'
+            s._has_net_diff = lambda: True
+            live_calls = [{'t14': 7912}, {'t14': 8240}]
+            s._live_arg_divs = lambda ctxs=None, cand_path=None, cand_map=None: live_calls.pop(0)
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'run_scenario', return_value={'out': ''}), \
+                 mock.patch.object(dh, 'snapshot_map', return_value=os.path.join(work, 'try.map')), \
+                 mock.patch.object(dh, 'sh', return_value=(0, case['diff'])), \
+                 mock.patch.object(dh, 'screen_sig', return_value=(4, 21658)), \
+                 mock.patch.object(FR, 'compare_change', return_value='SCREEN CHANGE on screen 4: detail/glyphs now drawn'), \
+                 mock.patch.object(FR, 'describe', return_value=(4, 'SCREEN 4 differs')):
+                out = s.t_try_fix()
+            self.assertIn('PARTIAL PROGRESS (task live-arg divergence moved later: t14 #7912->#8240', out)
+            self.assertIn("keep this edit and look for the second bug (run diff_detail('t14') on this trace", out)
+            self.assertIn('SCREEN CHANGE on screen 4: detail/glyphs now drawn', out)
+            self.assertIn('t14: live-arg divergence MOVED LATER (#7912 -> #8240)', out)
+            self.assertNotIn('SCREEN REGRESSION', out)
+            self.assertNotIn('pixel count is unreliable', out)
+            # Submit gate remains strict (judge still requires screen improvement)
+            self.assertEqual(s.last_try_info['verdict'], 'worse')
+            self.assertIsNotNone(s._try_fix_blocks_submit())
+
+    def test_try_fix_screen_without_live_arg_progress_still_flags_regression(self):
+        import frames as FR
+        with tempfile.TemporaryDirectory() as work:
+            case = {
+                'stock': os.path.join(work, 'stock.etr'),
+                'cand': os.path.join(work, 'cand.etr'),
+                'diff': 't14: stock 13649 calls, cand 13649 calls, identical\n',
+                'script': 'step',
+                'contexts': [],
+                'screen_sig': (4, 19126),
+            }
+            s = dh.Session(case)
+            s.touched.add('cpu/src/g0/foo.c')
+            s._edit_sig = lambda: 'sig2'
+            s._live_arg_divs = lambda ctxs=None, cand_path=None, cand_map=None: {'t14': 7912}
+            with mock.patch.object(dh, 'WORK', work), \
+                 mock.patch.object(dh, 'build', return_value=(True, [], '')), \
+                 mock.patch.object(dh, 'run_scenario', return_value={'out': ''}), \
+                 mock.patch.object(dh, 'snapshot_map', return_value=os.path.join(work, 'try.map')), \
+                 mock.patch.object(dh, 'sh', return_value=(0, case['diff'])), \
+                 mock.patch.object(dh, 'screen_sig', return_value=(4, 21658)), \
+                 mock.patch.object(FR, 'compare_change', return_value=None), \
+                 mock.patch.object(FR, 'describe', return_value=(4, 'SCREEN 4 differs')):
+                out = s.t_try_fix()
+            self.assertIn('SCREEN REGRESSION: screen 4 differs in MORE pixels (21658, was 19126)', out)
+
 
 if __name__ == '__main__':
     unittest.main()

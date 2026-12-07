@@ -42,7 +42,8 @@ def rgb(d, n):
     """the frame's pixels as a flat bytes object (R, G, B per pixel), or None"""
     p = os.path.join(d, 'frame_%04d.ppm' % n)
     if not os.path.exists(p): return None
-    data = open(p, 'rb').read()
+    with open(p, 'rb') as fh:
+        data = fh.read()
     m = re.match(rb'P6\s+(\d+)\s+(\d+)\s+255\s', data)
     return data[m.end():] if m else None
 
@@ -173,6 +174,71 @@ def describe(sd, cd, stock=None, cand=None):
         out.append('  who_drew(%d, %d, %d) names the code that last wrote them in each build.' % (j, px[0], px[1]))
     if len(regs) > 3: out.append('\n(%d smaller areas not shown)' % (len(regs) - 3))
     return j, '\n'.join(out)
+
+
+def compare_change(sd, cd_before, cd_after, screen_n):
+    """factual before-vs-after pixel & luminance delta on screen_n compared against stock.
+    Returns a concise multi-line string, or None if any frame is unavailable."""
+    ps = rgb(sd, screen_n)
+    pb = rgb(cd_before, screen_n)
+    pa = rgb(cd_after, screen_n)
+    if ps is None or pb is None or pa is None or not (len(ps) == len(pb) == len(pa) == W * H * 3):
+        return None
+    changed = fixed = newly_diff = closer = farther = 0
+    for o in range(0, len(ps), 3):
+        b0, b1, b2 = pb[o], pb[o + 1], pb[o + 2]
+        a0, a1, a2 = pa[o], pa[o + 1], pa[o + 2]
+        if a0 == b0 and a1 == b1 and a2 == b2:
+            continue
+        changed += 1
+        s0, s1, s2 = ps[o], ps[o + 1], ps[o + 2]
+        b_eq = (b0 == s0 and b1 == s1 and b2 == s2)
+        a_eq = (a0 == s0 and a1 == s1 and a2 == s2)
+        if not b_eq and a_eq:
+            fixed += 1
+        elif b_eq and not a_eq:
+            newly_diff += 1
+        else:
+            db = abs(b0 - s0) + abs(b1 - s1) + abs(b2 - s2)
+            da = abs(a0 - s0) + abs(a1 - s1) + abs(a2 - s2)
+            if da < db:
+                closer += 1
+            elif da > db:
+                farther += 1
+    if changed == 0:
+        return 'SCREEN CHANGE on screen %d (before -> after this edit): 0 pixels changed on screen.' % screen_n
+    lines = [
+        'SCREEN CHANGE on screen %d (before -> after this edit): %d pixels changed '
+        '(%d now match stock, %d newly differ, %d moved closer to stock RGB, %d moved farther).'
+        % (screen_n, changed, fixed, newly_diff, closer, farther)
+    ]
+    regs, _ = regions(ps, pa)
+    for k, ((x0, y0, x1, y1), _, _) in enumerate(regs[:3]):
+        min_b = min_a = min_s = 255
+        max_b = max_a = max_s = 0
+        area_changed = 0
+        for y in range(y0, y1 + 1):
+            row = y * W * 3
+            for x in range(x0, x1 + 1):
+                o = row + x * 3
+                if pa[o:o + 3] != pb[o:o + 3]:
+                    area_changed += 1
+                lb = (299 * pb[o] + 587 * pb[o + 1] + 114 * pb[o + 2]) // 1000
+                la = (299 * pa[o] + 587 * pa[o + 1] + 114 * pa[o + 2]) // 1000
+                ls = (299 * ps[o] + 587 * ps[o + 1] + 114 * ps[o + 2]) // 1000
+                if lb < min_b: min_b = lb
+                if lb > max_b: max_b = lb
+                if la < min_a: min_a = la
+                if la > max_a: max_a = la
+                if ls < min_s: min_s = ls
+                if ls > max_s: max_s = ls
+        rng_b, rng_a, rng_s = max_b - min_b, max_a - min_a, max_s - min_s
+        if area_changed and rng_s >= 30 and rng_a > rng_b + 15:
+            lines.append(
+                '  AREA %d (x %d..%d, y %d..%d): detail/glyphs now drawn where before was flatter '
+                '(luma range %d -> %d, stock %d; %d pixels changed); remaining differences are in alpha/colour/brightness.'
+                % (k + 1, x0, x1, y0, y1, rng_b, rng_a, rng_s, area_changed))
+    return '\n'.join(lines)
 
 
 if __name__ == '__main__':
