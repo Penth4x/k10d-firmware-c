@@ -1209,5 +1209,158 @@ class TestJudgeScreenTaskRegression(unittest.TestCase):
             self.assertEqual(state['case']['cand'], cand_case)
 
 
+class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
+    def test_read_source_appends_frame_local_cluster_note_and_clears_after_wrap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src_dir = os.path.join(tmp, 'cpu', 'src', 'g0')
+            os.makedirs(src_dir)
+            p = os.path.join(src_dir, 'font_expand_plane.c')
+            sample = (
+                '/* @k10d font_expand_plane @ 0x1040bada\n * @end */\n'
+                'void font_expand_plane(int param_1) {\n'
+                '  uint16_t auStack_a8[16];\n'
+                '  uint32_t uStack_88;\n'
+                '  void *pvStack_84;\n'
+                '  uint16_t uStack_80;\n'
+                '  uint16_t uStack_7e;\n'
+                '  struct {\n'
+                '    int iStack_20;\n'
+                '    uint32_t *puStack_1c;\n'
+                '  } _cfg_20;\n'
+                '  uStack_88 = 0xe;\n'
+                '  pvStack_84 = (void *)0;\n'
+                '  uStack_80 = 1;\n'
+                '  uStack_7e = 2;\n'
+                '  _cfg_20.iStack_20 = param_1;\n'
+                '  _cfg_20.puStack_1c = &uStack_88;\n'
+                '  send(&_cfg_20.iStack_20, &auStack_a8[0]);\n'
+                '}\n'
+            )
+            with open(p, 'w') as fh:
+                fh.write(sample)
+            s = dh.Session({'stock': 's.etr', 'cand': 'c.etr'})
+            with mock.patch.object(dh, 'ROOT', tmp), \
+                 mock.patch.object(dh, 'src_path', return_value=p):
+                out_fn = s.t_read_source('font_expand_plane')
+                out_rel = s.t_read_source('cpu/src/g0/font_expand_plane.c')
+            for out in (out_fn, out_rel):
+                self.assertIn('frame-local cluster: &uStack_88 is taken (passed via _cfg_20.puStack_1c)', out)
+                self.assertIn('3 loose locals pvStack_84..uStack_7e sit at the addresses right after it', out)
+                self.assertIn('frame_struct("font_expand_plane", "uStack_88", "uStack_7e")', out)
+                self.assertNotIn('frame-local cluster: &auStack_a8', out)
+            # After wrapping with _build_frame_struct, the note disappears
+            wrapped, _, err = dh._build_frame_struct(sample, 'uStack_88', 'uStack_7e', root=tmp)
+            self.assertIsNone(err)
+            self.assertEqual(dh._frame_cluster_notes(wrapped, 'font_expand_plane', root=tmp), [])
+
+    def test_read_source_frame_cluster_note_quiet_on_negatives(self):
+        # 1. Addressed loose local with no adjacent loose locals
+        no_adj = (
+            'void f1(void) {\n'
+            '  uint32_t uStack_10;\n'
+            '  foo(&uStack_10);\n'
+            '}\n'
+        )
+        self.assertEqual(dh._frame_cluster_notes(no_adj, 'f1'), [])
+        # 2. Addressed loose local with a large gap to the next loose local
+        big_gap = (
+            'void f2(void) {\n'
+            '  uint32_t uStack_40;\n'
+            '  uint32_t uStack_10;\n'
+            '  foo(&uStack_40);\n'
+            '  uStack_10 = 1;\n'
+            '}\n'
+        )
+        self.assertEqual(dh._frame_cluster_notes(big_gap, 'f2'), [])
+        # 3. Addressed loose local followed only by an existing wrapped struct
+        only_wrapped = (
+            'void f3(void) {\n'
+            '  uint32_t uStack_24;\n'
+            '  struct {\n'
+            '    uint32_t uStack_20;\n'
+            '    uint32_t uStack_1c;\n'
+            '  } _cfg_20;\n'
+            '  foo(&uStack_24);\n'
+            '  _cfg_20.uStack_20 = 1;\n'
+            '}\n'
+        )
+        self.assertEqual(dh._frame_cluster_notes(only_wrapped, 'f3'), [])
+        # 4. Bitwise AND, *(&x), and sizeof(&x) do not count as escaping addresses
+        non_escape = (
+            'void f4(uint32_t a) {\n'
+            '  uint32_t uStack_18;\n'
+            '  uint32_t uStack_14;\n'
+            '  uStack_14 = a & uStack_18;\n'
+            '  uStack_14 += *(&uStack_18) + (uint32_t)sizeof(&uStack_18);\n'
+            '}\n'
+        )
+        self.assertEqual(dh._frame_cluster_notes(non_escape, 'f4'), [])
+
+    def test_read_source_frame_cluster_note_handles_embedded_struct_subobject(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inc = os.path.join(tmp, 'cpu', 'include')
+            os.makedirs(inc)
+            with open(os.path.join(inc, 'structs.h'), 'w') as fh:
+                fh.write('typedef struct cls_sub { uint32_t w[5]; } cls_sub;\n')
+            src = (
+                'void mode_ev(int p) {\n'
+                '  cls_sub cStack_3c;\n'
+                '  cls_sub cStack_28;\n'
+                '  uint32_t uStack_14;\n'
+                '  char cStack_10;\n'
+                '  void *pvStack_c;\n'
+                '  cls_sub_new(&cStack_3c);\n'
+                '  cls_sub_new(&cStack_28);\n'
+                '  uStack_14 = 0;\n'
+                '  cStack_10 = 0;\n'
+                '  pvStack_c = (void *)0;\n'
+                '  clone_rec(p, &cStack_3c);\n'
+                '}\n'
+            )
+            notes = dh._frame_cluster_notes(src, 'mode_ev', root=tmp)
+            self.assertEqual(len(notes), 1)
+            self.assertIn('&cStack_3c is taken (passed to cls_sub_new)', notes[0])
+            self.assertIn('4 loose locals cStack_28..pvStack_c', notes[0])
+            self.assertIn('frame_struct("mode_ev", "cStack_3c", "pvStack_c")', notes[0])
+
+    def test_asmdiff_dead_stores_hint_triggers_on_orig_ge_4_rec_0(self):
+        ad_hit = (
+            '!! font_expand_plane @ 0x1040bada FIDELITY FLAGS:\n'
+            '     [width] write16 orig=66 rec=0\n'
+            '     [width] write8 orig=12 rec=0\n'
+        )
+        out = dh._annotate_asmdiff_dead_stores(ad_hit, 'font_expand_plane')
+        self.assertIn('DEAD-STORED WRITES (write16 orig=66 rec=0, write8 orig=12 rec=0)', out)
+        self.assertIn('dead-store elimination of unaddressed loose *Stack_* locals', out)
+        self.assertIn('read_source("font_expand_plane")', out)
+        self.assertIn('frame_struct', out)
+        # Negative cases stay quiet: orig < 4, rec > 0, or read* flags
+        for quiet in (
+            '     [width] write16 orig=3 rec=0\n',
+            '     [width] write16 orig=66 rec=1\n',
+            '     [width] read16 orig=20 rec=0\n',
+        ):
+            self.assertEqual(dh._annotate_asmdiff_dead_stores(quiet, 'foo'), quiet)
+
+    def test_check_compiled_surfaces_asmdiff_dead_stores_hint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            asm_path = os.path.join(tmp, 'compile_check.asm')
+            with open(asm_path, 'w') as fh:
+                fh.write('_font_expand_plane:\n  RET\n.END\n')
+            s = dh.Session({'stock': 's.etr', 'cand': 'c.etr'})
+            s.t_compile = lambda fn: 'compiles.'
+            s._stock_extent = lambda fn: [(0x1040bada, 0x1040bae0)]
+            s._disasm = lambda side, a, b: []
+            fake_ad = (
+                '!! font_expand_plane @ 0x1040bada FIDELITY FLAGS:\n'
+                '     [width] write16 orig=66 rec=0\n'
+            )
+            with mock.patch.object(dh, 'WORK', tmp), \
+                 mock.patch('subprocess.run', return_value=mock.MagicMock(stdout=fake_ad, stderr='')):
+                out = s.t_check_compiled('font_expand_plane')
+            self.assertIn('DEAD-STORED WRITES (write16 orig=66 rec=0)', out)
+            self.assertIn('frame_struct', out)
+
+
 if __name__ == '__main__':
     unittest.main()

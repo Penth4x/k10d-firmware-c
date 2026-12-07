@@ -417,7 +417,8 @@ def _struct_layout_table(root):
     key = (sp, os.path.getmtime(sp))
     if key in _STRUCT_LAYOUT_CACHE:
         return _STRUCT_LAYOUT_CACHE[key]
-    txt = open(sp, errors='replace').read()
+    with open(sp, errors='replace') as fh:
+        txt = fh.read()
     raw = {}
     for m in re.finditer(r'typedef\s+struct\s+(\w+)\s*\{(.*?)\}\s*\1\s*;', txt, re.S):
         fields = []
@@ -475,17 +476,16 @@ def _type_size_align(ty, ptr, structs):
     return None, None
 
 
-def _build_frame_struct(src_text, first_local, last_local, root=ROOT):
-    """pack top-level Ghidra frame locals between first_local and last_local (inclusive) into ONE
-    contiguous C struct in ascending address order (highest hex suffix first).
-    Returns (new_text, report, None) or (None, None, error_msg)."""
+def _scan_frame_locals(src_text, root=ROOT):
+    """parse top-level Ghidra frame locals (*Stack_XX / local_XX) and nested struct offsets.
+    Returns (hdr, body, masked, fn_open, top_locs, nested_names, nested_offs)."""
     k = src_text.find('@end */')
     hdr_end = k + len('@end */') if k >= 0 else 0
     hdr, body = src_text[:hdr_end], src_text[hdr_end:]
     masked = _c_mask(body)
     fn_open = masked.find('{')
     if fn_open < 0:
-        return None, None, 'could not locate function body'
+        return hdr, body, masked, -1, [], set(), set()
     # Identify intervals where brace depth > 1 (nested structs, inner blocks) so we only touch top-level locals.
     nested = []
     depth = 0; start_nest = None
@@ -502,11 +502,13 @@ def _build_frame_struct(src_text, first_local, last_local, root=ROOT):
     structs = _struct_layout_table(root)
     top_locs = []
     nested_names = set()
+    nested_offs = set()
     for m in _FRAME_DECL_RE.finditer(body):
         if m.start() <= fn_open:
             continue
         if any(a <= m.start() < b for a, b in nested):
             nested_names.add(m.group(3))
+            nested_offs.add(int(m.group(4), 16))
             continue
         ty, ptr, name, off_s, arr_s = m.group(1), m.group(2) or '', m.group(3), m.group(4), m.group(6)
         n = int(arr_s, 0) if arr_s else None
@@ -514,8 +516,177 @@ def _build_frame_struct(src_text, first_local, last_local, root=ROOT):
         top_locs.append({
             'ty': ty, 'ptr': ptr, 'name': name, 'off': int(off_s, 16),
             'n': n, 'es': es, 'al': al, 'size': None if es is None else es * (n or 1),
+            'is_struct': (not ptr) and (ty.strip() in structs),
             'start': m.start(), 'end': m.end(),
         })
+    return hdr, body, masked, fn_open, top_locs, nested_names, nested_offs
+
+
+def _find_escaped_addr(masked, body, name):
+    """if unary `&name` escapes (passed to a call, stored/assigned, returned, or cast/offset),
+    return a short factual description of the first escape site; else None."""
+    rx = re.compile(r'&\s*(?:\(\s*)*' + re.escape(name) + r'\b')
+    _CAST_INNER = re.compile(
+        r'^\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum|\w+)\s+)*'
+        r'(?:const|volatile|unsigned|signed|struct|union|enum|\w+)\s*(?:\*\s*)*$')
+    _KW = {'if', 'while', 'for', 'switch', 'sizeof', 'return'}
+    for m in rx.finditer(masked):
+        after = masked[m.end():]
+        # Skip array element addressing like &auStack_a8[0] (standard array decay, not a scalar struct base)
+        if re.match(r'\s*\[', after):
+            continue
+        # Distinguish unary & from binary bitwise & and logical &&
+        p = m.start() - 1
+        while p >= 0 and masked[p].isspace():
+            p -= 1
+        is_cast = False
+        if p >= 0:
+            ch = masked[p]
+            if ch == '&' or ch.isalnum() or ch in ('_', ']'):
+                continue
+            if ch == ')':
+                # Only unary & if the (...) immediately before & is a C type cast
+                d = 1; lp = p - 1
+                while lp >= 0 and d:
+                    if masked[lp] == ')': d += 1
+                    elif masked[lp] == '(': d -= 1
+                    lp -= 1
+                if d != 0:
+                    continue
+                lp += 1
+                inner = masked[lp + 1:p]
+                if not _CAST_INNER.match(inner):
+                    continue
+                q = lp - 1
+                while q >= 0 and masked[q].isspace():
+                    q -= 1
+                if q >= 0 and (masked[q].isalnum() or masked[q] in ('_', ')', ']')):
+                    # Preceded by identifier: only allow keyword like `return (void *)&x`
+                    tok = re.search(r'(\w+)$', masked[:q + 1])
+                    if not (tok and tok.group(1) == 'return'):
+                        continue
+                is_cast = True
+        # Ignore direct dereference *(&x) or sizeof(&x)
+        if not is_cast and p >= 0 and masked[p] == '*':
+            continue
+        stmt_start = max(masked.rfind(';', 0, m.start()),
+                         masked.rfind('{', 0, m.start()),
+                         masked.rfind('}', 0, m.start())) + 1
+        if re.search(r'\bsizeof\s*\(\s*$', masked[stmt_start:m.start()]):
+            continue
+        # 1. Stored / assigned: lhs = (optional casts) &name
+        pre_m = masked[stmt_start:m.start()]
+        pre_b = body[stmt_start:m.start()]
+        am = re.search(r'([^=!<>;]+?)(?<![=!<>])=\s*(?:\([^;]*?\)\s*)*$', pre_m)
+        if am:
+            lhs = pre_b[am.start(1):am.end(1)].strip()
+            if lhs:
+                verb = 'passed via' if ('.' in lhs or '->' in lhs) else 'stored in'
+                return '%s %s' % (verb, lhs)
+        # 2. Passed as an argument to a call: callee(..., &name
+        d = 0; j = m.start() - 1
+        while j >= stmt_start:
+            c = masked[j]
+            if c == ')':
+                d += 1
+            elif c == '(':
+                if d == 0:
+                    cm = re.search(r'(\w+)\s*$', masked[stmt_start:j])
+                    if cm and cm.group(1) not in _KW:
+                        return 'passed to %s' % cm.group(1)
+                    break
+                d -= 1
+            j -= 1
+        # 3. Returned: return ... &name
+        if re.match(r'\s*return\b', pre_m):
+            return 'returned'
+        # 4. Cast or pointer arithmetic: (int)&name + ... / (&name + ...)
+        if is_cast or re.match(r'\s*[\+\-]', after):
+            return 'cast/offset'
+    return None
+
+
+def _frame_cluster_notes(src_text, fn_name, root=ROOT):
+    """detect escaping &<loose *Stack_XX> locals that have adjacent loose *Stack_YY locals
+    immediately following them in stock frame order (classic B-1 / B-22 split).
+    Returns a list of factual 1-line notes (empty when no cluster exists)."""
+    _, body, masked, fn_open, top_locs, _, nested_offs = _scan_frame_locals(src_text, root=root)
+    if fn_open < 0 or len(top_locs) < 2:
+        return []
+    ordered = sorted(top_locs, key=lambda x: -x['off'])
+    escapes = {}
+    for L in ordered:
+        esc = _find_escaped_addr(masked, body, L['name'])
+        if esc is not None:
+            escapes[L['name']] = esc
+    if not escapes:
+        return []
+    notes = []
+    covered = set()
+    for idx, L0 in enumerate(ordered):
+        if L0['name'] not in escapes or L0['name'] in covered or L0['size'] is None:
+            continue
+        cur_end = L0['off'] - L0['size']
+        cluster = [L0]
+        for Lk in ordered[idx + 1:]:
+            if Lk['size'] is None:
+                break
+            # Stop before an independently address-taken non-struct local (separate frame object)
+            if Lk['name'] in escapes and not Lk['is_struct']:
+                break
+            # Stop if an already-wrapped struct member sits between cur_end and Lk['off']
+            if any(Lk['off'] < no <= cur_end for no in nested_offs):
+                break
+            gap = cur_end - Lk['off']
+            if gap < 0 or gap > 4:
+                break
+            cluster.append(Lk)
+            cur_end = Lk['off'] - Lk['size']
+        if len(cluster) < 2:
+            continue
+        for c in cluster:
+            covered.add(c['name'])
+        n_after = len(cluster) - 1
+        tail_desc = (cluster[1]['name'] if n_after == 1
+                     else '%s..%s' % (cluster[1]['name'], cluster[-1]['name']))
+        notes.append(
+            'frame-local cluster: &%s is taken (%s) and %d loose local%s %s sit%s at the addresses '
+            'right after it -- fcc lays out/dead-stores loose locals independently, so code that '
+            'reads them through that pointer sees garbage. To lay them out as stock does: '
+            'frame_struct("%s", "%s", "%s")' % (
+                L0['name'], escapes[L0['name']], n_after, '' if n_after == 1 else 's',
+                tail_desc, 's' if n_after == 1 else '',
+                fn_name, L0['name'], cluster[-1]['name']))
+        if len(notes) >= 3:
+            break
+    return notes
+
+
+def _annotate_asmdiff_dead_stores(ad, fn_name):
+    """if asmdiff reports orig>=4 and rec==0 for write8/write16/write32, prepend a concise
+    hint naming dead-store elimination of unaddressed loose locals and frame_struct."""
+    hits = []
+    for label, o_s, r_s in re.findall(r'\b(write(?:8|16|32))\s+orig=(\d+)\s+rec=(\d+)', ad):
+        o, r = int(o_s), int(r_s)
+        if o >= 4 and r == 0:
+            hits.append('%s orig=%d rec=0' % (label, o))
+    if not hits:
+        return ad
+    return (
+        'DEAD-STORED WRITES (%s): stock emits these writes but fcc emitted 0 -- the usual cause '
+        'is dead-store elimination of unaddressed loose *Stack_* locals (fcc drops stores to '
+        'locals whose address is not taken, even when a neighbor\'s &local is passed out). '
+        'Check the frame-local cluster note from read_source("%s") and pack those locals with '
+        'frame_struct.\n\n%s' % (', '.join(hits), fn_name, ad))
+
+
+def _build_frame_struct(src_text, first_local, last_local, root=ROOT):
+    """pack top-level Ghidra frame locals between first_local and last_local (inclusive) into ONE
+    contiguous C struct in ascending address order (highest hex suffix first).
+    Returns (new_text, report, None) or (None, None, error_msg)."""
+    hdr, body, masked, fn_open, top_locs, nested_names, _ = _scan_frame_locals(src_text, root=root)
+    if fn_open < 0:
+        return None, None, 'could not locate function body'
     by_name = {L['name']: L for L in top_locs}
     fl = (first_local or '').strip(); ll = (last_local or '').strip()
     for want in (fl, ll):
@@ -1948,12 +2119,23 @@ class Session:
                     else:
                         hdr = rel
                     with open(g, errors='replace') as fh:
-                        return '%s\n%s' % (hdr, fh.read()[:16000])
+                        txt = fh.read()
+                    out = txt[:16000]
+                    if rel.startswith('cpu/src/') and rel.endswith('.c'):
+                        notes = _frame_cluster_notes(txt, _fn_stem(os.path.basename(g)), root=ROOT)
+                        if notes:
+                            out = out.rstrip('\n') + '\n\n' + '\n'.join(notes) + '\n'
+                    return '%s\n%s' % (hdr, out)
         p = src_path(function)
         if p:
             rel = os.path.relpath(p, ROOT)
             with open(p, errors='replace') as fh:
-                return '(C source, editable: %s)\n%s' % (rel, fh.read()[:16000])
+                txt = fh.read()
+            out = txt[:16000]
+            notes = _frame_cluster_notes(txt, _fn_stem(os.path.basename(p)), root=ROOT)
+            if notes:
+                out = out.rstrip('\n') + '\n\n' + '\n'.join(notes) + '\n'
+            return '(C source, editable: %s)\n%s' % (rel, out)
         # not C: hand-written / harvested / generated assembly in cpu/gen (syscall trap stubs, kernel, crt0)
         name = _fn_stem(function).lstrip('_')
         g = os.path.join(ROOT, 'cpu', 'gen', name + '.asm')
@@ -2256,6 +2438,7 @@ class Session:
                   'that yours lacks is a behaviour change. Restore stock\'s conditions before try_fix.\n'
                   'stock conditional branches, in order:\n%s\nyour compiled conditional branches, in order:\n%s\n\n%s'
                   % (bm.group(1), bm.group(2), '\n'.join(sb), '\n'.join(hexify(x) for x in cb), ad))
+        ad = _annotate_asmdiff_dead_stores(ad, fn)
         return ('compiles.\n' + '\n'.join(rows)[:2500] +
                 '\n\nINSTRUCTION-LEVEL (asmdiff: your compiled object vs stock; registers abstracted, fcc spills '
                 'stripped; flags = width / arity / control-flow divergences):\n' + ad[:4500])
