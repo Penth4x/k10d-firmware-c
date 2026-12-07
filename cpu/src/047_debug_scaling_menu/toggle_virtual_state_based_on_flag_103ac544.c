@@ -21,25 +21,31 @@ void toggle_virtual_state_based_on_flag_103ac544(void *param_1)
 {
   bool bVar1;
   int iVar2;
+  uint uVar3;
   
   iVar2 = menu_item_register((int)param_1 + 8,0x2090007);
+  uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   iVar2 = query_object_via_temp_buffer_104f1a6c(*(uint32_t *)((int)param_1 + 0x28));
   if (iVar2 == 0) {
     bVar1 = true;
   }
   else if (iVar2 == 1) {
+    uVar3 = 0x209002f;
     bVar1 = false;
   }
   else {
-    if (iVar2 == 2) goto LAB_103ac5aa;
+    if (iVar2 == 2) {
+      uVar3 = 0x2090030;
+      goto LAB_103ac5aa;
+    }
     bVar1 = true;
   }
   if (bVar1) {
     return;
   }
 LAB_103ac5aa:
-  iVar2 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  iVar2 = menu_item_register((int)param_1 + 8,uVar3);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

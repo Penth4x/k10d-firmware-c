@@ -23,54 +23,73 @@ void dispatch_mode_state_update_103ac6a8(void *param_1)
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  int iVar4;
-  bool bVar5;
+  uint uVar4;
+  int iVar5;
+  bool bVar6;
   
-  iVar4 = (int)param_1 + 8;
-  iVar1 = menu_item_register(iVar4,0x209000a);
+  iVar5 = (int)param_1 + 8;
+  iVar1 = menu_item_register(iVar5,0x209000a);
+  uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-  iVar1 = 0;
+  uVar4 = 0;
   switch(*(uint8_t *)((int)param_1 + 0x48)) {
   case 6:
-    bVar5 = false;
+    uVar4 = 0x209005c;
+    uVar3 = 0x2090066;
+    bVar6 = false;
     break;
   case 8:
-    bVar5 = false;
+    uVar4 = 0x209005a;
+    uVar3 = 0x2090064;
+    bVar6 = false;
     break;
   case 10:
-    bVar5 = false;
+    uVar4 = 0x2090059;
+    uVar3 = 0x2090063;
+    bVar6 = false;
     break;
   case 0xc:
-    bVar5 = false;
+    uVar4 = 0x209005f;
+    uVar3 = 0x2090069;
+    bVar6 = false;
     break;
   case 0xe:
-    bVar5 = false;
+    uVar4 = 0x209005b;
+    uVar3 = 0x2090065;
+    bVar6 = false;
     break;
   case 0x16:
-    bVar5 = false;
+    uVar4 = 0x2090060;
+    uVar3 = 0x209006a;
+    bVar6 = false;
     break;
   case 0x18:
-    iVar1 = 0x2090061;
+    uVar4 = 0x2090061;
+    uVar3 = 0x209006b;
   default:
-    bVar5 = iVar1 == 0;
+    bVar6 = uVar4 == 0;
     break;
   case 0x1c:
-    bVar5 = false;
+    uVar4 = 0x209005e;
+    uVar3 = 0x2090068;
+    bVar6 = false;
     break;
   case 0x1e:
-    bVar5 = false;
+    uVar4 = 0x209005d;
+    uVar3 = 0x2090067;
+    bVar6 = false;
   }
-  if (!bVar5) {
-    iVar1 = menu_item_register(iVar4,__frv_reg_unset(5));
+  if (!bVar6) {
+    iVar1 = menu_item_register(iVar5,uVar4);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-    iVar1 = menu_item_register(iVar4,__frv_reg_unset(5));
+    iVar1 = menu_item_register(iVar5,uVar3);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-    uVar2 = menu_item_register(iVar4,__frv_reg_unset(5));
+    uVar2 = menu_item_register(iVar5,uVar3);
     call_helper_and_set_flag_104b7744((uint32_t *)(uVar2),(uint16_t)(0x90),(uint16_t)(1));
   }
   uVar3 = check_object_property_43(*(int *)((int)param_1 + 0x28));
   if (uVar3 != 0) {
-    iVar1 = menu_item_register(iVar4,0x2090062);
+    iVar1 = menu_item_register(iVar5,0x2090062);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
   return;

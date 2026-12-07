@@ -20,9 +20,11 @@ void dispatch_state_transition_103ac18e(void *param_1)
 {
   uint32_t uVar1;
   int iVar2;
+  uint uVar3;
   
   uVar1 = query_object_property_via_temp_104f15c4(*(uint32_t *)((int)param_1 + 0x28));
   iVar2 = menu_item_register((int)param_1 + 8,0x2090003);
+  uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   switch(*(uint8_t *)((int)param_1 + 0x48)) {
   case 6:
@@ -35,20 +37,26 @@ void dispatch_state_transition_103ac18e(void *param_1)
     case 1:
     case 6:
 switchD_103ac220_caseD_1:
+      uVar3 = 0x2090016;
       break;
     case 2:
+      uVar3 = 0x2090017;
       break;
     case 3:
+      uVar3 = 0x2090018;
       break;
     case 4:
     case 7:
+      uVar3 = 0x2090019;
       break;
     case 8:
 switchD_103ac220_caseD_8:
+      uVar3 = 0x209001b;
     }
     break;
   default:
 switchD_103ac220_caseD_0:
+    uVar3 = 0x2090015;
     break;
   case 10:
     switch(uVar1) {
@@ -58,10 +66,12 @@ switchD_103ac220_caseD_0:
     case 5:
     case 7:
     case 8:
+      uVar3 = 0x2090013;
       break;
     case 1:
     case 3:
     case 6:
+      uVar3 = 0x2090014;
     }
     break;
   case 0xe:
@@ -79,6 +89,7 @@ switchD_103ac220_caseD_0:
       goto switchD_103ac220_caseD_1;
     case 4:
     case 7:
+      uVar3 = 0x209001a;
       break;
     case 8:
       goto switchD_103ac220_caseD_8;
@@ -102,7 +113,7 @@ switchD_103ac220_caseD_0:
       break;
     }
   }
-  iVar2 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  iVar2 = menu_item_register((int)param_1 + 8,uVar3);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

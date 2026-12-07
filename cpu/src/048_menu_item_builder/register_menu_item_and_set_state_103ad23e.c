@@ -19,34 +19,40 @@ void register_menu_item_and_set_state_103ad23e(void *param_1)
 
 {
   int iVar1;
-  int iVar2;
+  uint uVar2;
   bool bVar3;
   
   iVar1 = menu_item_register((int)param_1 + 8,0x209000d);
-  iVar2 = 0;
+  uVar2 = 0;
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = call_helper_on_field_0x24(*(int *)((int)param_1 + 0x28));
   if (iVar1 == 4) {
+    uVar2 = 0x2090087;
     bVar3 = false;
   }
   else if (iVar1 == 3) {
+    uVar2 = 0x2090088;
     bVar3 = false;
   }
   else if (iVar1 == 2) {
+    uVar2 = 0x2090089;
     bVar3 = false;
   }
   else {
     if (iVar1 == 1) {
-      iVar2 = 0x209008a;
+      uVar2 = 0x209008a;
     }
-    else if (iVar1 != 0) goto LAB_103ad2c2;
-    bVar3 = iVar2 == 0;
+    else if (iVar1 != 0) {
+      uVar2 = 0x2090087;
+      goto LAB_103ad2c2;
+    }
+    bVar3 = uVar2 == 0;
   }
   if (bVar3) {
     return;
   }
 LAB_103ad2c2:
-  iVar1 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  iVar1 = menu_item_register((int)param_1 + 8,uVar2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   return;
 }

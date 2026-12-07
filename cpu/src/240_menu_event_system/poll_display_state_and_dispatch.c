@@ -81,7 +81,7 @@ void poll_display_state_and_dispatch(cls_105b979c *param_1)
         }
       }
       else {
-        iVar1 = menu_item_register((int)param_1->field_0x38,__frv_reg_unset(5));
+        iVar1 = menu_item_register((int)param_1->field_0x38,0x4000003);
         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
         iVar1 = *(int *)param_1->field_0x38;
         (((vtbl_entry*)(iVar1))[5].fn)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar1))[5].adj);
@@ -95,11 +95,11 @@ void poll_display_state_and_dispatch(cls_105b979c *param_1)
         display_off_locked(puVar2);
       }
       else {
+        iVar1 = menu_item_register((int)param_1->field_0x38,0x4000001);
+        (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
+        iVar1 = menu_item_register((int)param_1->field_0x38,0x4000002);
+        (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
         iVar1 = menu_item_register((int)param_1->field_0x38,0x4000003);
-        (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-        iVar1 = menu_item_register((int)param_1->field_0x38,__frv_reg_unset(5));
-        (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-        iVar1 = menu_item_register((int)param_1->field_0x38,__frv_reg_unset(5));
         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
         request_ui_sync_with_flag_10491f5c((void *)(param_1->field_0x38),(int)(0));
         iVar1 = *(int *)param_1->field_0x38;

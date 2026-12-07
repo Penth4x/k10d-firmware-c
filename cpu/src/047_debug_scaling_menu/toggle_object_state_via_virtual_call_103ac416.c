@@ -21,8 +21,10 @@ void toggle_object_state_via_virtual_call_103ac416(void *param_1)
 {
   bool bVar1;
   int iVar2;
+  uint uVar3;
   
   iVar2 = menu_item_register((int)param_1 + 8,0x2090005);
+  uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   empty_stub_function_103b76f0();
   empty_noop_stub_103b76f2();
@@ -31,17 +33,21 @@ void toggle_object_state_via_virtual_call_103ac416(void *param_1)
     bVar1 = true;
   }
   else if (iVar2 == 1) {
+    uVar3 = 0x2090029;
     bVar1 = false;
   }
   else {
-    if (iVar2 == 2) goto LAB_103ac48c;
+    if (iVar2 == 2) {
+      uVar3 = 0x209002a;
+      goto LAB_103ac48c;
+    }
     bVar1 = true;
   }
   if (bVar1) {
     return;
   }
 LAB_103ac48c:
-  iVar2 = menu_item_register((int)param_1 + 8,__frv_reg_unset(5));
+  iVar2 = menu_item_register((int)param_1 + 8,uVar3);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }
