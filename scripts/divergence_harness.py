@@ -2500,7 +2500,12 @@ def llm(messages, turn=0):
                           # mode loops: at 0.3, five turns repeated one paragraph to the 32k budget.
                           'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0,
                           'stream': True,
-                          'chat_template_kwargs': {'enable_thinking': True}}).encode()
+                          # Qwen3.8's Jinja template defaults reasoning_effort to 'xhigh', which
+                          # prepends "validate key assumptions, consider plausible alternatives..."
+                          # at line 1 of the system prompt. 'medium' removes that over-hedging
+                          # prompt while keeping full thinking and the server's 32k budget intact.
+                          'chat_template_kwargs': {'enable_thinking': True,
+                                                   'reasoning_effort': 'medium'}}).encode()
     req = urllib.request.Request(LLM, data=payload, headers={'Content-Type': 'application/json'})
     content, reasoning, tool_acc, mode = [], [], {}, [None]
     live('\n\n========== turn %d  [%s] ==========\n' % (turn, datetime.datetime.now().strftime('%H:%M:%S')))

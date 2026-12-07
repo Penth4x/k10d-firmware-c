@@ -890,6 +890,25 @@ class TestCompareArgsStackStruct(unittest.TestCase):
         self.assertIn('matching rows elided', out)
         self.assertIn('LD8 0x00000091=0x0', out)
 
+    def test_llm_sets_reasoning_effort_medium(self):
+        captured = {}
+        class FakeResp:
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def __iter__(self):
+                yield b'data: {"choices":[{"delta":{"content":"ok"}}]}\n'
+                yield b'data: [DONE]\n'
+        def fake_urlopen(req, timeout=None):
+            captured['payload'] = dh.json.loads(req.data.decode())
+            return FakeResp()
+        with mock.patch.object(dh.urllib.request, 'urlopen', side_effect=fake_urlopen), \
+             mock.patch.object(dh, 'live', lambda s: None):
+            msg = dh.llm([{'role': 'user', 'content': 'hi'}], turn=0)
+        self.assertEqual(msg['content'], 'ok')
+        self.assertEqual(captured['payload']['chat_template_kwargs'],
+                         {'enable_thinking': True, 'reasoning_effort': 'medium'})
+        self.assertEqual(captured['payload']['temperature'], 1.0)
+
 
 if __name__ == '__main__':
     unittest.main()
