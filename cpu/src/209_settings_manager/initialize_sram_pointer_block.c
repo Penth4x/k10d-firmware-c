@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void initialize_sram_pointer_block(void)
+uint32_t initialize_sram_pointer_block(uint32_t param_1)
 
 {
   _DAT_800490a4/*SDRAM*/ = _DAT_105b8ce8/*ROM*/;
@@ -24,5 +24,5 @@ void initialize_sram_pointer_block(void)
   _DAT_800490ac/*SDRAM*/ = _DAT_105b8ce8/*ROM*/;
   _DAT_800490b0/*SDRAM*/ = _DAT_105b8cf0/*ROM*/;
   _DAT_800490b4/*SDRAM*/ = _DAT_105b8d00/*ROM*/;
-  return;
+  return param_1;
 }
