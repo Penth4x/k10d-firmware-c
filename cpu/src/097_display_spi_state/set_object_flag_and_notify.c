@@ -18,16 +18,19 @@
 void set_object_flag_and_notify(int param_1,int param_2)
 
 {
+  int notify;
   if (param_2 == 0) {
     *(uint8_t *)(param_1 + 0x1535) = 0;
     store_word_at_offset_0x1500(param_1,0);
     set_flg_obj((uint32_t *)(param_1 + 0x1538), 0x8);
+    notify = 0x80;
   }
   else {
     *(uint8_t *)(param_1 + 0x1535) = 1;
     store_word_at_offset_0x1500(param_1,1);
     set_flg_obj((uint32_t *)(param_1 + 0x1538), 0x10);
+    notify = 0x40;
   }
-  set_flg_obj((uint32_t *)(param_1 + 0x1540), 0x80);
+  set_flg_obj((uint32_t *)(param_1 + 0x1540), notify);
   return;
 }
