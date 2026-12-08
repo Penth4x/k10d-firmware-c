@@ -13,7 +13,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void imgp_a_start(uint32_t param_1,int param_2)
+uint32_t imgp_a_start(uint32_t param_1,int param_2)
 
 {
   uint16_t uVar1;
@@ -24,5 +24,5 @@ void imgp_a_start(uint32_t param_1,int param_2)
     uVar1 = uVar1 | 0x4000;
   }
   _DAT_40060080 = uVar1;
-  return;
+  return param_1;
 }

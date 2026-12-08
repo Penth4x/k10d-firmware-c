@@ -111,6 +111,36 @@ def problems(s, fn, files, base_ph):
         if fo: out.append('%s: a path returns no value: %s' % (fn, fo[0][:200]))
     g_ = s._guard_refusal('REFUSED')
     if g_: out.append(g_)
+    if rel: out += missing_sources(fn, rel)
+    return out
+
+
+def returned_callees(va):
+    """names of the functions whose result stock returns on some path (return of X / tail call to X)"""
+    out = set()
+    for ss in DR.stock_r4_sources(va).values():
+        for s_ in ss:
+            m = re.match(r'(?:return of|tail call to) (\w+)$', s_)
+            if m and not re.match(r'0x[0-9a-f]+$', m.group(1)): out.add(m.group(1))
+    return out
+
+
+def missing_sources(fn, rel):
+    """stock returns X(...)'s result on some path, but the C never returns it (dispatch_on_flag_byte was
+    'fixed' with return param_1 on every path, while stock returns the decoder's result when it decodes)"""
+    src = open(os.path.join(H.ROOT, rel), encoding='latin-1').read()
+    m = re.search(r'@k10d \S+ @ 0x([0-9a-f]+)', src)
+    if not m: return []
+    body = H._c_mask(src)
+    out = []
+    for name in sorted(returned_callees(int(m.group(1), 16))):
+        direct = re.search(r'\breturn\b[^;]*\b%s\s*\(' % re.escape(name), body)
+        via = any(re.search(r'\breturn\b[^;]*\b%s\b' % re.escape(v), body)
+                  for v in re.findall(r'(\w+)\s*=\s*(?:\([^()]*\)\s*)*%s\s*\(' % re.escape(name), body))
+        if not (direct or via):
+            out.append('stock returns the result of %s(...) on some path: your C must return it there '
+                       '(return %s(...); or a variable assigned from it). If %s is void in C, it drops a return '
+                       'value too: give it one (set_prototype + its definition), then return it here.' % (name, name, name))
     return out
 
 

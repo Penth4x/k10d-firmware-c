@@ -5471,7 +5471,7 @@ void cls_105a2a34_delete(cls_105a2a34 *param_1,uint param_2);
 uint32_t cls_105a2a34_vslot2_stub(void);
 uint32_t cls_105a2a34_slot3_stub(void);
 void call_virtual_slot_two_on_member_10458ff8(cls_105a2a34 *param_1, uint32_t param_2);
-void imgp_a_start(uint32_t param_1,int param_2);
+uint32_t imgp_a_start(uint32_t param_1,int param_2);
 void imgp_a_set_mode_10459050(uint32_t param_1,ushort param_2);
 void imgp_a_set_mode_10459082(uint32_t param_1,ushort param_2);
 void imgp_a_set_f82_hi(uint32_t param_1,ushort param_2);
