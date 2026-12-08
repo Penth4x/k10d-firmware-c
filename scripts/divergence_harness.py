@@ -229,7 +229,7 @@ def case_for_step(steps, k, frames=False, cand_trace=None):
     run_tag = os.path.splitext(os.path.basename(ct))[0]
     r = run_scenario(script, os.path.join(WORK, '%s_%s' % (run_tag, h)), trace=ct, frames=ct + '.frames' if frames else None)
     cm = snapshot_map(ct)
-    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8', '--deref'], timeout=3600,
+    rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8', '--deref', '--timing'], timeout=3600,
                   env=dict(ENV, ETR_MAP=cm))
     return dict(stock=st, cand=ct, cand_map=cm, script=script, diff=diff, run=r)
 
@@ -1622,7 +1622,7 @@ class Session:
         bad = self._check_ctx(context)
         if bad: return bad
         n = max(1, min(int(lines), 40))
-        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(n), '--deref'], env=etr_env(self.case), timeout=3600)
+        rc, d = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], self.case['cand'], '--ctx', str(n), '--deref', '--timing'], env=etr_env(self.case), timeout=3600)
         blk = context_block(d, context)
         if blk:
             return blk[:12000]
@@ -3221,7 +3221,7 @@ class Session:
         else:
             r = run_scenario(self.case['script'], os.path.join(WORK, 'try'), trace=ct, frames=ct + '.frames' if scr else None)
         tmap = snapshot_map(ct)
-        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4', '--deref'], timeout=3600,
+        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', self.case['stock'], ct, '--ctx', '4', '--deref', '--timing'], timeout=3600,
                       env=dict(ENV, ETR_MAP=tmap))
         crash = crash_of(r['out'])
         # the baseline is ALWAYS the case's original run (before any edit), never the previous try: run 10 got

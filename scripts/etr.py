@@ -280,6 +280,58 @@ def arg(flag, default=None, conv=str):
     return default
 
 
+# TIMING-TOLERANT call alignment (`etr.py diff --timing`). Without it, call #N is compared with call #N from
+# boot, and anything that shifts WHEN work happens -- the candidate needs ~9% more instructions, so timer
+# ticks, polls and the scenario's idle= key presses land at other call counts -- shows up as a divergence:
+# run 24 spent 40 turns on companion byte 0x80532d1f 0xf7 vs 0xff, which was UP held in the candidate
+# (pressed at 51.0M) and not yet in stock (59.0M). With it, a mismatch is resynchronised when BOTH sides can
+# skip ahead over calls they have been REPEATING (functions each called in its last RECENT calls: more
+# iterations of a polling loop, a key handled a few polls later) to a point where the next RESYNC calls
+# match. A call that is new on its side there (not in its recent history) cannot be skipped, so a real
+# divergence still stops the comparison. (Cutting at the scenario's step boundaries does NOT work: a step
+# fires at "settled", not at a call, so identical event-driven contexts get split at different calls --
+# t3/t13/t14/t26/t35 all "diverged".)
+RECENT, RESYNC, REACH = 20000, 6, 6000
+
+def align_calls(s, c, timing):
+    """s, c: one context's calls, each a tuple whose [0] is the function. Returns (pairs, div, lock): matched
+    (i_s, i_c) pairs up to the first divergence; (k_s, k_c) of that divergence, None when the sequences agree
+    (with timing=True: modulo repeated calls); and how many pairs precede the first resync (None: none) --
+    only those compare by ARGUMENTS, after a resync the two sides did the same calls at different moments."""
+    pairs = []; i = j = 0; n_s, n_c = len(s), len(c); lock = None
+    while True:
+        while i < n_s and j < n_c and s[i][0] == c[j][0]:
+            pairs.append((i, j)); i += 1; j += 1
+        if i >= n_s and j >= n_c: return pairs, None, lock
+        if not timing: return pairs, (i, j), lock
+        if i >= n_s or j >= n_c:
+            # one side ended: its tail must be repeats (the run was cut at the same scenario point)
+            side, k, n = (s, i, n_s) if i < n_s else (c, j, n_c)
+            rec = {e[0] for e in side[max(0, k - RECENT):k]}
+            for x in range(k, n):
+                if side[x][0] not in rec: return pairs, ((x, j) if side is s else (i, x)), lock
+            return pairs, None, lock
+        def limit(a, ia):
+            """first index from ia that is NOT a repeat on side a (a skip may not pass it)"""
+            rec = {e[0] for e in a[max(0, ia - RECENT):ia]}
+            x = ia
+            while x < min(len(a), ia + REACH) and a[x][0] in rec: x += 1
+            return x
+        ls, lc = limit(s, i), limit(c, j)
+        grams = {}
+        for x in range(i, min(ls, n_s - RESYNC) + 1):
+            grams.setdefault(tuple(e[0] for e in s[x:x + RESYNC]), x)
+        best = None
+        for y in range(j, min(lc, n_c - RESYNC) + 1):
+            x = grams.get(tuple(e[0] for e in c[y:y + RESYNC]))
+            if x is not None and (x, y) != (i, j) and (best is None or (x - i) + (y - j) < best[0]):
+                best = ((x - i) + (y - j), x, y)
+                if best[0] <= 1: break
+        if best is None: return pairs, (i, j), lock
+        if lock is None: lock = len(pairs)
+        i, j = best[1], best[2]
+
+
 def main():
     cmd = sys.argv[1]
     cand = '--cand' in sys.argv
@@ -400,25 +452,26 @@ def main():
                 return ('fn', f) if f is not None else v
             return v
         def ram(v): return 0x80000000 <= v < 0x90000000 or 0x6a000000 <= v < 0x6a100000
+        timing = '--timing' in sys.argv          # see align_calls
         plan = {}; req_s = []; req_c = []
         for task in sorted(set(S) | set(C)):
             s, c = S.get(task, []), C.get(task, [])
-            n = min(len(s), len(c)); k = 0
-            while k < n and s[k][0] == c[k][0]:
-                k += 1
+            pairs, div, lock = align_calls(s, c, timing)
             # ARGUMENT divergences among calls that match by function: r4 only (r5..r7 are often dead
-            # leftovers); stack addresses compare by stack-ness, code pointers by function
+            # leftovers); stack addresses compare by stack-ness, code pointers by function. After a timing
+            # resync the two sides did the same calls at different moments: their arguments (heap state,
+            # counters, the key bitmap) legitimately differ, so only the lockstep prefix is compared.
             cands = []
-            for j in range(k):
-                if s[j][0] is None or not reads_r4(s[j][0]): continue
-                vs, vc = s[j][1][5], c[j][1][5]
-                if vs == vc or argkey(vs, False, s[j][1][9]) == argkey(vc, True, c[j][1][9]): continue
+            for js, jc in (pairs if lock is None else pairs[:lock]):
+                if s[js][0] is None or not reads_r4(s[js][0]): continue
+                vs, vc = s[js][1][5], c[jc][1][5]
+                if vs == vc or argkey(vs, False, s[js][1][9]) == argkey(vc, True, c[jc][1][9]): continue
                 both = deref and ram(vs) and ram(vc)
-                cands.append((j, both))
+                cands.append((js, jc, both))
                 if both:
-                    req_s.append((s[j][2], vs)); req_c.append((c[j][2], vc))
+                    req_s.append((s[js][2], vs)); req_c.append((c[jc][2], vc))
                 if not both or len(cands) >= 40: break       # a non-pointer difference is final; cap the checks
-            plan[task] = (s, c, n, k, cands)
+            plan[task] = (s, c, div, cands)
         same = {}
         if deref and req_s:
             import memreplay
@@ -427,7 +480,7 @@ def main():
             # stack pages live at the call), plain values raw
             sp_of = {}
             for task in plan:
-                s_, c_, *_ = plan[task]
+                s_, c_ = plan[task][:2]
                 for e in s_: sp_of[('s', e[2])] = e[1][9]
                 for e in c_: sp_of[('c', e[2])] = e[1][9]
             for (ps, vs), (pc, vc) in zip(req_s, req_c):
@@ -435,20 +488,29 @@ def main():
                                                        lambda v, _p=sp_of[('s', ps)]: argkey(v, False, _p),
                                                        lambda v, _p=sp_of[('c', pc)]: argkey(v, True, _p))
         for task in sorted(plan):
-            s, c, n, k, cands = plan[task]
+            s, c, div, cands = plan[task]
             ad = None
-            for j, both in cands:
-                if both and same.get((s[j][2], c[j][2])): continue    # different address, same object
-                ad = j; break
+            for js, jc, both in cands:
+                if both and same.get((s[js][2], c[jc][2])): continue    # different address, same object
+                ad = (js, jc); break
             if ad is not None:
-                print('%s: first r4 ARG divergence at call #%d:  S: %s   C: %s' % (task, ad, fmt(M, s[ad][1], False)[:80], fmt(M, c[ad][1], True)[:80]))
-            if k == n and len(s) == len(c):
-                print('%s: %d calls identical' % (task, n)); continue
-            print('%s: stock %d calls, cand %d calls, first divergence at call #%d' % (task, len(s), len(c), k))
-            for j in range(max(0, k - ctx), min(max(len(s), len(c)), k + ctx)):
-                a_ = fmt(M, s[j][1], False) if j < len(s) else '-'
-                b_ = fmt(M, c[j][1], True) if j < len(c) else '-'
-                print('  %s %6d  S: %-70s  C: %s' % ('>>' if j == k else '  ', j, a_[:70], b_))
+                print('%s: first r4 ARG divergence at call #%d%s:  S: %s   C: %s' % (
+                    task, ad[0], '' if ad[0] == ad[1] else ' (cand #%d)' % ad[1],
+                    fmt(M, s[ad[0]][1], False)[:80], fmt(M, c[ad[1]][1], True)[:80]))
+            if div is None:
+                print('%s: %d calls identical%s' % (task, len(s), '' if len(s) == len(c) else
+                      ' (timing-tolerant; cand %d calls, the difference is repeated calls)' % len(c)))
+                continue
+            ks, kc = div
+            print('%s: stock %d calls, cand %d calls, first divergence at call #%d%s' % (
+                task, len(s), len(c), ks, '' if ks == kc else ' (cand #%d)' % kc))
+            for d in range(-ctx, ctx):
+                js, jc = ks + d, kc + d
+                if js < 0 and jc < 0: continue
+                a_ = fmt(M, s[js][1], False) if 0 <= js < len(s) else '-'
+                b_ = fmt(M, c[jc][1], True) if 0 <= jc < len(c) else '-'
+                tag = ('%6d' % js) if js == jc else ('%6d/%d' % (js, jc))
+                print('  %s %s  S: %-70s  C: %s' % ('>>' if d == 0 else '  ', tag, a_[:70], b_))
     else:
         print(__doc__)
 
