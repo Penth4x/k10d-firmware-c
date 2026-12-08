@@ -8677,7 +8677,7 @@ uint iterate_and_apply_virtual_ops(cls_105d6574 *param_1);
 void call_subroutine_with_object_fields(int param_1);
 uint32_t * cls_105b63b0_new(uint32_t *param_1);
 void cls_105b63b0_delete(cls_105b63b0 *param_1,uint param_2);
-void init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1);
+uint32_t init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1);
 void invoke_virtual_slot_two_with_zero_104a2d72(cls_105b63b0 *param_1);
 void invoke_two_virtual_methods_104a2d92(cls_105b63b0 *param_1);
 void allocate_and_init_event_struct_104a2de4(int param_1,uint32_t param_2,uint32_t param_3);

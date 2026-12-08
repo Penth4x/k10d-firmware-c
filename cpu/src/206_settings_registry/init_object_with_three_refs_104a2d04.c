@@ -6,16 +6,17 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1)
+uint32_t init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1)
 
 {
   int iVar1;
   int iVar2;
+  uint32_t uVar1;
   
   alloc_pool_and_init_task((int *)&param_1->field_0x8,0x15,0x1000,4);
   iVar2 = (int)(cls_105b6358_new((cls_105b6358 *)0x0));
   param_1->field_0x3c = iVar2;
-  (((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].adj,0);
+  uVar1 = (((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].adj,0);
   iVar1 = 1;
   iVar2 = 0;
   do {
@@ -25,5 +26,5 @@ void init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1)
     iVar1 = iVar1 + -1;
     iVar2 = iVar2 + 0xc;
   } while (-1 < iVar1);
-  return;
+  return uVar1;
 }
