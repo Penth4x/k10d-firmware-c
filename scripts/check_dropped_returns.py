@@ -57,13 +57,16 @@ def r4_effect(t):
 def use_after(ret_addr, arity, budget=48):
     """'USED' / 'unused' / 'PASS': how the stock code at ret_addr treats r4 (the callee's return)"""
     seen = set()
-    def walk(pc, n):
+    def walk(pc, n, l12=None):
         res = 'unused'
         while n > 0:
             if pc in seen: return res
             seen.add(pc)
             t, L = frdis.dis1(pc); n -= 1
             mn = t.split()[0]
+            m12 = re.match(r'ldi:32 #0x([0-9a-f]{8})(?: <[^>]*>)?,r12$', t)
+            if m12: l12 = int(m12.group(1), 16)
+            elif re.search(r',\s*r12$', t): l12 = None
             if mn.startswith('ret'): return 'PASS'
             if mn.startswith(('call', 'jmp', 'bra')) or COND.match(t):
                 delayed = ':d' in mn
@@ -74,15 +77,16 @@ def use_after(ret_addr, arity, budget=48):
                     if e == 'write': return 'unused'
                 if mn.startswith('call'):
                     tg = re.search(r'0x([0-9a-f]{8})', t)
-                    a = arity.get(int(tg.group(1), 16)) if tg else None
-                    return 'USED' if a is None or a & 1 else 'unused'
+                    callee = int(tg.group(1), 16) if tg else (l12 if '@r12' in t else None)
+                    a = arity.get(callee) if callee is not None else None
+                    return 'USED' if a is None or a & 1 else 'unused'    # unknown callee: assume it reads r4
                 tg = re.search(r'0x([0-9a-f]{8})', t)
                 nxt = pc + L + (frdis.dis1(pc + L)[1] if delayed else 0)
                 if mn.startswith('jmp') and not tg: return 'USED'          # computed jump: cannot follow, be safe
                 if mn.startswith(('bra', 'jmp')):
                     pc = int(tg.group(1), 16); continue
-                a_ = walk(int(tg.group(1), 16), n)
-                b_ = walk(nxt, n)
+                a_ = walk(int(tg.group(1), 16), n, l12)
+                b_ = walk(nxt, n, l12)
                 for v in ('USED', 'PASS'):
                     if v in (a_, b_): return v
                 return 'unused'
