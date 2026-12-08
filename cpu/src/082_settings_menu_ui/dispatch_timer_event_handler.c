@@ -21,6 +21,7 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
 {
   int iVar1;
   void *pvVar2;
+  int bit;
   
   if (param_2 == 0x10036) {
     if (param_1->field_0x38 == '\0') {
@@ -28,6 +29,7 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       iVar1 = menu_item_register((int)param_1->field_0x0,0x189000d);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
+      bit = 1;
     }
     else if (param_1->field_0x3b == '\0') {
       iVar1 = menu_item_register((int)param_1->field_0x0,0x189000a);
@@ -36,14 +38,16 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
       (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
                 ((int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8) + (int)pvVar2,1);
       init_object_with_hash_and_flag(pvVar2,0);
+      bit = 2;
     }
     else {
       iVar1 = menu_item_register((int)param_1->field_0x0,0x1890008);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       iVar1 = menu_item_register((int)param_1->field_0x0,0x189000d);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
+      bit = 1;
     }
-    set_flg_obj((uint32_t *)&param_1->field_0x20, 0x2);
+    set_flg_obj((uint32_t *)&param_1->field_0x20, bit);
   }
   else if (param_2 == 0x10034) {
     iVar1 = *param_3;
