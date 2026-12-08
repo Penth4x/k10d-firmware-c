@@ -8977,7 +8977,7 @@ void cls_105b709c_delete(cls_105b709c *param_1,uint param_2);
 uint32_t copy_rodata_to_sram_104aabfe(uint32_t param_1);
 cls_105b719c * cls_105b719c_new(cls_105b719c *param_1,int param_2);
 void cls_105b719c_delete(cls_105b719c *param_1,uint param_2);
-void copy_rodata_block_to_sram(void);
+uint32_t copy_rodata_block_to_sram(uint32_t param_1);
 uint32_t * build_parameter_table_entry(uint32_t *param_1,int param_2,int param_3);
 void destroy_object_with_flag(uint32_t *param_1,uint param_2);
 uint32_t init_struct_with_two_helpers(uint32_t *param_1);
