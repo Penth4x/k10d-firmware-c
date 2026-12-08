@@ -4043,7 +4043,7 @@ void init_dma_config_16(void);
 void init_mmio_ctrl_regs(void);
 void halt_loop_infinite(void);
 void init_dma_status_regs(void);
-void init_ctrl_block_17(void);
+uint32_t init_ctrl_block_17(uint32_t param_1);
 void noop_stub(void);
 void app_main_task1(void);
 int cls_105a023c_new(cls_105a023c *param_1,uint32_t *param_2);

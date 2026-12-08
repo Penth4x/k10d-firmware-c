@@ -12,12 +12,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_ctrl_block_17(void)
+uint32_t init_ctrl_block_17(uint32_t param_1)
 
 {
   /* Initialize three control bytes: 0xc0 at 0x3e0, 3 at 0x3e7, 0 at 0x3e3. */
   DAT_000003e0 = 0xc0;
   DAT_000003e7 = 3;
   DAT_000003e3 = 0;
-  return;
+  return param_1;
 }
