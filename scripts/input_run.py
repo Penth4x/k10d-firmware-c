@@ -101,7 +101,7 @@ def main():
     rc = q.wait(); log.close()
     for t in threading.enumerate():
         if isinstance(t, threading.Timer): t.cancel()
-    text = open(out + '.log').read().strip()
+    text = open(out + '.log', encoding='utf-8', errors='replace').read().strip()
     print(text)
     # PASS = every step ran (the script always ends in exit); FAIL = a step missed its deadline
     # (exit 3) or the emulator died / hung
