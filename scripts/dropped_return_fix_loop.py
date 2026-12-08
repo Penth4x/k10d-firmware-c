@@ -123,6 +123,34 @@ def problems(s, fn, files, base_ph):
     g_ = s._guard_refusal('REFUSED')
     if g_: out.append(g_)
     if rel: out += missing_sources(fn, rel)
+    out += lost_calls(files)
+    return out
+
+
+def call_counts(src):
+    body = H._c_mask(src)
+    names = re.findall(r'\b([A-Za-z_]\w*)\s*\(', body)
+    skip = {'if', 'while', 'for', 'switch', 'return', 'sizeof'}
+    out = {}
+    for n_ in names:
+        if n_ not in skip: out[n_] = out.get(n_, 0) + 1
+    return out
+
+
+def lost_calls(files):
+    """an edit that only restores a return value must keep every call: cls_105a6d8c_delete was 'fixed' by
+    returning heap_free(...) on the flagged path and dropping the reset_vtable call stock makes first"""
+    out = []
+    for rel in files:
+        r = subprocess.run(['git', 'show', 'HEAD:' + rel], capture_output=True, text=True, cwd=H.ROOT)
+        if r.returncode != 0: continue
+        before = call_counts(r.stdout)
+        after = call_counts(open(os.path.join(H.ROOT, rel), encoding='latin-1').read())
+        gone = sorted(n_ for n_, k in before.items() if after.get(n_, 0) < k)
+        if gone:
+            out.append('%s: your edit removed call(s) to %s -- restoring a return value must keep every call stock '
+                       'makes, in the same order (capture the result in a variable instead of skipping a call)'
+                       % (rel, ', '.join(gone)))
     return out
 
 

@@ -11,15 +11,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a6d8c_delete(cls_105a6d8c *param_1,uint param_2)
-
+uint32_t cls_105a6d8c_delete(cls_105a6d8c *param_1,uint param_2)
 {
   if (param_1 != (cls_105a6d8c *)0x0) {
+    uint32_t ret;
     *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105a6d8c/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((void *)param_1,0);
+    ret = (uint32_t)reset_vtable_and_free_if_flagged_10496932((void *)param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      return heap_free((void *)param_1);
     }
+    return ret;
   }
-  return;
+  return (uint32_t)param_1;
 }
