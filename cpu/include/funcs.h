@@ -6152,7 +6152,7 @@ uint32_t find_free_slot_in_array(void *param_1,int param_2,uint32_t param_3);
 void invoke_slot2_on_four_members_10464884(int param_1,int param_2);
 char check_two_byte_flag_and_set_offset(int param_1,char param_2);
 uint32_t cpucom_send_transaction(int *param_1,int param_2,int param_3,void *param_4,uint param_5);
-void copy_two_rodata_words_to_sram(void);
+uint32_t copy_two_rodata_words_to_sram(uint32_t param_1);
 uint32_t * cls_105a7b48_new(uint32_t *param_1);
 void cls_105a7b48_delete(uint32_t *param_1,uint param_2);
 uint32_t populate_virtual_buffer_bytes(int *param_1);
