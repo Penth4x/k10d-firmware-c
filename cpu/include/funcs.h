@@ -8983,7 +8983,7 @@ void destroy_object_with_flag(uint32_t *param_1,uint param_2);
 uint32_t init_struct_with_two_helpers(uint32_t *param_1);
 void clear_and_set_flag_in_struct(uint32_t *param_1);
 void reset_and_flag_object_state(uint32_t *param_1);
-void copy_rodata_table_to_sram(void);
+uint32_t copy_rodata_table_to_sram(uint32_t param_1);
 int cls_105b71d4_new(cls_105b71d4 *param_1,uint8_t param_2,uint8_t param_3);
 void cls_105b71d4_delete(cls_105b71d4 *param_1,uint param_2);
 uint32_t allocate_buffer_arrays(cls_105b71d4 *param_1);
