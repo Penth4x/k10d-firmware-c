@@ -13,8 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void lens_fw_update_stub_105370a2(uint32_t param_x0)
+uint32_t lens_fw_update_stub_105370a2(uint32_t param_x0)
 
 {
-  return;
+  return param_x0;
 }
