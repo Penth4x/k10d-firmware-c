@@ -19,11 +19,12 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import divergence_harness as H
+ALL_TOOLS = list(H.TOOLS)      # before compile_fix_loop's import narrows H.TOOLS to ITS tool set
 import compile_fix_loop as CF
 import check_dropped_returns as DR
 
 KEEP = ('read_source', 'stock_disasm', 'edit_source', 'compile', 'set_prototype', 'find')
-H.TOOLS = [t for t in H.TOOLS if t['function']['name'] in KEEP]
+H.TOOLS = [t for t in ALL_TOOLS if t['function']['name'] in KEEP]
 
 SYSTEM = """You fix C files of the Pentax K10D firmware (Fujitsu FR CPU, decompiled by Ghidra, compiled by fcc, C89).
 
@@ -71,6 +72,21 @@ def proto_is_void(fn):
     return None
 
 
+FUNCS_H = os.path.join(H.ROOT, 'cpu', 'include', 'funcs.h')
+
+def proto_line(fn):
+    for line in open(FUNCS_H, encoding='latin-1'):
+        if re.match(r'\s*[\w\s\*]*\b%s\s*\(' % re.escape(fn), line): return line
+    return None
+
+def set_proto_line(fn, line):
+    if line is None: return
+    lines = open(FUNCS_H, encoding='latin-1').readlines()
+    for i, l in enumerate(lines):
+        if re.match(r'\s*[\w\s\*]*\b%s\s*\(' % re.escape(fn), l): lines[i] = line; break
+    open(FUNCS_H, 'w', encoding='latin-1').writelines(lines)
+
+
 def falls_off(rel):
     r = subprocess.run(CLANG_RET + [rel], capture_output=True, text=True, cwd=H.ROOT)
     return [l for l in r.stderr.splitlines() if 'Wreturn-type' in l]
@@ -83,7 +99,12 @@ def problems(s, fn, files, base_ph):
         g, f, ok = CF.status(s, rel, stem)
         if not ok: out.append('%s does not compile: %s' % (rel, ('\n'.join(g) + ' ' + f)[:600]))
         if CF.placeholders(rel) > base_ph.get(rel, 0): out.append('%s: you added a __frv_reg_unset placeholder' % rel)
-    if proto_is_void(fn): out.append('%s is still declared void in funcs.h (set_prototype)' % fn)
+    for rel in files:
+        if '#include "funcs.h"' not in open(os.path.join(H.ROOT, rel), encoding='latin-1').read():
+            out.append('%s: #include "funcs.h" was removed -- put it back; a prototype that disagrees with the '
+                       'definition is fixed with set_prototype, never by dropping the header' % rel)
+    if proto_is_void(fn): out.append('%s is still declared void in cpu/include/funcs.h: call set_prototype(name="%s", '
+                                     'prototype="uint32_t %s(...same parameters...)") so the declaration matches' % (fn, fn, fn))
     rel = file_of(fn)
     if rel:
         fo = falls_off(rel)
@@ -106,6 +127,7 @@ def fix_function(fn, info, turns):
     s = H.Session({'cand_map': mp, 'stock': st, 'cand': st})
     s.touched = set(files)          # _guard_refusal looks at these
     base_ph = {f: CF.placeholders(f) for f in files}
+    orig_proto = proto_line(fn)
     brief = ['Function %s (stock 0x%x, %s) is declared void but stock returns a value in r4:' % (fn, va, rel)]
     for pc, ss in sorted(src.items()):
         brief.append('  at its ret 0x%x, r4 = %s' % (pc, ' | '.join(sorted(ss))))
@@ -137,10 +159,15 @@ def fix_function(fn, info, turns):
                 res = getattr(s, 't_' + name)(**args) if name in KEEP else 'tool not available here'
             except Exception as e:
                 res = 'tool error: %s' % e
+            H.log('  %s tool %s %s -> %s' % (fn, name, json.dumps(args)[:160], str(res)[:160].replace('\n', ' | ')))
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:6000]})
         p = problems(s, fn, files, base_ph)
         if not p: return 'fixed', turn + 1
         msgs.append({'role': 'user', 'content': 'Not done yet:\n' + '\n'.join(p)})
+    # leave nothing half-done behind: the function, its callers and its prototype go back to HEAD
+    subprocess.run(['git', 'checkout', '--'] + files, cwd=H.ROOT, capture_output=True)
+    set_proto_line(fn, orig_proto)          # only this function's line: funcs.h holds other fixes too
+    H.log('  %s: gave up; reverted %s and its prototype' % (fn, ' '.join(files)))
     return 'gave-up', turns
 
 
