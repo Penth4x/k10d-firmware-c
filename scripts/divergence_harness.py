@@ -4211,7 +4211,15 @@ def agent(state, turns):
                      'established and everything you ruled out, with the evidence, so the next attempt does not '
                      'repeat your work. No other tool.'})
         try:
-            m = llm(compact(msgs, s.notes), state['turn'])
+            # a server hiccup must not cost the handoff (run 23: one truncated stream and the attempt's summary
+            # was gone): retry like the main loop does, a few times
+            m = None
+            for k_ in range(6):
+                try:
+                    m = llm(compact(msgs, s.notes), state['turn']); break
+                except Exception as e:
+                    log('handoff turn: llm error (%s); retrying in 30s' % e); time.sleep(30)
+            if m is None: raise RuntimeError('model server unavailable for the handoff turn')
             msgs.append({k: m[k] for k in ('role', 'content', 'reasoning_content', 'tool_calls') if m.get(k) is not None})
             for tc in m.get('tool_calls') or []:
                 if tc['function']['name'] == 'note':
@@ -4649,9 +4657,19 @@ def main():
         if state['phase'] == 'session':
             s = agent(state, a.turns)
             if not s.submitted:
+                # keep its unfinished edit like a rejected one: the next attempt can re-apply it and finish it
+                # instead of re-deriving it from the notes
+                kept = ''
+                if state['touched']:
+                    rc, diff = sh(['git', 'diff', '--'] + sorted(state['touched']) + ['cpu/include'])
+                    if diff.strip():
+                        open(os.path.join(WORK, 'rejected_att%d.patch' % state['att']), 'w').write(diff)
+                        kept = ('\n  its unfinished edit is saved: restore_rejected(%d) re-applies it:\n%s' % (
+                            state['att'], '\n'.join('    ' + l for l in diff.splitlines()[:80])))
                 revert(state['touched'])
-                state['prior'] += '\n- attempt %d: ran out of turns without a fix.%s' % (
-                    state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.')
+                state['prior'] += '\n- attempt %d: ran out of turns without a fix.%s%s' % (
+                    state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.',
+                    kept)
                 restore_case(state)
                 state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], changed_protos=[], submitted=None,
                              notes=[], seen={}, handoff_done=False, last_try_info=None)
