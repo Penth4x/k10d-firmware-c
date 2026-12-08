@@ -25,6 +25,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
   uint32_t *current_target;
   int current_mode;
   char status_byte;
+  uint32_t bit;
 
   switch (cmd_code) {
   case 0x130001:
@@ -32,6 +33,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     return 1;
   case 0x130002:
     obj->field_0xd8 = 1;
+    bit = 0x10;
     break;
   case 0x130003:
     current_target = (uint32_t *)obj->field_0xc8;
@@ -55,9 +57,11 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     }
     obj->field_0xc8 = (uintptr_t)(arg_ptr);
     obj->field_0x48 = (uintptr_t)(arg_ptr);
+    bit = 0x8000000;
     break;
   case 0x130004:
     obj->field_0xc5 = arg_ptr != (uint32_t *)0x0;
+    bit = 0x20;
     break;
   case 0x130005:
     if (arg_ptr == (uint32_t *)0x0) {
@@ -67,6 +71,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     return 1;
   case 0x130006:
     obj->field_0xc5 = arg_ptr != (uint32_t *)0x0;
+    bit = 0x4000;
     break;
   case 0x130007:
     if (((obj->field_0x38 == obj->field_0x90) && (arg_ptr == (uint32_t *)0x3)) &&
@@ -84,6 +89,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     }
     set_flag_at_offset_100_103a4c22(obj->field_0x78);
     obj->field_0xd5 = 0;
+    bit = 0x100;
     break;
   case 0x130008:
     if (obj->field_0xd6 == '\0') {
@@ -91,6 +97,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     }
     store_pointer_at_offset_0x44(obj->field_0x8c, arg_ptr);
     obj->field_0x48 = 0x65;
+    bit = 0x8000000;
     break;
   case 0x130009:
     obj->field_0x36 = arg_ptr == (uint32_t *)0x1;
@@ -98,6 +105,6 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
   default:
     return 1;
   }
-  set_flg_obj(&obj->field_0xcc, 0x8000000);
+  set_flg_obj(&obj->field_0xcc, bit);
   return 1;
 }
