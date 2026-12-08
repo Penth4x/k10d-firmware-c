@@ -7,7 +7,7 @@ ORIG="$1"
 ELF="$2"
 OUT="$3"
 
-export PATH=/home/memorai/fr30-toolchain/bin:$PATH
+export PATH="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}/bin:$PATH"
 
 # Copy the original firmware
 cp "$ORIG" "$OUT"

@@ -11,9 +11,10 @@ import os, re, subprocess, sys, glob
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEN = os.path.join(HERE, 'cpu', 'gen')
 OUT = os.path.join(HERE, 'gnu-out')
-AS = '/home/memorai/fr30-toolchain/bin/fr30-elf-as'
-LD = '/home/memorai/fr30-toolchain/bin/fr30-elf-ld'
-OBJCOPY = '/home/memorai/fr30-toolchain/bin/fr30-elf-objcopy'
+TOOLCHAIN = os.environ.get('FR30_TOOLCHAIN', '/home/memorai/fr30-toolchain')
+AS = os.path.join(TOOLCHAIN, 'bin', 'fr30-elf-as')
+LD = os.path.join(TOOLCHAIN, 'bin', 'fr30-elf-ld')
+OBJCOPY = os.path.join(TOOLCHAIN, 'bin', 'fr30-elf-objcopy')
 CODEBASE = int(os.environ.get('CODEBASE', '0x10840000'), 16)
 
 def convert_and_assemble(asm_path, out_dir):

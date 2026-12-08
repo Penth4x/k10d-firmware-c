@@ -2,12 +2,17 @@
 # Builds ALL cpu/src/*.c + cpu/gen/*.asm, links into gnu-out/firmware_gnu.elf.
 # Outputs go to gnu-out/ (never touches cpu/out/ — the fcc build).
 
-export PATH := /home/memorai/fr30-toolchain/bin:$(PATH)
-CC      = fr30-elf-gcc
-AS      = fr30-elf-as
-LD      = fr30-elf-ld
-OBJCOPY = fr30-elf-objcopy
-OBJDUMP = fr30-elf-objdump
+# Override with FR30_TOOLCHAIN=/path/to/prefix (make variable or environment).
+FR30_TOOLCHAIN ?= /home/memorai/fr30-toolchain
+export PATH := $(FR30_TOOLCHAIN)/bin:$(PATH)
+# Full path when the toolchain is there (GNU make 3.81, as on macOS, ignores the exported PATH
+# for directly executed commands); otherwise whatever is on PATH.
+CROSS   = $(if $(wildcard $(FR30_TOOLCHAIN)/bin/fr30-elf-gcc),$(FR30_TOOLCHAIN)/bin/)fr30-elf-
+CC      = $(CROSS)gcc
+AS      = $(CROSS)as
+LD      = $(CROSS)ld
+OBJCOPY = $(CROSS)objcopy
+OBJDUMP = $(CROSS)objdump
 
 CODEBASE ?= 0x10840000
 CFLAGS   = -O1 -std=c11 -ffreestanding -funsigned-char -fleading-underscore \
@@ -56,7 +61,9 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.c
 	@echo "Gen failures:$(shell find $(GENOBJ) -name '*.FAIL' 2>/dev/null | wc -l)"
 	@echo "incompatible-pointer-types warnings: $(shell cat $(COBJ)/*/*.err 2>/dev/null | grep -c 'incompatible pointer type')"
 	@echo "implicit-function-declaration warnings: $(shell cat $(COBJ)/*/*.err 2>/dev/null | grep -c 'implicit declaration')"
-	@# Link only objects that exist (skip .FAIL) — use a RESPONSE FILE (too many for argv)
+	@n=$$(find $(COBJ) $(GENOBJ) -name '*.FAIL' | wc -l); \
+	if [ $$n -ne 0 ]; then echo "BUILD FAILED: $$((n)) object(s) did not compile; not linking"; rm -f $@; exit 1; fi
+	@# Link all objects — use a RESPONSE FILE (too many for argv)
 	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst; \
 	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst; \
 	echo "$(LIBCOBJ)" >> $(OUT)/objects.lst; \
@@ -64,7 +71,7 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.c
 	{ cat $(OUT)/link.cmd; echo "@$(OUT)/objects.lst"; } > $(OUT)/ldfull.cmd; \
 	$(LD) @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
 	rc=$$?; \
-	if [ $$rc -ne 0 ]; then echo "LINK FAILED (rc=$$rc):"; head -15 $(OUT)/link.err; else \
+	if [ $$rc -ne 0 ]; then echo "LINK FAILED (rc=$$rc):"; head -15 $(OUT)/link.err; rm -f $@; exit $$rc; else \
 	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|CRT0|ENTRY|SYSTRAP" | head -6; fi
 
 # Generate the ld command (section-start for every LOCATEd section + CODE base + entry)
@@ -75,12 +82,14 @@ $(OUT)/link.cmd: $(GEN)
 # C compile — record failures, don't halt (we want the full failure count)
 $(COBJ)/%.o: cpu/src/%.c
 	@mkdir -p $(dir $@)
+	@rm -f $@.FAIL
 	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
 
 # Gen asm: convert FASM->gas, assemble (record failures too)
 $(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
 	@mkdir -p $(dir $@)
 	@python3 scripts/fasm2gas.py $< $(dir $@)/$*.s
+	@rm -f $@.FAIL
 	@$(AS) -o $@ $(dir $@)/$*.s 2> $@.err || { echo "ASM FAIL $<"; head -2 $@.err; touch $@.FAIL; }
 
 clean:
