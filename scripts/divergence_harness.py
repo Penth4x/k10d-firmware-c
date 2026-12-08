@@ -3238,6 +3238,8 @@ class Session:
         did the crash change? NOT final -- the session continues, your edits stay; revert or refine and try
         again. Costs ~3-5 minutes. Use it the moment you can name the wrong statement."""
         if not self.touched: return 'nothing written yet: edit_source / write_source (or run_fixer apply) first'
+        g_ = self._guard_refusal('NOT RUN')
+        if g_: return g_     # run 25: three attempts spent a ~4.5 minute try_fix each on the same NULL guard
         edit_sig = self._edit_sig()
         t0 = time.time()
         ok, errs, tail = build()
@@ -3575,6 +3577,22 @@ class Session:
         parts.append(self._format_proto_caller_report({name}))
         return '\n'.join(parts)
 
+    def _guard_refusal(self, verb):
+        """'' or the refusal for edits that add a test their stock function does not make (added_guards)"""
+        guards = []
+        for f in sorted(x for x in self.touched if x.endswith('.c')):
+            if not os.path.exists(os.path.join(ROOT, f)): continue
+            rc_, head = sh(['git', 'show', 'HEAD:' + f])
+            if rc_ != 0 or not isinstance(head, str): continue
+            g_ = added_guards(f, head, open(os.path.join(ROOT, f), encoding='latin-1').read())
+            if g_: guards.append(g_)
+        if not guards: return ''
+        return ('%s: your edit adds a check stock does not make:\n  ' % verb + '\n  '.join(guards) +
+                '\nA guard (NULL / zero / range test) that stock lacks hides the symptom: stock runs this code '
+                'unguarded because in stock the value is never bad. The bug is where the bad value comes from '
+                '-- find who passed or stored it (last_writer, compare_args, align on the caller) and fix that. '
+                'Revert the guard (revert_file or edit_source).')
+
     def t_submit(self, class_id, summary, evidence):
         if not self.touched or not self._has_net_diff():
             return ('NOT SUBMITTED: you have not changed anything (or reverted back to HEAD) -- the judge would '
@@ -3592,18 +3610,8 @@ class Session:
         if bad:
             return ('NOT SUBMITTED: edited files do not compile -- fix them first (a changed signature needs '
                     'set_prototype too):\n' + '\n'.join(bad))
-        guards = []
-        for f in sorted(x for x in self.touched if x.endswith('.c')):
-            rc_, head = sh(['git', 'show', 'HEAD:' + f])
-            if rc_ != 0: continue
-            g_ = added_guards(f, head, open(os.path.join(ROOT, f), encoding='latin-1').read())
-            if g_: guards.append(g_)
-        if guards:
-            return ('NOT SUBMITTED: your edit adds a check stock does not make:\n  ' + '\n  '.join(guards) +
-                    '\nA guard (NULL / zero / range test) that stock lacks hides the symptom: stock runs this code '
-                    'unguarded because in stock the value is never bad. The bug is where the bad value comes from '
-                    '-- find who passed or stored it (last_writer, compare_args, align on the caller) and fix that. '
-                    'Revert the guard (revert_file or edit_source).')
+        g_ = self._guard_refusal('NOT SUBMITTED')
+        if g_: return g_
         protos = self._all_changed_prototypes()
         if protos:
             _, pfail = self._check_prototype_callers(protos)
@@ -4710,8 +4718,18 @@ def main():
                     rc, diff = sh(['git', 'diff', '--'] + sorted(state['touched']) + ['cpu/include'])
                     if diff.strip():
                         open(os.path.join(WORK, 'rejected_att%d.patch' % state['att']), 'w').write(diff)
-                        kept = ('\n  its unfinished edit is saved: restore_rejected(%d) re-applies it:\n%s' % (
-                            state['att'], '\n'.join('    ' + l for l in diff.splitlines()[:80])))
+                        gs = []
+                        for f in sorted(x for x in state['touched'] if x.endswith('.c')):
+                            rc_, head = sh(['git', 'show', 'HEAD:' + f])
+                            if rc_ == 0 and os.path.exists(os.path.join(ROOT, f)):
+                                g_ = added_guards(f, head, open(os.path.join(ROOT, f), encoding='latin-1').read())
+                                if g_: gs.append(g_)
+                        if gs:
+                            kept = ('\n  its unfinished edit added a guard stock does not have (%s): it only hides the '
+                                    'symptom, do NOT restore it -- the bad value it guards against is the lead.' % '; '.join(gs))
+                        else:
+                            kept = ('\n  its unfinished edit is saved: restore_rejected(%d) re-applies it:\n%s' % (
+                                state['att'], '\n'.join('    ' + l for l in diff.splitlines()[:80])))
                 revert(state['touched'])
                 state['prior'] += '\n- attempt %d: ran out of turns without a fix.%s%s' % (
                     state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.',
