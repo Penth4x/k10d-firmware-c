@@ -2,31 +2,44 @@
 # Exposure info) -> "No card in the camera" (show_status_message, on a timeout) -> MENU opens the
 # main menu -> right x3 pages through its tabs -> MENU closes it.
 # input_run.py BIOS OUT "$(grep -v '^#' scripts/scenarios/first_boot.txt | tr -d '\n')"
-# Each screen is entered on its own function, keys fire when the firmware has settled, and each
-# next screen must appear within its deadline or the run FAILS.
+# Event-driven: every key is PRESSED once the firmware has settled (idle=), and RELEASED only when the
+# press has had its effect -- the next screen's entry function, or display_set_layer_b_frame (the
+# display flip every key press causes in stock, 2.5-6.6M instructions after it). Each wait has its own
+# deadline (~N instructions): a press with no effect FAILS the run at that key, instead of the run
+# pressing on blind and the divergence surfacing screens later as a "timing difference".
 fn=get_language_select_screen~300000000:pause;
-idle=20000000:key=down;
-fn=process_event_with_setting_check~100000000:mark;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
 idle=20000000:pause;
-idle=20000000:key=up;
-idle=20000000:key=ret;
-fn=get_or_init_second_first_run_screen~100000000:mark;
-idle=20000000:key=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
 idle=20000000:pause;
-idle=20000000:key=ret;
-fn=cls_1059639c_new~100000000:mark;
-idle=20000000:key=down;
-idle=20000000:key=right;
-idle=20000000:key=up;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
 idle=20000000:pause;
-idle=20000000:key=ret;
-fn=run_mode_event_loop~200000000:mark;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
 idle=20000000:pause;
 fn=show_status_message~1000000000:mark;
 idle=20000000:pause;
-idle=20000000:key=m;
-idle=20000000:key=right;
-idle=20000000:key=right;
-idle=20000000:key=right;
-idle=20000000:key=m;
+idle=5000000:down=m;
+fn=display_set_layer_b_frame~60000000:up=m;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=m;
+fn=display_set_layer_b_frame~60000000:up=m;
 idle=30000000:mark
