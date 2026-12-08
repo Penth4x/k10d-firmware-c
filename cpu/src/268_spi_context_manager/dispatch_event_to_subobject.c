@@ -42,7 +42,10 @@ uint32_t dispatch_event_to_subobject(cls_105d5104 *param_1,int param_2,uint32_t 
                 ((void *)((int)piVar1 + (int)((vtbl_entry*)(iVar2))[3].adj),0x80001,param_3);
     }
   }
-  else if ((param_2 == 0xa0001) || (param_2 == 0xa0010)) {
+  else if (param_2 == 0xa0001) {
+    set_flg_obj(&param_1->field_0x1c, 0x1);
+  }
+  else if (param_2 == 0xa0010) {
     set_flg_obj(&param_1->field_0x1c, 0x2);
   }
   return 1;
