@@ -2305,5 +2305,27 @@ class TestAddedGuards(unittest.TestCase):
         self.assertEqual(dh.added_guards('x.c', before, after), '')
 
 
+class TestCandCenter(unittest.TestCase):
+    """_pairs centres the candidate window on the matching MOMENT (screen anchors), not the same index"""
+    def _sess(self, anch):
+        s = dh.Session.__new__(dh.Session); s._anch = anch; s._cics = {}
+        return s
+
+    def _calls(self, ics):
+        return [('f', 0, (ic,), 0, 0) for ic in ics]
+
+    def test_maps_between_screens(self):
+        # stock screens at 1000 and 2000, candidate's at 800 and 1800: stock ic 1500 <-> candidate ic 1300
+        sess = self._sess([(0, 0), (1000, 800), (2000, 1800)])
+        s = self._calls(range(0, 3000, 10))            # stock call k at ic 10k
+        c = self._calls(range(0, 3000, 10))
+        self.assertEqual(sess._cand_center('t2', s, c, 150), 130)
+
+    def test_no_anchors_keeps_index(self):
+        sess = self._sess([(0, 0)])
+        s = self._calls(range(0, 1000, 10)); c = self._calls(range(0, 1000, 7))
+        self.assertEqual(sess._cand_center('t2', s, c, 42), 42)
+
+
 if __name__ == '__main__':
     unittest.main()

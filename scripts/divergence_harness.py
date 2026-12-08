@@ -1859,6 +1859,40 @@ class Session:
             )
         return self._first_div_cache[context]
 
+    def _anchors(self):
+        """[(stock icount, candidate icount)] of the same moment on both sides: the start, and each screen
+        both runs captured (screen n is the same UI state in both -- frames compare as a sequence)"""
+        if getattr(self, '_anch', None) is not None: return self._anch
+        import frames as FR
+        a = [(0, 0)]
+        try:
+            fs, fc = FR.load(self.case['stock'] + '.frames'), FR.load(self.case['cand'] + '.frames')
+            a += [(x[1], y[1]) for x, y in zip(fs, fc)]
+        except Exception:
+            pass
+        self._anch = sorted(a)
+        return self._anch
+
+    def _cand_center(self, context, s, c, k):
+        """the candidate call index at the moment matching stock call #k of a context (index k itself
+        when there are no screen anchors)"""
+        import bisect
+        anch = self._anchors()
+        if len(anch) < 2 or not (0 <= k < len(s)) or not c: return k
+        ic = s[k][2][0]
+        xs = [p[0] for p in anch]
+        i = bisect.bisect_right(xs, ic) - 1
+        if i + 1 < len(anch) and anch[i + 1][0] > anch[i][0]:
+            (s0, c0), (s1, c1) = anch[i], anch[i + 1]
+            cic = c0 + (ic - s0) * (c1 - c0) / (s1 - s0)
+        else:
+            cic = anch[i][1] + (ic - anch[i][0])
+        cics = getattr(self, '_cics', {}).get(context)
+        if cics is None:
+            cics = [e[2][0] for e in c]
+            self._cics = dict(getattr(self, '_cics', {}), **{context: cics})
+        return min(len(c) - 1, bisect.bisect_left(cics, cic))
+
     def _pairs(self, context, k):
         """(stock idx | None, cand idx | None) pairs around stock call #k, aligned by function"""
         s = self._seq('stock').get(context) or []; c = self._seq('candidate').get(context) or []
@@ -1872,8 +1906,12 @@ class Session:
                 pairs += [(None, j) for j in range(pre_hi, min(len(c), k + W))]
             return s, c, pairs
         tail_lo_s = max(lo_s, first_div)
-        lo_c = max(first_div, k - 3 * W)
-        hi_c = min(len(c), k + 3 * W)
+        # centre the candidate window on the MOMENT that corresponds to stock call #k, not on index k:
+        # the candidate drifts thousands of calls (run 25: screen 11's text was drawn at stock t2 #113750 and
+        # candidate t2 #~109300, so every stock call of that draw had "no candidate counterpart")
+        ck = self._cand_center(context, s, c, k)
+        lo_c = max(first_div, ck - 3 * W)
+        hi_c = min(len(c), ck + 3 * W)
         a = [e[0] for e in s[tail_lo_s:hi_s]]; b = [e[0] for e in c[lo_c:hi_c]]
         sm = _CenteredMatcher(a, b, tail_lo_s, lo_c)
         for op, i1, i2, j1, j2 in sm.get_opcodes():
