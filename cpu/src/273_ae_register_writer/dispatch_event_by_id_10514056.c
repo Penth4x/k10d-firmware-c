@@ -41,6 +41,8 @@ uint32_t dispatch_event_by_id_10514056(cls_105d624c *param_1,int param_2,int *pa
       else {
         if (param_2 == 0x800003) {
           accumulate_lens_data_values((int)(param_1),(int)(0));
+          set_flg_obj(&param_1->field_0x34c, 0x20);
+          goto code_r0x105143aa;
 code_r0x10514390:
           set_flg_obj(&param_1->field_0x34c, 0x40);
           goto code_r0x105143aa;

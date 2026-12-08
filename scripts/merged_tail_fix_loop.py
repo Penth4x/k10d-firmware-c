@@ -38,6 +38,14 @@ The fix: each path passes the constant stock loads on THAT path -- e.g. a local 
 (`bit = 0x40; goto tail;`) and `set_flg_obj(&obj->field_0xcc, bit)` in the tail -- or the call written out
 per path. The fall-through into the tail keeps its own constant.
 
+FR facts that decide which C condition a path belongs to:
+- The instruction right after a `:d` branch/jump/call (its delay slot) runs on BOTH outcomes of the branch,
+  before the branch takes effect: `cmp #0,r4; beq:d L; ldi #1,r0; ldi #0,r0; L:` leaves r0 = (r4 == 0).
+- r4 right after a call is the callee's RETURN value, not the argument it was passed: `call read_x; ...;
+  cmp #0,r4` tests what read_x returned. If the C ignores that return value, keep it (`iVar = read_x(...)`)
+  and test it.
+- `beq`/`bne` after `cmp #0,rN` branch when rN == 0 / != 0. Check the polarity of every condition you write.
+
 How to work:
 - You are given, for each stock path into the tail, the address of the jump and the constant it loads. Use
   stock_disasm around those addresses to see which comparison (which case value / which condition) leads to
