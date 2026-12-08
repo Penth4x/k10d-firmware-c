@@ -138,8 +138,10 @@ if __name__ == '__main__':
     turns = 16
     if '--turns' in argv:
         i = argv.index('--turns'); turns = int(argv[i + 1]); del argv[i:i + 2]
-    files = argv or [os.path.relpath(p, H.ROOT) for p in sorted(glob.glob(os.path.join(H.ROOT, 'cpu', 'src', '*', '*.c')))
-                     if MT.file_missing(p)]
+    # default targets: the detector's report (the C passes only literals at the tail, and misses one of
+    # stock's) -- file_missing alone is the ACCEPTANCE check, too loose as a target list (it cannot tell a
+    # value the C computes from one it lost)
+    files = argv or list(dict.fromkeys(h[0] for h in MT.report() if MT.file_missing(os.path.join(H.ROOT, h[0]))))
     os.makedirs(H.WORK, exist_ok=True)
     for rel in files:
         res, n = fix_file(rel, turns)

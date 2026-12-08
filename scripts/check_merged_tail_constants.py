@@ -25,17 +25,36 @@ XFER = re.compile(r'(bra|bno|beq|bne|bc|bnc|bn|bp|bv|bnv|blt|bge|ble|bgt|bls|bhi
 UNCOND = re.compile(r'(bra|jmp|ret|reti)\b')
 DELAYED = re.compile(r'\w+:d\b')
 
+EXT = re.compile(r'(extsb|extub|extsh|extuh) (r\d+)$')
+
+def ext(op, k):
+    if op == 'extsb': k &= 0xff; return k - 0x100 & 0xffffffff if k & 0x80 else k
+    if op == 'extub': return k & 0xff
+    if op == 'extsh': k &= 0xffff; return k - 0x10000 & 0xffffffff if k & 0x8000 else k
+    return k & 0xffff
+
+def writes(t, reg):
+    """A.writes plus the one-operand extensions (`extsb r6` rewrites r6: `ldi:8 #0xff,r6; extsb r6` is -1)"""
+    m = EXT.match(t)
+    return (m.group(2) == reg) if m else A.writes(t, reg)
+
 def consts_before(ins, k):
-    """{reg: K} for each argument register whose last write in the straight-line run ending just before
-    ins[k] (no control transfer, no delay slot in between) is `ldi #K,reg`"""
-    got, seen = {}, set()
+    """{reg: K} for each argument register whose value at the end of the straight-line run ending just
+    before ins[k] (no control transfer, no delay slot in between) is a constant: `ldi #K,reg`, optionally
+    followed by extensions of reg (applied)"""
+    got, seen, pend = {}, set(), defaultdict(list)
     for j in range(k - 1, max(-1, k - 12), -1):
         t = ins[j][1]
         if XFER.match(t) or (j > 0 and DELAYED.match(ins[j - 1][1])): break
         for reg in ARGS:
-            if reg in seen or not A.writes(t, reg): continue
+            if reg in seen or not writes(t, reg): continue
+            e = EXT.match(t)
+            if e: pend[reg].append(e.group(1)); continue          # still looking for the load
             seen.add(reg); d = LDI.match(t)
-            if d and d.group(2) == reg: got[reg] = int(d.group(1), 0)
+            if d and d.group(2) == reg:
+                K = int(d.group(1), 0)
+                for op in reversed(pend[reg]): K = ext(op, K)
+                got[reg] = K
     return got
 
 def scan(va):
@@ -59,7 +78,7 @@ def scan(va):
         if DELAYED.match(t) and k + 1 < len(ins):
             ds = ins[k + 1][1]; d = LDI.match(ds)
             for reg in ARGS:
-                if A.writes(ds, reg):
+                if writes(ds, reg):
                     if d and d.group(2) == reg: regs[reg] = int(d.group(1), 0)
                     else: regs.pop(reg, None)
         incoming[tgt].append(regs)
@@ -78,7 +97,7 @@ def scan(va):
                 tg = re.search(r'0x([0-9a-f]{8})', t)
                 call = (pc, int(tg.group(1), 16) if tg else r12); break
             if XFER.match(t): break
-            walked |= {reg for reg in ARGS if A.writes(t, reg)}
+            walked |= {reg for reg in ARGS if writes(t, reg)}
         if not call: continue
         for regs in paths:                            # a reg rewritten on the way to the call is not this path's
             for reg, K in regs.items():
@@ -95,13 +114,20 @@ def file_missing(p):
     if not m: return []
     body = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
     have = {int(x, 0) for x in re.findall(r'\b(0x[0-9a-fA-F]+|\d+)[uUlL]*\b', body)}
+    have |= {-int(x, 0) & 0xffffffff for x in re.findall(r'-\s*(0x[0-9a-fA-F]+|\d+)[uUlL]*\b', body)}
+    have |= {ord(c) for c in re.findall(r"'([^'\\])'", body)}
+    have |= {int(x, 16) for x in re.findall(r"'\\x([0-9a-fA-F]{1,2})'", body)}
+    have |= {int(x, 8) for x in re.findall(r"'\\([0-7]{1,3})'", body)}
+    have |= {int(x, 16) for x in re.findall(r'_([0-9a-fA-F]{8})\b', body)}     # DAT_105a8500, s_..._105b3410
+    if re.search(r'\btrue\b', body): have.add(1)
+    if re.search(r'\b(false|NULL)\b', body): have.add(0)
     out = []
     for tgt, reg, ks, callee in scan(int(m.group(2), 16)):
         miss = [k for k in ks if k not in have]
         if miss: out.append((tgt, reg, ks, frdis.nm(callee) if callee else '', miss))
     return out
 
-if __name__ == '__main__':
+def report():
     hits = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
         m = re.search(r'@k10d (\S+) @ 0x([0-9a-f]+)', open(p, encoding='utf-8', errors='replace').read())
@@ -121,6 +147,10 @@ if __name__ == '__main__':
             # 0x400/0x8000/0x8000000 at three sites and still lose stock's 0x4/0x10/0x40)
             if lits and None not in lits and not set(ks) <= lits:
                 hits.append((os.path.relpath(p, ROOT), tgt, reg, ks, nm, sorted(lits)))
+    return hits
+
+if __name__ == '__main__':
+    hits = report()
     print('check_merged_tail_constants: %d call(s) where C never passes some constant of stock\'s merged tail' % len(hits))
     for p, tgt, reg, ks, nm, lits in hits:
         print('  %s  %s() %s: stock {%s}  C {%s}' % (p, nm, reg, ', '.join(hex(k) for k in ks), ', '.join(hex(k) for k in lits)))
