@@ -11,6 +11,7 @@ uint32_t handle_startup_status_check(void *param_1)
 {
   int iVar1;
   uint32_t uVar2;
+  uint32_t bit;
   uintptr_t sp;
   uint8_t *puVar3;
   uint8_t auStack_20 [4];
@@ -40,8 +41,12 @@ uint32_t handle_startup_status_check(void *param_1)
       puVar3[3] = 0;
       register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,0x10,0,0,puVar3[3]);
       release_object_at_offset_0x14_1036dfd0(param_1);
+      bit = 0x7d0;
     }
-    check_kernel_call_success_10459fea(0x7d0);
+    else {
+      bit = 0x3e8;
+    }
+    check_kernel_call_success_10459fea(bit);
     invoke_virtual_slot_two_on_four_objects_1036b766();
     *(uint8_t *)((int)param_1 + 0x2b4) = 0;
     uVar2 = 1;

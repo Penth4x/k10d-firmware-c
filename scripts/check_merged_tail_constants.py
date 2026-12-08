@@ -127,26 +127,32 @@ def file_missing(p):
         if miss: out.append((tgt, reg, ks, frdis.nm(callee) if callee else '', miss))
     return out
 
+def file_report(p):
+    """[(path, tail pc, reg, stock constants, callee, C literals)] for one file: the C passes only literals
+    at the tail callee's calls and misses one of stock's constants"""
+    text = open(p, encoding='utf-8', errors='replace').read()
+    m = re.search(r'@k10d (\S+) @ 0x([0-9a-f]+)', text)
+    if not m: return []
+    hits = []
+    for tgt, reg, ks, callee in scan(int(m.group(2), 16)):
+        nm = frdis.nm(callee) if callee else ''
+        ai = int(reg[1:]) - 4
+        lits = set()
+        if nm:
+            for a, b, args in A.calls(text, nm):
+                if ai < len(args):
+                    mm = re.fullmatch(r'\s*(?:\(\w+\)\s*)?(0x[0-9a-fA-F]+|\d+)\s*', args[ai])
+                    lits.add(int(mm.group(1), 0) if mm else None)
+        # a stock constant the C never passes there: the merge kept other constants (the C may pass
+        # 0x400/0x8000/0x8000000 at three sites and still lose stock's 0x4/0x10/0x40)
+        if lits and None not in lits and not set(ks) <= lits:
+            hits.append((os.path.relpath(p, ROOT), tgt, reg, ks, nm, sorted(lits)))
+    return hits
+
 def report():
     hits = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
-        m = re.search(r'@k10d (\S+) @ 0x([0-9a-f]+)', open(p, encoding='utf-8', errors='replace').read())
-        if not m: continue
-        text = open(p, encoding='utf-8', errors='replace').read()
-        for tgt, reg, ks, callee in scan(int(m.group(2), 16)):
-            # the C file passes ONE literal there: the merge lost the other constants
-            nm = frdis.nm(callee) if callee else ''
-            ai = int(reg[1:]) - 4
-            lits = set()
-            if nm:
-                for a, b, args in A.calls(text, nm):
-                    if ai < len(args):
-                        mm = re.fullmatch(r'\s*(?:\(\w+\)\s*)?(0x[0-9a-fA-F]+|\d+)\s*', args[ai])
-                        lits.add(int(mm.group(1), 0) if mm else None)
-            # a stock constant the C never passes there: the merge kept other constants (the C may pass
-            # 0x400/0x8000/0x8000000 at three sites and still lose stock's 0x4/0x10/0x40)
-            if lits and None not in lits and not set(ks) <= lits:
-                hits.append((os.path.relpath(p, ROOT), tgt, reg, ks, nm, sorted(lits)))
+        hits += file_report(p)
     return hits
 
 if __name__ == '__main__':

@@ -15,9 +15,11 @@ uint32_t dispatch_event_to_object_1039e58c(cls_10564150 *param_1,int param_2,int
   bool bVar1;
   uint32_t uVar2;
   int iVar3;
+  int tail_flg;
   
   if (param_2 == 0x1120067) {
     param_1->field_0xd5 = param_3 == 1;
+    tail_flg = 0x100;
     goto code_r0x1039eb0c;
   }
   bVar1 = false;
@@ -78,6 +80,12 @@ uint32_t dispatch_event_to_object_1039e58c(cls_10564150 *param_1,int param_2,int
         if ((param_2 != 0x1120065) && (param_2 != 0x1120066)) {
           bVar1 = true;
           goto code_r0x1039eb36;
+        }
+        if (param_2 == 0x1120065) {
+          tail_flg = 0x4;
+        }
+        else {
+          tail_flg = 0x40;
         }
         goto code_r0x1039eb0c;
       }
@@ -154,11 +162,23 @@ uint32_t dispatch_event_to_object_1039e58c(cls_10564150 *param_1,int param_2,int
       bVar1 = true;
       goto code_r0x1039eb36;
     }
+    if (param_2 == 0x112006e) {
+      tail_flg = 0x800;
+    }
+    else if (param_2 == 0x112006f) {
+      tail_flg = 0x1000;
+    }
+    else {
+      tail_flg = 0x2000;
+    }
   }
   else if (param_2 != 0x1120075) {
     if (0x1120075 < param_2) {
       if (param_2 == 0x1120076) {
-        if ((param_1->field_0xc0 == '\0') && (param_1->field_0xc1 == '\0')) goto code_r0x1039eb0c;
+        if ((param_1->field_0xc0 == '\0') && (param_1->field_0xc1 == '\0')) {
+          tail_flg = 0x8000;
+          goto code_r0x1039eb0c;
+        }
       }
       else if (param_2 == 0x1120077) {
         param_1->field_0xd7 = 1;
@@ -195,9 +215,13 @@ code_r0x1039eb34:
       goto code_r0x1039eb36;
     }
     param_1->field_0xd8 = 1;
+    tail_flg = 0x10;
+  }
+  else {
+    tail_flg = 0x4000;
   }
 code_r0x1039eb0c:
-  set_flg_obj(&param_1->field_0xcc, 0x8000);
+  set_flg_obj(&param_1->field_0xcc, tail_flg);
   bVar1 = true;
 code_r0x1039eb36:
   if ((!bVar1) && ((param_1->field_0x38 != param_1->field_0x60 || (param_1->field_0x35 != '\0')))) {

@@ -15,6 +15,7 @@
 uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
 
 {
+  int bit;
   if (param_2 != 0x130068) {
     if (param_2 < 0x130069) {
       if (param_2 == 0x50001) {
@@ -39,11 +40,18 @@ uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
         return 1;
       }
       *(int *)&param_1[1].field_0x570 = param_3;
+      bit = 0x200000;
     }
     else if (param_2 != 0x13006b) {
       if (param_2 < 0x13006c) {
         if ((param_2 != 0x130069) && (param_2 != 0x13006a)) {
           return 1;
+        }
+        if (param_2 == 0x130069) {
+          bit = 0x18000000;
+        }
+        else {
+          bit = 0x10000;
         }
       }
       else {
@@ -54,9 +62,24 @@ uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
         if (param_2 != 0x13006e) {
           return 1;
         }
+        bit = 0x40000;
       }
     }
+    else {
+      bit = 0x80000000;
+    }
   }
-  set_flg_obj((uint32_t *)&param_1[1].field_0x580, 0x80000000);
+  else {
+    if (param_3 == 1) {
+      bit = 0x8400000;
+    }
+    else if (param_3 == 2) {
+      bit = 0x400000;
+    }
+    else {
+      bit = 0x800000;
+    }
+  }
+  set_flg_obj((uint32_t *)&param_1[1].field_0x580, bit);
   return 1;
 }

@@ -13,7 +13,7 @@ appears in the file (check_merged_tail_constants.file_missing is empty).
 
   merged_tail_fix_loop.py [FILE ...] [--turns N]     default: every file the detector reports
 """
-import glob, json, os, re, sys
+import glob, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -77,14 +77,34 @@ def paths_into(va, cpc, reg):
     return out
 
 
-def done(s, rel, fn, base_ph):
+# clang's flow-sensitive front-end check (fr30 gcc -O1/-O2 -Wall did not flag a tail variable left unset on
+# two switch cases); target and includes only matter for parsing
+UNINIT = ['clang', '-fsyntax-only', '--target=i386-unknown-none', '-std=gnu89', '-ffreestanding', '-funsigned-char',
+          '-Wno-everything', '-Wuninitialized', '-Wsometimes-uninitialized', '-Wconditional-uninitialized',
+          '-I', '/home/memorai/k10d-firmware-gnu/gnu-compat/include', '-I', 'cpu/include']
+
+def uninit(rel):
+    """gcc's (maybe-)uninitialized warnings for the file, without line numbers (so edits do not shift them)"""
+    r = subprocess.run(UNINIT + [rel], capture_output=True, text=True, cwd=H.ROOT)
+    return sorted(set(re.sub(r'^[^:]*:\d+:\d+:', '', l) for l in r.stderr.splitlines() if 'uninitialized' in l))
+
+
+def done(s, rel, fn, base_ph, base_un):
+    """what still stands between this file and acceptance (empty: accepted). A file can contain every stock
+    constant and still not pass them: assignments to a variable the tail never reads, a literal left at the
+    call, a path that leaves the variable unset -- each is checked separately."""
     g, f, ok = CF.status(s, rel, fn)
-    miss = MT.file_missing(os.path.join(H.ROOT, rel))
+    p = os.path.join(H.ROOT, rel)
     probs = []
     if g or not ok: probs.append('compile: ' + '\n'.join(g) + ('' if f.startswith('compiles') else '\nfcc: ' + f[:1500]))
     if CF.placeholders(rel) > base_ph: probs.append('you added a __frv_reg_unset placeholder: remove it')
-    for cpc, reg, ks, nm, m in miss:
+    for cpc, reg, ks, nm, m in MT.file_missing(p):
         probs.append('%s() at stock 0x%x: %s never passes %s' % (nm, cpc, reg, ', '.join(hex(x) for x in m)))
+    for _, cpc, reg, ks, nm, lits in MT.file_report(p):
+        probs.append('%s() at stock 0x%x: the call(s) still pass only the literal(s) %s -- the tail must pass the '
+                     'value each path chose' % (nm, cpc, ', '.join(hex(x) for x in lits)))
+    new_un = [w for w in uninit(rel) if w not in base_un]
+    if new_un: probs.append('a path reaches the tail without setting the value:\n' + '\n'.join(new_un[:5]))
     return probs
 
 
@@ -95,9 +115,9 @@ def fix_file(rel, turns):
     mp = os.path.join(H.ROOT, 'cpu', 'out', 'firmware.map')
     st = os.path.join(H.TRACES, 'harness_stock_196cdbb317.etr')
     s = H.Session({'cand_map': mp, 'stock': st, 'cand': st})
-    base_ph = CF.placeholders(rel)
+    base_ph = CF.placeholders(rel); base_un = uninit(rel)
     miss = MT.file_missing(os.path.join(H.ROOT, rel))
-    if not miss: return 'already-ok', 0
+    if not miss and not MT.file_report(os.path.join(H.ROOT, rel)): return 'already-ok', 0
     brief = []
     for cpc, reg, ks, nm, m in miss:
         brief.append('Tail call %s() at stock 0x%x, argument register %s. Stock paths into it:' % (nm, cpc, reg))
@@ -127,7 +147,7 @@ def fix_file(rel, turns):
             except Exception as e:
                 res = 'tool error: %s' % e
             msgs.append({'role': 'tool', 'tool_call_id': tc.get('id', name), 'content': str(res)[:6000]})
-        probs = done(s, rel, fn, base_ph)
+        probs = done(s, rel, fn, base_ph, base_un)
         if not probs: return 'fixed', turn + 1
         msgs.append({'role': 'user', 'content': 'Not done yet:\n' + '\n'.join(probs)})
     return 'gave-up', turns
