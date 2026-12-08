@@ -10,6 +10,7 @@ uint32_t store_exposure_value_from_params(cls_105b9574 *param_1,int param_2,int 
 
 {
   int iVar1;
+  uint32_t bit;
   
   if (param_2 != 0x10009) {
     if (param_2 < 0x1000a) {
@@ -24,20 +25,24 @@ uint32_t store_exposure_value_from_params(cls_105b9574 *param_1,int param_2,int 
   iVar1 = *param_3;
   if (iVar1 == 3) {
     param_1->field_0x3c = (param_3[2] * 100) / param_3[3];
+    bit = 0x1000000;
   }
   else if (iVar1 == 0) {
     param_1->field_0x40 = 1;
+    bit = 0x2000000;
   }
   else if (iVar1 == 1) {
     param_1->field_0x44 = param_3[1];
     param_1->field_0x40 = 0;
+    bit = 0x4000000;
   }
   else {
     if (iVar1 != 2) {
       return 0;
     }
     param_1->field_0x40 = 1;
+    bit = 0x8000000;
   }
-  set_flg_obj((void *)&param_1->field_0x34, 0x8000000);
+  set_flg_obj((void *)&param_1->field_0x34, bit);
   return 0;
 }
