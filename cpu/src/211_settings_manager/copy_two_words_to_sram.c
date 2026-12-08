@@ -8,10 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void copy_two_words_to_sram(void)
+uint32_t copy_two_words_to_sram(uint32_t param_1)
 
 {
   _DAT_800491a0/*SDRAM*/ = _DAT_105b8d14/*ROM*/;
   _DAT_800491a4/*SDRAM*/ = _DAT_105b8d18/*ROM*/;
-  return;
+  return param_1;
 }

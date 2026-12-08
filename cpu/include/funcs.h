@@ -9017,7 +9017,7 @@ uint32_t evaluate_state_transition_flags(cls_105b7288 *param_1);
 uint32_t set_state_flag_and_dispatch(cls_105b7288 *param_1,int param_2,int *param_3);
 void store_and_dispatch_buffer_update(int param_1,int *param_2);
 void call_seventh_vtable_slot(int param_1);
-void copy_two_words_to_sram(void);
+uint32_t copy_two_words_to_sram(uint32_t param_1);
 cls_105b72e0 * cls_105b72e0_new(cls_105b72e0 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                 uint32_t param_5,int param_6,int param_7);
 void cls_105b72e0_delete(cls_105b72e0 *param_1,uint param_2);
