@@ -87,6 +87,11 @@ def set_proto_line(fn, line):
     open(FUNCS_H, 'w', encoding='latin-1').writelines(lines)
 
 
+def dirty_files():
+    r = subprocess.run(['git', 'diff', '--name-only', '--', 'cpu/src', 'cpu/include'], capture_output=True, text=True, cwd=H.ROOT)
+    return [l for l in r.stdout.split() if l]
+
+
 def falls_off(rel):
     r = subprocess.run(CLANG_RET + [rel], capture_output=True, text=True, cwd=H.ROOT)
     return [l for l in r.stderr.splitlines() if 'Wreturn-' in l]     # -type: falls off the end; -mismatch: bare `return;`
@@ -157,7 +162,8 @@ def fix_function(fn, info, turns):
     s = H.Session({'cand_map': mp, 'stock': st, 'cand': st})
     s.touched = set(files)          # _guard_refusal looks at these
     base_ph = {f: CF.placeholders(f) for f in files}
-    orig_proto = proto_line(fn)
+    orig_funcs = open(FUNCS_H, encoding='latin-1').read()      # the whole header: an attempt may retype callees too
+    dirty0 = set(dirty_files())
     brief = ['Function %s (stock 0x%x, %s) is declared void but stock returns a value in r4:' % (fn, va, rel)]
     for pc, ss in sorted(src.items()):
         brief.append('  at its ret 0x%x, r4 = %s' % (pc, ' | '.join(sorted(ss))))
@@ -195,9 +201,13 @@ def fix_function(fn, info, turns):
         if not p: return 'fixed', turn + 1
         msgs.append({'role': 'user', 'content': 'Not done yet:\n' + '\n'.join(p)})
     # leave nothing half-done behind: the function, its callers and its prototype go back to HEAD
-    subprocess.run(['git', 'checkout', '--'] + files, cwd=H.ROOT, capture_output=True)
-    set_proto_line(fn, orig_proto)          # only this function's line: funcs.h holds other fixes too
-    H.log('  %s: gave up; reverted %s and its prototype' % (fn, ' '.join(files)))
+    # everything this attempt touched goes back: its listed files, any other C file it edited (a callee it
+    # retyped), and funcs.h as it was when the attempt began (earlier accepted fixes stay)
+    touched = sorted((set(dirty_files()) - dirty0) | set(files))
+    touched = [f for f in touched if f != 'cpu/include/funcs.h']
+    subprocess.run(['git', 'checkout', '--'] + touched, cwd=H.ROOT, capture_output=True)
+    open(FUNCS_H, 'w', encoding='latin-1').write(orig_funcs)
+    H.log('  %s: gave up; reverted %s and funcs.h' % (fn, ' '.join(touched)))
     return 'gave-up', turns
 
 
