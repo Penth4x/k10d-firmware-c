@@ -29,7 +29,24 @@ KEEP = ('read_source', 'stock_disasm', 'edit_source', 'compile', 'set_prototype'
 # 90 minutes on one call after the model retyped heap_free (hundreds of callers). Turning a void function into
 # one that returns a value cannot break a C caller (ignoring a result is legal), and acceptance compiles the
 # function and the callers this fix touches -- so the all-callers sweep is skipped here.
-H.Session._check_prototype_callers = lambda self, names: (0, [])
+_ORIG_CHECK_CALLERS = H.Session._check_prototype_callers
+
+def _params_of(line):
+    m = re.search(r'\((.*)\)', line or '')
+    a = (m.group(1).strip() if m else '')
+    return 0 if a in ('', 'void') else a.count(',') + 1
+
+def _check_callers_if_arity_changed(self, names):
+    """compile the C callers only when a prototype's PARAMETER COUNT changed (init_ctrl_block_17 got a
+    parameter to hand back its incoming r4: a C caller passing nothing would no longer compile)"""
+    head = subprocess.run(['git', 'show', 'HEAD:cpu/include/funcs.h'], capture_output=True, text=True, cwd=H.ROOT).stdout
+    changed = set()
+    for name in names:
+        old = next((l for l in head.splitlines() if re.match(r'\s*[\w\s\*]*\b%s\s*\(' % re.escape(name), l)), None)
+        if _params_of(old) != _params_of(proto_line(name)): changed.add(name)
+    return _ORIG_CHECK_CALLERS(self, changed) if changed else (0, [])
+
+H.Session._check_prototype_callers = _check_callers_if_arity_changed
 H.TOOLS = [t for t in ALL_TOOLS if t['function']['name'] in KEEP]
 
 SYSTEM = """You fix C files of the Pentax K10D firmware (Fujitsu FR CPU, decompiled by Ghidra, compiled by fcc, C89).
