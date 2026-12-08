@@ -15,16 +15,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void check_mode_state_and_dispatch(int param_1)
+uint32_t check_mode_state_and_dispatch(int param_1)
 
 {
+  uint32_t uVar1;
+  uVar1 = (uint32_t)param_1;
   if ((((*(char *)(param_1 + 0x92) == '\0') && (*(char *)(param_1 + 0x93) == '\0')) &&
       (*(char *)(param_1 + 0x1522) == '\0')) &&
      ((*(char *)(param_1 + 0x151d) == '\0' && (*(char *)(param_1 + 0x151e) == '\0')))) {
-    set_mode_state_flag(param_1,1,0);
+    uVar1 = set_mode_state_flag(param_1,1,0);
   }
   if ((*(int *)(param_1 + 0x1500) != 2) && (*(int *)(param_1 + 0x1530) != 0)) {
-    set_state_flag_and_notify(param_1,0);
+    uVar1 = set_state_flag_and_notify(param_1,0);
   }
-  return;
+  return uVar1;
 }

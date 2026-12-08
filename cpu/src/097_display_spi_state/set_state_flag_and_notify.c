@@ -17,22 +17,24 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_state_flag_and_notify(int param_1,int param_2)
+uint32_t set_state_flag_and_notify(int param_1, int param_2)
 
 {
+  uint32_t uVar1;
+  uVar1 = (uint32_t)param_1;
   if (param_2 == 0) {
     if (*(int *)(param_1 + 0x1504) == 2) {
       store_word_at_offset_0x1504(param_1,3);
       eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),(uint)(0x80));
-      set_flag_and_store_byte_1041b406(*(uint32_t *)(param_1 + 0x4c),0);
+      uVar1 = set_flag_and_store_byte_1041b406(*(uint32_t *)(param_1 + 0x4c),0);
       *(uint8_t *)(param_1 + 0x1534) = 1;
     }
   }
   else if (*(int *)(param_1 + 0x1504) == 0) {
     store_word_at_offset_0x1504(param_1,1);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),(uint)(0x40));
-    set_flag_and_store_byte_1041b406(*(uint32_t *)(param_1 + 0x4c),1);
+    uVar1 = set_flag_and_store_byte_1041b406(*(uint32_t *)(param_1 + 0x4c),1);
     *(uint8_t *)(param_1 + 0x1534) = 1;
   }
-  return;
+  return uVar1;
 }
