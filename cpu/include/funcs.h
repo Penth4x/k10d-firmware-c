@@ -9027,7 +9027,7 @@ bool check_and_update_timer_state(cls_105b72e0 *param_1);
 uint32_t dispatch_on_param_two(cls_105b72e0 *param_1,int param_2,uint32_t param_3);
 void update_object_state_and_dispatch_104ac69a(int param_1,int param_2);
 void wait_for_flag_clear_with_timeout(int param_1);
-void copy_three_words_from_rom(void);
+uint32_t copy_three_words_from_rom(uint32_t param_1);
 int extract_bitfield_with_offset(uint packed_value, int field_id, int include_carry);
 byte find_index_in_table(int search_value);
 uint copy_bytes_with_alignment(uint32_t *param_1,uint32_t *param_2,uint param_3,uint param_4);
