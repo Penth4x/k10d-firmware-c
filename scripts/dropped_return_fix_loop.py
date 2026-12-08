@@ -55,7 +55,7 @@ change; it compiles and reports. Each tool call needs a one-sentence `finding`.
 """
 
 CLANG_RET = ['clang', '-fsyntax-only', '--target=i386-unknown-none', '-std=gnu89', '-ffreestanding', '-funsigned-char',
-             '-Wno-everything', '-Wreturn-type', '-I', '/home/memorai/k10d-firmware-gnu/gnu-compat/include', '-I', 'cpu/include']
+             '-Wno-everything', '-Wreturn-type', '-Wreturn-mismatch', '-I', '/home/memorai/k10d-firmware-gnu/gnu-compat/include', '-I', 'cpu/include']
 
 
 def file_of(fn):
@@ -89,7 +89,7 @@ def set_proto_line(fn, line):
 
 def falls_off(rel):
     r = subprocess.run(CLANG_RET + [rel], capture_output=True, text=True, cwd=H.ROOT)
-    return [l for l in r.stderr.splitlines() if 'Wreturn-type' in l]
+    return [l for l in r.stderr.splitlines() if 'Wreturn-' in l]     # -type: falls off the end; -mismatch: bare `return;`
 
 
 def problems(s, fn, files, base_ph):
