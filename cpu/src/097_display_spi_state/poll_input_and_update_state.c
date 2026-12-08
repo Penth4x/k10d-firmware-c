@@ -53,7 +53,12 @@ LAB_1041375e:
     if ((uRam8000fb96 & 7) == 7) {
       iVar3 = (*(code *)0x104efd30/*ROM*/)(*(uint32_t *)&param_1->field_0x5c);
       if (iVar3 == 0) {
-        set_flg_obj((uint32_t *)&param_1[1].field_0x580, 0x4000000);
+        if (param_1[1].field_0x53c != '\0') {
+          set_flg_obj((uint32_t *)&param_1[1].field_0x580, 0xc000000);
+        }
+        else {
+          set_flg_obj((uint32_t *)&param_1[1].field_0x580, 0x4000000);
+        }
       }
       uRam8000fb96 = 0;
       cRam8000fb98 = '\0';
