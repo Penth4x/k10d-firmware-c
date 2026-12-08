@@ -15,7 +15,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void copy_rodata_to_sram_104aabfe(void)
+uint32_t copy_rodata_to_sram_104aabfe(uint32_t param_1)
 
 {
   _DAT_800490b8/*SDRAM*/ = _DAT_105b8cd4/*ROM*/;
@@ -23,5 +23,5 @@ void copy_rodata_to_sram_104aabfe(void)
   _DAT_800490c0/*SDRAM*/ = _DAT_105b8cd4/*ROM*/;
   _DAT_800490c4/*SDRAM*/ = _DAT_105b8cd8/*ROM*/;
   _DAT_800490c8/*SDRAM*/ = _DAT_105b8ce0/*ROM*/;
-  return;
+  return param_1;
 }

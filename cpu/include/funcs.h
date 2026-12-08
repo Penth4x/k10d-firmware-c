@@ -8974,7 +8974,7 @@ void call_helper_with_param_and_field5(uint32_t *param_1);
 uint32_t initialize_sram_pointer_block(uint32_t param_1);
 cls_105b709c * cls_105b709c_new(cls_105b709c *param_1,int param_2);
 void cls_105b709c_delete(cls_105b709c *param_1,uint param_2);
-void copy_rodata_to_sram_104aabfe(void);
+uint32_t copy_rodata_to_sram_104aabfe(uint32_t param_1);
 cls_105b719c * cls_105b719c_new(cls_105b719c *param_1,int param_2);
 void cls_105b719c_delete(cls_105b719c *param_1,uint param_2);
 void copy_rodata_block_to_sram(void);
