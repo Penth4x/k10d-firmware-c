@@ -552,6 +552,40 @@ def _c_mask(src):
             i += 1
     return ''.join(out)
 
+_COND_C = re.compile(r'\bif\s*\(|\bwhile\s*\(|\bfor\s*\(|\?|&&|\|\|')
+_COND_ASM = re.compile(r'(beq|bne|bc|bnc|bn|bp|bv|bnv|blt|bge|ble|bgt|bls|bhi)(:d)?\b')
+
+def c_tests(src):
+    """how many tests (if / while / for / ?: / && / ||) a C source makes, comments and literals ignored"""
+    return len(_COND_C.findall(_c_mask(src)))
+
+def stock_cond_branches(va):
+    """conditional branches in stock's function at va (its whole catalogued body, not just up to the first
+    ret); None when the catalog has no range for it"""
+    import etr, bisect, frdis
+    M = maps_for(None)
+    k = bisect.bisect_right(M.starts, va) - 1
+    if k < 0 or M.starts[k] != va or M.ends[k] <= va: return None
+    n, pc = 0, va
+    while pc < M.ends[k]:
+        t, L = frdis.dis1(pc)
+        if _COND_ASM.match(t): n += 1
+        pc += L
+    return n
+
+def added_guards(rel, before, after):
+    """'' or why the edit of one C file adds a test its stock function does not have: a NULL / range guard
+    around a crash hides the crash and leaves the bad value (whose origin is the bug) in place. Counted, not
+    parsed: the edit raised the C's number of tests above stock's number of conditional branches."""
+    m = re.search(r'@k10d (\S+) @ 0x([0-9a-f]+)', after)
+    if not m: return ''
+    tb, ta = c_tests(before), c_tests(after)
+    if ta <= tb: return ''
+    sb = stock_cond_branches(int(m.group(2), 16))
+    if sb is None or ta <= sb: return ''
+    return ('%s: your edit adds a test (the C now makes %d, it made %d) but stock\'s %s has only %d conditional '
+            'branch%s' % (rel, ta, tb, m.group(1), sb, '' if sb == 1 else 'es'))
+
 
 _ROM_GLOBAL_REASON = (
     'cpu/link.opt only specifies -sc CODE=0x10840000 (no RAM DATA/BSS section), so fcc links '
@@ -3558,6 +3592,18 @@ class Session:
         if bad:
             return ('NOT SUBMITTED: edited files do not compile -- fix them first (a changed signature needs '
                     'set_prototype too):\n' + '\n'.join(bad))
+        guards = []
+        for f in sorted(x for x in self.touched if x.endswith('.c')):
+            rc_, head = sh(['git', 'show', 'HEAD:' + f])
+            if rc_ != 0: continue
+            g_ = added_guards(f, head, open(os.path.join(ROOT, f), encoding='latin-1').read())
+            if g_: guards.append(g_)
+        if guards:
+            return ('NOT SUBMITTED: your edit adds a check stock does not make:\n  ' + '\n  '.join(guards) +
+                    '\nA guard (NULL / zero / range test) that stock lacks hides the symptom: stock runs this code '
+                    'unguarded because in stock the value is never bad. The bug is where the bad value comes from '
+                    '-- find who passed or stored it (last_writer, compare_args, align on the caller) and fix that. '
+                    'Revert the guard (revert_file or edit_source).')
         protos = self._all_changed_prototypes()
         if protos:
             _, pfail = self._check_prototype_callers(protos)

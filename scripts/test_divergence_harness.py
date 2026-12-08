@@ -2278,5 +2278,32 @@ class TestWritableGlobalGuard(unittest.TestCase):
         self.assertIn('static const', g)
 
 
+class TestAddedGuards(unittest.TestCase):
+    """submit refuses a test the stock function does not make (run 25: a NULL-vtable guard around the
+    post-MENU crash in invoke_virtual_then_call_helper_10494188, whose stock code has no branch at all)"""
+    HDR = '/* @k10d invoke_virtual_then_call_helper_10494188 @ 0x10494188\n * @end */\n'
+    BODY = 'uint32_t f(int a, int b)\n{\n  %s\n  return 1;\n}\n'
+
+    def test_c_tests_ignore_comments_and_strings(self):
+        self.assertEqual(dh.c_tests('/* if (x) */ "a && b" x = y;'), 0)
+        self.assertEqual(dh.c_tests('if (a && b) x = c ? 1 : 2;'), 3)
+
+    def test_guard_where_stock_has_no_branch_is_refused(self):
+        before = self.HDR + self.BODY % 'g(b);'
+        after = self.HDR + self.BODY % 'if (b != 0) g(b);'
+        self.assertIn('adds a test', dh.added_guards('x.c', before, after))
+
+    def test_unchanged_test_count_passes(self):
+        src = self.HDR + self.BODY % 'g(b);'
+        self.assertEqual(dh.added_guards('x.c', src, src), '')
+
+    def test_test_within_stocks_branches_passes(self):
+        # set_flag_and_store_byte_1041b406 has one conditional branch in stock: a split by param_2 is faithful
+        hdr = '/* @k10d set_flag_and_store_byte_1041b406 @ 0x1041b406\n * @end */\n'
+        before = hdr + self.BODY % 'g(1);'
+        after = hdr + self.BODY % 'if (b != 0) g(0x10); else g(2);'
+        self.assertEqual(dh.added_guards('x.c', before, after), '')
+
+
 if __name__ == '__main__':
     unittest.main()
