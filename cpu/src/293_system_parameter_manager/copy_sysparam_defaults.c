@@ -16,10 +16,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void copy_sysparam_defaults(void)
+uint32_t copy_sysparam_defaults(uint32_t param_1)
 
 {
   _DAT_8005b158/*SDRAM*/ = _DAT_105b8d14/*ROM*/;
   _DAT_8005b15c/*SDRAM*/ = _DAT_105b8d18/*ROM*/;
-  return;
+  return param_1;
 }

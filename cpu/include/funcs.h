@@ -12783,7 +12783,7 @@ uint32_t reset_sysparam_store_state(cls_106210ec *param_1);
 void set_sysparam_store_mode(cls_106210ec *param_1,int param_2);
 uint32_t check_sysparam_store_condition(cls_106210ec *param_1, uint32_t, uint32_t);
 uint32_t apply_sysparam_override(cls_106210ec *param_1,int param_2,int *param_3);
-void copy_sysparam_defaults(void);
+uint32_t copy_sysparam_defaults(uint32_t param_1);
 uint32_t get_sysparam_store_instance(void);
 void initialize_sysparam_flag_if_empty(char *param_1);
 uint8_t read_sysparam_byte(uint8_t *param_1);
