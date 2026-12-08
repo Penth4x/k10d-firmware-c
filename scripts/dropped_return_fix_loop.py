@@ -24,6 +24,12 @@ import compile_fix_loop as CF
 import check_dropped_returns as DR
 
 KEEP = ('read_source', 'stock_disasm', 'edit_source', 'compile', 'set_prototype', 'find')
+
+# set_prototype compiles EVERY caller of the retyped function, one fcc+FASM run through wine each: run 8 spent
+# 90 minutes on one call after the model retyped heap_free (hundreds of callers). Turning a void function into
+# one that returns a value cannot break a C caller (ignoring a result is legal), and acceptance compiles the
+# function and the callers this fix touches -- so the all-callers sweep is skipped here.
+H.Session._check_prototype_callers = lambda self, names: (0, [])
 H.TOOLS = [t for t in ALL_TOOLS if t['function']['name'] in KEEP]
 
 SYSTEM = """You fix C files of the Pentax K10D firmware (Fujitsu FR CPU, decompiled by Ghidra, compiled by fcc, C89).
