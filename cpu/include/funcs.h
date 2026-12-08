@@ -6554,7 +6554,7 @@ uint32_t convert_time_to_ticks(uint32_t,int *,ushort *);
 int read_table_entry_with_offset(uint32_t param_1,int param_2,int param_3);
 bool call_helper_with_two_word_struct(uint32_t param_1,ushort *param_2);
 bool query_two_word_result(uint32_t param_1,uint16_t *param_2);
-void compute_two_derived_values(void);
+uint32_t compute_two_derived_values(uint32_t param_1);
 uint32_t get_or_create_singleton_object_1046d20c(void);
 void init_subobject_slot2(void *param_1);
 uint32_t invoke_virtual_slot_3_on_child_1046d280(cls_105a9000 *param_1);
