@@ -18,11 +18,12 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_mode_state_flag(int param_1,int param_2,int param_3)
+uint32_t set_mode_state_flag(int param_1,int param_2,int param_3)
 
 {
   char cVar1;
-  int iVar2;
+  uint32_t iVar2;
+  uint32_t uVar3;
   
   iVar2 = get_or_create_sram_object_1039fa94();
   cVar1 = *(char *)(*(int *)(iVar2 + 4) + 0x35);
@@ -30,15 +31,18 @@ void set_mode_state_flag(int param_1,int param_2,int param_3)
     if (((cVar1 == '\x01') || (param_3 != 0)) && (iVar2 = call_single_helper_104185ec(), iVar2 == 0)) {
       eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),8);
       dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130002,0);
-      eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),8,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+      uVar3 = eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),8,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
       *(uint8_t *)(param_1 + 0x151f) = 0;
+      return uVar3;
     }
+    return iVar2;
   }
-  else if ((cVar1 == '\0') || (param_3 != 0)) {
+  if ((cVar1 == '\0') || (param_3 != 0)) {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),4);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130001,0);
-    eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),4,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+    uVar3 = eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),4,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     *(uint8_t *)(param_1 + 0x151f) = 1;
+    return uVar3;
   }
-  return;
+  return iVar2;
 }

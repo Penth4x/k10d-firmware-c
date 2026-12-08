@@ -3017,7 +3017,7 @@ void clear_flag_and_dispatch_event(int param_1);
 void check_and_trigger_event(int param_1);
 uint32_t toggle_state_flag_0x20000000(int param_1);
 void set_flag_and_toggle_state(int param_1,int param_2);
-void set_mode_state_flag(int param_1,int param_2,int param_3);
+uint32_t set_mode_state_flag(int param_1,int param_2,int param_3);
 uint32_t check_state_flag_at_offset(int param_1);
 uint32_t classify_mode_from_flags(int param_1);
 uint32_t call_single_helper_104185ec(void);
