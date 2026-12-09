@@ -26,50 +26,19 @@ int validate_update_parameter_block(uint8_t *cfg)
   uint entry_count;
   uint block_count;
   uint total_size;
-  uintptr_t sp;
-  uint8_t buf[11];
-  uint8_t buf_lo;
-  uint8_t buf_hi;
-  byte buf_entry_count;
-  uint8_t buf_size_lo;
-  uint8_t buf_size_hi;
-  byte buf_stride;
-  uint8_t buf_block_lo;
-  uint8_t buf_block_hi;
-  uint8_t buf_offset_lo;
-  uint8_t buf_offset_hi;
-  uint8_t buf_data_lo;
-  uint8_t buf_data_mid1;
-  uint8_t buf_data_mid2;
-  uint8_t buf_data_hi;
-  uint8_t buf_alt_lo;
-  uint8_t buf_alt_hi;
-  uint8_t buf_alt2_lo;
-  uint8_t buf_alt2_mid1;
-  uint8_t buf_alt2_mid2;
-  uint8_t buf_alt2_hi;
-  byte buf_ver_lo;
-  uint8_t buf_ver_hi;
-  uint8_t buf_tail_lo;
-  uint8_t buf_tail_hi;
-  uint8_t buf_ext_lo;
-  uint8_t buf_ext_mid1;
-  uint8_t buf_ext_mid2;
-  uint8_t buf_ext_hi;
-  char magic1;
-  char magic2;
-  byte version;
+  /* the boot sector, read whole (stock: 512 bytes at r14-0x214); its BPB fields by offset */
+  uint8_t sec[512];
   uint computed_offset;
   uint aligned_size;
   int out_val;
 
-  status = write_buffer_via_virtual_method(cfg, 0, 1, buf, &out_val);
+  status = write_buffer_via_virtual_method(cfg, 0, 1, sec, &out_val);
   if (status == 0) {
-    if ((magic1 == 'U') && (magic2 == 0xaa)) {
-      if ((version == 0xf0) || (0xf7 < version)) {
-        *(uint *)(cfg + 0xc) = (uint)CONCAT11(buf_hi, buf_lo);
-        if (CONCAT11(buf_hi, buf_lo) == 0x200) {
-          entry_count = (uint)buf_entry_count;
+    if ((sec[0x1fe] == 'U') && (sec[0x1ff] == 0xaa)) {
+      if ((sec[0x15] == 0xf0) || (0xf7 < sec[0x15])) {
+        *(uint *)(cfg + 0xc) = (uint)CONCAT11(sec[0x0c], sec[0x0b]);
+        if (CONCAT11(sec[0x0c], sec[0x0b]) == 0x200) {
+          entry_count = (uint)sec[0x0d];
           *(uint *)(cfg + 0x14) = entry_count;
           if (((entry_count == 0) || (0x80 < entry_count)) ||
               (entry_count = log2_of_power_of_two(entry_count), (int)entry_count < 0)) {
@@ -79,33 +48,33 @@ int validate_update_parameter_block(uint8_t *cfg)
             *(int *)(cfg + 0x10) = *(int *)(cfg + 0xc) * *(int *)(cfg + 0x14);
             *(uint *)(cfg + 0x18) =
                 (uint)(*(int *)(cfg + 0xc) * *(int *)(cfg + 0x14)) >> 5;
-            *(uint *)(cfg + 0x30) = (uint)CONCAT11(buf_size_hi, buf_size_lo);
-            if (CONCAT11(buf_size_hi, buf_size_lo) == 0) {
+            *(uint *)(cfg + 0x30) = (uint)CONCAT11(sec[0x0f], sec[0x0e]);
+            if (CONCAT11(sec[0x0f], sec[0x0e]) == 0) {
               status = -0x38e;
             }
             else {
-              *(uint *)(cfg + 0x24) = (uint)buf_stride;
-              if (buf_stride == 0) {
+              *(uint *)(cfg + 0x24) = (uint)sec[0x10];
+              if (sec[0x10] == 0) {
                 status = -0x38e;
               }
               else {
-                *(uint *)(cfg + 0x1c) = (uint)CONCAT11(buf_block_hi, buf_block_lo);
+                *(uint *)(cfg + 0x1c) = (uint)CONCAT11(sec[0x12], sec[0x11]);
                 aligned_size = unsigned_divide(
-                    ((uint)CONCAT11(buf_block_hi, buf_block_lo) * 0x20 +
+                    ((uint)CONCAT11(sec[0x12], sec[0x11]) * 0x20 +
                      *(uint *)(cfg + 0xc)) - 1,
                     *(uint *)(cfg + 0xc));
-                *(uint *)(cfg + 0x20) = (uint)CONCAT11(buf_offset_hi, buf_offset_lo);
-                if ((CONCAT11(buf_offset_hi, buf_offset_lo) == 0) &&
-                    (status = CONCAT13(buf_data_hi,
-                        CONCAT12(buf_data_mid2, CONCAT11(buf_data_mid1, buf_data_lo))),
+                *(uint *)(cfg + 0x20) = (uint)CONCAT11(sec[0x14], sec[0x13]);
+                if ((CONCAT11(sec[0x14], sec[0x13]) == 0) &&
+                    (status = CONCAT13(sec[0x23],
+                        CONCAT12(sec[0x22], CONCAT11(sec[0x21], sec[0x20]))),
                      *(int *)(cfg + 0x20) = status, status == 0)) {
                   status = -0x38e;
                 }
                 else {
-                  entry_count = (uint)CONCAT11(buf_alt_hi, buf_alt_lo);
+                  entry_count = (uint)CONCAT11(sec[0x17], sec[0x16]);
                   if (entry_count == 0) {
-                    status = CONCAT13(buf_alt2_hi,
-                        CONCAT12(buf_alt2_mid2, CONCAT11(buf_alt2_mid1, buf_alt2_lo)));
+                    status = CONCAT13(sec[0x27],
+                        CONCAT12(sec[0x26], CONCAT11(sec[0x25], sec[0x24])));
                     *(int *)(cfg + 0x3c) = status;
                     if (status == 0) {
                       return -0x38e;
@@ -180,19 +149,19 @@ int validate_update_parameter_block(uint8_t *cfg)
                       entry_count = unsigned_divide(
                           ((block_count + 2) * 4 + *(uint *)(cfg + 0xc)) - 1,
                           *(uint *)(cfg + 0xc));
-                      total_size = CONCAT13(buf_ext_hi,
-                          CONCAT12(buf_ext_mid2, CONCAT11(buf_ext_mid1, buf_ext_lo)));
+                      total_size = CONCAT13(sec[0x2f],
+                          CONCAT12(sec[0x2e], CONCAT11(sec[0x2d], sec[0x2c])));
                       *(uint *)(cfg + 0x28) = total_size;
                       if ((total_size < 2) || (*(uint *)(cfg + 0x4c) < total_size)) {
                         return -0x38e;
                       }
                       *(uint32_t *)(cfg + 0x34) = 0;
-                      if ((buf_ver_lo & 0x8f) != 0) {
+                      if ((sec[0x28] & 0x8f) != 0) {          /* BPB_ExtFlags32 */
                         return -0x321;
                       }
-                      *(uint *)(cfg + 0x40) = (uint)CONCAT11(buf_ver_hi, buf_ver_lo);
-                      *(uint *)(cfg + 0x2c) = (uint)CONCAT11(buf_tail_hi, buf_tail_lo);
-                      if (CONCAT11(buf_tail_hi, buf_tail_lo) == 0) {
+                      *(uint *)(cfg + 0x40) = (uint)CONCAT11(sec[0x2b], sec[0x2a]);   /* BPB_FSVer32 */
+                      *(uint *)(cfg + 0x2c) = (uint)CONCAT11(sec[0x31], sec[0x30]);
+                      if (CONCAT11(sec[0x31], sec[0x30]) == 0) {
                         return -0x38e;
                       }
                     }

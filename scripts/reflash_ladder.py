@@ -3,7 +3,10 @@
 
 Boots the first image, then for each next image: puts it on a FAT card as FWDC162B.BIN, powers on
 with MENU held, answers the prompt (UP = YES, OK), lets the update run, and requires the flash the
-emulator saves to equal the new image byte for byte (main 8 MiB + companion 256 KiB). The saved
+emulator saves to equal the new image byte for byte (main 8 MiB + companion 256 KiB) outside the
+per-unit sectors and the boot block, which the updater does not write and which must keep the old
+camera's contents (docs/recovery.md: 0x6000 and 0x7E0000; 1.10 ships zeros at 0x60D4 that later
+releases leave blank; the boot block differs between 1.11 and 1.20). The saved
 image is the next rung's boot image, so each update also starts from a camera the previous one
 produced. After each update the saved flash is also booted normally (no MENU, no card) and its
 screens must equal a normal boot of the release image itself.
@@ -31,6 +34,21 @@ def version(img):
     return '%d.%02d' % (v // 0x100, v % 0x100)
 
 
+# flash offsets [start, end) the user update never writes: the per-unit sectors, and the boot block
+# (the raw-SD recovery loader; 1.20 changed it, a 1.11 camera updated to 1.20 keeps the 1.11 one)
+PER_UNIT = ((0x6000, 0x8000), (0x7E0000, 0x7F0000), (0xF0000, 0x100000))
+
+
+def compare(got, want, before):
+    """byte differences from the release outside the per-unit sectors, and changes inside them"""
+    keep = bytearray(len(want))
+    for a, b in PER_UNIT:
+        keep[a:b] = b'\x01' * (b - a)
+    diff = [i for i in range(min(len(got), len(want))) if got[i] != want[i] and not keep[i]]
+    moved = [i for a, b in PER_UNIT for i in range(a, b) if got[i] != before[i]]
+    return diff, moved
+
+
 def rung(work, n, boot, target):
     d = os.path.join(work, 'rung%d' % n)
     shutil.rmtree(d, ignore_errors=True)
@@ -48,13 +66,12 @@ def rung(work, n, boot, target):
     shots = FR.load(frames) if os.path.isdir(frames) else []
     if not os.path.exists(saved):
         return False, 'no flash saved (nothing was written); %d screens' % len(shots), d
-    want = open(target, 'rb').read()
-    got = open(saved, 'rb').read()
-    if got == want:
-        return True, 'saved flash == target (%d screens)' % len(shots), d
-    diff = [i for i in range(min(len(got), len(want))) if got[i] != want[i]]
-    return False, '%d bytes differ, first 0x%x last 0x%x; %d screens' % (
-        len(diff), diff[0] if diff else -1, diff[-1] if diff else -1, len(shots)), d
+    want, got, before = (open(p, 'rb').read() for p in (target, saved, boot))
+    diff, moved = compare(got, want, before)
+    if not diff and not moved and len(got) == len(want):
+        return True, 'saved flash == target outside the per-unit sectors, which are kept (%d screens)' % len(shots), d
+    return False, '%d bytes differ from the release, first 0x%x last 0x%x; %d per-unit bytes changed; %d screens' % (
+        len(diff), diff[0] if diff else -1, diff[-1] if diff else -1, len(moved), len(shots)), d
 
 
 def normal_boot(d, img, tag):

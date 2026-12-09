@@ -38,8 +38,8 @@ int write_buffer_via_virtual_method(void *obj, int dst_offset, uint remaining,
     if (remaining < *chunk_size_ptr)
       chunk_len = remaining;
 
-    /* vtable slot at offset 0x58; first arg is the object's own field at 0x60 */
-    call_result = ((vtbl_entry *)((int)obj))[11].fn(
+    /* the block device's read function: a pointer field at +0x58 (+0x5c is write), argument at +0x60 */
+    call_result = (*(int (**)())((int)obj + 0x58))(
                       *(uint32_t *)((int)obj + 0x60),
                       dst_offset, chunk_len, src_buf);
 
