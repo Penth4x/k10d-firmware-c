@@ -66,7 +66,21 @@ Code: `init_subsystem_and_enter_loop` @`0x100F0808`, `write_buffer_in_chunks_100
    **No word-sum check.**
 5. Set `0x5000010E` bit 0, copy the 1096-byte recovery flasher from the boot block to
    `0x80000000`, `CALL 0x80000002`. It writes the mode-1 sector list, with the boot block
-   last. Failure in either stage ends in `__halt()`.
+   last.
+
+On failure:
+- **Stage 1 fails** (card read fails, or the model word / `0x1F8` marker does not match): the
+  function returns and the camera **boots normally**. Trying the trigger with no card, or with
+  the wrong card, is harmless. [static]
+- **Stage 2 fails** (the 8 MB read fails, or a marker does not match): `__halt()`. Nothing has
+  been written yet. [static]
+
+**Power loss during recovery is the one unrecoverable case.** The flasher erases
+`0x10010000–0x100EFFFF` in a loop that stops before the boot block, writes the header, vector and
+`0x10008000` sectors, then rewrites the 64 KB boot block (`0x100F0000`, length `0x8000`) as its
+**last** step. The mode-1 path ends the same way. If power is lost during that final step, the
+recovery loader itself is gone, and no software path is left. Use a full battery or the AC
+adapter. [static] / [inf]
 
 **Card format that follows [inf]:** the main section (`FWDC162B.BIN` bytes
 `0x000000–0x7FFFFF`) written raw from sector 0, e.g.
