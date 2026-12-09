@@ -19,32 +19,21 @@ int copy_and_dispatch_buffer(void *param_1,void *param_2)
 
 {
   int iVar1;
-  int iVar2;
-  uintptr_t sp;
-  uint32_t auStack_28 [4];
-  uint8_t local_18 [4];
-  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
-    uint32_t uStack_14;  /* +0x00 */
-    uint8_t local_10[8];  /* +0x04 */
-  } _cfg_14;
-  
-  alloc_and_zero_two_words_1045bc0e(_cfg_14.local_10);
-  store_two_words_to_memory(_cfg_14.local_10,0,0);
-  iVar1 = 0x10;
-  do {
-    iVar2 = iVar1 + -4;
-    *(uint32_t *)(_cfg_14.local_10 + iVar1 + -0x1c) = *(uint32_t *)(iVar2 + (int)param_2);
-    iVar1 = iVar2;
-  } while (iVar2 != 0);
-  iVar1 = 8;
-  do {
-    iVar2 = iVar1 + -4;
-    *(uint32_t *)((int)auStack_28 + iVar1 + 0xc) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar1);
-    iVar1 = iVar2;
-  } while (iVar2 != 0);
-  iVar1 = construct_object_from_two_buffers(param_1,auStack_28,0,local_18);
-  free_heap_block_if_flagged_1045bc54(local_18,2);
+  int k;
+  uint32_t auStack_28 [4];         /* stock SP-0x28: the 16-byte copy of param_2 */
+  uint32_t pair_18 [2];            /* stock SP-0x18..SP-0x10: copy of pair_10 */
+  uint32_t pair_10 [2];            /* stock SP-0x10..SP-0x8 */
+
+  alloc_and_zero_two_words_1045bc0e(pair_10);
+  store_two_words_to_memory(pair_10,0,0);
+  for (k = 3; k >= 0; k--) {
+    auStack_28[k] = ((uint32_t *)param_2)[k];
+  }
+  pair_18[1] = pair_10[1];
+  pair_18[0] = pair_10[0];
+  iVar1 = construct_object_from_two_buffers(param_1,auStack_28,0,pair_18);
+  free_heap_block_if_flagged_1045bc54(pair_18,2);
   destroy_text_widget(auStack_28,2);
-  free_heap_block_if_flagged_1045bc54(_cfg_14.local_10,2);
+  free_heap_block_if_flagged_1045bc54(pair_10,2);
   return iVar1;
 }
