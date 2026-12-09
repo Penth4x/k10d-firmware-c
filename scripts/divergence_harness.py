@@ -97,13 +97,17 @@ def scenario_card(spec):
         os.rename(card + '.tmp', card)
     return card
 
-def stock_cache_hash(script_or_steps, mode=None):
+def stock_cache_hash(script_or_steps, mode=None, scenario=True):
     """Hash keying cached stock artefacts by HW_MODE, script/steps and the scenario's own environment."""
     m = HW_MODE if mode is None else mode
     if m not in HW_MODES:
         raise ValueError('unknown HW_MODE %r (expected one of %s)' % (m, sorted(HW_MODES)))
     body = ';'.join(script_or_steps) if isinstance(script_or_steps, (list, tuple)) else str(script_or_steps)
-    if SCENARIO_ENV:
+    # what stock does depends on the emulator too: the mode's settings and the qemu build are in the key,
+    # so switching either regenerates the stock artefacts instead of comparing against another model's
+    q = os.stat(QEMU) if os.path.exists(QEMU) else None
+    body += '\0%s\0%s' % (sorted(HW_MODES[m].items()), (q.st_size, int(q.st_mtime)) if q else '')
+    if SCENARIO_ENV and scenario:
         body += '\0' + ';'.join('%s=%s' % kv for kv in sorted(SCENARIO_ENV.items()))
     return hashlib.sha1(('%s\0%s' % (m, body)).encode()).hexdigest()[:10]
 FIXERS = {   # class fixers the model may run (name -> argv after the script); dry run unless apply
@@ -164,14 +168,43 @@ BOOT_INPUT = 'quiet=50000000~400000000:exit'
 
 def stock_boot_path(mode=None):
     m = HW_MODE if mode is None else mode
-    return os.path.join(TRACES, 'stock_boot_quiet50m_%s_%s.etr' % (m, stock_cache_hash(BOOT_INPUT, mode=m)))
+    return os.path.join(TRACES, 'stock_boot_quiet50m_%s_%s.etr' % (m, stock_cache_hash(BOOT_INPUT, mode=m, scenario=False)))
 
 STOCK_BOOT = stock_boot_path()
 
-def boot_trace(image, et):
+def boot_trace(image, et, extra_env=None):
     rc, out = sh('FRN_INPUT=%s FRN_ETRACE=%s %s -machine k10d -bios %s -display none -serial null -monitor none'
-                 % (BOOT_INPUT, et, QEMU, image), timeout=3600, env=qemu_env())
+                 % (BOOT_INPUT, et, QEMU, image), timeout=3600, env=qemu_env(extra_env))
     return rc, out
+
+# Tasks that follow the companion MCU's timing diverge from stock in ANY build whose instruction counts
+# differ -- stock itself diverges from stock when the companion runs at a slightly different speed. So,
+# measured rather than assumed: stock is traced with the companion at FRN_COMPANION_RATIO 3 and 5 (its
+# default is 4) and, per task, the earliest call at which stock diverges from itself is kept. A candidate
+# divergence in such a task at or after that call is timing, not a regression; an earlier one still fails.
+JITTER_RATIOS = (3, 5)
+
+def first_div_call(line):
+    m = re.search(r'divergence at call #(\d+)', line)
+    return int(m.group(1)) if m else None
+
+def stock_jitter(sb):
+    """{task: earliest call at which stock diverges from itself under companion-timing jitter}"""
+    cache = sb + '.jitter.json'
+    if os.path.exists(cache): return json.load(open(cache))
+    jit = {}
+    for r in JITTER_RATIOS:
+        jt = sb[:-4] + '_ratio%d.etr' % r
+        if not os.path.exists(jt):
+            rc, out = boot_trace(STOCK_BIN, jt, {'FRN_COMPANION_RATIO': str(r)})
+            if rc != 0: return {}
+        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', sb, jt, '--ctx', '0'], timeout=3600)
+        for l in diff.splitlines():
+            m = re.match(r'^(t\d+):', l)
+            k = first_div_call(l) if m and 'identical' not in l else None
+            if k is not None: jit[m.group(1)] = min(k, jit.get(m.group(1), k))
+    json.dump(jit, open(cache, 'w'))
+    return jit
 
 def gate():
     """regression over the boot (until it has settled): stock share, etr diff, BADPC"""
@@ -189,9 +222,12 @@ def gate():
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', sb, et, '--ctx', '6', '--deref'], timeout=3600,
                   env=dict(ENV, ETR_MAP=cm))
     bad = [l for l in diff.splitlines() if re.match(r'^t\d+:', l) and 'identical' not in l]
+    jit = stock_jitter(sb) if bad else {}
+    timing = [l for l in bad if l.split(':')[0] in jit and (first_div_call(l) or 0) >= jit[l.split(':')[0]]]
+    bad = [l for l in bad if l not in timing]
     ident = len(re.findall(r'^t\d+: \d+ calls identical', diff, re.M))
     ok = settled and not badpc and pct < 1.0 and not bad
-    return ok, dict(settled=settled, badpc=badpc, stock_share=pct, identical=ident, diverging=bad, diff=diff,
+    return ok, dict(settled=settled, badpc=badpc, stock_share=pct, identical=ident, diverging=bad, timing=timing, diff=diff,
                     stock=sb, cand=et, cand_map=cm, out=out[-4000:])
 
 def scenario_steps(path):
