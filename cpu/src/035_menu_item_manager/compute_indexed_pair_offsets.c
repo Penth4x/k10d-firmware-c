@@ -28,11 +28,11 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
   int iVar2;
   int iVar3;
   int copy_count;
-  uint32_t pair_buf_lo;
-  uint32_t pair_buf_hi;
-  uint8_t scratch_buf[8];
+  /* stock frame: a two-word pair, then 8 scratch bytes the copy loop fills through the pair's second
+   * word (+4, +8) -- one buffer, so the layout cannot depend on how fcc places separate locals */
+  uint32_t frame_buf[4];
 
-  alloc_two_word_pair_1045bc2e(&pair_buf_lo, 0, 0);
+  alloc_two_word_pair_1045bc2e(frame_buf, 0, 0);
 
   switch (cmd_index) {
   case 0:
@@ -106,7 +106,7 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
               (*(short *)(*(int *)(obj_ptr + 0xc) + 8) + obj_ptr,0);
     goto LAB_1038bc60;
   }
-  store_two_words_to_memory(&pair_buf_lo,iVar2,iVar3);
+  store_two_words_to_memory(frame_buf,iVar2,iVar3);
   (((vtbl_entry*)(*(int *)(obj_ptr + 0xc)))[29].fn)
             (((vtbl_entry*)(*(int *)(obj_ptr + 0xc)))[29].adj + obj_ptr,dst_base);
   iVar3 = *(int *)(obj_ptr + 0xc);
@@ -114,12 +114,12 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
   iVar2 = 8;
   do {
     copy_count = iVar2 + -4;
-    *(uint32_t *)((int)&pair_buf_hi + iVar2) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2);
+    *(uint32_t *)((int)&frame_buf[1] + iVar2) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2);
     iVar2 = copy_count;
   } while (copy_count != 0);
-  (((vtbl_entry*)(iVar3))[2].fn)(this_adj + obj_ptr,scratch_buf);
-  free_heap_block_if_flagged_1045bc54(scratch_buf,2);
+  (((vtbl_entry*)(iVar3))[2].fn)(this_adj + obj_ptr,(uint8_t *)&frame_buf[2]);
+  free_heap_block_if_flagged_1045bc54((uint8_t *)&frame_buf[2],2);
 LAB_1038bc60:
-  free_heap_block_if_flagged_1045bc54(&pair_buf_lo,2);
+  free_heap_block_if_flagged_1045bc54(frame_buf,2);
   return;
 }
