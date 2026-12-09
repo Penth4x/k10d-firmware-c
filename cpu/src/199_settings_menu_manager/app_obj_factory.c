@@ -44,7 +44,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
                                      [7] = field_44, [8] = field_40, [9] = field_3c:field_3a (big-endian halves) */
   uint8_t scratch_buf [8];
   uint32_t pair_buf [2];
-  uint32_t pair_lo;
+  uint32_t pair_lo[2];             /* alloc_two_word_pair_1045c3dc writes TWO words here */
   uint32_t copy_dst [5];
   int desc_w2;
   int desc_w1;
@@ -183,9 +183,9 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     copy_eight_bytes_1045bf68(obj_fields_plus1,tmp_c);
     free_heap_block_if_flagged_1045bc54(pair_buf,2);
     arg_c = (void *)(uint)(*((ushort *)&obj_fields[9] + 1));
-    tmp_c = (void *)alloc_two_word_pair_1045c3dc((uint32_t *)(&pair_lo),(uint32_t)((uint)(*(ushort *)&obj_fields[9])),(uint32_t)(arg_c));
+    tmp_c = (void *)alloc_two_word_pair_1045c3dc((uint32_t *)(pair_lo),(uint32_t)((uint)(*(ushort *)&obj_fields[9])),(uint32_t)(arg_c));
     copy_and_dispatch_two_params(obj_fields_plus1,tmp_c);
-    free_heap_if_flagged_1045c402(&pair_lo,2);
+    free_heap_if_flagged_1045c402(pair_lo,2);
     count = 0x10;
     do {
       off = count + -4;
