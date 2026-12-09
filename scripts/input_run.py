@@ -71,7 +71,8 @@ def main():
     if trace: env['FRN_ETRACE'] = trace
     log = open(out + '.log', 'w')
     q = subprocess.Popen([qemu, '-machine', 'k10d', '-bios', bios, '-display', 'none', '-serial', 'null',
-                          '-monitor', 'none', '-qmp', 'unix:%s,server,nowait' % sock],
+                          '-monitor', 'none', '-qmp', 'unix:%s,server,nowait' % sock]
+                         + os.environ.get('FRN_QEMU_ARGS', '').split(),     # e.g. '-trace pflash_*'
                          env=env, stderr=log, stdout=subprocess.DEVNULL)
     s = None
     for _ in range(200):
