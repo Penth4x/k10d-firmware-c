@@ -34,8 +34,10 @@ WORK = os.path.join(ROOT, 'cpu', 'out', 'harness')
 LLM = os.environ.get('HARNESS_LLM', 'http://localhost:8841/v1/chat/completions')
 MODEL = os.environ.get('HARNESS_MODEL', 'qwen3.8-27b')
 HW_MODES = {
-    'full': {'FRN_SUBCPU': '1', 'FRN_INPUT_IDLE_IGNORE': '2,5,6,23'},
-    'stub': {},
+    # the companion MCU as a second FR CPU (qemu default) plus the capture model, which FRN_SUBCPU=1 used to imply
+    'full': {'FRN_COMPANION': '1', 'FRN_CAP_MODEL': '1', 'FRN_INPUT_IDLE_IGNORE': '2,5,6,23'},
+    # the k10d_cpucom.c message model instead of the companion CPU
+    'stub': {'FRN_COMPANION': '0'},
 }
 _HW_MODE_KEYS = sorted({k for v in HW_MODES.values() for k in v})
 HW_MODE = os.environ.get('HARNESS_HW_MODE', 'full')

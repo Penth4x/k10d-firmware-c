@@ -1590,16 +1590,17 @@ class TestFrameClusterAndDeadStoreNotes(unittest.TestCase):
 
 
 class TestHwModeAndCaching(unittest.TestCase):
-    def test_default_hw_mode_is_full_and_stub_disables_subcpu(self):
+    def test_default_hw_mode_is_full_and_stub_disables_companion_cpu(self):
         self.assertEqual(dh.HW_MODE, 'full')
         qe = dh.qemu_env()
-        self.assertEqual(qe.get('FRN_SUBCPU'), '1')
+        self.assertEqual(qe.get('FRN_COMPANION'), '1')
+        self.assertEqual(qe.get('FRN_CAP_MODEL'), '1')
         self.assertEqual(qe.get('FRN_INPUT_IDLE_IGNORE'), '2,5,6,23')
         with mock.patch.object(dh, 'HW_MODE', 'stub'):
-            self.assertNotIn('FRN_SUBCPU', dh.qemu_env())
+            self.assertEqual(dh.qemu_env().get('FRN_COMPANION'), '0')
             self.assertNotIn('FRN_INPUT_IDLE_IGNORE', dh.qemu_env())
 
-    def test_all_qemu_entry_points_pass_frn_subcpu_in_full_mode(self):
+    def test_all_qemu_entry_points_pass_frn_companion_in_full_mode(self):
         steps = ['idle=10:mark', 'idle=20:mark']
         with tempfile.TemporaryDirectory() as tmp:
             traces = os.path.join(tmp, 'traces')
@@ -1654,9 +1655,9 @@ class TestHwModeAndCaching(unittest.TestCase):
 
             self.assertGreaterEqual(len(seen_envs), 9)
             for cmd_str, env in seen_envs:
-                self.assertEqual(env.get('FRN_SUBCPU'), '1', 'missing FRN_SUBCPU=1 for: %s' % cmd_str)
+                self.assertEqual(env.get('FRN_COMPANION'), '1', 'missing FRN_COMPANION=1 for: %s' % cmd_str)
 
-    def test_stub_mode_strips_frn_subcpu_from_qemu_calls(self):
+    def test_stub_mode_turns_the_companion_cpu_off(self):
         seen_envs = []
 
         def fake_sh(cmd, timeout=None, cwd=None, env=None):
@@ -1670,7 +1671,7 @@ class TestHwModeAndCaching(unittest.TestCase):
 
         self.assertEqual(len(seen_envs), 2)
         for env in seen_envs:
-            self.assertNotIn('FRN_SUBCPU', env)
+            self.assertEqual(env.get('FRN_COMPANION'), '0')
 
     def test_stock_cache_artefacts_keyed_by_mode_and_script(self):
         steps_a = ['idle=10:mark', 'idle=20:mark']
