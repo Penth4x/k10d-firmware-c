@@ -98,6 +98,9 @@ header.
   with the model number by `populate_struct_with_obfuscated_bytes` @`0x10467B06`:
   `C:\KB421.BIN` (main), `KB421B.BIN` (both), `KB421C.BIN` (CPU). The selector input is not
   identified.
+- **`C:\KBCHG.BIN` (mode 1 only)** overrides the model that `check_table_entry_match` compares
+  against. This is how a board is cross-flashed to another model's firmware (Samsung GX10, 429).
+  See [`recovery.md`](recovery.md) §4.
 - **CPU window.** In the B and C paths (not D), `loop_process_blocks_with_checks` @`0x1046851A`
   sends the CPU image *before* the main flasher runs: 32 × 8 KB over the serial link (cmd
   `0xF0`, `loop_write_32_blocks` @`0x104689E0`). It then reads it back with
@@ -113,8 +116,13 @@ raw SD sectors (1, then `0x4000` = 8 MB, not a FAT file) to `0x84000000`
 (`write_buffer_in_chunks_100f0a94`). It checks the model and markers
 (`check_sram_block_magic` @`0x100F08E0`, table `0x100F2024`) and jumps to the boot-block flasher
 (`0x80000002`), which writes the mode-1 sector list. Only the boot code reads these two bits,
-so they are probably board straps or jig lines rather than a button combo (inference). The
-sector layout is unknown.
+so they are probably board straps or jig lines rather than a button combo (inference).
+
+**Sector layout (static):** stage 1 reads sector 0 and checks word `+0x10` against the
+installed model in flash (`0x10000010`) plus the `0x1F8` marker. Stage 2 reads sectors
+`0…0x3FFF` and checks all three main markers, with **no word-sum check**. So the card holds the
+raw main section from sector 0, without a file system. Full write-up, risks and decision tree:
+**[`recovery.md`](recovery.md)**.
 
 ---
 
