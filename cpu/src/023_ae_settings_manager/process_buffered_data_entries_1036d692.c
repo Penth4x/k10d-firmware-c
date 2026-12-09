@@ -41,7 +41,7 @@ uint32_t process_buffered_data_entries_1036d692(void *param_1)
   uint8_t auStack_70 [20];
   int iStack_28;
   uint32_t uStack_1c;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[2];   /* a two-word pair: stock's next slot is its second word */
   uint32_t uStack_14;
   uint8_t auStack_10 [8];
   
@@ -89,7 +89,7 @@ uint32_t process_buffered_data_entries_1036d692(void *param_1)
         iVar11 = 8;
         do {
           iVar11 = iVar11 + -4;
-          *(uint32_t *)(auStack_18 + iVar11) = *(uint32_t *)(auStack_10 + iVar11);
+          *(uint32_t *)((uint8_t *)auStack_18 + iVar11) = *(uint32_t *)(auStack_10 + iVar11);
         } while (iVar11 != 0);
         iVar11 = uVar13 * 0x214;
         *puVar14 = 0;

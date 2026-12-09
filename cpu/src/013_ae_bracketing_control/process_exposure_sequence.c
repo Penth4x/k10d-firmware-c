@@ -43,7 +43,7 @@ uint32_t process_exposure_sequence(void *param_1)
   uint8_t auStack_84 [20];
   int iStack_2c;
   cls_10558e74 *pcStack_1c;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[2];   /* a two-word pair: stock's next slot is its second word */
   uint32_t uStack_14;
   uint8_t auStack_10 [8];
   
@@ -94,7 +94,7 @@ uint32_t process_exposure_sequence(void *param_1)
         iVar5 = 8;
         do {
           iVar5 = iVar5 + -4;
-          *(uint32_t *)(auStack_18 + iVar5) = *(uint32_t *)(auStack_10 + iVar5);
+          *(uint32_t *)((uint8_t *)auStack_18 + iVar5) = *(uint32_t *)(auStack_10 + iVar5);
         } while (iVar5 != 0);
         iVar5 = uVar13 * 0x214;
         *puVar14 = 0;

@@ -23,7 +23,7 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
   int iVar2;
   uintptr_t sp;
   int *piStack_34;
-  uint8_t auStack_30 [4];
+  uint32_t auStack_30[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x2c .. SP-0x24 (0x8 bytes) */
     uint32_t uStack_2c;  /* +0x00 */
     uint8_t auStack_28[4];  /* +0x04 */
@@ -39,7 +39,7 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)&_cfg_24.uStack_24 + iVar2) = *(uint32_t *)(auStack_30 + iVar2 + -4);
+    *(uint32_t *)((int)&_cfg_24.uStack_24 + iVar2) = *(uint32_t *)((uint8_t *)auStack_30 + iVar2 + -4);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   free_heap_block_if_flagged_1045bc54(auStack_30,2);

@@ -44,7 +44,7 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
   uint8_t auStack_70 [20];
   int iStack_28;
   uint uStack_1c;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
     uint32_t uStack_14;  /* +0x00 */
     uint8_t auStack_10[8];  /* +0x04 */
@@ -113,7 +113,7 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
         iVar14 = 8;
         do {
           iVar16 = iVar14 + -4;
-          *(uint32_t *)(auStack_18 + iVar14 + -4) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar14);
+          *(uint32_t *)((uint8_t *)auStack_18 + iVar14 + -4) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar14);
           iVar14 = iVar16;
         } while (iVar16 != 0);
         iVar14 = uVar15 * 0x214;

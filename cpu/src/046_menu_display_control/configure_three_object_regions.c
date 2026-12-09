@@ -34,7 +34,7 @@ void configure_three_object_regions(void *param_1)
   int iVar13;
   uintptr_t sp;
   int iStack_3c;
-  uint8_t local_38 [4];
+  uint32_t local_38[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x34 .. SP-0x8 (0x2c bytes) */
     uint32_t uStack_34;  /* +0x00 */
     uint8_t local_30[4];  /* +0x04 */
@@ -73,7 +73,7 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar13 = iVar11 + -4;
-    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x10);
+    *(uint32_t *)((uint8_t *)local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x10);
     iVar11 = iVar13;
   } while (iVar13 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar8 + sVar1,local_38);
@@ -93,7 +93,7 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar13 = iVar11 + -4;
-    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x10);
+    *(uint32_t *)((uint8_t *)local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x10);
     iVar11 = iVar13;
   } while (iVar13 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar8 + sVar1,local_38);
@@ -135,7 +135,7 @@ void configure_three_object_regions(void *param_1)
   iVar11 = 8;
   do {
     iVar13 = iVar11 + -4;
-    *(uint32_t *)(local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x18);
+    *(uint32_t *)((uint8_t *)local_38 + iVar11 + -4) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 0x18);
     iVar11 = iVar13;
   } while (iVar13 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar8 + sVar1,local_38);

@@ -45,7 +45,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
   uint32_t *puVar10;
   uint8_t local_d4 [12];
   uint32_t uStack_60;
-  uint8_t local_5c [4];
+  uint32_t local_5c[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x58 .. SP-0x40 (0x18 bytes) */
     uint32_t uStack_58;  /* +0x00 */
     uint8_t local_54[4];  /* +0x04 */
@@ -126,7 +126,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
-      *(uint32_t *)(local_5c + iVar1 + -4) = *(uint32_t *)((int)&_cfg_58.uStack_58 + iVar1);
+      *(uint32_t *)((uint8_t *)local_5c + iVar1 + -4) = *(uint32_t *)((int)&_cfg_58.uStack_58 + iVar1);
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = read_struct_field_at_offset_4(local_5c);
