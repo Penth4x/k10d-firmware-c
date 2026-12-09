@@ -19,10 +19,10 @@ void release_object_and_members(int param_1,uint param_2)
 
 {
   if (param_1 != 0) {
-    heap_free_2(*(int *)(param_1 + 8));
-    heap_free_2(*(int *)(param_1 + 4));
+    heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 8)));
+    heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 4)));
     if ((param_2 & 1) != 0) {
-      heap_free(param_1);
+      heap_free((void *)(param_1));
     }
   }
   return;

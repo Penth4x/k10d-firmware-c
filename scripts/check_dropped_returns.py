@@ -242,8 +242,13 @@ if __name__ == '__main__':
         # check_dropped_returns.py --runtime STOCK_TRACE CAND_TRACE CAND_MAP [ARITY]: the flagged functions whose
         # returned r4 actually DIFFERS between stock and candidate (the decisive filter)
         st, ct, cm = sys.argv[2:5]
-        ar = sys.argv[5] if len(sys.argv) > 5 else os.path.splitext(st)[0] + '.arity'
-        flagged = {n for n, d in scan(st, ar).items() if 'USED' in d['sites'].values()}
+        ar = sys.argv[5] if len(sys.argv) > 5 and not sys.argv[5].startswith('--') else os.path.splitext(st)[0] + '.arity'
+        if '--names' in sys.argv:
+            # VERIFY a sweep: compare an explicit list. The default list is the void functions, so a function
+            # the sweep fixed (no longer void) would silently drop out and look "matched"
+            flagged = {l.strip() for l in open(sys.argv[sys.argv.index('--names') + 1]) if l.strip()}
+        else:
+            flagged = {n for n, d in scan(st, ar).items() if 'USED' in d['sites'].values()}
         rc = compare_returns(st, ct, flagged, cm)
         bad = sorted(((n, v) for n, v in rc.items() if v[2]), key=lambda x: -x[1][2])
         print('check_dropped_returns --runtime: %d flagged, %d return a DIFFERENT r4 in the candidate' % (len(flagged), len(bad)))

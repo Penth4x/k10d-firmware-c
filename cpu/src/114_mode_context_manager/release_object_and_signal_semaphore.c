@@ -15,7 +15,7 @@ void release_object_and_signal_semaphore(cls_1059efac *param_1,int param_2)
     if (param_2 != 0) {
       *(uint32_t *)(param_2 + 0x10) = 0x1059ef9c/*ROM*/;
     }
-    heap_free(param_2);
+    heap_free((void *)(param_2));
   }
   sig_sem_obj((void *)&param_1->field_0x20);
   return;

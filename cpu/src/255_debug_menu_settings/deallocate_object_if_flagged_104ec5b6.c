@@ -17,7 +17,7 @@ void deallocate_object_if_flagged_104ec5b6(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (*(uint32_t *)(param_1 + 0x24) = 0x105c2b5c/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free(param_1);
+    heap_free((void *)(param_1));
   }
   return;
 }

@@ -19,7 +19,7 @@ void free_object_if_flag_set_1052bade(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (cls_105a2be0_delete((void *)(param_1 + 4),2), (param_2 & 1) != 0)) {
-    heap_free(param_1);
+    heap_free((void *)(param_1));
   }
   return;
 }

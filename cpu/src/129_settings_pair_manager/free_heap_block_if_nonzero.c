@@ -10,7 +10,7 @@ void free_heap_block_if_nonzero(uint32_t param_1,int param_2)
 
 {
   if (param_2 != 0) {
-    heap_free(param_2);
+    heap_free((void *)(param_2));
   }
   return;
 }

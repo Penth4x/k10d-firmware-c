@@ -1,11 +1,11 @@
 /* @k10d cls_105d831c_delete @ 0x10521ae4
- * name: verified (structural evidence: stores vtable 0x105d831c to *this; heap_free(this) under (param_2 & 1))
+ * name: verified (structural evidence: stores vtable 0x105d831c to *this; heap_free((void *)(this)) under (param_2 & 1))
  * unit: 280_settings_manager (unit names are model-proposed)
  * purpose:
  *   Deleting destructor of class cls_105d831c (vtable 0x105d831c): resets the vtable,
  *   destroys members/base, frees the object when flags&1.
  * summary:
- *   VERIFIED: stores vtable 0x105d831c to *this; heap_free(this) under (param_2 & 1)
+ *   VERIFIED: stores vtable 0x105d831c to *this; heap_free((void *)(this)) under (param_2 & 1)
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -20,7 +20,7 @@ void cls_105d831c_delete(int param_1,uint param_2)
     *(uint32_t *)(param_1 + 0x10) = 0x105d8304/*ROM*/;
     cls_105d86e0_delete(param_1,0);
     if ((param_2 & 1) != 0) {
-      heap_free(param_1);
+      heap_free((void *)(param_1));
     }
   }
   return;

@@ -23,7 +23,7 @@ void classic_menu_reg(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (*(void **)(param_1 + 0x48) = &DAT_105b2e98/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free(param_1);
+    heap_free((void *)(param_1));
   }
   return;
 }

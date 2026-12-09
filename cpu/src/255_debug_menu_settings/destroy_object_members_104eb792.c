@@ -27,7 +27,7 @@ void destroy_object_members_104eb792(int param_1)
   copy_field_and_clear_offset(*(uint32_t *)(param_1 + 0x18));
   mempool_release_block(pvVar3,*(void **)(*(int *)(param_1 + 0x18) + 8));
   if (*(int *)(param_1 + 4) != 0) {
-    heap_free(*(int *)(param_1 + 4));
+    heap_free((void *)(*(int *)(param_1 + 4)));
   }
   iVar1 = *(int *)(param_1 + 8);
   if (iVar1 != 0) {
@@ -38,13 +38,13 @@ void destroy_object_members_104eb792(int param_1)
     (((vtbl_entry*)(*piVar2))[1].fn)((int)*(short *)(*piVar2 + 8) + (int)piVar2,3);
   }
   if (*(int *)(param_1 + 0x14) != 0) {
-    heap_free(*(int *)(param_1 + 0x14));
+    heap_free((void *)(*(int *)(param_1 + 0x14)));
   }
   if (*(int *)(param_1 + 0x18) != 0) {
-    heap_free(*(int *)(param_1 + 0x18));
+    heap_free((void *)(*(int *)(param_1 + 0x18)));
   }
   if (*(int *)(param_1 + 0x30) != 0) {
-    heap_free(*(int *)(param_1 + 0x30));
+    heap_free((void *)(*(int *)(param_1 + 0x30)));
   }
   iVar1 = *(int *)(param_1 + 0x34);
   if (iVar1 != 0) {
@@ -59,9 +59,9 @@ void destroy_object_members_104eb792(int param_1)
     (((vtbl_entry*)(*(int *)(iVar1 + 0x40)))[1].fn)(*(short *)(*(int *)(iVar1 + 0x40) + 8) + iVar1,3);
   }
   if (*(int *)(param_1 + 0x1c) != 0) {
-    heap_free(*(int *)(param_1 + 0x1c));
+    heap_free((void *)(*(int *)(param_1 + 0x1c)));
   }
-  heap_free_2(*(int *)(param_1 + 0x28));
-  heap_free_2(*(int *)(param_1 + 0x2c));
+  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 0x28)));
+  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 0x2c)));
   return;
 }

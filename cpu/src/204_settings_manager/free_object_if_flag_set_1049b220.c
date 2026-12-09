@@ -10,7 +10,7 @@ void free_object_if_flag_set_1049b220(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (free_heap_if_flag_set_1045c56c((void *)(param_1 + 0xb4),2), (param_2 & 1) != 0)) {
-    heap_free(param_1);
+    heap_free((void *)(param_1));
   }
   return;
 }
