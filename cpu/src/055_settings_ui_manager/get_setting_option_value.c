@@ -20,7 +20,15 @@
 uint32_t get_setting_option_value(cls_105950ac *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  /* the per-branch constants stock stores into its frame (FP-72 .. FP-4) before the shared
+     lookup *(FP + cVar4 + idx*4); one slot, one value, so a single table is equivalent */
+  static const uint32_t frame_tbl[18] = {
+    0x0107001d, 0x0107001c, 0x01070022, 0x01070023,
+    0x01070024, 0x01070025, 0x01070029, 0x0107002a,
+    0x0107002e, 0x0107002f, 0x01070033, 0x01070034,
+    0x01070035, 0x01070036, 0x01070037, 0x0107003b,
+    0x0107003c, 0x0107003d
+  };
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
@@ -143,7 +151,7 @@ uint32_t get_setting_option_value(cls_105950ac *param_1,int param_2)
       }
       cVar4 = -0xc;
     }
-    uVar1 = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar4 + iVar2 * 4);
+    uVar1 = ((((int)cVar4 + iVar2 * 4) >= -72 && ((int)cVar4 + iVar2 * 4) <= -4) ? frame_tbl[((int)cVar4 + iVar2 * 4 - (-72)) / 4] : 0);
   }
   return uVar1;
 }

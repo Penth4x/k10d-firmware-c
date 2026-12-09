@@ -20,7 +20,16 @@
 uint32_t get_apex_mode_setting_value(cls_10595294 *param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
+  /* the per-branch constants stock stores into its frame (FP-92 .. FP-4) before the shared
+     lookup *(FP + cVar4 + idx*4); one slot, one value, so a single table is equivalent */
+  static const uint32_t frame_tbl[23] = {
+    0x010a0019, 0x010a001a, 0x010a001e, 0x010a001f,
+    0x010a0020, 0x010a0021, 0x010a0022, 0x010a0026,
+    0x010a0027, 0x010a0028, 0x010a002c, 0x010a002d,
+    0x010a002e, 0x010a002f, 0x010a0030, 0x010a0034,
+    0x010a0035, 0x010a0036, 0x010a0037, 0x010a0038,
+    0x010a003c, 0x010a003d, 0x010a003e
+  };
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
@@ -157,7 +166,7 @@ uint32_t get_apex_mode_setting_value(cls_10595294 *param_1,int param_2)
       }
       cVar4 = -0xc;
     }
-    uVar2 = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + (int)cVar4 + iVar1 * 4);
+    uVar2 = ((((int)cVar4 + iVar1 * 4) >= -92 && ((int)cVar4 + iVar1 * 4) <= -4) ? frame_tbl[((int)cVar4 + iVar1 * 4 - (-92)) / 4] : 0);
   }
   return uVar2;
 }
