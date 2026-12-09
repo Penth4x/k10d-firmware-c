@@ -28,10 +28,10 @@ cls_105a6f84 * cls_105a6f84_new(cls_105a6f84 *this_ptr)
     byte_off = 0;
     remaining = 1;
     do {
-      (&this_ptr->field_0x4)[byte_off] = 0;
-      (&this_ptr->field_0x5)[byte_off] = 0;
-      (&this_ptr->field_0x6)[byte_off] = 0;
-      (&this_ptr->field_0x7)[byte_off] = 0;
+      ((uint8_t *)((uint8_t *)this_ptr + 0x4))[byte_off] = 0;
+      ((uint8_t *)((uint8_t *)this_ptr + 0x5))[byte_off] = 0;
+      ((uint8_t *)((uint8_t *)this_ptr + 0x6))[byte_off] = 0;
+      ((uint8_t *)((uint8_t *)this_ptr + 0x7))[byte_off] = 0;
       remaining = remaining + -1;
       byte_off = byte_off + 4;
     } while (-1 < remaining);

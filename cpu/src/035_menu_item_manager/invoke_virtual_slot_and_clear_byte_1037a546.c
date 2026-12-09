@@ -24,6 +24,6 @@ void invoke_virtual_slot_and_clear_byte_1037a546(cls_10558830 *param_1,int param
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   iVar1 = menu_item_register((int)param_1,param_2 + 0x3010038);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  (&param_1->field_0x34)[param_2] = 0;
+  ((uint8_t *)((uint8_t *)param_1 + 0x34))[param_2] = 0;
   return;
 }

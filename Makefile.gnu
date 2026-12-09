@@ -10,7 +10,8 @@ OBJCOPY = fr30-elf-objcopy
 OBJDUMP = fr30-elf-objdump
 
 CODEBASE ?= 0x10840000
-CFLAGS   = -O1 -std=c11 -ffreestanding -funsigned-char -fleading-underscore \
+CFLAGS   = -O2 -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
+           -fno-aggressive-loop-optimizations \
            -Wno-implicit-function-declaration \
            -Wno-error=incompatible-pointer-types \
            -Wno-error=int-conversion \
@@ -48,7 +49,7 @@ $(LIBCOBJ): gnu-compat/libc_shim.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.cmd
+$(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.cmd $(OUT)/syms_linker.inc
 	@echo "=== BUILD SUMMARY ==="
 	@echo "C objects:   $(shell find $(COBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(CSRC))"
 	@echo "Gen objects: $(shell find $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(GEN))"
@@ -68,7 +69,12 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.c
 	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|CRT0|ENTRY|SYSTRAP" | head -6; fi
 
 # Generate the ld command (section-start for every LOCATEd section + CODE base + entry)
-$(OUT)/link.cmd: $(GEN)
+# absolute data symbols for k10d-gnu.lk (INCLUDEd from gnu-out/), regenerated from the fcc build's .EQU maps
+$(OUT)/syms_linker.inc: cpu/gen/syms.asm cpu/gen/named_data.asm scripts/gen_syms_linker.py
+	@mkdir -p $(OUT)
+	@python3 scripts/gen_syms_linker.py $@
+
+$(OUT)/link.cmd: $(GEN) k10d-gnu.lk scripts/gen_link_cmd.py
 	@python3 scripts/gen_link_cmd.py $(CODEBASE) > $@
 	@echo "link.cmd: $(shell wc -l < $@) section-start args"
 
@@ -85,3 +91,7 @@ $(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
 
 clean:
 	rm -rf $(OUT)
+
+check-self-add:
+	@echo "Checking for GCC backend bug pattern (ldi negative-constant + self-add)..."
+	@python3 scripts/check_self_add.py $(OUT)/firmware_gnu.elf

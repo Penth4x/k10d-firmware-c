@@ -24,16 +24,16 @@ uint32_t test_field_bit_or_nonzero(cls_105a6eac *param_1,int param_2)
   
   if (param_2 == 0x1b) {
     uVar1 = 0;
-    if (((((&param_1->field_0x4)[_DAT_105a6650/*ROM*/] != '\0') ||
-         ((&param_1->field_0x4)[_DAT_105a6648/*ROM*/] != '\0')) ||
-        ((&param_1->field_0x4)[_DAT_105a6640/*ROM*/] != '\0')) ||
-       ((&param_1->field_0x4)[_DAT_105a6638/*ROM*/] != '\0')) {
+    if ((((((uint8_t *)((uint8_t *)param_1 + 0x4))[_DAT_105a6650/*ROM*/] != '\0') ||
+         (((uint8_t *)((uint8_t *)param_1 + 0x4))[_DAT_105a6648/*ROM*/] != '\0')) ||
+        (((uint8_t *)((uint8_t *)param_1 + 0x4))[_DAT_105a6640/*ROM*/] != '\0')) ||
+       (((uint8_t *)((uint8_t *)param_1 + 0x4))[_DAT_105a6638/*ROM*/] != '\0')) {
       uVar1 = 1;
     }
   }
   else {
     uVar1 = 1;
-    if (((&param_1->field_0x4)[*(int *)((uint8_t *)&DAT_105a6638/*ROM*/ + param_2 * 8)] & ((uint8_t *)&DAT_105a663c/*ROM*/)[param_2 * 8]
+    if ((((uint8_t *)((uint8_t *)param_1 + 0x4))[*(int *)((uint8_t *)&DAT_105a6638/*ROM*/ + param_2 * 8)] & ((uint8_t *)&DAT_105a663c/*ROM*/)[param_2 * 8]
         ) == 0) {
       uVar1 = 0;
     }

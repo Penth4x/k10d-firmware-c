@@ -9,5 +9,5 @@
 int read_byte_at_offset_10460694(cls_105a6f3c *param_1,int param_2)
 
 {
-  return (int)(char)(&param_1->field_0x4)[param_2];
+  return (int)(char)((uint8_t *)((uint8_t *)param_1 + 0x4))[param_2];
 }

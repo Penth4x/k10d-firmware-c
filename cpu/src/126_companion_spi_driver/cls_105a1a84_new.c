@@ -50,8 +50,8 @@ int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
     iVar1 = 0;
     iVar2 = 0x10;
     do {
-      (&param_1->field_0x138)[iVar1] = 0;
-      (&param_1->field_0x139)[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x138))[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x139))[iVar1] = 0;
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 2;
     } while (-1 < iVar2);

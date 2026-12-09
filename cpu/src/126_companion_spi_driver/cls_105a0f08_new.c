@@ -37,9 +37,9 @@ int cls_105a0f08_new(cls_105a0f08 *param_1)
     param_1->field_0x84 = 0;
     iVar2 = 0x1e;
     do {
-      (&param_1->field_0x24)[iVar1] = 0;
-      (&param_1->field_0x25)[iVar1] = 0;
-      (&param_1->field_0x26)[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x24))[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x25))[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x26))[iVar1] = 0;
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 3;
     } while (-1 < iVar2);

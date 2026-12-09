@@ -24,9 +24,9 @@ cls_105a70ec * cls_105a70ec_new(cls_105a70ec *param_1)
     iVar1 = 0;
     iVar2 = 1;
     do {
-      (&param_1->field_0x4)[iVar1] = 0;
-      (&param_1->field_0x5)[iVar1] = 0;
-      (&param_1->field_0x6)[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x4))[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x5))[iVar1] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0x6))[iVar1] = 0;
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 3;
     } while (-1 < iVar2);

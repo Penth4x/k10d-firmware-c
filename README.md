@@ -20,22 +20,30 @@ emulator keep every change honest.
 
 The repo is self-contained *source*, but building a runnable image needs three external pieces:
 
-1. **SOFTUNE FR toolchain** — a directory containing `BIN/fcc911s.exe`, `FASM911S.EXE`,
-   `FLNK911S.EXE`, `F2MS.EXE`. Run under `wine` (the scripts do this for you). Point `SOFTUNE` at it.
+1. **SOFTUNE FR toolchain** — Fujitsu's FR starter pack, from
+   [Penth4x/fujitsu-dev](https://github.com/Penth4x/fujitsu-dev) (`FRSTAPACK*.exe`). Install it under
+   `wine`; the result is a directory containing `BIN/fcc911s.exe`, `FASM911S.EXE`, `FLNK911S.EXE`,
+   `F2MS.EXE`. The scripts run these under `wine` for you. Point `SOFTUNE` at it.
 2. **The original firmware** `FWDC162B.BIN` (v1.31). The build harvests every **non-code** byte
    (rodata / data / jump tables) from it and overlays only the recompiled **code**; the original
    binary is *not* distributed in this repo. Point `FW131` at your own copy.
-3. **`qemu-system-frn`** — the QEMU FRN machine target, to boot and diff. Build it as below.
+3. **`qemu-system-frn`** — the QEMU FRN machine target, to boot and diff, from
+   [Penth4x/qemu](https://github.com/Penth4x/qemu) branch `frn-publish`. Build it as below.
+4. *(optional, for the GNU build)* **`fr30-elf` GCC + binutils** — GCC from
+   [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr30-earlyclobber-fix` (upstream plus fixes to the
+   FR30 backend), binutils
+   from upstream. See [GNU build](#gnu-build-optional).
 
 ---
 
 ## Build the QEMU FRN emulator
 
-The emulator is a separate companion repo (`qemu-frn`): a QEMU fork adding the `frn` target
-(Fujitsu FR CPU) and the `k10d` machine (this camera's SoC, display, SD, DSP, cpucom).
+The emulator is a separate companion repo, [Penth4x/qemu](https://github.com/Penth4x/qemu)
+(branch `frn-publish`): a QEMU fork adding the `frn` target (Fujitsu FR CPU) and the `k10d` machine
+(this camera's SoC, display, SD, DSP, cpucom).
 
 ```sh
-git clone <qemu-frn repo> qemu-frn
+git clone -b frn-publish https://github.com/Penth4x/qemu.git qemu-frn
 cd qemu-frn
 mkdir build && cd build
 ../configure --target-list=frn-softmmu --disable-werror --disable-docs
@@ -71,6 +79,44 @@ SOFTUNE=/path/to/softune FW131=/path/to/FWDC162B.BIN bash cpu/build.sh
 - Heavy parallel `wine` is flaky under load (a compile exits 0 but drops its `.obj`); `build.sh`
   retries missing objects at low parallelism and **aborts before linking** if the object set is
   incomplete, rather than emitting a confusing flood of unresolved-symbol errors.
+
+---
+
+## GNU build (optional)
+
+The same sources also build with GCC, without Softune: `Makefile.gnu` compiles every C file with
+`fr30-elf-gcc` (C89, `-std=gnu89`), converts `cpu/gen/*.asm` from FASM to GNU as syntax
+(`scripts/fasm2gas.py`), links with `fr30-elf-ld` and `k10d-gnu.lk`, and overlays the result onto the
+original like the fcc build.
+
+The toolchain: GCC from [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr30-earlyclobber-fix`, which carries fixes to the
+upstream FR30 backend (`*addsi_for_reload` constraints; without them GCC miscompiles code this
+firmware needs — `toolchain/gcc-repros/` holds the reproducers), and upstream binutils.
+
+```sh
+# binutils (upstream)
+git clone https://sourceware.org/git/binutils-gdb.git binutils-src
+mkdir binutils-build && cd binutils-build
+../binutils-src/configure --target=fr30-elf --prefix=$HOME/fr30-toolchain --disable-nls --disable-werror
+make -j$(nproc) && make install && cd ..
+
+# gcc (Penth4x fork)
+git clone -b fr30-earlyclobber-fix https://github.com/Penth4x/gcc.git gcc-src
+mkdir gcc-build && cd gcc-build
+../gcc-src/configure --target=fr30-elf --prefix=$HOME/fr30-toolchain --enable-languages=c \
+    --disable-multilib --disable-nls --disable-libssp --disable-libquadmath --disable-libgomp \
+    --disable-libstdc++ --without-headers
+make -j$(nproc) all-gcc && make install-gcc && cd ..
+```
+
+Then, from this repo:
+
+```sh
+export FR30_TOOLCHAIN=$HOME/fr30-toolchain        # default: /home/memorai/fr30-toolchain
+make -f Makefile.gnu -j8 all                      # -> gnu-out/firmware_gnu.elf
+make -f Makefile.gnu check-self-add               # fails if the FR30 backend bug pattern is present
+FW131=/path/to/FWDC162B.BIN bash scripts/gnu_pipeline.sh   # build -> overlay -> trace in qemu-frn
+```
 
 ---
 
@@ -145,5 +191,14 @@ edit cpu/src/<module>/<fn>.c
 ## Firmware is not included
 
 Derived analysis only; the original firmware binary is not distributed here. You supply your own
-`FWDC162B.BIN`. Companion repos: the Ghidra FR processor-module fix, and the QEMU FRN machine
-target (`qemu-frn`).
+`FWDC162B.BIN`.
+
+## Companion repos
+
+| repo | what |
+|------|------|
+| [Penth4x/qemu](https://github.com/Penth4x/qemu) (branch `frn-publish`) | QEMU with the `frn` CPU and the `k10d` machine — boots and traces the firmware |
+| [Penth4x/gcc](https://github.com/Penth4x/gcc) (branch `fr30-earlyclobber-fix`) | GCC with FR30 backend fixes, for the GNU build |
+| [Penth4x/fujitsu-dev](https://github.com/Penth4x/fujitsu-dev) | Fujitsu Softune installers (the FR starter pack provides `fcc911s` / `fasm911s` / `flnk911s` / `f2ms`) |
+| [Penth4x/k10d-ghidra](https://github.com/Penth4x/k10d-ghidra) | the Ghidra project this C was decompiled from |
+| [Penth4x/ghidra_fujitsu_fr](https://github.com/Penth4x/ghidra_fujitsu_fr) | Ghidra processor module for the Fujitsu FR |

@@ -71,22 +71,22 @@ int advance_nested_state_counters(cls_105b3998 *param_1,int param_2,int *param_3
                     param_1->field_0x6c = param_1->field_0x6c + -1;
                   }
                 }
-                else if ((int)(&param_1->field_0x64)[iVar2] < 1) {
-                  (&param_1->field_0x64)[iVar2] = 0xf;
+                else if ((int)((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] < 1) {
+                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = 0xf;
                 }
                 else {
-                  (&param_1->field_0x64)[iVar2] = (&param_1->field_0x64)[iVar2] + -1;
+                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] + -1;
                 }
               }
               else {
                 if (iVar1 != 4) {
                   return (int)param_1;
                 }
-                if ((int)(&param_1->field_0x74)[iVar4] < 1) {
-                  (&param_1->field_0x74)[iVar4] = 0xf;
+                if ((int)((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] < 1) {
+                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = 0xf;
                 }
                 else {
-                  (&param_1->field_0x74)[iVar4] = (&param_1->field_0x74)[iVar4] + -1;
+                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] + -1;
                 }
               }
             }
@@ -101,22 +101,22 @@ int advance_nested_state_counters(cls_105b3998 *param_1,int param_2,int *param_3
                     param_1->field_0x6c = 0;
                   }
                 }
-                else if ((int)(&param_1->field_0x64)[iVar2] < 0xf) {
-                  (&param_1->field_0x64)[iVar2] = (&param_1->field_0x64)[iVar2] + 1;
+                else if ((int)((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] < 0xf) {
+                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] + 1;
                 }
                 else {
-                  (&param_1->field_0x64)[iVar2] = 0;
+                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = 0;
                 }
               }
               else {
                 if (iVar1 != 4) {
                   return (int)param_1;
                 }
-                if ((int)(&param_1->field_0x74)[iVar4] < 0xf) {
-                  (&param_1->field_0x74)[iVar4] = (&param_1->field_0x74)[iVar4] + 1;
+                if ((int)((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] < 0xf) {
+                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] + 1;
                 }
                 else {
-                  (&param_1->field_0x74)[iVar4] = 0;
+                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = 0;
                 }
               }
             }

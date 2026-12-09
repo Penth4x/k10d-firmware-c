@@ -23,7 +23,7 @@ uint32_t allocate_free_slot_in_table_10427ec6(cls_1059e430 *param_1,void *param_
   iVar1 = 0;
   do {
     if (*(int *)((int)&param_1->field_0x4 + iVar1) == 0) {
-      (&param_1->field_0x4)[iVar2] = (uint32_t)(uintptr_t)param_2;
+      ((uint32_t *)((uint8_t *)param_1 + 0x4))[iVar2] = (uint32_t)(uintptr_t)param_2;
       (&param_1[0x10].field_0x4)[iVar2] = (uint32_t)(uintptr_t)param_3;
       return 1;
     }

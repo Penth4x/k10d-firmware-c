@@ -59,13 +59,13 @@ cls_105b9400 * cls_105b9400_new(cls_105b9400 *param_1)
     iVar1 = 0;
     do {
       iVar2 = iVar1;
-      (&param_1->field_0xc)[iVar2] = 0;
-      (&param_1->field_0xd)[iVar2] = 0;
-      (&param_1->field_0xe)[iVar2] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0xc))[iVar2] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0xd))[iVar2] = 0;
+      ((uint8_t *)((uint8_t *)param_1 + 0xe))[iVar2] = 0;
       iVar3 = iVar3 + -1;
       iVar1 = iVar2 + 3;
     } while (-1 < iVar3);
-    (&param_1->field_0xf)[iVar2] = 0;
+    ((uint8_t *)((uint8_t *)param_1 + 0xf))[iVar2] = 0;
     param_1->field_0x31 = 0;
     param_1->field_0x32 = 0;
     param_1->field_0x33 = 0;
