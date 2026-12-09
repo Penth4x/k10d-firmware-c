@@ -76,12 +76,35 @@ def hw_mode_note():
                 'so differences in that traffic are real, not stub artefacts.')
     return ''
 
+# The scenario's own environment ("#env KEY=VALUE" lines in the scenario file), for its runs only --
+# never the boot gate. FRN_SD=@fatcard: a partitioned FAT card holding stock FWDC162B.BIN, built once.
+SCENARIO_ENV = {}
+
+def scenario_env(path):
+    env = {}
+    for l in open(path):
+        m = re.match(r'#env\s+(\w+)=(.*)$', l.rstrip('\n'))
+        if m: env[m.group(1)] = m.group(2).strip()
+    return env
+
+def scenario_card(spec):
+    """the card image file an FRN_SD value names (@fatcard is built on first use)"""
+    if spec != '@fatcard': return spec
+    card = os.path.join(TRACES, 'harness_fatcard_FWDC162B.img')
+    if not os.path.exists(card):
+        subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '32',
+                        '%s=FWDC162B.BIN' % STOCK_BIN], check=True, stdout=subprocess.DEVNULL)
+        os.rename(card + '.tmp', card)
+    return card
+
 def stock_cache_hash(script_or_steps, mode=None):
-    """Hash keying cached stock artefacts by both HW_MODE and script/steps."""
+    """Hash keying cached stock artefacts by HW_MODE, script/steps and the scenario's own environment."""
     m = HW_MODE if mode is None else mode
     if m not in HW_MODES:
         raise ValueError('unknown HW_MODE %r (expected one of %s)' % (m, sorted(HW_MODES)))
     body = ';'.join(script_or_steps) if isinstance(script_or_steps, (list, tuple)) else str(script_or_steps)
+    if SCENARIO_ENV:
+        body += '\0' + ';'.join('%s=%s' % kv for kv in sorted(SCENARIO_ENV.items()))
     return hashlib.sha1(('%s\0%s' % (m, body)).encode()).hexdigest()[:10]
 FIXERS = {   # class fixers the model may run (name -> argv after the script); dry run unless apply
     'fix_frame_struct': ['fix_frame_struct.py'],
@@ -179,7 +202,12 @@ def run_scenario(steps, prefix, trace=None, image=CAND_BIN, extra_env=None, fram
     cmd = ['python3', os.path.join(HERE, 'input_run.py'), image, prefix, ';'.join(steps),
            '--qemu', QEMU, '--timeout', '1200']
     if trace: cmd += ['--trace', trace]
-    env = qemu_env(extra_env)
+    env = qemu_env(dict(SCENARIO_ENV, **(extra_env or {})))
+    if env.get('FRN_SD'):
+        # a private copy per run: the card is read-write, and a candidate that writes it must not
+        # change what the next run (or stock) sees
+        import shutil
+        shutil.copyfile(scenario_card(env['FRN_SD']), prefix + '.card.img'); env['FRN_SD'] = prefix + '.card.img'
     if frames:
         import shutil
         shutil.rmtree(frames, ignore_errors=True); env['FRN_FRAMES'] = frames
@@ -4725,6 +4753,8 @@ def main():
     check_reasoning_budget()
     os.makedirs(WORK, exist_ok=True)
     CKPT = os.path.join(WORK, 'checkpoint.json')
+    SCENARIO_ENV.update(scenario_env(a.scenario))
+    if SCENARIO_ENV: log('scenario environment:', ' '.join('%s=%s' % kv for kv in sorted(SCENARIO_ENV.items())))
     steps = scenario_steps(a.scenario)
     ck = json.load(open(CKPT)) if os.path.exists(CKPT) else None
     dirty = dirty_files()

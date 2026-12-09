@@ -1,0 +1,10 @@
+# User firmware update: power on with MENU held and a card holding stock 1.31 as FWDC162B.BIN, UP selects
+# YES at the PROGRAM UPDATE prompt, OK starts it; stock then shows NOW LOADING, the prompt, UPDATING
+# PHASE 1/2 (companion) and 2/2 (main flash), COMPLETE (~335M main instructions). Compared screen for
+# screen with stock (reflash_check.py additionally checks the card is untouched and the flash result).
+#env FRN_BOOT_MENU=1
+#env FRN_STRAP_BITS=
+#env FRN_SD=@fatcard
+insns=60000000~70000000:key=up;
+insns=20000000~30000000:key=ret;
+insns=600000000~610000000:exit
