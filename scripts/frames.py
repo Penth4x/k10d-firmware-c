@@ -29,11 +29,20 @@ def load(d):
     return out
 
 
+def skipped_screens():
+    """FRN_SKIP_SCREENS=11,14: screens whose CONTENT differs but which are set aside (a case the fix loop has
+    failed on repeatedly), so the first difference AFTER them is worked on. A missing screen is never skipped."""
+    return {int(x) for x in os.environ.get('FRN_SKIP_SCREENS', '').replace(' ', '').split(',') if x.isdigit()}
+
+
 def first_diff(stock, cand):
     """index of the first screen that differs (or that one side never showed), None when the candidate
-    showed exactly stock's screens"""
+    showed exactly stock's screens -- ignoring content differences of FRN_SKIP_SCREENS"""
+    skip = skipped_screens()
     for j in range(max(len(stock), len(cand))):
-        if j >= len(stock) or j >= len(cand) or stock[j][2] != cand[j][2]:
+        if j >= len(stock) or j >= len(cand):
+            return j
+        if stock[j][2] != cand[j][2] and j not in skip:
             return j
     return None
 

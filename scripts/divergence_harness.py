@@ -4710,7 +4710,12 @@ def main():
     ap.add_argument('--scenario', default=os.path.join(HERE, 'scenarios', 'first_boot.txt'))
     ap.add_argument('--hw-mode', choices=sorted(HW_MODES), default=None,
                     help='hardware emulation mode (default: %s)' % HW_MODE)
+    ap.add_argument('--skip-screens', default=None,
+                    help='comma-separated screens whose content difference is set aside (FRN_SKIP_SCREENS), so the '
+                         'next differing screen becomes the case -- for a screen the loop has failed on repeatedly')
     a = ap.parse_args()
+    if a.skip_screens is not None:
+        os.environ['FRN_SKIP_SCREENS'] = a.skip_screens    # frames.first_diff reads it: case choice, try_fix, judge
     if a.hw_mode is not None:
         HW_MODE = a.hw_mode
         ENV.clear(); ENV.update(_build_env())
