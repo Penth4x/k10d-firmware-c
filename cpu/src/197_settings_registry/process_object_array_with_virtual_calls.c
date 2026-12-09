@@ -32,13 +32,12 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
   int iStack_64;
   uint uStack_50;
   uint32_t *apuStack_44 [3];
-  uint8_t auStack_38 [4];
-  uint32_t uStack_34;
+  uint32_t pair_38[2];             /* vtbl slot 5 returns TWO words here (stock Stack_38..Stack_34) */
   uint8_t auStack_30 [8];
   uint32_t uStack_2c;
   uint8_t auStack_28 [8];
   uint32_t auStack_20[2];
-  uint8_t auStack_18 [4];
+  uint32_t pair_18[2];             /* 0x1045bc90 writes TWO words here */
   uint32_t auStack_14 [3];
   
   apuStack_44[0] = (uint32_t *)&param_1->field_0x18;
@@ -49,11 +48,11 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
     do {
       iVar4 = *piStack_6c;
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
-                (auStack_38,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
+                (pair_38,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
       iVar6 = 8;
       do {
         iVar6 = iVar6 + -4;
-        *(uint32_t *)(iVar6 + (int)ppuVar3) = *(uint32_t *)(auStack_38 + iVar6);
+        *(uint32_t *)(iVar6 + (int)ppuVar3) = *(uint32_t *)((uint8_t *)pair_38 + iVar6);
       } while (iVar6 != 0);
       iVar6 = return_first_word_1045c514(ppuVar3);
       iVar5 = iVar6 + iVar5;
@@ -80,9 +79,9 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
       iVar4 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
       uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0));
-      (*(code *)0x1045bc90/*ROM*/)(auStack_18,&param_1->field_0x10,uVar2);
-      *(uint32_t *)auStack_28 = *(uint32_t *)auStack_18;
-      *(uint32_t *)((uint8_t *)auStack_28 + 4) = *(uint32_t *)((uint8_t *)auStack_18 + 4);
+      (*(code *)0x1045bc90/*ROM*/)(pair_18,&param_1->field_0x10,uVar2);
+      *(uint32_t *)auStack_28 = pair_18[0];
+      *(uint32_t *)((uint8_t *)auStack_28 + 4) = pair_18[1];
       *(uint32_t *)auStack_30 = *(uint32_t *)auStack_28;
       *(uint32_t *)((uint8_t *)auStack_30 + 4) = *(uint32_t *)((uint8_t *)auStack_28 + 4);
       (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar6,auStack_30,uVar2);
@@ -94,11 +93,12 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
       (((vtbl_entry*)(iVar4))[28].fn)
                 (((vtbl_entry*)(iVar4))[28].adj + iVar6,param_2);
       (((vtbl_entry*)(iVar4))[5].fn)
-                (auStack_38,((vtbl_entry*)(iVar4))[5].adj + iVar6);
+                (pair_38,((vtbl_entry*)(iVar4))[5].adj + iVar6);
       iVar5 = 8;
       do {
         iVar4 = iVar5 + -4;
-        *(uint32_t *)((int)auStack_14 + iVar5) = *(uint32_t *)((int)apuStack_44 + iVar5 + 8);
+        /* stock reads Stack_44+0x0c/+0x10, i.e. the pair just returned at Stack_38/Stack_34 */
+        *(uint32_t *)((int)auStack_14 + iVar5) = *(uint32_t *)((uint8_t *)pair_38 + iVar5 - 4);
         iVar5 = iVar4;
       } while (iVar4 != 0);
       iVar5 = return_first_word_1045c514(auStack_14 + 1);
