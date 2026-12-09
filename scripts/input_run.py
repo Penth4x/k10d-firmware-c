@@ -25,6 +25,8 @@ Example — on the language screen, hold Down for 30M instructions, release, wai
   fn=get_language_select_screen:mark;idle=20000000:pause;idle=20000000:down=down;insns=30000000:up=down;idle=20000000:pause
 """
 import glob, json, os, re, socket, subprocess, sys, time
+sys.stdout.reconfigure(line_buffering=True)     # progress shows in a log file as it happens
+sys.stderr.reconfigure(line_buffering=True)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STOCK = '/home/memorai/k10d-re/FWDC162B.BIN'
 
