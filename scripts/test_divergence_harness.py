@@ -2328,5 +2328,42 @@ class TestCandCenter(unittest.TestCase):
         self.assertEqual(sess._cand_center('t2', s, c, 42), 42)
 
 
+
+class TestNotACodeBug(unittest.TestCase):
+    def _state(self):
+        return dict(case=dict(step=0, screen_sig=[3, 0], script=['idle=1:mark'], diff='', contexts=[]),
+                    prior='', att=0, submitted=dict(no_code='timing', class_id='NOT-CODE', summary='', evidence='e'),
+                    touched=[], sc={})
+
+    def test_confirmed_when_stock_differs_from_itself_at_or_before_the_screen(self):
+        st = self._state()
+        with mock.patch.object(dh, 'stock_frames', return_value=('/ref', {})), \
+             mock.patch.object(dh, 'run_scenario', return_value={}), \
+             mock.patch('frames.first_diff', return_value=2), \
+             mock.patch.object(dh, 'case_memory_save'), \
+             mock.patch.dict(os.environ, {'FRN_SKIP_SCREENS': '11'}):
+            self.assertTrue(dh.judge(st, ['idle=1:mark'], mock.MagicMock()))
+            self.assertEqual(os.environ['FRN_SKIP_SCREENS'], '11,3')
+        self.assertIn('NOT A CODE BUG (timing), verified', st['prior'])
+
+    def test_refused_when_stock_is_stable(self):
+        st = self._state()
+        with mock.patch.object(dh, 'stock_frames', return_value=('/ref', {})), \
+             mock.patch.object(dh, 'run_scenario', return_value={}), \
+             mock.patch('frames.first_diff', return_value=None), \
+             mock.patch.object(dh, 'build') as b:
+            self.assertFalse(dh.judge(st, ['idle=1:mark'], mock.MagicMock()))
+            b.assert_not_called()
+        self.assertIn('REFUSED', st['prior'])
+
+    def test_tool_refuses_with_edits_and_unknown_kinds(self):
+        s = dh.Session.__new__(dh.Session); s.touched = {'cpu/src/x/y.c'}; s.submitted = None
+        with mock.patch.object(dh.Session, '_has_net_diff', return_value=True):
+            self.assertTrue(s.t_not_a_code_bug('timing', 'e').startswith('NOT SUBMITTED'))
+        self.assertTrue(s.t_not_a_code_bug('cosmic rays', 'e').startswith('NOT ACCEPTED'))
+        s.touched = set()
+        self.assertIn('NOT A CODE BUG', s.t_not_a_code_bug('timing', 'e'))
+        self.assertEqual(s.submitted['no_code'], 'timing')
+
 if __name__ == '__main__':
     unittest.main()

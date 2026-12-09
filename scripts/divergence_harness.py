@@ -3728,6 +3728,18 @@ class Session:
         self.submitted = dict(class_id=class_id, summary=summary, evidence=evidence)
         return 'submitted; the driver will rebuild and judge it'
 
+    def t_not_a_code_bug(self, kind='timing', evidence=''):
+        """finish WITHOUT an edit: the difference is not the firmware's. Verified by machinery, not trusted:
+        the judge re-runs STOCK with the companion MCU slightly faster and slower; the claim holds only if
+        stock itself then differs from its own reference at or before this case's difference."""
+        if kind != 'timing':
+            return 'NOT ACCEPTED: the only verifiable kind is "timing" (stock differs from itself under companion-timing jitter)'
+        if self.touched and self._has_net_diff():
+            return ('NOT SUBMITTED: you have edits -- a "not a code bug" verdict carries none. revert_file them first '
+                    '(or submit them as a fix instead).')
+        self.submitted = dict(class_id='NOT-CODE', summary='not a code bug: %s' % kind, evidence=evidence, no_code=kind)
+        return 'submitted as NOT A CODE BUG (%s); the judge will check it against stock under timing jitter' % kind
+
 TOOLS_SPEC = [
     ('diff_detail', 'The divergence of one context with N lines of surrounding calls (stock S: vs candidate C:).',
      {'context': 'string', 'lines': 'integer'}, ['context']),
@@ -3823,6 +3835,13 @@ TOOLS_SPEC = [
      {'function': 'string'}, ['function']),
     ('compile', 'Compile one function file with fcc and report errors.', {'function': 'string'}, ['function']),
     ('uninit', 'gcc uninitialised-read check of one function file.', {'function': 'string'}, ['function']),
+    ('not_a_code_bug', 'Finish WITHOUT an edit when the difference is not the firmware\'s -- kind "timing": the '
+     'divergence follows the companion MCU\'s timing (it talks to the main CPU in instruction time, and the candidate '
+     'runs a different number of instructions). The judge VERIFIES it: stock is re-run with the companion slightly '
+     'faster and slower, and the claim only holds if stock then differs from its own reference at or before this '
+     'case\'s point. Refused otherwise (the difference is then the candidate\'s). Use it instead of inventing a fix '
+     'for a difference you have shown is timing; never as a way out of a hard case.',
+     {'kind': 'string', 'evidence': 'string'}, ['kind', 'evidence']),
     ('submit', 'Finish: the bug class (B-xx or new), what you changed, and the STOCK evidence (instructions / trace records). The driver rebuilds and judges.',
      {'class_id': 'string', 'summary': 'string', 'evidence': 'string'}, ['class_id', 'summary', 'evidence']),
 ]
@@ -4497,9 +4516,59 @@ def new_case(state, steps):
     save(state)
     return True
 
+def verify_timing_claim(state, steps):
+    """(confirmed, text): does STOCK differ from its own reference, under companion-timing jitter, at or
+    before the case's difference? Screen cases compare screens, task cases the lead context's first divergence."""
+    case = state['case']; r_txt = []
+    if case.get('is_boot_gate'):
+        g_ok, g = gate()
+        return g_ok, 'boot gate with measured timing tolerance: %s' % ('passes' if g_ok else 'still fails: %s' % g['diverging'][:3])
+    sig = case.get('screen_sig')
+    if sig:
+        import frames as FR
+        sj = sig[0]; sd, _ = stock_frames(steps)
+        for r in JITTER_RATIOS:
+            d = os.path.join(WORK, 'jitter_frames_%d' % r)
+            run_scenario(steps, os.path.join(WORK, 'jitter_%d' % r), image=STOCK_BIN,
+                         extra_env={'FRN_COMPANION_RATIO': str(r)}, frames=d)
+            j = FR.first_diff(sd, d)
+            r_txt.append('stock at companion ratio %d: first differing screen %s' % (r, 'none' if j is None else j))
+            if j is not None and j <= sj:
+                return True, '; '.join(r_txt) + ' (case: screen %d) -- stock itself changes there' % sj
+        return False, '; '.join(r_txt) + ' (case: screen %d) -- stock is stable there under timing jitter' % sj
+    lead = (case.get('contexts') or [None])[0]
+    kline = next((l for l in summary_lines(case['diff']) if lead and l.startswith(lead + ':')), '')
+    kc = first_div_call(kline)
+    if not lead or kc is None: return False, 'no lead context divergence to compare'
+    for r in JITTER_RATIOS:
+        jt = os.path.join(WORK, 'jitter_case_%d.etr' % r)
+        run_scenario(case['script'], os.path.join(WORK, 'jitter_case_%d' % r), trace=jt, image=STOCK_BIN,
+                     extra_env={'FRN_COMPANION_RATIO': str(r)})
+        rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', case['stock'], jt, '--ctx', '0'], timeout=3600)
+        jl = next((l for l in diff.splitlines() if l.startswith(lead + ':') and 'identical' not in l), '')
+        kj = first_div_call(jl)
+        r_txt.append('stock at companion ratio %d: %s %s' % (r, lead, 'diverges from itself at call #%d' % kj if kj is not None else 'identical'))
+        if kj is not None and kj <= kc:
+            return True, '; '.join(r_txt) + ' (case: %s at call #%d) -- stock itself changes there' % (lead, kc)
+    return False, '; '.join(r_txt) + ' (case: %s at call #%d) -- stock is stable there under timing jitter' % (lead, kc)
+
 def judge(state, steps, a):
     """rebuild + gate + scenario; accept (commit) or revert. Returns True when accepted."""
     s_sub = state['submitted']; touched = state['touched']; k = state['case']['step']; sc = state['sc']
+    if s_sub.get('no_code'):
+        confirmed, txt = verify_timing_claim(state, steps)
+        log('  %s: not a code bug (%s) -- %s' % ('CONFIRMED' if confirmed else 'REFUSED', s_sub['no_code'], txt))
+        if confirmed:
+            sig = state['case'].get('screen_sig')
+            if sig:     # set the screen aside, so the next case is the next real difference
+                sk = [x for x in os.environ.get('FRN_SKIP_SCREENS', '').split(',') if x]
+                os.environ['FRN_SKIP_SCREENS'] = ','.join(sk + [str(sig[0])])
+            state['prior'] += '\n- attempt %d: NOT A CODE BUG (timing), verified: %s' % (state['att'], txt)
+            case_memory_save(state)
+            return True
+        state['prior'] += ('\n- attempt %d: claimed "not a code bug (timing)" -- REFUSED by the stock jitter check: %s. '
+                           'The difference is the candidate\'s; find the code.' % (state['att'], txt))
+        return False
     ok, errs, tail = build()
     verdict = None
     if not ok: verdict = 'build failed: %s' % errs[:5]
