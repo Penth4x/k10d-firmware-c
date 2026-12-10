@@ -36,7 +36,7 @@ void dispatch_mode_transition_103bc78e(cls_10594e70 *param_1,int param_2)
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     iVar1 = menu_item_register((int)param_1->field_0x0,0x101000c);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-    if (param_1->field_0x38 == '\0') {
+    if (param_1->field_0x38 != '\0') {     /* stock: ldub @(0x38,r8); beq -> 0x1010010 */
       iVar1 = menu_item_register((int)param_1->field_0x0,0x1010011);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }
