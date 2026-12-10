@@ -26,7 +26,7 @@ import frdis
 jobs = json.load(sys.stdin); out = {}
 for name, start, length in jobs:
     pc, end = start, start + length
-    calls = []; slots = set(); r13 = None; tgt = None; prev = None
+    calls = []; slots = set(); r13 = None; tgt = None; prev = None; regs = {}
     while pc < end:
         try: t, sz = frdis.dis1(pc)
         except Exception: break
@@ -37,10 +37,12 @@ for name, start, length in jobs:
         m = re.match(r'st[bh]? r\d+,@\(r15,(\d+)\)$', t)
         if m and int(m.group(1)) < 0x40: slots.add(int(m.group(1)) // 4)
         if re.match(r'st[bh]? r\d+,@r15$', t): slots.add(0)
-        m = re.match(r'ldi:32 #(0x1[0-9a-f]{7})(?: <[^>]*>)?,r\d+', t)   # frdis names known targets: '#0x... <name>,r12'
-        if m: tgt = int(m.group(1), 16)
+        m = re.match(r'ldi:32 #(0x1[0-9a-f]{7})(?: <[^>]*>)?,(r\d+)$', t)   # frdis names known targets: '#0x... <name>,r12'
+        if m: regs[m.group(2)] = int(m.group(1), 16)       # per register: a ROM pointer in r7 is an argument, not the target
         if t.startswith('call'):
             m = re.match(r'call(?::d)? (0x[0-9a-f]+)', t)
+            mr = re.match(r'call(?::d)? @(r\d+)', t)
+            tgt = regs.get(mr.group(1)) if mr else None
             if t.startswith('call:d'):          # the delay-slot instruction runs BEFORE the call
                 try:
                     d, _ = frdis.dis1(pc + max(sz, 2))
