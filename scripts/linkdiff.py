@@ -78,6 +78,8 @@ def run_both(a):
     steps = ('insns=%d~%d:exit' % (a.insns, a.insns + 1000000))
     if a.scenario:
         steps = ''.join(l.strip() for l in open(a.scenario) if not l.startswith('#'))
+    if a.steps:
+        steps = a.steps
     env = dict(os.environ, FRN_COMPANION='1', FRN_CAP_MODEL='1', FRN_COMPANION_UARTLOG='1',
                FRN_INPUT_IDLE_IGNORE=os.environ.get('FRN_INPUT_IDLE_IGNORE', '2,5,6,23'))
     procs, logs = [], []
@@ -97,6 +99,7 @@ def main():
     ap.add_argument('stock'); ap.add_argument('cand')
     ap.add_argument('--run', action='store_true', help='the arguments are firmware images: run both')
     ap.add_argument('--scenario', help='input_run scenario file (with --run)')
+    ap.add_argument('--steps', help='input_run steps string (with --run; overrides --scenario)')
     ap.add_argument('--insns', type=int, default=40000000, help='with --run and no scenario: run this long')
     ap.add_argument('--timeout', type=int, default=1400)
     ap.add_argument('--work'); ap.add_argument('--qemu', default=os.environ.get('HARNESS_QEMU', '/home/memorai/qemu-frn/build/qemu-system-frn'))

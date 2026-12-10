@@ -3748,6 +3748,29 @@ class Session:
         self.submitted = dict(class_id=class_id, summary=summary, evidence=evidence)
         return 'submitted; the driver will rebuild and judge it'
 
+    _LINK_CACHE = {}
+
+    def t_link_diff(self):
+        """the main<->companion link at MESSAGE level, stock vs the current candidate build, over this case's
+        script: per-type counts both ways and the first message that differs. A command the candidate never
+        sends (or a report it never gets) surfaces at call level only tasks later as an unrelated branch."""
+        import io, contextlib, linkdiff
+        if not os.path.exists(CAND_BIN): return 'no candidate build yet'
+        key = (os.path.getmtime(CAND_BIN), tuple(self.case['script']))
+        if key in Session._LINK_CACHE: return Session._LINK_CACHE[key]
+        env = {'FRN_COMPANION_UARTLOG': '1'}
+        logs = []
+        for tag, img in (('stock', STOCK_BIN), ('cand', CAND_BIN)):
+            prefix = os.path.join(WORK, 'linkdiff_' + tag)
+            run_scenario(self.case['script'], prefix, image=img, extra_env=env)
+            logs.append(prefix + '.log')
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            linkdiff.compare(linkdiff.load_pairs(logs[0]), linkdiff.load_pairs(logs[1]), ctx=4)
+        out = buf.getvalue()[:6000] or 'no link traffic logged (is the companion model on?)'
+        Session._LINK_CACHE[key] = out
+        return out
+
     def t_not_a_code_bug(self, kind='timing', evidence=''):
         """finish WITHOUT an edit: the difference is not the firmware's. Verified by machinery, not trusted:
         the judge re-runs STOCK with the companion MCU slightly faster and slower; the claim holds only if
@@ -3855,6 +3878,12 @@ TOOLS_SPEC = [
      {'function': 'string'}, ['function']),
     ('compile', 'Compile one function file with fcc and report errors.', {'function': 'string'}, ['function']),
     ('uninit', 'gcc uninitialised-read check of one function file.', {'function': 'string'}, ['function']),
+    ('link_diff', 'The main<->companion CPU link at MESSAGE level, stock vs the current candidate build, over this case: '
+     'commands the main sends ([cmd][len][payload]) and reports the companion sends ([type 0x40-0x5A][len][payload]), '
+     'counted per type both ways, then the streams around the first differing message. Use it FIRST when the case '
+     'involves the camera body (shutter, metering, AF, capture, power): a command the candidate never sends, or a report '
+     'it never gets, explains divergences that appear tasks later. Costs two scenario runs (~5 min), cached per build.',
+     {}, []),
     ('not_a_code_bug', 'Finish WITHOUT an edit when the difference is not the firmware\'s -- kind "timing": the '
      'divergence follows the companion MCU\'s timing (it talks to the main CPU in instruction time, and the candidate '
      'runs a different number of instructions). The judge VERIFIES it: stock is re-run with the companion slightly '
