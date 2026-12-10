@@ -13,7 +13,7 @@ uint32_t collect_five_virtual_results(void *param_1,int param_2)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uint32_t uStack_c;
+  int uStack_c;
   
   iVar4 = 0;
   uStack_c = 5;

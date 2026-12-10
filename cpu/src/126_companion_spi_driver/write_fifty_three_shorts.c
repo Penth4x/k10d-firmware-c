@@ -11,7 +11,7 @@ void write_fifty_three_shorts(uint32_t param_1,int param_2)
 {
   int iVar1;
   int iVar2;
-  uint32_t uStack_c;
+  int uStack_c;
   
   iVar1 = 0;
   uStack_c = 0x35;

@@ -16,7 +16,7 @@ void process_two_entry_pairs(int param_1,uint16_t *param_2)
   uintptr_t sp;
   int iStack_28;
   int iStack_24;
-  uint32_t uStack_1c;
+  int uStack_1c;
   uint8_t auStack_18 [16];
   
   write_two_words_to_struct_104c1ff4(param_1,*param_2,param_2[1]);

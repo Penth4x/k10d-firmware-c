@@ -20,7 +20,7 @@ uint32_t copy_28_bytes_from_source(uint32_t param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   int iVar3;
-  uint32_t uStack_c;
+  int uStack_c;
   
   iVar2 = 0;
   uStack_c = 7;

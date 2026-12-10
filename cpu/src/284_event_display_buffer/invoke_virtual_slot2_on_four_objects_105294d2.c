@@ -12,7 +12,7 @@ void invoke_virtual_slot2_on_four_objects_105294d2(int param_1)
   int iVar1;
   int iVar2;
   int iVar3;
-  uint32_t uStack_10;
+  int uStack_10;
   
   uStack_10 = 3;
   iVar1 = 0;

@@ -26,7 +26,7 @@ void process_three_string_slots_per_entry(int param_1)
   int iVar2;
   int iVar3;
   char *pcVar4;
-  uint32_t uStack_10;
+  int uStack_10;
   uint32_t uStack_c;
   
   uStack_c = 0;

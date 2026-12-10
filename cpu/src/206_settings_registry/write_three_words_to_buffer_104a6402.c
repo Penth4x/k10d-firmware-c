@@ -23,7 +23,7 @@ void write_three_words_to_buffer_104a6402(int param_1,int param_2)
   int iVar2;
   int iVar3;
   int iVar4;
-  uint32_t uStack_c;
+  int uStack_c;
   
   iVar4 = **(int **)(param_1 + 100);
   iVar3 = 0;

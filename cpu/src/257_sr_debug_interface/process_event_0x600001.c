@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "syscall_traps.h"
 
 /* WARNING: Instruction at (ram,0x104f375c) overlaps instruction at (ram,0x104f375a)
     */
@@ -20,7 +21,6 @@ void process_event_0x600001(cls_105c39a4 *param_1,int *param_2)
   int iVar6;
   uintptr_t sp;
   int *piVar7;
-  int tbr;
   uint8_t auStack_20 [4];
   short sStack_a;
   
@@ -29,9 +29,9 @@ void process_event_0x600001(cls_105c39a4 *param_1,int *param_2)
     iVar6 = param_2[1];
     sStack_a = 0;
     sVar5 = call_kernel_with_zero_arg();
-    (*(code *)(tbr + 0x2fc))((int)sVar5,&sStack_a);
+    __trap_get_entry_status_word((int)sVar5,&sStack_a);
     sVar5 = call_kernel_with_zero_arg();
-    (*(code *)(tbr + 0x2fc))((int)sVar5,0x10);
+    __trap_set_timer_channel_value((int)sVar5,0x10);
     uVar2 = get_sysparam_store_instance();
     iVar3 = get_sysparam_store_byte((uint8_t *)(uVar2),(uint32_t)(0x16));
     if (iVar3 != 0) {
@@ -64,7 +64,7 @@ void process_event_0x600001(cls_105c39a4 *param_1,int *param_2)
     iVar3 = *(int *)*param_2;
     (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x600003,param_2[3]);
     sVar5 = call_kernel_with_zero_arg();
-    (*(code *)(tbr + 0x2fc))((int)sVar5,(int)sStack_a);
+    __trap_set_timer_channel_value((int)sVar5,(int)sStack_a);
     pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
     update_camera_state_flags(pvVar4,0xc,4);
     cVar1 = *(char *)(iVar6 + 0x38);

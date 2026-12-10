@@ -20,7 +20,7 @@ void invoke_virtual_slot_two_on_four_objects_1036b766(void)
 
 {
   int iVar1;
-  uint32_t uStack_c;
+  int uStack_c;
   
   iVar1 = 0;
   reset_object_fields_and_call_base((cls_105b9458 *)0x800158dc/*SDRAM*/);

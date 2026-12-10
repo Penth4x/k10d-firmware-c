@@ -12,7 +12,7 @@ void dispatch_five_virtual_calls_per_group(void *param_1,int param_2)
   int *piVar1;
   int iVar2;
   int iVar3;
-  uint32_t uStack_c;
+  int uStack_c;
   
   iVar3 = 0;
   uStack_c = 5;

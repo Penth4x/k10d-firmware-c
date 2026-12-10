@@ -23,7 +23,7 @@ uint32_t dispatch_event_to_matching_handlers_1043d1a0(int param_1,int param_2,ui
   int iVar3;
   int iVar4;
   int iVar5;
-  uint32_t uStack_10;
+  int uStack_10;
   
   uVar2 = 0;
   uStack_10 = 7;

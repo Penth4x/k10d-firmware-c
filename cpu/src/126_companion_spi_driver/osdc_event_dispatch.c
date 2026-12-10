@@ -23,7 +23,7 @@ uint32_t osdc_event_dispatch(int param_1,int param_2,uint32_t param_3)
   int iVar3;
   int iVar4;
   int iVar5;
-  uint32_t uStack_10;
+  int uStack_10;
   
   uVar2 = 0;
   uStack_10 = 7;
