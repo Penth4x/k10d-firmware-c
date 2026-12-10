@@ -108,7 +108,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0x14));
   if (puVar2 != 0) {
     *(uint8_t *)((int)puVar15 + 3) = 1;
-    uStack_10 = (*(code *)0x104e1294/*ROM*/)(puVar2,iVar5,iVar5 + 0x10000,0x10000);
+    uStack_10 = (*(code *)0x104e1294/*ROM*/)(puVar2,iVar5,iVar5 + 0x10000,0x10000, 1);   /* stack arg: stock stores it at @(r15+3, byte) */
   }
   puVar2 = (void *)heap_alloc((void *)0x18);
   if (puVar2 == 0) {
@@ -124,7 +124,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0x18));
   if (puVar2 != 0) {
     *(uint8_t *)((int)puVar15 + 3) = 1;
-    uStack_10 = (*(code *)0x104e1294/*ROM*/)(puVar2,iVar5,iVar5 + 0x10000,0x10000);
+    uStack_10 = (*(code *)0x104e1294/*ROM*/)(puVar2,iVar5,iVar5 + 0x10000,0x10000, 1);   /* stack arg: stock stores it at @(r15+3, byte) */
   }
   puVar2 = (void *)heap_alloc((void *)0x28);
   if (puVar2 == 0) {

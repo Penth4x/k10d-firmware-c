@@ -92,13 +92,13 @@ void apply_wb_gain_matrix(cls_105c29f8 *param_1,int param_2,int *param_3)
   (*(code *)0x1044f238/*ROM*/)(param_1->field_0x8 + 0x11,*(uint32_t *)(iVar4 + param_3[1]));
   iVar7 = param_1->field_0x8;
   *(uint16_t *)((int)puVar11 + 2) = 0;
-  (*(code *)0x1044f32e/*ROM*/)(iVar7 + 0x11,0,0,0);
+  (*(code *)0x1044f32e/*ROM*/)(iVar7 + 0x11,0,0,0, 0);   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
   *(uint16_t *)((int)puVar11 + 2) = 0;
-  (*(code *)0x1044f35c/*ROM*/)(iVar7 + 0x11,0,0,0);
+  (*(code *)0x1044f35c/*ROM*/)(iVar7 + 0x11,0,0,0, 0);   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
   *(uint16_t *)((int)puVar11 + 2) = 0;
-  (*(code *)0x1044f38a/*ROM*/)(iVar7 + 0x11,0,0,0);
+  (*(code *)0x1044f38a/*ROM*/)(iVar7 + 0x11,0,0,0, 0);   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
   *(uint16_t *)((int)puVar11 + 2) = 0;
   (*(code *)0x1044f3b8/*ROM*/)(iVar7 + 0x11,0,0,0);

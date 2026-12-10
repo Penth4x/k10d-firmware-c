@@ -40,7 +40,7 @@ void write_parameter_block_to_mmio(uint32_t param_1,int param_2,uint16_t *param_
   uVar2 = param_3[0xb];
   uVar3 = param_3[0xc];
   *(uint16_t *)(puVar4 + 2) = param_3[0xd];
-  (*(code *)0x10455192/*ROM*/)(param_2,uVar1,uVar2,uVar3);
+  (*(code *)0x10455192/*ROM*/)(param_2,uVar1,uVar2,uVar3, param_3[0xd]);   /* stack arg: stock stores it at @(r15+2, halfword at +0x1a) */
   (*(code *)0x104554c6/*ROM*/)(param_2,param_3[0xe]);
   (*(code *)0x104554d4/*ROM*/)(param_2,param_3[0xf]);
   (*(code *)0x104554e2/*ROM*/)(param_2,param_3[0x10]);

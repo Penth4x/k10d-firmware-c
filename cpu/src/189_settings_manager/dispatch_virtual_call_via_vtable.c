@@ -20,7 +20,8 @@ void dispatch_virtual_call_via_vtable(int param_1,uint32_t param_2,uint32_t para
 {
   int iVar1;
   
-  (*(code *)0x1048cc66/*ROM*/)(*(uint32_t *)(param_1 + 0x30),param_1 + 4,param_2,param_3);
+  (*(code *)0x1048cc66/*ROM*/)(*(uint32_t *)(param_1 + 0x30),param_1 + 4,param_2,param_3,
+                               *(uint8_t *)(param_1 + 0x18), *(uint8_t *)(param_1 + 0x19));   /* stack args: stock stb @(r15+3/+7) */
   iVar1 = *(int *)(*(int *)(param_1 + 0x30) + 0x20);
   (((vtbl_entry*)(iVar1))[4].fn)
             (*(int *)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar1))[4].adj,param_4,param_5,param_6);

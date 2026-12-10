@@ -112,7 +112,7 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
       _cfg_5c.uStack_46 = *(uint16_t *)((int)puVar7 + 0x16);
       iVar6 = (*(code *)0x104fff0a/*ROM*/)
                         (param_1,*(uint16_t *)(puVar7 + 5),*(uint16_t *)((int)puVar7 + 0x16),
-                         puVar7[8]);
+                         puVar7[8], puVar7[4]);   /* stack arg: stock stores it at @(r15+0, word at +0x10) */
       if (iVar6 == 0) {
         puVar9 = &param_1->field_0x3c;
         eventflag_clr_flg(puVar9,1);

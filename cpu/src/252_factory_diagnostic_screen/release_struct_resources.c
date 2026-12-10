@@ -23,7 +23,7 @@ void release_struct_resources(int param_1)
   if (*(int *)(param_1 + 0x28) != 0) {
     _cfg_10.pcStack_10 = release_heap_block_if_valid;
     _cfg_10.uStack_c = 0;
-    (*(code *)0x1054705e/*ROM*/)(*(int *)(param_1 + 0x28),0xffffffff,8,call_helper_if_flag_set_104e438c);
+    (*(code *)0x1054705e/*ROM*/)(*(int *)(param_1 + 0x28),0xffffffff,8,call_helper_if_flag_set_104e438c, release_heap_block_if_valid, 0);   /* stack arg: stock stores it at @(r15+0/+4) */
     *(uint32_t *)(param_1 + 0x28) = 0;
     ppcVar3 = ppcVar2;
   }
@@ -31,7 +31,7 @@ void release_struct_resources(int param_1)
   if (iVar1 != 0) {
     *ppcVar3 = free_heap_block;
     ppcVar3[1] = (code *)0x0;
-    (*(code *)0x1054705e/*ROM*/)(iVar1,0xffffffff,0x2c,init_object_with_vtable_and_flags);
+    (*(code *)0x1054705e/*ROM*/)(iVar1,0xffffffff,0x2c,init_object_with_vtable_and_flags, free_heap_block, 0);   /* stack arg: stock stores it at @(r15+0/+4) */
     *(uint32_t *)(param_1 + 0x30) = 0;
   }
   if (*(void **)(param_1 + 0x34) != 0) {
