@@ -1778,7 +1778,9 @@ class Session:
         if ck in Session.SEQ: return Session.SEQ[ck]
         # on disk too: a hot reload re-execs the harness, and decoding a trace again costs ~30s
         import pickle, inspect
-        mp = self.case.get('cand_map') or ''
+        # the stock side names functions from the stock catalog, not the candidate's link map: keying it by
+        # the map (a new one every try_fix) re-decoded the unchanged stock trace on every try (~50 s)
+        mp = (self.case.get('cand_map') or '') if side != 'stock' else ''
         key = '|'.join(map(str, (tr, ck[1], os.path.getsize(tr), side, mp, os.path.getmtime(mp) if os.path.exists(mp) else 0,
                                  Session.MARK, inspect.getsource(Session._seq))))
         cache = os.path.join(WORK, 'seqcache', hashlib.sha1(key.encode()).hexdigest()[:20] + '.pkl')

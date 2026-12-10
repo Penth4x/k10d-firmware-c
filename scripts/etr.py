@@ -332,6 +332,87 @@ def align_calls(s, c, timing):
         i, j = best[1], best[2]
 
 
+# ---- speed: the STOCK side of a diff never changes within a case (try_fix re-runs only the candidate),
+# so its call sequences and its memory snapshots are cached beside the trace, keyed by the trace's size
+# and mtime and the catalog's mtime; whatever is not cached runs in a forked child IN PARALLEL with the
+# candidate side. ETR_NOCACHE=1 disables both (the reference path).
+import pickle
+CACHE_VER = 1
+def _ckey(path):
+    st = os.stat(path); ct = os.stat(FUNCS_TSV).st_mtime if os.path.exists(FUNCS_TSV) else 0
+    return (CACHE_VER, st.st_size, st.st_mtime, ct, DB)
+
+def _call_seqs(M, path, c):
+    per = defaultdict(list)
+    for pos, r in enumerate(decode(path)):
+        if r[2] == 0x20:
+            if c and r[3] in M.traps: continue
+            f, _ = M.fn(r[3], c)
+            per[r[1]].append((f, r, pos))
+    return per
+
+def _cache_load(fname, key):
+    try:
+        with open(fname, 'rb') as fh:
+            k, v = pickle.load(fh)
+        return v if k == key else None
+    except Exception:
+        return None
+
+def _cache_save(fname, key, v):
+    tmp = fname + '.%d.tmp' % os.getpid()
+    with open(tmp, 'wb') as fh: pickle.dump((key, v), fh, protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(tmp, fname)
+
+def _in_child(fn):
+    """run fn() in a forked child (its result goes through a temp pickle); returns a join() -> result"""
+    import tempfile
+    fd, out = tempfile.mkstemp(suffix='.pkl'); os.close(fd)
+    pid = os.fork()
+    if pid == 0:
+        try:
+            with open(out, 'wb') as fh: pickle.dump(fn(), fh, protocol=pickle.HIGHEST_PROTOCOL)
+            os._exit(0)
+        except BaseException:
+            os._exit(1)
+    def join():
+        _, st = os.waitpid(pid, 0)
+        try:
+            if st != 0: raise RuntimeError('etr child failed (%d)' % st)
+            with open(out, 'rb') as fh: return pickle.load(fh)
+        finally:
+            os.unlink(out)
+    return join
+
+def both_call_seqs(M, spath, cpath):
+    """(stock per-task calls, candidate per-task calls); stock from its cache when valid"""
+    if os.environ.get('ETR_NOCACHE'): return _call_seqs(M, spath, False), _call_seqs(M, cpath, True)
+    fname = spath + '.calls.pkl'; key = _ckey(spath)
+    S = _cache_load(fname, key)
+    if S is not None: return S, _call_seqs(M, cpath, True)
+    join = _in_child(lambda: _call_seqs(M, spath, False))
+    C = _call_seqs(M, cpath, True)
+    S = join()
+    try: _cache_save(fname, key, S)
+    except OSError: pass
+    return S, C
+
+def both_snapshots(spath, req_s, cpath, req_c):
+    """memreplay snapshots of both sides; stock answers cached across runs, the rest in parallel"""
+    import memreplay
+    if os.environ.get('ETR_NOCACHE'): return memreplay.snapshots(spath, req_s), memreplay.snapshots(cpath, req_c)
+    fname = spath + '.snaps.pkl'; key = _ckey(spath)
+    have = _cache_load(fname, key) or {}
+    miss = sorted(set(req_s) - set(have))
+    join = _in_child(lambda: memreplay.snapshots(spath, miss)) if miss else None
+    sc = memreplay.snapshots(cpath, req_c)
+    if join:
+        have.update(join())
+        try: _cache_save(fname, key, have)
+        except OSError: pass
+    return {k: have[k] for k in set(req_s)}, sc
+
+
 def main():
     cmd = sys.argv[1]
     cand = '--cand' in sys.argv
@@ -432,16 +513,7 @@ def main():
         # object at a different heap address (allocation order) is a divergence, and that noise could
         # become the lead or fail the boot gate.
         deref = '--deref' in sys.argv
-        seqs = []
-        for path, c in ((sys.argv[2], False), (sys.argv[3], True)):
-            per = defaultdict(list)
-            for pos, r in enumerate(decode(path)):
-                if r[2] == 0x20:
-                    if c and r[3] in M.traps: continue
-                    f, _ = M.fn(r[3], c)
-                    per[r[1]].append((f, r, pos))
-            seqs.append(per)
-        S, C = seqs
+        S, C = both_call_seqs(M, sys.argv[2], sys.argv[3])
         def argkey(v, cand, sps):
             # a pointer into ANY live stack (the current one, or one interrupted by an open trap/irq
             # frame -- a syscall passes pointers into the issuing task's stack): frame layouts differ
@@ -475,7 +547,7 @@ def main():
         same = {}
         if deref and req_s:
             import memreplay
-            ss = memreplay.snapshots(sys.argv[2], req_s); sc = memreplay.snapshots(sys.argv[3], req_c)
+            ss, sc = both_snapshots(sys.argv[2], req_s, sys.argv[3], req_c)
             # words compare like arguments: code pointers by function, stack addresses as 'stk' (the
             # stack pages live at the call), plain values raw
             sp_of = {}
