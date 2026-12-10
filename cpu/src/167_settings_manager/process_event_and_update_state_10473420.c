@@ -52,7 +52,7 @@ uint32_t process_event_and_update_state_10473420(int param_1,uint32_t *param_2,c
       uVar2 = *(ushort *)((int)param_2 + 10);
       uVar7 = param_2[1];
       puVar10[3] = param_3[9];
-      call_three_param_helpers(uVar3,auStack_19,(uint)uVar2,uVar7,puVar10[3]);
+      extraout_r4 = call_three_param_helpers(uVar3,auStack_19,(uint)uVar2,uVar7,puVar10[3]);
       if (extraout_r4 != 0) {
         copy_12_bytes_if_length_12(iVar4,auStack_19);
         uStack_c = 0;

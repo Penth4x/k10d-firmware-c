@@ -47,7 +47,7 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   param_1->field_0x54 = (char)uVar2;
   uVar3 = check_object_property_43(param_1->field_0x28);
   param_1->field_0xbc = (char)uVar3;
-  read_setting_by_index(param_1->field_0x28,(uint)(byte)param_1->field_0x54);
+  extraout_r4 = read_setting_by_index(param_1->field_0x28,(uint)(byte)param_1->field_0x54);
   param_1->field_0x57 = extraout_r4;
   uVar2 = get_setting_by_index_and_mode(param_1->field_0x28,(uint)(byte)param_1->field_0x54);
   param_1->field_0x58 = (char)uVar2;

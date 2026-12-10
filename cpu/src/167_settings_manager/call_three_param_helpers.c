@@ -16,11 +16,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_three_param_helpers(int param_1,void *param_2,int param_3,int param_4,byte param_5)
+bool call_three_param_helpers(int param_1,void *param_2,int param_3,int param_4,byte param_5)
 
 {
   copy_four_bytes_from_source(param_1,(int)param_2,param_4,(uint)param_5);
   write_integer_as_four_ascii_digits(param_1,(int)param_2,param_3);
-  allocate_and_init_buffer_10476180(param_1,(int)param_2,param_4);
-  return;
+  /* stock returns this call's result (it is the last call; r4 untouched after it) */
+  return allocate_and_init_buffer_10476180(param_1,(int)param_2,param_4);
 }

@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void read_setting_by_index(int param_1,uint param_2)
+uint32_t read_setting_by_index(int param_1,uint param_2)
 
 {
   uint uVar1;
@@ -119,6 +119,6 @@ void read_setting_by_index(int param_1,uint param_2)
       iVar2 = 0x157;
     }
   }
-  setting_get(*(int *)(param_1 + 0xc),iVar2);
-  return;
+  /* stock returns this call's result (it is the last call; r4 untouched after it) */
+  return setting_get(*(int *)(param_1 + 0xc),iVar2);
 }

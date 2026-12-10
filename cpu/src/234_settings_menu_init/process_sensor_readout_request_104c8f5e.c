@@ -59,7 +59,7 @@ LAB_104c91d8:
   uVar8 = *(uint32_t *)(*(int *)(param_1 + 0xd8) + 8);
   *piVar10 = uVar1;
   piVar10[1] = uVar8;
-  prepare_and_dispatch_event_104be6aa(iVar2,param_1 + 0x18,2,uVar3,*piVar10,piVar10[1]);
+  extraout_r4 = prepare_and_dispatch_event_104be6aa(iVar2,param_1 + 0x18,2,uVar3,*piVar10,piVar10[1]);
   bVar6 = false;
   if (extraout_r4 != 0) {
     _cfg_22c.auStack_10[1] = 0;

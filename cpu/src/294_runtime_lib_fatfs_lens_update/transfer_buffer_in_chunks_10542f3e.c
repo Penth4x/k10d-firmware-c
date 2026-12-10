@@ -67,7 +67,7 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
     uVar3 = *param_2;
     *puVar7 = iStack_18;
     puVar7[1] = (uint)&uStack_c;
-    compute_lens_fw_block_offset_10542e98(in_stack_00000010,uVar3,iVar6,uVar2,*puVar7,puVar7[1]);
+    extraout_r4 = compute_lens_fw_block_offset_10542e98(in_stack_00000010,uVar3,iVar6,uVar2,*puVar7,puVar7[1]);
     uVar4 = uVar4 - uStack_c;
     iVar6 = iVar6 + uStack_c;
     iVar5 = extraout_r4;

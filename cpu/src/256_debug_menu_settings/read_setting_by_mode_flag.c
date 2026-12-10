@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void read_setting_by_mode_flag(int param_1)
+uint32_t read_setting_by_mode_flag(int param_1)
 
 {
   uint uVar1;
@@ -32,6 +32,6 @@ void read_setting_by_mode_flag(int param_1)
       iVar2 = 0x160;
     }
   }
-  setting_get(*(int *)(param_1 + 0xc),iVar2);
-  return;
+  /* stock returns this call's result (it is the last call; r4 untouched after it) */
+  return setting_get(*(int *)(param_1 + 0xc),iVar2);
 }

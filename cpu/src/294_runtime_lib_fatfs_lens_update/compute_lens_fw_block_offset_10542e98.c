@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
+int compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
 
 {
   uint uVar1;
@@ -34,7 +34,7 @@ void compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,i
   uVar1 = unsigned_divide(param_5,uVar4);
   *piVar5 = param_5 - uVar1 * uVar4;
   piVar5[1] = param_6;
-  transfer_buffer_with_alignment(param_1,iVar3 + (param_2 + -2) * iVar2 + uVar1,(void *)param_3,(void *)param_4,
+  /* stock returns this call's result (it is the last call; r4 untouched after it) */
+  return transfer_buffer_with_alignment(param_1,iVar3 + (param_2 + -2) * iVar2 + uVar1,(void *)param_3,(void *)param_4,
                *piVar5,(int *)piVar5[1]);
-  return;
 }

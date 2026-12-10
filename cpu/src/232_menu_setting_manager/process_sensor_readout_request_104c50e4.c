@@ -61,7 +61,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
         uVar6 = *(uint32_t *)((int)param_2 + 0x3c);
         *puVar7 = uVar1;
         puVar7[1] = uVar6;
-        prepare_and_dispatch_event_104be6aa(iVar2,param_1 + 0x18,iVar5,uVar3,*puVar7,puVar7[1]);
+        extraout_r4 = prepare_and_dispatch_event_104be6aa(iVar2,param_1 + 0x18,iVar5,uVar3,*puVar7,puVar7[1]);
         iVar5 = 0;
         if (extraout_r4 != 0) {
           uStack_c = 0;
@@ -83,7 +83,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
         uVar3 = get_aligned_next_pointer((int)param_2);
         uVar1 = (*(code *)0x104bcd52/*ROM*/)(param_2);
         *puVar7 = *(uint32_t *)((int)param_2 + 0x3c);
-        init_buffer_and_dispatch(iVar2,iVar5,uVar3,uVar1,*puVar7);
+        extraout_r4 = init_buffer_and_dispatch(iVar2,iVar5,uVar3,uVar1,*puVar7);
         iVar5 = extraout_r4_00;
       }
       if (((iVar5 == 0) && (iVar2 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48)), iVar2 == 0)) &&

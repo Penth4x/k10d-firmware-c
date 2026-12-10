@@ -14,7 +14,7 @@ uint32_t get_setting_by_mode_flag_104f2180(int param_1)
   uint32_t uVar2;
   int iVar3;
   
-  read_setting_by_mode_flag(param_1);
+  extraout_r4 = read_setting_by_mode_flag(param_1);
   iVar3 = 0;
   if (extraout_r4 == 1) {
     uVar1 = check_object_property_43(param_1);

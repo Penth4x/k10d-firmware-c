@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_buffer_and_dispatch(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+uint32_t init_buffer_and_dispatch(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
@@ -30,6 +30,6 @@ void init_buffer_and_dispatch(int param_1,uint32_t param_2,uint32_t param_3,uint
   *(int *)(param_1 + 0xfd94) = param_1 + 0xebac + (puVar1[2] + *(int *)(param_1 + 0x8d0)) * 0x2fc;
   *puVar2 = param_3;
   puVar2[1] = param_4;
-  update_active_object_state(param_1,0,puVar1,param_2,*puVar2);
-  return;
+  /* stock returns this call's result (it is the last call; r4 untouched after it) */
+  return update_active_object_state(param_1,0,puVar1,param_2,*puVar2);
 }

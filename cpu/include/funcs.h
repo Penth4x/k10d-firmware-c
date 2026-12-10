@@ -6869,7 +6869,7 @@ uint32_t * cls_105aa448_new(uint32_t *param_1);
 void cls_105aa448_delete(uint32_t *param_1,uint param_2);
 uint32_t get_or_create_singleton_10475f06(void);
 uint32_t store_result_at_offset_four_10475f38(void *param_1);
-void call_three_param_helpers(int param_1,void *param_2,int param_3,int param_4,byte param_5);
+bool call_three_param_helpers(int param_1,void *param_2,int param_3,int param_4,byte param_5);
 void copy_four_bytes_from_source(int param_1,int param_2,int param_3,int param_4);
 void write_integer_as_four_ascii_digits(uint32_t param_1,int param_2,int param_3);
 bool allocate_and_init_buffer_10476180(uint32_t param_1,int param_2,int param_3);
@@ -9811,10 +9811,10 @@ void update_buffer_index_and_store_byte(int param_1,uint param_2);
 void copy_buffer_block(int param_1,uint param_2);
 int step_focus_position(int param_1,int param_2);
 void reset_struct_fields_and_zero_tail(int param_1);
-void init_buffer_and_dispatch(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+uint32_t init_buffer_and_dispatch(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5);
 void clear_flag_then_call_helper_104be680(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4);
-void prepare_and_dispatch_event_104be6aa(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,
+uint32_t prepare_and_dispatch_event_104be6aa(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,
                  uint32_t param_6);
 void clear_flag_then_call_helper_104be70e(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint32_t param_5);
 void branch_on_byte_at_fd98(int param_1);
@@ -11184,7 +11184,7 @@ uint32_t get_setting_by_mode_flag_104f08ac(int param_1);
 void set_setting_by_index_check(int param_1,uint32_t param_2);
 uint32_t get_setting_by_mode_flag_104f0946(int param_1);
 void set_mode_dependent_settings(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4);
-void read_setting_by_index(int param_1,uint param_2);
+uint32_t read_setting_by_index(int param_1,uint param_2);
 uint32_t get_setting_by_index_and_mode(int param_1,uint param_2);
 uint32_t get_setting_by_mode_index_104f0e20(int param_1,int param_2);
 void set_setting_by_mode_and_index(int param_1,uint32_t param_2,int param_3);
@@ -11243,7 +11243,7 @@ uint query_object_via_temp_buffer_104f2056(int param_1);
 uint query_object_byte_property_104f20a2(int param_1);
 uint query_object_property_as_short(int param_1);
 uint32_t get_setting_0xc2(int param_1);
-void read_setting_by_mode_flag(int param_1);
+uint32_t read_setting_by_mode_flag(int param_1);
 uint32_t get_setting_by_mode_flag_104f2180(int param_1);
 uint32_t get_setting_by_mode_flag_104f21dc(int param_1);
 uint32_t get_setting_by_mode_flag_104f2238(int param_1);
@@ -13050,7 +13050,7 @@ int write_2d_region_with_padding(uint32_t param_1,int param_2,int param_3);
 int write_buffered_data_block(int param_1,int param_2,int param_3,void *param_4,int *param_5,char param_6);
 int write_data_block_with_offset(void *param_1,int param_2,uint param_3);
 int compute_indexed_lookup_value(int param_1,int param_2,int *param_3,uint *param_4);
-void compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6);
+int compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6);
 int compute_lens_fw_offset(void *param_1,void *param_2,int *param_3,uint *param_4);
 int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2);
 int calculate_lens_fw_transfer_bounds(void *param_1,int *param_2,int *param_3);

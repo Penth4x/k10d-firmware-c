@@ -67,7 +67,7 @@ int process_sensor_readout_status(int param_1)
       uVar6 = *(uint32_t *)(iVar2 + 8);
       *puVar7 = uVar3;
       puVar7[1] = uVar6;
-      prepare_and_dispatch_event_104be6aa(iVar4,param_1 + 0x18,3,uVar5,*puVar7,puVar7[1]);
+      extraout_r4 = prepare_and_dispatch_event_104be6aa(iVar4,param_1 + 0x18,3,uVar5,*puVar7,puVar7[1]);
       iVar1 = 0;
       if (extraout_r4 != 0) {
         uStack_c = 0;
