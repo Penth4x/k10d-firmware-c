@@ -4182,6 +4182,19 @@ def case_text(case, s):
                              % (str(tuple(int(g) for g in m_.groups())), s.t_who_drew(*m_.groups())[:5000]))
             except Exception as e_:
                 log('who_drew in case text failed: %s' % e_)
+    # The companion link, run here when it differs: a body/camera bug shows as link messages the candidate
+    # sends differently or never, and the screen lead above is often only its downstream symptom (run 34
+    # never called link_diff on its own).
+    if not case.get('is_boot_gate'):
+        try:
+            ld = s.t_link_diff()
+            if '<--' in ld or '>>' in ld:
+                parts.append('THE COMPANION LINK DIFFERS from stock in this scenario (main<->companion messages; '
+                             'count rows marked <-- differ, >> marks the first differing message). If the '
+                             'candidate sends a command stock sends differently, or never, find the code that '
+                             'builds that message -- that is likely nearer the cause than the screen:\n' + ld[:5000])
+        except Exception as e_:
+            log('link_diff in case text failed: %s' % e_)
     cr = case.get('crash')
     tasks = list(case['contexts'])
     crash_ctx, tail = (None, '')
