@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void prepare_and_dispatch_event_10515402(int param_1,int *param_2,int param_3,int param_4,char param_5,int param_6,
+uint prepare_and_dispatch_event_10515402(int param_1,int *param_2,int param_3,int param_4,char param_5,int param_6,
                  int param_7,uint param_8)
 
 {
@@ -53,7 +53,6 @@ void prepare_and_dispatch_event_10515402(int param_1,int *param_2,int param_3,in
   *(uint8_t *)((int)puVar5 + 7) = 0;
   *(bool *)((int)puVar5 + 0xb) = param_8 != 0;
   puVar5[3] = param_8;
-  compute_clamped_division_value(uVar1,param_3,param_4,iVar2 + param_6,*puVar5,*(char *)((int)puVar5 + 7),
+  return compute_clamped_division_value(uVar1,param_3,param_4,iVar2 + param_6,*puVar5,*(char *)((int)puVar5 + 7),
                *(char *)((int)puVar5 + 0xb),puVar5[3]);
-  return;
 }

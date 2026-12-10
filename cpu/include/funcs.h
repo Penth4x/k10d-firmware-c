@@ -11838,7 +11838,7 @@ void process_event_if_type_three(int param_1,void *param_2);
 void process_entry_list_until_sentinel(int param_1,void *param_2);
 uint32_t get_value_if_flag_set_10514eb4(int param_1);
 uint32_t init_three_buffer_pools(int param_1,uint8_t *param_2,void *param_3);
-void prepare_and_dispatch_event_10515402(int param_1,int *param_2,int param_3,int param_4,char param_5,int param_6,
+uint prepare_and_dispatch_event_10515402(int param_1,int *param_2,int param_3,int param_4,char param_5,int param_6,
                  int param_7,uint param_8);
 void prepare_and_dispatch_event_105154de(int param_1,int param_2,int param_3,uint8_t param_4,uint param_5);
 uint build_feature_flag_mask(int param_1,int param_2);

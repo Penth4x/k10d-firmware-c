@@ -122,7 +122,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
     *(uint32_t *)(puVar13 + 4) = uVar6;
     *(uint *)(puVar13 + 8) = uVar5;
     *(uint32_t *)(puVar13 + 0xc) = uVar3;
-    prepare_and_dispatch_event_10515402(iVar7,(int *)(param_1 + 0x40),0,iVar8,puVar13[3],*(int *)(puVar13 + 4),
+    extraout_r4 = prepare_and_dispatch_event_10515402(iVar7,(int *)(param_1 + 0x40),0,iVar8,puVar13[3],*(int *)(puVar13 + 4),
                  *(int *)(puVar13 + 8),*(uint *)(puVar13 + 0xc));
     *(uint32_t *)(param_1 + 0x14e4) = extraout_r4;
   }

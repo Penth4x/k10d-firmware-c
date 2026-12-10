@@ -119,7 +119,8 @@ def main():
         body = src[src.find('{'):]
         stmts = re.split(r';', body)
         for i, st in enumerate(stmts):
-            if 'extraout_r4' not in st or re.search(r'\bint\s+extraout_r4\b|extraout_r4\s*;', st + ';'): continue
+            # skip the declaration ("uint extraout_r4"), not a read that ends a statement ("x = extraout_r4")
+            if 'extraout_r4' not in st or re.match(r'\s*(?:unsigned\s+)?\w+\s*\**\s*extraout_r4\s*$', st): continue
             prev = next((stmts[j] for j in range(i - 1, max(-1, i - 6), -1) if re.search(r'\b\w+\s*\(', stmts[j])), '')
             called = [c for c in re.findall(r'\b(\w+)\s*\(', prev) if c in fset]
             if called: harmful.append((os.path.relpath(f, ROOT), called[-1]))

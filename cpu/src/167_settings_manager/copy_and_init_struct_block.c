@@ -32,17 +32,22 @@ void copy_and_init_struct_block(int param_1)
   uint8_t *puVar4;
   uint8_t auStack_54 [16];
   uint8_t *apuStack_30 [4];
-  uint8_t auStack_20[2];
-  uint16_t *puStack_1c;
-  uint8_t uStack_18;
-  uint16_t uStack_16;
-  uint16_t uStack_14;
+  struct {   /* one 16-byte object (stock r14-0x18): init_small_struct_or_alloc fills +0..+0x0D */
+    uint8_t auStack_20[2];
+    uint8_t _pad2[2];
+    uint16_t *puStack_1c;
+    uint8_t uStack_18;
+    uint8_t _pad9;
+    uint16_t uStack_16;
+    uint16_t uStack_14;
+    uint8_t _pade[2];
+  } _cfg_20;
   uint16_t auStack_10 [4];
   
   puVar4 = auStack_54;
   iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
   if (iVar1 != 0) {
-    alloc_zeroed_struct_104ce600((uint32_t *)(uint32_t)param_1);
+    alloc_zeroed_struct_104ce600((uint32_t *)(apuStack_30 + 1));
     iVar1 = query_status_and_fill_result(param_1,apuStack_30 + 1);
     if (iVar1 != 0) {
       iVar1 = 0xc;
@@ -64,14 +69,14 @@ void copy_and_init_struct_block(int param_1)
       alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],puVar4[0xb],puVar4[0xf]);
       iVar3 = get_or_create_singleton_object_1046d20c();
       collect_and_forward_object_state(*(uint32_t *)(iVar3 + 4),auStack_10);
-      apuStack_30[0] = &auStack_20[0];
-      init_small_struct_or_alloc((uint8_t *)(uint32_t)param_1);
-      puStack_1c = auStack_10;
-      auStack_20[0] = check_setting_0x9c_is_one((uint32_t)get_or_init_sram_object_10483206());
-      auStack_20[1] = check_setting_0xa3_not_two((uint32_t)get_or_init_sram_object_10483206());
-      uStack_18 = check_setting_0x3d_is_zero((uint32_t)get_or_init_sram_object_10483206());
-      uStack_14 = 0;
-      uStack_16 = 0;
+      apuStack_30[0] = &_cfg_20.auStack_20[0];
+      init_small_struct_or_alloc(_cfg_20.auStack_20);
+      _cfg_20.puStack_1c = auStack_10;
+      _cfg_20.auStack_20[0] = check_setting_0x9c_is_one((uint32_t)get_or_init_sram_object_10483206());
+      _cfg_20.auStack_20[1] = check_setting_0xa3_not_two((uint32_t)get_or_init_sram_object_10483206());
+      _cfg_20.uStack_18 = check_setting_0x3d_is_zero((uint32_t)get_or_init_sram_object_10483206());
+      _cfg_20.uStack_14 = 0;
+      _cfg_20.uStack_16 = 0;
       iVar3 = call_helper_with_field_0x1c(*(int *)(param_1 + 0x50),(char *)apuStack_30[0]);
       *(int *)(iVar1 + 0x10) = iVar3;
       *(bool *)(iVar1 + 0xc) = iVar3 != 0;

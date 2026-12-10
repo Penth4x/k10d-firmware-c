@@ -33,6 +33,7 @@ uint32_t check_value_in_range_100_999(int param_1)
     uint8_t auStack_20[4];
     uint16_t * puStack_1c;
     uint8_t uStack_18;
+    uint8_t _rest[7];   /* the object is 16 bytes: init_small_struct_or_alloc writes through +0x0D */
   } _cfg_20;
   uint16_t auStack_10 [4];
   
