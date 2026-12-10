@@ -36,7 +36,7 @@ for name, start, length in jobs:
         m = re.match(r'st[bh]? r\d+,@\(r15,(\d+)\)$', t)
         if m and int(m.group(1)) < 0x40: slots.add(int(m.group(1)) // 4)
         if re.match(r'st[bh]? r\d+,@r15$', t): slots.add(0)
-        m = re.match(r'ldi:32 #(0x1[0-9a-f]{7}),r\d+', t)
+        m = re.match(r'ldi:32 #(0x1[0-9a-f]{7})(?: <[^>]*>)?,r\d+', t)   # frdis names known targets: '#0x... <name>,r12'
         if m: tgt = int(m.group(1), 16)
         if t.startswith('call'):
             m = re.match(r'call(?::d)? (0x[0-9a-f]+)', t)
@@ -54,6 +54,43 @@ for name, start, length in jobs:
     out[name] = calls
 json.dump(out, sys.stdout)
 '''
+
+CALLEE = r'''
+import json, re, sys
+sys.path.insert(0, %(here)r)
+import frdis
+out = {}
+for a in json.load(sys.stdin):
+    # stack parameters start above the callee's frame: r14 points at the saved r14 (enter), above it
+    # whatever the callee pushed before enter, then the caller's outgoing-argument words
+    pc, r13, pushed, entered, need = a, None, 0, False, 0
+    for _ in range(0x400):
+        try: t, sz = frdis.dis1(pc)
+        except Exception: break
+        if not entered:
+            if re.match(r'st (r\d+|sr1|rp),@-r15$', t): pushed += 4
+            m = re.match(r'stm[01] \((0x[0-9a-f]+)\)$', t)
+            if m: pushed += 4 * bin(int(m.group(1), 16)).count('1')
+            if t.startswith('enter'): entered = True
+        else:
+            base = 4 + pushed
+            m = re.match(r'ldi:\d+ #(0x[0-9a-f]+),r13$', t)
+            if m: r13 = int(m.group(1), 16)
+            m = re.match(r'ld(ub|uh)? @\(r14,(\d+)\),', t)
+            off = int(m.group(2)) if m else (r13 if re.match(r'ld(ub|uh)? @\(r13,r14\),', t) and r13 is not None and r13 < 0x80 else None)
+            if off is not None and off >= base: need = max(need, (off - base) // 4 + 1)
+        if t in ('ret', 'reti', 'ret:d'): break
+        pc += max(sz, 2)
+    out[str(a)] = need
+json.dump(out, sys.stdout)
+'''
+
+def callee_reads_stack_params(targets):
+    env = dict(os.environ, K10D_BIN=STOCK)
+    r = subprocess.run([sys.executable, '-c', CALLEE % {'here': HERE}], input=json.dumps(targets), capture_output=True,
+                       text=True, env=env)
+    if r.returncode: sys.exit(r.stderr[-2000:])
+    return {int(k): v for k, v in json.loads(r.stdout).items()}
 
 def disasm(image, jobs):
     env = dict(os.environ, K10D_BIN=image)
@@ -88,11 +125,15 @@ def main():
     S = disasm(STOCK, [(n, s_addr[n], s_len[n]) for n in names])
     C = disasm(a.cand, [(n, c_addr[n], c_len[n]) for n in names])
     back = {v: stock_at[n][0] for n, v in cand_at.items() if n in stock_at}   # candidate target -> stock address
+    # a callee takes stack parameters only if it reads above its frame pointer (ld @(r14,+N)); without
+    # this, stores to the locals of a frame-pointer-less caller (also at r15+N) look like arguments
+    targets = sorted({t for n in names for t, k in S.get(n, []) if k and t is not None})
+    takes = callee_reads_stack_params(targets)
     found = []
     for n in names:
         need = {}
         for t, k in S.get(n, []):
-            if k and t is not None: need[t] = max(need.get(t, 0), k)
+            if k and t is not None and takes.get(t): need[t] = max(need.get(t, 0), min(k, takes[t]))
         if not need: continue
         have = {}
         for t, k in C.get(n, []):
