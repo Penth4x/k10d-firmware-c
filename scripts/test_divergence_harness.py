@@ -2365,5 +2365,31 @@ class TestNotACodeBug(unittest.TestCase):
         self.assertIn('NOT A CODE BUG', s.t_not_a_code_bug('timing', 'e'))
         self.assertEqual(s.submitted['no_code'], 'timing')
 
+
+class TestTraceProgress(unittest.TestCase):
+    """judge accepts an unchanged screen only when the case's lead task moved later and nothing regressed"""
+    ORIG = ('t10: stock 1950 calls, cand 1949 calls, first divergence at call #56\n'
+            't21: stock 1914 calls, cand 1185 calls, first divergence at call #399\n')
+
+    def _tp(self, after):
+        state = {'case': {'contexts': ['t10'], 'diff': self.ORIG}}
+        with mock.patch.object(dh, 'case_for_step', return_value={'diff': after}):
+            return dh.trace_progress(state, [], 5)
+
+    def test_lead_moved_later_is_progress(self):
+        self.assertIn('t10', self._tp(self.ORIG.replace('#56', '#1271')))
+
+    def test_lead_matches_stock_is_progress(self):
+        self.assertIn('t10', self._tp('t10: 1950 calls identical\n' + self.ORIG.splitlines(True)[1]))
+
+    def test_only_other_task_moved_is_not(self):
+        self.assertEqual(self._tp(self.ORIG.replace('#399', '#500')), '')
+
+    def test_regression_elsewhere_blocks(self):
+        self.assertEqual(self._tp(self.ORIG.replace('#56', '#1271').replace('#399', '#100')), '')
+
+    def test_unchanged_is_not(self):
+        self.assertEqual(self._tp(self.ORIG), '')
+
 if __name__ == '__main__':
     unittest.main()

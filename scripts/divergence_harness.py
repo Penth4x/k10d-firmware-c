@@ -3484,6 +3484,14 @@ class Session:
                 out.append(FR.describe(sd, ct + '.frames')[1][:2500])
         if not changed and not scr: out.append('no task context changed: the edit had no effect on the divergence')
         was_crash = bool(self.case.get('crash'))
+        # a long chain of bugs leaves the screen unchanged until the last one is fixed: an edit that moves
+        # THIS case's lead task later (or makes it match stock) with no task regressed is progress
+        lead = (self.case.get('contexts') or [None])[0]
+        lead_moved = ('%s moved later or now matches stock' % lead) if (lead in better and not worse) else ''
+        if lead_moved:
+            out.insert(1, 'VERDICT: TRACE PROGRESS -- the case\'s lead task %s moved later (or matches stock) and nothing '
+                          'regressed: you can submit this edit even though the screen is unchanged; the judge accepts '
+                          'it on the trace, and the next case continues from the new divergence.' % lead)
         if scr:
             if crash and not was_crash:
                 v_kind, v_reason = 'crashed', 'CRASHED: ' + crash['text'].splitlines()[0]
@@ -3494,11 +3502,11 @@ class Session:
             elif now_missing and (now[0] < scr[0] or (now[0] == scr[0] and not scr_missing)):
                 v_kind, v_reason = 'worse', sv
             elif now_missing and now[0] == scr[0] and scr_missing:
-                v_kind, v_reason = 'unchanged', sv
+                v_kind, v_reason = ('better', 'TRACE PROGRESS (screen unchanged): ' + lead_moved) if lead_moved else ('unchanged', sv)
             elif now[0] < scr[0] or (now[0] == scr[0] and not scr_missing and now[1] > scr[1]):
                 v_kind, v_reason = 'worse', sv
             elif now[0] == scr[0] and not scr_missing and now[1] == scr[1]:
-                v_kind, v_reason = 'unchanged', sv
+                v_kind, v_reason = ('better', 'TRACE PROGRESS (screen unchanged): ' + lead_moved) if lead_moved else ('unchanged', sv)
             else:
                 v_kind, v_reason = 'better', sv
         else:
@@ -4562,6 +4570,21 @@ def verify_timing_claim(state, steps):
             return True, '; '.join(r_txt) + ' (case: %s at call #%d) -- stock itself changes there' % (lead, kc)
     return False, '; '.join(r_txt) + ' (case: %s at call #%d) -- stock is stable there under timing jitter' % (lead, kc)
 
+def trace_progress(state, steps, k):
+    """'' or a description, when the rebuilt candidate's lead task (the case's first diverging context) now
+    diverges later than in the case's original diff -- or matches stock -- and no task context regressed
+    (contexts first reached only after stock's differing screen do not count as regressions). Lets a chain
+    of bugs be fixed one link at a time while the screen stays unchanged until the last link."""
+    c2 = case_for_step(steps, k, cand_trace=os.path.join(WORK, 'judge_case.etr'))
+    orig_diff = state['case'].get('diff_orig') or state['case']['diff']
+    worse, better, _, rows = _compare_task_diffs(orig_diff, c2['diff'])
+    if state['case'].get('screen_sig'):
+        newly = beyond_screen_frontier(state['case'], c2['diff'], worse)
+        worse = [c for c in worse if c not in newly]
+    lead = (state['case'].get('contexts') or [None])[0]
+    if worse or lead not in better: return ''
+    return '; '.join('%s: %s' % (ctx, v) for ctx, v, _, _ in rows if ctx in better)
+
 def judge(state, steps, a):
     """rebuild + gate + scenario; accept (commit) or revert. Returns True when accepted."""
     s_sub = state['submitted']; touched = state['touched']; k = state['case']['step']; sc = state['sc']
@@ -4613,6 +4636,10 @@ def judge(state, steps, a):
             elif sig and sig2 and sig2[0] == sig[0] and ((sig_m and sig2_m) or (not sig_m and not sig2_m and sig2[1] == sig[1])):
                 verdict = ('no effect: candidate still never shows screen %d' % sig[0] if sig_m
                            else 'no effect: the screen differs exactly as before (screen %d, %d pixels)' % (sig[0], sig[1]))
+                tp = trace_progress(state, steps, k)
+                if tp:
+                    log('  judge: screen unchanged, accepted on TRACE PROGRESS: %s' % tp)
+                    verdict = None
             elif sig and sig2 and sig2_m and (sig2[0] < sig[0] or (sig2[0] == sig[0] and not sig_m)):
                 if sig2[0] < sig[0]:
                     verdict = ('screens got worse: candidate never shows screen %d: it stopped drawing '
