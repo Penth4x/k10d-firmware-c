@@ -25,38 +25,24 @@ bool copy_rodata_and_dispatch(int param_1,void *param_2,void *param_3)
 {
   bool bVar2;
   uint32_t uVar1;
-  int iVar3;
-  uintptr_t sp;
-  uint8_t *puVar5;
-  uint8_t auStack_240 [16];
-  uint32_t auStack_228 [128];
-  char acStack_28 [13];
-  uint8_t uStack_1b;
-  ushort uStack_1a;
-  ushort uStack_18;
-  uint32_t uStack_14;
+  int i;
+  /* the file-info record the FatFs stat fills: ONE 0x218-byte object (stock r14-0x220), started from the
+   * template at ROM 0x105AB000; its name at +0x200, attribute byte +0x20D, date/time halfwords +0x20E and
+   * +0x210, size word +0x214 */
+  uint32_t info[0x218 / 4];
   uint16_t auStack_10 [4];
-  int iVar4;
-  
-  puVar5 = auStack_240;
-  iVar4 = 0x218;
-  do {
-    iVar3 = iVar4 + -4;
-    *(uint32_t *)((int)auStack_228 + iVar4 + -4) = *(uint32_t *)(iVar4 + 0x105aaffc/*ROM*/);
-    iVar4 = iVar3;
-  } while (iVar3 != 0);
-  bVar2 = call_helper_and_store_result_10480496(param_1,param_2,auStack_228);
+
+  for (i = 0x218 / 4 - 1; i >= 0; i--)
+    info[i] = ((const uint32_t *)0x105ab000)[i];
+  bVar2 = call_helper_and_store_result_10480496(param_1,param_2,info);
   if (bVar2) {
-    copy_string_with_length_limit(param_3,acStack_28);
-    *(uint8_t *)((int)param_3 + 0xd) = uStack_1b;
-    *(uint32_t *)((int)param_3 + 0x10) = uStack_14;
-    puVar5[3] = 0;
-    puVar5[7] = 0;
-    puVar5[0xb] = 0;
-    puVar5[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
+    copy_string_with_length_limit(param_3,(char *)info + 0x200);
+    *(uint8_t *)((int)param_3 + 0xd) = *((uint8_t *)info + 0x20d);
+    *(uint32_t *)((int)param_3 + 0x10) = info[0x214 / 4];
+    alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
     uVar1 = get_or_init_global_buffer();
-    write_six_fields_to_param4(uVar1,(uint)uStack_1a,(uint)uStack_18,auStack_10);
+    write_six_fields_to_param4(uVar1,(uint)*(uint16_t *)((uint8_t *)info + 0x20e),
+                               (uint)*(uint16_t *)((uint8_t *)info + 0x210),auStack_10);
     copy_eight_bytes_1045c584((uint16_t *)((int)param_3 + 0x14),auStack_10);
     free_heap_if_flag_set_1045c56c(auStack_10,2);
   }

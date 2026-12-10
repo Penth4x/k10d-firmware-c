@@ -26,13 +26,9 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
   uintptr_t sp;
   uint32_t *puVar4;
   uint8_t auStack_5c [4];
-  uint auStack_58 [4];
-  uint32_t uStack_48;
-  uint16_t uStack_44;
-  uint16_t uStack_42;
-  uint8_t uStack_39;
-  char local_34 [4];
-  uint8_t auStack_30 [12];
+  /* the directory entry the path lookup fills: ONE 0x34-byte object (stock r14-0x44) -- size +0x10,
+   * date +0x14, time +0x16, attribute +0x1F, extension +0x24 (4), base name +0x28 (12) */
+  uint32_t ent[0x34 / 4];
   char *pcStack_24;
   uint uStack_20;
   int *piStack_1c;
@@ -50,23 +46,23 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
     if (iVar2 == 0) {
       if (*(short *)(*(int *)((int)pvStack_18 + 100) + 0xe) == 0) {
         *puVar4 = 0;
-        iVar2 = resolve_file_path_and_read((int)pvVar1,pcStack_24,(int *)&uStack_20,(int *)auStack_58,
+        iVar2 = resolve_file_path_and_read((int)pvVar1,pcStack_24,(int *)&uStack_20,(int *)ent,
                              (int *)*puVar4);
         if (((iVar2 == -0x191) ||
             ((iVar3 = iVar2, iVar2 == 0 &&
-             (iVar2 = process_0x20_byte_records(pvStack_18,uStack_20,auStack_58), iVar3 = iVar2, iVar2 == 0))))
-           && (iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_18,0x10,(int *)&piStack_1c,auStack_58),
+             (iVar2 = process_0x20_byte_records(pvStack_18,uStack_20,ent), iVar3 = iVar2, iVar2 == 0))))
+           && (iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_18,0x10,(int *)&piStack_1c,ent),
               iVar3 = iVar2, iVar2 == 0)) {
-          copy_null_terminated_string((char *)((int)param_2 + 0x200),auStack_30);
-          if (local_34[0] != '\0') {
+          copy_null_terminated_string((char *)((int)param_2 + 0x200),(char *)ent + 0x28);
+          if (*((char *)ent + 0x24) != '\0') {
             copy_string_to_buffer((char *)((int)param_2 + 0x200),&DAT_10621f9c);
-            copy_string_to_buffer((char *)((int)param_2 + 0x200),local_34);
+            copy_string_to_buffer((char *)((int)param_2 + 0x200),(char *)ent + 0x24);
           }
           copy_null_terminated_string(param_2,(char *)((int)param_2 + 0x200));
-          *(uint16_t *)((int)param_2 + 0x20e) = uStack_44;
-          *(uint16_t *)((int)param_2 + 0x210) = uStack_42;
-          *(uint8_t *)((int)param_2 + 0x20d) = uStack_39;
-          *(uint32_t *)((int)param_2 + 0x214) = uStack_48;
+          *(uint16_t *)((int)param_2 + 0x20e) = *(uint16_t *)((char *)ent + 0x14);
+          *(uint16_t *)((int)param_2 + 0x210) = *(uint16_t *)((char *)ent + 0x16);
+          *(uint8_t *)((int)param_2 + 0x20d) = *((uint8_t *)ent + 0x1f);
+          *(uint32_t *)((int)param_2 + 0x214) = ent[0x10 / 4];
           iVar2 = decrement_lens_update_step(0x10,piStack_1c);
           iVar3 = iVar2;
         }
