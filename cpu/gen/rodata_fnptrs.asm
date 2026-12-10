@@ -5413,6 +5413,8 @@
 	.DATA.L	_cls_105b43cc_delete
 	.SECTION	FP_105b4410, CONST, LOCATE=0x105b4410
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4418, CONST, LOCATE=0x105b4418
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b4420, CONST, LOCATE=0x105b4420
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4450, CONST, LOCATE=0x105b4450
@@ -5495,6 +5497,8 @@
 	.DATA.L	_cls_105b46cc_delete
 	.SECTION	FP_105b4710, CONST, LOCATE=0x105b4710
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4718, CONST, LOCATE=0x105b4718
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b4720, CONST, LOCATE=0x105b4720
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4750, CONST, LOCATE=0x105b4750
@@ -5573,6 +5577,8 @@
 	.DATA.L	_cls_105b49ec_delete
 	.SECTION	FP_105b4a30, CONST, LOCATE=0x105b4a30
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4a38, CONST, LOCATE=0x105b4a38
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b4a40, CONST, LOCATE=0x105b4a40
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4a70, CONST, LOCATE=0x105b4a70
@@ -5613,6 +5619,8 @@
 	.DATA.L	_cls_105b4bbc_delete
 	.SECTION	FP_105b4c00, CONST, LOCATE=0x105b4c00
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4c08, CONST, LOCATE=0x105b4c08
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b4c10, CONST, LOCATE=0x105b4c10
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4c40, CONST, LOCATE=0x105b4c40
@@ -5631,6 +5639,8 @@
 	.DATA.L	_cls_105b4cbc_delete
 	.SECTION	FP_105b4d00, CONST, LOCATE=0x105b4d00
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4d08, CONST, LOCATE=0x105b4d08
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b4d10, CONST, LOCATE=0x105b4d10
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4d40, CONST, LOCATE=0x105b4d40
@@ -5689,6 +5699,8 @@
 	.DATA.L	_cls_105b4ef0_delete
 	.SECTION	FP_105b4f34, CONST, LOCATE=0x105b4f34
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b4f3c, CONST, LOCATE=0x105b4f3c
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b4f44, CONST, LOCATE=0x105b4f44
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4f74, CONST, LOCATE=0x105b4f74
@@ -5707,6 +5719,8 @@
 	.DATA.L	_cls_105b4ff0_delete
 	.SECTION	FP_105b5034, CONST, LOCATE=0x105b5034
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b503c, CONST, LOCATE=0x105b503c
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b5044, CONST, LOCATE=0x105b5044
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b5074, CONST, LOCATE=0x105b5074
@@ -6117,6 +6131,8 @@
 	.DATA.L	_cls_105b8a9c_delete
 	.SECTION	FP_105b8ae0, CONST, LOCATE=0x105b8ae0
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b8ae8, CONST, LOCATE=0x105b8ae8
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b8af0, CONST, LOCATE=0x105b8af0
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b8b20, CONST, LOCATE=0x105b8b20
@@ -6131,6 +6147,8 @@
 	.DATA.L	_cls_105b8bc4_delete
 	.SECTION	FP_105b8c08, CONST, LOCATE=0x105b8c08
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b8c10, CONST, LOCATE=0x105b8c10
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b8c18, CONST, LOCATE=0x105b8c18
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b8c48, CONST, LOCATE=0x105b8c48
@@ -6183,6 +6201,8 @@
 	.DATA.L	_cls_105b989c_delete
 	.SECTION	FP_105b98e0, CONST, LOCATE=0x105b98e0
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105b98e8, CONST, LOCATE=0x105b98e8
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105b98f0, CONST, LOCATE=0x105b98f0
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b9920, CONST, LOCATE=0x105b9920
@@ -6465,6 +6485,8 @@
 	.DATA.L	_cls_105c136c_delete
 	.SECTION	FP_105c13b0, CONST, LOCATE=0x105c13b0
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105c13b8, CONST, LOCATE=0x105c13b8
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105c13c0, CONST, LOCATE=0x105c13c0
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105c13f0, CONST, LOCATE=0x105c13f0
@@ -7037,6 +7059,8 @@
 	.DATA.L	_cls_105d67fc_delete
 	.SECTION	FP_105d6840, CONST, LOCATE=0x105d6840
 	.DATA.L	_set_flag_if_callee_nonzero
+	.SECTION	FP_105d6848, CONST, LOCATE=0x105d6848
+	.DATA.L	_read_byte_at_offset_9_10494778
 	.SECTION	FP_105d6880, CONST, LOCATE=0x105d6880
 	.DATA.L	_store_two_words_to_buffer
 	.SECTION	FP_105d68c0, CONST, LOCATE=0x105d68c0
