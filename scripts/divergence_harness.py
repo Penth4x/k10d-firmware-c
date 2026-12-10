@@ -79,6 +79,9 @@ def hw_mode_note():
 # The scenario's own environment ("#env KEY=VALUE" lines in the scenario file), for its runs only --
 # never the boot gate. FRN_SD=@fatcard: a partitioned FAT card holding stock FWDC162B.BIN, built once.
 SCENARIO_ENV = {}
+# the case traces also log the companion link (every byte, with the main CPU's icount at its write), so a
+# link message maps to the call that sent it in the same run's trace (link_lead)
+LINKLOG_ENV = {'FRN_COMPANION_UARTLOG': '1'}
 
 def scenario_env(path):
     env = {}
@@ -296,18 +299,23 @@ def case_for_step(steps, k, frames=False, cand_trace=None):
     st = os.path.join(TRACES, 'harness_stock_%s.etr' % h)
     if not os.path.exists(st) or (frames and not os.path.exists(os.path.join(st + '.frames', 'frames.txt'))):
         run_scenario(script, os.path.join(WORK, 'stock_' + h), trace=st, image=STOCK_BIN,
-                     frames=st + '.frames' if frames else None)
+                     frames=st + '.frames' if frames else None, extra_env=LINKLOG_ENV)
+        if os.path.exists(os.path.join(WORK, 'stock_' + h) + '.log'):
+            import shutil
+            shutil.copyfile(os.path.join(WORK, 'stock_' + h) + '.log', st[:-4] + '.link.log')
     ar = st[:-4] + '.arity'
     if not os.path.exists(ar):      # which argument registers each stock function actually reads (arity_check)
         run_scenario(script, os.path.join(WORK, 'stock_ar_' + h), trace=os.path.join(WORK, 'stock_arity_tmp.etr'),
                      image=STOCK_BIN, extra_env={'FRN_ARITY': ar, 'FRN_ETRACE_REGS': '0'})
     ct = cand_trace or os.path.join(WORK, 'cand_case.etr')
     run_tag = os.path.splitext(os.path.basename(ct))[0]
-    r = run_scenario(script, os.path.join(WORK, '%s_%s' % (run_tag, h)), trace=ct, frames=ct + '.frames' if frames else None)
+    r = run_scenario(script, os.path.join(WORK, '%s_%s' % (run_tag, h)), trace=ct, frames=ct + '.frames' if frames else None,
+                     extra_env=LINKLOG_ENV)
     cm = snapshot_map(ct)
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', st, ct, '--ctx', '8', '--deref', '--timing'], timeout=3600,
                   env=dict(ENV, ETR_MAP=cm))
-    return dict(stock=st, cand=ct, cand_map=cm, script=script, diff=diff, run=r)
+    return dict(stock=st, cand=ct, cand_map=cm, script=script, diff=diff, run=r,
+                stock_link=st[:-4] + '.link.log', cand_link=os.path.join(WORK, '%s_%s.log' % (run_tag, h)))
 
 _CMAP = None
 def cand_fn(addr):
@@ -3750,26 +3758,111 @@ class Session:
 
     _LINK_CACHE = {}
 
+    def _link_logs(self):
+        """(stock log, candidate log) with the link traffic of this case's script: the case's own trace runs
+        when they logged it (same run as the traces, so main icounts index the traces), else two fresh runs"""
+        import linkdiff
+        sl, cl = self.case.get('stock_link'), self.case.get('cand_link')
+        if sl and cl and all(os.path.exists(x) and linkdiff.load_pairs(x) for x in (sl, cl)):
+            return sl, cl, True
+        if not os.path.exists(CAND_BIN): return None, None, False
+        key = ('runs', os.path.getmtime(CAND_BIN), tuple(self.case['script']))
+        if key not in Session._LINK_CACHE:
+            logs = []
+            for tag, img in (('stock', STOCK_BIN), ('cand', CAND_BIN)):
+                prefix = os.path.join(WORK, 'linkdiff_' + tag)
+                run_scenario(self.case['script'], prefix, image=img, extra_env=LINKLOG_ENV)
+                logs.append(prefix + '.log')
+            Session._LINK_CACHE[key] = tuple(logs)
+        return Session._LINK_CACHE[key] + (False,)
+
     def t_link_diff(self):
         """the main<->companion link at MESSAGE level, stock vs the current candidate build, over this case's
         script: per-type counts both ways and the first message that differs. A command the candidate never
         sends (or a report it never gets) surfaces at call level only tasks later as an unrelated branch."""
         import io, contextlib, linkdiff
-        if not os.path.exists(CAND_BIN): return 'no candidate build yet'
-        key = (os.path.getmtime(CAND_BIN), tuple(self.case['script']))
+        sl, cl, _ = self._link_logs()
+        if not sl: return 'no candidate build yet'
+        key = ('diff', sl, os.path.getmtime(sl), cl, os.path.getmtime(cl))
         if key in Session._LINK_CACHE: return Session._LINK_CACHE[key]
-        env = {'FRN_COMPANION_UARTLOG': '1'}
-        logs = []
-        for tag, img in (('stock', STOCK_BIN), ('cand', CAND_BIN)):
-            prefix = os.path.join(WORK, 'linkdiff_' + tag)
-            run_scenario(self.case['script'], prefix, image=img, extra_env=env)
-            logs.append(prefix + '.log')
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            linkdiff.compare(linkdiff.load_pairs(logs[0]), linkdiff.load_pairs(logs[1]), ctx=4)
+            linkdiff.compare(linkdiff.load_pairs(sl), linkdiff.load_pairs(cl), ctx=4)
         out = buf.getvalue()[:6000] or 'no link traffic logged (is the companion model on?)'
         Session._LINK_CACHE[key] = out
         return out
+
+    def _call_at_ic(self, side, ic):
+        """(context, call index, function name) of the last call starting at or before main icount ic, over
+        all contexts: the code running when the main wrote a link byte"""
+        import bisect
+        best = None
+        for ctx, seq in self._seq(side).items():
+            if not seq: continue
+            i = bisect.bisect_right(seq, ic, key=lambda e: e[2][0]) - 1
+            if i >= 0 and (best is None or seq[i][2][0] > best[3]):
+                best = (ctx, i, seq[i], seq[i][2][0])
+        if not best: return None
+        return best[0], best[1], self._fn_name(best[2])
+
+    def _fn_name(self, e):
+        self._M = maps_for(self.case.get('cand_map'))
+        return self._M.name.get(e[0], '0x%x' % e[0]) if e[0] is not None else '0x%x' % e[2][3]
+
+    def _calls_between(self, side, lo, hi):
+        """Counter of function names called (any context) with lo < main icount <= hi"""
+        import bisect, collections
+        cnt, where = collections.Counter(), {}
+        for ctx, seq in self._seq(side).items():
+            i = bisect.bisect_right(seq, lo, key=lambda e: e[2][0])
+            while i < len(seq) and seq[i][2][0] <= hi:
+                n = self._fn_name(seq[i]); cnt[n] += 1; where.setdefault(n, (ctx, i)); i += 1
+        return cnt, where
+
+    def t_link_lead(self):
+        """the main->companion commands only one build sends, located in the traces: the context and call that
+        was running when it was sent, and the functions one build ran (any context) between the last command
+        both sent and that one which the other build ran fewer times -- the code that decided to send it"""
+        import linkdiff, collections
+        sl, cl, same_run = self._link_logs()
+        if not sl: return 'no candidate build yet'
+        dvs = linkdiff.command_divergences(linkdiff.load_pairs(sl), linkdiff.load_pairs(cl))
+        if not dvs: return 'the main->companion command streams match (up to small reorderings)'
+        fmt = lambda m: '%02x [%s]' % (m[1], ' '.join('%02x' % b for b in m[2]))
+        out = []
+        for kind, m, k, (sp, cp) in dvs:
+            who, other = ('stock', 'candidate') if kind == 'missing' else ('candidate', 'stock')
+            out.append('%s: %s #%d %s -- %s never sends it. Last command both sent before it: %s.'
+                       % ('MISSING in the candidate' if kind == 'missing' else 'EXTRA in the candidate',
+                          who, k, fmt(m), other, fmt(sp) if sp else '(none)'))
+            if not same_run or not m[3] or not sp or not sp[3] or not cp[3]:
+                out.append('  (no main icounts: logs are not from the case trace runs -- locate it with find_calls)')
+                continue
+            at = self._call_at_ic(who, m[3])
+            if at: out.append('  %s sent it at main icount %d, inside %s call #%d (%s).' % (who, m[3], at[0], at[1], at[2]))
+            mine, theirs = (sp, cp) if who == 'stock' else (cp, sp)
+            span = m[3] - mine[3]
+            wc, ww = self._calls_between(who, mine[3], m[3])
+            oc, _ = self._calls_between(other, theirs[3], theirs[3] + span)
+            # what decides to send a command runs in a TASK and is ABSENT on the other side; interrupt handlers and
+            # polling loops differ only in counts (timing), so they go last
+            is_task = lambda n: not ww[n][0].startswith(('irq', 'sp'))
+            absent = [n for n in wc if not oc.get(n)]
+            fewer = [n for n in wc if 0 < oc.get(n, 0) < wc[n]]
+            order = lambda ns: sorted(ns, key=lambda n: (ww[n][0], ww[n][1]))
+            rows = ([(n, 'never') for n in order(x for x in absent if is_task(x))] +
+                    [(n, 'never') for n in order(x for x in absent if not is_task(x))])
+            if rows:
+                out.append('  Functions %s ran between the last common command and this one (main icount %d..%d) that '
+                           '%s did NOT run at all in the same-length window after its own last common command, task '
+                           'contexts first (name, first %s context #call):' % (who, mine[3], m[3], other, who))
+                out += ['    %-48s %s #%d' % (n, ww[n][0], ww[n][1]) for n, _ in rows[:30]]
+                if len(rows) > 30: out.append('    (+%d more)' % (len(rows) - 30))
+                if fewer: out.append('  (%d more ran in both, only more often in %s -- timing, usually)' % (len(fewer), who))
+            else:
+                out.append('  %s ran nothing in that window that %s did not: the difference is in a value -- '
+                           'compare_call the sending calls.' % (who, other))
+        return '\n'.join(out)[:7000]
 
     def t_not_a_code_bug(self, kind='timing', evidence=''):
         """finish WITHOUT an edit: the difference is not the firmware's. Verified by machinery, not trusted:
@@ -3882,8 +3975,13 @@ TOOLS_SPEC = [
      'commands the main sends ([cmd][len][payload]) and reports the companion sends ([type 0x40-0x5A][len][payload]), '
      'counted per type both ways, then the streams around the first differing message. Use it FIRST when the case '
      'involves the camera body (shutter, metering, AF, capture, power): a command the candidate never sends, or a report '
-     'it never gets, explains divergences that appear tasks later. Costs two scenario runs (~5 min), cached per build.',
+     'it never gets, explains divergences that appear tasks later. Uses the case trace runs\' own link logs (free); '
+     'otherwise two scenario runs (~5 min), cached per build.',
      {}, []),
+    ('link_lead', 'The first main->companion command that differs, located in the traces: the context and call index that '
+     'was running when each build sent it, and the functions stock ran (any context) between the last command both '
+     'builds sent alike and that one which the candidate ran fewer times -- the code that decided to send it. Follow '
+     'those with calls / compare_call / read_source.', {}, []),
     ('not_a_code_bug', 'Finish WITHOUT an edit when the difference is not the firmware\'s -- kind "timing": the '
      'divergence follows the companion MCU\'s timing (it talks to the main CPU in instruction time, and the candidate '
      'runs a different number of instructions). The judge VERIFIES it: stock is re-run with the companion slightly '
@@ -4166,8 +4264,22 @@ def case_text(case, s):
         parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
     if hw_mode_note():
         parts.append('HARDWARE: ' + hw_mode_note())
+    link_lead = None
+    if not case.get('is_boot_gate'):
+        try:
+            ld = s.t_link_diff()
+            if '<--' in ld or '>>' in ld:
+                link_lead = s.t_link_lead()
+                parts.append('THE LEAD -- THE COMPANION LINK DIFFERS from stock: the main CPU sends the camera body '
+                             'different commands. Everything the screen and the call-level diffs below show comes '
+                             'after this and is likely its consequence, so start here: find why the candidate does '
+                             'not send what stock sends at the first differing command. The functions stock ran just '
+                             'before it that the candidate did not are the place to look (calls / compare_call / '
+                             'read_source on them).\n' + link_lead + '\n\nMessage counts and streams (link_diff):\n' + ld[:3500])
+        except Exception as e_:
+            log('link lead in case text failed: %s' % e_)
     if case.get('screen'):
-        parts.append('THE LEAD -- THE SCREEN DIFFERS from stock (screens are compared in the order they are shown; this '
+        parts.append(('SECONDARY (after the link lead above) -- the screen differs' if link_lead else 'THE LEAD') + ' -- THE SCREEN DIFFERS from stock (screens are compared in the order they are shown; this '
                      'is the first one that differs). A drawing bug changes PIXELS: the call sequences can match '
                      'exactly while the candidate draws wrong. who_drew on a differing pixel names the code that wrote '
                      'it in each build; follow that call (compare_call / call_site / compare_args) to the value that '
@@ -4175,7 +4287,7 @@ def case_text(case, s):
         # who_drew on the first differing pixel, run here: on a graphical bug the writers are the lead, and the
         # model otherwise starts from call lists (run 14)
         m_ = re.search(r'who_drew\((\d+), (\d+), (\d+)\)', case['screen'])
-        if m_:
+        if m_ and not link_lead:
             try:
                 parts.append('who_drew%s -- the writes behind that pixel in each build (run it on more pixels of the '
                              'area; the first writer or value that differs between the builds is the lead):\n%s'
@@ -4185,16 +4297,7 @@ def case_text(case, s):
     # The companion link, run here when it differs: a body/camera bug shows as link messages the candidate
     # sends differently or never, and the screen lead above is often only its downstream symptom (run 34
     # never called link_diff on its own).
-    if not case.get('is_boot_gate'):
-        try:
-            ld = s.t_link_diff()
-            if '<--' in ld or '>>' in ld:
-                parts.append('THE COMPANION LINK DIFFERS from stock in this scenario (main<->companion messages; '
-                             'count rows marked <-- differ, >> marks the first differing message). If the '
-                             'candidate sends a command stock sends differently, or never, find the code that '
-                             'builds that message -- that is likely nearer the cause than the screen:\n' + ld[:5000])
-        except Exception as e_:
-            log('link_diff in case text failed: %s' % e_)
+
     cr = case.get('crash')
     tasks = list(case['contexts'])
     crash_ctx, tail = (None, '')
@@ -4213,7 +4316,7 @@ def case_text(case, s):
                for m in [re.search(rx, blk)] if m]
         if pts:
             idx, what = min(pts); lead = (ctx, idx)
-            parts.append(('CALL-LEVEL DIFFERENCE (secondary: the SCREEN above is the lead; this may be its cause or unrelated) -- ' if case.get('screen') else 'THE LEAD -- chase this: ') + '%s in context %s, at call #%d. It is the earliest point where '
+            parts.append(('CALL-LEVEL DIFFERENCE (secondary: the lead is above; this may be its consequence or unrelated) -- ' if (case.get('screen') or link_lead) else 'THE LEAD -- chase this: ') + '%s in context %s, at call #%d. It is the earliest point where '
                          'the candidate does something stock does not%s. Find why: which value differs, where '
                          'the candidate computes it, and what the stock code computes instead.\n%s'
                          % (what, ctx, idx,
