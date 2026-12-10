@@ -6222,7 +6222,7 @@ void destroy_class_105a7d14_members(void *obj);
 void invoke_virtual_then_nine_helpers(int param_1);
 void dispatch_context_virtual_op(void *param_1,int param_2);
 uint32_t cpucom_spi_xfer(void *param_1,uint8_t *param_2,uint8_t *param_3);
-void cpucom_spi_transaction(int param_1,uint param_2,int param_3,uint param_4,uint8_t *param_5,int param_6,
+uint32_t cpucom_spi_transaction(int param_1,uint param_2,int param_3,uint param_4,uint8_t *param_5,int param_6,
                  uint *param_7);
 uint32_t execute_multi_byte_transfer(int param_1,uint32_t param_2,int param_3,uint param_4);
 uint32_t read_bytes_via_transfer_loop(int param_1,uint param_2,int param_3,uint param_4);

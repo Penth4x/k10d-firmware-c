@@ -23,7 +23,7 @@ uint32_t poll_and_query_object_state(void *param_1)
 
 {
   int iVar1;
-  int extraout_r4;
+  uint32_t status;
   uint32_t uVar2;
   uintptr_t sp;
   int *piVar3;
@@ -43,8 +43,8 @@ uint32_t poll_and_query_object_state(void *param_1)
   *piVar3 = (int)&cStack_9;
   piVar3[1] = (int)param_1 + 4;
   piVar3[2] = (int)&uStack_10;
-  cpucom_spi_transaction(iVar1,0,(int)param_1 + 0x104,0,(uint8_t *)*piVar3,piVar3[1],(uint *)piVar3[2]);
-  if ((extraout_r4 == _DAT_105a7ce8/*ROM*/) && (cStack_9 == 'N')) {
+  status = cpucom_spi_transaction(iVar1,0,(int)param_1 + 0x104,0,(uint8_t *)*piVar3,piVar3[1],(uint *)piVar3[2]);
+  if ((status == _DAT_105a7ce8/*ROM*/) && (cStack_9 == 'N')) {
     uVar2 = 1;
     copy_bytes_unaligned((int)param_1 + 0x205,(int)param_1 + 4,0x4e,uStack_10);
   }
