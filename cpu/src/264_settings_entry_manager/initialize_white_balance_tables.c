@@ -223,13 +223,10 @@ void initialize_white_balance_tables(int param_1,uint param_2)
     iVar6 = iVar6 + 4;
   }
   iVar3 = *(int *)(param_1 + 0x14);
-  puVar7[3] = 1;
-  (*(code *)0x104534d2/*ROM*/)(iVar3 + 0x11,0,1,1);
+  (*(code *)0x104534d2/*ROM*/)(iVar3 + 0x11,0,1,1, 1);   /* stack args: stock stores them at @(r15+3) */
   iVar3 = *(int *)(param_1 + 0x14);
-  puVar7[3] = 1;
-  (*(code *)0x1045350a/*ROM*/)(iVar3 + 0x11,0,1,1);
+  (*(code *)0x1045350a/*ROM*/)(iVar3 + 0x11,0,1,1, 1);   /* stack args: stock stores them at @(r15+3) */
   iVar3 = *(int *)(param_1 + 0x14);
-  puVar7[3] = 1;
-  (*(code *)0x10453546/*ROM*/)(iVar3 + 0x11,0,1,1);
+  (*(code *)0x10453546/*ROM*/)(iVar3 + 0x11,0,1,1, 1);   /* stack args: stock stores them at @(r15+3) */
   return;
 }

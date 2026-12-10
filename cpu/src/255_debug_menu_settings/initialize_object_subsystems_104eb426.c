@@ -45,8 +45,7 @@ void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t
   iVar1 = *(int *)(param_1 + 0x1c);
   if (iVar1 != 0) {
     uVar6 = *(uint32_t *)(param_1 + 0x28);
-    puVar7[3] = 1;
-    (*(code *)0x104e1294/*ROM*/)(iVar1,uVar6,uVar2,0x100);
+    (*(code *)0x104e1294/*ROM*/)(iVar1,uVar6,uVar2,0x100, 1);   /* stack args: stock stores them at @(r15+3) */
   }
   pcVar3 = (cls_105bfd6c *)heap_alloc((void *)0x24);
   if (pcVar3 == (cls_105bfd6c *)0x0) {

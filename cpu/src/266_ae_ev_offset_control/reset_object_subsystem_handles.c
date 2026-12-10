@@ -42,14 +42,11 @@ void reset_object_subsystem_handles(int param_1,uint param_2)
   (*(code *)0x10454650/*ROM*/)(*(uint32_t *)(param_1 + 0x20),0);
   (*(code *)0x10454650/*ROM*/)(*(uint32_t *)(param_1 + 0x24),0);
   uVar1 = *(uint32_t *)(param_1 + 0x1c);
-  puVar5[3] = 0;
-  (*(code *)0x104546c0/*ROM*/)(uVar1,0,0,0);
+  (*(code *)0x104546c0/*ROM*/)(uVar1,0,0,0, 0);   /* stack args: stock stores them at @(r15+3) */
   uVar1 = *(uint32_t *)(param_1 + 0x20);
-  puVar5[3] = 0;
-  (*(code *)0x104546c0/*ROM*/)(uVar1,bVar6,bVar7,0);
+  (*(code *)0x104546c0/*ROM*/)(uVar1,bVar6,bVar7,0, 0);   /* stack args: stock stores them at @(r15+3) */
   uVar1 = *(uint32_t *)(param_1 + 0x24);
-  puVar5[3] = 0;
-  (*(code *)0x104546c0/*ROM*/)(uVar1,bVar6,bVar7,0);
+  (*(code *)0x104546c0/*ROM*/)(uVar1,bVar6,bVar7,0, 0);   /* stack args: stock stores them at @(r15+3) */
   if (!bVar8) {
     (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x28),bVar6,0);
     (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x2c),bVar6,0);

@@ -58,9 +58,7 @@ void compute_and_write_scaled_offset(ushort *param_1)
     sVar5 = param_1[1] + 0x14;
   }
   uVar2 = *(uint8_t *)((int)param_1 + 0x19);
-  puVar7[3] = *(uint8_t *)(param_1 + 0xc);
-  puVar7[7] = uVar2;
-  (*(code *)0x1048cc66/*ROM*/)(uVar4,param_1 + 2,uVar3,sVar5);
+  (*(code *)0x1048cc66/*ROM*/)(uVar4,param_1 + 2,uVar3,sVar5, *(uint8_t *)(param_1 + 0xc), uVar2);   /* stack args: stock stores them at @(r15+3/+7) */
 LAB_1048ed26:
   call_helper_if_field_nonzero_1048d4b2(*(uint32_t *)(param_1 + 0x16),1);
   return;
