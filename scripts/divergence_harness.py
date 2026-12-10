@@ -3819,6 +3819,84 @@ class Session:
                 n = self._fn_name(seq[i]); cnt[n] += 1; where.setdefault(n, (ctx, i)); i += 1
         return cnt, where
 
+    def t_diff_summary(self, limit=24):
+        """EVERY kind of difference between the builds over this case, one line each, in time order (stock main
+        icount): commands on the companion link only one build sends, companion report counts, functions stock
+        runs in a task that the candidate never runs anywhere, tasks whose call sequence diverges or stops,
+        the first differing screen. The earliest is the most likely cause; later ones are usually consequences."""
+        import linkdiff, collections
+        items = []                                   # (stock icount or None, kind, text)
+        S, C = self._seq('stock'), self._seq('candidate')
+        def ic_at(ctx, idx):
+            q = S.get(ctx) or []
+            return q[min(idx, len(q) - 1)][2][0] if q else None
+        # 1. the companion link
+        try:
+            sl, cl, same = self._link_logs()
+            if sl:
+                sp, cp = linkdiff.load_pairs(sl), linkdiff.load_pairs(cl)
+                fmt = lambda m: '%02x [%s]' % (m[1], ' '.join('%02x' % b for b in m[2]))
+                for kind, m, k, (lp, _) in linkdiff.command_divergences(sp, cp):
+                    ic = (m[3] if kind == 'missing' else (lp[3] if lp else None)) or None
+                    items.append((ic, 'LINK', ('the candidate NEVER SENDS command %s (stock\'s command #%d)' if kind == 'missing'
+                                               else 'the candidate sends command %s that stock never sends (its #%d)')
+                                  % (fmt(m), k) + ' -> link_lead'))
+                rs, rc_ = (collections.Counter(x[1] for x in linkdiff.messages(p_, 'c')) for p_ in (sp, cp))
+                miss = ['%s %d/%d' % (chr(k), rc_[k], rs[k]) for k in sorted(rs) if rc_[k] < rs[k] and rs[k] - rc_[k] > 1]
+                if miss: items.append((None, 'LINK', 'the candidate receives fewer companion reports (type cand/stock): %s -> link_diff' % ', '.join(miss)))
+        except Exception as e_:
+            items.append((None, 'LINK', 'link comparison failed: %s' % e_))
+        # 2. functions stock runs in a task that the candidate never runs at all (whole trace)
+        cand_names = set()
+        for q in C.values():
+            for e in q:
+                n = self._fn_name(e); cand_names.add(n)
+                m_ = re.search(r'_([0-9a-f]{8})$', n)
+                if m_: cand_names.add('0x' + m_.group(1).lstrip('0'))    # stock knows it only by address
+        first = {}
+        for ctx, q in S.items():
+            if ctx.startswith(('irq', 'sp')): continue
+            for i, e in enumerate(q):
+                n = self._fn_name(e)
+                if n not in cand_names and (n not in first or e[2][0] < first[n][0]):
+                    first[n] = (e[2][0], ctx, i)
+        by_ctx = collections.defaultdict(list)
+        for n, (ic, ctx, i) in first.items(): by_ctx[ctx].append((ic, i, n))
+        for ctx, lst in by_ctx.items():
+            lst.sort(); ic, i, n = lst[0]
+            items.append((ic, 'NEVER RUN', 'stock runs %s in %s (call #%d)%s; the candidate never calls it anywhere -> '
+                          'calls stock %s %d / read_source %s' % (n, ctx, i, (' and %d more functions there the candidate never runs'
+                          % (len(lst) - 1)) if len(lst) > 1 else '', ctx, max(0, i - 10), n)))
+        # 3. task call sequences that diverge or stop short
+        for l in summary_lines(self.case.get('diff') or ''):
+            m = re.match(r'^(\S+): stock (\d+) calls, cand (\d+) calls(?:, first divergence at call #(\d+))?', l)
+            if not m: continue
+            ctx, ns, nc, dv = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
+            if ctx.startswith(('irq', 'sp')): continue
+            if dv is not None:
+                items.append((ic_at(ctx, int(dv)), 'TASK', '%s: call sequences diverge at call #%s (stock %d calls, candidate %d) -> diff_detail %s'
+                              % (ctx, dv, ns, nc, ctx)))
+            elif nc < ns:
+                items.append((ic_at(ctx, nc), 'TASK', '%s: the candidate stops after %d of stock\'s %d calls -> calls candidate %s %d'
+                              % (ctx, nc, ns, ctx, max(0, nc - 10))))
+        # 4. the screen
+        if self.case.get('screen'):
+            try:
+                import frames as FR
+                sf = FR.load(self.case['stock'] + '.frames'); cf = FR.load(self.case['cand'] + '.frames')
+                j = next((k for k in range(min(len(sf), len(cf))) if sf[k][2] != cf[k][2]), min(len(sf), len(cf)))
+                items.append((sf[j][1] if j < len(sf) else None, 'SCREEN', 'screen %d differs (stock shows %d screens, candidate %d) -> who_drew'
+                              % (j, len(sf), len(cf))))
+            except Exception as e_:
+                items.append((None, 'SCREEN', 'the screen differs (%s)' % e_))
+        if not items: return 'no differences found between the builds over this case'
+        timed = sorted((x for x in items if x[0] is not None), key=lambda x: x[0])
+        untimed = [x for x in items if x[0] is None]
+        rows = ['%2d. %-9s %s%s' % (k + 1, kind, ('[ic %d] ' % ic) if ic is not None else '', txt)
+                for k, (ic, kind, txt) in enumerate(timed[:limit] + untimed)]
+        if len(timed) > limit: rows.append('    (+%d later differences)' % (len(timed) - limit))
+        return '\n'.join(rows)
+
     def t_link_lead(self):
         """the main->companion commands only one build sends, located in the traces: the context and call that
         was running when it was sent, and the functions one build ran (any context) between the last command
@@ -3978,6 +4056,9 @@ TOOLS_SPEC = [
      'it never gets, explains divergences that appear tasks later. Uses the case trace runs\' own link logs (free); '
      'otherwise two scenario runs (~5 min), cached per build.',
      {}, []),
+    ('diff_summary', 'Every kind of difference between the builds over this case, one line each, in time order: link '
+     'commands only one build sends, companion reports missing, functions stock runs that the candidate never runs, '
+     'tasks that diverge or stop, the first differing screen -- each with the tool call that follows it up.', {}, []),
     ('link_lead', 'The first main->companion command that differs, located in the traces: the context and call index that '
      'was running when each build sent it, and the functions stock ran (any context) between the last command both '
      'builds sent alike and that one which the candidate ran fewer times -- the code that decided to send it. Follow '
@@ -4264,6 +4345,12 @@ def case_text(case, s):
         parts = ['CASE: scenario step %d failed (%s).' % (case['step'], case['step_text'])]
     if hw_mode_note():
         parts.append('HARDWARE: ' + hw_mode_note())
+    try:
+        parts.append('WHAT DIFFERS, in time order (stock main icount). THE EARLIEST LINE IS THE MOST LIKELY CAUSE; later '
+                     'lines are usually its consequences. Start at line 1 and work down only when it is explained:\n'
+                     + s.t_diff_summary())
+    except Exception as e_:
+        log('diff_summary in case text failed: %s' % e_)
     link_lead = None
     if not case.get('is_boot_gate'):
         try:
