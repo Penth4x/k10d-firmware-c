@@ -29,15 +29,18 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
   uintptr_t sp;
   int *piVar5;
   uint8_t auStack_74 [4];
-  uint auStack_70 [3];
-  uint32_t auStack_64[2];
-  ushort uStack_5c;
-  ushort uStack_5a;
-  ushort uStack_58;
-  ushort uStack_56;
-  ushort uStack_54;
-  uint8_t uStack_52;
-  byte bStack_51;
+  struct {   /* stock frame layout: SP-0x70 .. SP-0x50 (0x20 bytes) */
+    uint auStack_70[3];  /* +0x00 */
+    uint32_t auStack_64[2];  /* +0x0c */
+    ushort uStack_5c;  /* +0x14 */
+    ushort uStack_5a;  /* +0x16 */
+    ushort uStack_58;  /* +0x18 */
+    ushort uStack_56;  /* +0x1a */
+    ushort uStack_54;  /* +0x1c */
+    uint8_t uStack_52;  /* +0x1e */
+    byte bStack_51;  /* +0x1f */
+    uint8_t _entry_tail_20[0x14];  /* +0x20: the rest of the 0x34-byte directory entry the path lookup fills */
+  } _cfg_70;
   int auStack_3c[3];
   ushort uStack_2e;
   short sStack_2a;
@@ -58,29 +61,29 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
       else {
         *(uint32_t *)((int)pvStack_c + 0x78) = 0;
         *piVar5 = 0;
-        iVar2 = resolve_file_path_and_read((int)pvVar1,pcStack_18,&iStack_10,(int *)auStack_70,(int *)*piVar5);
+        iVar2 = resolve_file_path_and_read((int)pvVar1,pcStack_18,&iStack_10,(int *)_cfg_70.auStack_70,(int *)*piVar5);
         if (iVar2 == 0) {
-          iVar2 = (*(code *)0x10539f70/*ROM*/)(pvStack_c,iStack_10,auStack_70);
+          iVar2 = (*(code *)0x10539f70/*ROM*/)(pvStack_c,iStack_10,_cfg_70.auStack_70);
           if ((iVar2 == 0) &&
-             (iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0x13,(int *)&piStack_14,auStack_70), iVar2 == 0))
+             (iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0x13,(int *)&piStack_14,_cfg_70.auStack_70), iVar2 == 0))
           {
-            bStack_51 = bStack_51 | 0x10;
+            _cfg_70.bStack_51 = _cfg_70.bStack_51 | 0x10;
             call_single_helper_1047f97e((uint32_t)(&auStack_3c[0]));
             pvVar1 = pvStack_c;
-            uStack_5a = (ushort)(auStack_3c[0] / 2) | (ushort)(auStack_3c[1] << 5) |
+            _cfg_70.uStack_5a = (ushort)(auStack_3c[0] / 2) | (ushort)(auStack_3c[1] << 5) |
                         (ushort)(auStack_3c[2] << 0xb);
-            uVar4 = (uint)uStack_5a;
-            uStack_5c = (sStack_2a + 1) * 0x20 | uStack_2e | (sStack_26 + -0x50) * 0x200;
-            uStack_52 = 0;
-            uVar3 = (uint)uStack_5c;
-            auStack_64[1] = 0;
-            uStack_58 = uStack_5c;
-            uStack_56 = uStack_5a;
-            uStack_54 = uStack_5c;
-            *piVar5 = (int)&auStack_64[0];
-            iVar2 = send_lens_command_block(pvVar1,uVar3,uVar4,auStack_70[0],(uint *)*piVar5);
+            uVar4 = (uint)_cfg_70.uStack_5a;
+            _cfg_70.uStack_5c = (sStack_2a + 1) * 0x20 | uStack_2e | (sStack_26 + -0x50) * 0x200;
+            _cfg_70.uStack_52 = 0;
+            uVar3 = (uint)_cfg_70.uStack_5c;
+            _cfg_70.auStack_64[1] = 0;
+            _cfg_70.uStack_58 = _cfg_70.uStack_5c;
+            _cfg_70.uStack_56 = _cfg_70.uStack_5a;
+            _cfg_70.uStack_54 = _cfg_70.uStack_5c;
+            *piVar5 = (int)&_cfg_70.auStack_64[0];
+            iVar2 = send_lens_command_block(pvVar1,uVar3,uVar4,_cfg_70.auStack_70[0],(uint *)*piVar5);
             if (iVar2 == 0) {
-              iVar2 = process_buffered_data_block(pvStack_c,auStack_70);
+              iVar2 = process_buffered_data_block(pvStack_c,_cfg_70.auStack_70);
               if (iVar2 == 0) {
                 iVar2 = decrement_lens_update_step(0x13,piStack_14);
                 if (iVar2 == 0) {
@@ -91,7 +94,7 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
                 }
               }
               else {
-                dispatch_lens_fw_update_step_1053d138(pvStack_c,auStack_64[0],*(uint32_t *)((int)pvStack_c + 0x54),0);
+                dispatch_lens_fw_update_step_1053d138(pvStack_c,_cfg_70.auStack_64[0],*(uint32_t *)((int)pvStack_c + 0x54),0);
                 decrement_lens_update_step(0x13,piStack_14);
                 try_primary_then_fallback_loader(pvStack_c);
               }

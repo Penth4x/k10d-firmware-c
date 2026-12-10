@@ -24,9 +24,13 @@ int execute_lens_operation(char *param_1,int param_2)
   uintptr_t sp;
   uint32_t *puVar3;
   uint8_t auStack_80 [4];
-  uint auStack_7c [3];
-  uint32_t uStack_70;
-  byte bStack_5d;
+  struct {   /* stock frame layout: SP-0x7c .. SP-0x5c (0x20 bytes) */
+    uint auStack_7c[3];  /* +0x00 */
+    uint32_t uStack_70;  /* +0x0c */
+    uint8_t _pad_10[15];  /* +0x10 */
+    byte bStack_5d;  /* +0x1f */
+    uint8_t _entry_tail_20[0x14];  /* +0x20: the rest of the 0x34-byte directory entry the path lookup fills */
+  } _cfg_7c;
   struct {   /* stock frame layout: the callee reads past piStack_48 */
     int * piStack_48;
     uint16_t uStack_44;
@@ -54,22 +58,22 @@ int execute_lens_operation(char *param_1,int param_2)
     if (iVar2 == 0) {
       if (*(short *)(*(int *)((int)pvStack_c + 100) + 0xe) == 0) {
         *puVar3 = 0;
-        iVar2 = resolve_file_path_and_read((int)pvVar1,pcStack_14,(int *)&uStack_10,(int *)auStack_7c,
+        iVar2 = resolve_file_path_and_read((int)pvVar1,pcStack_14,(int *)&uStack_10,(int *)_cfg_7c.auStack_7c,
                              (int *)*puVar3);
         if ((iVar2 == -0x191) ||
-           ((iVar2 == 0 && (iVar2 = process_0x20_byte_records(pvStack_c,uStack_10,auStack_7c), iVar2 == 0)))) {
-          if ((bStack_5d & 0x10) == 0) {
+           ((iVar2 == 0 && (iVar2 = process_0x20_byte_records(pvStack_c,uStack_10,_cfg_7c.auStack_7c), iVar2 == 0)))) {
+          if ((_cfg_7c.bStack_5d & 0x10) == 0) {
             iVar2 = -0x14;
           }
           else {
-            iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0x14,(int *)&_cfg_48.piStack_48,auStack_7c);
+            iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0x14,(int *)&_cfg_48.piStack_48,_cfg_7c.auStack_7c);
             if (iVar2 == 0) {
               _cfg_48.uStack_42 = 0;
               _cfg_48.uStack_44 = 0x14;
               uStack_38 = 0;
-              uStack_34 = uStack_70;
+              uStack_34 = _cfg_7c.uStack_70;
               uStack_2c = 1;
-              uStack_28 = uStack_70;
+              uStack_28 = _cfg_7c.uStack_70;
               uStack_24 = 1;
               uStack_20 = 0;
               uStack_1c = 0;
