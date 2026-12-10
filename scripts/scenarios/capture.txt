@@ -1,0 +1,8 @@
+# capture.txt -- take a picture and play it back (half press, full press, release, playback)
+# The first 23 steps are first_boot's (setup to the idle shooting screen); then:
+#   S = shutter half-press, Space = full press (needs the companion CPU model), D = playback.
+# Stock: quick review (Delete prompt), then playback of 100-0001 (JPEG, 1/125); the card gets
+# DCIM/100PENTX/IMGP0001.JPG.
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;idle=5000000:down=down;fn=process_event_with_setting_check~100000000:up=down;idle=20000000:pause;idle=5000000:down=up;fn=display_set_layer_b_frame~60000000:up=up;idle=5000000:down=ret;fn=get_or_init_second_first_run_screen~100000000:up=ret;idle=5000000:down=right;fn=display_set_layer_b_frame~60000000:up=right;idle=20000000:pause;idle=5000000:down=ret;fn=cls_1059639c_new~100000000:up=ret;idle=5000000:down=down;fn=display_set_layer_b_frame~60000000:up=down;idle=5000000:down=right;fn=display_set_layer_b_frame~60000000:up=right;idle=5000000:down=up;fn=display_set_layer_b_frame~60000000:up=up;idle=20000000:pause;idle=5000000:down=ret;fn=run_mode_event_loop~200000000:up=ret;idle=20000000:pause;
+idle=20000000:down=s;insns=30000000~31000000:down=spc;insns=60000000~61000000:up=spc;insns=5000000~6000000:up=s;idle=50000000:pause;idle=20000000:key=d;idle=50000000:pause;insns=100000000~110000000:exit
