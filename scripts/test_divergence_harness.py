@@ -2339,7 +2339,7 @@ class TestNotACodeBug(unittest.TestCase):
         st = self._state()
         with mock.patch.object(dh, 'stock_frames', return_value=('/ref', {})), \
              mock.patch.object(dh, 'run_scenario', return_value={}), \
-             mock.patch('frames.first_diff', return_value=2), \
+             mock.patch('frames.load', side_effect=lambda d: [(0, 0, 'a'), (1, 0, 'b'), (2, 0, 'c' if d == '/ref' else 'X')]), \
              mock.patch.object(dh, 'case_memory_save'), \
              mock.patch.dict(os.environ, {'FRN_SKIP_SCREENS': '11'}):
             self.assertTrue(dh.judge(st, ['idle=1:mark'], mock.MagicMock()))
@@ -2350,7 +2350,7 @@ class TestNotACodeBug(unittest.TestCase):
         st = self._state()
         with mock.patch.object(dh, 'stock_frames', return_value=('/ref', {})), \
              mock.patch.object(dh, 'run_scenario', return_value={}), \
-             mock.patch('frames.first_diff', return_value=None), \
+             mock.patch('frames.load', side_effect=lambda d: [(0, 0, 'a'), (1, 0, 'b'), (2, 0, 'c'), (3, 0, 'd')]), \
              mock.patch.object(dh, 'build') as b:
             self.assertFalse(dh.judge(st, ['idle=1:mark'], mock.MagicMock()))
             b.assert_not_called()

@@ -4531,7 +4531,7 @@ def verify_timing_claim(state, steps):
             d = os.path.join(WORK, 'jitter_frames_%d' % r)
             run_scenario(steps, os.path.join(WORK, 'jitter_%d' % r), image=STOCK_BIN,
                          extra_env={'FRN_COMPANION_RATIO': str(r)}, frames=d)
-            j = FR.first_diff(sd, d)
+            j = FR.first_diff(FR.load(sd), FR.load(d))
             r_txt.append('stock at companion ratio %d: first differing screen %s' % (r, 'none' if j is None else j))
             if j is not None and j <= sj:
                 return True, '; '.join(r_txt) + ' (case: screen %d) -- stock itself changes there' % sj
