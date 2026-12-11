@@ -3784,6 +3784,41 @@ class Session:
                 '-- find who passed or stored it (last_writer, compare_args, align on the caller) and fix that. '
                 'Revert the guard (revert_file or edit_source).')
 
+    def t_keep_side_fix(self, function, summary, stock_evidence):
+        """bank an edit that is RIGHT against stock but is not this case's blocker (its try_fix showed no
+        improvement, so submit refuses it). It must be the only changed file; the boot regression gate must
+        pass on it; stock_evidence must cite the stock instructions (addresses) that show the C was wrong.
+        It is committed on its own and the session goes on from the new HEAD."""
+        p = src_path(function)
+        if not p: return 'no C file for %s' % function
+        rel = os.path.relpath(p, ROOT)
+        changed = [f for f in sorted(self.touched)
+                   if sh(['git', 'diff', '--quiet', 'HEAD', '--', f], cwd=ROOT)[0] != 0]
+        if changed != [rel]:
+            return ('NOT KEPT: a side fix must be the only changed file (changed now: %s). Revert the others '
+                    '(revert_file) or bank them one at a time.' % (', '.join(changed) or 'nothing'))
+        if not re.search(r'0x10[0-9a-fA-F]{6}', stock_evidence or ''):
+            return ('NOT KEPT: stock_evidence must quote the stock instructions (with their addresses, from '
+                    'stock_disasm) that show what stock does where the C differed.')
+        r = self.t_compile(function)
+        if not r.startswith('compiles'): return 'NOT KEPT: does not compile: %s' % r[:400]
+        ok_b, errs, tail = build()
+        if not ok_b: return 'NOT KEPT: build failed: %s' % (errs[:4] or tail[-400:])
+        ok, g = gate()
+        if not ok:
+            return ('NOT KEPT: the boot regression gate fails with it (settled %s, share %.2f%%, badpc %s, '
+                    'diverging %s) -- not as harmless as it looks' % (g['settled'], g['stock_share'], g['badpc'],
+                                                                      g['diverging'][:3]))
+        msg = ('%s: %s\n\n%s\n\nStock evidence:\n%s\n\nSide fix banked by divergence_harness: right against stock but '
+               'not the blocker of the case it was found on (scenario step %s, %s); boot regression gate passed.'
+               % (function, summary.split('.')[0][:60], summary, stock_evidence, self.case.get('step'),
+                  self.case.get('step_text')))
+        sh(['git', 'add', rel], cwd=ROOT); sh(['git', 'commit', '-q', '-m', msg], cwd=ROOT)
+        self.touched.discard(rel)
+        log('  SIDE FIX KEPT:', function, summary[:150])
+        return ('KEPT: %s committed as a side fix (boot gate passed). It is HEAD now; carry on with the case -- '
+                'the screen lead is unchanged by it.' % function)
+
     def t_submit(self, class_id, summary, evidence):
         if not self.touched or not self._has_net_diff():
             return ('NOT SUBMITTED: you have not changed anything (or reverted back to HEAD) -- the judge would '
@@ -3793,7 +3828,9 @@ class Session:
         if blocked:
             return ('NOT SUBMITTED: your last try_fix on these exact edits showed no improvement (%s) and '
                     'nothing changed since -- the judge would reject it and spend the attempt. '
-                    'Revise or revert your edit and try_fix again.' % blocked)
+                    'Revise or revert your edit and try_fix again. If the edit is RIGHT against stock but '
+                    'simply not this case\'s blocker, bank it with keep_side_fix (one file, with the stock '
+                    'instructions as evidence) so it is not lost, then carry on.' % blocked)
         bad = []
         for f in sorted(x for x in self.touched if x.endswith('.c')):
             r = self.t_compile(os.path.basename(f)[:-2])
@@ -4168,6 +4205,11 @@ TOOLS_SPEC = [
      {'function': 'string'}, ['function']),
     ('compile', 'Compile one function file with fcc and report errors.', {'function': 'string'}, ['function']),
     ('uninit', 'gcc uninitialised-read check of one function file.', {'function': 'string'}, ['function']),
+    ('keep_side_fix', 'Bank an edit that is RIGHT against stock but is not this case\'s blocker (its try_fix showed no '
+     'improvement, so submit refuses it): it must be the only changed file, stock_evidence must quote the stock '
+     'instructions with addresses, and the boot regression gate must pass. It is committed on its own; the case '
+     'goes on.', {'function': 'string', 'summary': 'string', 'stock_evidence': 'string'},
+     ['function', 'summary', 'stock_evidence']),
     ('link_diff', 'The main<->companion CPU link at MESSAGE level, stock vs the current candidate build, over this case: '
      'commands the main sends ([cmd][len][payload]) and reports the companion sends ([type 0x40-0x5A][len][payload]), '
      'counted per type both ways, then the streams around the first differing message. Use it FIRST when the case '

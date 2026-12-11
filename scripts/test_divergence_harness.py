@@ -2429,5 +2429,29 @@ class TestNoOpEdit(unittest.TestCase):
         self.assertIsNone(dh.touched_code({'cpu/include/funcs.h'}))
 
 
+class TestKeepSideFix(unittest.TestCase):
+    """keep_side_fix refuses anything that is not one stock-backed file, before building anything"""
+    def _s(self, changed):
+        s = dh.Session({'stock': 'x', 'cand': 'y', 'script': []})
+        s.touched = set(changed)
+        return s
+
+    def test_more_than_one_changed_file_is_refused(self):
+        s = self._s(['cpu/src/u/a.c', 'cpu/src/u/b.c'])
+        with mock.patch.object(dh, 'src_path', lambda f: os.path.join(dh.ROOT, 'cpu/src/u/a.c')), \
+             mock.patch.object(dh, 'sh', lambda *a, **k: (1, '')), \
+             mock.patch.object(dh, 'build', side_effect=AssertionError('built')):
+            out = s.t_keep_side_fix('a', 'x', 'stock 0x10481580: ...')
+        self.assertIn('NOT KEPT', out); self.assertIn('only changed file', out)
+
+    def test_evidence_without_stock_addresses_is_refused(self):
+        s = self._s(['cpu/src/u/a.c'])
+        with mock.patch.object(dh, 'src_path', lambda f: os.path.join(dh.ROOT, 'cpu/src/u/a.c')), \
+             mock.patch.object(dh, 'sh', lambda *a, **k: (1, '')), \
+             mock.patch.object(dh, 'build', side_effect=AssertionError('built')):
+            out = s.t_keep_side_fix('a', 'x', 'trust me')
+        self.assertIn('NOT KEPT', out); self.assertIn('stock instructions', out)
+
+
 if __name__ == '__main__':
     unittest.main()
