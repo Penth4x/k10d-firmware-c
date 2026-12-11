@@ -2391,5 +2391,43 @@ class TestTraceProgress(unittest.TestCase):
     def test_unchanged_is_not(self):
         self.assertEqual(self._tp(self.ORIG), '')
 
+class TestNoOpEdit(unittest.TestCase):
+    """try_fix must stop early when the edit compiles to the same machine code, and only then"""
+    MAP = ('  10900000(ABS)  Addr.  CODE  _foo\n'
+           '  10900010(ABS)  Addr.  CODE  _bar\n')
+
+    def _run(self, new_foo):
+        d = tempfile.mkdtemp()
+        bin_ = os.path.join(d, 'c.BIN'); map_ = os.path.join(d, 'f.map')
+        img = bytearray(0x900020); img[0x900000:0x900010] = b'\x11' * 16; img[0x900010:0x900020] = b'\x22' * 16
+        open(bin_, 'wb').write(img); open(map_, 'w').write(self.MAP)
+        os.utime(bin_, (1, 1))
+
+        def fake_build():
+            im = bytearray(open(bin_, 'rb').read()); im[0x900000:0x900010] = new_foo
+            open(bin_, 'wb').write(im)
+            return True, [], ''
+        s = dh.Session({'stock': 'x.etr', 'cand': 'y.etr', 'script': []})
+        s.touched = {'cpu/src/000_x/foo.c'}
+        with mock.patch.object(dh, 'CAND_BIN', bin_), mock.patch.object(dh, 'MAP_LIVE', map_), \
+             mock.patch.object(dh, 'build', fake_build), \
+             mock.patch.object(dh, 'run_scenario', side_effect=RuntimeError('ran the scenario')):
+            try:
+                return s.t_try_fix()
+            except RuntimeError as e:
+                return str(e)
+
+    def test_identical_code_is_refused_without_a_run(self):
+        out = self._run(b'\x11' * 16)
+        self.assertIn('NO EFFECT -- NOT RUN', out)
+        self.assertIn('foo', out)
+
+    def test_changed_code_goes_on_to_the_run(self):
+        self.assertEqual(self._run(b'\x33' * 16), 'ran the scenario')
+
+    def test_header_edit_is_not_judged(self):
+        self.assertIsNone(dh.touched_code({'cpu/include/funcs.h'}))
+
+
 if __name__ == '__main__':
     unittest.main()

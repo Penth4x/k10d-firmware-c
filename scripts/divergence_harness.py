@@ -1469,6 +1469,25 @@ class _CenteredMatcher(difflib.SequenceMatcher):
             j2len = newj2len
         return difflib.Match(besti, bestj, bestsize)
 
+def touched_code(touched):
+    """{function: its machine code in the current candidate build} for the touched C files, or None when a
+    touched file is not a single function's C (a header can change any caller's code)"""
+    names = []
+    for f in touched:
+        if not (f.startswith('cpu/src/') and f.endswith('.c')): return None
+        names.append(os.path.basename(f)[:-2])
+    if not names or not (os.path.exists(CAND_BIN) and os.path.exists(MAP_LIVE)): return None
+    syms = sorted((int(m.group(1), 16), m.group(2)) for m in re.finditer(
+        r'^\s*([0-9A-F]{8})\(ABS\)\s+Addr\.\s+\S+\s+_(\w+)\s*$', open(MAP_LIVE, encoding='latin-1').read(), re.M))
+    at = {n: k for k, (a, n) in enumerate(syms)}
+    img = open(CAND_BIN, 'rb').read(); out = {}
+    for n in names:
+        if n not in at: return None
+        k = at[n]; a = syms[k][0]; e = syms[k + 1][0] if k + 1 < len(syms) else a + 0x400
+        e = min(e, a + 0x4000)
+        out[n] = img[a - 0x10000000:e - 0x10000000]
+    return out
+
 class Session:
     def __init__(self, case):
         self.case = case; self.touched = set(); self.changed_protos = set(); self.submitted = None; self.notes = []
@@ -3366,7 +3385,18 @@ class Session:
         if g_: return g_     # run 25: three attempts spent a ~4.5 minute try_fix each on the same NULL guard
         edit_sig = self._edit_sig()
         t0 = time.time()
+        code_before = touched_code(self.touched)
+        bin_mtime = os.path.getmtime(CAND_BIN) if os.path.exists(CAND_BIN) else None
         ok, errs, tail = build()
+        # only a freshly linked image says anything about the edit's code
+        fresh = ok and os.path.exists(CAND_BIN) and os.path.getmtime(CAND_BIN) != bin_mtime
+        code_after = touched_code(self.touched) if fresh else None
+        if code_before and code_after and code_before == code_after:
+            self.last_try_info = {'sig': edit_sig, 'verdict': 'no_code_change', 'reason': 'identical machine code'}
+            return ('NO EFFECT -- NOT RUN: your edit compiles to byte-identical machine code for %s (compared with the '
+                    'build before it), so the run cannot change. The C you rewrote already does what stock does there; '
+                    'the difference is elsewhere -- in a callee, in the data it reads, or earlier. Compare the stock '
+                    'disassembly with candidate_asm before editing again.' % ', '.join(sorted(code_after)))
         if build_infra_failure(ok, errs, tail):
             return ('BUILD INFRASTRUCTURE FAILURE -- NOT your code: the wine assembler (FASM) timed out twice, '
                     'with no compile error in your edit. Run try_fix again; nothing to change.')
