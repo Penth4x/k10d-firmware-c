@@ -51,11 +51,13 @@ void process_event_queue_loop(cls_1055a304 *param_1)
       }
       if ((uStack_c & 1) != 0) {
         swap_three_words_with_callbacks_10390e74(piVar1,(int)&param_1->field_0x68);
+        /* copy the three words at piVar1 into auStack_18. Ghidra wrote the source as
+           &uStack_c + iVar2 + aiStack_28[0] + 4 with aiStack_28[0] == -0x1c, i.e. piVar1 + iVar2 in stock's
+           frame -- an offset from one local into another that fcc's frame does not reproduce */
         iVar3 = 0xc;
         do {
           iVar2 = iVar3 + -4;
-          *(uint32_t *)((int)aiStack_28 + iVar3 + 0xcU) =
-               *(uint32_t *)((int)&uStack_c + iVar2 + aiStack_28[0] + 4);
+          ((uint32_t *)auStack_18)[iVar2 / 4] = (uint32_t)piVar1[iVar2 / 4];
           iVar3 = iVar2;
         } while (iVar2 != 0);
         replace_buffer_node((int)param_1,auStack_18);
