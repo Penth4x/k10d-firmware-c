@@ -35,6 +35,10 @@ DB = os.environ.get('ETR_CATALOG', '')
 MAPF = os.environ.get('ETR_MAP', os.path.join(FWC, 'cpu', 'out', 'firmware.map'))
 CODEBASE = 0x10622400
 CAND_BIN = os.environ.get('ETR_CAND', os.path.join(FWC, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
+# a trace's own image sits beside its map (<trace>.map / <trace>.bin, divergence_harness.snapshot_map): read
+# code bytes (veneers) from the image the trace ran on, not from whatever the tree was rebuilt to since
+if 'ETR_CAND' not in os.environ and MAPF.endswith('.map') and os.path.exists(MAPF[:-4] + '.bin'):
+    CAND_BIN = MAPF[:-4] + '.bin'
 ROM_LO, ROM_HI = 0x10000000, 0x11000000   # flash window; relocated code lives past the stock image end (0x10840000+)
 
 LEN = {0x01: 9, 0x02: 9, 0x04: 9, 0x11: 9, 0x12: 9, 0x14: 9, 0x20: 25, 0x21: 9,
@@ -204,6 +208,15 @@ class Maps:
 
     def label(self, a, cand):
         f, exact = self.fn(a, cand)
+        if f is None and not cand and ROM_LO <= a < ROM_HI:
+            # past a catalogued end but before the next function: the catalog stops many functions short
+            # (code reached by far jumps after the body, e.g. dispatch_event_queue_items ends at 0x10514783 in
+            # the catalog, at 0x10514ce1 in fact). A return address there is code of the preceding function;
+            # left raw it differs from the candidate's 'name+?' and the diff reports a call divergence that is
+            # not one (t21 #360 on capture hid the real argument difference 24 calls later).
+            k = bisect.bisect_right(self.starts, a) - 1
+            if k >= 0 and (k + 1 == len(self.starts) or a < self.starts[k + 1]):
+                f, exact = self.starts[k], False
         if f is None:
             return '0x%08x' % a
         nm = self.name.get(f, 'FUN_%08x' % f)
@@ -223,11 +236,25 @@ def reads_r4(va):
         ops = t.split(None, 1)[1] if ' ' in t else ''
         parts = [x.strip() for x in re.split(r',(?![^()]*\))', ops)] if ops else []
         srcs, dst = (parts[:-1], parts[-1]) if len(parts) > 1 else (parts, None)
+        if t.startswith('int '):
+            res = True; break                       # a kernel trap: the service reads its arguments from r4..r7
         if any(re.search(r'\br4\b', x) for x in srcs) or (dst and '@' in dst and re.search(r'\br4\b', dst)):
             res = True; break
+        if dst and re.fullmatch(r'r4', dst) and t.startswith(('cmp', 'btst')):
+            res = True; break                       # compares read their last operand
         if dst and re.fullmatch(r'r4', dst) and not t.startswith(('st ', 'sth ', 'stb ', 'cmp', 'btst')):
             break                                   # written first
-        if k != 'other': break
+        if k != 'other':
+            # a delayed transfer (call:d / jmp:d / ret:d / bxx:d) runs the next instruction first
+            if t.split(None, 1)[0].endswith(':d'):
+                t2, _ = frdis.dis1(pc + L)
+                ops2 = t2.split(None, 1)[1] if ' ' in t2 else ''
+                p2 = [x.strip() for x in re.split(r',(?![^()]*\))', ops2)] if ops2 else []
+                s2, d2 = (p2[:-1], p2[-1]) if len(p2) > 1 else (p2, None)
+                if any(re.search(r'\br4\b', x) for x in s2) or (d2 and '@' in d2 and re.search(r'\br4\b', d2)) \
+                        or (d2 and re.fullmatch(r'r4', d2) and t2.startswith(('cmp', 'btst'))):
+                    res = True
+            break
         pc += L
     _R4[va] = res
     return res
