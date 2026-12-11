@@ -232,6 +232,14 @@ def stock_jitter(sb):
     json.dump(jit, open(cache, 'w'))
     return jit
 
+def address_only_arg_div(line):
+    """a 'first r4 ARG divergence' line whose stock and candidate first arguments are both RAM addresses"""
+    m = re.match(r'^\S+: first r4 ARG divergence at call #\d+(?: \(cand #\d+\))?:\s+S: CALL [^(]*\((0x[0-9a-f]+)'
+                 r'.*?\s{2,}C: CALL [^(]*\((0x[0-9a-f]+)', line)
+    if not m: return False
+    a, b = int(m.group(1), 16), int(m.group(2), 16)
+    return a >= 0x80000000 and b >= 0x80000000
+
 def gate():
     """regression over the boot (until it has settled): stock share, etr diff, BADPC"""
     sb = stock_boot_path()
@@ -248,12 +256,18 @@ def gate():
     rc, diff = sh(['python3', os.path.join(HERE, 'etr.py'), 'diff', sb, et, '--ctx', '6', '--deref'], timeout=3600,
                   env=dict(ENV, ETR_MAP=cm))
     bad = [l for l in diff.splitlines() if re.match(r'^t\d+:', l) and 'identical' not in l]
+    # a first-argument difference where both values are RAM addresses is heap/stack layout (the tasks
+    # interleaved a little differently, one object landed elsewhere), not a regression; a small value
+    # (a delay, an id) or a differing ROM pointer still fails
+    layout = [l for l in bad if address_only_arg_div(l)]
+    bad = [l for l in bad if l not in layout]
     jit = stock_jitter(sb) if bad else {}
     timing = [l for l in bad if l.split(':')[0] in jit and (first_div_call(l) or 0) >= jit[l.split(':')[0]]]
     bad = [l for l in bad if l not in timing]
     ident = len(re.findall(r'^t\d+: \d+ calls identical', diff, re.M))
     ok = settled and not badpc and pct < 1.0 and not bad
-    return ok, dict(settled=settled, badpc=badpc, stock_share=pct, identical=ident, diverging=bad, timing=timing, diff=diff,
+    return ok, dict(settled=settled, badpc=badpc, stock_share=pct, identical=ident, diverging=bad, timing=timing,
+                    layout=layout, diff=diff,
                     stock=sb, cand=et, cand_map=cm, out=out[-4000:])
 
 def scenario_steps(path):
