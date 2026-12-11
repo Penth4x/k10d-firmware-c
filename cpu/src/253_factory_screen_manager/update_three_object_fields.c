@@ -27,46 +27,48 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   int iVar7;
   int iVar8;
   uintptr_t sp;
-  int aiStack_2c [3];
-  uint8_t auStack_20 [4];
-  uint32_t auStack_1c [5];
-  
+  /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int aiStack_2c[3];
+    uint8_t auStack_20[4];
+    uint32_t auStack_1c[5];
+  } frame_;
   piVar2 = (int *)(param_1->field_0x1c);
   sVar1 = *(short *)(piVar2 + 4);
-  puVar4 = auStack_1c + 1;
+  puVar4 = frame_.auStack_1c + 1;
   uVar3 = (uint32_t)(alloc_two_word_pair_1045bc2e(puVar4,8,8));
-  (*(code *)0x1045bce8/*ROM*/)(auStack_20,param_2,uVar3);
+  (*(code *)0x1045bce8/*ROM*/)(frame_.auStack_20,param_2,uVar3);
   iVar8 = 8;
   do {
     iVar6 = iVar8 + -4;
-    *(uint32_t *)((int)aiStack_2c + iVar8) = *(uint32_t *)((int)aiStack_2c + iVar8 + 8);
+    *(uint32_t *)((int)frame_.aiStack_2c + iVar8) = *(uint32_t *)((int)frame_.aiStack_2c + iVar8 + 8);
     iVar8 = iVar6;
   } while (iVar6 != 0);
-  piVar5 = aiStack_2c + 1;
+  piVar5 = frame_.aiStack_2c + 1;
   (*(code *)piVar2[5])((int)&param_1->field_0x10 + (int)sVar1,piVar5);
   free_heap_block_if_flagged_1045bc54(piVar5,2);
-  free_heap_block_if_flagged_1045bc54(auStack_20,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_20,2);
   free_heap_block_if_flagged_1045bc54(puVar4,2);
   iVar6 = param_1->field_0x3c;
-  aiStack_2c[0] = (int)&param_1->field_0x30 + (int)*(short *)(iVar6 + 0x10);
+  frame_.aiStack_2c[0] = (int)&param_1->field_0x30 + (int)*(short *)(iVar6 + 0x10);
   uVar3 = (uint32_t)(alloc_two_word_pair_1045bc2e(piVar5,4,4));
-  (*(code *)0x1045bce8/*ROM*/)(auStack_20,param_2,uVar3);
+  (*(code *)0x1045bce8/*ROM*/)(frame_.auStack_20,param_2,uVar3);
   iVar8 = 8;
   do {
     iVar7 = iVar8 + -4;
-    *(uint32_t *)((int)auStack_1c + iVar8) = *(uint32_t *)((int)aiStack_2c + iVar8 + 8);
+    *(uint32_t *)((int)frame_.auStack_1c + iVar8) = *(uint32_t *)((int)frame_.aiStack_2c + iVar8 + 8);
     iVar8 = iVar7;
   } while (iVar7 != 0);
-  (((vtbl_entry*)(iVar6))[2].fn)(aiStack_2c[0],puVar4);
+  (((vtbl_entry*)(iVar6))[2].fn)(frame_.aiStack_2c[0],puVar4);
   free_heap_block_if_flagged_1045bc54(puVar4,2);
-  free_heap_block_if_flagged_1045bc54(auStack_20,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_20,2);
   free_heap_block_if_flagged_1045bc54(piVar5,2);
   iVar6 = param_1->field_0x2c;
   sVar1 = *(short *)(iVar6 + 0x10);
   iVar8 = 8;
   do {
     iVar7 = iVar8 + -4;
-    *(uint32_t *)((int)auStack_1c + iVar8) = *(uint32_t *)(iVar7 + param_2);
+    *(uint32_t *)((int)frame_.auStack_1c + iVar8) = *(uint32_t *)(iVar7 + param_2);
     iVar8 = iVar7;
   } while (iVar7 != 0);
   (((vtbl_entry*)(iVar6))[2].fn)((uint8_t *)&param_1->field_0x20 + sVar1,puVar4);

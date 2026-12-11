@@ -24,12 +24,15 @@ int transfer_buffer_with_alignment(int param_1,int param_2,void *param_3,void *p
   void *pvVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_34 [4];
-  uint uStack_30;
-  void *pvStack_2c;
+  /* stock frame offsets 0x34..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[4];
+    uint uStack_30;
+    void* pvStack_2c;
+  } frame_;
   void *local_28;
   
-  piVar5 = (int *)auStack_34;
+  piVar5 = (int *)frame_.auStack_34;
   iVar3 = 0;
   *param_6 = 0;
   if (param_4 == 0) {
@@ -37,16 +40,16 @@ int transfer_buffer_with_alignment(int param_1,int param_2,void *param_3,void *p
   }
   pvVar4 = *(void **)(param_1 + 0xc);
   local_28 = (void *)(param_5 + (int)param_4);
-  uStack_30 = unsigned_divide((uint)local_28,(uint)pvVar4);
+  frame_.uStack_30 = unsigned_divide((uint)local_28,(uint)pvVar4);
   uVar1 = compute_modulo_10544c28((uint)local_28,(uint)pvVar4);
   if (uVar1 != 0) {
-    uStack_30 = uStack_30 + 1;
+    frame_.uStack_30 = frame_.uStack_30 + 1;
   }
-  if (*(uint *)(param_1 + 0x20) < uStack_30 + param_2) {
+  if (*(uint *)(param_1 + 0x20) < frame_.uStack_30 + param_2) {
     return -0x16;
   }
   pvVar2 = param_4;
-  pvStack_2c = pvVar4;
+  frame_.pvStack_2c = pvVar4;
   if (param_5 != 0) {
     if (local_28 < pvVar4) {
       *piVar5 = param_5;
@@ -65,13 +68,13 @@ int transfer_buffer_with_alignment(int param_1,int param_2,void *param_3,void *p
     param_3 = (void *)((int)param_3 + (int)local_28);
     pvVar2 = (void *)((int)param_4 - (int)local_28);
   }
-  uVar1 = unsigned_divide((uint)pvVar2,(uint)pvStack_2c);
-  uStack_30 = uVar1;
+  uVar1 = unsigned_divide((uint)pvVar2,(uint)frame_.pvStack_2c);
+  frame_.uStack_30 = uVar1;
   if (uVar1 != 0) {
     *piVar5 = (int)&local_28;
     iVar3 = write_buffer_via_virtual_method((void *)param_1,param_2,uVar1,param_3,(int *)*piVar5);
-    pvVar2 = (void *)((int)pvVar2 - (int)local_28 * (int)pvStack_2c);
-    param_3 = (void *)((int)param_3 + (int)local_28 * (int)pvStack_2c);
+    pvVar2 = (void *)((int)pvVar2 - (int)local_28 * (int)frame_.pvStack_2c);
+    param_3 = (void *)((int)param_3 + (int)local_28 * (int)frame_.pvStack_2c);
     param_2 = param_2 + (int)local_28;
     if (iVar3 < 0) goto LAB_1053defc;
   }

@@ -9,7 +9,7 @@
 void invoke_virtual_slot_14_on_event_103abfda(cls_10565770 *param_1,int param_2)
 
 {
-  (*(code *)0x1039fe1a/*ROM*/)();
+  ((void (*)())empty_stub_1039fe1a)();
   if ((param_2 == 0x17) || (param_2 == 0x1a)) {
     (((vtbl_entry*)(param_1->field_0x0))[14].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x1120004,0);

@@ -22,20 +22,22 @@ int process_buffered_data_block(void *param_1,void *param_2)
 {
   int iVar1;
   uintptr_t sp;
-  uint8_t auStack_2bc [672];
-  uint uStack_1c;
-  
+  /* stock frame offsets 0x2bc..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2bc[672];
+    uint uStack_1c;
+  } frame_;
   if (1 < *(uint *)((int)param_2 + 8)) {
-    iVar1 = dispatch_param2_command((int)param_1,param_2,auStack_2bc);
+    iVar1 = dispatch_param2_command((int)param_1,param_2,frame_.auStack_2bc);
     if (iVar1 != 0) {
       return iVar1;
     }
-    iVar1 = validate_block_sequence(auStack_2bc,*(uint *)((int)param_2 + 8),&uStack_1c);
+    iVar1 = validate_block_sequence(frame_.auStack_2bc,*(uint *)((int)param_2 + 8),&frame_.uStack_1c);
     if (iVar1 != 0) {
       return -0x38f;
     }
   }
-  build_lens_update_packet_1053a8a4((int)param_2,auStack_2bc);
-  iVar1 = write_data_block_to_buffer(param_1,param_2,auStack_2bc);
+  build_lens_update_packet_1053a8a4((int)param_2,frame_.auStack_2bc);
+  iVar1 = write_data_block_to_buffer(param_1,param_2,frame_.auStack_2bc);
   return iVar1;
 }

@@ -18,12 +18,16 @@ cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
   void *puVar7;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_b0 [8];
-  uint32_t uStack_80;
-  uint32_t auStack_74 [4];
-  uint8_t auStack_64 [92];
-  
-  puVar8 = (uint32_t *)auStack_b0;
+  /* stock frame offsets 0xb0..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_b0[8];
+    uint8_t pad_0_[40];
+    uint32_t uStack_80;
+    uint8_t pad_1_[8];
+    uint32_t auStack_74[4];
+    uint8_t auStack_64[92];
+  } frame_;
+  puVar8 = (uint32_t *)frame_.auStack_b0;
   iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
   if ((iVar1 != 0) || (iVar1 = check_two_object_flags_1036f1c8(param_1), iVar1 == 0)) {
     uVar2 = get_or_create_singleton_object_1036c796();
@@ -85,27 +89,27 @@ LAB_1036eaa8:
     }
   }
   else if (iVar1 == 2) {
-    copy_two_words_from_param2((int)auStack_74,-0x7ffea510);
+    copy_two_words_from_param2((int)frame_.auStack_74,-0x7ffea510);
     if (DAT_800043a0/*SDRAM*/ == '\0') {
-      uStack_80 = 5;
+      frame_.uStack_80 = 5;
     }
     else {
-      uStack_80 = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
+      frame_.uStack_80 = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
     }
-    alloc_and_zero_struct_104bb416(auStack_64);
+    alloc_and_zero_struct_104bb416(frame_.auStack_64);
     uVar4 = return_first_word_1045c514(&param_1->field_0xa8);
     uVar5 = read_struct_field_at_offset_4(&param_1->field_0xa8);
-    uVar6 = return_first_word_1045c514(auStack_74);
-    uVar2 = read_struct_field_at_offset_4(auStack_74);
+    uVar6 = return_first_word_1045c514(frame_.auStack_74);
+    uVar2 = read_struct_field_at_offset_4(frame_.auStack_74);
     *(short *)((int)puVar8 + 2) = (short)uVar2;
     *(uint16_t *)((int)puVar8 + 6) = 100;
-    dispatch_six_param_object_ops(auStack_64,uVar4 & 0xffff,uVar5 & 0xffff,uVar6 & 0xffff, *(uint16_t *)((int)puVar8 + 2),*(uint16_t *)((int)puVar8 + 6));
-    transform_and_store_value(auStack_64,uStack_80);
+    dispatch_six_param_object_ops(frame_.auStack_64,uVar4 & 0xffff,uVar5 & 0xffff,uVar6 & 0xffff, *(uint16_t *)((int)puVar8 + 2),*(uint16_t *)((int)puVar8 + 6));
+    transform_and_store_value(frame_.auStack_64,frame_.uStack_80);
     reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
     *puVar8 = 3;
-    retry_virtual_call_until_success_1036f0fe((int)param_1,(int)auStack_64,0x80015af0/*SDRAM*/,-0x7ffea2fc,*puVar8);
-    destroy_five_member_objects(auStack_64,2);
-    free_heap_if_flagged_1045c402(auStack_74,2);
+    retry_virtual_call_until_success_1036f0fe((int)param_1,(int)frame_.auStack_64,0x80015af0/*SDRAM*/,-0x7ffea2fc,*puVar8);
+    destroy_five_member_objects(frame_.auStack_64,2);
+    free_heap_if_flagged_1045c402(frame_.auStack_74,2);
   }
   puVar7 = (void *)(param_1->field_0x0);
 LAB_1036ec24:

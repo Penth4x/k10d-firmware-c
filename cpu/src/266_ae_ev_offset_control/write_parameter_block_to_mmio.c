@@ -26,24 +26,24 @@ void write_parameter_block_to_mmio(uint32_t param_1,int param_2,uint16_t *param_
   
   puVar4 = auStack_10;
   param_2 = param_2 + 4;
-  (*(code *)0x104550ca/*ROM*/)(param_2,*param_3);
-  (*(code *)0x104550e8/*ROM*/)(param_2,param_3[1]);
-  (*(code *)0x10455106/*ROM*/)(param_2,param_3[2]);
-  (*(code *)0x10455120/*ROM*/)(param_2,param_3[3]);
-  (*(code *)0x1045513a/*ROM*/)(param_2,param_3[4]);
-  (*(code *)0x10455164/*ROM*/)(param_2,param_3[5]);
-  (*(code *)0x10455200/*ROM*/)(param_2,param_3[6]);
-  (*(code *)0x1045522e/*ROM*/)(param_2,param_3[7]);
-  (*(code *)0x10455260/*ROM*/)(param_2,param_3[8]);
-  (*(code *)0x1045528e/*ROM*/)(param_2,param_3[9]);
+  FUN_104550ca((int *)(param_2), (ushort)(*param_3));
+  FUN_104550e8((int *)(param_2), (ushort)(param_3[1]));
+  FUN_10455106((int *)(param_2), (ushort)(param_3[2]));
+  FUN_10455120((int *)(param_2), (ushort)(param_3[3]));
+  FUN_1045513a((int *)(param_2), (ushort)(param_3[4]));
+  FUN_10455164((int *)(param_2), (short)(param_3[5]));
+  FUN_10455200((int *)(param_2), (ushort)(param_3[6]));
+  FUN_1045522e((int *)(param_2), (short)(param_3[7]));
+  FUN_10455260((int *)(param_2), (ushort)(param_3[8]));
+  FUN_1045528e((int *)(param_2), (short)(param_3[9]));
   uVar1 = param_3[10];
   uVar2 = param_3[0xb];
   uVar3 = param_3[0xc];
   *(uint16_t *)(puVar4 + 2) = param_3[0xd];
-  (*(code *)0x10455192/*ROM*/)(param_2,uVar1,uVar2,uVar3, param_3[0xd]);   /* stack arg: stock stores it at @(r15+2, halfword at +0x1a) */
-  (*(code *)0x104554c6/*ROM*/)(param_2,param_3[0xe]);
-  (*(code *)0x104554d4/*ROM*/)(param_2,param_3[0xf]);
-  (*(code *)0x104554e2/*ROM*/)(param_2,param_3[0x10]);
-  (*(code *)0x104554f0/*ROM*/)(param_2,param_3[0x11]);
+  FUN_10455192((int *)(param_2), (uint)(uVar1), (uint)(uVar2), (uint)(uVar3), (ushort)(param_3[0xd]));   /* stack arg: stock stores it at @(r15+2, halfword at +0x1a) */
+  FUN_104554c6((int *)(param_2), (ushort)(param_3[0xe]));
+  FUN_104554d4((int *)(param_2), (ushort)(param_3[0xf]));
+  FUN_104554e2((int *)(param_2), (ushort)(param_3[0x10]));
+  FUN_104554f0((int *)(param_2), (ushort)(param_3[0x11]));
   return;
 }

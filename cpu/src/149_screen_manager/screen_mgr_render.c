@@ -36,16 +36,19 @@ void screen_mgr_render(int param_1)
   int iVar16;
   uintptr_t sp;
   int *piVar17;
-  uint8_t auStack_74 [4];
-  byte abStack_20 [9];
-  byte abStack_17 [9];
-  byte bStack_e;
-  byte bStack_d;
-  byte bStack_c;
-  byte bStack_b;
-  byte auStack_a[2];
-  
-  piVar17 = (int *)auStack_74;
+  /* stock frame offsets 0x74..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_74[4];
+    uint8_t pad_0_[80];
+    byte abStack_20[9];
+    byte abStack_17[9];
+    byte bStack_e;
+    byte bStack_d;
+    byte bStack_c;
+    byte bStack_b;
+    byte auStack_a[2];
+  } frame_;
+  piVar17 = (int *)frame_.auStack_74;
   piVar14 = (int *)(param_1 + 0xbc);
   iVar16 = 9;
   do {
@@ -65,24 +68,24 @@ void screen_mgr_render(int param_1)
     *(uint8_t *)(iVar16 + param_1 + 0x164) = *(uint8_t *)(iVar16 + param_1 + 0x118);
   } while (iVar16 != 0);
   copy_0x45_byte_block(*(int *)(param_1 + 0xb8),(char *)(param_1 + 0x114));
-  (((vtbl_entry*)(*piVar14))[4].fn)((int)((vtbl_entry*)(*piVar14))[4].adj + (int)piVar14,abStack_20);
+  (((vtbl_entry*)(*piVar14))[4].fn)((int)((vtbl_entry*)(*piVar14))[4].adj + (int)piVar14,frame_.abStack_20);
   (((vtbl_entry*)(*(int *)(param_1 + 0xcc)))[4].fn)
-            ((int)piVar14 + ((vtbl_entry*)(*(int *)(param_1 + 0xcc)))[4].adj + 0x10,abStack_17);
+            ((int)piVar14 + ((vtbl_entry*)(*(int *)(param_1 + 0xcc)))[4].adj + 0x10,frame_.abStack_17);
   iVar2 = 0;
   iVar16 = 9;
   do {
     if ((((iVar2 == iRam105a69b4) || (iVar2 == iRam105a69bc)) || (iVar2 == iRam105a68a4)) ||
        (iVar2 == iRam105a68ac)) {
-      *(uint8_t *)(iVar2 + param_1 + 0x1c) = abStack_20[iVar2];
+      *(uint8_t *)(iVar2 + param_1 + 0x1c) = frame_.abStack_20[iVar2];
       *(uint8_t *)(iVar2 + param_1 + 0x2b) = 0;
       *(uint8_t *)(iVar2 + param_1 + 0x3a) = 0;
-      *(uint8_t *)(param_1 + 0x49 + iVar2) = abStack_20[iVar2] ^ abStack_17[iVar2];
+      *(uint8_t *)(param_1 + 0x49 + iVar2) = frame_.abStack_20[iVar2] ^ frame_.abStack_17[iVar2];
     }
     else {
-      *(uint8_t *)(param_1 + 0x1c + iVar2) = abStack_20[iVar2];
-      *(byte *)(param_1 + 0x2b + iVar2) = (abStack_20[iVar2] ^ 0xff) & abStack_17[iVar2];
-      *(byte *)(param_1 + 0x3a + iVar2) = (abStack_17[iVar2] ^ 0xff) & abStack_20[iVar2];
-      *(uint8_t *)(param_1 + 0x49 + iVar2) = abStack_20[iVar2] ^ abStack_17[iVar2];
+      *(uint8_t *)(param_1 + 0x1c + iVar2) = frame_.abStack_20[iVar2];
+      *(byte *)(param_1 + 0x2b + iVar2) = (frame_.abStack_20[iVar2] ^ 0xff) & frame_.abStack_17[iVar2];
+      *(byte *)(param_1 + 0x3a + iVar2) = (frame_.abStack_17[iVar2] ^ 0xff) & frame_.abStack_20[iVar2];
+      *(uint8_t *)(param_1 + 0x49 + iVar2) = frame_.abStack_20[iVar2] ^ frame_.abStack_17[iVar2];
     }
     iVar2 = iVar2 + 1;
     iVar11 = iVar16 + -1;
@@ -138,35 +141,35 @@ void screen_mgr_render(int param_1)
   *(uint8_t *)(iVar2 + iVar16) = 0;
   *(uint8_t *)(iVar2 + iVar12) = 0;
   iVar2 = *(int *)(param_1 + 0xdc);
-  bStack_e = (((vtbl_entry*)(iVar2))[2].fn)((int)((vtbl_entry*)(iVar2))[2].adj + param_1 + 0xdc,0);
+  frame_.bStack_e = (((vtbl_entry*)(iVar2))[2].fn)((int)((vtbl_entry*)(iVar2))[2].adj + param_1 + 0xdc,0);
   piVar14 = (int *)(param_1 + 0x114);
-  bStack_c = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,1);
-  auStack_a[0] = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,5);
+  frame_.bStack_c = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,1);
+  frame_.auStack_a[0] = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,5);
   iVar2 = *(int *)(param_1 + 0xf8);
-  bStack_d = (((vtbl_entry*)(iVar2))[2].fn)(param_1 + 0xf8 + (int)((vtbl_entry*)(iVar2))[2].adj,0);
+  frame_.bStack_d = (((vtbl_entry*)(iVar2))[2].fn)(param_1 + 0xf8 + (int)((vtbl_entry*)(iVar2))[2].adj,0);
   piVar14 = (int *)(param_1 + 0x160);
-  bStack_b = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,1);
-  auStack_a[1] = (((vtbl_entry*)(*piVar14))[2].fn)((int)piVar14 + (int)((vtbl_entry*)(*piVar14))[2].adj,5);
+  frame_.bStack_b = (((vtbl_entry*)(*piVar14))[2].fn)((int)((vtbl_entry*)(*piVar14))[2].adj + (int)piVar14,1);
+  frame_.auStack_a[1] = (((vtbl_entry*)(*piVar14))[2].fn)((int)piVar14 + (int)((vtbl_entry*)(*piVar14))[2].adj,5);
   piVar14 = (int *)status_item_location(0x30);
   iVar2 = *piVar14;
-  *(byte *)(iVar2 + iVar15) = bStack_e;
+  *(byte *)(iVar2 + iVar15) = frame_.bStack_e;
   *(uint8_t *)(iVar2 + iVar16) = 0;
   *(uint8_t *)(iVar2 + iVar12) = 0;
-  *(byte *)(iVar2 + iVar11) = bStack_e ^ bStack_d;
+  *(byte *)(iVar2 + iVar11) = frame_.bStack_e ^ frame_.bStack_d;
   piVar14 = (int *)status_item_location(0x31);
   iVar2 = *piVar14;
-  *(byte *)(iVar2 + iVar15) = bStack_c;
+  *(byte *)(iVar2 + iVar15) = frame_.bStack_c;
   *(uint8_t *)(iVar2 + iVar16) = 0;
   *(uint8_t *)(iVar2 + iVar12) = 0;
-  *(byte *)(iVar2 + iVar11) = bStack_c ^ bStack_b;
+  *(byte *)(iVar2 + iVar11) = frame_.bStack_c ^ frame_.bStack_b;
   piVar14 = (int *)status_item_location(0x32);
   iVar13 = *piVar14;
   iVar2 = status_item_location(0x32);
   bVar3 = *(byte *)(iVar2 + 4);
-  *(byte *)(iVar13 + iVar15) = auStack_a[0];
-  *(byte *)(iVar13 + iVar16) = (auStack_a[0] ^ bVar3) &auStack_a[1];
-  *(byte *)(iVar13 + iVar12) = (bVar3 ^ auStack_a[1]) &auStack_a[0];
-  *(byte *)(iVar13 + iVar11) = auStack_a[0] ^ auStack_a[1];
+  *(byte *)(iVar13 + iVar15) = frame_.auStack_a[0];
+  *(byte *)(iVar13 + iVar16) = (frame_.auStack_a[0] ^ bVar3) &frame_.auStack_a[1];
+  *(byte *)(iVar13 + iVar12) = (bVar3 ^ frame_.auStack_a[1]) &frame_.auStack_a[0];
+  *(byte *)(iVar13 + iVar11) = frame_.auStack_a[0] ^ frame_.auStack_a[1];
   if (*(char *)(param_1 + 0x74) != '\0') {
     iVar2 = 0;
     iVar13 = 2;

@@ -27,27 +27,30 @@ int validate_lens_fw_block(void *param_1,int *param_2)
   uint uVar6;
   uintptr_t sp;
   uint *puVar7;
-  uint8_t auStack_30 [8];
-  int iStack_28;
-  uint uStack_24;
-  int iStack_20;
+  /* stock frame offsets 0x30..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[8];
+    int iStack_28;
+    uint uStack_24;
+    int iStack_20;
+  } frame_;
   uint local_1c;
   
-  puVar7 = (uint *)auStack_30;
+  puVar7 = (uint *)frame_.auStack_30;
   uVar6 = *(uint *)((int)param_1 + 0xc);
   uVar5 = param_2[2];
-  iStack_28 = param_2[1];
-  if ((uint)(*(int *)((int)param_1 + 0x1c) * 0x20) < iStack_28 + uVar5) {
+  frame_.iStack_28 = param_2[1];
+  if ((uint)(*(int *)((int)param_1 + 0x1c) * 0x20) < frame_.iStack_28 + uVar5) {
     iVar2 = -0x32a;
   }
   else {
     uVar3 = unsigned_divide(uVar5,uVar6);
-    iStack_20 = *(int *)((int)param_1 + 0x34) + uVar3;
-    uStack_24 = compute_modulo_10544c28(uVar5,uVar6);
+    frame_.iStack_20 = *(int *)((int)param_1 + 0x34) + uVar3;
+    frame_.uStack_24 = compute_modulo_10544c28(uVar5,uVar6);
     iVar4 = *param_2;
-    *puVar7 = uStack_24;
-    iVar1 = iStack_20;
-    iVar2 = iStack_28;
+    *puVar7 = frame_.uStack_24;
+    iVar1 = frame_.iStack_20;
+    iVar2 = frame_.iStack_28;
     puVar7[1] = (uint)&local_1c;
     iVar2 = write_aligned_data_block((int)param_1,iVar1,iVar4,iVar2,*puVar7,(int *)puVar7[1]);
     if (iVar2 == 0) {

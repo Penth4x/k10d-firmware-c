@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""frame_struct.py -- give a function's Ghidra stack locals STOCK's frame layout.
+
+Ghidra names stack locals by their offset in stock's frame (auStack_78 at -0x78, uStack_6c at -0x6c, ...) and
+often splits one record into several of them: FUN_1053f8de passes auStack_78 (declared 3 words) to a callee
+that fills a 0x28-byte record -- in stock that lands on uStack_6c .. bStack_59, which are the rest of the
+record; fcc lays the locals out its own way, so the same writes smashed an unrelated pointer (pvStack_14) and
+capture stopped creating DCIM.
+
+  frame_struct.py [--apply] [names...]
+
+Detect: a function where the address of a Stack_NN local escapes (&x, or an array name used as a value) while
+other Stack_NN locals lie above it in stock's frame -- a callee writing past the declared size lands on them.
+Rewrite: all its Stack_NN locals become fields of one struct, in stock's order, with explicit padding, so the
+frame between the lowest and highest of them has stock's exact layout; every use x becomes frame_.x.
+Refused (listed): a local of a type with unknown size, overlapping locals, or a field whose stock offset is
+not naturally aligned for its type (fcc would pad it elsewhere).
+"""
+import glob, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+SZ = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'uchar': 1, 'byte': 1, 'bool': 1, 'undefined': 1, 'undefined1': 1,
+      'uint16_t': 2, 'int16_t': 2, 'short': 2, 'ushort': 2, 'undefined2': 2,
+      'uint32_t': 4, 'int32_t': 4, 'int': 4, 'uint': 4, 'long': 4, 'ulong': 4, 'undefined4': 4, 'float': 4,
+      'uintptr_t': 4, 'code': 4,
+      'uint64_t': 8, 'int64_t': 8, 'double': 8, 'undefined8': 8, 'longlong': 8, 'ulonglong': 8}
+DECL = re.compile(r'^(\s*)((?:unsigned\s+|signed\s+|const\s+)*\w+)(\s*\*+\s*|\s+)(\w*Stack_([0-9a-f]+))\s*(\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])?\s*;\s*$')
+
+def analyse(src):
+    """(start of body, end of body, [locals], escaped names) or None"""
+    i = src.find('\n{')
+    if i < 0: return None
+    j = src.rfind('\n}')
+    body = src[i:j]
+    loc = []; nested = []
+    for m in re.finditer(DECL.pattern, body, re.M):
+        # only the function's own locals (brace depth 1): a Stack_NN FIELD of a struct already in the body
+        # (Ghidra's _cfg_NN, an earlier frame_ rewrite) is not a local -- treating it as one tore fields out of
+        # those structs (104 functions failed to compile)
+        if body.count('{', 0, m.start()) - body.count('}', 0, m.start()) != 1:
+            nested.append(m.group(4)); continue
+        ty, ptr, name, off, cnt = m.group(2), m.group(3).strip(), m.group(4), int(m.group(5), 16), m.group(7)
+        n = int(cnt, 0) if cnt else 1
+        es = 4 if ptr else SZ.get(ty.split()[-1])
+        loc.append(dict(name=name, off=-off, type=ty + (' ' + ptr if ptr else ''), n=n, arr=bool(cnt),
+                        es=es, size=(es * n) if es else None, line=m.group(0)))
+    if len(loc) < 2: return None
+    rest = body
+    for l in loc: rest = rest.replace(l['line'], '')
+    esc = set()
+    for l in loc:
+        nm = re.escape(l['name'])
+        if re.search(r'&\s*%s\b' % nm, rest) or (l['arr'] and re.search(r'\b%s\b(?!\s*\[)' % nm, rest)):
+            esc.add(l['name'])
+    return i, j, loc, esc, nested
+
+def plan(src):
+    """('skip'|'refuse'|'rewrite', reason or None)"""
+    a = analyse(src)
+    if not a: return 'skip', None
+    i, j, loc, esc, nested = a
+    hi = max(l['off'] for l in loc)
+    risky = [l for l in loc if l['name'] in esc and l['off'] < hi and
+             any(o['off'] > l['off'] for o in loc if o is not l)]
+    if not risky: return 'skip', None
+    if nested: return 'refuse', 'stack locals already inside a struct (%s): merge by hand' % ', '.join(nested[:4])
+    bad =[l['name'] for l in loc if l['size'] is None]
+    if bad: return 'refuse', 'locals of unknown size: %s' % ', '.join(bad)
+    loc = sorted(loc, key=lambda l: l['off'])
+    for p, q in zip(loc, loc[1:]):
+        if p['off'] + p['size'] > q['off']: return 'refuse', '%s overlaps %s' % (p['name'], q['name'])
+    base = loc[0]['off'] - (loc[0]['off'] % 4)
+    for l in loc:
+        if (l['off'] - base) % min(l['es'], 4): return 'refuse', '%s at %d is not aligned for %s' % (l['name'], l['off'], l['type'])
+    return 'rewrite', ', '.join(sorted(esc))
+
+def rewrite(src):
+    i, j, loc, esc, _ = analyse(src)
+    loc = sorted(loc, key=lambda l: l['off'])
+    base = loc[0]['off'] - (loc[0]['off'] % 4)
+    fields = []; pos = base; k = 0
+    for l in loc:
+        if l['off'] > pos: fields.append('    uint8_t pad_%d_[%d];' % (k, l['off'] - pos)); k += 1
+        decl = l['type'].replace(' *', '*')
+        fields.append('    %s %s%s;' % (decl, l['name'], '[%d]' % l['n'] if l['arr'] else ''))
+        pos = l['off'] + l['size']
+    body = src[i:j]
+    first = loc[0]['line']
+    for l in loc: body = body.replace(l['line'] + '\n', '', 1) if l is not loc[0] else body
+    st = ('  /* stock frame offsets %#x..%#x: these locals are one region in stock (a callee fills past the '
+          'first one), laid out as there (frame_struct.py) */\n  struct {\n%s\n  } frame_;\n'
+          % (-loc[0]['off'], -(pos), '\n'.join(fields)))
+    body = body.replace(first + '\n', st, 1)
+    for l in loc:
+        body = re.sub(r'(?<![\w.])%s\b' % re.escape(l['name']), 'frame_.' + l['name'], body)
+    body = body.replace('frame_.frame_.', 'frame_.')
+    # the struct declaration itself must keep bare field names
+    body = re.sub(r'(struct \{\n(?:.*\n)*?  \} frame_;)', lambda m: m.group(1).replace('frame_.', ''), body, count=1)
+    return src[:i] + body + src[j:]
+
+def main():
+    apply = '--apply' in sys.argv; only = set(a for a in sys.argv[1:] if not a.startswith('--'))
+    counts = {'rewrite': 0, 'refuse': 0}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+        nm = os.path.basename(f)[:-2]
+        if only and nm not in only: continue
+        src = open(f, errors='replace').read()
+        what, why = plan(src)
+        if what == 'skip': continue
+        counts[what] += 1
+        print('%-8s %-55s %s' % (what.upper(), os.path.relpath(f, ROOT), (why or '')[:120]))
+        if what == 'rewrite' and apply:
+            open(f, 'w').write(rewrite(src))
+    print('%d to rewrite, %d refused' % (counts['rewrite'], counts['refuse']), file=sys.stderr)
+
+if __name__ == '__main__':
+    main()

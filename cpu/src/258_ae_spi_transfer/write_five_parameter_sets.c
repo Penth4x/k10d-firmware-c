@@ -31,7 +31,7 @@ void write_five_parameter_sets(int param_1,int *param_2)
     if (iVar2 != 0x30) goto LAB_104f4234;
     uVar4 = 0x30;
   }
-  (*(code *)0x1044d618/*ROM*/)(*(uint32_t *)(param_1 + 0xc),uVar4);
+  FUN_1044d618((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(uVar4));
 LAB_104f4234:
   iStack_14 = 5;
   uVar6 = 0;
@@ -43,28 +43,28 @@ LAB_104f4234:
     else {
       uVar5 = 0;
     }
-    (*(code *)0x1044e2aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10),uVar5,uVar3);
+    FUN_1044e2aa((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     if (uVar3 < 5) {
       uVar5 = *(uint16_t *)((int)param_2 + uVar3 * 2 + 0xe);
     }
     else {
       uVar5 = 0;
     }
-    (*(code *)0x1044e308/*ROM*/)(*(uint32_t *)(param_1 + 0x10),uVar5,uVar3);
+    FUN_1044e308((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     if (uVar3 < 5) {
       uVar5 = *(uint16_t *)((int)param_2 + uVar3 * 2 + 0x18);
     }
     else {
       uVar5 = 0;
     }
-    (*(code *)0x1044e366/*ROM*/)(*(uint32_t *)(param_1 + 0x10),uVar5,uVar3);
+    FUN_1044e366((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     if (uVar3 < 5) {
       uVar5 = *(uint16_t *)((int)param_2 + uVar3 * 2 + 0x22);
     }
     else {
       uVar5 = 0;
     }
-    (*(code *)0x1044e3c4/*ROM*/)(*(uint32_t *)(param_1 + 0x10),uVar5,uVar3);
+    FUN_1044e3c4((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     iVar2 = iStack_14 + -1;
     bVar1 = 0 < iStack_14;
     uVar6 = uVar6 + 1;

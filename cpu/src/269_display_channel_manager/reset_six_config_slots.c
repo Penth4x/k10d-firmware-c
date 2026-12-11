@@ -17,11 +17,11 @@
 void reset_six_config_slots(cls_105d5428 *param_1)
 
 {
-  (*(code *)0x10450cfe/*ROM*/)(param_1->field_0x8 + 0x13,0);
-  (*(code *)0x10450d4a/*ROM*/)(param_1->field_0x8 + 0x13,0);
-  (*(code *)0x10450d96/*ROM*/)(param_1->field_0x8 + 0x13,0);
-  (*(code *)0x10450de2/*ROM*/)(param_1->field_0x8 + 0x13,1);
-  (*(code *)0x10450e2e/*ROM*/)(param_1->field_0x8 + 0x13,0,0);
-  (*(code *)0x10450e88/*ROM*/)(param_1->field_0x8 + 0x13,0x80,0x80);
+  FUN_10450cfe((uint32_t)(param_1->field_0x8 + 0x13), (int)(0));
+  FUN_10450d4a((uint32_t)(param_1->field_0x8 + 0x13), (int)(0));
+  FUN_10450d96((uint32_t)(param_1->field_0x8 + 0x13), (int)(0));
+  FUN_10450de2((uint32_t)(param_1->field_0x8 + 0x13), (int)(1));
+  FUN_10450e2e((uint32_t)(param_1->field_0x8 + 0x13), (ushort)(0), (ushort)(0));
+  FUN_10450e88((uint32_t)(param_1->field_0x8 + 0x13), (short)(0x80), (ushort)(0x80));
   return;
 }

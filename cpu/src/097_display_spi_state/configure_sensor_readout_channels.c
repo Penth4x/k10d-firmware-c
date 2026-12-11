@@ -40,71 +40,71 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
   else {
     iVar7 = param_3[1];
   }
-  iVar8 = (*(code *)0x1041b790/*ROM*/)(param_1,iVar8 * iVar9 * 4 + iVar7);
+  iVar8 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 * iVar9 * 4 + iVar7));
   if (param_2 == 0) {
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)(param_1 + 0xec),0x8000);
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)(param_1 + 0xf0),0x8000);
-    (*(code *)0x10454692/*ROM*/)(*(uint32_t *)(param_1 + 0xec),0);
-    (*(code *)0x10454692/*ROM*/)(*(uint32_t *)(param_1 + 0xf0),0x400);
+    FUN_10454796((int *)(*(uint32_t *)(param_1 + 0xec)), (ushort)(0x8000));
+    FUN_10454796((int *)(*(uint32_t *)(param_1 + 0xf0)), (ushort)(0x8000));
+    FUN_10454692((int *)(*(uint32_t *)(param_1 + 0xec)), (ushort)(0));
+    FUN_10454692((int *)(*(uint32_t *)(param_1 + 0xf0)), (ushort)(0x400));
     iVar8 = **(int **)(param_1 + 0x30);
     iVar8 = (((vtbl_entry*)(iVar8))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[19].adj);
-    uVar1 = (*(code *)0x1041b790/*ROM*/)(param_1,iVar8 + iVar7);
-    iVar8 = **(int **)(param_1 + 0x30);
-    iVar8 = (((vtbl_entry*)(iVar8))[19].fn)
-                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[19].adj);
-    iVar9 = **(int **)(param_1 + 0x30);
-    iVar9 = (((vtbl_entry*)(iVar9))[26].fn)
-                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[26].adj);
-    uVar2 = (*(code *)0x1041b790/*ROM*/)(param_1,iVar8 * (iVar9 * 4 + -3) + iVar7);
+    uVar1 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 + iVar7));
     iVar8 = **(int **)(param_1 + 0x30);
     iVar8 = (((vtbl_entry*)(iVar8))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[19].adj);
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[26].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[26].adj);
-    uVar3 = (*(code *)0x1041b790/*ROM*/)(param_1,iVar8 * (iVar9 * 4 + -4) + iVar7);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xd4),iVar7);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xdc),uVar1);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xd8),uVar2);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xe0),uVar3);
+    uVar2 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 * (iVar9 * 4 + -3) + iVar7));
+    iVar8 = **(int **)(param_1 + 0x30);
+    iVar8 = (((vtbl_entry*)(iVar8))[19].fn)
+                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[19].adj);
+    iVar9 = **(int **)(param_1 + 0x30);
+    iVar9 = (((vtbl_entry*)(iVar9))[26].fn)
+                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[26].adj);
+    uVar3 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 * (iVar9 * 4 + -4) + iVar7));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xd4)), (uint)(iVar7));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xdc)), (uint)(uVar1));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xd8)), (uint)(uVar2));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xe0)), (uint)(uVar3));
     uVar2 = *(uint32_t *)(param_1 + 0xd4);
     iVar8 = **(int **)(param_1 + 0x30);
     uVar1 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar2,uVar1);
+    FUN_10456a70((int *)(uVar2), (ushort)(uVar1));
     uVar2 = *(uint32_t *)(param_1 + 0xdc);
     iVar8 = **(int **)(param_1 + 0x30);
     uVar1 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar2,uVar1);
+    FUN_10456a70((int *)(uVar2), (ushort)(uVar1));
     uVar2 = *(uint32_t *)(param_1 + 0xd8);
     iVar8 = **(int **)(param_1 + 0x30);
     uVar1 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar2,uVar1);
+    FUN_10456a70((int *)(uVar2), (ushort)(uVar1));
     uVar2 = *(uint32_t *)(param_1 + 0xe0);
     iVar8 = **(int **)(param_1 + 0x30);
     uVar1 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar2,uVar1);
+    FUN_10456a70((int *)(uVar2), (ushort)(uVar1));
     iVar8 = *(int *)(*(int *)(param_1 + 0x2c) + 4);
     iVar8 = (((vtbl_entry*)(iVar8))[38].fn)(*(int *)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar8))[38].adj);
     uVar1 = *(uint32_t *)(param_1 + 0xd4);
     piVar4 = *(int **)(param_1 + 0x30);
     if (iVar8 == 0) {
       sVar5 = (((vtbl_entry*)(*piVar4))[14].fn)((int)piVar4 + (int)((vtbl_entry*)(*piVar4))[14].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar1,sVar5 + 2);
+      FUN_10456a52((int *)(uVar1), (ushort)(sVar5 + 2));
       uVar1 = *(uint32_t *)(param_1 + 0xdc);
       iVar8 = **(int **)(param_1 + 0x30);
       sVar5 = (((vtbl_entry*)(iVar8))[14].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[14].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar1,sVar5 + 2);
+      FUN_10456a52((int *)(uVar1), (ushort)(sVar5 + 2));
       uVar2 = *(uint32_t *)(param_1 + 0xd8);
       iVar8 = **(int **)(param_1 + 0x30);
       uVar1 = (((vtbl_entry*)(iVar8))[14].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[14].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar2,uVar1);
+      FUN_10456a52((int *)(uVar2), (ushort)(uVar1));
       uVar1 = *(uint32_t *)(param_1 + 0xe0);
       iVar8 = **(int **)(param_1 + 0x30);
       uVar6 = (((vtbl_entry*)(iVar8))[14].fn)
@@ -112,17 +112,17 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
     }
     else {
       uVar2 = (((vtbl_entry*)(*piVar4))[14].fn)((int)piVar4 + (int)((vtbl_entry*)(*piVar4))[14].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar1,uVar2);
+      FUN_10456a52((int *)(uVar1), (ushort)(uVar2));
       uVar2 = *(uint32_t *)(param_1 + 0xdc);
       iVar8 = **(int **)(param_1 + 0x30);
       uVar1 = (((vtbl_entry*)(iVar8))[14].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[14].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar2,uVar1);
+      FUN_10456a52((int *)(uVar2), (ushort)(uVar1));
       uVar1 = *(uint32_t *)(param_1 + 0xd8);
       iVar8 = **(int **)(param_1 + 0x30);
       sVar5 = (((vtbl_entry*)(iVar8))[14].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[14].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar1,sVar5 + 2);
+      FUN_10456a52((int *)(uVar1), (ushort)(sVar5 + 2));
       uVar1 = *(uint32_t *)(param_1 + 0xe0);
       iVar8 = **(int **)(param_1 + 0x30);
       iVar8 = (((vtbl_entry*)(iVar8))[14].fn)
@@ -134,52 +134,52 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
     if (param_2 != 1) {
       return;
     }
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)(param_1 + 0xec),0xc000);
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)(param_1 + 0xf0),0xc000);
-    (*(code *)0x10454692/*ROM*/)(*(uint32_t *)(param_1 + 0xec),0x200);
-    (*(code *)0x10454692/*ROM*/)(*(uint32_t *)(param_1 + 0xf0),0x600);
+    FUN_10454796((int *)(*(uint32_t *)(param_1 + 0xec)), (ushort)(0xc000));
+    FUN_10454796((int *)(*(uint32_t *)(param_1 + 0xf0)), (ushort)(0xc000));
+    FUN_10454692((int *)(*(uint32_t *)(param_1 + 0xec)), (ushort)(0x200));
+    FUN_10454692((int *)(*(uint32_t *)(param_1 + 0xf0)), (ushort)(0x600));
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[19].adj);
-    uVar1 = (*(code *)0x1041b790/*ROM*/)(param_1,iVar9 + iVar8);
-    iVar9 = **(int **)(param_1 + 0x30);
-    iVar9 = (((vtbl_entry*)(iVar9))[19].fn)
-                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[19].adj);
-    iVar7 = **(int **)(param_1 + 0x30);
-    iVar7 = (((vtbl_entry*)(iVar7))[26].fn)
-                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar7))[26].adj);
-    uVar2 = (*(code *)0x1041b790/*ROM*/)(param_1,iVar9 * (iVar7 * 4 + -3) + iVar8);
+    uVar1 = FUN_1041b790((uint32_t)(param_1), (int)(iVar9 + iVar8));
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[19].adj);
     iVar7 = **(int **)(param_1 + 0x30);
     iVar7 = (((vtbl_entry*)(iVar7))[26].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar7))[26].adj);
-    uVar3 = (*(code *)0x1041b790/*ROM*/)(param_1,iVar9 * (iVar7 * 4 + -4) + iVar8);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xd4),iVar8);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xdc),uVar1);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xd8),uVar2);
-    (*(code *)0x10456a8e/*ROM*/)(*(uint32_t *)(param_1 + 0xe0),uVar3);
+    uVar2 = FUN_1041b790((uint32_t)(param_1), (int)(iVar9 * (iVar7 * 4 + -3) + iVar8));
+    iVar9 = **(int **)(param_1 + 0x30);
+    iVar9 = (((vtbl_entry*)(iVar9))[19].fn)
+                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[19].adj);
+    iVar7 = **(int **)(param_1 + 0x30);
+    iVar7 = (((vtbl_entry*)(iVar7))[26].fn)
+                      ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar7))[26].adj);
+    uVar3 = FUN_1041b790((uint32_t)(param_1), (int)(iVar9 * (iVar7 * 4 + -4) + iVar8));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xd4)), (uint)(iVar8));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xdc)), (uint)(uVar1));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xd8)), (uint)(uVar2));
+    FUN_10456a8e((int *)(*(uint32_t *)(param_1 + 0xe0)), (uint)(uVar3));
     uVar2 = *(uint32_t *)(param_1 + 0xd4);
     iVar8 = **(int **)(param_1 + 0x30);
     uVar1 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar2,uVar1);
+    FUN_10456a70((int *)(uVar2), (ushort)(uVar1));
     uVar2 = *(uint32_t *)(param_1 + 0xdc);
     iVar8 = **(int **)(param_1 + 0x30);
     uVar1 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar2,uVar1);
+    FUN_10456a70((int *)(uVar2), (ushort)(uVar1));
     uVar1 = *(uint32_t *)(param_1 + 0xd8);
     iVar8 = **(int **)(param_1 + 0x30);
     sVar5 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar1,sVar5 + 2);
+    FUN_10456a70((int *)(uVar1), (ushort)(sVar5 + 2));
     uVar1 = *(uint32_t *)(param_1 + 0xe0);
     iVar8 = **(int **)(param_1 + 0x30);
     sVar5 = (((vtbl_entry*)(iVar8))[12].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[12].adj);
-    (*(code *)0x10456a70/*ROM*/)(uVar1,sVar5 + 2);
+    FUN_10456a70((int *)(uVar1), (ushort)(sVar5 + 2));
     iVar8 = *(int *)(*(int *)(param_1 + 0x2c) + 4);
     iVar8 = (((vtbl_entry*)(iVar8))[38].fn)(*(int *)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar8))[38].adj);
     if (iVar8 == 0) {
@@ -187,17 +187,17 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
       iVar8 = **(int **)(param_1 + 0x30);
       sVar5 = (((vtbl_entry*)(iVar8))[15].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[15].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar1,sVar5 + 2);
+      FUN_10456a52((int *)(uVar1), (ushort)(sVar5 + 2));
       uVar1 = *(uint32_t *)(param_1 + 0xdc);
       iVar8 = **(int **)(param_1 + 0x30);
       sVar5 = (((vtbl_entry*)(iVar8))[15].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[15].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar1,sVar5 + 2);
+      FUN_10456a52((int *)(uVar1), (ushort)(sVar5 + 2));
       uVar2 = *(uint32_t *)(param_1 + 0xd8);
       iVar8 = **(int **)(param_1 + 0x30);
       uVar1 = (((vtbl_entry*)(iVar8))[15].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[15].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar2,uVar1);
+      FUN_10456a52((int *)(uVar2), (ushort)(uVar1));
       uVar1 = *(uint32_t *)(param_1 + 0xe0);
       iVar8 = **(int **)(param_1 + 0x30);
       uVar6 = (((vtbl_entry*)(iVar8))[15].fn)
@@ -208,17 +208,17 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
       iVar8 = **(int **)(param_1 + 0x30);
       uVar1 = (((vtbl_entry*)(iVar8))[15].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[15].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar2,uVar1);
+      FUN_10456a52((int *)(uVar2), (ushort)(uVar1));
       uVar2 = *(uint32_t *)(param_1 + 0xdc);
       iVar8 = **(int **)(param_1 + 0x30);
       uVar1 = (((vtbl_entry*)(iVar8))[15].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[15].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar2,uVar1);
+      FUN_10456a52((int *)(uVar2), (ushort)(uVar1));
       uVar1 = *(uint32_t *)(param_1 + 0xd8);
       iVar8 = **(int **)(param_1 + 0x30);
       sVar5 = (((vtbl_entry*)(iVar8))[15].fn)
                         ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[15].adj);
-      (*(code *)0x10456a52/*ROM*/)(uVar1,sVar5 + 2);
+      FUN_10456a52((int *)(uVar1), (ushort)(sVar5 + 2));
       uVar1 = *(uint32_t *)(param_1 + 0xe0);
       iVar8 = **(int **)(param_1 + 0x30);
       iVar8 = (((vtbl_entry*)(iVar8))[15].fn)
@@ -226,16 +226,16 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
       uVar6 = iVar8 + 2U & 0xffff;
     }
   }
-  (*(code *)0x10456a52/*ROM*/)(uVar1,uVar6);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)(param_1 + 0xd4),*param_4);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)(param_1 + 0xd8),*param_4);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)(param_1 + 0xdc),*param_4);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)(param_1 + 0xe0),*param_4);
-  (*(code *)0x10456c10/*ROM*/)(*(uint32_t *)(param_1 + 0xd4),param_3[2]);
-  (*(code *)0x10456c30/*ROM*/)(*(uint32_t *)(param_1 + 0xd4),param_3[3]);
-  (*(code *)0x10456c10/*ROM*/)(*(uint32_t *)(param_1 + 0xd8),param_3[2]);
-  (*(code *)0x10456c30/*ROM*/)(*(uint32_t *)(param_1 + 0xd8),param_3[3]);
-  (*(code *)0x10456c10/*ROM*/)(*(uint32_t *)(param_1 + 0xdc),param_3[2]);
-  (*(code *)0x10456c30/*ROM*/)(*(uint32_t *)(param_1 + 0xdc),param_3[3]);
+  FUN_10456a52((int *)(uVar1), (ushort)(uVar6));
+  FUN_1045695c((int *)(*(uint32_t *)(param_1 + 0xd4)), (int)(*param_4));
+  FUN_1045695c((int *)(*(uint32_t *)(param_1 + 0xd8)), (int)(*param_4));
+  FUN_1045695c((int *)(*(uint32_t *)(param_1 + 0xdc)), (int)(*param_4));
+  FUN_1045695c((int *)(*(uint32_t *)(param_1 + 0xe0)), (int)(*param_4));
+  FUN_10456c10((int *)(*(uint32_t *)(param_1 + 0xd4)), (uint)(param_3[2]));
+  FUN_10456c30((int *)(*(uint32_t *)(param_1 + 0xd4)), (uint)(param_3[3]));
+  FUN_10456c10((int *)(*(uint32_t *)(param_1 + 0xd8)), (uint)(param_3[2]));
+  FUN_10456c30((int *)(*(uint32_t *)(param_1 + 0xd8)), (uint)(param_3[3]));
+  FUN_10456c10((int *)(*(uint32_t *)(param_1 + 0xdc)), (uint)(param_3[2]));
+  FUN_10456c30((int *)(*(uint32_t *)(param_1 + 0xdc)), (uint)(param_3[3]));
   return;
 }

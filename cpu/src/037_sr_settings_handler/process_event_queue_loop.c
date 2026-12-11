@@ -16,11 +16,13 @@ void process_event_queue_loop(cls_1055a304 *param_1)
   int iVar2;
   int iVar3;
   uintptr_t sp;
-  int aiStack_28 [4];
-  uint8_t auStack_18 [12];
-  uint uStack_c;
-  
-  uStack_c = 0;
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int aiStack_28[4];
+    uint8_t auStack_18[12];
+    uint uStack_c;
+  } frame_;
+  frame_.uStack_c = 0;
   empty_stub_function_103b76f0();
   param_1->field_0x5d = 0;
   if (param_1->field_0x5e == '\0') {
@@ -31,13 +33,13 @@ void process_event_queue_loop(cls_1055a304 *param_1)
       param_1->field_0x5f = 0;
     }
     init_object_with_lazy_alloc_10390b82((int)(param_1),(uint32_t)(param_1->field_0x8));
-    aiStack_28[0] = -0x1c;
-    piVar1 = aiStack_28 + 1;
+    frame_.aiStack_28[0] = -0x1c;
+    piVar1 = frame_.aiStack_28 + 1;
     while( true ) {
-      eventflag_wai_flg(&param_1->field_0x4c,0xb,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(&param_1->field_0x4c,uStack_c);
-      if ((uStack_c & 2) != 0) break;
-      if ((uStack_c & 8) != 0) {
+      eventflag_wai_flg(&param_1->field_0x4c,0xb,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg(&param_1->field_0x4c,frame_.uStack_c);
+      if ((frame_.uStack_c & 2) != 0) break;
+      if ((frame_.uStack_c & 8) != 0) {
         uRam80019854 = 6;
         uRam80019858 = 0;
         uRam8001985c = 0;
@@ -49,18 +51,18 @@ void process_event_queue_loop(cls_1055a304 *param_1)
         } while (iVar2 != 0);
         replace_buffer_node((int)param_1,piVar1);
       }
-      if ((uStack_c & 1) != 0) {
+      if ((frame_.uStack_c & 1) != 0) {
         swap_three_words_with_callbacks_10390e74(piVar1,(int)&param_1->field_0x68);
-        /* copy the three words at piVar1 into auStack_18. Ghidra wrote the source as
-           &uStack_c + iVar2 + aiStack_28[0] + 4 with aiStack_28[0] == -0x1c, i.e. piVar1 + iVar2 in stock's
+        /* copy the three words at piVar1 into frame_.auStack_18. Ghidra wrote the source as
+           &frame_.uStack_c + iVar2 + frame_.aiStack_28[0] + 4 with frame_.aiStack_28[0] == -0x1c, i.e. piVar1 + iVar2 in stock's
            frame -- an offset from one local into another that fcc's frame does not reproduce */
         iVar3 = 0xc;
         do {
           iVar2 = iVar3 + -4;
-          ((uint32_t *)auStack_18)[iVar2 / 4] = (uint32_t)piVar1[iVar2 / 4];
+          ((uint32_t *)frame_.auStack_18)[iVar2 / 4] = (uint32_t)piVar1[iVar2 / 4];
           iVar3 = iVar2;
         } while (iVar2 != 0);
-        replace_buffer_node((int)param_1,auStack_18);
+        replace_buffer_node((int)param_1,frame_.auStack_18);
       }
     }
     update_settings_on_mode_change((int)(param_1),(uint32_t)(0));

@@ -27,13 +27,16 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   ushort uVar4;
   uint8_t *puVar5;
   uintptr_t sp;
-  char acStack_16 [13];
-  uint8_t uStack_9;
-  
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
+  /* stock frame offsets 0x16..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t pad_0_[2];
+    char acStack_16[13];
+    uint8_t uStack_9;
+  } frame_;
+  heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
   fill_byte_array(&param_1->field_0x18,0x20,0x14);
-  iVar1 = (uintptr_t)(return_pentax_corp_string_ptr((uint32_t)(&uStack_9)));
-  pcVar2 = (char *)return_pentax_corp_string_ptr((uint32_t)(&uStack_9));
+  iVar1 = (uintptr_t)(return_pentax_corp_string_ptr((uint32_t)(&frame_.uStack_9)));
+  pcVar2 = (char *)return_pentax_corp_string_ptr((uint32_t)(&frame_.uStack_9));
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
@@ -41,37 +44,37 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   }
   param_1->field_0x2b = 0;
   fill_byte_array(&param_1->field_0x2c,0x20,0x14);
-  iVar1 = (uintptr_t)(return_pentax_k10d_string_104592f4((uint32_t)(&uStack_9)));
-  pcVar2 = (char *)return_pentax_k10d_string_104592f4((uint32_t)(&uStack_9));
+  iVar1 = (uintptr_t)(return_pentax_k10d_string_104592f4((uint32_t)(&frame_.uStack_9)));
+  pcVar2 = (char *)return_pentax_k10d_string_104592f4((uint32_t)(&frame_.uStack_9));
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
     ((uint8_t *)&param_1->field_0x2c)[iVar3] = *(uint8_t *)(iVar3 + iVar1);
   }
   param_1->field_0x3f = 0;
-  builtin_strncpy(acStack_16 + 1,"Ver  .  ",9);
+  builtin_strncpy(frame_.acStack_16 + 1,"Ver  .  ",9);
   uVar4 = return_global_word_104592ce();
-  acStack_16[7] = (char)((uVar4 & 0xff) / 10);
-  acStack_16[5] = (char)(uVar4 >> 8) + '0';
-  acStack_16[8] = (char)uVar4 + acStack_16[7] * -10 + '0';
-  acStack_16[7] = acStack_16[7] + '0';
+  frame_.acStack_16[7] = (char)((uVar4 & 0xff) / 10);
+  frame_.acStack_16[5] = (char)(uVar4 >> 8) + '0';
+  frame_.acStack_16[8] = (char)uVar4 + frame_.acStack_16[7] * -10 + '0';
+  frame_.acStack_16[7] = frame_.acStack_16[7] + '0';
   puVar5 = &param_1->field_0x40;
   fill_byte_array(puVar5,0x20,0x18);
-  iVar1 = return_ptr_1000008a(&uStack_9);
-  pcVar2 = (char *)return_ptr_1000008a(&uStack_9);
+  iVar1 = return_ptr_1000008a(&frame_.uStack_9);
+  pcVar2 = (char *)return_ptr_1000008a(&frame_.uStack_9);
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
     puVar5[iVar3] = *(uint8_t *)(iVar3 + iVar1);
   }
-  pcVar2 = (char *)return_ptr_1000008a(&uStack_9);
+  pcVar2 = (char *)return_ptr_1000008a(&frame_.uStack_9);
   iVar1 = count_string_bytes(pcVar2);
-  iVar3 = count_string_bytes(acStack_16 + 1);
+  iVar3 = count_string_bytes(frame_.acStack_16 + 1);
   while (iVar3 != 0) {
-    puVar5[iVar3 + -1 + iVar1 + 1] = acStack_16[iVar3];
+    puVar5[iVar3 + -1 + iVar1 + 1] = frame_.acStack_16[iVar3];
     iVar3 = iVar3 + -1;
   }
   param_1->field_0x57 = 0;
-  heap_free_if_flagged(&uStack_9,2);
+  heap_free_if_flagged(&frame_.uStack_9,2);
   return 1;
 }

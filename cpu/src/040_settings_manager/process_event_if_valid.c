@@ -22,15 +22,18 @@ void process_event_if_valid(void *param_1)
 {
   int iVar1;
   uintptr_t sp;
-  uint32_t auStack_14[2];
-  byte bStack_9;
-  
-  bStack_9 = 0;
-  auStack_14[0] = 0;
-  auStack_14[1] = 0;
-  iVar1 = forward_three_args_via_helper(param_1,&bStack_9,&auStack_14[0],&auStack_14[1]);
+  /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_14[2];
+    uint8_t pad_0_[3];
+    byte bStack_9;
+  } frame_;
+  frame_.bStack_9 = 0;
+  frame_.auStack_14[0] = 0;
+  frame_.auStack_14[1] = 0;
+  iVar1 = forward_three_args_via_helper(param_1,&frame_.bStack_9,&frame_.auStack_14[0],&frame_.auStack_14[1]);
   if (iVar1 != 0) {
-    set_three_fields_at_offset_c(param_1,(uint)bStack_9,(short)auStack_14[0],(short)auStack_14[1]);
+    set_three_fields_at_offset_c(param_1,(uint)frame_.bStack_9,(short)frame_.auStack_14[0],(short)frame_.auStack_14[1]);
     call_three_init_helpers_10392d02(param_1);
     request_ui_sync_code_4(*(void **)((int)param_1 + 8));
     init_object_flag_and_subobj((uint32_t)get_or_create_sram_object_1040a240());

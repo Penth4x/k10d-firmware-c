@@ -46,10 +46,10 @@ void init_capture_state_block(void *param_1,int param_2,void *param_3)
     set_irq_enable_bit(*(int *)((int)param_1 + 0x24),-0x7ffffff8,0x405);
     set_irq_enable_bit(*(int *)((int)param_1 + 0x24),-0x7ffffff7,0x405);
   }
-  (*(code *)0x104547c2/*ROM*/)(*(uint32_t *)((int)param_1 + 0xec),*(uint8_t *)(param_2 + 0x5e));
-  (*(code *)0x104547c2/*ROM*/)(*(uint32_t *)((int)param_1 + 0xf0),*(uint8_t *)(param_2 + 0x5e));
-  (*(code *)0x104548be/*ROM*/)(*(uint32_t *)((int)param_1 + 0xec),*(uint8_t *)((int)param_3 + 3));
-  (*(code *)0x104548be/*ROM*/)(*(uint32_t *)((int)param_1 + 0xf0),*(uint8_t *)((int)param_3 + 3));
+  FUN_104547c2((int *)(*(uint32_t *)((int)param_1 + 0xec)), (int)(*(uint8_t *)(param_2 + 0x5e)));
+  FUN_104547c2((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (int)(*(uint8_t *)(param_2 + 0x5e)));
+  FUN_104548be((int *)(*(uint32_t *)((int)param_1 + 0xec)), (int)(*(uint8_t *)((int)param_3 + 3)));
+  FUN_104548be((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (int)(*(uint8_t *)((int)param_3 + 3)));
   uVar1 = 0x29;
   if (*(char *)(param_2 + 0x5e) == '\0') {
     uVar1 = 0x21;

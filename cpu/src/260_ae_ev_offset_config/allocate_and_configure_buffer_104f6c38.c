@@ -28,29 +28,32 @@ void allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
   int iVar6;
   uintptr_t sp;
   uint8_t *puVar7;
-  uint8_t auStack_4c [32];
-  uint16_t auStack_1a[9];
-  
-  puVar7 = auStack_4c;
+  /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_4c[32];
+    uint8_t pad_0_[18];
+    uint16_t auStack_1a[9];
+  } frame_;
+  puVar7 = frame_.auStack_4c;
   call_helper_with_128_128(param_1,param_2);
   uVar1 = *(ushort *)(param_2 + 4);
   uVar2 = *(ushort *)((int)param_2 + 0x12);
   pvVar4 = (void *)get_system_heap();
   pvVar4 = (void *)mempool_get_block(pvVar4,(void *)((uint)uVar1 * (uint)uVar2),0);
   if (pvVar4 != 0) {
-    auStack_1a[0] = 0xff00;
-    auStack_1a[1] = 0;
-    auStack_1a[2] = 0x100;
-    auStack_1a[3] = 0xff00;
-    auStack_1a[4] = 0;
-    auStack_1a[5] = 0x100;
-    auStack_1a[6] = 0xff00;
-    auStack_1a[7] = 0;
-    auStack_1a[8] = 0x100;
+    frame_.auStack_1a[0] = 0xff00;
+    frame_.auStack_1a[1] = 0;
+    frame_.auStack_1a[2] = 0x100;
+    frame_.auStack_1a[3] = 0xff00;
+    frame_.auStack_1a[4] = 0;
+    frame_.auStack_1a[5] = 0x100;
+    frame_.auStack_1a[6] = 0xff00;
+    frame_.auStack_1a[7] = 0;
+    frame_.auStack_1a[8] = 0x100;
     iVar6 = param_2[1];
     uVar3 = *(uint16_t *)(param_2 + 4);
     *(uint16_t *)(puVar7 + 2) = *(uint16_t *)((int)param_2 + 0x12);
-    *(uint16_t **)(puVar7 + 4) = &auStack_1a[0];
+    *(uint16_t **)(puVar7 + 4) = &frame_.auStack_1a[0];
     *(uint16_t *)(puVar7 + 10) = 0;
     *(uint16_t *)(puVar7 + 0xe) = 0;
     *(uint16_t *)(puVar7 + 0x12) = 0;

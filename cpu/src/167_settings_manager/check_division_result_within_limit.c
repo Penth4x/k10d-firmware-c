@@ -21,15 +21,17 @@ uint32_t check_division_result_within_limit(int param_1)
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  uint auStack_14 [2];
-  uint uStack_c;
-  
-  alloc_zeroed_struct_104815e0(auStack_14);
-  iVar1 = query_state_with_lock(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 4),auStack_14);
+  /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint auStack_14[2];
+    uint uStack_c;
+  } frame_;
+  alloc_zeroed_struct_104815e0(frame_.auStack_14);
+  iVar1 = query_state_with_lock(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 4),frame_.auStack_14);
   uVar2 = 0;
-  if ((iVar1 != 0) && (uVar2 = 1, uStack_c <= 150000 / auStack_14[0] + 1)) {
+  if ((iVar1 != 0) && (uVar2 = 1, frame_.uStack_c <= 150000 / frame_.auStack_14[0] + 1)) {
     uVar2 = 0;
   }
-  free_heap_if_flagged_10481604(auStack_14,2);
+  free_heap_if_flagged_10481604(frame_.auStack_14,2);
   return uVar2;
 }

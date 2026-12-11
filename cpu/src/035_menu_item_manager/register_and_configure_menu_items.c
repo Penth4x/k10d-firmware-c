@@ -30,21 +30,24 @@ void register_and_configure_menu_items(int param_1)
   int iVar10;
   uintptr_t sp;
   uint8_t *puVar11;
-  uint8_t auStack_60 [8];
-  uint32_t auStack_28 [2];
-  uint32_t auStack_20 [6];
-  
-  puVar11 = auStack_60;
+  /* stock frame offsets 0x60..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_60[8];
+    uint8_t pad_0_[48];
+    uint32_t auStack_28[2];
+    uint32_t auStack_20[6];
+  } frame_;
+  puVar11 = frame_.auStack_60;
   iVar6 = menu_item_register(param_1,0x30d0092);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,1);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[3].fn)
-            (auStack_28,((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[3].adj + iVar6);
+            (frame_.auStack_28,((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[3].adj + iVar6);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[5].fn)
-            (auStack_20,iVar6 + ((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[5].adj);
-  uVar7 = read_first_word_1045bd4c(auStack_28);
-  uVar8 = get_second_word_of_struct(auStack_28);
-  uVar9 = return_first_word_1045c514(auStack_20);
-  iVar6 = read_struct_field_at_offset_4(auStack_20);
+            (frame_.auStack_20,iVar6 + ((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[5].adj);
+  uVar7 = read_first_word_1045bd4c(frame_.auStack_28);
+  uVar8 = get_second_word_of_struct(frame_.auStack_28);
+  uVar9 = return_first_word_1045c514(frame_.auStack_20);
+  iVar6 = read_struct_field_at_offset_4(frame_.auStack_20);
   compute_window_split_offsets((uint32_t *)(param_1),iVar6,*(uint16_t *)(param_1 + 0x84),*(uint16_t *)(param_1 + 0x86));
   uVar2 = *(uint *)(param_1 + 0x28);
   uVar3 = *(uint *)(param_1 + 0x2c);
@@ -79,7 +82,7 @@ void register_and_configure_menu_items(int param_1)
     (*pcVar5)(sVar1 + iVar10,0,uVar7,uVar8 + (uVar3 & 0xffff) & 0xffff);
     (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,1);
   }
-  free_heap_if_flagged_1045c402(auStack_20,2);
-  free_heap_block_if_flagged_1045bc54(auStack_28,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_20,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_28,2);
   return;
 }

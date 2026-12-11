@@ -26,9 +26,12 @@ cls_10562850 * init_object_with_vtable_and_data(cls_10562850 *param_1)
   cls_10562850 *pcVar2;
   int iVar3;
   uintptr_t sp;
-  uint32_t auStack_14[2];
-  byte bStack_9;
-  
+  /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_14[2];
+    uint8_t pad_0_[3];
+    byte bStack_9;
+  } frame_;
   param_1->field_0x80 = 0;
   init_two_sram_objects();
   iVar1 = 8;
@@ -44,12 +47,12 @@ cls_10562850 * init_object_with_vtable_and_data(cls_10562850 *param_1)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj);
   }
   else {
-    bStack_9 = 0;
-    auStack_14[0] = 0;
-    auStack_14[1] = 0;
-    iVar1 = forward_three_params_to_helper_10394a38(param_1,&bStack_9,&auStack_14[0],&auStack_14[1]);
+    frame_.bStack_9 = 0;
+    frame_.auStack_14[0] = 0;
+    frame_.auStack_14[1] = 0;
+    iVar1 = forward_three_params_to_helper_10394a38(param_1,&frame_.bStack_9,&frame_.auStack_14[0],&frame_.auStack_14[1]);
     if (iVar1 != 0) {
-      set_three_fields_at_offset_c(param_1,(uint)bStack_9,(short)auStack_14[0],(short)auStack_14[1]);
+      set_three_fields_at_offset_c(param_1,(uint)frame_.bStack_9,(short)frame_.auStack_14[0],(short)frame_.auStack_14[1]);
       call_three_init_helpers_10392d02(param_1);
       init_object_with_two_ids_10392cb2(param_1);
       request_ui_sync_code_4((char*)(param_1) ->field_0x8);

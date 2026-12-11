@@ -24,11 +24,14 @@ void apply_mode_setting_defaults_103e8d02(int param_1)
   uint32_t uVar4;
   uintptr_t sp;
   uint32_t *puVar5;
-  uint8_t auStack_4c [4];
-  int iStack_30;
-  
-  puVar5 = (uint32_t *)auStack_4c;
-  iStack_30 = 4;
+  /* stock frame offsets 0x4c..0x2c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_4c[4];
+    uint8_t pad_0_[24];
+    int iStack_30;
+  } frame_;
+  puVar5 = (uint32_t *)frame_.auStack_4c;
+  frame_.iStack_30 = 4;
   iVar2 = 0;
   do {
     if (*(int *)(iVar2 + 0x10597460/*ROM*/) != *(int *)(param_1 + 0x24)) {
@@ -74,8 +77,8 @@ void apply_mode_setting_defaults_103e8d02(int param_1)
       setting_set(iVar3,uVar4,uVar1);
     }
     iVar2 = iVar2 + 0x30;
-    iStack_30 = iStack_30 + -1;
-  } while (-1 < iStack_30);
+    frame_.iStack_30 = frame_.iStack_30 + -1;
+  } while (-1 < frame_.iStack_30);
   iVar2 = *(int *)(param_1 + 0x24);
   if (((iVar2 != 4) && (iVar2 != 5)) && (iVar2 != 6)) {
     iVar2 = *(int *)(param_1 + 8);

@@ -26,13 +26,16 @@ bool dispatch_event_to_subscribers(int param_1,int *param_2,int param_3)
   int *piVar3;
   int iVar4;
   uintptr_t sp;
-  uint32_t uStack_10;
-  uint16_t uStack_a;
-  
+  /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t uStack_10;
+    uint8_t pad_0_[2];
+    uint16_t uStack_a;
+  } frame_;
   iVar1 = *(int *)(param_1 + 8) - *(int *)(param_1 + 4);
-  uStack_a = (uint16_t)((int)(((uint)(iVar1 >> 1) >> 0x1e) + iVar1) >> 2);
+  frame_.uStack_a = (uint16_t)((int)(((uint)(iVar1 >> 1) >> 0x1e) + iVar1) >> 2);
   (((vtbl_entry*)(*param_2))[3].fn)
-            ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&uStack_a,1,
+            ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&frame_.uStack_a,1,
              *(uint32_t *)(param_1 + 0x28));
   iVar4 = *(int *)(param_1 + 0x28) + 2;
   iVar1 = compute_scaled_interval(param_1);
@@ -53,12 +56,12 @@ bool dispatch_event_to_subscribers(int param_1,int *param_2,int param_3)
     } while (piVar3 != *(int **)(param_1 + 8));
   }
   if (*(int *)(param_1 + 0x2c) == 0) {
-    uStack_10 = 0;
+    frame_.uStack_10 = 0;
   }
   else {
-    uStack_10 = *(uint32_t *)(*(int *)(param_1 + 0x2c) + 0x28);
+    frame_.uStack_10 = *(uint32_t *)(*(int *)(param_1 + 0x2c) + 0x28);
   }
-  (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&uStack_10,1,iVar1)
+  (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&frame_.uStack_10,1,iVar1)
   ;
   iVar1 = (((vtbl_entry*)(*param_2))[9].fn)((int)((vtbl_entry*)(*param_2))[9].adj + (int)param_2);
   return iVar1 == 0;

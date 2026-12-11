@@ -26,10 +26,13 @@ void poll_status_and_set_error_code_104cc298(int param_1)
   uintptr_t sp;
   uint8_t *puVar3;
   bool bVar4;
-  uint8_t auStack_2c [4];
-  uint uStack_c;
-  
-  puVar3 = auStack_2c;
+  /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2c[4];
+    uint8_t pad_0_[28];
+    uint uStack_c;
+  } frame_;
+  puVar3 = frame_.auStack_2c;
   bVar4 = false;
   if (*(char *)(param_1 + 0x9c) == '\0') {
     iVar2 = forward_call_with_fixed_args(*(uint32_t *)(param_1 + 0x48),(uint)*(ushort *)(param_1 + 0xa2),
@@ -50,12 +53,12 @@ LAB_104cc3b4:
     puVar3[3] = *(uint8_t *)(param_1 + 0xa5);
     iVar2 = call_helper_with_fixed_last_arg(*(uint32_t *)(param_1 + 0x48),0x18 + (uint32_t)param_1,(uint16_t)uVar1,*(uint8_t *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
     if (iVar2 != 0) {
-      uStack_c = 0;
+      frame_.uStack_c = 0;
       while( true ) {
-        eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg((uint32_t *)(param_1 + 0x34),uStack_c);
-        if ((uStack_c & 0xe000000) != 0) break;
-        if ((uStack_c & 0x1000000) != 0) {
+        eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
+        eventflag_clr_flg((uint32_t *)(param_1 + 0x34),frame_.uStack_c);
+        if ((frame_.uStack_c & 0xe000000) != 0) break;
+        if ((frame_.uStack_c & 0x1000000) != 0) {
           *(uint32_t *)(param_1 + 0x214) = 0xb;
           *(uint32_t *)(param_1 + 0x210) = 0xc0010;
           iVar2 = **(int **)(param_1 + 0x1c);
@@ -63,7 +66,7 @@ LAB_104cc3b4:
                     ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[2].adj,0xc0010,0xb);
         }
       }
-      bVar4 = (uStack_c & 0x8000000) != 0;
+      bVar4 = (frame_.uStack_c & 0x8000000) != 0;
       if (*(int *)(param_1 + 0x40) == 0) {
         call_single_helper_104bea4e(*(uint *)(param_1 + 0x48));
         iVar2 = 0;

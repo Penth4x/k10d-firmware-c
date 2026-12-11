@@ -25,10 +25,13 @@ void issue_three_region_draw_commands(cls_105b3e68 *param_1)
   int iVar14;
   uintptr_t sp;
   uint8_t *puVar15;
-  uint8_t auStack_34 [8];
-  int iStack_1c;
-  
-  puVar15 = auStack_34;
+  /* stock frame offsets 0x34..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[8];
+    uint8_t pad_0_[16];
+    int iStack_1c;
+  } frame_;
+  puVar15 = frame_.auStack_34;
   iVar11 = get_sensor_singleton();
   iVar14 = *(int *)(iVar11 + 4);
   iVar11 = (uint)(ushort)param_1->field_0x24 * 3;
@@ -39,14 +42,14 @@ void issue_three_region_draw_commands(cls_105b3e68 *param_1)
   iVar13 = param_1->field_0x8;
   if ((iVar13 == 0) && (param_1->field_0xc == 0)) {
     iVar13 = (uint)(ushort)param_1->field_0x14 * (uint)(ushort)param_1->field_0x16 + iVar11;
-    iStack_1c = ((int)(uint)(ushort)param_1->field_0x14 >> 1) *
+    frame_.iStack_1c = ((int)(uint)(ushort)param_1->field_0x14 >> 1) *
                 ((int)(uint)(ushort)param_1->field_0x16 >> 1);
-    iVar12 = iVar13 + iStack_1c;
-    iStack_1c = iStack_1c + iVar12;
+    iVar12 = iVar13 + frame_.iStack_1c;
+    frame_.iStack_1c = frame_.iStack_1c + iVar12;
   }
   else {
     iVar12 = param_1->field_0xc;
-    iStack_1c = param_1->field_0x10;
+    frame_.iStack_1c = param_1->field_0x10;
   }
   uVar10 = (uint)(ushort)param_1->field_0x2;
   uVar3 = param_1->field_0x14;
@@ -76,7 +79,7 @@ void issue_three_region_draw_commands(cls_105b3e68 *param_1)
     uVar3 = param_1->field_0x14;
     *(uint16_t *)(puVar15 + 2) = param_1->field_0x28;
     *(short *)(puVar15 + 6) = (short)((int)(uint)uVar3 >> 1);
-    init_object_with_two_ids_1048f478(iVar14,uVar10 * iVar8 + iStack_1c + iVar9,0xee,(short)((int)(uint)uVar2 >> 1),
+    init_object_with_two_ids_1048f478(iVar14,uVar10 * iVar8 + frame_.iStack_1c + iVar9,0xee,(short)((int)(uint)uVar2 >> 1),
                  *(uint16_t *)(puVar15 + 2),*(uint16_t *)(puVar15 + 6));
   }
   return;

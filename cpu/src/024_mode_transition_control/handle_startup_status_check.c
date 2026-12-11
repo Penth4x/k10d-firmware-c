@@ -14,19 +14,22 @@ uint32_t handle_startup_status_check(void *param_1)
   uint32_t bit;
   uintptr_t sp;
   uint8_t *puVar3;
-  uint8_t auStack_20 [4];
-  uint32_t uStack_c;
-  
-  puVar3 = auStack_20;
+  /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_20[4];
+    uint8_t pad_0_[16];
+    uint32_t uStack_c;
+  } frame_;
+  puVar3 = frame_.auStack_20;
   uVar2 = 0;
-  uStack_c = 0x18;
+  frame_.uStack_c = 0x18;
   dispatch_object_state_update_1036e02a(param_1,0);
-  iVar1 = check_status_and_set_error_code((void *)param_1,&uStack_c);
+  iVar1 = check_status_and_set_error_code((void *)param_1,&frame_.uStack_c);
   if (iVar1 == 0) {
     *(uint8_t *)((int)param_1 + 0x2b4) = 1;
     set_object_field_from_flag(param_1);
     puVar3[3] = 0;
-    register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,uStack_c,1,0,puVar3[3]);
+    register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,frame_.uStack_c,1,0,puVar3[3]);
     release_object_at_offset_0x14_1036dfd0(param_1);
   }
   else {

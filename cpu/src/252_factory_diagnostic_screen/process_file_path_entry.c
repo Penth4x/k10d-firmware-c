@@ -36,7 +36,7 @@ uint32_t process_file_path_entry(int param_1)
   cls_105ab468_new(&_cfg_68.cStack_28);
   fill_byte_array(&_cfg_68.cStack_68,0,0x40);
   uStack_6c = 0;
-  pvVar2 = (void *)(*(code *)0x1047796e/*ROM*/)(*(uint32_t *)(param_1 + 0x7c));
+  pvVar2 = (void *)FUN_1047796e((int)(*(uint32_t *)(param_1 + 0x7c)));
   copy_null_terminated_string(&_cfg_68.cStack_68,pvVar2);
   iVar3 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),&_cfg_68.cStack_68,&_cfg_68.cStack_28);
   if (iVar3 != 0) {

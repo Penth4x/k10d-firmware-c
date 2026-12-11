@@ -21,22 +21,24 @@ int dispatch_parsed_string_result(char *param_1,uint32_t *param_2,int *param_3)
 {
   int iVar1;
   uintptr_t sp;
-  char acStack_24 [12];
-  int iStack_18;
-  
-  iVar1 = parse_and_validate_short_token(param_1,acStack_24,param_3);
+  /* stock frame offsets 0x24..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    char acStack_24[12];
+    int iStack_18;
+  } frame_;
+  iVar1 = parse_and_validate_short_token(param_1,frame_.acStack_24,param_3);
   if (iVar1 == 0) {
     if (*(char *)*param_3 == '\0') {
       iVar1 = -0x16;
     }
-    else if (acStack_24[0] == '\0') {
-      iVar1 = allocate_lens_update_slot(&iStack_18);
+    else if (frame_.acStack_24[0] == '\0') {
+      iVar1 = allocate_lens_update_slot(&frame_.iStack_18);
       if (iVar1 == 0) {
-        *param_2 = *(uint32_t *)(iStack_18 + 8);
+        *param_2 = *(uint32_t *)(frame_.iStack_18 + 8);
       }
     }
     else {
-      iVar1 = lookup_table_entry_by_match(acStack_24,param_2);
+      iVar1 = lookup_table_entry_by_match(frame_.acStack_24,param_2);
     }
   }
   return iVar1;

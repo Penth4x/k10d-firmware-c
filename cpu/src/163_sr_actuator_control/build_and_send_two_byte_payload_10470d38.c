@@ -21,14 +21,17 @@ void build_and_send_two_byte_payload_10470d38(int param_1,uint32_t param_2,uint3
   void *pvVar1;
   uintptr_t sp;
   uint8_t *puVar2;
-  uint8_t auStack_6c [8];
-  uint8_t auStack_58 [80];
-  
-  puVar2 = auStack_6c;
+  /* stock frame offsets 0x6c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_6c[8];
+    uint8_t pad_0_[12];
+    uint8_t auStack_58[80];
+  } frame_;
+  puVar2 = frame_.auStack_6c;
   pvVar1 = (void *)read_dat_50000000_upper_nibble();
-  format_string_to_buffer_10545140(auStack_58,&DAT_105a9788/*ROM*/,pvVar1,param_4);
+  format_string_to_buffer_10545140(frame_.auStack_58,&DAT_105a9788/*ROM*/,pvVar1,param_4);
   *(uint16_t *)(puVar2 + 2) = 7;
   *(uint16_t *)(puVar2 + 6) = 0xff;
-  sr_dma_command(param_1,3,5,auStack_58,*(uint16_t *)(puVar2 + 2),*(uint16_t *)(puVar2 + 6));
+  sr_dma_command(param_1,3,5,frame_.auStack_58,*(uint16_t *)(puVar2 + 2),*(uint16_t *)(puVar2 + 6));
   return;
 }

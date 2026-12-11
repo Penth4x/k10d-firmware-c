@@ -18,10 +18,13 @@ void compute_exposure_time_value(int param_1,int param_2)
   int iVar7;
   uintptr_t sp;
   int *piVar8;
-  uint8_t auStack_34 [12];
-  ushort auStack_c[2];
-  
-  piVar8 = (int *)auStack_34;
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[12];
+    uint8_t pad_0_[28];
+    ushort auStack_c[2];
+  } frame_;
+  piVar8 = (int *)frame_.auStack_34;
   uVar6 = 0;
   iVar7 = **(int **)(param_1 + 0x10);
   cVar5 = (((vtbl_entry*)(iVar7))[2].fn)
@@ -36,8 +39,8 @@ void compute_exposure_time_value(int param_1,int param_2)
     uVar6 = 0x22b;
   }
   else {
-    auStack_c[0] = 0;
-    auStack_c[1] = 0;
+    frame_.auStack_c[0] = 0;
+    frame_.auStack_c[1] = 0;
     uVar1 = *(uint32_t *)(param_1 + 0x50);
     iVar7 = **(int **)(param_1 + 0x14);
     uVar2 = (((vtbl_entry*)(iVar7))[2].fn)
@@ -47,13 +50,13 @@ void compute_exposure_time_value(int param_1,int param_2)
     uVar4 = (((vtbl_entry*)(iVar7))[2].fn)
                       ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar7))[2].adj,5);
     iVar7 = *(int *)(param_1 + 0x1c);
-    *piVar8 = (int)&auStack_c[0];
-    piVar8[1] = (int)&auStack_c[1];
+    *piVar8 = (int)&frame_.auStack_c[0];
+    piVar8[1] = (int)&frame_.auStack_c[1];
     piVar8[2] = iVar7;
     validate_and_lookup_pair(uVar1,uVar2 & 0xff,uVar3,uVar4 & 0xff,(uint16_t *)*piVar8,(uint16_t *)piVar8[1]
                  ,(int *)piVar8[2]);
-    if (auStack_c[1] != 0) {
-      uVar6 = (int)((uint)auStack_c[0] * 100000) / (int)(uint)auStack_c[1];
+    if (frame_.auStack_c[1] != 0) {
+      uVar6 = (int)((uint)frame_.auStack_c[0] * 100000) / (int)(uint)frame_.auStack_c[1];
     }
   }
   write_to_dynamic_array(param_2,0,uVar6);

@@ -11,7 +11,7 @@ bool store_result_and_check_zero_104800da(int param_1,uint32_t param_2,void *par
 {
   int iVar1;
   
-  iVar1 = (*(code *)0x10540680/*ROM*/)(param_2,param_3);
+  iVar1 = FUN_10540680((uint32_t)(param_2), (int)(param_3));
   *(int *)(param_1 + 4) = iVar1;
   return iVar1 == 0;
 }

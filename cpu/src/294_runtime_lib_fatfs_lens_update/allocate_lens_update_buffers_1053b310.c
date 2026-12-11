@@ -25,10 +25,12 @@ int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2)
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  uint8_t auStack_20 [4];
-  uint8_t auStack_1c [4];
-  
-  piVar6 = (int *)auStack_20;
+  /* stock frame offsets 0x20..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_20[4];
+    uint8_t auStack_1c[4];
+  } frame_;
+  piVar6 = (int *)frame_.auStack_20;
   param_2[5] = 0;
   param_2[4] = 0;
   uVar5 = *(uint *)(param_1 + 0x3c);
@@ -61,7 +63,7 @@ int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2)
         fill_byte_array(pvVar3,0,0x50);
         iVar2 = *(int *)(param_1 + 0x30);
         pvVar3 = (void *)param_2[3];
-        *piVar6 = (int)auStack_1c;
+        *piVar6 = (int)frame_.auStack_1c;
         iVar2 = write_buffer_via_virtual_method((void *)param_1,iVar2,uVar5,pvVar3,(int *)*piVar6);
         puVar4 = (uint32_t *)param_2[9];
         if (iVar2 == 0) {

@@ -1,0 +1,15 @@
+/* @k10d FUN_1045576e @ 0x1045576e
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
+ * unit: 127_rtos_kernel_services (address-natural: after write_masked_word_to_object_offset_10455726 0x10455726)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+uint32_t FUN_1045576e(int *param_1)
+
+{
+  return *(uint32_t *)(*param_1 + 0x3020);
+}

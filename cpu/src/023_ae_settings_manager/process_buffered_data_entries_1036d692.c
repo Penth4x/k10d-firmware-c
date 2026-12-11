@@ -38,21 +38,26 @@ uint32_t process_buffered_data_entries_1036d692(void *param_1)
   uint uVar13;
   uintptr_t sp;
   uint32_t *puVar14;
-  uint8_t auStack_70 [20];
-  int iStack_28;
-  uint32_t uStack_1c;
+  /* stock frame offsets 0x70..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_70[20];
+    uint8_t pad_0_[52];
+    int iStack_28;
+    uint8_t pad_1_[8];
+    uint32_t uStack_1c;
+    uint8_t pad_2_[4];
+    uint32_t uStack_14;
+    uint8_t auStack_10[8];
+  } frame_;
   uint32_t auStack_18[2];   /* a two-word pair: stock's next slot is its second word */
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
-  
-  puVar14 = (uint32_t *)auStack_70;
+  puVar14 = (uint32_t *)frame_.auStack_70;
   iVar2 = (int)param_1 + 0x1c;
   cVar7 = read_byte_at_offset_four_1051e508(iVar2);
   if (cVar7 == '\0') {
     uVar4 = 0;
   }
   else {
-    iStack_28 = 3;
+    frame_.iStack_28 = 3;
     iVar11 = 0;
     do {
       (((vtbl_entry*)(*(int *)(iVar11 + -0x7ffea0d4)))[2].fn)
@@ -64,8 +69,8 @@ uint32_t process_buffered_data_entries_1036d692(void *param_1)
       (((vtbl_entry*)(*(int *)(iVar11 + -0x7ffe9a98)))[2].fn)
                 (((vtbl_entry*)(*(int *)(iVar11 + -0x7ffe9a98)))[2].adj + iVar11 + -0x7ffe9aac);
       iVar11 = iVar11 + 0x850;
-      iStack_28 = iStack_28 + -1;
-    } while (-1 < iStack_28);
+      frame_.iStack_28 = frame_.iStack_28 + -1;
+    } while (-1 < frame_.iStack_28);
     iVar11 = **(int **)((int)param_1 + 0x70);
     (((vtbl_entry*)(iVar11))[17].fn)
               ((int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar11))[17].adj);
@@ -85,11 +90,11 @@ uint32_t process_buffered_data_entries_1036d692(void *param_1)
         dispatch_event_with_buffer_lock(param_1,2,pvVar3);
         iVar11 = **(int **)((int)param_1 + 0x70);
         (((vtbl_entry*)(iVar11))[18].fn)
-                  (auStack_10,(int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar11))[18].adj);
+                  (frame_.auStack_10,(int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar11))[18].adj);
         iVar11 = 8;
         do {
           iVar11 = iVar11 + -4;
-          *(uint32_t *)((uint8_t *)auStack_18 + iVar11) = *(uint32_t *)(auStack_10 + iVar11);
+          *(uint32_t *)((uint8_t *)auStack_18 + iVar11) = *(uint32_t *)(frame_.auStack_10 + iVar11);
         } while (iVar11 != 0);
         iVar11 = uVar13 * 0x214;
         *puVar14 = 0;
@@ -148,9 +153,9 @@ code_r0x1036d8cc:
     piVar12 = *(int **)((int)param_1 + 0x70);
     iVar2 = *piVar12;
     sVar1 = *(short *)(iVar2 + 0xb0);
-    uStack_1c = read_offset_six_word_1051e514(iVar11);
+    frame_.uStack_1c = read_offset_six_word_1051e514(iVar11);
     uVar4 = read_offset_8_word(iVar11);
-    (((vtbl_entry*)(iVar2))[22].fn)((int)piVar12 + (int)sVar1,uStack_1c,uVar4);
+    (((vtbl_entry*)(iVar2))[22].fn)((int)piVar12 + (int)sVar1,frame_.uStack_1c,uVar4);
     piVar12 = *(int **)((int)param_1 + 0x70);
     iVar2 = *piVar12;
     sVar1 = *(short *)(iVar2 + 0xb8);

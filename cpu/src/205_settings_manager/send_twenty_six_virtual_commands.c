@@ -30,20 +30,24 @@ void send_twenty_six_virtual_commands(int param_1)
   int iVar6;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_28 [4];
-  uint32_t auStack_14 [3];
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_28[4];
+    uint8_t pad_0_[16];
+    uint32_t auStack_14[3];
+  } frame_;
   int iVar7;
   
-  puVar8 = (uint32_t *)auStack_28;
+  puVar8 = (uint32_t *)frame_.auStack_28;
   piVar3 = (int *)get_or_init_sram_object_104a7cf2();
-  auStack_14[1] = 1;
-  auStack_14[0] = 0;
-  auStack_14[2] = 0;
+  frame_.auStack_14[1] = 1;
+  frame_.auStack_14[0] = 0;
+  frame_.auStack_14[2] = 0;
   iVar5 = param_1 + 0x44;
   iVar7 = 8;
   do {
     iVar6 = iVar7 + -4;
-    *(uint32_t *)(iVar6 + param_1 + 100) = *(uint32_t *)((int)auStack_14 + iVar7);
+    *(uint32_t *)(iVar6 + param_1 + 100) = *(uint32_t *)((int)frame_.auStack_14 + iVar7);
     iVar7 = iVar6;
   } while (iVar6 != 0);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x829a);
@@ -73,7 +77,7 @@ void send_twenty_six_virtual_commands(int param_1)
   uVar4 = *(uint32_t *)(param_1 + 0x24c);
   sVar1 = *(short *)(*piVar3 + 0x18);
   pcVar2 = *(code **)(*piVar3 + 0x1c);
-  *puVar8 = auStack_14[0];
+  *puVar8 = frame_.auStack_14[0];
   uVar4 = (*pcVar2)((int)sVar1 + (int)piVar3,0x927c,7,uVar4);
   *(uint32_t *)(param_1 + 0x13c) = uVar4;
   forward_two_params_to_helper_104a874a(iVar5,uVar4);

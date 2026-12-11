@@ -13,7 +13,7 @@ int sdhc_write_blocks_with_retry(void *param_1,int param_2,uint param_3,int para
   bool bVar3;
   int iVar2;
   
-  (*(code *)0x1044aa44/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110),param_3 & 0xffff);
+  FUN_1044aa44((int)(*(uint32_t *)((int)param_1 + 0x110)), (uint16_t)(param_3 & 0xffff));
   iVar1 = shift_value_if_flag_clear(param_1,param_2);
   iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,param_5);
   if (iVar1 == 0) {

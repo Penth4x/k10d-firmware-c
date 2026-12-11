@@ -26,15 +26,18 @@ uint32_t try_primary_then_fallback_handler(void *param_1,uint8_t *param_2,uint *
   uint32_t uVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_24 [8];
-  uint8_t auStack_c [2];
-  uint8_t auStack_a [2];
-  
-  piVar5 = (int *)auStack_24;
+  /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_24[8];
+    uint8_t pad_0_[16];
+    uint8_t auStack_c[2];
+    uint8_t auStack_a[2];
+  } frame_;
+  piVar5 = (int *)frame_.auStack_24;
   bVar1 = reset_and_reinit_if_flag_set((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
   if (bVar1) {
-    *piVar5 = (int)auStack_c;
-    piVar5[1] = (int)auStack_a;
+    *piVar5 = (int)frame_.auStack_c;
+    piVar5[1] = (int)frame_.auStack_a;
     bVar1 = extract_and_check_struct_fields((int)param_1,param_2,param_3,param_4,(uint16_t *)*piVar5,
                          (uint16_t *)piVar5[1]);
     if (bVar1) {

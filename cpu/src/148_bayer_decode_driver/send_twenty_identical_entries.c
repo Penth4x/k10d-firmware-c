@@ -23,12 +23,15 @@ void send_twenty_identical_entries(void *param_1)
   short sVar1;
   uintptr_t sp;
   int *piVar2;
-  uint8_t auStack_2c [12];
-  int iStack_c;
-  
-  piVar2 = (int *)auStack_2c;
+  /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2c[12];
+    uint8_t pad_0_[20];
+    int iStack_c;
+  } frame_;
+  piVar2 = (int *)frame_.auStack_2c;
   sVar1 = 0;
-  iStack_c = 1;
+  frame_.iStack_c = 1;
   do {
     *piVar2 = _DAT_800042c8/*SDRAM*/;
     *(uint16_t *)((int)piVar2 + 6) = 0xff;
@@ -55,8 +58,8 @@ void send_twenty_identical_entries(void *param_1)
     *(uint16_t *)((int)piVar2 + 10) = 0xff;
     iterate_byte_list_and_call_helper(param_1,&DAT_105a8548/*ROM*/,0,sVar1 + 4,*piVar2,*(uint16_t *)((int)piVar2 + 6),
                  *(uint16_t *)((int)piVar2 + 10));
-    iStack_c = iStack_c + -1;
+    frame_.iStack_c = frame_.iStack_c + -1;
     sVar1 = sVar1 + 5;
-  } while (-1 < iStack_c);
+  } while (-1 < frame_.iStack_c);
   return;
 }

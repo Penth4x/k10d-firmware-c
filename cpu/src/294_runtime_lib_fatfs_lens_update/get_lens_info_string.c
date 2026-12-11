@@ -25,27 +25,29 @@ int get_lens_info_string(void *param_1,char *param_2)
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  char acStack_2c [12];
-  uint32_t auStack_20 [3];
-  void *pvStack_14;
-  
+  /* stock frame offsets 0x2c..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    char acStack_2c[12];
+    uint32_t auStack_20[3];
+    void* pvStack_14;
+  } frame_;
   if (param_2 == (char *)0x0) {
     iVar1 = -0x16;
   }
   else {
-    iVar1 = lookup_table_entry_by_match(param_1,&pvStack_14);
+    iVar1 = lookup_table_entry_by_match(param_1,&frame_.pvStack_14);
     if (iVar1 == 0) {
-      if (*(short *)(*(int *)((int)pvStack_14 + 100) + 0xe) == 0) {
-        iVar1 = scan_record_array_for_marker(pvStack_14,auStack_20,acStack_2c);
+      if (*(short *)(*(int *)((int)frame_.pvStack_14 + 100) + 0xe) == 0) {
+        iVar1 = scan_record_array_for_marker(frame_.pvStack_14,frame_.auStack_20,frame_.acStack_2c);
         if (iVar1 == 0) {
           iVar1 = 10;
           do {
-            if (acStack_2c[iVar1] != ' ') break;
+            if (frame_.acStack_2c[iVar1] != ' ') break;
             iVar2 = iVar1 + -1;
-            acStack_2c[iVar1] = '\0';
+            frame_.acStack_2c[iVar1] = '\0';
             iVar1 = iVar2;
           } while (-1 < iVar2);
-          copy_null_terminated_string(param_2,acStack_2c);
+          copy_null_terminated_string(param_2,frame_.acStack_2c);
           iVar1 = count_string_bytes(param_2);
         }
         else if ((iVar1 == -2) || (iVar1 == -0x32a)) {

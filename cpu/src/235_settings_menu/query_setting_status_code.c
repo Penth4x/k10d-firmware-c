@@ -24,12 +24,16 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
   uintptr_t sp;
   uint32_t *puVar3;
   uint8_t *puVar4;
-  uint8_t auStack_24 [4];
-  int iStack_10;
-  char cStack_9;
-  
-  puVar4 = auStack_24;
-  puVar3 = (uint32_t *)auStack_24;
+  /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_24[4];
+    uint8_t pad_0_[16];
+    int iStack_10;
+    uint8_t pad_1_[3];
+    char cStack_9;
+  } frame_;
+  puVar4 = frame_.auStack_24;
+  puVar3 = (uint32_t *)frame_.auStack_24;
   if (param_5 == 0) {
     iVar1 = get_or_create_singleton_object_10485138();
     settings_refresh_working_copy(*(void **)(iVar1 + 0x14));
@@ -41,18 +45,18 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
     read_struct_field_at_index_104c2890(*(void **)(param_1 + 0xd8),6);
   }
   iVar1 = invoke_virtual_slot_5_104bee64(*(int *)(param_1 + 0x48));
-  iStack_10 = 0;
-  cStack_9 = '\0';
+  frame_.iStack_10 = 0;
+  frame_.cStack_9 = '\0';
   uVar2 = *(uint32_t *)(param_1 + 0x48);
   *puVar3 = 0;
-  iVar1 = query_object_state_and_flag(uVar2,&iStack_10,&cStack_9,iVar1 + param_4 + param_3 + param_2,*puVar4);
+  iVar1 = query_object_state_and_flag(uVar2,&frame_.iStack_10,&frame_.cStack_9,iVar1 + param_4 + param_3 + param_2,*puVar4);
   if (iVar1 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
     uVar2 = 0;
   }
-  else if (iStack_10 == 0) {
+  else if (frame_.iStack_10 == 0) {
     uVar2 = 5;
-    if (cStack_9 == '\0') {
+    if (frame_.cStack_9 == '\0') {
       uVar2 = 4;
     }
     *(uint32_t *)(param_1 + 0x214) = uVar2;

@@ -20,13 +20,15 @@ void call_helper_with_first_word_1045b792(uint32_t *param_1)
 {
   uint32_t *puVar1;
   uintptr_t sp;
-  uint32_t auStack_1c [2];
-  uint32_t auStack_14[3];
-  
-  auStack_1c[0] = *param_1;
-  auStack_14[2] = auStack_1c[0];
-  puVar1 = (uint32_t *)dereference_first_pointer_1045ba02(auStack_1c);
-  auStack_14[0] = *puVar1;
-  unlink_and_copy_pointer(&auStack_14[1],param_1,&auStack_14[0]);
+  /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_1c[2];
+    uint32_t auStack_14[3];
+  } frame_;
+  frame_.auStack_1c[0] = *param_1;
+  frame_.auStack_14[2] = frame_.auStack_1c[0];
+  puVar1 = (uint32_t *)dereference_first_pointer_1045ba02(frame_.auStack_1c);
+  frame_.auStack_14[0] = *puVar1;
+  unlink_and_copy_pointer(&frame_.auStack_14[1],param_1,&frame_.auStack_14[0]);
   return;
 }

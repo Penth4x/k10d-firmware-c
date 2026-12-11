@@ -25,13 +25,16 @@ void collect_and_forward_object_state(uint32_t param_1,void *param_2)
   uint32_t uVar3;
   uintptr_t sp;
   uint8_t *puVar4;
-  uint8_t auStack_20 [4];
-  int iStack_c;
-  
-  puVar4 = auStack_20;
-  iStack_c = 0;
-  call_two_helpers_with_zeroed_struct(param_1,&iStack_c);
-  iVar1 = iStack_c;
+  /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_20[4];
+    uint8_t pad_0_[16];
+    int iStack_c;
+  } frame_;
+  puVar4 = frame_.auStack_20;
+  frame_.iStack_c = 0;
+  call_two_helpers_with_zeroed_struct(param_1,&frame_.iStack_c);
+  iVar1 = frame_.iStack_c;
   uVar2 = dispatch_on_predicate_result(param_1);
   uVar3 = dispatch_on_first_check(param_1);
   puVar4[3] = (char)uVar3;

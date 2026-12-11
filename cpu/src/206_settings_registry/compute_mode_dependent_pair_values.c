@@ -26,10 +26,13 @@ void compute_mode_dependent_pair_values(int param_1,int param_2)
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  uint8_t auStack_30 [12];
-  ushort auStack_c[2];
-  
-  piVar6 = (int *)auStack_30;
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[12];
+    uint8_t pad_0_[24];
+    ushort auStack_c[2];
+  } frame_;
+  piVar6 = (int *)frame_.auStack_30;
   iVar1 = call_virtual_slot_two_104a290e((uint32_t)param_1);
   if ((iVar1 == 9) || (iVar1 == 0xc)) {
     uVar3 = (*(int *)(*(int *)(param_1 + 8) + 0x508) + 5U) / 10;
@@ -40,8 +43,8 @@ void compute_mode_dependent_pair_values(int param_1,int param_2)
     uVar4 = 0xb4;
   }
   else {
-    auStack_c[0] = 0;
-    auStack_c[1] = 0;
+    frame_.auStack_c[0] = 0;
+    frame_.auStack_c[1] = 0;
     uVar2 = *(uint32_t *)(param_1 + 0x2c);
     iVar1 = **(int **)(param_1 + 0x14);
     uVar3 = (((vtbl_entry*)(iVar1))[2].fn)
@@ -51,13 +54,13 @@ void compute_mode_dependent_pair_values(int param_1,int param_2)
     uVar5 = (((vtbl_entry*)(iVar1))[2].fn)
                       ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[2].adj,5);
     iVar1 = *(int *)(param_1 + 0x18);
-    *piVar6 = (int)&auStack_c[0];
-    piVar6[1] = (int)&auStack_c[1];
+    *piVar6 = (int)&frame_.auStack_c[0];
+    piVar6[1] = (int)&frame_.auStack_c[1];
     piVar6[2] = iVar1;
     validate_and_lookup_pair(uVar2,uVar3 & 0xff,uVar4,uVar5 & 0xff,(uint16_t *)*piVar6,(uint16_t *)piVar6[1]
                  ,(int *)piVar6[2]);
-    uVar3 = (uint)auStack_c[0];
-    uVar4 = (uint)auStack_c[1];
+    uVar3 = (uint)frame_.auStack_c[0];
+    uVar4 = (uint)frame_.auStack_c[1];
   }
   write_to_dynamic_array(param_2,0,uVar3);
   write_to_dynamic_array(param_2,1,uVar4);

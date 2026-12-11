@@ -27,7 +27,7 @@ uint32_t process_event_with_retry_10475438(int param_1)
   _cfg_40.uStack_38 = 0;
   iterate_and_invoke_object_list(param_1);
   iVar2 = *(int *)(param_1 + 4);
-  pvVar1 = (void *)(*(code *)0x1047796e/*ROM*/)(param_1 + 0x2c);
+  pvVar1 = (void *)FUN_1047796e((int)(param_1 + 0x2c));
   *puVar3 = (uint32_t)&_cfg_40.auStack_40[0];
   iVar2 = call_inner_with_lock_pair(iVar2,pvVar1,(void *)uRam8000ff00,1,*puVar3);
   if (iVar2 != 0) {

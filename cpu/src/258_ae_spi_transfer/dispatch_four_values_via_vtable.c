@@ -18,9 +18,9 @@
 void dispatch_four_values_via_vtable(int param_1,uint16_t *param_2)
 
 {
-  (*(code *)0x1044e56a/*ROM*/)(*(uint32_t *)(param_1 + 0x10),*param_2);
-  (*(code *)0x1044e58a/*ROM*/)(*(uint32_t *)(param_1 + 0x10),param_2[1]);
-  (*(code *)0x1044e59a/*ROM*/)(*(uint32_t *)(param_1 + 0x10),param_2[2]);
-  (*(code *)0x1044e57a/*ROM*/)(*(uint32_t *)(param_1 + 0x10),param_2[3]);
+  FUN_1044e56a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*param_2));
+  FUN_1044e58a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[1]));
+  FUN_1044e59a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[2]));
+  FUN_1044e57a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[3]));
   return;
 }

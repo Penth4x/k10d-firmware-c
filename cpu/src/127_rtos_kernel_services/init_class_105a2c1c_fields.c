@@ -24,28 +24,32 @@ void init_class_105a2c1c_fields(uint32_t param_1,void *param_2,void *param_3,voi
   int iVar1;
   void *pvVar2;
   uintptr_t sp;
-  uint8_t auStack_48 [2];
-  short sStack_46;
-  int *piStack_28;
-  uint8_t auStack_22 [4];
-  short sStack_1e;
-  
+  /* stock frame offsets 0x48..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_48[2];
+    short sStack_46;
+    uint8_t pad_0_[28];
+    int* piStack_28;
+    uint8_t pad_1_[2];
+    uint8_t auStack_22[4];
+    short sStack_1e;
+  } frame_;
   console_printf((void *)0x105a2c34/*ROM*/,param_2,param_3,param_4);
-  __trap_initialize_timeout_queue_node_10010304(auStack_22);
+  __trap_initialize_timeout_queue_node_10010304(frame_.auStack_22);
   pvVar2 = (void *)0x2;
-  if (2 < sStack_1e) {
+  if (2 < frame_.sStack_1e) {
     do {
-      iVar1 = __trap_get_task_status_info((int)(short)pvVar2,auStack_48);
+      iVar1 = __trap_get_task_status_info((int)(short)pvVar2,frame_.auStack_48);
       if (iVar1 == 0) {
-        if (*piStack_28 == 0x5aa55aa5) {
-          console_printf((void *)0x105a2c94/*ROM*/,pvVar2,(void *)(int)sStack_46,param_4);
+        if (*frame_.piStack_28 == 0x5aa55aa5) {
+          console_printf((void *)0x105a2c94/*ROM*/,pvVar2,(void *)(int)frame_.sStack_46,param_4);
         }
         else {
-          console_printf((void *)0x105a2c64/*ROM*/,pvVar2,(void *)(int)sStack_46,param_4);
+          console_printf((void *)0x105a2c64/*ROM*/,pvVar2,(void *)(int)frame_.sStack_46,param_4);
         }
       }
       pvVar2 = (void *)((int)pvVar2 + 1);
-    } while ((int)pvVar2 < (int)sStack_1e);
+    } while ((int)pvVar2 < (int)frame_.sStack_1e);
   }
   return;
 }

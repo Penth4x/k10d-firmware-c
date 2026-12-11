@@ -29,20 +29,24 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
   uint8_t uVar8;
   uintptr_t sp;
   uint8_t *puVar9;
-  uint8_t auStack_30 [12];
-  uint32_t uStack_14;
-  int iStack_10;
-  uint8_t uStack_9;
-  
-  puVar9 = auStack_30;
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[12];
+    uint8_t pad_0_[16];
+    uint32_t uStack_14;
+    int iStack_10;
+    uint8_t pad_1_[3];
+    uint8_t uStack_9;
+  } frame_;
+  puVar9 = frame_.auStack_30;
   bVar4 = check_object_field_via_helper(*(void **)(param_1 + 0xc));
   if (bVar4) {
     settings_refresh_working_copy(*(void **)(param_1 + 0xc));
   }
   if (param_2 == 0x12) {
-    iStack_10 = setting_get(*(int *)(param_1 + 0xc),0x161);
+    frame_.iStack_10 = setting_get(*(int *)(param_1 + 0xc),0x161);
     iVar1 = setting_get(*(int *)(param_1 + 0xc),0x164);
-    uStack_14 = setting_get(*(int *)(param_1 + 0xc),0x163);
+    frame_.uStack_14 = setting_get(*(int *)(param_1 + 0xc),0x163);
     uVar2 = setting_get(*(int *)(param_1 + 0xc),0x162);
     uVar3 = setting_get(*(int *)(param_1 + 0xc),0xc2);
     iVar5 = 0x16b;
@@ -50,9 +54,9 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
     uVar7 = (char)uVar3;
   }
   else {
-    iStack_10 = setting_get(*(int *)(param_1 + 0xc),0x51);
+    frame_.iStack_10 = setting_get(*(int *)(param_1 + 0xc),0x51);
     iVar1 = setting_get(*(int *)(param_1 + 0xc),0x54);
-    uStack_14 = setting_get(*(int *)(param_1 + 0xc),0x53);
+    frame_.uStack_14 = setting_get(*(int *)(param_1 + 0xc),0x53);
     uVar2 = setting_get(*(int *)(param_1 + 0xc),0x52);
     uVar3 = setting_get(*(int *)(param_1 + 0xc),0xc2);
     iVar5 = 0x5b;
@@ -63,7 +67,7 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
   puVar9[3] = uVar8;
   puVar9[7] = uVar7;
   puVar9[0xb] = (char)uVar2;
-  call_helper_and_notify_result(&uStack_9,iStack_10,iVar1,uStack_14,puVar9[3],puVar9[7],puVar9[0xb]);
+  call_helper_and_notify_result(&frame_.uStack_9,frame_.iStack_10,iVar1,frame_.uStack_14,puVar9[3],puVar9[7],puVar9[0xb]);
   uVar6 = extraout_r4;
   if (9999 < extraout_r4) {
     uVar6 = 9999;

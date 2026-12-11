@@ -14,7 +14,7 @@ bool call_function_and_store_result(int param_1,void *param_2,uint32_t *param_3)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = (*(code *)0x10540236/*ROM*/)(param_2,&uStack_c);
+  iVar1 = FUN_10540236((uint32_t)(param_2), (int)(&uStack_c));
   *(int *)(param_1 + 4) = iVar1;
   *param_3 = uStack_c;
   return iVar1 == 0;

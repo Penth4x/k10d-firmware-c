@@ -22,7 +22,7 @@ void call_virtual_with_six_short_args(cls_105c2be4 *param_1,int param_2,int *par
   int iVar1;
   
   iVar1 = param_2 * 2;
-  (*(code *)0x1044e5f2/*ROM*/)
+  FUN_1044e5f2
             (param_1->field_0x8,*(uint16_t *)(*param_3 + iVar1),
              *(uint16_t *)(param_3[1] + iVar1),*(uint16_t *)(param_3[2] + iVar1),
              *(uint16_t *)(param_3[3] + iVar1),*(uint16_t *)(param_3[4] + iVar1));

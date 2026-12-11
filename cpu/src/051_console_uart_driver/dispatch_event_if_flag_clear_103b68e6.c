@@ -24,7 +24,7 @@ void dispatch_event_if_flag_clear_103b68e6(cls_10566724 *param_1,int param_2)
       (((vtbl_entry*)(param_1->field_0x0))[14].fn)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x1120004,0);
     }
-    (*(code *)0x1039fe1a/*ROM*/)(param_1,param_2);
+    empty_stub_1039fe1a((uint32_t)(param_1), (uint32_t)(param_2));
   }
   return;
 }

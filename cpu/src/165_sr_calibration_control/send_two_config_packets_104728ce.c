@@ -26,9 +26,11 @@ void send_two_config_packets_104728ce(int param_1)
   uintptr_t sp;
   uint8_t *puVar5;
   uint8_t auStackY_88[12];   /* grown: written through an alias up to +12 */
-  uint8_t auStack_5c [83];
-  uint8_t uStack_9;
-  
+  /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_5c[83];
+    uint8_t uStack_9;
+  } frame_;
   puVar5 = auStackY_88;
   puVar4 = &DAT_105a9f94/*ROM*/;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f94/*ROM*/,6,0xff,'\0');
@@ -38,11 +40,11 @@ void send_two_config_packets_104728ce(int param_1)
   if (iVar2 != 0) {
     iVar1 = get_or_create_singleton_object_10470d84();
     iVar1 = *(int *)(iVar1 + 4);
-    heap_alloc_one_byte_1045926e((int)&uStack_9);
-    pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
-    format_string_to_buffer_10545140(auStack_5c,&DAT_105a9fa8/*ROM*/,pvVar3,puVar4);
-    iVar1 = verify_card_data_integrity(iVar1,(int)auStack_5c,0);
-    heap_free_if_flagged(&uStack_9,2);
+    heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
+    pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
+    format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105a9fa8/*ROM*/,pvVar3,puVar4);
+    iVar1 = verify_card_data_integrity(iVar1,(int)frame_.auStack_5c,0);
+    heap_free_if_flagged(&frame_.uStack_9,2);
   }
   wait_for_state_two_with_optional_delay(param_1,iVar1);
   check_kernel_call_success_10459fea(0x3e8);

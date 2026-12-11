@@ -21,15 +21,18 @@ void process_event_0x600001(cls_105c39a4 *param_1,int *param_2)
   int iVar6;
   uintptr_t sp;
   int *piVar7;
-  uint8_t auStack_20 [4];
-  short sStack_a;
-  
-  piVar7 = (int *)auStack_20;
+  /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_20[4];
+    uint8_t pad_0_[18];
+    short sStack_a;
+  } frame_;
+  piVar7 = (int *)frame_.auStack_20;
   if ((param_2 != (int *)0x0) && (param_2[2] == 0x600001)) {
     iVar6 = param_2[1];
-    sStack_a = 0;
+    frame_.sStack_a = 0;
     sVar5 = call_kernel_with_zero_arg();
-    __trap_get_entry_status_word((int)sVar5,&sStack_a);
+    __trap_get_entry_status_word((int)sVar5,&frame_.sStack_a);
     sVar5 = call_kernel_with_zero_arg();
     __trap_set_timer_channel_value((int)sVar5,0x10);
     uVar2 = get_sysparam_store_instance();
@@ -64,7 +67,7 @@ void process_event_0x600001(cls_105c39a4 *param_1,int *param_2)
     iVar3 = *(int *)*param_2;
     (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x600003,param_2[3]);
     sVar5 = call_kernel_with_zero_arg();
-    __trap_set_timer_channel_value((int)sVar5,(int)sStack_a);
+    __trap_set_timer_channel_value((int)sVar5,(int)frame_.sStack_a);
     pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
     update_camera_state_flags(pvVar4,0xc,4);
     cVar1 = *(char *)(iVar6 + 0x38);

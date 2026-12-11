@@ -28,7 +28,7 @@ void dispatch_seven_param_updates(int param_1,uint8_t *param_2)
   uint8_t auStack_10 [4];
   
   puVar5 = auStack_10;
-  (*(code *)0x10454290/*ROM*/)(*(uint32_t *)(param_1 + 0x18),*param_2);
+  FUN_10454290((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(*param_2));
   (*(code *)0x1045430c/*ROM*/)(*(uint32_t *)(param_1 + 0x18),param_2[2]);
   (*(code *)0x1045434a/*ROM*/)(*(uint32_t *)(param_1 + 0x18),param_2[3]);
   (*(code *)0x10454386/*ROM*/)(*(uint32_t *)(param_1 + 0x18),*(uint16_t *)(param_2 + 4));

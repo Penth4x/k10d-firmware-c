@@ -30,10 +30,13 @@ void apply_context_state_flags(void *param_1)
   int iVar9;
   uintptr_t sp;
   uint8_t *puVar10;
-  uint8_t auStack_38 [4];
-  uint32_t auStack_10 [2];
-  
-  puVar10 = auStack_38;
+  /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_38[4];
+    uint8_t pad_0_[36];
+    uint32_t auStack_10[2];
+  } frame_;
+  puVar10 = frame_.auStack_38;
   iVar8 = (int)param_1 + 8;
   iVar4 = menu_item_register(iVar8,0x2010006);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
@@ -114,9 +117,9 @@ void apply_context_state_flags(void *param_1)
     iVar4 = menu_item_register(iVar9,0x2010027);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
-    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,(10 - uVar7) * 0x18 + 0x20 & 0xffff,0x108));
+    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10,(10 - uVar7) * 0x18 + 0x20 & 0xffff,0x108));
     (((vtbl_entry*)(iVar5))[2].fn)(iVar4 + sVar1,uVar6);
-    free_heap_block_if_flagged_1045bc54(auStack_10,2);
+    free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
     iVar4 = menu_item_register(iVar9,0x2010027);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }

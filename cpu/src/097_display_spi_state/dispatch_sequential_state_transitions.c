@@ -39,15 +39,15 @@ uint32_t dispatch_sequential_state_transitions(cls_1059cbf0 *param_1)
   iVar2 = *(int *)param_1->field_0x50;
   (((vtbl_entry*)(iVar2))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar2))[2].adj,0xd00003,0);
   release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
-  (*(code *)0x10506c30/*ROM*/)(param_1->field_0x3c);
+  empty_stub_10506c30((uint32_t)(param_1->field_0x3c));
   call_helper_with_global_arg(param_1->field_0x38);
-  (*(code *)0x10506c32/*ROM*/)(param_1->field_0x3c);
+  empty_stub_10506c32((uint32_t)(param_1->field_0x3c));
   release_object_at_offset_four_105017ac(param_1->field_0x38);
   iVar2 = *(int *)param_1->field_0x50;
   (((vtbl_entry*)(iVar2))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar2))[2].adj,0xd00004,0);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  (*(code *)0x10506c34/*ROM*/)(param_1->field_0x3c);
+  empty_stub_10506c34((uint32_t)(param_1->field_0x3c));
   wait_cpucom_line_clear_105017be(param_1->field_0x38);
   call_two_helpers_on_object_10506c36(param_1->field_0x3c);
   iVar2 = *(int *)param_1->field_0x50;

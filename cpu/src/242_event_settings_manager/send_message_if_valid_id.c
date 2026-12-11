@@ -24,17 +24,19 @@ bool send_message_if_valid_id(uint32_t param_1, int param_2, uint32_t param_x2)
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  char acStack_24 [20];
-  uint16_t auStack_10 [4];
-  
+  /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    char acStack_24[20];
+    uint16_t auStack_10[4];
+  } frame_;
   if (param_2 != 0) {
-    alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+    alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
     iVar1 = get_or_create_singleton_object_1046d20c();
-    collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),auStack_10);
+    collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
     uVar2 = get_or_init_sram_block_1049c644();
-    format_timestamp_string(uVar2,auStack_10,acStack_24);
-    copy_bytes_to_struct_field(param_2,acStack_24,0x14);
-    free_heap_if_flag_set_1045c56c(auStack_10,2);
+    format_timestamp_string(uVar2,frame_.auStack_10,frame_.acStack_24);
+    copy_bytes_to_struct_field(param_2,frame_.acStack_24,0x14);
+    free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   }
   return param_2 != 0;
 }

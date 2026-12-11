@@ -33,10 +33,13 @@ void compute_and_dispatch_state_value(void *param_1)
   int iVar9;
   uintptr_t sp;
   uint8_t *puVar10;
-  uint8_t auStack_30 [4];
-  uint32_t auStack_10 [2];
-  
-  puVar10 = auStack_30;
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[4];
+    uint8_t pad_0_[28];
+    uint32_t auStack_10[2];
+  } frame_;
+  puVar10 = frame_.auStack_30;
   iVar9 = (int)param_1 + 8;
   iVar5 = menu_item_register(iVar9,0x20a000c);
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),0);
@@ -76,9 +79,9 @@ void compute_and_dispatch_state_value(void *param_1)
     iVar5 = menu_item_register(iVar9,0x20a0084);
     iVar8 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar8 + 0x10);
-    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,(0xc - uVar4) * 0x18 + 0x20 & 0xffff,0xd8));
+    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10,(0xc - uVar4) * 0x18 + 0x20 & 0xffff,0xd8));
     (((vtbl_entry*)(iVar8))[2].fn)(iVar5 + sVar1,uVar6);
-    free_heap_block_if_flagged_1045bc54(auStack_10,2);
+    free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
     iVar5 = menu_item_register(iVar9,0x20a0084);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   }

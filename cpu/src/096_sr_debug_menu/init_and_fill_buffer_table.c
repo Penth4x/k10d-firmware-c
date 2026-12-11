@@ -38,11 +38,15 @@ void init_and_fill_buffer_table(int param_1)
   int iVar12;
   uintptr_t sp;
   int *piVar13;
-  uint32_t auStack_38 [1];
-  int iStack_18;
-  ushort uStack_a;
-  
-  piVar13 = (int *)auStack_38;
+  /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_38[1];
+    uint8_t pad_0_[28];
+    int iStack_18;
+    uint8_t pad_1_[10];
+    ushort uStack_a;
+  } frame_;
+  piVar13 = (int *)frame_.auStack_38;
   if (*(char *)(param_1 + 0x54) == '\0') {
     iVar7 = forward_three_arg_call(*(int *)(param_1 + 0x28),*(ushort *)(param_1 + 0x56) + 0x3c000,
                          *(uint16_t *)(param_1 + 0x58),*(void **)(param_1 + 0x178));
@@ -134,7 +138,7 @@ void init_and_fill_buffer_table(int param_1)
       default:
       }
       pvVar10 = (void *)0x0;
-      iStack_18 = 3;
+      frame_.iStack_18 = 3;
       iVar11 = 0;
       iVar7 = 1;
       iVar9 = 0;
@@ -173,8 +177,8 @@ void init_and_fill_buffer_table(int param_1)
         iVar9 = iVar9 + 10;
         iVar7 = iVar7 + 5;
         iVar11 = iVar11 + 0x46;
-        iStack_18 = iStack_18 + -1;
-      } while (-1 < iStack_18);
+        frame_.iStack_18 = frame_.iStack_18 + -1;
+      } while (-1 < frame_.iStack_18);
       iVar9 = param_1 + 8;
       iVar7 = menu_item_register(iVar9,0x20d0002);
       (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
@@ -221,18 +225,18 @@ void init_and_fill_buffer_table(int param_1)
     }
   }
   else {
-    uStack_a = 0;
+    frame_.uStack_a = 0;
     uVar3 = get_field_from_context(*(uint32_t *)(param_1 + 0x28),(char *)(param_1 + 0x56));
     uVar4 = get_field_from_context(*(uint32_t *)(param_1 + 0x28),(char *)(param_1 + 0x58));
     uVar5 = get_field_from_context(*(uint32_t *)(param_1 + 0x28),(char *)(param_1 + 0x5a));
-    uVar6 = get_field_from_context(*(uint32_t *)(param_1 + 0x28),&uStack_a);
+    uVar6 = get_field_from_context(*(uint32_t *)(param_1 + 0x28),&frame_.uStack_a);
     if (((((char)uVar3 != '\0') && ((char)uVar4 != '\0')) && ((char)uVar5 != '\0')) &&
        ((char)uVar6 != '\0')) {
       *(uint8_t *)(param_1 + 0x54) = 0;
       uVar3 = heap_alloc_2((uint)*(ushort *)(param_1 + 0x58));
       *(uint32_t *)(param_1 + 0x178) = uVar3;
-      *(ushort *)(param_1 + 0x5c) = uStack_a >> 8;
-      *(ushort *)(param_1 + 0x5e) = uStack_a & 0xff;
+      *(ushort *)(param_1 + 0x5c) = frame_.uStack_a >> 8;
+      *(ushort *)(param_1 + 0x5e) = frame_.uStack_a & 0xff;
     }
   }
   return;

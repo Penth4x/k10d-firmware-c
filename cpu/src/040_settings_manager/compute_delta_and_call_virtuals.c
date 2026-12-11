@@ -16,30 +16,33 @@ int compute_delta_and_call_virtuals(uint32_t param_1,int param_2,int param_3)
   int iVar3;
   int iVar4;
   uintptr_t sp;
-  uint32_t *puStack_34;
-  uint8_t auStack_30 [8];
-  uint32_t auStack_28[2];
-  uint8_t auStack_20 [24];
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t* puStack_34;
+    uint8_t auStack_30[8];
+    uint32_t auStack_28[2];
+    uint8_t auStack_20[24];
+  } frame_;
   int iVar5;
   
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].fn)
-            (&auStack_28[0],((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].adj + param_2);
-  puStack_34 = &auStack_28[0];
-  iVar3 = return_first_word_1045c514(puStack_34);
+            (&frame_.auStack_28[0],((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].adj + param_2);
+  frame_.puStack_34 = &frame_.auStack_28[0];
+  iVar3 = return_first_word_1045c514(frame_.puStack_34);
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].fn)
-            (auStack_20,((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].adj + param_2);
-  store_word_to_pointer_1045bd48((uint32_t *)auStack_20,param_3 - iVar3);
+            (frame_.auStack_20,((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].adj + param_2);
+  store_word_to_pointer_1045bd48((uint32_t *)frame_.auStack_20,param_3 - iVar3);
   iVar2 = *(int *)(param_2 + 0xc);
   sVar1 = *(short *)(iVar2 + 0x10);
   iVar5 = 8;
   do {
     iVar4 = iVar5 + -4;
-    *(uint32_t *)(auStack_30 + iVar5 + -4) = *(uint32_t *)((int)&auStack_28[1] + iVar5);
+    *(uint32_t *)(frame_.auStack_30 + iVar5 + -4) = *(uint32_t *)((int)&frame_.auStack_28[1] + iVar5);
     iVar5 = iVar4;
   } while (iVar4 != 0);
-  (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + param_2,auStack_30);
-  free_heap_block_if_flagged_1045bc54(auStack_30,2);
-  free_heap_block_if_flagged_1045bc54(auStack_20,2);
-  free_heap_if_flagged_1045c402(puStack_34,2);
+  (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + param_2,frame_.auStack_30);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_30,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_20,2);
+  free_heap_if_flagged_1045c402(frame_.puStack_34,2);
   return param_3 - iVar3;
 }

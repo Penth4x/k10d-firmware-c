@@ -24,7 +24,7 @@ void dispatch_event_0x1180001(cls_1061e0fc *param_1,int *param_2)
   
   if ((param_2 != (int *)0x0) && (param_2[2] == 0x1180001)) {
     puVar1 = (uint32_t *)param_2[1];
-    (*(code *)0x10529e56/*ROM*/)
+    FUN_10529e56
               (param_1->field_0x20,*(uint16_t *)(puVar1 + 1),*(uint16_t *)((int)puVar1 + 6),
                puVar1[2]);
     if (*(char *)(puVar1 + 3) != '\0') {

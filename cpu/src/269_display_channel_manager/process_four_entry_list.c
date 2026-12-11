@@ -23,48 +23,51 @@ void process_four_entry_list(int param_1,void *param_2,void *param_3)
   int iVar3;
   int iVar4;
   uintptr_t sp;
-  int iStack_6c;
-  uint8_t auStack_5c [80];
-  uint32_t uStack_c;
-  
+  /* stock frame offsets 0x6c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int iStack_6c;
+    uint8_t pad_0_[12];
+    uint8_t auStack_5c[80];
+    uint32_t uStack_c;
+  } frame_;
   iVar3 = 0;
-  iStack_6c = 4;
+  frame_.iStack_6c = 4;
   iVar2 = 0;
   do {
     if (*(char *)((int)param_2 + iVar3 + 0x1c) != '\0') {
-      uStack_c = 0;
+      frame_.uStack_c = 0;
       if ((*(int *)((int)param_2 + iVar2 + 0x20) != 0) &&
          (**(int **)((int)param_2 + iVar2 + 0x20) != 0)) {
-        format_string_to_buffer_10545140(auStack_5c,(char *)0x105d52d4/*ROM*/,
+        format_string_to_buffer_10545140(frame_.auStack_5c,(char *)0x105d52d4/*ROM*/,
                      (char *)(*(int *)((int)param_2 + iVar2 + 0x20) + 8),param_3);
         iVar4 = **(int **)(param_1 + 0x300);
         iVar4 = (((vtbl_entry*)(iVar4))[5].fn)
                           ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[5].adj,
-                           auStack_5c,0,&uStack_c);
+                           frame_.auStack_5c,0,&frame_.uStack_c);
         if (iVar4 != 0) {
           if (*(int *)(*(int *)((int)param_2 + iVar2 + 0x20) + 0x58) != 0) {
             iVar4 = **(int **)(param_1 + 0x300);
             (((vtbl_entry*)(iVar4))[8].fn)
-                      ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[8].adj,uStack_c,
+                      ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[8].adj,frame_.uStack_c,
                        *(uint32_t *)(*(int *)((int)param_2 + iVar2 + 0x20) + 0x5c),
                        *(uint32_t *)(*(int *)((int)param_2 + iVar2 + 0x20) + 0x58));
           }
           iVar4 = **(int **)(param_1 + 0x300);
           (((vtbl_entry*)(iVar4))[8].fn)
-                    ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[8].adj,uStack_c,
+                    ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[8].adj,frame_.uStack_c,
                      *(uint32_t *)(*(int *)((int)param_2 + iVar2 + 0x20) + 4),
                      **(uint32_t **)((int)param_2 + iVar2 + 0x20));
         }
         iVar4 = **(int **)(param_1 + 0x300);
         (((vtbl_entry*)(iVar4))[6].fn)
-                  ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[6].adj,uStack_c);
+                  ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[6].adj,frame_.uStack_c);
       }
     }
     iVar3 = iVar3 + 1;
-    iVar4 = iStack_6c + -1;
-    bVar1 = 0 < iStack_6c;
+    iVar4 = frame_.iStack_6c + -1;
+    bVar1 = 0 < frame_.iStack_6c;
     iVar2 = iVar2 + 4;
-    iStack_6c = iVar4;
+    frame_.iStack_6c = iVar4;
   } while (bVar1 && iVar4 != 0);
   return;
 }

@@ -26,7 +26,7 @@ void apply_struct_fields_via_setters(uint32_t param_1,uint32_t param_2,uint8_t *
   if (iVar2 == 0) {
     uVar3 = 0;
 LAB_10501ffc:
-    (*(code *)0x104568a6/*ROM*/)(param_2,uVar3);
+    FUN_104568a6((int *)(param_2), (short)(uVar3));
   }
   else {
     if (iVar2 == 1) {
@@ -59,27 +59,27 @@ LAB_10501ffc:
     }
     uVar3 = 0xc;
   }
-  (*(code *)0x104569e0/*ROM*/)(param_2,uVar3);
+  FUN_104569e0((int *)(param_2), (ushort)(uVar3));
   uVar1 = *param_3;
 LAB_10502038:
-  (*(code *)0x10456860/*ROM*/)(param_2,uVar1);
-  (*(code *)0x104568dc/*ROM*/)(param_2,param_3[1]);
-  (*(code *)0x1045691c/*ROM*/)(param_2,param_3[2]);
-  (*(code *)0x1045695c/*ROM*/)(param_2,param_3[3]);
-  (*(code *)0x1045699e/*ROM*/)(param_2,param_3[4]);
-  (*(code *)0x10456a10/*ROM*/)(param_2,param_3[0x2c]);
-  (*(code *)0x10456a52/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x12));
-  (*(code *)0x10456a70/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x10));
-  (*(code *)0x10456a8e/*ROM*/)(param_2,*(uint32_t *)(param_3 + 0x20));
-  (*(code *)0x10456aae/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x16));
-  (*(code *)0x10456acc/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x14));
-  (*(code *)0x10456aea/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x18));
-  (*(code *)0x10456b08/*ROM*/)(param_2,*(uint32_t *)(param_3 + 0x1c));
-  (*(code *)0x10456b24/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x2e),*(uint16_t *)(param_3 + 0x30));
-  (*(code *)0x10456b64/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x32),*(uint16_t *)(param_3 + 0x34));
-  (*(code *)0x10456b96/*ROM*/)(param_2,*(uint16_t *)(param_3 + 0x36),*(uint16_t *)(param_3 + 0x38));
-  (*(code *)0x10456bd6/*ROM*/)(param_2,param_3 + 0x3c,*(uint32_t *)(param_3 + 0x44));
-  (*(code *)0x10456c10/*ROM*/)(param_2,*(uint32_t *)(param_3 + 0x24));
-  (*(code *)0x10456c30/*ROM*/)(param_2,*(uint32_t *)(param_3 + 0x28));
+  FUN_10456860((int *)(param_2), (int)(uVar1));
+  FUN_104568dc((int *)(param_2), (int)(param_3[1]));
+  FUN_1045691c((int *)(param_2), (int)(param_3[2]));
+  FUN_1045695c((int *)(param_2), (int)(param_3[3]));
+  FUN_1045699e((int *)(param_2), (int)(param_3[4]));
+  FUN_10456a10((int *)(param_2), (int)(param_3[0x2c]));
+  FUN_10456a52((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x12)));
+  FUN_10456a70((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x10)));
+  FUN_10456a8e((int *)(param_2), (uint)(*(uint32_t *)(param_3 + 0x20)));
+  FUN_10456aae((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x16)));
+  FUN_10456acc((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x14)));
+  FUN_10456aea((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x18)));
+  FUN_10456b08((int *)(param_2), (uint)(*(uint32_t *)(param_3 + 0x1c)));
+  FUN_10456b24((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x2e)), (ushort)(*(uint16_t *)(param_3 + 0x30)));
+  FUN_10456b64((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x32)), (ushort)(*(uint16_t *)(param_3 + 0x34)));
+  FUN_10456b96((int *)(param_2), (ushort)(*(uint16_t *)(param_3 + 0x36)), (ushort)(*(uint16_t *)(param_3 + 0x38)));
+  FUN_10456bd6((int *)(param_2), (uint32_t *)(param_3 + 0x3c), (uint32_t)(*(uint32_t *)(param_3 + 0x44)));
+  FUN_10456c10((int *)(param_2), (uint)(*(uint32_t *)(param_3 + 0x24)));
+  FUN_10456c30((int *)(param_2), (uint)(*(uint32_t *)(param_3 + 0x28)));
   return;
 }

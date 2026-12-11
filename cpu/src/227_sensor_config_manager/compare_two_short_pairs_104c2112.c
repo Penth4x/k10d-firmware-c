@@ -27,14 +27,16 @@ uint32_t compare_two_short_pairs_104c2112(int param_1,short *param_2,short *para
   int iVar4;
   int iVar5;
   uintptr_t sp;
-  int iStack_28;
-  int iStack_24;
-  uint8_t auStack_20 [8];
-  uint8_t auStack_18 [16];
-  
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int iStack_28;
+    int iStack_24;
+    uint8_t auStack_20[8];
+    uint8_t auStack_18[16];
+  } frame_;
   if ((((*param_2 != 0) && (param_2[1] != 0)) && (*param_2 != *param_3)) &&
      (param_2[1] != param_3[1])) {
-    iStack_24 = -1;
+    frame_.iStack_24 = -1;
     iVar3 = 0;
     iVar5 = 5;
     do {
@@ -46,10 +48,10 @@ uint32_t compare_two_short_pairs_104c2112(int param_1,short *param_2,short *para
       if (cVar2 != '\0') break;
       iVar3 = iVar3 + 1;
       iVar5 = iVar5 + -1;
-      iVar4 = iStack_24;
+      iVar4 = frame_.iStack_24;
     } while (iVar3 < 6);
-    iStack_24 = iVar4;
-    iStack_28 = -1;
+    frame_.iStack_24 = iVar4;
+    frame_.iStack_28 = -1;
     iVar3 = 0;
     iVar5 = 5;
     do {
@@ -61,17 +63,17 @@ uint32_t compare_two_short_pairs_104c2112(int param_1,short *param_2,short *para
       if (cVar2 != '\0') break;
       iVar3 = iVar3 + 1;
       iVar5 = iVar5 + -1;
-      iVar4 = iStack_28;
+      iVar4 = frame_.iStack_28;
     } while (iVar3 < 6);
-    iStack_28 = iVar4;
-    if ((iStack_24 != -1) && (iStack_28 != -1)) {
-      iVar3 = find_first_active_entry((int)param_2,iStack_24);
-      (*(code *)0x104c289e/*ROM*/)(auStack_20,iVar3);
-      iVar3 = find_first_active_entry((int)param_3,iStack_28);
-      (*(code *)0x104c289e/*ROM*/)(auStack_18,iVar3);
-      uVar1 = compare_two_structs_by_fields(param_1,auStack_20,auStack_18);
-      free_heap_if_flag_set_1045c56c(auStack_18,2);
-      free_heap_if_flag_set_1045c56c(auStack_20,2);
+    frame_.iStack_28 = iVar4;
+    if ((frame_.iStack_24 != -1) && (frame_.iStack_28 != -1)) {
+      iVar3 = find_first_active_entry((int)param_2,frame_.iStack_24);
+      (*(code *)0x104c289e/*ROM*/)(frame_.auStack_20,iVar3);
+      iVar3 = find_first_active_entry((int)param_3,frame_.iStack_28);
+      (*(code *)0x104c289e/*ROM*/)(frame_.auStack_18,iVar3);
+      uVar1 = compare_two_structs_by_fields(param_1,frame_.auStack_20,frame_.auStack_18);
+      free_heap_if_flag_set_1045c56c(frame_.auStack_18,2);
+      free_heap_if_flag_set_1045c56c(frame_.auStack_20,2);
       return uVar1;
     }
   }

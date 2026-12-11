@@ -22,29 +22,32 @@ uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
   int iVar2;
   uintptr_t sp;
   uint32_t *puVar3;
-  uint8_t auStack_14 [4];
-  uint8_t uStack_9;
-  
-  puVar3 = (uint32_t *)auStack_14;
+  /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_14[4];
+    uint8_t pad_0_[7];
+    uint8_t uStack_9;
+  } frame_;
+  puVar3 = (uint32_t *)frame_.auStack_14;
   if (param_2 == 0x220) {
-    iVar2 = return_constant_0x33((uint32_t)(&uStack_9));
+    iVar2 = return_constant_0x33((uint32_t)(&frame_.uStack_9));
     uVar1 = 0x220;
     iVar2 = iVar2 + 2;
   }
   else if (param_2 == 0x221) {
     uVar1 = 0x221;
     iVar2 = 0x8a;
-    puVar3 = (uint32_t *)auStack_14;
+    puVar3 = (uint32_t *)frame_.auStack_14;
   }
   else if (param_2 == 0x222) {
     uVar1 = 0x222;
     iVar2 = 0x12;
-    puVar3 = (uint32_t *)auStack_14;
+    puVar3 = (uint32_t *)frame_.auStack_14;
   }
   else if (param_2 == 0x223) {
     uVar1 = 0x223;
     iVar2 = 0xc6;
-    puVar3 = (uint32_t *)auStack_14;
+    puVar3 = (uint32_t *)frame_.auStack_14;
   }
   else {
     if (param_2 != 0x224) {
@@ -52,7 +55,7 @@ uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
     }
     uVar1 = 0x224;
     iVar2 = 8;
-    puVar3 = (uint32_t *)auStack_14;
+    puVar3 = (uint32_t *)frame_.auStack_14;
   }
   *puVar3 = 0;
   uVar1 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar1,7,iVar2,*puVar3);

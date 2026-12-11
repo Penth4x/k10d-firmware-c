@@ -30,19 +30,23 @@ void query_camera_property_table(int param_1)
   int iVar7;
   uintptr_t sp;
   uint32_t *puVar9;
-  uint8_t auStack_34 [4];
-  int aiStack_14 [3];
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[4];
+    uint8_t pad_0_[28];
+    int aiStack_14[3];
+  } frame_;
   int iVar8;
   
-  puVar9 = (uint32_t *)auStack_34;
+  puVar9 = (uint32_t *)frame_.auStack_34;
   piVar2 = (int *)get_or_init_singleton_object_10517512();
   iVar4 = param_1 + 0xc;
-  aiStack_14[1] = 0;
-  aiStack_14[2] = 0;
+  frame_.aiStack_14[1] = 0;
+  frame_.aiStack_14[2] = 0;
   iVar8 = 8;
   do {
     iVar7 = iVar8 + -4;
-    *(uint32_t *)(iVar7 + param_1 + 0x2c) = *(uint32_t *)((int)aiStack_14 + iVar8);
+    *(uint32_t *)(iVar7 + param_1 + 0x2c) = *(uint32_t *)((int)frame_.aiStack_14 + iVar8);
     iVar8 = iVar7;
   } while (iVar7 != 0);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xfe);
@@ -51,7 +55,7 @@ void query_camera_property_table(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x101);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
-  aiStack_14[0] = 0x18;
+  frame_.aiStack_14[0] = 0x18;
   sVar1 = *(short *)(*piVar2 + 0x18);
   pcVar5 = *(code **)(*piVar2 + 0x1c);
   *puVar9 = 0;
@@ -97,7 +101,7 @@ void query_camera_property_table(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xc613);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
-  psVar6 = (short *)(*piVar2 + aiStack_14[0]);
+  psVar6 = (short *)(*piVar2 + frame_.aiStack_14[0]);
   sVar1 = *psVar6;
   uVar3 = increment_callee_result_10519fe6(param_1 + 0x140);
   pcVar5 = *(code **)(psVar6 + 2);
@@ -120,8 +124,8 @@ void query_camera_property_table(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xc62e);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
-  sVar1 = *(short *)(*piVar2 + aiStack_14[0]);
-  pcVar5 = *(code **)((short *)(*piVar2 + aiStack_14[0]) + 2);
+  sVar1 = *(short *)(*piVar2 + frame_.aiStack_14[0]);
+  pcVar5 = *(code **)((short *)(*piVar2 + frame_.aiStack_14[0]) + 2);
   *puVar9 = 0;
   uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0xc634,1,0x13000);
   *(uint32_t *)(param_1 + 0x13c) = uVar3;

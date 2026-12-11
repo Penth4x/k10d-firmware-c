@@ -29,16 +29,21 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
   int iVar16;
   uintptr_t sp;
   uint8_t *puVar17;
-  uint8_t auStack_60 [16];
-  int iStack_3c;
-  uint32_t uStack_28;
-  uint16_t auStack_24 [3];
-  uint8_t uStack_1d;
-  uint16_t auStack_1c [4];
-  uint16_t auStack_14 [4];
-  uint32_t uStack_c;
-  
-  puVar17 = auStack_60;
+  /* stock frame offsets 0x60..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_60[16];
+    uint8_t pad_0_[20];
+    int iStack_3c;
+    uint8_t pad_1_[16];
+    uint32_t uStack_28;
+    uint16_t auStack_24[3];
+    uint8_t pad_2_[1];
+    uint8_t uStack_1d;
+    uint16_t auStack_1c[4];
+    uint16_t auStack_14[4];
+    uint32_t uStack_c;
+  } frame_;
+  puVar17 = frame_.auStack_60;
   uVar1 = *(uint8_t *)((int)param_3 + 0x859);
   set_struct_field_at_offset_4((int)param_3,0);
   iVar2 = read_virtual_property_field((int *)(param_1->field_0x18),(int)(1));
@@ -158,8 +163,8 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
     set_struct_field_at_offset_4((int)param_3,0);
     bVar14 = check_field_at_offset_0x18((int)param_1);
     if (bVar14) {
-      uStack_28 = read_struct_field_at_index_1046c7ca((int)param_3,0);
-      uStack_28 = uStack_28 & 0xffff;
+      frame_.uStack_28 = read_struct_field_at_index_1046c7ca((int)param_3,0);
+      frame_.uStack_28 = frame_.uStack_28 & 0xffff;
       uVar8 = read_struct_field_at_index_1046c7ca((int)param_3,1);
       uVar3 = read_struct_field_at_index_1046c7ca((int)param_3,2);
       uVar4 = read_struct_field_at_index_1046c7ca((int)param_3,3);
@@ -168,10 +173,10 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
       puVar17[3] = 0;
       puVar17[7] = 0;
       puVar17[0xb] = 0;
-      puVar7 = auStack_24;
+      puVar7 = frame_.auStack_24;
       puVar17[0xf] = 0;
       alloc_and_init_small_struct_1045c524(puVar7,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar17[3],puVar17[7],puVar17[0xb],puVar17[0xf]);
-      store_second_word(puVar7,uStack_28);
+      store_second_word(puVar7,frame_.uStack_28);
       set_clamped_byte_field(puVar7,uVar8 & 0xff);
       clamp_and_store_byte_at_offset3(puVar7,uVar3 & 0xff,0);
       store_capped_byte_at_offset(puVar7,uVar4 & 0xff);
@@ -183,12 +188,12 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
       iVar2 = 8;
       do {
         iVar11 = iVar2 + -1;
-        *(uint8_t *)((int)auStack_24 + iVar2 + 7) = *(uint8_t *)((int)auStack_24 + iVar2 + -1)
+        *(uint8_t *)((int)frame_.auStack_24 + iVar2 + 7) = *(uint8_t *)((int)frame_.auStack_24 + iVar2 + -1)
         ;
         iVar2 = iVar11;
       } while (iVar11 != 0);
-      forward_param_to_helper_1046c8e8(iVar16,auStack_24 + 4);
-      free_heap_if_flag_set_1045c56c(auStack_24 + 4,2);
+      forward_param_to_helper_1046c8e8(iVar16,frame_.auStack_24 + 4);
+      free_heap_if_flag_set_1045c56c(frame_.auStack_24 + 4,2);
       goto LAB_104d0da6;
     }
     break;
@@ -199,7 +204,7 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
     puVar17[3] = 0;
     puVar17[7] = 0;
     puVar17[0xb] = 0;
-    puVar7 = auStack_14;
+    puVar7 = frame_.auStack_14;
     puVar17[0xf] = 0;
     alloc_and_init_small_struct_1045c524(puVar7,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar17[3],puVar17[7],puVar17[0xb],puVar17[0xf]);
     collect_and_forward_object_state(uVar12,puVar7);
@@ -251,9 +256,9 @@ LAB_104d0da6:
   case 9:
     set_struct_field_at_offset_4((int)param_3,1);
     iVar2 = read_struct_field_at_index_1046c7ca((int)param_3,0);
-    uStack_c = 0;
-    uVar9 = read_setting_from_object((int)param_1,iVar2,&uStack_c);
-    uVar12 = uStack_c;
+    frame_.uStack_c = 0;
+    uVar9 = read_setting_from_object((int)param_1,iVar2,&frame_.uStack_c);
+    uVar12 = frame_.uStack_c;
 LAB_104d0eca:
     write_word_to_struct_array((int)param_3,uVar12,0);
     return uVar9;
@@ -292,7 +297,7 @@ LAB_104d0eca:
   case 0xb:
     set_struct_field_at_offset_4((int)param_3,0x28);
     iVar16 = 0;
-    iStack_3c = 7;
+    frame_.iStack_3c = 7;
     iVar2 = 0xb0;
     do {
       uVar12 = allocate_buffer_by_mode(param_1->field_0x8,iVar2,0);
@@ -307,8 +312,8 @@ LAB_104d0eca:
       write_word_to_struct_array((int)param_3,uVar12,iVar16 + 4);
       iVar16 = iVar16 + 5;
       iVar2 = iVar2 + 5;
-      iStack_3c = iStack_3c + -1;
-    } while (-1 < iStack_3c);
+      frame_.iStack_3c = frame_.iStack_3c + -1;
+    } while (-1 < frame_.iStack_3c);
     return 0;
   default:
     return 0x81;

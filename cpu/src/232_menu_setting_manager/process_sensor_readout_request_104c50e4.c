@@ -31,10 +31,13 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
   uint32_t uVar6;
   uintptr_t sp;
   uint32_t *puVar7;
-  uint8_t auStack_3c [8];
-  uint uStack_c;
-  
-  puVar7 = (uint32_t *)auStack_3c;
+  /* stock frame offsets 0x3c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_3c[8];
+    uint8_t pad_0_[40];
+    uint uStack_c;
+  } frame_;
+  puVar7 = (uint32_t *)frame_.auStack_3c;
   iVar5 = *(int *)((int)param_2 + 0x18);
   *(uint8_t *)(param_1 + 0x219) = 0;
   cVar4 = read_byte_at_offset_104c2842((char *)((int)param_2 + 0x34),iVar5);
@@ -64,11 +67,11 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
         extraout_r4 = prepare_and_dispatch_event_104be6aa(iVar2,param_1 + 0x18,iVar5,uVar3,*puVar7,puVar7[1]);
         iVar5 = 0;
         if (extraout_r4 != 0) {
-          uStack_c = 0;
+          frame_.uStack_c = 0;
           do {
-            eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&uStack_c,_DAT_105a2af0/*ROM*/);
-            eventflag_clr_flg((uint32_t *)(param_1 + 0x34),uStack_c);
-          } while ((uStack_c & 0xe000000) == 0);
+            eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
+            eventflag_clr_flg((uint32_t *)(param_1 + 0x34),frame_.uStack_c);
+          } while ((frame_.uStack_c & 0xe000000) == 0);
           branch_on_byte_at_fd98(*(uint32_t *)(param_1 + 0x48));
           if (*(int *)(param_1 + 0x40) == 0) {
             iVar5 = 0;

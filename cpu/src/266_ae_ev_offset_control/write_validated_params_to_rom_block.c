@@ -23,15 +23,15 @@ void write_validated_params_to_rom_block(uint32_t param_1,int param_2,uint16_t *
   uint32_t uVar2;
   
   param_2 = param_2 + 0x10;
-  (*(code *)0x104560d0/*ROM*/)(param_2,param_3[1]);
-  (*(code *)0x104560ee/*ROM*/)(param_2,*param_3);
-  (*(code *)0x1045610c/*ROM*/)(param_2,param_3[3]);
-  (*(code *)0x1045612a/*ROM*/)(param_2,param_3[2]);
+  FUN_104560d0((int *)(param_2), (ushort)(param_3[1]));
+  FUN_104560ee((int *)(param_2), (ushort)(*param_3));
+  FUN_1045610c((int *)(param_2), (ushort)(param_3[3]));
+  FUN_1045612a((int *)(param_2), (ushort)(param_3[2]));
   iVar1 = *(int *)(param_3 + 4);
   if (iVar1 == 0x600) {
     uVar2 = 0x600;
 LAB_1050286c:
-    (*(code *)0x10456148/*ROM*/)(param_2,uVar2);
+    FUN_10456148((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (0x600 < iVar1) {
@@ -89,12 +89,12 @@ LAB_1050286c:
     }
   }
 LAB_10502878:
-  (*(code *)0x1045616c/*ROM*/)(param_2,*(uint8_t *)(param_3 + 0xc));
+  FUN_1045616c((int *)(param_2), (int)(*(uint8_t *)(param_3 + 0xc)));
   iVar1 = *(int *)(param_3 + 0xe);
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_105028aa:
-    (*(code *)0x104561a8/*ROM*/)(param_2,uVar2);
+    FUN_104561a8((int *)(param_2), (short)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -114,7 +114,7 @@ LAB_105028aa:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_105028da:
-    (*(code *)0x104561bc/*ROM*/)(param_2,uVar2);
+    FUN_104561bc((int *)(param_2), (short)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -134,7 +134,7 @@ LAB_105028da:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_1050290a:
-    (*(code *)0x104561d0/*ROM*/)(param_2,uVar2);
+    FUN_104561d0((int *)(param_2), (short)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -154,7 +154,7 @@ LAB_1050290a:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_1050293a:
-    (*(code *)0x104561e4/*ROM*/)(param_2,uVar2);
+    FUN_104561e4((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -174,7 +174,7 @@ LAB_1050293a:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_1050297c:
-    (*(code *)0x10456226/*ROM*/)(param_2,uVar2);
+    FUN_10456226((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x1000) {
@@ -204,9 +204,9 @@ LAB_1050297c:
     if (iVar1 != 0x3000) goto LAB_105029ca;
     uVar2 = 0x3000;
   }
-  (*(code *)0x1045624c/*ROM*/)(param_2,uVar2);
+  FUN_1045624c((int *)(param_2), (ushort)(uVar2));
 LAB_105029ca:
-  (*(code *)0x10456272/*ROM*/)(param_2,param_3[0xb]);
-  (*(code *)0x10456298/*ROM*/)(param_2,param_3[10]);
+  FUN_10456272((int *)(param_2), (ushort)(param_3[0xb]));
+  FUN_10456298((int *)(param_2), (ushort)(param_3[10]));
   return;
 }

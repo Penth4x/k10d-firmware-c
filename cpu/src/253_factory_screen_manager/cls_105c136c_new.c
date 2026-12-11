@@ -30,9 +30,13 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
   int iVar12;
   int iVar13;
   uintptr_t sp;
-  cls_105b4bbc *apcStack_34 [5];
+  /* stock frame offsets 0x34..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    cls_105b4bbc* apcStack_34[5];
+    uint8_t pad_0_[8];
+    uint8_t auStack_18[4];
+  } frame_;
   uint8_t local_20 [8];
-  uint8_t auStack_18 [4];
   struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
     uint32_t uStack_14;  /* +0x00 */
     uint8_t local_10[8];  /* +0x04 */
@@ -79,34 +83,34 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
       cls_105b3d9c_new(pcVar8);
     }
     (((vtbl_entry*)(iVar12))[16].fn)((int)puVar5 + (int)sVar1,pcVar8,0);
-    uVar10 = (uintptr_t)(apcStack_34 + 5);
+    uVar10 = (uintptr_t)(frame_.apcStack_34 + 5);
     piVar11 = (int *)alloc_two_word_pair_1045c3dc((uint32_t *)uVar10,0x10,0x10);
     add_two_structs_into_param1(_cfg_14.local_10,(int *)puVar6,piVar11);
     iVar12 = 8;
     do {
       iVar13 = iVar12 + -4;
-      *(uint32_t *)(iVar13 + (int)(apcStack_34 + 3)) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar12);
+      *(uint32_t *)(iVar13 + (int)(frame_.apcStack_34 + 3)) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar12);
       iVar12 = iVar13;
     } while (iVar13 != 0);
-    ppcVar2 = apcStack_34 + 1;
-    apcStack_34[1] = apcStack_34[3];
-    apcStack_34[2] = apcStack_34[4];
+    ppcVar2 = frame_.apcStack_34 + 1;
+    frame_.apcStack_34[1] = frame_.apcStack_34[3];
+    frame_.apcStack_34[2] = frame_.apcStack_34[4];
     dispatch_two_word_event(piVar9,ppcVar2);
     free_heap_if_flagged_1045c402(ppcVar2,2);
-    free_heap_if_flagged_1045c402(apcStack_34 + 3,2);
+    free_heap_if_flagged_1045c402(frame_.apcStack_34 + 3,2);
     free_heap_if_flagged_1045c402((void *)uVar10,2);
-    uVar3 = (uintptr_t)(apcStack_34 + 7);
-    apcStack_34[0] = (cls_105b4bbc *)puVar5;
+    uVar3 = (uintptr_t)(frame_.apcStack_34 + 7);
+    frame_.apcStack_34[0] = (cls_105b4bbc *)puVar5;
     piVar9 = (int *)alloc_two_word_pair_1045c3dc((uint32_t *)uVar3,8,8);
-    add_two_structs_into_param1(apcStack_34 + 1,(int *)puVar6,piVar9);
+    add_two_structs_into_param1(frame_.apcStack_34 + 1,(int *)puVar6,piVar9);
     iVar12 = 8;
     do {
       iVar13 = iVar12 + -4;
-      *(uint32_t *)((int)apcStack_34 + iVar12 + 0x10U) =
-           *(uint32_t *)((int)apcStack_34 + iVar12);
+      *(uint32_t *)((int)frame_.apcStack_34 + iVar12 + 0x10U) =
+           *(uint32_t *)((int)frame_.apcStack_34 + iVar12);
       iVar12 = iVar13;
     } while (iVar13 != 0);
-    dispatch_two_word_event((uint32_t *)(apcStack_34[0]),(uint32_t *)(uVar10));
+    dispatch_two_word_event((uint32_t *)(frame_.apcStack_34[0]),(uint32_t *)(uVar10));
     free_heap_if_flagged_1045c402((void *)uVar10,2);
     free_heap_if_flagged_1045c402(ppcVar2,2);
     free_heap_if_flagged_1045c402((void *)uVar3,2);

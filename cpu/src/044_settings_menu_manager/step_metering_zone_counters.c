@@ -40,59 +40,62 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
   ushort *puVar15;
   uintptr_t sp;
   uint *puVar16;
-  uint8_t auStack_88 [20];
-  uint16_t *apuStack_6c [4];
-  uint16_t *puStack_5c;
-  uint16_t *puStack_58;
-  uint16_t *puStack_54;
-  uint16_t *puStack_50;
-  uint16_t *puStack_4c;
-  uint16_t *puStack_48;
-  uint16_t *puStack_44;
-  uint16_t *puStack_40;
-  uint16_t *puStack_3c;
-  uint16_t *puStack_38;
-  uint16_t *puStack_34;
-  uint16_t *puStack_30;
-  uint16_t *puStack_2c;
-  uint16_t *puStack_28;
-  uint16_t *puStack_24;
-  uint16_t *puStack_20;
-  uint16_t *puStack_1c;
-  uint16_t *puStack_18;
-  uint16_t *puStack_14;
-  uint16_t *puStack_10;
-  uint16_t *puStack_c;
-  
-  puVar16 = (uint *)auStack_88;
+  /* stock frame offsets 0x88..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_88[20];
+    uint8_t pad_0_[8];
+    uint16_t* apuStack_6c[4];
+    uint16_t* puStack_5c;
+    uint16_t* puStack_58;
+    uint16_t* puStack_54;
+    uint16_t* puStack_50;
+    uint16_t* puStack_4c;
+    uint16_t* puStack_48;
+    uint16_t* puStack_44;
+    uint16_t* puStack_40;
+    uint16_t* puStack_3c;
+    uint16_t* puStack_38;
+    uint16_t* puStack_34;
+    uint16_t* puStack_30;
+    uint16_t* puStack_2c;
+    uint16_t* puStack_28;
+    uint16_t* puStack_24;
+    uint16_t* puStack_20;
+    uint16_t* puStack_1c;
+    uint16_t* puStack_18;
+    uint16_t* puStack_14;
+    uint16_t* puStack_10;
+    uint16_t* puStack_c;
+  } frame_;
+  puVar16 = (uint *)frame_.auStack_88;
   dispatch_event_0x29_via_vtable((cls_105643d0 *)param_1,param_2,param_3);
-  apuStack_6c[0] = &param_1->field_0x54;
-  apuStack_6c[1] = &param_1->field_0x56;
-  apuStack_6c[2] = &param_1->field_0x58;
-  apuStack_6c[3] = &param_1->field_0x5a;
-  puStack_5c = &param_1->field_0x5c;
-  puStack_58 = &param_1->field_0x5e;
-  puStack_54 = &param_1->field_0x60;
-  puStack_50 = &param_1->field_0x62;
-  puStack_4c = &param_1->field_0x64;
-  puStack_48 = &param_1->field_0x66;
-  puStack_44 = &param_1->field_0x68;
-  puStack_40 = &param_1->field_0x6a;
-  puStack_3c = &param_1->field_0x6c;
-  puStack_38 = &param_1->field_0x6e;
-  puStack_34 = &param_1->field_0x70;
-  puStack_30 = &param_1->field_0x72;
-  puStack_2c = &param_1->field_0x74;
-  puStack_28 = &param_1->field_0x76;
-  puStack_24 = &param_1->field_0x78;
-  puStack_20 = &param_1->field_0x7a;
-  puStack_1c = &param_1->field_0x7c;
-  puStack_18 = &param_1->field_0x7e;
-  puStack_14 = &param_1->field_0x80;
-  puStack_10 = &param_1->field_0x82;
-  puStack_c = &param_1->field_0x84;
+  frame_.apuStack_6c[0] = &param_1->field_0x54;
+  frame_.apuStack_6c[1] = &param_1->field_0x56;
+  frame_.apuStack_6c[2] = &param_1->field_0x58;
+  frame_.apuStack_6c[3] = &param_1->field_0x5a;
+  frame_.puStack_5c = &param_1->field_0x5c;
+  frame_.puStack_58 = &param_1->field_0x5e;
+  frame_.puStack_54 = &param_1->field_0x60;
+  frame_.puStack_50 = &param_1->field_0x62;
+  frame_.puStack_4c = &param_1->field_0x64;
+  frame_.puStack_48 = &param_1->field_0x66;
+  frame_.puStack_44 = &param_1->field_0x68;
+  frame_.puStack_40 = &param_1->field_0x6a;
+  frame_.puStack_3c = &param_1->field_0x6c;
+  frame_.puStack_38 = &param_1->field_0x6e;
+  frame_.puStack_34 = &param_1->field_0x70;
+  frame_.puStack_30 = &param_1->field_0x72;
+  frame_.puStack_2c = &param_1->field_0x74;
+  frame_.puStack_28 = &param_1->field_0x76;
+  frame_.puStack_24 = &param_1->field_0x78;
+  frame_.puStack_20 = &param_1->field_0x7a;
+  frame_.puStack_1c = &param_1->field_0x7c;
+  frame_.puStack_18 = &param_1->field_0x7e;
+  frame_.puStack_14 = &param_1->field_0x80;
+  frame_.puStack_10 = &param_1->field_0x82;
+  frame_.puStack_c = &param_1->field_0x84;
   iVar9 = param_1->field_0x50;
-  puVar15 = apuStack_6c[iVar9];
+  puVar15 = frame_.apuStack_6c[iVar9];
   switch(param_2) {
   case 0:
   case 1:
@@ -187,43 +190,43 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
               iVar9 = 0;
               do {
                 if ((((iVar9 != 0) && (iVar9 != 2)) && (iVar9 != 0xc)) && (iVar9 != 0xe)) {
-                  if (*(ushort *)((int)apuStack_6c[0] + iVar9) < 0x3f) {
-                    sVar13 = *(ushort *)((int)apuStack_6c[0] + iVar9) + 1;
+                  if (*(ushort *)((int)frame_.apuStack_6c[0] + iVar9) < 0x3f) {
+                    sVar13 = *(ushort *)((int)frame_.apuStack_6c[0] + iVar9) + 1;
                   }
                   else {
                     sVar13 = 0;
                   }
-                  *(short *)((int)apuStack_6c[0] + iVar9) = sVar13;
+                  *(short *)((int)frame_.apuStack_6c[0] + iVar9) = sVar13;
                 }
                 iVar11 = iVar9 + 2;
                 if (((iVar11 != 0) && (iVar11 != 2)) && ((iVar11 != 0xc && (iVar11 != 0xe)))) {
-                  if (*(ushort *)((int)apuStack_6c[0] + iVar11) < 0x3f) {
-                    sVar13 = *(ushort *)((int)apuStack_6c[0] + iVar11) + 1;
+                  if (*(ushort *)((int)frame_.apuStack_6c[0] + iVar11) < 0x3f) {
+                    sVar13 = *(ushort *)((int)frame_.apuStack_6c[0] + iVar11) + 1;
                   }
                   else {
                     sVar13 = 0;
                   }
-                  *(short *)((int)apuStack_6c[0] + iVar11) = sVar13;
+                  *(short *)((int)frame_.apuStack_6c[0] + iVar11) = sVar13;
                 }
                 iVar11 = iVar9 + 4;
                 if (((iVar11 != 0) && (iVar11 != 2)) && ((iVar11 != 0xc && (iVar11 != 0xe)))) {
-                  if (*(ushort *)((int)apuStack_6c[0] + iVar11) < 0x3f) {
-                    sVar13 = *(ushort *)((int)apuStack_6c[0] + iVar11) + 1;
+                  if (*(ushort *)((int)frame_.apuStack_6c[0] + iVar11) < 0x3f) {
+                    sVar13 = *(ushort *)((int)frame_.apuStack_6c[0] + iVar11) + 1;
                   }
                   else {
                     sVar13 = 0;
                   }
-                  *(short *)((int)apuStack_6c[0] + iVar11) = sVar13;
+                  *(short *)((int)frame_.apuStack_6c[0] + iVar11) = sVar13;
                 }
                 iVar11 = iVar9 + 6;
                 if ((((iVar11 != 0) && (iVar11 != 2)) && (iVar11 != 0xc)) && (iVar11 != 0xe)) {
-                  if (*(ushort *)((int)apuStack_6c[0] + iVar11) < 0x3f) {
-                    sVar13 = *(ushort *)((int)apuStack_6c[0] + iVar11) + 1;
+                  if (*(ushort *)((int)frame_.apuStack_6c[0] + iVar11) < 0x3f) {
+                    sVar13 = *(ushort *)((int)frame_.apuStack_6c[0] + iVar11) + 1;
                   }
                   else {
                     sVar13 = 0;
                   }
-                  *(short *)((int)apuStack_6c[0] + iVar11) = sVar13;
+                  *(short *)((int)frame_.apuStack_6c[0] + iVar11) = sVar13;
                 }
                 iVar12 = iVar12 + -1;
                 iVar9 = iVar9 + 8;
@@ -247,7 +250,7 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
         }
         iVar9 = 0x12;
       }
-      *(short *)(iVar9 + (int)apuStack_6c[0]) = sVar13;
+      *(short *)(iVar9 + (int)frame_.apuStack_6c[0]) = sVar13;
     }
     break;
   case 0xe:
@@ -329,43 +332,43 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
           iVar9 = 0;
           do {
             if ((((iVar9 != 0) && (iVar9 != 2)) && (iVar9 != 0xc)) && (iVar9 != 0xe)) {
-              if (*(short *)((int)apuStack_6c[0] + iVar9) == 0) {
+              if (*(short *)((int)frame_.apuStack_6c[0] + iVar9) == 0) {
                 sVar13 = 0x3f;
               }
               else {
-                sVar13 = *(short *)((int)apuStack_6c[0] + iVar9) + -1;
+                sVar13 = *(short *)((int)frame_.apuStack_6c[0] + iVar9) + -1;
               }
-              *(short *)((int)apuStack_6c[0] + iVar9) = sVar13;
+              *(short *)((int)frame_.apuStack_6c[0] + iVar9) = sVar13;
             }
             iVar11 = iVar9 + 2;
             if (((iVar11 != 0) && (iVar11 != 2)) && ((iVar11 != 0xc && (iVar11 != 0xe)))) {
-              if (*(short *)((int)apuStack_6c[0] + iVar11) == 0) {
+              if (*(short *)((int)frame_.apuStack_6c[0] + iVar11) == 0) {
                 sVar13 = 0x3f;
               }
               else {
-                sVar13 = *(short *)((int)apuStack_6c[0] + iVar11) + -1;
+                sVar13 = *(short *)((int)frame_.apuStack_6c[0] + iVar11) + -1;
               }
-              *(short *)((int)apuStack_6c[0] + iVar11) = sVar13;
+              *(short *)((int)frame_.apuStack_6c[0] + iVar11) = sVar13;
             }
             iVar11 = iVar9 + 4;
             if (((iVar11 != 0) && (iVar11 != 2)) && ((iVar11 != 0xc && (iVar11 != 0xe)))) {
-              if (*(short *)((int)apuStack_6c[0] + iVar11) == 0) {
+              if (*(short *)((int)frame_.apuStack_6c[0] + iVar11) == 0) {
                 sVar13 = 0x3f;
               }
               else {
-                sVar13 = *(short *)((int)apuStack_6c[0] + iVar11) + -1;
+                sVar13 = *(short *)((int)frame_.apuStack_6c[0] + iVar11) + -1;
               }
-              *(short *)((int)apuStack_6c[0] + iVar11) = sVar13;
+              *(short *)((int)frame_.apuStack_6c[0] + iVar11) = sVar13;
             }
             iVar11 = iVar9 + 6;
             if ((((iVar11 != 0) && (iVar11 != 2)) && (iVar11 != 0xc)) && (iVar11 != 0xe)) {
-              if (*(short *)((int)apuStack_6c[0] + iVar11) == 0) {
+              if (*(short *)((int)frame_.apuStack_6c[0] + iVar11) == 0) {
                 sVar13 = 0x3f;
               }
               else {
-                sVar13 = *(short *)((int)apuStack_6c[0] + iVar11) + -1;
+                sVar13 = *(short *)((int)frame_.apuStack_6c[0] + iVar11) + -1;
               }
-              *(short *)((int)apuStack_6c[0] + iVar11) = sVar13;
+              *(short *)((int)frame_.apuStack_6c[0] + iVar11) = sVar13;
             }
             iVar12 = iVar12 + -1;
             iVar9 = iVar9 + 8;

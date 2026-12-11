@@ -26,10 +26,13 @@ void init_subobject_with_pointers(int param_1,uint8_t param_2)
   int iVar3;
   uintptr_t sp;
   int *piVar4;
-  uint8_t auStack_2c [4];
-  uint8_t uStack_9;
-  
-  piVar4 = (int *)auStack_2c;
+  /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2c[4];
+    uint8_t pad_0_[31];
+    uint8_t uStack_9;
+  } frame_;
+  piVar4 = (int *)frame_.auStack_2c;
   **(int **)(param_1 + 0x7fc) = param_1 + 0x6cc;
   *(int *)(*(int *)(param_1 + 0x7fc) + 4) = param_1 + 0x6e8;
   *(int *)(*(int *)(param_1 + 0x7fc) + 8) = param_1 + 0x704;
@@ -49,7 +52,7 @@ void init_subobject_with_pointers(int param_1,uint8_t param_2)
     iVar1 = param_1 + 0x6cc;
   }
   *piVar4 = param_1 + 0x6a8;
-  compute_centered_range_bounds(&uStack_9,iVar1,param_1 + 0x704,(short *)(param_1 + 0x6a6),(short *)*piVar4);
+  compute_centered_range_bounds(&frame_.uStack_9,iVar1,param_1 + 0x704,(short *)(param_1 + 0x6a6),(short *)*piVar4);
   *(short *)(param_1 + 0x6aa) = (short)((int)(uint)*(ushort *)(param_1 + 0x6a6) >> 1);
   *(short *)(param_1 + 0x6ac) = (short)((int)(uint)*(ushort *)(param_1 + 0x6a8) >> 1);
   return;
