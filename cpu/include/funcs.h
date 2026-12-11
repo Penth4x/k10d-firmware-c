@@ -14059,6 +14059,7 @@ void write_status_byte_to_task_block(void);
 void write_word_to_memory(void);
 uint32_t zero_if_flag_set(uint32_t param_1);
 /* recovered from the original code region (add_recovered_functions.py) */
+void FUN_1048e42e(int param_1,uint16_t *param_2);
 void key_record_store(int param_1,int param_2,int param_3,int param_4,int param_5);
 uint32_t return_0_stub_10011934(void);
 uint32_t return_1_stub_103905b6(void);
