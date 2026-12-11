@@ -19,13 +19,13 @@
 void dispatch_seven_byte_command(int param_1,uint8_t *param_2)
 
 {
-  (*(code *)0x10453dea/*ROM*/)(*(uint32_t *)(param_1 + 0x14),param_2[2]);
-  (*(code *)0x10453e32/*ROM*/)(*(uint32_t *)(param_1 + 0x14),param_2[2]);
-  (*(code *)0x10453e7a/*ROM*/)(*(uint32_t *)(param_1 + 0x14),param_2[2]);
-  (*(code *)0x10453cc2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),*param_2);
-  (*(code *)0x10453d0e/*ROM*/)(*(uint32_t *)(param_1 + 0x14),param_2[1]);
-  (*(code *)0x10453d5a/*ROM*/)(*(uint32_t *)(param_1 + 0x14),param_2[3]);
-  (*(code *)0x10453da2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),param_2[4]);
+  FUN_10453dea((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[2]));
+  FUN_10453e32((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[2]));
+  FUN_10453e7a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[2]));
+  FUN_10453cc2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(*param_2));
+  FUN_10453d0e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[1]));
+  FUN_10453d5a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[3]));
+  FUN_10453da2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[4]));
   invoke_vtable_slot_by_flag_104fa86a(*(uint32_t *)(param_1 + 0x10),*param_2);
   invoke_vtable_slot_by_flag_104fa8a0(*(uint32_t *)(param_1 + 0x10),param_2[1]);
   return;

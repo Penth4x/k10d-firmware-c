@@ -47,27 +47,32 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
   int iVar21;
   uint uVar22;
   uintptr_t sp;
-  int iStack_294;
-  uint8_t *puStack_28c;
-  byte *pbStack_278;
-  uint8_t *puStack_274;
-  uint8_t *puStack_270;
-  byte abStack_250 [576];
-  uint8_t auStack_10 [4];
-  uint8_t auStack_c [4];
-  uint8_t auStack_8 [4];
-  
+  /* stock frame offsets 0x294..0x4: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int iStack_294;
+    uint8_t pad_0_[4];
+    uint8_t* puStack_28c;
+    uint8_t pad_1_[16];
+    byte* pbStack_278;
+    uint8_t* puStack_274;
+    uint8_t* puStack_270;
+    uint8_t pad_2_[28];
+    byte abStack_250[576];
+    uint8_t auStack_10[4];
+    uint8_t auStack_c[4];
+    uint8_t auStack_8[4];
+  } frame_;
   uVar15 = (uint)param_6;
   iVar7 = (int)uVar15 >> 1;
   iVar20 = iVar7 * ((int)(uint)param_7 >> 1);
   iVar14 = uVar15 * param_7 + param_5;
-  puStack_28c = (uint8_t *)(param_5 + param_3 + (param_4 & 0xffff) * uVar15);
+  frame_.puStack_28c = (uint8_t *)(param_5 + param_3 + (param_4 & 0xffff) * uVar15);
   iVar8 = ((int)param_4 >> 1) * iVar7;
   iVar21 = iVar14 + iVar20;
   iVar19 = param_3 >> 1;
-  puStack_270 = (uint8_t *)(iVar14 + iVar8 + iVar19);
-  puStack_274 = (uint8_t *)(iVar21 + iVar8 + iVar19);
-  pbStack_278 = (byte *)(iVar20 + iVar21 + param_4 * iVar7 + iVar19);
+  frame_.puStack_270 = (uint8_t *)(iVar14 + iVar8 + iVar19);
+  frame_.puStack_274 = (uint8_t *)(iVar21 + iVar8 + iVar19);
+  frame_.pbStack_278 = (byte *)(iVar20 + iVar21 + param_4 * iVar7 + iVar19);
   iVar20 = (uint)param_8 * 3;
   uVar2 = (DAT_105984dc/*ROM*/)[iVar20];
   uVar3 = (&DAT_105984de/*ROM*/)[iVar20];
@@ -83,7 +88,7 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
     uVar6 = (&DAT_105984de/*ROM*/)[iVar20];
     uVar9 = (&DAT_105984dd/*ROM*/)[iVar20];
   }
-  pbVar11 = abStack_250;
+  pbVar11 = frame_.abStack_250;
   iVar20 = 0;
   do {
     uVar18 = 0;
@@ -460,92 +465,92 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
     iVar20 = iVar20 + 1;
   } while (iVar20 < 0x30);
   iVar20 = 0;
-  pbVar11 = abStack_250;
-  auStack_10[0] = uVar5;
-  auStack_10[1] = 0;
-  auStack_10[2] = uVar2;
-  auStack_10[3] = uVar2;
+  pbVar11 = frame_.abStack_250;
+  frame_.auStack_10[0] = uVar5;
+  frame_.auStack_10[1] = 0;
+  frame_.auStack_10[2] = uVar2;
+  frame_.auStack_10[3] = uVar2;
   do {
     iVar8 = 1;
-    puVar12 = puStack_28c;
+    puVar12 = frame_.puStack_28c;
     do {
       uVar15 = (uint)*pbVar11;
-      *puVar12 = auStack_10[(int)uVar15 >> 6];
-      puVar12[1] = auStack_10[(int)uVar15 >> 4 & 3];
-      puVar12[2] = auStack_10[(int)uVar15 >> 2 & 3];
-      puVar12[3] = auStack_10[uVar15 & 3];
+      *puVar12 = frame_.auStack_10[(int)uVar15 >> 6];
+      puVar12[1] = frame_.auStack_10[(int)uVar15 >> 4 & 3];
+      puVar12[2] = frame_.auStack_10[(int)uVar15 >> 2 & 3];
+      puVar12[3] = frame_.auStack_10[uVar15 & 3];
       uVar15 = (uint)pbVar11[1];
-      puVar12[4] = auStack_10[(int)uVar15 >> 6];
-      puVar12[5] = auStack_10[(int)uVar15 >> 4 & 3];
-      puVar12[6] = auStack_10[(int)uVar15 >> 2 & 3];
-      puVar12[7] = auStack_10[uVar15 & 3];
+      puVar12[4] = frame_.auStack_10[(int)uVar15 >> 6];
+      puVar12[5] = frame_.auStack_10[(int)uVar15 >> 4 & 3];
+      puVar12[6] = frame_.auStack_10[(int)uVar15 >> 2 & 3];
+      puVar12[7] = frame_.auStack_10[uVar15 & 3];
       uVar15 = (uint)pbVar11[2];
       pbVar11 = pbVar11 + 3;
-      puVar12[8] = auStack_10[(int)uVar15 >> 6];
-      puVar12[9] = auStack_10[(int)uVar15 >> 4 & 3];
-      puVar12[10] = auStack_10[(int)uVar15 >> 2 & 3];
-      puVar12[0xb] = auStack_10[uVar15 & 3];
+      puVar12[8] = frame_.auStack_10[(int)uVar15 >> 6];
+      puVar12[9] = frame_.auStack_10[(int)uVar15 >> 4 & 3];
+      puVar12[10] = frame_.auStack_10[(int)uVar15 >> 2 & 3];
+      puVar12[0xb] = frame_.auStack_10[uVar15 & 3];
       iVar8 = iVar8 + -1;
       puVar12 = puVar12 + 0xc;
     } while (-1 < iVar8);
     iVar20 = iVar20 + 1;
-    puStack_28c = puStack_28c + param_6;
+    frame_.puStack_28c = frame_.puStack_28c + param_6;
   } while (iVar20 < 0x30);
-  auStack_c[0] = uVar6;
-  auStack_c[1] = 0x80;
-  pbVar11 = abStack_250;
-  auStack_c[2] = uVar3;
-  auStack_c[3] = uVar3;
-  auStack_8[1] = 0x80;
-  auStack_8[0] = uVar9;
+  frame_.auStack_c[0] = uVar6;
+  frame_.auStack_c[1] = 0x80;
+  pbVar11 = frame_.abStack_250;
+  frame_.auStack_c[2] = uVar3;
+  frame_.auStack_c[3] = uVar3;
+  frame_.auStack_8[1] = 0x80;
+  frame_.auStack_8[0] = uVar9;
   uVar15 = 0;
-  auStack_8[2] = uVar4;
-  auStack_8[3] = uVar4;
+  frame_.auStack_8[2] = uVar4;
+  frame_.auStack_8[3] = uVar4;
   do {
     if ((uVar15 & 1) == 0) {
       pbVar11 = pbVar11 + 6;
     }
     else {
       iVar20 = 1;
-      puVar12 = puStack_270;
-      puVar16 = puStack_274;
+      puVar12 = frame_.puStack_270;
+      puVar16 = frame_.puStack_274;
       do {
         bVar10 = *pbVar11;
         uVar22 = (int)(uint)bVar10 >> 4 & 3;
-        *puVar12 = auStack_c[uVar22];
+        *puVar12 = frame_.auStack_c[uVar22];
         uVar17 = bVar10 & 3;
-        *puVar16 = auStack_8[uVar22];
-        puVar12[1] = auStack_c[uVar17];
-        puVar16[1] = auStack_8[uVar17];
+        *puVar16 = frame_.auStack_8[uVar22];
+        puVar12[1] = frame_.auStack_c[uVar17];
+        puVar16[1] = frame_.auStack_8[uVar17];
         bVar10 = pbVar11[1];
         uVar17 = (int)(uint)bVar10 >> 4 & 3;
-        puVar12[2] = auStack_c[uVar17];
-        puVar16[2] = auStack_8[uVar17];
+        puVar12[2] = frame_.auStack_c[uVar17];
+        puVar16[2] = frame_.auStack_8[uVar17];
         uVar17 = bVar10 & 3;
-        puVar12[3] = auStack_c[uVar17];
-        puVar16[3] = auStack_8[uVar17];
+        puVar12[3] = frame_.auStack_c[uVar17];
+        puVar16[3] = frame_.auStack_8[uVar17];
         bVar10 = pbVar11[2];
         pbVar11 = pbVar11 + 3;
         uVar17 = (int)(uint)bVar10 >> 4 & 3;
-        puVar12[4] = auStack_c[uVar17];
-        puVar16[4] = auStack_8[uVar17];
+        puVar12[4] = frame_.auStack_c[uVar17];
+        puVar16[4] = frame_.auStack_8[uVar17];
         uVar17 = bVar10 & 3;
-        puVar12[5] = auStack_c[uVar17];
-        puVar16[5] = auStack_8[uVar17];
+        puVar12[5] = frame_.auStack_c[uVar17];
+        puVar16[5] = frame_.auStack_8[uVar17];
         puVar16 = puVar16 + 6;
         iVar20 = iVar20 + -1;
         puVar12 = puVar12 + 6;
       } while (-1 < iVar20);
-      puStack_270 = puStack_270 + iVar7;
-      puStack_274 = puStack_274 + iVar7;
+      frame_.puStack_270 = frame_.puStack_270 + iVar7;
+      frame_.puStack_274 = frame_.puStack_274 + iVar7;
     }
     uVar15 = uVar15 + 1;
   } while ((int)uVar15 < 0x30);
-  pbVar11 = abStack_250;
-  iStack_294 = 0;
+  pbVar11 = frame_.abStack_250;
+  frame_.iStack_294 = 0;
 code_r0x105349c0:
   iVar20 = 1;
-  pbVar13 = pbStack_278;
+  pbVar13 = frame_.pbStack_278;
   do {
     bVar1 = *pbVar11;
     uVar15 = (uint)bVar1;
@@ -666,9 +671,9 @@ LAB_10534b80:
     if (iVar20 < 0) break;
     pbVar13 = pbVar13 + 6;
   } while( true );
-  pbStack_278 = pbStack_278 + iVar7;
-  iStack_294 = iStack_294 + 1;
-  if (0x2f < iStack_294) {
+  frame_.pbStack_278 = frame_.pbStack_278 + iVar7;
+  frame_.iStack_294 = frame_.iStack_294 + 1;
+  if (0x2f < frame_.iStack_294) {
     return;
   }
   goto code_r0x105349c0;

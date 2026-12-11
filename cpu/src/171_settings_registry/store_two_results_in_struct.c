@@ -22,7 +22,7 @@ uint32_t store_two_results_in_struct(int param_1,uint8_t *param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x10544148/*ROM*/)(param_2);
+  uVar1 = FUN_10544148((void *)(param_2));
   *(uint32_t *)(param_1 + 4) = uVar1;
   uVar1 = clear_entry_flags_in_table((void *)_DAT_80010030/*SDRAM*/,param_2);
   return uVar1;

@@ -30,11 +30,13 @@ void issue_mode_dependent_virtual_calls(int param_1,int param_2,int param_3)
   int iVar9;
   int iVar10;
   uintptr_t sp;
-  int iStack_24;
-  uint32_t auStack_20 [2];
-  uint32_t auStack_18 [2];
-  uint32_t auStack_10 [2];
-  
+  /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int iStack_24;
+    uint32_t auStack_20[2];
+    uint32_t auStack_18[2];
+    uint32_t auStack_10[2];
+  } frame_;
   uVar2 = 0x108 - uRam10569fc4 & 0xffff;
   if (param_2 == 0) {
     param_1 = param_1 + 8;
@@ -56,7 +58,7 @@ void issue_mode_dependent_virtual_calls(int param_1,int param_2,int param_3)
     iVar5 = menu_item_register(param_1,0x2040008);
     iVar9 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar9 + 0x10);
-    puVar7 = auStack_20;
+    puVar7 = frame_.auStack_20;
     uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(puVar7,0x20,0x108));
     (((vtbl_entry*)(iVar9))[2].fn)(iVar5 + sVar1,uVar6);
     free_heap_block_if_flagged_1045bc54(puVar7,2);
@@ -132,7 +134,7 @@ void issue_mode_dependent_virtual_calls(int param_1,int param_2,int param_3)
     iVar3 = menu_item_register(param_1,0x204000e);
     iVar5 = *(int *)(iVar3 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
-    puVar7 = auStack_18;
+    puVar7 = frame_.auStack_18;
     uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(puVar7,iVar4,0x108));
     (((vtbl_entry*)(iVar5))[2].fn)(iVar3 + sVar1,uVar6);
     free_heap_block_if_flagged_1045bc54(puVar7,2);
@@ -175,18 +177,18 @@ void issue_mode_dependent_virtual_calls(int param_1,int param_2,int param_3)
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)
               (iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),param_3);
     if (param_3 == 0) {
-      iStack_24 = 200;
+      frame_.iStack_24 = 200;
       iVar4 = 0x158;
     }
     else {
-      iStack_24 = 0x98;
+      frame_.iStack_24 = 0x98;
       iVar4 = 0x110;
     }
     iVar8 = menu_item_register(param_1,0x2040012);
     iVar10 = *(int *)(iVar8 + 0xc);
     sVar1 = *(short *)(iVar10 + 0x10);
-    puVar7 = auStack_10;
-    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(puVar7,iStack_24,0x108));
+    puVar7 = frame_.auStack_10;
+    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(puVar7,frame_.iStack_24,0x108));
     (((vtbl_entry*)(iVar10))[2].fn)(iVar8 + sVar1,uVar6);
     free_heap_block_if_flagged_1045bc54(puVar7,2);
     iVar8 = menu_item_register(param_1,0x2040013);
@@ -198,7 +200,7 @@ void issue_mode_dependent_virtual_calls(int param_1,int param_2,int param_3)
     iVar8 = menu_item_register(param_1,0x2040031);
     iVar10 = *(int *)(iVar8 + 0xc);
     sVar1 = *(short *)(iVar10 + 0x10);
-    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(puVar7,iStack_24 - (uint)uRam10569fc4,uVar2));
+    uVar6 = (uintptr_t)(alloc_two_word_pair_1045bc2e(puVar7,frame_.iStack_24 - (uint)uRam10569fc4,uVar2));
     (((vtbl_entry*)(iVar10))[2].fn)(iVar8 + sVar1,uVar6);
     free_heap_block_if_flagged_1045bc54(puVar7,2);
     iVar8 = menu_item_register(param_1,0x2040032);

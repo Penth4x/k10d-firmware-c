@@ -21,24 +21,24 @@ void configure_timer_channel_pair(void *param_1,int param_2)
   uint32_t uVar1;
   
   if (param_2 == 0) {
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)((int)param_1 + 0xec),0x8000);
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)((int)param_1 + 0xf0),0x8000);
-    (*(code *)0x10454692/*ROM*/)(*(uint32_t *)((int)param_1 + 0xec),0);
+    FUN_10454796((int *)(*(uint32_t *)((int)param_1 + 0xec)), (ushort)(0x8000));
+    FUN_10454796((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (ushort)(0x8000));
+    FUN_10454692((int *)(*(uint32_t *)((int)param_1 + 0xec)), (ushort)(0));
     uVar1 = 0x400;
   }
   else {
     if (param_2 != 1) {
       return;
     }
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)((int)param_1 + 0xec),0xc000);
-    (*(code *)0x10454796/*ROM*/)(*(uint32_t *)((int)param_1 + 0xf0),0xc000);
-    (*(code *)0x10454692/*ROM*/)(*(uint32_t *)((int)param_1 + 0xec),0x200);
+    FUN_10454796((int *)(*(uint32_t *)((int)param_1 + 0xec)), (ushort)(0xc000));
+    FUN_10454796((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (ushort)(0xc000));
+    FUN_10454692((int *)(*(uint32_t *)((int)param_1 + 0xec)), (ushort)(0x200));
     uVar1 = 0x600;
   }
-  (*(code *)0x10454692/*ROM*/)(*(uint32_t *)((int)param_1 + 0xf0),uVar1);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xd4),0);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xd8),0);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xdc),0);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xe0),0);
+  FUN_10454692((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (ushort)(uVar1));
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xd4)), (int)(0));
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xd8)), (int)(0));
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xdc)), (int)(0));
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xe0)), (int)(0));
   return;
 }

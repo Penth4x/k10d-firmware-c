@@ -35,11 +35,15 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
   uintptr_t sp;
   uint8_t *puVar14;
   bool bVar15;
-  uint8_t auStack_44 [4];
-  int iStack_2c;
-  short sStack_a;
-  
-  puVar14 = auStack_44;
+  /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_44[4];
+    uint8_t pad_0_[20];
+    int iStack_2c;
+    uint8_t pad_1_[30];
+    short sStack_a;
+  } frame_;
+  puVar14 = frame_.auStack_44;
   call_helper_on_field_0x18_10506c50(param_1->field_0x3c);
   read_word_at_offset_0xc4_1041da14(param_1);
   release_object_at_offset_four_10501766(param_1->field_0x38);
@@ -145,9 +149,9 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
   release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
   if (param_1->field_0x78 == '\0') {
     empty_noop_stub_103b76f2();
-    sStack_a = 0;
+    frame_.sStack_a = 0;
     sVar7 = call_kernel_with_zero_arg();
-    __trap_get_entry_status_word((int)sVar7,&sStack_a);
+    __trap_get_entry_status_word((int)sVar7,&frame_.sStack_a);
     sVar7 = call_kernel_with_zero_arg();
     __trap_set_timer_channel_value((int)sVar7,6);
     param_1->field_0x58 = param_1->field_0x54;
@@ -157,7 +161,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     piVar5 = (int *)param_1->field_0x58;
     puVar14[3] = 0;
     configure_sensor_readout_channels((int)param_1,0,piVar5,puVar2,puVar14[3]);
-    (*(code *)0x10506c30/*ROM*/)(param_1->field_0x3c);
+    empty_stub_10506c30((uint32_t)(param_1->field_0x3c));
     call_helper_with_global_arg(param_1->field_0x38);
     if ((bVar15) || (cVar8 != '\0')) {
       param_1->field_0xc0 = 0;
@@ -231,10 +235,10 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     if ((bVar15) || (cVar8 != '\0')) {
       read_word_at_offset_0xc4_1041da6c(param_1);
     }
-    (*(code *)0x10506c32/*ROM*/)(param_1->field_0x3c);
+    empty_stub_10506c32((uint32_t)(param_1->field_0x3c));
     release_object_at_offset_four_105017ac(param_1->field_0x38);
     sVar7 = call_kernel_with_zero_arg();
-    __trap_set_timer_channel_value((int)sVar7,(int)sStack_a);
+    __trap_set_timer_channel_value((int)sVar7,(int)frame_.sStack_a);
     (((vtbl_entry*)(param_1->field_0x0))[26].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
     set_flag_at_offset_0xc4_1041da56(param_1);
@@ -249,7 +253,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     iVar12 = *(int *)param_1->field_0x50;
     (((vtbl_entry*)(iVar12))[2].fn)
               ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00006,0);
-    (*(code *)0x10506c34/*ROM*/)(param_1->field_0x3c);
+    empty_stub_10506c34((uint32_t)(param_1->field_0x3c));
     wait_cpucom_line_clear_105017be(param_1->field_0x38);
     call_two_helpers_on_object_10506c36(param_1->field_0x3c);
     clear_twai_flag(param_1->field_0x3c);
@@ -261,7 +265,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
       iVar12 = *(int *)(param_1->field_0x2c + 4);
       iVar12 = (((vtbl_entry*)(iVar12))[45].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[45].adj);
       iVar13 = 0;
-      iStack_2c = 4;
+      frame_.iStack_2c = 4;
       iVar11 = 0;
       iVar9 = 4;
       do {
@@ -288,8 +292,8 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
         iVar13 = iVar13 + 5;
         iVar9 = iVar9 + 0x28;
         iVar11 = iVar11 + 0x28;
-        iStack_2c = iStack_2c + -1;
-      } while (-1 < iStack_2c);
+        frame_.iStack_2c = frame_.iStack_2c + -1;
+      } while (-1 < frame_.iStack_2c);
     }
     set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
     uVar4 = 1;

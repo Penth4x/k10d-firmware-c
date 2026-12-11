@@ -18,12 +18,15 @@ void build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,i
   uintptr_t sp;
   uint8_t *puVar7;
   uint8_t *puVar8;
-  uint8_t auStack_34 [12];
-  uint8_t uStack_9;
-  
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[12];
+    uint8_t pad_0_[31];
+    uint8_t uStack_9;
+  } frame_;
   uVar6 = (uint8_t)param_4;
-  puVar8 = auStack_34;
-  puVar7 = auStack_34;
+  puVar8 = frame_.auStack_34;
+  puVar7 = frame_.auStack_34;
   if ((*(ushort *)(param_1 + 0xc) & 1) == 1) {
     uVar1 = get_or_init_heap_block();
     uVar2 = get_setting_by_index(param_1,0x48);
@@ -46,6 +49,6 @@ void build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,i
   puVar8[3] = (char)uVar2;
   puVar8[7] = (char)uVar5;
   puVar8[0xb] = uVar6;
-  call_helper_and_notify_result(&uStack_9,param_2,param_3,uVar1,puVar8[3],puVar8[7],puVar8[0xb]);
+  call_helper_and_notify_result(&frame_.uStack_9,param_2,param_3,uVar1,puVar8[3],puVar8[7],puVar8[0xb]);
   return;
 }

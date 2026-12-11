@@ -17,7 +17,7 @@ uint32_t decode_string_into_buffer(void *param_1,char *param_2)
   iVar1 = count_string_bytes(param_2);
   if (iVar1 < 0xd) {
     iVar1 = count_string_bytes(param_2);
-    iVar1 = (*(code *)0x10480bf8/*ROM*/)(iVar1,0xc);
+    iVar1 = FUN_10480bf8((int)(iVar1), (int)(0xc));
     iVar4 = 0;
     if (0 < iVar1) {
       iVar1 = iVar1 + -3;

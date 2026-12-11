@@ -26,7 +26,7 @@ int process_sdhc_error_interrupt_104490c2(void *param_1,int param_2,uint param_3
   bool bVar2;
   int iVar3;
   
-  (*(code *)0x1044aa44/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110),param_3 & 0xffff);
+  FUN_1044aa44((int)(*(uint32_t *)((int)param_1 + 0x110)), (uint16_t)(param_3 & 0xffff));
   send_sdhc_command_170a(param_1,param_3);
   iVar1 = sdhc_virtual_write(param_1,param_4,param_3);
   iVar3 = 0;

@@ -23,27 +23,29 @@ int validate_and_copy_lens_object_fields(uint32_t param_1,int param_2)
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  uint8_t auStack_2b0 [672];
-  int *piStack_10;
-  uint uStack_c;
-  
+  /* stock frame offsets 0x2b0..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2b0[672];
+    int* piStack_10;
+    uint uStack_c;
+  } frame_;
   if (param_2 == 0) {
     iVar1 = -0x16;
   }
   else {
-    iVar1 = (*(code *)0x10538c70/*ROM*/)(param_1,&piStack_10);
+    iVar1 = (*(code *)0x10538c70/*ROM*/)(param_1,&frame_.piStack_10);
     if (iVar1 == 0) {
-      iVar2 = *piStack_10;
+      iVar2 = *frame_.piStack_10;
       if (*(int *)(iVar2 + 8) == 2) {
         if (*(short *)(*(int *)(*(int *)(iVar2 + 0xc) + 100) + 0xe) == 0) {
-          iVar1 = dispatch_param2_command(*(int *)(iVar2 + 0xc),(int *)(iVar2 + 0x10),auStack_2b0);
+          iVar1 = dispatch_param2_command(*(int *)(iVar2 + 0xc),(int *)(iVar2 + 0x10),frame_.auStack_2b0);
           if (iVar1 == 0) {
-            iVar1 = validate_block_sequence(auStack_2b0,*(uint *)(iVar2 + 0x18),&uStack_c);
+            iVar1 = validate_block_sequence(frame_.auStack_2b0,*(uint *)(iVar2 + 0x18),&frame_.uStack_c);
             if (iVar1 == 0) {
-              (*(code *)0x1053ab02/*ROM*/)(auStack_2b0,*(uint32_t *)(iVar2 + 0x18),param_2);
-              *(uint16_t *)(param_2 + 0x20e) = *(uint16_t *)(piStack_10 + 3);
-              *(uint16_t *)(param_2 + 0x210) = *(uint16_t *)((int)piStack_10 + 0xe);
-              *(int *)(param_2 + 0x214) = piStack_10[4];
+              (*(code *)0x1053ab02/*ROM*/)(frame_.auStack_2b0,*(uint32_t *)(iVar2 + 0x18),param_2);
+              *(uint16_t *)(param_2 + 0x20e) = *(uint16_t *)(frame_.piStack_10 + 3);
+              *(uint16_t *)(param_2 + 0x210) = *(uint16_t *)((int)frame_.piStack_10 + 0xe);
+              *(int *)(param_2 + 0x214) = frame_.piStack_10[4];
               iVar1 = 0;
             }
             else {

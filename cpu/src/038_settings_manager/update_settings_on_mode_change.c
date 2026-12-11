@@ -32,12 +32,15 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
   uintptr_t sp;
   uint8_t *puVar9;
   uint8_t *puVar10;
-  uint8_t auStack_30 [12];
-  uint8_t uStack_9;
-  
-  puVar9 = auStack_30;
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[12];
+    uint8_t pad_0_[27];
+    uint8_t uStack_9;
+  } frame_;
+  puVar9 = frame_.auStack_30;
   iVar7 = *(int *)(param_1 + 0x60);
-  puVar10 = auStack_30;
+  puVar10 = frame_.auStack_30;
   if (iVar7 != 0) {
     *(uint32_t *)(param_1 + 0x60) = 0;
     invoke_virtual_slot_10_1036b74c((int *)(iVar7));
@@ -47,7 +50,7 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
   invoke_virtual_slot_two_on_four_objects_1036b766();
   call_single_helper_with_global();
   uVar1 = get_or_create_singleton_object_1036c796();
-  iVar2 = read_array_element_bounded(uVar1,0xf);
+  iVar2 = read_array_element_bounded((uint32_t *)uVar1,0xf);
   if (iVar7 != iVar2) {
     iVar7 = get_or_create_singleton_object_10485138();
     pvVar8 = *(void **)(iVar7 + 0x14);
@@ -64,7 +67,7 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
     puVar10[3] = (char)uVar3;
     puVar10[7] = (char)uVar4;
     puVar10[0xb] = (char)uVar5;
-    iVar7 = compute_conditional_offset(&uStack_9,iVar7,iVar2,uVar1,puVar10[3],puVar10[7],puVar10[0xb]);
+    iVar7 = compute_conditional_offset(&frame_.uStack_9,iVar7,iVar2,uVar1,puVar10[3],puVar10[7],puVar10[0xb]);
     uVar1 = get_or_create_singleton_object_1050b118();
     forward_params_via_offset(uVar1,iVar7,1);
   }

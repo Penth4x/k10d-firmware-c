@@ -27,7 +27,12 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
   int iVar2;
   int iVar3;
   uintptr_t sp;
-  uint8_t auStack_42c [256];
+  /* stock frame offsets 0x42c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_42c[256];
+    uint8_t pad_0_[787];
+    uint8_t auStack_19[17];
+  } frame_;
   struct {   /* stock frame layout: SP-0x32c .. SP-0x56 (0x2d6 bytes) */
     cls_105ab468 cStack_32c;  /* +0x00 */
     uint8_t auStack_30c[682];  /* +0x20 */
@@ -43,17 +48,15 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
     uint8_t _pad_2d4[1];  /* +0x2d4 */
     byte bStack_57;  /* +0x2d5 */
   } _cfg_32c;
-  uint8_t auStack_19 [17];
-  
   if (param_2 == (uint16_t *)0x0) {
     uVar1 = 0;
   }
   else {
     cls_105ab468_new(&_cfg_32c.cStack_32c);
-    fill_byte_array(auStack_42c,0,0x100);
+    fill_byte_array(frame_.auStack_42c,0,0x100);
     (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].fn)
-              (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].adj + param_1,auStack_42c);
-    iVar2 = call_with_offset_lock_1048101c(*(void **)(param_1 + 8),auStack_42c,&_cfg_32c.cStack_32c);
+              (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].adj + param_1,frame_.auStack_42c);
+    iVar2 = call_with_offset_lock_1048101c(*(void **)(param_1 + 8),frame_.auStack_42c,&_cfg_32c.cStack_32c);
     if (iVar2 == 0) {
       uVar1 = 0;
     }
@@ -61,17 +64,17 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
       iVar2 = 8;
       do {
         iVar3 = iVar2 + -1;
-        auStack_19[iVar2 + 8] = _cfg_32c.auStack_30c[iVar2 + -0xd];
+        frame_.auStack_19[iVar2 + 8] = _cfg_32c.auStack_30c[iVar2 + -0xd];
         iVar2 = iVar3;
       } while (iVar3 != 0);
       iVar2 = 8;
       do {
         iVar3 = iVar2 + -1;
-        auStack_19[iVar2] = auStack_19[iVar2 + 8];
+        frame_.auStack_19[iVar2] = frame_.auStack_19[iVar2 + 8];
         iVar2 = iVar3;
       } while (iVar3 != 0);
-      copy_eight_bytes_1045c584(param_2,(uint16_t *)((int)auStack_19 + 1U));
-      free_heap_if_flag_set_1045c56c((char *)((int)auStack_19 + 1U),2);
+      copy_eight_bytes_1045c584(param_2,(uint16_t *)((int)frame_.auStack_19 + 1U));
+      free_heap_if_flag_set_1045c56c((char *)((int)frame_.auStack_19 + 1U),2);
       uVar1 = 1;
     }
     init_0x2f4_byte_object(_cfg_32c.auStack_30c);

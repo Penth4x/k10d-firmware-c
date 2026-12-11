@@ -26,7 +26,7 @@ void apply_pipeline_config_to_channels(int param_1,int *param_2,int *param_3)
   if (iVar1 == 0x8000) {
     uVar2 = 0x8000;
 LAB_10502194:
-    (*(code *)0x104545a8/*ROM*/)(param_2,uVar2);
+    FUN_104545a8((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x4000) {
@@ -46,7 +46,7 @@ LAB_10502194:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_105021d6:
-    (*(code *)0x10454692/*ROM*/)(param_2,uVar2);
+    FUN_10454692((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x400) {
@@ -66,7 +66,7 @@ LAB_105021d6:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_10502206:
-    (*(code *)0x10454796/*ROM*/)(param_2,uVar2);
+    FUN_10454796((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x8000) {
@@ -82,7 +82,7 @@ LAB_10502206:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_10502232:
-    (*(code *)0x1045493e/*ROM*/)(param_2,uVar2);
+    FUN_1045493e((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x80) {
@@ -101,17 +101,17 @@ LAB_10502232:
     if (param_3[4] != 1) goto LAB_1050225e;
     uVar2 = 1;
   }
-  (*(code *)0x104549be/*ROM*/)(param_2,uVar2);
+  FUN_104549be((int *)(param_2), (int)(uVar2));
 LAB_1050225e:
-  (*(code *)0x10454842/*ROM*/)(param_2,*(uint8_t *)((int)param_3 + 0x19));
-  (*(code *)0x10454880/*ROM*/)(param_2,*(uint8_t *)((int)param_3 + 0x1a));
-  (*(code *)0x104545cc/*ROM*/)(param_2,0);
-  (*(code *)0x1045460e/*ROM*/)(param_2,0);
-  (*(code *)0x10454650/*ROM*/)(param_2,0);
-  (*(code *)0x104547c2/*ROM*/)(param_2,*(uint8_t *)((int)param_3 + 0x17));
-  (*(code *)0x10454802/*ROM*/)(param_2,*(uint8_t *)(param_3 + 6));
-  (*(code *)0x104548be/*ROM*/)(param_2,*(uint8_t *)((int)param_3 + 0x1b));
-  (*(code *)0x10454968/*ROM*/)(param_2,*(uint8_t *)((int)param_3 + 0x1d));
+  FUN_10454842((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x19)));
+  FUN_10454880((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1a)));
+  FUN_104545cc((int *)(param_2), (int)(0));
+  FUN_1045460e((int *)(param_2), (int)(0));
+  FUN_10454650((int *)(param_2), (int)(0));
+  FUN_104547c2((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x17)));
+  FUN_10454802((int *)(param_2), (int)(*(uint8_t *)(param_3 + 6)));
+  FUN_104548be((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1b)));
+  FUN_10454968((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1d)));
   set_object_flag_bit2_10454a2c(param_2,*(uint8_t *)((int)param_3 + 0x1f));
   set_flag_bit3_in_object_field(param_2,*(uint8_t *)((int)param_3 + 0x1e));
   set_object_flag_bit1(param_2,*(uint8_t *)(param_3 + 8));

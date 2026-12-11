@@ -26,26 +26,30 @@ uint32_t poll_and_process_char_event(void *param_1)
   uint32_t uVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_28 [12];
-  uint32_t uStack_10;
-  char cStack_9;
-  
-  piVar3 = (int *)auStack_28;
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_28[12];
+    uint8_t pad_0_[12];
+    uint32_t uStack_10;
+    uint8_t pad_1_[3];
+    char cStack_9;
+  } frame_;
+  piVar3 = (int *)frame_.auStack_28;
   iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
   uVar2 = 0;
   while (iVar1 != 0) {
     iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
   }
-  cStack_9 = '\0';
-  uStack_10 = 0;
+  frame_.cStack_9 = '\0';
+  frame_.uStack_10 = 0;
   iVar1 = *(int *)((int)param_1 + 0x240);
-  *piVar3 = (int)&cStack_9;
+  *piVar3 = (int)&frame_.cStack_9;
   piVar3[1] = (int)param_1 + 4;
-  piVar3[2] = (int)&uStack_10;
+  piVar3[2] = (int)&frame_.uStack_10;
   status = cpucom_spi_transaction(iVar1,0,(int)param_1 + 0x104,0,(uint8_t *)*piVar3,piVar3[1],(uint *)piVar3[2]);
-  if ((status == _DAT_105a7ce8/*ROM*/) && (cStack_9 == 'A')) {
+  if ((status == _DAT_105a7ce8/*ROM*/) && (frame_.cStack_9 == 'A')) {
     uVar2 = 1;
-    copy_bytes_to_ring_slot((int)param_1 + 0x210,(int)param_1 + 4,0x41,uStack_10);
+    copy_bytes_to_ring_slot((int)param_1 + 0x210,(int)param_1 + 4,0x41,frame_.uStack_10);
   }
   return uVar2;
 }

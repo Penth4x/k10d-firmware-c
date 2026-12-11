@@ -20,17 +20,19 @@ void build_and_apply_two_stage_transform(int *param_1,void *param_2,int param_3,
 {
   char *pcVar1;
   uintptr_t sp;
-  uint8_t auStack_30 [32];
-  char acStack_10 [8];
-  
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[32];
+    char acStack_10[8];
+  } frame_;
   if (param_3 == 0) {
     pcVar1 = (char *)0x105bb0e0/*ROM*/;
   }
   else {
     pcVar1 = (char *)0x105bb0d8/*ROM*/;
   }
-  format_string_to_buffer_10545140(acStack_10,pcVar1,param_4,param_4);
-  format_string_to_buffer_10545140(auStack_30,acStack_10,param_2,param_4);
-  append_string_to_buffer(param_1,auStack_30);
+  format_string_to_buffer_10545140(frame_.acStack_10,pcVar1,param_4,param_4);
+  format_string_to_buffer_10545140(frame_.auStack_30,frame_.acStack_10,param_2,param_4);
+  append_string_to_buffer(param_1,frame_.auStack_30);
   return;
 }

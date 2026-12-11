@@ -31,21 +31,24 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
   uintptr_t sp;
   uint8_t *puVar6;
   bool bVar7;
-  uint8_t auStack_34 [16];
-  uint16_t auStack_10 [4];
-  
-  puVar6 = auStack_34;
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[16];
+    uint8_t pad_0_[20];
+    uint16_t auStack_10[4];
+  } frame_;
+  puVar6 = frame_.auStack_34;
   iVar2 = read_table_entry_with_offset(param_1,param_4,param_5);
   puVar6[3] = 0;
   puVar6[7] = 0;
   uVar3 = iVar2 + param_3;
   puVar6[0xb] = 0;
   puVar6[0xf] = 0;
-  alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar6[3],puVar6[7],puVar6[0xb],puVar6[0xf]);
+  alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar6[3],puVar6[7],puVar6[0xb],puVar6[0xf]);
   uVar1 = _DAT_80048764/*SDRAM*/;
   while( true ) {
     uVar1 = uVar1 & 0xffff;
-    iVar2 = check_size_alignment(auStack_10,uVar1);
+    iVar2 = check_size_alignment(frame_.auStack_10,uVar1);
     if (iVar2 == 0) {
       iVar2 = 0x1e13380;
       bVar7 = uVar3 < 0x1e13380;
@@ -58,21 +61,21 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
     uVar3 = uVar3 - iVar2;
     uVar1 = uVar1 + 1;
   }
-  store_second_word(auStack_10,uVar1);
+  store_second_word(frame_.auStack_10,uVar1);
   uVar5 = 1;
   while( true ) {
-    bVar4 = lookup_byte_from_table(auStack_10,uVar1,uVar5);
+    bVar4 = lookup_byte_from_table(frame_.auStack_10,uVar1,uVar5);
     if (uVar3 < (uint)bVar4 * 0x15180) break;
     uVar3 = uVar3 + (uint)bVar4 * -0x15180;
     uVar5 = uVar5 + 1 & 0xff;
   }
-  set_clamped_byte_field(auStack_10,uVar5);
-  clamp_and_store_byte_at_offset3(auStack_10,uVar3 / 0x15180 + 1 & 0xff,0);
+  set_clamped_byte_field(frame_.auStack_10,uVar5);
+  clamp_and_store_byte_at_offset3(frame_.auStack_10,uVar3 / 0x15180 + 1 & 0xff,0);
   uVar1 = (uVar3 % 0x15180) % 0xe10;
-  store_capped_byte_at_offset(auStack_10,(uVar3 % 0x15180) / 0xe10);
-  store_clamped_byte_at_offset_6(auStack_10,uVar1 / 0x3c);
-  store_clamped_byte_at_offset_7(auStack_10,uVar1 % 0x3c);
-  copy_eight_bytes_1045c584(param_2,auStack_10);
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  store_capped_byte_at_offset(frame_.auStack_10,(uVar3 % 0x15180) / 0xe10);
+  store_clamped_byte_at_offset_6(frame_.auStack_10,uVar1 / 0x3c);
+  store_clamped_byte_at_offset_7(frame_.auStack_10,uVar1 % 0x3c);
+  copy_eight_bytes_1045c584(param_2,frame_.auStack_10);
+  free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   return;
 }

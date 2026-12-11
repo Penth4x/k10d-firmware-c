@@ -27,12 +27,15 @@ void build_and_send_parameter_block(int param_1)
   int iVar4;
   uintptr_t sp;
   uint32_t *puVar5;
-  uint8_t auStack_58 [4];
-  uint32_t auStack_38 [2];
-  uint32_t auStack_30 [2];
-  uint8_t auStack_28 [32];
-  
-  puVar5 = (uint32_t *)auStack_58;
+  /* stock frame offsets 0x58..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_58[4];
+    uint8_t pad_0_[28];
+    uint32_t auStack_38[2];
+    uint32_t auStack_30[2];
+    uint8_t auStack_28[32];
+  } frame_;
+  puVar5 = (uint32_t *)frame_.auStack_58;
   iVar4 = param_1 + 0x14;
   dispatch_virtual_slot_two_10382654(iVar4,0);
   register_two_menu_items_10382b02(iVar4,_DAT_80015d3c/*SDRAM*/,_DAT_80015d3e/*SDRAM*/);
@@ -47,14 +50,14 @@ void build_and_send_parameter_block(int param_1)
   dispatch_virtual_call_on_pair(iVar4,uVar2,*(uint8_t *)(param_1 + 0x2b4));
   format_and_register_menu_item_10382b60(iVar4,*(uint16_t *)(param_1 + 0x6e));
   bVar1 = *(byte *)(param_1 + 0x2a8);
-  (*(code *)0x104bbbc2/*ROM*/)(auStack_38,puVar3);
-  compute_two_16bit_deltas(auStack_30,puVar3);
-  compute_signed_16bit_deltas(auStack_28,(int)puVar3);
-  *puVar5 = (uintptr_t)(auStack_28);
-  configure_four_region_objects(iVar4,(uint)bVar1,auStack_38,auStack_30,(uint32_t *)*puVar5);
-  free_heap_if_flagged_1045c402(auStack_28,2);
-  free_heap_block_if_flagged_1045bc54(auStack_30,2);
-  free_heap_if_flagged_1045c402(auStack_38,2);
+  (*(code *)0x104bbbc2/*ROM*/)(frame_.auStack_38,puVar3);
+  compute_two_16bit_deltas(frame_.auStack_30,puVar3);
+  compute_signed_16bit_deltas(frame_.auStack_28,(int)puVar3);
+  *puVar5 = (uintptr_t)(frame_.auStack_28);
+  configure_four_region_objects(iVar4,(uint)bVar1,frame_.auStack_38,frame_.auStack_30,(uint32_t *)*puVar5);
+  free_heap_if_flagged_1045c402(frame_.auStack_28,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_30,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_38,2);
   update_two_short_fields_and_flag(param_1);
   return;
 }

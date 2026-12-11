@@ -30,27 +30,30 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
   uint32_t uVar7;
   uintptr_t sp;
   int *piVar8;
-  uint8_t auStack_48 [20];
-  uint32_t auStack_14 [2];
-  uint32_t uStack_c;
-  
-  piVar8 = (int *)auStack_48;
-  alloc_and_zero_two_words_1045c3bc(auStack_14);
-  uStack_c = 2;
+  /* stock frame offsets 0x48..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_48[20];
+    uint8_t pad_0_[32];
+    uint32_t auStack_14[2];
+    uint32_t uStack_c;
+  } frame_;
+  piVar8 = (int *)frame_.auStack_48;
+  alloc_and_zero_two_words_1045c3bc(frame_.auStack_14);
+  frame_.uStack_c = 2;
   *(uint8_t *)(param_1 + 0x219) = 0;
   uVar5 = *(uint32_t *)(param_1 + 0x4c);
   uVar1 = get_aligned_next_pointer(param_2);
   uVar2 = (*(code *)0x104bcd52/*ROM*/)(param_2);
-  *piVar8 = (int)&uStack_c;
-  bVar4 = init_struct_and_call_two_helpers(uVar5,uVar1,uVar2,auStack_14,(uint32_t *)*piVar8);
+  *piVar8 = (int)&frame_.uStack_c;
+  bVar4 = init_struct_and_call_two_helpers(uVar5,uVar1,uVar2,frame_.auStack_14,(uint32_t *)*piVar8);
   if (bVar4) {
-    write_two_words_to_struct_104c3ec4(param_2,auStack_14);
-    iVar3 = compute_buffer_size_and_init(param_3,auStack_14,2);
+    write_two_words_to_struct_104c3ec4(param_2,frame_.auStack_14);
+    iVar3 = compute_buffer_size_and_init(param_3,frame_.auStack_14,2);
     if (iVar3 == 0) {
       if (*(int *)((int)param_3 + 0x10) == 2) {
         *(uint8_t *)(param_1 + 0x219) = 1;
       }
-      free_heap_if_flagged_1045c402(auStack_14,2);
+      free_heap_if_flagged_1045c402(frame_.auStack_14,2);
       bVar4 = false;
     }
     else {
@@ -61,16 +64,16 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
       uVar7 = *(uint32_t *)((int)param_3 + 0x28);
       *piVar8 = *(uint32_t *)((int)param_3 + 0x20);
       piVar8[2] = uVar7;
-      piVar8[3] = uStack_c;
+      piVar8[3] = frame_.uStack_c;
       piVar8[1] = uVar2;
       piVar8[4] = 2;
-      bVar4 = build_and_send_command_packet_104c2df6(uVar6,uVar1,uVar5,auStack_14,*piVar8,piVar8[1],piVar8[2],piVar8[3],
+      bVar4 = build_and_send_command_packet_104c2df6(uVar6,uVar1,uVar5,frame_.auStack_14,*piVar8,piVar8[1],piVar8[2],piVar8[3],
                            piVar8[4]);
-      free_heap_if_flagged_1045c402(auStack_14,2);
+      free_heap_if_flagged_1045c402(frame_.auStack_14,2);
     }
   }
   else {
-    free_heap_if_flagged_1045c402(auStack_14,2);
+    free_heap_if_flagged_1045c402(frame_.auStack_14,2);
     bVar4 = false;
   }
   return bVar4;

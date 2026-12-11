@@ -10,9 +10,9 @@ void release_capture_resources(void *param_1)
 
 {
   release_three_resource_groups(*(uint32_t *)((int)param_1 + 0x28));
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xd4),0);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xd8),0);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xdc),0);
-  (*(code *)0x1045695c/*ROM*/)(*(uint32_t *)((int)param_1 + 0xe0),0);
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xd4)), (int)(0));
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xd8)), (int)(0));
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xdc)), (int)(0));
+  FUN_1045695c((int *)(*(uint32_t *)((int)param_1 + 0xe0)), (int)(0));
   return;
 }

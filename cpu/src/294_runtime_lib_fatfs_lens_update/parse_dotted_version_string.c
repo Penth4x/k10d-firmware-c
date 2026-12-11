@@ -24,11 +24,13 @@ int parse_dotted_version_string(char *param_1,byte *param_2,byte *param_3,uint32
   uint uVar3;
   uint uVar4;
   uintptr_t sp;
-  uint8_t auStack_38 [12];
-  uint8_t auStack_2c [4];
-  int iStack_28;
-  
-  iStack_28 = 0;
+  /* stock frame offsets 0x38..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_38[12];
+    uint8_t auStack_2c[4];
+    int iStack_28;
+  } frame_;
+  frame_.iStack_28 = 0;
   *param_4 = 0;
   uVar1 = count_string_bytes(param_1);
   uVar3 = 0;
@@ -41,14 +43,14 @@ int parse_dotted_version_string(char *param_1,byte *param_2,byte *param_3,uint32
       while (uVar1 != 0) {
         if (param_1[uVar1 - 1] == '.') {
           uVar1 = uVar1 - 1;
-          iStack_28 = 1;
+          frame_.iStack_28 = 1;
           break;
         }
         uVar3 = uVar3 + 1;
         uVar1 = uVar1 - 1;
       }
       uVar4 = uVar3;
-      if (iStack_28 == 0) {
+      if (frame_.iStack_28 == 0) {
         uVar4 = 0;
         uVar1 = uVar3;
       }
@@ -57,23 +59,23 @@ int parse_dotted_version_string(char *param_1,byte *param_2,byte *param_3,uint32
           iVar2 = -0x208;
         }
         else if (uVar1 < 9) {
-          uVar3 = copy_string_with_escape(param_1,uVar1,auStack_38,8);
+          uVar3 = copy_string_with_escape(param_1,uVar1,frame_.auStack_38,8);
           if (uVar3 < uVar1) {
             iVar2 = -0x208;
           }
           else {
             if (uVar4 == 0) {
-              auStack_2c[0] = 0;
+              frame_.auStack_2c[0] = 0;
               uVar1 = 0;
             }
             else if (uVar3 == 0) {
               *param_4 = 0x10;
-              uVar3 = copy_string_with_escape(param_1 + uVar1 + 1,uVar4,auStack_38,8);
-              auStack_2c[0] = 0;
+              uVar3 = copy_string_with_escape(param_1 + uVar1 + 1,uVar4,frame_.auStack_38,8);
+              frame_.auStack_2c[0] = 0;
               uVar1 = 0;
             }
             else {
-              uVar1 = copy_string_with_escape(param_1 + uVar1 + 1,uVar4,auStack_2c,3);
+              uVar1 = copy_string_with_escape(param_1 + uVar1 + 1,uVar4,frame_.auStack_2c,3);
               if (uVar1 < uVar4) {
                 return -0x208;
               }
@@ -82,8 +84,8 @@ int parse_dotted_version_string(char *param_1,byte *param_2,byte *param_3,uint32
               iVar2 = -0x208;
             }
             else {
-              decode_length_prefixed_byte_stream(auStack_38,param_2);
-              decode_length_prefixed_byte_stream(auStack_2c,param_3);
+              decode_length_prefixed_byte_stream(frame_.auStack_38,param_2);
+              decode_length_prefixed_byte_stream(frame_.auStack_2c,param_3);
               iVar2 = 0;
             }
           }

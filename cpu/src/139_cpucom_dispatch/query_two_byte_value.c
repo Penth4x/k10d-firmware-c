@@ -21,13 +21,17 @@ int query_two_byte_value(int *param_1,int param_2,ushort *param_3)
   int iVar1;
   ushort uVar2;
   uintptr_t sp;
-  byte auStack_e[2];
-  uint8_t uStack_9;
-  
-  uStack_9 = param_2 != 0;
-  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x45,&uStack_9,(int)&auStack_e[0]);
+  /* stock frame offsets 0xe..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t pad_0_[2];
+    byte auStack_e[2];
+    uint8_t pad_1_[3];
+    uint8_t uStack_9;
+  } frame_;
+  frame_.uStack_9 = param_2 != 0;
+  iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x45,&frame_.uStack_9,(int)&frame_.auStack_e[0]);
   if (iVar1 != 0) {
-    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)auStack_e[1],(ushort)auStack_e[0]);
+    uVar2 = pack_two_byte_value_10465228(param_1,(ushort)frame_.auStack_e[1],(ushort)frame_.auStack_e[0]);
     *param_3 = uVar2;
   }
   return iVar1;

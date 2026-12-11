@@ -30,26 +30,28 @@ void load_file_into_heap_buffer(void *param_1)
   uintptr_t sp;
   uint32_t *puVar6;
   uint8_t local_28 [8];
-  uint32_t uStack_10;
-  void *pvStack_c;
-  
+  /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t uStack_10;
+    void* pvStack_c;
+  } frame_;
   puVar6 = (uint32_t *)local_28;
-  uStack_10 = 0;
-  pvStack_c = (void *)0x0;
-  bVar2 = call_helper_with_temp_object((int)param_1,s_C__KBCHG_BIN_1054740a,(void*)(&pvStack_c));
+  frame_.uStack_10 = 0;
+  frame_.pvStack_c = (void *)0x0;
+  bVar2 = call_helper_with_temp_object((int)param_1,s_C__KBCHG_BIN_1054740a,(void*)(&frame_.pvStack_c));
   if ((bVar2) &&
      (iVar5 = **(int **)((int)param_1 + 0x248),
      iVar5 = (((vtbl_entry*)(iVar5))[5].fn)
                        ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar5))[5].adj,
-                        s_C__KBCHG_BIN_1054740a,1,&uStack_10), iVar5 != 0)) {
-    pbVar1 = (byte *)heap_alloc_2((int)pvStack_c + 1);
+                        s_C__KBCHG_BIN_1054740a,1,&frame_.uStack_10), iVar5 != 0)) {
+    pbVar1 = (byte *)heap_alloc_2((int)frame_.pvStack_c + 1);
     iVar5 = **(int **)((int)param_1 + 0x248);
-    pvVar4 = pvStack_c;
+    pvVar4 = frame_.pvStack_c;
     iVar5 = (((vtbl_entry*)(iVar5))[7].fn)
                       ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar5))[7].adj,
-                       uStack_10,pbVar1);
+                       frame_.uStack_10,pbVar1);
     if (iVar5 != 0) {
-      pbVar1[(int)pvStack_c] = 0;
+      pbVar1[(int)frame_.pvStack_c] = 0;
       count_lens_fw_update_chars(pbVar1,(void*)(&DAT_105a8070/*ROM*/),(char *)((int)param_1 + 0x25c),pvVar4);
       uVar3 = _DAT_800042d0/*SDRAM*/ + 1;
       *(uint16_t *)((int)puVar6 + 2) = 4;
@@ -65,7 +67,7 @@ void load_file_into_heap_buffer(void *param_1)
     }
     iVar5 = **(int **)((int)param_1 + 0x248);
     (((vtbl_entry*)(iVar5))[6].fn)
-              ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar5))[6].adj,uStack_10);
+              ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar5))[6].adj,frame_.uStack_10);
     heap_free_2((void *)pbVar1);
   }
   return;

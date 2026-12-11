@@ -30,14 +30,17 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
   uint32_t uVar7;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_90 [4];
+  /* stock frame offsets 0x90..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_90[4];
+    uint8_t pad_0_[128];
+    uint32_t uStack_c;
+  } frame_;
   struct {   /* stock frame layout: SP-0x68 .. SP-0xc (0x5c bytes) */
     cls_105ab468 cStack_68;  /* +0x00 */
     uint8_t auStack_48[60];  /* +0x20 */
   } _cfg_68;
-  uint32_t uStack_c;
-  
-  puVar8 = (uint32_t *)auStack_90;
+  puVar8 = (uint32_t *)frame_.auStack_90;
   uVar1 = *(ushort *)((int)param_2 + 10);
   uVar7 = param_2[1];
   piVar4 = (int *)call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8));
@@ -51,16 +54,16 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
     uVar5 = get_or_create_sram_object_1047dd7a();
     uVar7 = (uint32_t)(find_entry_in_pointer_list(uVar5,uVar7));
     (*(code *)0x104778ee/*ROM*/)(_cfg_68.auStack_48,uVar7,3);
-    uStack_c = 0;
+    frame_.uStack_c = 0;
     cls_105ab468_new(&_cfg_68.cStack_68);
     iVar3 = *(int *)(param_1 + 4);
     uVar7 = (*(code *)0x104779aa/*ROM*/)(iVar2);
     uVar5 = (*(code *)0x10477aaa/*ROM*/)(_cfg_68.auStack_48);
     *puVar8 = (uint32_t)(&_cfg_68.cStack_68);
-    iVar3 = process_event_with_lock_104811ba(iVar3,(void*)(uVar7),(void*)(uVar5),&uStack_c,*puVar8);
+    iVar3 = process_event_with_lock_104811ba(iVar3,(void*)(uVar7),(void*)(uVar5),&frame_.uStack_c,*puVar8);
     if (iVar3 != 0) {
       copy_12_bytes_if_length_12(iVar2,(void*)(&_cfg_68.cStack_68));
-      *param_2 = uStack_c;
+      *param_2 = frame_.uStack_c;
       if (*(int *)(param_1 + 4) == 0) {
         iVar3 = 0;
       }

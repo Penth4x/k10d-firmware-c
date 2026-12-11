@@ -29,32 +29,34 @@ int iterate_32byte_records(uint32_t param_1,int param_2)
   int *piVar4;
   void *in_stack_00000010;
   uint32_t in_stack_00000014;
-  uint8_t auStack_2c8 [8];
-  byte abStack_2c0 [672];
-  uint32_t auStack_20[4];
-  byte *pbStack_10;
-  uint uStack_c;
-  
-  piVar4 = (int *)auStack_2c8;
+  /* stock frame offsets 0x2c8..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2c8[8];
+    byte abStack_2c0[672];
+    uint32_t auStack_20[4];
+    byte* pbStack_10;
+    uint uStack_c;
+  } frame_;
+  piVar4 = (int *)frame_.auStack_2c8;
   do {
     if (*(int *)(param_2 + 0x14) == 0) {
       if ((*(uint *)((int)in_stack_00000010 + 0x48) & 3) == 0) {
         return -999;
       }
-      pbStack_10 = abStack_2c0;
-      iVar2 = validate_and_dispatch_lens_write(in_stack_00000010,*(uint32_t *)(param_2 + 0x1c),&pbStack_10,&auStack_20[3])
+      frame_.pbStack_10 = frame_.abStack_2c0;
+      iVar2 = validate_and_dispatch_lens_write(in_stack_00000010,*(uint32_t *)(param_2 + 0x1c),&frame_.pbStack_10,&frame_.auStack_20[3])
       ;
-      uVar1 = compute_modulo_10544c28(*(int *)(param_2 + 0x1c) - 1,auStack_20[3]);
+      uVar1 = compute_modulo_10544c28(*(int *)(param_2 + 0x1c) - 1,frame_.auStack_20[3]);
     }
     else {
       uVar1 = *(uint *)(param_2 + 0x20);
       iVar2 = *(int *)(param_2 + 0x24);
-      *piVar4 = (int)&auStack_20[3];
+      *piVar4 = (int)&frame_.auStack_20[3];
       piVar4[1] = param_2 + 0x20;
-      iVar2 = write_block_with_offset_check(in_stack_00000010,uVar1,iVar2,(int *)&pbStack_10,(uint32_t *)*piVar4,
+      iVar2 = write_block_with_offset_check(in_stack_00000010,uVar1,iVar2,(int *)&frame_.pbStack_10,(uint32_t *)*piVar4,
                            (uint *)piVar4[1]);
-      while (auStack_20[3] < *(uint *)(param_2 + 0x24)) {
-        *(uint *)(param_2 + 0x24) = *(uint *)(param_2 + 0x24) - auStack_20[3];
+      while (frame_.auStack_20[3] < *(uint *)(param_2 + 0x24)) {
+        *(uint *)(param_2 + 0x24) = *(uint *)(param_2 + 0x24) - frame_.auStack_20[3];
       }
       uVar1 = *(int *)(param_2 + 0x24) - 1;
     }
@@ -64,16 +66,16 @@ int iterate_32byte_records(uint32_t param_1,int param_2)
     if (0x10000 < *(uint *)(param_2 + 0x1c)) {
       return -0x38f;
     }
-    pbStack_10 = pbStack_10 + uVar1 * 0x20;
-    uVar1 = auStack_20[3] - uVar1;
+    frame_.pbStack_10 = frame_.pbStack_10 + uVar1 * 0x20;
+    uVar1 = frame_.auStack_20[3] - uVar1;
 LAB_10539b4a:
     do {
-      if (*pbStack_10 != 0xe5) {
-        if (*pbStack_10 == 0) {
+      if (*frame_.pbStack_10 != 0xe5) {
+        if (*frame_.pbStack_10 == 0) {
           return -2;
         }
-        if (pbStack_10[0xb] == 0xf) {
-          if ((*pbStack_10 & 0x40) == 0) {
+        if (frame_.pbStack_10[0xb] == 0xf) {
+          if ((*frame_.pbStack_10 & 0x40) == 0) {
             *(int *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + 1;
             iVar2 = *(int *)(param_2 + 0x24) + 1;
             if (uVar1 < 2) {
@@ -82,10 +84,10 @@ LAB_10539b4a:
             }
             *(int *)(param_2 + 0x24) = iVar2;
             uVar1 = uVar1 - 1;
-            pbStack_10 = pbStack_10 + 0x20;
+            frame_.pbStack_10 = frame_.pbStack_10 + 0x20;
             goto LAB_10539b4a;
           }
-          uVar3 = (*pbStack_10 & 0xffffffbf) + 1;
+          uVar3 = (*frame_.pbStack_10 & 0xffffffbf) + 1;
           if (0x15 < uVar3) {
             *(int *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + 1;
             iVar2 = *(int *)(param_2 + 0x24) + 1;
@@ -95,36 +97,36 @@ LAB_10539b4a:
             }
             *(int *)(param_2 + 0x24) = iVar2;
             uVar1 = uVar1 - 1;
-            pbStack_10 = pbStack_10 + 0x20;
+            frame_.pbStack_10 = frame_.pbStack_10 + 0x20;
             goto LAB_10539b4a;
           }
           if (uVar1 < uVar3) {
-            (*(int *)&auStack_20[0]) = *(int *)(param_2 + 0x20);
-            auStack_20[1] = *(uint32_t *)(param_2 + 0x24);
-            auStack_20[2] = uVar3;
-            iVar2 = dispatch_param2_command((int)in_stack_00000010,(int *)&auStack_20[0],abStack_2c0);
+            (*(int *)&frame_.auStack_20[0]) = *(int *)(param_2 + 0x20);
+            frame_.auStack_20[1] = *(uint32_t *)(param_2 + 0x24);
+            frame_.auStack_20[2] = uVar3;
+            iVar2 = dispatch_param2_command((int)in_stack_00000010,(int *)&frame_.auStack_20[0],frame_.abStack_2c0);
             if (iVar2 != 0) {
               return iVar2;
             }
-            iVar2 = validate_block_sequence(abStack_2c0,uVar3,&uStack_c);
+            iVar2 = validate_block_sequence(frame_.abStack_2c0,uVar3,&frame_.uStack_c);
             if (iVar2 != 0) {
-              *(uint *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + uStack_c;
-              *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + uStack_c;
+              *(uint *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + frame_.uStack_c;
+              *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + frame_.uStack_c;
               break;
             }
-            (*(code *)0x1053ab02/*ROM*/)(abStack_2c0,uVar3,in_stack_00000014);
+            (*(code *)0x1053ab02/*ROM*/)(frame_.abStack_2c0,uVar3,in_stack_00000014);
           }
           else {
-            iVar2 = validate_block_sequence(pbStack_10,uVar3,&uStack_c);
+            iVar2 = validate_block_sequence(frame_.pbStack_10,uVar3,&frame_.uStack_c);
             if (iVar2 != 0) {
-              *(uint *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + uStack_c;
-              *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + uStack_c;
-              if (uVar1 <= uStack_c) break;
-              uVar1 = uVar1 - uStack_c;
-              pbStack_10 = pbStack_10 + uStack_c * 0x20;
+              *(uint *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + frame_.uStack_c;
+              *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + frame_.uStack_c;
+              if (uVar1 <= frame_.uStack_c) break;
+              uVar1 = uVar1 - frame_.uStack_c;
+              frame_.pbStack_10 = frame_.pbStack_10 + frame_.uStack_c * 0x20;
               goto LAB_10539b4a;
             }
-            (*(code *)0x1053ab02/*ROM*/)(pbStack_10,uVar3,in_stack_00000014);
+            (*(code *)0x1053ab02/*ROM*/)(frame_.pbStack_10,uVar3,in_stack_00000014);
           }
           *(uint *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + uVar3;
           *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + uVar3;
@@ -132,20 +134,20 @@ LAB_10539b4a:
         else {
           *(int *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + 1;
           *(int *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + 1;
-          if ((pbStack_10[0xb] & 8) != 0) {
+          if ((frame_.pbStack_10[0xb] & 8) != 0) {
             if (uVar1 < 2) break;
             uVar1 = uVar1 - 1;
-            pbStack_10 = pbStack_10 + 0x20;
+            frame_.pbStack_10 = frame_.pbStack_10 + 0x20;
             goto LAB_10539b4a;
           }
-          (*(code *)0x1053ab02/*ROM*/)(pbStack_10,1,in_stack_00000014);
+          (*(code *)0x1053ab02/*ROM*/)(frame_.pbStack_10,1,in_stack_00000014);
         }
         return 0;
       }
       *(int *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + 1;
       *(int *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + 1;
       uVar1 = uVar1 - 1;
-      pbStack_10 = pbStack_10 + 0x20;
+      frame_.pbStack_10 = frame_.pbStack_10 + 0x20;
     } while (uVar1 != 0);
   } while( true );
 }

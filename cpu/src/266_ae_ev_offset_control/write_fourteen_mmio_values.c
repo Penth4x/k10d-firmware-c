@@ -18,17 +18,17 @@
 void write_fourteen_mmio_values(uint32_t param_1,uint32_t param_2,uint16_t *param_3)
 
 {
-  (*(code *)0x10454b0a/*ROM*/)(param_2,*param_3);
-  (*(code *)0x10454b20/*ROM*/)(param_2,param_3[1]);
-  (*(code *)0x10454b38/*ROM*/)(param_2,param_3[2]);
-  (*(code *)0x10454b50/*ROM*/)(param_2,param_3[3]);
-  (*(code *)0x10454bae/*ROM*/)(param_2,param_3[4]);
-  (*(code *)0x10454bc4/*ROM*/)(param_2,param_3[5]);
-  (*(code *)0x10454bda/*ROM*/)(param_2,param_3[6]);
-  (*(code *)0x10454bf0/*ROM*/)(param_2,param_3[7]);
-  (*(code *)0x10454c46/*ROM*/)(param_2,*(uint *)(param_3 + 8) >> 5 & 0xffff);
-  (*(code *)0x10454c54/*ROM*/)(param_2,*(uint *)(param_3 + 10) >> 5 & 0xffff);
-  (*(code *)0x10454c62/*ROM*/)(param_2,*(uint *)(param_3 + 0xc) >> 5 & 0xffff);
-  (*(code *)0x10454c70/*ROM*/)(param_2,*(uint *)(param_3 + 0xe) >> 5 & 0xffff);
+  FUN_10454b0a((int *)(param_2), (ushort)(*param_3));
+  FUN_10454b20((int *)(param_2), (ushort)(param_3[1]));
+  FUN_10454b38((int *)(param_2), (ushort)(param_3[2]));
+  FUN_10454b50((int *)(param_2), (ushort)(param_3[3]));
+  FUN_10454bae((int *)(param_2), (ushort)(param_3[4]));
+  FUN_10454bc4((int *)(param_2), (ushort)(param_3[5]));
+  FUN_10454bda((int *)(param_2), (ushort)(param_3[6]));
+  FUN_10454bf0((int *)(param_2), (ushort)(param_3[7]));
+  FUN_10454c46((int *)(param_2), (ushort)(*(uint *)(param_3 + 8) >> 5 & 0xffff));
+  FUN_10454c54((int *)(param_2), (ushort)(*(uint *)(param_3 + 10) >> 5 & 0xffff));
+  FUN_10454c62((int *)(param_2), (ushort)(*(uint *)(param_3 + 0xc) >> 5 & 0xffff));
+  FUN_10454c70((int *)(param_2), (ushort)(*(uint *)(param_3 + 0xe) >> 5 & 0xffff));
   return;
 }

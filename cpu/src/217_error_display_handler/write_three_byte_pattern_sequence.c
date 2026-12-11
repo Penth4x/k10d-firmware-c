@@ -24,46 +24,50 @@ void write_three_byte_pattern_sequence(uint32_t *param_1,uint param_2,void *para
 {
   uintptr_t sp;
   uint8_t *puVar1;
-  uint8_t auStack_84 [12];
-  int iStack_68;
-  uint8_t auStack_58 [80];
-  
-  puVar1 = auStack_84;
-  format_string_to_buffer_10545140(auStack_58,(char *)0x105b86e8/*ROM*/,param_3,param_4);
+  /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_84[12];
+    uint8_t pad_0_[16];
+    int iStack_68;
+    uint8_t pad_1_[12];
+    uint8_t auStack_58[80];
+  } frame_;
+  puVar1 = frame_.auStack_84;
+  format_string_to_buffer_10545140(frame_.auStack_58,(char *)0x105b86e8/*ROM*/,param_3,param_4);
   if (param_2 < (int)param_3 + param_2) {
-    iStack_68 = (((int)param_3 + param_2) - param_2) + -3;
-    if (2 < iStack_68) {
+    frame_.iStack_68 = (((int)param_3 + param_2) - param_2) + -3;
+    if (2 < frame_.iStack_68) {
       do {
         *(uint16_t *)(puVar1 + 2) = 7;
         *(uint16_t *)(puVar1 + 6) = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 & 0xffff,0,auStack_58,*(uint16_t *)(puVar1 + 2),
+        build_and_dispatch_parameter_block(param_1,param_2 & 0xffff,0,frame_.auStack_58,*(uint16_t *)(puVar1 + 2),
                      *(uint16_t *)(puVar1 + 6),puVar1[0xb]);
         *(uint16_t *)(puVar1 + 2) = 7;
         *(uint16_t *)(puVar1 + 6) = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 + 1 & 0xffff,0,auStack_58,*(uint16_t *)(puVar1 + 2),
+        build_and_dispatch_parameter_block(param_1,param_2 + 1 & 0xffff,0,frame_.auStack_58,*(uint16_t *)(puVar1 + 2),
                      *(uint16_t *)(puVar1 + 6),puVar1[0xb]);
         *(uint16_t *)(puVar1 + 2) = 7;
         *(uint16_t *)(puVar1 + 6) = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 + 2 & 0xffff,0,auStack_58,*(uint16_t *)(puVar1 + 2),
+        build_and_dispatch_parameter_block(param_1,param_2 + 2 & 0xffff,0,frame_.auStack_58,*(uint16_t *)(puVar1 + 2),
                      *(uint16_t *)(puVar1 + 6),puVar1[0xb]);
-        iStack_68 = iStack_68 + -3;
+        frame_.iStack_68 = frame_.iStack_68 + -3;
         param_2 = param_2 + 3;
-      } while (-1 < iStack_68);
+      } while (-1 < frame_.iStack_68);
     }
-    iStack_68 = iStack_68 + 2;
-    if (-1 < iStack_68) {
+    frame_.iStack_68 = frame_.iStack_68 + 2;
+    if (-1 < frame_.iStack_68) {
       do {
         *(uint16_t *)(puVar1 + 2) = 7;
         *(uint16_t *)(puVar1 + 6) = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 & 0xffff,0,auStack_58,*(uint16_t *)(puVar1 + 2),
+        build_and_dispatch_parameter_block(param_1,param_2 & 0xffff,0,frame_.auStack_58,*(uint16_t *)(puVar1 + 2),
                      *(uint16_t *)(puVar1 + 6),puVar1[0xb]);
-        iStack_68 = iStack_68 + -1;
+        frame_.iStack_68 = frame_.iStack_68 + -1;
         param_2 = param_2 + 1;
-      } while (-1 < iStack_68);
+      } while (-1 < frame_.iStack_68);
     }
   }
   return;

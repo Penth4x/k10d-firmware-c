@@ -32,10 +32,13 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   int iVar11;
   uintptr_t sp;
   int *piVar12;
-  uint8_t auStack_24 [4];
-  uint32_t auStack_10[2];
-  
-  piVar12 = (int *)auStack_24;
+  /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_24[4];
+    uint8_t pad_0_[16];
+    uint32_t auStack_10[2];
+  } frame_;
+  piVar12 = (int *)frame_.auStack_24;
   uVar2 = get_or_init_sram_block_104b0a5e();
   init_pipeline_object_array((uint32_t *)(uVar2),(int)(param_2));
   pbVar3 = (byte *)get_or_init_ram_buffer_104aba0c();
@@ -48,11 +51,11 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   param_1[0xb] = iVar4;
   iVar4 = (uintptr_t)(cls_105fa6ac_new((cls_105fa6ac *)0x0));
   param_1[0xc] = iVar4;
-  auStack_10[0] = 0;
-  auStack_10[1] = 1;
-  iVar4 = map_array_with_helper(param_1,0,&auStack_10[0],2);
+  frame_.auStack_10[0] = 0;
+  frame_.auStack_10[1] = 1;
+  iVar4 = map_array_with_helper(param_1,0,&frame_.auStack_10[0],2);
   *param_1 = iVar4;
-  iVar4 = map_array_with_helper(param_1,1,&auStack_10[0],2);
+  iVar4 = map_array_with_helper(param_1,1,&frame_.auStack_10[0],2);
   param_1[1] = iVar4;
   uVar8 = lookup_table_entry_by_key(uVar2,0,0,1);
   uVar9 = lookup_table_entry_by_key(uVar2,0,1,1);

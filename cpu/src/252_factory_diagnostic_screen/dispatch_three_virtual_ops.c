@@ -23,37 +23,39 @@ int dispatch_three_virtual_ops(int param_1,uint32_t param_2,uint32_t param_3,uin
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  uint8_t auStack_10c [256];
-  uint32_t uStack_c;
-  
-  fill_byte_array(auStack_10c,0,0x100);
+  /* stock frame offsets 0x10c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_10c[256];
+    uint32_t uStack_c;
+  } frame_;
+  fill_byte_array(frame_.auStack_10c,0,0x100);
   (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].fn)
-            (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].adj + param_1,auStack_10c);
-  uStack_c = 0;
+            (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].adj + param_1,frame_.auStack_10c);
+  frame_.uStack_c = 0;
   iVar1 = 0;
   iVar2 = 1;
   do {
     if (iVar1 == 0) {
       iVar2 = **(int **)(param_1 + 8);
       iVar2 = (((vtbl_entry*)(iVar2))[5].fn)
-                        ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[5].adj,auStack_10c,1,
-                         &uStack_c);
+                        ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[5].adj,frame_.auStack_10c,1,
+                         &frame_.uStack_c);
     }
     else if (iVar1 == 1) {
       iVar2 = **(int **)(param_1 + 8);
       iVar2 = (((vtbl_entry*)(iVar2))[9].fn)
-                        ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[9].adj,uStack_c,
+                        ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[9].adj,frame_.uStack_c,
                          param_2,0);
     }
     else if (iVar1 == 2) {
       iVar2 = **(int **)(param_1 + 8);
       iVar2 = (((vtbl_entry*)(iVar2))[7].fn)
-                        ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[7].adj,uStack_c,
+                        ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[7].adj,frame_.uStack_c,
                          param_3,param_4);
     }
     iVar1 = iVar1 + 1;
   } while ((iVar1 < 3) && (iVar2 == 1));
   iVar1 = **(int **)(param_1 + 8);
-  (((vtbl_entry*)(iVar1))[6].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar1))[6].adj,uStack_c);
+  (((vtbl_entry*)(iVar1))[6].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar1))[6].adj,frame_.uStack_c);
   return iVar2;
 }

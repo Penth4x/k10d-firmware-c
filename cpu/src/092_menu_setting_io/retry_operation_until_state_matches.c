@@ -29,18 +29,21 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
   uint32_t uVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_30 [8];
-  short auStack_10[4];
-  
-  piVar5 = (int *)auStack_30;
-  auStack_10[0] = 0;
-  auStack_10[1] = 0;
-  auStack_10[2] = 0;
-  auStack_10[3] = 0;
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[8];
+    uint8_t pad_0_[24];
+    short auStack_10[4];
+  } frame_;
+  piVar5 = (int *)frame_.auStack_30;
+  frame_.auStack_10[0] = 0;
+  frame_.auStack_10[1] = 0;
+  frame_.auStack_10[2] = 0;
+  frame_.auStack_10[3] = 0;
   bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
   if (bVar1) {
-    *piVar5 = (int)&auStack_10[0];
-    piVar5[1] = (int)&auStack_10[1];
+    *piVar5 = (int)&frame_.auStack_10[0];
+    piVar5[1] = (int)&frame_.auStack_10[1];
     bVar1 = extract_and_check_struct_fields((int)param_1,param_2,param_3,param_4,(uint16_t *)*piVar5,
                          (uint16_t *)piVar5[1]);
     if (bVar1) {
@@ -58,8 +61,8 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
   do {
     bVar1 = increment_index_and_notify((int *)((int)param_1 + 0x48),(int)param_1 + 0x6a,(int)param_1 + 0x6e);
     if (bVar1) {
-      *piVar5 = (int)&auStack_10[2];
-      piVar5[1] = (int)&auStack_10[3];
+      *piVar5 = (int)&frame_.auStack_10[2];
+      piVar5[1] = (int)&frame_.auStack_10[3];
       bVar1 = extract_and_check_struct_fields((int)param_1,param_2,param_3,param_4,(uint16_t *)*piVar5,
                            (uint16_t *)piVar5[1]);
       if (bVar1) {
@@ -74,6 +77,6 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
         }
       }
     }
-  } while ((auStack_10[0] != auStack_10[2]) || (auStack_10[1] != auStack_10[3]));
+  } while ((frame_.auStack_10[0] != frame_.auStack_10[2]) || (frame_.auStack_10[1] != frame_.auStack_10[3]));
   return 0;
 }

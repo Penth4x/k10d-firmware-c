@@ -41,23 +41,28 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
   int iVar16;
   uintptr_t sp;
   uint32_t *puVar17;
-  uint8_t auStack_70 [20];
-  int iStack_28;
-  uint uStack_1c;
+  /* stock frame offsets 0x70..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_70[20];
+    uint8_t pad_0_[52];
+    int iStack_28;
+    uint8_t pad_1_[8];
+    uint uStack_1c;
+  } frame_;
   uint32_t auStack_18[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
     uint32_t uStack_14;  /* +0x00 */
     uint8_t auStack_10[8];  /* +0x04 */
   } _cfg_14;
   
-  puVar17 = (uint32_t *)auStack_70;
+  puVar17 = (uint32_t *)frame_.auStack_70;
   iVar2 = (int)param_1 + 0x1c;
   cVar8 = read_byte_at_offset_four_1051e508(iVar2);
   if (cVar8 == '\0') {
     uVar3 = 0;
   }
   else {
-    iStack_28 = 3;
+    frame_.iStack_28 = 3;
     iVar14 = 0;
     do {
       (((vtbl_entry*)(*(int *)(iVar14 + -0x7ffea0d4)))[2].fn)
@@ -69,22 +74,22 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
       (((vtbl_entry*)(*(int *)(iVar14 + -0x7ffe9a98)))[2].fn)
                 (((vtbl_entry*)(*(int *)(iVar14 + -0x7ffe9a98)))[2].adj + iVar14 + -0x7ffe9aac);
       iVar14 = iVar14 + 0x850;
-      iStack_28 = iStack_28 + -1;
-    } while (-1 < iStack_28);
+      frame_.iStack_28 = frame_.iStack_28 + -1;
+    } while (-1 < frame_.iStack_28);
     iVar14 = **(int **)((int)param_1 + 0x70);
     (((vtbl_entry*)(iVar14))[17].fn)
               ((int)*(int **)((int)param_1 + 0x70) + (int)((vtbl_entry*)(iVar14))[17].adj);
     release_object_at_offset_0x70(param_1);
     bVar9 = read_byte_at_offset_five_1051e50e(iVar2);
-    uStack_1c = (uint)bVar9;
+    frame_.uStack_1c = (uint)bVar9;
     cVar8 = read_byte_at_offset_four_1051e508(iVar2);
     if (cVar8 != '\0') {
       uVar15 = 0;
       do {
         if (*(char *)((int)param_1 + 0x14) != '\0') {
           pvVar12 = (void *)((int)param_1 + 0x1c);
-          uVar5 = read_table_entry_at_offset((int)pvVar12,uStack_1c);
-          uVar6 = read_second_word_from_pointer_array((int)pvVar12,uStack_1c);
+          uVar5 = read_table_entry_at_offset((int)pvVar12,frame_.uStack_1c);
+          uVar6 = read_second_word_from_pointer_array((int)pvVar12,frame_.uStack_1c);
           dispatch_three_params_and_return_offset(param_1,(uint)uVar5,(uint)uVar6);
           dispatch_event_with_buffer_lock(param_1,1,pvVar12);
           iVar14 = 3;
@@ -173,7 +178,7 @@ code_r0x1036486a:
       } while (bVar9 < bVar10);
     }
     iVar2 = (int)param_1 + 0x1c;
-    set_byte_at_offset_five(iVar2,(char)uStack_1c);
+    set_byte_at_offset_five(iVar2,(char)frame_.uStack_1c);
     forward_two_args_to_helper_1036bd4a(param_1,iVar2);
     piVar13 = *(int **)((int)param_1 + 0x70);
     iVar14 = *piVar13;

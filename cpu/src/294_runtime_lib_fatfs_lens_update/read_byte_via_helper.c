@@ -21,18 +21,20 @@ int read_byte_via_helper(char *param_1,uint8_t *param_2)
   int iVar1;
   int extraout_r4;
   uintptr_t sp;
-  uint8_t auStack_224 [525];
-  uint8_t uStack_17;
-  
+  /* stock frame offsets 0x224..0x16: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_224[525];
+    uint8_t uStack_17;
+  } frame_;
   if (param_2 == (uint8_t *)0x0) {
     iVar1 = -0x16;
   }
   else {
-    extraout_r4 = (int)process_buffer_with_status_check(param_1,auStack_224);
+    extraout_r4 = (int)process_buffer_with_status_check(param_1,frame_.auStack_224);
     iVar1 = extraout_r4;
     if (extraout_r4 == 0) {
       iVar1 = 0;
-      *param_2 = uStack_17;
+      *param_2 = frame_.uStack_17;
     }
   }
   return iVar1;

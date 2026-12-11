@@ -23,39 +23,43 @@ void build_date_time_string(void *param_1)
   uintptr_t sp;
   uint *puVar11;
   uint32_t auStackY_60 [1];
-  byte abStack_27 [23];
-  uint16_t auStack_10 [4];
+  /* stock frame offsets 0x27..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t pad_0_[1];
+    byte abStack_27[23];
+    uint16_t auStack_10[4];
+  } frame_;
   byte bVar7;
   
   puVar11 = (uint *)auStackY_60;
   *puVar11 = 0;
   pvVar9 = (void *)0x1;
   pvVar10 = (void *)0x1;
-  alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+  alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
   iVar1 = get_or_create_singleton_object_1046d20c();
-  collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),auStack_10);
-  abStack_27[0] = 0x30;
-  abStack_27[1] = 0x30;
-  abStack_27[2] = 0x30;
-  abStack_27[3] = 0x30;
-  abStack_27[4] = 0x2f;
-  abStack_27[5] = 0x30;
-  abStack_27[6] = 0x30;
-  abStack_27[7] = 0x2f;
-  abStack_27[8] = 0x30;
-  abStack_27[9] = 0x30;
-  abStack_27[10] = 0;
-  pvVar2 = (void *)read_first_word_1045c66c(auStack_10);
-  bVar7 = read_byte_at_offset_two(auStack_10);
+  collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
+  frame_.abStack_27[0] = 0x30;
+  frame_.abStack_27[1] = 0x30;
+  frame_.abStack_27[2] = 0x30;
+  frame_.abStack_27[3] = 0x30;
+  frame_.abStack_27[4] = 0x2f;
+  frame_.abStack_27[5] = 0x30;
+  frame_.abStack_27[6] = 0x30;
+  frame_.abStack_27[7] = 0x2f;
+  frame_.abStack_27[8] = 0x30;
+  frame_.abStack_27[9] = 0x30;
+  frame_.abStack_27[10] = 0;
+  pvVar2 = (void *)read_first_word_1045c66c(frame_.auStack_10);
+  bVar7 = read_byte_at_offset_two(frame_.auStack_10);
   pvVar3 = (void *)(uint)bVar7;
-  bVar7 = read_byte_at_offset_three(auStack_10);
+  bVar7 = read_byte_at_offset_three(frame_.auStack_10);
   pvVar4 = (void *)(uint)bVar7;
   iVar1 = get_setting_0xa3(*(int *)((int)param_1 + 0x28));
   if (iVar1 == 0) {
     pcVar8 = (char *)0x10565834/*ROM*/;
     *puVar11 = (uint)pvVar4;
 LAB_103ad44c:
-    format_string_to_buffer_10545140(abStack_27,pcVar8,pvVar2,pvVar3,*puVar11);
+    format_string_to_buffer_10545140(frame_.abStack_27,pcVar8,pvVar2,pvVar3,*puVar11);
     pvVar9 = pvVar2;
     pvVar10 = pvVar3;
   }
@@ -76,55 +80,55 @@ LAB_103ad44c:
   }
   iVar1 = (int)param_1 + 8;
   pvVar2 = (void *)menu_item_register(iVar1,0x209008d);
-  glyph_draw(pvVar2,abStack_27);
-  abStack_27[0xb] = 0x30;
-  abStack_27[0xc] = 0x30;
-  abStack_27[0xd] = 0x3a;
-  abStack_27[0xe] = 0x30;
-  abStack_27[0x10] = 0x20;
-  abStack_27[0x11] = 0x41;
-  abStack_27[0xf] = 0x30;
-  abStack_27[0x12] = 0x4d;
-  abStack_27[0x13] = 0;
-  abStack_27[0x14] = 0x30;
-  abStack_27[0x15] = 0x30;
-  abStack_27[0x16] = 0;
-  bVar7 = read_byte_at_offset_5(auStack_10);
+  glyph_draw(pvVar2,frame_.abStack_27);
+  frame_.abStack_27[0xb] = 0x30;
+  frame_.abStack_27[0xc] = 0x30;
+  frame_.abStack_27[0xd] = 0x3a;
+  frame_.abStack_27[0xe] = 0x30;
+  frame_.abStack_27[0x10] = 0x20;
+  frame_.abStack_27[0x11] = 0x41;
+  frame_.abStack_27[0xf] = 0x30;
+  frame_.abStack_27[0x12] = 0x4d;
+  frame_.abStack_27[0x13] = 0;
+  frame_.abStack_27[0x14] = 0x30;
+  frame_.abStack_27[0x15] = 0x30;
+  frame_.abStack_27[0x16] = 0;
+  bVar7 = read_byte_at_offset_5(frame_.auStack_10);
   pvVar2 = (void *)(uint)bVar7;
-  iVar5 = FUN_1045c808((int)(auStack_10));
+  iVar5 = FUN_1045c808((int)(frame_.auStack_10));
   if (iVar5 == 0) {
     uVar6 = 0xc;
   }
   else {
-    uVar6 = FUN_1045c808((int)(auStack_10));
+    uVar6 = FUN_1045c808((int)(frame_.auStack_10));
   }
-  bVar7 = read_byte_at_offset_six(auStack_10);
+  bVar7 = read_byte_at_offset_six(frame_.auStack_10);
   iVar5 = get_setting_0xa4(*(int *)((int)param_1 + 0x28));
   if (iVar5 == 0) {
     pcVar8 = (char *)0x10565874/*ROM*/;
   }
   else {
     if (iVar5 != 1) goto LAB_103ad55c;
-    iVar5 = (*(code *)0x1045c816/*ROM*/)(auStack_10);
+    iVar5 = (*(code *)0x1045c816/*ROM*/)(frame_.auStack_10);
     if (iVar5 == 0) {
-      iVar5 = (*(code *)0x1045c816/*ROM*/)(auStack_10);
+      iVar5 = (*(code *)0x1045c816/*ROM*/)(frame_.auStack_10);
       if (iVar5 == 0) {
-        format_string_to_buffer_10545140(abStack_27 + 0x14,(char *)0x10565884/*ROM*/,pvVar9,pvVar10);
+        format_string_to_buffer_10545140(frame_.abStack_27 + 0x14,(char *)0x10565884/*ROM*/,pvVar9,pvVar10);
       }
     }
     else {
-      format_string_to_buffer_10545140(abStack_27 + 0x14,(char *)0x10565880/*ROM*/,pvVar9,pvVar10);
+      format_string_to_buffer_10545140(frame_.abStack_27 + 0x14,(char *)0x10565880/*ROM*/,pvVar9,pvVar10);
     }
     pcVar8 = (char *)0x10565888/*ROM*/;
-    *puVar11 = (uint)(abStack_27 + 0x14);
+    *puVar11 = (uint)(frame_.abStack_27 + 0x14);
     pvVar2 = (void *)(uVar6 & 0xff);
   }
-  format_string_to_buffer_10545140(abStack_27 + 0xb,pcVar8,pvVar2,(void *)(uint)bVar7,*puVar11);
+  format_string_to_buffer_10545140(frame_.abStack_27 + 0xb,pcVar8,pvVar2,(void *)(uint)bVar7,*puVar11);
 LAB_103ad55c:
   pvVar2 = (void *)menu_item_register(iVar1,0x209008e);
-  glyph_draw(pvVar2,abStack_27 + 0xb);
+  glyph_draw(pvVar2,frame_.abStack_27 + 0xb);
   iVar1 = menu_item_register(iVar1,0x209000f);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   return;
 }

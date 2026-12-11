@@ -17,9 +17,12 @@ uint32_t dispatch_command_by_type_1042e402(int param_1,uint32_t param_2,int para
   int *piVar6;
   uint32_t uVar7;
   uintptr_t sp;
-  int aiStack_14 [2];
-  ushort uStack_a;
-  
+  /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int aiStack_14[2];
+    uint8_t pad_0_[2];
+    ushort uStack_a;
+  } frame_;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
   iVar3 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(1));
@@ -79,23 +82,23 @@ uint32_t dispatch_command_by_type_1042e402(int param_1,uint32_t param_2,int para
       break;
     case 4:
       set_struct_field_at_offset_4(param_3,1);
-      uStack_a = 0;
+      frame_.uStack_a = 0;
       uVar7 = *(uint32_t *)(param_1 + 0xc);
       iVar3 = read_struct_field_at_index_1046c7ca(param_3,0);
-      iVar3 = query_two_byte_value((int *)(uVar7),(int)(iVar3 != 0),(ushort *)(&uStack_a));
+      iVar3 = query_two_byte_value((int *)(uVar7),(int)(iVar3 != 0),(ushort *)(&frame_.uStack_a));
       uVar7 = 0;
       if (iVar3 == 0) {
         uVar7 = 0x82;
       }
-      write_word_to_struct_array(param_3,(uint)uStack_a,0);
+      write_word_to_struct_array(param_3,(uint)frame_.uStack_a,0);
       break;
     case 5:
       set_struct_field_at_offset_4(param_3,1);
-      cls_105a6e64_new(aiStack_14);
-      copy_four_bytes_from_struct_field_1045e556(*(int *)(param_1 + 8),aiStack_14);
-      uVar7 = invoke_virtual_slot_two_104602ce(aiStack_14);
+      cls_105a6e64_new(frame_.aiStack_14);
+      copy_four_bytes_from_struct_field_1045e556(*(int *)(param_1 + 8),frame_.aiStack_14);
+      uVar7 = invoke_virtual_slot_two_104602ce(frame_.aiStack_14);
       write_word_to_struct_array(param_3,uVar7,0);
-      cls_105a6e64_delete(aiStack_14,2);
+      cls_105a6e64_delete(frame_.aiStack_14,2);
       uVar7 = 0;
       break;
     default:

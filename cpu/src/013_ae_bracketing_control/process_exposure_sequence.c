@@ -40,18 +40,23 @@ uint32_t process_exposure_sequence(void *param_1)
   uint uVar13;
   uintptr_t sp;
   uint32_t *puVar14;
-  uint8_t auStack_84 [20];
-  int iStack_2c;
-  cls_10558e74 *pcStack_1c;
+  /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_84[20];
+    uint8_t pad_0_[68];
+    int iStack_2c;
+    uint8_t pad_1_[12];
+    cls_10558e74* pcStack_1c;
+    uint8_t pad_2_[4];
+    uint32_t uStack_14;
+    uint8_t auStack_10[8];
+  } frame_;
   uint32_t auStack_18[2];   /* a two-word pair: stock's next slot is its second word */
-  uint32_t uStack_14;
-  uint8_t auStack_10 [8];
-  
-  puVar14 = (uint32_t *)auStack_84;
+  puVar14 = (uint32_t *)frame_.auStack_84;
   iVar1 = (int)param_1 + 0x1c;
   cVar10 = read_byte_at_offset_four_1051e91e(iVar1);
   if (cVar10 != '\0') {
-    iStack_2c = 1;
+    frame_.iStack_2c = 1;
     iVar12 = 0;
     do {
       (((vtbl_entry*)(*(int *)(iVar12 + -0x7ffea0d4)))[2].fn)
@@ -61,10 +66,10 @@ uint32_t process_exposure_sequence(void *param_1)
       (((vtbl_entry*)(*(int *)(iVar12 + -0x7ffe9cac)))[2].fn)
                 (((vtbl_entry*)(*(int *)(iVar12 + -0x7ffe9cac)))[2].adj + iVar12 + -0x7ffe9cc0);
       iVar12 = iVar12 + 0x63c;
-      iStack_2c = iStack_2c + -1;
-    } while (-1 < iStack_2c);
-    pcStack_1c = (cls_10558e74 *)((int)param_1 + 0x6c);
-    register_menu_item_groups(pcStack_1c);
+      frame_.iStack_2c = frame_.iStack_2c + -1;
+    } while (-1 < frame_.iStack_2c);
+    frame_.pcStack_1c = (cls_10558e74 *)((int)param_1 + 0x6c);
+    register_menu_item_groups(frame_.pcStack_1c);
     init_struct_and_set_offset_field(param_1);
     cVar10 = read_byte_at_offset_four_1051e91e(iVar1);
     if (cVar10 != '\0') {
@@ -90,11 +95,11 @@ uint32_t process_exposure_sequence(void *param_1)
           return 0;
         }
         pcVar3 = (cls_10558e74 *)((int)param_1 + 0x6c);
-        (*(code *)0x10381cd8/*ROM*/)(auStack_10,pcVar3);
+        (*(code *)0x10381cd8/*ROM*/)(frame_.auStack_10,pcVar3);
         iVar5 = 8;
         do {
           iVar5 = iVar5 + -4;
-          *(uint32_t *)((uint8_t *)auStack_18 + iVar5) = *(uint32_t *)(auStack_10 + iVar5);
+          *(uint32_t *)((uint8_t *)auStack_18 + iVar5) = *(uint32_t *)(frame_.auStack_10 + iVar5);
         } while (iVar5 != 0);
         iVar5 = uVar13 * 0x214;
         *puVar14 = 0;
@@ -150,10 +155,10 @@ code_r0x10368cf4:
       iVar1 = (int)param_1 + 0x1c;
       uVar8 = read_offset_six_word_1051e92a(iVar1);
       uVar9 = read_offset_8_field(iVar1);
-      write_two_words_to_struct_10381f44(pcStack_1c,uVar8,uVar9);
+      write_two_words_to_struct_10381f44(frame_.pcStack_1c,uVar8,uVar9);
       bVar11 = read_byte_at_offset_five_1051e924(iVar1);
       extraout_r4 = (uint)bVar11;
-      register_menu_item_with_label_10381f4e(pcStack_1c,extraout_r4);
+      register_menu_item_with_label_10381f4e(frame_.pcStack_1c,extraout_r4);
       uVar8 = read_pointer_from_table(iVar1,extraout_r4);
       *(uint16_t *)((int)param_1 + 0x16) = uVar8;
       *(uint16_t *)((int)param_1 + 0x18) = *(uint16_t *)((int)param_1 + extraout_r4 * 2 + 0x130)

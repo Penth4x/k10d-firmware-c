@@ -29,19 +29,23 @@ void populate_event_handler_table(int param_1)
   int iVar6;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_28 [4];
-  int aiStack_14 [3];
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_28[4];
+    uint8_t pad_0_[16];
+    int aiStack_14[3];
+  } frame_;
   int iVar7;
   
-  puVar8 = (uint32_t *)auStack_28;
+  puVar8 = (uint32_t *)frame_.auStack_28;
   piVar2 = (int *)get_or_init_singleton_object_10517512();
-  aiStack_14[1] = 0;
-  aiStack_14[2] = 1;
+  frame_.aiStack_14[1] = 0;
+  frame_.aiStack_14[2] = 1;
   iVar4 = param_1 + 0x44;
   iVar7 = 8;
   do {
     iVar6 = iVar7 + -4;
-    *(uint32_t *)(iVar6 + param_1 + 100) = *(uint32_t *)((int)aiStack_14 + iVar7);
+    *(uint32_t *)(iVar6 + param_1 + 100) = *(uint32_t *)((int)frame_.aiStack_14 + iVar7);
     iVar7 = iVar6;
   } while (iVar6 != 0);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xfe);
@@ -50,7 +54,7 @@ void populate_event_handler_table(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x101);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
-  aiStack_14[0] = 0x18;
+  frame_.aiStack_14[0] = 0x18;
   sVar1 = *(short *)(*piVar2 + 0x18);
   pcVar5 = *(code **)(*piVar2 + 0x1c);
   *puVar8 = 0;
@@ -78,8 +82,8 @@ void populate_event_handler_table(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x828d);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
-  sVar1 = *(short *)(*piVar2 + aiStack_14[0]);
-  pcVar5 = *(code **)((short *)(*piVar2 + aiStack_14[0]) + 2);
+  sVar1 = *(short *)(*piVar2 + frame_.aiStack_14[0]);
+  pcVar5 = *(code **)((short *)(*piVar2 + frame_.aiStack_14[0]) + 2);
   *puVar8 = 0;
   uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0x828e,1,4);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);

@@ -38,14 +38,17 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
   uint32_t uVar13;
   uintptr_t sp;
   uint *puVar14;
-  uint8_t auStack_70 [32];
-  uint32_t auStack_18 [4];
-  
-  puVar14 = (uint *)auStack_70;
+  /* stock frame offsets 0x70..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_70[32];
+    uint8_t pad_0_[56];
+    uint32_t auStack_18[4];
+  } frame_;
+  puVar14 = (uint *)frame_.auStack_70;
   *(uint8_t *)(param_1 + 0x219) = 0;
-  copy_two_words_from_param2((int)auStack_18,param_2);
-  iVar4 = return_first_word_1045c514(auStack_18);
-  iVar5 = read_struct_field_at_offset_4(auStack_18);
+  copy_two_words_from_param2((int)frame_.auStack_18,param_2);
+  iVar4 = return_first_word_1045c514(frame_.auStack_18);
+  iVar5 = read_struct_field_at_offset_4(frame_.auStack_18);
   iVar4 = iVar4 * iVar5;
   iVar5 = init_buffer_with_pool_alloc(param_3,iVar4);
   iVar6 = init_buffer_with_pool_alloc(param_4,iVar4);
@@ -55,7 +58,7 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
     if (iVar4 != 0) {
       *(uint8_t *)(param_1 + 0x219) = 1;
     }
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    free_heap_if_flagged_1045c402(frame_.auStack_18,2);
     uVar8 = 0;
   }
   else {
@@ -66,8 +69,8 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
     uVar9 = get_aligned_next_pointer((int)param_3);
     uVar10 = get_aligned_next_pointer((int)param_4);
     uVar11 = get_aligned_next_pointer((int)param_5);
-    uVar12 = return_first_word_1045c514(auStack_18);
-    uVar13 = read_struct_field_at_offset_4(auStack_18);
+    uVar12 = return_first_word_1045c514(frame_.auStack_18);
+    uVar13 = read_struct_field_at_offset_4(frame_.auStack_18);
     *puVar14 = uVar9;
     puVar14[1] = uVar10;
     puVar14[2] = uVar11;
@@ -79,7 +82,7 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
     uVar8 = build_and_send_command_packet_104c33c2(uVar8,uVar1,uVar2,uVar3,*puVar14,puVar14[1],puVar14[2],
                          *(ushort *)((int)puVar14 + 0xe),*(uint16_t *)((int)puVar14 + 0x12),
                          puVar14[5],puVar14[6],puVar14[7]);
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    free_heap_if_flagged_1045c402(frame_.auStack_18,2);
   }
   return uVar8;
 }

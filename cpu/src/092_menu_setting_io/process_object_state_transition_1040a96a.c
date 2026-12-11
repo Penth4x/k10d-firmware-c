@@ -28,15 +28,18 @@ uint32_t process_object_state_transition_1040a96a(void *param_1)
   uint32_t uVar4;
   uintptr_t sp;
   uint32_t *puVar5;
-  uint8_t auStack_18 [8];
-  int iStack_c;
-  
-  puVar5 = (uint32_t *)auStack_18;
+  /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_18[8];
+    uint8_t pad_0_[4];
+    int iStack_c;
+  } frame_;
+  puVar5 = (uint32_t *)frame_.auStack_18;
   iVar1 = init_object_subsystem_1040a438((uint32_t)param_1);
   if (iVar1 == 1) {
-    iVar1 = init_object_with_buffer_and_callback_1040a534((int)param_1,&iStack_c,0xffffffff);
+    iVar1 = init_object_with_buffer_and_callback_1040a534((int)param_1,&frame_.iStack_c,0xffffffff);
     if (iVar1 == 1) {
-      if ((*(int *)(iStack_c + 8) == 0) || (*(int *)(iStack_c + 8) == 1)) {
+      if ((*(int *)(frame_.iStack_c + 8) == 0) || (*(int *)(frame_.iStack_c + 8) == 1)) {
         uVar2 = *(uint32_t *)((int)param_1 + 0x58);
         uVar3 = *(uint32_t *)((int)param_1 + 0x38);
         uVar4 = *(uint32_t *)((int)param_1 + 0x30);

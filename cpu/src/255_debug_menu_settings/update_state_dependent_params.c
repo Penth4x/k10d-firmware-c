@@ -154,17 +154,17 @@ LAB_104ecbe0:
             ((*(uint *)(param_2 + 0xc) & 0xffff) * 4 + **(int **)(*(int *)(param_1 + 0xec) + iVar9))
       ;
       iVar14 = param_1 + 0x2100;
-      (*(code *)0x1053072c/*ROM*/)
+      FUN_1053072c
                 (*(uint32_t *)(*(int *)(param_1 + 0xac) + iVar9),*(uint *)(param_2 + 8) & 0xffff,
                  iVar14);
       xor_encrypt_buffer_block((uint *)(param_1 + 0xf4),(int)(iVar14),(int)(_cfg_2c.iStack_2c),(char *)(*(uint32_t *)(param_2 + 0x5c)));
-      (*(code *)0x1053072c/*ROM*/)
+      FUN_1053072c
                 (*(uint32_t *)
                   (*(int *)(param_1 + 0xd4) + (uint)*(byte *)(uVar13 + 0x105c2aa0/*ROM*/) * 4),
                  *(uint *)(param_2 + 8) & 0xffff,iVar14);
     }
     else {
-      (*(code *)0x1053072c/*ROM*/)
+      FUN_1053072c
                 (*(uint32_t *)(*(int *)(param_1 + 0x84) + iVar9),*(uint *)(param_2 + 8) & 0xffff,
                  param_1 + 0x2100);
       iVar9 = (uint)*(byte *)(uVar13 + 0x105c2aa0/*ROM*/) * 4;

@@ -18,26 +18,26 @@
 void configure_peripheral_via_function_pointers(int param_1)
 
 {
-  (*(code *)0x1045403a/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x10453fee/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x10453fa2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x1045411e/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x104540d2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x10454086/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
+  FUN_1045403a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_10453fee((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_10453fa2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_1045411e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_104540d2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_10454086((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   if (*(char *)(param_1 + 0xc) != '\0') {
-    (*(code *)0x104540d2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-    (*(code *)0x10454086/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
+    FUN_104540d2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
+    FUN_10454086((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
     (*(code *)0x10454246/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0x8001131c/*SDRAM*/);
-    (*(code *)0x10453fee/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-    (*(code *)0x10453fa2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
+    FUN_10453fee((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
+    FUN_10453fa2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
   }
-  (*(code *)0x1045416a/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-  (*(code *)0x10454192/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-  (*(code *)0x104541ba/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-  (*(code *)0x104541e2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-  (*(code *)0x10453f6e/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-  (*(code *)0x10453efc/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-  (*(code *)0x10453f36/*ROM*/)(*(uint32_t *)(param_1 + 0x14),2);
-  (*(code *)0x10453ec2/*ROM*/)(*(uint32_t *)(param_1 + 0x14),2);
+  FUN_1045416a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  FUN_10454192((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  FUN_104541ba((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  FUN_104541e2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(1));
+  FUN_10453f6e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(1));
+  FUN_10453efc((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  FUN_10453f36((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(2));
+  FUN_10453ec2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(2));
   return;
 }

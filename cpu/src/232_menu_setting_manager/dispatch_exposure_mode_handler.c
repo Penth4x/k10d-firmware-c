@@ -31,57 +31,60 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
   int iVar8;
   uintptr_t sp;
   int *piVar9;
-  uint8_t auStack_5c [8];
-  uint32_t auStack_24 [3];
-  uint8_t auStack_18 [8];
-  uint32_t auStack_10 [2];
-  
-  piVar9 = (int *)auStack_5c;
+  /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_5c[8];
+    uint8_t pad_0_[48];
+    uint32_t auStack_24[3];
+    uint8_t auStack_18[8];
+    uint32_t auStack_10[2];
+  } frame_;
+  piVar9 = (int *)frame_.auStack_5c;
   copy_large_struct((uint32_t *)(param_4 + 0x34),(uint32_t *)(param_3 + 0x34));
   iVar7 = 0;
   *(uint32_t *)(param_4 + 0x18) = *(uint32_t *)(param_3 + 0x18);
-  copy_two_words_from_param2((int)auStack_18,param_3);
+  copy_two_words_from_param2((int)frame_.auStack_18,param_3);
   iVar5 = 8;
   do {
     iVar8 = iVar5 + -4;
-    *(uint32_t *)((int)auStack_24 + iVar5) = *(uint32_t *)((int)auStack_24 + iVar5 + 8);
+    *(uint32_t *)((int)frame_.auStack_24 + iVar5) = *(uint32_t *)((int)frame_.auStack_24 + iVar5 + 8);
     iVar5 = iVar8;
   } while (iVar8 != 0);
-  uVar4 = return_first_word_1045c514(auStack_24 + 1);
-  free_heap_if_flagged_1045c402(auStack_24 + 1,2);
+  uVar4 = return_first_word_1045c514(frame_.auStack_24 + 1);
+  free_heap_if_flagged_1045c402(frame_.auStack_24 + 1,2);
   if (uVar4 + (uVar4 >> 5) * -0x20 != 0) goto code_r0x104c5f1e;
   uVar1 = *(ushort *)((int)param_2 + 0x50);
   uVar2 = *(ushort *)((int)param_2 + 0x52);
   if ((uVar1 == 0) || (uVar2 == 0)) goto code_r0x104c5f1e;
-  copy_structured_record_104bbb28(auStack_10,param_2);
+  copy_structured_record_104bbb28(frame_.auStack_10,param_2);
   uVar3 = *(ushort *)((int)param_2 + 0x32);
   iVar5 = check_dimension_fit(param_1,param_3);
   uVar4 = negate_signed_integer((uint)uVar1);
-  auStack_24[0] = compare_version_fields(0x43800000,uVar4);
+  frame_.auStack_24[0] = compare_version_fields(0x43800000,uVar4);
   uVar4 = negate_signed_integer((uint)uVar2);
   uVar6 = compare_version_fields(0x43800000,uVar4);
-  iVar7 = test_two_mmio_writes(param_1,auStack_24[0]);
+  iVar7 = test_two_mmio_writes(param_1,frame_.auStack_24[0]);
   iVar8 = test_two_mmio_writes(param_1,uVar6);
   if ((iVar7 == 0) || (iVar8 == 0)) {
     *piVar9 = param_4;
     if (uVar3 == 100) {
       piVar9[1] = param_5;
-      iVar7 = process_sensor_readout_request_104c6e54(param_1,auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
+      iVar7 = process_sensor_readout_request_104c6e54(param_1,frame_.auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
     }
     else {
       piVar9[1] = param_5;
-      iVar7 = search_and_apply_zoom_factor(param_1,auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
+      iVar7 = search_and_apply_zoom_factor(param_1,frame_.auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
     }
   }
   else if (uVar3 == 100) {
     *piVar9 = param_4;
     if (iVar5 == 0) {
       piVar9[1] = param_5;
-      iVar7 = configure_viewport_transform_params(param_1,auStack_10,(int)param_2,(uint8_t *)param_3,*piVar9,piVar9[1]);
+      iVar7 = configure_viewport_transform_params(param_1,frame_.auStack_10,(int)param_2,(uint8_t *)param_3,*piVar9,piVar9[1]);
     }
     else {
       piVar9[1] = param_5;
-      iVar7 = process_two_buffer_pairs(param_1,auStack_10,param_2,param_3,*piVar9,piVar9[1]);
+      iVar7 = process_two_buffer_pairs(param_1,frame_.auStack_10,param_2,param_3,*piVar9,piVar9[1]);
     }
   }
   else {
@@ -89,7 +92,7 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
       *piVar9 = param_4;
       if (iVar5 != 0) {
         piVar9[1] = param_5;
-        iVar7 = search_and_apply_zoom_factor(param_1,auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
+        iVar7 = search_and_apply_zoom_factor(param_1,frame_.auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
         goto LAB_104c5f10;
       }
     }
@@ -97,10 +100,10 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
       *piVar9 = param_4;
     }
     piVar9[1] = param_5;
-    iVar7 = configure_viewport_transform_params(param_1,auStack_10,(int)param_2,(uint8_t *)param_3,*piVar9,piVar9[1]);
+    iVar7 = configure_viewport_transform_params(param_1,frame_.auStack_10,(int)param_2,(uint8_t *)param_3,*piVar9,piVar9[1]);
   }
 LAB_104c5f10:
-  free_heap_if_flagged_1045c402(auStack_10,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_10,2);
 code_r0x104c5f1e:
   *(bool *)(param_4 + 0x210) = iVar7 != 0;
   return iVar7;

@@ -28,24 +28,27 @@ void dispatch_virtual_method_with_params(int param_1)
   int iVar5;
   uintptr_t sp;
   uint8_t *puVar6;
-  uint8_t auStack_44 [8];
-  int aiStack_2c [9];
-  
-  puVar6 = auStack_44;
+  /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_44[8];
+    uint8_t pad_0_[16];
+    int aiStack_2c[9];
+  } frame_;
+  puVar6 = frame_.auStack_44;
   iVar4 = *(int *)(**(int **)(param_1 + 0x60) + 0xc);
   iVar1 = (((vtbl_entry*)(iVar4))[18].fn)(**(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar4))[18].adj);
-  aiStack_2c[0] = iVar1 + 4;
+  frame_.aiStack_2c[0] = iVar1 + 4;
   (((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[3].fn)
-            (aiStack_2c + 1,((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[3].adj + iVar1);
+            (frame_.aiStack_2c + 1,((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[3].adj + iVar1);
   iVar4 = 0x10;
   do {
     iVar5 = iVar4 + -4;
-    *(uint32_t *)(iVar5 + param_1 + 0x90) = *(uint32_t *)((int)aiStack_2c + iVar4);
+    *(uint32_t *)(iVar5 + param_1 + 0x90) = *(uint32_t *)((int)frame_.aiStack_2c + iVar4);
     iVar4 = iVar5;
   } while (iVar5 != 0);
-  destroy_text_widget(aiStack_2c + 1,2);
+  destroy_text_widget(frame_.aiStack_2c + 1,2);
   uVar2 = read_first_word_1045bd4c((uint32_t *)(param_1 + 0xa4));
   uVar3 = get_second_word_of_struct((uint32_t *)(param_1 + 0xa4));
-  FUN_1048cc66((uint16_t *)(iVar1), (int)(aiStack_2c[0]), (uint16_t)(uVar2 & 0xffff), (uint16_t)(uVar3 & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
+  FUN_1048cc66((uint16_t *)(iVar1), (int)(frame_.aiStack_2c[0]), (uint16_t)(uVar2 & 0xffff), (uint16_t)(uVar3 & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
   return;
 }

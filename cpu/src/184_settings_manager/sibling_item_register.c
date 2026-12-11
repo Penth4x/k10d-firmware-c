@@ -27,37 +27,40 @@ int * sibling_item_register(int *param_1,uint32_t param_2,uint32_t param_3,void 
   int iVar5;
   uintptr_t sp;
   uint8_t *puVar6;
-  uint8_t auStack_8c [12];
-  uint8_t auStack_5c [83];
-  uint8_t uStack_9;
-  
-  puVar6 = auStack_8c;
+  /* stock frame offsets 0x8c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_8c[12];
+    uint8_t pad_0_[36];
+    uint8_t auStack_5c[83];
+    uint8_t uStack_9;
+  } frame_;
+  puVar6 = frame_.auStack_8c;
   uVar2 = param_1[0x11];
   cVar4 = read_byte_at_offset_0x50_104894f0((int)param_1);
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
+  heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
   if (cVar4 != '\0') {
     trigger_sr_cal_transfer_104867c0((int)param_1);
     if (uVar2 == 2) {
       write_card_data_in_chunks(*param_1,&DAT_105b3680/*ROM*/);
-      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
-      format_string_to_buffer_10545140(auStack_5c,&DAT_105b3690/*ROM*/,pvVar3,param_4);
-      iVar5 = verify_card_data_integrity(*param_1,(int)auStack_5c,1);
+      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
+      format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3690/*ROM*/,pvVar3,param_4);
+      iVar5 = verify_card_data_integrity(*param_1,(int)frame_.auStack_5c,1);
     }
     else if (uVar2 == 3) {
-      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
-      format_string_to_buffer_10545140(auStack_5c,&DAT_105b36a0/*ROM*/,pvVar3,param_4);
-      iVar5 = write_card_data_in_chunks(*param_1,auStack_5c);
+      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
+      format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b36a0/*ROM*/,pvVar3,param_4);
+      iVar5 = write_card_data_in_chunks(*param_1,frame_.auStack_5c);
     }
     else if (uVar2 == 5) {
-      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
-      format_string_to_buffer_10545140(auStack_5c,&DAT_105b36b0/*ROM*/,pvVar3,param_4);
-      iVar5 = read_card_data_in_chunks(*param_1,auStack_5c);
+      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
+      format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b36b0/*ROM*/,pvVar3,param_4);
+      iVar5 = read_card_data_in_chunks(*param_1,frame_.auStack_5c);
     }
     else {
       if (uVar2 != 6) goto LAB_104892a0;
-      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
-      format_string_to_buffer_10545140(auStack_5c,&DAT_105b36c4/*ROM*/,pvVar3,param_4);
-      iVar5 = write_data_to_cf_card(*param_1,auStack_5c);
+      pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
+      format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b36c4/*ROM*/,pvVar3,param_4);
+      iVar5 = write_data_to_cf_card(*param_1,frame_.auStack_5c);
     }
     if (iVar5 == 0) {
       check_kernel_call_success_10459fea(0x1f4);
@@ -151,6 +154,6 @@ LAB_104892a0:
   build_and_dispatch_draw_params((int)param_1,8,0x16,&DAT_105b3780/*ROM*/,*(uint16_t *)(puVar6 + 2),
                *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
   clear_flag_at_offset_0x50_104894f6(param_1);
-  heap_free_if_flagged(&uStack_9,2);
+  heap_free_if_flagged(&frame_.uStack_9,2);
   return param_1;
 }

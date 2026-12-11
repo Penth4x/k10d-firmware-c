@@ -21,22 +21,25 @@ cls_105577f8 * initialize_camera_mode_context_1036669e(cls_105577f8 *param_1)
   uintptr_t sp;
   uint8_t *puVar8;
   bool bVar9;
-  uint8_t auStack_1c [4];
-  int iStack_c;
-  
-  puVar8 = auStack_1c;
+  /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_1c[4];
+    uint8_t pad_0_[12];
+    int iStack_c;
+  } frame_;
+  puVar8 = frame_.auStack_1c;
   param_1->field_0x14 = 0;
   param_1->field_0x15 = 0;
   param_1->field_0x1c = 0;
   param_1->field_0x50 = 0;
-  iStack_c = 5;
-  iVar1 = query_state_and_flag_range(param_1,&iStack_c);
+  frame_.iStack_c = 5;
+  iVar1 = query_state_and_flag_range(param_1,&frame_.iStack_c);
   if (iVar1 != 0) {
     uVar2 = get_or_create_singleton_object_1036c796();
     uVar7 = 1;
     goto code_r0x10366974;
   }
-  if (iStack_c == 1) {
+  if (frame_.iStack_c == 1) {
     init_object_with_sram_ref_10367096(param_1,6);
     return param_1;
   }

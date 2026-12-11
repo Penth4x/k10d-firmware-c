@@ -56,9 +56,9 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
     }
     uVar3 = uVar3 & 0xffff;
   }
-  (*(code *)0x1044d7e6/*ROM*/)(*(uint32_t *)(param_1 + 0xc),uVar3);
-  (*(code *)0x1044d81e/*ROM*/)(*(uint32_t *)(param_1 + 0xc),0x10);
-  (*(code *)0x1044d83c/*ROM*/)(*(uint32_t *)(param_1 + 0xc),sVar1 + 0x10);
+  ((void (*)())FUN_1044d7e6)((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(uVar3));
+  FUN_1044d81e((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(0x10));
+  FUN_1044d83c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(sVar1 + 0x10));
   uVar6 = 0x400;
   if (uVar5 <= uVar3 * 0x400 && uVar3 * 0x400 - uVar5 != 0) {
     do {
@@ -76,10 +76,10 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
     uVar3 = uVar3 & 0xffff;
     uVar5 = uVar6;
   }
-  (*(code *)0x1044d9d8/*ROM*/)(*(uint32_t *)(param_1 + 0xc),uVar6,uVar3,uVar5);
-  (*(code *)0x1044d592/*ROM*/)(*(uint32_t *)(param_1 + 0xc),*param_3);
-  (*(code *)0x1044d6bc/*ROM*/)(*(uint32_t *)(param_1 + 0xc),param_3[1]);
-  (*(code *)0x1044d78c/*ROM*/)(*(uint32_t *)(param_1 + 0xc),0);
+  FUN_1044d9d8((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(uVar6), (short)(uVar3), (ushort)(uVar5));
+  FUN_1044d592((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(*param_3));
+  FUN_1044d6bc((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(param_3[1]));
+  FUN_1044d78c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(0));
   switch(param_3[1]) {
   case 0:
     uVar7 = 0x300;

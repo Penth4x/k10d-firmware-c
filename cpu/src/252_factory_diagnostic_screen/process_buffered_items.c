@@ -36,7 +36,7 @@ int process_buffered_items(void *param_1,int *param_2,int *param_3)
   char acStack_114 [256];
   piVar8 = (int *)auStack_134;
   fill_byte_array(acStack_114,0,0x100);
-  pvVar1 = (void *)(*(code *)0x1047796e/*ROM*/)(*(uint32_t *)((int)param_1 + 0x7c));
+  pvVar1 = (void *)FUN_1047796e((int)(*(uint32_t *)((int)param_1 + 0x7c)));
   copy_string_to_buffer(acStack_114,pvVar1);
   _cfg_14.iStack_14 = 0;
   _cfg_14.iStack_10 = 0;

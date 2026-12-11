@@ -30,10 +30,13 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   int iVar8;
   uintptr_t sp;
   uint8_t *puVar9;
-  uint8_t auStack_44 [4];
-  short sStack_a;
-  
-  puVar9 = auStack_44;
+  /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_44[4];
+    uint8_t pad_0_[54];
+    short sStack_a;
+  } frame_;
+  puVar9 = frame_.auStack_44;
   pvVar6 = (char*)(param_1) ->field_0x44;
   uVar2 = read_bounded_array_element_1051d696(pvVar6,0x18);
   update_camera_state_flags(pvVar6,0x18,uVar2 & 0xffff | 4);
@@ -87,9 +90,9 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(iVar7))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar7))[2].adj,0xd00007,0);
   iVar7 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar7))[12].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[12].adj);
-  sStack_a = 0;
+  frame_.sStack_a = 0;
   sVar4 = call_kernel_with_zero_arg();
-  __trap_get_entry_status_word((int)sVar4,&sStack_a);
+  __trap_get_entry_status_word((int)sVar4,&frame_.sStack_a);
   sVar4 = call_kernel_with_zero_arg();
   __trap_set_timer_channel_value((int)sVar4,6);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
@@ -154,7 +157,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   iVar7 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar7))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[9].adj,1);
   sVar4 = call_kernel_with_zero_arg();
-  __trap_set_timer_channel_value((int)sVar4,(int)sStack_a);
+  __trap_set_timer_channel_value((int)sVar4,(int)frame_.sStack_a);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   empty_stub_function_103b76f0();

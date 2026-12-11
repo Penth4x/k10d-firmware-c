@@ -24,7 +24,15 @@ int run_seven_step_state_sequence_10540d3e(char *param_1)
   int iVar2;
   uintptr_t sp;
   uint32_t *puVar3;
-  uint8_t auStack_50 [4];
+  /* stock frame offsets 0x50..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_50[4];
+    uint8_t pad_0_[52];
+    char* pcStack_18;
+    int* piStack_14;
+    uint uStack_10;
+    void* pvStack_c;
+  } frame_;
   struct {   /* stock frame layout: SP-0x4c .. SP-0x2c (0x20 bytes) */
     uint auStack_4c[3];  /* +0x00 */
     int iStack_40;  /* +0x0c */
@@ -32,26 +40,21 @@ int run_seven_step_state_sequence_10540d3e(char *param_1)
     byte bStack_2d;  /* +0x1f */
     uint8_t _entry_tail_20[0x14];  /* +0x20: the rest of the 0x34-byte directory entry the path lookup fills */
   } _cfg_4c;
-  char *pcStack_18;
-  int *piStack_14;
-  uint uStack_10;
-  void *pvStack_c;
-  
-  puVar3 = (uint32_t *)auStack_50;
-  iVar2 = dispatch_parsed_string_result(param_1,&pvStack_c,&pcStack_18);
-  pvVar1 = pvStack_c;
+  puVar3 = (uint32_t *)frame_.auStack_50;
+  iVar2 = dispatch_parsed_string_result(param_1,&frame_.pvStack_c,&frame_.pcStack_18);
+  pvVar1 = frame_.pvStack_c;
   if (iVar2 == 0) {
-    if (*(short *)(*(int *)((int)pvStack_c + 100) + 0xe) == 0) {
-      if (*(int *)((int)pvStack_c + 0x7c) == 1) {
+    if (*(short *)(*(int *)((int)frame_.pvStack_c + 100) + 0xe) == 0) {
+      if (*(int *)((int)frame_.pvStack_c + 0x7c) == 1) {
         iVar2 = -0x1e;
       }
       else {
-        *(uint32_t *)((int)pvStack_c + 0x78) = 0;
+        *(uint32_t *)((int)frame_.pvStack_c + 0x78) = 0;
         *puVar3 = 0;
-        iVar2 = resolve_file_path_and_read((int)pvVar1,pcStack_18,(int *)&uStack_10,(int *)_cfg_4c.auStack_4c,
+        iVar2 = resolve_file_path_and_read((int)pvVar1,frame_.pcStack_18,(int *)&frame_.uStack_10,(int *)_cfg_4c.auStack_4c,
                              (int *)*puVar3);
         if (iVar2 == 0) {
-          iVar2 = process_0x20_byte_records(pvStack_c,uStack_10,_cfg_4c.auStack_4c);
+          iVar2 = process_0x20_byte_records(frame_.pvStack_c,frame_.uStack_10,_cfg_4c.auStack_4c);
         }
         else if (iVar2 == -0x191) {
           iVar2 = -0x1f6;
@@ -61,33 +64,33 @@ int run_seven_step_state_sequence_10540d3e(char *param_1)
             iVar2 = -0x14;
           }
           else if ((_cfg_4c.bStack_2d & 1) == 0) {
-            iVar2 = allocate_and_link_event_node_105382e4((int)pvStack_c,0xf,(int *)&piStack_14,_cfg_4c.auStack_4c);
+            iVar2 = allocate_and_link_event_node_105382e4((int)frame_.pvStack_c,0xf,(int *)&frame_.piStack_14,_cfg_4c.auStack_4c);
             if (iVar2 == 0) {
-              iVar2 = (*(code *)0x1053a314/*ROM*/)(pvStack_c,_cfg_4c.iStack_40);
+              iVar2 = (*(code *)0x1053a314/*ROM*/)(frame_.pvStack_c,_cfg_4c.iStack_40);
               if (iVar2 == 0) {
-                iVar2 = init_buffer_with_0xe5_padding(pvStack_c,_cfg_4c.auStack_4c);
+                iVar2 = init_buffer_with_0xe5_padding(frame_.pvStack_c,_cfg_4c.auStack_4c);
                 if (iVar2 == 0) {
-                  if ((_cfg_4c.iStack_40 == 0) || (iVar2 = (*(code *)0x1053d1a4/*ROM*/)(pvStack_c,__frv_reg_unset(5)), iVar2 == 0)) {
-                    iVar2 = decrement_lens_update_step(0xf,piStack_14);
+                  if ((_cfg_4c.iStack_40 == 0) || (iVar2 = (*(code *)0x1053d1a4/*ROM*/)(frame_.pvStack_c,__frv_reg_unset(5)), iVar2 == 0)) {
+                    iVar2 = decrement_lens_update_step(0xf,frame_.piStack_14);
                     if (iVar2 == 0) {
-                      iVar2 = try_primary_then_fallback_loader(pvStack_c);
+                      iVar2 = try_primary_then_fallback_loader(frame_.pvStack_c);
                     }
                     else {
-                      try_primary_then_fallback_loader(pvStack_c);
+                      try_primary_then_fallback_loader(frame_.pvStack_c);
                     }
                   }
                   else {
-                    decrement_lens_update_step(0xf,piStack_14);
-                    try_primary_then_fallback_loader(pvStack_c);
+                    decrement_lens_update_step(0xf,frame_.piStack_14);
+                    try_primary_then_fallback_loader(frame_.pvStack_c);
                   }
                 }
                 else {
-                  decrement_lens_update_step(0xf,piStack_14);
-                  try_primary_then_fallback_loader(pvStack_c);
+                  decrement_lens_update_step(0xf,frame_.piStack_14);
+                  try_primary_then_fallback_loader(frame_.pvStack_c);
                 }
               }
               else {
-                decrement_lens_update_step(0xf,piStack_14);
+                decrement_lens_update_step(0xf,frame_.piStack_14);
               }
             }
           }

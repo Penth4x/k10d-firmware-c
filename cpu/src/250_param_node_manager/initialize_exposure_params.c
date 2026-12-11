@@ -23,16 +23,19 @@ uint32_t initialize_exposure_params(int param_1,int param_2)
   int iVar2;
   uint32_t uVar3;
   uintptr_t sp;
-  char acStack_90 [128];
-  uint32_t uStack_10;
-  byte bStack_9;
-  
+  /* stock frame offsets 0x90..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    char acStack_90[128];
+    uint32_t uStack_10;
+    uint8_t pad_0_[3];
+    byte bStack_9;
+  } frame_;
   *(uint32_t *)(param_2 + 0x2b8) = 0;
   *(uint16_t *)(param_2 + 700) = 0x3002;
   *(uint16_t *)(param_2 + 0x2be) = 0;
-  uStack_10 = 0;
-  copy_buffer_if_enabled(*(int *)(param_1 + 0x38),&uStack_10,4,0x14);
-  *(uint32_t *)(param_2 + 0x2c0) = uStack_10;
+  frame_.uStack_10 = 0;
+  copy_buffer_if_enabled(*(int *)(param_1 + 0x38),&frame_.uStack_10,4,0x14);
+  *(uint32_t *)(param_2 + 0x2c0) = frame_.uStack_10;
   *(uint16_t *)(param_2 + 0x2c4) = 0;
   *(uint32_t *)(param_2 + 0x2c8) = 0;
   *(uint32_t *)(param_2 + 0x2cc) = 0;
@@ -44,16 +47,16 @@ uint32_t initialize_exposure_params(int param_1,int param_2)
   *(uint16_t *)(param_2 + 0x2e4) = 0;
   *(uint32_t *)(param_2 + 0x2e8) = 0;
   *(uint32_t *)(param_2 + 0x2ec) = 0;
-  bStack_9 = 0;
-  copy_buffer_if_enabled(*(int *)(param_1 + 0x38),&bStack_9,1,0x40);
+  frame_.bStack_9 = 0;
+  copy_buffer_if_enabled(*(int *)(param_1 + 0x38),&frame_.bStack_9,1,0x40);
   uVar3 = 1;
-  if (bStack_9 < 0x80) {
-    invoke_virtual_method_and_return_flag(*(int *)(param_1 + 0x38),acStack_90,0x41,(uint)bStack_9);
-    iVar2 = count_string_bytes(acStack_90);
+  if (frame_.bStack_9 < 0x80) {
+    invoke_virtual_method_and_return_flag(*(int *)(param_1 + 0x38),frame_.acStack_90,0x41,(uint)frame_.bStack_9);
+    iVar2 = count_string_bytes(frame_.acStack_90);
     iVar1 = *(int *)(param_2 + 0x224);
     iVar2 = iVar2 + 1;
     while (iVar2 != 0) {
-      *(char *)(iVar2 + -1 + iVar1) = acStack_90[iVar2 + -1];
+      *(char *)(iVar2 + -1 + iVar1) = frame_.acStack_90[iVar2 + -1];
       iVar2 = iVar2 + -1;
     }
   }

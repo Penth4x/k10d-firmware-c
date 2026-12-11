@@ -9,25 +9,25 @@
 void release_three_resource_groups(int param_1)
 
 {
-  (*(code *)0x10456cc8/*ROM*/)(*(uint32_t *)(param_1 + 0x38),0);
-  (*(code *)0x10456cc8/*ROM*/)(*(uint32_t *)(param_1 + 0x3c),0);
-  (*(code *)0x10456cc8/*ROM*/)(*(uint32_t *)(param_1 + 0x40),0);
-  (*(code *)0x10456d0a/*ROM*/)(*(uint32_t *)(param_1 + 0x38),0);
-  (*(code *)0x10456d0a/*ROM*/)(*(uint32_t *)(param_1 + 0x3c),0);
-  (*(code *)0x10456d0a/*ROM*/)(*(uint32_t *)(param_1 + 0x40),0);
-  (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x28),0,0);
-  (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x2c),0,0);
-  (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x30),0,0);
-  (*(code *)0x104567be/*ROM*/)(*(uint32_t *)(param_1 + 0x34),0,0);
-  (*(code *)0x1045460e/*ROM*/)(*(uint32_t *)(param_1 + 0x1c),0);
-  (*(code *)0x1045460e/*ROM*/)(*(uint32_t *)(param_1 + 0x20),0);
-  (*(code *)0x1045460e/*ROM*/)(*(uint32_t *)(param_1 + 0x24),0);
-  (*(code *)0x10454650/*ROM*/)(*(uint32_t *)(param_1 + 0x1c),0);
-  (*(code *)0x10454650/*ROM*/)(*(uint32_t *)(param_1 + 0x20),0);
-  (*(code *)0x10454650/*ROM*/)(*(uint32_t *)(param_1 + 0x24),0);
-  (*(code *)0x10454728/*ROM*/)(*(uint32_t *)(param_1 + 0x1c));
-  (*(code *)0x10454728/*ROM*/)(*(uint32_t *)(param_1 + 0x20));
-  (*(code *)0x10454728/*ROM*/)(*(uint32_t *)(param_1 + 0x24));
-  (*(code *)0x10454290/*ROM*/)(*(uint32_t *)(param_1 + 0x18),0);
+  FUN_10456cc8((int *)(*(uint32_t *)(param_1 + 0x38)), (int)(0));
+  FUN_10456cc8((int *)(*(uint32_t *)(param_1 + 0x3c)), (int)(0));
+  FUN_10456cc8((int *)(*(uint32_t *)(param_1 + 0x40)), (int)(0));
+  FUN_10456d0a((int *)(*(uint32_t *)(param_1 + 0x38)), (int)(0));
+  FUN_10456d0a((int *)(*(uint32_t *)(param_1 + 0x3c)), (int)(0));
+  FUN_10456d0a((int *)(*(uint32_t *)(param_1 + 0x40)), (int)(0));
+  FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x28)), (int)(0), (int)(0));
+  FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x2c)), (int)(0), (int)(0));
+  FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x30)), (int)(0), (int)(0));
+  FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x34)), (int)(0), (int)(0));
+  FUN_1045460e((int *)(*(uint32_t *)(param_1 + 0x1c)), (int)(0));
+  FUN_1045460e((int *)(*(uint32_t *)(param_1 + 0x20)), (int)(0));
+  FUN_1045460e((int *)(*(uint32_t *)(param_1 + 0x24)), (int)(0));
+  FUN_10454650((int *)(*(uint32_t *)(param_1 + 0x1c)), (int)(0));
+  FUN_10454650((int *)(*(uint32_t *)(param_1 + 0x20)), (int)(0));
+  FUN_10454650((int *)(*(uint32_t *)(param_1 + 0x24)), (int)(0));
+  FUN_10454728((int *)(*(uint32_t *)(param_1 + 0x1c)));
+  FUN_10454728((int *)(*(uint32_t *)(param_1 + 0x20)));
+  FUN_10454728((int *)(*(uint32_t *)(param_1 + 0x24)));
+  FUN_10454290((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(0));
   return;
 }

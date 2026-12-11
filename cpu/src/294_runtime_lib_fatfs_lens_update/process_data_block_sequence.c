@@ -27,17 +27,20 @@ int process_data_block_sequence(void *param_1,uint *param_2,uint param_3,uint *p
   uint uVar6;
   uintptr_t sp;
   int *piVar7;
-  uint8_t auStack_3c [4];
-  uint uStack_38;
-  uint uStack_34;
+  /* stock frame offsets 0x3c..0x30: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_3c[4];
+    uint uStack_38;
+    uint uStack_34;
+  } frame_;
   int local_2c;
   
-  piVar7 = (int *)auStack_3c;
+  piVar7 = (int *)frame_.auStack_3c;
   uVar6 = *(uint *)((int)param_1 + 0xc);
-  uStack_38 = *param_4;
-  uStack_34 = unsigned_divide(uStack_38,param_2[5]);
-  uStack_34 = *(int *)((int)param_1 + 0x30) + uStack_34;
-  uVar2 = compute_modulo_10544c28(uStack_38,param_2[5]);
+  frame_.uStack_38 = *param_4;
+  frame_.uStack_34 = unsigned_divide(frame_.uStack_38,param_2[5]);
+  frame_.uStack_34 = *(int *)((int)param_1 + 0x30) + frame_.uStack_34;
+  uVar2 = compute_modulo_10544c28(frame_.uStack_38,param_2[5]);
   uVar2 = uVar2 * 4;
   uVar3 = unsigned_divide(uVar2 + param_3 * 4,uVar6);
   uVar6 = compute_modulo_10544c28(uVar2 + param_3 * 4,uVar6);
@@ -46,7 +49,7 @@ int process_data_block_sequence(void *param_1,uint *param_2,uint param_3,uint *p
   }
   uVar6 = 0;
   do {
-    uVar1 = uStack_34;
+    uVar1 = frame_.uStack_34;
     *piVar7 = (int)&local_2c;
     iVar4 = allocate_lens_fw_segment(param_1,param_2,uVar1,uVar3,(int *)*piVar7);
     if (iVar4 != 0) {
@@ -59,13 +62,13 @@ int process_data_block_sequence(void *param_1,uint *param_2,uint param_3,uint *p
                  (*(uint *)(uVar2 + iVar4) & 0xff00) << 8 | (*(uint *)(uVar2 + iVar4) & 0xf) << 0x18
       ;
       uVar6 = uVar6 + 1;
-      if ((uStack_38 + 1 != caller_r9) || (param_3 <= uVar6)) goto LAB_1053cb1a;
-      uStack_38 = caller_r9;
+      if ((frame_.uStack_38 + 1 != caller_r9) || (param_3 <= uVar6)) goto LAB_1053cb1a;
+      frame_.uStack_38 = caller_r9;
       uVar2 = uVar2 + 4;
     }
     uVar3 = uVar3 - *(int *)(local_2c + 4);
     uVar2 = 0;
-    uStack_34 = *(int *)(local_2c + 4) + uStack_34;
+    frame_.uStack_34 = *(int *)(local_2c + 4) + frame_.uStack_34;
   } while (uVar3 != 0);
 LAB_1053cb1a:
   if ((caller_r9 < 2) ||

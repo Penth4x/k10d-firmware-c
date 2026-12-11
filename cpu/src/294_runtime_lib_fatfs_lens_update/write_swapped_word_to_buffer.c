@@ -14,15 +14,18 @@ int write_swapped_word_to_buffer(void *param_1,uint *param_2,uint param_3,uint p
   int iVar3;
   uintptr_t sp;
   int *piVar4;
-  uint8_t auStack_2c [4];
-  uint uStack_28;
+  /* stock frame offsets 0x2c..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2c[4];
+    uint uStack_28;
+  } frame_;
   int local_24;
   
-  piVar4 = (int *)auStack_2c;
-  uStack_28 = param_2[5];
-  uVar1 = unsigned_divide(param_3,uStack_28);
+  piVar4 = (int *)frame_.auStack_2c;
+  frame_.uStack_28 = param_2[5];
+  uVar1 = unsigned_divide(param_3,frame_.uStack_28);
   iVar3 = *(int *)((int)param_1 + 0x30);
-  uVar2 = compute_modulo_10544c28(param_3,uStack_28);
+  uVar2 = compute_modulo_10544c28(param_3,frame_.uStack_28);
   *piVar4 = (int)&local_24;
   iVar3 = allocate_lens_fw_segment(param_1,param_2,iVar3 + uVar1,1,(int *)*piVar4);
   if (iVar3 == 0) {

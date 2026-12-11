@@ -23,43 +23,45 @@ int populate_lens_info_struct(void *param_1,uint32_t *param_2)
 {
   int iVar1;
   uintptr_t sp;
-  int *piStack_10;
-  int iStack_c;
-  
+  /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int* piStack_10;
+    int iStack_c;
+  } frame_;
   if (param_2 == (uint32_t *)0x0) {
     iVar1 = -0x16;
   }
   else {
-    iVar1 = lookup_table_entry_by_match(param_1,&iStack_c);
+    iVar1 = lookup_table_entry_by_match(param_1,&frame_.iStack_c);
     if (iVar1 == 0) {
-      if (*(short *)(*(int *)(iStack_c + 100) + 0xe) == 0) {
-        iVar1 = allocate_and_link_event_node_105382e4(iStack_c,2,(int *)&piStack_10,(void *)0x0);
+      if (*(short *)(*(int *)(frame_.iStack_c + 100) + 0xe) == 0) {
+        iVar1 = allocate_and_link_event_node_105382e4(frame_.iStack_c,2,(int *)&frame_.piStack_10,(void *)0x0);
         if (iVar1 == 0) {
-          *param_2 = *(uint32_t *)(iStack_c + 0x10);
-          param_2[1] = *(int *)(iStack_c + 0x4c) + -2;
-          iVar1 = (*(code *)0x1053db52/*ROM*/)(iStack_c,param_2 + 2);
+          *param_2 = *(uint32_t *)(frame_.iStack_c + 0x10);
+          param_2[1] = *(int *)(frame_.iStack_c + 0x4c) + -2;
+          iVar1 = (*(code *)0x1053db52/*ROM*/)(frame_.iStack_c,param_2 + 2);
           if (iVar1 == 0) {
-            param_2[3] = *(uint32_t *)(iStack_c + 0x74);
-            param_2[4] = *(uint32_t *)(iStack_c + 0x7c);
-            *(short *)(param_2 + 5) = (short)*(uint32_t *)(iStack_c + 0x44);
-            *(short *)((int)param_2 + 0x16) = (short)*(uint32_t *)(iStack_c + 0x40);
+            param_2[3] = *(uint32_t *)(frame_.iStack_c + 0x74);
+            param_2[4] = *(uint32_t *)(frame_.iStack_c + 0x7c);
+            *(short *)(param_2 + 5) = (short)*(uint32_t *)(frame_.iStack_c + 0x44);
+            *(short *)((int)param_2 + 0x16) = (short)*(uint32_t *)(frame_.iStack_c + 0x40);
             param_2[7] = *puRam80014a40;
-            iVar1 = (*(code *)0x1053e5c4/*ROM*/)(iStack_c,param_2 + 6);
+            iVar1 = (*(code *)0x1053e5c4/*ROM*/)(frame_.iStack_c,param_2 + 6);
             if (iVar1 == 0) {
-              iVar1 = (*(code *)0x105390ca/*ROM*/)(iStack_c,(int)param_2 + 0x1a);
+              iVar1 = (*(code *)0x105390ca/*ROM*/)(frame_.iStack_c,(int)param_2 + 0x1a);
               if (iVar1 == 0) {
-                iVar1 = decrement_lens_update_step(2,piStack_10);
+                iVar1 = decrement_lens_update_step(2,frame_.piStack_10);
               }
               else {
-                decrement_lens_update_step(2,piStack_10);
+                decrement_lens_update_step(2,frame_.piStack_10);
               }
             }
             else {
-              decrement_lens_update_step(2,piStack_10);
+              decrement_lens_update_step(2,frame_.piStack_10);
             }
           }
           else {
-            decrement_lens_update_step(2,piStack_10);
+            decrement_lens_update_step(2,frame_.piStack_10);
           }
         }
       }

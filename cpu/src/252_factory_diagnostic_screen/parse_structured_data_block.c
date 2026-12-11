@@ -30,24 +30,27 @@ int parse_structured_data_block(int param_1,uint32_t param_2)
   int iVar6;
   int iVar7;
   uintptr_t sp;
-  int iStack_138;
-  uint16_t auStack_11c [2];
-  uint8_t auStack_118 [272];
-  
-  fill_byte_array(auStack_11c,0,0x114);
+  /* stock frame offsets 0x138..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int iStack_138;
+    uint8_t pad_0_[24];
+    uint16_t auStack_11c[2];
+    uint8_t auStack_118[272];
+  } frame_;
+  fill_byte_array(frame_.auStack_11c,0,0x114);
   bVar1 = false;
   iVar6 = **(int **)(param_1 + 8);
   iVar6 = (((vtbl_entry*)(iVar6))[9].fn)
                     ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[9].adj,param_2,0xc,0);
   if (iVar6 != 0) {
     iVar6 = **(int **)(param_1 + 8);
-    puVar5 = auStack_11c;
+    puVar5 = frame_.auStack_11c;
     iVar6 = (((vtbl_entry*)(iVar6))[7].fn)
                       ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[7].adj,param_2,puVar5,
                        0xc);
     if (iVar6 != 0) {
       uVar2 = check_tiff_header_magic(param_1,puVar5);
-      iVar6 = convert_four_bytes_to_uint(param_1,auStack_118,uVar2);
+      iVar6 = convert_four_bytes_to_uint(param_1,frame_.auStack_118,uVar2);
       iVar3 = swap_two_bytes_if_needed(param_1,(char *)((int)puVar5 + iVar6),uVar2);
       if (((iVar3 < 0x21) &&
           (iVar7 = **(int **)(param_1 + 8),
@@ -58,22 +61,22 @@ int parse_structured_data_block(int param_1,uint32_t param_2)
          iVar6 = (**(code **)(iVar6 + 0x3c))
                            ((int)*(int **)(param_1 + 8) + (int)*(short *)(iVar6 + 0x38),param_2,
                             puVar5,4), iVar6 != 0)) {
-        iStack_138 = convert_four_bytes_to_uint(param_1,(void*)(puVar5),uVar2);
+        frame_.iStack_138 = convert_four_bytes_to_uint(param_1,(void*)(puVar5),uVar2);
         iVar6 = **(int **)(param_1 + 8);
         iVar6 = (((vtbl_entry*)(iVar6))[9].fn)
                           ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[9].adj,param_2,
-                           iStack_138 + 0xc,0);
+                           frame_.iStack_138 + 0xc,0);
         if (((iVar6 != 0) &&
             (iVar6 = **(int **)(param_1 + 8),
             iVar6 = (((vtbl_entry*)(iVar6))[7].fn)
                               ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[7].adj,param_2,
                                puVar5,2), iVar6 != 0)) &&
            (iVar6 = swap_two_bytes_if_needed(param_1,(void*)(puVar5),uVar2), iVar6 < 0x21)) {
-          iStack_138 = iStack_138 + 0xe;
+          frame_.iStack_138 = frame_.iStack_138 + 0xe;
           iVar3 = **(int **)(param_1 + 8);
           iVar3 = (((vtbl_entry*)(iVar3))[9].fn)
                             ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar3))[9].adj,param_2,
-                             iStack_138,0);
+                             frame_.iStack_138,0);
           if ((iVar3 != 0) &&
              (iVar3 = **(int **)(param_1 + 8),
              iVar3 = (((vtbl_entry*)(iVar3))[7].fn)
@@ -87,18 +90,18 @@ int parse_structured_data_block(int param_1,uint32_t param_2)
                   iVar6 = **(int **)(param_1 + 8);
                   iVar6 = (((vtbl_entry*)(iVar6))[9].fn)
                                     ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[9].adj,
-                                     param_2,uVar4 * 0xc + iStack_138 + 8,0);
+                                     param_2,uVar4 * 0xc + frame_.iStack_138 + 8,0);
                   if (iVar6 == 0) {
                     return 0;
                   }
                   iVar6 = **(int **)(param_1 + 8);
                   iVar6 = (((vtbl_entry*)(iVar6))[7].fn)
                                     ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[7].adj,
-                                     param_2,auStack_11c,4);
+                                     param_2,frame_.auStack_11c,4);
                   if (iVar6 == 0) {
                     return 0;
                   }
-                  iStack_138 = convert_four_bytes_to_uint(param_1,(void*)(auStack_11c),uVar2);
+                  frame_.iStack_138 = convert_four_bytes_to_uint(param_1,(void*)(frame_.auStack_11c),uVar2);
                   bVar1 = true;
                   break;
                 }
@@ -107,7 +110,7 @@ int parse_structured_data_block(int param_1,uint32_t param_2)
               } while ((int)uVar4 < iVar6);
             }
             if (bVar1) {
-              return iStack_138 + 0xc;
+              return frame_.iStack_138 + 0xc;
             }
           }
         }

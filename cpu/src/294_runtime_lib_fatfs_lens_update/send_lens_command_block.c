@@ -26,12 +26,15 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
   int iVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_34 [8];
-  uint auStack_2c [2];
-  uint *puStack_24;
-  uint8_t auStack_1c [4];
-  
-  piVar5 = (int *)auStack_34;
+  /* stock frame offsets 0x34..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[8];
+    uint auStack_2c[2];
+    uint* puStack_24;
+    uint8_t pad_0_[4];
+    uint8_t auStack_1c[4];
+  } frame_;
+  piVar5 = (int *)frame_.auStack_34;
   uRam80014a38 = (ushort)((uint)param_2 >> 8);
   uRam80014a10 = uRam80014a38 | (ushort)(param_2 << 8);
   uRam80014a12 = uRam80014a38 | (ushort)(param_2 << 8);
@@ -48,27 +51,27 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
   if ((*(int *)((int)param_1 + 0x48) == 4) && (param_4 == *(uint *)((int)param_1 + 0x28))) {
     uRam80014a3a = 0;
     uRam80014a34 = 0;
-    piVar5 = (int *)auStack_34;
+    piVar5 = (int *)frame_.auStack_34;
   }
   else {
     uRam80014a3a = (ushort)(param_4 >> 8) & 0xff | (ushort)((param_4 & 0xffff) << 8);
     uRam80014a34 = (ushort)(byte)(param_4 >> 0x18) | (ushort)((param_4 >> 0x10) << 8);
   }
   do {
-    puStack_24 = auStack_2c;
-    iVar2 = allocate_lens_fw_buffer_1053d612(param_1,1,puStack_24);
+    frame_.puStack_24 = frame_.auStack_2c;
+    iVar2 = allocate_lens_fw_buffer_1053d612(param_1,1,frame_.puStack_24);
     if (iVar2 != 0) {
       return iVar2;
     }
-    iVar2 = dispatch_lens_update_step((int)param_1,auStack_2c[0],*(int *)((int)param_1 + 0x54));
+    iVar2 = dispatch_lens_update_step((int)param_1,frame_.auStack_2c[0],*(int *)((int)param_1 + 0x54));
     if (iVar2 != 0) {
       return iVar2;
     }
-    uRam80014a1a = (ushort)((auStack_2c[0] & 0xffff) << 8) | (ushort)((auStack_2c[0] & 0xffff) >> 8)
+    uRam80014a1a = (ushort)((frame_.auStack_2c[0] & 0xffff) << 8) | (ushort)((frame_.auStack_2c[0] & 0xffff) >> 8)
     ;
-    uRam80014a14 = (ushort)((auStack_2c[0] >> 0x10) << 8) | (ushort)(byte)(auStack_2c[0] >> 0x18);
-    *piVar5 = (int)auStack_1c;
-    uVar1 = auStack_2c[0];
+    uRam80014a14 = (ushort)((frame_.auStack_2c[0] >> 0x10) << 8) | (ushort)(byte)(frame_.auStack_2c[0] >> 0x18);
+    *piVar5 = (int)frame_.auStack_1c;
+    uVar1 = frame_.auStack_2c[0];
     piVar5[1] = 1;
     iVar2 = write_buffered_data_block((int)param_1,uVar1,-0x7ffeb600,(void *)&DAT_00000040,(int *)*piVar5,
                          *(char *)((int)piVar5 + 7));
@@ -76,11 +79,11 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
       if (iVar2 != -5) {
         return iVar2;
       }
-      iVar3 = merge_lens_fw_block_entry(param_1,(int *)puStack_24);
+      iVar3 = merge_lens_fw_block_entry(param_1,(int *)frame_.puStack_24);
       if (iVar3 != 0) {
         return iVar3;
       }
-      iVar3 = dispatch_lens_update_step((int)param_1,auStack_2c[0],*(int *)((int)param_1 + 0x50));
+      iVar3 = dispatch_lens_update_step((int)param_1,frame_.auStack_2c[0],*(int *)((int)param_1 + 0x50));
       if (iVar3 != 0) {
         return iVar3;
       }
@@ -90,8 +93,8 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
       iVar4 = iVar4 + -1;
     }
     if (iVar2 == 0) {
-      clear_lens_update_entry(param_1,auStack_2c[0]);
-      *param_5 = auStack_2c[0];
+      clear_lens_update_entry(param_1,frame_.auStack_2c[0]);
+      *param_5 = frame_.auStack_2c[0];
       return 0;
     }
   } while( true );

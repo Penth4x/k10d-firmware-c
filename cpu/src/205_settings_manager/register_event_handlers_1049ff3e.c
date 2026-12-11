@@ -17,20 +17,24 @@ void register_event_handlers_1049ff3e(int param_1)
   int iVar6;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_28 [4];
-  int aiStack_14 [3];
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_28[4];
+    uint8_t pad_0_[16];
+    int aiStack_14[3];
+  } frame_;
   int iVar7;
   
-  puVar8 = (uint32_t *)auStack_28;
-  aiStack_14[0] = param_1;
+  puVar8 = (uint32_t *)frame_.auStack_28;
+  frame_.aiStack_14[0] = param_1;
   piVar2 = (int *)get_or_init_sram_object_104a7cf2();
-  aiStack_14[1] = 1;
-  aiStack_14[2] = 0;
-  iVar4 = aiStack_14[0] + 0x44;
+  frame_.aiStack_14[1] = 1;
+  frame_.aiStack_14[2] = 0;
+  iVar4 = frame_.aiStack_14[0] + 0x44;
   iVar7 = 8;
   do {
     iVar6 = iVar7 + -4;
-    *(uint32_t *)(iVar6 + aiStack_14[0] + 100) = *(uint32_t *)((int)aiStack_14 + iVar7);
+    *(uint32_t *)(iVar6 + frame_.aiStack_14[0] + 100) = *(uint32_t *)((int)frame_.aiStack_14 + iVar7);
     iVar7 = iVar6;
   } while (iVar6 != 0);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x829a);
@@ -57,7 +61,7 @@ void register_event_handlers_1049ff3e(int param_1)
   pcVar5 = *(code **)(*piVar2 + 0x1c);
   *puVar8 = 0;
   uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0x927c,7,0x13000);
-  *(uint32_t *)(aiStack_14[0] + 0x138) = uVar3;
+  *(uint32_t *)(frame_.aiStack_14[0] + 0x138) = uVar3;
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xa217);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);

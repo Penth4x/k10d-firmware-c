@@ -26,16 +26,18 @@ uint32_t check_status_and_send_command(void *param_1)
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  uint8_t auStack_1c [16];
-  int iStack_c;
-  
-  iStack_c = 0;
-  dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
+  /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_1c[16];
+    int iStack_c;
+  } frame_;
+  frame_.iStack_c = 0;
+  dispatch_event_and_return_offset(param_1,&frame_.iStack_c,0xffffffff);
   uVar2 = 1;
-  if ((((iStack_c != 0) && (*(short *)(iStack_c + 4) == _DAT_80015d3c/*SDRAM*/)) && (*(short *)(iStack_c + 6) == _DAT_80015d3e/*SDRAM*/)) && ((_DAT_80015d1c/*SDRAM*/ == 2 && (DAT_80015f14/*SDRAM*/ != '\0')))) {
-    copy_two_words_from_param2((int)auStack_1c,-0x7ffea2fc);
-    iVar1 = compare_two_int_pairs((int *)(0x80018058/*SDRAM*/),(int *)(auStack_1c));
-    free_heap_if_flagged_1045c402(auStack_1c,2);
+  if ((((frame_.iStack_c != 0) && (*(short *)(frame_.iStack_c + 4) == _DAT_80015d3c/*SDRAM*/)) && (*(short *)(frame_.iStack_c + 6) == _DAT_80015d3e/*SDRAM*/)) && ((_DAT_80015d1c/*SDRAM*/ == 2 && (DAT_80015f14/*SDRAM*/ != '\0')))) {
+    copy_two_words_from_param2((int)frame_.auStack_1c,-0x7ffea2fc);
+    iVar1 = compare_two_int_pairs((int *)(0x80018058/*SDRAM*/),(int *)(frame_.auStack_1c));
+    free_heap_if_flagged_1045c402(frame_.auStack_1c,2);
     uVar2 = 0;
     if (iVar1 == 0) {
       uVar2 = 2;

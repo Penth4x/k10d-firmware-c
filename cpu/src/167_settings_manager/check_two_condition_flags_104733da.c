@@ -22,7 +22,7 @@ uint32_t check_two_condition_flags_104733da(int param_1)
   uint32_t uVar3;
   
   uVar3 = *(uint32_t *)(param_1 + 4);
-  uVar1 = (*(code *)0x1047796e/*ROM*/)(param_1 + 0x14);
+  uVar1 = (uint32_t)FUN_1047796e((int)(param_1 + 0x14));
   iVar2 = call_handler_with_lock_10480e6a(uVar3,uVar1);
   if (iVar2 == 0) {
     iVar2 = call_vtable_slot_two(*(void **)(param_1 + 4));

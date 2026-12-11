@@ -29,39 +29,43 @@ uint32_t format_version_string_104d0298(uint32_t param_1, int param_2, uint32_t 
   int iVar4;
   uint32_t uVar5;
   uintptr_t sp;
-  char acStack_2e [33];
-  uint8_t uStack_d;
-  uint8_t uStack_9;
-  
+  /* stock frame offsets 0x2e..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t pad_0_[2];
+    char acStack_2e[33];
+    uint8_t uStack_d;
+    uint8_t pad_1_[3];
+    uint8_t uStack_9;
+  } frame_;
   if (param_2 == 0) {
     uVar5 = 0;
   }
   else {
-    heap_alloc_one_byte_1045926e((int)&uStack_9);
-    builtin_strncpy(acStack_2e + 1,"Ver  .  ",9);
+    heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
+    builtin_strncpy(frame_.acStack_2e + 1,"Ver  .  ",9);
     uVar6 = return_global_word_104592ce();
-    acStack_2e[5] = (char)(uVar6 >> 8) + '0';
+    frame_.acStack_2e[5] = (char)(uVar6 >> 8) + '0';
     cVar1 = (char)((uVar6 & 0xff) / 10);
-    acStack_2e[7] = cVar1 + '0';
-    acStack_2e[8] = (char)uVar6 + cVar1 * -10 + '0';
-    fill_byte_array(acStack_2e + 10,0x20,0x18);
-    iVar2 = return_ptr_1000008a(&uStack_9);
-    pcVar3 = (char *)return_ptr_1000008a(&uStack_9);
+    frame_.acStack_2e[7] = cVar1 + '0';
+    frame_.acStack_2e[8] = (char)uVar6 + cVar1 * -10 + '0';
+    fill_byte_array(frame_.acStack_2e + 10,0x20,0x18);
+    iVar2 = return_ptr_1000008a(&frame_.uStack_9);
+    pcVar3 = (char *)return_ptr_1000008a(&frame_.uStack_9);
     iVar4 = count_string_bytes(pcVar3);
     while (iVar4 != 0) {
-      acStack_2e[iVar4 + 9] = *(char *)(iVar4 + -1 + iVar2);
+      frame_.acStack_2e[iVar4 + 9] = *(char *)(iVar4 + -1 + iVar2);
       iVar4 = iVar4 + -1;
     }
-    pcVar3 = (char *)return_ptr_1000008a(&uStack_9);
+    pcVar3 = (char *)return_ptr_1000008a(&frame_.uStack_9);
     iVar2 = count_string_bytes(pcVar3);
-    iVar4 = count_string_bytes(acStack_2e + 1);
+    iVar4 = count_string_bytes(frame_.acStack_2e + 1);
     while (iVar4 != 0) {
-      acStack_2e[iVar4 + -1 + iVar2 + 0xb] = acStack_2e[iVar4];
+      frame_.acStack_2e[iVar4 + -1 + iVar2 + 0xb] = frame_.acStack_2e[iVar4];
       iVar4 = iVar4 + -1;
     }
-    uStack_d = 0;
-    copy_bytes_to_struct_field(param_2,acStack_2e + 10,0x18);
-    heap_free_if_flagged(&uStack_9,2);
+    frame_.uStack_d = 0;
+    copy_bytes_to_struct_field(param_2,frame_.acStack_2e + 10,0x18);
+    heap_free_if_flagged(&frame_.uStack_9,2);
     uVar5 = 1;
   }
   return uVar5;

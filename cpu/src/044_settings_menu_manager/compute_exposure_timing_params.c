@@ -26,9 +26,11 @@ void compute_exposure_timing_params(int param_1)
   uint uVar6;
   uintptr_t sp;
   int iVar7;
-  uint32_t auStack_18 [2];
-  uint32_t auStack_10 [2];
-  
+  /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_18[2];
+    uint32_t auStack_10[2];
+  } frame_;
   iVar4 = menu_item_register(param_1 + 8,0x2010025);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,0);
   uVar3 = (uint)*(byte *)(param_1 + 0x42);
@@ -52,12 +54,12 @@ void compute_exposure_timing_params(int param_1)
     }
     iVar2 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar2 + 0x10);
-    uVar5 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_18,0x248,uVar6));
+    uVar5 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_18,0x248,uVar6));
     (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + iVar4,uVar5);
-    free_heap_block_if_flagged_1045bc54(auStack_18,2);
-    uVar5 = (uintptr_t)(alloc_two_word_pair_1045c3dc(auStack_10,0x18,uVar3));
+    free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
+    uVar5 = (uintptr_t)(alloc_two_word_pair_1045c3dc(frame_.auStack_10,0x18,uVar3));
     dispatch_two_word_event((uint32_t *)(iVar4),(uint32_t *)(uVar5));
-    free_heap_if_flagged_1045c402(auStack_10,2);
+    free_heap_if_flagged_1045c402(frame_.auStack_10,2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
   }
   return;

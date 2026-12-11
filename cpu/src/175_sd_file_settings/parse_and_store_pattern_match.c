@@ -21,8 +21,12 @@ int parse_and_store_pattern_match(int param_1,int *param_2)
   int iVar6;
   uintptr_t sp;
   uint8_t *puVar7;
-  uint8_t auStack_254 [16];
-  uint8_t auStack_228 [512];
+  /* stock frame offsets 0x254..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_254[16];
+    uint8_t pad_0_[28];
+    uint8_t auStack_228[512];
+  } frame_;
   struct {   /* stock frame layout: SP-0x28 .. SP-0x8 (0x20 bytes) */
     byte bStack_28;  /* +0x00 */
     byte abStack_27[12];  /* +0x01 */
@@ -34,10 +38,10 @@ int parse_and_store_pattern_match(int param_1,int *param_2)
     uint16_t auStack_10[4];  /* +0x18 */
   } _cfg_28;
   
-  puVar7 = auStack_254;
+  puVar7 = frame_.auStack_254;
   iVar6 = 0;
   do {
-    bVar5 = store_result_and_check_zero_104800da(*(int *)(param_1 + 8),param_2[1],auStack_228);
+    bVar5 = store_result_and_check_zero_104800da(*(int *)(param_1 + 8),param_2[1],frame_.auStack_228);
     if (!bVar5) {
       return iVar6;
     }

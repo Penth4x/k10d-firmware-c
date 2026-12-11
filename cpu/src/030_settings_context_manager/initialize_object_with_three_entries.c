@@ -14,14 +14,17 @@ cls_10557fec * initialize_object_with_three_entries(cls_10557fec *param_1)
   cls_10557fec *pcVar3;
   uintptr_t sp;
   uint32_t *puVar4;
-  uint8_t auStack_28 [8];
-  int iStack_c;
-  
-  puVar4 = (uint32_t *)auStack_28;
-  iStack_c = 5;
-  iVar1 = query_state_and_flag_range(param_1,&iStack_c);
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_28[8];
+    uint8_t pad_0_[20];
+    int iStack_c;
+  } frame_;
+  puVar4 = (uint32_t *)frame_.auStack_28;
+  frame_.iStack_c = 5;
+  iVar1 = query_state_and_flag_range(param_1,&frame_.iStack_c);
   if (iVar1 == 0) {
-    if (iStack_c == 1) {
+    if (frame_.iStack_c == 1) {
       init_object_with_fixed_state_10370b68((void *)(uint32_t)param_1);
       return param_1;
     }

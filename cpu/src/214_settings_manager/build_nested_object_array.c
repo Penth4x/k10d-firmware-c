@@ -28,28 +28,32 @@ build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_
   uint uVar6;
   uintptr_t sp;
   uint32_t *puVar7;
-  uint8_t auStack_38 [4];
-  uint16_t *puStack_24;
-  uint uStack_14;
-  
-  puVar7 = (uint32_t *)auStack_38;
+  /* stock frame offsets 0x38..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_38[4];
+    uint8_t pad_0_[16];
+    uint16_t* puStack_24;
+    uint8_t pad_1_[12];
+    uint uStack_14;
+  } frame_;
+  puVar7 = (uint32_t *)frame_.auStack_38;
   puVar1 = (uint16_t *)heap_alloc_2(param_2 << 1);
   uVar6 = 0;
-  puStack_24 = puVar1;
+  frame_.puStack_24 = puVar1;
   if (0 < param_2) {
     do {
       uVar5 = FUN_104ac858(*param_4);
       param_4 = param_4 + 1;
-      *puStack_24 = uVar5;
-      puStack_24 = puStack_24 + 1;
+      *frame_.puStack_24 = uVar5;
+      frame_.puStack_24 = frame_.puStack_24 + 1;
       uVar6 = uVar6 + 1 & 0xff;
     } while ((int)uVar6 < param_2);
   }
   *puVar7 = (uintptr_t)(puVar1);
   uVar2 = (uintptr_t)(allocate_pixel_buffer_struct((uint32_t *)0x0,(short)param_3,1,param_2,(uint16_t *)*puVar7));
   iVar3 = heap_alloc_2(param_3 << 2);
-  uStack_14 = 0;
-  puStack_24 = puVar1;
+  frame_.uStack_14 = 0;
+  frame_.puStack_24 = puVar1;
   if (0 < param_2) {
     do {
       uVar6 = 0;
@@ -57,15 +61,15 @@ build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_
         do {
           iVar4 = cls_105d6d30_new((cls_105d6d30 *)0x0,(uint16_t *)*param_6,(uint)(byte)*param_5);
           *(int *)(iVar3 + uVar6 * 4) = iVar4;
-          FUN_105207b2((int *)(uVar2),iVar4,uVar6,*puStack_24);
+          FUN_105207b2((int *)(uVar2),iVar4,uVar6,*frame_.puStack_24);
           param_6 = param_6 + 1;
           param_5 = param_5 + 1;
           uVar6 = uVar6 + 1 & 0xff;
         } while ((int)uVar6 < param_3);
       }
-      puStack_24 = puStack_24 + 1;
-      uStack_14 = uStack_14 + 1 & 0xff;
-    } while ((int)uStack_14 < param_2);
+      frame_.puStack_24 = frame_.puStack_24 + 1;
+      frame_.uStack_14 = frame_.uStack_14 + 1 & 0xff;
+    } while ((int)frame_.uStack_14 < param_2);
   }
   heap_free_2((void *)puVar1);
   return uVar2;

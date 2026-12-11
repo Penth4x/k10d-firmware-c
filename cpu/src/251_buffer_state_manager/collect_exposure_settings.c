@@ -30,10 +30,13 @@ uint32_t collect_exposure_settings(void)
   void *pvVar9;
   uintptr_t sp;
   uint8_t *puVar10;
-  uint8_t auStack_34 [12];
-  uint8_t uStack_9;
-  
-  puVar10 = auStack_34;
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[12];
+    uint8_t pad_0_[31];
+    uint8_t uStack_9;
+  } frame_;
+  puVar10 = frame_.auStack_34;
   iVar1 = get_or_create_singleton_object_10485138();
   pvVar9 = *(void **)(iVar1 + 0x18);
   settings_refresh_working_copy(pvVar9);
@@ -72,6 +75,6 @@ uint32_t collect_exposure_settings(void)
   puVar10[3] = (char)uVar5;
   puVar10[7] = (char)uVar6;
   puVar10[0xb] = (char)uVar7;
-  call_helper_and_notify_result(&uStack_9,iVar1,iVar3,uVar4,puVar10[3],puVar10[7],puVar10[0xb]);
+  call_helper_and_notify_result(&frame_.uStack_9,iVar1,iVar3,uVar4,puVar10[3],puVar10[7],puVar10[0xb]);
   return extraout_r4;
 }

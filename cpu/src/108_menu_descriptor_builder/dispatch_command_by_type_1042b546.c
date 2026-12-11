@@ -29,9 +29,12 @@ int dispatch_command_by_type_1042b546(cls_1059e7c8 *param_1,uint32_t param_2,int
   int iVar5;
   uint uVar6;
   uintptr_t sp;
-  ushort uStack_c;
-  byte bStack_9;
-  
+  /* stock frame offsets 0xc..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    ushort uStack_c;
+    uint8_t pad_0_[1];
+    byte bStack_9;
+  } frame_;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
   iVar3 = read_virtual_property_field((int *)(param_1->field_0x10),(int)(1));
@@ -64,14 +67,14 @@ int dispatch_command_by_type_1042b546(cls_1059e7c8 *param_1,uint32_t param_2,int
     case 2:
       set_struct_field_at_offset_4(param_3,1);
       uVar4 = read_struct_field_at_index_1046c7ca(param_3,0);
-      bStack_9 = 0;
-      iVar5 = write_two_byte_value_via_helper_10462e94((int *)param_1->field_0xc,(int)(short)uVar4,(int)&bStack_9);
+      frame_.bStack_9 = 0;
+      iVar5 = write_two_byte_value_via_helper_10462e94((int *)param_1->field_0xc,(int)(short)uVar4,(int)&frame_.bStack_9);
       iVar3 = 0;
       if (iVar5 == 0) {
         iVar3 = 0x82;
       }
       if (iVar3 == 0) {
-        write_word_to_struct_array(param_3,(uint)bStack_9,0);
+        write_word_to_struct_array(param_3,(uint)frame_.bStack_9,0);
       }
       break;
     case 3:
@@ -222,9 +225,9 @@ int dispatch_command_by_type_1042b546(cls_1059e7c8 *param_1,uint32_t param_2,int
       break;
     case 0x11:
       set_struct_field_at_offset_4(param_3,1);
-      uStack_c = 0;
-      compute_two_byte_result((int *)(param_1->field_0xc),(ushort *)(&uStack_c));
-      write_word_to_struct_array(param_3,(uint)uStack_c,0);
+      frame_.uStack_c = 0;
+      compute_two_byte_result((int *)(param_1->field_0xc),(ushort *)(&frame_.uStack_c));
+      write_word_to_struct_array(param_3,(uint)frame_.uStack_c,0);
       iVar3 = 0;
       break;
     default:

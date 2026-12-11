@@ -23,9 +23,11 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
   int iVar9;
   uint32_t uVar11;
   uintptr_t sp;
-  int aiStack_1c [3];
-  uint8_t auStack_10 [8];
-  
+  /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int aiStack_1c[3];
+    uint8_t auStack_10[8];
+  } frame_;
   cVar1 = *(char *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
   iVar3 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(1));
@@ -108,11 +110,11 @@ LAB_1042ead0:
     break;
   case '\a':
     set_struct_field_at_offset_4(param_3,1);
-    cls_105a6f84_new(aiStack_1c);
-    copy_eight_bytes_from_struct(param_1[0x18],aiStack_1c);
-    uVar11 = invoke_virtual_slot_two_104609c8(aiStack_1c);
+    cls_105a6f84_new(frame_.aiStack_1c);
+    copy_eight_bytes_from_struct(param_1[0x18],frame_.aiStack_1c);
+    uVar11 = invoke_virtual_slot_two_104609c8(frame_.aiStack_1c);
     write_word_to_struct_array(param_3,uVar11,0);
-    cls_105a6f84_delete(aiStack_1c,2);
+    cls_105a6f84_delete(frame_.aiStack_1c,2);
     return 0;
   case '\b':
     puVar6 = (uint32_t *)add_eight_to_param(param_3);
@@ -124,9 +126,9 @@ LAB_1042ead0:
     iVar7 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xd));
     iVar8 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0x15));
     read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xb));
-    cls_105a6eac_new(auStack_10);
-    copy_four_bytes_from_struct_field_1045e59a(param_1[0x18],auStack_10);
-    iVar9 = extract_field_by_index_10460366(auStack_10,0);
+    cls_105a6eac_new(frame_.auStack_10);
+    copy_four_bytes_from_struct_field_1045e59a(param_1[0x18],frame_.auStack_10);
+    iVar9 = extract_field_by_index_10460366(frame_.auStack_10,0);
     if (((((iVar9 == 7) || (iVar9 == 8)) || ((iVar9 == 9 || ((iVar9 == 10 || (iVar9 == 0xb)))))) ||
         (iVar9 == 0xc)) || (((iVar3 == 1 || (iVar7 == 1)) || (iVar8 == 1)))) {
       uVar11 = 0x82;
@@ -164,7 +166,7 @@ LAB_1042ead0:
       }
     }
 LAB_1042eca0:
-    cls_105a6eac_delete(auStack_10,2);
+    cls_105a6eac_delete(frame_.auStack_10,2);
     return uVar11;
   default:
     return 0x81;

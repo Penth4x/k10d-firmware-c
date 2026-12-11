@@ -24,15 +24,18 @@ void build_and_send_param_struct_1046a60e(void *param_1,uint32_t param_2,uint32_
 {
   uintptr_t sp;
   int *piVar1;
-  uint8_t auStack_44 [12];
-  byte abStack_28 [32];
-  
-  piVar1 = (int *)auStack_44;
-  format_string_to_buffer_10545140(abStack_28,param_5,param_4,param_4);
+  /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_44[12];
+    uint8_t pad_0_[16];
+    byte abStack_28[32];
+  } frame_;
+  piVar1 = (int *)frame_.auStack_44;
+  format_string_to_buffer_10545140(frame_.abStack_28,param_5,param_4,param_4);
   *piVar1 = _DAT_800042c8/*SDRAM*/;
   *(uint16_t *)((int)piVar1 + 6) = param_6;
   *(uint16_t *)((int)piVar1 + 10) = 0xff;
-  iterate_byte_list_and_call_helper(param_1,abStack_28,((uint16_t)param_3),((uint16_t)param_2),*piVar1,
+  iterate_byte_list_and_call_helper(param_1,frame_.abStack_28,((uint16_t)param_3),((uint16_t)param_2),*piVar1,
                *(uint16_t *)((int)piVar1 + 6),*(uint16_t *)((int)piVar1 + 10));
   return;
 }

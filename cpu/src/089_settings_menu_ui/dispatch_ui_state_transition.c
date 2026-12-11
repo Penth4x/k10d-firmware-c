@@ -31,13 +31,16 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
   uintptr_t sp;
   uint8_t *puVar9;
   uint8_t *puVar10;
-  uint8_t auStack_4c [8];
-  uint32_t auStack_18 [2];
-  uint32_t auStack_10 [2];
-  
-  puVar9 = auStack_4c;
+  /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_4c[8];
+    uint8_t pad_0_[44];
+    uint32_t auStack_18[2];
+    uint32_t auStack_10[2];
+  } frame_;
+  puVar9 = frame_.auStack_4c;
   uVar7 = 0;
-  puVar10 = auStack_4c;
+  puVar10 = frame_.auStack_4c;
   if (param_1->field_0x22 == 0xff) {
     uVar5 = setting_get(param_1->field_0x8,0xa6);
     param_1->field_0x22 = (char)uVar5;
@@ -49,32 +52,32 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
       iVar6 = menu_item_register((int)param_1->field_0x0,0x18f000a);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
-      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_18,0x128,0x198));
+      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_18,0x128,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar6,uVar7);
-      free_heap_block_if_flagged_1045bc54(auStack_18,2);
+      free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
       iVar6 = menu_item_register((int)param_1->field_0x0,0x18f000b);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
-      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_18,0x170,0x198));
+      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_18,0x170,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar6,uVar7);
-      free_heap_block_if_flagged_1045bc54(auStack_18,2);
+      free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     }
     else {
       iVar6 = menu_item_register((int)param_1->field_0x0,0x18f000a);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
-      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0xf8,0x198));
+      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10,0xf8,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar6,uVar7);
-      free_heap_block_if_flagged_1045bc54(auStack_10,2);
+      free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
       iVar6 = menu_item_register((int)param_1->field_0x0,0x18f000b);
       iVar8 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar8 + 0x10);
-      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,0x140,0x198));
+      uVar7 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10,0x140,0x198));
       (((vtbl_entry*)(iVar8))[2].fn)(sVar1 + iVar6,uVar7);
-      free_heap_block_if_flagged_1045bc54(auStack_10,2);
+      free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     }
     uVar7 = 0x18f0011;

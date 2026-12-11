@@ -32,47 +32,49 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
   int in_stack_00000010;
   int *in_stack_00000014;
   int *in_stack_00000018;
-  uint8_t auStack_24 [8];
-  uint uStack_1c;
-  int iStack_18;
-  uint uStack_14;
-  uint uStack_10;
-  uint uStack_c;
-  
-  puVar7 = (uint *)auStack_24;
-  iStack_18 = in_stack_00000014[2];
+  /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_24[8];
+    uint uStack_1c;
+    int iStack_18;
+    uint uStack_14;
+    uint uStack_10;
+    uint uStack_c;
+  } frame_;
+  puVar7 = (uint *)frame_.auStack_24;
+  frame_.iStack_18 = in_stack_00000014[2];
   iVar5 = 0;
   uVar4 = in_stack_00000014[1];
   iVar6 = *in_stack_00000014;
-  uStack_14 = *(uint *)(in_stack_00000010 + 0x10);
-  uStack_1c = unsigned_divide(iStack_18 + uVar4,uStack_14);
-  uVar2 = compute_modulo_10544c28(iStack_18 + uVar4,uStack_14);
+  frame_.uStack_14 = *(uint *)(in_stack_00000010 + 0x10);
+  frame_.uStack_1c = unsigned_divide(frame_.iStack_18 + uVar4,frame_.uStack_14);
+  uVar2 = compute_modulo_10544c28(frame_.iStack_18 + uVar4,frame_.uStack_14);
   if (uVar2 != 0) {
-    uStack_1c = uStack_1c + 1;
+    frame_.uStack_1c = frame_.uStack_1c + 1;
   }
   if ((param_2[1] == 0) || (param_2[2] == 0)) {
-    iVar5 = dispatch_lens_fw_update(in_stack_00000010,uStack_1c,param_2);
+    iVar5 = dispatch_lens_fw_update(in_stack_00000010,frame_.uStack_1c,param_2);
     if (iVar5 < 0) goto code_r0x105431bc;
   }
-  else if (uStack_1c < param_2[1]) {
-    param_2[1] = uStack_1c;
-    param_2[2] = *param_2 + uStack_1c;
+  else if (frame_.uStack_1c < param_2[1]) {
+    param_2[1] = frame_.uStack_1c;
+    param_2[2] = *param_2 + frame_.uStack_1c;
   }
-  uStack_10 = param_2[1] * uStack_14;
-  if (iStack_18 != 0) {
+  frame_.uStack_10 = param_2[1] * frame_.uStack_14;
+  if (frame_.iStack_18 != 0) {
     uVar2 = uVar4;
-    if (uStack_10 <= iStack_18 + uVar4) {
-      uVar2 = uStack_10 - iStack_18;
+    if (frame_.uStack_10 <= frame_.iStack_18 + uVar4) {
+      uVar2 = frame_.uStack_10 - frame_.iStack_18;
     }
     uVar3 = *param_2;
-    *puVar7 = iStack_18;
-    puVar7[1] = (uint)&uStack_c;
+    *puVar7 = frame_.iStack_18;
+    puVar7[1] = (uint)&frame_.uStack_c;
     extraout_r4 = compute_lens_fw_block_offset_10542e98(in_stack_00000010,uVar3,iVar6,uVar2,*puVar7,puVar7[1]);
-    uVar4 = uVar4 - uStack_c;
-    iVar6 = iVar6 + uStack_c;
+    uVar4 = uVar4 - frame_.uStack_c;
+    iVar6 = iVar6 + frame_.uStack_c;
     iVar5 = extraout_r4;
     if (extraout_r4 < 0) {
-      uVar2 = unsigned_divide(iStack_18 + uStack_c,uStack_14);
+      uVar2 = unsigned_divide(frame_.iStack_18 + frame_.uStack_c,frame_.uStack_14);
       *in_stack_00000018 = *param_2 + uVar2;
       goto code_r0x105431bc;
     }
@@ -82,7 +84,7 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
       goto code_r0x105431bc;
     }
     *in_stack_00000018 = iVar1;
-    uStack_1c = uStack_1c - param_2[1];
+    frame_.uStack_1c = frame_.uStack_1c - param_2[1];
     if ((param_2[2] < 2) || (*(uint *)(in_stack_00000010 + 0x4c) < param_2[2])) {
       if (*(uint *)(in_stack_00000010 + 0x50) < param_2[2]) {
         iVar5 = -0x1f5;
@@ -93,39 +95,39 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
       goto code_r0x105431bc;
     }
     *param_2 = param_2[2];
-    iVar5 = dispatch_lens_fw_update(in_stack_00000010,uStack_1c,param_2);
+    iVar5 = dispatch_lens_fw_update(in_stack_00000010,frame_.uStack_1c,param_2);
     if (iVar5 < 0) goto code_r0x105431bc;
-    uStack_10 = param_2[1] * uStack_14;
+    frame_.uStack_10 = param_2[1] * frame_.uStack_14;
   }
   while (uVar4 != 0) {
-    if (uVar4 < uStack_10) {
+    if (uVar4 < frame_.uStack_10) {
       uVar2 = *param_2;
       *puVar7 = 0;
-      puVar7[1] = (uint)&uStack_c;
+      puVar7[1] = (uint)&frame_.uStack_c;
       compute_lens_fw_block_offset_10542e98(in_stack_00000010,uVar2,iVar6,uVar4,*puVar7,puVar7[1]);
-      uVar4 = uVar4 - uStack_c;
-      iVar6 = iVar6 + uStack_c;
-      if (uStack_c != 0) {
-        uStack_10 = unsigned_divide(uStack_c,uStack_14);
-        uVar2 = compute_modulo_10544c28(uStack_c,uStack_14);
+      uVar4 = uVar4 - frame_.uStack_c;
+      iVar6 = iVar6 + frame_.uStack_c;
+      if (frame_.uStack_c != 0) {
+        frame_.uStack_10 = unsigned_divide(frame_.uStack_c,frame_.uStack_14);
+        uVar2 = compute_modulo_10544c28(frame_.uStack_c,frame_.uStack_14);
         if (uVar2 == 0) {
-          uStack_10 = uStack_10 - 1;
+          frame_.uStack_10 = frame_.uStack_10 - 1;
         }
-        *in_stack_00000018 = *param_2 + uStack_10;
+        *in_stack_00000018 = *param_2 + frame_.uStack_10;
       }
       iVar5 = extraout_r4_00;
       if ((extraout_r4_00 < 0) || (uVar4 != 0)) break;
     }
     else {
-      iVar5 = compute_lens_fw_offset((void *)(in_stack_00000010),(void *)(iVar6),(int *)(param_2),(uint *)(&uStack_c));
-      uVar4 = uVar4 - uStack_c * uStack_14;
-      iVar6 = iVar6 + uStack_c * uStack_14;
+      iVar5 = compute_lens_fw_offset((void *)(in_stack_00000010),(void *)(iVar6),(int *)(param_2),(uint *)(&frame_.uStack_c));
+      uVar4 = uVar4 - frame_.uStack_c * frame_.uStack_14;
+      iVar6 = iVar6 + frame_.uStack_c * frame_.uStack_14;
       if (iVar5 < 0) {
-        *in_stack_00000018 = *param_2 + uStack_c;
+        *in_stack_00000018 = *param_2 + frame_.uStack_c;
         break;
       }
       *in_stack_00000018 = *param_2 + param_2[1] + -1;
-      uStack_1c = uStack_1c - param_2[1];
+      frame_.uStack_1c = frame_.uStack_1c - param_2[1];
       if (uVar4 != 0) {
         uVar2 = param_2[2];
         if ((uVar2 < 2) || (*(uint *)(in_stack_00000010 + 0x4c) < uVar2)) {
@@ -138,9 +140,9 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
           break;
         }
         *param_2 = uVar2;
-        iVar5 = dispatch_lens_fw_update(in_stack_00000010,uStack_1c,param_2);
+        iVar5 = dispatch_lens_fw_update(in_stack_00000010,frame_.uStack_1c,param_2);
         if (iVar5 != 0) break;
-        uStack_10 = param_2[1] * uStack_14;
+        frame_.uStack_10 = param_2[1] * frame_.uStack_14;
       }
     }
   }

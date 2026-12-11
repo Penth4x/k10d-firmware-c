@@ -20,13 +20,16 @@ void call_two_helpers_with_byte(uint32_t param_1,uint16_t *param_2,uint32_t para
 {
   uintptr_t sp;
   uint8_t *puVar1;
-  uint8_t auStack_20 [4];
-  int iStack_c;
-  
-  puVar1 = auStack_20;
-  iStack_c = 0;
-  call_two_helpers_with_zeroed_struct(param_1,&iStack_c);
+  /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_20[4];
+    uint8_t pad_0_[16];
+    int iStack_c;
+  } frame_;
+  puVar1 = frame_.auStack_20;
+  frame_.iStack_c = 0;
+  call_two_helpers_with_zeroed_struct(param_1,&frame_.iStack_c);
   puVar1[3] = param_4;
-  compute_sensor_readout_timing(param_1,param_2,iStack_c,param_3,puVar1[3]);
+  compute_sensor_readout_timing(param_1,param_2,frame_.iStack_c,param_3,puVar1[3]);
   return;
 }

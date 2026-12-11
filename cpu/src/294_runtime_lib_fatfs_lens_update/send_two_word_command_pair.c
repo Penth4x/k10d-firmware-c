@@ -20,19 +20,23 @@ int send_two_word_command_pair(void *param_1,int param_2,uint param_3)
 {
   int iVar1;
   uintptr_t sp;
-  uint8_t auStack_44 [20];
-  ushort uStack_30;
-  ushort uStack_2a;
-  int aiStack_24 [3];
-  
-  aiStack_24[1] = 2;
-  aiStack_24[2] = 1;
-  aiStack_24[0] = param_2;
-  iVar1 = dispatch_param2_command((int)param_1,aiStack_24,auStack_44);
+  /* stock frame offsets 0x44..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_44[20];
+    ushort uStack_30;
+    uint8_t pad_0_[4];
+    ushort uStack_2a;
+    uint8_t pad_1_[4];
+    int aiStack_24[3];
+  } frame_;
+  frame_.aiStack_24[1] = 2;
+  frame_.aiStack_24[2] = 1;
+  frame_.aiStack_24[0] = param_2;
+  iVar1 = dispatch_param2_command((int)param_1,frame_.aiStack_24,frame_.auStack_44);
   if (iVar1 == 0) {
-    uStack_2a = (ushort)((param_3 & 0xffff) << 8) | (ushort)((param_3 & 0xffff) >> 8);
-    uStack_30 = (ushort)(byte)(param_3 >> 0x18) | (ushort)((param_3 >> 0x10) << 8);
-    iVar1 = write_data_block_to_buffer(param_1,aiStack_24,auStack_44);
+    frame_.uStack_2a = (ushort)((param_3 & 0xffff) << 8) | (ushort)((param_3 & 0xffff) >> 8);
+    frame_.uStack_30 = (ushort)(byte)(param_3 >> 0x18) | (ushort)((param_3 >> 0x10) << 8);
+    iVar1 = write_data_block_to_buffer(param_1,frame_.aiStack_24,frame_.auStack_44);
   }
   return iVar1;
 }

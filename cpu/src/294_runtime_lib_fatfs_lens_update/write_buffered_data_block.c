@@ -26,37 +26,39 @@ int write_buffered_data_block(int param_1,int param_2,int param_3,void *param_4,
   int iVar5;
   uintptr_t sp;
   int *piVar6;
-  uint8_t auStack_30 [4];
-  int iStack_2c;
-  uint uStack_28;
-  void *pvStack_24;
-  uint uStack_20;
-  int iStack_1c;
-  
-  piVar6 = (int *)auStack_30;
+  /* stock frame offsets 0x30..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[4];
+    int iStack_2c;
+    uint uStack_28;
+    void* pvStack_24;
+    uint uStack_20;
+    int iStack_1c;
+  } frame_;
+  piVar6 = (int *)frame_.auStack_30;
   *param_5 = 0;
-  uStack_20 = *(uint *)(param_1 + 0xc);
+  frame_.uStack_20 = *(uint *)(param_1 + 0xc);
   uVar4 = *(uint *)(param_1 + 0x14);
   iVar5 = *(int *)(param_1 + 0x38) + (param_2 + -2) * uVar4;
-  pvStack_24 = (void *)param_3;
-  uVar2 = unsigned_divide((uint)param_4,uStack_20);
-  pvVar1 = pvStack_24;
-  uStack_28 = uVar2;
+  frame_.pvStack_24 = (void *)param_3;
+  uVar2 = unsigned_divide((uint)param_4,frame_.uStack_20);
+  pvVar1 = frame_.pvStack_24;
+  frame_.uStack_28 = uVar2;
   if (uVar2 != 0) {
-    *piVar6 = (int)&iStack_1c;
+    *piVar6 = (int)&frame_.iStack_1c;
     iVar3 = transfer_data_via_virtual_method(param_1,iVar5,uVar2,(int)pvVar1,(int *)*piVar6);
-    iStack_2c = uStack_20 * iStack_1c;
-    *param_5 = iStack_2c;
+    frame_.iStack_2c = frame_.uStack_20 * frame_.iStack_1c;
+    *param_5 = frame_.iStack_2c;
     if (iVar3 < 0) {
       return iVar3;
     }
-    param_4 = (void *)((int)param_4 - iStack_2c);
-    pvStack_24 = (void *)((int)pvStack_24 + iStack_2c);
-    uVar4 = uVar4 - uStack_28;
-    iVar5 = iVar5 + uStack_28;
+    param_4 = (void *)((int)param_4 - frame_.iStack_2c);
+    frame_.pvStack_24 = (void *)((int)frame_.pvStack_24 + frame_.iStack_2c);
+    uVar4 = uVar4 - frame_.uStack_28;
+    iVar5 = iVar5 + frame_.uStack_28;
   }
   if (param_4 != 0) {
-    iVar3 = transmit_buffer_segment(param_1,iVar5,pvStack_24,param_4);
+    iVar3 = transmit_buffer_segment(param_1,iVar5,frame_.pvStack_24,param_4);
     if (iVar3 < 0) {
       return iVar3;
     }

@@ -50,6 +50,6 @@ void dispatch_parameter_update(int param_1,ushort *param_2,int param_3,int param
   uVar3 = *(uint32_t *)(param_3 + 0x34);
   *puVar5 = *(uint32_t *)(param_3 + 0x30);
   puVar5[1] = (uintptr_t)(param_5);
-  (*(code *)0x1052e43c/*ROM*/)(param_1 + 0x312c,uVar1,uVar2,uVar3,*puVar5,puVar5[1]);
+  FUN_1052e43c((uint32_t)(param_1 + 0x312c), (uint32_t)(uVar1), (int)(uVar2), (uint32_t)(uVar3), (int)(*puVar5), (int)(puVar5[1]));
   return;
 }

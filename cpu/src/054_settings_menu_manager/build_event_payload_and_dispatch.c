@@ -26,11 +26,15 @@ void build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param
   int iVar5;
   uintptr_t sp;
   uint8_t *puVar7;
-  uint8_t auStack_34 [12];
-  uint8_t uStack_9;
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[12];
+    uint8_t pad_0_[31];
+    uint8_t uStack_9;
+  } frame_;
   uint8_t uVar6;
   
-  puVar7 = auStack_34;
+  puVar7 = frame_.auStack_34;
   uVar1 = get_setting_by_index(param_1,0xb);
   uVar6 = (uint8_t)uVar1;
   if ((*(ushort *)(param_1 + 0xc) & 1) == 1) {
@@ -54,6 +58,6 @@ void build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param
   puVar7[3] = param_2;
   puVar7[7] = (char)uVar1;
   puVar7[0xb] = uVar6;
-  call_helper_and_notify_result(&uStack_9,iVar3,iVar5,param_3,puVar7[3],puVar7[7],puVar7[0xb]);
+  call_helper_and_notify_result(&frame_.uStack_9,iVar3,iVar5,param_3,puVar7[3],puVar7[7],puVar7[0xb]);
   return;
 }

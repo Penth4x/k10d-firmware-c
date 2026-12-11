@@ -38,8 +38,8 @@ void configure_sensor_readout_params_104f43c0(int param_1,void *param_2,uint32_t
     uVar3 = uVar3 & 0xffff;
     uVar6 = uVar4;
   }
-  (*(code *)0x1044d9d8/*ROM*/)(*(uint32_t *)(param_1 + 0xc),uVar4,uVar3,uVar6);
-  (*(code *)0x1044d592/*ROM*/)(*(uint32_t *)(param_1 + 0xc),*param_3);
+  FUN_1044d9d8((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(uVar4), (short)(uVar3), (ushort)(uVar6));
+  FUN_1044d592((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(*param_3));
   switch(param_3[1]) {
   case 0:
     uVar5 = 0x300;

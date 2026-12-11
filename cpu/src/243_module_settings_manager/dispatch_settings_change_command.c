@@ -20,10 +20,13 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
   uint32_t uVar9;
   uintptr_t sp;
   uint *puVar10;
-  uint8_t auStack_24 [4];
-  uint32_t uStack_c;
-  
-  puVar10 = (uint *)auStack_24;
+  /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_24[4];
+    uint8_t pad_0_[20];
+    uint32_t uStack_c;
+  } frame_;
+  puVar10 = (uint *)frame_.auStack_24;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
   uVar9 = 0x81;
@@ -295,10 +298,10 @@ LAB_104d2224:
     break;
   case 0x33:
     uVar9 = read_struct_field_at_index_1046c7ca(param_3,0);
-    uStack_c = 0;
+    frame_.uStack_c = 0;
     uVar8 = add_eight_to_param(param_3);
-    uVar9 = query_exposure_status_block((int)(param_1),(int)(uVar9),(uint32_t *)(&uStack_c),(int *)(uVar8));
-    set_struct_field_at_offset_4(param_3,uStack_c);
+    uVar9 = query_exposure_status_block((int)(param_1),(int)(uVar9),(uint32_t *)(&frame_.uStack_c),(int *)(uVar8));
+    set_struct_field_at_offset_4(param_3,frame_.uStack_c);
     return uVar9;
   case 100:
     uVar9 = add_eight_to_param(param_3);

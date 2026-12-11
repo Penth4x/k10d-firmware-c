@@ -27,12 +27,15 @@ bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
   uint8_t *puVar3;
   bool bVar4;
   bool bVar5;
-  uint8_t auStack_38 [8];
-  char cStack_9;
-  
-  puVar3 = auStack_38;
+  /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_38[8];
+    uint8_t pad_0_[39];
+    char cStack_9;
+  } frame_;
+  puVar3 = frame_.auStack_38;
   bVar5 = false;
-  cStack_9 = '\0';
+  frame_.cStack_9 = '\0';
   iVar1 = get_cls_105a7db4_singleton();
   iVar2 = *(int *)(iVar1 + 0xc);
   invoke_virtual_slot_on_nested_object_10466170(iVar2);
@@ -55,7 +58,7 @@ bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
     sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x11),(byte *)(0x105a96f4/*ROM*/),(uint16_t)(*(uint16_t *)(puVar3 + 2)),(uint16_t)(*(uint16_t *)(puVar3 + 6)));
     bVar5 = false;
     if (bVar4) {
-      iVar1 = read_bytes_via_transfer_loop(iVar2,0xf1,(int)&cStack_9,1);
+      iVar1 = read_bytes_via_transfer_loop(iVar2,0xf1,(int)&frame_.cStack_9,1);
       bVar4 = iVar1 == _DAT_105a7ce8/*ROM*/;
       *(uint16_t *)(puVar3 + 2) = 3;
       *(uint16_t *)(puVar3 + 6) = 0xff;
@@ -77,7 +80,7 @@ bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
     sr_dma_command((int)(param_1),(uint32_t)(3),(uint32_t)(10),(byte *)(0x105a971c/*ROM*/),(uint16_t)(*(uint16_t *)(puVar3 + 2)),(uint16_t)(*(uint16_t *)(puVar3 + 6)));
   }
   else {
-    if (cStack_9 == '\x01') {
+    if (frame_.cStack_9 == '\x01') {
       *(uint16_t *)(puVar3 + 2) = 1;
       *(uint16_t *)(puVar3 + 6) = 0xff;
       sr_dma_command((int)(param_1),(uint32_t)(3),(uint32_t)(9),(byte *)(0x105a9700/*ROM*/),(uint16_t)(*(uint16_t *)(puVar3 + 2)),(uint16_t)(*(uint16_t *)(puVar3 + 6)))

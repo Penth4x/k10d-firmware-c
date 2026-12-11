@@ -12,23 +12,25 @@ void copy_block_and_dispatch_or_queue(int param_1,int *param_2,uint32_t param_3,
   bool bVar1;
   int iVar2;
   uintptr_t sp;
-  uint32_t auStack_20 [5];
-  uint32_t uStack_c;
-  
+  /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_20[5];
+    uint32_t uStack_c;
+  } frame_;
   init_object_with_three_queries((int)(param_1)/* B-3: stock r4 = param_1 */);
-  uStack_c = 0;
-  bVar1 = twai_flg_obj((uint32_t *)(param_1 + 0x2c),0x80000003/*SDRAM*/,&uStack_c,iRam105a2af4);
+  frame_.uStack_c = 0;
+  bVar1 = twai_flg_obj((uint32_t *)(param_1 + 0x2c),0x80000003/*SDRAM*/,&frame_.uStack_c,iRam105a2af4);
   if (bVar1) {
     iVar2 = 0x14;
     do {
       iVar2 = iVar2 + -4;
       *(uint32_t *)(iVar2 + param_4) = *(uint32_t *)(iVar2 + param_1 + 0x74);
     } while (iVar2 != 0);
-    alloc_and_zero_20_bytes(auStack_20);
-    auStack_20[0] = 0;
+    alloc_and_zero_20_bytes(frame_.auStack_20);
+    frame_.auStack_20[0] = 0;
     (((vtbl_entry*)(*param_2))[2].fn)
-              ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0x1000f,auStack_20);
-    free_heap_if_flagged_10482f3c(auStack_20,2);
+              ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0x1000f,frame_.auStack_20);
+    free_heap_if_flagged_10482f3c(frame_.auStack_20,2);
   }
   else {
     iVar2 = (uintptr_t)(alloc_dynamic_array_header(0,1));

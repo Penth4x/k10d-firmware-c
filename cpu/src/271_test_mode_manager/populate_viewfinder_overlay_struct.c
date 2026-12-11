@@ -96,7 +96,7 @@ void populate_viewfinder_overlay_struct(int param_1,int param_2)
   uVar4 = get_SVD((int *)(param_1 + 0x164));
   *piVar7 = (int)&_cfg_10.sStack_a;
   *(uint8_t *)((int)piVar7 + 7) = uVar4;
-  (*(code *)0x1052c5ea/*ROM*/)(uVar2,&_cfg_10.sStack_10,&_cfg_10.sStack_e,&_cfg_10.sStack_c);
+  empty_stub_1052c5ea((uint32_t)(uVar2), (uint32_t)(&_cfg_10.sStack_10), (uint32_t)(&_cfg_10.sStack_e), (uint32_t)(&_cfg_10.sStack_c));
   *(ushort *)(*(int *)(param_1 + 0x82c) + 0x58) = _cfg_10.sStack_10 - 1U ^ 0xffff;
   *(ushort *)(*(int *)(param_1 + 0x82c) + 0x5a) = _cfg_10.sStack_e - 1U ^ 0xffff;
   *(ushort *)(*(int *)(param_1 + 0x82c) + 0x5c) = _cfg_10.sStack_c - 1U ^ 0xffff;

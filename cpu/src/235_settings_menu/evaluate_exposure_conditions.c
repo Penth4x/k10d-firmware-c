@@ -32,20 +32,23 @@ uint32_t evaluate_exposure_conditions(int param_1)
   int iVar9;
   uintptr_t sp;
   int *piVar10;
-  uint8_t auStack_30 [12];
-  uint32_t auStack_10 [2];
-  
-  piVar10 = (int *)auStack_30;
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[12];
+    uint8_t pad_0_[20];
+    uint32_t auStack_10[2];
+  } frame_;
+  piVar10 = (int *)frame_.auStack_30;
   uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xe4) + 0x2c));
   uVar4 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xe4) + 0x2c));
-  alloc_two_word_pair_1045c3dc(auStack_10,uVar3 & 0xffff,uVar4 & 0xffff);
+  alloc_two_word_pair_1045c3dc(frame_.auStack_10,uVar3 & 0xffff,uVar4 & 0xffff);
   iVar6 = *(int *)(param_1 + 0xbc);
   if (*(int *)(param_1 + 0xcc) == 5) {
     iVar7 = *(int *)(param_1 + 0x118);
     iVar8 = *(int *)(param_1 + 0xd4);
     *piVar10 = *(uint32_t *)(param_1 + 0xd0);
     piVar10[1] = iVar8;
-    iVar6 = process_ae_metering_update(param_1,auStack_10,iVar6,iVar7,*piVar10);
+    iVar6 = process_ae_metering_update(param_1,frame_.auStack_10,iVar6,iVar7,*piVar10);
   }
   else {
     iVar7 = *(int *)(param_1 + 0x118);
@@ -54,7 +57,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
     *piVar10 = *(int *)(param_1 + 0xcc);
     piVar10[1] = iVar8;
     piVar10[2] = iVar9;
-    iVar6 = process_event_with_state_update(param_1,auStack_10,iVar6,iVar7,*piVar10,piVar10[1],piVar10[2]);
+    iVar6 = process_event_with_state_update(param_1,frame_.auStack_10,iVar6,iVar7,*piVar10,piVar10[1],piVar10[2]);
   }
   if (iVar6 == 0) {
     uVar1 = 3;
@@ -74,10 +77,10 @@ uint32_t evaluate_exposure_conditions(int param_1)
     }
     else {
       *(uint16_t *)(param_1 + 0x1d8) = 0;
-      uVar1 = return_first_word_1045c514(auStack_10);
+      uVar1 = return_first_word_1045c514(frame_.auStack_10);
       *(short *)(param_1 + 0x1da) = (short)uVar1;
       *(uint16_t *)(param_1 + 0x1dc) = 0;
-      uVar1 = read_struct_field_at_offset_4(auStack_10);
+      uVar1 = read_struct_field_at_offset_4(frame_.auStack_10);
       *(short *)(param_1 + 0x1de) = (short)uVar1;
       iVar7 = *(int *)(param_1 + 0x118);
       uVar2 = *(uint32_t *)(param_1 + 0x104);
@@ -89,11 +92,11 @@ uint32_t evaluate_exposure_conditions(int param_1)
                            *(uint16_t *)((int)piVar10 + 2),*(uint32_t *)((int)piVar10 + 4),
                            *(uint32_t *)((int)piVar10 + 8));
       if (iVar6 == 0) goto LAB_104c9b5a;
-      write_two_words_to_memory(auStack_10,*(uint16_t *)(param_1 + 0xec),*(uint16_t *)(param_1 + 0xee));
+      write_two_words_to_memory(frame_.auStack_10,*(uint16_t *)(param_1 + 0xec),*(uint16_t *)(param_1 + 0xee));
       puVar5 = *(uint8_t **)(param_1 + 0x118);
       iVar6 = *(int *)(param_1 + 0x110);
       *piVar10 = 1;
-      iVar6 = process_two_point_pair(param_1,puVar5,auStack_10,iVar6,*piVar10);
+      iVar6 = process_two_point_pair(param_1,puVar5,frame_.auStack_10,iVar6,*piVar10);
       if (iVar6 == 0) goto code_r0x104c9b64;
       iVar6 = init_buffer_with_pool_alloc((int *)(*(uint32_t *)(param_1 + 0x120)),(int)(*(uint32_t *)(param_1 + 0x100)));
       if (iVar6 == 0) {
@@ -115,8 +118,8 @@ uint32_t evaluate_exposure_conditions(int param_1)
                              *(uint16_t *)((int)piVar10 + 2),*(uint32_t *)((int)piVar10 + 4),
                              *(uint32_t *)((int)piVar10 + 8));
         if (iVar6 != 0) {
-          write_two_words_to_memory(auStack_10,*(uint16_t *)(param_1 + 0xe8),*(uint16_t *)(param_1 + 0xea));
-          iVar6 = compute_buffer_size_and_init(*(void **)(param_1 + 0x10c),auStack_10,1);
+          write_two_words_to_memory(frame_.auStack_10,*(uint16_t *)(param_1 + 0xe8),*(uint16_t *)(param_1 + 0xea));
+          iVar6 = compute_buffer_size_and_init(*(void **)(param_1 + 0x10c),frame_.auStack_10,1);
           if (iVar6 == 0) {
             if (*(int *)(*(int *)(param_1 + 0x10c) + 0x10) == 2) {
               uVar1 = 3;
@@ -152,7 +155,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
                                  *(uint16_t *)((int)piVar10 + 2),*(uint32_t *)((int)piVar10 + 4)
                                  ,*(uint32_t *)((int)piVar10 + 8));
             if (iVar6 != 0) {
-              free_heap_if_flagged_1045c402(auStack_10,2);
+              free_heap_if_flagged_1045c402(frame_.auStack_10,2);
               return 1;
             }
           }
@@ -165,6 +168,6 @@ LAB_104c9b5a:
 LAB_104c992e:
   *(uint32_t *)(param_1 + 0x214) = uVar1;
 code_r0x104c9b64:
-  free_heap_if_flagged_1045c402(auStack_10,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_10,2);
   return 0;
 }

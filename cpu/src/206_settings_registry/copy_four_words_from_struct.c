@@ -20,15 +20,17 @@ void copy_four_words_from_struct(int param_1,int param_2)
 
 {
   uintptr_t sp;
-  uint8_t auStack_10 [2];
-  uint8_t auStack_e [2];
-  uint8_t auStack_c [2];
-  uint8_t auStack_a [2];
-  
-  write_two_byte_value_104a7246(param_1,auStack_10,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x12),1);
-  write_two_byte_value_104a7246(param_1,auStack_e,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x14),1);
-  write_two_byte_value_104a7246(param_1,auStack_c,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x16),1);
-  write_two_byte_value_104a7246(param_1,auStack_a,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x18),1);
-  copy_bytes_to_struct_field(param_2,auStack_10,8);
+  /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_10[2];
+    uint8_t auStack_e[2];
+    uint8_t auStack_c[2];
+    uint8_t auStack_a[2];
+  } frame_;
+  write_two_byte_value_104a7246(param_1,frame_.auStack_10,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x12),1);
+  write_two_byte_value_104a7246(param_1,frame_.auStack_e,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x14),1);
+  write_two_byte_value_104a7246(param_1,frame_.auStack_c,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x16),1);
+  write_two_byte_value_104a7246(param_1,frame_.auStack_a,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x18),1);
+  copy_bytes_to_struct_field(param_2,frame_.auStack_10,8);
   return;
 }

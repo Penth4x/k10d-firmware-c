@@ -30,38 +30,41 @@ void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
   int copy_idx2;
   uint32_t uVar7;
   uintptr_t sp;
-  int iStack_54;
+  /* stock frame offsets 0x54..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int iStack_54;
+    uint8_t pad_0_[8];
+    uint32_t auStack_48[2];
+    uint32_t auStack_40[2];
+    uint8_t auStack_38[8];
+    uint8_t auStack_30[4];
+    uint32_t auStack_2c[9];
+  } frame_;
   uint8_t local_50 [8];
-  uint32_t auStack_48 [2];
-  uint32_t auStack_40 [2];
-  uint8_t auStack_38 [8];
-  uint8_t auStack_30 [4];
-  uint32_t auStack_2c [9];
-  
   iVar3 = menu_item_register((int)menu_ctx,0x306002c);
   iVar4 = menu_item_register((int)menu_ctx,0x306002d);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
-            (auStack_48,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
+            (frame_.auStack_48,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].fn)
-            (auStack_40,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
-  iStack_54 = 0x18;
+            (frame_.auStack_40,((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[5].adj + iVar4);
+  frame_.iStack_54 = 0x18;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
-            (auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  vtbl_slot3 = (short *)(*(int *)(iVar4 + 0xc) + iStack_54);
-  (**(code **)(vtbl_slot3 + 2))(auStack_30,*vtbl_slot3 + iVar4);
-  iVar5 = return_first_word_1045c514(auStack_40);
-  iVar6 = return_first_word_1045c514(auStack_48);
-  second_word = get_second_word_of_struct(auStack_38);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 1,(0x260 - iVar5) - iVar6,second_word);
-  iVar5 = return_first_word_1045c514(auStack_40);
-  second_word = get_second_word_of_struct(auStack_30);
-  alloc_two_word_pair_1045bc2e(auStack_2c + 3,0x260 - iVar5,second_word);
+            (frame_.auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
+  vtbl_slot3 = (short *)(*(int *)(iVar4 + 0xc) + frame_.iStack_54);
+  (**(code **)(vtbl_slot3 + 2))(frame_.auStack_30,*vtbl_slot3 + iVar4);
+  iVar5 = return_first_word_1045c514(frame_.auStack_40);
+  iVar6 = return_first_word_1045c514(frame_.auStack_48);
+  second_word = get_second_word_of_struct(frame_.auStack_38);
+  alloc_two_word_pair_1045bc2e(frame_.auStack_2c + 1,(0x260 - iVar5) - iVar6,second_word);
+  iVar5 = return_first_word_1045c514(frame_.auStack_40);
+  second_word = get_second_word_of_struct(frame_.auStack_30);
+  alloc_two_word_pair_1045bc2e(frame_.auStack_2c + 3,0x260 - iVar5,second_word);
   iVar6 = *(int *)(iVar3 + 0xc);
   sVar1 = *(short *)(iVar6 + 0x10);
   iVar5 = 8;
   do {
     copy_idx2 = iVar5 + -4;
-    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5);
+    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)frame_.auStack_2c + iVar5);
     iVar5 = copy_idx2;
   } while (copy_idx2 != 0);
   (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + sVar1,local_50);
@@ -71,16 +74,16 @@ void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
   iVar5 = 8;
   do {
     iVar3 = iVar5 + -4;
-    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)auStack_2c + iVar5 + 8);
+    *(uint32_t *)(local_50 + iVar5 + -4) = *(uint32_t *)((int)frame_.auStack_2c + iVar5 + 8);
     iVar5 = iVar3;
   } while (iVar3 != 0);
   (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,local_50);
   free_heap_block_if_flagged_1045bc54(local_50,2);
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 3,2);
-  free_heap_block_if_flagged_1045bc54(auStack_2c + 1,2);
-  free_heap_block_if_flagged_1045bc54(auStack_30,2);
-  free_heap_block_if_flagged_1045bc54(auStack_38,2);
-  free_heap_if_flagged_1045c402(auStack_40,2);
-  free_heap_if_flagged_1045c402(auStack_48,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_2c + 3,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_2c + 1,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_30,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_38,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_40,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_48,2);
   return;
 }

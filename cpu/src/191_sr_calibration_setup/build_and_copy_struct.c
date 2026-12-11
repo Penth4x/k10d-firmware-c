@@ -24,35 +24,37 @@ void build_and_copy_struct(uint32_t param_1,uint16_t *param_2,uint32_t param_3,u
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  uint32_t *apuStack_3c [5];
-  uint8_t auStack_28 [4];
-  uint32_t auStack_24 [5];
-  uint8_t auStack_10 [8];
-  
-  alloc_and_zero_two_words_1045bc0e(auStack_28);
-  store_two_words_to_memory(auStack_28,*param_2,param_2[1]);
-  apuStack_3c[0] = auStack_24 + 1;
-  allocate_and_init_widget(apuStack_3c[0]);
-  copy_eight_bytes_1045bf68(apuStack_3c[0],auStack_28);
-  alloc_and_zero_two_words_1045c3bc(auStack_10);
+  /* stock frame offsets 0x3c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t* apuStack_3c[5];
+    uint8_t auStack_28[4];
+    uint32_t auStack_24[5];
+    uint8_t auStack_10[8];
+  } frame_;
+  alloc_and_zero_two_words_1045bc0e(frame_.auStack_28);
+  store_two_words_to_memory(frame_.auStack_28,*param_2,param_2[1]);
+  frame_.apuStack_3c[0] = frame_.auStack_24 + 1;
+  allocate_and_init_widget(frame_.apuStack_3c[0]);
+  copy_eight_bytes_1045bf68(frame_.apuStack_3c[0],frame_.auStack_28);
+  alloc_and_zero_two_words_1045c3bc(frame_.auStack_10);
   iVar1 = *(int *)(param_2 + 0x12);
   if (iVar1 != 0) {
-    write_two_words_to_memory(auStack_10,*(uint16_t *)(iVar1 + 0xc),*(uint16_t *)(iVar1 + 0xe));
+    write_two_words_to_memory(frame_.auStack_10,*(uint16_t *)(iVar1 + 0xc),*(uint16_t *)(iVar1 + 0xe));
   }
-  copy_four_words(apuStack_3c[0],auStack_10);
+  copy_four_words(frame_.apuStack_3c[0],frame_.auStack_10);
   iVar1 = 0x10;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)((int)apuStack_3c + iVar1) = *(uint32_t *)((int)auStack_24 + iVar1);
+    *(uint32_t *)((int)frame_.apuStack_3c + iVar1) = *(uint32_t *)((int)frame_.auStack_24 + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
-  free_heap_if_flagged_1045c402(auStack_10,2);
-  destroy_text_widget(apuStack_3c[0],2);
-  free_heap_block_if_flagged_1045bc54(auStack_28,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_10,2);
+  destroy_text_widget(frame_.apuStack_3c[0],2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_28,2);
   iVar1 = 0x10;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(iVar2 + param_5) = *(uint32_t *)((int)apuStack_3c + iVar1);
+    *(uint32_t *)(iVar2 + param_5) = *(uint32_t *)((int)frame_.apuStack_3c + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   return;

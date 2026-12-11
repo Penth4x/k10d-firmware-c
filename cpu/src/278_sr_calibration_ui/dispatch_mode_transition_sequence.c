@@ -29,11 +29,15 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
   int iVar6;
   uintptr_t sp;
   uint8_t *puVar7;
-  uint8_t auStack_88 [12];
-  int iStack_64;
-  uint8_t auStack_58 [80];
-  
-  puVar7 = auStack_88;
+  /* stock frame offsets 0x88..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_88[12];
+    uint8_t pad_0_[24];
+    int iStack_64;
+    uint8_t pad_1_[8];
+    uint8_t auStack_58[80];
+  } frame_;
+  puVar7 = frame_.auStack_88;
   uVar5 = param_1[0x11];
   cVar3 = read_byte_at_offset_0x50_1051f5fc(param_1);
   if (cVar3 != '\0') {
@@ -47,11 +51,11 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
     }
     else if (uVar5 == 5) {
       pvVar2 = (void *)get_cached_high_nibble();
-      format_string_to_buffer_10545140(auStack_58,(char *)0x105d6e6c/*ROM*/,pvVar2,param_4);
+      format_string_to_buffer_10545140(frame_.auStack_58,(char *)0x105d6e6c/*ROM*/,pvVar2,param_4);
       *(uint16_t *)(puVar7 + 2) = 7;
       *(uint16_t *)(puVar7 + 6) = 0xff;
       puVar7[0xb] = 0;
-      build_and_dispatch_draw_params((int)param_1,4,2,auStack_58,*(uint16_t *)(puVar7 + 2), *(uint16_t *)(puVar7 + 6),puVar7[0xb]);
+      build_and_dispatch_draw_params((int)param_1,4,2,frame_.auStack_58,*(uint16_t *)(puVar7 + 2), *(uint16_t *)(puVar7 + 6),puVar7[0xb]);
       check_kernel_call_success_10459fea(0x7d0);
       trigger_sr_cal_transfer_104867c0((int)param_1);
     }
@@ -70,7 +74,7 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
     }
   }
   uVar4 = 2;
-  iStack_64 = 1;
+  frame_.iStack_64 = 1;
   do {
     *(uint16_t *)(puVar7 + 2) = 7;
     *(uint16_t *)(puVar7 + 6) = 0xff;
@@ -84,9 +88,9 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
     *(uint16_t *)(puVar7 + 6) = 0xff;
     puVar7[0xb] = 0;
     build_and_dispatch_draw_params((int)param_1,(uint32_t)(uVar4 + 2 & 0xffff),(uint32_t)(0),(byte *)(0x105d6e9c/*ROM*/),(uint16_t)(*(uint16_t *)(puVar7 + 2)), (uint16_t)(*(uint16_t *)(puVar7 + 6)),(char)(puVar7[0xb]));
-    iStack_64 = iStack_64 + -1;
+    frame_.iStack_64 = frame_.iStack_64 + -1;
     uVar4 = uVar4 + 3;
-  } while (-1 < iStack_64);
+  } while (-1 < frame_.iStack_64);
   *(uint16_t *)(puVar7 + 2) = 7;
   *(uint16_t *)(puVar7 + 6) = 0xff;
   puVar7[0xb] = 0;

@@ -32,10 +32,13 @@ cls_1059dd24 * process_apex_mode_change(cls_1059dd24 *param_1,int param_2)
   int iVar8;
   uintptr_t sp;
   uint8_t *puVar9;
-  uint8_t auStack_20 [8];
-  ushort uStack_a;
-  
-  puVar9 = auStack_20;
+  /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_20[8];
+    uint8_t pad_0_[14];
+    ushort uStack_a;
+  } frame_;
+  puVar9 = frame_.auStack_20;
   get_or_create_singleton_object_104fb12e();
   if (iRam8001d16c == 0) {
     iRam8001d16c = 1;
@@ -66,7 +69,7 @@ cls_1059dd24 * process_apex_mode_change(cls_1059dd24 *param_1,int param_2)
     uRam8001d164 = 0x248;
   }
   *(int *)&param_1->field_0x14 = param_2;
-  uStack_a = 0;
+  frame_.uStack_a = 0;
   if (param_1->field_0x18 != 0x1bf0007) goto LAB_10423b02;
   if (*(int *)&param_1->field_0x14 == 0xd) {
     if ((byte)param_1->field_0x20 < 3) {
@@ -88,8 +91,8 @@ LAB_10423ad8:
     goto LAB_10423ad8;
   }
   uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf0009);
-  uStack_a = (ushort)(byte)param_1->field_0x20;
-  menu_list_build((int *)(uVar5),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  frame_.uStack_a = (ushort)(byte)param_1->field_0x20;
+  menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(1),(uint8_t)(0));
 LAB_10423b02:
   if (param_1->field_0x18 == 0x1bf000c) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -111,7 +114,7 @@ LAB_10423b02:
     if (*(int *)&param_1->field_0x24 < 0) {
       iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0017);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-      uStack_a = -(short)*(uint32_t *)&param_1->field_0x24;
+      frame_.uStack_a = -(short)*(uint32_t *)&param_1->field_0x24;
     }
     else if (*(int *)&param_1->field_0x24 < 1) {
       iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0016);
@@ -122,11 +125,11 @@ LAB_10423b02:
     else {
       iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0016);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-      uStack_a = (ushort)*(uint32_t *)&param_1->field_0x24;
+      frame_.uStack_a = (ushort)*(uint32_t *)&param_1->field_0x24;
     }
     iVar8 = 0;
     uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf000e);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&uStack_a),(uint8_t)(3),(uint8_t)(1));
+    menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(3),(uint8_t)(1));
     iVar6 = 0;
     do {
       if ((int)*(short *)(iVar6 + 0x1059dcf0/*ROM*/) == *(int *)&param_1->field_0x24) {

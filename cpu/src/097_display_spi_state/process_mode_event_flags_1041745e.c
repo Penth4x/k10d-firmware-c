@@ -53,7 +53,7 @@ void process_mode_event_flags_1041745e(int param_1)
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) | 0x200000;
   }
   if ((*(uint *)(param_1 + 0x152c) & 0x4000) != 0) {
-    (*(code *)0x10418340/*ROM*/)(param_1);
+    empty_stub_10418340((uint32_t)(param_1));
   }
   if ((*(uint *)(param_1 + 0x152c) & 0x2000) != 0) {
     increment_counter_and_reset_flag(param_1);
