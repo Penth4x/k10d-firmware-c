@@ -59,8 +59,21 @@ def main():
         return default
     trace = opt('--trace'); qemu = opt('--qemu', '/home/memorai/qemu-frn/build/qemu-system-frn')
     tmo = float(opt('--timeout', '900'))
-    mp = opt('--map', os.path.join(ROOT, 'cpu', 'out', 'firmware.map'))
     bios, out, script = a[0], a[1], a[2]
+    mp = opt('--map', None)
+    if mp is None:
+        # the map must be the image's own: a copied image (X.BIN) brings X.map; only the tree's own image may
+        # use the tree's map. Defaulting a copy to cpu/out/firmware.map resolves fn= steps to another build's
+        # addresses and the run waits forever for a pc that never comes (it looked like a boot regression).
+        side = os.path.splitext(bios)[0] + '.map'
+        tree_img = os.path.join(ROOT, 'cpu', 'out', 'candidate_FWDC162B.BIN')
+        if os.path.exists(side): mp = side
+        elif os.path.abspath(bios) == tree_img: mp = os.path.join(ROOT, 'cpu', 'out', 'firmware.map')
+        else: mp = ''
+    if not mp and re.search(r'\bfn=', script) and not (os.path.getsize(bios) == os.path.getsize(STOCK)
+                                                      and open(bios, 'rb').read() == open(STOCK, 'rb').read()):
+        sys.exit('%s: fn= steps need this image\'s link map: pass --map, or put %s beside it'
+                 % (bios, os.path.splitext(os.path.basename(bios))[0] + '.map'))
     script = resolve_names(script, bios, mp)
     print('script:', script, flush=True)
     if not script.rstrip(';').split(';')[-1].endswith(':exit'):
