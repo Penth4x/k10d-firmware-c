@@ -3865,6 +3865,49 @@ class Session:
                 n = self._fn_name(seq[i]); cnt[n] += 1; where.setdefault(n, (ctx, i)); i += 1
         return cnt, where
 
+    def t_lag(self, context, upto=0, top=6):
+        """WHERE A TASK FALLS BEHIND STOCK IN TIME. Matches the context's calls by name (stock vs candidate) up to
+        call #upto (default: its first divergence), computes the candidate's lag (its icount minus stock's) at
+        each matched call, and reports the calls where the lag JUMPS the most -- with what ran in other contexts
+        in that gap in each build. A task that reaches a wait later than in stock reorders every wake-up after
+        it (the kernel-delay bug of 4720652b: t21 slept 40 ticks instead of 1)."""
+        import difflib, collections
+        S = self._seq('stock').get(context) or []; C = self._seq('candidate').get(context) or []
+        if not S or not C: return 'no calls in %s on one side' % context
+        n = int(upto) if upto else 0
+        if not n:
+            m_ = re.search(r'^%s: .*first divergence at call #(\d+)' % re.escape(context), self.case.get('diff') or '', re.M)
+            n = int(m_.group(1)) + 1 if m_ else min(len(S), len(C))
+        sn = [self._fn_name(e) for e in S[:n]]; cn = [self._fn_name(e) for e in C[:n + 50]]
+        sm = difflib.SequenceMatcher(None, sn, cn, autojunk=False)
+        pairs = [(i + k, j + k) for i, j, sz in sm.get_matching_blocks() for k in range(sz)]
+        if len(pairs) < 2: return 'too few matching calls in %s' % context
+        jumps = []
+        for (i0, j0), (i1, j1) in zip(pairs, pairs[1:]):
+            l0 = C[j0][2][0] - S[i0][2][0]; l1 = C[j1][2][0] - S[i1][2][0]
+            jumps.append((l1 - l0, i0, j0, i1, j1))
+        jumps.sort(reverse=True)
+        def others(side, lo, hi):
+            cnt = collections.Counter()
+            for ctx, q in self._seq(side).items():
+                if ctx == context: continue
+                import bisect
+                a = bisect.bisect_right(q, lo, key=lambda e: e[2][0]); b = bisect.bisect_right(q, hi, key=lambda e: e[2][0])
+                if b > a: cnt[ctx] = b - a
+            return ', '.join('%s %d calls' % x for x in cnt.most_common(4)) or 'nothing traced'
+        out = ['%s: candidate lag behind stock at matched calls (icount; the trace records time in steps of ~64K):' % context,
+               '  at the first matched call: %+d; at #%d: %+d' % (C[pairs[0][1]][2][0] - S[pairs[0][0]][2][0], pairs[-1][0],
+                                                              C[pairs[-1][1]][2][0] - S[pairs[-1][0]][2][0]),
+               'LARGEST LAG JUMPS (the candidate spent this much MORE time than stock between these two calls):']
+        for d, i0, j0, i1, j1 in jumps[:int(top)]:
+            if d <= 0: break
+            out.append('  %+9d  between #%d %s and #%d %s (cand #%d..#%d)' % (d, i0, sn[i0], i1, sn[i1], j0, j1))
+            out.append('             stock ran meanwhile: %s' % others('stock', S[i0][2][0], S[i1][2][0]))
+            out.append('             candidate ran meanwhile: %s' % others('candidate', C[j0][2][0], C[j1][2][0]))
+        out.append('A jump right after a kernel call (wait / delay / send) means the task was descheduled longer: compare '
+                   'that call\'s arguments (compare_call) and what ran instead.')
+        return '\n'.join(out)[:6000]
+
     def t_diff_summary(self, limit=24):
         """EVERY kind of difference between the builds over this case, one line each, in time order (stock main
         icount): the same call with a different small first argument (VALUE: a delay, an id, a mode -- strong
@@ -4119,6 +4162,10 @@ TOOLS_SPEC = [
      'it never gets, explains divergences that appear tasks later. Uses the case trace runs\' own link logs (free); '
      'otherwise two scenario runs (~5 min), cached per build.',
      {}, []),
+    ('lag', 'WHERE A TASK FALLS BEHIND STOCK IN TIME: the matched calls of one context where the candidate\'s lag '
+     'behind stock jumps most, and what ran in other contexts meanwhile. Use it when a task reaches a wait (or sends) '
+     'later than in stock and the wake order downstream flips -- e.g. a delay with the wrong length.',
+     {'context': 'string', 'upto': 'integer'}, ['context']),
     ('diff_summary', 'Every kind of difference between the builds over this case, one line each, in time order: link '
      'commands only one build sends, companion reports missing, functions stock runs that the candidate never runs, '
      'tasks that diverge or stop, the first differing screen -- each with the tool call that follows it up.', {}, []),
