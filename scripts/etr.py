@@ -32,7 +32,15 @@ FWC = os.path.dirname(H)                             # this repository
 # Ghidra catalog database (k10d-re harness2/catalog.sqlite) instead
 FUNCS_TSV = os.path.join(H, 'data', 'stock_functions.tsv')
 DB = os.environ.get('ETR_CATALOG', '')
-MAPF = os.environ.get('ETR_MAP', os.path.join(FWC, 'cpu', 'out', 'firmware.map'))
+MAPF = os.environ.get('ETR_MAP', '')
+if not MAPF:
+    # a candidate trace names its own map (<trace>.map, written beside it): use it, so a trace from another tree
+    # (a worktree, an archived build) is not read through this tree's current map -- that gives plausible but
+    # wrong names for every relocated function
+    _side = [a[:-4] + '.map' for a in sys.argv[1:] if a.endswith('.etr') and os.path.exists(a[:-4] + '.map')]
+    _side += [a + '.map' for a in sys.argv[1:] if a.endswith('.etr') and os.path.exists(a + '.map')]
+    MAPF = _side[-1] if _side else os.path.join(FWC, 'cpu', 'out', 'firmware.map')
+    if _side and __name__ == '__main__': print('etr: map %s (the trace\'s own)' % MAPF, file=sys.stderr)
 CODEBASE = 0x10622400
 CAND_BIN = os.environ.get('ETR_CAND', os.path.join(FWC, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
 # a trace's own image sits beside its map (<trace>.map / <trace>.bin, divergence_harness.snapshot_map): read
@@ -206,8 +214,14 @@ class Maps:
         if k < 0 or a > self.ends[k]: return None, False      # past the body: data, not code
         return self.starts[k], self.starts[k] == a
 
-    def label(self, a, cand):
+    def label(self, a, cand, entry=False):
         f, exact = self.fn(a, cand)
+        if entry and not exact and not (cand and a >= CODEBASE):
+            # a CALL lands on a function entry: an address the stock catalog does not start a function at is an
+            # uncatalogued function, named as recovery names it (FUN_<addr>) -- never the preceding catalogued
+            # function with '+?', which made one function look like two ('format_integer_as_four_digits+?' on
+            # the stock side, 'FUN_1047796e' on the candidate side)
+            return self.name.get(a, 'FUN_%08x' % a)
         if f is None and not cand and ROM_LO <= a < ROM_HI:
             # past a catalogued end but before the next function: the catalog stops many functions short
             # (code reached by far jumps after the body, e.g. dispatch_event_queue_items ends at 0x10514783 in
@@ -283,7 +297,7 @@ def fmt(M, r, cand):
         loc = 'stk' if is_stack(task, a) else ('rom:' + M.label(a, cand) if ROM_LO <= a < ROM_HI else '0x%08x' % a)
         return '%s%d %s = %s' % (k, w * 8, loc, norm_val(M, v, cand))
     if t == 0x20:
-        return 'CALL %s(%s) ret->%s' % (M.label(r[3], cand), ', '.join(norm_val(M, x, cand) for x in r[5:9]), M.label(r[4], cand))
+        return 'CALL %s(%s) ret->%s' % (M.label(r[3], cand, entry=True), ', '.join(norm_val(M, x, cand) for x in r[5:9]), M.label(r[4], cand))
     if t == 0x21:
         return 'RET  ->%s r4=%s' % (M.label(r[3], cand), norm_val(M, r[4], cand))
     if t == 0x22:
@@ -364,19 +378,30 @@ def align_calls(s, c, timing):
 # and mtime and the catalog's mtime; whatever is not cached runs in a forked child IN PARALLEL with the
 # candidate side. ETR_NOCACHE=1 disables both (the reference path).
 import pickle
-CACHE_VER = 1
+CACHE_VER = 2          # 2: call entries carry the returned r4 (RET records)
 def _ckey(path):
     st = os.stat(path); ct = os.stat(FUNCS_TSV).st_mtime if os.path.exists(FUNCS_TSV) else 0
     return (CACHE_VER, st.st_size, st.st_mtime, ct, DB)
 
 def _call_seqs(M, path, c):
-    per = defaultdict(list)
+    """per task: [(fn, CALL record, position, returned r4 or None)]. A RET goes back to the open call whose
+    recorded return address it lands on (calls that never return -- tail jumps -- are skipped over)."""
+    per = defaultdict(list); open_ = defaultdict(list)       # ctx -> [(return address, index or None)]
     for pos, r in enumerate(decode(path)):
         if r[2] == 0x20:
-            if c and r[3] in M.traps: continue
+            if c and r[3] in M.traps:
+                open_[r[1]].append((r[4], None)); continue
             f, _ = M.fn(r[3], c)
-            per[r[1]].append((f, r, pos))
-    return per
+            per[r[1]].append([f, r, pos, None])
+            open_[r[1]].append((r[4], len(per[r[1]]) - 1))
+        elif r[2] == 0x21:
+            st = open_[r[1]]
+            for k in range(len(st) - 1, max(-1, len(st) - 9), -1):
+                if st[k][0] == r[3]:
+                    if st[k][1] is not None: per[r[1]][st[k][1]][3] = r[4]
+                    del st[k:]
+                    break
+    return {k: [tuple(e) for e in v] for k, v in per.items()}
 
 def _cache_load(fname, key):
     try:
@@ -592,6 +617,19 @@ def main():
             for js, jc, both in cands:
                 if both and same.get((s[js][2], c[jc][2])): continue    # different address, same object
                 ad = (js, jc); break
+            rd = None
+            for js, jc in (pairs if lock is None else pairs[:lock]):
+                if js is None or jc is None or js >= len(s) or jc >= len(c): break   # one side has ended
+                if len(s[js]) < 4 or len(c[jc]) < 4: break
+                vs, vc = s[js][3], c[jc][3]
+                if vs is None or vc is None or vs == vc: continue
+                if not reads_r4(s[js][1][4]): continue        # stock's caller ignores r4 after this call
+                if argkey(vs, False, s[js][1][9]) == argkey(vc, True, c[jc][1][9]): continue
+                rd = (js, jc, vs, vc); break
+            if rd is not None:
+                print('%s: first RETURN VALUE divergence at call #%d%s: %s returned 0x%x in stock, 0x%x in the '
+                      'candidate (and stock\'s caller uses it)' % (task, rd[0], '' if rd[0] == rd[1] else ' (cand #%d)' % rd[1],
+                                                                  fmt(M, s[rd[0]][1], False)[:70], rd[2], rd[3]))
             if ad is not None:
                 print('%s: first r4 ARG divergence at call #%d%s:  S: %s   C: %s' % (
                     task, ad[0], '' if ad[0] == ad[1] else ' (cand #%d)' % ad[1],
