@@ -20,6 +20,6 @@ void call_handler_with_fetched_arg_104b3e4a(uint32_t param_1,uint32_t param_2)
   uint32_t uVar1;
   
   uVar1 = get_or_init_ram_buffer_104b172a();
-  (*(code *)0x104b1ed4/*ROM*/)(uVar1,param_2);
+  FUN_104b1ed4((int)(uVar1), (char)(param_2));
   return;
 }

@@ -13,7 +13,7 @@ void build_status_bitmask_and_notify(int param_1,int *param_2,int param_3)
   int iVar2;
   uint uVar3;
   
-  iVar1 = (*(code *)0x10507948/*ROM*/)(*(uint32_t *)(param_1 + 0x44),param_3);
+  iVar1 = FUN_10507948((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_3));
   if (iVar1 != 0) {
     iVar2 = check_struct_has_nonzero_bytes(iVar1);
     if (iVar2 != 0) {

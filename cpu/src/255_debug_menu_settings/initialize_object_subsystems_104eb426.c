@@ -45,7 +45,7 @@ void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t
   iVar1 = *(int *)(param_1 + 0x1c);
   if (iVar1 != 0) {
     uVar6 = *(uint32_t *)(param_1 + 0x28);
-    (*(code *)0x104e1294/*ROM*/)(iVar1,uVar6,uVar2,0x100, 1);   /* stack args: stock stores them at @(r15+3) */
+    FUN_104e1294((uint32_t *)(iVar1), (uint)(uVar6), (uint)(uVar2), (uint32_t)(0x100), (uint8_t)(1));   /* stack args: stock stores them at @(r15+3) */
   }
   pcVar3 = (cls_105bfd6c *)heap_alloc((void *)0x24);
   if (pcVar3 == (cls_105bfd6c *)0x0) {
@@ -60,7 +60,7 @@ void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t
               ((int)&pcVar3->field_0x0 + (int)((vtbl_entry*)(pcVar3->field_0x8))[5].adj,
                *(uint32_t *)(param_1 + 0x1c),param_3);
   }
-  (*(code *)0x104e32b0/*ROM*/)(param_2,0x4002,*(uint32_t *)(param_1 + 0x84));
+  FUN_104e32b0((int)(param_2), (uint)(0x4002), (int)(*(uint32_t *)(param_1 + 0x84)));
   pcVar4 = (cls_10621600 *)heap_alloc((void *)0x24);
   if (pcVar4 == (cls_10621600 *)0x0) {
     pcVar4 = (cls_10621600 *)0x0;
@@ -74,7 +74,7 @@ void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t
               ((int)&pcVar4->field_0x0 + (int)((vtbl_entry*)(pcVar4->field_0x8))[5].adj,
                *(uint32_t *)(param_1 + 0x1c),param_3);
   }
-  (*(code *)0x104e32b0/*ROM*/)(param_2,0x4003,*(uint32_t *)(param_1 + 0x88));
+  FUN_104e32b0((int)(param_2), (uint)(0x4003), (int)(*(uint32_t *)(param_1 + 0x88)));
   pcVar5 = (cls_105d8ab4 *)heap_alloc((void *)0x24);
   if (pcVar5 == (cls_105d8ab4 *)0x0) {
     pcVar5 = (cls_105d8ab4 *)0x0;
@@ -93,6 +93,6 @@ void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t
               ((int)&pcVar5->field_0x0 + (int)((vtbl_entry*)(pcVar5->field_0x8))[5].adj,
                *(uint32_t *)(param_1 + 0x1c),param_3);
   }
-  (*(code *)0x104e32b0/*ROM*/)(param_2,0x4009,*(uint32_t *)(param_1 + 0x8c));
+  FUN_104e32b0((int)(param_2), (uint)(0x4009), (int)(*(uint32_t *)(param_1 + 0x8c)));
   return;
 }

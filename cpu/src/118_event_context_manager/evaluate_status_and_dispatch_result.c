@@ -39,7 +39,7 @@ void evaluate_status_and_dispatch_result(void *param_1)
   cVar6 = read_byte_at_offset_0x40(param_1);
   if (cVar6 != '\0') goto LAB_10432f66;
   iVar2 = read_field_at_offset_0x90(*(uint32_t *)((int)param_1 + 0x38));
-  iVar3 = (*(code *)0x1042fe12/*ROM*/)(*(uint32_t *)((int)param_1 + 0x38));
+  iVar3 = FUN_1042fe12((int)(*(uint32_t *)((int)param_1 + 0x38)));
   iVar4 = clear_pointer_at_offset_0x44(*(uint32_t *)((int)param_1 + 0x30),1);
   if (iVar4 == 1) goto LAB_10432e80;
   if (iVar3 == 0) {

@@ -41,6 +41,6 @@ void build_pointer_array_from_sources(int param_1,int param_2,int param_3,int pa
       uVar3 = uVar3 + 1 & 0xff;
     } while ((int)uVar3 < param_4);
   }
-  (*(code *)0x1053620a/*ROM*/)(*(uint32_t *)(param_1 + 4),*(uint32_t *)(param_1 + 0xc),param_4);
+  FUN_1053620a((int)(*(uint32_t *)(param_1 + 4)), (uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint8_t)(param_4));
   return;
 }

@@ -15,7 +15,7 @@ void deactivate_object_and_release_children(cls_105b47b4 *param_1)
   int *piVar4;
   
   uVar1 = get_or_init_sram_block_10409fec();
-  (*(code *)0x1040a01e/*ROM*/)(uVar1,param_1->field_0x4);
+  empty_stub_1040a01e((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
   iVar2 = read_byte_at_offset_8((uint32_t)(param_1));
   if (iVar2 != 0) {
     dispatch_object_event_and_notify((cls_105b48dc *)param_1);
@@ -37,6 +37,6 @@ void deactivate_object_and_release_children(cls_105b47b4 *param_1)
   }
   invoke_virtual_on_range_items_10493858((cls_105b4dac *)param_1,0);
   uVar1 = get_or_init_sram_block_10409fec();
-  (*(code *)0x1040a020/*ROM*/)(uVar1,param_1->field_0x4);
+  empty_stub_1040a020((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
   return;
 }

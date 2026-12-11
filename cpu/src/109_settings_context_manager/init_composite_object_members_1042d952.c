@@ -34,7 +34,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 8) = iVar1;
   initialize_object_from_globals(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x23,*(uint32_t *)(param_1 + 8));
+  FUN_1046c236((int)(uVar4), (int)(0x23), (uint32_t)(*(uint32_t *)(param_1 + 8)));
   iVar1 = heap_alloc((void *)0x10);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -44,7 +44,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0xc) = iVar1;
   copy_two_fields_from_global(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x1d,*(uint32_t *)(param_1 + 0xc));
+  FUN_1046c236((int)(uVar4), (int)(0x1d), (uint32_t)(*(uint32_t *)(param_1 + 0xc)));
   iVar1 = heap_alloc((void *)0x34);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -54,8 +54,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x10) = iVar1;
   populate_struct_from_three_sources(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x10,*(uint32_t *)(param_1 + 0x10));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x11,*(uint32_t *)(param_1 + 0x10));
+  FUN_1046c236((int)(uVar4), (int)(0x10), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
+  FUN_1046c236((int)(uVar4), (int)(0x11), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
   iVar1 = heap_alloc((void *)0x14);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -65,8 +65,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x14) = iVar1;
   copy_three_fields_from_source_1042a8ba(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x16,*(uint32_t *)(param_1 + 0x14));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x17,*(uint32_t *)(param_1 + 0x14));
+  FUN_1046c236((int)(uVar4), (int)(0x16), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
+  FUN_1046c236((int)(uVar4), (int)(0x17), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
   iVar1 = heap_alloc((void *)0x14);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -76,8 +76,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x18) = iVar1;
   copy_three_fields_from_source_1042b4aa(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x14,*(uint32_t *)(param_1 + 0x18));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x15,*(uint32_t *)(param_1 + 0x18));
+  FUN_1046c236((int)(uVar4), (int)(0x14), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
+  FUN_1046c236((int)(uVar4), (int)(0x15), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
   iVar1 = heap_alloc((void *)0x20);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -87,8 +87,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x1c) = iVar1;
   copy_state_fields_from_source(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x1a,*(uint32_t *)(param_1 + 0x1c));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x1b,*(uint32_t *)(param_1 + 0x1c));
+  FUN_1046c236((int)(uVar4), (int)(0x1a), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
+  FUN_1046c236((int)(uVar4), (int)(0x1b), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
   iVar1 = heap_alloc((void *)0x14);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -98,7 +98,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x20) = iVar1;
   copy_three_fields_from_struct(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x13,*(uint32_t *)(param_1 + 0x20));
+  FUN_1046c236((int)(uVar4), (int)(0x13), (uint32_t)(*(uint32_t *)(param_1 + 0x20)));
   iVar1 = heap_alloc((void *)0x10);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -110,8 +110,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   iVar2 = get_or_create_camera_object();
   *(uint32_t *)(iVar1 + 8) = *(uint32_t *)(iVar2 + 0x10);
   copy_word_from_global_1042e68a(*(uint32_t *)(param_1 + 0x24),0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,4,*(uint32_t *)(param_1 + 0x24));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,5,*(uint32_t *)(param_1 + 0x24));
+  FUN_1046c236((int)(uVar4), (int)(4), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
+  FUN_1046c236((int)(uVar4), (int)(5), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
   iVar1 = heap_alloc((void *)0x38);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -121,7 +121,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x28) = iVar1;
   initialize_object_fields_1042e1f4(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,9,*(uint32_t *)(param_1 + 0x28));
+  FUN_1046c236((int)(uVar4), (int)(9), (uint32_t)(*(uint32_t *)(param_1 + 0x28)));
   iVar1 = heap_alloc((void *)0x10);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -139,8 +139,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(iVar1 + 8) = iVar2;
   copy_word_from_global_104df702(*(uint32_t *)(param_1 + 0x2c),0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,2,*(uint32_t *)(param_1 + 0x2c));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,3,*(uint32_t *)(param_1 + 0x2c));
+  FUN_1046c236((int)(uVar4), (int)(2), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
+  FUN_1046c236((int)(uVar4), (int)(3), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
   iVar1 = heap_alloc((void *)0x18);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -150,8 +150,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x30) = iVar1;
   populate_struct_from_three_getters(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x18,*(uint32_t *)(param_1 + 0x30));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x19,*(uint32_t *)(param_1 + 0x30));
+  FUN_1046c236((int)(uVar4), (int)(0x18), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
+  FUN_1046c236((int)(uVar4), (int)(0x19), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
   iVar1 = heap_alloc((void *)0x20);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -161,8 +161,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x34) = iVar1;
   initialize_status_struct(iVar1,0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x20,*(uint32_t *)(param_1 + 0x34));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0x21,*(uint32_t *)(param_1 + 0x34));
+  FUN_1046c236((int)(uVar4), (int)(0x20), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
+  FUN_1046c236((int)(uVar4), (int)(0x21), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
   iVar1 = heap_alloc((void *)0x7c);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -177,7 +177,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   *(uint32_t *)(*(int *)(param_1 + 4) + 0x5c) = *(uint32_t *)(param_1 + 0x10);
   *(uint32_t *)(*(int *)(param_1 + 4) + 0x58) = *(uint32_t *)(param_1 + 0x30);
   uVar3 = copy_state_from_source(*(uint32_t *)(param_1 + 4),0);
-  (*(code *)0x1046c236/*ROM*/)(uVar4,0,*(uint32_t *)(param_1 + 4));
-  (*(code *)0x1046c236/*ROM*/)(uVar4,1,*(uint32_t *)(param_1 + 4));
+  FUN_1046c236((int)(uVar4), (int)(0), (uint32_t)(*(uint32_t *)(param_1 + 4)));
+  FUN_1046c236((int)(uVar4), (int)(1), (uint32_t)(*(uint32_t *)(param_1 + 4)));
   return uVar3;
 }

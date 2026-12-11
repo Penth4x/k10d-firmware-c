@@ -42,7 +42,7 @@ bool update_subobject_state(int param_1,int param_2)
   else {
     iVar1 = 0;
   }
-  (*(code *)0x105070aa/*ROM*/)(iVar1 + 0x1c);
+  FUN_105070aa((uint8_t *)(iVar1 + 0x1c));
   iVar1 = 0;
   if (param_2 < 2) {
     iVar1 = param_1 + 0x24 + param_2 * 0x34;

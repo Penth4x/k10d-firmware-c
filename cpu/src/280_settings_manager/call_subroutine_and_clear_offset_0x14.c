@@ -9,7 +9,7 @@
 void call_subroutine_and_clear_offset_0x14(int param_1)
 
 {
-  (*(code *)0x10521cba/*ROM*/)(param_1);
+  FUN_10521cba((uint32_t *)(param_1));
   *(uint8_t *)(param_1 + 0x14) = 0;
   return;
 }

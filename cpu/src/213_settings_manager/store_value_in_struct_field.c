@@ -12,7 +12,7 @@ void store_value_in_struct_field(void *param_1,uint32_t param_2)
   uint32_t uVar1;
   
   uVar1 = get_or_init_sram_buffer_104ae40c();
-  (*(code *)0x104ae85c/*ROM*/)(uVar1,param_2);
+  FUN_104ae85c((int)(uVar1), (uint32_t)(param_2));
   *(uint32_t *)(*(int *)((int)param_1 + 4) + 0xc) = param_2;
   return;
 }

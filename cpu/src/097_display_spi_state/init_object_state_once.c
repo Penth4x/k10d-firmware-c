@@ -86,7 +86,7 @@ void init_object_state_once(int param_1)
     _cfg_24.uStack_a = _cfg_50.uStack_4a;
     init_three_buffer_pools(*(int *)(param_1 + 0x50),_cfg_34.auStack_34,&_cfg_24.uStack_24);
     *(int *)(*(int *)(param_1 + 0x50) + 0x68) = param_1 + 0x40;
-    (*(code *)0x10514e52/*ROM*/)(*(uint32_t *)(param_1 + 0x50),1);
+    FUN_10514e52((int)(*(uint32_t *)(param_1 + 0x50)), (uint8_t)(1));
   }
   return;
 }

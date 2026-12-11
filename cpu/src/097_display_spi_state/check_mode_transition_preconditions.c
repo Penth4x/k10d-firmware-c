@@ -28,7 +28,7 @@ void check_mode_transition_preconditions(int param_1,uint32_t param_2)
   
   if (*(char *)(param_1 + 0x1522) == '\0') {
     test_mode_config_singleton();
-    iVar1 = (*(code *)0x1052482c/*ROM*/)();
+    iVar1 = ((uint8_t (*)())FUN_1052482c)();
     if (iVar1 == 0) {
       return;
     }
@@ -56,7 +56,7 @@ void check_mode_transition_preconditions(int param_1,uint32_t param_2)
   }
   else {
     test_mode_config_singleton();
-    iVar1 = (*(code *)0x1052482c/*ROM*/)();
+    iVar1 = ((uint8_t (*)())FUN_1052482c)();
     if (iVar1 == 0) {
       return;
     }

@@ -11,7 +11,7 @@ void invoke_virtual_method_on_nested_object_10534202(cls_1061e4c0 *param_1,uint3
 {
   int iVar1;
   
-  (*(code *)0x10493db4/*ROM*/)();
+  ((void (*)())FUN_10493db4)();
   iVar1 = *(int *)(param_1->field_0x10 + 0xc);
   (((vtbl_entry*)(iVar1))[21].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[21].adj,param_2);
   return;

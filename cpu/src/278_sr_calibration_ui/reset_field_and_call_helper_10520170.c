@@ -10,6 +10,6 @@ uint32_t reset_field_and_call_helper_10520170(cls_105d7078 *param_1,uint32_t par
 
 {
   param_1->field_0xc = 0;
-  (*(code *)0x104ad2ea/*ROM*/)(param_1->field_0x4,0,0,0);
+  FUN_104ad2ea((uint32_t *)(param_1->field_0x4), (uint32_t)(0), (uint32_t)(0), (uint8_t)(0));
   return param_2;
 }

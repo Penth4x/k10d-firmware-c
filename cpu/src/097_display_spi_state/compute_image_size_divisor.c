@@ -75,7 +75,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
     iVar12 = iVar7;
   }
   test_mode_config_singleton();
-  iVar7 = (*(code *)0x1052482c/*ROM*/)();
+  iVar7 = ((uint8_t (*)())FUN_1052482c)();
   if (iVar7 != 0) {
     iVar9 = 2;
   }

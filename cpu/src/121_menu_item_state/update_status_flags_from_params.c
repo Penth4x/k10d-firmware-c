@@ -27,7 +27,7 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
   uint32_t uVar6;
   
   uVar2 = 0;
-  iVar3 = (*(code *)0x10435546/*ROM*/)(param_2);
+  iVar3 = FUN_10435546((uint32_t *)(param_2));
   uVar1 = 1;
   if (iVar3 == 0) {
     iVar3 = 4;
@@ -50,7 +50,7 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
     iVar3 = 0;
   }
   write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0),(uint)(iVar3));
-  iVar4 = (*(code *)0x10435546/*ROM*/)((int)param_2 + 0x14);
+  iVar4 = FUN_10435546((uint32_t *)((int)param_2 + 0x14));
   if (iVar4 == 0) {
     iVar4 = (*(code *)0x10435554/*ROM*/)((int)param_2 + 0x14);
     iVar5 = 2;

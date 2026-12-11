@@ -26,7 +26,7 @@ void destroy_object_list_entries(cls_105b44b4 *param_1)
   int iVar4;
   
   uVar1 = get_or_init_sram_block_10409fec();
-  (*(code *)0x1040a01e/*ROM*/)(uVar1,param_1->field_0x4);
+  empty_stub_1040a01e((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
   dispatch_object_event_and_notify((cls_105b48dc *)param_1);
   ppiVar3 = &param_1->field47_0x48;
   piVar2 = *ppiVar3;
@@ -54,6 +54,6 @@ void destroy_object_list_entries(cls_105b44b4 *param_1)
     } while ((uint32_t)(piVar2) != param_1->field_0x4c);
   }
   uVar1 = get_or_init_sram_block_10409fec();
-  (*(code *)0x1040a020/*ROM*/)(uVar1,param_1->field_0x4);
+  empty_stub_1040a020((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
   return;
 }

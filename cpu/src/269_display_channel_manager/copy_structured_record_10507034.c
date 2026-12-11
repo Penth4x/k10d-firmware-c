@@ -16,7 +16,7 @@ void copy_structured_record_10507034(uint8_t *param_1,void *param_2)
   *param_1 = uVar2;
   uVar1 = check_flag_and_null_byte((int)param_2);
   param_1[1] = (char)uVar1;
-  uVar2 = (*(code *)0x1047e63e/*ROM*/)(param_2);
+  uVar2 = FUN_1047e63e((int)(param_2));
   param_1[2] = uVar2;
   param_1[3] = *(uint8_t *)((int)param_2 + 1);
   param_1[4] = *(uint8_t *)((int)param_2 + 2);

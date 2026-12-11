@@ -20,7 +20,7 @@ void call_two_helpers_with_params_104b464e(uint32_t param_1,uint32_t param_2,uin
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x104b0426/*ROM*/)(param_2);
+  uVar1 = FUN_104b0426((int *)(param_2));
   FUN_104b3e0e(param_3,uVar1);
   return;
 }

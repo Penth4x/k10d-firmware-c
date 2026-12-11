@@ -32,6 +32,6 @@ void dispatch_virtual_call_with_params_10495120(int param_1)
   iVar3 = (((vtbl_entry*)(iVar3))[18].fn)(**(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[18].adj);
   uVar1 = call_single_helper_1045c0f2((uint32_t *)(param_1 + 0x90));
   uVar2 = call_single_helper_with_param_1045c10e(param_1 + 0x90);
-  (*(code *)0x1048cc66/*ROM*/)(iVar3,iVar3 + 4,uVar1 & 0xffff,uVar2 & 0xffff, 1, 0);   /* stack args: stock stores them at @(r15+3/+7) */
+  FUN_1048cc66((uint16_t *)(iVar3), (int)(iVar3 + 4), (uint16_t)(uVar1 & 0xffff), (uint16_t)(uVar2 & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
   return;
 }

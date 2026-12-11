@@ -71,7 +71,7 @@ void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
   puVar7 = (ushort *)heap_alloc_2(10);
   pbVar8 = (byte *)heap_alloc_2(6);
   heap_alloc_one_byte_1045926e((int)&uStack_9);
-  uVar10 = (*(code *)0x10459356/*ROM*/)(&uStack_9);
+  uVar10 = FUN_10459356((uint32_t)(&uStack_9));
   format_string_to_buffer_10545140(pbVar8,(char *)0x105be0c0/*ROM*/,(void *)((int)uVar10 >> 8),(void *)(uVar10 & 0xff));
   copy_byte_array_with_optional_transform(puVar7,pbVar8,(void *)0x4,0);
   iVar1 = 8;

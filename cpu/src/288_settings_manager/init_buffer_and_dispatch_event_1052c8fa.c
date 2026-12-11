@@ -20,7 +20,7 @@ void init_buffer_and_dispatch_event_1052c8fa(cls_105fa6ac *param_1,uint32_t para
   set_field_at_offset_c(param_1,0,param_4);
   uVar1 = invoke_virtual_slot_10_and_map_result(param_1);
   set_field_at_offset_c(param_1,2,uVar1);
-  (*(code *)0x104ad2ea/*ROM*/)(param_1->field_0x10,param_1->field_0xc,param_4,0);
+  FUN_104ad2ea((uint32_t *)(param_1->field_0x10), (uint32_t)(param_1->field_0xc), (uint32_t)(param_4), (uint8_t)(0));
   iVar2 = *(int *)param_1->field_0x8;
   iVar2 = (((vtbl_entry*)(iVar2))[8].fn)
                     ((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar2))[8].adj,1,param_1->field_0x10);

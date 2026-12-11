@@ -29,7 +29,7 @@ void process_object_event_with_semaphores(cls_105b432c *param_1,int *param_2,voi
   twai_sem_obj(&param_1->field_0x2c,_DAT_105a2bf0/*ROM*/);
   twai_sem_obj(&param_1->field_0x34,_DAT_105a2bf0/*ROM*/);
   if ((param_1->field_0x21 != '\0') && (iVar1 = iterate_and_check_queue_items((uint32_t)(param_1)), iVar1 == 0)) {
-    piVar2 = (int *)(*(code *)0x10491edc/*ROM*/)(param_2);
+    piVar2 = (int *)FUN_10491edc((int)(param_2));
     iVar1 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj);
     if (iVar1 != 0) {
       pvVar4 = (void *)0x2;
@@ -38,13 +38,13 @@ void process_object_event_with_semaphores(cls_105b432c *param_1,int *param_2,voi
         if (param_1->field_0x3c != 0) {
           console_printf((void *)0x105b437c/*ROM*/,pvVar4,param_3,param_4);
         }
-        iVar1 = (*(code *)0x10491edc/*ROM*/)(param_2);
+        iVar1 = FUN_10491edc((int)(param_2));
         param_1->field_0x3c = iVar1;
       }
       else {
         iVar1 = param_1->field_0x3c;
         /* B-10 cleanup: stock `cmp r4,r10` on the plain r4 return of 0x10491edc */
-        iVar5 = (*(code *)0x10491edc/*ROM*/)(param_2);
+        iVar5 = FUN_10491edc((int)(param_2));
         if (iVar1 != iVar5) {
           console_printf((void *)0x105b439c/*ROM*/,(void *)iVar5,param_3,param_4);
         }
@@ -53,7 +53,7 @@ void process_object_event_with_semaphores(cls_105b432c *param_1,int *param_2,voi
           param_1->field_0x3c = 0;
         }
       }
-      piVar2 = (int *)(*(code *)0x10491edc/*ROM*/)(param_2);
+      piVar2 = (int *)FUN_10491edc((int)(param_2));
       (((vtbl_entry*)(*piVar2))[3].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[3].adj,0x60001,param_2);
     }
   }

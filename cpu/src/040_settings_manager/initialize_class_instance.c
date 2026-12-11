@@ -32,7 +32,7 @@ uint32_t initialize_class_instance(int *param_1, uint32_t param_x1)
     else {
       iVar1 = *param_1 + 0x98;
     }
-    (*(code *)0x10521fd2/*ROM*/)(uVar2,iVar1);
+    FUN_10521fd2((int)(uVar2), (uint32_t)(iVar1));
     uVar2 = 1;
   }
   return uVar2;

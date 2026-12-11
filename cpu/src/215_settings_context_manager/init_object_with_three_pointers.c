@@ -33,7 +33,7 @@ uint32_t init_object_with_three_pointers(cls_105b8354 *param_1)
   uVar1 = get_or_init_sram_buffer_104b55a6();
   param_1->field_0x60 = uVar1;
   create_kernel_object(&param_1->field_0x40);
-  iVar2 = (*(code *)0x104b687e/*ROM*/)(*(uint32_t *)&param_1->field_0x5c);
+  iVar2 = FUN_104b687e((int)(*(uint32_t *)&param_1->field_0x5c));
   create_message_box_104594ea(&param_1->field_0x48,iVar2);
   return 1;
 }

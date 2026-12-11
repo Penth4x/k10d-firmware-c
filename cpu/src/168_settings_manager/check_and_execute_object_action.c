@@ -25,7 +25,7 @@ int check_and_execute_object_action(void *param_1)
   
   iVar1 = (*(code *)0x10477f54/*ROM*/)(*(uint32_t *)((int)param_1 + 0x50));
   iVar3 = 0;
-  if ((((iVar1 == 0) && (iVar1 = (*(code *)0x1047e63e/*ROM*/)((int)param_1 + 0x48), iVar1 != 0)) &&
+  if ((((iVar1 == 0) && (iVar1 = FUN_1047e63e((int)param_1 + 0x48), iVar1 != 0)) &&
       (bVar2 = check_and_cleanup_object_field(param_1), bVar2)) &&
      (init_object_and_dispatch_event(*(uint32_t *)((int)param_1 + 0x5c),(int)param_1 + 0x20,
                    *(uint32_t *)((int)param_1 + 100)), *(int *)((int)param_1 + 0x34) == 0)) {

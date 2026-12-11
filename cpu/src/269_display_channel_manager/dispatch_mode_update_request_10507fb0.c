@@ -30,7 +30,7 @@ uint32_t dispatch_mode_update_request_10507fb0(int param_1,int *param_2)
     if (*(int *)(param_1 + 0x8c) < 2) {
       iVar1 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
     }
-    (*(code *)0x10507092/*ROM*/)(iVar1 + 0x1c,param_2[1]);
+    FUN_10507092((int)(iVar1 + 0x1c), (uint32_t)(param_2[1]));
   }
   else {
     uVar2 = 1;
