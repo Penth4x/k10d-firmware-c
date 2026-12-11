@@ -169,7 +169,11 @@ def main():
                     kind = 'PLACES'
             if kind:
                 bad += 1
-                fmt = lambda L: ', '.join(v if isinstance(v, str) else hex(v) for _, v in L)
+                vs = lambda v: v if isinstance(v, str) else hex(v)
+                if kind == 'PLACES':        # which call each constant follows is the information here
+                    fmt = lambda L: ', '.join('after %s: %s' % (p if isinstance(p, str) else A2N.get(p, hex(p)), vs(v)) for p, v in L)
+                else:
+                    fmt = lambda L: ', '.join(vs(v) for _, v in L)
                 print('%-8s %-50s -> %-40s C [%s]  stock [%s]' % (kind, nm, A2N.get(callee, hex(callee)), fmt(cl), fmt(sl)))
     print('%d callers checked, %d (caller, callee) pairs differ' % (checked, bad), file=sys.stderr)
 

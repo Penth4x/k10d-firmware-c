@@ -1469,6 +1469,21 @@ class _CenteredMatcher(difflib.SequenceMatcher):
             j2len = newj2len
         return difflib.Match(besti, bestj, bestsize)
 
+def call_constant_notes(path):
+    """check_all_call_constants on one C file: constant first arguments that differ from stock's r4 at the
+    same calls (wrong delay-slot constants: the kernel-delay bugs of 4720652b / b776b0ed). [] when clean."""
+    try:
+        r = subprocess.run(['python3', os.path.join(HERE, 'check_all_call_constants.py'), '--files', path],
+                           capture_output=True, text=True, timeout=120)
+    except Exception:
+        return []
+    rows = [l for l in r.stdout.splitlines() if l.startswith(('VALUES', 'PLACES'))]
+    if not rows: return []
+    return (['CALL CONSTANTS vs STOCK (constant first arguments that differ from stock r4 at the same calls; '
+             'VALUES = a constant stock does not pass there, PLACES = the same constants on different calls; '
+             'a stock VAR may only be a value the checker could not follow -- confirm in stock_disasm):'] +
+            ['  ' + ' '.join(l.split()) for l in rows[:12]])
+
 def touched_code(touched):
     """{function: its machine code in the current candidate build} for the touched C files, or None when a
     touched file is not a single function's C (a header can change any caller's code)"""
@@ -2955,6 +2970,7 @@ class Session:
                 txt = fh.read()
             out = txt[:16000]
             notes = _frame_cluster_notes(txt, _fn_stem(os.path.basename(p)), root=ROOT)
+            notes += call_constant_notes(p)
             if notes:
                 out = out.rstrip('\n') + '\n\n' + '\n'.join(notes) + '\n'
             return '(C source, editable: %s)\n%s' % (rel, out)
