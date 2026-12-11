@@ -25,11 +25,11 @@ void initialize_object_subsystem_104eb5da(int param_1)
   piVar2 = (int *)get_or_create_singleton_object_10521e8e();
   *(int **)(param_1 + 0x90) = piVar2;
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  uVar3 = (*(code *)0x10522008/*ROM*/)(*(uint32_t *)(param_1 + 0x90));
+  uVar3 = FUN_10522008((int)(*(uint32_t *)(param_1 + 0x90)));
   *(uint32_t *)(param_1 + 0x98) = uVar3;
-  uVar3 = (*(code *)0x10522002/*ROM*/)(*(uint32_t *)(param_1 + 0x90));
+  uVar3 = FUN_10522002((int)(*(uint32_t *)(param_1 + 0x90)));
   *(uint32_t *)(param_1 + 0x94) = uVar3;
-  (*(code *)0x104e0d42/*ROM*/)(*(uint32_t *)(param_1 + 0x34),*(uint32_t *)(param_1 + 0x98),uVar3);
+  FUN_104e0d42((int)(*(uint32_t *)(param_1 + 0x34)), (uint32_t)(*(uint32_t *)(param_1 + 0x98)), (uint32_t)(uVar3));
   if (*(int *)(param_1 + 0xc) == 0) {
     iVar1 = 0;
   }

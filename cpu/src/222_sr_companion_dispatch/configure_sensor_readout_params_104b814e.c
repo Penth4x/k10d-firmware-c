@@ -38,30 +38,30 @@ int configure_sensor_readout_params_104b814e(int param_1,uint32_t param_2,void *
     if (param_4 == 0) {
       dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(0),(uint)(0));
       dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(1),(uint)(0));
-      uVar1 = (*(code *)0x104bb202/*ROM*/)(param_3);
-      uVar2 = (*(code *)0x104bb20c/*ROM*/)(param_3);
-      uVar3 = (*(code *)0x104bb212/*ROM*/)(param_3);
-      uVar4 = (*(code *)0x104bb218/*ROM*/)(param_3);
-      uVar5 = (*(code *)0x104bb21e/*ROM*/)(param_3);
+      uVar1 = FUN_104bb202((uint16_t *)(param_3));
+      uVar2 = FUN_104bb20c((int)(param_3));
+      uVar3 = FUN_104bb212((int)(param_3));
+      uVar4 = FUN_104bb218((int)(param_3));
+      uVar5 = FUN_104bb21e((int)(param_3));
       uVar2 = uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5;
-      uVar3 = (*(code *)0x104bb224/*ROM*/)(param_3);
+      uVar3 = FUN_104bb224((int)(param_3));
     }
     else {
-      uVar1 = (*(code *)0x104bb202/*ROM*/)(param_3);
-      uVar2 = (*(code *)0x104bb20c/*ROM*/)(param_3);
-      uVar3 = (*(code *)0x104bb212/*ROM*/)(param_3);
-      uVar4 = (*(code *)0x104bb218/*ROM*/)(param_3);
-      uVar5 = (*(code *)0x104bb21e/*ROM*/)(param_3);
-      uVar6 = (*(code *)0x104bb224/*ROM*/)(param_3);
+      uVar1 = FUN_104bb202((uint16_t *)(param_3));
+      uVar2 = FUN_104bb20c((int)(param_3));
+      uVar3 = FUN_104bb212((int)(param_3));
+      uVar4 = FUN_104bb218((int)(param_3));
+      uVar5 = FUN_104bb21e((int)(param_3));
+      uVar6 = FUN_104bb224((int)(param_3));
       dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(0),(uint)(uVar1));
       dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(1), (uint)(uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5 | (uVar6 & 3) << 6));
-      uVar1 = (*(code *)0x104bb202/*ROM*/)(param_4);
-      uVar2 = (*(code *)0x104bb20c/*ROM*/)(param_4);
-      uVar3 = (*(code *)0x104bb212/*ROM*/)(param_4);
-      uVar4 = (*(code *)0x104bb218/*ROM*/)(param_4);
-      uVar5 = (*(code *)0x104bb21e/*ROM*/)(param_4);
+      uVar1 = FUN_104bb202((uint16_t *)(param_4));
+      uVar2 = FUN_104bb20c((int)(param_4));
+      uVar3 = FUN_104bb212((int)(param_4));
+      uVar4 = FUN_104bb218((int)(param_4));
+      uVar5 = FUN_104bb21e((int)(param_4));
       uVar2 = uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5;
-      uVar3 = (*(code *)0x104bb224/*ROM*/)(param_4);
+      uVar3 = FUN_104bb224((int)(param_4));
     }
     dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(2),(uint)(uVar1));
     dispatch_virtual_property_set((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(3),(uint)(uVar2 | (uVar3 & 3) << 6));

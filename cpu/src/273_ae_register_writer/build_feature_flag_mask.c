@@ -44,7 +44,7 @@ uint build_feature_flag_mask(int param_1,int param_2)
   uVar4 = 0;
   eventflag_wai_flg(puVar3,0x40,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar3,0x40);
-  iVar1 = (*(code *)0x10507948/*ROM*/)(*(uint32_t *)(param_1 + 0x44),param_2);
+  iVar1 = FUN_10507948((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_2));
   if ((iVar1 != 0) && (iVar2 = check_struct_has_nonzero_bytes(iVar1), iVar2 != 0)) {
     if (*(char *)(iVar1 + 1) == '\0') {
       uVar4 = 0x1000000;

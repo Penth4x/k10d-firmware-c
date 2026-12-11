@@ -138,10 +138,10 @@ uint32_t process_mode_transition_sequence(void *param_1)
       send_message_with_optional_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
     }
     else {
-      iVar3 = (*(code *)0x10433d00/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30));
+      iVar3 = FUN_10433d00((int)(*(uint32_t *)((int)param_1 + 0x30)));
       if ((iVar3 == 0) ||
          (iVar3 = call_helper_if_gate_passes(*(uint32_t *)((int)param_1 + 0x38),pcVar7), iVar3 == 0)) {
-        iVar3 = (*(code *)0x10433cfa/*ROM*/)();
+        iVar3 = FUN_10433cfa((int)(*(uint32_t *)((int)param_1 + 0x30)));   /* stock 0x104323c8: r4 = *(param_1+0x30) */
         if ((iVar3 != 0) ||
            ((iVar3 = (((vtbl_entry*)(pcVar7->field_0x0))[2].fn)
                                ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,
@@ -149,7 +149,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
             (iVar3 = (*(code *)&read_byte_at_offset_0x14)(*(uint32_t *)((int)param_1 + 0x30)), iVar3 != 0)))) {
           _cfg_84.auStack_10[0] = 0;
           write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
-          iVar3 = (*(code *)0x10433cfa/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30));
+          iVar3 = FUN_10433cfa((int)(*(uint32_t *)((int)param_1 + 0x30)));
           if ((iVar3 == 0) ||
              (iVar3 = get_value_if_flag_set_1042fdbe(*(uint32_t *)((int)param_1 + 0x38)), iVar3 == 0)) {
             iVar3 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&_cfg_84.auStack_10[0]);
@@ -199,7 +199,7 @@ code_r0x104324fa:
       iVar2 != 0)))) {
     release_five_mode_objects(*(uint32_t *)((int)param_1 + 0x38));
   }
-  iVar2 = (*(code *)0x104aa1b0/*ROM*/)(*(uint32_t *)((int)param_1 + 0x34));
+  iVar2 = FUN_104aa1b0((int)(*(uint32_t *)((int)param_1 + 0x34)));
   if ((iVar2 == 0) || (iVar2 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0), iVar2 != 2)) {
     reset_settings_subblocks(*(uint32_t *)((int)param_1 + 0x30));
     write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);

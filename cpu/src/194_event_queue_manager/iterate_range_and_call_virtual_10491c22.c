@@ -12,7 +12,7 @@ void iterate_range_and_call_virtual_10491c22(int param_1,uint32_t param_2)
   int *piVar1;
   int iVar2;
   
-  (*(code *)0x10491dd6/*ROM*/)();
+  ((void (*)())FUN_10491dd6)();
   piVar1 = *(int **)(param_1 + 0xc);
   if (piVar1 != *(int **)(param_1 + 0x10)) {
     do {

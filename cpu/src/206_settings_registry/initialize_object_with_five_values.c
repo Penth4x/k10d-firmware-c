@@ -24,12 +24,12 @@ bool initialize_object_with_five_values(int param_1)
   *(int **)(param_1 + 4) = piVar1;
   iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
   if (iVar2 != 0) {
-    (*(code *)0x104a2dd6/*ROM*/)(*(uint32_t *)(param_1 + 4),0,*(uint32_t *)(param_1 + 8));
-    (*(code *)0x104a2dd6/*ROM*/)(*(uint32_t *)(param_1 + 4),1,*(uint32_t *)(param_1 + 0xc));
-    (*(code *)0x104a2dd6/*ROM*/)(*(uint32_t *)(param_1 + 4),2,*(uint32_t *)(param_1 + 0x10));
-    (*(code *)0x104a2dd6/*ROM*/)(*(uint32_t *)(param_1 + 4),3,*(uint32_t *)(param_1 + 0x14));
-    (*(code *)0x104a2dd6/*ROM*/)(*(uint32_t *)(param_1 + 4),4,*(uint32_t *)(param_1 + 0x18));
-    (*(code *)0x104a2dd6/*ROM*/)(*(uint32_t *)(param_1 + 4),5,*(uint32_t *)(param_1 + 0x18));
+    FUN_104a2dd6((int)(*(uint32_t *)(param_1 + 4)), (int)(0), (uint32_t)(*(uint32_t *)(param_1 + 8)));
+    FUN_104a2dd6((int)(*(uint32_t *)(param_1 + 4)), (int)(1), (uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+    FUN_104a2dd6((int)(*(uint32_t *)(param_1 + 4)), (int)(2), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
+    FUN_104a2dd6((int)(*(uint32_t *)(param_1 + 4)), (int)(3), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
+    FUN_104a2dd6((int)(*(uint32_t *)(param_1 + 4)), (int)(4), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
+    FUN_104a2dd6((int)(*(uint32_t *)(param_1 + 4)), (int)(5), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
   }
   return iVar2 != 0;
 }

@@ -57,7 +57,7 @@ void invoke_virtual_slot_3_on_object_array(int *param_1, uint32_t param_x1)
   (((vtbl_entry*)(iVar1))[2].fn)(param_1[0x10] + (int)((vtbl_entry*)(iVar1))[2].adj);
   iVar1 = *(int *)param_1[0x11];
   (((vtbl_entry*)(iVar1))[2].fn)(param_1[0x11] + (int)((vtbl_entry*)(iVar1))[2].adj);
-  (*(code *)0x104b423a/*ROM*/)(param_1[8]);
+  return_1_stub_104b423a((uint32_t)(param_1[8]));
   iVar1 = *(int *)param_1[0x12];
   (((vtbl_entry*)(iVar1))[3].fn)(param_1[0x12] + (int)((vtbl_entry*)(iVar1))[3].adj,0);
   return;

@@ -1,0 +1,17 @@
+/* @k10d FUN_10491ec8 @ 0x10491ec8
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
+ * unit: 194_event_queue_manager (address-natural: after destroy_virtual_object 0x10491e8e)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+void FUN_10491ec8(uint32_t *param_1,uint32_t param_2)
+
+{
+  param_1[2] = 1;
+  *param_1 = param_2;
+  return;
+}

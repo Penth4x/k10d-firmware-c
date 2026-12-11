@@ -9,8 +9,8 @@
 void update_object_state_and_call_vtable(int param_1,uint32_t param_2)
 
 {
-  (*(code *)0x104b2ba8/*ROM*/)(*(uint32_t *)(param_1 + 0x40),param_2);
-  (*(code *)0x104b2fa6/*ROM*/)(*(uint32_t *)(param_1 + 0x44),param_2);
+  FUN_104b2ba8((int)(*(uint32_t *)(param_1 + 0x40)), (int)(param_2));
+  FUN_104b2fa6((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_2));
   *(uint32_t *)(*(int *)(param_1 + 0x30) + 4) = param_2;
   return;
 }

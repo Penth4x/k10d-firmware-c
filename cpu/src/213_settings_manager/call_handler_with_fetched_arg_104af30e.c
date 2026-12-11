@@ -20,6 +20,6 @@ void call_handler_with_fetched_arg_104af30e(uint32_t param_1,uint32_t param_2)
   uint32_t uVar1;
   
   uVar1 = get_or_init_sram_buffer_104ae40c();
-  (*(code *)0x104ae880/*ROM*/)(uVar1,param_2);
+  FUN_104ae880((int)(uVar1), (uint32_t)(param_2));
   return;
 }

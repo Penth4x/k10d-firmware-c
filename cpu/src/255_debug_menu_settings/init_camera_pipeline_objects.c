@@ -108,7 +108,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0x14));
   if (puVar2 != 0) {
     *(uint8_t *)((int)puVar15 + 3) = 1;
-    uStack_10 = (*(code *)0x104e1294/*ROM*/)(puVar2,iVar5,iVar5 + 0x10000,0x10000, 1);   /* stack arg: stock stores it at @(r15+3, byte) */
+    uStack_10 = FUN_104e1294((uint32_t *)(puVar2), (uint)(iVar5), (uint)(iVar5 + 0x10000), (uint32_t)(0x10000), (uint8_t)(1));   /* stack arg: stock stores it at @(r15+3, byte) */
   }
   puVar2 = (void *)heap_alloc((void *)0x18);
   if (puVar2 == 0) {
@@ -124,7 +124,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0x18));
   if (puVar2 != 0) {
     *(uint8_t *)((int)puVar15 + 3) = 1;
-    uStack_10 = (*(code *)0x104e1294/*ROM*/)(puVar2,iVar5,iVar5 + 0x10000,0x10000, 1);   /* stack arg: stock stores it at @(r15+3, byte) */
+    uStack_10 = FUN_104e1294((uint32_t *)(puVar2), (uint)(iVar5), (uint)(iVar5 + 0x10000), (uint32_t)(0x10000), (uint8_t)(1));   /* stack arg: stock stores it at @(r15+3, byte) */
   }
   puVar2 = (void *)heap_alloc((void *)0x28);
   if (puVar2 == 0) {
@@ -143,7 +143,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   }
   param_1->field_0x34 = (uintptr_t)((void *)pcVar7);
   if (pcVar7 != (cls_105bd140 *)0x0) {
-    (*(code *)0x104e0d3a/*ROM*/)(pcVar7,param_1->field_0x18,uStack_c);
+    FUN_104e0d3a((uint32_t *)(pcVar7), (uint32_t)(param_1->field_0x18), (uint32_t)(uStack_c));
   }
   puVar2 = (void *)((uintptr_t)(param_1->field_0x8));
   if (puVar2 != 0) {
@@ -154,10 +154,10 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     *puVar15 = param_1->field_0x10;
     puVar15[1] = (uintptr_t)(puVar1);
     puVar15[2] = (uintptr_t)(puVar13);
-    (*(code *)0x104e07ca/*ROM*/)(puVar2,uStack_c,puVar10,puVar11,*puVar15,puVar15[1],puVar15[2]);
+    FUN_104e07ca((int)(puVar2), (uint32_t)(uStack_c), (uint32_t)(puVar10), (uint32_t)(puVar11), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]), (uint32_t)(puVar15[2]));
   }
   if (param_1->field_0xc != 0) {
-    (*(code *)0x104e0620/*ROM*/)(param_1->field_0xc,param_1->field_0x10);
+    FUN_104e0620((int)(param_1->field_0xc), (uint32_t)(param_1->field_0x10));
   }
   pcVar8 = (cls_105bc4d8 *)heap_alloc((void *)0x80);
   if (pcVar8 == (cls_105bc4d8 *)0x0) {
@@ -174,10 +174,10 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     puVar11 = (void *)((uintptr_t)(param_1->field_0x34));
     *puVar15 = uStack_c;
     puVar15[1] = (uintptr_t)(puVar11);
-    uStack_10 = (*(code *)0x104dfad6/*ROM*/)(pcVar8,puVar2,puVar1,puVar10,*puVar15,puVar15[1]);
+    uStack_10 = FUN_104dfad6((int)(pcVar8), (uint32_t)(puVar2), (uint32_t)(puVar1), (uint32_t)(puVar10), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]));
   }
   if (param_1->field_0x4 != 0) {
-    uStack_10 = (*(code *)0x104e32d6/*ROM*/)(param_1->field_0x4,param_1->field_0x38);
+    uStack_10 = FUN_104e32d6((int)(param_1->field_0x4), (int)(param_1->field_0x38));
   }
   pcVar9 = (cls_105bc1c4 *)heap_alloc((void *)0x54);
   if (pcVar9 == (cls_105bc1c4 *)0x0) {
@@ -194,10 +194,10 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     puVar11 = (void *)((uintptr_t)(param_1->field_0x34));
     *puVar15 = uStack_c;
     puVar15[1] = (uintptr_t)(puVar11);
-    uStack_10 = (*(code *)0x104dfad6/*ROM*/)(pcVar9,puVar2,puVar1,puVar10,*puVar15,puVar15[1]);
+    uStack_10 = FUN_104dfad6((int)(pcVar9), (uint32_t)(puVar2), (uint32_t)(puVar1), (uint32_t)(puVar10), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]));
   }
   if (param_1->field_0x4 != 0) {
-    uStack_10 = (*(code *)0x104e32e6/*ROM*/)(param_1->field_0x4,param_1->field_0x3c);
+    uStack_10 = FUN_104e32e6((int)(param_1->field_0x4), (int)(param_1->field_0x3c));
   }
   puVar11 = (void *)((uintptr_t)(param_1->field_0x4));
   puVar13 = (void *)((uintptr_t)(param_1->field_0x14));

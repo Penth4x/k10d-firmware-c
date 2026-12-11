@@ -22,7 +22,7 @@ int call_virtual_slot_if_flag_set_104939d8(cls_105b4dac *param_1)
   int iVar2;
   int *piVar3;
   
-  iVar2 = (*(code *)0x10493dac/*ROM*/)();
+  iVar2 = ((uint32_t (*)())FUN_10493dac)();
   if (iVar2 == 0) {
     piVar3 = (int *)find_matching_list_entry((uint32_t)(param_1));
     iVar1 = *piVar3;

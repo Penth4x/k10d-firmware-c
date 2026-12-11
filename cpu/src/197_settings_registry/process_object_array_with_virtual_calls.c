@@ -79,7 +79,7 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
       iVar4 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
       uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0));
-      (*(code *)0x1045bc90/*ROM*/)(pair_18,&param_1->field_0x10,uVar2);
+      FUN_1045bc90((int)(pair_18), (int *)(&param_1->field_0x10), (int *)(uVar2));
       *(uint32_t *)auStack_28 = pair_18[0];
       *(uint32_t *)((uint8_t *)auStack_28 + 4) = pair_18[1];
       *(uint32_t *)auStack_30 = *(uint32_t *)auStack_28;

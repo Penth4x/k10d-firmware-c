@@ -91,12 +91,12 @@ LAB_103ad44c:
   abStack_27[0x16] = 0;
   bVar7 = read_byte_at_offset_5(auStack_10);
   pvVar2 = (void *)(uint)bVar7;
-  iVar5 = (*(code *)0x1045c808/*ROM*/)(auStack_10);
+  iVar5 = FUN_1045c808((int)(auStack_10));
   if (iVar5 == 0) {
     uVar6 = 0xc;
   }
   else {
-    uVar6 = (*(code *)0x1045c808/*ROM*/)(auStack_10);
+    uVar6 = FUN_1045c808((int)(auStack_10));
   }
   bVar7 = read_byte_at_offset_six(auStack_10);
   iVar5 = get_setting_0xa4(*(int *)((int)param_1 + 0x28));

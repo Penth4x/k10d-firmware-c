@@ -15,7 +15,7 @@ uint8_t query_object_property_25(int param_1)
   
   cls_105a705c_new(acStack_18);
   copy_nine_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
-  uVar1 = (*(code *)0x10460cb6/*ROM*/)(acStack_18,0x19);
+  uVar1 = FUN_10460cb6((int)(acStack_18), (int)(0x19));
   cls_105a705c_delete(acStack_18,2);
   return uVar1;
 }

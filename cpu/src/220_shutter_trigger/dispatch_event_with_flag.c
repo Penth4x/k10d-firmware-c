@@ -19,7 +19,7 @@ void dispatch_event_with_flag(int *param_1,void *param_2,void *param_3,void *par
   if (*param_1 == 0) {
     console_printf((void *)0x105b8b84/*ROM*/,param_2,param_3,param_4);
   }
-  (*(code *)0x1048ef1a/*ROM*/)(*param_1,param_2);
+  FUN_1048ef1a((int)(*param_1), (uint16_t)(param_2));
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;
 }

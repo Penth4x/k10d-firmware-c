@@ -15,7 +15,7 @@ void init_object_with_heap_blocks_104b4b44(int param_1, uint32_t param_x1)
   
   clear_byte_at_offset_0x40(*(uint32_t *)(param_1 + 0x58));
   read_and_store_buffer_data(param_1);
-  uVar1 = (*(code *)0x104b687e/*ROM*/)(*(uint32_t *)(param_1 + 0x5c));
+  uVar1 = FUN_104b687e((int)(*(uint32_t *)(param_1 + 0x5c)));
   forward_call_with_offset_0x48(param_1,uVar1);
   pvVar2 = (void *)get_system_heap();
   uVar1 = mempool_get_block(pvVar2,(void *)0x96000,0);

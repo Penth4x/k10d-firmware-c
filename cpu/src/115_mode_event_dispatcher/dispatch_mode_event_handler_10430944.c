@@ -52,8 +52,8 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
   if (param_2 == 0x2000000) {
     bVar12 = false;
     if (param_3 == 1) {
-      iVar2 = (*(code *)0x1042fe12/*ROM*/)(*(uint32_t *)((int)param_1 + 0x38));
-      iVar3 = (*(code *)0x1042fe0a/*ROM*/)(*(uint32_t *)((int)param_1 + 0x38));
+      iVar2 = FUN_1042fe12((int)(*(uint32_t *)((int)param_1 + 0x38)));
+      iVar3 = FUN_1042fe0a((int)(*(uint32_t *)((int)param_1 + 0x38)));
       iVar4 = read_field_at_offset_0x44(*(uint32_t *)((int)param_1 + 0x38));
       iVar5 = read_field_at_offset_0x90(*(uint32_t *)((int)param_1 + 0x38));
       if ((iVar3 == 0) || (iVar3 == 4)) {
@@ -70,7 +70,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
         iVar11 = 1;
       }
       if (iVar11 == 0) {
-        (*(code *)0x1043462c/*ROM*/)(*(uint32_t *)((int)param_1 + 0x30));
+        FUN_1043462c((int)(*(uint32_t *)((int)param_1 + 0x30)));
       }
       if ((iVar3 != 2) || (bVar9 = true, iVar11 != 0)) {
         bVar9 = false;
@@ -98,7 +98,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
         dispatch_event_with_timeout_10435380(*(uint32_t *)((int)param_1 + 0x30),0,0);
       }
       uVar10 = *(uint32_t *)((int)param_1 + 0x38);
-      uVar7 = (*(code *)0x1042fe0a/*ROM*/)(uVar10);
+      uVar7 = FUN_1042fe0a((int)(uVar10));
       uVar6 = get_field_at_offset_eight(uVar10,uVar7);
       if (((uVar6 & 1) != 0) && (iVar3 = dispatch_power_off_steps(param_1,uVar6), iVar3 != 0)) {
         cls_105a8a1c_new((void*)(auStack_f0));
@@ -129,7 +129,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
         invoke_virtual_on_nine_objects(*(uint32_t *)((int)param_1 + 0x38),0x50001,
                      *(uint32_t *)((int)param_1 + 0xa0));
       }
-      iVar2 = (*(code *)0x10432dce/*ROM*/)(param_1);
+      iVar2 = FUN_10432dce((int)(param_1));
       if (iVar2 != 0) {
         poll_event_until_clear(param_1,0);
         iVar2 = (*(code *)0x10432df0/*ROM*/)(param_1);
@@ -175,7 +175,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       update_status_flags_from_params(*(int *)((int)param_1 + 0x30),auStack_b0,1);
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
-      (*(code *)0x104aa01e/*ROM*/)(uVar10,uVar7);
+      FUN_104aa01e((int)(uVar10), (uint32_t)(uVar7));
       set_flg_obj((uint32_t *)((int)param_1 + 0x7c), 0x8);
       cls_1059f170_destructor(auStack_9c,2);
       cls_1059f170_destructor(auStack_b0,2);
@@ -191,7 +191,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       update_status_flags_from_params(*(int *)((int)param_1 + 0x30),auStack_7c,1);
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
-      (*(code *)0x104aa01e/*ROM*/)(uVar10,uVar7);
+      FUN_104aa01e((int)(uVar10), (uint32_t)(uVar7));
       iVar2 = read_first_word_10433098(auStack_7c);
       if (((iVar2 == 2) &&
           (piVar8 = (int *)app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2),

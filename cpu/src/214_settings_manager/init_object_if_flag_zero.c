@@ -13,7 +13,7 @@ bool init_object_if_flag_zero(int param_1,uint32_t param_2,uint32_t param_3)
   
   bVar1 = *(int *)(param_1 + 0x18) == 0;
   if (bVar1) {
-    (*(code *)0x104ad2ea/*ROM*/)(*(uint32_t *)(param_1 + 0xc),param_2,param_3,0);
+    FUN_104ad2ea((uint32_t *)(*(uint32_t *)(param_1 + 0xc)), (uint32_t)(param_2), (uint32_t)(param_3), (uint8_t)(0));
     *(uint32_t *)(param_1 + 0x18) = 2;
   }
   return bVar1;

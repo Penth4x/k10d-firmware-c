@@ -46,6 +46,6 @@ void dispatch_virtual_method_with_params(int param_1)
   destroy_text_widget(aiStack_2c + 1,2);
   uVar2 = read_first_word_1045bd4c((uint32_t *)(param_1 + 0xa4));
   uVar3 = get_second_word_of_struct((uint32_t *)(param_1 + 0xa4));
-  (*(code *)0x1048cc66/*ROM*/)(iVar1,aiStack_2c[0],uVar2 & 0xffff,uVar3 & 0xffff, 1, 0);   /* stack args: stock stores them at @(r15+3/+7) */
+  FUN_1048cc66((uint16_t *)(iVar1), (int)(aiStack_2c[0]), (uint16_t)(uVar2 & 0xffff), (uint16_t)(uVar3 & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
   return;
 }

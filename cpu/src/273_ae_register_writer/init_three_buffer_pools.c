@@ -43,7 +43,7 @@ uint32_t init_three_buffer_pools(int param_1,uint8_t *param_2,void *param_3)
     iVar4 = count_active_entries_in_seven_slots_105136e0(*(uint32_t *)(param_1 + 0x58));
   }
   piVar5 = (int *)heap_alloc_2(0xa4);
-  (*(code *)0x10513608/*ROM*/)(*(uint32_t *)(param_1 + 0x58),piVar5);
+  FUN_10513608((int)(*(uint32_t *)(param_1 + 0x58)), (int)(piVar5));
   iStack_24 = 7;
   iVar4 = 0;
   do {
@@ -166,15 +166,15 @@ uint32_t init_three_buffer_pools(int param_1,uint8_t *param_2,void *param_3)
   uStack_14 = 1;
   bVar2 = true;
   bVar3 = true;
-  iVar9 = (*(code *)0x10516a20/*ROM*/)(iVar10);
+  iVar9 = FUN_10516a20((int)(iVar10));
   if ((iVar9 != 0) && (iVar9 = fill_array_with_source_value(iVar10), iVar9 == 0)) {
     bVar1 = false;
   }
-  iVar9 = (*(code *)0x10516a20/*ROM*/)(iVar4);
+  iVar9 = FUN_10516a20((int)(iVar4));
   if ((iVar9 != 0) && (iVar9 = fill_array_with_source_value(iVar4), iVar9 == 0)) {
     bVar2 = false;
   }
-  iVar9 = (*(code *)0x10516a20/*ROM*/)(iVar8);
+  iVar9 = FUN_10516a20((int)(iVar8));
   if ((iVar9 != 0) && (iVar9 = fill_array_with_source_value(iVar8), iVar9 == 0)) {
     bVar3 = false;
   }

@@ -17,7 +17,7 @@
 void dispatch_two_mode_events(int param_1,uint32_t param_2)
 
 {
-  (*(code *)0x10428458/*ROM*/)(param_1 + 0x14);
-  (*(code *)0x10428458/*ROM*/)(*(uint32_t *)(param_1 + 0xc),param_2);
+  ((void (*)())FUN_10428458)((int)(param_1 + 0x14));
+  FUN_10428458((int)(*(uint32_t *)(param_1 + 0xc)), (uint16_t)(param_2));
   return;
 }

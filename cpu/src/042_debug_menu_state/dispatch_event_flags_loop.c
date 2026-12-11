@@ -93,7 +93,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
       invoke_virtual_slot_two_1039f3a8((uint32_t)(param_1));
       if (param_1->field_0x44 != 0) {
         param_1->field_0x40 = 1;
-        uVar5 = (*(code *)0x1039efe6/*ROM*/)(param_1,param_1->field_0x44);
+        uVar5 = FUN_1039efe6((int)(param_1), (int)(param_1->field_0x44));
         param_1->field_0x3c = uVar5;
         param_1->field_0x44 = 0;
       }

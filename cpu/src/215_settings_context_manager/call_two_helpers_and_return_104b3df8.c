@@ -19,6 +19,6 @@ uint32_t call_two_helpers_and_return_104b3df8(void)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x104b1ec2/*ROM*/)(get_or_init_ram_buffer_104b172a());
+  uVar1 = FUN_104b1ec2((int)(get_or_init_ram_buffer_104b172a()));
   return uVar1;
 }

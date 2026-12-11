@@ -45,16 +45,16 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
         *(char *)((int)state_obj + 0x6a) = (char)packed_field;
         *(short *)((int)state_obj + 0x68) = (short)new_val;
         alloc_and_zero_small_struct_104bb18e(cfg_buf);
-        (*(code *)0x104bb1da/*ROM*/)(cfg_buf, *(uint16_t *)((int)state_obj + 0x68));
+        FUN_104bb1da((uint16_t *)(cfg_buf), (uint16_t)(*(uint16_t *)((int)state_obj + 0x68)));
         sub_flag = 2;
         if ((new_val & 0x80000000) == 0) {
           sub_flag = 1;
         }
-        (*(code *)0x104bb1e4/*ROM*/)(cfg_buf, sub_flag);
-        (*(code *)0x104bb1ea/*ROM*/)(cfg_buf, 0);
-        (*(code *)0x104bb1f0/*ROM*/)(cfg_buf, 1);
-        (*(code *)0x104bb1f6/*ROM*/)(cfg_buf, 1);
-        (*(code *)0x104bb1fc/*ROM*/)(cfg_buf, 2);
+        FUN_104bb1e4((int)(cfg_buf), (uint8_t)(sub_flag));
+        FUN_104bb1ea((int)(cfg_buf), (uint8_t)(0));
+        FUN_104bb1f0((int)(cfg_buf), (uint8_t)(1));
+        FUN_104bb1f6((int)(cfg_buf), (uint8_t)(1));
+        FUN_104bb1fc((int)(cfg_buf), (uint8_t)(2));
         singleton = get_or_create_singleton_object_104bb22a();
         configure_sensor_readout_params_104b814e(*(int *)(singleton + 4),
                                                  (uint)*(byte *)((int)state_obj + 0x6a),

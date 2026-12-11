@@ -14,7 +14,7 @@ void copy_four_words_to_param1(int param_1,uint32_t param_2)
   uint8_t auStack_18 [16];
   int iVar2;
   
-  (*(code *)0x1045bc90/*ROM*/)(auStack_18,param_1,param_2);
+  FUN_1045bc90((int)(auStack_18), (int *)(param_1), (int *)(param_2));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

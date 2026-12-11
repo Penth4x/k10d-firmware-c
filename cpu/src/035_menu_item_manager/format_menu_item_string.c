@@ -47,12 +47,12 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
   byte_val = read_byte_at_offset_three(config_block);
   byte_at_3 = (uint16_t *)(uint)byte_val;
   byte_val = read_byte_at_offset_5(config_block);
-  reg_1045c808 = (*(code *)0x1045c808/*ROM*/)(config_block);
+  reg_1045c808 = FUN_1045c808((int)(config_block));
   if (reg_1045c808 == 0) {
     reg_1045c808_masked = 0xc;
   }
   else {
-    reg_1045c808_masked = (*(code *)0x1045c808/*ROM*/)(config_block);
+    reg_1045c808_masked = FUN_1045c808((int)(config_block));
   }
   fmt_arg2_suffix = (uint16_t *)(reg_1045c808_masked & 0xff);
   byte_at_6 = read_byte_at_offset_six(config_block);

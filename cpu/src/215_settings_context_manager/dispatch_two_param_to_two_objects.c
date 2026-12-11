@@ -22,6 +22,6 @@ void dispatch_two_param_to_two_objects(uint32_t param_1,uint32_t param_2)
   uVar1 = get_or_init_sram_block_104b3d52();
   forward_param_to_helper_104b3e2c(uVar1,param_2);
   uVar1 = get_sram_buffer_pointer();
-  (*(code *)0x104b041e/*ROM*/)(uVar1,param_2);
+  FUN_104b041e((int *)(uVar1), (uint32_t)(param_2));
   return;
 }

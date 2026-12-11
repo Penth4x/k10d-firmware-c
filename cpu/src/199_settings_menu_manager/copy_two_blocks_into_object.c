@@ -45,7 +45,7 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
   free_heap_block_if_flagged_1045bc54(auStack_30,2);
   free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28,2);
   copy_eight_bytes_1045bf68(piStack_34,param_2);
-  (*(code *)0x1045bc90/*ROM*/)(_cfg_2c.auStack_28,&param_1->field_0xa4,_cfg_24.auStack_20);
+  FUN_1045bc90((int)(_cfg_2c.auStack_28), (int *)(&param_1->field_0xa4), (int *)(_cfg_24.auStack_20));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

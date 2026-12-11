@@ -32,11 +32,11 @@ void init_object_with_two_ids_104b02ba(int *param_1,uint32_t param_2)
   iVar3 = cls_105b7994_new((uint32_t *)0x0,2);
   *param_1 = iVar3;
   (((vtbl_entry*)(*(int *)(iVar3 + 0x10)))[3].fn)(iVar3 + ((vtbl_entry*)(*(int *)(iVar3 + 0x10)))[3].adj,0);
-  (*(code *)0x104afcb2/*ROM*/)(*param_1,1,*puVar1,0);
+  FUN_104afcb2((int)(*param_1), (uint32_t)(1), (uint32_t)(*puVar1), (uint32_t)(0));
   iVar3 = *param_1;
-  uVar4 = (*(code *)0x104eac02/*ROM*/)(piVar2);
-  uVar5 = (*(code *)0x104eabfc/*ROM*/)(piVar2);
-  (*(code *)0x104afcb2/*ROM*/)(iVar3,2,uVar4,uVar5);
+  uVar4 = FUN_104eac02((int)(piVar2));
+  uVar5 = FUN_104eabfc((int)(piVar2));
+  FUN_104afcb2((int)(iVar3), (uint32_t)(2), (uint32_t)(uVar4), (uint32_t)(uVar5));
   get_or_init_sram_block_104b3d52();
   uVar4 = call_two_helpers_and_return_104b3df8();
   store_value_in_struct_field(puVar1,uVar4);
@@ -46,7 +46,7 @@ void init_object_with_two_ids_104b02ba(int *param_1,uint32_t param_2)
   else {
     iVar3 = *param_1 + 0x1c;
   }
-  (*(code *)0x104eab7a/*ROM*/)(piVar2,iVar3);
+  FUN_104eab7a((int)(piVar2), (uint32_t)(iVar3));
   call_helper_on_field_at_offset_0x40(piVar2,param_2);
   return;
 }

@@ -11,7 +11,7 @@ void invoke_virtual_slot_if_flag_set_10494962(cls_105b4ad4 *param_1)
 {
   int iVar1;
   
-  iVar1 = (*(code *)0x10493dac/*ROM*/)();
+  iVar1 = ((uint32_t (*)())FUN_10493dac)();
   if ((iVar1 == 0) && (iVar1 = param_1->field_0x48, iVar1 != 0)) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].adj + iVar1);
   }

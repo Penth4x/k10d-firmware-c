@@ -37,8 +37,7 @@ void compute_and_write_scaled_offset(ushort *param_1)
   uVar1 = param_1[0x13];
   uStack_15 = *(uint8_t *)(param_1 + 0xc);
   uStack_11 = *(uint8_t *)((int)param_1 + 0x19);
-  (*(code *)0x1048cc66/*ROM*/)(*(uint32_t *)(param_1 + 0x14),param_1 + 2,*param_1,param_1[1],
-                               *(uint8_t *)((int)param_1 + 0x18), *(uint8_t *)((int)param_1 + 0x19));   /* stack args: stock stb @(r15+3/+7) */
+  FUN_1048cc66((uint16_t *)(*(uint32_t *)(param_1 + 0x14)), (int)(param_1 + 2), (uint16_t)(*param_1), (uint16_t)(param_1[1]), (uint8_t)(*(uint8_t *)((int)param_1 + 0x18)), (uint8_t)(*(uint8_t *)((int)param_1 + 0x19)));   /* stack args: stock stb @(r15+3/+7) */
   iVar6 = *(int *)(*(int *)(param_1 + 0x14) + 0x20);
   (((vtbl_entry*)(iVar6))[2].fn)(*(int *)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj);
   uVar3 = (uint)param_1[0x12];
@@ -59,7 +58,7 @@ void compute_and_write_scaled_offset(ushort *param_1)
     sVar5 = param_1[1] + 0x14;
   }
   uVar2 = *(uint8_t *)((int)param_1 + 0x19);
-  (*(code *)0x1048cc66/*ROM*/)(uVar4,param_1 + 2,uVar3,sVar5, *(uint8_t *)(param_1 + 0xc), uVar2);   /* stack args: stock stores them at @(r15+3/+7) */
+  FUN_1048cc66((uint16_t *)(uVar4), (int)(param_1 + 2), (uint16_t)(uVar3), (uint16_t)(sVar5), (uint8_t)(*(uint8_t *)(param_1 + 0xc)), (uint8_t)(uVar2));   /* stack args: stock stores them at @(r15+3/+7) */
 LAB_1048ed26:
   call_helper_if_field_nonzero_1048d4b2(*(uint32_t *)(param_1 + 0x16),1);
   return;
