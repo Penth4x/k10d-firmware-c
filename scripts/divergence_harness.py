@@ -3999,8 +3999,9 @@ TOOLS_SPEC = [
      'its alpha, background layer) before the screen was shown, in stock and candidate, with the function and call '
      'index that wrote each. The case text gives the screen and a differing pixel.',
      {'screen': 'integer', 'x': 'integer', 'y': 'integer'}, ['screen', 'x', 'y']),
-    ('restore_rejected', 'Re-apply the edit an earlier attempt submitted (rejected by the judge) -- when the prior-attempts '
-     'text shows it was more faithful to stock than the original, start from it and fix what it broke.',
+    ('restore_rejected', 'Re-apply the edit an earlier attempt submitted (rejected by the judge). Only after YOU have checked, '
+     'against the stock disassembly or trace, that it is more faithful to stock than the original -- an earlier '
+     'attempt\'s notes saying so is not that check. Then start from it and fix what it broke.',
      {'attempt': 'string'}, ['attempt']),
     ('clobber_check', 'Callee-saved registers (r8-r11) across one call and everything nested in it: lists each call that '
      'returns with r8-r11 changed, deepest first -- the deepest is the function that clobbers them (no save, or a '
@@ -4537,8 +4538,12 @@ def agent(state, turns):
              % (case['step'], case['step_text'], state['att']))
         state['msgs'] = [{'role': 'system', 'content': guidance()},
                          {'role': 'user', 'content': case_text(case, s) +
-                          ('\n\nEARLIER ATTEMPTS on this case (their notes are established findings: build on '
-                           'them, do not redo them):\n' + state['prior'] if state['prior'] else '') +
+                          ('\n\nEARLIER ATTEMPTS on this case. They all FAILED, so their notes are HYPOTHESES, not '
+                           'findings: a claim about what stock does is only true once you have checked it against '
+                           'the stock trace or disassembly, and a patch the judge rejected is not a fix (whatever its '
+                           'notes call it). Use them to skip dead ends they ruled out with evidence; do not inherit '
+                           'their theory -- the WHAT DIFFERS list above is current, they may predate it. '
+                           'A VERIFIED CORRECTION block, if present, is checked and overrides them:\n' + state['prior'] if state['prior'] else '') +
                           '\n\nYou have %d turns. Follow HOW TO WORK: short turns, FINDING/NEXT, smallest edit + try_fix early.' % turns}]
         state['turn'] = 0
     else:
@@ -5183,7 +5188,7 @@ def main():
                                 state['att'], '\n'.join('    ' + l for l in diff.splitlines()[:80])))
                 revert(state['touched'])
                 state['prior'] += '\n- attempt %d: ran out of turns without a fix.%s%s' % (
-                    state['att'], (' Its notes (start from these; do not redo them):' + notes_text(state)) if state.get('notes') else ' It left no notes.',
+                    state['att'], (' Its notes (UNVERIFIED -- the attempt failed):' + notes_text(state)) if state.get('notes') else ' It left no notes.',
                     kept)
                 restore_case(state)
                 state.update(att=state['att'] + 1, msgs=None, turn=0, touched=[], changed_protos=[], submitted=None,
