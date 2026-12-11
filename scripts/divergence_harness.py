@@ -3867,7 +3867,8 @@ class Session:
 
     def t_diff_summary(self, limit=24):
         """EVERY kind of difference between the builds over this case, one line each, in time order (stock main
-        icount): commands on the companion link only one build sends, companion report counts, functions stock
+        icount): the same call with a different small first argument (VALUE: a delay, an id, a mode -- strong
+        evidence), commands on the companion link only one build sends, companion report counts, functions stock
         runs in a task that the candidate never runs anywhere, tasks whose call sequence diverges or stops,
         the first differing screen. The earliest is the most likely cause; later ones are usually consequences."""
         import linkdiff, collections
@@ -3915,6 +3916,21 @@ class Session:
                           % (len(lst) - 1)) if len(lst) > 1 else '', ctx, max(0, i - 10), n)))
         # 3. task call sequences that diverge or stop short
         for l in summary_lines(self.case.get('diff') or ''):
+            ma = re.match(r'^(\S+): first r4 ARG divergence at call #(\d+)(?: \(cand #\d+\))?:\s+S: (.*?)\s{2,}C: (.*)$', l)
+            if ma and not ma.group(1).startswith(('irq', 'sp')):
+                ctx, k = ma.group(1), int(ma.group(2))
+                fa = lambda s_: (lambda m_: int(m_.group(1), 16) if m_ else None)(re.search(r'\((0x[0-9a-f]+)', s_))
+                vs_, vc_ = fa(ma.group(3)), fa(ma.group(4))
+                small = vs_ is not None and vc_ is not None and vs_ < 0x10000 and vc_ < 0x10000
+                if not small:       # two different addresses: often allocation order, not a bug -- listed last
+                    items.append((None, 'ADDRESS', '%s call #%d: first argument is a different address (stock %s, '
+                                  'candidate %s) -- often only allocation order -> compare_call %s %d'
+                                  % (ctx, k, ma.group(3).strip()[:60], ma.group(4).strip()[:60], ctx, k)))
+                    continue
+                items.append((ic_at(ctx, k), 'VALUE', '%s call #%d: same call, different first argument -- stock %s | '
+                              'candidate %s -> compare_call %s %d' % (ctx, k, ma.group(3).strip()[:90],
+                                                                        ma.group(4).strip()[:90], ctx, k)))
+                continue
             m = re.match(r'^(\S+): stock (\d+) calls, cand (\d+) calls(?:, first divergence at call #(\d+))?', l)
             if not m: continue
             ctx, ns, nc, dv = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
@@ -3937,7 +3953,7 @@ class Session:
                 items.append((None, 'SCREEN', 'the screen differs (%s)' % e_))
         if not items: return 'no differences found between the builds over this case'
         timed = sorted((x for x in items if x[0] is not None), key=lambda x: x[0])
-        untimed = [x for x in items if x[0] is None]
+        untimed = sorted((x for x in items if x[0] is None), key=lambda x: x[1] == 'ADDRESS')
         rows = ['%2d. %-9s %s%s' % (k + 1, kind, ('[ic %d] ' % ic) if ic is not None else '', txt)
                 for k, (ic, kind, txt) in enumerate(timed[:limit] + untimed)]
         if len(timed) > limit: rows.append('    (+%d later differences)' % (len(timed) - limit))
