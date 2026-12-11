@@ -47,7 +47,7 @@ void run_exposure_sequence_10367ff4(cls_105579a8 *mode_mgr)
     lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015b24 /*SDRAM*/));
     lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015d38 /*SDRAM*/));
     init_object_with_two_ids_10368174(mode_mgr, 0x10);
-    check_kernel_call_success_10459fea(0x3e8);
+    check_kernel_call_success_10459fea(0x7d0);
     goto LAB_103680f8;
   }
   lookup_and_copy_result((void *)mode_mgr, (uint32_t *)(0x80015910 /*SDRAM*/));
