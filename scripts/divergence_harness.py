@@ -146,9 +146,22 @@ def sh(cmd, timeout=None, cwd=ROOT, env=None):
     return p.returncode, p.stdout + p.stderr
 
 # ---------------------------------------------------------------- driver: build / gate / scenario
+_TOOLCHAIN = re.compile(r'build\.sh|FASM911|FLNK911|fcc911s|F2MS|fplnks|fcpp', re.I)
 def building():
-    rc, out = sh("ps -eo args | grep -iE 'build\\.sh|FASM911|FLNK911|fcc911s|F2MS|fplnks|fcpp' | grep -viE 'winedevice|wineserver|grep'")
-    return out.strip() != ''
+    """a build of THIS tree is running (by command line or working directory). A build of another checkout
+    (a git worktree has its own objects and wine prefix) does not touch this one and must not block it."""
+    zroot = 'Z:' + ROOT.replace('/', '\\')
+    for pid in os.listdir('/proc'):
+        if not pid.isdigit() or int(pid) == os.getpid(): continue
+        try:
+            args = open('/proc/%s/cmdline' % pid, 'rb').read().replace(b'\0', b' ').decode('utf-8', 'replace')
+            if not _TOOLCHAIN.search(args) or re.search(r'winedevice|wineserver', args, re.I): continue
+            cwd = os.readlink('/proc/%s/cwd' % pid)
+        except OSError:
+            continue
+        if ROOT in args or zroot.lower() in args.lower() or cwd == ROOT or cwd.startswith(ROOT + '/'):
+            return True
+    return False
 
 FASM_TIMEOUT_RE = re.compile(r'FASM attempt \d+ failed/timed out')
 
