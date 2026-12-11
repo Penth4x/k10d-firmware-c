@@ -5285,7 +5285,9 @@ def main():
                 if not g_ok:
                     boot_gate_case(state, g)
             if state['phase'] == 'new_case' and not new_case(state, steps):
-                log('scenario PASSES:', a.scenario); os.remove(CKPT); return
+                log('scenario PASSES:', a.scenario)
+                if os.path.exists(CKPT): os.remove(CKPT)
+                return
         if state['phase'] == 'session':
             s = agent(state, a.turns)
             if not s.submitted:
