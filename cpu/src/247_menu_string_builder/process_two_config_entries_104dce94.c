@@ -43,9 +43,9 @@ uint32_t process_two_config_entries_104dce94(uint32_t param_1,void *param_2,uint
     }
     else {
       uVar2 = add_offset_to_pointer_104d6862(param_3);
-      (*(code *)0x104d7ad8/*ROM*/)(uVar2,uStack_c);
+      FUN_104d7ad8((uint32_t *)(uVar2), (uint32_t)(uStack_c));
       uVar2 = add_offset_to_pointer_104d6862(param_3);
-      (*(code *)0x104d7ae0/*ROM*/)(uVar2,1);
+      FUN_104d7ae0((int)(uVar2), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105bae24/*ROM*/);
       if (iVar1 != 0) {

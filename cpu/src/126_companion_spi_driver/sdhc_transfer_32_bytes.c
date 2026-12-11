@@ -24,7 +24,7 @@ uint32_t sdhc_transfer_32_bytes(void *param_1,uint *param_2)
   bool bVar2;
   uint32_t uVar3;
   
-  (*(code *)0x1044b4a2/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110),0x20);
+  FUN_1044b4a2((int)(*(uint32_t *)((int)param_1 + 0x110)), (ushort)(0x20));
   sdhc_set_block_size(*(void **)((int)param_1 + 0x110),0x10);
   iVar1 = sdhc_send_command(param_1,0x133a,0,0);
   uVar3 = 0;

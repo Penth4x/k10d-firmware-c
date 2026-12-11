@@ -26,7 +26,7 @@ void dispatch_mode_state_update_103932fc(int param_1)
   if (uVar1 == 0x5060025) {
     uVar2 = 1;
 LAB_103933ca:
-    (*(code *)0x10398bda/*ROM*/)(param_1 + 8,uVar2);
+    FUN_10398bda((int)(param_1 + 8), (uint32_t)(uVar2));
     return;
   }
   if (uVar1 < 0x5060026) {

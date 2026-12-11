@@ -42,7 +42,7 @@ void copy_and_decode_status_flags(int param_1,int param_2)
   if (*(char *)(param_1 + 0x41) == '\0') {
     return;
   }
-  (*(code *)0x1046b2ee/*ROM*/)(param_1,abStack_17);
+  FUN_1046b2ee((int)(param_1), (int)(abStack_17));
   iVar3 = 0;
   do {
     puVar1[-0xf] = puVar1[-0xf] & *(byte *)(iVar3 + 0x105b89b8/*ROM*/);

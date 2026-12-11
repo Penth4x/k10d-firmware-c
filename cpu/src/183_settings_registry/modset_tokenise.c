@@ -64,7 +64,7 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
   pcVar4 = (char *)heap_alloc_2(0x400);
   iVar5 = heap_alloc_2(0x80);
   pvVar6 = (void *)heap_alloc_2(0xf);
-  (*(code *)0x10486a2c/*ROM*/)(param_1,0x105b2fc8/*ROM*/,pvVar6,0xf);
+  FUN_10486a2c((uint32_t)(param_1), (int)(0x105b2fc8/*ROM*/), (int)(pvVar6), (int)(0xf));
   iVar7 = get_or_create_camera_object();
   piVar9 = *(int **)(iVar7 + 0xc);
   cls_105ab468_new(&_cfg_48.cStack_48);

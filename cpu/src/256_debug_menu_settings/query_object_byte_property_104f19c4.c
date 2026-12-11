@@ -22,8 +22,8 @@ uint query_object_byte_property_104f19c4(int param_1)
   uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
-  empty_stub_function_103b76f0();
-  empty_noop_stub_103b76f2();
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
   cls_105a6d8c_new(acStack_24);
   copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
   uVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x27);

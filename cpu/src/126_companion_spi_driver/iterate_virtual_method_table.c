@@ -25,7 +25,7 @@ int iterate_virtual_method_table(int param_1)
   int iVar3;
   int iVar4;
   
-  iVar3 = (*(code *)0x104470d8/*ROM*/)(param_1 + 0x1a4);
+  iVar3 = FUN_104470d8((byte *)(param_1 + 0x1a4));
   iVar4 = 1;
   if (3 < iVar3) {
     iVar3 = 0;

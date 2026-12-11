@@ -8,8 +8,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void empty_stub_1040a020(uint32_t param_x0, uint32_t param_x1)
-
+uint32_t empty_stub_1040a020(uint32_t param_x0, uint32_t param_x1)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_x0;
 }

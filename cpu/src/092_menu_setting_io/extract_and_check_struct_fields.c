@@ -16,7 +16,7 @@ bool extract_and_check_struct_fields(int param_1,uint8_t *param_2,uint *param_3,
   
   *param_2 = *(uint8_t *)(param_1 + 0x71);
   *param_3 = (uint)*(ushort *)(param_1 + 0x6e);
-  uVar2 = (*(code *)0x104df4fc/*ROM*/)(param_1 + 0x48);
+  uVar2 = FUN_104df4fc((int *)(param_1 + 0x48));
   *param_4 = uVar2;
   *param_5 = *(uint16_t *)(param_1 + 0x6a);
   uVar1 = *(ushort *)(param_1 + 0x6c);

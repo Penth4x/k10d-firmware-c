@@ -27,10 +27,10 @@ void init_two_sram_objects(void)
   puVar2 = (uint32_t *)auStack_8;
   uVar1 = get_or_create_sram_object_1040a240();
   *puVar2 = 0x8001a294/*SDRAM*/;
-  (*(code *)0x1040a272/*ROM*/)(uVar1,0x80019c58/*SDRAM*/,0x80019e6c/*SDRAM*/,0x8001a080/*SDRAM*/,*puVar2);
+  FUN_1040a272((int)(uVar1), (uint32_t)(0x80019c58/*SDRAM*/), (uint32_t)(0x80019e6c/*SDRAM*/), (uint32_t)(0x8001a080/*SDRAM*/), (uint32_t)(*puVar2));
   copy_and_dispatch_stack_block();
   uVar1 = get_or_create_sram_object_1040a240();
-  (*(code *)0x1040a28a/*ROM*/)(uVar1,0x8001a4a8/*SDRAM*/);
+  FUN_1040a28a((int)(uVar1), (uint32_t)(0x8001a4a8/*SDRAM*/));
   init_object_with_two_ids_1040a3b0(get_or_create_sram_object_1040a240());
   return;
 }

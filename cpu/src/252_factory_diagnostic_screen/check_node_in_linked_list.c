@@ -36,7 +36,7 @@ uint32_t check_node_in_linked_list(void *param_1)
         pvVar2 = *(void **)((int)pvVar1 + 0xc);
       }
     }
-    empty_stub_104e406e();
+    empty_stub_104e406e(0);
   }
   return uVar4;
 }

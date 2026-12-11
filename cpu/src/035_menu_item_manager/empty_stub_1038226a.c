@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_stub_1038226a(uint32_t menu_item_manager)
-
+uint32_t empty_stub_1038226a(uint32_t menu_item_manager)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)menu_item_manager;
 }

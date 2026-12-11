@@ -13,7 +13,7 @@ void set_parameter_and_value(int param_1,ushort param_2,int param_3,uint param_4
   ushort uVar2;
   uint uVar3;
   
-  uVar2 = (*(code *)0x10445b00/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
+  uVar2 = FUN_10445b00((uint32_t)(*(uint32_t *)(param_1 + 0x14)));
   store_param2_to_dat_400403d4(*(uint32_t *)(param_1 + 0x14),uVar2 & 0xff00 | param_2);
   if (param_3 == 0) {
     uVar3 = 0;

@@ -12,25 +12,25 @@ void read_ten_words_via_indirect_calls_10502e3c(uint32_t param_1,int param_2,uin
   uint32_t uVar1;
   
   param_2 = param_2 + 0xc;
-  uVar1 = (*(code *)0x10455efa/*ROM*/)(param_2);
+  uVar1 = FUN_10455efa((int *)(param_2));
   *param_3 = uVar1;
-  uVar1 = (*(code *)0x10455f02/*ROM*/)(param_2);
+  uVar1 = FUN_10455f02((int *)(param_2));
   param_3[1] = uVar1;
-  uVar1 = (*(code *)0x10455f0a/*ROM*/)(param_2);
+  uVar1 = FUN_10455f0a((int *)(param_2));
   param_3[2] = uVar1;
-  uVar1 = (*(code *)0x10455f12/*ROM*/)(param_2);
+  uVar1 = FUN_10455f12((int *)(param_2));
   param_3[3] = uVar1;
-  uVar1 = (*(code *)0x10455f1a/*ROM*/)(param_2);
+  uVar1 = FUN_10455f1a((int *)(param_2));
   param_3[4] = uVar1;
-  uVar1 = (*(code *)0x10455f22/*ROM*/)(param_2);
+  uVar1 = FUN_10455f22((int *)(param_2));
   param_3[5] = uVar1;
-  uVar1 = (*(code *)0x10455f2c/*ROM*/)(param_2);
+  uVar1 = FUN_10455f2c((int *)(param_2));
   param_3[6] = uVar1;
-  uVar1 = (*(code *)0x10455f36/*ROM*/)(param_2);
+  uVar1 = FUN_10455f36((int *)(param_2));
   param_3[7] = uVar1;
-  uVar1 = (*(code *)0x10455f40/*ROM*/)(param_2);
+  uVar1 = FUN_10455f40((int *)(param_2));
   param_3[8] = uVar1;
-  uVar1 = (*(code *)0x10455f4a/*ROM*/)(param_2);
+  uVar1 = FUN_10455f4a((int *)(param_2));
   param_3[9] = uVar1;
   return;
 }

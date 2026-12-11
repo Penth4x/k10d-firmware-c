@@ -16,7 +16,7 @@ void dispatch_state_based_on_flag_103694bc(cls_10557b38 *obj)
 
   singleton = get_or_create_singleton_object_1036c796();
   array_val = read_array_element_bounded((uint32_t *)singleton, 2);
-  status = (*(code *)0x1036e97c/*ROM*/)();
+  status = ((uint32_t (*)())FUN_1036e97c)();
   state = obj->field_0x2ac;
   if (state == 0) {
     if (status == 3) {

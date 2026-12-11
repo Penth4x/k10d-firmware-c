@@ -18,6 +18,6 @@ uint32_t call_subroutine_with_offset_arg_1039671c(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1039bd74/*ROM*/)(param_1 + 0xc);
+  uVar1 = FUN_1039bd74((int)(param_1 + 0xc));
   return uVar1;
 }

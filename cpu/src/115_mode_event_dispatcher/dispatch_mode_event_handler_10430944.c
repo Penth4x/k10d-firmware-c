@@ -136,7 +136,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       iVar2 = FUN_10432dce((int)(param_1));
       if (iVar2 != 0) {
         poll_event_until_clear(param_1,0);
-        iVar2 = (*(code *)0x10432df0/*ROM*/)(param_1);
+        iVar2 = FUN_10432df0((int)(param_1));
         if (iVar2 == 3) {
           set_flag_and_call_helper_10435224(*(uint32_t *)((int)param_1 + 0x30),0);
           uVar7 = *(uint32_t *)((int)param_1 + 0x30);

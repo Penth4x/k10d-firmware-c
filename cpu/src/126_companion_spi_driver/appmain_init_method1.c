@@ -22,7 +22,7 @@ uint32_t appmain_init_method1(cls_105a020c *param_1)
 
 {
   call_subroutine_103b7608();
-  empty_stub_function_103b76f0();
+  empty_stub_function_103b76f0(0);
   get_or_init_sram_buffer_104277bc();
   irq_dispatch_prologue();
   intc_init();

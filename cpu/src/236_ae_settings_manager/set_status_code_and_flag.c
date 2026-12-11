@@ -15,7 +15,7 @@ void set_status_code_and_flag(int param_1)
   if (iVar1 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
     iVar1 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48));
-    if ((iVar1 == 0) && (iVar1 = (*(code *)0x104bcec2/*ROM*/)(*(uint32_t *)(param_1 + 0x48)), iVar1 != 0)
+    if ((iVar1 == 0) && (iVar1 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar1 != 0)
        ) {
       *(uint32_t *)(param_1 + 0x214) = 3;
     }

@@ -49,7 +49,7 @@ int process_buffered_items(void *param_1,int *param_2,int *param_3)
   if ((iVar2 != 0) && (uVar5 < uVar7)) {
     iVar6 = (*(int *)((int)param_1 + 0x30) + -99) * 4;
     do {
-      iVar3 = (*(code *)0x104e3858/*ROM*/)(*(uint32_t *)(*(int *)((int)param_1 + 0x40) + iVar6));
+      iVar3 = FUN_104e3858((int)(*(uint32_t *)(*(int *)((int)param_1 + 0x40) + iVar6)));
       if ((iVar3 != 0) && (iVar2 = scan_directory_for_files(param_1,uVar5,&_cfg_14.iStack_c), iVar2 == 0)) break;
       uVar5 = uVar5 + 1;
       iVar6 = iVar6 + 4;

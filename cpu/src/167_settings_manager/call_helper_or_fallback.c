@@ -25,7 +25,7 @@ uint32_t call_helper_or_fallback(int param_1,uint32_t param_2)
     uVar2 = 0;
   }
   else {
-    uVar2 = (*(code *)0x10476cca/*ROM*/)(*(uint32_t *)(param_1 + 0xc));
+    uVar2 = FUN_10476cca((int)(*(uint32_t *)(param_1 + 0xc)));
   }
   return uVar2;
 }

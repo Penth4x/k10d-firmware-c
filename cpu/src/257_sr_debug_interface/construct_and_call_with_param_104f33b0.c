@@ -23,7 +23,7 @@ void construct_and_call_with_param_104f33b0(int param_1,void *param_2)
   
   cls_105a6b04_new(acStack_18);
   copy_twelve_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
-  (*(code *)0x1045f538/*ROM*/)(acStack_18,param_2);
+  FUN_1045f538((int)(acStack_18), (int)(param_2));
   cls_105a6b04_delete(acStack_18,2);
   return;
 }

@@ -1,0 +1,19 @@
+/* @k10d FUN_1044dc94 @ 0x1044dc94
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 30 bytes)
+ * unit: 126_companion_spi_driver (address-natural: after store_masked_value_to_dat_1044da58 0x1044da58)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+void FUN_1044dc94(uint32_t param_1,short param_2)
+
+{
+  ushort uVar1;
+  
+  uVar1 = DAT_40128334;
+  DAT_40128334 = uVar1 & 0xf18f | param_2 << 10;
+  return;
+}

@@ -64,7 +64,7 @@ uint32_t validate_event_id_and_set_flag(cls_105c2e90 *param_1,int param_2)
           }
         }
       }
-      empty_stub_function_103b76f0();
+      empty_stub_function_103b76f0(0);
     }
     else if (param_2 != 0x1040009) {
       if (param_2 < 0x104000a) {

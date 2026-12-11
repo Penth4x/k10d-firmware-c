@@ -68,9 +68,9 @@ uint32_t compare_two_short_pairs_104c2112(int param_1,short *param_2,short *para
     frame_.iStack_28 = iVar4;
     if ((frame_.iStack_24 != -1) && (frame_.iStack_28 != -1)) {
       iVar3 = find_first_active_entry((int)param_2,frame_.iStack_24);
-      (*(code *)0x104c289e/*ROM*/)(frame_.auStack_20,iVar3);
+      FUN_104c289e((int)(frame_.auStack_20), (int)(iVar3));
       iVar3 = find_first_active_entry((int)param_3,frame_.iStack_28);
-      (*(code *)0x104c289e/*ROM*/)(frame_.auStack_18,iVar3);
+      FUN_104c289e((int)(frame_.auStack_18), (int)(iVar3));
       uVar1 = compare_two_structs_by_fields(param_1,frame_.auStack_20,frame_.auStack_18);
       free_heap_if_flag_set_1045c56c(frame_.auStack_18,2);
       free_heap_if_flag_set_1045c56c(frame_.auStack_20,2);

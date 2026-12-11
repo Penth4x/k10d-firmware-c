@@ -15,6 +15,6 @@
 void call_function_with_offset_arg_10393018(int param_1, uint32_t param_x1)
 
 {
-  (*(code *)0x10398bda/*ROM*/)(param_1 + 8);
+  ((void (*)())FUN_10398bda)((int)(param_1 + 8));
   return;
 }

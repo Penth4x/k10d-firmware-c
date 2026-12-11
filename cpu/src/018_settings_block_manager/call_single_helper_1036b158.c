@@ -15,6 +15,6 @@
 void call_single_helper_1036b158(void)
 
 {
-  empty_stub_1036b26c();
+  empty_stub_1036b26c(0);
   return;
 }

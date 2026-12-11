@@ -49,7 +49,7 @@ uint32_t iterate_and_process_param2_entries(uint32_t param_1,void *param_2,uint3
       (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar3,1);
     }
     else {
-      (*(code *)0x104d6444/*ROM*/)(iVar1,1);
+      FUN_104d6444((int)(iVar1), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105ba820/*ROM*/);
       if (iVar1 != 0) {

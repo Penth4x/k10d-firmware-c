@@ -44,5 +44,5 @@ void hw_init_runner(void)
     init_func();
   } while (table_ptr < table_end);
 
-  noop_stub();
+  noop_stub(0);
 }

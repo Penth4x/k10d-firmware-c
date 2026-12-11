@@ -24,13 +24,13 @@ uint32_t check_mode_condition(void *param_1,int param_2)
   uVar2 = 0;
   if (param_2 == 8) {
     if (*(int *)((int)param_1 + 0x3c4) == 0) {
-      iVar1 = (*(code *)0x1044bd30/*ROM*/)((int)param_1 + 0x17d);
+      iVar1 = FUN_1044bd30((int)param_1 + 0x17d);
       if (iVar1 == 1) {
         uVar2 = 1;
       }
     }
     else if ((*(int *)((int)param_1 + 0x3c4) == 1) &&
-            (iVar1 = (*(code *)0x10447236/*ROM*/)((int)param_1 + 0x1a4), iVar1 == 1)) {
+            (iVar1 = FUN_10447236((int)param_1 + 0x1a4), iVar1 == 1)) {
       uVar2 = 1;
     }
   }

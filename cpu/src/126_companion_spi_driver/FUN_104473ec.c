@@ -1,0 +1,15 @@
+/* @k10d FUN_104473ec @ 0x104473ec
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
+ * unit: 126_companion_spi_driver (address-natural: after free_heap_if_flagged_10447356 0x10447356)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+bool FUN_104473ec(int param_1)
+
+{
+  return (*(byte *)(param_1 + 0xc4) & 1) == 1;
+}

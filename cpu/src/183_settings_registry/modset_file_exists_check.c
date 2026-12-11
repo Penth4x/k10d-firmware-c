@@ -24,7 +24,7 @@ uint32_t modset_file_exists_check(uint32_t param_1)
   cls_105ab468 cStack_28;
   
   pvVar1 = (void *)heap_alloc_2(0xf);
-  (*(code *)0x10486a2c/*ROM*/)(param_1,0x105b2fc8/*ROM*/,pvVar1,0xf);
+  FUN_10486a2c((uint32_t)(param_1), (int)(0x105b2fc8/*ROM*/), (int)(pvVar1), (int)(0xf));
   iVar2 = get_or_create_camera_object();
   pvVar4 = *(void **)(iVar2 + 0xc);
   cls_105ab468_new(&cStack_28);

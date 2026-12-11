@@ -17,7 +17,7 @@ uint32_t process_object_state_transition_10448bfc(void *param_1)
   if ((*(char *)((int)param_1 + 0xde) != '\0') && (iVar1 = poll_until_two_flags_set(param_1), iVar1 != 0)) {
     uVar2 = rearui_draw_flags(*(void **)((int)param_1 + 0x110));
     if ((uVar2 & 0x15) == 0) {
-      iVar1 = (*(code *)0x1044ab8a/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110));
+      iVar1 = FUN_1044ab8a((int)(*(uint32_t *)((int)param_1 + 0x110)));
       if (iVar1 == 0) {
         uVar3 = 0;
         *(uint8_t *)((int)param_1 + 0xdd) = 0;

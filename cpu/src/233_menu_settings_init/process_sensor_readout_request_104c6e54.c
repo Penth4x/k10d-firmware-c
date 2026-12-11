@@ -104,7 +104,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
   alloc_two_word_pair_1045c3dc(&_cfg_bc.uStack_bc,uVar4,uVar5);
   free_heap_if_flagged_1045c402(_cfg_2ec.auStack_2e0,2);
   free_heap_if_flagged_1045c402(_cfg_2ec.auStack_2e8,2);
-  (*(code *)0x104c6026/*ROM*/)(_cfg_14.auStack_10,param_1,_cfg_2ec.auStack_c4,&_cfg_bc.uStack_bc);
+  FUN_104c6026((int)(_cfg_14.auStack_10), (uint32_t)(param_1), (uint32_t *)(_cfg_2ec.auStack_c4), (uint32_t *)(&_cfg_bc.uStack_bc));
   iVar6 = 8;
   do {
     iVar12 = iVar6 + -4;

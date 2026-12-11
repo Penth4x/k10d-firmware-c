@@ -25,10 +25,10 @@ uint32_t init_object_with_two_ids_1044a72c(void *param_1)
   uVar2 = 0;
   if (iVar1 != 0) {
     *(uint8_t *)((int)param_1 + 0xf8) = 1;
-    iVar1 = (*(code *)0x104473ec/*ROM*/)((int)param_1 + 0x1b4);
+    iVar1 = FUN_104473ec((int)param_1 + 0x1b4);
     if (iVar1 != 0) {
       *(uint32_t *)((int)param_1 + 0xec) = 26000;
-      iVar1 = (*(code *)0x104473da/*ROM*/)((int)param_1 + 0x1b4);
+      iVar1 = FUN_104473da((int)param_1 + 0x1b4);
       if (iVar1 != 0) {
         *(uint32_t *)((int)param_1 + 0xec) = 52000;
       }

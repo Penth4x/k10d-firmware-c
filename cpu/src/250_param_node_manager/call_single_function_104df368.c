@@ -9,6 +9,6 @@
 void call_single_function_104df368(void)
 
 {
-  (*(code *)0x104dec46/*ROM*/)();
+  return_1_stub_104dec46();
   return;
 }

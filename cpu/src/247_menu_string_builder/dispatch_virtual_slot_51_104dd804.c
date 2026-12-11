@@ -22,7 +22,7 @@ void dispatch_virtual_slot_51_104dd804(uint32_t param_1,int *param_2,uint32_t pa
   uint32_t uVar2;
   
   append_string_to_buffer(param_2,(char *)0x105baf10/*ROM*/);
-  iVar1 = (*(code *)0x104d8ae2/*ROM*/)(add_offset_to_pointer_104d6882(param_3));
+  iVar1 = FUN_104d8ae2((int)(add_offset_to_pointer_104d6882(param_3)));
   uVar2 = call_helper_with_field_0x14_104d5460(iVar1);
   build_and_apply_param_string(param_2,(int *)uVar2,1,(int *)r7_in);
   append_string_to_buffer(param_2,(char *)0x105baf1c/*ROM*/);

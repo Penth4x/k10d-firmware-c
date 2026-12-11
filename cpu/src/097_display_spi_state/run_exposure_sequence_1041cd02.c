@@ -73,7 +73,7 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   check_kernel_call_success_10459fea(*(uint32_t *)(param_1->field_0x74 + 0x18));
-  empty_noop_stub_103b76f2();
+  empty_noop_stub_103b76f2(0);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   configure_timer_channel_pair(param_1,0);
@@ -111,36 +111,36 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe4);
+  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x30) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe8);
+  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x34) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe4);
+  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x40) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe8);
+  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x44) = uVar2;
   if ((param_1->field_0xf4 != 0) && (*(char *)(param_1->field_0xf4 + 0x40) != '\0')) {
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d38c/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe4);
+    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe4);
+    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3a0/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe8);
+    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe8);
+    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
   }
-  empty_stub_function_103b76f0();
+  empty_stub_function_103b76f0(0);
   release_capture_resources(param_1);
   iVar1 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar1))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[7].adj);
@@ -149,33 +149,33 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe4);
+  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x38) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe8);
+  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x3c) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe4);
+  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x48) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe8);
+  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x4c) = uVar2;
   set_flag_at_offset_0x7c_1041dabe(param_1);
   if ((param_1->field_0xf4 != 0) && (*(char *)(param_1->field_0xf4 + 0x40) != '\0')) {
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3b4/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe4);
+    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe4);
+    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3c8/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ed6/*ROM*/)(param_1->field_0xe8);
+    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = (*(code *)0x10456ee6/*ROM*/)(param_1->field_0xe8);
+    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
   }

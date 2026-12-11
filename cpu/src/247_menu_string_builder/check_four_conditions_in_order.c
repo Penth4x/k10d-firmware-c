@@ -14,16 +14,16 @@ uint32_t check_four_conditions_in_order(uint32_t param_1,uint32_t param_2)
   
   uVar1 = compute_struct_offset_104d6852(param_2,1);
   return_r4_passthrough_104d7940(uVar1);
-  iVar2 = (*(code *)0x104d7118/*ROM*/)();
+  iVar2 = ((uint8_t (*)())FUN_104d7118)();
   if (iVar2 != 0) {
-    (*(code *)0x104d794a/*ROM*/)(uVar1);
-    iVar2 = (*(code *)0x104d733e/*ROM*/)();
+    FUN_104d794a((int)(uVar1));
+    iVar2 = ((uint8_t (*)())FUN_104d733e)();
     if (iVar2 != 0) {
-      (*(code *)0x104d7952/*ROM*/)(uVar1);
-      iVar2 = (*(code *)0x104d7534/*ROM*/)();
+      FUN_104d7952((int)(uVar1));
+      iVar2 = ((uint8_t (*)())FUN_104d7534)();
       if (iVar2 != 0) {
-        (*(code *)0x104d796a/*ROM*/)(uVar1);
-        iVar2 = (*(code *)0x104d7830/*ROM*/)();
+        FUN_104d796a((int)(uVar1));
+        iVar2 = ((uint8_t (*)())FUN_104d7830)();
         if (iVar2 != 0) {
           return 1;
         }

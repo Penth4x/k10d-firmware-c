@@ -41,7 +41,7 @@ LAB_104a5c62:
   uVar1 = 0;
   if (!(bool)(bVar4 | iVar3 == 0)) {
     bVar4 = settings_getter(*(int *)(param_1 + 0x44),iVar3);
-    uVar1 = (*(code *)0x104a7076/*ROM*/)(param_1,*(uint16_t *)((uint)bVar4 * 2 + 0x105b64a0/*ROM*/));
+    uVar1 = FUN_104a7076((uint32_t)(param_1), (short)(*(uint16_t *)((uint)bVar4 * 2 + 0x105b64a0/*ROM*/)));
   }
   write_word_to_dynamic_array(param_2,0,uVar1);
   return;

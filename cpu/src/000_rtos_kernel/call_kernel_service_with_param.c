@@ -16,6 +16,6 @@
 uint32_t call_kernel_service_with_param(void *service_arg)
 
 {
-  (*(code *)0x1000d486/*ROM*/)(service_arg, 0x6a0036c8);
+  FUN_1000d486((uint32_t *)(service_arg), (uint32_t *)(0x6a0036c8));
   return 0;
 }

@@ -22,7 +22,7 @@ void call_init_then_dispatch_two_params(int param_1,int param_2, uint32_t param_
   void *pvVar1;
   
   format_int_as_three_digit_string(param_1,(char *)(param_2),param_3);
-  pvVar1 = (void *)(*(code *)0x10459360/*ROM*/)(*(uint32_t *)(param_1 + 4));
+  pvVar1 = (void *)FUN_10459360((uint32_t)(*(uint32_t *)(param_1 + 4)));
   copy_null_terminated_string((char *)(param_2 + 3),pvVar1);
   return;
 }

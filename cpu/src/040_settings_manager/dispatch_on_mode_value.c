@@ -22,7 +22,7 @@ uint32_t dispatch_on_mode_value(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = (*(code *)0x1039c3fc/*ROM*/)(param_1 + 8);
+  iVar1 = FUN_1039c3fc((int)(param_1 + 8));
   if (iVar1 != 0) {
     if (iVar1 == 1) {
       uVar2 = get_or_init_singleton_1039201c();

@@ -9,6 +9,6 @@
 void call_virtual_slot_two_10393058(int param_1)
 
 {
-  (*(code *)0x10398cf0/*ROM*/)(param_1 + 8,0x5060003);
+  FUN_10398cf0((int)(param_1 + 8), (uint32_t)(0x5060003));
   return;
 }

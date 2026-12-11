@@ -23,7 +23,7 @@ uint32_t dispatch_param3_handler(uint32_t param_1,int param_2,int param_3)
   
   uVar1 = 0;
   if (*(short *)(param_3 + 2) == 2) {
-    uVar1 = (*(code *)0x104a8c94/*ROM*/)(param_3);
+    uVar1 = FUN_104a8c94((int)(param_3));
     iVar2 = check_string_has_trailing_space(param_1,(void *)uVar1,*(uint32_t *)(param_3 + 4));
     uVar1 = 1;
     if (iVar2 == 0) {

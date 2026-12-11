@@ -22,7 +22,7 @@ int write_data_block_with_offset(void *param_1,int param_2,uint param_3)
   uVar1 = iVar2 - uVar1;
   uVar4 = compute_modulo_10544c28(param_3,uVar4);
   if (uVar4 != 0) {
-    iVar2 = (*(code *)0x1053e1b6/*ROM*/)(param_1,iVar3,iVar3,__frv_reg_unset(7));
+    iVar2 = FUN_1053e1b6((int)(param_1), (uint32_t)(iVar3), (uint32_t)(iVar3), (int)(__frv_reg_unset(7)));
     if (iVar2 < 0) {
       return iVar2;
     }

@@ -31,7 +31,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
   }
   else if (param_2 < 0xd00011) {
     if (param_2 == 0xd00008) {
-      (*(code *)0x10416d0e/*ROM*/)(param_1);
+      empty_stub_10416d0e((uint32_t)(param_1));
       return 0;
     }
     if (param_2 < 0xd00009) {
@@ -60,7 +60,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
           return 0;
         }
         if (param_2 == 0xd00007) {
-          (*(code *)0x10416d0c/*ROM*/)(param_1);
+          empty_stub_10416d0c((uint32_t)(param_1));
           return 0;
         }
         return 0;

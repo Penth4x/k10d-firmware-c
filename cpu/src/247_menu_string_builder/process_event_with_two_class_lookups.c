@@ -38,7 +38,7 @@ uint32_t process_event_with_two_class_lookups(uint32_t param_1,void *param_2,uin
     bVar3 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar3) {
       uVar2 = add_offset_to_param_104d6ef6(param_3);
-      (*(code *)0x104d79e8/*ROM*/)(uVar2,uStack_c);
+      FUN_104d79e8((uint32_t *)(uVar2), (uint32_t)(uStack_c));
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105bb034/*ROM*/);
       if (iVar1 != 0) {

@@ -61,7 +61,7 @@ void build_status_bitmask_and_notify(int param_1,int *param_2,int param_3)
         (((vtbl_entry*)(*param_2))[2].fn)
                   ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00009,0x10000);
       }
-      (*(code *)0x1050709e/*ROM*/)(iVar1);
+      FUN_1050709e((int)(iVar1));
     }
   }
   return;

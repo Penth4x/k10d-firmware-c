@@ -18,7 +18,7 @@ uint32_t read_field_at_offset_eight_104766f6(int param_1,uint32_t *param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x104752ec/*ROM*/)(*(uint32_t *)(param_1 + 8));
+  uVar1 = FUN_104752ec((int)(*(uint32_t *)(param_1 + 8)));
   *param_2 = uVar1;
   return 1;
 }

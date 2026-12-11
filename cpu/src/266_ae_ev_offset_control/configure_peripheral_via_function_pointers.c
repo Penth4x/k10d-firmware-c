@@ -27,7 +27,7 @@ void configure_peripheral_via_function_pointers(int param_1)
   if (*(char *)(param_1 + 0xc) != '\0') {
     FUN_104540d2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
     FUN_10454086((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
-    (*(code *)0x10454246/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0x8001131c/*SDRAM*/);
+    FUN_10454246((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0x8001131c/*SDRAM*/));
     FUN_10453fee((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
     FUN_10453fa2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
   }

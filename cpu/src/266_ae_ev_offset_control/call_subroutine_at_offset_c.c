@@ -17,6 +17,6 @@ uint32_t call_subroutine_at_offset_c(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1045744e/*ROM*/)(*(uint32_t *)(param_1 + 0xc));
+  uVar1 = FUN_1045744e((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
   return uVar1;
 }

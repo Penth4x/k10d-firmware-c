@@ -38,7 +38,7 @@ uint32_t set_setting_and_dispatch(int param_1,int param_2)
     else if (param_2 == 3) {
       uVar1 = 3;
     }
-    uVar1 = (*(code *)0x104630b2/*ROM*/)(*(uint32_t *)(iVar2 + 0x28),uVar1);
+    uVar1 = FUN_104630b2((int *)(*(uint32_t *)(iVar2 + 0x28)), (uint32_t)(uVar1));
   }
   return uVar1;
 }

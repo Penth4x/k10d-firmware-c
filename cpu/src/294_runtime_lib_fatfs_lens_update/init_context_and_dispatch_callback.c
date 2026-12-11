@@ -39,7 +39,7 @@ int init_context_and_dispatch_callback(void *param_1,uint8_t *param_2,int param_
         }
       }
       if (*(short *)(*(int *)(auStack_10[0] + 100) + 0xe) == 0) {
-        iVar1 = (*(code *)0x1053ed6c/*ROM*/)(auStack_10[0],auStack_10[1],param_2,param_3);
+        iVar1 = FUN_1053ed6c((int)(auStack_10[0]), (int)(auStack_10[1]), (char *)(param_2), (uint)(param_3));
         if (iVar1 < 0) {
           *param_2 = 0;
         }

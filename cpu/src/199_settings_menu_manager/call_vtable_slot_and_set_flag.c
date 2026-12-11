@@ -9,7 +9,7 @@
 void call_vtable_slot_and_set_flag(uint32_t *param_1)
 
 {
-  (*(code *)0x1048f148/*ROM*/)(*param_1);
+  ((void (*)())FUN_1048f148)((int)(*param_1));
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;
 }

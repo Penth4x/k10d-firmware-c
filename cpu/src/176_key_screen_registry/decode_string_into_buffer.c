@@ -23,18 +23,18 @@ uint32_t decode_string_into_buffer(void *param_1,char *param_2)
       iVar1 = iVar1 + -3;
       if (2 < iVar1) {
         do {
-          uVar3 = (*(code *)0x10480be4/*ROM*/)(param_2[iVar4]);
+          uVar3 = FUN_10480be4((uint)(param_2[iVar4]));
           *(uint8_t *)((int)param_1 + iVar4 + 8) = uVar3;
-          uVar3 = (*(code *)0x10480be4/*ROM*/)(param_2[iVar4 + 1]);
+          uVar3 = FUN_10480be4((uint)(param_2[iVar4 + 1]));
           *(uint8_t *)((int)param_1 + iVar4 + 9) = uVar3;
-          uVar3 = (*(code *)0x10480be4/*ROM*/)(param_2[iVar4 + 2]);
+          uVar3 = FUN_10480be4((uint)(param_2[iVar4 + 2]));
           *(uint8_t *)((int)param_1 + iVar4 + 10) = uVar3;
           iVar1 = iVar1 + -3;
           iVar4 = iVar4 + 3;
         } while (-1 < iVar1);
       }
       for (iVar1 = iVar1 + 2; -1 < iVar1; iVar1 = iVar1 + -1) {
-        uVar3 = (*(code *)0x10480be4/*ROM*/)(param_2[iVar4]);
+        uVar3 = FUN_10480be4((uint)(param_2[iVar4]));
         *(uint8_t *)((int)param_1 + iVar4 + 8) = uVar3;
         iVar4 = iVar4 + 1;
       }

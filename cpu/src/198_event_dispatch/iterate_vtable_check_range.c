@@ -20,7 +20,7 @@ void iterate_vtable_check_range(cls_105b4dac *param_1)
   int iVar1;
   int *piVar2;
   
-  iVar1 = (*(code *)0x10493dba/*ROM*/)();
+  iVar1 = ((uint8_t (*)())FUN_10493dba)();
   if ((iVar1 == 0) && (piVar2 = *(int **)&param_1->field_0x48, (uint32_t)(piVar2) != param_1->field_0x4c)) {
     do {
       iVar1 = *(int *)(*piVar2 + 0xc);

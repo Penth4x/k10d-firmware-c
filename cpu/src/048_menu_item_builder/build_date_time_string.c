@@ -109,9 +109,9 @@ LAB_103ad44c:
   }
   else {
     if (iVar5 != 1) goto LAB_103ad55c;
-    iVar5 = (*(code *)0x1045c816/*ROM*/)(frame_.auStack_10);
+    iVar5 = FUN_1045c816((int)(frame_.auStack_10));
     if (iVar5 == 0) {
-      iVar5 = (*(code *)0x1045c816/*ROM*/)(frame_.auStack_10);
+      iVar5 = FUN_1045c816((int)(frame_.auStack_10));
       if (iVar5 == 0) {
         format_string_to_buffer_10545140(frame_.abStack_27 + 0x14,(char *)0x10565884/*ROM*/,pvVar9,pvVar10);
       }

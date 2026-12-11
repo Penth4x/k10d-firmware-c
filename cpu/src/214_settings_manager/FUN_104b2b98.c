@@ -1,0 +1,18 @@
+/* @k10d FUN_104b2b98 @ 0x104b2b98
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
+ * unit: 214_settings_manager (address-natural: after query_child_state_flag 0x104b2b4a)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+bool FUN_104b2b98(int param_1,int param_2)
+
+{
+  if (param_2 != 0) {
+    *(int *)(param_1 + 8) = param_2;
+  }
+  return param_2 != 0;
+}

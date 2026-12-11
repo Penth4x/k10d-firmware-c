@@ -13,8 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_virtual_slot5_104aa3e4(void)
-
+uint32_t empty_virtual_slot5_104aa3e4(uint32_t param_1)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
 }

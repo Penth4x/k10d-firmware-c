@@ -13,7 +13,7 @@ void process_pending_object_request(int param_1)
   
   *(uint32_t *)(param_1 + 0x1010) = 0;
   if (*(int *)(param_1 + 0x1024) != 0) {
-    iVar1 = (*(code *)0x104e3268/*ROM*/)(*(uint32_t *)(param_1 + 0x1014),__frv_reg_unset(5));
+    iVar1 = FUN_104e3268((int)(*(uint32_t *)(param_1 + 0x1014)), (uint)(__frv_reg_unset(5)));
     *(int *)(param_1 + 0x1010) = iVar1;
     if (iVar1 != 0) {
       (((vtbl_entry*)(*(int *)(iVar1 + 8)))[3].fn)

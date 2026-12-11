@@ -11,7 +11,7 @@ void read_word_at_offset(uint32_t param_1,int param_2,uint32_t *param_3)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x10456012/*ROM*/)(param_2 + 0xc);
+  uVar1 = FUN_10456012((int *)(param_2 + 0xc));
   *param_3 = uVar1;
   return;
 }

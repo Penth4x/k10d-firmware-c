@@ -30,8 +30,8 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   char cVar4;
   uint8_t *puVar5;
   
-  empty_stub_function_103b76f0();
-  empty_noop_stub_103b76f2();
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);
@@ -43,8 +43,8 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   param_1->field_0x34 = iVar1;
   uVar3 = query_object_property_via_temp_104f2482(param_1->field_0x28);
   param_1->field_0x4e = uVar3;
-  empty_stub_function_103b76f0();
-  empty_noop_stub_103b76f2();
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
   register_menu_item_and_set_state_103ad2e6(param_1);
   build_date_time_string(param_1);
   set_object_flag_based_on_state(param_1);

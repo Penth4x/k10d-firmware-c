@@ -28,11 +28,11 @@ void process_two_sample_blocks(uint32_t param_1,int param_2)
   int iStack_3c;
   uint8_t auStack_30 [40];
   
-  (*(code *)0x104a725c/*ROM*/)(param_1,auStack_30,2,1);
+  FUN_104a725c((uint32_t)(param_1), (uint8_t *)(auStack_30), (uint)(2), (int)(1));
   iVar2 = 4;
   iStack_3c = 0;
   do {
-    iVar1 = (*(code *)0x104a71fe/*ROM*/)(param_1,iStack_3c);
+    iVar1 = FUN_104a71fe((int)(param_1), (int)(iStack_3c));
     if (iVar1 != 0) {
       iStack_40 = 2;
       iVar3 = 0;

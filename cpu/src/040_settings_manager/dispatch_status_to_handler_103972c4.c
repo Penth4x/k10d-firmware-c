@@ -36,7 +36,7 @@ void dispatch_status_to_handler_103972c4(uint32_t param_x0)
   }
   iVar1 = get_value_from_object();
   return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
-  uVar2 = (*(code *)0x104d8b22/*ROM*/)(add_offset_to_pointer_104d6882((uint32_t)param_x0));
-  (*(code *)0x104d5e8e/*ROM*/)(uVar2,uVar3);
+  uVar2 = FUN_104d8b22((int)(add_offset_to_pointer_104d6882((uint32_t)param_x0)));
+  FUN_104d5e8e((int)(uVar2), (uint32_t)(uVar3));
   return;
 }

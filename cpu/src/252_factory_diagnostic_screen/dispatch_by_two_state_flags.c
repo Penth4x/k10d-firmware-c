@@ -35,6 +35,6 @@ uint32_t dispatch_by_two_state_flags(int param_1,uint32_t *param_2,uint32_t *par
     }
     iVar1 = 6;
   }
-  uVar2 = (*(code *)0x104e652e/*ROM*/)(*(uint32_t *)(param_1 + 0x54 + iVar1 * 4),param_2,param_3);
+  uVar2 = FUN_104e652e((int)(*(uint32_t *)(param_1 + 0x54 + iVar1 * 4)), (uint32_t *)(param_2), (uint32_t *)(param_3));
   return uVar2;
 }

@@ -14,7 +14,7 @@ uint32_t create_and_attach_object(int param_1,uint32_t param_2,uint32_t param_3,
   int iVar3;
   
   uVar1 = get_ui_root_object();
-  uVar1 = (*(code *)0x1052affe/*ROM*/)(uVar1,param_2,param_3,param_4);
+  uVar1 = FUN_1052affe((int *)(uVar1), (int)(param_2), (int)(param_3), (int)(param_4));
   iVar2 = (uintptr_t)(cls_105b41d0_new((cls_105b41d0 *)0x0));
   (((vtbl_entry*)(*(int *)(iVar2 + 8)))[2].fn)(((vtbl_entry*)(*(int *)(iVar2 + 8)))[2].adj + iVar2,uVar1);
   iVar3 = *(int *)(*(int *)(param_1 + 0xc) + 8);

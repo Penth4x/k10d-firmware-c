@@ -39,9 +39,9 @@ uint32_t read_two_config_values(uint32_t param_1,void *param_2,uint32_t param_3)
     bVar3 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar3) {
       uVar2 = add_offset_by_flag(param_3,1);
-      (*(code *)0x104d7eb8/*ROM*/)(uVar2,uStack_c);
+      FUN_104d7eb8((int)(uVar2), (int)(uStack_c));
       uVar2 = add_offset_by_flag(param_3,1);
-      (*(code *)0x104d7efc/*ROM*/)(uVar2,1);
+      FUN_104d7efc((int)(uVar2), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105ba4dc/*ROM*/);
       if (iVar1 != 0) {

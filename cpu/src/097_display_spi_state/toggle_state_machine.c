@@ -84,7 +84,7 @@ void toggle_state_machine(void *param_1,int param_2)
       call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),0);
       call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),1);
     }
-    empty_stub_function_103b76f0();
+    empty_stub_function_103b76f0(0);
     check_kernel_call_success_10459fea(0x1);
     set_flag_with_notify(*(void **)((int)param_1 + 0x48));
     check_kernel_call_success_10459fea(0x3);

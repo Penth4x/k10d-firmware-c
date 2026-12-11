@@ -1,0 +1,63 @@
+/* @k10d FUN_104c6026 @ 0x104c6026
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 314 bytes)
+ * unit: 232_menu_setting_manager (address-natural: after test_two_mmio_writes 0x104c5fe6)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+void FUN_104c6026(int param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  uint32_t uVar6;
+  uint32_t uVar7;
+  int iVar8;
+  uintptr_t sp;
+  uint32_t auStack_20 [5];
+  
+  uVar1 = return_first_word_1045c514(param_3);
+  uVar1 = uVar1 & 0xffff;
+  uVar2 = read_struct_field_at_offset_4(param_3);
+  uVar3 = negate_signed_integer(uVar1);
+  uVar2 = negate_signed_integer(uVar2 & 0xffff);
+  auStack_20[0] = compare_version_fields(uVar2,uVar3);
+  do {
+    do {
+      uVar1 = ((int)uVar1 >> 6) << 5;
+      uVar2 = negate_signed_integer(uVar1);
+      uVar3 = compute_float_division(uVar2,auStack_20[0]);
+      uVar3 = count_leading_zeros(uVar3);
+      uVar4 = return_first_word_1045c514(param_4);
+      iVar5 = compute_log2_index(uVar4);
+      uVar6 = compare_version_fields(iVar5,uVar2);
+      uVar2 = read_struct_field_at_offset_4(param_4);
+      iVar5 = compute_log2_index(uVar2);
+      uVar2 = negate_signed_integer(uVar3 & 0xfffe);
+      uVar7 = compare_version_fields(iVar5,uVar2);
+      iVar5 = test_two_mmio_writes(param_2,uVar6);
+      iVar8 = test_two_mmio_writes(param_2,uVar7);
+    } while (iVar5 == 0);
+  } while (iVar8 == 0);
+  alloc_two_word_pair_1045c3dc(auStack_20 + 3,uVar1,uVar3 & 0xfffe);
+  iVar5 = 8;
+  do {
+    iVar8 = iVar5 + -4;
+    *(uint32_t *)((int)auStack_20 + iVar5) = *(uint32_t *)((int)auStack_20 + iVar5 + 8);
+    iVar5 = iVar8;
+  } while (iVar8 != 0);
+  free_heap_if_flagged_1045c402(auStack_20 + 3,2);
+  iVar5 = 8;
+  do {
+    iVar8 = iVar5 + -4;
+    *(uint32_t *)(iVar8 + param_1) = *(uint32_t *)((int)auStack_20 + iVar5);
+    iVar5 = iVar8;
+  } while (iVar8 != 0);
+  return;
+}

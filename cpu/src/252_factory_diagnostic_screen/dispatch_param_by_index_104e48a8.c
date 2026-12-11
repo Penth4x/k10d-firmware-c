@@ -31,6 +31,6 @@ uint32_t dispatch_param_by_index_104e48a8(int param_1,uint32_t param_2,uint32_t 
     }
     iVar1 = 5;
   }
-  uVar2 = (*(code *)0x104e64d0/*ROM*/)(*(uint32_t *)(param_1 + 0x54 + iVar1 * 4),param_2,param_3);
+  uVar2 = FUN_104e64d0((int)(*(uint32_t *)(param_1 + 0x54 + iVar1 * 4)), (uint32_t)(param_2), (uint32_t)(param_3));
   return uVar2;
 }

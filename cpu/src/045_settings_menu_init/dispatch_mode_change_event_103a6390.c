@@ -24,7 +24,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
   ushort uVar10;
   
   dispatch_event_0x29_via_vtable((cls_105643d0 *)param_1,param_2,param_3);
-  iVar5 = (*(code *)0x103a8910/*ROM*/)(param_1,param_1->field_0x116);
+  iVar5 = FUN_103a8910((int)(param_1), (int)(param_1->field_0x116));
   uVar4 = *(uint *)&param_1->field_0x40;
   bVar2 = false;
   if (uVar4 == 5) {

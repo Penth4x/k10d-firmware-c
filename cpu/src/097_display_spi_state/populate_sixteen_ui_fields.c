@@ -27,7 +27,7 @@ void populate_sixteen_ui_fields(int param_1,uint32_t param_2,uint32_t param_3,vo
   
   if (*(char *)(param_1 + 0x22c) != '\0') {
     *(uint8_t *)(param_1 + 0x22c) = 0;
-    iVar1 = (*(code *)0x104f30aa/*ROM*/)(*(uint32_t *)(param_1 + 0x28));
+    iVar1 = return_0x10_stub_104f30aa((uint32_t)(*(uint32_t *)(param_1 + 0x28)));
     uVar2 = heap_alloc_2(iVar1 << 1);
     *(uint32_t *)(param_1 + 0x2d0) = uVar2;
   }

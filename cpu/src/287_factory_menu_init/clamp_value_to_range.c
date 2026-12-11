@@ -24,7 +24,7 @@ uint clamp_value_to_range(int param_1)
   uintptr_t sp;
   uint uStack_c;
   
-  uVar1 = (*(code *)0x104e4bb6/*ROM*/)(get_shared_sram_buffer());
+  uVar1 = FUN_104e4bb6((int)(get_shared_sram_buffer()));
   if (uVar1 < 0x1f5) {
     uVar4 = 1;
   }

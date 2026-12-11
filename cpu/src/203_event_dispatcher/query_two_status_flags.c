@@ -24,14 +24,14 @@ void query_two_status_flags(int param_1,uint32_t param_2)
   int iVar3;
   int iVar4;
   
-  pvVar2 = (void *)(*(code *)0x104a8c94/*ROM*/)(param_2);
+  pvVar2 = (void *)FUN_104a8c94((int)(param_2));
   iVar3 = compare_byte_arrays(pvVar2,&DAT_105b5aa4/*ROM*/,4);
   if (iVar3 == 0) {
     iVar3 = *(int *)(param_1 + 8);
     uVar1 = 1;
   }
   else {
-    pvVar2 = (void *)(*(code *)0x104a8c94/*ROM*/)(param_2);
+    pvVar2 = (void *)FUN_104a8c94((int)(param_2));
     iVar4 = compare_byte_arrays(pvVar2,&DAT_105b5aa0/*ROM*/,4);
     iVar3 = *(int *)(param_1 + 8);
     if (iVar4 == 0) {

@@ -25,11 +25,11 @@ void dispatch_three_param_calls(int param_1,int param_2)
   int iVar1;
   
   uVar2 = read_u16_from_struct_array(param_2,1);
-  uVar3 = (*(code *)0x10532efe/*ROM*/)(param_1,uVar2);
+  uVar3 = FUN_10532efe((uint32_t)(param_1), (uint)(uVar2));
   uVar2 = read_u16_from_struct_array(param_2,1);
-  uVar4 = (*(code *)0x10532f34/*ROM*/)(param_1,uVar2);
+  uVar4 = FUN_10532f34((uint32_t)(param_1), (uint)(uVar2));
   uVar2 = read_u16_from_struct_array(param_2,1);
-  iVar1 = (*(code *)0x1053386c/*ROM*/)(param_1,uVar2);
+  iVar1 = FUN_1053386c((uint32_t)(param_1), (int)(uVar2));
   field_setter(*(int *)(param_1 + 0x1c),0x5b,uVar3);
   if (iVar1 != 0) {
     field_setter(*(int *)(param_1 + 0x1c),iVar1,uVar4);

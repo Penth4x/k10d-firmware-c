@@ -50,9 +50,9 @@ int step_focus_position(int param_1,int param_2)
         return 0;
       }
       uVar1 = *(uint16_t *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34);
-      uVar6 = (*(code *)0x1047e4e6/*ROM*/)(iVar8);
+      uVar6 = FUN_1047e4e6((int *)(iVar8));
       *(uint16_t *)(param_1 + 0xeb80) = uVar6;
-      uVar7 = (*(code *)0x1047e4aa/*ROM*/)(iVar8,uVar1);
+      uVar7 = FUN_1047e4aa((int *)(iVar8), (int)(uVar1));
       *(ushort *)(param_1 + 0xeb84) = uVar7;
       uVar3 = (uint)*(byte *)(param_1 + 0xeb98);
       uVar11 = (int)(*(ushort *)(param_1 + 0xeb80) - 1) / (int)uVar3;

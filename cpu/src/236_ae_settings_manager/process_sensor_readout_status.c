@@ -39,21 +39,21 @@ int process_sensor_readout_status(int param_1)
     uint uStack_c;
   } frame_;
   puVar7 = (uint32_t *)frame_.auStack_30;
-  iVar1 = (*(code *)0x1052d626/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
+  iVar1 = FUN_1052d626((int)(*(uint32_t *)(param_1 + 0x1e0)));
   if (iVar1 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
     iVar1 = 0;
   }
   else {
-    iVar2 = (*(code *)0x1052d61a/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
+    iVar2 = empty_stub_1052d61a((uint32_t)(*(uint32_t *)(param_1 + 0x1e0)));
     uVar6 = *(uint32_t *)(param_1 + 0x48);
-    uVar3 = (*(code *)0x1052d626/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
+    uVar3 = FUN_1052d626((int)(*(uint32_t *)(param_1 + 0x1e0)));
     iVar4 = process_buffer_entry_and_dispatch(uVar6,uVar3,*(uint32_t *)(iVar2 + 8));
     iVar1 = 0;
     if (iVar4 != 0) {
       call_helper_with_offset_arg_1052d62e(*(uint32_t *)(param_1 + 0x1e0));
-      iVar1 = (*(code *)0x1052d61c/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
-      uVar3 = (*(code *)0x104c287e/*ROM*/)(iVar2,3);
+      iVar1 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
+      uVar3 = FUN_104c287e((int)(iVar2), (int)(3));
       iVar4 = init_buffer_with_pool_alloc((int *)(iVar1),(int)(uVar3));
       if (iVar4 == 0) {
         uVar3 = 3;
@@ -66,7 +66,7 @@ int process_sensor_readout_status(int param_1)
       eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
       iVar4 = *(int *)(param_1 + 0x48);
       uVar5 = get_aligned_next_pointer(iVar1);
-      uVar3 = (*(code *)0x104bcd52/*ROM*/)(iVar1);
+      uVar3 = FUN_104bcd52((int *)(iVar1));
       uVar6 = *(uint32_t *)(iVar2 + 8);
       *puVar7 = uVar3;
       puVar7[1] = uVar6;
@@ -89,7 +89,7 @@ int process_sensor_readout_status(int param_1)
       *(uint32_t *)(param_1 + 0x214) = 0;
       iVar2 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48));
       if ((iVar2 == 0) &&
-         (iVar2 = (*(code *)0x104bcec2/*ROM*/)(*(uint32_t *)(param_1 + 0x48)), iVar2 != 0)) {
+         (iVar2 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)) {
         *(uint32_t *)(param_1 + 0x214) = 3;
       }
     }

@@ -17,7 +17,7 @@ void invoke_virtual_method_on_object_10532c1a(int param_1,uint32_t param_2)
   piVar3 = (int *)(*(int *)(param_1 + 0x14) + 0xec);
   iVar4 = *piVar3;
   sVar1 = *(short *)(iVar4 + 0x40);
-  uVar2 = (*(code *)0x104a8c94/*ROM*/)(param_2);
+  uVar2 = FUN_104a8c94((int)(param_2));
   (((vtbl_entry*)(iVar4))[8].fn)((int)piVar3 + (int)sVar1,uVar2);
   return;
 }

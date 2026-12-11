@@ -24,13 +24,13 @@ uint32_t check_three_conditions_in_sequence(uint32_t param_1,uint32_t param_2)
   int iVar2;
   
   uVar1 = adjust_pointer_by_offset(param_2,1);
-  iVar2 = (*(code *)0x104d7cfa/*ROM*/)();
-  if (((iVar2 == 0) || (iVar2 = (*(code *)0x104d7d2c/*ROM*/)(uVar1), iVar2 == 0)) ||
-     (iVar2 = (*(code *)0x104d7d90/*ROM*/)(uVar1), iVar2 == 0)) {
+  iVar2 = ((uint8_t (*)())FUN_104d7cfa)();
+  if (((iVar2 == 0) || (iVar2 = FUN_104d7d2c((int)(uVar1)), iVar2 == 0)) ||
+     (iVar2 = FUN_104d7d90((int)(uVar1)), iVar2 == 0)) {
     uVar1 = 0;
   }
   else {
-    iVar2 = (*(code *)0x104d7dfc/*ROM*/)(uVar1);
+    iVar2 = FUN_104d7dfc((int)(uVar1));
     uVar1 = 1;
     if (iVar2 == 0) {
       uVar1 = 0;

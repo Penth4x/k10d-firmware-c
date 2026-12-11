@@ -68,7 +68,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
   
   piVar12 = (int *)auStack_540;
   *(uint32_t *)(param_1 + 0x210) = 0xc0015;
-  puVar5 = (uint32_t *)(*(code *)0x1052d61a/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
+  puVar5 = (uint32_t *)empty_stub_1052d61a((uint32_t)(*(uint32_t *)(param_1 + 0x1e0)));
   iVar4 = puVar5[2];
   if ((iVar4 == 2) || (iVar4 == 3)) {
     cVar9 = read_byte_at_offset_104c2842(puVar5,3);
@@ -76,7 +76,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
       uVar3 = 0;
     }
     else {
-      iVar6 = (*(code *)0x1052d61c/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
+      iVar6 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
       if ((*(int *)(iVar6 + 4) == 0) && (iVar6 = process_sensor_readout_status(param_1), iVar6 == 0)) {
         return;
       }
@@ -115,16 +115,16 @@ void process_sensor_readout_event_104ccbe0(int param_1)
             iStack_514 = 4;
           }
           else {
-            iVar4 = (*(code *)0x104c284c/*ROM*/)(puVar5,3);
+            iVar4 = FUN_104c284c((int)(puVar5), (int)(3));
             if (*(int *)(iVar4 + 0x1c) == 2) {
               iStack_514 = 2;
             }
           }
           write_struct_fields_to_target_1052d6d8(*(uint32_t *)(param_1 + 0x1e0));
           iVar4 = get_or_create_singleton_object_1050b118();
-          iVar6 = (*(code *)0x1052d61c/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
+          iVar6 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
           uVar7 = get_aligned_next_pointer(iVar6);
-          uVar3 = (*(code *)0x1052d626/*ROM*/)(*(uint32_t *)(param_1 + 0x1e0));
+          uVar3 = FUN_1052d626((int)(*(uint32_t *)(param_1 + 0x1e0)));
           *piVar12 = uVar3;
           bVar10 = initialize_sensor_object_from_config(iVar4,iStack_514,uVar7,(int)&_cfg_2cc.auStack_2cc[0],*piVar12);
           if (bVar10) {

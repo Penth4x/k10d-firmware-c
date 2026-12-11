@@ -69,7 +69,9 @@ one(){ f="$1"; b=$(basename "$f" .c)
     # compile error -- it is flaky contention that must fall through to the low-parallelism retry, not
     # be recorded as a permanent failure (doing so aborted the build on files that compile fine alone).
     if echo "$cerr" | grep -qE '[EF][0-9]{4}[A-Z]:'; then
-      printf '%s\t%s\n' "$b" "$(echo "$cerr" | grep -oE '[EF][0-9]{4}[A-Z]:.*' | head -1)" >> "$PERMFAIL"
+      # third column: the line(s) fcc reports, 'file(LINE) E####X:' -- without it every error is a hunt
+      printf '%s\t%s\tline %s\n' "$b" "$(echo "$cerr" | grep -oE '[EF][0-9]{4}[A-Z]:.*' | head -1 | tr -d '\r')" \
+        "$(echo "$cerr" | grep -E '[EF][0-9]{4}[A-Z]:' | grep -oE '\(([0-9]+)\)' | tr -d '()' | sort -nu | tr '\n' ' ')" >> "$PERMFAIL"
       echo "CC PERM $b"
     else
       echo "CC FAIL $b"

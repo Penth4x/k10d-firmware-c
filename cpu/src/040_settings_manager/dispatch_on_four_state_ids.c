@@ -23,7 +23,7 @@ void dispatch_on_four_state_ids(int param_1)
   iVar1 = *(int *)(param_1 + 0xf4);
   if ((((iVar1 == 0x5060003) || (iVar1 == 0x5060013)) || (iVar1 == 0x5060022)) ||
      (iVar1 == 0x5060031)) {
-    (*(code *)0x10398cf0/*ROM*/)(param_1 + 8);
+    ((void (*)())FUN_10398cf0)((int)(param_1 + 8));
   }
   return;
 }

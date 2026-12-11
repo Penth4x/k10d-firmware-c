@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_kernel_stub_1000e77c(void)
-
+uint32_t empty_kernel_stub_1000e77c(uint32_t param_1)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
 }

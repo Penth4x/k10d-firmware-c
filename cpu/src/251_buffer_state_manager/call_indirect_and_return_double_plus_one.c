@@ -17,7 +17,6 @@
 int call_indirect_and_return_double_plus_one(int param_1,void *param_2,int param_3,int param_4)
 
 {
-  (*(code *)0x104e1622/*ROM*/)
-            (param_2,*(int *)(param_1 + 0xc + *(int *)(param_1 + 0x14) * 4) + param_3,param_4);
+  FUN_104e1622((int)param_2, (int)(*(int *)(param_1 + 0xc + *(int *)(param_1 + 0x14) * 4) + param_3), (int)(param_4));
   return (param_4 + 1) * 2;
 }

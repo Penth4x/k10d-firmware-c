@@ -25,6 +25,6 @@ void map_mode_code_to_index_103975a8(int param_1)
     }
     uVar2 = 2;
   }
-  (*(code *)0x1039c3f6/*ROM*/)(param_1 + 8,uVar2);
+  FUN_1039c3f6((int)(param_1 + 8), (uint32_t)(uVar2));
   return;
 }

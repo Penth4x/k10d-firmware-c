@@ -35,7 +35,7 @@ cls_105584bc * dispatch_mode_transition_event_10372a46(cls_105584bc *param_1,int
     param_1->field_0x1e = 0;
     if (param_1->field_0x20 == 1) {
       check_kernel_call_success_10459fea(0x12c);
-      iVar1 = (*(code *)0x10373aca/*ROM*/)(param_1);
+      iVar1 = return_0_stub_10373aca((uint32_t)(param_1));
       if (iVar1 == 0) {
         param_1->field_0x24 = (uintptr_t)((void *)0x1);
         (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -48,9 +48,9 @@ cls_105584bc * dispatch_mode_transition_event_10372a46(cls_105584bc *param_1,int
       }
     }
     else {
-      if ((param_1->field_0x20 != 2) || (iVar1 = (*(code *)0x10373aca/*ROM*/)(param_1), iVar1 == 0))
+      if ((param_1->field_0x20 != 2) || (iVar1 = return_0_stub_10373aca((uint32_t)(param_1)), iVar1 == 0))
       goto LAB_10372b1c;
-      iVar1 = (*(code *)0x1037378c/*ROM*/)(param_1);
+      iVar1 = FUN_1037378c((int)(param_1));
       if (iVar1 == 0) {
         param_1->field_0x24 = (uintptr_t)(&DAT_0000000c);
         (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -96,7 +96,7 @@ LAB_10372b1c:
         goto code_r0x10372f00;
       }
       if (iVar1 == 0xe) {
-        if ((param_1->field_0x2a == '\0') || (iVar1 = (*(code *)0x1037378c/*ROM*/)(param_1), iVar1 == 0))
+        if ((param_1->field_0x2a == '\0') || (iVar1 = FUN_1037378c((int)(param_1)), iVar1 == 0))
         goto code_r0x10373090;
         cVar3 = poll_for_matching_event_103737b4(param_1,0);
         if (cVar3 == '\0') {
@@ -115,7 +115,7 @@ LAB_10372b1c:
         else {
           param_1->field_0x29 = 0;
           copy_two_words_and_set_flag(param_1);
-          iVar1 = (*(code *)0x1037378c/*ROM*/)(param_1);
+          iVar1 = FUN_1037378c((int)(param_1));
           if (iVar1 == 0) {
             param_1->field_0x24 = (uintptr_t)(&DAT_0000000c);
             (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -164,7 +164,7 @@ code_r0x10373068:
         call_helper_on_struct_field_1036c4a8();
         param_1->field_0x28 = 0;
         param_1->field_0x20 = 2;
-        iVar1 = (*(code *)0x1037378c/*ROM*/)(param_1);
+        iVar1 = FUN_1037378c((int)(param_1));
         if (iVar1 == 0) {
           param_1->field_0x24 = (uintptr_t)((void *)0xa);
           (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -197,7 +197,7 @@ code_r0x10372f00:
           }
         }
         else {
-          iVar1 = (*(code *)0x1037378c/*ROM*/)(param_1);
+          iVar1 = FUN_1037378c((int)(param_1));
           if (iVar1 == 0) {
             param_1->field_0x24 = (uintptr_t)((void *)0x4);
             (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -220,7 +220,7 @@ code_r0x10372f00:
             else {
               param_1->field_0x29 = 0;
               copy_two_words_and_set_flag(param_1);
-              iVar1 = (*(code *)0x1037378c/*ROM*/)(param_1);
+              iVar1 = FUN_1037378c((int)(param_1));
               if (iVar1 == 0) {
                 param_1->field_0x24 = (uintptr_t)((void *)0x6);
                 (((vtbl_entry*)(param_1->field_0x0))[8].fn)

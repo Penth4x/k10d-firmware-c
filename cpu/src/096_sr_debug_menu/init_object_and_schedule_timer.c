@@ -22,8 +22,8 @@ void init_object_and_schedule_timer(int *param_1)
   int iVar1;
   cls_105b4254 *pcVar2;
   
-  empty_stub_function_103b76f0();
-  empty_noop_stub_103b76f2();
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
   if (*(char *)(param_1 + 1) == '\0') {
     (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1,0);
   }

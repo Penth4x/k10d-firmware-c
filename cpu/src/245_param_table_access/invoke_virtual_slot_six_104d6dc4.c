@@ -22,7 +22,7 @@ int invoke_virtual_slot_six_104d6dc4(uint32_t param_1,void *param_2)
   iVar2 = invoke_virtual_slot_on_two_objects_104d8bf4(&cStack_28,param_2,param_1);
   if (iVar2 == 0) {
     add_offset_by_flag(param_1,0);
-    iVar3 = (*(code *)0x104d7eda/*ROM*/)();
+    iVar3 = ((uint32_t (*)())FUN_104d7eda)();
     if (iVar3 == 0) {
       uVar1 = add_offset_by_flag(param_1,0);
       (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar1,7);

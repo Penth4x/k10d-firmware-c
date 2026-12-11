@@ -25,8 +25,8 @@ bool check_string_length_equals_30(int param_1)
   cls_105a705c_new(acStack_18);
   copy_nine_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
   iVar1 = FUN_10460cd4((int)(acStack_18), (int)(0x1e));
-  empty_stub_function_103b76f0();
-  empty_noop_stub_103b76f2();
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
   cls_105a705c_delete(acStack_18,2);
   return iVar1 == 0;
 }

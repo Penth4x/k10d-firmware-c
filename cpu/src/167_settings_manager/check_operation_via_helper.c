@@ -20,7 +20,7 @@ bool check_operation_via_helper(int param_1,void *param_2)
   void *pvVar1;
   int iVar2;
   
-  pvVar1 = (void *)(*(code *)0x10459360/*ROM*/)(*(uint32_t *)(param_1 + 4));
+  pvVar1 = (void *)FUN_10459360((uint32_t)(*(uint32_t *)(param_1 + 4)));
   iVar2 = compare_null_terminated_strings(pvVar1,param_2);
   return iVar2 == 0;
 }

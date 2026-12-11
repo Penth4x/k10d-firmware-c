@@ -27,7 +27,7 @@ void normalize_mode_index_and_notify(int param_1)
     uVar2 = 0;
   }
   *(uint32_t *)(param_1 + 0xb0) = uVar2;
-  uVar3 = (*(code *)0x1036ff30/*ROM*/)(__frv_reg_unset(4));
+  uVar3 = FUN_1036ff30((int)(__frv_reg_unset(4)));
   set_setting_0x70((void *)0x800158d4/*SDRAM*/,uVar3);
   return;
 }

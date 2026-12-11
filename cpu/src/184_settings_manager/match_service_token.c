@@ -74,13 +74,13 @@ uint32_t match_service_token(void *param_1,void *param_2,uint8_t *param_3)
   _cfg_18.uStack_a = 0x79;
   _cfg_18.uStack_9 = 0x29;
   pvVar2 = (void *)heap_alloc_2(0x10);
-  (*(code *)0x10486a2c/*ROM*/)(param_1,auStack_4b,pvVar2,0x10);
+  FUN_10486a2c((uint32_t)(param_1), (int)(auStack_4b), (int)(pvVar2), (int)(0x10));
   pvVar3 = (void *)heap_alloc_2(0x11);
-  (*(code *)0x10486a2c/*ROM*/)(param_1,auStack_3c + 1,pvVar3,0x11);
+  FUN_10486a2c((uint32_t)(param_1), (int)(auStack_3c + 1), (int)(pvVar3), (int)(0x11));
   pvVar4 = (void *)heap_alloc_2(0x12);
-  (*(code *)0x10486a2c/*ROM*/)(param_1,auStack_3c + 0x12,pvVar4,0x12);
+  FUN_10486a2c((uint32_t)(param_1), (int)(auStack_3c + 0x12), (int)(pvVar4), (int)(0x12));
   pvVar5 = (void *)heap_alloc_2(0x10);
-  (*(code *)0x10486a2c/*ROM*/)(param_1,&_cfg_18.uStack_18,pvVar5,0x10);
+  FUN_10486a2c((uint32_t)(param_1), (int)(&_cfg_18.uStack_18), (int)(pvVar5), (int)(0x10));
   iVar6 = compare_null_terminated_strings(param_2,(void *)0x105b3084/*ROM*/);
   if (iVar6 == 0) {
     *param_3 = 1;

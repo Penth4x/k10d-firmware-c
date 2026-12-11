@@ -278,7 +278,7 @@ LAB_10514ad0:
             piVar12[9] = piVar12[9] + 1;
           }
           else if (sVar1 == 0x14) {
-            (*(code *)0x10511b1e/*ROM*/)(piVar12);
+            FUN_10511b1e((int)(piVar12));
             piVar3 = (int *)*piVar12;
             iVar4 = read_first_byte_10516be8(&param_1->field_0x2b8);
             if (((iVar4 == 0) ||
@@ -312,15 +312,15 @@ LAB_10514ad0:
               heap_free_2((cls_105c0074 *)iVar14);
             }
             if (iVar4 == 0) {
-              (*(code *)0x10515ee8/*ROM*/)(param_1);
+              empty_stub_10515ee8((uint32_t)(param_1));
               param_1->field_0x320 = 250000;
               param_1->field_0x29f = '\x01';
               invoke_dual_object_slot2((int)(param_1),(uint32_t)(0xf00001),(uint32_t)(0));
               pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
               update_camera_state_flags(pvVar5,0x17,0);
               get_or_init_singleton_object_1051d40e();
-              (*(code *)0x1051d6a8/*ROM*/)();
-              (*(code *)0x10459608/*ROM*/)(&param_1->field_0x28);
+              empty_stub_1051d6a8((uint32_t)(0));
+              FUN_10459608((int *)(&param_1->field_0x28));
             }
           }
         }

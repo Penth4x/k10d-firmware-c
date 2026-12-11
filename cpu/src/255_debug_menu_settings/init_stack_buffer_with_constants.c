@@ -73,6 +73,6 @@ void init_stack_buffer_with_constants(uint32_t param_x0)
     *(uint16_t *)((int)frame_.auStack_1a + iVar1 + 4) = *(uint16_t *)((int)frame_.auStack_4a + iVar1 + 4);
     iVar1 = iVar1 + 6;
   } while (-1 < iVar2);
-  empty_stub_104ef29e();
+  empty_stub_104ef29e(0);
   return;
 }

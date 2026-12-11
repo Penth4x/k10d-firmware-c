@@ -24,9 +24,9 @@ void build_path_with_slash(uint32_t param_1,char *param_2)
   
   cls_105bb0b8_new(&cStack_28);
   initialize_pointer_pair_struct_104de02c(&cStack_28,param_2);
-  (*(code *)0x104de85c/*ROM*/)(&cStack_28,0,0x43);
-  (*(code *)0x104de85c/*ROM*/)(&cStack_28,1,0x3a);
-  (*(code *)0x104de838/*ROM*/)(&cStack_28,0x2f,0x5c);
+  FUN_104de85c((int *)(&cStack_28), (uint)(0), (uint8_t)(0x43));
+  FUN_104de85c((int *)(&cStack_28), (uint)(1), (uint8_t)(0x3a));
+  FUN_104de838((int *)(&cStack_28), (uint)(0x2f), (uint8_t)(0x5c));
   reset_vtable_and_free_if_flagged_104ddfe6(&cStack_28,2);
   return;
 }

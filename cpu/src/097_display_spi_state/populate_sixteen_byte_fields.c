@@ -25,7 +25,7 @@ void populate_sixteen_byte_fields(int param_1,uint32_t param_2,uint32_t param_3,
   
   if (*(char *)(param_1 + 0x180) != '\0') {
     *(uint8_t *)(param_1 + 0x180) = 0;
-    iVar1 = (*(code *)0x104f2ed6/*ROM*/)(*(uint32_t *)(param_1 + 0x28));
+    iVar1 = return_0x10_stub_104f2ed6((uint32_t)(*(uint32_t *)(param_1 + 0x28)));
     uVar2 = heap_alloc_2(iVar1);
     *(uint32_t *)(param_1 + 0x224) = uVar2;
   }

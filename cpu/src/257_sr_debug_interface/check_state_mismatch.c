@@ -16,8 +16,8 @@ uint32_t check_state_mismatch(int param_1)
   uVar3 = 0;
   iVar1 = query_object_property_25((uint32_t)param_1);
   uVar2 = check_object_property_43(param_1);
-  empty_stub_function_103b76f0();
-  empty_noop_stub_103b76f2();
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
   if (((iVar1 == 0x12) && (uVar2 != 0)) || ((iVar1 != 0x12 && (uVar2 == 0)))) {
     uVar3 = 1;
   }

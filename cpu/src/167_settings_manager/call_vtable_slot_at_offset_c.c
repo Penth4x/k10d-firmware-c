@@ -11,6 +11,6 @@ uint32_t call_vtable_slot_at_offset_c(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x10476d2e/*ROM*/)(*(uint32_t *)(param_1 + 0xc));
+  uVar1 = FUN_10476d2e((int)(*(uint32_t *)(param_1 + 0xc)));
   return uVar1;
 }

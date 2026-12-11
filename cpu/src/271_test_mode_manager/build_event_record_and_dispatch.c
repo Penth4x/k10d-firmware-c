@@ -108,7 +108,7 @@ void build_event_record_and_dispatch(int param_1,int param_2,int param_3,int par
     iVar2 = param_1 + 0x880;
     *(uint8_t *)(*(int *)(param_1 + 0x804) + 0x16) = 1;
     append_bytes_to_ring_buffer(iVar2,0x105d5f34/*ROM*/,0);
-    uVar1 = (*(code *)0x10511b1e/*ROM*/)(param_1);
+    uVar1 = FUN_10511b1e((int)(param_1));
     copy_stream_bytes_into_struct((int)(iVar2),(void *)(uVar1),(int)(1),(void *)(0));
     append_newline_to_buffer(iVar2,0);
   }

@@ -15,6 +15,6 @@
 void call_function_on_offset_pointer(int param_1)
 
 {
-  (*(code *)0x104282d0/*ROM*/)(param_1 + 0x14);
+  FUN_104282d0((int *)(param_1 + 0x14));
   return;
 }

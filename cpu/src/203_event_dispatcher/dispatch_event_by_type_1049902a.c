@@ -24,7 +24,7 @@ uint dispatch_event_by_type_1049902a(cls_105b5628 *param_1,int param_2)
   uint uVar4;
   
   param_1->field_0x4 = param_2;
-  iVar1 = (*(code *)0x1049a528/*ROM*/)(param_1);
+  iVar1 = FUN_1049a528((int)(param_1));
   uVar4 = 0;
   if (iVar1 != 0) {
     iVar1 = *(int *)(param_1->field_0x4 + 4);

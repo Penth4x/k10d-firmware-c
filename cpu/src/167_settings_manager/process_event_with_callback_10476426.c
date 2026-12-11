@@ -48,14 +48,14 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
     format_integer_as_four_digits_10477702(_cfg_64.auStack_44,(uint)(ushort)param_2[1]);
     uVar3 = get_or_create_sram_object_1047dd7a();
     uVar3 = (uint32_t)(find_entry_in_pointer_list(uVar3,param_3));
-    (*(code *)0x104778ee/*ROM*/)(_cfg_64.auStack_44,uVar3,3);
+    FUN_104778ee((int)(_cfg_64.auStack_44), (int)(uVar3), (int)(3));
     _cfg_7c.auStack_7c[0] = 0;
     _cfg_7c.auStack_7c[1] = 0;
     cls_105ab468_new(&_cfg_64.cStack_64);
     _cfg_7c.uStack_74 = 0;
     iVar1 = *(int *)(param_1 + 4);
-    pvVar4 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
-    uVar3 = (*(code *)0x10477aaa/*ROM*/)(_cfg_64.auStack_44);
+    pvVar4 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
+    uVar3 = FUN_10477aaa((int)(_cfg_64.auStack_44));
     *puVar5 = (uint32_t)(&_cfg_7c.auStack_7c[0]);
     call_inner_with_lock_pair(iVar1,pvVar4,(void*)(uVar3),0,*puVar5);
     call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_7c.auStack_7c[0]);

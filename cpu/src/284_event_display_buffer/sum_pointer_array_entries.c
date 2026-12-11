@@ -28,7 +28,7 @@ int sum_pointer_array_entries(cls_105f9250 *param_1)
   if (0 < (int)param_1->field_0x20c) {
     iVar2 = 0;
     do {
-      iVar1 = (*(code *)0x10526f6e/*ROM*/)
+      iVar1 = FUN_10526f6e
                         (*(uint32_t *)((int)&param_1[1].field_0x0 + iVar2),param_1->field_0x0);
       iVar2 = iVar2 + 4;
       iVar4 = iVar1 + iVar4;

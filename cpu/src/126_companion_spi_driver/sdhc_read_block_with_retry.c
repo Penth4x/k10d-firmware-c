@@ -13,7 +13,7 @@ uint32_t sdhc_read_block_with_retry(int param_1,uint32_t *param_2,uint param_3)
   bool bVar2;
   uint32_t uVar3;
   
-  (*(code *)0x1044b4a2/*ROM*/)(*(uint32_t *)(param_1 + 0x110),0x20);
+  FUN_1044b4a2((int)(*(uint32_t *)(param_1 + 0x110)), (ushort)(0x20));
   sdhc_set_block_size(*(void **)(param_1 + 0x110),0x200);
   iVar1 = sdhc_send_command((void *)param_1,0xe3a,0,0x10);
   uVar3 = 0;

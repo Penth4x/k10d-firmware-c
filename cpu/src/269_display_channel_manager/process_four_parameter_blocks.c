@@ -17,6 +17,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+/* stock passes (record address, value, value) in r4-r6; FUN_10530a48 is declared (uint32_t, uint16_t *, uint16_t *):
+   same registers, only the C types differ */
+#define FUN_10530a48(a, b, c) FUN_10530a48((uint32_t)(a), (uint16_t *)(b), (uint16_t *)(c))
+#define FUN_10530c06(a, b, c) FUN_10530c06((uint32_t)(a), (ushort *)(b), (ushort *)(c))
+#define FUN_1053109c(a, b, c) FUN_1053109c((uint32_t)(a), (uint8_t *)(b), (int)(c))
 #include "syscall_traps.h"
 
 /* WARNING: Instruction at (ram,0x105085cc) overlaps instruction at (ram,0x105085ca)
@@ -99,15 +104,11 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
         if ((*(char *)(param_2 + 2) == '\0') || (uVar6 = 1, *(char *)((int)param_2 + 9) == '\0')) {
           uVar6 = 0;
         }
-        (*(code *)0x10530a48/*ROM*/)
-                  (&frame_.auStack_a[0],*(uint32_t *)(param_1 + 0x310),
-                   *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc));
-        (*(code *)0x10530c06/*ROM*/)
-                  (&frame_.auStack_a[0],*(uint32_t *)(param_1 + 0x314),
-                   *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8));
-        (*(code *)0x1053109c/*ROM*/)
-                  (&frame_.auStack_a[0],*(uint32_t *)(param_1 + 0x318),
-                   *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4));
+        FUN_10530a48((uint32_t)(&frame_.auStack_a[0]), (uint16_t *)(*(uint32_t *)(param_1 + 0x310)), (uint16_t *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc)));
+        FUN_10530c06
+                  ((uint32_t)(&frame_.auStack_a[0]), (ushort *)(*(uint32_t *)(param_1 + 0x314)), (ushort *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8)));
+        FUN_1053109c
+                  ((uint32_t)(&frame_.auStack_a[0]), (uint8_t *)(*(uint32_t *)(param_1 + 0x318)), (int)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4)));
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = return_constant_0x33((uint32_t)(&frame_.auStack_a[0]));
         *(uint32_t *)(iVar3 + 0x4ec) = uVar4;
@@ -146,15 +147,12 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
         if ((*(char *)(param_2 + 2) == '\0') || (uVar6 = 1, *(char *)((int)param_2 + 9) == '\0')) {
           uVar6 = 0;
         }
-        (*(code *)0x10530a48/*ROM*/)
-                  (&frame_.auStack_a[1],*(uint32_t *)(param_1 + 0x310),
-                   *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc));
-        (*(code *)0x10530c06/*ROM*/)
-                  (&frame_.auStack_a[1],*(uint32_t *)(param_1 + 0x314),
-                   *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8));
-        (*(code *)0x1053109c/*ROM*/)
-                  (&frame_.auStack_a[1],*(uint32_t *)(param_1 + 0x318),
-                   *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4));
+        FUN_10530a48
+                  ((uint32_t)(&frame_.auStack_a[1]), (uint16_t *)(*(uint32_t *)(param_1 + 0x310)), (uint16_t *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc)));
+        FUN_10530c06
+                  ((uint32_t)(&frame_.auStack_a[1]), (ushort *)(*(uint32_t *)(param_1 + 0x314)), (ushort *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8)));
+        FUN_1053109c
+                  ((uint32_t)(&frame_.auStack_a[1]), (uint8_t *)(*(uint32_t *)(param_1 + 0x318)), (int)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4)));
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = return_constant_0x33((uint32_t)(&frame_.auStack_a[1]));
         *(uint32_t *)(iVar3 + 0x4ec) = uVar4;

@@ -14,7 +14,7 @@ void copy_32_bytes_from_callback(int param_1,uint32_t param_2)
   int iVar3;
   
   iVar2 = *(int *)(param_1 + 0x14);
-  iVar1 = (*(code *)0x104a8c94/*ROM*/)(param_2);
+  iVar1 = FUN_104a8c94((int)(param_2));
   iVar3 = 0x20;
   do {
     iVar3 = iVar3 + -1;

@@ -20,13 +20,11 @@ int advance_buffer_read_pointer_104e44ae(int param_1)
   int iVar1;
   
   if (*(int *)(param_1 + 0x14) < *(int *)(param_1 + 4)) {
-    (*(code *)0x104e6350/*ROM*/)
-              (*(int *)(param_1 + 0x28) + *(int *)(param_1 + 0x18) * 8,
-               *(int *)(param_1 + 0x34) + *(int *)(param_1 + 0x20),9);
+    FUN_104e6350((uint32_t *)(*(int *)(param_1 + 0x28) + *(int *)(param_1 + 0x18) * 8), (uint32_t)(*(int *)(param_1 + 0x34) + *(int *)(param_1 + 0x20)), (uint8_t)(9));
     *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + 9;
     iVar1 = *(int *)(param_1 + 0x18);
     *(int *)(param_1 + 0x18) = iVar1 + 1;
-    (*(code *)0x104e384c/*ROM*/)
+    FUN_104e384c
               (*(int *)(param_1 + 0x2c) + *(int *)(param_1 + 0x14) * 0x20,
                *(int *)(param_1 + 0x28) + iVar1 * 8);
     iVar1 = *(int *)(param_1 + 0x2c) + *(int *)(param_1 + 0x14) * 0x20;

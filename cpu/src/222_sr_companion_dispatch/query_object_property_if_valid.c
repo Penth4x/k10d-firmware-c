@@ -34,7 +34,7 @@ uint32_t query_object_property_if_valid(int param_1)
     copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 0x1c),acStack_1c);
     uVar3 = get_or_init_heap_block();
     uVar1 = extract_bitfield_from_byte_array(acStack_1c,0x17);
-    uVar3 = (*(code *)0x1045b0aa/*ROM*/)(uVar3,uVar1 & 0xff);
+    uVar3 = FUN_1045b0aa((uint32_t)(uVar3), (uint32_t)(uVar1 & 0xff));
     delete_signal_semaphore((int *)(param_1 + 0x2c));
     cls_105a6abc_delete(acStack_1c,2);
   }

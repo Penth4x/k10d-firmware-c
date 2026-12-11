@@ -39,12 +39,12 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
   }
   if ((param_2 == -0x7ffffff1) && ((param_3 & 0x80) != 0)) {
     if (param_1->field_0x3c == 0) {
-      (*(code *)0x10453492/*ROM*/)(param_1->field_0x14 + 0x11,1);
+      FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
       uVar1 = call_virtual_slot_2_with_offset((int)param_1);
       invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00001,uVar1);
       set_bit_14_in_ram40030400(param_1->field_0x14 + 0x10,0);
-      (*(code *)0x10452b14/*ROM*/)(param_1->field_0x14,0);
-      (*(code *)0x10453492/*ROM*/)(param_1->field_0x14 + 0x11,1);
+      FUN_10452b14((uint32_t)(param_1->field_0x14), (int)(0));
+      FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
       param_1->field_0x40 = '\0';
       param_1->field_0x41 = '\0';
       param_1->field_0x42 = '\0';
@@ -67,7 +67,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       param_1->field_0x36 = uVar3;
       uVar3 = (*(code *)0x10453644/*ROM*/)(param_1->field_0x14 + 0x11);
       param_1->field_0x34 = uVar3;
-      iVar2 = (*(code *)0x1045334e/*ROM*/)(param_1->field_0x14 + 0x11);
+      iVar2 = FUN_1045334e((uint32_t)(param_1->field_0x14 + 0x11));
       if (iVar2 == 0) {
         uVar1 = 0;
       }
@@ -102,10 +102,10 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
   }
   if ((param_1->field_0x40 != '\0') &&
      ((param_1->field_0x41 != '\0' || (param_1->field_0x42 != '\0')))) {
-    (*(code *)0x10453492/*ROM*/)(param_1->field_0x14 + 0x11,1);
+    FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
     set_ram_flag_40030001(param_1->field_0x14 + 0x11,0);
-    (*(code *)0x10452b14/*ROM*/)(param_1->field_0x14,0);
-    (*(code *)0x10453492/*ROM*/)(param_1->field_0x14 + 0x11,1);
+    FUN_10452b14((uint32_t)(param_1->field_0x14), (int)(0));
+    FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
     param_1->field_0x40 = '\0';
     param_1->field_0x41 = '\0';
     param_1->field_0x42 = '\0';

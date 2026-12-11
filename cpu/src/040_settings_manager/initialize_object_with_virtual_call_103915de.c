@@ -35,7 +35,7 @@ uint32_t initialize_object_with_virtual_call_103915de(int param_1, uint32_t para
       *(int **)(param_1 + 0x2c48) = piVar1;
       (((vtbl_entry*)(*piVar1))[5].fn)((int)((vtbl_entry*)(*piVar1))[5].adj + (int)piVar1);
     }
-    iVar2 = (*(code *)0x103949ea/*ROM*/)(*(uint32_t *)(param_1 + 0x2c48));
+    iVar2 = FUN_103949ea((uint32_t)(*(uint32_t *)(param_1 + 0x2c48)));
     uVar3 = 1;
     if (iVar2 != 0) {
       uVar3 = 0;

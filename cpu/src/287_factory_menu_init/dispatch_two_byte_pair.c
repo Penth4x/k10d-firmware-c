@@ -35,6 +35,6 @@ uint32_t dispatch_two_byte_pair(int param_1,uint32_t param_2)
     uVar2 = 0x105f9fec/*ROM*/;
   }
   dispatch_by_two_state_flags((int)(uVar1),(uint32_t *)(&auStack_10[0]),(uint32_t *)(&auStack_10[1]),(void *)(uVar2));
-  (*(code *)0x104de008/*ROM*/)(param_2,auStack_10[0],auStack_10[1],auStack_10[1]);
+  FUN_104de008((uint32_t *)(param_2), (uint32_t)(auStack_10[0]), (uint32_t)(auStack_10[1]), (uint32_t)(auStack_10[1]));
   return 1;
 }

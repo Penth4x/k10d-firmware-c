@@ -30,7 +30,7 @@ bool process_object_event_and_notify(int param_1,uint32_t param_2,void *param_3)
   dispatch_on_first_char((uint32_t)(*(uint32_t *)(param_1 + 0xc)),(uint32_t)(auStack_11),(uint32_t)(param_2),(uint32_t)(param_3));
   copy_8_byte_block_if_valid(param_1 + 0x14,auStack_11);
   uVar3 = *(uint32_t *)(param_1 + 4);
-  uVar1 = (*(code *)0x104779aa/*ROM*/)(param_1 + 0x14);
+  uVar1 = FUN_104779aa((int)(param_1 + 0x14));
   iVar2 = call_handler_with_lock_10480e6a(uVar3,uVar1);
   if (iVar2 != 0) {
     forward_three_args_to_helper_10476840(*(uint32_t *)(param_1 + 8),auStack_11,0);

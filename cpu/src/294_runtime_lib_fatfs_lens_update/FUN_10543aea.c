@@ -17,13 +17,13 @@ int FUN_10543aea(uint32_t param_1)
   uintptr_t sp;
   uint32_t *puStack_18;
   
-  iVar2 = (*(code *)0x10538c70/*ROM*/)(param_1,&puStack_18);
+  iVar2 = FUN_10538c70((uint32_t)(param_1), (int *)(&puStack_18));
   if (iVar2 == 0) {
     piVar3 = (int *)*puStack_18;
     if (piVar3[2] == 1) {
       if (*(short *)(*(int *)(piVar3[3] + 100) + 0xe) == 0) {
         uVar1 = *(uint16_t *)(puStack_18 + 1);
-        iVar2 = (*(code *)0x10538c98/*ROM*/)(param_1);
+        iVar2 = FUN_10538c98((uint32_t)(param_1));
         if (iVar2 == 0) {
           iVar2 = decrement_lens_update_step(uVar1,piVar3);
         }

@@ -42,11 +42,11 @@ uint32_t process_two_object_states(uint32_t param_1,void *param_2,uint32_t param
     bVar3 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar3) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar4 = (*(code *)0x104d7942/*ROM*/)(__frv_reg_unset(4));
+      uVar4 = FUN_104d7942((int)(__frv_reg_unset(4)));
       iVar1 = call_helper_and_store_result_104d71d6((int *)(uVar4),(int)(uStack_c));
       if (iVar1 != 0) {
-        uVar2 = (*(code *)0x104d7942/*ROM*/)(uVar2);
-        (*(code *)0x104d722e/*ROM*/)(uVar2,1);
+        uVar2 = FUN_104d7942((int)(uVar2));
+        FUN_104d722e((int)(uVar2), (uint8_t)(1));
         cls_105bb0b8_new(&_cfg_4c.cStack_2c);
         iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105baa38/*ROM*/);
         if (iVar1 != 0) {

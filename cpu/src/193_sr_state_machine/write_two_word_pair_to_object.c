@@ -23,7 +23,7 @@ void write_two_word_pair_to_object(int param_1,uint param_2,int param_3,uint par
   int iVar1;
   uint uVar2;
   
-  uVar2 = (*(code *)0x10445b00/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
+  uVar2 = FUN_10445b00((uint32_t)(*(uint32_t *)(param_1 + 0x14)));
   store_param2_to_dat_400403d4(*(uint32_t *)(param_1 + 0x14),uVar2 & 0xff | (param_2 & 0xff) << 8);
   if (param_3 == 0) {
     uVar2 = 0;
@@ -33,6 +33,6 @@ void write_two_word_pair_to_object(int param_1,uint param_2,int param_3,uint par
     uVar2 = CONCAT21(CONCAT11((DAT_105984dc/*ROM*/)[iVar1],(&DAT_105984de/*ROM*/)[iVar1]),(&DAT_105984dd/*ROM*/)[iVar1])
             | 0x80000000/*SDRAM*/;
   }
-  (*(code *)0x1044573c/*ROM*/)(*(uint32_t *)(param_1 + 0x14),uVar2);
+  FUN_1044573c((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (uint)(uVar2));
   return;
 }

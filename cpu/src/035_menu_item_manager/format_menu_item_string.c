@@ -57,7 +57,7 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
   fmt_arg2_suffix = (uint16_t *)(reg_1045c808_masked & 0xff);
   byte_at_6 = read_byte_at_offset_six(config_block);
   fmt_arg3_suffix = (uint16_t *)(uint)byte_at_6;
-  reg_1045c808 = (*(code *)0x1045c816/*ROM*/)(config_block);
+  reg_1045c808 = FUN_1045c816((int)(config_block));
   if (status_word == 0) {
     if (item_index == 0) {
       template_ptr = (char *)0x10559984/*ROM*/;

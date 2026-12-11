@@ -204,13 +204,13 @@ void run_mode_event_loop(cls_1059c10c *param_1)
           process_mode_event_flags_10416f34((uint32_t)(param_1));
         }
         else if (iVar5 == 1) {
-          (*(code *)0x104173f8/*ROM*/)(param_1);
+          empty_stub_104173f8((uint32_t)(param_1));
         }
         else if (iVar5 == 2) {
           check_mode_state_and_dispatch((uint32_t)(param_1));
         }
         else if (iVar5 == 3) {
-          (*(code *)0x1041745c/*ROM*/)(param_1);
+          empty_stub_1041745c((uint32_t)(param_1));
         }
       }
     } while ((*(uint *)&param_1[1].field_0x574 & 1) == 0);

@@ -61,7 +61,7 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
       iVar1 = -0x16;
     }
     else if ((param_2 & 0x100) == 0) {
-      iVar1 = (*(code *)0x10538c70/*ROM*/)(param_1,&piStack_10);
+      iVar1 = FUN_10538c70((uint32_t)(param_1), (int *)(&piStack_10));
       if (iVar1 == 0) {
         if (*(int *)(*piStack_10 + 8) == 1) {
           pvVar4 = *(void **)(*piStack_10 + 0xc);
@@ -105,7 +105,7 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                       _cfg_80.uStack_7c = uVar5;
                       if (iStack_2ac != 0) {
                         if (param_2 == 0) {
-                          iVar1 = (*(code *)0x1053d3a6/*ROM*/)(pvVar4,&_cfg_80.piStack_80);
+                          iVar1 = FUN_1053d3a6((int)(pvVar4), (int)(&_cfg_80.piStack_80));
                         }
                         else {
                           uVar2 = unsigned_divide(iStack_2ac - 1,*(uint *)((int)pvVar4 + 0x10));
@@ -146,18 +146,18 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                         _cfg_80.auStack_68[2] = _cfg_80.auStack_68[0];
                       }
                       _cfg_80.auStack_68[3] = 0;
-                      iVar3 = (*(code *)0x10538b86/*ROM*/)(pvVar4,&_cfg_80.piStack_80,&iStack_14);
+                      iVar3 = FUN_10538b86((int)(pvVar4), (int *)(&_cfg_80.piStack_80), (uint *)(&iStack_14));
                       if (iVar3 == 0) {
                         if ((uStack_18 == 0) || (iVar3 = try_primary_then_fallback_loader(pvVar4), iVar3 == 0)) {
                           iVar1 = iStack_14;
                           if (iVar3 < 0) {
-                            (*(code *)0x10538c98/*ROM*/)(iStack_14);
+                            FUN_10538c98((uint32_t)(iStack_14));
                             decrement_lens_update_step(uVar5,_cfg_80.piStack_80);
                             iVar1 = iVar3;
                           }
                         }
                         else {
-                          (*(code *)0x10538c98/*ROM*/)(iStack_14);
+                          FUN_10538c98((uint32_t)(iStack_14));
                           decrement_lens_update_step(uVar5,_cfg_80.piStack_80);
                           iVar1 = iVar3;
                         }

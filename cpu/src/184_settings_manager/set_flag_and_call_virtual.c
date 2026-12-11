@@ -27,6 +27,6 @@ cls_105b3928 * set_flag_and_call_virtual(cls_105b3928 *param_1,int param_2,int *
     }
     param_1->field_0x31 = 1;
   }
-  (*(code *)0x1046fd04/*ROM*/)(param_1->field_0x0);
+  FUN_1046fd04((int)(param_1->field_0x0));
   return param_1;
 }

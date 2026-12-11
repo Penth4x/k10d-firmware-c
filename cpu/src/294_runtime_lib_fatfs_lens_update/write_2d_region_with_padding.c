@@ -50,7 +50,7 @@ int write_2d_region_with_padding(uint32_t param_1,int param_2,int param_3)
   frame_.uStack_1c = frame_.uStack_28 - frame_.uStack_14 * frame_.uStack_10;
   frame_.pvStack_20 = (void *)*in_stack_00000014;
   if (frame_.uStack_14 != 0) {
-    iVar3 = (*(code *)0x1053e2b2/*ROM*/)(in_stack_00000010,iVar6,iVar4,frame_.uStack_14);
+    iVar3 = FUN_1053e2b2((int)(in_stack_00000010), (int)(iVar6), (int)(iVar4), (int)(frame_.uStack_14));
     if (iVar3 < 0) {
       *in_stack_00000018 = 0;
       return iVar3;
@@ -117,7 +117,7 @@ int write_2d_region_with_padding(uint32_t param_1,int param_2,int param_3)
   frame_.uStack_14 = unsigned_divide((*(int *)(in_stack_00000010 + 0x10) - in_stack_00000014[2]) -
                            in_stack_00000014[1],frame_.uStack_10);
   if (frame_.uStack_14 != 0) {
-    iVar3 = (*(code *)0x1053e2b2/*ROM*/)(in_stack_00000010,iVar6,iVar4,frame_.uStack_14);
+    iVar3 = FUN_1053e2b2((int)(in_stack_00000010), (int)(iVar6), (int)(iVar4), (int)(frame_.uStack_14));
   }
   return iVar3;
 }

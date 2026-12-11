@@ -22,7 +22,7 @@ uint32_t run_two_stage_operation_104da254(uint32_t param_1,int *param_2,uint32_t
     do {
       iVar1 = dispatch_on_eight_rodata_ids(param_1,param_2,param_3);
     } while (iVar1 != 0);
-    iVar1 = (*(code *)0x104daf4c/*ROM*/)(param_1,param_3);
+    iVar1 = return_1_stub_104daf4c((uint32_t)(param_1), (uint32_t)(param_3));
     if (iVar1 != 0) {
       cls_105bb0b8_new(&_cfg_48.cStack_28);
       iVar1 = check_and_process_two_params(param_2,&_cfg_48.cStack_28,(char *)0x105ba764/*ROM*/);

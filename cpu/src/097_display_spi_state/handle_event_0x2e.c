@@ -20,7 +20,7 @@ uint32_t handle_event_0x2e(cls_1059be70 *param_1,int param_2)
   if (param_2 != 0x2e) {
     return 0;
   }
-  empty_noop_stub_103b76f2();
+  empty_noop_stub_103b76f2(0);
   if (param_1->field_0xc0 != '\0') {
     iVar4 = *(int *)(param_1->field_0x6c + 4);
     (((vtbl_entry*)(iVar4))[11].fn)(param_1->field_0x6c + (int)((vtbl_entry*)(iVar4))[11].adj);

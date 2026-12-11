@@ -32,7 +32,7 @@ uint32_t dispatch_by_mode_field_1053dc22(int param_1)
     uVar1 = (*(code *)0x1053c070/*ROM*/)(param_1,iVar3);
   }
   else if (iVar2 == 1) {
-    uVar1 = (*(code *)0x1053b832/*ROM*/)(param_1,iVar3);
+    uVar1 = FUN_1053b832((int)(param_1), (int)(iVar3));
   }
   else {
     uVar1 = 0xfffffcdf;

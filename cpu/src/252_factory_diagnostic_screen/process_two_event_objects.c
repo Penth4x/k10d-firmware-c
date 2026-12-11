@@ -63,9 +63,9 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
       (((vtbl_entry*)(iVar1))[8].fn)
                 (*(int *)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar1))[8].adj,pvRam80010bc0);
       invoke_virtual_slot_14_104e612e((void *)param_1,*(int *)(param_1 + 0x48));
-      (*(code *)0x104e62b2/*ROM*/)(pvVar3,*(uint32_t *)(param_1 + 0x48));
+      FUN_104e62b2((int)(pvVar3), (int)(*(uint32_t *)(param_1 + 0x48)));
     }
-    (*(code *)0x104e62b2/*ROM*/)(**(uint32_t **)(param_1 + 0x40),pvVar3);
+    FUN_104e62b2((int)(**(uint32_t **)(param_1 + 0x40)), (int)(pvVar3));
     cls_105ab468_delete(&_cfg_48.cStack_28,2);
   }
   cls_105ab468_delete(&_cfg_48.cStack_48,2);

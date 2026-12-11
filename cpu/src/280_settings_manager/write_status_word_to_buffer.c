@@ -15,7 +15,7 @@ uint32_t write_status_word_to_buffer(cls_105d8b38 *param_1,int param_2,int param
   
   puVar3 = (uint8_t *)param_1->field_0x18;
   if (param_2 == 0x1000000) {
-    iVar2 = (*(code *)0x1046c7e2/*ROM*/)(param_1->field_0x8);
+    iVar2 = FUN_1046c7e2((int)(param_1->field_0x8));
     iVar2 = iVar2 << 2;
     *puVar3 = (char)iVar2;
     puVar3[1] = (char)((uint)iVar2 >> 8);

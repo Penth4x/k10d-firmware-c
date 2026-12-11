@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_stub_10368836(uint32_t obj)
-
+uint32_t empty_stub_10368836(uint32_t obj)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)obj;
 }

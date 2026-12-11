@@ -13,8 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_virtual_slot_10363f36(uint32_t obj)
-
+uint32_t empty_virtual_slot_10363f36(uint32_t obj)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)obj;
 }

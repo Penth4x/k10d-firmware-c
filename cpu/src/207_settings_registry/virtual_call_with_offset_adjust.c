@@ -36,7 +36,7 @@ bool virtual_call_with_offset_adjust(void *param_1,int *param_2,void *param_3)
       bVar4 = dispatch_event_to_subscribers(*(int *)((int)param_1 + 4),param_2,0);
     }
     else {
-      pvVar2 = (void *)(*(code *)0x104a29cc/*ROM*/)(param_3);
+      pvVar2 = (void *)FUN_104a29cc((uint32_t *)(param_3));
       iVar3 = read_struct_field_by_index_104a2a78(pvVar2,1);
       iVar5 = *(int *)(iVar3 + 0x30);
       *(int *)(iVar3 + 0x30) = iVar5 - *(int *)((int)param_1 + 8);

@@ -212,7 +212,7 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
           _cfg_b4.uStack_28 = (uint16_t)((int)(uint)*(ushort *)(piVar5 + 6) >> 1);
         }
         _cfg_b4.uStack_26 = *(uint16_t *)((int)puVar7 + 10);
-        uVar4 = (*(code *)0x1050a63a/*ROM*/)(piVar6);
+        uVar4 = FUN_1050a63a((int)(piVar6));
         if ((uVar4 & 1) != 0) {
           _cfg_b4.uStack_1c = 1;
         }

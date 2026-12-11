@@ -30,7 +30,7 @@ void map_status_to_mode_and_dispatch_10397252(uint32_t param_x0)
   }
   iVar1 = get_value_from_object();
   return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
-  uVar2 = (*(code *)0x104d8ae2/*ROM*/)(add_offset_to_pointer_104d6882((uint32_t)param_x0));
-  (*(code *)0x104d5454/*ROM*/)(uVar2,uVar3);
+  uVar2 = FUN_104d8ae2((int)(add_offset_to_pointer_104d6882((uint32_t)param_x0)));
+  FUN_104d5454((int)(uVar2), (uint32_t)(uVar3));
   return;
 }

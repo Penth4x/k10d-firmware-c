@@ -24,7 +24,7 @@ uint32_t call_helper_with_object_field_104f2eda(int param_1)
   
   cls_105a6d44_new(acStack_1c);
   copy_fourteen_bytes_to_buffer(*(int *)(param_1 + 8),acStack_1c);
-  uVar1 = (*(code *)0x1045fe44/*ROM*/)(acStack_1c);
+  uVar1 = FUN_1045fe44((int)(acStack_1c));
   cls_105a6d44_delete(acStack_1c,2);
   return uVar1;
 }

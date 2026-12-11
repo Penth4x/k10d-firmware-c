@@ -15,6 +15,6 @@
 void call_subroutine_at_offset_0x14_104848d4(int param_1)
 
 {
-  (*(code *)0x104282e2/*ROM*/)(param_1 + 0x14);
+  FUN_104282e2((int)(param_1 + 0x14));
   return;
 }

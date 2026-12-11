@@ -9,8 +9,8 @@
 void write_three_values_to_object(int param_1,uint16_t *param_2)
 
 {
-  (*(code *)0x1044db3c/*ROM*/)(*(int *)(param_1 + 0xc) + 0x10,*param_2);
-  (*(code *)0x1044db4c/*ROM*/)(*(int *)(param_1 + 0xc) + 0x10,param_2[1]);
-  (*(code *)0x1044db5c/*ROM*/)(*(int *)(param_1 + 0xc) + 0x10,param_2[2]);
+  FUN_1044db3c((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(*param_2));
+  FUN_1044db4c((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[1]));
+  FUN_1044db5c((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[2]));
   return;
 }

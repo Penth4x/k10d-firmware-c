@@ -40,6 +40,6 @@ void dispatch_mode_status_update(uint32_t param_x0)
   iVar1 = get_value_from_object();
   return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
   uVar2 = add_offset_to_pointer_104d6882((uint32_t)param_x0);
-  (*(code *)0x104d8ac4/*ROM*/)(uVar2,uVar3);
+  FUN_104d8ac4((int)(uVar2), (uint32_t)(uVar3));
   return;
 }

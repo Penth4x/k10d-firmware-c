@@ -33,7 +33,7 @@ void FUN_1048edd6(int param_1,ushort *param_2)
   iVar2 = setting_get(*(int *)(iVar2 + 0x10),0xa9);
   uVar6 = *(uint32_t *)(*(int *)(param_2 + 0x18) + iVar2 * 4);
   uVar3 = get_or_init_static_buffer_103fe528();
-  (*(code *)0x103fe66a/*ROM*/)(&frame_.uStack_4c,uVar3,uVar6);
+  FUN_103fe66a((int)(&frame_.uStack_4c), (void *)(uVar3), (byte *)(uVar6));
   frame_.uStack_2c = frame_.uStack_4c;
   frame_.auStack_28[0] = frame_.uStack_48;
   free_heap_if_flagged_1045c402(&frame_.uStack_4c,2);

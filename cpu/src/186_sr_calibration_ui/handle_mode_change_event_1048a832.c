@@ -24,7 +24,7 @@ cls_105b3a84 * handle_mode_change_event_1048a832(cls_105b3a84 *param_1,int param
   }
   else if (param_2 == 1) {
     param_1->field_0x31 = 1;
-    (*(code *)0x10470040/*ROM*/)(param_1->field_0x0);
+    FUN_10470040((int)(param_1->field_0x0));
   }
   return param_1;
 }

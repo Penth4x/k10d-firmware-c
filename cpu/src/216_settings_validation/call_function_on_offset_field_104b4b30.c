@@ -9,6 +9,6 @@
 void call_function_on_offset_field_104b4b30(int param_1)
 
 {
-  (*(code *)0x10459608/*ROM*/)(param_1 + 0x48);
+  FUN_10459608((int *)(param_1 + 0x48));
   return;
 }

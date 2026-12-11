@@ -13,6 +13,6 @@ void call_three_helpers_in_sequence_103948fe(void)
   
   iVar1 = get_value_from_object();
   return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
-  (*(code *)0x104d689e/*ROM*/)();
+  ((uint32_t (*)())FUN_104d689e)();
   return;
 }

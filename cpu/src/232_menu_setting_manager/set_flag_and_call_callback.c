@@ -10,6 +10,6 @@ void set_flag_and_call_callback(int param_1)
 
 {
   *(uint8_t *)(param_1 + 0x218) = 1;
-  (*(code *)0x104bea64/*ROM*/)(*(uint32_t *)(param_1 + 0x48));
+  FUN_104bea64((int)(*(uint32_t *)(param_1 + 0x48)));
   return;
 }

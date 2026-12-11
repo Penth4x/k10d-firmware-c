@@ -46,7 +46,7 @@ void update_mode_indicator_byte(cls_1059656c *param_1,uint32_t param_2)
         return;
       }
       param_1->field_0x21 = uVar2;
-      empty_virtual_method();
+      empty_virtual_method(0);
       goto LAB_103d958e;
     }
     iVar1 = 0x21;

@@ -21,6 +21,6 @@ void call_callback_with_offset_value(cls_10557a18 *obj)
   uint8_t read_val;
 
   read_val = read_byte_at_offset_five_1051e924((int)&obj->field_0x1c);
-  (*(code *)0x10382052/*ROM*/)(&obj->field_0x6c, read_val);
+  FUN_10382052((int)(&obj->field_0x6c), (int)(read_val));
   return;
 }

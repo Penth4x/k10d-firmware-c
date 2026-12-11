@@ -47,7 +47,7 @@ int process_lens_update_entry(char *param_1)
             return iVar1;
           }
         }
-        iVar1 = (*(code *)0x1053e792/*ROM*/)(_cfg_18.iStack_14,_cfg_18.iStack_10,_cfg_18.pcStack_18);
+        iVar1 = FUN_1053e792((int)(_cfg_18.iStack_14), (int)(_cfg_18.iStack_10), (char *)(_cfg_18.pcStack_18));
         if ((iVar1 == 0) && (_cfg_18.piStack_c != (int *)0x0)) {
           iVar1 = decrement_lens_update_step(0x16,_cfg_18.piStack_c);
         }

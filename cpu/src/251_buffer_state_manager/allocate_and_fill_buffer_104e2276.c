@@ -53,16 +53,16 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
       aiStack_14[0] = 1;
     }
     else if (iVar1 == 0) {
-      iVar1 = (*(code *)0x104e048a/*ROM*/)(param_1->field_0x0);
+      iVar1 = FUN_104e048a((int)(param_1->field_0x0));
       if (iVar1 == 0) {
-        aiStack_14[0] = (*(code *)0x104e4b88/*ROM*/)(param_1->field_0x8);
+        aiStack_14[0] = FUN_104e4b88((int)(param_1->field_0x8));
       }
       else {
-        iVar1 = (*(code *)0x104e048a/*ROM*/)(param_1->field_0x0);
+        iVar1 = FUN_104e048a((int)(param_1->field_0x0));
         if (iVar1 == -1) {
           iVar1 = 100;
         }
-        aiStack_14[0] = (*(code *)0x104e4b8e/*ROM*/)(param_1->field_0x8,iVar1);
+        aiStack_14[0] = FUN_104e4b8e((int)(param_1->field_0x8), (int)(iVar1));
       }
     }
     else {
@@ -70,8 +70,8 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
         initialize_linked_struct_fields(param_1,0x2014);
         return 9;
       }
-      aiStack_14[0] = (*(code *)0x104e4b88/*ROM*/)(param_1->field_0x8);
-      iVar1 = (*(code *)0x104e4bc4/*ROM*/)(param_1->field_0x8);
+      aiStack_14[0] = FUN_104e4b88((int)(param_1->field_0x8));
+      iVar1 = FUN_104e4bc4((int)(param_1->field_0x8));
       aiStack_14[0] = aiStack_14[0] - iVar1;
     }
     uVar5 = aiStack_14[0] * 4;
@@ -89,14 +89,14 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
     else {
       aiStack_14[2] = 0;
       iVar1 = heap_alloc_2(uVar5 + 4);
-      iVar3 = (*(code *)0x104e048a/*ROM*/)(param_1->field_0x0);
+      iVar3 = FUN_104e048a((int)(param_1->field_0x0));
       if (iVar3 == 0) {
         iVar3 = param_1->field_0x8;
         *piVar6 = 0;
         iVar3 = query_object_array_for_value(iVar3,iVar1,uVar5,aiStack_14 + 2,*piVar6);
       }
       else {
-        iVar3 = (*(code *)0x104e048a/*ROM*/)(param_1->field_0x0);
+        iVar3 = FUN_104e048a((int)(param_1->field_0x0));
         if (iVar3 == -1) {
           iVar3 = 100;
         }
@@ -115,7 +115,7 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
         copy_row_blocks_to_buffer(puVar2,iVar1,0x10,4,*piVar6);
       }
       if (iVar1 != 0) {
-        heap_free_2(iVar1);
+        heap_free_2((cls_105c0074 *)iVar1);
       }
     }
   }

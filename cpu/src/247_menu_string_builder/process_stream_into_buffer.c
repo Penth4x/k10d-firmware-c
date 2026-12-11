@@ -65,7 +65,7 @@ uint32_t process_stream_into_buffer(uint32_t param_1,int *param_2,uint32_t param
             (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,1);
           }
           else {
-            (*(code *)0x104d5c94/*ROM*/)(iVar1,1);
+            FUN_104d5c94((int)(iVar1), (uint8_t)(1));
             cls_105bb0b8_new(&_cfg_8c.cStack_2c);
             iVar1 = check_and_process_two_params(param_2,&_cfg_8c.cStack_2c,(char *)0x105ba844/*ROM*/);
             if (iVar1 != 0) {

@@ -75,9 +75,9 @@ LAB_104bd932:
       check_and_zero_two_buffers(pcVar7);
       iStack_1c = invoke_object_method_with_lock((int)(param_1),(uint32_t)(sVar1),(uint32_t)(pcVar7));
       if (iStack_1c != 0) {
-        uVar5 = (*(code *)0x1047e4e6/*ROM*/)(pcVar7);
+        uVar5 = FUN_1047e4e6((int *)(pcVar7));
         *(uint16_t *)(param_1 + 0xeb82) = uVar5;
-        uVar6 = (*(code *)0x1047e4aa/*ROM*/)(pcVar7,__frv_reg_unset(5));
+        uVar6 = FUN_1047e4aa((int *)(pcVar7), (int)(__frv_reg_unset(5)));
         *(ushort *)(param_1 + 0xeb86) = uVar6;
         uVar3 = (uint)*(byte *)(param_1 + 0xeb88);
         iVar13 = (int)(uVar6 - 1) % (int)uVar3;

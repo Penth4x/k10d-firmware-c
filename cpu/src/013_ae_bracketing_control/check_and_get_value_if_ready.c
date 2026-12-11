@@ -26,7 +26,7 @@ uint32_t check_and_get_value_if_ready(cls_10557a18 *obj)
 
   sub_obj = (void *)((int)obj + 0x1c);
   set_second_byte_of_struct((int)sub_obj, 6);
-  (*(code *)0x1051e8d0/*ROM*/)(sub_obj, 2, 3);
+  FUN_1051e8d0((int)(sub_obj), (uint8_t)(2), (uint8_t)(3));
   alloc_status = allocate_and_init_buffer_1036bd76(obj, 2, sub_obj);
   if (alloc_status == 1) {
     ready_flag = read_byte_at_offset_four_1051e91e((int)sub_obj);

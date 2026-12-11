@@ -18,7 +18,7 @@
 void reset_object_state_fields_1047dd22(cls_105aadf4 *param_1)
 
 {
-  (*(code *)0x1047dfc8/*ROM*/)(param_1);
+  FUN_1047dfc8((uint32_t *)(param_1));
   param_1->field_0x120 = 0;
   param_1->field_0x12c = 0;
   param_1->field_0x12e = 0;

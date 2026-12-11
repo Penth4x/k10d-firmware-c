@@ -33,7 +33,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   uint8_t auStack_48 [4];
   
   puVar7 = auStack_48;
-  puVar1 = (uint8_t *)(*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,4);
+  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(4));
   *puVar1 = 0;
   puVar1[1] = 1;
   puVar1[2] = 5;
@@ -50,7 +50,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[0xd] = 0;
   puVar1[0xe] = 0;
   puVar1[0xf] = 0;
-  puVar1 = (uint8_t *)(*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,5);
+  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(5));
   *puVar1 = 0;
   puVar1[1] = 1;
   puVar1[2] = 2;
@@ -63,7 +63,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[9] = 9;
   puVar1[10] = 10;
   puVar1[0xb] = 0xb;
-  puVar1 = (uint8_t *)(*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,6);
+  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(6));
   *puVar1 = 0;
   puVar1[1] = 2;
   puVar1[2] = 1;
@@ -80,14 +80,14 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[0xd] = 0;
   puVar1[0xe] = 1;
   puVar1[0xf] = 0x7d;
-  iVar2 = (*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,7);
+  iVar2 = (int)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(7));
   iVar3 = 0xa2;
   do {
     iVar6 = iVar3 + -1;
     *(uint8_t *)(iVar6 + iVar2) = *(uint8_t *)(iVar3 + 0x105d4afd/*ROM*/);
     iVar3 = iVar6;
   } while (iVar6 != 0);
-  puVar1 = (uint8_t *)(*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,8);
+  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(8));
   *puVar1 = 0;
   puVar1[1] = 3;
   puVar1[2] = 1;
@@ -104,7 +104,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[0xd] = 0;
   puVar1[0xe] = 0;
   puVar1[0xf] = 0;
-  puVar1 = (uint8_t *)(*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,9);
+  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(9));
   *puVar1 = 0;
   puVar1[1] = 1;
   puVar1[2] = 2;
@@ -117,7 +117,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[9] = 9;
   puVar1[10] = 10;
   puVar1[0xb] = 0xb;
-  puVar1 = (uint8_t *)(*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,10);
+  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(10));
   *puVar1 = 0;
   puVar1[1] = 2;
   puVar1[2] = 1;
@@ -134,15 +134,15 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[0xd] = 1;
   puVar1[0xe] = 2;
   puVar1[0xf] = 0x77;
-  iVar2 = (*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,0xb);
+  iVar2 = (int)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(0xb));
   iVar3 = 0xa2;
   do {
     iVar6 = iVar3 + -1;
     *(uint8_t *)(iVar6 + iVar2) = *(uint8_t *)(iVar3 + 0x105d4bcd/*ROM*/);
     iVar3 = iVar6;
   } while (iVar6 != 0);
-  iVar3 = (*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,0);
-  iVar2 = (*(code *)0x104536e2/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,1);
+  iVar3 = (int)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(0));
+  iVar2 = (int)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(1));
   if (param_2 < 0x1389) {
     uVar5 = 500000;
   }
@@ -223,10 +223,10 @@ void initialize_white_balance_tables(int param_1,uint param_2)
     iVar6 = iVar6 + 4;
   }
   iVar3 = *(int *)(param_1 + 0x14);
-  (*(code *)0x104534d2/*ROM*/)(iVar3 + 0x11,0,1,1, 1);   /* stack args: stock stores them at @(r15+3) */
+  FUN_104534d2((uint32_t)(iVar3 + 0x11), (byte)(0), (byte)(1), (byte)(1), (char)(1));   /* stack args: stock stores them at @(r15+3) */
   iVar3 = *(int *)(param_1 + 0x14);
-  (*(code *)0x1045350a/*ROM*/)(iVar3 + 0x11,0,1,1, 1);   /* stack args: stock stores them at @(r15+3) */
+  FUN_1045350a((uint32_t)(iVar3 + 0x11), (byte)(0), (byte)(1), (byte)(1), (byte)(1));   /* stack args: stock stores them at @(r15+3) */
   iVar3 = *(int *)(param_1 + 0x14);
-  (*(code *)0x10453546/*ROM*/)(iVar3 + 0x11,0,1,1, 1);   /* stack args: stock stores them at @(r15+3) */
+  FUN_10453546((uint32_t)(iVar3 + 0x11), (byte)(0), (byte)(1), (byte)(1), (char)(1));   /* stack args: stock stores them at @(r15+3) */
   return;
 }

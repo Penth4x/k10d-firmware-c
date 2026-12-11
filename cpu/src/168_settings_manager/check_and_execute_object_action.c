@@ -23,7 +23,7 @@ int check_and_execute_object_action(void *param_1)
   bool bVar2;
   int iVar3;
   
-  iVar1 = (*(code *)0x10477f54/*ROM*/)(*(uint32_t *)((int)param_1 + 0x50));
+  iVar1 = FUN_10477f54((int)(*(uint32_t *)((int)param_1 + 0x50)));
   iVar3 = 0;
   if ((((iVar1 == 0) && (iVar1 = FUN_1047e63e((int)param_1 + 0x48), iVar1 != 0)) &&
       (bVar2 = check_and_cleanup_object_field(param_1), bVar2)) &&

@@ -26,7 +26,7 @@ cls_10557b38 * initialize_object_with_virtual_call_1036927e(cls_10557b38 *obj)
 
   query_result = query_state_and_flag_range(obj, (uint32_t *)0x0);
   if (query_result == 0) {
-    (*(code *)0x1036a736/*ROM*/)(obj);
+    FUN_1036a736((int)(obj));
     store_mode_flag_at_offset_0x2ac(obj);
     update_viewfinder_overlay_params(obj);
     init_object_state_from_ram_flags(obj);

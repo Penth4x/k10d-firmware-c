@@ -16,6 +16,6 @@
 void call_function_with_offset_arg_10484dec(int param_1)
 
 {
-  (*(code *)0x104284dc/*ROM*/)(param_1 + 0x14,__frv_reg_unset(5),__frv_reg_unset(6));
+  ((void (*)())FUN_104284dc)((int)(param_1 + 0x14), (int)(__frv_reg_unset(5)), (int)(__frv_reg_unset(6)));
   return;
 }

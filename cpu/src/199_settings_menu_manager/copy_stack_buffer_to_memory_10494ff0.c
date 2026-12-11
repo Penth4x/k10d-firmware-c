@@ -17,7 +17,7 @@ void copy_stack_buffer_to_memory_10494ff0(uint32_t param_1,int param_2,uint32_t 
   } _cfg_14;
   int iVar2;
   
-  (*(code *)0x1045c290/*ROM*/)(_cfg_14.auStack_10,param_2 + 0x80);
+  FUN_1045c290((int)(_cfg_14.auStack_10), (int)(param_2 + 0x80));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

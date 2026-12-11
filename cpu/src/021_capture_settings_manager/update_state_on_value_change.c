@@ -20,7 +20,7 @@ void update_state_on_value_change(cls_10557d80 *param_1)
   
   iVar6 = param_1->field_0x18;
   uVar1 = get_or_create_singleton_object_1036c796();
-  iVar2 = read_array_element_bounded(uVar1,7);
+  iVar2 = read_array_element_bounded((uint32_t *)uVar1,7);
   if (iVar6 != iVar2) {
     puVar7 = &param_1->field_0x1c;
     bVar5 = read_byte_at_offset_five_1051e50e((int)puVar7);

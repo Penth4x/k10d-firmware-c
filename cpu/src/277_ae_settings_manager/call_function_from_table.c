@@ -11,6 +11,6 @@ uint32_t call_function_from_table(int param_1,int param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1051f00e/*ROM*/)(*(uint32_t *)(param_1 + 0xc + param_2 * 4));
+  uVar1 = FUN_1051f00e((int)(*(uint32_t *)(param_1 + 0xc + param_2 * 4)));
   return uVar1;
 }

@@ -19,7 +19,7 @@
 void reset_field_at_offset_0x9c(cls_105bb314 *param_1)
 
 {
-  (*(code *)0x1052bdd2/*ROM*/)(&param_1->field_0x9c,0);
+  FUN_1052bdd2((int)(&param_1->field_0x9c), (uint8_t)(0));
   check_flag_and_call_helper_104d849a((uint)&param_1->field_0x9c);
   return;
 }

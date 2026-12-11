@@ -9,7 +9,7 @@
 uint invoke_virtual_method_and_return_flag(int param_1,void *param_2,int param_3,int param_4)
 
 {
-  (*(code *)0x104e1658/*ROM*/)
-            (*(int *)(param_1 + 0xc + *(int *)(param_1 + 0x14) * 4) + param_3,param_2,param_4);
+  FUN_104e1658
+            (*(int *)(param_1 + 0xc + *(int *)(param_1 + 0x14) * 4) + param_3,(int)param_2,param_4);
   return param_4 - 1U >> 1;
 }

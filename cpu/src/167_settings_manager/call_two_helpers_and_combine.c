@@ -20,8 +20,8 @@ uint32_t call_two_helpers_and_combine(int param_1,uint32_t param_2)
   uint32_t uVar1;
   uint32_t uVar2;
   
-  uVar1 = (*(code *)0x10478e56/*ROM*/)(*(uint32_t *)(param_1 + 4));
-  uVar2 = (*(code *)0x10478c52/*ROM*/)(*(uint32_t *)(param_1 + 4));
-  uVar1 = (*(code *)0x104df5cc/*ROM*/)(param_2,uVar1,uVar2);
+  uVar1 = FUN_10478e56((int)(*(uint32_t *)(param_1 + 4)));
+  uVar2 = FUN_10478c52((int)(*(uint32_t *)(param_1 + 4)));
+  uVar1 = FUN_104df5cc((int *)(param_2), (int)(uVar1), (int)(uVar2));
   return uVar1;
 }

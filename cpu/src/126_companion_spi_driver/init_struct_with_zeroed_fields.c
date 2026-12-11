@@ -15,6 +15,6 @@ void init_struct_with_zeroed_fields(int param_1)
   **(uint8_t **)(param_1 + 0x30) = 0;
   **(uint8_t **)(param_1 + 0x20) = 0x30;
   *(uint16_t *)(param_1 + 0x3c) = 0;
-  (*(code *)0x1044175a/*ROM*/)(*(uint32_t *)(param_1 + 0x1c));
+  FUN_1044175a((int)(*(uint32_t *)(param_1 + 0x1c)));
   return;
 }

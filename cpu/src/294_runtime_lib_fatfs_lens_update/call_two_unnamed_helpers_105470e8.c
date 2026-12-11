@@ -17,6 +17,6 @@ void call_two_unnamed_helpers_105470e8(void)
 
 {
   iterate_lens_fw_update_entries();
-  empty_noop_function_1045bc0c();
+  empty_noop_function_1045bc0c(0);
   return;
 }

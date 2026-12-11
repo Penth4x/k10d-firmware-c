@@ -42,7 +42,7 @@ LAB_104c91d8:
     cls_105b9458_delete(&_cfg_22c.cStack_22c,2);
     return false;
   }
-  uVar1 = (*(code *)0x104c287e/*ROM*/)(*(uint32_t *)(param_1 + 0xd8),2);
+  uVar1 = FUN_104c287e((int)(*(uint32_t *)(param_1 + 0xd8)), (int)(2));
   iVar2 = init_buffer_with_pool_alloc(&_cfg_22c.cStack_22c,uVar1);
   if (iVar2 == 0) {
     uVar1 = 3;
@@ -55,7 +55,7 @@ LAB_104c91d8:
   eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
   iVar2 = *(int *)(param_1 + 0x48);
   uVar3 = get_aligned_next_pointer((int)&_cfg_22c.cStack_22c);
-  uVar1 = (*(code *)0x104bcd52/*ROM*/)(&_cfg_22c.cStack_22c);
+  uVar1 = FUN_104bcd52((int *)(&_cfg_22c.cStack_22c));
   uVar8 = *(uint32_t *)(*(int *)(param_1 + 0xd8) + 8);
   *piVar10 = uVar1;
   piVar10[1] = uVar8;
@@ -76,7 +76,7 @@ LAB_104c91d8:
   if (!bVar6) {
     *(uint32_t *)(param_1 + 0x214) = 0;
     iVar2 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48));
-    if ((iVar2 == 0) && (iVar2 = (*(code *)0x104bcec2/*ROM*/)(*(uint32_t *)(param_1 + 0x48)), iVar2 != 0)
+    if ((iVar2 == 0) && (iVar2 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)
        ) {
       *(uint32_t *)(param_1 + 0x214) = 3;
     }
@@ -90,7 +90,7 @@ LAB_104c91d8:
   (*(int *)&_cfg_22c.auStack_10[0]) = 1;
   uVar8 = *(uint32_t *)(param_1 + 0x4c);
   uVar3 = get_aligned_next_pointer((int)&_cfg_22c.cStack_22c);
-  uVar1 = (*(code *)0x104bcd52/*ROM*/)(&_cfg_22c.cStack_22c);
+  uVar1 = FUN_104bcd52((int *)(&_cfg_22c.cStack_22c));
   *piVar10 = (int)(int *)&_cfg_22c.auStack_10[0];
   bVar5 = init_struct_and_call_two_helpers(uVar8,uVar3,uVar1,_cfg_22c.auStack_18,(uint32_t *)*piVar10);
   bVar6 = false;
@@ -108,7 +108,7 @@ LAB_104c91d8:
     }
     uVar7 = *(uint32_t *)(param_1 + 0x4c);
     uVar3 = get_aligned_next_pointer((int)&_cfg_22c.cStack_22c);
-    uVar8 = (*(code *)0x104bcd52/*ROM*/)(&_cfg_22c.cStack_22c);
+    uVar8 = FUN_104bcd52((int *)(&_cfg_22c.cStack_22c));
     iVar2 = *(int *)(param_1 + 0xbc);
     uVar1 = *(uint32_t *)(iVar2 + 0x24);
     uVar9 = *(uint32_t *)(iVar2 + 0x28);

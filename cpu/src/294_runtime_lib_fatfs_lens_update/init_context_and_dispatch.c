@@ -35,7 +35,7 @@ uint64_t init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,
       if (*(short *)(*(int *)(iStack_c + 100) + 0xe) == 0) {
         *param_2 = *(uint32_t *)(iStack_c + 0x10);
         *param_3 = *(int *)(iStack_c + 0x4c) + -2;
-        puVar1 = (uint32_t *)(*(code *)0x1053db52/*ROM*/)(iStack_c,param_4);
+        puVar1 = (uint32_t *)FUN_1053db52((int)(iStack_c), (uint32_t *)(param_4));
         puVar2 = puVar1;
       }
       else {

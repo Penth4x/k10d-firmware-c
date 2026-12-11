@@ -1,0 +1,15 @@
+/* @k10d FUN_10456ed6 @ 0x10456ed6
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
+ * unit: 127_rtos_kernel_services (address-natural: after FUN_10456eb6 0x10456eb6)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+uint FUN_10456ed6(int *param_1)
+
+{
+  return *(uint *)(*param_1 + 0x34) & 0x3ffffff;
+}

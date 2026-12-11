@@ -22,8 +22,8 @@ void reset_object_fields_and_call_vtable(int param_1)
 
 {
   set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff1,0x80);
-  (*(code *)0x10453492/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,1);
-  (*(code *)0x10452b14/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
+  FUN_10453492((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(1));
+  FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   set_ram_flag_40030001(*(int *)(param_1 + 0x14) + 0x11,0);
   set_bit_14_in_ram40030400(*(int *)(param_1 + 0x14) + 0x10,0);
   delete_signal_semaphore((int *)(param_1 + 0x1c));

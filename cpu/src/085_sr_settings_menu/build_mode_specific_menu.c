@@ -345,11 +345,11 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     iVar3 = setting_get(param_1->field_0x8,0xb2);
     if (iVar3 == 1) {
       uVar9 = get_setting_by_index((int)param_1,0x4f);
-      uVar9 = (*(code *)0x1045b18e/*ROM*/)(uVar4,uVar9);
+      uVar9 = FUN_1045b18e((uint32_t)(uVar4), (uint32_t)(uVar9));
     }
     else {
       uVar9 = get_setting_by_index((int)param_1,0x4f);
-      uVar9 = (*(code *)0x1045b164/*ROM*/)(uVar4,uVar9);
+      uVar9 = FUN_1045b164((uint32_t)(uVar4), (uint32_t)(uVar9));
     }
     iVar3 = map_index_to_offset_1045a954(uVar4,uVar5,uVar9);
     uVar11 = (ushort)(iVar3 / 10);

@@ -16,7 +16,7 @@ uint32_t allocate_buffer_from_descriptor_104e653e(int param_1,int param_2)
     uVar1 = 0;
   }
   else {
-    (*(code *)0x10521296/*ROM*/)(param_1 + 0x2c,param_2);
+    FUN_10521296((int)(param_1 + 0x2c), (int)(param_2));
     iVar2 = *(int *)(param_2 + 0x2c0);
     *(int *)(param_1 + 0x1c) = iVar2;
     if (iVar2 == 0) {
@@ -24,7 +24,7 @@ uint32_t allocate_buffer_from_descriptor_104e653e(int param_1,int param_2)
     }
     else {
       if (*(int *)(param_1 + 0x24) != 0) {
-        heap_free_2(*(int *)(param_1 + 0x24));
+        heap_free_2(*(cls_105c0074 **)(param_1 + 0x24));
       }
       uVar1 = heap_alloc_2(*(int *)(param_1 + 0x1c) + 3U & 0xfffffffc);
       *(uint32_t *)(param_1 + 0x24) = uVar1;

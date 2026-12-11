@@ -9,7 +9,7 @@
 void call_two_functions_on_object_10484c9c(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  (*(code *)0x10428b2c/*ROM*/)(param_1 + 0x14,param_2,param_3,param_4);
-  (*(code *)0x10428b2c/*ROM*/)(*(uint32_t *)(param_1 + 0xc),param_2,param_3,param_4);
+  FUN_10428b2c((int)(param_1 + 0x14), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
+  FUN_10428b2c((int)(*(uint32_t *)(param_1 + 0xc)), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
   return;
 }

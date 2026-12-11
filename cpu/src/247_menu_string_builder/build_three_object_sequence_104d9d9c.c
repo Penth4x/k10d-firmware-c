@@ -39,7 +39,7 @@ uint32_t build_three_object_sequence_104d9d9c(uint32_t param_1,void *param_2,uin
       iVar1 = adjust_pointer_by_offset(param_3,1);
       call_helper_with_offset_arg_104d7d66(iVar1,&_cfg_68.cStack_48);
       uVar2 = adjust_pointer_by_offset(param_3,1);
-      (*(code *)0x104d7d88/*ROM*/)(uVar2,1);
+      FUN_104d7d88((int)(uVar2), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_68.cStack_28);
       iVar1 = check_and_process_two_params(param_2,&_cfg_68.cStack_28,(char *)0x105ba628/*ROM*/);
       if (iVar1 != 0) {

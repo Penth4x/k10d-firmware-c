@@ -24,10 +24,10 @@ void call_seven_object_methods(uint8_t *param_1)
   
   puVar1 = param_1 + 0x165;
   read_first_byte_1044ba24(puVar1);
-  (*(code *)0x1044ba28/*ROM*/)(puVar1);
-  (*(code *)0x1044ba2c/*ROM*/)(puVar1);
-  (*(code *)0x1044ba30/*ROM*/)(puVar1);
-  (*(code *)0x1044ba36/*ROM*/)(puVar1);
+  FUN_1044ba28((int)(puVar1));
+  FUN_1044ba2c((int)(puVar1));
+  FUN_1044ba30((int)(puVar1));
+  FUN_1044ba36((int)(puVar1));
   compute_value_from_high_nibble((int)puVar1);
   get_low_three_bits((int)puVar1);
   return;

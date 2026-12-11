@@ -46,7 +46,7 @@ int write_data_blocks_to_device(uint32_t param_1)
   }
   else {
     *in_stack_00000018 = 0;
-    iVar1 = (*(code *)0x10538c70/*ROM*/)(param_1,&frame_.piStack_c);
+    iVar1 = FUN_10538c70((uint32_t)(param_1), (int *)(&frame_.piStack_c));
     if (iVar1 == 0) {
       if (*(int *)(*frame_.piStack_c + 8) == 2) {
         if ((*(ushort *)((int)frame_.piStack_c + 6) & 1) == 0) {

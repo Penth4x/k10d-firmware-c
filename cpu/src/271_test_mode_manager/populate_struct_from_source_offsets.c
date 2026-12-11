@@ -19,7 +19,7 @@
 void populate_struct_from_source_offsets(int param_1,uint *param_2)
 
 {
-  (*(code *)0x10508af0/*ROM*/)(param_2);
+  FUN_10508af0((int)(param_2));
   *param_2 = (uint)(*(char *)(param_1 + 0x695) == '\0');
   param_2[0x39] = param_1 + 0x148;
   param_2[1] = (uint)*(ushort *)(param_1 + 0x124);

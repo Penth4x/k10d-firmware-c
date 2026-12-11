@@ -48,14 +48,14 @@ int compare_two_short_arrays(int param_1,short *param_2,short *param_3)
         cVar3 = read_byte_at_offset_1051ed64(param_2,iVar2);
         if ((cVar3 != '\0') && (cVar3 = read_byte_at_offset_1051ed64(param_3,iVar2), cVar3 != '\0')) {
           iVar1 = find_first_active_entry((int)param_2,iVar2);
-          (*(code *)0x104c289e/*ROM*/)(puVar4,iVar1);
+          FUN_104c289e((int)(puVar4), (int)(iVar1));
           iVar1 = 8;
           do {
             iVar1 = iVar1 + -1;
             auStack_20[iVar1] = puVar4[iVar1];
           } while (iVar1 != 0);
           iVar2 = find_first_active_entry((int)param_3,iVar2);
-          (*(code *)0x104c289e/*ROM*/)(puVar4,iVar2);
+          FUN_104c289e((int)(puVar4), (int)(iVar2));
           iVar2 = 8;
           do {
             iVar1 = iVar2 + -1;

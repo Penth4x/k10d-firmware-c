@@ -16,6 +16,6 @@
 void call_function_with_offset_arg_10393df4(int param_1)
 
 {
-  (*(code *)0x10399fb8/*ROM*/)(param_1 + 8);
+  FUN_10399fb8((int)(param_1 + 8));
   return;
 }

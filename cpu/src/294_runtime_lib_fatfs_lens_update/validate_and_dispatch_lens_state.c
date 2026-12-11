@@ -23,7 +23,7 @@ int validate_and_dispatch_lens_state(uint32_t param_1)
   uintptr_t sp;
   int *piStack_c;
   
-  iVar2 = (*(code *)0x10538c70/*ROM*/)(param_1,&piStack_c);
+  iVar2 = FUN_10538c70((uint32_t)(param_1), (int *)(&piStack_c));
   if (iVar2 == 0) {
     if (*(int *)(*piStack_c + 8) == 2) {
       iVar3 = *(int *)(*piStack_c + 0xc);
@@ -33,7 +33,7 @@ int validate_and_dispatch_lens_state(uint32_t param_1)
             (iVar2 = validate_and_swap_block_fields((void *)(iVar3),(int *)(*piStack_c + 0x10),(void *)(piStack_c)), iVar2 == 0)))) {
           piVar4 = (int *)*piStack_c;
           uVar1 = *(uint16_t *)(piStack_c + 1);
-          iVar2 = (*(code *)0x10538c98/*ROM*/)(param_1);
+          iVar2 = FUN_10538c98((uint32_t)(param_1));
           if (iVar2 == 0) {
             iVar2 = decrement_lens_update_step(uVar1,piVar4);
           }

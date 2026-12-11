@@ -26,7 +26,7 @@ int FUN_10544148(void *param_1)
       }
       iVar2 = 1;
     }
-    iVar1 = (*(code *)0x1053e63c/*ROM*/)(uStack_10);
+    iVar1 = FUN_1053e63c((int)(uStack_10));
     if ((iVar1 == 0) && (iVar1 = init_lens_update_context_10537c34((uint8_t *)uStack_10,iVar2), iVar2 == 1)) {
       iVar1 = -6;
     }

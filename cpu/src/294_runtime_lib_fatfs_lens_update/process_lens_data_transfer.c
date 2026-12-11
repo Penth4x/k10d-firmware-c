@@ -127,7 +127,7 @@ int process_lens_data_transfer(void *param_1)
         _cfg_2c.uStack_2c = *(uint32_t *)((int)param_1 + 0x28);
         _cfg_2c.uStack_28 = 1;
         _cfg_2c.uStack_24 = 1;
-        iVar2 = (*(code *)0x1053a6e2/*ROM*/)(param_1,&_cfg_2c.uStack_2c,auStack_38);
+        iVar2 = FUN_1053a6e2((void *)(param_1), (int *)(&_cfg_2c.uStack_2c), (void *)(auStack_38));
         if (iVar2 != 0) {
           return iVar2;
         }

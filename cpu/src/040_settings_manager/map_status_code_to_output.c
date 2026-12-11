@@ -26,13 +26,13 @@ uint32_t map_status_code_to_output(void *param_1,uint32_t *param_2)
   *param_2 = 0xffffffff;
   iVar1 = get_value_from_object();
   uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
-  (*(code *)0x104d794a/*ROM*/)(compute_struct_offset_104d6852(uVar2,1));
-  iVar1 = (*(code *)0x104d730e/*ROM*/)();
+  FUN_104d794a((int)(compute_struct_offset_104d6852(uVar2,1)));
+  iVar1 = ((uint32_t (*)())FUN_104d730e)();
   if ((iVar1 == 2) || (iVar1 == 1)) {
     iVar1 = get_value_from_object();
     uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
-    (*(code *)0x104d7952/*ROM*/)(compute_struct_offset_104d6852(uVar2,1));
-    uVar2 = (*(code *)0x104d7504/*ROM*/)();
+    FUN_104d7952((int)(compute_struct_offset_104d6852(uVar2,1)));
+    uVar2 = ((uint32_t (*)())FUN_104d7504)();
     switch(uVar2) {
     case 2:
       *param_2 = 1;

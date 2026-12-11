@@ -115,8 +115,8 @@ void populate_struct_from_global_block(cls_10557f3c *obj)
     dispatch_event_and_return_offset(obj, &global_block_ptr, 0);
   }
   obj_base2 = (int)obj + 0x80;
-  field_val = (*(code *)0x104c285c/*ROM*/)(global_block_ptr, 2);
-  field_val2 = (*(code *)0x104c286c/*ROM*/)(global_block_ptr, 2);
+  field_val = FUN_104c285c((int)(global_block_ptr), (int)(2));
+  field_val2 = FUN_104c286c((int)(global_block_ptr), (int)(2));
   field_val3 = init_sram_block_and_store_param(obj);
   register_and_select_menu_items_1038af1c(obj_base2, field_val, field_val2, field_val3);
   field_val = read_struct_field_at_index_104c2890(global_block_ptr, 5);
@@ -124,7 +124,7 @@ void populate_struct_from_global_block(cls_10557f3c *obj)
   field_val = read_struct_field_at_index_104c2890((void *)0x80015d38/*SDRAM*/, 4);
   register_and_dispatch_menu_mode_1038b278(obj_base2, field_val);
   obj_base = read_struct_field_at_index_104c2890((void *)0x80015d38/*SDRAM*/, 0x2c);
-  (*(code *)0x104c289e/*ROM*/)(config_block, 0x80015d38/*SDRAM*/);
+  FUN_104c289e((int)(config_block), (int)(0x80015d38/*SDRAM*/));
   status_word = get_setting_0xa3_with_refresh((int *)0x800158d4/*SDRAM*/);
   field_val = get_setting_0xa4_with_refresh((int *)0x800158d4/*SDRAM*/);
   scratch_byte[3] = (char)field_val;

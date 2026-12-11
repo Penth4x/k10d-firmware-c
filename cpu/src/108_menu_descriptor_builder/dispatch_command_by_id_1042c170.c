@@ -147,13 +147,13 @@ LAB_1042c27a:
     uVar11 = 0;
     iStack_108 = 7;
     do {
-      uVar12 = (*(code *)0x1045fa7a/*ROM*/)(auStack_70,uVar11 & 0xff,0xff);
+      uVar12 = FUN_1045fa7a((int)(auStack_70), (int)(uVar11 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11);
-      uVar12 = (*(code *)0x1045fa7a/*ROM*/)(auStack_70,uVar11 + 1 & 0xff,0xff);
+      uVar12 = FUN_1045fa7a((int)(auStack_70), (int)(uVar11 + 1 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11 + 1);
-      uVar12 = (*(code *)0x1045fa7a/*ROM*/)(auStack_70,uVar11 + 2 & 0xff,0xff);
+      uVar12 = FUN_1045fa7a((int)(auStack_70), (int)(uVar11 + 2 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11 + 2);
-      uVar12 = (*(code *)0x1045fa7a/*ROM*/)(auStack_70,uVar11 + 3 & 0xff,0xff);
+      uVar12 = FUN_1045fa7a((int)(auStack_70), (int)(uVar11 + 3 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11 + 3);
       uVar11 = uVar11 + 4;
       iStack_108 = iStack_108 + -1;
@@ -400,8 +400,8 @@ LAB_1042ccc6:
       uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
       uVar11 = (uVar11 >> 2) + 1;
     }
-    empty_stub_function_103b76f0();
-    empty_noop_stub_103b76f2();
+    empty_stub_function_103b76f0(0);
+    empty_noop_stub_103b76f2(0);
     set_struct_field_at_offset_4(param_3,uVar11);
     iVar6 = get_or_create_singleton_object_10470d84();
     uVar15 = *(uint32_t *)(iVar6 + 4);

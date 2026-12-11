@@ -12,7 +12,7 @@ uint32_t map_status_code_to_index(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = (*(code *)0x104536d8/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11);
+  iVar1 = FUN_104536d8((uint32_t)(*(int *)(param_1 + 0x14) + 0x11));
   if (iVar1 == 1) {
     uVar2 = 0;
   }

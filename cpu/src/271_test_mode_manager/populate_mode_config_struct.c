@@ -11,7 +11,7 @@ void populate_mode_config_struct(int param_1,int *param_2)
 {
   int iVar1;
   
-  (*(code *)0x10508af0/*ROM*/)(param_2);
+  FUN_10508af0((int)(param_2));
   if (*(char *)(param_1 + 0x28) == '\0') {
     if (*(char *)(param_1 + 0x694) == '\0') {
       *param_2 = 3;

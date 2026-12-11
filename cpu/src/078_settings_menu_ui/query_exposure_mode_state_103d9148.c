@@ -80,7 +80,7 @@ uint32_t query_exposure_mode_state_103d9148(cls_1059656c *param_1,int param_2)
         uVar2 = uVar2 + 3;
       } while (-1 < iVar1);
       uVar5 = _frm.auStack_44[uVar4];
-      empty_virtual_method();
+      empty_virtual_method(0);
       return uVar5;
     }
     if (param_2 == 0x1800034) {

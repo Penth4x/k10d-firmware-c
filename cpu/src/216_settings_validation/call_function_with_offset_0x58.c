@@ -11,6 +11,6 @@
 void call_function_with_offset_0x58(cls_105b8354 *param_1)
 
 {
-  (*(code *)0x104b73c6/*ROM*/)(param_1->field_0x58);
+  FUN_104b73c6((int)(param_1->field_0x58));
   return;
 }

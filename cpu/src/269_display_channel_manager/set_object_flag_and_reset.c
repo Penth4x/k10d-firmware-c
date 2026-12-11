@@ -10,7 +10,7 @@ void set_object_flag_and_reset(int *param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    (*(code *)0x10459608/*ROM*/)(param_1);
+    FUN_10459608((int *)(param_1));
   }
   else {
     param_1[5] = 0;

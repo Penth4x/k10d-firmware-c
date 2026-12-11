@@ -26,8 +26,7 @@ uint dispatch_param_based_on_flag(int param_1,void *param_2,void *param_3)
   copy_large_struct((uint32_t *)((int)param_3 + 0x34),(uint32_t *)((int)param_2 + 0x34));
   uVar3 = 0;
   *(uint32_t *)((int)param_3 + 0x18) = *(uint32_t *)((int)param_2 + 0x18);
-  iVar1 = (*(code *)0x104c284c/*ROM*/)
-                    ((uint32_t *)((int)param_2 + 0x34),*(uint32_t *)((int)param_2 + 0x18));
+  iVar1 = FUN_104c284c((int)((int)param_2 + 0x34), (int)(*(uint32_t *)((int)param_2 + 0x18)));
   if (*(int *)(iVar1 + 0x1c) == 1) {
     bVar2 = process_event_with_fallback(param_1,(int)param_2,param_3);
     uVar3 = (uint)bVar2;

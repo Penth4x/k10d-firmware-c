@@ -15,16 +15,16 @@ uint32_t dispatch_event_to_object_slots(cls_105b6d94 *param_1,int param_2,uint32
   cls_105a7014 cStack_14;
   
   if (param_2 == 0xb0001) {
-    empty_stub_function_103b76f0();
-    empty_noop_stub_103b76f2();
+    empty_stub_function_103b76f0(0);
+    empty_noop_stub_103b76f2(0);
     piVar1 = (int *)(param_1->field_0x24);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0001,param_3);
     }
   }
   else if (param_2 == 0xb0002) {
-    empty_stub_function_103b76f0();
-    empty_noop_stub_103b76f2();
+    empty_stub_function_103b76f0(0);
+    empty_noop_stub_103b76f2(0);
     piVar1 = (int *)(param_1->field_0x28);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0002,param_3);

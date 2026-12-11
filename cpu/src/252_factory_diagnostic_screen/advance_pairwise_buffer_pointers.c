@@ -12,11 +12,11 @@ int advance_pairwise_buffer_pointers(int *param_1)
   int iVar1;
   
   if (param_1[4] < *param_1) {
-    (*(code *)0x104e6350/*ROM*/)(param_1[10] + param_1[6] * 8,param_1[0xd] + param_1[8],0xd);
+    FUN_104e6350((uint32_t *)(param_1[10] + param_1[6] * 8), (uint32_t)(param_1[0xd] + param_1[8]), (uint8_t)(0xd));
     param_1[8] = param_1[8] + 0xd;
     iVar1 = param_1[6];
     param_1[6] = iVar1 + 1;
-    (*(code *)0x104e384c/*ROM*/)(param_1[0xc] + param_1[4] * 0x2c,param_1[10] + iVar1 * 8);
+    FUN_104e384c((int)(param_1[0xc] + param_1[4] * 0x2c), (uint32_t)(param_1[10] + iVar1 * 8));
     iVar1 = param_1[0xc] + param_1[4] * 0x2c;
     param_1[4] = param_1[4] + 1;
   }

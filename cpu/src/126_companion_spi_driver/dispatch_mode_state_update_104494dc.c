@@ -31,7 +31,7 @@ int dispatch_mode_state_update_104494dc(void *param_1,int param_2,uint param_3,u
   compute_and_store_timeout_value(param_1,0,param_3);
   *(bool *)((int)param_1 + 0x160) = (param_4 & 3) == 0;
   if ((*(int *)((int)param_1 + 0x3c4) == 0) ||
-     (iVar1 = (*(code *)0x104470d8/*ROM*/)((int)param_1 + 0x1a4), iVar1 < 3)) {
+     (iVar1 = FUN_104470d8((byte *)((int)param_1 + 0x1a4)), iVar1 < 3)) {
     if (*(char *)((int)param_1 + 0x160) == '\0') {
       *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
       *piVar2 = 0;

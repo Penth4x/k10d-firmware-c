@@ -12,7 +12,7 @@ uint32_t clamp_index_to_fifteen_105015dc(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = (*(code *)0x10453676/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11);
+  iVar1 = FUN_10453676((uint32_t)(*(int *)(param_1 + 0x14) + 0x11));
   if (iVar1 == 0) {
     uVar2 = 0;
   }

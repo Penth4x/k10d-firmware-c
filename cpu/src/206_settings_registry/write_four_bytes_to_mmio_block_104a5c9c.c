@@ -13,9 +13,9 @@ void write_four_bytes_to_mmio_block_104a5c9c(uint32_t param_1,void *param_2,uint
   uint16_t uVar2;
   uint16_t uVar3;
   
-  uVar1 = (*(code *)0x104a7056/*ROM*/)(param_1,param_3);
-  uVar2 = (*(code *)0x104a7076/*ROM*/)(param_1,uVar1);
-  uVar3 = (*(code *)0x104a7066/*ROM*/)(param_1,param_3);
+  uVar1 = FUN_104a7056((int)(param_1), (int)(param_3));
+  uVar2 = FUN_104a7076((uint32_t)(param_1), (short)(uVar1));
+  uVar3 = FUN_104a7066((int)(param_1), (int)(param_3));
   write_byte_to_struct_offset_104a8be2((int)param_2,0,(char)((ushort)uVar2 >> 8));
   write_byte_to_struct_offset_104a8be2((int)param_2,1,(char)uVar2);
   write_byte_to_struct_offset_104a8be2((int)param_2,2,(char)((ushort)uVar3 >> 8));

@@ -169,7 +169,7 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                 _cfg_78.uStack_74 = uVar5;
                 if (_cfg_ac.iStack_9c != 0) {
                   if (param_2 == 0) {
-                    iVar2 = (*(code *)0x1053d3a6/*ROM*/)(pvStack_10,&_cfg_78.piStack_78);
+                    iVar2 = FUN_1053d3a6((int)(pvStack_10), (int)(&_cfg_78.piStack_78));
                   }
                   else {
                     uVar3 = unsigned_divide(_cfg_ac.iStack_9c - 1,*(uint *)((int)pvStack_10 + 0x10));
@@ -210,18 +210,18 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                   _cfg_78.auStack_60[2] = _cfg_78.auStack_60[0];
                 }
                 _cfg_78.auStack_60[3] = 0;
-                iVar4 = (*(code *)0x10538b86/*ROM*/)(pvStack_10,&_cfg_78.piStack_78,&iStack_1c);
+                iVar4 = FUN_10538b86((int)(pvStack_10), (int *)(&_cfg_78.piStack_78), (uint *)(&iStack_1c));
                 if (iVar4 == 0) {
                   if (((param_2 & 0x200) == 0) || (iVar4 = try_primary_then_fallback_loader(pvStack_10), iVar4 == 0)) {
                     iVar2 = iStack_1c;
                     if (iVar4 < 0) {
-                      (*(code *)0x10538c98/*ROM*/)(__frv_reg_unset(4));
+                      FUN_10538c98((uint32_t)(__frv_reg_unset(4)));
                       decrement_lens_update_step(uVar5,_cfg_78.piStack_78);
                       iVar2 = iVar4;
                     }
                   }
                   else {
-                    (*(code *)0x10538c98/*ROM*/)(iStack_1c);
+                    FUN_10538c98((uint32_t)(iStack_1c));
                     decrement_lens_update_step(uVar5,_cfg_78.piStack_78);
                     iVar2 = iVar4;
                   }

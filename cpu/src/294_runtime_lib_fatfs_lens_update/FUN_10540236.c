@@ -70,7 +70,7 @@ int FUN_10540236(uint32_t param_1,int param_2)
               frame_.uStack_30 = 0;
               frame_.uStack_2c = 0;
               frame_.uStack_28 = 0;
-              iVar2 = (*(code *)0x10538b86/*ROM*/)(frame_.pvStack_1c,&frame_.piStack_58,param_2);
+              iVar2 = FUN_10538b86((int)(frame_.pvStack_1c), (int *)(&frame_.piStack_58), (uint *)(param_2));
               if (iVar2 == 0) {
                 iVar2 = 0;
               }

@@ -33,7 +33,7 @@ uint32_t dispatch_event_with_payload_104cea58(int param_1)
   int iVar1;
   uint32_t uVar2;
   uintptr_t sp;
-  iVar1 = (*(code *)0x104ce65e/*ROM*/)(*(uint32_t *)(param_1 + 0x34));
+  iVar1 = FUN_104ce65e((int)(*(uint32_t *)(param_1 + 0x34)));
   uVar2 = 1;
   if (iVar1 != 0) {
     alloc_and_init_seven_word_struct(&_cfg_24.uStack_24);

@@ -17,7 +17,7 @@ void send_string_in_chunks(uint32_t param_1,char *param_2,void *param_3,void *pa
   iVar2 = count_string_bytes(param_2);
   pvVar3 = (void *)heap_alloc_2(0xc9);
   for (; iVar2 != 0; iVar2 = iVar2 - iVar4) {
-    iVar4 = (*(code *)0x10478a68/*ROM*/)(200,iVar2);
+    iVar4 = FUN_10478a68((uint)(200), (uint)(iVar2));
     iVar1 = iVar4;
     while (iVar1 != 0) {
       iVar1 = iVar1 + -1;

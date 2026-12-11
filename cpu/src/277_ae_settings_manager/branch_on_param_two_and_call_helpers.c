@@ -17,13 +17,13 @@ void branch_on_param_two_and_call_helpers(int param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    (*(code *)0x10440eb0/*ROM*/)(*(uint32_t *)(param_1 + 8));
-    (*(code *)0x104411bc/*ROM*/)(*(uint32_t *)(param_1 + 8));
+    FUN_10440eb0((int)(*(uint32_t *)(param_1 + 8)));
+    FUN_104411bc((int)(*(uint32_t *)(param_1 + 8)));
     DAT_0000044b = 0x1f;
   }
   else {
-    (*(code *)0x10440ec0/*ROM*/)(__frv_reg_unset(4));
-    (*(code *)0x104411cc/*ROM*/)(*(uint32_t *)(param_1 + 8));
+    FUN_10440ec0((int)(__frv_reg_unset(4)));
+    FUN_104411cc((int)(*(uint32_t *)(param_1 + 8)));
     DAT_0000044b = 0x1c;
   }
   return;

@@ -9,6 +9,6 @@
 void call_function_with_second_field_1047a582(int param_1)
 
 {
-  (*(code *)0x10478c52/*ROM*/)(*(uint32_t *)(param_1 + 4));
+  FUN_10478c52((int)(*(uint32_t *)(param_1 + 4)));
   return;
 }

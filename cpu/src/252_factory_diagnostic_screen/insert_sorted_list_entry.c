@@ -34,12 +34,12 @@ void insert_sorted_list_entry(void *param_1,uint param_2,int param_3,int *param_
         if (*(int *)(iVar2 + iVar4) != 0) {
           uVar1 = *(ushort *)(*(int *)(iVar2 + iVar4) + 0x14);
           if (*(ushort *)(piVar7 + 5) == uVar1) {
-            iVar2 = (*(code *)0x104e3858/*ROM*/)(*(uint32_t *)(iVar2 + uVar5 * 4));
+            iVar2 = FUN_104e3858((int)(*(uint32_t *)(iVar2 + uVar5 * 4)));
             if (iVar2 != 0) {
               *(uint8_t *)(*(int *)(uVar5 * 4 + *(int *)((int)param_1 + 0x40)) + 0x16) = 0;
             }
             uStack_14 = (uint)(iVar2 != 0);
-            iVar2 = (*(code *)0x104e3858/*ROM*/)(piVar7);
+            iVar2 = FUN_104e3858((int)(piVar7));
             if (iVar2 != 0) {
               uStack_14 = uStack_14 + 1;
               *(uint8_t *)((int)piVar7 + 0x16) = 0;

@@ -27,7 +27,7 @@ int validate_lens_fw_update_offset(uint32_t param_1)
   if ((2 < in_stack_00000016) || (in_stack_00000018 == (int *)0x0)) {
     return -0x16;
   }
-  iVar2 = (*(code *)0x10538c70/*ROM*/)(param_1,&piStack_c);
+  iVar2 = FUN_10538c70((uint32_t)(param_1), (int *)(&piStack_c));
   if (iVar2 != 0) {
     return iVar2;
   }

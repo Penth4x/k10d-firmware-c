@@ -22,6 +22,6 @@ void call_function_via_two_helpers(uint32_t param_1,uint32_t param_2,uint32_t pa
   
   iVar1 = get_value_from_object();
   iVar1 = add_offset_to_pointer_104df392(iVar1);
-  (*(code *)0x1052bdda/*ROM*/)(iVar1,param_2,param_3);
+  FUN_1052bdda((int)(iVar1), (uint16_t)(param_2), (uint16_t)(param_3));
   return;
 }

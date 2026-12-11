@@ -26,8 +26,8 @@ void toggle_object_state_via_virtual_call_103ac416(void *param_1)
   iVar2 = menu_item_register((int)param_1 + 8,0x2090005);
   uVar3 = 0;
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
-  empty_stub_function_103b76f0();
-  empty_noop_stub_103b76f2();
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
   iVar2 = query_object_byte_property_104f19c4(*(uint32_t *)((int)param_1 + 0x28));
   if (iVar2 == 0) {
     bVar1 = true;

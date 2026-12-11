@@ -21,13 +21,13 @@ uint32_t check_sd_card_csd_valid(int param_1)
   int iVar2;
   uint32_t uVar3;
   
-  puVar1 = (uint32_t *)(*(code *)0x1044736e/*ROM*/)(param_1 + 0x1b4);
+  puVar1 = (uint32_t *)empty_stub_1044736e((uint32_t)(param_1 + 0x1b4));
   iVar2 = sdhc_read_512_byte_block(param_1,puVar1);
   uVar3 = 0;
   if (iVar2 != 0) {
     if ((*(char *)(param_1 + 0xf6) == '\x01') &&
        (iVar2 = sd_csd_c_size(param_1 + 0x1a4), iVar2 == 0xfff)) {
-      uVar3 = (*(code *)0x10447378/*ROM*/)(param_1 + 0x1b4);
+      uVar3 = FUN_10447378((int)(param_1 + 0x1b4));
       *(uint32_t *)(param_1 + 0x14) = uVar3;
     }
     uVar3 = 1;

@@ -69,7 +69,7 @@ uint32_t process_event_queue_entries(uint32_t param_1,int *param_2,uint32_t para
             reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_8c.cStack_6c,2);
           }
           else {
-            (*(code *)0x104d5ea6/*ROM*/)(iVar1,1);
+            FUN_104d5ea6((int)(iVar1), (uint8_t)(1));
             cls_105bb0b8_new(&_cfg_8c.cStack_2c);
             iVar1 = check_and_process_two_params(param_2,&_cfg_8c.cStack_2c,(char *)0x105ba894/*ROM*/);
             if (iVar1 != 0) {

@@ -33,7 +33,7 @@ uint32_t find_exposure_index_by_value(void *param_1,uint param_2)
          (param_2 <= (uint)(1 << (bVar3 + 0xe & 0xf)) / *(uint *)((int)param_1 + 0xe8))) break;
       bVar1 = bVar3 + 1;
     } while ((byte)(bVar3 + 1) < 0xf);
-    (*(code *)0x1044b222/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110),bVar3 + 1);
+    FUN_1044b222((int)(*(uint32_t *)((int)param_1 + 0x110)), (byte)(bVar3 + 1));
     uVar4 = 1;
   }
   return uVar4;

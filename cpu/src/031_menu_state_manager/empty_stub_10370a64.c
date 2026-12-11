@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_stub_10370a64(cls_10557fec *ctx)
-
+uint32_t empty_stub_10370a64(cls_10557fec *ctx)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)ctx;
 }

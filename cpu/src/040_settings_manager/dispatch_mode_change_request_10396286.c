@@ -23,7 +23,7 @@ uint32_t dispatch_mode_change_request_10396286(uint32_t param_1,int param_2,uint
   uint32_t uVar3;
   
   uVar3 = 1;
-  uVar1 = (*(code *)0x104d6594/*ROM*/)(param_3);
+  uVar1 = empty_stub_104d6594((uint32_t)(param_3));
   if (param_2 != 0) {
     if (param_2 == 1) {
       iVar2 = read_byte_from_struct_offset_104d5308(uVar1,3);

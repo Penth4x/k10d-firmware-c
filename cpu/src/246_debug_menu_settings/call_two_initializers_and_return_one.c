@@ -10,6 +10,6 @@ uint32_t call_two_initializers_and_return_one(uint32_t param_1)
 
 {
   return_r4_passthrough_104d800e(param_1);
-  (*(code *)0x104d6dbc/*ROM*/)();
+  ((uint32_t (*)())FUN_104d6dbc)();
   return 1;
 }

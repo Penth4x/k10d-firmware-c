@@ -124,7 +124,7 @@ void populate_param_block_and_call_driver(int param_1,ushort *param_2,int param_
   if (0x3ff < *param_2) {
     *param_2 = 0;
   }
-  (*(code *)0x10457110/*ROM*/)(*(uint32_t *)(param_1 + 0xc),*param_2);
-  (*(code *)0x10457132/*ROM*/)(*(uint32_t *)(param_1 + 0xc),&_cfg_3c.uStack_3c);
+  FUN_10457110((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*param_2));
+  FUN_10457132((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short *)(&_cfg_3c.uStack_3c));
   return;
 }

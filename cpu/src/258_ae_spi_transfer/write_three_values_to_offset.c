@@ -9,8 +9,8 @@
 void write_three_values_to_offset(int param_1,uint16_t *param_2)
 
 {
-  (*(code *)0x1044dab8/*ROM*/)(*(int *)(param_1 + 0xc) + 0x10,*param_2);
-  (*(code *)0x1044dad0/*ROM*/)(*(int *)(param_1 + 0xc) + 0x10,param_2[1]);
-  (*(code *)0x1044dae8/*ROM*/)(*(int *)(param_1 + 0xc) + 0x10,param_2[2]);
+  FUN_1044dab8((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(*param_2));
+  FUN_1044dad0((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[1]));
+  FUN_1044dae8((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[2]));
   return;
 }

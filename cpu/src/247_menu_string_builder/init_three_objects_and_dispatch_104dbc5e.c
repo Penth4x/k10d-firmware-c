@@ -43,7 +43,7 @@ uint32_t init_three_objects_and_dispatch_104dbc5e(uint32_t param_1,void *param_2
       iVar1 = add_offset_to_pointer_104d6862(param_3);
       forward_two_args_to_helper_104d7af0(iVar1,&_cfg_68.cStack_48);
       uVar2 = add_offset_to_pointer_104d6862(param_3);
-      (*(code *)0x104d7b0a/*ROM*/)(uVar2,1);
+      FUN_104d7b0a((int)(uVar2), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_68.cStack_28);
       iVar1 = check_and_process_two_params(param_2,&_cfg_68.cStack_28,(char *)0x105bab68/*ROM*/);
       if (iVar1 != 0) {

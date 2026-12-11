@@ -54,9 +54,9 @@ uint32_t initialize_five_objects_and_dispatch(uint32_t param_1,void *param_2,uin
         uVar2 = add_offset_to_pointer_104d6862(param_3);
         uVar3 = call_helper_with_ten_arg((uint)&cStack_68);
         uVar4 = call_helper_with_ten_arg((uint)&cStack_48);
-        (*(code *)0x104d7b3a/*ROM*/)(uVar2,uVar3,uVar4);
+        FUN_104d7b3a((int)(uVar2), (uint32_t)(uVar3), (uint32_t)(uVar4));
         uVar2 = add_offset_to_pointer_104d6862(param_3);
-        (*(code *)0x104d7b56/*ROM*/)(uVar2,1);
+        FUN_104d7b56((int)(uVar2), (uint8_t)(1));
         cls_105bb0b8_new(&_cfg_a8.cStack_28);
         iVar1 = check_and_process_two_params(param_2,&_cfg_a8.cStack_28,(char *)0x105bae60/*ROM*/);
         if (iVar1 != 0) {

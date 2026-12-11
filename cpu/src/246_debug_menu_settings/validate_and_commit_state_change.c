@@ -33,15 +33,15 @@ uint32_t validate_and_commit_state_change(int param_1)
   iVar3 = invoke_virtual_slot_seven_104d6900(uVar1,param_1 + 0x2b1c);
   if ((iVar3 != 0) && (iVar3 = dispatch_event_with_status_check(param_1,param_1 + 0x2b1c), iVar3 != 0)) {
     return_r4_passthrough_104d800e((uint32_t)param_1);
-    iVar3 = (*(code *)0x104d689e/*ROM*/)();
+    iVar3 = ((uint32_t (*)())FUN_104d689e)();
     iVar4 = dispatch_virtual_method_on_param(param_1);
     if (iVar4 != 0) {
       return_r4_passthrough_104d800e((uint32_t)param_1);
-      iVar4 = (*(code *)0x104d689e/*ROM*/)();
+      iVar4 = ((uint32_t (*)())FUN_104d689e)();
       if (iVar4 == iVar3) {
         uVar1 = return_r4_passthrough_104d800e((uint32_t)param_1);
         add_offset_by_flag(uVar1,1);
-        iVar3 = (*(code *)0x104d7eda/*ROM*/)();
+        iVar3 = ((uint32_t (*)())FUN_104d7eda)();
         if (iVar3 == 0) {
           return 1;
         }

@@ -35,25 +35,25 @@ uint32_t dispatch_virtual_method_by_id(cls_105be3a8 *param_1)
   if (uVar3 == 0x3002) {
     iVar2 = 1;
 LAB_104e204e:
-    (*(code *)0x104e0e6c/*ROM*/)(param_1->field_0x4,iVar2);
+    FUN_104e0e6c((int)(param_1->field_0x4), (uint32_t)(iVar2));
     bVar1 = true;
   }
   else {
     if (uVar3 < 0x3003) {
       if (uVar3 == 0) {
-        iVar2 = (*(code *)0x104e048a/*ROM*/)(param_1->field_0x0);
+        iVar2 = FUN_104e048a((int)(param_1->field_0x0));
         if (iVar2 == 0) {
-          iVar2 = (*(code *)0x104e4b88/*ROM*/)(param_1->field_0x8);
+          iVar2 = FUN_104e4b88((int)(param_1->field_0x8));
           if (iVar2 != 0) {
             iVar2 = iVar2 + -1;
           }
         }
         else {
-          iVar2 = (*(code *)0x104e048a/*ROM*/)(param_1->field_0x0);
+          iVar2 = FUN_104e048a((int)(param_1->field_0x0));
           if (iVar2 == -1) {
             iVar2 = 100;
           }
-          iVar2 = (*(code *)0x104e4b8e/*ROM*/)(param_1->field_0x8,iVar2);
+          iVar2 = FUN_104e4b8e((int)(param_1->field_0x8), (int)(iVar2));
         }
         goto LAB_104e204e;
       }
@@ -64,8 +64,8 @@ LAB_104e2062:
     else {
       if (uVar3 != 0x3006) {
         if (uVar3 == 0x3801) {
-          iVar4 = (*(code *)0x104e4b88/*ROM*/)(param_1->field_0x8);
-          iVar2 = (*(code *)0x104e4bc4/*ROM*/)(param_1->field_0x8);
+          iVar4 = FUN_104e4b88((int)(param_1->field_0x8));
+          iVar2 = FUN_104e4bc4((int)(param_1->field_0x8));
           iVar2 = (iVar4 + -1) - iVar2;
           goto LAB_104e204e;
         }

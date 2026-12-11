@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_noop_stub_103719cc(cls_10558104 *obj)
-
+uint32_t empty_noop_stub_103719cc(cls_10558104 *obj)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)obj;
 }

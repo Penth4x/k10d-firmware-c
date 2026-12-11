@@ -30,7 +30,7 @@ void dispatch_virtual_method_on_allocated_object(int param_1)
   iVar1 = build_and_pass_three_word_struct((uint32_t)param_1);
   if (iVar1 != 0) {
     uVar2 = get_or_create_singleton_object_104cfcea();
-    piVar3 = (int *)(*(code *)0x104cfe98/*ROM*/)(uVar2,**(uint32_t **)(param_1 + 0x34));
+    piVar3 = (int *)FUN_104cfe98((int)(uVar2), (int)(**(uint32_t **)(param_1 + 0x34)));
     iVar1 = (((vtbl_entry*)(*piVar3))[5].fn)
                       ((int)piVar3 + (int)((vtbl_entry*)(*piVar3))[5].adj,*(uint32_t *)(param_1 + 0x34)
                        ,*(uint32_t *)(param_1 + 0x4c));

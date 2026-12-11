@@ -17,7 +17,7 @@ void free_heap_block_if_allocated(int param_1)
   iVar1 = (*(code *)&copy_second_word_and_return_first)(param_1 + 0x2b1c,&uStack_c);
   if (iVar1 != 0) {
     heap_free_2((cls_105c0074 *)iVar1);
-    (*(code *)0x104de008/*ROM*/)(param_1 + 0x2b1c,0,0,0x10000);
+    FUN_104de008((uint32_t *)(param_1 + 0x2b1c), (uint32_t)(0), (uint32_t)(0), (uint32_t)(0x10000));
   }
   return;
 }

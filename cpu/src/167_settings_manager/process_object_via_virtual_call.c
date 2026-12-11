@@ -31,7 +31,7 @@ uint32_t process_object_via_virtual_call(int param_1,uint32_t param_2,uint16_t *
     copy_8_byte_block_if_valid(param_1 + 0x2c,(void*)(uVar2));
     cls_105ab468_new(&_cfg_38.cStack_38);
     pvVar5 = *(void **)(param_1 + 4);
-    pvVar3 = (void *)(*(code *)0x104779aa/*ROM*/)(param_1 + 0x2c);
+    pvVar3 = (void *)FUN_104779aa((int)(param_1 + 0x2c));
     iVar4 = call_with_offset_lock_1048101c(pvVar5,pvVar3,&_cfg_38.cStack_38);
     if (iVar4 != 0) {
       iVar4 = 8;

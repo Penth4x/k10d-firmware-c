@@ -14,7 +14,7 @@ uint32_t iterate_list_and_notify(int param_1,int param_2)
   int iVar3;
   uint uVar4;
   
-  iVar1 = (*(code *)0x10476d2e/*ROM*/)(*(uint32_t *)(param_1 + 0xc));
+  iVar1 = FUN_10476d2e((int)(*(uint32_t *)(param_1 + 0xc)));
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].fn)
             (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].adj + param_2);
   uVar4 = iVar1;
@@ -22,7 +22,7 @@ uint32_t iterate_list_and_notify(int param_1,int param_2)
     piVar2 = (int *)read_field_at_offset_c(*(int *)(param_1 + 0xc),uVar4);
     iVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj);
     if (iVar3 != 0) {
-      (*(code *)0x1047e50c/*ROM*/)(param_2,uVar4,1);
+      FUN_1047e50c((int *)(param_2), (int)(uVar4), (uint8_t)(1));
     }
     uVar4 = lookup_value_by_key(*(uint32_t *)(param_1 + 0xc),uVar4);
   } while (uVar4 != iVar1);

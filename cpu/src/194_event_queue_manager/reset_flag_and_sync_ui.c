@@ -17,7 +17,7 @@
 uint32_t reset_flag_and_sync_ui(cls_105b4254 *param_1)
 
 {
-  empty_stub_104928e0();
+  empty_stub_104928e0(0);
   param_1->field_0x1d = 0;
   call_subroutine_on_field_0x18_104924d4((int)param_1);
   ui_request_sync((int)param_1,0x10);

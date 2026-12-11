@@ -11,7 +11,7 @@ uint32_t request_ui_sync_with_flag_10491f5c(void *param_1,int param_2)
 {
   int iVar1;
   
-  empty_stub_104928e0();
+  empty_stub_104928e0(0);
   if (param_2 == 0) {
     iVar1 = 0x100;
   }

@@ -22,7 +22,7 @@ void copy_four_words_from_source_10393586(void *param_1,uint32_t param_2)
   uint32_t uVar2;
   void *pvVar3;
   
-  uVar1 = (*(code *)0x104d6594/*ROM*/)(param_2);
+  uVar1 = empty_stub_104d6594((uint32_t)(param_2));
   pvVar3 = (void *)((int)param_1 + 8);
   uVar2 = read_byte_from_struct_offset_104d5308(uVar1,0);
   set_object_field_and_notify(pvVar3,0,uVar2);

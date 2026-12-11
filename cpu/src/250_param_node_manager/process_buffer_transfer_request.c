@@ -123,6 +123,6 @@ LAB_104e021e:
     return 5;
   }
 LAB_104e022c:
-  (*(code *)0x104dfafa/*ROM*/)(param_1,0x2002);
+  FUN_104dfafa((int)(param_1), (uint16_t)(0x2002));
   return 9;
 }

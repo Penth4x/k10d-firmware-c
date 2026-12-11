@@ -15,11 +15,11 @@ void copy_struct_fields_and_call_helpers(int param_1,int param_2)
   uint32_t uVar4;
   int iVar5;
   
-  uVar4 = (*(code *)0x104288bc/*ROM*/)(param_1,0,param_2);
+  uVar4 = FUN_104288bc((int)(param_1), (int)(0), (int)(param_2));
   copy_words_to_struct_offset_10428474(param_1,0,uVar4,4);
-  uVar4 = (*(code *)0x104288bc/*ROM*/)(param_1,1,param_2);
+  uVar4 = FUN_104288bc((int)(param_1), (int)(1), (int)(param_2));
   copy_words_to_struct_offset_10428474(param_1,1,uVar4,4);
-  uVar4 = (*(code *)0x104288bc/*ROM*/)(param_1,2,param_2);
+  uVar4 = FUN_104288bc((int)(param_1), (int)(2), (int)(param_2));
   copy_words_to_struct_offset_10428474(param_1,2,uVar4,4);
   iVar5 = param_2 * 0x80 + 0x128;
   iVar1 = 0;

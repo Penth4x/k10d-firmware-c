@@ -142,7 +142,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
     iVar10 = read_struct_field_at_index_104c2890(puVar16,0x28);
     if (((iVar10 == 1) && (iVar10 = read_struct_field_at_index_104c2890(puVar16,0x29), iVar10 == 1)) &&
        (*(short *)(param_3 + 0x32) == 100)) {
-      iVar10 = (*(code *)0x104c284c/*ROM*/)(puVar16,1);
+      iVar10 = FUN_104c284c((int)(puVar16), (int)(1));
       uVar9 = *(uint *)(iVar10 + 8) & 0xfffe;
       uVar17 = *(uint *)(iVar10 + 0x10) & 0xfffe;
       uVar8 = *(uint *)(iVar10 + 0xc) & 0xfffe;
@@ -193,7 +193,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
               uVar7 = (uint16_t)uVar13;
             }
             else {
-              puVar14 = (uint *)(*(code *)0x104c284c/*ROM*/)(param_4 + 0x34,2);
+              puVar14 = (uint *)FUN_104c284c((int)(param_4 + 0x34), (int)(2));
               uStack_368 = *puVar14;
               uVar7 = (uint16_t)puVar14[1];
             }

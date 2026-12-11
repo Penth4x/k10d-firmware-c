@@ -11,6 +11,6 @@ uint32_t call_function_at_offset_8_10395df4(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1039b7fc/*ROM*/)(param_1 + 8);
+  uVar1 = FUN_1039b7fc((int)(param_1 + 8));
   return uVar1;
 }

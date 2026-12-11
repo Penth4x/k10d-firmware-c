@@ -48,8 +48,8 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
     cls_105ab468_new(&cStack_28);
     _cfg_40.uStack_38 = 0;
     iVar6 = *(int *)(param_1 + 4);
-    pvVar2 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
-    uVar3 = (*(code *)0x10477aaa/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
+    pvVar2 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
+    uVar3 = FUN_10477aaa((int)(*(uint32_t *)(param_1 + 0x14)));
     *puVar7 = (uintptr_t)(&_cfg_40.auStack_40[0]);
     iVar6 = call_inner_with_lock_pair((int)(iVar6),(void *)(pvVar2),(char *)(uVar3),(uint32_t)(0),(uint32_t)(*puVar7));
     if (iVar6 != 0) {
@@ -65,14 +65,14 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
             bVar5 = cStack_28.field_0xd | 1;
           }
           iVar6 = *(int *)(param_1 + 4);
-          pvVar2 = (void *)(*(code *)0x10477a62/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
+          pvVar2 = (void *)FUN_10477a62((int)(*(uint32_t *)(param_1 + 0x10)));
           iVar6 = call_with_critical_section_10480f2c(iVar6,pvVar2,(uint)bVar5);
         }
         iVar4 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
       } while ((iVar4 != 0) && (iVar6 == 1));
       if (iVar6 != 0) {
         *(char *)(iVar1 + 0xc) = (char)param_3;
-        uVar3 = (*(code *)0x10477a34/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
+        uVar3 = FUN_10477a34((int)(*(uint32_t *)(param_1 + 0x10)));
         iVar1 = invoke_virtual_method_0x62001(param_1,uVar3,param_2);
         uStack_48 = 0;
         if (iVar1 == 0) {

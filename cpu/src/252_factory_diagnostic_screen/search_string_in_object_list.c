@@ -28,7 +28,7 @@ uint32_t search_string_in_object_list(int param_1,char *param_2)
       iVar4 = 0;
       do {
         if ((*(int *)(*(int *)(param_1 + 0x40) + iVar4) != 0) &&
-           (iVar2 = (*(code *)0x104e3858/*ROM*/)(__frv_reg_unset(4)), iVar2 != 0)) {
+           (iVar2 = FUN_104e3858((int)(__frv_reg_unset(4))), iVar2 != 0)) {
           iVar2 = *(int *)(*(int *)(param_1 + 0x40) + iVar4);
           iVar6 = *(int *)(iVar2 + 0x18);
           iStack_118 = (((vtbl_entry*)(iVar6))[11].fn)(iVar2 + ((vtbl_entry*)(iVar6))[11].adj,auStack_108);

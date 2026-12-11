@@ -24,7 +24,7 @@ uint32_t call_function_on_object_field_104f30ae(int param_1)
   
   cls_105a6c24_new(acStack_2c);
   copy_32_bytes_from_struct_field_1045e360(*(int *)(param_1 + 8),acStack_2c);
-  uVar1 = (*(code *)0x1045f990/*ROM*/)(acStack_2c);
+  uVar1 = FUN_1045f990((int)(acStack_2c));
   cls_105a6c24_delete(acStack_2c,2);
   return uVar1;
 }

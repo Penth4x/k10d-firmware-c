@@ -34,9 +34,8 @@ uint32_t process_param2_with_two_lookups(uint32_t param_1,void *param_2,uint32_t
   cls_105bb0b8_new(&_cfg_4c.cStack_4c);
   iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_4c.cStack_4c,(char *)0x105ba7fc/*ROM*/);
   if (iVar1 != 0) {
-    adjust_pointer_by_flag(param_3,1);
+    iVar1 = empty_stub_104d6594((uint32_t)(adjust_pointer_by_flag(param_3,1)));
     iVar5 = 0;
-    iVar1 = (*(code *)0x104d6594/*ROM*/)();
     write_byte_to_four_offsets_104d52f4(iVar1,0);
     uStack_c = 0;
     while (bVar4 = get_upper_half_of_result(param_2,&uStack_c), bVar4) {
@@ -49,7 +48,7 @@ uint32_t process_param2_with_two_lookups(uint32_t param_1,void *param_2,uint32_t
       (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar3,1);
     }
     else {
-      (*(code *)0x104d546c/*ROM*/)(iVar1,1);
+      FUN_104d546c((int)(iVar1), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105ba808/*ROM*/);
       if (iVar1 != 0) {

@@ -34,7 +34,7 @@ uint32_t check_two_config_entries(uint32_t param_1,int *param_2,uint32_t param_3
   }
   else {
     uVar2 = add_offset_0x2254(param_3);
-    (*(code *)0x104d521c/*ROM*/)(uVar2,1);
+    FUN_104d521c((int)(uVar2), (uint8_t)(1));
     cls_105bb0b8_new(&_cfg_48.cStack_28);
     iVar1 = check_and_process_two_params(param_2,&_cfg_48.cStack_28,(char *)0x105babdc/*ROM*/);
     if (iVar1 == 0) {

@@ -66,11 +66,11 @@ int run_seven_step_state_sequence_10540d3e(char *param_1)
           else if ((_cfg_4c.bStack_2d & 1) == 0) {
             iVar2 = allocate_and_link_event_node_105382e4((int)frame_.pvStack_c,0xf,(int *)&frame_.piStack_14,_cfg_4c.auStack_4c);
             if (iVar2 == 0) {
-              iVar2 = (*(code *)0x1053a314/*ROM*/)(frame_.pvStack_c,_cfg_4c.iStack_40);
+              iVar2 = FUN_1053a314((void *)(frame_.pvStack_c), (uint)(_cfg_4c.iStack_40));
               if (iVar2 == 0) {
                 iVar2 = init_buffer_with_0xe5_padding(frame_.pvStack_c,_cfg_4c.auStack_4c);
                 if (iVar2 == 0) {
-                  if ((_cfg_4c.iStack_40 == 0) || (iVar2 = (*(code *)0x1053d1a4/*ROM*/)(frame_.pvStack_c,__frv_reg_unset(5)), iVar2 == 0)) {
+                  if ((_cfg_4c.iStack_40 == 0) || (iVar2 = FUN_1053d1a4((void *)(frame_.pvStack_c), (uint)(__frv_reg_unset(5))), iVar2 == 0)) {
                     iVar2 = decrement_lens_update_step(0xf,frame_.piStack_14);
                     if (iVar2 == 0) {
                       iVar2 = try_primary_then_fallback_loader(frame_.pvStack_c);

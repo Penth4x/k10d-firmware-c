@@ -26,10 +26,10 @@ uint32_t dispatch_event_with_status_check(int param_1,uint32_t param_2)
   
   uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
   adjust_pointer_by_offset(uVar2,1);
-  iVar3 = (*(code *)0x104d7d90/*ROM*/)();
+  iVar3 = ((uint8_t (*)())FUN_104d7d90)();
   if (iVar3 != 0) {
     uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
-    pvVar4 = (void *)(*(code *)0x104d7d7e/*ROM*/)(adjust_pointer_by_offset(uVar2,1));
+    pvVar4 = (void *)FUN_104d7d7e((int)(adjust_pointer_by_offset(uVar2,1)));
     iVar3 = compare_null_terminated_strings(pvVar4,(void *)0x105ba18c/*ROM*/);
     uVar1 = 1;
     if (iVar3 == 0) goto LAB_104d8690;

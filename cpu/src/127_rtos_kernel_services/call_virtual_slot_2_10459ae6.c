@@ -19,6 +19,6 @@ uint32_t call_virtual_slot_2_10459ae6(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x104599ac/*ROM*/)(param_1 + 0x14);
+  uVar1 = FUN_104599ac((uint32_t *)(param_1 + 0x14));
   return uVar1;
 }

@@ -33,7 +33,7 @@ int validate_and_copy_lens_object_fields(uint32_t param_1,int param_2)
     iVar1 = -0x16;
   }
   else {
-    iVar1 = (*(code *)0x10538c70/*ROM*/)(param_1,&frame_.piStack_10);
+    iVar1 = FUN_10538c70((uint32_t)(param_1), (int *)(&frame_.piStack_10));
     if (iVar1 == 0) {
       iVar2 = *frame_.piStack_10;
       if (*(int *)(iVar2 + 8) == 2) {

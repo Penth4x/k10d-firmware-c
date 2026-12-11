@@ -25,9 +25,9 @@ uint32_t configure_object_with_mode_flags(int param_1,int param_2,void *param_3)
   
   set_pointer_and_clear_flag((int *)(param_1 + 0x1c),(void *)param_2);
   *(uint32_t *)(param_1 + 0x3c) = 0;
-  (*(code *)0x10452b14/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
+  FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   if (*(char *)((int)param_3 + 0x24) == '\0') {
-    (*(code *)0x10452ce6/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
+    FUN_10452ce6((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
     uVar2 = 0;
   }
   else {
@@ -49,20 +49,20 @@ uint32_t configure_object_with_mode_flags(int param_1,int param_2,void *param_3)
         uVar3 = 0;
       }
     }
-    (*(code *)0x10452ce6/*ROM*/)(uVar2,uVar3);
+    FUN_10452ce6((uint32_t)(uVar2), (int)(uVar3));
     uVar2 = 1;
   }
-  (*(code *)0x10452f4a/*ROM*/)(*(uint32_t *)(param_1 + 0x14),uVar2);
-  (*(code *)0x10452e22/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
-  (*(code *)0x10452d86/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x10452eae/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x10452c52/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
+  FUN_10452f4a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(uVar2));
+  FUN_10452e22((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
+  FUN_10452d86((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_10452eae((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_10452c52((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   if (*(int *)((int)param_3 + 0x28) == 1) {
-    (*(code *)0x10452bc4/*ROM*/)(*(uint32_t *)(param_1 + 0x14),1);
+    FUN_10452bc4((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
     configure_sensor_readout_params_10500602(param_1,param_3);
   }
   else if (*(int *)((int)param_3 + 0x28) == 2) {
-    (*(code *)0x10452bc4/*ROM*/)(*(uint32_t *)(param_1 + 0x14),2);
+    FUN_10452bc4((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(2));
     configure_sensor_readout_params_10500602(param_1,param_3);
   }
   else {

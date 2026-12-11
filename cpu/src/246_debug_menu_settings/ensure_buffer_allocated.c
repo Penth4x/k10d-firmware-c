@@ -21,7 +21,7 @@ uint32_t ensure_buffer_allocated(int param_1)
     iVar1 = heap_alloc_2(0x10000);
     uVar2 = 0;
     if (iVar1 != 0) {
-      (*(code *)0x104de01a/*ROM*/)(param_1 + 0x2b1c,iVar1,0,0x10000);
+      FUN_104de01a((uint32_t *)(param_1 + 0x2b1c), (uint32_t)(iVar1), (uint32_t)(0), (uint32_t)(0x10000));
       uVar2 = 1;
     }
   }

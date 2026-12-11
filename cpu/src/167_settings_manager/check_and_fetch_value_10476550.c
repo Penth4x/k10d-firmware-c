@@ -22,7 +22,7 @@ bool check_and_fetch_value_10476550(int param_1,uint32_t param_2,uint32_t *param
   
   iVar1 = invoke_virtual_slot_two_and_store_result(param_1,param_2,*(uint32_t *)(param_1 + 0x10));
   if (iVar1 != 0) {
-    uVar2 = (*(code *)0x10476cca/*ROM*/)(*(uint32_t *)(param_1 + 0xc));
+    uVar2 = FUN_10476cca((int)(*(uint32_t *)(param_1 + 0xc)));
     *param_3 = uVar2;
   }
   return iVar1 != 0;

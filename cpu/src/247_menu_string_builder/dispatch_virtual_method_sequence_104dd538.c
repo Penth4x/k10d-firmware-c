@@ -38,12 +38,12 @@ void dispatch_virtual_method_sequence_104dd538(uint32_t param_1,int *param_2,int
   empty_virtual_slot_104dd9c4(param_1,(uint32_t)(param_2),param_3);
   empty_virtual_slot_51_104dd9c6(param_1,(uint32_t)(param_2),param_3);
   append_string_to_buffer(param_2,(void*)(0x105baed4/*ROM*/));
-  iVar1 = (*(code *)0x104d6dbc/*ROM*/)(param_3);
+  iVar1 = FUN_104d6dbc((int)(param_3));
   if (iVar1 == 0) {
     uVar2 = add_offset_to_pointer_104d6882((uint32_t)param_3);
     uVar3 = (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[2].fn)
                       (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[2].adj + param_3);
-    (*(code *)0x104d8af4/*ROM*/)(uVar2,uVar3);
+    FUN_104d8af4((int)(uVar2), (uint32_t)(uVar3));
     uVar2 = add_offset_to_pointer_104d6882(param_3);
     uVar3 = (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[3].fn)
                       (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[3].adj + param_3);
@@ -51,12 +51,12 @@ void dispatch_virtual_method_sequence_104dd538(uint32_t param_1,int *param_2,int
     dispatch_eight_subroutines(param_1,param_2,param_3);
   }
   else {
-    iVar1 = (*(code *)0x104d6dbc/*ROM*/)(param_3);
+    iVar1 = FUN_104d6dbc((int)(param_3));
     if (iVar1 == 2) {
       uVar2 = add_offset_to_pointer_104d6882((uint32_t)param_3);
       uVar3 = (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[4].fn)
                         (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[4].adj + param_3);
-      (*(code *)0x104d8af4/*ROM*/)(uVar2,uVar3);
+      FUN_104d8af4((int)(uVar2), (uint32_t)(uVar3));
       dispatch_eight_subroutines(param_1,param_2,param_3);
     }
     else {
@@ -64,7 +64,7 @@ void dispatch_virtual_method_sequence_104dd538(uint32_t param_1,int *param_2,int
       uVar2 = add_offset_to_pointer_104d6882(param_3);
       uVar3 = (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[6].fn)
                         (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[6].adj + param_3);
-      (*(code *)0x104d8af4/*ROM*/)(uVar2,uVar3);
+      FUN_104d8af4((int)(uVar2), (uint32_t)(uVar3));
       uVar2 = add_offset_to_pointer_104d6882(param_3);
       uVar3 = (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[7].fn)
                         (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[7].adj + param_3);
@@ -78,7 +78,7 @@ void dispatch_virtual_method_sequence_104dd538(uint32_t param_1,int *param_2,int
                             (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[8].adj + param_3);
           if (iVar1 == 0) break;
           uVar2 = add_offset_to_pointer_104d6882(param_3);
-          (*(code *)0x104d8af4/*ROM*/)(uVar2,iVar1);
+          FUN_104d8af4((int)(uVar2), (uint32_t)(iVar1));
           uVar2 = add_offset_to_pointer_104d6882(param_3);
           uVar3 = (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[9].fn)
                             (((vtbl_entry*)(*(int *)(param_3 + 0x2b18)))[9].adj + param_3);

@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void empty_stub_10365cb0(uint32_t unused_arg)
-
+uint32_t empty_stub_10365cb0(uint32_t unused_arg)
 {
-  return;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)unused_arg;
 }

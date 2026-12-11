@@ -18,7 +18,7 @@ void dispatch_event_0x29_via_vtable(cls_105643d0 *param_1,int param_2,uint32_t p
     piVar4 = (int *)(param_1->field_0x2c);
     iVar3 = *piVar4;
     sVar1 = *(short *)(iVar3 + 0x10);
-    uVar2 = (*(code *)0x104f1c3a/*ROM*/)(param_1->field_0x28,param_3);
+    uVar2 = FUN_104f1c3a((uint32_t)(param_1->field_0x28), (uint32_t)(param_3));
     (((vtbl_entry*)(iVar3))[2].fn)((int)piVar4 + (int)sVar1,0x112006a,uVar2);
   }
   return;

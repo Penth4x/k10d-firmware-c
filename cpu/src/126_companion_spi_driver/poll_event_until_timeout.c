@@ -26,7 +26,7 @@ uint32_t poll_event_until_timeout(void *param_1,uint param_2,int param_3)
   uStack_c = 0;
   uVar2 = 0;
   if ((param_3 * 0x46 != 0) && (*(char *)((int)param_1 + 0xdc) == '\0')) {
-    while (uVar1 = (*(code *)0x1044ad6e/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110)),
+    while (uVar1 = FUN_1044ad6e((int)(*(uint32_t *)((int)param_1 + 0x110))),
           (uVar1 & param_2) != 0) {
       layout_pump(param_1);
       uVar2 = uVar2 + 1;

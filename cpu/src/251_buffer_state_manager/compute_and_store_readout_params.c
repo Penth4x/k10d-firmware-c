@@ -36,7 +36,7 @@ uint32_t compute_and_store_readout_params(cls_105befcc *param_1)
   else {
     uVar2 = get_object_field_at_offset_0x14(param_1->field_0x0);
     iVar1 = get_field_at_offset_0x18(param_1->field_0x0);
-    uVar3 = (*(code *)0x104e048a/*ROM*/)(param_1->field_0x0);
+    uVar3 = FUN_104e048a((int)(param_1->field_0x0));
     iVar6 = param_1->field_0x10;
     iVar4 = dispatch_param_by_index_104e4d00(param_1->field_0x8,uVar2,param_1->field_0x18);
     if (iVar4 == 0) {
@@ -58,7 +58,7 @@ uint32_t compute_and_store_readout_params(cls_105befcc *param_1)
       *(uint32_t *)(iVar6 + 0x48) = uVar2;
       initialize_linked_struct_fields(param_1,0x2001);
       *(uint32_t *)(param_1->field_0x4 + 0xc) = 0xc;
-      (*(code *)0x104e0e6c/*ROM*/)(param_1->field_0x4,uVar3);
+      FUN_104e0e6c((int)(param_1->field_0x4), (uint32_t)(uVar3));
       *(uint32_t *)(param_1->field_0x4 + 0x30) = 1;
       uVar2 = 1;
     }

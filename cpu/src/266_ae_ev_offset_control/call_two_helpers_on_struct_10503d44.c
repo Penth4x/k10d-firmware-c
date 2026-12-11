@@ -18,7 +18,7 @@
 void call_two_helpers_on_struct_10503d44(int param_1)
 
 {
-  (*(code *)0x10456fbe/*ROM*/)(*(uint32_t *)(param_1 + 0xc),0);
+  FUN_10456fbe((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(0));
   delete_signal_semaphore((char *)(param_1 + 0x14));
   return;
 }

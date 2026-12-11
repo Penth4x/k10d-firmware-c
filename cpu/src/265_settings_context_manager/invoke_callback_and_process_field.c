@@ -16,7 +16,7 @@
 void invoke_callback_and_process_field(int param_1)
 
 {
-  (*(code *)0x1045381c/*ROM*/)(*(uint32_t *)(param_1 + 0xc),2);
+  FUN_1045381c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(2));
   delete_signal_semaphore((char *)(param_1 + 0x14));
   return;
 }

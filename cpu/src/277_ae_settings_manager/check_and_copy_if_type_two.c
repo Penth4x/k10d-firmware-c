@@ -16,7 +16,7 @@ bool check_and_copy_if_type_two(uint32_t param_1,int param_2,void *param_3)
   bVar3 = *(short *)((int)param_3 + 2) == 2;
   if (bVar3) {
     uVar1 = get_or_init_sram_block_1049c644();
-    pbVar2 = (byte *)(*(code *)0x104a8c94/*ROM*/)(param_3);
+    pbVar2 = (byte *)FUN_104a8c94((int)(param_3));
     parse_ascii_datetime_fields(uVar1,pbVar2,(uint16_t *)(param_2 + 0xb4));
     *(uint32_t *)(param_2 + 0xb0) = 1;
   }

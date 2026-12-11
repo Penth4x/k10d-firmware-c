@@ -46,7 +46,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
     iVar5 = 0;
   }
   else {
-    uVar1 = (*(code *)0x104c287e/*ROM*/)((void *)((int)param_2 + 0x34),iVar5);
+    uVar1 = FUN_104c287e((int)((void *)((int)param_2 + 0x34)), (int)(iVar5));
     iVar2 = init_buffer_with_pool_alloc(param_2,uVar1);
     if (iVar2 == 0) {
       if (*(int *)((int)param_2 + 0x10) == 2) {
@@ -60,7 +60,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
         eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
         iVar2 = *(int *)(param_1 + 0x48);
         uVar3 = get_aligned_next_pointer((int)param_2);
-        uVar1 = (*(code *)0x104bcd52/*ROM*/)(param_2);
+        uVar1 = FUN_104bcd52((int *)(param_2));
         uVar6 = *(uint32_t *)((int)param_2 + 0x3c);
         *puVar7 = uVar1;
         puVar7[1] = uVar6;
@@ -84,13 +84,13 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
       else {
         iVar2 = *(int *)(param_1 + 0x48);
         uVar3 = get_aligned_next_pointer((int)param_2);
-        uVar1 = (*(code *)0x104bcd52/*ROM*/)(param_2);
+        uVar1 = FUN_104bcd52((int *)(param_2));
         *puVar7 = *(uint32_t *)((int)param_2 + 0x3c);
         extraout_r4 = init_buffer_and_dispatch(iVar2,iVar5,uVar3,uVar1,*puVar7);
         iVar5 = extraout_r4_00;
       }
       if (((iVar5 == 0) && (iVar2 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48)), iVar2 == 0)) &&
-         (iVar2 = (*(code *)0x104bcec2/*ROM*/)(*(uint32_t *)(param_1 + 0x48)), iVar2 != 0)) {
+         (iVar2 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)) {
         *(uint8_t *)(param_1 + 0x219) = 1;
       }
       *(char *)((int)param_2 + 0x210) = (char)iVar5;

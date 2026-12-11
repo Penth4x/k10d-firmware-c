@@ -9,7 +9,7 @@
 uint32_t request_ui_sync_code_8(int param_1)
 
 {
-  empty_stub_104928e0();
+  empty_stub_104928e0(0);
   ui_request_sync(param_1,8);
   return 1;
 }

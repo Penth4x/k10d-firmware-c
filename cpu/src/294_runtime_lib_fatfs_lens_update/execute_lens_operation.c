@@ -78,7 +78,7 @@ int execute_lens_operation(char *param_1,int param_2)
               uStack_20 = 0;
               uStack_1c = 0;
               uStack_18 = 0;
-              iVar2 = (*(code *)0x10538b86/*ROM*/)(pvStack_c,&_cfg_48.piStack_48,param_2);
+              iVar2 = FUN_10538b86((int)(pvStack_c), (int *)(&_cfg_48.piStack_48), (uint *)(param_2));
               if (iVar2 == 0) {
                 iVar2 = 0;
               }

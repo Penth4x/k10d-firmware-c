@@ -61,8 +61,8 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
     uint16_t uStack_28;
   } _cfg_40;
   puVar17 = (uint *)auStack_308;
-  uVar12 = (*(code *)0x104c285c/*ROM*/)(param_2 + 0x34,*(uint32_t *)(param_2 + 0x18));
-  uVar13 = (*(code *)0x104c286c/*ROM*/)(param_2 + 0x34,*(uint32_t *)(param_2 + 0x18));
+  uVar12 = FUN_104c285c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
+  uVar13 = FUN_104c286c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
   *(uint8_t *)(param_1 + 0x219) = 0;
   cls_105b934c_new((cls_105b934c *)auStack_2a4);
   pcVar2 = (cls_105b934c *)(auStack_2a4 + 0x18);

@@ -17,7 +17,7 @@ uint32_t dispatch_state_transition_1047bfb0(int param_1,short *param_2,short *pa
   uVar3 = 0;
   if (iVar1 != 0) {
     uVar2 = accumulate_until_pointer_matches(*(uint32_t *)(param_1 + 0x50));
-    uVar3 = (*(code *)0x1047a950/*ROM*/)(uVar2,999);
+    uVar3 = FUN_1047a950((uint)(uVar2), (uint)(999));
     *(uint32_t *)(param_1 + 0x40) = uVar3;
     *(uint32_t *)(param_1 + 0x34) = 3;
     call_helper_with_second_field_1047a5f6(*(uint32_t *)(param_1 + 0x54));

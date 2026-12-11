@@ -110,9 +110,7 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
       _cfg_5c.uStack_5c = *puVar7;
       _cfg_5c.uStack_48 = *(uint16_t *)(puVar7 + 5);
       _cfg_5c.uStack_46 = *(uint16_t *)((int)puVar7 + 0x16);
-      iVar6 = (*(code *)0x104fff0a/*ROM*/)
-                        (param_1,*(uint16_t *)(puVar7 + 5),*(uint16_t *)((int)puVar7 + 0x16),
-                         puVar7[8], puVar7[4]);   /* stack arg: stock stores it at @(r15+0, word at +0x10) */
+      iVar6 = FUN_104fff0a((uint32_t)param_1, (uint)(*(uint16_t *)(puVar7 + 5)), (uint)(*(uint16_t *)((int)puVar7 + 0x16)), (int)(puVar7[8]), (uint)(puVar7[4]));   /* stack arg: stock stores it at @(r15+0, word at +0x10) */
       if (iVar6 == 0) {
         puVar9 = &param_1->field_0x3c;
         eventflag_clr_flg(puVar9,1);
@@ -148,7 +146,7 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
       _cfg_5c.uStack_c = 0;
       _cfg_5c.iStack_10 = 3;
       _cfg_5c.uStack_a = _cfg_5c.uStack_c;
-      (*(code *)0x1050166a/*ROM*/)(param_1->field_0x30,&_cfg_5c.uStack_c,&_cfg_5c.uStack_a,&_cfg_5c.iStack_10);
+      FUN_1050166a((int)(param_1->field_0x30), (uint16_t *)(&_cfg_5c.uStack_c), (uint16_t *)(&_cfg_5c.uStack_a), (uint32_t *)(&_cfg_5c.iStack_10));
       *(uint16_t *)(puVar9 + 5) = _cfg_5c.uStack_c;
       *(uint16_t *)((int)puVar9 + 0x16) = _cfg_5c.uStack_a;
       if (_cfg_5c.iStack_10 == 1) {

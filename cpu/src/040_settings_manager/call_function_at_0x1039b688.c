@@ -11,6 +11,6 @@ uint32_t call_function_at_0x1039b688(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1039b688/*ROM*/)(param_1 + 8);
+  uVar1 = FUN_1039b688((int)(param_1 + 8));
   return uVar1;
 }

@@ -24,10 +24,10 @@ uint32_t sdhc_init_card(void *param_1)
   void *pvVar4;
   
   pvVar4 = *(void **)((int)param_1 + 0x110);
-  uVar3 = (*(code *)0x1044bfc2/*ROM*/)((int)param_1 + 0x138);
+  uVar3 = FUN_1044bfc2((int)param_1 + 0x138);
   sdhc_set_block_size(pvVar4,uVar3);
   *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x118);
-  uVar1 = (*(code *)0x1044bfc0/*ROM*/)((int)param_1 + 0x138);
+  uVar1 = empty_stub_1044bfc0((uint32_t)((int)param_1 + 0x138));
   iVar2 = sdhc_virtual_write(param_1,uVar1,1);
   uVar1 = 0;
   if ((((iVar2 != 0) && (iVar2 = sdhc_send_command(param_1,0x2a3a,0,1), iVar2 != 0)) &&

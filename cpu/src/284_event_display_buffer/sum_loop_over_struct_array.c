@@ -28,7 +28,7 @@ int sum_loop_over_struct_array(cls_105f9250 *param_1)
   if (0 < (int)param_1->field_0x20c) {
     iVar2 = 0;
     do {
-      iVar1 = (*(code *)0x10526df0/*ROM*/)
+      iVar1 = FUN_10526df0
                         (*(uint32_t *)((int)&param_1[1].field_0x0 + iVar2),param_1->field_0x0);
       iVar2 = iVar2 + 4;
       iVar4 = iVar1 + iVar4;

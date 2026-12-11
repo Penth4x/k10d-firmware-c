@@ -21,12 +21,12 @@ uint32_t iterate_and_write_object_list(int param_1,int param_2)
   int iVar1;
   int iVar2;
   
-  iVar1 = (*(code *)0x10476d2e/*ROM*/)(*(uint32_t *)(param_1 + 0xc));
+  iVar1 = FUN_10476d2e((int)(*(uint32_t *)(param_1 + 0xc)));
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].fn)
             (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].adj + param_2);
   iVar2 = iVar1;
   do {
-    (*(code *)0x1047e50c/*ROM*/)(param_2,iVar2,1);
+    FUN_1047e50c((int *)(param_2), (int)(iVar2), (uint8_t)(1));
     iVar2 = lookup_value_by_key(*(uint32_t *)(param_1 + 0xc),iVar2);
   } while (iVar2 != iVar1);
   return 1;

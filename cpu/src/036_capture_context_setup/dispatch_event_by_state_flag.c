@@ -41,7 +41,7 @@ void dispatch_event_by_state_flag(cls_1055a304 *param_1,uint param_2,uint32_t pa
         if (param_2 != 0x29) {
           return;
         }
-        iVar3 = (*(code *)0x1036b8e8/*ROM*/)();
+        iVar3 = FUN_1036b8e8();
         uVar4 = _DAT_105bb5f4/*ROM*/;
         if (iVar3 != 0) {
           uVar4 = _DAT_105bb5f8/*ROM*/;

@@ -133,7 +133,7 @@ code_r0x10368cf4:
         write_word_and_notify((int)pcVar3,iVar5,uVar8);
         uVar4 = *(uint32_t *)((int)param_1 + 0x13c);
         uVar7 = call_function_from_table(iVar12,uVar13);
-        (*(code *)0x10381eea/*ROM*/)(pcVar3,uVar4,uVar7);
+        FUN_10381eea((int)(pcVar3), (int)(uVar4), (int)(uVar7));
         request_ui_sync_code_4(pcVar3);
         free_heap_if_flagged_1045c402(auStack_18,2);
         uVar13 = uVar13 + 1 & 0xff;

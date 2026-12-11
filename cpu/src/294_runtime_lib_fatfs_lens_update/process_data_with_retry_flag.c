@@ -34,7 +34,7 @@ int process_data_with_retry_flag(void *param_1)
       }
       iVar2 = 1;
     }
-    iVar1 = (*(code *)0x1053e63c/*ROM*/)(uStack_c);
+    iVar1 = FUN_1053e63c((int)(uStack_c));
     if ((iVar1 == 0) && (iVar1 = init_lens_update_context_10537c34((uint8_t *)(uStack_c),(uint32_t)(iVar2)), iVar2 == 1)) {
       iVar1 = -6;
     }

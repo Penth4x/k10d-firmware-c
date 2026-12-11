@@ -58,7 +58,7 @@ uint32_t process_file_path_entry(int param_1)
               );
     uStack_6c = 1;
     invoke_virtual_slot_14_104e6148((void *)param_1,pvVar2);
-    (*(code *)0x104e62b2/*ROM*/)(**(uint32_t **)(param_1 + 0x40),pvVar2);
+    FUN_104e62b2((int)(**(uint32_t **)(param_1 + 0x40)), (int)(pvVar2));
   }
   cls_105ab468_delete(&_cfg_68.cStack_28,2);
   return uStack_6c;

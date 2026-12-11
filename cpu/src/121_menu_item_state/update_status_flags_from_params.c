@@ -52,7 +52,7 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
   write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0),(uint)(iVar3));
   iVar4 = FUN_10435546((uint32_t *)((int)param_2 + 0x14));
   if (iVar4 == 0) {
-    iVar4 = (*(code *)0x10435554/*ROM*/)((int)param_2 + 0x14);
+    iVar4 = FUN_10435554((int)param_2 + 0x14);
     iVar5 = 2;
     if (iVar4 == 0) {
       iVar5 = 1;

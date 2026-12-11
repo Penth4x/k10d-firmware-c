@@ -19,7 +19,7 @@ uint32_t dispatch_event_if_pending(int param_1,uint16_t *param_2)
   } frame_;
   iVar1 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
   if ((*(int *)(iVar1 + 4) != 0) ||
-     (iVar1 = (*(code *)0x1047a6a2/*ROM*/)(*(uint32_t *)(param_1 + 0x54),*(uint32_t *)(iVar1 + 0xc)),
+     (iVar1 = FUN_1047a6a2((uint32_t)(*(uint32_t *)(param_1 + 0x54)), (int)(*(uint32_t *)(iVar1 + 0xc))),
      iVar1 != 0)) {
     alloc_and_init_0x68_struct(frame_.auStack_70);
     frame_.uStack_18 = *param_2;

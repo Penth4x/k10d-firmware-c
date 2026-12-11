@@ -11,6 +11,6 @@ uint32_t call_function_at_0x1053e4f4(void)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1053e4f4/*ROM*/)();
+  uVar1 = FUN_1053e4f4();
   return uVar1;
 }

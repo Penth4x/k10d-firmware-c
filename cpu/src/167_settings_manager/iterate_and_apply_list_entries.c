@@ -34,7 +34,7 @@ int iterate_and_apply_list_entries(int param_1,uint32_t param_2,int *param_3)
         uVar2 = increment_and_call_helper(param_3,uVar2);
       } while ((0 < (int)uVar2) && (iVar4 == 1));
     }
-    iVar3 = (*(code *)0x1047e4e6/*ROM*/)(param_3);
+    iVar3 = FUN_1047e4e6((int *)(param_3));
     if (iVar1 == iVar3) {
       process_event_with_callback_104742be(param_1,param_2);
     }

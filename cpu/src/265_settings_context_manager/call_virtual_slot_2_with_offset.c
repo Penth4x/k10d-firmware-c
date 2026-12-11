@@ -21,6 +21,6 @@ uint32_t call_virtual_slot_2_with_offset(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1045365a/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11);
+  uVar1 = FUN_1045365a((uint32_t)(*(int *)(param_1 + 0x14) + 0x11));
   return uVar1;
 }

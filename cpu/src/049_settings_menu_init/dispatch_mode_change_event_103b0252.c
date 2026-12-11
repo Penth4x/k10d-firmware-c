@@ -64,8 +64,8 @@ LAB_103b034e:
         goto LAB_103b0350;
       }
 LAB_103b0334:
-      empty_stub_function_103b76f0();
-      empty_noop_stub_103b76f2();
+      empty_stub_function_103b76f0(0);
+      empty_noop_stub_103b76f2(0);
       uVar2 = 0x1120004;
       puVar4 = (void *)(param_1->field_0x0);
       goto LAB_103b0354;

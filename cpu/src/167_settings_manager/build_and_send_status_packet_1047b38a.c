@@ -66,7 +66,7 @@ void build_and_send_status_packet_1047b38a(int param_1)
       }
       else {
         *(uint32_t *)(param_1 + 0x34) = 0;
-        iVar1 = (*(code *)0x10477ffe/*ROM*/)(*(uint32_t *)(param_1 + 0x50),iVar3 + 8);
+        iVar1 = FUN_10477ffe((uint32_t)(*(uint32_t *)(param_1 + 0x50)), (short *)(iVar3 + 8));
         if (iVar1 != 0) {
           *(uint8_t *)(param_1 + 0x80) = 0;
         }

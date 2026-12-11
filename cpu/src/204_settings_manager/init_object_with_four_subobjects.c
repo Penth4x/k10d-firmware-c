@@ -43,9 +43,9 @@ uint32_t init_object_with_four_subobjects(cls_105b57ac *param_1)
   param_1->field_0x4 = (uint32_t)((void *)piVar3);
   uVar2 = (((vtbl_entry*)(*piVar3))[2].fn)
                     ((void *)((int)piVar3 + (int)((vtbl_entry*)(*piVar3))[2].adj),0);
-  (*(code *)0x1049a9ec/*ROM*/)(param_1->field_0x4,0,param_1->field_0x8);
-  (*(code *)0x1049a9ec/*ROM*/)(param_1->field_0x4,1,param_1->field_0x8);
-  (*(code *)0x1049a9ec/*ROM*/)(param_1->field_0x4,2,param_1->field_0xc);
-  (*(code *)0x1049a9ec/*ROM*/)(param_1->field_0x4,3,param_1->field_0x10);
+  FUN_1049a9ec((int)(param_1->field_0x4), (int)(0), (uint32_t)(param_1->field_0x8));
+  FUN_1049a9ec((int)(param_1->field_0x4), (int)(1), (uint32_t)(param_1->field_0x8));
+  FUN_1049a9ec((int)(param_1->field_0x4), (int)(2), (uint32_t)(param_1->field_0xc));
+  FUN_1049a9ec((int)(param_1->field_0x4), (int)(3), (uint32_t)(param_1->field_0x10));
   return uVar2;
 }

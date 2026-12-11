@@ -32,7 +32,7 @@ bool poll_sd_card_response(void *param_1)
     set_two_byte_flags(auStack_c);
   }
   if ((*(ushort *)((int)param_1 + 0xf2) & 2) != 0) {
-    (*(code *)0x1044b956/*ROM*/)(auStack_c,1);
+    FUN_1044b956((int)(auStack_c), (int)(1));
   }
   if (*(short *)((int)param_1 + 0xf4) == 1) {
     set_byte_bit6(auStack_c,1);

@@ -44,8 +44,8 @@ int decode_byte_stream_to_words(int param_1,uint32_t param_2,int param_3,int par
     if (param_3 != iVar2 * 4) {
       iVar2 = iVar2 + 1;
     }
-    empty_stub_function_103b76f0();
-    empty_noop_stub_103b76f2();
+    empty_stub_function_103b76f0(0);
+    empty_noop_stub_103b76f2(0);
     iVar7 = iVar2 * 4;
     iVar8 = heap_alloc_2(iVar7);
     iVar3 = 0;
@@ -107,7 +107,7 @@ int decode_byte_stream_to_words(int param_1,uint32_t param_2,int param_3,int par
         iVar3 = iVar3 + 4;
       }
     }
-    heap_free_2(iVar8);
+    heap_free_2((cls_105c0074 *)iVar8);
   }
   return iStack_20;
 }

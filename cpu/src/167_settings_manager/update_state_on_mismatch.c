@@ -36,16 +36,16 @@ uint32_t update_state_on_mismatch(int param_1,uint32_t param_2)
   
   puVar6 = (uint32_t *)auStack_5c;
   uVar1 = *(ushort *)(param_1 + 0x2c);
-  uVar2 = (*(code *)0x10477a34/*ROM*/)(param_2);
+  uVar2 = FUN_10477a34((int)(param_2));
   if (uVar1 != uVar2) {
     iterate_and_invoke_slot_two(param_1);
-    uVar5 = (*(code *)0x10477a34/*ROM*/)(param_2);
+    uVar5 = FUN_10477a34((int)(param_2));
     *(uint16_t *)(param_1 + 0x2c) = uVar5;
     _cfg_40.auStack_40[0] = 0;
     _cfg_40.auStack_40[1] = 0;
     cls_105ab468_new(&cStack_28);
     _cfg_40.uStack_38 = 0;
-    pvVar3 = (void *)(*(code *)0x104779aa/*ROM*/)(param_2);
+    pvVar3 = (void *)FUN_104779aa((int)(param_2));
     iVar4 = *(int *)(param_1 + 4);
     *puVar6 = (uintptr_t)(&_cfg_40.auStack_40[0]);
     iVar4 = call_inner_with_lock_pair((int)(iVar4),(void *)(pvVar3),(char *)(uRam8000ff2c),(uint32_t)(0),(uint32_t)(*puVar6));

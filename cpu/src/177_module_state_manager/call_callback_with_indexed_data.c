@@ -23,7 +23,7 @@ void call_callback_with_indexed_data(uint param_1)
   int iVar1;
   
   iVar1 = (param_1 & 0xffff) * 3;
-  (*(code *)0x104454b8/*ROM*/)
+  FUN_104454b8
             (_DAT_800102bc/*SDRAM*/,
              CONCAT21(CONCAT11(*(uint8_t *)(iVar1 + 0x105ab968/*ROM*/),
                                *(uint8_t *)(iVar1 + 0x105ab96a/*ROM*/)),

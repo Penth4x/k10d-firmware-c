@@ -73,7 +73,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   auStack_9c[14] = 0x47;
   auStack_9c[15] = 0x29;
   pvVar5 = (void *)heap_alloc_2(0x10);
-  (*(code *)0x10486a2c/*ROM*/)(param_1,&auStack_9c[0],pvVar5,0x10);
+  FUN_10486a2c((uint32_t)(param_1), (int)(&auStack_9c[0]), (int)(pvVar5), (int)(0x10));
   uStack_11c = call_with_offset_lock_1048101c(piVar11,pvVar5,&_cfg_8c.cStack_8c);
   *(uint16_t *)((int)puVar14 + 2) = 7;
   *(uint16_t *)((int)puVar14 + 6) = 0xff;

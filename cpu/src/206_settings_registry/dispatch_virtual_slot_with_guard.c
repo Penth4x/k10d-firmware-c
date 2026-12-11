@@ -23,7 +23,7 @@ uint32_t dispatch_virtual_slot_with_guard(cls_105b6554 *param_1)
   
   (((vtbl_entry*)(param_1->field_0x4))[7].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[7].adj);
-  iVar1 = (*(code *)0x104a29d0/*ROM*/)(param_1);
+  iVar1 = FUN_104a29d0((int *)(param_1));
   if (iVar1 == 0) {
     uVar2 = 0;
   }

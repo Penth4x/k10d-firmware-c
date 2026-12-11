@@ -12,7 +12,7 @@ void increment_counter_and_reset_flag(int param_1)
   int iVar1;
   
   if (*(char *)(param_1 + 0x14c8) != '\0') {
-    (*(code *)0x1050b0de/*ROM*/)(param_1 + 0x14bc);
+    FUN_1050b0de((int)(param_1 + 0x14bc));
     *(uint32_t *)(param_1 + 0x14dc) = 0;
     iVar1 = *(int *)(param_1 + 0x14e0) + 1;
     *(int *)(param_1 + 0x14e0) = iVar1;

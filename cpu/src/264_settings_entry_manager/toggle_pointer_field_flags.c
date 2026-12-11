@@ -19,10 +19,10 @@
 void toggle_pointer_field_flags(int param_1)
 
 {
-  (*(code *)0x10452b14/*ROM*/)(*(uint32_t *)(param_1 + 0x14),0);
-  (*(code *)0x104534a8/*ROM*/)(*(int *)(param_1 + 0x14) + 0x11,1);
+  FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  FUN_104534a8((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(1));
   set_bit_14_in_ram40030400(*(int *)(param_1 + 0x14) + 0x10,0);
-  (*(code *)0x10453156/*ROM*/)(*(int *)(param_1 + 0x14) + 0x10,1);
-  (*(code *)0x10453156/*ROM*/)(*(int *)(param_1 + 0x14) + 0x10,0);
+  FUN_10453156((uint32_t)(*(int *)(param_1 + 0x14) + 0x10), (int)(1));
+  FUN_10453156((uint32_t)(*(int *)(param_1 + 0x14) + 0x10), (int)(0));
   return;
 }

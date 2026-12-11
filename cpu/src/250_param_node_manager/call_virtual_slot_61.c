@@ -11,7 +11,7 @@
 void call_virtual_slot_61(cls_105bb314 *param_1)
 
 {
-  (*(code *)0x1052bdd2/*ROM*/)(&param_1->field_0x9c,1);
+  FUN_1052bdd2((int)(&param_1->field_0x9c), (uint8_t)(1));
   (((vtbl_entry*)(param_1->field_0x0))[30].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[30].adj);
   return;

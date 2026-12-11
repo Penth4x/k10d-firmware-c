@@ -25,7 +25,7 @@ uint32_t update_object_state_field(int param_1,int param_2,void *param_3,uint32_
       *(short *)((int)param_3 + 2) = (short)uVar1;
     }
     else {
-      uVar4 = (*(code *)0x104732da/*ROM*/)(uVar1,iVar2 + 1U & 0xffff);
+      uVar4 = FUN_104732da((int)(uVar1), (int)(iVar2 + 1U & 0xffff));
       *(uint16_t *)((int)param_3 + 2) = uVar4;
     }
     uVar1 = 1;

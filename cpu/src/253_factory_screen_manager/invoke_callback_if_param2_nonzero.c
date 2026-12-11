@@ -10,7 +10,7 @@ bool invoke_callback_if_param2_nonzero(int param_1,int param_2)
 
 {
   if (param_2 != 0) {
-    (*(code *)0x10521296/*ROM*/)(param_2,param_1 + 0x2c);
+    FUN_10521296((int)(param_2), (int)(param_1 + 0x2c));
   }
   return param_2 != 0;
 }

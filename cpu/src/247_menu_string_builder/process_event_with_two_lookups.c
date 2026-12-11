@@ -40,9 +40,9 @@ uint32_t process_event_with_two_lookups(uint32_t param_1,void *param_2,uint32_t 
     bVar4 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar4) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar3 = (*(code *)0x104d796a/*ROM*/)(__frv_reg_unset(4));
+      uVar3 = FUN_104d796a((int)(__frv_reg_unset(4)));
       lookup_and_store_index((int *)(uVar3),(int)(uStack_c));
-      uVar2 = (*(code *)0x104d796a/*ROM*/)(uVar2);
+      uVar2 = FUN_104d796a((int)(uVar2));
       (*(code *)&write_byte_at_offset_0xc)(uVar2,1);
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105baad4/*ROM*/);

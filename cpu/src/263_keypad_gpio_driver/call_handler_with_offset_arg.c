@@ -9,6 +9,6 @@
 void call_handler_with_offset_arg(int param_1)
 
 {
-  (*(code *)0x10451f6c/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
+  FUN_10451f6c((uint32_t)(*(uint32_t *)(param_1 + 0x14)));
   return;
 }

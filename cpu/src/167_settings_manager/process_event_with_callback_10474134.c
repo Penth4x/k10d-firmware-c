@@ -52,15 +52,15 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
       uVar5 = *(uint32_t *)(param_1 + 0x14);
       uVar4 = get_or_create_sram_object_1047dd7a();
       uVar4 = (uint32_t)(find_entry_in_pointer_list(uVar4,param_3));
-      (*(code *)0x104778ee/*ROM*/)(uVar5,uVar4,3);
+      FUN_104778ee((int)(uVar5), (int)(uVar4), (int)(3));
       _cfg_40.auStack_40[0] = 0;
       _cfg_40.auStack_40[1] = 0;
       cls_105ab468_new(&cStack_28);
       _cfg_40.uStack_38 = 0;
       iStack_4c = 0;
       iVar2 = *(int *)(param_1 + 4);
-      pvVar3 = (void *)(*(code *)0x104779aa/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
-      uVar4 = (*(code *)0x10477aaa/*ROM*/)(*(uint32_t *)(param_1 + 0x14));
+      pvVar3 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
+      uVar4 = FUN_10477aaa((int)(*(uint32_t *)(param_1 + 0x14)));
       *puVar7 = (uint32_t)(&_cfg_40.auStack_40[0]);
       iVar2 = call_inner_with_lock_pair(iVar2,pvVar3,(void*)(uVar4),0,*puVar7);
       if (iVar2 != 0) {
@@ -68,7 +68,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
         if (iVar2 != 0) {
           copy_12_bytes_if_length_12(*(uint32_t *)(param_1 + 0x10),(void*)(&cStack_28));
           pvVar6 = *(void **)(param_1 + 4);
-          pvVar3 = (void *)(*(code *)0x10477a62/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
+          pvVar3 = (void *)FUN_10477a62((int)(*(uint32_t *)(param_1 + 0x10)));
           iStack_4c = call_with_offset_lock_10480e32(pvVar6,pvVar3);
         }
       }
@@ -78,7 +78,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
       }
       else {
         call_subroutine_with_offset_c_104766e4(*(uint32_t *)(param_1 + 8),param_2,param_3);
-        uVar4 = (*(code *)0x10477a34/*ROM*/)(*(uint32_t *)(param_1 + 0x10));
+        uVar4 = FUN_10477a34((int)(*(uint32_t *)(param_1 + 0x10)));
         iVar2 = invoke_virtual_method_0x61001(param_1,uVar4,param_2);
         if (iVar2 == 0) {
           uVar4 = 2;

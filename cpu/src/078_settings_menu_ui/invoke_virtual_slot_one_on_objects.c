@@ -55,7 +55,7 @@ void invoke_virtual_slot_one_on_objects(int *param_1,int param_2)
     do {
       iVar1 = iVar1 + -1;
     } while (-1 < iVar1);
-    empty_virtual_method();
+    empty_virtual_method(0);
     iVar1 = menu_item_register(*param_1,0x180005a);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }

@@ -39,16 +39,16 @@ int populate_lens_info_struct(void *param_1,uint32_t *param_2)
         if (iVar1 == 0) {
           *param_2 = *(uint32_t *)(frame_.iStack_c + 0x10);
           param_2[1] = *(int *)(frame_.iStack_c + 0x4c) + -2;
-          iVar1 = (*(code *)0x1053db52/*ROM*/)(frame_.iStack_c,param_2 + 2);
+          iVar1 = FUN_1053db52((int)(frame_.iStack_c), (uint32_t *)(param_2 + 2));
           if (iVar1 == 0) {
             param_2[3] = *(uint32_t *)(frame_.iStack_c + 0x74);
             param_2[4] = *(uint32_t *)(frame_.iStack_c + 0x7c);
             *(short *)(param_2 + 5) = (short)*(uint32_t *)(frame_.iStack_c + 0x44);
             *(short *)((int)param_2 + 0x16) = (short)*(uint32_t *)(frame_.iStack_c + 0x40);
             param_2[7] = *puRam80014a40;
-            iVar1 = (*(code *)0x1053e5c4/*ROM*/)(frame_.iStack_c,param_2 + 6);
+            iVar1 = FUN_1053e5c4((int)(frame_.iStack_c), (short *)(param_2 + 6));
             if (iVar1 == 0) {
-              iVar1 = (*(code *)0x105390ca/*ROM*/)(frame_.iStack_c,(int)param_2 + 0x1a);
+              iVar1 = FUN_105390ca((int)(frame_.iStack_c), (short *)((int)param_2 + 0x1a));
               if (iVar1 == 0) {
                 iVar1 = decrement_lens_update_step(2,frame_.piStack_10);
               }

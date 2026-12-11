@@ -37,11 +37,11 @@ uint32_t init_three_objects_and_dispatch_104d9a9a(uint32_t param_1,void *param_2
     iVar1 = check_flag_and_call_helper_104de66e(param_2,(uint)&cStack_48);
     if (iVar1 != 0) {
       adjust_pointer_by_offset(param_3,1);
-      (*(code *)0x104d7ce8/*ROM*/)();
+      ((void (*)())FUN_104d7ce8)();
       iVar1 = adjust_pointer_by_offset(param_3,1);
       advance_index_and_call_handler(iVar1,&_cfg_68.cStack_48);
       uVar2 = adjust_pointer_by_offset(param_3,1);
-      (*(code *)0x104d7cf2/*ROM*/)(uVar2,1);
+      FUN_104d7cf2((int)(uVar2), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_68.cStack_28);
       iVar1 = check_and_process_two_params(param_2,&_cfg_68.cStack_28,(char *)0x105ba5c8/*ROM*/);
       if (iVar1 != 0) {

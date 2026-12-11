@@ -81,7 +81,7 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
     puVar5 = (uint32_t *)(param_1 + 0x60);
     call_kernel_with_short_id(puVar5);
     *(uint8_t *)(param_1 + 0x81) = 1;
-    iVar9 = (*(code *)0x10514e9c/*ROM*/)(*(uint32_t *)(param_1 + 0x28));
+    iVar9 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
     if (iVar9 != 0) {
       if (*(char *)(iVar9 + 0x2d) != '\0') {
         *(uint8_t *)(param_1 + 0x81) = 0;
@@ -152,7 +152,7 @@ code_r0x1050b9be:
         *(int *)(iVar9 + 0x14) = iVar9;
         _cfg_6c.iStack_68 = iVar6;
         _cfg_6c.uStack_58 = _cfg_6c.uStack_5c;
-        iVar6 = (*(code *)0x10514e9c/*ROM*/)(*(uint32_t *)(param_1 + 0x28));
+        iVar6 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
         if (iVar9 != iVar6) {
           *(uint8_t *)(param_1 + 0x81) = 0;
           goto code_r0x1050b9be;
@@ -226,7 +226,7 @@ code_r0x1050b9be:
         _cfg_6c.puStack_30 = &_cfg_6c.uStack_50;
         _cfg_6c.uStack_28 = _cfg_6c.uStack_2a;
         _cfg_6c.iStack_24 = param_1 + 4;
-        iVar6 = (*(code *)0x10514e9c/*ROM*/)(*(uint32_t *)(param_1 + 0x28));
+        iVar6 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
         if (iVar9 != iVar6) {
           *(uint8_t *)(param_1 + 0x81) = 0;
           check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x60));

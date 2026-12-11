@@ -14,7 +14,7 @@ bool store_result_and_check_zero_1047fc6e(int param_1,uint32_t param_2,uint32_t 
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = (*(code *)0x1053f70a/*ROM*/)(param_2,param_3,param_4,&uStack_c);
+  iVar1 = FUN_1053f70a((uint32_t)(param_2), (uint)(param_3), (ushort)(param_4), (int *)(&uStack_c));
   *(int *)(param_1 + 4) = iVar1;
   return iVar1 == 0;
 }

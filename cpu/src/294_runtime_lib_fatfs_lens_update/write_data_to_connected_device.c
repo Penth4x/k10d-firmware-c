@@ -78,7 +78,7 @@ int write_data_to_connected_device(uint32_t param_1)
     return -0x16;
   }
   *in_stack_00000018 = 0;
-  iVar2 = (*(code *)0x10538c70/*ROM*/)(param_1,&_cfg_38.piStack_38);
+  iVar2 = FUN_10538c70((uint32_t)(param_1), (int *)(&_cfg_38.piStack_38));
   if (iVar2 != 0) {
     return iVar2;
   }
@@ -106,7 +106,7 @@ int write_data_to_connected_device(uint32_t param_1)
     _cfg_38.uStack_30 = _cfg_38.piStack_38[6];
     uVar3 = compute_modulo_10544c28(uStack_3c,uVar8);
     *piVar9 = (int)&_cfg_38.uStack_30;
-    iVar2 = (*(code *)0x10543452/*ROM*/)(pvVar7,uVar3,iVar2,&_cfg_8c.uStack_8c,*piVar9);
+    iVar2 = FUN_10543452((void *)(pvVar7), (uint)(uVar3), (uint)(iVar2), (uint *)(&_cfg_8c.uStack_8c), (uint *)(*piVar9));
     uStack_58 = _cfg_38.piStack_38[5];
     if (uStack_58 == 0) {
       _cfg_38.piStack_38[5] = _cfg_38.uStack_30;
@@ -158,7 +158,7 @@ int write_data_to_connected_device(uint32_t param_1)
     uVar3 = uVar4;
   }
   uStack_50 = uVar6;
-  iVar2 = (*(code *)0x1053db52/*ROM*/)(pvVar7,&_cfg_38.iStack_24);
+  iVar2 = FUN_1053db52((int)(pvVar7), (uint32_t *)(&_cfg_38.iStack_24));
   if (iVar2 == 0) {
     if (_cfg_38.iStack_24 == 0) {
       iVar2 = -0x1c;
@@ -189,7 +189,7 @@ int write_data_to_connected_device(uint32_t param_1)
         if (uVar8 < uStack_50) {
           _cfg_98.uStack_94 = uVar8 - uStack_44;
         }
-        iVar2 = (*(code *)0x105429e0/*ROM*/)(pvVar7,_cfg_38.uStack_34,&_cfg_98.pvStack_98,&_cfg_38.uStack_20);
+        iVar2 = FUN_105429e0((int)(pvVar7), (int)(_cfg_38.uStack_34), (uint32_t *)(&_cfg_98.pvStack_98), (int *)(&_cfg_38.uStack_20));
         if (iVar2 < 0) {
           if (iVar2 != -5) {
             _cfg_98.uStack_94 = in_stack_00000014 - _cfg_38.uStack_20;
@@ -242,7 +242,7 @@ int write_data_to_connected_device(uint32_t param_1)
         _cfg_8c.uStack_8c = _cfg_38.uStack_34;
         _cfg_8c.uStack_88 = _cfg_38.uStack_20;
       }
-      if ((uVar3 != 0) && (iVar2 = (*(code *)0x1053db52/*ROM*/)(pvVar7,&_cfg_38.uStack_14), iVar2 == 0)) {
+      if ((uVar3 != 0) && (iVar2 = FUN_1053db52((int)(pvVar7), (uint32_t *)(&_cfg_38.uStack_14)), iVar2 == 0)) {
         if (_cfg_38.uStack_14 == 0) {
           iVar2 = -0x1c;
         }
@@ -273,7 +273,7 @@ int write_data_to_connected_device(uint32_t param_1)
             uVar8 = _cfg_38.uStack_34;
             if (iVar2 == 0) {
               if (uVar3 == 1) {
-                iVar2 = (*(code *)0x105429e0/*ROM*/)(pvVar7,_cfg_38.uStack_34,&_cfg_98.pvStack_98,&_cfg_8c.uStack_88);
+                iVar2 = FUN_105429e0((int)(pvVar7), (int)(_cfg_38.uStack_34), (uint32_t *)(&_cfg_98.pvStack_98), (int *)(&_cfg_8c.uStack_88));
                 if ((iVar2 < 0) && (iVar2 == -5)) {
                   iVar2 = lens_fw_get_block_ptr(pvVar7,_cfg_38.uStack_34,&_cfg_38.iStack_10);
                   if (iVar2 != 0) {

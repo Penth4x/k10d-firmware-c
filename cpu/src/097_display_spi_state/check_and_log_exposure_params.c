@@ -23,7 +23,7 @@ uint32_t check_and_log_exposure_params(int param_1)
   uint32_t uVar2;
   
   if ((((*(char *)(param_1 + 0x14c8) == '\0') ||
-       ((*(code *)0x1050b0ba/*ROM*/)(param_1 + 0x14bc), *(int *)(param_1 + 0x14d0) == 0)) ||
+       (FUN_1050b0ba((int)(param_1 + 0x14bc)), *(int *)(param_1 + 0x14d0) == 0)) ||
       (*(int *)(param_1 + 0x14d4) == 0)) ||
      (*(int *)(param_1 + 0x14d4) <= *(int *)(param_1 + 0x14d0))) {
     if (*(int *)(param_1 + 0x1564) == 1) {

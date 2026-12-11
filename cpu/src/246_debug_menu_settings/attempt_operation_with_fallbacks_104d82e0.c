@@ -33,7 +33,7 @@ uint32_t attempt_operation_with_fallbacks_104d82e0(int param_1,uint32_t param_2,
   else {
     uVar1 = return_r4_passthrough_104d800e((uint32_t)param_1);
     add_offset_by_flag(uVar1,1);
-    iVar2 = (*(code *)0x104d7eda/*ROM*/)();
+    iVar2 = ((uint32_t (*)())FUN_104d7eda)();
     uVar1 = 1;
     if (iVar2 != 0) {
       uVar1 = 0;

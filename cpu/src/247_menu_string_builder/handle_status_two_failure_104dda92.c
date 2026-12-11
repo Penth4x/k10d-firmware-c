@@ -21,11 +21,11 @@ void handle_status_two_failure_104dda92(uint32_t param_1,int *param_2,uint32_t p
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = (*(code *)0x104d6dbc/*ROM*/)(param_3);
+  iVar1 = FUN_104d6dbc((int)(param_3));
   if (iVar1 != 2) {
     append_string_to_buffer((int *)(param_2),(char *)(0x105bafc0/*ROM*/));
     add_offset_to_pointer_104d6882(param_3);
-    uVar2 = (*(code *)0x104d8aca/*ROM*/)();
+    uVar2 = ((uint32_t (*)())FUN_104d8aca)();
     build_and_apply_param_string((int *)(param_2),(void *)(uVar2),(int)(0),(void *)(r7_in));
     append_string_to_buffer((int *)(param_2),(char *)(0x105bafcc/*ROM*/));
   }

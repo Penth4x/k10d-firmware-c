@@ -9,6 +9,6 @@
 void call_function_with_offset_arg_1047a594(int param_1)
 
 {
-  (*(code *)0x10478c5a/*ROM*/)(*(uint32_t *)(param_1 + 4),__frv_reg_unset(5),__frv_reg_unset(6));
+  FUN_10478c5a((int)(*(uint32_t *)(param_1 + 4)), (int)(__frv_reg_unset(5)), (int)(__frv_reg_unset(6)));
   return;
 }

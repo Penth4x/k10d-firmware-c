@@ -9,6 +9,6 @@
 void call_function_with_offset_0x10c(int param_1)
 
 {
-  (*(code *)0x10450faa/*ROM*/)(*(uint32_t *)(param_1 + 0x10c));
+  FUN_10450faa((uint32_t)(*(uint32_t *)(param_1 + 0x10c)));
   return;
 }

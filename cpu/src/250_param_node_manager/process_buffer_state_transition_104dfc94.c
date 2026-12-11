@@ -29,8 +29,8 @@ uint32_t process_buffer_state_transition_104dfc94(void *param_1)
   piVar1 = *(int **)((int)param_1 + 0x3c);
   if (piVar1[3] == *(int *)((int)param_1 + 0xc)) {
     if ((*(short *)(piVar1 + 1) == 0x100c) && (*(short *)((int)param_1 + 4) == 0x100c)) {
-      (*(code *)0x104e0e6c/*ROM*/)(*(uint32_t *)((int)param_1 + 0x2c),0);
-      (*(code *)0x104e0e74/*ROM*/)(*(uint32_t *)((int)param_1 + 0x2c),0);
+      FUN_104e0e6c((int)(*(uint32_t *)((int)param_1 + 0x2c)), (uint32_t)(0));
+      FUN_104e0e74((int)(*(uint32_t *)((int)param_1 + 0x2c)), (uint32_t)(0));
       *(uint32_t *)((int)param_1 + 0x28) = 0;
       iVar2 = initialize_exposure_params((int)param_1,*(int *)((int)param_1 + 0x50));
       if (iVar2 != 0) {
@@ -43,7 +43,7 @@ uint32_t process_buffer_state_transition_104dfc94(void *param_1)
                               *(uint32_t *)((int)param_1 + 0x50));
         *(uint32_t *)((int)param_1 + 0x28) = uStack_c;
         *(uint32_t *)(*(int *)((int)param_1 + 0x2c) + 0x34) = 1;
-        (*(code *)0x104e0e7e/*ROM*/)
+        FUN_104e0e7e
                   (*(uint32_t *)((int)param_1 + 0x2c),*(uint32_t *)((int)param_1 + 0x28));
         *(uint32_t *)(*(int *)((int)param_1 + 0x2c) + 0x38) = *(uint32_t *)((int)param_1 + 0x28)
         ;
@@ -62,7 +62,7 @@ uint32_t process_buffer_state_transition_104dfc94(void *param_1)
         iVar2 = advance_state_machine((char *)(*(uint32_t *)((int)param_1 + 0x4c)),
                              *(uint32_t *)((int)param_1 + 0x28));
         if (iVar2 == 0) {
-          (*(code *)0x104dfafa/*ROM*/)(param_1,0x2009);
+          FUN_104dfafa((int)(param_1), (uint16_t)(0x2009));
         }
         *(uint32_t *)(*(int *)((int)param_1 + 0x2c) + 0x38) = *(uint32_t *)((int)param_1 + 0x28)
         ;
@@ -74,10 +74,10 @@ uint32_t process_buffer_state_transition_104dfc94(void *param_1)
     else {
       uVar3 = 0x2002;
     }
-    (*(code *)0x104dfafa/*ROM*/)(param_1,uVar3);
+    FUN_104dfafa((int)(param_1), (uint16_t)(uVar3));
   }
   else {
-    (*(code *)0x104dfafa/*ROM*/)(param_1,0x2004);
+    FUN_104dfafa((int)(param_1), (uint16_t)(0x2004));
   }
   return 9;
 }

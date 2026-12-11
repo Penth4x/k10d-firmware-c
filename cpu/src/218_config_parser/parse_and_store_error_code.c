@@ -32,7 +32,7 @@ uint32_t parse_and_store_error_code(int param_1,void *param_2,int *param_3)
   
   iVar6 = read_byte_at_offset_0x18_104b5ff2((uint32_t)param_1);
   if (iVar6 == 0) {
-    (*(code *)0x104b69b4/*ROM*/)(param_1,*(uint32_t *)(param_1 + 0x1e0),param_2);
+    FUN_104b69b4((int)(param_1), (uint)(*(uint32_t *)(param_1 + 0x1e0)), (uint8_t *)(param_2));
     if ((*(int *)(param_1 + 0x14) == *(int *)(param_1 + 0x1e8)) &&
        (*(char *)(param_1 + 0x1e4) == '\x01')) {
       *(uint32_t *)(param_1 + 0x14) = *(uint32_t *)(param_1 + 0x1ec);
@@ -80,7 +80,7 @@ uint32_t parse_and_store_error_code(int param_1,void *param_2,int *param_3)
     strip_whitespace_and_check_comment((void *)param_1,param_2);
   }
   else {
-    iVar6 = (*(code *)0x104b6bb4/*ROM*/)();
+    iVar6 = ((uint32_t (*)())FUN_104b6bb4)();
     *param_3 = iVar6;
   }
   return 0;

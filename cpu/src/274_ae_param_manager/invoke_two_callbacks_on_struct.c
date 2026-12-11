@@ -18,8 +18,8 @@ void invoke_two_callbacks_on_struct(char *param_1)
 
 {
   if ((*param_1 != '\0') && (*(int *)(param_1 + 4) != 0)) {
-    (*(code *)0x1050a788/*ROM*/)(param_1 + 0x30,*(int *)(param_1 + 4) + 0x6e8);
-    (*(code *)0x1050a788/*ROM*/)(param_1 + 0x4c,*(int *)(param_1 + 4) + 0x704);
+    FUN_1050a788((uint32_t *)(param_1 + 0x30), (uint32_t *)(*(int *)(param_1 + 4) + 0x6e8));
+    FUN_1050a788((uint32_t *)(param_1 + 0x4c), (uint32_t *)(*(int *)(param_1 + 4) + 0x704));
   }
   return;
 }

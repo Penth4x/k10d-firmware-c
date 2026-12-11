@@ -107,7 +107,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
       iVar8 = iVar8 + 1;
     } while (iVar8 < iVar7);
   }
-  empty_noop_stub_103b76f2();
+  empty_noop_stub_103b76f2(0);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   param_1->field_0x58 = param_1->field_0x54;
@@ -160,7 +160,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   __trap_set_timer_channel_value((int)sVar4,(int)frame_.sStack_a);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  empty_stub_function_103b76f0();
+  empty_stub_function_103b76f0(0);
   release_capture_resources(param_1);
   iVar7 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar7))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[7].adj);

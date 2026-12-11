@@ -11,7 +11,7 @@ void call_two_helpers_with_fixed_args(void)
 {
   uint32_t uVar1;
   
-  uVar1 = (*(code *)0x1052098e/*ROM*/)(0x1000c310/*ROM*/);
-  (*(code *)0x105208fa/*ROM*/)(0x8005a2bc/*SDRAM*/,uVar1,0x100);
+  uVar1 = FUN_1052098e((int)(0x1000c310/*ROM*/));
+  FUN_105208fa((int)(0x8005a2bc/*SDRAM*/), (int)(uVar1), (int)(0x100));
   return;
 }

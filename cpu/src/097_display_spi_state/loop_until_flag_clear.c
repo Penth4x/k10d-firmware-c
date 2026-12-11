@@ -27,7 +27,7 @@ void loop_until_flag_clear(cls_1059be70 *param_1)
     send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0),(uint32_t)(0),(int)(1));
     write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x1400),(int)(1));
     param_1->field_0xbc = (char)((int)(uint)(byte)param_1->field_0x1e >> 6);
-    empty_stub_function_103b76f0();
+    empty_stub_function_103b76f0(0);
     param_1->field_0xbd = param_1->field_0xbc == '\x02';
     if (param_1->field_0xbd == '\0') {
       send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x44),(int)(0x800),(int)(0x800));

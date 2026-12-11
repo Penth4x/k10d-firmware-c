@@ -28,14 +28,14 @@ uint32_t init_object_with_lazy_alloc_10390b82(int param_1,uint32_t param_2)
   init_and_register_object_pair();
   store_result_in_global_1036b8b0();
   store_result_to_global();
-  (*(code *)0x1036b8f2/*ROM*/)();
+  FUN_1036b8f2();
   if (*(int *)(param_1 + 0x60) == 0) {
     call_helper_with_fixed_args_10390ece((uint32_t *)(param_1 + 0x68));
     *(uint8_t *)(param_1 + 0x5c) = 1;
     uVar2 = map_param_to_small_int(param_1,param_2);
     *(uint32_t *)(param_1 + 100) = uVar2;
     uVar2 = get_or_create_singleton_object_1036c796();
-    piVar1 = (int *)read_array_element_bounded(uVar2,0xf);
+    piVar1 = (int *)read_array_element_bounded((uint32_t *)uVar2,0xf);
     *(int **)(param_1 + 0x60) = piVar1;
     uVar2 = 1;
     piVar1 = (int *)invoke_virtual_method_slot_9(piVar1);

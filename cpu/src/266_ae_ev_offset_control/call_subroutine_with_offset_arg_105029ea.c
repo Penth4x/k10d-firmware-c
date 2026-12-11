@@ -9,6 +9,6 @@
 void call_subroutine_with_offset_arg_105029ea(uint32_t param_1,int param_2)
 
 {
-  (*(code *)0x104562be/*ROM*/)(param_2 + 0x10);
+  FUN_104562be((int *)(param_2 + 0x10));
   return;
 }

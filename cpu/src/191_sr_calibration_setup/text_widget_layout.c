@@ -40,7 +40,7 @@ void text_widget_layout(uint32_t param_1,ushort *param_2,uint32_t param_3,uint32
   iVar2 = setting_get(*(int *)(iVar2 + 0x10),0xa9);
   uVar6 = *(uint32_t *)(*(int *)(param_2 + 0x18) + iVar2 * 4);
   uVar3 = get_or_init_static_buffer_103fe528();
-  (*(code *)0x103fe66a/*ROM*/)(&_cfg_48.uStack_48,uVar3,uVar6);
+  FUN_103fe66a((int)(&_cfg_48.uStack_48), (void *)(uVar3), (byte *)(uVar6));
   _cfg_28.uStack_28 = _cfg_48.uStack_48;
   _cfg_28.auStack_24[0] = _cfg_48.uStack_44;
   free_heap_if_flagged_1045c402(&_cfg_48.uStack_48,2);

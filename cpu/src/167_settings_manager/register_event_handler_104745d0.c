@@ -53,12 +53,12 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
     format_integer_as_four_digits_10477702(_cfg_68.auStack_48,(uint)uVar1);
     uVar5 = get_or_create_sram_object_1047dd7a();
     uVar7 = (uint32_t)(find_entry_in_pointer_list(uVar5,uVar7));
-    (*(code *)0x104778ee/*ROM*/)(_cfg_68.auStack_48,uVar7,3);
+    FUN_104778ee((int)(_cfg_68.auStack_48), (int)(uVar7), (int)(3));
     frame_.uStack_c = 0;
     cls_105ab468_new(&_cfg_68.cStack_68);
     iVar3 = *(int *)(param_1 + 4);
-    uVar7 = (*(code *)0x104779aa/*ROM*/)(iVar2);
-    uVar5 = (*(code *)0x10477aaa/*ROM*/)(_cfg_68.auStack_48);
+    uVar7 = FUN_104779aa((int)(iVar2));
+    uVar5 = FUN_10477aaa((int)(_cfg_68.auStack_48));
     *puVar8 = (uint32_t)(&_cfg_68.cStack_68);
     iVar3 = process_event_with_lock_104811ba(iVar3,(void*)(uVar7),(void*)(uVar5),&frame_.uStack_c,*puVar8);
     if (iVar3 != 0) {
@@ -72,7 +72,7 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
       }
       param_2[4] = iVar3;
       param_2[5] = _cfg_68.cStack_68.field_0x10;
-      pvVar6 = (void *)(*(code *)0x10477a62/*ROM*/)(iVar2);
+      pvVar6 = (void *)FUN_10477a62((int)(iVar2));
       copy_null_terminated_string((char *)((int)param_2 + 0x19),pvVar6);
       cls_105ab468_delete(&_cfg_68.cStack_68,2);
       free_heap_if_flag_set_1047740c(_cfg_68.auStack_48,2);

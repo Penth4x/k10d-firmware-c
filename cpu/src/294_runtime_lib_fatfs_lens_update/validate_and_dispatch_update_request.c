@@ -28,7 +28,7 @@ int validate_and_dispatch_update_request(uint32_t param_1,int param_2)
     iVar1 = -0x16;
   }
   else {
-    iVar1 = (*(code *)0x10538c70/*ROM*/)(param_1,&piStack_c);
+    iVar1 = FUN_10538c70((uint32_t)(param_1), (int *)(&piStack_c));
     if (iVar1 == 0) {
       if (*(int *)(*piStack_c + 8) == 1) {
         iVar1 = *(int *)(*piStack_c + 0xc);

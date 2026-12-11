@@ -29,7 +29,7 @@ uint32_t sdhc_send_command_209(void *param_1)
       pvVar2 = (void *)return_r4_passthrough_1044ba22((int)param_1 + 0x165);
     }
     else {
-      pvVar2 = (void *)(*(code *)0x10446fb6/*ROM*/)((int)param_1 + 0x194);
+      pvVar2 = (void *)empty_stub_10446fb6((uint32_t)((int)param_1 + 0x194));
     }
     copy_indirect_byte_table(param_1,pvVar2);
     uVar3 = 1;

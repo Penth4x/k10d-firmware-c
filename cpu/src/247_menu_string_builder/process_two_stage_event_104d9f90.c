@@ -26,14 +26,14 @@ uint32_t process_two_stage_event_104d9f90(uint32_t param_1,void *param_2,uint32_
     bVar3 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar3) {
       uVar2 = adjust_pointer_by_offset(param_3,1);
-      iVar1 = (*(code *)0x104d7dca/*ROM*/)(uVar2,uStack_c);
+      iVar1 = FUN_104d7dca((int)(uVar2), (int)(uStack_c));
       if (iVar1 == 0) {
         uVar2 = add_offset_by_flag(param_3,0);
         (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
       }
       else {
         uVar2 = adjust_pointer_by_offset(param_3,1);
-        (*(code *)0x104d7df4/*ROM*/)(uVar2,1);
+        FUN_104d7df4((int)(uVar2), (uint8_t)(1));
         cls_105bb0b8_new(&_cfg_4c.cStack_2c);
         iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105ba664/*ROM*/);
         if (iVar1 != 0) {

@@ -18,7 +18,7 @@
 void dispatch_object_state_update_10491fb2(int param_1,int param_2)
 
 {
-  empty_stub_104928e0();
+  empty_stub_104928e0(0);
   if (param_2 != 0) {
     call_subroutine_on_field_0x18_104924d4(param_1);
   }

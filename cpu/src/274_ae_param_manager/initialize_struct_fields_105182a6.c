@@ -27,7 +27,7 @@ void initialize_struct_fields_105182a6(cls_105d65d0 *param_1)
   iterate_and_invoke_virtual_method((int)(&param_1->field_0xb4));
   iterate_and_invoke_virtual_method(param_1->field_0xf0);
   call_with_field_at_offset_0x70((cls_105d6608 *)&param_1->field_0x140);
-  (*(code *)0x104a199c/*ROM*/)(&param_1->field_0x1b4);
+  empty_stub_104a199c((uint32_t)(&param_1->field_0x1b4));
   release_two_handles((cls_105b6554 *)&((uint32_t *)&(param_1->field_0x1b4))[12]);
   return;
 }

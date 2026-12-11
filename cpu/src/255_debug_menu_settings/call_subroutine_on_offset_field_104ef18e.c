@@ -16,6 +16,6 @@
 void call_subroutine_on_offset_field_104ef18e(cls_105c2de4 *param_1)
 
 {
-  (*(code *)0x104edd12/*ROM*/)(&param_1->field_0x10);
+  empty_stub_104edd12((uint32_t)(&param_1->field_0x10));
   return;
 }

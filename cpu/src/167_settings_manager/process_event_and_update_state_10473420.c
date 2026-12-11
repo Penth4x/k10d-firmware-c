@@ -59,7 +59,7 @@ uint32_t process_event_and_update_state_10473420(int param_1,uint32_t *param_2,c
         piVar9 = *(int **)(param_1 + 4);
         iVar5 = *piVar9;
         sVar1 = *(short *)(iVar5 + 0x28);
-        uVar3 = (*(code *)0x10477a62/*ROM*/)(iVar4);
+        uVar3 = FUN_10477a62((int)(iVar4));
         iVar5 = (((vtbl_entry*)(iVar5))[5].fn)((int)piVar9 + (int)sVar1,uVar3,0,&uStack_c);
         if (iVar5 != 0) {
           *param_2 = uStack_c;
@@ -70,7 +70,7 @@ uint32_t process_event_and_update_state_10473420(int param_1,uint32_t *param_2,c
             iVar5 = *(int *)(param_1 + 4) + 4;
           }
           param_2[4] = iVar5;
-          pvVar6 = (void *)(*(code *)0x10477a62/*ROM*/)(iVar4);
+          pvVar6 = (void *)FUN_10477a62((int)(iVar4));
           copy_null_terminated_string((char *)((int)param_2 + 0x19),pvVar6);
           uStack_24 = 1;
         }

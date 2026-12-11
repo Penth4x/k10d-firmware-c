@@ -15,7 +15,7 @@ uint32_t dispatch_param_by_type_10476604(int param_1,uint32_t param_2,uint32_t p
   iVar1 = invoke_virtual_slot_two_and_store_result(param_1,param_2,*(uint32_t *)(param_1 + 0x10));
   uVar2 = 0;
   if (iVar1 != 0) {
-    iVar1 = (*(code *)0x1047e486/*ROM*/)(param_3);
+    iVar1 = FUN_1047e486((int)(param_3));
     if (iVar1 == 0) {
       uVar2 = iterate_and_write_object_list(param_1,param_3);
     }

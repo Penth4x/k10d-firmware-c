@@ -13,15 +13,15 @@ void copy_four_bytes_from_source(int param_1,int param_2,int param_3,int param_4
   int iVar2;
   
   if (param_3 == 1) {
-    iVar1 = (*(code *)0x10459370/*ROM*/)(*(uint32_t *)(param_1 + 4));
+    iVar1 = FUN_10459370((uint32_t)(*(uint32_t *)(param_1 + 4)));
     iVar2 = 4;
   }
   else if (param_4 == 0) {
-    iVar1 = (*(code *)0x10459370/*ROM*/)(*(uint32_t *)(param_1 + 4));
+    iVar1 = FUN_10459370((uint32_t)(*(uint32_t *)(param_1 + 4)));
     iVar2 = 4;
   }
   else {
-    iVar1 = (*(code *)0x10459368/*ROM*/)();
+    iVar1 = FUN_10459368();
     iVar2 = 4;
   }
   do {

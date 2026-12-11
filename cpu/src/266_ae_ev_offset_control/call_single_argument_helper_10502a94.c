@@ -17,6 +17,6 @@
 void call_single_argument_helper_10502a94(uint32_t param_1,uint32_t param_2)
 
 {
-  (*(code *)0x10456ed6/*ROM*/)(param_2);
+  FUN_10456ed6((int *)(param_2));
   return;
 }

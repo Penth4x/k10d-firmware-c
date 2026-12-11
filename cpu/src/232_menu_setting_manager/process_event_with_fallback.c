@@ -43,7 +43,7 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
   *(uint8_t *)(param_1 + 0x219) = 0;
   uVar5 = *(uint32_t *)(param_1 + 0x4c);
   uVar1 = get_aligned_next_pointer(param_2);
-  uVar2 = (*(code *)0x104bcd52/*ROM*/)(param_2);
+  uVar2 = FUN_104bcd52((int *)(param_2));
   *piVar8 = (int)&frame_.uStack_c;
   bVar4 = init_struct_and_call_two_helpers(uVar5,uVar1,uVar2,frame_.auStack_14,(uint32_t *)*piVar8);
   if (bVar4) {
@@ -59,7 +59,7 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
     else {
       uVar6 = *(uint32_t *)(param_1 + 0x4c);
       uVar1 = get_aligned_next_pointer(param_2);
-      uVar5 = (*(code *)0x104bcd52/*ROM*/)(param_2);
+      uVar5 = FUN_104bcd52((int *)(param_2));
       uVar2 = *(uint32_t *)((int)param_3 + 0x24);
       uVar7 = *(uint32_t *)((int)param_3 + 0x28);
       *piVar8 = *(uint32_t *)((int)param_3 + 0x20);

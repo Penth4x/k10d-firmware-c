@@ -15,6 +15,6 @@
 void call_single_function_104df33e(void)
 
 {
-  (*(code *)0x104dec8e/*ROM*/)();
+  empty_stub_104dec8e((uint32_t)(0));
   return;
 }

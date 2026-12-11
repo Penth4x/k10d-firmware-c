@@ -32,7 +32,7 @@ uint32_t retry_acquire_resource_0x209(void)
         store_value_at_dat_offset_8(0);
         dispatch_event_with_retry(0x209, 0);
         fill_four_word_array(&DAT_800480ac/*SDRAM*/);
-        empty_stub_100f0f1a();
+        empty_stub_100f0f1a(0);
         return 0;
       }
       should_retry = (retry_count != 0);

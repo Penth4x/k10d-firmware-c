@@ -21,6 +21,6 @@ void call_function_on_object_field_1036c452(void)
 
   singleton_ptr = get_or_create_singleton_object_10390eea();
   field_0x04 = *(uint32_t *)(singleton_ptr + 4);
-  (*(code *)0x103908be/*ROM*/)(field_0x04);
+  FUN_103908be((int)(field_0x04));
   return;
 }

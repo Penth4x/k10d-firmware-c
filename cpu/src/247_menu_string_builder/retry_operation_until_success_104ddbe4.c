@@ -40,7 +40,7 @@ uint32_t retry_operation_until_success_104ddbe4(uint32_t param_1,int *param_2,ui
     iVar1 = return_constant_one_104ddfa2(param_1,param_3);
     if (iVar1 != 0) {
       uVar2 = add_offset_to_param_104d6ef6(param_3);
-      (*(code *)0x104d7a1a/*ROM*/)(uVar2,1);
+      FUN_104d7a1a((int)(uVar2), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_48.cStack_28);
       iVar1 = check_and_process_two_params(param_2,&_cfg_48.cStack_28,(char *)0x105bb004/*ROM*/);
       if (iVar1 != 0) {

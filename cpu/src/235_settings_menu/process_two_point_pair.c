@@ -72,7 +72,7 @@ uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,i
   if ((iVar10 == 0) || (pcStack_294 = (cls_105b9458 *)param_2, iVar11 == 0)) {
     alloc_two_word_pair_1045c3dc(_cfg_274.auStack_60,uVar2 & 0xffff,uVar3 & 0xffff);
     alloc_two_word_pair_1045c3dc(_cfg_274.auStack_58,uVar4 & 0xffff,uVar5 & 0xffff);
-    (*(code *)0x104c6026/*ROM*/)(_cfg_274.auStack_50,param_1,_cfg_274.auStack_60,_cfg_274.auStack_58);
+    FUN_104c6026((int)(_cfg_274.auStack_50), (uint32_t)(param_1), (uint32_t *)(_cfg_274.auStack_60), (uint32_t *)(_cfg_274.auStack_58));
     iVar10 = compute_buffer_size_and_init(&_cfg_274.cStack_274,_cfg_274.auStack_50,param_5);
     if (iVar10 == 0) {
       if (_cfg_274.cStack_274.field_0x10 == 2) {

@@ -18,6 +18,6 @@
 uint32_t dispatch_kernel_service_10010b10(void *service_arg)
 
 {
-  (*(code *)0x1000d486/*ROM*/)(0x6a0036c8, service_arg);
+  FUN_1000d486((uint32_t *)(0x6a0036c8), (uint32_t *)(service_arg));
   return 0;
 }

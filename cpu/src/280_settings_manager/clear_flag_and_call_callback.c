@@ -14,7 +14,7 @@ uint32_t clear_flag_and_call_callback(cls_105d7b7c *param_1,int param_2)
   uVar1 = 1;
   if ((param_1->field_0x24 == 1) && (param_2 == 1)) {
     param_1->field_0x24 = 0;
-    (*(code *)0x10521608/*ROM*/)(param_1->field_0x28);
+    FUN_10521608((int)(param_1->field_0x28));
     uVar1 = 0;
   }
   return uVar1;

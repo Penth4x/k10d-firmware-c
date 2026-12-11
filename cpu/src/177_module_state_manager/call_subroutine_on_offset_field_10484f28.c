@@ -16,6 +16,6 @@
 void call_subroutine_on_offset_field_10484f28(int param_1)
 
 {
-  (*(code *)0x10428d54/*ROM*/)(param_1 + 0x14);
+  FUN_10428d54((int)(param_1 + 0x14));
   return;
 }

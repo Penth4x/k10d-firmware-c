@@ -148,7 +148,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
   param_1->field_0x98 = 1;
   release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
   if (param_1->field_0x78 == '\0') {
-    empty_noop_stub_103b76f2();
+    empty_noop_stub_103b76f2(0);
     frame_.sStack_a = 0;
     sVar7 = call_kernel_with_zero_arg();
     __trap_get_entry_status_word((int)sVar7,&frame_.sStack_a);
@@ -244,7 +244,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     set_flag_at_offset_0xc4_1041da56(param_1);
     param_1->field_0xbc = 0;
     check_heap_alloc_success(&param_1->field_0x90,0x1e);
-    empty_stub_function_103b76f0();
+    empty_stub_function_103b76f0(0);
     release_capture_resources(param_1);
     iVar12 = *(int *)(param_1->field_0x2c + 4);
     (((vtbl_entry*)(iVar12))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[7].adj);

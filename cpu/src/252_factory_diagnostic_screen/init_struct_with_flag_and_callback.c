@@ -74,7 +74,7 @@ uint32_t init_struct_with_flag_and_callback(char *param_1)
     iVar1 = process_object_state_update(param_1);
     *param_1 = '\x01';
     if (iVar1 == 1) {
-      (*(code *)0x104e6162/*ROM*/)(param_1);
+      empty_stub_104e6162((uint32_t)(param_1));
     }
   }
   return 1;

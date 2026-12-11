@@ -79,7 +79,7 @@ void format_and_register_menu_item_103b22a2(void *param_1,uint32_t param_2,uint 
           else if (!bVar10) goto LAB_103b2516;
           iVar3 = *(int *)((int)param_1 + 0x28);
           uVar5 = get_setting_99(iVar3);
-          pvVar6 = (void *)(*(code *)0x104f2854/*ROM*/)(iVar3,uVar5);
+          pvVar6 = (void *)FUN_104f2854((uint32_t)(iVar3), (uint32_t)(uVar5));
           if ((int)pvVar6 < 10) {
             pcVar7 = (char *)0x10565f9c/*ROM*/;
           }

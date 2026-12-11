@@ -40,10 +40,10 @@ uint32_t process_two_config_entries_104db6d2(uint32_t param_1,void *param_2,uint
     bVar4 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar4) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar3 = (*(code *)0x104d7962/*ROM*/)(__frv_reg_unset(4));
+      uVar3 = FUN_104d7962((int)(__frv_reg_unset(4)));
       call_helper_and_store_result_104d76d4((int *)(uVar3),(int)(uStack_c));
-      uVar2 = (*(code *)0x104d7962/*ROM*/)(uVar2);
-      (*(code *)0x104d772c/*ROM*/)(uVar2,1);
+      uVar2 = FUN_104d7962((int)(uVar2));
+      FUN_104d772c((int)(uVar2), (uint8_t)(1));
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105baab4/*ROM*/);
       if (iVar1 != 0) {

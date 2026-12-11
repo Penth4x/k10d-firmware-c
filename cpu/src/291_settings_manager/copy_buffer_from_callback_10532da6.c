@@ -24,7 +24,7 @@ void copy_buffer_from_callback_10532da6(int param_1,uint32_t param_2)
   
   iVar3 = *(int *)(*(int *)(param_1 + 0x14) + 0x4f0);
   if (iVar3 != 0) {
-    iVar2 = (*(code *)0x104a8c94/*ROM*/)(param_2);
+    iVar2 = FUN_104a8c94((int)(param_2));
     iVar1 = *(int *)(*(int *)(param_1 + 0x14) + 0x4f4);
     while (iVar1 != 0) {
       iVar1 = iVar1 + -1;

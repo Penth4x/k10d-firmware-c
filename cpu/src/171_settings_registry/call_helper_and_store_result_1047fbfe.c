@@ -14,7 +14,7 @@ bool call_helper_and_store_result_1047fbfe(int param_1,uint32_t param_2,uint32_t
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = (*(code *)0x1054033e/*ROM*/)(param_2,param_3,param_4 * param_5,&uStack_c);
+  iVar1 = FUN_1054033e((uint32_t)(param_2), (int)(param_3), (uint)(param_4 * param_5), (int *)(&uStack_c));
   *(int *)(param_1 + 4) = iVar1;
   return iVar1 == 0;
 }

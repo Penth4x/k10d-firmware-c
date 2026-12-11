@@ -11,10 +11,10 @@ void wait_for_flag_clear(void *param_1)
 {
   int iVar1;
   
-  (*(code *)0x1044b298/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110),1);
-  iVar1 = (*(code *)0x1044b2c6/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110));
+  FUN_1044b298((int)(*(uint32_t *)((int)param_1 + 0x110)), (int)(1));
+  iVar1 = FUN_1044b2c6((int)(*(uint32_t *)((int)param_1 + 0x110)));
   while (iVar1 != 0) {
-    iVar1 = (*(code *)0x1044b2c6/*ROM*/)(*(uint32_t *)((int)param_1 + 0x110));
+    iVar1 = FUN_1044b2c6((int)(*(uint32_t *)((int)param_1 + 0x110)));
   }
   return;
 }
