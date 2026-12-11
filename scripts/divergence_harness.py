@@ -81,7 +81,7 @@ def hw_mode_note():
 SCENARIO_ENV = {}
 # the case traces also log the companion link (every byte, with the main CPU's icount at its write), so a
 # link message maps to the call that sent it in the same run's trace (link_lead)
-LINKLOG_ENV = {'FRN_COMPANION_UARTLOG': '1'}
+LINKLOG_ENV = {'FRN_COMPANION_UARTLOG': '1', 'FRN_SD_LOG': '1', 'FRN_SD_LOG_CALLER': '1'}   # + the SD card's commands (sd_diff)
 
 def scenario_env(path):
     env = {}
@@ -3972,6 +3972,20 @@ class Session:
                    'that call\'s arguments (compare_call) and what ran instead.')
         return '\n'.join(out)[:6000]
 
+    def t_sd_diff(self):
+        """the SD-card command streams, stock vs candidate, over this case (the same logs as link_diff): commands
+        by type both ways (reads / writes), the first command that differs or where the candidate stops, and the
+        code issuing it in each build"""
+        import io, contextlib, sddiff
+        sl, cl, _ = self._link_logs()
+        if not sl: return 'no candidate build yet'
+        s, c = sddiff.load(sl), sddiff.load(cl)
+        if not s and not c: return 'no SD commands logged (no card in this scenario, or an emulator without FRN_SD_LOG)'
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            sddiff.compare(s, c, sddiff.Names(self.case.get('cand_map')), ctx=4)
+        return buf.getvalue()[:6000]
+
     def t_diff_summary(self, limit=24):
         """EVERY kind of difference between the builds over this case, one line each, in time order (stock main
         icount): the same call with a different small first argument (VALUE: a delay, an id, a mode -- strong
@@ -4000,6 +4014,25 @@ class Session:
                 if miss: items.append((None, 'LINK', 'the candidate receives fewer companion reports (type cand/stock): %s -> link_diff' % ', '.join(miss)))
         except Exception as e_:
             items.append((None, 'LINK', 'link comparison failed: %s' % e_))
+        # 1b. the SD card
+        try:
+            import sddiff
+            sl, cl, _ = self._link_logs()
+            if sl:
+                ss, cc = sddiff.load(sl), sddiff.load(cl)
+                key = lambda e: (e[0], e[1]); n = min(len(ss), len(cc))
+                k = next((i for i in range(n) if key(ss[i]) != key(cc[i])), n)
+                if ss and not (k == len(ss) == len(cc)):
+                    nm = sddiff.Names(self.case.get('cand_map'))
+                    e = ss[k] if k < len(ss) else None
+                    what = sddiff.fmt(e, nm, False) if e else '(stock issues nothing more)'
+                    w_s = sum(1 for x in ss if x[0] in ('CMD24', 'CMD25')); w_c = sum(1 for x in cc if x[0] in ('CMD24', 'CMD25'))
+                    items.append((e[4] if e and e[4] else None, 'SD CARD',
+                                  ('the candidate STOPS using the card after command #%d' % k if k == len(cc) else
+                                   'card command #%d differs' % k) +
+                                  ' -- stock next: %s; card writes stock %d / candidate %d -> sd_diff' % (what, w_s, w_c)))
+        except Exception as e_:
+            items.append((None, 'SD CARD', 'sd comparison failed: %s' % e_))
         # 2. functions stock runs in a task that the candidate never runs at all (whole trace)
         cand_names = set()
         for q in C.values():
@@ -4238,6 +4271,9 @@ TOOLS_SPEC = [
     ('diff_summary', 'Every kind of difference between the builds over this case, one line each, in time order: link '
      'commands only one build sends, companion reports missing, functions stock runs that the candidate never runs, '
      'tasks that diverge or stop, the first differing screen -- each with the tool call that follows it up.', {}, []),
+    ('sd_diff', 'The SD-card COMMAND streams, stock vs candidate, over this case: reads/writes by type, the first command '
+     'that differs or where the candidate stops using the card, and the code issuing it in each build. Use it for any '
+     'case about files, folders, images or the card.', {}, []),
     ('link_lead', 'The first main->companion command that differs, located in the traces: the context and call index that '
      'was running when each build sent it, and the functions stock ran (any context) between the last command both '
      'builds sent alike and that one which the candidate ran fewer times -- the code that decided to send it. Follow '
