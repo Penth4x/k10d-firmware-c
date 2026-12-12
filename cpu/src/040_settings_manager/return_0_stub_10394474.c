@@ -1,0 +1,15 @@
+/* @k10d return_0_stub_10394474 @ 0x10394474
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
+ * unit: 040_settings_manager (address-natural: after cls_10562b98_delete 0x10394432)
+ * purpose:
+ *   Reached from the candidate only through 17 vtable slots; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+uint32_t return_0_stub_10394474(void)
+
+{
+  return 0;
+}

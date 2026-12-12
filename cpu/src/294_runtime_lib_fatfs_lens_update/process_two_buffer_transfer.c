@@ -134,7 +134,7 @@ int process_two_buffer_transfer(char *param_1)
   }
   else {
     if (iVar4 != 0) goto LAB_10540d26;
-    iVar4 = (*(code *)0x10539f70/*ROM*/)(_cfg_14.pvStack_10,_cfg_28.uStack_20,&auStack_8c[0]);
+    iVar4 = FUN_10539f70((void *)(_cfg_14.pvStack_10), (uint)(_cfg_28.uStack_20), (uint *)(&auStack_8c[0]));
   }
   if (iVar4 == -0x11) {
     if ((bStack_6d & 0x10) == 0) {
@@ -152,7 +152,7 @@ int process_two_buffer_transfer(char *param_1)
       uStack_6c = _cfg_c0.uStack_a0;
       copy_null_terminated_string(auStack_64,_cfg_c0.auStack_98);
       copy_null_terminated_string(auStack_68,_cfg_c0.auStack_9c);
-      iVar4 = (*(code *)0x10539f70/*ROM*/)(_cfg_14.pvStack_10,_cfg_28.uStack_20,&auStack_8c[0]);
+      iVar4 = FUN_10539f70((void *)(_cfg_14.pvStack_10), (uint)(_cfg_28.uStack_20), (uint *)(&auStack_8c[0]));
       if (iVar4 != -0x11) goto joined_r0x10540b66;
       if ((bStack_6d & 0x10) != 0) {
         iVar4 = -0x15;

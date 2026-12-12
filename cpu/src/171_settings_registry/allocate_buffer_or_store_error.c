@@ -22,7 +22,7 @@ bool allocate_buffer_or_store_error(int param_1,uint32_t param_2,uint32_t param_
   int iVar2;
   
   uVar1 = map_mode_index_to_code_104806c4(param_1,param_3);
-  iVar2 = (*(code *)0x1053fcb4/*ROM*/)(param_2,uVar1,0x20);
+  iVar2 = FUN_1053fcb4((uint32_t)(param_2), (uint)(uVar1), (uint)(0x20));
   if (iVar2 < 1) {
     *(int *)(param_1 + 4) = iVar2;
   }

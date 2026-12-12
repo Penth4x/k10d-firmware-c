@@ -34,12 +34,22 @@ def tree_functions():
         if m: out[int(m.group(2), 16)] = (m.group(1), os.path.basename(os.path.dirname(f)))
     return out
 
+def _cfront_entry(img, o):
+    """a Cfront vtable entry {short d; short i; fn} whose fn word is at image offset o: i == 0, small d,
+    fn an even code address"""
+    if o < 4 or o + 4 > len(img): return False
+    d, i = struct.unpack_from('>hh', img, o - 4); f = struct.unpack_from('>I', img, o)[0]
+    return i == 0 and -0x1000 < d < 0x1000 and 0x10008000 <= f < 0x10560000 and f % 2 == 0
+
 def vtable_slots(img, va):
+    """words equal to va that are a Cfront vtable entry WITH a neighbouring entry (8 bytes before or after):
+    a lone code address after a small word is as likely a struct or switch table, and redirecting it would
+    send the stock code that reads it into C"""
     out = []
     for o in range(RODATA[0] - 0x10000000, min(RODATA[1] - 0x10000000, len(img) - 4), 4):
         if struct.unpack_from('>I', img, o)[0] != va: continue
-        adj = struct.unpack_from('>i', img, o - 4)[0]
-        if -0x10000 < adj < 0x10000: out.append(0x10000000 + o)
+        if _cfront_entry(img, o) and (_cfront_entry(img, o - 8) or _cfront_entry(img, o + 8)):
+            out.append(0x10000000 + o)
     return out
 
 def main():

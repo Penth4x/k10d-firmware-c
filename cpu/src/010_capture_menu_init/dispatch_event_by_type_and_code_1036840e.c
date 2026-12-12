@@ -29,7 +29,7 @@ void dispatch_event_by_type_and_code_1036840e(cls_10557a18 *obj,int *event)
   event_type = *event;
   if (event_type == 1) {
     obj->field_0x114 = event[1];
-    event_type = (*(code *)0x1038202a/*ROM*/)(&obj->field_0x6c,*(uint32_t *)((uint8_t *)event + 0x4));
+    event_type = FUN_1038202a((uint32_t)(&obj->field_0x6c), (int)(*(uint32_t *)((uint8_t *)event + 0x4)));
     if (event_type != 0) {
       set_index_and_dispatch_event((cls_10558e74 *)&obj->field_0x6c,event_type - 1);
     }

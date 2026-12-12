@@ -59,7 +59,7 @@ int FUN_1053f8de(uint32_t param_1, uint32_t param_x1)
         *piVar5 = 0;
         iVar2 = resolve_file_path_and_read((int)pvVar1,frame_.pcStack_20,&frame_.iStack_18,(int *)frame_.auStack_78,(int *)*piVar5);
         if (iVar2 == 0) {
-          iVar2 = (*(code *)0x10539f70/*ROM*/)(frame_.pvStack_14,frame_.iStack_18,frame_.auStack_78);
+          iVar2 = FUN_10539f70((void *)(frame_.pvStack_14), (uint)(frame_.iStack_18), (uint *)(frame_.auStack_78));
           if ((iVar2 == 0) &&
              (iVar2 = allocate_and_link_event_node_105382e4((int)frame_.pvStack_14,0x13,(int *)&frame_.piStack_1c,frame_.auStack_78), iVar2 == 0))
           {

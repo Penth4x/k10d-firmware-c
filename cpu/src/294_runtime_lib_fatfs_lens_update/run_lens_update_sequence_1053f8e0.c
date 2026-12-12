@@ -70,7 +70,7 @@ int run_lens_update_sequence_1053f8e0(char *param_1)
         *piVar5 = 0;
         iVar2 = resolve_file_path_and_read((int)pvVar1,frame_.pcStack_18,&frame_.iStack_10,(int *)_cfg_70.auStack_70,(int *)*piVar5);
         if (iVar2 == 0) {
-          iVar2 = (*(code *)0x10539f70/*ROM*/)(frame_.pvStack_c,frame_.iStack_10,_cfg_70.auStack_70);
+          iVar2 = FUN_10539f70((void *)(frame_.pvStack_c), (uint)(frame_.iStack_10), (uint *)(_cfg_70.auStack_70));
           if ((iVar2 == 0) &&
              (iVar2 = allocate_and_link_event_node_105382e4((int)frame_.pvStack_c,0x13,(int *)&frame_.piStack_14,_cfg_70.auStack_70), iVar2 == 0))
           {

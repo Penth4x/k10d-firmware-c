@@ -114,7 +114,7 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                   }
                 }
                 else {
-                  iVar2 = (*(code *)0x10539f70/*ROM*/)(pvStack_10,uStack_14,_cfg_ac.auStack_ac);
+                  iVar2 = FUN_10539f70((void *)(pvStack_10), (uint)(uStack_14), (uint *)(_cfg_ac.auStack_ac));
                   if (iVar2 == -0x11) {
                     iVar2 = check_lens_update_status(pvStack_10,_cfg_ac.auStack_ac,param_2);
                     if (iVar2 != 0) {

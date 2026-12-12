@@ -16,6 +16,6 @@
 uint32_t call_kernel_service_at_0x1000d3e8(void)
 
 {
-  (*(code *)0x1000d3e8/*ROM*/)();
+  FUN_1000d3e8();
   return 0;
 }

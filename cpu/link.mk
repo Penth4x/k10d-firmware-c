@@ -38,10 +38,16 @@ include $(OUT)/units.mk
 all: $(OUT)/candidate_FWDC162B.BIN
 
 # one relocatable per unit; prereqs (its objs) come from units.mk
+# The option file is written by make itself ($(file)), not by a shell loop over $^: make hands a recipe line
+# to bash as ONE argument, and a unit of ~1,900 objects (126_companion_spi_driver after the vtable-stub
+# recovery) exceeds the kernel's 128 KiB single-argument limit ("Argument list too long").
 $(RELS):
 	@mkdir -p $(RELDIR)
-	@{ echo "-cpu $(CPU)"; echo "-r"; echo "-Xm"; echo "-o $(call W,$@)"; \
-	   for o in $^; do echo "Z:$${o//\//\\}"; done; } > $@.opt
+	$(file >$@.opt,-cpu $(CPU))
+	$(file >>$@.opt,-r)
+	$(file >>$@.opt,-Xm)
+	$(file >>$@.opt,-o $(call W,$@))
+	$(foreach o,$^,$(file >>$@.opt,Z:$(subst /,\,$(o))))
 	@$(call FLNK,$@.opt,$@)
 
 # absolute link of the unit relocatables -> firmware.abs (+ map)

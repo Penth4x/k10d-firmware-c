@@ -1,0 +1,15 @@
+/* @k10d FUN_1045f75c @ 0x1045f75c
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
+ * unit: 133_settings_manager (address-natural: after read_byte_and_mask_1045f750 0x1045f750)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+bool FUN_1045f75c(int param_1,int param_2,byte param_3)
+
+{
+  return (*(byte *)(param_1 + 4 + param_2) & param_3) != 0;
+}

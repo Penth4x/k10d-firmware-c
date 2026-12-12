@@ -124,7 +124,7 @@ uint32_t parse_eeprom_calibration_data(int param_1,void *param_2)
                 }
                 iVar2 = parse_three_digit_numeric_fields(param_1,(int)pvStack_4,psVar7,psVar7 + 1);
                 if (iVar2 != 0) {
-                  (*(code *)0x1054534e/*ROM*/)(psVar7 + 4,(int)pvStack_4 + 10,0x1d);
+                  FUN_1054534e((int)(psVar7 + 4), (int)pvStack_4 + 10, (int)(0x1d));
                   *(uint8_t *)((int)psVar7 + 0x25) = 0;
                   insert_node_into_sorted_list(param_1,psVar7);
                 }

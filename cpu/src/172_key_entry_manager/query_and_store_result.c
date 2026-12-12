@@ -23,7 +23,7 @@ bool query_and_store_result(int param_1,uint32_t param_2,uint32_t param_3,int *p
   int iVar2;
   
   uVar1 = map_mode_index_to_code_104806c4(param_1,param_3);
-  iVar2 = (*(code *)0x104e6a1c/*ROM*/)(param_2,uVar1);
+  iVar2 = FUN_104e6a1c((uint32_t)(param_2), (uint)(uVar1));
   if (iVar2 < 1) {
     *(int *)(param_1 + 4) = iVar2;
   }

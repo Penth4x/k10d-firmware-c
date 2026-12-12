@@ -26,10 +26,10 @@ uint32_t dispatch_by_mode_field_1053dc22(int param_1)
   fill_byte_array(*(void **)(iVar3 + 0x1c),0,0x50);
   iVar2 = *(int *)(param_1 + 0x48);
   if (iVar2 == 4) {
-    uVar1 = (*(code *)0x1053cc46/*ROM*/)(param_1,iVar3);
+    uVar1 = FUN_1053cc46((void *)(param_1), (uint *)(iVar3));
   }
   else if (iVar2 == 2) {
-    uVar1 = (*(code *)0x1053c070/*ROM*/)(param_1,iVar3);
+    uVar1 = FUN_1053c070((void *)(param_1), (uint *)(iVar3));
   }
   else if (iVar2 == 1) {
     uVar1 = FUN_1053b832((int)(param_1), (int)(iVar3));

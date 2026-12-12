@@ -15,7 +15,7 @@
 void write_bytes_and_clear_flag(int param_1,void *param_2)
 
 {
-  (*(code *)0x1054534e/*ROM*/)(param_1 + 4,param_2,8);
+  FUN_1054534e((int)(param_1 + 4), (int)(param_2), (int)(8));
   *(uint8_t *)(param_1 + 0xc) = 0;
   return;
 }

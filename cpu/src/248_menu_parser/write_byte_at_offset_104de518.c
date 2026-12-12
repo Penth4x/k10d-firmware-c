@@ -17,7 +17,7 @@
 void write_byte_at_offset_104de518(uint32_t *param_1,int param_2)
 
 {
-  (*(code *)0x1054534e/*ROM*/)(param_2,*param_1,param_1[1]);
+  FUN_1054534e((int)(param_2), (int)(*param_1), (int)(param_1[1]));
   *(uint8_t *)(param_2 + param_1[1]) = 0;
   return;
 }

@@ -24,7 +24,7 @@ int FUN_10540680(uint32_t param_1,int param_2)
       if (*(int *)(*piStack_10 + 8) == 1) {
         iVar1 = *(int *)(*piStack_10 + 0xc);
         if (*(short *)(*(int *)(iVar1 + 100) + 0xe) == 0) {
-          iVar1 = (*(code *)0x10539a62/*ROM*/)(iVar1,piStack_10,param_2);
+          iVar1 = FUN_10539a62((void *)(iVar1), (int)(piStack_10), (uint32_t)(param_2));
           if ((iVar1 != 0) && (iVar1 == -2)) {
             iVar1 = 1;
           }

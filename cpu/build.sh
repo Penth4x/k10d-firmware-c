@@ -117,6 +117,10 @@ WPDISABLED=""
 # .c-vs-.obj mtime only and would otherwise never see a header edit).
 python3 "$HERE/../scripts/gen_named_data.py" || { echo "   gen_named_data.py FAILED"; exit 1; }
 python3 "$HERE/../scripts/header_deps.py" invalidate || { echo "   header_deps.py FAILED"; exit 1; }
+# record the headers now, not after a clean compile: every affected source was just touched (newer than its
+# object), so one that fails to compile is retried on timestamps alone -- waiting for a clean pass made every
+# failed build re-touch ALL callers of every symbol changed since the last good one (1,327 files a round)
+python3 "$HERE/../scripts/header_deps.py" snapshot
 STALE_N=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo x; done | wc -l)
 # Also count gen asm needing re-assembly: phase [2] now parallelizes through the pool too, so a
 # bulk asm rebuild (e.g. re-stamping all headers) must ARM the pool even when no .c changed —

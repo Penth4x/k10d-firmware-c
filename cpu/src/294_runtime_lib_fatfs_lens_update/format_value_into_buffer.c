@@ -235,13 +235,13 @@ LAB_10545d7a:
             if (0x1ff < (int)pbVar11) {
               pbVar11 = (byte *)0x1ff;
             }
-            (*(code *)0x1054534e/*ROM*/)(local_250,frame_.pbStack_2c,pbVar11);
+            FUN_1054534e((int)(local_250), (int)(frame_.pbStack_2c), (int)(pbVar11));
             if ((int)pbVar11 < (int)frame_.pbStack_30) {
               frame_.pbStack_30 = pbVar11;
             }
           }
           else if (frame_.pbStack_30 == (byte *)0x1ff) {
-            (*(code *)0x1054534e/*ROM*/)(local_250,frame_.pbStack_2c,0x1ff);
+            FUN_1054534e((int)(local_250), (int)(frame_.pbStack_2c), (int)(0x1ff));
           }
           else {
             copy_null_terminated_string(local_250,frame_.pbStack_2c);

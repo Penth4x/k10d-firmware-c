@@ -24,7 +24,7 @@ void check_and_log_state_11(int param_1,int param_2)
   
   if (*(int *)(param_1 + 0x20) == 0x11) {
     uVar2 = read_u16_from_struct_array(param_2,0);
-    iVar1 = (*(code *)0x10532f92/*ROM*/)(param_1,(uVar2 ^ 0xffff) + 0xcfc7);
+    iVar1 = FUN_10532f92((uint32_t)(param_1), (int)((uVar2 ^ 0xffff) + 0xcfc7));
     if (-1 < iVar1) {
       field_setter(*(int *)(param_1 + 0x1c),0x2b,(char)iVar1);
     }

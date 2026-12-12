@@ -45,7 +45,7 @@ int FUN_1053f278(char *param_1)
           frame_.piStack_10 = (int *)0x0;
         }
         else {
-          iVar1 = FUN_105385ea(frame_.iStack_18,0x16,iVar1,&frame_.piStack_10);
+          iVar1 = FUN_105385ea((int)(frame_.iStack_18), (int)(0x16), (int *)(iVar1), (int *)(&frame_.piStack_10));
           if (iVar1 != 0) {
             return iVar1;
           }

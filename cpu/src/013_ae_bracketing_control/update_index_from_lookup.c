@@ -26,7 +26,7 @@ void update_index_from_lookup(cls_10557a18 *obj)
   uint new_index;
   int index_ptr;
 
-  vtbl_result = (*(code *)0x1038202a/*ROM*/)((int)obj + 0x6c, obj->field_0x114);
+  vtbl_result = FUN_1038202a((uint32_t)((int)obj + 0x6c), (int)(obj->field_0x114));
   if (vtbl_result != '\0') {
     new_index = (uint)(byte)(vtbl_result - 1);
     index_ptr = (int)obj + 0x1c;

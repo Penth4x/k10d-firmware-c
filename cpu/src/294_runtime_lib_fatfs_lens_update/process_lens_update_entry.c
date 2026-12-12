@@ -42,7 +42,7 @@ int process_lens_update_entry(char *param_1)
           _cfg_18.piStack_c = (int *)0x0;
         }
         else {
-          iVar1 = (*(code *)0x105385ea/*ROM*/)(_cfg_18.iStack_14,0x16,iVar1,&_cfg_18.piStack_c);
+          iVar1 = FUN_105385ea((int)(_cfg_18.iStack_14), (int)(0x16), (int *)(iVar1), (int *)(&_cfg_18.piStack_c));
           if (iVar1 != 0) {
             return iVar1;
           }
