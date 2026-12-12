@@ -136,18 +136,32 @@ if [ "$STALE_N" -le "${WP_MIN:-8}" ]; then
 fi
 # Cap the pool so its tmpfs footprint doesn't squeeze the on-box GPU inference server (:8841).
 [ "$WP_POOL" -gt 24 ] && { echo "   (capping WP_POOL 24 to protect GPU-host RAM)"; WP_POOL=24; }
+# No crash debugger in the golden prefix (pool clones inherit it): a crashing fcc/FASM/FLNK otherwise
+# spawns winedbg, which grabs the ntdll loader_section and deadlocks the prefix ("E1460 loader_section
+# wait timed out"), and holds the tool's stdout open so the build waits on it forever. The Softune tools
+# are 32-bit, so they read the WOW64 view (Software\Wow6432Node\...\AeDebug), which keeps
+# "winedbg --auto" unless it is blanked there too. Checked every build: the prefix is created only once.
+golden_no_crash_debugger(){
+  grep -A4 -F '\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug]' "$GOLDEN/system.reg" 2>/dev/null \
+    | grep -q '"Debugger"="winedbg' || return 0
+  echo "   (golden wine prefix: disabling the winedbg crash debugger, 64- and 32-bit views)"
+  WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "HKCU\\Software\\Wine\\WineDbg" /v ShowCrashDialog /t REG_DWORD /d 0 /f >/dev/null 2>&1
+  for k in "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug" \
+           "HKLM\\Software\\Wow6432Node\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug"; do
+    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "$k" /v Debugger /t REG_SZ /d "" /f >/dev/null 2>&1
+    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "$k" /v Auto /t REG_SZ /d 0 /f >/dev/null 2>&1
+  done
+  WINEPREFIX="$GOLDEN" wineserver -w 2>/dev/null
+  grep -A4 -F '\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug]' "$GOLDEN/system.reg" | grep -q '"Debugger"="winedbg' \
+    && { echo "   ABORT: could not disable the winedbg crash debugger in $GOLDEN"; exit 1; }
+  return 0
+}
 if [ "$WP_POOL" -gt 0 ]; then
   if [ ! -d "$GOLDEN/drive_c" ]; then
     echo "   (booting golden wine prefix once: $GOLDEN)"
     WINEPREFIX="$GOLDEN" WINEDLLOVERRIDES="mscoree,mshtml=" WINEDEBUG=-all wineboot -i >/dev/null 2>&1
-    # Disable winedbg crash-launch: a crashing FASM/FLNK otherwise spawns winedbg, which grabs the
-    # ntdll loader_section and deadlocks the whole prefix ("E1460 loader_section wait timed out").
-    # Blank AeDebug\Debugger so NO debugger launches; clones inherit this from the golden prefix.
-    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "HKCU\\Software\\Wine\\WineDbg" /v ShowCrashDialog /t REG_DWORD /d 0 /f >/dev/null 2>&1
-    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug" /v Debugger /t REG_SZ /d "" /f >/dev/null 2>&1
-    WINEPREFIX="$GOLDEN" WINEDEBUG=-all wine reg add "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug" /v Auto /t REG_SZ /d 0 /f >/dev/null 2>&1
-    WINEPREFIX="$GOLDEN" wineserver -w 2>/dev/null
   fi
+  golden_no_crash_debugger
   wp_teardown(){
     # kill wineservers whose prefix is under the pool (wineserver argv lacks the prefix path, so
     # match via /proc/<pid>/environ), then drop the tmpfs clones.
@@ -207,7 +221,7 @@ python3 "$HERE/../scripts/header_deps.py" snapshot    # every object now matches
 # slot if we have one, else the booted GOLDEN prefix directly (serial use => no contention) — NOT
 # the default ~/.wine, which is the flaky shared prefix that caused the whole pool rework.
 if [ -z "$WPDISABLED" ]; then export WINEPREFIX="$POOL/1"
-elif [ -d "$GOLDEN/drive_c" ]; then export WINEPREFIX="$GOLDEN"; fi
+elif [ -d "$GOLDEN/drive_c" ]; then golden_no_crash_debugger; export WINEPREFIX="$GOLDEN"; fi
 # Surface every non-W1450B compiler diagnostic PROMINENTLY (W1450B "long long" is suppressed as noise).
 # Empty after a relink (nothing recompiled). A real warning/error here must not be ignored.
 if [ -s "$OUT/warnings.txt" ]; then
