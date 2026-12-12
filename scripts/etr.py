@@ -396,7 +396,7 @@ def align_calls(s, c, timing):
 # and mtime and the catalog's mtime; whatever is not cached runs in a forked child IN PARALLEL with the
 # candidate side. ETR_NOCACHE=1 disables both (the reference path).
 import pickle
-CACHE_VER = 2          # 2: call entries carry the returned r4 (RET records)
+CACHE_VER = 3          # 2: call entries carry the returned r4 (RET records); 3: lib911 routines named by library name
 def _ckey(path):
     st = os.stat(path); ct = os.stat(FUNCS_TSV).st_mtime if os.path.exists(FUNCS_TSV) else 0
     return (CACHE_VER, st.st_size, st.st_mtime, ct, DB)
