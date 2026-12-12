@@ -118,18 +118,14 @@ void compute_sensor_readout_params(int param_1,ushort *param_2,int param_3,int p
     _cfg_94.uStack_86 = 0x2000;
   }
   else {
-    _cfg_94.uStack_94 = (ushort)(((uint)(*(int *)(iVar2 + 0x30) << 0xd) / *(uint *)(iVar2 + 0x34) & 0xffff)
-                         * uVar4 >> 0xd);
-    _cfg_94.uStack_92 = (ushort)(((*(uint *)(iVar2 + 0x34) << 0xd) / *(uint *)(iVar2 + 0x34) & 0xffff) *
-                         uVar4 >> 0xd);
-    _cfg_94.uStack_90 = (ushort)(((uint)(*(int *)(iVar2 + 0x38) << 0xd) / *(uint *)(iVar2 + 0x34) & 0xffff)
-                         * uVar4 >> 0xd);
-    _cfg_94.uStack_8e = (ushort)(((uint)(*(int *)(iVar2 + 0x3c) << 0xd) / *(uint *)(iVar2 + 0x34) & 0xffff)
-                         * uVar4 >> 0xd);
-    _cfg_94.uStack_8c = (uint16_t)((uint)(*(int *)(iVar2 + 0x18) << 0xd) / *(uint *)(iVar2 + 0x1c));
-    _cfg_94.uStack_8a = (uint16_t)((*(uint *)(iVar2 + 0x1c) << 0xd) / *(uint *)(iVar2 + 0x1c));
-    _cfg_94.uStack_88 = (uint16_t)((uint)(*(int *)(iVar2 + 0x20) << 0xd) / *(uint *)(iVar2 + 0x1c));
-    _cfg_94.uStack_86 = (uint16_t)((uint)(*(int *)(iVar2 + 0x24) << 0xd) / *(uint *)(iVar2 + 0x1c));
+    _cfg_94.uStack_94 = (ushort)((uint)(*(int *)(iVar2 + 0x30) * uVar4) >> 10);
+    _cfg_94.uStack_92 = (ushort)(uVar4 >> 13);
+    _cfg_94.uStack_90 = (ushort)((uint)(*(int *)(iVar2 + 0x38) * uVar4) >> 10);
+    _cfg_94.uStack_8e = (ushort)((uint)(*(int *)(iVar2 + 0x3c) * uVar4) >> 10);
+    _cfg_94.uStack_8c = (uint16_t)(*(int *)(iVar2 + 0x18) >> 5);
+    _cfg_94.uStack_8a = (uint16_t)(*(uint *)(iVar2 + 0x1c) >> 5);
+    _cfg_94.uStack_88 = (uint16_t)(*(int *)(iVar2 + 0x20) >> 5);
+    _cfg_94.uStack_86 = (uint16_t)(*(int *)(iVar2 + 0x24) >> 5);
   }
   *piVar6 = param_3;
   piVar6[1] = param_4;
