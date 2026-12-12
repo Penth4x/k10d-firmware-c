@@ -27,16 +27,19 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  uint8_t auStack_2c [4];
-  uint32_t uStack_18;
-  int aiStack_14 [3];
-  
-  piVar6 = (int *)auStack_2c;
-  aiStack_14[0] = 0;
+  /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2c[4];
+    uint8_t pad_0_[16];
+    uint32_t uStack_18;
+    int aiStack_14[3];
+  } frame_;
+  piVar6 = (int *)frame_.auStack_2c;
+  frame_.aiStack_14[0] = 0;
   release_object_members((int *)param_1);
   iVar1 = validate_sequence_counter(param_1);
   if (iVar1 == 0) {
-    uStack_18 = 9;
+    frame_.uStack_18 = 9;
   }
   else {
     *(uint32_t *)(param_1->field_0x10 + 0x48) = 3;
@@ -50,19 +53,19 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
     initialize_linked_struct_fields(param_1,uVar4);
     iVar1 = get_field_at_offset_0x18(param_1->field_0x0);
     if (iVar1 == 0x3002) {
-      aiStack_14[0] = 1;
+      frame_.aiStack_14[0] = 1;
     }
     else if (iVar1 == 0) {
       iVar1 = FUN_104e048a((int)(param_1->field_0x0));
       if (iVar1 == 0) {
-        aiStack_14[0] = FUN_104e4b88((int)(param_1->field_0x8));
+        frame_.aiStack_14[0] = FUN_104e4b88((int)(param_1->field_0x8));
       }
       else {
         iVar1 = FUN_104e048a((int)(param_1->field_0x0));
         if (iVar1 == -1) {
           iVar1 = 100;
         }
-        aiStack_14[0] = FUN_104e4b8e((int)(param_1->field_0x8), (int)(iVar1));
+        frame_.aiStack_14[0] = FUN_104e4b8e((int)(param_1->field_0x8), (int)(iVar1));
       }
     }
     else {
@@ -70,30 +73,30 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
         initialize_linked_struct_fields(param_1,0x2014);
         return 9;
       }
-      aiStack_14[0] = FUN_104e4b88((int)(param_1->field_0x8));
+      frame_.aiStack_14[0] = FUN_104e4b88((int)(param_1->field_0x8));
       iVar1 = FUN_104e4bc4((int)(param_1->field_0x8));
-      aiStack_14[0] = aiStack_14[0] - iVar1;
+      frame_.aiStack_14[0] = frame_.aiStack_14[0] - iVar1;
     }
-    uVar5 = aiStack_14[0] * 4;
-    uStack_18 = 1;
+    uVar5 = frame_.aiStack_14[0] * 4;
+    frame_.uStack_18 = 1;
     iVar1 = get_field_at_offset_0x18(param_1->field_0x0);
     if (iVar1 == 0x3002) {
-      dispatch_virtual_slot_two_104df936(param_1,0x1007,aiStack_14[0] * 4 + 0x10);
-      copy_bytes_if_flag_set(param_1->field_0xc,aiStack_14,4,0xc);
-      aiStack_14[1] = 1;
+      dispatch_virtual_slot_two_104df936(param_1,0x1007,frame_.aiStack_14[0] * 4 + 0x10);
+      copy_bytes_if_flag_set(param_1->field_0xc,frame_.aiStack_14,4,0xc);
+      frame_.aiStack_14[1] = 1;
       puVar2 = (uint *)param_1->field_0xc;
       *piVar6 = 1;
-      copy_row_blocks_to_buffer(puVar2,(int)(aiStack_14 + 1),0x10,4,*piVar6);
-      uStack_18 = 1;
+      copy_row_blocks_to_buffer(puVar2,(int)(frame_.aiStack_14 + 1),0x10,4,*piVar6);
+      frame_.uStack_18 = 1;
     }
     else {
-      aiStack_14[2] = 0;
+      frame_.aiStack_14[2] = 0;
       iVar1 = heap_alloc_2(uVar5 + 4);
       iVar3 = FUN_104e048a((int)(param_1->field_0x0));
       if (iVar3 == 0) {
         iVar3 = param_1->field_0x8;
         *piVar6 = 0;
-        iVar3 = query_object_array_for_value(iVar3,iVar1,uVar5,aiStack_14 + 2,*piVar6);
+        iVar3 = query_object_array_for_value(iVar3,iVar1,uVar5,frame_.aiStack_14 + 2,*piVar6);
       }
       else {
         iVar3 = FUN_104e048a((int)(param_1->field_0x0));
@@ -104,14 +107,14 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
       }
       if (iVar3 == 0) {
         initialize_linked_struct_fields(param_1,0x201d);
-        uStack_18 = 9;
+        frame_.uStack_18 = 9;
       }
       else {
-        aiStack_14[0] = aiStack_14[0] - aiStack_14[2];
-        dispatch_virtual_slot_two_104df936(param_1,0x1007,aiStack_14[0] * 4 + 0x10);
-        copy_bytes_if_flag_set(param_1->field_0xc,aiStack_14,4,0xc);
+        frame_.aiStack_14[0] = frame_.aiStack_14[0] - frame_.aiStack_14[2];
+        dispatch_virtual_slot_two_104df936(param_1,0x1007,frame_.aiStack_14[0] * 4 + 0x10);
+        copy_bytes_if_flag_set(param_1->field_0xc,frame_.aiStack_14,4,0xc);
         puVar2 = (uint *)param_1->field_0xc;
-        *piVar6 = aiStack_14[0];
+        *piVar6 = frame_.aiStack_14[0];
         copy_row_blocks_to_buffer(puVar2,iVar1,0x10,4,*piVar6);
       }
       if (iVar1 != 0) {
@@ -119,5 +122,5 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
       }
     }
   }
-  return uStack_18;
+  return frame_.uStack_18;
 }

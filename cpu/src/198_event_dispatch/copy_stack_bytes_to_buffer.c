@@ -18,7 +18,7 @@ void copy_stack_bytes_to_buffer(uint32_t param_1,uint32_t *param_2,uint32_t para
   } _cfg_14;
   int iVar2;
   
-  (*(code *)0x1048cbd4/*ROM*/)(_cfg_14.auStack_10,*param_2);
+  FUN_1048cbd4((int)(_cfg_14.auStack_10), (ushort *)(*param_2));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

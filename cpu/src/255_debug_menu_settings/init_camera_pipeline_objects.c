@@ -36,12 +36,15 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   void *puVar14;
   uintptr_t sp;
   uint32_t *puVar15;
-  uint8_t auStack_34 [20];
-  uint32_t uStack_10;
-  uint32_t uStack_c;
-  
-  puVar15 = (uint32_t *)auStack_34;
-  uStack_10 = 1;
+  /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_34[20];
+    uint8_t pad_0_[16];
+    uint32_t uStack_10;
+    uint32_t uStack_c;
+  } frame_;
+  puVar15 = (uint32_t *)frame_.auStack_34;
+  frame_.uStack_10 = 1;
   puVar2 = (void *)heap_alloc((void *)200);
   if (puVar2 == 0) {
     puVar2 = (void *)0x0;
@@ -85,10 +88,10 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   }
   iVar5 = get_or_init_sram_block_104b3d52();
   if (iVar5 == 0) {
-    uStack_c = 0;
+    frame_.uStack_c = 0;
   }
   else {
-    uStack_c = call_two_helpers_and_return_104b3df8();
+    frame_.uStack_c = call_two_helpers_and_return_104b3df8();
   }
   pvVar6 = (void *)get_system_heap();
   puVar2 = (void *)heap_alloc((void *)0x18);
@@ -108,7 +111,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0x14));
   if (puVar2 != 0) {
     *(uint8_t *)((int)puVar15 + 3) = 1;
-    uStack_10 = FUN_104e1294((uint32_t *)(puVar2), (uint)(iVar5), (uint)(iVar5 + 0x10000), (uint32_t)(0x10000), (uint8_t)(1));   /* stack arg: stock stores it at @(r15+3, byte) */
+    frame_.uStack_10 = FUN_104e1294((uint32_t *)(puVar2), (uint)(iVar5), (uint)(iVar5 + 0x10000), (uint32_t)(0x10000), (uint8_t)(1));   /* stack arg: stock stores it at @(r15+3, byte) */
   }
   puVar2 = (void *)heap_alloc((void *)0x18);
   if (puVar2 == 0) {
@@ -124,7 +127,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   puVar2 = (void *)((uintptr_t)(param_1->field_0x18));
   if (puVar2 != 0) {
     *(uint8_t *)((int)puVar15 + 3) = 1;
-    uStack_10 = FUN_104e1294((uint32_t *)(puVar2), (uint)(iVar5), (uint)(iVar5 + 0x10000), (uint32_t)(0x10000), (uint8_t)(1));   /* stack arg: stock stores it at @(r15+3, byte) */
+    frame_.uStack_10 = FUN_104e1294((uint32_t *)(puVar2), (uint)(iVar5), (uint)(iVar5 + 0x10000), (uint32_t)(0x10000), (uint8_t)(1));   /* stack arg: stock stores it at @(r15+3, byte) */
   }
   puVar2 = (void *)heap_alloc((void *)0x28);
   if (puVar2 == 0) {
@@ -143,7 +146,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   }
   param_1->field_0x34 = (uintptr_t)((void *)pcVar7);
   if (pcVar7 != (cls_105bd140 *)0x0) {
-    FUN_104e0d3a((uint32_t *)(pcVar7), (uint32_t)(param_1->field_0x18), (uint32_t)(uStack_c));
+    FUN_104e0d3a((uint32_t *)(pcVar7), (uint32_t)(param_1->field_0x18), (uint32_t)(frame_.uStack_c));
   }
   puVar2 = (void *)((uintptr_t)(param_1->field_0x8));
   if (puVar2 != 0) {
@@ -154,7 +157,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     *puVar15 = param_1->field_0x10;
     puVar15[1] = (uintptr_t)(puVar1);
     puVar15[2] = (uintptr_t)(puVar13);
-    FUN_104e07ca((int)(puVar2), (uint32_t)(uStack_c), (uint32_t)(puVar10), (uint32_t)(puVar11), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]), (uint32_t)(puVar15[2]));
+    FUN_104e07ca((int)(puVar2), (uint32_t)(frame_.uStack_c), (uint32_t)(puVar10), (uint32_t)(puVar11), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]), (uint32_t)(puVar15[2]));
   }
   if (param_1->field_0xc != 0) {
     FUN_104e0620((int)(param_1->field_0xc), (uint32_t)(param_1->field_0x10));
@@ -172,12 +175,12 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     puVar1 = (void *)((uintptr_t)(param_1->field_0x30));
     puVar10 = (void *)((uintptr_t)(param_1->field_0x10));
     puVar11 = (void *)((uintptr_t)(param_1->field_0x34));
-    *puVar15 = uStack_c;
+    *puVar15 = frame_.uStack_c;
     puVar15[1] = (uintptr_t)(puVar11);
-    uStack_10 = FUN_104dfad6((int)(pcVar8), (uint32_t)(puVar2), (uint32_t)(puVar1), (uint32_t)(puVar10), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]));
+    frame_.uStack_10 = FUN_104dfad6((int)(pcVar8), (uint32_t)(puVar2), (uint32_t)(puVar1), (uint32_t)(puVar10), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]));
   }
   if (param_1->field_0x4 != 0) {
-    uStack_10 = FUN_104e32d6((int)(param_1->field_0x4), (int)(param_1->field_0x38));
+    frame_.uStack_10 = FUN_104e32d6((int)(param_1->field_0x4), (int)(param_1->field_0x38));
   }
   pcVar9 = (cls_105bc1c4 *)heap_alloc((void *)0x54);
   if (pcVar9 == (cls_105bc1c4 *)0x0) {
@@ -192,12 +195,12 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     puVar1 = (void *)((uintptr_t)(param_1->field_0x30));
     puVar10 = (void *)((uintptr_t)(param_1->field_0x10));
     puVar11 = (void *)((uintptr_t)(param_1->field_0x34));
-    *puVar15 = uStack_c;
+    *puVar15 = frame_.uStack_c;
     puVar15[1] = (uintptr_t)(puVar11);
-    uStack_10 = FUN_104dfad6((int)(pcVar9), (uint32_t)(puVar2), (uint32_t)(puVar1), (uint32_t)(puVar10), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]));
+    frame_.uStack_10 = FUN_104dfad6((int)(pcVar9), (uint32_t)(puVar2), (uint32_t)(puVar1), (uint32_t)(puVar10), (uint32_t)(*puVar15), (uint32_t)(puVar15[1]));
   }
   if (param_1->field_0x4 != 0) {
-    uStack_10 = FUN_104e32e6((int)(param_1->field_0x4), (int)(param_1->field_0x3c));
+    frame_.uStack_10 = FUN_104e32e6((int)(param_1->field_0x4), (int)(param_1->field_0x3c));
   }
   puVar11 = (void *)((uintptr_t)(param_1->field_0x4));
   puVar13 = (void *)((uintptr_t)(param_1->field_0x14));
@@ -212,7 +215,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   puVar15[3] = (uintptr_t)(puVar2);
   puVar15[4] = (uintptr_t)(puVar14);
   allocate_and_register_subobjects((int)param_1,(uint32_t)(puVar11),(uint32_t)(puVar13),(uint32_t)(puVar12),(uint32_t)(*puVar15),(uint32_t)(puVar15[1]),(uint32_t)(puVar15[2]),(uint32_t)(puVar15[3]), (uint32_t)(puVar15[4]));
-  initialize_object_subsystems_104eb426((int)(param_1),(uint32_t)(param_1->field_0x4),(uint32_t)(uStack_c));
+  initialize_object_subsystems_104eb426((int)(param_1),(uint32_t)(param_1->field_0x4),(uint32_t)(frame_.uStack_c));
   initialize_object_subsystem_104eb5da((int)(param_1));
-  return uStack_10;
+  return frame_.uStack_10;
 }

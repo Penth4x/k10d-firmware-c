@@ -18,15 +18,18 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
   uint uVar7;
   uintptr_t sp;
   uint8_t *puVar8;
-  uint8_t auStack_3c [12];
-  int iStack_18;
-  uint32_t *puStack_14;
-  
-  puVar8 = auStack_3c;
+  /* stock frame offsets 0x3c..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_3c[12];
+    uint8_t pad_0_[24];
+    int iStack_18;
+    uint32_t* puStack_14;
+  } frame_;
+  puVar8 = frame_.auStack_3c;
   uVar2 = param_1[0x11];
   cVar4 = read_byte_at_offset_0x4d_104888f8(param_1);
   cVar5 = read_byte_at_offset_0x4c_104888cc(param_1);
-  puStack_14 = param_1;
+  frame_.puStack_14 = param_1;
   if (cVar5 == '\0') {
     if (cVar4 != '\0') {
       if (uVar2 == 2) {
@@ -56,7 +59,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       call_single_helper_1046d812(*param_1);
       trigger_sr_cal_transfer_104867c0((int)param_1);
       set_byte_at_offset_0x52(param_1,1);
-      puStack_14 = (uint32_t *)0x0;
+      frame_.puStack_14 = (uint32_t *)0x0;
       break;
     case 6:
       *(uint8_t *)((int)param_1 + 0x53) = 1;
@@ -70,7 +73,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       trigger_sr_cal_transfer_104867c0((int)param_1);
       initialize_subsystem_object_10470732(*param_1);
       set_byte_at_offset_0x52(param_1,1);
-      puStack_14 = (uint32_t *)0x0;
+      frame_.puStack_14 = (uint32_t *)0x0;
       break;
     default:
     }
@@ -78,7 +81,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
   cVar4 = read_byte_at_offset_0x52(param_1);
   if (cVar4 == '\0') {
     uVar7 = 2;
-    iStack_18 = 1;
+    frame_.iStack_18 = 1;
     do {
       *(uint16_t *)(puVar8 + 2) = 7;
       *(uint16_t *)(puVar8 + 6) = 0xff;
@@ -96,8 +99,8 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       build_and_dispatch_draw_params((int)param_1,uVar7 + 2 & 0xffff,0,&DAT_105b3398/*ROM*/,*(uint16_t *)(puVar8 + 2),
                    *(uint16_t *)(puVar8 + 6),puVar8[0xb]);
       uVar7 = uVar7 + 3;
-      iStack_18 = iStack_18 + -1;
-    } while (-1 < iStack_18);
+      frame_.iStack_18 = frame_.iStack_18 + -1;
+    } while (-1 < frame_.iStack_18);
     *(uint16_t *)(puVar8 + 2) = 7;
     *(uint16_t *)(puVar8 + 6) = 0xff;
     puVar8[0xb] = 0;
@@ -192,5 +195,5 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
   }
   clear_flag_at_offset_0x4c_104888d2(param_1);
   clear_byte_at_offset_0x4d_104888fe(param_1);
-  return puStack_14;
+  return frame_.puStack_14;
 }

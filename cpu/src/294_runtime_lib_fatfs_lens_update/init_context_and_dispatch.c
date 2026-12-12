@@ -1,4 +1,4 @@
-/* @k10d init_context_and_dispatch @ 0x1053f540
+/* @k10d init_context_and_dispatch @ 0x1053f53e
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * purpose:
@@ -43,5 +43,5 @@ uint64_t init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,
       }
     }
   }
-  return CONCAT44(puVar2,puVar1);
+  return (uint64_t)(uint32_t)(puVar2);   /* stock returns this in r4; fcc's 64-bit types are 32 bits, so CONCAT44 kept only the low word */
 }

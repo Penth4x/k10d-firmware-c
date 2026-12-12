@@ -75,5 +75,5 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
       }
     }
   }
-  return CONCAT44(iVar3,iVar2);
+  return (uint64_t)(uint32_t)(iVar3);   /* stock returns this in r4; fcc's 64-bit types are 32 bits, so CONCAT44 kept only the low word */
 }

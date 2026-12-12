@@ -26,11 +26,14 @@ int iterate_and_process_entries(char *param_1,uint16_t *param_2,int *param_3,int
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  uint8_t auStack_30 [4];
-  int iStack_14;
-  
-  piVar6 = (int *)auStack_30;
-  iStack_14 = 1;
+  /* stock frame offsets 0x30..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_30[4];
+    uint8_t pad_0_[24];
+    int iStack_14;
+  } frame_;
+  piVar6 = (int *)frame_.auStack_30;
+  frame_.iStack_14 = 1;
   uVar5 = 0;
   if (*(int *)(param_2 + 2) != 0) {
     do {
@@ -43,14 +46,14 @@ int iterate_and_process_entries(char *param_1,uint16_t *param_2,int *param_3,int
         *piVar6 = iVar1;
         pvVar4 = (void *)iterate_and_process_object_list(param_1,piVar2,iVar3,param_3,(int *)*piVar6);
         if (pvVar4 == 0) {
-          iStack_14 = 0;
+          frame_.iStack_14 = 0;
         }
         else {
           store_pointer_in_array_and_notify(param_2,pvVar4,iVar3,uVar5);
         }
       }
       uVar5 = uVar5 + 1;
-    } while ((uVar5 < *(uint *)(param_2 + 2)) && (iStack_14 == 1));
+    } while ((uVar5 < *(uint *)(param_2 + 2)) && (frame_.iStack_14 == 1));
   }
-  return iStack_14;
+  return frame_.iStack_14;
 }

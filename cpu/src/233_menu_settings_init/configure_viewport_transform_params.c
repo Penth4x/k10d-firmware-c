@@ -198,9 +198,9 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
               uVar7 = (uint16_t)puVar14[1];
             }
             uStack_368 = uStack_368 & 0xffff;
-            (*(code *)0x104bbace/*ROM*/)(&_cfg_2d8.auStack_3c[0],param_3);
+            FUN_104bbace((int)(&_cfg_2d8.auStack_3c[0]), (int)(param_3));
             uVar4 = return_first_word_1045c514(&_cfg_2d8.auStack_3c[0]);
-            (*(code *)0x104bbace/*ROM*/)(_cfg_2d8.auStack_2c,param_3);
+            FUN_104bbace((int)(_cfg_2d8.auStack_2c), (int)(param_3));
             iVar10 = 8;
             do {
               iVar20 = iVar10 + -4;

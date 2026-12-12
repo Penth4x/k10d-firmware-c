@@ -113,7 +113,7 @@ LAB_10540650:
                       if (uVar2 < frame_.auStack_38[1]) {
                         frame_.auStack_38[1] = uVar2;
                       }
-                      iVar1 = (*(code *)0x105431d4/*ROM*/)(frame_.iStack_10,&frame_.auStack_38[0],(int *)&frame_.auStack_44[0],&frame_.auStack_2c[0]);
+                      iVar1 = FUN_105431d4((int)(frame_.iStack_10), (int *)(&frame_.auStack_38[0]), (uint32_t *)((int *)&frame_.auStack_44[0]), (int *)(&frame_.auStack_2c[0]));
                       frame_.auStack_44[2] = 0;
                       (*(int *)&frame_.auStack_44[0]) = (*(int *)&frame_.auStack_44[0]) + frame_.auStack_2c[1];
                       frame_.auStack_44[1] = frame_.auStack_44[1] - frame_.auStack_2c[1];
@@ -149,7 +149,7 @@ LAB_10540650:
                     frame_.auStack_38[1] = uVar2;
                   }
                   frame_.puStack_18 = &frame_.auStack_38[0];
-                  iVar1 = (*(code *)0x105431d4/*ROM*/)(frame_.iStack_10,&frame_.auStack_38[0],(int *)&frame_.auStack_44[0],&frame_.auStack_2c[0]);
+                  iVar1 = FUN_105431d4((int)(frame_.iStack_10), (int *)(&frame_.auStack_38[0]), (uint32_t *)((int *)&frame_.auStack_44[0]), (int *)(&frame_.auStack_2c[0]));
                   frame_.auStack_44[2] = 0;
                   (*(int *)&frame_.auStack_44[0]) = (*(int *)&frame_.auStack_44[0]) + frame_.auStack_2c[1];
                   frame_.auStack_44[1] = frame_.auStack_44[1] - frame_.auStack_2c[1];

@@ -50,7 +50,7 @@ void build_and_send_parameter_block(int param_1)
   dispatch_virtual_call_on_pair(iVar4,uVar2,*(uint8_t *)(param_1 + 0x2b4));
   format_and_register_menu_item_10382b60(iVar4,*(uint16_t *)(param_1 + 0x6e));
   bVar1 = *(byte *)(param_1 + 0x2a8);
-  (*(code *)0x104bbbc2/*ROM*/)(frame_.auStack_38,puVar3);
+  FUN_104bbbc2((int)(frame_.auStack_38), (uint32_t *)(puVar3));
   compute_two_16bit_deltas(frame_.auStack_30,puVar3);
   compute_signed_16bit_deltas(frame_.auStack_28,(int)puVar3);
   *puVar5 = (uintptr_t)(frame_.auStack_28);

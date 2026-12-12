@@ -37,7 +37,7 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   sVar1 = *(short *)(piVar2 + 4);
   puVar4 = frame_.auStack_1c + 1;
   uVar3 = (uint32_t)(alloc_two_word_pair_1045bc2e(puVar4,8,8));
-  (*(code *)0x1045bce8/*ROM*/)(frame_.auStack_20,param_2,uVar3);
+  FUN_1045bce8((int)(frame_.auStack_20), (int *)(param_2), (int *)(uVar3));
   iVar8 = 8;
   do {
     iVar6 = iVar8 + -4;
@@ -52,7 +52,7 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   iVar6 = param_1->field_0x3c;
   frame_.aiStack_2c[0] = (int)&param_1->field_0x30 + (int)*(short *)(iVar6 + 0x10);
   uVar3 = (uint32_t)(alloc_two_word_pair_1045bc2e(piVar5,4,4));
-  (*(code *)0x1045bce8/*ROM*/)(frame_.auStack_20,param_2,uVar3);
+  FUN_1045bce8((int)(frame_.auStack_20), (int *)(param_2), (int *)(uVar3));
   iVar8 = 8;
   do {
     iVar7 = iVar8 + -4;

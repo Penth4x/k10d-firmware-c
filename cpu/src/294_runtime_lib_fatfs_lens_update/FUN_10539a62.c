@@ -106,7 +106,7 @@ LAB_10539b4a:
               *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + frame_.uStack_24;
               break;
             }
-            FUN_1053ab02(frame_.abStack_2d8,uVar3,param_3);
+            FUN_1053ab02((int)(frame_.abStack_2d8), (int)(uVar3), (void *)(param_3));
           }
           else {
             iVar2 = validate_block_sequence(frame_.pbStack_28,uVar3,&frame_.uStack_24);
@@ -118,7 +118,7 @@ LAB_10539b4a:
               frame_.pbStack_28 = frame_.pbStack_28 + frame_.uStack_24 * 0x20;
               goto LAB_10539b4a;
             }
-            FUN_1053ab02(frame_.pbStack_28,uVar3,param_3);
+            FUN_1053ab02((int)(frame_.pbStack_28), (int)(uVar3), (void *)(param_3));
           }
           *(uint *)(param_2 + 0x1c) = *(int *)(param_2 + 0x1c) + uVar3;
           *(uint *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + uVar3;
@@ -132,7 +132,7 @@ LAB_10539b4a:
             frame_.pbStack_28 = frame_.pbStack_28 + 0x20;
             goto LAB_10539b4a;
           }
-          FUN_1053ab02(frame_.pbStack_28,1,param_3);
+          FUN_1053ab02((int)(frame_.pbStack_28), (int)(1), (void *)(param_3));
         }
         return 0;
       }

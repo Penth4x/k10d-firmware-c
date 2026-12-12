@@ -63,9 +63,9 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       check_kernel_object_id_valid(&((uint32_t *)&(param_1->field_0x4))[2]);
     }
     if ((param_3 & 8) != 0) {
-      uVar3 = (*(code *)0x1045361a/*ROM*/)(param_1->field_0x14 + 0x11);
+      uVar3 = FUN_1045361a((uint32_t)(param_1->field_0x14 + 0x11));
       param_1->field_0x36 = uVar3;
-      uVar3 = (*(code *)0x10453644/*ROM*/)(param_1->field_0x14 + 0x11);
+      uVar3 = FUN_10453644((uint32_t)(param_1->field_0x14 + 0x11));
       param_1->field_0x34 = uVar3;
       iVar2 = FUN_1045334e((uint32_t)(param_1->field_0x14 + 0x11));
       if (iVar2 == 0) {

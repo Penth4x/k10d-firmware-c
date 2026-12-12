@@ -11,7 +11,7 @@ bool store_result_and_decrement_counter(int param_1,uint32_t param_2,void *param
 {
   int iVar1;
   
-  iVar1 = (*(code *)0x1053f53e/*ROM*/)(param_2,param_3,param_4,param_5);
+  iVar1 = (int)init_context_and_dispatch((void *)param_2,(uint32_t *)param_3,(int *)param_4,(int)param_5);
   *(int *)(param_1 + 4) = iVar1;
   if ((iVar1 == 0) && (1 < *param_5)) {
     *param_5 = *param_5 - 1;

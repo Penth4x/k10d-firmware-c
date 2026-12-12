@@ -20,7 +20,7 @@ void FUN_10493c24(int param_1,uint32_t *param_2)
   } frame_;
   int iVar2;
   
-  FUN_1048cbd4(frame_.auStack_14,*param_2);
+  FUN_1048cbd4((int)(frame_.auStack_14), (ushort *)(*param_2));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

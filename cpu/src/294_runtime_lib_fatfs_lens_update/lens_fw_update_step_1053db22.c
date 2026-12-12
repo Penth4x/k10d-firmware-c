@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void lens_fw_update_step_1053db22(int param_1)
+int lens_fw_update_step_1053db22(int param_1)
 
 {
   int iVar1;
@@ -23,7 +23,7 @@ void lens_fw_update_step_1053db22(int param_1)
   puVar2 = *(uint **)(param_1 + 0x68);
   iVar1 = iterate_struct_array_entries((void *)param_1,puVar2);
   if ((iVar1 == 0) && (*(int *)(param_1 + 0x48) == 4)) {
-    send_swapped_word_to_device(param_1,puVar2);
+    iVar1 = send_swapped_word_to_device(param_1,puVar2);
   }
-  return;
+  return iVar1;
 }

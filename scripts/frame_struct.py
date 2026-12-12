@@ -33,6 +33,11 @@ def analyse(src):
     body = src[i:j]
     loc = []; nested = []
     for m in re.finditer(DECL.pattern, body, re.M):
+        # `return iStack_1c;` / `goto x;` match the declaration pattern with a keyword as the "type": not a
+        # declaration (counted as a nested one, it refused FUN_1053d3a6, whose split record then smashed its
+        # saved return address on the firmware update)
+        if m.group(2).split()[-1] in ('return', 'goto', 'case', 'else', 'do', 'sizeof', 'typedef'):
+            continue
         # only the function's own locals (brace depth 1): a Stack_NN FIELD of a struct already in the body
         # (Ghidra's _cfg_NN, an earlier frame_ rewrite) is not a local -- treating it as one tore fields out of
         # those structs (104 functions failed to compile)

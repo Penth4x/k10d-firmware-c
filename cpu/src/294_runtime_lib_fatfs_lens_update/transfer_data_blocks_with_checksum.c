@@ -80,7 +80,7 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
           goto code_r0x1054410e;
         }
         auStack_4c[2] = 0;
-        iVar1 = (*(code *)0x10542f3a/*ROM*/)(param_1,auStack_4c,&_cfg_58.pvStack_58,auStack_60);
+        iVar1 = FUN_10542f3a((int)(param_1), (uint *)(auStack_4c), (uint32_t *)(&_cfg_58.pvStack_58), (int *)(auStack_60));
         if (iVar1 != 0) {
           if (iVar1 != -0x1f5) goto code_r0x1054410e;
           if (iStack_5c == 0) {

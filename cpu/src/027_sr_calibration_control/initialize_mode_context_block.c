@@ -28,7 +28,7 @@ void initialize_mode_context_block(cls_10557f3c *ctx)
   uint8_t mode1_result_buf[8];
 
   if (ctx->field_0xb0 == 2) {
-    (*(code *)0x103891e4/*ROM*/)(mode2_result_buf, (int)ctx + 0x80);
+    FUN_103891e4((int)(mode2_result_buf), (uint32_t)((int)ctx + 0x80));
     copy_offset = 8;
     do {
       next_offset = copy_offset - 4;
@@ -39,7 +39,7 @@ void initialize_mode_context_block(cls_10557f3c *ctx)
     ctx->field_0x2c = (int)ctx + 0x80;
   }
   else if ((ctx->field_0xb0 == 1) && (ctx->field_0xb4 == 1)) {
-    (*(code *)0x104089fe/*ROM*/)(mode1_result_buf, (int)ctx + 0x58);
+    FUN_104089fe((int)(mode1_result_buf), (uint32_t)((int)ctx + 0x58));
     copy_offset = 8;
     do {
       next_offset = copy_offset - 4;

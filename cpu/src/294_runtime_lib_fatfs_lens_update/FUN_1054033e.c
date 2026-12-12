@@ -109,7 +109,7 @@ LAB_10540650:
                       if (uVar2 < frame_.uStack_50) {
                         frame_.uStack_50 = uVar2;
                       }
-                      iVar1 = FUN_105431d4(frame_.iStack_2c,&frame_.uStack_54,&frame_.iStack_60,&frame_.iStack_48);
+                      iVar1 = FUN_105431d4((int)(frame_.iStack_2c), (int *)(&frame_.uStack_54), (uint32_t *)(&frame_.iStack_60), (int *)(&frame_.iStack_48));
                       frame_.uStack_58 = 0;
                       frame_.iStack_60 = frame_.iStack_60 + frame_.iStack_44;
                       frame_.uStack_5c = frame_.uStack_5c - frame_.iStack_44;
@@ -145,7 +145,7 @@ LAB_10540650:
                     frame_.uStack_50 = uVar2;
                   }
                   frame_.puStack_34 = &frame_.uStack_54;
-                  iVar1 = FUN_105431d4(frame_.iStack_2c,&frame_.uStack_54,&frame_.iStack_60,&frame_.iStack_48);
+                  iVar1 = FUN_105431d4((int)(frame_.iStack_2c), (int *)(&frame_.uStack_54), (uint32_t *)(&frame_.iStack_60), (int *)(&frame_.iStack_48));
                   frame_.uStack_58 = 0;
                   frame_.iStack_60 = frame_.iStack_60 + frame_.iStack_44;
                   frame_.uStack_5c = frame_.uStack_5c - frame_.iStack_44;

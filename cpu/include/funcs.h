@@ -12958,7 +12958,7 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
 void merge_overlapping_fw_blocks(void *param_1,uint *param_2);
 int write_sequential_data_blocks(int param_1,void *param_2,int *param_3);
 int iterate_struct_array_entries(void *param_1,uint *param_2);
-void lens_fw_update_step_1053db22(int param_1);
+int lens_fw_update_step_1053db22(int param_1);
 int process_block_range(void *param_1);
 uint32_t dispatch_by_mode_field_1053dc22(int param_1);
 uint32_t dispatch_lens_fw_update_step_1053dc24(int param_1);
@@ -17418,4 +17418,26 @@ int FUN_1053cc46(void *param_1,uint *param_2);
 int FUN_1053fcb4(uint32_t param_1,uint param_2,uint param_3);
 int FUN_10541a56(uint32_t param_1,void *param_2,uint param_3,int *param_4);
 #define FUN_1054534e(d, s, n) ((void)strncpy((char *)(d), (const char *)(s), (size_t)(n)))
+/* recovered from the original code region (add_recovered_functions.py) */
+void FUN_1053ab02(int param_1,int param_2,void *param_3);
+/* recovered from the original code region (add_recovered_functions.py) */
+void FUN_10381cd8(int param_1,int param_2);
+void FUN_103891e4(int param_1, uint32_t param_x1);
+void FUN_104089fe(int param_1, uint32_t param_x1);
+void FUN_1045bce8(int param_1,int *param_2,int *param_3);
+void FUN_1048cbd4(int param_1,ushort *param_2);
+void FUN_104bb656(int param_1,int param_2);
+void FUN_104bbace(int param_1,int param_2);
+void FUN_104bbbc2(int param_1,uint32_t *param_2);
+/* recovered from the original code region (add_recovered_functions.py) */
+uint16_t FUN_1045361a(uint32_t param_x0);
+uint16_t FUN_10453644(uint32_t param_x0);
+/* recovered from the original code region (add_recovered_functions.py) */
+int FUN_10541506(uint32_t param_1,uint param_2,uint *param_3);
+int FUN_10542f3a(int param_1,uint *param_2,uint32_t *param_3,int *param_4);
+int FUN_105431d4(int param_1,int *param_2,uint32_t *param_3,int *param_4);
+int FUN_10543a44(uint32_t param_1);
+int FUN_10543b54(uint32_t param_1,uint32_t param_2);
+/* recovered from the original code region (add_recovered_functions.py) */
+int FUN_10540882(uint32_t param_1,uint32_t param_2);
 #endif

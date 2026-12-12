@@ -16,13 +16,15 @@ int FUN_1053d3a6(int param_1,int param_2)
   int iVar3;
   uint uVar4;
   uintptr_t sp;
-  uint uStack_2c;
-  int iStack_28;
-  uint uStack_24;
-  int iStack_20;
-  int iStack_1c;
-  
-  iStack_20 = 0;
+  /* stock frame offsets 0x2c..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint uStack_2c;
+    int iStack_28;
+    uint uStack_24;
+    int iStack_20;
+    int iStack_1c;
+  } frame_;
+  frame_.iStack_20 = 0;
   *(uint32_t *)(param_2 + 0x28) = 0;
   uVar1 = alloc_pool2_block((void *)0x40);
   *(uint32_t *)(param_2 + 0x2c) = uVar1;
@@ -37,34 +39,34 @@ int FUN_1053d3a6(int param_1,int param_2)
     if (uVar4 != 0) {
       uVar2 = uVar2 + 1;
     }
-    uStack_2c = *(uint *)(param_2 + 0x14);
-    iVar3 = iStack_20 << 3;
+    frame_.uStack_2c = *(uint *)(param_2 + 0x14);
+    iVar3 = frame_.iStack_20 << 3;
     while (uVar2 != 0) {
-      iStack_1c = dispatch_lens_fw_update(param_1,uVar2,&uStack_2c);
-      if (iStack_1c != 0) {
+      frame_.iStack_1c = dispatch_lens_fw_update(param_1,uVar2,&frame_.uStack_2c);
+      if (frame_.iStack_1c != 0) {
         release_heap_block_1047f9bc(*(void **)(param_2 + 0x2c));
         *(uint32_t *)(param_2 + 0x2c) = 0;
-        return iStack_1c;
+        return frame_.iStack_1c;
       }
       if (iVar3 < 0x40) {
-        *(uint *)(iVar3 + *(int *)(param_2 + 0x2c)) = uStack_2c;
-        *(int *)(*(int *)(param_2 + 0x2c) + iVar3 + 4) = iStack_28;
-        *(int *)(param_2 + 0x28) = *(int *)(param_2 + 0x28) + iStack_28;
+        *(uint *)(iVar3 + *(int *)(param_2 + 0x2c)) = frame_.uStack_2c;
+        *(int *)(*(int *)(param_2 + 0x2c) + iVar3 + 4) = frame_.iStack_28;
+        *(int *)(param_2 + 0x28) = *(int *)(param_2 + 0x28) + frame_.iStack_28;
         iVar3 = iVar3 + 8;
         if (iVar3 == 0x40) {
-          *(uint *)(param_2 + 0x30) = uStack_24;
+          *(uint *)(param_2 + 0x30) = frame_.uStack_24;
         }
       }
-      uVar2 = uVar2 - iStack_28;
-      iStack_1c = 0;
-      if (*(uint *)(param_1 + 0x50) < uStack_24) {
+      uVar2 = uVar2 - frame_.iStack_28;
+      frame_.iStack_1c = 0;
+      if (*(uint *)(param_1 + 0x50) < frame_.uStack_24) {
         if (uVar2 != 0) {
           return -0x390;
         }
-        *(uint *)(param_2 + 0x18) = uStack_2c + iStack_28 + -1;
+        *(uint *)(param_2 + 0x18) = frame_.uStack_2c + frame_.iStack_28 + -1;
       }
       else {
-        uStack_2c = uStack_24;
+        frame_.uStack_2c = frame_.uStack_24;
       }
     }
     if (*(int *)(param_2 + 0x18) == 0) {

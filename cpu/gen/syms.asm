@@ -51168,10 +51168,4 @@ _DAT_40128350	.EQU	0x40128350
 	.GLOBAL	_DAT_40128352
 _DAT_40128352	.EQU	0x40128352
 ; held-back stock functions still called in stock (decompile needs hand work: overlap / CONCAT / extraout_); task #24
-	.GLOBAL	_FUN_1053ab02
-_FUN_1053ab02	.EQU	0x1053ab02
-	.GLOBAL	_FUN_105431d4
-_FUN_105431d4	.EQU	0x105431d4
-	.GLOBAL	_FUN_1048cbd4
-_FUN_1048cbd4	.EQU	0x1048cbd4	; held back (stack0x cross-local arithmetic), still stock; task #24
 	.END

@@ -35,7 +35,7 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
   
   piStack_34 = &param_1->field_0x80;
   FUN_1045c290((int)(_cfg_2c.auStack_28), (int)(__frv_reg_unset(5)));
-  (*(code *)0x1045bce8/*ROM*/)(auStack_30,param_2,_cfg_2c.auStack_28);
+  FUN_1045bce8((int)(auStack_30), (int *)(param_2), (int *)(_cfg_2c.auStack_28));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

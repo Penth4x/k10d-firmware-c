@@ -86,7 +86,7 @@ void compute_exposure_compensation(void *param_1)
       *(uint32_t *)((int)frame_.auStack_44 + iVar6) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
       iVar6 = iVar14;
     } while (iVar14 != 0);
-    (*(code *)0x104bbbc2/*ROM*/)(_cfg_28.auStack_18,pvVar13);
+    FUN_104bbbc2((int)(_cfg_28.auStack_18), (uint32_t *)(pvVar13));
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
@@ -168,8 +168,8 @@ void compute_exposure_compensation(void *param_1)
       }
       *(uint8_t *)((int)param_1 + 0x2c1) = 1;
     }
-    (*(code *)0x104bb656/*ROM*/)(frame_.auStack_44 + 5,pvVar13);
-    (*(code *)0x104bbbc2/*ROM*/)(&_cfg_28.uStack_28,pvVar13);
+    FUN_104bb656((int)(frame_.auStack_44 + 5), (int)(pvVar13));
+    FUN_104bbbc2((int)(&_cfg_28.uStack_28), (uint32_t *)(pvVar13));
     lVar16 = multiply_two_floats(((uint32_t)((uint64_t)(uRam80004350) >> 0)),((uint32_t)((uint64_t)(uRam80004350) >> 32)),0x408f4000,0);
     iVar6 = normalize_fixed_point_value_105448ac((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
     if (iVar6 == 0) {

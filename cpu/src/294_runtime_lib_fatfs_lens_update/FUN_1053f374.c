@@ -33,7 +33,7 @@ int FUN_1053f374(uint32_t param_1,int param_2)
           if (iVar1 == 0) {
             iVar1 = validate_block_sequence(frame_.auStack_2bc,*(uint *)(iVar2 + 0x18),&frame_.uStack_18);
             if (iVar1 == 0) {
-              FUN_1053ab02(frame_.auStack_2bc,*(uint32_t *)(iVar2 + 0x18),param_2);
+              FUN_1053ab02((int)(frame_.auStack_2bc), (int)(*(uint32_t *)(iVar2 + 0x18)), (void *)(param_2));
               *(uint16_t *)(param_2 + 0x20e) = *(uint16_t *)(frame_.piStack_1c + 3);
               *(uint16_t *)(param_2 + 0x210) = *(uint16_t *)((int)frame_.piStack_1c + 0xe);
               *(int *)(param_2 + 0x214) = frame_.piStack_1c[4];

@@ -173,9 +173,9 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     }
     else {
       alloc_and_zero_struct_104bb416(auStack_74);
-      (*(code *)0x104bbace/*ROM*/)(_cfg_2ec.auStack_2e0,param_3);
+      FUN_104bbace((int)(_cfg_2ec.auStack_2e0), (int)(param_3));
       uVar7 = return_first_word_1045c514((uint32_t *)_cfg_2ec.auStack_2e0);
-      (*(code *)0x104bbace/*ROM*/)(_cfg_2ec.auStack_2e8,param_3);
+      FUN_104bbace((int)(_cfg_2ec.auStack_2e8), (int)(param_3));
       uVar8 = read_struct_field_at_offset_4(_cfg_2ec.auStack_2e8);
       uVar9 = return_first_word_1045c514(puVar1);
       uVar4 = read_struct_field_at_offset_4(puVar1);

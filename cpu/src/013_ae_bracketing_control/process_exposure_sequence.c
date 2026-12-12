@@ -95,7 +95,7 @@ uint32_t process_exposure_sequence(void *param_1)
           return 0;
         }
         pcVar3 = (cls_10558e74 *)((int)param_1 + 0x6c);
-        (*(code *)0x10381cd8/*ROM*/)(frame_.auStack_10,pcVar3);
+        FUN_10381cd8((int)(frame_.auStack_10), (int)(pcVar3));
         iVar5 = 8;
         do {
           iVar5 = iVar5 + -4;

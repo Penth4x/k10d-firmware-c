@@ -222,5 +222,5 @@ LAB_10546bd4:
     }
   }
 LAB_10546cc6:
-  return CONCAT44(uStack_28,uStack_24);
+  return (uint64_t)(uint32_t)(uStack_28);   /* stock returns this in r4; fcc's 64-bit types are 32 bits, so CONCAT44 kept only the low word */
 }
