@@ -4688,6 +4688,35 @@ def collapse_repeats(r):
     t = ' '.join(out)
     return t + ('\n[%d repeated sentences removed: this turn\'s thinking looped]' % dropped if dropped > 3 else ''), dropped
 TOOL_RESULT_CAP = 6000
+# A read-only tool runs in this process (its caches stay warm) under a wall-clock and memory bound: an
+# unbounded query once ran 5 hours at 34 GB with the model idle and nothing logged (user_update, d-12-11).
+# A 10 s interval timer checks elapsed time and resident memory and raises inside the tool when either
+# exceeds its bound; the model is told to narrow the request.
+TOOL_TIMEOUT = int(os.environ.get('HARNESS_TOOL_TIMEOUT', '900'))
+TOOL_MEM_GROWTH = int(os.environ.get('HARNESS_TOOL_MEM_GB', '12')) << 30
+
+class ToolBound(Exception):
+    pass
+
+def _rss():
+    try: return int(open('/proc/self/statm').read().split()[1]) * os.sysconf('SC_PAGE_SIZE')
+    except Exception: return 0
+
+def bounded(fn, *a, **k):
+    import signal
+    t0, m0 = time.time(), _rss()
+    def tick(_sig, _frm):
+        if time.time() - t0 > TOOL_TIMEOUT:
+            raise ToolBound('ran longer than %d s' % TOOL_TIMEOUT)
+        if _rss() - m0 > TOOL_MEM_GROWTH:
+            raise ToolBound('grew past %d GB of memory' % (TOOL_MEM_GROWTH >> 30))
+    old = signal.signal(signal.SIGALRM, tick)
+    signal.setitimer(signal.ITIMER_REAL, 10, 10)
+    try:
+        return fn(*a, **k)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0, 0)
+        signal.signal(signal.SIGALRM, old)
 WRITE_BY = 8                # turn at which a session that has written nothing is told to test its hypothesis
 READ_ONLY = {'who_drew', 'diff_detail', 'calls', 'find_calls', 'align', 'effects', 'compare_call', 'last_writer', 'call_site', 'rom_words', 'who_woke', 'check_compiled', 'clobber_check', 'arity_check', 'compare_args', 'read_source', 'stock_disasm', 'candidate_asm',
              'find', 'prototype', 'bestiary', 'uninit'}     # repeat guard applies (their result cannot change)
@@ -4835,7 +4864,17 @@ def agent(state, turns):
                            % (name, json.dumps(args, sort_keys=True), prev))
                 else:
                     seen.setdefault(sig, turn)
-                    res = getattr(s, 't_' + name)(**args)
+                    log('  tool start', name, json.dumps(args)[:160])     # a call that never returns is still visible
+                    if name in READ_ONLY:
+                        try:
+                            res = bounded(getattr(s, 't_' + name), **args)
+                        except ToolBound as e:
+                            import gc; gc.collect()
+                            res = ('TOOL STOPPED: %s(%s) %s. Ask for less: a narrower window (fewer records, a '
+                                   'nearer call index, one task), or a different tool.' % (name, json.dumps(args), e))
+                            sig = None
+                    else:
+                        res = getattr(s, 't_' + name)(**args)
                     if name in ('write_source', 'edit_source', 'revert_file', 'frame_struct', 'run_fixer', 'set_prototype', 'restore_rejected', 'try_fix'): seen.clear()     # sources/trace changed: reads may differ
             except Exception as e:
                 res = 'tool error: %s' % e; sig = None
