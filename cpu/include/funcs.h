@@ -4942,7 +4942,7 @@ void menu_build_prestep(void *param_1);
 void screen_submod_reset(void *param_1);
 uint32_t sd_card_init_worker(void *param_1);
 uint32_t menu_build_hw_gate(void *param_1);
-void menu_build_pathB_substep_driver(void *param_1);
+uint32_t menu_build_pathB_substep_driver(void *param_1);
 bool menu_build_substep0(void *param_1);
 bool poll_sd_card_response(void *param_1);
 uint32_t query_value_if_flag_set(uint8_t *param_1);

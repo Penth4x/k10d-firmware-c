@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void menu_build_pathB_substep_driver(void *param_1)
+uint32_t menu_build_pathB_substep_driver(void *param_1)
 
 {
   short *psVar1;
@@ -40,5 +40,5 @@ void menu_build_pathB_substep_driver(void *param_1)
     iVar3 = (*pcVar2)(iVar3);
     iVar4 = iVar4 + 8;
   } while ((iVar4 < 0x60) && (iVar3 == 1));
-  return;
+  return iVar3;
 }
