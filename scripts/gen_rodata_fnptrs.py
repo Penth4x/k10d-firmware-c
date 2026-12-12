@@ -37,6 +37,10 @@ CONFIRMED_TABLES = [
     (0x105f92cc, 0x105f92d0),   # cls_105f9250 vtbl slot -> store_value_to_pointer_10527aee
     (0x105f92dc, 0x105f92e0),   # cls_105f9250 vtbl slot -> fill_struct_from_lookup_table (10527828)
     (0x10564ef4, 0x10564ef8),   # dispatch table -> dispatch_object_teardown_103a5702
+    # d-12-12: the kernel's startup (FUN_1000ed0a, t0) loads this word and calls it -- trace: LD32 rom:0x10011cb4 =
+    # &validate_and_store_task_params, then CALL 0x1000d100 (stock's copy) on every boot (first_boot, capture,
+    # user_update: the only kernel entry into original code left)
+    (0x10011cb4, 0x10011cb8),   # kernel startup table -> validate_and_store_task_params (0x1000d100)
 ]
 import os, re, struct, glob, bisect, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

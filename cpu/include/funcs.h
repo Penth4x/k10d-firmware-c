@@ -17440,4 +17440,7 @@ int FUN_10543a44(uint32_t param_1);
 int FUN_10543b54(uint32_t param_1,uint32_t param_2);
 /* recovered from the original code region (add_recovered_functions.py) */
 int FUN_10540882(uint32_t param_1,uint32_t param_2);
+/* recovered from the original code region (add_recovered_functions.py) */
+int FUN_105271cc(int param_1,int param_2);
+int FUN_105274fa(int param_1,int param_2);
 #endif
