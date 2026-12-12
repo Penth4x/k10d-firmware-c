@@ -3769,7 +3769,15 @@ class Session:
         fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h')
         with open(fh, errors='replace') as fp:
             t_ = fp.read()
-        rx = re.compile(r'(?m)^[^\n;]*\b%s\s*\([^;]*\);[^\n]*$' % re.escape(name))
+        if re.search(r'(?m)^\s*#\s*define\s+%s\b' % re.escape(name), t_):
+            return ('%s is a #define in funcs.h for a C library routine (lib911, which the build links). Stock calls '
+                    'the SAME code: the stock catalog names lib911 routines by their own names (stock 0x10545108 IS '
+                    'memcmp, 0x105452fc IS strlen, ...; scripts/data/lib911_in_stock.tsv), so a call to memcmp in the '
+                    'candidate and to compare_byte_arrays in stock is one routine, not a divergence. Do not replace '
+                    'it with a function.' % name)
+        # a declaration may span lines (long parameter lists), but never runs into a preprocessor line: a
+        # #define of the name has no ';', and [^;]* would otherwise swallow every line up to the next ';'
+        rx = re.compile(r'(?m)^(?!\s*#)[^\n;]*\b%s\s*\((?:[^;\n]|\n(?!\s*#))*\);[^\n]*$' % re.escape(name))
         hits = rx.findall(t_)
         if len(hits) != 1: return '%d prototype lines for %s in funcs.h; expected exactly 1' % (len(hits), name)
         with open(fh, 'w') as fp:

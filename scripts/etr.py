@@ -165,6 +165,21 @@ class Maps:
         n2o = {}
         for nm, va, _p in k10d_headers.all_entries():
             n2o[nm] = va; self.name[va] = nm
+        # lib911 routines stock links too (memcmp at 0x10545108, strlen, __divd, ...): a call to one is a REAL call on
+        # both sides, the same code. Name stock's copy by its library name, and map ours (a LIB symbol in the link
+        # map) to stock's address below instead of treating it as a transparent runtime helper.
+        lib_in_stock = {}
+        lp = os.path.join(H, 'data', 'lib911_in_stock.tsv')
+        if os.path.exists(lp):
+            for line in open(lp):
+                f = line.split('\t')
+                if len(f) < 2 or line.startswith('#'): continue
+                va, sym_ = int(f[0], 16), f[1].strip()
+                lib_in_stock[sym_[1:]] = va                       # link-map names drop one leading '_'
+                self.name.setdefault(va, sym_[1:])
+                if sym_[1:] in ('memcmp', 'memcpy', 'memset', 'strcat', 'strcmp', 'strcpy', 'strlen', 'strncat',
+                                'strncmp', 'strncpy', 'strstr', 'strtol', 'sprintf', 'sscanf', 'atoi'):
+                    self.name[va] = sym_[1:]                      # the C source calls it by this name
         for va, nm in list(self.name.items()):
             n2o.setdefault(nm, va)
         # link map: packed symbol addresses
@@ -181,7 +196,10 @@ class Maps:
                 if a < CODEBASE or a >= ROM_HI: continue
                 nm = m.group(2)
                 if nm.startswith('__trap_'): self.traps.add(a)
-                if re.search(r'\bAddr\.\s+LIB\b', line): self.traps.add(a)   # fcc runtime (__divi/__modi/...): stock does it inline
+                if re.search(r'\bAddr\.\s+LIB\b', line):
+                    if nm in lib_in_stock:                   # stock calls the same routine: a real call
+                        pk.setdefault(a, lib_in_stock[nm]); continue
+                    self.traps.add(a)                        # fcc runtime stock does inline (__divi/__modi/...)
                 ov = n2o.get(nm)
                 if ov is None:
                     mm = re.match(r'(?:FUN|thunk_FUN|isr_stub)_([0-9a-fA-F]{8})$', nm)
