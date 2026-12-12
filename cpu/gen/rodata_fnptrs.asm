@@ -533,6 +533,100 @@
 	.DATA.L	_process_task_timeout_queue
 	.SECTION	FP_10011cb4, CONST, LOCATE=0x10011cb4
 	.DATA.L	_validate_and_store_task_params
+	.SECTION	FP_10011df4, CONST, LOCATE=0x10011df4
+	.DATA.L	_find_free_queue_slot_1000d66c
+	.SECTION	FP_10011dfc, CONST, LOCATE=0x10011dfc
+	.DATA.L	_find_free_tcb_slot_1000d6e4
+	.SECTION	FP_10011e04, CONST, LOCATE=0x10011e04
+	.DATA.L	_find_free_tcb_slot_1000d770
+	.SECTION	FP_10011e0c, CONST, LOCATE=0x10011e0c
+	.DATA.L	_allocate_free_task_slot
+	.SECTION	FP_10011e14, CONST, LOCATE=0x10011e14
+	.DATA.L	_allocate_kernel_task_slot_1000d89c
+	.SECTION	FP_10011e1c, CONST, LOCATE=0x10011e1c
+	.DATA.L	_find_free_queue_slot_1000d978
+	.SECTION	FP_10011e24, CONST, LOCATE=0x10011e24
+	.DATA.L	_find_free_queue_slot_1000da18
+	.SECTION	FP_10011e2c, CONST, LOCATE=0x10011e2c
+	.DATA.L	_allocate_kernel_task_slot_1000dac0
+	.SECTION	FP_10011e34, CONST, LOCATE=0x10011e34
+	.DATA.L	_set_timer_channel_value
+	.SECTION	FP_10011e3c, CONST, LOCATE=0x10011e3c
+	.DATA.L	_clear_task_flag_bits
+	.SECTION	FP_10011e44, CONST, LOCATE=0x10011e44
+	.DATA.L	_validate_task_id_and_flag
+	.SECTION	FP_10011e4c, CONST, LOCATE=0x10011e4c
+	.DATA.L	_validate_and_store_task_param
+	.SECTION	FP_10011e54, CONST, LOCATE=0x10011e54
+	.DATA.L	_validate_task_request
+	.SECTION	FP_10011e5c, CONST, LOCATE=0x10011e5c
+	.DATA.L	_validate_and_dispatch_event
+	.SECTION	FP_10011e64, CONST, LOCATE=0x10011e64
+	.DATA.L	_remove_node_from_timeout_queue_1000e46c
+	.SECTION	FP_10011e6c, CONST, LOCATE=0x10011e6c
+	.DATA.L	_allocate_kernel_object_1000e4e0
+	.SECTION	FP_10011e74, CONST, LOCATE=0x10011e74
+	.DATA.L	_get_entry_status_word
+	.SECTION	FP_10011e7c, CONST, LOCATE=0x10011e7c
+	.DATA.L	_write_constant_to_param
+	.SECTION	FP_10011e84, CONST, LOCATE=0x10011e84
+	.DATA.L	_call_kernel_service_with_param
+	.SECTION	FP_10011e8c, CONST, LOCATE=0x10011e8c
+	.DATA.L	_act_tsk_syscall_dispatcher
+	.SECTION	FP_10011e94, CONST, LOCATE=0x10011e94
+	.DATA.L	_call_kernel_service_at_0x1000d3ce
+	.SECTION	FP_10011e9c, CONST, LOCATE=0x10011e9c
+	.DATA.L	_kernel_alloc_pool_block
+	.SECTION	FP_10011ea4, CONST, LOCATE=0x10011ea4
+	.DATA.L	_dequeue_timeout_queue_entry
+	.SECTION	FP_10011eac, CONST, LOCATE=0x10011eac
+	.DATA.L	_initialize_timeout_queue_node_10010304
+	.SECTION	FP_10011eb4, CONST, LOCATE=0x10011eb4
+	.DATA.L	_get_task_state_by_id
+	.SECTION	FP_10011ebc, CONST, LOCATE=0x10011ebc
+	.DATA.L	_get_task_timeout_value
+	.SECTION	FP_10011ec4, CONST, LOCATE=0x10011ec4
+	.DATA.L	_get_timeout_queue_entry
+	.SECTION	FP_10011ecc, CONST, LOCATE=0x10011ecc
+	.DATA.L	_get_task_status_info
+	.SECTION	FP_10011ed4, CONST, LOCATE=0x10011ed4
+	.DATA.L	_heap_pool_free_block
+	.SECTION	FP_10011edc, CONST, LOCATE=0x10011edc
+	.DATA.L	_terminate_task_by_id_100108f0
+	.SECTION	FP_10011ee4, CONST, LOCATE=0x10011ee4
+	.DATA.L	_set_event_flag_bits
+	.SECTION	FP_10011eec, CONST, LOCATE=0x10011eec
+	.DATA.L	_dispatch_kernel_service_10010b10
+	.SECTION	FP_10011ef4, CONST, LOCATE=0x10011ef4
+	.DATA.L	_kernel_sig_sem
+	.SECTION	FP_10011efc, CONST, LOCATE=0x10011efc
+	.DATA.L	_insert_into_timeout_queue_10010c18
+	.SECTION	FP_10011f04, CONST, LOCATE=0x10011f04
+	.DATA.L	_query_kernel_state_flag
+	.SECTION	FP_10011f0c, CONST, LOCATE=0x10011f0c
+	.DATA.L	_store_value_in_kernel_table_slot
+	.SECTION	FP_10011f14, CONST, LOCATE=0x10011f14
+	.DATA.L	_activate_timeout_queue_entry
+	.SECTION	FP_10011f1c, CONST, LOCATE=0x10011f1c
+	.DATA.L	_validate_and_lock_task_slot
+	.SECTION	FP_10011f24, CONST, LOCATE=0x10011f24
+	.DATA.L	_cancel_timeout_queue_entry
+	.SECTION	FP_10011f2c, CONST, LOCATE=0x10011f2c
+	.DATA.L	_allocate_kernel_object_10010fe0
+	.SECTION	FP_10011f34, CONST, LOCATE=0x10011f34
+	.DATA.L	_realos_rcv_mbx
+	.SECTION	FP_10011f3c, CONST, LOCATE=0x10011f3c
+	.DATA.L	_kernel_wai_flg_svc
+	.SECTION	FP_10011f44, CONST, LOCATE=0x10011f44
+	.DATA.L	_kernel_twai_sem
+	.SECTION	FP_10011f4c, CONST, LOCATE=0x10011f4c
+	.DATA.L	_call_kernel_service_at_0x1000d3e8
+	.SECTION	FP_10011f54, CONST, LOCATE=0x10011f54
+	.DATA.L	_terminate_task_by_id_100114c0
+	.SECTION	FP_10011f5c, CONST, LOCATE=0x10011f5c
+	.DATA.L	_validate_and_store_task_params
+	.SECTION	FP_10011f64, CONST, LOCATE=0x10011f64
+	.DATA.L	_check_task_state_transition
 	.SECTION	FP_10011f6c, CONST, LOCATE=0x10011f6c
 	.DATA.L	_initialize_object_pointers
 	.SECTION	FP_10011f70, CONST, LOCATE=0x10011f70

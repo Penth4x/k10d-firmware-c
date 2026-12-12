@@ -41,6 +41,10 @@ CONFIRMED_TABLES = [
     # &validate_and_store_task_params, then CALL 0x1000d100 (stock's copy) on every boot (first_boot, capture,
     # user_update: the only kernel entry into original code left)
     (0x10011cb4, 0x10011cb8),   # kernel startup table -> validate_and_store_task_params (0x1000d100)
+    # d-12-12: the kernel service table, {function, negative service code} x 47. The dispatcher (FUN_1000d2cc)
+    # calls through it -- trace (user_update, ic 306M): CALL call_kernel_service_at_0x1000d3ce (0x1000fe60, from
+    # 0x10011e94), stock's copy. The code words are not function addresses and are left alone.
+    (0x10011df4, 0x10011f6c),   # kernel service table
 ]
 import os, re, struct, glob, bisect, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +121,12 @@ for a in sorted(addrs):
         out.append(f"\t.SECTION\tFP_{a:08x}, CONST, LOCATE=0x{a:08x}")
         out.append(f"\t.DATA.L\t_{va2name[v]}")
         n += 1
+# NOT redirected, on purpose: the flash programmer stock copies into RAM (copy_rodata_to_sram_10008114:
+# 0x10008388..+0x137e -> 0x8000067c) calls a kernel service by literal address (0x100083b0: ldi:32 #0x1000fe60,r12;
+# int #0x40). 0x1000fe60 is in flash sector 0 (0x10000000-0x1000FFFF), which the updater never erases (its erase
+# loop starts at 0x10010000), so the call is safe while the rest of flash is rewritten. Pointing it at the
+# recompiled copy (0x108xxxxx) would call code the update is overwriting. It stops being stock code only when the
+# recompiled kernel itself lives in sector 0.
 if skipped:
     print(f"  skipped {len(skipped)} instruction-immediate (non-rodata) addrs: "
           + " ".join(f"0x{a:08x}" for a in skipped))
