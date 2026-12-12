@@ -22,5 +22,6 @@ QEMU=/path/to/qemu-system-frn FW131=/path/to/FWDC162B.BIN bash scripts/boot_diff
 ```
 Reports the first executed-PC divergence. Fix the diverging function in `cpu/src/...`, rebuild, re-diff, commit.
 
-## DSP
-`dsp/` holds the DSP partition source; its build/link scripts are WIP (see dsp/).
+## Companion CPU
+`companion/` holds the companion CPU's firmware source (the "`0xC0000` CPU"); its build/link scripts are
+WIP (see companion/).

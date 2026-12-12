@@ -7,8 +7,9 @@ reconciling the result until it type-checks, recompiles, links, and **boots in e
 Two processors, one file per recovered function:
 
 - `cpu/` — the main CPU (@ `0x10000000`), grouped by recovered module under `cpu/src/<module>/`.
-- `dsp/` — the self-booting DSP partition (@ `0xc0000`): the sensor / AE / shake-reduction
-  real-time controller. (Build scripts WIP.)
+- `companion/` — the companion CPU's firmware (the "`0xC0000` CPU", its own MB91F-family CPU and flash;
+  image at file `0x800000` of the update): camera control, AF, the CPUCOM link to the main CPU. (Build
+  scripts WIP.) Early notes called it a "DSP"; it is not one.
 
 The workflow is: **edit the C here → rebuild → diff the rebuilt image against the original in
 emulation → fix the diverging function → repeat → commit.** The compiler and the differential
@@ -40,7 +41,7 @@ The repo is self-contained *source*, but building a runnable image needs three e
 
 The emulator is a separate companion repo, [Penth4x/qemu](https://github.com/Penth4x/qemu)
 (branch `frn-publish`): a QEMU fork adding the `frn` target (Fujitsu FR CPU) and the `k10d` machine
-(this camera's SoC, display, SD, DSP, cpucom).
+(this camera's SoC, display, SD, companion-CPU link).
 
 ```sh
 git clone -b frn-publish https://github.com/Penth4x/qemu.git qemu-frn
@@ -186,7 +187,7 @@ edit cpu/src/<module>/<fn>.c
 | `scripts/fw_verify.py` | offline check of an image against the 1.31 updater's rules (size, model, markers, sums, version); `--ref` diff flags protected regions |
 | `scripts/dump_image_tables.py` | extract the capture tone curves / colour matrices from your `FWDC162B.BIN` |
 | `docs/firmware-notes.md` | analysis notes: updater + boot block, MODSET / debug menu, switch record, release handshake, image pipeline, `0xC0000` AF assist |
-| `dsp/` | DSP partition source (build WIP) |
+| `companion/` | companion-CPU firmware source (build WIP) |
 
 ## Firmware is not included
 

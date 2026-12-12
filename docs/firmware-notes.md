@@ -6,7 +6,7 @@ the capture-pipeline image tables, and the `0xC0000` CPU's AF-assist path.
 
 Conventions:
 
-- Main addresses are VAs (`file offset + 0x10000000`). The `0xC0000` partition (`dsp/` here) is
+- Main addresses are VAs (`file offset + 0x10000000`). The `0xC0000` partition (the companion CPU, `companion/` here) is
   `file offset − 0x800000 + 0xC0000`.
 - Function names in backticks are the current names in this tree (grep the `@k10d … @ 0x…`
   headers). Many are model-proposed and do not describe the function; the address is the anchor.

@@ -22,8 +22,7 @@ Main-CPU flash is mapped at `0x10000000` (file offset + `0x10000000`).
 Never written by any software path: the per-unit sectors `0x10006000`–`0x10007FFF` and `0x107E0000`–`0x107EFFFF`
 (calibration). `scripts/reflash_ladder.py` (`PER_UNIT`) lists the regions the user update keeps.
 
-Note: `scripts/overlay_fr.py` calls the `0x800000`–`0x840000` partition "DSP" (its checksum word is at file
-`0x80007C`); it is the companion CPU's image.
+Early notes and tools called the companion CPU a "DSP"; it is not one (the source tree is `companion/`).
 
 ### Boot order
 
