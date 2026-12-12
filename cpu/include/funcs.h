@@ -13094,7 +13094,7 @@ uint compute_modulo_10544c28(uint dividend, uint divisor);
 
 #define parse_signed_decimal_token(s) ((int)atoi((const char *)(s)))
 uint build_lens_update_packet_10544cd0(uint param_1,void *param_2);
-uint softfloat_poly(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,void *param_8);
+double log10_10544eca(double x);
 #define compare_byte_arrays(a, b, n) ((int)memcmp((const void *)(a), (const void *)(b), (size_t)(n)))
 #define memcpy_bytes(d, s, n) ((void)memcpy((void *)(d), (const void *)(s), (size_t)(n)))
 #define fill_byte_array(d, v, n) ((void)memset((void *)(d), (int)(v), (size_t)(n)))

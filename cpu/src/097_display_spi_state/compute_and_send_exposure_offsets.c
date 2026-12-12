@@ -21,12 +21,6 @@
 void compute_and_send_exposure_offsets(void *param_1,uint param_2,uint param_3)
 
 {
-  /* Softune runtime (lib911) soft-float routines, run from the stock image: fcc has no 64-bit
-   * integer type (unsigned long long compiles as 32 bits), so the doubles must stay doubles */
-  double (*const u2d)(uint) = (double (*)(uint))0x10544b8c/*ROM*/;
-  double (*const dmul)(double, double) = (double (*)(double, double))0x105449cc/*ROM*/;
-  double (*const f_10544eca)(double) = (double (*)(double))0x10544eca/*ROM*/;
-  int (*const d2i)(double) = (int (*)(double))0x105448ac/*ROM*/;
   double d2;
   double d3;
   int iVar2;
@@ -35,14 +29,14 @@ void compute_and_send_exposure_offsets(void *param_1,uint param_2,uint param_3)
   
   d2 = 0.0;
   if (param_2 >= 0x2000) {
-    d2 = dmul(f_10544eca(dmul(u2d(param_2), 1.0 / 8192.0)), 20.0);
+    d2 = log10_10544eca((double)param_2 * (1.0 / 8192.0)) * 20.0;
   }
   d3 = 0.0;
   if (param_3 >= 0x2000) {
-    d3 = dmul(f_10544eca(dmul(u2d(param_3), 1.0 / 8192.0)), 20.0);
+    d3 = log10_10544eca((double)param_3 * (1.0 / 8192.0)) * 20.0;
   }
-  iVar2 = d2i(dmul(d2, 10000.0));
-  iVar3 = d2i(dmul(d3, 10000.0));
+  iVar2 = (int)(d2 * 10000.0);
+  iVar3 = (int)(d3 * 10000.0);
   if (*(short *)((int)param_1 + 0xb4) != 0) {
     iVar2 = iVar2 + (uint)*(ushort *)((int)param_1 + 0xb4) * -0xeb2e;
     iVar3 = iVar3 + (uint)*(ushort *)((int)param_1 + 0xb4) * -0xeb2e;

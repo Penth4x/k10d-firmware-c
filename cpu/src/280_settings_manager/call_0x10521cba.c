@@ -9,6 +9,6 @@
 void call_0x10521cba(uint32_t param_1)
 
 {
-  ((void (*)(uint32_t))0x10521cba/*ROM*/)(param_1);
+  FUN_10521cba((uint32_t *)param_1);
   return;
 }
