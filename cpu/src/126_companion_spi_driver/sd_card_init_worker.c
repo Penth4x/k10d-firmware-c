@@ -31,8 +31,7 @@ uint32_t sd_card_init_worker(void *param_1)
       uVar2 = menu_build_path_A((int)param_1);
     }
     else {
-      menu_build_pathB_substep_driver(param_1);
-      uVar2 = extraout_r4;
+      uVar2 = menu_build_pathB_substep_driver(param_1);
     }
     *(char *)((int)param_1 + 0xdd) = (char)uVar2;
   }

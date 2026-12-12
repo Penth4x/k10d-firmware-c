@@ -12,7 +12,6 @@ void FUN_1050f814(int param_1)
 
 {
   uintptr_t sp;
-  int tbr;
   /* stock frame offsets 0xc..0x4: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_c;
@@ -31,7 +30,7 @@ void FUN_1050f814(int param_1)
   *(uint16_t *)(param_1 + 0x628) = 0;
   *(uint16_t *)(param_1 + 0x62a) = 0;
   *(uint32_t *)(param_1 + 0x650) = *(uint32_t *)(*(int *)(param_1 + 0x7e4) + 0x48);
-  (*(code *)(tbr + 0x2fc))(&frame_.uStack_c);
+  __trap_call_kernel_service_with_param(&frame_.uStack_c);
   *(uint32_t *)(param_1 + 0x6b0) = frame_.uStack_c;
   *(uint32_t *)(param_1 + 0x6b4) = frame_.uStack_8;
   return;

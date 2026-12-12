@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cpucom_repost_request(void *param_1,uint8_t *param_2)
+uint32_t cpucom_repost_request(void *param_1,uint8_t *param_2)
 
 {
   int iVar1;
@@ -54,6 +54,5 @@ void cpucom_repost_request(void *param_1,uint8_t *param_2)
   set_object_field_at_offset_0x14(pvVar4,pvVar8);
   uVar5 = get_field_at_offset_0x10_104655ce(param_2);
   write_word_at_offset_16(pvVar4,uVar5);
-  mbx_send_message((uint32_t *)((int)param_1 + 0x18),pvVar4,2);
-  return;
+  return (uint32_t)mbx_send_message((uint32_t *)((int)param_1 + 0x18),pvVar4,2);
 }

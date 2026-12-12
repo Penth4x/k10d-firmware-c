@@ -8,22 +8,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+
 uint32_t FUN_10460538(int param_1,int param_2)
 
 {
   uint32_t uVar1;
-  
+  int off;
+  byte mask;
+  byte fbyte;
+
+  /* The table at 0x105a6718 has 8-byte entries (param_2 << 3 = param_2*8 BYTE
+     offset): word at +0 = field offset, mask byte at +4. Stock indexes it with a
+     BYTE offset (lsl #0x3), so the C must use byte arithmetic -- DAT_105a6718 /
+     DAT_105a671c are uint32_t and &ptr + param_2*8 would scale by 4 (B-9). */
+  off = *(int *)((uint8_t *)&DAT_105a6718/*ROM*/ + param_2 * 8);
   if ((param_2 == 0xc) || (param_2 == 0xd)) {
     uVar1 = 0;
-    if ((*(char *)(param_1 + 4 + *(int *)(&DAT_105a6718/*ROM*/ + param_2 * 8) + 1) != '\0') ||
-       (*(char *)(param_1 + 4 + *(int *)(&DAT_105a6718/*ROM*/ + param_2 * 8)) != '\0')) {
+    if ((*(char *)(param_1 + 4 + off + 1) != '\0') ||
+       (*(char *)(param_1 + 4 + off) != '\0')) {
       uVar1 = 1;
     }
   }
   else {
+    mask = *(uint8_t *)((uint8_t *)&DAT_105a671c/*ROM*/ + param_2 * 8);
+    fbyte = *(byte *)(off + param_1 + 4);
     uVar1 = 1;
-    if ((*(byte *)(*(int *)(&DAT_105a6718/*ROM*/ + param_2 * 8) + param_1 + 4) &
-        (&DAT_105a671c/*ROM*/)[param_2 * 8]) == 0) {
+    if ((fbyte & mask) == 0) {
       uVar1 = 0;
     }
   }

@@ -726,7 +726,7 @@ class TestSourceKindTagging(unittest.TestCase):
                 fake_m = mock.MagicMock()
                 fake_m.name = {0x104fe398: 'foo_104fe398', 0x10010fe0: 'kern_10010fe0'}
                 fake_m.fn.side_effect = lambda a, c=False: (a, 0)
-                fake_m.label.side_effect = lambda a, c=False: hex(a)
+                fake_m.label.side_effect = lambda a, c=False, entry=False: hex(a)
                 with mock.patch.object(dh, 'maps_for', return_value=fake_m):
                     r_c = s._row('stock', 10, (0x104fe398, 0, (1000, 't14', 0x20, 0x104fe398, 0x1000, 0, 0, 0, 0, ())))
                     r_a = s._row('stock', 11, (0x10010fe0, 0, (1000, 't14', 0x20, 0x10010fe0, 0x1000, 0, 0, 0, 0, ())))
@@ -764,7 +764,7 @@ class TestDiffDetailArgAndStoreFallback(unittest.TestCase):
                 0x1045763a: 'write_masked_value_to_object_field_1045763a',
             }
             fake_m.fn.side_effect = lambda a, c=False: (a, 0)
-            fake_m.label.side_effect = lambda a, c=False: hex(a)
+            fake_m.label.side_effect = lambda a, c=False, entry=False: hex(a)
             with mock.patch.object(dh, 'maps_for', return_value=fake_m), \
                  mock.patch.object(dh, 'sh', return_value=(0, 't14: 3 calls identical\n')):
                 out = s.t_diff_detail('t14', lines=20)
