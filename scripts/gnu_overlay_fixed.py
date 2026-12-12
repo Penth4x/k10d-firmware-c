@@ -85,7 +85,7 @@ def main():
     # Fix checksums
     cm, vm = fix_checksum(img, 0, 0x800000, 0xfc)
     cd, vd = fix_checksum(img, 0x800000, 0x840000, 0x80007c)
-    print('checksums: MAIN corr=0x%08x sum=0x%08x ; DSP corr=0x%08x sum=0x%08x'%(cm,vm,cd,vd))
+    print('checksums: MAIN corr=0x%08x sum=0x%08x ; companion-CPU corr=0x%08x sum=0x%08x'%(cm,vm,cd,vd))
 
     open(out_path,'wb').write(img)
     print('wrote', out_path, len(img), 'bytes', '(checksums VALID)' if vm==0 and vd==0 else '(CHECKSUM BAD)')

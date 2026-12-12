@@ -7,7 +7,7 @@ fix both partition checksums.
   overlay_fr.py <firmware.abs.mhx> <stock FWDC162B.BIN> <entry_va> <recompiled_entry> <out.bin>
 
 Checksum: each partition's u32 big-endian word-sum must be 0. MAIN [0:0x800000] correction
-word at 0xfc; DSP [0x800000:0x840000] at 0x80007c. Procedure: zero the correction word, sum,
+word at 0xfc; companion-CPU image [0x800000:0x840000] (the "0xC0000 CPU", not a DSP) at 0x80007c. Procedure: zero the correction word, sum,
 set it to (-sum)&0xffffffff.
 """
 import struct, sys
@@ -67,7 +67,7 @@ def main():
               % (stock_size, len(img), stock_size))
     # GUARD: a linked span at/above the end of original code (0x10622400) is RELOCATED code/data and
     # must land only on ERASED stock bytes (0xff). Stock keeps live data up there — flash data blocks
-    # at 0x107d0000/0x107e0000 and the DSP image at 0x10800000 (whose checksum word at 0x1080007c
+    # at 0x107d0000/0x107e0000 and the companion-CPU image at 0x10800000 (whose checksum word at 0x1080007c
     # then got stamped into our code) — and the packed block silently grew over all of it (d338).
     # Spans below 0x10622400 are pointer/vector relocations at original slots: intended overwrites.
     clobber = []
@@ -78,7 +78,7 @@ def main():
             if any(x != 0xff for x in seg): clobber.append(addr)
     if clobber:
         print('FATAL %d relocated span(s) overwrite LIVE stock data above 0x10622400, first at %#x '
-              '(flash data blocks / DSP image) — move CODEBASE' % (len(clobber), clobber[0]))
+              '(flash data blocks / companion-CPU image) — move CODEBASE' % (len(clobber), clobber[0]))
         sys.exit(1)
     n = tot = skipped = 0
     for addr, data in recs:
@@ -108,7 +108,7 @@ def main():
               % (rv, entry_va, entry_touched))
     cm, vm = fix_checksum(img, 0, 0x800000, 0xfc)
     cd, vd = fix_checksum(img, 0x800000, 0x840000, 0x80007c)
-    print('checksum MAIN corr=0x%08x sum=0x%08x ; DSP corr=0x%08x sum=0x%08x' % (cm, vm, cd, vd))
+    print('checksum MAIN corr=0x%08x sum=0x%08x ; companion-CPU corr=0x%08x sum=0x%08x' % (cm, vm, cd, vd))
     open(out, 'wb').write(img)
     print('wrote', out, len(img), 'bytes', '(checksums VALID)' if vm == 0 and vd == 0 else '(CHECKSUM BAD)')
 
