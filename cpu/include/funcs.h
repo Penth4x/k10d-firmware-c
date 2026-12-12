@@ -6260,7 +6260,7 @@ uint32_t * cls_105a7d6c_new(uint32_t *param_1);
 void cls_105a7d6c_delete(uint32_t *param_1,uint param_2);
 uint32_t init_virtual_slot_two_object(void *param_1);
 uint32_t return_true_stub_104663c4(void);
-void cpucom_repost_request(void *param_1,uint8_t *param_2);
+uint32_t cpucom_repost_request(void *param_1, uint8_t *param_2);
 void ui_task6_body(void *param_1);
 void cpucom_poll_driver(void *param_1,uint8_t *param_2);
 void invoke_virtual_slot_3_on_member_10466604(void *param_1, uint32_t event, uint32_t param_3);

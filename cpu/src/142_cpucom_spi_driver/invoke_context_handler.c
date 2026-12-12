@@ -16,7 +16,6 @@
 uint32_t invoke_context_handler(int param_1, uint8_t *param_2)
 
 {
-  uint32_t extraout_r4;
   uint32_t uVar1;
   /* caller_rN FIX (d329): the reposted MESSAGE arrived in r5 (the decompiler dropped it to an unassigned
    * r5_in local, so the recompiled code reposted garbage -> spurious 0x80 companion command -> MENU LAYER-3
@@ -25,8 +24,7 @@ uint32_t invoke_context_handler(int param_1, uint8_t *param_2)
     uVar1 = 0;
   }
   else {
-    cpucom_repost_request(*(void **)(param_1 + 0x400),param_2);
-    uVar1 = extraout_r4;
+    uVar1 = cpucom_repost_request(*(void **)(param_1 + 0x400),param_2);
   }
   return uVar1;
 }
