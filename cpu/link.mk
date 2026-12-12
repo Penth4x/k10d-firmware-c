@@ -50,12 +50,17 @@ $(RELS):
 	$(foreach o,$^,$(file >>$@.opt,Z:$(subst /,\,$(o))))
 	@$(call FLNK,$@.opt,$@)
 
-# absolute link of the unit relocatables -> firmware.abs (+ map)
-$(OUT)/firmware.abs: $(RELS)
-	@{ echo "-cpu $(CPU)"; echo "-a"; echo "-e _reset_entry"; echo "-sc CODE=$(CODEBASE)"; \
+# absolute link of the unit relocatables -> firmware.abs (+ map). lib911's RAM sections go where stock linked
+# them: INIT (initialised by stock's startup copy: __ptrfile, errno) and DATA (@__stream -- stock's startup writes
+# its address 0x8005b2b4 into __ptrfile+8, which the library code reads).
+# The RAM placements come BEFORE CODE: a section without its own -sc follows the last placed one, so with
+# them after CODE the relocated CONST and SYSTRAP landed in RAM after DATA (and the image had no syscall traps).
+# This makefile is a prerequisite: a change to the link options must relink (it is filtered out of the inputs).
+$(OUT)/firmware.abs: $(RELS) $(HERE)/link.mk
+	@{ echo "-cpu $(CPU)"; echo "-a"; echo "-e _reset_entry"; echo "-sc INIT=0x80014a60"; echo "-sc DATA=0x8005b2b4"; echo "-sc CODE=$(CODEBASE)"; \
 	   echo "-dt"; echo "-pw 1023"; \
 	   echo "-m $(call W,$(OUT)/firmware.map)"; echo "-o $(call W,$@)"; \
-	   for r in $^; do echo "Z:$${r//\//\\}"; done; } > $(OUT)/link.opt
+	   for r in $(filter %.rel,$^); do echo "Z:$${r//\//\\}"; done; } > $(OUT)/link.opt
 	@$(call FLNK,$(OUT)/link.opt,$@)
 	@grep -qiE 'E[0-9]+L:|unresolved' $@.log && { echo "LINK ERRORS:"; grep -iE 'E[0-9]+L:' $@.log|head; exit 1; } || true
 	@echo "   LINKED: $$(stat -c%s $@) bytes"

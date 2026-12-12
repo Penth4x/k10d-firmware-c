@@ -44,6 +44,16 @@ def main():
     img = bytearray(open(stock, 'rb').read())
     BASE = 0x10000000
     recs = parse_srec(mhx)
+    # Only the flash window is image content. A RAM section the link places (lib911's INIT / DATA at stock's
+    # 0x8001xxxx / 0x8005xxxx) also appears as S-records; written into the image it stretched the file from
+    # 0x10000000 to 0x8005xxxx -- 1.8 GB -- and filled the disk. Its contents come from stock's startup copy.
+    ROM_END = 0x11000000
+    off_rom = [(a, d) for a, d in recs if not (BASE <= a and a + len(d) <= ROM_END)]
+    if off_rom:
+        spans = sorted({(a & ~0xfff) for a, d in off_rom})
+        print('skipped %d S-record(s) outside flash (%d bytes; RAM sections): %s' % (
+            len(off_rom), sum(len(d) for a, d in off_rom), ', '.join('0x%08x' % s for s in spans[:6])))
+    recs = [(a, d) for a, d in recs if BASE <= a and a + len(d) <= ROM_END]
     # Grow the image if any linked span extends past the stock ROM size. The recompiled CODE +
     # CONST + SYSTRAP thunks link contiguously past 0x840000 (end-room); the stock-sized image
     # truncates there, so spans above it (e.g. the int#0x40 trap thunks at 0x840830+) would be

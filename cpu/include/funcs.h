@@ -13087,22 +13087,27 @@ uint unsigned_divide(uint dividend, uint divisor);
 uint64_t compute_lens_fw_crc32(uint param_1);
 int compute_log2_index(uint param_1);
 uint compute_modulo_10544c28(uint dividend, uint divisor);
-int parse_signed_decimal_token(byte *param_1);
+/* Stock linked Softune's lib911 (scripts/data/lib911_in_stock.tsv); the decompiled names below are its
+   string/memory/conversion routines, so they call the C library directly: fcc links lib911 (the same
+   code stock runs), gcc its own libc. Casts keep each call site's old types. */
+#include <stdlib.h>
+
+#define parse_signed_decimal_token(s) ((int)atoi((const char *)(s)))
 uint build_lens_update_packet_10544cd0(uint param_1,void *param_2);
 uint softfloat_poly(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,void *param_8);
-int compare_byte_arrays(void *param_1,void *param_2,int param_3);
-void memcpy_bytes(uint8_t *dest, uint8_t *src, int count);
-void fill_byte_array(uint8_t *buf, uint8_t val, int n);
+#define compare_byte_arrays(a, b, n) ((int)memcmp((const void *)(a), (const void *)(b), (size_t)(n)))
+#define memcpy_bytes(d, s, n) ((void)memcpy((void *)(d), (const void *)(s), (size_t)(n)))
+#define fill_byte_array(d, v, n) ((void)memset((void *)(d), (int)(v), (size_t)(n)))
 int format_string_to_buffer_10545140(uint8_t *dest_buf, char *fmt, ...);
 int count_lens_fw_update_chars(byte *param_1, byte *param_2, ...);
-void copy_string_to_buffer(char *dest, void *src);
-int compare_null_terminated_strings(void *param_1,void *param_2);
-void copy_null_terminated_string(char *dest, char *src);
-int count_string_bytes(char *str);
-void copy_string_with_limit(char *param_1,void *param_2,int param_3);
-int compare_buffer_bytes(const uint8_t *buf_a, const uint8_t *buf_b, int len);
-char * find_common_string_prefix(char *param_1,char *param_2);
-int allocate_buffer_with_status(void *param_1,uint32_t *param_2,int param_3);
+#define copy_string_to_buffer(d, s) ((void)strcat((char *)(d), (const char *)(s)))
+#define compare_null_terminated_strings(a, b) ((int)strcmp((const char *)(a), (const char *)(b)))
+#define copy_null_terminated_string(d, s) ((void)strcpy((char *)(d), (const char *)(s)))
+#define count_string_bytes(s) ((int)strlen((const char *)(s)))
+#define copy_string_with_limit(d, s, n) ((void)strncat((char *)(d), (const char *)(s), (size_t)(n)))
+#define compare_buffer_bytes(a, b, n) ((int)strncmp((const char *)(a), (const char *)(b), (size_t)(n)))
+#define find_common_string_prefix(a, b) ((char *)strstr((const char *)(a), (const char *)(b)))
+#define allocate_buffer_with_status(s, e, b) ((int)strtol((const char *)(s), (char **)(e), (int)(b)))
 int format_string_to_buffer_1054542a(uint8_t *param_1,char *param_2,void *param_3);
 int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int param_4);
 int convert_uint_to_hex_string(char *param_1,uint *param_2,uint param_3);
@@ -17412,5 +17417,5 @@ int FUN_1053c070(void *param_1,uint *param_2);
 int FUN_1053cc46(void *param_1,uint *param_2);
 int FUN_1053fcb4(uint32_t param_1,uint param_2,uint param_3);
 int FUN_10541a56(uint32_t param_1,void *param_2,uint param_3,int *param_4);
-void FUN_1054534e(int param_1,int param_2,int param_3);
+#define FUN_1054534e(d, s, n) ((void)strncpy((char *)(d), (const char *)(s), (size_t)(n)))
 #endif
