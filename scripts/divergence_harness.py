@@ -3950,7 +3950,11 @@ class Session:
         if not n:
             m_ = re.search(r'^%s: .*first divergence at call #(\d+)' % re.escape(context), self.case.get('diff') or '', re.M)
             n = int(m_.group(1)) + 1 if m_ else min(len(S), len(C))
-        sn = [self._fn_name(e) for e in S[:n]]; cn = [self._fn_name(e) for e in C[:n + 50]]
+        # difflib's matcher is quadratic: align at most LAG_WINDOW calls before #upto, not the whole history
+        # (an unbounded call at upto=4106850 ran 9 hours at 37 GB, d-12-13)
+        so_ = max(0, n - LAG_WINDOW); co_ = max(0, so_ - 50)     # call numbers printed below are absolute
+        S = S[so_:n]; C = C[co_:n + 50]
+        sn = [self._fn_name(e) for e in S]; cn = [self._fn_name(e) for e in C]
         sm = difflib.SequenceMatcher(None, sn, cn, autojunk=False)
         pairs = [(i + k, j + k) for i, j, sz in sm.get_matching_blocks() for k in range(sz)]
         if len(pairs) < 2: return 'too few matching calls in %s' % context
@@ -3968,12 +3972,12 @@ class Session:
                 if b > a: cnt[ctx] = b - a
             return ', '.join('%s %d calls' % x for x in cnt.most_common(4)) or 'nothing traced'
         out = ['%s: candidate lag behind stock at matched calls (icount; the trace records time in steps of ~64K):' % context,
-               '  at the first matched call: %+d; at #%d: %+d' % (C[pairs[0][1]][2][0] - S[pairs[0][0]][2][0], pairs[-1][0],
+               '  at the first matched call (#%d): %+d; at #%d: %+d' % (so_ + pairs[0][0], C[pairs[0][1]][2][0] - S[pairs[0][0]][2][0], so_ + pairs[-1][0],
                                                               C[pairs[-1][1]][2][0] - S[pairs[-1][0]][2][0]),
                'LARGEST LAG JUMPS (the candidate spent this much MORE time than stock between these two calls):']
         for d, i0, j0, i1, j1 in jumps[:int(top)]:
             if d <= 0: break
-            out.append('  %+9d  between #%d %s and #%d %s (cand #%d..#%d)' % (d, i0, sn[i0], i1, sn[i1], j0, j1))
+            out.append('  %+9d  between #%d %s and #%d %s (cand #%d..#%d)' % (d, so_ + i0, sn[i0], so_ + i1, sn[i1], co_ + j0, co_ + j1))
             out.append('             stock ran meanwhile: %s' % others('stock', S[i0][2][0], S[i1][2][0]))
             out.append('             candidate ran meanwhile: %s' % others('candidate', C[j0][2][0], C[j1][2][0]))
         out.append('A jump right after a kernel call (wait / delay / send) means the task was descheduled longer: compare '
@@ -4701,9 +4705,10 @@ TOOL_RESULT_CAP = 6000
 # A 10 s interval timer checks elapsed time and resident memory and raises inside the tool when either
 # exceeds its bound; the model is told to narrow the request.
 TOOL_TIMEOUT = int(os.environ.get('HARNESS_TOOL_TIMEOUT', '900'))
+LAG_WINDOW = 20000          # t_lag aligns at most this many calls (quadratic matcher)
 TOOL_MEM_GROWTH = int(os.environ.get('HARNESS_TOOL_MEM_GB', '12')) << 30
 
-class ToolBound(Exception):
+class ToolBound(BaseException):     # not Exception: library code's `except Exception` must not swallow the bound
     pass
 
 def _rss():
