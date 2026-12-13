@@ -80,8 +80,8 @@ void initialize_peripheral_register_block(void)
   DAT_5000020d = 0xff;
 
   /* Offset 14 (0x0e) */
-  DAT_5000010e = 4;
-  DAT_5000020e = 0xff;
+  pdr_e = 4;
+  ddr_e = 0xff;
 
   /* Offset 15 (0x0f) */
   DAT_5000010f = 0;

@@ -10,7 +10,7 @@
  *   0x84000000 and calls write_buffer_in_chunks_100f0a94. It then performs a second stage
  *   of initialization (check_sram_block_magic, write_three_config_bytes_and_call_helper,
  *   write_buffer_in_chunks_100f0a94, check_sram_block_magic). Upon success, it sets bit 0
- *   of DAT_5000010e, calls a series of setup functions (write_byte_and_call_helper_100f098c
+ *   of pdr_e (the SD access LED), calls a series of setup functions (write_byte_and_call_helper_100f098c
  *   through empty_stub_100f0086), invokes a function pointer, and finally enters an
  *   infinite loop after calling write_byte_to_dat_50000106. The structure suggests a main
  *   initialization routine for a specific module or task.
@@ -36,7 +36,7 @@ uint32_t init_subsystem_and_enter_loop(void)
       write_three_config_bytes_and_call_helper();
       status = write_buffer_in_chunks_100f0a94(_DAT_800042c0/*SDRAM*/, 1);
       if ((status != 0) && (status = check_sram_block_magic(1), status != 0)) {
-        DAT_5000010e |= 1;
+        pdr_e |= PDR_E_SD_LED;   /* SD access LED on while the recovery flasher runs */
         write_byte_and_call_helper_100f098c();
         write_byte_and_call_helper_100f09a6();
         wait_for_bit16_clear();

@@ -887,8 +887,8 @@ uint32_t initialize_object_substructures(cls_105a0468 *param_1)
     cVar4 = cVar4 << 4;
     iStack_134 = iStack_134 + -1;
   } while (-1 < iStack_134);
-  cfg.puStack_28 = (uint8_t *)&DAT_5000010e;
-  cfg.puStack_24 = (uint8_t *)&DAT_5000020e;
+  cfg.puStack_28 = (uint8_t *)&pdr_e;       /* the SD access LED's port (PDR_E_SD_LED) */
+  cfg.puStack_24 = (uint8_t *)&ddr_e;
   cfg.puStack_20 = (uint8_t *)0x0;
   cfg.ppuStack_14 = (void **)0x0;
   cfg.puStack_10 = &param_1->field_0x236;

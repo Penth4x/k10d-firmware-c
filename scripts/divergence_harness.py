@@ -277,18 +277,27 @@ def scenario_steps(path):
 def run_scenario(steps, prefix, trace=None, image=CAND_BIN, extra_env=None, frames=None):
     """frames=<dir>: also capture every screen shown (qemu-frn FRN_FRAMES; frames.py compares them)"""
     cmd = ['python3', os.path.join(HERE, 'input_run.py'), image, prefix, ';'.join(steps),
-           '--qemu', QEMU, '--timeout', '1200']
+           '--qemu', QEMU, '--timeout', '3000']        # a full user_update is ~30-33 min on the call clock
     if trace: cmd += ['--trace', trace]
     env = qemu_env(dict(SCENARIO_ENV, **(extra_env or {})))
     if env.get('FRN_SD'):
         # a private copy per run: the card is read-write, and a candidate that writes it must not
         # change what the next run (or stock) sees
         import shutil
-        shutil.copyfile(scenario_card(env['FRN_SD']), prefix + '.card.img'); env['FRN_SD'] = prefix + '.card.img'
+        if env['FRN_SD'] == '@selfcard':
+            # a SELF-update: the card holds this image's own update file (its first 0x840000 bytes), so each
+            # build updates to the firmware it already runs -- a no-op for the flasher on stock and candidate alike
+            upd = prefix + '.update.bin'
+            with open(image, 'rb') as f, open(upd, 'wb') as g: g.write(f.read(os.path.getsize(STOCK_BIN)))
+            subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', prefix + '.card.img', '32',
+                            '%s=FWDC162B.BIN' % upd], check=True, stdout=subprocess.DEVNULL)
+        else:
+            shutil.copyfile(scenario_card(env['FRN_SD']), prefix + '.card.img')
+        env['FRN_SD'] = prefix + '.card.img'
     if frames:
         import shutil
         shutil.rmtree(frames, ignore_errors=True); env['FRN_FRAMES'] = frames
-    rc, out = sh(cmd, timeout=1800, env=env)
+    rc, out = sh(cmd, timeout=3600, env=env)
     done = [int(x) for x in re.findall(r'\[input\] step (\d+) ', out)]
     fail = re.search(r'FAIL step (\d+)', out)
     step_ic = {int(k): int(v) for k, v in re.findall(r'\[input\] step (\d+) .*? ic=(\d+)', out)}

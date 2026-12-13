@@ -1,10 +1,11 @@
-# User firmware update: power on with MENU held and a card holding stock 1.31 as FWDC162B.BIN, UP selects
+# User firmware update (a SELF-update: the card holds the running image's own update file): MENU held, UP selects
 # YES at the PROGRAM UPDATE prompt, OK starts it; stock then shows NOW LOADING, the prompt, UPDATING
-# PHASE 1/2 (companion) and 2/2 (main flash), COMPLETE (stock: ~978M units of the call clock, the emulator default). Compared screen for
+# PHASE 1/2 (companion) and 2/2 (main flash), COMPLETE. Done = the SD access LED (0x5000010E bit 0) turns
+# on: the flasher blinks it forever after COMPLETE (led= trigger, qemu-frn). Compared screen for
 # screen with stock (reflash_check.py additionally checks the card is untouched and the flash result).
 #env FRN_BOOT_MENU=1
 #env FRN_STRAP_BITS=
-#env FRN_SD=@fatcard
+#env FRN_SD=@selfcard
 insns=60000000~70000000:key=up;
 insns=20000000~30000000:key=ret;
-insns=1200000000~1210000000:exit
+led=1~3000000000:exit

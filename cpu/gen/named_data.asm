@@ -3,4 +3,8 @@
 _task_ctx_table	.EQU	0x6a0018c0
 	.GLOBAL	_factory_diag_strings
 _factory_diag_strings	.EQU	0x80010ba0
+	.GLOBAL	_pdr_e
+_pdr_e	.EQU	0x5000010e
+	.GLOBAL	_ddr_e
+_ddr_e	.EQU	0x5000020e
 	.END

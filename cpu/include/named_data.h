@@ -4,4 +4,7 @@
 #include <stdint.h>
 extern uint32_t *task_ctx_table[64];   /* @ 0x6a0018c0 */
 extern char *factory_diag_strings[6];   /* @ 0x80010ba0 */
+extern volatile uint8_t pdr_e;   /* @ 0x5000010e */
+extern volatile uint8_t ddr_e;   /* @ 0x5000020e */
+#define PDR_E_SD_LED 0x01
 #endif

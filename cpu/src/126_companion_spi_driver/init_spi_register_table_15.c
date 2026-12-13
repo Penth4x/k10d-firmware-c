@@ -84,8 +84,8 @@ void init_spi_register_table_15(void)
   DAT_5000020d = 0xff;
 
   /* slot 0xe */
-  DAT_5000010e = 4;
-  DAT_5000020e = 0xff;
+  pdr_e = 4;
+  ddr_e = 0xff;
 
   /* slot 0xf */
   DAT_5000010f = 0;

@@ -4,3 +4,6 @@
 # Columns: name  address  C declarator (with {} where the name goes)   # evidence
 task_ctx_table  0x6a0018c0  uint32_t *{}[64]   # setup_task_stack stores task id N's saved-context frame at +N*4 (stock trace: 43 contiguous slots); the dispatcher loads element 0 into r4 for the context-restore routine at 0x1000d320
 factory_diag_strings  0x80010ba0  char *{}[6]   # allocate_and_link_buffer_chain: jump tables 0x105c0a58/70/88 load word i (i<6) as copy_string_to_struct_offset's source; select_and_run_mode_handler compares against [1], [3], [5]
+pdr_e  0x5000010e  volatile uint8_t {}   # board port E data. bit 0 = SD-card access LED (1 lit): the update flasher blinks it forever once the update is done (stock 0x10008512 borl #1 / 0x1000854a bandl #14, after COMPLETE); the boot-block recovery loader lights it before flashing (init_subsystem_and_enter_loop); the app drives it through a port-bit object (initialize_object_substructures -> set/clear_flag_with_notify). Reset value written 0x04.
+ddr_e  0x5000020e  volatile uint8_t {}   # board port E, written 0xff at init next to pdr_e and taken as the bit object's second register: taken to be the direction register (all outputs) -- inferred, not verified against a datasheet
+bit pdr_e SD_LED 0x01   # SD-card access LED
