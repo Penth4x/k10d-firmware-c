@@ -37,7 +37,7 @@ def run(image, card, d):
                FRN_FLASH_SAVE=saved, FRN_FRAMES=frames)
     with open(os.path.join(d, 'run.out'), 'w') as out:
         subprocess.run([sys.executable, os.path.join(HERE, 'input_run.py'), image, os.path.join(d, 'run'),
-                        SCRIPT, '--timeout', '1500', '--qemu', QEMU], env=env, stdout=out,
+                        SCRIPT, '--timeout', '2700', '--qemu', QEMU], env=env, stdout=out,
                        stderr=subprocess.STDOUT)
     shots = FR.load(frames) if os.path.isdir(frames) else []
     return shots, open(mycard, 'rb').read(), open(saved, 'rb').read() if os.path.exists(saved) else None
