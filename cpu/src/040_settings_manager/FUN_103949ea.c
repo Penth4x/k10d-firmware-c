@@ -11,5 +11,5 @@
 uint8_t FUN_103949ea(uint32_t param_x0)
 
 {
-  return (*(volatile uint32_t *)0x800045b5);
+  return (*(volatile uint8_t *)0x800045b5);
 }

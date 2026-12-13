@@ -28,6 +28,7 @@ def widths_in_stock(fn_va):
     k = bisect.bisect_right(STARTS, fn_va)
     hi = STARTS[k] if k < len(STARTS) else fn_va + 0x1000
     pc = fn_va; R = {}; out = {}
+    pending = 0          # a :d transfer's delay slot runs before it ('ret:d ; sth r0,@r1' -- the leaf setter shape)
     W = {'ld': 32, 'st': 32, 'lduh': 16, 'sth': 16, 'ldub': 8, 'stb': 8}
     def val(x):
         x = x.strip()
@@ -58,10 +59,16 @@ def widths_in_stock(fn_va):
             if a_ is not None and ops[1] in R: R[ops[1]] = (R[ops[1]] + a_) & 0xffffffff
             else: R.pop(ops[1], None)
         elif base in ('call', 'jmp', 'ret', 'reti', 'int'):
-            for r in ['r%d' % i for i in range(8)] + ['r12', 'r13']: R.pop(r, None)
+            if op.endswith(':d'): pending = 2
+            else:
+                for r in ['r%d' % i for i in range(8)] + ['r12', 'r13']: R.pop(r, None)
         elif ops and re.fullmatch(r'r\d+', ops[-1]) and not base.startswith(('st', 'cmp', 'btst', 'b')):
             R.pop(ops[-1], None)
         pc += L
+        if pending:
+            pending -= 1
+            if pending == 0:
+                for r in ['r%d' % i for i in range(8)] + ['r12', 'r13']: R.pop(r, None)
     return out
 
 _WCACHE = {}

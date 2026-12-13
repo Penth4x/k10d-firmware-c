@@ -11,8 +11,8 @@
 uint16_t FUN_100f07dc(void)
 
 {
-  (*(volatile uint32_t *)0x10000554) = 0x55;
-  (*(volatile uint32_t *)0x10000aaa) = 0x90;
-  (*(volatile uint32_t *)0x100000aa) = 0x98;
-  return (*(volatile uint32_t *)0x1000009e);
+  (*(volatile uint16_t *)0x10000554) = 0x55;
+  (*(volatile uint16_t *)0x10000aaa) = 0x90;
+  (*(volatile uint16_t *)0x100000aa) = 0x98;
+  return (*(volatile uint16_t *)0x1000009e);
 }

@@ -17,11 +17,11 @@ void FUN_103dcc72(int param_1,int param_2)
   *(int *)(param_1 + 0x18) = param_2;
   if (param_2 == 0x195005e) {
     iVar2 = 0x22;
-    uVar1 = (*(volatile uint32_t *)0x105967bc);
+    uVar1 = (*(volatile uint8_t *)0x105967bc);
   }
   else if (param_2 == 0x195005f) {
     iVar2 = 0x22;
-    uVar1 = (*(volatile uint32_t *)0x105967bd);
+    uVar1 = (*(volatile uint8_t *)0x105967bd);
   }
   else if (param_2 == 0x1950066) {
     uVar1 = 0;

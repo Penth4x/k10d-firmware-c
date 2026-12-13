@@ -13,11 +13,11 @@ void FUN_10453156(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
-  uVar1 = (*(volatile uint32_t *)0x40030400);
+  uVar1 = (*(volatile uint16_t *)0x40030400);
   uVar1 = uVar1 & 0xd83f;
   if (param_2 != 0) {
     uVar1 = uVar1 | 0x2000;
   }
-  (*(volatile uint32_t *)0x40030400) = uVar1;
+  (*(volatile uint16_t *)0x40030400) = uVar1;
   return;
 }

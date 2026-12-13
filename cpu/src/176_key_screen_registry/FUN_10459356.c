@@ -11,5 +11,5 @@
 uint16_t FUN_10459356(uint32_t param_x0)
 
 {
-  return (*(volatile uint32_t *)0x1000009e);
+  return (*(volatile uint16_t *)0x1000009e);
 }

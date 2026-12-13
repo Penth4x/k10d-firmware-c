@@ -11,8 +11,8 @@
 void FUN_100f074e(uint16_t *param_1)
 
 {
-  (*(volatile uint32_t *)0x10000aaa) = 0xaa;
-  (*(volatile uint32_t *)0x10000554) = 0x55;
+  (*(volatile uint16_t *)0x10000aaa) = 0xaa;
+  (*(volatile uint16_t *)0x10000554) = 0x55;
   *param_1 = 0x30;
   return;
 }

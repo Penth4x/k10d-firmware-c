@@ -11,6 +11,6 @@
 void FUN_103949e0(uint32_t param_1,uint8_t param_2)
 
 {
-  (*(volatile uint32_t *)0x800045b5) = param_2;
+  (*(volatile uint8_t *)0x800045b5) = param_2;
   return;
 }

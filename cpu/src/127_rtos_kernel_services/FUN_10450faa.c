@@ -13,6 +13,6 @@ bool FUN_10450faa(uint32_t param_x0)
 {
   ushort uVar1;
   
-  uVar1 = (*(volatile uint32_t *)0x40060004);
+  uVar1 = (*(volatile uint16_t *)0x40060004);
   return (uVar1 & 0x40) != 0;
 }

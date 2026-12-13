@@ -13,6 +13,6 @@ bool FUN_1045318c(uint32_t param_x0)
 {
   ushort uVar1;
   
-  uVar1 = (*(volatile uint32_t *)0x40030400);
+  uVar1 = (*(volatile uint16_t *)0x40030400);
   return (uVar1 & 0x2000) != 0;
 }
