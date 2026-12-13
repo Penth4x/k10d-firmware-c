@@ -30,7 +30,12 @@ int resolve_file_path_and_read(int param_1,char *param_2,int *param_3,int *param
   int *piVar5;
   int iVar6;
   uintptr_t sp;
-  char local_2e3 [675];
+  /* Stock reserves a 0x4c4-byte frame (sub r15) and hands parse_delimited_token the pointer fp-0x2be: it writes
+   * the path components BACKWARDS, below that pointer (stock 0x1053ae62..). A 675-byte local starting at the
+   * pointer left no room below it: the components overwrote the locals beneath (the level counter), only the
+   * file name was kept and the file was created in the card root. Keep stock's frame: local_2e3 = fp-0x2bf. */
+  char frame_buf_[0x4c4];
+  char *const local_2e3 = frame_buf_ + (0x4c4 - 0x2bf);
   int iStack_40;
   int *piStack_3c;
   int iStack_38;
