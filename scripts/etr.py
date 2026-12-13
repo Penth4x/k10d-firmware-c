@@ -165,29 +165,35 @@ class Maps:
         n2o = {}
         for nm, va, _p in k10d_headers.all_entries():
             n2o[nm] = va; self.name[va] = nm
-        # lib911 routines stock links too (memcmp at 0x10545108, strlen, __divd, ...): a call to one is a REAL call on
-        # both sides, the same code. Name stock's copy by its library name, and map ours (a LIB symbol in the link
-        # map) to stock's address below instead of treating it as a transparent runtime helper.
+        # lib911 routines stock links too (scripts/data/lib911_in_stock.tsv). Two kinds:
+        #  - C library functions (memcmp at 0x10545108, strlen, sprintf, ...): the C calls them by name, stock calls
+        #    the same code -- a REAL call on both sides, named by its library name; ours (a LIB symbol in the link
+        #    map) is mapped to stock's address below.
+        #  - compiler arithmetic helpers (__udivi, __divd, __mulf, ...): whether a division or a float op is a call
+        #    or inline is the compiler's choice (stock inlines most unsigned divisions with div0u/div1 and calls
+        #    __udivi elsewhere), not behaviour -- TRANSPARENT on both sides, like the candidate's own runtime calls.
         lib_in_stock = {}
+        self.stock_helpers = set()
         lp = os.path.join(H, 'data', 'lib911_in_stock.tsv')
         if os.path.exists(lp):
             for line in open(lp):
                 f = line.split('\t')
                 if len(f) < 2 or line.startswith('#'): continue
                 va, sym_ = int(f[0], 16), f[1].strip()
-                lib_in_stock[sym_[1:]] = va                       # link-map names drop one leading '_'
-                self.name.setdefault(va, sym_[1:])
-                if sym_[1:] in ('memcmp', 'memcpy', 'memset', 'strcat', 'strcmp', 'strcpy', 'strlen', 'strncat',
-                                'strncmp', 'strncpy', 'strstr', 'strtol', 'sprintf', 'sscanf', 'atoi'):
-                    self.name[va] = sym_[1:]                      # the C source calls it by this name
+                if sym_.startswith('__'):
+                    self.stock_helpers.add(va); continue
+                lib_in_stock[sym_[1:]] = va                       # link-map names drop the leading '_'
+                self.name[va] = sym_[1:]                          # the C source calls it by this name
         for va, nm in list(self.name.items()):
             n2o.setdefault(nm, va)
         # link map: packed symbol addresses
         sym = re.compile(r'^\s*([0-9A-Fa-f]{8})\(ABS\)\s+Addr\.\s+\S+\s+@?_(\w+)')
         pk = {}
-        self.traps = set()       # TRANSPARENT candidate callees: syscall trap thunks (stock issues
-                                 # INT #0x40 inline; we call a LDI:32/INT/RET thunk) and fcc runtime
-                                 # LIB helpers (__divi/__modi...: stock uses div steps inline)
+        # TRANSPARENT callees, skipped in call sequences on whichever side they occur (the candidate's addresses
+        # are above CODEBASE and stock's below it, so one set serves both): the candidate's syscall trap thunks
+        # (stock issues INT #0x40 inline; we call a LDI:32/INT/RET thunk) and its fcc runtime LIB helpers, and
+        # stock's own copies of the arithmetic helpers (above)
+        self.traps = set(self.stock_helpers)
         if os.path.exists(MAPF):
             for line in open(MAPF, encoding='latin-1'):
                 m = sym.match(line)
@@ -197,9 +203,9 @@ class Maps:
                 nm = m.group(2)
                 if nm.startswith('__trap_'): self.traps.add(a)
                 if re.search(r'\bAddr\.\s+LIB\b', line):
-                    if nm in lib_in_stock:                   # stock calls the same routine: a real call
+                    if nm in lib_in_stock:                   # a C library function stock calls too: a real call
                         pk.setdefault(a, lib_in_stock[nm]); continue
-                    self.traps.add(a)                        # fcc runtime stock does inline (__divi/__modi/...)
+                    self.traps.add(a)                        # an arithmetic helper (__divi/__udivi/__divd/...)
                 ov = n2o.get(nm)
                 if ov is None:
                     mm = re.match(r'(?:FUN|thunk_FUN|isr_stub)_([0-9a-fA-F]{8})$', nm)
@@ -396,7 +402,8 @@ def align_calls(s, c, timing):
 # and mtime and the catalog's mtime; whatever is not cached runs in a forked child IN PARALLEL with the
 # candidate side. ETR_NOCACHE=1 disables both (the reference path).
 import pickle
-CACHE_VER = 3          # 2: call entries carry the returned r4 (RET records); 3: lib911 routines named by library name
+CACHE_VER = 4          # 2: call entries carry the returned r4 (RET records); 3: lib911 functions named by library name;
+                       # 4: stock's arithmetic helpers transparent
 def _ckey(path):
     st = os.stat(path); ct = os.stat(FUNCS_TSV).st_mtime if os.path.exists(FUNCS_TSV) else 0
     return (CACHE_VER, st.st_size, st.st_mtime, ct, DB)
@@ -407,7 +414,7 @@ def _call_seqs(M, path, c):
     per = defaultdict(list); open_ = defaultdict(list)       # ctx -> [(return address, index or None)]
     for pos, r in enumerate(decode(path)):
         if r[2] == 0x20:
-            if c and r[3] in M.traps:
+            if r[3] in M.traps:
                 open_[r[1]].append((r[4], None)); continue
             f, _ = M.fn(r[3], c)
             per[r[1]].append([f, r, pos, None])
@@ -540,7 +547,7 @@ def main():
                 ctx = r[1]
                 if want is not None and ctx != want: continue
                 if r[2] == 0x20:
-                    if c and r[3] in M.traps:
+                    if r[3] in M.traps:
                         open_[ctx].append(None); continue
                     f, _ = M.fn(r[3], c)
                     per[ctx].append([f, r, Counter(), None])

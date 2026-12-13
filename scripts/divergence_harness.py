@@ -1866,7 +1866,7 @@ class Session:
             elif r[2] == 0x20:
                 if not marks or pos >= marks[-1][0] + Session.MARK: marks.append((pos, tok))
                 st = skip.setdefault(ctx, []); op = opened.setdefault(ctx, [])
-                if cand and r[3] in M.traps: st.append(True); op.append(None); continue
+                if r[3] in M.traps: st.append(True); op.append(None); continue
                 st.append(False)
                 f, _ = M.fn(r[3], cand)
                 lst = per.setdefault(ctx, [])
