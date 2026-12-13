@@ -16,149 +16,71 @@
 #include "globals.h"
 #include "funcs.h"
 
+/* Next JPEG quality (x100: 100..10000) for the fit-to-size loop, from the size the last encode produced
+ * (param_3) against the target (param_2). Within +-10% of the target: unchanged. Far over: a fixed
+ * 6th-order fit of quality to the size ratio; far under: binary search of the 101-entry table at
+ * 0x80010ff4 (size ratio x1000 per quality step). Stock's double operations in stock's order. */
 void compute_image_processor_gain(uint32_t param_1,uint param_2,uint param_3,uint *param_4)
 
 {
-  uint uVar1;
-  uint uVar2;
-  uint32_t extraout_r4;
-  uint32_t extraout_r4_00;
-  uint extraout_r4_01;
-  uint uVar3;
-  uint extraout_r4_02;
-  uint extraout_r4_03;
-  uint extraout_r4_04;
-  uint extraout_r4_05;
-  uint extraout_r4_06;
-  uint extraout_r4_07;
-  uint extraout_r4_08;
-  uint extraout_r4_09;
-  uint extraout_r4_10;
-  uint extraout_r4_11;
-  uint extraout_r4_12;
-  uint extraout_r4_13;
-  uint extraout_r4_14;
-  uint extraout_r4_15;
-  uint extraout_r4_16;
-  uint extraout_r4_17;
-  uint extraout_r4_18;
-  uint extraout_r4_19;
-  uint extraout_r4_20;
-  uint uVar4;
-  uint extraout_r4_21;
-  uint uVar5;
-  uint32_t extraout_r5;
-  uint32_t extraout_r5_00;
-  void *pvVar6;
-  uint extraout_r5_01;
-  void *extraout_r5_02;
-  uint extraout_r5_03;
-  uint extraout_r5_04;
-  uint extraout_r5_05;
-  void *extraout_r5_06;
-  uint extraout_r5_07;
-  uint extraout_r5_08;
-  uint extraout_r5_09;
-  void *extraout_r5_10;
-  uint extraout_r5_11;
-  uint extraout_r5_12;
-  void *extraout_r5_13;
-  uint extraout_r5_14;
-  uint extraout_r5_15;
-  uint extraout_r5_16;
-  void *extraout_r5_17;
-  void *extraout_r5_18;
-  uint extraout_r5_19;
-  uint extraout_r5_20;
-  uint extraout_r5_21;
-  byte bVar7;
-  byte bVar8;
-  uint64_t uVar9;
-  
-  compute_lens_fw_crc32(param_2);
-  compute_lens_fw_crc32(param_3);
-  uVar9 = multiply_fixed_point_values_105445a2(extraout_r4,extraout_r5,extraout_r4_00,extraout_r5_00);
-  uVar4 = (uint)((ulonglong)uVar9 >> 0x20);
-  pvVar6 = (void *)uVar9;
-  multiply_two_floats(uVar4,(uint)pvVar6,0x40590000,0);
-  uVar3 = normalize_fixed_point_value_105448ac(extraout_r4_01,extraout_r5_01);
-  bVar7 = uVar3 < 0x6e;
-  bVar8 = uVar3 == 0x6e;
-  if (uVar3 < 0x6f) {
-    bVar7 = uVar3 < 0x5a;
-    bVar8 = uVar3 == 0x5a;
-    if (!(bool)bVar7) {
-      return;
-    }
+  double x;
+  double x2;
+  double t;
+  double w;
+  double a;
+  uint pct;
+  uint y;
+  uint lo;
+  uint hi;
+  uint mid;
+  uint v;
+
+  x = (double)param_2 / (double)param_3;
+  pct = (uint)(int)(x * 100.0);
+  if ((pct <= 0x6e) && (0x5a <= pct)) {
+    return;
   }
-  compute_lens_fw_block_offset_10544502(uVar4,pvVar6,0x40000000);
-  if ((bVar7 | bVar8) == 1) {
-    if ((0x2e < uVar3) && (param_2 >> 1 < param_3)) {
-      if (0xc1 < uVar3) {
-        *param_4 = 10000;
-        return;
-      }
-      multiply_two_floats(0x4083b07a,0xe147ae14,uVar4,(uint)pvVar6);
-      multiply_two_floats(uVar4,(uint)pvVar6,uVar4,(uint)pvVar6);
-      compare_64_bit_integers(extraout_r4_02,extraout_r5_02,0x4048b126,0xe978d4fe);
-      multiply_two_floats(0x40935a66,0x66666666,uVar4,(uint)pvVar6);
-      multiply_two_floats(extraout_r4_05,extraout_r5_05,extraout_r4_03,extraout_r5_03);
-      multiply_two_floats(0x4092b800,0,uVar4,(uint)pvVar6);
-      multiply_two_floats(extraout_r4_07,extraout_r5_07,uVar4,(uint)pvVar6);
-      compare_64_bit_integers(extraout_r4_06,extraout_r5_06,extraout_r4_08,extraout_r5_08);
-      multiply_two_floats(0xc03be49b,0xa5e353f8,uVar4,(uint)pvVar6);
-      add_two_64_bit_integers(extraout_r4_10,extraout_r5_10,0x406b9800,0);
-      multiply_two_floats(extraout_r4_11,extraout_r5_11,uVar4,(uint)pvVar6);
-      multiply_two_floats(extraout_r4_12,extraout_r5_12,extraout_r4_03,extraout_r5_03);
-      multiply_two_floats(0x40867985,0x1eb851ec,uVar4,(uint)pvVar6);
-      multiply_two_floats(extraout_r4_14,extraout_r5_14,uVar4,(uint)pvVar6);
-      compare_64_bit_integers(extraout_r4_13,extraout_r5_13,extraout_r4_15,extraout_r5_15);
-      multiply_two_floats(extraout_r4_16,extraout_r5_16,extraout_r4_03,extraout_r5_03);
-      add_two_64_bit_integers(extraout_r4_17,extraout_r5_17,extraout_r4_09,extraout_r5_09);
-      add_two_64_bit_integers(extraout_r4_18,extraout_r5_18,extraout_r4_04,extraout_r5_04);
-      multiply_two_floats(extraout_r4_19,extraout_r5_19,0x40590000,0);
-      uVar4 = normalize_fixed_point_value_105448ac(extraout_r4_20,extraout_r5_20);
-      *param_4 = uVar4;
-      if ((100 < uVar4) && (uVar4 < 10000)) {
-        return;
-      }
-      if (uVar4 < 10000) {
-        uVar4 = 100;
-      }
-      else {
-        uVar4 = 10000;
-      }
-      *param_4 = uVar4;
-      return;
-    }
-    multiply_two_floats(uVar4,(uint)pvVar6,0x408f4000,0);
-    uVar5 = normalize_fixed_point_value_105448ac(extraout_r4_21,extraout_r5_21);
-    uVar4 = 0;
-    uVar3 = 100;
-    do {
-      uVar1 = (uVar4 + uVar3) / 2;
-      *param_4 = uVar1;
-      if (uVar1 == 0) {
-        *param_4 = 1;
-        uVar4 = *param_4;
-        goto code_r0x104ff06a;
-      }
-      if (uVar1 == 100) break;
-      uVar2 = *(uint *)(uVar1 * 4 + -0x7ffef00c);
-      if (uVar2 < uVar5) {
-        uVar4 = uVar1 + 1 & 0xff;
-      }
-      else {
-        if (uVar2 <= uVar5) break;
-        uVar3 = uVar1 - 1 & 0xff;
-      }
-    } while (uVar4 < uVar3);
-    uVar4 = *param_4;
-code_r0x104ff06a:
-    *param_4 = uVar4 * 100;
-  }
-  else {
+  if (x > 2.0) {
     *param_4 = 10000;
+    return;
   }
-  return;
+  if ((0x2e < pct) && ((param_2 >> 1) < param_3)) {
+    if (0xc1 < pct) {
+      *param_4 = 10000;
+      return;
+    }
+    x2 = x * x;
+    t = 630.06 * x - 49.384;
+    w = 1238.6 * x * x2 - 1198.0 * x * x;
+    a = (-27.893 * x + 220.75) * x * x2;
+    a = (a - 719.19 * x * x) * x2;
+    v = (uint)(int)(((a + w) + t) * 100.0);
+    *param_4 = v;
+    if ((100 < v) && (v < 10000)) {
+      return;
+    }
+    *param_4 = (v < 10000) ? 100 : 10000;
+    return;
+  }
+  y = (uint)(int)(x * 1000.0);
+  lo = 0;
+  hi = 100;
+  do {
+    mid = (uint)((int)(lo + hi) / 2);
+    *param_4 = mid;
+    if (mid == 0) {
+      *param_4 = 1;
+      break;
+    }
+    if (mid == 100) break;
+    v = ((uint *)0x80010ff4)[mid];
+    if (v < y) {
+      lo = (mid + 1) & 0xff;
+    }
+    else {
+      if (v <= y) break;
+      hi = (mid - 1) & 0xff;
+    }
+  } while ((int)lo < (int)hi);
+  *param_4 = *param_4 * 100;
 }
