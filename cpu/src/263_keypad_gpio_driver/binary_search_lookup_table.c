@@ -14,50 +14,38 @@
 #include "globals.h"
 #include "funcs.h"
 
+/* Next JPEG quality (x100) for the fit-to-size loop when the encode came out far under target: binary
+ * search of the 101-entry table at 0x80011188 for the size ratio (param_2 / param_3, x1000).
+ * Stock's double operations in stock's order. */
 void binary_search_lookup_table(uint32_t param_1,uint param_2,uint param_3,uint *param_4)
 
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint32_t extraout_r4;
-  uint32_t extraout_r4_00;
-  uint extraout_r4_01;
-  uint uVar4;
-  uint32_t extraout_r5;
-  uint32_t extraout_r5_00;
-  uint extraout_r5_01;
-  uint uVar5;
-  uint64_t uVar6;
-  
-  compute_lens_fw_crc32(param_2);
-  compute_lens_fw_crc32(param_3);
-  uVar6 = multiply_fixed_point_values_105445a2(extraout_r4,extraout_r5,extraout_r4_00,extraout_r5_00);
-  multiply_two_floats((uint)((ulonglong)uVar6 >> 0x20),(uint)uVar6,0x408f4000,0);
-  uVar4 = normalize_fixed_point_value_105448ac(extraout_r4_01,extraout_r5_01);
-  uVar2 = 0;
-  uVar3 = 100;
+  uint y;
+  uint lo;
+  uint hi;
+  uint mid;
+  uint v;
+
+  y = (uint)(int)(((double)param_2 / (double)param_3) * 1000.0);
+  lo = 0;
+  hi = 100;
   *param_4 = *param_4 / 100;
   do {
-    uVar1 = (uVar2 + uVar3) / 2;
-    *param_4 = uVar1;
-    if (uVar1 == 0) {
+    mid = (uint)((int)(lo + hi) / 2);
+    *param_4 = mid;
+    if (mid == 0) {
       *param_4 = 1;
-      uVar3 = *param_4;
-      goto LAB_104ff15a;
+      break;
     }
-    if (uVar1 == 100) break;
-    uVar5 = *(uint *)(uVar1 * 4 + -0x7ffeee78);
-    if (uVar5 < uVar4) {
-      uVar2 = uVar1 + 1 & 0xff;
+    if (mid == 100) break;
+    v = ((uint *)0x80011188)[mid];
+    if (v < y) {
+      lo = (mid + 1) & 0xff;
     }
     else {
-      if (uVar5 <= uVar4) break;
-      uVar3 = uVar1 - 1 & 0xff;
+      if (v <= y) break;
+      hi = (mid - 1) & 0xff;
     }
-  } while (uVar2 < uVar3);
-  uVar3 = *param_4;
-LAB_104ff15a:
-  *param_4 = uVar3 * 100;
-  return;
+  } while ((int)lo < (int)hi);
+  *param_4 = *param_4 * 100;
 }
