@@ -60,7 +60,9 @@ void build_and_send_status_packet_1047b38a(int param_1)
       _cfg_18.uStack_17 = cVar2 != '\x02';
       cVar2 = settings_getter(iVar1,0x3d);
       _cfg_18.uStack_10 = cVar2 == '\0';
-      iVar1 = increment_two_counters_on_nonzero_check(*(int *)(param_1 + 0x50),iVar3,_cfg_18.uStack_18);
+      /* stock passes the ADDRESS of the record (r6 = r11 = fp-16, mov r11,r6 in the delay slot at 0x1047b452):
+       * process_event_and_update_state reads its flags through it (update_object_state_field: +8) */
+      iVar1 = increment_two_counters_on_nonzero_check(*(int *)(param_1 + 0x50),iVar3,(uint32_t)(uintptr_t)&_cfg_18.uStack_18);
       if (iVar1 == 0) {
         *(uint32_t *)(param_1 + 0x34) = 1;
       }

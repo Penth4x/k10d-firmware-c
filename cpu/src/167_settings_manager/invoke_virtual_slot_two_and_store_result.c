@@ -21,7 +21,7 @@ uint32_t invoke_virtual_slot_two_and_store_result(int param_1,uint32_t param_2,u
   int *piVar1;
   uint32_t uVar2;
   
-  piVar1 = (int *)call_helper_with_offset_pointer_104752e2(*(int *)(param_1 + 8));
+  piVar1 = (int *)call_helper_with_offset_pointer_104752e2(*(int *)(param_1 + 8),(uint32_t)param_2);
   uVar2 = 0;
   if (piVar1 != (int *)0x0) {
     uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);

@@ -27,7 +27,7 @@ int update_short_value_if_changed(int param_1,char *param_2,short *param_3)
   
   uVar4 = 0;
   if (*param_3 != 0) {
-    iVar1 = call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8));
+    iVar1 = call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8),(uint32_t)(ushort)*param_3);   /* stock: r5 = lduh @param_3 (0x10473820) */
     if (iVar1 != 0) {
       return 1;
     }

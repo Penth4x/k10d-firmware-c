@@ -24,7 +24,7 @@ uint32_t execute_three_step_operation(int param_1,uint16_t *param_2,int *param_3
   int iVar3;
   
   uVar1 = *param_2;
-  iVar3 = call_helper_with_offset_pointer_104752e2(*(int *)(param_1 + 8));
+  iVar3 = call_helper_with_offset_pointer_104752e2(*(int *)(param_1 + 8),(uint32_t)(uintptr_t)param_2);   /* stock forwards r5 (the pointer) as is */
   if (iVar3 == 0) {
     uVar2 = 0;
   }

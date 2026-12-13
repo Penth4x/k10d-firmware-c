@@ -13,11 +13,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_with_offset_pointer_104752e2(int param_1)
+/* Stock (0x104752e2) never writes r5: the caller's r5 is the index passed straight to get_bounded_array_element. */
+uint32_t call_helper_with_offset_pointer_104752e2(int param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = get_bounded_array_element((int *)(param_1 + 0xc),__frv_reg_unset(5));
+  uVar1 = get_bounded_array_element((int *)(param_1 + 0xc),param_2);
   return uVar1;
 }

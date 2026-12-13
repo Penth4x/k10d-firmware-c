@@ -32,7 +32,7 @@ uint32_t process_event_with_callback_104742be(int param_1,uint32_t param_2)
   iVar1 = check_and_fetch_value_10476550(*(uint32_t *)(param_1 + 8),param_2,&iStack_c);
   uVar5 = 0;
   if (((iVar1 != 0) && (iStack_c == 0)) &&
-     (piVar2 = (int *)call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8)), piVar2 != (int *)0x0)) {
+     (piVar2 = (int *)call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8),param_2), piVar2 != (int *)0x0)) {
     uVar4 = *(uint32_t *)(param_1 + 0x10);
     uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2);
     copy_8_byte_block_if_valid(uVar4,(void*)(uVar3));

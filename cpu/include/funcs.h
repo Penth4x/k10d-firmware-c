@@ -6824,7 +6824,7 @@ void call_single_helper_104751d4(uint32_t);
 uint32_t allocate_and_bind_object_104751dc(int param_1,void *param_2,int param_3);
 bool invoke_virtual_slot_two_and_update(int param_1,uint32_t param_2);
 void iterate_and_invoke_object_list(int param_1);
-uint32_t call_helper_with_offset_pointer_104752e2(int param_1);
+uint32_t call_helper_with_offset_pointer_104752e2(int param_1,uint32_t param_2);
 short add_offset_to_struct_field(int param_1);
 uint get_value_from_struct_field(int param_1,uint param_2);
 uint get_curve_point_value(int param_1,uint param_2);
@@ -6912,7 +6912,7 @@ uint32_t call_helper_on_field_at_offset_8_1047681c(int param_1, uint32_t param_2
 uint32_t call_subroutine_with_offset8(int param_1, uint32_t param_2);
 void forward_three_args_to_helper_10476840(int param_1,void *param_2,int param_3);
 void call_helper_with_field_at_offset_8_10476852(int param_1, uint32_t param_x1);
-uint32_t call_helper_with_field_at_offset_8_10476864(int param_1);
+uint32_t call_helper_with_field_at_offset_8_10476864(int param_1,uint32_t param_2);
 int call_helper_with_offset_0x16(int param_1,uint32_t param_2);
 uint32_t iterate_and_write_object_list(int param_1,int param_2);
 uint32_t iterate_and_dispatch_list_items(int param_1,int param_2);

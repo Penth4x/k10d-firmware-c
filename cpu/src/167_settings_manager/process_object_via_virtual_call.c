@@ -25,7 +25,7 @@ uint32_t process_object_via_virtual_call(int param_1,uint32_t param_2,uint16_t *
   } _cfg_38;
   
   uVar6 = 0;
-  piVar1 = (int *)call_helper_with_offset_pointer_104752e2(param_1);
+  piVar1 = (int *)call_helper_with_offset_pointer_104752e2(param_1,(uint32_t)param_2);
   if (piVar1 != (int *)0x0) {
     uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
     copy_8_byte_block_if_valid(param_1 + 0x2c,(void*)(uVar2));

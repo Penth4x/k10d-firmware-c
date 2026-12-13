@@ -43,7 +43,7 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
   puVar8 = (uint32_t *)frame_.auStack_90;
   uVar1 = *(ushort *)((int)param_2 + 10);
   uVar7 = param_2[1];
-  piVar4 = (int *)call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8));
+  piVar4 = (int *)call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8),(uint32_t)*(ushort *)((int)param_2 + 8));   /* stock: lduh @(param_2+8),r5 (0x104745ec) */
   if (piVar4 != (int *)0x0) {
     iVar2 = param_1 + 0xc;
     uVar5 = (((vtbl_entry*)(*piVar4))[2].fn)((int)((vtbl_entry*)(*piVar4))[2].adj + (int)piVar4);

@@ -38,7 +38,7 @@ code_r0x10473a32:
     call_subroutine_with_offset_field_10483248(uVar3,0);
   }
   else {
-    iVar2 = call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8));
+    iVar2 = call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8),(uint32_t)uVar1);   /* stock: mov r8,r5 in the delay slot (0x10473926) */
     uVar3 = *(uint32_t *)(param_1 + 0xc);
     uVar4 = call_helper_with_offset_0x16(*(uint32_t *)(param_1 + 8),uVar1);
     iVar2 = dispatch_on_flag_check((uint32_t)(uVar3),(char *)(iVar2 + 7),(uint16_t *)(uVar4),(uint16_t *)(*(uint32_t *)(param_2 + 4)));
