@@ -30,10 +30,10 @@ void process_event_queue_entry_1047b4d8(int param_1)
   iVar1 = check_flag_and_null_byte(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar3 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
-    iVar1 = decrement_counter_on_nonzero_result(*(int *)(param_1 + 0x50),uVar4);
+    iVar1 = decrement_counter_on_nonzero_result(*(int *)(param_1 + 0x50),(uint32_t)iVar3);
     if (iVar1 != 0) {
       if (*(char *)(iVar3 + 0x18) == '\0') {
-        uVar4 = *(short *)(iVar3 + 10);
+        uVar4 = *(ushort *)(iVar3 + 10);
         if (uVar4 == 9999) {
           uVar4 = 0;
         }
