@@ -2013,17 +2013,13 @@ typedef struct cls_10565040 {
   uint32_t field_0xf0;
   uint32_t field_0xf4;
   uint32_t field_0xf8;
-  uint8_t field_0xfc;
-  uint8_t _pad_0xfd[0x1];
-  uint8_t field_0xfe;
-  uint8_t _pad_0xff[0x1];
+  uint16_t field_0xfc;              /* stock sth (init_struct_with_subobject_pool) */
+  uint16_t field_0xfe;              /* stock sth (init_struct_with_subobject_pool) */
   uint32_t field_0x100;
   uint32_t field_0x104;
   uint32_t field_0x108;
-  uint8_t field_0x10c;
-  uint8_t _pad_0x10d[0x1];
-  uint8_t field_0x10e;
-  uint8_t _pad_0x10f[0x1];
+  uint16_t field_0x10c;              /* stock sth (init_struct_with_subobject_pool) */
+  uint16_t field_0x10e;              /* stock sth (init_struct_with_subobject_pool) */
   uint16_t field_0x110;
   uint16_t field_0x112;
   uint8_t _pad_0x114[0x2];
