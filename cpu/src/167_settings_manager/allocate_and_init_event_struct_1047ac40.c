@@ -17,9 +17,9 @@
 void allocate_and_init_event_struct_1047ac40(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  int * iVar1;
+  int iVar1;
   
-  iVar1 = alloc_dynamic_array_header(0,1);
+  iVar1 = (int)alloc_dynamic_array_header(0,1);
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 1;
   **(uint32_t **)(iVar1 + 0xc) = param_3;

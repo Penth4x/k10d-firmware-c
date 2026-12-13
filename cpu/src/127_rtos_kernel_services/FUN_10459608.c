@@ -8,15 +8,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "syscall_traps.h"
 bool FUN_10459608(int *param_1)
 
 {
   int iVar1;
-  int tbr;
   
   iVar1 = -3;
   if (0 < *param_1) {
-    iVar1 = (*(code *)(tbr + 0x2fc))((int)(short)*param_1);
+    iVar1 = __trap_cancel_timeout_queue_entry((int)(short)*param_1);   /* stock: int #0x40, r12 = 0x10010f50 */
   }
   return iVar1 == 0;
 }

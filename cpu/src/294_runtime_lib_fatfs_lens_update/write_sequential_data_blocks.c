@@ -24,10 +24,8 @@ int write_sequential_data_blocks(int param_1,void *param_2,int *param_3)
   int iVar4;
   uint uVar5;
   uintptr_t sp;
-  int *piVar6;
   int iStack_1c;
   
-  piVar6 = (int *)((uint8_t *)iStack_1c + -0x4);
   iVar1 = transfer_data_via_virtual_method(param_1,*param_3,param_3[1],param_3[2],&iStack_1c);
   if (iVar1 == 0) {
     for (uVar5 = 1; uVar5 < *(uint *)(param_1 + 0x24); uVar5 = uVar5 + 1) {
@@ -35,8 +33,8 @@ int write_sequential_data_blocks(int param_1,void *param_2,int *param_3)
       iVar2 = *param_3;
       uVar3 = param_3[1];
       iVar4 = param_3[2];
-      *piVar6 = (int)&iStack_1c;
-      iVar1 = transfer_data_via_virtual_method(param_1,iVar2 + uVar5 * iVar1,uVar3,iVar4,(int *)*piVar6);
+      /* stock passes the local's address (fp-4) as the fifth, stack, argument -- as in the first call */
+      iVar1 = transfer_data_via_virtual_method(param_1,iVar2 + uVar5 * iVar1,uVar3,iVar4,&iStack_1c);
       if (iVar1 != 0) {
         if (iVar1 == -6) {
           return -6;
