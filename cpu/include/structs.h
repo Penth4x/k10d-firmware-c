@@ -1950,7 +1950,8 @@ typedef struct cls_10564e90 {
 
 typedef struct cls_10565040 {
   uint32_t field_0x0;
-  uint32_t field_0x4;
+  uint8_t field_0x4;               /* a flag byte: stock stb / ldub (init_struct_with_subobject_pool, init_timer_object_with_flags) */
+  uint8_t _pad_0x5[3];
   uint32_t field_0x8;
   uint8_t _pad_0xc[0x1c];
   uint32_t field_0x28;
