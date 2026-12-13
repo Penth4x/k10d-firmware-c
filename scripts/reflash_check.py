@@ -24,7 +24,7 @@ STOCK = os.environ.get('FW131', '/home/memorai/k10d-re/FWDC162B.BIN')
 QEMU = os.environ.get('REFLASH_QEMU', os.environ.get('HARNESS_QEMU', '/home/memorai/qemu-frn/build/qemu-system-frn'))
 WORK = os.environ.get('REFLASH_WORK', os.path.join(ROOT, 'cpu', 'out', 'reflash_check'))
 # UP selects YES once the prompt is up, OK starts; COMPLETE comes ~335M main instructions in
-SCRIPT = 'insns=60000000~70000000:key=up;insns=20000000~30000000:key=ret;insns=600000000~610000000:exit'
+SCRIPT = 'insns=60000000~70000000:key=up;insns=20000000~30000000:key=ret;insns=1200000000~1210000000:exit'
 
 
 def run(image, card, d):
