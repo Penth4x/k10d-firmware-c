@@ -16,6 +16,9 @@
 #include "globals.h"
 #include "funcs.h"
 
+/* The slot-32 handler (build_event_record_and_dispatch) takes a FIFTH argument, a byte on the stack: stock
+ * stores it with `stb r0,@(3,r15)` before every call -- 1 for state 4, else 0 (0x10515c1a..0x10515cd8).
+ * Leaving it out made the handler read a stale stack byte and set the exposure mode to 6. */
 void dispatch_state_to_virtual_slot(int param_1,void *param_2)
 
 {
@@ -24,27 +27,27 @@ void dispatch_state_to_virtual_slot(int param_1,void *param_2)
   sVar1 = *(short *)(*(int *)((int)param_2 + 0x20) + 0xa0 + *(int *)((int)param_2 + 0x24) * 2);
   if (sVar1 == 0) {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,1,0);
+              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,1,0,0);
   }
   else if (sVar1 == 1) {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,0,0);
+              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,0,0,0);
   }
   else if (sVar1 == 2) {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,0,1,0);
+              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,0,1,0,0);
   }
   else if (sVar1 == 3) {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,0,1);
+              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,0,1,0);
   }
   else if (sVar1 == 4) {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,0,0);
+              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,0,0,1);
   }
   else {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,1,0);
+              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,1,0,0);
   }
   *(uint32_t *)((int)param_2 + 0x10) = 0x800001;
   *(int *)((int)param_2 + 8) = param_1 + 4;

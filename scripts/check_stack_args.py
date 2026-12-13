@@ -151,7 +151,21 @@ def main():
     for n, short in found:
         print('  %-56s %s' % (stock_at[n][1], '; '.join('%s: stock %d slot(s), candidate %d' % (sname.get(t, hex(t)), k, h)
                                                      for t, (k, h) in sorted(short.items()))))
-    return 1 if found else 0
+    # INDIRECT calls (call @rN through a vtable or function pointer): no static target, so they are
+    # compared per calling function -- the most stack-argument slots stock stores before any indirect call
+    # against the candidate's. dispatch_state_to_virtual_slot (d-12-13) passed 4 of the 5 arguments of its
+    # slot-32 handler: stock stores the 5th with stb @(3,r15) before each call; the handler read a stale
+    # stack byte and the camera concluded the card was full. Callee parameter counts are unknown here, so
+    # verify each against the stock disassembly before changing the C.
+    ind = []
+    for n in names:
+        s_k = max([k for t, k in S.get(n, []) if t is None] or [0])
+        c_k = max([k for t, k in C.get(n, []) if t is None] or [0])
+        if s_k > c_k: ind.append((n, s_k, c_k))
+    print('%d function(s) whose indirect calls pass fewer stack arguments than stock (verify each)' % len(ind))
+    for n, s_k, c_k in ind:
+        print('  %-56s indirect: stock %d slot(s), candidate %d' % (stock_at[n][1], s_k, c_k))
+    return 1 if (found or ind) else 0
 
 if __name__ == '__main__':
     sys.exit(main())
