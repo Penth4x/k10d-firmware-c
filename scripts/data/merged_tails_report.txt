@@ -1,0 +1,47 @@
+get_value_from_struct_by_index 0x100f1fd6 cpu/src/001_sram_param_manager/get_value_from_struct_by_index.c
+    tail 0x100f2020 r13: missing in C: 0x10, 0x14 (all: 0x10, 0x14)
+dispatch_object_event_by_type_10366586 0x10366586 cpu/src/006_menu_state_manager/dispatch_object_event_by_type_10366586.c
+    tail 0x1036663c r13: missing in C: 0x15, 0x50 (all: 0x15, 0x50)
+handle_event_code_and_subcode 0x1036e84c cpu/src/025_settings_event_handler/handle_event_code_and_subcode.c
+    tail 0x1036e8f8 r13: missing in C: 0xc5, 0xc6 (all: 0xc5, 0xc6)
+dispatch_mode_change_request_10370416 0x10370416 cpu/src/029_menu_setting_update/dispatch_mode_change_request_10370416.c
+    tail 0x103704da r13: missing in C: 0x68, 0x6c (all: 0x68, 0x6c)
+dispatch_object_event_by_type_103713da 0x103713da cpu/src/031_menu_state_manager/dispatch_object_event_by_type_103713da.c
+    tail 0x10371490 r13: missing in C: 0x15, 0x50 (all: 0x15, 0x50)
+read_two_shorts_from_param2_10372684 0x10372684 cpu/src/033_sr_menu_handler/read_two_shorts_from_param2_10372684.c
+    tail 0x10372704 r5: missing in C: 0x1 (all: 0x1, 0x2)
+format_and_render_menu_item_103b1afc 0x103b1afc cpu/src/050_debug_settings_menu/format_and_render_menu_item_103b1afc.c
+    tail 0x103b1bce r5: missing in C: 0x10565ecc (all: 0x10565ec0, 0x10565ec4, 0x10565ecc, 0x10565ed0)
+update_mode_indicator_byte 0x103d93fc cpu/src/078_settings_menu_ui/update_mode_indicator_byte.c
+    tail 0x103d9516 r5: missing in C: 0x1, 0x2, 0x3, 0x4, 0x5 (all: 0x1, 0x2, 0x3, 0x4, 0x5)
+dispatch_event_to_object_10408d62 0x10408d62 cpu/src/091_settings_menu_ui/dispatch_event_to_object_10408d62.c
+    tail 0x10408e08 r10: missing in C: 0x7, 0x15, 0x16, 0x17 (all: 0x7, 0x15, 0x16, 0x17)
+measure_and_calibrate_sensor_timing 0x104108c2 cpu/src/097_display_spi_state/measure_and_calibrate_sensor_timing.c
+    tail 0x10410b76 r13: missing in C: 0xa8, 0xaa (all: 0xa8, 0xaa)
+set_flag_if_param_in_range 0x10426602 cpu/src/101_parameter_event_handler/set_flag_if_param_in_range.c
+    tail 0x10426628 r5: missing in C: 0x1, 0x2, 0x4 (all: 0x1, 0x2, 0x4)
+read_struct_field_by_index_10481d78 0x10481d78 cpu/src/176_key_screen_registry/read_struct_field_by_index_10481d78.c
+    tail 0x10481d96 r13: missing in C: 0x4, 0x8 (all: 0x4, 0x8)
+classic_menu_item_render 0x10488b1e cpu/src/184_settings_manager/classic_menu_item_render.c
+    tail 0x10488c98 r7: missing in C: 0x105b3524, 0x105b3530, 0x105b354c (all: 0x105b3524, 0x105b3530, 0x105b354c)
+select_channel_by_index 0x10491638 cpu/src/194_event_queue_manager/select_channel_by_index.c
+    tail 0x1049165a r13: missing in C: 0x4, 0x8 (all: 0x4, 0x8)
+check_condition_with_virtual_call 0x10494db4 cpu/src/199_settings_menu_manager/check_condition_with_virtual_call.c
+    tail 0x10494e1c r9: missing in C: 0x1 (all: 0x0, 0x1)
+cmd_error_report 0x104b54a0 cpu/src/217_error_display_handler/cmd_error_report.c
+    tail 0x104b5502 r7: missing in C: 0x105b8704, 0x105b8714, 0x105b8728, 0x105b873c, 0x105b8750, 0x105b8760 (all: 0x105b8704, 0x105b8714, 0x105b8728, 0x105b873c, 0x105b8750, 0x105b8760)
+dispatch_event_by_type_104bcec8 0x104bcec8 cpu/src/224_ae_settings_manager/dispatch_event_by_type_104bcec8.c
+    tail 0x104bd048 r5: missing in C: 0x100, 0x400, 0x2000, 0x4000, 0x8000, 0x40000 (all: 0x100, 0x400, 0x2000, 0x4000, 0x8000, 0x10000, 0x40000)
+telemetry_cluster_B_handler_0 0x1051074a cpu/src/271_test_mode_manager/telemetry_cluster_B_handler_0.c
+    tail 0x1051090a r5: missing in C: 0x1b, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2d (all: 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2c, 0x2d)
+format_and_send_message_1051c894 0x1051c894 cpu/src/276_settings_manager/format_and_send_message_1051c894.c
+    tail 0x1051c934 r5: missing in C: 0xe4 (all: 0x2, 0xe4)
+FUN_1044e2aa 0x1044e2aa cpu/src/126_companion_spi_driver/FUN_1044e2aa.c
+    tail 0x1044e2f4 r0: missing in C: 0x40100100, 0x40100108, 0x40100110, 0x40100118 (all: 0x40100100, 0x40100108, 0x40100110, 0x40100118)
+FUN_1044e308 0x1044e308 cpu/src/126_companion_spi_driver/FUN_1044e308.c
+    tail 0x1044e352 r0: missing in C: 0x40100102, 0x4010010a, 0x40100112, 0x4010011a (all: 0x40100102, 0x4010010a, 0x40100112, 0x4010011a)
+FUN_1044e366 0x1044e366 cpu/src/126_companion_spi_driver/FUN_1044e366.c
+    tail 0x1044e3b0 r0: missing in C: 0x40100104, 0x4010010c, 0x40100114, 0x4010011c (all: 0x40100104, 0x4010010c, 0x40100114, 0x4010011c)
+FUN_1044e3c4 0x1044e3c4 cpu/src/126_companion_spi_driver/FUN_1044e3c4.c
+    tail 0x1044e40e r0: missing in C: 0x40100106, 0x4010010e, 0x40100116, 0x4010011e (all: 0x40100106, 0x4010010e, 0x40100116, 0x4010011e)
+23 function(s)
