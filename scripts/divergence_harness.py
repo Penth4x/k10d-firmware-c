@@ -120,6 +120,7 @@ def stock_cache_hash(script_or_steps, mode=None, scenario=True):
     # so switching either regenerates the stock artefacts instead of comparing against another model's
     q = os.stat(QEMU) if os.path.exists(QEMU) else None
     body += '\0%s\0%s' % (sorted(HW_MODES[m].items()), (q.st_size, int(q.st_mtime)) if q else '')
+    body += '\0clock=%s' % (os.environ.get('FRN_CLOCK') or 'calls')    # emulated-time base (qemu default: calls)
     if SCENARIO_ENV and scenario:
         body += '\0' + ';'.join('%s=%s' % kv for kv in sorted(SCENARIO_ENV.items()))
     return hashlib.sha1(('%s\0%s' % (m, body)).encode()).hexdigest()[:10]
