@@ -9,19 +9,19 @@
 void init_object_with_stack_copy_and_vcall(int param_1)
 
 {
-  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
+  /* stock builds this pair at fp-8 (2, 0) and copies it to param_1+0x9c: the list's mode and its partner */
+  uint32_t pair[2];
   int *piVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
-  int iVar4;
-  
+
   piVar1 = (int *)get_or_init_sram_object_104a7cf2();
-  iVar4 = 8;
+  pair[0] = 2;
+  pair[1] = 0;
+  iVar3 = 8;
   do {
-    iVar3 = iVar4 + -4;
-    *(uint32_t *)(iVar3 + param_1 + 0x9c) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar4);
-    iVar4 = iVar3;
+    iVar3 = iVar3 + -4;
+    *(uint32_t *)(iVar3 + param_1 + 0x9c) = *(uint32_t *)((uint8_t *)pair + iVar3);
   } while (iVar3 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,1);
   forward_two_params_to_helper_104a874a(param_1 + 0x7c,uVar2);
