@@ -18,6 +18,7 @@
 void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t *param_3)
 
 {
+  uint blocks_;
   struct {
     uint16_t uStack_18;
     uint16_t uStack_16;
@@ -47,8 +48,9 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
   if (*(char *)(param_3 + 0xe) != '\0') {
     uVar5 = (uint)*(ushort *)(param_3 + 0x12);
   }
-  if (((int)(((uint)(iVar2 >> 5) >> 0x1a) + iVar2) >> 6 & 0xffffU) == 0) {
-    if (uVar3 == 0) {
+  blocks_ = (int)(((uint)(iVar2 >> 5) >> 0x1a) + iVar2) >> 6 & 0xffffU;
+  if (blocks_ == 0) {
+    if ((int)uVar3 <= 0) {
       uVar3 = 0;
     }
     else {
@@ -56,7 +58,7 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
     }
     uVar3 = uVar3 & 0xffff;
   }
-  ((void (*)())FUN_1044d7e6)((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(uVar3));
+  FUN_1044d7e6((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(uVar3), (short)(blocks_));
   FUN_1044d81e((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(0x10));
   FUN_1044d83c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(sVar1 + 0x10));
   uVar6 = 0x400;

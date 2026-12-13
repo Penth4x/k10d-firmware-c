@@ -25,6 +25,7 @@ bool query_and_log_object_state(int param_1,int *param_2)
   int iVar1;
   int iVar2;
   void *puStack_c;
+  uint8_t *rec;
   
   iVar1 = (((vtbl_entry*)(*param_2))[8].fn)((int)((vtbl_entry*)(*param_2))[8].adj + (int)param_2);
   if (iVar1 == 0) {
@@ -33,22 +34,24 @@ bool query_and_log_object_state(int param_1,int *param_2)
   else {
     puStack_c = &DAT_105b5ad6/*ROM*/;
   }
+  /* the maker-note layout record (stock: ld @0x80049080): u16 fields, the source pointer at +0x14 */
+  rec = *(uint8_t **)0x80049080;
   iVar1 = *param_2;
   iVar2 = (int)*(short *)(iVar1 + 0x10) + (int)param_2;
   if (*(char *)(param_1 + 0xc) == '\0') {
-    (((vtbl_entry*)(iVar1))[2].fn)(iVar2,0x105b5ac4/*ROM*/,*(uint32_t *)_DAT_80049080/*SDRAM*/,*(uint32_t *)(param_1 + 8));
+    (((vtbl_entry*)(iVar1))[2].fn)(iVar2,0x105b5ac4/*ROM: "AOC\0"*/,(uint32_t)*(uint16_t *)rec,
+                                    *(uint32_t *)(param_1 + 8));
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,puStack_c,2,
-               *(int *)(param_1 + 8) + (uint)(ushort)((uint32_t *)_DAT_80049080)/*SDRAM*/[3]);
+               *(int *)(param_1 + 8) + (uint)*(uint16_t *)(rec + 6));
     iVar1 = *param_2;
   }
   else {
     (((vtbl_entry*)(iVar1))[2].fn)
-              (iVar2,*(uint32_t *)(_DAT_80049080/*SDRAM*/ + 10),((uint32_t *)_DAT_80049080)/*SDRAM*/[5],
-               *(uint32_t *)(param_1 + 8));
+              (iVar2,*(uint32_t *)(rec + 0x14),(uint32_t)*(uint16_t *)(rec + 0xa),*(uint32_t *)(param_1 + 8));
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,puStack_c,2,
-               *(int *)(param_1 + 8) + (uint)(ushort)((uint32_t *)_DAT_80049080)/*SDRAM*/[8]);
+               *(int *)(param_1 + 8) + (uint)*(uint16_t *)(rec + 0x10));
     iVar1 = *param_2;
   }
   iVar1 = (((vtbl_entry*)(iVar1))[9].fn)((int)((vtbl_entry*)(iVar1))[9].adj + (int)param_2);
