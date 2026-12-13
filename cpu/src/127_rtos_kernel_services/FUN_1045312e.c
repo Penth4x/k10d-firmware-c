@@ -14,7 +14,7 @@ uint32_t FUN_1045312e(uint32_t param_x0)
   ushort uVar1;
   uint32_t uVar2;
   
-  uVar1 = (*(volatile uint32_t *)0x40030400);
+  uVar1 = (*(volatile ushort *)0x40030400);
   uVar2 = 0;
   if ((uVar1 & 0xc000) == 0x8000) {
     uVar2 = 0;
