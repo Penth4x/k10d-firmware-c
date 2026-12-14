@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -39,6 +40,6 @@ void FUN_000d084e(void)
   if ((DAT_0003cf0e & 0xf) != 0) {
     _DAT_0003cf0a = _DAT_0003f2ae & 0xffef;
   }
-  clear_bit3_and_halt(__frv_reg_unset(4));
+  clear_bit3_and_halt(IO16(0x3cf0a));
   return;
 }

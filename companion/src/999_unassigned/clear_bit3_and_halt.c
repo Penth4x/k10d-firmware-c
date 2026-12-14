@@ -24,6 +24,7 @@ void clear_bit3_and_halt(uint param_1)
   uint sel = ~param_1 & 7;
   uint t;
   uint32_t ps;
+  volatile uint8_t rx;   /* fcc drops a discarded volatile read; reading SIDR clears RDRF */
 
   ps = companion_read_ps();
   __DI();
@@ -48,10 +49,10 @@ void clear_bit3_and_halt(uint param_1)
   IO8(0x71) = (unsigned char)((int)param_1 >> 8);
   while (!BITS8(0x70).b4) {
   }
-  (void)IO8(0x71);
+  rx = IO8(0x71);
   while (!BITS8(0x70).b4) {
   }
-  (void)IO8(0x71);
+  rx = IO8(0x71);
   if (sel == 4) {
     IO16(0x3cf08) = (unsigned short)param_1;
     t = IO8(0x3f494);

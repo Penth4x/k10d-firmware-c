@@ -28,8 +28,8 @@ void set_two_byte_state_pair_000d5828(void)
     uVar2 = 0x413;
     sVar3 = 0x177;
   }
-  IO8(0x50) = sVar3 + -1;
-  IO8(0x56) = 0;
-  IO8(0x56) = uVar2;
+  IO16(0x50) = sVar3 + -1;
+  IO16(0x56) = 0;
+  IO16(0x56) = uVar2;
   return;
 }

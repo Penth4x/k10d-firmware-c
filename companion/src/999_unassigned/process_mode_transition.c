@@ -24,7 +24,7 @@ uint32_t process_mode_transition(uint param_1)
   undefined4 uVar2;
   
   uVar2 = 0;
-  if ((IO8(0x3c00e) & 0x40) == 0) {
+  if ((IO16(0x3c00e) & 0x40) == 0) {
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 | 0x40;
     bVar1 = IO8(0x6);
@@ -71,8 +71,8 @@ uint32_t process_mode_transition(uint param_1)
     initialize_subsystem_once();
     uVar2 = 2;
   }
-  else if ((IO8(0x3c00e) & 0xf) != param_1) {
-    write_masked_field_and_call_two_routines(0xd,(uint)(IO8(0x3c00e) & 0x10) | param_1 & 0xffff);
+  else if ((IO16(0x3c00e) & 0xf) != param_1) {
+    write_masked_field_and_call_two_routines(0xd,(uint)(IO16(0x3c00e) & 0x10) | param_1 & 0xffff);
     uVar2 = 1;
   }
   return uVar2;
