@@ -13,36 +13,41 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_mode_transition_sequence(void)
 
 {
+  ushort uVar1;
+  
   FUN_000da752();
-  if ((DAT_0003c193 & 1) != 0) {
+  if ((IO8(0x3c193) & 1) != 0) {
     busy_wait_on_mode_flag(0x1b2);
     configure_state_and_dispatch();
-    if ((DAT_0003c589 & 1) != 0) {
+    if ((IO8(0x3c589) & 1) != 0) {
       busy_wait_on_mode_flag(0x15e);
-      if ((((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) &&
-         ((DAT_0003c1ed & 0x80) != 0)) {
-        _DAT_000000d4 = CONCAT31(_DAT_000000d4,0x13);
-        _DAT_0003c27c = _DAT_000000d4 << 2;
+      if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+         ((IO8(0x3c1ed) & 0x80) != 0)) {
+        IO8(0xd7) = 0x13;
+        uVar1 = IO16(0xd4);
+        IO32(0x3c27c) = (uint)uVar1 << 2;
         set_two_byte_state_pair_000ecd6c();
-        initialize_state_block(_DAT_0003c27c);
+        initialize_state_block(IO32(0x3c27c));
       }
-      switch(DAT_0003c492) {
+      switch(IO8(0x3c492)) {
       case 6:
       case 0xd:
       case 0x16:
         FUN_000dab84();
-        if ((((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) &&
-           ((DAT_0003c1ed & 0x80) != 0)) {
-          _DAT_000000d4 = CONCAT31(_DAT_000000d4,0x13);
-          _DAT_0003c27c = _DAT_000000d4 << 2;
+        if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+           ((IO8(0x3c1ed) & 0x80) != 0)) {
+          IO8(0xd7) = 0x13;
+          uVar1 = IO16(0xd4);
+          IO32(0x3c27c) = (uint)uVar1 << 2;
           set_two_byte_state_pair_000ecd6c();
-          initialize_state_block(_DAT_0003c27c);
+          initialize_state_block(IO32(0x3c27c));
         }
         break;
       case 7:
@@ -50,20 +55,22 @@ void dispatch_mode_transition_sequence(void)
       case 0x13:
       case 0x14:
         FUN_000dab84();
-        if ((((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) &&
-           ((DAT_0003c1ed & 0x80) != 0)) {
-          _DAT_000000d4 = CONCAT31(_DAT_000000d4,0x13);
-          _DAT_0003c27c = _DAT_000000d4 << 2;
+        if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+           ((IO8(0x3c1ed) & 0x80) != 0)) {
+          IO8(0xd7) = 0x13;
+          uVar1 = IO16(0xd4);
+          IO32(0x3c27c) = (uint)uVar1 << 2;
           set_two_byte_state_pair_000ecd6c();
-          initialize_state_block(_DAT_0003c27c);
+          initialize_state_block(IO32(0x3c27c));
         }
         busy_wait_on_mode_flag(1000);
-        if ((((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) &&
-           ((DAT_0003c1ed & 0x80) != 0)) {
-          _DAT_000000d4 = CONCAT31(_DAT_000000d4,0x13);
-          _DAT_0003c27c = _DAT_000000d4 << 2;
+        if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+           ((IO8(0x3c1ed) & 0x80) != 0)) {
+          IO8(0xd7) = 0x13;
+          uVar1 = IO16(0xd4);
+          IO32(0x3c27c) = (uint)uVar1 << 2;
           set_two_byte_state_pair_000ecd6c();
-          initialize_state_block(_DAT_0003c27c);
+          initialize_state_block(IO32(0x3c27c));
         }
         FUN_000dab0e();
       }

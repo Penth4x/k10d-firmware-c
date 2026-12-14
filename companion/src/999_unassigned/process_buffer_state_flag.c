@@ -11,37 +11,46 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 char process_buffer_state_flag(void)
 
 {
-  compute_index_from_code(DAT_0003c320);
-  DAT_0000000a = DAT_0000000a | 0x40;
+  byte bVar1;
+  
+  compute_index_from_code(IO8(0x3c320));
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x40;
   dispatch_pending_event_000d5e64();
-  if (DAT_0003c319 == '\0') {
-    _DAT_000000c1 = CONCAT13((char)_DAT_0003c314,_DAT_000000c2);
-    DAT_0000000a = DAT_0000000a & 0xbf;
+  if (IO8(0x3c319) == '\0') {
+    IO8(0xc1) = (char)IO32(0x3c314);
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xbf;
     wait_flag_and_call_helper();
-    DAT_000000d0 = DAT_000000d0 & 0xfe;
-    _DAT_0003c310 = _DAT_000000c1;
-    if (0xfe < _DAT_000000c1) {
-      _DAT_0003c310 = 0;
+    bVar1 = IO8(0xd0);
+    IO8(0xd0) = bVar1 & 0xfe;
+    bVar1 = IO8(0xc1);
+    IO32(0x3c310) = (uint)bVar1;
+    if (0xfe < IO32(0x3c310)) {
+      IO32(0x3c310) = 0;
     }
-    if (DAT_0003c319 == '\0') {
-      _DAT_0003c280 = _DAT_0003c314;
-      if (_DAT_0003c314 < _DAT_0003c310) {
-        _DAT_0003c280 = _DAT_0003c310;
+    if (IO8(0x3c319) == '\0') {
+      IO32(0x3c280) = IO32(0x3c314);
+      if (IO32(0x3c314) < IO32(0x3c310)) {
+        IO32(0x3c280) = IO32(0x3c310);
       }
-      if (_DAT_0003c280 != 0) {
+      if (IO32(0x3c280) != 0) {
         dispatch_pending_event_000d5ec0();
       }
     }
   }
   else {
-    DAT_000000d0 = DAT_000000d0 & 0xfe;
-    DAT_0000000a = DAT_0000000a & 0xbf;
+    bVar1 = IO8(0xd0);
+    IO8(0xd0) = bVar1 & 0xfe;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xbf;
   }
-  return DAT_0003c319;
+  return IO8(0x3c319);
 }

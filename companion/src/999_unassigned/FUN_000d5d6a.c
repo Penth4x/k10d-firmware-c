@@ -11,50 +11,57 @@
 char FUN_000d5d6a(void)
 
 {
-  uint uVar1;
-  uint8_t uVar2;
-  uint uVar3;
+  byte bVar1;
+  uint uVar2;
+  undefined1 uVar3;
+  uint uVar4;
   
-  uVar1 = _DAT_0003c280 - 1;
-  (*(code *)(&PTR_LAB_000fb50c)[DAT_0003c320])();
-  uVar3 = 0;
-  if (_DAT_0003c280 != 0) {
+  uVar2 = IO32(0x3c280) - 1;
+  (*(code *)(&PTR_LAB_000fb50c)[IO8(0x3c320)])();
+  uVar4 = 0;
+  if (IO32(0x3c280) != 0) {
     do {
-      DAT_0000000a = DAT_0000000a | 0x40;
-      if (uVar3 < _DAT_0003c314) {
-        uVar2 = (&DAT_0003c2ca)[uVar3];
+      bVar1 = IO8(0xa);
+      IO8(0xa) = bVar1 | 0x40;
+      if (uVar4 < IO32(0x3c314)) {
+        uVar3 = (&DAT_0003c2ca)[uVar4];
       }
       else {
-        uVar2 = 0;
+        uVar3 = 0;
       }
       dispatch_pending_event_000d5e64();
-      if (DAT_0003c319 == '\0') {
-        _DAT_000000c1 = CONCAT13(uVar2,_DAT_000000c2);
-        DAT_0000000a = DAT_0000000a & 0xbf;
+      if (IO8(0x3c319) == '\0') {
+        IO8(0xc1) = uVar3;
+        bVar1 = IO8(0xa);
+        IO8(0xa) = bVar1 & 0xbf;
         wait_flag_and_call_helper();
-        DAT_000000d0 = DAT_000000d0 & 0xfe;
-        if (DAT_0003c319 != '\0') {
-          return DAT_0003c319;
+        bVar1 = IO8(0xd0);
+        IO8(0xd0) = bVar1 & 0xfe;
+        uVar3 = IO8(0xc1);
+        if (IO8(0x3c319) != '\0') {
+          return IO8(0x3c319);
         }
-        if (uVar3 < _DAT_0003c310) {
-          (&DAT_0003c284)[uVar3] = IO8(0xc1);
+        if (uVar4 < IO32(0x3c310)) {
+          (&DAT_0003c284)[uVar4] = uVar3;
         }
-        if (uVar3 < uVar1) {
+        if (uVar4 < uVar2) {
           dispatch_pending_event_000d5ec0();
         }
       }
       else {
-        DAT_000000d0 = DAT_000000d0 & 0xfe;
-        DAT_0000000a = DAT_0000000a & 0xbf;
+        bVar1 = IO8(0xd0);
+        IO8(0xd0) = bVar1 & 0xfe;
+        bVar1 = IO8(0xa);
+        IO8(0xa) = bVar1 & 0xbf;
       }
-      if (DAT_0003c319 != '\0') {
-        return DAT_0003c319;
+      if (IO8(0x3c319) != '\0') {
+        return IO8(0x3c319);
       }
-      uVar3 = uVar3 + 1;
-    } while (uVar3 < _DAT_0003c280);
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < IO32(0x3c280));
   }
-  if (DAT_0003c319 == '\0') {
-    (*(code *)(&PTR_FUN_000fb90c)[DAT_0003c31a])();
+  if (IO8(0x3c319) == '\0') {
+    (*(code *)(&PTR_FUN_000fb90c)[IO8(0x3c31a)])();
   }
-  return DAT_0003c319;
+  return IO8(0x3c319);
 }

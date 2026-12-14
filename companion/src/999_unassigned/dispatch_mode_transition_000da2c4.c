@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,10 +21,12 @@ void dispatch_mode_transition_000da2c4(void)
 
 {
   bool bVar1;
+  byte bVar2;
+  ushort uVar3;
   
   bVar1 = false;
-  if ((((DAT_0003c589 & 1) != 0) && ((DAT_0003c58b & 2) != 0)) && ((DAT_0003c58b & 8) == 0)) {
-    switch(DAT_0003c492) {
+  if ((((IO8(0x3c589) & 1) != 0) && ((IO8(0x3c58b) & 2) != 0)) && ((IO8(0x3c58b) & 8) == 0)) {
+    switch(IO8(0x3c492)) {
     case 4:
     case 5:
     case 6:
@@ -37,24 +40,30 @@ void dispatch_mode_transition_000da2c4(void)
     case 0x16:
       bVar1 = true;
       FUN_000dabe6();
-      if (((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) {
-        _DAT_000000d8 = CONCAT31(_DAT_000000d8,0x11);
-        _DAT_0003c270 = _DAT_000000d8;
+      if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+        IO8(0xdb) = 0x11;
+        uVar3 = IO16(0xd8);
+        IO32(0x3c270) = (uint)uVar3;
         set_three_byte_flags_000ecde4();
-        update_status_flags_and_counters_000de274(_DAT_0003c270);
-        do {
-        } while ((DAT_0000004f & 4) == 0);
-        DAT_0000004f = DAT_0000004f & 0xfb;
+        update_status_flags_and_counters_000de274(IO32(0x3c270));
+        bVar2 = IO8(0x4f);
+        while ((bVar2 & 4) == 0) {
+          bVar2 = IO8(0x4f);
+        }
+        bVar2 = IO8(0x4f);
+        IO8(0x4f) = bVar2 & 0xfb;
         update_status_flags_and_counters_000de274(1000);
         FUN_000dab0e();
-        _DAT_0003c1e8 = 0;
+        IO16(0x3c1e8) = 0;
         do {
-          if ((DAT_0000004f & 4) != 0) {
-            _DAT_0003c1e8 = _DAT_0003c1e8 + 1;
-            DAT_0000004f = DAT_0000004f & 0xfb;
+          bVar2 = IO8(0x4f);
+          if ((bVar2 & 4) != 0) {
+            IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
+            bVar2 = IO8(0x4f);
+            IO8(0x4f) = bVar2 & 0xfb;
             update_status_flags_and_counters_000de274(1000);
           }
-        } while (_DAT_0003c1e8 < 10);
+        } while (IO16(0x3c1e8) < 10);
       }
       else {
         busy_wait_on_mode_flag(1000);
@@ -63,7 +72,7 @@ void dispatch_mode_transition_000da2c4(void)
       }
     }
   }
-  if ((!bVar1) && ((DAT_0003c4de & 0x10) != 0)) {
+  if ((!bVar1) && ((IO8(0x3c4de) & 0x10) != 0)) {
     FUN_000dafe6();
   }
   set_flag_bits_and_clear_counters();

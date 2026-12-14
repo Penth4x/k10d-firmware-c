@@ -21,22 +21,29 @@
 char set_flag_and_dispatch(uint8_t param_1)
 
 {
-  DAT_0000000a = DAT_0000000a | 0x40;
-  DAT_0003c320 = param_1;
+  byte bVar1;
+  
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x40;
+  IO8(0x3c320) = param_1;
   dispatch_pending_event_000d5e64();
-  if (DAT_0003c319 == '\0') {
-    _DAT_000000c1 = CONCAT13(param_1,_DAT_000000c2);
-    DAT_0000000a = DAT_0000000a & 0xbf;
+  if (IO8(0x3c319) == '\0') {
+    IO8(0xc1) = param_1;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xbf;
     wait_flag_and_call_helper();
-    DAT_000000d0 = DAT_000000d0 & 0xfe;
-    DAT_0003c31a = IO8(0xc1);
-    if (DAT_0003c319 == '\0') {
+    bVar1 = IO8(0xd0);
+    IO8(0xd0) = bVar1 & 0xfe;
+    IO8(0x3c31a) = IO8(0xc1);
+    if (IO8(0x3c319) == '\0') {
       dispatch_pending_event_000d5ec0();
     }
   }
   else {
-    DAT_000000d0 = DAT_000000d0 & 0xfe;
-    DAT_0000000a = DAT_0000000a & 0xbf;
+    bVar1 = IO8(0xd0);
+    IO8(0xd0) = bVar1 & 0xfe;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xbf;
   }
-  return DAT_0003c319;
+  return IO8(0x3c319);
 }

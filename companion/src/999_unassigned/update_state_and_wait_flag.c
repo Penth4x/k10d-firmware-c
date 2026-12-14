@@ -19,17 +19,26 @@
 void update_state_and_wait_flag(uint8_t param_1)
 
 {
-  _DAT_00000062 = CONCAT12(0x13,_DAT_00000063);
+  byte bVar1;
+  
+  IO8(0x62) = 0x13;
   wait_if_flag_is_two();
-  DAT_0003c215 = IO8(0x61);
-  _DAT_00000061 = CONCAT13(param_1,_DAT_00000062);
+  IO8(0x3c215) = IO8(0x61);
+  IO8(0x61) = param_1;
   set_two_byte_state_pair_000d5828();
+  bVar1 = IO8(0x60);
   do {
-    if ((DAT_00000060 & 0x10) != 0) goto LAB_000e1a7c;
-  } while ((DAT_00000057 & 4) == 0);
-  DAT_0003c122 = 3;
+    if ((bVar1 & 0x10) != 0) {
 LAB_000e1a7c:
-  wait_if_flag_is_two();
-  _DAT_00000062 = CONCAT12(0x10,_DAT_00000063);
-  return;
+      wait_if_flag_is_two();
+      IO8(0x62) = 0x10;
+      return;
+    }
+    bVar1 = IO8(0x57);
+    if ((bVar1 & 4) != 0) {
+      IO8(0x3c122) = 3;
+      goto LAB_000e1a7c;
+    }
+    bVar1 = IO8(0x60);
+  } while( true );
 }

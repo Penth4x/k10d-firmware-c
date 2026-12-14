@@ -25,19 +25,20 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
   uint uVar3;
   uint uVar4;
   ushort uVar5;
-  uint16_t uVar6;
-  uint16_t uStack_1e;
+  undefined2 uVar6;
+  undefined2 uStack_1e;
   
-  DAT_00000004 = DAT_00000004 & 0x8f;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f;
   IO16(0x7a) = 0x8223;
   IO16(0x86) = 0x8223;
-  DAT_00000079 = 0;
-  DAT_00000078 = 0x30;
-  DAT_00000085 = 0;
-  DAT_00000084 = 0;
+  IO8(0x79) = 0;
+  IO8(0x78) = 0x30;
+  IO8(0x85) = 0;
+  IO8(0x84) = 0;
   if (param_1 == 0) {
-    DAT_0003c5a3 = 0;
-    DAT_0003c5a4 = 0;
+    IO8(0x3c5a3) = 0;
+    IO8(0x3c5a4) = 0;
     uStack_1e = 0x14;
     do {
       uStack_1e = uStack_1e + -1;
@@ -47,28 +48,32 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
         wait_if_flag_is_two();
         wait_if_flag_is_two();
         uVar3 = wait_for_bit6_and_return_word();
-        DAT_00000004 = DAT_00000004 & 0x8f | (*(byte *)(uVar4 + 0xfc5d0) & 7) << 4;
-        if ((uint)DAT_0003f500 < (uVar3 & 0xffff) >> 2) {
-          DAT_0003c5a3 = (byte)(1 << (*(byte *)(uVar4 + 0xfc5d8) & 0xf)) | DAT_0003c5a3;
+        bVar1 = IO8(0x4);
+        IO8(0x4) = bVar1 & 0x8f | (*(byte *)(uVar4 + 0xfc5d0) & 7) << 4;
+        if ((uint)IO8(0x3f500) < (uVar3 & 0xffff) >> 2) {
+          IO8(0x3c5a3) = (byte)(1 << (*(byte *)(uVar4 + 0xfc5d8) & 0xf)) | IO8(0x3c5a3);
         }
-        if (DAT_0003c5a3 == 0xff) {
+        if (IO8(0x3c5a3) == 0xff) {
           uStack_1e = 0;
           break;
         }
       } while (uVar4 != 0);
       FUN_000cdeb8();
     } while (uStack_1e != 0);
-    DAT_00000004 = DAT_00000004 & 0x8f;
-    DAT_0003c5a3 = DAT_0003c5a3 ^ 0xff;
-    DAT_0003c5a4 = DAT_0003c5a4 ^ 0xff;
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 & 0x8f;
+    IO8(0x3c5a3) = IO8(0x3c5a3) ^ 0xff;
+    IO8(0x3c5a4) = IO8(0x3c5a4) ^ 0xff;
     FUN_000cdeb8();
-    if ((DAT_0003c5a3 & 1) == 0) {
+    if ((IO8(0x3c5a3) & 1) == 0) {
       busy_wait_on_mode_flag(0x19);
     }
-    else if (DAT_0003f501 != '\0') {
-      DAT_00000006 = DAT_00000006 & 0xbf;
+    else if (IO8(0x3f501) != '\0') {
+      bVar1 = IO8(0x6);
+      IO8(0x6) = bVar1 & 0xbf;
       FUN_000d5642(1);
-      DAT_00000006 = DAT_00000006 | 0x40;
+      bVar1 = IO8(0x6);
+      IO8(0x6) = bVar1 | 0x40;
       uVar5 = 0;
       do {
         FUN_000cdeb8();
@@ -79,8 +84,8 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
     }
   }
   else {
-    DAT_0003c5a3 = 0;
-    DAT_0003c5a4 = 0;
+    IO8(0x3c5a3) = 0;
+    IO8(0x3c5a4) = 0;
   }
   if (param_1 == 0) {
     FUN_000cdeb8();
@@ -89,10 +94,10 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
   do {
     uVar4 = uVar4 - 1 & 0xffff;
     iVar2 = uVar4 * 2;
-    *(uint16_t *)(iVar2 + 0x3c700) = 0x3ff;
-    *(uint16_t *)(iVar2 + 0x3c720) = 0;
-    *(uint16_t *)(iVar2 + 0x3c710) = 0x3ff;
-    *(uint16_t *)(iVar2 + 0x3c730) = 0;
+    *(undefined2 *)(iVar2 + 0x3c700) = 0x3ff;
+    *(undefined2 *)(iVar2 + 0x3c720) = 0;
+    *(undefined2 *)(iVar2 + 0x3c710) = 0x3ff;
+    *(undefined2 *)(iVar2 + 0x3c730) = 0;
   } while (uVar4 != 0);
   uStack_1e = 0x30;
   do {
@@ -102,7 +107,8 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
       wait_if_flag_is_two();
       wait_if_flag_is_two();
       uVar3 = wait_for_bit6_and_return_word();
-      DAT_00000004 = DAT_00000004 & 0x8f | (*(byte *)(uVar4 + 0xfc5d0) & 7) << 4;
+      bVar1 = IO8(0x4);
+      IO8(0x4) = bVar1 & 0x8f | (*(byte *)(uVar4 + 0xfc5d0) & 7) << 4;
       iVar2 = uVar4 * 2;
       if (((uVar3 & 0xffff) < (uint)*(ushort *)(iVar2 + 0x3c700)) &&
          (*(short *)(iVar2 + 0x3c700) = (short)uVar3, uVar4 == 7)) {
@@ -111,20 +117,21 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
       if ((uint)*(ushort *)(iVar2 + 0x3c720) < (uVar3 & 0xffff)) {
         *(short *)(iVar2 + 0x3c720) = (short)uVar3;
       }
-      uVar6 = (uint16_t)(uVar3 >> 0x10);
+      uVar6 = (undefined2)(uVar3 >> 0x10);
       if (uVar3 >> 0x10 < (uint)*(ushort *)(iVar2 + 0x3c710)) {
-        *(uint16_t *)(iVar2 + 0x3c710) = uVar6;
+        *(undefined2 *)(iVar2 + 0x3c710) = uVar6;
       }
       if ((uint)*(ushort *)(iVar2 + 0x3c730) < uVar3 >> 0x10) {
-        *(uint16_t *)(iVar2 + 0x3c730) = uVar6;
+        *(undefined2 *)(iVar2 + 0x3c730) = uVar6;
       }
     } while (uVar4 != 0);
     if ((uStack_1e & 3) == 0) {
       if (param_1 == 1) {
-        _DAT_000000d8 = CONCAT31(_DAT_000000d8,0x13);
-        _DAT_0003c264 = _DAT_000000d8 << 2;
+        IO8(0xdb) = 0x13;
+        uVar5 = IO16(0xd8);
+        IO32(0x3c264) = (uint)uVar5 << 2;
         set_two_byte_state_pair_000ecd94();
-        initialize_state_block(_DAT_0003c264);
+        initialize_state_block(IO32(0x3c264));
       }
       else {
         FUN_000cdeb8();
@@ -142,14 +149,17 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
     *(short *)(((uint)bVar1 * 2 + 1) * 2 + 0x3c500) =
          (short)((uint)*(ushort *)(iVar2 + 0x3c730) + (uint)*(ushort *)(iVar2 + 0x3c710) >> 1);
   } while (uVar4 != 0);
-  DAT_00000004 = DAT_00000004 & 0x8f;
-  IO16(0x78) = 0x0;
-  IO16(0x84) = 0x0;
-  DAT_0003c02b = DAT_0003c02b & 0xf7;
-  if (DAT_0003f501 != '\0') {
-    DAT_00000006 = DAT_00000006 & 0xbf;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f;
+  IO8(0x78) = 0;
+  IO8(0x84) = 0;
+  IO8(0x3c02b) = IO8(0x3c02b) & 0xf7;
+  if (IO8(0x3f501) != '\0') {
+    bVar1 = IO8(0x6);
+    IO8(0x6) = bVar1 & 0xbf;
     FUN_000d5642(1);
-    DAT_00000006 = DAT_00000006 | 0x40;
+    bVar1 = IO8(0x6);
+    IO8(0x6) = bVar1 | 0x40;
   }
   return;
 }

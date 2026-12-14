@@ -12,62 +12,81 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t poll_status_bit_and_loop(void)
 
 {
-  uint32_t uVar1;
-  char cVar2;
+  byte bVar1;
+  undefined4 uVar2;
+  char cVar3;
   
-  cVar2 = '\x01';
-  if ((uRam00000000 & 0x1000000) == 0) {
-    uRam00000000 = CONCAT13((char)uRam00000000,_DAT_00000001) | 0x66000000;
-    DAT_00000400 = 0x7f;
+  cVar3 = '\x01';
+  bVar1 = IO8(0x0);
+  if ((bVar1 & 1) == 0) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 0x66;
+    IO8(0x400) = 0x7f;
     call_subroutine_with_arg_9();
-    DAT_00000400 = DAT_00000400 & 0xfe;
-    DAT_0000000a = DAT_0000000a | 1;
-    DAT_0000040a = DAT_0000040a | 1;
+    bVar1 = IO8(0x400);
+    IO8(0x400) = bVar1 & 0xfe;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 | 1;
+    bVar1 = IO8(0x40a);
+    IO8(0x40a) = bVar1 | 1;
     clear_state_flags_and_set_bit();
     process_state_flags_and_dispatch_000cb0c6();
     fill_four_bytes_with_pattern(0);
     dispatch_mode_transition_000dfc72(1,0);
     copy_and_mask_four_bytes();
-    while ((uRam00000000 & 0x1000000) == 0) {
-      DAT_00000400 = DAT_00000400 | 1;
-      DAT_0000040a = DAT_0000040a & 0xfe;
+    bVar1 = IO8(0x0);
+    while ((bVar1 & 1) == 0) {
+      bVar1 = IO8(0x400);
+      IO8(0x400) = bVar1 | 1;
+      bVar1 = IO8(0x40a);
+      IO8(0x40a) = bVar1 & 0xfe;
       set_flag_and_write_two_bytes();
-      DAT_00000006 = DAT_00000006 & 0xcf;
+      bVar1 = IO8(0x6);
+      IO8(0x6) = bVar1 & 0xcf;
       while( true ) {
         set_flag_and_write_two_bytes();
-        while ((uRam00000000 & 0x20000) == 0) {
-          DAT_0003f3e1 = DAT_0003f3e1 | 0x80;
+        bVar1 = IO8(0x1);
+        while ((bVar1 & 2) == 0) {
+          IO8(0x3f3e1) = IO8(0x3f3e1) | 0x80;
           run_state_machine_sequence();
-          DAT_0003f3e1 = DAT_0003f3e1 & 0x7f;
+          IO8(0x3f3e1) = IO8(0x3f3e1) & 0x7f;
           FUN_000d5642(0x1e);
+          bVar1 = IO8(0x1);
         }
         FUN_000d5642(1);
         set_three_flag_bits_and_notify();
-        cVar2 = cVar2 + '\x01';
-        if (cVar2 == '\v') {
-          cVar2 = '\0';
+        cVar3 = cVar3 + '\x01';
+        if (cVar3 == '\v') {
+          cVar3 = '\0';
         }
-        DAT_0003c21f = cVar2 + '\x04';
+        IO8(0x3c21f) = cVar3 + '\x04';
         FUN_000e8e52();
-        DAT_00000400 = DAT_00000400 & 0xfe;
-        DAT_0000040a = DAT_0000040a | 1;
+        bVar1 = IO8(0x400);
+        IO8(0x400) = bVar1 & 0xfe;
+        bVar1 = IO8(0x40a);
+        IO8(0x40a) = bVar1 | 1;
         busy_wait_on_mode_flag(100);
-        if ((uRam00000000 & 0x1000000) != 0) break;
-        DAT_00000400 = DAT_00000400 | 1;
-        DAT_0000040a = DAT_0000040a & 0xfe;
+        bVar1 = IO8(0x0);
+        if ((bVar1 & 1) != 0) break;
+        bVar1 = IO8(0x400);
+        IO8(0x400) = bVar1 | 1;
+        bVar1 = IO8(0x40a);
+        IO8(0x40a) = bVar1 & 0xfe;
         FUN_000e92b6();
       }
+      bVar1 = IO8(0x0);
     }
     copy_four_bytes_between_dat();
     clear_and_set_status_flags_000e9c42();
-    uVar1 = 1;
+    uVar2 = 1;
   }
   else {
-    uVar1 = 0;
+    uVar2 = 0;
   }
-  return uVar1;
+  return uVar2;
 }

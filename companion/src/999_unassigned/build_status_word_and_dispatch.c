@@ -21,12 +21,11 @@
 void build_status_word_and_dispatch(void)
 
 {
-  uint32_t frm_ffec[16];   /* stock frame slot near fp-0x14 (Ghidra: stack0xffffffec), reached only through the pointer below */
+  uint32_t frm_ffec[16];   /* stock frame slot (Ghidra: stack0xffffffec), reached only through the pointer below */
   uint uVar1;
-  uint32_t uVar2;
-  uint32_t uVar3;
-  uintptr_t sp;
-  uint8_t *puVar4;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined1 *puVar4;
   uint in_ps;
   byte bVar5;
   byte bVar6;
@@ -40,11 +39,11 @@ void build_status_word_and_dispatch(void)
   puVar4 = ((uint8_t *)frm_ffec + 32);
   uVar3 = 0;
   uVar2 = clamp_and_scale_value_000c4a26(1);
-  uVar1 = (uint)DAT_0003c493;
+  uVar1 = (uint)IO8(0x3c493);
   bVar5 = uVar1 < 8;
   bVar6 = SBORROW4(uVar1,8);
   if (uVar1 != 8) {
-    uVar1 = (uint)DAT_0003c493;
+    uVar1 = (uint)IO8(0x3c493);
     bVar5 = uVar1 < 10;
     bVar6 = SBORROW4(uVar1,10);
     if (uVar1 != 10) goto LAB_000db14a;
@@ -53,14 +52,14 @@ void build_status_word_and_dispatch(void)
 LAB_000db14a:
   bVar8 = 0;
   bVar7 = 0;
-  if ((DAT_0003c396 & 0x10) == 0) {
+  if ((IO8(0x3c396) & 0x10) == 0) {
     bVar8 = 0;
-    bVar7 = (DAT_0003f3e1 & 0x40) == 0;
+    bVar7 = (IO8(0x3f3e1) & 0x40) == 0;
     if ((bool)bVar7) {
-      _DAT_000000d8 = CONCAT31(_DAT_000000d8,0x11);
-      _DAT_0003c262 = IO16(0xd8);
+      IO8(0xdb) = 0x11;
+      IO16(0x3c262) = IO16(0xd8);
       set_two_byte_state_flags();
-      update_status_flags_and_counters_000de274(_DAT_0003c262);
+      update_status_flags_and_counters_000de274(IO16(0x3c262));
     }
   }
   *(uint *)(puVar4 + -4) =
@@ -69,7 +68,7 @@ LAB_000db14a:
   FUN_000db218();
   busy_wait_on_mode_flag(uVar2);
   set_ram_flag_bits();
-  if ((DAT_0003c493 == 8) || (DAT_0003c493 == 10)) {
+  if ((IO8(0x3c493) == 8) || (IO8(0x3c493) == 10)) {
     busy_wait_on_mode_flag(uVar3);
     set_ram_flag_bits();
   }

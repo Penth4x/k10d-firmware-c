@@ -19,41 +19,48 @@ void update_low_address_byte_state(void)
 
 {
   byte bVar1;
-  byte bVar2;
+  undefined1 uVar2;
   byte bVar3;
+  byte bVar4;
+  undefined1 uVar5;
   
-  bVar2 = DAT_00000503;
-  bVar1 = DAT_00000403;
-  if ((DAT_0003c395 & 8) == 0) {
-    DAT_00000401 = 0;
-    DAT_00000501 = 0xaf;
-    DAT_00000403 = 3;
-    DAT_00000503 = 0xfc;
+  if ((IO8(0x3c395) & 8) == 0) {
+    bVar3 = IO8(0x403);
+    bVar1 = IO8(0x503);
+    IO8(0x401) = 0;
+    IO8(0x501) = 0xaf;
+    IO8(0x403) = 3;
+    IO8(0x503) = 0xfc;
     call_d5678_with_0x14();
     call_d5678_with_0x14();
     call_d5678_with_0x14();
-    DAT_0003c080 = IO8(0x7);
-    _DAT_0003c032 = _DAT_0003c030;
-    _DAT_0003c030 = CONCAT11(IO8(0x1),(byte)_DAT_00000005) & 0xfffc;
-    if (((DAT_0003c126 & 0x20) == 0) || ((DAT_0003c143 & 0x40) == 0)) {
-      bVar3 = 0x6c;
+    IO8(0x3c080) = IO8(0x7);
+    IO16(0x3c032) = IO16(0x3c030);
+    uVar5 = IO8(0x1);
+    uVar2 = IO8(0x3);
+    IO16(0x3c030) = CONCAT11(uVar5,uVar2) & 0xfffc;
+    if (((IO8(0x3c126) & 0x20) == 0) || ((IO8(0x3c143) & 0x40) == 0)) {
+      bVar4 = 0x6c;
     }
     else {
-      bVar3 = 0xfc;
+      bVar4 = 0xfc;
     }
-    DAT_00000503 = bVar2 & bVar3;
-    DAT_00000001 = IO8(0x1) & 0x40;
-    DAT_00000003 = (byte)_DAT_00000005 & 3;
-    DAT_00000403 = bVar1 | 3;
-    if ((DAT_0003c022 & 1) == 0) {
-      DAT_00000401 = 0x8f;
-      DAT_00000501 = 0;
+    IO8(0x503) = bVar1 & bVar4;
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0x40;
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 & 3;
+    if ((IO8(0x3c022) & 1) == 0) {
+      uVar5 = 0x8f;
+      IO8(0x501) = 0;
     }
     else {
-      DAT_00000401 = 0x80;
-      DAT_00000501 = 0xf;
+      uVar5 = 0x80;
+      IO8(0x501) = 0xf;
     }
-    DAT_0003c066 = DAT_0003c066 | 0xc;
+    IO8(0x401) = uVar5;
+    IO8(0x403) = bVar3 | 3;
+    IO8(0x3c066) = IO8(0x3c066) | 0xc;
   }
   return;
 }
