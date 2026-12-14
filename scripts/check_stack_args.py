@@ -108,8 +108,8 @@ def disasm(image, jobs, persist=False):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--cand', default=os.path.join(ROOT, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
-    ap.add_argument('--map', default=os.path.join(ROOT, 'cpu', 'out', 'firmware.map'))
+    ap.add_argument('--cand', default=os.path.join(ROOT, TREE, 'out', 'candidate_FWDC162B.BIN'))
+    ap.add_argument('--map', default=os.path.join(ROOT, TREE, 'out', 'firmware.map'))
     ap.add_argument('-v', action='store_true')
     a = ap.parse_args()
     # stock address of every C function (its @k10d header)

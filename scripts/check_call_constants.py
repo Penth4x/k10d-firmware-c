@@ -81,7 +81,7 @@ def c_addr(n):
         for l in open(os.path.join(HERE, 'data', FUNCS_TSV)):
             if l.startswith('#'): continue
             f = l.split(); _C2A.setdefault(f[3], int(f[1], 16))
-        for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
+        for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, TREE, 'gen', '*.asm')):
             m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]+)', open(f, errors='replace').read(2000))
             if m: _C2A[m.group(1)] = int(m.group(2), 16)
     if n in ('START', 'INDIRECT'): return n

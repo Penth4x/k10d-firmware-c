@@ -38,8 +38,8 @@ def arg(flag, default):
     return default
 
 
-MAP = arg('--map', os.path.join(ROOT, 'cpu', 'out', 'firmware.map'))
-CAND = arg('--cand', os.path.join(ROOT, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
+MAP = arg('--map', os.path.join(ROOT, TREE, 'out', 'firmware.map'))
+CAND = arg('--cand', os.path.join(ROOT, TREE, 'out', 'candidate_FWDC162B.BIN'))
 REPORT = arg('--report', None)
 ZERO = '--zero' in sys.argv
 if ZERO: sys.argv.remove('--zero')
