@@ -4,26 +4,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
+/* stock 0xe16d8: as 0xe1dda, with the port 3 bit swap; ends by restoring the PS saved at 0x3c014 */
 void FUN_000e16d8(void)
-
 {
-  uint32_t frm_fff8[16];   /* stock frame slot near fp-0x8 (Ghidra: stack0xfffffff8), reached only through the pointer below */
-  uintptr_t sp;
-  uint8_t *puVar1;
-  
-  puVar1 = ((uint8_t *)frm_fff8 + 32);
   set_state_flags_and_call_handler();
   set_ram_flags_and_counters();
-  if ((DAT_0003c127 & 0x80) != 0) {
-    DAT_00000403 = DAT_00000403 & 0xef;
-    DAT_00000503 = DAT_00000503 | 0x10;
+  if (BITS8(0x3c127).b7) {
+    BITS8(0x403).b4 = 0;
+    BITS8(0x503).b4 = 1;
   }
-  if ((DAT_0003c122 != '\0') && (DAT_0003c122 != '7')) {
+  if (IO8(0x3c122) != 0 && IO8(0x3c122) != 0x37) {
     FUN_000e1798();
   }
-  *(uint32_t *)(puVar1 + -4) = _DAT_0003c014;
-  return;
+  __asm("\tLDI:32\t#0x0003C014, R1");
+  __asm("\tLD\t@R1, R0");
+  __asm("\tST\tR0, @-R15");
+  __asm("\tLD\t@R15+, PS");
 }

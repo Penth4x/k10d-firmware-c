@@ -12,19 +12,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-void compute_index_from_mode(int param_1)
-
+/* the timer at 0x50/0x56: reload v-1, stop, start with ctl (stock's shared tail at 0xd5886) */
+static void start_timer_000d5886(unsigned int v, unsigned short ctl)
 {
-  char cVar1;
-  
-  if ((DAT_00000484 & 3) == 2) {
-    cVar1 = (char)(param_1 << 1);
+  IO16(0x50) = (unsigned short)(v - 1);
+  IO16(0x56) = 0;
+  IO16(0x56) = ctl;
+}
+
+/* stock 0xd5860: start the timer for n units: n*2 counts (ctl 0x413) in clock mode 2, else (n+1)/2 (ctl 0x13) */
+void compute_index_from_mode(int param_1)
+{
+  if ((IO8(0x484) & 3) == 2) {
+    start_timer_000d5886((unsigned int)param_1 << 1, 0x413);
   }
   else {
-    cVar1 = (char)(param_1 + 1U >> 1);
+    start_timer_000d5886((unsigned int)(param_1 + 1) >> 1, 0x13);
   }
-  DAT_00000050 = cVar1 + -1;
-  DAT_00000056 = 0x13;
-  return;
 }

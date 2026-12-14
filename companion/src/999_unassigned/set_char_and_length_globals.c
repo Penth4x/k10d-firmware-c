@@ -11,19 +11,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-void set_char_and_length_globals(void)
-
+/* the timer at 0x50/0x56: reload v-1, stop, start with ctl (stock's shared tail at 0xd5886) */
+static void start_timer_000d5886(unsigned int v, unsigned short ctl)
 {
-  char cVar1;
-  
-  if ((DAT_00000484 & 3) == 2) {
-    cVar1 = '(';
-  }
-  else {
-    cVar1 = '\n';
-  }
-  DAT_00000050 = cVar1 + -1;
-  DAT_00000056 = 0x13;
-  return;
+  IO16(0x50) = (unsigned short)(v - 1);
+  IO16(0x56) = 0;
+  IO16(0x56) = ctl;
+}
+
+/* stock 0xd585e: compute_index_from_mode(20), falling into it */
+void set_char_and_length_globals(void)
+{
+  compute_index_from_mode(0x14);
 }

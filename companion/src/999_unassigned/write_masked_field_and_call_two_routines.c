@@ -12,46 +12,51 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
+/* stock 0xe31d6: with interrupts masked and port 0x420 cleared, update one field of the select table (a nibble at
+   0x3c001+n, or 5 bits of the halfword at 0x3bff4+2n; n >= 0x10 selects the high field), then send the
+   two-phase select code out through port 0x0's low 5 bits, strobing in between. Written from stock: Ghidra
+   wrote all four bytes at address 0 (ports 0x0-0x3) and dropped the interrupt mask. */
 void write_masked_field_and_call_two_routines(uint param_1,uint param_2)
-
 {
-  uint8_t uVar1;
-  byte bVar2;
-  
-  uVar1 = DAT_00000420;
-  DAT_00000420 = 0;
-  if ((int)param_1 < 0x10) {
-    if ((int)param_1 < 0xd) {
-      param_2 = param_2 & 0xf;
-      (&DAT_0003c001)[param_1] = (&DAT_0003c001)[param_1] & 0xf0 | (byte)param_2;
-      bVar2 = 0;
+  unsigned char saved;
+  unsigned char hi;
+  unsigned char second;
+
+  __asm("\tST\tPS, @-R15");
+  __DI();
+  saved = IO8(0x420);
+  IO8(0x420) = 0;
+  if ((int)param_1 >= 0x10) {
+    param_1 = (unsigned short)(param_1 & 0xf);
+    if ((int)(param_1 & 0xf) < 13) {
+      second = (unsigned char)(param_2 & 0xf0);
+      IO8(0x3c001 + param_1) = (unsigned char)((IO8(0x3c001 + param_1) & 0x0f) | second);
+      second = (unsigned char)((second >> 4) | 0x10);
     }
     else {
-      param_2 = param_2 & 0x1f;
-      *(ushort *)(param_1 * 2 + 0x3bff4) =
-           *(ushort *)(param_1 * 2 + 0x3bff4) & 0x3e0 | (ushort)param_2;
-      bVar2 = 0;
+      unsigned short v = (unsigned short)(param_2 & 0x3e0);
+      IO16(0x3bff4 + param_1 * 2) = (unsigned short)((IO16(0x3bff4 + param_1 * 2) & 0x1f) | v);
+      second = (unsigned char)(v >> 5);
     }
+    hi = 0x10;
   }
   else {
-    param_1 = param_1 & 0xf;
-    if (param_1 < 0xd) {
-      (&DAT_0003c001)[param_1] = (&DAT_0003c001)[param_1] & 0xf | (byte)(param_2 & 0xf0);
-      param_2 = (int)(param_2 & 0xf0) >> 4 | 0x10;
-      bVar2 = 0x10;
+    if ((int)param_1 < 13) {
+      second = (unsigned char)(param_2 & 0xf);
+      IO8(0x3c001 + param_1) = (unsigned char)((IO8(0x3c001 + param_1) & 0xf0) | second);
     }
     else {
-      *(ushort *)(param_1 * 2 + 0x3bff4) =
-           *(ushort *)(param_1 * 2 + 0x3bff4) & 0x1f | (ushort)(param_2 & 0x3e0);
-      param_2 = (int)(param_2 & 0x3e0) >> 5;
-      bVar2 = 0x10;
+      second = (unsigned char)(param_2 & 0x1f);
+      IO16(0x3bff4 + param_1 * 2) = (unsigned short)((IO16(0x3bff4 + param_1 * 2) & 0x3e0) | second);
     }
+    hi = 0;
   }
-  uRam00000000 = CONCAT13(bVar2 | (byte)uRam00000000 & 0xe0 | (byte)param_1,_DAT_00000001);
+  IO8(0x0) = (unsigned char)((IO8(0x0) & 0xe0) | hi | (unsigned char)param_1);
   toggle_ram_flag_bit5();
-  uRam00000000 = CONCAT13((byte)uRam00000000 & 0xe0 | (byte)param_2,_DAT_00000001);
+  IO8(0x0) = (unsigned char)((IO8(0x0) & 0xe0) | second);
   FUN_000e33b0();
-  DAT_00000420 = uVar1;
-  return;
+  IO8(0x420) = saved;
+  __asm("\tLD\t@R15+, PS");
 }

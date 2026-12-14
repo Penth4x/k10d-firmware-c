@@ -13,38 +13,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
+/* stock 0xea250: save PS to 0x3c014 (the restore is elsewhere), mask interrupts, park port 0x420, then set the
+   port pins with SEPARATE bit instructions -- port 0 is driven edge by edge (0x77 -> 0x73 -> 0x71 -> ...); Ghidra
+   merged them into one mask store and dropped the PS save and the interrupt mask. */
 void clear_interrupt_flags_and_update_counters(void)
-
 {
-  uint32_t frm_fff4[16];   /* stock frame slot near fp-0xc (Ghidra: stack0xfffffff4), reached only through the pointer below */
-  uintptr_t sp;
-  uint8_t *puVar1;
-  uint in_ps;
-  byte in_CF;
-  byte in_VF;
-  byte in_ZF;
-  byte in_NF;
-  byte bVar2;
-  byte bVar3;
-  
-  bVar3 = 0;
-  bVar2 = 0;
-  puVar1 = ((uint8_t *)frm_fff4 + 32);
   FUN_000d5820();
-  DAT_0003c023 = DAT_0003c023 & 0xbf;
-  *(uint *)(puVar1 + -4) =
-       in_ps & 0xffffffc0 | (uint)(bVar3 & 1) * 0x20 | (uint)(bVar2 & 1) * 0x10 |
-       (uint)(in_NF & 1) * 8 | (uint)(in_ZF & 1) * 4 | (uint)(in_VF & 1) * 2 | (uint)(in_CF & 1);
-  _DAT_0003c014 = *(uint32_t *)(puVar1 + -4);
-  DAT_0003c274 = DAT_00000420;
-  DAT_00000420 = 0;
-  bRam00000000 = bRam00000000 & 0xf9 | 1;
-  DAT_0000000a = DAT_0000000a | 1;
-  DAT_0000040a = DAT_0000040a | 1;
-  DAT_00000400 = DAT_00000400 & 0xfe;
-  DAT_00000002 = DAT_00000002 | 4;
-  return;
+  BITS8(0x3c023).b6 = 0;
+  __asm("\tST\tPS, @-R15");
+  __asm("\tLD\t@R15+, R0");
+  __asm("\tLDI:32\t#0x0003C014, R1");
+  __asm("\tST\tR0, @R1");
+  __DI();
+  IO8(0x3c274) = IO8(0x420);
+  IO8(0x420) = 0;
+  BITS8(0x0).b2 = 0;
+  BITS8(0x0).b1 = 0;
+  BITS8(0x0).b0 = 1;
+  BITS8(0xa).b0 = 1;
+  BITS8(0x40a).b0 = 1;
+  BITS8(0x400).b0 = 0;
+  BITS8(0x2).b2 = 1;
 }

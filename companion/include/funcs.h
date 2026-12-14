@@ -593,7 +593,7 @@ void write_two_byte_status_pair(uint param_1);
 void call_subroutine_with_0x1e(void);
 void FUN_000d5820(void);
 void set_two_byte_state_pair_000d5828(void);
-void store_scaled_value_and_flag(char param_1);
+void store_scaled_value_and_flag(uint param_1);
 void set_char_and_length_globals(void);
 void compute_index_from_mode(int param_1);
 void clear_two_flag_bits_and_call(void);

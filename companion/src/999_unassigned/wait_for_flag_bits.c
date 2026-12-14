@@ -15,7 +15,7 @@
 uint8_t wait_for_flag_bits(uint32_t param_x0)
 
 {
-  store_scaled_value_and_flag(__frv_reg_unset(4));
+  store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
   while (((DAT_00000003 & 0x10) == 0 || ((DAT_00000003 & 0x80) == 0))) {
     if ((DAT_00000057 & 4) != 0) {
       DAT_0003c122 = 1;

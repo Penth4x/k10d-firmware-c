@@ -12,89 +12,105 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
+/* stock 0xe554c: port initialisation -- data (0x0-0xf), direction (0x40x) and pull-up (0x42x) registers. On a
+   warm start (0x3c066 bit 0) several ports keep their current pins. Written from stock: Ghidra read the port
+   data registers at the wrong addresses (dmovb @0x2 -> "DAT_00000005") and merged the read-modify-writes. */
 void initialize_ram_control_words(void)
-
 {
-  uRam00000000 = 0x60;
-  DAT_00000400 = 0xff;
-  DAT_00000420 = 0;
-  DAT_00000001 = 0;
-  DAT_00000401 = 0x8f;
-  if ((DAT_0003c066 & 1) == 0) {
-    DAT_00000002 = 0;
+  int warm = BITS8(0x3c066).b0;
+
+  IO8(0x0) = 0x60;
+  IO8(0x400) = 0xff;
+  IO8(0x420) = 0;
+  IO8(0x1) = 0;
+  IO8(0x401) = 0x8f;
+  if (warm) {
+    IO8(0x2) = IO8(0x2) & 0x80;
   }
   else {
-    DAT_00000002 = DAT_00000005 & 0x80;
+    IO8(0x2) = 0;
   }
-  DAT_00000402 = 0x7f;
-  DAT_00000422 = 0;
-  if ((DAT_0003c066 & 1) == 0) {
-    DAT_00000003 = 0;
-    DAT_00000423 = 0;
-  }
-  else {
-    DAT_00000003 = DAT_00000006 & 3;
-    DAT_00000423 = DAT_00000423 & 3;
-  }
-  DAT_00000503 = 0x6c;
-  DAT_00000403 = 0x93;
-  DAT_000000ac = 0;
-  DAT_00000004 = 0;
-  DAT_00000404 = 0xff;
-  DAT_00000424 = 0x8f;
-  if ((DAT_0003c066 & 1) == 0) {
-    DAT_00000005 = 0x18;
+  IO8(0x402) = 0x7f;
+  IO8(0x422) = 0;
+  if (warm) {
+    IO8(0x3) = IO8(0x3) & 3;
+    IO8(0x403) = 0x93;
+    IO8(0x503) = 0x6c;
+    IO8(0x423) = IO8(0x423) & 3;
   }
   else {
-    DAT_00000005 = DAT_00000008 & 0x1f;
+    IO8(0x3) = 0;
+    IO8(0x403) = 0x93;
+    IO8(0x503) = 0x6c;
+    IO8(0x423) = 0;
   }
-  DAT_00000405 = 0x98;
-  DAT_00000425 = 0;
-  if ((DAT_0003c00f & 0x40) == 0) {
-    DAT_00000006 = 0;
-  }
-  DAT_00000406 = 0xf0;
-  DAT_00000426 = 0;
-  DAT_00000007 = 0;
-  DAT_00000407 = 0;
-  DAT_00000427 = 0;
-  if ((DAT_0003c05d & 0x40) == 0) {
-    DAT_00000008 = 1;
-  }
-  DAT_00000408 = 0xfb;
-  DAT_00000428 = 0;
-  DAT_00000009 = 0xb1;
-  DAT_00000409 = 0xff;
-  DAT_00000429 = 0;
-  if ((DAT_00000008 & 1) == 0) {
-    DAT_0000000a = DAT_0000000d | 0x10;
+  IO8(0xac) = 0;
+  IO8(0x4) = 0;
+  IO8(0x404) = 0xff;
+  IO8(0x424) = 0x8f;
+  if (warm) {
+    IO8(0x5) = IO8(0x5) | 0x18;
+    IO8(0x5) = IO8(0x5) & 0x1f;
   }
   else {
-    DAT_0000000a = DAT_0000000d & 0xef;
+    IO8(0x5) = 0x18;
   }
-  DAT_0000040a = 0xfe;
-  DAT_0000042a = 0;
-  DAT_0000000b = bRam0000000e & 8;
-  if ((DAT_0003c022 & 1) == 0) {
-    DAT_0000000b = 0;
+  IO8(0x405) = 0x98;
+  IO8(0x425) = 0;
+  if (!BITS8(0x3c00f).b6) {
+    IO8(0x6) = 0;
   }
-  DAT_0000040b = 0xf;
-  DAT_0000042b = 0;
-  DAT_0000000c = 0;
-  DAT_0000040c = 0;
-  DAT_0000042c = 0;
-  if ((DAT_0003c00f & 0x40) == 0) {
-    DAT_0000000d = 0;
+  IO8(0x406) = 0xf0;
+  IO8(0x426) = 0;
+  IO8(0x7) = 0;
+  IO8(0x407) = 0;
+  IO8(0x427) = 0;
+  if (!BITS8(0x3c05d).b6) {
+    IO8(0x8) = 1;
   }
-  if ((DAT_0003c021 & 0x80) == 0) {
-    DAT_0000040d = 2;
+  IO8(0x408) = 0xfb;
+  IO8(0x428) = 0;
+  IO8(0x9) = 0xb1;
+  IO8(0x409) = 0xff;
+  IO8(0x429) = 0;
+  if (warm) {
+    IO8(0xa) = IO8(0xa) & 0xde;
+  }
+  else if (BITS8(0x3c067).b0) {
+    IO8(0xa) = IO8(0xa) & 0x1c;
   }
   else {
-    DAT_0000040d = 3;
+    IO8(0xa) = IO8(0xa) & 0x18;
   }
-  DAT_0000000f = 0x18;
-  DAT_0000040f = 0x18;
-  DAT_0000042f = 0;
-  return;
+  if (!(IO8(0x8) & 1)) {
+    IO8(0xa) = IO8(0xa) | 0x10;
+  }
+  else {
+    IO8(0xa) = IO8(0xa) & 0xef;
+  }
+  IO8(0x40a) = 0xfe;
+  IO8(0x42a) = 0;
+  IO8(0xb) = IO8(0xb) & 8;
+  if (!BITS8(0x3c022).b0) {
+    IO8(0xb) = 0;
+  }
+  IO8(0x40b) = 0xf;
+  IO8(0x42b) = 0;
+  IO8(0xc) = 0;
+  IO8(0x40c) = 0;
+  IO8(0x42c) = 0;
+  if (!BITS8(0x3c00f).b6) {
+    IO8(0xd) = 0;
+  }
+  if (BITS8(0x3c021).b7) {
+    IO8(0x40d) = 3;
+  }
+  else {
+    IO8(0x40d) = 2;
+  }
+  IO8(0xf) = 0x18;
+  IO8(0x40f) = 0x18;
+  IO8(0x42f) = 0;
 }

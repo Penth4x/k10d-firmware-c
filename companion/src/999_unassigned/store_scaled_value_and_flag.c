@@ -11,17 +11,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-void store_scaled_value_and_flag(char param_1)
-
+/* the timer at 0x50/0x56: reload v-1, stop, start with ctl (stock's shared tail at 0xd5886) */
+static void start_timer_000d5886(unsigned int v, unsigned short ctl)
 {
-  if ((DAT_00000484 & 3) == 2) {
-    param_1 = param_1 * -0xc;
+  IO16(0x50) = (unsigned short)(v - 1);
+  IO16(0x56) = 0;
+  IO16(0x56) = ctl;
+}
+
+/* stock 0xd582a: start the timer for n ms-ish ticks: n*500 counts (ctl 0x813) in clock mode 2, else n*125
+   (ctl 0x413). Full-width multiply in stock (mulu); Ghidra made it 8-bit and dropped the 0x813 mode. */
+void store_scaled_value_and_flag(uint param_1)
+{
+  if ((IO8(0x484) & 3) == 2) {
+    start_timer_000d5886(param_1 * 500, 0x813);
   }
   else {
-    param_1 = param_1 * '}';
+    start_timer_000d5886(param_1 * 125, 0x413);
   }
-  DAT_00000050 = param_1 + -1;
-  DAT_00000056 = 0x13;
-  return;
 }
