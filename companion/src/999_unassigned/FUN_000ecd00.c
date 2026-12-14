@@ -19,7 +19,7 @@ void FUN_000ecd00(void)
        (short)(((uint)(byte)((uint8_t *)&DAT_000fc6e8)[bVar2 & 7] << (((uint8_t *)&DAT_000fc6ed)[uVar1 & 0xff] & 0xf)) <<
               1);
   if ((DAT_0003c4de & 1) == 0) {
-    _DAT_0003c1e0 = *(uint16_t *)(&DAT_000fc704 + ((uVar1 & 0xff) - 3) * 2);
+    _DAT_0003c1e0 = *(uint16_t *)(((uint8_t *)&DAT_000fc704) + ((uVar1 & 0xff) - 3) * 2);
   }
   else {
     _DAT_0003c1e0 = 0;

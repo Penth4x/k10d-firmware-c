@@ -25,7 +25,7 @@ void run_camera_state_loop_000e4eaa(void)
   int iVar3;
   
   IO8(0x3c020) = IO8(0x3c020) | 0x40;
-  handle_15bit_event_code(*(undefined2 *)(&DAT_000fc5e0 + (uint)IO8(0x3c467) * 2));
+  handle_15bit_event_code(*(undefined2 *)(((uint8_t *)&DAT_000fc5e0) + (uint)IO8(0x3c467) * 2));
   bVar1 = IO8(0x403);
   if ((bVar1 & 0x6c) != 0) {
     clear_and_reset_flag_bytes();

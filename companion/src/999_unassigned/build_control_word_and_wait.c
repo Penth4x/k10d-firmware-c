@@ -37,13 +37,13 @@ void build_control_word_and_wait(void)
   uVar5 = 0;
   iVar3 = (int)(uint)IO8(0x3c190) >> 6;
   if ((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x16')) {
-    uVar4 = (uint)*(ushort *)(&DAT_000fc1bc + iVar3 * 2);
+    uVar4 = (uint)*(ushort *)(((uint8_t *)&DAT_000fc1bc) + iVar3 * 2);
   }
   else if (((IO8(0x3c492) == '\v') || (IO8(0x3c492) == '\f')) || (IO8(0x3c492) == '\x0f')) {
-    uVar4 = (uint)*(ushort *)(&DAT_000fc1ac + iVar3 * 2);
+    uVar4 = (uint)*(ushort *)(((uint8_t *)&DAT_000fc1ac) + iVar3 * 2);
   }
   else {
-    uVar4 = (uint)*(ushort *)(&DAT_000fc1b4 + iVar3 * 2);
+    uVar4 = (uint)*(ushort *)(((uint8_t *)&DAT_000fc1b4) + iVar3 * 2);
   }
   uVar4 = uVar4 / 2;
   FUN_000dab0e();

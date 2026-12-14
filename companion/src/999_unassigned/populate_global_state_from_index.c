@@ -67,8 +67,8 @@ void populate_global_state_from_index(int param_1)
   DAT_0003cd43 = *(uint8_t *)(iVar3 + 0x3f434);
   DAT_0003cd42 = *(uint8_t *)(iVar3 + 0x3f428);
   iVar5 = (uint)(byte)((uint8_t *)&DAT_000fb35c)[iVar3] * 2;
-  _DAT_0003cc2a = *(uint16_t *)(&DAT_0003cc70 + iVar5);
-  _DAT_0003cc2e = *(uint16_t *)(&DAT_0003cc78 + iVar5);
+  _DAT_0003cc2a = *(uint16_t *)(((uint8_t *)&DAT_0003cc70) + iVar5);
+  _DAT_0003cc2e = *(uint16_t *)(((uint8_t *)&DAT_0003cc78) + iVar5);
   _DAT_0003cd7a = FUN_000d42d6(*(uint8_t *)((byte)((uint8_t *)&DAT_000fb35c)[iVar3] + 0x3f1b6));
   bVar2 = DAT_0003cd47 >> 1;
   DAT_0003cd4d = bVar2 - 2;

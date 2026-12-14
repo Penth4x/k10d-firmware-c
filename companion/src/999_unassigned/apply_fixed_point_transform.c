@@ -33,7 +33,7 @@ void apply_fixed_point_transform(int param_1,int param_2,int param_3,int param_4
   }
   if (_DAT_0003f5c4 < 0x3c) {
     _DAT_0003f5c4 = _DAT_0003f5c4 + _DAT_0003c884;
-    iVar1 = (int)*(short *)(&DAT_000fc40a + (uint)_DAT_0003f5c4 * 2);
+    iVar1 = (int)*(short *)(((uint8_t *)&DAT_000fc40a) + (uint)_DAT_0003f5c4 * 2);
     param_2 = (int)(short)(_DAT_0003f5b8 +
                           (short)(_DAT_0003f5be * iVar1 +
                                   ((uint)(_DAT_0003f5be * iVar1 >> 7) >> 0x18) >> 8));

@@ -59,7 +59,7 @@ void compute_two_derived_values_000d3d56(void)
            ((ushort)bVar1 * 3 + 0x40) - ((DAT_0003c117 & 0x1f) * 4 + (ushort)bVar1 * (short)uVar4);
     }
     _DAT_0003cc72 =
-         _DAT_0003cc72 + (short)*(uint32_t *)(&DAT_000fb30c + (uint)(DAT_0003c118 >> 6) * 4);
+         _DAT_0003cc72 + (short)*(uint32_t *)(((uint8_t *)&DAT_000fb30c) + (uint)(DAT_0003c118 >> 6) * 4);
     _DAT_0003cc7a = (DAT_0003c116 & 0x1f) << 3;
     apply_signed_offset_pair((void *)&DAT_0003cc70);
     apply_signed_offset_pair((void *)&DAT_0003cc78);

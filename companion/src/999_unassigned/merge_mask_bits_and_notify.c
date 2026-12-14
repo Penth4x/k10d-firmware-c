@@ -34,8 +34,8 @@ void merge_mask_bits_and_notify(uint param_1,int param_2)
       iVar2 = 2;
       do {
         if ((param_1 & 1) != 0) {
-          uVar3 = uVar3 & *(ushort *)(&DAT_000fc5e0 + iVar2) & 0xff00 |
-                  (*(ushort *)(&DAT_000fc5e0 + iVar2) | uVar3) & 0xff;
+          uVar3 = uVar3 & *(ushort *)(((uint8_t *)&DAT_000fc5e0) + iVar2) & 0xff00 |
+                  (*(ushort *)(((uint8_t *)&DAT_000fc5e0) + iVar2) | uVar3) & 0xff;
         }
         param_1 = param_1 >> 1;
         iVar2 = iVar2 + 2;

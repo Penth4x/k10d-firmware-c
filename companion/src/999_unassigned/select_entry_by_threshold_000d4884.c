@@ -38,7 +38,7 @@ int select_entry_by_threshold_000d4884(int param_1)
              (iVar2 = iVar1,
              *(ushort *)(iVar1 * 2 + 0x3cc32) <=
              (ushort)((ushort)DAT_0003ce12 + (ushort)DAT_0003ce13))) break;
-          if (*(ushort *)(&DAT_0003cc30 + iVar5) < *(ushort *)(param_1 * 2 + 0x3cc32)) {
+          if (*(ushort *)(((uint8_t *)&DAT_0003cc30) + iVar5) < *(ushort *)(param_1 * 2 + 0x3cc32)) {
             param_1 = iVar3;
           }
         }

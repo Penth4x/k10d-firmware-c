@@ -60,7 +60,7 @@ void update_status_flags_000cd358(int param_1)
       merge_mask_bits_and_notify((&DAT_000fb008)[DAT_0003cbef & 0xf],2);
     }
     else {
-      merge_mask_bits_and_notify(*(uint16_t *)(&DAT_000fae54 + (uint)DAT_0003cc6e * 2),2);
+      merge_mask_bits_and_notify(*(uint16_t *)(((uint8_t *)&DAT_000fae54) + (uint)DAT_0003cc6e * 2),2);
     }
     build_status_word_from_flags();
   }

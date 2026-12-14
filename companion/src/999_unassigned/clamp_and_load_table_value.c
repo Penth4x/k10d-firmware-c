@@ -36,7 +36,7 @@ void clamp_and_load_table_value(void)
   }
   IO16(0x13a) = 0x3c0;
   DAT_0000013c = 0x2f;
-  _DAT_0003c6ee = *(uint16_t *)(&DAT_000fbf8e + _DAT_0003c6f0 * 2);
+  _DAT_0003c6ee = *(uint16_t *)(((uint8_t *)&DAT_000fbf8e) + _DAT_0003c6f0 * 2);
   DAT_0003c19f = 0;
   return;
 }

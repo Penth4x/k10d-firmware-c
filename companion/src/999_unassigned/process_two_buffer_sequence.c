@@ -36,7 +36,7 @@ void process_two_buffer_sequence(int param_1,int param_2)
   *(undefined4 *)(puVar3 + -4) = uVar5;
   __DI();
   FUN_000db218();
-  busy_wait_on_mode_flag(*(undefined2 *)(&DAT_000fc1ac + param_2 * 2 + param_1 * 8));
+  busy_wait_on_mode_flag(*(undefined2 *)(((uint8_t *)&DAT_000fc1ac) + param_2 * 2 + param_1 * 8));
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xbf;
   bVar1 = IO8(0x0);

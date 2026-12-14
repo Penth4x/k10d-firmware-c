@@ -37,7 +37,7 @@ void dispatch_on_state_byte_000d7570(void)
   else if ((9 < DAT_0003c3ee) && (DAT_0003c3ee < 0x16)) {
     update_value_if_flags_set();
     DAT_0003c023 = DAT_0003c023 | 4;
-    forward_byte_with_flag(*(ushort *)(&DAT_000fc5e0 + (DAT_0003c3ee - 10) * 2) & 0x7fff);
+    forward_byte_with_flag(*(ushort *)(((uint8_t *)&DAT_000fc5e0) + (DAT_0003c3ee - 10) * 2) & 0x7fff);
   }
   return;
 }

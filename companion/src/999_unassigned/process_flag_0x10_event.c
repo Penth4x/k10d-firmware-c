@@ -55,7 +55,7 @@ void process_flag_0x10_event(void)
       if (((IO8(0x3c038) & 0x10) != 0) && (bVar1 = IO8(0x1), (bVar1 & 4) == 0)) {
         bVar1 = IO8(0x1);
         while ((bVar1 & 2) != 0) {
-          forward_byte_with_flag(*(ushort *)(&DAT_000fc5e0 + iVar5 * 2) & 0x7fff);
+          forward_byte_with_flag(*(ushort *)(((uint8_t *)&DAT_000fc5e0) + iVar5 * 2) & 0x7fff);
           iVar5 = iVar5 + 1;
           if (iVar5 == 0xc) {
             iVar5 = 1;

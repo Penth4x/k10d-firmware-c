@@ -28,38 +28,38 @@ void select_entry_by_threshold_000db89a(int param_1)
           if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34b)[iVar1] < param_1) {
             if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34c)[iVar1] < param_1) {
               if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34c)[iVar1] < param_1) {
-                DAT_0000013a = (uint8_t)*(uint16_t *)(&DAT_000fc314 + (uint)DAT_0003c19e * 0xe)
+                DAT_0000013a = (uint8_t)*(uint16_t *)(((uint8_t *)&DAT_000fc314) + (uint)DAT_0003c19e * 0xe)
                 ;
                 DAT_0000013c = ((uint8_t *)&DAT_000fc338)[(uint)DAT_0003c19e * 7];
               }
             }
             else {
-              DAT_0000013a = (uint8_t)*(uint16_t *)(&DAT_000fc312 + (uint)DAT_0003c19e * 0xe);
+              DAT_0000013a = (uint8_t)*(uint16_t *)(((uint8_t *)&DAT_000fc312) + (uint)DAT_0003c19e * 0xe);
               DAT_0000013c = ((uint8_t *)&DAT_000fc337)[(uint)DAT_0003c19e * 7];
             }
           }
           else {
-            DAT_0000013a = (uint8_t)*(uint16_t *)(&DAT_000fc310 + (uint)DAT_0003c19e * 0xe);
+            DAT_0000013a = (uint8_t)*(uint16_t *)(((uint8_t *)&DAT_000fc310) + (uint)DAT_0003c19e * 0xe);
             DAT_0000013c = ((uint8_t *)&DAT_000fc336)[(uint)DAT_0003c19e * 7];
           }
         }
         else {
-          DAT_0000013a = (uint8_t)*(uint16_t *)(&DAT_000fc30e + (uint)DAT_0003c19e * 0xe);
+          DAT_0000013a = (uint8_t)*(uint16_t *)(((uint8_t *)&DAT_000fc30e) + (uint)DAT_0003c19e * 0xe);
           DAT_0000013c = ((uint8_t *)&DAT_000fc335)[(uint)DAT_0003c19e * 7];
         }
       }
       else {
-        DAT_0000013a = (uint8_t)*(uint16_t *)(&DAT_000fc30c + (uint)DAT_0003c19e * 0xe);
+        DAT_0000013a = (uint8_t)*(uint16_t *)(((uint8_t *)&DAT_000fc30c) + (uint)DAT_0003c19e * 0xe);
         DAT_0000013c = ((uint8_t *)&DAT_000fc334)[(uint)DAT_0003c19e * 7];
       }
     }
     else {
-      DAT_0000013a = (uint8_t)*(uint16_t *)(&DAT_000fc30a + (uint)DAT_0003c19e * 0xe);
+      DAT_0000013a = (uint8_t)*(uint16_t *)(((uint8_t *)&DAT_000fc30a) + (uint)DAT_0003c19e * 0xe);
       DAT_0000013c = ((uint8_t *)&DAT_000fc333)[(uint)DAT_0003c19e * 7];
     }
   }
   else {
-    DAT_0000013a = (uint8_t)*(uint16_t *)(&DAT_000fc308 + (uint)DAT_0003c19e * 0xe);
+    DAT_0000013a = (uint8_t)*(uint16_t *)(((uint8_t *)&DAT_000fc308) + (uint)DAT_0003c19e * 0xe);
     DAT_0000013c = ((uint8_t *)&DAT_000fc332)[(uint)DAT_0003c19e * 7];
   }
   return;

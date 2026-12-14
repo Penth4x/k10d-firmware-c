@@ -78,7 +78,7 @@ void compute_indexed_status_word(int param_1)
           _DAT_0003cfaa = uVar5;
         }
         if (((_DAT_0003cf0a & 0x70) == 0x70) &&
-           (*(uint16_t *)(&DAT_0003cfaa + iVar9) = uVar5, iVar8 != 0)) {
+           (*(uint16_t *)(((uint8_t *)&DAT_0003cfaa) + iVar9) = uVar5, iVar8 != 0)) {
           (&DAT_0003cfc4)[iVar8] =
                (&DAT_0003cfc4)[iVar6] -
                (&DAT_0003f274)[(byte)((uint8_t *)&DAT_000fb348)[(byte)((uint8_t *)&DAT_000fb047)[iVar4]]];

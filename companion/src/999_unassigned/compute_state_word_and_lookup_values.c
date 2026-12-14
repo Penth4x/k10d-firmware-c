@@ -69,7 +69,7 @@ void compute_state_word_and_lookup_values(void)
   if ((short)uVar2 < 0) {
     uVar4 = DAT_0003cbef & 0xf;
   }
-  _DAT_0003cf04 = *(uint *)(&DAT_000faf18 + uVar4 * 0xc + uVar3 * 4) & _DAT_0003f2bc;
+  _DAT_0003cf04 = *(uint *)(((uint8_t *)&DAT_000faf18) + uVar4 * 0xc + uVar3 * 4) & _DAT_0003f2bc;
   if (1 < uVar3) {
     uVar3 = 1;
   }
