@@ -23,8 +23,11 @@ uint32_t execute_three_step_operation(int param_1,uint16_t *param_2,int *param_3
   uint32_t uVar2;
   int iVar3;
   
-  uVar1 = *param_2;
-  iVar3 = call_helper_with_offset_pointer_104752e2(*(int *)(param_1 + 8),(uint32_t)(uintptr_t)param_2);   /* stock forwards r5 (the pointer) as is */
+  uint16_t uVar4;
+
+  uVar1 = param_2[0];   /* stock lduh @r5: the key, passed on in the call's delay slot (mov r9,r5) */
+  uVar4 = param_2[1];   /* stock lduh @(2,r5): the field read_field_at_offset_c takes */
+  iVar3 = call_helper_with_offset_pointer_104752e2(*(int *)(param_1 + 8),(uint32_t)uVar1);
   if (iVar3 == 0) {
     uVar2 = 0;
   }
@@ -34,7 +37,7 @@ uint32_t execute_three_step_operation(int param_1,uint16_t *param_2,int *param_3
       uVar2 = 0;
     }
     else {
-      iVar3 = read_field_at_offset_c(*(int *)(param_1 + 0xc),(uint)uVar2);
+      iVar3 = read_field_at_offset_c(*(int *)(param_1 + 0xc),(uint)uVar4);
       *param_3 = iVar3;
       uVar2 = 1;
       if (iVar3 == 0) {
