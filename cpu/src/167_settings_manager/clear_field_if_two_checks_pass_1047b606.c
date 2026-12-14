@@ -22,6 +22,8 @@ void clear_field_if_two_checks_pass_1047b606(int param_1)
   int iVar1;
   uint *puVar3;
   
+  /* the current request's payload (stock: ld @(0x70,p1); ld @(0xc,..)), its two words are the arguments */
+  puVar3 = *(uint **)(*(int *)(param_1 + 0x70) + 0xc);
   iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
   if ((iVar1 != 0) && (iVar1 = call_with_offset_c_field_10477e7a(*(int *)(param_1 + 0x50),*puVar3,puVar3[1]), iVar1 != 0)) {
     *(uint32_t *)(param_1 + 0x34) = 0;
