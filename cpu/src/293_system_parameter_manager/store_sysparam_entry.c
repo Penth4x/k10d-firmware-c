@@ -25,6 +25,8 @@ void store_sysparam_entry(void *param_1,int param_2,int param_3,uint param_4)
   uintptr_t sp;
   
   iVar1 = *(int *)(param_2 + 4);
+  stk_frame[4] = iVar1;   /* stock result pair at fp-8: {*(param_2+4), 0xd} */
+  stk_frame[5] = 0xd;
   if ((*(uint *)(param_2 + 0x10) == 0) || (param_4 <= *(uint *)(param_2 + 0x10))) {
     if (param_3 != 0) {
       write_little_endian_bytes(iVar1 + 0xc,0,1);
@@ -41,7 +43,7 @@ void store_sysparam_entry(void *param_1,int param_2,int param_3,uint param_4)
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar1);
+    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)((uint8_t *)&stk_frame[4] + iVar2);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   return;

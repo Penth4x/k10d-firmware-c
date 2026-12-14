@@ -93,7 +93,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     *param_5 = *param_5 + (*(int *)&auStack_14[1]);
     process_pending_event_list((void *)param_1,param_3,uStack_170,auStack_14[0]);
     *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + -1;
-    cls_105ab468_delete((cls_105ab468 *)(((uint8_t *)stk_frame + 0x0) + uStack_150),2);
+    cls_105ab468_delete((cls_105ab468 *)((int)acStack_35 + 1),2);   /* fp-8 + (-0x2c) = fp-0x34, the object built above */
     uVar2 = 1;
   }
   else {

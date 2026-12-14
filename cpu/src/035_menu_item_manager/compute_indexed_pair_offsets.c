@@ -114,7 +114,7 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
   iVar2 = 8;
   do {
     copy_count = iVar2 + -4;
-    *(uint32_t *)((int)&frame_buf[1] + iVar2) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2);
+    *(uint32_t *)((int)&frame_buf[1] + iVar2) = *(uint32_t *)((uint8_t *)frame_buf + iVar2 - 4);   /* stock: fp-16 pair -> fp-8 */
     iVar2 = copy_count;
   } while (copy_count != 0);
   (((vtbl_entry*)(iVar3))[2].fn)(this_adj + obj_ptr,(uint8_t *)&frame_buf[2]);
