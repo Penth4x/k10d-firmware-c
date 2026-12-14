@@ -13,6 +13,7 @@ import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 GLOBALS = os.path.join(ROOT, 'companion', 'include', 'globals.h')
+FUNCS = os.path.join(ROOT, 'companion', 'include', 'funcs.h')
 OUT = os.path.join(ROOT, 'companion', 'gen', 'syms.asm')
 
 ADDR = re.compile(r'(?<![0-9a-fA-F])([0-9a-fA-F]{8})(?:_\d+)?$')
@@ -25,6 +26,10 @@ def main():
         d = line.split(';')[0]
         m = re.search(r'\(\s*\*\s*(\w+)\s*\)', d) or re.search(r'(\w+)\s*(?:\[[^\]]*\]\s*)*$', d)
         if m: names.append(m.group(1))
+    # Ghidra's code labels the C uses as data addresses (LAB_000fa1f8: a lookup table) or call targets
+    # (SUB_0003ec00: code copied into RAM -- calling it fetches below the XROM, which qemu halts on)
+    for m in re.finditer(r'^code\s+((?:LAB|SUB)_[0-9a-fA-F]{8})\s*;', open(FUNCS).read(), re.M):
+        names.append(m.group(1))
     syms, stack, other = {}, [], []
     for n in names:
         if STACK.match(n): stack.append(n); continue

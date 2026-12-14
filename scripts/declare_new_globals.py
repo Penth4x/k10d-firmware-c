@@ -33,6 +33,8 @@ def widths_in_stock(fn_va):
     pc = fn_va; R = {}; out = {}
     pending = 0          # a :d transfer's delay slot runs before it ('ret:d ; sth r0,@r1' -- the leaf setter shape)
     W = {'ld': 32, 'st': 32, 'lduh': 16, 'sth': 16, 'ldub': 8, 'stb': 8}
+    DW = {'dmov': 32, 'dmovh': 16, 'dmovb': 8}
+    BW = {'borl', 'borh', 'bandl', 'bandh', 'beorl', 'beorh', 'btstl', 'btsth'}
     def val(x):
         x = x.strip()
         if x in R: return R[x]
@@ -43,7 +45,16 @@ def widths_in_stock(fn_va):
         except Exception: break
         op = t.split(None, 1)[0]; ops = [x.strip() for x in re.split(r',(?![^()]*\))', t.split(None, 1)[1])] if ' ' in t else []
         base = op.split(':')[0]
-        if base in W and ops:
+        if base in DW and ops:
+            # direct addressing (dmov/dmovh/dmovb @dir): the I/O registers and low RAM
+            mem = next((o for o in ops if o.startswith('@0x')), None)
+            if mem: out.setdefault(int(mem[1:], 16), DW[base])
+            if not ops[-1].startswith('@'): R.pop(ops[-1], None)
+        elif base in BW and len(ops) == 2:
+            # byte bit instructions: borl/borh/bandl/bandh/beorl/beorh/btstl/btsth #imm,@ri
+            m1 = re.fullmatch(r'@(r\d+)', ops[1])
+            if m1 and m1.group(1) in R: out.setdefault(R[m1.group(1)], 8)
+        elif base in W and ops:
             mem = ops[1] if base.startswith('st') else ops[0]
             m1 = re.fullmatch(r'@(r\d+)\+?', mem); m2 = re.fullmatch(r'@\((r\d+),(r\d+)\)', mem)
             ea = None
