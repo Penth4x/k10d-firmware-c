@@ -16,11 +16,13 @@ or the last write of r4 before the call in the same block; a non-constant r4 the
 import bisect, collections, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import frdis
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 ROOT = os.path.dirname(HERE)
 name = sys.argv[1] if len(sys.argv) > 2 else 'check_kernel_call_success_10459fea'
 va = int(sys.argv[2], 16) if len(sys.argv) > 2 else 0x10459fea
 
-starts = sorted({int(l.split()[1], 16) for l in open(os.path.join(HERE, 'data', 'stock_functions.tsv')) if not l.startswith('#')})
+starts = sorted({int(l.split()[1], 16) for l in open(os.path.join(HERE, 'data', FUNCS_TSV)) if not l.startswith('#')})
 def extent(a):
     k = bisect.bisect_right(starts, a)
     return a, (starts[k] if k < len(starts) else a + 0x1000)
@@ -62,10 +64,10 @@ def frdis_name(a):
     global _NAMES
     if _NAMES is None:
         _NAMES = {}
-        for l in open(os.path.join(HERE, 'data', 'stock_functions.tsv')):
+        for l in open(os.path.join(HERE, 'data', FUNCS_TSV)):
             if l.startswith('#'): continue
             f = l.split(); _NAMES[int(f[1], 16)] = f[3]
-        for f in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')):
+        for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
             m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]+)', open(f, errors='replace').read(2000))
             if m: _NAMES.setdefault(int(m.group(2), 16), m.group(1))
     return _NAMES.get(a, '0x%x' % a)
@@ -76,10 +78,10 @@ def c_addr(n):
     global _C2A
     if _C2A is None:
         _C2A = {}
-        for l in open(os.path.join(HERE, 'data', 'stock_functions.tsv')):
+        for l in open(os.path.join(HERE, 'data', FUNCS_TSV)):
             if l.startswith('#'): continue
             f = l.split(); _C2A.setdefault(f[3], int(f[1], 16))
-        for f in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
+        for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
             m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]+)', open(f, errors='replace').read(2000))
             if m: _C2A[m.group(1)] = int(m.group(2), 16)
     if n in ('START', 'INDIRECT'): return n
@@ -108,7 +110,7 @@ def c_consts(body):
 
 bad = 0; checked = 0
 only = set(sys.argv[3:]) if len(sys.argv) > 3 else None
-for f in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+for f in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
     src = open(f, errors='replace').read()
     if name + '(' not in src or os.path.basename(f) == name + '.c': continue
     if only and os.path.basename(f)[:-2] not in only: continue

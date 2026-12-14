@@ -10,7 +10,9 @@ import sys, struct, os, re
 # build's cpu/out/candidate_FWDC162B.BIN) to disassemble the RECOMPILED code at its packed VA with
 # the exact same decoder as the stock image -- the basis of a dialect-free orig-vs-recompiled diff.
 FW = open(os.environ.get("K10D_BIN", "/home/memorai/k10d-re/FWDC162B.BIN"), "rb").read()
-BASE = 0x10000000
+# K10D_BASE: file offset = VA - BASE. Main CPU 0x10000000; the companion CPU's flash (VA 0xC0000)
+# sits at file offset 0x800000, so K10D_BASE=-0x740000 decodes companion code from the same image.
+BASE = int(os.environ.get("K10D_BASE", "0x10000000"), 0)
 def r16(a): o=a-BASE; return (FW[o]<<8)|FW[o+1]
 def r32(a): o=a-BASE; return struct.unpack(">I", FW[o:o+4])[0]
 def sx8(v): return v-0x100 if v&0x80 else v

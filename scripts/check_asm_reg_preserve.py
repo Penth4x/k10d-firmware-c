@@ -21,6 +21,8 @@ sys.path.insert(0, HERE)
 import audit_regunset_subst as A
 import check_vcall_forward as V
 import frdis, k10d_headers as K
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 def writes_reg_anywhere(va, reg):
     return any(A.writes(t, reg) for _, t, _ in A.stock_insns(va, 0x400))
@@ -64,7 +66,7 @@ def main():
                 body2 = re.sub(r'\n\}\s*$', '\n  return %s;   /* stock leaves r4 = %s: harvested asm reuses it */\n}\n' % (sig.group(2), sig.group(2)), body)
             t2 = t2[:len(t2) - len(body)] + body2
             open(cp, 'w', encoding='utf-8').write(t2)
-            fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h'); h = open(fh).read()
+            fh = os.path.join(ROOT, TREE, 'include', 'funcs.h'); h = open(fh).read()
             h = re.sub(r'^void(\s+%s\s*\()' % re.escape(fn), (ptype if ptype.endswith('*') else ptype + ' ').rstrip() + r'\1', h, flags=re.M)
             open(fh, 'w').write(h)
         nfix += 1

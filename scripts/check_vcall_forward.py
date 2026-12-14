@@ -28,6 +28,8 @@ sys.path.insert(0, HERE)
 import audit_regunset_subst as A
 from c_args import split_args
 import frdis
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 TRACES = ['/home/memorai/k10d-re/traces/stock_6g.etr', '/home/memorai/k10d-re/traces/stock_key.etr']
 CACHE = '/home/memorai/k10d-re/traces/vcall_targets.json'
@@ -132,7 +134,7 @@ def global_expr(addr, width):
     if GLOBS is None:
         GLOBS = {}
         for m in re.finditer(r'^extern\s+(?:volatile\s+)?(uint8_t|uint16_t|uint32_t)\s+((?:_?DAT_|[a-z]+Ram)([0-9a-f]{8}));',
-                             open(os.path.join(ROOT, 'cpu', 'include', 'globals.h')).read(), re.M):
+                             open(os.path.join(ROOT, TREE, 'include', 'globals.h')).read(), re.M):
             GLOBS.setdefault((int(m.group(3), 16), {'uint8_t': 1, 'uint16_t': 2, 'uint32_t': 4}[m.group(1)]), m.group(2))
     n = GLOBS.get((addr, width))
     ty = {1: 'uint8_t', 2: 'uint16_t', 4: 'uint32_t'}[width]
@@ -158,9 +160,9 @@ def main():
     skip = {sys.argv[i + 1] for i, x in enumerate(sys.argv) if x == '--skip'}
     traces = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == '--trace'] or TRACES
     VT = vcall_targets(traces)
-    fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h'); protos = open(fh).read()
+    fh = os.path.join(ROOT, TREE, 'include', 'funcs.h'); protos = open(fh).read()
     rows = []; nfix = 0; widened = {}; nunseen = 0
-    files = sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')))
+    files = sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')))
     texts = {}
     for p in files:
         t = open(p, encoding='utf-8', errors='replace').read()

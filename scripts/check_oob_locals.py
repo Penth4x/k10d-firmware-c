@@ -10,6 +10,8 @@ Reported: in a function, `arr[K]` with K >= the element count, or `(int)arr + K`
   check_oob_locals.py [--list]
 """
 import glob, os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SZ = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'byte': 1, 'undefined1': 1, 'bool': 1,
       'uint16_t': 2, 'int16_t': 2, 'short': 2, 'ushort': 2, 'undefined2': 2,
@@ -43,7 +45,7 @@ def scan(t):
 
 if __name__ == '__main__':
     hits = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         for h in scan(open(p, encoding='utf-8', errors='replace').read()):
             hits.append((os.path.relpath(p, ROOT),) + h)
     print('check_oob_locals: %d access(es) past a local array in %d file(s)' % (len(hits), len({h[0] for h in hits})))

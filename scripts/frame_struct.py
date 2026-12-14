@@ -17,6 +17,8 @@ Refused (listed): a local of a type with unknown size, overlapping locals, or a 
 not naturally aligned for its type (fcc would pad it elsewhere).
 """
 import glob, os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 SZ = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'uchar': 1, 'byte': 1, 'bool': 1, 'undefined': 1, 'undefined1': 1,
       'uint16_t': 2, 'int16_t': 2, 'short': 2, 'ushort': 2, 'undefined2': 2,
@@ -105,7 +107,7 @@ def rewrite(src):
 def main():
     apply = '--apply' in sys.argv; only = set(a for a in sys.argv[1:] if not a.startswith('--'))
     counts = {'rewrite': 0, 'refuse': 0}
-    for f in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         nm = os.path.basename(f)[:-2]
         if only and nm not in only: continue
         src = open(f, errors='replace').read()

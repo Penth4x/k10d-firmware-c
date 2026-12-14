@@ -13,6 +13,8 @@ unexplained ones. Exit status 0 always; this is a worklist, not a gate.
 """
 import os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -39,7 +41,7 @@ def main():
     if '--report' in args:
         i = args.index('--report'); report = args[i + 1]; del args[i:i + 2]
     files = []
-    for p in args or [os.path.join(ROOT, 'cpu', 'src')]:
+    for p in args or [os.path.join(ROOT, TREE, 'src')]:
         if os.path.isdir(p):
             for d, _, fs in os.walk(p):
                 files += [os.path.join(d, f) for f in fs if f.endswith('.c')]
@@ -51,7 +53,7 @@ def main():
         os.makedirs(os.path.join(shim, 'gnu'))
         open(os.path.join(shim, 'gnu', 'stubs-32.h'), 'w').close()
         flags = ['clang', '-fsyntax-only', '-m32', '-Wno-everything', '-Wuninitialized', '-Wsometimes-uninitialized',
-                 '-I' + shim, '-I' + os.path.join(ROOT, 'cpu', 'include'), '-I' + os.path.join(ROOT, 'cpu', 'src')]
+                 '-I' + shim, '-I' + os.path.join(ROOT, TREE, 'include'), '-I' + os.path.join(ROOT, TREE, 'src')]
         chunks = [files[i:i + 40] for i in range(0, len(files), 40)]
         with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
             outs = list(ex.map(lambda c: subprocess.run(flags + c, capture_output=True, text=True).stderr, chunks))

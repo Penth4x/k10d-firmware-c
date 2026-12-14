@@ -22,15 +22,17 @@ VAR on either side is not judged. Output is sorted by caller; a summary goes to 
 import argparse, bisect, collections, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import frdis
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 ROOT = os.path.dirname(HERE)
 
-CAT = [l.split() for l in open(os.path.join(HERE, 'data', 'stock_functions.tsv')) if not l.startswith('#')]
+CAT = [l.split() for l in open(os.path.join(HERE, 'data', FUNCS_TSV)) if not l.startswith('#')]
 STARTS = sorted({int(f[1], 16) for f in CAT})
 A2N = {}
 N2A = {}
 for f in CAT:
     a = int(f[1], 16); A2N.setdefault(a, f[3]); N2A.setdefault(f[3], a)
-for f in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
+for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
     m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]+)', open(f, errors='replace').read(2000))
     if m: N2A[m.group(1)] = int(m.group(2), 16); A2N[int(m.group(2), 16)] = m.group(1)
 
@@ -141,7 +143,7 @@ def main():
     only = set(a.only) if a.only else None
     want = c_addr(a.callee) if a.callee else None
     checked = bad = 0
-    for f in (a.files or sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')))):
+    for f in (a.files or sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')))):
         nm = os.path.basename(f)[:-2]
         if only and nm not in only: continue
         src = open(f, errors='replace').read()

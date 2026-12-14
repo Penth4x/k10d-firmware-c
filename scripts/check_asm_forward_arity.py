@@ -16,7 +16,9 @@ import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import frdis
-FUNCS = os.path.join(ROOT, 'cpu', 'include', 'funcs.h')
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
+FUNCS = os.path.join(ROOT, TREE, 'include', 'funcs.h')
 
 def arity(protos, n):
     m = re.search(r'^[^\n;]*\b%s\s*\(([^)]*)\)\s*;' % re.escape(n), protos, re.M)

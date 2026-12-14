@@ -13,6 +13,8 @@ callers that reference extraout_r4.
 Usage: check_void_returns.py [--funcs cpu/include/funcs.h] [-v]
 """
 import argparse, collections, glob, json, os, re, subprocess, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 STOCK = os.environ.get('FW131', '/home/memorai/k10d-re/FWDC162B.BIN')
 
@@ -79,12 +81,12 @@ json.dump(out, sys.stdout)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--funcs', default=os.path.join(ROOT, 'cpu', 'include', 'funcs.h'))
+    ap.add_argument('--funcs', default=os.path.join(ROOT, TREE, 'include', 'funcs.h'))
     ap.add_argument('-v', action='store_true')
     a = ap.parse_args()
     voids = {m.group(1) for m in re.finditer(r'^\s*void\s+(\w+)\s*\(', open(a.funcs, errors='replace').read(), re.M)}
     at, path = {}, {}
-    for f in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')):
+    for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
         m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]{8})', open(f, errors='replace').readline())
         if m: at[m.group(1)] = int(m.group(2), 16); path[m.group(1)] = os.path.relpath(f, ROOT)
     srt = sorted(set(at.values())); nxt = {x: y for x, y in zip(srt, srt[1:])}
@@ -113,7 +115,7 @@ def main():
     # the harmful ones: a C caller reads extraout_r4 right after calling such a function
     fset = {n for n, _ in found}
     harmful = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         src = open(f, errors='replace').read()
         if 'extraout_r4' not in src: continue
         body = src[src.find('{'):]

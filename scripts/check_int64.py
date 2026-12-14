@@ -19,6 +19,8 @@ are correct in 32 bits.
   check_int64.py [--list]       # summary, or every site
 """
 import glob, os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T64 = r'(?:uint64_t|int64_t|ulonglong|longlong|unsigned\s+long\s+long|long\s+long|undefined8)'
 SHIFT = re.compile(r'(?:>>|<<)\s*(?:0x(?:2[0-9a-fA-F]|3[0-9a-fA-F])|3[2-9]|[4-6][0-9])\b')
@@ -26,7 +28,7 @@ CONCAT = re.compile(r'\bCONCAT(?:44|35|26|17|53|62|71)\s*\(')
 
 def protos64():
     out = set()
-    for h in glob.glob(os.path.join(ROOT, 'cpu', 'include', '*.h')):
+    for h in glob.glob(os.path.join(ROOT, TREE, 'include', '*.h')):
         for m in re.finditer(r'^\s*(?:extern\s+)?' + T64 + r'\s+\**\s*(\w+)\s*\(', open(h, errors='replace').read(), re.M):
             out.add(m.group(1))
     return out
@@ -35,7 +37,7 @@ def scan():
     p64 = protos64()
     callre = re.compile(r'\b(' + '|'.join(sorted(p64, key=len, reverse=True)) + r')\s*\(') if p64 else None
     res = {}
-    for c in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for c in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         sites = []
         for i, line in enumerate(open(c, encoding='utf-8', errors='replace'), 1):
             s = line.split('//')[0]

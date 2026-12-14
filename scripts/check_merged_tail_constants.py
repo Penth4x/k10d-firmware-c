@@ -18,6 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import frdis
 import audit_regunset_subst as A
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 ARGS = ('r4', 'r5', 'r6', 'r7')
 LDI = re.compile(r'ldi(?::\d+)? #(0x[0-9a-f]+|\d+),(r\d+)$')
@@ -151,7 +153,7 @@ def file_report(p):
 
 def report():
     hits = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         hits += file_report(p)
     return hits
 

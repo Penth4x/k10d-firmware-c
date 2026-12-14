@@ -20,6 +20,8 @@ destructor jumped through garbage).
   check_escaped_frame_neighbours.py [--list] | --fix [--apply]
 """
 import glob, os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SZ = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'byte': 1, 'undefined1': 1, 'bool': 1, 'uint16_t': 2, 'int16_t': 2,
       'short': 2, 'ushort': 2, 'undefined2': 2, 'uint32_t': 4, 'int32_t': 4, 'int': 4, 'uint': 4, 'undefined4': 4,
@@ -32,7 +34,7 @@ def struct_size(name):
     global _STRUCTS
     if _STRUCTS is None:
         _STRUCTS = {}
-        txt = open(os.path.join(ROOT, 'cpu', 'include', 'structs.h'), errors='replace').read()
+        txt = open(os.path.join(ROOT, TREE, 'include', 'structs.h'), errors='replace').read()
         for m in re.finditer(r'typedef struct (\w+) \{(.*?)\} \1;', txt, re.S):
             total = 0; ok = True
             for fm in re.finditer(r'^\s*(\w+)\s*(\*?)\s*\w+\s*(\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])?\s*;', m.group(2), re.M):
@@ -94,7 +96,7 @@ def group_for(locs, body, x):
 
 if __name__ == '__main__' and '--fix' not in sys.argv:
     hits = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         for h in scan(open(p, encoding='utf-8', errors='replace').read()):
             hits.append((os.path.relpath(p, ROOT),) + h)
     print('check_escaped_frame_neighbours: %d escaped local(s) with write-only frame neighbours' % len(hits))
@@ -140,7 +142,7 @@ def fix(t):
 
 if __name__ == '__main__' and '--fix' in sys.argv:
     tot = 0
-    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         t = open(p, encoding='utf-8', errors='replace').read()
         new, k = fix(t)
         if k:

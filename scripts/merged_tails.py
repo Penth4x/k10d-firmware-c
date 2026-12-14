@@ -13,6 +13,8 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import frdis
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 LDI = re.compile(r'^ldi:(?:8|20|32) #(0x[0-9a-f]+|\d+),(r\d+)$')
 BRA = re.compile(r'^bra(:d)? (0x[0-9a-f]+)$')
@@ -47,7 +49,7 @@ def defines():
     global _DEFINES
     if _DEFINES is None:
         _DEFINES = {}
-        d = os.path.join(ROOT, 'cpu', 'include')
+        d = os.path.join(ROOT, TREE, 'include')
         for f in os.listdir(d):
             if not f.endswith('.h'): continue
             for m in re.finditer(r'(?m)^\s*#\s*define\s+(\w+)\s+\(?\s*(-?\s*(?:0x[0-9a-fA-F]+|\d+))[uUlL]*\s*\)?\s*(?:/[/*].*)?$',
@@ -78,7 +80,7 @@ def present(k, have):
 def main():
     show_all = '--all' in sys.argv
     srcs = {}
-    for dp, _, fs in os.walk(os.path.join(ROOT, 'cpu', 'src')):
+    for dp, _, fs in os.walk(os.path.join(ROOT, TREE, 'src')):
         for f in fs:
             if f.endswith('.c'):
                 p = os.path.join(dp, f)
@@ -86,7 +88,7 @@ def main():
                     m = re.search(r'@k10d (\S+) @ 0x([0-9a-fA-F]+)', fh.read(400))
                 if m: srcs[int(m.group(2), 16)] = (m.group(1), p)
     n = 0
-    for line in open(os.path.join(HERE, 'data', 'stock_functions.tsv')):
+    for line in open(os.path.join(HERE, 'data', FUNCS_TSV)):
         if line.startswith('#'): continue
         f = line.rstrip('\n').split('\t')
         if len(f) < 4 or f[1] == '-': continue

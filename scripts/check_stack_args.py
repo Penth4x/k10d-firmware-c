@@ -15,6 +15,8 @@ to that target.
 Usage: check_stack_args.py [--cand IMAGE] [--map MAP] [-v]   (defaults: cpu/out build)
 """
 import argparse, glob, json, os, re, subprocess, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 STOCK = os.environ.get('FW131', '/home/memorai/k10d-re/FWDC162B.BIN')
 
@@ -112,7 +114,7 @@ def main():
     a = ap.parse_args()
     # stock address of every C function (its @k10d header)
     stock_at = {}
-    for f in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')):
+    for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
         m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]{8})', open(f, errors='replace').readline())
         if m: stock_at[m.group(1)] = (int(m.group(2), 16), os.path.relpath(f, ROOT))
     # candidate addresses from the link map

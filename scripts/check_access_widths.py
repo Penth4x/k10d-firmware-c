@@ -26,6 +26,8 @@ Usage: check_access_widths.py [--map MAP] [--cand BIN] [--report FILE] [--zero] 
   accesses (@rB with an unknown base: noisier).
 """
 import collections, importlib.util, os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H)
 
@@ -51,7 +53,7 @@ CAND_FW = open(CAND, 'rb').read()
 
 # stock extents: catalog start -> (end, name)
 STOCK = {}
-for l in open(os.path.join(H, 'data', 'stock_functions.tsv')):
+for l in open(os.path.join(H, 'data', FUNCS_TSV)):
     if l.startswith('#'): continue
     f = l.rstrip('\n').split('\t')
     try: STOCK[int(f[0], 16)] = (int(f[2], 16) + 1, f[3])

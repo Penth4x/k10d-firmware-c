@@ -22,6 +22,8 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import frdis, etr
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 REG = 'r4'
 WRITE_ONLY = ('ldi', 'ld', 'lduh', 'ldub', 'mov')
@@ -31,7 +33,7 @@ COND = re.compile(r'(beq|bne|bc|bnc|bn|bp|bv|bnv|blt|bge|ble|bgt|bls|bhi)(:d)?\b
 def void_functions():
     """C function names whose prototype in cpu/include/funcs.h returns void"""
     out = set()
-    for line in open(os.path.join(ROOT, 'cpu', 'include', 'funcs.h'), encoding='latin-1'):
+    for line in open(os.path.join(ROOT, TREE, 'include', 'funcs.h'), encoding='latin-1'):
         m = re.match(r'\s*void\s+(\w+)\s*\(', line)
         if m: out.add(m.group(1))
     return out

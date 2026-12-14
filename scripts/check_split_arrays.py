@@ -13,6 +13,8 @@ consecutive offsets (offset step == element size). That run is the array.
   check_split_arrays.py [--list]
 """
 import glob, os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SZ = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'byte': 1, 'bool': 1, 'undefined1': 1,
       'uint16_t': 2, 'int16_t': 2, 'short': 2, 'ushort': 2, 'undefined2': 2,
@@ -78,7 +80,7 @@ def fix(text):
 
 if __name__ == '__main__' and '--fix' in sys.argv:
     tot = 0
-    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         t = open(p, encoding='utf-8', errors='replace').read()
         new, n = fix(t)
         if n:
@@ -89,7 +91,7 @@ if __name__ == '__main__' and '--fix' in sys.argv:
 
 if __name__ == '__main__':
     tot = 0; files = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c'))):
+    for p in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
         r = runs(open(p, encoding='utf-8', errors='replace').read())
         if r: files.append((os.path.relpath(p, ROOT), r)); tot += len(r)
     print('check_split_arrays: %d split array(s) in %d file(s)' % (tot, len(files)))

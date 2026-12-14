@@ -7,6 +7,8 @@ unknown layout make the rest of that struct unverifiable and are reported as suc
 field whose real offset differs from its name. Run after ANY edit to structs.h; exit 1 on a mismatch.
 """
 import os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SZ = {'uint8_t':1,'int8_t':1,'char':1,'unsigned char':1,'signed char':1,'byte':1,'uint16_t':2,'int16_t':2,'short':2,
       'unsigned short':2,'uint32_t':4,'int32_t':4,'int':4,'unsigned int':4,'long':4,'unsigned long':4,'float':4,'uintptr_t':4}
@@ -36,4 +38,4 @@ def main(path):
     for e in ex: print('   ' + e)
     return bad
 if __name__ == '__main__':
-    sys.exit(1 if main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'cpu', 'include', 'structs.h')) else 0)
+    sys.exit(1 if main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, TREE, 'include', 'structs.h')) else 0)

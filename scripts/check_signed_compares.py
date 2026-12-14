@@ -13,6 +13,8 @@ Fix: declare the variable as int (the comparison is signed in stock).
 Exit status 1 if any site is found.
 """
 import glob, os, re, sys
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -23,7 +25,7 @@ COMPARES = [r'\(\s*-1\s*<\s*(\w+)\s*\)', r'\(\s*(\w+)\s*>\s*-1\s*\)', r'\b(\w+)\
 
 def scan(root=ROOT):
     hits = []
-    for f in sorted(glob.glob(os.path.join(root, 'cpu', 'src', '*', '*.c'))):
+    for f in sorted(glob.glob(os.path.join(root, TREE, 'src', '*', '*.c'))):
         src = open(f, errors='replace').read()
         unsigned = set(re.findall(r'\b' + UNSIGNED + r'\s+\**\s*(\w+)\s*[;,)=\[]', src))
         body = src[src.find('{'):]

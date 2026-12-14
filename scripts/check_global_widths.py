@@ -16,6 +16,8 @@ import collections, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from declare_new_globals import widths_in_stock, GLOBALS, SYMS, TYPES
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 
 WIDTH = {'uint8_t': 8, 'int8_t': 8, 'char': 8, 'uchar': 8, 'byte': 8, 'undefined1': 8, 'bool': 8,
          'uint16_t': 16, 'int16_t': 16, 'short': 16, 'ushort': 16, 'undefined2': 16,
@@ -34,7 +36,7 @@ def main():
             decl[m.group(3)] = (m.group(0), m.group(1) or '', m.group(2))
     users = collections.defaultdict(set)              # name -> {stock fn va}
     addrof = set()                                    # names whose address C takes: a type change rescales &x + n
-    for p in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')):
+    for p in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
         t = open(p, errors='replace').read()
         m = re.search(r'@k10d \w+ @ 0x([0-9a-f]+)', t[:2000])
         if not m: continue

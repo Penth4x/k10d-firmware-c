@@ -16,6 +16,8 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import etr
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from k10d_tree import TREE, FUNCS_TSV
 NARROW = {'uint8_t': 0xff, 'int8_t': 0xff, 'char': 0xff, 'byte': 0xff, 'bool': 0xff, 'undefined1': 0xff,
           'uint16_t': 0xffff, 'int16_t': 0xffff, 'ushort': 0xffff, 'short': 0xffff, 'undefined2': 0xffff}
 
@@ -27,7 +29,7 @@ def main():
         elif r[2] == 0x21 and st[r[1]]:
             f = st[r[1]].pop()
             if f: mx[f] = max(mx[f], r[4])
-    fh = os.path.join(ROOT, 'cpu', 'include', 'funcs.h'); protos = open(fh).read()
+    fh = os.path.join(ROOT, TREE, 'include', 'funcs.h'); protos = open(fh).read()
     bad = []
     for m in re.finditer(r'^(\w+)\s+(\w+)\s*\(', protos, re.M):
         ty, fn = m.group(1), m.group(2)
@@ -42,7 +44,7 @@ def main():
     if '--apply' in sys.argv and bad:
         for fn, ty, v in bad:
             protos = re.sub(r'^%s(\s+)%s(\s*\()' % (re.escape(ty), re.escape(fn)), r'uint32_t\1%s\2' % fn, protos, flags=re.M)
-            for p in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')):
+            for p in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
                 t = open(p, encoding='utf-8', errors='replace').read()
                 if '@k10d %s ' % fn not in t: continue
                 t2 = re.sub(r'^%s(\s*\n?\s*)%s(\s*\()' % (re.escape(ty), re.escape(fn)), r'uint32_t\1%s\2' % fn, t, count=1, flags=re.M)
