@@ -17,7 +17,7 @@ void FUN_000f69ca(void)
                ((uint8_t *)&DAT_000faaaf)[iVar1]);
   or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faabe)[iVar1],((uint8_t *)&DAT_000faacd)[iVar1],((uint8_t *)&DAT_000faadc)[iVar1],
                ((uint8_t *)&DAT_000faaeb)[iVar1]);
-  iVar1 = (*(code *)(&PTR_LAB_000fc910)[DAT_0003c49b])();
+  iVar1 = (*(code *)TBL_000fc910[DAT_0003c49b])();
   or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000faa1a)[iVar1],((uint8_t *)&DAT_000faa27)[iVar1],((uint8_t *)&DAT_000faa34)[iVar1],
                ((uint8_t *)&DAT_000faa41)[iVar1]);
   return;

@@ -14,16 +14,19 @@ signed char FUN_000e2fc2(int param_1)
   signed char cVar3;
   undefined4 *puVar4;
   undefined4 *puVar5;
-  undefined4 uStack_20;
-  undefined1 uStack_19;
-  
+  /* stock frame offsets 0x20..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    undefined4 uStack_20;
+    uint8_t pad_0_[3];
+    undefined1 uStack_19;
+  } frame_;
   cVar3 = '\0';
-  puVar4 = &uStack_20;
-  uStack_20 = companion_read_ps();
+  puVar4 = &frame_.uStack_20;
+  frame_.uStack_20 = companion_read_ps();
   __DI();
-  puVar5 = &uStack_20;
+  puVar5 = &frame_.uStack_20;
   if (param_1 < 5) {
-    uStack_19 = IO8(0x420);
+    frame_.uStack_19 = IO8(0x420);
     IO8(0x420) = 0;
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0xe0 | (byte)param_1;
@@ -44,9 +47,9 @@ signed char FUN_000e2fc2(int param_1)
     bVar1 = IO8(0x400);
     IO8(0x400) = bVar1 | 0xf;
     *(signed char *)(param_1 + 0x3c000) = cVar3;
-    IO8(0x420) = uStack_19;
+    IO8(0x420) = frame_.uStack_19;
     puVar5 = puVar4;
   }
-  companion_write_ps(uStack_20);
+  companion_write_ps(frame_.uStack_20);
   return cVar3;
 }

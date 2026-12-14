@@ -28,36 +28,41 @@ void reverse_ushort_array_in_place(int param_1,int param_2,uint param_3)
   int iVar9;
   int iVar10;
   uintptr_t sp;
-  uint32_t uStack_58;
+  /* stock frame offsets 0x58..0x20: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t uStack_58;
+    uint8_t pad_0_[4];
+    int iStack_50;
+    uint8_t pad_1_[4];
+    int iStack_48;
+    uint8_t pad_2_[4];
+    int iStack_40;
+    ushort* puStack_3c;
+    int iStack_38;
+    uint uStack_34;
+    int iStack_30;
+    int iStack_2c;
+    ushort* puStack_28;
+    ushort* puStack_24;
+  } frame_;
   ushort local_54 [2];
-  int iStack_50;
   ushort local_4c;
-  int iStack_48;
   ushort local_44;
-  int iStack_40;
-  ushort *puStack_3c;
-  int iStack_38;
-  uint uStack_34;
-  int iStack_30;
-  int iStack_2c;
-  ushort *puStack_28;
-  ushort *puStack_24;
-  
   puVar7 = (ushort *)(param_2 + param_1 * 2);
   puVar6 = (ushort *)(param_2 + (param_3 & 0xffff) * -2);
-  puStack_24 = puVar6 + 3;
+  frame_.puStack_24 = puVar6 + 3;
   iVar8 = 0x18;
   do {
     iVar10 = iVar8 + -4;
     bVar2 = 3 < iVar8;
-    *(uint32_t *)((int)&uStack_58 + iVar8) = *(uint32_t *)(iVar8 + 0xfb0b8);
+    *(uint32_t *)((int)&frame_.uStack_58 + iVar8) = *(uint32_t *)(iVar8 + 0xfb0b8);
     iVar8 = iVar10;
   } while (bVar2 && iVar10 != 0);
-  puStack_28 = local_54;
-  iStack_30 = 0;
+  frame_.puStack_28 = local_54;
+  frame_.iStack_30 = 0;
   iVar10 = 0;
   iVar8 = 1;
-  uStack_34 = (uint)DAT_0003f19a;
+  frame_.uStack_34 = (uint)DAT_0003f19a;
   if (0 < param_1) {
     iVar4 = 0;
     iVar5 = param_1;
@@ -85,21 +90,21 @@ void reverse_ushort_array_in_place(int param_1,int param_2,uint param_3)
   local_44 = puVar6[2];
   uVar1 = local_54[param_1 * 4];
   iVar5 = (uint)*puVar6 + (uint)puVar6[1] + (uint)puVar6[2] + (uint)uVar1 * -3;
-  puStack_3c = local_54 + param_1 * 4;
+  frame_.puStack_3c = local_54 + param_1 * 4;
   if (iVar5 < 0) {
     iVar5 = -iVar5;
   }
-  iStack_2c = 0;
-  if (iVar5 < (int)uStack_34) {
+  frame_.iStack_2c = 0;
+  if (iVar5 < (int)frame_.uStack_34) {
     bubble_sort_ushort_array((int)local_54,3);
-    *puVar7 = *puStack_3c;
-    iStack_38 = 1;
+    *puVar7 = *frame_.puStack_3c;
+    frame_.iStack_38 = 1;
     if ((DAT_0003f25a & 0x20) != 0) {
       iVar4 = 0;
       iVar5 = 0;
       do {
-        if (*(int *)((int)&iStack_50 + iVar5) == 1) {
-          local_54[iVar4 * 4] = *puStack_3c;
+        if (*(int *)((int)&frame_.iStack_50 + iVar5) == 1) {
+          local_54[iVar4 * 4] = *frame_.puStack_3c;
           break;
         }
         iVar4 = iVar4 + 1;
@@ -109,7 +114,7 @@ void reverse_ushort_array_in_place(int param_1,int param_2,uint param_3)
   }
   else {
     *puVar7 = uVar1;
-    iStack_38 = 0;
+    frame_.iStack_38 = 0;
   }
   puVar7 = puVar7 + 1;
   iVar5 = 0;
@@ -119,44 +124,44 @@ void reverse_ushort_array_in_place(int param_1,int param_2,uint param_3)
       if (iVar8 == 3) {
         iVar8 = 0;
       }
-      if (iStack_50 == iVar10) {
-        iStack_2c = 0;
+      if (frame_.iStack_50 == iVar10) {
+        frame_.iStack_2c = 0;
       }
-      if (iStack_50 == iVar8) {
-        iStack_30 = 0;
+      if (frame_.iStack_50 == iVar8) {
+        frame_.iStack_30 = 0;
       }
-      if (iStack_48 == iVar10) {
-        iStack_2c = 1;
+      if (frame_.iStack_48 == iVar10) {
+        frame_.iStack_2c = 1;
       }
-      if (iStack_48 == iVar8) {
-        iStack_30 = 1;
+      if (frame_.iStack_48 == iVar8) {
+        frame_.iStack_30 = 1;
       }
-      if (iStack_40 == iVar10) {
-        iStack_2c = 2;
+      if (frame_.iStack_40 == iVar10) {
+        frame_.iStack_2c = 2;
       }
-      if (iStack_40 == iVar8) {
-        iStack_30 = 2;
+      if (frame_.iStack_40 == iVar8) {
+        frame_.iStack_30 = 2;
       }
-      local_54[iStack_2c * 4] = *puStack_24;
+      local_54[frame_.iStack_2c * 4] = *frame_.puStack_24;
       iVar4 = (uint)local_54[0] + (uint)local_4c + (uint)local_44 +
-              (uint)local_54[iStack_30 * 4] * -3;
+              (uint)local_54[frame_.iStack_30 * 4] * -3;
       if (iVar4 < 0) {
         iVar4 = -iVar4;
       }
-      if (iVar4 < (int)uStack_34) {
-        if (iStack_38 == 1) {
-          recursive_sort_ushort_array((int)puStack_28,3,iStack_2c);
+      if (iVar4 < (int)frame_.uStack_34) {
+        if (frame_.iStack_38 == 1) {
+          recursive_sort_ushort_array((int)frame_.puStack_28,3,frame_.iStack_2c);
         }
-        else if (iStack_38 == 0) {
-          bubble_sort_ushort_array((int)puStack_28,3);
-          iStack_38 = 1;
+        else if (frame_.iStack_38 == 0) {
+          bubble_sort_ushort_array((int)frame_.puStack_28,3);
+          frame_.iStack_38 = 1;
         }
         *puVar7 = local_54[param_1 * 4];
         if ((DAT_0003f25a & 0x20) != 0) {
           iVar9 = 0;
           iVar4 = 0;
           do {
-            if (*(int *)((int)&iStack_50 + iVar4) == iVar8) {
+            if (*(int *)((int)&frame_.iStack_50 + iVar4) == iVar8) {
               local_54[iVar9 * 4] = local_54[param_1 * 4];
               break;
             }
@@ -166,11 +171,11 @@ void reverse_ushort_array_in_place(int param_1,int param_2,uint param_3)
         }
       }
       else {
-        *puVar7 = local_54[iStack_30 * 4];
-        iStack_38 = 0;
+        *puVar7 = local_54[frame_.iStack_30 * 4];
+        frame_.iStack_38 = 0;
       }
       puVar7 = puVar7 + 1;
-      puStack_24 = puStack_24 + 1;
+      frame_.puStack_24 = frame_.puStack_24 + 1;
       iVar10 = iVar10 + 1;
       if (iVar10 == 3) {
         iVar10 = 0;

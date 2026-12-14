@@ -31,14 +31,14 @@ void shift_and_average_ushort_array(int param_1,ushort *param_2)
   ushort *puVar8;
   int iVar9;
   uintptr_t sp;
-  uint16_t uStack_1a;
+  uint16_t uStack_1a[13];   /* stock frame fp-0x1a reaches up to the frame pointer */
   ushort local_18 [4];
   
   iVar7 = 8;
   do {
     iVar9 = iVar7 + -1;
     bVar1 = 0 < iVar7;
-    *(uint8_t *)((int)&uStack_1a + iVar7 + 1) = *(uint8_t *)(iVar7 + 0xfb0ab);
+    *(uint8_t *)((int)uStack_1a + iVar7 + 1) = *(uint8_t *)(iVar7 + 0xfb0ab);
     iVar7 = iVar9;
   } while (bVar1 && iVar9 != 0);
   if ((DAT_0003cd2c & 1) == 0) {
@@ -96,7 +96,7 @@ void shift_and_average_ushort_array(int param_1,ushort *param_2)
     do {
       puVar4 = puVar4 + -1;
       iVar5 = iVar7 + -2;
-      *puVar4 = *(short *)((int)&uStack_1a + iVar7) << 1;
+      *puVar4 = *(short *)((int)uStack_1a + iVar7) << 1;
       iVar7 = iVar5;
     } while (iVar5 != 0);
   }

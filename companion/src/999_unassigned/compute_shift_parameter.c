@@ -60,7 +60,7 @@ void compute_shift_parameter(int param_1)
   do {
     iVar8 = iVar2 + -4;
     bVar1 = 3 < iVar2;
-    *(uint32_t *)((int)&uStack_b4 + iVar2) = *(uint32_t *)(iVar2 + 0xf8ffc);
+    *(uint32_t *)((int)frm_b0 + iVar2 + -4) = *(uint32_t *)(iVar2 + 0xf8ffc);   /* stock: 16 words from 0xf9000 into the frame array (fp-0x98), all overwritten by the loop below; Ghidra wrote it through one scalar local, overrunning the frame */
     iVar2 = iVar8;
   } while (bVar1 && iVar8 != 0);
   DAT_0003c5a2 = DAT_0003c5a2 & 0xfd;

@@ -24,7 +24,7 @@ void dispatch_on_flag_and_index(void)
       }
       else {
         update_status_byte_bits();
-        (*(code *)(&PTR_FUN_000f9ba4)[DAT_0003c492])();
+        (*(code *)TBL_000f9ba4[DAT_0003c492])();
       }
     }
   }

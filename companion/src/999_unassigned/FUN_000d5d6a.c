@@ -17,7 +17,7 @@ signed char FUN_000d5d6a(void)
   uint uVar4;
   
   uVar2 = IO32(0x3c280) - 1;
-  (*(code *)(&PTR_LAB_000fb50c)[IO8(0x3c320)])();
+  (*(code *)TBL_000fb50c[IO8(0x3c320)])();
   uVar4 = 0;
   if (IO32(0x3c280) != 0) {
     do {
@@ -61,7 +61,7 @@ signed char FUN_000d5d6a(void)
     } while (uVar4 < IO32(0x3c280));
   }
   if (IO8(0x3c319) == '\0') {
-    (*(code *)(&PTR_FUN_000fb90c)[IO8(0x3c31a)])();
+    (*(code *)TBL_000fb90c[IO8(0x3c31a)])();
   }
   return IO8(0x3c319);
 }

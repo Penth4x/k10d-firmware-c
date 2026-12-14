@@ -31,7 +31,7 @@ void dispatch_two_bitmask_handler_arrays(void)
   do {
     iVar4 = iVar5 + -4;
     bVar1 = 3 < iVar5;
-    *(uint32_t *)((int)auStack_70 + iVar5) = *(uint32_t *)((int)&PTR_caseD_5_000fc7b8 + iVar5);
+    *(uint32_t *)((int)auStack_70 + iVar5) = *(uint32_t *)((int)TBL_000fc7b8 + iVar5);
     iVar5 = iVar4;
   } while (bVar1 && iVar4 != 0);
   iVar5 = 0x20;
@@ -39,7 +39,7 @@ void dispatch_two_bitmask_handler_arrays(void)
     iVar4 = iVar5 + -4;
     bVar1 = 3 < iVar5;
     *(uint32_t *)((int)auStack_70 + iVar5 + 0x40) =
-         *(uint32_t *)((int)&PTR_FUN_000fc7f8 + iVar5);
+         *(uint32_t *)((int)TBL_000fc7f8 + iVar5);
     iVar5 = iVar4;
   } while (bVar1 && iVar4 != 0);
   uVar3 = 0xffffffff;

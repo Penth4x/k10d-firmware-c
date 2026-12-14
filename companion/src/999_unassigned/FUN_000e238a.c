@@ -10,6 +10,6 @@ void FUN_000e238a(void)
 {
   configure_timer_channels();
   check_key_enabled_and_dispatch(0xd2);
-  (*(code *)(&PTR_LAB_000fc580)[DAT_0003c219 & 0xf])();
+  (*(code *)TBL_000fc580[DAT_0003c219 & 0xf])();
   return;
 }

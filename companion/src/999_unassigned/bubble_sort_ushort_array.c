@@ -25,7 +25,7 @@ void bubble_sort_ushort_array(int param_1,int param_2)
   int iVar7;
   int iVar8;
   uintptr_t sp;
-  uint32_t uStack_18;
+  uint32_t uStack_18[6];   /* stock frame fp-0x18 reaches up to the frame pointer */
   ushort local_14 [4];
   
   if (1 < param_2) {
@@ -36,7 +36,7 @@ void bubble_sort_ushort_array(int param_1,int param_2)
       do {
         iVar6 = iVar3 + -4;
         bVar1 = 3 < iVar3;
-        *(uint32_t *)((int)&uStack_18 + iVar3) = *(uint32_t *)(iVar6 + param_1 + iVar5);
+        *(uint32_t *)((int)uStack_18 + iVar3) = *(uint32_t *)(iVar6 + param_1 + iVar5);
         iVar3 = iVar6;
       } while (bVar1 && iVar6 != 0);
       iVar3 = iVar2;
@@ -61,7 +61,7 @@ void bubble_sort_ushort_array(int param_1,int param_2)
         iVar8 = iVar6 + -4;
         bVar1 = 3 < iVar6;
         *(uint32_t *)(iVar8 + param_1 + (iVar3 + 1) * 8) =
-             *(uint32_t *)((int)&uStack_18 + iVar6);
+             *(uint32_t *)((int)uStack_18 + iVar6);
         iVar6 = iVar8;
       } while (bVar1 && iVar8 != 0);
       iVar2 = iVar2 + 1;

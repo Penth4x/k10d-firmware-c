@@ -14,6 +14,6 @@
 void call_function_from_table_000d671a(int param_1)
 
 {
-  (*(code *)(&PTR_LAB_000fbd0c)[param_1 + -0x70])();
+  (*(code *)TBL_000fbd0c[param_1 + -0x70])();
   return;
 }

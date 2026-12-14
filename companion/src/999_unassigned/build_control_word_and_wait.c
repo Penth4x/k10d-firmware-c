@@ -30,10 +30,12 @@ void build_control_word_and_wait(void)
   undefined1 *puVar6;
   undefined4 *puVar7;
   undefined4 uVar8;
-  undefined1 auStack_214 [256];
-  undefined1 auStack_114 [256];
-  
-  puVar6 = auStack_214;
+  /* stock frame offsets 0x214..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    undefined1 auStack_214[256];
+    undefined1 auStack_114[256];
+  } frame_;
+  puVar6 = frame_.auStack_214;
   uVar5 = 0;
   iVar3 = (int)(uint)IO8(0x3c190) >> 6;
   if ((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x16')) {
@@ -59,7 +61,7 @@ void build_control_word_and_wait(void)
       uVar1 = IO16(0x52);
     } while (0xff05 - uVar4 < (uint)uVar1);
   }
-  write_32_shorts_via_mmio((int)auStack_214);
+  write_32_shorts_via_mmio((int)frame_.auStack_214);
   if (((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\v')) ||
      ((IO8(0x3c492) == '\f' || ((IO8(0x3c492) == '\x0f' || (IO8(0x3c492) == '\x16')))))) {
     uVar1 = IO16(0x52);
@@ -68,13 +70,13 @@ void build_control_word_and_wait(void)
         uVar1 = IO16(0x52);
       } while (0xfc49 - uVar4 < (uint)uVar1);
     }
-    write_32_shorts_via_mmio((int)auStack_114);
+    write_32_shorts_via_mmio((int)frame_.auStack_114);
     uVar5 = 1;
   }
   bVar2 = IO8(0x57);
   IO8(0x57) = bVar2 & 0xfd;
   companion_write_ps(*puVar7);
-  compute_16_sample_histograms((int)auStack_214,(int)auStack_114,uVar5);
+  compute_16_sample_histograms((int)frame_.auStack_214,(int)frame_.auStack_114,uVar5);
   poll_and_average_status_bytes();
   return;
 }

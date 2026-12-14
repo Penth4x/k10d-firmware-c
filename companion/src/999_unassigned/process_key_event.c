@@ -28,13 +28,15 @@ void process_key_event(void)
   undefined4 uVar5;
   undefined4 *puVar6;
   undefined4 *puVar7;
-  undefined4 uStack_21c;
-  undefined1 auStack_218 [256];
-  undefined1 auStack_118 [256];
-  
-  puVar7 = &uStack_21c;
-  puVar6 = &uStack_21c;
-  uStack_21c = companion_read_ps();
+  /* stock frame offsets 0x21c..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    undefined4 uStack_21c;
+    undefined1 auStack_218[256];
+    undefined1 auStack_118[256];
+  } frame_;
+  puVar7 = &frame_.uStack_21c;
+  puVar6 = &frame_.uStack_21c;
+  frame_.uStack_21c = companion_read_ps();
   __DI();
   uVar5 = 0;
   if ((IO8(0x3c4de) & 0x10) == 0) {
@@ -67,20 +69,20 @@ void process_key_event(void)
   while (0xff69 < uVar3) {
     uVar3 = IO16(0x52);
   }
-  write_32_shorts_via_mmio((int)auStack_218);
+  write_32_shorts_via_mmio((int)frame_.auStack_218);
   if ((((IO8(0x3c492) == '\x03') || (IO8(0x3c492) == '\x05')) || (IO8(0x3c493) == '\b')) ||
      (IO8(0x3c493) == '\n')) {
     uVar3 = IO16(0x52);
     while (0xfcad < uVar3) {
       uVar3 = IO16(0x52);
     }
-    write_32_shorts_via_mmio((int)auStack_118);
+    write_32_shorts_via_mmio((int)frame_.auStack_118);
     uVar5 = 1;
   }
   bVar2 = IO8(0x57);
   IO8(0x57) = bVar2 & 0xfd;
-  companion_write_ps(uStack_21c);
-  compute_16_sample_histograms((int)auStack_218,(int)auStack_118,uVar5);
+  companion_write_ps(frame_.uStack_21c);
+  compute_16_sample_histograms((int)frame_.auStack_218,(int)frame_.auStack_118,uVar5);
   poll_and_average_status_bytes();
   return;
 }

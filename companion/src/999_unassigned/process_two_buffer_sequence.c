@@ -26,10 +26,12 @@ void process_two_buffer_sequence(int param_1,int param_2)
   undefined1 *puVar3;
   undefined4 *puVar4;
   undefined4 uVar5;
-  undefined1 auStack_218 [256];
-  undefined1 auStack_118 [256];
-  
-  puVar3 = auStack_218;
+  /* stock frame offsets 0x218..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    undefined1 auStack_218[256];
+    undefined1 auStack_118[256];
+  } frame_;
+  puVar3 = frame_.auStack_218;
   set_flag_and_call_helper_000db7a8();
   puVar4 = (undefined4 *)(puVar3 + -4);
   uVar5 = companion_read_ps();
@@ -53,13 +55,13 @@ void process_two_buffer_sequence(int param_1,int param_2)
     while (0xff69 < uVar2) {
       uVar2 = IO16(0x52);
     }
-    write_32_shorts_via_mmio((int)auStack_218);
+    write_32_shorts_via_mmio((int)frame_.auStack_218);
     uVar2 = IO16(0x52);
     while (0xfcad < uVar2) {
       uVar2 = IO16(0x52);
     }
-    write_32_shorts_via_mmio((int)auStack_118);
-    compute_16_sample_histograms((int)auStack_218,(int)auStack_118,1);
+    write_32_shorts_via_mmio((int)frame_.auStack_118);
+    compute_16_sample_histograms((int)frame_.auStack_218,(int)frame_.auStack_118,1);
     poll_and_average_status_bytes();
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 & 0xfd;

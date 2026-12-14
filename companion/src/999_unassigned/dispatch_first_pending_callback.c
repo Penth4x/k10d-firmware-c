@@ -32,7 +32,7 @@ void dispatch_first_pending_callback(void)
   do {
     iVar4 = iVar5 + -4;
     bVar1 = 3 < iVar5;
-    *(uint32_t *)((int)auStack_50 + iVar5) = *(uint32_t *)((int)&PTR_FUN_000faebc + iVar5);
+    *(uint32_t *)((int)auStack_50 + iVar5) = *(uint32_t *)((int)TBL_000faebc + iVar5);
     iVar5 = iVar4;
   } while (bVar1 && iVar4 != 0);
   if (((DAT_0003c022 & 1) != 0) && ((DAT_0003ce00 & 0xe0) == 0)) {

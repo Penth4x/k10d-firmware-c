@@ -25,11 +25,13 @@ uint32_t configure_parameter_blocks(void)
   undefined4 uVar3;
   int iVar4;
   int *piVar5;
-  undefined1 auStack_20 [4];
-  undefined4 uStack_1c;
-  
-  piVar5 = (int *)auStack_20;
-  uStack_1c = 0xe;
+  /* stock frame offsets 0x20..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    undefined1 auStack_20[4];
+    undefined4 uStack_1c;
+  } frame_;
+  piVar5 = (int *)frame_.auStack_20;
+  frame_.uStack_1c = 0xe;
   check_two_flag_conditions_000cc6f0();
   if (IO16(0x3ce7c) != 0) {
     do {
@@ -110,12 +112,12 @@ uint32_t configure_parameter_blocks(void)
       uVar3 = build_structured_message_buffer(8,0x110,(uint16_t *)uVar3);
       build_structured_message_buffer(9,0x119,(uint16_t *)uVar3);
     }
-    uStack_1c = 0xc;
+    frame_.uStack_1c = 0xc;
   }
   __set_il(0x15);
   bVar1 = IO8(0xd1);
   IO8(0xd1) = bVar1 | 1;
   bVar1 = IO8(0xf6);
   IO8(0xf6) = bVar1 | 0x80;
-  return uStack_1c;
+  return frame_.uStack_1c;
 }

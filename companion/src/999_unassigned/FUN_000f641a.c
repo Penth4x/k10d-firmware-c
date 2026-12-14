@@ -12,11 +12,13 @@ void FUN_000f641a(void)
 {
   ushort uVar1;
   uintptr_t sp;
-  int iStack_18;
-  int iStack_14;
-  int iStack_10;
-  int iStack_c;
-  
+  /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    int iStack_18;
+    int iStack_14;
+    int iStack_10;
+    int iStack_c;
+  } frame_;
   if ((DAT_0003c392 == '\x02') && ((DAT_0003c391 & 8) == 0)) {
     if (DAT_0003c4a5 == '\0') {
       FUN_000f667c();
@@ -36,15 +38,15 @@ void FUN_000f641a(void)
         if (((DAT_0003c030 & 1) == 0) && (DAT_0003c3af == '\x01')) {
           uVar1 = (ushort)DAT_0003c39b;
         }
-        split_value_into_digits(uVar1,&iStack_18,(DAT_0003c4d0 & 3) >> 1);
-        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faa82)[iStack_18],((uint8_t *)&DAT_000faa91)[iStack_18],
-                     ((uint8_t *)&DAT_000faaa0)[iStack_18],((uint8_t *)&DAT_000faaaf)[iStack_18]);
-        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faabe)[iStack_14],((uint8_t *)&DAT_000faacd)[iStack_14],
-                     ((uint8_t *)&DAT_000faadc)[iStack_14],((uint8_t *)&DAT_000faaeb)[iStack_14]);
-        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faafa)[iStack_10],((uint8_t *)&DAT_000fab09)[iStack_10],
-                     ((uint8_t *)&DAT_000fab18)[iStack_10],((uint8_t *)&DAT_000fab27)[iStack_10]);
-        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000fab36)[iStack_c],((uint8_t *)&DAT_000fab45)[iStack_c],((uint8_t *)&DAT_000fab54)[iStack_c],
-                     ((uint8_t *)&DAT_000fab63)[iStack_c]);
+        split_value_into_digits(uVar1,&frame_.iStack_18,(DAT_0003c4d0 & 3) >> 1);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faa82)[frame_.iStack_18],((uint8_t *)&DAT_000faa91)[frame_.iStack_18],
+                     ((uint8_t *)&DAT_000faaa0)[frame_.iStack_18],((uint8_t *)&DAT_000faaaf)[frame_.iStack_18]);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faabe)[frame_.iStack_14],((uint8_t *)&DAT_000faacd)[frame_.iStack_14],
+                     ((uint8_t *)&DAT_000faadc)[frame_.iStack_14],((uint8_t *)&DAT_000faaeb)[frame_.iStack_14]);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faafa)[frame_.iStack_10],((uint8_t *)&DAT_000fab09)[frame_.iStack_10],
+                     ((uint8_t *)&DAT_000fab18)[frame_.iStack_10],((uint8_t *)&DAT_000fab27)[frame_.iStack_10]);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000fab36)[frame_.iStack_c],((uint8_t *)&DAT_000fab45)[frame_.iStack_c],((uint8_t *)&DAT_000fab54)[frame_.iStack_c],
+                     ((uint8_t *)&DAT_000fab63)[frame_.iStack_c]);
       }
     }
   }

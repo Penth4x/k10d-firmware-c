@@ -27,9 +27,12 @@ uint32_t select_min_value_from_table(void)
   uint uVar8;
   uint uVar9;
   uintptr_t sp;
-  uint auStack_90 [17];
-  uint auStack_4c [11];
-  uint auStack_20 [3];
+  /* stock frame offsets 0x90..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint auStack_90[17];
+    uint auStack_4c[11];
+    uint auStack_20[3];
+  } frame_;
   int iVar5;
   
   uVar9 = 0x12;
@@ -59,25 +62,25 @@ LAB_000d473a:
     if (DAT_0003cc6f == uVar9) {
       uVar7 = uVar7 + (uint)DAT_0003f424 + (uint)DAT_0003cc6c;
     }
-    *(uint *)((int)auStack_90 + iVar3) = uVar7;
+    *(uint *)((int)frame_.auStack_90 + iVar3) = uVar7;
     iVar5 = iVar2;
     iVar4 = iVar4 + -2;
     iVar3 = iVar3 + -4;
     if (iVar2 == 0) {
       uVar9 = (uint)DAT_0003f471;
       iVar3 = 0xc;
-      auStack_20[2] = 4;
+      frame_.auStack_20[2] = 4;
       iVar5 = 0x30;
       iVar4 = 0x18;
       do {
         iVar3 = iVar3 + -1;
         iVar2 = iVar5 + -4;
         uVar7 = (uint)*(byte *)(iVar4 + 0xfb31a);
-        if ((int)auStack_90[*(byte *)(iVar4 + 0xfb31a) + 1] <
-            (int)(auStack_90[*(byte *)(iVar4 + 0xfb31b) + 1] + uVar9)) {
+        if ((int)frame_.auStack_90[*(byte *)(iVar4 + 0xfb31a) + 1] <
+            (int)(frame_.auStack_90[*(byte *)(iVar4 + 0xfb31b) + 1] + uVar9)) {
           uVar7 = (uint)*(byte *)(iVar4 + 0xfb31b);
         }
-        *(uint *)((int)auStack_4c + iVar5) = uVar7;
+        *(uint *)((int)frame_.auStack_4c + iVar5) = uVar7;
         iVar5 = iVar2;
         iVar4 = iVar4 + -2;
       } while (iVar2 != 0);
@@ -87,8 +90,8 @@ LAB_000d473a:
         if (iVar4 == 0x30) {
           uVar9 = (uint)DAT_0003f425;
         }
-        uVar8 = *(uint *)((int)auStack_4c + iVar5 + 8);
-        if ((int)auStack_90[uVar7 + 1] < (int)(auStack_90[uVar8 + 1] + uVar9)) {
+        uVar8 = *(uint *)((int)frame_.auStack_4c + iVar5 + 8);
+        if ((int)frame_.auStack_90[uVar7 + 1] < (int)(frame_.auStack_90[uVar8 + 1] + uVar9)) {
           uVar7 = uVar8;
         }
         iVar5 = iVar4;
