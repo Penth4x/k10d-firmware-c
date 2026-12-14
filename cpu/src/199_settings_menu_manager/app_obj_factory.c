@@ -37,7 +37,8 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   int off2;
   uintptr_t sp_unused;
   int *local_base;
-  uint64_t sub_ret;
+  int sub_ret;                     /* stock returns a plain int (r4); the
+                                     64-bit type was a decompiler artifact */
   void *result;
   uint8_t local_buf [8];
   int obj_fields [10];             /* stock frame Stack_60..Stack_3a: the descriptor copy loop fills all of it;
@@ -60,9 +61,15 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   if (desc_w2 != desc_w1) {
     local_base = (int *)local_buf;
     do {
+      /* stock disasm 0x1049582e-0x10495836: the helper's int result (r4 =
+         *obj_fields - 4) is used DIRECTLY as a pointer (ld @r4,r1; ld @r1,r12)
+         — there is no 64-bit return and no >>0x20. The old form
+         `entry = *(int *)((ulonglong)sub_ret >> 0x20)` read a phantom high
+         half: gcc correctly zero-extends (hi=0) -> entry=*(int*)0; fcc's
+         codegen left r5 stale, which masked it (coincidental register
+         crossover). */
       sub_ret = subtract_four_from_pointer(obj_fields);
-      tmp_c = (void *)sub_ret;
-      entry = (uint *)*(int *)((ulonglong)sub_ret >> 0x20);
+      entry = *(int **)(uintptr_t)sub_ret;
       if ((*entry & 0xffff0000) == ((uint)type_tag & 0xffff0000)) break;
       tmp_b = (void *)0x0;
       swap_first_word_and_call(scratch_buf,obj_fields);
