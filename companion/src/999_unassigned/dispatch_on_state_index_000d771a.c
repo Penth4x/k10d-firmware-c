@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_state_index_000d771a(void)
 
 {
-  switch(DAT_0003c3f6) {
+  switch(IO8(0x3c3f6)) {
   case 0:
     FUN_000ed66c();
     break;

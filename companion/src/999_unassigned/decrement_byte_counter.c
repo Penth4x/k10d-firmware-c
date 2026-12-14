@@ -11,18 +11,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int decrement_byte_counter(void)
 
 {
   int iVar1;
   
-  if (DAT_0003c45d == 0) {
+  if (IO8(0x3c45d) == 0) {
     iVar1 = 0;
   }
   else {
-    iVar1 = DAT_0003c45d - 1;
+    iVar1 = IO8(0x3c45d) - 1;
   }
-  DAT_0003c45d = (signed char)iVar1;
+  IO8(0x3c45d) = (signed char)iVar1;
   return iVar1;
 }

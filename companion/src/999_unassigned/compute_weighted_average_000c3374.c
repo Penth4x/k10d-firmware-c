@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_weighted_average_000c3374(int param_1)
 

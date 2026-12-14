@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_bit_and_branch_on_flags(void)
 
 {
   clear_state_flags_and_set_bit();
-  DAT_0003c4bf = DAT_0003c4bf & 0xf7;
-  if ((DAT_0003c491 & 1) == 0) {
-    if ((DAT_0003c030 & 4) != 0) {
-      DAT_0003c028 = DAT_0003c028 | 2;
+  IO8(0x3c4bf) = IO8(0x3c4bf) & 0xf7;
+  if ((IO8(0x3c491) & 1) == 0) {
+    if ((IO8(0x3c030) & 4) != 0) {
+      IO8(0x3c028) = IO8(0x3c028) | 2;
     }
-    if ((DAT_0003c393 & 8) != 0) {
-      DAT_0003c4d0 = DAT_0003c4d0 | 2;
+    if ((IO8(0x3c393) & 8) != 0) {
+      IO8(0x3c4d0) = IO8(0x3c4d0) | 2;
     }
     FUN_000f641a();
   }

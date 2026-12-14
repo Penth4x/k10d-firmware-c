@@ -11,7 +11,10 @@
 void FUN_000ed71e(void)
 
 {
+  byte bVar1;
+  
   FUN_000ed66c();
-  _DAT_0000000f = CONCAT13(IO8(0xf),DAT_0000000f_1) | 0x18000000;
+  bVar1 = IO8(0xf);
+  IO8(0xf) = bVar1 | 0x18;
   return;
 }

@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void adjust_dat_0003c48b_by_param(short param_1)
 
 {
-  DAT_0003c48b = clamp_value_to_range_000d9ac0((int)(short)((ushort)DAT_0003c48b + param_1 * -4),0x28,0x58);
+  IO8(0x3c48b) = clamp_value_to_range_000d9ac0((int)(short)((ushort)IO8(0x3c48b) + param_1 * -4),0x28,0x58);
   return;
 }

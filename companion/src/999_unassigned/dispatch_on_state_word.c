@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_on_state_word(void)
 
 {
-  switch(DAT_0003c219) {
+  switch(IO8(0x3c219)) {
   case 0x10:
-    if ((DAT_0003c003 & 0x10) == 0) {
+    if ((IO8(0x3c003) & 0x10) == 0) {
       reset_state_by_mode(0,0);
     }
     else {
@@ -34,7 +35,7 @@ void dispatch_on_state_word(void)
     process_camera_state_flags_000c4a56();
     break;
   case 0x13:
-    _DAT_0003c21e = check_and_run_two_routines(_DAT_0003c21a,_DAT_0003c21e);
+    IO16(0x3c21e) = check_and_run_two_routines(IO16(0x3c21a),IO16(0x3c21e));
     break;
   case 0x15:
     dispatch_state_machine_000e8c68();

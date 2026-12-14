@@ -11,19 +11,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t select_state_by_flags(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 1;
-  if ((DAT_0003c127 & 1) == 0) {
-    if ((DAT_0003c127 & 8) == 0) {
-      if (((DAT_0003c127 & 2) == 0) && ((DAT_0003c127 & 4) == 0)) {
+  if ((IO8(0x3c127) & 1) == 0) {
+    if ((IO8(0x3c127) & 8) == 0) {
+      if (((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 4) == 0)) {
         uVar1 = 4;
       }
-      else if ((DAT_0003c126 & 2) == 0) {
+      else if ((IO8(0x3c126) & 2) == 0) {
         uVar1 = 2;
       }
       else {
@@ -34,7 +35,7 @@ uint32_t select_state_by_flags(void)
       compute_clamped_scaled_value();
     }
   }
-  else if (DAT_0003c3b5 == '\x01') {
+  else if (IO8(0x3c3b5) == '\x01') {
     uVar1 = 2;
   }
   else {

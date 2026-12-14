@@ -14,23 +14,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_sign_and_zero_flags(int param_1)
 
 {
-  int iVar1;
-  uint8_t local_5;
+  byte bVar1;
+  int iVar2;
+  undefined1 local_5;
   
-  iVar1 = param_1;
+  iVar2 = param_1;
   if (param_1 < 0) {
-    iVar1 = (int)(short)-(short)param_1;
+    iVar2 = (int)(short)-(short)param_1;
   }
-  if (_DAT_0003f37e < iVar1) {
-    iVar1 = (int)_DAT_0003f37e;
+  if (IO16(0x3f37e) < iVar2) {
+    iVar2 = (int)IO16(0x3f37e);
   }
-  if ((DAT_0003f363 & 0x80) == 0) {
+  if ((IO8(0x3f363) & 0x80) == 0) {
     if (param_1 < 0) {
       local_5 = local_5 | 1;
     }
@@ -44,16 +46,19 @@ void update_sign_and_zero_flags(int param_1)
   else {
     local_5 = local_5 | 1;
   }
-  if (iVar1 == 0) {
-    DAT_00000136 = DAT_00000136 | 2;
+  if (iVar2 == 0) {
+    bVar1 = IO8(0x136);
+    IO8(0x136) = bVar1 | 2;
   }
   else {
-    DAT_00000136 = DAT_00000136 & 0xfd;
+    bVar1 = IO8(0x136);
+    IO8(0x136) = bVar1 & 0xfd;
   }
-  if ((DAT_0003f36d & 1) != 0) {
-    iVar1 = 0;
+  if ((IO8(0x3f36d) & 1) != 0) {
+    iVar2 = 0;
   }
-  DAT_00000134 = (signed char)iVar1;
-  DAT_00000008 = DAT_00000008 & 0xdf | (local_5 & 1) << 5;
+  IO16(0x134) = (short)iVar2;
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 0xdf | (local_5 & 1) << 5;
   return;
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_clamped_index_000c7f98(int param_1)
 
@@ -20,11 +21,11 @@ void compute_clamped_index_000c7f98(int param_1)
   int iVar2;
   uint uVar3;
   
-  uVar1 = (uint)DAT_0003c480;
+  uVar1 = (uint)IO8(0x3c480);
   if (param_1 < 0) {
-    if (((((DAT_0003c440 != '\x04') || ((DAT_0003c58a & 0x80) == 0)) || ((DAT_0003c58b & 1) != 0))
-        && ((DAT_0003c440 != '\b' || ((DAT_0003c58a & 0x80) == 0)))) &&
-       ((DAT_0003c440 != '\a' || ((DAT_0003c58a & 0x80) == 0)))) {
+    if (((((IO8(0x3c440) != '\x04') || ((IO8(0x3c58a) & 0x80) == 0)) || ((IO8(0x3c58b) & 1) != 0))
+        && ((IO8(0x3c440) != '\b' || ((IO8(0x3c58a) & 0x80) == 0)))) &&
+       ((IO8(0x3c440) != '\a' || ((IO8(0x3c58a) & 0x80) == 0)))) {
       uVar3 = uVar1 & 3;
       if (uVar3 == 3) {
         iVar2 = uVar1 - 3;
@@ -39,17 +40,17 @@ void compute_clamped_index_000c7f98(int param_1)
         iVar2 = uVar1 - 4;
       }
       uVar1 = (param_1 + 1) * 4 + iVar2;
-      if (uVar1 <= DAT_0003c575) {
-        uVar1 = (uint)DAT_0003c576;
+      if (uVar1 <= IO8(0x3c575)) {
+        uVar1 = (uint)IO8(0x3c576);
       }
     }
   }
-  else if (((((DAT_0003c440 != '\x04') || ((DAT_0003c58a & 0x40) == 0)) || ((DAT_0003c58b & 1) != 0)
-            ) && ((DAT_0003c440 != '\b' || ((DAT_0003c58a & 0x40) == 0)))) &&
-          ((DAT_0003c440 != '\a' || ((DAT_0003c58a & 0x40) == 0)))) {
-    if (((((DAT_0003c118 & 0x20) == 0x20) && (uVar1 <= DAT_0003c576)) ||
-        ((DAT_0003c113 == '\x03' && (uVar1 <= DAT_0003c576)))) ||
-       ((DAT_0003c113 == '\x18' && (uVar1 <= DAT_0003c576)))) {
+  else if (((((IO8(0x3c440) != '\x04') || ((IO8(0x3c58a) & 0x40) == 0)) || ((IO8(0x3c58b) & 1) != 0)
+            ) && ((IO8(0x3c440) != '\b' || ((IO8(0x3c58a) & 0x40) == 0)))) &&
+          ((IO8(0x3c440) != '\a' || ((IO8(0x3c58a) & 0x40) == 0)))) {
+    if (((((IO8(0x3c118) & 0x20) == 0x20) && (uVar1 <= IO8(0x3c576))) ||
+        ((IO8(0x3c113) == '\x03' && (uVar1 <= IO8(0x3c576))))) ||
+       ((IO8(0x3c113) == '\x18' && (uVar1 <= IO8(0x3c576))))) {
       uVar3 = uVar1 & 3;
       if (uVar3 == 3) {
         iVar2 = uVar1 + 1;
@@ -66,15 +67,15 @@ void compute_clamped_index_000c7f98(int param_1)
       uVar1 = iVar2 + (param_1 + -1) * 4;
     }
     else {
-      if (uVar1 <= DAT_0003c575) {
-        uVar1 = (uint)DAT_0003c575;
+      if (uVar1 <= IO8(0x3c575)) {
+        uVar1 = (uint)IO8(0x3c575);
       }
       uVar1 = uVar1 + param_1 * 4;
     }
-    if (DAT_0003c577 <= uVar1) {
-      uVar1 = (uint)DAT_0003c577;
+    if (IO8(0x3c577) <= uVar1) {
+      uVar1 = (uint)IO8(0x3c577);
     }
   }
-  DAT_0003c481 = (signed char)uVar1;
+  IO8(0x3c481) = (signed char)uVar1;
   return;
 }

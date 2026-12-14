@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void call_three_times_with_constants(void)
 
 {
-  update_bitmask_from_params(0,1,DAT_0003f38b);
-  update_bitmask_from_params(0,3,DAT_0003f38d);
-  update_bitmask_from_params(1,1,DAT_0003f389);
+  update_bitmask_from_params(0,1,IO8(0x3f38b));
+  update_bitmask_from_params(0,3,IO8(0x3f38d));
+  update_bitmask_from_params(1,1,IO8(0x3f389));
   return;
 }

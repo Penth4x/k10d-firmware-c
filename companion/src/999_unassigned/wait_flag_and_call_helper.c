@@ -13,20 +13,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_flag_and_call_helper(void)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
-  do {
-    if ((DAT_000000c0 & 0x10) != 0) {
+  bVar1 = IO8(0xc0);
+  while( true ) {
+    if ((bVar1 & 0x10) != 0) {
       return;
     }
-  } while ((DAT_0000014f & 0x10) == 0);
-  iVar1 = check_low_nibble_flag();
-  if (iVar1 == 0) {
-    DAT_0003c319 = 1;
+    bVar1 = IO8(0x14f);
+    if ((bVar1 & 0x10) != 0) break;
+    bVar1 = IO8(0xc0);
   }
+  iVar2 = check_low_nibble_flag();
+  if (iVar2 != 0) {
+    return;
+  }
+  IO8(0x3c319) = 1;
   return;
 }

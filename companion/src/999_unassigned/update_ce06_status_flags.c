@@ -14,41 +14,43 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_ce06_status_flags(int param_1)
 
 {
   byte bVar1;
-  int iVar2;
+  byte bVar2;
+  int iVar3;
   
-  iVar2 = read_bits_4_to_6_of_dat_0003c037();
-  if (iVar2 == 0) {
-    DAT_0003ce05 = DAT_0003ce05 | 0x40;
-    bVar1 = DAT_0003ce06;
-    if ((DAT_0003ce08 & 8) != 0) {
-      DAT_0003ce08 = DAT_0003ce08 & 0xf7;
-      DAT_0003ce06 = DAT_0003ce06 & 0x7f;
+  iVar3 = read_bits_4_to_6_of_dat_0003c037();
+  if (iVar3 == 0) {
+    IO8(0x3ce05) = IO8(0x3ce05) | 0x40;
+    bVar2 = IO8(0x3ce06);
+    if ((IO8(0x3ce08) & 8) != 0) {
+      IO8(0x3ce08) = IO8(0x3ce08) & 0xf7;
+      IO8(0x3ce06) = IO8(0x3ce06) & 0x7f;
       extract_nibble_from_byte();
-      bVar1 = DAT_0003ce06;
+      bVar2 = IO8(0x3ce06);
     }
   }
   else {
-    DAT_0003c180 = DAT_0003c180 & 0xf7;
-    DAT_0003ce01 = DAT_0003ce01 & 0x7f;
-    if (((DAT_0003ce00 & 0x40) != 0) && ((DAT_0003ce08 & 8) == 0)) {
-      DAT_0003ce08 = DAT_0003ce08 | 8;
+    IO8(0x3c180) = IO8(0x3c180) & 0xf7;
+    IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;
+    if (((IO8(0x3ce00) & 0x40) != 0) && ((IO8(0x3ce08) & 8) == 0)) {
+      IO8(0x3ce08) = IO8(0x3ce08) | 8;
       extract_nibble_from_byte();
     }
-    bVar1 = DAT_0003ce06;
-    if ((((DAT_0003f282 & 8) == 0) && ((DAT_00000005 & 4) == 0)) &&
-       ((param_1 != 0 || (iVar2 = check_two_flag_bits_000ce7a6(), bVar1 = DAT_0003ce06, iVar2 == 1)))) {
-      DAT_0003ce08 = DAT_0003ce08 & 0xef;
-      bVar1 = DAT_0003ce06 | 0x80;
-      if ((DAT_0003ce00 & 8) == 0) {
-        bVar1 = DAT_0003ce06 & 0xbf | 0x80;
+    bVar2 = IO8(0x3ce06);
+    if ((((IO8(0x3f282) & 8) == 0) && (bVar1 = IO8(0x5), (bVar1 & 4) == 0)) &&
+       ((param_1 != 0 || (iVar3 = check_two_flag_bits_000ce7a6(), bVar2 = IO8(0x3ce06), iVar3 == 1)))) {
+      IO8(0x3ce08) = IO8(0x3ce08) & 0xef;
+      bVar2 = IO8(0x3ce06) | 0x80;
+      if ((IO8(0x3ce00) & 8) == 0) {
+        bVar2 = IO8(0x3ce06) & 0xbf | 0x80;
       }
     }
   }
-  DAT_0003ce06 = bVar1;
+  IO8(0x3ce06) = bVar2;
   return;
 }

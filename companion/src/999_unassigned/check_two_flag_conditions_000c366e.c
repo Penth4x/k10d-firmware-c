@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_two_flag_conditions_000c366e(void)
 
 {
-  if (((DAT_0003c58b & 2) == 0) && ((DAT_0003c4d6 & 0x40) != 0)) {
+  if (((IO8(0x3c58b) & 2) == 0) && ((IO8(0x3c4d6) & 0x40) != 0)) {
     FUN_000c3688(1);
   }
   return;

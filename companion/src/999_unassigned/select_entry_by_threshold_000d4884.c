@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int select_entry_by_threshold_000d4884(int param_1)
 
@@ -23,12 +24,12 @@ int select_entry_by_threshold_000d4884(int param_1)
   int iVar5;
   int iVar4;
   
-  DAT_0003cc6c = 0;
+  IO8(0x3cc6c) = 0;
   iVar2 = param_1;
-  if (((DAT_0003ce06 & 0x20) != 0) || ((DAT_0003ce05 & 1) != 0)) {
-    if ((ushort)((ushort)DAT_0003ce12 + (ushort)DAT_0003ce13) < *(ushort *)(param_1 * 2 + 0x3cc32))
+  if (((IO8(0x3ce06) & 0x20) != 0) || ((IO8(0x3ce05) & 1) != 0)) {
+    if ((ushort)((ushort)IO8(0x3ce12) + (ushort)IO8(0x3ce13)) < *(ushort *)(param_1 * 2 + 0x3cc32))
     {
-      iVar1 = DAT_0003cc6f - 1;
+      iVar1 = IO8(0x3cc6f) - 1;
       iVar4 = 0x11;
       iVar5 = 0x22;
       do {
@@ -37,7 +38,7 @@ int select_entry_by_threshold_000d4884(int param_1)
           if ((iVar3 == iVar1) &&
              (iVar2 = iVar1,
              *(ushort *)(iVar1 * 2 + 0x3cc32) <=
-             (ushort)((ushort)DAT_0003ce12 + (ushort)DAT_0003ce13))) break;
+             (ushort)((ushort)IO8(0x3ce12) + (ushort)IO8(0x3ce13)))) break;
           if (*(ushort *)(((uint8_t *)&DAT_0003cc30) + iVar5) < *(ushort *)(param_1 * 2 + 0x3cc32)) {
             param_1 = iVar3;
           }
@@ -47,7 +48,7 @@ int select_entry_by_threshold_000d4884(int param_1)
         iVar5 = iVar5 + -2;
       } while (iVar3 != 0);
     }
-    DAT_0003cc6c = DAT_0003f470;
+    IO8(0x3cc6c) = IO8(0x3f470);
   }
   return iVar2;
 }

@@ -12,47 +12,48 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void map_index_to_level(int param_1)
 
 {
-  if (DAT_0003c3ac == '\0') {
+  if (IO8(0x3c3ac) == '\0') {
     if (param_1 < 5) {
-      DAT_0003c450 = 0;
+      IO8(0x3c450) = 0;
     }
     else if (param_1 < 9) {
-      DAT_0003c450 = 1;
+      IO8(0x3c450) = 1;
     }
     else if (param_1 < 0xd) {
-      DAT_0003c450 = 2;
+      IO8(0x3c450) = 2;
     }
     else if (param_1 < 0x11) {
-      DAT_0003c450 = 3;
+      IO8(0x3c450) = 3;
     }
     else {
-      DAT_0003c450 = 6;
+      IO8(0x3c450) = 6;
     }
   }
   else if (param_1 < 4) {
-    DAT_0003c450 = 0;
+    IO8(0x3c450) = 0;
   }
   else if (param_1 < 6) {
-    DAT_0003c450 = 1;
+    IO8(0x3c450) = 1;
   }
   else if (param_1 < 9) {
-    DAT_0003c450 = 2;
+    IO8(0x3c450) = 2;
   }
   else if (param_1 < 0xc) {
-    DAT_0003c450 = 3;
+    IO8(0x3c450) = 3;
   }
   else if (param_1 < 0xe) {
-    DAT_0003c450 = 4;
+    IO8(0x3c450) = 4;
   }
   else if (param_1 < 0x11) {
-    DAT_0003c450 = 5;
+    IO8(0x3c450) = 5;
   }
   else {
-    DAT_0003c450 = 6;
+    IO8(0x3c450) = 6;
   }
   return;
 }

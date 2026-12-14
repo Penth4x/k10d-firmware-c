@@ -11,15 +11,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char map_global_value_to_char(void)
 
 {
   signed char cVar1;
   
-  if (DAT_0003c564 < 0xa4) {
-    if (-(uint)DAT_0003c564 + 0xa4 < 0x29) {
-      cVar1 = s_0000000000000000_000f9c88[-(uint)DAT_0003c564 + 0x1c];
+  if (IO8(0x3c564) < 0xa4) {
+    if (-(uint)IO8(0x3c564) + 0xa4 < 0x29) {
+      cVar1 = s_0000000000000000_000f9c88[-(uint)IO8(0x3c564) + 0x1c];
     }
     else {
       cVar1 = ' ';

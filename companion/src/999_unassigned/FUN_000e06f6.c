@@ -4,25 +4,33 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint FUN_000e06f6(void)
 
 {
-  if (((DAT_0003c126 & 0x20) != 0) && ((DAT_0003c143 & 0x40) != 0)) {
-    if ((DAT_0003c02f & 1) == 0) {
+  byte bVar1;
+  
+  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+    if ((IO8(0x3c02f) & 1) == 0) {
       poll_byte_until_change();
-      if ((DAT_00000008 & 2) == 0) {
-        if ((DAT_0003f3f2 & 2) == 0) {
+      bVar1 = IO8(0x8);
+      if ((bVar1 & 2) == 0) {
+        if ((IO8(0x3f3f2) & 2) == 0) {
           dispatch_on_state_flags_000e223e();
         }
       }
-      else if ((DAT_00000008 & 4) != 0) {
-        clear_flag_bit1_in_global();
+      else {
+        bVar1 = IO8(0x8);
+        if ((bVar1 & 4) != 0) {
+          clear_flag_bit1_in_global();
+        }
       }
     }
     else {
       clear_flag_bit1_in_global();
     }
   }
-  return (DAT_00000008 & 3) >> 1;
+  bVar1 = IO8(0x8);
+  return (bVar1 & 3) >> 1;
 }

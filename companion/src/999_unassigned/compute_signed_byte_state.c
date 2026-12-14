@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_signed_byte_state(void)
 
@@ -22,20 +23,20 @@ void compute_signed_byte_state(void)
   int iVar1;
   uint uVar2;
   
-  if ((DAT_0003c129 & 1) == 0) {
-    if (((((DAT_0003c440 == '\x02') || (DAT_0003c440 == '\x04')) || (DAT_0003c440 == '\b')) &&
-        (DAT_0003c480 == DAT_0003c576)) || (DAT_0003c565 == DAT_0003c576)) {
-      DAT_0003c579 = '\0';
+  if ((IO8(0x3c129) & 1) == 0) {
+    if (((((IO8(0x3c440) == '\x02') || (IO8(0x3c440) == '\x04')) || (IO8(0x3c440) == '\b')) &&
+        (IO8(0x3c480) == IO8(0x3c576))) || (IO8(0x3c565) == IO8(0x3c576))) {
+      IO8(0x3c579) = '\0';
     }
-    else if (((DAT_0003c440 == '\a') && (DAT_0003c480 == DAT_0003c576)) ||
-            (DAT_0003c565 == DAT_0003c576)) {
-      DAT_0003c579 = '\0';
+    else if (((IO8(0x3c440) == '\a') && (IO8(0x3c480) == IO8(0x3c576))) ||
+            (IO8(0x3c565) == IO8(0x3c576))) {
+      IO8(0x3c579) = '\0';
     }
     else {
-      iVar1 = ((DAT_0003f323 + -0x4e + (uint)DAT_0003c565) - (int)DAT_0003c560) + (uint)DAT_0003c561
+      iVar1 = ((IO8(0x3f323) + -0x4e + (uint)IO8(0x3c565)) - (int)IO8(0x3c560)) + (uint)IO8(0x3c561)
       ;
       if (iVar1 < 1) {
-        DAT_0003c579 = '\0';
+        IO8(0x3c579) = '\0';
       }
       else {
         if (iVar1 < 0x11) {
@@ -47,14 +48,14 @@ void compute_signed_byte_state(void)
         else {
           uVar2 = 0;
         }
-        DAT_0003c579 = (signed char)iVar1 + (signed char)uVar2;
+        IO8(0x3c579) = (signed char)iVar1 + (signed char)uVar2;
       }
     }
   }
   else {
-    DAT_0003c579 = '\0';
-    if ((DAT_0003c440 == '\x11') || ((DAT_0003c127 & 1) != 0)) {
-      DAT_0003c579 = -1;
+    IO8(0x3c579) = '\0';
+    if ((IO8(0x3c440) == '\x11') || ((IO8(0x3c127) & 1) != 0)) {
+      IO8(0x3c579) = -1;
     }
   }
   return;

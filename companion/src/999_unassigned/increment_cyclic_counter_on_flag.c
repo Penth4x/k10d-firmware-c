@@ -13,16 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void increment_cyclic_counter_on_flag(void)
 
 {
   uint uVar1;
   
-  uVar1 = (uint)DAT_0003c49b;
-  if ((DAT_0003c035 & 8) == 0) {
-    if ((DAT_0003c4d5 & 1) == 0) {
-      DAT_0003c4d5 = DAT_0003c4d5 | 1;
+  uVar1 = (uint)IO8(0x3c49b);
+  if ((IO8(0x3c035) & 8) == 0) {
+    if ((IO8(0x3c4d5) & 1) == 0) {
+      IO8(0x3c4d5) = IO8(0x3c4d5) | 1;
       uVar1 = uVar1 + 1;
       if (2 < uVar1) {
         uVar1 = 0;
@@ -30,8 +31,8 @@ void increment_cyclic_counter_on_flag(void)
     }
   }
   else {
-    DAT_0003c4d5 = DAT_0003c4d5 & 0xfe;
+    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xfe;
   }
-  DAT_0003c49b = (signed char)uVar1;
+  IO8(0x3c49b) = (signed char)uVar1;
   return;
 }

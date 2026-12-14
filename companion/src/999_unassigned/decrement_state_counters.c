@@ -11,21 +11,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void decrement_state_counters(void)
 
 {
-  if (DAT_0003c492 == '\x06') {
-    DAT_0003c492 = '\x04';
+  if (IO8(0x3c492) == '\x06') {
+    IO8(0x3c492) = '\x04';
   }
-  else if (DAT_0003c492 == '\r') {
-    DAT_0003c492 = '\f';
+  else if (IO8(0x3c492) == '\r') {
+    IO8(0x3c492) = '\f';
   }
-  else if (DAT_0003c492 == '\x16') {
-    DAT_0003c492 = '\x0f';
+  else if (IO8(0x3c492) == '\x16') {
+    IO8(0x3c492) = '\x0f';
   }
-  if (DAT_0003c493 == '\n') {
-    DAT_0003c493 = '\b';
+  if (IO8(0x3c493) == '\n') {
+    IO8(0x3c493) = '\b';
   }
   return;
 }

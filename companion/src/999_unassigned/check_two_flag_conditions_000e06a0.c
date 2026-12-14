@@ -13,20 +13,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint check_two_flag_conditions_000e06a0(void)
 
 {
-  if (((DAT_0003c127 & 0x20) != 0) && ((DAT_0003c128 & 0x80) != 0)) {
-    if (((DAT_0003c12c & 2) == 0) || ((DAT_0003c02f & 1) != 0)) {
+  byte bVar1;
+  
+  if (((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) {
+    if (((IO8(0x3c12c) & 2) == 0) || ((IO8(0x3c02f) & 1) != 0)) {
       clear_bit2_and_bit7_flags();
     }
-    else if ((DAT_0000000b & 4) == 0) {
-      check_and_dispatch_state_flags();
-    }
-    else if ((DAT_00000008 & 4) != 0) {
-      clear_bit2_and_bit7_flags();
+    else {
+      bVar1 = IO8(0xb);
+      if ((bVar1 & 4) == 0) {
+        check_and_dispatch_state_flags();
+      }
+      else {
+        bVar1 = IO8(0x8);
+        if ((bVar1 & 4) != 0) {
+          clear_bit2_and_bit7_flags();
+        }
+      }
     }
   }
-  return (DAT_0000000b & 7) >> 2;
+  bVar1 = IO8(0xb);
+  return (bVar1 & 7) >> 2;
 }

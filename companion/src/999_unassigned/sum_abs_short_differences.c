@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint sum_abs_short_differences(ushort *param_1)
 
@@ -18,7 +19,7 @@ uint sum_abs_short_differences(ushort *param_1)
   uint uVar2;
   uint uVar3;
   
-  uVar2 = (uint)DAT_0003cd4d;
+  uVar2 = (uint)IO8(0x3cd4d);
   uVar3 = 0;
   do {
     iVar1 = (uint)*param_1 - (uint)param_1[1];

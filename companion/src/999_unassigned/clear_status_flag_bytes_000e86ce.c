@@ -11,24 +11,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_status_flag_bytes_000e86ce(void)
 
 {
-  DAT_0003c390 = 0;
-  DAT_0003c391 = 0;
-  DAT_0003c392 = 0;
-  DAT_0003c393 = 0;
-  DAT_0003c394 = 0;
-  DAT_0003c395 = 0;
-  DAT_0003c396 = 0;
-  DAT_0003c067 = DAT_0003c067 & 0xef;
-  DAT_0003c07e = DAT_0003c07e & 0x7f;
-  if ((DAT_0003c02f & 1) != 0) {
-    DAT_0003c3ab = 0;
-    DAT_0003c082 = 0;
+  IO8(0x3c390) = 0;
+  IO8(0x3c391) = 0;
+  IO8(0x3c392) = 0;
+  IO8(0x3c393) = 0;
+  IO8(0x3c394) = 0;
+  IO8(0x3c395) = 0;
+  IO8(0x3c396) = 0;
+  IO8(0x3c067) = IO8(0x3c067) & 0xef;
+  IO8(0x3c07e) = IO8(0x3c07e) & 0x7f;
+  if ((IO8(0x3c02f) & 1) != 0) {
+    IO8(0x3c3ab) = 0;
+    IO8(0x3c082) = 0;
   }
-  DAT_0003c07f = DAT_0003c07f & 0xdf;
-  DAT_0003c081 = 0;
+  IO8(0x3c07f) = IO8(0x3c07f) & 0xdf;
+  IO8(0x3c081) = 0;
   return;
 }

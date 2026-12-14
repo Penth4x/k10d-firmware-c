@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 byte update_state_flag_and_dispatch_000db35a(void)
 
@@ -20,42 +21,42 @@ byte update_state_flag_and_dispatch_000db35a(void)
   byte bVar1;
   byte bVar2;
   
-  bVar2 = DAT_0003c198;
-  if ((DAT_0003c036 & 1) == 0) {
-    bVar1 = DAT_0003c193 | 0x20;
-    if ((((DAT_0003c02f & 1) == 0) && ((DAT_0003c123 & 0x80) == 0)) && ((DAT_0003c395 & 0x10) == 0))
+  bVar2 = IO8(0x3c198);
+  if ((IO8(0x3c036) & 1) == 0) {
+    bVar1 = IO8(0x3c193) | 0x20;
+    if ((((IO8(0x3c02f) & 1) == 0) && ((IO8(0x3c123) & 0x80) == 0)) && ((IO8(0x3c395) & 0x10) == 0))
     {
-      if ((DAT_0003c198 & 0x40) == 0) {
-        DAT_0003c198 = 0x40;
-        DAT_0003c193 = bVar1;
+      if ((IO8(0x3c198) & 0x40) == 0) {
+        IO8(0x3c198) = 0x40;
+        IO8(0x3c193) = bVar1;
         FUN_000db3cc();
-        bVar2 = DAT_0003c198;
+        bVar2 = IO8(0x3c198);
       }
-      else if ((DAT_0003c193 & 0x80) == 0) {
-        DAT_0003c193 = bVar1;
-        if (((DAT_0003c198 & 0x20) != 0) &&
-           (bVar2 = DAT_0003c198 & 0xdf, (DAT_0003c198 & 0x10) == 0)) {
-          DAT_0003c198 = DAT_0003c198 & 0xd0;
+      else if ((IO8(0x3c193) & 0x80) == 0) {
+        IO8(0x3c193) = bVar1;
+        if (((IO8(0x3c198) & 0x20) != 0) &&
+           (bVar2 = IO8(0x3c198) & 0xdf, (IO8(0x3c198) & 0x10) == 0)) {
+          IO8(0x3c198) = IO8(0x3c198) & 0xd0;
           FUN_000db3cc();
-          bVar2 = DAT_0003c198;
+          bVar2 = IO8(0x3c198);
         }
       }
       else {
-        DAT_0003c193 = bVar1;
+        IO8(0x3c193) = bVar1;
         FUN_000db3cc();
-        bVar2 = DAT_0003c198;
+        bVar2 = IO8(0x3c198);
       }
     }
     else {
-      DAT_0003c193 = bVar1;
+      IO8(0x3c193) = bVar1;
       check_flag_and_call_helper_000db7e6();
-      bVar2 = DAT_0003c198;
+      bVar2 = IO8(0x3c198);
     }
   }
-  else if ((DAT_0003c193 & 0x20) != 0) {
+  else if ((IO8(0x3c193) & 0x20) != 0) {
     FUN_000db802();
-    bVar2 = DAT_0003c198;
+    bVar2 = IO8(0x3c198);
   }
-  DAT_0003c198 = bVar2;
-  return DAT_0003c193 >> 7;
+  IO8(0x3c198) = bVar2;
+  return IO8(0x3c193) >> 7;
 }

@@ -14,12 +14,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_delayed_action(int param_1)
 
 {
-  if ((((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) && ((DAT_0000004f & 4) != 0)) {
-    DAT_0000004f = DAT_0000004f & 0xfb;
+  byte bVar1;
+  
+  if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+     (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
+    bVar1 = IO8(0x4f);
+    IO8(0x4f) = bVar1 & 0xfb;
     if (param_1 == 1) {
       set_two_byte_state_pair_000ecd94();
     }

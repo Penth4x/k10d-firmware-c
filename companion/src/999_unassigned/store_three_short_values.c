@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,11 +21,11 @@ void store_three_short_values(int param_1)
 
 {
   param_1 = param_1 * 2;
-  _DAT_0003c830 = (int)*(short *)(param_1 + 0x3d000) << 8;
-  *(short *)(param_1 + 0x3d000) = _DAT_0003c814;
-  _DAT_0003c834 = (int)*(short *)(param_1 + 0x3d400) << 8;
-  *(short *)(param_1 + 0x3d400) = _DAT_0003c816;
-  _DAT_0003c880 = (int)*(short *)(param_1 + 0x3d800) << 8;
-  *(short *)(param_1 + 0x3d800) = _DAT_0003c818;
+  IO32(0x3c830) = (int)*(short *)(param_1 + 0x3d000) << 8;
+  *(short *)(param_1 + 0x3d000) = IO16(0x3c814);
+  IO32(0x3c834) = (int)*(short *)(param_1 + 0x3d400) << 8;
+  *(short *)(param_1 + 0x3d400) = IO16(0x3c816);
+  IO32(0x3c880) = (int)*(short *)(param_1 + 0x3d800) << 8;
+  *(short *)(param_1 + 0x3d800) = IO16(0x3c818);
   return;
 }

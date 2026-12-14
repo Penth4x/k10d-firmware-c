@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_bit_5_of_0x3c021_000e3aac(void)
 
 {
   write_two_bit_field_to_dat_0003c008(0);
-  DAT_0003c021 = DAT_0003c021 & 0xf3;
+  IO8(0x3c021) = IO8(0x3c021) & 0xf3;
   return;
 }

@@ -4,16 +4,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e9e28(void)
 
 {
-  bRam00000000 = bRam00000000 | 0x80;
+  byte bVar1;
+  
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x80;
   wait_if_flag_is_two();
   FUN_000e9c7a();
   wait_if_flag_is_two();
-  bRam00000000 = bRam00000000 & 0x7f;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0x7f;
   wait_if_flag_is_two();
-  DAT_0003c218 = DAT_0003c217;
+  IO8(0x3c218) = IO8(0x3c217);
   return;
 }

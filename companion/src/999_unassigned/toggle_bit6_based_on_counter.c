@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,16 +21,16 @@ void toggle_bit6_based_on_counter(void)
 {
   byte bVar1;
   
-  if (_DAT_0003f3b8 < _DAT_0003c806) {
-    bVar1 = DAT_0003c804 | 0x40;
-    if ((DAT_0003c804 & 0x20) != 0) {
-      DAT_0003c804 = DAT_0003c804 | 0xc0;
+  if (IO16(0x3f3b8) < IO16(0x3c806)) {
+    bVar1 = IO8(0x3c804) | 0x40;
+    if ((IO8(0x3c804) & 0x20) != 0) {
+      IO8(0x3c804) = IO8(0x3c804) | 0xc0;
       return;
     }
   }
   else {
-    bVar1 = DAT_0003c804 & 0xbf;
+    bVar1 = IO8(0x3c804) & 0xbf;
   }
-  DAT_0003c804 = bVar1 & 0x7f;
+  IO8(0x3c804) = bVar1 & 0x7f;
   return;
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool toggle_bit2_of_dat_ce09(void)
 
@@ -20,15 +21,15 @@ bool toggle_bit2_of_dat_ce09(void)
   bool bVar1;
   
   bVar1 = false;
-  if ((DAT_0003c036 & 1) == 0) {
-    bVar1 = (DAT_0003ce09 & 4) == 0;
+  if ((IO8(0x3c036) & 1) == 0) {
+    bVar1 = (IO8(0x3ce09) & 4) == 0;
     if (bVar1) {
-      DAT_0003ce09 = DAT_0003ce09 | 4;
+      IO8(0x3ce09) = IO8(0x3ce09) | 4;
       set_flag_and_call_helper_000d014c();
     }
   }
-  else if ((DAT_0003ce09 & 4) != 0) {
-    DAT_0003ce09 = DAT_0003ce09 & 0xfb;
+  else if ((IO8(0x3ce09) & 4) != 0) {
+    IO8(0x3ce09) = IO8(0x3ce09) & 0xfb;
     set_flag_and_call_helper_000d014c();
     bVar1 = true;
   }

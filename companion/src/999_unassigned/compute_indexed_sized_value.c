@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_indexed_sized_value(int param_1,uint param_2)
 
@@ -39,7 +40,7 @@ int compute_indexed_sized_value(int param_1,uint param_2)
       uStack_20 = (uint)(byte)((uint8_t *)&DAT_000f9cd8)[param_1];
       uVar6 = (uint)(byte)((uint8_t *)&DAT_000f9d08)[param_1];
       uVar2 = FUN_000c33be(param_1);
-      uVar5 = (uint)(byte)((byte *)LAB_000f9d38)[param_1];
+      uVar5 = (uint)(byte)((uint8_t *)&LAB_000f9d38)[param_1];
       uVar3 = negate_double_of_callee(param_1);
     }
   }

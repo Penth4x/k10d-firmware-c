@@ -11,14 +11,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_flag_if_bit6_set(void)
 
 {
-  if ((DAT_0003c128 & 0x40) != 0) {
-    _DAT_0003ce1c = 0;
+  if ((IO8(0x3c128) & 0x40) != 0) {
+    IO16(0x3ce1c) = 0;
     poll_keypad_with_retry(0x80,0x20);
   }
   return;

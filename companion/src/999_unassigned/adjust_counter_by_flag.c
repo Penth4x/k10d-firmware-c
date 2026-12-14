@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -18,13 +19,13 @@ void adjust_counter_by_flag(void)
 {
   byte bVar1;
   
-  if ((((DAT_0003c127 & 0x10) != 0) || ((DAT_0003c127 & 0x40) != 0)) ||
-     (bVar1 = DAT_0003f404, (DAT_0003c127 & 0x80) != 0)) {
-    bVar1 = DAT_0003c118;
+  if ((((IO8(0x3c127) & 0x10) != 0) || ((IO8(0x3c127) & 0x40) != 0)) ||
+     (bVar1 = IO8(0x3f404), (IO8(0x3c127) & 0x80) != 0)) {
+    bVar1 = IO8(0x3c118);
   }
-  _DAT_0003cc30 = _DAT_0003cc30 + (bVar1 & 0xf) * -4;
-  if (_DAT_0003cc30 < 0) {
-    _DAT_0003cc30 = 0;
+  IO16(0x3cc30) = IO16(0x3cc30) + (bVar1 & 0xf) * -4;
+  if (IO16(0x3cc30) < 0) {
+    IO16(0x3cc30) = 0;
   }
   return;
 }

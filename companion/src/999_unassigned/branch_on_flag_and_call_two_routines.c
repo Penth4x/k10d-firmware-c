@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void branch_on_flag_and_call_two_routines(void)
 
 {
-  if (DAT_0003c3ec == '\0') {
+  if (IO8(0x3c3ec) == '\0') {
     write_masked_field_and_call_two_routines(0x1d,0x280);
     write_masked_field_and_call_two_routines(0x1d,0);
     write_masked_field_and_call_two_routines(0xd,0);

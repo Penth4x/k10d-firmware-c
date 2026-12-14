@@ -14,25 +14,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_state_flags_and_copy_params(int param_1)
 
 {
-  if ((uint)DAT_0003cc6f == param_1 + 1U) {
-    DAT_0003cbef = DAT_0003cbef & 0xbf;
+  if ((uint)IO8(0x3cc6f) == param_1 + 1U) {
+    IO8(0x3cbef) = IO8(0x3cbef) & 0xbf;
   }
   else {
-    DAT_0003cbef = DAT_0003cbef | 0x40;
+    IO8(0x3cbef) = IO8(0x3cbef) | 0x40;
   }
-  DAT_0003cbef = DAT_0003cbef & 0xf0 | ((uint8_t *)&DAT_000fb334)[param_1] & 0xf;
-  DAT_0003cc6e = (uint8_t)(param_1 + 1U);
-  _DAT_0003cbf0 = *(uint16_t *)(param_1 * 2 + 0x3cbf2);
-  _DAT_0003cc30 = *(uint16_t *)(param_1 * 2 + 0x3cc32);
-  DAT_0003cb80 = *(uint8_t *)(param_1 + 0x3cb81);
-  DAT_0003cbd4 = *(uint8_t *)(param_1 + 0x3cbd5);
-  DAT_0003cb9b = *(uint8_t *)(param_1 + 0x3cb9c);
+  IO8(0x3cbef) = IO8(0x3cbef) & 0xf0 | ((uint8_t *)&DAT_000fb334)[param_1] & 0xf;
+  IO8(0x3cc6e) = (undefined1)(param_1 + 1U);
+  IO16(0x3cbf0) = *(undefined2 *)(param_1 * 2 + 0x3cbf2);
+  IO16(0x3cc30) = *(undefined2 *)(param_1 * 2 + 0x3cc32);
+  IO8(0x3cb80) = *(undefined1 *)(param_1 + 0x3cb81);
+  IO8(0x3cbd4) = *(undefined1 *)(param_1 + 0x3cbd5);
+  IO8(0x3cb9b) = *(undefined1 *)(param_1 + 0x3cb9c);
   accumulate_shifted_samples();
   return;
 }

@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_if_value_4_or_5(void)
 
 {
-  if ((DAT_0003c440 == '\x04') || (DAT_0003c440 == '\x05')) {
-    DAT_0003c440 = '\0';
-    DAT_0003c441 = 0;
+  if ((IO8(0x3c440) == '\x04') || (IO8(0x3c440) == '\x05')) {
+    IO8(0x3c440) = '\0';
+    IO8(0x3c441) = 0;
   }
   return;
 }

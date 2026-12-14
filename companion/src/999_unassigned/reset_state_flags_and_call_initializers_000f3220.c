@@ -12,17 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void reset_state_flags_and_call_initializers_000f3220(void)
 
 {
   clear_status_flag_bytes_000f329e();
   clear_flag_if_value_4_or_5();
-  DAT_0003c041 = 0;
-  DAT_0003c49a = 0;
-  DAT_0003c4d7 = DAT_0003c4d7 & 0x3f;
+  IO8(0x3c041) = 0;
+  IO8(0x3c49a) = 0;
+  IO8(0x3c4d7) = IO8(0x3c4d7) & 0x3f;
   clear_byte_range_at_0x3c390();
-  DAT_0003c410 = DAT_0003c410 & 1 | 0x2c;
-  DAT_0003c411 = 0;
+  IO8(0x3c410) = IO8(0x3c410) & 1 | 0x2c;
+  IO8(0x3c411) = 0;
   return;
 }

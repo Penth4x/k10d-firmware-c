@@ -10,23 +10,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_bit1_flag_pair(void)
 
 {
-  if ((DAT_0003c035 & 4) == 0) {
-    if ((DAT_0003c4d5 & 2) == 0) {
-      DAT_0003c4d5 = DAT_0003c4d5 | 2;
-      if (DAT_0003c49b == '\0') {
-        DAT_0003c49b = '\x02';
+  if ((IO8(0x3c035) & 4) == 0) {
+    if ((IO8(0x3c4d5) & 2) == 0) {
+      IO8(0x3c4d5) = IO8(0x3c4d5) | 2;
+      if (IO8(0x3c49b) == '\0') {
+        IO8(0x3c49b) = '\x02';
       }
       else {
-        DAT_0003c49b = DAT_0003c49b + -1;
+        IO8(0x3c49b) = IO8(0x3c49b) + -1;
       }
     }
   }
   else {
-    DAT_0003c4d5 = DAT_0003c4d5 & 0xfd;
+    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xfd;
   }
   return;
 }

@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void call_if_flag_0x12_set(void)
 
 {
-  if (DAT_0003c493 == '\x12') {
+  if (IO8(0x3c493) == '\x12') {
     set_flag_and_call_helper_000db7a8();
   }
   return;

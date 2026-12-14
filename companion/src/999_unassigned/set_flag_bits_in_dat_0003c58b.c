@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_bits_in_dat_0003c58b(int param_1)
 
 {
   if (param_1 == 0) {
-    DAT_0003c58b = DAT_0003c58b | 8;
+    IO8(0x3c58b) = IO8(0x3c58b) | 8;
   }
-  DAT_0003c58b = DAT_0003c58b & 0xbe | 0x80;
+  IO8(0x3c58b) = IO8(0x3c58b) & 0xbe | 0x80;
   return;
 }

@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_value_if_flags_set(void)
 
 {
-  if (((DAT_0003f504 & 8) != 0) && ((DAT_0003c021 & 0x40) != 0)) {
-    DAT_00000096 = compute_clamped_byte_value();
-    DAT_0003c054 = DAT_00000096;
+  if (((IO8(0x3f504) & 8) != 0) && ((IO8(0x3c021) & 0x40) != 0)) {
+    IO8(0x3c054) = compute_clamped_byte_value();
+    IO8(0x96) = IO8(0x3c054);
   }
   return;
 }

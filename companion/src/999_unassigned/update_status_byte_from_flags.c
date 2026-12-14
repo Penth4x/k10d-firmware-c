@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,53 +21,53 @@ void update_status_byte_from_flags(void)
 {
   uint uVar1;
   
-  if ((DAT_0003c805 & 0x40) == 0) {
-    DAT_0003f568 = DAT_0003f568 & 0xbf;
+  if ((IO8(0x3c805) & 0x40) == 0) {
+    IO8(0x3f568) = IO8(0x3f568) & 0xbf;
   }
   else {
-    DAT_0003f568 = DAT_0003f568 | 0x40;
+    IO8(0x3f568) = IO8(0x3f568) | 0x40;
   }
-  if ((DAT_0003c805 & 0x20) == 0) {
-    DAT_0003f568 = DAT_0003f568 & 0xdf;
-  }
-  else {
-    DAT_0003f568 = DAT_0003f568 | 0x20;
-  }
-  if ((DAT_0003c805 & 2) == 0) {
-    DAT_0003f568 = DAT_0003f568 & 0xef;
+  if ((IO8(0x3c805) & 0x20) == 0) {
+    IO8(0x3f568) = IO8(0x3f568) & 0xdf;
   }
   else {
-    DAT_0003f568 = DAT_0003f568 | 0x10;
+    IO8(0x3f568) = IO8(0x3f568) | 0x20;
   }
-  if ((DAT_0003c805 & 1) == 0) {
-    DAT_0003f568 = DAT_0003f568 & 0xf7;
-  }
-  else {
-    DAT_0003f568 = DAT_0003f568 | 8;
-  }
-  if ((DAT_0003c805 & 8) == 0) {
-    DAT_0003f568 = DAT_0003f568 & 0xfb;
+  if ((IO8(0x3c805) & 2) == 0) {
+    IO8(0x3f568) = IO8(0x3f568) & 0xef;
   }
   else {
-    DAT_0003f568 = DAT_0003f568 | 4;
+    IO8(0x3f568) = IO8(0x3f568) | 0x10;
   }
-  if ((DAT_0003c805 & 4) == 0) {
-    DAT_0003f568 = DAT_0003f568 & 0xfd;
-  }
-  else {
-    DAT_0003f568 = DAT_0003f568 | 2;
-  }
-  if (((DAT_0003c804 & 1 ^ 0xff) & 1) == 0) {
-    DAT_0003f568 = DAT_0003f568 & 0xfe;
+  if ((IO8(0x3c805) & 1) == 0) {
+    IO8(0x3f568) = IO8(0x3f568) & 0xf7;
   }
   else {
-    DAT_0003f568 = DAT_0003f568 | 1;
+    IO8(0x3f568) = IO8(0x3f568) | 8;
   }
-  uVar1 = (int)(uint)_DAT_0003c80c >> 4;
+  if ((IO8(0x3c805) & 8) == 0) {
+    IO8(0x3f568) = IO8(0x3f568) & 0xfb;
+  }
+  else {
+    IO8(0x3f568) = IO8(0x3f568) | 4;
+  }
+  if ((IO8(0x3c805) & 4) == 0) {
+    IO8(0x3f568) = IO8(0x3f568) & 0xfd;
+  }
+  else {
+    IO8(0x3f568) = IO8(0x3f568) | 2;
+  }
+  if (((IO8(0x3c804) & 1 ^ 0xff) & 1) == 0) {
+    IO8(0x3f568) = IO8(0x3f568) & 0xfe;
+  }
+  else {
+    IO8(0x3f568) = IO8(0x3f568) | 1;
+  }
+  uVar1 = (int)(uint)IO16(0x3c80c) >> 4;
   if (0xff < uVar1) {
     uVar1 = 0xff;
   }
-  DAT_0003f56a = (uint8_t)uVar1;
-  DAT_0003f56b = clamp_and_scale_byte(_DAT_0003c808);
+  IO8(0x3f56a) = (undefined1)uVar1;
+  IO8(0x3f56b) = clamp_and_scale_byte(IO16(0x3c808));
   return;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -40,11 +41,11 @@ void accumulate_and_flag_five_values(void)
   bVar6 = 0;
   do {
     compute_position_deltas();
-    sStack_1a = sStack_1a + _DAT_0003c814;
-    sStack_1c = sStack_1c + _DAT_0003c816;
-    iVar9 = (int)(short)((short)iVar9 + _DAT_0003c818);
-    iVar8 = (int)(short)((short)iVar8 + _DAT_0003c810);
-    iVar7 = (int)(short)((short)iVar7 + _DAT_0003c812);
+    sStack_1a = sStack_1a + IO16(0x3c814);
+    sStack_1c = sStack_1c + IO16(0x3c816);
+    iVar9 = (int)(short)((short)iVar9 + IO16(0x3c818));
+    iVar8 = (int)(short)((short)iVar8 + IO16(0x3c810));
+    iVar7 = (int)(short)((short)iVar7 + IO16(0x3c812));
     bVar6 = bVar6 + 1;
   } while (bVar6 < 5);
   sVar1 = divide_two_integers((int)sStack_1a,5);
@@ -53,35 +54,45 @@ void accumulate_and_flag_five_values(void)
   sVar4 = divide_two_integers(iVar8,5);
   sVar5 = divide_two_integers(iVar7,5);
   if (sVar1 < -0x1c2) {
-    DAT_00000004 = DAT_00000004 | 0x10;
+    bVar6 = IO8(0x4);
+    IO8(0x4) = bVar6 | 0x10;
   }
   if (sVar2 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 | 1;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 | 1;
   }
   if (sVar3 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 | 2;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 | 2;
   }
   if (sVar4 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 | 8;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 | 8;
   }
   if (sVar5 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 | 0x10;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 | 0x10;
   }
   busy_wait_on_mode_flag(0x1ea);
   if (sVar1 < -0x1c2) {
-    DAT_00000004 = DAT_00000004 & 0xef;
+    bVar6 = IO8(0x4);
+    IO8(0x4) = bVar6 & 0xef;
   }
   if (sVar2 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 & 0xfe;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 & 0xfe;
   }
   if (sVar3 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 & 0xfd;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 & 0xfd;
   }
   if (sVar4 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 & 0xf7;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 & 0xf7;
   }
   if (sVar5 < -0x1c2) {
-    DAT_00000001 = DAT_00000001 & 0xef;
+    bVar6 = IO8(0x1);
+    IO8(0x1) = bVar6 & 0xef;
   }
   busy_wait_on_mode_flag(0x154);
   return;

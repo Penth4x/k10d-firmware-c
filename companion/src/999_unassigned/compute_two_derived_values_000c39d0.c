@@ -12,21 +12,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void compute_two_derived_values_000c39d0(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  DAT_0003c564 = clamp_value_to_max(DAT_0003c47d);
-  if (((DAT_0003c004 & 2) == 0) || (_DAT_0003c57a == 0)) {
-    uVar1 = FUN_000c66b0((uint)DAT_0003c564);
-    DAT_0003c565 = (signed char)uVar1;
+  IO8(0x3c564) = clamp_value_to_max(IO8(0x3c47d));
+  if (((IO8(0x3c004) & 2) == 0) || (IO16(0x3c57a) == 0)) {
+    uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
+    IO8(0x3c565) = (signed char)uVar1;
   }
   else {
-    DAT_0003c565 = compute_and_check_range();
+    IO8(0x3c565) = compute_and_check_range();
   }
   return;
 }

@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_state_and_flag_bit(void)
 
 {
-  DAT_0003c492 = 4;
-  DAT_0003c588 = DAT_0003c588 & 0xbf | 0x20;
+  IO8(0x3c492) = 4;
+  IO8(0x3c588) = IO8(0x3c588) & 0xbf | 0x20;
   mask_low_six_bits();
   return;
 }

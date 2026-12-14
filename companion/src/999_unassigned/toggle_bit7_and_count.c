@@ -12,19 +12,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_bit7_and_count(void)
 
 {
-  if ((DAT_0003c000 & 0x80) == 0) {
-    if ((((DAT_0003c4d5 & 0x80) == 0) &&
-        (DAT_0003c4d5 = DAT_0003c4d5 | 0x80, (DAT_0003c491 & 1) != 0)) &&
-       (DAT_0003c4a2 = DAT_0003c4a2 + 1, 3 < DAT_0003c4a2)) {
-      DAT_0003c4a2 = 0;
+  if ((IO8(0x3c000) & 0x80) == 0) {
+    if ((((IO8(0x3c4d5) & 0x80) == 0) &&
+        (IO8(0x3c4d5) = IO8(0x3c4d5) | 0x80, (IO8(0x3c491) & 1) != 0)) &&
+       (IO8(0x3c4a2) = IO8(0x3c4a2) + 1, 3 < IO8(0x3c4a2))) {
+      IO8(0x3c4a2) = 0;
     }
   }
   else {
-    DAT_0003c4d5 = DAT_0003c4d5 & 0x7f;
+    IO8(0x3c4d5) = IO8(0x3c4d5) & 0x7f;
   }
   return;
 }

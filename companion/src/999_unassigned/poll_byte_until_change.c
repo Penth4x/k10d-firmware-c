@@ -16,29 +16,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void poll_byte_until_change(void)
 
 {
-  signed char cVar1;
-  int iVar2;
+  byte bVar1;
+  signed char cVar2;
+  int iVar3;
   
-  cVar1 = DAT_0003c128;
-  if ((DAT_00000008 & 2) != 0) {
-    iVar2 = 2;
+  cVar2 = IO8(0x3c128);
+  bVar1 = IO8(0x8);
+  if ((bVar1 & 2) != 0) {
+    iVar3 = 2;
     do {
       poll_input_and_fill_buffer(0x82,5,(void *)&DAT_0003c128,1);
-      if (cVar1 == DAT_0003c128) {
-        iVar2 = 0;
+      if (cVar2 == IO8(0x3c128)) {
+        iVar3 = 0;
       }
       else {
-        iVar2 = iVar2 + -1;
+        iVar3 = iVar3 + -1;
       }
-    } while (iVar2 != 0);
+    } while (iVar3 != 0);
     poll_input_and_fill_buffer(0x82,1,(void *)&DAT_0003c12d,1);
     update_low_nibble_if_flags_set(7);
-    if ((DAT_0003c022 & 1) != 0) {
-      DAT_0003c130 = DAT_0003c130 | 8;
+    if ((IO8(0x3c022) & 1) != 0) {
+      IO8(0x3c130) = IO8(0x3c130) | 8;
       update_status_byte_and_send_000e1af0();
     }
   }

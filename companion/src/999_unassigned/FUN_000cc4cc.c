@@ -4,18 +4,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000cc4cc(void)
 
 {
-  compute_position_delta(_DAT_0003cc6a);
+  compute_position_delta(IO16(0x3cc6a));
   clear_bits_and_shift_global();
-  DAT_0003ce02 = DAT_0003ce02 & 0x8f;
-  if ((DAT_0003cb80 & 1) != 0) {
-    DAT_0003ce02 = DAT_0003ce02 | 0x40;
+  IO8(0x3ce02) = IO8(0x3ce02) & 0x8f;
+  if ((IO8(0x3cb80) & 1) != 0) {
+    IO8(0x3ce02) = IO8(0x3ce02) | 0x40;
   }
-  set_status_flag_and_notify(DAT_0003ce02 & 0xc ^ 4);
+  set_status_flag_and_notify(IO8(0x3ce02) & 0xc ^ 4);
   return;
 }

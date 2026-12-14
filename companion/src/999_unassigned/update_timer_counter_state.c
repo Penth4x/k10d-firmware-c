@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_timer_counter_state(void)
 
@@ -19,17 +20,17 @@ void update_timer_counter_state(void)
   
   bVar1 = false;
   write_nibble_to_ram_region(0x13);
-  if ((DAT_0003c003 & 0x80) != 0) {
-    if (DAT_0003c1f7 == '\0') {
-      DAT_0003c1f6 = DAT_0003c1f6 + '\x01';
+  if ((IO8(0x3c003) & 0x80) != 0) {
+    if (IO8(0x3c1f7) == '\0') {
+      IO8(0x3c1f6) = IO8(0x3c1f6) + '\x01';
     }
     else {
-      DAT_0003c1f7 = DAT_0003c1f7 + -1;
+      IO8(0x3c1f7) = IO8(0x3c1f7) + -1;
       bVar1 = true;
     }
   }
   if (!bVar1) {
-    DAT_0003c1f7 = '\x04';
+    IO8(0x3c1f7) = '\x04';
   }
   return;
 }

@@ -12,23 +12,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clamp_value_and_set_flags_000ddace(int param_1)
 
 {
-  int iVar1;
-  uint8_t local_5;
+  byte bVar1;
+  int iVar2;
+  undefined1 local_5;
   
-  iVar1 = param_1;
+  iVar2 = param_1;
   if (param_1 < 0) {
-    iVar1 = (int)(short)-(short)param_1;
+    iVar2 = (int)(short)-(short)param_1;
   }
-  if (_DAT_0003f37e < iVar1) {
-    iVar1 = (int)_DAT_0003f37e;
+  if (IO16(0x3f37e) < iVar2) {
+    iVar2 = (int)IO16(0x3f37e);
   }
-  if ((DAT_0003f363 & 0x40) == 0) {
+  if ((IO8(0x3f363) & 0x40) == 0) {
     if (param_1 < 0) {
       local_5 = local_5 | 1;
     }
@@ -42,16 +44,19 @@ void clamp_value_and_set_flags_000ddace(int param_1)
   else {
     local_5 = local_5 | 1;
   }
-  if (iVar1 == 0) {
-    DAT_0000012e = DAT_0000012e | 2;
+  if (iVar2 == 0) {
+    bVar1 = IO8(0x12e);
+    IO8(0x12e) = bVar1 | 2;
   }
   else {
-    DAT_0000012e = DAT_0000012e & 0xfd;
+    bVar1 = IO8(0x12e);
+    IO8(0x12e) = bVar1 & 0xfd;
   }
-  if ((DAT_0003f36d & 1) != 0) {
-    iVar1 = 0;
+  if ((IO8(0x3f36d) & 1) != 0) {
+    iVar2 = 0;
   }
-  DAT_0000012c = (signed char)iVar1;
-  DAT_00000008 = DAT_00000008 & 0xef | (local_5 & 1) << 4;
+  IO16(0x12c) = (short)iVar2;
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 0xef | (local_5 & 1) << 4;
   return;
 }

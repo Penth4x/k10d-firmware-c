@@ -18,13 +18,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void run_two_phase_loop(void)
 
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
-  uint32_t uVar3;
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
   short sVar5;
   int iVar4;
   

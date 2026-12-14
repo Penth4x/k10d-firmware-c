@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,29 +22,35 @@ void wait_for_bit_toggle_sequence(void)
 {
   byte bVar1;
   
-  DAT_0003c00d = 0x44;
+  IO8(0x3c00d) = 0x44;
   write_byte_to_ram_and_call_two_routines(0xc,0x44);
-  _DAT_0003c010 = 0x200;
+  IO16(0x3c010) = 0x200;
   write_byte_to_ram_and_call_two_routines(0xe,0x200);
   write_byte_to_ram_and_call_two_routines(7,0xcb);
-  write_masked_field_and_call_two_routines(0x1c,DAT_0003c00d & 0x7f | 0x80);
+  write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) & 0x7f | 0x80);
   bVar1 = 0;
   do {
     FUN_000ef5dc();
     bVar1 = bVar1 + 1;
   } while (bVar1 < 5);
-  DAT_0000000a = DAT_0000000a | 0x80;
-  while ((DAT_00000005 & 4) == 0) {
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x80;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) == 0) {
     FUN_000ef5dc();
+    bVar1 = IO8(0x5);
   }
-  while ((DAT_00000005 & 4) != 0) {
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) != 0) {
     FUN_000ef5dc();
+    bVar1 = IO8(0x5);
   }
   write_two_bit_field_to_dat_0003c008(0);
   write_masked_field_and_call_two_routines(0x17,0xf0);
   write_masked_field_and_call_two_routines(0x17,0xc0);
   write_masked_field_and_call_two_routines(0x17,0);
-  write_masked_field_and_call_two_routines(7,DAT_0003c008 & 3);
-  DAT_0000000a = DAT_0000000a & 0x7f;
+  write_masked_field_and_call_two_routines(7,IO8(0x3c008) & 3);
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0x7f;
   return;
 }

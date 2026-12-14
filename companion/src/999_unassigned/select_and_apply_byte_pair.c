@@ -15,51 +15,52 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_and_apply_byte_pair(int param_1,int param_2)
 
 {
-  uint8_t uVar1;
-  uint8_t uVar2;
-  uint8_t uVar3;
-  uint8_t uVar4;
+  undefined1 uVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  undefined1 uVar4;
   byte bVar5;
   byte bVar6;
   
-  if (DAT_0003c3ac == '\0') {
+  if (IO8(0x3c3ac) == '\0') {
     uVar1 = ((uint8_t *)&DAT_000fabf2)[param_1];
     uVar2 = ((uint8_t *)&DAT_000fac02)[param_1];
     uVar3 = ((uint8_t *)&DAT_000fac12)[param_1];
     uVar4 = ((uint8_t *)&DAT_000fac22)[param_1];
-    DAT_0003c4b1 = DAT_0003c4b1 | 7;
-    DAT_0003c4b5 = DAT_0003c4b5 | 5;
-    DAT_0003c4bd = DAT_0003c4bd | 1;
+    IO8(0x3c4b1) = IO8(0x3c4b1) | 7;
+    IO8(0x3c4b5) = IO8(0x3c4b5) | 5;
+    IO8(0x3c4bd) = IO8(0x3c4bd) | 1;
   }
   else {
-    DAT_0003c4b5 = DAT_0003c4b5 | 7;
-    DAT_0003c4bd = DAT_0003c4bd | 7;
+    IO8(0x3c4b5) = IO8(0x3c4b5) | 7;
+    IO8(0x3c4bd) = IO8(0x3c4bd) | 7;
     uVar1 = ((uint8_t *)&DAT_000fac32)[param_1];
     uVar2 = ((uint8_t *)&DAT_000fac42)[param_1];
     uVar3 = ((uint8_t *)&DAT_000fac52)[param_1];
     uVar4 = ((uint8_t *)&DAT_000fac62)[param_1];
-    DAT_0003c4b1 = DAT_0003c4b1 | 1;
+    IO8(0x3c4b1) = IO8(0x3c4b1) | 1;
   }
   update_four_byte_flags(uVar1,uVar2,uVar3,uVar4);
-  bVar5 = DAT_0003c4b5 | 0x80;
-  bVar6 = DAT_0003c4b7 | 8;
-  if ((param_2 == 1) && ((DAT_0003c028 & 2) == 0)) {
-    bVar5 = DAT_0003c4b5 & 0x7f;
-    bVar6 = DAT_0003c4b7 & 0xf7;
+  bVar5 = IO8(0x3c4b5) | 0x80;
+  bVar6 = IO8(0x3c4b7) | 8;
+  if ((param_2 == 1) && ((IO8(0x3c028) & 2) == 0)) {
+    bVar5 = IO8(0x3c4b5) & 0x7f;
+    bVar6 = IO8(0x3c4b7) & 0xf7;
   }
-  DAT_0003c4b7 = bVar6;
-  DAT_0003c4b5 = bVar5;
-  bVar5 = DAT_0003c4b9 | 0x80;
-  bVar6 = DAT_0003c4bb | 8;
-  if ((param_2 == 2) && ((DAT_0003c028 & 2) == 0)) {
-    bVar5 = DAT_0003c4b9 & 0x7f;
-    bVar6 = DAT_0003c4bb & 0xf7;
+  IO8(0x3c4b7) = bVar6;
+  IO8(0x3c4b5) = bVar5;
+  bVar5 = IO8(0x3c4b9) | 0x80;
+  bVar6 = IO8(0x3c4bb) | 8;
+  if ((param_2 == 2) && ((IO8(0x3c028) & 2) == 0)) {
+    bVar5 = IO8(0x3c4b9) & 0x7f;
+    bVar6 = IO8(0x3c4bb) & 0xf7;
   }
-  DAT_0003c4bb = bVar6;
-  DAT_0003c4b9 = bVar5;
+  IO8(0x3c4bb) = bVar6;
+  IO8(0x3c4b9) = bVar5;
   return;
 }

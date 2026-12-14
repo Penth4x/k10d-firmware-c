@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -11,27 +12,27 @@ uint32_t FUN_000d1c10(uint32_t param_1,int param_2)
 
 {
   int iVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
   uVar2 = 0;
-  _DAT_0003ce38 = 0;
+  IO16(0x3ce38) = 0;
   iVar1 = check_two_flag_bits_000ce7a6();
   if (iVar1 == 0) {
     iVar1 = compute_offset_with_flag();
-    _DAT_0003ce38 = (uint16_t)iVar1;
+    IO16(0x3ce38) = (undefined2)iVar1;
     if (param_2 < 0) {
-      param_2 = param_2 + (uint)_DAT_0003ce18 + iVar1;
+      param_2 = param_2 + (uint)IO16(0x3ce18) + iVar1;
     }
     else {
-      param_2 = (param_2 + (uint)_DAT_0003ce18) * 2 + iVar1;
+      param_2 = (param_2 + (uint)IO16(0x3ce18)) * 2 + iVar1;
     }
-    if (((DAT_0003ce05 & 2) == 0) &&
-       (DAT_0003ce05 = DAT_0003ce05 | 0x20, (DAT_0003f281 & 0x20) != 0)) {
-      DAT_0003ce13 = 0x33;
+    if (((IO8(0x3ce05) & 2) == 0) &&
+       (IO8(0x3ce05) = IO8(0x3ce05) | 0x20, (IO8(0x3f281) & 0x20) != 0)) {
+      IO8(0x3ce13) = 0x33;
     }
     uVar2 = compute_clamped_delta_value(param_1,param_2);
     uVar2 = FUN_000d1cf8(iVar1,param_1,uVar2);
-    if ((DAT_0003c102 & 7) == 3) {
+    if ((IO8(0x3c102) & 7) == 3) {
       uVar2 = 0;
     }
   }

@@ -12,25 +12,42 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char poll_status_flag_and_set_ready(void)
 
 {
-  if (DAT_0003c122 == '\0') {
-    bRam00000000 = bRam00000000 | 8;
+  byte bVar1;
+  
+  if (IO8(0x3c122) == '\0') {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 8;
     set_two_byte_state_pair_000d5828();
-    do {
-      if ((bRam00000000 & 1) != 0) break;
-    } while ((DAT_00000057 & 4) == 0);
-    do {
-      if ((bRam00000000 & 1) == 0) break;
-    } while ((DAT_00000057 & 4) == 0);
-    do {
-      if ((bRam00000000 & 1) != 0) break;
-    } while ((DAT_00000057 & 4) == 0);
-    if ((DAT_00000057 & 4) != 0) {
-      DAT_0003c122 = '\x04';
+    bVar1 = IO8(0x0);
+    if ((bVar1 & 1) == 0) {
+      bVar1 = IO8(0x57);
+      while (((bVar1 & 4) == 0 && (bVar1 = IO8(0x0), (bVar1 & 1) == 0))) {
+        bVar1 = IO8(0x57);
+      }
+    }
+    bVar1 = IO8(0x0);
+    if ((bVar1 & 1) != 0) {
+      bVar1 = IO8(0x57);
+      while (((bVar1 & 4) == 0 && (bVar1 = IO8(0x0), (bVar1 & 1) != 0))) {
+        bVar1 = IO8(0x57);
+      }
+    }
+    bVar1 = IO8(0x0);
+    if ((bVar1 & 1) == 0) {
+      bVar1 = IO8(0x57);
+      while (((bVar1 & 4) == 0 && (bVar1 = IO8(0x0), (bVar1 & 1) == 0))) {
+        bVar1 = IO8(0x57);
+      }
+    }
+    bVar1 = IO8(0x57);
+    if ((bVar1 & 4) != 0) {
+      IO8(0x3c122) = '\x04';
     }
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

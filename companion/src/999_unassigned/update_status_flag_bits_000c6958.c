@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flag_bits_000c6958(void)
 
@@ -21,12 +22,12 @@ void update_status_flag_bits_000c6958(void)
   uint uVar2;
   
   uVar1 = compute_adjusted_byte_value();
-  uVar2 = DAT_0003c564 + 1 & 0xfc;
+  uVar2 = IO8(0x3c564) + 1 & 0xfc;
   if ((uVar2 < uVar1) && (uVar2 < 0x80)) {
-    DAT_0003c58c = DAT_0003c58c | 0x30;
+    IO8(0x3c58c) = IO8(0x3c58c) | 0x30;
   }
-  if (((DAT_0003c440 == '\b') || (DAT_0003c440 == '\x11')) || (DAT_0003c440 == '\a')) {
-    DAT_0003c58c = DAT_0003c58c & 0xcf;
+  if (((IO8(0x3c440) == '\b') || (IO8(0x3c440) == '\x11')) || (IO8(0x3c440) == '\a')) {
+    IO8(0x3c58c) = IO8(0x3c58c) & 0xcf;
   }
   return;
 }

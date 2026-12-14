@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint map_raw_value_to_byte_level(void)
 
 {
   uint uVar1;
   
-  uVar1 = (uint)DAT_0003c182;
-  if (((DAT_0003c127 & 8) != 0) && ((DAT_0003c126 & 8) == 0)) {
+  uVar1 = (uint)IO8(0x3c182);
+  if (((IO8(0x3c127) & 8) != 0) && ((IO8(0x3c126) & 8) == 0)) {
     uVar1 = compute_signed_fixed_point_value();
     if (uVar1 < 0x92) {
       uVar1 = 0xe0;
@@ -44,8 +45,8 @@ uint map_raw_value_to_byte_level(void)
       uVar1 = 0x20;
     }
   }
-  if (DAT_0003c565 != 0) {
-    uVar1 = uVar1 | DAT_0003c565 - 0x43 >> 2;
+  if (IO8(0x3c565) != 0) {
+    uVar1 = uVar1 | IO8(0x3c565) - 0x43 >> 2;
   }
   return uVar1 & 0xff;
 }

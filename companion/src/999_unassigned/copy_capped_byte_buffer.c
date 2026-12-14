@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,19 +22,19 @@ void copy_capped_byte_buffer(void)
   uint uVar1;
   int iVar2;
   
-  if (0x40 < _DAT_0003c328) {
-    _DAT_0003c328 = 0x40;
+  if (0x40 < IO16(0x3c328)) {
+    IO16(0x3c328) = 0x40;
   }
-  _DAT_0003c2ca = _DAT_0003c324;
-  _DAT_0003c2ce = _DAT_0003c328;
+  IO32(0x3c2ca) = IO32(0x3c324);
+  IO16(0x3c2ce) = IO16(0x3c328);
   uVar1 = 0;
-  if (_DAT_0003c328 != 0) {
+  if (IO16(0x3c328) != 0) {
     iVar2 = 6;
     do {
-      (&DAT_0003c2ca)[iVar2] = *(uint8_t *)(uVar1 + _DAT_0003c324);
+      (&DAT_0003c2ca)[iVar2] = *(undefined1 *)(uVar1 + IO32(0x3c324));
       uVar1 = uVar1 + 1;
       iVar2 = iVar2 + 1;
-    } while (uVar1 < _DAT_0003c328);
+    } while (uVar1 < IO16(0x3c328));
   }
   return;
 }

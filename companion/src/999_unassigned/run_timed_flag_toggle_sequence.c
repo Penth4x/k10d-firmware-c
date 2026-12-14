@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,29 +25,33 @@ void run_timed_flag_toggle_sequence(void)
 {
   bool bVar1;
   byte bVar2;
-  byte bVar3;
-  byte bVar4;
-  uint16_t uVar5;
-  uint16_t uVar6;
-  ushort uVar7;
+  undefined1 uVar3;
+  undefined1 uVar4;
+  undefined1 uVar5;
+  undefined2 uVar6;
+  undefined2 uVar7;
+  ushort uVar8;
   
   bVar1 = false;
   set_bit_1_and_5_in_three_flags();
-  uVar6 = _DAT_0003f372;
-  uVar5 = _DAT_0003f370;
-  bVar4 = DAT_00000501;
-  bVar3 = DAT_00000421;
-  bVar2 = DAT_00000401;
-  DAT_00000421 = DAT_00000421 & 0xfe;
-  DAT_00000401 = DAT_00000401 & 0xfe;
-  DAT_00000501 = DAT_00000501 | 1;
-  _DAT_0003f370 = 0x200;
-  _DAT_0003f372 = 0x200;
+  uVar7 = IO16(0x3f372);
+  uVar6 = IO16(0x3f370);
+  uVar3 = IO8(0x401);
+  uVar5 = IO8(0x501);
+  uVar4 = IO8(0x421);
+  bVar2 = IO8(0x421);
+  IO8(0x421) = bVar2 & 0xfe;
+  bVar2 = IO8(0x401);
+  IO8(0x401) = bVar2 & 0xfe;
+  bVar2 = IO8(0x501);
+  IO8(0x501) = bVar2 | 1;
+  IO16(0x3f370) = 0x200;
+  IO16(0x3f372) = 0x200;
   clear_state_block();
   clear_six_word_globals_000dbb52();
   clear_tenth_global_words();
   FUN_000d5642(10);
-  uVar7 = 0;
+  uVar8 = 0;
   do {
     FUN_000d5642(1);
     compute_position_deltas();
@@ -59,23 +64,23 @@ void run_timed_flag_toggle_sequence(void)
     }
     clamp_and_flag_range_limits();
     call_two_unnamed_helpers();
-    uVar7 = uVar7 + 1;
-  } while (uVar7 < 0x3c);
-  while ((DAT_00000001 & 1) != 0) {
+    uVar8 = uVar8 + 1;
+  } while (uVar8 < 0x3c);
+  while (bVar2 = IO8(0x1), (bVar2 & 1) != 0) {
     FUN_000d5642(1);
     compute_position_deltas();
     FUN_000dbc14();
     clamp_accumulated_values();
     update_two_offset_values();
-    store_shifted_params_to_globals((int)_DAT_0003c810,(int)_DAT_0003c812,(int)_DAT_0003c812);
+    store_shifted_params_to_globals((int)IO16(0x3c810),(int)IO16(0x3c812),(int)IO16(0x3c812));
     clamp_and_flag_range_limits();
     call_two_unnamed_helpers();
   }
   dispatch_three_subcalls(0,0,0);
-  _DAT_0003f370 = uVar5;
-  _DAT_0003f372 = uVar6;
-  DAT_00000421 = bVar3;
-  DAT_00000501 = bVar4;
-  DAT_00000401 = bVar2;
+  IO16(0x3f370) = uVar6;
+  IO16(0x3f372) = uVar7;
+  IO8(0x421) = uVar4;
+  IO8(0x501) = uVar5;
+  IO8(0x401) = uVar3;
   return;
 }

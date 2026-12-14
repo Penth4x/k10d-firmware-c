@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int negate_callee_result(uint32_t param_x0)
 
 {
   int iVar1;
   
-  iVar1 = compute_weighted_average_000c3374(param_x0);
+  iVar1 = compute_weighted_average_000c3374(__frv_reg_unset(4));
   return -iVar1;
 }

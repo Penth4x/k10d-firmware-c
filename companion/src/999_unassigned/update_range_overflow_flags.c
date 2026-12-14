@@ -13,30 +13,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_range_overflow_flags(void)
 
 {
-  if (_DAT_0003f36a < _DAT_0003c820) {
-    DAT_0003c80f = DAT_0003c80f | 0x40;
+  if (IO16(0x3f36a) < IO32(0x3c820)) {
+    IO8(0x3c80f) = IO8(0x3c80f) | 0x40;
   }
-  if (_DAT_0003c820 < -(int)_DAT_0003f36a) {
-    DAT_0003c80f = DAT_0003c80f | 0x40;
+  if (IO32(0x3c820) < -(int)IO16(0x3f36a)) {
+    IO8(0x3c80f) = IO8(0x3c80f) | 0x40;
   }
-  if (_DAT_0003f36a < _DAT_0003c824) {
-    DAT_0003c80f = DAT_0003c80f | 0x80;
+  if (IO16(0x3f36a) < IO32(0x3c824)) {
+    IO8(0x3c80f) = IO8(0x3c80f) | 0x80;
   }
-  if (_DAT_0003c824 < -(int)_DAT_0003f36a) {
-    DAT_0003c80f = DAT_0003c80f | 0x80;
+  if (IO32(0x3c824) < -(int)IO16(0x3f36a)) {
+    IO8(0x3c80f) = IO8(0x3c80f) | 0x80;
   }
-  if ((DAT_0003f362 & 0x10) != 0) {
-    if (((DAT_0003c80f & 0x40) == 0) && ((DAT_0003c80f & 0x80) == 0)) {
-      DAT_0003c805 = DAT_0003c805 | 0x40;
+  if ((IO8(0x3f362) & 0x10) != 0) {
+    if (((IO8(0x3c80f) & 0x40) == 0) && ((IO8(0x3c80f) & 0x80) == 0)) {
+      IO8(0x3c805) = IO8(0x3c805) | 0x40;
     }
     else {
-      DAT_0003c805 = DAT_0003c805 & 0xbf;
+      IO8(0x3c805) = IO8(0x3c805) & 0xbf;
     }
   }
   return;

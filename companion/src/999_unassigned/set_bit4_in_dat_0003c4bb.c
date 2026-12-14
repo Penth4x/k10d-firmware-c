@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit4_in_dat_0003c4bb(void)
 
 {
-  DAT_0003c4bb = DAT_0003c4bb | 0x10;
+  IO8(0x3c4bb) = IO8(0x3c4bb) | 0x10;
   return;
 }

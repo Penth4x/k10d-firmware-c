@@ -14,31 +14,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_and_store_two_byte_result(void)
 
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
-  uint8_t uVar3;
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined1 uVar3;
   
-  uVar3 = DAT_0003c571;
-  if ((DAT_0003c58b & 1) == 0) {
+  uVar3 = IO8(0x3c571);
+  if ((IO8(0x3c58b) & 1) == 0) {
     uVar3 = 0xa4;
   }
   uVar1 = clamp_value_with_offset(uVar3);
   uVar2 = FUN_000c66b0(uVar1);
-  if ((DAT_0003c58a & 4) == 0) {
-    if ((DAT_0003c58a & 8) != 0) {
-      DAT_0003c4d7 = DAT_0003c4d7 | 0x40;
+  if ((IO8(0x3c58a) & 4) == 0) {
+    if ((IO8(0x3c58a) & 8) != 0) {
+      IO8(0x3c4d7) = IO8(0x3c4d7) | 0x40;
       uVar1 = clamp_value_and_set_flags_000c6682(uVar2,0x1c,uVar3);
     }
   }
   else {
-    DAT_0003c4d7 = DAT_0003c4d7 | 0x80;
+    IO8(0x3c4d7) = IO8(0x3c4d7) | 0x80;
     uVar1 = clamp_value_and_set_flags_000c6682(uVar2,0x1c,uVar3);
   }
-  DAT_0003c565 = (signed char)uVar2;
-  DAT_0003c564 = (signed char)uVar1;
+  IO8(0x3c565) = (signed char)uVar2;
+  IO8(0x3c564) = (signed char)uVar1;
   return;
 }

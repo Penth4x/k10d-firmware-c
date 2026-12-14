@@ -14,27 +14,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void poll_until_transfer_complete(short param_1,ushort *param_2,short *param_3,int param_4)
 
 {
-  int iVar1;
-  uintptr_t sp;
-  uint16_t uStack_1e;
+  byte bVar1;
+  int iVar2;
+  undefined2 uStack_1e;
   
   uStack_1e = 5;
   if ((int)(uint)*param_2 <= param_4) {
-    iVar1 = decrement_counter_on_mismatch((int)param_1,&uStack_1e);
-    while (iVar1 == 0) {
+    iVar2 = decrement_counter_on_mismatch((int)param_1,&uStack_1e);
+    while (iVar2 == 0) {
       *param_2 = *param_2 + 1;
       *param_3 = *param_3 + 1;
-      do {
-      } while ((DAT_00000057 & 4) == 0);
-      DAT_00000057 = DAT_00000057 & 0xfb;
+      bVar1 = IO8(0x57);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x57);
+      }
+      bVar1 = IO8(0x57);
+      IO8(0x57) = bVar1 & 0xfb;
       if (param_4 < (int)(uint)*param_2) {
         return;
       }
-      iVar1 = decrement_counter_on_mismatch((int)param_1,&uStack_1e);
+      iVar2 = decrement_counter_on_mismatch((int)param_1,&uStack_1e);
     }
   }
   return;

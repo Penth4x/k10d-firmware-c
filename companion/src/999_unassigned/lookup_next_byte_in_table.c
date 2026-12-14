@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,14 +22,14 @@ void lookup_next_byte_in_table(uint8_t *param_1)
   uint uVar1;
   
   uVar1 = 0;
-  if (DAT_0003cd62 != 0) {
+  if (IO8(0x3cd62) != 0) {
     do {
-      if (*(signed char *)(uVar1 + _DAT_0003cd68) == DAT_0003cd63) {
-        *param_1 = *(uint8_t *)(_DAT_0003cd68 + uVar1 + 1);
+      if (*(signed char *)(uVar1 + IO32(0x3cd68)) == IO8(0x3cd63)) {
+        *param_1 = *(undefined1 *)(IO32(0x3cd68) + uVar1 + 1);
         return;
       }
       uVar1 = uVar1 + 2 & 0xff;
-    } while (uVar1 < DAT_0003cd62);
+    } while (uVar1 < IO8(0x3cd62));
   }
   return;
 }

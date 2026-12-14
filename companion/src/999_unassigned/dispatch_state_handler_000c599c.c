@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_handler_000c599c(void)
 
 {
-  switch(DAT_0003c440) {
+  switch(IO8(0x3c440)) {
   case 0:
   case 1:
   case 6:
@@ -54,11 +55,11 @@ void dispatch_state_handler_000c599c(void)
   case 0x11:
     branch_on_three_flag_bits();
   }
-  if (((DAT_0003c5a2 & 1) != 0) || ((DAT_0003c58c & 0x10) != 0)) {
-    DAT_0003c58c = DAT_0003c58c | 1;
+  if (((IO8(0x3c5a2) & 1) != 0) || ((IO8(0x3c58c) & 0x10) != 0)) {
+    IO8(0x3c58c) = IO8(0x3c58c) | 1;
   }
-  if (((DAT_0003c5a2 & 1) != 0) || ((DAT_0003c58c & 0x20) != 0)) {
-    DAT_0003c58c = DAT_0003c58c | 2;
+  if (((IO8(0x3c5a2) & 1) != 0) || ((IO8(0x3c58c) & 0x20) != 0)) {
+    IO8(0x3c58c) = IO8(0x3c58c) | 2;
   }
   return;
 }

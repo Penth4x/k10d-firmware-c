@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void write_two_bit_field_to_dat_0003c008(ushort param_1)
 
 {
-  write_masked_field_and_call_two_routines(7,DAT_0003c008 & 0xc | param_1);
+  write_masked_field_and_call_two_routines(7,IO8(0x3c008) & 0xc | param_1);
   return;
 }

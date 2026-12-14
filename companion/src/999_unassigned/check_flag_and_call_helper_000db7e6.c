@@ -13,17 +13,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_flag_and_call_helper_000db7e6(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if ((DAT_0003c193 & 0x80) == 0) {
+  if ((IO8(0x3c193) & 0x80) == 0) {
     uVar1 = 0;
   }
   else {
-    DAT_0003c198 = DAT_0003c198 & 0xf7 | 0x20;
+    IO8(0x3c198) = IO8(0x3c198) & 0xf7 | 0x20;
     uVar1 = clear_flag_and_reset_state();
   }
   return uVar1;

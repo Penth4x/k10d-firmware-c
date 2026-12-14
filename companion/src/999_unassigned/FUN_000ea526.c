@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -14,23 +15,23 @@ void FUN_000ea526(void)
   
   bVar1 = false;
   write_nibble_to_ram_region(0x13);
-  if ((DAT_0003c1f4 & 1) == 0) {
-    if ((DAT_0003c003 & 0x40) == 0) {
-      DAT_0003c1f4 = DAT_0003c1f4 + 1;
-      _DAT_0003c1f8 = 500;
+  if ((IO8(0x3c1f4) & 1) == 0) {
+    if ((IO8(0x3c003) & 0x40) == 0) {
+      IO8(0x3c1f4) = IO8(0x3c1f4) + 1;
+      IO16(0x3c1f8) = 500;
     }
   }
-  else if ((DAT_0003c003 & 0x40) != 0) {
-    if (DAT_0003c1f5 == '\0') {
-      DAT_0003c1f4 = DAT_0003c1f4 + 1;
+  else if ((IO8(0x3c003) & 0x40) != 0) {
+    if (IO8(0x3c1f5) == '\0') {
+      IO8(0x3c1f4) = IO8(0x3c1f4) + 1;
     }
     else {
-      DAT_0003c1f5 = DAT_0003c1f5 + -1;
+      IO8(0x3c1f5) = IO8(0x3c1f5) + -1;
       bVar1 = true;
     }
   }
   if (!bVar1) {
-    DAT_0003c1f5 = '\x04';
+    IO8(0x3c1f5) = '\x04';
   }
   return;
 }

@@ -12,27 +12,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void copy_cd30_block_to_ccb0(void)
 
 {
-  if ((DAT_0003cbd3 & 0x40) == 0) {
-    _DAT_0003ccb0 = _DAT_0003cd34;
-    _DAT_0003ccb2 = _DAT_0003cd36;
-    _DAT_0003ccb4 = _DAT_0003cd38;
+  if ((IO8(0x3cbd3) & 0x40) == 0) {
+    IO16(0x3ccb0) = IO16(0x3cd34);
+    IO16(0x3ccb2) = IO16(0x3cd36);
+    IO16(0x3ccb4) = IO16(0x3cd38);
   }
   else {
-    _DAT_0003ccb6 = _DAT_0003cd34;
-    _DAT_0003ccb8 = _DAT_0003cd36;
-    _DAT_0003ccba = _DAT_0003cd38;
+    IO16(0x3ccb6) = IO16(0x3cd34);
+    IO16(0x3ccb8) = IO16(0x3cd36);
+    IO16(0x3ccba) = IO16(0x3cd38);
   }
-  DAT_0003cc95 = DAT_0003cd30;
-  DAT_0003cb80 = DAT_0003cd31;
-  DAT_0003cbd4 = DAT_0003cd32;
-  _DAT_0003ccd0 = _DAT_0003cd3a;
-  _DAT_0003ccd2 = _DAT_0003cd3c;
-  _DAT_0003ccd4 = _DAT_0003cd3e;
+  IO8(0x3cc95) = IO8(0x3cd30);
+  IO8(0x3cb80) = IO8(0x3cd31);
+  IO8(0x3cbd4) = IO8(0x3cd32);
+  IO16(0x3ccd0) = IO16(0x3cd3a);
+  IO16(0x3ccd2) = IO16(0x3cd3c);
+  IO16(0x3ccd4) = IO16(0x3cd3e);
   return;
 }

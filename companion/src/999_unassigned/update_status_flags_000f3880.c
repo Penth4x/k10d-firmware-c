@@ -13,64 +13,65 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flags_000f3880(void)
 
 {
-  if (((DAT_0003c4de & 1) == 0) || (DAT_0003c44c == '\0')) {
-    if (((DAT_0003c129 & 1) == 0) || (((DAT_0003c4df & 8) == 0 || (DAT_0003c44c == '\0')))) {
-      if (((DAT_0003c394 & 0xf) >> 2 == 2) && (DAT_0003c44c != '\0')) {
-        DAT_0003c44a = '\0';
-        DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
-        DAT_0003c455 = 0;
-        DAT_0003c041 = 0;
-        DAT_0003c4d6 = DAT_0003c4d6 & 0xfb;
-        DAT_0003c447 = '\0';
+  if (((IO8(0x3c4de) & 1) == 0) || (IO8(0x3c44c) == '\0')) {
+    if (((IO8(0x3c129) & 1) == 0) || (((IO8(0x3c4df) & 8) == 0 || (IO8(0x3c44c) == '\0')))) {
+      if (((IO8(0x3c394) & 0xf) >> 2 == 2) && (IO8(0x3c44c) != '\0')) {
+        IO8(0x3c44a) = '\0';
+        IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+        IO8(0x3c455) = 0;
+        IO8(0x3c041) = 0;
+        IO8(0x3c4d6) = IO8(0x3c4d6) & 0xfb;
+        IO8(0x3c447) = '\0';
       }
       else {
-        DAT_0003c44a = DAT_0003c44c;
-        DAT_0003c44e = DAT_0003c450;
-        DAT_0003c452 = DAT_0003c453;
+        IO8(0x3c44a) = IO8(0x3c44c);
+        IO8(0x3c44e) = IO8(0x3c450);
+        IO8(0x3c452) = IO8(0x3c453);
         update_status_flag_bits_000f3996();
-        DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
-        if (DAT_0003c44a == '\0') {
-          DAT_0003c455 = 0;
+        IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+        if (IO8(0x3c44a) == '\0') {
+          IO8(0x3c455) = 0;
         }
         else {
-          DAT_0003c4d0 = DAT_0003c4d0 | 0x20;
-          if (DAT_0003c44a == '\x02') {
-            DAT_0003c455 = 5;
+          IO8(0x3c4d0) = IO8(0x3c4d0) | 0x20;
+          if (IO8(0x3c44a) == '\x02') {
+            IO8(0x3c455) = 5;
           }
-          else if (DAT_0003c44a == '\x01') {
-            DAT_0003c455 = 3;
+          else if (IO8(0x3c44a) == '\x01') {
+            IO8(0x3c455) = 3;
           }
           else {
-            DAT_0003c455 = 0;
+            IO8(0x3c455) = 0;
           }
-          DAT_0003c45c = 0;
-          DAT_0003c459 = 0;
-          DAT_0003c460 = 0;
-          DAT_0003c45d = 0;
-          DAT_0003c4d3 = DAT_0003c4d3 & 0xf7;
+          IO8(0x3c45c) = 0;
+          IO8(0x3c459) = 0;
+          IO8(0x3c460) = 0;
+          IO8(0x3c45d) = 0;
+          IO8(0x3c4d3) = IO8(0x3c4d3) & 0xf7;
         }
       }
     }
     else {
-      DAT_0003c44a = '\0';
-      DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
-      DAT_0003c455 = 0;
-      DAT_0003c041 = 0;
+      IO8(0x3c44a) = '\0';
+      IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+      IO8(0x3c455) = 0;
+      IO8(0x3c041) = 0;
     }
   }
   else {
-    DAT_0003c44a = '\0';
-    DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
-    DAT_0003c455 = 0;
-    DAT_0003c041 = 0;
-    if (DAT_0003c447 == '\x01') {
-      DAT_0003c447 = '\0';
+    IO8(0x3c44a) = '\0';
+    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    IO8(0x3c455) = 0;
+    IO8(0x3c041) = 0;
+    if (IO8(0x3c447) == '\x01') {
+      IO8(0x3c447) = '\0';
     }
   }
-  DAT_0003c457 = DAT_0003c455;
+  IO8(0x3c457) = IO8(0x3c455);
   return;
 }

@@ -13,21 +13,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void adjust_and_call_subroutine(void)
 
 {
-  uint uVar1;
+  ushort uVar1;
+  uint uVar2;
+  uint uVar3;
   
-  uVar1 = (_DAT_000000d8 & 0xff00) - _DAT_000000e8;
-  if ((uVar1 < 0xffffff00) && (uVar1 != 0)) {
-    if ((int)uVar1 < 0) {
-      uVar1 = uVar1 + 32000;
+  uVar1 = IO16(0xd8);
+  uVar3 = uVar1 & 0xff00;
+  uVar1 = IO16(0xe8);
+  uVar2 = uVar3 - uVar1;
+  if ((uVar2 < 0xffffff00) && (uVar2 != 0)) {
+    if ((int)uVar2 < 0) {
+      uVar2 = uVar2 + 32000;
     }
-    _DAT_000000e8 = _DAT_000000e8 & 0xffffff;
-    accumulate_and_flush_counters(uVar1);
+    if (32000 < uVar3) {
+      uVar3 = uVar3 - 32000;
+    }
+    IO16(0xe8) = (short)uVar3;
+    accumulate_and_flush_counters(uVar2);
   }
   return;
 }

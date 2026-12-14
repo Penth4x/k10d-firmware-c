@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_for_bit0_clear(void)
 

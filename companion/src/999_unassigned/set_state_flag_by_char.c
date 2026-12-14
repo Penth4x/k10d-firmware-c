@@ -10,19 +10,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void set_state_flag_by_char(void)
 
 {
-  if (DAT_0003c129 == 'w') {
-    _DAT_0003c126 = 1;
+  if (IO8(0x3c129) == 'w') {
+    IO16(0x3c126) = 1;
   }
   else {
-    DAT_0003c123 = DAT_0003c123 | 1;
-    _DAT_0003c126 = 2;
-    DAT_0003c122 = 0x11;
+    IO8(0x3c123) = IO8(0x3c123) | 1;
+    IO16(0x3c126) = 2;
+    IO8(0x3c122) = 0x11;
   }
   return;
 }

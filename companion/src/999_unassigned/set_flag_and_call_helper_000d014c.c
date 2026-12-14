@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t set_flag_and_call_helper_000d014c(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  DAT_0003cf09 = DAT_0003cf09 | 8;
+  IO8(0x3cf09) = IO8(0x3cf09) | 8;
   uVar1 = clear_bit_and_dispatch_state();
   return uVar1;
 }

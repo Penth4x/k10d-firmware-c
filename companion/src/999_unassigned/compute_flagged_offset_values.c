@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -26,67 +27,67 @@ void compute_flagged_offset_values(void)
   int iStack_20;
   uint uStack_1c;
   
-  uVar2 = (DAT_0003c129 & 7) >> 1;
+  uVar2 = (IO8(0x3c129) & 7) >> 1;
   uStack_1c = 0;
   iStack_20 = 0;
   uVar4 = 0;
-  DAT_0003c582 = DAT_0003c582 & 0xfc;
-  if (((DAT_0003c127 & 8) == 0) || (DAT_0003c440 == '\x11')) {
-    _DAT_0003f588 = 0;
+  IO8(0x3c582) = IO8(0x3c582) & 0xfc;
+  if (((IO8(0x3c127) & 8) == 0) || (IO8(0x3c440) == '\x11')) {
+    IO32(0x3f588) = 0;
     cVar3 = ((uint8_t *)&DAT_000f9b50)[uVar2];
-    _DAT_0003f580 = ((DAT_0003c129 & 0x7f) >> 4) * 4 + (int)(signed char)((uint8_t *)&DAT_000f9b54)[uVar2];
-    if (0x30 < (int)_DAT_0003f580) {
-      _DAT_0003f580 = 4;
+    IO32(0x3f580) = ((IO8(0x3c129) & 0x7f) >> 4) * 4 + (int)(signed char)((uint8_t *)&DAT_000f9b54)[uVar2];
+    if (0x30 < (int)IO32(0x3f580)) {
+      IO32(0x3f580) = 4;
     }
-    uVar2 = _DAT_0003f580 << 1;
-    _DAT_0003f584 = uVar2;
+    uVar2 = IO32(0x3f580) << 1;
+    IO32(0x3f584) = uVar2;
   }
   else {
-    uVar4 = (DAT_0003c10b & 3) * 2;
-    uVar2 = DAT_0003c10d & 0x7f;
-    uStack_1c = DAT_0003c112 & 0x7f;
-    uVar1 = (uint)DAT_0003c111;
+    uVar4 = (IO8(0x3c10b) & 3) * 2;
+    uVar2 = IO8(0x3c10d) & 0x7f;
+    uStack_1c = IO8(0x3c112) & 0x7f;
+    uVar1 = (uint)IO8(0x3c111);
     iStack_20 = (uVar1 & 0x1f) * 2;
-    _DAT_0003f580 = uVar2 + uVar4 >> 1;
-    cVar3 = (DAT_0003c109 & 0xf) * '\x04' + '(';
-    _DAT_0003f588 = uVar2 + ((DAT_0003c10c & 0x7c) >> 1);
-    _DAT_0003f584 = uVar2;
+    IO32(0x3f580) = uVar2 + uVar4 >> 1;
+    cVar3 = (IO8(0x3c109) & 0xf) * '\x04' + '(';
+    IO32(0x3f588) = uVar2 + ((IO8(0x3c10c) & 0x7c) >> 1);
+    IO32(0x3f584) = uVar2;
     set_flag_from_state_byte();
-    if ((DAT_0003c126 & 8) != 0) {
-      _DAT_0003f584 = iStack_20 + uVar2;
+    if ((IO8(0x3c126) & 8) != 0) {
+      IO32(0x3f584) = iStack_20 + uVar2;
       cVar3 = cVar3 + (signed char)(uVar1 & 0x1f);
       if (uVar2 < uStack_1c) {
-        _DAT_0003f580 = uStack_1c + iStack_20 >> 1;
+        IO32(0x3f580) = uStack_1c + iStack_20 >> 1;
       }
       else {
-        _DAT_0003f580 = _DAT_0003f584 >> 1;
+        IO32(0x3f580) = IO32(0x3f584) >> 1;
       }
     }
   }
-  if ((DAT_0003c126 & 2) != 0) {
-    _DAT_0003f584 = uVar2 + ((DAT_0003c10c & 0x7c) >> 1);
-    if (uVar2 < (DAT_0003c10d & 0x7f)) {
-      uVar4 = (DAT_0003c10d & 0x7f) - uVar2;
+  if ((IO8(0x3c126) & 2) != 0) {
+    IO32(0x3f584) = uVar2 + ((IO8(0x3c10c) & 0x7c) >> 1);
+    if (uVar2 < (IO8(0x3c10d) & 0x7f)) {
+      uVar4 = (IO8(0x3c10d) & 0x7f) - uVar2;
     }
     else {
       uVar4 = 0;
     }
-    _DAT_0003f588 = _DAT_0003f584 + uVar4;
-    _DAT_0003f580 = _DAT_0003f588 >> 1;
-    cVar3 = cVar3 + (signed char)((DAT_0003c10c & 0x7c) >> 2);
+    IO32(0x3f588) = IO32(0x3f584) + uVar4;
+    IO32(0x3f580) = IO32(0x3f588) >> 1;
+    cVar3 = cVar3 + (signed char)((IO8(0x3c10c) & 0x7c) >> 2);
   }
-  DAT_0003c577 = cVar3 + 'D';
-  DAT_0003c575 = (signed char)_DAT_0003f580 + 'D';
-  DAT_0003c576 = DAT_0003c575;
-  if ((((DAT_0003c127 & 8) != 0) && (DAT_0003c440 != '\x11')) &&
-     (compute_char_from_flag_bits(), (DAT_0003c126 & 8) != 0)) {
+  IO8(0x3c577) = cVar3 + 'D';
+  IO8(0x3c575) = (signed char)IO32(0x3f580) + 'D';
+  IO8(0x3c576) = IO8(0x3c575);
+  if ((((IO8(0x3c127) & 8) != 0) && (IO8(0x3c440) != '\x11')) &&
+     (compute_char_from_flag_bits(), (IO8(0x3c126) & 8) != 0)) {
     if (uVar2 < uStack_1c) {
-      DAT_0003c575 = (signed char)((iStack_20 + uStack_1c + 4 & 0xfff8) >> 1) + 'D';
+      IO8(0x3c575) = (signed char)((iStack_20 + uStack_1c + 4 & 0xfff8) >> 1) + 'D';
     }
     else {
-      DAT_0003c575 = (signed char)((iStack_20 + 4U & 0xf8) >> 1) + DAT_0003c575;
+      IO8(0x3c575) = (signed char)((iStack_20 + 4U & 0xf8) >> 1) + IO8(0x3c575);
     }
   }
-  DAT_0003c561 = (signed char)(uVar4 >> 1);
+  IO8(0x3c561) = (signed char)(uVar4 >> 1);
   return;
 }

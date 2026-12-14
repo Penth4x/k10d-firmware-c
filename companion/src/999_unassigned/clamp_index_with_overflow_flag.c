@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int clamp_index_with_overflow_flag(uint param_1)
 
@@ -22,7 +23,7 @@ int clamp_index_with_overflow_flag(uint param_1)
   iVar1 = iVar1 * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8e8)[param_1 & 7] + -0x1a;
   if (0x27 < iVar1) {
     iVar1 = 0x27;
-    DAT_0003c4d4 = DAT_0003c4d4 | 0x80;
+    IO8(0x3c4d4) = IO8(0x3c4d4) | 0x80;
   }
   return iVar1;
 }

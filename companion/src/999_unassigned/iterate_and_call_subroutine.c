@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void iterate_and_call_subroutine(void)
 
@@ -21,38 +22,38 @@ void iterate_and_call_subroutine(void)
   uint uVar2;
   int iVar3;
   
-  if (((DAT_0003c3b1 == '\x01') && ((DAT_0003f286 & 0x10) != 0)) || ((DAT_0003cbef & 0x20) != 0)) {
+  if (((IO8(0x3c3b1) == '\x01') && ((IO8(0x3f286) & 0x10) != 0)) || ((IO8(0x3cbef) & 0x20) != 0)) {
     uVar1 = 0;
     iVar3 = 4;
     do {
-      if (((uVar1 != DAT_0003cf0c) && (uVar1 != DAT_0003cf0d)) &&
-         ((DAT_0003cf0d < 0x11 || (((int)uVar1 < 10 || (0xf < (int)uVar1)))))) {
+      if (((uVar1 != IO8(0x3cf0c)) && (uVar1 != IO8(0x3cf0d))) &&
+         ((IO8(0x3cf0d) < 0x11 || (((int)uVar1 < 10 || (0xf < (int)uVar1)))))) {
         update_status_flags_and_write_state(uVar1);
       }
       uVar2 = uVar1 + 1;
-      if (((uVar2 != DAT_0003cf0c) && (uVar2 != DAT_0003cf0d)) &&
-         ((DAT_0003cf0d < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
+      if (((uVar2 != IO8(0x3cf0c)) && (uVar2 != IO8(0x3cf0d))) &&
+         ((IO8(0x3cf0d) < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
         update_status_flags_and_write_state(uVar2);
       }
       uVar2 = uVar1 + 2;
-      if (((uVar2 != DAT_0003cf0c) && (uVar2 != DAT_0003cf0d)) &&
-         ((DAT_0003cf0d < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
+      if (((uVar2 != IO8(0x3cf0c)) && (uVar2 != IO8(0x3cf0d))) &&
+         ((IO8(0x3cf0d) < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
         update_status_flags_and_write_state(uVar2);
       }
       uVar2 = uVar1 + 3;
-      if (((uVar2 != DAT_0003cf0c) && (uVar2 != DAT_0003cf0d)) &&
-         ((DAT_0003cf0d < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
+      if (((uVar2 != IO8(0x3cf0c)) && (uVar2 != IO8(0x3cf0d))) &&
+         ((IO8(0x3cf0d) < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
         update_status_flags_and_write_state(uVar2);
       }
       uVar2 = uVar1 + 4;
-      if (((uVar2 != DAT_0003cf0c) && (uVar2 != DAT_0003cf0d)) &&
-         ((DAT_0003cf0d < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
+      if (((uVar2 != IO8(0x3cf0c)) && (uVar2 != IO8(0x3cf0d))) &&
+         ((IO8(0x3cf0d) < 0x11 || (((int)uVar2 < 10 || (0xf < (int)uVar2)))))) {
         update_status_flags_and_write_state(uVar2);
       }
       uVar1 = uVar1 + 5;
       iVar3 = iVar3 + -1;
     } while (0 < iVar3);
-    DAT_0003cb80 = 0;
+    IO8(0x3cb80) = 0;
   }
   return;
 }

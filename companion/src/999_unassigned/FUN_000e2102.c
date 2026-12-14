@@ -4,23 +4,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char FUN_000e2102(uint32_t param_1)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
-  DAT_0003c121 = (uint8_t)param_1;
-  bRam00000000 = bRam00000000 & 0xf7;
-  DAT_00000003 = DAT_00000003 & 0xef;
-  iVar1 = poll_flag_and_set_state(0x32);
-  if (iVar1 == 0) {
-    DAT_00000003 = DAT_00000003 | 0x10;
+  IO8(0x3c121) = (undefined1)param_1;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xf7;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 0xef;
+  iVar2 = poll_flag_and_set_state(0x32);
+  if (iVar2 == 0) {
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 | 0x10;
     wait_and_write_byte_000e0fec(param_1);
     poll_flag_and_set_status(5);
   }
-  if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + '0';
+  if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + '0';
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

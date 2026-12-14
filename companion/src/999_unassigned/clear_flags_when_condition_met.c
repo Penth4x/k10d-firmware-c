@@ -12,16 +12,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_flags_when_condition_met(void)
 
 {
-  if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) {
-    DAT_0003c388 = 0;
-    _DAT_0003c38a = 0;
-    DAT_0003c389 = 0;
+  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+    IO8(0x3c388) = 0;
+    IO16(0x3c38a) = 0;
+    IO8(0x3c389) = 0;
     build_status_byte_from_flags();
     call_d5afc_with_0x48();
   }

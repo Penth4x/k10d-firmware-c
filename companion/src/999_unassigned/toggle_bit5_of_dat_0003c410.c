@@ -10,12 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_bit5_of_dat_0003c410(void)
 
 {
-  DAT_0003c410 = DAT_0003c410 & 0xdf;
+  IO8(0x3c410) = IO8(0x3c410) & 0xdf;
   update_camera_state_flags();
-  DAT_0003c410 = DAT_0003c410 | 0x20;
+  IO8(0x3c410) = IO8(0x3c410) | 0x20;
   return;
 }

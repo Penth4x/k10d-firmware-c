@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_flag_and_call_sub(void)
 
 {
-  if ((DAT_0003c008 & 2) != 0) {
+  if ((IO8(0x3c008) & 2) != 0) {
     write_two_bit_field_to_dat_0003c008(0);
   }
   return;

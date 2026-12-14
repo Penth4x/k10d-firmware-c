@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e03e8(void)
 
@@ -12,9 +13,9 @@ void FUN_000e03e8(void)
   int iVar2;
   
   bVar1 = false;
-  if (((((DAT_0003c127 & 0x20) != 0) && ((DAT_0003c128 & 0x80) != 0)) &&
-      ((DAT_0003c12c & 0x20) != 0)) && (iVar2 = check_and_dispatch_state_flags(), iVar2 == 1)) {
-    dispatch_event_if_enabled_000e155a(0x93,(int)&DAT_0003c13c,1);
+  if (((((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) &&
+      ((IO8(0x3c12c) & 0x20) != 0)) && (iVar2 = check_and_dispatch_state_flags(), iVar2 == 1)) {
+    dispatch_event_if_enabled_000e155a(0x93,(uint32_t)&DAT_0003c13c,1);
     bVar1 = true;
   }
   if (bVar1) {

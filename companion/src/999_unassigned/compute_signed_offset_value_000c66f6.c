@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_signed_offset_value_000c66f6(int param_1)
 
@@ -23,15 +24,15 @@ int compute_signed_offset_value_000c66f6(int param_1)
   uint uVar2;
   int iVar3;
   
-  if (DAT_0003c440 == '\x11') {
+  if (IO8(0x3c440) == '\x11') {
     uVar1 = DAT_000f9de1 & 0x7f;
     if ((DAT_000f9de1 & 0x80) != 0) {
       uVar1 = -uVar1;
     }
   }
-  else if (((DAT_0003c127 & 8) == 0) && ((DAT_0003c127 & 1) == 0)) {
-    if ((DAT_0003c127 & 4) == 0) {
-      if ((DAT_0003c127 & 2) == 0) {
+  else if (((IO8(0x3c127) & 8) == 0) && ((IO8(0x3c127) & 1) == 0)) {
+    if ((IO8(0x3c127) & 4) == 0) {
+      if ((IO8(0x3c127) & 2) == 0) {
         uVar1 = 0;
       }
       else {
@@ -54,8 +55,8 @@ int compute_signed_offset_value_000c66f6(int param_1)
       uVar1 = -uVar1;
     }
   }
-  uVar2 = (uint)DAT_0003c576;
-  if (((DAT_0003c127 & 2) != 0) || (DAT_0003c440 == '\x11')) {
+  uVar2 = (uint)IO8(0x3c576);
+  if (((IO8(0x3c127) & 2) != 0) || (IO8(0x3c440) == '\x11')) {
     uVar2 = 0x4c;
   }
   iVar3 = uVar2 + uVar1;

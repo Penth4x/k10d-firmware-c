@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void forward_byte_with_flag(byte param_1)
 
 {
-  write_byte_to_ram_and_call_two_routines(9,param_1 & 0xfd | DAT_0003c00a & 2);
+  write_byte_to_ram_and_call_two_routines(9,param_1 & 0xfd | IO8(0x3c00a) & 2);
   return;
 }

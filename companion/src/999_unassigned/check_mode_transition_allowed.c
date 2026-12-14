@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -26,21 +27,21 @@ int check_mode_transition_allowed(int param_1,int param_2)
   byte bVar1;
   
   if (param_1 == 0) {
-    bVar1 = DAT_0003f2d8 & 0xf;
-    if (((DAT_0003cf0e & 0x80) != 0) && ((DAT_0003f2d8 & 0xf) != 0)) {
+    bVar1 = IO8(0x3f2d8) & 0xf;
+    if (((IO8(0x3cf0e) & 0x80) != 0) && ((IO8(0x3f2d8) & 0xf) != 0)) {
       bVar1 = 0;
     }
-    if (((DAT_0003cf0e & 0x40) != 0) && (1 < bVar1)) {
+    if (((IO8(0x3cf0e) & 0x40) != 0) && (1 < bVar1)) {
       bVar1 = 1;
     }
     if (((&DAT_0003cf10)[param_2] & 0xf) < bVar1) {
       param_1 = -1;
     }
   }
-  else if ((((((DAT_0003f2d8 & 0x20) != 0) && ((DAT_0003ce06 & 2) != 0)) &&
-            ((DAT_0003cb80 & 8) == 0)) &&
-           ((_DAT_0003cc30 < 0x33 && ((DAT_0003f285 & 0xf) <= (DAT_0003cf0f & 0xf))))) &&
-          (((DAT_0003c101 & 4) != 0 && ((-1 < DAT_0003cd57 && (DAT_0003cd57 < '\x14')))))) {
+  else if ((((((IO8(0x3f2d8) & 0x20) != 0) && ((IO8(0x3ce06) & 2) != 0)) &&
+            ((IO8(0x3cb80) & 8) == 0)) &&
+           ((IO16(0x3cc30) < 0x33 && ((IO8(0x3f285) & 0xf) <= (IO8(0x3cf0f) & 0xf))))) &&
+          (((IO8(0x3c101) & 4) != 0 && ((-1 < IO8(0x3cd57) && (IO8(0x3cd57) < '\x14')))))) {
     param_1 = 0;
   }
   return param_1;

@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void call_e30ec_with_e_and_dat_3c010(void)
 
 {
-  write_byte_to_ram_and_call_two_routines(0xe,_DAT_0003c010);
+  write_byte_to_ram_and_call_two_routines(0xe,IO16(0x3c010));
   return;
 }

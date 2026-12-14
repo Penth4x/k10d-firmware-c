@@ -13,36 +13,40 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_state_machine_000e1072(void)
 
 {
-  if (_DAT_0003c126 == 4) {
+  byte bVar1;
+  
+  if (IO16(0x3c126) == 4) {
     set_flag_based_on_byte();
   }
-  else if (_DAT_0003c126 == 1) {
+  else if (IO16(0x3c126) == 1) {
     set_state_flag_by_char();
     set_flag_if_state_matches();
   }
   else {
     update_state_flags_on_condition();
     set_flag_if_state_matches();
-    DAT_0003c023 = DAT_0003c023 & 0x7f;
-    if (((((_DAT_0003c126 & 0x80) != 0) || ((_DAT_0003c126 & 0x20) != 0)) &&
-        ((DAT_0003f505 & 0x80) != 0)) && ((DAT_00000484 & 3) != 2)) {
-      if ((DAT_0003c021 & 0x80) != 0) {
-        DAT_0000000d = DAT_0000000d | 1;
+    IO8(0x3c023) = IO8(0x3c023) & 0x7f;
+    if (((((IO16(0x3c126) & 0x80) != 0) || ((IO16(0x3c126) & 0x20) != 0)) &&
+        ((IO8(0x3f505) & 0x80) != 0)) && (bVar1 = IO8(0x484), (bVar1 & 3) != 2)) {
+      if ((IO8(0x3c021) & 0x80) != 0) {
+        bVar1 = IO8(0xd);
+        IO8(0xd) = bVar1 | 1;
       }
       busy_wait_on_mode_flag(0x14);
       infinite_loop_000e79ec();
-      DAT_0003c023 = DAT_0003c023 | 0x80;
+      IO8(0x3c023) = IO8(0x3c023) | 0x80;
     }
-    if ((_DAT_0003c126 & 0x80) == 0) {
-      if ((_DAT_0003c126 & 0x2000) == 0) {
-        if ((_DAT_0003c126 & 0x20) == 0) {
-          if (((_DAT_0003c126 & 0x10) == 0) && ((_DAT_0003c126 & 8) != 0)) {
+    if ((IO16(0x3c126) & 0x80) == 0) {
+      if ((IO16(0x3c126) & 0x2000) == 0) {
+        if ((IO16(0x3c126) & 0x20) == 0) {
+          if (((IO16(0x3c126) & 0x10) == 0) && ((IO16(0x3c126) & 8) != 0)) {
             dispatch_on_state_bits();
           }
         }
@@ -57,14 +61,15 @@ void dispatch_state_machine_000e1072(void)
     else {
       FUN_000e1210();
     }
-    if ((DAT_0003c023 & 0x80) != 0) {
-      if (((DAT_0003c021 & 0x80) != 0) && ((DAT_0003f50e & 2) != 0)) {
-        DAT_0000000d = DAT_0000000d & 0xfe;
+    if ((IO8(0x3c023) & 0x80) != 0) {
+      if (((IO8(0x3c021) & 0x80) != 0) && ((IO8(0x3f50e) & 2) != 0)) {
+        bVar1 = IO8(0xd);
+        IO8(0xd) = bVar1 & 0xfe;
       }
-      DAT_00000484 = 0x78;
+      IO8(0x484) = 0x78;
     }
   }
-  if (((_DAT_0003c126 == 1) || (_DAT_0003c126 == 4)) || (_DAT_0003c126 == 2)) {
+  if (((IO16(0x3c126) == 1) || (IO16(0x3c126) == 4)) || (IO16(0x3c126) == 2)) {
     clear_32_byte_buffer_000e13f0();
     clear_32_byte_buffer_000e1404();
   }

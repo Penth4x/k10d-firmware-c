@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""header_deps.py — targeted header dependency tracking for cpu/build.sh.
+"""header_deps.py — targeted header dependency tracking for cpu/build.sh (and companion/fcc_build.sh: K10D_TREE=companion).
 
 build.sh decides staleness by .c vs .obj mtime only, so a change to a shared header (structs.h,
 globals.h, funcs.h, ...) recompiled NOTHING that uses it: d338's 280 struct-width + 133 global-width
@@ -20,9 +20,10 @@ all ~13k files on any header edit is ~2 hours, so instead:
 import glob, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INC = os.path.join(ROOT, 'cpu', 'include')
-OBJ = os.path.join(ROOT, 'cpu', 'out', 'obj')
-SNAP = os.path.join(ROOT, 'cpu', 'out', '.header_snapshot.json')
+TREE = os.environ.get('K10D_TREE', 'cpu')            # cpu (main firmware) or companion
+INC = os.path.join(ROOT, TREE, 'include')
+OBJ = os.path.join(ROOT, TREE, 'out', 'obj')
+SNAP = os.path.join(ROOT, TREE, 'out', '.header_snapshot.json')
 MEMBER = re.compile(r'^\s*(.*?\b(field_0x[0-9a-f]+)\b.*;)', re.M)
 
 _SZ = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'unsigned char': 1, 'signed char': 1, 'byte': 1,
@@ -110,7 +111,7 @@ def main():
         print('header_deps: no header symbol changed'); return
     rx = re.compile(r'\b(' + '|'.join(sorted(map(re.escape, plain), key=len, reverse=True)) + r')\b') if plain else None
     hit = []
-    for c in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')):
+    for c in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
         t = open(c, encoding='utf-8', errors='replace').read()
         if (rx and rx.search(t)) or any(st in t and any(re.search(r'\b%s\b' % f, t) for f in fs)
                                         for st, fs in fields.items()):

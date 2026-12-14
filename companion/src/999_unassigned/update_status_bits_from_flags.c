@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -28,7 +29,7 @@ void update_status_bits_from_flags(void)
   uVar2 = 0xf0;
   puVar4 = (ushort *)&DAT_0003ccc8;
   do {
-    if (_DAT_0003ccc4 < *puVar4) {
+    if (IO16(0x3ccc4) < *puVar4) {
       uVar2 = uVar2 | uVar1;
     }
     uVar1 = uVar1 << 1;
@@ -40,6 +41,6 @@ void update_status_bits_from_flags(void)
   else {
     bVar3 = (byte)uVar2 & 0x1f;
   }
-  DAT_0003cb9b = DAT_0003cb9b & 0xc0 | bVar3;
+  IO8(0x3cb9b) = IO8(0x3cb9b) & 0xc0 | bVar3;
   return;
 }

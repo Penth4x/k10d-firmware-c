@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t clamp_and_call_helper(uint param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   if (0x7fff < param_1) {
     param_1 = 0;

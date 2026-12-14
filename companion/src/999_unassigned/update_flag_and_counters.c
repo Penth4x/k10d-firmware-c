@@ -12,35 +12,36 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_flag_and_counters(void)
 
 {
-  if (((DAT_0003c805 & 1) != 0) && ((DAT_0003c805 & 2) != 0)) {
-    DAT_0003c805 = DAT_0003c805 | 0x10;
+  if (((IO8(0x3c805) & 1) != 0) && ((IO8(0x3c805) & 2) != 0)) {
+    IO8(0x3c805) = IO8(0x3c805) | 0x10;
   }
-  if (((DAT_0003c805 & 4) != 0) && ((DAT_0003c805 & 8) != 0)) {
-    DAT_0003c805 = DAT_0003c805 | 0x10;
+  if (((IO8(0x3c805) & 4) != 0) && ((IO8(0x3c805) & 8) != 0)) {
+    IO8(0x3c805) = IO8(0x3c805) | 0x10;
   }
-  if (((short)(ushort)DAT_0003f36e < (short)(_DAT_0003c814 - _DAT_0003c890)) &&
-     (DAT_0003c88b = DAT_0003c88b + 1, DAT_0003f36f < DAT_0003c88b)) {
-    DAT_0003c805 = DAT_0003c805 | 0x20;
+  if (((short)(ushort)IO8(0x3f36e) < (short)(IO16(0x3c814) - IO16(0x3c890))) &&
+     (IO8(0x3c88b) = IO8(0x3c88b) + 1, IO8(0x3f36f) < IO8(0x3c88b))) {
+    IO8(0x3c805) = IO8(0x3c805) | 0x20;
   }
-  if (((short)(_DAT_0003c814 - _DAT_0003c890) < (short)-(ushort)DAT_0003f36e) &&
-     (DAT_0003c88a = DAT_0003c88a + 1, DAT_0003f36f < DAT_0003c88a)) {
-    DAT_0003c805 = DAT_0003c805 | 0x20;
+  if (((short)(IO16(0x3c814) - IO16(0x3c890)) < (short)-(ushort)IO8(0x3f36e)) &&
+     (IO8(0x3c88a) = IO8(0x3c88a) + 1, IO8(0x3f36f) < IO8(0x3c88a))) {
+    IO8(0x3c805) = IO8(0x3c805) | 0x20;
   }
-  if (((short)(ushort)DAT_0003f36e < (short)(_DAT_0003c816 - _DAT_0003c892)) &&
-     (DAT_0003c88d = DAT_0003c88d + 1, DAT_0003f36f < DAT_0003c88d)) {
-    DAT_0003c805 = DAT_0003c805 | 0x20;
+  if (((short)(ushort)IO8(0x3f36e) < (short)(IO16(0x3c816) - IO16(0x3c892))) &&
+     (IO8(0x3c88d) = IO8(0x3c88d) + 1, IO8(0x3f36f) < IO8(0x3c88d))) {
+    IO8(0x3c805) = IO8(0x3c805) | 0x20;
   }
-  if (((short)(_DAT_0003c816 - _DAT_0003c892) < (short)-(ushort)DAT_0003f36e) &&
-     (DAT_0003c88c = DAT_0003c88c + 1, DAT_0003f36f < DAT_0003c88c)) {
-    DAT_0003c805 = DAT_0003c805 | 0x20;
+  if (((short)(IO16(0x3c816) - IO16(0x3c892)) < (short)-(ushort)IO8(0x3f36e)) &&
+     (IO8(0x3c88c) = IO8(0x3c88c) + 1, IO8(0x3f36f) < IO8(0x3c88c))) {
+    IO8(0x3c805) = IO8(0x3c805) | 0x20;
   }
-  _DAT_0003c890 = _DAT_0003c814;
-  _DAT_0003c892 = _DAT_0003c816;
+  IO16(0x3c890) = IO16(0x3c814);
+  IO16(0x3c892) = IO16(0x3c816);
   return;
 }

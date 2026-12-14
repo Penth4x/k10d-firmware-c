@@ -11,15 +11,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void set_flag_if_below_threshold(void)
 
 {
-  if (_DAT_0003c5a0 < 0x90) {
-    DAT_0003c581 = DAT_0003c581 | 1;
-    _DAT_0003c5a0 = 0x90;
+  if (IO16(0x3c5a0) < 0x90) {
+    IO8(0x3c581) = IO8(0x3c581) | 1;
+    IO16(0x3c5a0) = 0x90;
   }
   return;
 }

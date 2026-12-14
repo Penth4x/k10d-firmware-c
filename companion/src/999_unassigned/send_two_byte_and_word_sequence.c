@@ -12,30 +12,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char send_two_byte_and_word_sequence(uint8_t param_1,uint param_2,int param_3)
 
 {
   short sVar1;
   
-  if ((DAT_0003c127 & 0x80) != 0) {
+  if ((IO8(0x3c127) & 0x80) != 0) {
     empty_stub_000e2100();
     FUN_000e2102(param_1);
     sVar1 = 2;
     do {
-      if (DAT_0003c122 != '\0') break;
+      if (IO8(0x3c122) != '\0') break;
       FUN_000e2196(param_2 & 0xff);
       param_2 = param_2 >> 8 & 0xffff;
       sVar1 = sVar1 + -1;
     } while (sVar1 != 0);
     sVar1 = 2;
     do {
-      if (DAT_0003c122 != '\0') break;
-      increment_counter_and_flag((void *)param_3);
+      if (IO8(0x3c122) != '\0') break;
+      increment_counter_and_flag((uint8_t *)(param_3));
       param_3 = param_3 + 1;
       sVar1 = sVar1 + -1;
     } while (sVar1 != 0);
     FUN_000e16d8();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

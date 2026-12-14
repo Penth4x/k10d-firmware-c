@@ -14,18 +14,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 byte check_flag_and_clear_bit(int param_1)
 
 {
   byte bVar1;
   
-  if (((param_1 != 0) || ((DAT_0003ce06 & 0x20) != 0)) || (bVar1 = 0, (DAT_0003ce06 & 0x10) != 0)) {
-    if ((DAT_0003ce07 & 0x10) != 0) {
-      DAT_0003ce07 = DAT_0003ce07 & 0xef;
+  if (((param_1 != 0) || ((IO8(0x3ce06) & 0x20) != 0)) || (bVar1 = 0, (IO8(0x3ce06) & 0x10) != 0)) {
+    if ((IO8(0x3ce07) & 0x10) != 0) {
+      IO8(0x3ce07) = IO8(0x3ce07) & 0xef;
       compute_clamped_level_and_scaled_byte();
     }
-    bVar1 = (DAT_0003ce01 & 1 ^ 0xff) & 1;
+    bVar1 = (IO8(0x3ce01) & 1 ^ 0xff) & 1;
   }
   return bVar1;
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool check_bit7_of_dat_0003c003(void)
 
@@ -22,7 +23,7 @@ bool check_bit7_of_dat_0003c003(void)
   write_masked_field_and_call_two_routines(6,0xc);
   call_d5678_with_0x14();
   write_nibble_to_ram_region(0x13);
-  bVar1 = DAT_0003c003 & 0x80;
+  bVar1 = IO8(0x3c003) & 0x80;
   write_masked_field_and_call_two_routines(6,0);
   return bVar1 == 0;
 }

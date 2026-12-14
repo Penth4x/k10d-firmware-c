@@ -12,23 +12,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t decrement_counter_on_mismatch(int param_1,short *param_2)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  uVar1 = 1;
+  uVar2 = 1;
   if (*param_2 != 0) {
-    if (-((_DAT_00000001 << 0x1b) >> 0x1f) == param_1) {
+    bVar1 = IO8(0x1);
+    if (-((int)((uint)bVar1 << 0x1b) >> 0x1f) == param_1) {
       *param_2 = 5;
     }
     else {
       *param_2 = *param_2 + -1;
     }
-    uVar1 = 0;
+    uVar2 = 0;
   }
-  return uVar1;
+  return uVar2;
 }

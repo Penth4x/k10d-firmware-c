@@ -12,21 +12,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_state_flags_000d34fe(void)
 
 {
-  if ((DAT_0003c127 & 0x20) == 0) {
-    if ((DAT_0003c127 & 8) != 0) {
-      if (DAT_0003c100 == '\x18') {
+  if ((IO8(0x3c127) & 0x20) == 0) {
+    if ((IO8(0x3c127) & 8) != 0) {
+      if (IO8(0x3c100) == '\x18') {
         adjust_char_based_on_state();
       }
-      else if (DAT_0003c100 == '(') {
+      else if (IO8(0x3c100) == '(') {
         remap_key_state_byte();
       }
     }
   }
-  else if ((DAT_0003c128 & 0x80) == 0) {
+  else if ((IO8(0x3c128) & 0x80) == 0) {
     FUN_000d2ecc();
   }
   else {

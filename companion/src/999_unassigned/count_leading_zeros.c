@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int count_leading_zeros(uint param_1)
 
@@ -27,8 +28,8 @@ int count_leading_zeros(uint param_1)
     if (-1 < (int)param_1) {
       return 0x7fffffff;
     }
-    return -0x80000000/*SDRAM*/;
+    return -0x80000000;
   }
-  return ((param_1 << 8 | 0x80000000/*SDRAM*/) >> (uVar2 & 0x1f) ^ (int)param_1 >> 0x1f) -
+  return ((param_1 << 8 | 0x80000000) >> (uVar2 & 0x1f) ^ (int)param_1 >> 0x1f) -
          ((int)param_1 >> 0x1f);
 }

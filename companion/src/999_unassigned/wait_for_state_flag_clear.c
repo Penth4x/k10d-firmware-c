@@ -13,24 +13,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_for_state_flag_clear(void)
 
 {
   int iVar1;
   
-  DAT_0003c020 = DAT_0003c020 | 2;
+  IO8(0x3c020) = IO8(0x3c020) | 2;
   do {
-    while ((((FUN_000e3e90(), (DAT_0003c030 & 4) != 0 || (iVar1 = check_and_set_state_flag_000e6376(), iVar1 != 0)) ||
-            ((DAT_0003c066 & 0x40) != 0)) && (DAT_0003c081 != '\x01'))) {
-      if ((DAT_0003c07e & 0x10) != 0) {
-        DAT_0003c07e = DAT_0003c07e & 0xef;
+    while ((((FUN_000e3e90(), (IO8(0x3c030) & 4) != 0 || (iVar1 = check_and_set_state_flag_000e6376(), iVar1 != 0)) ||
+            ((IO8(0x3c066) & 0x40) != 0)) && (IO8(0x3c081) != '\x01'))) {
+      if ((IO8(0x3c07e) & 0x10) != 0) {
+        IO8(0x3c07e) = IO8(0x3c07e) & 0xef;
         check_and_run_shutdown_sequence();
       }
       process_state_transition_000e3fe0();
     }
     iVar1 = run_camera_state_loop_000e4680();
   } while (iVar1 != 1);
-  DAT_0003c020 = DAT_0003c020 & 0xfd;
+  IO8(0x3c020) = IO8(0x3c020) & 0xfd;
   return;
 }

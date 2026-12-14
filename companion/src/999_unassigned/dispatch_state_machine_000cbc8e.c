@@ -13,19 +13,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t dispatch_state_machine_000cbc8e(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   do {
     switch(param_1) {
     case 4:
       FUN_000cd58c();
       reset_two_word_state();
-      FUN_000d5642(DAT_0003f4a4 & 0xf0);
-      DAT_0003ce06 = DAT_0003ce06 | 8;
+      FUN_000d5642(IO8(0x3f4a4) & 0xf0);
+      IO8(0x3ce06) = IO8(0x3ce06) | 8;
     case 6:
       param_1 = FUN_000cbd90();
       break;
@@ -37,12 +38,12 @@ uint32_t dispatch_state_machine_000cbc8e(int param_1)
       break;
     case 9:
       uVar1 = 0;
-      if (((DAT_0003ce06 & 2) != 0) && ((DAT_0003ce05 & 0x80) == 0)) {
+      if (((IO8(0x3ce06) & 2) != 0) && ((IO8(0x3ce05) & 0x80) == 0)) {
         uVar1 = 1;
       }
       update_ce06_status_flags(uVar1);
     case 8:
-      DAT_0003ce10 = (uint8_t)param_1;
+      IO8(0x3ce10) = (undefined1)param_1;
       param_1 = 0;
       break;
     case 0xc:

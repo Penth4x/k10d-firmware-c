@@ -12,28 +12,34 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint wait_for_flag_with_timeout_000e22da(void)
 
 {
-  int iVar1;
-  short sVar2;
+  byte bVar1;
+  int iVar2;
+  short sVar3;
   
-  if ((DAT_0000000b & 4) == 0) {
-    DAT_00000008 = DAT_00000008 & 0xfd;
-    DAT_0000000b = DAT_0000000b | 4;
-    sVar2 = -0x15a0;
-    iVar1 = test_bit2_of_dat_00000008();
-    if (iVar1 == 0) {
+  bVar1 = IO8(0xb);
+  if ((bVar1 & 4) == 0) {
+    bVar1 = IO8(0x8);
+    IO8(0x8) = bVar1 & 0xfd;
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 | 4;
+    sVar3 = -0x15a0;
+    iVar2 = test_bit2_of_dat_00000008();
+    if (iVar2 == 0) {
       do {
-        sVar2 = sVar2 + -1;
-        iVar1 = test_bit2_of_dat_00000008();
-        if (iVar1 != 0) break;
-      } while (sVar2 != 0);
+        sVar3 = sVar3 + -1;
+        iVar2 = test_bit2_of_dat_00000008();
+        if (iVar2 != 0) break;
+      } while (sVar3 != 0);
     }
-    if (sVar2 == 0) {
+    if (sVar3 == 0) {
       clear_bit2_and_bit7_flags();
     }
   }
-  return (DAT_0000000b & 7) >> 2;
+  bVar1 = IO8(0xb);
+  return (bVar1 & 7) >> 2;
 }

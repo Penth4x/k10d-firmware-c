@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void maybe_call_e3ae0(void)
 
 {
-  if ((DAT_0003c3a6 == '\0') && ((DAT_0003c396 & 1) == 0)) {
+  if ((IO8(0x3c3a6) == '\0') && ((IO8(0x3c396) & 1) == 0)) {
     toggle_state_bit_and_call_handler();
   }
   return;

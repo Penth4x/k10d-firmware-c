@@ -4,12 +4,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000ddc7e(void)
 
 {
-  update_bitmask_from_params(0,2,DAT_0003f38a);
-  update_bitmask_from_params(0,4,DAT_0003f38c);
-  update_bitmask_from_params(1,2,DAT_0003f388);
+  update_bitmask_from_params(0,2,IO8(0x3f38a));
+  update_bitmask_from_params(0,4,IO8(0x3f38c));
+  update_bitmask_from_params(1,2,IO8(0x3f388));
   return;
 }

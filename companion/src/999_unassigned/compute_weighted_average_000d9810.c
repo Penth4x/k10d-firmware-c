@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 short compute_weighted_average_000d9810(int param_1,int param_2,int param_3,int param_4)
 
@@ -23,15 +24,14 @@ short compute_weighted_average_000d9810(int param_1,int param_2,int param_3,int 
   int iVar4;
   short sVar5;
   int iVar6;
-  uintptr_t sp;
-  uint8_t uStack_35;
+  undefined1 uStack_35;
   ushort local_34 [16];
   
   iVar4 = 0x20;
   do {
     iVar6 = iVar4 + -1;
     bVar1 = 0 < iVar4;
-    *(uint8_t *)((int)local_34 + iVar4 + -1) = (&DAT_000fc0ab)[iVar4];
+    *(undefined1 *)((int)local_34 + iVar4 + -1) = (&DAT_000fc0ab)[iVar4];
     iVar4 = iVar6;
   } while (bVar1 && iVar6 != 0);
   uVar3 = 0;

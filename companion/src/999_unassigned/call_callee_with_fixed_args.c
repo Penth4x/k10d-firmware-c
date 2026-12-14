@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t call_callee_with_fixed_args(uint32_t param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = clamp_value_and_set_flags_000c6682(param_1,0x1c,0xa4);
   return uVar1;

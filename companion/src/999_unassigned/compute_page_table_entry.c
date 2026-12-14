@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint64_t compute_page_table_entry(uint param_1)
 
@@ -29,7 +30,7 @@ uint64_t compute_page_table_entry(uint param_1)
       param_1 = param_1 << 8;
       iVar1 = iVar1 + -8;
     }
-    if (param_1 < 0x10000000/*ROM*/) {
+    if (param_1 < 0x10000000) {
       param_1 = param_1 << 4;
       iVar1 = iVar1 + -4;
     }

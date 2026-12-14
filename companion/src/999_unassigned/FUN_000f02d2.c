@@ -4,16 +4,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000f02d2(void)
 
 {
-  if ((((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) &&
-     (_DAT_0003c268 = _DAT_000000d4 << 2, 999 < _DAT_0003c268)) {
+  ushort uVar1;
+  
+  if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+     (uVar1 = IO16(0xd4), IO32(0x3c268) = (uint)uVar1 << 2, 999 < IO32(0x3c268))) {
     set_two_byte_state_pair_000ecd6c();
-    initialize_state_block(_DAT_0003c268);
+    initialize_state_block(IO32(0x3c268));
   }
   return;
 }

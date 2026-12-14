@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000f040e(void)
 
@@ -11,10 +12,10 @@ void FUN_000f040e(void)
   bool bVar1;
   
   bVar1 = false;
-  if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) {
-    if (((DAT_0003c330 & 2) != 0) || ((DAT_0003c330 & 4) != 0)) {
-      if ((DAT_0003c330 & 0x10) == 0) {
-        DAT_0003c330 = DAT_0003c330 & 0xf9;
+  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+    if (((IO8(0x3c330) & 2) != 0) || ((IO8(0x3c330) & 4) != 0)) {
+      if ((IO8(0x3c330) & 0x10) == 0) {
+        IO8(0x3c330) = IO8(0x3c330) & 0xf9;
       }
       bVar1 = true;
     }
@@ -22,23 +23,23 @@ void FUN_000f040e(void)
     if (bVar1) {
       call_d5afc_with_0x79();
     }
-    if ((DAT_0003c02f & 1) != 0) {
-      if (DAT_0003c060 == '\x02') {
-        DAT_0003c064 = 1;
+    if ((IO8(0x3c02f) & 1) != 0) {
+      if (IO8(0x3c060) == '\x02') {
+        IO8(0x3c064) = 1;
       }
       else {
-        DAT_0003c065 = 1;
+        IO8(0x3c065) = 1;
       }
-      DAT_0003c067 = DAT_0003c067 | 2;
-      DAT_0003c072 = 0;
-      DAT_0003c073 = 0;
-      DAT_0003c074 = 0;
+      IO8(0x3c067) = IO8(0x3c067) | 2;
+      IO8(0x3c072) = 0;
+      IO8(0x3c073) = 0;
+      IO8(0x3c074) = 0;
       FUN_000d5ff0();
     }
   }
   else {
-    DAT_0003c330 = DAT_0003c330 & 200;
-    DAT_0003c038 = DAT_0003c038 & 0xfb;
+    IO8(0x3c330) = IO8(0x3c330) & 200;
+    IO8(0x3c038) = IO8(0x3c038) & 0xfb;
   }
   return;
 }

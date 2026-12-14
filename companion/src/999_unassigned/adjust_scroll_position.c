@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void adjust_scroll_position(int param_1)
 
@@ -22,13 +23,13 @@ void adjust_scroll_position(int param_1)
   uint uVar1;
   uint uVar2;
   
-  uVar1 = (uint)DAT_0003c480;
+  uVar1 = (uint)IO8(0x3c480);
   if (param_1 < 0) {
-    if (((((DAT_0003c440 != '\x04') || ((DAT_0003c58a & 0x80) == 0)) || ((DAT_0003c58b & 1) != 0))
-        && ((DAT_0003c440 != '\b' || ((DAT_0003c58a & 0x80) == 0)))) &&
-       ((DAT_0003c440 != '\a' || ((DAT_0003c58a & 0x80) == 0)))) {
+    if (((((IO8(0x3c440) != '\x04') || ((IO8(0x3c58a) & 0x80) == 0)) || ((IO8(0x3c58b) & 1) != 0))
+        && ((IO8(0x3c440) != '\b' || ((IO8(0x3c58a) & 0x80) == 0)))) &&
+       ((IO8(0x3c440) != '\a' || ((IO8(0x3c58a) & 0x80) == 0)))) {
       uVar2 = uVar1 & 7;
-      if ((((DAT_0003c480 & 7) == 0) || (uVar2 == 2)) || (uVar2 == 5)) {
+      if ((((IO8(0x3c480) & 7) == 0) || (uVar2 == 2)) || (uVar2 == 5)) {
         uVar1 = uVar1 - 1;
       }
       else if (((uVar2 == 1) || (uVar2 == 3)) || (uVar2 == 6)) {
@@ -50,18 +51,18 @@ void adjust_scroll_position(int param_1)
         }
         uVar1 = uVar1 - uVar2;
       }
-      if (uVar1 <= DAT_0003c575) {
-        uVar1 = (uint)DAT_0003c576;
+      if (uVar1 <= IO8(0x3c575)) {
+        uVar1 = (uint)IO8(0x3c576);
       }
     }
   }
-  else if ((((DAT_0003c440 != '\x04') || ((DAT_0003c58a & 0x40) == 0)) || ((DAT_0003c58b & 1) != 0))
-          && (((DAT_0003c440 != '\b' || ((DAT_0003c58a & 0x40) == 0)) &&
-              ((DAT_0003c440 != '\a' || ((DAT_0003c58a & 0x40) == 0)))))) {
-    if ((((DAT_0003c118 & 0x20) != 0x20) || (DAT_0003c576 < uVar1)) &&
-       (((DAT_0003c113 != '\x03' || (DAT_0003c576 < uVar1)) &&
-        ((((DAT_0003c113 != '\x18' || (DAT_0003c576 < uVar1)) && (uVar1 <= DAT_0003c575)) &&
-         (uVar1 = (uint)DAT_0003c575, (DAT_0003c480 & 7) == 0)))))) {
+  else if ((((IO8(0x3c440) != '\x04') || ((IO8(0x3c58a) & 0x40) == 0)) || ((IO8(0x3c58b) & 1) != 0))
+          && (((IO8(0x3c440) != '\b' || ((IO8(0x3c58a) & 0x40) == 0)) &&
+              ((IO8(0x3c440) != '\a' || ((IO8(0x3c58a) & 0x40) == 0)))))) {
+    if ((((IO8(0x3c118) & 0x20) != 0x20) || (IO8(0x3c576) < uVar1)) &&
+       (((IO8(0x3c113) != '\x03' || (IO8(0x3c576) < uVar1)) &&
+        ((((IO8(0x3c113) != '\x18' || (IO8(0x3c576) < uVar1)) && (uVar1 <= IO8(0x3c575))) &&
+         (uVar1 = (uint)IO8(0x3c575), (IO8(0x3c480) & 7) == 0)))))) {
       uVar1 = uVar1 + 1;
     }
     uVar2 = uVar1 & 7;
@@ -86,10 +87,10 @@ void adjust_scroll_position(int param_1)
       }
       uVar1 = uVar1 + uVar2;
     }
-    if (DAT_0003c577 <= uVar1) {
-      uVar1 = (uint)DAT_0003c577;
+    if (IO8(0x3c577) <= uVar1) {
+      uVar1 = (uint)IO8(0x3c577);
     }
   }
-  DAT_0003c481 = (signed char)uVar1;
+  IO8(0x3c481) = (signed char)uVar1;
   return;
 }

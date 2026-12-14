@@ -10,10 +10,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_dat_0003cd5c_to_0x7f(void)
 
 {
-  DAT_0003cd5c = 0x7f;
+  IO8(0x3cd5c) = 0x7f;
   return;
 }

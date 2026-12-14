@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,39 +23,39 @@ void check_counter_delta_and_set_flags(int param_1)
 {
   int iVar1;
   
-  iVar1 = ((uint)_DAT_0003c58e - (uint)DAT_0003c564) - (uint)DAT_0003c565;
+  iVar1 = ((uint)IO16(0x3c58e) - (uint)IO8(0x3c564)) - (uint)IO8(0x3c565);
   if ((2 < iVar1) || (iVar1 < -2)) {
     if (param_1 == 1) {
-      DAT_0003c580 = DAT_0003c580 | 4;
+      IO8(0x3c580) = IO8(0x3c580) | 4;
     }
     else if (param_1 == 2) {
-      DAT_0003c580 = DAT_0003c580 | 8;
+      IO8(0x3c580) = IO8(0x3c580) | 8;
     }
     else {
-      DAT_0003c580 = DAT_0003c580 | 0xc;
+      IO8(0x3c580) = IO8(0x3c580) | 0xc;
     }
   }
   if (param_1 == 1) {
-    if ((DAT_0003c58a & 8) != 0) {
-      DAT_0003c58a = DAT_0003c58a | 0x10;
-      DAT_0003c564 = (signed char)_DAT_0003c58e - DAT_0003c565;
+    if ((IO8(0x3c58a) & 8) != 0) {
+      IO8(0x3c58a) = IO8(0x3c58a) | 0x10;
+      IO8(0x3c564) = (signed char)IO16(0x3c58e) - IO8(0x3c565);
       update_state_pointer();
     }
-    if ((DAT_0003c58a & 4) != 0) {
-      DAT_0003c58a = DAT_0003c58a | 0x20;
-      DAT_0003c564 = (signed char)_DAT_0003c58e - DAT_0003c565;
+    if ((IO8(0x3c58a) & 4) != 0) {
+      IO8(0x3c58a) = IO8(0x3c58a) | 0x20;
+      IO8(0x3c564) = (signed char)IO16(0x3c58e) - IO8(0x3c565);
       update_state_pointer();
     }
   }
   else if (param_1 == 2) {
-    if ((DAT_0003c58a & 0x80) != 0) {
-      DAT_0003c58a = DAT_0003c58a | 1;
-      DAT_0003c565 = (byte)((uint)_DAT_0003c58e - (uint)DAT_0003c564);
+    if ((IO8(0x3c58a) & 0x80) != 0) {
+      IO8(0x3c58a) = IO8(0x3c58a) | 1;
+      IO8(0x3c565) = (byte)((uint)IO16(0x3c58e) - (uint)IO8(0x3c564));
       update_byte_from_two_callees();
     }
-    if ((DAT_0003c58a & 0x40) != 0) {
-      DAT_0003c58a = DAT_0003c58a | 2;
-      DAT_0003c565 = (signed char)_DAT_0003c58e - DAT_0003c564;
+    if ((IO8(0x3c58a) & 0x40) != 0) {
+      IO8(0x3c58a) = IO8(0x3c58a) | 2;
+      IO8(0x3c565) = (signed char)IO16(0x3c58e) - IO8(0x3c564);
       update_byte_from_two_callees();
     }
   }

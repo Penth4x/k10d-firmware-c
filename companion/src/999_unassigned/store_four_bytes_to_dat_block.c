@@ -12,33 +12,34 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void store_four_bytes_to_dat_block(uint8_t param_1,uint8_t param_2,uint8_t param_3,uint8_t param_4,
                  short param_5)
 
 {
-  uint8_t uVar1;
-  uint8_t uVar2;
-  uint8_t uVar3;
-  uint8_t uVar4;
+  undefined1 uVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  undefined1 uVar4;
   
   uVar1 = param_3;
   uVar2 = param_2;
   uVar3 = param_1;
   uVar4 = param_4;
   if (param_5 == 2) {
-    uVar1 = DAT_0003c6e0;
-    DAT_0003c6e1 = param_3;
-    uVar2 = DAT_0003c6e2;
-    DAT_0003c6e3 = param_2;
-    uVar3 = DAT_0003c6e6;
-    DAT_0003c6e7 = param_1;
-    uVar4 = DAT_0003c6ea;
-    DAT_0003c6eb = param_4;
+    uVar1 = IO8(0x3c6e0);
+    IO8(0x3c6e1) = param_3;
+    uVar2 = IO8(0x3c6e2);
+    IO8(0x3c6e3) = param_2;
+    uVar3 = IO8(0x3c6e6);
+    IO8(0x3c6e7) = param_1;
+    uVar4 = IO8(0x3c6ea);
+    IO8(0x3c6eb) = param_4;
   }
-  DAT_0003c6ea = uVar4;
-  DAT_0003c6e6 = uVar3;
-  DAT_0003c6e2 = uVar2;
-  DAT_0003c6e0 = uVar1;
+  IO8(0x3c6ea) = uVar4;
+  IO8(0x3c6e6) = uVar3;
+  IO8(0x3c6e2) = uVar2;
+  IO8(0x3c6e0) = uVar1;
   return;
 }

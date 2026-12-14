@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -29,20 +30,20 @@ void find_max_pairwise_diff_index(void)
   ushort *puVar6;
   int iVar7;
   
-  iVar2 = DAT_0003cc92 - 3;
+  iVar2 = IO8(0x3cc92) - 3;
   if (iVar2 < 0) {
     iVar2 = 0;
   }
-  puVar3 = (ushort *)(_DAT_0003cc88 + iVar2 * 2);
-  puVar5 = (ushort *)(_DAT_0003cc88 + 0xc);
+  puVar3 = (ushort *)(IO32(0x3cc88) + iVar2 * 2);
+  puVar5 = (ushort *)(IO32(0x3cc88) + 0xc);
   if ((puVar5 < puVar3) &&
-     (puVar6 = (ushort *)(_DAT_0003cc88 + (uint)DAT_0003cd47 * 2 + -0x2a), puVar5 = puVar3,
+     (puVar6 = (ushort *)(IO32(0x3cc88) + (uint)IO8(0x3cd47) * 2 + -0x2a), puVar5 = puVar3,
      puVar6 <= puVar3)) {
     puVar5 = puVar6;
   }
   uVar1 = 0;
   iVar7 = 0xb;
-  iVar2 = (int)puVar5 - _DAT_0003cc88;
+  iVar2 = (int)puVar5 - IO32(0x3cc88);
   puVar3 = puVar5;
   do {
     uVar4 = (uint)*puVar3 - (uint)puVar3[4];
@@ -57,7 +58,7 @@ void find_max_pairwise_diff_index(void)
     iVar2 = iVar2 + 2;
     iVar7 = iVar7 + -1;
   } while (iVar7 != 0);
-  DAT_0003ccd7 = (signed char)puVar5;
-  _DAT_0003ccda = (short)uVar1;
+  IO8(0x3ccd7) = (signed char)puVar5;
+  IO16(0x3ccda) = (short)uVar1;
   return;
 }

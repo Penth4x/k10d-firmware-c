@@ -11,23 +11,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void call_subroutine_with_mode_delay(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  iVar1 = 1;
+  iVar2 = 1;
   do {
-    if ((DAT_00000484 & 3) == 2) {
-      uVar2 = 0x3e6;
+    bVar1 = IO8(0x484);
+    if ((bVar1 & 3) == 2) {
+      uVar3 = 0x3e6;
     }
     else {
-      uVar2 = 0x3dc;
+      uVar3 = 0x3dc;
     }
-    busy_wait_on_mode_flag(uVar2);
-    iVar1 = iVar1 + -1;
-  } while (iVar1 != 0);
+    busy_wait_on_mode_flag(uVar3);
+    iVar2 = iVar2 + -1;
+  } while (iVar2 != 0);
   return;
 }

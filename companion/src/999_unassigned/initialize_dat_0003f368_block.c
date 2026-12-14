@@ -12,32 +12,33 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void initialize_dat_0003f368_block(void)
 
 {
-  DAT_0003f368 = 0x40;
-  _DAT_0003f37e = 0x219;
-  _DAT_0003f390 = 0x40;
-  _DAT_0003f392 = 0x80;
-  _DAT_0003f394 = 0x100;
-  _DAT_0003f396 = 0x40;
-  _DAT_0003f398 = 0x80;
-  _DAT_0003f39a = 0x100;
-  _DAT_0003f39c = 0x200;
-  _DAT_0003f39e = 0x400;
-  _DAT_0003f3b6 = 2000;
-  _DAT_0003f3b8 = 0x23a;
-  _DAT_0003f3b2 = 0x800;
-  _DAT_0003f3b4 = 0x800;
-  DAT_0003f36e = 0x3c;
-  DAT_0003f36f = 5;
-  _DAT_0003f36a = 0xd00;
-  DAT_0003f3bc = 0;
-  DAT_0003f3bd = 0x16;
-  DAT_0003f3be = 0;
-  DAT_0003f3bf = 0x12;
+  IO8(0x3f368) = 0x40;
+  IO16(0x3f37e) = 0x219;
+  IO16(0x3f390) = 0x40;
+  IO16(0x3f392) = 0x80;
+  IO16(0x3f394) = 0x100;
+  IO16(0x3f396) = 0x40;
+  IO16(0x3f398) = 0x80;
+  IO16(0x3f39a) = 0x100;
+  IO16(0x3f39c) = 0x200;
+  IO16(0x3f39e) = 0x400;
+  IO16(0x3f3b6) = 2000;
+  IO16(0x3f3b8) = 0x23a;
+  IO16(0x3f3b2) = 0x800;
+  IO16(0x3f3b4) = 0x800;
+  IO8(0x3f36e) = 0x3c;
+  IO8(0x3f36f) = 5;
+  IO16(0x3f36a) = 0xd00;
+  IO8(0x3f3bc) = 0;
+  IO8(0x3f3bd) = 0x16;
+  IO8(0x3f3be) = 0;
+  IO8(0x3f3bf) = 0x12;
   return;
 }

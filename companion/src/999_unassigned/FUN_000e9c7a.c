@@ -4,16 +4,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e9c7a(void)
 
 {
+  byte bVar1;
+  
   write_initial_state_flags();
   wait_and_copy_byte();
-  DAT_0000040a = DAT_0000040a & 0xfe;
-  bRam00000000 = bRam00000000 | 4;
-  DAT_00000400 = DAT_00000400 | 1;
-  DAT_00000062 = 0x10;
-  DAT_00000420 = 0;
+  bVar1 = IO8(0x40a);
+  IO8(0x40a) = bVar1 & 0xfe;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 4;
+  bVar1 = IO8(0x400);
+  IO8(0x400) = bVar1 | 1;
+  IO8(0x62) = 0x10;
+  IO8(0x420) = 0;
   return;
 }

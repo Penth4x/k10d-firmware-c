@@ -14,28 +14,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_aligned_offset_and_call(int param_1)
 
 {
   ushort uVar1;
   ushort uVar3;
-  uint32_t uVar4;
+  undefined4 uVar4;
   ushort uVar2;
   
-  if ((DAT_0003f324 & 0x80) == 0) {
+  if ((IO8(0x3f324) & 0x80) == 0) {
     uVar4 = 0x40;
   }
   else {
     uVar4 = 0x48;
   }
-  uVar1 = (ushort)DAT_0003c566;
-  uVar2 = (ushort)DAT_0003c566;
-  uVar3 = (ushort)DAT_0003c566;
+  uVar1 = (ushort)IO8(0x3c566);
+  uVar2 = (ushort)IO8(0x3c566);
+  uVar3 = (ushort)IO8(0x3c566);
   if (param_1 < 1) {
     if (param_1 < 0) {
       uVar3 = uVar1 & 3;
-      if ((DAT_0003c566 & 3) == 0) {
+      if ((IO8(0x3c566) & 3) == 0) {
         uVar2 = uVar1 - 4;
       }
       else if (uVar3 == 1) {
@@ -52,7 +53,7 @@ void compute_aligned_offset_and_call(int param_1)
   }
   else {
     uVar3 = uVar1 & 3;
-    if ((DAT_0003c566 & 3) == 0) {
+    if ((IO8(0x3c566) & 3) == 0) {
       uVar2 = uVar1 + 4;
     }
     else if (uVar3 == 1) {
@@ -66,6 +67,6 @@ void compute_aligned_offset_and_call(int param_1)
     }
     uVar3 = uVar2 + ((short)param_1 + -1) * 4;
   }
-  DAT_0003c484 = clamp_value_to_range_000d9ac0((int)(short)uVar3,0x20,uVar4);
+  IO8(0x3c484) = clamp_value_to_range_000d9ac0((int)(short)uVar3,0x20,uVar4);
   return;
 }

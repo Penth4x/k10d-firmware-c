@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,37 +25,37 @@ void compute_signed_product_with_offset(void)
   int iVar2;
   uint uVar3;
   
-  _DAT_0003cc26 = _DAT_0003cbf0;
-  if ((short)_DAT_0003cbf0 < 0) {
-    _DAT_0003cc26 = -_DAT_0003cbf0;
+  IO16(0x3cc26) = IO16(0x3cbf0);
+  if ((short)IO16(0x3cbf0) < 0) {
+    IO16(0x3cc26) = -IO16(0x3cbf0);
   }
-  uVar3 = (uint)_DAT_0003cc26 * (uint)_DAT_0003cd44 >> 8;
-  _DAT_0003cc66 = (short)((uint)_DAT_0003cc26 * (uint)_DAT_0003cd44 >> 8);
-  _DAT_0003cc68 = 0;
+  uVar3 = (uint)IO16(0x3cc26) * (uint)IO16(0x3cd44) >> 8;
+  IO16(0x3cc66) = (short)((uint)IO16(0x3cc26) * (uint)IO16(0x3cd44) >> 8);
+  IO16(0x3cc68) = 0;
   uVar1 = 0;
-  if (((DAT_0003ce00 & 1) != 0) && (uVar1 = (uint)(DAT_0003c105 >> 5), (DAT_0003c106 & 0x80) != 0))
+  if (((IO8(0x3ce00) & 1) != 0) && (uVar1 = (uint)(IO8(0x3c105) >> 5), (IO8(0x3c106) & 0x80) != 0))
   {
     uVar1 = -uVar1;
   }
-  DAT_0003cbd3 = DAT_0003cbd3 & 0x7f;
-  iVar2 = DAT_0003cd46 + uVar1 + -7;
-  if ((int)(DAT_0003cd46 + uVar1) < 7) {
+  IO8(0x3cbd3) = IO8(0x3cbd3) & 0x7f;
+  iVar2 = IO8(0x3cd46) + uVar1 + -7;
+  if ((int)(IO8(0x3cd46) + uVar1) < 7) {
     iVar2 = -iVar2;
-    DAT_0003cbd3 = DAT_0003cbd3 | 0x80;
+    IO8(0x3cbd3) = IO8(0x3cbd3) | 0x80;
   }
   if (iVar2 != 0) {
     uVar1 = uVar3 * uVar3 * iVar2 >> 0xf;
     if (0xffff < uVar1) {
       uVar1 = 0xffff;
     }
-    _DAT_0003cc68 = (uint16_t)uVar1;
-    if ((uint)(int)(short)_DAT_0003cbf0 >> 0x1f == (uint)(-1 < (signed char)DAT_0003cbd3)) {
+    IO16(0x3cc68) = (undefined2)uVar1;
+    if ((uint)(int)(short)IO16(0x3cbf0) >> 0x1f == (uint)(-1 < (signed char)IO8(0x3cbd3))) {
       uVar3 = uVar3 - uVar1;
     }
     else {
       uVar3 = uVar3 + uVar1;
     }
   }
-  _DAT_0003cc30 = (short)uVar3;
+  IO16(0x3cc30) = (short)uVar3;
   return;
 }

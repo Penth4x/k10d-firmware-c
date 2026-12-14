@@ -13,15 +13,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_flag_and_call_two_routines(void)
 
 {
-  if ((DAT_0003c193 & 1) != 0) {
-    DAT_0003c588 = DAT_0003c588 | 1;
+  if ((IO8(0x3c193) & 1) != 0) {
+    IO8(0x3c588) = IO8(0x3c588) | 1;
     reset_flag_after_call();
     FUN_000c209e();
-    DAT_0003c588 = DAT_0003c588 & 0xfe;
+    IO8(0x3c588) = IO8(0x3c588) & 0xfe;
   }
   return;
 }

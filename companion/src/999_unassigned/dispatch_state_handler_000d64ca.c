@@ -15,36 +15,37 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_handler_000d64ca(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  uVar1 = shift_right_four_bits(DAT_0003c31a);
+  uVar1 = shift_right_four_bits(IO8(0x3c31a));
   switch(uVar1) {
   case 4:
-    FUN_000d5b38(DAT_0003c31a);
+    FUN_000d5b38(IO8(0x3c31a));
     break;
   case 5:
-    set_bit2_if_param_is_0x50(DAT_0003c31a);
-    FUN_000d5b38(DAT_0003c31a);
+    set_bit2_if_param_is_0x50(IO8(0x3c31a));
+    FUN_000d5b38(IO8(0x3c31a));
     break;
   case 6:
-    dispatch_event_by_code_000d6552(DAT_0003c31a);
+    dispatch_event_by_code_000d6552(IO8(0x3c31a));
     break;
   case 7:
-    call_function_from_table_000d65f4(DAT_0003c31a);
+    call_function_from_table_000d65f4(IO8(0x3c31a));
     break;
   case 8:
   case 9:
   case 10:
   case 0xb:
-    call_function_from_table_000d671a(DAT_0003c31a);
+    call_function_from_table_000d671a(IO8(0x3c31a));
     break;
   case 0xc:
   case 0xd:
-    call_function_from_table_000d6732(DAT_0003c31a);
+    call_function_from_table_000d6732(IO8(0x3c31a));
   }
   return;
 }

@@ -12,23 +12,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flag_bits_000c35c2(void)
 
 {
-  if ((DAT_0003c198 & 1) != 0) {
-    DAT_0003c58b = DAT_0003c58b | 0x40;
+  if ((IO8(0x3c198) & 1) != 0) {
+    IO8(0x3c58b) = IO8(0x3c58b) | 0x40;
   }
-  if ((DAT_0003c193 & 1) == 0) {
-    if ((DAT_0003c004 & 2) != 0) {
-      DAT_0003c58b = DAT_0003c58b | 2;
+  if ((IO8(0x3c193) & 1) == 0) {
+    if ((IO8(0x3c004) & 2) != 0) {
+      IO8(0x3c58b) = IO8(0x3c58b) | 2;
     }
   }
   else {
     update_status_flag_bits_000c35fa();
   }
-  if (((DAT_0003c58b & 2) != 0) || ((DAT_0003c58b & 0x40) != 0)) {
-    DAT_0003c58b = DAT_0003c58b | 1;
+  if (((IO8(0x3c58b) & 2) != 0) || ((IO8(0x3c58b) & 0x40) != 0)) {
+    IO8(0x3c58b) = IO8(0x3c58b) | 1;
   }
   return;
 }

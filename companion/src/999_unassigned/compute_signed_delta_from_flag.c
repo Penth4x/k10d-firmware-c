@@ -13,25 +13,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_signed_delta_from_flag(void)
 
 {
   FUN_000ed26e();
-  if ((DAT_0003c066 & 1) == 0) {
-    DAT_0003c245 = DAT_0003c02d;
-    DAT_0003c249 = '\0';
-    if (DAT_0003c02d <= DAT_0003c241) {
-      DAT_0003c249 = DAT_0003c241 - DAT_0003c02d;
+  if ((IO8(0x3c066) & 1) == 0) {
+    IO8(0x3c245) = IO8(0x3c02d);
+    IO8(0x3c249) = '\0';
+    if (IO8(0x3c02d) <= IO8(0x3c241)) {
+      IO8(0x3c249) = IO8(0x3c241) - IO8(0x3c02d);
     }
   }
   else {
-    DAT_0003c247 = DAT_0003c02d;
-    if (DAT_0003c243 < DAT_0003c02d) {
-      DAT_0003c24b = '\0';
+    IO8(0x3c247) = IO8(0x3c02d);
+    if (IO8(0x3c243) < IO8(0x3c02d)) {
+      IO8(0x3c24b) = '\0';
     }
     else {
-      DAT_0003c24b = DAT_0003c243 - DAT_0003c02d;
+      IO8(0x3c24b) = IO8(0x3c243) - IO8(0x3c02d);
     }
   }
   return;

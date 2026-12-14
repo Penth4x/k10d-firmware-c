@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_and_emit_indexed_values(int param_1)
 
@@ -29,103 +30,103 @@ void compute_and_emit_indexed_values(int param_1)
   int iVar9;
   int iVar10;
   
-  bVar1 = DAT_0003c4b1 | 1;
-  bVar2 = DAT_0003c4bd | 1;
-  bVar6 = DAT_0003c4b9 | 0x80;
-  bVar3 = DAT_0003c4b5 | 0x85;
-  bVar4 = DAT_0003c4b7 | 8;
-  bVar5 = DAT_0003c4bb | 8;
+  bVar1 = IO8(0x3c4b1) | 1;
+  bVar2 = IO8(0x3c4bd) | 1;
+  bVar6 = IO8(0x3c4b9) | 0x80;
+  bVar3 = IO8(0x3c4b5) | 0x85;
+  bVar4 = IO8(0x3c4b7) | 8;
+  bVar5 = IO8(0x3c4bb) | 8;
   iVar8 = param_1;
   iVar9 = param_1;
-  if (DAT_0003c3ac == '\0') {
-    DAT_0003c4b1 = DAT_0003c4b1 | 7;
-    DAT_0003c4b5 = bVar3;
-    DAT_0003c4bd = bVar2;
-    if (DAT_0003c44e == '\0') {
+  if (IO8(0x3c3ac) == '\0') {
+    IO8(0x3c4b1) = IO8(0x3c4b1) | 7;
+    IO8(0x3c4b5) = bVar3;
+    IO8(0x3c4bd) = bVar2;
+    if (IO8(0x3c44e) == '\0') {
       iVar8 = param_1 + 1;
       iVar9 = param_1 + -1;
     }
-    else if (DAT_0003c44e == '\x01') {
+    else if (IO8(0x3c44e) == '\x01') {
       iVar8 = param_1 + 2;
       iVar9 = param_1 + -2;
     }
-    else if (DAT_0003c44e == '\x02') {
+    else if (IO8(0x3c44e) == '\x02') {
       iVar8 = param_1 + 3;
       iVar9 = param_1 + -3;
     }
-    else if (DAT_0003c44e == '\x03') {
+    else if (IO8(0x3c44e) == '\x03') {
       iVar8 = param_1 + 4;
       iVar9 = param_1 + -4;
     }
-    else if (DAT_0003c44e == '\x04') {
+    else if (IO8(0x3c44e) == '\x04') {
       iVar8 = param_1 + 5;
       iVar9 = param_1 + -5;
     }
-    else if (DAT_0003c44e == '\x05') {
+    else if (IO8(0x3c44e) == '\x05') {
       iVar8 = param_1 + 6;
       iVar9 = param_1 + -6;
     }
   }
   else {
-    DAT_0003c4b5 = DAT_0003c4b5 | 0x87;
-    DAT_0003c4bd = DAT_0003c4bd | 7;
-    DAT_0003c4b1 = bVar1;
-    if (DAT_0003c44e == '\0') {
+    IO8(0x3c4b5) = IO8(0x3c4b5) | 0x87;
+    IO8(0x3c4bd) = IO8(0x3c4bd) | 7;
+    IO8(0x3c4b1) = bVar1;
+    if (IO8(0x3c44e) == '\0') {
       iVar8 = param_1 + 1;
       iVar9 = param_1 + -1;
     }
-    else if (DAT_0003c44e == '\x01') {
+    else if (IO8(0x3c44e) == '\x01') {
       iVar8 = param_1 + 2;
       iVar9 = param_1 + -2;
     }
-    else if (DAT_0003c44e == '\x02') {
+    else if (IO8(0x3c44e) == '\x02') {
       iVar8 = param_1 + 3;
       iVar9 = param_1 + -3;
     }
-    else if (DAT_0003c44e == '\x03') {
+    else if (IO8(0x3c44e) == '\x03') {
       iVar8 = param_1 + 4;
       iVar9 = param_1 + -4;
     }
-    else if (DAT_0003c44e == '\x04') {
+    else if (IO8(0x3c44e) == '\x04') {
       iVar8 = param_1 + 5;
       iVar9 = param_1 + -5;
     }
-    else if (DAT_0003c44e == '\x05') {
+    else if (IO8(0x3c44e) == '\x05') {
       iVar8 = param_1 + 6;
       iVar9 = param_1 + -6;
     }
   }
-  if (((iVar9 < 1) && (iVar9 = 0xf, (DAT_0003c028 & 2) == 0)) && ((DAT_0003c022 & 1) != 0)) {
-    DAT_0003c4b5 = DAT_0003c4b5 & 0x7f;
-    bVar4 = DAT_0003c4b7 & 0xf7;
+  if (((iVar9 < 1) && (iVar9 = 0xf, (IO8(0x3c028) & 2) == 0)) && ((IO8(0x3c022) & 1) != 0)) {
+    IO8(0x3c4b5) = IO8(0x3c4b5) & 0x7f;
+    bVar4 = IO8(0x3c4b7) & 0xf7;
   }
-  DAT_0003c4b7 = bVar4;
-  if (((0xd < iVar8) && (iVar8 = 0xf, (DAT_0003c028 & 2) == 0)) && ((DAT_0003c022 & 1) != 0)) {
-    bVar6 = DAT_0003c4b9 & 0x7f;
-    bVar5 = DAT_0003c4bb & 0xf7;
+  IO8(0x3c4b7) = bVar4;
+  if (((0xd < iVar8) && (iVar8 = 0xf, (IO8(0x3c028) & 2) == 0)) && ((IO8(0x3c022) & 1) != 0)) {
+    bVar6 = IO8(0x3c4b9) & 0x7f;
+    bVar5 = IO8(0x3c4bb) & 0xf7;
   }
-  DAT_0003c4bb = bVar5;
-  DAT_0003c4b9 = bVar6;
+  IO8(0x3c4bb) = bVar5;
+  IO8(0x3c4b9) = bVar6;
   iVar7 = iVar8;
   iVar10 = iVar9;
-  if (((DAT_0003c022 & 1) != 0) && ((DAT_0003c028 & 2) == 0)) {
-    if (((((DAT_0003c3c4 == '\0') && (DAT_0003c041 == '\x01')) ||
-         ((DAT_0003c3c4 == '\x01' && (DAT_0003c041 == '\0')))) ||
-        ((DAT_0003c3c4 == '\x02' && (DAT_0003c041 == '\x02')))) ||
-       ((DAT_0003c3c4 == '\x03' && (DAT_0003c041 == '\x02')))) {
+  if (((IO8(0x3c022) & 1) != 0) && ((IO8(0x3c028) & 2) == 0)) {
+    if (((((IO8(0x3c3c4) == '\0') && (IO8(0x3c041) == '\x01')) ||
+         ((IO8(0x3c3c4) == '\x01' && (IO8(0x3c041) == '\0')))) ||
+        ((IO8(0x3c3c4) == '\x02' && (IO8(0x3c041) == '\x02')))) ||
+       ((IO8(0x3c3c4) == '\x03' && (IO8(0x3c041) == '\x02')))) {
       iVar7 = 0xf;
     }
-    else if ((((DAT_0003c3c4 == '\0') && (DAT_0003c041 == '\x02')) ||
-             ((DAT_0003c3c4 == '\x01' && (DAT_0003c041 == '\x02')))) ||
-            (((DAT_0003c3c4 == '\x02' && (DAT_0003c041 == '\0')) ||
-             ((DAT_0003c3c4 == '\x03' && (DAT_0003c041 == '\x01')))))) {
+    else if ((((IO8(0x3c3c4) == '\0') && (IO8(0x3c041) == '\x02')) ||
+             ((IO8(0x3c3c4) == '\x01' && (IO8(0x3c041) == '\x02')))) ||
+            (((IO8(0x3c3c4) == '\x02' && (IO8(0x3c041) == '\0')) ||
+             ((IO8(0x3c3c4) == '\x03' && (IO8(0x3c041) == '\x01')))))) {
       iVar7 = 0xf;
       iVar10 = iVar8;
     }
-    else if (((((DAT_0003c3c4 == '\0') && (DAT_0003c041 == '\0')) ||
-              ((DAT_0003c3c4 == '\x01' && (DAT_0003c041 == '\x01')))) ||
-             ((DAT_0003c3c4 == '\x02' && (DAT_0003c041 == '\x01')))) ||
-            ((DAT_0003c3c4 == '\x03' && (DAT_0003c041 == '\0')))) {
+    else if (((((IO8(0x3c3c4) == '\0') && (IO8(0x3c041) == '\0')) ||
+              ((IO8(0x3c3c4) == '\x01' && (IO8(0x3c041) == '\x01')))) ||
+             ((IO8(0x3c3c4) == '\x02' && (IO8(0x3c041) == '\x01')))) ||
+            ((IO8(0x3c3c4) == '\x03' && (IO8(0x3c041) == '\0')))) {
       iVar7 = 0xf;
       iVar10 = iVar8;
       param_1 = iVar9;

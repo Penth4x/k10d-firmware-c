@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,22 +25,22 @@ void rotate_and_average_four_values(void)
   ushort uVar3;
   ushort uVar4;
   
-  uVar4 = _DAT_0003c056;
-  if (DAT_0003f1b2 != '\0') {
-    uVar4 = _DAT_0003c07a;
+  uVar4 = IO16(0x3c056);
+  if (IO8(0x3f1b2) != '\0') {
+    uVar4 = IO16(0x3c07a);
   }
-  if (_DAT_0003cd70 == 0) {
-    _DAT_0003cd70 = uVar4;
-    _DAT_0003cd72 = uVar4;
-    _DAT_0003cd74 = uVar4;
+  if (IO16(0x3cd70) == 0) {
+    IO16(0x3cd70) = uVar4;
+    IO16(0x3cd72) = uVar4;
+    IO16(0x3cd74) = uVar4;
   }
-  uVar3 = _DAT_0003cd74;
-  uVar2 = _DAT_0003cd72;
-  uVar1 = _DAT_0003cd70;
-  _DAT_0003cd76 = _DAT_0003cd74;
-  _DAT_0003cd74 = _DAT_0003cd72;
-  _DAT_0003cd72 = _DAT_0003cd70;
-  _DAT_0003cd70 = uVar4;
-  _DAT_0003cd78 = (short)((uint)uVar4 + (uint)uVar1 + (uint)uVar2 + (uint)uVar3 >> 2);
+  uVar3 = IO16(0x3cd74);
+  uVar2 = IO16(0x3cd72);
+  uVar1 = IO16(0x3cd70);
+  IO16(0x3cd76) = IO16(0x3cd74);
+  IO16(0x3cd74) = IO16(0x3cd72);
+  IO16(0x3cd72) = IO16(0x3cd70);
+  IO16(0x3cd70) = uVar4;
+  IO16(0x3cd78) = (short)((uint)uVar4 + (uint)uVar1 + (uint)uVar2 + (uint)uVar3 >> 2);
   return;
 }

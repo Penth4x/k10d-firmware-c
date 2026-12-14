@@ -13,22 +13,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint check_and_dispatch_state_flags(void)
 
 {
-  if (((DAT_0003c127 & 0x20) != 0) && ((DAT_0003c128 & 0x80) != 0)) {
-    if ((DAT_0003c02f & 1) == 0) {
-      if ((DAT_0000000b & 4) == 0) {
+  byte bVar1;
+  
+  if (((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) {
+    if ((IO8(0x3c02f) & 1) == 0) {
+      bVar1 = IO8(0xb);
+      if ((bVar1 & 4) == 0) {
         clear_bit7_and_call_helper();
-        if ((DAT_0003c00f & 0x40) == 0) {
+        if ((IO8(0x3c00f) & 0x40) == 0) {
           call_subroutine_with_arg_9();
-          DAT_0003c1ec = DAT_0003c1ec | 2;
+          IO8(0x3c1ec) = IO8(0x3c1ec) | 2;
           update_state_flags_and_dispatch();
-          DAT_0003c1ec = DAT_0003c1ec & 0xfd;
+          IO8(0x3c1ec) = IO8(0x3c1ec) & 0xfd;
         }
-        if ((DAT_0003c02f & 1) == 0) {
-          DAT_0003c123 = DAT_0003c123 | 0x80;
+        if ((IO8(0x3c02f) & 1) == 0) {
+          IO8(0x3c123) = IO8(0x3c123) | 0x80;
           wait_for_flag_with_timeout_000e22da();
         }
       }
@@ -37,5 +41,6 @@ uint check_and_dispatch_state_flags(void)
       clear_bit2_and_bit7_flags();
     }
   }
-  return (DAT_0000000b & 7) >> 2;
+  bVar1 = IO8(0xb);
+  return (bVar1 & 7) >> 2;
 }

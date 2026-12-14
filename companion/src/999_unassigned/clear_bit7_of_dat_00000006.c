@@ -11,10 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_bit7_of_dat_00000006(void)
 
 {
-  DAT_00000006 = DAT_00000006 & 0x7f;
+  byte bVar1;
+  
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 & 0x7f;
   return;
 }

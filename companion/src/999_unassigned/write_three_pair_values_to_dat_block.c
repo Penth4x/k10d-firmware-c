@@ -13,33 +13,34 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void write_three_pair_values_to_dat_block(void)
 
 {
-  if ((DAT_0003f362 & 3) == 0) {
-    _DAT_0003f3a0 = 0x900;
-    _DAT_0003f3a2 = 0x1e00;
-    _DAT_0003f3a4 = 0x133;
-    _DAT_0003f3a6 = 0x900;
-    _DAT_0003f3a8 = 0x1e00;
-    _DAT_0003f3aa = 0x166;
-    _DAT_0003f3ac = 0xa00;
-    _DAT_0003f3ae = 0x1e00;
-    _DAT_0003f38e = 0x166;
+  if ((IO8(0x3f362) & 3) == 0) {
+    IO16(0x3f3a0) = 0x900;
+    IO16(0x3f3a2) = 0x1e00;
+    IO16(0x3f3a4) = 0x133;
+    IO16(0x3f3a6) = 0x900;
+    IO16(0x3f3a8) = 0x1e00;
+    IO16(0x3f3aa) = 0x166;
+    IO16(0x3f3ac) = 0xa00;
+    IO16(0x3f3ae) = 0x1e00;
+    IO16(0x3f38e) = 0x166;
   }
-  if ((DAT_0003f362 & 3) == 2) {
-    _DAT_0003f3a0 = (DAT_0003f548 & 0xf8) << 4;
-    _DAT_0003f3a6 = (DAT_0003f549 & 0xf8) << 4;
-    _DAT_0003f3ac = (DAT_0003f54a & 0xf8) << 4;
-    _DAT_0003f3a2 = 0x1e00;
-    _DAT_0003f3a4 = 0x133;
-    _DAT_0003f3a8 = 0x1e00;
-    _DAT_0003f3aa = 0x166;
-    _DAT_0003f3ae = 0x1e00;
-    _DAT_0003f38e = 0x166;
+  if ((IO8(0x3f362) & 3) == 2) {
+    IO16(0x3f3a0) = (IO8(0x3f548) & 0xf8) << 4;
+    IO16(0x3f3a6) = (IO8(0x3f549) & 0xf8) << 4;
+    IO16(0x3f3ac) = (IO8(0x3f54a) & 0xf8) << 4;
+    IO16(0x3f3a2) = 0x1e00;
+    IO16(0x3f3a4) = 0x133;
+    IO16(0x3f3a8) = 0x1e00;
+    IO16(0x3f3aa) = 0x166;
+    IO16(0x3f3ae) = 0x1e00;
+    IO16(0x3f38e) = 0x166;
   }
   return;
 }

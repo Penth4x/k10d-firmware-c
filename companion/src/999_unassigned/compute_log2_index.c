@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_log2_index(uint param_1)
 
@@ -30,7 +31,7 @@ int compute_log2_index(uint param_1)
       param_1 = param_1 << 8;
       iVar2 = iVar2 + -8;
     }
-    if (param_1 < 0x10000000/*ROM*/) {
+    if (param_1 < 0x10000000) {
       param_1 = param_1 << 4;
       iVar2 = iVar2 + -4;
     }

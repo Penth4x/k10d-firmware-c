@@ -12,29 +12,36 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_bit_7_and_wait(void)
 
 {
   byte bVar1;
   
-  DAT_0003c009 = DAT_0003c009 | 0xf0;
-  write_byte_to_ram_and_call_two_routines(8,DAT_0003c009);
+  IO8(0x3c009) = IO8(0x3c009) | 0xf0;
+  write_byte_to_ram_and_call_two_routines(8,IO8(0x3c009));
   bVar1 = 0;
   do {
     toggle_two_register_states();
     bVar1 = bVar1 + 1;
   } while (bVar1 < 5);
-  DAT_0000000a = DAT_0000000a | 0x80;
-  while ((DAT_00000005 & 4) == 0) {
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x80;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) == 0) {
     toggle_two_register_states();
+    bVar1 = IO8(0x5);
   }
-  while ((DAT_00000005 & 4) != 0) {
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) != 0) {
     toggle_two_register_states();
+    bVar1 = IO8(0x5);
   }
   clear_bit_in_dat_0003c00b();
-  DAT_0003c00c = DAT_0003c00c & 0xf;
-  write_byte_to_ram_and_call_two_routines(0xb,DAT_0003c00c);
-  DAT_0000000a = DAT_0000000a & 0x7f;
+  IO8(0x3c00c) = IO8(0x3c00c) & 0xf;
+  write_byte_to_ram_and_call_two_routines(0xb,IO8(0x3c00c));
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0x7f;
   return;
 }

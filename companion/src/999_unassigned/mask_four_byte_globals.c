@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void mask_four_byte_globals(byte param_1,byte param_2,byte param_3,byte param_4)
 
 {
-  DAT_0003c4b0 = DAT_0003c4b0 & param_1;
-  DAT_0003c4b4 = DAT_0003c4b4 & param_2;
-  DAT_0003c4b8 = DAT_0003c4b8 & param_3;
-  DAT_0003c4bc = DAT_0003c4bc & param_4;
+  IO8(0x3c4b0) = IO8(0x3c4b0) & param_1;
+  IO8(0x3c4b4) = IO8(0x3c4b4) & param_2;
+  IO8(0x3c4b8) = IO8(0x3c4b8) & param_3;
+  IO8(0x3c4bc) = IO8(0x3c4bc) & param_4;
   return;
 }

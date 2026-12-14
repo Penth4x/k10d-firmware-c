@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,27 +25,26 @@ void dispatch_two_bitmask_handler_arrays(void)
   uint uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
-  uint32_t auStack_70 [25];
+  undefined4 auStack_70 [25];
   
   iVar5 = 0x40;
   do {
     iVar4 = iVar5 + -4;
     bVar1 = 3 < iVar5;
-    *(uint32_t *)((int)auStack_70 + iVar5) = *(uint32_t *)((int)TBL_000fc7b8 + iVar5);
+    *(undefined4 *)((int)auStack_70 + iVar5) = *(undefined4 *)((int)TBL_000fc7b8 + iVar5);
     iVar5 = iVar4;
   } while (bVar1 && iVar4 != 0);
   iVar5 = 0x20;
   do {
     iVar4 = iVar5 + -4;
     bVar1 = 3 < iVar5;
-    *(uint32_t *)((int)auStack_70 + iVar5 + 0x40) =
-         *(uint32_t *)((int)TBL_000fc7f8 + iVar5);
+    *(undefined4 *)((int)auStack_70 + iVar5 + 0x40) =
+         *(undefined4 *)((int)TBL_000fc7f8 + iVar5);
     iVar5 = iVar4;
   } while (bVar1 && iVar4 != 0);
   uVar3 = 0xffffffff;
-  uVar2 = (uint)_DAT_0003c338;
-  if (_DAT_0003c338 != 0) {
+  uVar2 = (uint)IO16(0x3c338);
+  if (IO16(0x3c338) != 0) {
     do {
       uVar3 = uVar3 + 1;
       uVar2 = uVar2 >> 1;
@@ -54,8 +54,8 @@ void dispatch_two_bitmask_handler_arrays(void)
     (*(code *)auStack_70[uVar3 + 1])();
   }
   uVar3 = 0xffffffff;
-  uVar2 = (uint)_DAT_0003c33c;
-  if (_DAT_0003c33c != 0) {
+  uVar2 = (uint)IO16(0x3c33c);
+  if (IO16(0x3c33c) != 0) {
     do {
       uVar3 = uVar3 + 1;
       uVar2 = uVar2 >> 1;

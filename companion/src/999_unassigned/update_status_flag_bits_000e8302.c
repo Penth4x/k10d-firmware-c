@@ -14,73 +14,74 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flag_bits_000e8302(void)
 
 {
-  if (((DAT_0003c030 & 4) == 0) || (DAT_0003c081 == '\x01')) {
-    if (((DAT_0003c003 & 0x10) == 0) && ((DAT_0003c066 & 0x80) != 0)) {
-      DAT_0003c060 = 4;
-      DAT_0003c00b = DAT_0003c00b & 0xf9 | 8;
-      write_byte_to_ram_and_call_two_routines(10,DAT_0003c00b);
-      DAT_0003c06b = 0;
-      DAT_0003c02f = 0;
-      DAT_0003c067 = DAT_0003c067 & 0xfd;
-      if ((DAT_0003c066 & 0x40) == 0) {
+  if (((IO8(0x3c030) & 4) == 0) || (IO8(0x3c081) == '\x01')) {
+    if (((IO8(0x3c003) & 0x10) == 0) && ((IO8(0x3c066) & 0x80) != 0)) {
+      IO8(0x3c060) = 4;
+      IO8(0x3c00b) = IO8(0x3c00b) & 0xf9 | 8;
+      write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
+      IO8(0x3c06b) = 0;
+      IO8(0x3c02f) = 0;
+      IO8(0x3c067) = IO8(0x3c067) & 0xfd;
+      if ((IO8(0x3c066) & 0x40) == 0) {
         check_and_run_state_transitions_000e8460();
-        DAT_0003c066 = DAT_0003c066 | 1;
-        DAT_0003c067 = DAT_0003c067 | 1;
+        IO8(0x3c066) = IO8(0x3c066) | 1;
+        IO8(0x3c067) = IO8(0x3c067) | 1;
         check_flag_and_call_subroutine_000f0594();
         write_conditional_byte_to_0x89();
       }
     }
-    else if (((((DAT_0003c003 & 0x10) != 0) && ((DAT_0003c066 & 0x80) == 0)) ||
-             (((DAT_0003c000 & 0x40) == 0 && ((DAT_0003c067 & 8) != 0)))) ||
-            (((((DAT_0003c000 & 0x40) != 0 && ((DAT_0003c067 & 8) == 0)) &&
-              ((DAT_0003c00b & 4) != 0)) ||
-             (((DAT_0003c082 != DAT_0003c3ab && ((DAT_0003c07f & 0x20) != 0)) &&
-              ((DAT_0003c4d6 & 0x10) != 0)))))) {
-      DAT_0003c086 = DAT_0003c086 | 4;
-      if ((((DAT_0003c003 & 0x10) == 0) && (DAT_0003c082 != DAT_0003c3ab)) &&
-         (((DAT_0003c07f & 0x20) != 0 && ((DAT_0003c4d6 & 0x10) != 0)))) {
+    else if (((((IO8(0x3c003) & 0x10) != 0) && ((IO8(0x3c066) & 0x80) == 0)) ||
+             (((IO8(0x3c000) & 0x40) == 0 && ((IO8(0x3c067) & 8) != 0)))) ||
+            (((((IO8(0x3c000) & 0x40) != 0 && ((IO8(0x3c067) & 8) == 0)) &&
+              ((IO8(0x3c00b) & 4) != 0)) ||
+             (((IO8(0x3c082) != IO8(0x3c3ab) && ((IO8(0x3c07f) & 0x20) != 0)) &&
+              ((IO8(0x3c4d6) & 0x10) != 0)))))) {
+      IO8(0x3c086) = IO8(0x3c086) | 4;
+      if ((((IO8(0x3c003) & 0x10) == 0) && (IO8(0x3c082) != IO8(0x3c3ab))) &&
+         (((IO8(0x3c07f) & 0x20) != 0 && ((IO8(0x3c4d6) & 0x10) != 0)))) {
         update_state_flags_and_dispatch();
       }
       else {
         FUN_000e7c0a();
-        if ((DAT_0003c066 & 0x40) == 0) {
+        if ((IO8(0x3c066) & 0x40) == 0) {
           check_and_run_state_transitions_000e8460();
           check_flag_and_call_subroutine_000f0594();
           write_conditional_byte_to_0x89();
         }
       }
-      DAT_0003c1ea = DAT_0003c1ea & 0xbf;
+      IO8(0x3c1ea) = IO8(0x3c1ea) & 0xbf;
     }
-    DAT_0003c086 = DAT_0003c086 & 0xfb;
-    if ((DAT_0003c003 & 0x10) == 0) {
-      DAT_0003c066 = DAT_0003c066 & 0x7f;
-    }
-    else {
-      DAT_0003c066 = DAT_0003c066 | 0x80;
-    }
-    if ((DAT_0003c000 & 0x40) == 0) {
-      DAT_0003c067 = DAT_0003c067 & 0xf7;
+    IO8(0x3c086) = IO8(0x3c086) & 0xfb;
+    if ((IO8(0x3c003) & 0x10) == 0) {
+      IO8(0x3c066) = IO8(0x3c066) & 0x7f;
     }
     else {
-      DAT_0003c067 = DAT_0003c067 | 8;
+      IO8(0x3c066) = IO8(0x3c066) | 0x80;
     }
-    DAT_0003c082 = DAT_0003c3ab;
-    if ((DAT_0003c02f & 1) == 0) {
-      DAT_0003c067 = DAT_0003c067 & 0xdf;
+    if ((IO8(0x3c000) & 0x40) == 0) {
+      IO8(0x3c067) = IO8(0x3c067) & 0xf7;
     }
     else {
-      DAT_0003c067 = DAT_0003c067 | 0x20;
+      IO8(0x3c067) = IO8(0x3c067) | 8;
+    }
+    IO8(0x3c082) = IO8(0x3c3ab);
+    if ((IO8(0x3c02f) & 1) == 0) {
+      IO8(0x3c067) = IO8(0x3c067) & 0xdf;
+    }
+    else {
+      IO8(0x3c067) = IO8(0x3c067) | 0x20;
     }
   }
-  if ((DAT_0003c4d6 & 0x10) == 0) {
-    DAT_0003c07f = DAT_0003c07f & 0xdf;
+  if ((IO8(0x3c4d6) & 0x10) == 0) {
+    IO8(0x3c07f) = IO8(0x3c07f) & 0xdf;
   }
   else {
-    DAT_0003c07f = DAT_0003c07f | 0x20;
+    IO8(0x3c07f) = IO8(0x3c07f) | 0x20;
   }
   return;
 }

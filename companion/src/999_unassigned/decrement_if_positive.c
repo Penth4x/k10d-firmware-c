@@ -10,12 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int decrement_if_positive(void)
 
 {
-  if (-1 < DAT_0003ce15) {
-    DAT_0003ce15 = DAT_0003ce15 + -1;
+  if (-1 < IO8(0x3ce15)) {
+    IO8(0x3ce15) = IO8(0x3ce15) + -1;
   }
-  return (int)DAT_0003ce15;
+  return (int)IO8(0x3ce15);
 }

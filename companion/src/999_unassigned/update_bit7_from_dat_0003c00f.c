@@ -11,12 +11,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_bit7_from_dat_0003c00f(void)
 
 {
-  if ((DAT_0003c038 & 8) == 0) {
-    DAT_00000006 = DAT_00000006 & 0x7f | ((DAT_0003c00f & 0x40) != 0) << 7;
+  byte bVar1;
+  
+  if ((IO8(0x3c038) & 8) == 0) {
+    bVar1 = IO8(0x6);
+    IO8(0x6) = bVar1 & 0x7f | ((IO8(0x3c00f) & 0x40) != 0) << 7;
   }
   return;
 }

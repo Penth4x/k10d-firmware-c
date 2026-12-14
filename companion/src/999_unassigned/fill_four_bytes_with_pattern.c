@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void fill_four_bytes_with_pattern(int param_1)
 
 {
   int iVar1;
-  uint8_t uVar2;
+  undefined1 uVar2;
   int iVar3;
   
   if (param_1 == 0) {

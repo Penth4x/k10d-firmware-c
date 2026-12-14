@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_for_flag_clear_with_timeout(void)
 
@@ -21,9 +22,9 @@ void wait_for_flag_clear_with_timeout(void)
   int iVar1;
   short sVar2;
   
-  if (((DAT_0003c127 & 0x80) != 0) && ((DAT_0003c114 & 0x40) != 0)) {
+  if (((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c114) & 0x40) != 0)) {
     sVar2 = 4000;
-    while (dispatch_key_event(0x70,(int)&DAT_0003c12d), (DAT_0003c12d & 0x80) != 0) {
+    while (dispatch_key_event(0x70,(uint32_t)&DAT_0003c12d), (IO8(0x3c12d) & 0x80) != 0) {
       call_subroutine_with_mode_delay();
       sVar2 = sVar2 + -1;
       if (sVar2 == 0) {

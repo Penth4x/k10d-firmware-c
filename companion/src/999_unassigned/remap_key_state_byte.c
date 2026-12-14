@@ -13,62 +13,63 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void remap_key_state_byte(void)
 
 {
-  DAT_0003cd63 = DAT_0003c102 & 0xf8;
-  DAT_0003cd62 = 0x14;
-  _DAT_0003cd68 = (uint32_t)&DAT_000fb0ea;
+  IO8(0x3cd63) = IO8(0x3c102) & 0xf8;
+  IO8(0x3cd62) = 0x14;
+  IO32(0x3cd68) = (uint32_t)(&DAT_000fb0ea);
   lookup_next_byte_in_table((void *)&DAT_0003c12b);
-  if (DAT_0003c12b == '\x16') {
-    if (DAT_0003c10d == 'A') {
-      DAT_0003c12b = '\x13';
+  if (IO8(0x3c12b) == '\x16') {
+    if (IO8(0x3c10d) == 'A') {
+      IO8(0x3c12b) = '\x13';
     }
-    else if (DAT_0003c10e == 'c') {
-      DAT_0003c12b = '\x14';
+    else if (IO8(0x3c10e) == 'c') {
+      IO8(0x3c12b) = '\x14';
     }
-    else if (DAT_0003c10c == '\x02') {
-      DAT_0003c12b = '2';
-    }
-  }
-  else if (DAT_0003c12b == '\x1c') {
-    if (DAT_0003c10c == '\x03') {
-      DAT_0003c12b = '/';
-    }
-    else if (DAT_0003c101 == -0x6c) {
-      DAT_0003c12b = -1;
+    else if (IO8(0x3c10c) == '\x02') {
+      IO8(0x3c12b) = '2';
     }
   }
-  else if (DAT_0003c12b == '\x1e') {
-    if (DAT_0003c10c == '\x01') {
-      DAT_0003c12b = '\x1f';
+  else if (IO8(0x3c12b) == '\x1c') {
+    if (IO8(0x3c10c) == '\x03') {
+      IO8(0x3c12b) = '/';
     }
-    else if ((DAT_0003c10a == 'h') || (DAT_0003c10a == 'q')) {
-      DAT_0003c12b = '\x15';
-    }
-  }
-  else if (DAT_0003c12b == '\x19') {
-    if (DAT_0003c10a == 'x') {
-      DAT_0003c12b = '\x17';
-    }
-    else if (DAT_0003c10c == '\x02') {
-      DAT_0003c12b = '0';
+    else if (IO8(0x3c101) == 0x94) {
+      IO8(0x3c12b) = -1;
     }
   }
-  else if (DAT_0003c12b == '\x18') {
-    if (DAT_0003c10a == 'x') {
-      DAT_0003c12b = '-';
+  else if (IO8(0x3c12b) == '\x1e') {
+    if (IO8(0x3c10c) == '\x01') {
+      IO8(0x3c12b) = '\x1f';
     }
-    else if (DAT_0003c10c == '\x01') {
-      DAT_0003c12b = -1;
+    else if ((IO8(0x3c10a) == 'h') || (IO8(0x3c10a) == 'q')) {
+      IO8(0x3c12b) = '\x15';
     }
   }
-  else if ((DAT_0003c12b == '\x1a') && (DAT_0003c107 == 'A')) {
-    DAT_0003c12b = '1';
+  else if (IO8(0x3c12b) == '\x19') {
+    if (IO8(0x3c10a) == 'x') {
+      IO8(0x3c12b) = '\x17';
+    }
+    else if (IO8(0x3c10c) == '\x02') {
+      IO8(0x3c12b) = '0';
+    }
   }
-  set_state_byte_from_flags(DAT_0003cd63);
+  else if (IO8(0x3c12b) == '\x18') {
+    if (IO8(0x3c10a) == 'x') {
+      IO8(0x3c12b) = '-';
+    }
+    else if (IO8(0x3c10c) == '\x01') {
+      IO8(0x3c12b) = -1;
+    }
+  }
+  else if ((IO8(0x3c12b) == '\x1a') && (IO8(0x3c107) == 'A')) {
+    IO8(0x3c12b) = '1';
+  }
+  set_state_byte_from_flags(IO8(0x3cd63));
   return;
 }

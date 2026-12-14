@@ -10,9 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool test_bit2_of_dat_00000008(void)
 
 {
-  return (DAT_00000008 & 4) == 0;
+  byte bVar1;
+  
+  bVar1 = IO8(0x8);
+  return (bVar1 & 4) == 0;
 }

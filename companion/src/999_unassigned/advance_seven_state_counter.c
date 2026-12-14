@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,17 +24,17 @@ byte advance_seven_state_counter(void)
   int iVar1;
   
   cVar2 = clear_bits_in_ram_byte();
-  DAT_0003c018 = cVar2 - 6;
-  if (DAT_0003c018 < 7) {
-    _DAT_0003c01a = (uint16_t)(0x20 << (DAT_0003c018 & 0xf));
-    _DAT_0003c01c = (uint16_t)(0x30 << (DAT_0003c018 & 0xf));
-    iVar1 = verify_two_byte_checksum(0xfffU >> (6 - DAT_0003c018 & 0x1f) & 0xffff);
+  IO8(0x3c018) = cVar2 - 6;
+  if (IO8(0x3c018) < 7) {
+    IO16(0x3c01a) = (undefined2)(0x20 << (IO8(0x3c018) & 0xf));
+    IO16(0x3c01c) = (undefined2)(0x30 << (IO8(0x3c018) & 0xf));
+    iVar1 = verify_two_byte_checksum(0xfffU >> (6 - IO8(0x3c018) & 0x1f) & 0xffff);
     if (iVar1 != 0) {
-      DAT_0003c018 = DAT_0003c018 + 1;
+      IO8(0x3c018) = IO8(0x3c018) + 1;
     }
   }
   else {
-    DAT_0003c018 = 0;
+    IO8(0x3c018) = 0;
   }
-  return DAT_0003c018;
+  return IO8(0x3c018);
 }

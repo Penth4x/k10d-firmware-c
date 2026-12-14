@@ -12,20 +12,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t dispatch_on_flag_bits_000e7846(void)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  if ((DAT_0003c00f & 0x40) == 0) {
-    if ((DAT_00000484 & 3) == 2) {
+  if ((IO8(0x3c00f) & 0x40) == 0) {
+    bVar1 = IO8(0x484);
+    if ((bVar1 & 3) == 2) {
       infinite_loop_000e7a46();
     }
-    uVar1 = 0;
+    uVar2 = 0;
   }
   else {
-    uVar1 = FUN_000e786a();
+    uVar2 = FUN_000e786a();
   }
-  return uVar1;
+  return uVar2;
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int quantize_value_to_steps(void)
 
@@ -20,7 +21,7 @@ int quantize_value_to_steps(void)
   int iVar1;
   uint uVar2;
   
-  uVar2 = (uint)DAT_0003c10e;
+  uVar2 = (uint)IO8(0x3c10e);
   iVar1 = compute_signed_fixed_point_value();
   if (iVar1 < 0x69) {
     iVar1 = -9;

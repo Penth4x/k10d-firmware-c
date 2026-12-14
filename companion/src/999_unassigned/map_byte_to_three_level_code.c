@@ -10,28 +10,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void map_byte_to_three_level_code(void)
 
 {
   byte bVar1;
   
-  if ((DAT_0003c003 & 0x10) == 0) {
-    DAT_0003c19e = 0;
+  if ((IO8(0x3c003) & 0x10) == 0) {
+    IO8(0x3c19e) = 0;
   }
   else {
-    bVar1 = DAT_0003c062;
-    if (DAT_0003c060 == '\x03') {
-      bVar1 = DAT_0003c063;
+    bVar1 = IO8(0x3c062);
+    if (IO8(0x3c060) == '\x03') {
+      bVar1 = IO8(0x3c063);
     }
     if (bVar1 < 0x89) {
-      DAT_0003c19e = 2;
+      IO8(0x3c19e) = 2;
     }
     else if (bVar1 < 0x9f) {
-      DAT_0003c19e = 1;
+      IO8(0x3c19e) = 1;
     }
     else {
-      DAT_0003c19e = 0;
+      IO8(0x3c19e) = 0;
     }
   }
   return;

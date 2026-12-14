@@ -14,21 +14,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_and_set_state_flag_000e01b0(void)
 
 {
   int iVar1;
   
-  if ((((DAT_0003c127 & 0x20) != 0) && ((DAT_0003c128 & 0x80) != 0)) && ((DAT_0003c023 & 1) == 0)) {
-    if ((DAT_0003c12c & 0x20) == 0) {
-      DAT_0003c123 = DAT_0003c123 & 0xbf;
+  if ((((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) && ((IO8(0x3c023) & 1) == 0)) {
+    if ((IO8(0x3c12c) & 0x20) == 0) {
+      IO8(0x3c123) = IO8(0x3c123) & 0xbf;
     }
-    else if (((DAT_0003c123 & 0x40) == 0) && (iVar1 = check_and_dispatch_state_flags(), iVar1 == 1)) {
+    else if (((IO8(0x3c123) & 0x40) == 0) && (iVar1 = check_and_dispatch_state_flags(), iVar1 == 1)) {
       dispatch_event_if_enabled_000e1470(199);
       wait_for_status_bit_clear_000e042c();
       clear_bit2_and_bit7_flags();
-      DAT_0003c123 = DAT_0003c123 | 0x40;
+      IO8(0x3c123) = IO8(0x3c123) | 0x40;
     }
   }
   return;

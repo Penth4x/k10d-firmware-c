@@ -9,11 +9,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void conditional_call_on_flag_bit2(void)
 
 {
-  if ((DAT_0003c07f & 4) != 0) {
+  if ((IO8(0x3c07f) & 4) != 0) {
     FUN_000cdeb8();
   }
   return;

@@ -10,18 +10,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool test_and_clear_bit(void)
 
 {
-  uint uVar1;
+  byte bVar1;
   
-  uVar1 = _DAT_00000001 & DAT_0003c034;
-  if (uVar1 != DAT_0003c034) {
-    DAT_0003c032 = DAT_0003c030;
-    DAT_0003c030 = (DAT_0003c034 ^ 0xff) & DAT_0003c030 | (byte)uVar1;
+  bVar1 = IO8(0x1);
+  bVar1 = bVar1 & IO8(0x3c034);
+  if (bVar1 != IO8(0x3c034)) {
+    IO8(0x3c032) = IO8(0x3c030);
+    IO8(0x3c030) = (IO8(0x3c034) ^ 0xff) & IO8(0x3c030) | bVar1;
   }
-  return uVar1 != DAT_0003c034;
+  return bVar1 != IO8(0x3c034);
 }

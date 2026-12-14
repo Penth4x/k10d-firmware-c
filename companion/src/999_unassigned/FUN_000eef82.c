@@ -4,53 +4,70 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000eef82(void)
 
 {
+  byte bVar1;
+  
   configure_timer_channels();
-  if ((DAT_0003c037 & 1) != 0) {
-    DAT_00000004 = DAT_00000004 | 0x10;
+  if ((IO8(0x3c037) & 1) != 0) {
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 | 0x10;
   }
-  if ((DAT_0003c037 & 2) == 0) {
-    DAT_00000001 = DAT_00000001 | 1;
+  if ((IO8(0x3c037) & 2) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 1;
   }
-  if ((DAT_0003c037 & 4) == 0) {
-    DAT_00000001 = DAT_00000001 | 2;
+  if ((IO8(0x3c037) & 4) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 2;
   }
-  if ((DAT_0003c037 & 8) == 0) {
-    DAT_00000001 = DAT_00000001 | 8;
+  if ((IO8(0x3c037) & 8) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 8;
   }
-  if ((DAT_0003c037 & 0x10) != 0) {
-    DAT_00000001 = DAT_00000001 | 0x10;
+  if ((IO8(0x3c037) & 0x10) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 0x10;
   }
-  if ((DAT_0003c037 & 0x20) == 0) {
-    DAT_00000001 = DAT_00000001 | 0x40;
+  if ((IO8(0x3c037) & 0x20) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 0x40;
   }
-  if ((DAT_0003c037 & 0x40) != 0) {
-    DAT_00000001 = DAT_00000001 | 0x80;
+  if ((IO8(0x3c037) & 0x40) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 0x80;
   }
   busy_wait_on_mode_flag(0x1ea);
-  if ((DAT_0003c037 & 1) != 0) {
-    DAT_00000004 = DAT_00000004 & 0xef;
+  if ((IO8(0x3c037) & 1) != 0) {
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 & 0xef;
   }
-  if ((DAT_0003c037 & 2) == 0) {
-    DAT_00000001 = DAT_00000001 & 0xfe;
+  if ((IO8(0x3c037) & 2) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xfe;
   }
-  if ((DAT_0003c037 & 4) == 0) {
-    DAT_00000001 = DAT_00000001 & 0xfd;
+  if ((IO8(0x3c037) & 4) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xfd;
   }
-  if ((DAT_0003c037 & 8) == 0) {
-    DAT_00000001 = DAT_00000001 & 0xf7;
+  if ((IO8(0x3c037) & 8) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xf7;
   }
-  if ((DAT_0003c037 & 0x10) != 0) {
-    DAT_00000001 = DAT_00000001 & 0xef;
+  if ((IO8(0x3c037) & 0x10) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xef;
   }
-  if ((DAT_0003c037 & 0x20) == 0) {
-    DAT_00000001 = DAT_00000001 & 0xbf;
+  if ((IO8(0x3c037) & 0x20) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xbf;
   }
-  if ((DAT_0003c037 & 0x40) != 0) {
-    DAT_00000001 = DAT_00000001 & 0x7f;
+  if ((IO8(0x3c037) & 0x40) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0x7f;
   }
   busy_wait_on_mode_flag(0x104);
   return;

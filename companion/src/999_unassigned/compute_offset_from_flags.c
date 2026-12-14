@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,23 +22,23 @@ uint compute_offset_from_flags(void)
 
 {
   uint uVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   int iVar3;
   uint uVar4;
   
-  if ((DAT_0003ce02 & 0x10) == 0) {
-    iVar3 = -((DAT_0003f4ae & 0xf0) >> 1);
+  if ((IO8(0x3ce02) & 0x10) == 0) {
+    iVar3 = -((IO8(0x3f4ae) & 0xf0) >> 1);
   }
   else {
-    iVar3 = (DAT_0003f4ae & 0xf) * 8;
+    iVar3 = (IO8(0x3f4ae) & 0xf) * 8;
   }
   uVar4 = iVar3 + 0x100;
-  if ((DAT_0003ce02 & 0x80) != 0) {
-    uVar1 = clamp_shifted_value_to_16_bits((uint)_DAT_0003ce3a);
+  if ((IO8(0x3ce02) & 0x80) != 0) {
+    uVar1 = clamp_shifted_value_to_16_bits((uint)IO16(0x3ce3a));
     uVar2 = clamp_product_to_16bit_000ce692(uVar1, __frv_reg_unset(5));
     uVar1 = clamp_product_to_16bit_000ce692(uVar2,uVar4);
-    if ((((DAT_0003ce02 & 0x10) != 0) && (uVar4 < uVar1)) ||
-       (((DAT_0003ce02 & 0x20) != 0 && (uVar1 < uVar4)))) {
+    if ((((IO8(0x3ce02) & 0x10) != 0) && (uVar4 < uVar1)) ||
+       (((IO8(0x3ce02) & 0x20) != 0 && (uVar1 < uVar4)))) {
       uVar4 = uVar1;
     }
   }

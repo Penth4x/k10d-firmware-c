@@ -11,24 +11,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_control_bits_and_flag(void)
 
 {
-  DAT_0003c493 = 0xff;
-  DAT_0003c492 = 0xc;
-  DAT_0003c4de = DAT_0003c4de & 0xef | 8;
-  if (DAT_0003c46d == '\b') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  IO8(0x3c493) = 0xff;
+  IO8(0x3c492) = 0xc;
+  IO8(0x3c4de) = IO8(0x3c4de) & 0xef | 8;
+  if (IO8(0x3c46d) == '\b') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
-  else if (DAT_0003c46d == '\t') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  else if (IO8(0x3c46d) == '\t') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
-  else if (DAT_0003c46d == '\n') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  else if (IO8(0x3c46d) == '\n') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
   else {
-    DAT_0003c589 = DAT_0003c589 & 0xdf;
+    IO8(0x3c589) = IO8(0x3c589) & 0xdf;
   }
   return;
 }

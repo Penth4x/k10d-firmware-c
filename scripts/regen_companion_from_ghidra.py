@@ -31,6 +31,9 @@ for l in open(os.path.join(HERE, 'data', 'companion_functions.tsv')):
     if l.startswith('#'): continue
     f = l.split('\t'); NAMES[int(f[0], 16)] = f[3].strip()
 
+# a file written or fixed by hand from stock says so; regenerating it would silently undo that work
+HAND = re.compile(r'stock[ :)(]|stock\'s|[Ww]ritten from|by hand|__asm|companion_(read|write)_ps|frm_|frame_\.|^static ', re.M)
+
 SYM = re.compile(r'(?<![\w&])(?:_?DAT_|[bcu]?Ram|UNK_)(000[0-9a-f]{5})\b(?!\s*\[)')
 
 def interrupt_state(body):
@@ -85,6 +88,8 @@ def main():
         if not p: print('  no such file', f); continue
         t = open(p).read()
         m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]+)', t[:600]); va = int(m.group(2), 16)
+        if HAND.search(t):
+            print('  hand-written, not regenerated:', os.path.basename(p)); continue
         nf = os.path.join(NEW, '0x%x.c' % va)
         if not os.path.exists(nf): print('  no new decompile for', f); continue
         new = open(nf).read()

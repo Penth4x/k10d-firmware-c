@@ -10,21 +10,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_clamped_value(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if ((DAT_0003c589 & 0x20) == 0) {
+  if ((IO8(0x3c589) & 0x20) == 0) {
     uVar1 = compute_and_write_scaled_value();
-    DAT_0003c570 = (signed char)uVar1 - 8;
+    IO8(0x3c570) = (signed char)uVar1 - 8;
   }
   else {
-    DAT_0003c570 = 0x1c;
+    IO8(0x3c570) = 0x1c;
   }
-  if (DAT_0003c571 < DAT_0003c570) {
-    DAT_0003c570 = DAT_0003c571;
+  if (IO8(0x3c571) < IO8(0x3c570)) {
+    IO8(0x3c570) = IO8(0x3c571);
   }
   return;
 }

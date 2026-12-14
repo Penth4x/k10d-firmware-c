@@ -11,16 +11,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_three_status_bits(void)
 
 {
   set_bits_4_and_5_of_global_000e36dc();
-  DAT_0003c038 = DAT_0003c038 & 0xe7;
-  DAT_0003c086 = DAT_0003c086 & 0xfe;
-  DAT_0003c41d = DAT_0003c41d & 0xde;
+  IO8(0x3c038) = IO8(0x3c038) & 0xe7;
+  IO8(0x3c086) = IO8(0x3c086) & 0xfe;
+  IO8(0x3c41d) = IO8(0x3c41d) & 0xde;
   clear_state_flags_and_notify();
-  if ((DAT_0003c1eb & 0x20) == 0) {
+  if ((IO8(0x3c1eb) & 0x20) == 0) {
     update_flag_and_notify();
   }
   return;

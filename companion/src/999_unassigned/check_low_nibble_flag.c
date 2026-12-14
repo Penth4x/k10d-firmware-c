@@ -9,9 +9,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool check_low_nibble_flag(void)
 
 {
-  return (DAT_0003c319 & 0xf) != 0;
+  return (IO8(0x3c319) & 0xf) != 0;
 }

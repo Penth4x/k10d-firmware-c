@@ -12,26 +12,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_state_flags_and_set_bit(void)
 
 {
-  DAT_0003c4b0 = 0;
-  DAT_0003c4b1 = 0;
-  DAT_0003c4b2 = 0;
-  DAT_0003c4b3 = 0;
-  DAT_0003c4b4 = 0;
-  DAT_0003c4b5 = 0;
-  DAT_0003c4b6 = 0;
-  DAT_0003c4b7 = 0;
-  DAT_0003c4b8 = 0;
-  DAT_0003c4b9 = 0;
-  DAT_0003c4ba = 0;
-  DAT_0003c4bb = 0;
-  DAT_0003c4bc = 0;
-  DAT_0003c4bd = 0;
-  DAT_0003c4be = 0;
-  DAT_0003c4bf = DAT_0003c4bf & 8;
-  DAT_0003c4da = DAT_0003c4da | 0x80;
+  IO8(0x3c4b0) = 0;
+  IO8(0x3c4b1) = 0;
+  IO8(0x3c4b2) = 0;
+  IO8(0x3c4b3) = 0;
+  IO8(0x3c4b4) = 0;
+  IO8(0x3c4b5) = 0;
+  IO8(0x3c4b6) = 0;
+  IO8(0x3c4b7) = 0;
+  IO8(0x3c4b8) = 0;
+  IO8(0x3c4b9) = 0;
+  IO8(0x3c4ba) = 0;
+  IO8(0x3c4bb) = 0;
+  IO8(0x3c4bc) = 0;
+  IO8(0x3c4bd) = 0;
+  IO8(0x3c4be) = 0;
+  IO8(0x3c4bf) = IO8(0x3c4bf) & 8;
+  IO8(0x3c4da) = IO8(0x3c4da) | 0x80;
   return;
 }

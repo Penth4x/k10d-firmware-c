@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int dispatch_based_on_flag(int param_1)
 
 {
-  if ((int)(uint)DAT_0003c576 < param_1) {
-    if (DAT_0003c3ac == '\0') {
+  if ((int)(uint)IO8(0x3c576) < param_1) {
+    if (IO8(0x3c3ac) == '\0') {
       param_1 = add_signed_offset_by_mode(param_1,0);
     }
     else {

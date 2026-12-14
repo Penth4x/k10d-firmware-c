@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,11 +23,11 @@ void update_two_pointer_pairs(void)
 {
   int iVar1;
   
-  iVar1 = _DAT_0003cc88 + 8;
-  _DAT_0003ccc8 = sum_abs_short_differences((void *)iVar1);
-  _DAT_0003ccca = sum_abs_short_differences((void *)(iVar1 + (uint)DAT_0003cd4e * 2));
-  iVar1 = _DAT_0003cc8c + 8;
-  _DAT_0003cccc = sum_abs_short_differences((void *)iVar1);
-  _DAT_0003ccce = sum_abs_short_differences((void *)(iVar1 + (uint)DAT_0003cd4e * 2));
+  iVar1 = IO32(0x3cc88) + 8;
+  IO16(0x3ccc8) = sum_abs_short_differences((ushort *)(iVar1));
+  IO16(0x3ccca) = sum_abs_short_differences((ushort *)(iVar1 + (uint)IO8(0x3cd4e) * 2));
+  iVar1 = IO32(0x3cc8c) + 8;
+  IO16(0x3cccc) = sum_abs_short_differences((ushort *)(iVar1));
+  IO16(0x3ccce) = sum_abs_short_differences((ushort *)(iVar1 + (uint)IO8(0x3cd4e) * 2));
   return;
 }

@@ -15,46 +15,47 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t dispatch_state_update_by_param(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   if (param_1 == 0) {
-    clamp_value_and_set_flag(DAT_0003c565);
+    clamp_value_and_set_flag(IO8(0x3c565));
     uVar1 = clamp_value_with_flags(__frv_reg_unset(4));
   }
   else if (param_1 == 1) {
-    if (((DAT_0003c440 == '\b') && ((DAT_0003c4d0 & 0x20) != 0)) && ((DAT_0003c58b & 1) == 0)) {
-      clamp_value_and_set_flag(DAT_0003c565);
+    if (((IO8(0x3c440) == '\b') && ((IO8(0x3c4d0) & 0x20) != 0)) && ((IO8(0x3c58b) & 1) == 0)) {
+      clamp_value_and_set_flag(IO8(0x3c565));
     }
-    else if (((DAT_0003c440 == '\a') && ((DAT_0003c4d0 & 0x20) != 0)) && ((DAT_0003c58b & 1) == 0))
+    else if (((IO8(0x3c440) == '\a') && ((IO8(0x3c4d0) & 0x20) != 0)) && ((IO8(0x3c58b) & 1) == 0))
     {
-      clamp_value_and_set_flag(DAT_0003c565);
+      clamp_value_and_set_flag(IO8(0x3c565));
     }
     else {
-      clamp_value_and_set_flag(DAT_0003c480);
+      clamp_value_and_set_flag(IO8(0x3c480));
     }
     uVar1 = clamp_value_with_flags(__frv_reg_unset(4));
   }
   else if (param_1 == 2) {
-    if (DAT_0003c3ac == '\0') {
+    if (IO8(0x3c3ac) == '\0') {
       uVar1 = 0x1b;
-      if ((DAT_0003c028 & 2) == 0) {
+      if ((IO8(0x3c028) & 2) == 0) {
         uVar1 = 0x1c;
-        DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
+        IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
       }
     }
-    else if ((DAT_0003c028 & 2) == 0) {
+    else if ((IO8(0x3c028) & 2) == 0) {
       uVar1 = 0x29;
-      DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
+      IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
     }
     else {
       uVar1 = 0x28;
     }
   }
-  else if (DAT_0003c3ac == '\0') {
+  else if (IO8(0x3c3ac) == '\0') {
     uVar1 = 0x1b;
   }
   else {

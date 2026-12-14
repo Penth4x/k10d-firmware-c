@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_timer_state_flags_000efbec(void)
 
@@ -19,24 +20,24 @@ void update_timer_state_flags_000efbec(void)
   
   bVar1 = false;
   write_nibble_to_ram_region(0x13);
-  if ((DAT_0003c1e7 & 2) == 0) {
-    if ((DAT_0003c003 & 0x80) != 0) {
-      if (DAT_0003c1f5 == '\0') {
-        DAT_0003c1f4 = DAT_0003c1f4 + '\x01';
-        DAT_0003c1e7 = DAT_0003c1e7 | 2;
+  if ((IO8(0x3c1e7) & 2) == 0) {
+    if ((IO8(0x3c003) & 0x80) != 0) {
+      if (IO8(0x3c1f5) == '\0') {
+        IO8(0x3c1f4) = IO8(0x3c1f4) + '\x01';
+        IO8(0x3c1e7) = IO8(0x3c1e7) | 2;
       }
       else {
-        DAT_0003c1f5 = DAT_0003c1f5 + -1;
+        IO8(0x3c1f5) = IO8(0x3c1f5) + -1;
         bVar1 = true;
       }
     }
   }
-  else if ((DAT_0003c003 & 0x80) == 0) {
-    DAT_0003c1f4 = DAT_0003c1f4 + '\x01';
-    DAT_0003c1e7 = DAT_0003c1e7 & 0xfd;
+  else if ((IO8(0x3c003) & 0x80) == 0) {
+    IO8(0x3c1f4) = IO8(0x3c1f4) + '\x01';
+    IO8(0x3c1e7) = IO8(0x3c1e7) & 0xfd;
   }
   if (!bVar1) {
-    DAT_0003c1f5 = '\x04';
+    IO8(0x3c1f5) = '\x04';
   }
   return;
 }

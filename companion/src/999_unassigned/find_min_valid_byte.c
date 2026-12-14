@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 ushort find_min_valid_byte(int param_1)
 
@@ -21,15 +22,14 @@ ushort find_min_valid_byte(int param_1)
   bool bVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
-  uint8_t uStack_25;
+  undefined1 uStack_25;
   ushort local_24 [16];
   
   iVar3 = 0x20;
   do {
     iVar4 = iVar3 + -1;
     bVar2 = 0 < iVar3;
-    *(uint8_t *)((int)local_24 + iVar3 + -1) = (&DAT_000fc10b)[iVar3];
+    *(undefined1 *)((int)local_24 + iVar3 + -1) = (&DAT_000fc10b)[iVar3];
     iVar3 = iVar4;
   } while (bVar2 && iVar4 != 0);
   iVar3 = 0;

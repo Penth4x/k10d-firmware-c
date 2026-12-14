@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,31 +24,31 @@ void prepare_and_send_3_byte_packet(ushort param_1)
 {
   uint uVar1;
   
-  if (((DAT_0003c128 & 0x40) != 0) && (_DAT_0003cc6a != 0)) {
-    _DAT_0003ce22 = 0;
-    _DAT_0003ce24 = param_1;
-    if (((DAT_0003ce06 & 0x20) != 0) && ((DAT_0003ce05 & 0x20) != 0)) {
-      _DAT_0003ce24 = param_1 | 0x8000;
+  if (((IO8(0x3c128) & 0x40) != 0) && (IO16(0x3cc6a) != 0)) {
+    IO16(0x3ce22) = 0;
+    IO16(0x3ce24) = param_1;
+    if (((IO8(0x3ce06) & 0x20) != 0) && ((IO8(0x3ce05) & 0x20) != 0)) {
+      IO16(0x3ce24) = param_1 | 0x8000;
     }
     FUN_000f7094();
-    if ((short)_DAT_0003cc6a < 0) {
-      _DAT_0003ce24 = param_1;
-      uVar1 = clamp_shifted_value_to_16_bits(-(uint)_DAT_0003cc6a & 0xffff);
-      _DAT_0003cc30 = (short)uVar1;
+    if ((short)IO16(0x3cc6a) < 0) {
+      IO16(0x3ce24) = param_1;
+      uVar1 = clamp_shifted_value_to_16_bits(-(uint)IO16(0x3cc6a) & 0xffff);
+      IO16(0x3cc30) = (short)uVar1;
     }
     else {
-      _DAT_0003ce24 = param_1;
-      uVar1 = clamp_shifted_value_to_16_bits((uint)_DAT_0003cc6a);
-      _DAT_0003cc30 = (short)uVar1;
+      IO16(0x3ce24) = param_1;
+      uVar1 = clamp_shifted_value_to_16_bits((uint)IO16(0x3cc6a));
+      IO16(0x3cc30) = (short)uVar1;
     }
-    DAT_0003c13c = 0;
-    DAT_0003c13d = (byte)((ushort)_DAT_0003cc30 >> 8) & 0x3f;
-    DAT_0003c13e = (uint8_t)_DAT_0003cc30;
-    if ((short)_DAT_0003cc6a < 0) {
-      DAT_0003c13d = DAT_0003c13d | 0x80;
+    IO8(0x3c13c) = 0;
+    IO8(0x3c13d) = (byte)((ushort)IO16(0x3cc30) >> 8) & 0x3f;
+    IO8(0x3c13e) = (undefined1)IO16(0x3cc30);
+    if ((short)IO16(0x3cc6a) < 0) {
+      IO8(0x3c13d) = IO8(0x3c13d) | 0x80;
     }
     send_two_byte_command_with_payload(0x89,0x12,(void *)&DAT_0003c13c,3);
-    DAT_0003ce05 = DAT_0003ce05 | 0x10;
+    IO8(0x3ce05) = IO8(0x3ce05) | 0x10;
   }
   return;
 }

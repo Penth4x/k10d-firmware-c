@@ -13,15 +13,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void fill_two_entry_blocks(uint16_t *param_1)
 
 {
-  uint16_t uVar1;
-  uint16_t *puVar2;
+  undefined2 uVar1;
+  undefined2 *puVar2;
   
-  DAT_0003cbd4 = DAT_0003cbd4 & 0xfd;
-  DAT_0003cc94 = 0;
+  IO8(0x3cbd4) = IO8(0x3cbd4) & 0xfd;
+  IO8(0x3cc94) = 0;
   uVar1 = sum_absolute_diffs_of_two_arrays(0);
   *param_1 = uVar1;
   uVar1 = sum_absolute_diffs_of_two_arrays(1);
@@ -29,9 +30,9 @@ void fill_two_entry_blocks(uint16_t *param_1)
   uVar1 = sum_absolute_diffs_of_two_arrays(0xffffffff);
   param_1[2] = uVar1;
   iterate_and_store_values(param_1 + 3);
-  DAT_0003cbd4 = DAT_0003cbd4 | 2;
-  puVar2 = param_1 + 3 + (DAT_0003cc93 - 1) * 2;
-  DAT_0003cc93 = 4;
+  IO8(0x3cbd4) = IO8(0x3cbd4) | 2;
+  puVar2 = param_1 + 3 + (IO8(0x3cc93) - 1) * 2;
+  IO8(0x3cc93) = 4;
   uVar1 = sum_absolute_diffs_of_two_arrays(0);
   *puVar2 = uVar1;
   uVar1 = sum_absolute_diffs_of_two_arrays(1);
@@ -39,6 +40,6 @@ void fill_two_entry_blocks(uint16_t *param_1)
   uVar1 = sum_absolute_diffs_of_two_arrays(0xffffffff);
   puVar2[2] = uVar1;
   iterate_and_store_values(puVar2 + 3);
-  DAT_0003cbd4 = DAT_0003cbd4 & 0xfd;
+  IO8(0x3cbd4) = IO8(0x3cbd4) & 0xfd;
   return;
 }

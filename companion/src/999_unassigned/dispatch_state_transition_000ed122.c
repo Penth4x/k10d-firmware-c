@@ -17,20 +17,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_transition_000ed122(int param_1)
 
 {
+  byte bVar1;
+  
   if (param_1 == 0) {
     compute_signed_delta_from_flag();
     write_masked_field_and_call_two_routines(0xf,7);
-    if (((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) {
+    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
       busy_wait_on_mode_flag(0x2ee);
       set_three_byte_flags_000ecde4();
       update_state_flags_and_status_byte(1000);
-      do {
-      } while ((DAT_0000004f & 4) == 0);
-      DAT_0000004f = DAT_0000004f & 0xfb;
+      bVar1 = IO8(0x4f);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x4f);
+      }
+      bVar1 = IO8(0x4f);
+      IO8(0x4f) = bVar1 & 0xfb;
       set_two_byte_state_pair_000ecd6c();
       update_state_flags_and_status_byte(1000);
     }

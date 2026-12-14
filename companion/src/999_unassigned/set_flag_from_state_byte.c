@@ -9,15 +9,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_from_state_byte(void)
 
 {
-  if (DAT_0003c113 == '\x03') {
-    DAT_0003c582 = DAT_0003c582 | 1;
+  if (IO8(0x3c113) == '\x03') {
+    IO8(0x3c582) = IO8(0x3c582) | 1;
   }
-  if (DAT_0003c113 == '\x18') {
-    DAT_0003c582 = DAT_0003c582 | 2;
+  if (IO8(0x3c113) == '\x18') {
+    IO8(0x3c582) = IO8(0x3c582) | 2;
   }
   return;
 }

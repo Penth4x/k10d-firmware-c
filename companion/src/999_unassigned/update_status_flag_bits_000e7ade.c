@@ -14,45 +14,50 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flag_bits_000e7ade(void)
 
 {
-  if (((DAT_0003c030 & 4) == 0) || (DAT_0003c081 == '\x01')) {
+  byte bVar1;
+  
+  if (((IO8(0x3c030) & 4) == 0) || (IO8(0x3c081) == '\x01')) {
     clear_flags_and_update_state();
-    DAT_0003c32c = DAT_0003c32c & 0xfd;
-    DAT_0003c060 = 1;
-    DAT_0000040d = DAT_0000040d | 1;
-    DAT_0000000d = DAT_0000000d | 1;
+    IO8(0x3c32c) = IO8(0x3c32c) & 0xfd;
+    IO8(0x3c060) = 1;
+    bVar1 = IO8(0x40d);
+    IO8(0x40d) = bVar1 | 1;
+    bVar1 = IO8(0xd);
+    IO8(0xd) = bVar1 | 1;
     configure_timer_channels();
-    if ((DAT_0003c003 & 0x10) == 0) {
-      DAT_0003c060 = 4;
+    if ((IO8(0x3c003) & 0x10) == 0) {
+      IO8(0x3c060) = 4;
       set_flag_and_notify();
     }
     else {
       FUN_000e7c0a();
-      if ((DAT_0003c02f & 1) == 0) {
+      if ((IO8(0x3c02f) & 1) == 0) {
         set_multiple_status_flags();
-        DAT_0003c05d = DAT_0003c05d | 4;
+        IO8(0x3c05d) = IO8(0x3c05d) | 4;
         FUN_000e7c0a();
-        DAT_0003c05d = DAT_0003c05d & 0xfb;
-        if ((DAT_0003c02f & 1) != 0) {
+        IO8(0x3c05d) = IO8(0x3c05d) & 0xfb;
+        if ((IO8(0x3c02f) & 1) != 0) {
           clear_status_bits_and_dispatch();
         }
       }
     }
   }
-  if ((DAT_0003c003 & 0x10) == 0) {
-    DAT_0003c066 = DAT_0003c066 & 0x7f;
+  if ((IO8(0x3c003) & 0x10) == 0) {
+    IO8(0x3c066) = IO8(0x3c066) & 0x7f;
   }
   else {
-    DAT_0003c066 = DAT_0003c066 | 0x80;
+    IO8(0x3c066) = IO8(0x3c066) | 0x80;
   }
-  if ((DAT_0003c000 & 0x40) == 0) {
-    DAT_0003c067 = DAT_0003c067 & 0xf7;
+  if ((IO8(0x3c000) & 0x40) == 0) {
+    IO8(0x3c067) = IO8(0x3c067) & 0xf7;
   }
   else {
-    DAT_0003c067 = DAT_0003c067 | 8;
+    IO8(0x3c067) = IO8(0x3c067) | 8;
   }
   return;
 }

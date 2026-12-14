@@ -13,20 +13,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void compute_index_with_offset(void)
 
 {
-  if ((DAT_0003ce03 & 0x40) != 0) {
-    _DAT_0003ce2c = DAT_0003f2c4 & 0x3f;
-    if ((DAT_0003f2c4 & 0x40) == 0) {
-      _DAT_0003cef4 = (DAT_0003c107 & 0xf) * 4;
-      _DAT_0003ce2c = _DAT_0003ce2c + _DAT_0003cef4;
+  if ((IO8(0x3ce03) & 0x40) != 0) {
+    IO16(0x3ce2c) = IO8(0x3f2c4) & 0x3f;
+    if ((IO8(0x3f2c4) & 0x40) == 0) {
+      IO16(0x3cef4) = (IO8(0x3c107) & 0xf) * 4;
+      IO16(0x3ce2c) = IO16(0x3ce2c) + IO16(0x3cef4);
     }
-    if (_DAT_0003f2c8 != 0) {
-      _DAT_0003ce2c = scale_by_fixed_point(_DAT_0003ce2c);
+    if (IO16(0x3f2c8) != 0) {
+      IO16(0x3ce2c) = scale_by_fixed_point(IO16(0x3ce2c));
     }
   }
   return;

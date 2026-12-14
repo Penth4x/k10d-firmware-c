@@ -11,15 +11,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_bits_if_condition_met_000f4184(void)
 
 {
-  if ((DAT_0003c4df & 0x10) != 0) {
-    DAT_0003c44a = 0;
-    DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
-    DAT_0003c041 = 0;
-    DAT_0003c4d3 = DAT_0003c4d3 & 0xe7;
+  if ((IO8(0x3c4df) & 0x10) != 0) {
+    IO8(0x3c44a) = 0;
+    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    IO8(0x3c041) = 0;
+    IO8(0x3c4d3) = IO8(0x3c4d3) & 0xe7;
   }
   return;
 }

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void poll_status_and_dispatch_event(void)
 
@@ -39,19 +40,19 @@ void poll_status_and_dispatch_event(void)
     iVar2 = iVar2 + 1;
     iVar3 = iVar3 + -1;
   } while (0 < iVar3);
-  DAT_0003cb80 = DAT_0003cb80 & 0xf6;
-  DAT_0003cbef = DAT_0003cbef & 0xef;
+  IO8(0x3cb80) = IO8(0x3cb80) & 0xf6;
+  IO8(0x3cbef) = IO8(0x3cbef) & 0xef;
   iVar2 = 0;
-  while ((((bVar1 = DAT_0003cb80, (*(byte *)(iVar2 + 0x3cb81) & 1) == 0 ||
-           (bVar1 = DAT_0003cb80 | 1, (*(byte *)(iVar2 + 0x3cb81) & 8) == 0)) ||
+  while ((((bVar1 = IO8(0x3cb80), (*(byte *)(iVar2 + 0x3cb81) & 1) == 0 ||
+           (bVar1 = IO8(0x3cb80) | 1, (*(byte *)(iVar2 + 0x3cb81) & 8) == 0)) ||
           ((*(byte *)(iVar2 + 0x3cbb8) & 0x10) != 0)) ||
-         (((DAT_0003cb80 = DAT_0003cb80 | 9, bVar1 = DAT_0003cb80, iVar2 == 0x10 || (iVar2 == 9)) ||
-          ((DAT_0003f25a & 2) != 0))))) {
-    DAT_0003cb80 = bVar1;
+         (((IO8(0x3cb80) = IO8(0x3cb80) | 9, bVar1 = IO8(0x3cb80), iVar2 == 0x10 || (iVar2 == 9)) ||
+          ((IO8(0x3f25a) & 2) != 0))))) {
+    IO8(0x3cb80) = bVar1;
     iVar2 = iVar2 + 1;
     if (0x10 < iVar2) {
 LAB_000d4698:
-      if ((DAT_0003cb80 & 1) == 0) {
+      if ((IO8(0x3cb80) & 1) == 0) {
         clear_six_word_globals_000d41b0();
       }
       else {
@@ -69,6 +70,6 @@ LAB_000d4698:
       return;
     }
   }
-  DAT_0003cbef = DAT_0003cbef | 0x10;
+  IO8(0x3cbef) = IO8(0x3cbef) | 0x10;
   goto LAB_000d4698;
 }

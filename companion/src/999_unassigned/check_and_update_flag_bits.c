@@ -11,22 +11,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_update_flag_bits(void)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  uVar1 = 1;
-  if (((DAT_0003c330 & 1) == 0) && ((DAT_0003c330 & 4) == 0)) {
-    DAT_0003c06e = DAT_0003c06e & 0xbf;
-    if ((DAT_00000001 & 1) == 0) {
-      uVar1 = 0;
+  uVar2 = 1;
+  if (((IO8(0x3c330) & 1) == 0) && ((IO8(0x3c330) & 4) == 0)) {
+    IO8(0x3c06e) = IO8(0x3c06e) & 0xbf;
+    bVar1 = IO8(0x1);
+    if ((bVar1 & 1) == 0) {
+      uVar2 = 0;
     }
   }
   else {
-    uVar1 = 0;
-    DAT_0003c06e = DAT_0003c06e | 0x40;
+    uVar2 = 0;
+    IO8(0x3c06e) = IO8(0x3c06e) | 0x40;
   }
-  return uVar1;
+  return uVar2;
 }

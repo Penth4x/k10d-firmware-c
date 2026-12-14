@@ -10,15 +10,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_four_word_block(void)
 
 {
-  _DAT_0003cd70 = 0;
-  _DAT_0003cd72 = 0;
-  _DAT_0003cd74 = 0;
-  _DAT_0003cd76 = 0;
+  IO16(0x3cd70) = 0;
+  IO16(0x3cd72) = 0;
+  IO16(0x3cd74) = 0;
+  IO16(0x3cd76) = 0;
   return;
 }

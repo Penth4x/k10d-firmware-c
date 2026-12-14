@@ -10,21 +10,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flags_000c9204(void)
 
 {
-  if (DAT_0003c44c == '\x01') {
-    DAT_0003c377 = 3;
-    DAT_0003c380 = DAT_0003c569;
+  if (IO8(0x3c44c) == '\x01') {
+    IO8(0x3c377) = 3;
+    IO8(0x3c380) = IO8(0x3c569);
   }
-  else if (DAT_0003c44c == '\x02') {
-    DAT_0003c377 = 5;
-    DAT_0003c380 = DAT_0003c569;
+  else if (IO8(0x3c44c) == '\x02') {
+    IO8(0x3c377) = 5;
+    IO8(0x3c380) = IO8(0x3c569);
   }
   else {
-    DAT_0003c377 = 0;
+    IO8(0x3c377) = 0;
   }
-  DAT_0003c377 = DAT_0003c377 | DAT_0003c041 << 4;
+  IO8(0x3c377) = IO8(0x3c377) | IO8(0x3c041) << 4;
   return;
 }

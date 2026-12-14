@@ -11,17 +11,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_on_state_bits(void)
 
 {
-  if ((_DAT_0003c124 & 0x11ff) != 8) {
-    if ((DAT_0003c100 & 0xf8) == 0x18) {
+  if ((IO16(0x3c124) & 0x11ff) != 8) {
+    if ((IO8(0x3c100) & 0xf8) == 0x18) {
       adjust_char_based_on_state();
     }
-    else if ((DAT_0003c100 & 0xf8) == 0x28) {
+    else if ((IO8(0x3c100) & 0xf8) == 0x28) {
       remap_key_state_byte();
     }
   }

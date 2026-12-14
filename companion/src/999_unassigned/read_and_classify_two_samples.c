@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char read_and_classify_two_samples(void)
 
@@ -24,13 +25,13 @@ signed char read_and_classify_two_samples(void)
   signed char cVar3;
   uint uVar4;
   
-  if (((DAT_0003c193 >> 7 ^ 0xff) & 1) == 0) {
-    DAT_0003c193 = DAT_0003c193 & 0xbf;
+  if (((IO8(0x3c193) >> 7 ^ 0xff) & 1) == 0) {
+    IO8(0x3c193) = IO8(0x3c193) & 0xbf;
   }
   else {
-    DAT_0003c193 = DAT_0003c193 | 0x40;
+    IO8(0x3c193) = IO8(0x3c193) | 0x40;
   }
-  if ((DAT_0003c193 & 0x80) == 0) {
+  if ((IO8(0x3c193) & 0x80) == 0) {
     toggle_bit7_and_check_state();
     conditional_call_on_flag_bit2();
     FUN_000d5642(1);
@@ -45,28 +46,28 @@ signed char read_and_classify_two_samples(void)
   conditional_call_on_flag_bit2();
   FUN_000d5642(1);
   conditional_call_on_flag_bit2();
-  DAT_0003c19a = average_four_reads();
-  uVar4 = (uint)DAT_0003c19a;
-  cVar2 = DAT_0003f508 <= DAT_0003c19a;
-  if (DAT_0003f50b <= DAT_0003c19a) {
+  IO8(0x3c19a) = average_four_reads();
+  uVar4 = (uint)IO8(0x3c19a);
+  cVar2 = IO8(0x3f508) <= IO8(0x3c19a);
+  if (IO8(0x3f50b) <= IO8(0x3c19a)) {
     cVar2 = '\x02';
   }
-  if (DAT_0003f509 <= DAT_0003c19a) {
+  if (IO8(0x3f509) <= IO8(0x3c19a)) {
     cVar2 = '\x03';
   }
   busy_wait_on_mode_flag(0x14);
-  DAT_0003c19a = average_four_reads();
-  uVar1 = (uint)DAT_0003c19a;
-  cVar3 = DAT_0003f508 <= DAT_0003c19a;
-  if (DAT_0003f50b <= DAT_0003c19a) {
+  IO8(0x3c19a) = average_four_reads();
+  uVar1 = (uint)IO8(0x3c19a);
+  cVar3 = IO8(0x3f508) <= IO8(0x3c19a);
+  if (IO8(0x3f50b) <= IO8(0x3c19a)) {
     cVar3 = '\x02';
   }
-  if (DAT_0003f509 <= DAT_0003c19a) {
+  if (IO8(0x3f509) <= IO8(0x3c19a)) {
     cVar3 = '\x03';
   }
   write_masked_field_and_call_two_routines(0xf,0);
   write_nibble_to_ram_region(4);
-  if ((DAT_0003c193 & 0x40) != 0) {
+  if ((IO8(0x3c193) & 0x40) != 0) {
     clear_flag_and_reset_state();
   }
   if (cVar2 != cVar3) {

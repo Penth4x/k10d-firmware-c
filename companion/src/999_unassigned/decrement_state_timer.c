@@ -14,42 +14,46 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void decrement_state_timer(void)
 
 {
-  _DAT_0003c1fc = _DAT_0003c1fc - 1;
-  if ((DAT_0003f3dc != 0) && (DAT_0003c1fe == '\x04')) {
-    if (DAT_0003f3dc < _DAT_0003c1fc) {
-      if (1 < DAT_0003c1ff) {
-        DAT_0000014c = DAT_0003c1ff - 1;
-        DAT_0000014a = DAT_0003f3dc;
-        DAT_0003c1ff = DAT_0000014c;
+  byte bVar1;
+  
+  IO16(0x3c1fc) = IO16(0x3c1fc) - 1;
+  if ((IO8(0x3f3dc) != 0) && (IO8(0x3c1fe) == '\x04')) {
+    if (IO8(0x3f3dc) < IO16(0x3c1fc)) {
+      if (1 < IO8(0x3c1ff)) {
+        IO8(0x3c1ff) = IO8(0x3c1ff) - 1;
+        IO16(0x14a) = (ushort)IO8(0x3f3dc);
+        IO16(0x14c) = (ushort)IO8(0x3c1ff);
       }
     }
-    else if (_DAT_0003c1fc < DAT_0003f3dc) {
-      DAT_0000014c = DAT_0003c1ff + 1;
-      DAT_0000014a = DAT_0003f3dc;
-      DAT_0003c1ff = DAT_0000014c;
+    else if (IO16(0x3c1fc) < IO8(0x3f3dc)) {
+      IO8(0x3c1ff) = IO8(0x3c1ff) + 1;
+      IO16(0x14a) = (ushort)IO8(0x3f3dc);
+      IO16(0x14c) = (ushort)IO8(0x3c1ff);
     }
   }
-  if (_DAT_0003c1fc == 0) {
-    if (DAT_0003c1fe == '\x02') {
+  if (IO16(0x3c1fc) == 0) {
+    if (IO8(0x3c1fe) == '\x02') {
       clear_bit2_of_dat_00000005();
-      DAT_0003c1fe = '\x03';
+      IO8(0x3c1fe) = '\x03';
     }
-    else if (DAT_0003c1fe == '\x04') {
-      DAT_00000425 = DAT_00000425 & 0xef;
+    else if (IO8(0x3c1fe) == '\x04') {
+      bVar1 = IO8(0x425);
+      IO8(0x425) = bVar1 & 0xef;
       clear_bit_23_after_call();
-      _DAT_0003c1fc = (ushort)DAT_0003f3c2;
-      DAT_0003c1fe = '\x06';
-      DAT_0003c1e7 = DAT_0003c1e7 | 4;
+      IO16(0x3c1fc) = (ushort)IO8(0x3f3c2);
+      IO8(0x3c1fe) = '\x06';
+      IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
     }
-    else if (DAT_0003c1fe == '\x05') {
-      DAT_0003c1fe = '\x06';
-      DAT_0003c1e7 = DAT_0003c1e7 | 4;
+    else if (IO8(0x3c1fe) == '\x05') {
+      IO8(0x3c1fe) = '\x06';
+      IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
     }
   }
   return;

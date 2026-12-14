@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_and_notify(void)
 
 {
-  DAT_0003c00b = DAT_0003c00b | 8;
-  write_byte_to_ram_and_call_two_routines(10,DAT_0003c00b);
+  IO8(0x3c00b) = IO8(0x3c00b) | 8;
+  write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   set_multiple_status_flags();
   return;
 }

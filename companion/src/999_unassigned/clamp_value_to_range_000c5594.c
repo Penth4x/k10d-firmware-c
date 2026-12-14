@@ -12,18 +12,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clamp_value_to_range_000c5594(void)
 
 {
-  if (DAT_0003c481 < DAT_0003c577) {
-    DAT_0003c480 = DAT_0003c481;
+  if (IO8(0x3c481) < IO8(0x3c577)) {
+    IO8(0x3c480) = IO8(0x3c481);
   }
   else {
-    DAT_0003c480 = DAT_0003c577;
+    IO8(0x3c480) = IO8(0x3c577);
   }
-  if (DAT_0003c480 <= DAT_0003c576) {
-    DAT_0003c480 = DAT_0003c576;
+  if (IO8(0x3c480) <= IO8(0x3c576)) {
+    IO8(0x3c480) = IO8(0x3c576);
   }
   return;
 }

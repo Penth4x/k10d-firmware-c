@@ -13,15 +13,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 int extract_shifted_field_if_flag_set(int param_1)
 
 {
-  if ((DAT_0003c128 & 0x40) != 0) {
+  if ((IO8(0x3c128) & 0x40) != 0) {
     poll_input_and_fill_buffer(0x82,0x13,(void *)&DAT_0003c13c,2);
-    param_1 = (int)(uint)_DAT_0003c13c >> 5;
+    param_1 = (int)(uint)IO16(0x3c13c) >> 5;
   }
   return param_1;
 }

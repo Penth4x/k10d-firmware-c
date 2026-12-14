@@ -13,27 +13,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void advance_state_machine_on_code(void)
 
 {
-  if (DAT_0003c492 == '\x06') {
+  if (IO8(0x3c492) == '\x06') {
     clear_state_on_control_char();
-    DAT_0003c4de = DAT_0003c4de & 0xf7;
+    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
   }
-  else if (DAT_0003c492 == '\r') {
-    DAT_0003c492 = '\f';
-    DAT_0003c4de = DAT_0003c4de | 8;
+  else if (IO8(0x3c492) == '\r') {
+    IO8(0x3c492) = '\f';
+    IO8(0x3c4de) = IO8(0x3c4de) | 8;
     clear_four_status_flags_000c51bc();
   }
-  else if (DAT_0003c492 == '\x16') {
-    DAT_0003c492 = '\x0f';
-    DAT_0003c4de = DAT_0003c4de | 8;
+  else if (IO8(0x3c492) == '\x16') {
+    IO8(0x3c492) = '\x0f';
+    IO8(0x3c4de) = IO8(0x3c4de) | 8;
     clear_four_status_flags_000c51bc();
   }
-  else if (DAT_0003c493 == '\n') {
-    DAT_0003c493 = '\b';
-    DAT_0003c4de = DAT_0003c4de | 0x10;
+  else if (IO8(0x3c493) == '\n') {
+    IO8(0x3c493) = '\b';
+    IO8(0x3c4de) = IO8(0x3c4de) | 0x10;
   }
   return;
 }

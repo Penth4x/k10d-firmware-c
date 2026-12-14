@@ -4,20 +4,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000d5642(int param_1)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
   for (; param_1 != 0; param_1 = param_1 + -1) {
-    if ((DAT_00000484 & 3) == 2) {
-      uVar1 = 0x3e6;
+    bVar1 = IO8(0x484);
+    if ((bVar1 & 3) == 2) {
+      uVar2 = 0x3e6;
     }
     else {
-      uVar1 = 0x3dc;
+      uVar2 = 0x3dc;
     }
-    busy_wait_on_mode_flag(uVar1);
+    busy_wait_on_mode_flag(uVar2);
   }
   return;
 }

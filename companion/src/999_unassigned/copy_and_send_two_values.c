@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_and_send_two_values(void)
 
 {
-  DAT_0003c007 = DAT_0003c207;
-  write_masked_field_and_call_two_routines(6,DAT_0003c207);
-  write_masked_field_and_call_two_routines(0x15,DAT_0003c006 & 0x9f | 0x10);
+  IO8(0x3c007) = IO8(0x3c207);
+  write_masked_field_and_call_two_routines(6,IO8(0x3c207));
+  write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0x9f | 0x10);
   return;
 }

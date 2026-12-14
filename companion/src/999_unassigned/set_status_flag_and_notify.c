@@ -13,17 +13,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_status_flag_and_notify(int param_1)
 
 {
   if (param_1 == 0) {
-    DAT_0003ce02 = DAT_0003ce02 | 0x10;
+    IO8(0x3ce02) = IO8(0x3ce02) | 0x10;
   }
   else {
-    DAT_0003ce02 = DAT_0003ce02 | 0x20;
+    IO8(0x3ce02) = IO8(0x3ce02) | 0x20;
   }
   update_flag_bits_based_on_param(__frv_reg_unset(4));
-  DAT_0003ce01 = DAT_0003ce01 & 0xf8 | 1;
+  IO8(0x3ce01) = IO8(0x3ce01) & 0xf8 | 1;
   return;
 }

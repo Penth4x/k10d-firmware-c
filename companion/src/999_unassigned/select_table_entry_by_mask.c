@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_table_entry_by_mask(void)
 
 {
-  DAT_0003c461 = ((uint8_t *)&DAT_000fa108)[(DAT_0003c037 & 0x3f) >> 4];
+  IO8(0x3c461) = ((uint8_t *)&DAT_000fa108)[(IO8(0x3c037) & 0x3f) >> 4];
   return;
 }

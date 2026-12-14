@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,19 +21,19 @@ void shift_and_store_value(void)
 
 {
   byte bVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
-  bVar1 = DAT_0003cd56;
-  if (DAT_0003cd56 == 0) {
+  bVar1 = IO8(0x3cd56);
+  if (IO8(0x3cd56) == 0) {
     uVar2 = 10;
   }
   else {
     uVar2 = 0xc;
   }
-  _DAT_0003cc30 = clamp_and_scale_value_000d21a6(uVar2);
-  _DAT_0003cc30 = _DAT_0003cc30 << (DAT_0003cd56 & 0xf);
-  _DAT_0003ce0e = _DAT_0003c134;
+  IO16(0x3cc30) = clamp_and_scale_value_000d21a6(uVar2);
+  IO16(0x3cc30) = IO16(0x3cc30) << (IO8(0x3cd56) & 0xf);
+  IO16(0x3ce0e) = IO16(0x3c134);
   clamp_product_to_16bit_000d1ef8();
-  DAT_0003cd56 = bVar1;
+  IO8(0x3cd56) = bVar1;
   return;
 }

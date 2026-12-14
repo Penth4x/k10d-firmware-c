@@ -10,18 +10,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_byte_value(void)
 
 {
-  if (DAT_0003c493 == '\b') {
-    process_two_buffer_sequence(0,DAT_0003c49e);
+  if (IO8(0x3c493) == '\b') {
+    process_two_buffer_sequence(0,IO8(0x3c49e));
   }
-  else if (DAT_0003c493 == '\t') {
-    process_two_buffer_sequence(1,DAT_0003c49e);
+  else if (IO8(0x3c493) == '\t') {
+    process_two_buffer_sequence(1,IO8(0x3c49e));
   }
-  else if (DAT_0003c493 == '\n') {
-    process_two_buffer_sequence(2,DAT_0003c49e);
+  else if (IO8(0x3c493) == '\n') {
+    process_two_buffer_sequence(2,IO8(0x3c49e));
   }
   return;
 }

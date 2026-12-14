@@ -10,12 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_two_flag_conditions_000cc6f0(void)
 
 {
-  if ((((DAT_0003ce03 & 0x80) != 0) && ((DAT_0003ce03 & 3) != 0)) &&
-     (((DAT_0003ce01 & 7) == 1 || ((DAT_0003ce01 & 7) == 7)))) {
+  if ((((IO8(0x3ce03) & 0x80) != 0) && ((IO8(0x3ce03) & 3) != 0)) &&
+     (((IO8(0x3ce01) & 7) == 1 || ((IO8(0x3ce01) & 7) == 7)))) {
     clear_flag_if_check_zero();
   }
   return;

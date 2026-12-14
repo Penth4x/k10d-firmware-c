@@ -13,20 +13,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void increment_and_check_counter(void)
 
 {
-  _DAT_0003c1fc = _DAT_0003c1fc + 1;
-  if ((_DAT_0003c1fc < DAT_0003f3df) && (1 < DAT_0003c1ff)) {
-    DAT_00000144 = DAT_0003c1ff - 1;
-    DAT_00000142 = DAT_0003f3de;
-    DAT_0003c1ff = DAT_00000144;
+  byte bVar1;
+  
+  IO16(0x3c1fc) = IO16(0x3c1fc) + 1;
+  if ((IO16(0x3c1fc) < IO8(0x3f3df)) && (1 < IO8(0x3c1ff))) {
+    IO8(0x3c1ff) = IO8(0x3c1ff) - 1;
+    IO16(0x142) = (ushort)IO8(0x3f3de);
+    IO16(0x144) = (ushort)IO8(0x3c1ff);
   }
-  if (_DAT_0003c1fc == DAT_0003f3df) {
-    DAT_00000425 = DAT_00000425 & 0xf7;
+  if (IO16(0x3c1fc) == IO8(0x3f3df)) {
+    bVar1 = IO8(0x425);
+    IO8(0x425) = bVar1 & 0xf7;
     clear_bit2_of_dat_00000005();
   }
   return;

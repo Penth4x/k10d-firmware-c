@@ -15,31 +15,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flags_and_value(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   short sVar2;
   short extraout_r4;
   
-  DAT_0003c6f4 = 0;
-  if ((DAT_0003c127 & 8) == 0) {
-    DAT_0003c589 = DAT_0003c589 & 0x7f;
+  IO8(0x3c6f4) = 0;
+  if ((IO8(0x3c127) & 8) == 0) {
+    IO8(0x3c589) = IO8(0x3c589) & 0x7f;
   }
   else {
-    DAT_0003c589 = DAT_0003c589 | 0x80;
+    IO8(0x3c589) = IO8(0x3c589) | 0x80;
   }
   uVar1 = update_mode_indexed_state();
   extraout_r4 = (short)uVar1;
-  if (((((DAT_0003c589 & 0x80) == 0) || (extraout_r4 < 0)) || (0x2f < extraout_r4)) ||
-     ((((DAT_0003c4de & 8) != 0 || ((DAT_0003c4de & 0x10) != 0)) ||
-      (((DAT_0003c192 & 0x20) != 0 || ((DAT_0003ce06 & 0x20) == 0)))))) {
-    DAT_0003c6f7 = DAT_0003c6f7 | 1;
+  if (((((IO8(0x3c589) & 0x80) == 0) || (extraout_r4 < 0)) || (0x2f < extraout_r4)) ||
+     ((((IO8(0x3c4de) & 8) != 0 || ((IO8(0x3c4de) & 0x10) != 0)) ||
+      (((IO8(0x3c192) & 0x20) != 0 || ((IO8(0x3ce06) & 0x20) == 0)))))) {
+    IO8(0x3c6f7) = IO8(0x3c6f7) | 1;
   }
   else {
-    DAT_0003c6f7 = DAT_0003c6f7 & 0xfe;
-    if (DAT_0003c493 == '\x15') {
+    IO8(0x3c6f7) = IO8(0x3c6f7) & 0xfe;
+    if (IO8(0x3c493) == '\x15') {
       sVar2 = 0xac - extraout_r4;
     }
     else {
@@ -48,7 +49,7 @@ void update_status_flags_and_value(void)
     if (sVar2 < 0) {
       sVar2 = 0;
     }
-    DAT_0003c6f4 = (uint8_t)sVar2;
+    IO8(0x3c6f4) = (undefined1)sVar2;
   }
   return;
 }

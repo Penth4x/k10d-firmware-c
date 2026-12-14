@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void store_computed_index(int param_1,int param_2,int param_3)
 
 {
-  _DAT_0003c5a0 = unsigned_divide(param_1 * 2 + param_2 * 4 + param_3,7);
+  IO16(0x3c5a0) = unsigned_divide(param_1 * 2 + param_2 * 4 + param_3,7);
   return;
 }

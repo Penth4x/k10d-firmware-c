@@ -12,24 +12,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_state_flags_000ec0d6(void)
 
 {
-  if (((DAT_0003c46d == '\x01') || (DAT_0003c46d == '\x03')) || (DAT_0003c46d == '\t')) {
+  if (((IO8(0x3c46d) == '\x01') || (IO8(0x3c46d) == '\x03')) || (IO8(0x3c46d) == '\t')) {
     copy_global_and_call_helper();
-    if ((DAT_0003c036 & 1) == 0) {
-      if ((DAT_0003c58b & 0x40) == 0) {
-        if ((((DAT_0003c58b & 2) != 0) && (DAT_0003c564 < 0x81)) && ((DAT_0003c58b & 8) == 0)) {
+    if ((IO8(0x3c036) & 1) == 0) {
+      if ((IO8(0x3c58b) & 0x40) == 0) {
+        if ((((IO8(0x3c58b) & 2) != 0) && (IO8(0x3c564) < 0x81)) && ((IO8(0x3c58b) & 8) == 0)) {
           execute_gated_state_sequence();
         }
       }
-      else if ((((DAT_0003c589 & 1) == 0) || ((DAT_0003c184 & 0x80) == 0)) ||
-              ((DAT_0003c1ed & 0x10) == 0)) {
+      else if ((((IO8(0x3c589) & 1) == 0) || ((IO8(0x3c184) & 0x80) == 0)) ||
+              ((IO8(0x3c1ed) & 0x10) == 0)) {
         FUN_000ec14a();
       }
     }
-    else if (((DAT_0003c58b & 2) != 0) && ((DAT_0003c58b & 8) == 0)) {
+    else if (((IO8(0x3c58b) & 2) != 0) && ((IO8(0x3c58b) & 8) == 0)) {
       execute_gated_state_sequence();
     }
   }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,10 +25,10 @@ void merge_mask_bits_and_notify(uint param_1,int param_2)
   int iVar2;
   ushort uVar3;
   
-  _DAT_0003ce6a = (uint16_t)param_1;
-  if (((param_1 != 0) && ((DAT_0003ce09 & 2) == 0)) && (param_2 != 0)) {
-    if ((((DAT_0003cf0e & 0xf) == 0) && (param_2 == 1)) || (param_1 == DAT_000fb008)) {
-      _DAT_0003ce74 = 0;
+  IO16(0x3ce6a) = (undefined2)param_1;
+  if (((param_1 != 0) && ((IO8(0x3ce09) & 2) == 0)) && (param_2 != 0)) {
+    if ((((IO8(0x3cf0e) & 0xf) == 0) && (param_2 == 1)) || (param_1 == DAT_000fb008)) {
+      IO16(0x3ce74) = 0;
     }
     else {
       uVar3 = 0xf00;
@@ -40,15 +41,15 @@ void merge_mask_bits_and_notify(uint param_1,int param_2)
         param_1 = param_1 >> 1;
         iVar2 = iVar2 + 2;
       } while (iVar2 < 0x17);
-      if ((((param_2 == 2) && ((DAT_0003ce06 & 0x20) == 0)) || (_DAT_0003ce74 != uVar3)) &&
-         ((DAT_0003ce00 & 0x20) == 0)) {
+      if ((((param_2 == 2) && ((IO8(0x3ce06) & 0x20) == 0)) || (IO16(0x3ce74) != uVar3)) &&
+         ((IO8(0x3ce00) & 0x20) == 0)) {
         bVar1 = false;
-        if (((DAT_0003c394 & 0x10) != 0) && ((DAT_0003c394 & 0xc) == 0)) {
+        if (((IO8(0x3c394) & 0x10) != 0) && ((IO8(0x3c394) & 0xc) == 0)) {
           bVar1 = true;
         }
         if (!bVar1) {
           handle_15bit_event_code(uVar3 | 0x8000);
-          _DAT_0003ce74 = uVar3;
+          IO16(0x3ce74) = uVar3;
         }
       }
     }

@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t compute_signed_half_sum(uint param_1,int param_2)
 
 {
   uint uVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
   uVar1 = param_1;
   if ((int)param_1 < 0) {

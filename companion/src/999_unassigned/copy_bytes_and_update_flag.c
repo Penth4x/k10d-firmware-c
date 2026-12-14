@@ -13,22 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_bytes_and_update_flag(void)
 
 {
-  DAT_0003c3e4 = DAT_0003c284;
-  DAT_0003c3e5 = DAT_0003c285;
-  DAT_0003c3e6 = DAT_0003c286;
-  DAT_0003c3e7 = DAT_0003c287;
-  if ((DAT_0003c287 & 0x10) == 0) {
-    DAT_0003c410 = DAT_0003c410 & 0xfe;
+  IO8(0x3c3e4) = IO8(0x3c284);
+  IO8(0x3c3e5) = IO8(0x3c285);
+  IO8(0x3c3e6) = IO8(0x3c286);
+  IO8(0x3c3e7) = IO8(0x3c287);
+  if ((IO8(0x3c287) & 0x10) == 0) {
+    IO8(0x3c410) = IO8(0x3c410) & 0xfe;
   }
   else {
-    DAT_0003c410 = DAT_0003c410 | 1;
+    IO8(0x3c410) = IO8(0x3c410) | 1;
   }
-  DAT_0003c398 = DAT_0003c28a;
-  DAT_0003c399 = DAT_0003c28b;
-  DAT_0003c410 = DAT_0003c410 & 0x7f;
+  IO8(0x3c398) = IO8(0x3c28a);
+  IO8(0x3c399) = IO8(0x3c28b);
+  IO8(0x3c410) = IO8(0x3c410) & 0x7f;
   return;
 }

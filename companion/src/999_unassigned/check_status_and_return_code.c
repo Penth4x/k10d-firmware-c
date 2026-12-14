@@ -12,24 +12,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_status_and_return_code(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   int iVar2;
   
   uVar1 = 0;
-  if ((DAT_0003c12e & 0xc) == 0) {
+  if ((IO8(0x3c12e) & 0xc) == 0) {
     iVar2 = call_with_low_two_bits();
     if (iVar2 == 0) {
-      DAT_0003ce04 = DAT_0003ce04 | 0x80;
+      IO8(0x3ce04) = IO8(0x3ce04) | 0x80;
     }
     clear_status_flag_bits_000cca22();
-    DAT_0003ce01 = DAT_0003ce01 & 0xf8;
+    IO8(0x3ce01) = IO8(0x3ce01) & 0xf8;
     uVar1 = 7;
   }
-  else if (((DAT_0003c12e & 0x10) != 0) || (((DAT_0003ce06 & 4) == 0 && ((DAT_0003ce06 & 8) == 0))))
+  else if (((IO8(0x3c12e) & 0x10) != 0) || (((IO8(0x3ce06) & 4) == 0 && ((IO8(0x3ce06) & 8) == 0))))
   {
     uVar1 = 6;
   }

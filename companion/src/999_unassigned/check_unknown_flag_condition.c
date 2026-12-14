@@ -13,17 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_unknown_flag_condition(void)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  uVar1 = 0;
-  if (((DAT_0003c447 == '\x01') &&
-      ((((DAT_0003c440 == '\b' || (DAT_0003c440 == '\x11')) || ((DAT_0003c4d1 & 8) != 0)) ||
-       ((DAT_0003c4d0 & 0x40) != 0)))) && ((DAT_00000001 & 2) == 0)) {
-    uVar1 = 1;
+  uVar2 = 0;
+  if (((IO8(0x3c447) == '\x01') &&
+      ((((IO8(0x3c440) == '\b' || (IO8(0x3c440) == '\x11')) || ((IO8(0x3c4d1) & 8) != 0)) ||
+       ((IO8(0x3c4d0) & 0x40) != 0)))) && (bVar1 = IO8(0x1), (bVar1 & 2) == 0)) {
+    uVar2 = 1;
   }
-  return uVar1;
+  return uVar2;
 }

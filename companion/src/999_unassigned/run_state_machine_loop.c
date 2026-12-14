@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t run_state_machine_loop(void)
 
@@ -20,9 +21,9 @@ uint8_t run_state_machine_loop(void)
   int iVar1;
   uint uVar2;
   
-  uVar2 = (uint)DAT_0003ce10;
+  uVar2 = (uint)IO8(0x3ce10);
   do {
-    DAT_0003ce10 = 0;
+    IO8(0x3ce10) = 0;
     switch(uVar2) {
     case 0xd:
       FUN_000d184e();
@@ -30,14 +31,14 @@ uint8_t run_state_machine_loop(void)
       uVar2 = process_status_flags_and_dispatch();
       break;
     case 0xe:
-      zero_fill_two_byte_array(0x5d8,(uint16_t *)0x3d000);
+      zero_fill_two_byte_array((int)(0x5d8),(uint16_t *)(0x3d000));
       uVar2 = 0xc;
       break;
     case 0x10:
       initialize_state_variables_000cef92();
     case 0xf:
       uVar2 = 1;
-      if (((DAT_0003ce06 & 1) != 0) && (iVar1 = toggle_bit2_of_dat_ce09(), iVar1 == 0)) {
+      if (((IO8(0x3ce06) & 1) != 0) && (iVar1 = toggle_bit2_of_dat_ce09(), iVar1 == 0)) {
         uVar2 = poll_event_and_dispatch_000ceff6();
       }
       break;
@@ -51,5 +52,5 @@ uint8_t run_state_machine_loop(void)
       uVar2 = update_status_flags_and_dispatch_000ceeac();
     }
   } while (uVar2 != 0);
-  return DAT_0003ce10;
+  return IO8(0x3ce10);
 }

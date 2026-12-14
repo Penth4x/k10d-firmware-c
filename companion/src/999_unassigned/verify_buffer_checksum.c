@@ -14,12 +14,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t verify_buffer_checksum(int param_1)
 
 {
   bool bVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   uint uVar3;
   int iVar4;
   byte bVar5;
@@ -31,7 +32,7 @@ uint32_t verify_buffer_checksum(int param_1)
   busy_wait_on_mode_flag(100);
   do {
     poll_input_and_fill_buffer(0xa2,1,(void *)&DAT_0003c13c,1);
-    if (DAT_0003c13c == 1) {
+    if (IO8(0x3c13c) == 1) {
       bVar1 = true;
     }
     else {
@@ -44,7 +45,7 @@ uint32_t verify_buffer_checksum(int param_1)
   }
   else {
     FUN_000d5642(0xe);
-    send_two_byte_command_with_payload(0xa9,0xa2,(void *)param_1,0x1bfe);
+    send_two_byte_command_with_payload((uint)(0xa9),(short)(0xa2),(uint8_t *)(param_1),(short)(0x1bfe));
     FUN_000d5642(500);
     uVar3 = 0;
     do {
@@ -54,7 +55,7 @@ uint32_t verify_buffer_checksum(int param_1)
     busy_wait_on_mode_flag(100);
     poll_input_and_fill_buffer(0xa2,0x83,(void *)&DAT_0003c13c,1);
     FUN_000d5642(100);
-    if (DAT_0003c13c == bVar5) {
+    if (IO8(0x3c13c) == bVar5) {
       poll_keypad_with_retry(0xa0,0x80);
       uVar2 = 1;
     }

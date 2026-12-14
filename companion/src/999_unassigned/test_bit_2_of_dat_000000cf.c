@@ -10,11 +10,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool test_bit_2_of_dat_000000cf(void)
 
 {
-  return _DAT_000000cf << 0x1d < 0;
+  byte bVar1;
+  
+  bVar1 = IO8(0xcf);
+  return (int)((uint)bVar1 << 0x1d) < 0;
 }

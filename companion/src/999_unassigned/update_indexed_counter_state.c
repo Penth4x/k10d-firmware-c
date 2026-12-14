@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,40 +24,40 @@ void update_indexed_counter_state(void)
   uint uVar2;
   int iVar3;
   
-  uVar2 = (uint)DAT_0003cc6e;
-  if (DAT_0003cc6e != 0) {
-    DAT_0003cf0f = (&DAT_0003cf0f)[uVar2];
+  uVar2 = (uint)IO8(0x3cc6e);
+  if (IO8(0x3cc6e) != 0) {
+    IO8(0x3cf0f) = (&DAT_0003cf0f)[uVar2];
     iVar3 = (uVar2 - 1) * 2;
-    _DAT_0003cf2e = *(ushort *)(iVar3 + 0x3cf30);
-    if ((DAT_0003c128 & 0x40) == 0) {
-      _DAT_0003ce1c = (ushort)((uint)_DAT_0003ce1c + (uint)*(ushort *)(iVar3 + 0x3cf6c) >> 1);
+    IO16(0x3cf2e) = *(ushort *)(iVar3 + 0x3cf30);
+    if ((IO8(0x3c128) & 0x40) == 0) {
+      IO16(0x3ce1c) = (ushort)((uint)IO16(0x3ce1c) + (uint)*(ushort *)(iVar3 + 0x3cf6c) >> 1);
     }
     else {
-      _DAT_0003ce1c = *(short *)(iVar3 + 0x3cf6c) - 1;
-      if ((short)_DAT_0003ce1c < 0) {
-        _DAT_0003ce1c = 0;
+      IO16(0x3ce1c) = *(short *)(iVar3 + 0x3cf6c) - 1;
+      if ((short)IO16(0x3ce1c) < 0) {
+        IO16(0x3ce1c) = 0;
       }
     }
-    _DAT_0003ce78 = _DAT_0003cf2c;
-    uVar1 = _DAT_0003cf2e >> 8;
+    IO16(0x3ce78) = IO16(0x3cf2c);
+    uVar1 = IO16(0x3cf2e) >> 8;
     uVar2 = (uint)uVar1;
-    if (((((DAT_0003f4aa & 0xf0) <= uVar2) || ((DAT_0003cbd4 & 2) != 0)) ||
-        ((DAT_0003cb80 & 8) == 0)) ||
-       (((DAT_0003ce07 & 8) != 0 || (((DAT_0003f282 & 0x10) == 0 && ((DAT_0003c101 & 8) != 0)))))) {
-      DAT_0003ce05 = DAT_0003ce05 | 0x40;
+    if (((((IO8(0x3f4aa) & 0xf0) <= uVar2) || ((IO8(0x3cbd4) & 2) != 0)) ||
+        ((IO8(0x3cb80) & 8) == 0)) ||
+       (((IO8(0x3ce07) & 8) != 0 || (((IO8(0x3f282) & 0x10) == 0 && ((IO8(0x3c101) & 8) != 0)))))) {
+      IO8(0x3ce05) = IO8(0x3ce05) | 0x40;
     }
-    _DAT_0003ce34 = _DAT_0003ce34 + uVar1;
-    _DAT_0003ce18 = _DAT_0003ce18 - uVar1;
+    IO16(0x3ce34) = IO16(0x3ce34) + uVar1;
+    IO16(0x3ce18) = IO16(0x3ce18) - uVar1;
   }
-  if (((DAT_0003f284 & 0x40) != 0) && ((DAT_0003ce01 & 1) == 0)) {
+  if (((IO8(0x3f284) & 0x40) != 0) && ((IO8(0x3ce01) & 1) == 0)) {
     if ((uVar2 == 0) ||
-       (((((DAT_0003ce00 & 0x40) == 0 || (1 < (DAT_0003cf0f & 0xf))) || ((DAT_0003ce06 & 0x10) != 0)
-         ) || ((DAT_0003ce01 & 0x40) != 0)))) {
-      DAT_0003ce08 = DAT_0003ce08 & 0xdf;
+       (((((IO8(0x3ce00) & 0x40) == 0 || (1 < (IO8(0x3cf0f) & 0xf))) || ((IO8(0x3ce06) & 0x10) != 0)
+         ) || ((IO8(0x3ce01) & 0x40) != 0)))) {
+      IO8(0x3ce08) = IO8(0x3ce08) & 0xdf;
     }
-    else if ((((uint)_DAT_0003f2a8 <= (uint)((int)(uint)_DAT_0003cf2e >> 6)) &&
-             ((DAT_0003cb80 & 8) != 0)) && ((DAT_0003cf0f & 0xf) == 0)) {
-      DAT_0003ce08 = DAT_0003ce08 | 0x20;
+    else if ((((uint)IO16(0x3f2a8) <= (uint)((int)(uint)IO16(0x3cf2e) >> 6)) &&
+             ((IO8(0x3cb80) & 8) != 0)) && ((IO8(0x3cf0f) & 0xf) == 0)) {
+      IO8(0x3ce08) = IO8(0x3ce08) | 0x20;
     }
   }
   return;

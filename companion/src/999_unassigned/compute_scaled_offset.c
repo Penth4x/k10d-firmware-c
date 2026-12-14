@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Removing unreachable block (ram,0x000f7686) */
 /* WARNING: Removing unreachable block (ram,0x000f768a) */

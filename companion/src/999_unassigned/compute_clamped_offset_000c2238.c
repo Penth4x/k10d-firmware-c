@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_clamped_offset_000c2238(int param_1)
 
@@ -24,14 +25,14 @@ int compute_clamped_offset_000c2238(int param_1)
   
   iVar3 = 0;
   iVar1 = map_status_bits_to_code();
-  if ((int)(-(uint)DAT_0003c564 + 0xa4) < 0x24) {
-    uVar2 = (uint)*(byte *)((int)&PTR_caseD_9_000f9b7c + -(uint)DAT_0003c564 + 2);
+  if ((int)(-(uint)IO8(0x3c564) + 0xa4) < 0x24) {
+    uVar2 = (uint)*(byte *)((int)&PTR_caseD_9_000f9b7c + -(uint)IO8(0x3c564) + 2);
   }
   else {
     uVar2 = 1;
   }
   if (iVar1 != 0) {
-    param_1 = (iVar1 + (uint)DAT_0003c568) - param_1;
+    param_1 = (iVar1 + (uint)IO8(0x3c568)) - param_1;
     if (param_1 < (int)(uVar2 * 2)) {
       iVar3 = 0;
     }

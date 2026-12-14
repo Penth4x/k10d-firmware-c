@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -18,59 +19,59 @@ void reset_state_block_by_mode(int param_1)
 
 {
   ushort uVar1;
-  uint8_t uVar2;
+  undefined1 uVar2;
   
-  uVar1 = _DAT_0003c126;
+  uVar1 = IO16(0x3c126);
   if (param_1 == 1) {
-    _DAT_0003c122 = 0;
+    IO16(0x3c122) = 0;
   }
   else {
-    _DAT_0003c124 = _DAT_0003c126;
-    _DAT_0003c126 = 0;
+    IO16(0x3c124) = IO16(0x3c126);
+    IO16(0x3c126) = 0;
     if (param_1 == 0) {
-      _DAT_0003c122 = _DAT_0003c122 & 0xff01;
+      IO16(0x3c122) = IO16(0x3c122) & 0xff01;
       if ((uVar1 & 0x11ff) != 8) {
-        _DAT_0003c12a = 0;
+        IO16(0x3c12a) = 0;
       }
     }
     else {
       if (param_1 == 2) {
-        _DAT_0003c122 = 0;
+        IO16(0x3c122) = 0;
       }
       else {
-        _DAT_0003c126 = 4;
+        IO16(0x3c126) = 4;
         if ((uVar1 & 0x80) == 0) {
           uVar2 = 2;
         }
         else {
           uVar2 = 4;
         }
-        _DAT_0003c122 = CONCAT11(DAT_0003c122,uVar2);
+        IO16(0x3c122) = CONCAT11(IO16(0x3c122),uVar2);
       }
-      _DAT_0003c12a = 0;
+      IO16(0x3c12a) = 0;
     }
-    if ((_DAT_0003c142 & 0x40) == 0) {
-      DAT_0003c128 = 0;
+    if ((IO16(0x3c142) & 0x40) == 0) {
+      IO8(0x3c128) = 0;
     }
-    _DAT_0003c12c = 0;
-    _DAT_0003c12e = 0;
-    _DAT_0003c130 = 0;
-    _DAT_0003c132 = 0;
+    IO16(0x3c12c) = 0;
+    IO16(0x3c12e) = 0;
+    IO16(0x3c130) = 0;
+    IO16(0x3c132) = 0;
   }
   if (param_1 != 0) {
-    DAT_0003c107 = 0;
-    DAT_0003c110 = 0xff;
-    DAT_0003c113 = 0;
-    DAT_0003c114 = 0;
-    if ((_DAT_0003c124 & 0x11ff) != 8) {
-      DAT_0003c115 = 0;
-      _DAT_0003c116 = 0;
+    IO8(0x3c107) = 0;
+    IO8(0x3c110) = 0xff;
+    IO8(0x3c113) = 0;
+    IO8(0x3c114) = 0;
+    if ((IO16(0x3c124) & 0x11ff) != 8) {
+      IO8(0x3c115) = 0;
+      IO16(0x3c116) = 0;
     }
-    _DAT_0003c118 = 0;
-    _DAT_0003c11a = 0;
-    _DAT_0003c11c = 0;
-    _DAT_0003c11e = 0;
-    _DAT_0003c142 = 0;
+    IO16(0x3c118) = 0;
+    IO16(0x3c11a) = 0;
+    IO16(0x3c11c) = 0;
+    IO16(0x3c11e) = 0;
+    IO16(0x3c142) = 0;
   }
   return;
 }

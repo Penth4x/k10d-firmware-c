@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint clamp_value_to_max(uint param_1)
 
 {
-  if ((int)(uint)DAT_0003c571 < (int)param_1) {
-    param_1 = (uint)DAT_0003c571;
+  if ((int)(uint)IO8(0x3c571) < (int)param_1) {
+    param_1 = (uint)IO8(0x3c571);
   }
   return param_1;
 }

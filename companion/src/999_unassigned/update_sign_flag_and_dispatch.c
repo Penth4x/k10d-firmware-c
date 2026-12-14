@@ -20,23 +20,27 @@
 void update_sign_flag_and_dispatch(void)
 
 {
-  if (_DAT_0003cc6a < 0) {
-    _DAT_0003cc6a = -_DAT_0003cc6a;
-    DAT_0003ce02 = DAT_0003ce02 | 8;
+  short sVar1;
+  
+  if (IO16(0x3cc6a) < 0) {
+    IO16(0x3cc6a) = -IO16(0x3cc6a);
+    IO8(0x3ce02) = IO8(0x3ce02) | 8;
   }
   else {
-    DAT_0003ce02 = DAT_0003ce02 | 4;
+    IO8(0x3ce02) = IO8(0x3ce02) | 4;
   }
   compute_state_offset_value();
   dispatch_state_machine_000cbc8e(0);
-  if (((DAT_0003ce04 & 0x80) == 0) && ((DAT_0003ce04 & 8) == 0)) {
+  if (((IO8(0x3ce04) & 0x80) == 0) && ((IO8(0x3ce04) & 8) == 0)) {
     do {
-    } while ((DAT_0003ce01 & 7) != 0);
-    _DAT_0003ce40 = IO16(0x5a) ^ 0xffff;
+    } while ((IO8(0x3ce01) & 7) != 0);
+    IO16(0x3ce40) = IO16(0x5a);
+    IO16(0x3ce40) = IO16(0x3ce40) ^ 0xffff;
     negate_value_if_flag_set();
   }
   else {
-    _DAT_0003ce40 = _DAT_0003cc6a - IO16(0x5a);
+    sVar1 = IO16(0x5a);
+    IO16(0x3ce40) = IO16(0x3cc6a) - sVar1;
     adjust_value_if_flag_set();
   }
   return;

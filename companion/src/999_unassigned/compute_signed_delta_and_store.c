@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -30,20 +31,20 @@ void compute_signed_delta_and_store(void)
   short sVar8;
   ushort uVar2;
   
-  uVar3 = _DAT_0003ccb0;
-  uVar1 = _DAT_0003ccb4;
-  uVar2 = _DAT_0003ccb2;
-  if ((DAT_0003cbd4 & 4) != 0) {
-    uVar3 = _DAT_0003ccba;
-    uVar1 = _DAT_0003ccb6;
-    uVar2 = _DAT_0003ccb8;
+  uVar3 = IO16(0x3ccb0);
+  uVar1 = IO16(0x3ccb4);
+  uVar2 = IO16(0x3ccb2);
+  if ((IO8(0x3cbd4) & 4) != 0) {
+    uVar3 = IO16(0x3ccba);
+    uVar1 = IO16(0x3ccb6);
+    uVar2 = IO16(0x3ccb8);
   }
   uVar5 = (uint)uVar1;
   uVar4 = (uint)uVar3;
-  DAT_0003cbd4 = DAT_0003cbd4 & 0xe7;
-  sVar8 = DAT_0003cc95 * 0x100;
+  IO8(0x3cbd4) = IO8(0x3cbd4) & 0xe7;
+  sVar8 = IO8(0x3cc95) * 0x100;
   if (uVar4 == uVar5) {
-    DAT_0003cbd4 = DAT_0003cbd4 | 0x10;
+    IO8(0x3cbd4) = IO8(0x3cbd4) | 0x10;
     iVar6 = 0;
     iVar7 = 0;
   }
@@ -52,18 +53,18 @@ void compute_signed_delta_and_store(void)
     iVar6 = uVar5 - uVar2;
   }
   else {
-    DAT_0003cbd4 = DAT_0003cbd4 | 8;
+    IO8(0x3cbd4) = IO8(0x3cbd4) | 8;
     iVar7 = uVar4 - uVar5;
     iVar6 = uVar4 - uVar2;
   }
   if (iVar7 != 0) {
     if (iVar6 == 0) {
-      DAT_0003cb80 = DAT_0003cb80 | 0x40;
+      IO8(0x3cb80) = IO8(0x3cb80) | 0x40;
     }
     else {
       uVar4 = unsigned_divide(iVar7 << 7, __frv_reg_unset(5));
       if (uVar4 < 0x100) {
-        if ((DAT_0003cbd4 & 8) == 0) {
+        if ((IO8(0x3cbd4) & 8) == 0) {
           sVar8 = sVar8 + (short)uVar4;
         }
         else {
@@ -71,10 +72,10 @@ void compute_signed_delta_and_store(void)
         }
       }
       else {
-        DAT_0003cb80 = DAT_0003cb80 | 0x40;
+        IO8(0x3cb80) = IO8(0x3cb80) | 0x40;
       }
     }
   }
-  _DAT_0003cbf0 = sVar8;
+  IO16(0x3cbf0) = sVar8;
   return;
 }

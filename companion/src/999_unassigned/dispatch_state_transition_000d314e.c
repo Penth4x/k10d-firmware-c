@@ -13,19 +13,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_state_transition_000d314e(void)
 
 {
-  if ((_DAT_0003c12a != 0) && (DAT_0003c12a < 0xc)) {
-    DAT_0003c117 = DAT_0003c106;
-    DAT_0003c116 = DAT_0003c105;
-    DAT_0003c115 = DAT_0003c104;
-    DAT_0003c118 = 0;
-    if (((DAT_0003c107 & 0x30) != 0x10) && ((DAT_0003f258 & 0x80) == 0)) {
-      if (DAT_0003c12a == 0) {
+  if ((IO16(0x3c12a) != 0) && (IO8(0x3c12a) < 0xc)) {
+    IO8(0x3c117) = IO8(0x3c106);
+    IO8(0x3c116) = IO8(0x3c105);
+    IO8(0x3c115) = IO8(0x3c104);
+    IO8(0x3c118) = 0;
+    if (((IO8(0x3c107) & 0x30) != 0x10) && ((IO8(0x3f258) & 0x80) == 0)) {
+      if (IO8(0x3c12a) == 0) {
         update_mode_dependent_globals();
       }
       else {

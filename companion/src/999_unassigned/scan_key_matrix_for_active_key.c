@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char scan_key_matrix_for_active_key(void)
 
@@ -29,17 +30,17 @@ signed char scan_key_matrix_for_active_key(void)
   bool bVar8;
   
   cVar4 = '\0';
-  if ((((DAT_0003ce00 & 0x20) == 0) && ((DAT_0003ce01 & 0x80) != 0)) && ((DAT_0003ce01 & 0x40) == 0)
+  if ((((IO8(0x3ce00) & 0x20) == 0) && ((IO8(0x3ce01) & 0x80) != 0)) && ((IO8(0x3ce01) & 0x40) == 0)
      ) {
     cVar7 = '\x03';
     iVar5 = 0;
     iVar6 = 0;
     do {
-      bVar2 = DAT_0003f2dc;
+      bVar2 = IO8(0x3f2dc);
       if (((&DAT_0003cf10)[iVar5] & 0x80) != 0) {
         bVar1 = *(byte *)(iVar5 + 0x3cb81);
         uVar3 = bVar1 & 1;
-        if (((DAT_0003f286 & 0x80) == 0) || ((DAT_0003c588 & 8) == 0)) {
+        if (((IO8(0x3f286) & 0x80) == 0) || ((IO8(0x3c588) & 8) == 0)) {
           cVar7 = '\x01';
           if ((bVar1 & 1) == 0) {
             bVar8 = false;
@@ -51,8 +52,8 @@ signed char scan_key_matrix_for_active_key(void)
             }
           }
         }
-        bVar1 = DAT_0003f48c;
-        if ((DAT_0003ce09 & 1) == 0) {
+        bVar1 = IO8(0x3f48c);
+        if ((IO8(0x3ce09) & 1) == 0) {
           cVar7 = -0x10;
           uVar3 = check_mode_transition_allowed(*(byte *)(iVar5 + 0x3cb81) & 1,iVar5);
           bVar1 = bVar2;
@@ -68,13 +69,13 @@ signed char scan_key_matrix_for_active_key(void)
       iVar5 = iVar5 + 1;
       iVar6 = iVar6 + 2;
     } while (iVar5 < 0x14);
-    DAT_0003cbd2 = cVar4 << 4 | DAT_0003cbd2 & 0xf;
+    IO8(0x3cbd2) = cVar4 << 4 | IO8(0x3cbd2) & 0xf;
     bVar8 = cVar4 != '\0';
     cVar4 = '\0';
     if (bVar8) {
-      DAT_0003ce01 = DAT_0003ce01 | 0x40;
-      DAT_0003cb80 = DAT_0003cb80 & 0xfe;
-      if ((DAT_0003ce06 & 2) == 0) {
+      IO8(0x3ce01) = IO8(0x3ce01) | 0x40;
+      IO8(0x3cb80) = IO8(0x3cb80) & 0xfe;
+      if ((IO8(0x3ce06) & 2) == 0) {
         cVar4 = '\x01';
       }
       else {

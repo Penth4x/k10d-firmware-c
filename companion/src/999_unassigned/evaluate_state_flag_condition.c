@@ -13,40 +13,42 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int evaluate_state_flag_condition(void)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
-  if (((((DAT_0003c021 & 2) == 0) && (((DAT_0003c391 & 4) != 0 || ((DAT_0003c000 & 8) != 0)))) &&
-      (((iVar1 = check_two_flag_conditions_000e6c7e(), iVar1 == 0 &&
-        ((((DAT_0003c390 == '\x01' && (DAT_0003c392 != '\x01')) && (DAT_0003c392 != '\x04')) ||
-         (DAT_0003c390 == '\x02')))) ||
-       (((DAT_0003c390 == '\0' && ((DAT_00000005 & 4) == 0)) || ((DAT_0003cbef & 0x20) != 0)))))) ||
-     ((DAT_0003c4dd & 1) != 0)) {
-    iVar1 = 0;
+  if (((((IO8(0x3c021) & 2) == 0) && (((IO8(0x3c391) & 4) != 0 || ((IO8(0x3c000) & 8) != 0)))) &&
+      (((iVar2 = check_two_flag_conditions_000e6c7e(), iVar2 == 0 &&
+        ((((IO8(0x3c390) == '\x01' && (IO8(0x3c392) != '\x01')) && (IO8(0x3c392) != '\x04')) ||
+         (IO8(0x3c390) == '\x02')))) ||
+       (((IO8(0x3c390) == '\0' && (bVar1 = IO8(0x5), (bVar1 & 4) == 0)) ||
+        ((IO8(0x3cbef) & 0x20) != 0)))))) || ((IO8(0x3c4dd) & 1) != 0)) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = 1;
+    iVar2 = 1;
   }
-  if ((iVar1 == 1) && ((DAT_0003ce06 & 0x40) != 0)) {
-    iVar1 = 0;
+  if ((iVar2 == 1) && ((IO8(0x3ce06) & 0x40) != 0)) {
+    iVar2 = 0;
   }
-  if (((DAT_0003f283 & 1) == 0) && (DAT_0003c041 != '\0')) {
-    DAT_0003ce06 = DAT_0003ce06 | 0x80;
-    iVar1 = -1;
+  if (((IO8(0x3f283) & 1) == 0) && (IO8(0x3c041) != '\0')) {
+    IO8(0x3ce06) = IO8(0x3ce06) | 0x80;
+    iVar2 = -1;
   }
-  if ((DAT_0003c394 & 0xf) >> 2 == 2) {
-    DAT_0003ce06 = DAT_0003ce06 | 0x80;
+  if ((IO8(0x3c394) & 0xf) >> 2 == 2) {
+    IO8(0x3ce06) = IO8(0x3ce06) | 0x80;
   }
-  if ((DAT_0003f284 & 8) != 0) {
-    iVar1 = 1;
+  if ((IO8(0x3f284) & 8) != 0) {
+    iVar2 = 1;
   }
-  if (((DAT_0003c122 == '\b') || (DAT_0003c122 == '\t')) ||
-     (((DAT_0003c143 & 0x40) != 0 && (((DAT_00000008 & 2) != 0 && ((DAT_0003c128 & 0x40) == 0))))))
-  {
-    iVar1 = 1;
+  if (((IO8(0x3c122) == '\b') || (IO8(0x3c122) == '\t')) ||
+     (((IO8(0x3c143) & 0x40) != 0 &&
+      ((bVar1 = IO8(0x8), (bVar1 & 2) != 0 && ((IO8(0x3c128) & 0x40) == 0)))))) {
+    iVar2 = 1;
   }
-  return iVar1;
+  return iVar2;
 }

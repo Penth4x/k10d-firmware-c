@@ -12,25 +12,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_keypad_state(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   int iVar2;
   int iVar3;
   
   uVar1 = 0;
-  if (((DAT_0003f259 & 0x10) != 0) && ((DAT_0003cb80 & 8) == 0)) {
-    if (((DAT_0003f259 & 0x20) == 0) || ((DAT_0003cb85 & 1) == 0)) {
-      if ((DAT_0003f259 & 0x40) == 0) {
-        if (((DAT_0003f25a & 4) != 0) && ((DAT_0003cf10 & 0xf) == 0)) {
-          DAT_0003cb80 = DAT_0003cb80 & 0xfe;
+  if (((IO8(0x3f259) & 0x10) != 0) && ((IO8(0x3cb80) & 8) == 0)) {
+    if (((IO8(0x3f259) & 0x20) == 0) || ((IO8(0x3cb85) & 1) == 0)) {
+      if ((IO8(0x3f259) & 0x40) == 0) {
+        if (((IO8(0x3f25a) & 4) != 0) && ((IO8(0x3cf10) & 0xf) == 0)) {
+          IO8(0x3cb80) = IO8(0x3cb80) & 0xfe;
           iVar3 = 0x11;
           do {
             iVar2 = iVar3 + -1;
             if (((&DAT_0003cbb7)[iVar3] & 0x10) == 0) {
-              DAT_0003cb80 = DAT_0003cb80 | 1;
+              IO8(0x3cb80) = IO8(0x3cb80) | 1;
             }
             else {
               (&DAT_0003cb80)[iVar3] = (&DAT_0003cb80)[iVar3] & 0xfe;
@@ -38,7 +39,7 @@ uint32_t check_keypad_state(void)
             iVar3 = iVar2;
           } while (iVar2 != 0);
           uVar1 = 0;
-          if ((DAT_0003cb80 & 1) == 0) {
+          if ((IO8(0x3cb80) & 1) == 0) {
             clear_six_word_globals_000d41b0();
             uVar1 = 0xffffffff;
           }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,46 +25,46 @@ int update_state_flags_and_return_code(void)
   int iVar3;
   
   iVar3 = 4;
-  bVar1 = DAT_0003ce04 & 0xf7;
-  if ((DAT_0003ce04 & 0x10) == 0) {
-    DAT_0003ce04 = bVar1;
-    if ((DAT_0003c4dd & 2) == 0) {
-      DAT_0003ce04 = bVar1 | 0x10;
+  bVar1 = IO8(0x3ce04) & 0xf7;
+  if ((IO8(0x3ce04) & 0x10) == 0) {
+    IO8(0x3ce04) = bVar1;
+    if ((IO8(0x3c4dd) & 2) == 0) {
+      IO8(0x3ce04) = bVar1 | 0x10;
     }
-    bVar1 = DAT_0003ce02 & 0xf3;
-    if ((DAT_0003ce02 & 0x20) == 0) {
-      if ((DAT_0003ce02 & 0x10) == 0) {
+    bVar1 = IO8(0x3ce02) & 0xf3;
+    if ((IO8(0x3ce02) & 0x20) == 0) {
+      if ((IO8(0x3ce02) & 0x10) == 0) {
         iVar3 = 10;
-        DAT_0003ce02 = bVar1;
+        IO8(0x3ce02) = bVar1;
       }
       else {
-        DAT_0003ce02 = bVar1 | 8;
+        IO8(0x3ce02) = bVar1 | 8;
       }
     }
     else {
-      _DAT_0003ce76 = _DAT_0003ce76 + 1;
-      DAT_0003ce02 = bVar1 | 4;
+      IO16(0x3ce76) = IO16(0x3ce76) + 1;
+      IO8(0x3ce02) = bVar1 | 4;
     }
-    bVar2 = DAT_0003ce02;
-    if (((iVar3 == 4) && (bVar2 = DAT_0003ce02 & 0xfc, (DAT_0003ce01 & 0x40) != 0)) &&
-       ((DAT_0003ce02 & 4) != 0)) {
-      DAT_0003ce02 = bVar2;
+    bVar2 = IO8(0x3ce02);
+    if (((iVar3 == 4) && (bVar2 = IO8(0x3ce02) & 0xfc, (IO8(0x3ce01) & 0x40) != 0)) &&
+       ((IO8(0x3ce02) & 4) != 0)) {
+      IO8(0x3ce02) = bVar2;
       shift_and_store_value();
       iVar3 = 5;
-      bVar2 = DAT_0003ce02;
+      bVar2 = IO8(0x3ce02);
     }
   }
   else {
     iVar3 = 10;
-    if ((DAT_0003ce02 & 0x20) == 0) {
-      bVar2 = DAT_0003ce02 | 1;
-      DAT_0003ce04 = bVar1;
+    if ((IO8(0x3ce02) & 0x20) == 0) {
+      bVar2 = IO8(0x3ce02) | 1;
+      IO8(0x3ce04) = bVar1;
     }
     else {
-      bVar2 = DAT_0003ce02 | 2;
-      DAT_0003ce04 = bVar1;
+      bVar2 = IO8(0x3ce02) | 2;
+      IO8(0x3ce04) = bVar1;
     }
   }
-  DAT_0003ce02 = bVar2;
+  IO8(0x3ce02) = bVar2;
   return iVar3;
 }

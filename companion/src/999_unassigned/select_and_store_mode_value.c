@@ -14,38 +14,39 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_and_store_mode_value(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if ((DAT_0003c3bd == '\0') || (DAT_0003c3bd == '\x04')) {
-    if ((DAT_0003c4df & 2) == 0) {
-      if ((DAT_0003c4df & 4) != 0) {
-        if (DAT_0003c3bd == '\0') {
-          DAT_0003c440 = 4;
-          uVar1 = dispatch_based_on_flag((uint)DAT_0003c565);
-          DAT_0003c480 = (uint8_t)uVar1;
-          DAT_0003c481 = DAT_0003c480;
+  if ((IO8(0x3c3bd) == '\0') || (IO8(0x3c3bd) == '\x04')) {
+    if ((IO8(0x3c4df) & 2) == 0) {
+      if ((IO8(0x3c4df) & 4) != 0) {
+        if (IO8(0x3c3bd) == '\0') {
+          IO8(0x3c440) = 4;
+          uVar1 = dispatch_based_on_flag((uint)IO8(0x3c565));
+          IO8(0x3c480) = (undefined1)uVar1;
+          IO8(0x3c481) = IO8(0x3c480);
         }
         else {
-          DAT_0003c440 = 5;
-          uVar1 = dispatch_on_flag_zero_000f3f7a((uint)DAT_0003c564);
-          DAT_0003c47e = (uint8_t)uVar1;
+          IO8(0x3c440) = 5;
+          uVar1 = dispatch_on_flag_zero_000f3f7a((uint)IO8(0x3c564));
+          IO8(0x3c47e) = (undefined1)uVar1;
         }
       }
     }
-    else if (DAT_0003c3bd == '\0') {
-      DAT_0003c440 = 5;
-      uVar1 = dispatch_on_flag_zero_000f3f7a((uint)DAT_0003c564);
-      DAT_0003c47e = (uint8_t)uVar1;
+    else if (IO8(0x3c3bd) == '\0') {
+      IO8(0x3c440) = 5;
+      uVar1 = dispatch_on_flag_zero_000f3f7a((uint)IO8(0x3c564));
+      IO8(0x3c47e) = (undefined1)uVar1;
     }
     else {
-      DAT_0003c440 = 4;
-      uVar1 = dispatch_based_on_flag((uint)DAT_0003c565);
-      DAT_0003c480 = (uint8_t)uVar1;
-      DAT_0003c481 = DAT_0003c480;
+      IO8(0x3c440) = 4;
+      uVar1 = dispatch_based_on_flag((uint)IO8(0x3c565));
+      IO8(0x3c480) = (undefined1)uVar1;
+      IO8(0x3c481) = IO8(0x3c480);
     }
   }
   return;

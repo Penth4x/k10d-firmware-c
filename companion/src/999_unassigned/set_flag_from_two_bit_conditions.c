@@ -13,20 +13,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_from_two_bit_conditions(void)
 
 {
-  if ((DAT_0003c4de & 1) == 0) {
-    if ((DAT_0003c4df & 8) == 0) {
+  if ((IO8(0x3c4de) & 1) == 0) {
+    if ((IO8(0x3c4df) & 8) == 0) {
       select_and_store_value_000c3b8e();
     }
     else {
-      DAT_0003c564 = 0x80;
+      IO8(0x3c564) = 0x80;
     }
   }
   else {
-    DAT_0003c564 = 0x74;
+    IO8(0x3c564) = 0x74;
   }
   return;
 }

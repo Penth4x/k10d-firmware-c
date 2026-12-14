@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,16 +21,16 @@ int clamp_signed_value(int param_1)
 {
   int iVar1;
   
-  DAT_0003cbd3 = DAT_0003cbd3 & 0xdf;
+  IO8(0x3cbd3) = IO8(0x3cbd3) & 0xdf;
   if (param_1 < 0) {
-    DAT_0003cbd3 = DAT_0003cbd3 | 0x20;
+    IO8(0x3cbd3) = IO8(0x3cbd3) | 0x20;
     param_1 = -param_1;
   }
-  iVar1 = divide_two_integers(param_1 << 8,_DAT_0003cd44);
+  iVar1 = divide_two_integers(param_1 << 8,IO16(0x3cd44));
   if (0x7fff < iVar1) {
     iVar1 = 0x7fff;
   }
-  if ((DAT_0003cbd3 & 0x20) != 0) {
+  if ((IO8(0x3cbd3) & 0x20) != 0) {
     iVar1 = -iVar1;
   }
   return iVar1;

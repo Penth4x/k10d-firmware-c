@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit1_of_dat_0003ce62(uint param_1)
 
 {
   if ((param_1 & 1) == 0) {
-    DAT_0003ce62 = DAT_0003ce62 & 0xfd;
+    IO8(0x3ce62) = IO8(0x3ce62) & 0xfd;
   }
   else {
-    DAT_0003ce62 = DAT_0003ce62 | 2;
+    IO8(0x3ce62) = IO8(0x3ce62) | 2;
   }
   set_flag_and_call_helper_000db7a8();
   return;

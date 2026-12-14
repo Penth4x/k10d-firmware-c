@@ -12,20 +12,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void sync_two_state_variables(void)
 
 {
-  if ((_DAT_0003ce94 == 0) || ((_DAT_0003f24c != 0 && (_DAT_0003ce94 != _DAT_0003f24c)))) {
-    _DAT_0003ce94 = _DAT_0003f24c;
+  if ((IO16(0x3ce94) == 0) || ((IO16(0x3f24c) != 0 && (IO16(0x3ce94) != IO16(0x3f24c))))) {
+    IO16(0x3ce94) = IO16(0x3f24c);
   }
-  if ((DAT_0003c4dd & 4) == 0) {
-    _DAT_0003f24c = _DAT_0003ce94;
+  if ((IO8(0x3c4dd) & 4) == 0) {
+    IO16(0x3f24c) = IO16(0x3ce94);
   }
   else {
-    _DAT_0003f24c = 0;
+    IO16(0x3f24c) = 0;
   }
   return;
 }

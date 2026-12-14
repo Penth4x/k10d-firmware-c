@@ -11,18 +11,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_seven_byte_block(void)
 
 {
-  DAT_0003c805 = DAT_0003c805 & 0xc0;
-  DAT_0003c88a = 0;
-  DAT_0003c88b = 0;
-  DAT_0003c88c = 0;
-  DAT_0003c88d = 0;
-  _DAT_0003c890 = 0;
-  _DAT_0003c892 = 0;
+  IO8(0x3c805) = IO8(0x3c805) & 0xc0;
+  IO8(0x3c88a) = 0;
+  IO8(0x3c88b) = 0;
+  IO8(0x3c88c) = 0;
+  IO8(0x3c88d) = 0;
+  IO16(0x3c890) = 0;
+  IO16(0x3c892) = 0;
   return;
 }

@@ -14,39 +14,40 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int dispatch_state_machine_step(int param_1)
 
 {
   int iVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
-  if ((DAT_0003ce00 & 0x80) == 0) {
+  if ((IO8(0x3ce00) & 0x80) == 0) {
     iVar1 = compute_and_dispatch_flag();
     if (iVar1 == 0) {
       param_1 = 0;
-      if ((DAT_0003ce00 & 0x20) != 0) {
-        DAT_0003ce00 = DAT_0003ce00 & 0xdf;
+      if ((IO8(0x3ce00) & 0x20) != 0) {
+        IO8(0x3ce00) = IO8(0x3ce00) & 0xdf;
         param_1 = check_flag_and_clear_bit(0xffffffff);
       }
       if (param_1 == 0) {
         FUN_000cd7fe();
       }
     }
-    else if (((DAT_0003ce00 & 0x40) == 0) || ((DAT_0003ce00 & 0x20) != 0)) {
+    else if (((IO8(0x3ce00) & 0x40) == 0) || ((IO8(0x3ce00) & 0x20) != 0)) {
       param_1 = 0;
-      if (((DAT_0003c128 & 0x80) != 0) && ((DAT_0003f281 & 1) != 0)) {
-        if ((DAT_0003c12f & 0x80) == 0) {
+      if (((IO8(0x3c128) & 0x80) != 0) && ((IO8(0x3f281) & 1) != 0)) {
+        if ((IO8(0x3c12f) & 0x80) == 0) {
           uVar2 = 0;
-          if ((((DAT_0003ce07 & 0x10) != 0) && ((DAT_0003f281 & 2) != 0)) &&
-             ((DAT_0003ce01 & 1) == 0)) {
+          if ((((IO8(0x3ce07) & 0x10) != 0) && ((IO8(0x3f281) & 2) != 0)) &&
+             ((IO8(0x3ce01) & 1) == 0)) {
             uVar2 = 1;
           }
           param_1 = check_flag_and_clear_bit(uVar2);
         }
         else {
-          DAT_0003ce00 = DAT_0003ce00 | 0x20;
-          DAT_0003ce07 = DAT_0003ce07 | 0x10;
+          IO8(0x3ce00) = IO8(0x3ce00) | 0x20;
+          IO8(0x3ce07) = IO8(0x3ce07) | 0x10;
           FUN_000cd7fe();
         }
       }

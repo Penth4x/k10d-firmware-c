@@ -14,35 +14,40 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char iterate_byte_sequence(uint param_1)
 
 {
-  ushort uVar1;
+  byte bVar1;
+  ushort uVar2;
   
-  if (DAT_0003c121 == 0x6e) {
-    if ((DAT_00000484 & 3) == 2) {
+  if (IO8(0x3c121) == 0x6e) {
+    bVar1 = IO8(0x484);
+    if ((bVar1 & 3) == 2) {
       busy_wait_on_mode_flag(0x24);
     }
   }
   else {
-    DAT_00000060 = DAT_00000060 | 4;
+    bVar1 = IO8(0x60);
+    IO8(0x60) = bVar1 | 4;
   }
-  bRam00000000 = bRam00000000 & 0xf7;
-  if ((DAT_0003c128 & 0x80) == 0) {
-    uVar1 = 1;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xf7;
+  if ((IO8(0x3c128) & 0x80) == 0) {
+    uVar2 = 1;
   }
   else {
-    uVar1 = (ushort)(byte)((uint8_t *)&DAT_000fc570)[DAT_0003c121 & 0xf];
+    uVar2 = (ushort)(byte)((uint8_t *)&DAT_000fc570)[IO8(0x3c121) & 0xf];
   }
   do {
     update_state_and_wait_flag(param_1 & 0xff);
     param_1 = param_1 >> 8 & 0xffff;
-    uVar1 = uVar1 - 1;
-    if (uVar1 == 0) break;
-  } while (DAT_0003c122 == '\0');
-  if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + 'P';
+    uVar2 = uVar2 - 1;
+    if (uVar2 == 0) break;
+  } while (IO8(0x3c122) == '\0');
+  if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + 'P';
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

@@ -11,22 +11,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_two_flag_bytes(void)
 
 {
-  if ((DAT_0003c4d1 & 0x10) == 0) {
-    if ((DAT_0003c4d0 & 0x40) == 0) {
-      if ((DAT_0003c4d1 & 4) == 0) {
-        DAT_0003c4d1 = DAT_0003c4d1 | 0x34;
+  if ((IO8(0x3c4d1) & 0x10) == 0) {
+    if ((IO8(0x3c4d0) & 0x40) == 0) {
+      if ((IO8(0x3c4d1) & 4) == 0) {
+        IO8(0x3c4d1) = IO8(0x3c4d1) | 0x34;
       }
       else {
-        DAT_0003c4d1 = DAT_0003c4d1 & 0xfb | 0x30;
+        IO8(0x3c4d1) = IO8(0x3c4d1) & 0xfb | 0x30;
       }
     }
     else {
-      DAT_0003c4d0 = DAT_0003c4d0 | 0x80;
-      DAT_0003c4d1 = DAT_0003c4d1 | 0x30;
+      IO8(0x3c4d0) = IO8(0x3c4d0) | 0x80;
+      IO8(0x3c4d1) = IO8(0x3c4d1) | 0x30;
     }
   }
   return;

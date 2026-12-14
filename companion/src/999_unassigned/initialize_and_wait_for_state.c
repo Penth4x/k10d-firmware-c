@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,33 +24,40 @@ void initialize_and_wait_for_state(void)
 {
   byte bVar1;
   
-  _DAT_0003c1e8 = 0;
-  bRam00000000 = bRam00000000 & 0x7f;
-  _DAT_0003c21a = 0;
+  IO16(0x3c1e8) = 0;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0x7f;
+  IO16(0x3c21a) = 0;
   do {
-    check_and_run_two_routines(_DAT_0003c21a,0xa55a);
-    _DAT_0003c21a = _DAT_0003c21a + 1;
-  } while (_DAT_0003c21a < 0x400);
-  _DAT_0003c21a = 0;
+    check_and_run_two_routines(IO16(0x3c21a),0xa55a);
+    IO16(0x3c21a) = IO16(0x3c21a) + 1;
+  } while (IO16(0x3c21a) < 0x400);
+  IO16(0x3c21a) = 0;
   do {
-    _DAT_0003c21e = FUN_000e9fd2(_DAT_0003c21a);
-    if (_DAT_0003c21e != -0x5aa6) {
-      _DAT_0003c1e8 = _DAT_0003c1e8 + 1;
+    IO16(0x3c21e) = FUN_000e9fd2(IO16(0x3c21a));
+    if (IO16(0x3c21e) != 0xa55a) {
+      IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
     }
-    _DAT_0003c21a = _DAT_0003c21a + 1;
-  } while (_DAT_0003c21a < 0x400);
+    IO16(0x3c21a) = IO16(0x3c21a) + 1;
+  } while (IO16(0x3c21a) < 0x400);
   bVar1 = 0;
   do {
     toggle_bit7_with_delay();
     bVar1 = bVar1 + 1;
   } while (bVar1 < 5);
-  DAT_0000000a = DAT_0000000a | 0x80;
-  while ((DAT_00000005 & 4) == 0) {
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x80;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) == 0) {
     toggle_bit7_with_delay();
+    bVar1 = IO8(0x5);
   }
-  while ((DAT_00000005 & 4) != 0) {
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) != 0) {
     toggle_bit7_with_delay();
+    bVar1 = IO8(0x5);
   }
-  DAT_0000000a = DAT_0000000a & 0x7f;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0x7f;
   return;
 }

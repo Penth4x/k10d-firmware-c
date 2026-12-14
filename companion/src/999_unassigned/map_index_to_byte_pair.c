@@ -13,20 +13,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t map_index_to_byte_pair(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   int iVar2;
   
   if (3 < param_1) {
     param_1 = 0x30;
   }
   if (param_1 == 0) {
-    switch(DAT_0003c108) {
+    switch(IO8(0x3c108)) {
     case 0x46:
       iVar2 = 8;
       break;
@@ -80,7 +81,7 @@ uint32_t map_index_to_byte_pair(int param_1)
     }
   }
   else if (param_1 == 1) {
-    switch(DAT_0003c108) {
+    switch(IO8(0x3c108)) {
     case 0x46:
       iVar2 = 9;
       break;
@@ -134,7 +135,7 @@ uint32_t map_index_to_byte_pair(int param_1)
     }
   }
   else if (param_1 == 2) {
-    switch(DAT_0003c108) {
+    switch(IO8(0x3c108)) {
     case 0x42:
       iVar2 = 0xd;
       break;
@@ -188,38 +189,38 @@ uint32_t map_index_to_byte_pair(int param_1)
     }
   }
   else if (param_1 == 3) {
-    if (DAT_0003c108 == 0x89) {
+    if (IO8(0x3c108) == 0x89) {
       iVar2 = 8;
     }
     else {
-      if (DAT_0003c108 < 0x8a) {
-        if (DAT_0003c108 == 0x51) {
+      if (IO8(0x3c108) < 0x8a) {
+        if (IO8(0x3c108) == 0x51) {
           iVar2 = 4;
           goto LAB_000c1dec;
         }
-        if (DAT_0003c108 == 0x52) {
+        if (IO8(0x3c108) == 0x52) {
           iVar2 = 0xe;
           goto LAB_000c1dec;
         }
-        if (DAT_0003c108 == 0x69) {
+        if (IO8(0x3c108) == 0x69) {
           iVar2 = 6;
           goto LAB_000c1dec;
         }
       }
       else {
-        if (DAT_0003c108 == 0xb4) {
+        if (IO8(0x3c108) == 0xb4) {
           iVar2 = 0;
           goto LAB_000c1dec;
         }
-        if (DAT_0003c108 == 0xb5) {
+        if (IO8(0x3c108) == 0xb5) {
           iVar2 = 10;
           goto LAB_000c1dec;
         }
-        if (DAT_0003c108 == 0xed) {
+        if (IO8(0x3c108) == 0xed) {
           iVar2 = 0xc;
           goto LAB_000c1dec;
         }
-        if (DAT_0003c108 == 0xf4) {
+        if (IO8(0x3c108) == 0xf4) {
           iVar2 = 2;
           goto LAB_000c1dec;
         }
@@ -232,7 +233,7 @@ uint32_t map_index_to_byte_pair(int param_1)
   }
 LAB_000c1dec:
   iVar2 = iVar2 + param_1 * 0x10;
-  uVar1 = clamp_offset_with_alignment((int)_DAT_0003c592,(int)*(signed char *)(iVar2 + 0xf9f7a),
+  uVar1 = clamp_offset_with_alignment((int)IO16(0x3c592),(int)*(signed char *)(iVar2 + 0xf9f7a),
                        (int)*(signed char *)(iVar2 + 0xf9fca));
   return uVar1;
 }

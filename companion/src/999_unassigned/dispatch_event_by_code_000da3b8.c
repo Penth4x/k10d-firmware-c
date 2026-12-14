@@ -13,26 +13,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_event_by_code_000da3b8(void)
 
 {
-  if ((((DAT_0003c589 & 1) == 0) || ((DAT_0003c58b & 2) == 0)) || ((DAT_0003c58b & 8) != 0)) {
-    if (DAT_0003c493 == '\n') {
-      _DAT_0003c19c = compute_clamped_index_000c4a06();
+  if ((((IO8(0x3c589) & 1) == 0) || ((IO8(0x3c58b) & 2) == 0)) || ((IO8(0x3c58b) & 8) != 0)) {
+    if (IO8(0x3c493) == '\n') {
+      IO16(0x3c19c) = compute_clamped_index_000c4a06();
     }
-    else if ((((DAT_0003c193 & 1) != 0) && ((DAT_0003c58b & 2) != 0)) && ((DAT_0003c58b & 8) == 0))
+    else if ((((IO8(0x3c193) & 1) != 0) && ((IO8(0x3c58b) & 2) != 0)) && ((IO8(0x3c58b) & 8) == 0))
     {
       initialize_interrupt_context();
     }
   }
-  else if (((DAT_0003c492 == '\r') || (DAT_0003c492 == '\x06')) || (DAT_0003c492 == '\x16')) {
-    _DAT_0003c19c = compute_clamped_index_000c4a06();
+  else if (((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x06')) || (IO8(0x3c492) == '\x16')) {
+    IO16(0x3c19c) = compute_clamped_index_000c4a06();
   }
-  else if (DAT_0003c492 != '\x10') {
-    if ((DAT_0003c492 == '\x04') || (DAT_0003c492 == '\x05')) {
+  else if (IO8(0x3c492) != '\x10') {
+    if ((IO8(0x3c492) == '\x04') || (IO8(0x3c492) == '\x05')) {
       FUN_000dab0e();
     }
     else {

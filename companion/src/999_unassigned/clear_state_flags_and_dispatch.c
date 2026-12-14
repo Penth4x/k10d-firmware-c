@@ -14,38 +14,39 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_state_flags_and_dispatch(void)
 
 {
   bool bVar1;
   
-  DAT_0003c58b = DAT_0003c58b & 0xbd;
+  IO8(0x3c58b) = IO8(0x3c58b) & 0xbd;
   update_status_flag_bits_000c35c2();
   FUN_000c20ac();
-  if (DAT_0003c492 != '\x02') {
+  if (IO8(0x3c492) != '\x02') {
     bVar1 = false;
-    if ((DAT_0003c492 == '\x04') && ((DAT_0003c181 & 0x40) != 0)) {
+    if ((IO8(0x3c492) == '\x04') && ((IO8(0x3c181) & 0x40) != 0)) {
       bVar1 = true;
     }
     if (!bVar1) {
-      DAT_0003c181 = DAT_0003c181 & 0xbf;
+      IO8(0x3c181) = IO8(0x3c181) & 0xbf;
     }
   }
-  if ((DAT_0003c492 != '\x03') && (DAT_0003c492 != '\x05')) {
+  if ((IO8(0x3c492) != '\x03') && (IO8(0x3c492) != '\x05')) {
     bVar1 = false;
-    if ((DAT_0003c492 == '\x04') && ((DAT_0003c181 & 0x80) != 0)) {
+    if ((IO8(0x3c492) == '\x04') && ((IO8(0x3c181) & 0x80) != 0)) {
       bVar1 = true;
     }
     if (!bVar1) {
-      DAT_0003c181 = DAT_0003c181 & 0x7f;
+      IO8(0x3c181) = IO8(0x3c181) & 0x7f;
     }
   }
   FUN_000da752();
-  if ((DAT_0003c193 & 1) != 0) {
+  if ((IO8(0x3c193) & 1) != 0) {
     busy_wait_on_mode_flag(0x1ae);
     configure_state_and_dispatch();
-    if ((DAT_0003c589 & 1) != 0) {
+    if ((IO8(0x3c589) & 1) != 0) {
       busy_wait_on_mode_flag(0x15e);
       FUN_000dac3e();
     }

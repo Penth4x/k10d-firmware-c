@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void conditional_call_two_routines(void)
 
 {
-  if ((DAT_0003f285 & 0x10) != 0) {
+  if ((IO8(0x3f285) & 0x10) != 0) {
     sample_eight_channel_min_max_000e267a();
   }
   poll_status_and_set_flags();

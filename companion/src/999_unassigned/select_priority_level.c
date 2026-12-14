@@ -11,18 +11,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t select_priority_level(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 3;
-  if ((DAT_0003ce01 & 0x20) != 0) {
+  if ((IO8(0x3ce01) & 0x20) != 0) {
     if (((param_1 == 0xc) || (param_1 == 0xd)) || (param_1 == 0x12)) {
       uVar1 = 2;
     }
-    else if ((DAT_0003cbd2 & 0x20) == 0) {
+    else if ((IO8(0x3cbd2) & 0x20) == 0) {
       if (8 < param_1) {
         uVar1 = 2;
       }

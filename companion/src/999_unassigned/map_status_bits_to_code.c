@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t map_status_bits_to_code(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   byte bVar2;
   
-  if ((DAT_0003c589 & 1) == 0) {
-    bVar2 = DAT_0003c18d & 0x3e;
+  if ((IO8(0x3c589) & 1) == 0) {
+    bVar2 = IO8(0x3c18d) & 0x3e;
     if (bVar2 == 4) {
       uVar1 = 0x79;
     }
@@ -37,7 +38,7 @@ uint32_t map_status_bits_to_code(void)
       uVar1 = 0;
     }
   }
-  else if ((DAT_0003c192 & 0x20) == 0) {
+  else if ((IO8(0x3c192) & 0x20) == 0) {
     uVar1 = 0x81;
   }
   else {

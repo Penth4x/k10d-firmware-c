@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,54 +26,53 @@ void populate_global_state_from_index(int param_1)
   int iVar3;
   signed char cVar4;
   int iVar5;
-  uintptr_t sp;
   int aiStack_bc [41];
   
   iVar3 = 0xa0;
   do {
     iVar5 = iVar3 + -4;
     bVar1 = 3 < iVar3;
-    *(uint32_t *)((int)aiStack_bc + iVar3) = *(uint32_t *)(iVar3 + 0xfb368);
+    *(undefined4 *)((int)aiStack_bc + iVar3) = *(undefined4 *)(iVar3 + 0xfb368);
     iVar3 = iVar5;
   } while (bVar1 && iVar5 != 0);
-  _DAT_0003ce82 = _DAT_0003ce82 | (&DAT_000fb008)[(byte)((uint8_t *)&DAT_000fb334)[param_1]];
+  IO16(0x3ce82) = IO16(0x3ce82) | (&DAT_000fb008)[(byte)((uint8_t *)&DAT_000fb334)[param_1]];
   iVar3 = load_two_byte_pair_from_table(param_1);
-  DAT_0003cc93 = *(uint8_t *)(iVar3 + 0x3f464);
-  DAT_0003cd47 = (&DAT_0003f274)[iVar3];
+  IO8(0x3cc93) = *(undefined1 *)(iVar3 + 0x3f464);
+  IO8(0x3cd47) = (&DAT_0003f274)[iVar3];
   if (((param_1 == 0) || (param_1 == 3)) || (param_1 == 6)) {
-    iVar5 = 0x26 - (uint)DAT_0003cd47;
+    iVar5 = 0x26 - (uint)IO8(0x3cd47);
   }
   else if (((param_1 == 0xb) || (param_1 == 0xd)) || (param_1 == 0xf)) {
-    iVar5 = 0x2c - (uint)DAT_0003cd47;
+    iVar5 = 0x2c - (uint)IO8(0x3cd47);
   }
   else if (((param_1 == 0x11) || (param_1 == 0x12)) || (param_1 == 0x13)) {
-    iVar5 = 0x2c - (uint)(DAT_0003cd47 >> 1);
+    iVar5 = 0x2c - (uint)(IO8(0x3cd47) >> 1);
   }
   else {
     iVar5 = 0;
   }
-  _DAT_0003cc88 = aiStack_bc[param_1 * 2 + 1] + iVar5 * 2;
-  _DAT_0003cc8c = aiStack_bc[param_1 * 2 + 2] + iVar5 * 2;
+  IO32(0x3cc88) = aiStack_bc[param_1 * 2 + 1] + iVar5 * 2;
+  IO32(0x3cc8c) = aiStack_bc[param_1 * 2 + 2] + iVar5 * 2;
   param_1 = param_1 * 2;
-  _DAT_0003cd40 = *(uint16_t *)(param_1 + 0x3f1c0);
-  DAT_0003cd2a = *(uint8_t *)(param_1 + 0x3f1e8);
-  DAT_0003cd2b = *(uint8_t *)(param_1 + 0x3f1e9);
-  if (((DAT_0003cbef & 0x20) != 0) || (cVar4 = DAT_0003f1bd, (DAT_0003c4dd & 4) != 0)) {
+  IO16(0x3cd40) = *(undefined2 *)(param_1 + 0x3f1c0);
+  IO8(0x3cd2a) = *(undefined1 *)(param_1 + 0x3f1e8);
+  IO8(0x3cd2b) = *(undefined1 *)(param_1 + 0x3f1e9);
+  if (((IO8(0x3cbef) & 0x20) != 0) || (cVar4 = IO8(0x3f1bd), (IO8(0x3c4dd) & 4) != 0)) {
     cVar4 = '\0';
   }
-  DAT_0003cd48 = *(signed char *)(iVar3 + 0x3f268) + cVar4;
-  DAT_0003cd49 = *(signed char *)(iVar3 + 0x3f25c) + cVar4;
-  DAT_0003cd4c = *(uint8_t *)(iVar3 + 0x3f408);
-  _DAT_0003cd4a = (ushort)*(byte *)(iVar3 + 0x3f414) << 2;
-  DAT_0003cd43 = *(uint8_t *)(iVar3 + 0x3f434);
-  DAT_0003cd42 = *(uint8_t *)(iVar3 + 0x3f428);
+  IO8(0x3cd48) = *(signed char *)(iVar3 + 0x3f268) + cVar4;
+  IO8(0x3cd49) = *(signed char *)(iVar3 + 0x3f25c) + cVar4;
+  IO8(0x3cd4c) = *(undefined1 *)(iVar3 + 0x3f408);
+  IO16(0x3cd4a) = (ushort)*(byte *)(iVar3 + 0x3f414) << 2;
+  IO8(0x3cd43) = *(undefined1 *)(iVar3 + 0x3f434);
+  IO8(0x3cd42) = *(undefined1 *)(iVar3 + 0x3f428);
   iVar5 = (uint)(byte)((uint8_t *)&DAT_000fb35c)[iVar3] * 2;
-  _DAT_0003cc2a = *(uint16_t *)(((uint8_t *)&DAT_0003cc70) + iVar5);
-  _DAT_0003cc2e = *(uint16_t *)(((uint8_t *)&DAT_0003cc78) + iVar5);
-  _DAT_0003cd7a = FUN_000d42d6(*(uint8_t *)((byte)((uint8_t *)&DAT_000fb35c)[iVar3] + 0x3f1b6));
-  bVar2 = DAT_0003cd47 >> 1;
-  DAT_0003cd4d = bVar2 - 2;
-  DAT_0003cd4e = bVar2 - 7;
-  DAT_0003cd4f = bVar2 - 6;
+  IO16(0x3cc2a) = *(undefined2 *)(((uint8_t *)&DAT_0003cc70) + iVar5);
+  IO16(0x3cc2e) = *(undefined2 *)(((uint8_t *)&DAT_0003cc78) + iVar5);
+  IO16(0x3cd7a) = FUN_000d42d6(*(undefined1 *)((byte)((uint8_t *)&DAT_000fb35c)[iVar3] + 0x3f1b6));
+  bVar2 = IO8(0x3cd47) >> 1;
+  IO8(0x3cd4d) = bVar2 - 2;
+  IO8(0x3cd4e) = bVar2 - 7;
+  IO8(0x3cd4f) = bVar2 - 6;
   return;
 }

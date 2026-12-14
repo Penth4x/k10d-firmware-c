@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint dispatch_command_by_index(uint32_t param_1)
 
@@ -33,11 +34,11 @@ uint dispatch_command_by_index(uint32_t param_1)
     break;
   case 3:
     read_and_classify_two_samples();
-    uVar1 = (uint)DAT_0003c19a;
+    uVar1 = (uint)IO8(0x3c19a);
     break;
   case 4:
     FUN_000db604();
-    uVar1 = (uint)DAT_0003c199;
+    uVar1 = (uint)IO8(0x3c199);
     break;
   case 5:
     set_flag_bit3_clear_counter();

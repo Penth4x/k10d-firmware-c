@@ -12,17 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_state_pointer(void)
 
 {
-  if (DAT_0003c3ac == '\0') {
-    DAT_0003c47d = add_signed_offset_by_mode(DAT_0003c564,0);
+  if (IO8(0x3c3ac) == '\0') {
+    IO8(0x3c47d) = add_signed_offset_by_mode(IO8(0x3c564),0);
   }
   else {
-    DAT_0003c47d = add_byte_offset_by_mode(DAT_0003c564,0);
+    IO8(0x3c47d) = add_byte_offset_by_mode(IO8(0x3c564),0);
   }
-  DAT_0003c47e = DAT_0003c47d;
-  DAT_0003c564 = DAT_0003c47d;
+  IO8(0x3c47e) = IO8(0x3c47d);
+  IO8(0x3c564) = IO8(0x3c47d);
   return;
 }

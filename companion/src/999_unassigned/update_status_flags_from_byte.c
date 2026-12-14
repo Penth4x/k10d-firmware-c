@@ -14,44 +14,45 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flags_from_byte(void)
 
 {
-  DAT_0003c493 = 0xff;
-  DAT_0003c4de = DAT_0003c4de & 0xef;
-  DAT_0003c588 = DAT_0003c588 & 0xdf;
-  DAT_0003c589 = DAT_0003c589 & 0x9f;
-  if ((DAT_0003c198 & 1) != 0) {
-    if (DAT_0003c46d == '\a') {
-      DAT_0003c493 = 10;
-      DAT_0003c4de = DAT_0003c4de | 0x10;
+  IO8(0x3c493) = 0xff;
+  IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
+  IO8(0x3c588) = IO8(0x3c588) & 0xdf;
+  IO8(0x3c589) = IO8(0x3c589) & 0x9f;
+  if ((IO8(0x3c198) & 1) != 0) {
+    if (IO8(0x3c46d) == '\a') {
+      IO8(0x3c493) = 10;
+      IO8(0x3c4de) = IO8(0x3c4de) | 0x10;
     }
-    else if (DAT_0003c46d == '\x06') {
-      DAT_0003c493 = 8;
-      DAT_0003c4de = DAT_0003c4de | 0x10;
+    else if (IO8(0x3c46d) == '\x06') {
+      IO8(0x3c493) = 8;
+      IO8(0x3c4de) = IO8(0x3c4de) | 0x10;
     }
-    else if (DAT_0003c46d == '\x05') {
-      DAT_0003c493 = 9;
-      DAT_0003c4de = DAT_0003c4de | 0x10;
+    else if (IO8(0x3c46d) == '\x05') {
+      IO8(0x3c493) = 9;
+      IO8(0x3c4de) = IO8(0x3c4de) | 0x10;
     }
-    else if (DAT_0003c46d == '\b') {
-      DAT_0003c493 = 0x15;
-      DAT_0003c589 = DAT_0003c589 | 0x20;
+    else if (IO8(0x3c46d) == '\b') {
+      IO8(0x3c493) = 0x15;
+      IO8(0x3c589) = IO8(0x3c589) | 0x20;
     }
-    else if (DAT_0003c46d == '\t') {
-      DAT_0003c493 = 0x15;
-      DAT_0003c589 = DAT_0003c589 | 0x20;
+    else if (IO8(0x3c46d) == '\t') {
+      IO8(0x3c493) = 0x15;
+      IO8(0x3c589) = IO8(0x3c589) | 0x20;
     }
-    else if (DAT_0003c46d == '\n') {
-      DAT_0003c493 = 0x15;
-      DAT_0003c589 = DAT_0003c589 | 0x60;
+    else if (IO8(0x3c46d) == '\n') {
+      IO8(0x3c493) = 0x15;
+      IO8(0x3c589) = IO8(0x3c589) | 0x60;
     }
-    else if ((DAT_0003c129 & 1) == 0) {
-      DAT_0003c493 = 0x15;
+    else if ((IO8(0x3c129) & 1) == 0) {
+      IO8(0x3c493) = 0x15;
     }
     else {
-      DAT_0003c493 = 0;
+      IO8(0x3c493) = 0;
     }
   }
   return;

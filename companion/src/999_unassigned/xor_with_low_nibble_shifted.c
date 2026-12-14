@@ -10,9 +10,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint xor_with_low_nibble_shifted(uint param_1)
 
 {
-  return param_1 ^ (DAT_0003ce02 & 0xf) >> 2;
+  return param_1 ^ (IO8(0x3ce02) & 0xf) >> 2;
 }

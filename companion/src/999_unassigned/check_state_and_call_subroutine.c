@@ -11,17 +11,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_state_and_call_subroutine(void)
 
 {
-  if ((DAT_0003c036 & 1) == 0) {
-    if (DAT_0003c493 == '\b') {
+  if ((IO8(0x3c036) & 1) == 0) {
+    if (IO8(0x3c493) == '\b') {
       FUN_000db218();
     }
-    else if ((DAT_0003c493 == '\t') &&
-            ((((DAT_0003c492 == '\0' || (DAT_0003c492 == '\x01')) || (DAT_0003c492 == '\x02')) ||
-             ((DAT_0003c492 == '\x03' || (DAT_0003c492 == '\x06')))))) {
+    else if ((IO8(0x3c493) == '\t') &&
+            ((((IO8(0x3c492) == '\0' || (IO8(0x3c492) == '\x01')) || (IO8(0x3c492) == '\x02')) ||
+             ((IO8(0x3c492) == '\x03' || (IO8(0x3c492) == '\x06')))))) {
       FUN_000db218();
     }
   }

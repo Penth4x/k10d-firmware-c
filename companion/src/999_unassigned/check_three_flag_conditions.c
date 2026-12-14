@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_three_flag_conditions(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if ((DAT_0003c32c & 2) == 0) {
-    if (((DAT_0003c391 & 4) == 0) && ((DAT_0003c000 & 8) == 0)) {
+  if ((IO8(0x3c32c) & 2) == 0) {
+    if (((IO8(0x3c391) & 4) == 0) && ((IO8(0x3c000) & 8) == 0)) {
       uVar1 = 1;
     }
   }

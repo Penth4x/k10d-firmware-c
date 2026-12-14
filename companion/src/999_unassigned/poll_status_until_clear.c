@@ -17,43 +17,52 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int poll_status_until_clear(void)
 
 {
-  int iVar1;
+  byte bVar1;
   int iVar2;
+  int iVar3;
   
-  DAT_0003c07f = DAT_0003c07f | 4;
-  iVar2 = 0;
+  IO8(0x3c07f) = IO8(0x3c07f) | 4;
+  iVar3 = 0;
   FUN_000cdeb8();
-  if ((((DAT_0003ce01 & 1) == 0) || ((DAT_0003ce05 & 1) != 0)) && ((DAT_0003ce06 & 1) == 0)) {
-    iVar2 = update_state_flag_and_dispatch_000db35a();
+  if ((((IO8(0x3ce01) & 1) == 0) || ((IO8(0x3ce05) & 1) != 0)) && ((IO8(0x3ce06) & 1) == 0)) {
+    iVar3 = update_state_flag_and_dispatch_000db35a();
     process_camera_state_flags_000c4a56();
-    if (iVar2 == 1) {
-      if ((((DAT_000000ed & 0x40) != 0) && (iVar1 = evaluate_state_transition(), iVar1 == 4)) &&
-         ((DAT_0003ce62 & 2) == 0)) {
+    if (iVar3 == 1) {
+      bVar1 = IO8(0xed);
+      if ((((bVar1 & 0x40) != 0) && (iVar2 = evaluate_state_transition(), iVar2 == 4)) &&
+         ((IO8(0x3ce62) & 2) == 0)) {
         clear_flag_and_reset_state();
         set_flag_and_call_helper_000db7ba();
-        iVar2 = 0;
+        iVar3 = 0;
       }
-      while ((iVar2 == 1 && ((DAT_000000ed & 0x40) == 0))) {
-        iVar2 = update_state_flag_and_dispatch_000db35a();
-        process_camera_state_flags_000c4a56();
-        check_and_run_gated_sequence();
-        FUN_000cdeb8();
-        iVar1 = evaluate_state_transition();
-        if ((iVar1 == 4) && ((iVar2 == 1 && ((DAT_0003ce62 & 2) == 0)))) {
-          clear_flag_and_reset_state();
-          set_flag_and_call_helper_000db7ba();
-          iVar2 = 0;
+      if (iVar3 == 1) {
+        bVar1 = IO8(0xed);
+        while ((bVar1 & 0x40) == 0) {
+          iVar3 = update_state_flag_and_dispatch_000db35a();
+          process_camera_state_flags_000c4a56();
+          check_and_run_gated_sequence();
+          FUN_000cdeb8();
+          iVar2 = evaluate_state_transition();
+          if (((iVar2 == 4) && (iVar3 == 1)) && ((IO8(0x3ce62) & 2) == 0)) {
+            clear_flag_and_reset_state();
+            set_flag_and_call_helper_000db7ba();
+            iVar3 = 0;
+          }
+          check_and_clear_flag_bit_000ce8ee();
+          FUN_000cdeb8();
+          if (iVar3 != 1) break;
+          bVar1 = IO8(0xed);
         }
-        check_and_clear_flag_bit_000ce8ee();
-        FUN_000cdeb8();
       }
     }
-    DAT_000000ed = DAT_000000ed & 0xbf;
+    bVar1 = IO8(0xed);
+    IO8(0xed) = bVar1 & 0xbf;
   }
-  DAT_0003c07f = DAT_0003c07f & 0xfb;
-  return iVar2;
+  IO8(0x3c07f) = IO8(0x3c07f) & 0xfb;
+  return iVar3;
 }

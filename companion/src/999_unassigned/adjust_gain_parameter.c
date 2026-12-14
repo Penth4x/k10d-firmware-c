@@ -14,46 +14,47 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void adjust_gain_parameter(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   int iVar2;
   uint uVar3;
   uint uVar4;
   uint uVar5;
   
-  if (DAT_0003f49e != 0) {
+  if (IO8(0x3f49e) != 0) {
     uVar4 = 0x80;
-    if (DAT_0003ce0b != 0) {
-      uVar1 = divide_two_integers((uint)_DAT_0003cc6a * (uint)_DAT_0003ce0c,_DAT_0003ce0e);
-      iVar2 = clamp_product_to_16bit_000ce692(uVar1,(uint)DAT_0003ce0b << 1);
-      uVar5 = iVar2 - (uint)_DAT_0003ce1c;
+    if (IO8(0x3ce0b) != 0) {
+      uVar1 = divide_two_integers((uint)IO16(0x3cc6a) * (uint)IO16(0x3ce0c),IO16(0x3ce0e));
+      iVar2 = clamp_product_to_16bit_000ce692(uVar1,(uint)IO8(0x3ce0b) << 1);
+      uVar5 = iVar2 - (uint)IO16(0x3ce1c);
       if ((int)uVar5 < 0) {
         uVar5 = -uVar5;
       }
-      uVar3 = clamp_product_to_16bit_000ce692(DAT_0003ce12,_DAT_0003ce0e);
+      uVar3 = clamp_product_to_16bit_000ce692(IO8(0x3ce12),IO16(0x3ce0e));
       if (uVar3 < uVar5) {
-        if ((0 < (int)((uint)_DAT_0003ce1a - iVar2)) &&
-           (0 < (int)((uint)_DAT_0003ce1a - (uint)_DAT_0003ce1c))) {
-          iVar2 = unsigned_divide((uint)DAT_0003f49e * ((uint)_DAT_0003ce1a - (uint)_DAT_0003ce1c), __frv_reg_unset(5));
-          uVar4 = (iVar2 - (uint)DAT_0003f49e) + 0x80;
+        if ((0 < (int)((uint)IO16(0x3ce1a) - iVar2)) &&
+           (0 < (int)((uint)IO16(0x3ce1a) - (uint)IO16(0x3ce1c)))) {
+          iVar2 = unsigned_divide((uint)IO8(0x3f49e) * ((uint)IO16(0x3ce1a) - (uint)IO16(0x3ce1c)), __frv_reg_unset(5));
+          uVar4 = (iVar2 - (uint)IO8(0x3f49e)) + 0x80;
           if (0xc0 < uVar4) {
             uVar4 = 0xc0;
           }
           if (uVar4 < 0x40) {
             uVar4 = 0x40;
           }
-          _DAT_0003cc6a = clamp_product_to_16bit_000ce692(_DAT_0003cc6a,uVar4 << 1);
+          IO16(0x3cc6a) = clamp_product_to_16bit_000ce692(IO16(0x3cc6a),uVar4 << 1);
         }
       }
     }
-    DAT_0003ce0b = (byte)uVar4;
-    _DAT_0003ce1a = _DAT_0003cc6a;
-    _DAT_0003ce0c = _DAT_0003ce0e;
+    IO8(0x3ce0b) = (byte)uVar4;
+    IO16(0x3ce1a) = IO16(0x3cc6a);
+    IO16(0x3ce0c) = IO16(0x3ce0e);
   }
   return;
 }

@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_clamped_index_000f4db6(uint param_1)
 
 {
   int iVar1;
   
-  if (DAT_0003c3ac == '\0') {
+  if (IO8(0x3c3ac) == '\0') {
     iVar1 = divide_two_integers(param_1 + 1,4);
     iVar1 = iVar1 + -7;
     if (0x22 < iVar1) {

@@ -14,51 +14,54 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void step_pointer_by_flagged_interval(uint param_1)
 
 {
-  short sVar1;
-  short sVar3;
-  int iVar2;
-  uint uVar4;
-  int iVar5;
+  ushort uVar1;
+  short sVar2;
+  short sVar4;
+  int iVar3;
+  uint uVar5;
   int iVar6;
+  int iVar7;
   
-  iVar5 = 0;
-  if ((DAT_0003f285 & 0x10) != 0) {
-    if ((DAT_0003c023 & 8) == 0) {
-      iVar6 = 0x9c4;
-      sVar1 = 500;
+  iVar6 = 0;
+  if ((IO8(0x3f285) & 0x10) != 0) {
+    if ((IO8(0x3c023) & 8) == 0) {
+      iVar7 = 0x9c4;
+      sVar2 = 500;
     }
     else {
-      iVar6 = 0x823;
-      sVar1 = 0x535;
+      iVar7 = 0x823;
+      sVar2 = 0x535;
     }
     do {
-      uVar4 = (_DAT_000000d8 - (uint)_DAT_0003ce70) + iVar5;
+      uVar1 = IO16(0xd8);
+      uVar5 = ((uint)uVar1 - (uint)IO16(0x3ce70)) + iVar6;
       if ((int)param_1 < 0) {
-        sVar3 = compute_modulo_000f7ca0(_DAT_0003ce70,iVar6);
-        _DAT_0003ce70 = sVar3 + sVar1;
-        _DAT_0003ce72 = sVar1;
+        sVar4 = compute_modulo_000f7ca0(IO16(0x3ce70),iVar7);
+        IO16(0x3ce70) = sVar4 + sVar2;
+        IO16(0x3ce72) = sVar2;
         return;
       }
-      if ((int)uVar4 < 0) {
-        iVar5 = _DAT_0003ce72 + 32000;
-        uVar4 = uVar4 + iVar5;
-        _DAT_0003ce72 = 0;
+      if ((int)uVar5 < 0) {
+        iVar6 = IO16(0x3ce72) + 32000;
+        uVar5 = uVar5 + iVar6;
+        IO16(0x3ce72) = 0;
         param_1 = 0;
       }
       if (param_1 == 0) {
-        iVar2 = unsigned_divide(uVar4,iVar6);
-        param_1 = (iVar2 + 1) * iVar6;
+        iVar3 = unsigned_divide(uVar5,iVar7);
+        param_1 = (iVar3 + 1) * iVar7;
         if (param_1 == 0x7ef4) {
           return;
         }
       }
-    } while (uVar4 < param_1);
+    } while (uVar5 < param_1);
   }
   return;
 }

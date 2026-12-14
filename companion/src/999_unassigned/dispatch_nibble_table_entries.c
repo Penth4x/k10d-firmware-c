@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -27,8 +28,8 @@ void dispatch_nibble_table_entries(void)
   uint uVar4;
   int iVar5;
   
-  uVar2 = _DAT_0003c4a0;
-  uVar4 = (uint)_DAT_0003c4a0;
+  uVar2 = IO16(0x3c4a0);
+  uVar4 = (uint)IO16(0x3c4a0);
   bVar1 = *(byte *)(uVar4 | 0x30000);
   uVar3 = uVar4 & 0xf;
   or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000fac72)[uVar3],((uint8_t *)&DAT_000fac82)[uVar3],((uint8_t *)&DAT_000fac92)[uVar3],
@@ -48,17 +49,17 @@ void dispatch_nibble_table_entries(void)
   iVar5 = (int)(uint)bVar1 >> 4;
   or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000fadb2)[iVar5],((uint8_t *)&DAT_000fadc2)[iVar5],((uint8_t *)&DAT_000fadd2)[iVar5],
                ((uint8_t *)&DAT_000fade2)[iVar5]);
-  if ((DAT_0003c028 & 2) == 0) {
-    if (DAT_0003c4a2 == '\0') {
+  if ((IO8(0x3c028) & 2) == 0) {
+    if (IO8(0x3c4a2) == '\0') {
       mask_four_byte_globals(0x3f,0x3f,0x3f,0x3f);
     }
-    else if (DAT_0003c4a2 == '\x01') {
+    else if (IO8(0x3c4a2) == '\x01') {
       mask_four_byte_globals(0xcf,0xcf,0xcf,0xcf);
     }
-    else if (DAT_0003c4a2 == '\x02') {
+    else if (IO8(0x3c4a2) == '\x02') {
       mask_four_byte_globals(0xf3,0xf3,0xf3,0xf3);
     }
-    else if (DAT_0003c4a2 == '\x03') {
+    else if (IO8(0x3c4a2) == '\x03') {
       mask_four_byte_globals(0xfc,0xfc,0xfc,0xfc);
     }
   }

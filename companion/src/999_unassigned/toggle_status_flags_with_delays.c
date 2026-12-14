@@ -15,64 +15,86 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_status_flags_with_delays(void)
 
 {
+  byte bVar1;
+  
   configure_timer_channels();
-  DAT_00000405 = DAT_00000405 & 0xbf;
-  write_masked_field_and_call_two_routines(7,DAT_0003c008 | 4);
+  bVar1 = IO8(0x405);
+  IO8(0x405) = bVar1 & 0xbf;
+  write_masked_field_and_call_two_routines(7,IO8(0x3c008) | 4);
   busy_wait_on_mode_flag(100);
   write_nibble_to_ram_region(0x14);
   clear_low_nibble_and_write();
-  if ((DAT_0003c003 & 0x10) == 0) {
-    DAT_00000004 = DAT_00000004 | 0x10;
+  if ((IO8(0x3c003) & 0x10) == 0) {
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 | 0x10;
   }
-  if ((DAT_0003c003 & 0x20) != 0) {
-    DAT_00000001 = DAT_00000001 | 1;
+  if ((IO8(0x3c003) & 0x20) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 1;
   }
-  if ((DAT_0003c003 & 0x40) == 0) {
-    DAT_00000001 = DAT_00000001 | 2;
+  if ((IO8(0x3c003) & 0x40) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 2;
   }
-  if ((DAT_0003c003 & 0x80) != 0) {
-    DAT_00000001 = DAT_00000001 | 8;
+  if ((IO8(0x3c003) & 0x80) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 8;
   }
-  if ((DAT_0003c004 & 0x10) == 0) {
-    DAT_00000001 = DAT_00000001 | 0x10;
+  if ((IO8(0x3c004) & 0x10) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 0x10;
   }
-  if ((DAT_0003c004 & 0x20) != 0) {
-    DAT_00000001 = DAT_00000001 | 0x40;
+  if ((IO8(0x3c004) & 0x20) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 0x40;
   }
-  if ((DAT_0003c004 & 0x40) == 0) {
-    DAT_00000001 = DAT_00000001 | 0x80;
+  if ((IO8(0x3c004) & 0x40) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 0x80;
   }
-  if ((DAT_00000005 & 0x40) == 0) {
-    bRam00000000 = bRam00000000 | 0x80;
+  bVar1 = IO8(0x5);
+  if ((bVar1 & 0x40) == 0) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 0x80;
   }
   busy_wait_on_mode_flag(500);
-  if ((DAT_0003c003 & 0x10) == 0) {
-    DAT_00000004 = DAT_00000004 & 0xef;
+  if ((IO8(0x3c003) & 0x10) == 0) {
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 & 0xef;
   }
-  if ((DAT_0003c003 & 0x20) != 0) {
-    DAT_00000001 = DAT_00000001 & 0xfe;
+  if ((IO8(0x3c003) & 0x20) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xfe;
   }
-  if ((DAT_0003c003 & 0x40) == 0) {
-    DAT_00000001 = DAT_00000001 & 0xfd;
+  if ((IO8(0x3c003) & 0x40) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xfd;
   }
-  if ((DAT_0003c003 & 0x80) != 0) {
-    DAT_00000001 = DAT_00000001 & 0xf7;
+  if ((IO8(0x3c003) & 0x80) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xf7;
   }
-  if ((DAT_0003c004 & 0x10) == 0) {
-    DAT_00000001 = DAT_00000001 & 0xef;
+  if ((IO8(0x3c004) & 0x10) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xef;
   }
-  if ((DAT_0003c004 & 0x20) != 0) {
-    DAT_00000001 = DAT_00000001 & 0xbf;
+  if ((IO8(0x3c004) & 0x20) != 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xbf;
   }
-  if ((DAT_0003c004 & 0x40) == 0) {
-    DAT_00000001 = DAT_00000001 & 0x7f;
+  if ((IO8(0x3c004) & 0x40) == 0) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0x7f;
   }
-  if ((DAT_00000005 & 0x40) == 0) {
-    bRam00000000 = bRam00000000 & 0x7f;
+  bVar1 = IO8(0x5);
+  if ((bVar1 & 0x40) == 0) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0x7f;
   }
   busy_wait_on_mode_flag(0x78);
   return;

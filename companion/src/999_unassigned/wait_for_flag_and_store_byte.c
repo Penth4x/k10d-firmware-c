@@ -15,22 +15,37 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t wait_for_flag_and_store_byte(uint8_t param_1)
 
 {
-  DAT_0003c215 = DAT_00000061;
-  do {
-    if ((DAT_00000060 & 8) != 0) goto LAB_000e103e;
-  } while ((DAT_00000057 & 4) == 0);
-  DAT_0003c122 = 3;
-LAB_000e103e:
-  DAT_00000061 = param_1;
-  do {
-    if ((DAT_00000060 & 0x10) != 0) {
-      return param_1;
+  byte bVar1;
+  undefined1 uVar2;
+  
+  IO8(0x3c215) = IO8(0x61);
+  bVar1 = IO8(0x60);
+  while ((bVar1 & 8) == 0) {
+    bVar1 = IO8(0x57);
+    if ((bVar1 & 4) != 0) {
+      IO8(0x3c122) = 3;
+      break;
     }
-  } while ((DAT_00000057 & 4) == 0);
-  DAT_0003c122 = 3;
-  return param_1;
+    bVar1 = IO8(0x60);
+  }
+  IO8(0x61) = param_1;
+  bVar1 = IO8(0x60);
+  do {
+    if ((bVar1 & 0x10) != 0) {
+LAB_000e1054:
+      uVar2 = IO8(0x61);
+      return uVar2;
+    }
+    bVar1 = IO8(0x57);
+    if ((bVar1 & 4) != 0) {
+      IO8(0x3c122) = 3;
+      goto LAB_000e1054;
+    }
+    bVar1 = IO8(0x60);
+  } while( true );
 }

@@ -12,16 +12,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_bit_and_toggle_flag(void)
 
 {
-  DAT_000000d0 = DAT_000000d0 & 0xdf;
-  if (((DAT_0003ce04 & 0x20) == 0) || ((DAT_0003ce04 & 0x40) != 0)) {
+  byte bVar1;
+  
+  bVar1 = IO8(0xd0);
+  IO8(0xd0) = bVar1 & 0xdf;
+  if (((IO8(0x3ce04) & 0x20) == 0) || ((IO8(0x3ce04) & 0x40) != 0)) {
     clear_bits_and_shift_global();
   }
   else {
-    DAT_0003ce04 = DAT_0003ce04 | 0x40;
+    IO8(0x3ce04) = IO8(0x3ce04) | 0x40;
   }
   return;
 }

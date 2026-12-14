@@ -15,36 +15,38 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t evaluate_state_gate_flags(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  uVar2 = 0;
-  if ((((((DAT_0003c000 & 4) == 0) ||
-        ((((((DAT_0003c440 == '\x11' && ((DAT_0003c4de & 1) == 0)) && ((DAT_0003c4df & 8) == 0)) &&
-           (((DAT_0003c000 & 2) == 0 || ((DAT_0003c410 & 4) == 0)))) &&
-          (((DAT_0003c038 & 1) == 0 && ((DAT_0003c393 & 0x10) == 0)))) &&
-         ((((DAT_0003c129 & 1) == 0 || ((DAT_0003c127 & 1) == 0)) || (DAT_0003c3b5 == '\x01'))))))
-       && ((((DAT_00000001 & 4) == 0 && ((DAT_0003c021 & 2) == 0)) &&
-           (((DAT_0003f3e1 & 0x80) != 0 ||
-            (((DAT_00000005 & 4) == 0 && (iVar1 = check_two_flag_conditions_000e6c7e(), iVar1 == 0)))))))) &&
-      (iVar1 = check_three_flag_conditions(), iVar1 == 0)) &&
-     ((((DAT_0003ce01 & 1) == 0 && ((DAT_0003ce06 & 1) == 0)) ||
-      ((DAT_0003c4a4 == '\x01' && ((DAT_0003c000 & 4) == 0)))))) {
-    uVar2 = 1;
-    if ((DAT_0003c000 & 4) != 0) {
-      DAT_0003c4d2 = DAT_0003c4d2 & 0xfe;
-      DAT_0003c038 = DAT_0003c038 | 2;
+  uVar3 = 0;
+  if ((((((IO8(0x3c000) & 4) == 0) ||
+        ((((((IO8(0x3c440) == '\x11' && ((IO8(0x3c4de) & 1) == 0)) && ((IO8(0x3c4df) & 8) == 0)) &&
+           (((IO8(0x3c000) & 2) == 0 || ((IO8(0x3c410) & 4) == 0)))) &&
+          (((IO8(0x3c038) & 1) == 0 && ((IO8(0x3c393) & 0x10) == 0)))) &&
+         ((((IO8(0x3c129) & 1) == 0 || ((IO8(0x3c127) & 1) == 0)) || (IO8(0x3c3b5) == '\x01'))))))
+       && (((bVar1 = IO8(0x1), (bVar1 & 4) == 0 && ((IO8(0x3c021) & 2) == 0)) &&
+           (((IO8(0x3f3e1) & 0x80) != 0 ||
+            ((bVar1 = IO8(0x5), (bVar1 & 4) == 0 && (iVar2 = check_two_flag_conditions_000e6c7e(), iVar2 == 0))))))))
+      && (iVar2 = check_three_flag_conditions(), iVar2 == 0)) &&
+     ((((IO8(0x3ce01) & 1) == 0 && ((IO8(0x3ce06) & 1) == 0)) ||
+      ((IO8(0x3c4a4) == '\x01' && ((IO8(0x3c000) & 4) == 0)))))) {
+    uVar3 = 1;
+    if ((IO8(0x3c000) & 4) != 0) {
+      IO8(0x3c4d2) = IO8(0x3c4d2) & 0xfe;
+      IO8(0x3c038) = IO8(0x3c038) | 2;
     }
-    if (((DAT_0003c000 & 2) == 0) || ((DAT_0003c410 & 4) == 0)) {
-      DAT_0003c038 = DAT_0003c038 | 1;
+    if (((IO8(0x3c000) & 2) == 0) || ((IO8(0x3c410) & 4) == 0)) {
+      IO8(0x3c038) = IO8(0x3c038) | 1;
     }
   }
-  if (((DAT_0003c000 & 2) != 0) && ((DAT_0003c410 & 4) != 0)) {
-    DAT_0003c038 = DAT_0003c038 & 0xfe;
+  if (((IO8(0x3c000) & 2) != 0) && ((IO8(0x3c410) & 4) != 0)) {
+    IO8(0x3c038) = IO8(0x3c038) & 0xfe;
   }
-  return uVar2;
+  return uVar3;
 }

@@ -12,14 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint check_two_flags_and_return_shifted_value(void)
 
 {
-  if (((DAT_0003c127 & 0x20) != 0) && ((DAT_0003c128 & 0x80) != 0)) {
+  byte bVar1;
+  
+  if (((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) {
     clear_bit2_and_bit7_flags();
   }
-  return (_DAT_0000000b & 7) >> 2;
+  bVar1 = IO8(0xb);
+  return (bVar1 & 7) >> 2;
 }

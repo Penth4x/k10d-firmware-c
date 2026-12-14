@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_two_byte_words_from_offset(int param_1,int param_2)
 
@@ -21,14 +22,14 @@ void copy_two_byte_words_from_offset(int param_1,int param_2)
   uint uVar2;
   
   uVar2 = 0;
-  if (DAT_0003cd47 != 0) {
+  if (IO8(0x3cd47) != 0) {
     iVar1 = 0;
     do {
-      *(uint16_t *)(iVar1 + param_1) = *(uint16_t *)(iVar1 + param_1 + -0xdf0);
-      *(uint16_t *)(iVar1 + param_2) = *(uint16_t *)(iVar1 + param_2 + -0xdf0);
+      *(undefined2 *)(iVar1 + param_1) = *(undefined2 *)(iVar1 + param_1 + -0xdf0);
+      *(undefined2 *)(iVar1 + param_2) = *(undefined2 *)(iVar1 + param_2 + -0xdf0);
       uVar2 = uVar2 + 1;
       iVar1 = iVar1 + 2;
-    } while (uVar2 < DAT_0003cd47);
+    } while (uVar2 < IO8(0x3cd47));
   }
   return;
 }

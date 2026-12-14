@@ -11,17 +11,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_two_flag_bits_and_call(void)
 
 {
-  if ((DAT_0003c333 & 1) == 0) {
-    if ((DAT_0003c337 & 0x20) != 0) {
-      DAT_0003c337 = DAT_0003c337 & 0xdf;
+  if ((IO8(0x3c333) & 1) == 0) {
+    if ((IO8(0x3c337) & 0x20) != 0) {
+      IO8(0x3c337) = IO8(0x3c337) & 0xdf;
       call_d5afc_with_0xa5();
     }
-    if ((DAT_0003c337 & 0x40) != 0) {
-      DAT_0003c337 = DAT_0003c337 & 0xbf;
+    if ((IO8(0x3c337) & 0x40) != 0) {
+      IO8(0x3c337) = IO8(0x3c337) & 0xbf;
       FUN_000d62a2();
     }
   }

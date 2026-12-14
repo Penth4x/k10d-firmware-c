@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_and_store_clamped_value(void)
 
 {
   short sVar1;
   
-  DAT_0003c185 = DAT_0003c185 | 0x60;
+  IO8(0x3c185) = IO8(0x3c185) | 0x60;
   clamp_and_store_byte_000c4898();
   sVar1 = compute_clamped_offset_value_000d8a3a(2);
   sVar1 = (sVar1 + 0x50) * 2;
@@ -30,6 +31,6 @@ void set_flag_and_store_clamped_value(void)
   if (0xff < sVar1) {
     sVar1 = 0xff;
   }
-  DAT_0003c18a = (signed char)sVar1;
+  IO8(0x3c18a) = (signed char)sVar1;
   return;
 }

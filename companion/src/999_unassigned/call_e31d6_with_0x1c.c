@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void call_e31d6_with_0x1c(void)
 
 {
-  write_masked_field_and_call_two_routines(0x1c,DAT_0003c00d);
+  write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d));
   return;
 }

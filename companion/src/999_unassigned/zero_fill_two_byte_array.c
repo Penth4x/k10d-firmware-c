@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void zero_fill_two_byte_array(int param_1,uint16_t *param_2)
 

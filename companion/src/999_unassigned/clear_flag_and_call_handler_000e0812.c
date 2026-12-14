@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_and_call_handler_000e0812(void)
 
 {
-  if ((((DAT_0003c127 & 0x80) != 0) && ((DAT_0003c128 & 0x80) != 0)) && ((DAT_0003c133 & 1) != 0)) {
-    DAT_0003c133 = 0;
+  if ((((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c128) & 0x80) != 0)) && ((IO8(0x3c133) & 1) != 0)) {
+    IO8(0x3c133) = 0;
     check_key_and_dispatch(0xb9,0);
   }
   return;

@@ -10,11 +10,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t return_r7_passthrough(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
 
 {
-  uint32_t r7_in;
+  undefined4 in_r7;
   
-  return r7_in;
+  return in_r7;
 }

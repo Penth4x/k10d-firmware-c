@@ -4,26 +4,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000cce54(void)
 
 {
-  uint uVar1;
+  ushort uVar1;
+  uint uVar2;
   
-  if (((DAT_0003f283 & 2) != 0) && ((DAT_0003c101 & 4) != 0)) {
-    if ((DAT_0003ce03 & 4) == 0) {
-      uVar1 = (uint)DAT_0003f49f;
+  if (((IO8(0x3f283) & 2) != 0) && ((IO8(0x3c101) & 4) != 0)) {
+    if ((IO8(0x3ce03) & 4) == 0) {
+      uVar2 = (uint)IO8(0x3f49f);
     }
     else {
-      uVar1 = 0;
+      uVar2 = 0;
     }
-    if (((((DAT_0003ce02 & 0x10) != 0) &&
-         (_DAT_0003ce5a - uVar1 < (uint)_DAT_0003ce5c + ((uint)_DAT_0003ce5e - _DAT_0000005a))) ||
-        (((DAT_0003ce02 & 0x20) != 0 &&
-         ((int)((uint)_DAT_0003ce5c - ((uint)_DAT_0003ce5e - _DAT_0000005a)) <
-          (int)(_DAT_0003ce58 + uVar1))))) && ((DAT_0003ce03 & 4) == 0)) {
+    uVar1 = IO16(0x5a);
+    if (((((IO8(0x3ce02) & 0x10) != 0) &&
+         (IO16(0x3ce5a) - uVar2 < (uint)IO16(0x3ce5c) + ((uint)IO16(0x3ce5e) - (uint)uVar1))) ||
+        (((IO8(0x3ce02) & 0x20) != 0 &&
+         ((int)((uint)IO16(0x3ce5c) - ((uint)IO16(0x3ce5e) - (uint)uVar1)) <
+          (int)(IO16(0x3ce58) + uVar2))))) && ((IO8(0x3ce03) & 4) == 0)) {
       FUN_000cc938();
     }
   }

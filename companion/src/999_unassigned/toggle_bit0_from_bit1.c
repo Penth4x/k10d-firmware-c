@@ -11,15 +11,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_bit0_from_bit1(void)
 
 {
-  if ((((DAT_0003c07e & 3) >> 1 ^ 0xffffffff) & 1) == 0) {
-    DAT_0003c804 = DAT_0003c804 & 0xfe;
+  if ((((IO8(0x3c07e) & 3) >> 1 ^ 0xffffffff) & 1) == 0) {
+    IO8(0x3c804) = IO8(0x3c804) & 0xfe;
   }
   else {
-    DAT_0003c804 = DAT_0003c804 | 1;
+    IO8(0x3c804) = IO8(0x3c804) | 1;
   }
   return;
 }

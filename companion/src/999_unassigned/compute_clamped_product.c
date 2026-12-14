@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint compute_clamped_product(uint param_1,int param_2)
 
@@ -19,8 +20,8 @@ uint compute_clamped_product(uint param_1,int param_2)
   uint uVar1;
   
   uVar1 = 0;
-  if ((((0x1f < param_2) && (param_2 < 0x35)) && ((DAT_0003c580 & 0x10) == 0)) &&
-     ((((DAT_0003c127 & 8) != 0 && ((DAT_0003c126 & 8) == 0)) && (0x23f < param_1)))) {
+  if ((((0x1f < param_2) && (param_2 < 0x35)) && ((IO8(0x3c580) & 0x10) == 0)) &&
+     ((((IO8(0x3c127) & 8) != 0 && ((IO8(0x3c126) & 8) == 0)) && (0x23f < param_1)))) {
     uVar1 = (0x40 - param_2) * (param_1 - 0x1a0) >> 8;
   }
   return uVar1;

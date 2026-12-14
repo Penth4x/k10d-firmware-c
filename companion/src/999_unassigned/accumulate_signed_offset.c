@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,9 +21,9 @@ void accumulate_signed_offset(void)
 {
   ushort uVar1;
   
-  uVar1 = (ushort)DAT_0003cd42;
-  _DAT_0003cc2e = clamp_signed_value((int)_DAT_0003cc2e);
-  _DAT_0003cc2e = (uVar1 * 2 + -0x100) - _DAT_0003cc2e;
-  _DAT_0003cbf0 = _DAT_0003cbf0 + _DAT_0003cc2e;
+  uVar1 = (ushort)IO8(0x3cd42);
+  IO16(0x3cc2e) = clamp_signed_value((int)IO16(0x3cc2e));
+  IO16(0x3cc2e) = (uVar1 * 2 + -0x100) - IO16(0x3cc2e);
+  IO16(0x3cbf0) = IO16(0x3cbf0) + IO16(0x3cc2e);
   return;
 }

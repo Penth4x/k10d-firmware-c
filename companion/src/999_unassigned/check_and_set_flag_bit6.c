@@ -13,19 +13,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t check_and_set_flag_bit6(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  DAT_0003ce08 = DAT_0003ce08 & 0xbf;
-  if (((((DAT_0003f283 & 0x40) != 0) && ((DAT_0003cf0f & 0xf) == (DAT_0003f285 & 0xf))) &&
-      ((DAT_0003ce06 & 2) != 0)) && (_DAT_0003ce0e <= _DAT_0003ce32)) {
-    DAT_0003ce08 = DAT_0003ce08 | 0x40;
+  IO8(0x3ce08) = IO8(0x3ce08) & 0xbf;
+  if (((((IO8(0x3f283) & 0x40) != 0) && ((IO8(0x3cf0f) & 0xf) == (IO8(0x3f285) & 0xf))) &&
+      ((IO8(0x3ce06) & 2) != 0)) && (IO16(0x3ce0e) <= IO16(0x3ce32))) {
+    IO8(0x3ce08) = IO8(0x3ce08) | 0x40;
     uVar1 = 9;
   }
   return uVar1;

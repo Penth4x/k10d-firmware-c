@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -30,6 +31,6 @@ void clamp_and_store_short_value(void)
   if (iVar1 < 10) {
     iVar1 = 10;
   }
-  _DAT_0003c808 = (short)iVar1;
+  IO16(0x3c808) = (short)iVar1;
   return;
 }

@@ -15,23 +15,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_mode_change_event(uint32_t param_1,uint32_t param_2)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if ((DAT_0003c3ba == '\x02') || ((DAT_0003c4df & 8) != 0)) {
+  if ((IO8(0x3c3ba) == '\x02') || ((IO8(0x3c4df) & 8) != 0)) {
     uVar1 = FUN_000c66b0(param_1);
-    DAT_0003c565 = (uint8_t)uVar1;
-    DAT_0003c564 = (uint8_t)param_1;
+    IO8(0x3c565) = (undefined1)uVar1;
+    IO8(0x3c564) = (undefined1)param_1;
     update_byte_from_two_callees();
     check_counter_delta_and_set_flag(1);
   }
-  else if (DAT_0003c3ba == '\x01') {
+  else if (IO8(0x3c3ba) == '\x01') {
     uVar1 = call_callee_with_fixed_args(param_2);
-    DAT_0003c564 = (uint8_t)uVar1;
-    DAT_0003c565 = (uint8_t)param_2;
+    IO8(0x3c564) = (undefined1)uVar1;
+    IO8(0x3c565) = (undefined1)param_2;
     update_state_pointer();
     check_counter_delta_and_set_flag(2);
   }

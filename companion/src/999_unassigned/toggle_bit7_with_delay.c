@@ -11,18 +11,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void toggle_bit7_with_delay(void)
 
 {
-  if (_DAT_0003c1e8 == 0) {
-    bRam00000000 = bRam00000000 | 0x80;
+  byte bVar1;
+  
+  if (IO16(0x3c1e8) == 0) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 0x80;
   }
   busy_wait_on_mode_flag(500);
-  if (_DAT_0003c1e8 == 0) {
-    bRam00000000 = bRam00000000 & 0x7f;
+  if (IO16(0x3c1e8) == 0) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0x7f;
   }
   busy_wait_on_mode_flag(500);
   return;

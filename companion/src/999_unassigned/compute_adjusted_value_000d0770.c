@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,8 +24,8 @@ uint compute_adjusted_value_000d0770(uint param_1)
   int iVar1;
   uint uVar2;
   
-  uVar2 = (uint)_DAT_0003f250 + (DAT_0003cfc7 & 0x7f);
-  if ((DAT_0003f255 != 0) && ((DAT_0003cf0e & 0x10) == 0)) {
+  uVar2 = (uint)IO16(0x3f250) + (IO8(0x3cfc7) & 0x7f);
+  if ((IO8(0x3f255) != 0) && ((IO8(0x3cf0e) & 0x10) == 0)) {
     iVar1 = 4;
     if (param_1 < 0x10) {
       param_1 = 0;
@@ -32,9 +33,9 @@ uint compute_adjusted_value_000d0770(uint param_1)
     for (; 0x1f < param_1; param_1 = param_1 >> 1) {
       iVar1 = iVar1 + -1;
     }
-    uVar2 = uVar2 + ((int)(((iVar1 * 8 - (param_1 >> 1 & 7)) + (uint)DAT_0003f254) *
-                          (uint)DAT_0003f255) >> 3);
-    if ((uVar2 != _DAT_0003c010) && (param_1 != 0)) {
+    uVar2 = uVar2 + ((int)(((iVar1 * 8 - (param_1 >> 1 & 7)) + (uint)IO8(0x3f254)) *
+                          (uint)IO8(0x3f255)) >> 3);
+    if ((uVar2 != IO16(0x3c010)) && (param_1 != 0)) {
       write_byte_to_ram_and_call_two_routines(0xe,uVar2 & 0xffff);
     }
   }

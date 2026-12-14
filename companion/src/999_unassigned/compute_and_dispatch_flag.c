@@ -14,35 +14,39 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t compute_and_dispatch_flag(void)
 
 {
-  uint uVar1;
-  int iVar2;
-  uint32_t uVar3;
+  byte bVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 uVar4;
   
-  uVar1 = check_and_update_flag_bits();
-  if (((DAT_0003c330 & 1) == 0) && ((DAT_0003c330 & 4) == 0)) {
-    if (DAT_0003c3c2 == '\0') {
-      uVar1 = uVar1 & ((_DAT_00000001 & 0xf) >> 3 | (uint)(DAT_0003c3b3 != '\0'));
+  uVar2 = check_and_update_flag_bits();
+  if (((IO8(0x3c330) & 1) == 0) && ((IO8(0x3c330) & 4) == 0)) {
+    if (IO8(0x3c3c2) == '\0') {
+      bVar1 = IO8(0x1);
+      uVar2 = uVar2 & ((bVar1 & 0xf) >> 3 | (uint)(IO8(0x3c3b3) != '\0'));
     }
     else {
-      uVar1 = (_DAT_00000001 & 0xf) >> 3 | (uint)(DAT_0003c3b3 != '\0');
+      bVar1 = IO8(0x1);
+      uVar2 = (bVar1 & 0xf) >> 3 | (uint)(IO8(0x3c3b3) != '\0');
     }
   }
-  if (((DAT_0003f283 & 8) != 0) && ((DAT_0003c12d & 8) != 0)) {
-    uVar1 = 0;
+  if (((IO8(0x3f283) & 8) != 0) && ((IO8(0x3c12d) & 8) != 0)) {
+    uVar2 = 0;
   }
-  uVar3 = 0;
-  if (uVar1 != 0) {
-    iVar2 = check_two_flag_bits_000ce7a6();
-    if (iVar2 == 0) {
-      DAT_0003ce06 = DAT_0003ce06 | 0x80;
+  uVar4 = 0;
+  if (uVar2 != 0) {
+    iVar3 = check_two_flag_bits_000ce7a6();
+    if (iVar3 == 0) {
+      IO8(0x3ce06) = IO8(0x3ce06) | 0x80;
     }
-    uVar3 = update_status_flags_000ce11e(uVar1);
+    uVar4 = update_status_flags_000ce11e(uVar2);
   }
-  return uVar3;
+  return uVar4;
 }

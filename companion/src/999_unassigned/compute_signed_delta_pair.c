@@ -14,25 +14,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_signed_delta_pair(void)
 
 {
   FUN_000ed26e();
-  if ((DAT_0003c066 & 1) == 0) {
-    DAT_0003c244 = DAT_0003c02d;
-    DAT_0003c248 = '\0';
-    if (DAT_0003c02d <= DAT_0003c240) {
-      DAT_0003c248 = DAT_0003c240 - DAT_0003c02d;
+  if ((IO8(0x3c066) & 1) == 0) {
+    IO8(0x3c244) = IO8(0x3c02d);
+    IO8(0x3c248) = '\0';
+    if (IO8(0x3c02d) <= IO8(0x3c240)) {
+      IO8(0x3c248) = IO8(0x3c240) - IO8(0x3c02d);
     }
   }
   else {
-    DAT_0003c246 = DAT_0003c02d;
-    if (DAT_0003c242 < DAT_0003c02d) {
-      DAT_0003c24a = '\0';
+    IO8(0x3c246) = IO8(0x3c02d);
+    if (IO8(0x3c242) < IO8(0x3c02d)) {
+      IO8(0x3c24a) = '\0';
     }
     else {
-      DAT_0003c24a = DAT_0003c242 - DAT_0003c02d;
+      IO8(0x3c24a) = IO8(0x3c242) - IO8(0x3c02d);
     }
   }
   return;

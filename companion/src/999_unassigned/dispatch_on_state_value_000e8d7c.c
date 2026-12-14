@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,13 +21,13 @@ void dispatch_on_state_value_000e8d7c(void)
 
 {
   poll_status_bit_sequence();
-  if (_DAT_0003c21e < 4) {
+  if (IO16(0x3c21e) < 4) {
     dispatch_on_state_index_000e8db2();
   }
-  if ((3 < _DAT_0003c21e) && (_DAT_0003c21e < 8)) {
+  if ((3 < IO16(0x3c21e)) && (IO16(0x3c21e) < 8)) {
     dispatch_state_machine_000e8df4();
   }
-  if (_DAT_0003c21e == 0xc) {
+  if (IO16(0x3c21e) == 0xc) {
     FUN_000ed71e();
   }
   return;

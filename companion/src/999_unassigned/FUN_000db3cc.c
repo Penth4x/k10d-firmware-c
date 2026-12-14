@@ -4,15 +4,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000db3cc(void)
 
 {
   int iVar1;
   
-  if ((DAT_0003c198 & 4) == 0) {
-    if ((((DAT_0003c198 & 8) == 0) && ((DAT_0003c214 & 1) == 0)) &&
-       (((DAT_0003ce62 & 2) == 0 || ((DAT_0003f50c & 0x80) != 0)))) {
+  if ((IO8(0x3c198) & 4) == 0) {
+    if ((((IO8(0x3c198) & 8) == 0) && ((IO8(0x3c214) & 1) == 0)) &&
+       (((IO8(0x3ce62) & 2) == 0 || ((IO8(0x3f50c) & 0x80) != 0)))) {
       call_subroutine_with_arg_9();
       iVar1 = update_state_flags_and_dispatch();
       if (iVar1 == 1) {
@@ -22,9 +23,9 @@ void FUN_000db3cc(void)
     }
     FUN_000ce05a();
     dispatch_state_transition_000db42a();
-    if (((DAT_0003c198 & 8) == 0) || ((DAT_0003c198 & 4) != 0)) {
+    if (((IO8(0x3c198) & 8) == 0) || ((IO8(0x3c198) & 4) != 0)) {
       set_flag_bit3_clear_counter();
-      DAT_0003ce62 = DAT_0003ce62 & 0xfb;
+      IO8(0x3ce62) = IO8(0x3ce62) & 0xfb;
     }
     else {
       FUN_000db604();

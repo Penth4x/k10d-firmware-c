@@ -12,16 +12,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void copy_three_words_if_flag_clear(void)
 
 {
-  if ((DAT_0003f55e & 0x10) == 0) {
-    _DAT_0003f558 = _DAT_0003c814;
-    _DAT_0003f55a = _DAT_0003c816;
-    _DAT_0003f55c = _DAT_0003c818;
+  if ((IO8(0x3f55e) & 0x10) == 0) {
+    IO16(0x3f558) = IO16(0x3c814);
+    IO16(0x3f55a) = IO16(0x3c816);
+    IO16(0x3f55c) = IO16(0x3c818);
   }
   return;
 }

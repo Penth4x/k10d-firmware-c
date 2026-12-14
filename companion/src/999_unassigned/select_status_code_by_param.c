@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t select_status_code_by_param(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   if ((param_1 == 0) || (param_1 == 4)) {
-    DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
-    if (DAT_0003c3ac == '\0') {
+    IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+    if (IO8(0x3c3ac) == '\0') {
       uVar1 = 0x1c;
     }
     else {
@@ -28,21 +29,21 @@ uint32_t select_status_code_by_param(int param_1)
     }
   }
   else if (param_1 == 1) {
-    uVar1 = clamp_value_and_set_flag(DAT_0003c480);
+    uVar1 = clamp_value_and_set_flag(IO8(0x3c480));
     uVar1 = clamp_value_with_flags(uVar1);
   }
-  else if (DAT_0003c3ac == '\0') {
+  else if (IO8(0x3c3ac) == '\0') {
     uVar1 = 0x1b;
-    if ((param_1 == 2) && ((DAT_0003c028 & 2) == 0)) {
+    if ((param_1 == 2) && ((IO8(0x3c028) & 2) == 0)) {
       uVar1 = 0x1c;
-      DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
+      IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
     }
   }
   else {
     uVar1 = 0x28;
-    if ((param_1 == 2) && ((DAT_0003c028 & 2) == 0)) {
+    if ((param_1 == 2) && ((IO8(0x3c028) & 2) == 0)) {
       uVar1 = 0x29;
-      DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
+      IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
     }
   }
   return uVar1;

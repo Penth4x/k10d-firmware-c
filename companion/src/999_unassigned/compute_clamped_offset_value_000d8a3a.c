@@ -14,16 +14,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_clamped_offset_value_000d8a3a(short param_1)
 
 {
   byte bVar1;
-  uint8_t uVar2;
+  undefined1 uVar2;
   short sVar5;
   short sVar6;
   int iVar3;
-  uint32_t uVar4;
+  undefined4 uVar4;
   short sVar7;
   ushort uVar8;
   short sVar9;
@@ -32,55 +33,55 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   ushort uStack_1e;
   
   sVar5 = compute_timing_parameters((int)param_1);
-  cVar11 = DAT_0003c6ea;
-  bVar1 = DAT_0003c6e6;
+  cVar11 = IO8(0x3c6ea);
+  bVar1 = IO8(0x3c6e6);
   if (param_1 == 2) {
-    cVar11 = DAT_0003c6eb;
-    bVar1 = DAT_0003c6e7;
+    cVar11 = IO8(0x3c6eb);
+    bVar1 = IO8(0x3c6e7);
   }
   uStack_1e = (ushort)bVar1;
   iVar10 = (int)cVar11;
-  if (DAT_0003c564 < 0x81) {
+  if (IO8(0x3c564) < 0x81) {
     uVar8 = 0x7c;
   }
   else {
-    uVar8 = (ushort)DAT_0003c564;
+    uVar8 = (ushort)IO8(0x3c564);
   }
   compute_offset_from_state_flags((int)param_1);
-  if (((DAT_0003c127 & 4) == 0) || ((DAT_0003c129 & 1) == 0)) {
-    sVar9 = (uVar8 + DAT_0003c565) - (ushort)DAT_0003c6f2;
+  if (((IO8(0x3c127) & 4) == 0) || ((IO8(0x3c129) & 1) == 0)) {
+    sVar9 = (uVar8 + IO8(0x3c565)) - (ushort)IO8(0x3c6f2);
   }
   else {
-    sVar9 = (uVar8 + (DAT_0003c576 - 0x4e)) - (ushort)DAT_0003c6f2;
+    sVar9 = (uVar8 + (IO8(0x3c576) - 0x4e)) - (ushort)IO8(0x3c6f2);
   }
-  if (DAT_0003c493 == '\x15') {
+  if (IO8(0x3c493) == '\x15') {
     sVar7 = 0xac;
-    sVar6 = clamp_value_to_range_000d9ac0(DAT_0003f32a & 0x7f,0,0x10);
-    if ((DAT_0003f32a & 0x80) != 0) {
+    sVar6 = clamp_value_to_range_000d9ac0(IO8(0x3f32a) & 0x7f,0,0x10);
+    if ((IO8(0x3f32a) & 0x80) != 0) {
       sVar6 = -sVar6;
     }
     sVar6 = sVar9 + 6 + sVar6;
   }
   else {
     sVar7 = 0xa4;
-    sVar6 = clamp_value_to_range_000d9ac0(DAT_0003f32b & 0x7f,0,0x10);
-    if ((DAT_0003f32b & 0x80) != 0) {
+    sVar6 = clamp_value_to_range_000d9ac0(IO8(0x3f32b) & 0x7f,0,0x10);
+    if ((IO8(0x3f32b) & 0x80) != 0) {
       sVar6 = -sVar6;
     }
     sVar6 = sVar9 + 2 + sVar6;
   }
-  sVar9 = clamp_value_to_range_000d9ac0((int)(short)(0x10 - (ushort)DAT_0003c6f5),0,0x20);
-  iVar3 = clamp_value_to_range_000d9ac0((int)(short)((0x30 - ((((ushort)DAT_0003c564 + (ushort)DAT_0003c565) -
-                                             (ushort)DAT_0003c568) - (ushort)DAT_0003c6f5)) - sVar9)
+  sVar9 = clamp_value_to_range_000d9ac0((int)(short)(0x10 - (ushort)IO8(0x3c6f5)),0,0x20);
+  iVar3 = clamp_value_to_range_000d9ac0((int)(short)((0x30 - ((((ushort)IO8(0x3c564) + (ushort)IO8(0x3c565)) -
+                                             (ushort)IO8(0x3c568)) - (ushort)IO8(0x3c6f5))) - sVar9)
                        ,0x10,0x30);
   uVar4 = compute_signed_half_sum(8,iVar3);
   if (0 < iVar10) {
     uVar4 = compute_signed_half_sum(0x10,iVar10 * (short)uVar4);
     iVar10 = (int)(short)uVar4;
   }
-  iVar3 = (int)(short)((((ushort)DAT_0003c564 + (ushort)DAT_0003c565) - (ushort)DAT_0003c568) -
-                      (ushort)DAT_0003c6f5);
-  if (DAT_0003c6f5 < 0x79) {
+  iVar3 = (int)(short)((((ushort)IO8(0x3c564) + (ushort)IO8(0x3c565)) - (ushort)IO8(0x3c568)) -
+                      (ushort)IO8(0x3c6f5));
+  if (IO8(0x3c6f5) < 0x79) {
     uVar4 = compute_signed_half_sum(4,iVar3);
     sVar9 = (short)uVar4;
   }
@@ -90,7 +91,7 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   }
   sVar9 = clamp_value_to_range_000d9ac0((int)sVar9,0xfffffffc,0);
   if (sVar5 == 0x10) {
-    if ((DAT_0003c589 & 0x80) == 0) {
+    if ((IO8(0x3c589) & 0x80) == 0) {
       sVar7 = sVar7 + -0x20;
     }
     else {
@@ -102,9 +103,9 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
     sVar7 = clamp_value_to_range_000d9ac0(iVar10,0xfffffff2,0xc);
     sVar7 = sVar7 + uStack_1e;
   }
-  uVar4 = abs_value_via_helper(-(((uint)DAT_0003c6fc -
-                         ((((uint)DAT_0003c6f8 + (uint)DAT_0003c6f9) - (uint)DAT_0003c6fa) -
-                         (uint)DAT_0003c6fb)) + 8));
+  uVar4 = abs_value_via_helper(-(((uint)IO8(0x3c6fc) -
+                         ((((uint)IO8(0x3c6f8) + (uint)IO8(0x3c6f9)) - (uint)IO8(0x3c6fa)) -
+                         (uint)IO8(0x3c6fb))) + 8));
   uVar4 = float32_subtract(uVar4,0x3f000000);
   iVar10 = count_leading_zeros(uVar4);
   if (iVar10 < -6) {
@@ -122,9 +123,9 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   }
   uVar2 = (signed char)iVar10;
   if (param_1 == 2) {
-    uVar2 = DAT_0003c6ec;
-    DAT_0003c6ed = (signed char)iVar10;
+    uVar2 = IO8(0x3c6ec);
+    IO8(0x3c6ed) = (signed char)iVar10;
   }
-  DAT_0003c6ec = uVar2;
+  IO8(0x3c6ec) = uVar2;
   return iVar10;
 }

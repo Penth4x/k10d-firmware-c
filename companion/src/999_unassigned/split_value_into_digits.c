@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void split_value_into_digits(int param_1,uint32_t *param_2,int param_3)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   if (param_1 == 0xffff) {
     *param_2 = 10;
@@ -46,7 +47,7 @@ void split_value_into_digits(int param_1,uint32_t *param_2,int param_3)
     if ((param_1 < 100) && (param_2[1] == 0)) {
       param_2[1] = 10;
     }
-    if (((DAT_0003c028 & 2) == 0) && (param_3 == 1)) {
+    if (((IO8(0x3c028) & 2) == 0) && (param_3 == 1)) {
       *param_2 = 10;
       param_2[1] = 10;
       param_2[2] = 10;

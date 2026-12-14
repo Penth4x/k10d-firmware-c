@@ -10,15 +10,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_if_state_in_set(void)
 
 {
-  if ((((DAT_0003c492 == '\x0e') || (DAT_0003c492 == '\x14')) || (DAT_0003c492 == '\a')) ||
-     (DAT_0003c492 == '\x13')) {
-    DAT_0003c493 = 0xff;
-    DAT_0003c4de = DAT_0003c4de & 0xef;
-    DAT_0003c588 = DAT_0003c588 & 0xdf;
+  if ((((IO8(0x3c492) == '\x0e') || (IO8(0x3c492) == '\x14')) || (IO8(0x3c492) == '\a')) ||
+     (IO8(0x3c492) == '\x13')) {
+    IO8(0x3c493) = 0xff;
+    IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
+    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
   return;
 }

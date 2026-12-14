@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,19 +23,19 @@ uint compute_flag_based_value(void)
   int iVar2;
   
   uVar1 = (uint)DAT_000f9deb;
-  if ((DAT_0003c126 & 0x10) == 0) {
-    if ((DAT_0003c127 & 8) != 0) {
+  if ((IO8(0x3c126) & 0x10) == 0) {
+    if ((IO8(0x3c127) & 8) != 0) {
       iVar2 = 0;
-      for (uVar1 = (uint)(DAT_0003c108 >> 2) * 5; 0xf < uVar1; uVar1 = uVar1 >> 1) {
+      for (uVar1 = (uint)(IO8(0x3c108) >> 2) * 5; 0xf < uVar1; uVar1 = uVar1 >> 1) {
         iVar2 = iVar2 + 1;
       }
-      uVar1 = (iVar2 << 3 | uVar1 & 7) + (DAT_0003c108 & 3) * 0x10 + 1;
+      uVar1 = (iVar2 << 3 | uVar1 & 7) + (IO8(0x3c108) & 3) * 0x10 + 1;
     }
   }
   else {
     compute_signed_fixed_point_value();
     uVar1 = compute_bit_index_and_offset(__frv_reg_unset(4));
   }
-  _DAT_0003c596 = (short)uVar1;
+  IO16(0x3c596) = (short)uVar1;
   return uVar1;
 }

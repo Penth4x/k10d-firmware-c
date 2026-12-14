@@ -12,13 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_ram0_bit1_with_calls(void)
 
 {
-  bRam00000000 = bRam00000000 & 0xfd;
+  byte bVar1;
+  
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xfd;
   busy_wait_on_mode_flag(0x13);
-  bRam00000000 = bRam00000000 | 2;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 2;
   busy_wait_on_mode_flag(0x1a);
   return;
 }

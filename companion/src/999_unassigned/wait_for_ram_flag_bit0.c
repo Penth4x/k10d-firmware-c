@@ -12,13 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_for_ram_flag_bit0(void)
 
 {
+  byte bVar1;
+  
   clear_interrupt_flags_and_update_counters();
-  do {
-  } while ((bRam00000000 & 1) == 0);
+  bVar1 = IO8(0x0);
+  while ((bVar1 & 1) == 0) {
+    bVar1 = IO8(0x0);
+  }
   clear_bit_and_set_flags();
   return;
 }

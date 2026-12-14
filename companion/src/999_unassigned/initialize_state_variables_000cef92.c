@@ -19,15 +19,15 @@ void initialize_state_variables_000cef92(void)
 
 {
   FUN_000d0720();
-  dispatch_param_to_callees(_DAT_0003f250);
-  _DAT_0003cf00 = 0;
+  dispatch_param_to_callees(IO16(0x3f250));
+  IO32(0x3cf00) = 0;
   FUN_000d084e();
-  DAT_0003ce06 = DAT_0003ce06 | 1;
+  IO8(0x3ce06) = IO8(0x3ce06) | 1;
   IO16(0x48) = 0xffff;
   IO16(0x4e) = 0x813;
-  _DAT_0003ce34 = _DAT_0003ce18;
-  _DAT_0003ce1c = IO16(0x5a);
+  IO16(0x3ce34) = IO16(0x3ce18);
+  IO16(0x3ce1c) = IO16(0x5a);
   clear_flag_if_bit6_set();
-  _DAT_0003cd60 = _DAT_0003c134;
+  IO16(0x3cd60) = IO16(0x3c134);
   return;
 }

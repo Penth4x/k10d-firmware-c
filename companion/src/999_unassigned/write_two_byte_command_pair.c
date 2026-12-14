@@ -12,19 +12,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t write_two_byte_command_pair(uint param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   if ((int)param_1 < 4) {
-    DAT_00000079 = 0;
-    DAT_00000078 = (byte)((param_1 & 3) << 4) | 2;
+    IO8(0x79) = 0;
+    IO8(0x78) = (byte)((param_1 & 3) << 4) | 2;
   }
   else {
-    DAT_00000085 = 0;
-    DAT_00000084 = (byte)((param_1 - 4 & 3) << 4) | 2;
+    IO8(0x85) = 0;
+    IO8(0x84) = (byte)((param_1 - 4 & 3) << 4) | 2;
   }
   uVar1 = read_byte_from_fifo(__frv_reg_unset(4), __frv_reg_unset(5));
   return uVar1;

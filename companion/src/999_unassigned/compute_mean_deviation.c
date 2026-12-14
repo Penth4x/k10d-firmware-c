@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint compute_mean_deviation(ushort *param_1)
 
@@ -19,7 +20,7 @@ uint compute_mean_deviation(ushort *param_1)
   uint uVar2;
   uint uVar3;
   
-  uVar3 = (uint)DAT_0003cd4d;
+  uVar3 = (uint)IO8(0x3cd4d);
   uVar2 = 0;
   do {
     iVar1 = (uint)param_1[4] - ((uint)*param_1 + (uint)param_1[8]) / 2;

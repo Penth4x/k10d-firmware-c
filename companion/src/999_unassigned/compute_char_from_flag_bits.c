@@ -13,26 +13,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_char_from_flag_bits(void)
 
 {
-  DAT_0003c575 = (signed char)((DAT_0003c109 & 0xf0) >> 2) + 'D';
-  if ((DAT_0003c118 & 0x20) == 0x20) {
-    if ((DAT_0003c118 & 0x10) == 0x10) {
-      DAT_0003c575 = DAT_0003c575 - (signed char)((DAT_0003c11e & 0x30) >> 4);
+  IO8(0x3c575) = (signed char)((IO8(0x3c109) & 0xf0) >> 2) + 'D';
+  if ((IO8(0x3c118) & 0x20) == 0x20) {
+    if ((IO8(0x3c118) & 0x10) == 0x10) {
+      IO8(0x3c575) = IO8(0x3c575) - (signed char)((IO8(0x3c11e) & 0x30) >> 4);
     }
     else {
-      DAT_0003c575 = (signed char)((DAT_0003c11e & 0x30) >> 4) + DAT_0003c575;
+      IO8(0x3c575) = (signed char)((IO8(0x3c11e) & 0x30) >> 4) + IO8(0x3c575);
     }
   }
-  else if ((DAT_0003c582 & 1) == 0) {
-    if ((DAT_0003c582 & 2) != 0) {
-      DAT_0003c575 = 'R';
+  else if ((IO8(0x3c582) & 1) == 0) {
+    if ((IO8(0x3c582) & 2) != 0) {
+      IO8(0x3c575) = 'R';
     }
   }
   else {
-    DAT_0003c575 = 'S';
+    IO8(0x3c575) = 'S';
   }
   return;
 }

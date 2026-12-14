@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,30 +24,30 @@ void compute_clamped_offset_and_update_registers(void)
   uint uVar1;
   signed char cVar2;
   
-  if ((((DAT_0003c410 & 0x40) != 0) && ((DAT_0003c4de & 2) == 0)) && (DAT_0003c440 != '\x06')) {
-    uVar1 = 0x8a - ((int)(uint)_DAT_0003c5a0 >> 2);
-    if ((int)uVar1 < (int)(uint)DAT_0003c3ad) {
-      uVar1 = (uint)DAT_0003c3ad;
+  if ((((IO8(0x3c410) & 0x40) != 0) && ((IO8(0x3c4de) & 2) == 0)) && (IO8(0x3c440) != '\x06')) {
+    uVar1 = 0x8a - ((int)(uint)IO16(0x3c5a0) >> 2);
+    if ((int)uVar1 < (int)(uint)IO8(0x3c3ad)) {
+      uVar1 = (uint)IO8(0x3c3ad);
     }
-    if ((int)(uint)DAT_0003c3ae < (int)uVar1) {
-      uVar1 = (uint)DAT_0003c3ae;
+    if ((int)(uint)IO8(0x3c3ae) < (int)uVar1) {
+      uVar1 = (uint)IO8(0x3c3ae);
     }
     cVar2 = (signed char)uVar1;
-    DAT_0003c566 = cVar2;
+    IO8(0x3c566) = cVar2;
     clear_flag_and_conditional_call();
-    if ((DAT_0003c4de & 0x40) == 0) {
-      DAT_0003c568 = DAT_0003c48a + cVar2 + DAT_0003c569;
-      DAT_0003c56a = (DAT_0003c48a + cVar2 + DAT_0003c569) - DAT_0003c48d;
-      DAT_0003c56b = (DAT_0003c48a + cVar2 + DAT_0003c569) - DAT_0003c48d;
-      if ((DAT_0003c589 & 1) != 0) {
-        DAT_0003c56a = DAT_0003c56a + DAT_0003c567;
+    if ((IO8(0x3c4de) & 0x40) == 0) {
+      IO8(0x3c568) = IO8(0x3c48a) + cVar2 + IO8(0x3c569);
+      IO8(0x3c56a) = (IO8(0x3c48a) + cVar2 + IO8(0x3c569)) - IO8(0x3c48d);
+      IO8(0x3c56b) = (IO8(0x3c48a) + cVar2 + IO8(0x3c569)) - IO8(0x3c48d);
+      if ((IO8(0x3c589) & 1) != 0) {
+        IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
       }
     }
     else {
       cVar2 = cVar2 + '@';
-      DAT_0003c568 = DAT_0003c569 + cVar2;
-      DAT_0003c56a = DAT_0003c569 + cVar2;
-      DAT_0003c56b = cVar2 + DAT_0003c569;
+      IO8(0x3c568) = IO8(0x3c569) + cVar2;
+      IO8(0x3c56a) = IO8(0x3c569) + cVar2;
+      IO8(0x3c56b) = cVar2 + IO8(0x3c569);
     }
     FUN_000c145c();
     dispatch_on_state_value_000c3740();

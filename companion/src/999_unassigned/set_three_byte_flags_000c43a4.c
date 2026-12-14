@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_three_byte_flags_000c43a4(void)
 
 {
-  DAT_0003c493 = 0xff;
-  DAT_0003c492 = 0xd;
-  DAT_0003c4de = DAT_0003c4de & 0xef | 8;
+  IO8(0x3c493) = 0xff;
+  IO8(0x3c492) = 0xd;
+  IO8(0x3c4de) = IO8(0x3c4de) & 0xef | 8;
   return;
 }

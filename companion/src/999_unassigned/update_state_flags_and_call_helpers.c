@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,42 +24,42 @@ void update_state_flags_and_call_helpers(void)
   byte bVar1;
   byte bVar2;
   
-  bVar1 = DAT_0003f258 & 3;
-  bVar2 = DAT_0003f258 & 3;
-  DAT_0003cb9b = DAT_0003cb9b & 0x7f;
-  DAT_0003cd2c = DAT_0003cd2c & 0xf8;
-  if (((((DAT_0003f25a & 8) != 0) && ((DAT_0003cbd3 & 0xf) != 0)) &&
-      (((DAT_0003ce06 & 8) == 0 || ((DAT_0003ce06 & 4) == 0)))) || ((DAT_0003f25a & 0x10) != 0)) {
-    reverse_ushort_array_in_place(1,_DAT_0003cc88,0x6f8);
-    reverse_ushort_array_in_place(1,_DAT_0003cc8c,0x6f8);
-    DAT_0003cd2c = DAT_0003cd2c | 3;
+  bVar1 = IO8(0x3f258) & 3;
+  bVar2 = IO8(0x3f258) & 3;
+  IO8(0x3cb9b) = IO8(0x3cb9b) & 0x7f;
+  IO8(0x3cd2c) = IO8(0x3cd2c) & 0xf8;
+  if (((((IO8(0x3f25a) & 8) != 0) && ((IO8(0x3cbd3) & 0xf) != 0)) &&
+      (((IO8(0x3ce06) & 8) == 0 || ((IO8(0x3ce06) & 4) == 0)))) || ((IO8(0x3f25a) & 0x10) != 0)) {
+    reverse_ushort_array_in_place(1,IO32(0x3cc88),0x6f8);
+    reverse_ushort_array_in_place(1,IO32(0x3cc8c),0x6f8);
+    IO8(0x3cd2c) = IO8(0x3cd2c) | 3;
   }
   if (bVar1 != 0) {
-    DAT_0003cbb7 = DAT_0003cbb7 | 1;
-    if ((((2 < (DAT_0003cbd3 & 0xf)) && ((DAT_0003ce01 & 0x20) == 0)) &&
-        ((DAT_0003f25a & 0x40) != 0)) || ((DAT_0003f25a & 0x80) != 0)) {
-      shift_and_accumulate_short_array(1,(void *)_DAT_0003cc88);
-      shift_and_accumulate_short_array(1,(void *)_DAT_0003cc8c);
-      DAT_0003cd2c = DAT_0003cd2c | 5;
+    IO8(0x3cbb7) = IO8(0x3cbb7) | 1;
+    if ((((2 < (IO8(0x3cbd3) & 0xf)) && ((IO8(0x3ce01) & 0x20) == 0)) &&
+        ((IO8(0x3f25a) & 0x40) != 0)) || ((IO8(0x3f25a) & 0x80) != 0)) {
+      shift_and_accumulate_short_array((int)(1),(ushort *)(IO32(0x3cc88)));
+      shift_and_accumulate_short_array((int)(1),(ushort *)(IO32(0x3cc8c)));
+      IO8(0x3cd2c) = IO8(0x3cd2c) | 5;
     }
-    shift_and_average_ushort_array(1,(void *)_DAT_0003cc88);
-    shift_and_average_ushort_array(1,(void *)_DAT_0003cc8c);
-    DAT_0003cd2c = DAT_0003cd2c | 5;
+    shift_and_average_ushort_array((int)(1),(ushort *)(IO32(0x3cc88)));
+    shift_and_average_ushort_array((int)(1),(ushort *)(IO32(0x3cc8c)));
+    IO8(0x3cd2c) = IO8(0x3cd2c) | 5;
   }
-  if (((DAT_0003ce01 & 0x20) == 0) && (1 < (DAT_0003cbd3 & 0xf))) {
+  if (((IO8(0x3ce01) & 0x20) == 0) && (1 < (IO8(0x3cbd3) & 0xf))) {
     if (1 < bVar2) {
-      DAT_0003cbb7 = DAT_0003cbb7 | 2;
-      shift_and_average_ushort_array(2,(void *)_DAT_0003cc88);
-      shift_and_average_ushort_array(2,(void *)_DAT_0003cc8c);
+      IO8(0x3cbb7) = IO8(0x3cbb7) | 2;
+      shift_and_average_ushort_array((int)(2),(ushort *)(IO32(0x3cc88)));
+      shift_and_average_ushort_array((int)(2),(ushort *)(IO32(0x3cc8c)));
     }
-    if ((((DAT_0003ce06 & 8) == 0) && (2 < (DAT_0003cbd3 & 0xf))) && (2 < bVar2)) {
-      DAT_0003cbb7 = DAT_0003cbb7 | 4;
-      shift_and_average_ushort_array(4,(void *)_DAT_0003cc88);
-      shift_and_average_ushort_array(4,(void *)_DAT_0003cc8c);
+    if ((((IO8(0x3ce06) & 8) == 0) && (2 < (IO8(0x3cbd3) & 0xf))) && (2 < bVar2)) {
+      IO8(0x3cbb7) = IO8(0x3cbb7) | 4;
+      shift_and_average_ushort_array((int)(4),(ushort *)(IO32(0x3cc88)));
+      shift_and_average_ushort_array((int)(4),(ushort *)(IO32(0x3cc8c)));
     }
   }
-  if ((DAT_0003cd2c & 1) == 0) {
-    copy_two_byte_words_from_offset(_DAT_0003cc88,_DAT_0003cc8c);
+  if ((IO8(0x3cd2c) & 1) == 0) {
+    copy_two_byte_words_from_offset(IO32(0x3cc88),IO32(0x3cc8c));
   }
   return;
 }

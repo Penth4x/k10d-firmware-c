@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void transform_four_byte_blocks(int param_1,int param_2)
 
@@ -22,9 +23,9 @@ void transform_four_byte_blocks(int param_1,int param_2)
   signed char cVar2;
   short sVar3;
   short sVar4;
-  uint8_t uVar5;
+  undefined1 uVar5;
   int iVar6;
-  uint32_t uStack_1c;
+  undefined4 uStack_1c;
   
   iVar6 = 0;
   uStack_1c = 4;
@@ -34,25 +35,25 @@ void transform_four_byte_blocks(int param_1,int param_2)
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);
-    *(uint8_t *)(iVar6 + param_2) = uVar5;
+    *(undefined1 *)(iVar6 + param_2) = uVar5;
     bVar1 = *(byte *)(param_1 + iVar6 + 1);
     cVar2 = *(signed char *)(iVar6 + 0x3c541);
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);
-    *(uint8_t *)(param_2 + iVar6 + 1) = uVar5;
+    *(undefined1 *)(param_2 + iVar6 + 1) = uVar5;
     bVar1 = *(byte *)(param_1 + iVar6 + 2);
     cVar2 = *(signed char *)(iVar6 + 0x3c542);
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);
-    *(uint8_t *)(param_2 + iVar6 + 2) = uVar5;
+    *(undefined1 *)(param_2 + iVar6 + 2) = uVar5;
     bVar1 = *(byte *)(param_1 + iVar6 + 3);
     cVar2 = *(signed char *)(iVar6 + 0x3c543);
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);
-    *(uint8_t *)(param_2 + iVar6 + 3) = uVar5;
+    *(undefined1 *)(param_2 + iVar6 + 3) = uVar5;
     iVar6 = iVar6 + 4;
     uStack_1c = uStack_1c + -1;
   } while (0 < uStack_1c);

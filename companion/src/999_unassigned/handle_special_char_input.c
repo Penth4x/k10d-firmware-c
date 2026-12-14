@@ -13,19 +13,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void handle_special_char_input(void)
 
 {
-  if (((DAT_0003c493 == '\b') || (DAT_0003c493 == '\n')) || (DAT_0003c493 == '\t')) {
-    if ((((DAT_0003c492 == '\v') || (DAT_0003c492 == '\r')) ||
-        ((DAT_0003c492 == '\x0f' || ((DAT_0003c492 == '\x16' || (DAT_0003c492 == '\f')))))) ||
-       (DAT_0003c492 == '\0')) {
-      DAT_0003c493 = -1;
-      DAT_0003c4de = DAT_0003c4de & 0xef;
+  if (((IO8(0x3c493) == '\b') || (IO8(0x3c493) == '\n')) || (IO8(0x3c493) == '\t')) {
+    if ((((IO8(0x3c492) == '\v') || (IO8(0x3c492) == '\r')) ||
+        ((IO8(0x3c492) == '\x0f' || ((IO8(0x3c492) == '\x16' || (IO8(0x3c492) == '\f')))))) ||
+       (IO8(0x3c492) == '\0')) {
+      IO8(0x3c493) = -1;
+      IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
     }
     dispatch_on_state_value_000c3740();
-    if (DAT_0003c440 == '\a') {
+    if (IO8(0x3c440) == '\a') {
       update_clamped_value_and_flags();
     }
     else {

@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void shift_two_globals_left_eight(void)
 
 {
-  _DAT_0003c828 = (int)_DAT_0003c814 << 8;
-  _DAT_0003c82c = (int)_DAT_0003c816 << 8;
+  IO32(0x3c828) = (int)IO16(0x3c814) << 8;
+  IO32(0x3c82c) = (int)IO16(0x3c816) << 8;
   return;
 }

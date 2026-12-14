@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t conditional_param_override(uint32_t param_1,uint32_t param_2)
 
 {
-  if (((DAT_0003c58a & 4) != 0) || ((DAT_0003c58a & 8) != 0)) {
+  if (((IO8(0x3c58a) & 4) != 0) || ((IO8(0x3c58a) & 8) != 0)) {
     param_2 = call_callee_with_fixed_args(param_1);
   }
   return param_2;

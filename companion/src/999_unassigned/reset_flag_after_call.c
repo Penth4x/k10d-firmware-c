@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void reset_flag_after_call(void)
 
 {
   clear_dat_0003c180_block();
-  DAT_0003c181 = 0;
+  IO8(0x3c181) = 0;
   return;
 }

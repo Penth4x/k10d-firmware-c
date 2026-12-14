@@ -4,12 +4,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e238a(void)
 
 {
   configure_timer_channels();
   check_key_enabled_and_dispatch(0xd2);
-  (*(code *)TBL_000fc580[DAT_0003c219 & 0xf])();
+  (*(code *)TBL_000fc580[IO8(0x3c219) & 0xf])();
   return;
 }

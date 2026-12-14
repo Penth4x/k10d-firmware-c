@@ -10,12 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_from_byte_state(uint16_t *param_1)
 
 {
   *param_1 = 0;
-  if ((DAT_0003c447 != '\x03') && (DAT_0003c447 == '\x02')) {
+  if ((IO8(0x3c447) != '\x03') && (IO8(0x3c447) == '\x02')) {
     *param_1 = 0x60;
   }
   return;

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,23 +25,22 @@ void dispatch_first_pending_callback(void)
   uint uVar2;
   uint uVar3;
   int iVar4;
-  uintptr_t sp;
-  uint32_t auStack_50 [17];
+  undefined4 auStack_50 [17];
   int iVar5;
   
   iVar5 = 0x40;
   do {
     iVar4 = iVar5 + -4;
     bVar1 = 3 < iVar5;
-    *(uint32_t *)((int)auStack_50 + iVar5) = *(uint32_t *)((int)TBL_000faebc + iVar5);
+    *(undefined4 *)((int)auStack_50 + iVar5) = *(undefined4 *)((int)TBL_000faebc + iVar5);
     iVar5 = iVar4;
   } while (bVar1 && iVar4 != 0);
-  if (((DAT_0003c022 & 1) != 0) && ((DAT_0003ce00 & 0xe0) == 0)) {
-    DAT_0003ce80 = DAT_0003ce80 | 1;
+  if (((IO8(0x3c022) & 1) != 0) && ((IO8(0x3ce00) & 0xe0) == 0)) {
+    IO8(0x3ce80) = IO8(0x3ce80) | 1;
   }
   uVar3 = 0xffffffff;
-  uVar2 = (uint)_DAT_0003c334;
-  if (_DAT_0003c334 != 0) {
+  uVar2 = (uint)IO16(0x3c334);
+  if (IO16(0x3c334) != 0) {
     do {
       uVar3 = uVar3 + 1;
       uVar2 = uVar2 >> 1;
@@ -49,6 +49,6 @@ void dispatch_first_pending_callback(void)
   if (uVar3 < 0x10) {
     (*(code *)auStack_50[uVar3 + 1])();
   }
-  DAT_0003ce80 = DAT_0003ce80 & 0xfe;
+  IO8(0x3ce80) = IO8(0x3ce80) & 0xfe;
   return;
 }

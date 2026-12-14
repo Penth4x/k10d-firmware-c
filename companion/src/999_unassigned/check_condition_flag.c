@@ -13,25 +13,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t check_condition_flag(void)
 
 {
-  uint32_t uVar1;
+  ushort uVar1;
+  undefined4 uVar2;
   
-  uVar1 = 0;
-  if ((((DAT_0003ce01 & 1) != 0) && ((DAT_0003ce01 & 0x10) == 0)) &&
-     (((DAT_0003ce05 & 1) == 0 || (_DAT_0003ce38 == 0)))) {
-    if ((DAT_0003c128 & 0x40) == 0) {
-      if ((uint)DAT_0003ce20 + (uint)_DAT_0003f47c <= _DAT_0000005a) {
-        uVar1 = 1;
+  uVar2 = 0;
+  if ((((IO8(0x3ce01) & 1) != 0) && ((IO8(0x3ce01) & 0x10) == 0)) &&
+     (((IO8(0x3ce05) & 1) == 0 || (IO16(0x3ce38) == 0)))) {
+    if ((IO8(0x3c128) & 0x40) == 0) {
+      uVar1 = IO16(0x5a);
+      if ((uint)IO8(0x3ce20) + (uint)IO16(0x3f47c) <= (uint)uVar1) {
+        uVar2 = 1;
       }
     }
     else {
-      uVar1 = FUN_000f6f74(0);
+      uVar2 = FUN_000f6f74(0);
     }
   }
-  return uVar1;
+  return uVar2;
 }

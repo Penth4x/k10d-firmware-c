@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,9 +22,9 @@ void copy_two_shorts_to_globals_000df27a(int param_1)
 {
   short *psVar1;
   
-  _DAT_0003c830 = (int)*(short *)(param_1 * 2 + 0x3d000) << 8;
+  IO32(0x3c830) = (int)*(short *)(param_1 * 2 + 0x3d000) << 8;
   psVar1 = (short *)(param_1 * 2 + 0x3d800);
-  _DAT_0003c834 = (int)*psVar1 << 8;
-  _DAT_0003c880 = (int)*psVar1 << 8;
+  IO32(0x3c834) = (int)*psVar1 << 8;
+  IO32(0x3c880) = (int)*psVar1 << 8;
   return;
 }

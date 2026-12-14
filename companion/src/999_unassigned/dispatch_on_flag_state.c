@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,7 +21,7 @@ void dispatch_on_flag_state(void)
 
 {
   poll_status_bit_sequence();
-  if (_DAT_0003c21e == 1) {
+  if (IO16(0x3c21e) == 1) {
     write_two_bit_field_to_dat_0003c008(2);
   }
   else {

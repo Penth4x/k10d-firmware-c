@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void call_e31d6_with_masked_dat(void)
 
 {
-  write_masked_field_and_call_two_routines(0xb,DAT_0003c00c & 0xfc | 3);
+  write_masked_field_and_call_two_routines(0xb,IO8(0x3c00c) & 0xfc | 3);
   return;
 }

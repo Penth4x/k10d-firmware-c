@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000f66a6(void)
 
@@ -12,8 +13,8 @@ void FUN_000f66a6(void)
   int iVar2;
   byte bVar3;
   
-  bVar3 = DAT_0003c4a5;
-  if (99 < DAT_0003c4a5) {
+  bVar3 = IO8(0x3c4a5);
+  if (99 < IO8(0x3c4a5)) {
     bVar3 = 99;
   }
   iVar1 = divide_two_integers(bVar3,10);

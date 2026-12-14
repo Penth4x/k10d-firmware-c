@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void conditional_copy_and_send_byte(void)
 
 {
-  if (((DAT_0003c128 & 0x40) != 0) && (DAT_0003cd5f != -1)) {
-    DAT_0003c13c = DAT_0003cd5f;
+  if (((IO8(0x3c128) & 0x40) != 0) && (IO8(0x3cd5f) != 0xff)) {
+    IO8(0x3c13c) = IO8(0x3cd5f);
     send_two_byte_command_with_payload(0x89,0x10,(void *)&DAT_0003c13c,1);
   }
   return;

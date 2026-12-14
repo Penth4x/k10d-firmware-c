@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -31,25 +32,25 @@ void accumulate_pairwise_differences(int param_1)
   
   uVar3 = 0;
   uVar2 = 0;
-  if ((DAT_0003cbd4 & 2) == 0) {
+  if ((IO8(0x3cbd4) & 2) == 0) {
     if (param_1 < 0) {
       iVar6 = 0;
-      iVar4 = (DAT_0003cd47 - 1) + param_1;
+      iVar4 = (IO8(0x3cd47) - 1) + param_1;
     }
     else {
-      iVar4 = DAT_0003cd47 - 1;
+      iVar4 = IO8(0x3cd47) - 1;
       iVar6 = param_1;
     }
     uVar9 = iVar6 + 4;
     uVar5 = iVar4 - 4;
-    puVar8 = (ushort *)(_DAT_0003cc88 + uVar9 * 2 + param_1 * -2);
-    puVar7 = (ushort *)(_DAT_0003cc8c + uVar9 * 2);
+    puVar8 = (ushort *)(IO32(0x3cc88) + uVar9 * 2 + param_1 * -2);
+    puVar7 = (ushort *)(IO32(0x3cc8c) + uVar9 * 2);
   }
   else {
-    uVar9 = (uint)DAT_0003cc92;
-    uVar5 = DAT_0003cc92 + 9;
-    puVar8 = (ushort *)(_DAT_0003cc88 + (uint)DAT_0003cc92 * 2);
-    puVar7 = (ushort *)(_DAT_0003cc8c + (uint)DAT_0003cc92 * 2 + param_1 * 2);
+    uVar9 = (uint)IO8(0x3cc92);
+    uVar5 = IO8(0x3cc92) + 9;
+    puVar8 = (ushort *)(IO32(0x3cc88) + (uint)IO8(0x3cc92) * 2);
+    puVar7 = (ushort *)(IO32(0x3cc8c) + (uint)IO8(0x3cc92) * 2 + param_1 * 2);
   }
   do {
     uVar1 = *puVar8;
@@ -74,7 +75,7 @@ void accumulate_pairwise_differences(int param_1)
   if (0xffff < uVar2) {
     uVar2 = 0xffff;
   }
-  _DAT_0003ccd0 = (short)uVar3;
-  _DAT_0003ccd2 = (short)uVar2;
+  IO16(0x3ccd0) = (short)uVar3;
+  IO16(0x3ccd2) = (short)uVar2;
   return;
 }

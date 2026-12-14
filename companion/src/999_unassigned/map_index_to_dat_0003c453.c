@@ -11,47 +11,48 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void map_index_to_dat_0003c453(int param_1)
 
 {
-  if (DAT_0003c3ac == '\0') {
+  if (IO8(0x3c3ac) == '\0') {
     if (param_1 == 0) {
-      DAT_0003c453 = 4;
+      IO8(0x3c453) = 4;
     }
     else if (param_1 == 1) {
-      DAT_0003c453 = 8;
+      IO8(0x3c453) = 8;
     }
     else if (param_1 == 2) {
-      DAT_0003c453 = 0xc;
+      IO8(0x3c453) = 0xc;
     }
     else if (param_1 == 3) {
-      DAT_0003c453 = 0x10;
+      IO8(0x3c453) = 0x10;
     }
     else {
-      DAT_0003c453 = 0;
+      IO8(0x3c453) = 0;
     }
   }
   else if (param_1 == 0) {
-    DAT_0003c453 = 3;
+    IO8(0x3c453) = 3;
   }
   else if (param_1 == 1) {
-    DAT_0003c453 = 5;
+    IO8(0x3c453) = 5;
   }
   else if (param_1 == 2) {
-    DAT_0003c453 = 8;
+    IO8(0x3c453) = 8;
   }
   else if (param_1 == 3) {
-    DAT_0003c453 = 0xb;
+    IO8(0x3c453) = 0xb;
   }
   else if (param_1 == 4) {
-    DAT_0003c453 = 0xd;
+    IO8(0x3c453) = 0xd;
   }
   else if (param_1 == 5) {
-    DAT_0003c453 = 0x10;
+    IO8(0x3c453) = 0x10;
   }
   else {
-    DAT_0003c453 = 0;
+    IO8(0x3c453) = 0;
   }
   return;
 }

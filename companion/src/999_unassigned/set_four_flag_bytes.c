@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_four_flag_bytes(byte param_1,byte param_2,byte param_3,byte param_4)
 
 {
-  DAT_0003c4b3 = DAT_0003c4b3 | param_1;
-  DAT_0003c4b7 = DAT_0003c4b7 | param_2;
-  DAT_0003c4bb = DAT_0003c4bb | param_3;
-  DAT_0003c4bf = DAT_0003c4bf | param_4;
+  IO8(0x3c4b3) = IO8(0x3c4b3) | param_1;
+  IO8(0x3c4b7) = IO8(0x3c4b7) | param_2;
+  IO8(0x3c4bb) = IO8(0x3c4bb) | param_3;
+  IO8(0x3c4bf) = IO8(0x3c4bf) | param_4;
   return;
 }

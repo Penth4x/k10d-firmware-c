@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Removing unreachable block (ram,0x000f7758) */
 /* WARNING: Removing unreachable block (ram,0x000f779e) */
@@ -41,7 +42,7 @@ longlong multiply_two_floats_000f76e4(uint param_1,uint param_2,uint param_3,uin
   sbyte sVar17;
   uint uVar16;
   
-  uVar14 = (param_1 ^ param_3) & 0x80000000/*SDRAM*/;
+  uVar14 = (param_1 ^ param_3) & 0x80000000;
   uVar12 = (param_1 & 0x7fffffff) >> 0x14;
   if (uVar12 == 0) {
     iVar13 = (int)(param_3 << 1) >> 0x15;

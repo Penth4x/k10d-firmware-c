@@ -11,22 +11,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void map_mode_byte_to_value(void)
 
 {
-  if (DAT_0003c3b7 == '\0') {
-    DAT_0003c05a = 0x50;
+  if (IO8(0x3c3b7) == '\0') {
+    IO8(0x3c05a) = 0x50;
   }
-  else if (DAT_0003c3b7 == '\x01') {
-    DAT_0003c05a = 0x18;
+  else if (IO8(0x3c3b7) == '\x01') {
+    IO8(0x3c05a) = 0x18;
   }
-  else if (DAT_0003c3b7 == '\x02') {
-    DAT_0003c05a = 0xf0;
+  else if (IO8(0x3c3b7) == '\x02') {
+    IO8(0x3c05a) = 0xf0;
   }
   else {
-    DAT_0003c05a = 0x50;
+    IO8(0x3c05a) = 0x50;
   }
-  DAT_0003c05b = (signed char)((int)(uint)DAT_0003c05a >> 1);
+  IO8(0x3c05b) = (signed char)((int)(uint)IO8(0x3c05a) >> 1);
   return;
 }

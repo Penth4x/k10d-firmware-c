@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,44 +24,44 @@ void compute_two_derived_values_000d3d56(void)
   uint uVar3;
   uint uVar4;
   
-  if ((DAT_0003ce00 & 1) != 0) {
-    if ((DAT_0003c101 & 4) == 0) {
+  if ((IO8(0x3ce00) & 1) != 0) {
+    if ((IO8(0x3c101) & 4) == 0) {
       uVar2 = 1;
     }
-    else if ((DAT_0003c101 & 0x20) == 0) {
-      uVar2 = DAT_0003c102 & 7;
+    else if ((IO8(0x3c101) & 0x20) == 0) {
+      uVar2 = IO8(0x3c102) & 7;
     }
     else {
       uVar2 = 7;
     }
     bVar1 = ((uint8_t *)&DAT_000fb304)[uVar2];
     uVar2 = (uint)bVar1;
-    uVar4 = DAT_0003c104 & 0xf;
-    uVar3 = 3 - ((DAT_0003c106 & 0x60) >> 5);
-    if ((DAT_0003c581 & 0x20) == 0) {
-      _DAT_0003cc70 =
+    uVar4 = IO8(0x3c104) & 0xf;
+    uVar3 = 3 - ((IO8(0x3c106) & 0x60) >> 5);
+    if ((IO8(0x3c581) & 0x20) == 0) {
+      IO16(0x3cc70) =
            ((short)(uVar2 * 3 >> (uVar3 & 0x1f)) + 0x40) -
-           ((short)(uVar2 * uVar4 >> (uVar3 & 0x1f)) + (short)((DAT_0003c104 & 0xf0) >> 1));
+           ((short)(uVar2 * uVar4 >> (uVar3 & 0x1f)) + (short)((IO8(0x3c104) & 0xf0) >> 1));
     }
     else {
-      _DAT_0003cc70 =
-           ((ushort)bVar1 * 3 + 0x40) - ((DAT_0003c106 & 0x1f) * 4 + (ushort)bVar1 * (short)uVar4);
+      IO16(0x3cc70) =
+           ((ushort)bVar1 * 3 + 0x40) - ((IO8(0x3c106) & 0x1f) * 4 + (ushort)bVar1 * (short)uVar4);
     }
-    _DAT_0003cc78 = (DAT_0003c105 & 0x1f) << 3;
-    uVar4 = DAT_0003c115 & 0xf;
-    uVar3 = 3 - ((DAT_0003c117 & 0x60) >> 5);
-    if ((DAT_0003c581 & 0x20) == 0) {
-      _DAT_0003cc72 =
+    IO16(0x3cc78) = (IO8(0x3c105) & 0x1f) << 3;
+    uVar4 = IO8(0x3c115) & 0xf;
+    uVar3 = 3 - ((IO8(0x3c117) & 0x60) >> 5);
+    if ((IO8(0x3c581) & 0x20) == 0) {
+      IO16(0x3cc72) =
            ((short)(uVar2 * 3 >> (uVar3 & 0x1f)) + 0x40) -
-           ((short)(uVar2 * uVar4 >> (uVar3 & 0x1f)) + (short)((DAT_0003c115 & 0xf0) >> 1));
+           ((short)(uVar2 * uVar4 >> (uVar3 & 0x1f)) + (short)((IO8(0x3c115) & 0xf0) >> 1));
     }
     else {
-      _DAT_0003cc72 =
-           ((ushort)bVar1 * 3 + 0x40) - ((DAT_0003c117 & 0x1f) * 4 + (ushort)bVar1 * (short)uVar4);
+      IO16(0x3cc72) =
+           ((ushort)bVar1 * 3 + 0x40) - ((IO8(0x3c117) & 0x1f) * 4 + (ushort)bVar1 * (short)uVar4);
     }
-    _DAT_0003cc72 =
-         _DAT_0003cc72 + (short)*(uint32_t *)(((uint8_t *)&DAT_000fb30c) + (uint)(DAT_0003c118 >> 6) * 4);
-    _DAT_0003cc7a = (DAT_0003c116 & 0x1f) << 3;
+    IO16(0x3cc72) =
+         IO16(0x3cc72) + (short)*(undefined4 *)(((uint8_t *)&DAT_000fb30c) + (uint)(IO8(0x3c118) >> 6) * 4);
+    IO16(0x3cc7a) = (IO8(0x3c116) & 0x1f) << 3;
     apply_signed_offset_pair((void *)&DAT_0003cc70);
     apply_signed_offset_pair((void *)&DAT_0003cc78);
   }

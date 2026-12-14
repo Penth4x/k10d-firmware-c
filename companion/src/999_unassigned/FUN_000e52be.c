@@ -4,11 +4,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e52be(void)
 
 {
-  DAT_0003c020 = DAT_0003c020 | 0x80;
+  IO8(0x3c020) = IO8(0x3c020) | 0x80;
   clear_multiple_status_flags();
   clear_bit7_and_call_helper();
   handle_flag_0x80_event();
@@ -19,6 +20,6 @@ void FUN_000e52be(void)
   clear_three_status_bits();
   write_byte_to_ram_and_call_two_routines(0xb,1);
   write_masked_field_and_call_two_routines(0xf,0);
-  DAT_0003c020 = DAT_0003c020 & 0x7f;
+  IO8(0x3c020) = IO8(0x3c020) & 0x7f;
   return;
 }

@@ -11,9 +11,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint read_bits_4_to_6_of_dat_0003c037(void)
 
 {
-  return (DAT_0003c037 & 0x1f) >> 4;
+  return (IO8(0x3c037) & 0x1f) >> 4;
 }

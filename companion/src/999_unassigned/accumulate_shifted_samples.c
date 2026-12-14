@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,33 +26,33 @@ void accumulate_shifted_samples(void)
   int iVar3;
   
   iVar3 = 0;
-  if ((((DAT_0003cbef & 0x40) != 0) || ((DAT_0003c021 & 1) != 0)) && (DAT_0003cc90 != 0)) {
+  if ((((IO8(0x3cbef) & 0x40) != 0) || ((IO8(0x3c021) & 1) != 0)) && (IO8(0x3cc90) != 0)) {
     clear_six_word_globals_000d41b0();
   }
-  if ((((DAT_0003c021 & 1) == 0) &&
-      (bVar1 = (byte)(((uint)DAT_0003f258 << 0x1a) >> 0x1e), DAT_0003cc91 = bVar1, bVar1 != 0)) &&
+  if ((((IO8(0x3c021) & 1) == 0) &&
+      (bVar1 = (byte)(((uint)IO8(0x3f258) << 0x1a) >> 0x1e), IO8(0x3cc91) = bVar1, bVar1 != 0)) &&
      (bVar1 != 3)) {
-    DAT_0003cc91 = bVar1 << 1;
-    if (DAT_0003cc90 == 0) {
-      _DAT_0003cc80 = _DAT_0003cbf0;
-      _DAT_0003cc82 = _DAT_0003cbf0;
-      _DAT_0003cc84 = _DAT_0003cbf0;
+    IO8(0x3cc91) = bVar1 << 1;
+    if (IO8(0x3cc90) == 0) {
+      IO16(0x3cc80) = IO16(0x3cbf0);
+      IO16(0x3cc82) = IO16(0x3cbf0);
+      IO16(0x3cc84) = IO16(0x3cbf0);
     }
-    _DAT_0003cc86 = _DAT_0003cc84;
-    _DAT_0003cc84 = _DAT_0003cc82;
-    _DAT_0003cc82 = _DAT_0003cc80;
-    _DAT_0003cc80 = _DAT_0003cbf0;
-    if (DAT_0003cc90 < 4) {
-      DAT_0003cc90 = DAT_0003cc90 + 1;
+    IO16(0x3cc86) = IO16(0x3cc84);
+    IO16(0x3cc84) = IO16(0x3cc82);
+    IO16(0x3cc82) = IO16(0x3cc80);
+    IO16(0x3cc80) = IO16(0x3cbf0);
+    if (IO8(0x3cc90) < 4) {
+      IO8(0x3cc90) = IO8(0x3cc90) + 1;
     }
     if (bVar1 != 0) {
       iVar2 = 0;
       do {
         iVar3 = iVar3 + *(short *)(((uint8_t *)&DAT_0003cc80) + iVar2);
         iVar2 = iVar2 + 2;
-      } while (iVar2 < (int)((uint)DAT_0003cc91 * 2));
+      } while (iVar2 < (int)((uint)IO8(0x3cc91) * 2));
     }
-    _DAT_0003cbf0 = (uint16_t)(iVar3 >> bVar1);
+    IO16(0x3cbf0) = (undefined2)(iVar3 >> bVar1);
   }
   return;
 }

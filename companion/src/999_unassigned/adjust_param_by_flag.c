@@ -14,18 +14,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint adjust_param_by_flag(uint param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if (DAT_0003c444 == '\0') {
-    if ((DAT_0003c127 & 8) != 0) {
-      param_1 = (DAT_0003c576 + 8) * 3 >> 3;
+  if (IO8(0x3c444) == '\0') {
+    if ((IO8(0x3c127) & 8) != 0) {
+      param_1 = (IO8(0x3c576) + 8) * 3 >> 3;
     }
   }
-  else if ((DAT_0003c444 == '\x02') && ((DAT_0003c127 & 8) != 0)) {
+  else if ((IO8(0x3c444) == '\x02') && ((IO8(0x3c127) & 8) != 0)) {
     uVar1 = compute_centered_offset();
     param_1 = divide_two_integers(uVar1,4);
   }

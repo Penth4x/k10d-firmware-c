@@ -12,17 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_bit7_of_dat_ce09(void)
 
 {
-  if (((DAT_0003c21f ^ 0xff) & 1) == 0) {
-    DAT_0003ce09 = DAT_0003ce09 & 0x7f;
+  if (((IO8(0x3c21f) ^ 0xff) & 1) == 0) {
+    IO8(0x3ce09) = IO8(0x3ce09) & 0x7f;
   }
   else {
-    DAT_0003ce09 = DAT_0003ce09 | 0x80;
+    IO8(0x3ce09) = IO8(0x3ce09) | 0x80;
   }
   run_state_machine_loop();
-  DAT_0003ce09 = DAT_0003ce09 & 0x7f;
+  IO8(0x3ce09) = IO8(0x3ce09) & 0x7f;
   return;
 }

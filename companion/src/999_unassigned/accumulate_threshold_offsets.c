@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,90 +25,90 @@ void accumulate_threshold_offsets(int *param_1)
   int iVar1;
   uint uVar2;
   
-  DAT_0003c5a3 = 0;
-  DAT_0003c5a4 = 0;
-  if ((int)(uint)_DAT_0003c5a0 >> 2 <= (int)(DAT_0003c576 - 0xc)) {
-    DAT_0003c5a3 = DAT_0003c520 <= DAT_0003f503;
+  IO8(0x3c5a3) = 0;
+  IO8(0x3c5a4) = 0;
+  if ((int)(uint)IO16(0x3c5a0) >> 2 <= (int)(IO8(0x3c576) - 0xc)) {
+    IO8(0x3c5a3) = IO8(0x3c520) <= IO8(0x3f503);
     iVar1 = *param_1;
-    if (DAT_0003f503 < DAT_0003c521) {
+    if (IO8(0x3f503) < IO8(0x3c521)) {
       iVar1 = iVar1 + param_1[1];
     }
-    DAT_0003c5a4 = DAT_0003f503 >= DAT_0003c521;
-    uVar2 = (uint)(DAT_0003c521 <= DAT_0003f503);
-    if (DAT_0003c522 <= DAT_0003f503) {
-      DAT_0003c5a3 = DAT_0003c5a3 | 2;
+    IO8(0x3c5a4) = IO8(0x3f503) >= IO8(0x3c521);
+    uVar2 = (uint)(IO8(0x3c521) <= IO8(0x3f503));
+    if (IO8(0x3c522) <= IO8(0x3f503)) {
+      IO8(0x3c5a3) = IO8(0x3c5a3) | 2;
     }
     iVar1 = iVar1 + param_1[2];
-    if (DAT_0003f503 < DAT_0003c523) {
+    if (IO8(0x3f503) < IO8(0x3c523)) {
       iVar1 = iVar1 + param_1[3];
     }
     else {
       uVar2 = uVar2 + 1;
-      DAT_0003c5a4 = DAT_0003c5a4 | 2;
+      IO8(0x3c5a4) = IO8(0x3c5a4) | 2;
     }
-    if (DAT_0003c524 <= DAT_0003f503) {
-      DAT_0003c5a3 = DAT_0003c5a3 | 4;
+    if (IO8(0x3c524) <= IO8(0x3f503)) {
+      IO8(0x3c5a3) = IO8(0x3c5a3) | 4;
     }
-    if (DAT_0003c525 <= DAT_0003f503) {
-      DAT_0003c5a4 = DAT_0003c5a4 | 4;
+    if (IO8(0x3c525) <= IO8(0x3f503)) {
+      IO8(0x3c5a4) = IO8(0x3c5a4) | 4;
     }
-    if (DAT_0003c526 <= DAT_0003f503) {
-      DAT_0003c5a3 = DAT_0003c5a3 | 8;
+    if (IO8(0x3c526) <= IO8(0x3f503)) {
+      IO8(0x3c5a3) = IO8(0x3c5a3) | 8;
     }
-    if (DAT_0003c527 <= DAT_0003f503) {
-      DAT_0003c5a4 = DAT_0003c5a4 | 8;
+    if (IO8(0x3c527) <= IO8(0x3f503)) {
+      IO8(0x3c5a4) = IO8(0x3c5a4) | 8;
     }
     iVar1 = iVar1 + param_1[4] + param_1[5] + param_1[6] + param_1[7];
-    if (DAT_0003f503 < DAT_0003c528) {
+    if (IO8(0x3f503) < IO8(0x3c528)) {
       iVar1 = iVar1 + param_1[8];
     }
     else {
       uVar2 = uVar2 + 1;
-      DAT_0003c5a3 = DAT_0003c5a3 | 0x10;
+      IO8(0x3c5a3) = IO8(0x3c5a3) | 0x10;
     }
-    if (DAT_0003f503 < DAT_0003c529) {
+    if (IO8(0x3f503) < IO8(0x3c529)) {
       iVar1 = iVar1 + param_1[9];
     }
     else {
       uVar2 = uVar2 + 1;
-      DAT_0003c5a4 = DAT_0003c5a4 | 0x10;
+      IO8(0x3c5a4) = IO8(0x3c5a4) | 0x10;
     }
-    if (DAT_0003f503 < DAT_0003c52a) {
+    if (IO8(0x3f503) < IO8(0x3c52a)) {
       iVar1 = iVar1 + param_1[10];
     }
     else {
       uVar2 = uVar2 + 1;
-      DAT_0003c5a3 = DAT_0003c5a3 | 0x20;
+      IO8(0x3c5a3) = IO8(0x3c5a3) | 0x20;
     }
-    if (DAT_0003f503 < DAT_0003c52b) {
+    if (IO8(0x3f503) < IO8(0x3c52b)) {
       iVar1 = iVar1 + param_1[0xb];
     }
     else {
       uVar2 = uVar2 + 1;
-      DAT_0003c5a4 = DAT_0003c5a4 | 0x20;
+      IO8(0x3c5a4) = IO8(0x3c5a4) | 0x20;
     }
-    if (DAT_0003f503 < DAT_0003c52c) {
+    if (IO8(0x3f503) < IO8(0x3c52c)) {
       iVar1 = iVar1 + param_1[0xc];
     }
     else {
       uVar2 = uVar2 + 1;
-      DAT_0003c5a3 = DAT_0003c5a3 | 0x40;
+      IO8(0x3c5a3) = IO8(0x3c5a3) | 0x40;
     }
-    if (DAT_0003f503 < DAT_0003c52d) {
+    if (IO8(0x3f503) < IO8(0x3c52d)) {
       iVar1 = iVar1 + param_1[0xd];
     }
     else {
       uVar2 = uVar2 + 1;
-      DAT_0003c5a4 = DAT_0003c5a4 | 0x40;
+      IO8(0x3c5a4) = IO8(0x3c5a4) | 0x40;
     }
-    if (DAT_0003c52e <= DAT_0003f503) {
-      DAT_0003c5a3 = DAT_0003c5a3 | 0x80;
+    if (IO8(0x3c52e) <= IO8(0x3f503)) {
+      IO8(0x3c5a3) = IO8(0x3c5a3) | 0x80;
     }
-    if (DAT_0003c52f <= DAT_0003f503) {
-      DAT_0003c5a4 = DAT_0003c5a4 | 0x80;
+    if (IO8(0x3c52f) <= IO8(0x3f503)) {
+      IO8(0x3c5a4) = IO8(0x3c5a4) | 0x80;
     }
     if (1 < uVar2) {
-      _DAT_0003c5a0 = unsigned_divide(iVar1 + param_1[0xe] + param_1[0xf],0x10 - uVar2);
+      IO16(0x3c5a0) = unsigned_divide(iVar1 + param_1[0xe] + param_1[0xf],0x10 - uVar2);
     }
   }
   return;

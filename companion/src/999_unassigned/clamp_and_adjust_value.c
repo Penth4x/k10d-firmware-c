@@ -13,22 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clamp_and_adjust_value(void)
 
 {
-  if (DAT_0003c568 < 0x70) {
-    if (DAT_0003c568 < 0x51) {
-      DAT_0003c573 = 0x50;
+  if (IO8(0x3c568) < 0x70) {
+    if (IO8(0x3c568) < 0x51) {
+      IO8(0x3c573) = 0x50;
     }
     else {
-      DAT_0003c573 = DAT_0003c568;
+      IO8(0x3c573) = IO8(0x3c568);
     }
   }
   else {
-    DAT_0003c573 = 0x70;
+    IO8(0x3c573) = 0x70;
   }
-  DAT_0003c573 = DAT_0003c573 + 0x1c;
-  DAT_0003c573 = clamp_value_to_range_000d9ac0(DAT_0003c573,DAT_0003c572,DAT_0003c577);
+  IO8(0x3c573) = IO8(0x3c573) + 0x1c;
+  IO8(0x3c573) = clamp_value_to_range_000d9ac0(IO8(0x3c573),IO8(0x3c572),IO8(0x3c577));
   return;
 }

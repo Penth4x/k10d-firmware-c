@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -19,20 +20,20 @@ void compute_index_from_code(int param_1)
 
 {
   if (param_1 == 0x60) {
-    _DAT_0003c314 = _DAT_0003c328 + 6;
+    IO32(0x3c314) = IO16(0x3c328) + 6;
   }
   else if (param_1 == 0x62) {
-    _DAT_0003c314 = (uint)_DAT_0003c328 * 2 + 4;
+    IO32(0x3c314) = (uint)IO16(0x3c328) * 2 + 4;
   }
   else if (param_1 == 0x67) {
-    _DAT_0003c314 = _DAT_0003c328 + 4;
+    IO32(0x3c314) = IO16(0x3c328) + 4;
   }
   else {
-    _DAT_0003c314 = (uint)(byte)((uint8_t *)&DAT_000fb40c)[param_1];
+    IO32(0x3c314) = (uint)(byte)((uint8_t *)&DAT_000fb40c)[param_1];
   }
-  if (0xfe < _DAT_0003c314) {
-    _DAT_0003c314 = 0;
+  if (0xfe < IO32(0x3c314)) {
+    IO32(0x3c314) = 0;
   }
-  _DAT_0003c280 = _DAT_0003c314;
+  IO32(0x3c280) = IO32(0x3c314);
   return;
 }

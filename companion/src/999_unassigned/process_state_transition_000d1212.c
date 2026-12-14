@@ -13,67 +13,69 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint8_t process_state_transition_000d1212(void)
 
 {
-  uint8_t uVar1;
-  uint uVar2;
+  byte bVar1;
+  undefined1 uVar2;
   uint uVar3;
   uint uVar4;
-  int iVar5;
+  uint uVar5;
   int iVar6;
+  int iVar7;
   
-  uVar1 = 8;
-  _DAT_0003ce38 = 0;
-  iVar5 = compute_state_index_value();
-  if ((-1 < iVar5) && ((DAT_0003ce05 & 0x40) == 0)) {
-    _DAT_0003ce1a = _DAT_0003ce1c;
-    if ((DAT_0003ce05 & 2) == 0) {
+  uVar2 = 8;
+  IO16(0x3ce38) = 0;
+  iVar6 = compute_state_index_value();
+  if ((-1 < iVar6) && ((IO8(0x3ce05) & 0x40) == 0)) {
+    IO16(0x3ce1a) = IO16(0x3ce1c);
+    if ((IO8(0x3ce05) & 2) == 0) {
       update_state_flags_and_offset(0xffff);
       FUN_000d184e();
     }
-    if ((DAT_0003ce01 & 1) != 0) {
-      while ((DAT_0003ce05 & 0x10) != 0) {
+    if ((IO8(0x3ce01) & 1) != 0) {
+      while ((IO8(0x3ce05) & 0x10) != 0) {
         process_state_transition_000f71a6();
-        if ((DAT_0003ce01 & 1) == 0) {
+        if ((IO8(0x3ce01) & 1) == 0) {
           return 8;
         }
       }
-      iVar5 = check_two_flag_bits_000ce7a6();
-      if (((iVar5 != 0) || ((DAT_00000005 & 4) != 0)) ||
-         (((DAT_0003ce06 & 0x20) == 0 &&
-          ((((DAT_0003f282 & 8) != 0 || ((DAT_0003ce08 & 8) == 0)) || (DAT_0003ce2f != '\0')))))) {
-        _DAT_0003ce24 = _DAT_0003ce30;
+      iVar6 = check_two_flag_bits_000ce7a6();
+      if (((iVar6 != 0) || (bVar1 = IO8(0x5), (bVar1 & 4) != 0)) ||
+         (((IO8(0x3ce06) & 0x20) == 0 &&
+          ((((IO8(0x3f282) & 8) != 0 || ((IO8(0x3ce08) & 8) == 0)) || (IO8(0x3ce2f) != '\0')))))) {
+        IO16(0x3ce24) = IO16(0x3ce30);
         FUN_000f7094();
-        DAT_0003ce02 = DAT_0003ce02 & 0x7f;
-        DAT_0003ce06 = DAT_0003ce06 | 2;
-        iVar5 = poll_event_and_dispatch_000cbe84(1,0);
-        return iVar5 == 0;
+        IO8(0x3ce02) = IO8(0x3ce02) & 0x7f;
+        IO8(0x3ce06) = IO8(0x3ce06) | 2;
+        iVar6 = poll_event_and_dispatch_000cbe84(1,0);
+        return iVar6 == 0;
       }
       FUN_000cc5c6();
       FUN_000cc938();
       do {
-      } while ((DAT_0003ce01 & 4) != 0);
+      } while ((IO8(0x3ce01) & 4) != 0);
       clear_bit1_of_dat_0003ce01();
-      uVar2 = (uint)_DAT_0003ce18;
+      uVar3 = (uint)IO16(0x3ce18);
       do {
-        uVar3 = (uint)_DAT_0003ce32;
-        iVar5 = FUN_000d1c10(_DAT_0003ce30,-uVar2);
-        uVar4 = (uint)_DAT_0003ce2c;
-        iVar6 = FUN_000d1cb8(_DAT_0003ce30);
-        if (-1 < (int)(iVar6 + ((uVar3 + iVar5) - uVar4))) break;
-      } while ((uint)_DAT_0003ce18 + -uVar2 < 0x33);
-      DAT_0003ce06 = DAT_0003ce06 | 0x40;
-      if ((DAT_0003c447 == '\x01') && ((DAT_0003ce05 & 0x20) != 0)) {
-        DAT_0003ce02 = DAT_0003ce02 | 0x80;
-        _DAT_0003ce1a = _DAT_0003ce1a + _DAT_0003ce2c;
+        uVar4 = (uint)IO16(0x3ce32);
+        iVar6 = FUN_000d1c10(IO16(0x3ce30),-uVar3);
+        uVar5 = (uint)IO16(0x3ce2c);
+        iVar7 = FUN_000d1cb8(IO16(0x3ce30));
+        if (-1 < (int)(iVar7 + ((uVar4 + iVar6) - uVar5))) break;
+      } while ((uint)IO16(0x3ce18) + -uVar3 < 0x33);
+      IO8(0x3ce06) = IO8(0x3ce06) | 0x40;
+      if ((IO8(0x3c447) == '\x01') && ((IO8(0x3ce05) & 0x20) != 0)) {
+        IO8(0x3ce02) = IO8(0x3ce02) | 0x80;
+        IO16(0x3ce1a) = IO16(0x3ce1a) + IO16(0x3ce2c);
       }
       FUN_000d19f0();
-      uVar1 = 3;
+      uVar2 = 3;
     }
   }
-  return uVar1;
+  return uVar2;
 }

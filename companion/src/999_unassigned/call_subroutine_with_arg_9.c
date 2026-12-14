@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t call_subroutine_with_arg_9(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = process_mode_transition(9);
   return uVar1;

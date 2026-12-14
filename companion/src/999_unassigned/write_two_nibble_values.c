@@ -13,13 +13,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void write_two_nibble_values(void)
 
 {
-  DAT_0003c217 = DAT_0003c216;
+  IO8(0x3c217) = IO8(0x3c216);
   wait_for_two_flags_and_clear_bit();
-  DAT_0003c217 = (byte)((int)(uint)DAT_0003c216 >> 4);
+  IO8(0x3c217) = (byte)((int)(uint)IO8(0x3c216) >> 4);
   wait_for_two_flags_and_clear_bit();
   return;
 }

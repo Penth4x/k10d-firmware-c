@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_and_call_pair(void)
 
 {
-  if ((DAT_0003c4d0 & 0x20) == 0) {
-    update_pair_with_mode_offsets(DAT_0003c47d,DAT_0003c480);
+  if ((IO8(0x3c4d0) & 0x20) == 0) {
+    update_pair_with_mode_offsets(IO8(0x3c47d),IO8(0x3c480));
   }
   else {
-    update_pair_with_mode_offsets(DAT_0003c496,DAT_0003c497);
+    update_pair_with_mode_offsets(IO8(0x3c496),IO8(0x3c497));
   }
   return;
 }

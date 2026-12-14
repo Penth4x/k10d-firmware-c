@@ -20,23 +20,23 @@
 void clamp_and_load_table_value(void)
 
 {
-  DAT_0003c19f = 1;
-  _DAT_0003c6f0 = compute_clamped_offset_value_000d8a3a(1);
-  if ((short)(_DAT_0003c6f0 + 0x60) < 2) {
-    _DAT_0003c6f0 = 0;
+  IO8(0x3c19f) = 1;
+  IO16(0x3c6f0) = compute_clamped_offset_value_000d8a3a(1);
+  if ((short)(IO16(0x3c6f0) + 0x60) < 2) {
+    IO16(0x3c6f0) = 0;
   }
   else {
-    _DAT_0003c6f0 = _DAT_0003c6f0 + 0x5e;
+    IO16(0x3c6f0) = IO16(0x3c6f0) + 0x5e;
   }
-  if (_DAT_0003c6f0 < 1) {
-    _DAT_0003c6f0 = 0;
+  if (IO16(0x3c6f0) < 1) {
+    IO16(0x3c6f0) = 0;
   }
-  if (0x5f < _DAT_0003c6f0) {
-    _DAT_0003c6f0 = 0x60;
+  if (0x5f < IO16(0x3c6f0)) {
+    IO16(0x3c6f0) = 0x60;
   }
   IO16(0x13a) = 0x3c0;
-  DAT_0000013c = 0x2f;
-  _DAT_0003c6ee = *(uint16_t *)(((uint8_t *)&DAT_000fbf8e) + _DAT_0003c6f0 * 2);
-  DAT_0003c19f = 0;
+  IO16(0x13c) = 0x2f;
+  IO16(0x3c6ee) = *(undefined2 *)(((uint8_t *)&DAT_000fbf8e) + IO16(0x3c6f0) * 2);
+  IO8(0x3c19f) = 0;
   return;
 }

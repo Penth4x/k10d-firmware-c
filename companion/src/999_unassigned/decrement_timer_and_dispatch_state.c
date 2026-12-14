@@ -13,27 +13,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void decrement_timer_and_dispatch_state(void)
 
 {
-  _DAT_0003c1fc = _DAT_0003c1fc - 1;
-  if (_DAT_0003c1fc == 0) {
-    if (DAT_0003c1fe == '\x02') {
+  IO16(0x3c1fc) = IO16(0x3c1fc) - 1;
+  if (IO16(0x3c1fc) == 0) {
+    if (IO8(0x3c1fe) == '\x02') {
       clear_bit1_of_dat_00000005();
-      DAT_0003c1fe = '\x03';
+      IO8(0x3c1fe) = '\x03';
     }
-    else if (DAT_0003c1fe == '\x04') {
+    else if (IO8(0x3c1fe) == '\x04') {
       clear_bit_23_after_call();
-      _DAT_0003c1fc = (ushort)DAT_0003f3d0;
-      DAT_0003c1fe = '\x05';
+      IO16(0x3c1fc) = (ushort)IO8(0x3f3d0);
+      IO8(0x3c1fe) = '\x05';
     }
-    else if (DAT_0003c1fe == '\x05') {
+    else if (IO8(0x3c1fe) == '\x05') {
       FUN_000ed66c();
-      DAT_0003c1fe = '\x06';
-      DAT_0003c1e7 = DAT_0003c1e7 | 4;
+      IO8(0x3c1fe) = '\x06';
+      IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
     }
   }
   return;

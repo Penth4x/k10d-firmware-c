@@ -9,12 +9,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_if_bit1_set(void)
 
 {
-  if ((DAT_0003c07e & 2) != 0) {
-    DAT_0003c4bb = DAT_0003c4bb | 4;
+  if ((IO8(0x3c07e) & 2) != 0) {
+    IO8(0x3c4bb) = IO8(0x3c4bb) | 4;
   }
   return;
 }

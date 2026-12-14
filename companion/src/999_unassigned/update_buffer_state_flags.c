@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,22 +24,22 @@ void update_buffer_state_flags(void)
 {
   byte bVar1;
   
-  if ((DAT_0003ce01 & 2) == 0) {
-    if ((((_DAT_0003ce24 < 0x500) && ((DAT_0003ce03 & 0x20) == 0)) &&
-        ((_DAT_0003ce24 >> 8 != 2 ||
-         (((DAT_0003ce03 & 0x20) == 0 && ((uint)_DAT_0003ce28 < _DAT_0003ce24 + 0x80)))))) &&
-       ((DAT_0003ce03 & 8) == 0)) {
-      DAT_0003ce03 = DAT_0003ce03 | 8;
+  if ((IO8(0x3ce01) & 2) == 0) {
+    if ((((IO16(0x3ce24) < 0x500) && ((IO8(0x3ce03) & 0x20) == 0)) &&
+        ((IO16(0x3ce24) >> 8 != 2 ||
+         (((IO8(0x3ce03) & 0x20) == 0 && ((uint)IO16(0x3ce28) < IO16(0x3ce24) + 0x80)))))) &&
+       ((IO8(0x3ce03) & 8) == 0)) {
+      IO8(0x3ce03) = IO8(0x3ce03) | 8;
       compute_clamped_delta();
       return;
     }
     clear_flag_if_check_zero();
-    DAT_0003ce03 = DAT_0003ce03 & 0xdf;
+    IO8(0x3ce03) = IO8(0x3ce03) & 0xdf;
   }
-  bVar1 = DAT_0003ce03 & 0xf7;
-  if (_DAT_0003ce28 < _DAT_0003ce24) {
-    bVar1 = DAT_0003ce03 & 0xd7;
+  bVar1 = IO8(0x3ce03) & 0xf7;
+  if (IO16(0x3ce28) < IO16(0x3ce24)) {
+    bVar1 = IO8(0x3ce03) & 0xd7;
   }
-  DAT_0003ce03 = bVar1;
+  IO8(0x3ce03) = bVar1;
   return;
 }

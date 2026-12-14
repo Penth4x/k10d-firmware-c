@@ -13,49 +13,50 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void initialize_status_flags_000c8950(void)
 
 {
-  DAT_0003c37f = 0x40;
-  DAT_0003c380 = 0;
-  DAT_0003c381 = 0;
-  DAT_0003c382 = 0;
-  DAT_0003c383 = DAT_0003c383 & 0x20;
-  DAT_0003c384 = 0;
-  DAT_0003c385 = 0x40;
-  DAT_0003c386 = 0x40;
-  DAT_0003c388 = 0;
-  DAT_0003c389 = 0;
-  DAT_0003c38b = 0;
-  DAT_0003c38a = 0;
-  DAT_0003c38c = 0;
-  DAT_0003c38d = 0;
-  DAT_0003c38e = 0;
+  IO8(0x3c37f) = 0x40;
+  IO8(0x3c380) = 0;
+  IO8(0x3c381) = 0;
+  IO8(0x3c382) = 0;
+  IO8(0x3c383) = IO8(0x3c383) & 0x20;
+  IO8(0x3c384) = 0;
+  IO8(0x3c385) = 0x40;
+  IO8(0x3c386) = 0x40;
+  IO8(0x3c388) = 0;
+  IO8(0x3c389) = 0;
+  IO8(0x3c38b) = 0;
+  IO8(0x3c38a) = 0;
+  IO8(0x3c38c) = 0;
+  IO8(0x3c38d) = 0;
+  IO8(0x3c38e) = 0;
   update_status_flags_000c9204();
   compute_state_from_mode_index();
   update_status_flag_bits_000c9268();
   pack_status_byte_fields();
-  if (((DAT_0003c4de & 2) != 0) &&
-     (((DAT_0003c129 & 1) == 0 ||
-      ((((DAT_0003c129 & 1) != 0 && ((DAT_0003c1eb & 0x20) != 0)) && ((DAT_0003c038 & 2) == 0))))))
+  if (((IO8(0x3c4de) & 2) != 0) &&
+     (((IO8(0x3c129) & 1) == 0 ||
+      ((((IO8(0x3c129) & 1) != 0 && ((IO8(0x3c1eb) & 0x20) != 0)) && ((IO8(0x3c038) & 2) == 0))))))
   {
-    DAT_0003c385 = DAT_0003c574;
+    IO8(0x3c385) = IO8(0x3c574);
   }
-  DAT_0003c386 = (uint8_t)((int)(uint)_DAT_0003c5a0 >> 2);
+  IO8(0x3c386) = (undefined1)((int)(uint)IO16(0x3c5a0) >> 2);
   build_status_byte_from_flags();
   accumulate_status_flags();
-  if ((DAT_0003c58b & 1) == 0) {
-    DAT_0003c381 = DAT_0003c578;
+  if ((IO8(0x3c58b) & 1) == 0) {
+    IO8(0x3c381) = IO8(0x3c578);
   }
   else {
-    DAT_0003c381 = DAT_0003c571;
-    if (((((DAT_0003c589 & 1) != 0) && ((DAT_0003c18f & 8) == 0)) ||
-        ((DAT_0003c492 == '\x06' || ((DAT_0003c492 == '\r' || (DAT_0003c492 == '\x16')))))) ||
-       (DAT_0003c493 == '\n')) {
-      DAT_0003c381 = DAT_0003c578;
+    IO8(0x3c381) = IO8(0x3c571);
+    if (((((IO8(0x3c589) & 1) != 0) && ((IO8(0x3c18f) & 8) == 0)) ||
+        ((IO8(0x3c492) == '\x06' || ((IO8(0x3c492) == '\r' || (IO8(0x3c492) == '\x16')))))) ||
+       (IO8(0x3c493) == '\n')) {
+      IO8(0x3c381) = IO8(0x3c578);
     }
   }
   return;

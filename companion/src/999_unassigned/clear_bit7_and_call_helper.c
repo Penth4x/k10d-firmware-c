@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t clear_bit7_and_call_helper(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  DAT_0003c198 = DAT_0003c198 & 0x7f;
+  IO8(0x3c198) = IO8(0x3c198) & 0x7f;
   uVar1 = check_flag_and_call_helper_000db7e6();
   return uVar1;
 }

@@ -11,26 +11,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void adjust_char_based_on_state(void)
 
 {
-  DAT_0003cd63 = DAT_0003c108;
-  DAT_0003cd62 = 0x16;
-  _DAT_0003cd68 = (uint32_t)&DAT_000fb0d4;
+  IO8(0x3cd63) = IO8(0x3c108);
+  IO8(0x3cd62) = 0x16;
+  IO32(0x3cd68) = (uint32_t)(&DAT_000fb0d4);
   lookup_next_byte_in_table((void *)&DAT_0003c12b);
-  if (DAT_0003c12b == ' ') {
-    if (DAT_0003c109 == '8') {
-      DAT_0003c12b = '!';
+  if (IO8(0x3c12b) == ' ') {
+    if (IO8(0x3c109) == '8') {
+      IO8(0x3c12b) = '!';
     }
-    else if (DAT_0003c109 == 'j') {
-      DAT_0003c12b = ')';
+    else if (IO8(0x3c109) == 'j') {
+      IO8(0x3c12b) = ')';
     }
   }
-  else if ((DAT_0003c12b == '&') && (DAT_0003c109 == 'j')) {
-    DAT_0003c12b = '*';
+  else if ((IO8(0x3c12b) == '&') && (IO8(0x3c109) == 'j')) {
+    IO8(0x3c12b) = '*';
   }
   return;
 }

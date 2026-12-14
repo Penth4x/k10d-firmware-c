@@ -10,17 +10,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_flag_based_on_state_000c72ac(void)
 
 {
-  if ((DAT_0003c1eb & 0x20) == 0) {
-    DAT_0003c4d4 = DAT_0003c4d4 & 0xf7;
+  if ((IO8(0x3c1eb) & 0x20) == 0) {
+    IO8(0x3c4d4) = IO8(0x3c4d4) & 0xf7;
   }
-  else if ((DAT_0003c4d4 & 8) == 0) {
-    DAT_0003c4d4 = DAT_0003c4d4 | 8;
-    DAT_0003c443 = DAT_0003c440;
-    DAT_0003c494 = DAT_0003c565;
+  else if ((IO8(0x3c4d4) & 8) == 0) {
+    IO8(0x3c4d4) = IO8(0x3c4d4) | 8;
+    IO8(0x3c443) = IO8(0x3c440);
+    IO8(0x3c494) = IO8(0x3c565);
   }
   return;
 }

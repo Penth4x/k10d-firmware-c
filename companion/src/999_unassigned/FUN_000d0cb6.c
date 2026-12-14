@@ -4,11 +4,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000d0cb6(void)
 
 {
   zero_fill_two_byte_array(0x48,(void *)&DAT_0003cf10);
-  DAT_0003ce62 = 0;
+  IO8(0x3ce62) = 0;
   return;
 }

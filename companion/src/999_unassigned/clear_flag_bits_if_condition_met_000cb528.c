@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_bits_if_condition_met_000cb528(void)
 
 {
-  if ((((DAT_0003c491 & 1) != 0) || ((DAT_0003c4d6 & 8) != 0)) && ((DAT_0003c000 & 4) == 0)) {
-    DAT_0003c491 = 0;
-    DAT_0003c4d6 = DAT_0003c4d6 & 0xf7;
+  if ((((IO8(0x3c491) & 1) != 0) || ((IO8(0x3c4d6) & 8) != 0)) && ((IO8(0x3c000) & 4) == 0)) {
+    IO8(0x3c491) = 0;
+    IO8(0x3c4d6) = IO8(0x3c4d6) & 0xf7;
   }
   return;
 }

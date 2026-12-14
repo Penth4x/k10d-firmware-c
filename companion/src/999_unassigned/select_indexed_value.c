@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_indexed_value(void)
 
 {
-  if ((DAT_0003c022 & 1) == 0) {
-    DAT_0003c4a3 = 0;
+  if ((IO8(0x3c022) & 1) == 0) {
+    IO8(0x3c4a3) = 0;
   }
-  else if ((DAT_0003f327 & 2) == 0) {
-    DAT_0003c4a3 = ((uint8_t *)&DAT_000fa120)[DAT_0003c080 & 0xf];
+  else if ((IO8(0x3f327) & 2) == 0) {
+    IO8(0x3c4a3) = ((uint8_t *)&DAT_000fa120)[IO8(0x3c080) & 0xf];
   }
   else {
-    DAT_0003c4a3 = ((uint8_t *)&DAT_000fa110)[DAT_0003c080 & 0xf];
+    IO8(0x3c4a3) = ((uint8_t *)&DAT_000fa110)[IO8(0x3c080) & 0xf];
   }
   return;
 }

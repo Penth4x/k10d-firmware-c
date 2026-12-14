@@ -4,25 +4,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000f1dfc(void)
 
 {
   bool bVar1;
   byte bVar2;
-  byte bVar3;
-  byte bVar4;
+  undefined1 uVar3;
+  undefined1 uVar4;
+  undefined1 uVar5;
   
   set_bit_1_and_5_in_three_flags();
-  bVar4 = DAT_00000501;
-  bVar3 = DAT_00000421;
-  bVar2 = DAT_00000401;
-  DAT_00000421 = DAT_00000421 & 0xfe;
-  DAT_00000401 = DAT_00000401 & 0xfe;
-  DAT_00000501 = DAT_00000501 | 1;
+  uVar3 = IO8(0x401);
+  uVar5 = IO8(0x501);
+  uVar4 = IO8(0x421);
+  bVar2 = IO8(0x421);
+  IO8(0x421) = bVar2 & 0xfe;
+  bVar2 = IO8(0x401);
+  IO8(0x401) = bVar2 & 0xfe;
+  bVar2 = IO8(0x501);
+  IO8(0x501) = bVar2 | 1;
   FUN_000d5642(10);
   bVar1 = false;
-  while ((DAT_00000001 & 1) != 0) {
+  while (bVar2 = IO8(0x1), (bVar2 & 1) != 0) {
     FUN_000d5642(1);
     compute_position_deltas();
     if (bVar1) {
@@ -36,8 +41,8 @@ void FUN_000f1dfc(void)
     call_two_unnamed_helpers();
   }
   dispatch_three_subcalls(0,0,0);
-  DAT_00000421 = bVar3;
-  DAT_00000501 = bVar4;
-  DAT_00000401 = bVar2;
+  IO8(0x421) = uVar4;
+  IO8(0x501) = uVar5;
+  IO8(0x401) = uVar3;
   return;
 }

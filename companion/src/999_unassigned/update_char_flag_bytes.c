@@ -11,39 +11,40 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_char_flag_bytes(void)
 
 {
-  if (DAT_0003c493 == '\t') {
+  if (IO8(0x3c493) == '\t') {
     set_state_and_flag_bit();
-    DAT_0003c588 = DAT_0003c588 & 0xdf;
+    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
-  else if (DAT_0003c493 == '\b') {
+  else if (IO8(0x3c493) == '\b') {
     set_state_and_flag_bit();
-    DAT_0003c588 = DAT_0003c588 & 0xdf;
+    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
-  else if (DAT_0003c493 == '\n') {
+  else if (IO8(0x3c493) == '\n') {
     set_state_and_flag_bit();
-    DAT_0003c588 = DAT_0003c588 & 0xdf;
+    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
-  else if ((DAT_0003c191 & 0x60) == 0) {
-    DAT_0003c492 = 0;
+  else if ((IO8(0x3c191) & 0x60) == 0) {
+    IO8(0x3c492) = 0;
   }
   else {
-    DAT_0003c492 = 4;
+    IO8(0x3c492) = 4;
   }
-  if (DAT_0003c46d == '\b') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  if (IO8(0x3c46d) == '\b') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
-  else if (DAT_0003c46d == '\t') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  else if (IO8(0x3c46d) == '\t') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
-  else if (DAT_0003c46d == '\n') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  else if (IO8(0x3c46d) == '\n') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
   else {
-    DAT_0003c589 = DAT_0003c589 & 0xdf;
+    IO8(0x3c589) = IO8(0x3c589) & 0xdf;
   }
   return;
 }

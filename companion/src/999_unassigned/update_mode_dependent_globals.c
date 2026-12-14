@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Instruction at (ram,0x000d3368) overlaps instruction at (ram,0x000d3366)
     */
@@ -24,57 +25,57 @@ void update_mode_dependent_globals(void)
   uint uVar1;
   signed char cVar2;
   
-  DAT_0003cd63 = DAT_0003c12b;
-  DAT_0003cd62 = 0x16;
-  _DAT_0003cd68 = (uint32_t)&DAT_000fb11c;
+  IO8(0x3cd63) = IO8(0x3c12b);
+  IO8(0x3cd62) = 0x16;
+  IO32(0x3cd68) = (uint32_t)(&DAT_000fb11c);
   lookup_next_byte_in_table((void *)&DAT_0003c117);
   uVar1 = 0;
   do {
-    if ((&DAT_000fb28e)[uVar1] == DAT_0003c12b) {
-      DAT_0003cd62 = (&DAT_000fb27e)[uVar1];
-      _DAT_0003cd68 = (uint32_t)(&PTR_DAT_000fb238)[uVar1];
-      if (DAT_0003c12b == 0xf) {
-        DAT_0003cd63 = DAT_0003c104;
+    if ((&DAT_000fb28e)[uVar1] == IO8(0x3c12b)) {
+      IO8(0x3cd62) = (&DAT_000fb27e)[uVar1];
+      IO32(0x3cd68) = (uint32_t)((&PTR_DAT_000fb238)[uVar1]);
+      if (IO8(0x3c12b) == 0xf) {
+        IO8(0x3cd63) = IO8(0x3c104);
         lookup_next_byte_in_table((void *)&DAT_0003c115);
       }
       else {
-        DAT_0003cd63 = DAT_0003c106;
+        IO8(0x3cd63) = IO8(0x3c106);
         lookup_next_byte_in_table((void *)&DAT_0003c117);
       }
       break;
     }
     uVar1 = uVar1 + 1 & 0xff;
   } while (uVar1 < 0x10);
-  switch(DAT_0003c12b) {
+  switch(IO8(0x3c12b)) {
   case 0xc:
-    if ((DAT_0003c106 & 0xf) < 3) {
+    if ((IO8(0x3c106) & 0xf) < 3) {
       cVar2 = '\a';
     }
-    else if ((DAT_0003c106 & 0xf) < 8) {
+    else if ((IO8(0x3c106) & 0xf) < 8) {
       cVar2 = '\x05';
     }
     else {
       cVar2 = '\x04';
     }
-    DAT_0003c115 = (DAT_0003c104 & 0xf0) + cVar2;
+    IO8(0x3c115) = (IO8(0x3c104) & 0xf0) + cVar2;
     break;
   case 0xd:
-    if (DAT_0003c106 == 0x2f) {
+    if (IO8(0x3c106) == 0x2f) {
       cVar2 = '\x0f';
     }
-    else if (DAT_0003c106 == 0x4f) {
+    else if (IO8(0x3c106) == 0x4f) {
       cVar2 = '\x0e';
     }
-    else if (DAT_0003c106 == 0x6f) {
+    else if (IO8(0x3c106) == 0x6f) {
       cVar2 = '\f';
     }
-    else if (DAT_0003c106 == 0x70) {
+    else if (IO8(0x3c106) == 0x70) {
       cVar2 = '\v';
     }
     else {
       cVar2 = '\n';
     }
-    DAT_0003c116 = (DAT_0003c105 & 0xe0) + cVar2;
+    IO8(0x3c116) = (IO8(0x3c105) & 0xe0) + cVar2;
     break;
   case 0xe:
   case 0x10:
@@ -88,62 +89,62 @@ void update_mode_dependent_globals(void)
   case 0x22:
     break;
   case 0xf:
-    if ((DAT_0003c104 == 0x65) && (DAT_0003c106 == 0xee)) {
-      DAT_0003c115 = 'h';
+    if ((IO8(0x3c104) == 0x65) && (IO8(0x3c106) == 0xee)) {
+      IO8(0x3c115) = 'h';
     }
     break;
   case 0x11:
-    DAT_0003c115 = '`';
+    IO8(0x3c115) = '`';
     break;
   case 0x13:
   case 0x1b:
-    DAT_0003c115 = (DAT_0003c104 & 0xf) + 0x60;
+    IO8(0x3c115) = (IO8(0x3c104) & 0xf) + 0x60;
     break;
   case 0x14:
-    DAT_0003c115 = 'e';
+    IO8(0x3c115) = 'e';
     break;
   case 0x16:
-    DAT_0003c115 = 's';
-    DAT_0003c117 = (DAT_0003c106 & 0xe0) + 0x10;
+    IO8(0x3c115) = 's';
+    IO8(0x3c117) = (IO8(0x3c106) & 0xe0) + 0x10;
     break;
   case 0x18:
-    if (DAT_0003c105 == 0xb) {
-      DAT_0003c117 = '\x12';
+    if (IO8(0x3c105) == 0xb) {
+      IO8(0x3c117) = '\x12';
     }
     break;
   case 0x19:
-    if (DAT_0003c103 == 'I') {
-      DAT_0003c117 = '\r';
+    if (IO8(0x3c103) == 'I') {
+      IO8(0x3c117) = '\r';
     }
-    if (DAT_0003c103 == -0x7b) {
-      DAT_0003c117 = '\t';
+    if (IO8(0x3c103) == 0x85) {
+      IO8(0x3c117) = '\t';
     }
     break;
   case 0x1c:
-    DAT_0003c115 = 'c';
-    if (DAT_0003c10a == '8') {
-      DAT_0003c117 = -0x6f;
+    IO8(0x3c115) = 'c';
+    if (IO8(0x3c10a) == '8') {
+      IO8(0x3c117) = -0x6f;
     }
     break;
   case 0x1d:
   case 0x23:
   case 0x24:
-    DAT_0003c115 = 's';
+    IO8(0x3c115) = 's';
     break;
   case 0x1f:
-    DAT_0003c115 = (DAT_0003c104 & 0xf) + 0x50;
+    IO8(0x3c115) = (IO8(0x3c104) & 0xf) + 0x50;
     break;
   default:
   }
-  if (DAT_0003c12b == 0x33) {
-    DAT_0003c115 = -0x6e;
-    DAT_0003c116 = '\x03';
-    DAT_0003c118 = 0xc0;
-    if (DAT_0003c104 == 0x82) {
-      DAT_0003c117 = '\x12';
+  if (IO8(0x3c12b) == 0x33) {
+    IO8(0x3c115) = -0x6e;
+    IO8(0x3c116) = '\x03';
+    IO8(0x3c118) = 0xc0;
+    if (IO8(0x3c104) == 0x82) {
+      IO8(0x3c117) = '\x12';
     }
     else {
-      DAT_0003c117 = '\x13';
+      IO8(0x3c117) = '\x13';
     }
   }
   return;

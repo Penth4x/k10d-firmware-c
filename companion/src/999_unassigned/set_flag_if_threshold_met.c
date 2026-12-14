@@ -12,20 +12,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_if_threshold_met(int param_1,uint param_2)
 
 {
-  if ((((DAT_0003c127 & 8) == 0) || ((DAT_0003c126 & 8) != 0)) && ((DAT_0003c126 & 2) == 0)) {
+  if ((((IO8(0x3c127) & 8) == 0) || ((IO8(0x3c126) & 8) != 0)) && ((IO8(0x3c126) & 2) == 0)) {
     if ((param_1 == 1) && ((uint)DAT_000f9ddb + (uint)DAT_000f9de3 <= param_2 >> 2)) {
-      DAT_0003c5a2 = DAT_0003c5a2 | 1;
+      IO8(0x3c5a2) = IO8(0x3c5a2) | 1;
     }
   }
   else if ((param_1 == 1) && ((uint)DAT_000f9ddb <= param_2 >> 2)) {
-    DAT_0003c5a2 = DAT_0003c5a2 | 1;
+    IO8(0x3c5a2) = IO8(0x3c5a2) | 1;
   }
-  if ((DAT_0003c5a2 & 1) != 0) {
-    DAT_0003c5a2 = DAT_0003c5a2 | 2;
+  if ((IO8(0x3c5a2) & 1) != 0) {
+    IO8(0x3c5a2) = IO8(0x3c5a2) | 2;
   }
   return;
 }

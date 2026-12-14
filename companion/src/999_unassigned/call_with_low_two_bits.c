@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t call_with_low_two_bits(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  uVar1 = xor_with_low_nibble_shifted(DAT_0003c12e & 3);
+  uVar1 = xor_with_low_nibble_shifted(IO8(0x3c12e) & 3);
   return uVar1;
 }

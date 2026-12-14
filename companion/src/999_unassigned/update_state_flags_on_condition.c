@@ -11,26 +11,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_state_flags_on_condition(void)
 
 {
-  uint8_t uVar1;
+  undefined1 uVar1;
   
-  if ((DAT_0003c100 & 0xf8) == 0x30) {
-    DAT_0003c129 = DAT_0003c109 & 0x70 | DAT_0003c129 & 7;
-    if (DAT_0003c129 == 0x77) {
-      _DAT_0003c126 = 1;
+  if ((IO8(0x3c100) & 0xf8) == 0x30) {
+    IO8(0x3c129) = IO8(0x3c109) & 0x70 | IO8(0x3c129) & 7;
+    if (IO8(0x3c129) == 0x77) {
+      IO16(0x3c126) = 1;
     }
     else {
       set_flag_based_on_byte();
     }
-    uVar1 = DAT_0003c127;
-    _DAT_0003c126 = _DAT_0003c126 | 0x200;
-    if ((DAT_0003c107 & 0x20) != 0) {
-      _DAT_0003c126 = CONCAT11(DAT_0003c126,uVar1) | 0x400;
+    uVar1 = IO8(0x3c127);
+    IO16(0x3c126) = IO16(0x3c126) | 0x200;
+    if ((IO8(0x3c107) & 0x20) != 0) {
+      IO16(0x3c126) = CONCAT11(IO8(0x3c126),uVar1) | 0x400;
     }
   }
   return;

@@ -10,11 +10,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_state_and_clear_flag(void)
 
 {
-  DAT_0003c492 = 6;
-  DAT_0003c589 = DAT_0003c589 & 0xdf;
+  IO8(0x3c492) = 6;
+  IO8(0x3c589) = IO8(0x3c589) & 0xdf;
   return;
 }

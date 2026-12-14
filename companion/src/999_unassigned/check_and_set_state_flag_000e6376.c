@@ -12,17 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_set_state_flag_000e6376(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if (((((DAT_0003c066 & 1) == 0) && ((DAT_0003c32c & 2) != 0)) && ((DAT_0003c067 & 2) == 0)) &&
-     ((((DAT_0003c075 & 0xf) != 4 && ((DAT_0003c067 & 0x10) == 0)) && ((DAT_0003c075 & 0xf) != 0))))
+  if (((((IO8(0x3c066) & 1) == 0) && ((IO8(0x3c32c) & 2) != 0)) && ((IO8(0x3c067) & 2) == 0)) &&
+     ((((IO8(0x3c075) & 0xf) != 4 && ((IO8(0x3c067) & 0x10) == 0)) && ((IO8(0x3c075) & 0xf) != 0))))
   {
-    DAT_0003c066 = DAT_0003c066 | 0x10;
+    IO8(0x3c066) = IO8(0x3c066) | 0x10;
     uVar1 = 1;
   }
   return uVar1;

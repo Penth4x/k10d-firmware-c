@@ -13,38 +13,39 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void copy_and_update_flag_bytes(void)
 
 {
-  DAT_0003c441 = DAT_0003c440;
-  DAT_0003c445 = DAT_0003c444;
-  DAT_0003c472 = DAT_0003c471;
-  DAT_0003c448 = DAT_0003c447;
-  DAT_0003c44b = DAT_0003c44a;
-  DAT_0003c462 = DAT_0003c461;
-  DAT_0003c465 = DAT_0003c464;
-  _DAT_0003c49c = _DAT_0003c126;
-  DAT_0003c3cf = DAT_0003c390;
-  if ((DAT_0003c4de & 1) == 0) {
-    DAT_0003c4d7 = DAT_0003c4d7 & 0xfb;
+  IO8(0x3c441) = IO8(0x3c440);
+  IO8(0x3c445) = IO8(0x3c444);
+  IO8(0x3c472) = IO8(0x3c471);
+  IO8(0x3c448) = IO8(0x3c447);
+  IO8(0x3c44b) = IO8(0x3c44a);
+  IO8(0x3c462) = IO8(0x3c461);
+  IO8(0x3c465) = IO8(0x3c464);
+  IO16(0x3c49c) = IO16(0x3c126);
+  IO8(0x3c3cf) = IO8(0x3c390);
+  if ((IO8(0x3c4de) & 1) == 0) {
+    IO8(0x3c4d7) = IO8(0x3c4d7) & 0xfb;
   }
   else {
-    DAT_0003c4d7 = DAT_0003c4d7 | 4;
+    IO8(0x3c4d7) = IO8(0x3c4d7) | 4;
   }
-  if ((DAT_0003c4df & 8) == 0) {
-    DAT_0003c4d7 = DAT_0003c4d7 & 0xf7;
-  }
-  else {
-    DAT_0003c4d7 = DAT_0003c4d7 | 8;
-  }
-  if ((DAT_0003c394 & 0x10) == 0) {
-    DAT_0003c4db = DAT_0003c4db & 0xbf;
+  if ((IO8(0x3c4df) & 8) == 0) {
+    IO8(0x3c4d7) = IO8(0x3c4d7) & 0xf7;
   }
   else {
-    DAT_0003c4db = DAT_0003c4db | 0x40;
+    IO8(0x3c4d7) = IO8(0x3c4d7) | 8;
+  }
+  if ((IO8(0x3c394) & 0x10) == 0) {
+    IO8(0x3c4db) = IO8(0x3c4db) & 0xbf;
+  }
+  else {
+    IO8(0x3c4db) = IO8(0x3c4db) | 0x40;
   }
   return;
 }

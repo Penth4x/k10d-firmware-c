@@ -12,14 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_machine_000cb842(void)
 
 {
   uint uVar1;
   
-  if (DAT_0003ce10 < 0xd) {
-    uVar1 = (uint)DAT_0003ce10;
+  if (IO8(0x3ce10) < 0xd) {
+    uVar1 = (uint)IO8(0x3ce10);
   }
   else {
     uVar1 = 1;

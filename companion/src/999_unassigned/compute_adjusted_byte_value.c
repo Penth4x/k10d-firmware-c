@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint compute_adjusted_byte_value(void)
 
@@ -21,7 +22,7 @@ uint compute_adjusted_byte_value(void)
   int iVar2;
   
   uVar1 = 0x70;
-  if ((DAT_0003c127 & 8) != 0) {
+  if ((IO8(0x3c127) & 8) != 0) {
     uVar1 = DAT_000f9ddd & 7;
     if ((DAT_000f9ddd & 0x80) != 0) {
       uVar1 = -uVar1;

@@ -13,22 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flags_and_dispatch(void)
 
 {
-  DAT_0003c410 = DAT_0003c410 & 0xbf;
-  DAT_0003c4db = DAT_0003c4db & 0xed;
-  DAT_0003c4a6 = 0;
-  if (DAT_0003c3c8 == '\0') {
+  IO8(0x3c410) = IO8(0x3c410) & 0xbf;
+  IO8(0x3c4db) = IO8(0x3c4db) & 0xed;
+  IO8(0x3c4a6) = 0;
+  if (IO8(0x3c3c8) == '\0') {
     compute_and_store_offset(__frv_reg_unset(4));
   }
-  else if (DAT_0003c3ac == '\0') {
+  else if (IO8(0x3c3ac) == '\0') {
     compute_aligned_offset_and_call(__frv_reg_unset(4));
   }
   else {
     compute_clamped_offset_value_000c8826(__frv_reg_unset(4));
   }
-  DAT_0003c485 = DAT_0003c484;
+  IO8(0x3c485) = IO8(0x3c484);
   return;
 }

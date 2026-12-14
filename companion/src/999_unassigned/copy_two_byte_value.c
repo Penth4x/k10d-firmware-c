@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_two_byte_value(void)
 
 {
-  DAT_0003c49e = DAT_0003f328;
-  DAT_0003c49f = DAT_0003f328;
+  IO8(0x3c49e) = IO8(0x3f328);
+  IO8(0x3c49f) = IO8(0x3f328);
   return;
 }

@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void write_two_words_to_param_offset_000f22a4(int param_1)
 
 {
-  *(uint16_t *)(param_1 * 2 + 0x3d000) = _DAT_0003c810;
-  *(uint16_t *)(param_1 * 2 + 0x3d800) = _DAT_0003c812;
+  *(undefined2 *)(param_1 * 2 + 0x3d000) = IO16(0x3c810);
+  *(undefined2 *)(param_1 * 2 + 0x3d800) = IO16(0x3c812);
   return;
 }

@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void decode_two_nibble_indices(int param_1)
 
@@ -23,11 +24,11 @@ void decode_two_nibble_indices(int param_1)
   
   bVar1 = false;
   bVar2 = false;
-  DAT_0003c4b0 = 0;
-  DAT_0003c4b4 = 0;
-  DAT_0003c4b8 = 0;
-  DAT_0003c4bc = 0;
-  if (DAT_0003c3ac == '\0') {
+  IO8(0x3c4b0) = 0;
+  IO8(0x3c4b4) = 0;
+  IO8(0x3c4b8) = 0;
+  IO8(0x3c4bc) = 0;
+  if (IO8(0x3c3ac) == '\0') {
     uVar4 = (byte)((uint8_t *)&DAT_000fa83b)[param_1] & 0xf;
     uVar5 = (uint)((byte)((uint8_t *)&DAT_000fa83b)[param_1] >> 4);
     if (param_1 < 7) {
@@ -51,16 +52,16 @@ void decode_two_nibble_indices(int param_1)
                ((uint8_t *)&DAT_000faaeb)[uVar4]);
   or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faafa)[uVar5],((uint8_t *)&DAT_000fab09)[uVar5],((uint8_t *)&DAT_000fab18)[uVar5],
                ((uint8_t *)&DAT_000fab27)[uVar5]);
-  bVar3 = DAT_0003c4b4 | 8;
+  bVar3 = IO8(0x3c4b4) | 8;
   if (bVar1) {
-    DAT_0003c4b0 = DAT_0003c4b0 | 1;
+    IO8(0x3c4b0) = IO8(0x3c4b0) | 1;
   }
   else if (bVar2) {
-    DAT_0003c4b0 = DAT_0003c4b0 | 1;
-    DAT_0003c4bc = DAT_0003c4bc | 1;
-    DAT_0003c4b1 = DAT_0003c4b1 | 0x80;
-    bVar3 = DAT_0003c4b4 | 9;
+    IO8(0x3c4b0) = IO8(0x3c4b0) | 1;
+    IO8(0x3c4bc) = IO8(0x3c4bc) | 1;
+    IO8(0x3c4b1) = IO8(0x3c4b1) | 0x80;
+    bVar3 = IO8(0x3c4b4) | 9;
   }
-  DAT_0003c4b4 = bVar3;
+  IO8(0x3c4b4) = bVar3;
   return;
 }

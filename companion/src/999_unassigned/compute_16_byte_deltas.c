@@ -17,13 +17,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 int compute_16_byte_deltas(short param_1)
 
 {
-  uint8_t uVar1;
+  undefined1 uVar1;
   short sVar2;
   uint uVar3;
   uint uVar4;
@@ -34,19 +35,19 @@ int compute_16_byte_deltas(short param_1)
   uint uVar9;
   
   iVar8 = 0;
-  sVar2 = _DAT_0003c562 - (ushort)DAT_0003c568;
+  sVar2 = IO16(0x3c562) - (ushort)IO8(0x3c568);
   iVar6 = 0;
   do {
     if (param_1 == 2) {
-      uVar1 = *(uint8_t *)(iVar6 + 0x3c6b0);
+      uVar1 = *(undefined1 *)(iVar6 + 0x3c6b0);
     }
     else {
-      uVar1 = *(uint8_t *)(iVar6 + 0x3c6a0);
+      uVar1 = *(undefined1 *)(iVar6 + 0x3c6a0);
     }
     uVar3 = clamp_value_to_range_000d9ac0(uVar1,0x10,0xd0);
     uVar7 = (uVar3 & 0xffff) - 0x10 & 0xffff;
     uVar3 = FUN_000c28e2(uVar7);
-    uVar4 = clamp_value_to_range_000d9ac0(*(uint8_t *)(iVar6 + 0x3c550),0x10,0xd0);
+    uVar4 = clamp_value_to_range_000d9ac0(*(undefined1 *)(iVar6 + 0x3c550),0x10,0xd0);
     uVar9 = (uVar4 & 0xffff) - 0x10 & 0xffff;
     uVar4 = FUN_000c28e2(uVar9);
     if (uVar4 < uVar3) {

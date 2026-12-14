@@ -13,20 +13,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void wait_for_exit_condition(void)
 
 {
-  _DAT_0003c1e8 = 0;
+  byte bVar1;
+  
+  IO16(0x3c1e8) = 0;
   while( true ) {
-    if (((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) {
-      do {
-      } while ((DAT_00000057 & 4) == 0);
-      DAT_00000057 = DAT_00000057 & 0xfb;
-      if ((DAT_0003c1ed & 0x10) == 0) {
-        if (_DAT_0003c1e8 == 0x275) {
+    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+      bVar1 = IO8(0x57);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x57);
+      }
+      bVar1 = IO8(0x57);
+      IO8(0x57) = bVar1 & 0xfb;
+      if ((IO8(0x3c1ed) & 0x10) == 0) {
+        if (IO16(0x3c1e8) == 0x275) {
           set_two_byte_state_flags();
         }
         initialize_state_block(1000);
@@ -38,14 +44,15 @@ void wait_for_exit_condition(void)
     else {
       call_subroutine_with_mode_delay();
     }
-    if ((DAT_00000001 & 4) != 0) break;
-    _DAT_0003c1e8 = _DAT_0003c1e8 + 1;
-    if (0x275 < _DAT_0003c1e8) {
+    bVar1 = IO8(0x1);
+    if ((bVar1 & 4) != 0) break;
+    IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
+    if (0x275 < IO16(0x3c1e8)) {
 LAB_000ec61c:
       clear_bit_in_dat_0003c00b();
       return;
     }
   }
-  DAT_0003c1eb = DAT_0003c1eb & 0xf7;
+  IO8(0x3c1eb) = IO8(0x3c1eb) & 0xf7;
   goto LAB_000ec61c;
 }

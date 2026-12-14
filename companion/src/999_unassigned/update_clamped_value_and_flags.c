@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,45 +25,45 @@ void update_clamped_value_and_flags(void)
   int iVar2;
   
   bVar1 = false;
-  if ((DAT_0003c129 & 1) == 0) {
-    iVar2 = ((uint)DAT_0003c564 + (uint)DAT_0003c565) - (uint)_DAT_0003c562;
-    if ((uint)DAT_0003c564 + (uint)DAT_0003c565 != (uint)_DAT_0003c562) {
+  if ((IO8(0x3c129) & 1) == 0) {
+    iVar2 = ((uint)IO8(0x3c564) + (uint)IO8(0x3c565)) - (uint)IO16(0x3c562);
+    if ((uint)IO8(0x3c564) + (uint)IO8(0x3c565) != (uint)IO16(0x3c562)) {
       bVar1 = true;
-      if (iVar2 < (int)-(uint)DAT_0003c3ad) {
-        iVar2 = -(uint)DAT_0003c3ad;
+      if (iVar2 < (int)-(uint)IO8(0x3c3ad)) {
+        iVar2 = -(uint)IO8(0x3c3ad);
       }
     }
-    if ((DAT_0003c581 & 0x40) == 0) {
+    if ((IO8(0x3c581) & 0x40) == 0) {
       if (bVar1) {
-        DAT_0003c566 = (signed char)iVar2 + DAT_0003c566;
-        if (DAT_0003c3ae < DAT_0003c566) {
-          DAT_0003c566 = DAT_0003c3ae;
+        IO8(0x3c566) = (signed char)iVar2 + IO8(0x3c566);
+        if (IO8(0x3c3ae) < IO8(0x3c566)) {
+          IO8(0x3c566) = IO8(0x3c3ae);
         }
-        if (DAT_0003c566 < DAT_0003c3ad) {
-          DAT_0003c566 = DAT_0003c3ad;
+        if (IO8(0x3c566) < IO8(0x3c3ad)) {
+          IO8(0x3c566) = IO8(0x3c3ad);
         }
-        if ((DAT_0003c4de & 0x20) == 0) {
-          DAT_0003c568 = DAT_0003c48a + DAT_0003c566 + DAT_0003c569;
-          DAT_0003c56a = (DAT_0003c48a + DAT_0003c566 + DAT_0003c569) - DAT_0003c48d;
-          DAT_0003c56b = (DAT_0003c48a + DAT_0003c566 + DAT_0003c569) - DAT_0003c48d;
-          if ((DAT_0003c589 & 1) != 0) {
-            DAT_0003c56a = DAT_0003c56a + DAT_0003c567;
+        if ((IO8(0x3c4de) & 0x20) == 0) {
+          IO8(0x3c568) = IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569);
+          IO8(0x3c56a) = (IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569)) - IO8(0x3c48d);
+          IO8(0x3c56b) = (IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569)) - IO8(0x3c48d);
+          if ((IO8(0x3c589) & 1) != 0) {
+            IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
           }
         }
         else {
-          DAT_0003c568 = DAT_0003c566 + 0x40 + DAT_0003c569;
-          DAT_0003c56a = DAT_0003c566 + 0x40 + DAT_0003c569;
-          DAT_0003c56b = DAT_0003c566 + 0x40 + DAT_0003c569;
+          IO8(0x3c568) = IO8(0x3c566) + 0x40 + IO8(0x3c569);
+          IO8(0x3c56a) = IO8(0x3c566) + 0x40 + IO8(0x3c569);
+          IO8(0x3c56b) = IO8(0x3c566) + 0x40 + IO8(0x3c569);
         }
-        DAT_0003c580 = DAT_0003c580 & 0xf3;
-        DAT_0003c581 = DAT_0003c581 & 0xf3;
+        IO8(0x3c580) = IO8(0x3c580) & 0xf3;
+        IO8(0x3c581) = IO8(0x3c581) & 0xf3;
         FUN_000c145c();
         dispatch_on_state_value_000c3740();
       }
     }
     else {
-      DAT_0003c566 = DAT_0003c57f;
-      DAT_0003c580 = DAT_0003c580 & 0xf3;
+      IO8(0x3c566) = IO8(0x3c57f);
+      IO8(0x3c580) = IO8(0x3c580) & 0xf3;
       FUN_000c145c();
       dispatch_on_state_value_000c3740();
     }

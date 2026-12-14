@@ -12,20 +12,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_clear_status_bits(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if (((((DAT_0003c022 & 4) != 0) || ((DAT_0003c123 & 0x80) != 0)) || ((DAT_0003c123 & 0x20) != 0))
-     || ((((DAT_0003c331 & 0x10) != 0 || ((DAT_0003c395 & 1) != 0)) || ((DAT_0003c022 & 8) != 0))))
+  if (((((IO8(0x3c022) & 4) != 0) || ((IO8(0x3c123) & 0x80) != 0)) || ((IO8(0x3c123) & 0x20) != 0))
+     || ((((IO8(0x3c331) & 0x10) != 0 || ((IO8(0x3c395) & 1) != 0)) || ((IO8(0x3c022) & 8) != 0))))
   {
     uVar1 = 1;
   }
-  if ((DAT_0003c331 & 0x10) != 0) {
-    DAT_0003c331 = DAT_0003c331 & 0xef;
+  if ((IO8(0x3c331) & 0x10) != 0) {
+    IO8(0x3c331) = IO8(0x3c331) & 0xef;
   }
   return uVar1;
 }

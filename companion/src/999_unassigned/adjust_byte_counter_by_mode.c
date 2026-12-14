@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void adjust_byte_counter_by_mode(void)
 
@@ -20,29 +21,29 @@ void adjust_byte_counter_by_mode(void)
   signed char cVar1;
   int iVar2;
   
-  cVar1 = DAT_0003cc93;
-  if ((DAT_0003cb9b & 0xf) == 9) {
-    DAT_0003cc94 = 5;
-    DAT_0003cc93 = DAT_0003cc93 + -5;
+  cVar1 = IO8(0x3cc93);
+  if ((IO8(0x3cb9b) & 0xf) == 9) {
+    IO8(0x3cc94) = 5;
+    IO8(0x3cc93) = IO8(0x3cc93) + -5;
   }
   else {
-    DAT_0003cc94 = 0;
+    IO8(0x3cc94) = 0;
   }
-  if ((DAT_0003cb9b & 0xf) == 6) {
-    DAT_0003cc94 = 0xfb;
-    DAT_0003cc93 = DAT_0003cc93 + -5;
+  if ((IO8(0x3cb9b) & 0xf) == 6) {
+    IO8(0x3cc94) = 0xfb;
+    IO8(0x3cc93) = IO8(0x3cc93) + -5;
   }
-  if (((DAT_0003ce06 & 4) != 0) && ((DAT_0003cbef & 0x40) == 0)) {
-    iVar2 = (int)DAT_0003cc95;
-    if (DAT_0003cc95 < '\0') {
+  if (((IO8(0x3ce06) & 4) != 0) && ((IO8(0x3cbef) & 0x40) == 0)) {
+    iVar2 = (int)IO8(0x3cc95);
+    if (IO8(0x3cc95) < '\0') {
       iVar2 = iVar2 + -1;
     }
     iVar2 = iVar2 >> 1;
-    DAT_0003cc94 = (uint8_t)iVar2;
+    IO8(0x3cc94) = (undefined1)iVar2;
     if (iVar2 < 0) {
       iVar2 = -iVar2;
     }
-    DAT_0003cc93 = cVar1 - (signed char)iVar2;
+    IO8(0x3cc93) = cVar1 - (signed char)iVar2;
   }
   return;
 }

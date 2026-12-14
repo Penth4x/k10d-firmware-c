@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -30,16 +31,16 @@ void accumulate_signed_offset_adjustments(void)
   int iVar7;
   int iVar8;
   
-  _DAT_0003cc2c = _DAT_0003cd40 + -0x100;
-  if ((DAT_0003cbef & 0x20) == 0) {
-    iVar7 = (int)_DAT_0003f24c + (int)_DAT_0003f1be >> 2;
+  IO16(0x3cc2c) = IO16(0x3cd40) + -0x100;
+  if ((IO8(0x3cbef) & 0x20) == 0) {
+    iVar7 = (int)IO16(0x3f24c) + (int)IO16(0x3f1be) >> 2;
     iVar8 = 0;
     iVar4 = 0;
     do {
       pcVar1 = (signed char *)(iVar4 + 0x3f1a0);
-      cVar6 = DAT_0003c12b;
-      if (((*pcVar1 != '\x01') && (cVar6 = DAT_0003c12a, *pcVar1 != '\x02')) &&
-         (cVar6 = DAT_0003c113, *pcVar1 != '\x04')) break;
+      cVar6 = IO8(0x3c12b);
+      if (((*pcVar1 != '\x01') && (cVar6 = IO8(0x3c12a), *pcVar1 != '\x02')) &&
+         (cVar6 = IO8(0x3c113), *pcVar1 != '\x04')) break;
       if ((*(signed char *)(iVar4 + 0x3f1a1) != '\0') && (*(signed char *)(iVar4 + 0x3f1a1) == cVar6)) {
         iVar7 = iVar7 + ((int)*(short *)(iVar8 * 4 + 0x3f1a2) >> 2);
         break;
@@ -47,31 +48,31 @@ void accumulate_signed_offset_adjustments(void)
       iVar8 = iVar8 + 1;
       iVar4 = iVar4 + 4;
     } while (iVar4 < 0x10);
-    if (((DAT_0003f3e1 & 0x80) == 0) && (_DAT_0003cef0 < 9)) {
-      iVar7 = iVar7 - (uint)DAT_0003f1bc;
+    if (((IO8(0x3f3e1) & 0x80) == 0) && (IO16(0x3cef0) < 9)) {
+      iVar7 = iVar7 - (uint)IO8(0x3f1bc);
     }
     sVar3 = clamp_signed_value(iVar7);
-    _DAT_0003cc2c = _DAT_0003cc2c + sVar3;
+    IO16(0x3cc2c) = IO16(0x3cc2c) + sVar3;
   }
-  if (((DAT_0003f25a & 1) != 0) && ((DAT_0003cbef & 0x20) == 0)) {
-    uVar5 = (uint)(DAT_0003cd47 >> 1);
-    uVar2 = DAT_0003ccd6 + 2;
-    if ((uVar2 < uVar5) && (((DAT_0003cb9b & 0x1f) == 0x15 || ((DAT_0003cbd4 & 2) != 0)))) {
+  if (((IO8(0x3f25a) & 1) != 0) && ((IO8(0x3cbef) & 0x20) == 0)) {
+    uVar5 = (uint)(IO8(0x3cd47) >> 1);
+    uVar2 = IO8(0x3ccd6) + 2;
+    if ((uVar2 < uVar5) && (((IO8(0x3cb9b) & 0x1f) == 0x15 || ((IO8(0x3cbd4) & 2) != 0)))) {
       uVar2 = uVar5 - uVar2;
-      iVar4 = (int)DAT_0003cd2a;
+      iVar4 = (int)IO8(0x3cd2a);
     }
-    else if ((uVar2 < uVar5) || (((DAT_0003cb9b & 0x1f) != 0x1a && ((DAT_0003cbd4 & 2) == 0)))) {
+    else if ((uVar2 < uVar5) || (((IO8(0x3cb9b) & 0x1f) != 0x1a && ((IO8(0x3cbd4) & 2) == 0)))) {
       iVar4 = 0;
     }
     else {
       uVar2 = uVar2 - uVar5;
-      iVar4 = (int)DAT_0003cd2b;
+      iVar4 = (int)IO8(0x3cd2b);
     }
     if (iVar4 < 0) {
-      sVar3 = divide_two_integers(uVar2 * iVar4 * 4,DAT_0003cd47);
-      _DAT_0003cc2c = _DAT_0003cc2c + sVar3;
+      sVar3 = divide_two_integers(uVar2 * iVar4 * 4,IO8(0x3cd47));
+      IO16(0x3cc2c) = IO16(0x3cc2c) + sVar3;
     }
   }
-  _DAT_0003cbf0 = _DAT_0003cbf0 + _DAT_0003cc2c;
+  IO16(0x3cbf0) = IO16(0x3cbf0) + IO16(0x3cc2c);
   return;
 }

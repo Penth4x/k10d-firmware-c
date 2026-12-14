@@ -14,39 +14,40 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void copy_two_record_blocks(void)
 
 {
-  uint16_t *puVar1;
-  uint16_t *puVar2;
+  undefined2 *puVar1;
+  undefined2 *puVar2;
   int iVar3;
   int iVar4;
   
-  if (((DAT_0003f282 & 0x20) != 0) && (_DAT_0003ce42 != 0)) {
-    if ((uint16_t *)(_DAT_0003ce42 | 0x30000) < (uint16_t *)0x3fc00) {
+  if (((IO8(0x3f282) & 0x20) != 0) && (IO16(0x3ce42) != 0)) {
+    if ((undefined2 *)(IO16(0x3ce42) | 0x30000) < (undefined2 *)0x3fc00) {
       iVar4 = 2;
       iVar3 = 0;
-      puVar1 = (uint16_t *)(_DAT_0003ce42 | 0x30000);
+      puVar1 = (undefined2 *)(IO16(0x3ce42) | 0x30000);
       do {
         puVar2 = puVar1;
-        *puVar2 = *(uint16_t *)(*(ushort *)(iVar3 + 0x3ce44) | 0x30000);
-        puVar2[1] = *(uint16_t *)(*(ushort *)(iVar3 + 0x3ce46) | 0x30000);
-        puVar2[2] = *(uint16_t *)(*(ushort *)(iVar3 + 0x3ce48) | 0x30000);
+        *puVar2 = *(undefined2 *)(*(ushort *)(iVar3 + 0x3ce44) | 0x30000);
+        puVar2[1] = *(undefined2 *)(*(ushort *)(iVar3 + 0x3ce46) | 0x30000);
+        puVar2[2] = *(undefined2 *)(*(ushort *)(iVar3 + 0x3ce48) | 0x30000);
         iVar3 = iVar3 + 6;
         iVar4 = iVar4 + -1;
         puVar1 = puVar2 + 3;
       } while (0 < iVar4);
-      puVar2[3] = _DAT_0003ce34;
-      _DAT_0003ce42 = (short)puVar2 + 10;
-      puVar2[4] = _DAT_0003ce60;
-      if (_DAT_0003ce50 != 0) {
-        puVar2[-4] = (_DAT_0003ce60 + _DAT_0003ce50) - _DAT_0003ce52;
+      puVar2[3] = IO16(0x3ce34);
+      IO16(0x3ce42) = (short)puVar2 + 10;
+      puVar2[4] = IO16(0x3ce60);
+      if (IO16(0x3ce50) != 0) {
+        puVar2[-4] = (IO16(0x3ce60) + IO16(0x3ce50)) - IO16(0x3ce52);
       }
     }
-    _DAT_0003ce50 = 0;
+    IO16(0x3ce50) = 0;
   }
   return;
 }

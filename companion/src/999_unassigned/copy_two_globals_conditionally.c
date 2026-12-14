@@ -12,14 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_two_globals_conditionally(void)
 
 {
-  DAT_0003c565 = DAT_0003c480;
-  DAT_0003c564 = DAT_0003c571;
-  if ((DAT_0003c127 & 8) != 0) {
-    DAT_0003c564 = clamp_value_and_set_flags_000c6682(DAT_0003c480,DAT_0003c570,DAT_0003c571);
+  IO8(0x3c565) = IO8(0x3c480);
+  IO8(0x3c564) = IO8(0x3c571);
+  if ((IO8(0x3c127) & 8) != 0) {
+    IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c480),IO8(0x3c570),IO8(0x3c571));
   }
   return;
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_byte_array_fields(void)
 
@@ -42,9 +43,9 @@ void clear_byte_array_fields(void)
     iVar2 = iVar2 + 5;
     iVar3 = iVar3 + -1;
   } while (0 < iVar3);
-  DAT_0003cbef = 0;
-  DAT_0003cc6c = 0;
-  DAT_0003cc6f = 0;
+  IO8(0x3cbef) = 0;
+  IO8(0x3cc6c) = 0;
+  IO8(0x3cc6f) = 0;
   clear_six_word_globals_000d41b0();
   return;
 }

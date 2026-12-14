@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void call_with_shifted_dat_bit(void)
 
 {
-  set_status_flag_and_notify((DAT_0003ce02 & 0x3f) >> 5);
+  set_status_flag_and_notify((IO8(0x3ce02) & 0x3f) >> 5);
   return;
 }

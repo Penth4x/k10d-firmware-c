@@ -11,25 +11,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_state_on_control_char(void)
 
 {
-  if (DAT_0003c493 == '\b') {
-    DAT_0003c493 = -1;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  if (IO8(0x3c493) == '\b') {
+    IO8(0x3c493) = -1;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
   }
-  else if (DAT_0003c493 == '\t') {
-    DAT_0003c493 = -1;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  else if (IO8(0x3c493) == '\t') {
+    IO8(0x3c493) = -1;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
   }
-  else if (DAT_0003c493 == '\n') {
-    DAT_0003c493 = -1;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  else if (IO8(0x3c493) == '\n') {
+    IO8(0x3c493) = -1;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
   }
-  DAT_0003c492 = 4;
+  IO8(0x3c492) = 4;
   return;
 }

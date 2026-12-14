@@ -20,12 +20,16 @@
 uint poll_flag_and_return_bits(void)
 
 {
-  clear_bit3_and_halt(_DAT_0003cf0a | 8);
+  byte bVar1;
+  
+  clear_bit3_and_halt(IO16(0x3cf0a) | 8);
   dispatch_param_to_callees(0);
   IO16(0x48) = 0x200;
   IO16(0x4e) = 0x803;
-  do {
-    if ((DAT_00000005 & 0x80) == 0) break;
-  } while ((_DAT_0000004f & 0x4000000) == 0);
-  return (_DAT_0000004f & 7) >> 2;
+  bVar1 = IO8(0x5);
+  while (((bVar1 & 0x80) != 0 && (bVar1 = IO8(0x4f), (bVar1 & 4) == 0))) {
+    bVar1 = IO8(0x5);
+  }
+  bVar1 = IO8(0x4f);
+  return (bVar1 & 7) >> 2;
 }

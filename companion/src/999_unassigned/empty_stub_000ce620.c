@@ -9,6 +9,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void empty_stub_000ce620(void)
 

@@ -14,28 +14,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_byte_and_send_000e1af0(void)
 
 {
-  if ((((DAT_0003c126 & 0x20) != 0) && ((DAT_0003c143 & 0x40) != 0)) || ((DAT_00000008 & 2) != 0)) {
-    if (((DAT_0003c193 & 0x80) == 0) && ((DAT_0003c021 & 2) == 0)) {
-      DAT_0003c130 = DAT_0003c130 & 0xef;
+  byte bVar1;
+  
+  if ((((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) ||
+     (bVar1 = IO8(0x8), (bVar1 & 2) != 0)) {
+    if (((IO8(0x3c193) & 0x80) == 0) && ((IO8(0x3c021) & 2) == 0)) {
+      IO8(0x3c130) = IO8(0x3c130) & 0xef;
     }
     else {
-      DAT_0003c130 = DAT_0003c130 | 0x10;
+      IO8(0x3c130) = IO8(0x3c130) | 0x10;
     }
-    if ((DAT_0003c030 & 1) == 0) {
-      DAT_0003c130 = DAT_0003c130 | 0x20;
-    }
-    else {
-      DAT_0003c130 = DAT_0003c130 & 0xdf;
-    }
-    if ((DAT_0003ce00 & 0x40) == 0) {
-      DAT_0003c130 = DAT_0003c130 & 0xbf;
+    if ((IO8(0x3c030) & 1) == 0) {
+      IO8(0x3c130) = IO8(0x3c130) | 0x20;
     }
     else {
-      DAT_0003c130 = DAT_0003c130 | 0x40;
+      IO8(0x3c130) = IO8(0x3c130) & 0xdf;
+    }
+    if ((IO8(0x3ce00) & 0x40) == 0) {
+      IO8(0x3c130) = IO8(0x3c130) & 0xbf;
+    }
+    else {
+      IO8(0x3c130) = IO8(0x3c130) | 0x40;
     }
   }
   send_two_byte_command_with_payload(0x89,0x26,(void *)&DAT_0003c130,1);

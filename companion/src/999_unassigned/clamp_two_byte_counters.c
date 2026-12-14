@@ -21,18 +21,21 @@ void clamp_two_byte_counters(void)
 {
   signed char cVar1;
   
-  if ((DAT_0003c04e < cRam000000b6) && (DAT_0003c04e + 1 < (int)cRam000000b6)) {
-    DAT_0003c04e = cRam000000b6;
+  cVar1 = IO8(0xb3);
+  if ((IO8(0x3c04e) < cVar1) && (cVar1 = IO8(0xb3), IO8(0x3c04e) + 1 < (int)cVar1)) {
+    IO8(0x3c04e) = IO8(0xb3);
   }
-  if ((cRam000000b6 < DAT_0003c04e) && ((int)cRam000000b6 < DAT_0003c04e + -1)) {
-    DAT_0003c04e = cRam000000b6;
+  cVar1 = IO8(0xb3);
+  if ((cVar1 < IO8(0x3c04e)) && (cVar1 = IO8(0xb3), (int)cVar1 < IO8(0x3c04e) + -1)) {
+    IO8(0x3c04e) = IO8(0xb3);
   }
   cVar1 = IO8(0xb2);
-  if ((DAT_0003c04f < cVar1) && (DAT_0003c04f + 1 < (int)cVar1)) {
-    DAT_0003c04f = cVar1;
+  if ((IO8(0x3c04f) < cVar1) && (cVar1 = IO8(0xb2), IO8(0x3c04f) + 1 < (int)cVar1)) {
+    IO8(0x3c04f) = IO8(0xb2);
   }
-  if ((cVar1 < DAT_0003c04f) && ((int)cVar1 < DAT_0003c04f + -1)) {
-    DAT_0003c04f = cVar1;
+  cVar1 = IO8(0xb2);
+  if ((cVar1 < IO8(0x3c04f)) && (cVar1 = IO8(0xb2), (int)cVar1 < IO8(0x3c04f) + -1)) {
+    IO8(0x3c04f) = IO8(0xb2);
   }
   return;
 }

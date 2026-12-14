@@ -13,40 +13,41 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_status_flag_bits(void)
 
 {
-  if ((DAT_0003c021 & 1) == 0) {
-    DAT_0003c373 = 0;
+  if ((IO8(0x3c021) & 1) == 0) {
+    IO8(0x3c373) = 0;
   }
-  else if ((DAT_0003c127 & 1) == 0) {
-    if (((DAT_0003c126 & 2) == 0) && (((DAT_0003c127 & 2) != 0 || ((DAT_0003c127 & 4) != 0)))) {
-      DAT_0003c373 = 0;
+  else if ((IO8(0x3c127) & 1) == 0) {
+    if (((IO8(0x3c126) & 2) == 0) && (((IO8(0x3c127) & 2) != 0 || ((IO8(0x3c127) & 4) != 0)))) {
+      IO8(0x3c373) = 0;
     }
-    else if (DAT_0003c461 == '\x02') {
-      DAT_0003c373 = 2;
+    else if (IO8(0x3c461) == '\x02') {
+      IO8(0x3c373) = 2;
     }
     else {
-      DAT_0003c373 = 1;
+      IO8(0x3c373) = 1;
     }
   }
   else {
-    DAT_0003c373 = 0;
+    IO8(0x3c373) = 0;
   }
-  if (DAT_0003c464 == '\0') {
-    if ((((DAT_0003c127 & 4) != 0) || ((DAT_0003c127 & 2) != 0)) || ((DAT_0003c127 & 1) != 0)) {
-      DAT_0003c373 = DAT_0003c373 | 0x20;
+  if (IO8(0x3c464) == '\0') {
+    if ((((IO8(0x3c127) & 4) != 0) || ((IO8(0x3c127) & 2) != 0)) || ((IO8(0x3c127) & 1) != 0)) {
+      IO8(0x3c373) = IO8(0x3c373) | 0x20;
     }
   }
-  else if (DAT_0003c464 == '\x01') {
-    DAT_0003c373 = DAT_0003c373 | 0x20;
+  else if (IO8(0x3c464) == '\x01') {
+    IO8(0x3c373) = IO8(0x3c373) | 0x20;
   }
-  else if (((DAT_0003c127 & 4) == 0) && ((DAT_0003c127 & 2) == 0)) {
-    DAT_0003c373 = DAT_0003c373 | 0x10;
+  else if (((IO8(0x3c127) & 4) == 0) && ((IO8(0x3c127) & 2) == 0)) {
+    IO8(0x3c373) = IO8(0x3c373) | 0x10;
   }
   else {
-    DAT_0003c373 = DAT_0003c373 | 0x20;
+    IO8(0x3c373) = IO8(0x3c373) | 0x20;
   }
   return;
 }

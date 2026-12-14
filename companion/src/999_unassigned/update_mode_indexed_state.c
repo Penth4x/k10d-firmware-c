@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,15 +24,15 @@ uint update_mode_indexed_state(void)
   uint uVar3;
   
   uVar2 = (uint)DAT_000f9dec;
-  bVar1 = DAT_0003c580 | 0x10;
-  if ((DAT_0003c127 & 8) != 0) {
-    uVar2 = (uint)(byte)((uint8_t *)&DAT_000f90e0)[DAT_0003c102 & 7];
+  bVar1 = IO8(0x3c580) | 0x10;
+  if ((IO8(0x3c127) & 8) != 0) {
+    uVar2 = (uint)(byte)((uint8_t *)&DAT_000f90e0)[IO8(0x3c102) & 7];
     if (uVar2 != 0x38) {
-      bVar1 = DAT_0003c580 & 0xef;
+      bVar1 = IO8(0x3c580) & 0xef;
     }
-    DAT_0003c580 = bVar1;
-    uVar3 = (DAT_0003c102 & 0xf8) >> 1;
-    bVar1 = DAT_0003c580;
+    IO8(0x3c580) = bVar1;
+    uVar3 = (IO8(0x3c102) & 0xf8) >> 1;
+    bVar1 = IO8(0x3c580);
     if (uVar3 < 0x21) {
       uVar2 = uVar2 - 8;
     }
@@ -39,7 +40,7 @@ uint update_mode_indexed_state(void)
       uVar2 = (uVar2 + uVar3) - 0x28;
     }
   }
-  DAT_0003c580 = bVar1;
-  _DAT_0003c598 = (short)uVar2;
+  IO8(0x3c580) = bVar1;
+  IO16(0x3c598) = (short)uVar2;
   return uVar2;
 }

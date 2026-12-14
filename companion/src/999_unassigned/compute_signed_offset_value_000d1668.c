@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,26 +26,26 @@ uint compute_signed_offset_value_000d1668(void)
   int iVar3;
   
   iVar1 = 0;
-  if ((ushort)((ushort)DAT_0003ce12 << 1) < _DAT_0003cc30) {
-    DAT_0003ce05 = DAT_0003ce05 & 0xf7;
+  if ((ushort)((ushort)IO8(0x3ce12) << 1) < IO16(0x3cc30)) {
+    IO8(0x3ce05) = IO8(0x3ce05) & 0xf7;
   }
   else {
-    DAT_0003ce05 = DAT_0003ce05 | 8;
+    IO8(0x3ce05) = IO8(0x3ce05) | 8;
   }
-  uVar2 = (uint)_DAT_0003cc6a;
-  if (((DAT_0003ce05 & 2) != 0) || ((DAT_0003ce02 & 0x80) != 0)) {
+  uVar2 = (uint)IO16(0x3cc6a);
+  if (((IO8(0x3ce05) & 2) != 0) || ((IO8(0x3ce02) & 0x80) != 0)) {
     FUN_000f7164();
-    iVar1 = (uint)_DAT_0003ce1a - (uint)_DAT_0003ce1c;
+    iVar1 = (uint)IO16(0x3ce1a) - (uint)IO16(0x3ce1c);
     iVar3 = iVar1;
     if (-1 < iVar1) {
-      iVar3 = iVar1 - (uint)_DAT_0003ce32;
+      iVar3 = iVar1 - (uint)IO16(0x3ce32);
       iVar1 = extract_and_pass_nibble();
     }
     if (iVar1 == 0) {
-      DAT_0003ce05 = DAT_0003ce05 & 0xfb;
+      IO8(0x3ce05) = IO8(0x3ce05) & 0xfb;
       uVar2 = uVar2 + iVar3;
     }
-    else if ((iVar1 == 3) && (DAT_0003ce05 = DAT_0003ce05 | 4, (DAT_0003ce06 & 0x20) != 0)) {
+    else if ((iVar1 == 3) && (IO8(0x3ce05) = IO8(0x3ce05) | 4, (IO8(0x3ce06) & 0x20) != 0)) {
       uVar2 = iVar3 - uVar2;
     }
     else {
@@ -53,11 +54,11 @@ uint compute_signed_offset_value_000d1668(void)
     }
   }
   if (-1 < iVar1) {
-    _DAT_0003ce32 = _DAT_0003cc6a;
-    if ((DAT_0003ce05 & 4) != 0) {
-      _DAT_0003ce32 = -_DAT_0003cc6a;
+    IO16(0x3ce32) = IO16(0x3cc6a);
+    if ((IO8(0x3ce05) & 4) != 0) {
+      IO16(0x3ce32) = -IO16(0x3cc6a);
     }
-    if (((int)uVar2 < 1) && ((DAT_0003ce02 & 0x10) != 0)) {
+    if (((int)uVar2 < 1) && ((IO8(0x3ce02) & 0x10) != 0)) {
       uVar2 = 0;
     }
   }

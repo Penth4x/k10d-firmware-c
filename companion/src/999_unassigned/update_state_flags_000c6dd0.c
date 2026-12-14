@@ -14,35 +14,36 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_state_flags_000c6dd0(void)
 
 {
-  if ((((DAT_0003ce06 & 0x20) == 0) || ((DAT_0003ce06 & 0x40) == 0)) || ((DAT_0003ce08 & 8) != 0)) {
-    if ((DAT_0003c035 & 0x10) == 0) {
-      DAT_0003c4d5 = DAT_0003c4d5 & 0xb0;
+  if ((((IO8(0x3ce06) & 0x20) == 0) || ((IO8(0x3ce06) & 0x40) == 0)) || ((IO8(0x3ce08) & 8) != 0)) {
+    if ((IO8(0x3c035) & 0x10) == 0) {
+      IO8(0x3c4d5) = IO8(0x3c4d5) & 0xb0;
     }
     else {
-      if (DAT_0003c464 == '\x02') {
-        if ((DAT_0003c4dd & 1) == 0) {
-          if ((((DAT_0003c127 & 2) == 0) && ((DAT_0003c127 & 4) == 0)) &&
-             ((((DAT_0003c127 & 0x10) == 0 &&
-               (((DAT_0003c127 & 0x40) == 0 && ((DAT_0003c127 & 0x80) == 0)))) ||
-              ((DAT_0003c114 & 1) != 0)))) {
+      if (IO8(0x3c464) == '\x02') {
+        if ((IO8(0x3c4dd) & 1) == 0) {
+          if ((((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 4) == 0)) &&
+             ((((IO8(0x3c127) & 0x10) == 0 &&
+               (((IO8(0x3c127) & 0x40) == 0 && ((IO8(0x3c127) & 0x80) == 0)))) ||
+              ((IO8(0x3c114) & 1) != 0)))) {
             update_state_flags_and_value_000c6ea2();
             update_state_flags_and_value_000c6f10();
             update_state_flags_and_value_000c6f7c();
             update_state_flags_and_value_000c6fe6();
-            if (((DAT_0003c3b3 == '\x02') && ((DAT_0003c030 & 8) == 0)) &&
-               ((DAT_0003c393 & 0x10) == 0)) {
-              DAT_0003c468 = 6;
-              if ((DAT_0003c4d5 & 0x40) == 0) {
-                DAT_0003c4de = DAT_0003c4de | 0x80;
+            if (((IO8(0x3c3b3) == '\x02') && ((IO8(0x3c030) & 8) == 0)) &&
+               ((IO8(0x3c393) & 0x10) == 0)) {
+              IO8(0x3c468) = 6;
+              if ((IO8(0x3c4d5) & 0x40) == 0) {
+                IO8(0x3c4de) = IO8(0x3c4de) | 0x80;
               }
-              DAT_0003c4d5 = DAT_0003c4d5 | 0x40;
+              IO8(0x3c4d5) = IO8(0x3c4d5) | 0x40;
             }
             else {
-              DAT_0003c4d5 = DAT_0003c4d5 & 0xbf;
+              IO8(0x3c4d5) = IO8(0x3c4d5) & 0xbf;
             }
           }
         }
@@ -54,18 +55,18 @@ void update_state_flags_000c6dd0(void)
         }
       }
       else {
-        DAT_0003c4d5 = DAT_0003c4d5 & 0xbf;
+        IO8(0x3c4d5) = IO8(0x3c4d5) & 0xbf;
       }
-      if ((DAT_0003ce00 & 0xe0) != 0) {
-        if ((DAT_0003c4de & 0x80) != 0) {
-          DAT_0003ce09 = DAT_0003ce09 | 8;
+      if ((IO8(0x3ce00) & 0xe0) != 0) {
+        if ((IO8(0x3c4de) & 0x80) != 0) {
+          IO8(0x3ce09) = IO8(0x3ce09) | 8;
         }
-        DAT_0003c4de = DAT_0003c4de & 0x7f;
+        IO8(0x3c4de) = IO8(0x3c4de) & 0x7f;
       }
     }
   }
   else {
-    DAT_0003c4d5 = DAT_0003c4d5 & 0xb0;
+    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xb0;
   }
   return;
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_buffer_size_and_flags(void)
 
@@ -20,62 +21,62 @@ void compute_buffer_size_and_flags(void)
   int iVar2;
   uint uVar3;
   
-  DAT_0003c581 = DAT_0003c581 & 0xfc;
-  uVar1 = (uint)DAT_0003c520;
-  if (DAT_0003f503 < DAT_0003c521) {
-    uVar1 = uVar1 + DAT_0003c521;
+  IO8(0x3c581) = IO8(0x3c581) & 0xfc;
+  uVar1 = (uint)IO8(0x3c520);
+  if (IO8(0x3f503) < IO8(0x3c521)) {
+    uVar1 = uVar1 + IO8(0x3c521);
   }
-  uVar3 = (uint)(DAT_0003c521 <= DAT_0003f503);
-  iVar2 = uVar1 + DAT_0003c522;
-  if (DAT_0003f503 < DAT_0003c523) {
-    iVar2 = iVar2 + (uint)DAT_0003c523;
-  }
-  else {
-    uVar3 = uVar3 + 1;
-  }
-  iVar2 = iVar2 + (uint)DAT_0003c524 + (uint)DAT_0003c525 + (uint)DAT_0003c526 + (uint)DAT_0003c527;
-  if (DAT_0003f503 < DAT_0003c528) {
-    iVar2 = iVar2 + (uint)DAT_0003c528;
+  uVar3 = (uint)(IO8(0x3c521) <= IO8(0x3f503));
+  iVar2 = uVar1 + IO8(0x3c522);
+  if (IO8(0x3f503) < IO8(0x3c523)) {
+    iVar2 = iVar2 + (uint)IO8(0x3c523);
   }
   else {
     uVar3 = uVar3 + 1;
   }
-  if (DAT_0003f503 < DAT_0003c529) {
-    iVar2 = iVar2 + (uint)DAT_0003c529;
+  iVar2 = iVar2 + (uint)IO8(0x3c524) + (uint)IO8(0x3c525) + (uint)IO8(0x3c526) + (uint)IO8(0x3c527);
+  if (IO8(0x3f503) < IO8(0x3c528)) {
+    iVar2 = iVar2 + (uint)IO8(0x3c528);
   }
   else {
     uVar3 = uVar3 + 1;
   }
-  if (DAT_0003f503 < DAT_0003c52a) {
-    iVar2 = iVar2 + (uint)DAT_0003c52a;
+  if (IO8(0x3f503) < IO8(0x3c529)) {
+    iVar2 = iVar2 + (uint)IO8(0x3c529);
   }
   else {
     uVar3 = uVar3 + 1;
   }
-  if (DAT_0003f503 < DAT_0003c52b) {
-    iVar2 = iVar2 + (uint)DAT_0003c52b;
+  if (IO8(0x3f503) < IO8(0x3c52a)) {
+    iVar2 = iVar2 + (uint)IO8(0x3c52a);
   }
   else {
     uVar3 = uVar3 + 1;
   }
-  if (DAT_0003f503 < DAT_0003c52c) {
-    iVar2 = iVar2 + (uint)DAT_0003c52c;
+  if (IO8(0x3f503) < IO8(0x3c52b)) {
+    iVar2 = iVar2 + (uint)IO8(0x3c52b);
   }
   else {
     uVar3 = uVar3 + 1;
   }
-  if (DAT_0003f503 < DAT_0003c52d) {
-    iVar2 = iVar2 + (uint)DAT_0003c52d;
+  if (IO8(0x3f503) < IO8(0x3c52c)) {
+    iVar2 = iVar2 + (uint)IO8(0x3c52c);
+  }
+  else {
+    uVar3 = uVar3 + 1;
+  }
+  if (IO8(0x3f503) < IO8(0x3c52d)) {
+    iVar2 = iVar2 + (uint)IO8(0x3c52d);
   }
   else {
     uVar3 = uVar3 + 1;
   }
   iVar2 = unsigned_divide(iVar2,0xe - uVar3);
   if (0x350 < (uint)(iVar2 * 4)) {
-    DAT_0003c581 = DAT_0003c581 | 2;
+    IO8(0x3c581) = IO8(0x3c581) | 2;
   }
   if ((uint)(iVar2 * 4) < 0x90) {
-    DAT_0003c581 = DAT_0003c581 | 1;
+    IO8(0x3c581) = IO8(0x3c581) | 1;
   }
   return;
 }

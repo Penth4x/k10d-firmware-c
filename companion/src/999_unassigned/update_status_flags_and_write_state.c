@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,31 +25,31 @@ void update_status_flags_and_write_state(int param_1)
   byte bVar2;
   int iVar3;
   
-  DAT_0003cb80 = 0;
+  IO8(0x3cb80) = 0;
   if ((((&DAT_0003cf10)[param_1] & 0x80) == 0) || (iVar3 = select_priority_level(param_1), iVar3 != 3))
   goto LAB_000d4d3e;
   populate_global_state_from_index(param_1);
-  DAT_0003cc95 = *(uint8_t *)(param_1 + 0x3cc96);
-  DAT_0003cbd4 = *(byte *)(param_1 + 0x3cbd5) & 0x82;
-  DAT_0003cbb7 = *(byte *)(param_1 + 0x3cbb8) & 0x60;
+  IO8(0x3cc95) = *(undefined1 *)(param_1 + 0x3cc96);
+  IO8(0x3cbd4) = *(byte *)(param_1 + 0x3cbd5) & 0x82;
+  IO8(0x3cbb7) = *(byte *)(param_1 + 0x3cbb8) & 0x60;
   bVar2 = (&DAT_0003cf10)[param_1] & 0xf;
-  if ((uint)DAT_0003cc6f == param_1 + 1U) {
-    DAT_0003cbef = DAT_0003cbef & 0xbf;
+  if ((uint)IO8(0x3cc6f) == param_1 + 1U) {
+    IO8(0x3cbef) = IO8(0x3cbef) & 0xbf;
   }
   else {
-    DAT_0003cbef = DAT_0003cbef | 0x40;
+    IO8(0x3cbef) = IO8(0x3cbef) | 0x40;
   }
   if ((param_1 == 0x10) || (param_1 == 9)) {
-    DAT_0003cbd2 = DAT_0003cbd2 | 2;
+    IO8(0x3cbd2) = IO8(0x3cbd2) | 2;
   }
   else {
-    DAT_0003cbd2 = DAT_0003cbd2 | 1;
+    IO8(0x3cbd2) = IO8(0x3cbd2) | 1;
   }
-  if ((DAT_0003cbd2 & 0xf & DAT_0003cbd2 >> 4) == 0) {
-    DAT_0003cbd3 = bVar2 | DAT_0003cbd3 & 0xe0;
+  if ((IO8(0x3cbd2) & 0xf & IO8(0x3cbd2) >> 4) == 0) {
+    IO8(0x3cbd3) = bVar2 | IO8(0x3cbd3) & 0xe0;
   }
   else {
-    DAT_0003cbd3 = bVar2 | DAT_0003cbd3 & 0xf0 | 0x10;
+    IO8(0x3cbd3) = bVar2 | IO8(0x3cbd3) & 0xf0 | 0x10;
   }
   update_state_flags_and_call_helpers();
   iVar3 = FUN_000d51a2();
@@ -56,47 +57,47 @@ void update_status_flags_and_write_state(int param_1)
     iVar3 = dispatch_state_machine_000d52dc();
   }
   if (iVar3 == 1) {
-    DAT_0003cb80 = DAT_0003cb80 | 0x20;
-    DAT_0003cbb7 = DAT_0003cbb7 | 0x20;
+    IO8(0x3cb80) = IO8(0x3cb80) | 0x20;
+    IO8(0x3cbb7) = IO8(0x3cbb7) | 0x20;
 LAB_000d4c8e:
-    DAT_0003cb80 = DAT_0003cb80 & 0xfe;
-    DAT_0003cbd4 = DAT_0003cbd4 & 0x7d;
+    IO8(0x3cb80) = IO8(0x3cb80) & 0xfe;
+    IO8(0x3cbd4) = IO8(0x3cbd4) & 0x7d;
   }
   else if (iVar3 == 2) goto LAB_000d4c8e;
-  if ((DAT_0003cb9b & 0x10) == 0) {
-    DAT_0003cb80 = DAT_0003cb80 & 0xef;
+  if ((IO8(0x3cb9b) & 0x10) == 0) {
+    IO8(0x3cb80) = IO8(0x3cb80) & 0xef;
   }
   else {
-    DAT_0003cb80 = DAT_0003cb80 | 0x10;
+    IO8(0x3cb80) = IO8(0x3cb80) | 0x10;
   }
-  if ((DAT_0003cb9b & 0x20) == 0) {
-    DAT_0003cb80 = DAT_0003cb80 & 0xdf;
+  if ((IO8(0x3cb9b) & 0x20) == 0) {
+    IO8(0x3cb80) = IO8(0x3cb80) & 0xdf;
   }
   else {
-    DAT_0003cb80 = DAT_0003cb80 | 0x20;
+    IO8(0x3cb80) = IO8(0x3cb80) | 0x20;
   }
-  DAT_0003cbd2 = DAT_0003cbd2 & 0xf0;
+  IO8(0x3cbd2) = IO8(0x3cbd2) & 0xf0;
   bVar1 = false;
-  if (((DAT_0003cb80 & 8) != 0) && ((DAT_0003ce07 & 8) == 0)) {
+  if (((IO8(0x3cb80) & 8) != 0) && ((IO8(0x3ce07) & 8) == 0)) {
     bVar1 = true;
   }
   if (bVar1) {
-    DAT_0003cbb7 = DAT_0003cbb7 | 0x40;
+    IO8(0x3cbb7) = IO8(0x3cbb7) | 0x40;
   }
   else {
-    DAT_0003cbb7 = DAT_0003cbb7 & 0xbf;
+    IO8(0x3cbb7) = IO8(0x3cbb7) & 0xbf;
   }
-  *(byte *)(param_1 + 0x3cb9c) = DAT_0003cb9b;
-  *(byte *)(param_1 + 0x3cbd5) = DAT_0003cbd4;
-  *(byte *)(param_1 + 0x3cbb8) = DAT_0003cbb7;
-  *(uint8_t *)(param_1 + 0x3cc96) = DAT_0003cc95;
+  *(byte *)(param_1 + 0x3cb9c) = IO8(0x3cb9b);
+  *(byte *)(param_1 + 0x3cbd5) = IO8(0x3cbd4);
+  *(byte *)(param_1 + 0x3cbb8) = IO8(0x3cbb7);
+  *(undefined1 *)(param_1 + 0x3cc96) = IO8(0x3cc95);
   iVar3 = param_1 * 2;
-  *(uint16_t *)(iVar3 + 0x3cbf2) = _DAT_0003cbf0;
-  *(uint16_t *)(iVar3 + 0x3cc32) = _DAT_0003cc30;
-  *(uint8_t *)(param_1 + 0x3ccdc) = DAT_0003ccd6;
-  *(uint16_t *)(iVar3 + 0x3ccf6) = _DAT_0003ccd8;
+  *(undefined2 *)(iVar3 + 0x3cbf2) = IO16(0x3cbf0);
+  *(undefined2 *)(iVar3 + 0x3cc32) = IO16(0x3cc30);
+  *(undefined1 *)(param_1 + 0x3ccdc) = IO8(0x3ccd6);
+  *(undefined2 *)(iVar3 + 0x3ccf6) = IO16(0x3ccd8);
   update_two_signed_offsets(param_1);
 LAB_000d4d3e:
-  *(byte *)(param_1 + 0x3cb81) = DAT_0003cb80;
+  *(byte *)(param_1 + 0x3cb81) = IO8(0x3cb80);
   return;
 }

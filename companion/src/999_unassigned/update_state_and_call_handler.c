@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_state_and_call_handler(void)
 
 {
-  DAT_0003cd63 = (uint8_t)_DAT_0003c136;
-  DAT_0003cd62 = 8;
-  _DAT_0003cd68 = (uint32_t)&DAT_000fb110;
+  IO8(0x3cd63) = (undefined1)IO16(0x3c136);
+  IO8(0x3cd62) = 8;
+  IO32(0x3cd68) = (uint32_t)(&DAT_000fb110);
   lookup_next_byte_in_table((void *)&DAT_0003c12b);
-  if ((DAT_0003c12b == '\f') && (_DAT_0003c138 == 0x69)) {
-    DAT_0003c12b = '\x0f';
+  if ((IO8(0x3c12b) == '\f') && (IO16(0x3c138) == 0x69)) {
+    IO8(0x3c12b) = '\x0f';
   }
   return;
 }

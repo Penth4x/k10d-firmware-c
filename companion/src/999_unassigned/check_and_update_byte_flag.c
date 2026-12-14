@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_and_update_byte_flag(void)
 
 {
   byte bVar1;
   
-  bVar1 = DAT_0003c12e;
-  DAT_0003c12e = bVar1;
-  if ((DAT_0003c128 & 0x40) != 0) {
+  bVar1 = IO8(0x3c12e);
+  IO8(0x3c12e) = bVar1;
+  if ((IO8(0x3c128) & 0x40) != 0) {
     poll_input_and_fill_buffer(0x82,3,(void *)&DAT_0003c12e,1);
-    if ((DAT_0003c12e & 0xc) == 0xc) {
-      DAT_0003c12e = bVar1;
+    if ((IO8(0x3c12e) & 0xc) == 0xc) {
+      IO8(0x3c12e) = bVar1;
     }
   }
   return;

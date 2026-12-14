@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,25 +22,25 @@ void update_status_word_and_payload(void)
 {
   byte bVar1;
   
-  bVar1 = DAT_0003cbd4;
-  DAT_0003cbd4 = DAT_0003cbd4 | 0x20;
+  bVar1 = IO8(0x3cbd4);
+  IO8(0x3cbd4) = IO8(0x3cbd4) | 0x20;
   if ((bVar1 & 4) == 0) {
-    _DAT_0003cd34 = _DAT_0003ccb0;
-    _DAT_0003cd36 = _DAT_0003ccb2;
-    _DAT_0003cd38 = _DAT_0003ccb4;
-    DAT_0003cbd3 = DAT_0003cbd3 & 0xbf;
+    IO16(0x3cd34) = IO16(0x3ccb0);
+    IO16(0x3cd36) = IO16(0x3ccb2);
+    IO16(0x3cd38) = IO16(0x3ccb4);
+    IO8(0x3cbd3) = IO8(0x3cbd3) & 0xbf;
   }
   else {
-    _DAT_0003cd34 = _DAT_0003ccb6;
-    _DAT_0003cd36 = _DAT_0003ccb8;
-    _DAT_0003cd38 = _DAT_0003ccba;
-    DAT_0003cbd3 = DAT_0003cbd3 | 0x40;
+    IO16(0x3cd34) = IO16(0x3ccb6);
+    IO16(0x3cd36) = IO16(0x3ccb8);
+    IO16(0x3cd38) = IO16(0x3ccba);
+    IO8(0x3cbd3) = IO8(0x3cbd3) | 0x40;
   }
-  DAT_0003cd30 = DAT_0003cc95;
-  DAT_0003cd31 = DAT_0003cb80;
-  DAT_0003cd32 = DAT_0003cbd4;
-  _DAT_0003cd3a = _DAT_0003ccd0;
-  _DAT_0003cd3c = _DAT_0003ccd2;
-  _DAT_0003cd3e = _DAT_0003ccd4;
+  IO8(0x3cd30) = IO8(0x3cc95);
+  IO8(0x3cd31) = IO8(0x3cb80);
+  IO8(0x3cd32) = IO8(0x3cbd4);
+  IO16(0x3cd3a) = IO16(0x3ccd0);
+  IO16(0x3cd3c) = IO16(0x3ccd2);
+  IO16(0x3cd3e) = IO16(0x3ccd4);
   return;
 }

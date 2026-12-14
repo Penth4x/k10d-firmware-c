@@ -13,17 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_status_flag_condition(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  uVar2 = 0;
-  if (((((DAT_0003c000 & 4) != 0) || ((DAT_00000001 & 4) != 0)) || ((DAT_0003c021 & 2) != 0)) ||
-     (iVar1 = check_and_clear_state_flags_000e6ca2(), iVar1 == 1)) {
-    uVar2 = 1;
+  uVar3 = 0;
+  if (((((IO8(0x3c000) & 4) != 0) || (bVar1 = IO8(0x1), (bVar1 & 4) != 0)) ||
+      ((IO8(0x3c021) & 2) != 0)) || (iVar2 = check_and_clear_state_flags_000e6ca2(), iVar2 == 1)) {
+    uVar3 = 1;
   }
-  return uVar2;
+  return uVar3;
 }

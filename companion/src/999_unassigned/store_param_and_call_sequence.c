@@ -12,18 +12,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void store_param_and_call_sequence(uint8_t param_1)
 
 {
-  if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) {
-    DAT_0003c085 = param_1;
+  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+    IO8(0x3c085) = param_1;
     call_subroutine_with_0x40();
     FUN_000d5fbe();
     call_subroutine_with_arg_0x42();
     call_d5afc_with_0x4a();
     call_d5afc_with_0x43();
   }
-  DAT_0003c085 = 0;
+  IO8(0x3c085) = 0;
   return;
 }

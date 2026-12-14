@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void accumulate_dat_0003cbf0(void)
 
 {
-  _DAT_0003cc2a = clamp_signed_value((int)_DAT_0003cc2a + (int)_DAT_0003cd7a);
-  _DAT_0003cbf0 = _DAT_0003cbf0 + _DAT_0003cc2a;
+  IO16(0x3cc2a) = clamp_signed_value((int)IO16(0x3cc2a) + (int)IO16(0x3cd7a));
+  IO16(0x3cbf0) = IO16(0x3cbf0) + IO16(0x3cc2a);
   return;
 }

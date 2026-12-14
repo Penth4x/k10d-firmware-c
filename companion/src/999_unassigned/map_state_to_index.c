@@ -11,17 +11,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t map_state_to_index(uint32_t param_1)
 
 {
-  if (DAT_0003c444 == '\0') {
+  if (IO8(0x3c444) == '\0') {
     param_1 = 3;
   }
-  else if ((DAT_0003c444 == '\x01') || (DAT_0003c444 == '\x03')) {
+  else if ((IO8(0x3c444) == '\x01') || (IO8(0x3c444) == '\x03')) {
     param_1 = 1;
   }
-  else if (DAT_0003c444 == '\x02') {
+  else if (IO8(0x3c444) == '\x02') {
     param_1 = 2;
   }
   return param_1;

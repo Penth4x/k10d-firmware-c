@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,15 +24,14 @@ void poll_four_word_sequence(void)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
-  uint32_t local_28 [4];
+  undefined4 local_28 [4];
   
-  if ((DAT_0003c391 & 2) == 0) {
-    DAT_0003ce80 = DAT_0003ce80 & 0xfd;
+  if ((IO8(0x3c391) & 2) == 0) {
+    IO8(0x3ce80) = IO8(0x3ce80) & 0xfd;
   }
   else {
-    if ((DAT_0003c33b & 8) != 0) {
-      DAT_0003ce80 = DAT_0003ce80 | 2;
+    if ((IO8(0x3c33b) & 8) != 0) {
+      IO8(0x3ce80) = IO8(0x3ce80) | 2;
       local_28[0] = 0xb80;
       local_28[1] = 0xf0;
       local_28[2] = 0x2880;
@@ -40,8 +40,8 @@ void poll_four_word_sequence(void)
       do {
         iVar1 = 0;
         do {
-          if ((DAT_0003c33b & 8) != 0) {
-            _DAT_0003c404 = (uint16_t)*(uint32_t *)((int)local_28 + iVar2);
+          if ((IO8(0x3c33b) & 8) != 0) {
+            IO16(0x3c404) = (undefined2)*(undefined4 *)((int)local_28 + iVar2);
             dispatch_pending_event_flags_000d71a6();
             break;
           }
@@ -51,10 +51,10 @@ void poll_four_word_sequence(void)
         iVar2 = iVar2 + 4;
       } while (iVar2 < 0x10);
     }
-    if ((DAT_0003ce80 & 2) != 0) {
-      DAT_0003ce80 = DAT_0003ce80 & 0xfd;
+    if ((IO8(0x3ce80) & 2) != 0) {
+      IO8(0x3ce80) = IO8(0x3ce80) & 0xfd;
       call_subroutine_with_mode_delay();
-      DAT_0003ce80 = DAT_0003ce80 | 2;
+      IO8(0x3ce80) = IO8(0x3ce80) | 2;
     }
   }
   return;

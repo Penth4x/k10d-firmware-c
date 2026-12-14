@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_clamped_level_and_scaled_byte(void)
 
@@ -22,8 +23,8 @@ void compute_clamped_level_and_scaled_byte(void)
   uint uVar2;
   uint uVar3;
   
-  if ((DAT_0003ce00 & 4) == 0) {
-    uVar2 = DAT_0003c576 - 0x44;
+  if ((IO8(0x3ce00) & 4) == 0) {
+    uVar2 = IO8(0x3c576) - 0x44;
     if ((int)uVar2 < 0) {
       uVar2 = 0;
     }
@@ -31,20 +32,20 @@ void compute_clamped_level_and_scaled_byte(void)
     if (5 < uVar2) {
       uVar2 = 5;
     }
-    if (((DAT_0003c127 & 2) != 0) || ((DAT_0003c127 & 1) != 0)) {
+    if (((IO8(0x3c127) & 2) != 0) || ((IO8(0x3c127) & 1) != 0)) {
       uVar2 = 3;
     }
-    DAT_0003ce68 = (uint8_t)uVar2;
-    bVar1 = DAT_0003f2c2;
-    if ((DAT_0003ce07 & 0x10) != 0) {
-      bVar1 = DAT_0003f1b1;
+    IO8(0x3ce68) = (undefined1)uVar2;
+    bVar1 = IO8(0x3f2c2);
+    if ((IO8(0x3ce07) & 0x10) != 0) {
+      bVar1 = IO8(0x3f1b1);
     }
     uVar3 = (uint)bVar1;
     if (uVar3 == 0) {
       uVar3 = 0x20;
     }
-    DAT_0003ce12 = (uint8_t)(*(byte *)(uVar2 + 0xfae48) * uVar3 >> 5);
-    DAT_0003cef2 = DAT_0003ce68;
+    IO8(0x3ce12) = (undefined1)(*(byte *)(uVar2 + 0xfae48) * uVar3 >> 5);
+    IO8(0x3cef2) = IO8(0x3ce68);
   }
   return;
 }

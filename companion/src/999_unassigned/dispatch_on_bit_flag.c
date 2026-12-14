@@ -11,20 +11,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_bit_flag(void)
 
 {
-  uint32_t uVar1;
-  uint8_t *puVar2;
+  undefined4 uVar1;
+  undefined1 *puVar2;
   
-  if ((DAT_0003c022 & 1) == 0) {
+  if ((IO8(0x3c022) & 1) == 0) {
     uVar1 = 9;
-    puVar2 = (uint8_t *)&DAT_0003ce00;
+    puVar2 = (undefined1 *)(&DAT_0003ce00);
   }
   else {
     uVar1 = 6;
-    puVar2 = (uint8_t *)&DAT_0003ce03;
+    puVar2 = (undefined1 *)(&DAT_0003ce03);
   }
   zero_memory_bytes(uVar1,puVar2);
   return;

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,26 +23,26 @@ void dispatch_state_machine_000eb4de(void)
 
 {
   update_two_byte_counter();
-  switch(DAT_0003c1fe) {
+  switch(IO8(0x3c1fe)) {
   case 0:
-    if ((DAT_0003f3de == '\0') || ((DAT_0003c1ea & 0x20) != 0)) {
+    if ((IO8(0x3f3de) == '\0') || ((IO8(0x3c1ea) & 0x20) != 0)) {
       clear_bit2_of_dat_00000005();
     }
     else {
       set_flag_bits_and_copy_globals();
-      _DAT_0003c1fc = 0;
+      IO16(0x3c1fc) = 0;
     }
-    DAT_0003c1fe = 1;
+    IO8(0x3c1fe) = 1;
     break;
   case 1:
-    if ((DAT_0003f3de != '\0') && ((DAT_0003c1ea & 0x20) == 0)) {
+    if ((IO8(0x3f3de) != '\0') && ((IO8(0x3c1ea) & 0x20) == 0)) {
       increment_and_check_counter();
     }
-    if (DAT_0003c1f4 == '\x01') {
+    if (IO8(0x3c1f4) == '\x01') {
       clear_bit_23_after_call();
-      _DAT_0003c1fc = (ushort)DAT_0003f3c0;
-      DAT_0003c1fe = 2;
-      DAT_0003c1ed = DAT_0003c1ed | 2;
+      IO16(0x3c1fc) = (ushort)IO8(0x3f3c0);
+      IO8(0x3c1fe) = 2;
+      IO8(0x3c1ed) = IO8(0x3c1ed) | 2;
     }
     break;
   case 2:

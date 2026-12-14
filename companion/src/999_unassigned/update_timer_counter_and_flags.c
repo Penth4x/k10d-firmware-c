@@ -13,15 +13,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_timer_counter_and_flags(uint8_t param_1)
 
 {
-  uint32_t uVar1;
-  uint16_t uVar2;
-  uint8_t uVar3;
+  byte bVar1;
+  undefined2 uVar2;
+  undefined1 uVar3;
   uint uVar4;
   int iVar5;
   ushort uVar6;
@@ -33,26 +34,28 @@ void update_timer_counter_and_flags(uint8_t param_1)
   int iStack_24;
   int iStack_20;
   
-  uVar10 = _DAT_0003cf00;
-  uVar1 = _DAT_0000005a;
-  uVar4 = (int)(_DAT_0000004a ^ 0xffffffff) >> 1;
-  iVar5 = (uVar4 >> 8) - (uint)(byte)_DAT_0003cf2c;
+  uVar10 = IO32(0x3cf00);
+  uVar6 = IO16(0x4a);
+  uVar4 = (int)(uVar6 ^ 0xffffffff) >> 1;
+  iVar5 = (uVar4 >> 8) - (uint)(byte)IO16(0x3cf2c);
   uVar6 = (ushort)iVar5;
   if ((signed char)iVar5 < '\0') {
     uVar6 = uVar6 + 0x80;
   }
-  _DAT_0003cf2c = _DAT_0003cf2c + (uVar6 & 0xff);
-  iVar5 = ((int)(uint)_DAT_0003cf2c >> 1) * 0x100 + (uVar4 >> 1 & 0xff);
+  IO16(0x3cf2c) = IO16(0x3cf2c) + (uVar6 & 0xff);
+  iVar5 = ((int)(uint)IO16(0x3cf2c) >> 1) * 0x100 + (uVar4 >> 1 & 0xff);
+  bVar1 = IO8(0x2);
   uVar6 = (ushort)iVar5;
-  if (((((DAT_00000002 & 0x10) == 0) || (_DAT_0003cf2a <= _DAT_0003cf2c)) ||
-      ((DAT_0003cf0e & 0x20) != 0)) || ((DAT_0003cf0e & 0x10) != 0)) {
+  if (((((bVar1 & 0x10) == 0) || (IO16(0x3cf2a) <= IO16(0x3cf2c))) || ((IO8(0x3cf0e) & 0x20) != 0))
+     || ((IO8(0x3cf0e) & 0x10) != 0)) {
+    uVar2 = IO16(0x5a);
     wait_for_status_bits_and_copy();
     if (uVar10 == 0) {
-      _DAT_0003cf00 = 0xffffffc0;
+      IO32(0x3cf00) = 0xffffffc0;
     }
-    uVar2 = increment_counter_if_flag_set(uVar10,uVar1);
-    uStack_30 = _DAT_0003cf00;
-    uVar10 = _DAT_0003cfa4 & _DAT_0003cf00;
+    uVar2 = increment_counter_if_flag_set(uVar10,uVar2);
+    uStack_30 = IO32(0x3cf00);
+    uVar10 = IO32(0x3cfa4) & IO32(0x3cf00);
     iVar9 = -0x111b03c0;
     iStack_20 = 0;
     iVar8 = 0;
@@ -62,9 +65,9 @@ void update_timer_counter_and_flags(uint8_t param_1)
       if (iVar9 < 0) {
         if ((int)uVar10 < 0) {
           *(ushort *)(iVar7 + 0x3cf30) = uVar6;
-          *(uint16_t *)(iVar7 + 0x3cf6c) = uVar2;
+          *(undefined2 *)(iVar7 + 0x3cf6c) = uVar2;
           uVar3 = param_1;
-          if (_DAT_0003cfc8 != 0) {
+          if (IO16(0x3cfc8) != 0) {
             uVar3 = (&DAT_0003cf10)[iVar8];
           }
           (&DAT_0003cf10)[iVar8] = uVar3;
@@ -81,24 +84,24 @@ void update_timer_counter_and_flags(uint8_t param_1)
       uVar10 = uVar10 << 1;
       iVar9 = iVar9 * 2;
     } while (iVar9 != 0);
-    uVar10 = _DAT_0003cf00 & _DAT_0003cfa0;
-    if (uVar10 == _DAT_0003cfa0) {
-      _DAT_0003cf2e = uVar6;
+    uVar10 = IO32(0x3cf00) & IO32(0x3cfa0);
+    if (uVar10 == IO32(0x3cfa0)) {
+      IO16(0x3cf2e) = uVar6;
     }
-    if ((((DAT_0003f48e != '\0') &&
-         (uVar4 = unsigned_divide(iVar5,DAT_0003f48e), _DAT_0003cf2e < uVar4)) &&
-        (DAT_0003f48a < _DAT_0003cf2c)) || ((0 < iStack_20 || (uVar6 = _DAT_0003cf2e, uVar10 == 0)))
+    if ((((IO8(0x3f48e) != '\0') &&
+         (uVar4 = unsigned_divide(iVar5,IO8(0x3f48e)), IO16(0x3cf2e) < uVar4)) &&
+        (IO8(0x3f48a) < IO16(0x3cf2c))) || ((0 < iStack_20 || (uVar6 = IO16(0x3cf2e), uVar10 == 0)))
        ) {
-      uVar6 = _DAT_0003cf2e;
-      if (_DAT_0003cfc8 == 0) {
-        DAT_0003cf0e = DAT_0003cf0e | 0x20;
+      uVar6 = IO16(0x3cf2e);
+      if (IO16(0x3cfc8) == 0) {
+        IO8(0x3cf0e) = IO8(0x3cf0e) | 0x20;
       }
       else {
-        DAT_0003cf0e = DAT_0003cf0e & 0xdf;
+        IO8(0x3cf0e) = IO8(0x3cf0e) & 0xdf;
       }
     }
   }
-  _DAT_0003cf2e = uVar6;
+  IO16(0x3cf2e) = uVar6;
   compute_adjusted_value_000d0770(iVar5);
   return;
 }

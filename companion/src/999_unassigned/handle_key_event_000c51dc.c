@@ -14,70 +14,71 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void handle_key_event_000c51dc(void)
 
 {
-  if (DAT_0003c493 == '\t') {
-    DAT_0003c492 = 4;
-    DAT_0003c4de = DAT_0003c4de & 0xf7;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  if (IO8(0x3c493) == '\t') {
+    IO8(0x3c492) = 4;
+    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
-    if (DAT_0003c440 == '\a') {
+    if (IO8(0x3c440) == '\a') {
       update_clamped_value_and_flags();
     }
     else {
       compute_clamped_offset_and_update_registers();
     }
   }
-  else if (DAT_0003c493 == '\b') {
-    DAT_0003c492 = 4;
-    DAT_0003c4de = DAT_0003c4de & 0xf7;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  else if (IO8(0x3c493) == '\b') {
+    IO8(0x3c492) = 4;
+    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
-    if (DAT_0003c440 == '\a') {
+    if (IO8(0x3c440) == '\a') {
       update_clamped_value_and_flags();
     }
     else {
       compute_clamped_offset_and_update_registers();
     }
   }
-  else if (DAT_0003c493 == '\n') {
-    DAT_0003c492 = 4;
-    DAT_0003c493 = '\b';
-    DAT_0003c4de = DAT_0003c4de & 0xf7;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  else if (IO8(0x3c493) == '\n') {
+    IO8(0x3c492) = 4;
+    IO8(0x3c493) = '\b';
+    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
-    if (DAT_0003c440 == '\a') {
+    if (IO8(0x3c440) == '\a') {
       update_clamped_value_and_flags();
     }
     else {
       compute_clamped_offset_and_update_registers();
     }
   }
-  else if (DAT_0003c493 == '\0') {
-    DAT_0003c492 = 1;
-    DAT_0003c4de = DAT_0003c4de & 0xf7;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  else if (IO8(0x3c493) == '\0') {
+    IO8(0x3c492) = 1;
+    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
-    if (DAT_0003c440 == '\a') {
+    if (IO8(0x3c440) == '\a') {
       update_clamped_value_and_flags();
     }
     else {
       compute_clamped_offset_and_update_registers();
     }
   }
-  else if (DAT_0003c493 == '\x15') {
-    DAT_0003c492 = 4;
-    DAT_0003c4de = DAT_0003c4de & 0xf7;
-    DAT_0003c588 = DAT_0003c588 & 0x9f;
-    DAT_0003c181 = DAT_0003c181 & 0x3f;
+  else if (IO8(0x3c493) == '\x15') {
+    IO8(0x3c492) = 4;
+    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
-    if (DAT_0003c440 == '\a') {
+    if (IO8(0x3c440) == '\a') {
       update_clamped_value_and_flags();
     }
     else {

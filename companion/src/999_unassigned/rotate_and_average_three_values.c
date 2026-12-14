@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,18 +24,18 @@ void rotate_and_average_three_values(void)
   ushort uVar2;
   ushort uVar3;
   
-  if (_DAT_0003cee8 == 0) {
-    _DAT_0003cee8 = _DAT_0003c07c;
-    _DAT_0003ceea = _DAT_0003c07c;
-    _DAT_0003ceec = _DAT_0003c07c;
+  if (IO16(0x3cee8) == 0) {
+    IO16(0x3cee8) = IO16(0x3c07c);
+    IO16(0x3ceea) = IO16(0x3c07c);
+    IO16(0x3ceec) = IO16(0x3c07c);
   }
-  uVar3 = _DAT_0003ceec;
-  uVar2 = _DAT_0003ceea;
-  uVar1 = _DAT_0003cee8;
-  _DAT_0003ceee = _DAT_0003ceec;
-  _DAT_0003ceec = _DAT_0003ceea;
-  _DAT_0003ceea = _DAT_0003cee8;
-  _DAT_0003cee8 = _DAT_0003c07c;
-  _DAT_0003cef0 = (short)((uint)_DAT_0003c07c + (uint)uVar1 + (uint)uVar2 + (uint)uVar3 >> 2);
+  uVar3 = IO16(0x3ceec);
+  uVar2 = IO16(0x3ceea);
+  uVar1 = IO16(0x3cee8);
+  IO16(0x3ceee) = IO16(0x3ceec);
+  IO16(0x3ceec) = IO16(0x3ceea);
+  IO16(0x3ceea) = IO16(0x3cee8);
+  IO16(0x3cee8) = IO16(0x3c07c);
+  IO16(0x3cef0) = (short)((uint)IO16(0x3c07c) + (uint)uVar1 + (uint)uVar2 + (uint)uVar3 >> 2);
   return;
 }

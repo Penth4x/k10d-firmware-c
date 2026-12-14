@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_high_bits_in_buffer(void)
 
@@ -20,11 +21,11 @@ void clear_high_bits_in_buffer(void)
   int iVar2;
   uint uVar3;
   
-  if ((DAT_0003c391 & 2) == 0) {
-    DAT_0003c4dd = DAT_0003c4dd & 0xfe;
+  if ((IO8(0x3c391) & 2) == 0) {
+    IO8(0x3c4dd) = IO8(0x3c4dd) & 0xfe;
   }
-  if (((DAT_0003c4dd & 1) != 0) && (1 < DAT_0003c3ff)) {
-    if (DAT_0003c3ff == 3) {
+  if (((IO8(0x3c4dd) & 1) != 0) && (1 < IO8(0x3c3ff))) {
+    if (IO8(0x3c3ff) == 3) {
       uVar3 = 9;
       uVar1 = 0x13;
     }

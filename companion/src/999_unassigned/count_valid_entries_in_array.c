@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint count_valid_entries_in_array(int param_1,short param_2,int param_3)
 
@@ -23,19 +24,19 @@ uint count_valid_entries_in_array(int param_1,short param_2,int param_3)
   short sVar4;
   
   uVar1 = 0;
-  if ((DAT_0003c6f7 & 1) == 0) {
+  if ((IO8(0x3c6f7) & 1) == 0) {
     if (param_3 == 1) {
-      param_2 = (ushort)DAT_0003c6f4 + param_2;
+      param_2 = (ushort)IO8(0x3c6f4) + param_2;
     }
     else {
-      param_2 = DAT_0003c6f4 + 0x18;
+      param_2 = IO8(0x3c6f4) + 0x18;
     }
     sVar4 = 0;
     iVar2 = 0;
     do {
       iVar3 = iVar2 * 2;
       if (*(short *)(iVar3 + param_1) != 0xff) {
-        if (((short)(DAT_0003c6f4 - 0x30) < *(short *)(iVar3 + param_1)) &&
+        if (((short)(IO8(0x3c6f4) - 0x30) < *(short *)(iVar3 + param_1)) &&
            (*(short *)(iVar3 + param_1) <= param_2)) {
           sVar4 = sVar4 + 1;
         }
@@ -46,7 +47,7 @@ uint count_valid_entries_in_array(int param_1,short param_2,int param_3)
       iVar2 = (int)(short)((short)iVar2 + 1);
     } while (iVar2 < 0x10);
     if ((sVar4 < 3) || (sVar4 == 0)) {
-      DAT_0003c6f7 = DAT_0003c6f7 | 1;
+      IO8(0x3c6f7) = IO8(0x3c6f7) | 1;
       uVar1 = 0;
     }
   }

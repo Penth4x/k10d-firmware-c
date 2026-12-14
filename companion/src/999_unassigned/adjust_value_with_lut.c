@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void adjust_value_with_lut(int param_1)
 
@@ -21,23 +22,23 @@ void adjust_value_with_lut(int param_1)
   uint uVar3;
   uint uVar4;
   
-  if ((DAT_0003f324 & 0x80) == 0) {
+  if ((IO8(0x3f324) & 0x80) == 0) {
     uVar4 = 0x40;
   }
   else {
     uVar4 = 0x48;
   }
-  uVar3 = (uint)DAT_0003c488;
+  uVar3 = (uint)IO8(0x3c488);
   if (param_1 < 0) {
     param_1 = -param_1;
     if ((uVar3 & 3) == 3) {
       uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1ec)[param_1];
     }
-    else if ((DAT_0003c488 & 3) == 0) {
+    else if ((IO8(0x3c488) & 3) == 0) {
       uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1f2)[param_1];
     }
     else {
-      uVar2 = (uint)(byte)((byte *)LAB_000fa1f8)[param_1];
+      uVar2 = (uint)(byte)((uint8_t *)&LAB_000fa1f8)[param_1];
     }
     uVar2 = uVar3 - uVar2;
     if (uVar2 < 0x20) {
@@ -46,9 +47,9 @@ void adjust_value_with_lut(int param_1)
   }
   else {
     if ((uVar3 & 3) == 3) {
-      uVar1 = (uint)(byte)((byte *)LAB_000fa1f8)[param_1];
+      uVar1 = (uint)(byte)((uint8_t *)&LAB_000fa1f8)[param_1];
     }
-    else if ((DAT_0003c488 & 3) == 0) {
+    else if ((IO8(0x3c488) & 3) == 0) {
       uVar1 = (uint)(byte)((uint8_t *)&DAT_000fa1f2)[param_1];
     }
     else {
@@ -59,6 +60,6 @@ void adjust_value_with_lut(int param_1)
       uVar2 = uVar4;
     }
   }
-  DAT_0003c488 = (signed char)uVar2;
+  IO8(0x3c488) = (signed char)uVar2;
   return;
 }

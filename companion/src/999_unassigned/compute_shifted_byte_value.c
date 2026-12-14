@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint compute_shifted_byte_value(int param_1)
 
@@ -21,7 +22,7 @@ uint compute_shifted_byte_value(int param_1)
   uint uVar2;
   
   uVar2 = 0;
-  if (((DAT_0003c126 & 2) == 0) && (uVar1 = compute_signed_fixed_point_value(), uVar1 < 0x141)) {
+  if (((IO8(0x3c126) & 2) == 0) && (uVar1 = compute_signed_fixed_point_value(), uVar1 < 0x141)) {
     uVar2 = unsigned_divide((uint)(byte)s_0000000000000000_000f9c88[param_1 + 0x20] << 7, __frv_reg_unset(5));
     uVar2 = uVar2 >> 4;
   }

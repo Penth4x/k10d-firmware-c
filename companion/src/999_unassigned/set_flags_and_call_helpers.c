@@ -13,19 +13,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void set_flags_and_call_helpers(void)
 
 {
-  DAT_00000002 = DAT_00000002 | 8;
-  DAT_00000422 = DAT_00000422 | 0x60;
-  write_masked_field_and_call_two_routines(0x1c,DAT_0003c00d | 0x40);
+  byte bVar1;
+  
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 | 8;
+  bVar1 = IO8(0x422);
+  IO8(0x422) = bVar1 | 0x60;
+  write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) | 0x40);
   dispatch_param_to_callees(0);
-  if ((DAT_0003f284 & 1) == 0) {
-    DAT_000000ac = 10;
-    write_masked_field_and_call_two_routines(0xd,_DAT_0003c00e | 0x10);
+  if ((IO8(0x3f284) & 1) == 0) {
+    IO8(0xac) = 10;
+    write_masked_field_and_call_two_routines(0xd,IO16(0x3c00e) | 0x10);
   }
   clear_bit3_and_halt(0xffb8);
   return;

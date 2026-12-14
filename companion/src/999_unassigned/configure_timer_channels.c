@@ -14,51 +14,52 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void configure_timer_channels(void)
 
 {
-  if ((DAT_0003c395 & 8) == 0) {
+  if ((IO8(0x3c395) & 8) == 0) {
     write_masked_field_and_call_two_routines(6,0xf);
     write_byte_to_ram_and_call_two_routines(8,0xdf);
     write_masked_field_and_call_two_routines(0x16,0x50);
-    write_masked_field_and_call_two_routines(0x15,DAT_0003c006 & 0xef | 0x60);
+    write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xef | 0x60);
     call_d5678_with_0x14();
-    DAT_0003c03b = DAT_0003c000;
-    DAT_0003c03c = DAT_0003c001;
-    DAT_0003c03d = DAT_0003c003;
-    DAT_0003c039 = DAT_0003c035;
-    DAT_0003c03a = DAT_0003c036;
+    IO8(0x3c03b) = IO8(0x3c000);
+    IO8(0x3c03c) = IO8(0x3c001);
+    IO8(0x3c03d) = IO8(0x3c003);
+    IO8(0x3c039) = IO8(0x3c035);
+    IO8(0x3c03a) = IO8(0x3c036);
     FUN_000e2fc2(0);
     FUN_000e2fc2(1);
-    DAT_0003c035 = DAT_0003c001;
+    IO8(0x3c035) = IO8(0x3c001);
     write_nibble_to_ram_region(0x13);
     FUN_000e2fc2(2);
-    if ((DAT_0003c002 & 0x20) == 0) {
-      DAT_0003c129 = DAT_0003c129 & 0xfe;
+    if ((IO8(0x3c002) & 0x20) == 0) {
+      IO8(0x3c129) = IO8(0x3c129) & 0xfe;
     }
     else {
-      DAT_0003c129 = DAT_0003c129 | 1;
+      IO8(0x3c129) = IO8(0x3c129) | 1;
     }
-    write_masked_field_and_call_two_routines(0x15,DAT_0003c006 & 0xdf | 0x50);
+    write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xdf | 0x50);
     call_d5678_with_0x14();
     FUN_000e2fc2(1);
-    DAT_0003c036 = DAT_0003c001;
-    write_masked_field_and_call_two_routines(0x15,DAT_0003c006 & 0xbf | 0x30);
+    IO8(0x3c036) = IO8(0x3c001);
+    write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xbf | 0x30);
     call_d5678_with_0x14();
     FUN_000e2fc2(1);
-    if ((((DAT_0003c001 & 7) >> 2 ^ 0xffffffff) & 1) == 0) {
-      DAT_0003c037 = DAT_0003c001 & 0xfb;
+    if ((((IO8(0x3c001) & 7) >> 2 ^ 0xffffffff) & 1) == 0) {
+      IO8(0x3c037) = IO8(0x3c001) & 0xfb;
     }
     else {
-      DAT_0003c037 = DAT_0003c001 | 4;
+      IO8(0x3c037) = IO8(0x3c001) | 4;
     }
-    write_masked_field_and_call_two_routines(0x15,DAT_0003c006 & 0x9f | 0x10);
+    write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0x9f | 0x10);
     write_masked_field_and_call_two_routines(6,0);
     write_masked_field_and_call_two_routines(0x16,0x50);
     write_byte_to_ram_and_call_two_routines(8,0xff);
-    if ((DAT_0003c000 & 4) != 0) {
-      DAT_0003c05d = DAT_0003c05d & 0xdf;
+    if ((IO8(0x3c000) & 4) != 0) {
+      IO8(0x3c05d) = IO8(0x3c05d) & 0xdf;
     }
   }
   return;

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,25 +24,25 @@ void dispatch_on_byte_flag_000e9798(void)
   ushort uVar1;
   byte bVar2;
   
-  if (DAT_0003c219 == '\0') {
+  if (IO8(0x3c219) == '\0') {
     FUN_000e9a62();
   }
-  else if (DAT_0003c219 == '\x01') {
+  else if (IO8(0x3c219) == '\x01') {
     write_three_values_to_dat_0003c21e();
   }
-  else if (DAT_0003c219 == '\b') {
+  else if (IO8(0x3c219) == '\b') {
     poll_status_bit_sequence();
-    uVar1 = _DAT_0003c21e;
+    uVar1 = IO16(0x3c21e);
     poll_status_bit_sequence();
-    write_byte_to_ram_and_call_two_routines(uVar1,_DAT_0003c21e);
+    write_byte_to_ram_and_call_two_routines(uVar1,IO16(0x3c21e));
   }
-  else if (DAT_0003c219 == '\t') {
+  else if (IO8(0x3c219) == '\t') {
     poll_status_bit_sequence();
-    bVar2 = FUN_000e2fc2(_DAT_0003c21e);
-    _DAT_0003c21e = (ushort)bVar2;
+    bVar2 = FUN_000e2fc2(IO16(0x3c21e));
+    IO16(0x3c21e) = (ushort)bVar2;
     FUN_000e9d46();
   }
-  else if (DAT_0003c219 == '\n') {
+  else if (IO8(0x3c219) == '\n') {
     update_low_address_byte_state();
     configure_timer_channels();
     update_state_machine_flags();

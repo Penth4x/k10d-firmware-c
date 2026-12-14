@@ -13,118 +13,119 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void map_key_state_to_flag(void)
 
 {
-  if (DAT_0003c440 == 1) {
-    if (((((DAT_0003c46e == '\x02') || (DAT_0003c46e == '\0')) || (DAT_0003c46e == '\b')) ||
-        ((DAT_0003c46e == '\n' || (DAT_0003c46e == '\x05')))) || (DAT_0003c46e == '\x06')) {
-      DAT_0003c46d = '\x02';
+  if (IO8(0x3c440) == 1) {
+    if (((((IO8(0x3c46e) == '\x02') || (IO8(0x3c46e) == '\0')) || (IO8(0x3c46e) == '\b')) ||
+        ((IO8(0x3c46e) == '\n' || (IO8(0x3c46e) == '\x05')))) || (IO8(0x3c46e) == '\x06')) {
+      IO8(0x3c46d) = '\x02';
     }
     else {
-      DAT_0003c46d = '\x03';
+      IO8(0x3c46d) = '\x03';
     }
   }
-  else if ((((DAT_0003c440 == 0) || (DAT_0003c440 == 4)) || (DAT_0003c440 == 6)) ||
-          (DAT_0003c440 == 2)) {
-    if ((DAT_0003c46e == '\x02') || (DAT_0003c46e == '\0')) {
-      DAT_0003c46d = '\0';
+  else if ((((IO8(0x3c440) == 0) || (IO8(0x3c440) == 4)) || (IO8(0x3c440) == 6)) ||
+          (IO8(0x3c440) == 2)) {
+    if ((IO8(0x3c46e) == '\x02') || (IO8(0x3c46e) == '\0')) {
+      IO8(0x3c46d) = '\0';
     }
-    else if ((DAT_0003c46e == '\x03') || (DAT_0003c46e == '\x01')) {
-      DAT_0003c46d = '\x01';
+    else if ((IO8(0x3c46e) == '\x03') || (IO8(0x3c46e) == '\x01')) {
+      IO8(0x3c46d) = '\x01';
     }
-    else if ((DAT_0003c46e == '\x05') || (DAT_0003c46e == '\x06')) {
-      if (DAT_0003c447 == '\x05') {
-        DAT_0003c46d = '\0';
+    else if ((IO8(0x3c46e) == '\x05') || (IO8(0x3c46e) == '\x06')) {
+      if (IO8(0x3c447) == '\x05') {
+        IO8(0x3c46d) = '\0';
       }
       else {
-        DAT_0003c46d = DAT_0003c46e;
+        IO8(0x3c46d) = IO8(0x3c46e);
       }
     }
     else {
-      DAT_0003c46d = DAT_0003c46e;
+      IO8(0x3c46d) = IO8(0x3c46e);
     }
   }
-  else if ((DAT_0003c440 < 9) || (0x10 < DAT_0003c440)) {
-    if (DAT_0003c440 == 0x11) {
-      if ((((DAT_0003c46e == '\x02') || (DAT_0003c46e == '\0')) || (DAT_0003c46e == '\b')) ||
-         (DAT_0003c46e == '\n')) {
-        DAT_0003c46d = '\0';
+  else if ((IO8(0x3c440) < 9) || (0x10 < IO8(0x3c440))) {
+    if (IO8(0x3c440) == 0x11) {
+      if ((((IO8(0x3c46e) == '\x02') || (IO8(0x3c46e) == '\0')) || (IO8(0x3c46e) == '\b')) ||
+         (IO8(0x3c46e) == '\n')) {
+        IO8(0x3c46d) = '\0';
       }
-      else if (((DAT_0003c46e == '\x03') || (DAT_0003c46e == '\x01')) || (DAT_0003c46e == '\t')) {
-        DAT_0003c46d = '\x01';
+      else if (((IO8(0x3c46e) == '\x03') || (IO8(0x3c46e) == '\x01')) || (IO8(0x3c46e) == '\t')) {
+        IO8(0x3c46d) = '\x01';
       }
-      else if ((DAT_0003c46e == '\x05') || (DAT_0003c46e == '\x06')) {
-        if (DAT_0003c447 == '\x05') {
-          DAT_0003c46d = '\0';
+      else if ((IO8(0x3c46e) == '\x05') || (IO8(0x3c46e) == '\x06')) {
+        if (IO8(0x3c447) == '\x05') {
+          IO8(0x3c46d) = '\0';
         }
         else {
-          DAT_0003c46d = DAT_0003c46e;
+          IO8(0x3c46d) = IO8(0x3c46e);
         }
       }
       else {
-        DAT_0003c46d = DAT_0003c46e;
+        IO8(0x3c46d) = IO8(0x3c46e);
       }
     }
-    else if ((DAT_0003c4df & 8) == 0) {
-      if (((DAT_0003c46e == '\x02') || (DAT_0003c46e == '\0')) || (DAT_0003c46e == '\b')) {
-        DAT_0003c46d = '\0';
+    else if ((IO8(0x3c4df) & 8) == 0) {
+      if (((IO8(0x3c46e) == '\x02') || (IO8(0x3c46e) == '\0')) || (IO8(0x3c46e) == '\b')) {
+        IO8(0x3c46d) = '\0';
       }
-      else if (((DAT_0003c46e == '\x03') || (DAT_0003c46e == '\x01')) || (DAT_0003c46e == '\t')) {
-        DAT_0003c46d = '\x01';
+      else if (((IO8(0x3c46e) == '\x03') || (IO8(0x3c46e) == '\x01')) || (IO8(0x3c46e) == '\t')) {
+        IO8(0x3c46d) = '\x01';
       }
-      else if ((DAT_0003c46e == '\x05') || (DAT_0003c46e == '\x06')) {
-        if (DAT_0003c447 == '\x05') {
-          DAT_0003c46d = '\0';
+      else if ((IO8(0x3c46e) == '\x05') || (IO8(0x3c46e) == '\x06')) {
+        if (IO8(0x3c447) == '\x05') {
+          IO8(0x3c46d) = '\0';
         }
         else {
-          DAT_0003c46d = DAT_0003c46e;
+          IO8(0x3c46d) = IO8(0x3c46e);
         }
       }
       else {
-        DAT_0003c46d = DAT_0003c46e;
+        IO8(0x3c46d) = IO8(0x3c46e);
       }
     }
-    else if (((DAT_0003c46e == '\x02') || (DAT_0003c46e == '\0')) ||
-            ((DAT_0003c46e == '\b' || (DAT_0003c46e == '\n')))) {
-      DAT_0003c46d = '\0';
+    else if (((IO8(0x3c46e) == '\x02') || (IO8(0x3c46e) == '\0')) ||
+            ((IO8(0x3c46e) == '\b' || (IO8(0x3c46e) == '\n')))) {
+      IO8(0x3c46d) = '\0';
     }
-    else if ((DAT_0003c46e == '\x05') || (DAT_0003c46e == '\x06')) {
-      if (DAT_0003c447 == '\x05') {
-        DAT_0003c46d = '\0';
+    else if ((IO8(0x3c46e) == '\x05') || (IO8(0x3c46e) == '\x06')) {
+      if (IO8(0x3c447) == '\x05') {
+        IO8(0x3c46d) = '\0';
       }
       else {
-        DAT_0003c46d = DAT_0003c46e;
+        IO8(0x3c46d) = IO8(0x3c46e);
       }
     }
     else {
-      DAT_0003c46d = '\x01';
+      IO8(0x3c46d) = '\x01';
     }
   }
-  else if (((DAT_0003c46e == '\x02') || (DAT_0003c46e == '\0')) || (DAT_0003c46e == '\n')) {
-    DAT_0003c46d = '\0';
+  else if (((IO8(0x3c46e) == '\x02') || (IO8(0x3c46e) == '\0')) || (IO8(0x3c46e) == '\n')) {
+    IO8(0x3c46d) = '\0';
   }
-  else if ((DAT_0003c46e == '\x03') || (DAT_0003c46e == '\x01')) {
-    DAT_0003c46d = '\x01';
+  else if ((IO8(0x3c46e) == '\x03') || (IO8(0x3c46e) == '\x01')) {
+    IO8(0x3c46d) = '\x01';
   }
-  else if ((DAT_0003c46e == '\x05') || (DAT_0003c46e == '\x06')) {
-    if (DAT_0003c447 == '\x05') {
-      DAT_0003c46d = '\0';
+  else if ((IO8(0x3c46e) == '\x05') || (IO8(0x3c46e) == '\x06')) {
+    if (IO8(0x3c447) == '\x05') {
+      IO8(0x3c46d) = '\0';
     }
     else {
-      DAT_0003c46d = DAT_0003c46e;
+      IO8(0x3c46d) = IO8(0x3c46e);
     }
   }
   else {
-    DAT_0003c46d = DAT_0003c46e;
+    IO8(0x3c46d) = IO8(0x3c46e);
   }
-  DAT_0003c4d6 = DAT_0003c4d6 & 0xbf;
-  if ((DAT_0003c46d == '\x02') || (DAT_0003c46d == '\x03')) {
-    DAT_0003c4d6 = DAT_0003c4d6 | 0x40;
+  IO8(0x3c4d6) = IO8(0x3c4d6) & 0xbf;
+  if ((IO8(0x3c46d) == '\x02') || (IO8(0x3c46d) == '\x03')) {
+    IO8(0x3c4d6) = IO8(0x3c4d6) | 0x40;
   }
-  else if (((DAT_0003c46d == '\x05') || (DAT_0003c46d == '\x06')) && ((DAT_0003c129 & 1) != 0)) {
-    DAT_0003c46d = '\0';
+  else if (((IO8(0x3c46d) == '\x05') || (IO8(0x3c46d) == '\x06')) && ((IO8(0x3c129) & 1) != 0)) {
+    IO8(0x3c46d) = '\0';
   }
   return;
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,16 +21,16 @@ void increment_capped_counter(void)
 {
   uint uVar1;
   
-  if ((DAT_0003c804 & 0x20) == 0) {
-    uVar1 = (uint)_DAT_0003c88e + (uint)_DAT_0003c884;
+  if ((IO8(0x3c804) & 0x20) == 0) {
+    uVar1 = (uint)IO16(0x3c88e) + (uint)IO16(0x3c884);
     if (0xffff < uVar1) {
       uVar1 = 0xffff;
     }
-    _DAT_0003c88e = (ushort)uVar1;
-    if ((uint)_DAT_0003f3b6 < (uVar1 & 0xffff)) {
-      DAT_0003c804 = DAT_0003c804 | 0x20;
+    IO16(0x3c88e) = (ushort)uVar1;
+    if ((uint)IO16(0x3f3b6) < (uVar1 & 0xffff)) {
+      IO8(0x3c804) = IO8(0x3c804) | 0x20;
     }
-    _DAT_0003c806 = 0;
+    IO16(0x3c806) = 0;
   }
   return;
 }

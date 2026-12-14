@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -29,8 +30,8 @@ uint compute_clamped_byte_value(void)
   uint uVar7;
   
   iVar1 = 0;
-  if ((DAT_0003c396 & 2) == 0) {
-    if ((DAT_0003f325 & 1) == 0) {
+  if ((IO8(0x3c396) & 2) == 0) {
+    if ((IO8(0x3f325) & 1) == 0) {
       iVar3 = 0;
       iVar5 = 7;
       iVar6 = 0;
@@ -42,77 +43,77 @@ uint compute_clamped_byte_value(void)
       } while (0 < iVar5);
       uVar2 = unsigned_divide(iVar1 + iVar6,0xe);
     }
-    else if ((DAT_0003ce06 & 0x20) == 0) {
-      switch(DAT_0003c467) {
+    else if ((IO8(0x3ce06) & 0x20) == 0) {
+      switch(IO8(0x3c467)) {
       case 1:
-        uVar2 = (uint)DAT_0003c523;
+        uVar2 = (uint)IO8(0x3c523);
         break;
       default:
-        uVar2 = (uint)DAT_0003c520 + (uint)DAT_0003c521 >> 1;
+        uVar2 = (uint)IO8(0x3c520) + (uint)IO8(0x3c521) >> 1;
         break;
       case 3:
-        uVar2 = (uint)DAT_0003c522;
+        uVar2 = (uint)IO8(0x3c522);
         break;
       case 4:
-        uVar2 = (uint)DAT_0003c529;
+        uVar2 = (uint)IO8(0x3c529);
         break;
       case 5:
-        uVar2 = (uint)DAT_0003c527;
+        uVar2 = (uint)IO8(0x3c527);
         break;
       case 6:
-        uVar2 = (uint)DAT_0003c520;
+        uVar2 = (uint)IO8(0x3c520);
         break;
       case 7:
-        uVar2 = (uint)DAT_0003c526;
+        uVar2 = (uint)IO8(0x3c526);
         break;
       case 8:
-        uVar2 = (uint)DAT_0003c528;
+        uVar2 = (uint)IO8(0x3c528);
         break;
       case 9:
-        uVar2 = (uint)DAT_0003c52b;
+        uVar2 = (uint)IO8(0x3c52b);
         break;
       case 0xb:
-        uVar2 = (uint)DAT_0003c52a;
+        uVar2 = (uint)IO8(0x3c52a);
       }
     }
     else {
-      switch(DAT_0003cc6e) {
+      switch(IO8(0x3cc6e)) {
       case 1:
       case 0xb:
-        uVar2 = (uint)DAT_0003c52b;
+        uVar2 = (uint)IO8(0x3c52b);
         break;
       default:
-        uVar2 = (uint)DAT_0003c520 + (uint)DAT_0003c521 >> 1;
+        uVar2 = (uint)IO8(0x3c520) + (uint)IO8(0x3c521) >> 1;
         break;
       case 3:
       case 0xf:
-        uVar2 = (uint)DAT_0003c52a;
+        uVar2 = (uint)IO8(0x3c52a);
         break;
       case 4:
       case 0x12:
-        uVar2 = (uint)DAT_0003c527;
+        uVar2 = (uint)IO8(0x3c527);
         break;
       case 5:
       case 0x13:
-        uVar2 = (uint)DAT_0003c520;
+        uVar2 = (uint)IO8(0x3c520);
         break;
       case 6:
       case 0x14:
-        uVar2 = (uint)DAT_0003c526;
+        uVar2 = (uint)IO8(0x3c526);
         break;
       case 7:
       case 0xc:
-        uVar2 = (uint)DAT_0003c523;
+        uVar2 = (uint)IO8(0x3c523);
         break;
       case 9:
       case 0x10:
-        uVar2 = (uint)DAT_0003c522;
+        uVar2 = (uint)IO8(0x3c522);
         break;
       case 10:
-        uVar2 = (uint)DAT_0003c528;
+        uVar2 = (uint)IO8(0x3c528);
         break;
       case 0x11:
-        uVar2 = (uint)DAT_0003c529;
+        uVar2 = (uint)IO8(0x3c529);
       }
     }
     if (uVar2 < 0x24) {
@@ -121,15 +122,15 @@ uint compute_clamped_byte_value(void)
     if (0xd4 < uVar2) {
       uVar2 = 0xd4;
     }
-    if (((DAT_0003f32c == 0) && (_DAT_0003f32e == 0)) && (DAT_0003f32d == 0)) {
+    if (((IO8(0x3f32c) == 0) && (IO16(0x3f32e) == 0)) && (IO8(0x3f32d) == 0)) {
       uVar4 = 0x5c;
       iVar1 = 0x24;
       uVar7 = 0x80;
     }
     else {
-      uVar4 = (uint)DAT_0003f32c;
-      iVar1 = (int)_DAT_0003f32e;
-      uVar7 = (uint)DAT_0003f32d;
+      uVar4 = (uint)IO8(0x3f32c);
+      iVar1 = (int)IO16(0x3f32e);
+      uVar7 = (uint)IO8(0x3f32d);
     }
     iVar3 = divide_two_integers(uVar2 * uVar4,0x40);
     uVar2 = iVar3 + iVar1;
@@ -141,7 +142,7 @@ uint compute_clamped_byte_value(void)
     }
   }
   else {
-    uVar2 = (uint)DAT_0003c054;
+    uVar2 = (uint)IO8(0x3c054);
   }
   return uVar2 & 0xff;
 }

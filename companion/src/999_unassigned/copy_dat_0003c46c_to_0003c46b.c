@@ -10,10 +10,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_dat_0003c46c_to_0003c46b(void)
 
 {
-  DAT_0003c46b = DAT_0003c46c;
+  IO8(0x3c46b) = IO8(0x3c46c);
   return;
 }

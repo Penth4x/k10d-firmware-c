@@ -12,9 +12,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint16_t read_word_from_table(int param_1)
 
 {
-  return *(uint16_t *)(param_1 * 2 + 0x3e000);
+  return *(undefined2 *)(param_1 * 2 + 0x3e000);
 }

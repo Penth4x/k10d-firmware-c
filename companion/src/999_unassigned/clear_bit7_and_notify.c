@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_bit7_and_notify(void)
 
 {
-  DAT_0003c802 = DAT_0003c802 & 0x7f;
-  update_bitmask_from_params(0,7,DAT_0003c802);
+  IO8(0x3c802) = IO8(0x3c802) & 0x7f;
+  update_bitmask_from_params(0,7,IO8(0x3c802));
   return;
 }

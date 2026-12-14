@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -30,18 +31,18 @@ uint clamp_and_scale_value_000d21a6(int param_1)
   if (0x3e < (int)uVar1) {
     uVar1 = 0x40;
   }
-  uVar1 = ((&DAT_000fb09c)[uVar1 >> 1 & 3] << ((byte)(uVar1 >> 3) & 0xf)) + (uint)_DAT_0003cd5a * -2
+  uVar1 = ((&DAT_000fb09c)[uVar1 >> 1 & 3] << ((byte)(uVar1 >> 3) & 0xf)) + (uint)IO16(0x3cd5a) * -2
   ;
-  if ((int)uVar1 < (int)(uint)_DAT_0003cd5a) {
-    uVar1 = (uint)_DAT_0003cd5a;
+  if ((int)uVar1 < (int)(uint)IO16(0x3cd5a)) {
+    uVar1 = (uint)IO16(0x3cd5a);
   }
-  if (_DAT_0003cd5a < 0x80) {
-    DAT_0003cd56 = '\0';
+  if (IO16(0x3cd5a) < 0x80) {
+    IO8(0x3cd56) = '\0';
   }
   else {
-    DAT_0003cd56 = '\x04';
+    IO8(0x3cd56) = '\x04';
   }
-  uVar1 = unsigned_divide((uint)_DAT_0003cd5a * (uint)_DAT_0003cd5a << (8U - DAT_0003cd56 & 0xf),uVar1)
+  uVar1 = unsigned_divide((uint)IO16(0x3cd5a) * (uint)IO16(0x3cd5a) << (8U - IO8(0x3cd56) & 0xf),uVar1)
   ;
   if (0x7fff < uVar1) {
     uVar1 = 0x7fff;

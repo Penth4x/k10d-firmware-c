@@ -11,45 +11,51 @@
 uint32_t FUN_000cdb3e(void)
 
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
+  short sVar1;
+  ushort uVar2;
+  byte bVar3;
+  int iVar4;
+  uint uVar5;
+  undefined4 uVar6;
   
-  uVar3 = 8;
-  iVar1 = process_status_update(1);
-  if (iVar1 == 0) {
-    _DAT_0003ce2c = (_DAT_0003cc6a - IO16(0x5a)) + _DAT_0003ce2c;
+  uVar6 = 8;
+  iVar4 = process_status_update(1);
+  if (iVar4 == 0) {
+    sVar1 = IO16(0x5a);
+    IO16(0x3ce2c) = (IO16(0x3cc6a) - sVar1) + IO16(0x3ce2c);
     clamp_product_to_16bit_000d1ef8();
     adjust_gain_parameter();
-    _DAT_0003ce1e = _DAT_0003cc6a;
-    if ((-1 < (int)((uint)_DAT_0003ce1c - _DAT_0000005a)) && ((DAT_0000005f & 4) == 0)) {
-      uVar2 = (uint)_DAT_0003cc6a - ((uint)_DAT_0003ce1c - _DAT_0000005a);
-      if (((DAT_0003ce03 & 0x80) != 0) && ((int)uVar2 < 1)) {
-        uVar2 = 1;
+    IO16(0x3ce1e) = IO16(0x3cc6a);
+    uVar2 = IO16(0x5a);
+    if ((-1 < (int)((uint)IO16(0x3ce1c) - (uint)uVar2)) && (bVar3 = IO8(0x5f), (bVar3 & 4) == 0))
+    {
+      uVar5 = (uint)IO16(0x3cc6a) - ((uint)IO16(0x3ce1c) - (uint)uVar2);
+      if (((IO8(0x3ce03) & 0x80) != 0) && ((int)uVar5 < 1)) {
+        uVar5 = 1;
       }
-      if (0 < (int)uVar2) {
-        if ((((DAT_0003ce03 & 0x80) == 0) || (uVar2 < DAT_0003ce20)) || ((DAT_0003f280 & 8) == 0)) {
-          if ((((DAT_0003f285 & 0x20) == 0) || ((DAT_0003cf0f & 0xf) < 2)) ||
-             (_DAT_0003cc6a < _DAT_0003ce1c)) {
-            _DAT_0003ce5e = _DAT_0003cc6a;
-            _DAT_0003cc6a = (ushort)uVar2;
+      if (0 < (int)uVar5) {
+        if ((((IO8(0x3ce03) & 0x80) == 0) || (uVar5 < IO8(0x3ce20))) || ((IO8(0x3f280) & 8) == 0)) {
+          if ((((IO8(0x3f285) & 0x20) == 0) || ((IO8(0x3cf0f) & 0xf) < 2)) ||
+             (IO16(0x3cc6a) < IO16(0x3ce1c))) {
+            IO16(0x3ce5e) = IO16(0x3cc6a);
+            IO16(0x3cc6a) = (ushort)uVar5;
             update_state_flags_and_offset(__frv_reg_unset(4));
-            uVar3 = 6;
+            uVar6 = 6;
           }
           else {
-            uVar3 = 6;
+            uVar6 = 6;
           }
         }
         else {
           clear_bit1_of_dat_0003ce01();
-          uVar3 = 5;
-          _DAT_0003cc6a = (ushort)uVar2;
+          uVar6 = 5;
+          IO16(0x3cc6a) = (ushort)uVar5;
         }
       }
     }
   }
   else {
-    uVar3 = 6;
+    uVar6 = 6;
   }
-  return uVar3;
+  return uVar6;
 }

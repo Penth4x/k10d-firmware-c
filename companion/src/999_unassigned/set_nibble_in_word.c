@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,7 +21,7 @@ void set_nibble_in_word(short param_1)
   byte bVar1;
   int iVar2;
   
-  iVar2 = (int)(short)(((ushort)((int)(uint)_DAT_0003c4a0 >> ((uint)DAT_0003c4a2 << 2 & 0x1f)) & 0xf
+  iVar2 = (int)(short)(((ushort)((int)(uint)IO16(0x3c4a0) >> ((uint)IO8(0x3c4a2) << 2 & 0x1f)) & 0xf
                        ) + param_1);
   if (iVar2 < 0) {
     iVar2 = 0xf;
@@ -28,8 +29,8 @@ void set_nibble_in_word(short param_1)
   if (0xf < iVar2) {
     iVar2 = 0;
   }
-  bVar1 = (byte)((uint)DAT_0003c4a2 << 2);
-  _DAT_0003c4a0 =
-       ((ushort)(0xf << (bVar1 & 0xf)) ^ 0xffff) & _DAT_0003c4a0 | (ushort)(iVar2 << (bVar1 & 0xf));
+  bVar1 = (byte)((uint)IO8(0x3c4a2) << 2);
+  IO16(0x3c4a0) =
+       ((ushort)(0xf << (bVar1 & 0xf)) ^ 0xffff) & IO16(0x3c4a0) | (ushort)(iVar2 << (bVar1 & 0xf));
   return;
 }

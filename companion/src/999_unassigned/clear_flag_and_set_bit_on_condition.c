@@ -12,15 +12,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_and_set_bit_on_condition(void)
 
 {
-  if (((DAT_0003c126 & 0x20) != 0) && ((DAT_0003c143 & 0x40) != 0)) {
-    DAT_00000403 = DAT_00000403 & 0xef;
-    DAT_00000503 = DAT_00000503 | 0x10;
-    if ((DAT_00000008 & 2) != 0) {
-      DAT_0003c130 = DAT_0003c130 | 0x80;
+  byte bVar1;
+  
+  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+    bVar1 = IO8(0x403);
+    IO8(0x403) = bVar1 & 0xef;
+    bVar1 = IO8(0x503);
+    IO8(0x503) = bVar1 | 0x10;
+    bVar1 = IO8(0x8);
+    if ((bVar1 & 2) != 0) {
+      IO8(0x3c130) = IO8(0x3c130) | 0x80;
       update_status_byte_and_send_000e1af0();
     }
   }

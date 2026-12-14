@@ -13,31 +13,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_flag_bit_from_state_000c7488(void)
 
 {
-  DAT_0003c4d3 = DAT_0003c4d3 & 0xbf;
-  if (DAT_0003c390 == '\x03') {
-    DAT_0003c4d3 = DAT_0003c4d3 | 0x40;
+  IO8(0x3c4d3) = IO8(0x3c4d3) & 0xbf;
+  if (IO8(0x3c390) == '\x03') {
+    IO8(0x3c4d3) = IO8(0x3c4d3) | 0x40;
   }
-  else if ((DAT_0003c390 == '\x04') && ((DAT_0003c393 & 0x10) != 0)) {
-    DAT_0003c4d3 = DAT_0003c4d3 | 0x40;
+  else if ((IO8(0x3c390) == '\x04') && ((IO8(0x3c393) & 0x10) != 0)) {
+    IO8(0x3c4d3) = IO8(0x3c4d3) | 0x40;
   }
-  else if ((DAT_0003c390 == '\x02') &&
-          (((DAT_0003c393 & 0x10) != 0 && ((DAT_0003c394 & 0x10) != 0)))) {
-    DAT_0003c4d3 = DAT_0003c4d3 | 0x40;
+  else if ((IO8(0x3c390) == '\x02') &&
+          (((IO8(0x3c393) & 0x10) != 0 && ((IO8(0x3c394) & 0x10) != 0)))) {
+    IO8(0x3c4d3) = IO8(0x3c4d3) | 0x40;
   }
-  else if ((DAT_0003c396 & 8) == 0) {
-    if (DAT_0003c3c3 == '\x01') {
-      DAT_0003c4d3 = DAT_0003c4d3 | 0x40;
+  else if ((IO8(0x3c396) & 8) == 0) {
+    if (IO8(0x3c3c3) == '\x01') {
+      IO8(0x3c4d3) = IO8(0x3c4d3) | 0x40;
     }
-    else if ((DAT_0003c410 & 2) == 0) {
-      DAT_0003c4d3 = DAT_0003c4d3 | 0x40;
+    else if ((IO8(0x3c410) & 2) == 0) {
+      IO8(0x3c4d3) = IO8(0x3c4d3) | 0x40;
     }
   }
   else {
-    DAT_0003c4d3 = DAT_0003c4d3 | 0x40;
+    IO8(0x3c4d3) = IO8(0x3c4d3) | 0x40;
   }
   return;
 }

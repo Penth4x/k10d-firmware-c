@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,44 +25,44 @@ int compute_state_offset_value(void)
   int iVar2;
   
   iVar2 = 5;
-  if ((DAT_0003c128 & 0x40) == 0) {
-    if ((DAT_0003ce01 & 8) != 0) {
+  if ((IO8(0x3c128) & 0x40) == 0) {
+    if ((IO8(0x3ce01) & 8) != 0) {
       iVar1 = extract_and_pass_nibble();
       if (iVar1 == 3) {
-        _DAT_0003ce2c = (ushort)DAT_0003f2c0;
-        if ((DAT_0003f280 & 0x40) == 0) {
-          if (_DAT_0003cef4 == 0) {
-            _DAT_0003ce2c = (DAT_0003c107 & 0xf) * 4 + _DAT_0003ce2c;
+        IO16(0x3ce2c) = (ushort)IO8(0x3f2c0);
+        if ((IO8(0x3f280) & 0x40) == 0) {
+          if (IO16(0x3cef4) == 0) {
+            IO16(0x3ce2c) = (IO8(0x3c107) & 0xf) * 4 + IO16(0x3ce2c);
           }
           else {
-            _DAT_0003ce2c = (short)((int)(uint)_DAT_0003cef4 >> 1) + _DAT_0003ce2c;
+            IO16(0x3ce2c) = (short)((int)(uint)IO16(0x3cef4) >> 1) + IO16(0x3ce2c);
           }
         }
-        if (_DAT_0003f2c8 != 0) {
-          _DAT_0003ce2c = scale_by_fixed_point(_DAT_0003ce2c);
+        if (IO16(0x3f2c8) != 0) {
+          IO16(0x3ce2c) = scale_by_fixed_point(IO16(0x3ce2c));
         }
-        if (_DAT_0003ce2c != 0) {
-          DAT_0003ce01 = DAT_0003ce01 | 0x10;
+        if (IO16(0x3ce2c) != 0) {
+          IO8(0x3ce01) = IO8(0x3ce01) | 0x10;
         }
       }
       else if (iVar1 != 0) {
         iVar2 = 8;
       }
     }
-    if (((_DAT_0003cef4 != 0) && (iVar2 == 5)) && ((DAT_0003ce01 & 0x10) == 0)) {
-      _DAT_0003ce2c = (ushort)((int)(uint)_DAT_0003cef4 >> 1);
-      if (_DAT_0003f2c8 != 0) {
-        _DAT_0003ce2c = scale_by_fixed_point((int)(uint)_DAT_0003cef4 >> 1);
+    if (((IO16(0x3cef4) != 0) && (iVar2 == 5)) && ((IO8(0x3ce01) & 0x10) == 0)) {
+      IO16(0x3ce2c) = (ushort)((int)(uint)IO16(0x3cef4) >> 1);
+      if (IO16(0x3f2c8) != 0) {
+        IO16(0x3ce2c) = scale_by_fixed_point((int)(uint)IO16(0x3cef4) >> 1);
       }
-      if (_DAT_0003ce2c != 0) {
-        DAT_0003ce01 = DAT_0003ce01 | 0x10;
+      if (IO16(0x3ce2c) != 0) {
+        IO8(0x3ce01) = IO8(0x3ce01) | 0x10;
       }
     }
   }
   else {
-    DAT_0003ce01 = DAT_0003ce01 & 0xf7;
+    IO8(0x3ce01) = IO8(0x3ce01) & 0xf7;
     iVar2 = 5;
   }
-  _DAT_0003cef4 = 0;
+  IO16(0x3cef4) = 0;
   return iVar2;
 }

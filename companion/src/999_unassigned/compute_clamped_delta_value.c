@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,29 +24,29 @@ uint compute_clamped_delta_value(uint param_1,uint32_t param_2)
   int iVar1;
   int iVar2;
   uint uVar3;
-  uint32_t uVar4;
+  undefined4 uVar4;
   uint uVar5;
   int iVar6;
   
   iVar6 = 0;
   iVar1 = unsigned_divide(0xffff,param_1);
-  iVar2 = unsigned_divide(0xffff,_DAT_0003ce36);
+  iVar2 = unsigned_divide(0xffff,IO16(0x3ce36));
   iVar1 = iVar1 - iVar2;
-  if ((DAT_0003ce02 & 0x10) == 0) {
-    if (((DAT_0003ce05 & 4) == 0) || (iVar1 < 1)) {
+  if ((IO8(0x3ce02) & 0x10) == 0) {
+    if (((IO8(0x3ce05) & 4) == 0) || (iVar1 < 1)) {
       iVar1 = -iVar1;
     }
     else {
-      param_1 = (uint)_DAT_0003ce30;
+      param_1 = (uint)IO16(0x3ce30);
     }
-    if (((DAT_0003ce05 & 2) == 0) || ((DAT_0003ce05 & 4) != 0)) {
-      iVar6 = (DAT_0003f4ab & 0xf0) << 1;
+    if (((IO8(0x3ce05) & 2) == 0) || ((IO8(0x3ce05) & 4) != 0)) {
+      iVar6 = (IO8(0x3f4ab) & 0xf0) << 1;
     }
   }
-  else if ((DAT_0003ce05 & 4) == 0) {
-    iVar6 = (DAT_0003f4ab & 0xf) << 5;
+  else if ((IO8(0x3ce05) & 4) == 0) {
+    iVar6 = (IO8(0x3f4ab) & 0xf) << 5;
   }
-  if (((DAT_0003ce05 & 2) != 0) && (iVar6 != 0)) {
+  if (((IO8(0x3ce05) & 2) != 0) && (iVar6 != 0)) {
     iVar6 = 0x80;
   }
   if (iVar1 < 0) {
@@ -54,7 +55,7 @@ uint compute_clamped_delta_value(uint param_1,uint32_t param_2)
   else {
     uVar4 = clamp_product_to_16bit_000ce660(iVar1,param_2);
     iVar1 = clamp_product_to_16bit_000ce692(uVar4,iVar6);
-    if ((DAT_0003ce02 & 0x20) != 0) {
+    if ((IO8(0x3ce02) & 0x20) != 0) {
       iVar1 = -iVar1;
     }
     if (iVar1 + 0x100 < 1) {
@@ -64,7 +65,7 @@ uint compute_clamped_delta_value(uint param_1,uint32_t param_2)
       uVar3 = clamp_shifted_value_to_16_bits(param_1);
     }
   }
-  uVar5 = (DAT_0003f4ad & 0xf) << 2;
+  uVar5 = (IO8(0x3f4ad) & 0xf) << 2;
   if (uVar3 < uVar5) {
     uVar3 = uVar5;
   }

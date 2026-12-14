@@ -12,18 +12,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_state_byte_000e9924(void)
 
 {
-  if (DAT_0003c219 == '\x1d') {
+  if (IO8(0x3c219) == '\x1d') {
     dispatch_mode_transition_000e8fc0();
   }
-  else if (DAT_0003c219 == '\x1f') {
+  else if (IO8(0x3c219) == '\x1f') {
     sample_eight_channel_min_max_000e267a();
     process_camera_state_flags_000c4a56();
-    DAT_0003c21f = DAT_0003c520;
-    DAT_0003c21e = 0;
+    IO8(0x3c21f) = IO8(0x3c520);
+    IO8(0x3c21e) = 0;
     FUN_000e9d46();
   }
   return;

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,30 +22,30 @@ int adjust_clamped_value(uint32_t param_x0)
   int iVar1;
   int iVar2;
   
-  iVar1 = compute_position_delta(param_x0);
-  if ((DAT_0003cb80 & 1) == 0) {
+  iVar1 = compute_position_delta(__frv_reg_unset(4));
+  if ((IO8(0x3cb80) & 1) == 0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = (int)(uint)_DAT_0003cc30 >> (DAT_0003cd56 & 0x1f);
+    iVar2 = (int)(uint)IO16(0x3cc30) >> (IO8(0x3cd56) & 0x1f);
   }
-  if ((((DAT_0003ce01 & 1) == 0) && ((DAT_0003ce02 & 4) != 0)) ||
-     (((DAT_0003ce01 & 1) != 0 && ((DAT_0003ce02 & 0x10) != 0)))) {
-    _DAT_0003cd50 = _DAT_0003cd50 + (short)iVar1;
-    if (0x7fff < _DAT_0003cd50) {
-      _DAT_0003cd50 = 0x7fff;
+  if ((((IO8(0x3ce01) & 1) == 0) && ((IO8(0x3ce02) & 4) != 0)) ||
+     (((IO8(0x3ce01) & 1) != 0 && ((IO8(0x3ce02) & 0x10) != 0)))) {
+    IO16(0x3cd50) = IO16(0x3cd50) + (short)iVar1;
+    if (0x7fff < IO16(0x3cd50)) {
+      IO16(0x3cd50) = 0x7fff;
     }
-    iVar2 = iVar2 + (uint)_DAT_0003cd50;
+    iVar2 = iVar2 + (uint)IO16(0x3cd50);
   }
   else {
-    _DAT_0003cd50 = _DAT_0003cd50 - (short)iVar1;
-    if ((short)_DAT_0003cd50 < (short)_DAT_0003cd54) {
-      _DAT_0003cd50 = _DAT_0003cd54;
+    IO16(0x3cd50) = IO16(0x3cd50) - (short)iVar1;
+    if ((short)IO16(0x3cd50) < (short)IO16(0x3cd54)) {
+      IO16(0x3cd50) = IO16(0x3cd54);
     }
-    iVar2 = (uint)_DAT_0003cd50 - iVar2;
+    iVar2 = (uint)IO16(0x3cd50) - iVar2;
   }
   if (iVar1 != 0) {
-    DAT_0003cd5c = compute_scaled_bit_position(_DAT_0003cd50);
+    IO8(0x3cd5c) = compute_scaled_bit_position(IO16(0x3cd50));
   }
   return iVar2;
 }

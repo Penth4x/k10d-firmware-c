@@ -9,12 +9,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_if_byte_equals_8(void)
 
 {
-  if (DAT_0003c12a == '\b') {
-    DAT_0003c10f = DAT_0003c10f | 0x78;
+  if (IO8(0x3c12a) == '\b') {
+    IO8(0x3c10f) = IO8(0x3c10f) | 0x78;
   }
   return;
 }

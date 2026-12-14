@@ -13,26 +13,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t select_status_code_by_flags(uint32_t param_1)
 
 {
-  if (((((((DAT_0003c58b & 0x20) != 0) || ((DAT_0003c580 & 4) != 0)) || ((DAT_0003c581 & 4) != 0))
-       || (((DAT_0003c581 & 8) != 0 || ((DAT_0003c581 & 2) != 0)))) ||
-      (((DAT_0003c581 & 1) != 0 || ((DAT_0003c4d4 & 0x80) != 0)))) && ((DAT_0003c028 & 2) == 0)) {
-    if ((DAT_0003c4d4 & 0x10) == 0) {
-      if ((DAT_0003c3ac == '\0') || ((DAT_0003c4d0 & 4) != 0)) {
+  if (((((((IO8(0x3c58b) & 0x20) != 0) || ((IO8(0x3c580) & 4) != 0)) || ((IO8(0x3c581) & 4) != 0))
+       || (((IO8(0x3c581) & 8) != 0 || ((IO8(0x3c581) & 2) != 0)))) ||
+      (((IO8(0x3c581) & 1) != 0 || ((IO8(0x3c4d4) & 0x80) != 0)))) && ((IO8(0x3c028) & 2) == 0)) {
+    if ((IO8(0x3c4d4) & 0x10) == 0) {
+      if ((IO8(0x3c3ac) == '\0') || ((IO8(0x3c4d0) & 4) != 0)) {
         param_1 = 0x1c;
-        DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
+        IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
       }
       else {
         param_1 = 0x29;
-        DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
+        IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
       }
     }
     else {
       param_1 = 0x33;
-      DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
+      IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
     }
   }
   return param_1;

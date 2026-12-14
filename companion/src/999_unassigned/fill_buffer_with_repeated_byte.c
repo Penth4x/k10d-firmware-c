@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void fill_buffer_with_repeated_byte(uint8_t *param_1,short param_2)
 
 {
-  uint8_t uVar1;
+  undefined1 uVar1;
   
   do {
     wait_if_flag_is_two();

@@ -13,30 +13,34 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_mode_transition_000e8fc0(void)
 
 {
+  byte bVar1;
+  
   poll_status_bit_sequence();
   process_state_flags_and_dispatch_000cb0c6();
-  if (_DAT_0003c21e == 0) {
+  if (IO16(0x3c21e) == 0) {
     clear_state_flags_and_set_bit();
   }
-  if (_DAT_0003c21e == 1) {
+  if (IO16(0x3c21e) == 1) {
     fill_four_bytes_with_pattern(0);
   }
-  if (_DAT_0003c21e == 2) {
+  if (IO16(0x3c21e) == 2) {
     fill_four_bytes_with_pattern(1);
   }
-  if (_DAT_0003c21e == 3) {
+  if (IO16(0x3c21e) == 3) {
     fill_four_bytes_with_pattern(2);
   }
   dispatch_mode_transition_000dfc72(1,0);
   call_subroutine_with_arg_9();
-  DAT_00000006 = DAT_00000006 | 0x30;
-  write_byte_to_ram_and_call_two_routines(9,DAT_0003c00a);
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 | 0x30;
+  write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a));
   set_flag_and_write_two_bytes();
   return;
 }

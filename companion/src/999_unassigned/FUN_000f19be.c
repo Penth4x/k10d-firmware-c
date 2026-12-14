@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -11,8 +12,8 @@ void FUN_000f19be(void)
 
 {
   short sVar3;
-  uint32_t uVar1;
-  uint32_t uVar2;
+  undefined4 uVar1;
+  undefined4 uVar2;
   short sVar5;
   int iVar4;
   ushort uVar6;
@@ -36,10 +37,10 @@ void FUN_000f19be(void)
     sVar5 = sVar5 + 1;
   } while (sVar5 < 1000);
   uVar6 = 0;
-  if (_DAT_0003c8c4 != 0) {
+  if (IO16(0x3c8c4) != 0) {
     do {
       iVar4 = 0;
-      if (_DAT_0003c8c2 != 0) {
+      if (IO16(0x3c8c2) != 0) {
         do {
           FUN_000d5642(1);
           compute_position_deltas();
@@ -47,10 +48,10 @@ void FUN_000f19be(void)
           clamp_and_flag_range_limits();
           call_two_unnamed_helpers();
           iVar4 = (int)(short)((short)iVar4 + 1);
-        } while (iVar4 < (int)(uint)_DAT_0003c8c2);
+        } while (iVar4 < (int)(uint)IO16(0x3c8c2));
       }
       uVar6 = uVar6 + 1;
-    } while (uVar6 < _DAT_0003c8c4);
+    } while (uVar6 < IO16(0x3c8c4));
   }
   dispatch_three_subcalls(0,0,0);
   return;

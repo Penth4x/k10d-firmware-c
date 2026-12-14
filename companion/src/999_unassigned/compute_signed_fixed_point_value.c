@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -26,35 +27,35 @@ int compute_signed_fixed_point_value(void)
   int iVar4;
   int iVar5;
   
-  iVar4 = (uint)(DAT_0003c108 >> 2) * 5 << ((DAT_0003c108 & 3) << 1);
+  iVar4 = (uint)(IO8(0x3c108) >> 2) * 5 << ((IO8(0x3c108) & 3) << 1);
   iVar5 = iVar4;
-  if ((DAT_0003c126 & 0x10) != 0) {
-    uVar1 = (DAT_0003c144 & 0x7e) >> 1;
-    if ((DAT_0003c144 & 1) != 0) {
+  if ((IO8(0x3c126) & 0x10) != 0) {
+    uVar1 = (IO8(0x3c144) & 0x7e) >> 1;
+    if ((IO8(0x3c144) & 1) != 0) {
       uVar1 = uVar1 << 2;
     }
-    if ((DAT_0003c144 & 0x80) != 0) {
+    if ((IO8(0x3c144) & 0x80) != 0) {
       uVar1 = -uVar1;
     }
     iVar5 = iVar4 + uVar1;
-    uVar1 = (DAT_0003c145 & 0x7e) >> 1;
-    if ((DAT_0003c145 & 1) != 0) {
+    uVar1 = (IO8(0x3c145) & 0x7e) >> 1;
+    if ((IO8(0x3c145) & 1) != 0) {
       uVar1 = uVar1 << 2;
     }
-    if ((DAT_0003c145 & 0x80) != 0) {
+    if ((IO8(0x3c145) & 0x80) != 0) {
       uVar1 = -uVar1;
     }
-    uVar2 = (DAT_0003c146 & 0x7e) >> 1;
-    if ((DAT_0003c146 & 1) != 0) {
+    uVar2 = (IO8(0x3c146) & 0x7e) >> 1;
+    if ((IO8(0x3c146) & 1) != 0) {
       uVar2 = uVar2 << 3;
     }
-    if ((DAT_0003c146 & 0x80) != 0) {
+    if ((IO8(0x3c146) & 0x80) != 0) {
       uVar2 = -uVar2;
     }
-    iVar3 = divide_two_integers((0x38 - (uint)(byte)((uint8_t *)&DAT_000f90e0)[DAT_0003c102 & 7]) * uVar2,8);
+    iVar3 = divide_two_integers((0x38 - (uint)(byte)((uint8_t *)&DAT_000f90e0)[IO8(0x3c102) & 7]) * uVar2,8);
     iVar4 = iVar4 + uVar1 + iVar3;
   }
-  _DAT_0003c592 = (short)iVar4;
-  _DAT_0003c590 = (short)iVar5;
+  IO16(0x3c592) = (short)iVar4;
+  IO16(0x3c590) = (short)iVar5;
   return iVar5;
 }

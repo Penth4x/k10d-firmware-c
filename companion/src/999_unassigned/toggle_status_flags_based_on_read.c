@@ -15,46 +15,55 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void toggle_status_flags_based_on_read(void)
 
 {
+  byte bVar1;
+  
   write_masked_field_and_call_two_routines(0xf,2);
-  _DAT_0003c21e = 2;
+  IO16(0x3c21e) = 2;
   accumulate_ten_sample_values_000e9304();
-  if ((_DAT_0003c210 < 0x84) && (100 < _DAT_0003c210)) {
-    DAT_00000004 = DAT_00000004 | 0x10;
+  if ((IO16(0x3c210) < 0x84) && (100 < IO16(0x3c210))) {
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 | 0x10;
   }
   write_masked_field_and_call_two_routines(0xf,3);
-  _DAT_0003c21e = 2;
+  IO16(0x3c21e) = 2;
   accumulate_ten_sample_values_000e9304();
-  if ((_DAT_0003c210 < 0x84) && (100 < _DAT_0003c210)) {
-    DAT_00000001 = DAT_00000001 | 1;
+  if ((IO16(0x3c210) < 0x84) && (100 < IO16(0x3c210))) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 1;
   }
-  _DAT_0003c21e = 1;
+  IO16(0x3c21e) = 1;
   accumulate_ten_sample_values_000e9304();
-  if ((_DAT_0003c210 < 0x30) && (0x21 < _DAT_0003c210)) {
-    DAT_00000001 = DAT_00000001 | 2;
+  if ((IO16(0x3c210) < 0x30) && (0x21 < IO16(0x3c210))) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 | 2;
   }
   busy_wait_on_mode_flag(0x113);
   write_masked_field_and_call_two_routines(0xf,2);
-  _DAT_0003c21e = 2;
+  IO16(0x3c21e) = 2;
   accumulate_ten_sample_values_000e9304();
-  if ((_DAT_0003c210 < 0x84) && (100 < _DAT_0003c210)) {
-    DAT_00000004 = DAT_00000004 & 0xef;
+  if ((IO16(0x3c210) < 0x84) && (100 < IO16(0x3c210))) {
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 & 0xef;
   }
   write_masked_field_and_call_two_routines(0xf,3);
-  _DAT_0003c21e = 2;
+  IO16(0x3c21e) = 2;
   accumulate_ten_sample_values_000e9304();
-  if ((_DAT_0003c210 < 0x84) && (100 < _DAT_0003c210)) {
-    DAT_00000001 = DAT_00000001 & 0xfe;
+  if ((IO16(0x3c210) < 0x84) && (100 < IO16(0x3c210))) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xfe;
   }
-  _DAT_0003c21e = 1;
+  IO16(0x3c21e) = 1;
   accumulate_ten_sample_values_000e9304();
-  if ((_DAT_0003c210 < 0x30) && (0x21 < _DAT_0003c210)) {
-    DAT_00000001 = DAT_00000001 & 0xfd;
+  if ((IO16(0x3c210) < 0x30) && (0x21 < IO16(0x3c210))) {
+    bVar1 = IO8(0x1);
+    IO8(0x1) = bVar1 & 0xfd;
   }
   busy_wait_on_mode_flag(0x113);
   return;

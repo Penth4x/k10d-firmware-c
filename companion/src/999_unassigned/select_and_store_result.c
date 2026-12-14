@@ -11,16 +11,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_and_store_result(void)
 
 {
-  if (DAT_0003c3ac == '\0') {
-    DAT_0003c48b = add_signed_offset_by_mode(DAT_0003c48c,1);
+  if (IO8(0x3c3ac) == '\0') {
+    IO8(0x3c48b) = add_signed_offset_by_mode(IO8(0x3c48c),1);
   }
   else {
-    DAT_0003c48b = add_byte_offset_by_mode(DAT_0003c48c,1);
+    IO8(0x3c48b) = add_byte_offset_by_mode(IO8(0x3c48c),1);
   }
-  DAT_0003c48a = DAT_0003c48b;
+  IO8(0x3c48a) = IO8(0x3c48b);
   return;
 }

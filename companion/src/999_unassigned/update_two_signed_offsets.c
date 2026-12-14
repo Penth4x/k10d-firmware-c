@@ -14,31 +14,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_two_signed_offsets(int param_1)
 
 {
-  uint8_t uVar1;
+  undefined1 uVar1;
   byte bVar2;
-  uint8_t uVar3;
+  undefined1 uVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
-  uVar3 = DAT_0003cbd4;
-  bVar2 = DAT_0003cb9b;
-  uVar1 = DAT_0003cb80;
-  if ((DAT_0003cbef & 0x20) != 0) {
-    DAT_0003cb80 = 0;
-    DAT_0003cbd4 = 0;
+  uVar3 = IO8(0x3cbd4);
+  bVar2 = IO8(0x3cb9b);
+  uVar1 = IO8(0x3cb80);
+  if ((IO8(0x3cbef) & 0x20) != 0) {
+    IO8(0x3cb80) = 0;
+    IO8(0x3cbd4) = 0;
     populate_global_state_from_index(param_1);
-    DAT_0003cd47 = DAT_0003cd47 >> 1;
-    DAT_0003cc93 = 4;
+    IO8(0x3cd47) = IO8(0x3cd47) >> 1;
+    IO8(0x3cc93) = 4;
     iVar6 = 0x7f;
     if (((bVar2 & 5) == 5) && (iVar4 = dispatch_state_machine_000d52dc(), iVar4 == 3)) {
-      iVar6 = (int)_DAT_0003cbf0 - (int)*(short *)(param_1 * 2 + 0x3cbf2);
+      iVar6 = (int)IO16(0x3cbf0) - (int)*(short *)(param_1 * 2 + 0x3cbf2);
       if (iVar6 < 0x7f) {
         if (iVar6 < -0x80) {
           iVar6 = 0x80;
@@ -50,16 +51,16 @@ void update_two_signed_offsets(int param_1)
     }
     iVar4 = param_1 * 2;
     *(signed char *)(iVar4 + 0x3cec0) = (signed char)iVar6;
-    DAT_0003cb80 = 0;
-    DAT_0003cbd4 = 0;
+    IO8(0x3cb80) = 0;
+    IO8(0x3cbd4) = 0;
     populate_global_state_from_index(param_1);
-    DAT_0003cd47 = DAT_0003cd47 >> 1;
-    DAT_0003cc93 = 4;
-    _DAT_0003cc88 = (uint)DAT_0003cd47 * 2 + _DAT_0003cc88;
-    _DAT_0003cc8c = (uint)DAT_0003cd47 * 2 + _DAT_0003cc8c;
+    IO8(0x3cd47) = IO8(0x3cd47) >> 1;
+    IO8(0x3cc93) = 4;
+    IO32(0x3cc88) = (uint)IO8(0x3cd47) * 2 + IO32(0x3cc88);
+    IO32(0x3cc8c) = (uint)IO8(0x3cd47) * 2 + IO32(0x3cc8c);
     iVar6 = 0x7f;
     if (((bVar2 >> 1 & 5) == 5) && (iVar5 = dispatch_state_machine_000d52dc(), iVar5 == 3)) {
-      iVar6 = (int)_DAT_0003cbf0 - (int)*(short *)(iVar4 + 0x3cbf2);
+      iVar6 = (int)IO16(0x3cbf0) - (int)*(short *)(iVar4 + 0x3cbf2);
       if (iVar6 < 0x7f) {
         if (iVar6 < -0x80) {
           iVar6 = 0x80;
@@ -71,7 +72,7 @@ void update_two_signed_offsets(int param_1)
     }
     *(signed char *)(iVar4 + 0x3cec1) = (signed char)iVar6;
   }
-  DAT_0003cb80 = uVar1;
-  DAT_0003cbd4 = uVar3;
+  IO8(0x3cb80) = uVar1;
+  IO8(0x3cbd4) = uVar3;
   return;
 }

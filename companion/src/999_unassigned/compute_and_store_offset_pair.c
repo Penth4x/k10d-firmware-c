@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -29,17 +30,17 @@ void compute_and_store_offset_pair(void)
   int iVar4;
   ushort uVar5;
   
-  if (((DAT_0003c004 & 2) == 0) || (_DAT_0003c57a == 0)) {
-    iVar2 = clamp_value_and_set_flags_000c6682(DAT_0003c572,DAT_0003c570,DAT_0003c571);
-    uVar3 = clamp_value_and_set_flags_000c66c8(iVar2,DAT_0003c572,DAT_0003c573);
-    if (((DAT_0003c193 & 1) != 0) && (((DAT_0003c58b & 2) != 0 && ((DAT_0003c127 & 8) != 0)))) {
-      if ((DAT_0003c101 & 0x20) == 0) {
+  if (((IO8(0x3c004) & 2) == 0) || (IO16(0x3c57a) == 0)) {
+    iVar2 = clamp_value_and_set_flags_000c6682(IO8(0x3c572),IO8(0x3c570),IO8(0x3c571));
+    uVar3 = clamp_value_and_set_flags_000c66c8(iVar2,IO8(0x3c572),IO8(0x3c573));
+    if (((IO8(0x3c193) & 1) != 0) && (((IO8(0x3c58b) & 2) != 0 && ((IO8(0x3c127) & 8) != 0)))) {
+      if ((IO8(0x3c101) & 0x20) == 0) {
         iVar2 = update_mode_indexed_state();
       }
       else {
         iVar2 = -8;
       }
-      if ((DAT_0003c589 & 1) == 0) {
+      if ((IO8(0x3c589) & 1) == 0) {
         iVar4 = compute_clamped_offset_000c21d4(uVar3,1);
         iVar2 = ((iVar4 + -0x50) - iVar2) - (uint)DAT_000f9de4;
       }
@@ -51,46 +52,46 @@ void compute_and_store_offset_pair(void)
         iVar2 = 0;
       }
       uVar3 = clamp_value_to_range_000c39b6(uVar3 + iVar2);
-      iVar2 = clamp_value_and_set_flags_000c6682(uVar3,DAT_0003c570,DAT_0003c571);
-      if ((DAT_0003c589 & 1) == 0) {
-        if (DAT_0003c56a < 0x69) {
+      iVar2 = clamp_value_and_set_flags_000c6682(uVar3,IO8(0x3c570),IO8(0x3c571));
+      if ((IO8(0x3c589) & 1) == 0) {
+        if (IO8(0x3c56a) < 0x69) {
           iVar4 = uVar3 + iVar2 + -0x10;
-          if (iVar4 < (int)(uint)_DAT_0003c562) {
+          if (iVar4 < (int)(uint)IO16(0x3c562)) {
             iVar4 = 0;
           }
           else {
-            iVar4 = iVar4 - (uint)_DAT_0003c562;
+            iVar4 = iVar4 - (uint)IO16(0x3c562);
           }
           if (8 < iVar4) {
             iVar4 = 8;
           }
           uVar3 = uVar3 + iVar4;
         }
-        if ((int)(uint)DAT_0003c577 < (int)uVar3) {
-          uVar3 = (uint)DAT_0003c577;
+        if ((int)(uint)IO8(0x3c577) < (int)uVar3) {
+          uVar3 = (uint)IO8(0x3c577);
         }
       }
     }
-    uVar1 = _DAT_0003c562;
+    uVar1 = IO16(0x3c562);
     uVar5 = (ushort)iVar2;
-    if (((DAT_0003c127 & 8) == 0) && (((DAT_0003c127 & 4) == 0 || ((DAT_0003c589 & 0x20) == 0)))) {
-      uVar5 = (ushort)DAT_0003c571;
+    if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((IO8(0x3c589) & 0x20) == 0)))) {
+      uVar5 = (ushort)IO8(0x3c571);
     }
-    DAT_0003c565 = (uint8_t)uVar3;
-    DAT_0003c564 = (byte)uVar5;
-    _DAT_0003c562 = uVar1;
-    if (((DAT_0003c440 == '\x06') && ((DAT_0003c3be == '\x01' || (DAT_0003c3be == '\x02')))) ||
-       ((DAT_0003c440 == '\0' && ((DAT_0003c3bd == '\x01' || (DAT_0003c3bd == '\x02')))))) {
-      _DAT_0003c562 = uVar5 + (short)uVar3;
+    IO8(0x3c565) = (undefined1)uVar3;
+    IO8(0x3c564) = (byte)uVar5;
+    IO16(0x3c562) = uVar1;
+    if (((IO8(0x3c440) == '\x06') && ((IO8(0x3c3be) == '\x01' || (IO8(0x3c3be) == '\x02')))) ||
+       ((IO8(0x3c440) == '\0' && ((IO8(0x3c3bd) == '\x01' || (IO8(0x3c3bd) == '\x02')))))) {
+      IO16(0x3c562) = uVar5 + (short)uVar3;
       compute_and_store_two_byte_result();
-      _DAT_0003c562 = uVar1;
+      IO16(0x3c562) = uVar1;
     }
   }
   else {
-    DAT_0003c565 = compute_and_check_range();
-    DAT_0003c564 = clamp_value_and_set_flags_000c6682(DAT_0003c565,DAT_0003c570,DAT_0003c571);
-    if (((DAT_0003c127 & 8) == 0) && (((DAT_0003c127 & 4) == 0 || ((DAT_0003c589 & 0x20) == 0)))) {
-      DAT_0003c564 = DAT_0003c571;
+    IO8(0x3c565) = compute_and_check_range();
+    IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c565),IO8(0x3c570),IO8(0x3c571));
+    if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((IO8(0x3c589) & 0x20) == 0)))) {
+      IO8(0x3c564) = IO8(0x3c571);
     }
   }
   return;

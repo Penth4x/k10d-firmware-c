@@ -15,15 +15,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_status_flags(void)
 
 {
   compute_index_from_mode(0x180);
-  DAT_0003c100 = wait_for_flag_and_store_byte(0xff);
-  if (((((DAT_0003c125 & 0x10) == 0) || ((DAT_0003c100 & 7) != 0)) &&
-      (((DAT_0003c125 & 1) == 0 || (DAT_0003c100 != 0xff)))) &&
-     (((DAT_0003c124 & 2) == 0 || (DAT_0003c100 != 0x30)))) {
+  IO8(0x3c100) = wait_for_flag_and_store_byte(0xff);
+  if (((((IO8(0x3c125) & 0x10) == 0) || ((IO8(0x3c100) & 7) != 0)) &&
+      (((IO8(0x3c125) & 1) == 0 || (IO8(0x3c100) != 0xff)))) &&
+     (((IO8(0x3c124) & 2) == 0 || (IO8(0x3c100) != 0x30)))) {
     read_bytes_with_ready_wait((void *)&DAT_0003c101,0x12);
   }
   else {

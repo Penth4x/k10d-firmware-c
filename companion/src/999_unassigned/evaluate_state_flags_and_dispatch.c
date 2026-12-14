@@ -15,30 +15,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t evaluate_state_flags_and_dispatch(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  uVar2 = 9;
-  if ((DAT_0003ce01 & 1) == 0) {
-    if ((DAT_0003ce01 & 0x10) != 0) {
-      DAT_0003ce01 = DAT_0003ce01 & 0xef;
-      DAT_0003ce04 = DAT_0003ce04 | 4;
-      uVar2 = 5;
+  uVar3 = 9;
+  if ((IO8(0x3ce01) & 1) == 0) {
+    if ((IO8(0x3ce01) & 0x10) != 0) {
+      IO8(0x3ce01) = IO8(0x3ce01) & 0xef;
+      IO8(0x3ce04) = IO8(0x3ce04) | 4;
+      uVar3 = 5;
     }
   }
   else {
-    uVar2 = 7;
-    if (((DAT_0003ce03 & 4) == 0) && ((DAT_0000005f & 4) != 0)) {
+    uVar3 = 7;
+    if (((IO8(0x3ce03) & 4) == 0) && (bVar1 = IO8(0x5f), (bVar1 & 4) != 0)) {
       clear_bit1_of_dat_0003ce01();
     }
   }
-  iVar1 = poll_event_and_dispatch_000cbe84(1,0);
-  if (iVar1 != 0) {
-    uVar2 = 0;
+  iVar2 = poll_event_and_dispatch_000cbe84(1,0);
+  if (iVar2 != 0) {
+    uVar3 = 0;
   }
-  return uVar2;
+  return uVar3;
 }

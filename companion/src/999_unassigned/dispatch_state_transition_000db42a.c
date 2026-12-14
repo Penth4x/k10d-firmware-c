@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_transition_000db42a(void)
 
@@ -22,37 +23,37 @@ void dispatch_state_transition_000db42a(void)
   
   iVar2 = read_and_classify_two_samples();
   if (iVar2 == 0) {
-    DAT_0003c198 = DAT_0003c198 & 0x78;
+    IO8(0x3c198) = IO8(0x3c198) & 0x78;
     toggle_bit7_and_check_state();
   }
   else if (iVar2 == 4) {
     toggle_bit7_and_check_state();
   }
   else if (iVar2 == 1) {
-    bVar1 = DAT_0003c198 & 0xf8 | 1;
-    if (((DAT_0003c198 & 0x80) == 0) || ((DAT_0003ce62 & 2) != 0)) {
-      DAT_0003c198 = bVar1;
+    bVar1 = IO8(0x3c198) & 0xf8 | 1;
+    if (((IO8(0x3c198) & 0x80) == 0) || ((IO8(0x3ce62) & 2) != 0)) {
+      IO8(0x3c198) = bVar1;
       toggle_bit7_and_check_state();
     }
     else {
-      DAT_0003c198 = bVar1;
+      IO8(0x3c198) = bVar1;
       clear_flag_and_reset_state();
     }
   }
   else if (iVar2 == 2) {
-    bVar1 = DAT_0003c198 & 0xf8 | 3;
-    if (((DAT_0003c198 & 0x80) == 0) && ((DAT_0003ce62 & 2) == 0)) {
-      DAT_0003c198 = bVar1;
+    bVar1 = IO8(0x3c198) & 0xf8 | 3;
+    if (((IO8(0x3c198) & 0x80) == 0) && ((IO8(0x3ce62) & 2) == 0)) {
+      IO8(0x3c198) = bVar1;
       toggle_bit7_and_check_state();
     }
     else {
-      DAT_0003ce62 = DAT_0003ce62 & 0xfd;
-      DAT_0003c198 = bVar1;
+      IO8(0x3ce62) = IO8(0x3ce62) & 0xfd;
+      IO8(0x3c198) = bVar1;
       clear_flag_and_reset_state();
     }
   }
   else if (iVar2 == 3) {
-    DAT_0003c198 = DAT_0003c198 | 7;
+    IO8(0x3c198) = IO8(0x3c198) | 7;
     clear_flag_and_reset_state();
   }
   else {

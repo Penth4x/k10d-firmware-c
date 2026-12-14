@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit5_and_clear_high_bits(void)
 
 {
-  DAT_0003c588 = DAT_0003c588 & 0xbf | 0x20;
-  DAT_0003c181 = DAT_0003c181 & 0x3f;
+  IO8(0x3c588) = IO8(0x3c588) & 0xbf | 0x20;
+  IO8(0x3c181) = IO8(0x3c181) & 0x3f;
   return;
 }

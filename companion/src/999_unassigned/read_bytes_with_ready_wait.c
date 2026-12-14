@@ -12,18 +12,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void read_bytes_with_ready_wait(uint8_t *param_1,short param_2)
 
 {
-  uint8_t uVar1;
+  byte bVar1;
+  undefined1 uVar2;
   
   do {
-    do {
-    } while ((DAT_00000057 & 4) == 0);
-    DAT_00000057 = DAT_00000057 & 0xfb;
-    uVar1 = wait_for_flag_and_store_byte(0xff);
-    *param_1 = uVar1;
+    bVar1 = IO8(0x57);
+    while ((bVar1 & 4) == 0) {
+      bVar1 = IO8(0x57);
+    }
+    bVar1 = IO8(0x57);
+    IO8(0x57) = bVar1 & 0xfb;
+    uVar2 = wait_for_flag_and_store_byte(0xff);
+    *param_1 = uVar2;
     param_1 = param_1 + 1;
     param_2 = param_2 + -1;
   } while (param_2 != 0);

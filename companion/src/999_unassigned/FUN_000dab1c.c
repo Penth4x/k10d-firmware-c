@@ -4,22 +4,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000dab1c(void)
 
 {
-  if ((DAT_0003c492 == '\x04') && ((DAT_0003c181 & 0x40) != 0)) {
+  byte bVar1;
+  
+  if ((IO8(0x3c492) == '\x04') && ((IO8(0x3c181) & 0x40) != 0)) {
     update_ram_byte_bits(0xb);
-    bRam00000000 = bRam00000000 | 8;
-    DAT_0003c00c = DAT_0003c00c | 8;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 8;
+    IO8(0x3c00c) = IO8(0x3c00c) | 8;
   }
-  DAT_00000420 = 0;
+  IO8(0x420) = 0;
   call_e31d6_with_masked_dat();
-  bRam00000000 = bRam00000000 & 0xbf;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xbf;
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
-  bRam00000000 = bRam00000000 | 0x40;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x40;
   return;
 }

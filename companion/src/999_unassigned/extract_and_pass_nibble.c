@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t extract_and_pass_nibble(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  uVar1 = xor_with_low_nibble_shifted((DAT_0003ce02 & 0x3f) >> 4);
+  uVar1 = xor_with_low_nibble_shifted((IO8(0x3ce02) & 0x3f) >> 4);
   return uVar1;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_pending_status_flags(void)
 
@@ -25,27 +26,27 @@ void dispatch_pending_status_flags(void)
   
   bVar1 = false;
   bVar2 = false;
-  if ((DAT_0003c127 & 0x20) == 0) {
-    if (((DAT_0003c127 & 0x80) != 0) && ((DAT_0003c114 & 0x40) != 0)) {
-      if (((DAT_0003c128 & 0x80) != 0) &&
-         ((((DAT_0003c12d & 4) != 0 && ((DAT_0003c128 & 8) != 0)) && ((DAT_0003c02f & 1) == 0)))) {
+  if ((IO8(0x3c127) & 0x20) == 0) {
+    if (((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c114) & 0x40) != 0)) {
+      if (((IO8(0x3c128) & 0x80) != 0) &&
+         ((((IO8(0x3c12d) & 4) != 0 && ((IO8(0x3c128) & 8) != 0)) && ((IO8(0x3c02f) & 1) == 0)))) {
         check_key_enabled_and_dispatch(0xdb);
         bVar1 = true;
       }
-      if (((DAT_0003c130 & 0x80) != 0) && ((DAT_0003c02f & 1) == 0)) {
-        DAT_0003c130 = DAT_0003c130 & 0x7f;
+      if (((IO8(0x3c130) & 0x80) != 0) && ((IO8(0x3c02f) & 1) == 0)) {
+        IO8(0x3c130) = IO8(0x3c130) & 0x7f;
         update_status_byte_and_send_000e1b62();
         bVar2 = true;
       }
     }
   }
-  else if ((((DAT_0003c128 & 0x80) != 0) && ((DAT_0003c12c & 0x20) != 0)) &&
-          (((DAT_0003c128 & 8) != 0 && (iVar3 = check_and_dispatch_state_flags(), iVar3 == 1)))) {
+  else if ((((IO8(0x3c128) & 0x80) != 0) && ((IO8(0x3c12c) & 0x20) != 0)) &&
+          (((IO8(0x3c128) & 8) != 0 && (iVar3 = check_and_dispatch_state_flags(), iVar3 == 1)))) {
     dispatch_event_if_enabled_000e1470(0xc5);
     bVar1 = true;
   }
   FUN_000e035c();
-  if ((bVar1) && (wait_for_status_bit_clear_000e042c(), (DAT_0003c127 & 0x20) != 0)) {
+  if ((bVar1) && (wait_for_status_bit_clear_000e042c(), (IO8(0x3c127) & 0x20) != 0)) {
     clear_bit2_and_bit7_flags();
   }
   if (bVar2) {

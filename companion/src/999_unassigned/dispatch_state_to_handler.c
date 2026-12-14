@@ -12,14 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_to_handler(void)
 
 {
-  if (DAT_0003c3ed == '\x01') {
+  if (IO8(0x3c3ed) == '\x01') {
     write_two_bit_field_to_dat_0003c008(1);
   }
-  else if (DAT_0003c3ed == '\x02') {
+  else if (IO8(0x3c3ed) == '\x02') {
     write_two_bit_field_to_dat_0003c008(2);
   }
   else {

@@ -14,51 +14,52 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_machine_000cb1a0(void)
 
 {
   byte bVar1;
   
-  if ((DAT_0003c1eb & 2) != 0) {
-    DAT_0003c028 = DAT_0003c028 & 0xfb | 3;
+  if ((IO8(0x3c1eb) & 2) != 0) {
+    IO8(0x3c028) = IO8(0x3c028) & 0xfb | 3;
   }
   update_status_byte_flags_000f661c();
-  if (((DAT_0003c02f & 1) != 0) && ((DAT_0003c393 & 8) == 0)) {
+  if (((IO8(0x3c02f) & 1) != 0) && ((IO8(0x3c393) & 8) == 0)) {
     return;
   }
-  if (DAT_0003c392 == '\x01') {
+  if (IO8(0x3c392) == '\x01') {
     FUN_000f667c();
     return;
   }
-  if (DAT_0003c392 == '\x04') {
+  if (IO8(0x3c392) == '\x04') {
     clear_flag_and_call_two_routines_000f6722();
     return;
   }
-  if ((DAT_0003c4d6 & 8) != 0) {
+  if ((IO8(0x3c4d6) & 8) != 0) {
     FUN_000f69ca();
     return;
   }
-  if (DAT_0003c390 == '\x03') {
+  if (IO8(0x3c390) == '\x03') {
     return;
   }
-  if ((DAT_0003c390 == '\x04') && ((DAT_0003c393 & 0x10) != 0)) {
+  if ((IO8(0x3c390) == '\x04') && ((IO8(0x3c393) & 0x10) != 0)) {
     return;
   }
-  if ((DAT_0003c390 == '\x02') &&
-     (((DAT_0003c394 & 0xf) >> 2 == 1 || ((DAT_0003c394 & 0xf) >> 2 == 2)))) {
+  if ((IO8(0x3c390) == '\x02') &&
+     (((IO8(0x3c394) & 0xf) >> 2 == 1 || ((IO8(0x3c394) & 0xf) >> 2 == 2)))) {
     set_bit4_in_dat_0003c4bb();
     return;
   }
-  if ((DAT_0003c394 & 2) == 0) {
-    if ((DAT_0003c4d0 & 1) == 0) {
-      if ((DAT_0003c4db & 0x80) == 0) {
-        if (((((DAT_0003c393 & 0x10) == 0) && ((DAT_0003c1eb & 2) == 0)) &&
-            ((DAT_0003c4d6 & 0x10) != 0)) && ((DAT_0003c391 & 1) == 0)) {
-          if ((DAT_0003c4d4 & 0x40) == 0) {
-            if ((DAT_0003c035 & 0x10) == 0) {
-              if (((DAT_0003c440 == '\x06') || (DAT_0003c440 == '\a')) ||
-                 ((DAT_0003c4db & 0x20) != 0)) {
+  if ((IO8(0x3c394) & 2) == 0) {
+    if ((IO8(0x3c4d0) & 1) == 0) {
+      if ((IO8(0x3c4db) & 0x80) == 0) {
+        if (((((IO8(0x3c393) & 0x10) == 0) && ((IO8(0x3c1eb) & 2) == 0)) &&
+            ((IO8(0x3c4d6) & 0x10) != 0)) && ((IO8(0x3c391) & 1) == 0)) {
+          if ((IO8(0x3c4d4) & 0x40) == 0) {
+            if ((IO8(0x3c035) & 0x10) == 0) {
+              if (((IO8(0x3c440) == '\x06') || (IO8(0x3c440) == '\a')) ||
+                 ((IO8(0x3c4db) & 0x20) != 0)) {
                 FUN_000f641a();
               }
               else {
@@ -69,9 +70,9 @@ void dispatch_state_machine_000cb1a0(void)
               clear_flag_bits_and_call_two_routines();
               set_bit_7_of_0x3c4bd();
             }
-            else if ((DAT_0003c4df & 0x20) == 0) {
-              if (((DAT_0003c000 & 0x80) == 0) && ((DAT_0003c4de & 0x20) == 0)) {
-                DAT_0003c4bd = DAT_0003c4bd | 0x40;
+            else if ((IO8(0x3c4df) & 0x20) == 0) {
+              if (((IO8(0x3c000) & 0x80) == 0) && ((IO8(0x3c4de) & 0x20) == 0)) {
+                IO8(0x3c4bd) = IO8(0x3c4bd) | 0x40;
                 set_state_flag_0x40();
                 select_and_apply_nibble_pattern();
                 compute_and_apply_state_params();
@@ -81,10 +82,10 @@ void dispatch_state_machine_000cb1a0(void)
                 set_state_flag_0x40();
                 select_and_apply_nibble_pattern();
                 compute_and_apply_state_params();
-                if ((DAT_0003c440 == '\x06') ||
-                   ((DAT_0003c440 == '\a' || ((DAT_0003c4db & 0x20) != 0)))) {
-                  if (((DAT_0003c022 & 0x20) == 0) &&
-                     (((DAT_0003c030 & 1) != 0 || (DAT_0003c3af != '\x01')))) {
+                if ((IO8(0x3c440) == '\x06') ||
+                   ((IO8(0x3c440) == '\a' || ((IO8(0x3c4db) & 0x20) != 0)))) {
+                  if (((IO8(0x3c022) & 0x20) == 0) &&
+                     (((IO8(0x3c030) & 1) != 0 || (IO8(0x3c3af) != '\x01')))) {
                     select_and_apply_nibble_params();
                   }
                   else {
@@ -107,17 +108,17 @@ void dispatch_state_machine_000cb1a0(void)
             compute_and_apply_state_params();
             FUN_000f641a();
           }
-          DAT_0003c4d6 = DAT_0003c4d6 | 2;
+          IO8(0x3c4d6) = IO8(0x3c4d6) | 2;
         }
         else {
-          if ((DAT_0003c4d4 & 0x40) == 0) {
-            if (((DAT_0003c4d6 & 0x10) == 0) || ((DAT_0003c391 & 1) != 0)) {
-              if (((DAT_0003c391 & 1) != 0) && ((DAT_0003c393 & 8) != 0)) {
-                if ((DAT_0003c030 & 4) != 0) {
-                  DAT_0003c028 = DAT_0003c028 | 2;
+          if ((IO8(0x3c4d4) & 0x40) == 0) {
+            if (((IO8(0x3c4d6) & 0x10) == 0) || ((IO8(0x3c391) & 1) != 0)) {
+              if (((IO8(0x3c391) & 1) != 0) && ((IO8(0x3c393) & 8) != 0)) {
+                if ((IO8(0x3c030) & 4) != 0) {
+                  IO8(0x3c028) = IO8(0x3c028) | 2;
                 }
-                if ((DAT_0003c393 & 8) != 0) {
-                  DAT_0003c4d0 = DAT_0003c4d0 | 2;
+                if ((IO8(0x3c393) & 8) != 0) {
+                  IO8(0x3c4d0) = IO8(0x3c4d0) | 2;
                 }
                 FUN_000f641a();
               }
@@ -127,11 +128,11 @@ void dispatch_state_machine_000cb1a0(void)
               set_state_flag_0x40();
               select_and_apply_nibble_pattern();
               compute_and_apply_state_params();
-              if (((DAT_0003c440 == '\x06') || (DAT_0003c440 == '\a')) ||
-                 ((DAT_0003c4db & 0x20) != 0)) {
-                if ((DAT_0003c1eb & 2) == 0) {
-                  if (((DAT_0003c022 & 0x20) == 0) &&
-                     (((DAT_0003c030 & 1) != 0 || (DAT_0003c3af != '\x01')))) {
+              if (((IO8(0x3c440) == '\x06') || (IO8(0x3c440) == '\a')) ||
+                 ((IO8(0x3c4db) & 0x20) != 0)) {
+                if ((IO8(0x3c1eb) & 2) == 0) {
+                  if (((IO8(0x3c022) & 0x20) == 0) &&
+                     (((IO8(0x3c030) & 1) != 0 || (IO8(0x3c3af) != '\x01')))) {
                     select_and_apply_nibble_params();
                   }
                   else {
@@ -154,7 +155,7 @@ void dispatch_state_machine_000cb1a0(void)
             compute_and_apply_state_params();
             FUN_000f641a();
           }
-          DAT_0003c4d6 = DAT_0003c4d6 | 2;
+          IO8(0x3c4d6) = IO8(0x3c4d6) | 2;
         }
       }
       else {
@@ -163,14 +164,14 @@ void dispatch_state_machine_000cb1a0(void)
     }
     else {
       FUN_000f641a();
-      bVar1 = DAT_0003c4b9;
-      if (((DAT_0003c4db & 1) != 0) && (bVar1 = DAT_0003c4b9 | 0x40, (DAT_0003c028 & 2) == 0)) {
-        bVar1 = DAT_0003c4b9 & 0xbf;
+      bVar1 = IO8(0x3c4b9);
+      if (((IO8(0x3c4db) & 1) != 0) && (bVar1 = IO8(0x3c4b9) | 0x40, (IO8(0x3c028) & 2) == 0)) {
+        bVar1 = IO8(0x3c4b9) & 0xbf;
       }
-      DAT_0003c4b9 = bVar1;
-      DAT_0003c4d6 = DAT_0003c4d6 | 2;
+      IO8(0x3c4b9) = bVar1;
+      IO8(0x3c4d6) = IO8(0x3c4d6) | 2;
     }
-    DAT_0003c4a6 = DAT_0003c4a6 + '\x01';
+    IO8(0x3c4a6) = IO8(0x3c4a6) + '\x01';
     return;
   }
   return;

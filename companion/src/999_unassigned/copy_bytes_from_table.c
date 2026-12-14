@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,13 +22,13 @@ void copy_bytes_from_table(void)
   int iVar2;
   
   uVar1 = 0;
-  if (_DAT_0003c328 != 0) {
+  if (IO16(0x3c328) != 0) {
     iVar2 = 6;
     do {
-      *(uint8_t *)(uVar1 + _DAT_0003c324) = (&DAT_0003c284)[iVar2];
+      *(undefined1 *)(uVar1 + IO32(0x3c324)) = (&DAT_0003c284)[iVar2];
       uVar1 = uVar1 + 1;
       iVar2 = iVar2 + 1;
-    } while (uVar1 < _DAT_0003c328);
+    } while (uVar1 < IO16(0x3c328));
   }
   return;
 }

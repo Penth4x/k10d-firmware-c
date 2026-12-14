@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 ushort find_max_active_bit_value(int param_1,int param_2)
 
@@ -24,24 +25,23 @@ ushort find_max_active_bit_value(int param_1,int param_2)
   ushort uVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
-  uint8_t uStack_45;
+  undefined1 uStack_45;
   ushort local_44 [15];
-  uint8_t uStack_25;
+  undefined1 uStack_25;
   ushort local_24 [16];
   
   iVar6 = 0x20;
   do {
     iVar5 = iVar6 + -1;
     bVar2 = 0 < iVar6;
-    *(uint8_t *)((int)local_44 + iVar6 + -1) = (&DAT_000fc0cb)[iVar6];
+    *(undefined1 *)((int)local_44 + iVar6 + -1) = (&DAT_000fc0cb)[iVar6];
     iVar6 = iVar5;
   } while (bVar2 && iVar5 != 0);
   iVar6 = 0x20;
   do {
     iVar5 = iVar6 + -1;
     bVar2 = 0 < iVar6;
-    *(uint8_t *)((int)local_24 + iVar6 + -1) = (&DAT_000fc0eb)[iVar6];
+    *(undefined1 *)((int)local_24 + iVar6 + -1) = (&DAT_000fc0eb)[iVar6];
     iVar6 = iVar5;
   } while (bVar2 && iVar5 != 0);
   uVar3 = 0;
@@ -62,7 +62,7 @@ ushort find_max_active_bit_value(int param_1,int param_2)
   uVar3 = 1;
   do {
     if (((local_44[uVar3] == 0) && (uVar1 = local_24[uVar3], uVar1 != 0xff)) && (uVar4 < uVar1)) {
-      DAT_0003c6f6 = (uint8_t)uVar3;
+      IO8(0x3c6f6) = (undefined1)uVar3;
       uVar4 = uVar1;
     }
     uVar3 = uVar3 + 1 & 0xff;

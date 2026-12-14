@@ -13,15 +13,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_state_flags_and_notify(void)
 
 {
-  DAT_0003c050 = 0;
-  DAT_0003c023 = DAT_0003c023 & 0xfb;
-  DAT_00000146 = 0;
-  if ((DAT_0003c038 & 0x10) == 0) {
-    write_byte_to_ram_and_call_two_routines(9,DAT_0003c00a & 2);
+  IO8(0x3c050) = 0;
+  IO8(0x3c023) = IO8(0x3c023) & 0xfb;
+  IO16(0x146) = 0;
+  if ((IO8(0x3c038) & 0x10) == 0) {
+    write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a) & 2);
   }
   return;
 }

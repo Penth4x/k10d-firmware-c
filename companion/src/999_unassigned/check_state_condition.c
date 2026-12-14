@@ -11,29 +11,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_state_condition(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if (DAT_0003c3ab == '\x01') {
-    if ((DAT_0003c064 == 1) && (DAT_0003c065 != 1)) {
+  if (IO8(0x3c3ab) == '\x01') {
+    if ((IO8(0x3c064) == 1) && (IO8(0x3c065) != 1)) {
       uVar1 = 1;
     }
   }
-  else if (DAT_0003c3ab == '\x02') {
-    if (DAT_0003c065 != 1) {
+  else if (IO8(0x3c3ab) == '\x02') {
+    if (IO8(0x3c065) != 1) {
       uVar1 = 1;
     }
   }
-  else if (DAT_0003c064 == DAT_0003c065) {
-    if (DAT_0003c062 < DAT_0003c063) {
+  else if (IO8(0x3c064) == IO8(0x3c065)) {
+    if (IO8(0x3c062) < IO8(0x3c063)) {
       uVar1 = 1;
     }
   }
-  else if (DAT_0003c064 < DAT_0003c065) {
+  else if (IO8(0x3c064) < IO8(0x3c065)) {
     uVar1 = 1;
   }
   return uVar1;

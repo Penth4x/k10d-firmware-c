@@ -12,38 +12,51 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_and_set_flag_bits_000d59c4(void)
 
 {
-  DAT_00000402 = DAT_00000402 & 0x7f;
-  DAT_00000003 = DAT_00000003 & 0xfe | 2;
-  DAT_00000403 = DAT_00000403 | 3;
-  DAT_00000423 = 0;
-  DAT_000000c2 = 0x10;
-  DAT_000000c0 = 0;
-  DAT_000000c3 = 0xb2;
-  DAT_000000c7 = 0;
-  DAT_00000451 = 0x1f;
-  DAT_00000452 = 0x1f;
-  DAT_0000000a = DAT_0000000a & 0xbf;
-  DAT_0000040a = DAT_0000040a | 0x40;
-  DAT_0000042a = DAT_0000042a & 0xbf;
-  DAT_00000405 = DAT_00000405 & 0xfe;
-  DAT_000000d3 = DAT_000000d3 & 0xfc | 2;
-  DAT_00000455 = 0x10;
-  _DAT_0003c330 = 0;
-  _DAT_0003c332 = 0;
-  _DAT_0003c334 = 0;
-  _DAT_0003c336 = 0;
-  _DAT_0003c338 = 0;
-  _DAT_0003c33a = 0;
-  _DAT_0003c33c = 0;
-  _DAT_0003c33e = 0;
-  DAT_0003c321 = 0;
-  DAT_000000d0 = DAT_000000d0 & 0xfe;
-  DAT_000000d1 = DAT_000000d1 | 1;
+  byte bVar1;
+  
+  bVar1 = IO8(0x402);
+  IO8(0x402) = bVar1 & 0x7f;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 0xfe | 2;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 | 3;
+  IO8(0x423) = 0;
+  IO8(0xc2) = 0x10;
+  IO8(0xc0) = 0;
+  IO8(0xc3) = 0xb2;
+  IO8(0xc7) = 0;
+  IO8(0x451) = 0x1f;
+  IO8(0x452) = 0x1f;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0xbf;
+  bVar1 = IO8(0x40a);
+  IO8(0x40a) = bVar1 | 0x40;
+  bVar1 = IO8(0x42a);
+  IO8(0x42a) = bVar1 & 0xbf;
+  bVar1 = IO8(0x405);
+  IO8(0x405) = bVar1 & 0xfe;
+  bVar1 = IO8(0xd3);
+  IO8(0xd3) = bVar1 & 0xfc | 2;
+  IO8(0x455) = 0x10;
+  IO16(0x3c330) = 0;
+  IO16(0x3c332) = 0;
+  IO16(0x3c334) = 0;
+  IO16(0x3c336) = 0;
+  IO16(0x3c338) = 0;
+  IO16(0x3c33a) = 0;
+  IO16(0x3c33c) = 0;
+  IO16(0x3c33e) = 0;
+  IO8(0x3c321) = 0;
+  bVar1 = IO8(0xd0);
+  IO8(0xd0) = bVar1 & 0xfe;
+  bVar1 = IO8(0xd1);
+  IO8(0xd1) = bVar1 | 1;
   return;
 }

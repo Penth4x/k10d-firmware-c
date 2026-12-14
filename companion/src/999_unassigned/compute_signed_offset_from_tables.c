@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint compute_signed_offset_from_tables(int param_1,uint param_2)
 
@@ -43,7 +44,7 @@ uint compute_signed_offset_from_tables(int param_1,uint param_2)
   if (bVar1) {
     uVar4 = uVar4 & 0x7f;
   }
-  iVar5 = ((DAT_0003c10b & 0x7c) >> 2) - 0x10;
+  iVar5 = ((IO8(0x3c10b) & 0x7c) >> 2) - 0x10;
   bVar6 = iVar5 < 0;
   if (bVar6) {
     iVar5 = -iVar5;

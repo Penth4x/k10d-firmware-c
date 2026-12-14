@@ -11,15 +11,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint clamp_value_to_range_000c39b6(uint param_1)
 
 {
-  if ((int)param_1 < (int)(uint)DAT_0003c576) {
-    param_1 = (uint)DAT_0003c576;
+  if ((int)param_1 < (int)(uint)IO8(0x3c576)) {
+    param_1 = (uint)IO8(0x3c576);
   }
-  if ((int)(uint)DAT_0003c573 < (int)param_1) {
-    param_1 = (uint)DAT_0003c573;
+  if ((int)(uint)IO8(0x3c573) < (int)param_1) {
+    param_1 = (uint)IO8(0x3c573);
   }
   return param_1;
 }

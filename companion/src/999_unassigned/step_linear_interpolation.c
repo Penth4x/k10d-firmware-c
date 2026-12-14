@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,29 +24,29 @@ void step_linear_interpolation(int param_1,int param_2,int param_3,int param_4)
   int iVar1;
   
   if (param_1 == 0) {
-    DAT_0003f5d2 = 0;
-    _DAT_0003f5c6 = _DAT_0003c814;
-    _DAT_0003f5c8 = _DAT_0003c816;
-    _DAT_0003f5ca = _DAT_0003c818;
-    _DAT_0003f5cc = (short)param_2 - _DAT_0003c814;
-    _DAT_0003f5ce = (short)param_3 - _DAT_0003c816;
-    _DAT_0003f5d0 = (short)param_4 - _DAT_0003c818;
+    IO8(0x3f5d2) = 0;
+    IO16(0x3f5c6) = IO16(0x3c814);
+    IO16(0x3f5c8) = IO16(0x3c816);
+    IO16(0x3f5ca) = IO16(0x3c818);
+    IO16(0x3f5cc) = (short)param_2 - IO16(0x3c814);
+    IO16(0x3f5ce) = (short)param_3 - IO16(0x3c816);
+    IO16(0x3f5d0) = (short)param_4 - IO16(0x3c818);
   }
-  if (DAT_0003f5d2 < 0x22) {
-    iVar1 = (int)(short)(&DAT_000fc484)[DAT_0003f5d2];
-    param_2 = (int)(short)(_DAT_0003f5c6 +
-                          (short)(_DAT_0003f5cc * iVar1 +
-                                  ((uint)(_DAT_0003f5cc * iVar1 >> 7) >> 0x18) >> 8));
-    param_3 = (int)(short)(_DAT_0003f5c8 +
-                          (short)(_DAT_0003f5ce * iVar1 +
-                                  ((uint)(_DAT_0003f5ce * iVar1 >> 7) >> 0x18) >> 8));
-    param_4 = (int)(short)(_DAT_0003f5ca +
-                          (short)(_DAT_0003f5d0 * iVar1 +
-                                  ((uint)(_DAT_0003f5d0 * iVar1 >> 7) >> 0x18) >> 8));
-    DAT_0003f5d2 = DAT_0003f5d2 + 1;
+  if (IO8(0x3f5d2) < 0x22) {
+    iVar1 = (int)(short)(&DAT_000fc484)[IO8(0x3f5d2)];
+    param_2 = (int)(short)(IO16(0x3f5c6) +
+                          (short)(IO16(0x3f5cc) * iVar1 +
+                                  ((uint)(IO16(0x3f5cc) * iVar1 >> 7) >> 0x18) >> 8));
+    param_3 = (int)(short)(IO16(0x3f5c8) +
+                          (short)(IO16(0x3f5ce) * iVar1 +
+                                  ((uint)(IO16(0x3f5ce) * iVar1 >> 7) >> 0x18) >> 8));
+    param_4 = (int)(short)(IO16(0x3f5ca) +
+                          (short)(IO16(0x3f5d0) * iVar1 +
+                                  ((uint)(IO16(0x3f5d0) * iVar1 >> 7) >> 0x18) >> 8));
+    IO8(0x3f5d2) = IO8(0x3f5d2) + 1;
   }
-  _DAT_0003c830 = param_2 << 8;
-  _DAT_0003c834 = param_3 << 8;
-  _DAT_0003c880 = param_4 << 8;
+  IO32(0x3c830) = param_2 << 8;
+  IO32(0x3c834) = param_3 << 8;
+  IO32(0x3c880) = param_4 << 8;
   return;
 }

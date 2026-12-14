@@ -4,14 +4,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000cc5a8(void)
 
 {
   int iVar1;
   
-  DAT_0003ce03 = DAT_0003ce03 & 0xfd | 1;
-  if (((DAT_0003f280 & 1) == 0) || (iVar1 = compute_and_store_adjusted_value(), iVar1 == 0)) {
+  IO8(0x3ce03) = IO8(0x3ce03) & 0xfd | 1;
+  if (((IO8(0x3f280) & 1) == 0) || (iVar1 = compute_and_store_adjusted_value(), iVar1 == 0)) {
     clear_flag_if_check_zero();
   }
   return;

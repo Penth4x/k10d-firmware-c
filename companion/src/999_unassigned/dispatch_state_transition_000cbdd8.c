@@ -12,25 +12,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t dispatch_state_transition_000cbdd8(void)
 
 {
   int iVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
   uVar2 = 0;
   iVar1 = run_state_machine_loop();
-  if ((iVar1 == 0) && (uVar2 = 7, (DAT_0003ce01 & 1) != 0)) {
-    if ((DAT_0003cb80 & 1) == 0) {
+  if ((iVar1 == 0) && (uVar2 = 7, (IO8(0x3ce01) & 1) != 0)) {
+    if ((IO8(0x3cb80) & 1) == 0) {
       build_and_send_status_byte();
       uVar2 = 6;
     }
     else {
-      DAT_0003ce06 = DAT_0003ce06 & 0xf7 | 4;
+      IO8(0x3ce06) = IO8(0x3ce06) & 0xf7 | 4;
       uVar2 = 8;
       iVar1 = extract_and_pass_nibble();
-      if ((iVar1 == 0) && (((DAT_0003ce03 & 0x80) != 0 || (iVar1 = check_buffer_overflow_and_update_flags(), iVar1 != 0)))) {
+      if ((iVar1 == 0) && (((IO8(0x3ce03) & 0x80) != 0 || (iVar1 = check_buffer_overflow_and_update_flags(), iVar1 != 0)))) {
         uVar2 = FUN_000cdb3e();
       }
     }

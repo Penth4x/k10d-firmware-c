@@ -10,14 +10,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_two_flag_conditions_000e6ab2(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if ((DAT_0003c4a4 == '\x01') && (((DAT_0003c038 & 1) == 0 || ((DAT_0003c000 & 4) == 0)))) {
+  if ((IO8(0x3c4a4) == '\x01') && (((IO8(0x3c038) & 1) == 0 || ((IO8(0x3c000) & 4) == 0)))) {
     uVar1 = 1;
   }
   return uVar1;

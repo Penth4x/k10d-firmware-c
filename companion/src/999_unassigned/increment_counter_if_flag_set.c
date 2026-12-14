@@ -11,16 +11,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint increment_counter_if_flag_set(int param_1,uint param_2)
 
 {
-  if (((DAT_0003c128 & 0x40) != 0) && (param_2 = (uint)_DAT_0003ce1c, param_1 != _DAT_0003cf00)) {
+  if (((IO8(0x3c128) & 0x40) != 0) && (param_2 = (uint)IO16(0x3ce1c), param_1 != IO32(0x3cf00))) {
     poll_keypad_with_retry(0x80,0x22);
     param_2 = param_2 + 1;
-    _DAT_0003ce1c = (ushort)param_2;
+    IO16(0x3ce1c) = (ushort)param_2;
   }
   return param_2;
 }

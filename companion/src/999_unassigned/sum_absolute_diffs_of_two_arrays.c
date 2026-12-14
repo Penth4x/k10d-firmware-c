@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -26,25 +27,25 @@ uint sum_absolute_diffs_of_two_arrays(int param_1)
   ushort *puVar6;
   
   uVar1 = 0;
-  if ((DAT_0003cbd4 & 2) == 0) {
+  if ((IO8(0x3cbd4) & 2) == 0) {
     if (param_1 < 0) {
       iVar3 = 0;
-      uVar2 = (uint)DAT_0003cd47 + param_1;
+      uVar2 = (uint)IO8(0x3cd47) + param_1;
     }
     else {
-      uVar2 = (uint)DAT_0003cd47;
+      uVar2 = (uint)IO8(0x3cd47);
       iVar3 = param_1;
     }
     uVar4 = iVar3 + 4;
     uVar2 = uVar2 - 4;
-    puVar5 = (ushort *)(_DAT_0003cc8c + uVar4 * 2);
-    puVar6 = (ushort *)(_DAT_0003cc88 + uVar4 * 2 + param_1 * -2);
+    puVar5 = (ushort *)(IO32(0x3cc8c) + uVar4 * 2);
+    puVar6 = (ushort *)(IO32(0x3cc88) + uVar4 * 2 + param_1 * -2);
   }
   else {
-    uVar4 = (uint)DAT_0003cc92;
-    uVar2 = DAT_0003cc92 + 10;
-    puVar6 = (ushort *)(_DAT_0003cc88 + (uint)DAT_0003cc92 * 2);
-    puVar5 = (ushort *)(_DAT_0003cc8c + (uint)DAT_0003cc92 * 2 + param_1 * 2);
+    uVar4 = (uint)IO8(0x3cc92);
+    uVar2 = IO8(0x3cc92) + 10;
+    puVar6 = (ushort *)(IO32(0x3cc88) + (uint)IO8(0x3cc92) * 2);
+    puVar5 = (ushort *)(IO32(0x3cc8c) + (uint)IO8(0x3cc92) * 2 + param_1 * 2);
   }
   do {
     iVar3 = (uint)*puVar6 - (uint)*puVar5;

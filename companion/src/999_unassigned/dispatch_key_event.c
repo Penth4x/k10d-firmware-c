@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t dispatch_key_event(uint param_1,uint32_t param_2)
 
@@ -18,14 +19,14 @@ uint8_t dispatch_key_event(uint param_1,uint32_t param_2)
   bool bVar2;
   
   bVar2 = false;
-  if ((DAT_0003c127 & 0x80) != 0) {
+  if ((IO8(0x3c127) & 0x80) != 0) {
     if ((param_1 < 0x74) || (0x7a < param_1)) {
       bVar2 = true;
     }
     else if (param_1 < 0x78) {
-      bVar2 = (DAT_0003c128 & 0x40) != 0;
+      bVar2 = (IO8(0x3c128) & 0x40) != 0;
     }
-    else if ((DAT_0003c128 & 0x80) != 0) {
+    else if ((IO8(0x3c128) & 0x80) != 0) {
       bVar2 = true;
     }
   }
@@ -33,9 +34,9 @@ uint8_t dispatch_key_event(uint param_1,uint32_t param_2)
     empty_stub_000e2100();
     iVar1 = FUN_000e2102(param_1 & 0xff);
     if (iVar1 == 0) {
-      increment_counter_and_flag((void*)param_2);
+      increment_counter_and_flag((uint8_t *)(param_2));
     }
     FUN_000e16d8();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

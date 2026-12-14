@@ -12,13 +12,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_flag_and_call_helper_000e7944(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if ((DAT_0003c00f & 0x40) == 0) {
+  if ((IO8(0x3c00f) & 0x40) == 0) {
     uVar1 = 0;
   }
   else {

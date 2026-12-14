@@ -11,20 +11,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_tenth_global_words(void)
 
 {
-  _DAT_0003c868 = 0;
-  _DAT_0003c86c = 0;
-  _DAT_0003c870 = 0;
-  _DAT_0003c874 = 0;
-  _DAT_0003c878 = 0;
-  _DAT_0003c87c = 0;
-  _DAT_0003f570 = 0;
-  _DAT_0003f574 = 0;
-  _DAT_0003f578 = 0;
+  IO32(0x3c868) = 0;
+  IO32(0x3c86c) = 0;
+  IO32(0x3c870) = 0;
+  IO32(0x3c874) = 0;
+  IO32(0x3c878) = 0;
+  IO32(0x3c87c) = 0;
+  IO32(0x3f570) = 0;
+  IO32(0x3f574) = 0;
+  IO32(0x3f578) = 0;
   return;
 }

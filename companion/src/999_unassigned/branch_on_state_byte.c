@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void branch_on_state_byte(void)
 
 {
-  if ((DAT_0003c390 == '\x03') ||
-     (((DAT_0003c390 == '\x04' && ((DAT_0003c394 & 0xf) >> 2 != 2)) || (DAT_0003c390 == '\x05')))) {
+  if ((IO8(0x3c390) == '\x03') ||
+     (((IO8(0x3c390) == '\x04' && ((IO8(0x3c394) & 0xf) >> 2 != 2)) || (IO8(0x3c390) == '\x05')))) {
     set_bits_4_and_5_of_global_000e36dc();
   }
   else {

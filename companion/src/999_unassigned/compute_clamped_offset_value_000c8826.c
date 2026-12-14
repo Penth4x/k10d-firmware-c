@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_clamped_offset_value_000c8826(int param_1)
 
@@ -22,17 +23,17 @@ void compute_clamped_offset_value_000c8826(int param_1)
   uint uVar2;
   uint uVar3;
   
-  if ((DAT_0003f324 & 0x80) == 0) {
+  if ((IO8(0x3f324) & 0x80) == 0) {
     uVar3 = 0x40;
   }
   else {
     uVar3 = 0x48;
   }
-  uVar1 = (uint)DAT_0003c566;
+  uVar1 = (uint)IO8(0x3c566);
   if (param_1 < 1) {
     if (param_1 < 0) {
       uVar3 = uVar1 & 7;
-      if ((DAT_0003c566 & 7) == 0) {
+      if ((IO8(0x3c566) & 7) == 0) {
         uVar1 = uVar1 - 3;
       }
       else if (uVar3 == 1) {
@@ -78,7 +79,7 @@ void compute_clamped_offset_value_000c8826(int param_1)
   }
   else {
     uVar2 = uVar1 & 7;
-    if ((DAT_0003c566 & 7) == 0) {
+    if ((IO8(0x3c566) & 7) == 0) {
       uVar1 = uVar1 + 3;
     }
     else if (uVar2 == 1) {
@@ -119,6 +120,6 @@ void compute_clamped_offset_value_000c8826(int param_1)
       uVar1 = uVar3;
     }
   }
-  DAT_0003c484 = (signed char)uVar1;
+  IO8(0x3c484) = (signed char)uVar1;
   return;
 }

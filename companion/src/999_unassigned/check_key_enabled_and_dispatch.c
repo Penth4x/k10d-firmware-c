@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t check_key_enabled_and_dispatch(uint param_1)
 
@@ -19,17 +20,17 @@ uint8_t check_key_enabled_and_dispatch(uint param_1)
   bool bVar1;
   
   bVar1 = false;
-  if ((DAT_0003c127 & 0x80) != 0) {
+  if ((IO8(0x3c127) & 0x80) != 0) {
     if ((param_1 < 0xd3) || (0xdc < param_1)) {
       bVar1 = true;
     }
     else if (param_1 < 0xd5) {
-      bVar1 = (DAT_0003c128 & 0x10) != 0;
+      bVar1 = (IO8(0x3c128) & 0x10) != 0;
     }
     else if (param_1 < 0xda) {
-      bVar1 = (DAT_0003c128 & 0x40) != 0;
+      bVar1 = (IO8(0x3c128) & 0x40) != 0;
     }
-    else if ((DAT_0003c128 & 0x80) != 0) {
+    else if ((IO8(0x3c128) & 0x80) != 0) {
       bVar1 = true;
     }
   }
@@ -38,5 +39,5 @@ uint8_t check_key_enabled_and_dispatch(uint param_1)
     FUN_000e2102(param_1 & 0xff);
     FUN_000e16d8();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

@@ -14,15 +14,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void handle_flag_0x80_event(void)
 
 {
-  if ((DAT_0003c127 & 0x80) != 0) {
+  if ((IO8(0x3c127) & 0x80) != 0) {
     check_key_enabled_and_dispatch(0xd1);
-    DAT_0003c130 = DAT_0003c130 & 0xf7;
+    IO8(0x3c130) = IO8(0x3c130) & 0xf7;
     update_status_byte_and_send_000e1b62();
-    if ((DAT_0003c114 & 0x40) != 0) {
+    if ((IO8(0x3c114) & 0x40) != 0) {
       wait_for_flag_clear_with_timeout();
     }
   }

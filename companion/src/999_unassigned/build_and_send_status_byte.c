@@ -13,22 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void build_and_send_status_byte(void)
 
 {
   byte bVar1;
   
-  if ((DAT_0003c128 & 0x40) != 0) {
-    DAT_0003c131 = DAT_0003ce06 & 0x3c | (DAT_0003ce05 & 1) << 1 | DAT_0003cb80 & 1;
-    if ((DAT_0003ce00 & 0x40) != 0) {
-      if ((DAT_0003ce08 & 8) == 0) {
+  if ((IO8(0x3c128) & 0x40) != 0) {
+    IO8(0x3c131) = IO8(0x3ce06) & 0x3c | (IO8(0x3ce05) & 1) << 1 | IO8(0x3cb80) & 1;
+    if ((IO8(0x3ce00) & 0x40) != 0) {
+      if ((IO8(0x3ce08) & 8) == 0) {
         bVar1 = 0x40;
       }
       else {
         bVar1 = 0x80;
       }
-      DAT_0003c131 = DAT_0003c131 | bVar1;
+      IO8(0x3c131) = IO8(0x3c131) | bVar1;
     }
     send_two_byte_command_with_payload(0x89,0x20,(void *)&DAT_0003c131,1);
   }

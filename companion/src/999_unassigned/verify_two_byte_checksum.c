@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t verify_two_byte_checksum(int param_1)
 
 {
-  uint16_t uVar2;
+  undefined2 uVar2;
   uint uVar1;
   uint uVar3;
   short sVar4;
-  uint32_t uVar5;
+  undefined4 uVar5;
   
   uVar5 = 0;
   uVar2 = FUN_000e9fd2(param_1);

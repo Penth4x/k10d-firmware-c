@@ -14,31 +14,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void apply_signed_value_mode(int param_1)
 
 {
   if (param_1 == 0) {
-    DAT_0003c569 = DAT_0003c452 << 1;
-    adjust_clamped_counters(1,(uint)DAT_0003c452 << 1);
+    IO8(0x3c569) = IO8(0x3c452) << 1;
+    adjust_clamped_counters(1,(uint)IO8(0x3c452) << 1);
   }
   else if (param_1 == 1) {
-    DAT_0003c569 = DAT_0003c452;
-    adjust_clamped_counters(1,DAT_0003c452);
+    IO8(0x3c569) = IO8(0x3c452);
+    adjust_clamped_counters(1,IO8(0x3c452));
   }
   else if (param_1 == 2) {
     adjust_clamped_counters(1,0);
   }
   else if (param_1 == 3) {
-    DAT_0003c569 = -DAT_0003c452;
-    adjust_clamped_counters(0,DAT_0003c452);
+    IO8(0x3c569) = -IO8(0x3c452);
+    adjust_clamped_counters(0,IO8(0x3c452));
   }
   else if (param_1 == 4) {
-    DAT_0003c569 = DAT_0003c452 * -2;
-    adjust_clamped_counters(0,(uint)DAT_0003c452 << 1);
+    IO8(0x3c569) = IO8(0x3c452) * -2;
+    adjust_clamped_counters(0,(uint)IO8(0x3c452) << 1);
   }
-  else if ((DAT_0003c4de & 2) != 0) {
-    DAT_0003c496 = DAT_0003c47d;
+  else if ((IO8(0x3c4de) & 2) != 0) {
+    IO8(0x3c496) = IO8(0x3c47d);
   }
   return;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -29,19 +30,19 @@ void compute_max_pair_diff(void)
   int iVar7;
   
   uVar1 = 0;
-  if ((DAT_0003cb9b & 0x1f) == 0x15) {
-    uVar2 = -(uint)DAT_0003f473;
+  if ((IO8(0x3cb9b) & 0x1f) == 0x15) {
+    uVar2 = -(uint)IO8(0x3f473);
   }
-  else if ((DAT_0003cb9b & 0x1f) == 0x1a) {
-    uVar2 = (uint)DAT_0003f473;
+  else if ((IO8(0x3cb9b) & 0x1f) == 0x1a) {
+    uVar2 = (uint)IO8(0x3f473);
   }
   else {
     uVar2 = 0;
   }
-  puVar4 = (ushort *)(_DAT_0003cc88 + 0xc);
+  puVar4 = (ushort *)(IO32(0x3cc88) + 0xc);
   iVar7 = 0;
-  iVar6 = DAT_0003cd47 - 0x10;
-  iVar5 = (int)puVar4 - _DAT_0003cc88;
+  iVar6 = IO8(0x3cd47) - 0x10;
+  iVar5 = (int)puVar4 - IO32(0x3cc88);
   do {
     uVar3 = (uint)*puVar4 - (uint)puVar4[4];
     if ((int)uVar3 < 0) {
@@ -55,13 +56,13 @@ void compute_max_pair_diff(void)
     iVar5 = iVar5 + 2;
     iVar6 = iVar6 + -1;
   } while (iVar6 != 0);
-  if (DAT_0003f405 < uVar1) {
-    DAT_0003cb80 = DAT_0003cb80 | 4;
+  if (IO8(0x3f405) < uVar1) {
+    IO8(0x3cb80) = IO8(0x3cb80) | 4;
   }
   else {
-    DAT_0003cb80 = DAT_0003cb80 & 0xfb;
+    IO8(0x3cb80) = IO8(0x3cb80) & 0xfb;
   }
-  DAT_0003ccd6 = (signed char)iVar7;
-  _DAT_0003ccd8 = (short)uVar1;
+  IO8(0x3ccd6) = (signed char)iVar7;
+  IO16(0x3ccd8) = (short)uVar1;
   return;
 }

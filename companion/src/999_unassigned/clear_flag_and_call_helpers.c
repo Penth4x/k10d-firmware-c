@@ -13,12 +13,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_and_call_helpers(void)
 
 {
-  if ((DAT_0003f504 & 2) != 0) {
-    DAT_0000048c = DAT_0000048c & 0xbf;
+  byte bVar1;
+  
+  if ((IO8(0x3f504) & 2) != 0) {
+    bVar1 = IO8(0x48c);
+    IO8(0x48c) = bVar1 & 0xbf;
     poll_keypad_until_release();
     process_pending_event_flags_000d6bf2();
   }

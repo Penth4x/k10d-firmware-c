@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,22 +23,22 @@ void check_counter_delta_and_set_flag(int param_1)
   uint uVar1;
   int iVar2;
   
-  if ((DAT_0003c129 & 1) == 0) {
-    uVar1 = (uint)DAT_0003c565;
+  if ((IO8(0x3c129) & 1) == 0) {
+    uVar1 = (uint)IO8(0x3c565);
   }
   else {
     uVar1 = compute_signed_offset_value_000c66f6(1);
   }
-  iVar2 = ((uint)_DAT_0003c562 - (uint)DAT_0003c564) - uVar1;
+  iVar2 = ((uint)IO16(0x3c562) - (uint)IO8(0x3c564)) - uVar1;
   if ((2 < iVar2) || (iVar2 < -2)) {
     if (param_1 == 0) {
-      DAT_0003c580 = DAT_0003c580 | 0xc;
+      IO8(0x3c580) = IO8(0x3c580) | 0xc;
     }
     else if (param_1 == 1) {
-      DAT_0003c580 = DAT_0003c580 | 4;
+      IO8(0x3c580) = IO8(0x3c580) | 4;
     }
     else {
-      DAT_0003c580 = DAT_0003c580 | 8;
+      IO8(0x3c580) = IO8(0x3c580) | 8;
     }
   }
   return;

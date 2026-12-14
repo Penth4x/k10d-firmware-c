@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void execute_conditional_init_sequence(void)
 
 {
-  if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) {
-    DAT_0003c085 = 3;
+  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+    IO8(0x3c085) = 3;
     FUN_000d602c();
     FUN_000d6036();
     call_d5afc_with_0x52();
@@ -26,11 +27,11 @@ void execute_conditional_init_sequence(void)
     call_d5afc_with_0x48();
     call_d5afc_with_0x53();
     call_d5afc_with_0x59();
-    if ((DAT_0003c1ed & 1) != 0) {
-      DAT_0003c1ed = DAT_0003c1ed & 0xfe;
+    if ((IO8(0x3c1ed) & 1) != 0) {
+      IO8(0x3c1ed) = IO8(0x3c1ed) & 0xfe;
       FUN_000d5fbe();
     }
-    if ((DAT_0003c391 & 2) != 0) {
+    if ((IO8(0x3c391) & 2) != 0) {
       call_d5afc_with_0x4d();
       call_d5afc_with_0x4f();
       call_d5afc_with_0x54();
@@ -40,6 +41,6 @@ void execute_conditional_init_sequence(void)
     set_two_byte_state_pair_000ecd94();
     busy_wait_on_mode_flag(200);
   }
-  DAT_0003c085 = 0;
+  IO8(0x3c085) = 0;
   return;
 }

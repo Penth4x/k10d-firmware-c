@@ -10,9 +10,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool test_bit_2_of_dat_0003c030(void)
 
 {
-  return (int)((uint)DAT_0003c030 << 0x1d) < 0;
+  return (int)((uint)IO8(0x3c030) << 0x1d) < 0;
 }

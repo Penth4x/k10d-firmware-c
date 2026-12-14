@@ -13,16 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_set_bit4_flag(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 10;
-  if ((((DAT_0003f281 & 0x10) != 0) && ((DAT_0003ce06 & 0x10) == 0)) && ((DAT_0003ce01 & 0x40) == 0)
+  if ((((IO8(0x3f281) & 0x10) != 0) && ((IO8(0x3ce06) & 0x10) == 0)) && ((IO8(0x3ce01) & 0x40) == 0)
      ) {
-    DAT_0003ce00 = DAT_0003ce00 | 0x10;
+    IO8(0x3ce00) = IO8(0x3ce00) | 0x10;
     uVar1 = 2;
   }
   return uVar1;

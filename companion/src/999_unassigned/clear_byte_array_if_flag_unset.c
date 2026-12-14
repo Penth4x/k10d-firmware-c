@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_byte_array_if_flag_unset(void)
 
@@ -20,33 +21,33 @@ void clear_byte_array_if_flag_unset(void)
   int iVar1;
   int iVar2;
   
-  if ((DAT_0003f324 & 0x10) == 0) {
+  if ((IO8(0x3f324) & 0x10) == 0) {
     iVar1 = 0;
     iVar2 = 4;
     do {
-      *(uint8_t *)(iVar1 + 0x3c6c0) = 0;
-      *(uint8_t *)(iVar1 + 0x3c6d0) = 0;
-      *(uint8_t *)(iVar1 + 0x3c6c1) = 0;
-      *(uint8_t *)(iVar1 + 0x3c6d1) = 0;
-      *(uint8_t *)(iVar1 + 0x3c6c2) = 0;
-      *(uint8_t *)(iVar1 + 0x3c6d2) = 0;
-      *(uint8_t *)(iVar1 + 0x3c6c3) = 0;
-      *(uint8_t *)(iVar1 + 0x3c6d3) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6c0) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6d0) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6c1) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6d1) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6c2) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6d2) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6c3) = 0;
+      *(undefined1 *)(iVar1 + 0x3c6d3) = 0;
       iVar1 = iVar1 + 4;
       iVar2 = iVar2 + -1;
     } while (0 < iVar2);
-    DAT_0003c6f7 = 0;
-    DAT_0003c6e2 = 0;
-    DAT_0003c6e3 = 0;
-    DAT_0003c6f4 = 0;
-    DAT_0003c6ea = 0;
-    DAT_0003c6eb = 0;
-    DAT_0003c6e8 = 0;
-    DAT_0003c6e9 = 0;
-    DAT_0003c6e0 = 0;
-    DAT_0003c6e1 = 0;
-    DAT_0003c6ec = 0;
-    DAT_0003c6ed = 0;
+    IO8(0x3c6f7) = 0;
+    IO8(0x3c6e2) = 0;
+    IO8(0x3c6e3) = 0;
+    IO8(0x3c6f4) = 0;
+    IO8(0x3c6ea) = 0;
+    IO8(0x3c6eb) = 0;
+    IO8(0x3c6e8) = 0;
+    IO8(0x3c6e9) = 0;
+    IO8(0x3c6e0) = 0;
+    IO8(0x3c6e1) = 0;
+    IO8(0x3c6ec) = 0;
+    IO8(0x3c6ed) = 0;
   }
   return;
 }

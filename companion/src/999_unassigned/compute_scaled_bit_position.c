@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,22 +25,22 @@ int compute_scaled_bit_position(int param_1)
   uint uVar2;
   int iVar3;
   
-  uVar2 = param_1 - (uint)_DAT_0003cd54;
-  if ((int)uVar2 < (int)(uint)_DAT_0003cd54) {
-    uVar2 = (uint)_DAT_0003cd54;
+  uVar2 = param_1 - (uint)IO16(0x3cd54);
+  if ((int)uVar2 < (int)(uint)IO16(0x3cd54)) {
+    uVar2 = (uint)IO16(0x3cd54);
   }
-  iVar1 = unsigned_divide((uint)_DAT_0003cd5a * (uint)_DAT_0003cd5a << (8U - DAT_0003cd56 & 0xf),uVar2)
+  iVar1 = unsigned_divide((uint)IO16(0x3cd5a) * (uint)IO16(0x3cd5a) << (8U - IO8(0x3cd56) & 0xf),uVar2)
   ;
   iVar3 = -4;
-  for (uVar2 = iVar1 + (uint)_DAT_0003cd5a * 2; 0x7f < uVar2; uVar2 = uVar2 >> 1) {
+  for (uVar2 = iVar1 + (uint)IO16(0x3cd5a) * 2; 0x7f < uVar2; uVar2 = uVar2 >> 1) {
     iVar3 = iVar3 + 1;
   }
   iVar3 = iVar3 * 8 + (uVar2 >> 3 & 7);
-  if (DAT_0003cd59 < iVar3) {
-    iVar3 = (int)DAT_0003cd59;
+  if (IO8(0x3cd59) < iVar3) {
+    iVar3 = (int)IO8(0x3cd59);
   }
-  if (iVar3 < DAT_0003cd58) {
-    iVar3 = (int)DAT_0003cd58;
+  if (iVar3 < IO8(0x3cd58)) {
+    iVar3 = (int)IO8(0x3cd58);
   }
-  return DAT_0003cd59 - iVar3;
+  return IO8(0x3cd59) - iVar3;
 }

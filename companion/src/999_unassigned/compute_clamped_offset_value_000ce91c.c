@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,22 +24,22 @@ uint compute_clamped_offset_value_000ce91c(void)
   int iVar3;
   
   iVar3 = 0;
-  if (DAT_0003f1b2 == 0) {
-    iVar1 = (uint)_DAT_0003f24e - (uint)_DAT_0003cd78;
+  if (IO8(0x3f1b2) == 0) {
+    iVar1 = (uint)IO16(0x3f24e) - (uint)IO16(0x3cd78);
     uVar2 = 0x2a;
   }
   else {
     uVar2 = 1;
-    iVar1 = (uint)_DAT_0003cd78 - (uint)_DAT_0003f24e;
+    iVar1 = (uint)IO16(0x3cd78) - (uint)IO16(0x3f24e);
   }
   if (iVar1 < 0) {
     iVar1 = (int)(short)-(short)iVar1;
-    if (DAT_0003f1b2 != 0) {
-      uVar2 = (uint)DAT_0003f1b3;
+    if (IO8(0x3f1b2) != 0) {
+      uVar2 = (uint)IO8(0x3f1b3);
       iVar3 = (int)(short)(uVar2 * 3 >> 1);
       if (iVar3 < iVar1) {
         iVar1 = iVar1 - iVar3;
-        uVar2 = (uint)DAT_0003f1b2;
+        uVar2 = (uint)IO8(0x3f1b2);
         iVar3 = 0;
       }
       else {
@@ -52,14 +53,14 @@ uint compute_clamped_offset_value_000ce91c(void)
     }
   }
   else {
-    if (DAT_0003f1b2 != 0) {
-      uVar2 = (uint)DAT_0003f1b4;
-      if (iVar1 < (short)(ushort)DAT_0003f1b4) {
+    if (IO8(0x3f1b2) != 0) {
+      uVar2 = (uint)IO8(0x3f1b4);
+      if (iVar1 < (short)(ushort)IO8(0x3f1b4)) {
         iVar3 = 0x19;
       }
       else {
-        iVar1 = iVar1 - (short)(ushort)DAT_0003f1b4;
-        uVar2 = (uint)DAT_0003f1b5;
+        iVar1 = iVar1 - (short)(ushort)IO8(0x3f1b4);
+        uVar2 = (uint)IO8(0x3f1b5);
         iVar3 = 0x28;
       }
     }
@@ -69,6 +70,6 @@ uint compute_clamped_offset_value_000ce91c(void)
       uVar2 = 0x7f;
     }
   }
-  DAT_0003ce88 = (signed char)uVar2;
+  IO8(0x3ce88) = (signed char)uVar2;
   return uVar2 & 0xff;
 }

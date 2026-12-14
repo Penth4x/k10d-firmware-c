@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,17 +22,17 @@ int compute_signed_offset_value_000ce9ce(void)
 {
   int iVar1;
   
-  if (_DAT_0003f24c == 0) {
-    _DAT_0003ce8a = 0;
+  if (IO16(0x3f24c) == 0) {
+    IO16(0x3ce8a) = 0;
   }
-  else if (_DAT_0003f24c < 1) {
-    iVar1 = unsigned_divide(2500000,-(int)_DAT_0003f24c);
-    _DAT_0003ce8a = unsigned_divide(4000000,iVar1 + 2000);
-    _DAT_0003ce8a = -_DAT_0003ce8a;
+  else if (IO16(0x3f24c) < 1) {
+    iVar1 = unsigned_divide(2500000,-(int)IO16(0x3f24c));
+    IO16(0x3ce8a) = unsigned_divide(4000000,iVar1 + 2000);
+    IO16(0x3ce8a) = -IO16(0x3ce8a);
   }
   else {
-    iVar1 = unsigned_divide(2500000,(int)_DAT_0003f24c);
-    _DAT_0003ce8a = unsigned_divide(4000000,iVar1 + -2000);
+    iVar1 = unsigned_divide(2500000,(int)IO16(0x3f24c));
+    IO16(0x3ce8a) = unsigned_divide(4000000,iVar1 + -2000);
   }
-  return (int)_DAT_0003ce8a;
+  return (int)IO16(0x3ce8a);
 }

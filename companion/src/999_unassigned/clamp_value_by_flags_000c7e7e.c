@@ -13,13 +13,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint clamp_value_by_flags_000c7e7e(uint param_1)
 
 {
-  if (((DAT_0003c58b & 1) != 0) &&
-     ((((DAT_0003c589 & 1) == 0 || ((DAT_0003c18f & 8) != 0)) && (DAT_0003c571 < param_1)))) {
-    param_1 = (uint)DAT_0003c571;
+  if (((IO8(0x3c58b) & 1) != 0) &&
+     ((((IO8(0x3c589) & 1) == 0 || ((IO8(0x3c18f) & 8) != 0)) && (IO8(0x3c571) < param_1)))) {
+    param_1 = (uint)IO8(0x3c571);
   }
   return param_1;
 }

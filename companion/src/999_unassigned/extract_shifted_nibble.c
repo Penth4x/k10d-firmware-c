@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,11 +21,11 @@ int extract_shifted_nibble(void)
 {
   uint uVar1;
   
-  if (_DAT_0003ce24 < 0x200) {
-    uVar1 = DAT_0003f2de & 0xf;
+  if (IO16(0x3ce24) < 0x200) {
+    uVar1 = IO8(0x3f2de) & 0xf;
   }
   else {
-    uVar1 = (uint)(DAT_0003f2de >> 4);
+    uVar1 = (uint)(IO8(0x3f2de) >> 4);
   }
   return uVar1 << 7;
 }

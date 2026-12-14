@@ -13,23 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
 uint32_t check_value_in_range_99_699(void)
 
 {
-  uint32_t uVar1;
-  uintptr_t sp;
+  undefined4 uVar1;
   ushort auStack_14 [2];
   
   uVar1 = 0;
   auStack_14[0] = 0;
   auStack_14[1] = 0;
   poll_until_transfer_complete(0,auStack_14,auStack_14 + 1,700);
-  DAT_0003c040 = 0;
+  IO8(0x3c040) = 0;
   if ((99 < auStack_14[0]) && (auStack_14[0] < 0x2bd)) {
-    DAT_0003c040 = 0x40;
+    IO8(0x3c040) = 0x40;
     uVar1 = 1;
   }
   return uVar1;

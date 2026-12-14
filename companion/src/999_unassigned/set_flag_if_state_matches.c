@@ -10,12 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_if_state_matches(void)
 
 {
-  if ((DAT_0003c110 & 0xf8) == 0x48) {
-    DAT_0003c126 = DAT_0003c126 | 8;
+  if ((IO8(0x3c110) & 0xf8) == 0x48) {
+    IO8(0x3c126) = IO8(0x3c126) | 8;
   }
   return;
 }

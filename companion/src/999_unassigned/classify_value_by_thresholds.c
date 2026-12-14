@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t classify_value_by_thresholds(int param_1)
 
 {
   uint uVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   uint uVar3;
   uint uVar4;
   
@@ -33,7 +34,7 @@ uint32_t classify_value_by_thresholds(int param_1)
   else if (param_1 == 0) {
     uVar3 = 0x7c;
   }
-  uVar1 = (uint)DAT_0003c52e + (uint)DAT_0003c52f >> 1;
+  uVar1 = (uint)IO8(0x3c52e) + (uint)IO8(0x3c52f) >> 1;
   if (uVar4 < uVar1) {
     if (uVar3 < uVar1) {
       uVar2 = 0;

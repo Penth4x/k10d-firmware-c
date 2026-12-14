@@ -13,27 +13,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int clamp_value_with_offset(int param_1)
 
 {
   int iVar1;
   
-  if (DAT_0003c3ac == '\0') {
-    iVar1 = DAT_0003c49a * 4 + (uint)DAT_0003c564;
+  if (IO8(0x3c3ac) == '\0') {
+    iVar1 = IO8(0x3c49a) * 4 + (uint)IO8(0x3c564);
   }
-  else if (DAT_0003c49a < '\0') {
-    iVar1 = (uint)DAT_0003c564 - (uint)(byte)((uint8_t *)&DAT_000fa098)[-(int)DAT_0003c49a];
+  else if (IO8(0x3c49a) < '\0') {
+    iVar1 = (uint)IO8(0x3c564) - (uint)(byte)((uint8_t *)&DAT_000fa098)[-(int)IO8(0x3c49a)];
   }
   else {
-    iVar1 = (uint)DAT_0003c564 + (uint)(byte)((uint8_t *)&DAT_000fa098)[DAT_0003c49a];
+    iVar1 = (uint)IO8(0x3c564) + (uint)(byte)((uint8_t *)&DAT_000fa098)[IO8(0x3c49a)];
   }
   if (param_1 <= iVar1) {
-    DAT_0003c4d7 = DAT_0003c4d7 | 0x80;
+    IO8(0x3c4d7) = IO8(0x3c4d7) | 0x80;
     iVar1 = param_1;
   }
   if (iVar1 < 0x1d) {
-    DAT_0003c4d7 = DAT_0003c4d7 | 0x40;
+    IO8(0x3c4d7) = IO8(0x3c4d7) | 0x40;
     iVar1 = 0x1c;
   }
   return iVar1;

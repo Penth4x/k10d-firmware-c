@@ -15,37 +15,38 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 int copy_entry_from_indexed_table(int param_1)
 
 {
-  uint16_t uVar1;
-  uint8_t uVar2;
-  uint8_t uVar3;
+  undefined2 uVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
   int iVar4;
   uint uVar5;
   uint uVar6;
   uint uVar7;
   
-  if ((('\x10' < (signed char)DAT_0003cf0d) && (9 < param_1)) && (param_1 < 0x10)) {
+  if ((('\x10' < (signed char)IO8(0x3cf0d)) && (9 < param_1)) && (param_1 < 0x10)) {
     iVar4 = param_1 * 2;
-    uVar1 = *(uint16_t *)(iVar4 + 0x3cf6c);
+    uVar1 = *(undefined2 *)(iVar4 + 0x3cf6c);
     uVar2 = (&DAT_0003cf10)[param_1];
-    uVar3 = *(uint8_t *)(param_1 + 0x3f238);
+    uVar3 = *(undefined1 *)(param_1 + 0x3f238);
     uVar7 = 0xc000 >> (param_1 - 10U & 0x1e);
-    uVar6 = _DAT_0003cfa4 & uVar7;
+    uVar6 = IO32(0x3cfa4) & uVar7;
     uVar5 = (param_1 - 10U & 0xfe) >> 1;
     param_1 = uVar5 + 0x11;
-    if ((_DAT_0003cf00 & uVar6) == uVar6) {
-      *(uint16_t *)(param_1 * 2 + 0x3cf30) = *(uint16_t *)(iVar4 + 0x3cf30);
-      *(uint16_t *)(param_1 * 2 + 0x3cf6c) = uVar1;
-      *(uint8_t *)(uVar5 + 0x3cf21) = uVar2;
-      *(uint8_t *)(uVar5 + 0x3f249) = uVar3;
+    if ((IO32(0x3cf00) & uVar6) == uVar6) {
+      *(undefined2 *)(param_1 * 2 + 0x3cf30) = *(undefined2 *)(iVar4 + 0x3cf30);
+      *(undefined2 *)(param_1 * 2 + 0x3cf6c) = uVar1;
+      *(undefined1 *)(uVar5 + 0x3cf21) = uVar2;
+      *(undefined1 *)(uVar5 + 0x3f249) = uVar3;
     }
-    else if ((uint)DAT_0003cf0d == param_1) {
-      _DAT_0003cfa0 = _DAT_0003cfa0 & _DAT_0003cf00 & (uVar7 ^ 0xffffffff);
+    else if ((uint)IO8(0x3cf0d) == param_1) {
+      IO32(0x3cfa0) = IO32(0x3cfa0) & IO32(0x3cf00) & (uVar7 ^ 0xffffffff);
     }
   }
   return param_1;

@@ -14,46 +14,49 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char read_bytes_if_enabled(uint param_1,uint8_t *param_2,short param_3)
 
 {
-  int iVar1;
-  uint8_t uVar2;
-  bool bVar3;
+  byte bVar1;
+  int iVar2;
+  undefined1 uVar3;
+  bool bVar4;
   
-  bVar3 = false;
-  if ((DAT_0003c127 & 0x20) != 0) {
+  bVar4 = false;
+  if ((IO8(0x3c127) & 0x20) != 0) {
     if ((param_1 < 0x3c) && (0x37 < param_1)) {
-      if (((DAT_0003c127 & 0x40) != 0) && ((param_1 != 0x3b || ((DAT_0003c114 & 4) != 0)))) {
-        bVar3 = true;
+      if (((IO8(0x3c127) & 0x40) != 0) && ((param_1 != 0x3b || ((IO8(0x3c114) & 4) != 0)))) {
+        bVar4 = true;
       }
     }
     else if ((param_1 < 0x65) || (0x6c < param_1)) {
-      bVar3 = true;
+      bVar4 = true;
     }
     else {
-      bVar3 = (DAT_0003c128 & 0x80) != 0;
+      bVar4 = (IO8(0x3c128) & 0x80) != 0;
     }
   }
-  if (bVar3) {
+  if (bVar4) {
     clear_status_flags_and_reset_counters();
-    iVar1 = retry_two_times_and_return_status(param_1 & 0xff);
-    if (iVar1 == 0) {
-      bRam00000000 = bRam00000000 | 8;
+    iVar2 = retry_two_times_and_return_status(param_1 & 0xff);
+    if (iVar2 == 0) {
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 | 8;
       do {
-        uVar2 = wait_for_flag_and_return_state();
-        *param_2 = uVar2;
+        uVar3 = wait_for_flag_and_return_state();
+        *param_2 = uVar3;
         param_2 = param_2 + 1;
         param_3 = param_3 + -1;
         if (param_3 == 0) break;
-      } while (DAT_0003c122 == '\0');
+      } while (IO8(0x3c122) == '\0');
       poll_status_flag_and_set_ready();
-      if (DAT_0003c122 != '\0') {
-        DAT_0003c122 = DAT_0003c122 + '@';
+      if (IO8(0x3c122) != '\0') {
+        IO8(0x3c122) = IO8(0x3c122) + '@';
       }
     }
     FUN_000e16d8();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

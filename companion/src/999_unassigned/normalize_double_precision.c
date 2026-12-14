@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 ulonglong normalize_double_precision(uint param_1,uint param_2,uint param_3,uint param_4)
 
@@ -42,7 +43,7 @@ ulonglong normalize_double_precision(uint param_1,uint param_2,uint param_3,uint
   }
   uVar4 = uVar4 >> 0x15;
   if (uVar4 == 0) {
-    return (ulonglong)(uVar5 & param_1 & 0x80000000/*SDRAM*/) << 0x20;
+    return (ulonglong)(uVar5 & param_1 & 0x80000000) << 0x20;
   }
   uVar2 = uVar2 >> 0x15;
   if (uVar4 == 0x7ff) {
@@ -56,9 +57,9 @@ LAB_000f74b2:
   }
   if (uVar2 == 0) goto LAB_000f74b2;
   uVar6 = uVar7 * 0x800;
-  uVar1 = uVar5 << 0xb | uVar7 >> 0x15 | 0x80000000/*SDRAM*/;
+  uVar1 = uVar5 << 0xb | uVar7 >> 0x15 | 0x80000000;
   uVar9 = param_2 << 0xb;
-  uVar8 = param_1 << 0xb | param_2 >> 0x15 | 0x80000000/*SDRAM*/;
+  uVar8 = param_1 << 0xb | param_2 >> 0x15 | 0x80000000;
   uVar2 = uVar4 - uVar2;
   if ((int)uVar2 < 2) {
     if (uVar2 == 1) {
@@ -87,7 +88,7 @@ LAB_000f74b2:
       uVar2 = uVar2 << 8;
       iVar3 = iVar3 + 8;
     }
-    if (uVar2 < 0x10000000/*ROM*/) {
+    if (uVar2 < 0x10000000) {
       uVar2 = uVar2 << 4;
       iVar3 = iVar3 + 4;
     }
@@ -168,12 +169,12 @@ LAB_000f7556:
   }
   uVar8 = uVar8 + uVar4 * 0x100000;
   if (((int)uVar8 < 0) || ((uVar8 & 0x7ff00000) == 0)) {
-    return (ulonglong)(uVar5 & 0x80000000/*SDRAM*/) << 0x20;
+    return (ulonglong)(uVar5 & 0x80000000) << 0x20;
   }
   if ((uVar8 & 0x7ff00000) == 0x7ff00000) {
-    return (ulonglong)(uVar5 & 0x80000000/*SDRAM*/ | 0x7ff00000) << 0x20;
+    return (ulonglong)(uVar5 & 0x80000000 | 0x7ff00000) << 0x20;
   }
-  uVar8 = uVar8 | uVar5 & 0x80000000/*SDRAM*/;
+  uVar8 = uVar8 | uVar5 & 0x80000000;
 LAB_000f75b0:
   return CONCAT44(uVar8,uVar9);
 }

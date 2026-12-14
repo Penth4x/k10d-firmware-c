@@ -11,16 +11,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void initialize_seven_byte_globals(void)
 
 {
-  DAT_000000c2 = 0x10;
-  DAT_000000c0 = 0;
-  DAT_000000c3 = 0xb2;
-  DAT_000000c7 = 0;
-  DAT_00000003 = DAT_00000003 & 0xfe | 2;
-  DAT_00000403 = DAT_00000403 | 3;
-  DAT_00000423 = 0;
+  byte bVar1;
+  
+  IO8(0xc2) = 0x10;
+  IO8(0xc0) = 0;
+  IO8(0xc3) = 0xb2;
+  IO8(0xc7) = 0;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 0xfe | 2;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 | 3;
+  IO8(0x423) = 0;
   return;
 }

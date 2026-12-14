@@ -11,15 +11,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_clear_flag_bit_000e640a(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if (((DAT_0003c030 & 4) != 0) || ((DAT_0003c066 & 0x40) != 0)) {
-    DAT_0003c030 = DAT_0003c030 & 0xfb;
+  if (((IO8(0x3c030) & 4) != 0) || ((IO8(0x3c066) & 0x40) != 0)) {
+    IO8(0x3c030) = IO8(0x3c030) & 0xfb;
     uVar1 = 1;
   }
   return uVar1;

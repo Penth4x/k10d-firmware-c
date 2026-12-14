@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t dispatch_subroutine_sequence(uint32_t param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   FUN_000f29e8();
   wait_if_flag_is_two();

@@ -4,12 +4,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e016a(int param_1)
 
 {
   if (param_1 != 0) {
-    if ((param_1 == 2) || ((DAT_0003c127 & 0x20) == 0)) {
+    if ((param_1 == 2) || ((IO8(0x3c127) & 0x20) == 0)) {
       dispatch_status_branch();
     }
     else {

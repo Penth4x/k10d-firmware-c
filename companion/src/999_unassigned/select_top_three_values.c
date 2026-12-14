@@ -13,35 +13,35 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint16_t select_top_three_values(int param_1,int param_2,int param_3)
 
 {
   bool bVar1;
-  uint16_t uVar2;
+  undefined2 uVar2;
   int iVar3;
   uint uVar4;
   int iVar5;
   short sVar6;
   int iVar7;
-  uintptr_t sp;
-  uint8_t uStack_4d;
+  undefined1 uStack_4d;
   ushort local_4c [15];
-  uint8_t uStack_2d;
+  undefined1 uStack_2d;
   ushort local_2c [14];
   
   iVar3 = 0x20;
   do {
     iVar7 = iVar3 + -1;
     bVar1 = 0 < iVar3;
-    *(uint8_t *)((int)local_4c + iVar3 + -1) = (&DAT_000fc06f)[iVar3];
+    *(undefined1 *)((int)local_4c + iVar3 + -1) = (&DAT_000fc06f)[iVar3];
     iVar3 = iVar7;
   } while (bVar1 && iVar7 != 0);
   iVar3 = 0x1c;
   do {
     iVar7 = iVar3 + -1;
     bVar1 = 0 < iVar3;
-    *(uint8_t *)((int)local_2c + iVar3 + -1) = (&DAT_000fc08f)[iVar3];
+    *(undefined1 *)((int)local_2c + iVar3 + -1) = (&DAT_000fc08f)[iVar3];
     iVar3 = iVar7;
   } while (bVar1 && iVar7 != 0);
   sVar6 = 0;

@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void call_e31d6_with_0x1b_and_low_nibble(void)
 
 {
-  write_masked_field_and_call_two_routines(0x1b,DAT_0003c00c & 0xf);
+  write_masked_field_and_call_two_routines(0x1b,IO8(0x3c00c) & 0xf);
   return;
 }

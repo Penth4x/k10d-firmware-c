@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,21 +25,21 @@ void mask_value_by_flag_table(int param_1)
   int iVar3;
   int iVar4;
   
-  _DAT_0003ce6e = (&DAT_000fb008)[param_1];
-  _DAT_0003ce6c = _DAT_0003ce6e;
-  if (_DAT_0003f2bc != -0x11196073) {
+  IO16(0x3ce6e) = (&DAT_000fb008)[param_1];
+  IO16(0x3ce6c) = IO16(0x3ce6e);
+  if (IO32(0x3f2bc) != 0xeee69f8d) {
     uVar2 = 0;
     iVar1 = 0xb;
     iVar4 = 8;
     iVar3 = 2;
     do {
-      if ((_DAT_0003cfa4 & *(uint *)(iVar4 + 0xfafa8) & 0xffff00ff) != 0) {
+      if ((IO32(0x3cfa4) & *(uint *)(iVar4 + 0xfafa8) & 0xffff00ff) != 0) {
         uVar2 = uVar2 | *(ushort *)((int)&DAT_000fb008 + iVar3);
       }
-      if ((_DAT_0003cfa4 & *(uint *)((int)&DAT_000fafb0 + iVar4) & 0xffff00ff) != 0) {
+      if ((IO32(0x3cfa4) & *(uint *)((int)&DAT_000fafb0 + iVar4) & 0xffff00ff) != 0) {
         uVar2 = uVar2 | *(ushort *)((int)&DAT_000fb00a + iVar3);
       }
-      if ((_DAT_0003cfa4 & *(uint *)((int)&DAT_000fafb8 + iVar4) & 0xffff00ff) != 0) {
+      if ((IO32(0x3cfa4) & *(uint *)((int)&DAT_000fafb8 + iVar4) & 0xffff00ff) != 0) {
         uVar2 = uVar2 | *(ushort *)((int)&DAT_000fb00c + iVar3);
       }
       iVar3 = iVar3 + 6;
@@ -46,21 +47,21 @@ void mask_value_by_flag_table(int param_1)
       iVar1 = iVar1 + -3;
     } while (2 < iVar1);
     do {
-      if ((_DAT_0003cfa4 & *(uint *)(iVar4 + 0xfafa8) & 0xffff00ff) != 0) {
+      if ((IO32(0x3cfa4) & *(uint *)(iVar4 + 0xfafa8) & 0xffff00ff) != 0) {
         uVar2 = uVar2 | *(ushort *)((int)&DAT_000fb008 + iVar3);
       }
       iVar3 = iVar3 + 2;
       iVar4 = iVar4 + 8;
       iVar1 = iVar1 + -1;
     } while (0 < iVar1);
-    _DAT_0003ce6e = _DAT_0003ce6e & uVar2;
+    IO16(0x3ce6e) = IO16(0x3ce6e) & uVar2;
   }
-  if (_DAT_0003ce6a == 0) {
-    _DAT_0003ce6a = _DAT_0003ce6e;
+  if (IO16(0x3ce6a) == 0) {
+    IO16(0x3ce6a) = IO16(0x3ce6e);
   }
-  if ((DAT_0003ce09 & 8) != 0) {
-    _DAT_0003ce74 = 0;
-    DAT_0003ce09 = DAT_0003ce09 & 0xf7;
+  if ((IO8(0x3ce09) & 8) != 0) {
+    IO16(0x3ce74) = 0;
+    IO8(0x3ce09) = IO8(0x3ce09) & 0xf7;
   }
   return;
 }

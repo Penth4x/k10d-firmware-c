@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void compute_four_derived_values(void)
 
 {
-  _DAT_0003ccc8 = compute_mean_deviation((void *)_DAT_0003cc88);
-  _DAT_0003ccca = compute_mean_deviation((void *)(_DAT_0003cc88 + (uint)DAT_0003cd4f * 2));
-  _DAT_0003cccc = compute_mean_deviation((void *)_DAT_0003cc8c);
-  _DAT_0003ccce = compute_mean_deviation((void *)(_DAT_0003cc8c + (uint)DAT_0003cd4f * 2));
+  IO16(0x3ccc8) = compute_mean_deviation((ushort *)(IO32(0x3cc88)));
+  IO16(0x3ccca) = compute_mean_deviation((ushort *)(IO32(0x3cc88) + (uint)IO8(0x3cd4f) * 2));
+  IO16(0x3cccc) = compute_mean_deviation((ushort *)(IO32(0x3cc8c)));
+  IO16(0x3ccce) = compute_mean_deviation((ushort *)(IO32(0x3cc8c) + (uint)IO8(0x3cd4f) * 2));
   return;
 }

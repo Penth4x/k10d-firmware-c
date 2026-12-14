@@ -4,14 +4,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t FUN_000db802(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  DAT_0003c198 = 0;
-  DAT_0003c193 = DAT_0003c193 & 0xcf;
+  IO8(0x3c198) = 0;
+  IO8(0x3c193) = IO8(0x3c193) & 0xcf;
   uVar1 = clear_flag_and_reset_state();
   return uVar1;
 }

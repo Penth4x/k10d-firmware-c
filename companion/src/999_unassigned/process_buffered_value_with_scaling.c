@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void process_buffered_value_with_scaling(void)
 
@@ -21,35 +22,35 @@ void process_buffered_value_with_scaling(void)
   int iVar1;
   uint uVar2;
   
-  if ((DAT_0003ce62 & 1) != 0) {
-    if ((DAT_0003c036 & 1) == 0) {
-      if ((DAT_0003ce08 & 2) == 0) {
-        DAT_0003ce17 = DAT_0003f2db;
-        uVar2 = (uint)DAT_0003f2da;
-        if (DAT_0003f4b5 >> 4 != 0) {
-          iVar1 = unsigned_divide(DAT_0003ce63, __frv_reg_unset(5));
-          DAT_0003ce17 = (DAT_0003f4b1 & 0xf) * (signed char)iVar1 + DAT_0003ce17;
-          uVar2 = uVar2 + (DAT_0003f4b5 & 0xf) * iVar1;
+  if ((IO8(0x3ce62) & 1) != 0) {
+    if ((IO8(0x3c036) & 1) == 0) {
+      if ((IO8(0x3ce08) & 2) == 0) {
+        IO8(0x3ce17) = IO8(0x3f2db);
+        uVar2 = (uint)IO8(0x3f2da);
+        if (IO8(0x3f4b5) >> 4 != 0) {
+          iVar1 = unsigned_divide(IO8(0x3ce63), __frv_reg_unset(5));
+          IO8(0x3ce17) = (IO8(0x3f4b1) & 0xf) * (signed char)iVar1 + IO8(0x3ce17);
+          uVar2 = uVar2 + (IO8(0x3f4b5) & 0xf) * iVar1;
         }
         FUN_000d0fa6(uVar2);
-        DAT_0003ce63 = DAT_0003ce63 + 1;
-        if ((uint)DAT_0003ce63 == (DAT_0003f2dd + 8) - (uint)DAT_0003ce67) {
-          DAT_0003cf0e = DAT_0003cf0e | 0x20;
+        IO8(0x3ce63) = IO8(0x3ce63) + 1;
+        if ((uint)IO8(0x3ce63) == (IO8(0x3f2dd) + 8) - (uint)IO8(0x3ce67)) {
+          IO8(0x3cf0e) = IO8(0x3cf0e) | 0x20;
         }
-        if ((DAT_0003ce62 & 2) == 0) {
+        if ((IO8(0x3ce62) & 2) == 0) {
           set_bit1_of_dat_0003ce62(1);
         }
-        DAT_0003ce08 = DAT_0003ce08 | 2;
+        IO8(0x3ce08) = IO8(0x3ce08) | 2;
       }
-      if (DAT_0003ce17 == '\0') {
-        DAT_0003ce08 = DAT_0003ce08 & 0xfd;
+      if (IO8(0x3ce17) == '\0') {
+        IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
         configure_timer_channels();
       }
     }
     else {
-      DAT_0003ce01 = DAT_0003ce01 & 0x7f;
-      DAT_0003ce62 = DAT_0003ce62 & 0xfe;
-      DAT_0003ce08 = DAT_0003ce08 & 0xfd;
+      IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;
+      IO8(0x3ce62) = IO8(0x3ce62) & 0xfe;
+      IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
     }
   }
   return;

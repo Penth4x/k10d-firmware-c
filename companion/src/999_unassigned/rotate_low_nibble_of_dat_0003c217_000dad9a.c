@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void rotate_low_nibble_of_dat_0003c217_000dad9a(void)
 
@@ -21,8 +22,8 @@ void rotate_low_nibble_of_dat_0003c217_000dad9a(void)
   byte bVar1;
   
   wait_for_two_flags_and_clear_bit();
-  bVar1 = DAT_0003c217 & 0xf;
+  bVar1 = IO8(0x3c217) & 0xf;
   wait_for_two_flags_and_clear_bit();
-  DAT_0003c217 = DAT_0003c217 << 4 | bVar1;
+  IO8(0x3c217) = IO8(0x3c217) << 4 | bVar1;
   return;
 }

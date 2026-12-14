@@ -13,28 +13,33 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char iterate_byte_array_with_callback(uint8_t *param_1,short param_2)
 
 {
-  if ((DAT_00000484 & 3) == 2) {
+  byte bVar1;
+  
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
     busy_wait_on_mode_flag(0x24);
   }
-  bRam00000000 = bRam00000000 & 0xf7;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xf7;
   do {
     update_state_and_wait_flag(*param_1);
     param_1 = param_1 + 1;
     param_2 = param_2 + -1;
     if (param_2 == 0) break;
-  } while (DAT_0003c122 == '\0');
-  if (((DAT_0003c128 & 0x80) == 0) || (DAT_0003c121 < 0xf0)) {
+  } while (IO8(0x3c122) == '\0');
+  if (((IO8(0x3c128) & 0x80) == 0) || (IO8(0x3c121) < 0xf0)) {
     poll_status_flag_and_set_ready();
   }
   else {
     busy_wait_on_mode_flag(0x500);
   }
-  if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + 'P';
+  if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + 'P';
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

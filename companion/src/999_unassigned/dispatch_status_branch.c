@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_status_branch(void)
 
 {
-  if ((DAT_0003c127 & 0x80) == 0) {
-    if (((DAT_0003c126 & 0x20) == 0) || ((DAT_0003c143 & 0x40) == 0)) {
-      if ((DAT_0003c127 & 0x20) == 0) {
+  if ((IO8(0x3c127) & 0x80) == 0) {
+    if (((IO8(0x3c126) & 0x20) == 0) || ((IO8(0x3c143) & 0x40) == 0)) {
+      if ((IO8(0x3c127) & 0x20) == 0) {
         update_state_machine_flags();
       }
       else {
@@ -29,7 +30,7 @@ void dispatch_status_branch(void)
         read_bytes_if_enabled(100,(void *)&DAT_0003c119,2);
         read_bytes_if_enabled(0x39,(void *)&DAT_0003c115,4);
         check_and_run_gated_sequence();
-        read_bytes_if_enabled(0x3a,(void *)0x3c11b,4);
+        read_bytes_if_enabled((uint)(0x3a),(uint8_t *)(0x3c11b),(short)(4));
         read_bytes_if_enabled(0x3b,(void *)&DAT_0003c11f,1);
       }
     }

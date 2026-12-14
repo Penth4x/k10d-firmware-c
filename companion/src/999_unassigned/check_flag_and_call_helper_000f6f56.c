@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_flag_and_call_helper_000f6f56(void)
 
 {
-  if ((DAT_0003c128 & 0x40) != 0) {
+  if ((IO8(0x3c128) & 0x40) != 0) {
     poll_input_and_fill_buffer(0x82,1,(void *)&DAT_0003c12d,1);
   }
   return;

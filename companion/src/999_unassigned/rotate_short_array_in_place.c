@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void rotate_short_array_in_place(short *param_1)
 
@@ -25,14 +26,14 @@ void rotate_short_array_in_place(short *param_1)
   
   sVar1 = *param_1;
   sVar2 = param_1[1];
-  iVar4 = DAT_0003cd47 - 4;
+  iVar4 = IO8(0x3cd47) - 4;
   psVar3 = param_1;
   do {
     *psVar3 = (*psVar3 - psVar3[4]) + 0x4000;
     psVar3 = psVar3 + 1;
     iVar4 = iVar4 + -1;
   } while (iVar4 != 0);
-  iVar4 = DAT_0003cd47 - 4;
+  iVar4 = IO8(0x3cd47) - 4;
   do {
     psVar3[1] = psVar3[-1];
     iVar4 = iVar4 + -1;

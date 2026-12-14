@@ -13,25 +13,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void process_state_transition_000f71a6(void)
 
 {
-  if ((DAT_0003c128 & 0x40) != 0) {
-    if ((_DAT_0003ce22 & 7) == 1) {
+  if ((IO8(0x3c128) & 0x40) != 0) {
+    if ((IO16(0x3ce22) & 7) == 1) {
       FUN_000f7094();
-      _DAT_0003ce22 = _DAT_0003ce22 + 1;
+      IO16(0x3ce22) = IO16(0x3ce22) + 1;
     }
     check_and_update_byte_flag();
-    if ((((DAT_0003c12e & 0x20) != 0) || ((DAT_0003c12e & 0xc) == 0)) || (200 < _DAT_0003ce22)) {
-      _DAT_0003ce36 = _DAT_0003ce30;
-      _DAT_0003ce30 = _DAT_0003ce24;
-      if ((DAT_0003ce05 & 2) != 0) {
-        _DAT_0003ce38 = 0;
+    if ((((IO8(0x3c12e) & 0x20) != 0) || ((IO8(0x3c12e) & 0xc) == 0)) || (200 < IO16(0x3ce22))) {
+      IO16(0x3ce36) = IO16(0x3ce30);
+      IO16(0x3ce30) = IO16(0x3ce24);
+      if ((IO8(0x3ce05) & 2) != 0) {
+        IO16(0x3ce38) = 0;
       }
-      DAT_0003ce05 = DAT_0003ce05 & 0xef | 2;
+      IO8(0x3ce05) = IO8(0x3ce05) & 0xef | 2;
     }
   }
   return;

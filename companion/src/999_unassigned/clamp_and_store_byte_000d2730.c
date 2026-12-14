@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clamp_and_store_byte_000d2730(void)
 
@@ -18,9 +19,9 @@ void clamp_and_store_byte_000d2730(void)
   uint uVar1;
   
   uVar1 = 10;
-  if ((10 < DAT_0003ccd6) && (uVar1 = DAT_0003cd47 - 0x10, DAT_0003ccd6 < uVar1)) {
-    uVar1 = (uint)DAT_0003ccd6;
+  if ((10 < IO8(0x3ccd6)) && (uVar1 = IO8(0x3cd47) - 0x10, IO8(0x3ccd6) < uVar1)) {
+    uVar1 = (uint)IO8(0x3ccd6);
   }
-  DAT_0003cc92 = (signed char)uVar1 + -2;
+  IO8(0x3cc92) = (signed char)uVar1 + -2;
   return;
 }

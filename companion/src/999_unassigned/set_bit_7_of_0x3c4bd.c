@@ -12,17 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit_7_of_0x3c4bd(void)
 
 {
-  if ((DAT_0003c4d1 & 8) == 0) {
-    if ((DAT_0003c4d0 & 0x40) != 0) {
-      DAT_0003c4bd = DAT_0003c4bd | 0x80;
+  if ((IO8(0x3c4d1) & 8) == 0) {
+    if ((IO8(0x3c4d0) & 0x40) != 0) {
+      IO8(0x3c4bd) = IO8(0x3c4bd) | 0x80;
     }
   }
   else {
-    DAT_0003c4bd = DAT_0003c4bd | 0x80;
+    IO8(0x3c4bd) = IO8(0x3c4bd) | 0x80;
   }
   return;
 }

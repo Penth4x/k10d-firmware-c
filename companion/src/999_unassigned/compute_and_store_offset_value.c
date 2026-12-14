@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,13 +22,13 @@ void compute_and_store_offset_value(void)
 {
   ushort uVar1;
   
-  if ((DAT_0003c129 & 1) == 0) {
-    uVar1 = (ushort)DAT_0003c565;
+  if ((IO8(0x3c129) & 1) == 0) {
+    uVar1 = (ushort)IO8(0x3c565);
   }
   else {
     uVar1 = compute_signed_offset_value_000c66f6(1);
   }
-  DAT_0003c574 = clamp_value_to_range_000d9ac0((int)(short)(((uVar1 + 0x40) - _DAT_0003c562) + (ushort)DAT_0003c564),
+  IO8(0x3c574) = clamp_value_to_range_000d9ac0((int)(short)(((uVar1 + 0x40) - IO16(0x3c562)) + (ushort)IO8(0x3c564)),
                               0,0x80);
   return;
 }

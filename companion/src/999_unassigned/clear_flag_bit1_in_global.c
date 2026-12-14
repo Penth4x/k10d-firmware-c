@@ -10,12 +10,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t clear_flag_bit1_in_global(void)
 
 {
-  if ((DAT_00000008 & 2) != 0) {
-    DAT_00000008 = DAT_00000008 & 0xfd;
+  byte bVar1;
+  
+  bVar1 = IO8(0x8);
+  if ((bVar1 & 2) != 0) {
+    bVar1 = IO8(0x8);
+    IO8(0x8) = bVar1 & 0xfd;
   }
   return 0;
 }

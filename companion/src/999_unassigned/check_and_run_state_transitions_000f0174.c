@@ -14,22 +14,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_and_run_state_transitions_000f0174(void)
 
 {
-  if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) {
+  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
     call_subroutine_with_0x40();
     FUN_000d5fbe();
     call_subroutine_with_arg_0x42();
-    if ((DAT_0003c038 & 0x40) != 0) {
-      DAT_0003c038 = DAT_0003c038 & 0xbf;
+    if ((IO8(0x3c038) & 0x40) != 0) {
+      IO8(0x3c038) = IO8(0x3c038) & 0xbf;
       FUN_000d60e0();
     }
-    if ((DAT_0003c02f & 1) != 0) {
+    if ((IO8(0x3c02f) & 1) != 0) {
       FUN_000d5ff0();
     }
-    if ((DAT_0003c391 & 2) != 0) {
+    if ((IO8(0x3c391) & 2) != 0) {
       call_subroutine_with_arg_0x56();
       call_d5afc_with_0x57();
       call_d5afc_with_0x51();

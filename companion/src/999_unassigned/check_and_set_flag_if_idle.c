@@ -14,19 +14,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_set_flag_if_idle(void)
 
 {
   int iVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
   uVar2 = 0;
-  if ((((DAT_0003c02f & 1) == 0) && ((DAT_0003c018 & 0x80) == 0)) &&
+  if ((((IO8(0x3c02f) & 1) == 0) && ((IO8(0x3c018) & 0x80) == 0)) &&
      (iVar1 = check_bit7_of_dat_0003c003(), iVar1 == 0)) {
     clear_flag_bits_in_globals_000e5f86();
     call_five_unnamed_functions();
-    DAT_0003c1eb = DAT_0003c1eb | 4;
+    IO8(0x3c1eb) = IO8(0x3c1eb) | 4;
     wait_for_status_flag();
     call_single_helper();
     uVar2 = 4;

@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_and_call_helper_000e9e08(void)
 
 {
-  DAT_0003c217 = 0xd;
+  IO8(0x3c217) = 0xd;
   FUN_000e9e28();
   return;
 }

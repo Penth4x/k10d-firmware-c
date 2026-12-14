@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void conditional_call_gate(void)
 
 {
-  if ((DAT_0003c3a6 == '\0') && ((DAT_0003c396 & 1) == 0)) {
+  if ((IO8(0x3c3a6) == '\0') && ((IO8(0x3c396) & 1) == 0)) {
     manage_flag_8_state();
   }
   return;

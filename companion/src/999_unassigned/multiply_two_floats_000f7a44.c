@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 longlong multiply_two_floats_000f7a44(uint param_1,uint param_2,uint param_3,uint param_4)
 
@@ -29,7 +30,7 @@ longlong multiply_two_floats_000f7a44(uint param_1,uint param_2,uint param_3,uin
   uint uVar11;
   bool bVar12;
   
-  uVar11 = (param_1 ^ param_3) & 0x80000000/*SDRAM*/;
+  uVar11 = (param_1 ^ param_3) & 0x80000000;
   uVar7 = (param_1 & 0x7fffffff) >> 0x14;
   if (uVar7 == 0) {
     if ((int)(param_3 << 1) >> 0x15 != -1) {
@@ -54,8 +55,8 @@ LAB_000f7a00:
       uVar10 = (param_3 & 0x7fffffff) >> 0x14;
       if (uVar10 == 0) goto LAB_000f7a00;
       if (uVar10 != 0x7ff) {
-        uVar1 = (param_1 << 0xb | 0x80000000/*SDRAM*/) >> 5 | param_2 >> 0x1a;
-        uVar2 = (param_3 << 0xb | 0x80000000/*SDRAM*/) >> 5 | param_4 >> 0x1a;
+        uVar1 = (param_1 << 0xb | 0x80000000) >> 5 | param_2 >> 0x1a;
+        uVar2 = (param_3 << 0xb | 0x80000000) >> 5 | param_4 >> 0x1a;
         lVar3 = (ulonglong)(param_4 << 6) * (ulonglong)(param_2 << 6);
         uVar8 = (uint)((ulonglong)lVar3 >> 0x20);
         if (lVar3 != 0) {
@@ -78,7 +79,7 @@ LAB_000f7a00:
           }
         }
         uVar7 = (int)(uVar6 >> 0x20) + (uVar7 + uVar10 + -0x3ff) * 0x100000 + (uint)bVar12;
-        if (((int)(uVar7 + 0x80100000/*SDRAM*/) < 0) && ((uVar7 & 0x7ff00000) != 0)) {
+        if (((int)(uVar7 + 0x80100000) < 0) && ((uVar7 & 0x7ff00000) != 0)) {
           return CONCAT44(uVar7 | uVar11,(int)uVar6);
         }
         if (0x3fe < uVar10) {

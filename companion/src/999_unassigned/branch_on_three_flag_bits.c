@@ -13,29 +13,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void branch_on_three_flag_bits(void)
 
 {
-  if ((DAT_0003c4de & 1) == 0) {
-    if ((DAT_0003c4df & 8) == 0) {
-      if ((DAT_0003c4d0 & 0x20) == 0) {
-        store_value_and_clear_flag(DAT_0003c47d);
+  if ((IO8(0x3c4de) & 1) == 0) {
+    if ((IO8(0x3c4df) & 8) == 0) {
+      if ((IO8(0x3c4d0) & 0x20) == 0) {
+        store_value_and_clear_flag(IO8(0x3c47d));
       }
       else {
-        store_value_and_clear_flag(DAT_0003c496);
+        store_value_and_clear_flag(IO8(0x3c496));
       }
     }
     else {
-      DAT_0003c564 = 0x80;
-      DAT_0003c581 = DAT_0003c581 & 0xfc;
-      DAT_0003c5a2 = DAT_0003c5a2 & 0xfe;
+      IO8(0x3c564) = 0x80;
+      IO8(0x3c581) = IO8(0x3c581) & 0xfc;
+      IO8(0x3c5a2) = IO8(0x3c5a2) & 0xfe;
     }
   }
   else {
-    DAT_0003c564 = 0x74;
-    DAT_0003c581 = DAT_0003c581 & 0xfc;
-    DAT_0003c5a2 = DAT_0003c5a2 & 0xfe;
+    IO8(0x3c564) = 0x74;
+    IO8(0x3c581) = IO8(0x3c581) & 0xfc;
+    IO8(0x3c5a2) = IO8(0x3c5a2) & 0xfe;
   }
   return;
 }

@@ -15,13 +15,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void run_event_dispatch_loop(void)
 
 {
   int iVar1;
   
-  DAT_0003c1ec = DAT_0003c1ec | 1;
+  IO8(0x3c1ec) = IO8(0x3c1ec) | 1;
   rotate_and_average_four_values();
   rotate_and_average_three_values();
   FUN_000cb63e();
@@ -29,9 +30,9 @@ void run_event_dispatch_loop(void)
   compute_clamped_level_and_scaled_byte();
   do {
     FUN_000ccb24();
-    iVar1 = poll_status_and_clear_flags(DAT_0003ce10);
+    iVar1 = poll_status_and_clear_flags(IO8(0x3ce10));
     if (iVar1 == 0) {
-      if ((DAT_0003ce00 & 0x40) == 0) {
+      if ((IO8(0x3ce00) & 0x40) == 0) {
         dispatch_state_transition_000cb9f0();
       }
       else {
@@ -39,7 +40,7 @@ void run_event_dispatch_loop(void)
       }
       update_status_flags_000ce11e(0);
     }
-  } while ((DAT_0003ce08 & 1) == 0);
+  } while ((IO8(0x3ce08) & 1) == 0);
   set_two_globals_to_constants();
   return;
 }

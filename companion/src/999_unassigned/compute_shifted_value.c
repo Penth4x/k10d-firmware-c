@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_shifted_value(void)
 
 {
-  DAT_0003c378 = DAT_0003c46b << 4;
-  if ((DAT_0003c4d3 & 8) != 0) {
-    DAT_0003c378 = DAT_0003c378 | DAT_0003c45d & 0xf;
+  IO8(0x3c378) = IO8(0x3c46b) << 4;
+  if ((IO8(0x3c4d3) & 8) != 0) {
+    IO8(0x3c378) = IO8(0x3c378) | IO8(0x3c45d) & 0xf;
   }
   return;
 }

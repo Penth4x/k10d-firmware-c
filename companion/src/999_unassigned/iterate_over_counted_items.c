@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,7 +25,7 @@ void iterate_over_counted_items(void)
   
   set_bit_1_and_5_in_three_flags();
   uVar1 = 0;
-  if (_DAT_0003c8c0 != 0) {
+  if (IO16(0x3c8c0) != 0) {
     do {
       FUN_000d5642(1);
       compute_position_deltas();
@@ -37,7 +38,7 @@ void iterate_over_counted_items(void)
       clamp_and_flag_range_limits();
       call_two_unnamed_helpers();
       uVar1 = uVar1 + 1;
-    } while (uVar1 < _DAT_0003c8c0);
+    } while (uVar1 < IO16(0x3c8c0));
   }
   dispatch_three_subcalls(0,0,0);
   return;

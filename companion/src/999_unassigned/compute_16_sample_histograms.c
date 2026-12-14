@@ -13,14 +13,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_16_sample_histograms(int param_1,int param_2,short param_3)
 
 {
   int iVar1;
-  uint8_t uVar2;
+  undefined1 uVar2;
   int iVar3;
-  uintptr_t sp;
   byte local_ec [16];
   byte local_dc [16];
   byte local_cc [16];
@@ -29,11 +29,11 @@ void compute_16_sample_histograms(int param_1,int param_2,short param_3)
   byte local_9c [16];
   byte local_8c [16];
   byte local_7c [16];
-  uint8_t auStack_6c [16];
-  uint8_t local_5c [16];
-  uint8_t local_4c [16];
-  uint8_t local_3c [16];
-  uint8_t local_2c [16];
+  undefined1 auStack_6c [16];
+  undefined1 local_5c [16];
+  undefined1 local_4c [16];
+  undefined1 local_3c [16];
+  undefined1 local_2c [16];
   
   iVar3 = 0;
   do {
@@ -60,7 +60,7 @@ void compute_16_sample_histograms(int param_1,int param_2,short param_3)
   } while (iVar3 < 0x10);
   iVar3 = 0;
   do {
-    quantize_four_sample_deltas((int)(param_1 + iVar3 * 0x20),(int)(local_ec + iVar3 * 0x10),(int)auStack_6c);
+    quantize_four_sample_deltas((int)(param_1 + iVar3 * 0x20),(int)(local_ec + iVar3 * 0x10),(int)(auStack_6c));
     iVar3 = (int)(short)((short)iVar3 + 1);
   } while (iVar3 < 8);
   iVar3 = 0;
@@ -70,14 +70,14 @@ void compute_16_sample_histograms(int param_1,int param_2,short param_3)
     local_3c[iVar3] = (signed char)((int)((uint)local_ac[iVar3] + (uint)local_9c[iVar3]) >> 1);
     local_2c[iVar3] = (signed char)((int)((uint)local_8c[iVar3] + (uint)local_7c[iVar3]) >> 1);
     uVar2 = return_r7_passthrough(local_5c[iVar3],local_4c[iVar3],local_3c[iVar3],local_2c[iVar3]);
-    *(uint8_t *)(iVar3 + 0x3c660) = uVar2;
+    *(undefined1 *)(iVar3 + 0x3c660) = uVar2;
     iVar3 = (int)(short)((short)iVar3 + 1);
   } while (iVar3 < 0x10);
   transform_four_byte_blocks(0x3c660,0x3c6a0);
   if (param_3 == 1) {
     iVar3 = 0;
     do {
-      quantize_four_sample_deltas((int)(param_2 + iVar3 * 0x20),(int)(local_ec + iVar3 * 0x10),(int)auStack_6c);
+      quantize_four_sample_deltas((int)(param_2 + iVar3 * 0x20),(int)(local_ec + iVar3 * 0x10),(int)(auStack_6c));
       iVar3 = (int)(short)((short)iVar3 + 1);
     } while (iVar3 < 8);
     iVar3 = 0;
@@ -87,7 +87,7 @@ void compute_16_sample_histograms(int param_1,int param_2,short param_3)
       local_3c[iVar3] = (signed char)((int)((uint)local_ac[iVar3] + (uint)local_9c[iVar3]) >> 1);
       local_2c[iVar3] = (signed char)((int)((uint)local_8c[iVar3] + (uint)local_7c[iVar3]) >> 1);
       uVar2 = return_r7_passthrough(local_5c[iVar3],local_4c[iVar3],local_3c[iVar3],local_2c[iVar3]);
-      *(uint8_t *)(iVar3 + 0x3c680) = uVar2;
+      *(undefined1 *)(iVar3 + 0x3c680) = uVar2;
       iVar3 = (int)(short)((short)iVar3 + 1);
     } while (iVar3 < 0x10);
     transform_four_byte_blocks(0x3c680,0x3c6b0);

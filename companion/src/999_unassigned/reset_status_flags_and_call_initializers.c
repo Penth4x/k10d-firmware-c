@@ -14,26 +14,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void reset_status_flags_and_call_initializers(void)
 
 {
-  DAT_0003c370 = 0;
-  DAT_0003c371 = 0;
-  DAT_0003c372 = 0;
-  DAT_0003c373 = 0;
-  _DAT_0003c374 = 0;
-  DAT_0003c376 = 0;
-  DAT_0003c377 = 0;
-  DAT_0003c378 = 0;
-  DAT_0003c379 = 0;
-  DAT_0003c37a = 0;
-  DAT_0003c37b = 0;
-  DAT_0003c37c = 0;
-  DAT_0003c37d = DAT_0003c37d & 0x18;
-  DAT_0003c37e = 0;
+  IO8(0x3c370) = 0;
+  IO8(0x3c371) = 0;
+  IO8(0x3c372) = 0;
+  IO8(0x3c373) = 0;
+  IO16(0x3c374) = 0;
+  IO8(0x3c376) = 0;
+  IO8(0x3c377) = 0;
+  IO8(0x3c378) = 0;
+  IO8(0x3c379) = 0;
+  IO8(0x3c37a) = 0;
+  IO8(0x3c37b) = 0;
+  IO8(0x3c37c) = 0;
+  IO8(0x3c37d) = IO8(0x3c37d) & 0x18;
+  IO8(0x3c37e) = 0;
   compute_state_from_mode_index();
   set_status_flags_from_conditions();
   pack_status_byte_fields();
@@ -42,23 +43,23 @@ void reset_status_flags_and_call_initializers(void)
   update_status_flags_000c9204();
   compute_shifted_value();
   compute_status_flag_bits();
-  if (DAT_0003c467 == '\0') {
-    _DAT_0003c374 = 0;
+  if (IO8(0x3c467) == '\0') {
+    IO16(0x3c374) = 0;
   }
   else {
-    _DAT_0003c374 = (uint16_t)(1 << (DAT_0003c467 - 1U & 0xf));
+    IO16(0x3c374) = (undefined2)(1 << (IO8(0x3c467) - 1U & 0xf));
   }
   pack_two_byte_fields();
-  if ((DAT_0003c07e & 4) == 0) {
-    DAT_0003c37d = DAT_0003c37d & 0x7f;
+  if ((IO8(0x3c07e) & 4) == 0) {
+    IO8(0x3c37d) = IO8(0x3c37d) & 0x7f;
   }
   else {
-    DAT_0003c37d = DAT_0003c37d | 0x80;
+    IO8(0x3c37d) = IO8(0x3c37d) | 0x80;
   }
   update_two_flag_bits();
-  if (((DAT_0003c4d7 & 0x10) != 0) || ((DAT_0003c4d7 & 0x20) != 0)) {
-    DAT_0003c37d = DAT_0003c37d & 0xe7 | (DAT_0003c3a2 & 3) << 3;
+  if (((IO8(0x3c4d7) & 0x10) != 0) || ((IO8(0x3c4d7) & 0x20) != 0)) {
+    IO8(0x3c37d) = IO8(0x3c37d) & 0xe7 | (IO8(0x3c3a2) & 3) << 3;
   }
-  DAT_0003c37d = DAT_0003c37d & 0x9f | (DAT_0003c4a3 & 3) << 5;
+  IO8(0x3c37d) = IO8(0x3c37d) & 0x9f | (IO8(0x3c4a3) & 3) << 5;
   return;
 }

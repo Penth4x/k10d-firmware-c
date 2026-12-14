@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t compute_and_write_scaled_value(void)
 
 {
   int iVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
   iVar1 = compute_flag_based_value();
-  uVar2 = clamp_value_to_range_000d9ac0((int)(short)((short)((uint)(iVar1 * 3) >> 2) + 0x5c),0x1c,DAT_0003c578);
+  uVar2 = clamp_value_to_range_000d9ac0((int)(short)((short)((uint)(iVar1 * 3) >> 2) + 0x5c),0x1c,IO8(0x3c578));
   return uVar2;
 }

@@ -13,20 +13,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_state_flags_and_call_initializers(void)
 
 {
-  DAT_0003ce04 = DAT_0003ce04 & 0x7f;
-  DAT_0003ce01 = DAT_0003ce01 & 0xef;
+  IO8(0x3ce04) = IO8(0x3ce04) & 0x7f;
+  IO8(0x3ce01) = IO8(0x3ce01) & 0xef;
   FUN_000cd58c();
   FUN_000d19f0();
   clear_flag_bit_and_counter();
-  _DAT_0003ce38 = 0;
-  _DAT_0003ce30 = 0;
-  _DAT_0003ce36 = 0;
-  _DAT_0003ce3a = 0;
+  IO16(0x3ce38) = 0;
+  IO16(0x3ce30) = 0;
+  IO16(0x3ce36) = 0;
+  IO16(0x3ce3a) = 0;
   return;
 }

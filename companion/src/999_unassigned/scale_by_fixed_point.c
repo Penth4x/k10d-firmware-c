@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint scale_by_fixed_point(int param_1)
 
 {
-  return param_1 * (uint)_DAT_0003f2c8 >> 8 & 0xffff;
+  return param_1 * (uint)IO16(0x3f2c8) >> 8 & 0xffff;
 }

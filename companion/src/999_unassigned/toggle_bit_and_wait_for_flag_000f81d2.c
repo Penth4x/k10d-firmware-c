@@ -14,20 +14,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_bit_and_wait_for_flag_000f81d2(void)
 
 {
-  DAT_00000501 = DAT_00000501 | 4;
-  DAT_00000401 = DAT_00000401 & 0xfb;
+  byte bVar1;
+  
+  bVar1 = IO8(0x501);
+  IO8(0x501) = bVar1 | 4;
+  bVar1 = IO8(0x401);
+  IO8(0x401) = bVar1 & 0xfb;
   infinite_loop_000f8214(5);
-  do {
-  } while ((DAT_00000001 & 4) == 0);
+  bVar1 = IO8(0x1);
+  while ((bVar1 & 4) == 0) {
+    bVar1 = IO8(0x1);
+  }
   infinite_loop_000f8214(0x30d3);
-  do {
-  } while ((DAT_00000001 & 4) == 0);
+  bVar1 = IO8(0x1);
+  while ((bVar1 & 4) == 0) {
+    bVar1 = IO8(0x1);
+  }
   infinite_loop_000f8214(0x30d3);
-  do {
-  } while ((DAT_00000001 & 4) == 0);
+  bVar1 = IO8(0x1);
+  while ((bVar1 & 4) == 0) {
+    bVar1 = IO8(0x1);
+  }
   return;
 }

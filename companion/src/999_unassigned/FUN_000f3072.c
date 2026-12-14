@@ -4,15 +4,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000f3072(void)
 
 {
-  write_masked_field_and_call_two_routines(7,DAT_0003c008 | 0xc);
-  DAT_00000403 = DAT_00000403 & 0xef;
-  DAT_00000503 = DAT_00000503 | 0x10;
+  byte bVar1;
+  
+  write_masked_field_and_call_two_routines(7,IO8(0x3c008) | 0xc);
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 & 0xef;
+  bVar1 = IO8(0x503);
+  IO8(0x503) = bVar1 | 0x10;
   write_masked_field_and_call_two_routines(0x17,0xf0);
-  if ((DAT_00000484 & 3) == 2) {
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
     busy_wait_on_mode_flag(0x41);
   }
   FUN_000e32ec(8);

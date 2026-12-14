@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_words_via_callback(uint param_1,uint16_t *param_2,uint param_3)
 
 {
-  uint16_t uVar1;
+  undefined2 uVar1;
   
   for (; param_3 != 0; param_3 = param_3 - 1 & 0xffff) {
     uVar1 = FUN_000e9fd2(param_1);

@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_three_flag_bits_and_notify(void)
 
 {
-  DAT_0003c009 = DAT_0003c009 | 1;
-  write_byte_to_ram_and_call_two_routines(8,DAT_0003c009);
-  DAT_0003c00b = DAT_0003c00b | 1;
-  write_masked_field_and_call_two_routines(10,DAT_0003c00b);
-  DAT_0003c00a = DAT_0003c00a & 3;
-  write_byte_to_ram_and_call_two_routines(9,DAT_0003c00a);
+  IO8(0x3c009) = IO8(0x3c009) | 1;
+  write_byte_to_ram_and_call_two_routines(8,IO8(0x3c009));
+  IO8(0x3c00b) = IO8(0x3c00b) | 1;
+  write_masked_field_and_call_two_routines(10,IO8(0x3c00b));
+  IO8(0x3c00a) = IO8(0x3c00a) & 3;
+  write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a));
   return;
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -19,44 +20,44 @@ void copy_three_values_by_index(int param_1)
 
 {
   if (param_1 == 0x1e) {
-    _DAT_0003c8d0 = _DAT_0003c814;
-    _DAT_0003c8e0 = _DAT_0003c816;
-    _DAT_0003c8f0 = _DAT_0003c818;
+    IO16(0x3c8d0) = IO16(0x3c814);
+    IO16(0x3c8e0) = IO16(0x3c816);
+    IO16(0x3c8f0) = IO16(0x3c818);
   }
   if (param_1 == 0x32) {
-    _DAT_0003c8d2 = _DAT_0003c814;
-    _DAT_0003c8e2 = _DAT_0003c816;
-    _DAT_0003c8f2 = _DAT_0003c818;
+    IO16(0x3c8d2) = IO16(0x3c814);
+    IO16(0x3c8e2) = IO16(0x3c816);
+    IO16(0x3c8f2) = IO16(0x3c818);
   }
   if (param_1 == 0x46) {
-    _DAT_0003c8d4 = _DAT_0003c814;
-    _DAT_0003c8e4 = _DAT_0003c816;
-    _DAT_0003c8f4 = _DAT_0003c818;
+    IO16(0x3c8d4) = IO16(0x3c814);
+    IO16(0x3c8e4) = IO16(0x3c816);
+    IO16(0x3c8f4) = IO16(0x3c818);
   }
   if (param_1 == 0x5a) {
-    _DAT_0003c8d6 = _DAT_0003c814;
-    _DAT_0003c8e6 = _DAT_0003c816;
-    _DAT_0003c8f6 = _DAT_0003c818;
+    IO16(0x3c8d6) = IO16(0x3c814);
+    IO16(0x3c8e6) = IO16(0x3c816);
+    IO16(0x3c8f6) = IO16(0x3c818);
   }
   if (param_1 == 0x6e) {
-    _DAT_0003c8d8 = _DAT_0003c814;
-    _DAT_0003c8e8 = _DAT_0003c816;
-    _DAT_0003c8f8 = _DAT_0003c818;
+    IO16(0x3c8d8) = IO16(0x3c814);
+    IO16(0x3c8e8) = IO16(0x3c816);
+    IO16(0x3c8f8) = IO16(0x3c818);
   }
   if (param_1 == 0x82) {
-    _DAT_0003c8da = _DAT_0003c814;
-    _DAT_0003c8ea = _DAT_0003c816;
-    _DAT_0003c8fa = _DAT_0003c818;
+    IO16(0x3c8da) = IO16(0x3c814);
+    IO16(0x3c8ea) = IO16(0x3c816);
+    IO16(0x3c8fa) = IO16(0x3c818);
   }
   if (param_1 == 0x96) {
-    _DAT_0003c8dc = _DAT_0003c814;
-    _DAT_0003c8ec = _DAT_0003c816;
-    _DAT_0003c8fc = _DAT_0003c818;
+    IO16(0x3c8dc) = IO16(0x3c814);
+    IO16(0x3c8ec) = IO16(0x3c816);
+    IO16(0x3c8fc) = IO16(0x3c818);
   }
   if (param_1 == 0xaa) {
-    _DAT_0003c8de = _DAT_0003c814;
-    _DAT_0003c8ee = _DAT_0003c816;
-    _DAT_0003c8fe = _DAT_0003c818;
+    IO16(0x3c8de) = IO16(0x3c814);
+    IO16(0x3c8ee) = IO16(0x3c816);
+    IO16(0x3c8fe) = IO16(0x3c818);
   }
   return;
 }

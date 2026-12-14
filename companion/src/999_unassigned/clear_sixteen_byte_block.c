@@ -10,25 +10,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_sixteen_byte_block(void)
 
 {
-  DAT_0000009c = 0;
-  DAT_0000009d = 0;
-  DAT_0000009e = 0;
-  DAT_0000009f = 0;
-  DAT_000000a0 = 0;
-  DAT_000000a1 = 0;
-  DAT_000000a2 = 0;
-  DAT_000000a3 = 0;
-  DAT_000000a4 = 0;
-  DAT_000000a5 = 0;
-  DAT_000000a6 = 0;
-  DAT_000000a7 = 0;
-  DAT_000000a8 = 0;
-  DAT_000000a9 = 0;
-  DAT_000000aa = 0;
-  DAT_000000ab = 0;
+  IO8(0x9c) = 0;
+  IO8(0x9d) = 0;
+  IO8(0x9e) = 0;
+  IO8(0x9f) = 0;
+  IO8(0xa0) = 0;
+  IO8(0xa1) = 0;
+  IO8(0xa2) = 0;
+  IO8(0xa3) = 0;
+  IO8(0xa4) = 0;
+  IO8(0xa5) = 0;
+  IO8(0xa6) = 0;
+  IO8(0xa7) = 0;
+  IO8(0xa8) = 0;
+  IO8(0xa9) = 0;
+  IO8(0xaa) = 0;
+  IO8(0xab) = 0;
   return;
 }

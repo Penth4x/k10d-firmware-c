@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int clamp_offset_with_alignment(int param_1,int param_2,int param_3)
 
@@ -19,10 +20,10 @@ int clamp_offset_with_alignment(int param_1,int param_2,int param_3)
   uint uVar1;
   int iVar2;
   
-  uVar1 = (uint)(byte)((uint8_t *)&DAT_000f90e0)[DAT_0003c102 & 7];
+  uVar1 = (uint)(byte)((uint8_t *)&DAT_000f90e0)[IO8(0x3c102) & 7];
   if (uVar1 < 0x38) {
     if (uVar1 == 0) {
-      iVar2 = ((DAT_0003c102 & 0xf8) >> 1) - 0x28;
+      iVar2 = ((IO8(0x3c102) & 0xf8) >> 1) - 0x28;
       if (iVar2 < -8) {
         iVar2 = divide_two_integers(((-8 - iVar2) / 2 + 0x38) * param_2,8);
       }

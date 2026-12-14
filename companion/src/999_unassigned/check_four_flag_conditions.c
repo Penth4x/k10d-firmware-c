@@ -11,16 +11,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_four_flag_conditions(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  DAT_0003ce09 = DAT_0003ce09 & 0xfe;
-  if ((((DAT_0003f2da != '\0') && ((DAT_0003c036 & 1) == 0)) && ((DAT_0003ce01 & 1) == 0)) &&
-     ((DAT_0003ce04 & 8) == 0)) {
+  IO8(0x3ce09) = IO8(0x3ce09) & 0xfe;
+  if ((((IO8(0x3f2da) != '\0') && ((IO8(0x3c036) & 1) == 0)) && ((IO8(0x3ce01) & 1) == 0)) &&
+     ((IO8(0x3ce04) & 8) == 0)) {
     uVar1 = 1;
   }
   return uVar1;

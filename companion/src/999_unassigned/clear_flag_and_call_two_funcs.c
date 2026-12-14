@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_and_call_two_funcs(void)
 
 {
-  if ((DAT_0003c338 & 0x80) != 0) {
+  if ((IO8(0x3c338) & 0x80) != 0) {
     FUN_000f1dfc();
-    DAT_0003c338 = DAT_0003c338 & 0x7f;
+    IO8(0x3c338) = IO8(0x3c338) & 0x7f;
     FUN_000d6388();
   }
   return;

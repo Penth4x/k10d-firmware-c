@@ -14,21 +14,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool dispatch_state_change_request(int param_1)
 
 {
-  int iVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  uVar2 = 1;
+  uVar3 = 1;
   if (param_1 == 10) {
-    DAT_0003ce08 = DAT_0003ce08 & 0xdf;
-    DAT_0003ce01 = DAT_0003ce01 & 0x7f;
-    if ((DAT_0003ce06 & 0x10) == 0) {
+    IO8(0x3ce08) = IO8(0x3ce08) & 0xdf;
+    IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;
+    if ((IO8(0x3ce06) & 0x10) == 0) {
       compute_and_dispatch_adjusted_value();
       FUN_000cd58c();
-      DAT_0003ce06 = DAT_0003ce06 | 0x10;
+      IO8(0x3ce06) = IO8(0x3ce06) | 0x10;
       set_flag_bits_in_dat_0003ce00();
     }
     check_and_clear_state_flags_000ce88c();
@@ -40,22 +42,23 @@ bool dispatch_state_change_request(int param_1)
       clear_bit_and_dispatch_state();
     }
     else if (param_1 != 9) goto LAB_000cb936;
-    DAT_0003ce06 = DAT_0003ce06 | 2;
-    if ((((DAT_0003f283 & 0x10) == 0) && ((DAT_0003c127 & 0x20) != 0)) &&
-       ((DAT_0003c128 & 0x80) == 0)) {
+    IO8(0x3ce06) = IO8(0x3ce06) | 2;
+    if ((((IO8(0x3f283) & 0x10) == 0) && ((IO8(0x3c127) & 0x20) != 0)) &&
+       ((IO8(0x3c128) & 0x80) == 0)) {
       read_bytes_if_enabled(0x60,(void *)&DAT_0003c12c,1);
       wait_for_bit4_flag();
     }
-    if ((DAT_000000ed & 0x40) == 0) {
+    bVar1 = IO8(0xed);
+    if ((bVar1 & 0x40) == 0) {
       clear_and_set_status_flags_000cb73c(2);
-      uVar2 = 0;
+      uVar3 = 0;
     }
     goto LAB_000cb936;
   }
-  update_ce06_status_flags(-1 < (int)((uint)DAT_0003ce08 << 0x1b));
-  DAT_0003ce06 = DAT_0003ce06 | 2;
-  uVar2 = 2;
+  update_ce06_status_flags(-1 < (int)((uint)IO8(0x3ce08) << 0x1b));
+  IO8(0x3ce06) = IO8(0x3ce06) | 2;
+  uVar3 = 2;
 LAB_000cb936:
-  iVar1 = poll_event_and_dispatch_000cbe84(1,uVar2);
-  return iVar1 == 0;
+  iVar2 = poll_event_and_dispatch_000cbe84(1,uVar3);
+  return iVar2 == 0;
 }

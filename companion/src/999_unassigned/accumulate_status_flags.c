@@ -13,21 +13,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void accumulate_status_flags(void)
 
 {
-  if ((DAT_0003c198 & 1) != 0) {
-    DAT_0003c38c = DAT_0003c38c | 1;
+  if ((IO8(0x3c198) & 1) != 0) {
+    IO8(0x3c38c) = IO8(0x3c38c) | 1;
   }
-  if ((DAT_0003c58b & 2) != 0) {
-    DAT_0003c38c = DAT_0003c38c | 2;
+  if ((IO8(0x3c58b) & 2) != 0) {
+    IO8(0x3c38c) = IO8(0x3c38c) | 2;
   }
-  if ((DAT_0003c58b & 1) != 0) {
-    DAT_0003c38c = DAT_0003c38c | 4;
+  if ((IO8(0x3c58b) & 1) != 0) {
+    IO8(0x3c38c) = IO8(0x3c38c) | 4;
   }
-  if ((DAT_0003c036 & 1) == 0) {
-    DAT_0003c38c = DAT_0003c38c | 8;
+  if ((IO8(0x3c036) & 1) == 0) {
+    IO8(0x3c38c) = IO8(0x3c38c) | 8;
   }
   return;
 }

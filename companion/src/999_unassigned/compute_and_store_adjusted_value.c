@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,32 +23,32 @@ uint compute_and_store_adjusted_value(void)
   uint uVar1;
   uint uVar2;
   
-  uVar1 = (uint)DAT_0003f2d2;
-  uVar2 = (DAT_0003f2d3 & 0xf0) >> 1;
-  if ((DAT_0003ce03 & 2) != 0) {
+  uVar1 = (uint)IO8(0x3f2d2);
+  uVar2 = (IO8(0x3f2d3) & 0xf0) >> 1;
+  if ((IO8(0x3ce03) & 2) != 0) {
     uVar1 = uVar1 + uVar2;
-    if ((DAT_0003ce03 & 1) != 0) {
+    if ((IO8(0x3ce03) & 1) != 0) {
       uVar1 = uVar1 + uVar2;
     }
-    if ((((DAT_0003ce03 & 0x10) == 0) && ((DAT_0003ce03 & 8) == 0)) && ((DAT_0003ce03 & 0x20) == 0))
+    if ((((IO8(0x3ce03) & 0x10) == 0) && ((IO8(0x3ce03) & 8) == 0)) && ((IO8(0x3ce03) & 0x20) == 0))
     {
-      uVar2 = (uint)_DAT_0003ce28;
-      if ((DAT_0003ce01 & 2) == 0) {
-        uVar2 = _DAT_0003ce24 - uVar2;
+      uVar2 = (uint)IO16(0x3ce28);
+      if ((IO8(0x3ce01) & 2) == 0) {
+        uVar2 = IO16(0x3ce24) - uVar2;
       }
-      if ((((DAT_0003ce01 & 2) != 0) || (-1 < (int)uVar2)) &&
-         (uVar1 = uVar1 - (uVar2 * (DAT_0003f2d3 & 0xf) >> 5), (int)uVar1 < 0)) {
+      if ((((IO8(0x3ce01) & 2) != 0) || (-1 < (int)uVar2)) &&
+         (uVar1 = uVar1 - (uVar2 * (IO8(0x3f2d3) & 0xf) >> 5), (int)uVar1 < 0)) {
         uVar1 = 0;
       }
     }
-    else if ((DAT_0003ce03 & 0x10) != 0) {
-      uVar1 = (uint)DAT_0003f2cc;
+    else if ((IO8(0x3ce03) & 0x10) != 0) {
+      uVar1 = (uint)IO8(0x3f2cc);
     }
   }
   if (uVar1 != 0) {
-    _DAT_0003ce2a = (uint16_t)uVar1;
-    update_flag_bits_based_on_param((DAT_0003ce02 & 0x1f) >> 4);
-    DAT_0003ce01 = DAT_0003ce01 | 7;
+    IO16(0x3ce2a) = (undefined2)uVar1;
+    update_flag_bits_based_on_param((IO8(0x3ce02) & 0x1f) >> 4);
+    IO8(0x3ce01) = IO8(0x3ce01) | 7;
   }
-  return (DAT_0003ce01 & 7) >> 2;
+  return (IO8(0x3ce01) & 7) >> 2;
 }

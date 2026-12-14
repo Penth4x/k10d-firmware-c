@@ -11,22 +11,33 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t compute_and_store_offset_delta(void)
 
 {
-  uint32_t uVar1;
-  int iVar2;
+  ushort uVar1;
+  byte bVar2;
+  uint uVar3;
+  undefined4 uVar4;
+  int iVar5;
   
-  iVar2 = (_DAT_000000d8 + 0x180U & 0xff00) - _DAT_000000e8;
-  if (iVar2 < 0) {
-    iVar2 = iVar2 + 32000;
+  uVar1 = IO16(0xd8);
+  uVar3 = uVar1 + 0x180 & 0xff00;
+  uVar1 = IO16(0xe8);
+  iVar5 = uVar3 - uVar1;
+  if (iVar5 < 0) {
+    iVar5 = iVar5 + 32000;
   }
-  DAT_000000ec = 0x61;
-  _DAT_000000e8 = _DAT_000000e8 & 0xffffff;
-  DAT_000000ed = DAT_000000ed | 2;
-  uVar1 = accumulate_and_flush_counters(iVar2);
-  return uVar1;
+  IO16(0xec) = 0x61;
+  if (32000 < uVar3) {
+    uVar3 = uVar3 - 32000;
+  }
+  IO16(0xe8) = (short)uVar3;
+  bVar2 = IO8(0xed);
+  IO8(0xed) = bVar2 | 2;
+  uVar4 = accumulate_and_flush_counters(iVar5);
+  return uVar4;
 }

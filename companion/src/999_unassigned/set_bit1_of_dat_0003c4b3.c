@@ -13,22 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit1_of_dat_0003c4b3(void)
 
 {
-  if (((DAT_0003c58b & 0x10) == 0) || ((DAT_0003c198 & 1) == 0)) {
-    if ((DAT_0003c198 & 1) == 0) {
-      if ((((DAT_0003c58c & 1) != 0) && ((DAT_0003c4de & 1) == 0)) && ((DAT_0003c028 & 4) != 0)) {
-        DAT_0003c4b3 = DAT_0003c4b3 | 2;
+  if (((IO8(0x3c58b) & 0x10) == 0) || ((IO8(0x3c198) & 1) == 0)) {
+    if ((IO8(0x3c198) & 1) == 0) {
+      if ((((IO8(0x3c58c) & 1) != 0) && ((IO8(0x3c4de) & 1) == 0)) && ((IO8(0x3c028) & 4) != 0)) {
+        IO8(0x3c4b3) = IO8(0x3c4b3) | 2;
       }
     }
     else {
-      DAT_0003c4b3 = DAT_0003c4b3 | 2;
+      IO8(0x3c4b3) = IO8(0x3c4b3) | 2;
     }
   }
-  else if ((DAT_0003c028 & 1) != 0) {
-    DAT_0003c4b3 = DAT_0003c4b3 | 2;
+  else if ((IO8(0x3c028) & 1) != 0) {
+    IO8(0x3c4b3) = IO8(0x3c4b3) | 2;
   }
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,22 +24,22 @@ void process_flag_gated_state_update(void)
 {
   int iVar1;
   
-  if ((DAT_0003ce02 & 0x80) != 0) {
-    _DAT_0003ce30 = _DAT_0003ce36;
-    _DAT_0003ce34 = _DAT_0003ce34 + _DAT_0003ce38;
+  if ((IO8(0x3ce02) & 0x80) != 0) {
+    IO16(0x3ce30) = IO16(0x3ce36);
+    IO16(0x3ce34) = IO16(0x3ce34) + IO16(0x3ce38);
     iVar1 = extract_and_pass_nibble();
     if (iVar1 == 0) {
-      if ((DAT_0003f281 & 0x40) == 0) {
+      if ((IO8(0x3f281) & 0x40) == 0) {
         tick_state_machine();
-        DAT_0003ce02 = DAT_0003ce02 & 0x7f;
+        IO8(0x3ce02) = IO8(0x3ce02) & 0x7f;
       }
       else {
-        DAT_0003ce05 = DAT_0003ce05 | 1;
+        IO8(0x3ce05) = IO8(0x3ce05) | 1;
       }
     }
     else {
       clear_state_flags_and_call_initializers();
-      DAT_0003ce06 = DAT_0003ce06 | 2;
+      IO8(0x3ce06) = IO8(0x3ce06) | 2;
     }
   }
   return;

@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t compare_and_adjust_value_000ea04e(uint32_t param_1,int param_2)
 
 {
   int iVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   
   iVar1 = FUN_000e9fd2(param_1);
   if (iVar1 == param_2) {

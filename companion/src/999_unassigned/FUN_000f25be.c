@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000f25be(void)
 
@@ -15,14 +16,14 @@ void FUN_000f25be(void)
   clear_six_word_globals_000dbb52();
   clear_tenth_global_words();
   set_bit7_and_notify();
-  DAT_0003c8c8 = 0;
+  IO8(0x3c8c8) = 0;
   sVar2 = 0;
   do {
     FUN_000d5642(1);
     update_state_flags_and_status_byte(1000);
     sVar2 = sVar2 + 1;
   } while (sVar2 < 500);
-  DAT_0003c8c8 = 2;
+  IO8(0x3c8c8) = 2;
   sVar2 = 0;
   do {
     FUN_000d5642(1);
@@ -37,7 +38,7 @@ void FUN_000f25be(void)
     clamp_and_store_two_shorts_000f2676(iVar1);
     iVar1 = (int)(short)((short)iVar1 + 1);
   } while (iVar1 < 1000);
-  DAT_0003c8c8 = 0;
+  IO8(0x3c8c8) = 0;
   sVar2 = 0;
   do {
     FUN_000d5642(1);

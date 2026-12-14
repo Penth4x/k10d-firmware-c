@@ -13,23 +13,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_state_flags_000ccdc8(int param_1)
 
 {
+  ushort uVar1;
+  
   if (param_1 == 0) {
-    if (((((DAT_0003c128 & 0x40) == 0) && ((DAT_0003ce04 & 0x80) == 0)) &&
-        ((((DAT_0003c102 & 7) == 7 && ((DAT_0003ce02 & 0x10) != 0)) ||
-         (((DAT_0003c102 & 7) == 3 && ((DAT_0003ce02 & 0x20) != 0)))))) &&
-       (((uint)DAT_0003f4a6 < ((_DAT_0000005a ^ 0xffffffff) & 0xffff) &&
-        ((_DAT_0003cc6a < DAT_0003f4a7 && (1 < _DAT_0003cc6a)))))) {
-      DAT_0003ce04 = DAT_0003ce04 | 0x80;
+    if (((((IO8(0x3c128) & 0x40) == 0) && ((IO8(0x3ce04) & 0x80) == 0)) &&
+        ((((IO8(0x3c102) & 7) == 7 && ((IO8(0x3ce02) & 0x10) != 0)) ||
+         (((IO8(0x3c102) & 7) == 3 && ((IO8(0x3ce02) & 0x20) != 0)))))) &&
+       ((uVar1 = IO16(0x5a), (ushort)IO8(0x3f4a6) < (uVar1 ^ 0xffff) &&
+        ((IO16(0x3cc6a) < IO8(0x3f4a7) && (1 < IO16(0x3cc6a))))))) {
+      IO8(0x3ce04) = IO8(0x3ce04) | 0x80;
     }
   }
-  else if (((param_1 == 3) && (_DAT_0003ce0c != 0)) && (_DAT_0003ce0c < _DAT_0003ce0e)) {
-    _DAT_0003ce0e = _DAT_0003ce0c;
+  else if (((param_1 == 3) && (IO16(0x3ce0c) != 0)) && (IO16(0x3ce0c) < IO16(0x3ce0e))) {
+    IO16(0x3ce0e) = IO16(0x3ce0c);
   }
   return;
 }

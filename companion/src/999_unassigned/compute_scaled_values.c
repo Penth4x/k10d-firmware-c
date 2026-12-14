@@ -13,29 +13,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void compute_scaled_values(void)
 
 {
-  _DAT_0003f544 = 0x1498;
-  _DAT_0003f546 = 0x1498;
-  if ((DAT_0003c127 & 8) == 0) {
-    if ((DAT_0003c80f & 3) == 0) {
-      _DAT_0003f544 = 0xa4c;
-      _DAT_0003f546 = 0xa4c;
+  IO16(0x3f544) = 0x1498;
+  IO16(0x3f546) = 0x1498;
+  if ((IO8(0x3c127) & 8) == 0) {
+    if ((IO8(0x3c80f) & 3) == 0) {
+      IO16(0x3f544) = 0xa4c;
+      IO16(0x3f546) = 0xa4c;
     }
-    if ((DAT_0003c80f & 3) == 2) {
-      _DAT_0003f544 = 0x1ee4;
-      _DAT_0003f546 = 0x1ee4;
+    if ((IO8(0x3c80f) & 3) == 2) {
+      IO16(0x3f544) = 0x1ee4;
+      IO16(0x3f546) = 0x1ee4;
     }
   }
-  if (((DAT_0003f362 & 0x10) != 0) && ((DAT_0003c805 & 0x40) != 0)) {
-    _DAT_0003f544 = 0x10d;
-    _DAT_0003f546 = 0x100;
+  if (((IO8(0x3f362) & 0x10) != 0) && ((IO8(0x3c805) & 0x40) != 0)) {
+    IO16(0x3f544) = 0x10d;
+    IO16(0x3f546) = 0x100;
   }
-  _DAT_0003c860 = ((uint)_DAT_0003c808 * (uint)_DAT_0003f544 >> 8) * (uint)_DAT_0003f364 >> 8;
-  _DAT_0003c864 = ((uint)_DAT_0003c808 * (uint)_DAT_0003f546 >> 8) * (uint)_DAT_0003f366 >> 8;
+  IO32(0x3c860) = ((uint)IO16(0x3c808) * (uint)IO16(0x3f544) >> 8) * (uint)IO16(0x3f364) >> 8;
+  IO32(0x3c864) = ((uint)IO16(0x3c808) * (uint)IO16(0x3f546) >> 8) * (uint)IO16(0x3f366) >> 8;
   return;
 }

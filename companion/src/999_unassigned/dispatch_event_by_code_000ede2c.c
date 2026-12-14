@@ -13,13 +13,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_event_by_code_000ede2c(uint32_t param_1)
 
 {
-  DAT_0000000a = DAT_0000000a & 0x7f;
+  byte bVar1;
+  
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0x7f;
   call_subroutine_with_arg_9();
-  DAT_00000405 = DAT_00000405 & 0xfb;
+  bVar1 = IO8(0x405);
+  IO8(0x405) = bVar1 & 0xfb;
   FUN_000d5642(10);
   switch(param_1) {
   case 2:

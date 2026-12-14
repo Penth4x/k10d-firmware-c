@@ -14,18 +14,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_machine_000c4020(void)
 
 {
-  DAT_0003c492 = 0xff;
-  DAT_0003c567 = 0;
-  DAT_0003c4de = DAT_0003c4de & 0xf7;
-  DAT_0003c588 = DAT_0003c588 & 0xbf;
-  if ((DAT_0003c129 & 1) == 0) {
-    if ((DAT_0003c589 & 1) == 0) {
-      if ((DAT_0003c193 & 1) == 0) {
-        if ((DAT_0003c004 & 2) != 0) {
+  IO8(0x3c492) = 0xff;
+  IO8(0x3c567) = 0;
+  IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+  IO8(0x3c588) = IO8(0x3c588) & 0xbf;
+  if ((IO8(0x3c129) & 1) == 0) {
+    if ((IO8(0x3c589) & 1) == 0) {
+      if ((IO8(0x3c193) & 1) == 0) {
+        if ((IO8(0x3c004) & 2) != 0) {
           update_flag_bytes_on_state_bit();
         }
       }
@@ -34,10 +35,10 @@ void dispatch_state_machine_000c4020(void)
       }
     }
     else {
-      if (((DAT_0003c18f & 0x20) == 0) || ((DAT_0003c18f & 4) != 0)) {
-        if ((DAT_0003c18f & 0x10) == 0) {
-          if ((((DAT_0003c18e & 0x20) == 0) || ((DAT_0003c18e & 8) != 0)) ||
-             ((DAT_0003c18f & 1) != 0)) {
+      if (((IO8(0x3c18f) & 0x20) == 0) || ((IO8(0x3c18f) & 4) != 0)) {
+        if ((IO8(0x3c18f) & 0x10) == 0) {
+          if ((((IO8(0x3c18e) & 0x20) == 0) || ((IO8(0x3c18e) & 8) != 0)) ||
+             ((IO8(0x3c18f) & 1) != 0)) {
             update_char_flag_bytes();
           }
           else {
@@ -58,8 +59,8 @@ void dispatch_state_machine_000c4020(void)
   else {
     update_state_flags_from_globals();
   }
-  if ((DAT_0003c58b & 2) != 0) {
-    DAT_0003c589 = DAT_0003c589 & 0xbf;
+  if ((IO8(0x3c58b) & 2) != 0) {
+    IO8(0x3c589) = IO8(0x3c589) & 0xbf;
   }
   return;
 }

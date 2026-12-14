@@ -12,15 +12,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void reset_two_word_state(void)
 
 {
-  _DAT_0003cef4 = 0;
-  _DAT_0003ce32 = 0xffff;
-  _DAT_0003cc6a = 0xffff;
+  IO16(0x3cef4) = 0;
+  IO16(0x3ce32) = 0xffff;
+  IO16(0x3cc6a) = 0xffff;
   update_state_flags_and_offset(0xffff);
   FUN_000cc4cc();
   return;

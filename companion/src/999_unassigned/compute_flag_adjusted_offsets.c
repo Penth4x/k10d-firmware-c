@@ -15,24 +15,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_flag_adjusted_offsets(void)
 
 {
-  DAT_0003c566 = DAT_0003c483;
-  if ((DAT_0003c4de & 0x20) == 0) {
-    DAT_0003c568 = DAT_0003c483 + DAT_0003c48a;
+  IO8(0x3c566) = IO8(0x3c483);
+  if ((IO8(0x3c4de) & 0x20) == 0) {
+    IO8(0x3c568) = IO8(0x3c483) + IO8(0x3c48a);
   }
   else {
-    DAT_0003c568 = DAT_0003c483 + '@';
+    IO8(0x3c568) = IO8(0x3c483) + '@';
   }
-  DAT_0003c56a = DAT_0003c568;
-  DAT_0003c56b = DAT_0003c568;
-  if ((DAT_0003c4de & 0x40) == 0) {
-    DAT_0003c56a = DAT_0003c568 - DAT_0003c48d;
-    DAT_0003c56b = DAT_0003c568 - DAT_0003c48d;
-    if ((DAT_0003c589 & 1) != 0) {
-      DAT_0003c56a = DAT_0003c56a + DAT_0003c567;
+  IO8(0x3c56a) = IO8(0x3c568);
+  IO8(0x3c56b) = IO8(0x3c568);
+  if ((IO8(0x3c4de) & 0x40) == 0) {
+    IO8(0x3c56a) = IO8(0x3c568) - IO8(0x3c48d);
+    IO8(0x3c56b) = IO8(0x3c568) - IO8(0x3c48d);
+    if ((IO8(0x3c589) & 1) != 0) {
+      IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
     }
   }
   return;

@@ -10,11 +10,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t map_mode_to_group(uint32_t param_1)
 
 {
-  switch(DAT_0003cc6e) {
+  switch(IO8(0x3cc6e)) {
   case 1:
   case 3:
   case 7:

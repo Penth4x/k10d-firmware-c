@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,8 +21,8 @@ void write_three_words_to_struct(int param_1)
 
 {
   param_1 = param_1 * 2;
-  *(uint16_t *)(param_1 + 0x3dc00) = _DAT_0003c81a;
-  *(uint16_t *)(param_1 + 0x3e000) = _DAT_0003c81c;
-  *(uint16_t *)(param_1 + 0x3e400) = _DAT_0003c81e;
+  *(undefined2 *)(param_1 + 0x3dc00) = IO16(0x3c81a);
+  *(undefined2 *)(param_1 + 0x3e000) = IO16(0x3c81c);
+  *(undefined2 *)(param_1 + 0x3e400) = IO16(0x3c81e);
   return;
 }

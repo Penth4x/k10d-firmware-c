@@ -12,44 +12,45 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t decrement_and_check_counter(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   map_mode_byte_to_value();
   uVar1 = 0;
-  if ((DAT_0003c02f & 1) == 0) {
+  if ((IO8(0x3c02f) & 1) == 0) {
     uVar1 = 1;
-    if (((DAT_0003c4d1 & 8) != 0) && ((DAT_0003c4d1 & 0x40) == 0)) {
-      _DAT_0003c058 = (ushort)DAT_0003c05a << 1;
+    if (((IO8(0x3c4d1) & 8) != 0) && ((IO8(0x3c4d1) & 0x40) == 0)) {
+      IO16(0x3c058) = (ushort)IO8(0x3c05a) << 1;
     }
-    if (((DAT_0003c05d & 1) != 0) && (_DAT_0003c058 < DAT_0003c05b)) {
-      _DAT_0003c058 = (ushort)DAT_0003c05b;
+    if (((IO8(0x3c05d) & 1) != 0) && (IO16(0x3c058) < IO8(0x3c05b))) {
+      IO16(0x3c058) = (ushort)IO8(0x3c05b);
     }
-    if ((DAT_0003c331 & 0x20) != 0) {
-      DAT_0003c331 = DAT_0003c331 & 0xdf;
-      _DAT_0003c058 = 0;
+    if ((IO8(0x3c331) & 0x20) != 0) {
+      IO8(0x3c331) = IO8(0x3c331) & 0xdf;
+      IO16(0x3c058) = 0;
     }
-    if ((DAT_0003c392 == '\x01') || (DAT_0003c392 == '\x04')) {
-      _DAT_0003c058 = 0;
+    if ((IO8(0x3c392) == '\x01') || (IO8(0x3c392) == '\x04')) {
+      IO16(0x3c058) = 0;
     }
-    if (_DAT_0003c058 == 0) {
-      if ((((((DAT_0003c022 & 8) == 0) && ((DAT_0003c395 & 1) == 0)) && ((DAT_0003c393 & 0x10) == 0)
-           ) && (((DAT_0003c193 & 0x80) == 0 && ((DAT_0003c123 & 0x80) == 0)))) &&
-         (((DAT_0003c123 & 0x20) == 0 && ((DAT_0003f55e & 0x10) == 0)))) {
+    if (IO16(0x3c058) == 0) {
+      if ((((((IO8(0x3c022) & 8) == 0) && ((IO8(0x3c395) & 1) == 0)) && ((IO8(0x3c393) & 0x10) == 0)
+           ) && (((IO8(0x3c193) & 0x80) == 0 && ((IO8(0x3c123) & 0x80) == 0)))) &&
+         (((IO8(0x3c123) & 0x20) == 0 && ((IO8(0x3f55e) & 0x10) == 0)))) {
         uVar1 = 0;
       }
-      if ((DAT_0003c392 == '\x02') && ((DAT_0003c066 & 1) != 0)) {
-        DAT_0003c4d2 = DAT_0003c4d2 & 0x7f;
+      if ((IO8(0x3c392) == '\x02') && ((IO8(0x3c066) & 1) != 0)) {
+        IO8(0x3c4d2) = IO8(0x3c4d2) & 0x7f;
         update_flag_and_notify();
       }
     }
     else {
-      _DAT_0003c058 = _DAT_0003c058 - 1;
+      IO16(0x3c058) = IO16(0x3c058) - 1;
     }
   }
   return uVar1;

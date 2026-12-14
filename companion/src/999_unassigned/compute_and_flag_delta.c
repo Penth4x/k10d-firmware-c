@@ -13,23 +13,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 int compute_and_flag_delta(int param_1)
 
 {
-  DAT_0003c580 = DAT_0003c580 & 0x3f;
-  if ((uint)_DAT_0003c562 - (uint)DAT_0003c564 != (uint)DAT_0003c565) {
+  IO8(0x3c580) = IO8(0x3c580) & 0x3f;
+  if ((uint)IO16(0x3c562) - (uint)IO8(0x3c564) != (uint)IO8(0x3c565)) {
     if (param_1 == 0) {
-      DAT_0003c580 = DAT_0003c580 | 0xc0;
+      IO8(0x3c580) = IO8(0x3c580) | 0xc0;
     }
     else if (param_1 == 1) {
-      DAT_0003c580 = DAT_0003c580 | 0x40;
+      IO8(0x3c580) = IO8(0x3c580) | 0x40;
     }
     else {
-      DAT_0003c580 = DAT_0003c580 | 0x80;
+      IO8(0x3c580) = IO8(0x3c580) | 0x80;
     }
   }
-  return ((uint)_DAT_0003c562 - (uint)DAT_0003c564) - (uint)DAT_0003c565;
+  return ((uint)IO16(0x3c562) - (uint)IO8(0x3c564)) - (uint)IO8(0x3c565);
 }

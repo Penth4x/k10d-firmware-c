@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void advance_buffer_pointer_by_param(short param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if ((DAT_0003f324 & 0x80) == 0) {
+  if ((IO8(0x3f324) & 0x80) == 0) {
     uVar1 = 0x40;
   }
   else {
     uVar1 = 0x48;
   }
-  DAT_0003c488 = clamp_value_to_range_000d9ac0((int)(short)(param_1 * 4 + (ushort)DAT_0003c488),0x20,uVar1);
+  IO8(0x3c488) = clamp_value_to_range_000d9ac0((int)(short)(param_1 * 4 + (ushort)IO8(0x3c488)),0x20,uVar1);
   return;
 }

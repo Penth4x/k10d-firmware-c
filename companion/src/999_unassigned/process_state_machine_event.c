@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int process_state_machine_event(void)
 
@@ -21,23 +22,23 @@ int process_state_machine_event(void)
   
   iVar2 = 10;
   FUN_000f6ffe();
-  iVar1 = xor_with_low_nibble_shifted(DAT_0003ce02 & 3);
+  iVar1 = xor_with_low_nibble_shifted(IO8(0x3ce02) & 3);
   if (iVar1 != 0) {
     if (iVar1 == 3) {
-      DAT_0003ce02 = DAT_0003ce02 & 0xfc;
+      IO8(0x3ce02) = IO8(0x3ce02) & 0xfc;
     }
-    if ((DAT_0003ce06 & 0x20) != 0) {
-      DAT_0003ce06 = DAT_0003ce06 & 0xfd;
+    if ((IO8(0x3ce06) & 0x20) != 0) {
+      IO8(0x3ce06) = IO8(0x3ce06) & 0xfd;
     }
     FUN_000cd58c();
     iVar2 = 0;
-    if (((DAT_0003ce06 & 2) != 0) && ((DAT_0003ce00 & 0x20) == 0)) {
+    if (((IO8(0x3ce06) & 2) != 0) && ((IO8(0x3ce00) & 0x20) == 0)) {
       iVar1 = extract_and_pass_nibble();
       if (iVar1 == 3) {
-        if ((DAT_0003ce00 & 8) == 0) {
-          DAT_0003ce11 = DAT_0003ce11 + -1;
-          if (DAT_0003ce11 == '\0') {
-            DAT_0003ce00 = DAT_0003ce00 | 8;
+        if ((IO8(0x3ce00) & 8) == 0) {
+          IO8(0x3ce11) = IO8(0x3ce11) + -1;
+          if (IO8(0x3ce11) == '\0') {
+            IO8(0x3ce00) = IO8(0x3ce00) | 8;
             iVar2 = check_and_set_bit4_flag();
           }
           else {
@@ -48,13 +49,13 @@ int process_state_machine_event(void)
           iVar2 = 10;
         }
         if (iVar2 == 10) {
-          DAT_0003ce06 = DAT_0003ce06 | 0x10;
+          IO8(0x3ce06) = IO8(0x3ce06) | 0x10;
           clear_bit1_of_dat_0003ce01();
-          DAT_0003ce06 = DAT_0003ce06 | 0x40;
+          IO8(0x3ce06) = IO8(0x3ce06) | 0x40;
           iVar2 = 3;
         }
       }
-      else if ((iVar1 == 0) && ((DAT_0003ce05 & 0x40) == 0)) {
+      else if ((iVar1 == 0) && ((IO8(0x3ce05) & 0x40) == 0)) {
         iVar2 = tick_state_machine();
       }
       update_state_flags_000ccdc8(iVar1);

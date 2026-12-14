@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_83_bytes_from_rodata(void)
 
@@ -22,7 +23,7 @@ void copy_83_bytes_from_rodata(void)
   iVar2 = 0x53;
   do {
     iVar1 = iVar2 + -1;
-    ((uint8_t *)&DAT_0003f307)[iVar2] = *(uint8_t *)(iVar2 + 0xf897b);
+    ((uint8_t *)&DAT_0003f307)[iVar2] = *(undefined1 *)(iVar2 + 0xf897b);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

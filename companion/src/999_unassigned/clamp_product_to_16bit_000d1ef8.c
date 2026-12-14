@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -19,10 +20,10 @@ void clamp_product_to_16bit_000d1ef8(void)
 {
   uint uVar1;
   
-  uVar1 = (uint)_DAT_0003cc30 * (uint)_DAT_0003ce0e >> 8;
+  uVar1 = (uint)IO16(0x3cc30) * (uint)IO16(0x3ce0e) >> 8;
   if (0xffff < uVar1) {
     uVar1 = 0xffff;
   }
-  _DAT_0003cc6a = (short)uVar1;
+  IO16(0x3cc6a) = (short)uVar1;
   return;
 }

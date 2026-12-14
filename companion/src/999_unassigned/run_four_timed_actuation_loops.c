@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,27 +26,27 @@ void run_four_timed_actuation_loops(void)
   bool bVar1;
   short sVar2;
   short sVar3;
-  uint32_t uVar4;
+  undefined4 uVar4;
   
   uVar4 = 0x219;
   clear_state_block();
   clear_six_word_globals_000dbb52();
   clear_tenth_global_words();
   compute_position_deltas();
-  sVar3 = _DAT_0003c816;
-  if (_DAT_0003c816 < 0) {
-    sVar3 = -_DAT_0003c816;
+  sVar3 = IO16(0x3c816);
+  if (IO16(0x3c816) < 0) {
+    sVar3 = -IO16(0x3c816);
   }
-  sVar2 = _DAT_0003c818;
-  if (_DAT_0003c818 < 0) {
-    sVar2 = -_DAT_0003c818;
+  sVar2 = IO16(0x3c818);
+  if (IO16(0x3c818) < 0) {
+    sVar2 = -IO16(0x3c818);
   }
   if (sVar3 < sVar2) {
-    if (_DAT_0003c818 < 0) {
+    if (IO16(0x3c818) < 0) {
       uVar4 = 0xfffffde7;
     }
   }
-  else if (_DAT_0003c816 < 0) {
+  else if (IO16(0x3c816) < 0) {
     uVar4 = 0xfffffde7;
   }
   set_bit_1_and_5_in_three_flags();
@@ -80,7 +81,7 @@ void run_four_timed_actuation_loops(void)
     }
     clamp_and_flag_range_limits();
     accumulate_three_fixed_point_values();
-    dispatch_three_subcalls((int)_DAT_0003c81a,uVar4,uVar4);
+    dispatch_three_subcalls((int)IO16(0x3c81a),uVar4,uVar4);
     sVar3 = sVar3 + 1;
   } while (sVar3 < 0x32);
   bVar1 = false;
@@ -97,7 +98,7 @@ void run_four_timed_actuation_loops(void)
     }
     clamp_and_flag_range_limits();
     accumulate_three_fixed_point_values();
-    dispatch_three_subcalls((int)_DAT_0003c81a,(int)(short)-(short)uVar4,(int)(short)-(short)uVar4);
+    dispatch_three_subcalls((int)IO16(0x3c81a),(int)(short)-(short)uVar4,(int)(short)-(short)uVar4);
     sVar3 = sVar3 + 1;
   } while (sVar3 < 0x32);
   bVar1 = false;
@@ -114,7 +115,7 @@ void run_four_timed_actuation_loops(void)
     }
     clamp_and_flag_range_limits();
     accumulate_three_fixed_point_values();
-    dispatch_three_subcalls((int)_DAT_0003c81a,uVar4,uVar4);
+    dispatch_three_subcalls((int)IO16(0x3c81a),uVar4,uVar4);
     sVar3 = sVar3 + 1;
   } while (sVar3 < 0x32);
   dispatch_three_subcalls(0,0,0);

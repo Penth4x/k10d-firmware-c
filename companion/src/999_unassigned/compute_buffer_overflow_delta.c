@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int compute_buffer_overflow_delta(void)
 
@@ -18,12 +19,12 @@ int compute_buffer_overflow_delta(void)
   int iVar1;
   
   iVar1 = 0;
-  if ((((DAT_0003c129 & 1) != 0) && ((DAT_0003c127 & 4) != 0)) && ((DAT_0003c126 & 2) == 0)) {
-    if (DAT_0003c560 + 0x4e < (int)(uint)DAT_0003c576) {
+  if ((((IO8(0x3c129) & 1) != 0) && ((IO8(0x3c127) & 4) != 0)) && ((IO8(0x3c126) & 2) == 0)) {
+    if (IO8(0x3c560) + 0x4e < (int)(uint)IO8(0x3c576)) {
       iVar1 = 0;
     }
     else {
-      iVar1 = (DAT_0003c560 + 0x4e) - (uint)DAT_0003c576;
+      iVar1 = (IO8(0x3c560) + 0x4e) - (uint)IO8(0x3c576);
     }
   }
   return iVar1;

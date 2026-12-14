@@ -12,17 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_flag_bit_6(void)
 
 {
   byte bVar1;
   
-  if (((((DAT_0003c4d0 & 0x20) != 0) || (bVar1 = DAT_0003c4b5, (DAT_0003c4d3 & 0x10) != 0)) &&
-      (bVar1 = DAT_0003c4b5 | 0x40, (DAT_0003c4d0 & 0x20) != 0)) &&
-     (((DAT_0003c4d3 & 0x10) != 0 && ((DAT_0003c028 & 4) == 0)))) {
-    bVar1 = DAT_0003c4b5 & 0xbf;
+  if (((((IO8(0x3c4d0) & 0x20) != 0) || (bVar1 = IO8(0x3c4b5), (IO8(0x3c4d3) & 0x10) != 0)) &&
+      (bVar1 = IO8(0x3c4b5) | 0x40, (IO8(0x3c4d0) & 0x20) != 0)) &&
+     (((IO8(0x3c4d3) & 0x10) != 0 && ((IO8(0x3c028) & 4) == 0)))) {
+    bVar1 = IO8(0x3c4b5) & 0xbf;
   }
-  DAT_0003c4b5 = bVar1;
+  IO8(0x3c4b5) = bVar1;
   return;
 }

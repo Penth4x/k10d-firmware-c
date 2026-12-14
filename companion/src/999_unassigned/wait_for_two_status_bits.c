@@ -12,15 +12,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_for_two_status_bits(void)
 
 {
-  DAT_0003c215 = DAT_00000061;
-  do {
-  } while ((DAT_00000060 & 8) == 0);
-  DAT_00000061 = DAT_0003c217;
-  do {
-  } while ((DAT_00000060 & 0x10) == 0);
+  byte bVar1;
+  
+  IO8(0x3c215) = IO8(0x61);
+  bVar1 = IO8(0x60);
+  while ((bVar1 & 8) == 0) {
+    bVar1 = IO8(0x60);
+  }
+  IO8(0x61) = IO8(0x3c217);
+  bVar1 = IO8(0x60);
+  while ((bVar1 & 0x10) == 0) {
+    bVar1 = IO8(0x60);
+  }
+  IO8(0x3c217) = IO8(0x61);
   return;
 }

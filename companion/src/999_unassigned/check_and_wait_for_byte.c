@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char check_and_wait_for_byte(uint param_1,int param_2,uint param_3)
 
@@ -20,26 +21,26 @@ signed char check_and_wait_for_byte(uint param_1,int param_2,uint param_3)
   bool bVar1;
   
   bVar1 = false;
-  if ((DAT_0003c127 & 0x80) != 0) {
+  if ((IO8(0x3c127) & 0x80) != 0) {
     if ((param_1 < 0x74) || (0x7a < param_1)) {
       bVar1 = true;
     }
     else if (param_1 < 0x78) {
-      bVar1 = (DAT_0003c128 & 0x40) != 0;
+      bVar1 = (IO8(0x3c128) & 0x40) != 0;
     }
-    else if ((DAT_0003c128 & 0x80) != 0) {
+    else if ((IO8(0x3c128) & 0x80) != 0) {
       bVar1 = true;
     }
   }
   if (bVar1) {
     empty_stub_000e2100();
     FUN_000e2102(param_1 & 0xff);
-    while ((param_3 != 0 && (DAT_0003c122 == '\0'))) {
-      increment_counter_and_flag((void *)(uint)param_2);
+    while ((param_3 != 0 && (IO8(0x3c122) == '\0'))) {
+      increment_counter_and_flag((uint8_t *)(param_2));
       param_2 = param_2 + 1;
       param_3 = param_3 - 1 & 0xffff;
     }
     FUN_000e16d8();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

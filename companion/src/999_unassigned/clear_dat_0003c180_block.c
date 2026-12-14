@@ -13,22 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_dat_0003c180_block(void)
 
 {
-  DAT_0003c180 = DAT_0003c180 & 8;
-  DAT_0003c181 = DAT_0003c181 & 0xc0;
-  DAT_0003c186 = DAT_0003c186 & 0xc0;
-  DAT_0003c182 = 0;
-  DAT_0003c183 = 0;
-  DAT_0003c184 = 0;
-  DAT_0003c185 = 0;
-  DAT_0003c187 = 0;
-  DAT_0003c188 = 0;
-  DAT_0003c189 = 0;
-  DAT_0003c18a = 0;
-  DAT_0003c18b = 0;
-  DAT_0003c18c = 0;
+  IO8(0x3c180) = IO8(0x3c180) & 8;
+  IO8(0x3c181) = IO8(0x3c181) & 0xc0;
+  IO8(0x3c186) = IO8(0x3c186) & 0xc0;
+  IO8(0x3c182) = 0;
+  IO8(0x3c183) = 0;
+  IO8(0x3c184) = 0;
+  IO8(0x3c185) = 0;
+  IO8(0x3c187) = 0;
+  IO8(0x3c188) = 0;
+  IO8(0x3c189) = 0;
+  IO8(0x3c18a) = 0;
+  IO8(0x3c18b) = 0;
+  IO8(0x3c18c) = 0;
   return;
 }

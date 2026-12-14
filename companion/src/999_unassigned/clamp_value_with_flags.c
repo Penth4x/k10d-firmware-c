@@ -11,20 +11,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int clamp_value_with_flags(int param_1)
 
 {
   int iVar1;
   
-  if ((DAT_0003c4d4 & 0x10) == 0) {
-    if (DAT_0003c3ac == '\0') {
+  if ((IO8(0x3c4d4) & 0x10) == 0) {
+    if (IO8(0x3c3ac) == '\0') {
       iVar1 = clamp_value_to_range_000f4a34(__frv_reg_unset(4));
     }
-    else if (((DAT_0003c575 < DAT_0003c576) && (param_1 <= (int)(uint)DAT_0003c576)) ||
-            ((DAT_0003c576 <= DAT_0003c575 && (param_1 <= (int)(uint)DAT_0003c575)))) {
-      DAT_0003c4d0 = DAT_0003c4d0 | 4;
-      iVar1 = clamp_value_to_range_000f4a34(DAT_0003c575);
+    else if (((IO8(0x3c575) < IO8(0x3c576)) && (param_1 <= (int)(uint)IO8(0x3c576))) ||
+            ((IO8(0x3c576) <= IO8(0x3c575) && (param_1 <= (int)(uint)IO8(0x3c575))))) {
+      IO8(0x3c4d0) = IO8(0x3c4d0) | 4;
+      iVar1 = clamp_value_to_range_000f4a34(IO8(0x3c575));
     }
     else {
       iVar1 = clamp_index_with_overflow_flag(__frv_reg_unset(4));

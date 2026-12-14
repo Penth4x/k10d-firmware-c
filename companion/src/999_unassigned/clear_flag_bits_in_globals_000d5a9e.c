@@ -12,22 +12,33 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_bits_in_globals_000d5a9e(void)
 
 {
-  DAT_00000402 = DAT_00000402 & 0x7f;
-  DAT_00000003 = DAT_00000003 & 0xfc;
-  DAT_00000403 = DAT_00000403 | 3;
-  DAT_00000423 = 0;
-  DAT_000000c2 = 0x10;
-  DAT_000000c0 = 0;
-  DAT_000000c3 = 0xb0;
-  DAT_000000c7 = 0;
-  DAT_0000000a = DAT_0000000a & 0xbf;
-  DAT_0000040a = DAT_0000040a | 0x40;
-  DAT_0000042a = DAT_0000042a & 0xbf;
-  DAT_00000405 = DAT_00000405 & 0xfe;
-  DAT_000000d1 = DAT_000000d1 & 0xfe;
+  byte bVar1;
+  
+  bVar1 = IO8(0x402);
+  IO8(0x402) = bVar1 & 0x7f;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 0xfc;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 | 3;
+  IO8(0x423) = 0;
+  IO8(0xc2) = 0x10;
+  IO8(0xc0) = 0;
+  IO8(0xc3) = 0xb0;
+  IO8(0xc7) = 0;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0xbf;
+  bVar1 = IO8(0x40a);
+  IO8(0x40a) = bVar1 | 0x40;
+  bVar1 = IO8(0x42a);
+  IO8(0x42a) = bVar1 & 0xbf;
+  bVar1 = IO8(0x405);
+  IO8(0x405) = bVar1 & 0xfe;
+  bVar1 = IO8(0xd1);
+  IO8(0xd1) = bVar1 & 0xfe;
   return;
 }

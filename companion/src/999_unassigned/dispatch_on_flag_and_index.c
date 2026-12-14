@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_flag_and_index(void)
 
 {
-  if ((DAT_0003c588 & 1) == 0) {
-    if ((DAT_0003c589 & 1) != 0) {
-      if (DAT_0003c492 == 0xff) {
+  if ((IO8(0x3c588) & 1) == 0) {
+    if ((IO8(0x3c589) & 1) != 0) {
+      if (IO8(0x3c492) == 0xff) {
         empty_stub_000c4620();
       }
       else {
         update_status_byte_bits();
-        (*(code *)TBL_000f9ba4[DAT_0003c492])();
+        (*(code *)TBL_000f9ba4[IO8(0x3c492)])();
       }
     }
   }

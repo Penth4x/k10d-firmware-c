@@ -14,23 +14,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_state_flag_based_on_mode_000f46f2(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if ((DAT_0003c3bd == '\0') || (DAT_0003c3bd == '\x04')) {
-    if ((DAT_0003c4d2 & 2) == 0) {
-      if ((((DAT_0003c4df & 4) != 0) && (DAT_0003c3bd == '\x04')) ||
-         (((DAT_0003c4df & 2) != 0 && (DAT_0003c3bd == '\0')))) {
-        DAT_0003c440 = 5;
-        uVar1 = dispatch_on_flag_zero_000f3f7a((uint)DAT_0003c564);
-        DAT_0003c47e = (uint8_t)uVar1;
+  if ((IO8(0x3c3bd) == '\0') || (IO8(0x3c3bd) == '\x04')) {
+    if ((IO8(0x3c4d2) & 2) == 0) {
+      if ((((IO8(0x3c4df) & 4) != 0) && (IO8(0x3c3bd) == '\x04')) ||
+         (((IO8(0x3c4df) & 2) != 0 && (IO8(0x3c3bd) == '\0')))) {
+        IO8(0x3c440) = 5;
+        uVar1 = dispatch_on_flag_zero_000f3f7a((uint)IO8(0x3c564));
+        IO8(0x3c47e) = (undefined1)uVar1;
       }
     }
     else {
-      DAT_0003c440 = 0;
+      IO8(0x3c440) = 0;
     }
   }
   return;

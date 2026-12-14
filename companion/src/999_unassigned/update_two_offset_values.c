@@ -13,30 +13,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_two_offset_values(void)
 
 {
-  if (DAT_0003c564 < 100) {
-    if (DAT_0003c564 < 0x54) {
-      _DAT_0003c850 = divide_two_integers(_DAT_0003c854,(int)_DAT_0003f3b4);
-      _DAT_0003c858 = divide_two_integers(_DAT_0003c85c,(int)_DAT_0003f3b4);
+  if (IO8(0x3c564) < 100) {
+    if (IO8(0x3c564) < 0x54) {
+      IO32(0x3c850) = divide_two_integers(IO32(0x3c854),(int)IO16(0x3f3b4));
+      IO32(0x3c858) = divide_two_integers(IO32(0x3c85c),(int)IO16(0x3f3b4));
     }
     else {
-      _DAT_0003c850 = divide_two_integers(_DAT_0003c854,(int)_DAT_0003f3b2);
-      _DAT_0003c858 = divide_two_integers(_DAT_0003c85c,(int)_DAT_0003f3b2);
+      IO32(0x3c850) = divide_two_integers(IO32(0x3c854),(int)IO16(0x3f3b2));
+      IO32(0x3c858) = divide_two_integers(IO32(0x3c85c),(int)IO16(0x3f3b2));
     }
   }
   else {
-    _DAT_0003c850 = divide_two_integers(_DAT_0003c854,(int)_DAT_0003f39e);
-    _DAT_0003c858 = divide_two_integers(_DAT_0003c85c,(int)_DAT_0003f39e);
+    IO32(0x3c850) = divide_two_integers(IO32(0x3c854),(int)IO16(0x3f39e));
+    IO32(0x3c858) = divide_two_integers(IO32(0x3c85c),(int)IO16(0x3f39e));
   }
-  _DAT_0003c830 = _DAT_0003c828 - _DAT_0003c850;
-  _DAT_0003c834 = _DAT_0003c82c - _DAT_0003c858;
-  _DAT_0003c880 = _DAT_0003c834;
-  _DAT_0003c854 = _DAT_0003c854 + (_DAT_0003c828 - _DAT_0003c850);
-  _DAT_0003c85c = _DAT_0003c85c + _DAT_0003c834;
+  IO32(0x3c830) = IO32(0x3c828) - IO32(0x3c850);
+  IO32(0x3c834) = IO32(0x3c82c) - IO32(0x3c858);
+  IO32(0x3c880) = IO32(0x3c834);
+  IO32(0x3c854) = IO32(0x3c854) + (IO32(0x3c828) - IO32(0x3c850));
+  IO32(0x3c85c) = IO32(0x3c85c) + IO32(0x3c834);
   return;
 }

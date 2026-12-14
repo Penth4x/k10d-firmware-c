@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -18,19 +19,19 @@ void select_value_by_index(int param_1)
 
 {
   if (param_1 == 0) {
-    _DAT_0003c228 = _DAT_0003c230;
+    IO32(0x3c228) = IO32(0x3c230);
   }
   else if (param_1 == 1) {
-    _DAT_0003c228 = _DAT_0003c234;
+    IO32(0x3c228) = IO32(0x3c234);
   }
   else if (param_1 == 2) {
-    _DAT_0003c228 = _DAT_0003c238;
+    IO32(0x3c228) = IO32(0x3c238);
   }
   else if (param_1 == 3) {
-    _DAT_0003c228 = _DAT_0003c23c;
+    IO32(0x3c228) = IO32(0x3c23c);
   }
   else if (param_1 == 4) {
-    _DAT_0003c228 = _DAT_0003c22c;
+    IO32(0x3c228) = IO32(0x3c22c);
   }
   return;
 }

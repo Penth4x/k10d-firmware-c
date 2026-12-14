@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_four_status_flags_000c52f2(void)
 
 {
-  DAT_0003c493 = 0xff;
-  DAT_0003c4de = DAT_0003c4de & 0xef;
-  DAT_0003c588 = DAT_0003c588 & 0x9f;
-  DAT_0003c181 = DAT_0003c181 & 0x3f;
+  IO8(0x3c493) = 0xff;
+  IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
+  IO8(0x3c588) = IO8(0x3c588) & 0x9f;
+  IO8(0x3c181) = IO8(0x3c181) & 0x3f;
   return;
 }

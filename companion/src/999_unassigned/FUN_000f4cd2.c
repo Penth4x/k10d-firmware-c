@@ -4,40 +4,41 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t FUN_000f4cd2(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   if (param_1 == 2) {
-    if (DAT_0003c3ac == '\0') {
+    if (IO8(0x3c3ac) == '\0') {
       return 0x24;
     }
     return 0x35;
   }
-  if (((DAT_0003c58b & 1) == 0) || (DAT_0003c564 != -0x80)) {
+  if (((IO8(0x3c58b) & 1) == 0) || (IO8(0x3c564) != 0x80)) {
 LAB_000f4d28:
     if (param_1 == 1) {
-      if ((DAT_0003c58b & 1) == 0) {
-        if (((DAT_0003c4de & 2) == 0) || ((DAT_0003c4d0 & 0x20) == 0)) {
-          uVar1 = compute_clamped_index_000f4db6(DAT_0003c47d);
+      if ((IO8(0x3c58b) & 1) == 0) {
+        if (((IO8(0x3c4de) & 2) == 0) || ((IO8(0x3c4d0) & 0x20) == 0)) {
+          uVar1 = compute_clamped_index_000f4db6(IO8(0x3c47d));
         }
         else {
-          uVar1 = compute_clamped_index_000f4db6(DAT_0003c496);
+          uVar1 = compute_clamped_index_000f4db6(IO8(0x3c496));
         }
       }
       else {
-        uVar1 = compute_clamped_index_000f4db6(DAT_0003c564);
+        uVar1 = compute_clamped_index_000f4db6(IO8(0x3c564));
       }
     }
     else {
 LAB_000f4d56:
-      uVar1 = compute_clamped_index_000f4db6(DAT_0003c564);
+      uVar1 = compute_clamped_index_000f4db6(IO8(0x3c564));
     }
-    if ((((((DAT_0003c580 & 8) != 0) || ((DAT_0003c581 & 4) != 0)) || ((DAT_0003c581 & 8) != 0)) ||
-        (((DAT_0003c581 & 2) != 0 || ((DAT_0003c581 & 1) != 0)))) && ((DAT_0003c028 & 2) == 0)) {
-      if (DAT_0003c3ac == '\0') {
+    if ((((((IO8(0x3c580) & 8) != 0) || ((IO8(0x3c581) & 4) != 0)) || ((IO8(0x3c581) & 8) != 0)) ||
+        (((IO8(0x3c581) & 2) != 0 || ((IO8(0x3c581) & 1) != 0)))) && ((IO8(0x3c028) & 2) == 0)) {
+      if (IO8(0x3c3ac) == '\0') {
         uVar1 = 0x24;
       }
       else {
@@ -48,9 +49,9 @@ LAB_000f4d56:
   else {
     if (param_1 != 0) {
       if (param_1 != 1) goto LAB_000f4d56;
-      if (DAT_0003c47d < 0x80) goto LAB_000f4d28;
+      if (IO8(0x3c47d) < 0x80) goto LAB_000f4d28;
     }
-    if (DAT_0003c3ac == '\0') {
+    if (IO8(0x3c3ac) == '\0') {
       uVar1 = 0x25;
     }
     else {

@@ -11,21 +11,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void check_timer_state_flags(void)
 
 {
-  if ((DAT_0003c447 == '\x04') || (DAT_0003c447 == '\x05')) {
-    if (((DAT_0003c030 & 1) == 0) || ((DAT_0003ce00 & 0xe0) != 0)) {
-      _DAT_0003c024 = 0;
+  if ((IO8(0x3c447) == '\x04') || (IO8(0x3c447) == '\x05')) {
+    if (((IO8(0x3c030) & 1) == 0) || ((IO8(0x3ce00) & 0xe0) != 0)) {
+      IO16(0x3c024) = 0;
     }
-    else if (299 < (uint)((int)(uint)_DAT_0003c024 >> 3)) {
-      DAT_0003c447 = '\0';
-      DAT_0003c449 = 0;
-      DAT_0003c4d6 = DAT_0003c4d6 & 0xfb;
-      _DAT_0003c024 = 0;
+    else if (299 < (uint)((int)(uint)IO16(0x3c024) >> 3)) {
+      IO8(0x3c447) = '\0';
+      IO8(0x3c449) = 0;
+      IO8(0x3c4d6) = IO8(0x3c4d6) & 0xfb;
+      IO16(0x3c024) = 0;
       set_bit_six_in_dat_0003c038();
     }
   }

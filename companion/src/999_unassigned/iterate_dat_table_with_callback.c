@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,13 +23,13 @@ void iterate_dat_table_with_callback(void)
   int iVar2;
   
   uVar1 = 0;
-  if (_DAT_0003c328 != 0) {
+  if (IO16(0x3c328) != 0) {
     iVar2 = 0;
     do {
-      check_and_run_two_routines(_DAT_0003c324 + uVar1 & 0xffff,*(uint16_t *)(((uint8_t *)&DAT_0003c288) + iVar2));
+      check_and_run_two_routines(IO32(0x3c324) + uVar1 & 0xffff,*(undefined2 *)(&DAT_0003c288 + iVar2));
       uVar1 = uVar1 + 1;
       iVar2 = iVar2 + 2;
-    } while (uVar1 < _DAT_0003c328);
+    } while (uVar1 < IO16(0x3c328));
   }
   return;
 }

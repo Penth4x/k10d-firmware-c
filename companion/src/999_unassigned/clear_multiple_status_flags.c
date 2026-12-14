@@ -12,22 +12,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_multiple_status_flags(void)
 
 {
-  DAT_0003c020 = DAT_0003c020 & 0xbf;
-  _DAT_0003c022 = 0;
-  DAT_0003c067 = DAT_0003c067 & 0x7f;
-  DAT_0003c02b = DAT_0003c02b & 0xbf;
-  DAT_0003c1eb = DAT_0003c1eb & 0xfe;
-  DAT_0003c066 = DAT_0003c066 | 0xc;
-  DAT_0003c410 = DAT_0003c410 | 0xc;
-  DAT_0003c038 = DAT_0003c038 & 0xdc;
-  DAT_0003c05d = DAT_0003c05d & 0xde;
-  DAT_0003c07e = DAT_0003c07e & 0xbf;
-  DAT_0003f55e = DAT_0003f55e & 0xf7;
+  IO8(0x3c020) = IO8(0x3c020) & 0xbf;
+  IO16(0x3c022) = 0;
+  IO8(0x3c067) = IO8(0x3c067) & 0x7f;
+  IO8(0x3c02b) = IO8(0x3c02b) & 0xbf;
+  IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfe;
+  IO8(0x3c066) = IO8(0x3c066) | 0xc;
+  IO8(0x3c410) = IO8(0x3c410) | 0xc;
+  IO8(0x3c038) = IO8(0x3c038) & 0xdc;
+  IO8(0x3c05d) = IO8(0x3c05d) & 0xde;
+  IO8(0x3c07e) = IO8(0x3c07e) & 0xbf;
+  IO8(0x3f55e) = IO8(0x3f55e) & 0xf7;
   return;
 }

@@ -12,14 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit2_if_param_is_0x50(int param_1)
 
 {
   if (param_1 == 0x50) {
-    DAT_0003c086 = DAT_0003c086 | 4;
+    IO8(0x3c086) = IO8(0x3c086) | 4;
     update_state_flags_and_dispatch();
-    DAT_0003c086 = DAT_0003c086 & 0xfb;
+    IO8(0x3c086) = IO8(0x3c086) & 0xfb;
   }
   return;
 }

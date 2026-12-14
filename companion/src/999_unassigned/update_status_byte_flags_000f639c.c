@@ -12,35 +12,36 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_byte_flags_000f639c(void)
 
 {
   byte bVar1;
   
-  if (DAT_0003c46b == '\0') {
-    bVar1 = DAT_0003c4bb;
-    if ((DAT_0003c4d3 & 0x80) != 0) {
-      if ((DAT_0003f327 & 1) == 0) {
-        DAT_0003c4b8 = DAT_0003c4b8 | 2;
-        bVar1 = DAT_0003c4bb | 0x10;
+  if (IO8(0x3c46b) == '\0') {
+    bVar1 = IO8(0x3c4bb);
+    if ((IO8(0x3c4d3) & 0x80) != 0) {
+      if ((IO8(0x3f327) & 1) == 0) {
+        IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+        bVar1 = IO8(0x3c4bb) | 0x10;
       }
       else {
-        bVar1 = DAT_0003c4bb | 0x11;
+        bVar1 = IO8(0x3c4bb) | 0x11;
       }
     }
   }
   else {
-    bVar1 = DAT_0003c4bb | 0x10;
-    if ((DAT_0003c4d3 & 0x80) != 0) {
-      if ((DAT_0003f327 & 1) == 0) {
-        DAT_0003c4b8 = DAT_0003c4b8 | 2;
+    bVar1 = IO8(0x3c4bb) | 0x10;
+    if ((IO8(0x3c4d3) & 0x80) != 0) {
+      if ((IO8(0x3f327) & 1) == 0) {
+        IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
       }
       else {
-        bVar1 = DAT_0003c4bb | 0x11;
+        bVar1 = IO8(0x3c4bb) | 0x11;
       }
     }
   }
-  DAT_0003c4bb = bVar1;
+  IO8(0x3c4bb) = bVar1;
   return;
 }

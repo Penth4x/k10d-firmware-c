@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 ulonglong float32_subtract(uint param_1,uint param_2)
 
@@ -45,7 +46,7 @@ code_r0x000f7b2c:
       if (uVar4 != 0x7f800000) {
         iVar3 = uVar2 + uVar4 + -0x3f800000;
         uVar5 = param_1 ^ param_2;
-        uVar8 = param_2 << 8 | 0x80000000/*SDRAM*/;
+        uVar8 = param_2 << 8 | 0x80000000;
         lVar1 = (ulonglong)uVar8 * (ulonglong)(param_1 << 9);
         uVar7 = (uint)((ulonglong)lVar1 >> 0x20);
         if (lVar1 != 0) {
@@ -67,7 +68,7 @@ code_r0x000f7b2c:
         }
         uVar8 = uVar8 + iVar3 + (uint)bVar9;
         if ((uVar8 < 0x7f800000) && ((uVar8 & 0x7f800000) != 0)) {
-          return CONCAT44(uVar8 | uVar5 & 0x80000000/*SDRAM*/,uVar2);
+          return CONCAT44(uVar8 | uVar5 & 0x80000000,uVar2);
         }
         if (0x3f7fffff < uVar4) {
           return CONCAT44(uVar5,uVar2) & 0x80000000ffffffff | 0x7f80000000000000;

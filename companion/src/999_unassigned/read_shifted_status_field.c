@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Removing unreachable block (ram,0x000c14ec) */
 
@@ -21,11 +22,11 @@ uint read_shifted_status_field(void)
   uint uVar1;
   
   uVar1 = 0;
-  if (((DAT_0003c127 & 8) != 0) && ((DAT_0003c126 & 8) == 0)) {
-    uVar1 = (DAT_0003c10c & 0x7c) >> 2;
+  if (((IO8(0x3c127) & 8) != 0) && ((IO8(0x3c126) & 8) == 0)) {
+    uVar1 = (IO8(0x3c10c) & 0x7c) >> 2;
   }
-  if ((DAT_0003c126 & 2) != 0) {
-    uVar1 = (uint)DAT_0003c561;
+  if ((IO8(0x3c126) & 2) != 0) {
+    uVar1 = (uint)IO8(0x3c561);
   }
   return uVar1;
 }

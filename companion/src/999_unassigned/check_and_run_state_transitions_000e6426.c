@@ -14,19 +14,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_run_state_transitions_000e6426(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if (((((((DAT_0003c030 & 4) == 0) || ((DAT_0003c05d & 2) != 0)) && ((DAT_0003c066 & 0x10) == 0))
-       && ((DAT_0003c066 & 0x20) == 0)) ||
-      (((((DAT_0003c030 & 4) == 0 && ((DAT_0003c066 & 0x10) != 0)) && ((DAT_0003c000 & 8) != 0)) &&
-       ((((DAT_0003c030 & 1) == 0 || ((DAT_0003c000 & 0x10) == 0)) || ((DAT_0003c000 & 0x20) == 0)))
-       ))) || ((DAT_0003c081 == '\x01' || ((DAT_0003c067 & 0x10) != 0)))) {
-    if (((DAT_0003c066 & 1) == 0) && ((DAT_0003c05d & 2) == 0)) {
+  if (((((((IO8(0x3c030) & 4) == 0) || ((IO8(0x3c05d) & 2) != 0)) && ((IO8(0x3c066) & 0x10) == 0))
+       && ((IO8(0x3c066) & 0x20) == 0)) ||
+      (((((IO8(0x3c030) & 4) == 0 && ((IO8(0x3c066) & 0x10) != 0)) && ((IO8(0x3c000) & 8) != 0)) &&
+       ((((IO8(0x3c030) & 1) == 0 || ((IO8(0x3c000) & 0x10) == 0)) || ((IO8(0x3c000) & 0x20) == 0)))
+       ))) || ((IO8(0x3c081) == '\x01' || ((IO8(0x3c067) & 0x10) != 0)))) {
+    if (((IO8(0x3c066) & 1) == 0) && ((IO8(0x3c05d) & 2) == 0)) {
       FUN_000e786a();
     }
     initialize_global_state();
@@ -34,6 +35,6 @@ uint32_t check_and_run_state_transitions_000e6426(void)
     clear_and_reset_flag_bytes();
     uVar1 = 1;
   }
-  DAT_0003c05d = DAT_0003c05d & 0xfd;
+  IO8(0x3c05d) = IO8(0x3c05d) & 0xfd;
   return uVar1;
 }

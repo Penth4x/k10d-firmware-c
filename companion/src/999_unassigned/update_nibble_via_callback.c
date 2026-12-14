@@ -13,13 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_nibble_via_callback(void)
 
 {
   byte bVar1;
+  byte bVar2;
   
-  bVar1 = classify_value_by_thresholds((DAT_00000006 & 0x3f) >> 4);
-  DAT_00000006 = DAT_00000006 & 0xcf | (bVar1 & 3) << 4;
+  bVar1 = IO8(0x6);
+  bVar2 = classify_value_by_thresholds((bVar1 & 0x3f) >> 4);
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 & 0xcf | (bVar2 & 3) << 4;
   return;
 }

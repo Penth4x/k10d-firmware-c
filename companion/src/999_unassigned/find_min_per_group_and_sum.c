@@ -14,18 +14,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t find_min_per_group_and_sum(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   int iVar2;
   uint uVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   uint local_64 [12];
   uint local_34 [6];
   int iStack_1c;
@@ -34,10 +34,10 @@ uint32_t find_min_per_group_and_sum(int param_1)
   iVar4 = 0;
   iVar2 = 8;
   do {
-    *(uint32_t *)((int)local_64 + iVar4) = *(uint32_t *)(iVar2 + param_1);
-    *(uint32_t *)((int)local_64 + iVar4 + 4) = *(uint32_t *)(param_1 + iVar2 + 4);
-    *(uint32_t *)((int)local_64 + iVar4 + 8) = *(uint32_t *)(param_1 + iVar2 + 8);
-    *(uint32_t *)((int)local_64 + iVar4 + 0xc) = *(uint32_t *)(param_1 + iVar2 + 0xc);
+    *(undefined4 *)((int)local_64 + iVar4) = *(undefined4 *)(iVar2 + param_1);
+    *(undefined4 *)((int)local_64 + iVar4 + 4) = *(undefined4 *)(param_1 + iVar2 + 4);
+    *(undefined4 *)((int)local_64 + iVar4 + 8) = *(undefined4 *)(param_1 + iVar2 + 8);
+    *(undefined4 *)((int)local_64 + iVar4 + 0xc) = *(undefined4 *)(param_1 + iVar2 + 0xc);
     iVar4 = iVar4 + 0x10;
     iVar2 = iVar2 + 0x10;
     iVar5 = iVar5 + -1;

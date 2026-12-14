@@ -13,23 +13,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint16_t * read_fifo_count_and_fill_buffer(int param_1,uint16_t *param_2)
 
 {
-  int iVar1;
+  byte bVar1;
+  ushort uVar2;
+  int iVar3;
   
   do {
-    do {
-    } while ((DAT_00000079 & 0x40) == 0);
-    DAT_00000079 = DAT_00000079 & 0xbf;
-    iVar1 = ((_DAT_0000007e ^ 0xffffffff) & 0x3ff) - (uint)_DAT_0003cfa8;
-    if (iVar1 < 0) {
-      iVar1 = 0;
+    bVar1 = IO8(0x79);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x79);
     }
-    *param_2 = (short)iVar1;
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 & 0xbf;
+    uVar2 = IO16(0x7e);
+    iVar3 = ((uVar2 ^ 0xffffffff) & 0x3ff) - (uint)IO16(0x3cfa8);
+    if (iVar3 < 0) {
+      iVar3 = 0;
+    }
+    *param_2 = (short)iVar3;
     param_2 = param_2 + 1;
     param_1 = param_1 + -1;
   } while (param_1 != 0);

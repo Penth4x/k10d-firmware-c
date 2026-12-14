@@ -10,15 +10,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flags_if_bit3_set(void)
 
 {
-  if ((DAT_0003f50e & 8) != 0) {
+  if ((IO8(0x3f50e) & 8) != 0) {
     DAT_00007004 = 1;
-    DAT_00000486 = 1;
-    DAT_00000487 = 0xf0;
-    DAT_0000048a = 0;
+    IO8(0x486) = 1;
+    IO8(0x487) = 0xf0;
+    IO8(0x48a) = 0;
   }
   return;
 }

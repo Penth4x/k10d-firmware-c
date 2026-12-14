@@ -11,16 +11,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void branch_on_flag_bit0(void)
 
 {
-  if ((DAT_0003c4de & 1) == 0) {
+  if ((IO8(0x3c4de) & 1) == 0) {
     update_pair_from_flagged_source();
   }
   else {
-    DAT_0003c564 = 0x74;
-    DAT_0003c565 = DAT_0003c480;
+    IO8(0x3c564) = 0x74;
+    IO8(0x3c565) = IO8(0x3c480);
   }
   return;
 }

@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint scale_table_value_by_mode(int param_1)
 
@@ -19,7 +20,7 @@ uint scale_table_value_by_mode(int param_1)
   uint uVar2;
   int iVar3;
   
-  uVar1 = DAT_0003c10e & 7;
+  uVar1 = IO8(0x3c10e) & 7;
   iVar3 = uVar1 - 2;
   if (uVar1 < 2) {
     iVar3 = -iVar3;

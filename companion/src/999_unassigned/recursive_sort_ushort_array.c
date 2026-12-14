@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void recursive_sort_ushort_array(int param_1,int param_2,int param_3)
 

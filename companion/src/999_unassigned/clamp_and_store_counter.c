@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clamp_and_store_counter(short param_1)
 
@@ -21,16 +22,16 @@ void clamp_and_store_counter(short param_1)
   int iVar1;
   
   iVar1 = clamp_value_to_range_000d9ac0((int)param_1,0xfffffffe,2);
-  iVar1 = iVar1 + (uint)DAT_0003c44c;
+  iVar1 = iVar1 + (uint)IO8(0x3c44c);
   if (iVar1 < 0) {
     iVar1 = iVar1 + 3;
   }
   else if (2 < iVar1) {
     iVar1 = iVar1 + -3;
   }
-  DAT_0003c44c = (signed char)iVar1;
+  IO8(0x3c44c) = (signed char)iVar1;
   if ((signed char)iVar1 != '\0') {
-    DAT_0003c041 = 0;
+    IO8(0x3c041) = 0;
   }
   return;
 }

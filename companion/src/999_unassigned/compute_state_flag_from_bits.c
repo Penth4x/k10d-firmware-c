@@ -14,33 +14,34 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_state_flag_from_bits(void)
 
 {
-  if (((DAT_0003c4dd & 1) == 0) || (DAT_0003c464 != '\x02')) {
-    if ((((DAT_0003c127 & 2) == 0) && ((DAT_0003c127 & 4) == 0)) &&
-       ((((((DAT_0003c127 & 0x10) == 0 && ((DAT_0003c127 & 0x40) == 0)) &&
-          ((DAT_0003c127 & 0x80) == 0)) || ((DAT_0003c114 & 1) != 0)) && (DAT_0003c464 != '\x01'))))
+  if (((IO8(0x3c4dd) & 1) == 0) || (IO8(0x3c464) != '\x02')) {
+    if ((((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 4) == 0)) &&
+       ((((((IO8(0x3c127) & 0x10) == 0 && ((IO8(0x3c127) & 0x40) == 0)) &&
+          ((IO8(0x3c127) & 0x80) == 0)) || ((IO8(0x3c114) & 1) != 0)) && (IO8(0x3c464) != '\x01'))))
     {
-      if (DAT_0003c464 == '\x02') {
-        DAT_0003c467 = DAT_0003c468;
+      if (IO8(0x3c464) == '\x02') {
+        IO8(0x3c467) = IO8(0x3c468);
       }
       else {
-        DAT_0003c467 = 0;
+        IO8(0x3c467) = 0;
       }
     }
     else {
-      DAT_0003c467 = 6;
+      IO8(0x3c467) = 6;
     }
   }
   else {
-    DAT_0003c467 = DAT_0003c468;
+    IO8(0x3c467) = IO8(0x3c468);
   }
-  DAT_0003c46a = DAT_0003c467;
-  if ((((DAT_0003c393 & 0x10) == 0) && (DAT_0003c3b8 == '\0')) &&
-     ((DAT_0003c464 != DAT_0003c465 && ((DAT_0003ce00 & 0xe0) == 0)))) {
-    DAT_0003c4de = DAT_0003c4de | 0x80;
+  IO8(0x3c46a) = IO8(0x3c467);
+  if ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c3b8) == '\0')) &&
+     ((IO8(0x3c464) != IO8(0x3c465) && ((IO8(0x3ce00) & 0xe0) == 0)))) {
+    IO8(0x3c4de) = IO8(0x3c4de) | 0x80;
   }
   return;
 }

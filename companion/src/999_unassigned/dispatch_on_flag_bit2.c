@@ -10,11 +10,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_flag_bit2(void)
 
 {
-  if ((DAT_0003c021 & 4) == 0) {
+  if ((IO8(0x3c021) & 4) == 0) {
     manage_flag_8_state();
   }
   else {

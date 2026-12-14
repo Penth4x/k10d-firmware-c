@@ -10,11 +10,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void branch_on_flag_bit7(void)
 
 {
-  if ((DAT_00000002 & 0x80) == 0) {
+  byte bVar1;
+  
+  bVar1 = IO8(0x2);
+  if ((bVar1 & 0x80) == 0) {
     poll_status_and_dispatch_000f8014();
   }
   else {

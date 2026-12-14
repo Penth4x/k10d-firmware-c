@@ -16,12 +16,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int iterate_and_store_values(uint16_t *param_1)
 
 {
   uint uVar1;
-  uint16_t uVar2;
+  undefined2 uVar2;
   uint uVar3;
   int iVar4;
   int iStack_20;
@@ -30,23 +31,23 @@ int iterate_and_store_values(uint16_t *param_1)
   uVar3 = 1;
   iVar4 = 2;
   do {
-    iStack_20 = (int)DAT_0003cc94 + uVar3;
-    DAT_0003cbd4 = DAT_0003cbd4 | 4;
+    iStack_20 = (int)IO8(0x3cc94) + uVar3;
+    IO8(0x3cbd4) = IO8(0x3cbd4) | 4;
     uVar1 = uVar3;
     do {
       if ((int)uVar1 < 0) {
-        DAT_0003cbd4 = DAT_0003cbd4 & 0xfb;
+        IO8(0x3cbd4) = IO8(0x3cbd4) & 0xfb;
         iStack_1c = iStack_20 + -1;
       }
       else {
         iStack_1c = iStack_20 + 1;
       }
       uVar2 = sum_absolute_diffs_of_two_arrays(iStack_1c);
-      if ((DAT_0003cbef & 0x80) == 0) {
+      if ((IO8(0x3cbef) & 0x80) == 0) {
         push_value_to_tail_of_list(param_1, __frv_reg_unset(5));
         iVar4 = update_state_flag_and_dispatch_000d38e4(iStack_20);
         if (iVar4 == 3) {
-          uVar3 = (uint)DAT_0003cc93;
+          uVar3 = (uint)IO8(0x3cc93);
           break;
         }
       }
@@ -55,10 +56,10 @@ int iterate_and_store_values(uint16_t *param_1)
         param_1 = param_1 + 1;
       }
       uVar1 = -uVar3;
-      iStack_20 = (int)DAT_0003cc94 - uVar3;
-    } while ((DAT_0003cbd4 & 4) != 0);
+      iStack_20 = (int)IO8(0x3cc94) - uVar3;
+    } while ((IO8(0x3cbd4) & 4) != 0);
     uVar3 = uVar3 + 1;
-    if ((int)(uint)DAT_0003cc93 <= (int)uVar3) {
+    if ((int)(uint)IO8(0x3cc93) <= (int)uVar3) {
       return iVar4;
     }
   } while( true );

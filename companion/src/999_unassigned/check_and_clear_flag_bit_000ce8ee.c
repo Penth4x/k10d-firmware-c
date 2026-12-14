@@ -12,14 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_and_clear_flag_bit_000ce8ee(void)
 
 {
-  if (((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) &&
-     ((DAT_0003c067 & 4) != 0)) {
+  if (((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) &&
+     ((IO8(0x3c067) & 4) != 0)) {
     FUN_000f040e();
-    DAT_0003c067 = DAT_0003c067 & 0xfb;
+    IO8(0x3c067) = IO8(0x3c067) & 0xfb;
   }
   return;
 }

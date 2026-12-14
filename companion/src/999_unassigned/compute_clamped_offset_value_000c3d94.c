@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_clamped_offset_value_000c3d94(void)
 
@@ -21,18 +22,18 @@ void compute_clamped_offset_value_000c3d94(void)
   int iVar2;
   
   iVar2 = 0;
-  if (DAT_0003c566 + 0x4c < (uint)DAT_0003c576) {
+  if (IO8(0x3c566) + 0x4c < (uint)IO8(0x3c576)) {
     uVar1 = 0;
   }
   else {
-    uVar1 = (DAT_0003c566 + 0x4c) - (uint)DAT_0003c576;
+    uVar1 = (IO8(0x3c566) + 0x4c) - (uint)IO8(0x3c576);
   }
-  DAT_0003c572 = (signed char)(uVar1 >> 1) + DAT_0003c576 + -8;
-  DAT_0003c572 = clamp_value_to_range_000d9ac0(DAT_0003c572,0x58,0x6c);
-  if ((((DAT_0003c127 & 8) != 0) && ((DAT_0003c101 & 0x20) == 0)) && (0x2f < DAT_0003c566)) {
+  IO8(0x3c572) = (signed char)(uVar1 >> 1) + IO8(0x3c576) + -8;
+  IO8(0x3c572) = clamp_value_to_range_000d9ac0(IO8(0x3c572),0x58,0x6c);
+  if ((((IO8(0x3c127) & 8) != 0) && ((IO8(0x3c101) & 0x20) == 0)) && (0x2f < IO8(0x3c566))) {
     iVar2 = update_mode_indexed_state();
     iVar2 = (0x30 - iVar2) / 2;
-    if ((DAT_0003c580 & 0x10) == 0) {
+    if ((IO8(0x3c580) & 0x10) == 0) {
       if (iVar2 < 0) {
         iVar2 = 0;
       }
@@ -44,10 +45,10 @@ void compute_clamped_offset_value_000c3d94(void)
       iVar2 = 0;
     }
   }
-  DAT_0003c572 = DAT_0003c572 + (signed char)iVar2;
-  if (0x74 < DAT_0003c572) {
-    DAT_0003c572 = 0x74;
+  IO8(0x3c572) = IO8(0x3c572) + (signed char)iVar2;
+  if (0x74 < IO8(0x3c572)) {
+    IO8(0x3c572) = 0x74;
   }
-  DAT_0003c572 = clamp_value_to_range_000d9ac0(DAT_0003c572,DAT_0003c576,DAT_0003c577);
+  IO8(0x3c572) = clamp_value_to_range_000d9ac0(IO8(0x3c572),IO8(0x3c576),IO8(0x3c577));
   return;
 }

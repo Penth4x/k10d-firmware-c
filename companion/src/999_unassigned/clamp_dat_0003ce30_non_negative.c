@@ -10,14 +10,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clamp_dat_0003ce30_non_negative(void)
 
 {
-  if (_DAT_0003ce30 < 0) {
-    _DAT_0003ce30 = 0;
+  if (IO16(0x3ce30) < 0) {
+    IO16(0x3ce30) = 0;
   }
   return;
 }

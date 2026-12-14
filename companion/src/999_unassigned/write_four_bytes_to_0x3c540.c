@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,7 +34,7 @@ void write_four_bytes_to_0x3c540(void)
   int iStack_28;
   
   cVar1 = DAT_000f9dd8;
-  if (DAT_0003c440 == '\x11') {
+  if (IO8(0x3c440) == '\x11') {
     iVar7 = 0;
     iVar2 = 4;
     do {
@@ -45,74 +46,74 @@ void write_four_bytes_to_0x3c540(void)
       iVar2 = iVar2 + -1;
     } while (0 < iVar2);
   }
-  else if (((((DAT_0003c127 & 8) == 0) && ((DAT_0003c127 & 1) == 0)) || ((DAT_0003c126 & 8) != 0))
-          && ((DAT_0003c126 & 2) == 0)) {
+  else if (((((IO8(0x3c127) & 8) == 0) && ((IO8(0x3c127) & 1) == 0)) || ((IO8(0x3c126) & 8) != 0))
+          && ((IO8(0x3c126) & 2) == 0)) {
     iVar2 = 0;
     iStack_28 = 4;
     do {
-      if ((DAT_0003c126 & 8) == 0) {
-        if ((DAT_0003c127 & 4) == 0) {
+      if ((IO8(0x3c126) & 8) == 0) {
+        if ((IO8(0x3c127) & 4) == 0) {
           *(signed char *)(iVar2 + 0x3c540) = -cVar1;
         }
         else {
-          cVar6 = compute_signed_offset_from_table(iVar2,_DAT_0003f584);
+          cVar6 = compute_signed_offset_from_table(iVar2,IO32(0x3f584));
           bVar8 = DAT_000f9dea & 7;
           if ((DAT_000f9dea & 8) != 0) {
             bVar8 = -bVar8;
           }
-          *(byte *)(iVar2 + 0x3c540) = (((signed char)_DAT_0003f580 + -8) - bVar8) - cVar6;
+          *(byte *)(iVar2 + 0x3c540) = (((signed char)IO32(0x3f580) + -8) - bVar8) - cVar6;
         }
       }
       else {
-        *(signed char *)(iVar2 + 0x3c540) = DAT_0003c560 - DAT_000f9dda;
+        *(signed char *)(iVar2 + 0x3c540) = IO8(0x3c560) - DAT_000f9dda;
       }
-      if ((DAT_0003c126 & 8) == 0) {
-        if ((DAT_0003c127 & 4) == 0) {
+      if ((IO8(0x3c126) & 8) == 0) {
+        if ((IO8(0x3c127) & 4) == 0) {
           *(signed char *)(iVar2 + 0x3c541) = -cVar1;
         }
         else {
-          cVar6 = compute_signed_offset_from_table(iVar2 + 1,_DAT_0003f584);
+          cVar6 = compute_signed_offset_from_table(iVar2 + 1,IO32(0x3f584));
           bVar8 = DAT_000f9dea & 7;
           if ((DAT_000f9dea & 8) != 0) {
             bVar8 = -bVar8;
           }
-          *(byte *)(iVar2 + 0x3c541) = (((signed char)_DAT_0003f580 + -8) - bVar8) - cVar6;
+          *(byte *)(iVar2 + 0x3c541) = (((signed char)IO32(0x3f580) + -8) - bVar8) - cVar6;
         }
       }
       else {
-        *(signed char *)(iVar2 + 0x3c541) = DAT_0003c560 - DAT_000f9dda;
+        *(signed char *)(iVar2 + 0x3c541) = IO8(0x3c560) - DAT_000f9dda;
       }
-      if ((DAT_0003c126 & 8) == 0) {
-        if ((DAT_0003c127 & 4) == 0) {
+      if ((IO8(0x3c126) & 8) == 0) {
+        if ((IO8(0x3c127) & 4) == 0) {
           *(signed char *)(iVar2 + 0x3c542) = -cVar1;
         }
         else {
-          cVar6 = compute_signed_offset_from_table(iVar2 + 2,_DAT_0003f584);
+          cVar6 = compute_signed_offset_from_table(iVar2 + 2,IO32(0x3f584));
           bVar8 = DAT_000f9dea & 7;
           if ((DAT_000f9dea & 8) != 0) {
             bVar8 = -bVar8;
           }
-          *(byte *)(iVar2 + 0x3c542) = (((signed char)_DAT_0003f580 + -8) - bVar8) - cVar6;
+          *(byte *)(iVar2 + 0x3c542) = (((signed char)IO32(0x3f580) + -8) - bVar8) - cVar6;
         }
       }
       else {
-        *(signed char *)(iVar2 + 0x3c542) = DAT_0003c560 - DAT_000f9dda;
+        *(signed char *)(iVar2 + 0x3c542) = IO8(0x3c560) - DAT_000f9dda;
       }
-      if ((DAT_0003c126 & 8) == 0) {
-        if ((DAT_0003c127 & 4) == 0) {
+      if ((IO8(0x3c126) & 8) == 0) {
+        if ((IO8(0x3c127) & 4) == 0) {
           *(signed char *)(iVar2 + 0x3c543) = -cVar1;
         }
         else {
-          cVar6 = compute_signed_offset_from_table(iVar2 + 3,_DAT_0003f584);
+          cVar6 = compute_signed_offset_from_table(iVar2 + 3,IO32(0x3f584));
           bVar8 = DAT_000f9dea & 7;
           if ((DAT_000f9dea & 8) != 0) {
             bVar8 = -bVar8;
           }
-          *(byte *)(iVar2 + 0x3c543) = (((signed char)_DAT_0003f580 + -8) - bVar8) - cVar6;
+          *(byte *)(iVar2 + 0x3c543) = (((signed char)IO32(0x3f580) + -8) - bVar8) - cVar6;
         }
       }
       else {
-        *(signed char *)(iVar2 + 0x3c543) = DAT_0003c560 - DAT_000f9dda;
+        *(signed char *)(iVar2 + 0x3c543) = IO8(0x3c560) - DAT_000f9dda;
       }
       iVar2 = iVar2 + 4;
       iStack_28 = iStack_28 + -1;
@@ -123,51 +124,51 @@ void write_four_bytes_to_0x3c540(void)
     iStack_2c = 4;
     do {
       cVar6 = '\0';
-      if (((DAT_0003c126 & 2) != 0) && (cVar6 = DAT_000f9dd9, (DAT_0003c127 & 2) != 0)) {
+      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
         cVar6 = cVar1;
       }
       iVar7 = compute_shifted_byte_value(iVar2);
-      iVar3 = compute_signed_offset_from_tables(iVar2,_DAT_0003f588);
+      iVar3 = compute_signed_offset_from_tables(iVar2,IO32(0x3f588));
       iVar4 = scale_table_value_by_mode(iVar2);
-      iVar5 = compute_indexed_sized_value(iVar2,_DAT_0003f588);
+      iVar5 = compute_indexed_sized_value(iVar2,IO32(0x3f588));
       *(signed char *)(iVar2 + 0x3c540) =
-           (signed char)(((iVar7 + iVar5 + iVar3 + iVar4 + _DAT_0003f584) - _DAT_0003f590) + 1U >> 1) -
+           (signed char)(((iVar7 + iVar5 + iVar3 + iVar4 + IO32(0x3f584)) - IO32(0x3f590)) + 1U >> 1) -
            cVar6;
       iVar7 = iVar2 + 1;
       cVar6 = '\0';
-      if (((DAT_0003c126 & 2) != 0) && (cVar6 = DAT_000f9dd9, (DAT_0003c127 & 2) != 0)) {
+      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
         cVar6 = cVar1;
       }
       iVar3 = compute_shifted_byte_value(iVar7);
-      iVar4 = compute_signed_offset_from_tables(iVar7,_DAT_0003f588);
+      iVar4 = compute_signed_offset_from_tables(iVar7,IO32(0x3f588));
       iVar5 = scale_table_value_by_mode(iVar7);
-      iVar7 = compute_indexed_sized_value(iVar7,_DAT_0003f588);
+      iVar7 = compute_indexed_sized_value(iVar7,IO32(0x3f588));
       *(signed char *)(iVar2 + 0x3c541) =
-           (signed char)(((iVar3 + iVar7 + iVar4 + iVar5 + _DAT_0003f584) - _DAT_0003f590) + 1U >> 1) -
+           (signed char)(((iVar3 + iVar7 + iVar4 + iVar5 + IO32(0x3f584)) - IO32(0x3f590)) + 1U >> 1) -
            cVar6;
       iVar7 = iVar2 + 2;
       cVar6 = '\0';
-      if (((DAT_0003c126 & 2) != 0) && (cVar6 = DAT_000f9dd9, (DAT_0003c127 & 2) != 0)) {
+      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
         cVar6 = cVar1;
       }
       iVar3 = compute_shifted_byte_value(iVar7);
-      iVar4 = compute_signed_offset_from_tables(iVar7,_DAT_0003f588);
+      iVar4 = compute_signed_offset_from_tables(iVar7,IO32(0x3f588));
       iVar5 = scale_table_value_by_mode(iVar7);
-      iVar7 = compute_indexed_sized_value(iVar7,_DAT_0003f588);
+      iVar7 = compute_indexed_sized_value(iVar7,IO32(0x3f588));
       *(signed char *)(iVar2 + 0x3c542) =
-           (signed char)(((iVar3 + iVar7 + iVar4 + iVar5 + _DAT_0003f584) - _DAT_0003f590) + 1U >> 1) -
+           (signed char)(((iVar3 + iVar7 + iVar4 + iVar5 + IO32(0x3f584)) - IO32(0x3f590)) + 1U >> 1) -
            cVar6;
       iVar7 = iVar2 + 3;
       cVar6 = '\0';
-      if (((DAT_0003c126 & 2) != 0) && (cVar6 = DAT_000f9dd9, (DAT_0003c127 & 2) != 0)) {
+      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
         cVar6 = cVar1;
       }
       iVar3 = compute_shifted_byte_value(iVar7);
-      iVar4 = compute_signed_offset_from_tables(iVar7,_DAT_0003f588);
+      iVar4 = compute_signed_offset_from_tables(iVar7,IO32(0x3f588));
       iVar5 = scale_table_value_by_mode(iVar7);
-      iVar7 = compute_indexed_sized_value(iVar7,_DAT_0003f588);
+      iVar7 = compute_indexed_sized_value(iVar7,IO32(0x3f588));
       *(signed char *)(iVar2 + 0x3c543) =
-           (signed char)(((iVar3 + iVar7 + iVar4 + iVar5 + _DAT_0003f584) - _DAT_0003f590) + 1U >> 1) -
+           (signed char)(((iVar3 + iVar7 + iVar4 + iVar5 + IO32(0x3f584)) - IO32(0x3f590)) + 1U >> 1) -
            cVar6;
       iVar2 = iVar2 + 4;
       iStack_2c = iStack_2c + -1;

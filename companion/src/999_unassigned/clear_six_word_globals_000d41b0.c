@@ -10,17 +10,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_six_word_globals_000d41b0(void)
 
 {
-  _DAT_0003cc80 = 0;
-  _DAT_0003cc82 = 0;
-  _DAT_0003cc84 = 0;
-  _DAT_0003cc86 = 0;
-  DAT_0003cc90 = 0;
-  DAT_0003cc91 = 0;
+  IO16(0x3cc80) = 0;
+  IO16(0x3cc82) = 0;
+  IO16(0x3cc84) = 0;
+  IO16(0x3cc86) = 0;
+  IO8(0x3cc90) = 0;
+  IO8(0x3cc91) = 0;
   return;
 }

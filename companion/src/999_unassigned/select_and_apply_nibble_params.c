@@ -14,39 +14,40 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_and_apply_nibble_params(void)
 
 {
   ushort uVar1;
-  uint8_t uVar2;
+  undefined1 uVar2;
   uint uVar3;
-  uint32_t uVar4;
+  undefined4 uVar4;
   uint uVar5;
   uint uVar6;
   uint uVar7;
   
-  if ((DAT_0003f324 & 0x80) == 0) {
+  if ((IO8(0x3f324) & 0x80) == 0) {
     uVar4 = 0x40;
   }
   else {
     uVar4 = 0x48;
   }
-  if ((DAT_0003f327 & 1) == 0) {
-    DAT_0003c4bb = DAT_0003c4bb | 1;
+  if ((IO8(0x3f327) & 1) == 0) {
+    IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
   }
   else {
-    DAT_0003c4b8 = DAT_0003c4b8 | 2;
+    IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
   }
-  if (((DAT_0003c022 & 1) != 0) ||
-     ((DAT_0003c440 != '\a' && (((DAT_0003c4db & 0x20) == 0 || ((DAT_0003c410 & 0x40) == 0)))))) {
-    uVar2 = DAT_0003c566;
-    if ((DAT_0003c022 & 1) == 0) {
-      uVar2 = DAT_0003c483;
+  if (((IO8(0x3c022) & 1) != 0) ||
+     ((IO8(0x3c440) != '\a' && (((IO8(0x3c4db) & 0x20) == 0 || ((IO8(0x3c410) & 0x40) == 0)))))) {
+    uVar2 = IO8(0x3c566);
+    if ((IO8(0x3c022) & 1) == 0) {
+      uVar2 = IO8(0x3c483);
     }
     uVar3 = clamp_value_to_range_000d9ac0(uVar2,0x20,uVar4);
-    if (((DAT_0003c440 == '\x06') || (DAT_0003c440 == '\a')) || (DAT_0003c3c8 != '\0')) {
-      if (DAT_0003c3ac == '\0') {
+    if (((IO8(0x3c440) == '\x06') || (IO8(0x3c440) == '\a')) || (IO8(0x3c3c8) != '\0')) {
+      if (IO8(0x3c3ac) == '\0') {
         uVar1 = *(ushort *)(((uint8_t *)&DAT_000fa926) + ((uVar3 + 2 >> 2) - 6) * 2);
         uVar3 = uVar1 & 0xf;
         uVar7 = uVar1 >> 4 & 0xf;
@@ -70,26 +71,26 @@ void select_and_apply_nibble_params(void)
       uVar6 = uVar1 >> 8 & 0xf;
       uVar5 = (uint)(uVar1 >> 0xc);
     }
-    if (DAT_0003c440 == '\x06') {
-      if (((((DAT_0003c580 & 8) != 0) || ((DAT_0003c58b & 0x20) != 0)) ||
-          (((DAT_0003c580 & 4) != 0 || (((DAT_0003c581 & 2) != 0 || ((DAT_0003c581 & 1) != 0))))))
-         && ((DAT_0003c028 & 2) == 0)) {
+    if (IO8(0x3c440) == '\x06') {
+      if (((((IO8(0x3c580) & 8) != 0) || ((IO8(0x3c58b) & 0x20) != 0)) ||
+          (((IO8(0x3c580) & 4) != 0 || (((IO8(0x3c581) & 2) != 0 || ((IO8(0x3c581) & 1) != 0))))))
+         && ((IO8(0x3c028) & 2) == 0)) {
         uVar3 = DAT_000fa940 & 0xf;
         uVar7 = DAT_000fa940 >> 4 & 0xf;
         uVar6 = DAT_000fa940 >> 8 & 0xf;
         uVar5 = (uint)(DAT_000fa940 >> 0xc);
       }
     }
-    else if ((DAT_0003c4db & 2) != 0) {
-      if (DAT_0003c4a6 < 9) {
+    else if ((IO8(0x3c4db) & 2) != 0) {
+      if (IO8(0x3c4a6) < 9) {
         uVar3 = 0xd;
         uVar7 = 0xd;
         uVar6 = 0xd;
         uVar5 = 0xd;
       }
       else {
-        DAT_0003c4db = DAT_0003c4db & 0xfd;
-        DAT_0003c4a6 = 0;
+        IO8(0x3c4db) = IO8(0x3c4db) & 0xfd;
+        IO8(0x3c4a6) = 0;
       }
     }
     or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faa82)[uVar3],((uint8_t *)&DAT_000faa91)[uVar3],((uint8_t *)&DAT_000faaa0)[uVar3],

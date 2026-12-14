@@ -4,12 +4,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000ed7b6(void)
 
 {
-  DAT_0003c207 = DAT_0003c007;
+  IO8(0x3c207) = IO8(0x3c007);
   write_masked_field_and_call_two_routines(6,0xf);
-  write_masked_field_and_call_two_routines(0x15,DAT_0003c006 & 0xdf | 0x50);
+  write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xdf | 0x50);
   return;
 }

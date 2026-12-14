@@ -12,44 +12,45 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flag_bits_000c9268(void)
 
 {
   byte bVar1;
   
-  if (((DAT_0003c581 & 2) != 0) || ((DAT_0003c581 & 1) != 0)) {
-    DAT_0003c383 = DAT_0003c383 | 1;
+  if (((IO8(0x3c581) & 2) != 0) || ((IO8(0x3c581) & 1) != 0)) {
+    IO8(0x3c383) = IO8(0x3c383) | 1;
   }
-  if ((DAT_0003c580 & 8) != 0) {
-    DAT_0003c383 = DAT_0003c383 | 2;
+  if ((IO8(0x3c580) & 8) != 0) {
+    IO8(0x3c383) = IO8(0x3c383) | 2;
   }
-  if ((DAT_0003c580 & 4) != 0) {
-    DAT_0003c383 = DAT_0003c383 | 4;
+  if ((IO8(0x3c580) & 4) != 0) {
+    IO8(0x3c383) = IO8(0x3c383) | 4;
   }
-  if ((((DAT_0003c022 & 2) == 0) && ((DAT_0003c4d1 & 1) != 0)) && ((DAT_0003c4d1 & 8) != 0)) {
-    DAT_0003c383 = DAT_0003c383 | 8;
+  if ((((IO8(0x3c022) & 2) == 0) && ((IO8(0x3c4d1) & 1) != 0)) && ((IO8(0x3c4d1) & 8) != 0)) {
+    IO8(0x3c383) = IO8(0x3c383) | 8;
   }
-  if ((DAT_0003c4d0 & 0x40) != 0) {
-    DAT_0003c383 = DAT_0003c383 | 8;
+  if ((IO8(0x3c4d0) & 0x40) != 0) {
+    IO8(0x3c383) = IO8(0x3c383) | 8;
   }
-  if ((DAT_0003c58b & 1) != 0) {
-    DAT_0003c383 = DAT_0003c383 | 0x10;
+  if ((IO8(0x3c58b) & 1) != 0) {
+    IO8(0x3c383) = IO8(0x3c383) | 0x10;
   }
-  if ((DAT_0003c4db & 8) != 0) {
-    DAT_0003c383 = DAT_0003c383 | 0x40;
+  if ((IO8(0x3c4db) & 8) != 0) {
+    IO8(0x3c383) = IO8(0x3c383) | 0x40;
   }
-  bVar1 = DAT_0003c575;
-  if (DAT_0003c575 < DAT_0003c576) {
-    bVar1 = DAT_0003c576;
+  bVar1 = IO8(0x3c575);
+  if (IO8(0x3c575) < IO8(0x3c576)) {
+    bVar1 = IO8(0x3c576);
   }
-  if ((DAT_0003c565 <= bVar1) &&
-     ((((DAT_0003c118 & 0x20) == 0x20 && (DAT_0003c565 < 0x75)) ||
-      (((DAT_0003c582 & 1) != 0 || ((DAT_0003c582 & 2) != 0)))))) {
-    DAT_0003c383 = DAT_0003c383 | 0x80;
+  if ((IO8(0x3c565) <= bVar1) &&
+     ((((IO8(0x3c118) & 0x20) == 0x20 && (IO8(0x3c565) < 0x75)) ||
+      (((IO8(0x3c582) & 1) != 0 || ((IO8(0x3c582) & 2) != 0)))))) {
+    IO8(0x3c383) = IO8(0x3c383) | 0x80;
   }
-  if ((DAT_0003c4de & 0x20) == 0) {
-    DAT_0003c37f = DAT_0003c48a;
+  if ((IO8(0x3c4de) & 0x20) == 0) {
+    IO8(0x3c37f) = IO8(0x3c48a);
   }
   return;
 }

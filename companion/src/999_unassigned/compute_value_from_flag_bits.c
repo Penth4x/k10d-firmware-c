@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,17 +23,17 @@ int compute_value_from_flag_bits(void)
   uint uVar1;
   int iVar2;
   
-  if (((((DAT_0003c127 & 1) == 0) && ((DAT_0003c127 & 2) == 0)) && ((DAT_0003c127 & 4) == 0)) &&
-     (((DAT_0003c126 & 2) == 0 && ((DAT_0003c126 & 4) == 0)))) {
+  if (((((IO8(0x3c127) & 1) == 0) && ((IO8(0x3c127) & 2) == 0)) && ((IO8(0x3c127) & 4) == 0)) &&
+     (((IO8(0x3c126) & 2) == 0 && ((IO8(0x3c126) & 4) == 0)))) {
     compute_signed_fixed_point_value();
-    iVar2 = (int)_DAT_0003c592;
-    if ((DAT_0003c126 & 0x10) == 0) {
-      if (((DAT_0003c127 & 0x40) == 0) && (((DAT_0003c127 & 0x20) == 0 || (DAT_0003c12a == 0)))) {
-        if ((DAT_0003c127 & 0x20) == 0) {
-          if ((DAT_0003c127 & 0x10) == 0) {
-            if ((((DAT_0003c127 & 8) != 0) && (DAT_0003c12b < 0x35)) &&
-               (((uint8_t *)&DAT_000f9230)[DAT_0003c12b] != '0')) {
-              if (((uint8_t *)&DAT_000f9230)[DAT_0003c12b] == '\x03') {
+    iVar2 = (int)IO16(0x3c592);
+    if ((IO8(0x3c126) & 0x10) == 0) {
+      if (((IO8(0x3c127) & 0x40) == 0) && (((IO8(0x3c127) & 0x20) == 0 || (IO8(0x3c12a) == 0)))) {
+        if ((IO8(0x3c127) & 0x20) == 0) {
+          if ((IO8(0x3c127) & 0x10) == 0) {
+            if ((((IO8(0x3c127) & 8) != 0) && (IO8(0x3c12b) < 0x35)) &&
+               (((uint8_t *)&DAT_000f9230)[IO8(0x3c12b)] != '0')) {
+              if (((uint8_t *)&DAT_000f9230)[IO8(0x3c12b)] == '\x03') {
                 iVar2 = map_index_to_byte_pair(3);
               }
               else {
@@ -41,7 +42,7 @@ int compute_value_from_flag_bits(void)
             }
           }
           else {
-            uVar1 = (uint)(byte)((uint8_t *)&DAT_000f9130)[DAT_0003c113];
+            uVar1 = (uint)(byte)((uint8_t *)&DAT_000f9130)[IO8(0x3c113)];
             if (uVar1 != 0x30) {
               if (((uVar1 == 0) || (uVar1 == 1)) || (uVar1 == 2)) {
                 iVar2 = map_index_to_byte_pair(uVar1);
@@ -52,18 +53,18 @@ int compute_value_from_flag_bits(void)
             }
           }
         }
-        else if ((DAT_0003c12b < 0x11) && (((uint8_t *)&DAT_000f911f)[DAT_0003c12b] != '0')) {
+        else if ((IO8(0x3c12b) < 0x11) && (((uint8_t *)&DAT_000f911f)[IO8(0x3c12b)] != '0')) {
           iVar2 = FUN_000c1b44(__frv_reg_unset(4));
         }
       }
-      else if ((DAT_0003c12a < 0xf) && (s_00000_000f9110[DAT_0003c12a] != '0')) {
+      else if ((IO8(0x3c12a) < 0xf) && (s_00000_000f9110[IO8(0x3c12a)] != '0')) {
         iVar2 = FUN_000c1b44(__frv_reg_unset(4));
       }
     }
   }
   else {
-    iVar2 = (uint)(DAT_0003c3a4 >> 2) * 5 << ((DAT_0003c3a4 & 3) << 1);
+    iVar2 = (uint)(IO8(0x3c3a4) >> 2) * 5 << ((IO8(0x3c3a4) & 3) << 1);
   }
-  _DAT_0003c594 = (short)iVar2;
+  IO16(0x3c594) = (short)iVar2;
   return iVar2;
 }

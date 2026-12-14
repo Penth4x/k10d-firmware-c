@@ -13,35 +13,36 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clamp_and_flag_range_limits(void)
 
 {
-  if (_DAT_0003f382 * 0x100 < _DAT_0003c830) {
-    DAT_0003c805 = DAT_0003c805 | 2;
-    _DAT_0003c830 = _DAT_0003f382 * 0x100;
+  if (IO16(0x3f382) * 0x100 < IO32(0x3c830)) {
+    IO8(0x3c805) = IO8(0x3c805) | 2;
+    IO32(0x3c830) = IO16(0x3f382) * 0x100;
   }
-  if (_DAT_0003c830 < _DAT_0003f380 * 0x100) {
-    DAT_0003c805 = DAT_0003c805 | 1;
-    _DAT_0003c830 = _DAT_0003f380 * 0x100;
+  if (IO32(0x3c830) < IO16(0x3f380) * 0x100) {
+    IO8(0x3c805) = IO8(0x3c805) | 1;
+    IO32(0x3c830) = IO16(0x3f380) * 0x100;
   }
-  if (_DAT_0003f386 * 0x100 < _DAT_0003c834) {
-    DAT_0003c805 = DAT_0003c805 | 8;
-    _DAT_0003c834 = _DAT_0003f386 * 0x100;
+  if (IO16(0x3f386) * 0x100 < IO32(0x3c834)) {
+    IO8(0x3c805) = IO8(0x3c805) | 8;
+    IO32(0x3c834) = IO16(0x3f386) * 0x100;
   }
-  if (_DAT_0003c834 < _DAT_0003f384 * 0x100) {
-    DAT_0003c805 = DAT_0003c805 | 4;
-    _DAT_0003c834 = _DAT_0003f384 * 0x100;
+  if (IO32(0x3c834) < IO16(0x3f384) * 0x100) {
+    IO8(0x3c805) = IO8(0x3c805) | 4;
+    IO32(0x3c834) = IO16(0x3f384) * 0x100;
   }
-  if (_DAT_0003f386 * 0x100 < _DAT_0003c880) {
-    DAT_0003c805 = DAT_0003c805 | 8;
-    _DAT_0003c880 = _DAT_0003f386 * 0x100;
+  if (IO16(0x3f386) * 0x100 < IO32(0x3c880)) {
+    IO8(0x3c805) = IO8(0x3c805) | 8;
+    IO32(0x3c880) = IO16(0x3f386) * 0x100;
   }
-  if (_DAT_0003c880 < _DAT_0003f384 * 0x100) {
-    DAT_0003c805 = DAT_0003c805 | 4;
-    _DAT_0003c880 = _DAT_0003f384 * 0x100;
+  if (IO32(0x3c880) < IO16(0x3f384) * 0x100) {
+    IO8(0x3c805) = IO8(0x3c805) | 4;
+    IO32(0x3c880) = IO16(0x3f384) * 0x100;
   }
   return;
 }

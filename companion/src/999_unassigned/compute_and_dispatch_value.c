@@ -15,20 +15,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t compute_and_dispatch_value(void)
 
 {
   short sVar2;
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  if (DAT_0003c3ac == '\0') {
-    sVar2 = divide_two_integers(0x42 - DAT_0003c48d,4);
+  if (IO8(0x3c3ac) == '\0') {
+    sVar2 = divide_two_integers(0x42 - IO8(0x3c48d),4);
     sVar2 = sVar2 + -9;
   }
   else {
-    sVar2 = divide_two_integers(0x40 - DAT_0003c48d,8);
-    sVar2 = sVar2 * 3 + (ushort)(byte)((uint8_t *)&DAT_000fc8f0)[(int)DAT_0003c48d + 0x40U & 7] + -0x11;
+    sVar2 = divide_two_integers(0x40 - IO8(0x3c48d),8);
+    sVar2 = sVar2 * 3 + (ushort)(byte)((uint8_t *)&DAT_000fc8f0)[(int)IO8(0x3c48d) + 0x40U & 7] + -0x11;
   }
   uVar1 = clamp_value_to_range_000d9ac0((int)sVar2,0,0xe);
   return uVar1;

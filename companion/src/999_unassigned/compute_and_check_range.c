@@ -12,30 +12,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t compute_and_check_range(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   uint uVar2;
   uint uVar3;
   
   uVar1 = 0;
-  if (_DAT_0003c57a != 0) {
-    uVar3 = (uint)_DAT_0003c57a;
-    uVar2 = DAT_0003c568 + 0x34;
-    if (_DAT_0003c57a < 0x100) {
+  if (IO16(0x3c57a) != 0) {
+    uVar3 = (uint)IO16(0x3c57a);
+    uVar2 = IO8(0x3c568) + 0x34;
+    if (IO16(0x3c57a) < 0x100) {
       do {
         uVar3 = uVar3 << 1;
         uVar2 = uVar2 - 8;
       } while (uVar3 < 0x100);
     }
-    if ((DAT_0003c577 < uVar2) || (uVar2 < DAT_0003c575)) {
-      DAT_0003c58b = DAT_0003c58b | 0x20;
+    if ((IO8(0x3c577) < uVar2) || (uVar2 < IO8(0x3c575))) {
+      IO8(0x3c58b) = IO8(0x3c58b) | 0x20;
     }
-    uVar1 = clamp_value_to_range_000d9ac0((int)(short)uVar2,DAT_0003c576,DAT_0003c577);
+    uVar1 = clamp_value_to_range_000d9ac0((int)(short)uVar2,IO8(0x3c576),IO8(0x3c577));
   }
   return uVar1;
 }

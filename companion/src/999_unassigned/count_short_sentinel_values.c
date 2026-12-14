@@ -12,21 +12,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void count_short_sentinel_values(uint32_t param_1,short *param_2,uint param_3)
 
 {
-  _DAT_0003c1e8 = 0;
+  IO16(0x3c1e8) = 0;
   for (; param_3 != 0; param_3 = param_3 - 1 & 0xffff) {
     if ((*param_2 == -1) || (*param_2 == -0x5aa6)) {
-      _DAT_0003c1e8 = _DAT_0003c1e8 + 1;
+      IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
     }
     param_2 = param_2 + 1;
   }
-  if (0x3f7 < _DAT_0003c1e8) {
-    DAT_0003f3e8 = 0x10;
+  if (0x3f7 < IO16(0x3c1e8)) {
+    IO8(0x3f3e8) = 0x10;
   }
   return;
 }

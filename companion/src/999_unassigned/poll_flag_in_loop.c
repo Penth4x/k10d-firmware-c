@@ -13,23 +13,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void poll_flag_in_loop(void)
 
 {
   FUN_000cdaa4();
-  DAT_0003ce62 = DAT_0003ce62 | 1;
-  DAT_0003ce63 = 0;
-  DAT_0003cf0e = DAT_0003cf0e & 0xdf;
+  IO8(0x3ce62) = IO8(0x3ce62) | 1;
+  IO8(0x3ce63) = 0;
+  IO8(0x3cf0e) = IO8(0x3cf0e) & 0xdf;
   do {
-    DAT_0003ce62 = DAT_0003ce62 | 2;
+    IO8(0x3ce62) = IO8(0x3ce62) | 2;
     process_buffered_value_with_scaling();
-    FUN_000d5642(DAT_0003ce17);
-    DAT_0003ce17 = 0;
-    DAT_0003ce08 = DAT_0003ce08 & 0xfd;
-  } while ((DAT_0003cf0e & 0x20) == 0);
+    FUN_000d5642(IO8(0x3ce17));
+    IO8(0x3ce17) = 0;
+    IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
+  } while ((IO8(0x3cf0e) & 0x20) == 0);
   clear_flag_and_set_state();
   FUN_000cdaa4();
-  DAT_0003ce62 = DAT_0003ce62 & 0xfd;
+  IO8(0x3ce62) = IO8(0x3ce62) & 0xfd;
   return;
 }

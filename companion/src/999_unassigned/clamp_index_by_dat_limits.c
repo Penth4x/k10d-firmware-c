@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int clamp_index_by_dat_limits(int param_1)
 
@@ -21,7 +22,7 @@ int clamp_index_by_dat_limits(int param_1)
   }
   else {
     iVar1 = (int)(param_1 + (uint)DAT_000f9de6 * -4) / 2;
-    if (DAT_0003c57e == '\x01') {
+    if (IO8(0x3c57e) == '\x01') {
       if (0x20 < iVar1) {
         iVar1 = 0x20;
       }

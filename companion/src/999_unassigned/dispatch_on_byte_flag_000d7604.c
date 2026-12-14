@@ -15,23 +15,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_byte_flag_000d7604(void)
 
 {
+  byte bVar1;
+  
   process_state_flags_and_dispatch_000cb0c6();
-  if (DAT_0003c3ef == '\0') {
+  if (IO8(0x3c3ef) == '\0') {
     clear_sixteen_byte_block();
   }
-  else if (DAT_0003c3ef == '\x01') {
+  else if (IO8(0x3c3ef) == '\x01') {
     clear_sixteen_byte_buffer();
   }
-  else if (DAT_0003c3ef == '\x02') {
+  else if (IO8(0x3c3ef) == '\x02') {
     fill_sixteen_bytes_with_0xf();
   }
-  else if (DAT_0003c3ef == '\x03') {
+  else if (IO8(0x3c3ef) == '\x03') {
     fill_sixteen_bytes_with_0xf0();
   }
-  DAT_00000006 = DAT_00000006 & 0xcf;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 & 0xcf;
   return;
 }

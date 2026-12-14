@@ -13,60 +13,61 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void write_config_constants_and_call_helper(void)
 
 {
-  DAT_0003f540 = 7;
-  DAT_0003f541 = 3;
-  DAT_0003f542 = 0x28;
-  DAT_0003f543 = 1;
-  _DAT_0003f544 = 0x1498;
-  _DAT_0003f546 = 0x1498;
-  DAT_0003c80f = DAT_0003c80f & 0xfc | 1;
-  DAT_0003f54f = 0xf;
-  if (_DAT_0003f360 != 0x618) {
-    DAT_0003f369 = 1;
-    DAT_0003f362 = 0x14;
-    DAT_0003f363 = 0xe0;
-    _DAT_0003f370 = 0x194;
-    _DAT_0003f372 = 0x1a6;
-    _DAT_0003f378 = 0x200;
-    _DAT_0003f37a = 0x200;
-    _DAT_0003f37c = 0x200;
-    _DAT_0003f380 = 0xff80;
-    _DAT_0003f382 = 0x80;
-    _DAT_0003f384 = 0xff80;
-    _DAT_0003f386 = 0x80;
-    DAT_0003f388 = 0x10;
-    DAT_0003f389 = 0x80;
-    DAT_0003f38a = 0x10;
-    DAT_0003f38b = 0x80;
-    DAT_0003f38c = 0x10;
-    DAT_0003f38d = 0x80;
-    _DAT_0003f3a0 = 0x900;
-    _DAT_0003f3a2 = 0x1e00;
-    _DAT_0003f3a4 = 0x133;
-    _DAT_0003f3a6 = 0x900;
-    _DAT_0003f3a8 = 0x1e00;
-    _DAT_0003f3aa = 0x166;
-    _DAT_0003f3ac = 0xa00;
-    _DAT_0003f3ae = 0x1e00;
-    _DAT_0003f38e = 0x166;
-    _DAT_0003f364 = 0x100;
-    _DAT_0003f366 = 0x100;
-    _DAT_0003f374 = 0;
-    _DAT_0003f376 = 0;
-    DAT_0003f3b0 = 1;
-    DAT_0003f3b1 = 0;
-    DAT_0003f3ba = 1;
-    DAT_0003f3bb = 0;
-    DAT_0003f36d = 0;
+  IO8(0x3f540) = 7;
+  IO8(0x3f541) = 3;
+  IO8(0x3f542) = 0x28;
+  IO8(0x3f543) = 1;
+  IO16(0x3f544) = 0x1498;
+  IO16(0x3f546) = 0x1498;
+  IO8(0x3c80f) = IO8(0x3c80f) & 0xfc | 1;
+  IO8(0x3f54f) = 0xf;
+  if (IO16(0x3f360) != 0x618) {
+    IO8(0x3f369) = 1;
+    IO8(0x3f362) = 0x14;
+    IO8(0x3f363) = 0xe0;
+    IO16(0x3f370) = 0x194;
+    IO16(0x3f372) = 0x1a6;
+    IO16(0x3f378) = 0x200;
+    IO16(0x3f37a) = 0x200;
+    IO16(0x3f37c) = 0x200;
+    IO16(0x3f380) = 0xff80;
+    IO16(0x3f382) = 0x80;
+    IO16(0x3f384) = 0xff80;
+    IO16(0x3f386) = 0x80;
+    IO8(0x3f388) = 0x10;
+    IO8(0x3f389) = 0x80;
+    IO8(0x3f38a) = 0x10;
+    IO8(0x3f38b) = 0x80;
+    IO8(0x3f38c) = 0x10;
+    IO8(0x3f38d) = 0x80;
+    IO16(0x3f3a0) = 0x900;
+    IO16(0x3f3a2) = 0x1e00;
+    IO16(0x3f3a4) = 0x133;
+    IO16(0x3f3a6) = 0x900;
+    IO16(0x3f3a8) = 0x1e00;
+    IO16(0x3f3aa) = 0x166;
+    IO16(0x3f3ac) = 0xa00;
+    IO16(0x3f3ae) = 0x1e00;
+    IO16(0x3f38e) = 0x166;
+    IO16(0x3f364) = 0x100;
+    IO16(0x3f366) = 0x100;
+    IO16(0x3f374) = 0;
+    IO16(0x3f376) = 0;
+    IO8(0x3f3b0) = 1;
+    IO8(0x3f3b1) = 0;
+    IO8(0x3f3ba) = 1;
+    IO8(0x3f3bb) = 0;
+    IO8(0x3f36d) = 0;
     initialize_dat_0003f368_block();
   }
-  if ((DAT_0003f362 & 8) == 0) {
+  if ((IO8(0x3f362) & 8) == 0) {
     initialize_dat_0003f368_block();
   }
   return;

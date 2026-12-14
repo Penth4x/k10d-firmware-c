@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -19,14 +20,14 @@ void adjust_value_by_flag_bits(void)
 
 {
   FUN_000ed66c();
-  _DAT_0003c1f2 = divide_two_integers(_DAT_0003c1e8,5);
-  if (((DAT_0003c447 == '\x01') || (DAT_0003c44a == '\x01')) || ((DAT_0003c4d0 & 0x20) != 0)) {
-    _DAT_0003c1f2 = _DAT_0003c1f2 + 0x1a;
+  IO16(0x3c1f2) = divide_two_integers(IO16(0x3c1e8),5);
+  if (((IO8(0x3c447) == '\x01') || (IO8(0x3c44a) == '\x01')) || ((IO8(0x3c4d0) & 0x20) != 0)) {
+    IO16(0x3c1f2) = IO16(0x3c1f2) + 0x1a;
   }
   else {
-    _DAT_0003c1f2 = _DAT_0003c1f2 + 0x40;
+    IO16(0x3c1f2) = IO16(0x3c1f2) + 0x40;
   }
   write_masked_field_and_call_two_routines(0xf,0);
-  DAT_0003c1ea = DAT_0003c1ea & 0xdf;
+  IO8(0x3c1ea) = IO8(0x3c1ea) & 0xdf;
   return;
 }

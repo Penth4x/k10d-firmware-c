@@ -11,16 +11,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t select_value_by_param_and_flag(int param_1)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   if (param_1 == 1) {
-    uVar1 = compute_clamped_index_000f4db6(DAT_0003c47d);
+    uVar1 = compute_clamped_index_000f4db6(IO8(0x3c47d));
   }
-  else if (DAT_0003c3ac == '\0') {
+  else if (IO8(0x3c3ac) == '\0') {
     uVar1 = 0x24;
   }
   else {

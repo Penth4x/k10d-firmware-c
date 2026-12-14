@@ -11,25 +11,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t lookup_table_entry_by_index(void)
 
 {
-  uint8_t uVar1;
+  undefined1 uVar1;
   uint uVar2;
   
-  uVar2 = (uint)DAT_0003c041;
-  if (DAT_0003c44a == '\x02') {
+  uVar2 = (uint)IO8(0x3c041);
+  if (IO8(0x3c44a) == '\x02') {
     if (4 < uVar2) {
       uVar2 = 4;
     }
-    uVar1 = ((uint8_t *)&DAT_000f90f8)[uVar2 + (uint)DAT_0003c3c4 * 6];
+    uVar1 = ((uint8_t *)&DAT_000f90f8)[uVar2 + (uint)IO8(0x3c3c4) * 6];
   }
   else {
     if (2 < uVar2) {
       uVar2 = 2;
     }
-    uVar1 = ((uint8_t *)&DAT_000f90e8)[uVar2 + (uint)DAT_0003c3c4 * 4];
+    uVar1 = ((uint8_t *)&DAT_000f90e8)[uVar2 + (uint)IO8(0x3c3c4) * 4];
   }
   return uVar1;
 }

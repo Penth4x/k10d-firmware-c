@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void process_state_transition_flags(void)
 
@@ -24,27 +25,27 @@ void process_state_transition_flags(void)
   if (iVar1 == 1) {
     clear_flag_bit_and_counter();
   }
-  uVar2 = (uint)(DAT_0003ce00 >> 5);
+  uVar2 = (uint)(IO8(0x3ce00) >> 5);
   iVar1 = evaluate_state_flag_condition();
   if (iVar1 < 0) {
     return;
   }
   if (iVar1 == 0) {
-    if ((DAT_0003ce00 & 7) == 1) {
-      if ((DAT_0003c021 & 1) != 0) {
+    if ((IO8(0x3ce00) & 7) == 1) {
+      if ((IO8(0x3c021) & 1) != 0) {
         uVar2 = dispatch_state_machine_step(uVar2);
         goto LAB_000cd5f2;
       }
     }
-    else if ((DAT_0003ce00 & 7) != 2) {
-      DAT_0003ce01 = DAT_0003ce01 & 0xf7;
+    else if ((IO8(0x3ce00) & 7) != 2) {
+      IO8(0x3ce01) = IO8(0x3ce01) & 0xf7;
       goto LAB_000cd5f2;
     }
     uVar2 = FUN_000cd86e(uVar2);
   }
 LAB_000cd5f2:
   if (uVar2 != 0) {
-    DAT_0003ce07 = DAT_0003ce07 | 0x80;
+    IO8(0x3ce07) = IO8(0x3ce07) | 0x80;
   }
   return;
 }

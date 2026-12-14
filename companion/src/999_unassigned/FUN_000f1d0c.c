@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -15,10 +16,10 @@ void FUN_000f1d0c(void)
   set_bit7_and_notify();
   clear_state_block();
   clear_six_word_globals_000dbb52();
-  _DAT_0003c828 = 0;
-  _DAT_0003c82c = 0;
-  _DAT_0003c884 = 1;
-  DAT_0003c80f = DAT_0003c80f & 0xfc | 1;
+  IO32(0x3c828) = 0;
+  IO32(0x3c82c) = 0;
+  IO16(0x3c884) = 1;
+  IO8(0x3c80f) = IO8(0x3c80f) & 0xfc | 1;
   compute_scaled_values();
   uVar1 = 0;
   do {
@@ -31,8 +32,8 @@ void FUN_000f1d0c(void)
   clear_bit7_and_notify();
   clear_state_block();
   clear_six_word_globals_000dbb52();
-  _DAT_0003c828 = 0;
-  _DAT_0003c82c = 0;
+  IO32(0x3c828) = 0;
+  IO32(0x3c82c) = 0;
   uVar1 = 0;
   do {
     FUN_000d5642(1);

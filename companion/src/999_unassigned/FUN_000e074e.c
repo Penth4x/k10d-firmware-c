@@ -4,14 +4,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint FUN_000e074e(void)
 
 {
-  if ((((DAT_0003c127 & 0x80) != 0) && ((DAT_0003c114 & 0x40) != 0)) && ((DAT_00000008 & 4) != 0)) {
+  byte bVar1;
+  
+  if ((((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c114) & 0x40) != 0)) &&
+     (bVar1 = IO8(0x8), (bVar1 & 4) != 0)) {
     call_four_unnamed_helpers();
   }
-  return (_DAT_0000000b & 7) >> 2;
+  bVar1 = IO8(0xb);
+  return (bVar1 & 7) >> 2;
 }

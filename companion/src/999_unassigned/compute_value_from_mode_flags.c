@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint compute_value_from_mode_flags(uint param_1)
 
 {
   int iVar1;
   
-  if (DAT_0003c444 == '\0') {
-    if ((DAT_0003c127 & 4) == 0) {
+  if (IO8(0x3c444) == '\0') {
+    if ((IO8(0x3c127) & 4) == 0) {
       iVar1 = compute_and_write_scaled_value();
       param_1 = (uint)(iVar1 * 5) >> 3;
     }
@@ -28,11 +29,11 @@ uint compute_value_from_mode_flags(uint param_1)
       param_1 = 0x2a;
     }
   }
-  else if ((DAT_0003c444 == '\x01') || (DAT_0003c444 == '\x03')) {
+  else if ((IO8(0x3c444) == '\x01') || (IO8(0x3c444) == '\x03')) {
     param_1 = 0x7e;
   }
-  else if (DAT_0003c444 == '\x02') {
-    if ((DAT_0003c127 & 4) == 0) {
+  else if (IO8(0x3c444) == '\x02') {
+    if ((IO8(0x3c127) & 4) == 0) {
       iVar1 = compute_and_write_scaled_value();
       param_1 = divide_two_integers(iVar1 * 3,4);
     }

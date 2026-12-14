@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int clamp_value_to_limit(int param_1,int param_2)
 
 {
-  if ((DAT_0003c444 == '\x03') &&
-     (((param_1 = DAT_0003c576 + 8, (DAT_0003c127 & 0x20) != 0 || ((DAT_0003c127 & 0x10) != 0)) &&
+  if ((IO8(0x3c444) == '\x03') &&
+     (((param_1 = IO8(0x3c576) + 8, (IO8(0x3c127) & 0x20) != 0 || ((IO8(0x3c127) & 0x10) != 0)) &&
       (param_2 < param_1)))) {
     param_1 = param_2;
   }

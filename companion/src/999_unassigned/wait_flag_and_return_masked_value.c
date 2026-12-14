@@ -11,14 +11,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint wait_flag_and_return_masked_value(void)
 
 {
-  do {
-  } while ((DAT_00000079 & 0x40) == 0);
-  DAT_00000079 = DAT_00000079 & 0xbf;
-  return (_DAT_0000007e ^ 0xffffffff) & 0x3ff;
+  byte bVar1;
+  ushort uVar2;
+  
+  bVar1 = IO8(0x79);
+  while ((bVar1 & 0x40) == 0) {
+    bVar1 = IO8(0x79);
+  }
+  bVar1 = IO8(0x79);
+  IO8(0x79) = bVar1 & 0xbf;
+  uVar2 = IO16(0x7e);
+  return (uint)((uVar2 ^ 0xffff) & 0x3ff);
 }

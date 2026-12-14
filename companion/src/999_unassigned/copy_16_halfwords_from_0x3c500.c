@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_16_halfwords_from_0x3c500(void)
 
@@ -21,7 +22,7 @@ void copy_16_halfwords_from_0x3c500(void)
   uVar1 = 0x10;
   do {
     uVar1 = uVar1 - 1 & 0xffff;
-    *(uint16_t *)(&DAT_0003c2ca + uVar1 * 2) = *(uint16_t *)(uVar1 * 2 + 0x3c500);
+    *(undefined2 *)(&DAT_0003c2ca + uVar1 * 2) = *(undefined2 *)(uVar1 * 2 + 0x3c500);
   } while (uVar1 != 0);
   return;
 }

@@ -18,9 +18,13 @@
 void compute_clamped_delta(void)
 
 {
-  _DAT_0003ce2a = IO16(0xe4) - IO16(0xd4);
-  if (_DAT_0003ce2a < 1) {
-    _DAT_0003ce2a = 1;
+  short sVar1;
+  
+  IO16(0x3ce2a) = IO16(0xe4);
+  sVar1 = IO16(0xd4);
+  IO16(0x3ce2a) = IO16(0x3ce2a) - sVar1;
+  if (IO16(0x3ce2a) < 1) {
+    IO16(0x3ce2a) = 1;
   }
   return;
 }

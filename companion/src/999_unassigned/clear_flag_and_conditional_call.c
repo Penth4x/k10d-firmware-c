@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_and_conditional_call(void)
 
 {
-  DAT_0003c569 = 0;
-  if ((DAT_0003c4d0 & 0x20) != 0) {
+  IO8(0x3c569) = 0;
+  if ((IO8(0x3c4d0) & 0x20) != 0) {
     lookup_table_entry_by_index();
     apply_signed_value_mode(__frv_reg_unset(4));
   }

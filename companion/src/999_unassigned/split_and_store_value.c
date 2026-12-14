@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -18,8 +19,8 @@ void split_and_store_value(void)
 
 {
   compute_flagged_offset_values();
-  _DAT_0003f58c = (uint)(DAT_0003c10a >> 3);
-  _DAT_0003f590 = DAT_0003c10a & 7;
+  IO32(0x3f58c) = (uint)(IO8(0x3c10a) >> 3);
+  IO32(0x3f590) = IO8(0x3c10a) & 7;
   compute_signed_offset_value_000c2ca2();
   write_four_bytes_to_0x3c540();
   return;

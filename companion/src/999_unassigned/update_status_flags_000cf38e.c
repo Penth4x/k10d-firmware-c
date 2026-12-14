@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,32 +24,32 @@ void update_status_flags_000cf38e(void)
   uint uVar2;
   int iVar3;
   
-  DAT_0003cfd0 = DAT_0003cfd0 & 0xfe;
-  bVar1 = DAT_0003cf0e;
-  if (DAT_0003f1b2 == '\0') {
-    if (_DAT_0003cd78 <= _DAT_0003f24e) {
-      if ((int)(uint)DAT_0003f487 < (int)((uint)_DAT_0003f24e - (uint)_DAT_0003cd78)) {
-        DAT_0003cf0e = DAT_0003cf0e | 0x40;
+  IO8(0x3cfd0) = IO8(0x3cfd0) & 0xfe;
+  bVar1 = IO8(0x3cf0e);
+  if (IO8(0x3f1b2) == '\0') {
+    if (IO16(0x3cd78) <= IO16(0x3f24e)) {
+      if ((int)(uint)IO8(0x3f487) < (int)((uint)IO16(0x3f24e) - (uint)IO16(0x3cd78))) {
+        IO8(0x3cf0e) = IO8(0x3cf0e) | 0x40;
       }
-      bVar1 = DAT_0003cf0e;
-      if ((int)(uint)DAT_0003f486 < (int)((uint)_DAT_0003f24e - (uint)_DAT_0003cd78)) {
-        bVar1 = DAT_0003cf0e | 0x80;
+      bVar1 = IO8(0x3cf0e);
+      if ((int)(uint)IO8(0x3f486) < (int)((uint)IO16(0x3f24e) - (uint)IO16(0x3cd78))) {
+        bVar1 = IO8(0x3cf0e) | 0x80;
       }
     }
   }
   else {
-    iVar3 = (uint)_DAT_0003cd78 - (uint)_DAT_0003f24e;
-    if (_DAT_0003f24e <= _DAT_0003cd78) {
-      if ((int)((uint)DAT_0003f1b4 * 10 >> 4) < iVar3) {
-        DAT_0003cfd0 = DAT_0003cfd0 | 1;
+    iVar3 = (uint)IO16(0x3cd78) - (uint)IO16(0x3f24e);
+    if (IO16(0x3f24e) <= IO16(0x3cd78)) {
+      if ((int)((uint)IO8(0x3f1b4) * 10 >> 4) < iVar3) {
+        IO8(0x3cfd0) = IO8(0x3cfd0) | 1;
       }
-      uVar2 = (uint)DAT_0003f1b4 * 0xf >> 4;
+      uVar2 = (uint)IO8(0x3f1b4) * 0xf >> 4;
       if (((int)uVar2 < iVar3) &&
-         (bVar1 = DAT_0003cf0e | 0x40, (int)(uVar2 + ((uint)DAT_0003f1b5 * 10 >> 4)) < iVar3)) {
-        bVar1 = DAT_0003cf0e | 0xc0;
+         (bVar1 = IO8(0x3cf0e) | 0x40, (int)(uVar2 + ((uint)IO8(0x3f1b5) * 10 >> 4)) < iVar3)) {
+        bVar1 = IO8(0x3cf0e) | 0xc0;
       }
     }
   }
-  DAT_0003cf0e = bVar1;
+  IO8(0x3cf0e) = bVar1;
   return;
 }

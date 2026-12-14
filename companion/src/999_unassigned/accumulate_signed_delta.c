@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,47 +26,47 @@ void accumulate_signed_delta(void)
   short sVar5;
   
   uVar4 = 0;
-  if (DAT_0003f1b2 == 0) {
-    sVar2 = _DAT_0003f24e - _DAT_0003cd78;
+  if (IO8(0x3f1b2) == 0) {
+    sVar2 = IO16(0x3f24e) - IO16(0x3cd78);
     uVar3 = 0x2a;
   }
   else {
     uVar3 = 1;
-    sVar2 = _DAT_0003cd78 - _DAT_0003f24e;
+    sVar2 = IO16(0x3cd78) - IO16(0x3f24e);
   }
   iVar1 = (int)sVar2;
   if (iVar1 < 0) {
     iVar1 = (int)-sVar2;
-    if (DAT_0003f1b2 != 0) {
-      uVar3 = (uint)DAT_0003f1b3;
+    if (IO8(0x3f1b2) != 0) {
+      uVar3 = (uint)IO8(0x3f1b3);
       sVar5 = (short)(uVar3 * 3 >> 1);
       if (sVar5 < iVar1) {
         iVar1 = (int)(short)(-sVar2 - sVar5);
-        uVar3 = (uint)DAT_0003f1b2;
-        uVar4 = (ushort)((uint)DAT_0003cd49 * 3 >> 2);
+        uVar3 = (uint)IO8(0x3f1b2);
+        uVar4 = (ushort)((uint)IO8(0x3cd49) * 3 >> 2);
       }
       else {
         uVar4 = 0;
       }
     }
-    _DAT_0003cc28 = unsigned_divide(iVar1 * (uint)DAT_0003cd49 >> 1,uVar3);
-    _DAT_0003cc28 = uVar4 + _DAT_0003cc28;
+    IO16(0x3cc28) = unsigned_divide(iVar1 * (uint)IO8(0x3cd49) >> 1,uVar3);
+    IO16(0x3cc28) = uVar4 + IO16(0x3cc28);
   }
   else {
-    if (DAT_0003f1b2 != 0) {
-      uVar3 = (uint)DAT_0003f1b4;
-      if (iVar1 < (short)(ushort)DAT_0003f1b4) {
+    if (IO8(0x3f1b2) != 0) {
+      uVar3 = (uint)IO8(0x3f1b4);
+      if (iVar1 < (short)(ushort)IO8(0x3f1b4)) {
         uVar4 = 0;
       }
       else {
-        iVar1 = (int)(short)(sVar2 - (ushort)DAT_0003f1b4);
-        uVar3 = (uint)DAT_0003f1b5;
-        uVar4 = (ushort)(DAT_0003cd48 >> 1);
+        iVar1 = (int)(short)(sVar2 - (ushort)IO8(0x3f1b4));
+        uVar3 = (uint)IO8(0x3f1b5);
+        uVar4 = (ushort)(IO8(0x3cd48) >> 1);
       }
     }
-    sVar2 = unsigned_divide(iVar1 * (uint)DAT_0003cd48 >> 1,uVar3);
-    _DAT_0003cc28 = -(uVar4 + sVar2);
+    sVar2 = unsigned_divide(iVar1 * (uint)IO8(0x3cd48) >> 1,uVar3);
+    IO16(0x3cc28) = -(uVar4 + sVar2);
   }
-  _DAT_0003cbf0 = _DAT_0003cbf0 + _DAT_0003cc28;
+  IO16(0x3cbf0) = IO16(0x3cbf0) + IO16(0x3cc28);
   return;
 }

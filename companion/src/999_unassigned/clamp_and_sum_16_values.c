@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,20 +21,19 @@ uint32_t clamp_and_sum_16_values(int param_1)
 
 {
   int iVar1;
-  uint32_t uVar2;
+  undefined4 uVar2;
   int iVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   int local_4c [16];
   
   iVar4 = 4;
   iVar3 = 0;
   do {
-    *(uint *)((int)local_4c + iVar3) = *(int *)(iVar3 + param_1) - (uint)_DAT_0003c5a0;
-    *(uint *)((int)local_4c + iVar3 + 4) = *(int *)(param_1 + iVar3 + 4) - (uint)_DAT_0003c5a0;
-    *(uint *)((int)local_4c + iVar3 + 8) = *(int *)(param_1 + iVar3 + 8) - (uint)_DAT_0003c5a0;
-    *(uint *)((int)local_4c + iVar3 + 0xc) = *(int *)(param_1 + iVar3 + 0xc) - (uint)_DAT_0003c5a0;
+    *(uint *)((int)local_4c + iVar3) = *(int *)(iVar3 + param_1) - (uint)IO16(0x3c5a0);
+    *(uint *)((int)local_4c + iVar3 + 4) = *(int *)(param_1 + iVar3 + 4) - (uint)IO16(0x3c5a0);
+    *(uint *)((int)local_4c + iVar3 + 8) = *(int *)(param_1 + iVar3 + 8) - (uint)IO16(0x3c5a0);
+    *(uint *)((int)local_4c + iVar3 + 0xc) = *(int *)(param_1 + iVar3 + 0xc) - (uint)IO16(0x3c5a0);
     iVar3 = iVar3 + 0x10;
     iVar4 = iVar4 + -1;
   } while (0 < iVar4);

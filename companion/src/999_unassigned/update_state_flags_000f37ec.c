@@ -13,41 +13,42 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_state_flags_000f37ec(void)
 
 {
-  if (DAT_0003c455 == '\x05') {
-    DAT_0003c44a = 2;
-    if (((DAT_0003c4de & 1) == 0) && ((DAT_0003c4df & 8) == 0)) {
-      DAT_0003c4d0 = DAT_0003c4d0 | 0x20;
-      DAT_0003c45c = 0;
-      DAT_0003c459 = 0;
-      DAT_0003c460 = 0;
-      DAT_0003c45d = 0;
-      DAT_0003c4d3 = DAT_0003c4d3 & 0xf7;
+  if (IO8(0x3c455) == '\x05') {
+    IO8(0x3c44a) = 2;
+    if (((IO8(0x3c4de) & 1) == 0) && ((IO8(0x3c4df) & 8) == 0)) {
+      IO8(0x3c4d0) = IO8(0x3c4d0) | 0x20;
+      IO8(0x3c45c) = 0;
+      IO8(0x3c459) = 0;
+      IO8(0x3c460) = 0;
+      IO8(0x3c45d) = 0;
+      IO8(0x3c4d3) = IO8(0x3c4d3) & 0xf7;
     }
     else {
-      DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
+      IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
     }
   }
-  else if (DAT_0003c455 == '\x03') {
-    DAT_0003c44a = 1;
-    if (((DAT_0003c4de & 1) == 0) && ((DAT_0003c4df & 8) == 0)) {
-      DAT_0003c4d0 = DAT_0003c4d0 | 0x20;
-      DAT_0003c45c = 0;
-      DAT_0003c459 = 0;
-      DAT_0003c460 = 0;
-      DAT_0003c45d = 0;
-      DAT_0003c4d3 = DAT_0003c4d3 & 0xf7;
+  else if (IO8(0x3c455) == '\x03') {
+    IO8(0x3c44a) = 1;
+    if (((IO8(0x3c4de) & 1) == 0) && ((IO8(0x3c4df) & 8) == 0)) {
+      IO8(0x3c4d0) = IO8(0x3c4d0) | 0x20;
+      IO8(0x3c45c) = 0;
+      IO8(0x3c459) = 0;
+      IO8(0x3c460) = 0;
+      IO8(0x3c45d) = 0;
+      IO8(0x3c4d3) = IO8(0x3c4d3) & 0xf7;
     }
     else {
-      DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
+      IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
     }
   }
   else {
-    DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
-    DAT_0003c44a = 0;
+    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    IO8(0x3c44a) = 0;
   }
   return;
 }

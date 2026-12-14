@@ -10,15 +10,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void extract_nibble_from_byte(void)
 
 {
-  if ((DAT_0003ce08 & 8) == 0) {
-    DAT_0003ce11 = DAT_0003f4a5 & 0xf;
+  if ((IO8(0x3ce08) & 8) == 0) {
+    IO8(0x3ce11) = IO8(0x3f4a5) & 0xf;
   }
   else {
-    DAT_0003ce11 = DAT_0003f4a5 >> 4;
+    IO8(0x3ce11) = IO8(0x3f4a5) >> 4;
   }
   return;
 }

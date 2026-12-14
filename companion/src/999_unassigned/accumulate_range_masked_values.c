@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,29 +23,29 @@ accumulate_range_masked_values(short param_1,int param_2,short param_3,short par
 
 {
   uint uVar1;
-  uint16_t uVar3;
-  uint32_t uVar2;
+  undefined2 uVar3;
+  undefined4 uVar2;
   int iVar4;
   short sVar5;
   short sVar6;
-  int caller_r10;
-  uint caller_r11;
+  int unaff_r10;
+  uint unaff_r11;
   
   if (param_6 == 0) {
-    caller_r11 = 0;
-    caller_r10 = 0;
-    DAT_0003c6f5 = 0;
+    unaff_r11 = 0;
+    unaff_r10 = 0;
+    IO8(0x3c6f5) = 0;
   }
-  DAT_0003c6f3 = '\0';
+  IO8(0x3c6f3) = '\0';
   sVar6 = 0;
-  _DAT_0003c6e4 = param_5;
+  IO16(0x3c6e4) = param_5;
   sVar5 = 0;
   uVar1 = 0;
   do {
     if (((int)(uint)param_5 >> (uVar1 & 0x1f) & 1U) != 1) {
       iVar4 = uVar1 * 2;
       if ((*(short *)(iVar4 + param_2) == 0xff) &&
-         (_DAT_0003c6e4 = (ushort)(1 << ((byte)uVar1 & 0xf)) | _DAT_0003c6e4, param_6 == 1)) {
+         (IO16(0x3c6e4) = (ushort)(1 << ((byte)uVar1 & 0xf)) | IO16(0x3c6e4), param_6 == 1)) {
         *(short *)(iVar4 + param_2) = param_1 + -0xc;
       }
       if (((short)(param_1 - param_3) < *(short *)(iVar4 + param_2)) &&
@@ -52,14 +53,14 @@ accumulate_range_masked_values(short param_1,int param_2,short param_3,short par
         sVar6 = sVar6 + *(short *)(iVar4 + param_2);
         sVar5 = sVar5 + 1;
         if (param_6 == 0) {
-          caller_r10 = caller_r10 + (uint)*(byte *)(uVar1 + 0x3c550);
-          caller_r11 = (uint)(short)((short)caller_r11 + 1);
+          unaff_r10 = unaff_r10 + (uint)*(byte *)(uVar1 + 0x3c550);
+          unaff_r11 = (uint)(short)((short)unaff_r11 + 1);
         }
       }
       else {
-        _DAT_0003c6e4 = (ushort)(1 << ((byte)uVar1 & 0xf)) | _DAT_0003c6e4;
+        IO16(0x3c6e4) = (ushort)(1 << ((byte)uVar1 & 0xf)) | IO16(0x3c6e4);
         if (*(short *)(iVar4 + param_2) != 0xff) {
-          DAT_0003c6f3 = DAT_0003c6f3 + '\x01';
+          IO8(0x3c6f3) = IO8(0x3c6f3) + '\x01';
         }
       }
     }
@@ -67,8 +68,8 @@ accumulate_range_masked_values(short param_1,int param_2,short param_3,short par
   } while ((int)uVar1 < 0x10);
   uVar3 = divide_two_integers(sVar6,sVar5);
   if (param_6 == 0) {
-    uVar2 = compute_signed_half_sum(caller_r11,caller_r10);
-    DAT_0003c6f5 = (uint8_t)uVar2;
+    uVar2 = compute_signed_half_sum(unaff_r11,unaff_r10);
+    IO8(0x3c6f5) = (undefined1)uVar2;
   }
   return uVar3;
 }

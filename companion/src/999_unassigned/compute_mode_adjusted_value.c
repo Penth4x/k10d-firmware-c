@@ -11,37 +11,38 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint compute_mode_adjusted_value(uint param_1)
 
 {
   int iVar1;
   
-  if (DAT_0003c444 == '\0') {
-    if (DAT_0003c575 < 0x55) {
-      param_1 = DAT_0003c576 + 8;
+  if (IO8(0x3c444) == '\0') {
+    if (IO8(0x3c575) < 0x55) {
+      param_1 = IO8(0x3c576) + 8;
     }
   }
-  else if (DAT_0003c444 == '\x01') {
-    if ((DAT_0003c127 & 8) != 0) {
-      param_1 = DAT_0003c576 + 8;
+  else if (IO8(0x3c444) == '\x01') {
+    if ((IO8(0x3c127) & 8) != 0) {
+      param_1 = IO8(0x3c576) + 8;
     }
   }
-  else if (DAT_0003c444 == '\x03') {
-    if (((DAT_0003c127 & 0x20) == 0) && ((DAT_0003c127 & 0x10) == 0)) {
-      if (DAT_0003c576 < 0x6d) {
-        iVar1 = 0x6c - (uint)DAT_0003c576;
+  else if (IO8(0x3c444) == '\x03') {
+    if (((IO8(0x3c127) & 0x20) == 0) && ((IO8(0x3c127) & 0x10) == 0)) {
+      if (IO8(0x3c576) < 0x6d) {
+        iVar1 = 0x6c - (uint)IO8(0x3c576);
       }
       else {
         iVar1 = 0;
       }
-      param_1 = (uint)DAT_0003c576 + iVar1 / 2 + 8;
+      param_1 = (uint)IO8(0x3c576) + iVar1 / 2 + 8;
     }
     else {
-      param_1 = ((DAT_0003c119 & 0xf0) >> 2) + 0x4c;
+      param_1 = ((IO8(0x3c119) & 0xf0) >> 2) + 0x4c;
     }
-    if ((int)(uint)DAT_0003c577 < (int)param_1) {
-      param_1 = (uint)DAT_0003c577;
+    if ((int)(uint)IO8(0x3c577) < (int)param_1) {
+      param_1 = (uint)IO8(0x3c577);
     }
   }
   return param_1;

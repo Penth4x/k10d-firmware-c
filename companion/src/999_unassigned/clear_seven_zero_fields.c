@@ -11,18 +11,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_seven_zero_fields(void)
 
 {
-  DAT_0003c319 = 0;
-  DAT_0003c318 = 0;
-  DAT_0003c320 = 0;
-  DAT_0003c31a = 0;
-  _DAT_0003c280 = 0;
-  _DAT_0003c314 = 0;
-  _DAT_0003c310 = 0;
+  IO8(0x3c319) = 0;
+  IO8(0x3c318) = 0;
+  IO8(0x3c320) = 0;
+  IO8(0x3c31a) = 0;
+  IO32(0x3c280) = 0;
+  IO32(0x3c314) = 0;
+  IO32(0x3c310) = 0;
   return;
 }

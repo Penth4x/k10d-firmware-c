@@ -11,25 +11,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_by_mode_index(void)
 
 {
-  switch(DAT_0003c447) {
+  switch(IO8(0x3c447)) {
   case 0:
-    DAT_0003c4bb = DAT_0003c4bb | 2;
+    IO8(0x3c4bb) = IO8(0x3c4bb) | 2;
     break;
   case 1:
-    DAT_0003c4bf = DAT_0003c4bf | 2;
-    DAT_0003c4bb = DAT_0003c4bb | 2;
+    IO8(0x3c4bf) = IO8(0x3c4bf) | 2;
+    IO8(0x3c4bb) = IO8(0x3c4bb) | 2;
     break;
   case 2:
   case 3:
-    DAT_0003c4bf = DAT_0003c4bf | 0x10;
+    IO8(0x3c4bf) = IO8(0x3c4bf) | 0x10;
     break;
   case 4:
   case 5:
-    DAT_0003c4b7 = DAT_0003c4b7 | 0x10;
+    IO8(0x3c4b7) = IO8(0x3c4b7) | 0x10;
   }
   return;
 }

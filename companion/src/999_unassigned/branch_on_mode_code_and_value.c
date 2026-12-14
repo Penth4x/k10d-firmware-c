@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,49 +24,49 @@ void branch_on_mode_code_and_value(void)
   uint uVar1;
   int iVar2;
   
-  iVar2 = (uint)DAT_0003c105 * 0x100 + (uint)DAT_0003c106;
-  DAT_0003cd63 = DAT_0003c12a;
-  DAT_0003cd62 = 4;
-  _DAT_0003cd68 = (uint)&DAT_000fb118;
+  iVar2 = (uint)IO8(0x3c105) * 0x100 + (uint)IO8(0x3c106);
+  IO8(0x3cd63) = IO8(0x3c12a);
+  IO8(0x3cd62) = 4;
+  IO32(0x3cd68) = (uint32_t)(&DAT_000fb118);
   lookup_next_byte_in_table((void *)&DAT_0003c117);
   uVar1 = 0;
   do {
-    if ((&DAT_000fb27b)[uVar1] == DAT_0003c12a) {
-      DAT_0003cd62 = (&DAT_000fb278)[uVar1];
-      _DAT_0003cd68 = (uint)(&PTR_DAT_000fb22c)[uVar1];
-      DAT_0003cd63 = DAT_0003c106;
+    if ((&DAT_000fb27b)[uVar1] == IO8(0x3c12a)) {
+      IO8(0x3cd62) = (&DAT_000fb278)[uVar1];
+      IO32(0x3cd68) = (uint32_t)((&PTR_DAT_000fb22c)[uVar1]);
+      IO8(0x3cd63) = IO8(0x3c106);
       lookup_next_byte_in_table((void *)&DAT_0003c117);
       break;
     }
     uVar1 = uVar1 + 1 & 0xff;
   } while (uVar1 < 3);
-  if ((DAT_0003c12a == 5) || (DAT_0003c12a == 7)) {
-    DAT_0003cd63 = DAT_0003c106;
-    if (DAT_0003c105 == 5) {
-      DAT_0003cd62 = 0xc;
-      _DAT_0003cd68 = (uint)&DAT_000fb140;
+  if ((IO8(0x3c12a) == 5) || (IO8(0x3c12a) == 7)) {
+    IO8(0x3cd63) = IO8(0x3c106);
+    if (IO8(0x3c105) == 5) {
+      IO8(0x3cd62) = 0xc;
+      IO32(0x3cd68) = (uint32_t)(&DAT_000fb140);
     }
     else {
-      DAT_0003cd62 = 0xe;
-      _DAT_0003cd68 = (uint)&DAT_000fb132;
+      IO8(0x3cd62) = 0xe;
+      IO32(0x3cd68) = (uint32_t)(&DAT_000fb132);
     }
     lookup_next_byte_in_table((void *)&DAT_0003c116);
   }
-  else if (DAT_0003c12a == 4) {
+  else if (IO8(0x3c12a) == 4) {
     if (iVar2 == 0x4488) {
-      DAT_0003c117 = 0x87;
+      IO8(0x3c117) = 0x87;
     }
   }
-  else if (DAT_0003c12a == 6) {
+  else if (IO8(0x3c12a) == 6) {
     if (iVar2 == 0x448a) {
-      DAT_0003c117 = 0x87;
+      IO8(0x3c117) = 0x87;
     }
     else if (iVar2 == 0x448c) {
-      DAT_0003c117 = 0x89;
+      IO8(0x3c117) = 0x89;
     }
   }
-  else if (DAT_0003c12a == 9) {
-    DAT_0003c115 = 0x73;
+  else if (IO8(0x3c12a) == 9) {
+    IO8(0x3c115) = 0x73;
   }
   return;
 }

@@ -13,22 +13,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void write_conditional_byte_to_0x89(void)
 
 {
-  if ((((DAT_0003c126 & 0x20) != 0) && ((DAT_0003c143 & 0x40) != 0)) && ((DAT_00000008 & 2) != 0)) {
-    if ((DAT_0003c003 & 0x10) == 0) {
-      DAT_0003c13c = 0x53;
+  byte bVar1;
+  
+  if ((((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) &&
+     (bVar1 = IO8(0x8), (bVar1 & 2) != 0)) {
+    if ((IO8(0x3c003) & 0x10) == 0) {
+      IO8(0x3c13c) = 0x53;
     }
-    else if (DAT_0003c060 == '\x03') {
-      DAT_0003c13c = DAT_0003c1ef;
+    else if (IO8(0x3c060) == '\x03') {
+      IO8(0x3c13c) = IO8(0x3c1ef);
     }
-    else if (DAT_0003c060 == '\x02') {
-      DAT_0003c13c = DAT_0003c1ee;
+    else if (IO8(0x3c060) == '\x02') {
+      IO8(0x3c13c) = IO8(0x3c1ee);
     }
     else {
-      DAT_0003c13c = 0x53;
+      IO8(0x3c13c) = 0x53;
     }
     send_two_byte_command_with_payload(0x89,0x24,(void *)&DAT_0003c13c,1);
   }

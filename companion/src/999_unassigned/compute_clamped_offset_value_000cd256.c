@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,19 +23,19 @@ ushort compute_clamped_offset_value_000cd256(void)
   ushort uVar1;
   
   uVar1 = 0;
-  if (((DAT_0003cb80 & 1) != 0) && (uVar1 = (ushort)DAT_0003f4b0, DAT_0003f4b0 != 0)) {
-    uVar1 = uVar1 + DAT_0003ce12;
-    if ((DAT_0003f2d8 & 0x10) != 0) {
-      uVar1 = uVar1 + DAT_0003ce12;
+  if (((IO8(0x3cb80) & 1) != 0) && (uVar1 = (ushort)IO8(0x3f4b0), IO8(0x3f4b0) != 0)) {
+    uVar1 = uVar1 + IO8(0x3ce12);
+    if ((IO8(0x3f2d8) & 0x10) != 0) {
+      uVar1 = uVar1 + IO8(0x3ce12);
     }
-    if (uVar1 < _DAT_0003cc30) {
+    if (uVar1 < IO16(0x3cc30)) {
       uVar1 = 0;
     }
     else {
       if (0xff < uVar1) {
         uVar1 = 0xff;
       }
-      DAT_0003ce13 = (uint8_t)uVar1;
+      IO8(0x3ce13) = (undefined1)uVar1;
     }
   }
   return uVar1;

@@ -13,16 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t clear_flag_and_call_two_routines_000d1d30(uint32_t param_1)
 
 {
-  if ((DAT_0003ce05 & 1) != 0) {
-    if ((DAT_0003c128 & 0x40) == 0) {
-      DAT_0003ce05 = DAT_0003ce05 & 0xef;
+  if ((IO8(0x3ce05) & 1) != 0) {
+    if ((IO8(0x3c128) & 0x40) == 0) {
+      IO8(0x3ce05) = IO8(0x3ce05) & 0xef;
       clear_status_flag_bits_000cca22();
       clear_flag_if_check_zero();
-      DAT_0003ce01 = DAT_0003ce01 & 0xfe;
+      IO8(0x3ce01) = IO8(0x3ce01) & 0xfe;
     }
     param_1 = 0xd;
   }

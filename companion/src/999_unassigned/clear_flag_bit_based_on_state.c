@@ -12,16 +12,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_bit_based_on_state(void)
 
 {
-  if ((DAT_0003c440 == '\x06') && ((DAT_0003c028 & 2) == 0)) {
-    if ((DAT_0003f327 & 1) == 0) {
-      DAT_0003c4bb = DAT_0003c4bb & 0xfe;
+  if ((IO8(0x3c440) == '\x06') && ((IO8(0x3c028) & 2) == 0)) {
+    if ((IO8(0x3f327) & 1) == 0) {
+      IO8(0x3c4bb) = IO8(0x3c4bb) & 0xfe;
     }
     else {
-      DAT_0003c4b8 = DAT_0003c4b8 & 0xfd;
+      IO8(0x3c4b8) = IO8(0x3c4b8) & 0xfd;
     }
   }
   return;

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Removing unreachable block (ram,0x000d5690) */
 /* WARNING: Removing unreachable block (ram,0x000d5698) */
@@ -19,13 +20,15 @@
 void wait_if_flag_is_two(void)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
-  if ((DAT_00000484 & 3) == 2) {
-    iVar1 = 8;
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
+    iVar2 = 8;
     do {
-      iVar1 = iVar1 + -1;
-    } while (iVar1 != 0);
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
   }
   return;
 }

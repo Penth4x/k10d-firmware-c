@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_two_state_flags_and_act(void)
 
@@ -23,23 +24,23 @@ void check_two_state_flags_and_act(void)
   bool bVar1;
   bool bVar2;
   
-  if ((((DAT_0003c127 & 0x80) != 0) && ((DAT_0003c114 & 0x40) != 0)) && ((DAT_0003c023 & 1) == 0)) {
+  if ((((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c114) & 0x40) != 0)) && ((IO8(0x3c023) & 1) == 0)) {
     bVar1 = false;
-    if (((DAT_0003c130 & 0x80) == 0) && ((DAT_0003c02f & 1) == 0)) {
+    if (((IO8(0x3c130) & 0x80) == 0) && ((IO8(0x3c02f) & 1) == 0)) {
       clear_bit7_and_call_helper();
-      DAT_0003c130 = DAT_0003c130 | 0x80;
+      IO8(0x3c130) = IO8(0x3c130) | 0x80;
       update_status_byte_and_send_000e1b62();
       bVar1 = true;
     }
     bVar2 = false;
-    if ((DAT_0003c128 & 0x80) != 0) {
-      if ((DAT_0003c12d & 4) == 0) {
-        DAT_0003c123 = DAT_0003c123 & 0xbf;
+    if ((IO8(0x3c128) & 0x80) != 0) {
+      if ((IO8(0x3c12d) & 4) == 0) {
+        IO8(0x3c123) = IO8(0x3c123) & 0xbf;
       }
-      else if (((DAT_0003c123 & 0x40) == 0) && ((DAT_0003c02f & 1) == 0)) {
+      else if (((IO8(0x3c123) & 0x40) == 0) && ((IO8(0x3c02f) & 1) == 0)) {
         clear_bit7_and_call_helper();
         check_key_enabled_and_dispatch(0xda);
-        DAT_0003c123 = DAT_0003c123 | 0x40;
+        IO8(0x3c123) = IO8(0x3c123) | 0x40;
         bVar2 = true;
       }
     }

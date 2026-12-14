@@ -4,14 +4,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e5524(void)
 
 {
-  DAT_0000009a = 0x10;
-  DAT_0000009b = 0;
-  DAT_00000098 = 0;
+  byte bVar1;
+  
+  IO8(0x9a) = 0x10;
+  IO8(0x9b) = 0;
+  IO8(0x98) = 0;
   dispatch_mode_transition_000dfc72(0,0);
-  DAT_00000009 = DAT_00000009 | 0x40;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 | 0x40;
   return;
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void process_flagged_buffer_groups(void)
 
@@ -21,40 +22,40 @@ void process_flagged_buffer_groups(void)
   int iVar2;
   int iStack_1c;
   
-  DAT_0003cbef = DAT_0003cbef | 0x80;
+  IO8(0x3cbef) = IO8(0x3cbef) | 0x80;
   iVar1 = 0;
   iStack_1c = 4;
   iVar2 = 0;
   do {
     if ((*(byte *)(iVar1 + 0x3cb81) & 0x10) != 0) {
       populate_global_state_from_index(iVar1);
-      DAT_0003ccd6 = *(uint8_t *)(iVar1 + 0x3ccdc);
+      IO8(0x3ccd6) = *(undefined1 *)(iVar1 + 0x3ccdc);
       clamp_and_store_byte_000d2730();
-      fill_two_entry_blocks((void *)(iVar2 + 0x3d000));
+      fill_two_entry_blocks((uint16_t *)(iVar2 + 0x3d000));
     }
     if ((*(byte *)(iVar1 + 0x3cb82) & 0x10) != 0) {
       populate_global_state_from_index(iVar1 + 1);
-      DAT_0003ccd6 = *(uint8_t *)(iVar1 + 0x3ccdd);
+      IO8(0x3ccd6) = *(undefined1 *)(iVar1 + 0x3ccdd);
       clamp_and_store_byte_000d2730();
-      fill_two_entry_blocks((void *)(iVar2 + 0x3d080));
+      fill_two_entry_blocks((uint16_t *)(iVar2 + 0x3d080));
     }
     if ((*(byte *)(iVar1 + 0x3cb83) & 0x10) != 0) {
       populate_global_state_from_index(iVar1 + 2);
-      DAT_0003ccd6 = *(uint8_t *)(iVar1 + 0x3ccde);
+      IO8(0x3ccd6) = *(undefined1 *)(iVar1 + 0x3ccde);
       clamp_and_store_byte_000d2730();
-      fill_two_entry_blocks((void *)(iVar2 + 0x3d100));
+      fill_two_entry_blocks((uint16_t *)(iVar2 + 0x3d100));
     }
     if ((*(byte *)(iVar1 + 0x3cb84) & 0x10) != 0) {
       populate_global_state_from_index(iVar1 + 3);
-      DAT_0003ccd6 = *(uint8_t *)(iVar1 + 0x3ccdf);
+      IO8(0x3ccd6) = *(undefined1 *)(iVar1 + 0x3ccdf);
       clamp_and_store_byte_000d2730();
-      fill_two_entry_blocks((void *)(iVar2 + 0x3d180));
+      fill_two_entry_blocks((uint16_t *)(iVar2 + 0x3d180));
     }
     if (((&DAT_0003cb85)[iVar1] & 0x10) != 0) {
       populate_global_state_from_index(iVar1 + 4);
-      DAT_0003ccd6 = *(uint8_t *)(iVar1 + 0x3cce0);
+      IO8(0x3ccd6) = *(undefined1 *)(iVar1 + 0x3cce0);
       clamp_and_store_byte_000d2730();
-      fill_two_entry_blocks((void *)(iVar2 + 0x3d200));
+      fill_two_entry_blocks((uint16_t *)(iVar2 + 0x3d200));
     }
     iVar1 = iVar1 + 5;
     iVar2 = iVar2 + 0x280;

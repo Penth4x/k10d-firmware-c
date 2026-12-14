@@ -4,25 +4,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000d9e2c(void)
 
 {
-  DAT_0003c589 = DAT_0003c589 & 0xfe;
-  DAT_0003c588 = DAT_0003c588 & 0xf7;
+  IO8(0x3c589) = IO8(0x3c589) & 0xfe;
+  IO8(0x3c588) = IO8(0x3c588) & 0xf7;
   FUN_000da752();
-  if ((DAT_0003c193 & 1) == 0) {
-    DAT_0003c18d = 0;
-    DAT_0003c18e = 0;
-    DAT_0003c18f = 0;
-    DAT_0003c190 = 0;
-    DAT_0003c191 = 0;
-    DAT_00000420 = 0;
+  if ((IO8(0x3c193) & 1) == 0) {
+    IO8(0x3c18d) = 0;
+    IO8(0x3c18e) = 0;
+    IO8(0x3c18f) = 0;
+    IO8(0x3c190) = 0;
+    IO8(0x3c191) = 0;
+    IO8(0x420) = 0;
     write_nibble_to_ram_region(4);
-    if ((DAT_0003c004 & 2) == 0) {
-      _DAT_0003c57a = 0;
+    if ((IO8(0x3c004) & 2) == 0) {
+      IO16(0x3c57a) = 0;
     }
     else {
       wait_for_flag_and_set_bits();

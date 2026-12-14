@@ -13,24 +13,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char increment_counter_and_flag(uint8_t *param_1)
 
 {
-  int iVar1;
-  uint8_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined1 uVar3;
   
-  bRam00000000 = bRam00000000 | 8;
-  DAT_00000003 = DAT_00000003 & 0xef;
-  iVar1 = poll_flag_and_set_state(5);
-  if (iVar1 == 0) {
-    DAT_00000003 = DAT_00000003 | 0x10;
-    uVar2 = wait_and_write_byte_000e0fec(0xff);
-    *param_1 = uVar2;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 8;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 0xef;
+  iVar2 = poll_flag_and_set_state(5);
+  if (iVar2 == 0) {
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 | 0x10;
+    uVar3 = wait_and_write_byte_000e0fec(0xff);
+    *param_1 = uVar3;
     poll_flag_and_set_status(5);
   }
-  if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + '@';
+  if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + '@';
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

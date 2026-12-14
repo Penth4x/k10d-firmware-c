@@ -22,22 +22,22 @@
 uint32_t clear_bit_and_dispatch_state(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
   check_flag_and_call_helper_000e7944();
-  DAT_0003ce06 = DAT_0003ce06 & 0xfe;
-  if ((_DAT_0003cf0a & 8) == 0) {
-    if (((DAT_0003cf09 & 8) == 0) && (call_subroutine_with_arg_two(), (DAT_0003cf09 & 0x30) == 0)) {
+  IO8(0x3ce06) = IO8(0x3ce06) & 0xfe;
+  if ((IO16(0x3cf0a) & 8) == 0) {
+    if (((IO8(0x3cf09) & 8) == 0) && (call_subroutine_with_arg_two(), (IO8(0x3cf09) & 0x30) == 0)) {
       call_subroutine_with_arg_4();
     }
-    clear_bit3_and_halt(_DAT_0003cf0a | 0xf88);
+    clear_bit3_and_halt(IO16(0x3cf0a) | 0xf88);
     IO16(0x78) = 0x1000;
     call_d05b8_with_fffb();
-    if (((DAT_0003f284 & 0x80) == 0) && ((DAT_0003cf03 & 1) == 0)) {
+    if (((IO8(0x3f284) & 0x80) == 0) && ((IO8(0x3cf03) & 1) == 0)) {
       wait_for_status_bits_and_copy();
     }
-    _DAT_0003cf0a = _DAT_0003cf0a | 8;
+    IO16(0x3cf0a) = IO16(0x3cf0a) | 8;
     uVar1 = 6;
   }
   return uVar1;

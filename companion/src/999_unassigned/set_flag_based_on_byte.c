@@ -9,17 +9,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void set_flag_based_on_byte(void)
 
 {
-  if (DAT_0003c129 == '\x01') {
-    _DAT_0003c126 = 2;
+  if (IO8(0x3c129) == '\x01') {
+    IO16(0x3c126) = 2;
   }
   else {
-    _DAT_0003c126 = 4;
+    IO16(0x3c126) = 4;
   }
   return;
 }

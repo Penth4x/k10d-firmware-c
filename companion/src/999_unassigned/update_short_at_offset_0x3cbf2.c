@@ -14,23 +14,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_short_at_offset_0x3cbf2(int param_1)
 
 {
-  if ((DAT_0003cc90 == '\0') && (((DAT_0003cb80 & 8) == 0 || ((DAT_0003ce07 & 8) != 0)))) {
+  if ((IO8(0x3cc90) == '\0') && (((IO8(0x3cb80) & 8) == 0 || ((IO8(0x3ce07) & 8) != 0)))) {
     param_1 = param_1 * 2;
-    _DAT_0003cc82 = *(ushort *)(param_1 + 0x3cbf2);
-    if (((DAT_0003ce07 & 8) == 0) || ((DAT_0003ce08 & 0x40) != 0)) {
-      _DAT_0003cc80 = *(ushort *)(param_1 + 0x3cbf2);
+    IO16(0x3cc82) = *(ushort *)(param_1 + 0x3cbf2);
+    if (((IO8(0x3ce07) & 8) == 0) || ((IO8(0x3ce08) & 0x40) != 0)) {
+      IO16(0x3cc80) = *(ushort *)(param_1 + 0x3cbf2);
     }
     else {
-      _DAT_0003cc84 = (short)((int)(short)_DAT_0003cc80 + (int)(short)_DAT_0003cc82 >> 1);
-      if ((((DAT_0003f259 & 8) != 0) && (_DAT_0003cc84 < 1)) &&
-         ((short)(_DAT_0003cc80 ^ _DAT_0003cc82) < 0)) {
-        *(short *)(param_1 + 0x3cbf2) = _DAT_0003cc84;
+      IO16(0x3cc84) = (short)((int)(short)IO16(0x3cc80) + (int)(short)IO16(0x3cc82) >> 1);
+      if ((((IO8(0x3f259) & 8) != 0) && (IO16(0x3cc84) < 1)) &&
+         ((short)(IO16(0x3cc80) ^ IO16(0x3cc82)) < 0)) {
+        *(short *)(param_1 + 0x3cbf2) = IO16(0x3cc84);
       }
     }
   }

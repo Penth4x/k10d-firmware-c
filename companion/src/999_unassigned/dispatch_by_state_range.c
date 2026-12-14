@@ -11,31 +11,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_by_state_range(void)
 
 {
-  if ((0x2f < DAT_0003c219) && (DAT_0003c219 < 0x40)) {
+  if ((0x2f < IO8(0x3c219)) && (IO8(0x3c219) < 0x40)) {
     FUN_000e238a();
   }
-  if ((0x1f < DAT_0003c219) && (DAT_0003c219 < 0x30)) {
+  if ((0x1f < IO8(0x3c219)) && (IO8(0x3c219) < 0x30)) {
     dispatch_table_entry();
   }
-  if ((0xf < DAT_0003c219) && (DAT_0003c219 < 0x20)) {
+  if ((0xf < IO8(0x3c219)) && (IO8(0x3c219) < 0x20)) {
     dispatch_on_state_word();
     dispatch_on_state_byte_000e9924();
   }
-  if ((7 < DAT_0003c219) && (DAT_0003c219 < 0x10)) {
+  if ((7 < IO8(0x3c219)) && (IO8(0x3c219) < 0x10)) {
     dispatch_on_byte_flag_000e9798();
     dispatch_state_transition_000e9812();
   }
-  if ((1 < DAT_0003c219) && (DAT_0003c219 < 8)) {
+  if ((1 < IO8(0x3c219)) && (IO8(0x3c219) < 8)) {
     process_command_stream();
   }
-  if ((DAT_0003c219 == 0) || (DAT_0003c219 == 1)) {
+  if ((IO8(0x3c219) == 0) || (IO8(0x3c219) == 1)) {
     dispatch_on_byte_flag_000e9798();
   }
-  if ((0xef < DAT_0003c219) && (DAT_0003c219 < 0xf4)) {
+  if ((0xef < IO8(0x3c219)) && (IO8(0x3c219) < 0xf4)) {
     poll_status_and_transfer_bytes();
   }
   return;

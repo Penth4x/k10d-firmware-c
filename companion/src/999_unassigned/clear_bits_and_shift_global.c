@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_bits_and_shift_global(void)
 
 {
-  DAT_0003ce04 = DAT_0003ce04 & 0x9f;
-  _DAT_0003ce26 = (ushort)DAT_0003f4a3 << 8;
+  IO8(0x3ce04) = IO8(0x3ce04) & 0x9f;
+  IO16(0x3ce26) = (ushort)IO8(0x3f4a3) << 8;
   return;
 }

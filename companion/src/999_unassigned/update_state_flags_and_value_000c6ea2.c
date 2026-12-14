@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_state_flags_and_value_000c6ea2(void)
 
@@ -19,7 +20,6 @@ void update_state_flags_and_value_000c6ea2(void)
   bool bVar1;
   uint uVar2;
   int iVar3;
-  uintptr_t sp;
   uint auStack_34 [12];
   int iVar4;
   
@@ -27,15 +27,15 @@ void update_state_flags_and_value_000c6ea2(void)
   do {
     iVar3 = iVar4 + -4;
     bVar1 = 3 < iVar4;
-    *(uint32_t *)((int)auStack_34 + iVar4) = *(uint32_t *)((int)&PTR_LAB_000fa138 + iVar4);
+    *(undefined4 *)((int)auStack_34 + iVar4) = *(undefined4 *)((int)&PTR_LAB_000fa138 + iVar4);
     iVar4 = iVar3;
   } while (bVar1 && iVar3 != 0);
-  uVar2 = (uint)DAT_0003c468;
-  if ((DAT_0003c035 & 8) == 0) {
-    if ((DAT_0003c4d5 & 1) == 0) {
-      DAT_0003c4d5 = DAT_0003c4d5 | 1;
-      if (DAT_0003c3b8 == '\0') {
-        DAT_0003c4de = DAT_0003c4de | 0x80;
+  uVar2 = (uint)IO8(0x3c468);
+  if ((IO8(0x3c035) & 8) == 0) {
+    if ((IO8(0x3c4d5) & 1) == 0) {
+      IO8(0x3c4d5) = IO8(0x3c4d5) | 1;
+      if (IO8(0x3c3b8) == '\0') {
+        IO8(0x3c4de) = IO8(0x3c4de) | 0x80;
       }
       if (uVar2 == 0) {
         uVar2 = 6;
@@ -44,13 +44,13 @@ void update_state_flags_and_value_000c6ea2(void)
         uVar2 = auStack_34[uVar2];
       }
     }
-    DAT_0003c4d5 = DAT_0003c4d5 | 0x4e;
+    IO8(0x3c4d5) = IO8(0x3c4d5) | 0x4e;
   }
   else {
-    DAT_0003c4d5 = DAT_0003c4d5 & 0xfe;
+    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xfe;
   }
   if (uVar2 != 0xff) {
-    DAT_0003c468 = (byte)uVar2;
+    IO8(0x3c468) = (byte)uVar2;
   }
   return;
 }

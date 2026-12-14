@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_and_set_flag_pair(void)
 
 {
-  if ((((DAT_0003c127 & 0x80) != 0) && ((DAT_0003c128 & 0x80) != 0)) && ((DAT_0003c133 & 1) == 0)) {
-    DAT_0003c133 = 3;
+  if ((((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c128) & 0x80) != 0)) && ((IO8(0x3c133) & 1) == 0)) {
+    IO8(0x3c133) = 3;
     check_key_and_dispatch(0xb9,3);
   }
   return;

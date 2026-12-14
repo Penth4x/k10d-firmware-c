@@ -10,10 +10,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void write_halfword_to_array_000df26e(int param_1,uint16_t param_2)
 
 {
-  *(uint16_t *)(param_1 * 2 + 0x3e000) = param_2;
+  *(undefined2 *)(param_1 * 2 + 0x3e000) = param_2;
   return;
 }

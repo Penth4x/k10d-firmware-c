@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Instruction at (ram,0x000c8d4a) overlaps instruction at (ram,0x000c8d48)
     */
@@ -23,53 +24,53 @@ void compute_state_from_mode_index(void)
 {
   byte bVar1;
   
-  bVar1 = DAT_0003c382;
-  switch(DAT_0003c440) {
+  bVar1 = IO8(0x3c382);
+  switch(IO8(0x3c440)) {
   case 0:
-    DAT_0003c370 = 2;
-    DAT_0003c371 = DAT_0003c371 & 0xe0 | DAT_0003c444 & 0x1f;
-    bVar1 = DAT_0003c382 & 7 | DAT_0003c444 << 3;
-    if (((DAT_0003c3bd == '\x01') || (DAT_0003c3bd == '\x02')) || (DAT_0003c3bd == '\x03')) {
+    IO8(0x3c370) = 2;
+    IO8(0x3c371) = IO8(0x3c371) & 0xe0 | IO8(0x3c444) & 0x1f;
+    bVar1 = IO8(0x3c382) & 7 | IO8(0x3c444) << 3;
+    if (((IO8(0x3c3bd) == '\x01') || (IO8(0x3c3bd) == '\x02')) || (IO8(0x3c3bd) == '\x03')) {
       bVar1 = bVar1 | 3;
     }
     break;
   case 1:
-    DAT_0003c370 = 3;
-    DAT_0003c371 = DAT_0003c371 & 0xe0;
-    bVar1 = DAT_0003c382 & 7 | 3;
+    IO8(0x3c370) = 3;
+    IO8(0x3c371) = IO8(0x3c371) & 0xe0;
+    bVar1 = IO8(0x3c382) & 7 | 3;
     break;
   case 2:
-    DAT_0003c370 = 5;
-    bVar1 = DAT_0003c382 | 1;
+    IO8(0x3c370) = 5;
+    bVar1 = IO8(0x3c382) | 1;
     break;
   case 3:
-    DAT_0003c370 = 4;
-    bVar1 = DAT_0003c382 | 2;
+    IO8(0x3c370) = 4;
+    bVar1 = IO8(0x3c382) | 2;
     break;
   case 4:
-    DAT_0003c370 = 7;
+    IO8(0x3c370) = 7;
     break;
   case 5:
-    DAT_0003c370 = 6;
+    IO8(0x3c370) = 6;
     break;
   case 6:
-    DAT_0003c370 = 0xf;
-    bVar1 = DAT_0003c382 | 3;
+    IO8(0x3c370) = 0xf;
+    bVar1 = IO8(0x3c382) | 3;
     break;
   case 7:
-    DAT_0003c370 = 0xd;
+    IO8(0x3c370) = 0xd;
     break;
   case 8:
-    DAT_0003c370 = 8;
-    if ((DAT_0003c4de & 1) == 0) {
-      if ((DAT_0003c4df & 8) != 0) {
-        DAT_0003c370 = 0x10;
-        bVar1 = DAT_0003c382 | 1;
+    IO8(0x3c370) = 8;
+    if ((IO8(0x3c4de) & 1) == 0) {
+      if ((IO8(0x3c4df) & 8) != 0) {
+        IO8(0x3c370) = 0x10;
+        bVar1 = IO8(0x3c382) | 1;
       }
     }
     else {
-      DAT_0003c370 = 9;
-      bVar1 = DAT_0003c382 | 1;
+      IO8(0x3c370) = 9;
+      bVar1 = IO8(0x3c382) | 1;
     }
     break;
   case 9:
@@ -80,27 +81,27 @@ void compute_state_from_mode_index(void)
   case 0xe:
   case 0xf:
   case 0x10:
-    DAT_0003c370 = 10;
-    bVar1 = DAT_0003c382 | 3;
+    IO8(0x3c370) = 10;
+    bVar1 = IO8(0x3c382) | 3;
     break;
   case 0x11:
-    DAT_0003c370 = 0xb;
-    if ((DAT_0003c4de & 1) == 0) {
-      bVar1 = DAT_0003c382 | 2;
-      if ((DAT_0003c4df & 8) != 0) {
-        DAT_0003c370 = 0x11;
-        bVar1 = DAT_0003c382 | 3;
+    IO8(0x3c370) = 0xb;
+    if ((IO8(0x3c4de) & 1) == 0) {
+      bVar1 = IO8(0x3c382) | 2;
+      if ((IO8(0x3c4df) & 8) != 0) {
+        IO8(0x3c370) = 0x11;
+        bVar1 = IO8(0x3c382) | 3;
       }
     }
     else {
-      DAT_0003c370 = 0xc;
-      bVar1 = DAT_0003c382 | 3;
+      IO8(0x3c370) = 0xc;
+      bVar1 = IO8(0x3c382) | 3;
     }
     break;
   case 0xff:
-    DAT_0003c370 = 1;
-    DAT_0003c371 = DAT_0003c371 & 0xe0 | DAT_0003c444 + 4 & 0x1f;
-    bVar1 = (DAT_0003c444 + 4) * '\b' | DAT_0003c382 & 7 | 3;
+    IO8(0x3c370) = 1;
+    IO8(0x3c371) = IO8(0x3c371) & 0xe0 | IO8(0x3c444) + 4 & 0x1f;
+    bVar1 = (IO8(0x3c444) + 4) * '\b' | IO8(0x3c382) & 7 | 3;
     break;
   default:
   case 0x12:
@@ -340,10 +341,10 @@ void compute_state_from_mode_index(void)
   case 0xfc:
   case 0xfd:
   case 0xfe:
-    DAT_0003c370 = 3;
-    DAT_0003c371 = DAT_0003c371 & 0xe0;
-    bVar1 = DAT_0003c382 & 7 | 3;
+    IO8(0x3c370) = 3;
+    IO8(0x3c371) = IO8(0x3c371) & 0xe0;
+    bVar1 = IO8(0x3c382) & 7 | 3;
   }
-  DAT_0003c382 = bVar1;
+  IO8(0x3c382) = bVar1;
   return;
 }

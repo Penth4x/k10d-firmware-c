@@ -16,35 +16,46 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t read_five_words_with_status_waits(uint16_t *param_1)
 
 {
-  uint16_t uVar1;
-  uint uVar2;
-  uint32_t uVar3;
+  byte bVar1;
+  undefined1 uVar2;
+  undefined2 uVar3;
+  uint uVar4;
+  undefined4 uVar5;
   
-  uVar1 = _DAT_0003cf08;
-  DAT_00000071 = (uint8_t)_DAT_0003cf08;
-  uVar2 = wait_flag_and_return_masked_value();
-  *param_1 = (short)uVar2;
-  do {
-  } while ((DAT_00000070 & 8) == 0);
-  DAT_00000071 = (uint8_t)((ushort)uVar1 >> 8);
-  uVar2 = wait_flag_and_return_masked_value();
-  param_1[1] = (short)uVar2;
-  uVar2 = wait_flag_and_return_masked_value();
-  param_1[2] = (short)uVar2;
-  do {
-  } while ((DAT_00000070 & 0x10) == 0);
-  uVar2 = wait_flag_and_return_masked_value();
-  param_1[3] = (short)uVar2;
-  uVar2 = wait_flag_and_return_masked_value();
-  param_1[4] = (short)uVar2;
-  do {
-  } while ((DAT_00000070 & 0x10) == 0);
-  uVar3 = (uint32_t)read_fifo_count_and_fill_buffer(4,param_1 + 5);
-  return uVar3;
+  uVar3 = IO16(0x3cf08);
+  IO8(0x71) = (signed char)IO16(0x3cf08);
+  uVar4 = wait_flag_and_return_masked_value();
+  *param_1 = (short)uVar4;
+  bVar1 = IO8(0x70);
+  while ((bVar1 & 8) == 0) {
+    bVar1 = IO8(0x70);
+  }
+  IO8(0x71) = (signed char)((ushort)uVar3 >> 8);
+  uVar4 = wait_flag_and_return_masked_value();
+  param_1[1] = (short)uVar4;
+  uVar4 = wait_flag_and_return_masked_value();
+  param_1[2] = (short)uVar4;
+  bVar1 = IO8(0x70);
+  while ((bVar1 & 0x10) == 0) {
+    bVar1 = IO8(0x70);
+  }
+  uVar2 = IO8(0x71);
+  uVar4 = wait_flag_and_return_masked_value();
+  param_1[3] = (short)uVar4;
+  uVar4 = wait_flag_and_return_masked_value();
+  param_1[4] = (short)uVar4;
+  bVar1 = IO8(0x70);
+  while ((bVar1 & 0x10) == 0) {
+    bVar1 = IO8(0x70);
+  }
+  uVar2 = IO8(0x71);
+  uVar5 = (undefined4)((undefined4)read_fifo_count_and_fill_buffer(4,param_1 + 5));
+  return uVar5;
 }

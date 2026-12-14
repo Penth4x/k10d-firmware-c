@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t dispatch_event_by_code_000d6552(uint32_t param_1)
 
@@ -34,7 +35,7 @@ uint32_t dispatch_event_by_code_000d6552(uint32_t param_1)
     break;
   case 100:
     initialize_buffer_pair();
-    DAT_0003f3f2 = DAT_0003f3f2 & 0xfd;
+    IO8(0x3f3f2) = IO8(0x3f3f2) & 0xfd;
     copy_two_byte_value();
     FUN_000d5b38(100);
     break;

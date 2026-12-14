@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_bit3_clear_counter(void)
 
 {
-  DAT_0003c199 = 0;
-  DAT_0003c198 = DAT_0003c198 | 8;
+  IO8(0x3c199) = 0;
+  IO8(0x3c198) = IO8(0x3c198) | 8;
   return;
 }

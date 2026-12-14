@@ -10,12 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void call_single_function_with_global(void)
 
 {
-  FUN_000d04ba(_DAT_0003ce40);
+  FUN_000d04ba(IO16(0x3ce40));
   return;
 }

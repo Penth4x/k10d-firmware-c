@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_four_bytes_between_dat(void)
 
 {
-  DAT_00000401 = DAT_0003c208;
-  DAT_00000501 = DAT_0003c20a;
-  DAT_00000403 = DAT_0003c209;
-  DAT_00000503 = DAT_0003c20b;
+  IO8(0x401) = IO8(0x3c208);
+  IO8(0x501) = IO8(0x3c20a);
+  IO8(0x403) = IO8(0x3c209);
+  IO8(0x503) = IO8(0x3c20b);
   return;
 }

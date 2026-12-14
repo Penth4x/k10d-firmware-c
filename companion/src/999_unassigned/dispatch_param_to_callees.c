@@ -13,16 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_param_to_callees(uint param_1)
 
 {
-  if (param_1 == _DAT_0003f250) {
+  if (param_1 == IO16(0x3f250)) {
     param_1 = compute_adjusted_value_000d0770(0);
   }
   write_byte_to_ram_and_call_two_routines(0xe,param_1 & 0xffff);
-  busy_wait_on_mode_flag(DAT_0003f48f);
+  busy_wait_on_mode_flag(IO8(0x3f48f));
   return;
 }

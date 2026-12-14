@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t dispatch_event_if_enabled_000e1470(uint param_1)
 
@@ -19,9 +20,9 @@ uint8_t dispatch_event_if_enabled_000e1470(uint param_1)
   bool bVar1;
   
   bVar1 = false;
-  if ((DAT_0003c127 & 0x20) != 0) {
+  if ((IO8(0x3c127) & 0x20) != 0) {
     if ((param_1 == 0xc0) || ((0xc4 < param_1 && (param_1 < 0xcf)))) {
-      bVar1 = (DAT_0003c128 & 0x80) != 0;
+      bVar1 = (IO8(0x3c128) & 0x80) != 0;
     }
     else {
       bVar1 = true;
@@ -32,5 +33,5 @@ uint8_t dispatch_event_if_enabled_000e1470(uint param_1)
     retry_two_times_and_return_status(param_1 & 0xff);
     FUN_000e16d8();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,21 +21,21 @@ void update_timer_state_flags_000d2222(void)
 {
   uint uVar1;
   
-  if (((DAT_0003ce02 & 0x10) == 0) || (DAT_0003cd5c < '\x1a')) {
-    if (((DAT_0003ce02 & 0x20) != 0) && (DAT_0003cd5c < '\x04')) {
-      _DAT_0003cd50 = _DAT_0003cd54;
-      DAT_0003cd5c = '\0';
-      if (0 < _DAT_0003ce5a) {
-        _DAT_0003ce5a = _DAT_0003ce5a - _DAT_0003ce5c;
+  if (((IO8(0x3ce02) & 0x10) == 0) || (IO8(0x3cd5c) < '\x1a')) {
+    if (((IO8(0x3ce02) & 0x20) != 0) && (IO8(0x3cd5c) < '\x04')) {
+      IO16(0x3cd50) = IO16(0x3cd54);
+      IO8(0x3cd5c) = '\0';
+      if (0 < IO16(0x3ce5a)) {
+        IO16(0x3ce5a) = IO16(0x3ce5a) - IO16(0x3ce5c);
       }
-      _DAT_0003ce5c = 0;
-      _DAT_0003ce58 = 0;
+      IO16(0x3ce5c) = 0;
+      IO16(0x3ce58) = 0;
     }
   }
   else {
-    uVar1 = clamp_and_scale_value_000d21a6((int)DAT_0003cd58);
-    if (uVar1 >> 1 < (uint)_DAT_0003cd50) {
-      _DAT_0003ce5a = _DAT_0003ce5c;
+    uVar1 = clamp_and_scale_value_000d21a6((int)IO8(0x3cd58));
+    if (uVar1 >> 1 < (uint)IO16(0x3cd50)) {
+      IO16(0x3ce5a) = IO16(0x3ce5c);
     }
   }
   return;

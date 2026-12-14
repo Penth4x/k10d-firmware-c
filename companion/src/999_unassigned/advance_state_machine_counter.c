@@ -12,42 +12,47 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t advance_state_machine_counter(void)
 
 {
-  uint uVar1;
-  uint32_t uVar2;
+  short sVar1;
+  ushort uVar2;
+  uint uVar3;
+  undefined4 uVar4;
   
-  uVar2 = 0;
-  uVar1 = DAT_0003ce03 & 3;
-  if ((uVar1 != (DAT_0003ce04 & 3)) || (uVar1 == 3)) {
-    if (uVar1 == 3) {
-      if (_DAT_0000005a == 1) {
-        DAT_0003ce03 = DAT_0003ce03 | 0x10;
-        uVar2 = 7;
+  uVar4 = 0;
+  uVar3 = IO8(0x3ce03) & 3;
+  if ((uVar3 != (IO8(0x3ce04) & 3)) || (uVar3 == 3)) {
+    if (uVar3 == 3) {
+      sVar1 = IO16(0x5a);
+      if (sVar1 == 1) {
+        IO8(0x3ce03) = IO8(0x3ce03) | 0x10;
+        uVar4 = 7;
       }
-      else if ((DAT_0003ce08 & 4) != 0) {
-        uVar2 = 7;
+      else if ((IO8(0x3ce08) & 4) != 0) {
+        uVar4 = 7;
       }
     }
     else {
-      if (uVar1 == 2) {
-        if ((DAT_0003ce08 & 4) != 0) {
+      if (uVar3 == 2) {
+        if ((IO8(0x3ce08) & 4) != 0) {
           return 7;
         }
       }
-      else if (uVar1 != 1) {
+      else if (uVar3 != 1) {
         return 0;
       }
-      if (_DAT_0000005a < (byte)(&DAT_0003f2cd)[uVar1]) {
-        DAT_0003ce03 = DAT_0003ce03 + 1;
-        _DAT_0003ce24 = _DAT_0003ce24 << 1;
-        uVar2 = 7;
+      uVar2 = IO16(0x5a);
+      if (uVar2 < (byte)(&DAT_0003f2cd)[uVar3]) {
+        IO8(0x3ce03) = IO8(0x3ce03) + 1;
+        IO16(0x3ce24) = IO16(0x3ce24) << 1;
+        uVar4 = 7;
       }
     }
   }
-  return uVar2;
+  return uVar4;
 }

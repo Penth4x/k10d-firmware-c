@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,7 +22,7 @@ uint load_two_byte_pair_from_table(int param_1)
   uint uVar1;
   
   uVar1 = (uint)(byte)((uint8_t *)&DAT_000fb348)[param_1];
-  _DAT_0003cd44 = *(uint16_t *)(uVar1 * 2 + 0x3f440);
-  DAT_0003cd46 = *(uint8_t *)(uVar1 + 0x3f458);
+  IO16(0x3cd44) = *(undefined2 *)(uVar1 * 2 + 0x3f440);
+  IO8(0x3cd46) = *(undefined1 *)(uVar1 + 0x3f458);
   return uVar1;
 }

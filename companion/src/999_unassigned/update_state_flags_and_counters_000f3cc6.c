@@ -14,28 +14,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_state_flags_and_counters_000f3cc6(void)
 
 {
-  DAT_0003c041 = 0;
-  if (DAT_0003c44d == '\x01') {
+  IO8(0x3c041) = 0;
+  if (IO8(0x3c44d) == '\x01') {
     update_state_flags_000f37ec();
   }
   else {
-    DAT_0003c4d0 = DAT_0003c4d0 & 0xdf;
-    DAT_0003c44a = '\0';
+    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    IO8(0x3c44a) = '\0';
   }
-  DAT_0003c44c = DAT_0003c44a;
-  if (DAT_0003c44a == '\x02') {
-    DAT_0003c455 = 5;
+  IO8(0x3c44c) = IO8(0x3c44a);
+  if (IO8(0x3c44a) == '\x02') {
+    IO8(0x3c455) = 5;
   }
-  else if (DAT_0003c44a == '\x01') {
-    DAT_0003c455 = 3;
+  else if (IO8(0x3c44a) == '\x01') {
+    IO8(0x3c455) = 3;
   }
   else {
-    DAT_0003c455 = 0;
+    IO8(0x3c455) = 0;
   }
-  DAT_0003c457 = DAT_0003c455;
+  IO8(0x3c457) = IO8(0x3c455);
   return;
 }

@@ -14,23 +14,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_nibble_and_flag_state(void)
 
 {
-  if (((DAT_0003c101 & 0x20) == 0) && ((DAT_0003c102 & 7) != 7)) {
-    DAT_0003ce2e = DAT_0003f4a9 & 0xf;
+  if (((IO8(0x3c101) & 0x20) == 0) && ((IO8(0x3c102) & 7) != 7)) {
+    IO8(0x3ce2e) = IO8(0x3f4a9) & 0xf;
   }
   else {
-    DAT_0003ce2e = DAT_0003f4a9 >> 4;
+    IO8(0x3ce2e) = IO8(0x3f4a9) >> 4;
   }
-  if ((DAT_0003ce06 & 4) == 0) {
-    DAT_0003ce05 = DAT_0003ce05 & 0x7f;
+  if ((IO8(0x3ce06) & 4) == 0) {
+    IO8(0x3ce05) = IO8(0x3ce05) & 0x7f;
   }
   else {
-    _DAT_0003ce36 = 0;
+    IO16(0x3ce36) = 0;
   }
   return;
 }

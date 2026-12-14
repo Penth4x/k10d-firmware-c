@@ -13,30 +13,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_bit1_of_0x3c00a(void)
 
 {
   uint uVar1;
   
-  if ((DAT_0003c086 & 1) == 0) {
-    uVar1 = check_two_flag_bits_000c5838((DAT_0003c00a & 3) >> 1 ^ 0xffffffff);
+  if ((IO8(0x3c086) & 1) == 0) {
+    uVar1 = check_two_flag_bits_000c5838((IO8(0x3c00a) & 3) >> 1 ^ 0xffffffff);
     if ((uVar1 & 1) == 0) {
-      DAT_0003c00a = DAT_0003c00a & 0xfd;
+      IO8(0x3c00a) = IO8(0x3c00a) & 0xfd;
     }
     else {
-      DAT_0003c00a = DAT_0003c00a | 2;
+      IO8(0x3c00a) = IO8(0x3c00a) | 2;
     }
     if (((uVar1 & 1 ^ 0xffffffff) & 1) == 0) {
-      DAT_0003c00a = DAT_0003c00a & 0xfd;
+      IO8(0x3c00a) = IO8(0x3c00a) & 0xfd;
     }
     else {
-      DAT_0003c00a = DAT_0003c00a | 2;
+      IO8(0x3c00a) = IO8(0x3c00a) | 2;
     }
-    if ((DAT_0003c4d3 & 0x40) != 0) {
-      DAT_0003c00a = DAT_0003c00a & 0xfd;
+    if ((IO8(0x3c4d3) & 0x40) != 0) {
+      IO8(0x3c00a) = IO8(0x3c00a) & 0xfd;
     }
-    write_byte_to_ram_and_call_two_routines(9,DAT_0003c00a);
+    write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a));
   }
   return;
 }

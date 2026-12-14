@@ -13,54 +13,55 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_key_state_flags_000c4400(void)
 
 {
-  if (DAT_0003c493 == '\b') {
+  if (IO8(0x3c493) == '\b') {
     set_state_and_flag_bit();
-    DAT_0003c588 = DAT_0003c588 & 0xdf;
+    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
-  else if (DAT_0003c493 == '\t') {
+  else if (IO8(0x3c493) == '\t') {
     set_state_and_flag_bit();
-    DAT_0003c588 = DAT_0003c588 & 0xdf;
+    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
-  else if (DAT_0003c493 == '\n') {
-    DAT_0003c493 = '\b';
+  else if (IO8(0x3c493) == '\n') {
+    IO8(0x3c493) = '\b';
     set_state_and_flag_bit();
-    DAT_0003c588 = DAT_0003c588 & 0xdf;
+    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
-  else if ((DAT_0003c191 & 0x60) == 0) {
-    DAT_0003c492 = 0;
+  else if ((IO8(0x3c191) & 0x60) == 0) {
+    IO8(0x3c492) = 0;
   }
-  else if ((DAT_0003c18f & 8) == 0) {
+  else if ((IO8(0x3c18f) & 8) == 0) {
     set_state_and_clear_flag();
-    if (DAT_0003c493 == '\x15') {
-      DAT_0003c492 = 4;
+    if (IO8(0x3c493) == '\x15') {
+      IO8(0x3c492) = 4;
     }
   }
-  else if ((DAT_0003c181 & 0x40) == 0) {
-    if ((((DAT_0003c18e & 0x10) == 0) || ((DAT_0003c18e & 4) != 0)) || ((DAT_0003c18f & 2) != 0)) {
-      DAT_0003c492 = 4;
+  else if ((IO8(0x3c181) & 0x40) == 0) {
+    if ((((IO8(0x3c18e) & 0x10) == 0) || ((IO8(0x3c18e) & 4) != 0)) || ((IO8(0x3c18f) & 2) != 0)) {
+      IO8(0x3c492) = 4;
     }
     else {
       update_two_state_flags();
     }
   }
   else {
-    DAT_0003c492 = 4;
+    IO8(0x3c492) = 4;
   }
-  if (DAT_0003c46d == '\b') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  if (IO8(0x3c46d) == '\b') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
-  else if (DAT_0003c46d == '\t') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  else if (IO8(0x3c46d) == '\t') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
-  else if (DAT_0003c46d == '\n') {
-    DAT_0003c589 = DAT_0003c589 | 0x20;
+  else if (IO8(0x3c46d) == '\n') {
+    IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
   else {
-    DAT_0003c589 = DAT_0003c589 & 0xdf;
+    IO8(0x3c589) = IO8(0x3c589) & 0xdf;
   }
   return;
 }

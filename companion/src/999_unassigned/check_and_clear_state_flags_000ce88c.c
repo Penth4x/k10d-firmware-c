@@ -14,20 +14,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void check_and_clear_state_flags_000ce88c(void)
 
 {
-  if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) {
-    if ((_DAT_0003ce84 != _DAT_0003ce86) || ((DAT_0003c391 & 2) != 0)) {
-      _DAT_0003ce84 = _DAT_0003ce86;
+  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+    if ((IO16(0x3ce84) != IO16(0x3ce86)) || ((IO8(0x3c391) & 2) != 0)) {
+      IO16(0x3ce84) = IO16(0x3ce86);
       FUN_000d5fe6();
     }
-    if (((DAT_0003c330 & 1) != 0) && ((DAT_0003c008 & 1) == 0)) {
-      DAT_0003c330 = DAT_0003c330 & 0xfe;
-      DAT_0003c06e = DAT_0003c06e & 0xbf;
+    if (((IO8(0x3c330) & 1) != 0) && ((IO8(0x3c008) & 1) == 0)) {
+      IO8(0x3c330) = IO8(0x3c330) & 0xfe;
+      IO8(0x3c06e) = IO8(0x3c06e) & 0xbf;
       call_subroutine_with_0x40();
       call_subroutine_with_0x78();
     }

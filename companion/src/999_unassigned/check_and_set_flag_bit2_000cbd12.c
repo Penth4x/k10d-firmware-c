@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,27 +22,27 @@ uint32_t check_and_set_flag_bit2_000cbd12(void)
 {
   short sVar1;
   bool bVar2;
-  uint32_t uVar3;
+  undefined4 uVar3;
   
   uVar3 = 8;
   clear_bits_and_shift_global();
-  _DAT_0003ce32 = _DAT_0003cc6a;
-  sVar1 = _DAT_0003ce2c;
-  if ((DAT_0003ce01 & 0x10) == 0) {
-    sVar1 = _DAT_0003cc6a;
+  IO16(0x3ce32) = IO16(0x3cc6a);
+  sVar1 = IO16(0x3ce2c);
+  if ((IO8(0x3ce01) & 0x10) == 0) {
+    sVar1 = IO16(0x3cc6a);
   }
   if (sVar1 != 0) {
     uVar3 = 6;
     update_state_flags_and_offset(sVar1);
     FUN_000cc4cc();
-    if ((DAT_0003ce01 & 0x10) == 0) {
+    if ((IO8(0x3ce01) & 0x10) == 0) {
       bVar2 = false;
-      if (((DAT_0003ce01 & 0x20) != 0) || ((DAT_0003ce62 & 8) != 0)) {
+      if (((IO8(0x3ce01) & 0x20) != 0) || ((IO8(0x3ce62) & 8) != 0)) {
         bVar2 = true;
       }
-      if (((!bVar2) && ((DAT_0003ce09 & 0x40) == 0)) &&
-         (((DAT_0003f281 & 0x80) != 0 || ((DAT_0003cf0f & 0xf) == 0)))) {
-        DAT_0003ce06 = DAT_0003ce06 | 4;
+      if (((!bVar2) && ((IO8(0x3ce09) & 0x40) == 0)) &&
+         (((IO8(0x3f281) & 0x80) != 0 || ((IO8(0x3cf0f) & 0xf) == 0)))) {
+        IO8(0x3ce06) = IO8(0x3ce06) | 4;
       }
     }
   }

@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_clamped_index_and_dispatch(void)
 
 {
   int iVar1;
-  uint8_t uVar2;
+  undefined1 uVar2;
   
-  if (DAT_0003c3ac == '\0') {
-    iVar1 = (DAT_0003c574 + 2 >> 2) - 9;
+  if (IO8(0x3c3ac) == '\0') {
+    iVar1 = (IO8(0x3c574) + 2 >> 2) - 9;
   }
   else {
-    iVar1 = (uint)(DAT_0003c574 >> 3) * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8f0)[DAT_0003c574 & 7] + -0x11;
+    iVar1 = (uint)(IO8(0x3c574) >> 3) * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8f0)[IO8(0x3c574) & 7] + -0x11;
   }
   uVar2 = iVar1 < 0;
   if ((bool)uVar2) {
@@ -34,7 +35,7 @@ void compute_clamped_index_and_dispatch(void)
     iVar1 = 0xe;
     uVar2 = 2;
   }
-  if ((DAT_0003c022 & 1) == 0) {
+  if ((IO8(0x3c022) & 1) == 0) {
     iVar1 = 0xf;
     uVar2 = 0;
   }

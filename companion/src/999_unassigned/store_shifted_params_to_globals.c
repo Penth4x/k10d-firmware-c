@@ -11,14 +11,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void store_shifted_params_to_globals(int param_1,int param_2,int param_3)
 
 {
-  _DAT_0003c830 = param_1 << 8;
-  _DAT_0003c834 = param_2 << 8;
-  _DAT_0003c880 = param_3 << 8;
+  IO32(0x3c830) = param_1 << 8;
+  IO32(0x3c834) = param_2 << 8;
+  IO32(0x3c880) = param_3 << 8;
   return;
 }

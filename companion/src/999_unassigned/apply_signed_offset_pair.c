@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void apply_signed_offset_pair(short *param_1)
 
@@ -28,8 +29,8 @@ void apply_signed_offset_pair(short *param_1)
   if (iVar2 < iVar3) {
     iVar1 = -iVar1;
   }
-  sVar4 = (short)(iVar1 * (DAT_0003f476 & 0xf) >> 4);
-  sVar5 = (short)(iVar1 * (DAT_0003f476 & 0xf0) >> 8);
+  sVar4 = (short)(iVar1 * (IO8(0x3f476) & 0xf) >> 4);
+  sVar5 = (short)(iVar1 * (IO8(0x3f476) & 0xf0) >> 8);
   if (iVar2 < iVar3) {
     sVar4 = -sVar4;
     sVar5 = -sVar5;

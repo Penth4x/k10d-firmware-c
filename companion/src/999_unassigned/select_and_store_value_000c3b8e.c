@@ -13,20 +13,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_and_store_value_000c3b8e(void)
 
 {
-  if ((DAT_0003c4d0 & 0x20) == 0) {
-    DAT_0003c564 = clamp_value_to_max(DAT_0003c47d);
+  if ((IO8(0x3c4d0) & 0x20) == 0) {
+    IO8(0x3c564) = clamp_value_to_max(IO8(0x3c47d));
   }
   else {
-    DAT_0003c564 = clamp_value_to_max(DAT_0003c496);
+    IO8(0x3c564) = clamp_value_to_max(IO8(0x3c496));
   }
-  if ((DAT_0003c4d2 & 8) != 0) {
-    DAT_0003c564 = compute_signed_offset_value_000c66f6(0);
+  if ((IO8(0x3c4d2) & 8) != 0) {
+    IO8(0x3c564) = compute_signed_offset_value_000c66f6(0);
     update_state_pointer();
-    DAT_0003c4d2 = DAT_0003c4d2 & 0xf7;
+    IO8(0x3c4d2) = IO8(0x3c4d2) & 0xf7;
   }
   return;
 }

@@ -12,28 +12,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 signed char read_bytes_until_flag(uint8_t *param_1,short param_2)
 
 {
-  uint8_t uVar1;
+  byte bVar1;
+  undefined1 uVar2;
   
-  bRam00000000 = bRam00000000 | 8;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 8;
   do {
-    uVar1 = wait_for_flag_and_return_state();
-    *param_1 = uVar1;
+    uVar2 = wait_for_flag_and_return_state();
+    *param_1 = uVar2;
     param_1 = param_1 + 1;
     param_2 = param_2 + -1;
     if (param_2 == 0) break;
-  } while (DAT_0003c122 == '\0');
-  if (((DAT_0003c128 & 0x80) == 0) || (DAT_0003c121 < 0xf0)) {
+  } while (IO8(0x3c122) == '\0');
+  if (((IO8(0x3c128) & 0x80) == 0) || (IO8(0x3c121) < 0xf0)) {
     poll_status_flag_and_set_ready();
   }
   else {
     busy_wait_on_mode_flag(0x500);
   }
-  if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + '@';
+  if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + '@';
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

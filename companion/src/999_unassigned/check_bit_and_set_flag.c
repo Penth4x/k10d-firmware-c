@@ -14,21 +14,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t check_bit_and_set_flag(void)
 
 {
   int iVar1;
   
-  if ((DAT_0003c127 & 0x80) != 0) {
+  if ((IO8(0x3c127) & 0x80) != 0) {
     empty_stub_000e1dd8();
     set_two_byte_state_pair_000d5828();
     fill_buffer_with_repeated_byte((void *)&DAT_0003c100,0x20);
-    iVar1 = subtract_popcount(DAT_0003c100 >> 3,2);
-    if ((iVar1 != 0) || (iVar1 = subtract_popcount(DAT_0003c10f & 7,2), iVar1 != 0)) {
-      DAT_0003c122 = 0x11;
+    iVar1 = subtract_popcount(IO8(0x3c100) >> 3,2);
+    if ((iVar1 != 0) || (iVar1 = subtract_popcount(IO8(0x3c10f) & 7,2), iVar1 != 0)) {
+      IO8(0x3c122) = 0x11;
     }
     FUN_000e1dda();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

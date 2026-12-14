@@ -20,12 +20,14 @@ void compute_offset_from_flag(void)
 
 {
   short sVar1;
+  short sVar2;
   
-  sVar1 = _DAT_0003f498;
-  if ((DAT_0003c023 & 8) != 0) {
-    sVar1 = _DAT_0003f49a;
+  sVar1 = IO16(0x3f498);
+  if ((IO8(0x3c023) & 8) != 0) {
+    sVar1 = IO16(0x3f49a);
   }
-  _DAT_0003ce70 = IO16(0xd8) + sVar1;
-  _DAT_0003ce72 = 0;
+  sVar2 = IO16(0xd8);
+  IO16(0x3ce70) = sVar2 + sVar1;
+  IO16(0x3ce72) = 0;
   return;
 }

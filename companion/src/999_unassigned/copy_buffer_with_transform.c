@@ -12,30 +12,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void copy_buffer_with_transform(void)
 
 {
-  uint16_t uVar1;
+  undefined2 uVar1;
   uint uVar2;
   int iVar3;
   
-  if (0x21 < _DAT_0003c328) {
-    _DAT_0003c328 = 0x21;
+  if (0x21 < IO16(0x3c328)) {
+    IO16(0x3c328) = 0x21;
   }
-  _DAT_0003c2ca = (uint16_t)_DAT_0003c324;
-  _DAT_0003c2cc = _DAT_0003c328;
+  IO16(0x3c2ca) = (undefined2)IO32(0x3c324);
+  IO16(0x3c2cc) = IO16(0x3c328);
   uVar2 = 0;
-  if (_DAT_0003c328 != 0) {
+  if (IO16(0x3c328) != 0) {
     iVar3 = 0;
     do {
-      uVar1 = FUN_000e9fd2(_DAT_0003c324 + uVar2 & 0xffff);
-      *(uint16_t *)(((uint8_t *)&DAT_0003c2ce) + iVar3) = uVar1;
+      uVar1 = FUN_000e9fd2(IO32(0x3c324) + uVar2 & 0xffff);
+      *(undefined2 *)(&DAT_0003c2ce + iVar3) = uVar1;
       uVar2 = uVar2 + 1;
       iVar3 = iVar3 + 2;
-    } while (uVar2 < _DAT_0003c328);
+    } while (uVar2 < IO16(0x3c328));
   }
   return;
 }

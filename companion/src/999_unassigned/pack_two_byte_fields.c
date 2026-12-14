@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void pack_two_byte_fields(void)
 
 {
-  DAT_0003c379 = DAT_0003c474 & 0xf | DAT_0003c47a << 5;
-  DAT_0003c37a = DAT_0003c477;
+  IO8(0x3c379) = IO8(0x3c474) & 0xf | IO8(0x3c47a) << 5;
+  IO8(0x3c37a) = IO8(0x3c477);
   return;
 }

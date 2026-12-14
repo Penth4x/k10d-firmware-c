@@ -13,16 +13,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t wait_for_flag_and_set_state_000e1d14(uint32_t param_x0)
 
 {
-  compute_index_from_mode(param_x0);
-  do {
-    if ((DAT_00000003 & 0x10) == 0) {
-      return DAT_0003c122;
+  byte bVar1;
+  
+  compute_index_from_mode(__frv_reg_unset(4));
+  bVar1 = IO8(0x3);
+  while( true ) {
+    if ((bVar1 & 0x10) == 0) {
+      return IO8(0x3c122);
     }
-  } while ((DAT_00000057 & 4) == 0);
-  DAT_0003c122 = 8;
+    bVar1 = IO8(0x57);
+    if ((bVar1 & 4) != 0) break;
+    bVar1 = IO8(0x3);
+  }
+  IO8(0x3c122) = 8;
   return 8;
 }

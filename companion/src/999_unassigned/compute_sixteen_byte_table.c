@@ -15,83 +15,84 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_sixteen_byte_table(void)
 
 {
   signed char cVar1;
   
-  if (DAT_0003c25b == '\x01') {
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3b6,1000);
-    DAT_0003c230 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3aa,1000);
-    DAT_0003c231 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x391,1000);
-    DAT_0003c232 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3b6,1000);
-    DAT_0003c234 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3aa,1000);
-    DAT_0003c235 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x391,1000);
-    DAT_0003c236 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3b6,1000);
-    DAT_0003c238 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3aa,1000);
-    DAT_0003c239 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x391,1000);
-    DAT_0003c23a = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3b6,1000);
-    DAT_0003c23c = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3aa,1000);
-    DAT_0003c23d = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x391,1000);
-    DAT_0003c23e = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3b6,1000);
-    DAT_0003c22c = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3aa,1000);
-    DAT_0003c22d = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x391,1000);
-    DAT_0003c22e = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3b1,1000);
-    DAT_0003c23f = cVar1 + -1;
-    cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x370,1000);
-    DAT_0003c254 = cVar1 + '\x01';
+  if (IO8(0x3c25b) == '\x01') {
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3b6,1000);
+    IO8(0x3c230) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3aa,1000);
+    IO8(0x3c231) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x391,1000);
+    IO8(0x3c232) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3b6,1000);
+    IO8(0x3c234) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3aa,1000);
+    IO8(0x3c235) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x391,1000);
+    IO8(0x3c236) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3b6,1000);
+    IO8(0x3c238) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3aa,1000);
+    IO8(0x3c239) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x391,1000);
+    IO8(0x3c23a) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3b6,1000);
+    IO8(0x3c23c) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3aa,1000);
+    IO8(0x3c23d) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x391,1000);
+    IO8(0x3c23e) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3b6,1000);
+    IO8(0x3c22c) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3aa,1000);
+    IO8(0x3c22d) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x391,1000);
+    IO8(0x3c22e) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x3b1,1000);
+    IO8(0x3c23f) = cVar1 + -1;
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e8) * 0x370,1000);
+    IO8(0x3c254) = cVar1 + '\x01';
   }
-  if (DAT_0003c25b == '\x02') {
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3b6,1000);
-    DAT_0003c230 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3aa,1000);
-    DAT_0003c231 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x391,1000);
-    DAT_0003c232 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3b6,1000);
-    DAT_0003c234 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3aa,1000);
-    DAT_0003c235 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x391,1000);
-    DAT_0003c236 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3b6,1000);
-    DAT_0003c238 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3aa,1000);
-    DAT_0003c239 = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x391,1000);
-    DAT_0003c23a = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3b6,1000);
-    DAT_0003c23c = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3aa,1000);
-    DAT_0003c23d = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x391,1000);
-    DAT_0003c23e = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3b6,1000);
-    DAT_0003c22c = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3aa,1000);
-    DAT_0003c22d = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x391,1000);
-    DAT_0003c22e = cVar1 + '\x01';
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x3b1,1000);
-    DAT_0003c23f = cVar1 + -1;
-    cVar1 = unsigned_divide((uint)DAT_0003f3e9 * 0x370,1000);
-    DAT_0003c255 = cVar1 + '\x01';
+  if (IO8(0x3c25b) == '\x02') {
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3b6,1000);
+    IO8(0x3c230) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3aa,1000);
+    IO8(0x3c231) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x391,1000);
+    IO8(0x3c232) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3b6,1000);
+    IO8(0x3c234) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3aa,1000);
+    IO8(0x3c235) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x391,1000);
+    IO8(0x3c236) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3b6,1000);
+    IO8(0x3c238) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3aa,1000);
+    IO8(0x3c239) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x391,1000);
+    IO8(0x3c23a) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3b6,1000);
+    IO8(0x3c23c) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3aa,1000);
+    IO8(0x3c23d) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x391,1000);
+    IO8(0x3c23e) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3b6,1000);
+    IO8(0x3c22c) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3aa,1000);
+    IO8(0x3c22d) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x391,1000);
+    IO8(0x3c22e) = cVar1 + '\x01';
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x3b1,1000);
+    IO8(0x3c23f) = cVar1 + -1;
+    cVar1 = unsigned_divide((uint)IO8(0x3f3e9) * 0x370,1000);
+    IO8(0x3c255) = cVar1 + '\x01';
   }
   return;
 }

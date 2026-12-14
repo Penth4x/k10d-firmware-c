@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,36 +23,36 @@ uint32_t update_state_flag_and_dispatch_000d38e4(uint32_t param_1)
   byte bVar1;
   ushort uVar2;
   ushort uVar4;
-  uint32_t uVar5;
+  undefined4 uVar5;
   ushort uVar3;
   
   uVar5 = 2;
-  bVar1 = DAT_0003cb80 | 0x80;
-  uVar2 = _DAT_0003ccb2;
-  uVar4 = _DAT_0003ccb0;
-  uVar3 = _DAT_0003ccb4;
-  if ((DAT_0003cbd4 & 4) != 0) {
-    uVar2 = _DAT_0003ccb8;
-    uVar4 = _DAT_0003ccba;
-    uVar3 = _DAT_0003ccb6;
+  bVar1 = IO8(0x3cb80) | 0x80;
+  uVar2 = IO16(0x3ccb2);
+  uVar4 = IO16(0x3ccb0);
+  uVar3 = IO16(0x3ccb4);
+  if ((IO8(0x3cbd4) & 4) != 0) {
+    uVar2 = IO16(0x3ccb8);
+    uVar4 = IO16(0x3ccba);
+    uVar3 = IO16(0x3ccb6);
   }
   if (((uVar2 <= uVar3) && (uVar2 <= uVar4)) && ((uVar2 != uVar3 || (uVar2 != uVar4)))) {
-    bVar1 = DAT_0003cb80 & 0x7f;
+    bVar1 = IO8(0x3cb80) & 0x7f;
   }
-  DAT_0003cb80 = bVar1;
-  if ((DAT_0003cb80 & 0x80) == 0) {
+  IO8(0x3cb80) = bVar1;
+  if ((IO8(0x3cb80) & 0x80) == 0) {
     accumulate_pairwise_differences(param_1);
     update_status_flags_from_counters();
-    if (((DAT_0003cb80 & 2) == 0) || ((DAT_0003cb80 & 0x40) != 0)) {
-      if (((DAT_0003cbd4 & 2) == 0) &&
-         (((DAT_0003cb80 & 0x40) == 0 && ((DAT_0003cbd4 & 0x20) == 0)))) {
-        DAT_0003cc95 = (signed char)param_1;
+    if (((IO8(0x3cb80) & 2) == 0) || ((IO8(0x3cb80) & 0x40) != 0)) {
+      if (((IO8(0x3cbd4) & 2) == 0) &&
+         (((IO8(0x3cb80) & 0x40) == 0 && ((IO8(0x3cbd4) & 0x20) == 0)))) {
+        IO8(0x3cc95) = (signed char)param_1;
         update_status_word_and_payload();
       }
     }
     else {
       uVar5 = 3;
-      DAT_0003cc95 = (signed char)param_1;
+      IO8(0x3cc95) = (signed char)param_1;
     }
   }
   return uVar5;

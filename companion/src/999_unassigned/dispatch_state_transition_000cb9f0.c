@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_state_transition_000cb9f0(void)
 
@@ -22,7 +23,7 @@ void dispatch_state_transition_000cb9f0(void)
   int iVar2;
   
   iVar2 = 1;
-  if (((DAT_0003ce00 & 0x80) == 0) || (iVar1 = evaluate_state_flag_condition(), iVar1 != 0)) {
+  if (((IO8(0x3ce00) & 0x80) == 0) || (iVar1 = evaluate_state_flag_condition(), iVar1 != 0)) {
     poll_four_word_sequence();
   }
   else {

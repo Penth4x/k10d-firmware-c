@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void select_table_by_masked_index_000c6d7a(void)
 
 {
-  DAT_0003c464 = ((uint8_t *)&DAT_000fa10c)[(DAT_0003c035 & 0x7f) >> 5];
+  IO8(0x3c464) = ((uint8_t *)&DAT_000fa10c)[(IO8(0x3c035) & 0x7f) >> 5];
   return;
 }

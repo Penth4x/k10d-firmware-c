@@ -13,16 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_dat_0003c564(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  DAT_0003c564 = DAT_0003c571;
-  if ((DAT_0003c127 & 8) != 0) {
+  IO8(0x3c564) = IO8(0x3c571);
+  if ((IO8(0x3c127) & 8) != 0) {
     uVar1 = compute_signed_offset_value_000c66f6(1);
-    DAT_0003c564 = clamp_value_and_set_flags_000c6682(uVar1,DAT_0003c570,DAT_0003c571);
+    IO8(0x3c564) = clamp_value_and_set_flags_000c6682(uVar1,IO8(0x3c570),IO8(0x3c571));
   }
   return;
 }

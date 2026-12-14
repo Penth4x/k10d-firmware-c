@@ -14,25 +14,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void assemble_status_word(void)
 
 {
-  DAT_0003c180 = DAT_0003c180 | ((uint8_t *)&DAT_000f9ac8)[DAT_0003c440];
-  if (((DAT_0003c181 & 0x80) != 0) || ((DAT_0003c181 & 0x40) != 0)) {
-    DAT_0003c180 = DAT_0003c180 | 6;
+  IO8(0x3c180) = IO8(0x3c180) | ((uint8_t *)&DAT_000f9ac8)[IO8(0x3c440)];
+  if (((IO8(0x3c181) & 0x80) != 0) || ((IO8(0x3c181) & 0x40) != 0)) {
+    IO8(0x3c180) = IO8(0x3c180) | 6;
   }
-  if ((DAT_0003c58b & 2) != 0) {
-    DAT_0003c180 = DAT_0003c180 | 1;
+  if ((IO8(0x3c58b) & 2) != 0) {
+    IO8(0x3c180) = IO8(0x3c180) | 1;
   }
-  DAT_0003c181 = (byte)(DAT_0003c483 + 8 >> 1) | DAT_0003c181;
-  DAT_0003c182 = map_raw_value_to_byte_level();
-  if ((((DAT_0003c127 & 2) == 0) && ((DAT_0003c127 & 1) == 0)) && ((DAT_0003c129 & 1) == 0)) {
-    if (((DAT_0003c492 == '\x06') || (DAT_0003c492 == '\r')) || (DAT_0003c492 == '\x16')) {
-      DAT_0003c183 = compute_clamped_offset_000c2238(__frv_reg_unset(4));
+  IO8(0x3c181) = (byte)(IO8(0x3c483) + 8 >> 1) | IO8(0x3c181);
+  IO8(0x3c182) = map_raw_value_to_byte_level();
+  if ((((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 1) == 0)) && ((IO8(0x3c129) & 1) == 0)) {
+    if (((IO8(0x3c492) == '\x06') || (IO8(0x3c492) == '\r')) || (IO8(0x3c492) == '\x16')) {
+      IO8(0x3c183) = compute_clamped_offset_000c2238(__frv_reg_unset(4));
     }
     else {
-      DAT_0003c183 = compute_clamped_offset_000c21d4(DAT_0003c565,0);
+      IO8(0x3c183) = compute_clamped_offset_000c21d4(IO8(0x3c565),0);
     }
   }
   return;

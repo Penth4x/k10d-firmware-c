@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_state_value_000c3740(void)
 
 {
-  DAT_0003c58c = 0;
-  DAT_0003c581 = DAT_0003c581 & 0xfc;
+  IO8(0x3c58c) = 0;
+  IO8(0x3c581) = IO8(0x3c581) & 0xfc;
   FUN_000c3d86();
-  switch(DAT_0003c440) {
+  switch(IO8(0x3c440)) {
   case 0:
   case 1:
   case 6:

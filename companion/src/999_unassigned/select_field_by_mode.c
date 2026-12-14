@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t select_field_by_mode(uint32_t *param_1,uint32_t param_2)
 
 {
-  switch(DAT_0003cc6e) {
+  switch(IO8(0x3cc6e)) {
   case 1:
   case 0xb:
     param_2 = param_1[0xb];

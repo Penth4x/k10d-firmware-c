@@ -48,7 +48,7 @@ void generate_tone_ramp_values(uint param_1,ushort *param_2)
   uVar5 = (uint)IO8(0x3cfc6);
   uVar6 = (uint)IO16(0x3cfac);
   uVar7 = (uint)IO16(0x3cfae);
-  pbVar13 = (byte *)IO32(0x3cfcc);
+  pbVar13 = (byte *)(IO32(0x3cfcc));
   do {
     do {
       bVar2 = IO8(0x79);

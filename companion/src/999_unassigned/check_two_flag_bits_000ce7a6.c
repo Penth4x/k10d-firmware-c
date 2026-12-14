@@ -10,15 +10,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_two_flag_bits_000ce7a6(void)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  uVar1 = 1;
-  if (((DAT_00000001 & 2) == 0) || ((DAT_0003c330 & 2) != 0)) {
-    uVar1 = 0;
+  uVar2 = 1;
+  bVar1 = IO8(0x1);
+  if (((bVar1 & 2) == 0) || ((IO8(0x3c330) & 2) != 0)) {
+    uVar2 = 0;
   }
-  return uVar1;
+  return uVar2;
 }

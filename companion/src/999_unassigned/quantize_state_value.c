@@ -11,57 +11,58 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void quantize_state_value(void)
 
 {
-  if (DAT_0003c3ac == '\0') {
-    if (DAT_0003c454 < 3) {
-      DAT_0003c454 = 0;
+  if (IO8(0x3c3ac) == '\0') {
+    if (IO8(0x3c454) < 3) {
+      IO8(0x3c454) = 0;
     }
-    else if (DAT_0003c454 < 6) {
-      DAT_0003c454 = 4;
+    else if (IO8(0x3c454) < 6) {
+      IO8(0x3c454) = 4;
     }
-    else if (DAT_0003c454 < 0xb) {
-      DAT_0003c454 = 8;
+    else if (IO8(0x3c454) < 0xb) {
+      IO8(0x3c454) = 8;
     }
-    else if (DAT_0003c454 < 0xe) {
-      DAT_0003c454 = 0xc;
+    else if (IO8(0x3c454) < 0xe) {
+      IO8(0x3c454) = 0xc;
     }
-    else if (DAT_0003c454 < 0x13) {
-      DAT_0003c454 = 0x10;
-    }
-    else {
-      DAT_0003c454 = 0;
-    }
-  }
-  else if (DAT_0003c454 < 2) {
-    DAT_0003c454 = 0;
-  }
-  else if (DAT_0003c454 < 5) {
-    DAT_0003c454 = 3;
-  }
-  else if (DAT_0003c454 < 7) {
-    DAT_0003c454 = 5;
-  }
-  else if (DAT_0003c454 < 10) {
-    DAT_0003c454 = 8;
-  }
-  else if (DAT_0003c454 < 0xd) {
-    DAT_0003c454 = 0xb;
-  }
-  else if ((DAT_0003c454 < 0xd) || (0xe < DAT_0003c454)) {
-    if ((DAT_0003c454 < 0xf) || (0x11 < DAT_0003c454)) {
-      DAT_0003c454 = 0;
+    else if (IO8(0x3c454) < 0x13) {
+      IO8(0x3c454) = 0x10;
     }
     else {
-      DAT_0003c454 = 0x10;
+      IO8(0x3c454) = 0;
+    }
+  }
+  else if (IO8(0x3c454) < 2) {
+    IO8(0x3c454) = 0;
+  }
+  else if (IO8(0x3c454) < 5) {
+    IO8(0x3c454) = 3;
+  }
+  else if (IO8(0x3c454) < 7) {
+    IO8(0x3c454) = 5;
+  }
+  else if (IO8(0x3c454) < 10) {
+    IO8(0x3c454) = 8;
+  }
+  else if (IO8(0x3c454) < 0xd) {
+    IO8(0x3c454) = 0xb;
+  }
+  else if ((IO8(0x3c454) < 0xd) || (0xe < IO8(0x3c454))) {
+    if ((IO8(0x3c454) < 0xf) || (0x11 < IO8(0x3c454))) {
+      IO8(0x3c454) = 0;
+    }
+    else {
+      IO8(0x3c454) = 0x10;
     }
   }
   else {
-    DAT_0003c454 = 0xd;
+    IO8(0x3c454) = 0xd;
   }
-  DAT_0003c453 = DAT_0003c454;
-  DAT_0003c452 = DAT_0003c454;
+  IO8(0x3c453) = IO8(0x3c454);
+  IO8(0x3c452) = IO8(0x3c454);
   return;
 }

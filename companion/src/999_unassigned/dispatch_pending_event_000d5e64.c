@@ -12,31 +12,36 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_pending_event_000d5e64(void)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
+  bVar1 = IO8(0x5);
   while( true ) {
-    if ((DAT_00000005 & 1) != 0) {
+    if ((bVar1 & 1) != 0) {
       return;
     }
-    if ((DAT_0000014f & 0x10) != 0) break;
-    if (DAT_0003c085 == '\x01') {
+    bVar1 = IO8(0x14f);
+    if ((bVar1 & 0x10) != 0) break;
+    if (IO8(0x3c085) == '\x01') {
       FUN_000cdeb8();
     }
-    else if (DAT_0003c085 == '\x02') {
+    else if (IO8(0x3c085) == '\x02') {
       FUN_000f02d2();
     }
-    else if (DAT_0003c085 == '\x03') {
+    else if (IO8(0x3c085) == '\x03') {
       dispatch_delayed_action(0);
     }
+    bVar1 = IO8(0x5);
   }
-  iVar1 = check_low_nibble_flag();
-  if (iVar1 != 0) {
+  iVar2 = check_low_nibble_flag();
+  if (iVar2 != 0) {
     return;
   }
-  DAT_0003c319 = 2;
+  IO8(0x3c319) = 2;
   return;
 }

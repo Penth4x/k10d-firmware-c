@@ -12,21 +12,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void copy_dat_values_by_mode(void)
 
 {
-  DAT_0003c48a = DAT_0003c48b;
-  DAT_0003c48d = DAT_0003c48e;
-  if (DAT_0003c440 == '\x06') {
-    DAT_0003c487 = DAT_0003c488;
-    DAT_0003c483 = DAT_0003c488;
+  IO8(0x3c48a) = IO8(0x3c48b);
+  IO8(0x3c48d) = IO8(0x3c48e);
+  if (IO8(0x3c440) == '\x06') {
+    IO8(0x3c487) = IO8(0x3c488);
+    IO8(0x3c483) = IO8(0x3c488);
   }
-  else if (DAT_0003c440 == '\a') {
-    DAT_0003c483 = DAT_0003c3ad;
+  else if (IO8(0x3c440) == '\a') {
+    IO8(0x3c483) = IO8(0x3c3ad);
   }
   else {
-    DAT_0003c483 = DAT_0003c485;
+    IO8(0x3c483) = IO8(0x3c485);
   }
   return;
 }

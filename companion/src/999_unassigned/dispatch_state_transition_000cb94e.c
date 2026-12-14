@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -27,22 +28,22 @@ int dispatch_state_transition_000cb94e(void)
   iVar2 = 0;
   iVar1 = run_state_machine_loop();
   if ((iVar1 == 0) && (iVar2 = scan_key_matrix_for_active_key(), iVar2 == 0)) {
-    if ((DAT_0003cb80 & 1) == 0) {
+    if ((IO8(0x3cb80) & 1) == 0) {
       iVar2 = FUN_000cba8c();
     }
     else {
       iVar1 = check_buffer_overflow_and_update_flags();
       if (iVar1 == 0) {
-        DAT_0003ce02 = DAT_0003ce02 & 0x7f;
+        IO8(0x3ce02) = IO8(0x3ce02) & 0x7f;
         iVar2 = 3;
       }
-      else if ((DAT_0003ce07 & 8) == 0) {
+      else if ((IO8(0x3ce07) & 8) == 0) {
         process_flag_gated_state_update();
-        if ((DAT_0003ce05 & 1) == 0) {
+        if ((IO8(0x3ce05) & 1) == 0) {
           iVar2 = process_state_machine_event();
           if (iVar2 == 0) {
             clamp_product_to_16bit_000d1ef8();
-            _DAT_0003ce2c = 0;
+            IO16(0x3ce2c) = 0;
             iVar2 = compute_state_offset_value();
           }
         }
@@ -53,9 +54,9 @@ int dispatch_state_transition_000cb94e(void)
       else {
         iVar2 = dispatch_state_change_request(1);
       }
-      if ((DAT_0003ce05 & 1) != 0) {
-        DAT_0003ce08 = DAT_0003ce08 | 0x10;
-        DAT_0003ce06 = DAT_0003ce06 & 0x7f;
+      if ((IO8(0x3ce05) & 1) != 0) {
+        IO8(0x3ce08) = IO8(0x3ce08) | 0x10;
+        IO8(0x3ce06) = IO8(0x3ce06) & 0x7f;
         iVar2 = process_state_transition_000d1212();
       }
     }

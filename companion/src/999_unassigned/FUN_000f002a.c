@@ -4,24 +4,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool FUN_000f002a(void)
 
 {
-  uint8_t uVar1;
-  bool bVar2;
+  byte bVar1;
+  undefined1 uVar2;
+  bool bVar3;
   
-  uVar1 = DAT_0003c007;
+  uVar2 = IO8(0x3c007);
   write_masked_field_and_call_two_routines(6,1);
   call_d5678_with_0x14();
   write_nibble_to_ram_region(0);
-  write_masked_field_and_call_two_routines(6,uVar1);
-  bVar2 = (DAT_00000001 & 4) != 0;
-  if (((DAT_0003c391 & 4) == 0) && ((DAT_0003c000 & 8) == 0)) {
-    bVar2 = true;
+  write_masked_field_and_call_two_routines(6,uVar2);
+  bVar1 = IO8(0x1);
+  bVar3 = (bVar1 & 4) != 0;
+  if (((IO8(0x3c391) & 4) == 0) && ((IO8(0x3c000) & 8) == 0)) {
+    bVar3 = true;
   }
-  if ((DAT_0003c32c & 2) != 0) {
-    bVar2 = true;
+  if ((IO8(0x3c32c) & 2) != 0) {
+    bVar3 = true;
   }
-  return bVar2;
+  return bVar3;
 }

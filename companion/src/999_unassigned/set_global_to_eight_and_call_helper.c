@@ -9,11 +9,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_global_to_eight_and_call_helper(void)
 
 {
-  DAT_0003c217 = 8;
+  IO8(0x3c217) = 8;
   FUN_000e9e28();
   return;
 }

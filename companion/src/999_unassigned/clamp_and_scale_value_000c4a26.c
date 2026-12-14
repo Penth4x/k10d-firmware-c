@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint clamp_and_scale_value_000c4a26(uint32_t param_x0)
 
@@ -17,7 +18,7 @@ uint clamp_and_scale_value_000c4a26(uint32_t param_x0)
   short sVar2;
   uint uVar1;
   
-  sVar2 = compute_clamped_offset_value_000d8a3a(param_x0);
+  sVar2 = compute_clamped_offset_value_000d8a3a(__frv_reg_unset(4));
   uVar1 = (uint)(short)(sVar2 + 0x4c);
   if ((int)uVar1 < 0) {
     uVar1 = 0;

@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void compute_offset_from_flag_bits(void)
 
 {
-  DAT_0003c567 = ' ' - ((DAT_0003c191 & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[DAT_0003c191 & 3]);
-  if (((DAT_0003c191 & 0x80) != 0) && ((DAT_0003c192 & 0x60) == 0)) {
-    DAT_0003c567 = DAT_0003c567 +
-                   (' ' - ((DAT_0003c192 & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[DAT_0003c192 & 3]));
+  IO8(0x3c567) = ' ' - ((IO8(0x3c191) & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[IO8(0x3c191) & 3]);
+  if (((IO8(0x3c191) & 0x80) != 0) && ((IO8(0x3c192) & 0x60) == 0)) {
+    IO8(0x3c567) = IO8(0x3c567) +
+                   (' ' - ((IO8(0x3c192) & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[IO8(0x3c192) & 3]));
   }
   return;
 }

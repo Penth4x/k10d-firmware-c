@@ -18,12 +18,11 @@ OUT="$HERE/out"; OBJ="$OUT/obj"; mkdir -p "$OBJ"
 ERRS="$OUT/compile_errors.txt"; : > "$ERRS"
 w(){ echo "Z:${1//\//\\}"; }
 INC="-I $(w "$HERE/include") -I $(w "$ROOT/cpu/include")"
-# an object is current only if newer than its .c AND every header it can include: a prototype or a global's
-# width changes in a header, and objects compiled against the old one keep the old calls and accesses
-HDR=$(ls -t "$HERE"/include/*.h "$ROOT"/cpu/include/*.h | head -1)
-# ...and only if complete: FASM's object ends with the 0xfa terminator (cpu/build.sh checks the same)
-fresh(){ [ -s "$2" ] && [ "$2" -nt "$1" ] && [ "$2" -nt "$HDR" ] && [ "$(tail -c1 "$2" | od -An -tx1 | tr -d ' \n')" = "fa" ]; }
-export SOFTUNE CPU COPT INC OBJ ERRS ROOT HDR
+# an object is current if newer than its .c and complete (FASM ends it with the 0xfa terminator). Header edits
+# are handled as in cpu/build.sh: scripts/header_deps.py touches exactly the sources that use a header symbol
+# whose declaration changed (a prototype, a global's width or volatility), so those -- and only those -- rebuild.
+fresh(){ [ -s "$2" ] && [ "$2" -nt "$1" ] && [ "$(tail -c1 "$2" | od -An -tx1 | tr -d ' \n')" = "fa" ]; }
+export SOFTUNE CPU COPT INC OBJ ERRS ROOT
 export -f w fresh
 
 one(){ local f="$1" b; b=$(basename "$f" .c)
@@ -61,6 +60,7 @@ for i in $(seq 1 "$J"); do
   WINEPREFIX="$POOL/$i" WINEDEBUG=-all WINEDLLOVERRIDES="winemenubuilder.exe=d" wine cmd /c exit >/dev/null 2>&1
 done
 
+K10D_TREE=companion python3 "$ROOT/scripts/header_deps.py" invalidate || { echo "header_deps.py FAILED"; exit 1; }
 N=$(find "$HERE/src" -name '*.c' | wc -l)
 echo "[1] compile $N companion files (J=$J, -cpu $CPU)"
 find "$HERE/src" -name '*.c' | parallel -j"$J" --line-buffer runone {%} {} >/dev/null 2>&1
@@ -73,4 +73,6 @@ for pass in 1 2; do
 done
 ok=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); fresh "$f" "$OBJ/$b.obj" && echo x; done | wc -l)
 nerr=$(grep -c '^===' "$ERRS")
+# record the headers only after a clean compile phase, so a failed build re-invalidates next time
+[ "$nerr" = 0 ] && K10D_TREE=companion python3 "$ROOT/scripts/header_deps.py" snapshot
 echo "compiled: $ok / $N   real fcc errors: $nerr (see $ERRS)"

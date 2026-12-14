@@ -12,15 +12,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_bit1_of_dat_0003ce01(void)
 
 {
+  undefined2 uVar1;
+  
   clear_status_flag_bits_000cca22();
   clear_flag_if_check_zero();
-  adjust_clamped_value(_DAT_0000005a);
-  DAT_0003ce01 = DAT_0003ce01 & 0xfe;
+  uVar1 = IO16(0x5a);
+  adjust_clamped_value(uVar1);
+  IO8(0x3ce01) = IO8(0x3ce01) & 0xfe;
   return;
 }

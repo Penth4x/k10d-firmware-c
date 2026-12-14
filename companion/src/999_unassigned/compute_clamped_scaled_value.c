@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,30 +24,30 @@ void compute_clamped_scaled_value(void)
   byte bVar1;
   uint uVar2;
   
-  if ((DAT_0003c128 & 0x40) == 0) {
-    _DAT_0003c134 = (ushort)(DAT_0003c103 >> 2) << ((DAT_0003c103 & 3) << 1);
-    if (_DAT_0003f2c8 != 0) {
-      _DAT_0003c134 = clamp_product_to_16bit_000ce692(_DAT_0003c134,_DAT_0003f2c8);
+  if ((IO8(0x3c128) & 0x40) == 0) {
+    IO16(0x3c134) = (ushort)(IO8(0x3c103) >> 2) << ((IO8(0x3c103) & 3) << 1);
+    if (IO16(0x3f2c8) != 0) {
+      IO16(0x3c134) = clamp_product_to_16bit_000ce692(IO16(0x3c134),IO16(0x3f2c8));
     }
   }
   else {
     check_flag_and_call_helper_000f6dea();
     check_flag_and_copy_word();
   }
-  DAT_0003cd5f = 0xff;
-  if ((DAT_0003c128 & 0x40) == 0) {
-    bVar1 = DAT_0003c110 & 4;
+  IO8(0x3cd5f) = 0xff;
+  if ((IO8(0x3c128) & 0x40) == 0) {
+    bVar1 = IO8(0x3c110) & 4;
   }
   else {
     bVar1 = 4;
   }
-  if (((DAT_0003f477 != 0) && ((DAT_0003c126 & 8) != 0)) && (bVar1 != 0)) {
-    uVar2 = (uint)(byte)((uint8_t *)&DAT_000fb094)[(DAT_0003c111 & 0x1f) + 2 >> 2] * (uint)DAT_0003f477 >> 5;
+  if (((IO8(0x3f477) != 0) && ((IO8(0x3c126) & 8) != 0)) && (bVar1 != 0)) {
+    uVar2 = (uint)(byte)((uint8_t *)&DAT_000fb094)[(IO8(0x3c111) & 0x1f) + 2 >> 2] * (uint)IO8(0x3f477) >> 5;
     if (0xff < uVar2) {
       uVar2 = 0xff;
     }
-    _DAT_0003c134 = clamp_product_to_16bit_000ce692(_DAT_0003c134,uVar2);
-    DAT_0003cd5f = (uint8_t)uVar2;
+    IO16(0x3c134) = clamp_product_to_16bit_000ce692(IO16(0x3c134),uVar2);
+    IO8(0x3cd5f) = (undefined1)uVar2;
   }
   return;
 }

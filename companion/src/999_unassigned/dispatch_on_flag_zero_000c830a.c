@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_flag_zero_000c830a(void)
 
 {
-  if (DAT_0003c3ac == '\0') {
+  if (IO8(0x3c3ac) == '\0') {
     advance_buffer_pointer_by_param(__frv_reg_unset(4));
   }
   else {

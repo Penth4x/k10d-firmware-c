@@ -12,18 +12,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_sequential_subroutines(void)
 
 {
-  if ((DAT_0003c193 & 1) != 0) {
+  if ((IO8(0x3c193) & 1) != 0) {
     busy_wait_on_mode_flag(0xfa);
   }
   FUN_000da752();
-  if ((DAT_0003c193 & 1) != 0) {
+  if ((IO8(0x3c193) & 1) != 0) {
     busy_wait_on_mode_flag(0x1b2);
     configure_state_and_dispatch();
-    if ((DAT_0003c589 & 1) != 0) {
+    if ((IO8(0x3c589) & 1) != 0) {
       busy_wait_on_mode_flag(0x15e);
       FUN_000dab66();
       busy_wait_on_mode_flag(0x15e);

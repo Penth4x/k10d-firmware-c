@@ -11,10 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit5_in_global_flag(void)
 
 {
-  DAT_0000000a = DAT_0000000a | 0x20;
+  byte bVar1;
+  
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x20;
   return;
 }

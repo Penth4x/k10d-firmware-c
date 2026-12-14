@@ -11,10 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_low_seven_bits_of_0x400(void)
 
 {
-  DAT_00000400 = DAT_00000400 | 0x7f;
+  byte bVar1;
+  
+  bVar1 = IO8(0x400);
+  IO8(0x400) = bVar1 | 0x7f;
   return;
 }
