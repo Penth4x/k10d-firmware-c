@@ -33,6 +33,6 @@ uint32_t invoke_object_method_with_three_words(int *param_1)
   sVar1 = *(short *)(*piVar5 + 0x18);
   pcVar9 = *(code **)(*piVar5 + 0x1c);
   *piVar10 = param_1[3];
-  uVar6 = (*pcVar9)((int)piVar5 + (int)sVar1,uVar2 & 0xffff,uVar3 & 0xffff,uVar4 & 0xffff);
+  uVar6 = (*pcVar9)((int)piVar5 + (int)sVar1,uVar2 & 0xffff,uVar3 & 0xffff,uVar4 & 0xffff,*piVar10);
   return uVar6;
 }

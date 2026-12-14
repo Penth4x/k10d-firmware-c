@@ -73,7 +73,7 @@ void init_object_with_virtual_calls_1049ce4c(int param_1)
                       ((int)*(int **)(param_1 + 0x140) + (int)((vtbl_entry*)(iVar7))[2].adj);
     pcVar2 = *(code **)(iVar5 + 0x1c);
     *puVar8 = frame_.auStack_14[0];
-    uVar4 = (*pcVar2)((int)sVar1 + (int)piVar3,0xc4a5,7,uVar4);
+    uVar4 = (*pcVar2)((int)sVar1 + (int)piVar3,0xc4a5,7,uVar4,*puVar8);
     forward_two_params_to_helper_104a874a(iVar6,uVar4);
     *(uint32_t *)(param_1 + 0x1a4) = *(uint32_t *)(param_1 + 0x140);
   }

@@ -39,7 +39,7 @@ bool invoke_virtual_method_on_object_104bf940(int param_1,uint32_t param_2)
   pcVar6 = *(code **)(iVar5 + 0x5c);
   *puVar7 = *(uint32_t *)(param_1 + 0x3c);
   puVar7[1] = param_2;
-  (*pcVar6)((int)piVar2 + (int)sVar1,param_1,uVar3,param_1 + 0x44);
+  (*pcVar6)((int)piVar2 + (int)sVar1,param_1,uVar3,param_1 + 0x44,*puVar7,puVar7[1]);
   eventflag_wai_flg(puVar4,0x100,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar4,0x100);
   return *(int *)(param_1 + 0x28) == 1;

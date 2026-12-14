@@ -43,7 +43,7 @@ bool invoke_object_callback_and_release(int param_1)
   uVar4 = *(uint32_t *)(param_1 + 0x38);
   pcVar7 = *(code **)(iVar6 + 0x4c);
   *piVar8 = param_1 + 0x44;
-  (*pcVar7)((int)piVar2 + (int)sVar1,param_1,uVar3,uVar4);
+  (*pcVar7)((int)piVar2 + (int)sVar1,param_1,uVar3,uVar4,*piVar8);
   eventflag_wai_flg(puVar5,0x40,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar5,0x40);
   return *(int *)(param_1 + 0x28) == 1;
