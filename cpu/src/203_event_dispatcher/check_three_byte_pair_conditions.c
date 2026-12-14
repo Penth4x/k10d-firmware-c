@@ -25,6 +25,7 @@ uint32_t check_three_byte_pair_conditions(int param_1)
     char cStack_11;
     char cStack_10;
     char cStack_f;
+    uint8_t auStack_e[6];   /* stock S0-0x14..S0-0x8 is one 0xc-byte read: FF D8 FF E1 len "Exif\0\0" */
   } _cfg_14;
   bool bVar1;
   bool bVar2;
@@ -33,7 +34,6 @@ uint32_t check_three_byte_pair_conditions(int param_1)
   uint32_t uVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t auStack_e [6];
   
   uVar5 = 0;
   uVar4 = *(uint32_t *)**(uint32_t **)(param_1 + 4);
@@ -57,7 +57,7 @@ uint32_t check_three_byte_pair_conditions(int param_1)
     if ((_cfg_14.cStack_10 == '\0') && (_cfg_14.cStack_f == '\0')) {
       bVar3 = false;
     }
-    iVar6 = compare_byte_arrays(auStack_e,(void *)0x105b5abe/*ROM*/,6);
+    iVar6 = compare_byte_arrays(_cfg_14.auStack_e,(void *)0x105b5abe/*ROM*/,6);
     if ((((!bVar1) || (!bVar2)) || (!bVar3)) || (uVar5 = 1, iVar6 != 0)) {
       uVar5 = 0;
     }
