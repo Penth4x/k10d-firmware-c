@@ -20,9 +20,9 @@ void FUN_000f66a6(void)
   iVar2 = compute_modulo_000f79a8(bVar3,10);
   or_bytes_into_four_globals_000f6ad6(1,1,1,3);
   or_bytes_into_four_globals_000f6ad6(4,4,0,4);
-  or_bytes_into_four_globals_000f6ad6((&DAT_000faabe)[iVar1],(&DAT_000faacd)[iVar1],(&DAT_000faadc)[iVar1],
-               (&DAT_000faaeb)[iVar1]);
-  or_bytes_into_four_globals_000f6ad6((&DAT_000faa82)[iVar2],(&DAT_000faa91)[iVar2],(&DAT_000faaa0)[iVar2],
-               (&DAT_000faaaf)[iVar2]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faabe)[iVar1],((uint8_t *)&DAT_000faacd)[iVar1],((uint8_t *)&DAT_000faadc)[iVar1],
+               ((uint8_t *)&DAT_000faaeb)[iVar1]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faa82)[iVar2],((uint8_t *)&DAT_000faa91)[iVar2],((uint8_t *)&DAT_000faaa0)[iVar2],
+               ((uint8_t *)&DAT_000faaaf)[iVar2]);
   return;
 }

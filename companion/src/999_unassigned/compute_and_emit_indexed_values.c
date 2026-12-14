@@ -133,7 +133,7 @@ void compute_and_emit_indexed_values(int param_1)
   }
   update_four_byte_flags((&DAT_000fab72)[param_1] | (&DAT_000fab72)[iVar10] | (&DAT_000fab72)[iVar7],
                (&DAT_000fab82)[param_1] | (&DAT_000fab82)[iVar10] | (&DAT_000fab82)[iVar7],
-               (&DAT_000fab92)[param_1] | (&DAT_000fab92)[iVar10] | (&DAT_000fab92)[iVar7],
-               (&DAT_000faba2)[param_1] | (&DAT_000faba2)[iVar10] | (&DAT_000faba2)[iVar7]);
+               ((uint8_t *)&DAT_000fab92)[param_1] | ((uint8_t *)&DAT_000fab92)[iVar10] | ((uint8_t *)&DAT_000fab92)[iVar7],
+               ((uint8_t *)&DAT_000faba2)[param_1] | ((uint8_t *)&DAT_000faba2)[iVar10] | ((uint8_t *)&DAT_000faba2)[iVar7]);
   return;
 }

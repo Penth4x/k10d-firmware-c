@@ -33,8 +33,8 @@ void compute_flagged_offset_values(void)
   DAT_0003c582 = DAT_0003c582 & 0xfc;
   if (((DAT_0003c127 & 8) == 0) || (DAT_0003c440 == '\x11')) {
     _DAT_0003f588 = 0;
-    cVar3 = (&DAT_000f9b50)[uVar2];
-    _DAT_0003f580 = ((DAT_0003c129 & 0x7f) >> 4) * 4 + (int)(char)(&DAT_000f9b54)[uVar2];
+    cVar3 = ((uint8_t *)&DAT_000f9b50)[uVar2];
+    _DAT_0003f580 = ((DAT_0003c129 & 0x7f) >> 4) * 4 + (int)(char)((uint8_t *)&DAT_000f9b54)[uVar2];
     if (0x30 < (int)_DAT_0003f580) {
       _DAT_0003f580 = 4;
     }

@@ -15,7 +15,7 @@ uint32_t FUN_000f5090(void)
     sVar2 = (short)(DAT_0003c48a + 2 >> 2) + -9;
   }
   else {
-    sVar2 = (ushort)(DAT_0003c48a >> 3) * 3 + (ushort)(byte)(&DAT_000fc8f0)[DAT_0003c48a & 7] +
+    sVar2 = (ushort)(DAT_0003c48a >> 3) * 3 + (ushort)(byte)((uint8_t *)&DAT_000fc8f0)[DAT_0003c48a & 7] +
             -0x11;
   }
   uVar1 = clamp_value_to_range_000d9ac0((int)sVar2,0,0xe);

@@ -31,10 +31,10 @@ void adjust_value_with_lut(int param_1)
   if (param_1 < 0) {
     param_1 = -param_1;
     if ((uVar3 & 3) == 3) {
-      uVar2 = (uint)(byte)(&DAT_000fa1ec)[param_1];
+      uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1ec)[param_1];
     }
     else if ((DAT_0003c488 & 3) == 0) {
-      uVar2 = (uint)(byte)(&DAT_000fa1f2)[param_1];
+      uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1f2)[param_1];
     }
     else {
       uVar2 = (uint)(byte)((byte *)LAB_000fa1f8)[param_1];
@@ -49,10 +49,10 @@ void adjust_value_with_lut(int param_1)
       uVar1 = (uint)(byte)((byte *)LAB_000fa1f8)[param_1];
     }
     else if ((DAT_0003c488 & 3) == 0) {
-      uVar1 = (uint)(byte)(&DAT_000fa1f2)[param_1];
+      uVar1 = (uint)(byte)((uint8_t *)&DAT_000fa1f2)[param_1];
     }
     else {
-      uVar1 = (uint)(byte)(&DAT_000fa1ec)[param_1];
+      uVar1 = (uint)(byte)((uint8_t *)&DAT_000fa1ec)[param_1];
     }
     uVar2 = uVar3 + uVar1;
     if (uVar4 < uVar3 + uVar1) {

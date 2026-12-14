@@ -31,8 +31,8 @@ int compute_value_from_flag_bits(void)
         if ((DAT_0003c127 & 0x20) == 0) {
           if ((DAT_0003c127 & 0x10) == 0) {
             if ((((DAT_0003c127 & 8) != 0) && (DAT_0003c12b < 0x35)) &&
-               ((&DAT_000f9230)[DAT_0003c12b] != '0')) {
-              if ((&DAT_000f9230)[DAT_0003c12b] == '\x03') {
+               (((uint8_t *)&DAT_000f9230)[DAT_0003c12b] != '0')) {
+              if (((uint8_t *)&DAT_000f9230)[DAT_0003c12b] == '\x03') {
                 iVar2 = map_index_to_byte_pair(3);
               }
               else {
@@ -41,7 +41,7 @@ int compute_value_from_flag_bits(void)
             }
           }
           else {
-            uVar1 = (uint)(byte)(&DAT_000f9130)[DAT_0003c113];
+            uVar1 = (uint)(byte)((uint8_t *)&DAT_000f9130)[DAT_0003c113];
             if (uVar1 != 0x30) {
               if (((uVar1 == 0) || (uVar1 == 1)) || (uVar1 == 2)) {
                 iVar2 = map_index_to_byte_pair(uVar1);
@@ -52,7 +52,7 @@ int compute_value_from_flag_bits(void)
             }
           }
         }
-        else if ((DAT_0003c12b < 0x11) && ((&DAT_000f911f)[DAT_0003c12b] != '0')) {
+        else if ((DAT_0003c12b < 0x11) && (((uint8_t *)&DAT_000f911f)[DAT_0003c12b] != '0')) {
           iVar2 = FUN_000c1b44(__frv_reg_unset(4));
         }
       }

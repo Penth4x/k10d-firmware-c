@@ -48,10 +48,10 @@ void adjust_clamped_offset_value_000c7cfa(int param_1)
         cVar3 = *(char *)((int)&DAT_000fa1e8 + param_1 + 3);
       }
       else if ((bVar2 & 3) == 0) {
-        cVar3 = (&DAT_000fa1f1)[param_1];
+        cVar3 = ((uint8_t *)&DAT_000fa1f1)[param_1];
       }
       else {
-        cVar3 = (&DAT_000fa1f7)[param_1];
+        cVar3 = ((uint8_t *)&DAT_000fa1f7)[param_1];
       }
       DAT_0003c47e = bVar2 - cVar3;
       if (DAT_0003c47e < 0x1c) {
@@ -74,10 +74,10 @@ void adjust_clamped_offset_value_000c7cfa(int param_1)
       bVar1 = DAT_0003c47e + 2;
     }
     if ((bVar1 & 3) == 3) {
-      cVar3 = (&DAT_000fa1f7)[param_1];
+      cVar3 = ((uint8_t *)&DAT_000fa1f7)[param_1];
     }
     else if ((bVar1 & 3) == 0) {
-      cVar3 = (&DAT_000fa1f1)[param_1];
+      cVar3 = ((uint8_t *)&DAT_000fa1f1)[param_1];
     }
     else {
       cVar3 = *(char *)((int)&DAT_000fa1e8 + param_1 + 3);

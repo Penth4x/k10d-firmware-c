@@ -54,7 +54,7 @@ void compute_clamped_parameter_value(void)
       iVar2 = (int)DAT_0003cd59 - (int)DAT_0003cd58;
     }
     iVar2 = ((DAT_0003c11f & 0x7f) >> 3) *
-            (iVar2 + (uint)(byte)(&DAT_000fb304)[DAT_0003c11f & 7] * -4);
+            (iVar2 + (uint)(byte)((uint8_t *)&DAT_000fb304)[DAT_0003c11f & 7] * -4);
     if ((DAT_0003c11f & 0x80) != 0) {
       iVar2 = -iVar2;
     }

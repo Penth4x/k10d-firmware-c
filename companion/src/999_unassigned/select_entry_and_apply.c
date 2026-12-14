@@ -17,7 +17,7 @@
 void select_entry_and_apply(int param_1)
 
 {
-  DAT_0003c217 = (&DAT_000fc560)[param_1];
+  DAT_0003c217 = ((uint8_t *)&DAT_000fc560)[param_1];
   FUN_000dfd7e();
   DAT_0003c217 = (&DAT_0003c4b0)[param_1];
   FUN_000dfda8();

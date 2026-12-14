@@ -16,6 +16,6 @@
 void select_table_entry_by_mask(void)
 
 {
-  DAT_0003c461 = (&DAT_000fa108)[(DAT_0003c037 & 0x3f) >> 4];
+  DAT_0003c461 = ((uint8_t *)&DAT_000fa108)[(DAT_0003c037 & 0x3f) >> 4];
   return;
 }

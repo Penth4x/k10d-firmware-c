@@ -35,7 +35,7 @@ int update_state_counters(void)
       _DAT_0003ce24 = _DAT_0003ce24 << 1;
     }
     if (iVar2 + 1 == 3) break;
-    bVar1 = (&DAT_0003f2ce)[iVar2];
+    bVar1 = ((uint8_t *)&DAT_0003f2ce)[iVar2];
     iVar2 = iVar2 + 1;
   }
   return 3;

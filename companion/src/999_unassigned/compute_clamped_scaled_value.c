@@ -41,7 +41,7 @@ void compute_clamped_scaled_value(void)
     bVar1 = 4;
   }
   if (((DAT_0003f477 != 0) && ((DAT_0003c126 & 8) != 0)) && (bVar1 != 0)) {
-    uVar2 = (uint)(byte)(&DAT_000fb094)[(DAT_0003c111 & 0x1f) + 2 >> 2] * (uint)DAT_0003f477 >> 5;
+    uVar2 = (uint)(byte)((uint8_t *)&DAT_000fb094)[(DAT_0003c111 & 0x1f) + 2 >> 2] * (uint)DAT_0003f477 >> 5;
     if (0xff < uVar2) {
       uVar2 = 0xff;
     }

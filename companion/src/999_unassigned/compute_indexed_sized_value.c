@@ -27,27 +27,27 @@ int compute_indexed_sized_value(int param_1,uint param_2)
   uint uVar6;
   uint uStack_20;
   
-  if ((byte)(&DAT_000f9d58)[param_1] < param_2) {
-    if ((byte)(&DAT_000f9d68)[param_1] < param_2) {
-      uStack_20 = (uint)(byte)(&DAT_000f9ce8)[param_1];
-      uVar6 = (uint)(byte)(&DAT_000f9d18)[param_1];
+  if ((byte)((uint8_t *)&DAT_000f9d58)[param_1] < param_2) {
+    if ((byte)((uint8_t *)&DAT_000f9d68)[param_1] < param_2) {
+      uStack_20 = (uint)(byte)((uint8_t *)&DAT_000f9ce8)[param_1];
+      uVar6 = (uint)(byte)((uint8_t *)&DAT_000f9d18)[param_1];
       uVar2 = return_zero_stub_000c340c(param_1);
-      uVar5 = (uint)(byte)(&DAT_000f9d48)[param_1];
+      uVar5 = (uint)(byte)((uint8_t *)&DAT_000f9d48)[param_1];
       uVar3 = compute_byte_difference(param_1);
     }
     else {
-      uStack_20 = (uint)(byte)(&DAT_000f9cd8)[param_1];
-      uVar6 = (uint)(byte)(&DAT_000f9d08)[param_1];
+      uStack_20 = (uint)(byte)((uint8_t *)&DAT_000f9cd8)[param_1];
+      uVar6 = (uint)(byte)((uint8_t *)&DAT_000f9d08)[param_1];
       uVar2 = FUN_000c33be(param_1);
       uVar5 = (uint)(byte)((byte *)LAB_000f9d38)[param_1];
       uVar3 = negate_double_of_callee(param_1);
     }
   }
   else {
-    uStack_20 = (uint)(byte)(&DAT_000f9cc8)[param_1];
-    uVar6 = (uint)(byte)(&DAT_000f9cf8)[param_1];
+    uStack_20 = (uint)(byte)((uint8_t *)&DAT_000f9cc8)[param_1];
+    uVar6 = (uint)(byte)((uint8_t *)&DAT_000f9cf8)[param_1];
     uVar2 = compute_weighted_average_000c3374(param_1);
-    uVar5 = (uint)(byte)(&DAT_000f9d28)[param_1];
+    uVar5 = (uint)(byte)((uint8_t *)&DAT_000f9d28)[param_1];
     uVar3 = negate_callee_result(param_1);
   }
   if (0x7f < uStack_20) {

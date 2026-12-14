@@ -31,23 +31,23 @@ void dispatch_nibble_table_entries(void)
   uVar4 = (uint)_DAT_0003c4a0;
   bVar1 = *(byte *)(uVar4 | 0x30000);
   uVar3 = uVar4 & 0xf;
-  or_bytes_into_four_globals_000f6ad6((&DAT_000fac72)[uVar3],(&DAT_000fac82)[uVar3],(&DAT_000fac92)[uVar3],
-               (&DAT_000faca2)[uVar3]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000fac72)[uVar3],((uint8_t *)&DAT_000fac82)[uVar3],((uint8_t *)&DAT_000fac92)[uVar3],
+               ((uint8_t *)&DAT_000faca2)[uVar3]);
   uVar3 = (uVar4 & 0xf0) >> 4;
-  or_bytes_into_four_globals_000f6ad6((&DAT_000facb2)[uVar3],(&DAT_000facc2)[uVar3],(&DAT_000facd2)[uVar3],
-               (&DAT_000face2)[uVar3]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000facb2)[uVar3],((uint8_t *)&DAT_000facc2)[uVar3],((uint8_t *)&DAT_000facd2)[uVar3],
+               ((uint8_t *)&DAT_000face2)[uVar3]);
   uVar3 = (uVar4 & 0xf00) >> 8;
-  or_bytes_into_four_globals_000f6ad6((&DAT_000facf2)[uVar3],(&DAT_000fad02)[uVar3],(&DAT_000fad12)[uVar3],
-               (&DAT_000fad22)[uVar3]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000facf2)[uVar3],((uint8_t *)&DAT_000fad02)[uVar3],((uint8_t *)&DAT_000fad12)[uVar3],
+               ((uint8_t *)&DAT_000fad22)[uVar3]);
   uVar2 = uVar2 >> 0xc;
-  or_bytes_into_four_globals_000f6ad6((&DAT_000fad32)[uVar2],(&DAT_000fad42)[uVar2],(&DAT_000fad52)[uVar2],
-               (&DAT_000fad62)[uVar2]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000fad32)[uVar2],((uint8_t *)&DAT_000fad42)[uVar2],((uint8_t *)&DAT_000fad52)[uVar2],
+               ((uint8_t *)&DAT_000fad62)[uVar2]);
   uVar3 = bVar1 & 0xf;
-  or_bytes_into_four_globals_000f6a7a((&DAT_000fad72)[uVar3],(&DAT_000fad82)[uVar3],(&DAT_000fad92)[uVar3],
-               (&DAT_000fada2)[uVar3]);
+  or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000fad72)[uVar3],((uint8_t *)&DAT_000fad82)[uVar3],((uint8_t *)&DAT_000fad92)[uVar3],
+               ((uint8_t *)&DAT_000fada2)[uVar3]);
   iVar5 = (int)(uint)bVar1 >> 4;
-  or_bytes_into_four_globals_000f6a7a((&DAT_000fadb2)[iVar5],(&DAT_000fadc2)[iVar5],(&DAT_000fadd2)[iVar5],
-               (&DAT_000fade2)[iVar5]);
+  or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000fadb2)[iVar5],((uint8_t *)&DAT_000fadc2)[iVar5],((uint8_t *)&DAT_000fadd2)[iVar5],
+               ((uint8_t *)&DAT_000fade2)[iVar5]);
   if ((DAT_0003c028 & 2) == 0) {
     if (DAT_0003c4a2 == '\0') {
       mask_four_byte_globals(0x3f,0x3f,0x3f,0x3f);

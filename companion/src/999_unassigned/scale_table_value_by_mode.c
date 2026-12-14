@@ -24,7 +24,7 @@ uint scale_table_value_by_mode(int param_1)
   if (uVar1 < 2) {
     iVar3 = -iVar3;
   }
-  uVar2 = (uint)(byte)(&DAT_000f9cb8)[param_1] * iVar3 >> 4;
+  uVar2 = (uint)(byte)((uint8_t *)&DAT_000f9cb8)[param_1] * iVar3 >> 4;
   if (uVar1 < 2) {
     uVar2 = -uVar2;
   }

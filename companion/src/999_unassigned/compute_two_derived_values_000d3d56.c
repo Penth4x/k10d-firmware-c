@@ -33,7 +33,7 @@ void compute_two_derived_values_000d3d56(void)
     else {
       uVar2 = 7;
     }
-    bVar1 = (&DAT_000fb304)[uVar2];
+    bVar1 = ((uint8_t *)&DAT_000fb304)[uVar2];
     uVar2 = (uint)bVar1;
     uVar4 = DAT_0003c104 & 0xf;
     uVar3 = 3 - ((DAT_0003c106 & 0x60) >> 5);

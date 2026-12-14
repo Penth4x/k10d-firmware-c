@@ -26,7 +26,7 @@ void update_state_flags_and_copy_params(int param_1)
   else {
     DAT_0003cbef = DAT_0003cbef | 0x40;
   }
-  DAT_0003cbef = DAT_0003cbef & 0xf0 | (&DAT_000fb334)[param_1] & 0xf;
+  DAT_0003cbef = DAT_0003cbef & 0xf0 | ((uint8_t *)&DAT_000fb334)[param_1] & 0xf;
   DAT_0003cc6e = (uint8_t)(param_1 + 1U);
   _DAT_0003cbf0 = *(uint16_t *)(param_1 * 2 + 0x3cbf2);
   _DAT_0003cc30 = *(uint16_t *)(param_1 * 2 + 0x3cc32);

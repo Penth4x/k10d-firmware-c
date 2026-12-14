@@ -34,10 +34,10 @@ void update_scroll_position_state(void)
   uVar1 = (uint)_DAT_0003cd5a;
   uVar3 = compute_signed_fixed_point_value();
   _DAT_0003cd5a = (ushort)(uVar3 >> 3);
-  uVar5 = (uint)(byte)(&DAT_000fb304)[DAT_0003c102 & 7] * 4;
+  uVar5 = (uint)(byte)((uint8_t *)&DAT_000fb304)[DAT_0003c102 & 7] * 4;
   DAT_0003cd59 = (char)iVar2 + (char)uVar5;
   uVar4 = DAT_0003cd59 - iVar6;
-  if ((byte)(&DAT_000fb304)[DAT_0003c102 & 7] == 7) {
+  if ((byte)((uint8_t *)&DAT_000fb304)[DAT_0003c102 & 7] == 7) {
     uVar5 = uVar4 + 0x1c >> 1;
     if ((int)DAT_0003cd5c < (int)uVar5) {
       uVar5 = 0x1c;

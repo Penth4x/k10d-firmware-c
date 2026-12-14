@@ -21,10 +21,10 @@ void select_indexed_value(void)
     DAT_0003c4a3 = 0;
   }
   else if ((DAT_0003f327 & 2) == 0) {
-    DAT_0003c4a3 = (&DAT_000fa120)[DAT_0003c080 & 0xf];
+    DAT_0003c4a3 = ((uint8_t *)&DAT_000fa120)[DAT_0003c080 & 0xf];
   }
   else {
-    DAT_0003c4a3 = (&DAT_000fa110)[DAT_0003c080 & 0xf];
+    DAT_0003c4a3 = ((uint8_t *)&DAT_000fa110)[DAT_0003c080 & 0xf];
   }
   return;
 }

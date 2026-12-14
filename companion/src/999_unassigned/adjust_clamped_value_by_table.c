@@ -26,10 +26,10 @@ void adjust_clamped_value_by_table(int param_1)
       uVar1 = (uint)(byte)((char *)(&LAB_000fa1f8))[param_1];
     }
     else if ((DAT_0003c48b & 3) == 0) {
-      uVar1 = (uint)(byte)(&DAT_000fa1f2)[param_1];
+      uVar1 = (uint)(byte)((uint8_t *)&DAT_000fa1f2)[param_1];
     }
     else {
-      uVar1 = (uint)(byte)(&DAT_000fa1ec)[param_1];
+      uVar1 = (uint)(byte)((uint8_t *)&DAT_000fa1ec)[param_1];
     }
     uVar2 = uVar2 + uVar1;
     if (0x50 < uVar2) {
@@ -38,10 +38,10 @@ void adjust_clamped_value_by_table(int param_1)
   }
   else {
     if ((uVar2 & 3) == 3) {
-      uVar1 = (uint)(byte)(&DAT_000fa1ec)[param_1];
+      uVar1 = (uint)(byte)((uint8_t *)&DAT_000fa1ec)[param_1];
     }
     else if ((DAT_0003c48b & 3) == 0) {
-      uVar1 = (uint)(byte)(&DAT_000fa1f2)[param_1];
+      uVar1 = (uint)(byte)((uint8_t *)&DAT_000fa1f2)[param_1];
     }
     else {
       uVar1 = (uint)(byte)((char *)(&LAB_000fa1f8))[param_1];

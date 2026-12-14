@@ -20,7 +20,7 @@ int compute_weighted_average_000c3374(int param_1)
   int iVar2;
   
   iVar1 = FUN_000c33be(param_1);
-  iVar1 = divide_two_integers(iVar1 * (uint)(byte)(&DAT_000f9d58)[param_1],0x10);
+  iVar1 = divide_two_integers(iVar1 * (uint)(byte)((uint8_t *)&DAT_000f9d58)[param_1],0x10);
   iVar2 = negate_double_of_callee(param_1);
   return (iVar1 + iVar2) / 2;
 }

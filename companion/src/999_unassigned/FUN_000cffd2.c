@@ -6,7 +6,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-void FUN_000cffd2(int param_1,char param_2)
+void FUN_000cffd2(int param_1, uint16_t param_2)
 
 {
   byte bVar1;

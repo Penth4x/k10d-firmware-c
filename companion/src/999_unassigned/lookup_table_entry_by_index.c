@@ -23,13 +23,13 @@ uint8_t lookup_table_entry_by_index(void)
     if (4 < uVar2) {
       uVar2 = 4;
     }
-    uVar1 = (&DAT_000f90f8)[uVar2 + (uint)DAT_0003c3c4 * 6];
+    uVar1 = ((uint8_t *)&DAT_000f90f8)[uVar2 + (uint)DAT_0003c3c4 * 6];
   }
   else {
     if (2 < uVar2) {
       uVar2 = 2;
     }
-    uVar1 = (&DAT_000f90e8)[uVar2 + (uint)DAT_0003c3c4 * 4];
+    uVar1 = ((uint8_t *)&DAT_000f90e8)[uVar2 + (uint)DAT_0003c3c4 * 4];
   }
   return uVar1;
 }

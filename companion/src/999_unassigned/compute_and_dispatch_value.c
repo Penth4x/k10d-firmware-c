@@ -28,7 +28,7 @@ uint32_t compute_and_dispatch_value(void)
   }
   else {
     sVar2 = divide_two_integers(0x40 - DAT_0003c48d,8);
-    sVar2 = sVar2 * 3 + (ushort)(byte)(&DAT_000fc8f0)[(int)DAT_0003c48d + 0x40U & 7] + -0x11;
+    sVar2 = sVar2 * 3 + (ushort)(byte)((uint8_t *)&DAT_000fc8f0)[(int)DAT_0003c48d + 0x40U & 7] + -0x11;
   }
   uVar1 = clamp_value_to_range_000d9ac0((int)sVar2,0,0xe);
   return uVar1;

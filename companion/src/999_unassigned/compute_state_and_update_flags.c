@@ -42,7 +42,7 @@ void compute_state_and_update_flags(void)
         }
       }
       else {
-        uVar3 = (uint)(byte)(&DAT_000fc890)[(DAT_0003c036 & 0x1f) >> 1];
+        uVar3 = (uint)(byte)((uint8_t *)&DAT_000fc890)[(DAT_0003c036 & 0x1f) >> 1];
         if ((DAT_0003c129 & 1) != 0) {
           uVar3 = uVar3 + 9;
         }
@@ -77,7 +77,7 @@ void compute_state_and_update_flags(void)
   }
   else {
     if ((DAT_0003c129 & 1) == 0) {
-      uVar3 = (uint)(byte)(&DAT_000fc86c)[DAT_0003c442];
+      uVar3 = (uint)(byte)((uint8_t *)&DAT_000fc86c)[DAT_0003c442];
       if ((DAT_0003c442 == 9) || (DAT_0003c442 == 0xc)) {
         bVar1 = true;
       }
@@ -86,7 +86,7 @@ void compute_state_and_update_flags(void)
       }
     }
     else {
-      uVar3 = (uint)(byte)(&DAT_000fc87e)[DAT_0003c442];
+      uVar3 = (uint)(byte)((uint8_t *)&DAT_000fc87e)[DAT_0003c442];
       if ((DAT_0003c442 == 9) || (DAT_0003c442 == 0xc)) {
         bVar1 = true;
       }

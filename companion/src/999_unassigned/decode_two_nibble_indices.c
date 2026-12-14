@@ -28,8 +28,8 @@ void decode_two_nibble_indices(int param_1)
   DAT_0003c4b8 = 0;
   DAT_0003c4bc = 0;
   if (DAT_0003c3ac == '\0') {
-    uVar4 = (byte)(&DAT_000fa83b)[param_1] & 0xf;
-    uVar5 = (uint)((byte)(&DAT_000fa83b)[param_1] >> 4);
+    uVar4 = (byte)((uint8_t *)&DAT_000fa83b)[param_1] & 0xf;
+    uVar5 = (uint)((byte)((uint8_t *)&DAT_000fa83b)[param_1] >> 4);
     if (param_1 < 7) {
       bVar2 = true;
     }
@@ -38,8 +38,8 @@ void decode_two_nibble_indices(int param_1)
     }
   }
   else {
-    uVar4 = (byte)(&DAT_000fa84b)[param_1] & 0xf;
-    uVar5 = (uint)((byte)(&DAT_000fa84b)[param_1] >> 4);
+    uVar4 = (byte)((uint8_t *)&DAT_000fa84b)[param_1] & 0xf;
+    uVar5 = (uint)((byte)((uint8_t *)&DAT_000fa84b)[param_1] >> 4);
     if (param_1 < 7) {
       bVar2 = true;
     }
@@ -47,10 +47,10 @@ void decode_two_nibble_indices(int param_1)
       bVar1 = true;
     }
   }
-  or_bytes_into_four_globals_000f6ad6((&DAT_000faabe)[uVar4],(&DAT_000faacd)[uVar4],(&DAT_000faadc)[uVar4],
-               (&DAT_000faaeb)[uVar4]);
-  or_bytes_into_four_globals_000f6ad6((&DAT_000faafa)[uVar5],(&DAT_000fab09)[uVar5],(&DAT_000fab18)[uVar5],
-               (&DAT_000fab27)[uVar5]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faabe)[uVar4],((uint8_t *)&DAT_000faacd)[uVar4],((uint8_t *)&DAT_000faadc)[uVar4],
+               ((uint8_t *)&DAT_000faaeb)[uVar4]);
+  or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faafa)[uVar5],((uint8_t *)&DAT_000fab09)[uVar5],((uint8_t *)&DAT_000fab18)[uVar5],
+               ((uint8_t *)&DAT_000fab27)[uVar5]);
   bVar3 = DAT_0003c4b4 | 8;
   if (bVar1) {
     DAT_0003c4b0 = DAT_0003c4b0 | 1;

@@ -64,8 +64,8 @@ void compute_state_word_and_lookup_values(void)
   }
   DAT_0003cf0e = (uint8_t)uVar2;
   uVar4 = uVar2 & 0xff;
-  DAT_0003cf0c = (&DAT_000faf00)[uVar4 * 2];
-  DAT_0003cf0d = (&DAT_000faf01)[uVar4 * 2];
+  DAT_0003cf0c = ((uint8_t *)&DAT_000faf00)[uVar4 * 2];
+  DAT_0003cf0d = ((uint8_t *)&DAT_000faf01)[uVar4 * 2];
   if ((short)uVar2 < 0) {
     uVar4 = DAT_0003cbef & 0xf;
   }

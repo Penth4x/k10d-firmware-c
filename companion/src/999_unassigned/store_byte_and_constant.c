@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_byte_and_constant(uint8_t param_1)
+void store_byte_and_constant(uint16_t param_1)
 
 {
   IO16(0xce) = 0;

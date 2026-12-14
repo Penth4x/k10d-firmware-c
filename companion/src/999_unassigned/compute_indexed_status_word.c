@@ -62,7 +62,7 @@ void compute_indexed_status_word(int param_1)
       iVar6 = -1;
       do {
         iVar4 = iVar8 + param_1 * 3;
-        uVar7 = (uint)(byte)(&DAT_000fb048)[iVar4];
+        uVar7 = (uint)(byte)((uint8_t *)&DAT_000fb048)[iVar4];
         bVar2 = (&DAT_0003cf10)[uVar7];
         uVar5 = _DAT_0003f218;
         if ((bVar2 & 0x3f) == 0) {
@@ -81,7 +81,7 @@ void compute_indexed_status_word(int param_1)
            (*(uint16_t *)(&DAT_0003cfaa + iVar9) = uVar5, iVar8 != 0)) {
           (&DAT_0003cfc4)[iVar8] =
                (&DAT_0003cfc4)[iVar6] -
-               (&DAT_0003f274)[(byte)(&DAT_000fb348)[(byte)(&DAT_000fb047)[iVar4]]];
+               (&DAT_0003f274)[(byte)((uint8_t *)&DAT_000fb348)[(byte)((uint8_t *)&DAT_000fb047)[iVar4]]];
         }
         iVar8 = iVar8 + 1;
         iVar6 = iVar6 + 1;

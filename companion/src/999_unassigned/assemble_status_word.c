@@ -18,7 +18,7 @@
 void assemble_status_word(void)
 
 {
-  DAT_0003c180 = DAT_0003c180 | (&DAT_000f9ac8)[DAT_0003c440];
+  DAT_0003c180 = DAT_0003c180 | ((uint8_t *)&DAT_000f9ac8)[DAT_0003c440];
   if (((DAT_0003c181 & 0x80) != 0) || ((DAT_0003c181 & 0x40) != 0)) {
     DAT_0003c180 = DAT_0003c180 | 6;
   }

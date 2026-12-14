@@ -15,5 +15,5 @@
 int compute_byte_difference(int param_1)
 
 {
-  return (uint)*(byte *)(param_1 + 0x3f330) - (uint)(byte)(&DAT_000f9d78)[param_1];
+  return (uint)*(byte *)(param_1 + 0x3f330) - (uint)(byte)((uint8_t *)&DAT_000f9d78)[param_1];
 }

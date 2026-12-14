@@ -18,12 +18,16 @@ OUT="$HERE/out"; OBJ="$OUT/obj"; mkdir -p "$OBJ"
 ERRS="$OUT/compile_errors.txt"; : > "$ERRS"
 w(){ echo "Z:${1//\//\\}"; }
 INC="-I $(w "$HERE/include") -I $(w "$ROOT/cpu/include")"
-export SOFTUNE CPU COPT INC OBJ ERRS ROOT
-export -f w
+# an object is current only if newer than its .c AND every header it can include: a prototype or a global's
+# width changes in a header, and objects compiled against the old one keep the old calls and accesses
+HDR=$(ls -t "$HERE"/include/*.h "$ROOT"/cpu/include/*.h | head -1)
+fresh(){ [ -s "$2" ] && [ "$2" -nt "$1" ] && [ "$2" -nt "$HDR" ]; }
+export SOFTUNE CPU COPT INC OBJ ERRS ROOT HDR
+export -f w fresh
 
 one(){ local f="$1" b; b=$(basename "$f" .c)
   local asm="$OBJ/$b.asm" obj="$OBJ/$b.obj" d cerr rc
-  [ -s "$obj" ] && [ "$obj" -nt "$f" ] && return 0
+  fresh "$f" "$obj" && return 0
   cerr=$(bash "$ROOT/scripts/sfwine.sh" --out "$asm" --asm -- "$SOFTUNE/BIN/fcc911s.exe" -S $COPT -cpu $CPU $INC -o "$(w "$asm")" "$(w "$f")" 2>&1); rc=$?
   if [ $rc -ne 0 ]; then
     # a real SOFTUNE diagnostic has the form E####<letter>: ; anything else is wine contention (retried)
@@ -60,12 +64,12 @@ N=$(find "$HERE/src" -name '*.c' | wc -l)
 echo "[1] compile $N companion files (J=$J, -cpu $CPU)"
 find "$HERE/src" -name '*.c' | parallel -j"$J" --line-buffer runone {%} {} >/dev/null 2>&1
 for pass in 1 2; do
-  miss=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo "$f"; done)
+  miss=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); fresh "$f" "$OBJ/$b.obj" || echo "$f"; done)
   [ -z "$miss" ] && break
   : > "$ERRS"
   echo "   retry pass $pass: $(echo "$miss" | wc -l) without an obj (J=2)"
   echo "$miss" | parallel -j2 runone {%} {} >/dev/null 2>&1
 done
-ok=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ] && echo x; done | wc -l)
+ok=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); fresh "$f" "$OBJ/$b.obj" && echo x; done | wc -l)
 nerr=$(grep -c '^===' "$ERRS")
 echo "compiled: $ok / $N   real fcc errors: $nerr (see $ERRS)"

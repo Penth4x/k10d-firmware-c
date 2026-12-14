@@ -24,7 +24,7 @@ void compute_clamped_index_and_dispatch(void)
     iVar1 = (DAT_0003c574 + 2 >> 2) - 9;
   }
   else {
-    iVar1 = (uint)(DAT_0003c574 >> 3) * 3 + (uint)(byte)(&DAT_000fc8f0)[DAT_0003c574 & 7] + -0x11;
+    iVar1 = (uint)(DAT_0003c574 >> 3) * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8f0)[DAT_0003c574 & 7] + -0x11;
   }
   uVar2 = iVar1 < 0;
   if ((bool)uVar2) {

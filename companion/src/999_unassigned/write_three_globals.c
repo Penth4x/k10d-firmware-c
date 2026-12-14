@@ -14,7 +14,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_three_globals(uint8_t param_1)
+void write_three_globals(uint16_t param_1)
 
 {
   IO16(0x14e) = 0;

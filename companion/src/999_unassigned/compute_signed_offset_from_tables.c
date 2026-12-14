@@ -27,17 +27,17 @@ uint compute_signed_offset_from_tables(int param_1,uint param_2)
   
   if ((byte)s_0000000000000000_000f9c88[param_1] < param_2) {
     if ((byte)s_0000000000000000_000f9c88[param_1 + 0x10] < param_2) {
-      uVar4 = (uint)(byte)(&DAT_000f9c68)[param_1];
-      uVar2 = (uint)(byte)(&DAT_000f9c78)[param_1];
+      uVar4 = (uint)(byte)((uint8_t *)&DAT_000f9c68)[param_1];
+      uVar2 = (uint)(byte)((uint8_t *)&DAT_000f9c78)[param_1];
     }
     else {
-      uVar4 = (uint)(byte)(&DAT_000f9c48)[param_1];
-      uVar2 = (uint)(byte)(&DAT_000f9c58)[param_1];
+      uVar4 = (uint)(byte)((uint8_t *)&DAT_000f9c48)[param_1];
+      uVar2 = (uint)(byte)((uint8_t *)&DAT_000f9c58)[param_1];
     }
   }
   else {
-    uVar4 = (uint)(byte)(&DAT_000f9c28)[param_1];
-    uVar2 = (uint)(byte)(&DAT_000f9c38)[param_1];
+    uVar4 = (uint)(byte)((uint8_t *)&DAT_000f9c28)[param_1];
+    uVar2 = (uint)(byte)((uint8_t *)&DAT_000f9c38)[param_1];
   }
   bVar1 = 0x7f < uVar4;
   if (bVar1) {

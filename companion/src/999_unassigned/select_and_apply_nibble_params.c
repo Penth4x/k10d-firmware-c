@@ -56,7 +56,7 @@ void select_and_apply_nibble_params(void)
       else {
         uVar1 = *(ushort *)
                  (&DAT_000fa942 +
-                 ((uVar3 >> 3) * 3 + (uint)(byte)(&DAT_000fc8f0)[uVar3 & 7] + -9) * 2);
+                 ((uVar3 >> 3) * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8f0)[uVar3 & 7] + -9) * 2);
         uVar3 = uVar1 & 0xf;
         uVar7 = uVar1 >> 4 & 0xf;
         uVar6 = uVar1 >> 8 & 0xf;
@@ -92,14 +92,14 @@ void select_and_apply_nibble_params(void)
         DAT_0003c4a6 = 0;
       }
     }
-    or_bytes_into_four_globals_000f6ad6((&DAT_000faa82)[uVar3],(&DAT_000faa91)[uVar3],(&DAT_000faaa0)[uVar3],
-                 (&DAT_000faaaf)[uVar3]);
-    or_bytes_into_four_globals_000f6ad6((&DAT_000faabe)[uVar7],(&DAT_000faacd)[uVar7],(&DAT_000faadc)[uVar7],
-                 (&DAT_000faaeb)[uVar7]);
-    or_bytes_into_four_globals_000f6ad6((&DAT_000faafa)[uVar6],(&DAT_000fab09)[uVar6],(&DAT_000fab18)[uVar6],
-                 (&DAT_000fab27)[uVar6]);
-    or_bytes_into_four_globals_000f6ad6((&DAT_000fab36)[uVar5],(&DAT_000fab45)[uVar5],(&DAT_000fab54)[uVar5],
-                 (&DAT_000fab63)[uVar5]);
+    or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faa82)[uVar3],((uint8_t *)&DAT_000faa91)[uVar3],((uint8_t *)&DAT_000faaa0)[uVar3],
+                 ((uint8_t *)&DAT_000faaaf)[uVar3]);
+    or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faabe)[uVar7],((uint8_t *)&DAT_000faacd)[uVar7],((uint8_t *)&DAT_000faadc)[uVar7],
+                 ((uint8_t *)&DAT_000faaeb)[uVar7]);
+    or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faafa)[uVar6],((uint8_t *)&DAT_000fab09)[uVar6],((uint8_t *)&DAT_000fab18)[uVar6],
+                 ((uint8_t *)&DAT_000fab27)[uVar6]);
+    or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000fab36)[uVar5],((uint8_t *)&DAT_000fab45)[uVar5],((uint8_t *)&DAT_000fab54)[uVar5],
+                 ((uint8_t *)&DAT_000fab63)[uVar5]);
   }
   return;
 }

@@ -19,7 +19,7 @@ int clamp_index_with_overflow_flag(uint param_1)
   int iVar1;
   
   iVar1 = divide_two_integers(param_1,8);
-  iVar1 = iVar1 * 3 + (uint)(byte)(&DAT_000fc8e8)[param_1 & 7] + -0x1a;
+  iVar1 = iVar1 * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8e8)[param_1 & 7] + -0x1a;
   if (0x27 < iVar1) {
     iVar1 = 0x27;
     DAT_0003c4d4 = DAT_0003c4d4 | 0x80;

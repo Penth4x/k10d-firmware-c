@@ -37,11 +37,11 @@ void unpack_and_write_byte_pairs(void)
       *(char *)(iVar1 + 0x3f300) = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c500) >> 2);
       *(byte *)(iVar1 + 0x3f310) = (byte)*(uint16_t *)(iVar2 + 0x3c500) & 3;
       (&DAT_0003f301)[iVar1] = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c502) >> 2);
-      (&DAT_0003f311)[iVar1] = (byte)*(uint16_t *)(iVar2 + 0x3c502) & 3;
+      ((uint8_t *)&DAT_0003f311)[iVar1] = (byte)*(uint16_t *)(iVar2 + 0x3c502) & 3;
       *(char *)(iVar1 + 0x3f302) = (char)((int)(uint)*(ushort *)(&DAT_0003c504 + iVar2) >> 2);
       *(byte *)(iVar1 + 0x3f312) = (byte)*(uint16_t *)(&DAT_0003c504 + iVar2) & 3;
       (&DAT_0003f303)[iVar1] = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c506) >> 2);
-      (&DAT_0003f313)[iVar1] = (byte)*(uint16_t *)(iVar2 + 0x3c506) & 3;
+      ((uint8_t *)&DAT_0003f313)[iVar1] = (byte)*(uint16_t *)(iVar2 + 0x3c506) & 3;
       iVar2 = iVar2 + 8;
       iVar1 = iVar1 + 4;
       iVar3 = iVar3 + -1;

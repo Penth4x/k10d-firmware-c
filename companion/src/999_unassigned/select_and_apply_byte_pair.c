@@ -27,10 +27,10 @@ void select_and_apply_byte_pair(int param_1,int param_2)
   byte bVar6;
   
   if (DAT_0003c3ac == '\0') {
-    uVar1 = (&DAT_000fabf2)[param_1];
-    uVar2 = (&DAT_000fac02)[param_1];
-    uVar3 = (&DAT_000fac12)[param_1];
-    uVar4 = (&DAT_000fac22)[param_1];
+    uVar1 = ((uint8_t *)&DAT_000fabf2)[param_1];
+    uVar2 = ((uint8_t *)&DAT_000fac02)[param_1];
+    uVar3 = ((uint8_t *)&DAT_000fac12)[param_1];
+    uVar4 = ((uint8_t *)&DAT_000fac22)[param_1];
     DAT_0003c4b1 = DAT_0003c4b1 | 7;
     DAT_0003c4b5 = DAT_0003c4b5 | 5;
     DAT_0003c4bd = DAT_0003c4bd | 1;
@@ -38,10 +38,10 @@ void select_and_apply_byte_pair(int param_1,int param_2)
   else {
     DAT_0003c4b5 = DAT_0003c4b5 | 7;
     DAT_0003c4bd = DAT_0003c4bd | 7;
-    uVar1 = (&DAT_000fac32)[param_1];
-    uVar2 = (&DAT_000fac42)[param_1];
-    uVar3 = (&DAT_000fac52)[param_1];
-    uVar4 = (&DAT_000fac62)[param_1];
+    uVar1 = ((uint8_t *)&DAT_000fac32)[param_1];
+    uVar2 = ((uint8_t *)&DAT_000fac42)[param_1];
+    uVar3 = ((uint8_t *)&DAT_000fac52)[param_1];
+    uVar4 = ((uint8_t *)&DAT_000fac62)[param_1];
     DAT_0003c4b1 = DAT_0003c4b1 | 1;
   }
   update_four_byte_flags(uVar1,uVar2,uVar3,uVar4);

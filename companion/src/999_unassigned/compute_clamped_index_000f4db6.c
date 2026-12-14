@@ -29,7 +29,7 @@ int compute_clamped_index_000f4db6(uint param_1)
   }
   else {
     iVar1 = divide_two_integers(param_1,8);
-    iVar1 = iVar1 * 3 + (uint)(byte)(&DAT_000fc8e8)[param_1 & 7] + -0xb;
+    iVar1 = iVar1 * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8e8)[param_1 & 7] + -0xb;
     if (0x33 < iVar1) {
       iVar1 = 0x33;
     }

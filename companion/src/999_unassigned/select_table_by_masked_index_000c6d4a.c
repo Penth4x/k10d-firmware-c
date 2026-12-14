@@ -15,6 +15,6 @@
 void select_table_by_masked_index_000c6d4a(void)
 
 {
-  DAT_0003c471 = (&DAT_000fa104)[(DAT_0003c036 & 0x7f) >> 5];
+  DAT_0003c471 = ((uint8_t *)&DAT_000fa104)[(DAT_0003c036 & 0x7f) >> 5];
   return;
 }

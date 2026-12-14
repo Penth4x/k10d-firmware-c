@@ -33,7 +33,7 @@ char iterate_byte_sequence(uint param_1)
     uVar1 = 1;
   }
   else {
-    uVar1 = (ushort)(byte)(&DAT_000fc570)[DAT_0003c121 & 0xf];
+    uVar1 = (ushort)(byte)((uint8_t *)&DAT_000fc570)[DAT_0003c121 & 0xf];
   }
   do {
     update_state_and_wait_flag(param_1 & 0xff);

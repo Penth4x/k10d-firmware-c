@@ -43,10 +43,10 @@ void adjust_scroll_position(int param_1)
           uVar2 = (uint)*(byte *)((int)&DAT_000fa1e8 + param_1 + 3);
         }
         else if ((uVar1 & 3) == 0) {
-          uVar2 = (uint)(byte)(&DAT_000fa1f1)[param_1];
+          uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1f1)[param_1];
         }
         else {
-          uVar2 = (uint)(byte)(&DAT_000fa1f7)[param_1];
+          uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1f7)[param_1];
         }
         uVar1 = uVar1 - uVar2;
       }
@@ -76,10 +76,10 @@ void adjust_scroll_position(int param_1)
     }
     if (1 < param_1) {
       if ((uVar1 & 3) == 3) {
-        uVar2 = (uint)(byte)(&DAT_000fa1f7)[param_1];
+        uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1f7)[param_1];
       }
       else if ((uVar1 & 3) == 0) {
-        uVar2 = (uint)(byte)(&DAT_000fa1f1)[param_1];
+        uVar2 = (uint)(byte)((uint8_t *)&DAT_000fa1f1)[param_1];
       }
       else {
         uVar2 = (uint)*(byte *)((int)&DAT_000fa1e8 + param_1 + 3);

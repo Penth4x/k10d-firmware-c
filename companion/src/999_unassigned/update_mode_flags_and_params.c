@@ -61,17 +61,17 @@ void update_mode_flags_and_params(void)
     DAT_0003c4ba = DAT_0003c4ba | 0x40;
     DAT_0003c4b6 = DAT_0003c4b6 & 0xef;
     if (DAT_0003c3ac == '\0') {
-      bVar1 = (&DAT_000fc8f8)[(uint)DAT_0003c44e * 2];
-      bVar2 = (&DAT_000fc8f9)[(uint)DAT_0003c44e * 2];
+      bVar1 = ((uint8_t *)&DAT_000fc8f8)[(uint)DAT_0003c44e * 2];
+      bVar2 = ((uint8_t *)&DAT_000fc8f9)[(uint)DAT_0003c44e * 2];
     }
     else {
-      bVar1 = (&DAT_000fc902)[(uint)DAT_0003c44e * 2];
-      bVar2 = (&DAT_000fc903)[(uint)DAT_0003c44e * 2];
+      bVar1 = ((uint8_t *)&DAT_000fc902)[(uint)DAT_0003c44e * 2];
+      bVar2 = ((uint8_t *)&DAT_000fc903)[(uint)DAT_0003c44e * 2];
     }
-    or_bytes_into_four_globals_000f6a7a((&DAT_000faa1a)[bVar2],(&DAT_000faa27)[bVar2],(&DAT_000faa34)[bVar2],
-                 (&DAT_000faa41)[bVar2]);
-    or_bytes_into_four_globals_000f6a7a((&DAT_000faa4e)[bVar1],(&DAT_000faa5b)[bVar1],(&DAT_000faa68)[bVar1],
-                 (&DAT_000faa75)[bVar1]);
+    or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000faa1a)[bVar2],((uint8_t *)&DAT_000faa27)[bVar2],((uint8_t *)&DAT_000faa34)[bVar2],
+                 ((uint8_t *)&DAT_000faa41)[bVar2]);
+    or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000faa4e)[bVar1],((uint8_t *)&DAT_000faa5b)[bVar1],((uint8_t *)&DAT_000faa68)[bVar1],
+                 ((uint8_t *)&DAT_000faa75)[bVar1]);
     if (DAT_0003c3ac == '\0') {
       uVar3 = DAT_0003c48a + 2 >> 2;
       if (uVar3 < 10) {
@@ -85,7 +85,7 @@ void update_mode_flags_and_params(void)
       }
     }
     else {
-      iVar4 = (uint)(DAT_0003c48a >> 3) * 3 + (uint)(byte)(&DAT_000fc8f0)[DAT_0003c48a & 7] + -0x11;
+      iVar4 = (uint)(DAT_0003c48a >> 3) * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8f0)[DAT_0003c48a & 7] + -0x11;
       if (iVar4 < 1) {
         iVar4 = 0;
       }

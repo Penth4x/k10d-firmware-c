@@ -37,14 +37,14 @@ void FUN_000f641a(void)
           uVar1 = (ushort)DAT_0003c39b;
         }
         split_value_into_digits(uVar1,&iStack_18,(DAT_0003c4d0 & 3) >> 1);
-        or_bytes_into_four_globals_000f6ad6((&DAT_000faa82)[iStack_18],(&DAT_000faa91)[iStack_18],
-                     (&DAT_000faaa0)[iStack_18],(&DAT_000faaaf)[iStack_18]);
-        or_bytes_into_four_globals_000f6ad6((&DAT_000faabe)[iStack_14],(&DAT_000faacd)[iStack_14],
-                     (&DAT_000faadc)[iStack_14],(&DAT_000faaeb)[iStack_14]);
-        or_bytes_into_four_globals_000f6ad6((&DAT_000faafa)[iStack_10],(&DAT_000fab09)[iStack_10],
-                     (&DAT_000fab18)[iStack_10],(&DAT_000fab27)[iStack_10]);
-        or_bytes_into_four_globals_000f6ad6((&DAT_000fab36)[iStack_c],(&DAT_000fab45)[iStack_c],(&DAT_000fab54)[iStack_c],
-                     (&DAT_000fab63)[iStack_c]);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faa82)[iStack_18],((uint8_t *)&DAT_000faa91)[iStack_18],
+                     ((uint8_t *)&DAT_000faaa0)[iStack_18],((uint8_t *)&DAT_000faaaf)[iStack_18]);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faabe)[iStack_14],((uint8_t *)&DAT_000faacd)[iStack_14],
+                     ((uint8_t *)&DAT_000faadc)[iStack_14],((uint8_t *)&DAT_000faaeb)[iStack_14]);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faafa)[iStack_10],((uint8_t *)&DAT_000fab09)[iStack_10],
+                     ((uint8_t *)&DAT_000fab18)[iStack_10],((uint8_t *)&DAT_000fab27)[iStack_10]);
+        or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000fab36)[iStack_c],((uint8_t *)&DAT_000fab45)[iStack_c],((uint8_t *)&DAT_000fab54)[iStack_c],
+                     ((uint8_t *)&DAT_000fab63)[iStack_c]);
       }
     }
   }

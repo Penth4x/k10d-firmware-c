@@ -28,7 +28,7 @@ void compute_index_from_code(int param_1)
     _DAT_0003c314 = _DAT_0003c328 + 4;
   }
   else {
-    _DAT_0003c314 = (uint)(byte)(&DAT_000fb40c)[param_1];
+    _DAT_0003c314 = (uint)(byte)((uint8_t *)&DAT_000fb40c)[param_1];
   }
   if (0xfe < _DAT_0003c314) {
     _DAT_0003c314 = 0;

@@ -177,11 +177,11 @@ void compute_indexed_lookup_or(int param_1)
   }
   update_four_byte_flags((&DAT_000fab72)[param_1] | (&DAT_000fab72)[iVar14] | (&DAT_000fab72)[iVar11] |
                (&DAT_000fab72)[iVar8] | (&DAT_000fab72)[iVar7],
-               (&DAT_000fab82)[param_1] | (&DAT_000fab82)[iVar14] | (&DAT_000fab82)[iVar11] |
-               (&DAT_000fab82)[iVar8] | (&DAT_000fab82)[iVar7],
-               (&DAT_000fab92)[param_1] | (&DAT_000fab92)[iVar14] | (&DAT_000fab92)[iVar11] |
-               (&DAT_000fab92)[iVar8] | (&DAT_000fab92)[iVar7],
-               (&DAT_000faba2)[param_1] | (&DAT_000faba2)[iVar14] | (&DAT_000faba2)[iVar11] |
-               (&DAT_000faba2)[iVar8] | (&DAT_000faba2)[iVar7]);
+               ((uint8_t *)&DAT_000fab82)[param_1] | ((uint8_t *)&DAT_000fab82)[iVar14] | ((uint8_t *)&DAT_000fab82)[iVar11] |
+               ((uint8_t *)&DAT_000fab82)[iVar8] | ((uint8_t *)&DAT_000fab82)[iVar7],
+               ((uint8_t *)&DAT_000fab92)[param_1] | ((uint8_t *)&DAT_000fab92)[iVar14] | ((uint8_t *)&DAT_000fab92)[iVar11] |
+               ((uint8_t *)&DAT_000fab92)[iVar8] | ((uint8_t *)&DAT_000fab92)[iVar7],
+               ((uint8_t *)&DAT_000faba2)[param_1] | ((uint8_t *)&DAT_000faba2)[iVar14] | ((uint8_t *)&DAT_000faba2)[iVar11] |
+               ((uint8_t *)&DAT_000faba2)[iVar8] | ((uint8_t *)&DAT_000faba2)[iVar7]);
   return;
 }

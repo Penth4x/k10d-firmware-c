@@ -17,10 +17,10 @@
 void compute_offset_from_flag_bits(void)
 
 {
-  DAT_0003c567 = ' ' - ((DAT_0003c191 & 0x1c) * '\x02' + (&DAT_000f9ba0)[DAT_0003c191 & 3]);
+  DAT_0003c567 = ' ' - ((DAT_0003c191 & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[DAT_0003c191 & 3]);
   if (((DAT_0003c191 & 0x80) != 0) && ((DAT_0003c192 & 0x60) == 0)) {
     DAT_0003c567 = DAT_0003c567 +
-                   (' ' - ((DAT_0003c192 & 0x1c) * '\x02' + (&DAT_000f9ba0)[DAT_0003c192 & 3]));
+                   (' ' - ((DAT_0003c192 & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[DAT_0003c192 & 3]));
   }
   return;
 }

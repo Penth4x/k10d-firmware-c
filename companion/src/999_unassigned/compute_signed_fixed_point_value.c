@@ -51,7 +51,7 @@ int compute_signed_fixed_point_value(void)
     if ((DAT_0003c146 & 0x80) != 0) {
       uVar2 = -uVar2;
     }
-    iVar3 = divide_two_integers((0x38 - (uint)(byte)(&DAT_000f90e0)[DAT_0003c102 & 7]) * uVar2,8);
+    iVar3 = divide_two_integers((0x38 - (uint)(byte)((uint8_t *)&DAT_000f90e0)[DAT_0003c102 & 7]) * uVar2,8);
     iVar4 = iVar4 + uVar1 + iVar3;
   }
   _DAT_0003c592 = (short)iVar4;

@@ -35,7 +35,7 @@ void populate_global_state_from_index(int param_1)
     *(uint32_t *)((int)aiStack_bc + iVar3) = *(uint32_t *)(iVar3 + 0xfb368);
     iVar3 = iVar5;
   } while (bVar1 && iVar5 != 0);
-  _DAT_0003ce82 = _DAT_0003ce82 | (&DAT_000fb008)[(byte)(&DAT_000fb334)[param_1]];
+  _DAT_0003ce82 = _DAT_0003ce82 | (&DAT_000fb008)[(byte)((uint8_t *)&DAT_000fb334)[param_1]];
   iVar3 = load_two_byte_pair_from_table(param_1);
   DAT_0003cc93 = *(uint8_t *)(iVar3 + 0x3f464);
   DAT_0003cd47 = (&DAT_0003f274)[iVar3];
@@ -66,10 +66,10 @@ void populate_global_state_from_index(int param_1)
   _DAT_0003cd4a = (ushort)*(byte *)(iVar3 + 0x3f414) << 2;
   DAT_0003cd43 = *(uint8_t *)(iVar3 + 0x3f434);
   DAT_0003cd42 = *(uint8_t *)(iVar3 + 0x3f428);
-  iVar5 = (uint)(byte)(&DAT_000fb35c)[iVar3] * 2;
+  iVar5 = (uint)(byte)((uint8_t *)&DAT_000fb35c)[iVar3] * 2;
   _DAT_0003cc2a = *(uint16_t *)(&DAT_0003cc70 + iVar5);
   _DAT_0003cc2e = *(uint16_t *)(&DAT_0003cc78 + iVar5);
-  _DAT_0003cd7a = FUN_000d42d6(*(uint8_t *)((byte)(&DAT_000fb35c)[iVar3] + 0x3f1b6));
+  _DAT_0003cd7a = FUN_000d42d6(*(uint8_t *)((byte)((uint8_t *)&DAT_000fb35c)[iVar3] + 0x3f1b6));
   bVar2 = DAT_0003cd47 >> 1;
   DAT_0003cd4d = bVar2 - 2;
   DAT_0003cd4e = bVar2 - 7;

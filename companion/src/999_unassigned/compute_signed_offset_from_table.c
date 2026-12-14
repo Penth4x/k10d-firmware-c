@@ -25,21 +25,21 @@ uint compute_signed_offset_from_table(int param_1,uint param_2)
   if (param_2 < 0x10) {
     param_2 = 0x10;
   }
-  if ((byte)(&DAT_000f9d88)[param_1] < param_2) {
-    iVar4 = (uint)(byte)(&DAT_000f9da8)[param_1] * 2;
-    if (0x7f < (byte)(&DAT_000f9d98)[param_1]) {
-      iVar4 = (uint)(byte)(&DAT_000f9da8)[param_1] * -2;
+  if ((byte)((uint8_t *)&DAT_000f9d88)[param_1] < param_2) {
+    iVar4 = (uint)(byte)((uint8_t *)&DAT_000f9da8)[param_1] * 2;
+    if (0x7f < (byte)((uint8_t *)&DAT_000f9d98)[param_1]) {
+      iVar4 = (uint)(byte)((uint8_t *)&DAT_000f9da8)[param_1] * -2;
     }
-    uVar2 = (byte)(&DAT_000f9dc8)[param_1] & 0x7f;
+    uVar2 = (byte)((uint8_t *)&DAT_000f9dc8)[param_1] & 0x7f;
     iVar3 = uVar2 * 2;
-    if (0x7f < (byte)(&DAT_000f9dc8)[param_1]) {
+    if (0x7f < (byte)((uint8_t *)&DAT_000f9dc8)[param_1]) {
       iVar3 = uVar2 * -2;
     }
-    uVar2 = (byte)(&DAT_000f9db8)[param_1] & 0x7f;
-    if (0x7f < (byte)(&DAT_000f9db8)[param_1]) {
+    uVar2 = (byte)((uint8_t *)&DAT_000f9db8)[param_1] & 0x7f;
+    if (0x7f < (byte)((uint8_t *)&DAT_000f9db8)[param_1]) {
       uVar2 = -uVar2;
     }
-    iVar1 = divide_two_integers(uVar2 * (param_2 - (byte)(&DAT_000f9d88)[param_1]),8);
+    iVar1 = divide_two_integers(uVar2 * (param_2 - (byte)((uint8_t *)&DAT_000f9d88)[param_1]),8);
     iVar1 = iVar1 + iVar4;
     if (iVar3 < 0) {
       if ((int)uVar2 < 0) {
@@ -62,12 +62,12 @@ uint compute_signed_offset_from_table(int param_1,uint param_2)
     uVar2 = iVar1 / 2;
   }
   else {
-    uVar2 = ((byte)(&DAT_000f9d98)[param_1] & 0x7f) * (param_2 - 0x10) >> 3;
-    if ((uint)(byte)(&DAT_000f9da8)[param_1] * 2 < uVar2) {
-      uVar2 = (uint)(byte)(&DAT_000f9da8)[param_1] * 2;
+    uVar2 = ((byte)((uint8_t *)&DAT_000f9d98)[param_1] & 0x7f) * (param_2 - 0x10) >> 3;
+    if ((uint)(byte)((uint8_t *)&DAT_000f9da8)[param_1] * 2 < uVar2) {
+      uVar2 = (uint)(byte)((uint8_t *)&DAT_000f9da8)[param_1] * 2;
     }
     uVar2 = uVar2 / 2;
-    if (0x7f < (byte)(&DAT_000f9d98)[param_1]) {
+    if (0x7f < (byte)((uint8_t *)&DAT_000f9d98)[param_1]) {
       uVar2 = -uVar2;
     }
   }

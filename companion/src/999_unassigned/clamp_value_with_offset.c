@@ -23,10 +23,10 @@ int clamp_value_with_offset(int param_1)
     iVar1 = DAT_0003c49a * 4 + (uint)DAT_0003c564;
   }
   else if (DAT_0003c49a < '\0') {
-    iVar1 = (uint)DAT_0003c564 - (uint)(byte)(&DAT_000fa098)[-(int)DAT_0003c49a];
+    iVar1 = (uint)DAT_0003c564 - (uint)(byte)((uint8_t *)&DAT_000fa098)[-(int)DAT_0003c49a];
   }
   else {
-    iVar1 = (uint)DAT_0003c564 + (uint)(byte)(&DAT_000fa098)[DAT_0003c49a];
+    iVar1 = (uint)DAT_0003c564 + (uint)(byte)((uint8_t *)&DAT_000fa098)[DAT_0003c49a];
   }
   if (param_1 <= iVar1) {
     DAT_0003c4d7 = DAT_0003c4d7 | 0x80;
