@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,10 +34,10 @@ void write_32_shorts_via_mmio(int param_1)
       } while ((DAT_00000079 & 0x40) == 0);
       iVar1 = (uint)(byte)(&DAT_000fbf60)[iVar2] * 4 + sStack_1a * 0x40;
       DAT_00000079 = DAT_00000079 | 2;
-      *(short *)(iVar1 + param_1) = (short)_DAT_00000082;
+      *(short *)(iVar1 + param_1) = IO16(0x82);
       do {
       } while ((_DAT_00000082 & 0x40) == 0);
-      *(short *)(param_1 + iVar1 + 2) = (short)_DAT_00000088;
+      *(short *)(param_1 + iVar1 + 2) = IO16(0x88);
       DAT_00000078 = 0;
       DAT_0000007a = 0x8c;
       DAT_00000086 = 0x8c;
@@ -44,12 +45,12 @@ void write_32_shorts_via_mmio(int param_1)
       do {
       } while ((DAT_00000079 & 0x40) == 0);
       DAT_00000079 = DAT_00000079 | 2;
-      *(short *)(param_1 + iVar1 + 0x20) = (short)_DAT_00000082;
+      *(short *)(param_1 + iVar1 + 0x20) = IO16(0x82);
       do {
       } while ((_DAT_00000082 & 0x40) == 0);
-      *(short *)(param_1 + iVar1 + 0x22) = (short)_DAT_00000088;
+      *(short *)(param_1 + iVar1 + 0x22) = IO16(0x88);
       _DAT_00000004 =
-           CONCAT13((byte)_DAT_00000004 & 0x8f | (&DAT_000fbf68)[iVar2] << 4,_DAT_00000005);
+           CONCAT13(IO8(0x4) & 0x8f | (&DAT_000fbf68)[iVar2] << 4,_DAT_00000005);
       busy_wait_on_mode_flag(7);
       iVar2 = (int)(short)((short)iVar2 + 1);
     } while (iVar2 < 8);

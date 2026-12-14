@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t FUN_000e786a(void)
 
@@ -11,7 +12,7 @@ uint32_t FUN_000e786a(void)
   handle_flag_0x40_event();
   DAT_00000002 = DAT_00000002 & 0xf7;
   DAT_00000422 = 0;
-  DAT_00000072 = 0xb2;
+  IO16(0x72) = 0x90b2;
   DAT_00000004 = DAT_00000004 & 0x8f;
   write_byte_to_ram_and_call_two_routines(0xc,0);
   infinite_loop_000e7a46();

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -45,7 +46,7 @@ LAB_000d7044:
     DAT_0000000a = DAT_0000000a & 0xbf;
     do {
     } while ((DAT_000000c0 & 0x10) == 0);
-    DAT_0003c31a = (char)_DAT_000000c1;
+    DAT_0003c31a = IO8(0xc1);
     do {
     } while ((DAT_00000005 & 1) != 0);
     if (DAT_0003c31a == -0xf) {
@@ -57,7 +58,7 @@ LAB_000d7044:
         DAT_0000000a = DAT_0000000a & 0xbf;
         do {
         } while ((DAT_000000c0 & 0x10) == 0);
-        *(char *)(uVar1 + 0x3d000) = (char)_DAT_000000c1;
+        *(char *)(uVar1 + 0x3d000) = IO8(0xc1);
         do {
         } while ((DAT_00000005 & 1) != 0);
         uVar1 = uVar1 + 1;

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -41,7 +42,7 @@ void wait_and_clear_flag_bit2(void)
       do {
       } while ((DAT_0000004f & 4) == 0);
       DAT_0000004f = DAT_0000004f & 0xfb;
-      DAT_00000050 = 0xd0;
+      IO16(0x50) = 0x7d0;
       DAT_00000056 = 0x18;
       DAT_00000057 = DAT_00000057 | 3;
       update_status_flags_and_counters_000de274(1000);

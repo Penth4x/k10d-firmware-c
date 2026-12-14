@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,8 +22,8 @@ uint poll_flag_and_return_bits(void)
 {
   clear_bit3_and_halt(_DAT_0003cf0a | 8);
   dispatch_param_to_callees(0);
-  DAT_00000048 = 0;
-  DAT_0000004e = 3;
+  IO16(0x48) = 0x200;
+  IO16(0x4e) = 0x803;
   do {
     if ((DAT_00000005 & 0x80) == 0) break;
   } while ((_DAT_0000004f & 0x4000000) == 0);

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -30,7 +31,7 @@ int poll_status_and_set_flags(void)
   }
   FUN_000d5642(DAT_0003f497);
   DAT_0003cf03 = DAT_0003cf03 & 0xfe;
-  DAT_0000007a = 0x23;
+  IO16(0x7a) = 0x8223;
   DAT_00000078 = 4;
   do {
   } while ((DAT_00000079 & 0x40) == 0);

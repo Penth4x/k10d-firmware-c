@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -66,7 +67,7 @@ void poll_input_and_timeout_loop(void)
         return;
       }
       DAT_000000ee = 1;
-      DAT_000000e6 = 100;
+      IO16(0xe6) = 0x1964;
       DAT_000000d7 = 3;
     }
     if (((DAT_00000001 & 0x10) == 0) && (busy_wait_on_mode_flag(500), (DAT_00000001 & 0x10) == 0)) {

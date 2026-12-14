@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -26,19 +27,19 @@ void load_and_copy_16_word_table(void)
   do {
     uVar2 = _DAT_00000082;
     DAT_00000078 = 0;
-    DAT_0000007a = 0x8c;
-    DAT_00000086 = 0x8c;
+    IO16(0x7a) = 0xd88c;
+    IO16(0x86) = 0xd88c;
     _DAT_00000082 = _DAT_00000082 & 0xffff00ff | 2;
     do {
     } while ((DAT_00000079 & 0x40) == 0);
     do {
     } while ((uVar2 & 0x40) == 0);
-    _DAT_00000004 = CONCAT13((byte)_DAT_00000004 & 0x8f | (&DAT_000fbf68)[uVar3] << 4,_DAT_00000005)
+    _DAT_00000004 = CONCAT13(IO8(0x4) & 0x8f | (&DAT_000fbf68)[uVar3] << 4,_DAT_00000005)
     ;
     bVar1 = (&DAT_000fbf60)[uVar3];
     DAT_00000079 = DAT_00000079 | 2;
-    *(short *)((uint)bVar1 * 4 + 0x3c5e0) = (short)_DAT_00000082;
-    *(short *)(((uint)bVar1 * 2 + 1) * 2 + 0x3c5e0) = (short)_DAT_00000088;
+    *(short *)((uint)bVar1 * 4 + 0x3c5e0) = IO16(0x82);
+    *(short *)(((uint)bVar1 * 2 + 1) * 2 + 0x3c5e0) = IO16(0x88);
     busy_wait_on_mode_flag(10);
     uVar3 = uVar3 + 1 & 0xff;
   } while (uVar3 < 8);

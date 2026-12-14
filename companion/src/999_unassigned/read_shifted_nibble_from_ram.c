@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -34,7 +35,7 @@ uint read_shifted_nibble_from_ram(int param_1,uint param_2)
       param_2 = CONCAT22(_DAT_00000080,_DAT_00000082);
     }
     else if (param_1 == 3) {
-      param_2 = CONCAT31(CONCAT21(_DAT_00000082,DAT_00000084),DAT_00000085);
+      param_2 = CONCAT31(CONCAT21(_DAT_00000082,IO16(0x82)),DAT_00000085);
     }
   }
   else {

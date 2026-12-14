@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -37,22 +38,22 @@ void poll_and_average_status_bytes(void)
       uVar1 = (uint)(byte)(&DAT_000fbf60)[iVar3];
       do {
       } while ((DAT_00000079 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2] = (ushort)_DAT_00000082;
+      local_118[iVar4 * 0x20 + uVar1 * 2] = IO16(0x82);
       do {
       } while ((uVar2 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2 + 1] = (ushort)_DAT_00000088;
+      local_118[iVar4 * 0x20 + uVar1 * 2 + 1] = IO16(0x88);
       DAT_00000078 = 0;
       DAT_0000007a = 0x8c;
       DAT_00000086 = 0x8c;
       _DAT_00000082 = CONCAT31((int3)(uVar2 >> 8),DAT_00000085) & 0xffff00ff | 2;
       do {
       } while ((DAT_00000079 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2 + 0x10] = (ushort)_DAT_00000082;
+      local_118[iVar4 * 0x20 + uVar1 * 2 + 0x10] = IO16(0x82);
       do {
       } while ((uVar2 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2 + 0x11] = (ushort)_DAT_00000088;
+      local_118[iVar4 * 0x20 + uVar1 * 2 + 0x11] = IO16(0x88);
       _DAT_00000004 =
-           CONCAT13((byte)_DAT_00000004 & 0x8f | (&DAT_000fbf68)[iVar3] << 4,_DAT_00000005);
+           CONCAT13(IO8(0x4) & 0x8f | (&DAT_000fbf68)[iVar3] << 4,_DAT_00000005);
       DAT_00000079 = DAT_00000079 | 2;
       busy_wait_on_mode_flag(7);
       iVar3 = (int)(short)((short)iVar3 + 1);

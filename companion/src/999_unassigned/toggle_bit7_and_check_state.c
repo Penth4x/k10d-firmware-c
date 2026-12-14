@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 bool toggle_bit7_and_check_state(void)
 
@@ -24,7 +25,7 @@ bool toggle_bit7_and_check_state(void)
   call_e7714_with_arg_e();
   bVar1 = DAT_0003c193 | 0x80;
   DAT_0000000b = DAT_0000000b & 0xfe | 2;
-  DAT_0000013e = 0;
+  IO16(0x13e) = 0xc000;
   bVar3 = -1 < (char)DAT_0003c193;
   DAT_0003c193 = bVar1;
   if (bVar3) {

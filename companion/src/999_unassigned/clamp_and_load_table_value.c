@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,7 +34,7 @@ void clamp_and_load_table_value(void)
   if (0x5f < _DAT_0003c6f0) {
     _DAT_0003c6f0 = 0x60;
   }
-  DAT_0000013a = 0xc0;
+  IO16(0x13a) = 0x3c0;
   DAT_0000013c = 0x2f;
   _DAT_0003c6ee = *(uint16_t *)(&DAT_000fbf8e + _DAT_0003c6f0 * 2);
   DAT_0003c19f = 0;

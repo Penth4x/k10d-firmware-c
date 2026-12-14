@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -59,7 +60,7 @@ void build_control_word_and_wait(void)
   *(uint *)(puVar4 + -4) =
        in_ps & 0xffffffc0 | (uint)(bVar10 & 1) * 0x20 | (uint)(bVar9 & 1) * 0x10 |
        (uint)(bVar8 & 1) * 8 | (uint)(bVar7 & 1) * 4 | (uint)(bVar6 & 1) * 2 | (uint)(bVar5 & 1);
-  DAT_00000050 = 0xff;
+  IO16(0x50) = 0xffff;
   DAT_00000056 = 3;
   do {
   } while (0xff05 - uVar2 < _DAT_00000052);

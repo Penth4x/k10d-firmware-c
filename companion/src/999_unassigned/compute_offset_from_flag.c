@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,7 +25,7 @@ void compute_offset_from_flag(void)
   if ((DAT_0003c023 & 8) != 0) {
     sVar1 = _DAT_0003f49a;
   }
-  _DAT_0003ce70 = (short)_DAT_000000d8 + sVar1;
+  _DAT_0003ce70 = IO16(0xd8) + sVar1;
   _DAT_0003ce72 = 0;
   return;
 }

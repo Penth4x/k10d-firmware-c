@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -36,18 +37,18 @@ void increment_counter_and_toggle_flags(void)
   bRam00000000 = bRam00000000 & 0x7f;
   DAT_00000001 = 0x51;
   _DAT_00000002 =
-       CONCAT22((short)(CONCAT13((char)_DAT_00000002,_DAT_00000003) >> 0x10),(short)_DAT_00000002) |
+       CONCAT22((short)(CONCAT13(IO8(0x2),_DAT_00000003) >> 0x10),(short)_DAT_00000002) |
        0x51000800;
   DAT_00000006 = DAT_00000006 | 0x10;
-  _DAT_00000007 = CONCAT13((char)_DAT_00000007,_DAT_00000008) | 0x5000000;
+  _DAT_00000007 = CONCAT13(IO8(0x7),_DAT_00000008) | 0x5000000;
   busy_wait_on_mode_flag(0x1ef);
   bRam00000000 = bRam00000000 | 0x80;
   DAT_00000001 = 0xaa;
   _DAT_00000002 =
-       CONCAT22((short)(CONCAT13((char)_DAT_00000002,_DAT_00000003) >> 0x10),(short)_DAT_00000002) &
+       CONCAT22((short)(CONCAT13(IO8(0x2),_DAT_00000003) >> 0x10),(short)_DAT_00000002) &
        0xfffff7ff | 0x2a000000;
   DAT_00000006 = DAT_00000006 & 0xef;
-  _DAT_00000007 = CONCAT13((char)_DAT_00000007,_DAT_00000008) | 0xa000000;
+  _DAT_00000007 = CONCAT13(IO8(0x7),_DAT_00000008) | 0xa000000;
   busy_wait_on_mode_flag(0x1ef);
   return;
 }

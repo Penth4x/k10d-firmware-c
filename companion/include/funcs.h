@@ -1057,7 +1057,7 @@ void enter_infinite_loop_000e25ca(void);
 void enter_infinite_loop_000e2622(void);
 void sample_eight_channel_min_max_000e267a(void);
 void sample_eight_channel_min_max_000e2a42(short param_1);
-void set_two_byte_nibble_fields(uint param_1);
+uint set_two_byte_nibble_fields(uint param_1);
 uint sum_eight_values_shift_right(uint32_t param_1);
 uint32_t write_two_byte_command_pair(uint param_1);
 uint wait_for_bit6_and_return_word(void);

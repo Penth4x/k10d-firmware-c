@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_byte_flag_000d77c2(void)
 
@@ -25,7 +26,7 @@ void dispatch_on_byte_flag_000d77c2(void)
     DAT_0003c00c = DAT_0003c00c & 0xbf;
     write_masked_field_and_call_two_routines(0x1b,DAT_0003c00c);
     DAT_0000000b = DAT_0000000b & 0xfc;
-    DAT_0000013e = 0;
+    IO16(0x13e) = 0x0;
     DAT_00000424 = DAT_00000424 & 0xf7;
     DAT_00000404 = DAT_00000404 | 8;
     DAT_00000004 = DAT_00000004 & 0xf7;

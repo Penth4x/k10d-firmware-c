@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -57,7 +58,7 @@ LAB_000db14a:
     bVar7 = (DAT_0003f3e1 & 0x40) == 0;
     if ((bool)bVar7) {
       _DAT_000000d8 = CONCAT31(_DAT_000000d8,0x11);
-      _DAT_0003c262 = (uint16_t)_DAT_000000d8;
+      _DAT_0003c262 = IO16(0xd8);
       set_two_byte_state_flags();
       update_status_flags_and_counters_000de274(_DAT_0003c262);
     }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -17,7 +18,7 @@ uint32_t FUN_000cdb3e(void)
   uVar3 = 8;
   iVar1 = process_status_update(1);
   if (iVar1 == 0) {
-    _DAT_0003ce2c = (_DAT_0003cc6a - (short)_DAT_0000005a) + _DAT_0003ce2c;
+    _DAT_0003ce2c = (_DAT_0003cc6a - IO16(0x5a)) + _DAT_0003ce2c;
     clamp_product_to_16bit_000d1ef8();
     adjust_gain_parameter();
     _DAT_0003ce1e = _DAT_0003cc6a;

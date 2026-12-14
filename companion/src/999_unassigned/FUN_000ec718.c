@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,7 +34,7 @@ void FUN_000ec718(void)
     }
     else {
       if ((DAT_0003c589 & 0x40) != 0) {
-        DAT_000000c8 = 0xd0;
+        IO16(0xc8) = 0x7d0;
         DAT_000000ce = 0x12;
         DAT_000000cf = DAT_000000cf | 1;
       }
@@ -65,7 +66,7 @@ void FUN_000ec718(void)
     write_masked_field_and_call_two_routines(0x1b,DAT_0003c00c);
     DAT_00000057 = DAT_00000057 & 0xfe;
   }
-  DAT_0000012a = 0xc0;
-  DAT_0000012c = 0x2f;
+  IO16(0x12a) = 0x3c0;
+  IO16(0x12c) = 0x2f;
   return;
 }

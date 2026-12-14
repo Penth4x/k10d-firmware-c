@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -26,7 +27,7 @@ void clamp_two_byte_counters(void)
   if ((cRam000000b6 < DAT_0003c04e) && ((int)cRam000000b6 < DAT_0003c04e + -1)) {
     DAT_0003c04e = cRam000000b6;
   }
-  cVar1 = (char)_DAT_000000b2;
+  cVar1 = IO8(0xb2);
   if ((DAT_0003c04f < cVar1) && (DAT_0003c04f + 1 < (int)cVar1)) {
     DAT_0003c04f = cVar1;
   }

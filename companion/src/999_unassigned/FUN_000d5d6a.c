@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -36,7 +37,7 @@ char FUN_000d5d6a(void)
           return DAT_0003c319;
         }
         if (uVar3 < _DAT_0003c310) {
-          (&DAT_0003c284)[uVar3] = (char)_DAT_000000c1;
+          (&DAT_0003c284)[uVar3] = IO8(0xc1);
         }
         if (uVar3 < uVar1) {
           dispatch_pending_event_000d5ec0();

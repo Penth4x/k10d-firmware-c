@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,10 +23,10 @@ void initialize_state_variables_000cef92(void)
   _DAT_0003cf00 = 0;
   FUN_000d084e();
   DAT_0003ce06 = DAT_0003ce06 | 1;
-  DAT_00000048 = 0xff;
-  DAT_0000004e = 0x13;
+  IO16(0x48) = 0xffff;
+  IO16(0x4e) = 0x813;
   _DAT_0003ce34 = _DAT_0003ce18;
-  _DAT_0003ce1c = (uint16_t)_DAT_0000005a;
+  _DAT_0003ce1c = IO16(0x5a);
   clear_flag_if_bit6_set();
   _DAT_0003cd60 = _DAT_0003c134;
   return;

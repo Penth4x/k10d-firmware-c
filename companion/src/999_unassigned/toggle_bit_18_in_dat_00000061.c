@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,12 +23,12 @@ void toggle_bit_18_in_dat_00000061(void)
   
   write_initial_state_to_dat_block();
   uVar1 = DAT_0003c217;
-  DAT_0003c215 = (char)_DAT_00000061;
+  DAT_0003c215 = IO8(0x61);
   do {
   } while ((DAT_00000060 & 8) == 0);
   do {
   } while ((DAT_00000060 & 0x10) == 0);
-  DAT_0003c217 = (char)_DAT_00000061;
+  DAT_0003c217 = IO8(0x61);
   _DAT_00000061 = CONCAT13(uVar1,(int3)_DAT_00000061) & 0xfffcffff;
   return;
 }

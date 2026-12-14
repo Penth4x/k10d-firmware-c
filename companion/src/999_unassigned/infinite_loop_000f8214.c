@@ -10,12 +10,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-/* WARNING: Removing unreachable block (ram,0x000f8232) */
-
+/* stock 0xf8214: start the timer at 0xc8 with the given reload, wait for its flag, stop it */
 void infinite_loop_000f8214(uint32_t param_x0)
-
 {
-                    /* WARNING: Do nothing block with infinite loop */
-  __halt();
+  IO16(0xce) = 0;
+  IO16(0xc8) = (unsigned short)param_x0;
+  IO16(0xce) = 0x1803;
+  while (!BITS8(0xcf).b2) {
+  }
+  IO16(0xce) = 0;
 }

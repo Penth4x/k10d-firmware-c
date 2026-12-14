@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -50,12 +51,12 @@ void toggle_bit_flags_and_wait_000ee246(void)
   bVar8 = DAT_00000403;
   bVar7 = DAT_00000401;
   uVar6 = DAT_00000009;
-  uVar5 = DAT_00000008;
-  uVar4 = DAT_00000007;
+  uVar5 = IO8(0x5);
+  uVar4 = IO8(0x4);
   uVar3 = DAT_00000006;
   uVar2 = DAT_00000004;
   uVar1 = (uint)_DAT_0000000c >> 0x18;
-  uVar16 = (uint8_t)_DAT_0000000c;
+  uVar16 = IO8(0xc);
   DAT_00000401 = DAT_00000401 & 0xbf;
   DAT_00000403 = DAT_00000403 | 0xfc;
   DAT_00000425 = DAT_00000425 & 0x5f;

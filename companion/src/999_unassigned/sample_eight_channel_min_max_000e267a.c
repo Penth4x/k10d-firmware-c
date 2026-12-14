@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -31,8 +32,8 @@ void sample_eight_channel_min_max_000e267a(void)
   short sVar10;
   
   DAT_00000004 = DAT_00000004 & 0x8f;
-  DAT_0000007a = 0x23;
-  DAT_00000086 = 0x23;
+  IO16(0x7a) = 0x8223;
+  IO16(0x86) = 0x8223;
   DAT_00000079 = 0;
   DAT_00000078 = 0x30;
   DAT_00000085 = 0;
@@ -181,8 +182,8 @@ void sample_eight_channel_min_max_000e267a(void)
     }
   }
   DAT_00000004 = DAT_00000004 & 0x8f;
-  DAT_00000078 = 0;
-  DAT_00000084 = 0;
+  IO16(0x78) = 0x0;
+  IO16(0x84) = 0x0;
   DAT_0003c02b = DAT_0003c02b & 0xf7;
   if (DAT_0003f501 != '\0') {
     FUN_000cdeb8();

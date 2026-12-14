@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,7 +21,7 @@ void update_state_and_wait_flag(uint8_t param_1)
 {
   _DAT_00000062 = CONCAT12(0x13,_DAT_00000063);
   wait_if_flag_is_two();
-  DAT_0003c215 = (uint8_t)_DAT_00000061;
+  DAT_0003c215 = IO8(0x61);
   _DAT_00000061 = CONCAT13(param_1,_DAT_00000062);
   set_two_byte_state_pair_000d5828();
   do {

@@ -12,13 +12,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void initialize_state_flags(void)
 
 {
   DAT_000000d4 = 0;
   DAT_000000ee = 1;
-  DAT_000000e6 = 100;
+  IO16(0xe6) = 0x1964;
   DAT_0003c206 = 10;
   if (((DAT_0003c1ed & 8) != 0) && (DAT_0003c447 == '\x04')) {
     DAT_0003c206 = 0x14;

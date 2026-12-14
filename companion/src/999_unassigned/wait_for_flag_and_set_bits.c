@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,9 +22,9 @@ void wait_for_flag_and_set_bits(void)
 
 {
   write_byte_to_ram_and_call_two_routines(0xc,DAT_0003c00d & 0x7c | 0x81);
-  DAT_00000050 = 0xff;
+  IO16(0x50) = 0xffff;
   DAT_00000056 = 0x82;
-  DAT_000000c8 = 0x62;
+  IO16(0xc8) = 0x262;
   DAT_000000ce = 2;
   do {
   } while ((DAT_000000cf & 4) == 0);

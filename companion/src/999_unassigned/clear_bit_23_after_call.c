@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -18,6 +19,6 @@ void clear_bit_23_after_call(void)
 
 {
   FUN_000ed66c();
-  _DAT_00000005 = CONCAT13((char)_DAT_00000005,_DAT_00000006) & 0xe7ffffff;
+  _DAT_00000005 = CONCAT13(IO8(0x5),_DAT_00000006) & 0xe7ffffff;
   return;
 }

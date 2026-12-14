@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -38,7 +39,7 @@ int process_frame_timing_state(void)
         iVar1 = iVar1 + 32000;
       }
       update_state_flags_and_status_byte(iVar1 << 2);
-      _DAT_0003c262 = (ushort)_DAT_000000d8;
+      _DAT_0003c262 = IO16(0xd8);
       busy_wait_on_mode_flag(0x3ac);
       DAT_0003c07f = DAT_0003c07f | 0x40;
       uVar2 = uVar2 + 1;

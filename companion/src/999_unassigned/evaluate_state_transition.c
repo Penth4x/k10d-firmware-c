@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: This function may have set the stack pointer */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -26,7 +27,7 @@ byte evaluate_state_transition(void)
   
   bVar2 = 0;
   bVar3 = false;
-  _DAT_0003c262 = (uint16_t)_DAT_000000d8;
+  _DAT_0003c262 = IO16(0xd8);
   iVar1 = update_status_flags_and_dispatch_000e70d2();
   if ((iVar1 == 1) || ((DAT_0003c05d & 0x20) != 0)) {
     DAT_0003c022 = DAT_0003c022 & 0xbf;

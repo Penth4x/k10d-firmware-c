@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -31,11 +32,11 @@ void update_sign_flag_and_dispatch(void)
   if (((DAT_0003ce04 & 0x80) == 0) && ((DAT_0003ce04 & 8) == 0)) {
     do {
     } while ((DAT_0003ce01 & 7) != 0);
-    _DAT_0003ce40 = (ushort)_DAT_0000005a ^ 0xffff;
+    _DAT_0003ce40 = IO16(0x5a) ^ 0xffff;
     negate_value_if_flag_set();
   }
   else {
-    _DAT_0003ce40 = _DAT_0003cc6a - (ushort)_DAT_0000005a;
+    _DAT_0003ce40 = _DAT_0003cc6a - IO16(0x5a);
     adjust_value_if_flag_set();
   }
   return;

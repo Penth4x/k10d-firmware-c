@@ -10,12 +10,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-/* WARNING: Removing unreachable block (ram,0x000e7a6e) */
-
+/* stock 0xe7a46: clock switch, then wait for the clock-ready bit (Ghidra took the wait for a halt) */
 void infinite_loop_000e7a46(void)
-
 {
-                    /* WARNING: Do nothing block with infinite loop */
-  __halt();
+  IO8(0x484) = 0x78;
+  IO8(0x482) = 3;
+  IO8(0x483) = 0xa5;
+  IO8(0x483) = 0x5a;
+  while (!(IO8(0x482) & 0x80)) {
+  }
 }

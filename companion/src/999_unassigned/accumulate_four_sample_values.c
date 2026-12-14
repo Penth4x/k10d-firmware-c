@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -31,7 +32,7 @@ void accumulate_four_sample_values(ushort *param_1)
     do {
     } while ((DAT_00000079 & 0x40) == 0);
     DAT_00000079 = DAT_00000079 & 0xbf;
-    *param_1 = ((ushort)_DAT_0000007e ^ 0xffff) & 0x3ff;
+    *param_1 = (IO16(0x7e) ^ 0xffff) & 0x3ff;
     uVar2 = uVar2 + *param_1 & 0xffff;
     sVar1 = sVar1 + -1;
     param_1 = param_1 + 1;

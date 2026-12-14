@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -42,7 +43,7 @@ void process_two_buffer_sequence(int param_1,int param_2)
   FUN_000db218();
   busy_wait_on_mode_flag(*(uint16_t *)(&DAT_000fc1ac + param_2 * 2 + param_1 * 8));
   bRam00000000 = bRam00000000 & 0xbf | 4;
-  DAT_00000050 = 0xff;
+  IO16(0x50) = 0xffff;
   DAT_00000056 = 3;
   call_d5678_with_0x14();
   bRam00000000 = bRam00000000 & 0xfb | 0x40;

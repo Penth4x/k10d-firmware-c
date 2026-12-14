@@ -14,31 +14,57 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-/* WARNING: Removing unreachable block (ram,0x000d0640) */
-/* WARNING: Removing unreachable block (ram,0x000d0648) */
-/* WARNING: Removing unreachable block (ram,0x000d0634) */
-/* WARNING: Removing unreachable block (ram,0x000d063c) */
-/* WARNING: Removing unreachable block (ram,0x000d064c) */
-/* WARNING: Removing unreachable block (ram,0x000d0662) */
-/* WARNING: Removing unreachable block (ram,0x000d066e) */
-/* WARNING: Removing unreachable block (ram,0x000d0666) */
-/* WARNING: Removing unreachable block (ram,0x000d0654) */
-/* WARNING: Removing unreachable block (ram,0x000d0670) */
-/* WARNING: Removing unreachable block (ram,0x000d067a) */
-/* WARNING: Removing unreachable block (ram,0x000d0678) */
-/* WARNING: Removing unreachable block (ram,0x000d067c) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
+/* stock 0xd05b8: with interrupts masked, drop port 0x02 bit 3, send param_1's two bytes over the serial unit at
+   0x70-0x77 (timing from 0x3f492/0x3f493), wait out a mode-dependent delay, raise the port bit again. Ghidra
+   decompiled only the delay calls and took the transfer's status waits for a halt. */
 void clear_bit3_and_halt(uint param_1)
-
 {
-  DAT_00000002 = DAT_00000002 & 0xf7;
-  if (((param_1 ^ 0xffffffff) & 7) < 5) {
+  uint sel = ~param_1 & 7;
+  uint t;
+
+  __asm("\tST\tPS, @-R15");
+  __DI();
+  BITS8(0x2).b3 = 0;
+  if ((int)sel <= 4) {
     busy_wait_on_mode_flag(2);
+    t = IO8(0x3f492);
   }
   else {
     busy_wait_on_mode_flag(8);
+    t = IO8(0x3f493);
   }
-  __halt();
+  IO8(0x77) = 0;
+  IO16(0x74) = (unsigned short)t;
+  IO8(0x73) = 0xb2;
+  IO8(0x72) = 0x13;
+  IO8(0x70) = 0;
+  IO8(0x77) = 2;
+  IO8(0x71) = (unsigned char)param_1;
+  while (!BITS8(0x70).b3) {
+  }
+  IO8(0x71) = (unsigned char)((int)param_1 >> 8);
+  while (!BITS8(0x70).b4) {
+  }
+  (void)IO8(0x71);
+  while (!BITS8(0x70).b4) {
+  }
+  (void)IO8(0x71);
+  if (sel == 4) {
+    IO16(0x3cf08) = (unsigned short)param_1;
+    t = IO8(0x3f494);
+  }
+  else if ((int)sel >= 5) {
+    t = IO8(0x3f495);
+  }
+  else {
+    t = 8;
+  }
+  if (BITS8(0x3f284).b1) {
+    t = t << 1;
+  }
+  busy_wait_on_mode_flag((unsigned short)t);
+  BITS8(0x2).b3 = 1;
+  __asm("\tLD\t@R15+, PS");
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t clear_flag_and_reset_state(void)
 
@@ -29,7 +30,7 @@ uint32_t clear_flag_and_reset_state(void)
     bVar1 = DAT_0003c193 & 0x7f;
     DAT_0000000b = DAT_0000000b & 0xfc;
     DAT_0000013e = 0;
-    DAT_0000013a = 0xc0;
+    IO16(0x13a) = 0x3c0;
     DAT_0000013c = 0x2f;
     bVar3 = (char)DAT_0003c193 < '\0';
     DAT_0003c193 = bVar1;
@@ -40,7 +41,7 @@ uint32_t clear_flag_and_reset_state(void)
   bVar1 = DAT_0003c193 & 0x7f;
   DAT_0000000b = DAT_0000000b & 0xfc;
   DAT_0000013e = 0;
-  DAT_0000013a = 0xc0;
+  IO16(0x13a) = 0x3c0;
   DAT_0000013c = 0x2f;
   bVar3 = (char)DAT_0003c193 < '\0';
   DAT_0003c193 = bVar1;

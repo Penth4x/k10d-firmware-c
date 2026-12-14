@@ -10,16 +10,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-/* WARNING: Removing unreachable block (ram,0x000e7a30) */
-/* WARNING: Removing unreachable block (ram,0x000e7a40) */
-/* WARNING: Removing unreachable block (ram,0x000e7a1c) */
-/* WARNING: Removing unreachable block (ram,0x000e7a2c) */
-/* WARNING: Removing unreachable block (ram,0x000e7a44) */
-
+/* stock 0xe79ec: clock setup, then three switch rounds, each waiting for the clock-ready bit */
 void infinite_loop_000e79ec(void)
-
 {
-                    /* WARNING: Do nothing block with infinite loop */
-  __halt();
+  IO8(0x484) = 0x78;
+  IO8(0x484) = 0x7c;
+  IO8(0x484) = 0x7e;
+  IO8(0x482) = 0x13;
+  IO8(0x483) = 0xa5;
+  IO8(0x483) = 0x5a;
+  while (!(IO8(0x482) & 0x80)) {
+  }
+  IO8(0x482) = 0x13;
+  IO8(0x483) = 0xa5;
+  IO8(0x483) = 0x5a;
+  while (!(IO8(0x482) & 0x80)) {
+  }
+  IO8(0x482) = 0x13;
+  IO8(0x483) = 0xa5;
+  IO8(0x483) = 0x5a;
+  while (!(IO8(0x482) & 0x80)) {
+  }
 }

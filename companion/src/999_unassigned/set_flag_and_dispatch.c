@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -28,7 +29,7 @@ char set_flag_and_dispatch(uint8_t param_1)
     DAT_0000000a = DAT_0000000a & 0xbf;
     wait_flag_and_call_helper();
     DAT_000000d0 = DAT_000000d0 & 0xfe;
-    DAT_0003c31a = (uint8_t)_DAT_000000c1;
+    DAT_0003c31a = IO8(0xc1);
     if (DAT_0003c319 == '\0') {
       dispatch_pending_event_000d5ec0();
     }

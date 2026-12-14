@@ -12,18 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
-void set_two_byte_nibble_fields(uint param_1)
-
+/* stock 0xe2d28: select the channel, then tail-call 0xe2d9c with param_1 still in r4 and return its result */
+uint set_two_byte_nibble_fields(uint param_1)
 {
   if ((int)param_1 < 4) {
-    DAT_00000079 = 0;
-    DAT_00000078 = (uint8_t)((param_1 & 3) << 4);
+    IO8(0x79) = 0;
+    IO8(0x78) = (unsigned char)((param_1 & 3) << 4);
   }
   else {
-    DAT_00000085 = 0;
-    DAT_00000084 = (uint8_t)((param_1 - 4 & 3) << 4);
+    IO8(0x85) = 0;
+    IO8(0x84) = (unsigned char)((param_1 - 4 & 3) << 4);
   }
-  sum_eight_values_shift_right(__frv_reg_unset(4));
-  return;
+  return sum_eight_values_shift_right(param_1);
 }

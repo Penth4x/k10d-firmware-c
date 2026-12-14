@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void initialize_global_state(void)
 
@@ -24,15 +25,15 @@ void initialize_global_state(void)
   FUN_000e5524();
   DAT_00000064 = 3;
   DAT_00000067 = 2;
-  DAT_00000062 = 0xb2;
+  IO16(0x62) = 0x10b2;
   DAT_00000060 = 0;
-  DAT_00000072 = 0xb2;
-  DAT_00000078 = 0;
-  DAT_0000007a = 0x23;
-  DAT_00000084 = 0;
-  DAT_00000086 = 0x23;
-  DAT_00000096 = 0;
-  DAT_00000092 = 0;
+  IO16(0x72) = 0x10b2;
+  IO16(0x78) = 0x3000;
+  IO16(0x7a) = 0x8223;
+  IO16(0x84) = 0x0;
+  IO16(0x86) = 0x8223;
+  IO16(0x96) = 0x0;
+  IO16(0x92) = 0x0;
   DAT_0000042d = 0;
   DAT_0000004e = 0;
   DAT_00000056 = 0;
@@ -44,26 +45,26 @@ void initialize_global_state(void)
   DAT_000000ec = 0;
   DAT_000000e3 = 0;
   if ((DAT_0003c05d & 0x40) == 0) {
-    DAT_00000126 = 0;
-    DAT_0000012e = 0;
-    DAT_00000136 = 0;
+    IO16(0x126) = 0x0;
+    IO16(0x12e) = 0x0;
+    IO16(0x136) = 0x0;
   }
-  DAT_0000013e = 0;
+  IO16(0x13e) = 0x200;
   DAT_00000146 = 0;
   if ((DAT_0003c066 & 1) == 0) {
     DAT_0000014e = 0;
   }
   DAT_00000118 = 0;
   DAT_0000011a = 0;
-  DAT_0000013a = 0xc0;
+  IO16(0x13a) = 0x3c0;
   DAT_0000013c = 0x2f;
   DAT_000000b7 = 0;
   DAT_000000bb = 0;
   DAT_000000b0 = 0;
-  DAT_000000b4 = 0;
-  DAT_000000b8 = 0;
+  IO16(0xb4) = 0x800;
+  IO16(0xb8) = 0x800;
   DAT_00000042 = 0;
-  DAT_000000d2 = 2;
+  IO16(0xd2) = 0x2;
   DAT_00000466 = 0x14;
   DAT_0000045d = 0x10;
   DAT_00000449 = 0x10;

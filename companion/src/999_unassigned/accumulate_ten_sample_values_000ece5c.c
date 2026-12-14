@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -19,7 +20,7 @@ void accumulate_ten_sample_values_000ece5c(void)
 
 {
   DAT_0000042c = DAT_0000042c | 4;
-  DAT_0000007a = 0x23;
+  IO16(0x7a) = 0x8223;
   _DAT_0003c210 = 0;
   DAT_0003c20f = 0;
   do {

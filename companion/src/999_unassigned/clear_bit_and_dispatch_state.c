@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -31,7 +32,7 @@ uint32_t clear_bit_and_dispatch_state(void)
       call_subroutine_with_arg_4();
     }
     clear_bit3_and_halt(_DAT_0003cf0a | 0xf88);
-    DAT_00000078 = 0;
+    IO16(0x78) = 0x1000;
     call_d05b8_with_fffb();
     if (((DAT_0003f284 & 0x80) == 0) && ((DAT_0003cf03 & 1) == 0)) {
       wait_for_status_bits_and_copy();

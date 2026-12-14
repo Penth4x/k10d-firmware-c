@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -30,7 +31,7 @@ void process_key_event(void)
   uVar3 = 0;
   if ((DAT_0003c4de & 0x10) == 0) {
     FUN_000dab1c();
-    DAT_00000050 = 0xff;
+    IO16(0x50) = 0xffff;
     DAT_00000056 = 3;
   }
   else {
@@ -48,7 +49,7 @@ void process_key_event(void)
     busy_wait_on_mode_flag(sVar1 + -0xbe);
     bRam00000000 = bRam00000000 & 0xbf;
     FUN_000dab1c();
-    DAT_00000050 = 0xff;
+    IO16(0x50) = 0xffff;
     DAT_00000056 = 3;
     FUN_000db218();
   }

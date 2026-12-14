@@ -10,11 +10,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void initialize_three_byte_state(void)
 
 {
-  DAT_0000013e = 0;
+  IO16(0x13e) = 0x8800;
   DAT_0000013a = 0x1e;
   DAT_0000013c = 0x11;
   return;

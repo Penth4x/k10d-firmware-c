@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -39,7 +40,7 @@ uint32_t wait_for_status_bits_and_copy(void)
     do {
     } while ((DAT_00000070 & 0x10) == 0);
     iVar2 = iVar1 + 1;
-    (&DAT_0003cf00)[iVar1] = (char)_DAT_00000071;
+    (&DAT_0003cf00)[iVar1] = IO8(0x71);
     iVar1 = iVar2;
   } while (iVar2 < 4);
   busy_wait_on_mode_flag(8);

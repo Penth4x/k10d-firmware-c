@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -46,7 +47,7 @@ short run_state_machine_sequence(void)
         set_two_byte_state_pair_000ecd94();
         if ((DAT_0003c003 & 0x10) != 0) {
           _DAT_000000d4 = CONCAT31(_DAT_000000d4,0x13);
-          _DAT_0003c262 = (short)_DAT_000000d4 << 2;
+          _DAT_0003c262 = IO16(0xd4) << 2;
         }
         initialize_state_block(_DAT_0003c262);
       }
@@ -122,7 +123,7 @@ short run_state_machine_sequence(void)
           if (((DAT_00000001 & 4) == 0) && (iVar1 = check_and_set_flag_if_conditions_met(), iVar1 == 0)) {
             if (((DAT_0003f3e1 & 0x80) == 0) && ((DAT_0003c066 & 2) == 0)) {
               DAT_0000000a = DAT_0000000a & 0x7f;
-              DAT_00000050 = 0x97;
+              IO16(0x50) = 0x3a97;
               DAT_00000056 = 3;
               while ((DAT_00000005 & 2) != 0) {
                 if (((DAT_00000057 & 4) != 0) && ((DAT_00000001 & 4) != 0)) {
@@ -231,7 +232,7 @@ short run_state_machine_sequence(void)
             set_three_byte_flags_000ecde4();
             update_status_flags_and_counters_000de274(1000);
           }
-          DAT_00000050 = 0xf;
+          IO16(0x50) = 0x270f;
           DAT_00000056 = 3;
           if (((DAT_0003c4d0 & 0x20) != 0) && ((DAT_0003c038 & 0x20) == 0)) {
             DAT_0003c041 = DAT_0003c041 + '\x01';

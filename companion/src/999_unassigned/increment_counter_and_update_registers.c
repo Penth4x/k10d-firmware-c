@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -35,20 +36,20 @@ void increment_counter_and_update_registers(void)
     FUN_000ed6c8();
   }
   DAT_00000003 = DAT_00000006 | 0x54;
-  DAT_00000004 = DAT_00000007 | 0x54;
-  DAT_00000005 = DAT_00000008 | 4;
+  DAT_00000004 = IO8(0x4) | 0x54;
+  DAT_00000005 = IO8(0x5) | 4;
   DAT_00000006 = DAT_00000009 | 0x50;
   DAT_00000009 = (byte)(_DAT_0000000c >> 0x18) | 0x50;
   DAT_0000000a = DAT_0000000a | 0x20;
-  _DAT_0000000c = CONCAT13((char)_DAT_0000000c,_DAT_0000000d) | 0x10000000/*ROM*/;
+  _DAT_0000000c = CONCAT13(IO8(0xc),_DAT_0000000d) | 0x10000000/*ROM*/;
   busy_wait_on_mode_flag(0x1ef);
   DAT_00000003 = DAT_00000006 | 0xa8;
-  DAT_00000004 = DAT_00000007 | 0x2a;
-  DAT_00000005 = DAT_00000008 | 0xa0;
+  DAT_00000004 = IO8(0x4) | 0x2a;
+  DAT_00000005 = IO8(0x5) | 0xa0;
   DAT_00000006 = DAT_00000009 | 0xb0;
   DAT_00000009 = (byte)(_DAT_0000000c >> 0x18) | 0xa0;
   DAT_0000000a = DAT_0000000a & 0xdf;
-  _DAT_0000000c = CONCAT13((char)_DAT_0000000c,_DAT_0000000d) | 0x8000000;
+  _DAT_0000000c = CONCAT13(IO8(0xc),_DAT_0000000d) | 0x8000000;
   busy_wait_on_mode_flag(0x1ef);
   return;
 }

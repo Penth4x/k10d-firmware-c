@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_and_set_status_flags_000d844e(void)
 
@@ -25,10 +26,10 @@ void wait_and_set_status_flags_000d844e(void)
   busy_wait_on_mode_flag(0xe);
   bVar2 = DAT_00000085;
   bVar1 = DAT_00000079;
-  DAT_00000078 = 0;
-  DAT_0000007a = 0x23;
-  DAT_00000084 = 0;
-  DAT_00000086 = 0x23;
+  IO16(0x78) = 0x3000;
+  IO16(0x7a) = 0x8223;
+  IO16(0x84) = 0x0;
+  IO16(0x86) = 0x8223;
   DAT_00000079 = DAT_00000079 | 2;
   DAT_00000085 = DAT_00000085 | 2;
   do {

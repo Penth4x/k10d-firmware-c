@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -32,7 +33,7 @@ uint read_byte_from_fifo(int param_1,uint param_2)
       param_2 = CONCAT22(_DAT_00000081,_DAT_00000083);
     }
     else if (param_1 == 3) {
-      param_2 = (uint)DAT_00000086;
+      param_2 = (uint)IO8(0x83);
     }
   }
   else {

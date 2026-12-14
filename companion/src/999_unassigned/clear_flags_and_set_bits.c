@@ -11,19 +11,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flags_and_set_bits(void)
 
 {
-  DAT_00000122 = 0;
-  DAT_00000124 = 0;
-  DAT_00000126 = 0;
-  DAT_0000012a = 0;
-  DAT_0000012c = 0;
-  DAT_0000012e = 0;
-  DAT_00000132 = 0;
-  DAT_00000134 = 0;
-  DAT_00000136 = 0;
+  IO16(0x122) = 0x300;
+  IO16(0x124) = 0x0;
+  IO16(0x126) = 0x9200;
+  IO16(0x12a) = 0x300;
+  IO16(0x12c) = 0x0;
+  IO16(0x12e) = 0x9200;
+  IO16(0x132) = 0x300;
+  IO16(0x134) = 0x0;
+  IO16(0x136) = 0x9200;
   DAT_00000424 = DAT_00000424 | 7;
   DAT_00000008 = DAT_00000008 & 0xc6;
   DAT_00000408 = DAT_00000408 | 0x39;

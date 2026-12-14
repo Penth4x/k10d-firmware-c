@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -31,14 +32,14 @@ void FUN_000d73f2(void)
   }
   _DAT_000000d4 = (uint3)((uint)_DAT_000000d4 >> 8) & 0xffff;
   DAT_000000ee = 1;
-  DAT_000000e6 = 0xff;
+  IO16(0xe6) = 0xffff;
   DAT_000000d7 = 9;
   write_byte_to_ram_and_call_two_routines(0xb,0xa7);
   DAT_00000057 = DAT_00000057 | 1;
   do {
     if ((DAT_00000005 & 0x40) != 0) {
       _DAT_000000d4 = CONCAT31(_DAT_000000d4,0x19);
-      _DAT_0003c2ca = (uint16_t)_DAT_000000d4;
+      _DAT_0003c2ca = IO16(0xd4);
       goto LAB_000d74de;
     }
   } while ((DAT_000000ef & 0x40) == 0);

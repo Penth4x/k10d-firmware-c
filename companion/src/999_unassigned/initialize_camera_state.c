@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,11 +26,11 @@ void initialize_camera_state(void)
   clear_status_bits_and_dispatch();
   DAT_0003c081 = 0;
   dispatch_on_flag_bits_000e7846();
-  DAT_00000126 = 0;
-  DAT_0000012e = 0;
-  DAT_00000136 = 0;
+  IO16(0x126) = 0x0;
+  IO16(0x12e) = 0x0;
+  IO16(0x136) = 0x0;
   DAT_00000408 = DAT_00000408 | 0x38;
-  _DAT_00000008 = CONCAT13((char)_DAT_00000008,_DAT_00000009) & 0xc7feefff;
+  _DAT_00000008 = CONCAT13(IO8(0x8),_DAT_00000009) & 0xc7feefff;
   _DAT_00000008 = _DAT_00000008 | 0x1000000;
   write_byte_to_ram_and_call_two_routines(6,0x40);
   write_byte_to_ram_and_call_two_routines(8,0xff);
@@ -122,7 +123,7 @@ void initialize_camera_state(void)
       uRam00000000 = 0x60;
       DAT_00000400 = 0xff;
       DAT_00000420 = 0;
-      _DAT_00000001 = CONCAT13((char)_DAT_00000001,_DAT_00000002) & 0xdaffffff;
+      _DAT_00000001 = CONCAT13(IO8(0x1),_DAT_00000002) & 0xdaffffff;
       DAT_00000401 = DAT_00000401 | 0x25;
       DAT_00000501 = DAT_00000501 & 0xda;
       write_masked_field_and_call_two_routines(6,0);
@@ -162,7 +163,7 @@ void initialize_camera_state(void)
       call_d5678_with_0x14();
     }
     else {
-      DAT_00000042 = 0;
+      IO16(0x42) = 0x400;
       DAT_00000401 = 0x8b;
       DAT_00000501 = 0x24;
       call_d5678_with_0x14();

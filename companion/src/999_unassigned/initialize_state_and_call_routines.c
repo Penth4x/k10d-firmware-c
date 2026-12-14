@@ -11,14 +11,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void initialize_state_and_call_routines(void)
 
 {
-  DAT_000000ea = 0;
-  DAT_000000e8 = 0;
+  IO16(0xea) = 0x7d00;
+  IO16(0xe8) = 0x100;
   DAT_000000ec = 3;
   DAT_000000db = 0xf;
   DAT_00000401 = DAT_00000401 & 0xfc;

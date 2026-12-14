@@ -11,13 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void compute_clamped_delta(void)
 
 {
-  _DAT_0003ce2a = (short)_DAT_000000e4 - (short)_DAT_000000d4;
+  _DAT_0003ce2a = IO16(0xe4) - IO16(0xd4);
   if (_DAT_0003ce2a < 1) {
     _DAT_0003ce2a = 1;
   }

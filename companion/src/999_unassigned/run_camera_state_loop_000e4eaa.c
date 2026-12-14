@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,8 +34,8 @@ void run_camera_state_loop_000e4eaa(void)
   update_state_flags_and_status_byte(0);
   update_state_word_from_flags();
   DAT_000000d8 = 0;
-  DAT_000000ea = 0;
-  DAT_000000e8 = 0;
+  IO16(0xea) = 0x7d00;
+  IO16(0xe8) = 0x100;
   DAT_000000ec = 3;
   DAT_000000db = 0xb;
   do {

@@ -18,5 +18,6 @@ typedef struct {
 #define BITS8(addr)  (*(volatile bits8 *)(addr))
 #define IO8(addr)    (*(volatile unsigned char *)(addr))
 #define IO16(addr)   (*(volatile unsigned short *)(addr))
+#define IO32(addr)   (*(volatile unsigned long *)(addr))
 
 #endif

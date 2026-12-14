@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000e3e90(void)
 
@@ -21,7 +22,7 @@ void FUN_000e3e90(void)
   if ((DAT_0003c021 & 0x10) == 0) {
     DAT_00000002 = DAT_00000002 & 0xf7;
     DAT_00000422 = 0;
-    DAT_00000072 = 0xb2;
+    IO16(0x72) = 0x90b2;
     infinite_loop_000e7a46();
     write_masked_field_and_call_two_routines(0x1d,0x280);
     write_masked_field_and_call_two_routines(0x1d,0);

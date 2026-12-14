@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void process_state_transition_000e3fe0(void)
 
@@ -57,7 +58,7 @@ void process_state_transition_000e3fe0(void)
     DAT_0003c075 = DAT_0003c075 & 0xf0 | 1;
   }
   else {
-    DAT_000000f6 = 0;
+    IO16(0xf6) = 0x0;
     DAT_0003c066 = DAT_0003c066 & 0xdf;
     DAT_0003c072 = '\0';
     DAT_0003c073 = '\0';

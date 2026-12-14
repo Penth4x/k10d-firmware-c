@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Removing unreachable block (ram,0x000dd75e) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -35,7 +36,7 @@ void compute_position_deltas(void)
   short sStack_1c;
   short sStack_1a;
   
-  uVar4 = _DAT_00000088;
+  uVar4 = IO16(0x86);
   uVar3 = uRam00000087;
   sVar2 = _DAT_0000007c;
   uVar1 = uRam0000007b;

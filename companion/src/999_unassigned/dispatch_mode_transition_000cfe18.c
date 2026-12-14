@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -49,7 +50,7 @@ void dispatch_mode_transition_000cfe18(int param_1,int param_2,int param_3,uint3
     if (2 < param_1) {
       clear_two_flag_bits_on_small_param(0,uVar2);
       do {
-      } while ((short)param_3 < (short)_DAT_0000004a);
+      } while ((short)param_3 < IO16(0x4a));
     }
     DAT_0003ce7e = DAT_0003ce7e & 0xfe;
   }
@@ -74,7 +75,7 @@ void dispatch_mode_transition_000cfe18(int param_1,int param_2,int param_3,uint3
     generate_tone_ramp_values(uVar3,(void *)param_5);
     clear_two_flag_bits_on_small_param(8,param_3);
     do {
-    } while ((short)param_3 < (short)_DAT_0000004a);
+    } while ((short)param_3 < IO16(0x4a));
   }
   return;
 }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -37,7 +38,7 @@ void FUN_000df57e(void)
   uVar3 = _DAT_0003f372;
   uVar2 = _DAT_0003f370;
   bVar1 = DAT_00000401;
-  uVar13 = (uint8_t)_DAT_00000001;
+  uVar13 = IO8(0x1);
   DAT_0003f362 = 4;
   DAT_0003f363 = 0xe0;
   DAT_00000400 = DAT_00000400 & 0xfe;

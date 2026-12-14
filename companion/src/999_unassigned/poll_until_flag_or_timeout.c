@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t poll_until_flag_or_timeout(void)
 
@@ -35,7 +36,7 @@ uint32_t poll_until_flag_or_timeout(void)
     } while (uVar1 < 8000);
     DAT_0000000b = DAT_0000000b & 0xfc;
     DAT_0000013e = 0;
-    DAT_0000013a = 0xc0;
+    IO16(0x13a) = 0x3c0;
     DAT_0000013c = 0x2f;
   }
   return uVar2;

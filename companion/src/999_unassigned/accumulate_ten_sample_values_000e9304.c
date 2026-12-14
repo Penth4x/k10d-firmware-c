@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,8 +25,8 @@ void accumulate_ten_sample_values_000e9304(void)
   byte bVar1;
   
   _DAT_0003c210 = 0;
-  DAT_0000007a = 0x23;
-  DAT_00000086 = 0x23;
+  IO16(0x7a) = 0x8223;
+  IO16(0x86) = 0x8223;
   bVar1 = 0;
   do {
     if (_DAT_0003c21e == 0) {

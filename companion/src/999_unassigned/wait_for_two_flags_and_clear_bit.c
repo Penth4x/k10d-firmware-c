@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -20,7 +21,7 @@ void wait_for_two_flags_and_clear_bit(void)
 
 {
   write_initial_state_to_dat_block();
-  DAT_0003c215 = (uint8_t)_DAT_00000061;
+  DAT_0003c215 = IO8(0x61);
   do {
   } while ((DAT_00000060 & 8) == 0);
   do {
