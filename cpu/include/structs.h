@@ -9187,10 +9187,8 @@ typedef struct cls_105d4c70 {
   uint32_t field_0x18;
   uint32_t field_0x1c;
   uint8_t _pad_0x20[0x14];
-  uint8_t field_0x34;
-  uint8_t _pad_0x35[0x1];
-  uint8_t field_0x36;
-  uint8_t _pad_0x37[0x1];
+  uint16_t field_0x34;   /* stock sth/lduh: decoded image width */
+  uint16_t field_0x36;   /* stock sth/lduh: decoded image height */
   uint32_t field_0x38;
   uint32_t field_0x3c;
   uint8_t field_0x40;

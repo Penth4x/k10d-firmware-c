@@ -32,7 +32,7 @@ void initialize_mode_context_block(cls_10557f3c *ctx)
     copy_offset = 8;
     do {
       next_offset = copy_offset - 4;
-      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + copy_offset);
+      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)(mode2_result_buf + copy_offset - 4);   /* stock: ld @(r13,fp-0x18) after r13-=4 */
       copy_offset = next_offset;
     } while (next_offset != 0);
     free_heap_if_flagged_1045c402(mode2_result_buf, 2);
@@ -43,7 +43,7 @@ void initialize_mode_context_block(cls_10557f3c *ctx)
     copy_offset = 8;
     do {
       next_offset = copy_offset - 4;
-      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)((int)mode1_result_buf + copy_offset);
+      *(uint32_t *)((int)ctx + copy_offset + 0xa4) = *(uint32_t *)(mode1_result_buf + copy_offset - 4);   /* stock: ld @(r13,fp-8) after r13-=4 */
       copy_offset = next_offset;
     } while (next_offset != 0);
     free_heap_if_flagged_1045c402(mode1_result_buf, 2);
