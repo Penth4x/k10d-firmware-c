@@ -14,34 +14,38 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
+/* stock 0xe304e: read a nibble over the port-0 bus. With interrupts masked and port 0x420 parked: put the select
+   code on port 0's low 5 bits, strobe (bit 5), switch the low nibble to input (0x400 &= 0xf0), pull bit 6 low,
+   wait, read the nibble, release bit 6, switch back to output; store it into the select table (high or low
+   nibble by n >= 0x10) and return it. Ghidra did all of it as 64-bit read-modify-writes at address 0 (ports
+   0x0-0x7) and read the nibble from the wrong byte. */
 uint write_nibble_to_ram_region(uint param_1)
-
 {
-  uint8_t uVar1;
-  uint uVar2;
-  byte bVar3;
-  
-  uVar1 = DAT_00000420;
-  DAT_00000420 = 0;
-  if ((int)param_1 < 0x10) {
-    bVar3 = 0xf0;
-  }
-  else {
-    bVar3 = 0xf;
-  }
-  uRam00000000 = (uRam00000000 & ~((uint64_t)0xff << 0)) | ((((uint64_t)((byte)_DAT_00000001 & 0xe0 | (byte)param_1 & 0x1f)) & ((uint64_t)0xff)) << 0);
+  unsigned char saved;
+  unsigned char keep;
+  unsigned char v;
+
+  __asm("\tST\tPS, @-R15");
+  __DI();
+  saved = IO8(0x420);
+  IO8(0x420) = 0;
+  keep = ((int)param_1 < 0x10) ? 0xf0 : 0x0f;
+  IO8(0x0) = (unsigned char)((IO8(0x0) & 0xe0) | (param_1 & 0x1f));
   toggle_ram_flag_bit5();
-  DAT_00000400 = DAT_00000400 & 0xf0;
-  uRam00000000 = CONCAT13(((uint8_t)((uint64_t)(uRam00000000) >> 0)),_DAT_00000001) & 0xbfffffff;
+  IO8(0x400) = (unsigned char)(IO8(0x400) & 0xf0);
+  BITS8(0x0).b6 = 0;
   empty_stub_000e33c4();
-  uVar2 = uRam00000000 & 0xf;
-  uRam00000000 = uRam00000000 | 0x40000000;
-  DAT_00000400 = DAT_00000400 | 0xf;
-  if (0xf < (int)param_1) {
-    uVar2 = uVar2 << 4;
+  v = (unsigned char)(IO8(0x0) & 0xf);
+  BITS8(0x0).b6 = 1;
+  IO8(0x400) = (unsigned char)(IO8(0x400) | 0xf);
+  if ((int)param_1 >= 0x10) {
+    v = (unsigned char)(v << 4);
   }
-  *(byte *)((param_1 & 0xf) + 0x3c000) = *(byte *)((param_1 & 0xf) + 0x3c000) & bVar3 | (byte)uVar2;
-  DAT_00000420 = uVar1;
-  return uVar2;
+  param_1 = (unsigned short)(param_1 & 0xf);
+  IO8(0x3c000 + param_1) = (unsigned char)((IO8(0x3c000 + param_1) & keep) | v);
+  IO8(0x420) = saved;
+  __asm("\tLD\t@R15+, PS");
+  return v;
 }
