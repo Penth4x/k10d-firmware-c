@@ -22,6 +22,6 @@ void invoke_virtual_method_on_object_1047d2c2(cls_105aac00 *param_1,uint32_t par
   sVar1 = *(short *)(*piVar3 + 0x48);
   pcVar2 = *(code **)(*piVar3 + 0x4c);
   *puVar4 = param_5;
-  (*pcVar2)((int)piVar3 + (int)sVar1,param_2,param_3,param_4);
+  (*pcVar2)((int)piVar3 + (int)sVar1,param_2,param_3,param_4,*puVar4);
   return;
 }

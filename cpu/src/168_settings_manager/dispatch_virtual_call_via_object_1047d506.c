@@ -29,6 +29,6 @@ void dispatch_virtual_call_via_object_1047d506(cls_105aac00 *param_1,uint32_t pa
   sVar1 = *(short *)(*piVar3 + 0xa8);
   pcVar2 = *(code **)(*piVar3 + 0xac);
   *puVar4 = param_5;
-  (*pcVar2)((int)piVar3 + (int)sVar1,param_2,param_3,param_4);
+  (*pcVar2)((int)piVar3 + (int)sVar1,param_2,param_3,param_4,*puVar4);
   return;
 }

@@ -46,7 +46,7 @@ uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uin
         pcVar2 = *(code **)(*(int *)(param_1 + 4) + 0x1c);
         uVar5 = *(uint32_t *)(param_2 + 0x20);
         *puVar9 = param_4;
-        uVar8 = (*pcVar2)(sVar1 + param_1,puVar4,uVar5,param_3);
+        uVar8 = (*pcVar2)(sVar1 + param_1,puVar4,uVar5,param_3,*puVar9);
       }
       else {
         uVar6 = 0;

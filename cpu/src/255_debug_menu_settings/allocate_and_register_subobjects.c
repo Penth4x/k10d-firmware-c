@@ -59,7 +59,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar3->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar3->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar3->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1001), (int)(*(uint32_t *)(param_1 + 0x40)));
   pcVar4 = (cls_105bb920 *)heap_alloc((void *)0x1c);
@@ -75,7 +75,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar4->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = 0;
-    (*pcVar2)((int)&pcVar4->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar4->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1002), (int)(*(uint32_t *)(param_1 + 0x44)));
   pcVar5 = (cls_105bdba0 *)heap_alloc((void *)0x18);
@@ -91,7 +91,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar5->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = 0;
-    (*pcVar2)((int)&pcVar5->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar5->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1003), (int)(*(uint32_t *)(param_1 + 0x48)));
   pcVar6 = (cls_105bf240 *)heap_alloc((void *)0x18);
@@ -107,7 +107,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar6->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar6->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar6->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1004), (int)(*(uint32_t *)(param_1 + 0x4c)));
   pcVar7 = (cls_105bf53c *)heap_alloc((void *)0x3c);
@@ -123,7 +123,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar7->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar7->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar7->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1005), (int)(*(uint32_t *)(param_1 + 0x50)));
   pcVar8 = (cls_105be3a8 *)heap_alloc((void *)0x18);
@@ -139,7 +139,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar8->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar8->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar8->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1006), (int)(*(uint32_t *)(param_1 + 0x54)));
   pcVar9 = (cls_105be9a0 *)heap_alloc((void *)0x18);
@@ -155,7 +155,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar9->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar9->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar9->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1007), (int)(*(uint32_t *)(param_1 + 0x58)));
   pcVar10 = (cls_105bec34 *)heap_alloc((void *)0x20);
@@ -171,7 +171,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar10->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar10->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar10->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1008), (int)(*(uint32_t *)(param_1 + 0x5c)));
   pcVar11 = (cls_105be63c *)heap_alloc((void *)0x20);
@@ -187,7 +187,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar11->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar11->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar11->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1009), (int)(*(uint32_t *)(param_1 + 0x60)));
   pcVar12 = (cls_105befcc *)heap_alloc((void *)0x1c);
@@ -203,7 +203,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar12->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar12->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar12->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x101b), (int)(*(uint32_t *)(param_1 + 100)));
   pcVar13 = (cls_105bd454 *)heap_alloc((void *)0x18);
@@ -219,7 +219,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar13->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_8;
-    (*pcVar2)((int)&pcVar13->field_0x0 + (int)sVar1,param_3,param_5,param_6);
+    (*pcVar2)((int)&pcVar13->field_0x0 + (int)sVar1,param_3,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x100d), (int)(*(uint32_t *)(param_1 + 0x68)));
   pcVar14 = (cls_105bf838 *)heap_alloc((void *)0x1c);
@@ -235,7 +235,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar14->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar14->field_0x0 + (int)sVar1,param_4,param_5,param_6);
+    (*pcVar2)((int)&pcVar14->field_0x0 + (int)sVar1,param_4,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x100a), (int)(*(uint32_t *)(param_1 + 0x6c)));
   pcVar15 = (cls_105bd6c8 *)heap_alloc((void *)0x18);
@@ -251,7 +251,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar15->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_8;
-    (*pcVar2)((int)&pcVar15->field_0x0 + (int)sVar1,param_3,param_5,param_6);
+    (*pcVar2)((int)&pcVar15->field_0x0 + (int)sVar1,param_3,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x100c), (int)(*(uint32_t *)(param_1 + 0x70)));
   pcVar16 = (cls_1062190c *)heap_alloc((void *)0x18);
@@ -267,7 +267,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar16->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_8;
-    (*pcVar2)((int)&pcVar16->field_0x0 + (int)sVar1,param_3,param_5,param_6);
+    (*pcVar2)((int)&pcVar16->field_0x0 + (int)sVar1,param_3,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x100b), (int)(*(uint32_t *)(param_1 + 0x74)));
   pcVar17 = (cls_10621c08 *)heap_alloc((void *)0x18);
@@ -283,7 +283,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar17->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_8;
-    (*pcVar2)((int)&pcVar17->field_0x0 + (int)sVar1,param_3,param_5,param_6);
+    (*pcVar2)((int)&pcVar17->field_0x0 + (int)sVar1,param_3,param_5,param_6,*puVar19,puVar19[1]);
   }
   FUN_104e3288((int)(param_2), (uint)(0x1012), (int)(*(uint32_t *)(param_1 + 0x78)));
   pcVar18 = (cls_105c23c4 *)heap_alloc((void *)0x1c);
@@ -299,7 +299,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar18->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar18->field_0x0 + (int)sVar1,param_3,param_5,param_6);
+    (*pcVar2)((int)&pcVar18->field_0x0 + (int)sVar1,param_3,param_5,param_6,*puVar19,puVar19[1]);
   }
   if (*(int *)(param_1 + 0x7c) != 0) {
     *(uint32_t *)(*(int *)(param_1 + 0x7c) + 0x18) = 0x1000;
@@ -318,7 +318,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
     pcVar2 = *(code **)(pcVar18->field_0x14 + 0x1c);
     *puVar19 = param_7;
     puVar19[1] = param_9;
-    (*pcVar2)((int)&pcVar18->field_0x0 + (int)sVar1,param_3,param_5,param_6);
+    (*pcVar2)((int)&pcVar18->field_0x0 + (int)sVar1,param_3,param_5,param_6,*puVar19,puVar19[1]);
   }
   if (*(int *)(param_1 + 0x7c) != 0) {
     *(uint32_t *)(*(int *)(param_1 + 0x7c) + 0x18) = 0x101d;

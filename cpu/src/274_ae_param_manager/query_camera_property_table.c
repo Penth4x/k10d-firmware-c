@@ -59,7 +59,7 @@ void query_camera_property_table(int param_1)
   sVar1 = *(short *)(*piVar2 + 0x18);
   pcVar5 = *(code **)(*piVar2 + 0x1c);
   *puVar9 = 0;
-  uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0x102,3,3);
+  uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0x102,3,3,*puVar9);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x103);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
@@ -106,7 +106,7 @@ void query_camera_property_table(int param_1)
   uVar3 = increment_callee_result_10519fe6(param_1 + 0x140);
   pcVar5 = *(code **)(psVar6 + 2);
   *puVar9 = 0;
-  uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0xc614,2,uVar3);
+  uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0xc614,2,uVar3,*puVar9);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xc621);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
@@ -127,7 +127,7 @@ void query_camera_property_table(int param_1)
   sVar1 = *(short *)(*piVar2 + frame_.aiStack_14[0]);
   pcVar5 = *(code **)((short *)(*piVar2 + frame_.aiStack_14[0]) + 2);
   *puVar9 = 0;
-  uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0xc634,1,0x13000);
+  uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0xc634,1,0x13000,*puVar9);
   *(uint32_t *)(param_1 + 0x13c) = uVar3;
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xc65a);

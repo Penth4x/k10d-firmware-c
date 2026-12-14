@@ -41,7 +41,7 @@ bool invoke_object_method_with_lock(int param_1,uint32_t param_2,uint32_t param_
   uVar3 = *(uint32_t *)(param_1 + 0x34);
   pcVar6 = *(code **)(iVar5 + 0xac);
   *puVar7 = param_3;
-  (*pcVar6)((int)piVar2 + (int)sVar1,param_1,uVar3,param_2);
+  (*pcVar6)((int)piVar2 + (int)sVar1,param_1,uVar3,param_2,*puVar7);
   eventflag_wai_flg(puVar4,0x2000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar4,0x2000);
   return *(int *)(param_1 + 0x28) == 1;

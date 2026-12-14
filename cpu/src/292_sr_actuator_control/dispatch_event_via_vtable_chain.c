@@ -46,7 +46,7 @@ void dispatch_event_via_vtable_chain(cls_1061e380 *param_1,uint32_t param_2,uint
         sVar1 = *(short *)(iVar3 + 0x18);
         pcVar2 = *(code **)(iVar3 + 0x1c);
         *puVar5 = param_5;
-        (*pcVar2)((void *)((int)piVar4 + (int)sVar1),param_2,param_3,param_4);
+        (*pcVar2)((void *)((int)piVar4 + (int)sVar1),param_2,param_3,param_4,*puVar5);
       }
       else {
         *puVar5 = param_5;

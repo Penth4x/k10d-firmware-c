@@ -23,6 +23,6 @@ void invoke_virtual_method_with_offset_1047d332(cls_105aac00 *param_1,uint32_t p
   pcVar2 = *(code **)(*piVar3 + 0x5c);
   *puVar4 = param_5;
   puVar4[1] = param_6;
-  (*pcVar2)((int)piVar3 + (int)sVar1,param_2,param_3,param_4);
+  (*pcVar2)((int)piVar3 + (int)sVar1,param_2,param_3,param_4,*puVar4,puVar4[1]);
   return;
 }

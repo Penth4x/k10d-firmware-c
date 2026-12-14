@@ -74,7 +74,7 @@ int iterate_and_process_object_list(char *param_1,int *param_2,int param_3,int *
       sVar1 = *(short *)(*param_5 + 0x18);
       pcVar7 = *(code **)(*param_5 + 0x1c);
       *puVar9 = 0;
-      iVar8 = (*pcVar7)((int)sVar1 + (int)param_5,_cfg_20.auStack_c[1],0,0);
+      iVar8 = (*pcVar7)((int)sVar1 + (int)param_5,_cfg_20.auStack_c[1],0,0,*puVar9);
       if (iVar8 != 0) {
         (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].fn)
                   (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].adj + iVar8,param_4,iVar4);
