@@ -20,6 +20,7 @@
 void build_status_word_and_dispatch(void)
 
 {
+  uint32_t frm_ffec[16];   /* stock frame slot near fp-0x14 (Ghidra: stack0xffffffec), reached only through the pointer below */
   uint uVar1;
   uint32_t uVar2;
   uint32_t uVar3;
@@ -35,7 +36,7 @@ void build_status_word_and_dispatch(void)
   
   bVar10 = 0;
   bVar9 = 0;
-  puVar4 = &stack0xffffffec;
+  puVar4 = ((uint8_t *)frm_ffec + 32);
   uVar3 = 0;
   uVar2 = clamp_and_scale_value_000c4a26(1);
   uVar1 = (uint)DAT_0003c493;

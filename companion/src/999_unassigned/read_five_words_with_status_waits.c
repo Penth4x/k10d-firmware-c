@@ -45,6 +45,6 @@ uint32_t read_five_words_with_status_waits(uint16_t *param_1)
   param_1[4] = (short)uVar2;
   do {
   } while ((DAT_00000070 & 0x10) == 0);
-  uVar3 = read_fifo_count_and_fill_buffer(4,param_1 + 5);
+  uVar3 = (uint32_t)read_fifo_count_and_fill_buffer(4,param_1 + 5);
   return uVar3;
 }

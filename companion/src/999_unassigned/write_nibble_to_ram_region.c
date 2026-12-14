@@ -30,7 +30,7 @@ uint write_nibble_to_ram_region(uint param_1)
   else {
     bVar3 = 0xf;
   }
-  uRam00000000 = (uRam00000000 & ~(0xffULL << 0)) | ((((uint64_t)((byte)_DAT_00000001 & 0xe0 | (byte)param_1 & 0x1f)) & 0xffULL) << 0);
+  uRam00000000 = (uRam00000000 & ~((uint64_t)0xff << 0)) | ((((uint64_t)((byte)_DAT_00000001 & 0xe0 | (byte)param_1 & 0x1f)) & ((uint64_t)0xff)) << 0);
   toggle_ram_flag_bit5();
   DAT_00000400 = DAT_00000400 & 0xf0;
   uRam00000000 = CONCAT13(((uint8_t)((uint64_t)(uRam00000000) >> 0)),_DAT_00000001) & 0xbfffffff;

@@ -77,11 +77,11 @@ uint32_t build_structured_message_buffer(int param_1,uint param_2,uint16_t *para
   puVar1 = puVar1 + 4;
   iStack_1c = iStack_1c + -4;
   if (2 < param_1) {
-    iVar3 = read_fifo_count_and_fill_buffer(iStack_1c - iVar5,puVar1);
-    accumulate_four_sample_values(iVar3);
+    iVar3 = (int)read_fifo_count_and_fill_buffer(iStack_1c - iVar5,puVar1);
+    accumulate_four_sample_values((ushort *)iVar3);
     puVar1 = (uint16_t *)(iVar3 + 8);
     iStack_1c = iVar5 + -4;
   }
-  uVar4 = read_fifo_count_and_fill_buffer(iStack_1c,puVar1);
+  uVar4 = (uint32_t)read_fifo_count_and_fill_buffer(iStack_1c,puVar1);
   return uVar4;
 }

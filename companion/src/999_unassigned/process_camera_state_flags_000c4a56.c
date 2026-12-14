@@ -42,11 +42,11 @@ void process_camera_state_flags_000c4a56(void)
     if ((((DAT_0003c022 & 2) == 0) && ((DAT_0003c4d1 & 1) != 0)) && ((DAT_0003c4d1 & 8) != 0)) {
       DAT_0003c4d0 = bVar1;
       if ((DAT_0003c4d3 & 4) != 0) {
-        quantize_four_sample_deltas(0x3c500,&DAT_0003c520,0x3c530);
+        quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
       }
       compute_buffer_size_and_flags();
       if (((DAT_0003c127 & 8) == 0) || ((DAT_0003c4d3 & 4) != 0)) {
-        transform_four_byte_blocks(&DAT_0003c520,0x3c550);
+        transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
       }
       if (DAT_0003c440 == '\a') {
         DAT_0003c581 = DAT_0003c581 | 0x40;
@@ -63,7 +63,7 @@ void process_camera_state_flags_000c4a56(void)
         DAT_0003c4d0 = bVar1;
         compute_buffer_size_and_flags();
         if ((DAT_0003c127 & 8) == 0) {
-          transform_four_byte_blocks(&DAT_0003c520,0x3c550);
+          transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
         }
         compute_shift_parameter(DAT_0003c471);
         set_flag_if_below_threshold();
@@ -77,10 +77,10 @@ void process_camera_state_flags_000c4a56(void)
           DAT_0003c4d3 = DAT_0003c4d3 | 4;
         }
         DAT_0003c4d0 = bVar1;
-        quantize_four_sample_deltas(0x3c500,&DAT_0003c520,0x3c530);
+        quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
         compute_buffer_size_and_flags();
         if ((DAT_0003c4d3 & 4) != 0) {
-          transform_four_byte_blocks(&DAT_0003c520,0x3c550);
+          transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
         }
         compute_shift_parameter(DAT_0003c471);
         set_flag_if_below_threshold();
@@ -91,9 +91,9 @@ void process_camera_state_flags_000c4a56(void)
     }
     else {
       DAT_0003c4d0 = bVar1;
-      quantize_four_sample_deltas(0x3c500,&DAT_0003c520,0x3c530);
+      quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
       compute_buffer_size_and_flags();
-      transform_four_byte_blocks(&DAT_0003c520,0x3c550);
+      transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
       compute_shift_parameter(DAT_0003c471);
       set_flag_if_below_threshold();
       FUN_000c145c();

@@ -18,6 +18,7 @@
 void initialize_interrupt_context(void)
 
 {
+  uint32_t frm_fffc[16];   /* stock frame slot near fp-0x4 (Ghidra: stack0xfffffffc), reached only through the pointer below */
   uintptr_t sp;
   uint8_t *puVar1;
   uint in_ps;
@@ -29,7 +30,7 @@ void initialize_interrupt_context(void)
   
   bVar4 = 0;
   bVar3 = 0;
-  puVar1 = &stack0xfffffffc;
+  puVar1 = ((uint8_t *)frm_fffc + 32);
   set_low_seven_bits_of_0x400();
   DAT_00000062 = 0;
   update_ram_byte_bits(0xb);

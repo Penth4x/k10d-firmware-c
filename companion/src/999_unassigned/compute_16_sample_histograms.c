@@ -60,7 +60,7 @@ void compute_16_sample_histograms(int param_1,int param_2,short param_3)
   } while (iVar3 < 0x10);
   iVar3 = 0;
   do {
-    quantize_four_sample_deltas(param_1 + iVar3 * 0x20,local_ec + iVar3 * 0x10,auStack_6c);
+    quantize_four_sample_deltas((int)(param_1 + iVar3 * 0x20),(int)(local_ec + iVar3 * 0x10),(int)auStack_6c);
     iVar3 = (int)(short)((short)iVar3 + 1);
   } while (iVar3 < 8);
   iVar3 = 0;
@@ -77,7 +77,7 @@ void compute_16_sample_histograms(int param_1,int param_2,short param_3)
   if (param_3 == 1) {
     iVar3 = 0;
     do {
-      quantize_four_sample_deltas(param_2 + iVar3 * 0x20,local_ec + iVar3 * 0x10,auStack_6c);
+      quantize_four_sample_deltas((int)(param_2 + iVar3 * 0x20),(int)(local_ec + iVar3 * 0x10),(int)auStack_6c);
       iVar3 = (int)(short)((short)iVar3 + 1);
     } while (iVar3 < 8);
     iVar3 = 0;

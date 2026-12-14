@@ -71,8 +71,8 @@ ushort compute_timing_parameters(short param_1)
   sStack_3c = 0;
   bVar1 = false;
   puStack_44 = &DAT_0003c520;
-  quantize_four_sample_deltas(0x3c500,&DAT_0003c520,0x3c530);
-  transform_four_byte_blocks(puStack_44,0x3c550);
+  quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
+  transform_four_byte_blocks((int)puStack_44,0x3c550);
   FUN_000c145c();
   sStack_26 = _DAT_0003c562 - (ushort)DAT_0003c568;
   uStack_38 = compute_16_byte_deltas((int)param_1);
@@ -100,9 +100,9 @@ ushort compute_timing_parameters(short param_1)
   } while (iVar3 < 0x10);
   update_status_flags_and_value();
   puStack_40 = local_64;
-  uVar4 = count_valid_entries_in_array(puStack_40,0,0);
+  uVar4 = count_valid_entries_in_array((int)puStack_40,0,0);
   uVar5 = find_max_active_bit_value((int)param_1,uVar4);
-  uStack_30 = select_top_three_values(uVar5,puStack_40,uVar4);
+  uStack_30 = select_top_three_values(uVar5,(int)puStack_40,uVar4);
   iVar3 = find_max_active_bit_value((int)param_1,uVar4);
   uStack_32 = find_min_valid_byte((int)param_1);
   uStack_3a = (ushort)uVar4;
@@ -111,7 +111,7 @@ ushort compute_timing_parameters(short param_1)
     iVar15 = 0;
   }
   else {
-    iVar15 = select_top_three_values(iVar3,puStack_40,uVar4 & 0xffff);
+    iVar15 = select_top_three_values(iVar3,(int)puStack_40,uVar4 & 0xffff);
     puVar2 = puStack_40;
     uStack_30 = (ushort)iVar15;
     if (((iVar15 == 0xff) || (uStack_30 < 0x11)) || (iVar3 < 0x89)) {
@@ -139,8 +139,8 @@ ushort compute_timing_parameters(short param_1)
     }
     iVar15 = (int)(short)(sVar11 - uStack_34);
   }
-  uStack_36 = compute_weighted_average_000d9810(uStack_34,puStack_40,uStack_3a,0);
-  iVar6 = compute_weighted_average_000d9810(uStack_34,puStack_40,uStack_3a,1);
+  uStack_36 = compute_weighted_average_000d9810(uStack_34,(int)puStack_40,uStack_3a,0);
+  iVar6 = compute_weighted_average_000d9810(uStack_34,(int)puStack_40,uStack_3a,1);
   iVar14 = iVar15;
   if (((uStack_36 != 0) && (iVar6 != 0)) &&
      (iVar6 = (int)(short)((uint)uStack_36 - iVar6 >> 1), iVar15 < iVar6)) {

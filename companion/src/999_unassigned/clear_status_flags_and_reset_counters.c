@@ -23,6 +23,7 @@
 void clear_status_flags_and_reset_counters(void)
 
 {
+  uint32_t frm_fff8[16];   /* stock frame slot near fp-0x8 (Ghidra: stack0xfffffff8), reached only through the pointer below */
   uint uVar1;
   uintptr_t sp;
   uint8_t *puVar2;
@@ -37,13 +38,13 @@ void clear_status_flags_and_reset_counters(void)
   
   bVar9 = 0;
   bVar8 = 0;
-  puVar2 = &stack0xfffffff8;
+  puVar2 = ((uint8_t *)frm_fff8 + 32);
   uVar1 = DAT_00000484 & 3;
   bVar4 = uVar1 < 2;
   bVar5 = SBORROW4(uVar1,2);
   bVar7 = (int)(uVar1 - 2) < 0;
   bVar6 = uVar1 == 2;
-  puVar3 = &stack0xfffffff8;
+  puVar3 = ((uint8_t *)frm_fff8 + 32);
   if ((bool)bVar6) {
     busy_wait_on_mode_flag(0xa5);
     puVar3 = puVar2;

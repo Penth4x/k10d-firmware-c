@@ -19,6 +19,7 @@
 void clear_interrupt_flags_and_update_counters(void)
 
 {
+  uint32_t frm_fff4[16];   /* stock frame slot near fp-0xc (Ghidra: stack0xfffffff4), reached only through the pointer below */
   uintptr_t sp;
   uint8_t *puVar1;
   uint in_ps;
@@ -31,7 +32,7 @@ void clear_interrupt_flags_and_update_counters(void)
   
   bVar3 = 0;
   bVar2 = 0;
-  puVar1 = &stack0xfffffff4;
+  puVar1 = ((uint8_t *)frm_fff4 + 32);
   FUN_000d5820();
   DAT_0003c023 = DAT_0003c023 & 0xbf;
   *(uint *)(puVar1 + -4) =

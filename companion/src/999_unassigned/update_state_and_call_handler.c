@@ -21,7 +21,7 @@ void update_state_and_call_handler(void)
 {
   DAT_0003cd63 = (uint8_t)_DAT_0003c136;
   DAT_0003cd62 = 8;
-  _DAT_0003cd68 = &DAT_000fb110;
+  _DAT_0003cd68 = (uint32_t)&DAT_000fb110;
   lookup_next_byte_in_table(&DAT_0003c12b);
   if ((DAT_0003c12b == '\f') && (_DAT_0003c138 == 0x69)) {
     DAT_0003c12b = '\x0f';

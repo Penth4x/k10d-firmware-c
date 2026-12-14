@@ -31,18 +31,7 @@ void compute_shift_parameter(int param_1)
   int iVar8;
   uintptr_t sp;
   uint uStack_b4;
-  uint local_b0;
-  short sStack_ae;
-  uint local_ac [6];
-  int iStack_94;
-  int iStack_90;
-  int iStack_8c;
-  int iStack_88;
-  int iStack_84;
-  int iStack_80;
-  int iStack_7c;
-  uint uStack_78;
-  uint uStack_74;
+  uint32_t frm_b0[16];   /* stock fp-0xb0..-0x71: ONE array (stack0xffffff50) that Ghidra split into the locals below */
   int iStack_70;
   int iStack_6c;
   int iStack_68;
@@ -79,61 +68,61 @@ void compute_shift_parameter(int param_1)
   iVar6 = 4;
   iVar8 = 0;
   do {
-    *(uint *)((int)&stack0xffffff50 + iVar8) =
+    *(uint *)((int)((uint8_t *)frm_b0) + iVar8) =
          (uint)*(byte *)(iVar2 + 0x3c550) * 4 + (uint)*(byte *)(iVar2 + 0x3c530);
-    *(uint *)((int)local_ac + iVar8) =
+    *(uint *)((int)(&frm_b0[1]) + iVar8) =
          (uint)*(byte *)(iVar2 + 0x3c551) * 4 + (uint)*(byte *)(iVar2 + 0x3c531);
-    *(uint *)((int)local_ac + iVar8 + 4) =
+    *(uint *)((int)(&frm_b0[1]) + iVar8 + 4) =
          (uint)*(byte *)(iVar2 + 0x3c552) * 4 + (uint)*(byte *)(iVar2 + 0x3c532);
-    *(uint *)((int)local_ac + iVar8 + 8) =
+    *(uint *)((int)(&frm_b0[1]) + iVar8 + 8) =
          (uint)*(byte *)(iVar2 + 0x3c553) * 4 + (uint)*(byte *)(iVar2 + 0x3c533);
     iVar8 = iVar8 + 0x10;
     iVar2 = iVar2 + 4;
     iVar6 = iVar6 + -1;
   } while (0 < iVar6);
-  uVar7 = local_b0;
-  if (local_ac[0] < local_b0) {
-    uVar7 = local_b0 + local_ac[0] >> 1;
+  uVar7 = frm_b0[0];
+  if ((&frm_b0[1])[0] < frm_b0[0]) {
+    uVar7 = frm_b0[0] + (&frm_b0[1])[0] >> 1;
   }
-  iStack_4c = local_ac[1] << 4;
-  iStack_50 = local_ac[3] << 4;
-  iStack_54 = local_ac[4] << 4;
-  iStack_70 = iStack_90 * 0x10 + local_ac[2] * 0x10;
-  iStack_58 = iStack_8c << 4;
-  iStack_5c = iStack_80 << 4;
-  iVar6 = iStack_7c * 0x10;
-  sVar4 = divide_two_integers(local_ac[5] + -0x220,4);
+  iStack_4c = (&frm_b0[1])[1] << 4;
+  iStack_50 = (&frm_b0[1])[3] << 4;
+  iStack_54 = (&frm_b0[1])[4] << 4;
+  iStack_70 = (*(int *)&frm_b0[8]) * 0x10 + (&frm_b0[1])[2] * 0x10;
+  iStack_58 = (*(int *)&frm_b0[9]) << 4;
+  iStack_5c = (*(int *)&frm_b0[12]) << 4;
+  iVar6 = (*(int *)&frm_b0[13]) * 0x10;
+  sVar4 = divide_two_integers((&frm_b0[1])[5] + -0x220,4);
   iVar2 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
   sStack_1c = (short)iVar2;
-  iVar2 = iVar2 * local_ac[5];
-  sVar4 = divide_two_integers(iStack_94 + -0x220,4);
+  iVar2 = iVar2 * (&frm_b0[1])[5];
+  sVar4 = divide_two_integers((*(int *)&frm_b0[7]) + -0x220,4);
   iVar8 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
   sStack_1a = (short)iVar8;
-  iStack_6c = iStack_50 + iStack_70 + iVar8 * iStack_94 + iStack_5c;
-  sVar4 = divide_two_integers(iStack_88 + -0x220,4);
+  iStack_6c = iStack_50 + iStack_70 + iVar8 * (*(int *)&frm_b0[7]) + iStack_5c;
+  sVar4 = divide_two_integers((*(int *)&frm_b0[10]) + -0x220,4);
   iVar8 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
   iStack_68 = sStack_1c + iVar8;
-  iStack_64 = iStack_6c + iVar8 * iStack_88 + iVar2 + iStack_4c + iStack_54 + iStack_58;
-  sVar4 = divide_two_integers(iStack_84 + -0x220,4);
+  iStack_64 = iStack_6c + iVar8 * (*(int *)&frm_b0[10]) + iVar2 + iStack_4c + iStack_54 + iStack_58;
+  sVar4 = divide_two_integers((*(int *)&frm_b0[11]) + -0x220,4);
   iVar2 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
-  iStack_38 = unsigned_divide(iVar2 * iStack_84 + iStack_64 + iVar6,
+  iStack_38 = unsigned_divide(iVar2 * (*(int *)&frm_b0[11]) + iStack_64 + iVar6,
                            iStack_68 + sStack_1a + iVar2 + 0x80);
-  uStack_3c = uStack_78 + uStack_74 >> 1;
-  iStack_40 = find_min_in_12_uint_array(&stack0xffffff50);
-  iStack_60 = find_min_per_group_and_sum((int)&stack0xffffff50);
-  iStack_44 = find_max_in_12_uint_array(&stack0xffffff50);
+  uStack_3c = frm_b0[14] + frm_b0[15] >> 1;
+  iStack_40 = find_min_in_12_uint_array(((uint8_t *)frm_b0));
+  iStack_60 = find_min_per_group_and_sum((int)((uint8_t *)frm_b0));
+  iStack_44 = find_max_in_12_uint_array(((uint8_t *)frm_b0));
   if (param_1 == 2) {
-    _DAT_0003c5a0 = sStack_ae;
+    _DAT_0003c5a0 = (*(short *)((uint8_t *)frm_b0 + 2));
   }
   else if ((((param_1 == 1) || ((DAT_0003c127 & 2) != 0)) || ((DAT_0003c127 & 1) != 0)) ||
           (DAT_0003c440 == '\x11')) {
-    iVar2 = unsigned_divide(iStack_88 + local_ac[5] + local_ac[1] + local_ac[2] + iStack_94 + iStack_84
+    iVar2 = unsigned_divide((*(int *)&frm_b0[10]) + (&frm_b0[1])[5] + (&frm_b0[1])[1] + (&frm_b0[1])[2] + (*(int *)&frm_b0[7]) + (*(int *)&frm_b0[11])
                          ,3);
-    iVar8 = unsigned_divide(iStack_80 + iStack_90 + local_ac[3] + local_ac[4] + iStack_8c + iStack_7c,6
+    iVar8 = unsigned_divide((*(int *)&frm_b0[12]) + (*(int *)&frm_b0[8]) + (&frm_b0[1])[3] + (&frm_b0[1])[4] + (*(int *)&frm_b0[9]) + (*(int *)&frm_b0[13]),6
                         );
     uVar3 = unsigned_divide(iVar8 + iVar2,3);
     store_computed_index(uVar7,uVar3,uStack_3c);
-    accumulate_threshold_offsets(&stack0xffffff50);
+    accumulate_threshold_offsets(((uint8_t *)frm_b0));
   }
   else {
     iStack_30 = compute_offset_difference();
@@ -169,11 +158,11 @@ void compute_shift_parameter(int param_1)
         if ((DAT_0003c58b & 1) == 0) {
           if ((((DAT_0003c440 == '\0') && (DAT_0003c444 == '\0')) || (DAT_0003c440 != '\0')) &&
              ((iStack_2c = compute_clamped_product(uVar7,iStack_30), 0x40 < (uint)(iStack_44 - iStack_40) &&
-              ((0x1ff < uStack_78 || (0x1ff < uStack_74)))))) {
-            if ((0x60 < (int)(uStack_78 - uStack_74)) || ((int)(uStack_78 - uStack_74) < -0x60)) {
+              ((0x1ff < frm_b0[14] || (0x1ff < frm_b0[15])))))) {
+            if ((0x60 < (int)(frm_b0[14] - frm_b0[15])) || ((int)(frm_b0[14] - frm_b0[15]) < -0x60)) {
               iStack_38 = iStack_60;
             }
-            if ((0x60 < iStack_90 - iStack_8c) || (iStack_90 - iStack_8c < -0x60)) {
+            if ((0x60 < (*(int *)&frm_b0[8]) - (*(int *)&frm_b0[9])) || ((*(int *)&frm_b0[8]) - (*(int *)&frm_b0[9]) < -0x60)) {
               iStack_38 = iStack_60;
             }
           }
@@ -195,7 +184,7 @@ void compute_shift_parameter(int param_1)
     if ((((DAT_0003c3b1 == '\x01') && ((DAT_0003ce06 & 0x20) != 0)) && (iStack_34 == 1)) &&
        ((DAT_0003c580 & 0x10) == 0)) {
       iVar2 = map_mode_to_group(iVar2);
-      iStack_38 = select_field_by_mode(&stack0xffffff50,iStack_38);
+      iStack_38 = select_field_by_mode(((uint8_t *)frm_b0),iStack_38);
       if (0x80 < (uint)(iStack_44 - iStack_40)) {
         iVar8 = 0;
       }
@@ -210,11 +199,11 @@ void compute_shift_parameter(int param_1)
                            (uStack_3c * iVar8 & 0xffff),uVar5 & 0xffff);
       _DAT_0003c5a0 = (sVar4 - (short)uStack_28) - (short)iStack_2c;
       if (DAT_0003c57e == '\x01') {
-        sVar4 = clamp_and_sum_16_values(&stack0xffffff50);
+        sVar4 = clamp_and_sum_16_values((int)frm_b0);
         _DAT_0003c5a0 = _DAT_0003c5a0 + sVar4;
       }
     }
-    accumulate_threshold_offsets(&stack0xffffff50);
+    accumulate_threshold_offsets(((uint8_t *)frm_b0));
   }
   return;
 }

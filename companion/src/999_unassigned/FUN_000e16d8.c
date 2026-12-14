@@ -10,10 +10,11 @@
 void FUN_000e16d8(void)
 
 {
+  uint32_t frm_fff8[16];   /* stock frame slot near fp-0x8 (Ghidra: stack0xfffffff8), reached only through the pointer below */
   uintptr_t sp;
   uint8_t *puVar1;
   
-  puVar1 = &stack0xfffffff8;
+  puVar1 = ((uint8_t *)frm_fff8 + 32);
   set_state_flags_and_call_handler();
   set_ram_flags_and_counters();
   if ((DAT_0003c127 & 0x80) != 0) {

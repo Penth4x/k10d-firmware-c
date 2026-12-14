@@ -95,15 +95,15 @@ uint32_t configure_parameter_blocks(void)
       DAT_00000070 = 0;
       DAT_00000077 = 2;
       uVar2 = build_structured_message_buffer(2,0x1cb,(uint16_t *)0x3d000);
-      uVar2 = build_structured_message_buffer(0,0x1d3,uVar2);
-      uVar2 = build_structured_message_buffer(1,0x1db,uVar2);
-      uVar2 = build_structured_message_buffer(3,0x129,uVar2);
-      uVar2 = build_structured_message_buffer(4,0x110,uVar2);
-      uVar2 = build_structured_message_buffer(5,0x110,uVar2);
-      uVar2 = build_structured_message_buffer(6,0x110,uVar2);
-      uVar2 = build_structured_message_buffer(7,0x110,uVar2);
-      uVar2 = build_structured_message_buffer(8,0x110,uVar2);
-      build_structured_message_buffer(9,0x119,uVar2);
+      uVar2 = build_structured_message_buffer(0,0x1d3,(uint16_t *)uVar2);
+      uVar2 = build_structured_message_buffer(1,0x1db,(uint16_t *)uVar2);
+      uVar2 = build_structured_message_buffer(3,0x129,(uint16_t *)uVar2);
+      uVar2 = build_structured_message_buffer(4,0x110,(uint16_t *)uVar2);
+      uVar2 = build_structured_message_buffer(5,0x110,(uint16_t *)uVar2);
+      uVar2 = build_structured_message_buffer(6,0x110,(uint16_t *)uVar2);
+      uVar2 = build_structured_message_buffer(7,0x110,(uint16_t *)uVar2);
+      uVar2 = build_structured_message_buffer(8,0x110,(uint16_t *)uVar2);
+      build_structured_message_buffer(9,0x119,(uint16_t *)uVar2);
     }
     uStack_1c = 0xc;
   }

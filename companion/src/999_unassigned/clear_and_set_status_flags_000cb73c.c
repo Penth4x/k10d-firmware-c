@@ -33,7 +33,7 @@ uint32_t clear_and_set_status_flags_000cb73c(int param_1)
   if ((DAT_0003ce06 & 1) == 0) {
     if (param_1 != 1) {
       read_bytes_if_enabled(0x6a,&DAT_0003c12f,1);
-      dispatch_key_event(0x78,&DAT_0003c12f);
+      dispatch_key_event(0x78,(uint32_t)&DAT_0003c12f);
       build_and_send_status_byte();
       check_and_update_byte_flag();
       conditional_copy_and_send_byte();
