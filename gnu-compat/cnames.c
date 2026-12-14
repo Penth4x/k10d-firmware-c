@@ -31,18 +31,34 @@ long strtol(const char *s, char **endp, int base)
 
 int memcmp(const void *a, const void *b, size_t n)
 {
-	return compare_byte_arrays((void *)a, (void *)b, (int)n);
-}
-
-void *memcpy(void *d, const void *s, size_t n)
-{
-	memcpy_bytes((uint8_t_ *)d, (uint8_t_ *)s, (int)n);
-	return (void *)d;
+	/* d341: inline loop, same realignment as memset/memcpy. */
+	const uint8_t_ *pa = (const uint8_t_ *)a;
+	const uint8_t_ *pb = (const uint8_t_ *)b;
+	while (n--) {
+		if (*pa != *pb) return (int)*pa - (int)*pb;
+		pa++; pb++;
+	}
+	return 0;
 }
 
 void *memset(void *d, int v, size_t n)
 {
-	fill_byte_array((uint8_t_ *)d, (uint8_t_)v, (int)n);
+	/* d341: inline the fill loop directly. The wrapper->fill_byte_array
+	 * call level added one CALL record per memset where stock emits one,
+	 * shifting t1's call-stream alignment (gate t1#3512 class). Byte loop
+	 * matches the decompiled body's semantics exactly. */
+	uint8_t_ *p = (uint8_t_ *)d;
+	uint8_t_ b = (uint8_t_)v;
+	while (n--) *p++ = b;
+	return (void *)d;
+}
+
+void *memcpy(void *d, const void *s, size_t n)
+{
+	/* d341: same realignment as memset -- inline, no wrapper call level. */
+	uint8_t_ *dp = (uint8_t_ *)d;
+	const uint8_t_ *sp = (const uint8_t_ *)s;
+	while (n--) *dp++ = *sp++;
 	return (void *)d;
 }
 
