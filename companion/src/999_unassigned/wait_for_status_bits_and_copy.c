@@ -60,5 +60,5 @@ uint32_t wait_for_status_bits_and_copy(void)
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 | 8;
   companion_write_ps(uStack_18);
-  return IO8(0x3cf00);
+  return IO32(0x3cf00);
 }

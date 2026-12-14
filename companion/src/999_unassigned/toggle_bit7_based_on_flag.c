@@ -11,17 +11,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool toggle_bit7_based_on_flag(void)
 
 {
-  if (_DAT_0003f3f0 != -0x5aa6) {
-    DAT_0003c018 = DAT_0003c018 | 0x80;
+  if (IO16(0x3f3f0) != 0xa55a) {
+    IO8(0x3c018) = IO8(0x3c018) | 0x80;
   }
   else {
-    DAT_0003c018 = DAT_0003c018 & 0x7f;
+    IO8(0x3c018) = IO8(0x3c018) & 0x7f;
   }
-  return _DAT_0003f3f0 == -0x5aa6;
+  return IO16(0x3f3f0) == 0xa55a;
 }

@@ -46,7 +46,7 @@ void prepare_and_send_3_byte_packet(ushort param_1)
     if ((short)_DAT_0003cc6a < 0) {
       DAT_0003c13d = DAT_0003c13d | 0x80;
     }
-    send_two_byte_command_with_payload(0x89,0x12,&DAT_0003c13c,3);
+    send_two_byte_command_with_payload(0x89,0x12,(void *)&DAT_0003c13c,3);
     DAT_0003ce05 = DAT_0003ce05 | 0x10;
   }
   return;

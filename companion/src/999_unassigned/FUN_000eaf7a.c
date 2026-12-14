@@ -30,20 +30,19 @@ void FUN_000eaf7a(void)
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 | 2;
   FUN_000ea136();
+  /* stock: a 32-bit counter at 0x3f3ec (big-endian: high half 0x3f3ec, low half 0x3f3ee), incremented as a
+     word; each half is then stored and passed on separately. Ghidra split the add into mismatched halves. */
   IO16(0x3c276) = IO16(0x3f3ec);
-  uVar4 = IO16(0x3f3ec) + 1;
+  IO32(0x3f3ec) = IO32(0x3f3ec) + 1;
   IO16(0x3c21a) = 0x3f6;
-  IO16(0x3f3ec) = (short)(uVar4 >> 0x10);
-  uVar3 = IO16(0x3f3ec);
   IO16(0x3c21c) = IO16(0x3f3ec);
-  IO16(0x3f3ec) = uVar4;
-  compare_and_adjust_value_000ea04e(0x3f6,uVar3);
+  compare_and_adjust_value_000ea04e(0x3f6,IO16(0x3f3ec));
   if (IO16(0x3f3ec) != IO16(0x3c276)) {
     FUN_000d5642(10);
   }
   IO16(0x3c21a) = 0x3f7;
   IO16(0x3c21c) = IO16(0x3f3ee);
-  compare_and_adjust_value_000ea04e(0x3f7,IO16(0x3f3ec) & 0xffff);
+  compare_and_adjust_value_000ea04e(0x3f7,IO16(0x3f3ee));
   if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
     if ((((IO8(0x3c440) != '\b') && (IO8(0x3c440) != '\x11')) && ((IO8(0x3c4d1) & 8) == 0)) &&
        (((IO8(0x3c4d0) & 0x40) == 0 && ((IO8(0x3c1ec) & 1) == 0)))) {

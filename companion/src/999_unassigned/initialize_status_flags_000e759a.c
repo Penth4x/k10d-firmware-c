@@ -35,16 +35,16 @@ void initialize_status_flags_000e759a(void)
   IO8(0x3c049) = 0;
   IO8(0x3c048) = 0;
   if (IO8(0x3c074) != '\0') {
-    bVar1 = IO16(0xf6);
-    IO16(0xf6) = bVar1 | 2;
+    bVar1 = IO8(0xf6);
+    IO8(0xf6) = bVar1 | 2;
   }
   if (IO8(0x3c073) != '\0') {
-    bVar1 = IO16(0xf6);
-    IO16(0xf6) = bVar1 | 8;
+    bVar1 = IO8(0xf6);
+    IO8(0xf6) = bVar1 | 8;
   }
   if (IO8(0x3c072) != '\0') {
-    bVar1 = IO16(0xf6);
-    IO16(0xf6) = bVar1 | 0x20;
+    bVar1 = IO8(0xf6);
+    IO8(0xf6) = bVar1 | 0x20;
   }
   IO8(0x3c066) = IO8(0x3c066) | 0x20;
   bVar1 = IO8(0xf7);

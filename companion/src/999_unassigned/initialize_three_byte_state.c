@@ -16,7 +16,7 @@ void initialize_three_byte_state(void)
 
 {
   IO16(0x13e) = 0x8800;
-  DAT_0000013a = 0x1e;
-  DAT_0000013c = 0x11;
+  IO16(0x13a) = 0x1e;
+  IO16(0x13c) = 0x11;
   return;
 }

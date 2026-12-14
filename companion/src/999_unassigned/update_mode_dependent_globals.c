@@ -27,7 +27,7 @@ void update_mode_dependent_globals(void)
   DAT_0003cd63 = DAT_0003c12b;
   DAT_0003cd62 = 0x16;
   _DAT_0003cd68 = (uint32_t)&DAT_000fb11c;
-  lookup_next_byte_in_table(&DAT_0003c117);
+  lookup_next_byte_in_table((void *)&DAT_0003c117);
   uVar1 = 0;
   do {
     if ((&DAT_000fb28e)[uVar1] == DAT_0003c12b) {
@@ -35,11 +35,11 @@ void update_mode_dependent_globals(void)
       _DAT_0003cd68 = (uint32_t)(&PTR_DAT_000fb238)[uVar1];
       if (DAT_0003c12b == 0xf) {
         DAT_0003cd63 = DAT_0003c104;
-        lookup_next_byte_in_table(&DAT_0003c115);
+        lookup_next_byte_in_table((void *)&DAT_0003c115);
       }
       else {
         DAT_0003cd63 = DAT_0003c106;
-        lookup_next_byte_in_table(&DAT_0003c117);
+        lookup_next_byte_in_table((void *)&DAT_0003c117);
       }
       break;
     }

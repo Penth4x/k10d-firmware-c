@@ -70,7 +70,7 @@ ushort compute_timing_parameters(short param_1)
   } while (bVar1 && iVar15 != 0);
   sStack_3c = 0;
   bVar1 = false;
-  puStack_44 = &DAT_0003c520;
+  puStack_44 = (void *)&DAT_0003c520;
   quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
   transform_four_byte_blocks((int)puStack_44,0x3c550);
   FUN_000c145c();

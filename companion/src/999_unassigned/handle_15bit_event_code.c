@@ -28,8 +28,8 @@ void handle_15bit_event_code(uint param_1)
     IO16(0x142) = (ushort)IO8(0x3f51b) << 8;
     IO16(0x144) = 0;
     IO16(0x146) = 0x8c24;
-    bVar1 = IO16(0x146);
-    IO16(0x146) = bVar1 | 0x40;
+    bVar1 = IO8(0x146);
+    IO8(0x146) = bVar1 | 0x40;
     IO8(0x3c050) = IO8(0x3f51a);
     IO8(0x3c023) = IO8(0x3c023) | 4;
     forward_byte_with_flag(param_1 & 0x7fff);

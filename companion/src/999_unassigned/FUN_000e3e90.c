@@ -16,7 +16,7 @@ void FUN_000e3e90(void)
   IO8(0xf6) = bVar1 | 0x80;
   check_state_and_dispatch();
   check_and_set_flag_if_idle();
-  read_bytes_if_enabled(0x61,&DAT_0003c12c,1);
+  read_bytes_if_enabled(0x61,(void *)&DAT_0003c12c,1);
   dispatch_key_event(0x71,(uint32_t)&DAT_0003c12d);
   IO8(0x3c804) = IO8(0x3c804) & 0xf7;
   IO8(0x3c07e) = IO8(0x3c07e) & 0xbf;

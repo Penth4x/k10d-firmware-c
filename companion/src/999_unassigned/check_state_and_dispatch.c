@@ -12,13 +12,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void check_state_and_dispatch(void)
 
 {
-  if ((DAT_00000484 & 3) != 2) {
-    if ((DAT_0003c021 & 0x80) != 0) {
-      DAT_0000000d = DAT_0000000d | 1;
+  byte bVar1;
+  
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) != 2) {
+    if ((IO8(0x3c021) & 0x80) != 0) {
+      bVar1 = IO8(0xd);
+      IO8(0xd) = bVar1 | 1;
     }
     busy_wait_on_mode_flag(0x14);
     infinite_loop_000e79ec();

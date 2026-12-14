@@ -11,10 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_bit_2_of_global_flag(void)
 
 {
-  DAT_000000cf = DAT_000000cf & 0xfb;
+  byte bVar1;
+  
+  bVar1 = IO8(0xcf);
+  IO8(0xcf) = bVar1 & 0xfb;
   return;
 }

@@ -13,27 +13,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_state_machine_000e8c68(void)
 
 {
+  byte bVar1;
+  
   poll_status_bit_sequence();
   call_subroutine_with_arg_9();
-  switch(_DAT_0003c21e) {
+  switch(IO16(0x3c21e)) {
   case 0:
     run_timed_polling_loop();
-    DAT_00000002 = DAT_00000002 & 0xfe;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfe;
     break;
   case 1:
     wait_for_status_flag();
     break;
   case 2:
-    DAT_0003c214 = DAT_0003c214 | 2;
+    IO8(0x3c214) = IO8(0x3c214) | 2;
     run_timed_polling_loop();
-    DAT_00000002 = DAT_00000002 & 0xfe;
-    DAT_0003c214 = DAT_0003c214 & 0xfd;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfe;
+    IO8(0x3c214) = IO8(0x3c214) & 0xfd;
     break;
   case 3:
     wait_for_flag_with_timeout_000ea3d4();
@@ -42,37 +47,39 @@ void dispatch_state_machine_000e8c68(void)
     run_timed_wait_loop();
     break;
   case 5:
-    DAT_0003c1ed = DAT_0003c1ed | 0x20;
+    IO8(0x3c1ed) = IO8(0x3c1ed) | 0x20;
     run_state_machine_sequence();
-    DAT_0003c1ed = DAT_0003c1ed & 0xdf;
+    IO8(0x3c1ed) = IO8(0x3c1ed) & 0xdf;
     break;
   case 6:
     FUN_000d5642(10);
     poll_status_bit_sequence();
-    DAT_0003c1e6 = DAT_0003c21f;
-    DAT_0003c1ed = DAT_0003c1ed | 0x40;
+    IO8(0x3c1e6) = IO8(0x3c21f);
+    IO8(0x3c1ed) = IO8(0x3c1ed) | 0x40;
     run_state_machine_sequence();
-    DAT_0003c1ed = DAT_0003c1ed & 0xbf;
+    IO8(0x3c1ed) = IO8(0x3c1ed) & 0xbf;
     clear_bit_in_dat_0003c00b();
     break;
   case 7:
-    DAT_00000002 = DAT_00000002 | 3;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 | 3;
     poll_status_bit_sequence();
-    _DAT_0003f3e6 = _DAT_0003c21e;
+    IO16(0x3f3e6) = IO16(0x3c21e);
     FUN_000ecd00();
     process_camera_state_update();
     break;
   case 8:
     FUN_000d5642(10);
     poll_status_bit_sequence();
-    DAT_0003c1ea = DAT_0003c1ea | 2;
+    IO8(0x3c1ea) = IO8(0x3c1ea) | 2;
     FUN_000ecc26();
-    DAT_0003c1ea = DAT_0003c1ea & 0xfd;
+    IO8(0x3c1ea) = IO8(0x3c1ea) & 0xfd;
     break;
   case 9:
-    DAT_00000002 = DAT_00000002 | 3;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 | 3;
     poll_status_bit_sequence();
-    DAT_0003c564 = DAT_0003c21f;
+    IO8(0x3c564) = IO8(0x3c21f);
     FUN_000ecd00();
     process_camera_state_update();
   }

@@ -151,8 +151,8 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
   } while (uVar4 != 0);
   bVar1 = IO8(0x4);
   IO8(0x4) = bVar1 & 0x8f;
-  IO8(0x78) = 0;
-  IO8(0x84) = 0;
+  IO16(0x78) = 0;
+  IO16(0x84) = 0;
   IO8(0x3c02b) = IO8(0x3c02b) & 0xf7;
   if (IO8(0x3f501) != '\0') {
     bVar1 = IO8(0x6);

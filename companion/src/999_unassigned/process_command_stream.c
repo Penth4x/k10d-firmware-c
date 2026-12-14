@@ -15,63 +15,64 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* stock keeps a byte pointer in the word at 0x3c220 (0x30000 + a 16-bit offset) and addresses it as 0x3c223:
+   FR word accesses ignore the low two address bits, so `ld @0x3c223` reads 0x3c220. Ghidra made that an
+   odd-addressed ushort*; written from stock. */
+#define LINK_PTR (*(volatile uint8_t * volatile *)0x3c220)
 void process_command_stream(void)
 
 {
-  undefined3 uVar1;
-  byte bVar2;
-  int iVar3;
-  
+  uint8_t st;
+
   poll_status_bit_sequence();
-  uVar1 = SUB43(_DAT_0003c223,0);
-  iVar3 = _DAT_0003c21e + 0x30000;
-  _DAT_0003c220 = (uint16_t)((uint)iVar3 >> 0x10);
-  DAT_0003c222 = (uint8_t)((uint)iVar3 >> 8);
-  DAT_0003c223 = (uint8_t)iVar3;
-  _DAT_0003c223 = (ushort *)CONCAT13(DAT_0003c223,uVar1);
-  _DAT_0003c21a = _DAT_0003c21e;
-  while( true ) {
+  IO16(0x3c222) = IO16(0x3c21e);
+  IO32(0x3c220) = IO16(0x3c21e) + 0x30000;
+  IO16(0x3c21a) = IO16(0x3c21e);
+  for (;;) {
     set_flag_and_call_helper_000e9e08();
     do {
       set_global_to_eight_and_call_helper();
-      bVar2 = DAT_0003c218;
-    } while ((DAT_0003c218 & 2) != 0);
+    } while (IO8(0x3c218) & 2);
+    st = IO8(0x3c218);
     set_flag_and_call_helper_000e9e08();
-    DAT_0003c218 = bVar2;
-    if ((bVar2 & 4) != 0) break;
-    switch(DAT_0003c219) {
+    IO8(0x3c218) = st;
+    if (IO8(0x3c218) & 4) break;
+    switch (IO8(0x3c219)) {
     case 2:
-      _DAT_0003c21e = (ushort)*(byte *)_DAT_0003c223;
+      IO8(0x3c21f) = *LINK_PTR;
+      IO8(0x3c21e) = 0;
       FUN_000e9d46();
       break;
     case 3:
-      _DAT_0003c21e = *_DAT_0003c223;
-      _DAT_0003c223 = (ushort *)((int)_DAT_0003c223 + 1);
+      IO8(0x3c21e) = *LINK_PTR;
+      LINK_PTR = LINK_PTR + 1;
+      IO8(0x3c21f) = *LINK_PTR;
       FUN_000e9d46();
       break;
     case 4:
       poll_status_bit_sequence();
-      *(byte *)_DAT_0003c223 = DAT_0003c21f;
+      *LINK_PTR = IO8(0x3c21f);
       break;
     case 5:
       poll_status_bit_sequence();
-      *(byte *)_DAT_0003c223 = DAT_0003c21e;
-      _DAT_0003c223 = (ushort *)((int)_DAT_0003c223 + 1);
-      *(byte *)_DAT_0003c223 = DAT_0003c21f;
+      *LINK_PTR = IO8(0x3c21e);
+      LINK_PTR = LINK_PTR + 1;
+      *LINK_PTR = IO8(0x3c21f);
       break;
     case 6:
-      _DAT_0003c21e = FUN_000e9fd2(_DAT_0003c21a);
+      IO16(0x3c21e) = (uint16_t)FUN_000e9fd2(IO16(0x3c21a));
       FUN_000e9d46();
       break;
     case 7:
       poll_status_bit_sequence();
-      check_and_run_two_routines(_DAT_0003c21a,_DAT_0003c21e);
+      check_and_run_two_routines(IO16(0x3c21a), IO16(0x3c21e));
+      break;
     }
-    _DAT_0003c223 = (ushort *)((int)_DAT_0003c223 + 1);
-    _DAT_0003c21a = _DAT_0003c21a + 1;
+    LINK_PTR = LINK_PTR + 1;
+    IO16(0x3c21a) = IO16(0x3c21a) + 1;
   }
-  return;
 }

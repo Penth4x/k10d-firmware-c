@@ -39,7 +39,7 @@ uint32_t FUN_000e4d52(void)
       DAT_0003c066 = DAT_0003c066 | 2;
     }
   }
-  read_bytes_if_enabled(0x60,&DAT_0003c12c,1);
+  read_bytes_if_enabled(0x60,(void *)&DAT_0003c12c,1);
   call_subroutine_with_arg_two();
   FUN_000da752();
   if (((DAT_0003c003 & 0x10) == 0) && ((DAT_0003c030 & 4) == 0)) {

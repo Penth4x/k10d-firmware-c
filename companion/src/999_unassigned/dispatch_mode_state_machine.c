@@ -67,7 +67,7 @@ void dispatch_mode_state_machine(void)
     }
     FUN_000d62b6();
   }
-  else if (IO8(0x3c084) == -0x80) {
+  else if (IO8(0x3c084) == 0x80) {
     iVar2 = set_flag_and_call_helper_000db7a8();
     if (iVar2 != 0) {
       call_d5642_with_100();
@@ -84,7 +84,7 @@ void dispatch_mode_state_machine(void)
       configure_timer_channels();
       FUN_000d5fbe();
       call_subroutine_with_ten();
-      if ((IO8(0x3c084) == -1) || ((IO8(0x3c030) & 4) != 0)) break;
+      if ((IO8(0x3c084) == 0xff) || ((IO8(0x3c030) & 4) != 0)) break;
       if (IO8(0x3c084) == '\0') {
         clear_flag_bit1_in_global();
         clear_bit2_and_bit7_flags();

@@ -55,7 +55,7 @@ LAB_000d7044:
         while ((bVar1 & 1) != 0) {
           bVar1 = IO8(0x5);
         }
-        if (IO8(0x3c31a) == -0xf) {
+        if (IO8(0x3c31a) == 0xf1) {
           uVar3 = 0;
           do {
             bVar1 = IO8(0xa);

@@ -37,7 +37,7 @@ uint32_t process_status_update(int param_1)
       if ((DAT_0003ce02 & 4) == 0) {
         _DAT_0003c13c = _DAT_0003c13c | 0x8000;
       }
-      send_two_byte_command_with_payload(0x89,0,&DAT_0003c13c,2);
+      send_two_byte_command_with_payload(0x89,0,(void *)&DAT_0003c13c,2);
     }
     else {
       _DAT_0003c13c = CONCAT11((char)_DAT_0003ce1c,(char)((ushort)_DAT_0003cc30 >> 8)) & 0xff3f;
@@ -61,7 +61,7 @@ uint32_t process_status_update(int param_1)
           return 1;
         }
       }
-      send_two_byte_command_with_payload(0x89,0x12,&DAT_0003c13c,3);
+      send_two_byte_command_with_payload(0x89,0x12,(void *)&DAT_0003c13c,3);
     }
   }
   return 1;

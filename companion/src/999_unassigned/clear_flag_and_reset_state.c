@@ -34,8 +34,8 @@ uint32_t clear_flag_and_reset_state(void)
     bVar2 = IO8(0xb);
     IO8(0xb) = bVar2 & 0xfd;
     IO16(0x13e) = 0x200;
-    bVar2 = IO16(0x13e);
-    IO16(0x13e) = bVar2 & 0x7f;
+    bVar2 = IO8(0x13e);
+    IO8(0x13e) = bVar2 & 0x7f;
     IO16(0x13a) = 0x3c0;
     IO16(0x13c) = 0x2f;
     bVar4 = (char)IO8(0x3c193) < '\0';
@@ -50,8 +50,8 @@ uint32_t clear_flag_and_reset_state(void)
   bVar2 = IO8(0xb);
   IO8(0xb) = bVar2 & 0xfd;
   IO16(0x13e) = 0x200;
-  bVar2 = IO16(0x13e);
-  IO16(0x13e) = bVar2 & 0x7f;
+  bVar2 = IO8(0x13e);
+  IO8(0x13e) = bVar2 & 0x7f;
   IO16(0x13a) = 0x3c0;
   IO16(0x13c) = 0x2f;
   bVar4 = (char)IO8(0x3c193) < '\0';

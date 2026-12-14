@@ -8,7 +8,8 @@ valid) and takes the body from the new decompile, converted to the tree's conven
   - FUN_000xxxxx callees -> the tree's name for that address (data/companion_functions.tsv)
   - scalar references to an absolute low address (I/O 0x0-0xfff, RAM 0x3c000-0x3ffff) under any of Ghidra's
     names (DAT_, _DAT_, Ram, bRam, uRam, cRam, UNK_) -> IO8/IO16/IO32(addr) at the width stock accesses it
-    with in this function (declare_new_globals.widths_in_stock), default 8. Address-of and indexed uses
+    with in this function (declare_new_globals.widths_in_stock), default 8; where stock uses one address at two
+    widths, Ghidra's name picks the site's (site_width). Address-of and indexed uses
     keep the symbol name.
   - interrupt state (fr.sinc emits these as pcodeops so the decompiler keeps them, d349):
     setILM(n) -> __set_il(n), andCCR(0xef) -> __DI(), orCCR(0x10) -> __EI(), readPS()/writePS(v) ->
@@ -51,14 +52,26 @@ def interrupt_state(body):
 
 def convert(body, va):
     body = interrupt_state(body)
-    W = widths_in_stock(va)
     body = re.sub(r'\bFUN_(000[0-9a-f]{5})\b', lambda m: NAMES.get(int(m.group(1), 16), m.group(0)), body)
-    def io(m):
-        a = int(m.group(1), 16)
-        if not (a < 0x1000 or 0x3c000 <= a < 0x40000): return m.group(0)
-        w = W.get(a, 8)
-        return '%s(0x%x)' % ({8: 'IO8', 16: 'IO16', 32: 'IO32'}[w], a)
-    return SYM.sub(io, body)
+    return SYM.sub(lambda m: io_width_name(m, va), body)
+
+def site_width(name, ws):
+    """the width of one access. Stock can use one address at two widths in one function (a halfword and its
+    low byte); Ghidra's name then tells the sites apart: DAT_ (and bRam/cRam) is the data's own type, the
+    byte, while _DAT_ (an access at a different size), uRam and Ram are the other width. When stock uses a
+    halfword and a word there, the name cannot decide: None."""
+    if not ws: return 8
+    if len(ws) == 1: return next(iter(ws))
+    if name.startswith(('DAT_', 'bRam', 'cRam')): return 8 if 8 in ws else None
+    rest = sorted(ws - {8})
+    return rest[0] if len(rest) == 1 else None      # {16, 32}: the name cannot tell them apart
+
+def io_width_name(m, va):
+    a = int(m.group(1), 16)
+    if not (a < 0x1000 or 0x3c000 <= a < 0x40000): return m.group(0)
+    w = site_width(m.group(0), widths_in_stock(va, every=True).get(a, set()))
+    if w is None: return 'IO_AMBIGUOUS(0x%x)' % a          # does not compile: needs a look
+    return '%s(0x%x)' % ({8: 'IO8', 16: 'IO16', 32: 'IO32'}[w], a)
 
 def main():
     files = []

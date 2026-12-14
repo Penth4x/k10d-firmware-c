@@ -22,7 +22,7 @@ void remap_key_state_byte(void)
   DAT_0003cd63 = DAT_0003c102 & 0xf8;
   DAT_0003cd62 = 0x14;
   _DAT_0003cd68 = (uint32_t)&DAT_000fb0ea;
-  lookup_next_byte_in_table(&DAT_0003c12b);
+  lookup_next_byte_in_table((void *)&DAT_0003c12b);
   if (DAT_0003c12b == '\x16') {
     if (DAT_0003c10d == 'A') {
       DAT_0003c12b = '\x13';

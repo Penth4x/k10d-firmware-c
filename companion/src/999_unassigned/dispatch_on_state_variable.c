@@ -13,23 +13,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_state_variable(void)
 
 {
-  switch(DAT_0003c3f4) {
+  byte bVar1;
+  
+  switch(IO8(0x3c3f4)) {
   case 0:
     run_timed_polling_loop();
-    DAT_00000002 = DAT_00000002 & 0xfe;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfe;
     break;
   case 1:
     wait_for_status_flag();
     break;
   case 4:
-    DAT_0003c214 = DAT_0003c214 | 2;
+    IO8(0x3c214) = IO8(0x3c214) | 2;
     run_timed_polling_loop();
-    DAT_00000002 = DAT_00000002 & 0xfe;
-    DAT_0003c214 = DAT_0003c214 & 0xfd;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfe;
+    IO8(0x3c214) = IO8(0x3c214) & 0xfd;
     break;
   case 5:
     wait_for_flag_with_timeout_000ea3d4();
@@ -38,21 +43,21 @@ void dispatch_on_state_variable(void)
     run_timed_wait_loop();
     break;
   case 7:
-    DAT_0003c1ed = DAT_0003c1ed | 0x20;
+    IO8(0x3c1ed) = IO8(0x3c1ed) | 0x20;
     run_state_machine_sequence();
-    DAT_0003c1ed = DAT_0003c1ed & 0xdf;
+    IO8(0x3c1ed) = IO8(0x3c1ed) & 0xdf;
     break;
   case 8:
-    DAT_0003c1e6 = DAT_0003c3f5;
-    DAT_0003c1ed = DAT_0003c1ed | 0x40;
+    IO8(0x3c1e6) = IO8(0x3c3f5);
+    IO8(0x3c1ed) = IO8(0x3c1ed) | 0x40;
     run_state_machine_sequence();
-    DAT_0003c1ed = DAT_0003c1ed & 0xbf;
+    IO8(0x3c1ed) = IO8(0x3c1ed) & 0xbf;
     clear_bit_in_dat_0003c00b();
     break;
   case 9:
-    DAT_0003c1ea = DAT_0003c1ea | 2;
+    IO8(0x3c1ea) = IO8(0x3c1ea) | 2;
     FUN_000ecc26();
-    DAT_0003c1ea = DAT_0003c1ea & 0xfd;
+    IO8(0x3c1ea) = IO8(0x3c1ea) & 0xfd;
   }
   return;
 }

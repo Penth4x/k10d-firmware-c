@@ -37,7 +37,7 @@ void FUN_000f7094(void)
     if (bVar4) {
       _DAT_0003c13c = (ushort)uVar1 | 0x8000;
     }
-    send_two_byte_command_with_payload(0x89,0x14,&DAT_0003c13c,2);
+    send_two_byte_command_with_payload(0x89,0x14,(void *)&DAT_0003c13c,2);
   }
   return;
 }

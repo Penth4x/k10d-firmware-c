@@ -24,17 +24,20 @@ STARTS = sorted({int(l.split()[1], 16) for l in open(os.path.join(HERE, 'data', 
                  if not l.startswith('#')})
 TYPES = {8: 'uint8_t', 16: 'uint16_t', 32: 'uint32_t'}
 
-def widths_in_stock(fn_va):
+def widths_in_stock(fn_va, every=False):
     """{effective address: access width} for every load/store in the function's stock code whose address
     is a constant: registers are tracked through ldi / mov / addn / add / add2 (straight-line; branch
-    targets forget nothing, calls forget the scratch registers)"""
+    targets forget nothing, calls forget the scratch registers). every=True: {address: set of every width
+    stock uses} -- one function can access an address both as a byte and as a halfword"""
     k = bisect.bisect_right(STARTS, fn_va)
     hi = STARTS[k] if k < len(STARTS) else fn_va + 0x1000
-    pc = fn_va; R = {}; out = {}
+    pc = fn_va; R = {}; out = {}; allw = {}
     pending = 0          # a :d transfer's delay slot runs before it ('ret:d ; sth r0,@r1' -- the leaf setter shape)
     W = {'ld': 32, 'st': 32, 'lduh': 16, 'sth': 16, 'ldub': 8, 'stb': 8}
     DW = {'dmov': 32, 'dmovh': 16, 'dmovb': 8}
     BW = {'borl', 'borh', 'bandl', 'bandh', 'beorl', 'beorh', 'btstl', 'btsth'}
+    def note(a, w):
+        out.setdefault(a, w); allw.setdefault(a, set()).add(w)
     def val(x):
         x = x.strip()
         if x in R: return R[x]
@@ -48,19 +51,19 @@ def widths_in_stock(fn_va):
         if base in DW and ops:
             # direct addressing (dmov/dmovh/dmovb @dir): the I/O registers and low RAM
             mem = next((o for o in ops if o.startswith('@0x')), None)
-            if mem: out.setdefault(int(mem[1:], 16), DW[base])
+            if mem: note(int(mem[1:], 16), DW[base])
             if not ops[-1].startswith('@'): R.pop(ops[-1], None)
         elif base in BW and len(ops) == 2:
             # byte bit instructions: borl/borh/bandl/bandh/beorl/beorh/btstl/btsth #imm,@ri
             m1 = re.fullmatch(r'@(r\d+)', ops[1])
-            if m1 and m1.group(1) in R: out.setdefault(R[m1.group(1)], 8)
+            if m1 and m1.group(1) in R: note(R[m1.group(1)], 8)
         elif base in W and ops:
             mem = ops[1] if base.startswith('st') else ops[0]
             m1 = re.fullmatch(r'@(r\d+)\+?', mem); m2 = re.fullmatch(r'@\((r\d+),(r\d+)\)', mem)
             ea = None
             if m1 and m1.group(1) in R: ea = R[m1.group(1)]
             elif m2 and m2.group(1) in R and m2.group(2) in R: ea = (R[m2.group(1)] + R[m2.group(2)]) & 0xffffffff
-            if ea is not None: out.setdefault(ea, W[base])
+            if ea is not None: note(ea, W[base])
             if base.startswith('ld') and len(ops) > 1: R.pop(ops[-1], None)
         elif base == 'ldi' and len(ops) == 2:
             v = val(ops[0]); R[ops[1]] = (v & 0xffffffff) if v is not None else None
@@ -83,7 +86,7 @@ def widths_in_stock(fn_va):
             pending -= 1
             if pending == 0:
                 for r in ['r%d' % i for i in range(8)] + ['r12', 'r13']: R.pop(r, None)
-    return out
+    return allw if every else out
 
 _WCACHE = {}
 def width_in_stock(fn_va, addr):

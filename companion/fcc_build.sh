@@ -21,7 +21,8 @@ INC="-I $(w "$HERE/include") -I $(w "$ROOT/cpu/include")"
 # an object is current only if newer than its .c AND every header it can include: a prototype or a global's
 # width changes in a header, and objects compiled against the old one keep the old calls and accesses
 HDR=$(ls -t "$HERE"/include/*.h "$ROOT"/cpu/include/*.h | head -1)
-fresh(){ [ -s "$2" ] && [ "$2" -nt "$1" ] && [ "$2" -nt "$HDR" ]; }
+# ...and only if complete: FASM's object ends with the 0xfa terminator (cpu/build.sh checks the same)
+fresh(){ [ -s "$2" ] && [ "$2" -nt "$1" ] && [ "$2" -nt "$HDR" ] && [ "$(tail -c1 "$2" | od -An -tx1 | tr -d ' \n')" = "fa" ]; }
 export SOFTUNE CPU COPT INC OBJ ERRS ROOT HDR
 export -f w fresh
 

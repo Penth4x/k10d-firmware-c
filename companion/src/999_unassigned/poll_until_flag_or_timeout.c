@@ -40,8 +40,8 @@ uint32_t poll_until_flag_or_timeout(void)
     bVar1 = IO8(0xb);
     IO8(0xb) = bVar1 & 0xfd;
     IO16(0x13e) = 0x200;
-    bVar1 = IO16(0x13e);
-    IO16(0x13e) = bVar1 & 0x7f;
+    bVar1 = IO8(0x13e);
+    IO8(0x13e) = bVar1 & 0x7f;
     IO16(0x13a) = 0x3c0;
     IO16(0x13c) = 0x2f;
   }

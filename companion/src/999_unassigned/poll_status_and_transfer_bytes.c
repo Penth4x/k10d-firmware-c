@@ -14,49 +14,54 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+/* stock keeps a byte pointer in the word at 0x3c220 (0x30000 + a 16-bit offset) and addresses it as 0x3c223:
+   FR word accesses ignore the low two address bits, so `ld @0x3c223` reads 0x3c220. Ghidra made that an
+   odd-addressed ushort*; written from stock. */
+#define LINK_PTR (*(volatile uint8_t * volatile *)0x3c220)
 void poll_status_and_transfer_bytes(void)
 
 {
-  byte bVar1;
-  
+  uint8_t st;
+
   poll_status_bit_sequence();
-  _DAT_0003c220 = _DAT_0003c21e;
+  IO16(0x3c220) = IO16(0x3c21e);
   poll_status_bit_sequence();
-  DAT_0003c222 = (uint8_t)(_DAT_0003c21e >> 8);
-  DAT_0003c223 = (uint8_t)_DAT_0003c21e;
-  while( true ) {
+  IO16(0x3c222) = IO16(0x3c21e);
+  for (;;) {
     set_flag_and_call_helper_000e9e08();
     do {
       set_global_to_eight_and_call_helper();
-      bVar1 = DAT_0003c218;
-    } while ((DAT_0003c218 & 2) != 0);
+    } while (IO8(0x3c218) & 2);
+    st = IO8(0x3c218);
     set_flag_and_call_helper_000e9e08();
-    DAT_0003c218 = bVar1;
-    if ((bVar1 & 4) != 0) break;
-    if (DAT_0003c219 == -0x10) {
-      _DAT_0003c21e = (ushort)*(byte *)_DAT_0003c223;
+    IO8(0x3c218) = st;
+    if (IO8(0x3c218) & 4) break;
+    if (IO8(0x3c219) == 0xf0) {
+      IO8(0x3c21f) = *LINK_PTR;
+      IO8(0x3c21e) = 0;
       FUN_000e9d46();
     }
-    else if (DAT_0003c219 == -0xf) {
-      _DAT_0003c21e = *_DAT_0003c223;
-      _DAT_0003c223 = (ushort *)((int)_DAT_0003c223 + 1);
+    else if (IO8(0x3c219) == 0xf1) {
+      IO8(0x3c21e) = *LINK_PTR;
+      LINK_PTR = LINK_PTR + 1;
+      IO8(0x3c21f) = *LINK_PTR;
       FUN_000e9d46();
     }
-    else if (DAT_0003c219 == -0xe) {
+    else if (IO8(0x3c219) == 0xf2) {
       poll_status_bit_sequence();
-      *(byte *)_DAT_0003c223 = DAT_0003c21f;
+      *LINK_PTR = IO8(0x3c21f);
     }
-    else if (DAT_0003c219 == -0xd) {
+    else if (IO8(0x3c219) == 0xf3) {
       poll_status_bit_sequence();
-      *(byte *)_DAT_0003c223 = DAT_0003c21e;
-      _DAT_0003c223 = (ushort *)((int)_DAT_0003c223 + 1);
-      *(byte *)_DAT_0003c223 = DAT_0003c21f;
+      *LINK_PTR = IO8(0x3c21e);
+      LINK_PTR = LINK_PTR + 1;
+      *LINK_PTR = IO8(0x3c21f);
     }
-    _DAT_0003c223 = (ushort *)((int)_DAT_0003c223 + 1);
-    _DAT_0003c21a = _DAT_0003c21a + 1;
+    LINK_PTR = LINK_PTR + 1;
+    IO16(0x3c21a) = IO16(0x3c21a) + 1;
   }
-  return;
 }

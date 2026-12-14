@@ -23,19 +23,19 @@ uint32_t dispatch_state_transition_000e996a(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  if (IO8(0x3c219) == -9) {
+  if (IO8(0x3c219) == 0xf7) {
     IO16(0x3c21e) = (ushort)IO8(0x3c018);
     FUN_000e9d46();
   }
-  else if (IO8(0x3c219) == -6) {
+  else if (IO8(0x3c219) == 0xfa) {
     poll_status_bit_sequence();
     busy_wait_on_mode_flag(IO16(0x3c21e));
   }
-  else if (IO8(0x3c219) == -5) {
+  else if (IO8(0x3c219) == 0xfb) {
     poll_status_bit_sequence();
     FUN_000d5642(IO16(0x3c21e));
   }
-  else if ((IO8(0x3c219) != -4) && (IO8(0x3c219) == -3)) {
+  else if ((IO8(0x3c219) != 0xfc) && (IO8(0x3c219) == 0xfd)) {
     uVar1 = 1;
     IO8(0xdb) = 0x1f;
     IO16(0xd8) = 0;

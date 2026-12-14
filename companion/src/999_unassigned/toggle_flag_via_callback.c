@@ -13,18 +13,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void toggle_flag_via_callback(void)
 
 {
-  if ((DAT_0003c035 & 2) == 0) {
-    if ((DAT_0003c4d5 & 8) == 0) {
-      DAT_0003c4d5 = DAT_0003c4d5 | 8;
-      (*(code *)(&PTR_LAB_000fa130)[DAT_0003c49b])(0);
+  if ((IO8(0x3c035) & 2) == 0) {
+    if ((IO8(0x3c4d5) & 8) == 0) {
+      IO8(0x3c4d5) = IO8(0x3c4d5) | 8;
+      (*(code *)(&PTR_LAB_000fa130)[IO8(0x3c49b)])(0);
     }
   }
   else {
-    DAT_0003c4d5 = DAT_0003c4d5 & 0xf7;
+    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xf7;
   }
   return;
 }

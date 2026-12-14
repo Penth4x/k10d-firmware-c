@@ -13,31 +13,32 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void adjust_clamped_counter(int param_1)
 
 {
   short sVar1;
   
-  if ((DAT_0003c4d7 & 0x40) == 0) {
-    if ((DAT_0003c4d7 & 0x80) == 0) {
-      DAT_0003c4d7 = DAT_0003c4d7 & 0x3f;
+  if ((IO8(0x3c4d7) & 0x40) == 0) {
+    if ((IO8(0x3c4d7) & 0x80) == 0) {
+      IO8(0x3c4d7) = IO8(0x3c4d7) & 0x3f;
       if (param_1 < 1) {
-        sVar1 = DAT_0003c49a + -1;
+        sVar1 = IO8(0x3c49a) + -1;
       }
       else {
-        sVar1 = DAT_0003c49a + 1;
+        sVar1 = IO8(0x3c49a) + 1;
       }
-      DAT_0003c49a = clamp_value_to_range_000d9ac0((int)sVar1,0xffffffe1,0x1f);
+      IO8(0x3c49a) = clamp_value_to_range_000d9ac0((int)sVar1,0xffffffe1,0x1f);
     }
     else if (param_1 < 0) {
-      DAT_0003c4d7 = DAT_0003c4d7 & 0x7f;
-      DAT_0003c49a = clamp_value_to_range_000d9ac0((int)(short)(DAT_0003c49a + -1),0xffffffe1,0x1f);
+      IO8(0x3c4d7) = IO8(0x3c4d7) & 0x7f;
+      IO8(0x3c49a) = clamp_value_to_range_000d9ac0((int)(short)(IO8(0x3c49a) + -1),0xffffffe1,0x1f);
     }
   }
   else if (0 < param_1) {
-    DAT_0003c4d7 = DAT_0003c4d7 & 0xbf;
-    DAT_0003c49a = clamp_value_to_range_000d9ac0((int)(short)(DAT_0003c49a + 1),0xffffffe1,0x1f);
+    IO8(0x3c4d7) = IO8(0x3c4d7) & 0xbf;
+    IO8(0x3c49a) = clamp_value_to_range_000d9ac0((int)(short)(IO8(0x3c49a) + 1),0xffffffe1,0x1f);
   }
   return;
 }
