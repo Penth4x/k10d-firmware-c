@@ -33,7 +33,7 @@ uint32_t dispatch_event_and_set_flag(cls_105b9274 *param_1,int param_2)
     else {
       if (param_2 == 0x1040013) {
 code_r0x104b7b0c:
-        invoke_listener_slot_two((int *)&param_1->field_0x2c);
+        invoke_listener_slot_two((int *)&param_1->field_0x2c,0x01140002,0);
         return 0;
       }
       if (param_2 < 0x1040014) {

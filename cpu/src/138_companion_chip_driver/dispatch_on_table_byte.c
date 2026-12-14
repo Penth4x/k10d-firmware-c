@@ -21,6 +21,7 @@ char dispatch_on_table_byte(int param_1,char param_2)
   char cVar1;
   int iVar2;
   char cVar3;
+  uint32_t ev;
   
   cVar1 = '\0';
   iVar2 = 0;
@@ -36,20 +37,24 @@ char dispatch_on_table_byte(int param_1,char param_2)
     goto LAB_10461cce;
   case '\x04':
     *(uint8_t *)(param_1 + 0x50) = 0;
+    ev = 0x01040011;
     break;
   case '\x05':
-    invoke_listener_slot_two((int *)(param_1 + 0x1c));
+    invoke_listener_slot_two((int *)(param_1 + 0x1c),0x01040012,0);
     *(uint8_t *)(param_1 + 0x51) = 0;
     goto LAB_10461cce;
   case '\x06':
-    invoke_listener_slot_two((int *)(param_1 + 0x1c));
+    invoke_listener_slot_two((int *)(param_1 + 0x1c),0x01040013,0);
     *(uint8_t *)(param_1 + 0x51) = 0;
     goto LAB_10461cce;
   case '\a':
+    ev = 0x01040014;
     break;
   case '\b':
+    ev = 0x01040015;
+    break;
   }
-  invoke_listener_slot_two((int *)(param_1 + 0x1c));
+  invoke_listener_slot_two((int *)(param_1 + 0x1c),ev,0);
 LAB_10461cce:
   set_flg_obj((uint32_t *)(param_1 + 0x34), 0x2);
   return cVar3;

@@ -107,7 +107,7 @@ int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
         iStack_40 = iStack_40 + 0x40;
       } while (iStack_38 < iVar1 << 6);
     }
-    invoke_listener_slot_two(param_1 + 7);
+    invoke_listener_slot_two(param_1 + 7,0x01050001,iStack_30 != 0);
   }
   return iStack_30;
 }

@@ -111,6 +111,6 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
       process_sensor_readout_buffers((int)(param_1));
       eventflag_clr_flg(&param_1->field_0x34,0x400000);
     }
-    invoke_listener_slot_two((int *)&param_1->field_0x1c);
+    invoke_listener_slot_two((int *)&param_1->field_0x1c,*(uint32_t *)((int)param_1 + 0x210),*(uint32_t *)((int)param_1 + 0x214));
   } while( true );
 }

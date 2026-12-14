@@ -15,7 +15,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_listener_slot_two(int *param_1)
+/* event/sub: stock forwards r5/r6 untouched into the listener's slot 2 (validate_and_store_event_params
+ * reads both); every caller loads an event code into r5 and a sub-id into r6 */
+uint32_t invoke_listener_slot_two(int *param_1,uint32_t event,uint32_t sub)
 
 {
   int *piVar1;
@@ -25,7 +27,7 @@ uint32_t invoke_listener_slot_two(int *param_1)
   piVar1 = (int *)*param_1;
   uVar2 = 0;
   if (piVar1 != (int *)0x0) {
-    iVar3 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
+    iVar3 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,event,sub);
     param_1[4] = iVar3;
     *param_1 = 0;
     param_1[3] = 0;

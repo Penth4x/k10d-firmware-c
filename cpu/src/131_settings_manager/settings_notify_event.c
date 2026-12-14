@@ -50,7 +50,7 @@ void settings_notify_event(int param_1,int param_2,uint32_t param_3)
     } while (-1 < iStack_14);
     if ((0 < *(int *)(param_1 + 0x28)) &&
        (param_2 == *(int *)((*(int *)(param_1 + 0x28) + -1) * 4 + 0x105a5e9c/*ROM*/))) {
-      invoke_listener_slot_two((int *)(param_1 + 0x1c));
+      invoke_listener_slot_two((int *)(param_1 + 0x1c),*(uint32_t *)(param_2 * 4 + 0x105a5e38/*ROM*/),0);
     }
   }
   return;

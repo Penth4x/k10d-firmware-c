@@ -37,7 +37,7 @@ uint32_t send_cpucom_command_1045cfdc(int *param_1,void *param_2,int param_3,uin
     iVar4 = get_registered_reply_code(param_1,param_1[6]);
     if (iVar4 == 0) {
       invoke_virtual_slot_two_104272e4(piVar5,0x1020001,0);
-      invoke_listener_slot_two(piVar5);
+      invoke_listener_slot_two(piVar5,0x01020002,0);
     }
     else {
       twai_flg_obj(param_1 + 0xd,1,(void *)0x0,_DAT_105a2af0/*ROM*/);

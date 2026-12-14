@@ -77,6 +77,6 @@ uint32_t dispatch_event_by_type_104bcec8(int param_1,int param_2,int *param_3)
   set_flg_obj((uint32_t *)(param_1 + 0x20),pattern);
   return 0;
 listener:
-  invoke_listener_slot_two((int *)(param_1 + 4));
+  invoke_listener_slot_two((int *)(param_1 + 4),param_2,(uint32_t)param_3);
   return 0;
 }

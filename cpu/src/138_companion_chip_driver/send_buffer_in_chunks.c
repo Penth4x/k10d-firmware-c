@@ -115,7 +115,7 @@ int send_buffer_in_chunks(int *param_1,void *param_2,int *param_3)
         iStack_38 = iStack_38 + 0x40;
       } while (iStack_30 < iVar1 << 6);
     }
-    invoke_listener_slot_two(param_1 + 7);
+    invoke_listener_slot_two(param_1 + 7,0x01050002,iVar6 != 0);
   }
   else {
     iVar6 = 0;

@@ -35,7 +35,7 @@ char check_mode_and_set_flag(int param_1,char param_2)
   if ((cVar4 == '\0') || (cVar4 == '\x01')) {
     uVar3 = get_context_field_at_offset_8(param_1);
     update_object_subfields(param_1,uVar3);
-    invoke_listener_slot_two((int *)(param_1 + 0x1c));
+    invoke_listener_slot_two((int *)(param_1 + 0x1c),0x01020002,0);
   }
   set_flg_obj((uint32_t *)(param_1 + 0x34), 0x2);
   return cVar4;

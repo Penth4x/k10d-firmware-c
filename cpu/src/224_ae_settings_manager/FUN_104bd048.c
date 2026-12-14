@@ -56,6 +56,6 @@ LAB_104bd0e6:
       return 0;
     }
   }
-  invoke_listener_slot_two((int *)(param_1 + 4));
+  invoke_listener_slot_two((int *)(param_1 + 4),param_2,(uint32_t)param_3);
   return 0;
 }

@@ -109,7 +109,7 @@ int send_sensor_data_via_cpucom(int *param_1,void *param_2,uint *param_3,int par
         iStack_24 = iStack_24 + 0x40;
       } while (iStack_2c < iVar1);
     }
-    invoke_listener_slot_two(param_1 + 7);
+    invoke_listener_slot_two(param_1 + 7,0x01050004,iVar7 != 0);
   }
   else {
     iVar7 = 0;

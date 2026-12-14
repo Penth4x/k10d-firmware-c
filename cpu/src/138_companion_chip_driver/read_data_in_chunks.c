@@ -150,7 +150,7 @@ int read_data_in_chunks(int *param_1,void *param_2,uint *param_3,int param_4)
         iStack_24 = iStack_24 + 0x40;
       } while (iStack_2c < iVar1);
     }
-    invoke_listener_slot_two(param_1 + 7);
+    invoke_listener_slot_two(param_1 + 7,0x01050003,iStack_20 != 0);
   }
   return iStack_20;
 }

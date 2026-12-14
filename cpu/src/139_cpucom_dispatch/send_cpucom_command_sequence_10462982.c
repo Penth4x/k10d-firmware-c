@@ -39,7 +39,7 @@ int send_cpucom_command_sequence_10462982(void *param_1,void *param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)((int)param_1 + 0x34),3,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    invoke_listener_slot_two((int *)((int)param_1 + 0x1c));
+    invoke_listener_slot_two((int *)((int)param_1 + 0x1c),0x01050006,iVar2 != 0);
   }
   return iVar2;
 }
