@@ -20,7 +20,6 @@
 void query_and_report_object_state_104a59c2(int param_1,int param_2)
 
 {
-  uint8_t extraout_var;
   uint32_t uVar1;
   uint8_t uVar2;
   int iVar3;
@@ -63,8 +62,8 @@ void query_and_report_object_state_104a59c2(int param_1,int param_2)
                     ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
   write_byte_to_struct_offset_104a8be2(param_2,1,uVar2);
   iVar3 = **(int **)(param_1 + 0x18);
-  (((vtbl_entry*)(iVar3))[2].fn)((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
-  write_byte_to_struct_offset_104a8be2(param_2,2,extraout_var);
+  uVar1 = (((vtbl_entry*)(iVar3))[2].fn)((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
+  write_byte_to_struct_offset_104a8be2(param_2,2,(uint8_t)((int)uVar1 >> 8));   /* stock asr #8 */
   write_byte_to_struct_offset_104a8be2(param_2,3,0);
   return;
 }
