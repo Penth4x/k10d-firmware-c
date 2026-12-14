@@ -64,35 +64,69 @@ void *memcpy(void *d, const void *s, size_t n)
 
 char *strcat(char *d, const char *s)
 {
-	copy_string_to_buffer(d, (void *)s);
+	/* stock copy_string_to_buffer: walk d to NUL, copy s incl NUL */
+	char *p = d;
+	while (*p) p++;
+	while ((*p++ = *s++) != '\0') ;
 	return d;
 }
 
 int strcmp(const char *a, const char *b)
 {
-	return compare_null_terminated_strings((void *)a, (void *)b);
+	/* stock compare_null_terminated_strings: byte diff, exit on b's NUL */
+	for (;; a++, b++) {
+		int diff = (int)(uint8_t_)*a - (int)(uint8_t_)*b;
+		if (diff) return diff;
+		if (!*b) return 0;
+	}
 }
 
 char *strcpy(char *d, const char *s)
 {
-	copy_null_terminated_string(d, (char *)s);
-	return d;
+	/* stock copy_null_terminated_string: copy incl NUL */
+	char *r = d;
+	while ((*d++ = *s++) != '\0') ;
+	return r;
 }
 
 size_t strlen(const char *s)
 {
-	return (size_t)count_string_bytes((char *)s);
+	/* stock count_string_bytes */
+	const char *p = s;
+	while (*p) p++;
+	return (size_t)(p - s);
 }
 
 char *strncat(char *d, const char *s, size_t n)
 {
-	copy_string_with_limit(d, (void *)s, (int)n);
+	/* stock copy_string_with_limit: walk d to NUL, per-byte budget check,
+	 * NUL-terminate on exit (incl. overwriting a copied NUL -- original
+	 * writes dst[i]=0 at the last-read index either way) */
+	char *p = d;
+	int i = 0;
+	while (*p) p++;
+	for (;;) {
+		char c = s[i];
+		if ((int)n < 1) break;
+		p[i] = c;
+		n--;
+		if (c == '\0') break;
+		i++;
+	}
+	p[i] = '\0';
 	return d;
 }
 
 int strncmp(const char *a, const char *b, size_t n)
 {
-	return compare_buffer_bytes((const uint8_t_ *)a, (const uint8_t_ *)b, (int)n);
+	/* stock compare_buffer_bytes: n-byte compare, NUL-exit on b */
+	while ((int)n > 0) {
+		int diff = (int)(uint8_t_)*a - (int)(uint8_t_)*b;
+		if (diff) return diff;
+		if (!*b) return 0;
+		a++; b++; n--;
+	}
+	return 0;
 }
 
 char *strstr(const char *haystack, const char *needle)
