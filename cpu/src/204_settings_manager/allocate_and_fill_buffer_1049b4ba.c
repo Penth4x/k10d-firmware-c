@@ -16,18 +16,18 @@ uint32_t allocate_and_fill_buffer_1049b4ba(uint32_t param_1,uint32_t param_2,int
   int iVar3;
   uint32_t uVar4;
   
-  if (((uint32_t *)_DAT_80048fe8)/*SDRAM*/[5] < *(uint32_t *)_DAT_80048fe8/*SDRAM*/) {
-    uVar1 = *(uint32_t *)_DAT_80048fe8/*SDRAM*/;
+  if (*(uint16_t *)(_DAT_80048fe8 + 0xa) < *(uint16_t *)_DAT_80048fe8) {   /* stock lduh @+0, @+0xa: the larger */
+    uVar1 = *(uint16_t *)_DAT_80048fe8;
   }
   else {
-    uVar1 = ((uint32_t *)_DAT_80048fe8)/*SDRAM*/[5];
+    uVar1 = *(uint16_t *)(_DAT_80048fe8 + 0xa);
   }
   iVar2 = heap_alloc_2((uint)uVar1);
-  if (((uint32_t *)_DAT_80048fe8)/*SDRAM*/[5] < *(uint32_t *)_DAT_80048fe8/*SDRAM*/) {
-    uVar1 = *(uint32_t *)_DAT_80048fe8/*SDRAM*/;
+  if (*(uint16_t *)(_DAT_80048fe8 + 0xa) < *(uint16_t *)_DAT_80048fe8) {   /* stock lduh @+0, @+0xa: the larger */
+    uVar1 = *(uint16_t *)_DAT_80048fe8;
   }
   else {
-    uVar1 = ((uint32_t *)_DAT_80048fe8)/*SDRAM*/[5];
+    uVar1 = *(uint16_t *)(_DAT_80048fe8 + 0xa);
   }
   (((vtbl_entry*)(*param_3))[2].fn)
             ((int)((vtbl_entry*)(*param_3))[2].adj + (int)param_3,iVar2,uVar1,param_2);
@@ -42,6 +42,6 @@ uint32_t allocate_and_fill_buffer_1049b4ba(uint32_t param_1,uint32_t param_2,int
   else {
     uVar4 = 1;
   }
-  heap_free_2(iVar2);
+  heap_free_2((cls_105c0074 *)iVar2);
   return uVar4;
 }
