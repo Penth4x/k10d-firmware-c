@@ -32,7 +32,7 @@ int extract_field_from_struct_104604e8(cls_105a6ef4 *param_1,int param_2)
   else {
     iVar3 = param_2 * 8;
     uVar1 = (int)(uint)(*(byte *)((int)&param_1[1].field_0x0 + *(int *)((uint8_t *)&DAT_105a6718/*ROM*/ + iVar3)) &
-                       ((uint8_t *)&DAT_105a671c/*ROM*/)[iVar3]) >> ((byte)(&DAT_105a671d/*ROM*/)[iVar3] & 0x1f);
+                       ((uint8_t *)&DAT_105a671c/*ROM*/)[iVar3]) >> (((uint8_t *)&DAT_105a671d/*ROM*/)[iVar3] & 0x1f);
   }
   return uVar1;
 }

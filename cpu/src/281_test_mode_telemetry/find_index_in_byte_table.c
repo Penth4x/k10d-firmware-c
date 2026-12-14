@@ -13,7 +13,7 @@ uint find_index_in_byte_table(uint32_t param_1,uint param_2)
   
   uVar1 = 0;
   do {
-    if ((byte)(&DAT_105d8b70/*ROM*/)[uVar1] == param_2) {
+    if (((uint8_t *)&DAT_105d8b70/*ROM*/)[uVar1] == param_2) {
       return uVar1;
     }
     uVar1 = uVar1 + 1 & 0xff;

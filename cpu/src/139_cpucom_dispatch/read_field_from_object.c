@@ -25,7 +25,7 @@ uint read_field_from_object(int *param_1,int param_2)
     iVar1 = (((vtbl_entry*)(*param_1))[11].fn)
                       ((int)((vtbl_entry*)(*param_1))[11].adj + (int)param_1,
                        *(uint *)((uint8_t *)&DAT_105a76ec/*ROM*/ + param_2) & 0xff,((uint8_t *)&DAT_105a76f0/*ROM*/)[param_2]);
-    uVar2 = iVar1 >> ((byte)(&DAT_105a76f1/*ROM*/)[param_2] & 0x1f);
+    uVar2 = iVar1 >> (((uint8_t *)&DAT_105a76f1/*ROM*/)[param_2] & 0x1f);
   }
   return uVar2;
 }

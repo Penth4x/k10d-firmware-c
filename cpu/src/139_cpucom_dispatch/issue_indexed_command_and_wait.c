@@ -34,7 +34,7 @@ int issue_indexed_command_and_wait(int *param_1,void *param_2,int param_3,void *
     (((vtbl_entry*)(*param_1))[10].fn)
               ((int)((vtbl_entry*)(*param_1))[10].adj + (int)param_1,param_4,((uint8_t *)&DAT_105a73c9/*ROM*/)[iVar4]);
     cpucom_msg_set_cmd((void*)(param_1[6]),*(uint8_t *)(iVar4 + 0x105a73c8/*ROM*/));
-    cpucom_resp_set_insize((void *)param_1[6],(uint)(byte)(&DAT_105a73c9/*ROM*/)[iVar4]);
+    cpucom_resp_set_insize((void *)param_1[6],(uint)((uint8_t *)&DAT_105a73c9/*ROM*/)[iVar4]);
     pvVar3 = (void *)param_1[6];
     pvVar1 = (void *)(((vtbl_entry*)(*param_1))[13].fn)((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1)
     ;
