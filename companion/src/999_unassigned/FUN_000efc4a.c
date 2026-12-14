@@ -4,17 +4,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000efc4a(void)
 
 {
+  byte bVar1;
+  
   FUN_000ed66c();
-  DAT_0000014a = DAT_0003f3e2;
-  DAT_0000014c = DAT_0003f3e3;
-  DAT_0003c1ff = DAT_0003f3e3;
-  _DAT_0000014e = 0xcc00;
-  DAT_00000425 = DAT_00000425 | 0x10;
+  IO16(0x14e) = 0xc00;
+  IO16(0x14a) = (ushort)IO8(0x3f3e2);
+  IO16(0x14c) = (ushort)IO8(0x3f3e3);
+  IO8(0x3c1ff) = IO8(0x3f3e3);
+  IO16(0x14e) = 0xcc00;
+  bVar1 = IO8(0x425);
+  IO8(0x425) = bVar1 | 0x10;
   return;
 }

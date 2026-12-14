@@ -19,16 +19,20 @@ bool toggle_bit7_and_check_state(void)
 {
   byte bVar1;
   byte bVar2;
-  bool bVar3;
+  byte bVar3;
+  bool bVar4;
   
-  bVar2 = DAT_0003c193 & 0x80;
+  bVar2 = IO8(0x3c193) & 0x80;
   call_e7714_with_arg_e();
-  bVar1 = DAT_0003c193 | 0x80;
-  DAT_0000000b = DAT_0000000b & 0xfe | 2;
+  bVar1 = IO8(0x3c193) | 0x80;
+  bVar3 = IO8(0xb);
+  IO8(0xb) = bVar3 & 0xfe;
+  bVar3 = IO8(0xb);
+  IO8(0xb) = bVar3 | 2;
   IO16(0x13e) = 0xc000;
-  bVar3 = -1 < (char)DAT_0003c193;
-  DAT_0003c193 = bVar1;
-  if (bVar3) {
+  bVar4 = -1 < (char)IO8(0x3c193);
+  IO8(0x3c193) = bVar1;
+  if (bVar4) {
     check_two_bit_condition();
   }
   return bVar2 == 0;

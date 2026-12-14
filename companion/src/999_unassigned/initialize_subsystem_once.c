@@ -14,21 +14,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void initialize_subsystem_once(void)
 
 {
-  if ((DAT_0003c021 & 0x40) == 0) {
-    DAT_00000006 = DAT_00000006 | 0x30;
+  byte bVar1;
+  
+  if ((IO8(0x3c021) & 0x40) == 0) {
+    bVar1 = IO8(0x6);
+    IO8(0x6) = bVar1 | 0x30;
     write_byte_to_ram_and_call_two_routines(9,0);
     write_byte_to_ram_and_call_two_routines(8,0xff);
     call_subroutine_with_100();
-    DAT_0000000f = DAT_0000000f & 0xef | 8;
-    DAT_0000042d = 2;
-    DAT_00000096 = DAT_0003c054;
-    DAT_00000092 = 1;
+    bVar1 = IO8(0xf);
+    IO8(0xf) = bVar1 | 8;
+    bVar1 = IO8(0xf);
+    IO8(0xf) = bVar1 & 0xef;
+    IO8(0x42d) = 2;
+    IO8(0x96) = IO8(0x3c054);
+    IO8(0x92) = 1;
     write_byte_to_ram_and_call_two_routines(9,0x70);
-    DAT_0003c021 = DAT_0003c021 | 0x40;
+    IO8(0x3c021) = IO8(0x3c021) | 0x40;
   }
   return;
 }

@@ -13,74 +13,97 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int poll_status_and_dispatch_000f80d6(void)
 
 {
-  int iVar1;
+  byte bVar1;
   int iVar2;
-  bool bVar3;
+  int iVar3;
+  bool bVar4;
   
-  iVar2 = 0;
-  do {
-  } while ((DAT_00000005 & 2) != 0);
-  if ((DAT_00000005 & 1) == 0) {
-    bVar3 = (DAT_00000002 & 0x80) == 0;
-    DAT_0000000a = DAT_0000000a | 0x80;
+  iVar3 = 0;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x80;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 2) != 0) {
+    bVar1 = IO8(0x5);
+  }
+  bVar1 = IO8(0x5);
+  if ((bVar1 & 1) == 0) {
+    bVar1 = IO8(0x2);
+    bVar4 = (bVar1 & 0x80) == 0;
     clear_and_set_flag_bits_000d59c4();
-    DAT_000000d1 = DAT_000000d1 & 0xfe;
-    do {
-    } while ((DAT_00000005 & 2) == 0);
-    DAT_0000000a = DAT_0000000a & 0x7f | 0x80;
-    iVar1 = FUN_000d5b38(0x4e);
-    if (iVar1 == 0) {
-      if (bVar3) {
-        do {
-        } while ((DAT_00000005 & 2) != 0);
+    bVar1 = IO8(0xd1);
+    IO8(0xd1) = bVar1 & 0xfe;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0x7f;
+    bVar1 = IO8(0x5);
+    while ((bVar1 & 2) == 0) {
+      bVar1 = IO8(0x5);
+    }
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 | 0x80;
+    iVar2 = FUN_000d5b38(0x4e);
+    if (iVar2 == 0) {
+      if (bVar4) {
+        bVar1 = IO8(0x5);
+        while ((bVar1 & 2) != 0) {
+          bVar1 = IO8(0x5);
+        }
       }
       else {
         store_byte_and_constant(0x3d08);
-        do {
-          if ((DAT_00000005 & 2) == 0) goto LAB_000f816e;
-          iVar1 = test_bit_2_of_dat_000000cf();
-          if (iVar1 != 0) {
+        bVar1 = IO8(0x5);
+        while ((bVar1 & 2) != 0) {
+          iVar2 = test_bit_2_of_dat_000000cf();
+          if (iVar2 != 0) {
             clear_bit_2_of_global_flag();
             update_low_address_byte_state();
             configure_timer_channels();
             FUN_000d5b38(0x41);
           }
-          iVar1 = test_bit_2_of_dat_0003c030();
-        } while (iVar1 == 0);
-        iVar2 = 7;
-LAB_000f816e:
+          iVar2 = test_bit_2_of_dat_0003c030();
+          if (iVar2 != 0) {
+            iVar3 = 7;
+            break;
+          }
+          bVar1 = IO8(0x5);
+        }
         clear_dat_000000ce();
-        if ((DAT_00000005 & 1) != 0) {
-          iVar2 = 7;
+        bVar1 = IO8(0x5);
+        if ((bVar1 & 1) != 0) {
+          iVar3 = 7;
         }
       }
       infinite_loop_000f8214(0xf423);
-      if (iVar2 == 0) {
+      if (iVar3 == 0) {
         copy_1798_bytes_from_rodata();
         copy_83_bytes_from_rodata();
-        DAT_0000000a = DAT_0000000a & 0x7f;
-        (*(code *)&SUB_0003ec00)(bVar3);
+        bVar1 = IO8(0xa);
+        IO8(0xa) = bVar1 & 0x7f;
+        (*(code *)&SUB_0003ec00)(bVar4);
       }
       else {
-        DAT_0000000a = DAT_0000000a & 0x7f;
+        bVar1 = IO8(0xa);
+        IO8(0xa) = bVar1 & 0x7f;
       }
     }
     else {
-      iVar2 = 5;
-      DAT_0000000a = DAT_0000000a & 0x7f;
+      iVar3 = 5;
+      bVar1 = IO8(0xa);
+      IO8(0xa) = bVar1 & 0x7f;
     }
   }
   else {
-    iVar2 = 6;
-    DAT_0000000a = DAT_0000000a & 0x7f;
+    iVar3 = 6;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0x7f;
   }
-  if (iVar2 != 7) {
+  if (iVar3 != 7) {
     toggle_bit_and_wait_for_flag_000f81d2();
   }
   clear_two_flag_bits_and_call_helpers();
-  return iVar2;
+  return iVar3;
 }

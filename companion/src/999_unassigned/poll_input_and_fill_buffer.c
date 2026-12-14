@@ -12,62 +12,68 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,uint8_t *param_3,short param_4)
 
 {
-  uint8_t uVar1;
-  bool bVar2;
-  uint8_t uVar3;
-  int iVar4;
+  byte bVar1;
+  undefined1 uVar2;
+  bool bVar3;
+  undefined1 uVar4;
   int iVar5;
+  int iVar6;
   
-  uVar1 = DAT_00000420;
-  bVar2 = false;
-  iVar4 = 0;
-  iVar5 = 3;
-  if (((DAT_0003c126 & 0x20) != 0) && ((DAT_0003c143 & 0x40) != 0)) {
-    bVar2 = true;
+  bVar3 = false;
+  iVar5 = 0;
+  iVar6 = 3;
+  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+    bVar3 = true;
   }
-  if (bVar2) {
+  if (bVar3) {
+    uVar2 = IO8(0x420);
     FUN_000f3072();
     do {
-      DAT_0003c122 = '\0';
-      bRam00000000 = bRam00000000 & 0xf7 | 2;
+      IO8(0x3c122) = '\0';
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 | 2;
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 & 0xf7;
       if ((param_1 & 0xf0) == 0x80) {
-        iVar4 = wait_for_flag_and_set_state_000e1d48(5);
+        iVar5 = wait_for_flag_and_set_state_000e1d48(5);
       }
-      if (iVar4 == 0) {
+      if (iVar5 == 0) {
         wait_and_write_byte_000e0fec(param_1);
         wait_and_write_byte_000e0fec(param_2);
-        bRam00000000 = bRam00000000 | 8;
+        bVar1 = IO8(0x0);
+        IO8(0x0) = bVar1 | 8;
         if ((param_1 & 0xf0) == 0x80) {
-          iVar4 = wait_for_flag_and_set_state_000e1d14(200);
+          iVar5 = wait_for_flag_and_set_state_000e1d14(200);
         }
         else {
           busy_wait_on_mode_flag(0x5a);
         }
-        if (iVar4 == 0) {
+        if (iVar5 == 0) {
           do {
-            uVar3 = wait_for_flag_and_return_state();
-            *param_3 = uVar3;
+            uVar4 = wait_for_flag_and_return_state();
+            *param_3 = uVar4;
             param_3 = param_3 + 1;
             param_4 = param_4 + -1;
           } while (param_4 != 0);
         }
       }
-      if (DAT_0003c122 == '\b') {
+      if (IO8(0x3c122) == '\b') {
         configure_two_parameter_state(0,1);
         configure_two_parameter_state(1,1);
-        iVar5 = iVar5 + -1;
+        iVar6 = iVar6 + -1;
         busy_wait_on_mode_flag(0x14);
       }
       else {
-        iVar5 = 0;
+        iVar6 = 0;
       }
-    } while (iVar5 != 0);
+    } while (iVar6 != 0);
     clear_bit_and_set_flag();
+    IO8(0x420) = uVar2;
   }
-  DAT_00000420 = uVar1;
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

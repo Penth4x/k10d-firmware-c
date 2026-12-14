@@ -11,12 +11,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_bit_1_and_5_in_three_flags(void)
 
 {
-  DAT_00000126 = DAT_00000126 | 0x42;
-  DAT_0000012e = DAT_0000012e | 0x42;
-  DAT_00000136 = DAT_00000136 | 0x42;
+  byte bVar1;
+  
+  bVar1 = IO8(0x126);
+  IO8(0x126) = bVar1 | 2;
+  bVar1 = IO8(0x12e);
+  IO8(0x12e) = bVar1 | 2;
+  bVar1 = IO8(0x136);
+  IO8(0x136) = bVar1 | 2;
+  bVar1 = IO8(0x126);
+  IO8(0x126) = bVar1 | 0x40;
+  bVar1 = IO8(0x12e);
+  IO8(0x12e) = bVar1 | 0x40;
+  bVar1 = IO8(0x136);
+  IO8(0x136) = bVar1 | 0x40;
   return;
 }

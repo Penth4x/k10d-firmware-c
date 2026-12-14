@@ -22,128 +22,180 @@
 void compute_position_deltas(void)
 
 {
-  uint8_t uVar1;
-  short sVar2;
-  uint8_t uVar3;
-  uint16_t uVar4;
-  uint uVar5;
-  uint uVar6;
+  short sVar1;
+  undefined2 uVar2;
+  undefined2 uVar3;
+  undefined2 uVar4;
+  byte bVar5;
+  undefined2 uVar6;
   uint uVar7;
+  byte bVar12;
+  ushort uVar9;
+  ushort uVar10;
+  ushort uVar11;
   int iVar8;
-  char cVar9;
-  int iVar10;
-  char cVar11;
+  char cVar13;
+  uint uVar14;
+  int iVar15;
+  char cVar16;
+  uint uVar17;
+  uint uVar18;
+  uint uStack_28;
   short sStack_1c;
   short sStack_1a;
   
-  uVar4 = IO16(0x86);
-  uVar3 = uRam00000087;
-  sVar2 = _DAT_0000007c;
-  uVar1 = uRam0000007b;
-  DAT_00000078 = 0x80;
-  DAT_00000084 = 0x80;
-  DAT_0000007a = 0x23;
-  DAT_00000086 = 0x23;
-  DAT_0000042c = DAT_0000042c | 0xe1;
-  DAT_00000085 = DAT_00000085 | 2;
-  do {
-  } while ((DAT_00000079 & 0x40) == 0);
-  DAT_00000079 = DAT_00000079 & 0xbf | 2;
-  sStack_1a = _DAT_0000007c;
-  DAT_00000009 = DAT_00000009 & 0xf3 | 8;
+  uVar2 = IO16(0x78);
+  uVar3 = IO16(0x7a);
+  uVar4 = IO16(0x84);
+  uVar6 = IO16(0x86);
+  IO16(0x78) = 0x80;
+  IO16(0x84) = 0x1180;
+  IO16(0x7a) = 0x8223;
+  IO16(0x86) = 0x8223;
+  bVar12 = IO8(0x42c);
+  IO8(0x42c) = bVar12 | 0xe1;
+  bVar12 = IO8(0x85);
+  IO8(0x85) = bVar12 | 2;
+  bVar12 = IO8(0x9);
+  IO8(0x9) = bVar12 | 4;
+  bVar12 = IO8(0x9);
+  IO8(0x9) = bVar12 & 0xf7;
+  bVar12 = IO8(0x79);
+  IO8(0x79) = bVar12 | 2;
+  bVar12 = IO8(0x79);
+  while ((bVar12 & 0x40) == 0) {
+    bVar12 = IO8(0x79);
+  }
+  bVar12 = IO8(0x79);
+  IO8(0x79) = bVar12 & 0xbf;
+  sStack_1a = IO16(0x7c);
+  bVar12 = IO8(0x9);
+  IO8(0x9) = bVar12 & 0xfb;
+  bVar12 = IO8(0x9);
+  IO8(0x9) = bVar12 | 8;
   busy_wait_on_mode_flag(5);
-  sStack_1c = _DAT_0000007c;
-  do {
-  } while ((DAT_00000079 & 0x40) == 0);
-  DAT_00000079 = DAT_00000079 & 0xbf | 2;
-  DAT_00000009 = DAT_00000009 & 0xf7 | 4;
-  do {
-  } while ((DAT_00000085 & 0x40) == 0);
-  DAT_00000085 = DAT_00000085 & 0xbf;
-  uVar5 = CONCAT22(_DAT_0000008a,_DAT_0000008c);
-  uVar6 = CONCAT22(_DAT_0000008c,_DAT_0000008e);
-  uVar7 = CONCAT22(_DAT_0000008e,uRam00000090);
-  if (((DAT_0003f55e & 1) != 0) && (DAT_0003f54f != '\0')) {
-    if (DAT_0003f54f != '\0') {
-      __halt();
-    }
-    uVar5 = unsigned_divide(uVar5, __frv_reg_unset(5));
-    uVar5 = uVar5 & 0xffff;
-    uVar6 = unsigned_divide(uVar6,1);
-    uVar6 = uVar6 & 0xffff;
-    uVar7 = unsigned_divide(uVar7,1);
-    uVar7 = uVar7 & 0xffff;
+  bVar12 = IO8(0x79);
+  IO8(0x79) = bVar12 | 2;
+  bVar12 = IO8(0x79);
+  while ((bVar12 & 0x40) == 0) {
+    bVar12 = IO8(0x79);
   }
-  if (((DAT_0003c804 & 4) != 0) && ((DAT_0003c802 & 0x80) == 0)) {
-    cVar9 = DAT_0003f3bb;
-    cVar11 = DAT_0003f3ba;
-    if ((DAT_0003c003 & 0x10) == 0) {
-      cVar9 = DAT_0003f3b1;
-      cVar11 = DAT_0003f3b0;
+  bVar12 = IO8(0x79);
+  IO8(0x79) = bVar12 & 0xbf;
+  sStack_1c = IO16(0x7c);
+  bVar12 = IO8(0x9);
+  IO8(0x9) = bVar12 & 0xf7;
+  bVar12 = IO8(0x9);
+  IO8(0x9) = bVar12 | 4;
+  bVar12 = IO8(0x85);
+  while ((bVar12 & 0x40) == 0) {
+    bVar12 = IO8(0x85);
+  }
+  bVar12 = IO8(0x85);
+  IO8(0x85) = bVar12 & 0xbf;
+  uVar9 = IO16(0x8a);
+  uVar17 = (uint)uVar9;
+  uVar10 = IO16(0x8c);
+  uStack_28 = (uint)uVar10;
+  uVar11 = IO16(0x8e);
+  uVar18 = (uint)uVar11;
+  bVar12 = 0;
+  if (((IO8(0x3f55e) & 1) != 0) && (IO8(0x3f54f) != 0)) {
+    if (IO8(0x3f54f) != 0) {
+      do {
+        bVar5 = IO8(0x85);
+        IO8(0x85) = bVar5 | 2;
+        bVar5 = IO8(0x85);
+        while ((bVar5 & 0x40) == 0) {
+          bVar5 = IO8(0x85);
+        }
+        bVar5 = IO8(0x85);
+        IO8(0x85) = bVar5 & 0xbf;
+        uVar9 = IO16(0x8a);
+        uVar10 = IO16(0x8c);
+        uVar11 = IO16(0x8e);
+        uVar17 = uVar17 + uVar9;
+        uStack_28 = uStack_28 + uVar10;
+        uVar18 = uVar18 + uVar11;
+        bVar12 = bVar12 + 1;
+      } while (bVar12 < IO8(0x3f54f));
     }
-    iVar10 = (int)cVar11;
-    iVar8 = (int)cVar9;
-    if (iVar10 < 0) {
-      iVar10 = iVar10 * _DAT_0003c89c + -0x800;
-      sStack_1a = (short)cVar11 - (short)((int)(iVar10 + ((uint)(iVar10 >> 0xb) >> 0x14)) >> 0xc);
+    uVar14 = IO8(0x3f54f) + 1;
+    uVar7 = uVar14 >> 1;
+    uVar9 = unsigned_divide(uVar17 + uVar7,uVar14);   /* stock: r5 = count + 1, as below */
+    uVar10 = unsigned_divide(uStack_28 + uVar7,uVar14);
+    uVar11 = unsigned_divide(uVar18 + uVar7,uVar14);
+  }
+  if (((IO8(0x3c804) & 4) != 0) && ((IO8(0x3c802) & 0x80) == 0)) {
+    cVar13 = IO8(0x3f3bb);
+    cVar16 = IO8(0x3f3ba);
+    if ((IO8(0x3c003) & 0x10) == 0) {
+      cVar13 = IO8(0x3f3b1);
+      cVar16 = IO8(0x3f3b0);
+    }
+    iVar15 = (int)cVar16;
+    iVar8 = (int)cVar13;
+    if (iVar15 < 0) {
+      iVar15 = iVar15 * IO16(0x3c89c) + -0x800;
+      sVar1 = (short)cVar16 - (short)((int)(iVar15 + ((uint)(iVar15 >> 0xb) >> 0x14)) >> 0xc);
     }
     else {
-      iVar10 = iVar10 * _DAT_0003c89c + 0x800;
-      sStack_1a = (short)cVar11 - (short)((int)(iVar10 + ((uint)(iVar10 >> 0xb) >> 0x14)) >> 0xc);
+      iVar15 = iVar15 * IO16(0x3c89c) + 0x800;
+      sVar1 = (short)cVar16 - (short)((int)(iVar15 + ((uint)(iVar15 >> 0xb) >> 0x14)) >> 0xc);
     }
-    sStack_1a = sVar2 + sStack_1a;
+    sStack_1a = sStack_1a + sVar1;
     if (iVar8 < 0) {
-      iVar8 = iVar8 * _DAT_0003c89c + -0x800;
+      iVar8 = iVar8 * IO16(0x3c89c) + -0x800;
       sStack_1c = sStack_1c +
-                  ((short)cVar9 - (short)((int)(iVar8 + ((uint)(iVar8 >> 0xb) >> 0x14)) >> 0xc));
+                  ((short)cVar13 - (short)((int)(iVar8 + ((uint)(iVar8 >> 0xb) >> 0x14)) >> 0xc));
     }
     else {
-      iVar8 = iVar8 * _DAT_0003c89c + 0x800;
+      iVar8 = iVar8 * IO16(0x3c89c) + 0x800;
       sStack_1c = sStack_1c +
-                  ((short)cVar9 - (short)((int)(iVar8 + ((uint)(iVar8 >> 0xb) >> 0x14)) >> 0xc));
+                  ((short)cVar13 - (short)((int)(iVar8 + ((uint)(iVar8 >> 0xb) >> 0x14)) >> 0xc));
     }
   }
-  if ((DAT_0003f363 & 1) == 0) {
-    _DAT_0003c810 = sStack_1a - _DAT_0003f370;
+  if ((IO8(0x3f363) & 1) == 0) {
+    IO16(0x3c810) = sStack_1a - IO16(0x3f370);
   }
   else {
-    _DAT_0003c810 = _DAT_0003f370 - sStack_1a;
+    IO16(0x3c810) = IO16(0x3f370) - sStack_1a;
   }
-  if ((DAT_0003f363 & 2) == 0) {
-    _DAT_0003c812 = sStack_1c - _DAT_0003f372;
-  }
-  else {
-    _DAT_0003c812 = _DAT_0003f372 - sStack_1c;
-  }
-  if ((DAT_0003f363 & 4) == 0) {
-    _DAT_0003c814 = (short)uVar5 - _DAT_0003f378;
+  if ((IO8(0x3f363) & 2) == 0) {
+    IO16(0x3c812) = sStack_1c - IO16(0x3f372);
   }
   else {
-    _DAT_0003c814 = _DAT_0003f378 - (short)uVar5;
+    IO16(0x3c812) = IO16(0x3f372) - sStack_1c;
   }
-  if ((DAT_0003f363 & 8) == 0) {
-    _DAT_0003c816 = (short)uVar7 - _DAT_0003f37a;
-  }
-  else {
-    _DAT_0003c816 = _DAT_0003f37a - (short)uVar7;
-  }
-  if ((DAT_0003f363 & 0x10) == 0) {
-    _DAT_0003c818 = (short)uVar6 - _DAT_0003f37c;
+  if ((IO8(0x3f363) & 4) == 0) {
+    IO16(0x3c814) = uVar9 - IO16(0x3f378);
   }
   else {
-    _DAT_0003c818 = _DAT_0003f37c - (short)uVar6;
+    IO16(0x3c814) = IO16(0x3f378) - uVar9;
   }
-  DAT_00000078 = uVar1;
-  DAT_0000007a = (char)sVar2;
-  DAT_00000084 = uVar3;
-  DAT_00000086 = (char)uVar4;
-  iVar8 = (int)_DAT_0003c810;
-  _DAT_0003c810 =
-       _DAT_0003c810 -
-       (short)((int)_DAT_0003f374 * (int)_DAT_0003c812 +
-               ((uint)((int)_DAT_0003f374 * (int)_DAT_0003c812 >> 7) >> 0x18) >> 8);
-  _DAT_0003c812 =
-       _DAT_0003c812 -
-       (short)(_DAT_0003f376 * iVar8 + ((uint)(_DAT_0003f376 * iVar8 >> 7) >> 0x18) >> 8);
+  if ((IO8(0x3f363) & 8) == 0) {
+    IO16(0x3c816) = uVar11 - IO16(0x3f37a);
+  }
+  else {
+    IO16(0x3c816) = IO16(0x3f37a) - uVar11;
+  }
+  if ((IO8(0x3f363) & 0x10) == 0) {
+    IO16(0x3c818) = uVar10 - IO16(0x3f37c);
+  }
+  else {
+    IO16(0x3c818) = IO16(0x3f37c) - uVar10;
+  }
+  IO16(0x78) = uVar2;
+  IO16(0x7a) = uVar3;
+  IO16(0x84) = uVar4;
+  IO16(0x86) = uVar6;
+  iVar8 = (int)IO16(0x3c810);
+  IO16(0x3c810) =
+       IO16(0x3c810) -
+       (short)((int)IO16(0x3f374) * (int)IO16(0x3c812) +
+               ((uint)((int)IO16(0x3f374) * (int)IO16(0x3c812) >> 7) >> 0x18) >> 8);
+  IO16(0x3c812) =
+       IO16(0x3c812) -
+       (short)(IO16(0x3f376) * iVar8 + ((uint)(IO16(0x3f376) * iVar8 >> 7) >> 0x18) >> 8);
   return;
 }

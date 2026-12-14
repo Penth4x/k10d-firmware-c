@@ -21,35 +21,75 @@
 void increment_counter_and_update_registers(void)
 
 {
-  _DAT_0003c1e8 = _DAT_0003c1e8 + 1;
-  if (_DAT_0003c1e8 == 5) {
+  byte bVar1;
+  
+  IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
+  if (IO16(0x3c1e8) == 5) {
     clear_bit3_of_dat_00000005();
   }
-  if (_DAT_0003c1e8 == 10) {
+  if (IO16(0x3c1e8) == 10) {
     FUN_000ed6c8();
   }
-  if (_DAT_0003c1e8 == 0xf) {
+  if (IO16(0x3c1e8) == 0xf) {
     clear_bit_5_of_dat_00000005();
   }
-  if (_DAT_0003c1e8 == 0x14) {
-    _DAT_0003c1e8 = 0;
+  if (IO16(0x3c1e8) == 0x14) {
+    IO16(0x3c1e8) = 0;
     FUN_000ed6c8();
   }
-  DAT_00000003 = DAT_00000006 | 0x54;
-  DAT_00000004 = IO8(0x4) | 0x54;
-  DAT_00000005 = IO8(0x5) | 4;
-  DAT_00000006 = DAT_00000009 | 0x50;
-  DAT_00000009 = (byte)(_DAT_0000000c >> 0x18) | 0x50;
-  DAT_0000000a = DAT_0000000a | 0x20;
-  _DAT_0000000c = CONCAT13(IO8(0xc),_DAT_0000000d) | 0x10000000/*ROM*/;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 3;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 | 0x54;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x80;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 | 0x54;
+  bVar1 = IO8(0x5);
+  IO8(0x5) = bVar1 & 0x5b;
+  bVar1 = IO8(0x5);
+  IO8(0x5) = bVar1 | 4;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 & 0x1f;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 | 0x50;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 & 0xf;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 | 0x50;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x20;
+  bVar1 = IO8(0xc);
+  IO8(0xc) = bVar1 & 0xe7;
+  bVar1 = IO8(0xc);
+  IO8(0xc) = bVar1 | 0x10;
   busy_wait_on_mode_flag(0x1ef);
-  DAT_00000003 = DAT_00000006 | 0xa8;
-  DAT_00000004 = IO8(0x4) | 0x2a;
-  DAT_00000005 = IO8(0x5) | 0xa0;
-  DAT_00000006 = DAT_00000009 | 0xb0;
-  DAT_00000009 = (byte)(_DAT_0000000c >> 0x18) | 0xa0;
-  DAT_0000000a = DAT_0000000a & 0xdf;
-  _DAT_0000000c = CONCAT13(IO8(0xc),_DAT_0000000d) | 0x8000000;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 3;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 | 0xa8;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x80;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 | 0x2a;
+  bVar1 = IO8(0x5);
+  IO8(0x5) = bVar1 & 0x5b;
+  bVar1 = IO8(0x5);
+  IO8(0x5) = bVar1 | 0xa0;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 & 0x1f;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 | 0xb0;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 & 0xf;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 | 0xa0;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0xdf;
+  bVar1 = IO8(0xc);
+  IO8(0xc) = bVar1 & 0xe7;
+  bVar1 = IO8(0xc);
+  IO8(0xc) = bVar1 | 8;
   busy_wait_on_mode_flag(0x1ef);
   return;
 }

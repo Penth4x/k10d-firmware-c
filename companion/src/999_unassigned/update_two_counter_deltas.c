@@ -15,37 +15,61 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_two_counter_deltas(void)
 
 {
-  DAT_0003c043 = (char)(bRam000000b6 - DAT_0003c04e) / '\x02';
-  DAT_0003c044 = (char)(DAT_000000b5 - DAT_0003c04f) / '\x02';
-  if ((DAT_0003c043 != '\0') || (DAT_0003c044 != '\0')) {
-    DAT_0003c021 = DAT_0003c021 | 0x20;
+  byte bVar1;
+  char cVar2;
+  
+  cVar2 = IO8(0xb3);
+  IO8(0x3c043) = (char)(cVar2 - IO8(0x3c04e)) / '\x02';
+  cVar2 = IO8(0xb2);
+  IO8(0x3c044) = (char)(cVar2 - IO8(0x3c04f)) / '\x02';
+  if ((IO8(0x3c043) != '\0') || (IO8(0x3c044) != '\0')) {
+    IO8(0x3c021) = IO8(0x3c021) | 0x20;
   }
-  if (DAT_0003c04e != bRam000000b6) {
-    if ((bRam000000b6 & 1) == 0) {
-      DAT_0003c04e = bRam000000b6;
+  cVar2 = IO8(0xb3);
+  if (IO8(0x3c04e) != cVar2) {
+    bVar1 = IO8(0xb3);
+    if ((bVar1 & 1) == 0) {
+      IO8(0x3c04e) = IO8(0xb3);
     }
-    else if (((DAT_00000003 & 4) != 0) && ((DAT_00000003 & 8) != 0)) {
-      DAT_000000b5 = DAT_000000b5 & 0xf7;
-      DAT_000000b7 = DAT_000000b7 & 0x7f | 0x80;
-      DAT_0003c043 = '\0';
-      DAT_0003c04e = 0;
+    else {
+      bVar1 = IO8(0x3);
+      if (((bVar1 & 4) != 0) && (bVar1 = IO8(0x3), (bVar1 & 8) != 0)) {
+        bVar1 = IO8(0xb7);
+        IO8(0xb7) = bVar1 & 0x7f;
+        bVar1 = IO8(0xb5);
+        IO8(0xb5) = bVar1 & 0xf7;
+        bVar1 = IO8(0xb7);
+        IO8(0xb7) = bVar1 | 0x80;
+        IO8(0x3c043) = '\0';
+        IO8(0x3c04e) = '\0';
+      }
     }
   }
-  if (DAT_0003c04f != DAT_000000b5) {
-    if ((DAT_000000b5 & 1) == 0) {
-      DAT_0003c04f = DAT_000000b5;
+  cVar2 = IO8(0xb2);
+  if (IO8(0x3c04f) != cVar2) {
+    bVar1 = IO8(0xb2);
+    if ((bVar1 & 1) == 0) {
+      IO8(0x3c04f) = IO8(0xb2);
     }
-    else if (((DAT_00000003 & 0x20) != 0) && ((DAT_00000003 & 0x40) != 0)) {
-      DAT_000000b9 = DAT_000000b9 & 0xf7;
-      DAT_000000bb = DAT_000000bb & 0x7f | 0x80;
-      DAT_0003c044 = '\0';
-      DAT_0003c04f = 0;
+    else {
+      bVar1 = IO8(0x3);
+      if (((bVar1 & 0x20) != 0) && (bVar1 = IO8(0x3), (bVar1 & 0x40) != 0)) {
+        bVar1 = IO8(0xbb);
+        IO8(0xbb) = bVar1 & 0x7f;
+        bVar1 = IO8(0xb9);
+        IO8(0xb9) = bVar1 & 0xf7;
+        bVar1 = IO8(0xbb);
+        IO8(0xbb) = bVar1 | 0x80;
+        IO8(0x3c044) = '\0';
+        IO8(0x3c04f) = '\0';
+      }
     }
   }
   return;

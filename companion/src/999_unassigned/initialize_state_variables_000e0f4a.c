@@ -15,41 +15,47 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 char initialize_state_variables_000e0f4a(void)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  if ((DAT_00000484 & 3) == 2) {
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
     busy_wait_on_mode_flag(0x9e);
   }
   set_two_byte_state_pair_000d5828();
-  DAT_00000063 = 0xb2;
-  DAT_00000062 = 0x13;
-  DAT_00000060 = 4;
-  if ((DAT_00000484 & 3) == 2) {
-    _DAT_00000064 = 0x7f;
+  IO8(0x67) = 0;
+  IO8(0x63) = 0xb2;
+  IO8(0x62) = 0x13;
+  IO8(0x60) = 4;
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
+    IO16(0x64) = 0x7f;
   }
   else {
-    _DAT_00000064 = 7;
+    IO16(0x64) = 7;
   }
-  DAT_00000420 = 6;
-  DAT_00000067 = 2;
-  bRam00000000 = bRam00000000 & 0xf7;
-  if (((DAT_0003f505 & 4) == 0) && ((DAT_0003f505 & 8) == 0)) {
-    uVar1 = 0xc9;
+  IO8(0x420) = 6;
+  IO8(0x67) = 2;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xf7;
+  if (((IO8(0x3f505) & 4) == 0) && ((IO8(0x3f505) & 8) == 0)) {
+    uVar2 = 0xc9;
   }
   else {
-    uVar1 = 200;
+    uVar2 = 200;
   }
-  wait_for_flag_and_store_byte(uVar1);
+  wait_for_flag_and_store_byte(uVar2);
   poll_status_flag_and_set_ready();
-  if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + ' ';
+  if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + ' ';
     reset_state_block_by_mode(4);
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

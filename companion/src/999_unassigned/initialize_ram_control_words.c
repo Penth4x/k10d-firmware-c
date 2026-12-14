@@ -19,47 +19,52 @@
    data registers at the wrong addresses (dmovb @0x2 -> "DAT_00000005") and merged the read-modify-writes. */
 void initialize_ram_control_words(void)
 {
-  int warm = BITS8(0x3c066).b0;
-
+  byte bVar1;
+  
   IO8(0x0) = 0x60;
   IO8(0x400) = 0xff;
   IO8(0x420) = 0;
   IO8(0x1) = 0;
   IO8(0x401) = 0x8f;
-  if (warm) {
-    IO8(0x2) = IO8(0x2) & 0x80;
+  if ((IO8(0x3c066) & 1) == 0) {
+    IO8(0x2) = 0;
   }
   else {
-    IO8(0x2) = 0;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0x80;
   }
   IO8(0x402) = 0x7f;
   IO8(0x422) = 0;
-  if (warm) {
-    IO8(0x3) = IO8(0x3) & 3;
-    IO8(0x403) = 0x93;
-    IO8(0x503) = 0x6c;
-    IO8(0x423) = IO8(0x423) & 3;
-  }
-  else {
+  if ((IO8(0x3c066) & 1) == 0) {
     IO8(0x3) = 0;
     IO8(0x403) = 0x93;
     IO8(0x503) = 0x6c;
     IO8(0x423) = 0;
   }
+  else {
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 & 3;
+    IO8(0x403) = 0x93;
+    IO8(0x503) = 0x6c;
+    bVar1 = IO8(0x423);
+    IO8(0x423) = bVar1 & 3;
+  }
   IO8(0xac) = 0;
   IO8(0x4) = 0;
   IO8(0x404) = 0xff;
   IO8(0x424) = 0x8f;
-  if (warm) {
-    IO8(0x5) = IO8(0x5) | 0x18;
-    IO8(0x5) = IO8(0x5) & 0x1f;
+  if ((IO8(0x3c066) & 1) == 0) {
+    IO8(0x5) = 0x18;
   }
   else {
-    IO8(0x5) = 0x18;
+    bVar1 = IO8(0x5);
+    IO8(0x5) = bVar1 | 0x18;
+    bVar1 = IO8(0x5);
+    IO8(0x5) = bVar1 & 0x1f;
   }
   IO8(0x405) = 0x98;
   IO8(0x425) = 0;
-  if (!BITS8(0x3c00f).b6) {
+  if ((IO8(0x3c00f) & 0x40) == 0) {
     IO8(0x6) = 0;
   }
   IO8(0x406) = 0xf0;
@@ -67,7 +72,7 @@ void initialize_ram_control_words(void)
   IO8(0x7) = 0;
   IO8(0x407) = 0;
   IO8(0x427) = 0;
-  if (!BITS8(0x3c05d).b6) {
+  if ((IO8(0x3c05d) & 0x40) == 0) {
     IO8(0x8) = 1;
   }
   IO8(0x408) = 0xfb;
@@ -75,25 +80,40 @@ void initialize_ram_control_words(void)
   IO8(0x9) = 0xb1;
   IO8(0x409) = 0xff;
   IO8(0x429) = 0;
-  if (warm) {
-    IO8(0xa) = IO8(0xa) & 0xde;
-  }
-  else if (BITS8(0x3c067).b0) {
-    IO8(0xa) = IO8(0xa) & 0x1c;
-  }
-  else {
-    IO8(0xa) = IO8(0xa) & 0x18;
-  }
-  if (!(IO8(0x8) & 1)) {
-    IO8(0xa) = IO8(0xa) | 0x10;
+  if ((IO8(0x3c066) & 1) == 0) {
+    if ((IO8(0x3c067) & 1) == 0) {
+      bVar1 = IO8(0xa);
+      IO8(0xa) = bVar1 & 0x18;
+    }
+    else {
+      bVar1 = IO8(0xa);
+      IO8(0xa) = bVar1 & 0x1c;
+    }
   }
   else {
-    IO8(0xa) = IO8(0xa) & 0xef;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xde;
+  }
+  bVar1 = IO8(0x8);
+  if ((bVar1 & 1) == 0) {
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 | 0x10;
+  }
+  else {
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xef;
   }
   IO8(0x40a) = 0xfe;
   IO8(0x42a) = 0;
-  IO8(0xb) = IO8(0xb) & 8;
-  if (!BITS8(0x3c022).b0) {
+  if ((IO8(0x3c066) & 1) == 0) {
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 & 8;
+  }
+  else {
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 & 8;
+  }
+  if ((IO8(0x3c022) & 1) == 0) {
     IO8(0xb) = 0;
   }
   IO8(0x40b) = 0xf;
@@ -101,16 +121,17 @@ void initialize_ram_control_words(void)
   IO8(0xc) = 0;
   IO8(0x40c) = 0;
   IO8(0x42c) = 0;
-  if (!BITS8(0x3c00f).b6) {
+  if ((IO8(0x3c00f) & 0x40) == 0) {
     IO8(0xd) = 0;
   }
-  if (BITS8(0x3c021).b7) {
-    IO8(0x40d) = 3;
+  if ((IO8(0x3c021) & 0x80) == 0) {
+    IO8(0x40d) = 2;
   }
   else {
-    IO8(0x40d) = 2;
+    IO8(0x40d) = 3;
   }
   IO8(0xf) = 0x18;
   IO8(0x40f) = 0x18;
   IO8(0x42f) = 0;
+  return;
 }

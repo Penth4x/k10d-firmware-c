@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Removing unreachable block (ram,0x000e8574) */
 /* WARNING: Removing unreachable block (ram,0x000e8578) */
@@ -24,60 +25,83 @@ void toggle_status_flags_and_wait(void)
 
 {
   byte bVar1;
-  byte bVar2;
-  int iVar3;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  int iVar4;
+  short sVar5;
   
-  bVar2 = DAT_00000501;
-  bVar1 = DAT_00000401;
-  DAT_00000501 = DAT_00000501 | 4;
-  DAT_00000401 = DAT_00000401 & 0xfb;
-  DAT_0003c067 = DAT_0003c067 & 0xef;
-  DAT_0003c1ed = DAT_0003c1ed & 0xfe;
-  DAT_0003c393 = DAT_0003c393 & 0xfe;
-  DAT_0003c068 = 0xff;
-  if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0)) {
-    FUN_000d60cc();
-    iVar3 = check_and_clear_state_flags_000e6ca2();
-    if (iVar3 == 1) {
-      FUN_000d5fbe();
+  uVar2 = IO8(0x401);
+  uVar3 = IO8(0x501);
+  bVar1 = IO8(0x501);
+  IO8(0x501) = bVar1 | 4;
+  bVar1 = IO8(0x401);
+  IO8(0x401) = bVar1 & 0xfb;
+  IO8(0x3c068) = -1;
+  IO8(0x3c067) = IO8(0x3c067) & 0xef;
+  IO8(0x3c1ed) = IO8(0x3c1ed) & 0xfe;
+  IO8(0x3c393) = IO8(0x3c393) & 0xfe;
+  sVar5 = 3;
+  do {
+    if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+      FUN_000d60cc();
+      iVar4 = check_and_clear_state_flags_000e6ca2();
+      if (iVar4 == 1) {
+        FUN_000d5fbe();
+      }
+    }
+    IO8(0x48c) = 6;
+    bVar1 = IO8(0x48c);
+    while ((bVar1 & 0x80) == 0) {
+      if (((IO8(0x3c066) & 1) == 0) || ((IO8(0x3c393) & 1) != 0)) {
+        IO8(0x3c068) = '\0';
+        break;
+      }
+      bVar1 = IO8(0x48c);
+    }
+    bVar1 = IO8(0x48c);
+    IO8(0x48c) = bVar1 & 0x7f;
+    sVar5 = sVar5 + -1;
+    if (IO8(0x3c068) == '\0') goto LAB_000e8586;
+  } while (sVar5 != 0);
+  if (IO8(0x3c068) == '\0') {
+LAB_000e8586:
+    call_d5678_with_0x14();
+    IO8(0x48c) = 2;
+    while ((IO8(0x3c066) & 1) != 0) {
+      bVar1 = IO8(0x1);
+      if ((bVar1 & 4) == 0) {
+        if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)
+           ) {
+          FUN_000d60d6();
+        }
+        IO8(0x3c067) = IO8(0x3c067) | 0x10;
+        break;
+      }
+      bVar1 = IO8(0x48c);
+      if ((bVar1 & 0x80) != 0) {
+        bVar1 = IO8(0x48c);
+        IO8(0x48c) = bVar1 & 0x7f;
+        if (((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) &&
+            ((IO8(0x3c395) & 0x20) == 0)) && (iVar4 = check_and_clear_state_flags_000e6ca2(), iVar4 == 1)) {
+          IO8(0x3c1ed) = IO8(0x3c1ed) | 1;
+          FUN_000d5fbe();
+        }
+      }
     }
   }
-  do {
-    if ((DAT_0003c066 & 1) == 0) break;
-  } while ((DAT_0003c393 & 1) == 0);
-  DAT_0003c068 = 0;
-  DAT_0000048c = 6;
-  call_d5678_with_0x14();
-  DAT_0000048c = 2;
-  do {
-    if ((DAT_0003c066 & 1) == 0) {
-LAB_000e85ee:
-      DAT_0003c1ed = DAT_0003c1ed & 0xfe;
-      if ((_DAT_00000001 & 7) >> 2 == 0) {
-        DAT_0003c030 = DAT_0003c030 & 0xfb;
-      }
-      else {
-        DAT_0003c030 = DAT_0003c030 | 4;
-      }
-      DAT_00000401 = bVar1;
-      DAT_00000501 = bVar2;
-      clear_status_flag_bits_000e63c2();
-      return;
-    }
-    if ((_DAT_00000001 & 0x4000000) == 0) {
-      if ((((DAT_0003c066 & 2) == 0) && ((DAT_0003c066 & 1) != 0)) && ((DAT_0003c395 & 0x20) == 0))
-      {
-        FUN_000d60d6();
-      }
-      DAT_0003c067 = DAT_0003c067 | 0x10;
-      goto LAB_000e85ee;
-    }
-    if ((((DAT_0000048c & 0x80) != 0) &&
-        (DAT_0000048c = DAT_0000048c & 0x7f, (DAT_0003c066 & 2) == 0)) &&
-       (((DAT_0003c066 & 1) != 0 &&
-        (((DAT_0003c395 & 0x20) == 0 && (iVar3 = check_and_clear_state_flags_000e6ca2(), iVar3 == 1)))))) {
-      DAT_0003c1ed = DAT_0003c1ed | 1;
-      FUN_000d5fbe();
-    }
-  } while( true );
+  else if ((IO8(0x3c066) & 1) != 0) {
+    clear_status_bits_and_dispatch();
+  }
+  IO8(0x3c1ed) = IO8(0x3c1ed) & 0xfe;
+  IO8(0x501) = uVar3;
+  IO8(0x401) = uVar2;
+  bVar1 = IO8(0x1);
+  if ((bVar1 & 7) >> 2 == 0) {
+    IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+  }
+  else {
+    IO8(0x3c030) = IO8(0x3c030) | 4;
+  }
+  clear_status_flag_bits_000e63c2();
+  return;
 }

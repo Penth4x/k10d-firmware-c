@@ -13,36 +13,45 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void run_timed_wait_loop(void)
 
 {
+  byte bVar1;
+  
   FUN_000ed7b6();
   busy_wait_on_mode_flag(100);
-  _DAT_0003c1f8 = 5000;
-  DAT_00000002 = DAT_00000002 & 0xfc;
+  IO16(0x3c1f8) = 5000;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 & 0xfe;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 & 0xfd;
   set_three_byte_flags_000ecda8();
-  DAT_0003c1e7 = DAT_0003c1e7 & 0xfb | 10;
-  DAT_0003c1f4 = 0;
-  DAT_0003c1fe = 0;
-  DAT_0003c1f5 = 4;
-  _DAT_0003c1fa = 0;
+  IO8(0x3c1e7) = IO8(0x3c1e7) & 0xfb | 10;
+  IO8(0x3c1f4) = 0;
+  IO8(0x3c1fe) = 0;
+  IO8(0x3c1f5) = 4;
+  IO16(0x3c1fa) = 0;
   do {
-    if (DAT_0003c1fe < 4) {
-      _DAT_0003c1fa = _DAT_0003c1fa + 1;
+    if (IO8(0x3c1fe) < 4) {
+      IO16(0x3c1fa) = IO16(0x3c1fa) + 1;
     }
-    _DAT_0003c1f8 = _DAT_0003c1f8 + -1;
-    if (_DAT_0003c1f8 == 0) {
+    IO16(0x3c1f8) = IO16(0x3c1f8) + -1;
+    if (IO16(0x3c1f8) == 0) {
       FUN_000ed66c();
-      DAT_0003c1e7 = DAT_0003c1e7 | 4;
+      IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
     }
     dispatch_state_machine_000ea630();
-    do {
-    } while ((DAT_0000004f & 4) == 0);
-    DAT_0000004f = DAT_0000004f & 0xfb;
-  } while ((DAT_0003c1e7 & 4) == 0);
+    bVar1 = IO8(0x4f);
+    while ((bVar1 & 4) == 0) {
+      bVar1 = IO8(0x4f);
+    }
+    bVar1 = IO8(0x4f);
+    IO8(0x4f) = bVar1 & 0xfb;
+  } while ((IO8(0x3c1e7) & 4) == 0);
   FUN_000ed66c();
   copy_and_send_two_values();
   return;

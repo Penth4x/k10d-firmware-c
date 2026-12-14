@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_bitmask_from_params(uint32_t param_1,int param_2,int param_3)
 
@@ -18,17 +19,45 @@ void update_bitmask_from_params(uint32_t param_1,int param_2,int param_3)
   byte bVar1;
   uint uVar2;
   
-  DAT_00000009 = DAT_00000009 & 0xfd;
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 0x7f;
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 0xbf;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 | 1;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 & 0xfd;
   uVar2 = 0;
   do {
-    bVar1 = DAT_00000009 & 0xfe;
+    bVar1 = IO8(0x9);
+    IO8(0x9) = bVar1 & 0xfe;
     if ((param_3 * 8 + param_2 & 0xffffU & 0x8000 >> (uVar2 & 0x1f) & 0xffffU) == 0) {
-      bVar1 = DAT_00000009 & 0xfc;
+      bVar1 = IO8(0x9);
+      IO8(0x9) = bVar1 & 0xfd;
     }
-    DAT_00000009 = bVar1;
+    else {
+      bVar1 = IO8(0x9);
+      IO8(0x9) = bVar1 | 2;
+    }
+    bVar1 = IO8(0x9);
+    IO8(0x9) = bVar1 | 1;
     uVar2 = uVar2 + 1 & 0xff;
   } while (uVar2 < 0x10);
-  DAT_00000008 = DAT_00000008 & 0x3f;
-  DAT_00000009 = DAT_00000009 | 1;
+  if (param_1 == 0) {
+    bVar1 = IO8(0x8);
+    IO8(0x8) = bVar1 | 0x80;
+  }
+  else {
+    bVar1 = IO8(0x8);
+    IO8(0x8) = bVar1 | 0x40;
+  }
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 0x7f;
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 0xbf;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 | 1;
+  bVar1 = IO8(0x9);
+  IO8(0x9) = bVar1 & 0xfd;
   return;
 }

@@ -11,12 +11,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_and_write_two_bytes(void)
 
 {
-  DAT_0000000f = DAT_0000000f & 0xef | 8;
-  DAT_00000096 = 0xff;
-  DAT_00000092 = 1;
+  byte bVar1;
+  
+  bVar1 = IO8(0xf);
+  IO8(0xf) = bVar1 | 8;
+  bVar1 = IO8(0xf);
+  IO8(0xf) = bVar1 & 0xef;
+  IO8(0x96) = 0xff;
+  IO8(0x92) = 1;
   return;
 }

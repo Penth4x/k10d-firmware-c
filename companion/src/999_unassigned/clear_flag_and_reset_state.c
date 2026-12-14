@@ -19,36 +19,47 @@ uint32_t clear_flag_and_reset_state(void)
 
 {
   byte bVar1;
-  uint32_t uVar2;
-  bool bVar3;
+  byte bVar2;
+  undefined4 uVar3;
+  bool bVar4;
   
-  uVar2 = 1;
-  if ((DAT_0003c193 & 0x80) == 0) {
-    uVar2 = 0;
+  uVar3 = 1;
+  if ((IO8(0x3c193) & 0x80) == 0) {
+    uVar3 = 0;
   }
   else {
-    bVar1 = DAT_0003c193 & 0x7f;
-    DAT_0000000b = DAT_0000000b & 0xfc;
-    DAT_0000013e = 0;
+    bVar1 = IO8(0x3c193) & 0x7f;
+    bVar2 = IO8(0xb);
+    IO8(0xb) = bVar2 & 0xfe;
+    bVar2 = IO8(0xb);
+    IO8(0xb) = bVar2 & 0xfd;
+    IO16(0x13e) = 0x200;
+    bVar2 = IO16(0x13e);
+    IO16(0x13e) = bVar2 & 0x7f;
     IO16(0x13a) = 0x3c0;
-    DAT_0000013c = 0x2f;
-    bVar3 = (char)DAT_0003c193 < '\0';
-    DAT_0003c193 = bVar1;
-    if (bVar3) {
+    IO16(0x13c) = 0x2f;
+    bVar4 = (char)IO8(0x3c193) < '\0';
+    IO8(0x3c193) = bVar1;
+    if (bVar4) {
       check_flag_and_call_subroutine_000f05d4();
     }
   }
-  bVar1 = DAT_0003c193 & 0x7f;
-  DAT_0000000b = DAT_0000000b & 0xfc;
-  DAT_0000013e = 0;
+  bVar1 = IO8(0x3c193) & 0x7f;
+  bVar2 = IO8(0xb);
+  IO8(0xb) = bVar2 & 0xfe;
+  bVar2 = IO8(0xb);
+  IO8(0xb) = bVar2 & 0xfd;
+  IO16(0x13e) = 0x200;
+  bVar2 = IO16(0x13e);
+  IO16(0x13e) = bVar2 & 0x7f;
   IO16(0x13a) = 0x3c0;
-  DAT_0000013c = 0x2f;
-  bVar3 = (char)DAT_0003c193 < '\0';
-  DAT_0003c193 = bVar1;
-  if (bVar3) {
+  IO16(0x13c) = 0x2f;
+  bVar4 = (char)IO8(0x3c193) < '\0';
+  IO8(0x3c193) = bVar1;
+  if (bVar4) {
     check_flag_and_call_subroutine_000f05d4();
   }
-  DAT_0003c199 = 0;
+  IO8(0x3c199) = 0;
   check_flag_and_call_helper_000e7944();
-  return uVar2;
+  return uVar3;
 }

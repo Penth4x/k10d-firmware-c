@@ -12,22 +12,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void initialize_unknown_state_flags(void)
 
 {
-  DAT_00000063 = 0xb2;
-  DAT_00000062 = 0x13;
-  DAT_00000060 = 4;
-  if ((DAT_00000484 & 3) == 2) {
-    _DAT_00000064 = 0x1f;
+  byte bVar1;
+  
+  IO8(0x67) = 0;
+  IO8(0x63) = 0xb2;
+  IO8(0x62) = 0x13;
+  IO8(0x60) = 4;
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
+    IO16(0x64) = 0x1f;
   }
   else {
-    _DAT_00000064 = 3;
+    IO16(0x64) = 3;
   }
-  DAT_00000420 = 6;
-  DAT_00000067 = 2;
+  IO8(0x420) = 6;
+  IO8(0x67) = 2;
   return;
 }

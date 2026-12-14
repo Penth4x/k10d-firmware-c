@@ -12,12 +12,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_ram_flag_bits(void)
 
 {
-  bRam00000000 = bRam00000000 & 0xbf | 4;
+  byte bVar1;
+  
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xbf;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 4;
   call_d5678_with_0x14();
-  bRam00000000 = bRam00000000 & 0xfb | 0x40;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xfb;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x40;
   return;
 }

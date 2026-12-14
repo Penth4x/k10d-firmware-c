@@ -15,49 +15,57 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t poll_status_flag_with_timeout(void)
 
 {
-  int iVar1;
-  short sVar2;
-  uint32_t uVar3;
+  byte bVar1;
+  int iVar2;
+  short sVar3;
+  undefined4 uVar4;
   
-  uVar3 = 0;
-  if ((DAT_0003c447 == '\x03') || ((DAT_0003c447 == '\x05' && ((DAT_0003c022 & 0x40) != 0)))) {
-    DAT_0003c023 = DAT_0003c023 | 1;
+  uVar4 = 0;
+  if ((IO8(0x3c447) == '\x03') || ((IO8(0x3c447) == '\x05' && ((IO8(0x3c022) & 0x40) != 0)))) {
+    IO8(0x3c023) = IO8(0x3c023) | 1;
     clear_bit_5_of_0x3c021_000e3aac();
-    DAT_00000401 = DAT_00000401 & 0xfb;
-    sVar2 = 0x10;
-    if ((DAT_0003c447 == '\x05') && ((DAT_0003c022 & 0x40) != 0)) {
-      sVar2 = 0x18;
+    bVar1 = IO8(0x401);
+    IO8(0x401) = bVar1 & 0xfb;
+    sVar3 = 0x10;
+    if ((IO8(0x3c447) == '\x05') && ((IO8(0x3c022) & 0x40) != 0)) {
+      sVar3 = 0x18;
     }
-    DAT_000000d8 = 0;
-    DAT_000000ea = 0x12;
-    DAT_000000ec = 1;
-    DAT_000000db = 0xb;
-    while (sVar2 != 0) {
-      sVar2 = sVar2 + -1;
-      FUN_000f0086(sVar2);
-      dispatch_on_flag_bits_000f00ec(sVar2);
-      iVar1 = FUN_000f002a();
-      if (iVar1 != 0) {
+    IO8(0xdb) = 0x1f;
+    IO16(0xd8) = 0;
+    IO16(0xea) = 0x7a12;
+    IO16(0xec) = 1;
+    IO8(0xdb) = 0xb;
+    while (sVar3 != 0) {
+      sVar3 = sVar3 + -1;
+      FUN_000f0086(sVar3);
+      dispatch_on_flag_bits_000f00ec(sVar3);
+      iVar2 = FUN_000f002a();
+      if (iVar2 != 0) {
         update_camera_state_flags();
-        uVar3 = 1;
+        uVar4 = 1;
         break;
       }
-      while ((DAT_000000ed & 0x40) == 0) {
-        if ((((DAT_0003f3e1 & 1) == 0) && ((DAT_0003c396 & 0x10) == 0)) && ((DAT_0000004f & 4) != 0)
-           ) {
-          DAT_0000004f = DAT_0000004f & 0xfb;
+      bVar1 = IO8(0xed);
+      while ((bVar1 & 0x40) == 0) {
+        if ((((IO8(0x3f3e1) & 1) == 0) && ((IO8(0x3c396) & 0x10) == 0)) &&
+           (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
+          bVar1 = IO8(0x4f);
+          IO8(0x4f) = bVar1 & 0xfb;
           update_status_flags_and_counters_000de274(1000);
         }
+        bVar1 = IO8(0xed);
       }
-      DAT_000000ed = DAT_000000ed & 0xbf;
+      bVar1 = IO8(0xed);
+      IO8(0xed) = bVar1 & 0xbf;
     }
     check_flag_and_call_sub();
     update_bit7_from_dat_0003c00f();
-    DAT_0003c023 = DAT_0003c023 & 0xfe;
+    IO8(0x3c023) = IO8(0x3c023) & 0xfe;
   }
-  return uVar3;
+  return uVar4;
 }

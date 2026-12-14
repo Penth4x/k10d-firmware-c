@@ -21,29 +21,41 @@
 uint32_t wait_for_status_bits_and_copy(void)
 
 {
-  int iVar1;
-  int iVar2;
+  byte bVar1;
+  undefined1 uVar2;
+  int iVar3;
+  int iVar4;
   
-  DAT_00000002 = DAT_00000002 & 0xf7;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 & 0xf7;
   busy_wait_on_mode_flag(2);
-  _DAT_00000072 = CONCAT12(0x13,CONCAT11(0xb2,DAT_0003f490));
-  DAT_00000070 = 4;
-  DAT_00000077 = 2;
-  _DAT_00000071 = CONCAT13(0xff,_DAT_00000072);
-  iVar1 = 0;
+  IO8(0x77) = 0;
+  IO16(0x74) = (ushort)IO8(0x3f490);
+  IO8(0x73) = 0xb2;
+  IO8(0x72) = 0x13;
+  IO8(0x70) = 4;
+  IO8(0x77) = 2;
+  IO8(0x71) = 0xff;
+  iVar3 = 0;
   do {
-    if (iVar1 < 3) {
-      do {
-      } while ((DAT_00000070 & 8) == 0);
-      _DAT_00000071 = CONCAT13(0xff,_DAT_00000072);
+    if (iVar3 < 3) {
+      bVar1 = IO8(0x70);
+      while ((bVar1 & 8) == 0) {
+        bVar1 = IO8(0x70);
+      }
+      IO8(0x71) = 0xff;
     }
-    do {
-    } while ((DAT_00000070 & 0x10) == 0);
-    iVar2 = iVar1 + 1;
-    (&DAT_0003cf00)[iVar1] = IO8(0x71);
-    iVar1 = iVar2;
-  } while (iVar2 < 4);
+    bVar1 = IO8(0x70);
+    while ((bVar1 & 0x10) == 0) {
+      bVar1 = IO8(0x70);
+    }
+    iVar4 = iVar3 + 1;
+    uVar2 = IO8(0x71);
+    (&DAT_0003cf00)[iVar3] = uVar2;
+    iVar3 = iVar4;
+  } while (iVar4 < 4);
   busy_wait_on_mode_flag(8);
-  DAT_00000002 = DAT_00000002 | 8;
-  return _DAT_0003cf00;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 | 8;
+  return IO8(0x3cf00);
 }

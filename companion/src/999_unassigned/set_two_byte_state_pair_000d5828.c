@@ -10,19 +10,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_two_byte_state_pair_000d5828(void)
 
 {
-  char cVar1;
+  byte bVar1;
+  undefined2 uVar2;
+  short sVar3;
   
-  if ((DAT_00000484 & 3) == 2) {
-    cVar1 = -0x24;
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
+    uVar2 = 0x813;
+    sVar3 = 0x5dc;
   }
   else {
-    cVar1 = 'w';
+    uVar2 = 0x413;
+    sVar3 = 0x177;
   }
-  DAT_00000050 = cVar1 + -1;
-  DAT_00000056 = 0x13;
+  IO8(0x50) = sVar3 + -1;
+  IO8(0x56) = 0;
+  IO8(0x56) = uVar2;
   return;
 }

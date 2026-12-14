@@ -13,22 +13,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void handle_15bit_event_code(uint param_1)
 
 {
-  if ((DAT_0003c3b8 == '\0') && (((DAT_0003c4de & 0x80) != 0 || (0x7fff < (int)param_1)))) {
+  byte bVar1;
+  
+  if ((IO8(0x3c3b8) == '\0') && (((IO8(0x3c4de) & 0x80) != 0 || (0x7fff < (int)param_1)))) {
     update_value_if_flags_set();
-    DAT_00000142 = 0;
-    DAT_00000144 = 0;
-    _DAT_00000146 = 0xcc24;
-    DAT_0003c050 = DAT_0003f51a;
-    DAT_0003c023 = DAT_0003c023 | 4;
+    IO16(0x146) = 0;
+    IO16(0x142) = (ushort)IO8(0x3f51b) << 8;
+    IO16(0x144) = 0;
+    IO16(0x146) = 0x8c24;
+    bVar1 = IO16(0x146);
+    IO16(0x146) = bVar1 | 0x40;
+    IO8(0x3c050) = IO8(0x3f51a);
+    IO8(0x3c023) = IO8(0x3c023) | 4;
     forward_byte_with_flag(param_1 & 0x7fff);
   }
-  if ((DAT_0003c023 & 4) == 0) {
+  if ((IO8(0x3c023) & 4) == 0) {
     clear_state_flags_and_notify();
   }
   return;

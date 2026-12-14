@@ -13,52 +13,67 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t process_mode_transition(uint param_1)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  uVar1 = 0;
-  if ((_DAT_0003c00e & 0x40) == 0) {
-    DAT_00000006 = DAT_00000006 | 0x70;
+  uVar2 = 0;
+  if ((IO8(0x3c00e) & 0x40) == 0) {
+    bVar1 = IO8(0x6);
+    IO8(0x6) = bVar1 | 0x40;
+    bVar1 = IO8(0x6);
+    IO8(0x6) = bVar1 | 0x30;
     write_byte_to_ram_and_call_two_routines(9,0);
-    DAT_00000006 = DAT_00000006 | 0x80;
-    DAT_0000040c = DAT_0000040c & 0xe1;
-    DAT_0000042c = 0x1e;
-    if ((DAT_00000484 & 3) == 2) {
-      DAT_000000ac = 0xb;
+    bVar1 = IO8(0x6);
+    IO8(0x6) = bVar1 | 0x80;
+    bVar1 = IO8(0x40c);
+    IO8(0x40c) = bVar1 & 0xe1;
+    IO8(0x42c) = 0x1e;
+    bVar1 = IO8(0x484);
+    if ((bVar1 & 3) == 2) {
+      IO8(0xac) = 0xb;
     }
     else {
-      DAT_000000ac = 8;
+      IO8(0xac) = 8;
     }
-    DAT_00000405 = DAT_00000405 & 0x7f;
-    DAT_00000402 = DAT_00000402 & 0xef;
-    write_masked_field_and_call_two_routines(0xc,DAT_0003c00d | 4);
-    if ((DAT_0000000a & 8) == 0) {
-      DAT_0000000a = DAT_0000000a | 8;
+    bVar1 = IO8(0x405);
+    IO8(0x405) = bVar1 & 0x7f;
+    bVar1 = IO8(0x402);
+    IO8(0x402) = bVar1 & 0xef;
+    write_masked_field_and_call_two_routines(0xc,IO8(0x3c00d) | 4);
+    bVar1 = IO8(0xa);
+    if ((bVar1 & 8) == 0) {
+      bVar1 = IO8(0xa);
+      IO8(0xa) = bVar1 | 8;
     }
     write_byte_to_ram_and_call_two_routines(0xd,0x289);
     write_masked_field_and_call_two_routines(0x1d,0x2c0);
-    DAT_0000000b = DAT_0000000b | 8;
-    DAT_000000ac = 0xb;
-    if ((DAT_0003c021 & 0x80) != 0) {
-      DAT_0000000d = DAT_0000000d | 1;
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 | 8;
+    IO8(0xac) = 0xb;
+    if ((IO8(0x3c021) & 0x80) != 0) {
+      bVar1 = IO8(0xd);
+      IO8(0xd) = bVar1 | 1;
     }
     busy_wait_on_mode_flag(0x14);
     infinite_loop_000e79ec();
     write_masked_field_and_call_two_routines(0xd,param_1);
     call_subroutine_with_arg_5();
-    DAT_00000004 = DAT_00000004 & 0x8f;
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 & 0x8f;
     set_flags_and_call_helpers();
     initialize_subsystem_once();
-    uVar1 = 2;
+    uVar2 = 2;
   }
-  else if ((_DAT_0003c00e & 0xf) != param_1) {
-    write_masked_field_and_call_two_routines(0xd,(uint)(_DAT_0003c00e & 0x10) | param_1 & 0xffff);
-    uVar1 = 1;
+  else if ((IO8(0x3c00e) & 0xf) != param_1) {
+    write_masked_field_and_call_two_routines(0xd,(uint)(IO8(0x3c00e) & 0x10) | param_1 & 0xffff);
+    uVar2 = 1;
   }
-  return uVar1;
+  return uVar2;
 }

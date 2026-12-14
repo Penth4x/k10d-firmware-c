@@ -18,59 +18,64 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void run_sequenced_delayed_initialization(void)
 
 {
-  uint8_t uVar1;
-  uint8_t uVar2;
-  short sVar4;
-  int iVar3;
+  byte bVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  short sVar5;
+  int iVar4;
   
-  uVar2 = DAT_0003f3b1;
-  uVar1 = DAT_0003f3b0;
+  uVar3 = IO8(0x3f3b1);
+  uVar2 = IO8(0x3f3b0);
   clear_state_block();
   clear_six_word_globals_000dbb52();
   clear_tenth_global_words();
   set_bit7_and_notify();
-  DAT_0003c214 = DAT_0003c214 | 1;
-  DAT_00000002 = DAT_00000002 | 3;
+  IO8(0x3c214) = IO8(0x3c214) | 1;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 | 1;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 | 2;
   run_timed_polling_loop();
-  sVar4 = 0;
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     update_global_state_flags(1000);
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 200);
-  DAT_0003c8c8 = 0;
-  sVar4 = 0;
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 200);
+  IO8(0x3c8c8) = 0;
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     update_state_flags_and_status_byte(1000);
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 500);
-  DAT_0003c8c8 = 2;
-  sVar4 = 0;
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 500);
+  IO8(0x3c8c8) = 2;
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     update_state_flags_and_status_byte(1000);
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 2000);
-  sVar4 = 0;
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 2000);
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     initialize_state_block(1000);
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 100);
-  DAT_0003f3b0 = 0;
-  sVar4 = 0;
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 100);
+  IO8(0x3f3b0) = 0;
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     update_status_flags_and_counters_000de274(1000);
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 0x78);
-  DAT_0003c804 = DAT_0003c804 | 4;
-  sVar4 = 0;
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 0x78);
+  IO8(0x3c804) = IO8(0x3c804) | 4;
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     compute_position_deltas();
@@ -78,10 +83,11 @@ void run_sequenced_delayed_initialization(void)
     clamp_accumulated_values();
     update_two_offset_values();
     call_two_unnamed_helpers();
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 1000);
-  DAT_00000002 = DAT_00000002 & 0xfe;
-  iVar3 = 0;
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 1000);
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 & 0xfe;
+  iVar4 = 0;
   do {
     FUN_000d5642(1);
     compute_position_deltas();
@@ -89,27 +95,27 @@ void run_sequenced_delayed_initialization(void)
     clamp_accumulated_values();
     update_two_offset_values();
     call_two_unnamed_helpers();
-    write_two_halfwords_to_array(iVar3);
-    write_three_words_to_buffer_000f2100(iVar3);
-    iVar3 = (int)(short)((short)iVar3 + 1);
-  } while (iVar3 < 0x7d);
-  DAT_0003c804 = DAT_0003c804 & 0xfb;
-  sVar4 = 0;
+    write_two_halfwords_to_array(iVar4);
+    write_three_words_to_buffer_000f2100(iVar4);
+    iVar4 = (int)(short)((short)iVar4 + 1);
+  } while (iVar4 < 0x7d);
+  IO8(0x3c804) = IO8(0x3c804) & 0xfb;
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     update_global_state_flags(1000);
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 200);
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 200);
   wait_for_status_flag();
-  DAT_0003c214 = DAT_0003c214 & 0xfe;
-  DAT_0003c8c8 = 0;
-  sVar4 = 0;
+  IO8(0x3c214) = IO8(0x3c214) & 0xfe;
+  IO8(0x3c8c8) = 0;
+  sVar5 = 0;
   do {
     FUN_000d5642(1);
     update_state_flags_and_status_byte(1000);
-    sVar4 = sVar4 + 1;
-  } while (sVar4 < 500);
-  DAT_0003f3b0 = uVar1;
-  DAT_0003f3b1 = uVar2;
+    sVar5 = sVar5 + 1;
+  } while (sVar5 < 500);
+  IO8(0x3f3b0) = uVar2;
+  IO8(0x3f3b1) = uVar3;
   return;
 }

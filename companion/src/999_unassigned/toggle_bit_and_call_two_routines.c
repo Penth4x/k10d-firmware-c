@@ -14,15 +14,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t toggle_bit_and_call_two_routines(uint32_t param_x0)
 
 {
-  DAT_000000d1 = DAT_000000d1 & 0xfe;
-  DAT_0003c321 = DAT_0003c321 | 2;
-  FUN_000d5b38(__frv_reg_unset(4));
+  byte bVar1;
+  
+  bVar1 = IO8(0xd1);
+  IO8(0xd1) = bVar1 & 0xfe;
+  bVar1 = IO8(0xd1);
+  IO8(0xd1) = bVar1 & 0xfe;
+  bVar1 = IO8(0xd1);
+  IO8(0xd1) = bVar1 & 0xfe;
+  IO8(0x3c321) = IO8(0x3c321) | 2;
+  FUN_000d5b38(param_x0);   /* stock: r4 = param_x0, unchanged */
   dispatch_state_handler_000d64ca();
-  DAT_0003c321 = DAT_0003c321 & 0xfd;
-  DAT_000000d1 = DAT_000000d1 | 1;
-  return DAT_0003c319;
+  IO8(0x3c321) = IO8(0x3c321) & 0xfd;
+  bVar1 = IO8(0xd1);
+  IO8(0xd1) = bVar1 | 1;
+  return IO8(0x3c319);
 }

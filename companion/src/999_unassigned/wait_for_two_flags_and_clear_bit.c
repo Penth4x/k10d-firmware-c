@@ -20,14 +20,28 @@
 void wait_for_two_flags_and_clear_bit(void)
 
 {
+  byte bVar1;
+  
   write_initial_state_to_dat_block();
-  DAT_0003c215 = IO8(0x61);
-  do {
-  } while ((DAT_00000060 & 8) == 0);
-  do {
-  } while ((DAT_00000060 & 0x10) == 0);
-  _DAT_00000061 = CONCAT13(DAT_0003c217,(int3)_DAT_00000061) & 0xfffcffff;
-  DAT_0003c217 = DAT_0003c215;
+  IO8(0x3c215) = IO8(0x61);
+  bVar1 = IO8(0x60);
+  while ((bVar1 & 8) == 0) {
+    bVar1 = IO8(0x60);
+  }
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 | 1;
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 | 2;
+  IO8(0x61) = IO8(0x3c217);
+  bVar1 = IO8(0x60);
+  while ((bVar1 & 0x10) == 0) {
+    bVar1 = IO8(0x60);
+  }
+  IO8(0x3c217) = IO8(0x61);
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 & 0xfe;
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 & 0xfd;
   busy_wait_on_mode_flag(0x50);
   return;
 }

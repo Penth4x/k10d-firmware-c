@@ -12,15 +12,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_flag_bits_and_copy_globals(void)
 
 {
-  DAT_0000000f = DAT_0000000f | 8;
-  DAT_0003c1ff = DAT_0003f3df;
-  DAT_00000142 = DAT_0003f3de;
-  DAT_00000144 = DAT_0003f3df;
-  DAT_00000146 = 0;
-  DAT_00000425 = DAT_00000425 | 8;
+  byte bVar1;
+  
+  bVar1 = IO8(0xf);
+  IO8(0xf) = bVar1 | 8;
+  IO8(0x3c1ff) = IO8(0x3f3df);
+  IO16(0x146) = 0xc00;
+  IO16(0x142) = (ushort)IO8(0x3f3de);
+  IO16(0x144) = (ushort)IO8(0x3f3df);
+  IO16(0x146) = 0xcc00;
+  bVar1 = IO8(0x425);
+  IO8(0x425) = bVar1 | 8;
   return;
 }

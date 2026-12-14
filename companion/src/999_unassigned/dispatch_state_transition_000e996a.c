@@ -20,41 +20,42 @@
 uint32_t dispatch_state_transition_000e996a(void)
 
 {
-  uint32_t uVar1;
+  undefined4 uVar1;
   
   uVar1 = 0;
-  if (DAT_0003c219 == -9) {
-    _DAT_0003c21e = (ushort)DAT_0003c018;
+  if (IO8(0x3c219) == -9) {
+    IO16(0x3c21e) = (ushort)IO8(0x3c018);
     FUN_000e9d46();
   }
-  else if (DAT_0003c219 == -6) {
+  else if (IO8(0x3c219) == -6) {
     poll_status_bit_sequence();
-    busy_wait_on_mode_flag(_DAT_0003c21e);
+    busy_wait_on_mode_flag(IO16(0x3c21e));
   }
-  else if (DAT_0003c219 == -5) {
+  else if (IO8(0x3c219) == -5) {
     poll_status_bit_sequence();
-    FUN_000d5642(_DAT_0003c21e);
+    FUN_000d5642(IO16(0x3c21e));
   }
-  else if ((DAT_0003c219 != -4) && (DAT_0003c219 == -3)) {
+  else if ((IO8(0x3c219) != -4) && (IO8(0x3c219) == -3)) {
     uVar1 = 1;
-    DAT_000000d8 = 0;
-    IO16(0xea) = 0x7d00;
+    IO8(0xdb) = 0x1f;
+    IO16(0xd8) = 0;
+    IO16(0xea) = 32000;
     IO16(0xe8) = 0x100;
-    DAT_000000ec = 3;
-    DAT_000000db = 0xb;
+    IO16(0xec) = 3;
+    IO8(0xdb) = 0xb;
     poll_status_bit_sequence();
-    if (DAT_0003c21f == '\0') {
-      _DAT_0003c058 = 0;
+    if (IO8(0x3c21f) == '\0') {
+      IO16(0x3c058) = 0;
       FUN_000e786a();
-      DAT_0003c022 = DAT_0003c022 & 0xf7;
+      IO8(0x3c022) = IO8(0x3c022) & 0xf7;
     }
-    if (DAT_0003c21f == '\x01') {
-      DAT_0003c022 = DAT_0003c022 | 8;
+    if (IO8(0x3c21f) == '\x01') {
+      IO8(0x3c022) = IO8(0x3c022) | 8;
     }
-    if (DAT_0003c21f == '\x02') {
-      DAT_0003c022 = DAT_0003c022 & 0xf7;
+    if (IO8(0x3c21f) == '\x02') {
+      IO8(0x3c022) = IO8(0x3c022) & 0xf7;
     }
-    if (DAT_0003c21f == '\x03') {
+    if (IO8(0x3c21f) == '\x03') {
       dispatch_on_flag_bits_000e7846();
       uVar1 = 0;
     }

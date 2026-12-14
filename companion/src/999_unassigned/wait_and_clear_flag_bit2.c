@@ -19,16 +19,24 @@
 void wait_and_clear_flag_bit2(void)
 
 {
-  if ((DAT_0003c492 == '\x06') && ((DAT_0003c58b & 8) == 0)) {
+  byte bVar1;
+  
+  if ((IO8(0x3c492) == '\x06') && ((IO8(0x3c58b) & 8) == 0)) {
     FUN_000dab0e();
-    if (((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) {
-      do {
-      } while ((DAT_0000004f & 4) == 0);
-      DAT_0000004f = DAT_0000004f & 0xfb;
+    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+      bVar1 = IO8(0x4f);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x4f);
+      }
+      bVar1 = IO8(0x4f);
+      IO8(0x4f) = bVar1 & 0xfb;
       update_status_flags_and_counters_000de274(1000);
-      do {
-      } while ((DAT_0000004f & 4) == 0);
-      DAT_0000004f = DAT_0000004f & 0xfb;
+      bVar1 = IO8(0x4f);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x4f);
+      }
+      bVar1 = IO8(0x4f);
+      IO8(0x4f) = bVar1 & 0xfb;
       update_status_flags_and_counters_000de274(1000);
       busy_wait_on_mode_flag(800);
     }
@@ -36,21 +44,28 @@ void wait_and_clear_flag_bit2(void)
       busy_wait_on_mode_flag(0xaf0);
     }
   }
-  if (((DAT_0003c492 == '\r') || (DAT_0003c492 == '\x16')) && ((DAT_0003c58b & 8) == 0)) {
+  if (((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x16')) && ((IO8(0x3c58b) & 8) == 0)) {
     FUN_000dab0e();
-    if (((DAT_0003c396 & 0x10) == 0) && ((DAT_0003f3e1 & 0x40) == 0)) {
-      do {
-      } while ((DAT_0000004f & 4) == 0);
-      DAT_0000004f = DAT_0000004f & 0xfb;
-      IO16(0x50) = 0x7d0;
-      DAT_00000056 = 0x18;
-      DAT_00000057 = DAT_00000057 | 3;
+    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+      bVar1 = IO8(0x4f);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x4f);
+      }
+      bVar1 = IO8(0x4f);
+      IO8(0x4f) = bVar1 & 0xfb;
+      IO16(0x56) = 0;
+      IO16(0x50) = 2000;
+      IO16(0x56) = 0x418;
+      bVar1 = IO8(0x57);
+      IO8(0x57) = bVar1 | 2;
+      bVar1 = IO8(0x57);
+      IO8(0x57) = bVar1 | 1;
       update_status_flags_and_counters_000de274(1000);
-      busy_wait_on_mode_flag(_DAT_0003c19c + 1000);
-      DAT_00000056 = 0;
+      busy_wait_on_mode_flag(IO16(0x3c19c) + 1000);
+      IO16(0x56) = 0;
     }
     else {
-      busy_wait_on_mode_flag(_DAT_0003c19c + 3000);
+      busy_wait_on_mode_flag(IO16(0x3c19c) + 3000);
     }
   }
   return;

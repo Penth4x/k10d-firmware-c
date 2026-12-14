@@ -15,24 +15,33 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void initialize_system_state_000daca2(void)
 
 {
-  DAT_00000420 = 0;
+  byte bVar1;
+  
+  IO8(0x420) = 0;
   call_e31d6_with_masked_dat();
-  bRam00000000 = bRam00000000 & 0xbf;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xbf;
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
-  bRam00000000 = bRam00000000 | 0x40;
-  write_masked_field_and_call_two_routines(0x1c,DAT_0003c00d & 0x7f | 0x80);
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x40;
+  write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) & 0x7f | 0x80);
   write_masked_field_and_call_two_routines(0xf,0x18);
   update_ram_byte_bits(0x1f);
-  bRam00000000 = bRam00000000 & 0xbf;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xbf;
   write_initial_state_to_dat_block();
-  bRam00000000 = bRam00000000 & 0xbf | 8;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 8;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xbf;
   return;
 }

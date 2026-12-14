@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int poll_status_and_dispatch_000f8014(void)
 
@@ -23,23 +24,33 @@ int poll_status_and_dispatch_000f8014(void)
   bool bVar4;
   
   iVar3 = 0;
-  bVar1 = DAT_0000000a | 0x80;
-  do {
-  } while ((DAT_00000005 & 2) != 0);
-  if ((DAT_00000005 & 1) == 0) {
-    bVar4 = (DAT_00000002 & 0x80) != 0;
-    DAT_0000000a = bVar1;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x80;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 2) != 0) {
+    bVar1 = IO8(0x5);
+  }
+  bVar1 = IO8(0x5);
+  if ((bVar1 & 1) == 0) {
+    bVar1 = IO8(0x2);
+    bVar4 = (bVar1 & 0x80) != 0;
     if (bVar4) {
       clear_and_set_flag_bits_000d59c4();
-      DAT_000000d1 = DAT_000000d1 & 0xfe;
+      bVar1 = IO8(0xd1);
+      IO8(0xd1) = bVar1 & 0xfe;
     }
-    do {
-    } while ((DAT_00000005 & 2) == 0);
-    DAT_0000000a = DAT_0000000a & 0x7f | 0x80;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0x7f;
+    bVar1 = IO8(0x5);
+    while ((bVar1 & 2) == 0) {
+      bVar1 = IO8(0x5);
+    }
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 | 0x80;
     if (bVar4) {
       store_byte_and_constant(0x3d08);
-      do {
-        if ((DAT_00000005 & 2) == 0) goto LAB_000f8098;
+      bVar1 = IO8(0x5);
+      while ((bVar1 & 2) != 0) {
         iVar2 = test_bit_2_of_dat_000000cf();
         if (iVar2 != 0) {
           clear_bit_2_of_global_flag();
@@ -48,29 +59,45 @@ int poll_status_and_dispatch_000f8014(void)
           FUN_000d5b38(0x41);
         }
         iVar2 = test_bit_2_of_dat_0003c030();
-      } while (iVar2 == 0);
-      iVar3 = 7;
-LAB_000f8098:
+        if (iVar2 != 0) {
+          iVar3 = 7;
+          break;
+        }
+        bVar1 = IO8(0x5);
+      }
       clear_dat_000000ce();
-      if ((DAT_00000005 & 1) != 0) {
+      bVar1 = IO8(0x5);
+      if ((bVar1 & 1) != 0) {
         iVar3 = 7;
       }
     }
     else {
-      do {
-      } while ((DAT_00000005 & 2) != 0);
+      bVar1 = IO8(0x5);
+      while ((bVar1 & 2) != 0) {
+        bVar1 = IO8(0x5);
+      }
     }
-    DAT_0000000a = DAT_0000000a & 0x7f;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0x7f;
     if (iVar3 == 0) {
-      do {
-      } while ((DAT_00000005 & 2) == 0);
-      do {
-      } while ((DAT_00000005 & 2) != 0);
+      bVar1 = IO8(0x5);
+      while ((bVar1 & 2) == 0) {
+        bVar1 = IO8(0x5);
+      }
+      bVar1 = IO8(0xa);
+      IO8(0xa) = bVar1 | 0x80;
+      bVar1 = IO8(0x5);
+      while ((bVar1 & 2) != 0) {
+        bVar1 = IO8(0x5);
+      }
+      bVar1 = IO8(0xa);
+      IO8(0xa) = bVar1 & 0x7f;
     }
   }
   else {
     iVar3 = 6;
-    DAT_0000000a = DAT_0000000a & 0x7f;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0x7f;
   }
   if (iVar3 != 7) {
     toggle_bit_and_wait_for_flag_000f81d2();

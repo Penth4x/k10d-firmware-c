@@ -20,28 +20,37 @@
 void accumulate_four_sample_values(ushort *param_1)
 
 {
-  short sVar1;
-  uint uVar2;
+  byte bVar1;
+  ushort uVar2;
+  short sVar3;
+  uint uVar4;
   
-  sVar1 = 4;
-  uVar2 = 0;
-  if ((DAT_0003ce09 & 0x80) == 0) {
-    DAT_00000079 = DAT_00000079 & 0x3f;
+  sVar3 = 4;
+  uVar4 = 0;
+  if ((IO8(0x3ce09) & 0x80) == 0) {
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 & 0x7f;
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 & 0xbf;
   }
   do {
-    do {
-    } while ((DAT_00000079 & 0x40) == 0);
-    DAT_00000079 = DAT_00000079 & 0xbf;
-    *param_1 = (IO16(0x7e) ^ 0xffff) & 0x3ff;
-    uVar2 = uVar2 + *param_1 & 0xffff;
-    sVar1 = sVar1 + -1;
+    bVar1 = IO8(0x79);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x79);
+    }
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 & 0xbf;
+    uVar2 = IO16(0x7e);
+    *param_1 = (uVar2 ^ 0xffff) & 0x3ff;
+    uVar4 = uVar4 + *param_1 & 0xffff;
+    sVar3 = sVar3 + -1;
     param_1 = param_1 + 1;
-  } while (sVar1 != 0);
-  if ((DAT_0003f285 & 0x40) == 0) {
-    _DAT_0003cfa8 = 0;
+  } while (sVar3 != 0);
+  if ((IO8(0x3f285) & 0x40) == 0) {
+    IO16(0x3cfa8) = 0;
   }
   else {
-    _DAT_0003cfa8 = (uint16_t)((int)uVar2 >> 2);
+    IO16(0x3cfa8) = (undefined2)((int)uVar4 >> 2);
   }
   return;
 }

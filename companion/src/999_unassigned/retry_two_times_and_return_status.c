@@ -14,45 +14,53 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 char retry_two_times_and_return_status(uint param_1)
 
 {
-  int iVar1;
-  short sVar2;
+  byte bVar1;
+  int iVar2;
+  short sVar3;
   
-  DAT_0003c121 = (uint8_t)param_1;
-  bRam00000000 = bRam00000000 & 0xf7;
-  sVar2 = 2;
+  IO8(0x3c121) = (undefined1)param_1;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 2;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xf7;
+  sVar3 = 2;
   do {
-    DAT_00000420 = 0;
-    DAT_00000400 = DAT_00000400 & 0xfb;
-    bRam00000000 = bRam00000000 & 0xfd;
+    IO8(0x420) = 0;
+    bVar1 = IO8(0x400);
+    IO8(0x400) = bVar1 & 0xfb;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0xfd;
     busy_wait_on_mode_flag(0x50);
-    bRam00000000 = bRam00000000 | 2;
-    DAT_00000420 = 2;
-    DAT_0003c122 = '\0';
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 2;
+    IO8(0x420) = 2;
+    IO8(0x3c122) = '\0';
     update_state_and_wait_flag(param_1);
-    sVar2 = sVar2 + -1;
-    if (DAT_0003c122 == '\0') break;
-  } while (sVar2 != 0);
-  if (sVar2 == 0) {
-    DAT_0003c123 = DAT_0003c123 | 8;
+    sVar3 = sVar3 + -1;
+    if (IO8(0x3c122) == '\0') break;
+  } while (sVar3 != 0);
+  if (sVar3 == 0) {
+    IO8(0x3c123) = IO8(0x3c123) | 8;
   }
   else {
-    DAT_0003c123 = DAT_0003c123 & 0xf7;
+    IO8(0x3c123) = IO8(0x3c123) & 0xf7;
   }
   if (param_1 < 0xf0) {
-    iVar1 = poll_status_flag_and_set_ready();
-    if (iVar1 != 0) {
-      if ((DAT_0003c122 == '\x04') && ((param_1 == 0x6d || (param_1 == 0xef)))) {
-        DAT_0003c122 = '\a';
+    iVar2 = poll_status_flag_and_set_ready();
+    if (iVar2 != 0) {
+      if ((IO8(0x3c122) == '\x04') && ((param_1 == 0x6d || (param_1 == 0xef)))) {
+        IO8(0x3c122) = '\a';
       }
-      DAT_0003c122 = DAT_0003c122 + '0';
+      IO8(0x3c122) = IO8(0x3c122) + '0';
     }
   }
-  else if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + '0';
+  else if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + '0';
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

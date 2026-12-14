@@ -19,16 +19,27 @@
 void toggle_bit_18_in_dat_00000061(void)
 
 {
-  uint8_t uVar1;
+  byte bVar1;
   
   write_initial_state_to_dat_block();
-  uVar1 = DAT_0003c217;
-  DAT_0003c215 = IO8(0x61);
-  do {
-  } while ((DAT_00000060 & 8) == 0);
-  do {
-  } while ((DAT_00000060 & 0x10) == 0);
-  DAT_0003c217 = IO8(0x61);
-  _DAT_00000061 = CONCAT13(uVar1,(int3)_DAT_00000061) & 0xfffcffff;
+  IO8(0x3c215) = IO8(0x61);
+  bVar1 = IO8(0x60);
+  while ((bVar1 & 8) == 0) {
+    bVar1 = IO8(0x60);
+  }
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 | 1;
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 | 2;
+  IO8(0x61) = IO8(0x3c217);
+  bVar1 = IO8(0x60);
+  while ((bVar1 & 0x10) == 0) {
+    bVar1 = IO8(0x60);
+  }
+  IO8(0x3c217) = IO8(0x61);
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 & 0xfe;
+  bVar1 = IO8(0x62);
+  IO8(0x62) = bVar1 & 0xfd;
   return;
 }

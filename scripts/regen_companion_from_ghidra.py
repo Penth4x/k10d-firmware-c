@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""regen_companion_from_ghidra.py -- replace companion function BODIES with the corrected Ghidra decompile.
+
+The corrected setup (fr.sinc dmovh/dmovb fixed, volatile io block 0x0-0xfff) re-decompiled every companion
+function into k10d-re/harness2/pseudo_dsp_v2_d348/0x<va>.c. For each file named on the command line (or listed
+in a file with @list), this keeps the current header comment and signature (so funcs.h and every caller stay
+valid) and takes the body from the new decompile, converted to the tree's conventions:
+  - FUN_000xxxxx callees -> the tree's name for that address (data/companion_functions.tsv)
+  - scalar references to an absolute low address (I/O 0x0-0xfff, RAM 0x3c000-0x3ffff) under any of Ghidra's
+    names (DAT_, _DAT_, Ram, bRam, uRam, cRam, UNK_) -> IO8/IO16/IO32(addr) at the width stock accesses it
+    with in this function (declare_new_globals.widths_in_stock), default 8. Address-of and indexed uses
+    keep the symbol name.
+
+  K10D_TREE=companion python3 scripts/regen_companion_from_ghidra.py @/path/list.txt | file.c ...
+"""
+import glob, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+os.environ.setdefault('K10D_TREE', 'companion')
+sys.path.insert(0, HERE)
+from declare_new_globals import widths_in_stock
+
+NEW = '/home/memorai/k10d-re/harness2/pseudo_dsp_v2_d348'
+NAMES = {}
+for l in open(os.path.join(HERE, 'data', 'companion_functions.tsv')):
+    if l.startswith('#'): continue
+    f = l.split('\t'); NAMES[int(f[0], 16)] = f[3].strip()
+
+SYM = re.compile(r'(?<![\w&])(?:_?DAT_|[bcu]?Ram|UNK_)(000[0-9a-f]{5})\b(?!\s*\[)')
+
+def convert(body, va):
+    W = widths_in_stock(va)
+    body = re.sub(r'\bFUN_(000[0-9a-f]{5})\b', lambda m: NAMES.get(int(m.group(1), 16), m.group(0)), body)
+    def io(m):
+        a = int(m.group(1), 16)
+        if not (a < 0x1000 or 0x3c000 <= a < 0x40000): return m.group(0)
+        w = W.get(a, 8)
+        return '%s(0x%x)' % ({8: 'IO8', 16: 'IO16', 32: 'IO32'}[w], a)
+    return SYM.sub(io, body)
+
+def main():
+    files = []
+    for a in sys.argv[1:]:
+        if a.startswith('@'): files += [x.strip() for x in open(a[1:]) if x.strip()]
+        else: files.append(a)
+    src = {os.path.basename(p): p for p in glob.glob(os.path.join(ROOT, 'companion', 'src', '*', '*.c'))}
+    done = 0
+    for f in files:
+        p = src.get(os.path.basename(f))
+        if not p: print('  no such file', f); continue
+        t = open(p).read()
+        m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]+)', t[:600]); va = int(m.group(2), 16)
+        nf = os.path.join(NEW, '0x%x.c' % va)
+        if not os.path.exists(nf): print('  no new decompile for', f); continue
+        new = open(nf).read()
+        nb = new[new.index('{'):]
+        i = t.index('{', t.index('\n', t.index('#include "funcs.h"')))
+        head = t[:i]
+        if 'bits8.h' not in head: head = head.replace('#include "funcs.h"\n', '#include "funcs.h"\n#include "bits8.h"\n', 1)
+        open(p, 'w').write(head + convert(nb, va).rstrip() + '\n')
+        done += 1
+    print('regenerated %d of %d' % (done, len(files)))
+
+if __name__ == '__main__':
+    main()

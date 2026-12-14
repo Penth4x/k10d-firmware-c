@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint reverse_bits_in_word(uint param_1)
 
@@ -23,15 +24,20 @@ uint reverse_bits_in_word(uint param_1)
   uVar3 = 0x8000;
   do {
     if ((param_1 & uVar3) == 0) {
-      bRam00000000 = bRam00000000 & 0xfd;
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 & 0xfd;
     }
     else {
-      bRam00000000 = bRam00000000 | 2;
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 | 2;
     }
-    bVar1 = bRam00000000;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 4;
     uVar3 = uVar3 >> 1;
     uVar2 = (uVar2 & 0x7fff) << 1;
-    bRam00000000 = bRam00000000 & 0xfb;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0xfb;
+    bVar1 = IO8(0x0);
     if ((bVar1 & 1) != 0) {
       uVar2 = uVar2 | 1;
     }

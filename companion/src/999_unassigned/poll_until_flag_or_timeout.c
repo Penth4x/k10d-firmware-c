@@ -18,26 +18,32 @@
 uint32_t poll_until_flag_or_timeout(void)
 
 {
-  ushort uVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  ushort uVar2;
+  undefined4 uVar3;
   
-  uVar2 = 1;
-  uVar1 = 0;
-  if ((DAT_0003c036 & 1) == 0) {
-    DAT_0003c198 = 0;
+  uVar3 = 1;
+  uVar2 = 0;
+  if ((IO8(0x3c036) & 1) == 0) {
+    IO8(0x3c198) = 0;
     do {
       update_state_flag_and_dispatch_000db35a();
-      if ((DAT_0003c198 & 4) != 0) {
-        uVar2 = 0;
+      if ((IO8(0x3c198) & 4) != 0) {
+        uVar3 = 0;
         break;
       }
       FUN_000d5642(1);
-      uVar1 = uVar1 + 1;
-    } while (uVar1 < 8000);
-    DAT_0000000b = DAT_0000000b & 0xfc;
-    DAT_0000013e = 0;
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < 8000);
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 & 0xfe;
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 & 0xfd;
+    IO16(0x13e) = 0x200;
+    bVar1 = IO16(0x13e);
+    IO16(0x13e) = bVar1 & 0x7f;
     IO16(0x13a) = 0x3c0;
-    DAT_0000013c = 0x2f;
+    IO16(0x13c) = 0x2f;
   }
-  return uVar2;
+  return uVar3;
 }

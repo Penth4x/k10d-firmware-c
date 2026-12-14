@@ -10,11 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void set_two_byte_state_pair_000ecd6c(void)
 
 {
-  DAT_000000d4 = 0;
-  DAT_000000d7 = 3;
+  IO8(0xd7) = 0x13;
+  IO16(0xd4) = 0;
+  IO8(0xd7) = 3;
   return;
 }

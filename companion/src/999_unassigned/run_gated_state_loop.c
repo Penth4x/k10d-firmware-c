@@ -13,27 +13,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t run_gated_state_loop(void)
 
 {
-  uint8_t uVar1;
-  int iVar2;
-  uint32_t uVar3;
-  uintptr_t sp;
+  byte bVar1;
+  undefined1 uVar2;
+  int iVar3;
+  undefined4 uVar4;
   short sStack_16;
   
-  uVar3 = 0;
+  uVar4 = 0;
   set_flag_from_byte_state(&sStack_16);
-  if ((sStack_16 != 0) && ((DAT_0003c038 & 0x20) == 0)) {
-    DAT_0003c023 = DAT_0003c023 | 1;
+  if ((sStack_16 != 0) && ((IO8(0x3c038) & 0x20) == 0)) {
+    IO8(0x3c023) = IO8(0x3c023) | 1;
     clear_bit_5_of_0x3c021_000e3aac();
     clear_and_reset_flag_bytes();
-    uVar1 = DAT_0003c447;
-    DAT_000000d8 = 0;
-    DAT_000000ea = 0x12;
-    DAT_000000ec = 1;
-    DAT_000000db = 0xb;
+    uVar2 = IO8(0x3c447);
+    IO8(0xdb) = 0x1f;
+    IO16(0xd8) = 0;
+    IO16(0xea) = 0x7a12;
+    IO16(0xec) = 1;
+    IO8(0xdb) = 0xb;
     while (sStack_16 != 0) {
       sStack_16 = sStack_16 + -1;
       set_flag_if_conditions_met(&sStack_16);
@@ -44,9 +46,9 @@ uint32_t run_gated_state_loop(void)
       update_status_flag_bits_000e8302();
       update_two_counter_deltas();
       update_camera_state_flags();
-      iVar2 = FUN_000efee0(uVar1);
-      if (iVar2 != 0) {
-        uVar3 = 1;
+      iVar3 = FUN_000efee0(uVar2);
+      if (iVar3 != 0) {
+        uVar4 = 1;
         break;
       }
       dispatch_state_transition_000dfe8e();
@@ -55,7 +57,7 @@ uint32_t run_gated_state_loop(void)
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
       dispatch_mode_transition_sequence();
-      if ((DAT_0003f504 & 4) != 0) {
+      if ((IO8(0x3f504) & 4) != 0) {
         process_pending_event_flags_000d6bf2();
         poll_keypad_until_release();
       }
@@ -63,28 +65,31 @@ uint32_t run_gated_state_loop(void)
       dispatch_state_transition_000f01dc(0);
       process_state_flags_and_dispatch_000cb0c6();
       dispatch_mode_transition_000dfc72(1,0);
-      if (((DAT_0003c023 & 4) == 0) && ((DAT_0003f50e & 1) != 0)) {
-        DAT_0003c054 = 0xff;
-        DAT_00000096 = 0xff;
+      if (((IO8(0x3c023) & 4) == 0) && ((IO8(0x3f50e) & 1) != 0)) {
+        IO8(0x3c054) = 0xff;
+        IO8(0x96) = 0xff;
       }
       else {
         update_value_if_flags_set();
       }
       process_pending_state_flags();
-      while ((DAT_000000ed & 0x40) == 0) {
+      bVar1 = IO8(0xed);
+      while ((bVar1 & 0x40) == 0) {
         update_state_flag_and_dispatch_000db35a();
+        bVar1 = IO8(0xed);
       }
-      DAT_000000ed = DAT_000000ed & 0xbf;
+      bVar1 = IO8(0xed);
+      IO8(0xed) = bVar1 & 0xbf;
       increment_state_counters();
     }
     clear_flag_bits_in_globals_000e5f86();
     check_flag_and_call_sub();
     update_bit7_from_dat_0003c00f();
-    iVar2 = set_flag_and_call_helper_000db7a8();
-    if (iVar2 != 0) {
+    iVar3 = set_flag_and_call_helper_000db7a8();
+    if (iVar3 != 0) {
       call_d5642_with_100();
     }
-    DAT_0003c023 = DAT_0003c023 & 0xfe;
+    IO8(0x3c023) = IO8(0x3c023) & 0xfe;
   }
-  return uVar3;
+  return uVar4;
 }

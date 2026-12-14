@@ -21,23 +21,31 @@
 void dispatch_on_byte_flag_000d77c2(void)
 
 {
-  if (DAT_0003c3f8 == '\0') {
+  byte bVar1;
+  
+  if (IO8(0x3c3f8) == '\0') {
     clear_bit_in_dat_0003c00b();
-    DAT_0003c00c = DAT_0003c00c & 0xbf;
-    write_masked_field_and_call_two_routines(0x1b,DAT_0003c00c);
-    DAT_0000000b = DAT_0000000b & 0xfc;
-    IO16(0x13e) = 0x0;
-    DAT_00000424 = DAT_00000424 & 0xf7;
-    DAT_00000404 = DAT_00000404 | 8;
-    DAT_00000004 = DAT_00000004 & 0xf7;
+    IO8(0x3c00c) = IO8(0x3c00c) & 0xbf;
+    write_masked_field_and_call_two_routines(0x1b,IO8(0x3c00c));
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 & 0xfd;
+    bVar1 = IO8(0xb);
+    IO8(0xb) = bVar1 & 0xfe;
+    IO16(0x13e) = 0;
+    bVar1 = IO8(0x424);
+    IO8(0x424) = bVar1 & 0xf7;
+    bVar1 = IO8(0x404);
+    IO8(0x404) = bVar1 | 8;
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 & 0xf7;
     check_flag_and_call_helper_000e7944();
   }
-  else if (DAT_0003c3f8 == '\x01') {
+  else if (IO8(0x3c3f8) == '\x01') {
     FUN_000ed8b8();
   }
-  else if (DAT_0003c3f8 == '\x02') {
-    DAT_0003c00c = DAT_0003c00c | 0x40;
-    write_masked_field_and_call_two_routines(0x1b,DAT_0003c00c);
+  else if (IO8(0x3c3f8) == '\x02') {
+    IO8(0x3c00c) = IO8(0x3c00c) | 0x40;
+    write_masked_field_and_call_two_routines(0x1b,IO8(0x3c00c));
   }
   return;
 }

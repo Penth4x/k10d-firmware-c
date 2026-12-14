@@ -12,16 +12,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void copy_two_globals_and_set_flag(void)
 
 {
-  DAT_0003c1ff = DAT_0003f3df;
-  DAT_00000142 = DAT_0003f3de;
-  DAT_00000144 = DAT_0003f3df;
-  _DAT_00000146 = 0xcc00;
-  DAT_00000425 = DAT_00000425 | 8;
+  byte bVar1;
+  
+  IO8(0x3c1ff) = IO8(0x3f3df);
+  IO16(0x146) = 0xc00;
+  IO16(0x142) = (ushort)IO8(0x3f3de);
+  IO16(0x144) = (ushort)IO8(0x3f3df);
+  IO16(0x146) = 0xcc00;
+  bVar1 = IO8(0x425);
+  IO8(0x425) = bVar1 | 8;
   return;
 }

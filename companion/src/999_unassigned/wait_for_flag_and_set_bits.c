@@ -21,15 +21,27 @@
 void wait_for_flag_and_set_bits(void)
 
 {
-  write_byte_to_ram_and_call_two_routines(0xc,DAT_0003c00d & 0x7c | 0x81);
+  ushort uVar1;
+  byte bVar2;
+  
+  write_byte_to_ram_and_call_two_routines(0xc,IO8(0x3c00d) & 0x7c | 0x81);
   IO16(0x50) = 0xffff;
-  DAT_00000056 = 0x82;
+  IO16(0x56) = 0xc82;
   IO16(0xc8) = 0x262;
-  DAT_000000ce = 2;
-  do {
-  } while ((DAT_000000cf & 4) == 0);
-  DAT_00000057 = DAT_00000057 & 0xfd | 1;
-  DAT_000000cf = DAT_000000cf & 0xfd | 1;
-  _DAT_0003c57a = (short)(0xffffU - _DAT_00000052 >> 1);
+  IO16(0xce) = 0x1802;
+  bVar2 = IO8(0xcf);
+  IO8(0xcf) = bVar2 | 1;
+  bVar2 = IO8(0x57);
+  IO8(0x57) = bVar2 | 1;
+  bVar2 = IO8(0xcf);
+  while ((bVar2 & 4) == 0) {
+    bVar2 = IO8(0xcf);
+  }
+  bVar2 = IO8(0x57);
+  IO8(0x57) = bVar2 & 0xfd;
+  bVar2 = IO8(0xcf);
+  IO8(0xcf) = bVar2 & 0xfd;
+  uVar1 = IO16(0x52);
+  IO16(0x3c57a) = (short)(0xffff - uVar1 >> 1);
   return;
 }

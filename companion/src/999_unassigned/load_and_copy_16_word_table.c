@@ -20,32 +20,40 @@ void load_and_copy_16_word_table(void)
 
 {
   byte bVar1;
-  uint uVar2;
+  undefined2 uVar2;
   uint uVar3;
   
   uVar3 = 0;
   do {
-    uVar2 = _DAT_00000082;
-    DAT_00000078 = 0;
+    IO16(0x78) = 0x3000;
     IO16(0x7a) = 0xd88c;
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 | 2;
+    IO16(0x84) = 0;
     IO16(0x86) = 0xd88c;
-    _DAT_00000082 = _DAT_00000082 & 0xffff00ff | 2;
-    do {
-    } while ((DAT_00000079 & 0x40) == 0);
-    do {
-    } while ((uVar2 & 0x40) == 0);
-    _DAT_00000004 = CONCAT13(IO8(0x4) & 0x8f | (&DAT_000fbf68)[uVar3] << 4,_DAT_00000005)
-    ;
+    bVar1 = IO8(0x85);
+    IO8(0x85) = bVar1 | 2;
+    bVar1 = IO8(0x79);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x79);
+    }
+    bVar1 = IO8(0x85);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x85);
+    }
+    bVar1 = IO8(0x4);
+    IO8(0x4) = bVar1 & 0x8f | (&DAT_000fbf68)[uVar3] << 4;
     bVar1 = (&DAT_000fbf60)[uVar3];
-    DAT_00000079 = DAT_00000079 | 2;
-    *(short *)((uint)bVar1 * 4 + 0x3c5e0) = IO16(0x82);
-    *(short *)(((uint)bVar1 * 2 + 1) * 2 + 0x3c5e0) = IO16(0x88);
+    uVar2 = IO16(0x82);
+    *(undefined2 *)((uint)bVar1 * 4 + 0x3c5e0) = uVar2;
+    uVar2 = IO16(0x88);
+    *(undefined2 *)(((uint)bVar1 * 2 + 1) * 2 + 0x3c5e0) = uVar2;
     busy_wait_on_mode_flag(10);
     uVar3 = uVar3 + 1 & 0xff;
   } while (uVar3 < 8);
   uVar3 = 0;
   do {
-    *(uint16_t *)(uVar3 * 2 + 0x3c500) = *(uint16_t *)(uVar3 * 2 + 0x3c5e0);
+    *(undefined2 *)(uVar3 * 2 + 0x3c500) = *(undefined2 *)(uVar3 * 2 + 0x3c5e0);
     uVar3 = uVar3 + 1 & 0xff;
   } while (uVar3 < 0x10);
   return;

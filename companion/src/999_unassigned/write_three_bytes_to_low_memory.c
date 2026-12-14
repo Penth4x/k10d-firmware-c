@@ -12,12 +12,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void write_three_bytes_to_low_memory(void)
 
 {
-  DAT_00000050 = 0xd0;
-  DAT_00000056 = 0x12;
-  DAT_00000057 = DAT_00000057 | 1;
+  byte bVar1;
+  
+  IO16(0x56) = 0;
+  IO16(0x50) = 2000;
+  IO16(0x56) = 0x412;
+  bVar1 = IO8(0x57);
+  IO8(0x57) = bVar1 | 1;
   return;
 }

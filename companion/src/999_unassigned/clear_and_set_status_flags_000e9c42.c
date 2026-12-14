@@ -12,16 +12,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_and_set_status_flags_000e9c42(void)
 
 {
-  DAT_00000420 = 0;
-  bRam00000000 = bRam00000000 & 0x7f;
+  byte bVar1;
+  
+  IO8(0x420) = 0;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0x7f;
   wait_if_flag_is_two();
-  DAT_0000040a = DAT_0000040a & 0xfe;
-  bRam00000000 = bRam00000000 | 6;
-  DAT_00000400 = DAT_00000400 | 1;
-  DAT_00000062 = 0x10;
+  bVar1 = IO8(0x40a);
+  IO8(0x40a) = bVar1 & 0xfe;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 4;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 2;
+  bVar1 = IO8(0x400);
+  IO8(0x400) = bVar1 | 1;
+  IO8(0x62) = 0x10;
   return;
 }

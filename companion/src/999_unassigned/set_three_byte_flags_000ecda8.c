@@ -16,8 +16,12 @@
 void set_three_byte_flags_000ecda8(void)
 
 {
-  IO16(0x48) = 0x190;
-  DAT_0000004e = 0x12;
-  DAT_0000004f = DAT_0000004f | 1;
+  byte bVar1;
+  
+  IO16(0x4e) = 0;
+  IO16(0x48) = 400;
+  IO16(0x4e) = 0x412;
+  bVar1 = IO8(0x4f);
+  IO8(0x4f) = bVar1 | 1;
   return;
 }

@@ -20,35 +20,55 @@
 void increment_counter_and_toggle_flags(void)
 
 {
-  _DAT_0003c1e8 = _DAT_0003c1e8 + 1;
-  if (_DAT_0003c1e8 == 5) {
+  byte bVar1;
+  
+  IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
+  if (IO16(0x3c1e8) == 5) {
     clear_bit1_of_dat_00000005();
   }
-  if (_DAT_0003c1e8 == 10) {
+  if (IO16(0x3c1e8) == 10) {
     FUN_000ed66c();
   }
-  if (_DAT_0003c1e8 == 0xf) {
+  if (IO16(0x3c1e8) == 0xf) {
     clear_bit2_of_dat_00000005();
   }
-  if (_DAT_0003c1e8 == 0x14) {
-    _DAT_0003c1e8 = 0;
+  if (IO16(0x3c1e8) == 0x14) {
+    IO16(0x3c1e8) = 0;
     FUN_000ed66c();
   }
-  bRam00000000 = bRam00000000 & 0x7f;
-  DAT_00000001 = 0x51;
-  _DAT_00000002 =
-       CONCAT22((short)(CONCAT13(IO8(0x2),_DAT_00000003) >> 0x10),(short)_DAT_00000002) |
-       0x51000800;
-  DAT_00000006 = DAT_00000006 | 0x10;
-  _DAT_00000007 = CONCAT13(IO8(0x7),_DAT_00000008) | 0x5000000;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0x7f;
+  IO8(0x1) = 0;
+  IO8(0x1) = 0x51;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 & 0x84;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 | 0x51;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 | 8;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 | 0x10;
+  bVar1 = IO8(0x7);
+  IO8(0x7) = bVar1 & 0xf0;
+  bVar1 = IO8(0x7);
+  IO8(0x7) = bVar1 | 5;
   busy_wait_on_mode_flag(0x1ef);
-  bRam00000000 = bRam00000000 | 0x80;
-  DAT_00000001 = 0xaa;
-  _DAT_00000002 =
-       CONCAT22((short)(CONCAT13(IO8(0x2),_DAT_00000003) >> 0x10),(short)_DAT_00000002) &
-       0xfffff7ff | 0x2a000000;
-  DAT_00000006 = DAT_00000006 & 0xef;
-  _DAT_00000007 = CONCAT13(IO8(0x7),_DAT_00000008) | 0xa000000;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x80;
+  IO8(0x1) = 0;
+  IO8(0x1) = 0xaa;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 & 0x84;
+  bVar1 = IO8(0x2);
+  IO8(0x2) = bVar1 | 0x2a;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0xf7;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 & 0xef;
+  bVar1 = IO8(0x7);
+  IO8(0x7) = bVar1 & 0xf0;
+  bVar1 = IO8(0x7);
+  IO8(0x7) = bVar1 | 10;
   busy_wait_on_mode_flag(0x1ef);
   return;
 }

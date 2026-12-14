@@ -12,13 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void store_byte_and_constant(uint8_t param_1)
 
 {
-  DAT_000000c8 = param_1;
-  _DAT_000000ce = 0x1813;
+  IO16(0xce) = 0;
+  IO16(0xc8) = param_1;
+  IO16(0xce) = 0x1813;
   return;
 }

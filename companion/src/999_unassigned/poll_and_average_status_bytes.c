@@ -21,55 +21,76 @@
 void poll_and_average_status_bytes(void)
 
 {
-  uint uVar1;
-  uint uVar2;
-  int iVar3;
+  byte bVar1;
+  ushort uVar2;
+  uint uVar3;
   int iVar4;
-  uintptr_t sp;
+  int iVar5;
   ushort local_118 [128];
   
-  iVar4 = 0;
+  iVar5 = 0;
   do {
-    iVar3 = 0;
+    iVar4 = 0;
     do {
       busy_wait_on_mode_flag(2);
-      uVar2 = _DAT_00000082;
-      _DAT_00000082 = _DAT_00000082 & 0xff | 2;
-      uVar1 = (uint)(byte)(&DAT_000fbf60)[iVar3];
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2] = IO16(0x82);
-      do {
-      } while ((uVar2 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2 + 1] = IO16(0x88);
-      DAT_00000078 = 0;
-      DAT_0000007a = 0x8c;
-      DAT_00000086 = 0x8c;
-      _DAT_00000082 = CONCAT31((int3)(uVar2 >> 8),DAT_00000085) & 0xffff00ff | 2;
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2 + 0x10] = IO16(0x82);
-      do {
-      } while ((uVar2 & 0x40) == 0);
-      local_118[iVar4 * 0x20 + uVar1 * 2 + 0x11] = IO16(0x88);
-      _DAT_00000004 =
-           CONCAT13(IO8(0x4) & 0x8f | (&DAT_000fbf68)[iVar3] << 4,_DAT_00000005);
-      DAT_00000079 = DAT_00000079 | 2;
+      IO16(0x78) = 0x3000;
+      IO16(0x7a) = 0xd88c;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      IO16(0x84) = 0;
+      IO16(0x86) = 0xd88c;
+      bVar1 = IO8(0x85);
+      IO8(0x85) = bVar1 | 2;
+      uVar3 = (uint)(byte)(&DAT_000fbf60)[iVar4];
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      uVar2 = IO16(0x82);
+      local_118[iVar5 * 0x20 + uVar3 * 2] = uVar2;
+      bVar1 = IO8(0x85);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x85);
+      }
+      uVar2 = IO16(0x88);
+      local_118[iVar5 * 0x20 + uVar3 * 2 + 1] = uVar2;
+      IO16(0x78) = 0x3000;
+      IO16(0x7a) = 0xd88c;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      IO16(0x84) = 0;
+      IO16(0x86) = 0xd88c;
+      bVar1 = IO8(0x85);
+      IO8(0x85) = bVar1 | 2;
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      uVar2 = IO16(0x82);
+      local_118[iVar5 * 0x20 + uVar3 * 2 + 0x10] = uVar2;
+      bVar1 = IO8(0x85);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x85);
+      }
+      uVar2 = IO16(0x88);
+      local_118[iVar5 * 0x20 + uVar3 * 2 + 0x11] = uVar2;
+      bVar1 = IO8(0x4);
+      IO8(0x4) = bVar1 & 0x8f | (&DAT_000fbf68)[iVar4] << 4;
       busy_wait_on_mode_flag(7);
-      iVar3 = (int)(short)((short)iVar3 + 1);
-    } while (iVar3 < 8);
-    iVar4 = (int)(short)((short)iVar4 + 1);
-  } while (iVar4 < 4);
-  iVar4 = 0;
+      iVar4 = (int)(short)((short)iVar4 + 1);
+    } while (iVar4 < 8);
+    iVar5 = (int)(short)((short)iVar5 + 1);
+  } while (iVar5 < 4);
+  iVar5 = 0;
   do {
-    uVar2 = 0;
-    iVar3 = 0;
+    uVar3 = 0;
+    iVar4 = 0;
     do {
-      uVar2 = uVar2 + local_118[iVar3 * 0x10 + iVar4] & 0xffff;
-      iVar3 = (int)(short)((short)iVar3 + 1);
-    } while (iVar3 < 8);
-    *(short *)(iVar4 * 2 + 0x3c500) = (short)(uVar2 + 4 >> 3);
-    iVar4 = (int)(short)((short)iVar4 + 1);
-  } while (iVar4 < 0x10);
+      uVar3 = uVar3 + local_118[iVar4 * 0x10 + iVar5] & 0xffff;
+      iVar4 = (int)(short)((short)iVar4 + 1);
+    } while (iVar4 < 8);
+    *(short *)(iVar5 * 2 + 0x3c500) = (short)(uVar3 + 4 >> 3);
+    iVar5 = (int)(short)((short)iVar5 + 1);
+  } while (iVar5 < 0x10);
   return;
 }

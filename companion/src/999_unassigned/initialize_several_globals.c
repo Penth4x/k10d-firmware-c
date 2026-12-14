@@ -11,16 +11,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void initialize_several_globals(void)
 
 {
-  DAT_000000c7 = 2;
-  DAT_0003c31a = 3;
-  DAT_000000c0 = 0;
-  _DAT_000000c1 = CONCAT13(DAT_000000c1,0x13b203);
-  DAT_00000423 = 3;
+  byte bVar1;
+  
+  IO8(0xc7) = 0;
+  IO16(0xc4) = 3;
+  bVar1 = IO8(0xc7);
+  IO8(0xc7) = bVar1 | 2;
+  IO8(0x3c31a) = IO8(0xc1);
+  IO8(0xc0) = 0;
+  IO8(0xc3) = 0xb2;
+  IO8(0xc2) = 0x13;
+  IO8(0x423) = 3;
   return;
 }

@@ -20,50 +20,81 @@
 int poll_and_store_byte_stream(void)
 
 {
-  uint uVar1;
-  int iVar2;
+  byte bVar1;
+  undefined1 uVar2;
+  uint uVar3;
+  int iVar4;
   
-  iVar2 = 0;
+  iVar4 = 0;
+  bVar1 = IO8(0x5);
   do {
-    if ((DAT_00000005 & 2) != 0) goto LAB_000d7044;
-  } while ((_DAT_00000001 & 0x4000000) == 0);
-  if ((_DAT_00000001 & 7) >> 2 == 0) {
-    DAT_0003c030 = DAT_0003c030 & 0xfb;
-  }
-  else {
-    DAT_0003c030 = DAT_0003c030 | 4;
-  }
-  FUN_000d5fbe();
-  iVar2 = 1;
+    if ((bVar1 & 2) != 0) {
 LAB_000d7044:
-  if (iVar2 == 0) {
-    DAT_000000d1 = DAT_000000d1 & 0xfe;
-    DAT_0000000a = DAT_0000000a | 0x80;
-    do {
-    } while ((DAT_00000005 & 1) == 0);
-    initialize_several_globals();
-    _DAT_000000c1 = _DAT_000000c1 & 0xffffff;
-    DAT_0000000a = DAT_0000000a & 0xbf;
-    do {
-    } while ((DAT_000000c0 & 0x10) == 0);
-    DAT_0003c31a = IO8(0xc1);
-    do {
-    } while ((DAT_00000005 & 1) != 0);
-    if (DAT_0003c31a == -0xf) {
-      uVar1 = 0;
-      do {
-        do {
-        } while ((DAT_00000005 & 1) == 0);
-        _DAT_000000c1 = _DAT_000000c1 & 0xffffff;
-        DAT_0000000a = DAT_0000000a & 0xbf;
-        do {
-        } while ((DAT_000000c0 & 0x10) == 0);
-        *(char *)(uVar1 + 0x3d000) = IO8(0xc1);
-        do {
-        } while ((DAT_00000005 & 1) != 0);
-        uVar1 = uVar1 + 1;
-      } while (uVar1 < 0x1bfe);
+      if (iVar4 == 0) {
+        bVar1 = IO8(0xd1);
+        IO8(0xd1) = bVar1 & 0xfe;
+        bVar1 = IO8(0xa);
+        IO8(0xa) = bVar1 | 0x80;
+        bVar1 = IO8(0x5);
+        while ((bVar1 & 1) == 0) {
+          bVar1 = IO8(0x5);
+        }
+        initialize_several_globals();
+        bVar1 = IO8(0xa);
+        IO8(0xa) = bVar1 | 0x40;
+        IO8(0xc1) = 0;
+        bVar1 = IO8(0xa);
+        IO8(0xa) = bVar1 & 0xbf;
+        bVar1 = IO8(0xc0);
+        while ((bVar1 & 0x10) == 0) {
+          bVar1 = IO8(0xc0);
+        }
+        IO8(0x3c31a) = IO8(0xc1);
+        bVar1 = IO8(0x5);
+        while ((bVar1 & 1) != 0) {
+          bVar1 = IO8(0x5);
+        }
+        if (IO8(0x3c31a) == -0xf) {
+          uVar3 = 0;
+          do {
+            bVar1 = IO8(0xa);
+            IO8(0xa) = bVar1 | 0x40;
+            bVar1 = IO8(0x5);
+            while ((bVar1 & 1) == 0) {
+              bVar1 = IO8(0x5);
+            }
+            IO8(0xc1) = 0;
+            bVar1 = IO8(0xa);
+            IO8(0xa) = bVar1 & 0xbf;
+            bVar1 = IO8(0xc0);
+            while ((bVar1 & 0x10) == 0) {
+              bVar1 = IO8(0xc0);
+            }
+            uVar2 = IO8(0xc1);
+            *(undefined1 *)(uVar3 + 0x3d000) = uVar2;
+            bVar1 = IO8(0x5);
+            while ((bVar1 & 1) != 0) {
+              bVar1 = IO8(0x5);
+            }
+            uVar3 = uVar3 + 1;
+          } while (uVar3 < 0x1bfe);
+        }
+      }
+      return iVar4;
     }
-  }
-  return iVar2;
+    bVar1 = IO8(0x1);
+    if ((bVar1 & 4) != 0) {
+      bVar1 = IO8(0x1);
+      if ((bVar1 & 7) >> 2 == 0) {
+        IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+      }
+      else {
+        IO8(0x3c030) = IO8(0x3c030) | 4;
+      }
+      FUN_000d5fbe();
+      iVar4 = 1;
+      goto LAB_000d7044;
+    }
+    bVar1 = IO8(0x5);
+  } while( true );
 }

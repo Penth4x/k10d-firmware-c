@@ -12,21 +12,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_on_byte_flag_000d7774(void)
 
 {
-  if (DAT_0003c3f7 == '\0') {
-    DAT_00000002 = DAT_00000002 & 0xfc;
+  byte bVar1;
+  
+  if (IO8(0x3c3f7) == '\0') {
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfe;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfd;
     clear_bit_3_of_global_a();
   }
-  else if (DAT_0003c3f7 == '\x01') {
-    DAT_00000002 = DAT_00000002 | 1;
+  else if (IO8(0x3c3f7) == '\x01') {
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 | 1;
   }
-  else if (DAT_0003c3f7 == '\x02') {
-    DAT_00000002 = DAT_00000002 | 2;
+  else if (IO8(0x3c3f7) == '\x02') {
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 | 2;
   }
-  else if (DAT_0003c3f7 == '\x03') {
+  else if (IO8(0x3c3f7) == '\x03') {
     set_bit5_in_global_flag();
   }
   return;

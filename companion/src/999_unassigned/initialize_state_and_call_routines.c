@@ -18,13 +18,18 @@
 void initialize_state_and_call_routines(void)
 
 {
-  IO16(0xea) = 0x7d00;
+  byte bVar1;
+  
+  IO16(0xea) = 32000;
   IO16(0xe8) = 0x100;
-  DAT_000000ec = 3;
-  DAT_000000db = 0xf;
-  DAT_00000401 = DAT_00000401 & 0xfc;
+  IO16(0xec) = 3;
+  IO8(0xdb) = 0xf;
+  bVar1 = IO8(0x401);
+  IO8(0x401) = bVar1 & 0xfe;
+  bVar1 = IO8(0x401);
+  IO8(0x401) = bVar1 & 0xfd;
   FUN_000cdaa4();
-  DAT_0003ce09 = DAT_0003ce09 | 0x40;
-  clear_and_set_status_flags_000cb73c(_DAT_0003ce40);
+  IO8(0x3ce09) = IO8(0x3ce09) | 0x40;
+  clear_and_set_status_flags_000cb73c(IO16(0x3ce40));
   return;
 }

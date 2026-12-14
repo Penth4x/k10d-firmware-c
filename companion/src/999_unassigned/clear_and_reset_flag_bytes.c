@@ -15,27 +15,42 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_and_reset_flag_bytes(void)
 
 {
-  DAT_000000b7 = DAT_000000b7 & 0x7f;
-  DAT_000000bb = DAT_000000bb & 0x7f;
-  DAT_000000b5 = DAT_000000b5 & 0xf7;
-  DAT_000000b9 = DAT_000000b9 & 0xf7;
-  DAT_0003c021 = DAT_0003c021 & 0xdf;
-  DAT_0003c043 = 0;
-  DAT_0003c044 = 0;
-  DAT_0003c04e = 0;
-  DAT_0003c04f = 0;
-  DAT_00000403 = DAT_00000403 & 0x93;
-  DAT_00000503 = DAT_00000503 | 0x6c;
+  byte bVar1;
+  
+  bVar1 = IO8(0xb7);
+  IO8(0xb7) = bVar1 & 0x7f;
+  bVar1 = IO8(0xbb);
+  IO8(0xbb) = bVar1 & 0x7f;
+  bVar1 = IO8(0xb5);
+  IO8(0xb5) = bVar1 & 0xf7;
+  bVar1 = IO8(0xb9);
+  IO8(0xb9) = bVar1 & 0xf7;
+  IO8(0x3c021) = IO8(0x3c021) & 0xdf;
+  IO8(0x3c043) = 0;
+  IO8(0x3c044) = 0;
+  IO8(0x3c04e) = 0;
+  IO8(0x3c04f) = 0;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 & 0xf7;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 & 0xfb;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 & 0xbf;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 & 0xdf;
+  bVar1 = IO8(0x503);
+  IO8(0x503) = bVar1 | 0x6c;
   call_d5678_with_0x14();
   busy_wait_on_mode_flag(100);
   busy_wait_on_mode_flag(300);
-  DAT_000000b4 = 0;
-  DAT_000000b7 = 0x80;
-  DAT_000000b8 = 0;
-  DAT_000000bb = 0x80;
+  IO16(0xb4) = 0x800;
+  IO8(0xb7) = 0x80;
+  IO16(0xb8) = 0x800;
+  IO8(0xbb) = 0x80;
   return;
 }

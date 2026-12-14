@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Removing unreachable block (ram,0x000e8812) */
 /* WARNING: Removing unreachable block (ram,0x000e8824) */
@@ -26,49 +27,109 @@
 void configure_and_wait_status_flags(void)
 
 {
-  DAT_0000000a = DAT_0000000a & 0x3f;
-  DAT_0000040a = DAT_0000040a | 0x40;
-  DAT_0000042a = DAT_0000042a & 0xbf;
-  DAT_00000405 = DAT_00000405 & 0xfe;
-  DAT_000000d1 = DAT_000000d1 & 0xfe;
-  DAT_00000402 = DAT_00000402 & 0x7f;
-  if ((DAT_0003c035 & 0x80) == 0) {
-    _DAT_00000003 = CONCAT13((char)_DAT_00000004,_DAT_00000004) & 0xfdffffff;
+  byte bVar1;
+  
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0x7f;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0xbf;
+  bVar1 = IO8(0x40a);
+  IO8(0x40a) = bVar1 | 0x40;
+  bVar1 = IO8(0x42a);
+  IO8(0x42a) = bVar1 & 0xbf;
+  bVar1 = IO8(0x405);
+  IO8(0x405) = bVar1 & 0xfe;
+  bVar1 = IO8(0xd1);
+  IO8(0xd1) = bVar1 & 0xfe;
+  bVar1 = IO8(0x402);
+  IO8(0x402) = bVar1 & 0x7f;
+  if ((IO8(0x3c035) & 0x80) == 0) {
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 & 0xfd;
   }
   else {
-    _DAT_00000003 = CONCAT13((char)_DAT_00000004,_DAT_00000004) & 0xfcffffff;
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 & 0xfc;
   }
-  if ((DAT_0003c035 & 0x80) == 0) {
-    _DAT_00000003 = _DAT_00000003 | 0x1000000;
-    DAT_0003c069 = 0xf;
-  }
-  else {
-    DAT_0003c069 = 5;
-  }
-  DAT_00000403 = DAT_00000403 | 3;
-  DAT_00000423 = 0;
-  DAT_0000048c = 6;
-  DAT_0003c066 = DAT_0003c066 & 0xfd;
-  if ((DAT_0003c020 & 2) == 0) {
-    do {
-    } while ((_DAT_00000003 & 0x200) == 0);
+  if ((IO8(0x3c035) & 0x80) == 0) {
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 | 1;
+    IO8(0x3c069) = '\x0f';
   }
   else {
-    do {
-    } while ((_DAT_00000003 & 0x200) == 0);
+    IO8(0x3c069) = '\x05';
   }
-  if (((DAT_0003c020 & 2) == 0) || ((_DAT_00000003 & 0x100) == 0)) {
-    DAT_0000000a = DAT_0000000a | 0x80;
-    do {
-    } while ((_DAT_00000003 & 0x200) != 0);
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 | 3;
+  IO8(0x423) = 0;
+  IO8(0x48c) = 6;
+  IO8(0x3c066) = IO8(0x3c066) & 0xfd;
+  if ((IO8(0x3c020) & 2) == 0) {
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 | 0x40;
+    bVar1 = IO8(0x5);
+    while ((bVar1 & 2) == 0) {
+      bVar1 = IO8(0x48c);
+      if ((bVar1 & 0x80) != 0) {
+        bVar1 = IO8(0x48c);
+        IO8(0x48c) = bVar1 & 0x7f;
+        IO8(0x3c069) = IO8(0x3c069) + -1;
+        if (IO8(0x3c069) < '\x01') {
+          IO8(0x3c066) = IO8(0x3c066) | 2;
+          break;
+        }
+      }
+      bVar1 = IO8(0x5);
+    }
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xbf;
+  }
+  else {
+    bVar1 = IO8(0x5);
+    while ((bVar1 & 2) == 0) {
+      bVar1 = IO8(0x48c);
+      if ((bVar1 & 0x80) != 0) {
+        bVar1 = IO8(0x48c);
+        IO8(0x48c) = bVar1 & 0x7f;
+        IO8(0x3c069) = IO8(0x3c069) + -1;
+        if (IO8(0x3c069) < '\x01') {
+          IO8(0x3c066) = IO8(0x3c066) | 2;
+          break;
+        }
+      }
+      bVar1 = IO8(0x5);
+    }
+  }
+  if ((((IO8(0x3c020) & 2) == 0) || ((IO8(0x3c066) & 2) != 0)) ||
+     (bVar1 = IO8(0x5), (bVar1 & 1) == 0)) {
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 | 0x80;
+    bVar1 = IO8(0x5);
+    while ((bVar1 & 2) != 0) {
+      bVar1 = IO8(0x48c);
+      if ((bVar1 & 0x80) != 0) {
+        bVar1 = IO8(0x48c);
+        IO8(0x48c) = bVar1 & 0x7f;
+        IO8(0x3c069) = IO8(0x3c069) + -1;
+        if (IO8(0x3c069) < '\x01') {
+          IO8(0x3c066) = IO8(0x3c066) | 2;
+          break;
+        }
+      }
+      bVar1 = IO8(0x5);
+    }
+    bVar1 = IO8(0x48c);
+    IO8(0x48c) = bVar1 & 0x7f;
     clear_and_set_flag_bits_000d59c4();
-    DAT_0000000a = DAT_0000000a & 0x7f;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0x7f;
   }
   else {
     branch_on_flag_bit7();
   }
-  if ((DAT_0003c066 & 2) != 0) {
-    DAT_0000000a = DAT_0000000a & 0xfd;
+  if ((IO8(0x3c066) & 2) != 0) {
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 & 0xfd;
   }
   return;
 }

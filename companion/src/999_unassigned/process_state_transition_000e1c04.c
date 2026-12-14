@@ -14,34 +14,44 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 char process_state_transition_000e1c04(void)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
-  if ((DAT_0003c114 & 0x40) != 0) {
+  if ((IO8(0x3c114) & 0x40) != 0) {
     clear_bit7_and_call_helper();
-    iVar1 = wait_for_flag_with_timeout_000e22da();
-    if (iVar1 == 0) {
-      DAT_0003c122 = '\x02';
+    iVar2 = wait_for_flag_with_timeout_000e22da();
+    if (iVar2 == 0) {
+      IO8(0x3c122) = '\x02';
     }
   }
-  if ((DAT_0003c122 == '\0') && (iVar1 = wait_for_flag_bits(100), iVar1 == 0)) {
-    DAT_00000403 = DAT_00000403 | 0x10;
-    DAT_00000503 = DAT_00000503 & 0xef;
-    DAT_00000003 = DAT_00000003 & 0xef;
-    iVar1 = poll_flag_and_set_state(100);
-    if (iVar1 == 0) {
-      DAT_00000003 = DAT_00000003 | 0x10;
+  if ((IO8(0x3c122) == '\0') && (iVar2 = wait_for_flag_bits(100), iVar2 == 0)) {
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 | 0x10;
+    bVar1 = IO8(0x403);
+    IO8(0x403) = bVar1 | 0x10;
+    bVar1 = IO8(0x503);
+    IO8(0x503) = bVar1 & 0xef;
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 & 0xef;
+    iVar2 = poll_flag_and_set_state(100);
+    if (iVar2 == 0) {
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 | 0x10;
       poll_flag_and_set_status(5);
     }
-    DAT_00000403 = DAT_00000403 & 0xef;
-    DAT_00000503 = DAT_00000503 | 0x10;
+    bVar1 = IO8(0x403);
+    IO8(0x403) = bVar1 & 0xef;
+    bVar1 = IO8(0x503);
+    IO8(0x503) = bVar1 | 0x10;
   }
-  if (DAT_0003c122 != '\0') {
-    DAT_0003c122 = DAT_0003c122 + ' ';
+  if (IO8(0x3c122) != '\0') {
+    IO8(0x3c122) = IO8(0x3c122) + ' ';
     FUN_000e1798();
   }
-  return DAT_0003c122;
+  return IO8(0x3c122);
 }

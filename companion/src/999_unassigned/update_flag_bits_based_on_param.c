@@ -14,22 +14,34 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_flag_bits_based_on_param(int param_1)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
-  iVar1 = process_status_update(DAT_0003cb80 & 1);
-  if (iVar1 == 0) {
-    if (((param_1 == 0) && ((DAT_0003c101 & 0x40) != 0)) ||
-       ((param_1 != 0 && ((DAT_0003c101 & 0x40) == 0)))) {
-      DAT_0000000f = DAT_0000000f & 0xe7;
-      DAT_00000005 = DAT_00000005 & 0xe7 | 8;
+  iVar2 = process_status_update(IO8(0x3cb80) & 1);
+  if (iVar2 == 0) {
+    bVar1 = IO8(0x5);
+    IO8(0x5) = bVar1 | 0x18;
+    if (((param_1 == 0) && ((IO8(0x3c101) & 0x40) != 0)) ||
+       ((param_1 != 0 && ((IO8(0x3c101) & 0x40) == 0)))) {
+      bVar1 = IO8(0xf);
+      IO8(0xf) = bVar1 & 0xf7;
+      bVar1 = IO8(0xf);
+      IO8(0xf) = bVar1 & 0xef;
+      bVar1 = IO8(0x5);
+      IO8(0x5) = bVar1 & 0xe7 | 8;
     }
     else {
-      DAT_0000000f = DAT_0000000f & 0xe7;
-      DAT_00000005 = DAT_00000005 & 0xe7 | 0x10;
+      bVar1 = IO8(0xf);
+      IO8(0xf) = bVar1 & 0xf7;
+      bVar1 = IO8(0xf);
+      IO8(0xf) = bVar1 & 0xef;
+      bVar1 = IO8(0x5);
+      IO8(0x5) = bVar1 & 0xe7 | 0x10;
     }
   }
   return;

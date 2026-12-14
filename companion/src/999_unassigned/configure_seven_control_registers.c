@@ -14,55 +14,81 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void configure_seven_control_registers(void)
 
 {
-  DAT_0000000b = DAT_0000000b & 0xfd | 1;
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x30;
+  byte bVar1;
+  
+  bVar1 = IO8(0xb);
+  IO8(0xb) = bVar1 | 1;
+  bVar1 = IO8(0xb);
+  IO8(0xb) = bVar1 & 0xfd;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x30;
   initialize_three_byte_state();
-  DAT_0000013e = DAT_0000013e | 0xc0;
-  DAT_00000006 = DAT_00000006 | 0x40;
+  bVar1 = IO8(0x13e);
+  IO8(0x13e) = bVar1 | 0x80;
+  bVar1 = IO8(0x13e);
+  IO8(0x13e) = bVar1 | 0x40;
+  bVar1 = IO8(0x6);
+  IO8(0x6) = bVar1 | 0x40;
   busy_wait_on_mode_flag(0x75);
-  do {
-  } while ((DAT_00000004 & 8) != 0);
+  bVar1 = IO8(0x4);
+  while ((bVar1 & 8) != 0) {
+    bVar1 = IO8(0x4);
+  }
   wait_and_toggle_status_flags();
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x10;
-  _DAT_0003c64c = _DAT_00000082;
-  _DAT_0003c64e = _DAT_00000088;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x10;
+  IO16(0x3c64c) = IO16(0x82);
+  IO16(0x3c64e) = IO16(0x88);
   wait_and_set_status_flags_000d82ce();
-  DAT_00000004 = DAT_00000004 & 0x8f;
-  _DAT_0003c644 = _DAT_00000082;
-  _DAT_0003c646 = _DAT_00000088;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f;
+  IO16(0x3c644) = IO16(0x82);
+  IO16(0x3c646) = IO16(0x88);
   wait_and_set_status_flags_000d826e();
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x20;
-  _DAT_0003c640 = _DAT_00000082;
-  _DAT_0003c642 = _DAT_00000088;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x20;
+  IO16(0x3c640) = IO16(0x82);
+  IO16(0x3c642) = IO16(0x88);
   wait_and_set_status_flags_000d832e();
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x60;
-  _DAT_0003c648 = _DAT_00000082;
-  _DAT_0003c64a = _DAT_00000088;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x60;
+  IO16(0x3c648) = IO16(0x82);
+  IO16(0x3c64a) = IO16(0x88);
   wait_and_set_status_flags_000d84ae();
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x40;
-  _DAT_0003c658 = _DAT_00000082;
-  _DAT_0003c65a = _DAT_00000088;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x40;
+  IO16(0x3c658) = IO16(0x82);
+  IO16(0x3c65a) = IO16(0x88);
   wait_and_set_status_flags_000d83ee();
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x50;
-  _DAT_0003c650 = _DAT_00000082;
-  _DAT_0003c652 = _DAT_00000088;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x50;
+  IO16(0x3c650) = IO16(0x82);
+  IO16(0x3c652) = IO16(0x88);
   wait_and_set_status_flags_000d844e();
-  _DAT_0003c654 = _DAT_00000082;
-  _DAT_0003c656 = _DAT_00000088;
-  DAT_0000013a = 0x10;
-  DAT_0000013c = 6;
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x70;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x70;
+  IO16(0x3c654) = IO16(0x82);
+  IO16(0x3c656) = IO16(0x88);
+  IO16(0x13a) = 0x10;
+  IO16(0x13c) = 6;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x70;
   busy_wait_on_mode_flag(0x46);
   FUN_000d850e();
-  DAT_00000004 = DAT_00000004 & 0x8f | 0x30;
-  _DAT_0003c65c = _DAT_00000082;
-  _DAT_0003c65e = _DAT_00000088;
-  DAT_0000000b = DAT_0000000b & 0xfc;
+  bVar1 = IO8(0x4);
+  IO8(0x4) = bVar1 & 0x8f | 0x30;
+  IO16(0x3c65c) = IO16(0x82);
+  IO16(0x3c65e) = IO16(0x88);
+  bVar1 = IO8(0xb);
+  IO8(0xb) = bVar1 & 0xfe;
+  bVar1 = IO8(0xb);
+  IO8(0xb) = bVar1 & 0xfd;
   return;
 }

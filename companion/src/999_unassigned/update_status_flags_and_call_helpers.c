@@ -14,38 +14,51 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_status_flags_and_call_helpers(void)
 
 {
-  DAT_00000403 = DAT_00000403 & 0x6f;
-  DAT_00000503 = DAT_00000503 | 0x90;
-  write_byte_to_ram_and_call_two_routines(7,DAT_0003c008 & 3 | 4);
+  byte bVar1;
+  char cVar2;
+  
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 & 0xef;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 & 0x7f;
+  bVar1 = IO8(0x503);
+  IO8(0x503) = bVar1 | 0x10;
+  bVar1 = IO8(0x503);
+  IO8(0x503) = bVar1 | 0x80;
+  write_byte_to_ram_and_call_two_routines(7,IO8(0x3c008) & 3 | 4);
   write_masked_field_and_call_two_routines(0x18,0xd0);
-  if ((DAT_00000003 & 0x1f) >> 4 == 0) {
-    DAT_0003c129 = DAT_0003c129 & 0xfd;
+  bVar1 = IO8(0x3);
+  if ((bVar1 & 0x1f) >> 4 == 0) {
+    IO8(0x3c129) = IO8(0x3c129) & 0xfd;
   }
   else {
-    DAT_0003c129 = DAT_0003c129 | 2;
+    IO8(0x3c129) = IO8(0x3c129) | 2;
   }
-  if ((char)DAT_00000003 < '\0') {
-    DAT_0003c129 = DAT_0003c129 | 4;
+  cVar2 = IO8(0x3);
+  if (cVar2 < '\0') {
+    IO8(0x3c129) = IO8(0x3c129) | 4;
   }
   else {
-    DAT_0003c129 = DAT_0003c129 & 0xfb;
+    IO8(0x3c129) = IO8(0x3c129) & 0xfb;
   }
   write_nibble_to_ram_region(0x14);
-  write_masked_field_and_call_two_routines(7,DAT_0003c008 | 0xc);
+  write_masked_field_and_call_two_routines(7,IO8(0x3c008) | 0xc);
   write_nibble_to_ram_region(0x12);
   write_masked_field_and_call_two_routines(0x18,0xf0);
-  if ((DAT_0003c002 & 0x20) == 0) {
-    DAT_0003c129 = DAT_0003c129 & 0xfe;
+  if ((IO8(0x3c002) & 0x20) == 0) {
+    IO8(0x3c129) = IO8(0x3c129) & 0xfe;
   }
   else {
-    DAT_0003c129 = DAT_0003c129 | 1;
+    IO8(0x3c129) = IO8(0x3c129) | 1;
   }
-  DAT_0003c129 = DAT_0003c004 & 0x70 | DAT_0003c129 & 7;
-  if ((DAT_00000484 & 3) == 2) {
+  IO8(0x3c129) = IO8(0x3c004) & 0x70 | IO8(0x3c129) & 7;
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
     busy_wait_on_mode_flag(0x34);
   }
   write_nibble_to_ram_region(0x14);

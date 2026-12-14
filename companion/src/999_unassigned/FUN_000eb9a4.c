@@ -4,59 +4,81 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000eb9a4(void)
 
 {
-  char cVar1;
-  char cVar2;
+  byte bVar1;
   
-  DAT_000000cf = DAT_000000cf & 0xfe;
-  cVar1 = (char)_DAT_0003c1e2;
-  DAT_000000ce = 0x12;
-  DAT_000000c8 = cVar1;
-  if (_DAT_0003c1e4 == 0) {
-    DAT_00000002 = DAT_00000002 & 0xfe;
+  bVar1 = IO8(0xcf);
+  IO8(0xcf) = bVar1 & 0xfe;
+  IO16(0xce) = 0;
+  IO16(0xc8) = IO16(0x3c1e2);
+  IO16(0xce) = 0x412;
+  if (IO16(0x3c1e4) == 0) {
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfe;
+  }
+  else if ((IO8(0x3f3e6) & 0x80) == 0) {
+    IO16(0x56) = 0;
+    IO16(0x50) = IO16(0x3c1e4);
+    IO16(0x56) = 0x802;
+    bVar1 = IO8(0x2);
+    IO8(0x2) = bVar1 & 0xfe;
+    bVar1 = IO8(0x57);
+    IO8(0x57) = bVar1 | 1;
+    bVar1 = IO8(0x57);
+    while ((bVar1 & 4) == 0) {
+      bVar1 = IO8(0x57);
+    }
+    bVar1 = IO8(0x57);
+    IO8(0x57) = bVar1 & 0xfe;
   }
   else {
-    cVar2 = (char)_DAT_0003c1e4;
-    if ((DAT_0003f3e6 & 0x80) == 0) {
-      DAT_00000056 = 2;
-      DAT_00000002 = DAT_00000002 & 0xfe;
-      do {
-      } while ((DAT_00000057 & 4) == 0);
-      DAT_00000057 = DAT_00000057 & 0xfe;
-      DAT_00000050 = cVar2;
+    if ((uint)IO16(0x3c1e4) * 4 < (uint)IO16(0x3c1e2)) {
+      IO16(0xc8) = IO16(0x3c1e2) + IO16(0x3c1e4) * -4;
+      bVar1 = IO8(0x2);
+      IO8(0x2) = bVar1 & 0xfe;
     }
-    else {
-      if ((uint)_DAT_0003c1e4 * 4 < (uint)_DAT_0003c1e2) {
-        DAT_000000c8 = cVar1 + cVar2 * -4;
-        DAT_00000002 = DAT_00000002 & 0xfe;
+    if ((uint)IO16(0x3c1e4) * 4 - (uint)IO16(0x3c1e2) == 0) {
+      bVar1 = IO8(0x2);
+      IO8(0x2) = bVar1 & 0xfc;
+    }
+    if ((uint)IO16(0x3c1e2) <= (uint)IO16(0x3c1e4) * 4 &&
+        (uint)IO16(0x3c1e4) * 4 - (uint)IO16(0x3c1e2) != 0) {
+      IO16(0x56) = 0;
+      IO16(0x50) = IO16(0x3c1e4) * 4 - IO16(0x3c1e2);
+      IO16(0x56) = 0x402;
+      bVar1 = IO8(0x2);
+      IO8(0x2) = bVar1 & 0xfd;
+      bVar1 = IO8(0x57);
+      IO8(0x57) = bVar1 | 1;
+      bVar1 = IO8(0x57);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x57);
       }
-      if ((uint)_DAT_0003c1e4 * 4 - (uint)_DAT_0003c1e2 == 0) {
-        DAT_00000002 = DAT_00000002 & 0xfc;
-      }
-      if ((uint)_DAT_0003c1e2 <= (uint)_DAT_0003c1e4 * 4 &&
-          (uint)_DAT_0003c1e4 * 4 - (uint)_DAT_0003c1e2 != 0) {
-        DAT_00000050 = cVar2 * '\x04' - cVar1;
-        DAT_00000056 = 2;
-        do {
-        } while ((DAT_00000057 & 4) == 0);
-        DAT_00000057 = DAT_00000057 & 0xfe;
-        DAT_00000002 = DAT_00000002 & 0xfc;
-        DAT_000000cf = DAT_000000cf | 4;
-      }
+      bVar1 = IO8(0x57);
+      IO8(0x57) = bVar1 & 0xfe;
+      bVar1 = IO8(0x2);
+      IO8(0x2) = bVar1 & 0xfe;
+      bVar1 = IO8(0xcf);
+      IO8(0xcf) = bVar1 | 4;
     }
   }
-  if ((DAT_000000cf & 4) == 0) {
-    DAT_000000cf = DAT_000000cf | 1;
+  bVar1 = IO8(0xcf);
+  if ((bVar1 & 4) == 0) {
+    bVar1 = IO8(0xcf);
+    IO8(0xcf) = bVar1 | 1;
   }
-  if (DAT_0003c564 < 0x81) {
-    DAT_00000050 = '@';
-    DAT_00000056 = 2;
-    DAT_00000057 = DAT_00000057 | 1;
+  if (IO8(0x3c564) < 0x81) {
+    IO16(0x56) = 0;
+    IO16(0x50) = 40000;
+    IO16(0x56) = 0x402;
+    bVar1 = IO8(0x57);
+    IO8(0x57) = bVar1 | 1;
   }
   return;
 }

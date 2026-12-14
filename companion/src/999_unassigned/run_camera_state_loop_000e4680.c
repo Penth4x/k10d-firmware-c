@@ -16,70 +16,82 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint16_t run_camera_state_loop_000e4680(void)
 
 {
-  int iVar1;
-  ushort uVar2;
-  uint16_t uStack_1a;
+  byte bVar1;
+  int iVar2;
+  ushort uVar3;
+  undefined2 uStack_1a;
   
-  uVar2 = 0;
-  DAT_0003c020 = DAT_0003c020 | 0x10;
+  uVar3 = 0;
+  IO8(0x3c020) = IO8(0x3c020) | 0x10;
   uStack_1a = 0;
-  if (((DAT_0003c021 & 0x10) == 0) && ((DAT_0003c021 & 0x80) != 0)) {
-    if ((DAT_0003f50e & 2) == 0) {
-      DAT_0000000d = DAT_0000000d | 1;
+  if (((IO8(0x3c021) & 0x10) == 0) && ((IO8(0x3c021) & 0x80) != 0)) {
+    if ((IO8(0x3f50e) & 2) == 0) {
+      bVar1 = IO8(0xd);
+      IO8(0xd) = bVar1 | 1;
     }
     else {
-      DAT_0000000d = DAT_0000000d & 0xfe;
+      bVar1 = IO8(0xd);
+      IO8(0xd) = bVar1 & 0xfe;
     }
   }
-  DAT_0003c02b = DAT_0003c02b & 0x7f;
-  DAT_0000000d = DAT_0000000d | 1;
+  IO8(0x3c02b) = IO8(0x3c02b) & 0x7f;
+  bVar1 = IO8(0xd);
+  IO8(0xd) = bVar1 | 1;
   busy_wait_on_mode_flag(0x14);
   infinite_loop_000e79ec();
-  if ((((DAT_0003c00b & 0x40) == 0) && ((DAT_0003c02f & 1) == 0)) && ((DAT_0003c066 & 0x40) == 0)) {
-    DAT_0003c067 = DAT_0003c067 & 0xef;
+  if ((((IO8(0x3c00b) & 0x40) == 0) && ((IO8(0x3c02f) & 1) == 0)) && ((IO8(0x3c066) & 0x40) == 0)) {
+    IO8(0x3c067) = IO8(0x3c067) & 0xef;
     update_status_flag_bits_000e7ade();
-    if (((DAT_0003f3e1 & 0x80) == 0) && ((DAT_0003c066 & 1) != 0)) {
+    if (((IO8(0x3f3e1) & 0x80) == 0) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
       conditional_call_sequence();
     }
     else {
-      DAT_0003c066 = DAT_0003c066 | 2;
+      IO8(0x3c066) = IO8(0x3c066) | 2;
     }
   }
-  DAT_0003c066 = DAT_0003c066 & 0xbf;
+  IO8(0x3c066) = IO8(0x3c066) & 0xbf;
   dispatch_mode_transition_000dfc72(1,1);
-  if ((DAT_0003c05d & 0x40) == 0) {
-    DAT_0003c05d = DAT_0003c05d | 0x40;
-    DAT_00000008 = DAT_00000008 & 0xfe;
-    DAT_0000000a = DAT_0000000a | 0x10;
+  if ((IO8(0x3c05d) & 0x40) == 0) {
+    IO8(0x3c05d) = IO8(0x3c05d) | 0x40;
+    bVar1 = IO8(0x8);
+    IO8(0x8) = bVar1 & 0xfe;
+    bVar1 = IO8(0xa);
+    IO8(0xa) = bVar1 | 0x10;
     FUN_000ddea0();
   }
-  DAT_0003c05d = DAT_0003c05d & 0x7f;
-  _DAT_0003f54c = 0;
-  DAT_0003f54b = 0;
+  IO8(0x3c05d) = IO8(0x3c05d) & 0x7f;
+  IO16(0x3f54c) = 0;
+  IO8(0x3f54b) = 0;
   clear_and_reset_flag_bytes();
-  DAT_0000048c = 0;
-  DAT_0003c05d = DAT_0003c05d & 0xf7;
+  if ((IO8(0x3c021) & 0x10) == 0) {
+    IO8(0x48c) = 0;
+  }
+  else {
+    IO8(0x48c) = 0;
+  }
+  IO8(0x3c05d) = IO8(0x3c05d) & 0xf7;
   do {
-    if (((DAT_0003c392 == '\x01') || (DAT_0003c392 == '\x04')) &&
-       (((DAT_00000001 & 4) == 0 && ((DAT_0003c066 & 1) != 0)))) {
+    if (((IO8(0x3c392) == '\x01') || (IO8(0x3c392) == '\x04')) &&
+       ((bVar1 = IO8(0x1), (bVar1 & 4) == 0 && ((IO8(0x3c066) & 1) != 0)))) {
       update_low_address_byte_state();
       update_status_flags_000e62f4();
-      iVar1 = check_and_run_shutdown_sequence();
-      if (iVar1 == 2) goto LAB_000e4992;
+      iVar2 = check_and_run_shutdown_sequence();
+      if (iVar2 == 2) goto LAB_000e4992;
       configure_timer_channels();
-      DAT_0003c02b = DAT_0003c02b | 0x80;
+      IO8(0x3c02b) = IO8(0x3c02b) | 0x80;
       update_status_flag_bits_000e8302();
-      if ((DAT_0003c025 & 0x3f) == 0x3f) {
+      if ((IO8(0x3c025) & 0x3f) == 0x3f) {
         update_state_flags_and_dispatch();
       }
-      DAT_0003c02b = DAT_0003c02b & 0x7f;
+      IO8(0x3c02b) = IO8(0x3c02b) & 0x7f;
       process_pending_event_flags_000d6bf2();
       poll_keypad_until_release();
       update_two_counter_deltas();
@@ -89,22 +101,22 @@ uint16_t run_camera_state_loop_000e4680(void)
       FUN_000f04f2();
       process_state_flags_and_dispatch_000cb0c6();
       dispatch_mode_transition_000dfc72(1,0);
-      if ((DAT_0003c036 & 1) == 0) {
+      if ((IO8(0x3c036) & 1) == 0) {
         set_flag_and_call_helper_000db7a8();
       }
-      iVar1 = wait_for_status_bit_7();
-      if (iVar1 == 1) {
+      iVar2 = wait_for_status_bit_7();
+      if (iVar2 == 1) {
         uStack_1a = 1;
 LAB_000e4992:
-        DAT_0003c020 = DAT_0003c020 & 0xef;
+        IO8(0x3c020) = IO8(0x3c020) & 0xef;
         return uStack_1a;
       }
     }
     else {
       update_low_address_byte_state();
       update_status_flags_000e62f4();
-      iVar1 = check_and_run_shutdown_sequence();
-      if (iVar1 == 2) goto LAB_000e4992;
+      iVar2 = check_and_run_shutdown_sequence();
+      if (iVar2 == 2) goto LAB_000e4992;
       configure_timer_channels();
       update_status_flag_bits_000e8302();
       process_pending_event_flags_000d6bf2();
@@ -115,57 +127,57 @@ LAB_000e4992:
       FUN_000e45f4();
       check_and_run_state_transitions_000f0174();
       process_mode_transition_request();
-      if ((DAT_0003c07f & 0x80) != 0) {
-        uVar2 = 0;
-        DAT_0003c07e = DAT_0003c07e & 0xdf;
+      if ((IO8(0x3c07f) & 0x80) != 0) {
+        uVar3 = 0;
+        IO8(0x3c07e) = IO8(0x3c07e) & 0xdf;
       }
       clear_flag_and_run_cleanup();
       process_state_flags_and_dispatch_000cb0c6();
       dispatch_mode_transition_000dfc72(1,0);
       dispatch_state_transition_000dfe8e();
-      if (((DAT_0003c023 & 0x20) != 0) && (DAT_0003c07e = DAT_0003c07e & 0xdf, 6 < uVar2)) {
-        uVar2 = 6;
+      if (((IO8(0x3c023) & 0x20) != 0) && (IO8(0x3c07e) = IO8(0x3c07e) & 0xdf, 6 < uVar3)) {
+        uVar3 = 6;
       }
-      if ((DAT_0003c07e & 0x20) == 0) {
-        if (uVar2 < 7) {
-          uVar2 = uVar2 + 1;
+      if ((IO8(0x3c07e) & 0x20) == 0) {
+        if (uVar3 < 7) {
+          uVar3 = uVar3 + 1;
         }
         else {
-          DAT_0003c07e = DAT_0003c07e | 0x20;
+          IO8(0x3c07e) = IO8(0x3c07e) | 0x20;
         }
       }
       update_status_flags_000e5cc2();
-      iVar1 = return_zero_stub_000e65e0();
-      if (iVar1 != 0) goto LAB_000e4992;
+      iVar2 = return_zero_stub_000e65e0();
+      if (iVar2 != 0) goto LAB_000e4992;
       FUN_000e8966();
       branch_on_two_flag_states();
-      iVar1 = check_and_clear_status_bits();
-      if ((iVar1 != 0) &&
-         ((((DAT_0003c066 & 2) != 0 || ((DAT_0003c066 & 1) == 0)) ||
-          (((DAT_0003c066 & 1) != 0 && ((DAT_0003c393 & 1) == 0)))))) {
-        DAT_0003c067 = DAT_0003c067 & 0xef;
+      iVar2 = check_and_clear_status_bits();
+      if ((iVar2 != 0) &&
+         ((((IO8(0x3c066) & 2) != 0 || ((IO8(0x3c066) & 1) == 0)) ||
+          (((IO8(0x3c066) & 1) != 0 && ((IO8(0x3c393) & 1) == 0)))))) {
+        IO8(0x3c067) = IO8(0x3c067) & 0xef;
         uStack_1a = 1;
         goto LAB_000e4992;
       }
-      iVar1 = poll_status_with_retry_000e49a4();
-      if ((iVar1 == 1) &&
-         ((((DAT_0003c066 & 2) != 0 || ((DAT_0003c066 & 1) == 0)) ||
-          (((DAT_0003c066 & 1) != 0 && ((DAT_0003c393 & 1) == 0)))))) {
-        DAT_0003c067 = DAT_0003c067 & 0xef;
+      iVar2 = poll_status_with_retry_000e49a4();
+      if ((iVar2 == 1) &&
+         ((((IO8(0x3c066) & 2) != 0 || ((IO8(0x3c066) & 1) == 0)) ||
+          (((IO8(0x3c066) & 1) != 0 && ((IO8(0x3c393) & 1) == 0)))))) {
+        IO8(0x3c067) = IO8(0x3c067) & 0xef;
         uStack_1a = 1;
         goto LAB_000e4992;
       }
-      iVar1 = poll_status_with_retry_000e4a6c();
-      if ((iVar1 == 1) &&
-         ((((DAT_0003c066 & 2) != 0 || ((DAT_0003c066 & 1) == 0)) ||
-          (((DAT_0003c066 & 1) != 0 && ((DAT_0003c393 & 1) == 0)))))) {
-        DAT_0003c067 = DAT_0003c067 & 0xef;
+      iVar2 = poll_status_with_retry_000e4a6c();
+      if ((iVar2 == 1) &&
+         ((((IO8(0x3c066) & 2) != 0 || ((IO8(0x3c066) & 1) == 0)) ||
+          (((IO8(0x3c066) & 1) != 0 && ((IO8(0x3c393) & 1) == 0)))))) {
+        IO8(0x3c067) = IO8(0x3c067) & 0xef;
         uStack_1a = 1;
         goto LAB_000e4992;
       }
     }
-    if (_DAT_0003f54c < 0xff82) {
-      _DAT_0003f54c = _DAT_0003f54c + 0x7d;
+    if (IO16(0x3f54c) < 0xff82) {
+      IO16(0x3f54c) = IO16(0x3f54c) + 0x7d;
     }
     increment_state_counters();
   } while( true );

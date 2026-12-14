@@ -13,37 +13,50 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_bitmask_status_byte(uint param_1,uint param_2)
 
 {
-  uint uVar1;
+  byte bVar1;
+  uint uVar2;
   
   wait_if_flag_is_two();
-  uVar1 = 8;
+  uVar2 = 8;
   do {
-    if ((param_1 & 0xffff & uVar1) == 0) {
-      bRam00000000 = bRam00000000 & 0xfd;
+    if ((param_1 & 0xffff & uVar2) == 0) {
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 & 0xfd;
     }
     else {
-      bRam00000000 = bRam00000000 | 2;
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 | 2;
     }
-    uVar1 = uVar1 >> 1;
-    bRam00000000 = bRam00000000 & 0xfb;
-  } while (uVar1 != 0);
-  uVar1 = (uint)_DAT_0003c01a;
-  if (_DAT_0003c01a != 0) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 4;
+    uVar2 = uVar2 >> 1;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0xfb;
+  } while (uVar2 != 0);
+  uVar2 = (uint)IO16(0x3c01a);
+  if (IO16(0x3c01a) != 0) {
     do {
-      if ((param_2 & uVar1) == 0) {
-        bRam00000000 = bRam00000000 & 0xfd;
+      if ((param_2 & uVar2) == 0) {
+        bVar1 = IO8(0x0);
+        IO8(0x0) = bVar1 & 0xfd;
       }
       else {
-        bRam00000000 = bRam00000000 | 2;
+        bVar1 = IO8(0x0);
+        IO8(0x0) = bVar1 | 2;
       }
-      uVar1 = uVar1 >> 1;
-    } while (uVar1 != 0);
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 | 4;
+      uVar2 = uVar2 >> 1;
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 & 0xfb;
+    } while (uVar2 != 0);
   }
   wait_if_flag_is_two();
   return;

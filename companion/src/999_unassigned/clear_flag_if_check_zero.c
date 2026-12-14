@@ -12,19 +12,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_flag_if_check_zero(void)
 
 {
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   
-  iVar1 = read_and_clear_flag_pair();
-  if (iVar1 == 0) {
-    DAT_000000ef = DAT_000000ef & 0xfd;
-    DAT_0003ce21 = 100;
-    DAT_0000000f = DAT_0000000f & 0xe7;
-    DAT_00000005 = DAT_00000005 & 0xe7;
-    DAT_0003ce01 = DAT_0003ce01 & 0xfb | 2;
+  iVar2 = read_and_clear_flag_pair();
+  if (iVar2 == 0) {
+    bVar1 = IO8(0x5);
+    IO8(0x5) = bVar1 | 0x18;
+    bVar1 = IO8(0xef);
+    IO8(0xef) = bVar1 & 0xfd;
+    IO8(0x3ce21) = 100;
+    bVar1 = IO8(0xf);
+    IO8(0xf) = bVar1 & 0xf7;
+    bVar1 = IO8(0xf);
+    IO8(0xf) = bVar1 & 0xef;
+    bVar1 = IO8(0x5);
+    IO8(0x5) = bVar1 & 0xe7;
+    IO8(0x3ce01) = IO8(0x3ce01) & 0xfb | 2;
   }
   return;
 }

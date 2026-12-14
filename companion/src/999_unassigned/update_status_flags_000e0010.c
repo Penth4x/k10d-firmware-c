@@ -12,44 +12,67 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t update_status_flags_000e0010(void)
 
 {
-  uint32_t uVar1;
+  byte bVar1;
+  undefined4 uVar2;
   
-  uVar1 = 0;
-  DAT_0003c023 = DAT_0003c023 & 0xdf;
-  if ((DAT_0003c127 & 0x80) == 0) {
-    if (((DAT_0003c126 & 0x20) == 0) || ((DAT_0003c143 & 0x40) == 0)) {
-      DAT_00000403 = DAT_00000403 & 0x6f;
-      DAT_00000503 = DAT_00000503 | 0x90;
+  uVar2 = 0;
+  IO8(0x3c023) = IO8(0x3c023) & 0xdf;
+  if ((IO8(0x3c127) & 0x80) == 0) {
+    if (((IO8(0x3c126) & 0x20) == 0) || ((IO8(0x3c143) & 0x40) == 0)) {
+      bVar1 = IO8(0x403);
+      IO8(0x403) = bVar1 & 0xef;
+      bVar1 = IO8(0x403);
+      IO8(0x403) = bVar1 & 0x7f;
+      bVar1 = IO8(0x503);
+      IO8(0x503) = bVar1 | 0x10;
+      bVar1 = IO8(0x503);
+      IO8(0x503) = bVar1 | 0x80;
       call_d5678_with_0x14();
-      if ((-((int)((uint)DAT_00000003 << 0x1b) >> 0x1f) !=
-           -((int)((uint)DAT_0003c129 << 0x1e) >> 0x1f)) ||
-         ((uint)(DAT_00000003 >> 7) != -((int)((uint)DAT_0003c129 << 0x1d) >> 0x1f))) {
-        DAT_0003c023 = DAT_0003c023 | 0x20;
-        uVar1 = 1;
+      bVar1 = IO8(0x3);
+      if ((-((int)((uint)bVar1 << 0x1b) >> 0x1f) != -((int)((uint)IO8(0x3c129) << 0x1e) >> 0x1f)) ||
+         (bVar1 = IO8(0x3), (uint)(bVar1 >> 7) != -((int)((uint)IO8(0x3c129) << 0x1d) >> 0x1f)))
+      {
+        IO8(0x3c023) = IO8(0x3c023) | 0x20;
+        uVar2 = 1;
       }
       clear_and_set_flag_bits_000e00cc();
     }
     else {
-      DAT_00000403 = DAT_00000403 & 0x6f;
-      DAT_00000503 = DAT_00000503 | 0x90;
+      bVar1 = IO8(0x403);
+      IO8(0x403) = bVar1 & 0xef;
+      bVar1 = IO8(0x403);
+      IO8(0x403) = bVar1 & 0x7f;
+      bVar1 = IO8(0x503);
+      IO8(0x503) = bVar1 | 0x10;
+      bVar1 = IO8(0x503);
+      IO8(0x503) = bVar1 | 0x80;
       call_d5678_with_0x14();
-      if (((DAT_00000003 & 0x10) == 0) ||
-         ((uint)(DAT_00000003 >> 7) != -((int)((uint)DAT_0003c129 << 0x1d) >> 0x1f))) {
-        DAT_0003c023 = DAT_0003c023 | 0x20;
-        uVar1 = 1;
+      bVar1 = IO8(0x3);
+      if (((bVar1 & 0x10) == 0) ||
+         (bVar1 = IO8(0x3), (uint)(bVar1 >> 7) != -((int)((uint)IO8(0x3c129) << 0x1d) >> 0x1f)))
+      {
+        IO8(0x3c023) = IO8(0x3c023) | 0x20;
+        uVar2 = 1;
       }
-      DAT_00000003 = DAT_00000003 & 0x7f;
-      DAT_00000403 = DAT_00000403 | 0x80;
-      DAT_00000503 = DAT_00000503 & 0x7f;
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 & 0x7f;
+      bVar1 = IO8(0x403);
+      IO8(0x403) = bVar1 | 0x80;
+      bVar1 = IO8(0x503);
+      IO8(0x503) = bVar1 & 0x7f;
     }
   }
-  else if (((DAT_00000003 & 0x10) == 0) || ((DAT_00000003 & 0x80) == 0)) {
-    DAT_0003c023 = DAT_0003c023 | 0x20;
-    uVar1 = 1;
+  else {
+    bVar1 = IO8(0x3);
+    if (((bVar1 & 0x10) == 0) || (bVar1 = IO8(0x3), (bVar1 & 0x80) == 0)) {
+      IO8(0x3c023) = IO8(0x3c023) | 0x20;
+      uVar2 = 1;
+    }
   }
-  return uVar1;
+  return uVar2;
 }

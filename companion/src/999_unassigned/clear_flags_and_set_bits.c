@@ -16,17 +16,26 @@
 void clear_flags_and_set_bits(void)
 
 {
+  byte bVar1;
+  
   IO16(0x122) = 0x300;
-  IO16(0x124) = 0x0;
+  IO16(0x124) = 0;
   IO16(0x126) = 0x9200;
   IO16(0x12a) = 0x300;
-  IO16(0x12c) = 0x0;
+  IO16(0x12c) = 0;
   IO16(0x12e) = 0x9200;
   IO16(0x132) = 0x300;
-  IO16(0x134) = 0x0;
+  IO16(0x134) = 0;
   IO16(0x136) = 0x9200;
-  DAT_00000424 = DAT_00000424 | 7;
-  DAT_00000008 = DAT_00000008 & 0xc6;
-  DAT_00000408 = DAT_00000408 | 0x39;
+  bVar1 = IO8(0x424);
+  IO8(0x424) = bVar1 | 7;
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 199;
+  bVar1 = IO8(0x408);
+  IO8(0x408) = bVar1 | 0x38;
+  bVar1 = IO8(0x8);
+  IO8(0x8) = bVar1 & 0xfe;
+  bVar1 = IO8(0x408);
+  IO8(0x408) = bVar1 | 1;
   return;
 }

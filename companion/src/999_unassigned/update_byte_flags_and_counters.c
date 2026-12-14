@@ -12,26 +12,37 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void update_byte_flags_and_counters(uint16_t param_1)
 
 {
-  byte bVar1;
+  short sVar1;
+  byte bVar2;
   
-  if (_DAT_0003ce24 < 0xf) {
-    _DAT_0003ce24 = 0xf;
+  if (IO16(0x3ce24) < 0xf) {
+    IO16(0x3ce24) = 0xf;
   }
-  _DAT_000000d4 = param_1;
-  DAT_000000e6 = (char)param_1 + (char)_DAT_0003ce24;
-  DAT_000000e4 = (char)_DAT_0003ce2a;
-  bVar1 = DAT_000000ef & 0xbf;
-  if (((DAT_0003ce01 & 2) == 0) ||
-     (DAT_000000ef = DAT_000000ef & 0x3f, bVar1 = DAT_000000ef, (DAT_0003ce01 & 4) != 0)) {
-    DAT_000000ef = bVar1;
-    DAT_000000ef = DAT_000000ef | 2;
+  bVar2 = IO8(0xd7);
+  IO8(0xd7) = bVar2 | 0x10;
+  IO16(0xd4) = param_1;
+  sVar1 = IO16(0xd4);
+  IO16(0xe6) = sVar1 + IO16(0x3ce24);
+  IO16(0xe4) = IO16(0x3ce2a);
+  bVar2 = IO8(0xef);
+  IO8(0xef) = bVar2 & 0xbf;
+  if (((IO8(0x3ce01) & 2) == 0) ||
+     (bVar2 = IO8(0xef), IO8(0xef) = bVar2 & 0x7f, (IO8(0x3ce01) & 4) != 0)) {
+    bVar2 = IO8(0xef);
+    IO8(0xef) = bVar2 | 2;
+    bVar2 = IO8(0xd7);
+    IO8(0xd7) = bVar2 & 0xef;
   }
-  DAT_000000d7 = DAT_000000d7 & 0xef;
+  else {
+    bVar2 = IO8(0xd7);
+    IO8(0xd7) = bVar2 & 0xef;
+  }
   return;
 }

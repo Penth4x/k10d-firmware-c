@@ -4,15 +4,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000d0fa6(uint16_t param_1)
 
 {
-  DAT_00000400 = DAT_00000400 | 0x1f;
-  DAT_00000062 = 0x10;
+  byte bVar1;
+  
+  bVar1 = IO8(0x400);
+  IO8(0x400) = bVar1 | 0xf;
+  bVar1 = IO8(0x400);
+  IO8(0x400) = bVar1 | 0x10;
+  IO8(0x62) = 0x10;
   update_ram_byte_bits(0xb);
-  bRam00000000 = (bRam00000000 & 0xe0 | 0x60) & 0xbf | 0x14;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x60;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xe0 | 0x10;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xbf;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 4;
   write_two_byte_status_pair(param_1);
-  bRam00000000 = bRam00000000 & 0xfb | 0x40;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xfb;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x40;
   return;
 }

@@ -21,49 +21,69 @@
 void process_two_buffer_sequence(int param_1,int param_2)
 
 {
-  uintptr_t sp;
-  uint8_t *puVar1;
+  ushort uVar1;
+  undefined1 *puVar2;
   uint in_ps;
   byte in_CF;
   byte in_VF;
   byte in_ZF;
   byte in_NF;
-  byte bVar2;
   byte bVar3;
-  uint8_t auStack_218 [256];
-  uint8_t auStack_118 [256];
+  byte bVar4;
+  undefined1 auStack_218 [256];
+  undefined1 auStack_118 [256];
   
+  bVar4 = 0;
   bVar3 = 0;
-  bVar2 = 0;
-  puVar1 = auStack_218;
+  puVar2 = auStack_218;
   set_flag_and_call_helper_000db7a8();
-  *(uint *)(puVar1 + -4) =
-       in_ps & 0xffffffc0 | (uint)(bVar3 & 1) * 0x20 | (uint)(bVar2 & 1) * 0x10 |
+  *(uint *)(puVar2 + -4) =
+       in_ps & 0xffffffc0 | (uint)(bVar4 & 1) * 0x20 | (uint)(bVar3 & 1) * 0x10 |
        (uint)(in_NF & 1) * 8 | (uint)(in_ZF & 1) * 4 | (uint)(in_VF & 1) * 2 | (uint)(in_CF & 1);
   FUN_000db218();
-  busy_wait_on_mode_flag(*(uint16_t *)(&DAT_000fc1ac + param_2 * 2 + param_1 * 8));
-  bRam00000000 = bRam00000000 & 0xbf | 4;
+  busy_wait_on_mode_flag(*(undefined2 *)(&DAT_000fc1ac + param_2 * 2 + param_1 * 8));
+  bVar3 = IO8(0x0);
+  IO8(0x0) = bVar3 & 0xbf;
+  bVar3 = IO8(0x0);
+  IO8(0x0) = bVar3 | 4;
   IO16(0x50) = 0xffff;
-  DAT_00000056 = 3;
+  IO16(0x56) = 0x803;
   call_d5678_with_0x14();
-  bRam00000000 = bRam00000000 & 0xfb | 0x40;
+  bVar3 = IO8(0x0);
+  IO8(0x0) = bVar3 & 0xfb;
+  bVar3 = IO8(0x0);
+  IO8(0x0) = bVar3 | 0x40;
   if (param_1 < 3) {
-    do {
-    } while (0xff69 < _DAT_00000052);
+    uVar1 = IO16(0x52);
+    while (0xff69 < uVar1) {
+      uVar1 = IO16(0x52);
+    }
     write_32_shorts_via_mmio((int)auStack_218);
-    do {
-    } while (0xfcad < _DAT_00000052);
+    uVar1 = IO16(0x52);
+    while (0xfcad < uVar1) {
+      uVar1 = IO16(0x52);
+    }
     write_32_shorts_via_mmio((int)auStack_118);
     compute_16_sample_histograms((int)auStack_218,(int)auStack_118,1);
     poll_and_average_status_bytes();
+    bVar3 = IO8(0x57);
+    IO8(0x57) = bVar3 & 0xfd;
   }
   else {
-    DAT_00000057 = DAT_00000057 & 0xfd;
+    bVar3 = IO8(0x57);
+    IO8(0x57) = bVar3 & 0xfd;
     FUN_000d5642(5);
-    bRam00000000 = bRam00000000 & 0xbf | 4;
+    bVar3 = IO8(0x0);
+    IO8(0x0) = bVar3 & 0xbf;
+    bVar3 = IO8(0x0);
+    IO8(0x0) = bVar3 | 4;
     call_d5678_with_0x14();
-    bRam00000000 = bRam00000000 & 0xfb | 0x40;
+    bVar3 = IO8(0x0);
+    IO8(0x0) = bVar3 & 0xfb;
+    bVar3 = IO8(0x0);
+    IO8(0x0) = bVar3 | 0x40;
+    bVar3 = IO8(0x57);
+    IO8(0x57) = bVar3 & 0xfd;
   }
-  DAT_00000057 = DAT_00000057 & 0xfd;
   return;
 }

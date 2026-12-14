@@ -13,52 +13,74 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void wait_for_status_bit_clear_000e94a2(void)
 
 {
-  write_byte_to_ram_and_call_two_routines(7,DAT_0003c008 | 4);
+  byte bVar1;
+  
+  write_byte_to_ram_and_call_two_routines(7,IO8(0x3c008) | 4);
   busy_wait_on_mode_flag(100);
-  write_masked_field_and_call_two_routines(0x18,DAT_0003c009 | 0x20);
+  write_masked_field_and_call_two_routines(0x18,IO8(0x3c009) | 0x20);
   write_masked_field_and_call_two_routines(0x17,0xf0);
   write_masked_field_and_call_two_routines(0x17,0xc0);
   write_masked_field_and_call_two_routines(0x17,0);
-  DAT_00000003 = DAT_00000003 & 0x6f;
-  DAT_00000403 = DAT_00000403 | 0x90;
-  while ((DAT_00000001 & 4) == 0) {
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 0xef;
+  bVar1 = IO8(0x3);
+  IO8(0x3) = bVar1 & 0x7f;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 | 0x10;
+  bVar1 = IO8(0x403);
+  IO8(0x403) = bVar1 | 0x80;
+  bVar1 = IO8(0x1);
+  while ((bVar1 & 4) == 0) {
     FUN_000d5642(0x31);
-    write_byte_to_ram_and_call_two_routines(7,DAT_0003c008 | 4);
+    write_byte_to_ram_and_call_two_routines(7,IO8(0x3c008) | 4);
     busy_wait_on_mode_flag(0x32);
     write_nibble_to_ram_region(0x14);
-    DAT_00000003 = DAT_00000003 & 0x6f;
-    write_masked_field_and_call_two_routines(0x1a,DAT_0003c00b & 0xdf);
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 & 0xef;
+    bVar1 = IO8(0x3);
+    IO8(0x3) = bVar1 & 0x7f;
+    write_masked_field_and_call_two_routines(0x1a,IO8(0x3c00b) & 0xdf);
     write_byte_to_ram_and_call_two_routines(7,0xc0);
     write_byte_to_ram_and_call_two_routines(7,0);
-    switch((DAT_0003c004 & 0x7f) >> 4) {
+    switch((IO8(0x3c004) & 0x7f) >> 4) {
     case 0:
-      DAT_00000003 = DAT_00000003 | 0x90;
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 | 0x10;
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 | 0x80;
       break;
     case 1:
-      DAT_00000003 = DAT_00000003 | 0x10;
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 | 0x10;
       break;
     case 2:
-      write_masked_field_and_call_two_routines(0x1a,DAT_0003c00b | 0x20);
+      write_masked_field_and_call_two_routines(0x1a,IO8(0x3c00b) | 0x20);
       break;
     case 3:
-      write_masked_field_and_call_two_routines(0x1a,DAT_0003c00b | 0x20);
+      write_masked_field_and_call_two_routines(0x1a,IO8(0x3c00b) | 0x20);
       write_byte_to_ram_and_call_two_routines(7,200);
       break;
     case 4:
-      DAT_00000003 = DAT_00000003 | 0x80;
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 | 0x80;
       break;
     case 6:
       write_byte_to_ram_and_call_two_routines(7,200);
       break;
     case 7:
-      DAT_00000003 = DAT_00000003 | 0x90;
-      write_masked_field_and_call_two_routines(0x1a,DAT_0003c00b | 0x20);
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 | 0x10;
+      bVar1 = IO8(0x3);
+      IO8(0x3) = bVar1 | 0x80;
+      write_masked_field_and_call_two_routines(0x1a,IO8(0x3c00b) | 0x20);
       write_byte_to_ram_and_call_two_routines(7,200);
     }
+    bVar1 = IO8(0x1);
   }
   return;
 }

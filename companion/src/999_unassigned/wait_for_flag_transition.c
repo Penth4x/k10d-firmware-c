@@ -14,33 +14,51 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void wait_for_flag_transition(void)
 
 {
-  uint32_t uVar1;
-  byte bVar2;
+  undefined1 uVar1;
+  undefined1 uVar2;
   byte bVar3;
   
-  bVar2 = DAT_00000401;
-  uVar1 = _DAT_00000001;
-  DAT_00000401 = DAT_00000401 | 0xdb;
+  uVar2 = IO8(0x401);
+  uVar1 = IO8(0x1);
+  bVar3 = IO8(0x401);
+  IO8(0x401) = bVar3 | 1;
+  bVar3 = IO8(0x401);
+  IO8(0x401) = bVar3 | 2;
+  bVar3 = IO8(0x401);
+  IO8(0x401) = bVar3 | 8;
+  bVar3 = IO8(0x401);
+  IO8(0x401) = bVar3 | 0x10;
+  bVar3 = IO8(0x401);
+  IO8(0x401) = bVar3 | 0x40;
+  bVar3 = IO8(0x401);
+  IO8(0x401) = bVar3 | 0x80;
   bVar3 = 0;
   do {
     FUN_000eef82();
     bVar3 = bVar3 + 1;
   } while (bVar3 < 5);
-  DAT_0000000a = DAT_0000000a | 0x80;
-  while ((DAT_00000005 & 4) == 0) {
+  bVar3 = IO8(0xa);
+  IO8(0xa) = bVar3 | 0x80;
+  bVar3 = IO8(0x5);
+  while ((bVar3 & 4) == 0) {
     FUN_000eef82();
+    bVar3 = IO8(0x5);
   }
-  while ((DAT_00000005 & 4) != 0) {
+  bVar3 = IO8(0x5);
+  while ((bVar3 & 4) != 0) {
     FUN_000eef82();
+    bVar3 = IO8(0x5);
   }
-  DAT_00000401 = bVar2;
-  _DAT_00000001 = CONCAT13((char)uVar1,(undefined3)_DAT_00000001);
-  DAT_0000000a = DAT_0000000a & 0x7f;
+  IO8(0x401) = uVar2;
+  IO8(0x1) = uVar1;
+  bVar3 = IO8(0xa);
+  IO8(0xa) = bVar3 & 0x7f;
   return;
 }

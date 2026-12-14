@@ -23,51 +23,87 @@ void accumulate_ten_sample_values_000e9304(void)
 
 {
   byte bVar1;
+  short sVar2;
+  byte bVar3;
   
-  _DAT_0003c210 = 0;
+  IO16(0x3c210) = 0;
   IO16(0x7a) = 0x8223;
   IO16(0x86) = 0x8223;
-  bVar1 = 0;
+  bVar3 = 0;
   do {
-    if (_DAT_0003c21e == 0) {
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      DAT_00000078 = 0;
-      _DAT_0003c210 = _DAT_0000007e + _DAT_0003c210;
-      DAT_00000079 = DAT_00000079 | 0x82;
+    if (IO16(0x3c21e) == 0) {
+      IO16(0x78) = 0x200;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 0x80;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      IO16(0x78) = 0x200;
+      sVar2 = IO16(0x7c);
+      IO16(0x3c210) = sVar2 + IO16(0x3c210);
     }
-    else if (_DAT_0003c21e == 1) {
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      DAT_00000078 = 0;
-      _DAT_0003c210 = _DAT_00000080 + _DAT_0003c210;
-      DAT_00000079 = DAT_00000079 | 0x82;
+    else if (IO16(0x3c21e) == 1) {
+      IO16(0x78) = 0x1200;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 0x80;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      IO16(0x78) = 0x1200;
+      sVar2 = IO16(0x7e);
+      IO16(0x3c210) = sVar2 + IO16(0x3c210);
     }
-    else if (_DAT_0003c21e == 2) {
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      DAT_00000078 = 0;
-      _DAT_0003c210 = _DAT_00000082 + _DAT_0003c210;
-      DAT_00000079 = DAT_00000079 | 0x82;
+    else if (IO16(0x3c21e) == 2) {
+      IO16(0x78) = 0x2200;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 0x80;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      IO16(0x78) = 0x2200;
+      sVar2 = IO16(0x80);
+      IO16(0x3c210) = sVar2 + IO16(0x3c210);
     }
-    else if (_DAT_0003c21e == 3) {
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      DAT_00000078 = 0;
-      _DAT_0003c210 =
-           (short)CONCAT31(CONCAT21(_DAT_00000082,DAT_00000084),DAT_00000085) + _DAT_0003c210;
-      DAT_00000079 = DAT_00000079 | 0x82;
+    else if (IO16(0x3c21e) == 3) {
+      IO16(0x78) = 0x3200;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 0x80;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      IO16(0x78) = 0x3200;
+      sVar2 = IO16(0x82);
+      IO16(0x3c210) = sVar2 + IO16(0x3c210);
     }
-    else if (_DAT_0003c21e == 4) {
-      do {
-      } while ((DAT_00000085 & 0x40) == 0);
-      DAT_00000084 = 0;
-      _DAT_0003c210 = (short)_DAT_00000089 + _DAT_0003c210;
-      DAT_00000085 = DAT_00000085 | 0x82;
+    else if (IO16(0x3c21e) == 4) {
+      IO16(0x84) = 0x200;
+      bVar1 = IO8(0x85);
+      IO8(0x85) = bVar1 | 0x80;
+      bVar1 = IO8(0x85);
+      IO8(0x85) = bVar1 | 2;
+      bVar1 = IO8(0x85);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x85);
+      }
+      IO16(0x84) = 0x200;
+      bVar1 = IO8(0x89);
+      IO16(0x3c210) = (ushort)bVar1 + IO16(0x3c210);
     }
-    bVar1 = bVar1 + 1;
-  } while (bVar1 < 10);
-  _DAT_0003c210 = divide_two_integers(_DAT_0003c210,10);
-  DAT_0000042c = 0;
+    bVar3 = bVar3 + 1;
+  } while (bVar3 < 10);
+  IO16(0x3c210) = divide_two_integers(IO16(0x3c210),10);
+  IO8(0x42c) = 0;
   return;
 }

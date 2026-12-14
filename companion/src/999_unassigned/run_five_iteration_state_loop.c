@@ -16,30 +16,33 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void run_five_iteration_state_loop(void)
 
 {
-  short sVar1;
+  byte bVar1;
+  short sVar2;
   
-  sVar1 = 5;
-  DAT_0003c028 = 0;
-  _DAT_0003c024 = 0;
+  sVar2 = 5;
+  IO8(0x3c028) = 0;
+  IO16(0x3c024) = 0;
   update_bit7_from_dat_0003c00f();
   clear_three_status_bits();
   clear_bit_5_of_0x3c021_000e3aac();
   clear_status_bits_and_dispatch();
-  DAT_000000d8 = 0;
-  DAT_000000ea = 0x12;
-  DAT_000000ec = 1;
-  DAT_000000db = 0xb;
+  IO8(0xdb) = 0x1f;
+  IO16(0xd8) = 0;
+  IO16(0xea) = 0x7a12;
+  IO16(0xec) = 1;
+  IO8(0xdb) = 0xb;
   set_three_byte_flags_000ecde4();
   do {
-    if (((DAT_0003c02f & 8) == 0) && ((DAT_0003c003 & 0x10) != 0)) {
-      write_two_bit_field_to_dat_0003c008((DAT_0003c028 & 1) << 1);
-      if ((DAT_0003c028 & 3 | 2) == 3) {
+    if (((IO8(0x3c02f) & 8) == 0) && ((IO8(0x3c003) & 0x10) != 0)) {
+      write_two_bit_field_to_dat_0003c008((IO8(0x3c028) & 1) << 1);
+      if ((IO8(0x3c028) & 3 | 2) == 3) {
         clear_bit7_of_dat_00000006();
       }
       else {
@@ -48,7 +51,7 @@ void run_five_iteration_state_loop(void)
     }
     else {
       clear_bit_5_of_0x3c021_000e3aac();
-      if ((DAT_0003c028 & 7) == 7) {
+      if ((IO8(0x3c028) & 7) == 7) {
         clear_bit7_of_dat_00000006();
       }
       else {
@@ -57,13 +60,13 @@ void run_five_iteration_state_loop(void)
     }
     update_low_address_byte_state();
     configure_timer_channels();
-    if ((DAT_0003c030 & 4) == 0) {
-      sVar1 = 5;
+    if ((IO8(0x3c030) & 4) == 0) {
+      sVar2 = 5;
     }
-    else if (sVar1 != 0) {
-      sVar1 = sVar1 + -1;
+    else if (sVar2 != 0) {
+      sVar2 = sVar2 + -1;
     }
-    if ((DAT_0003c025 & 0x3f) == 0x3f) {
+    if ((IO8(0x3c025) & 0x3f) == 0x3f) {
       update_state_flags_and_dispatch();
     }
     update_status_flag_bits_000e8302();
@@ -71,18 +74,24 @@ void run_five_iteration_state_loop(void)
     clear_three_status_bits();
     update_byte_flags_from_condition_bits();
     dispatch_mode_transition_000dfc72(1,0);
-    while ((DAT_000000ed & 0x40) == 0) {
-      do {
-      } while ((DAT_0000004f & 4) == 0);
-      DAT_0000004f = DAT_0000004f & 0xfb;
+    bVar1 = IO8(0xed);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x4f);
+      while ((bVar1 & 4) == 0) {
+        bVar1 = IO8(0x4f);
+      }
+      bVar1 = IO8(0x4f);
+      IO8(0x4f) = bVar1 & 0xfb;
       update_status_flags_and_counters_000de274(1000);
+      bVar1 = IO8(0xed);
     }
-    DAT_000000ed = DAT_000000ed & 0xbf;
-    _DAT_0003c024 = _DAT_0003c024 + 1;
-    _DAT_0003c026 = _DAT_0003c026 + 1;
-    DAT_0003c028 = DAT_0003c028 + 1;
-  } while (sVar1 != 0);
-  DAT_0000004e = 0;
+    bVar1 = IO8(0xed);
+    IO8(0xed) = bVar1 & 0xbf;
+    IO16(0x3c024) = IO16(0x3c024) + 1;
+    IO16(0x3c026) = IO16(0x3c026) + 1;
+    IO8(0x3c028) = IO8(0x3c028) + 1;
+  } while (sVar2 != 0);
+  IO16(0x4e) = 0;
   check_flag_and_call_sub();
   update_bit7_from_dat_0003c00f();
   return;

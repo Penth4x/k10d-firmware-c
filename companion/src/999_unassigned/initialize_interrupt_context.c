@@ -14,42 +14,53 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void initialize_interrupt_context(void)
 
 {
-  uint32_t frm_fffc[16];   /* stock frame slot near fp-0x4 (Ghidra: stack0xfffffffc), reached only through the pointer below */
-  uintptr_t sp;
-  uint8_t *puVar1;
+  uint32_t frm_fffc[16];   /* stock frame slot (Ghidra: stack0xfffffffc), reached only through the pointer below */
+  byte bVar1;
+  undefined1 *puVar2;
   uint in_ps;
   byte in_CF;
   byte in_VF;
-  bool bVar2;
-  byte bVar3;
+  bool bVar3;
   byte bVar4;
+  byte bVar5;
   
+  bVar5 = 0;
   bVar4 = 0;
-  bVar3 = 0;
-  puVar1 = ((uint8_t *)frm_fffc + 32);
+  puVar2 = ((uint8_t *)frm_fffc + 32);
   set_low_seven_bits_of_0x400();
-  DAT_00000062 = 0;
+  IO8(0x62) = 0;
   update_ram_byte_bits(0xb);
-  bVar2 = (DAT_0003c181 & 0x40) == 0;
-  if (bVar2) {
-    bRam00000000 = bRam00000000 & 0xf7 | 7;
-    DAT_0003c00c = DAT_0003c00c & 0xf7 | 7;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 1;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 2;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 4;
+  bVar3 = (IO8(0x3c181) & 0x40) == 0;
+  if (bVar3) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0xf7;
+    IO8(0x3c00c) = IO8(0x3c00c) & 0xf7 | 7;
   }
   else {
-    bRam00000000 = bRam00000000 | 0xf;
-    DAT_0003c00c = DAT_0003c00c | 0xf;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 8;
+    IO8(0x3c00c) = IO8(0x3c00c) | 0xf;
   }
-  *(uint *)(puVar1 + -4) =
-       in_ps & 0xffffffc0 | (uint)(bVar4 & 1) * 0x20 | (uint)(bVar3 & 1) * 0x10 | (uint)bVar2 * 4 |
+  *(uint *)(puVar2 + -4) =
+       in_ps & 0xffffffc0 | (uint)(bVar5 & 1) * 0x20 | (uint)(bVar4 & 1) * 0x10 | (uint)bVar3 * 4 |
        (uint)(in_VF & 1) * 2 | (uint)(in_CF & 1);
-  bRam00000000 = bRam00000000 & 0xbf;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xbf;
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
-  bRam00000000 = bRam00000000 | 0x40;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 | 0x40;
   return;
 }

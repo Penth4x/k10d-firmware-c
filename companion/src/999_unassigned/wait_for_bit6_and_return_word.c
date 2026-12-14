@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -19,15 +20,26 @@ uint wait_for_bit6_and_return_word(void)
 
 {
   byte bVar1;
-  uint uVar2;
+  undefined2 uVar2;
+  undefined2 uVar3;
   
-  uVar2 = _DAT_00000082;
-  bVar1 = DAT_00000079;
-  DAT_00000079 = DAT_00000079 | 0x82;
-  _DAT_00000082 = _DAT_00000082 | 0x82;
-  do {
-  } while ((bVar1 & 0x40) == 0);
-  do {
-  } while ((uVar2 & 0x40) == 0);
-  return _DAT_00000088 << 0x10 | _DAT_00000082;
+  bVar1 = IO8(0x79);
+  IO8(0x79) = bVar1 | 0x80;
+  bVar1 = IO8(0x79);
+  IO8(0x79) = bVar1 | 2;
+  bVar1 = IO8(0x85);
+  IO8(0x85) = bVar1 | 0x80;
+  bVar1 = IO8(0x85);
+  IO8(0x85) = bVar1 | 2;
+  bVar1 = IO8(0x79);
+  while ((bVar1 & 0x40) == 0) {
+    bVar1 = IO8(0x79);
+  }
+  bVar1 = IO8(0x85);
+  while ((bVar1 & 0x40) == 0) {
+    bVar1 = IO8(0x85);
+  }
+  uVar3 = IO16(0x88);
+  uVar2 = IO16(0x82);
+  return CONCAT22(uVar3,uVar2);
 }

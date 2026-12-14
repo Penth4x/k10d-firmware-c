@@ -4,40 +4,49 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000df418(void)
 
 {
-  uint8_t uVar1;
-  uint8_t uVar2;
-  uint8_t uVar3;
+  byte bVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  undefined1 uVar4;
   
-  DAT_0003f362 = 4;
-  DAT_0003f363 = 0xe0;
-  _DAT_0003c81a = 0x180;
-  _DAT_0003c81c = 0x180;
-  _DAT_0003c81e = 0x180;
+  IO8(0x3f362) = 4;
+  IO8(0x3f363) = 0xe0;
+  IO16(0x3c81a) = 0x180;
+  IO16(0x3c81c) = 0x180;
+  IO16(0x3c81e) = 0x180;
   set_bit_1_and_5_in_three_flags();
-  dispatch_three_subcalls((int)_DAT_0003c81a,(int)_DAT_0003c81c,(int)_DAT_0003c81e);
-  uVar3 = DAT_0003f38c;
-  uVar2 = DAT_0003f38a;
-  uVar1 = DAT_0003f388;
-  DAT_0003f388 = 0x4e;
-  DAT_0003f38a = 0x4e;
-  DAT_0003f38c = 0x4e;
+  dispatch_three_subcalls((int)IO16(0x3c81a),(int)IO16(0x3c81c),(int)IO16(0x3c81e));
+  uVar4 = IO8(0x3f38c);
+  uVar3 = IO8(0x3f38a);
+  uVar2 = IO8(0x3f388);
+  IO8(0x3f388) = 0x4e;
+  IO8(0x3f38a) = 0x4e;
+  IO8(0x3f38c) = 0x4e;
   FUN_000ddc7e();
   FUN_000d5642(5);
-  do {
-  } while ((DAT_00000005 & 4) == 0);
-  do {
-  } while ((DAT_00000005 & 4) != 0);
-  DAT_0000000a = DAT_0000000a & 0x7f;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x80;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) == 0) {
+    bVar1 = IO8(0x5);
+  }
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 4) != 0) {
+    bVar1 = IO8(0x5);
+  }
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0x7f;
   dispatch_three_subcalls(0,0,0);
-  DAT_0003f388 = uVar1;
-  DAT_0003f38a = uVar2;
-  DAT_0003f38c = uVar3;
+  IO8(0x3f388) = uVar2;
+  IO8(0x3f38a) = uVar3;
+  IO8(0x3f38c) = uVar4;
   FUN_000ddc7e();
   return;
 }

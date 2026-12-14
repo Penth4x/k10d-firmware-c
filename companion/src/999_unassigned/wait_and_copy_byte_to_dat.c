@@ -14,27 +14,50 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void wait_and_copy_byte_to_dat(uint8_t param_1)
 
 {
-  do {
-  } while ((DAT_00000005 & 1) == 0);
-  do {
-  } while ((DAT_000000c0 & 0x10) == 0);
-  DAT_0003c31a = (char)_DAT_000000c2;
-  do {
-  } while ((DAT_00000005 & 1) != 0);
-  do {
-  } while ((DAT_00000005 & 1) == 0);
-  _DAT_000000c1 = CONCAT13(param_1,_DAT_000000c2);
-  DAT_0000000a = DAT_0000000a & 0xbf;
-  do {
-  } while ((DAT_000000c0 & 0x10) == 0);
-  DAT_0003c284 = (char)_DAT_000000c2;
-  do {
-  } while ((DAT_00000005 & 1) != 0);
+  byte bVar1;
+  
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x40;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 1) == 0) {
+    bVar1 = IO8(0x5);
+  }
+  IO8(0xc1) = 0xf1;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0xbf;
+  bVar1 = IO8(0xc0);
+  while ((bVar1 & 0x10) == 0) {
+    bVar1 = IO8(0xc0);
+  }
+  IO8(0x3c31a) = IO8(0xc1);
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 1) != 0) {
+    bVar1 = IO8(0x5);
+  }
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 0x40;
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 1) == 0) {
+    bVar1 = IO8(0x5);
+  }
+  IO8(0xc1) = param_1;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 & 0xbf;
+  bVar1 = IO8(0xc0);
+  while ((bVar1 & 0x10) == 0) {
+    bVar1 = IO8(0xc0);
+  }
+  IO8(0x3c284) = IO8(0xc1);
+  bVar1 = IO8(0x5);
+  while ((bVar1 & 1) != 0) {
+    bVar1 = IO8(0x5);
+  }
   return;
 }

@@ -17,14 +17,15 @@
 void initialize_state_flags(void)
 
 {
-  DAT_000000d4 = 0;
-  DAT_000000ee = 1;
+  IO8(0xd7) = 0x13;
+  IO16(0xd4) = 0;
+  IO16(0xee) = 1;
   IO16(0xe6) = 0x1964;
-  DAT_0003c206 = 10;
-  if (((DAT_0003c1ed & 8) != 0) && (DAT_0003c447 == '\x04')) {
-    DAT_0003c206 = 0x14;
-    DAT_0003c1ed = DAT_0003c1ed & 0xf7;
+  IO8(0x3c206) = 10;
+  if (((IO8(0x3c1ed) & 8) != 0) && (IO8(0x3c447) == '\x04')) {
+    IO8(0x3c206) = 0x14;
+    IO8(0x3c1ed) = IO8(0x3c1ed) & 0xf7;
   }
-  DAT_000000d7 = 3;
+  IO8(0xd7) = 3;
   return;
 }

@@ -20,40 +20,63 @@
 void write_32_shorts_via_mmio(int param_1)
 
 {
-  int iVar1;
-  int iVar2;
+  byte bVar1;
+  undefined2 uVar2;
+  int iVar3;
+  int iVar4;
   short sStack_1a;
   
   busy_wait_on_mode_flag(0x96);
   sStack_1a = 0;
   do {
-    iVar2 = 0;
+    iVar4 = 0;
     do {
-      _DAT_00000082 = _DAT_00000082 & 0xffff00ff | 2;
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      iVar1 = (uint)(byte)(&DAT_000fbf60)[iVar2] * 4 + sStack_1a * 0x40;
-      DAT_00000079 = DAT_00000079 | 2;
-      *(short *)(iVar1 + param_1) = IO16(0x82);
-      do {
-      } while ((_DAT_00000082 & 0x40) == 0);
-      *(short *)(param_1 + iVar1 + 2) = IO16(0x88);
-      DAT_00000078 = 0;
-      DAT_0000007a = 0x8c;
-      DAT_00000086 = 0x8c;
-      _DAT_00000082 = _DAT_00000082 & 0xffff00ff | 2;
-      do {
-      } while ((DAT_00000079 & 0x40) == 0);
-      DAT_00000079 = DAT_00000079 | 2;
-      *(short *)(param_1 + iVar1 + 0x20) = IO16(0x82);
-      do {
-      } while ((_DAT_00000082 & 0x40) == 0);
-      *(short *)(param_1 + iVar1 + 0x22) = IO16(0x88);
-      _DAT_00000004 =
-           CONCAT13(IO8(0x4) & 0x8f | (&DAT_000fbf68)[iVar2] << 4,_DAT_00000005);
+      IO16(0x78) = 0x3000;
+      IO16(0x7a) = 0xd88c;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      IO16(0x84) = 0;
+      IO16(0x86) = 0xd88c;
+      bVar1 = IO8(0x85);
+      IO8(0x85) = bVar1 | 2;
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      iVar3 = (uint)(byte)(&DAT_000fbf60)[iVar4] * 4 + sStack_1a * 0x40;
+      uVar2 = IO16(0x82);
+      *(undefined2 *)(iVar3 + param_1) = uVar2;
+      bVar1 = IO8(0x85);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x85);
+      }
+      uVar2 = IO16(0x88);
+      *(undefined2 *)(param_1 + iVar3 + 2) = uVar2;
+      IO16(0x78) = 0x3000;
+      IO16(0x7a) = 0xd88c;
+      bVar1 = IO8(0x79);
+      IO8(0x79) = bVar1 | 2;
+      IO16(0x84) = 0;
+      IO16(0x86) = 0xd88c;
+      bVar1 = IO8(0x85);
+      IO8(0x85) = bVar1 | 2;
+      bVar1 = IO8(0x79);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x79);
+      }
+      uVar2 = IO16(0x82);
+      *(undefined2 *)(param_1 + iVar3 + 0x20) = uVar2;
+      bVar1 = IO8(0x85);
+      while ((bVar1 & 0x40) == 0) {
+        bVar1 = IO8(0x85);
+      }
+      uVar2 = IO16(0x88);
+      *(undefined2 *)(param_1 + iVar3 + 0x22) = uVar2;
+      bVar1 = IO8(0x4);
+      IO8(0x4) = bVar1 & 0x8f | (&DAT_000fbf68)[iVar4] << 4;
       busy_wait_on_mode_flag(7);
-      iVar2 = (int)(short)((short)iVar2 + 1);
-    } while (iVar2 < 8);
+      iVar4 = (int)(short)((short)iVar4 + 1);
+    } while (iVar4 < 8);
     sStack_1a = sStack_1a + 1;
   } while (sStack_1a < 4);
   return;

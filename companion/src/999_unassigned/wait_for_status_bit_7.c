@@ -14,35 +14,51 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t wait_for_status_bit_7(void)
 
 {
-  short sVar1;
+  byte bVar1;
+  undefined1 uVar2;
+  short sVar3;
   
-  sVar1 = 4;
+  sVar3 = 4;
   dispatch_on_flag_bits_000e7846();
-  if ((DAT_0003c021 & 0x80) != 0) {
-    if ((DAT_0003f50e & 2) == 0) {
-      DAT_0000000d = DAT_0000000d | 1;
+  if ((IO8(0x3c021) & 0x80) != 0) {
+    if ((IO8(0x3f50e) & 2) == 0) {
+      bVar1 = IO8(0xd);
+      IO8(0xd) = bVar1 | 1;
     }
     else {
-      DAT_0000000d = DAT_0000000d & 0xfe;
+      bVar1 = IO8(0xd);
+      IO8(0xd) = bVar1 & 0xfe;
     }
   }
-  bRam00000000 = bRam00000000 & 0xfe;
-  DAT_0000048c = DAT_0000048c | 0x40;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xfe;
+  bVar1 = IO8(0x48c);
+  IO8(0x48c) = bVar1 | 0x40;
   do {
     dispatch_on_flag_bits_000e7846();
-    sVar1 = sVar1 + -1;
-    DAT_00000481 = 0x91;
-    do {
-    } while ((DAT_0000048c & 0x80) == 0);
-    DAT_0000048c = DAT_0000048c & 0x3f;
-  } while (sVar1 != 0);
-  DAT_00000041 = 0;
-  DAT_00000001 = 0;
-  DAT_00000401 = 0x8f;
-  DAT_00000501 = 0;
+    sVar3 = sVar3 + -1;
+    bVar1 = IO8(0x48c);
+    IO8(0x48c) = bVar1 | 0x40;
+    IO8(0x481) = 0x91;
+    uVar2 = IO8(0x481);
+    uVar2 = IO8(0x481);
+    bVar1 = IO8(0x48c);
+    IO8(0x48c) = bVar1 & 0xbf;
+    bVar1 = IO8(0x48c);
+    while ((bVar1 & 0x80) == 0) {
+      bVar1 = IO8(0x48c);
+    }
+    bVar1 = IO8(0x48c);
+    IO8(0x48c) = bVar1 & 0x7f;
+  } while (sVar3 != 0);
+  IO8(0x41) = 0;
+  IO8(0x1) = 0;
+  IO8(0x401) = 0x8f;
+  IO8(0x501) = 0;
   return 0;
 }

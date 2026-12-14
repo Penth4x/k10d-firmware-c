@@ -13,35 +13,45 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void write_two_byte_status_pair(uint param_1)
 
 {
-  uint uVar1;
-  int iVar2;
+  byte bVar1;
+  uint uVar2;
+  int iVar3;
+  short sVar4;
   
-  if ((DAT_00000484 & 3) == 2) {
+  bVar1 = IO8(0x484);
+  if ((bVar1 & 3) == 2) {
     if (param_1 < 6) {
-      DAT_00000050 = '\0';
+      sVar4 = 0;
     }
     else {
-      DAT_00000050 = (char)param_1 + -4;
+      sVar4 = (short)param_1 + -4;
     }
-    DAT_00000056 = 0x13;
+    IO16(0x50) = sVar4;
+    IO16(0x56) = 0;
+    IO16(0x56) = 0x413;
     do {
-    } while ((DAT_00000057 & 4) == 0);
-    DAT_00000057 = DAT_00000057 & 0xfb;
+      bVar1 = IO8(0x57);
+    } while ((bVar1 & 4) == 0);
+    bVar1 = IO8(0x57);
+    IO8(0x57) = bVar1 & 0xfb;
   }
   else {
-    uVar1 = param_1 + 1 >> 1;
-    iVar2 = uVar1 - 0x18;
-    if (uVar1 < 0x18 || iVar2 == 0) {
-      iVar2 = 0;
+    uVar2 = param_1 + 1 >> 1;
+    iVar3 = uVar2 - 0x18;
+    if (uVar2 < 0x18 || iVar3 == 0) {
+      iVar3 = 0;
     }
-    DAT_00000050 = (char)iVar2;
-    DAT_00000056 = 3;
+    IO16(0x50) = (short)iVar3;
+    IO16(0x56) = 0;
+    IO16(0x56) = 3;
   }
   do {
-  } while ((DAT_00000057 & 4) == 0);
+    bVar1 = IO8(0x57);
+  } while ((bVar1 & 4) == 0);
   return;
 }

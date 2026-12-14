@@ -19,19 +19,30 @@
 void accumulate_ten_sample_values_000ece5c(void)
 
 {
-  DAT_0000042c = DAT_0000042c | 4;
+  byte bVar1;
+  
+  bVar1 = IO8(0x42c);
+  IO8(0x42c) = bVar1 | 4;
   IO16(0x7a) = 0x8223;
-  _DAT_0003c210 = 0;
-  DAT_0003c20f = 0;
+  IO16(0x3c210) = 0;
+  IO8(0x3c20f) = 0;
   do {
-    DAT_00000078 = 0;
-    do {
-    } while ((DAT_00000079 & 0x40) == 0);
-    DAT_00000079 = DAT_00000079 & 0xfd | 0x80;
-    _DAT_0003c212 = (short)_DAT_00000081;
-    _DAT_0003c210 = _DAT_0003c210 + _DAT_0003c212;
-    DAT_0003c20f = DAT_0003c20f + 1;
-  } while (DAT_0003c20f < 10);
-  _DAT_0003c210 = divide_two_integers(_DAT_0003c210,10);
+    IO16(0x78) = 0x2200;
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 | 0x80;
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 | 2;
+    bVar1 = IO8(0x79);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x79);
+    }
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 & 0xfd;
+    bVar1 = IO8(0x81);
+    IO16(0x3c212) = (ushort)bVar1;
+    IO16(0x3c210) = IO16(0x3c210) + IO16(0x3c212);
+    IO8(0x3c20f) = IO8(0x3c20f) + 1;
+  } while (IO8(0x3c20f) < 10);
+  IO16(0x3c210) = divide_two_integers(IO16(0x3c210),10);
   return;
 }

@@ -19,39 +19,53 @@
 uint read_byte_from_fifo(int param_1,uint param_2)
 
 {
+  byte bVar1;
+  
   if (param_1 < 4) {
-    do {
-    } while ((DAT_00000079 & 0x40) == 0);
-    DAT_00000079 = 0;
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 | 0x80;
+    bVar1 = IO8(0x79);
+    IO8(0x79) = bVar1 | 2;
+    bVar1 = IO8(0x79);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x79);
+    }
+    IO8(0x79) = 0;
     if (param_1 == 0) {
-      param_2 = CONCAT22(_DAT_0000007d,_DAT_0000007f);
+      param_2 = IO8(0x7d);
     }
     else if (param_1 == 1) {
-      param_2 = CONCAT22(_DAT_0000007f,_DAT_00000081);
+      param_2 = IO8(0x7f);
     }
     else if (param_1 == 2) {
-      param_2 = CONCAT22(_DAT_00000081,_DAT_00000083);
+      param_2 = IO8(0x81);
     }
     else if (param_1 == 3) {
-      param_2 = (uint)IO8(0x83);
+      param_2 = IO8(0x83);
     }
   }
   else {
-    do {
-    } while ((DAT_00000085 & 0x40) == 0);
-    DAT_00000085 = 0;
+    bVar1 = IO8(0x85);
+    IO8(0x85) = bVar1 | 0x80;
+    bVar1 = IO8(0x85);
+    IO8(0x85) = bVar1 | 2;
+    bVar1 = IO8(0x85);
+    while ((bVar1 & 0x40) == 0) {
+      bVar1 = IO8(0x85);
+    }
+    IO8(0x85) = 0;
     if (param_1 == 4) {
-      param_2 = CONCAT22(_DAT_00000089,_DAT_0000008b);
+      param_2 = IO8(0x89);
     }
     else if (param_1 == 5) {
-      param_2 = CONCAT22(_DAT_0000008b,_DAT_0000008d);
+      param_2 = IO8(0x8b);
     }
     else if (param_1 == 6) {
-      param_2 = CONCAT22(_DAT_0000008d,_DAT_0000008f);
+      param_2 = IO8(0x8d);
     }
     else if (param_1 == 7) {
-      param_2 = CONCAT22(_DAT_0000008f,uRam00000091);
+      param_2 = IO8(0x8f);
     }
   }
-  return param_2 & 0xff;
+  return param_2;
 }
