@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lib911_fcmp.h"
 
 void compute_and_store_two_values(uint32_t *param_1,uint param_2,uint param_3,uint32_t *param_4)
 
@@ -20,8 +21,7 @@ void compute_and_store_two_values(uint32_t *param_1,uint param_2,uint param_3,ui
   
   if ((param_2 != 0) && (param_3 != 0)) {
     iVar1 = return_first_word_1045c514(param_1);
-    cVar8 = '\0';
-    if (iVar1 != 0) {
+      if (iVar1 != 0) {
       uVar2 = read_struct_field_at_offset_4(param_1);
       iVar1 = compute_log2_index(uVar2);
       uVar2 = return_first_word_1045c514(param_1);
@@ -30,8 +30,7 @@ void compute_and_store_two_values(uint32_t *param_1,uint param_2,uint param_3,ui
       uVar2 = negate_signed_integer(param_3);
       uVar5 = negate_signed_integer(param_2);
       uVar6 = compare_version_fields(uVar2,uVar5);
-      pack_lens_fw_update_word(uVar4,uVar6);
-      if (cVar8 == '\x01') {
+      if (lib911_fcmp(uVar4,uVar6) < 0) {   /* stock: call 0x10544534; bc */
         uVar7 = return_first_word_1045c514(param_1);
         iVar1 = compute_log2_index(uVar7);
         uVar4 = compare_version_fields(iVar1,uVar5);

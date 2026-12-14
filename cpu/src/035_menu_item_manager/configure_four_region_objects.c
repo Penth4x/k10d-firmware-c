@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lib911_fcmp.h"
 
 void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src_region_a,uint32_t *src_region_b,
                  uint32_t *src_region_c)
@@ -72,8 +73,7 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     tmp_val = read_struct_field_at_offset_4(src_region_a);
     tmp_i2 = compute_log2_index(tmp_val);
     tmp_val2 = compare_version_fields(tmp_i,tmp_i2);
-    pack_lens_fw_update_word(tmp_val2,0x3f800000);
-    if ((flag_zero | flag_disabled) == 1) {
+    if (lib911_fcmp(tmp_val2,0x3f800000) <= 0) {   /* stock: __cmpf vs 1.0f; bls */
       tmp_val = read_struct_field_at_offset_4(src_region_a);
       tmp_i = compute_log2_index(tmp_val);
       tmp_val2 = compute_float_division(tmp_i,0x3c088889);

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lib911_fcmp.h"
 
 void format_and_register_menu_item_103898da(int menu_id, uint value, void *value_ptr, void *reserved_ptr)
 
@@ -19,51 +20,35 @@ void format_and_register_menu_item_103898da(int menu_id, uint value, void *value
   uint pair_diff;
   void *fmt_arg;
   char *fmt_str;
-  byte zero_flag;
-  byte null_flag;
-  uint64_t float_hi;
   byte local_byte;
 
   alloc_one_byte_if_null_10409cf6(&local_byte);
   fmt_arg = value_ptr;
   pair_diff = compute_pair_difference_10409f4a(&local_byte, value, (uint)value_ptr);
+  /* stock branches on the condition codes __cmpf/__cmpd leave (C = a < b, Z = a == b) */
   if (value == 0) {
     fmt_str = (char *)0x1055986c/*ROM*/;
   }
+  else if (value_ptr == 0) {
+    fmt_str = (char *)0x10559874/*ROM*/;
+  }
+  else if (lib911_fcmp(pair_diff, 0x461c3c00) > 0) {          /* > 9999.0: bls not taken */
+    fmt_str = (char *)0x1055987c/*ROM*/;
+  }
   else {
-    zero_flag = 0;
-    null_flag = value_ptr == 0;
-    if ((bool)null_flag) {
-      fmt_str = (char *)0x10559874/*ROM*/;
+    union { uint32_t u; float f; } fv;
+    fv.u = pair_diff;
+    if ((double)fv.f < 0.1) {                                    /* stock: __ftod; __cmpd vs 0x3fb999999999999a; bnc */
+      fmt_str = (char *)0x10559884/*ROM*/;                      /* < 0.1: bnc not taken */
+    }
+    else if (lib911_fcmp(pair_diff, 0x41200000) < 0) {         /* < 10.0: one decimal */
+      fmt_arg = (void *)count_leading_zeros(pair_diff);         /* __ftoi */
+      reserved_ptr = (void *)((uint)count_leading_zeros(compute_float_division(pair_diff, 0x41200000)) % 10);  /* __mulf */
+      fmt_str = (char *)0x1055988c/*ROM*/;
     }
     else {
-      pack_lens_fw_update_word(pair_diff, 0x461c3c00);
-      if ((zero_flag | null_flag) == 1) {
-        float_hi = convert_signed_byte_to_unsigned(pair_diff);
-        fmt_arg = (void *)0x3fb99999;
-        reserved_ptr = (void *)0x9999999a;
-        compute_lens_fw_block_offset_10544502((uint)((ulonglong)float_hi >> 0x20), (void *)float_hi, 0x3fb99999);
-        if (zero_flag == 0) {
-          pack_lens_fw_update_word(pair_diff, 0x41200000);
-          if (zero_flag == 0) {
-            fmt_arg = (void *)count_leading_zeros(pair_diff);
-            fmt_str = (char *)0x10559898/*ROM*/;
-          }
-          else {
-            fmt_arg = (void *)count_leading_zeros(pair_diff);
-            pair_diff = compute_float_division(pair_diff, 0x41200000);
-            pair_diff = count_leading_zeros(pair_diff);
-            reserved_ptr = (void *)(pair_diff % 10);
-            fmt_str = (char *)0x1055988c/*ROM*/;
-          }
-        }
-        else {
-          fmt_str = (char *)0x10559884/*ROM*/;
-        }
-      }
-      else {
-        fmt_str = (char *)0x1055987c/*ROM*/;
-      }
+      fmt_arg = (void *)count_leading_zeros(pair_diff);
+      fmt_str = (char *)0x10559898/*ROM*/;
     }
   }
   format_string_to_buffer_10545140((uint8_t *)0x800197ab/*SDRAM*/, fmt_str, fmt_arg, reserved_ptr);

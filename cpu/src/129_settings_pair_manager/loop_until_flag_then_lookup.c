@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lib911_fcmp.h"
 
 void loop_until_flag_then_lookup(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint param_5)
 
@@ -26,7 +27,7 @@ void loop_until_flag_then_lookup(uint32_t param_1,uint32_t param_2,uint32_t para
   byte in_ZF;
   
   uVar2 = 0;
-  while (pack_lens_fw_update_word(param_5,0x42c80000), (in_CF | in_ZF) != 1) {
+  while (lib911_fcmp(param_5,0x42c80000) > 0) {   /* stock: __cmpf vs 100.0f; bls exits */
     uVar2 = multiply_fixed_point_values_10544412(uVar2,0x40549fe5);
     param_5 = compute_float_division(param_5,0x3dcccccd);
   }

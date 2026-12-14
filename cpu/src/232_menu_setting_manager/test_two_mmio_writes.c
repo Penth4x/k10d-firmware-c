@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lib911_fcmp.h"
 
 uint32_t test_two_mmio_writes(uint32_t param_1,uint32_t param_2)
 
@@ -20,9 +21,8 @@ uint32_t test_two_mmio_writes(uint32_t param_1,uint32_t param_2)
   uint32_t uVar1;
   char in_CF;
   
-  pack_lens_fw_update_word(0x3d800000,param_2);
   uVar1 = 0;
-  if ((in_CF != '\0') && (pack_lens_fw_update_word(param_2,0x43800000), in_CF != '\0')) {
+  if (lib911_fcmp(0x3d800000,param_2) < 0 && lib911_fcmp(param_2,0x43800000) < 0) {   /* stock: bnc, bnc */
     uVar1 = 1;
   }
   return uVar1;

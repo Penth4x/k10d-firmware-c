@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lib911_fcmp.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -174,8 +175,7 @@ void compute_exposure_adjustment(int param_1)
     iVar6 = compute_log2_index(uVar3);
     iVar11 = compute_log2_index(uVar4);
     uVar8 = compare_version_fields(iVar6,iVar11);
-    pack_lens_fw_update_word(uVar7,uVar8);
-    if (cVar16 == '\x01') {
+    if (lib911_fcmp(uVar7,uVar8) < 0) {   /* stock: call 0x10544534; bc */
       iVar6 = read_struct_field_at_offset_4(puVar5);
       uVar13 = (uint)(iVar6 << 8) / (uint)*(ushort *)(param_1 + 0x50);
       uStack_8c = uVar4;
@@ -185,8 +185,7 @@ void compute_exposure_adjustment(int param_1)
       uVar13 = uVar3;
       uStack_8c = (uint)(iVar6 << 8) / (uint)*(ushort *)(param_1 + 0x50);
     }
-    cVar16 = *(ushort *)(param_1 + 0x32) < 100;
-    if ((*(ushort *)(param_1 + 0x32) == 100) && (pack_lens_fw_update_word(uVar7,uVar8), cVar16 != '\0')) {
+    if ((*(ushort *)(param_1 + 0x32) == 100) && lib911_fcmp(uVar7,uVar8) < 0) {   /* stock: bne; call 0x10544534; bnc */
       auStack_c[0] = 0;
       auStack_c[1] = 0;
       _cfg_48.auStack_48[0] = 1;
