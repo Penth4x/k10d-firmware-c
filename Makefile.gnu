@@ -1,4 +1,7 @@
 # Makefile — K10D firmware via fr30-elf-gcc/as/ld (no Softune). Mode A packed-overlay.
+# -Os (not -O2): GNU .text exceeded the 2MiB code budget (SYSTRAP@0x10a40000) by
+# 6,223B; size-opt closes it. --gc-sections is FORBIDDEN here: it strips
+# dispatch-table-reachable code and would ship a stock/GNU hybrid.
 # Builds ALL cpu/src/*.c + cpu/gen/*.asm, links into gnu-out/firmware_gnu.elf.
 # Outputs go to gnu-out/ (never touches cpu/out/ — the fcc build).
 
@@ -15,7 +18,7 @@ OBJCOPY = $(CROSS)objcopy
 OBJDUMP = $(CROSS)objdump
 
 CODEBASE ?= 0x10840000
-CFLAGS   = -O2 -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
+CFLAGS   = -Os -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
            -fno-aggressive-loop-optimizations \
            -Wno-implicit-function-declaration \
            -Wno-error=incompatible-pointer-types \
@@ -27,7 +30,10 @@ CFLAGS   = -O2 -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -f
            -Wno-error=shift-count-overflow \
            -Wno-error=compare-distinct-pointer-types \
            -I gnu-compat/include -I cpu/include
-GEN      = $(wildcard cpu/gen/*.asm)
+GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
+# lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead
+# compiles the restored decompiled runtime (gnu-compat/runtime/) + C-name
+# shims (gnu-compat/cnames.c) — GNU-side code only, no stock-address jumps.
 CSRC     = $(wildcard cpu/src/*/*.c)
 OUT      = gnu-out
 COBJ     = $(OUT)/obj
@@ -40,8 +46,13 @@ COBJS    = $(patsubst cpu/src/%.c,$(COBJ)/%.o,$(CSRC))
 GENOBJS  = $(patsubst cpu/gen/%.asm,$(GENOBJ)/%.o,$(GEN))
 # libgcc shim (divsi3/modsi3/frv_reg_unset) — this GCC mirror has no libgcc.a
 SHIMOBJ  = $(OUT)/libgcc_shim.o
-# libc shim (strncpy) — freestanding build, no libc
-LIBCOBJ  = $(OUT)/libc_shim.o
+# restored decompiled stock runtime (3583ef12^ bodies, GNU-lane only) + C-name
+# shims for the funcs.h lib911 macros (gnu-compat/cnames.c)
+RUNTIMESRC = $(wildcard gnu-compat/runtime/*.c)
+RUNTIMEOBJ = $(patsubst gnu-compat/runtime/%.c,$(OUT)/runtime/%.o,$(RUNTIMESRC))
+CNAMESOBJ  = $(OUT)/cnames.o
+BRIDGEOBJ  = $(OUT)/softfloat_bridge.o
+ALIASOBJ   = $(OUT)/runtime_aliases.o
 
 .PHONY: all clean link
 all: $(OUT)/firmware_gnu.elf
@@ -54,7 +65,29 @@ $(LIBCOBJ): gnu-compat/libc_shim.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.cmd $(OUT)/syms_linker.inc
+$(OUT)/runtime/%.o: gnu-compat/runtime/%.c gnu-compat/runtime_decls.h
+	@mkdir -p $(dir $@)
+	# self-contained TU: runtime_decls.h replaces funcs.h/globals.h (the lib911
+	# macros would rewrite these function names inside their own definitions)
+	@$(CC) $(CFLAGS) -U__K10D_FUNCS_H__ -Dgnu_runtime_no_funcs -include gnu-compat/runtime_decls.h -ffunction-sections -c -o $@ $<
+
+$(CNAMESOBJ): gnu-compat/cnames.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BRIDGEOBJ): gnu-compat/softfloat_bridge.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -I gnu-compat -c -o $@ $<
+
+$(ALIASOBJ): gnu-compat/runtime_aliases.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -I gnu-compat -c -o $@ $<
+
+$(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ) $(OUT)/link.cmd $(OUT)/syms_linker.inc
+	# LIBCOBJ (libc_shim.c: _strncpy) is NOT linked: the restored runtime body
+	# (copy_string_with_limit.c etc.) + cnames.c shims cover the C names the
+	# funcs.h macros need. No stock-address thunks: Andrew/Ferro veto — the GNU
+	# candidate must not jump into stock bytes; runtime = GNU-side decompiled C.
 	@echo "=== BUILD SUMMARY ==="
 	@echo "C objects:   $(shell find $(COBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(CSRC))"
 	@echo "Gen objects: $(shell find $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(GEN))"
@@ -67,7 +100,7 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.c
 	@# Link all objects — use a RESPONSE FILE (too many for argv)
 	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst; \
 	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst; \
-	echo "$(LIBCOBJ)" >> $(OUT)/objects.lst; \
+	for o in $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ); do echo "$$o" >> $(OUT)/objects.lst; done; \
 	echo "LINKING $$(wc -l < $(OUT)/objects.lst) objects..." ; \
 	{ cat $(OUT)/link.cmd; echo "@$(OUT)/objects.lst"; } > $(OUT)/ldfull.cmd; \
 	$(LD) @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
