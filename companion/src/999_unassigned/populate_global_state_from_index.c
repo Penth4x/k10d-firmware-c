@@ -23,7 +23,7 @@ void populate_global_state_from_index(int param_1)
   bool bVar1;
   byte bVar2;
   int iVar3;
-  char cVar4;
+  signed char cVar4;
   int iVar5;
   uintptr_t sp;
   int aiStack_bc [41];
@@ -60,8 +60,8 @@ void populate_global_state_from_index(int param_1)
   if (((DAT_0003cbef & 0x20) != 0) || (cVar4 = DAT_0003f1bd, (DAT_0003c4dd & 4) != 0)) {
     cVar4 = '\0';
   }
-  DAT_0003cd48 = *(char *)(iVar3 + 0x3f268) + cVar4;
-  DAT_0003cd49 = *(char *)(iVar3 + 0x3f25c) + cVar4;
+  DAT_0003cd48 = *(signed char *)(iVar3 + 0x3f268) + cVar4;
+  DAT_0003cd49 = *(signed char *)(iVar3 + 0x3f25c) + cVar4;
   DAT_0003cd4c = *(uint8_t *)(iVar3 + 0x3f408);
   _DAT_0003cd4a = (ushort)*(byte *)(iVar3 + 0x3f414) << 2;
   DAT_0003cd43 = *(uint8_t *)(iVar3 + 0x3f434);

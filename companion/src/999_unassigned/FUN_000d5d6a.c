@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-char FUN_000d5d6a(void)
+signed char FUN_000d5d6a(void)
 
 {
   byte bVar1;

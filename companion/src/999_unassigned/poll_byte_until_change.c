@@ -20,7 +20,7 @@
 void poll_byte_until_change(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   int iVar2;
   
   cVar1 = DAT_0003c128;

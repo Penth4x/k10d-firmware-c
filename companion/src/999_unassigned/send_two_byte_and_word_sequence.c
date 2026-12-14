@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char send_two_byte_and_word_sequence(uint8_t param_1,uint param_2,int param_3)
+signed char send_two_byte_and_word_sequence(uint8_t param_1,uint param_2,int param_3)
 
 {
   short sVar1;

@@ -49,7 +49,7 @@ void update_two_signed_offsets(int param_1)
       }
     }
     iVar4 = param_1 * 2;
-    *(char *)(iVar4 + 0x3cec0) = (char)iVar6;
+    *(signed char *)(iVar4 + 0x3cec0) = (signed char)iVar6;
     DAT_0003cb80 = 0;
     DAT_0003cbd4 = 0;
     populate_global_state_from_index(param_1);
@@ -69,7 +69,7 @@ void update_two_signed_offsets(int param_1)
         iVar6 = 0x7e;
       }
     }
-    *(char *)(iVar4 + 0x3cec1) = (char)iVar6;
+    *(signed char *)(iVar4 + 0x3cec1) = (signed char)iVar6;
   }
   DAT_0003cb80 = uVar1;
   DAT_0003cbd4 = uVar3;

@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char transmit_bytes_if_enabled(uint param_1,uint8_t *param_2,uint param_3)
+signed char transmit_bytes_if_enabled(uint param_1,uint8_t *param_2,uint param_3)
 
 {
   bool bVar1;

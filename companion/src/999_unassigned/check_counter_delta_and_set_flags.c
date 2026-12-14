@@ -37,12 +37,12 @@ void check_counter_delta_and_set_flags(int param_1)
   if (param_1 == 1) {
     if ((DAT_0003c58a & 8) != 0) {
       DAT_0003c58a = DAT_0003c58a | 0x10;
-      DAT_0003c564 = (char)_DAT_0003c58e - DAT_0003c565;
+      DAT_0003c564 = (signed char)_DAT_0003c58e - DAT_0003c565;
       update_state_pointer();
     }
     if ((DAT_0003c58a & 4) != 0) {
       DAT_0003c58a = DAT_0003c58a | 0x20;
-      DAT_0003c564 = (char)_DAT_0003c58e - DAT_0003c565;
+      DAT_0003c564 = (signed char)_DAT_0003c58e - DAT_0003c565;
       update_state_pointer();
     }
   }
@@ -54,7 +54,7 @@ void check_counter_delta_and_set_flags(int param_1)
     }
     if ((DAT_0003c58a & 0x40) != 0) {
       DAT_0003c58a = DAT_0003c58a | 2;
-      DAT_0003c565 = (char)_DAT_0003c58e - DAT_0003c564;
+      DAT_0003c565 = (signed char)_DAT_0003c58e - DAT_0003c564;
       update_byte_from_two_callees();
     }
   }

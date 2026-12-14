@@ -90,6 +90,6 @@ void adjust_scroll_position(int param_1)
       uVar1 = (uint)DAT_0003c577;
     }
   }
-  DAT_0003c481 = (char)uVar1;
+  DAT_0003c481 = (signed char)uVar1;
   return;
 }

@@ -69,6 +69,6 @@ uint compute_clamped_offset_value_000ce91c(void)
       uVar2 = 0x7f;
     }
   }
-  DAT_0003ce88 = (char)uVar2;
+  DAT_0003ce88 = (signed char)uVar2;
   return uVar2 & 0xff;
 }

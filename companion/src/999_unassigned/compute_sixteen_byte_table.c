@@ -19,7 +19,7 @@
 void compute_sixteen_byte_table(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   
   if (DAT_0003c25b == '\x01') {
     cVar1 = unsigned_divide((uint)DAT_0003f3e8 * 0x3b6,1000);

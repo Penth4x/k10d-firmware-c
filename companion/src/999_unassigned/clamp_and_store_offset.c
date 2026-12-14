@@ -29,6 +29,6 @@ uint clamp_and_store_offset(int param_1)
       uVar1 = -uVar2;
     }
   }
-  DAT_0003cd5e = (char)param_1;
+  DAT_0003cd5e = (signed char)param_1;
   return uVar1;
 }

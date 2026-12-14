@@ -19,8 +19,8 @@
 int reset_state_by_mode(uint16_t param_1,int param_2)
 
 {
-  char cVar1;
-  char cVar2;
+  signed char cVar1;
+  signed char cVar2;
   int iVar3;
   short sStack_1e;
   

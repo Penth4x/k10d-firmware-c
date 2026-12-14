@@ -38,7 +38,7 @@ void compute_and_store_two_byte_result(void)
     DAT_0003c4d7 = DAT_0003c4d7 | 0x80;
     uVar1 = clamp_value_and_set_flags_000c6682(uVar2,0x1c,uVar3);
   }
-  DAT_0003c565 = (char)uVar2;
-  DAT_0003c564 = (char)uVar1;
+  DAT_0003c565 = (signed char)uVar2;
+  DAT_0003c564 = (signed char)uVar1;
   return;
 }

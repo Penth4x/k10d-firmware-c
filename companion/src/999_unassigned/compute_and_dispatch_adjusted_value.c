@@ -25,8 +25,8 @@ void compute_and_dispatch_adjusted_value(void)
   int iVar2;
   
   if (((((IO8(0x3f2c6) == 0) || ((IO8(0x3ce08) & 1) != 0)) || ((IO8(0x3ce01) & 8) == 0)) ||
-      (IO16(0x3cef4) != 0)) || (((IO8(0x3c114) & 8) == 0 && (-1 < (char)IO8(0x3f2c6))))) {
-    if (((IO8(0x3c114) & 8) == 0) && (-1 < (char)IO8(0x3f2c6))) {
+      (IO16(0x3cef4) != 0)) || (((IO8(0x3c114) & 8) == 0 && (-1 < (signed char)IO8(0x3f2c6))))) {
+    if (((IO8(0x3c114) & 8) == 0) && (-1 < (signed char)IO8(0x3f2c6))) {
       IO16(0x3cef4) = 0;
     }
   }

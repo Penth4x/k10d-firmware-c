@@ -18,7 +18,7 @@
 void pack_status_byte_fields(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   byte bVar2;
   
   DAT_0003c37c = DAT_0003c471 & 0xf;

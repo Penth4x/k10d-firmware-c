@@ -158,7 +158,7 @@ void sample_eight_channel_min_max_000e267a(void)
         do {
           uVar1 = *(ushort *)(uVar7 * 2 + 0x3c740);
           if (uVar1 < uVar6) {
-            IO8(0x3c051) = (char)uVar7 - (char)IO16(0x3c052);
+            IO8(0x3c051) = (signed char)uVar7 - (signed char)IO16(0x3c052);
             uVar6 = uVar1;
           }
           uVar7 = uVar7 + 1 & 0xffff;
@@ -171,7 +171,7 @@ void sample_eight_channel_min_max_000e267a(void)
         do {
           uVar1 = *(ushort *)(uVar7 * 2 + 0x3c740);
           if (uVar1 < uVar6) {
-            IO8(0x3c051) = (char)IO16(0x3c052) - (char)uVar7;
+            IO8(0x3c051) = (signed char)IO16(0x3c052) - (signed char)uVar7;
             uVar6 = uVar1;
           }
           uVar7 = uVar7 - 1 & 0xffff;

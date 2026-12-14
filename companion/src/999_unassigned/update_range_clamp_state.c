@@ -37,7 +37,7 @@ void update_range_clamp_state(void)
       }
       else {
         uVar1 = call_callee_with_fixed_args((uint)DAT_0003c480);
-        DAT_0003c564 = (char)uVar1;
+        DAT_0003c564 = (signed char)uVar1;
         DAT_0003c564 = clamp_value_to_max(uVar1 & 0xff);
         check_counter_delta_and_set_flags(2);
         update_state_pointer();

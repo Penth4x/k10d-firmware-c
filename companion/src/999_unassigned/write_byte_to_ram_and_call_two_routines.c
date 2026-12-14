@@ -33,7 +33,7 @@ void write_byte_to_ram_and_call_two_routines(int param_1,uint param_2)
   IO8(0x420) = 0;
   if (param_1 < 0xd) {
     if (param_1 != 5) {
-      (&DAT_0003c001)[param_1] = (char)param_2;
+      (&DAT_0003c001)[param_1] = (signed char)param_2;
       unaff_r11 = param_2 & 0xf;
       bStack_19 = (byte)((int)(param_2 & 0xf0) >> 4);
     }

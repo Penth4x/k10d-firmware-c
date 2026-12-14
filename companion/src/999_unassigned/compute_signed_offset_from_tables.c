@@ -59,7 +59,7 @@ uint compute_signed_offset_from_tables(int param_1,uint param_2)
     iVar3 = param_2 - uVar2;
   }
   uVar2 = iVar5 * uVar4 * iVar3 >> 10;
-  if ((char)(bVar1 + bVar6) == '\x01') {
+  if ((signed char)(bVar1 + bVar6) == '\x01') {
     uVar2 = -uVar2;
   }
   return uVar2;

@@ -38,7 +38,7 @@ uint32_t clear_flag_and_reset_state(void)
     IO8(0x13e) = bVar2 & 0x7f;
     IO16(0x13a) = 0x3c0;
     IO16(0x13c) = 0x2f;
-    bVar4 = (char)IO8(0x3c193) < '\0';
+    bVar4 = (signed char)IO8(0x3c193) < '\0';
     IO8(0x3c193) = bVar1;
     if (bVar4) {
       check_flag_and_call_subroutine_000f05d4();
@@ -54,7 +54,7 @@ uint32_t clear_flag_and_reset_state(void)
   IO8(0x13e) = bVar2 & 0x7f;
   IO16(0x13a) = 0x3c0;
   IO16(0x13c) = 0x2f;
-  bVar4 = (char)IO8(0x3c193) < '\0';
+  bVar4 = (signed char)IO8(0x3c193) < '\0';
   IO8(0x3c193) = bVar1;
   if (bVar4) {
     check_flag_and_call_subroutine_000f05d4();

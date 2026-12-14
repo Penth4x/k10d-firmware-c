@@ -19,7 +19,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-char initialize_state_variables_000e0f4a(void)
+signed char initialize_state_variables_000e0f4a(void)
 
 {
   byte bVar1;

@@ -23,7 +23,7 @@ void lookup_next_byte_in_table(uint8_t *param_1)
   uVar1 = 0;
   if (DAT_0003cd62 != 0) {
     do {
-      if (*(char *)(uVar1 + _DAT_0003cd68) == DAT_0003cd63) {
+      if (*(signed char *)(uVar1 + _DAT_0003cd68) == DAT_0003cd63) {
         *param_1 = *(uint8_t *)(_DAT_0003cd68 + uVar1 + 1);
         return;
       }

@@ -35,7 +35,7 @@ void adjust_clamped_value_and_notify(void)
     }
     if ((DAT_0003c581 & 0x40) == 0) {
       if (bVar1) {
-        DAT_0003c566 = DAT_0003c566 + (char)iVar3;
+        DAT_0003c566 = DAT_0003c566 + (signed char)iVar3;
         if (DAT_0003c3ae < DAT_0003c566) {
           DAT_0003c566 = DAT_0003c3ae;
           DAT_0003c581 = DAT_0003c581 | 4;

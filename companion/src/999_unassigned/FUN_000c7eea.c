@@ -30,9 +30,9 @@ void FUN_000c7eea(int param_1)
       check_counter_delta_and_set_flag(2);
       if (((DAT_0003c58a & 0x40) != 0) || ((DAT_0003c58a & 0x80) != 0)) {
         uVar2 = FUN_000c66b0((uint)DAT_0003c564);
-        DAT_0003c565 = (char)uVar2;
+        DAT_0003c565 = (signed char)uVar2;
         uVar2 = dispatch_based_on_flag(uVar2 & 0xff);
-        DAT_0003c481 = (char)uVar2;
+        DAT_0003c481 = (signed char)uVar2;
         DAT_0003c480 = clamp_value_to_range_000d9ac0(uVar2 & 0xff,DAT_0003c576,DAT_0003c577);
         DAT_0003c481 = DAT_0003c480;
         DAT_0003c565 = DAT_0003c480;

@@ -34,10 +34,10 @@ void compute_position_deltas(void)
   ushort uVar10;
   ushort uVar11;
   int iVar8;
-  char cVar13;
+  signed char cVar13;
   uint uVar14;
   int iVar15;
-  char cVar16;
+  signed char cVar16;
   uint uVar17;
   uint uVar18;
   uint uStack_28;

@@ -27,6 +27,6 @@ void map_mode_byte_to_value(void)
   else {
     DAT_0003c05a = 0x50;
   }
-  DAT_0003c05b = (char)((int)(uint)DAT_0003c05a >> 1);
+  DAT_0003c05b = (signed char)((int)(uint)DAT_0003c05a >> 1);
   return;
 }

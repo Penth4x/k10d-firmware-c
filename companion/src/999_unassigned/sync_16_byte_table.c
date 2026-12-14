@@ -23,7 +23,7 @@ void sync_16_byte_table(int param_1)
   if (param_1 == 0) {
     uVar1 = 0;
     do {
-      if (*(char *)(uVar1 + 0x3c4e0) != (&DAT_0003c4b0)[uVar1]) {
+      if (*(signed char *)(uVar1 + 0x3c4e0) != (&DAT_0003c4b0)[uVar1]) {
         select_entry_and_apply(uVar1);
         *(uint8_t *)(uVar1 + 0x3c4e0) = (&DAT_0003c4b0)[uVar1];
       }

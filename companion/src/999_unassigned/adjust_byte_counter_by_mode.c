@@ -17,7 +17,7 @@
 void adjust_byte_counter_by_mode(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   int iVar2;
   
   cVar1 = DAT_0003cc93;
@@ -42,7 +42,7 @@ void adjust_byte_counter_by_mode(void)
     if (iVar2 < 0) {
       iVar2 = -iVar2;
     }
-    DAT_0003cc93 = cVar1 - (char)iVar2;
+    DAT_0003cc93 = cVar1 - (signed char)iVar2;
   }
   return;
 }

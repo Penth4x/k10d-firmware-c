@@ -23,6 +23,6 @@ int decrement_byte_counter(void)
   else {
     iVar1 = DAT_0003c45d - 1;
   }
-  DAT_0003c45d = (char)iVar1;
+  DAT_0003c45d = (signed char)iVar1;
   return iVar1;
 }

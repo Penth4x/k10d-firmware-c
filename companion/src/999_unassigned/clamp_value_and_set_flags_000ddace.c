@@ -51,7 +51,7 @@ void clamp_value_and_set_flags_000ddace(int param_1)
   if ((DAT_0003f36d & 1) != 0) {
     iVar1 = 0;
   }
-  DAT_0000012c = (char)iVar1;
+  DAT_0000012c = (signed char)iVar1;
   DAT_00000008 = DAT_00000008 & 0xef | (local_5 & 1) << 4;
   return;
 }

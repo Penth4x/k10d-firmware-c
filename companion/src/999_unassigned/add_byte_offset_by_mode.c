@@ -22,26 +22,26 @@ uint add_byte_offset_by_mode(uint param_1,int param_2)
   
   uVar2 = param_1 & 7;
   if (param_2 == 0) {
-    iVar1 = (int)(char)((uint8_t *)&DAT_000fc854)[uVar2];
+    iVar1 = (int)(signed char)((uint8_t *)&DAT_000fc854)[uVar2];
   }
   else if (param_2 == 1) {
     if ((int)param_1 < 0x41) {
-      iVar1 = (int)(char)((uint8_t *)&DAT_000fc85c)[uVar2];
+      iVar1 = (int)(signed char)((uint8_t *)&DAT_000fc85c)[uVar2];
     }
     else {
-      iVar1 = (int)(char)((uint8_t *)&DAT_000fc864)[uVar2];
+      iVar1 = (int)(signed char)((uint8_t *)&DAT_000fc864)[uVar2];
     }
   }
   else if (param_2 == 2) {
-    if ((char)param_1 < '\x01') {
-      iVar1 = (int)(char)((uint8_t *)&DAT_000fc85c)[uVar2];
+    if ((signed char)param_1 < '\x01') {
+      iVar1 = (int)(signed char)((uint8_t *)&DAT_000fc85c)[uVar2];
     }
     else {
-      iVar1 = (int)(char)((uint8_t *)&DAT_000fc864)[uVar2];
+      iVar1 = (int)(signed char)((uint8_t *)&DAT_000fc864)[uVar2];
     }
   }
   else {
-    iVar1 = (int)(char)((uint8_t *)&DAT_000fc864)[uVar2];
+    iVar1 = (int)(signed char)((uint8_t *)&DAT_000fc864)[uVar2];
   }
   return param_1 + iVar1 & 0xff;
 }

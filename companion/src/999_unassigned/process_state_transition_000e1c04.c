@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-char process_state_transition_000e1c04(void)
+signed char process_state_transition_000e1c04(void)
 
 {
   byte bVar1;

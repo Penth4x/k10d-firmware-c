@@ -61,7 +61,7 @@ void compute_max_pair_diff(void)
   else {
     DAT_0003cb80 = DAT_0003cb80 & 0xfb;
   }
-  DAT_0003ccd6 = (char)iVar7;
+  DAT_0003ccd6 = (signed char)iVar7;
   _DAT_0003ccd8 = (short)uVar1;
   return;
 }

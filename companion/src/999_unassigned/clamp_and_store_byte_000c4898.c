@@ -26,6 +26,6 @@ void clamp_and_store_byte_000c4898(void)
   if (0xff < sVar1) {
     sVar1 = 0xff;
   }
-  DAT_0003c189 = (char)sVar1;
+  DAT_0003c189 = (signed char)sVar1;
   return;
 }

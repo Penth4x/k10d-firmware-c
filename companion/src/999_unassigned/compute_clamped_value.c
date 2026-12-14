@@ -18,7 +18,7 @@ void compute_clamped_value(void)
   
   if ((DAT_0003c589 & 0x20) == 0) {
     uVar1 = compute_and_write_scaled_value();
-    DAT_0003c570 = (char)uVar1 - 8;
+    DAT_0003c570 = (signed char)uVar1 - 8;
   }
   else {
     DAT_0003c570 = 0x1c;

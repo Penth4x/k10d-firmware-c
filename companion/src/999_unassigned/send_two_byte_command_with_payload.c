@@ -17,7 +17,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_t *param_3,short param_4)
+signed char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_t *param_3,short param_4)
 
 {
   byte bVar1;
@@ -51,7 +51,7 @@ char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_t *para
       }
       if (iVar3 == 0) {
         wait_and_write_byte_000e0fec(param_1 & 0xff);
-        wait_and_write_byte_000e0fec((char)param_2);
+        wait_and_write_byte_000e0fec((signed char)param_2);
         bVar1 = IO8(0x0);
         IO8(0x0) = bVar1 & 0xf7;
         if (uStack_28 == 0x80) {

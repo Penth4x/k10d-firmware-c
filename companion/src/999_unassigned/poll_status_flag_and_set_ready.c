@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char poll_status_flag_and_set_ready(void)
+signed char poll_status_flag_and_set_ready(void)
 
 {
   if (DAT_0003c122 == '\0') {

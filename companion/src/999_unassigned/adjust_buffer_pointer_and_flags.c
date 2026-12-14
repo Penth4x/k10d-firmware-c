@@ -29,7 +29,7 @@ void adjust_buffer_pointer_and_flags(void)
       iVar2 = compute_and_flag_delta(1);
       if (iVar2 != 0) {
         DAT_0003c58a = DAT_0003c58a & 0xf3;
-        DAT_0003c564 = DAT_0003c564 + (char)iVar2;
+        DAT_0003c564 = DAT_0003c564 + (signed char)iVar2;
         DAT_0003c564 = clamp_value_to_range_000d9ac0(DAT_0003c564,0x1c,0xa4);
         uVar1 = FUN_000c66b0((uint)DAT_0003c564);
         DAT_0003c565 = (uint8_t)uVar1;
@@ -38,7 +38,7 @@ void adjust_buffer_pointer_and_flags(void)
     }
     else if (((DAT_0003c58a & 8) != 0) && (iVar2 = compute_and_flag_delta(1), iVar2 != 0)) {
       DAT_0003c58a = DAT_0003c58a & 0xf3;
-      DAT_0003c564 = DAT_0003c564 + (char)iVar2;
+      DAT_0003c564 = DAT_0003c564 + (signed char)iVar2;
       DAT_0003c564 = clamp_value_to_range_000d9ac0(DAT_0003c564,0x1c,0xa4);
       uVar1 = FUN_000c66b0((uint)DAT_0003c564);
       DAT_0003c565 = (uint8_t)uVar1;

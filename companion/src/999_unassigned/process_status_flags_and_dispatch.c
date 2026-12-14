@@ -56,7 +56,7 @@ uint32_t process_status_flags_and_dispatch(void)
         uVar3 = dispatch_state_change_request(1);
       }
     }
-    else if ((((char)DAT_0003cfc7 < '\0') && ((DAT_0003cbef & 0x40) != 0)) ||
+    else if ((((signed char)DAT_0003cfc7 < '\0') && ((DAT_0003cbef & 0x40) != 0)) ||
             ((DAT_0003cb80 & 8) == 0)) {
       DAT_0003cfc7 = 0;
     }

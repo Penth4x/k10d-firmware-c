@@ -22,7 +22,7 @@ void adjust_clamped_offset_value_000c22d2(void)
 
 {
   int iVar1;
-  char cVar2;
+  signed char cVar2;
   
   DAT_0003c581 = DAT_0003c581 & 0xef;
   if (((((DAT_0003c410 & 0x40) != 0) && ((DAT_0003c4de & 2) == 0)) && ((DAT_0003c582 & 4) == 0)) &&
@@ -36,7 +36,7 @@ void adjust_clamped_offset_value_000c22d2(void)
     case '\0':
     case '\x01':
       if ((int)(uint)DAT_0003c564 < iVar1) {
-        cVar2 = (char)iVar1 - DAT_0003c564;
+        cVar2 = (signed char)iVar1 - DAT_0003c564;
         DAT_0003c581 = DAT_0003c581 | 0x10;
       }
       else {
@@ -54,7 +54,7 @@ void adjust_clamped_offset_value_000c22d2(void)
     case '\x0f':
     case '\x10':
       if ((int)(uint)DAT_0003c564 < iVar1) {
-        cVar2 = (char)iVar1 - DAT_0003c564;
+        cVar2 = (signed char)iVar1 - DAT_0003c564;
         DAT_0003c581 = DAT_0003c581 | 0x10;
       }
       else {
@@ -67,7 +67,7 @@ void adjust_clamped_offset_value_000c22d2(void)
         cVar2 = '\0';
       }
       else {
-        cVar2 = (DAT_0003c564 + DAT_0003c565) - (char)_DAT_0003c562;
+        cVar2 = (DAT_0003c564 + DAT_0003c565) - (signed char)_DAT_0003c562;
         DAT_0003c581 = DAT_0003c581 | 0x10;
       }
       break;

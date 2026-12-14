@@ -18,7 +18,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-char set_flag_and_dispatch(uint8_t param_1)
+signed char set_flag_and_dispatch(uint8_t param_1)
 
 {
   byte bVar1;

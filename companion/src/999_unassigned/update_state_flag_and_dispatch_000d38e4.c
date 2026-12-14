@@ -45,13 +45,13 @@ uint32_t update_state_flag_and_dispatch_000d38e4(uint32_t param_1)
     if (((DAT_0003cb80 & 2) == 0) || ((DAT_0003cb80 & 0x40) != 0)) {
       if (((DAT_0003cbd4 & 2) == 0) &&
          (((DAT_0003cb80 & 0x40) == 0 && ((DAT_0003cbd4 & 0x20) == 0)))) {
-        DAT_0003cc95 = (char)param_1;
+        DAT_0003cc95 = (signed char)param_1;
         update_status_word_and_payload();
       }
     }
     else {
       uVar5 = 3;
-      DAT_0003cc95 = (char)param_1;
+      DAT_0003cc95 = (signed char)param_1;
     }
   }
   return uVar5;

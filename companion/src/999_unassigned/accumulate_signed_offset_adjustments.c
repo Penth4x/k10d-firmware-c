@@ -21,12 +21,12 @@
 void accumulate_signed_offset_adjustments(void)
 
 {
-  char *pcVar1;
+  signed char *pcVar1;
   short sVar3;
   uint uVar2;
   int iVar4;
   uint uVar5;
-  char cVar6;
+  signed char cVar6;
   int iVar7;
   int iVar8;
   
@@ -36,11 +36,11 @@ void accumulate_signed_offset_adjustments(void)
     iVar8 = 0;
     iVar4 = 0;
     do {
-      pcVar1 = (char *)(iVar4 + 0x3f1a0);
+      pcVar1 = (signed char *)(iVar4 + 0x3f1a0);
       cVar6 = DAT_0003c12b;
       if (((*pcVar1 != '\x01') && (cVar6 = DAT_0003c12a, *pcVar1 != '\x02')) &&
          (cVar6 = DAT_0003c113, *pcVar1 != '\x04')) break;
-      if ((*(char *)(iVar4 + 0x3f1a1) != '\0') && (*(char *)(iVar4 + 0x3f1a1) == cVar6)) {
+      if ((*(signed char *)(iVar4 + 0x3f1a1) != '\0') && (*(signed char *)(iVar4 + 0x3f1a1) == cVar6)) {
         iVar7 = iVar7 + ((int)*(short *)(iVar8 * 4 + 0x3f1a2) >> 2);
         break;
       }

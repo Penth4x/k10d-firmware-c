@@ -22,7 +22,7 @@ void poll_input_and_timeout_loop(void)
 
 {
   int iVar1;
-  char cVar2;
+  signed char cVar2;
   
   initialize_state_flags();
   cVar2 = '\0';

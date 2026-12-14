@@ -24,14 +24,14 @@ void update_status_flags_and_counters_000cdcf4(void)
   uint16_t uVar2;
   short sVar3;
   bool bVar4;
-  char cVar5;
+  signed char cVar5;
   
   sVar3 = _DAT_0003ce60;
   uVar2 = _DAT_0003ce18;
   uVar1 = _DAT_0003cc30;
   DAT_0003ce07 = DAT_0003ce07 | 1;
   reset_state_and_dispatch();
-  DAT_0003ce14 = (char)_DAT_0003ce18 - (char)uVar2;
+  DAT_0003ce14 = (signed char)_DAT_0003ce18 - (signed char)uVar2;
   DAT_0003ce07 = DAT_0003ce07 & 0xfe;
   update_indexed_counter_state();
   accumulate_signed_offsets();

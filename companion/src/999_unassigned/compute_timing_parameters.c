@@ -312,6 +312,6 @@ ushort compute_timing_parameters(short param_1)
   uVar12 = clamp_value_to_range_000d9ac0(iVar14,0xfffffff8,0xe);
   uVar8 = uStack_34;
   *puVar16 = (int)param_1;
-  store_four_bytes_to_dat_block((char)iVar3,(char)uVar8,uVar12,(char)iVar15,(short)*puVar16);
+  store_four_bytes_to_dat_block((signed char)iVar3,(signed char)uVar8,uVar12,(signed char)iVar15,(short)*puVar16);
   return uStack_38;
 }

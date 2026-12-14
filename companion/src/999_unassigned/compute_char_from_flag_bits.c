@@ -17,13 +17,13 @@
 void compute_char_from_flag_bits(void)
 
 {
-  DAT_0003c575 = (char)((DAT_0003c109 & 0xf0) >> 2) + 'D';
+  DAT_0003c575 = (signed char)((DAT_0003c109 & 0xf0) >> 2) + 'D';
   if ((DAT_0003c118 & 0x20) == 0x20) {
     if ((DAT_0003c118 & 0x10) == 0x10) {
-      DAT_0003c575 = DAT_0003c575 - (char)((DAT_0003c11e & 0x30) >> 4);
+      DAT_0003c575 = DAT_0003c575 - (signed char)((DAT_0003c11e & 0x30) >> 4);
     }
     else {
-      DAT_0003c575 = (char)((DAT_0003c11e & 0x30) >> 4) + DAT_0003c575;
+      DAT_0003c575 = (signed char)((DAT_0003c11e & 0x30) >> 4) + DAT_0003c575;
     }
   }
   else if ((DAT_0003c582 & 1) == 0) {

@@ -52,7 +52,7 @@ void update_global_flag_bytes(int param_1)
   if ((DAT_0003f36d & 1) != 0) {
     iVar1 = 0;
   }
-  DAT_00000124 = (char)iVar1;
+  DAT_00000124 = (signed char)iVar1;
   DAT_00000008 = DAT_00000008 & 0xf7 | (local_5 & 1) << 3;
   return;
 }

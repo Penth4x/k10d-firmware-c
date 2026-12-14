@@ -21,7 +21,7 @@ void update_state_flags_and_offset(uint16_t param_1)
 {
   uint uVar1;
   int iVar2;
-  char cVar3;
+  signed char cVar3;
   
   if ((DAT_0003c128 & 0x40) == 0) {
     DAT_0000005e = 0x92;

@@ -22,7 +22,7 @@ void adjust_clamped_offset_value_000c7cfa(int param_1)
 {
   byte bVar1;
   byte bVar2;
-  char cVar3;
+  signed char cVar3;
   
   if (param_1 < 1) {
     if ((((param_1 < 0) &&
@@ -45,7 +45,7 @@ void adjust_clamped_offset_value_000c7cfa(int param_1)
       }
       param_1 = -param_1;
       if ((bVar2 & 3) == 3) {
-        cVar3 = *(char *)((int)&DAT_000fa1e8 + param_1 + 3);
+        cVar3 = *(signed char *)((int)&DAT_000fa1e8 + param_1 + 3);
       }
       else if ((bVar2 & 3) == 0) {
         cVar3 = ((uint8_t *)&DAT_000fa1f1)[param_1];
@@ -80,7 +80,7 @@ void adjust_clamped_offset_value_000c7cfa(int param_1)
       cVar3 = ((uint8_t *)&DAT_000fa1f1)[param_1];
     }
     else {
-      cVar3 = *(char *)((int)&DAT_000fa1e8 + param_1 + 3);
+      cVar3 = *(signed char *)((int)&DAT_000fa1e8 + param_1 + 3);
     }
     bVar2 = bVar1 + cVar3;
     if (DAT_0003c578 <= (byte)(bVar1 + cVar3)) {

@@ -19,7 +19,7 @@ void transform_four_byte_blocks(int param_1,int param_2)
 
 {
   byte bVar1;
-  char cVar2;
+  signed char cVar2;
   short sVar3;
   short sVar4;
   uint8_t uVar5;
@@ -30,25 +30,25 @@ void transform_four_byte_blocks(int param_1,int param_2)
   uStack_1c = 4;
   do {
     bVar1 = *(byte *)(iVar6 + param_1);
-    cVar2 = *(char *)(iVar6 + 0x3c540);
+    cVar2 = *(signed char *)(iVar6 + 0x3c540);
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);
     *(uint8_t *)(iVar6 + param_2) = uVar5;
     bVar1 = *(byte *)(param_1 + iVar6 + 1);
-    cVar2 = *(char *)(iVar6 + 0x3c541);
+    cVar2 = *(signed char *)(iVar6 + 0x3c541);
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);
     *(uint8_t *)(param_2 + iVar6 + 1) = uVar5;
     bVar1 = *(byte *)(param_1 + iVar6 + 2);
-    cVar2 = *(char *)(iVar6 + 0x3c542);
+    cVar2 = *(signed char *)(iVar6 + 0x3c542);
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);
     *(uint8_t *)(param_2 + iVar6 + 2) = uVar5;
     bVar1 = *(byte *)(param_1 + iVar6 + 3);
-    cVar2 = *(char *)(iVar6 + 0x3c543);
+    cVar2 = *(signed char *)(iVar6 + 0x3c543);
     sVar3 = read_shifted_status_field();
     sVar4 = compute_buffer_overflow_delta();
     uVar5 = clamp_value_to_range_000d9ac0((int)(short)(((ushort)bVar1 + (short)cVar2 + sVar3) - sVar4),0,0xff);

@@ -21,6 +21,6 @@ void clamp_and_store_byte_000d2730(void)
   if ((10 < DAT_0003ccd6) && (uVar1 = DAT_0003cd47 - 0x10, DAT_0003ccd6 < uVar1)) {
     uVar1 = (uint)DAT_0003ccd6;
   }
-  DAT_0003cc92 = (char)uVar1 + -2;
+  DAT_0003cc92 = (signed char)uVar1 + -2;
   return;
 }

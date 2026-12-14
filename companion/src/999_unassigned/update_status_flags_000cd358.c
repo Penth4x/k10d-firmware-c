@@ -89,7 +89,7 @@ LAB_000cd476:
   else {
     DAT_0003ce8c = 0xff;
   }
-  DAT_0003ce8d = (char)((ushort)_DAT_0003cf2e >> 8);
+  DAT_0003ce8d = (signed char)((ushort)_DAT_0003cf2e >> 8);
   DAT_0003ce06 = DAT_0003ce06 & 0xef;
   return;
 }

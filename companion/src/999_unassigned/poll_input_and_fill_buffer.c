@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,uint8_t *param_3,short param_4)
+signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,uint8_t *param_3,short param_4)
 
 {
   byte bVar1;
@@ -48,7 +48,7 @@ char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,uint8_t *param_3,sh
         iVar4 = wait_for_flag_and_set_state_000e1d48(5);
       }
       if (iVar4 == 0) {
-        wait_and_write_byte_000e0fec((char)param_1);
+        wait_and_write_byte_000e0fec((signed char)param_1);
         wait_and_write_byte_000e0fec(param_2);
         bVar1 = IO8(0x0);
         IO8(0x0) = bVar1 | 8;

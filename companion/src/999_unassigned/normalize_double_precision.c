@@ -116,7 +116,7 @@ LAB_000f74b2:
       if ((int)(0x16 - uVar2) < 0) {
         return CONCAT44(uVar5,uVar7 & 0x1fffff | (uVar7 >> 0x15) << 0x15);
       }
-      iVar3 = uVar8 << ((char)(0x16 - uVar2) + 10U & 0xf);
+      iVar3 = uVar8 << ((signed char)(0x16 - uVar2) + 10U & 0xf);
       uVar10 = uVar8 >> (uVar2 & 0x1f);
       uVar8 = 0;
       if (uVar9 != 0 || iVar3 != 0) goto LAB_000f753c;

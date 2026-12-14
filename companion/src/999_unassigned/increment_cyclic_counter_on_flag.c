@@ -32,6 +32,6 @@ void increment_cyclic_counter_on_flag(void)
   else {
     DAT_0003c4d5 = DAT_0003c4d5 & 0xfe;
   }
-  DAT_0003c49b = (char)uVar1;
+  DAT_0003c49b = (signed char)uVar1;
   return;
 }

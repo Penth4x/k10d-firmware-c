@@ -6,12 +6,12 @@
 #include "funcs.h"
 #include "bits8.h"
 
-char FUN_000e2fc2(int param_1)
+signed char FUN_000e2fc2(int param_1)
 
 {
   byte bVar1;
   byte bVar2;
-  char cVar3;
+  signed char cVar3;
   undefined4 *puVar4;
   undefined4 *puVar5;
   undefined4 uStack_20;
@@ -43,7 +43,7 @@ char FUN_000e2fc2(int param_1)
     IO8(0x0) = bVar1 | 0x40;
     bVar1 = IO8(0x400);
     IO8(0x400) = bVar1 | 0xf;
-    *(char *)(param_1 + 0x3c000) = cVar3;
+    *(signed char *)(param_1 + 0x3c000) = cVar3;
     IO8(0x420) = uStack_19;
     puVar5 = puVar4;
   }

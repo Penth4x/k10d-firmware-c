@@ -48,7 +48,7 @@ void compute_signed_product_with_offset(void)
       uVar1 = 0xffff;
     }
     _DAT_0003cc68 = (uint16_t)uVar1;
-    if ((uint)(int)(short)_DAT_0003cbf0 >> 0x1f == (uint)(-1 < (char)DAT_0003cbd3)) {
+    if ((uint)(int)(short)_DAT_0003cbf0 >> 0x1f == (uint)(-1 < (signed char)DAT_0003cbd3)) {
       uVar3 = uVar3 - uVar1;
     }
     else {

@@ -40,9 +40,9 @@ void dispatch_state_update(int param_1)
       check_counter_delta_and_set_flag(1);
       if (((DAT_0003c58a & 4) != 0) || ((DAT_0003c58a & 8) != 0)) {
         uVar2 = call_callee_with_fixed_args((uint)DAT_0003c565);
-        DAT_0003c564 = (char)uVar2;
+        DAT_0003c564 = (signed char)uVar2;
         uVar2 = dispatch_on_flag_zero_000f3f7a(uVar2 & 0xff);
-        DAT_0003c47e = (char)uVar2;
+        DAT_0003c47e = (signed char)uVar2;
         DAT_0003c47d = clamp_value_to_range_000d9ac0(uVar2 & 0xff,0x1c,0xa4);
         DAT_0003c47e = DAT_0003c47d;
         DAT_0003c564 = DAT_0003c47d;

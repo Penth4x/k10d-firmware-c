@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-char retry_two_times_and_return_status(uint param_1)
+signed char retry_two_times_and_return_status(uint param_1)
 
 {
   byte bVar1;

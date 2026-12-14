@@ -38,7 +38,7 @@ void update_timer_counter_and_flags(uint8_t param_1)
   uVar4 = (int)(_DAT_0000004a ^ 0xffffffff) >> 1;
   iVar5 = (uVar4 >> 8) - (uint)(byte)_DAT_0003cf2c;
   uVar6 = (ushort)iVar5;
-  if ((char)iVar5 < '\0') {
+  if ((signed char)iVar5 < '\0') {
     uVar6 = uVar6 + 0x80;
   }
   _DAT_0003cf2c = _DAT_0003cf2c + (uVar6 & 0xff);

@@ -30,6 +30,6 @@ void set_flag_and_store_clamped_value(void)
   if (0xff < sVar1) {
     sVar1 = 0xff;
   }
-  DAT_0003c18a = (char)sVar1;
+  DAT_0003c18a = (signed char)sVar1;
   return;
 }

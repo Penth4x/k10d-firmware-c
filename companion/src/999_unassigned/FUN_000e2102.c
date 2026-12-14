@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char FUN_000e2102(uint32_t param_1)
+signed char FUN_000e2102(uint32_t param_1)
 
 {
   int iVar1;

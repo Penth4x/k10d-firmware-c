@@ -20,7 +20,7 @@ void update_status_flags_and_call_helpers(void)
 
 {
   byte bVar1;
-  char cVar2;
+  signed char cVar2;
   
   bVar1 = IO8(0x403);
   IO8(0x403) = bVar1 & 0xef;

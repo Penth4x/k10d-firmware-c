@@ -28,7 +28,7 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   ushort uVar8;
   short sVar9;
   int iVar10;
-  char cVar11;
+  signed char cVar11;
   ushort uStack_1e;
   
   sVar5 = compute_timing_parameters((int)param_1);
@@ -120,10 +120,10 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   if (iVar10 < -0x60) {
     iVar10 = -0x60;
   }
-  uVar2 = (char)iVar10;
+  uVar2 = (signed char)iVar10;
   if (param_1 == 2) {
     uVar2 = DAT_0003c6ec;
-    DAT_0003c6ed = (char)iVar10;
+    DAT_0003c6ed = (signed char)iVar10;
   }
   DAT_0003c6ec = uVar2;
   return iVar10;

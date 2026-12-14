@@ -12,10 +12,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-char map_global_value_to_char(void)
+signed char map_global_value_to_char(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   
   if (DAT_0003c564 < 0xa4) {
     if (-(uint)DAT_0003c564 + 0xa4 < 0x29) {

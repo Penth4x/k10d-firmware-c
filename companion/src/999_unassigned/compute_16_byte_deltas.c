@@ -27,7 +27,7 @@ int compute_16_byte_deltas(short param_1)
   short sVar2;
   uint uVar3;
   uint uVar4;
-  char cVar5;
+  signed char cVar5;
   int iVar6;
   uint uVar7;
   int iVar8;
@@ -64,10 +64,10 @@ int compute_16_byte_deltas(short param_1)
       iVar8 = (int)(short)((short)iVar8 + 1);
     }
     if (param_1 == 2) {
-      *(char *)(iVar6 + 0x3c6d0) = cVar5;
+      *(signed char *)(iVar6 + 0x3c6d0) = cVar5;
     }
     else {
-      *(char *)(iVar6 + 0x3c6c0) = cVar5;
+      *(signed char *)(iVar6 + 0x3c6c0) = cVar5;
     }
     iVar6 = (int)(short)((short)iVar6 + 1);
   } while (iVar6 < 0x10);

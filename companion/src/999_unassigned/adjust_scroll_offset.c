@@ -52,6 +52,6 @@ void adjust_scroll_offset(int param_1)
     }
     uVar1 = clamp_value_by_flags_000c7e7e(uVar1);
   }
-  DAT_0003c47e = (char)uVar1;
+  DAT_0003c47e = (signed char)uVar1;
   return;
 }

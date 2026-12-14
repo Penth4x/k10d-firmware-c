@@ -23,12 +23,12 @@ void update_two_counter_deltas(void)
 
 {
   byte bVar1;
-  char cVar2;
+  signed char cVar2;
   
   cVar2 = IO8(0xb3);
-  IO8(0x3c043) = (char)(cVar2 - IO8(0x3c04e)) / '\x02';
+  IO8(0x3c043) = (signed char)(cVar2 - IO8(0x3c04e)) / '\x02';
   cVar2 = IO8(0xb2);
-  IO8(0x3c044) = (char)(cVar2 - IO8(0x3c04f)) / '\x02';
+  IO8(0x3c044) = (signed char)(cVar2 - IO8(0x3c04f)) / '\x02';
   if ((IO8(0x3c043) != '\0') || (IO8(0x3c044) != '\0')) {
     IO8(0x3c021) = IO8(0x3c021) | 0x20;
   }

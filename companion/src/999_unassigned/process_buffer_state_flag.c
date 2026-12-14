@@ -15,7 +15,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-char process_buffer_state_flag(void)
+signed char process_buffer_state_flag(void)
 
 {
   byte bVar1;
@@ -25,7 +25,7 @@ char process_buffer_state_flag(void)
   IO8(0xa) = bVar1 | 0x40;
   dispatch_pending_event_000d5e64();
   if (IO8(0x3c319) == '\0') {
-    IO8(0xc1) = (char)IO32(0x3c314);
+    IO8(0xc1) = (signed char)IO32(0x3c314);
     bVar1 = IO8(0xa);
     IO8(0xa) = bVar1 & 0xbf;
     wait_flag_and_call_helper();

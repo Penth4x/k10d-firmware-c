@@ -19,7 +19,7 @@
 void clamp_two_byte_counters(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   
   if ((DAT_0003c04e < cRam000000b6) && (DAT_0003c04e + 1 < (int)cRam000000b6)) {
     DAT_0003c04e = cRam000000b6;

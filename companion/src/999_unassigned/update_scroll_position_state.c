@@ -35,7 +35,7 @@ void update_scroll_position_state(void)
   uVar3 = compute_signed_fixed_point_value();
   _DAT_0003cd5a = (ushort)(uVar3 >> 3);
   uVar5 = (uint)(byte)((uint8_t *)&DAT_000fb304)[DAT_0003c102 & 7] * 4;
-  DAT_0003cd59 = (char)iVar2 + (char)uVar5;
+  DAT_0003cd59 = (signed char)iVar2 + (signed char)uVar5;
   uVar4 = DAT_0003cd59 - iVar6;
   if ((byte)((uint8_t *)&DAT_000fb304)[DAT_0003c102 & 7] == 7) {
     uVar5 = uVar4 + 0x1c >> 1;
@@ -48,7 +48,7 @@ void update_scroll_position_state(void)
       uVar4 = uVar5;
     }
   }
-  DAT_0003cd5d = (char)uVar5 - DAT_0003cd5c;
+  DAT_0003cd5d = (signed char)uVar5 - DAT_0003cd5c;
   if (((uVar1 != (uVar3 >> 3 & 0xffff)) || (iVar6 != DAT_0003cd58)) ||
      (((DAT_0003ce01 & 1) == 0 &&
       ((('\x02' < DAT_0003cd5d || (DAT_0003cd5d < -2)) || (uVar5 == uVar4)))))) {
@@ -57,12 +57,12 @@ void update_scroll_position_state(void)
       _DAT_0003ce5c =
            unsigned_divide((uint)_DAT_0003cd50 * (uint)_DAT_0003ce0e,0x100 >> (DAT_0003cd56 & 0x1f));
     }
-    DAT_0003cd5c = (char)uVar5;
+    DAT_0003cd5c = (signed char)uVar5;
     _DAT_0003cd54 = clamp_and_scale_value_000d21a6((int)DAT_0003cd59);
     _DAT_0003ce5a = 0xf000;
     _DAT_0003ce58 = 0xf000;
   }
-  DAT_0003cd57 = (char)iVar2;
-  DAT_0003cd58 = (char)iVar6;
+  DAT_0003cd57 = (signed char)iVar2;
+  DAT_0003cd58 = (signed char)iVar6;
   return;
 }

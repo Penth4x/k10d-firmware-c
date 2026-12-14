@@ -45,7 +45,7 @@ uint32_t check_buffer_overflow_and_update_flags(void)
       }
       if (((DAT_0003ce00 & 0x40) != 0) && ((DAT_0003ce00 & 0x20) == 0)) {
         if ((DAT_0003ce05 & 1) == 0) {
-          DAT_0003ce13 = DAT_0003ce13 + (char)((uint)DAT_0003f2c3 * (uint)DAT_0003ce68 >> 3);
+          DAT_0003ce13 = DAT_0003ce13 + (signed char)((uint)DAT_0003f2c3 * (uint)DAT_0003ce68 >> 3);
         }
         else {
           DAT_0003ce13 = 0x33;

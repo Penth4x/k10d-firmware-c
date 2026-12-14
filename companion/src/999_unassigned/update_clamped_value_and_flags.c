@@ -34,7 +34,7 @@ void update_clamped_value_and_flags(void)
     }
     if ((DAT_0003c581 & 0x40) == 0) {
       if (bVar1) {
-        DAT_0003c566 = (char)iVar2 + DAT_0003c566;
+        DAT_0003c566 = (signed char)iVar2 + DAT_0003c566;
         if (DAT_0003c3ae < DAT_0003c566) {
           DAT_0003c566 = DAT_0003c3ae;
         }

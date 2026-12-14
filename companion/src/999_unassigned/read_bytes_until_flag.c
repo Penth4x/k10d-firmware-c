@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char read_bytes_until_flag(uint8_t *param_1,short param_2)
+signed char read_bytes_until_flag(uint8_t *param_1,short param_2)
 
 {
   uint8_t uVar1;

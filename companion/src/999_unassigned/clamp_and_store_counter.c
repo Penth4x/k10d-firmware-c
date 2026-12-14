@@ -28,8 +28,8 @@ void clamp_and_store_counter(short param_1)
   else if (2 < iVar1) {
     iVar1 = iVar1 + -3;
   }
-  DAT_0003c44c = (char)iVar1;
-  if ((char)iVar1 != '\0') {
+  DAT_0003c44c = (signed char)iVar1;
+  if ((signed char)iVar1 != '\0') {
     DAT_0003c041 = 0;
   }
   return;

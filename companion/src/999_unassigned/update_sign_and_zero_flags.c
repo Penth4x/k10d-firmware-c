@@ -53,7 +53,7 @@ void update_sign_and_zero_flags(int param_1)
   if ((DAT_0003f36d & 1) != 0) {
     iVar1 = 0;
   }
-  DAT_00000134 = (char)iVar1;
+  DAT_00000134 = (signed char)iVar1;
   DAT_00000008 = DAT_00000008 & 0xdf | (local_5 & 1) << 5;
   return;
 }

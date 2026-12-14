@@ -35,13 +35,13 @@ void unpack_and_write_byte_pairs(void)
     iVar3 = 4;
     iVar2 = 0;
     do {
-      *(char *)(iVar1 + 0x3f300) = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c500) >> 2);
+      *(signed char *)(iVar1 + 0x3f300) = (signed char)((int)(uint)*(ushort *)(iVar2 + 0x3c500) >> 2);
       *(byte *)(iVar1 + 0x3f310) = (byte)*(undefined2 *)(iVar2 + 0x3c500) & 3;
-      (&DAT_0003f301)[iVar1] = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c502) >> 2);
+      (&DAT_0003f301)[iVar1] = (signed char)((int)(uint)*(ushort *)(iVar2 + 0x3c502) >> 2);
       ((uint8_t *)&DAT_0003f311)[iVar1] = (byte)*(undefined2 *)(iVar2 + 0x3c502) & 3;
-      *(char *)(iVar1 + 0x3f302) = (char)((int)(uint)*(ushort *)(((uint8_t *)&DAT_0003c504) + iVar2) >> 2);
+      *(signed char *)(iVar1 + 0x3f302) = (signed char)((int)(uint)*(ushort *)(((uint8_t *)&DAT_0003c504) + iVar2) >> 2);
       *(byte *)(iVar1 + 0x3f312) = (byte)*(undefined2 *)(((uint8_t *)&DAT_0003c504) + iVar2) & 3;
-      (&DAT_0003f303)[iVar1] = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c506) >> 2);
+      (&DAT_0003f303)[iVar1] = (signed char)((int)(uint)*(ushort *)(iVar2 + 0x3c506) >> 2);
       ((uint8_t *)&DAT_0003f313)[iVar1] = (byte)*(undefined2 *)(iVar2 + 0x3c506) & 3;
       iVar2 = iVar2 + 8;
       iVar1 = iVar1 + 4;
@@ -84,13 +84,13 @@ void unpack_and_write_byte_pairs(void)
     iVar3 = 4;
     iVar2 = 0;
     do {
-      *(char *)(iVar1 + 0x3f2e0) = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c500) >> 2);
+      *(signed char *)(iVar1 + 0x3f2e0) = (signed char)((int)(uint)*(ushort *)(iVar2 + 0x3c500) >> 2);
       *(byte *)(iVar1 + 0x3f2f0) = (byte)*(undefined2 *)(iVar2 + 0x3c500) & 3;
-      (&DAT_0003f2e1)[iVar1] = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c502) >> 2);
+      (&DAT_0003f2e1)[iVar1] = (signed char)((int)(uint)*(ushort *)(iVar2 + 0x3c502) >> 2);
       (&DAT_0003f2f1)[iVar1] = (byte)*(undefined2 *)(iVar2 + 0x3c502) & 3;
-      *(char *)(iVar1 + 0x3f2e2) = (char)((int)(uint)*(ushort *)(((uint8_t *)&DAT_0003c504) + iVar2) >> 2);
+      *(signed char *)(iVar1 + 0x3f2e2) = (signed char)((int)(uint)*(ushort *)(((uint8_t *)&DAT_0003c504) + iVar2) >> 2);
       *(byte *)(iVar1 + 0x3f2f2) = (byte)*(undefined2 *)(((uint8_t *)&DAT_0003c504) + iVar2) & 3;
-      (&DAT_0003f2e3)[iVar1] = (char)((int)(uint)*(ushort *)(iVar2 + 0x3c506) >> 2);
+      (&DAT_0003f2e3)[iVar1] = (signed char)((int)(uint)*(ushort *)(iVar2 + 0x3c506) >> 2);
       (&DAT_0003f2f3)[iVar1] = (byte)*(undefined2 *)(iVar2 + 0x3c506) & 3;
       iVar2 = iVar2 + 8;
       iVar1 = iVar1 + 4;

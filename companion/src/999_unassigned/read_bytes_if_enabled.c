@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char read_bytes_if_enabled(uint param_1,uint8_t *param_2,short param_3)
+signed char read_bytes_if_enabled(uint param_1,uint8_t *param_2,short param_3)
 
 {
   int iVar1;

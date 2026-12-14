@@ -22,7 +22,7 @@ void compute_two_derived_values_000c3a0e(void)
   DAT_0003c564 = clamp_value_to_max(DAT_0003c47d);
   if (((DAT_0003c004 & 2) == 0) || (_DAT_0003c57a == 0)) {
     uVar1 = FUN_000c66b0((uint)DAT_0003c564);
-    DAT_0003c565 = (char)uVar1;
+    DAT_0003c565 = (signed char)uVar1;
   }
   else {
     DAT_0003c565 = compute_and_check_range();

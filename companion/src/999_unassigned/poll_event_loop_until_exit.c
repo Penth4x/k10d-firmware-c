@@ -20,7 +20,7 @@ void poll_event_loop_until_exit(void)
 
 {
   int iVar1;
-  char cVar2;
+  signed char cVar2;
   
   cVar2 = '\0';
   do {

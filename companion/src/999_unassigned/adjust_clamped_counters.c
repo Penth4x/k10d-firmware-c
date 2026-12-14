@@ -18,10 +18,10 @@
 void adjust_clamped_counters(int param_1,uint param_2)
 
 {
-  char cVar1;
-  char cVar2;
+  signed char cVar1;
+  signed char cVar2;
   
-  cVar2 = (char)param_2;
+  cVar2 = (signed char)param_2;
   if ((DAT_0003c58b & 1) == 0) {
     if ((DAT_0003c4de & 2) == 0) {
       if (param_1 == 0) {
@@ -40,12 +40,12 @@ void adjust_clamped_counters(int param_1,uint param_2)
     }
     else if ((DAT_0003c4df & 8) == 0) {
       if ((param_2 & 1) == 1) {
-        cVar2 = (char)(param_2 >> 1) + '\x01';
+        cVar2 = (signed char)(param_2 >> 1) + '\x01';
       }
       else {
-        cVar2 = (char)(param_2 >> 1);
+        cVar2 = (signed char)(param_2 >> 1);
       }
-      cVar1 = (char)(param_2 >> 1);
+      cVar1 = (signed char)(param_2 >> 1);
       if (param_1 == 0) {
         cVar1 = -cVar1;
         cVar2 = -cVar2;

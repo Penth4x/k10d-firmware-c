@@ -28,7 +28,7 @@ void process_buffered_value_with_scaling(void)
         uVar2 = (uint)DAT_0003f2da;
         if (DAT_0003f4b5 >> 4 != 0) {
           iVar1 = unsigned_divide(DAT_0003ce63, __frv_reg_unset(5));
-          DAT_0003ce17 = (DAT_0003f4b1 & 0xf) * (char)iVar1 + DAT_0003ce17;
+          DAT_0003ce17 = (DAT_0003f4b1 & 0xf) * (signed char)iVar1 + DAT_0003ce17;
           uVar2 = uVar2 + (DAT_0003f4b5 & 0xf) * iVar1;
         }
         FUN_000d0fa6(uVar2);

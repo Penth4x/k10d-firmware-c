@@ -10,9 +10,9 @@
 uint FUN_000c1b44(int param_1)
 
 {
-  char cVar1;
-  char cVar2;
-  char cVar3;
+  signed char cVar1;
+  signed char cVar2;
+  signed char cVar3;
   uint uVar4;
   int iVar5;
   int iVar6;
@@ -40,7 +40,7 @@ uint FUN_000c1b44(int param_1)
        (uVar9 = uVar8, (int)uVar4 <= (int)uVar8 && uVar8 - uVar4 != 0)) {
       uVar9 = uVar4;
     }
-    iVar5 = divide_two_integers(((int)(char)((uint8_t *)&DAT_000f9ee7)[param_1] - (int)cVar1) * (uVar9 - uVar7),
+    iVar5 = divide_two_integers(((int)(signed char)((uint8_t *)&DAT_000f9ee7)[param_1] - (int)cVar1) * (uVar9 - uVar7),
                          uVar4 - uVar7);
     iVar6 = divide_two_integers(((int)cVar3 - (int)cVar2) * (uVar9 - uVar7),uVar4 - uVar7);
     uVar4 = clamp_offset_with_alignment(iVar10,cVar1 + iVar5,cVar2 + iVar6);

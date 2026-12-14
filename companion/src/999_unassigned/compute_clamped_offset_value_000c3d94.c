@@ -27,7 +27,7 @@ void compute_clamped_offset_value_000c3d94(void)
   else {
     uVar1 = (DAT_0003c566 + 0x4c) - (uint)DAT_0003c576;
   }
-  DAT_0003c572 = (char)(uVar1 >> 1) + DAT_0003c576 + -8;
+  DAT_0003c572 = (signed char)(uVar1 >> 1) + DAT_0003c576 + -8;
   DAT_0003c572 = clamp_value_to_range_000d9ac0(DAT_0003c572,0x58,0x6c);
   if ((((DAT_0003c127 & 8) != 0) && ((DAT_0003c101 & 0x20) == 0)) && (0x2f < DAT_0003c566)) {
     iVar2 = update_mode_indexed_state();
@@ -44,7 +44,7 @@ void compute_clamped_offset_value_000c3d94(void)
       iVar2 = 0;
     }
   }
-  DAT_0003c572 = DAT_0003c572 + (char)iVar2;
+  DAT_0003c572 = DAT_0003c572 + (signed char)iVar2;
   if (0x74 < DAT_0003c572) {
     DAT_0003c572 = 0x74;
   }

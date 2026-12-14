@@ -59,6 +59,6 @@ void adjust_value_with_lut(int param_1)
       uVar2 = uVar4;
     }
   }
-  DAT_0003c488 = (char)uVar2;
+  DAT_0003c488 = (signed char)uVar2;
   return;
 }

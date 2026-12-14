@@ -21,7 +21,7 @@ void compute_flagged_offset_values(void)
 {
   uint uVar1;
   uint uVar2;
-  char cVar3;
+  signed char cVar3;
   uint uVar4;
   int iStack_20;
   uint uStack_1c;
@@ -34,7 +34,7 @@ void compute_flagged_offset_values(void)
   if (((DAT_0003c127 & 8) == 0) || (DAT_0003c440 == '\x11')) {
     _DAT_0003f588 = 0;
     cVar3 = ((uint8_t *)&DAT_000f9b50)[uVar2];
-    _DAT_0003f580 = ((DAT_0003c129 & 0x7f) >> 4) * 4 + (int)(char)((uint8_t *)&DAT_000f9b54)[uVar2];
+    _DAT_0003f580 = ((DAT_0003c129 & 0x7f) >> 4) * 4 + (int)(signed char)((uint8_t *)&DAT_000f9b54)[uVar2];
     if (0x30 < (int)_DAT_0003f580) {
       _DAT_0003f580 = 4;
     }
@@ -54,7 +54,7 @@ void compute_flagged_offset_values(void)
     set_flag_from_state_byte();
     if ((DAT_0003c126 & 8) != 0) {
       _DAT_0003f584 = iStack_20 + uVar2;
-      cVar3 = cVar3 + (char)(uVar1 & 0x1f);
+      cVar3 = cVar3 + (signed char)(uVar1 & 0x1f);
       if (uVar2 < uStack_1c) {
         _DAT_0003f580 = uStack_1c + iStack_20 >> 1;
       }
@@ -73,20 +73,20 @@ void compute_flagged_offset_values(void)
     }
     _DAT_0003f588 = _DAT_0003f584 + uVar4;
     _DAT_0003f580 = _DAT_0003f588 >> 1;
-    cVar3 = cVar3 + (char)((DAT_0003c10c & 0x7c) >> 2);
+    cVar3 = cVar3 + (signed char)((DAT_0003c10c & 0x7c) >> 2);
   }
   DAT_0003c577 = cVar3 + 'D';
-  DAT_0003c575 = (char)_DAT_0003f580 + 'D';
+  DAT_0003c575 = (signed char)_DAT_0003f580 + 'D';
   DAT_0003c576 = DAT_0003c575;
   if ((((DAT_0003c127 & 8) != 0) && (DAT_0003c440 != '\x11')) &&
      (compute_char_from_flag_bits(), (DAT_0003c126 & 8) != 0)) {
     if (uVar2 < uStack_1c) {
-      DAT_0003c575 = (char)((iStack_20 + uStack_1c + 4 & 0xfff8) >> 1) + 'D';
+      DAT_0003c575 = (signed char)((iStack_20 + uStack_1c + 4 & 0xfff8) >> 1) + 'D';
     }
     else {
-      DAT_0003c575 = (char)((iStack_20 + 4U & 0xf8) >> 1) + DAT_0003c575;
+      DAT_0003c575 = (signed char)((iStack_20 + 4U & 0xf8) >> 1) + DAT_0003c575;
     }
   }
-  DAT_0003c561 = (char)(uVar4 >> 1);
+  DAT_0003c561 = (signed char)(uVar4 >> 1);
   return;
 }

@@ -24,7 +24,7 @@ void FUN_000d0eea(void)
         iVar1 = unsigned_divide(__frv_reg_unset(4), __frv_reg_unset(5));
         uVar2 = (iVar1 + 1) * (uint)DAT_0003f4b3;
         if (uVar2 < DAT_0003f2dd + 8) {
-          DAT_0003ce67 = (char)uVar2;
+          DAT_0003ce67 = (signed char)uVar2;
         }
       }
       if (DAT_0003ce67 == '\0') {

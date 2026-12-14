@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char increment_counter_and_flag(uint8_t *param_1)
+signed char increment_counter_and_flag(uint8_t *param_1)
 
 {
   int iVar1;

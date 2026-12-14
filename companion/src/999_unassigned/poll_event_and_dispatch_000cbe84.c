@@ -43,6 +43,6 @@ int poll_event_and_dispatch_000cbe84(uint32_t param_1,int param_2)
   }
   step_pointer_by_flagged_interval(0xffffffff);
 LAB_000cbf0a:
-  DAT_0003ce10 = (char)iVar2;
+  DAT_0003ce10 = (signed char)iVar2;
   return iVar2;
 }

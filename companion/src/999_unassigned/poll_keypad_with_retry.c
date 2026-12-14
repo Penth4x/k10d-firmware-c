@@ -17,7 +17,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-char poll_keypad_with_retry(byte param_1,uint8_t param_2)
+signed char poll_keypad_with_retry(byte param_1,uint8_t param_2)
 
 {
   byte bVar1;

@@ -19,25 +19,25 @@
 void compute_signed_offset_value_000c2ca2(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   
   if (((DAT_0003c127 & 8) == 0) && ((DAT_0003c126 & 2) == 0)) {
     if ((DAT_0003c127 & 4) == 0) {
       DAT_0003c560 = '\0';
     }
     else {
-      cVar1 = (char)((DAT_000f9dea & 0x70) >> 4);
+      cVar1 = (signed char)((DAT_000f9dea & 0x70) >> 4);
       if ((DAT_000f9dea & 0x80) != 0) {
         cVar1 = -cVar1;
       }
-      DAT_0003c560 = ((char)_DAT_0003f580 + -8) - cVar1;
+      DAT_0003c560 = ((signed char)_DAT_0003f580 + -8) - cVar1;
       if (DAT_0003c440 == '\x11') {
         DAT_0003c560 = '\0';
       }
     }
   }
   else {
-    DAT_0003c560 = (char)((uint)((_DAT_0003f584 - _DAT_0003f590) + _DAT_0003f58c) >> 1) + -0x10;
+    DAT_0003c560 = (signed char)((uint)((_DAT_0003f584 - _DAT_0003f590) + _DAT_0003f58c) >> 1) + -0x10;
     if (DAT_0003c440 == '\x11') {
       DAT_0003c560 = '\0';
     }

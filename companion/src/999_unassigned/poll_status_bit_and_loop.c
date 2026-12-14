@@ -19,7 +19,7 @@ uint32_t poll_status_bit_and_loop(void)
 {
   byte bVar1;
   undefined4 uVar2;
-  char cVar3;
+  signed char cVar3;
   
   cVar3 = '\x01';
   bVar1 = IO8(0x0);

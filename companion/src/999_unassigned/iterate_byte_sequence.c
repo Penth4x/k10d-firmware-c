@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char iterate_byte_sequence(uint param_1)
+signed char iterate_byte_sequence(uint param_1)
 
 {
   ushort uVar1;

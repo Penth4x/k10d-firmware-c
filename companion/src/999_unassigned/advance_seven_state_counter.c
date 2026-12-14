@@ -19,7 +19,7 @@
 byte advance_seven_state_counter(void)
 
 {
-  char cVar2;
+  signed char cVar2;
   int iVar1;
   
   cVar2 = clear_bits_in_ram_byte();

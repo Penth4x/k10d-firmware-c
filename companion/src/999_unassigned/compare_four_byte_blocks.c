@@ -29,16 +29,16 @@ void compare_four_byte_blocks(void)
   iVar3 = 0;
   iVar1 = 4;
   do {
-    if (*(char *)(iVar3 + 0x3c4c0) != (&DAT_0003c4b0)[iVar3]) {
+    if (*(signed char *)(iVar3 + 0x3c4c0) != (&DAT_0003c4b0)[iVar3]) {
       _DAT_0003c4d8 = _DAT_0003c4d8 | (ushort)uVar2;
     }
-    if (*(char *)(iVar3 + 0x3c4c1) != (&DAT_0003c4b1)[iVar3]) {
+    if (*(signed char *)(iVar3 + 0x3c4c1) != (&DAT_0003c4b1)[iVar3]) {
       _DAT_0003c4d8 = _DAT_0003c4d8 | (ushort)(uVar2 << 1);
     }
-    if (*(char *)(iVar3 + 0x3c4c2) != (&DAT_0003c4b2)[iVar3]) {
+    if (*(signed char *)(iVar3 + 0x3c4c2) != (&DAT_0003c4b2)[iVar3]) {
       _DAT_0003c4d8 = _DAT_0003c4d8 | (ushort)(uVar2 << 2);
     }
-    if (*(char *)(iVar3 + 0x3c4c3) != (&DAT_0003c4b3)[iVar3]) {
+    if (*(signed char *)(iVar3 + 0x3c4c3) != (&DAT_0003c4b3)[iVar3]) {
       _DAT_0003c4d8 = _DAT_0003c4d8 | (ushort)(uVar2 << 3);
     }
     uVar2 = (uVar2 & 0xfff) << 4;

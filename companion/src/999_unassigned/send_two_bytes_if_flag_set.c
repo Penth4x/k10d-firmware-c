@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char send_two_bytes_if_flag_set(uint8_t param_1,uint param_2,uint8_t *param_3)
+signed char send_two_bytes_if_flag_set(uint8_t param_1,uint param_2,uint8_t *param_3)
 
 {
   short sVar1;

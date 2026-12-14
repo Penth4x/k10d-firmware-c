@@ -47,7 +47,7 @@ void compute_signed_byte_state(void)
         else {
           uVar2 = 0;
         }
-        DAT_0003c579 = (char)iVar1 + (char)uVar2;
+        DAT_0003c579 = (signed char)iVar1 + (signed char)uVar2;
       }
     }
   }

@@ -30,7 +30,7 @@ bool toggle_bit7_and_check_state(void)
   bVar3 = IO8(0xb);
   IO8(0xb) = bVar3 | 2;
   IO16(0x13e) = 0xc000;
-  bVar4 = -1 < (char)IO8(0x3c193);
+  bVar4 = -1 < (signed char)IO8(0x3c193);
   IO8(0x3c193) = bVar1;
   if (bVar4) {
     check_two_bit_condition();

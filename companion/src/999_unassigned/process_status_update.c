@@ -40,7 +40,7 @@ uint32_t process_status_update(int param_1)
       send_two_byte_command_with_payload(0x89,0,(void *)&DAT_0003c13c,2);
     }
     else {
-      _DAT_0003c13c = CONCAT11((char)_DAT_0003ce1c,(char)((ushort)_DAT_0003cc30 >> 8)) & 0xff3f;
+      _DAT_0003c13c = CONCAT11((signed char)_DAT_0003ce1c,(signed char)((ushort)_DAT_0003cc30 >> 8)) & 0xff3f;
       if ((DAT_0003ce02 & 4) == 0) {
         _DAT_0003c13c = _DAT_0003c13c | 0x80;
       }

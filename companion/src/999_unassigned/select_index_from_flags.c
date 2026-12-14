@@ -18,7 +18,7 @@
 int select_index_from_flags(void)
 
 {
-  char cVar1;
+  signed char cVar1;
   uint8_t uVar2;
   int iVar3;
   uint8_t uVar4;

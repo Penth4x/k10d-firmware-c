@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char iterate_byte_array_with_callback(uint8_t *param_1,short param_2)
+signed char iterate_byte_array_with_callback(uint8_t *param_1,short param_2)
 
 {
   if ((DAT_00000484 & 3) == 2) {

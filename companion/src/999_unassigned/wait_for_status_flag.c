@@ -23,7 +23,7 @@ void wait_for_status_flag(void)
 {
   byte bVar1;
   ushort uVar2;
-  char cVar3;
+  signed char cVar3;
   
   cVar3 = '\0';
   IO8(0x3c1ea) = IO8(0x3c1ea) & 0xdf;

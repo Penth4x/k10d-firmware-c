@@ -22,7 +22,7 @@ void update_mode_dependent_globals(void)
 
 {
   uint uVar1;
-  char cVar2;
+  signed char cVar2;
   
   DAT_0003cd63 = DAT_0003c12b;
   DAT_0003cd62 = 0x16;

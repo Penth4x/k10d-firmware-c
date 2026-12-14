@@ -21,7 +21,7 @@ void FUN_000c6002(void)
       iVar2 = compute_and_flag_delta(2);
       if (iVar2 != 0) {
         DAT_0003c58a = DAT_0003c58a & 0x3f;
-        DAT_0003c565 = DAT_0003c565 + (char)iVar2;
+        DAT_0003c565 = DAT_0003c565 + (signed char)iVar2;
         DAT_0003c565 = clamp_value_to_range_000d9ac0(DAT_0003c565,DAT_0003c576,DAT_0003c577);
         uVar1 = call_callee_with_fixed_args((uint)DAT_0003c565);
         DAT_0003c564 = (uint8_t)uVar1;
@@ -31,7 +31,7 @@ void FUN_000c6002(void)
     }
     else if (((DAT_0003c58a & 0x80) != 0) && (iVar2 = compute_and_flag_delta(1), iVar2 != 0)) {
       DAT_0003c58a = DAT_0003c58a & 0x3f;
-      DAT_0003c565 = DAT_0003c565 + (char)iVar2;
+      DAT_0003c565 = DAT_0003c565 + (signed char)iVar2;
       DAT_0003c565 = clamp_value_to_range_000d9ac0(DAT_0003c565,DAT_0003c576,DAT_0003c577);
       uVar1 = call_callee_with_fixed_args((uint)DAT_0003c565);
       DAT_0003c564 = (uint8_t)uVar1;

@@ -29,7 +29,7 @@ int copy_entry_from_indexed_table(int param_1)
   uint uVar6;
   uint uVar7;
   
-  if ((('\x10' < (char)DAT_0003cf0d) && (9 < param_1)) && (param_1 < 0x10)) {
+  if ((('\x10' < (signed char)DAT_0003cf0d) && (9 < param_1)) && (param_1 < 0x10)) {
     iVar4 = param_1 * 2;
     uVar1 = *(uint16_t *)(iVar4 + 0x3cf6c);
     uVar2 = (&DAT_0003cf10)[param_1];

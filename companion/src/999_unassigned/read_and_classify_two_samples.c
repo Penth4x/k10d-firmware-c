@@ -16,12 +16,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-char read_and_classify_two_samples(void)
+signed char read_and_classify_two_samples(void)
 
 {
   uint uVar1;
-  char cVar2;
-  char cVar3;
+  signed char cVar2;
+  signed char cVar3;
   uint uVar4;
   
   if (((DAT_0003c193 >> 7 ^ 0xff) & 1) == 0) {

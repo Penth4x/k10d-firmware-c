@@ -21,8 +21,8 @@ void update_pair_with_mode_offsets(uint32_t param_1,byte param_2)
 
 {
   uint16_t uVar1;
-  char cVar2;
-  char cVar3;
+  signed char cVar2;
+  signed char cVar3;
   
   uVar1 = _DAT_0003c562;
   cVar3 = '\0';

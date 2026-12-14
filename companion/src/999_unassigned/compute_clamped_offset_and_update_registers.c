@@ -21,7 +21,7 @@ void compute_clamped_offset_and_update_registers(void)
 
 {
   uint uVar1;
-  char cVar2;
+  signed char cVar2;
   
   if ((((DAT_0003c410 & 0x40) != 0) && ((DAT_0003c4de & 2) == 0)) && (DAT_0003c440 != '\x06')) {
     uVar1 = 0x8a - ((int)(uint)_DAT_0003c5a0 >> 2);
@@ -31,7 +31,7 @@ void compute_clamped_offset_and_update_registers(void)
     if ((int)(uint)DAT_0003c3ae < (int)uVar1) {
       uVar1 = (uint)DAT_0003c3ae;
     }
-    cVar2 = (char)uVar1;
+    cVar2 = (signed char)uVar1;
     DAT_0003c566 = cVar2;
     clear_flag_and_conditional_call();
     if ((DAT_0003c4de & 0x40) == 0) {

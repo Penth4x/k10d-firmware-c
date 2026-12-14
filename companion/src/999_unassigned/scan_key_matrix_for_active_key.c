@@ -16,16 +16,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-char scan_key_matrix_for_active_key(void)
+signed char scan_key_matrix_for_active_key(void)
 
 {
   byte bVar1;
   byte bVar2;
   uint uVar3;
-  char cVar4;
+  signed char cVar4;
   int iVar5;
   int iVar6;
-  char cVar7;
+  signed char cVar7;
   bool bVar8;
   
   cVar4 = '\0';

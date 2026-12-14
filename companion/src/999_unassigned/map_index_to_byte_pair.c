@@ -232,7 +232,7 @@ uint32_t map_index_to_byte_pair(int param_1)
   }
 LAB_000c1dec:
   iVar2 = iVar2 + param_1 * 0x10;
-  uVar1 = clamp_offset_with_alignment((int)_DAT_0003c592,(int)*(char *)(iVar2 + 0xf9f7a),
-                       (int)*(char *)(iVar2 + 0xf9fca));
+  uVar1 = clamp_offset_with_alignment((int)_DAT_0003c592,(int)*(signed char *)(iVar2 + 0xf9f7a),
+                       (int)*(signed char *)(iVar2 + 0xf9fca));
   return uVar1;
 }
