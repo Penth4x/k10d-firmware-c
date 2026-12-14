@@ -164,7 +164,7 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
         }
         puVar9[6] = uVar1;
       }
-      reset_object_fields_and_call_vtable((uint32_t)param_1);
+      reset_object_fields_and_call_vtable(param_1->field_0x30);   /* stock: ld @(0x30,..),r4 at all three sites */
       iVar6 = *(int *)*param_2;
       (((vtbl_entry*)(iVar6))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar6))[2].adj,0xc00006,param_2[3]);
     }
