@@ -13,11 +13,14 @@ DRY RUN unless --apply.
 import bisect, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+from k10d_tree import TREE, FUNCS_TSV
 import frdis
 
-GLOBALS = os.path.join(ROOT, 'cpu', 'include', 'globals.h')
-SYMS = os.path.join(ROOT, 'cpu', 'gen', 'syms.asm')
-STARTS = sorted({int(l.split()[1], 16) for l in open(os.path.join(HERE, 'data', 'stock_functions.tsv'))
+GLOBALS = os.path.join(ROOT, TREE, 'include', 'globals.h')
+# the main tree assigns global addresses in cpu/gen/syms.asm; the companion tree has none -- its
+# globals are named for their address (DAT_0003c5a0), and syms_text() derives the same .EQU lines
+SYMS = os.path.join(ROOT, TREE, 'gen', 'syms.asm')
+STARTS = sorted({int(l.split()[1], 16) for l in open(os.path.join(HERE, 'data', FUNCS_TSV))
                  if not l.startswith('#')})
 TYPES = {8: 'uint8_t', 16: 'uint16_t', 32: 'uint32_t'}
 
