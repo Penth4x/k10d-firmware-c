@@ -1,14 +1,23 @@
 /* C-name shims for the GNU build (Makefile.gnu): funcs.h's lib911 cast macros
  * (commit 3583ef12) call libc names -- atoi, memcmp, memcpy, memset, strcat,
  * strcmp, strcpy, strlen, strncat, strncmp, strstr, strtol. The implementations
- * are the restored decompiled stock bodies in gnu-compat/runtime/ (3583ef12
- * removed them from cpu/src when it linked Softune's lib911 into the fcc
- * build): the same code, decompiled. GNU-lane only -- the fcc build never
- * sees this file, and no stock bytes are executed at stock addresses.
+ * are the restored decompiled stock bodies in gnu-compat/runtime/ (compiled
+ * macro-free via runtime_decls.h): the same code, decompiled.
+ *
+ * BUG HISTORY (fixed 2026-12-14): this file used to include funcs.h for the
+ * prototypes -- but funcs.h DEFINES the 13 lib911 macros, and the macro fires
+ * INSIDE these wrapper bodies: strlen's call to count_string_bytes expanded
+ * to a call to strlen itself. GCC tail-called the self-call into a single
+ * `bra _strlen` (objdump receipt: strlen/strncmp/strstr = branch-to-self,
+ * PC frozen on one instruction for 4.5M insns, zero memory effects; the
+ * GNU boot wedged exactly there at ic=536784, t0's "PENTAX" strlen).
+ *
+ * The fix: include ONLY runtime_decls.h -- macro-free, declares every
+ * tree-name prototype the wrappers need. The wrappers then call the real
+ * runtime bodies; the macro cycle is broken. GNU-lane only.
  */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
+#include "runtime_decls.h"
+#include <stddef.h>
 
 int atoi(const char *s)
 {
@@ -17,7 +26,7 @@ int atoi(const char *s)
 
 long strtol(const char *s, char **endp, int base)
 {
-	return (long)allocate_buffer_with_status((void *)s, (uint32_t *)endp, base);
+	return (long)allocate_buffer_with_status((void *)s, (unsigned int *)endp, base);
 }
 
 int memcmp(const void *a, const void *b, size_t n)
@@ -27,13 +36,13 @@ int memcmp(const void *a, const void *b, size_t n)
 
 void *memcpy(void *d, const void *s, size_t n)
 {
-	memcpy_bytes((uint8_t *)d, (uint8_t *)s, (int)n);
+	memcpy_bytes((uint8_t_ *)d, (uint8_t_ *)s, (int)n);
 	return (void *)d;
 }
 
 void *memset(void *d, int v, size_t n)
 {
-	fill_byte_array((uint8_t *)d, (uint8_t)v, (int)n);
+	fill_byte_array((uint8_t_ *)d, (uint8_t_)v, (int)n);
 	return (void *)d;
 }
 
@@ -67,7 +76,7 @@ char *strncat(char *d, const char *s, size_t n)
 
 int strncmp(const char *a, const char *b, size_t n)
 {
-	return compare_buffer_bytes((const uint8_t *)a, (const uint8_t *)b, (int)n);
+	return compare_buffer_bytes((const uint8_t_ *)a, (const uint8_t_ *)b, (int)n);
 }
 
 char *strstr(const char *haystack, const char *needle)
