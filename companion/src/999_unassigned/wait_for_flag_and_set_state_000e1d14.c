@@ -17,7 +17,7 @@
 uint8_t wait_for_flag_and_set_state_000e1d14(uint32_t param_x0)
 
 {
-  compute_index_from_mode(__frv_reg_unset(4));
+  compute_index_from_mode(param_x0);
   do {
     if ((DAT_00000003 & 0x10) == 0) {
       return DAT_0003c122;

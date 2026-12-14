@@ -21,7 +21,7 @@ int adjust_clamped_value(uint32_t param_x0)
   int iVar1;
   int iVar2;
   
-  iVar1 = compute_position_delta(__frv_reg_unset(4));
+  iVar1 = compute_position_delta(param_x0);
   if ((DAT_0003cb80 & 1) == 0) {
     iVar2 = 0;
   }
