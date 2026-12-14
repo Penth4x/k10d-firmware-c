@@ -17,31 +17,32 @@
 #include "globals.h"
 #include "funcs.h"
 
+/* Refresh the current request's 4-byte value pair through the object at +0x50, and if its first
+ * halfword changed, reconfigure for the new value (stock 0x1047b59c: the old pair is copied to a frame
+ * local before the refresh and compared after it). */
 void copy_four_bytes_and_check_state(int param_1, uint32_t param_2)
 {
-  uint32_t stk_frame[4];   /* frame slots Ghidra left untyped (stack0xfffffff3..) */
-  int iVar1;
-  short *psVar2;
-  int iVar3;
-  uintptr_t sp;
-  short asStack_c [2];
-  
-  iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
-  if (iVar1 != 0) {
-    psVar2 = *(short **)(*(int *)(*(int *)(param_1 + 0x70) + 0xc) + 4);
-    iVar1 = 4;
-    do {
-      iVar3 = iVar1 + -1;
-      (((uint8_t *)stk_frame + 0x0))[iVar1] = *(uint8_t *)(iVar3 + (int)psVar2);
-      iVar1 = iVar3;
-    } while (iVar3 != 0);
-    iVar1 = forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),**(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc),(void *)psVar2);
-    if (iVar1 != 0) {
-      if (asStack_c[0] != *psVar2) {
-        create_and_configure_object_1047c484(param_1, (uint32_t)param_2);
-      }
-      *(uint32_t *)(param_1 + 0x34) = 0;
-    }
+  uint8_t old[4];
+  uint8_t *pair;
+  uint32_t key;
+  int i;
+
+  (void)param_2;
+  if (check_six_char_pattern((char *)(param_1 + 0x48)) == 0) {
+    return;
   }
-  return;
+  key = **(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);
+  pair = *(uint8_t **)(*(int *)(*(int *)(param_1 + 0x70) + 0xc) + 4);
+  i = 4;
+  do {
+    i = i - 1;
+    old[i] = pair[i];
+  } while (i != 0);
+  if (forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),key,(void *)pair) == 0) {
+    return;
+  }
+  if (*(uint16_t *)old != *(uint16_t *)pair) {
+    create_and_configure_object_1047c484(param_1,(uint32_t)*(uint16_t *)pair);
+  }
+  *(uint32_t *)(param_1 + 0x34) = 0;
 }
