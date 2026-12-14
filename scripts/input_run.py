@@ -30,12 +30,21 @@ sys.stderr.reconfigure(line_buffering=True)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STOCK = '/home/memorai/k10d-re/FWDC162B.BIN'
 
+COMPANION_PART = (0x800000, 0x840000)   # the companion CPU's flash in the image (companion_image.py)
+
+def stock_main_firmware(bios):
+    """everything outside the companion partition is byte-identical to stock: the stock image, or a
+    recompiled-companion candidate (stock main firmware), whose fn= names are stock addresses"""
+    a, b = open(bios, 'rb').read(), open(STOCK, 'rb').read()
+    lo, hi = COMPANION_PART
+    return len(a) == len(b) and a[:lo] == b[:lo] and a[hi:] == b[hi:]
+
 def resolve_names(script, bios, mp):
     """fn=NAME[*K] -> pc=0xADDR[*K] for THIS image: the original firmware resolves through the
     `@k10d NAME @ 0x<va>` source headers, a recompiled image through its link map (--map)."""
     names = set(re.findall(r'\bfn=(\w+)', script))
     if not names: return script
-    stock = os.path.getsize(bios) == os.path.getsize(STOCK) and open(bios, 'rb').read() == open(STOCK, 'rb').read()
+    stock = stock_main_firmware(bios)
     addr = {}
     if stock:
         for p in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
@@ -70,8 +79,7 @@ def main():
         if os.path.exists(side): mp = side
         elif os.path.abspath(bios) == tree_img: mp = os.path.join(ROOT, 'cpu', 'out', 'firmware.map')
         else: mp = ''
-    if not mp and re.search(r'\bfn=', script) and not (os.path.getsize(bios) == os.path.getsize(STOCK)
-                                                      and open(bios, 'rb').read() == open(STOCK, 'rb').read()):
+    if not mp and re.search(r'\bfn=', script) and not stock_main_firmware(bios):
         sys.exit('%s: fn= steps need this image\'s link map: pass --map, or put %s beside it'
                  % (bios, os.path.splitext(os.path.basename(bios))[0] + '.map'))
     script = resolve_names(script, bios, mp)
