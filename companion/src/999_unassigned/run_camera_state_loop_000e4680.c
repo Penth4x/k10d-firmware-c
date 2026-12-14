@@ -71,6 +71,7 @@ uint16_t run_camera_state_loop_000e4680(void)
   IO16(0x3f54c) = 0;
   IO8(0x3f54b) = 0;
   clear_and_reset_flag_bytes();
+  __EI();
   if ((IO8(0x3c021) & 0x10) == 0) {
     IO8(0x48c) = 0;
   }

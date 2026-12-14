@@ -82,6 +82,7 @@ uint32_t poll_status_with_retry_000e4a6c(void)
         IO8(0x48c) = bVar1 & 0x7f;
       } while (sVar4 != 0);
       IO8(0x41) = 0;
+      __EI();
     }
     else {
       IO8(0x40) = 0;
@@ -95,6 +96,7 @@ uint32_t poll_status_with_retry_000e4a6c(void)
         uVar2 = IO8(0x481);
         bVar1 = IO8(0x48c);
         IO8(0x48c) = bVar1 & 0xbf;
+        __EI();
         bVar1 = IO8(0x48c);
         IO8(0x48c) = bVar1 & 0xbf;
         bVar1 = IO8(0x48c);
@@ -113,6 +115,7 @@ uint32_t poll_status_with_retry_000e4a6c(void)
         IO8(0x48c) = bVar1 & 0x7f;
       } while (sVar4 != 0);
       IO8(0x41) = 0;
+      __EI();
     }
     check_and_run_gated_sequence();
     if ((((IO8(0x3c022) & 0x40) != 0) || ((IO8(0x3c330) & 1) != 0)) ||

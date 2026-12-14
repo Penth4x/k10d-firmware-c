@@ -13,49 +13,60 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void write_byte_to_ram_and_call_two_routines(int param_1,uint param_2)
 
 {
-  uint8_t uVar1;
-  uint caller_r11;
+  byte bVar1;
+  uint unaff_r11;
+  undefined4 uStack_20;
+  byte bStack_1c;
+  undefined1 uStack_1b;
   byte bStack_1a;
   byte bStack_19;
-  
-  uVar1 = DAT_00000420;
-  DAT_00000420 = 0;
+  uStack_20 = companion_read_ps();
+  __DI();
+  uStack_1b = IO8(0x420);
+  IO8(0x420) = 0;
   if (param_1 < 0xd) {
     if (param_1 != 5) {
       (&DAT_0003c001)[param_1] = (char)param_2;
-      caller_r11 = param_2 & 0xf;
+      unaff_r11 = param_2 & 0xf;
       bStack_19 = (byte)((int)(param_2 & 0xf0) >> 4);
     }
   }
   else if (param_1 == 0xf) {
-    caller_r11 = param_2 & 0x1f;
-    _DAT_0003c012 = _DAT_0003c012 & 0x3e0 | (ushort)caller_r11;
+    unaff_r11 = param_2 & 0x1f;
+    IO16(0x3c012) = IO16(0x3c012) & 0x3e0 | (ushort)unaff_r11;
   }
   else {
     *(short *)(param_1 * 2 + 0x3bff4) = (short)param_2;
-    caller_r11 = param_2 & 0x1f;
+    unaff_r11 = param_2 & 0x1f;
     bStack_19 = (byte)((int)(param_2 & 0x3e0) >> 5);
   }
-  bRam00000000 = bRam00000000 & 0xe0 | (byte)param_1;
+  bVar1 = IO8(0x0);
+  bStack_1c = (byte)param_1;
+  IO8(0x0) = bVar1 & 0xe0 | bStack_1c;
   toggle_ram_flag_bit5();
-  bRam00000000 = bRam00000000 & 0xe0 | (byte)caller_r11;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar1 & 0xe0 | (byte)unaff_r11;
   bStack_1a = 0x10;
   FUN_000e33b0();
   if (param_1 != 0xf) {
     if (0xc < param_1) {
-      bRam00000000 = bRam00000000 & 0xe0 | 0x10 | (byte)param_1;
+      bVar1 = IO8(0x0);
+      IO8(0x0) = bVar1 & 0xe0 | 0x10 | bStack_1c;
       toggle_ram_flag_bit5();
       bStack_1a = 0;
     }
-    bRam00000000 = bRam00000000 & 0xe0 | bStack_1a | bStack_19;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0xe0 | bStack_1a | bStack_19;
     FUN_000e33b0();
   }
-  DAT_00000420 = uVar1;
+  IO8(0x420) = uStack_1b;
+  companion_write_ps(uStack_20);
   return;
 }

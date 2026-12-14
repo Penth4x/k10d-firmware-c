@@ -51,6 +51,7 @@ void run_timed_polling_loop(void)
     IO8(0x57) = bVar1 | 2;
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 | 1;
+    __EI();
   }
   IO8(0x3c1f4) = 0;
   IO8(0x3c1f5) = 4;

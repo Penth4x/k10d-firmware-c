@@ -15,23 +15,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t check_and_run_gated_sequence(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 uStack_c;
   
-  uVar2 = 0;
-  if (((((DAT_0003c021 & 0x10) != 0) && ((DAT_00000001 & 0x10) == 0)) &&
-      ((DAT_0003c022 & 0x40) == 0)) && ((DAT_0003ce00 & 0xe0) == 0)) {
+  uVar3 = 0;
+  if (((((IO8(0x3c021) & 0x10) != 0) && (bVar1 = IO8(0x1), (bVar1 & 0x10) == 0)) &&
+      ((IO8(0x3c022) & 0x40) == 0)) && ((IO8(0x3ce00) & 0xe0) == 0)) {
+    uStack_c = companion_read_ps();
+    __DI();
     set_char_and_length_globals();
-    uVar2 = 1;
-    iVar1 = check_value_in_range_99_699();
-    if ((iVar1 != 0) && (iVar1 = poll_until_nonzero_seven_times(), iVar1 == 0)) {
+    uVar3 = 1;
+    iVar2 = check_value_in_range_99_699();
+    if ((iVar2 != 0) && (iVar2 = poll_until_nonzero_seven_times(), iVar2 == 0)) {
       set_flag_based_on_state_value();
-      uVar2 = 2;
+      uVar3 = 2;
     }
+    companion_write_ps(uStack_c);
   }
-  return uVar2;
+  return uVar3;
 }

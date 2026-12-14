@@ -13,25 +13,27 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void dispatch_table_entry(void)
 
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
-  uint32_t auStack_cc [48];
+  undefined4 auStack_cc [48];
   int iVar3;
   
   iVar3 = 0x40;
   do {
     iVar2 = iVar3 + -4;
     bVar1 = 3 < iVar3;
-    *(uint32_t *)((int)auStack_cc + iVar3 + 0x7c) = *(uint32_t *)(iVar3 + 0xfae7c);
+    *(undefined4 *)((int)auStack_cc + iVar3 + 0x7c) = *(undefined4 *)(iVar3 + 0xfae7c);
     iVar3 = iVar2;
   } while (bVar1 && iVar2 != 0);
-  if ((0x1f < DAT_0003c21f) && ((int)(DAT_0003c21f - 0x20) < 0x10)) {
-    (*(code *)auStack_cc[DAT_0003c21f])();
+  __EI();
+  if ((0x1f < IO8(0x3c21f)) && ((int)(IO8(0x3c21f) - 0x20) < 0x10)) {
+    (*(code *)auStack_cc[IO8(0x3c21f)])();
   }
+  __DI();
   return;
 }

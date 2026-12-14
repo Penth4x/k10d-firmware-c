@@ -24,6 +24,7 @@ int poll_status_and_dispatch_000f80d6(void)
   bool bVar4;
   
   iVar3 = 0;
+  __DI();
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 | 0x80;
   bVar1 = IO8(0x5);
@@ -105,5 +106,6 @@ int poll_status_and_dispatch_000f80d6(void)
     toggle_bit_and_wait_for_flag_000f81d2();
   }
   clear_two_flag_bits_and_call_helpers();
+  __EI();
   return iVar3;
 }

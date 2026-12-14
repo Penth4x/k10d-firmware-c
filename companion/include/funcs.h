@@ -2,6 +2,8 @@
 #define FRV_FUNCS_H
 #include <stdint.h>
 #include "frv_intrinsics.h"
+uint32_t companion_read_ps(void);        /* gen/crt0.asm: MOV PS,R4 */
+void companion_write_ps(uint32_t ps);   /* gen/crt0.asm: MOV R4,PS */
 void compute_shift_parameter(int param_1);
 uint32_t find_min_per_group_and_sum(int param_1);
 uint find_min_in_12_uint_array(uint *param_1);

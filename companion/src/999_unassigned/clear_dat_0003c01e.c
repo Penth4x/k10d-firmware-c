@@ -11,10 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void clear_dat_0003c01e(void)
 
 {
-  DAT_0003c01e = 0;
+  __DI();
+  __set_il(0x11);
+  IO8(0x3c01e) = 0;
   return;
 }

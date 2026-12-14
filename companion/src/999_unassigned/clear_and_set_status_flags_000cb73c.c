@@ -18,19 +18,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t clear_and_set_status_flags_000cb73c(int param_1)
 
 {
   byte bVar2;
-  uint32_t uVar1;
+  undefined4 uVar1;
   
-  DAT_000000d1 = DAT_000000d1 & 0xfe;
-  DAT_000000f6 = DAT_000000f6 & 0x7f;
+  __set_il(0x14);
+  bVar2 = IO8(0xd1);
+  IO8(0xd1) = bVar2 & 0xfe;
+  bVar2 = IO8(0xf6);
+  IO8(0xf6) = bVar2 & 0x7f;
   FUN_000e016a((int)(short)param_1);
   bVar2 = select_state_by_flags();
-  DAT_0003ce00 = DAT_0003ce00 & 0xf8 | bVar2 & 7;
-  if ((DAT_0003ce06 & 1) == 0) {
+  IO8(0x3ce00) = IO8(0x3ce00) & 0xf8 | bVar2 & 7;
+  if ((IO8(0x3ce06) & 1) == 0) {
     if (param_1 != 1) {
       read_bytes_if_enabled(0x6a,&DAT_0003c12f,1);
       dispatch_key_event(0x78,(uint32_t)&DAT_0003c12f);
@@ -44,7 +48,11 @@ uint32_t clear_and_set_status_flags_000cb73c(int param_1)
     update_scroll_position_state();
   }
   uVar1 = compute_and_store_offset_delta();
-  DAT_000000d1 = DAT_000000d1 | 1;
-  DAT_000000f6 = DAT_000000f6 | 0x80;
+  __set_il(0x15);
+  bVar2 = IO8(0xd1);
+  IO8(0xd1) = bVar2 | 1;
+  bVar2 = IO8(0xf6);
+  IO8(0xf6) = bVar2 | 0x80;
+  __EI();
   return uVar1;
 }

@@ -15,8 +15,5 @@ void FUN_000e1dda(void)
   if (IO8(0x3c122) != 0) {
     FUN_000e1798();
   }
-  __asm("\tLDI:32\t#0x0003C014, R1");
-  __asm("\tLD\t@R1, R0");
-  __asm("\tST\tR0, @-R15");
-  __asm("\tLD\t@R15+, PS");
+  companion_write_ps(IO32(0x3c014));
 }

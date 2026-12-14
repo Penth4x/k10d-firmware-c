@@ -10,6 +10,11 @@ valid) and takes the body from the new decompile, converted to the tree's conven
     names (DAT_, _DAT_, Ram, bRam, uRam, cRam, UNK_) -> IO8/IO16/IO32(addr) at the width stock accesses it
     with in this function (declare_new_globals.widths_in_stock), default 8. Address-of and indexed uses
     keep the symbol name.
+  - interrupt state (fr.sinc emits these as pcodeops so the decompiler keeps them, d349):
+    setILM(n) -> __set_il(n), andCCR(0xef) -> __DI(), orCCR(0x10) -> __EI(), readPS()/writePS(v) ->
+    companion_read_ps()/companion_write_ps(v) (gen/crt0.asm). Ghidra restores a saved PS through a pointer
+    to its stack slot (P = &X; X = readPS(); ... writePS(*P)); that becomes writePS(X). Any other
+    andCCR/orCCR value is left as it is and fails to compile: it needs a look, not a guess.
 
   K10D_TREE=companion python3 scripts/regen_companion_from_ghidra.py @/path/list.txt | file.c ...
 """
@@ -19,7 +24,7 @@ os.environ.setdefault('K10D_TREE', 'companion')
 sys.path.insert(0, HERE)
 from declare_new_globals import widths_in_stock
 
-NEW = '/home/memorai/k10d-re/harness2/pseudo_dsp_v2_d348'
+NEW = os.environ.get('REGEN_SRC', '/home/memorai/k10d-re/harness2/pseudo_dsp_v3_d349')
 NAMES = {}
 for l in open(os.path.join(HERE, 'data', 'companion_functions.tsv')):
     if l.startswith('#'): continue
@@ -27,7 +32,25 @@ for l in open(os.path.join(HERE, 'data', 'companion_functions.tsv')):
 
 SYM = re.compile(r'(?<![\w&])(?:_?DAT_|[bcu]?Ram|UNK_)(000[0-9a-f]{5})\b(?!\s*\[)')
 
+def interrupt_state(body):
+    body = re.sub(r'\bsetILM\((0x[0-9a-f]+|\d+)\)', r'__set_il(\1)', body)
+    body = re.sub(r'\bandCCR\(0xef\)', '__DI()', body)
+    body = re.sub(r'\borCCR\(0x10\)', '__EI()', body)
+    body = re.sub(r'\breadPS\(\)', 'companion_read_ps()', body)
+    for m in re.finditer(r'\n\s*(\w+) = &(\w+);', body):
+        ptr, slot = m.group(1), m.group(2)
+        if re.search(r'writePS\(\*%s\)' % ptr, body):
+            body = re.sub(r'writePS\(\*%s\)' % ptr, 'writePS(%s)' % slot, body)
+            if len(re.findall(r'\b%s\b' % ptr, body)) == 2:          # the declaration and this assignment
+                body = body.replace(m.group(0), '', 1)
+                body = re.sub(r'\n\s*[\w ]+\*\s*%s;' % ptr, '', body, count=1)
+    body = re.sub(r'\bwritePS\(', 'companion_write_ps(', body)
+    if len(re.findall(r'\bin_r15\b', body)) == 1:
+        body = re.sub(r'\n\s*BADSPACEBASE \*in_r15;', '', body)
+    return body
+
 def convert(body, va):
+    body = interrupt_state(body)
     W = widths_in_stock(va)
     body = re.sub(r'\bFUN_(000[0-9a-f]{5})\b', lambda m: NAMES.get(int(m.group(1), 16), m.group(0)), body)
     def io(m):

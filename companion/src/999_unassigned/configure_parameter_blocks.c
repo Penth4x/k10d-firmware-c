@@ -40,6 +40,7 @@ uint32_t configure_parameter_blocks(void)
       } while (IO16(0x3ce7c) < 0x65);
     }
   }
+  __set_il(0x14);
   bVar1 = IO8(0xd1);
   IO8(0xd1) = bVar1 & 0xfe;
   bVar1 = IO8(0xf6);
@@ -111,6 +112,7 @@ uint32_t configure_parameter_blocks(void)
     }
     uStack_1c = 0xc;
   }
+  __set_il(0x15);
   bVar1 = IO8(0xd1);
   IO8(0xd1) = bVar1 | 1;
   bVar1 = IO8(0xf6);

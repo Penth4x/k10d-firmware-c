@@ -23,8 +23,9 @@ void clear_bit3_and_halt(uint param_1)
 {
   uint sel = ~param_1 & 7;
   uint t;
+  uint32_t ps;
 
-  __asm("\tST\tPS, @-R15");
+  ps = companion_read_ps();
   __DI();
   BITS8(0x2).b3 = 0;
   if ((int)sel <= 4) {
@@ -66,5 +67,5 @@ void clear_bit3_and_halt(uint param_1)
   }
   busy_wait_on_mode_flag((unsigned short)t);
   BITS8(0x2).b3 = 1;
-  __asm("\tLD\t@R15+, PS");
+  companion_write_ps(ps);
 }

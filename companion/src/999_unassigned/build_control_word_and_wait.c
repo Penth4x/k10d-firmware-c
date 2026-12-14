@@ -22,58 +22,59 @@
 void build_control_word_and_wait(void)
 
 {
-  int iVar1;
-  uint uVar2;
-  uint32_t uVar3;
-  uintptr_t sp;
-  uint8_t *puVar4;
-  uint in_ps;
-  byte bVar5;
-  byte bVar6;
-  byte bVar7;
-  byte bVar8;
-  byte bVar9;
-  byte bVar10;
-  uint8_t auStack_214 [256];
-  uint8_t auStack_114 [256];
+  ushort uVar1;
+  byte bVar2;
+  int iVar3;
+  uint uVar4;
+  undefined4 uVar5;
+  undefined1 *puVar6;
+  undefined4 *puVar7;
+  undefined4 uVar8;
+  undefined1 auStack_214 [256];
+  undefined1 auStack_114 [256];
   
-  bVar10 = 0;
-  bVar9 = 0;
-  puVar4 = auStack_214;
-  uVar3 = 0;
-  iVar1 = (int)(uint)DAT_0003c190 >> 6;
-  if ((DAT_0003c492 == '\r') || (DAT_0003c492 == '\x16')) {
-    uVar2 = (uint)*(ushort *)(&DAT_000fc1bc + iVar1 * 2);
+  puVar6 = auStack_214;
+  uVar5 = 0;
+  iVar3 = (int)(uint)IO8(0x3c190) >> 6;
+  if ((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x16')) {
+    uVar4 = (uint)*(ushort *)(&DAT_000fc1bc + iVar3 * 2);
   }
-  else if (((DAT_0003c492 == '\v') || (DAT_0003c492 == '\f')) || (DAT_0003c492 == '\x0f')) {
-    uVar2 = (uint)*(ushort *)(&DAT_000fc1ac + iVar1 * 2);
+  else if (((IO8(0x3c492) == '\v') || (IO8(0x3c492) == '\f')) || (IO8(0x3c492) == '\x0f')) {
+    uVar4 = (uint)*(ushort *)(&DAT_000fc1ac + iVar3 * 2);
   }
   else {
-    uVar2 = (uint)*(ushort *)(&DAT_000fc1b4 + iVar1 * 2);
+    uVar4 = (uint)*(ushort *)(&DAT_000fc1b4 + iVar3 * 2);
   }
-  bVar6 = 0;
-  bVar5 = (uVar2 & 1) != 0;
-  uVar2 = uVar2 / 2;
-  bVar8 = 0;
-  bVar7 = uVar2 == 0;
+  uVar4 = uVar4 / 2;
   FUN_000dab0e();
-  *(uint *)(puVar4 + -4) =
-       in_ps & 0xffffffc0 | (uint)(bVar10 & 1) * 0x20 | (uint)(bVar9 & 1) * 0x10 |
-       (uint)(bVar8 & 1) * 8 | (uint)(bVar7 & 1) * 4 | (uint)(bVar6 & 1) * 2 | (uint)(bVar5 & 1);
+  puVar7 = (undefined4 *)(puVar6 + -4);
+  uVar8 = companion_read_ps();
+  *(undefined4 *)(puVar6 + -4) = uVar8;
+  __DI();
   IO16(0x50) = 0xffff;
-  DAT_00000056 = 3;
-  do {
-  } while (0xff05 - uVar2 < _DAT_00000052);
-  write_32_shorts_via_mmio((uint)(uintptr_t)auStack_214);
-  if (((DAT_0003c492 == '\r') || (DAT_0003c492 == '\v')) ||
-     ((DAT_0003c492 == '\f' || ((DAT_0003c492 == '\x0f' || (DAT_0003c492 == '\x16')))))) {
+  IO16(0x56) = 0x803;
+  uVar1 = IO16(0x52);
+  if (0xff05 - uVar4 < (uint)uVar1) {
     do {
-    } while (0xfc49 - uVar2 < _DAT_00000052);
-    write_32_shorts_via_mmio((uint)(uintptr_t)auStack_114);
-    uVar3 = 1;
+      uVar1 = IO16(0x52);
+    } while (0xff05 - uVar4 < (uint)uVar1);
   }
-  DAT_00000057 = DAT_00000057 & 0xfd;
-  compute_16_sample_histograms((uint)(uintptr_t)auStack_214,(uint)(uintptr_t)auStack_114,uVar3);
+  write_32_shorts_via_mmio((int)auStack_214);
+  if (((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\v')) ||
+     ((IO8(0x3c492) == '\f' || ((IO8(0x3c492) == '\x0f' || (IO8(0x3c492) == '\x16')))))) {
+    uVar1 = IO16(0x52);
+    if (0xfc49 - uVar4 < (uint)uVar1) {
+      do {
+        uVar1 = IO16(0x52);
+      } while (0xfc49 - uVar4 < (uint)uVar1);
+    }
+    write_32_shorts_via_mmio((int)auStack_114);
+    uVar5 = 1;
+  }
+  bVar2 = IO8(0x57);
+  IO8(0x57) = bVar2 & 0xfd;
+  companion_write_ps(*puVar7);
+  compute_16_sample_histograms((int)auStack_214,(int)auStack_114,uVar5);
   poll_and_average_status_bytes();
   return;
 }

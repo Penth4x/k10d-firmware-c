@@ -10,7 +10,9 @@ void FUN_000d0fa6(uint16_t param_1)
 
 {
   byte bVar1;
-  
+  undefined4 uStack_10;
+  uStack_10 = companion_read_ps();
+  __DI();
   bVar1 = IO8(0x400);
   IO8(0x400) = bVar1 | 0xf;
   bVar1 = IO8(0x400);
@@ -30,5 +32,6 @@ void FUN_000d0fa6(uint16_t param_1)
   IO8(0x0) = bVar1 & 0xfb;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 0x40;
+  companion_write_ps(uStack_10);
   return;
 }

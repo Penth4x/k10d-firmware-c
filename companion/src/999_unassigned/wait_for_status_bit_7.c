@@ -57,6 +57,7 @@ uint32_t wait_for_status_bit_7(void)
     IO8(0x48c) = bVar1 & 0x7f;
   } while (sVar3 != 0);
   IO8(0x41) = 0;
+  __EI();
   IO8(0x1) = 0;
   IO8(0x401) = 0x8f;
   IO8(0x501) = 0;

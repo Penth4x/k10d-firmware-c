@@ -60,6 +60,7 @@ void wait_and_clear_flag_bit2(void)
       IO8(0x57) = bVar1 | 2;
       bVar1 = IO8(0x57);
       IO8(0x57) = bVar1 | 1;
+      __EI();
       update_status_flags_and_counters_000de274(1000);
       busy_wait_on_mode_flag(IO16(0x3c19c) + 1000);
       IO16(0x56) = 0;

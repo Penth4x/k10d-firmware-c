@@ -21,19 +21,22 @@ char poll_keypad_with_retry(byte param_1,uint8_t param_2)
 
 {
   byte bVar1;
-  undefined1 uVar2;
-  bool bVar3;
+  bool bVar2;
+  int iVar3;
   int iVar4;
-  int iVar5;
+  undefined4 uStack_28;
+  undefined1 uStack_21;
   
-  bVar3 = false;
-  iVar5 = 0;
-  iVar4 = 3;
+  bVar2 = false;
+  iVar4 = 0;
+  iVar3 = 3;
   if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
-    bVar3 = true;
+    bVar2 = true;
   }
-  if (bVar3) {
-    uVar2 = IO8(0x420);
+  if (bVar2) {
+    uStack_28 = companion_read_ps();
+    __DI();
+    uStack_21 = IO8(0x420);
     FUN_000f3072();
     do {
       IO8(0x3c122) = '\0';
@@ -42,27 +45,28 @@ char poll_keypad_with_retry(byte param_1,uint8_t param_2)
       bVar1 = IO8(0x0);
       IO8(0x0) = bVar1 & 0xf7;
       if ((param_1 & 0xf0) == 0x80) {
-        iVar5 = wait_for_flag_and_set_state_000e1d48(5);
+        iVar4 = wait_for_flag_and_set_state_000e1d48(5);
       }
-      if (iVar5 == 0) {
+      if (iVar4 == 0) {
         wait_and_write_byte_000e0fec(param_1);
         wait_and_write_byte_000e0fec(param_2);
         if ((param_1 & 0xf0) == 0x80) {
-          iVar5 = wait_for_flag_and_set_state_000e1d14(200);
+          iVar4 = wait_for_flag_and_set_state_000e1d14(200);
         }
       }
       if (IO8(0x3c122) == '\b') {
         configure_two_parameter_state(0,1);
         configure_two_parameter_state(1,1);
-        iVar4 = iVar4 + -1;
+        iVar3 = iVar3 + -1;
         busy_wait_on_mode_flag(0x14);
       }
       else {
-        iVar4 = 0;
+        iVar3 = 0;
       }
-    } while (iVar4 != 0);
+    } while (iVar3 != 0);
     clear_bit_and_set_flag();
-    IO8(0x420) = uVar2;
+    IO8(0x420) = uStack_21;
+    companion_write_ps(uStack_28);
   }
   return IO8(0x3c122);
 }

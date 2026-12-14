@@ -4,31 +4,49 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 char FUN_000e2fc2(int param_1)
 
 {
-  uint8_t uVar1;
+  byte bVar1;
   byte bVar2;
   char cVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  undefined4 uStack_20;
+  undefined1 uStack_19;
   
-  uVar1 = DAT_00000420;
   cVar3 = '\0';
+  puVar4 = &uStack_20;
+  uStack_20 = companion_read_ps();
+  __DI();
+  puVar5 = &uStack_20;
   if (param_1 < 5) {
-    DAT_00000420 = 0;
-    bRam00000000 = bRam00000000 & 0xe0 | (byte)param_1;
+    uStack_19 = IO8(0x420);
+    IO8(0x420) = 0;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0xe0 | (byte)param_1;
     toggle_ram_flag_bit5();
-    DAT_00000400 = DAT_00000400 & 0xf0;
-    bRam00000000 = bRam00000000 & 0xbf;
+    bVar1 = IO8(0x400);
+    IO8(0x400) = bVar1 & 0xf0;
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 & 0xbf;
     empty_stub_000e33c4();
-    bVar2 = bRam00000000 & 0xf;
-    bRam00000000 = bRam00000000 | 0x10;
+    bVar1 = IO8(0x0);
+    bVar2 = IO8(0x0);
+    IO8(0x0) = bVar2 | 0x10;
     empty_stub_000e33c4();
-    cVar3 = bVar2 + bRam00000000 * '\x10';
-    bRam00000000 = bRam00000000 | 0x40;
-    DAT_00000400 = DAT_00000400 | 0xf;
+    cVar3 = IO8(0x0);
+    cVar3 = (bVar1 & 0xf) + cVar3 * '\x10';
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 0x40;
+    bVar1 = IO8(0x400);
+    IO8(0x400) = bVar1 | 0xf;
     *(char *)(param_1 + 0x3c000) = cVar3;
+    IO8(0x420) = uStack_19;
+    puVar5 = puVar4;
   }
-  DAT_00000420 = uVar1;
+  companion_write_ps(uStack_20);
   return cVar3;
 }

@@ -15,49 +15,60 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t poll_keypad_until_release(void)
 
 {
-  int iVar1;
-  uint32_t uVar2;
+  byte bVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 uStack_18;
   
-  uVar2 = 0;
-  DAT_00000400 = DAT_00000400 & 0xfe;
-  DAT_0000000a = DAT_0000000a | 1;
-  DAT_0000040a = DAT_0000040a | 1;
-  DAT_00000063 = 0xb2;
-  DAT_00000062 = 0x10;
+  uVar3 = 0;
+  uStack_18 = companion_read_ps();
+  __DI();
+  bVar1 = IO8(0x400);
+  IO8(0x400) = bVar1 & 0xfe;
+  bVar1 = IO8(0xa);
+  IO8(0xa) = bVar1 | 1;
+  bVar1 = IO8(0x40a);
+  IO8(0x40a) = bVar1 | 1;
+  IO8(0x63) = 0xb2;
+  IO8(0x62) = 0x10;
   call_d5678_with_0x14();
-  iVar1 = poll_status_bit_and_loop();
-  if (iVar1 == 0) {
-    bRam00000000 = bRam00000000 | 0x80;
+  iVar2 = poll_status_bit_and_loop();
+  if (iVar2 == 0) {
+    bVar1 = IO8(0x0);
+    IO8(0x0) = bVar1 | 0x80;
     call_d5678_with_0x14();
-    if ((bRam00000000 & 1) == 0) {
+    bVar1 = IO8(0x0);
+    if ((bVar1 & 1) == 0) {
       clear_and_set_status_flags_000e9c42();
       call_subroutine_with_arg_9();
       set_flag_and_call_helper_000e9e08();
       set_global_to_eight_and_call_helper();
-      uVar2 = 1;
+      uVar3 = 1;
       while( true ) {
         clear_and_set_status_flags_000e9c42();
-        DAT_0003c214 = DAT_0003c214 | 1;
+        IO8(0x3c214) = IO8(0x3c214) | 1;
         poll_status_bit_sequence();
-        DAT_0003c219 = DAT_0003c21f;
-        if (DAT_0003c21f == 0xff) {
+        IO8(0x3c219) = IO8(0x3c21f);
+        if (IO8(0x3c21f) == 0xff) {
           clear_two_flag_bits_and_call_helpers();
           dispatch_on_flag_bits_000e7846();
-          DAT_00000481 = DAT_00000481 & 0xef;
+          bVar1 = IO8(0x481);
+          IO8(0x481) = bVar1 & 0xef;
         }
-        if (DAT_0003c219 == 0xfe) {
+        if (IO8(0x3c219) == 0xfe) {
           call_subroutine_with_ten();
           clear_and_set_status_flags_000e9c42();
-          DAT_0003c214 = DAT_0003c214 & 0xfe;
-          return 1;
+          IO8(0x3c214) = IO8(0x3c214) & 0xfe;
+          goto LAB_000e9702;
         }
-        if (((0xf6 < DAT_0003c219) && (DAT_0003c219 < 0xfe)) && (iVar1 = dispatch_state_transition_000e996a(), iVar1 == 1)
+        if (((0xf6 < IO8(0x3c219)) && (IO8(0x3c219) < 0xfe)) && (iVar2 = dispatch_state_transition_000e996a(), iVar2 == 1)
            ) break;
-        if ((DAT_0003c219 == 0) || ((DAT_0003c219 != 0 && (DAT_0003c219 < 0xf4)))) {
+        if ((IO8(0x3c219) == 0) || ((IO8(0x3c219) != 0 && (IO8(0x3c219) < 0xf4)))) {
           dispatch_by_state_range();
         }
       }
@@ -67,5 +78,7 @@ uint32_t poll_keypad_until_release(void)
       clear_and_set_status_flags_000e9c42();
     }
   }
-  return uVar2;
+LAB_000e9702:
+  companion_write_ps(uStack_18);
+  return uVar3;
 }

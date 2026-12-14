@@ -26,10 +26,7 @@ void clear_status_flags_and_reset_counters(void)
   if ((IO8(0x484) & 3) == 2) {
     busy_wait_on_mode_flag(0xa5);
   }
-  __asm("\tST\tPS, @-R15");
-  __asm("\tLD\t@R15+, R0");
-  __asm("\tLDI:32\t#0x0003C014, R1");
-  __asm("\tST\tR0, @R1");
+  IO32(0x3c014) = companion_read_ps();
   __DI();
   FUN_000e32ec(0x10);
   update_ram_byte_bits(0x1f);

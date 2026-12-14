@@ -14,36 +14,44 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint8_t poll_status_and_clear_flags(uint32_t param_1)
 
 {
-  uint8_t uVar1;
-  int iVar2;
+  byte bVar1;
+  undefined1 uVar2;
+  int iVar3;
   
-  uVar1 = 0;
-  if (((DAT_0003ce06 & 1) == 0) && ((DAT_0003ce62 & 7) != 0)) {
-    while (iVar2 = poll_event_and_dispatch_000cbe84(param_1,1), uVar1 = DAT_0003ce10, iVar2 == 0) {
-      DAT_000000d1 = DAT_000000d1 & 0xfe;
-      DAT_000000f6 = DAT_000000f6 & 0x7f;
-      iVar2 = update_state_flag_and_dispatch_000db35a();
-      if (iVar2 == 0) {
+  uVar2 = 0;
+  if (((IO8(0x3ce06) & 1) == 0) && ((IO8(0x3ce62) & 7) != 0)) {
+    while (iVar3 = poll_event_and_dispatch_000cbe84(param_1,1), uVar2 = IO8(0x3ce10), iVar3 == 0) {
+      __set_il(0x14);
+      bVar1 = IO8(0xd1);
+      IO8(0xd1) = bVar1 & 0xfe;
+      bVar1 = IO8(0xf6);
+      IO8(0xf6) = bVar1 & 0x7f;
+      iVar3 = update_state_flag_and_dispatch_000db35a();
+      if (iVar3 == 0) {
         FUN_000d0eea();
-        DAT_0003ce62 = DAT_0003ce62 & 0xfd;
-        DAT_0003ce10 = (uint8_t)param_1;
+        IO8(0x3ce62) = IO8(0x3ce62) & 0xfd;
+        IO8(0x3ce10) = (undefined1)param_1;
       }
-      DAT_000000d1 = DAT_000000d1 | 1;
-      DAT_000000f6 = DAT_000000f6 | 0x80;
-      if (DAT_0003ce64 == '\0') {
-        DAT_0003ce64 = DAT_0003c19a;
+      __set_il(0x15);
+      bVar1 = IO8(0xd1);
+      IO8(0xd1) = bVar1 | 1;
+      bVar1 = IO8(0xf6);
+      IO8(0xf6) = bVar1 | 0x80;
+      if (IO8(0x3ce64) == '\0') {
+        IO8(0x3ce64) = IO8(0x3c19a);
       }
-      if ((DAT_0003ce06 & 1) != 0) {
+      if ((IO8(0x3ce06) & 1) != 0) {
         return 0;
       }
-      if ((DAT_0003ce62 & 7) == 0) {
+      if ((IO8(0x3ce62) & 7) == 0) {
         return 0;
       }
     }
   }
-  return uVar1;
+  return uVar2;
 }

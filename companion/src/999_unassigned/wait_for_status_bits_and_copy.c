@@ -25,7 +25,9 @@ uint32_t wait_for_status_bits_and_copy(void)
   undefined1 uVar2;
   int iVar3;
   int iVar4;
-  
+  undefined4 uStack_18;
+  uStack_18 = companion_read_ps();
+  __DI();
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 & 0xf7;
   busy_wait_on_mode_flag(2);
@@ -57,5 +59,6 @@ uint32_t wait_for_status_bits_and_copy(void)
   busy_wait_on_mode_flag(8);
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 | 8;
+  companion_write_ps(uStack_18);
   return IO8(0x3cf00);
 }

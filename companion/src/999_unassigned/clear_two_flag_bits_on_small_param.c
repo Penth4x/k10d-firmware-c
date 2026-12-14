@@ -12,18 +12,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_two_flag_bits_on_small_param(int param_1,int param_2)
 
 {
+  ushort uVar1;
+  byte bVar2;
+  
   if (param_1 < 8) {
-    do {
-    } while ((int)((uint)DAT_0003f481 + param_2 & 0xffff) <= _DAT_0000004a);
+    __set_il(0x15);
+    uVar1 = IO16(0x4a);
+    if ((ushort)((ushort)IO8(0x3f481) + param_2) <= uVar1) {
+      do {
+        uVar1 = IO16(0x4a);
+      } while ((ushort)((ushort)IO8(0x3f481) + param_2) <= uVar1);
+    }
     check_two_flag_conditions_000cc6f0();
-    DAT_000000d1 = DAT_000000d1 & 0xfe;
-    DAT_000000f6 = DAT_000000f6 & 0x7f;
+    __set_il(0x14);
+    bVar2 = IO8(0xd1);
+    IO8(0xd1) = bVar2 & 0xfe;
+    bVar2 = IO8(0xf6);
+    IO8(0xf6) = bVar2 & 0x7f;
   }
   return;
 }

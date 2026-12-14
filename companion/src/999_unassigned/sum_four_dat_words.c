@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 int sum_four_dat_words(void)
 
 {
-  return (uint)_DAT_0003ccce + (uint)_DAT_0003ccc8 + (uint)_DAT_0003cccc + (uint)_DAT_0003ccca;
+  return (uint)IO16(0x3ccce) + (uint)IO16(0x3ccc8) + (uint)IO16(0x3cccc) + (uint)IO16(0x3ccca);
 }

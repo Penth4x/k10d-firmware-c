@@ -4,15 +4,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000dac3e(void)
 
 {
+  undefined4 uStack_c;
+  uStack_c = companion_read_ps();
+  __DI();
   initialize_system_state_000daca2();
-  DAT_0003c216 = DAT_0003c185;
+  IO8(0x3c216) = IO8(0x3c185);
   write_two_nibble_values();
-  DAT_0003c216 = DAT_0003c186;
+  IO8(0x3c216) = IO8(0x3c186);
   write_two_nibble_values();
   set_flag_bits_and_clear_counters();
+  companion_write_ps(uStack_c);
   return;
 }

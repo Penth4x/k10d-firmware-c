@@ -12,32 +12,41 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 int update_status_flags_000ce11e(int param_1)
 
 {
+  byte bVar1;
+  
   if (param_1 == 0) {
-    if ((((DAT_0003ce00 & 0xe0) == 0) && ((DAT_0003c4d6 & 4) != 0)) && ((DAT_00000001 & 0x10) == 0))
-    {
-      DAT_000000d1 = DAT_000000d1 & 0xfe;
-      DAT_000000f6 = DAT_000000f6 & 0x7f;
+    if ((((IO8(0x3ce00) & 0xe0) == 0) && ((IO8(0x3c4d6) & 4) != 0)) &&
+       (bVar1 = IO8(0x1), (bVar1 & 0x10) == 0)) {
+      __set_il(0x14);
+      bVar1 = IO8(0xd1);
+      IO8(0xd1) = bVar1 & 0xfe;
+      bVar1 = IO8(0xf6);
+      IO8(0xf6) = bVar1 & 0x7f;
       check_and_run_gated_sequence();
-      DAT_000000d1 = DAT_000000d1 | 1;
-      DAT_000000f6 = DAT_000000f6 | 0x80;
+      __set_il(0x15);
+      bVar1 = IO8(0xd1);
+      IO8(0xd1) = bVar1 | 1;
+      bVar1 = IO8(0xf6);
+      IO8(0xf6) = bVar1 | 0x80;
     }
   }
-  else if ((DAT_0003c022 & 0x40) != 0) {
-    if (DAT_0003c3b4 == '\x01') {
-      if ((DAT_0003ce06 & 0x10) == 0) {
+  else if ((IO8(0x3c022) & 0x40) != 0) {
+    if (IO8(0x3c3b4) == '\x01') {
+      if ((IO8(0x3ce06) & 0x10) == 0) {
         param_1 = 0;
       }
       else {
-        DAT_0003c022 = DAT_0003c022 & 0xbf;
+        IO8(0x3c022) = IO8(0x3c022) & 0xbf;
         param_1 = 1;
       }
     }
     else {
-      DAT_0003ce06 = DAT_0003ce06 | 0x80;
+      IO8(0x3ce06) = IO8(0x3ce06) | 0x80;
     }
   }
   return param_1;

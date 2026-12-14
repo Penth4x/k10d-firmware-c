@@ -4,18 +4,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void FUN_000da752(void)
 
 {
-  DAT_00000400 = DAT_00000400 | 0x77;
+  byte bVar1;
+  undefined4 uStack_c;
+  uStack_c = companion_read_ps();
+  __DI();
+  bVar1 = IO8(0x400);
+  IO8(0x400) = bVar1 | 0x77;
   write_masked_field_and_call_two_routines(0xb,2);
   busy_wait_on_mode_flag(0x55);
   write_nibble_to_ram_region(4);
-  DAT_0003c193 = DAT_0003c193 & 0xfe;
-  if ((DAT_0003c004 & 4) == 0) {
-    DAT_0003c193 = DAT_0003c193 | 1;
+  IO8(0x3c193) = IO8(0x3c193) & 0xfe;
+  if ((IO8(0x3c004) & 4) == 0) {
+    IO8(0x3c193) = IO8(0x3c193) | 1;
     call_e31d6_with_masked_dat();
   }
+  companion_write_ps(uStack_c);
   return;
 }

@@ -31,6 +31,7 @@ int poll_and_store_byte_stream(void)
     if ((bVar1 & 2) != 0) {
 LAB_000d7044:
       if (iVar4 == 0) {
+        __DI();
         bVar1 = IO8(0xd1);
         IO8(0xd1) = bVar1 & 0xfe;
         bVar1 = IO8(0xa);

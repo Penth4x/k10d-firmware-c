@@ -13,24 +13,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void update_ram_byte_bits(uint param_1)
 
 {
-  uint8_t uVar1;
-  byte bVar2;
-  
-  uVar1 = DAT_00000420;
-  DAT_00000420 = 0;
+  byte bVar1;
+  undefined1 uVar2;
+  byte bVar3;
+  undefined4 uStack_1c;
+  uStack_1c = companion_read_ps();
+  __DI();
+  uVar2 = IO8(0x420);
+  IO8(0x420) = 0;
   if ((int)param_1 < 0x10) {
-    bVar2 = 0;
+    bVar3 = 0;
   }
   else {
     param_1 = param_1 & 0xf;
-    bVar2 = 0x10;
+    bVar3 = 0x10;
   }
-  bRam00000000 = bVar2 | bRam00000000 & 0xe0 | (byte)param_1;
+  bVar1 = IO8(0x0);
+  IO8(0x0) = bVar3 | bVar1 & 0xe0 | (byte)param_1;
   toggle_ram_flag_bit5();
-  DAT_00000420 = uVar1;
+  IO8(0x420) = uVar2;
+  companion_write_ps(uStack_1c);
   return;
 }

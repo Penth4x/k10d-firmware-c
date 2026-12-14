@@ -27,4 +27,16 @@ L_zeroed:
 	CALL		@R12
 L_spin:
 	BRA		L_spin
+
+; PS read / write for C (fcc has __DI/__EI/__set_il but nothing that reads PS). Stock saves PS around its
+; critical sections (ST PS,@-R15 ... LD @R15+,PS) and restores exactly what it saved, so a nested section
+; does not re-enable interrupts an outer one disabled. The decompile shows them as readPS()/writePS().
+	.GLOBAL		_companion_read_ps
+	.GLOBAL		_companion_write_ps
+_companion_read_ps:
+	RET:D
+	MOV		PS, R4
+_companion_write_ps:
+	RET:D
+	MOV		R4, PS
 	.END

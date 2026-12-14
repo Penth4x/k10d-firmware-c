@@ -25,7 +25,9 @@ void configure_state_and_dispatch(void)
 {
   byte bVar1;
   ushort uVar2;
-  
+  undefined4 uStack_18;
+  uStack_18 = companion_read_ps();
+  __DI();
   IO8(0x420) = 0;
   call_e31d6_with_masked_dat();
   bVar1 = IO8(0x0);
@@ -90,5 +92,6 @@ void configure_state_and_dispatch(void)
     write_two_nibble_values();
   }
   set_flag_bits_and_clear_counters();
+  companion_write_ps(uStack_18);
   return;
 }

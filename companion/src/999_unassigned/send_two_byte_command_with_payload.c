@@ -21,19 +21,23 @@ char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_t *para
 
 {
   byte bVar1;
-  undefined1 uVar2;
-  bool bVar3;
-  int iVar4;
+  bool bVar2;
+  int iVar3;
+  undefined4 uStack_2c;
+  uint uStack_28;
   int iStack_24;
+  undefined1 uStack_1d;
   
-  bVar3 = false;
-  iVar4 = 0;
+  bVar2 = false;
+  iVar3 = 0;
   iStack_24 = 3;
   if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
-    bVar3 = true;
+    bVar2 = true;
   }
-  if (bVar3) {
-    uVar2 = IO8(0x420);
+  if (bVar2) {
+    uStack_2c = companion_read_ps();
+    __DI();
+    uStack_1d = IO8(0x420);
     FUN_000f3072();
     do {
       IO8(0x3c122) = '\0';
@@ -41,16 +45,17 @@ char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_t *para
       IO8(0x0) = bVar1 | 2;
       bVar1 = IO8(0x0);
       IO8(0x0) = bVar1 & 0xf7;
-      if ((param_1 & 0xf0) == 0x80) {
-        iVar4 = wait_for_flag_and_set_state_000e1d48(5);
+      uStack_28 = param_1 & 0xf0;
+      if (uStack_28 == 0x80) {
+        iVar3 = wait_for_flag_and_set_state_000e1d48(5);
       }
-      if (iVar4 == 0) {
+      if (iVar3 == 0) {
         wait_and_write_byte_000e0fec(param_1 & 0xff);
         wait_and_write_byte_000e0fec((char)param_2);
         bVar1 = IO8(0x0);
         IO8(0x0) = bVar1 & 0xf7;
-        if ((param_1 & 0xf0) == 0x80) {
-          iVar4 = wait_for_flag_and_set_state_000e1d14(200);
+        if (uStack_28 == 0x80) {
+          iVar3 = wait_for_flag_and_set_state_000e1d14(200);
         }
         else if ((param_1 == 0xa9) && (param_2 == 0xa2)) {
           FUN_000d5642(500);
@@ -58,7 +63,7 @@ char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_t *para
         else {
           busy_wait_on_mode_flag(0x5a);
         }
-        if (iVar4 == 0) {
+        if (iVar3 == 0) {
           do {
             update_state_and_wait_flag(*param_3);
             param_3 = param_3 + 1;
@@ -80,7 +85,8 @@ char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_t *para
       }
     } while (iStack_24 != 0);
     clear_bit_and_set_flag();
-    IO8(0x420) = uVar2;
+    IO8(0x420) = uStack_1d;
+    companion_write_ps(uStack_2c);
   }
   return IO8(0x3c122);
 }

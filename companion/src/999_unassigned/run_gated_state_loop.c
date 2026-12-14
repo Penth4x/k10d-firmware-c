@@ -31,6 +31,7 @@ uint32_t run_gated_state_loop(void)
     clear_bit_5_of_0x3c021_000e3aac();
     clear_and_reset_flag_bytes();
     uVar2 = IO8(0x3c447);
+    __EI();
     IO8(0xdb) = 0x1f;
     IO16(0xd8) = 0;
     IO16(0xea) = 0x7a12;

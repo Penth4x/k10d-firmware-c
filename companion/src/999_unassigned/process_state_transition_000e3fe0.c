@@ -21,21 +21,22 @@ void process_state_transition_000e3fe0(void)
 {
   int iVar1;
   
-  DAT_0003c020 = DAT_0003c020 | 8;
+  IO8(0x3c020) = IO8(0x3c020) | 8;
   clear_flag_bits_in_globals_000e5f86();
-  DAT_0003c02b = DAT_0003c02b & 0xfd;
+  IO8(0x3c02b) = IO8(0x3c02b) & 0xfd;
+  __EI();
   call_subroutine_with_arg_9();
-  DAT_0003c067 = DAT_0003c067 & 0xfd;
+  IO8(0x3c067) = IO8(0x3c067) & 0xfd;
   update_low_address_byte_state();
-  if ((DAT_0003c066 & 1) == 0) {
-    DAT_0003c067 = DAT_0003c067 & 0xef;
+  if ((IO8(0x3c066) & 1) == 0) {
+    IO8(0x3c067) = IO8(0x3c067) & 0xef;
   }
   else {
     check_state_and_dispatch();
-    if (((DAT_0003c066 & 2) == 0) && ((DAT_0003c395 & 0x20) == 0)) {
-      if ((DAT_0003c330 & 0x80) != 0) {
-        DAT_0003c330 = DAT_0003c330 & 0x7f;
-        DAT_0003c2ca = 0;
+    if (((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c395) & 0x20) == 0)) {
+      if ((IO8(0x3c330) & 0x80) != 0) {
+        IO8(0x3c330) = IO8(0x3c330) & 0x7f;
+        IO8(0x3c2ca) = 0;
         FUN_000d611c();
       }
       call_subroutine_with_0x40();
@@ -47,46 +48,46 @@ void process_state_transition_000e3fe0(void)
     dispatch_mode_transition_000dfc72(1,0);
     toggle_status_flags_and_wait();
   }
-  if (((DAT_0003c030 & 4) != 0) || ((DAT_0003c067 & 0x10) != 0)) {
+  if (((IO8(0x3c030) & 4) != 0) || ((IO8(0x3c067) & 0x10) != 0)) {
     clear_status_flag_bits_000e63c2();
   }
   update_status_flags_000e62f4();
-  if ((((((DAT_0003c030 & 4) == 0) && ((DAT_0003c066 & 0x10) != 0)) && ((DAT_0003c02f & 1) == 0)) &&
-      ((DAT_0003c066 & 0x40) == 0)) &&
-     (((DAT_0003c072 != '\0' || (DAT_0003c073 != '\0')) || (DAT_0003c074 != '\0')))) {
+  if ((((((IO8(0x3c030) & 4) == 0) && ((IO8(0x3c066) & 0x10) != 0)) && ((IO8(0x3c02f) & 1) == 0)) &&
+      ((IO8(0x3c066) & 0x40) == 0)) &&
+     (((IO8(0x3c072) != '\0' || (IO8(0x3c073) != '\0')) || (IO8(0x3c074) != '\0')))) {
     initialize_status_flags_000e759a();
-    DAT_0003c075 = DAT_0003c075 & 0xf0 | 1;
+    IO8(0x3c075) = IO8(0x3c075) & 0xf0 | 1;
   }
   else {
-    IO16(0xf6) = 0x0;
-    DAT_0003c066 = DAT_0003c066 & 0xdf;
-    DAT_0003c072 = '\0';
-    DAT_0003c073 = '\0';
-    DAT_0003c074 = '\0';
-    DAT_0003c075 = DAT_0003c075 & 0xf0;
+    IO16(0xf6) = 0;
+    IO8(0x3c066) = IO8(0x3c066) & 0xdf;
+    IO8(0x3c072) = '\0';
+    IO8(0x3c073) = '\0';
+    IO8(0x3c074) = '\0';
+    IO8(0x3c075) = IO8(0x3c075) & 0xf0;
   }
-  DAT_0003c07f = DAT_0003c07f & 0xfd;
-  if (((DAT_0003c030 & 4) == 0) && ((DAT_0003c066 & 0x10) != 0)) {
-    DAT_0003c07f = DAT_0003c07f | 2;
-    DAT_0003c075 = DAT_0003c075 & 0xf0 | 1;
+  IO8(0x3c07f) = IO8(0x3c07f) & 0xfd;
+  if (((IO8(0x3c030) & 4) == 0) && ((IO8(0x3c066) & 0x10) != 0)) {
+    IO8(0x3c07f) = IO8(0x3c07f) | 2;
+    IO8(0x3c075) = IO8(0x3c075) & 0xf0 | 1;
   }
-  if ((DAT_0003c066 & 0x40) != 0) {
-    DAT_0003c066 = DAT_0003c066 & 0xbf;
+  if ((IO8(0x3c066) & 0x40) != 0) {
+    IO8(0x3c066) = IO8(0x3c066) & 0xbf;
   }
-  DAT_0003c07e = DAT_0003c07e & 0xcf;
-  DAT_0003c081 = 0;
+  IO8(0x3c07e) = IO8(0x3c07e) & 0xcf;
+  IO8(0x3c081) = 0;
   clear_status_flag_bits_000e6514();
-  DAT_0003c1ea = DAT_0003c1ea & 0xbf;
-  DAT_0003c05d = DAT_0003c05d & 0xbd;
-  DAT_0000048c = 0;
+  IO8(0x3c1ea) = IO8(0x3c1ea) & 0xbf;
+  IO8(0x3c05d) = IO8(0x3c05d) & 0xbd;
+  IO8(0x48c) = 0;
   while( true ) {
     update_low_address_byte_state();
     configure_timer_channels();
     iVar1 = check_and_run_state_transitions_000e6426();
     if (iVar1 == 1) break;
-    if (((DAT_0003c030 & 4) != 0) || ((DAT_0003c032 & 4) != 0)) {
+    if (((IO8(0x3c030) & 4) != 0) || ((IO8(0x3c032) & 4) != 0)) {
       clear_status_flag_bits_000e63c2();
-      DAT_0003c075 = DAT_0003c075 & 0xf0;
+      IO8(0x3c075) = IO8(0x3c075) & 0xf0;
     }
     poll_keypad_until_release();
     update_two_counter_deltas();
@@ -98,6 +99,6 @@ void process_state_transition_000e3fe0(void)
   }
   clear_status_flag_bits_000e63c2();
   update_low_address_byte_state();
-  DAT_0003c020 = DAT_0003c020 & 0xf7;
+  IO8(0x3c020) = IO8(0x3c020) & 0xf7;
   return;
 }

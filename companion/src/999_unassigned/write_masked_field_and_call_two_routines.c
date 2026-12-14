@@ -23,7 +23,10 @@ void write_masked_field_and_call_two_routines(uint param_1,uint param_2)
   byte bVar1;
   undefined1 uVar2;
   byte bVar3;
+  uint32_t ps;
   
+  ps = companion_read_ps();   /* stock: ST PS,@-R15; ANDCCR #0xEF */
+  __DI();
   uVar2 = IO8(0x420);
   IO8(0x420) = 0;
   if ((int)param_1 < 0x10) {
@@ -60,5 +63,6 @@ void write_masked_field_and_call_two_routines(uint param_1,uint param_2)
   IO8(0x0) = bVar3 & 0xe0 | (byte)param_2;
   FUN_000e33b0();
   IO8(0x420) = uVar2;
+  companion_write_ps(ps);     /* stock: LD @R15+,PS */
   return;
 }

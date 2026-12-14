@@ -27,12 +27,15 @@ void reset_and_update_status_flags(void)
   byte bVar1;
   ushort uVar2;
   int iVar3;
+  undefined4 uStack_18;
   
   IO8(0x3c18d) = 0;
   IO8(0x3c18e) = 0;
   IO8(0x3c18f) = 0;
   IO8(0x3c190) = 0;
   IO8(0x3c191) = 0;
+  uStack_18 = companion_read_ps();
+  __DI();
   IO8(0x420) = 0;
   call_e31d6_with_masked_dat();
   bVar1 = IO8(0x0);
@@ -95,5 +98,6 @@ void reset_and_update_status_flags(void)
     }
   }
   set_flag_bits_and_clear_counters();
+  companion_write_ps(uStack_18);
   return;
 }

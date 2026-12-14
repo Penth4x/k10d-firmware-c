@@ -22,10 +22,7 @@ void clear_interrupt_flags_and_update_counters(void)
 {
   FUN_000d5820();
   BITS8(0x3c023).b6 = 0;
-  __asm("\tST\tPS, @-R15");
-  __asm("\tLD\t@R15+, R0");
-  __asm("\tLDI:32\t#0x0003C014, R1");
-  __asm("\tST\tR0, @R1");
+  IO32(0x3c014) = companion_read_ps();
   __DI();
   IO8(0x3c274) = IO8(0x420);
   IO8(0x420) = 0;

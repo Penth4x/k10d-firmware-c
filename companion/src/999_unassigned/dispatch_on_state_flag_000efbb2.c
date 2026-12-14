@@ -12,21 +12,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_on_state_flag_000efbb2(void)
 
 {
-  if (DAT_0003c1f4 == '\x03') {
-    if (DAT_0003f3e2 == '\0') {
+  if (IO8(0x3c1f4) == '\x03') {
+    if (IO8(0x3f3e2) == '\0') {
       clear_bit1_of_dat_00000005();
     }
     else {
       FUN_000efc4a();
     }
-    _DAT_0003c1fc = (ushort)DAT_0003f3c4;
-    DAT_0003c1fe = 4;
+    IO16(0x3c1fc) = (ushort)IO8(0x3f3c4);
+    IO8(0x3c1fe) = 4;
+    __DI();
   }
   return;
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -22,5 +23,6 @@ void clear_bit_and_set_flags(void)
   DAT_00000420 = DAT_0003c274;
   DAT_00000400 = DAT_00000400 | 1;
   DAT_0000040a = DAT_0000040a & 0xfe;
+  companion_write_ps(IO32(0x3c014));   /* stock: restores the PS clear_interrupt_flags_and_update_counters saved */
   return;
 }

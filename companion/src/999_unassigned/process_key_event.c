@@ -22,49 +22,65 @@ void process_key_event(void)
 
 {
   short sVar1;
-  int iVar2;
-  uint32_t uVar3;
-  uintptr_t sp;
-  uint8_t auStack_218 [256];
-  uint8_t auStack_118 [256];
+  byte bVar2;
+  ushort uVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  undefined4 uStack_21c;
+  undefined1 auStack_218 [256];
+  undefined1 auStack_118 [256];
   
-  uVar3 = 0;
-  if ((DAT_0003c4de & 0x10) == 0) {
+  puVar7 = &uStack_21c;
+  puVar6 = &uStack_21c;
+  uStack_21c = companion_read_ps();
+  __DI();
+  uVar5 = 0;
+  if ((IO8(0x3c4de) & 0x10) == 0) {
     FUN_000dab1c();
     IO16(0x50) = 0xffff;
-    DAT_00000056 = 3;
+    IO16(0x56) = 0x803;
   }
   else {
-    if (DAT_0003c493 == '\b') {
-      iVar2 = 0;
+    if (IO8(0x3c493) == '\b') {
+      iVar4 = 0;
     }
-    else if (DAT_0003c493 == '\t') {
-      iVar2 = 1;
+    else if (IO8(0x3c493) == '\t') {
+      iVar4 = 1;
     }
     else {
-      iVar2 = 2;
+      iVar4 = 2;
     }
-    sVar1 = *(short *)(&DAT_000fc1ac + (uint)DAT_0003c49e * 2 + iVar2 * 8);
+    sVar1 = *(short *)(&DAT_000fc1ac + (uint)IO8(0x3c49e) * 2 + iVar4 * 8);
     FUN_000db218();
     busy_wait_on_mode_flag(sVar1 + -0xbe);
-    bRam00000000 = bRam00000000 & 0xbf;
+    bVar2 = IO8(0x0);
+    IO8(0x0) = bVar2 & 0xbf;
     FUN_000dab1c();
     IO16(0x50) = 0xffff;
-    DAT_00000056 = 3;
+    IO16(0x56) = 0x803;
     FUN_000db218();
+    puVar7 = puVar6;
   }
-  do {
-  } while (0xff69 < _DAT_00000052);
+  uVar3 = IO16(0x52);
+  while (0xff69 < uVar3) {
+    uVar3 = IO16(0x52);
+  }
   write_32_shorts_via_mmio((int)auStack_218);
-  if ((((DAT_0003c492 == '\x03') || (DAT_0003c492 == '\x05')) || (DAT_0003c493 == '\b')) ||
-     (DAT_0003c493 == '\n')) {
-    do {
-    } while (0xfcad < _DAT_00000052);
+  if ((((IO8(0x3c492) == '\x03') || (IO8(0x3c492) == '\x05')) || (IO8(0x3c493) == '\b')) ||
+     (IO8(0x3c493) == '\n')) {
+    uVar3 = IO16(0x52);
+    while (0xfcad < uVar3) {
+      uVar3 = IO16(0x52);
+    }
     write_32_shorts_via_mmio((int)auStack_118);
-    uVar3 = 1;
+    uVar5 = 1;
   }
-  DAT_00000057 = DAT_00000057 & 0xfd;
-  compute_16_sample_histograms((int)auStack_218,(int)auStack_118,uVar3);
+  bVar2 = IO8(0x57);
+  IO8(0x57) = bVar2 & 0xfd;
+  companion_write_ps(uStack_21c);
+  compute_16_sample_histograms((int)auStack_218,(int)auStack_118,uVar5);
   poll_and_average_status_bytes();
   return;
 }

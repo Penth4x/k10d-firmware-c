@@ -26,8 +26,9 @@ uint write_nibble_to_ram_region(uint param_1)
   unsigned char saved;
   unsigned char keep;
   unsigned char v;
+  uint32_t ps;
 
-  __asm("\tST\tPS, @-R15");
+  ps = companion_read_ps();
   __DI();
   saved = IO8(0x420);
   IO8(0x420) = 0;
@@ -46,6 +47,6 @@ uint write_nibble_to_ram_region(uint param_1)
   param_1 = (unsigned short)(param_1 & 0xf);
   IO8(0x3c000 + param_1) = (unsigned char)((IO8(0x3c000 + param_1) & keep) | v);
   IO8(0x420) = saved;
-  __asm("\tLD\t@R15+, PS");
+  companion_write_ps(ps);
   return v;
 }

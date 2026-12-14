@@ -32,6 +32,7 @@ void run_camera_state_loop_000e4eaa(void)
   }
   IO8(0x3c066) = IO8(0x3c066) & 0xcf;
   IO8(0x3c07e) = IO8(0x3c07e) & 0xef | 0x20;
+  __EI();
   IO16(0x3ce7a) = 0;
   update_state_flags_and_status_byte(0);
   update_state_word_from_flags();

@@ -52,6 +52,7 @@ void wait_for_status_flag(void)
       if (IO16(0x3c1f8) == 0) {
         FUN_000ed66c();
         IO8(0x3c1e7) = IO8(0x3c1e7) | 0x24;
+        __EI();
       }
       process_state_machine();
       if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&

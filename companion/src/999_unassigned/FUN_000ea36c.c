@@ -34,6 +34,7 @@ void FUN_000ea36c(void)
     IO8(0x57) = bVar1 | 2;
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 | 1;
+    __EI();
   }
   return;
 }
