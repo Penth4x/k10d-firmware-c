@@ -13,5 +13,38 @@
 void empty_stub_000e33c4(void)
 
 {
+  /* stock: 32 NOPs -- a fixed delay (callers bit-bang port 0 between strobes) */
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
+  __asm("\tNOP");
   return;
 }

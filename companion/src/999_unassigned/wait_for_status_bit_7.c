@@ -19,6 +19,7 @@
 uint32_t wait_for_status_bit_7(void)
 
 {
+  volatile uint8_t standby_rd;   /* fcc drops a discarded volatile read */
   byte bVar1;
   undefined1 uVar2;
   short sVar3;
@@ -45,8 +46,13 @@ uint32_t wait_for_status_bit_7(void)
     bVar1 = IO8(0x48c);
     IO8(0x48c) = bVar1 | 0x40;
     IO8(0x481) = 0x91;
-    uVar2 = IO8(0x481);
-    uVar2 = IO8(0x481);
+    standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
+    standby_rd = IO8(0x481);
+    __asm("\tNOP");
+    __asm("\tNOP");
+    __asm("\tNOP");
+    __asm("\tNOP");
+    __asm("\tNOP");
     bVar1 = IO8(0x48c);
     IO8(0x48c) = bVar1 & 0xbf;
     bVar1 = IO8(0x48c);

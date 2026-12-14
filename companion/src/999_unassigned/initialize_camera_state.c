@@ -23,6 +23,7 @@
 void initialize_camera_state(void)
 
 {
+  volatile uint8_t standby_rd;   /* fcc drops a discarded volatile read */
   byte bVar1;
   undefined1 uVar2;
   
@@ -106,8 +107,13 @@ void initialize_camera_state(void)
       IO8(0x3c05d) = IO8(0x3c05d) | 8;
       dispatch_on_flag_bits_000e7846();
       IO8(0x481) = 0x91;
-      uVar2 = IO8(0x481);
-      uVar2 = IO8(0x481);
+      standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
+      standby_rd = IO8(0x481);
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
       bVar1 = IO8(0x48c);
       IO8(0x48c) = bVar1 & 0xbf;
       bVar1 = IO8(0x401);
@@ -216,8 +222,13 @@ void initialize_camera_state(void)
       IO8(0x41) = 0x24;
     }
     IO8(0x481) = 0x91;
-    uVar2 = IO8(0x481);
-    uVar2 = IO8(0x481);
+    standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
+    standby_rd = IO8(0x481);
+    __asm("\tNOP");
+    __asm("\tNOP");
+    __asm("\tNOP");
+    __asm("\tNOP");
+    __asm("\tNOP");
     bVar1 = IO8(0x1);
     if ((bVar1 & 4) != 0) {
       FUN_000d5642(5);

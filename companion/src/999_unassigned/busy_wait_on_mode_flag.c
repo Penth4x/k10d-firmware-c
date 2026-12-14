@@ -12,26 +12,67 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 void busy_wait_on_mode_flag(uint param_1)
-
 {
-  int iVar1;
-  uint uVar2;
-  
-  if ((DAT_00000484 & 3) == 2) {
-    iVar1 = param_1 - 2;
-    if (1 < param_1 && iVar1 != 0) {
+  /* Written from stock (0xd5678): a delay calibrated in instructions. Ghidra kept the loop counts but not the
+     NOP bodies, so the recompiled delay was ~10x short and every timing loop above it raced ahead.
+     Fast clock (0x484 & 3 == 2): n-2 passes, the first 32 NOPs, the rest 25; otherwise (n-0x18)>>3 passes of
+     9 NOPs (none below n = 0x20). */
+  uint i;
+
+  if ((IO8(0x484) & 3) == 2) {
+    if (param_1 > 2) {
+      i = param_1 - 2;
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
       do {
-        iVar1 = iVar1 + -1;
-      } while (iVar1 != 0);
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+      } while (--i != 0);
     }
   }
-  else if (0x1f < param_1) {
-    uVar2 = param_1 - 0x18 >> 3;
+  else if (param_1 >= 0x20) {
+    i = (param_1 - 0x18) >> 3;
     do {
-      uVar2 = uVar2 - 1;
-    } while (uVar2 != 0);
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+      __asm("\tNOP");
+    } while (--i != 0);
   }
-  return;
 }

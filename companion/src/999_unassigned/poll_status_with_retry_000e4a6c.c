@@ -19,6 +19,7 @@
 uint32_t poll_status_with_retry_000e4a6c(void)
 
 {
+  volatile uint8_t standby_rd;   /* fcc drops a discarded volatile read */
   byte bVar1;
   undefined1 uVar2;
   int iVar3;
@@ -61,8 +62,13 @@ uint32_t poll_status_with_retry_000e4a6c(void)
         IO8(0x3c05d) = IO8(0x3c05d) | 8;
         dispatch_on_flag_bits_000e7846();
         IO8(0x481) = 0x91;
-        uVar2 = IO8(0x481);
-        uVar2 = IO8(0x481);
+        standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
+        standby_rd = IO8(0x481);
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
+        __asm("\tNOP");
         IO8(0x3c05d) = IO8(0x3c05d) & 0xf7;
         bVar1 = IO8(0x48c);
         IO8(0x48c) = bVar1 & 0xbf;
