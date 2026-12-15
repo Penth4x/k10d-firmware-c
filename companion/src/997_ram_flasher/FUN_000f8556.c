@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-#define FLASH_CMD_5557 (*(volatile unsigned short *)0x000D5557)   /* stock: sth to 0xd5557 (the chip sees 0xd5556) */
-#define FLASH_CMD_AAAB (*(volatile unsigned short *)0x000CAAAB)   /* stock: sth to 0xcaaab (the chip sees 0xcaaaa) */
+#define FLASH_CMD_5556 (*(volatile unsigned short *)0x000D5556)   /* stock: sth to 0xd5557 (hardware masks bit 0 -> 0xd5556); aligned so gcc keeps sth */
+#define FLASH_CMD_AAAA (*(volatile unsigned short *)0x000CAAAA)   /* stock: sth to 0xcaaab (hardware masks bit 0 -> 0xcaaaa); aligned so gcc keeps sth */
 void FUN_000f8556(void)
 {
-  FLASH_CMD_5557 = 0xf0;   /* read/reset */
+  FLASH_CMD_5556 = 0xf0;   /* read/reset */
 }

@@ -18,7 +18,7 @@ OBJCOPY = $(CROSS)objcopy
 OBJDUMP = $(CROSS)objdump
 
 CODEBASE ?= 0x10840000
-CFLAGS   = -Os -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
+CFLAGS   = -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
            -D'__interrupt=__attribute__((interrupt))' \
            -fno-aggressive-loop-optimizations \
            -Wno-implicit-function-declaration \
@@ -106,7 +106,7 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(RUNTIMEOBJ) $(CNAMESOB
 	rm -f $(OUT)/objects.lst.tmp; \
 	echo "LINKING $$(wc -l < $(OUT)/objects.lst) objects..." ; \
 	{ cat $(OUT)/link.cmd; echo "@$(OUT)/objects.lst"; } > $(OUT)/ldfull.cmd; \
-	$(LD) @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
+	$(LD) --relax @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
 	rc=$$?; \
 	if [ $$rc -ne 0 ]; then echo "LINK FAILED (rc=$$rc):"; head -15 $(OUT)/link.err; rm -f $@; exit $$rc; else \
 	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|\.flasher|CRT0|ENTRY|SYSTRAP" | head -8; \
