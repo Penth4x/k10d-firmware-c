@@ -38,9 +38,9 @@ def follow(entry, lo, hi, limit=0x20000):
                     except Exception: pass
             if op.startswith(('ret', 'reti')):
                 slot(); break
-            lm = re.match(r'ldi:(?:20|32) #0x([0-9a-f]+)(?: <[^>]*>)?,(r\d+)$', t)
+            lm = re.match(r'ldi:(?:8|20|32) #(0x[0-9a-f]+|-?\d+)(?: <[^>]*>)?,(r\d+)$', t)
             if lm:
-                regs[lm.group(2)] = int(lm.group(1), 16)
+                regs[lm.group(2)] = int(lm.group(1), 0) & 0xffffffff
             elif re.search(r',(r\d+)$', t):
                 regs.pop(re.search(r',(r\d+)$', t).group(1), None)
             cm = re.match(r'cmp #(\d+|0x[0-9a-f]+),(r\d+)$', t) or re.match(r'cmp (r\d+),(r\d+)$', t)
@@ -52,11 +52,18 @@ def follow(entry, lo, hi, limit=0x20000):
                 tables[tm.group(3)] = regs[tm.group(1)]
             jm = re.match(r'jmp(?::d)? @(r\d+)$', t)
             if jm and jm.group(1) in tables:      # switch: LDI #table,Rt; LD @(Rt,Ri),Rj; JMP @Rj
-                tb, n = tables[jm.group(1)], bound if bound is not None and 0 < bound <= 1024 else 0
-                for i in range(n + 1):
-                    try: e = frdis.r32(tb + 4 * i)
-                    except Exception: break
-                    if lo <= e <= hi and e % 2 == 0: todo.append(e)
+                tb = tables[jm.group(1)]
+                if bound is not None and 0 < bound <= 1024:
+                    for i in range(bound + 1):
+                        try: e = frdis.r32(tb + 4 * i)
+                        except Exception: break
+                        if lo <= e <= hi and e % 2 == 0: todo.append(e)
+                else:                             # no bound found: entries while they look like targets near here
+                    for i in range(512):
+                        try: e = frdis.r32(tb + 4 * i)
+                        except Exception: break
+                        if not (lo <= e <= hi and e % 2 == 0 and abs(e - entry) < 0x10000): break
+                        todo.append(e)
                 slot(); break
             if jm and jm.group(1) in regs:        # LDI #const,Ri; JMP @Ri: the compiler's long branch
                 todo.append(regs[jm.group(1)]); slot(); break
