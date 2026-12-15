@@ -54,7 +54,8 @@ def resolve_names(script, bios, mp):
     else:
         txt = open(mp, encoding='latin-1').read()
         for n in names:
-            m = re.search(r'^\s*([0-9A-F]{8})\(ABS\)\s+Addr\.\s+\S+\s+_%s\s*$' % re.escape(n), txt, re.M)
+            # '@' marks a symbol at the start of its section (every function, when each has its own section)
+            m = re.search(r'^\s*([0-9A-F]{8})\(ABS\)\s+Addr\.\s+\S+\s+@?_%s\s*$' % re.escape(n), txt, re.M)
             if m: addr[n] = int(m.group(1), 16)
     missing = names - set(addr)
     if missing: sys.exit('cannot resolve %s in %s' % (sorted(missing), 'stock headers' if stock else mp))
