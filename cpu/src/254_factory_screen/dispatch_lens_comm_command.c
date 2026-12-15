@@ -28,7 +28,7 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
     uint uStack_18;
   } _cfg_20;
   char cVar1;
-  char cVar2;
+  uint8_t cVar2;
   uint32_t *puVar3;
   uint32_t uVar4;
   int iVar5;
@@ -46,7 +46,7 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
   uint uStack_24;
   puVar13 = (uint32_t *)auStack_6c;
   cVar1 = *(char *)(param_3 + 0x858);
-  cVar2 = *(char *)(param_3 + 0x859);
+  cVar2 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
   uVar4 = 0x81;
   if (cVar1 != '\x02') {
@@ -691,21 +691,7 @@ LAB_104e8182:
   case -0xf:
   case -0xe:
   case -0xd:
-  case -0xc:
-  case -0xb:
-  case -10:
-  case -9:
-  case -8:
-  case -7:
-  case -6:
-  case -5:
-  case -4:
-  case -3:
-  case -2:
-    goto LAB_104e8dfa;
-  case -1:
-    break;
-  default:
+    default:
     goto LAB_104e8dfa;
   }
 LAB_104e8df4:
