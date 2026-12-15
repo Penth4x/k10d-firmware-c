@@ -159,24 +159,6 @@ def main():
     OD = os.path.join(tbin, "fr30-elf-objdump")
     OC = os.path.join(tbin, "fr30-elf-objcopy")
 
-    if args.stock_flasher:
-        fl_run, fl_max, fl_load = 0x0003EC00, FLASHER_STOCK_SZ, FLASHER_STOCK_VA
-    else:
-        # Rebuilt GCC 997_ram_flasher (--relax, <= 0x788 B): stored at 0x0F7800..0x0F7F87
-        # (before marker #2 at 0x0F7FF8), copied to 0x03EB80..0x03F307 (before 83 B flasher
-        # sector table at 0x03F308 copied from 0x0F897C..0x0F89CE).
-        fl_run, fl_max, fl_load = FLASHER_GCC_RUN, FLASHER_GCC_MAX, FLASHER_GCC_LOAD
-
-    # Override companion/include/ram_flasher.h for in-place flash load (no XROM).
-    with open(os.path.join(inc_dir, "ram_flasher.h"), "w") as f:
-        f.write(
-            "#ifndef RAM_FLASHER_H\n#define RAM_FLASHER_H\n"
-            f"#define FLASHER_RUN   0x{fl_run:08X}\n"
-            f"#define FLASHER_MAX   0x{fl_max:08X}\n"
-            f"#define FLASHER_LOAD  0x{fl_load:08X}\n"
-            "#endif\n"
-        )
-
     syms_ld = os.path.join(out_dir, "syms.ld")
     crt0_s = os.path.join(out_dir, "crt0.s")
     vec_s = os.path.join(out_dir, "vectors.s")
@@ -236,6 +218,73 @@ def main():
             raise RuntimeError(f"COMPILE FAIL {src}:\n{r.stderr[:400]}")
         return dst
 
+    # Build & link companion 997_ram_flasher first so we know whether it fits in
+    # stock's exact 0x0F8274/0x03EC00 (0x706 B) slot or needs 0x0F7800/0x03EB80.
+    fl_bytes = None
+    uses_stock_slot = True
+    if args.stock_flasher:
+        fl_run, fl_max, fl_load = 0x0003EC00, FLASHER_STOCK_SZ, FLASHER_STOCK_VA
+    else:
+        fl_jobs = [(p, os.path.join(fl_dir, os.path.basename(p)[:-2] + ".o")) for p in fl_files]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
+            fl_objs = list(ex.map(compile_one, fl_jobs))
+        entry_objs = [o for o in fl_objs if os.path.basename(o) == "FUN_000f8274.o"]
+        other_objs = [o for o in fl_objs if os.path.basename(o) != "FUN_000f8274.o"]
+        assert len(entry_objs) == 1, "FUN_000f8274.o entry not found in 997_ram_flasher"
+        fl_ordered = entry_objs + other_objs
+
+        def link_flasher(run_va, max_sz):
+            fl_ld = os.path.join(out_dir, "companion_flasher.ld")
+            with open(fl_ld, "w") as f:
+                f.write(f'INCLUDE "{syms_ld}"\n')
+                f.write(
+                    f"MEMORY {{ RAM (rwx) : ORIGIN = 0x{run_va:08X}, LENGTH = 0x{max_sz:X} }}\n"
+                    "ENTRY(_FUN_000f8274)\n"
+                    "SECTIONS {\n"
+                    "  .text : {\n"
+                    f'    "{entry_objs[0]}"(.text .text.*)\n'
+                    "    *(.text .text.*)\n"
+                    "    *(.rodata .rodata.*)\n"
+                    "  } > RAM\n"
+                    "}\n"
+                )
+            fl_elf = os.path.join(out_dir, "companion_flasher.elf")
+            r = subprocess.run([LD, "--relax", "-T", fl_ld] + fl_ordered + ["-o", fl_elf],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                return None, r.stderr
+            fl_bin = os.path.join(out_dir, "companion_flasher.bin")
+            subprocess.run([OC, "-O", "binary", "-j", ".text", fl_elf, fl_bin], check=True)
+            return open(fl_bin, "rb").read(), ""
+
+        # Try stock's exact 0x03EC00 / 0x0F8274 (0x706 = 1,798 B) slot first.
+        fl_bytes, err = link_flasher(0x0003EC00, FLASHER_STOCK_SZ)
+        if fl_bytes is not None and len(fl_bytes) <= FLASHER_STOCK_SZ:
+            fl_run, fl_max, fl_load = 0x0003EC00, FLASHER_STOCK_SZ, FLASHER_STOCK_VA
+            uses_stock_slot = True
+        else:
+            fl_run, fl_max, fl_load = FLASHER_GCC_RUN, FLASHER_GCC_MAX, FLASHER_GCC_LOAD
+            fl_bytes, err = link_flasher(fl_run, fl_max)
+            if fl_bytes is None:
+                sys.exit(f"COMPANION FLASHER LINK FAILED:\n{err}")
+            uses_stock_slot = False
+        assert len(fl_bytes) <= fl_max, (
+            f"companion flasher {len(fl_bytes)} B exceeds 0x{fl_max:X} B limit!"
+        )
+        assert fl_run + len(fl_bytes) <= 0x0003F308, "companion flasher overlaps 0x03F308 data block!"
+        if not uses_stock_slot:
+            assert fl_load + fl_max <= 0x000F7FF8, "companion flasher overlaps 0x0F7FF8 marker!"
+
+    # Override companion/include/ram_flasher.h for in-place flash load (no XROM).
+    with open(os.path.join(inc_dir, "ram_flasher.h"), "w") as f:
+        f.write(
+            "#ifndef RAM_FLASHER_H\n#define RAM_FLASHER_H\n"
+            f"#define FLASHER_RUN   0x{fl_run:08X}\n"
+            f"#define FLASHER_MAX   0x{fl_max:08X}\n"
+            f"#define FLASHER_LOAD  0x{fl_load:08X}\n"
+            "#endif\n"
+        )
+
     main_jobs = [
         (p, os.path.join(obj_dir, f"{i:04d}_{os.path.basename(p)[:-2]}.o"))
         for i, (_, p) in enumerate(c_files)
@@ -252,9 +301,9 @@ def main():
     subprocess.run([AS, "-mrelax", crt0_s, "-o", crt0_o], check=True)
     subprocess.run([AS, vec_s, "-o", vec_o], check=True)
 
-    # Split stock-ordered objects between CODE0a (227,200 B when GCC flasher uses 0xF7800,
-    # or 229,240 B with --stock-flasher) and CODE2 (12,452 B, shared with .rodata).
-    code0a_len = 0x037F78 if args.stock_flasher else 0x037780
+    # Split stock-ordered objects between CODE0a (229,240 B when flasher fits in stock
+    # 0x0F8274 slot or --stock-flasher, else 227,200 B leaving 0x0F7800..0x0F7FF7) and CODE2.
+    code0a_len = 0x037F78 if uses_stock_slot else 0x037780
     code0a_limit = code0a_len - 400
     mid_objs = c_objs + [shim_o]
     c0_objs = [crt0_o]
@@ -318,48 +367,10 @@ def main():
                 total_used += sz
     print(f"  Total code+rodata: {total_used} / 243,900 B (free headroom: {243900 - total_used} B)")
 
-    # Build & link companion 997_ram_flasher unless --stock-flasher is set.
-    fl_bytes = None
-    if not args.stock_flasher:
-        # FUN_000f8274 must be linked first at FLASHER_RUN (companion/link.sh).
-        fl_jobs = [(p, os.path.join(fl_dir, os.path.basename(p)[:-2] + ".o")) for p in fl_files]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-            fl_objs = list(ex.map(compile_one, fl_jobs))
-        entry_objs = [o for o in fl_objs if os.path.basename(o) == "FUN_000f8274.o"]
-        other_objs = [o for o in fl_objs if os.path.basename(o) != "FUN_000f8274.o"]
-        assert len(entry_objs) == 1, "FUN_000f8274.o entry not found in 997_ram_flasher"
-        fl_ordered = entry_objs + other_objs
-
-        fl_ld = os.path.join(out_dir, "companion_flasher.ld")
-        with open(fl_ld, "w") as f:
-            f.write(f'INCLUDE "{syms_ld}"\n')
-            f.write(
-                f"MEMORY {{ RAM (rwx) : ORIGIN = 0x{fl_run:08X}, LENGTH = 0x{fl_max:X} }}\n"
-                "ENTRY(_FUN_000f8274)\n"
-                "SECTIONS {\n"
-                "  .text : {\n"
-                f'    "{entry_objs[0]}"(.text .text.*)\n'
-                "    *(.text .text.*)\n"
-                "    *(.rodata .rodata.*)\n"
-                "  } > RAM\n"
-                "}\n"
-            )
-        fl_elf = os.path.join(out_dir, "companion_flasher.elf")
-        r = subprocess.run([LD, "--relax", "-T", fl_ld] + fl_ordered + ["-o", fl_elf],
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            sys.exit(f"COMPANION FLASHER LINK FAILED:\n{r.stderr}")
-        fl_bin = os.path.join(out_dir, "companion_flasher.bin")
-        subprocess.run([OC, "-O", "binary", "-j", ".text", fl_elf, fl_bin], check=True)
-        fl_bytes = open(fl_bin, "rb").read()
-        assert len(fl_bytes) <= fl_max, (
-            f"companion flasher {len(fl_bytes)} B exceeds 0x{fl_max:X} B limit!"
-        )
-        assert fl_run + len(fl_bytes) <= 0x0003F308, "companion flasher overlaps 0x03F308 data block!"
-        assert fl_load + fl_max <= 0x000F7FF8, "companion flasher overlaps 0x0F7FF8 marker!"
+    if fl_bytes is not None:
         print(f"  997_ram_flasher: {len(fl_bytes)} / {fl_max} B "
               f"(0x{len(fl_bytes):x}, run @ 0x{fl_run:05x}..0x{fl_run+len(fl_bytes)-1:05x}, "
-              f"load @ 0x{fl_load:05x})")
+              f"load @ 0x{fl_load:05x}{' [stock slot]' if uses_stock_slot else ''})")
 
     # Overlay onto base image while preserving all fixed companion islands & 3 integrity markers.
     img = bytearray(open(args.base_bin, "rb").read())
