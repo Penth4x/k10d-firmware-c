@@ -20,9 +20,9 @@ if TREE == 'companion': os.environ.setdefault('K10D_BASE', '-0x740000')
 import frdis, chunk_layout as cl
 
 def follow(entry, lo, hi, limit=0x20000):
-    seen = {}; todo = [entry]
+    seen = {}; slots = {}; todo = [entry]; bound = None   # a switch's bound check sits before the branch to it
     while todo:
-        pc = todo.pop(); regs = {}
+        pc = todo.pop(); regs = {}; tables = {}
         while lo <= pc <= hi and pc not in seen and len(seen) < limit:
             try:
                 t, L = frdis.dis1(pc)
@@ -34,7 +34,7 @@ def follow(entry, lo, hi, limit=0x20000):
             delayed = op.endswith(':d')
             def slot():
                 if delayed:
-                    try: seen[pc + L] = frdis.dis1(pc + L)[1]
+                    try: slots[pc + L] = frdis.dis1(pc + L)[1]   # executed, but not a visited start point
                     except Exception: pass
             if op.startswith(('ret', 'reti')):
                 slot(); break
@@ -43,7 +43,21 @@ def follow(entry, lo, hi, limit=0x20000):
                 regs[lm.group(2)] = int(lm.group(1), 16)
             elif re.search(r',(r\d+)$', t):
                 regs.pop(re.search(r',(r\d+)$', t).group(1), None)
+            cm = re.match(r'cmp #(\d+|0x[0-9a-f]+),(r\d+)$', t) or re.match(r'cmp (r\d+),(r\d+)$', t)
+            if cm:
+                v = cm.group(1)
+                bound = int(v, 0) if not v.startswith('r') else regs.get(v)
+            tm = re.match(r'ld @\((r\d+),(r\d+)\),(r\d+)$', t)
+            if tm and tm.group(1) in regs:
+                tables[tm.group(3)] = regs[tm.group(1)]
             jm = re.match(r'jmp(?::d)? @(r\d+)$', t)
+            if jm and jm.group(1) in tables:      # switch: LDI #table,Rt; LD @(Rt,Ri),Rj; JMP @Rj
+                tb, n = tables[jm.group(1)], bound if bound is not None and 0 < bound <= 1024 else 0
+                for i in range(n + 1):
+                    try: e = frdis.r32(tb + 4 * i)
+                    except Exception: break
+                    if lo <= e <= hi and e % 2 == 0: todo.append(e)
+                slot(); break
             if jm and jm.group(1) in regs:        # LDI #const,Ri; JMP @Ri: the compiler's long branch
                 todo.append(regs[jm.group(1)]); slot(); break
             if op.startswith('jmp') or (op.startswith('b') and '@' in t and not op.startswith(('band', 'bor', 'beor', 'btst'))):
@@ -54,6 +68,7 @@ def follow(entry, lo, hi, limit=0x20000):
             if op.startswith('b') and m and not op.startswith(('band', 'bor', 'beor', 'btst')):
                 todo.append(int(m.group(1), 16))
             pc += L
+    for a, L in slots.items(): seen.setdefault(a, L)
     return seen
 
 def main():
