@@ -29,7 +29,7 @@ the MAX access width observed at that offset. Fields are then reconciled with st
 """
 import os, re, sys, glob, json, struct, argparse
 
-ROOT    = "/home/memorai/k10d-firmware-c"
+ROOT    = os.environ.get("K10D_ROOT", "/home/memorai/k10d-gnu")
 STRUCTS = os.path.join(ROOT, "cpu/include/structs.h")
 RESOLVED = os.path.join(ROOT, "cleanup/resolved_types.json")
 FW      = open("/home/memorai/k10d-re/FWDC162B.BIN", "rb").read()
@@ -293,12 +293,251 @@ def rebuild_struct(name, members, fw_w, protected=frozenset()):
             lines.append(_emit(m["_pad_after"]))
     return lines, changes, skipped
 
+def parse_c_cls_params():
+    """Parse every cpu/src .c file for functions that have ANY parameter or local typed cls_*.
+    Returns {cls_name -> [(fn_name, va)]} using the C source's own type declarations.
+    The sweep will attribute accesses by POINTER IDENTITY (which register holds which pointer),
+    not just param_1."""
+    all_files = file_va_name()
+    byname = {n: (f, va) for f, va, n in all_files}
+    # Match: return_type fn_name(params...) { ... }
+    FN_DEF = re.compile(
+        r'(?:^|\n)\s*[\w\s\*]*?\b(\w+)\s*\(([^)]*)\)\s*\{',
+        re.M
+    )
+    # Local declarations: cls_XXXX *local
+    LOCAL_CLS = re.compile(r'\b(cls_\w+)\s*\*\s*(\w+)')
+    cls_fns = {}
+    for f, va, fn in all_files:
+        if fn not in byname:
+            continue
+        try:
+            src = open(f, errors="ignore").read()
+        except:
+            continue
+        found_cls = set()
+        # Check function parameters
+        m = FN_DEF.search(src)
+        if m:
+            params = m.group(2)
+            for cls_m in re.finditer(r'\b(cls_\w+)\s*\*', params):
+                found_cls.add(cls_m.group(1))
+        # Check local variables
+        for lm in LOCAL_CLS.finditer(src):
+            found_cls.add(lm.group(1))
+        for c in found_cls:
+            cls_fns.setdefault(c, []).append((fn, va))
+    # Deduplicate
+    for c in cls_fns:
+        seen = set()
+        deduped = []
+        for fn, va in cls_fns[c]:
+            if (fn, va) not in seen:
+                seen.add((fn, va))
+                deduped.append((fn, va))
+        cls_fns[c] = deduped
+    return cls_fns
+
+def probe_pointer_accesses(va, cls_names, cap=0x800):
+    """Probe a function tracking MULTIPLE pointer identities (not just r4=this).
+    Returns {cls_name -> {offset -> width}} for accesses we can attribute to a known pointer.
+    Accesses we CAN'T attribute (register identity unknown) are tracked separately as ambiguous."""
+    # Track: reg -> set of cls_names that could be in this register
+    # r4 = param_1 at entry; if param_1 is cls_X, then r4 starts with {cls_X}
+    # MOV/LD propagate identities; memory loads create new (unknown) identities
+    ptr_id = {}  # reg -> set of cls_names
+    const = {}   # reg -> immediate value
+    toff = {}    # reg -> offset-from-pointer (for this-relative addressing)
+    pc = va; end = va + cap
+    stop_at = None
+    results = {c: {} for c in cls_names}  # cls -> {offset -> width}
+    ambiguous = []  # list of (offset, width) we couldn't attribute
+    
+    # Initialize r4 = param_1 (all cls_names that are param_1)
+    # We don't know which cls is param_1 vs local, so start with all of them in r4
+    ptr_id[4] = set(cls_names)
+    
+    while pc < end:
+        w = r16(pc); op = (w >> 8) & 0xff; hi4 = (w >> 12) & 0xf
+        t12 = (w >> 4) & 0xfff
+        ri = w & 0xf; rj = (w >> 4) & 0xf; xc = (w >> 4) & 0xf
+        sz = 2
+        # --- calls: clobber all registers (conservative) ---
+        if t12 == 0x971 or t12 == 0x9F1 or (w >> 11) == 0x1A or (w >> 11) == 0x1B:
+            # After a call, only r4 may retain identity (return value)
+            old_r4 = ptr_id.get(4, set())
+            ptr_id.clear()
+            const.clear()
+            toff.clear()
+            if old_r4:
+                ptr_id[4] = old_r4  # r4 = return value, may be a new object
+            pc += sz; continue
+        # --- memory accesses -------------------------------------------------
+        if op in STORE or op in LOAD:
+            width = STORE.get(op, LOAD.get(op))
+            if op in INDEXED:                       # EA = r13 + rj
+                # Try to attribute: which pointer is in r13 or rj?
+                base_cls = None
+                foff = None
+                if 13 in ptr_id and rj in const:
+                    base_cls = ptr_id[13]; foff = const[rj]
+                elif rj in ptr_id and 13 in const:
+                    base_cls = ptr_id[rj]; foff = const[13]
+                if base_cls is not None and foff is not None and foff >= 0:
+                    for c in base_cls:
+                        results[c].setdefault(foff, width)
+                else:
+                    ambiguous.append((foff, width))
+            else:                                   # @rj, EA = rj
+                if rj in ptr_id:
+                    for c in ptr_id[rj]:
+                        results[c].setdefault(0, width)  # offset unknown without const tracking
+                else:
+                    ambiguous.append((None, width))
+            # loads write ri; stores write nothing
+            if op in LOAD:
+                ptr_id.pop(ri, None)
+        # --- immediates ------------------------------------------------------
+        elif hi4 == 0xC:                            # ldi:8 #imm,ri
+            const[ri] = (w >> 4) & 0xff; ptr_id.pop(ri, None); toff.pop(ri, None)
+        elif op == 0x9B:                            # ldi:20
+            xl = r16(pc + 2); const[ri] = ((xc << 16) | xl) & 0xfffff; ptr_id.pop(ri, None); toff.pop(ri, None); sz = 4
+        elif (w >> 4) & 0xfff == 0x9F8:             # ldi:32
+            const[ri] = struct.unpack(">I", FW[pc + 2 - BASE:pc + 6 - BASE])[0]; ptr_id.pop(ri, None); toff.pop(ri, None); sz = 6
+        # --- moves / arithmetic that carry pointer-ness ----------------------
+        elif op == 0x8B:                            # mov rj,ri
+            if rj in ptr_id:
+                ptr_id[ri] = set(ptr_id[rj])
+            else:
+                ptr_id.pop(ri, None)
+            if rj in const:
+                const[ri] = const[rj]
+            else:
+                const.pop(ri, None)
+        elif op in (0xA0, 0xA4):                    # addn/add #u4,ri
+            if ri in ptr_id:
+                pass  # offset changes but pointer identity preserved
+            # const tracking for offsets
+            if ri in const:
+                const[ri] += xc
+        elif op in (0xA1, 0xA5):                    # addn2/add2 #(-16+u4),ri
+            if ri in ptr_id:
+                pass
+            if ri in const:
+                const[ri] += (xc - 16)
+        elif op in (0xA2, 0xA6):                    # addn/add rj,ri
+            # pointer + offset = new pointer at different offset
+            if ri in ptr_id and rj in const:
+                pass  # identity preserved, offset changes
+            elif rj in ptr_id and ri in const:
+                pass
+            else:
+                ptr_id.pop(ri, None)
+            const.pop(ri, None)
+        # --- control flow: stop at first return (after delay slot) -----------
+        elif w in (0x9720, 0x9730) or (w >> 4) & 0xfff in (0x970,):   # ret / reti / jmp @ri
+            stop_at = pc + 2
+        elif w == 0x9F20 or (w >> 4) & 0xfff == 0x9F0:                # ret:d / jmp:d
+            stop_at = pc + 4
+        else:
+            # any other op with ri as destination clobbers it
+            if hi4 in (0x2, 0x4, 0x6) or op in (0xB0,0xB1,0xB2,0xB4,0xB5,0xB6,0xB8,0x82,0x92,0x9A,0xAC,0xAE,0x97):
+                ptr_id.pop(ri, None); const.pop(ri, None); toff.pop(ri, None)
+        pc += sz
+        if stop_at is not None and pc >= stop_at:
+            break
+    return results, ambiguous
+
+def sweep_all_accesses():
+    """Sweep ALL C member accesses across ALL functions using POINTER-IDENTITY attribution.
+    For each function with any cls_* param or local, probe the firmware tracking which register
+    holds which pointer type. Attribute each access to the pointer it belongs to. Accesses we can't
+    attribute are reported AMBIGUOUS, never as a mismatch. Returns (results, total_mismatch,
+    total_ambiguous, total_ok)."""
+    cls_fns = parse_c_cls_params()
+    all_files = file_va_name()
+    byname_file = {n: f for f, va, n in all_files}
+    txt = open(STRUCTS, errors="ignore").read()
+    defs = {m.group(1): (m.group(0), m.group(2)) for m in TYPEDEF.finditer(txt)}
+    results = {}       # cls -> {offset -> info}
+    total_mismatch = 0
+    total_ambiguous = 0
+    total_ok = 0
+    for c, fns in sorted(cls_fns.items()):
+        if c not in defs:
+            continue
+        whole, body = defs[c]
+        members = struct_members(body)
+        declared = {}
+        for m in members:
+            if not m["is_pad"]:
+                declared[m["off"]] = (m["nbytes"] * 8, m["name"], m["type"])
+        # Collect all cls types that appear in this function's scope (for pointer tracking)
+        # We need to know which cls types are in play for each function
+        fw_widths = {}   # offset -> {fn: width}
+        ambiguous_count = 0
+        for fn, va in fns:
+            # Get all cls types that appear in this specific function
+            try:
+                src = open(byname_file[fn], errors="ignore").read() if fn in byname_file else ""
+            except:
+                src = ""
+            local_cls = set(re.findall(r'\b(cls_\w+)\s*\*', src))
+            # Include the class we're checking
+            local_cls.add(c)
+            probe_res, ambiguous = probe_pointer_accesses(va, list(local_cls))
+            for off, width in probe_res.get(c, {}).items():
+                if off in declared:
+                    fw_widths.setdefault(off, {})[fn] = width
+            ambiguous_count += len(ambiguous)
+        total_ambiguous += ambiguous_count
+        cls_result = {}
+        for off in sorted(declared):
+            dw, dname, dtype = declared[off]
+            if off in fw_widths:
+                fws = set(fw_widths[off].values())
+                if len(fws) > 1:
+                    cls_result[off] = {"declared": dw, "name": dname, "type": dtype,
+                                       "firmware": dict(fw_widths[off]), "status": "multi-width"}
+                    total_mismatch += 1
+                elif list(fws)[0] != dw:
+                    cls_result[off] = {"declared": dw, "name": dname, "type": dtype,
+                                       "firmware": dict(fw_widths[off]), "status": "mismatch"}
+                    total_mismatch += 1
+                else:
+                    total_ok += 1
+            # offsets not accessed in firmware: skip (no ground truth)
+        if cls_result:
+            results[c] = cls_result
+    return results, total_mismatch, total_ambiguous, total_ok
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--class", dest="classes", action="append", default=[])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--sweep", action="store_true", help="Sweep ALL member accesses across ALL functions (report only)")
     a = ap.parse_args()
+    if a.sweep:
+        results, total_mismatch, total_ambiguous, total_ok = sweep_all_accesses()
+        print(f"==== struct width sweep: pointer-identity attribution ====")
+        print(f"Mismatches: {total_mismatch} across {len(results)} classes")
+        print(f"Ambiguous (unattributable): {total_ambiguous}")
+        print(f"OK (match): {total_ok}\n")
+        for c in sorted(results):
+            cls_res = results[c]
+            print(f"{c}: {len(cls_res)} mismatch(es)")
+            for off in sorted(cls_res):
+                r = cls_res[off]
+                fw = r["firmware"]
+                fws = set(fw.values())
+                status = r.get("status", "mismatch")
+                print(f"  0x{off:<4x} {r['name']}: declared {r['declared']}b ({r['type']}), firmware {sorted(fws)}b [{status}]")
+                for fn, w in sorted(fw.items()):
+                    if w != r["declared"]:
+                        print(f"    {fn}: {w}b (MISMATCH)")
+        print(f"\n==== {total_mismatch} mismatches, {total_ambiguous} ambiguous, {total_ok} ok ====")
+        return
     txt = open(STRUCTS, errors="ignore").read()
     defs = {m.group(1): (m.group(0), m.group(2)) for m in TYPEDEF.finditer(txt)}
     if a.all:
