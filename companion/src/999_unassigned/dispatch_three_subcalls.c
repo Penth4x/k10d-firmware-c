@@ -17,7 +17,7 @@
 void dispatch_three_subcalls(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  update_global_flag_bytes(__frv_reg_unset(4));
+  update_global_flag_bytes(param_1);
   clamp_value_and_set_flags_000ddace(param_2);
   update_sign_and_zero_flags(param_3);
   return;

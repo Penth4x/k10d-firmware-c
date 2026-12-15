@@ -28,11 +28,15 @@ n_c=$(find "$HERE/src" -name '*.c' | wc -l)
 n_o=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); [ -s "$OBJ/$b.obj" ] && echo x; done | wc -l)
 [ "$n_c" = "$n_o" ] || { echo "only $n_o of $n_c sources have objects: run fcc_build.sh first"; exit 1; }
 
+# the RAM flasher (src/997_ram_flasher) is a separate program: linked on its own to RUN at FLASHER_RUN
+# (include/ram_flasher.h), its entry FUN_000f8274 first, and stored at FLASHER_LOAD by companion_image.py
+FLASHER=$(ls "$HERE/src/997_ram_flasher"/*.c 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/\.c$//')
+is_flasher(){ echo "$FLASHER" | grep -qx "$1"; }
 { echo "-cpu $CPU"; echo "-a"; echo "-e _companion_reset"
   echo "-sc INTVECT=0x000FFC00"; echo "-sc CODE=0x00100000"
   echo "-dt"; echo "-pw 1023"
   echo "-m $(w "$OUT/companion.map")"; echo "-o $(w "$OUT/companion.abs")"
-  for f in "$OBJ"/*.obj; do w "$f"; done; } > "$OUT/link.opt"
+  for f in "$OBJ"/*.obj; do is_flasher "$(basename "$f" .obj)" || w "$f"; done; } > "$OUT/link.opt"
 rm -f "$OUT/companion.abs"
 wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w "$OUT/link.opt")" > "$OUT/link.log" 2>&1
 if [ ! -s "$OUT/companion.abs" ] || grep -qiE 'E[0-9]+L:|unresolved' "$OUT/link.log"; then
@@ -40,4 +44,21 @@ if [ ! -s "$OUT/companion.abs" ] || grep -qiE 'E[0-9]+L:|unresolved' "$OUT/link.
 fi
 wine "$SOFTUNE/BIN/F2MS.EXE" -o "$(w "$OUT/companion.mhx")" "$(w "$OUT/companion.abs")" > /dev/null 2>&1
 test -s "$OUT/companion.mhx" || { echo "F2MS produced nothing"; exit 1; }
-python3 "$ROOT/scripts/companion_image.py" "$OUT/companion.mhx" "$FW131" "$OUT/candidate_FWDC162B.BIN" "$OUT/companion_xrom.bin"
+FLMHX=""
+if [ -n "$FLASHER" ]; then
+  FLRUN=$(awk '$2=="FLASHER_RUN"{print $3}' "$HERE/include/ram_flasher.h")
+  { echo "-cpu $CPU"; echo "-a"; echo "-e _FUN_000f8274"; echo "-sc CODE=$FLRUN"; echo "-dt"; echo "-pw 1023"
+    echo "-m $(w "$OUT/flasher.map")"; echo "-o $(w "$OUT/flasher.abs")"
+    w "$OBJ/FUN_000f8274.obj"
+    for b in $FLASHER; do [ "$b" = FUN_000f8274 ] || w "$OBJ/$b.obj"; done
+    w "$OBJ/_gen_syms.obj"; } > "$OUT/flasher.opt"
+  rm -f "$OUT/flasher.abs"
+  wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w "$OUT/flasher.opt")" > "$OUT/flasher_link.log" 2>&1
+  if [ ! -s "$OUT/flasher.abs" ] || grep -qiE 'E[0-9]+L:|unresolved' "$OUT/flasher_link.log"; then
+    echo "FLASHER LINK FAILED (companion/out/flasher_link.log):"; grep -iE 'E[0-9]+L:|unresolved' "$OUT/flasher_link.log" | head -20; exit 1
+  fi
+  wine "$SOFTUNE/BIN/F2MS.EXE" -o "$(w "$OUT/flasher.mhx")" "$(w "$OUT/flasher.abs")" > /dev/null 2>&1
+  test -s "$OUT/flasher.mhx" || { echo "F2MS produced nothing for the flasher"; exit 1; }
+  FLMHX="$OUT/flasher.mhx"
+fi
+python3 "$ROOT/scripts/companion_image.py" "$OUT/companion.mhx" "$FW131" "$OUT/candidate_FWDC162B.BIN" "$OUT/companion_xrom.bin" $FLMHX

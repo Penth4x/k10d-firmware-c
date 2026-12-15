@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """companion_image.py -- images for the recompiled companion CPU.
 
-  companion_image.py <companion.mhx> <stock FWDC162B.BIN> <out candidate.BIN> <out xrom.bin>
+  companion_image.py <companion.mhx> <stock FWDC162B.BIN> <out candidate.BIN> <out xrom.bin> [<flasher.mhx>]
 
 The linked companion (FLNK911S .abs -> F2MS S-records) has two parts:
   - below 0x100000: the interrupt vector table (INTVECT at 0xffc00). It is written into the companion
@@ -33,6 +33,12 @@ FLASH_LO, FLASH_HI = 0x000C0000, 0x00100000
 PART = 0x800000
 XROM_LO, XROM_MAX = 0x00100000, 0x00100000
 
+def flasher_layout():
+    import os, re
+    h = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'companion', 'include', 'ram_flasher.h')).read()
+    v = {k: int(x, 16) for k, x in re.findall(r'^#define (FLASHER_\w+)\s+0x([0-9A-Fa-f]+)', h, re.M)}
+    return v['FLASHER_RUN'], v['FLASHER_MAX'], v['FLASHER_LOAD']
+
 def main():
     mhx, stock, out_bin, out_xrom = sys.argv[1:5]
     img = bytearray(open(stock, 'rb').read())
@@ -47,6 +53,21 @@ def main():
                 xrom[a - XROM_LO] = b; xhi = max(xhi, a - XROM_LO + 1)
             else:
                 sys.exit('companion_image: byte at 0x%08x is outside the companion flash and the XROM' % a)
+    if len(sys.argv) > 5:
+        # the RAM flasher: linked on its own to run at FLASHER_RUN, stored at FLASHER_LOAD (XROM), copied to
+        # RAM by copy_1798_bytes_from_rodata before update mode calls it (companion/include/ram_flasher.h)
+        run, mx, load = flasher_layout()
+        fl = bytearray()
+        for addr, data in parse_srec(sys.argv[5]):
+            if not (run <= addr and addr + len(data) <= run + mx):
+                sys.exit('companion_image: flasher bytes at 0x%08x-0x%08x are outside its RAM area 0x%05x-0x%05x'
+                         % (addr, addr + len(data), run, run + mx))
+            off = addr - run
+            if len(fl) < off + len(data): fl.extend(b'\xff' * (off + len(data) - len(fl)))
+            fl[off:off + len(data)] = data
+        o = load - XROM_LO
+        xrom[o:o + mx] = bytes(fl) + b'\xff' * (mx - len(fl)); xhi = max(xhi, o + mx)
+        print('companion_image: flasher %d of %d bytes, stored at 0x%06x, runs at 0x%05x' % (len(fl), mx, load, run))
     fix_checksum(img, PART, PART + (FLASH_HI - FLASH_LO), PART + 0x7c)
     open(out_bin, 'wb').write(img)
     open(out_xrom, 'wb').write(xrom[:xhi])

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ram_flasher.h"
 #include "bits8.h"
 
 int poll_status_and_dispatch_000f80d6(void)
@@ -84,7 +85,7 @@ int poll_status_and_dispatch_000f80d6(void)
         copy_83_bytes_from_rodata();
         bVar1 = IO8(0xa);
         IO8(0xa) = bVar1 & 0x7f;
-        (*(code *)&SUB_0003ec00)(bVar4);
+        ((void (*)(int))FLASHER_RUN)(bVar4);   /* the RAM flasher (ram_flasher.h); stock: call 0x3ec00 */
       }
       else {
         bVar1 = IO8(0xa);

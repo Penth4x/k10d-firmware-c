@@ -19,7 +19,7 @@ bool check_and_run_two_routines(uint32_t param_x0, uint32_t param_x1)
 {
   int iVar1;
   
-  iVar1 = compare_and_adjust_value_000ea04e(__frv_reg_unset(4), __frv_reg_unset(5));
+  iVar1 = compare_and_adjust_value_000ea04e(param_x0, param_x1);
   if (iVar1 != 0) {
     wait_for_ram_flag_bit0();
     FUN_000ea14a();

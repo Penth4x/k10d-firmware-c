@@ -18,6 +18,6 @@ int negate_double_of_callee(uint32_t param_x0)
 {
   int iVar1;
   
-  iVar1 = FUN_000c33be(__frv_reg_unset(4));
+  iVar1 = FUN_000c33be(param_x0);
   return iVar1 * -2;
 }

@@ -29,6 +29,8 @@ typedef unsigned int       uintptr_t;
 /* Operate on the two 32-bit halves via big-endian word access (FR is big-endian): fcc911s
  * models shift counts against 32-bit width, so any >>32/<<32/>>63 on a uint64_t both warns
  * (W1063B) and miscompiles (count is masked to 5 bits). Keep every shift <= 31. */
+/* FRV_NO_LL_HELPERS: leave these out. fcc emits unused static functions in any file that uses __asm. */
+#ifndef FRV_NO_LL_HELPERS
 static uint32_t __frv_popcountll(uint64_t x){
   const uint32_t *w=(const uint32_t *)&x; uint32_t n=0,v;
   v=w[0]; while(v){ n+=(uint32_t)(v&1u); v>>=1; }
@@ -43,4 +45,5 @@ static uint32_t __frv_clzll(uint64_t x){
 }
 #define __builtin_popcountll(x) __frv_popcountll((uint64_t)(x))
 #define __builtin_clzll(x)      __frv_clzll((uint64_t)(x))
+#endif
 #endif

@@ -20,7 +20,7 @@ uint8_t wait_for_flag_and_set_state_000e1d14(uint32_t param_x0)
 {
   byte bVar1;
   
-  compute_index_from_mode(__frv_reg_unset(4));
+  compute_index_from_mode(param_x0);
   bVar1 = IO8(0x3);
   while( true ) {
     if ((bVar1 & 0x10) == 0) {

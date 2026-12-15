@@ -1,5 +1,6 @@
 #ifndef FRV_INTRINSICS_H
 #define FRV_INTRINSICS_H
+#define FRV_NO_LL_HELPERS   /* the companion uses neither; see stdint.h */
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>

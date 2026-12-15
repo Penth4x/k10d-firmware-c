@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 import regen_companion_from_ghidra as R
 
 TSV = os.path.join(HERE, 'data', 'companion_functions.tsv')
-DST = os.path.join(ROOT, 'companion', 'src', '998_table_handlers')
+DST = os.path.join(ROOT, 'companion', 'src', os.environ.get('ADD_DST', '998_table_handlers'))
 FH = os.path.join(ROOT, 'companion', 'include', 'funcs.h')
 
 def main():

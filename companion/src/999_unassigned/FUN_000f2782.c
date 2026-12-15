@@ -11,7 +11,7 @@ bool FUN_000f2782(uint32_t param_x0, uint32_t param_x1)
 {
   int iVar1;
   
-  iVar1 = compare_and_adjust_value_000f279a(__frv_reg_unset(4), __frv_reg_unset(5));
+  iVar1 = compare_and_adjust_value_000f279a(param_x0, param_x1);
   if (iVar1 != 0) {
     wait_for_bit0_clear();
   }
