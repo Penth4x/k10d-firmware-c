@@ -3774,7 +3774,8 @@ typedef struct cls_1059d1d8 {
   uint32_t field_0x68;
   uint8_t _pad_0x6c[0x8];
   uint32_t field_0x74;
-  uint32_t field_0x78;
+  uint8_t field_0x78;
+  uint8_t _pad_0x79[0x3];
   uint32_t field_0x7c;
   uint8_t _pad_0x80[0xc];
   uint8_t field_0x8c;
