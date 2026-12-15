@@ -59,8 +59,8 @@ def convert_line(line):
     if low.startswith('.data.l'):
         args = b[7:].strip()
         return indent + '.long ' + args
-    if low == '.end':
-        return ''  # drop
+    if low == '.end' or low.startswith('.program'):
+        return ''  # drop (.PROGRAM is an fcc program-name directive, no gas equivalent)
     # Instructions: LDI:32, CALL:D, Bcc:D — gas FR30 mnemonic forms.
     # Keep as-is for now; verify gas accepts them in the byte-identity test.
     return line

@@ -19,6 +19,7 @@ OBJDUMP = $(CROSS)objdump
 
 CODEBASE ?= 0x10840000
 CFLAGS   = -Os -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
+           -D'__interrupt=__attribute__((interrupt))' \
            -fno-aggressive-loop-optimizations \
            -Wno-implicit-function-declaration \
            -Wno-error=incompatible-pointer-types \
@@ -98,9 +99,11 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(RUNTIMEOBJ) $(CNAMESOB
 	@n=$$(find $(COBJ) $(GENOBJ) -name '*.FAIL' | wc -l); \
 	if [ $$n -ne 0 ]; then echo "BUILD FAILED: $$((n)) object(s) did not compile; not linking"; rm -f $@; exit 1; fi
 	@# Link all objects — use a RESPONSE FILE (too many for argv)
-	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst; \
-	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst; \
-	for o in $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ); do echo "$$o" >> $(OUT)/objects.lst; done; \
+	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst.tmp; \
+	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst.tmp; \
+	for o in $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ); do echo "$$o" >> $(OUT)/objects.lst.tmp; done; \
+	awk '!seen[$$0]++' $(OUT)/objects.lst.tmp > $(OUT)/objects.lst; \
+	rm -f $(OUT)/objects.lst.tmp; \
 	echo "LINKING $$(wc -l < $(OUT)/objects.lst) objects..." ; \
 	{ cat $(OUT)/link.cmd; echo "@$(OUT)/objects.lst"; } > $(OUT)/ldfull.cmd; \
 	$(LD) @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
@@ -123,6 +126,19 @@ $(COBJ)/%.o: cpu/src/%.c
 	@mkdir -p $(dir $@)
 	@rm -f $@.FAIL
 	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+
+# RAM flasher: rename .text -> .flasher (and .rodata* -> .flasher) so the
+# linker script can pin it at 0x80000448 AT(0x10000200). gcc ignores fcc's
+# #pragma section CODE=FLASHER, so we post-process the objects.
+
+$(COBJ)/000_ram_flasher/%.o: cpu/src/000_ram_flasher/%.c
+	@mkdir -p $(dir $@)
+	@rm -f $@.FAIL
+	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+	@for s in .rodata .rodata.*; do \
+	  $(OBJCOPY) --rename-section $$s=.flasher $@ 2>/dev/null || true; \
+	done
+	@$(OBJCOPY) --rename-section .text=.flasher $@
 
 # Gen asm: convert FASM->gas, assemble (record failures too)
 $(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
