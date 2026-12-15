@@ -103,3 +103,48 @@ The current build overlays our code at `0x10840000`+ on the stock image: every s
 is still stock's, so all of the above holds trivially. Measured with `FRN_STOCK_EXEC=1` (every entry into stock
 code, by call, jump, return or vector): first_boot 0, capture 0, user_update 1 -- the flasher's sector-0 call
 above, by design. The ABI starts to constrain us when our code is linked over the original region.
+
+## 3. Companion CPU flash layout (`0x000C0000`–`0x000FFFFF`)
+
+The companion CPU's 256 KB internal flash is carried at file offsets `0x800000`–`0x83FFFF` in `FWDC162B.BIN`
+(VA = file offset - `0x800000` + `0x0C0000`). Unlike the main CPU, the companion shares no direct-call ABI with
+the main CPU (only CPUCOM), so an in-place companion build may lay out code freely across its free flash windows
+— **provided every fixed data island and all three updater integrity markers stay intact**:
+
+| companion VA | file offset | size | what it is | in-place rule |
+|---|---|---|---|---|
+| `0x0C0000`–`0x0C007F` | `0x800000`–`0x80007F` | 128 B | Partition header: model word `0x1A5` at `0x0C0060`, **integrity marker #1** at `0x0C0070`, 32-bit big-endian sum word at `0x0C007C` (whole partition word-sum = `0`) | preserve `0x0C0000`–`0x0C007B`; recompute `0x0C007C` |
+| `0x0C0080`–`0x0F77FF` | `0x800080`–`0x8377FF` | 227,200 B | Free code window `CODE0a` (extends to `0x0F7FF7` = 229,240 B when keeping the stock flasher) | usable for code |
+| `0x0F7800`–`0x0F7FF7` | `0x837800`–`0x837FF7` | 2,040 B | Free tail of `CODE0a` — convenient flash slot for a rebuilt `997_ram_flasher` (`> 0x706` B) | usable for code or rebuilt `997_ram_flasher` |
+| **`0x0F7FF8`–`0x0F7FFF`** | **`0x837FF8`–`0x837FFF`** | **8 B** | **Integrity marker #2 (`01a501a5 a55a5aa5`)** — lies *inside* the `0x0C0080`–`0x0F8273` stock code range! | **must preserve** (split `CODE0` around it) |
+| `0x0F8000`–`0x0F8273` | `0x838000`–`0x838273` | 628 B | Free code window `CODE0b` | usable for code |
+| **`0x0F8274`–`0x0F8979`** | **`0x838274`–`0x838979`** | **1,798 B** (`0x706`) | **Stock companion RAM flasher code** (copied to RAM `0x03EC00` before PHASE 1/2) | preserve if using stock flasher; free/erased when loading rebuilt `997_ram_flasher` elsewhere |
+| **`0x0F897A`–`0x0F89D3`** | **`0x83897A`–`0x8389D3`** | **90 B** | **Flasher sector/data table** (`0x0F897C`–`0x0F89CE`, 83 B copied by `copy_83_bytes_from_rodata` to RAM `0x03F308`: 5 sector base addresses + 5 halfword counts + metadata) | **must preserve** (overwriting breaks flash erase/program!) |
+| `0x0F89D4`–`0x0F8FFF` | `0x8389D4`–`0x838FFF` | 1,580 B | Erased run `CODE1` | usable for code |
+| `0x0F9000`–`0x0FC95B` | `0x839000`–`0x83C95B` | 14,684 B | Stock read-only data tables | preserve |
+| `0x0FC95C`–`0x0FF9FF` | `0x83C95C`–`0x83F9FF` | 12,452 B | Erased run `CODE2` | usable for spill code + `.rodata` |
+| `0x0FFA00`–`0x0FFBFF` | `0x83FA00`–`0x83FBFF` | 512 B | Trailing data + **integrity marker #3** at `0x0FFBF0` (`0x83FBF0`) | preserve |
+| `0x0FFC00`–`0x0FFFFF` | `0x83FC00`–`0x83FFFF` | 1,024 B | Interrupt vector table (`INTVECT`; reset vector at `0x0FFFFC`) | write rebuilt `INTVECT` |
+
+Total usable in-place flash budget: **243,900 B** (`CODE0a` + `CODE0b` + `CODE1` + `CODE2`).
+
+### Updater integrity markers (`fwupdate_check_markers_1046861c`)
+
+During `user_update`, the main CPU's `fwupdate_check_markers_1046861c` validates the companion partition against
+the table at `0x105A801C` (three word-index entries multiplied by 2): file offsets `0x800070` (`0x0C0070`),
+`0x837FF8` (`0x0F7FF8`), and `0x83FBF0` (`0x0FFBF0`). Each must hold the 8-byte pair
+`model*0x10001, 0xA55A5AA5` (`01a501a5 a55a5aa5`), followed by the partition 32-bit word-sum = `0`.
+Overwriting `0x0F7FF8` with code causes the updater to reject the image with `"UPDATE FILE IS DAMAGED"`.
+
+### Companion RAM flasher in place (`ram_flasher.h`)
+
+During PHASE 1/2 of `user_update`, `copy_1798_bytes_from_rodata` copies `FLASHER_MAX` bytes from `FLASHER_LOAD`
+to RAM `FLASHER_RUN` and `poll_status_and_dispatch_000f80d6` calls `FLASHER_RUN` (the flasher erases companion
+flash, so it cannot execute from flash; RAM `0x03E100`–`0x03F307` is free ahead of the flasher data block at
+`0x03F308`). `companion/include/ram_flasher.h` defaults to emulator XROM (`FLASHER_LOAD=0x001FF000`) for XROM
+builds. An in-place build running with **no XROM** must override `ram_flasher.h` to load from flash `0x000F8274`:
+- with the stock flasher kept at `0x0F8274`: `FLASHER_RUN=0x0003EC00`, `FLASHER_MAX=0x00000706`, `FLASHER_LOAD=0x000F8274`;
+- with a rebuilt `997_ram_flasher` larger than `0x706` B: do **not** extend past `0x0F8979` (which overwrites the 83 B flasher sector table at `0x0F897C`–`0x0F89CE`); instead store it in a free flash window such as `0x0F7800`–`0x0F7FF7` (`FLASHER_LOAD=0x000F7800`, `FLASHER_RUN=0x0003EB80`, `FLASHER_MAX=0x00000788`, ending at `0x03F308`), and note that `FUN_000f8556`/`560`/`58e` must use even-aligned `0x000D5556` / `0x000CAAAA` (matching the hardware's masked bit 0) so `STRICT_ALIGNMENT` compilers like GCC emit 16-bit `sth` rather than splitting into two `stb` writes.
+
+Leaving `FLASHER_LOAD` pointed at unmapped XROM `0x001FF000` causes PHASE 1/2 to copy `0xFF` bytes and stall on
+the progress screen.
