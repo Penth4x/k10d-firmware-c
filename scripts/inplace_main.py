@@ -37,9 +37,13 @@ AREAS = [('SEC0', 'K', 0x10000000, 0x1000FFFF), ('BOOT', 'B', 0x100F0000, 0x100F
          ('MLO', 'L', 0x10010000, 0x100EFFFF), ('MHI', 'M', 0x10100000, 0x107FFFFF)]
 # the per-unit areas: blank in the update file, but they hold each camera's own data and no software path writes
 # them -- never code, even where the image shows erased flash
-NOT_OURS = [(0x10006000, 0x10007FFF), (0x107E0000, 0x107EFFFF)]
+NOT_OURS = [(0x10006000, 0x10007FFF), (0x107E0000, 0x107EFFFF),
+            # the boot-time .data image (initialize_rtos_kernel copies 0x10830 bytes from here to RAM 0x800042EC):
+            # never code, even where the catalog has "functions" in it (Ghidra disassembled its start)
+            (0x10011FE4, 0x10011FE4 + 0x10830 - 1)]
 SPECIAL = {'vtables', 'rodata_fnptrs', 'syms', 'crt0', 'rom_template_data', '__frv_stub', 'named_data',
-           'syscall_traps', 'initialize_rtos_kernel'}                 # linked as they are (no CODE to rename)
+           'syscall_traps', 'initialize_rtos_kernel',              # linked as they are (no CODE to rename)
+           'data_image_fnptrs'}                                    # gen_data_image_fnptrs.py (not in units.mk yet)
 
 def w(p): return 'Z:' + p.replace('/', '\\')
 
@@ -139,6 +143,12 @@ def cmd_asm():
 
 def our_abs_ranges():
     out = []
+    # absolute sections of generated asm that the appended build's map does not have yet
+    for g in ('data_image_fnptrs',):
+        src = os.path.join(CPU, 'gen', g + '.asm')
+        if os.path.exists(src):
+            for m in re.finditer(r'LOCATE=0x([0-9a-fA-F]+)\n\t\.DATA\.L', open(src).read()):
+                a = int(m.group(1), 16); out.append((a, a + 3))
     for l in open(os.path.join(CPU, 'out', 'firmware.map'), errors='replace'):
         m = re.match(r'^([0-9A-F]{8})-([0-9A-F]{8})\s+[0-9A-F]{8}\s+\w+\s+\S+\s+\S+\s+\S+\s+ABS\s+(\S+)', l)
         if m: out.append((int(m.group(1), 16), int(m.group(2), 16)))
@@ -231,7 +241,8 @@ def cmd_link():
     blanked = 0
     for a, b in [tuple(int(x, 16) for x in l.split()[:2]) for l in open(os.path.join(HERE, 'data', 'cpu_code_extents.tsv')) if not l.startswith('#')]:
         for v in range(a, b + 1):
-            if v not in written:
+            # never blank a protected range (the .data image, per-unit areas): the extents can claim bytes there
+            if v not in written and not any(x <= v <= y for x, y in NOT_OURS):
                 img[v - 0x10000000] = 0xFF; blanked += 1
     overlay_fr.fix_checksum(img, 0, 0x800000, 0xfc)
     open(cand, 'wb').write(img)
