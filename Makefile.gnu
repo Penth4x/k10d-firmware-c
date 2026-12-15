@@ -109,7 +109,15 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(RUNTIMEOBJ) $(CNAMESOB
 	$(LD) @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
 	rc=$$?; \
 	if [ $$rc -ne 0 ]; then echo "LINK FAILED (rc=$$rc):"; head -15 $(OUT)/link.err; rm -f $@; exit $$rc; else \
-	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|CRT0|ENTRY|SYSTRAP" | head -6; fi
+	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|\.flasher|CRT0|ENTRY|SYSTRAP" | head -8; \
+	fsz_hex=$$($(OBJDUMP) -h $@ | awk '$$2==".flasher"{print $$3}'); \
+	if [ -n "$$fsz_hex" ]; then \
+	  fsz=$$((0x$$fsz_hex)); \
+	  if [ $$fsz -gt $$((0x15b4)) ]; then \
+	    over=$$((fsz - 0x15b4)); \
+	    echo "!!! gcc RAM flasher is $$over bytes over 0x15B4 (0x$$fsz_hex): overlaps its font, user_update is BROKEN on this image"; \
+	  fi; \
+	fi; fi
 
 # Generate the ld command (section-start for every LOCATEd section + CODE base + entry)
 # absolute data symbols for k10d-gnu.lk (INCLUDEd from gnu-out/), regenerated from the fcc build's .EQU maps
