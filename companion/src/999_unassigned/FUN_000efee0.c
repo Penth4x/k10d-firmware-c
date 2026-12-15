@@ -15,10 +15,10 @@ uint32_t FUN_000efee0(uint param_1)
   
   uVar3 = 0;
   if (((((IO8(0x3c447) == param_1) && (iVar2 = check_and_clear_flag_bit_000e640a(), iVar2 == 0)) &&
-       ((IO8(0x3c021) & 2) == 0)) &&
-      ((iVar2 = check_and_set_state_flag_000e6376(), iVar2 == 0 && ((IO8(0x3c198) & 0x10) == 0)))) &&
-     ((IO8(0x3c02f) & 1) == 0)) {
-    if (((IO8(0x3f3e1) & 0x80) == 0) &&
+       ((BITS8(0x3c021).b1 == 0))) &&
+      ((iVar2 = check_and_set_state_flag_000e6376(), iVar2 == 0 && ((BITS8(0x3c198).b4 == 0))))) &&
+     ((BITS8(0x3c02f).b0 == 0))) {
+    if (((BITS8(0x3f3e1).b7 == 0)) &&
        ((bVar1 = IO8(0x5), (bVar1 & 4) != 0 || (iVar2 = check_two_flag_conditions_000e6c7e(), iVar2 != 0)))) {
       IO8(0x3c022) = IO8(0x3c022) & 0xbf;
       uVar3 = 1;

@@ -18,7 +18,7 @@ int clamp_value_to_limit(int param_1,int param_2)
 
 {
   if ((IO8(0x3c444) == '\x03') &&
-     (((param_1 = IO8(0x3c576) + 8, (IO8(0x3c127) & 0x20) != 0 || ((IO8(0x3c127) & 0x10) != 0)) &&
+     (((param_1 = IO8(0x3c576) + 8, (BITS8(0x3c127).b5 != 0) || ((BITS8(0x3c127).b4 != 0))) &&
       (param_2 < param_1)))) {
     param_1 = param_2;
   }

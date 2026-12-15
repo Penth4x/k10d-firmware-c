@@ -28,16 +28,16 @@ int dispatch_state_transition_000cb94e(void)
   iVar2 = 0;
   iVar1 = run_state_machine_loop();
   if ((iVar1 == 0) && (iVar2 = scan_key_matrix_for_active_key(), iVar2 == 0)) {
-    if ((IO8(0x3cb80) & 1) == 0) {
+    if ((BITS8(0x3cb80).b0 == 0)) {
       iVar2 = FUN_000cba8c();
     }
     else {
       iVar1 = check_buffer_overflow_and_update_flags();
       if (iVar1 == 0) {
-        IO8(0x3ce02) = IO8(0x3ce02) & 0x7f;
+        BITS8(0x3ce02).b7 = 0;
         iVar2 = 3;
       }
-      else if ((IO8(0x3ce07) & 8) == 0) {
+      else if ((BITS8(0x3ce07).b3 == 0)) {
         process_flag_gated_state_update();
         if ((IO8(0x3ce05) & 1) == 0) {
           iVar2 = process_state_machine_event();
@@ -55,8 +55,8 @@ int dispatch_state_transition_000cb94e(void)
         iVar2 = dispatch_state_change_request(1);
       }
       if ((IO8(0x3ce05) & 1) != 0) {
-        IO8(0x3ce08) = IO8(0x3ce08) | 0x10;
-        IO8(0x3ce06) = IO8(0x3ce06) & 0x7f;
+        BITS8(0x3ce08).b4 = 1;
+        BITS8(0x3ce06).b7 = 0;
         iVar2 = process_state_transition_000d1212();
       }
     }

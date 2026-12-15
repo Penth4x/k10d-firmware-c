@@ -21,9 +21,9 @@ int clamp_signed_value(int param_1)
 {
   int iVar1;
   
-  IO8(0x3cbd3) = IO8(0x3cbd3) & 0xdf;
+  BITS8(0x3cbd3).b5 = 0;
   if (param_1 < 0) {
-    IO8(0x3cbd3) = IO8(0x3cbd3) | 0x20;
+    BITS8(0x3cbd3).b5 = 1;
     param_1 = -param_1;
   }
   iVar1 = divide_two_integers(param_1 << 8,IO16(0x3cd44));

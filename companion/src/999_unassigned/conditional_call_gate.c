@@ -16,7 +16,7 @@
 void conditional_call_gate(void)
 
 {
-  if ((IO8(0x3c3a6) == '\0') && ((IO8(0x3c396) & 1) == 0)) {
+  if ((IO8(0x3c3a6) == '\0') && ((BITS8(0x3c396).b0 == 0))) {
     manage_flag_8_state();
   }
   return;

@@ -31,14 +31,14 @@ void accumulate_signed_offsets(void)
   if (IO16(0x3cbf0) < 0) {
     uVar4 = -uVar4;
   }
-  if ((IO8(0x3ce05) & 0x20) != 0) {
+  if ((BITS8(0x3ce05).b5 != 0)) {
     uVar1 = clamp_shifted_value_to_16_bits((uint)IO16(0x3ce2c));
-    if ((IO8(0x3ce02) & 0x20) != 0) {
+    if ((BITS8(0x3ce02).b5 != 0)) {
       uVar1 = -uVar1;
     }
     uVar4 = uVar4 + uVar1;
   }
-  if ((IO8(0x3f282) & 0x40) != 0) {
+  if ((BITS8(0x3f282).b6 != 0)) {
     sVar3 = clamp_product_to_16bit_000ce692(IO16(0x3ce34),IO16(0x3ce56) & 0x7fff);
     if ((short)IO16(0x3ce56) < 0) {
       sVar3 = -sVar3;

@@ -18,8 +18,8 @@ void update_flag_byte_from_state(void)
 {
   byte bVar1;
   
-  if ((((IO8(0x3c474) & 4) != 0) || (bVar1 = IO8(0x3c4b8), (IO8(0x3c474) & 8) != 0)) &&
-     (bVar1 = IO8(0x3c4b8) | 0x10, (IO8(0x3c474) & 1) != 0)) {
+  if ((((BITS8(0x3c474).b2 != 0)) || (bVar1 = IO8(0x3c4b8), (BITS8(0x3c474).b3 != 0))) &&
+     (bVar1 = IO8(0x3c4b8) | 0x10, (BITS8(0x3c474).b0 != 0))) {
     bVar1 = IO8(0x3c4b8) | 0x90;
   }
   IO8(0x3c4b8) = bVar1;

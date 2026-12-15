@@ -25,11 +25,11 @@ int clamp_value_and_set_flags_000c66c8(int param_1,int param_2,int param_3)
   IO8(0x3c58a) = IO8(0x3c58a) & 0xc0;
   iVar1 = (uint)IO16(0x3c562) - param_1;
   if ((int)((uint)IO16(0x3c562) - param_1) < param_2) {
-    IO8(0x3c58a) = IO8(0x3c58a) | 4;
+    BITS8(0x3c58a).b2 = 1;
     iVar1 = param_2;
   }
   if (param_3 < iVar1) {
-    IO8(0x3c58a) = IO8(0x3c58a) | 8;
+    BITS8(0x3c58a).b3 = 1;
     iVar1 = param_3;
   }
   return iVar1;

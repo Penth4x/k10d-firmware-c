@@ -22,9 +22,9 @@ void update_state_flag_based_on_mode_000f46f2(void)
   undefined4 uVar1;
   
   if ((IO8(0x3c3bd) == '\0') || (IO8(0x3c3bd) == '\x04')) {
-    if ((IO8(0x3c4d2) & 2) == 0) {
-      if ((((IO8(0x3c4df) & 4) != 0) && (IO8(0x3c3bd) == '\x04')) ||
-         (((IO8(0x3c4df) & 2) != 0 && (IO8(0x3c3bd) == '\0')))) {
+    if ((BITS8(0x3c4d2).b1 == 0)) {
+      if ((((BITS8(0x3c4df).b2 != 0)) && (IO8(0x3c3bd) == '\x04')) ||
+         (((BITS8(0x3c4df).b1 != 0) && (IO8(0x3c3bd) == '\0')))) {
         IO8(0x3c440) = 5;
         uVar1 = dispatch_on_flag_zero_000f3f7a((uint)IO8(0x3c564));
         IO8(0x3c47e) = (undefined1)uVar1;

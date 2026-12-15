@@ -15,7 +15,7 @@
 void toggle_bit5_of_dat_0003c410(void)
 
 {
-  IO8(0x3c410) = IO8(0x3c410) & 0xdf;
+  BITS8(0x3c410).b5 = 0;
   update_camera_state_flags();
   IO8(0x3c410) = IO8(0x3c410) | 0x20;
   return;

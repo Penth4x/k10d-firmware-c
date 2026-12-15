@@ -19,9 +19,9 @@ void update_flag_bit_6(void)
 {
   byte bVar1;
   
-  if (((((IO8(0x3c4d0) & 0x20) != 0) || (bVar1 = IO8(0x3c4b5), (IO8(0x3c4d3) & 0x10) != 0)) &&
-      (bVar1 = IO8(0x3c4b5) | 0x40, (IO8(0x3c4d0) & 0x20) != 0)) &&
-     (((IO8(0x3c4d3) & 0x10) != 0 && ((IO8(0x3c028) & 4) == 0)))) {
+  if (((((BITS8(0x3c4d0).b5 != 0)) || (bVar1 = IO8(0x3c4b5), (BITS8(0x3c4d3).b4 != 0))) &&
+      (bVar1 = IO8(0x3c4b5) | 0x40, (BITS8(0x3c4d0).b5 != 0))) &&
+     (((BITS8(0x3c4d3).b4 != 0) && ((BITS8(0x3c028).b2 == 0))))) {
     bVar1 = IO8(0x3c4b5) & 0xbf;
   }
   IO8(0x3c4b5) = bVar1;

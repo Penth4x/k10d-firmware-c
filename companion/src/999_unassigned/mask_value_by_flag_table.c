@@ -59,9 +59,9 @@ void mask_value_by_flag_table(int param_1)
   if (IO16(0x3ce6a) == 0) {
     IO16(0x3ce6a) = IO16(0x3ce6e);
   }
-  if ((IO8(0x3ce09) & 8) != 0) {
+  if ((BITS8(0x3ce09).b3 != 0)) {
     IO16(0x3ce74) = 0;
-    IO8(0x3ce09) = IO8(0x3ce09) & 0xf7;
+    BITS8(0x3ce09).b3 = 0;
   }
   return;
 }

@@ -43,13 +43,11 @@ uint32_t configure_parameter_blocks(void)
     }
   }
   __set_il(0x14);
-  bVar1 = IO8(0xd1);
-  IO8(0xd1) = bVar1 & 0xfe;
-  bVar1 = IO8(0xf6);
-  IO8(0xf6) = bVar1 & 0x7f;
+  BITS8(0xd1).b0 = 0;
+  BITS8(0xf6).b7 = 0;
   iVar2 = poll_flag_and_return_bits();
   if (iVar2 == 0) {
-    if ((IO8(0x3ce09) & 0x80) == 0) {
+    if ((BITS8(0x3ce09).b7 == 0)) {
       IO32(0x3cfcc) = 0x3ec02;
       iVar2 = (0x26 - (uint)IO8(0x3f274)) * 2;
       *piVar5 = iVar2 + 0x3d0e8;
@@ -115,8 +113,7 @@ uint32_t configure_parameter_blocks(void)
     frame_.uStack_1c = 0xc;
   }
   __set_il(0x15);
-  bVar1 = IO8(0xd1);
-  IO8(0xd1) = bVar1 | 1;
+  BITS8(0xd1).b0 = 1;
   bVar1 = IO8(0xf6);
   IO8(0xf6) = bVar1 | 0x80;
   return frame_.uStack_1c;

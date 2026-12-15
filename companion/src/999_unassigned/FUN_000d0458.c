@@ -19,10 +19,10 @@ uint32_t FUN_000d0458(void)
     if (IO8(0x3ce17) == '\0') break;
     iVar1 = poll_event_and_dispatch_000cbe84(0x11,1);
   }
-  IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
+  BITS8(0x3ce08).b1 = 0;
   FUN_000d04ba(1);
-  if ((IO8(0x3c18d) & 0x40) == 0) {
-    IO8(0x3c180) = IO8(0x3c180) & 0xf7;
+  if ((BITS8(0x3c18d).b6 == 0)) {
+    BITS8(0x3c180).b3 = 0;
     IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;
     IO8(0x3ce10) = 1;
     return 0;

@@ -27,7 +27,7 @@ void process_camera_state_update(void)
   ushort uVar3;
   
   bVar1 = false;
-  if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+  if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
     bVar2 = IO8(0x4f);
     while ((bVar2 & 4) == 0) {
       bVar2 = IO8(0x4f);
@@ -37,21 +37,21 @@ void process_camera_state_update(void)
     update_status_flags_and_counters_000de274(1000);
   }
   FUN_000eb9a4();
-  IO8(0x3c1ed) = IO8(0x3c1ed) | 8;
+  BITS8(0x3c1ed).b3 = 1;
   IO16(0x3c1e8) = 0;
   if (IO8(0x3c564) < 0x81) {
     poll_flag_and_delay();
     copy_global_and_call_helper();
-    if ((IO8(0x3c58b) & 8) == 0) {
+    if ((BITS8(0x3c58b).b3 == 0)) {
       FUN_000ed8b8();
     }
-    if (((IO8(0x3c214) & 8) != 0) && ((IO8(0x3f3e1) & 2) != 0)) {
+    if (((IO8(0x3c214) & 8) != 0) && ((BITS8(0x3f3e1).b1 != 0))) {
       bVar2 = IO8(0x1);
       while (((bVar2 & 2) != 0 && (bVar2 = IO8(0x1), (bVar2 & 4) == 0))) {
         FUN_000d5642(10);
         bVar2 = IO8(0x1);
         if ((bVar2 & 8) == 0) {
-          IO8(0x3c030) = IO8(0x3c030) & 0xf7;
+          BITS8(0x3c030).b3 = 0;
           FUN_000d5fbe();
           FUN_000d5642(10);
           bVar2 = IO8(0x1);
@@ -63,14 +63,14 @@ void process_camera_state_update(void)
       }
     }
     check_state_and_call_subroutine();
-    if ((IO8(0x3c181) & 0x40) == 0) {
-      if ((IO8(0x3c493) == '\x15') || ((IO8(0x3c493) == '\t' && ((IO8(0x3c588) & 0x20) == 0)))) {
-        if ((IO8(0x3c589) & 0x40) == 0) {
+    if ((BITS8(0x3c181).b6 == 0)) {
+      if ((IO8(0x3c493) == '\x15') || ((IO8(0x3c493) == '\t' && ((BITS8(0x3c588).b5 == 0))))) {
+        if ((BITS8(0x3c589).b6 == 0)) {
           FUN_000ec718();
         }
       }
-      else if ((((IO8(0x3c493) == '\0') && ((IO8(0x3c588) & 0x20) == 0)) &&
-               ((IO8(0x3c588) & 0x40) == 0)) || ((IO8(0x3c492) == '\0' || (IO8(0x3c492) == '\f'))))
+      else if ((((IO8(0x3c493) == '\0') && ((BITS8(0x3c588).b5 == 0))) &&
+               ((BITS8(0x3c588).b6 == 0))) || ((IO8(0x3c492) == '\0' || (IO8(0x3c492) == '\f'))))
       {
         FUN_000ec986();
       }
@@ -80,7 +80,7 @@ void process_camera_state_update(void)
       write_masked_field_and_call_two_routines(6,IO8(0x3c007) | 1);
       bVar2 = IO8(0xcf);
       while ((bVar2 & 4) == 0) {
-        if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+        if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) &&
            (bVar2 = IO8(0x4f), (bVar2 & 4) != 0)) {
           bVar2 = IO8(0x4f);
           IO8(0x4f) = bVar2 & 0xfb;
@@ -91,7 +91,7 @@ void process_camera_state_update(void)
       bVar2 = IO8(0xcf);
       IO8(0xcf) = bVar2 & 0xfb;
       FUN_000ed66c();
-      if ((IO8(0x3c4de) & 1) == 0) {
+      if ((BITS8(0x3c4de).b0 == 0)) {
         wait_for_condition_with_timeout();
       }
       else {
@@ -113,7 +113,7 @@ void process_camera_state_update(void)
   else {
     bVar2 = IO8(0xcf);
     while ((bVar2 & 4) == 0) {
-      if (((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+      if (((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) &&
           (bVar2 = IO8(0x4f), (bVar2 & 4) != 0)) && (!bVar1)) {
         uVar3 = IO16(0xca);
         if (uVar3 < 800) {
@@ -129,13 +129,13 @@ void process_camera_state_update(void)
       }
       bVar2 = IO8(0xcf);
     }
-    if (((IO8(0x3c214) & 8) != 0) && ((IO8(0x3f3e1) & 2) != 0)) {
+    if (((IO8(0x3c214) & 8) != 0) && ((BITS8(0x3f3e1).b1 != 0))) {
       bVar2 = IO8(0x1);
       while (((bVar2 & 2) != 0 && (bVar2 = IO8(0x1), (bVar2 & 4) == 0))) {
         FUN_000d5642(10);
         bVar2 = IO8(0x1);
         if ((bVar2 & 8) == 0) {
-          IO8(0x3c030) = IO8(0x3c030) & 0xf7;
+          BITS8(0x3c030).b3 = 0;
           FUN_000d5fbe();
           FUN_000d5642(10);
           bVar2 = IO8(0x1);
@@ -146,8 +146,7 @@ void process_camera_state_update(void)
         bVar2 = IO8(0x1);
       }
     }
-    bVar2 = IO8(0x2);
-    IO8(0x2) = bVar2 & 0xfd;
+    BITS8(0x2).b1 = 0;
     if (bVar1) {
       bVar2 = IO8(0x4f);
       IO8(0x4f) = bVar2 & 0xfb;

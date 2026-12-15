@@ -22,10 +22,10 @@ uint read_shifted_status_field(void)
   uint uVar1;
   
   uVar1 = 0;
-  if (((IO8(0x3c127) & 8) != 0) && ((IO8(0x3c126) & 8) == 0)) {
+  if (((BITS8(0x3c127).b3 != 0)) && ((BITS8(0x3c126).b3 == 0))) {
     uVar1 = (IO8(0x3c10c) & 0x7c) >> 2;
   }
-  if ((IO8(0x3c126) & 2) != 0) {
+  if ((BITS8(0x3c126).b1 != 0)) {
     uVar1 = (uint)IO8(0x3c561);
   }
   return uVar1;

@@ -20,8 +20,8 @@ uint32_t check_and_set_flag_if_conditions_met(void)
   
   uVar1 = 0;
   write_nibble_to_ram_region(0);
-  if (((IO8(0x3c000) & 8) == 0) && ((IO8(0x3c391) & 4) == 0)) {
-    IO8(0x3c1ed) = IO8(0x3c1ed) | 1;
+  if (((BITS8(0x3c000).b3 == 0)) && ((BITS8(0x3c391).b2 == 0))) {
+    BITS8(0x3c1ed).b0 = 1;
     uVar1 = 1;
   }
   return uVar1;

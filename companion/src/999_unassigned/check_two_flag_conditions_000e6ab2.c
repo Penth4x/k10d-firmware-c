@@ -18,7 +18,7 @@ uint32_t check_two_flag_conditions_000e6ab2(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  if ((IO8(0x3c4a4) == '\x01') && (((IO8(0x3c038) & 1) == 0 || ((IO8(0x3c000) & 4) == 0)))) {
+  if ((IO8(0x3c4a4) == '\x01') && (((BITS8(0x3c038).b0 == 0) || ((BITS8(0x3c000).b2 == 0))))) {
     uVar1 = 1;
   }
   return uVar1;

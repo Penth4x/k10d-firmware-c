@@ -20,12 +20,12 @@ void clear_status_flag_bits_000e63c2(void)
 {
   clear_flag_and_run_cleanup();
   IO16(0xf6) = 0;
-  IO8(0x3c32c) = IO8(0x3c32c) & 0xfd;
+  BITS8(0x3c32c).b1 = 0;
   IO8(0x3c066) = IO8(0x3c066) & 0xcf;
   IO8(0x3c072) = 0;
   IO8(0x3c073) = 0;
   IO8(0x3c074) = 0;
-  if ((IO8(0x3c030) & 0x20) != 0) {
+  if ((BITS8(0x3c030).b5 != 0)) {
     IO16(0x3c398) = 0;
   }
   return;

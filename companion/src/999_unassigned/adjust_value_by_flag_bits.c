@@ -21,13 +21,13 @@ void adjust_value_by_flag_bits(void)
 {
   FUN_000ed66c();
   IO16(0x3c1f2) = divide_two_integers(IO16(0x3c1e8),5);
-  if (((IO8(0x3c447) == '\x01') || (IO8(0x3c44a) == '\x01')) || ((IO8(0x3c4d0) & 0x20) != 0)) {
+  if (((IO8(0x3c447) == '\x01') || (IO8(0x3c44a) == '\x01')) || ((BITS8(0x3c4d0).b5 != 0))) {
     IO16(0x3c1f2) = IO16(0x3c1f2) + 0x1a;
   }
   else {
     IO16(0x3c1f2) = IO16(0x3c1f2) + 0x40;
   }
   write_masked_field_and_call_two_routines(0xf,0);
-  IO8(0x3c1ea) = IO8(0x3c1ea) & 0xdf;
+  BITS8(0x3c1ea).b5 = 0;
   return;
 }

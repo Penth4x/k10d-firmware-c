@@ -22,7 +22,7 @@ uint32_t clear_bit2_and_bit7_flags(void)
   if ((bVar1 & 4) != 0) {
     bVar1 = IO8(0xb);
     IO8(0xb) = bVar1 & 0xfb;
-    IO8(0x3c123) = IO8(0x3c123) & 0x7f;
+    BITS8(0x3c123).b7 = 0;
   }
   return 0;
 }

@@ -27,14 +27,12 @@ uint32_t clear_and_set_status_flags_000cb73c(int param_1)
   undefined4 uVar1;
   
   __set_il(0x14);
-  bVar2 = IO8(0xd1);
-  IO8(0xd1) = bVar2 & 0xfe;
-  bVar2 = IO8(0xf6);
-  IO8(0xf6) = bVar2 & 0x7f;
+  BITS8(0xd1).b0 = 0;
+  BITS8(0xf6).b7 = 0;
   FUN_000e016a((int)(short)param_1);
   bVar2 = select_state_by_flags();
   IO8(0x3ce00) = IO8(0x3ce00) & 0xf8 | bVar2 & 7;
-  if ((IO8(0x3ce06) & 1) == 0) {
+  if ((BITS8(0x3ce06).b0 == 0)) {
     if (param_1 != 1) {
       read_bytes_if_enabled(0x6a,(void *)&DAT_0003c12f,1);
       dispatch_key_event(0x78,(uint32_t)&DAT_0003c12f);
@@ -49,8 +47,7 @@ uint32_t clear_and_set_status_flags_000cb73c(int param_1)
   }
   uVar1 = compute_and_store_offset_delta();
   __set_il(0x15);
-  bVar2 = IO8(0xd1);
-  IO8(0xd1) = bVar2 | 1;
+  BITS8(0xd1).b0 = 1;
   bVar2 = IO8(0xf6);
   IO8(0xf6) = bVar2 | 0x80;
   __EI();

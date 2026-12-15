@@ -31,7 +31,7 @@ signed char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_
   bVar2 = false;
   iVar3 = 0;
   iStack_24 = 3;
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     bVar2 = true;
   }
   if (bVar2) {
@@ -41,10 +41,8 @@ signed char send_two_byte_command_with_payload(uint param_1,short param_2,uint8_
     FUN_000f3072();
     do {
       IO8(0x3c122) = '\0';
-      bVar1 = IO8(0x0);
-      IO8(0x0) = bVar1 | 2;
-      bVar1 = IO8(0x0);
-      IO8(0x0) = bVar1 & 0xf7;
+      BITS8(0x0).b1 = 1;
+      BITS8(0x0).b3 = 0;
       uStack_28 = param_1 & 0xf0;
       if (uStack_28 == 0x80) {
         iVar3 = wait_for_flag_and_set_state_000e1d48(5);

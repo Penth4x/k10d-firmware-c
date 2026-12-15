@@ -54,39 +54,28 @@ void compute_position_deltas(void)
   IO16(0x86) = 0x8223;
   bVar12 = IO8(0x42c);
   IO8(0x42c) = bVar12 | 0xe1;
-  bVar12 = IO8(0x85);
-  IO8(0x85) = bVar12 | 2;
-  bVar12 = IO8(0x9);
-  IO8(0x9) = bVar12 | 4;
-  bVar12 = IO8(0x9);
-  IO8(0x9) = bVar12 & 0xf7;
-  bVar12 = IO8(0x79);
-  IO8(0x79) = bVar12 | 2;
+  BITS8(0x85).b1 = 1;
+  BITS8(0x9).b2 = 1;
+  BITS8(0x9).b3 = 0;
+  BITS8(0x79).b1 = 1;
   bVar12 = IO8(0x79);
   while ((bVar12 & 0x40) == 0) {
     bVar12 = IO8(0x79);
   }
-  bVar12 = IO8(0x79);
-  IO8(0x79) = bVar12 & 0xbf;
+  BITS8(0x79).b6 = 0;
   sStack_1a = IO16(0x7c);
-  bVar12 = IO8(0x9);
-  IO8(0x9) = bVar12 & 0xfb;
-  bVar12 = IO8(0x9);
-  IO8(0x9) = bVar12 | 8;
+  BITS8(0x9).b2 = 0;
+  BITS8(0x9).b3 = 1;
   busy_wait_on_mode_flag(5);
-  bVar12 = IO8(0x79);
-  IO8(0x79) = bVar12 | 2;
+  BITS8(0x79).b1 = 1;
   bVar12 = IO8(0x79);
   while ((bVar12 & 0x40) == 0) {
     bVar12 = IO8(0x79);
   }
-  bVar12 = IO8(0x79);
-  IO8(0x79) = bVar12 & 0xbf;
+  BITS8(0x79).b6 = 0;
   sStack_1c = IO16(0x7c);
-  bVar12 = IO8(0x9);
-  IO8(0x9) = bVar12 & 0xf7;
-  bVar12 = IO8(0x9);
-  IO8(0x9) = bVar12 | 4;
+  BITS8(0x9).b3 = 0;
+  BITS8(0x9).b2 = 1;
   bVar12 = IO8(0x85);
   while ((bVar12 & 0x40) == 0) {
     bVar12 = IO8(0x85);
@@ -100,11 +89,10 @@ void compute_position_deltas(void)
   uVar11 = IO16(0x8e);
   uVar18 = (uint)uVar11;
   bVar12 = 0;
-  if (((IO8(0x3f55e) & 1) != 0) && (IO8(0x3f54f) != 0)) {
+  if (((BITS8(0x3f55e).b0 != 0)) && (IO8(0x3f54f) != 0)) {
     if (IO8(0x3f54f) != 0) {
       do {
-        bVar5 = IO8(0x85);
-        IO8(0x85) = bVar5 | 2;
+        BITS8(0x85).b1 = 1;
         bVar5 = IO8(0x85);
         while ((bVar5 & 0x40) == 0) {
           bVar5 = IO8(0x85);
@@ -126,10 +114,10 @@ void compute_position_deltas(void)
     uVar10 = unsigned_divide(uStack_28 + uVar7,uVar14);
     uVar11 = unsigned_divide(uVar18 + uVar7,uVar14);
   }
-  if (((IO8(0x3c804) & 4) != 0) && ((IO8(0x3c802) & 0x80) == 0)) {
+  if (((BITS8(0x3c804).b2 != 0)) && ((BITS8(0x3c802).b7 == 0))) {
     cVar13 = IO8(0x3f3bb);
     cVar16 = IO8(0x3f3ba);
-    if ((IO8(0x3c003) & 0x10) == 0) {
+    if ((BITS8(0x3c003).b4 == 0)) {
       cVar13 = IO8(0x3f3b1);
       cVar16 = IO8(0x3f3b0);
     }
@@ -155,31 +143,31 @@ void compute_position_deltas(void)
                   ((short)cVar13 - (short)((int)(iVar8 + ((uint)(iVar8 >> 0xb) >> 0x14)) >> 0xc));
     }
   }
-  if ((IO8(0x3f363) & 1) == 0) {
+  if ((BITS8(0x3f363).b0 == 0)) {
     IO16(0x3c810) = sStack_1a - IO16(0x3f370);
   }
   else {
     IO16(0x3c810) = IO16(0x3f370) - sStack_1a;
   }
-  if ((IO8(0x3f363) & 2) == 0) {
+  if ((BITS8(0x3f363).b1 == 0)) {
     IO16(0x3c812) = sStack_1c - IO16(0x3f372);
   }
   else {
     IO16(0x3c812) = IO16(0x3f372) - sStack_1c;
   }
-  if ((IO8(0x3f363) & 4) == 0) {
+  if ((BITS8(0x3f363).b2 == 0)) {
     IO16(0x3c814) = uVar9 - IO16(0x3f378);
   }
   else {
     IO16(0x3c814) = IO16(0x3f378) - uVar9;
   }
-  if ((IO8(0x3f363) & 8) == 0) {
+  if ((BITS8(0x3f363).b3 == 0)) {
     IO16(0x3c816) = uVar11 - IO16(0x3f37a);
   }
   else {
     IO16(0x3c816) = IO16(0x3f37a) - uVar11;
   }
-  if ((IO8(0x3f363) & 0x10) == 0) {
+  if ((BITS8(0x3f363).b4 == 0)) {
     IO16(0x3c818) = uVar10 - IO16(0x3f37c);
   }
   else {

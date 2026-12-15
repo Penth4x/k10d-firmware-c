@@ -24,7 +24,7 @@ void compute_clamped_scaled_value(void)
   byte bVar1;
   uint uVar2;
   
-  if ((IO8(0x3c128) & 0x40) == 0) {
+  if ((BITS8(0x3c128).b6 == 0)) {
     IO16(0x3c134) = (ushort)(IO8(0x3c103) >> 2) << ((IO8(0x3c103) & 3) << 1);
     if (IO16(0x3f2c8) != 0) {
       IO16(0x3c134) = clamp_product_to_16bit_000ce692(IO16(0x3c134),IO16(0x3f2c8));
@@ -35,13 +35,13 @@ void compute_clamped_scaled_value(void)
     check_flag_and_copy_word();
   }
   IO8(0x3cd5f) = 0xff;
-  if ((IO8(0x3c128) & 0x40) == 0) {
+  if ((BITS8(0x3c128).b6 == 0)) {
     bVar1 = IO8(0x3c110) & 4;
   }
   else {
     bVar1 = 4;
   }
-  if (((IO8(0x3f477) != 0) && ((IO8(0x3c126) & 8) != 0)) && (bVar1 != 0)) {
+  if (((IO8(0x3f477) != 0) && ((BITS8(0x3c126).b3 != 0))) && (bVar1 != 0)) {
     uVar2 = (uint)(byte)((uint8_t *)&DAT_000fb094)[(IO8(0x3c111) & 0x1f) + 2 >> 2] * (uint)IO8(0x3f477) >> 5;
     if (0xff < uVar2) {
       uVar2 = 0xff;

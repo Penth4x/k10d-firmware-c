@@ -33,8 +33,7 @@ void wait_for_bit_toggle_sequence(void)
     FUN_000ef5dc();
     bVar1 = bVar1 + 1;
   } while (bVar1 < 5);
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 4) == 0) {
     FUN_000ef5dc();

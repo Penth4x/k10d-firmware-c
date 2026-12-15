@@ -21,7 +21,7 @@ void dispatch_on_state_word(void)
 {
   switch(IO8(0x3c219)) {
   case 0x10:
-    if ((IO8(0x3c003) & 0x10) == 0) {
+    if ((BITS8(0x3c003).b4 == 0)) {
       reset_state_by_mode(0,0);
     }
     else {

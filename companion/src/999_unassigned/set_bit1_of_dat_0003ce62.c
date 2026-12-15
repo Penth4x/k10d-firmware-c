@@ -18,10 +18,10 @@ void set_bit1_of_dat_0003ce62(uint param_1)
 
 {
   if ((param_1 & 1) == 0) {
-    IO8(0x3ce62) = IO8(0x3ce62) & 0xfd;
+    BITS8(0x3ce62).b1 = 0;
   }
   else {
-    IO8(0x3ce62) = IO8(0x3ce62) | 2;
+    BITS8(0x3ce62).b1 = 1;
   }
   set_flag_and_call_helper_000db7a8();
   return;

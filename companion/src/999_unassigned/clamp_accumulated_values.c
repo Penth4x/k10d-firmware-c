@@ -74,7 +74,7 @@ void clamp_accumulated_values(void)
   uStack_1c = (undefined4)uVar3;
   IO32(0x3c82c) = normalize_fixed_point_value(uStack_20,uStack_1c);
   if (IO16(0x3f382) * 0x100 < IO32(0x3c828)) {
-    IO8(0x3c805) = IO8(0x3c805) | 2;
+    BITS8(0x3c805).b1 = 1;
     IO32(0x3c828) = IO16(0x3f382) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
     uVar3 = multiply_two_floats_000f7a44((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
@@ -84,7 +84,7 @@ void clamp_accumulated_values(void)
     IO32(0x3c894) = normalize_fixed_point_value(__frv_reg_unset(4), __frv_reg_unset(5));
   }
   if (IO32(0x3c828) < IO16(0x3f380) * 0x100) {
-    IO8(0x3c805) = IO8(0x3c805) | 1;
+    BITS8(0x3c805).b0 = 1;
     IO32(0x3c828) = IO16(0x3f380) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
     uVar3 = multiply_two_floats_000f7a44((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
@@ -94,7 +94,7 @@ void clamp_accumulated_values(void)
     IO32(0x3c894) = normalize_fixed_point_value(__frv_reg_unset(4), __frv_reg_unset(5));
   }
   if (IO16(0x3f386) * 0x100 < IO32(0x3c82c)) {
-    IO8(0x3c805) = IO8(0x3c805) | 8;
+    BITS8(0x3c805).b3 = 1;
     IO32(0x3c82c) = IO16(0x3f386) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
     uVar3 = multiply_two_floats_000f7a44((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
@@ -104,7 +104,7 @@ void clamp_accumulated_values(void)
     IO32(0x3c898) = normalize_fixed_point_value(__frv_reg_unset(4), __frv_reg_unset(5));
   }
   if (IO32(0x3c82c) < IO16(0x3f384) * 0x100) {
-    IO8(0x3c805) = IO8(0x3c805) | 4;
+    BITS8(0x3c805).b2 = 1;
     IO32(0x3c82c) = IO16(0x3f384) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
     uVar3 = multiply_two_floats_000f7a44((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);

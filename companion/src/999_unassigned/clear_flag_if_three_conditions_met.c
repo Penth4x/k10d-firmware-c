@@ -17,7 +17,7 @@
 void clear_flag_if_three_conditions_met(void)
 
 {
-  if ((((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) && ((IO8(0x3c132) & 8) != 0)) {
+  if ((((BITS8(0x3c127).b5 != 0)) && ((BITS8(0x3c128).b7 != 0))) && ((BITS8(0x3c132).b3 != 0))) {
     IO8(0x3c132) = 0;
     dispatch_event_if_enabled_000e155a(0x91,(uint32_t)&DAT_0003c132,1);
   }

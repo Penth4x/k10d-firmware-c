@@ -22,7 +22,7 @@ signed char process_state_transition_000e1c04(void)
   byte bVar1;
   int iVar2;
   
-  if ((IO8(0x3c114) & 0x40) != 0) {
+  if ((BITS8(0x3c114).b6 != 0)) {
     clear_bit7_and_call_helper();
     iVar2 = wait_for_flag_with_timeout_000e22da();
     if (iVar2 == 0) {

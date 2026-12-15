@@ -22,12 +22,12 @@ uint32_t check_and_run_shutdown_sequence(void)
   undefined4 uVar2;
   
   uVar2 = 0;
-  if ((((IO8(0x3c030) & 4) != 0) || (iVar1 = check_and_set_state_flag_000e6376(), iVar1 != 0)) ||
-     ((IO8(0x3c066) & 0x40) != 0)) {
+  if ((((BITS8(0x3c030).b2 != 0)) || (iVar1 = check_and_set_state_flag_000e6376(), iVar1 != 0)) ||
+     ((BITS8(0x3c066).b6 != 0))) {
     clear_flag_bits_in_globals_000e5f86();
     clear_flag_4_and_call_helper();
     FUN_000db802();
-    if ((IO8(0x3c030) & 4) != 0) {
+    if ((BITS8(0x3c030).b2 != 0)) {
       dispatch_pending_status_flags();
     }
     update_low_three_bits_if_flag_set(0);

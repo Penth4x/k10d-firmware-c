@@ -16,7 +16,7 @@
 void branch_on_two_flag_bits(void)
 
 {
-  if (((IO8(0x3c4d6) & 4) == 0) || ((IO8(0x3c022) & 0x40) == 0)) {
+  if (((BITS8(0x3c4d6).b2 == 0)) || ((BITS8(0x3c022).b6 == 0))) {
     poll_event_loop_until_exit();
   }
   else {

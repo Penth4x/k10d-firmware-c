@@ -16,10 +16,10 @@
 void set_flag_bits_in_dat_0003ce00(void)
 
 {
-  if ((IO8(0x3ce06) & 0x10) == 0) {
-    IO8(0x3ce00) = IO8(0x3ce00) & 0xf7;
+  if ((BITS8(0x3ce06).b4 == 0)) {
+    BITS8(0x3ce00).b3 = 0;
   }
-  IO8(0x3ce00) = IO8(0x3ce00) | 0x10;
-  IO8(0x3ce07) = IO8(0x3ce07) | 2;
+  BITS8(0x3ce00).b4 = 1;
+  BITS8(0x3ce07).b1 = 1;
   return;
 }

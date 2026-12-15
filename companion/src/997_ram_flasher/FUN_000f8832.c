@@ -13,15 +13,13 @@ undefined4 FUN_000f8832(void)
   int iVar3;
   signed char *pcVar4;
   
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x40;
+  BITS8(0xa).b6 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 1) == 0) {
     bVar1 = IO8(0x5);
   }
   IO8(0xc1) = 0xf0;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xbf;
+  BITS8(0xa).b6 = 0;
   bVar1 = IO8(0xc0);
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0xc0);
@@ -35,15 +33,13 @@ undefined4 FUN_000f8832(void)
   iVar3 = 0x40000;
   do {
     iVar3 = iVar3 + -1;
-    bVar1 = IO8(0xa);
-    IO8(0xa) = bVar1 | 0x40;
+    BITS8(0xa).b6 = 1;
     bVar1 = IO8(0x5);
     while ((bVar1 & 1) == 0) {
       bVar1 = IO8(0x5);
     }
     IO8(0xc1) = *pcVar4;
-    bVar1 = IO8(0xa);
-    IO8(0xa) = bVar1 & 0xbf;
+    BITS8(0xa).b6 = 0;
     bVar1 = IO8(0xc0);
     while ((bVar1 & 0x10) == 0) {
       bVar1 = IO8(0xc0);

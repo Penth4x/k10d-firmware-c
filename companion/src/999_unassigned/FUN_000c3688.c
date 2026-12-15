@@ -16,12 +16,12 @@ void FUN_000c3688(uint32_t param_1)
       set_flag_bits_in_dat_0003c58b(param_1);
     }
   }
-  else if ((IO8(0x3c4de) & 4) != 0) {
+  else if ((BITS8(0x3c4de).b2 != 0)) {
     dispatch_state_handler_000c599c();
     if (IO8(0x3c440) == '\a') {
       adjust_clamped_value_and_notify();
     }
-    if (((IO8(0x3c127) & 8) != 0) && (IO8(0x3c565) <= IO8(0x3c576))) {
+    if (((BITS8(0x3c127).b3 != 0)) && (IO8(0x3c565) <= IO8(0x3c576))) {
       IO16(0x3c57c) = quantize_value_to_steps();
       IO16(0x3c562) = IO16(0x3c562) + IO16(0x3c57c);
       dispatch_state_handler_000c599c();
@@ -29,7 +29,7 @@ void FUN_000c3688(uint32_t param_1)
         adjust_clamped_value_and_notify();
       }
     }
-    if ((IO8(0x3c58c) & 2) == 0) {
+    if ((BITS8(0x3c58c).b1 == 0)) {
       set_flag_bits_in_dat_0003c58b(param_1);
     }
   }

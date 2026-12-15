@@ -21,7 +21,7 @@ void dispatch_delayed_action(int param_1)
 {
   byte bVar1;
   
-  if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+  if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) &&
      (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
     bVar1 = IO8(0x4f);
     IO8(0x4f) = bVar1 & 0xfb;

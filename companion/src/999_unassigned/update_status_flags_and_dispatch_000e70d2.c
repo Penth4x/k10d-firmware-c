@@ -20,23 +20,23 @@ uint32_t update_status_flags_and_dispatch_000e70d2(void)
 {
   byte bVar1;
   
-  IO8(0x3c07f) = IO8(0x3c07f) & 0xef;
+  BITS8(0x3c07f).b4 = 0;
   bVar1 = IO8(0x1);
   if ((bVar1 & 2) == 0) {
     if (((IO8(0x3c447) == '\x01') || ((IO8(0x3c44a) == '\x01' && (IO8(0x3c041) < IO8(0x3c455))))) ||
-       (((IO8(0x3c4d0) & 0x20) != 0 && (IO8(0x3c041) < IO8(0x3c455))))) {
-      IO8(0x3c07f) = IO8(0x3c07f) | 0x10;
+       (((BITS8(0x3c4d0).b5 != 0) && (IO8(0x3c041) < IO8(0x3c455))))) {
+      BITS8(0x3c07f).b4 = 1;
     }
     else {
-      IO8(0x3c07e) = IO8(0x3c07e) & 0xbf;
-      IO8(0x3f55e) = IO8(0x3f55e) & 0xf7;
+      BITS8(0x3c07e).b6 = 0;
+      BITS8(0x3f55e).b3 = 0;
     }
   }
   else {
-    IO8(0x3c07e) = IO8(0x3c07e) & 0xbf;
+    BITS8(0x3c07e).b6 = 0;
   }
-  if ((IO8(0x3c022) & 0x10) == 0) {
-    IO8(0x3c022) = IO8(0x3c022) & 0xfd;
+  if ((BITS8(0x3c022).b4 == 0)) {
+    BITS8(0x3c022).b1 = 0;
     return 0;
   }
   bVar1 = IO8(0x1);
@@ -50,7 +50,7 @@ uint32_t update_status_flags_and_dispatch_000e70d2(void)
   }
   if (IO8(0x3c447) != '\x01') {
     if ((IO8(0x3c44a) == '\x01') && (IO8(0x3c041) < IO8(0x3c455))) goto LAB_000e7186;
-    if (((IO8(0x3c4d0) & 0x20) == 0) || (IO8(0x3c455) <= IO8(0x3c041))) {
+    if (((BITS8(0x3c4d0).b5 == 0)) || (IO8(0x3c455) <= IO8(0x3c041))) {
       return 1;
     }
   }

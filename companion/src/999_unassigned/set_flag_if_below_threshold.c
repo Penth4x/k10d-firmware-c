@@ -19,7 +19,7 @@ void set_flag_if_below_threshold(void)
 
 {
   if (IO16(0x3c5a0) < 0x90) {
-    IO8(0x3c581) = IO8(0x3c581) | 1;
+    BITS8(0x3c581).b0 = 1;
     IO16(0x3c5a0) = 0x90;
   }
   return;

@@ -30,16 +30,16 @@ uint32_t advance_state_machine_counter(void)
     if (uVar3 == 3) {
       sVar1 = IO16(0x5a);
       if (sVar1 == 1) {
-        IO8(0x3ce03) = IO8(0x3ce03) | 0x10;
+        BITS8(0x3ce03).b4 = 1;
         uVar4 = 7;
       }
-      else if ((IO8(0x3ce08) & 4) != 0) {
+      else if ((BITS8(0x3ce08).b2 != 0)) {
         uVar4 = 7;
       }
     }
     else {
       if (uVar3 == 2) {
-        if ((IO8(0x3ce08) & 4) != 0) {
+        if ((BITS8(0x3ce08).b2 != 0)) {
           return 7;
         }
       }

@@ -28,10 +28,10 @@ uint32_t poll_status_with_retry_000e4a6c(void)
   
   sVar4 = 4;
   uVar5 = 0;
-  if ((IO8(0x3c193) & 0x80) == 0) {
-    if ((((IO8(0x3c021) & 0x10) == 0) && ((IO8(0x3c07e) & 0x20) != 0)) &&
-       (dispatch_on_flag_bits_000e7846(), (IO8(0x3c021) & 0x80) != 0)) {
-      if ((IO8(0x3f50e) & 2) == 0) {
+  if ((BITS8(0x3c193).b7 == 0)) {
+    if ((((BITS8(0x3c021).b4 == 0)) && ((BITS8(0x3c07e).b5 != 0))) &&
+       (dispatch_on_flag_bits_000e7846(), (BITS8(0x3c021).b7 != 0))) {
+      if ((BITS8(0x3f50e).b1 == 0)) {
         bVar1 = IO8(0xd);
         IO8(0xd) = bVar1 | 1;
       }
@@ -40,15 +40,13 @@ uint32_t poll_status_with_retry_000e4a6c(void)
         IO8(0xd) = bVar1 & 0xfe;
       }
     }
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 & 0xfe;
-    bVar1 = IO8(0x48c);
-    IO8(0x48c) = bVar1 | 0x40;
+    BITS8(0x0).b0 = 0;
+    BITS8(0x48c).b6 = 1;
     IO8(0x401) = (IO8(0x3c034) | 0x70) ^ 0xff;
     IO8(0x501) = IO8(0x3c034);
     call_d5678_with_0x14();
-    if (((IO8(0x3c021) & 0x10) == 0) && ((IO8(0x3c07e) & 0x20) != 0)) {
-      if (((IO8(0x3c393) & 1) == 0) || ((IO8(0x3c067) & 0x10) == 0)) {
+    if (((BITS8(0x3c021).b4 == 0)) && ((BITS8(0x3c07e).b5 != 0))) {
+      if (((BITS8(0x3c393).b0 == 0)) || ((BITS8(0x3c067).b4 == 0))) {
         IO8(0x40) = 0;
         IO8(0x41) = IO8(0x3c034);
       }
@@ -57,9 +55,8 @@ uint32_t poll_status_with_retry_000e4a6c(void)
       }
       do {
         sVar4 = sVar4 + -1;
-        bVar1 = IO8(0x48c);
-        IO8(0x48c) = bVar1 | 0x40;
-        IO8(0x3c05d) = IO8(0x3c05d) | 8;
+        BITS8(0x48c).b6 = 1;
+        BITS8(0x3c05d).b3 = 1;
         dispatch_on_flag_bits_000e7846();
         IO8(0x481) = 0x91;
         standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
@@ -69,9 +66,8 @@ uint32_t poll_status_with_retry_000e4a6c(void)
         __asm("\tNOP");
         __asm("\tNOP");
         __asm("\tNOP");
-        IO8(0x3c05d) = IO8(0x3c05d) & 0xf7;
-        bVar1 = IO8(0x48c);
-        IO8(0x48c) = bVar1 & 0xbf;
+        BITS8(0x3c05d).b3 = 0;
+        BITS8(0x48c).b6 = 0;
         bVar1 = IO8(0x48c);
         while ((bVar1 & 0x80) == 0) {
           check_and_run_gated_sequence();
@@ -95,16 +91,13 @@ uint32_t poll_status_with_retry_000e4a6c(void)
       IO8(0x41) = IO8(0x3c034) | 0x10;
       do {
         sVar4 = sVar4 + -1;
-        bVar1 = IO8(0x48c);
-        IO8(0x48c) = bVar1 | 0x40;
+        BITS8(0x48c).b6 = 1;
         IO8(0x481) = 0x51;
         uVar2 = IO8(0x481);
         uVar2 = IO8(0x481);
-        bVar1 = IO8(0x48c);
-        IO8(0x48c) = bVar1 & 0xbf;
+        BITS8(0x48c).b6 = 0;
         __EI();
-        bVar1 = IO8(0x48c);
-        IO8(0x48c) = bVar1 & 0xbf;
+        BITS8(0x48c).b6 = 0;
         bVar1 = IO8(0x48c);
         while ((bVar1 & 0x80) == 0) {
           check_and_run_gated_sequence();
@@ -136,13 +129,13 @@ uint32_t poll_status_with_retry_000e4a6c(void)
     if ((bVar1 & 0x40) != 0) {
       bVar1 = IO8(0x40);
       IO8(0x40) = bVar1 & 0xbf;
-      IO8(0x3c02b) = IO8(0x3c02b) | 2;
+      BITS8(0x3c02b).b1 = 1;
     }
     bVar1 = IO8(0x3);
     if (((((bVar1 & 4) != 0) && (bVar1 = IO8(0x3), (bVar1 & 8) != 0)) &&
         (bVar1 = IO8(0x3), (bVar1 & 0x20) != 0)) && (bVar1 = IO8(0x3), (bVar1 & 0x40) != 0))
     {
-      IO8(0x3c02b) = IO8(0x3c02b) & 0xfd;
+      BITS8(0x3c02b).b1 = 0;
     }
   }
   return uVar5;

@@ -24,7 +24,7 @@ void compute_two_derived_values_000d3d56(void)
   uint uVar3;
   uint uVar4;
   
-  if ((IO8(0x3ce00) & 1) != 0) {
+  if ((BITS8(0x3ce00).b0 != 0)) {
     if ((IO8(0x3c101) & 4) == 0) {
       uVar2 = 1;
     }
@@ -38,7 +38,7 @@ void compute_two_derived_values_000d3d56(void)
     uVar2 = (uint)bVar1;
     uVar4 = IO8(0x3c104) & 0xf;
     uVar3 = 3 - ((IO8(0x3c106) & 0x60) >> 5);
-    if ((IO8(0x3c581) & 0x20) == 0) {
+    if ((BITS8(0x3c581).b5 == 0)) {
       IO16(0x3cc70) =
            ((short)(uVar2 * 3 >> (uVar3 & 0x1f)) + 0x40) -
            ((short)(uVar2 * uVar4 >> (uVar3 & 0x1f)) + (short)((IO8(0x3c104) & 0xf0) >> 1));
@@ -50,7 +50,7 @@ void compute_two_derived_values_000d3d56(void)
     IO16(0x3cc78) = (IO8(0x3c105) & 0x1f) << 3;
     uVar4 = IO8(0x3c115) & 0xf;
     uVar3 = 3 - ((IO8(0x3c117) & 0x60) >> 5);
-    if ((IO8(0x3c581) & 0x20) == 0) {
+    if ((BITS8(0x3c581).b5 == 0)) {
       IO16(0x3cc72) =
            ((short)(uVar2 * 3 >> (uVar3 & 0x1f)) + 0x40) -
            ((short)(uVar2 * uVar4 >> (uVar3 & 0x1f)) + (short)((IO8(0x3c115) & 0xf0) >> 1));

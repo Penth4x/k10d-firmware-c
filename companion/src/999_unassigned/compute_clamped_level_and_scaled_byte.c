@@ -23,7 +23,7 @@ void compute_clamped_level_and_scaled_byte(void)
   uint uVar2;
   uint uVar3;
   
-  if ((IO8(0x3ce00) & 4) == 0) {
+  if ((BITS8(0x3ce00).b2 == 0)) {
     uVar2 = IO8(0x3c576) - 0x44;
     if ((int)uVar2 < 0) {
       uVar2 = 0;
@@ -32,12 +32,12 @@ void compute_clamped_level_and_scaled_byte(void)
     if (5 < uVar2) {
       uVar2 = 5;
     }
-    if (((IO8(0x3c127) & 2) != 0) || ((IO8(0x3c127) & 1) != 0)) {
+    if (((BITS8(0x3c127).b1 != 0)) || ((BITS8(0x3c127).b0 != 0))) {
       uVar2 = 3;
     }
     IO8(0x3ce68) = (undefined1)uVar2;
     bVar1 = IO8(0x3f2c2);
-    if ((IO8(0x3ce07) & 0x10) != 0) {
+    if ((BITS8(0x3ce07).b4 != 0)) {
       bVar1 = IO8(0x3f1b1);
     }
     uVar3 = (uint)bVar1;

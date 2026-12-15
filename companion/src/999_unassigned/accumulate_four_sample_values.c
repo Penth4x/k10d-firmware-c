@@ -27,9 +27,8 @@ void accumulate_four_sample_values(ushort *param_1)
   
   sVar3 = 4;
   uVar4 = 0;
-  if ((IO8(0x3ce09) & 0x80) == 0) {
-    bVar1 = IO8(0x79);
-    IO8(0x79) = bVar1 & 0x7f;
+  if ((BITS8(0x3ce09).b7 == 0)) {
+    BITS8(0x79).b7 = 0;
     bVar1 = IO8(0x79);
     IO8(0x79) = bVar1 & 0xbf;
   }
@@ -46,7 +45,7 @@ void accumulate_four_sample_values(ushort *param_1)
     sVar3 = sVar3 + -1;
     param_1 = param_1 + 1;
   } while (sVar3 != 0);
-  if ((IO8(0x3f285) & 0x40) == 0) {
+  if ((BITS8(0x3f285).b6 == 0)) {
     IO16(0x3cfa8) = 0;
   }
   else {

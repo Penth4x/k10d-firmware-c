@@ -18,7 +18,7 @@
 void clear_flag_if_bit6_set(void)
 
 {
-  if ((IO8(0x3c128) & 0x40) != 0) {
+  if ((BITS8(0x3c128).b6 != 0)) {
     IO16(0x3ce1c) = 0;
     poll_keypad_with_retry(0x80,0x20);
   }

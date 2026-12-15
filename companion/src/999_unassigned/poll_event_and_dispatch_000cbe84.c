@@ -28,7 +28,7 @@ int poll_event_and_dispatch_000cbe84(uint32_t param_1,int param_2)
   check_and_clear_flag_bit_000ce8ee();
   while( true ) {
     uVar1 = IO16(0xd8);
-    if ((IO8(0x3ce07) & 0x80) != 0) {
+    if ((BITS8(0x3ce07).b7 != 0)) {
       clear_state_flags_and_call_initializers();
       iVar3 = reset_state_flags_and_call_initializers_000cd9de();
       goto LAB_000cbf0a;
@@ -43,7 +43,7 @@ int poll_event_and_dispatch_000cbe84(uint32_t param_1,int param_2)
   IO8(0xed) = bVar2 & 0xbf;
   if ((IO8(0x3ce09) & 0xc0) == 0) {
     iVar3 = clear_flag_and_call_two_routines_000d1d30(param_1);
-    IO8(0x3ce08) = IO8(0x3ce08) | 1;
+    BITS8(0x3ce08).b0 = 1;
   }
   step_pointer_by_flagged_interval(0xffffffff);
 LAB_000cbf0a:

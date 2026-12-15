@@ -32,20 +32,20 @@ void process_state_transition_flags(void)
   }
   if (iVar1 == 0) {
     if ((IO8(0x3ce00) & 7) == 1) {
-      if ((IO8(0x3c021) & 1) != 0) {
+      if ((BITS8(0x3c021).b0 != 0)) {
         uVar2 = dispatch_state_machine_step(uVar2);
         goto LAB_000cd5f2;
       }
     }
     else if ((IO8(0x3ce00) & 7) != 2) {
-      IO8(0x3ce01) = IO8(0x3ce01) & 0xf7;
+      BITS8(0x3ce01).b3 = 0;
       goto LAB_000cd5f2;
     }
     uVar2 = FUN_000cd86e(uVar2);
   }
 LAB_000cd5f2:
   if (uVar2 != 0) {
-    IO8(0x3ce07) = IO8(0x3ce07) | 0x80;
+    BITS8(0x3ce07).b7 = 1;
   }
   return;
 }

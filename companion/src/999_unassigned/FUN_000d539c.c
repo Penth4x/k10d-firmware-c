@@ -15,18 +15,18 @@ uint32_t FUN_000d539c(void)
   
   uVar1 = 2;
   compute_signed_delta_and_store();
-  IO8(0x3cbb7) = IO8(0x3cbb7) & 0xdf;
+  BITS8(0x3cbb7).b5 = 0;
   accumulate_signed_delta();
-  if ((IO8(0x3ce00) & 1) != 0) {
+  if ((BITS8(0x3ce00).b0 != 0)) {
     accumulate_dat_0003cbf0();
   }
   accumulate_signed_offset_adjustments();
-  if (((IO8(0x3ce01) & 0x20) != 0) && ((IO8(0x3cbd3) & 0x10) != 0)) {
+  if (((BITS8(0x3ce01).b5 != 0)) && ((IO8(0x3cbd3) & 0x10) != 0)) {
     accumulate_signed_offset();
   }
   compute_signed_product_with_offset();
   if (((IO8(0x3cb80) & 0x40) == 0) &&
-     (((((IO8(0x3ce06) & 8) != 0 || ((IO8(0x3cbd3) & 0xf) == 0)) ||
+     (((((BITS8(0x3ce06).b3 != 0) || ((IO8(0x3cbd3) & 0xf) == 0)) ||
        (((IO8(0x3cbd3) & 0xf) < 3 && ((IO8(0x3cb80) & 2) != 0)))) ||
       (((2 < (IO8(0x3cbd3) & 0xf) && ((IO8(0x3cb80) & 2) != 0)) &&
        ((ushort)((ushort)IO8(0x3f1bb) * 2) <= IO16(0x3ccd4))))))) {

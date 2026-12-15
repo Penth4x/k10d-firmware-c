@@ -17,7 +17,7 @@ void map_byte_to_three_level_code(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3c003) & 0x10) == 0) {
+  if ((BITS8(0x3c003).b4 == 0)) {
     IO8(0x3c19e) = 0;
   }
   else {

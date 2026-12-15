@@ -37,20 +37,16 @@ void initialize_camera_state(void)
   IO8(0x8) = bVar1 & 199;
   bVar1 = IO8(0x408);
   IO8(0x408) = bVar1 | 0x38;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 & 0xfe;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xef;
-  bVar1 = IO8(0x8);
-  IO8(0x8) = bVar1 | 1;
+  BITS8(0x9).b0 = 0;
+  BITS8(0xa).b4 = 0;
+  BITS8(0x8).b0 = 1;
   write_byte_to_ram_and_call_two_routines(6,0x40);
   write_byte_to_ram_and_call_two_routines(8,0xff);
   write_byte_to_ram_and_call_two_routines(9,0x7f);
-  IO8(0x3c006) = IO8(0x3c006) & 0x7f;
+  BITS8(0x3c006).b7 = 0;
   write_masked_field_and_call_two_routines(0x15,IO8(0x3c006));
   FUN_000d5642(5);
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xf7;
+  BITS8(0xa).b3 = 0;
   IO8(0x3c00b) = IO8(0x3c00b) & 0xf1;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   FUN_000d5642(5);
@@ -60,51 +56,42 @@ void initialize_camera_state(void)
   IO8(0x3c02f) = 0;
   IO8(0x3c060) = 1;
   IO8(0x3c067) = IO8(0x3c067) & 0xfe;
-  if ((IO8(0x3c021) & 0x80) != 0) {
+  if ((BITS8(0x3c021).b7 != 0)) {
     bVar1 = IO8(0xd);
     IO8(0xd) = bVar1 & 0xfe;
   }
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 & 0xbf;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 & 0xdf;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 & 0x7f;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xfe;
-  bVar1 = IO8(0x501);
-  IO8(0x501) = bVar1 | 4;
-  bVar1 = IO8(0x401);
-  IO8(0x401) = bVar1 & 0xfb;
-  bVar1 = IO8(0x501);
-  IO8(0x501) = bVar1 | 0x20;
-  bVar1 = IO8(0x401);
-  IO8(0x401) = bVar1 & 0xdf;
+  BITS8(0x9).b6 = 0;
+  BITS8(0x9).b5 = 0;
+  BITS8(0x9).b7 = 0;
+  BITS8(0x0).b0 = 0;
+  BITS8(0x501).b2 = 1;
+  BITS8(0x401).b2 = 0;
+  BITS8(0x501).b5 = 1;
+  BITS8(0x401).b5 = 0;
   call_d5678_with_0x14();
   bVar1 = IO8(0x1);
   if ((bVar1 & 4) != 0) {
     clear_status_flag_bits_000e63c2();
     IO8(0x3c067) = IO8(0x3c067) & 0xef;
   }
-  if ((IO8(0x3c030) & 0x20) == 0) {
-    IO8(0x3c032) = IO8(0x3c032) & 0xdf;
+  if ((BITS8(0x3c030).b5 == 0)) {
+    BITS8(0x3c032).b5 = 0;
   }
   else {
-    IO8(0x3c032) = IO8(0x3c032) | 0x20;
+    BITS8(0x3c032).b5 = 1;
   }
   bVar1 = IO8(0x1);
   if ((bVar1 & 0x3f) >> 5 == 0) {
-    IO8(0x3c030) = IO8(0x3c030) & 0xdf;
+    BITS8(0x3c030).b5 = 0;
   }
   else {
-    IO8(0x3c030) = IO8(0x3c030) | 0x20;
+    BITS8(0x3c030).b5 = 1;
   }
   bVar1 = IO8(0x1);
   if (((bVar1 & 4) == 0) && ((IO8(0x3c066) & 0x10) != 0)) {
     while( true ) {
-      bVar1 = IO8(0x48c);
-      IO8(0x48c) = bVar1 | 0x40;
-      IO8(0x3c05d) = IO8(0x3c05d) | 8;
+      BITS8(0x48c).b6 = 1;
+      BITS8(0x3c05d).b3 = 1;
       dispatch_on_flag_bits_000e7846();
       IO8(0x481) = 0x91;
       standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
@@ -114,52 +101,51 @@ void initialize_camera_state(void)
       __asm("\tNOP");
       __asm("\tNOP");
       __asm("\tNOP");
-      bVar1 = IO8(0x48c);
-      IO8(0x48c) = bVar1 & 0xbf;
+      BITS8(0x48c).b6 = 0;
       bVar1 = IO8(0x401);
       IO8(0x401) = bVar1 & 0xda;
       bVar1 = IO8(0x501);
       IO8(0x501) = bVar1 | 0x25;
       write_masked_field_and_call_two_routines(6,1);
       call_d5678_with_0x14();
-      if ((IO8(0x3c030) & 4) == 0) {
-        IO8(0x3c032) = IO8(0x3c032) & 0xfb;
+      if ((BITS8(0x3c030).b2 == 0)) {
+        BITS8(0x3c032).b2 = 0;
       }
       else {
-        IO8(0x3c032) = IO8(0x3c032) | 4;
+        BITS8(0x3c032).b2 = 1;
       }
       bVar1 = IO8(0x1);
       if ((bVar1 & 7) >> 2 == 0) {
-        IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+        BITS8(0x3c030).b2 = 0;
       }
       else {
-        IO8(0x3c030) = IO8(0x3c030) | 4;
+        BITS8(0x3c030).b2 = 1;
       }
-      if ((IO8(0x3c030) & 1) == 0) {
-        IO8(0x3c032) = IO8(0x3c032) & 0xfe;
+      if ((BITS8(0x3c030).b0 == 0)) {
+        BITS8(0x3c032).b0 = 0;
       }
       else {
-        IO8(0x3c032) = IO8(0x3c032) | 1;
+        BITS8(0x3c032).b0 = 1;
       }
       bVar1 = IO8(0x1);
       if ((bVar1 & 1) == 0) {
-        IO8(0x3c030) = IO8(0x3c030) & 0xfe;
+        BITS8(0x3c030).b0 = 0;
       }
       else {
-        IO8(0x3c030) = IO8(0x3c030) | 1;
+        BITS8(0x3c030).b0 = 1;
       }
-      if ((IO8(0x3c030) & 0x20) == 0) {
-        IO8(0x3c032) = IO8(0x3c032) & 0xdf;
+      if ((BITS8(0x3c030).b5 == 0)) {
+        BITS8(0x3c032).b5 = 0;
       }
       else {
-        IO8(0x3c032) = IO8(0x3c032) | 0x20;
+        BITS8(0x3c032).b5 = 1;
       }
       bVar1 = IO8(0x1);
       if ((bVar1 & 0x3f) >> 5 == 0) {
-        IO8(0x3c030) = IO8(0x3c030) & 0xdf;
+        BITS8(0x3c030).b5 = 0;
       }
       else {
-        IO8(0x3c030) = IO8(0x3c030) | 0x20;
+        BITS8(0x3c030).b5 = 1;
       }
       IO8(0x3c03b) = IO8(0x3c000);
       FUN_000e2fc2(0);
@@ -173,23 +159,23 @@ void initialize_camera_state(void)
       bVar1 = IO8(0x501);
       IO8(0x501) = bVar1 & 0xda;
       write_masked_field_and_call_two_routines(6,0);
-      if (((IO8(0x3c030) & 4) != 0) || ((IO8(0x3c030) & 1) == 0)) {
-        if ((IO8(0x3c030) & 4) != 0) {
-          IO8(0x3c07f) = IO8(0x3c07f) & 0xfd;
+      if (((BITS8(0x3c030).b2 != 0)) || ((BITS8(0x3c030).b0 == 0))) {
+        if ((BITS8(0x3c030).b2 != 0)) {
+          BITS8(0x3c07f).b1 = 0;
         }
         goto LAB_000e45b4;
       }
-      if ((IO8(0x3c000) & 0x10) == 0) {
+      if ((BITS8(0x3c000).b4 == 0)) {
         IO8(0x3c081) = 5;
         goto LAB_000e45b4;
       }
-      if ((IO8(0x3c000) & 0x20) == 0) {
+      if ((BITS8(0x3c000).b5 == 0)) {
         IO8(0x3c081) = 3;
         goto LAB_000e45b4;
       }
       if ((IO8(0x3c066) & 0x20) != 0) break;
-      if (((IO8(0x3c032) & 0x20) == 0) || ((IO8(0x3c030) & 0x20) != 0)) {
-        if (((IO8(0x3c032) & 0x20) == 0) && ((IO8(0x3c030) & 0x20) != 0)) {
+      if (((BITS8(0x3c032).b5 == 0)) || ((BITS8(0x3c030).b5 != 0))) {
+        if (((BITS8(0x3c032).b5 == 0)) && ((BITS8(0x3c030).b5 != 0))) {
           IO8(0x3c075) = IO8(0x3c075) & 0xcf;
         }
       }
@@ -202,8 +188,7 @@ void initialize_camera_state(void)
     IO8(0x3c081) = 2;
   }
   else {
-    bVar1 = IO8(0x9);
-    IO8(0x9) = bVar1 & 0xef;
+    BITS8(0x9).b4 = 0;
     bVar1 = IO8(0x1);
     if ((bVar1 & 0x20) == 0) {
       IO16(0x42) = 0x400;
@@ -244,14 +229,11 @@ LAB_000e45b4:
   IO8(0x1) = 0;
   IO8(0x501) = 0;
   IO8(0x401) = 0xaf;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 | 0x10;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 | 0x80;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 | 0x20;
+  BITS8(0x9).b4 = 1;
+  BITS8(0x9).b7 = 1;
+  BITS8(0x9).b5 = 1;
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 | 0x40;
-  IO8(0x3c05d) = IO8(0x3c05d) | 2;
+  BITS8(0x3c05d).b1 = 1;
   return;
 }

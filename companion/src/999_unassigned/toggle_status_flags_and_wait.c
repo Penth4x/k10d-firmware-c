@@ -32,17 +32,15 @@ void toggle_status_flags_and_wait(void)
   
   uVar2 = IO8(0x401);
   uVar3 = IO8(0x501);
-  bVar1 = IO8(0x501);
-  IO8(0x501) = bVar1 | 4;
-  bVar1 = IO8(0x401);
-  IO8(0x401) = bVar1 & 0xfb;
+  BITS8(0x501).b2 = 1;
+  BITS8(0x401).b2 = 0;
   IO8(0x3c068) = -1;
-  IO8(0x3c067) = IO8(0x3c067) & 0xef;
-  IO8(0x3c1ed) = IO8(0x3c1ed) & 0xfe;
-  IO8(0x3c393) = IO8(0x3c393) & 0xfe;
+  BITS8(0x3c067).b4 = 0;
+  BITS8(0x3c1ed).b0 = 0;
+  BITS8(0x3c393).b0 = 0;
   sVar5 = 3;
   do {
-    if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+    if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
       FUN_000d60cc();
       iVar4 = check_and_clear_state_flags_000e6ca2();
       if (iVar4 == 1) {
@@ -52,7 +50,7 @@ void toggle_status_flags_and_wait(void)
     IO8(0x48c) = 6;
     bVar1 = IO8(0x48c);
     while ((bVar1 & 0x80) == 0) {
-      if (((IO8(0x3c066) & 1) == 0) || ((IO8(0x3c393) & 1) != 0)) {
+      if (((BITS8(0x3c066).b0 == 0)) || ((BITS8(0x3c393).b0 != 0))) {
         IO8(0x3c068) = '\0';
         break;
       }
@@ -67,40 +65,40 @@ void toggle_status_flags_and_wait(void)
 LAB_000e8586:
     call_d5678_with_0x14();
     IO8(0x48c) = 2;
-    while ((IO8(0x3c066) & 1) != 0) {
+    while ((BITS8(0x3c066).b0 != 0)) {
       bVar1 = IO8(0x1);
       if ((bVar1 & 4) == 0) {
-        if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)
+        if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))
            ) {
           FUN_000d60d6();
         }
-        IO8(0x3c067) = IO8(0x3c067) | 0x10;
+        BITS8(0x3c067).b4 = 1;
         break;
       }
       bVar1 = IO8(0x48c);
       if ((bVar1 & 0x80) != 0) {
         bVar1 = IO8(0x48c);
         IO8(0x48c) = bVar1 & 0x7f;
-        if (((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) &&
-            ((IO8(0x3c395) & 0x20) == 0)) && (iVar4 = check_and_clear_state_flags_000e6ca2(), iVar4 == 1)) {
-          IO8(0x3c1ed) = IO8(0x3c1ed) | 1;
+        if (((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) &&
+            ((BITS8(0x3c395).b5 == 0))) && (iVar4 = check_and_clear_state_flags_000e6ca2(), iVar4 == 1)) {
+          BITS8(0x3c1ed).b0 = 1;
           FUN_000d5fbe();
         }
       }
     }
   }
-  else if ((IO8(0x3c066) & 1) != 0) {
+  else if ((BITS8(0x3c066).b0 != 0)) {
     clear_status_bits_and_dispatch();
   }
-  IO8(0x3c1ed) = IO8(0x3c1ed) & 0xfe;
+  BITS8(0x3c1ed).b0 = 0;
   IO8(0x501) = uVar3;
   IO8(0x401) = uVar2;
   bVar1 = IO8(0x1);
   if ((bVar1 & 7) >> 2 == 0) {
-    IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+    BITS8(0x3c030).b2 = 0;
   }
   else {
-    IO8(0x3c030) = IO8(0x3c030) | 4;
+    BITS8(0x3c030).b2 = 1;
   }
   clear_status_flag_bits_000e63c2();
   return;

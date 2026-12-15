@@ -21,7 +21,7 @@ void handle_key_event_000c51dc(void)
 {
   if (IO8(0x3c493) == '\t') {
     IO8(0x3c492) = 4;
-    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    BITS8(0x3c4de).b3 = 0;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
@@ -34,7 +34,7 @@ void handle_key_event_000c51dc(void)
   }
   else if (IO8(0x3c493) == '\b') {
     IO8(0x3c492) = 4;
-    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    BITS8(0x3c4de).b3 = 0;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
@@ -48,7 +48,7 @@ void handle_key_event_000c51dc(void)
   else if (IO8(0x3c493) == '\n') {
     IO8(0x3c492) = 4;
     IO8(0x3c493) = '\b';
-    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    BITS8(0x3c4de).b3 = 0;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
@@ -61,7 +61,7 @@ void handle_key_event_000c51dc(void)
   }
   else if (IO8(0x3c493) == '\0') {
     IO8(0x3c492) = 1;
-    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    BITS8(0x3c4de).b3 = 0;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();
@@ -74,7 +74,7 @@ void handle_key_event_000c51dc(void)
   }
   else if (IO8(0x3c493) == '\x15') {
     IO8(0x3c492) = 4;
-    IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
+    BITS8(0x3c4de).b3 = 0;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     IO8(0x3c181) = IO8(0x3c181) & 0x3f;
     dispatch_on_state_value_000c3740();

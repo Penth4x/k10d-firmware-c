@@ -18,8 +18,8 @@
 uint clamp_value_by_flags_000c7e7e(uint param_1)
 
 {
-  if (((IO8(0x3c58b) & 1) != 0) &&
-     ((((IO8(0x3c589) & 1) == 0 || ((IO8(0x3c18f) & 8) != 0)) && (IO8(0x3c571) < param_1)))) {
+  if (((BITS8(0x3c58b).b0 != 0)) &&
+     ((((BITS8(0x3c589).b0 == 0) || ((BITS8(0x3c18f).b3 != 0))) && (IO8(0x3c571) < param_1)))) {
     param_1 = (uint)IO8(0x3c571);
   }
   return param_1;

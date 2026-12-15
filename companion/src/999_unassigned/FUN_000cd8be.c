@@ -16,9 +16,9 @@ void FUN_000cd8be(void)
   int iVar3;
   
   sVar2 = 0;
-  IO8(0x3ce07) = IO8(0x3ce07) & 0xbf;
-  IO8(0x3ce7e) = IO8(0x3ce7e) & 0xfe;
-  IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
+  BITS8(0x3ce07).b6 = 0;
+  BITS8(0x3ce7e).b0 = 0;
+  BITS8(0x3ce08).b1 = 0;
   IO8(0x3ce10) = 1;
   conditional_call_gate();
   if ((IO8(0x3ce00) & 0x40) != 0) {

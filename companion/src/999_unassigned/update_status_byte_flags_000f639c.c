@@ -21,9 +21,9 @@ void update_status_byte_flags_000f639c(void)
   
   if (IO8(0x3c46b) == '\0') {
     bVar1 = IO8(0x3c4bb);
-    if ((IO8(0x3c4d3) & 0x80) != 0) {
-      if ((IO8(0x3f327) & 1) == 0) {
-        IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+    if ((BITS8(0x3c4d3).b7 != 0)) {
+      if ((BITS8(0x3f327).b0 == 0)) {
+        BITS8(0x3c4b8).b1 = 1;
         bVar1 = IO8(0x3c4bb) | 0x10;
       }
       else {
@@ -33,9 +33,9 @@ void update_status_byte_flags_000f639c(void)
   }
   else {
     bVar1 = IO8(0x3c4bb) | 0x10;
-    if ((IO8(0x3c4d3) & 0x80) != 0) {
-      if ((IO8(0x3f327) & 1) == 0) {
-        IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+    if ((BITS8(0x3c4d3).b7 != 0)) {
+      if ((BITS8(0x3f327).b0 == 0)) {
+        BITS8(0x3c4b8).b1 = 1;
       }
       else {
         bVar1 = IO8(0x3c4bb) | 0x11;

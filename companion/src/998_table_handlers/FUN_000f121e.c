@@ -10,7 +10,7 @@ void FUN_000f121e(void)
 {
   int iVar1;
   
-  if ((IO8(0x3c338) & 0x20) != 0) {
+  if ((BITS8(0x3c338).b5 != 0)) {
     iVar1 = 0;
     do {
       FUN_000d5642(1);

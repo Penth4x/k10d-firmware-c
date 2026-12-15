@@ -8,7 +8,7 @@
 
 void FUN_000ced46(void)
 {
-  if ((IO8(0x3c334) & 2) != 0) {
+  if ((BITS8(0x3c334).b1 != 0)) {
     reset_state_and_dispatch();
     IO8(0x3c334) = IO8(0x3c334) & 0xfd;
     FUN_000d6220();

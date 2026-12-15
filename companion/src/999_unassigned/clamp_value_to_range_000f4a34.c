@@ -22,7 +22,7 @@ int clamp_value_to_range_000f4a34(int param_1)
   iVar1 = iVar1 + -0x11;
   if (0x1a < iVar1) {
     iVar1 = 0x1a;
-    IO8(0x3c4d4) = IO8(0x3c4d4) | 0x80;
+    BITS8(0x3c4d4).b7 = 1;
   }
   if (iVar1 < 0) {
     iVar1 = 0;

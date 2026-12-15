@@ -9,7 +9,7 @@
 void FUN_000e0944(void)
 
 {
-  if ((IO8(0x3c008) & 0x80) != 0) {
+  if ((BITS8(0x3c008).b7 != 0)) {
     write_masked_field_and_call_two_routines(0x17,0xf0);
     write_masked_field_and_call_two_routines(0x17,0xc0);
     write_masked_field_and_call_two_routines(0x17,0);

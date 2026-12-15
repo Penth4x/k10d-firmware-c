@@ -22,7 +22,7 @@ void sync_two_state_variables(void)
   if ((IO16(0x3ce94) == 0) || ((IO16(0x3f24c) != 0 && (IO16(0x3ce94) != IO16(0x3f24c))))) {
     IO16(0x3ce94) = IO16(0x3f24c);
   }
-  if ((IO8(0x3c4dd) & 4) == 0) {
+  if ((BITS8(0x3c4dd).b2 == 0)) {
     IO16(0x3f24c) = IO16(0x3ce94);
   }
   else {

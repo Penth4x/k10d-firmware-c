@@ -25,7 +25,7 @@ void update_ce06_status_flags(int param_1)
   
   iVar3 = read_bits_4_to_6_of_dat_0003c037();
   if (iVar3 == 0) {
-    IO8(0x3ce05) = IO8(0x3ce05) | 0x40;
+    BITS8(0x3ce05).b6 = 1;
     bVar2 = IO8(0x3ce06);
     if ((IO8(0x3ce08) & 8) != 0) {
       IO8(0x3ce08) = IO8(0x3ce08) & 0xf7;
@@ -35,14 +35,14 @@ void update_ce06_status_flags(int param_1)
     }
   }
   else {
-    IO8(0x3c180) = IO8(0x3c180) & 0xf7;
-    IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;
+    BITS8(0x3c180).b3 = 0;
+    BITS8(0x3ce01).b7 = 0;
     if (((IO8(0x3ce00) & 0x40) != 0) && ((IO8(0x3ce08) & 8) == 0)) {
       IO8(0x3ce08) = IO8(0x3ce08) | 8;
       extract_nibble_from_byte();
     }
     bVar2 = IO8(0x3ce06);
-    if ((((IO8(0x3f282) & 8) == 0) && (bVar1 = IO8(0x5), (bVar1 & 4) == 0)) &&
+    if ((((BITS8(0x3f282).b3 == 0)) && (bVar1 = IO8(0x5), (bVar1 & 4) == 0)) &&
        ((param_1 != 0 || (iVar3 = check_two_flag_bits_000ce7a6(), bVar2 = IO8(0x3ce06), iVar3 == 1)))) {
       IO8(0x3ce08) = IO8(0x3ce08) & 0xef;
       bVar2 = IO8(0x3ce06) | 0x80;

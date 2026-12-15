@@ -21,8 +21,7 @@ signed char FUN_000d5d6a(void)
   uVar4 = 0;
   if (IO32(0x3c280) != 0) {
     do {
-      bVar1 = IO8(0xa);
-      IO8(0xa) = bVar1 | 0x40;
+      BITS8(0xa).b6 = 1;
       if (uVar4 < IO32(0x3c314)) {
         uVar3 = (&DAT_0003c2ca)[uVar4];
       }
@@ -32,8 +31,7 @@ signed char FUN_000d5d6a(void)
       dispatch_pending_event_000d5e64();
       if (IO8(0x3c319) == '\0') {
         IO8(0xc1) = uVar3;
-        bVar1 = IO8(0xa);
-        IO8(0xa) = bVar1 & 0xbf;
+        BITS8(0xa).b6 = 0;
         wait_flag_and_call_helper();
         bVar1 = IO8(0xd0);
         IO8(0xd0) = bVar1 & 0xfe;
@@ -49,8 +47,7 @@ signed char FUN_000d5d6a(void)
         }
       }
       else {
-        bVar1 = IO8(0xd0);
-        IO8(0xd0) = bVar1 & 0xfe;
+        BITS8(0xd0).b0 = 0;
         bVar1 = IO8(0xa);
         IO8(0xa) = bVar1 & 0xbf;
       }

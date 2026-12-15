@@ -25,7 +25,7 @@ uint update_mode_indexed_state(void)
   
   uVar2 = (uint)DAT_000f9dec;
   bVar1 = IO8(0x3c580) | 0x10;
-  if ((IO8(0x3c127) & 8) != 0) {
+  if ((BITS8(0x3c127).b3 != 0)) {
     uVar2 = (uint)(byte)((uint8_t *)&DAT_000f90e0)[IO8(0x3c102) & 7];
     if (uVar2 != 0x38) {
       bVar1 = IO8(0x3c580) & 0xef;

@@ -26,7 +26,7 @@ uint compute_position_delta(uint param_1)
   uint uVar3;
   
   uVar2 = 0;
-  if (((IO8(0x3ce01) & 1) == 0) || ((IO8(0x3ce01) & 0x10) != 0)) {
+  if (((BITS8(0x3ce01).b0 == 0)) || ((BITS8(0x3ce01).b4 != 0))) {
     IO16(0x3ce0e) = IO16(0x3c134);
     if (param_1 == IO16(0x3cc6a)) {
       IO8(0x3ce0b) = 0;
@@ -39,7 +39,7 @@ uint compute_position_delta(uint param_1)
     uVar2 = clamp_shifted_value_to_16_bits(uVar3 - param_1);
     uVar2 = uVar2 >> (IO8(0x3cd56) & 0x1f);
     sVar1 = (short)(uVar3 - param_1);
-    if ((IO8(0x3ce02) & 0x10) == 0) {
+    if ((BITS8(0x3ce02).b4 == 0)) {
       IO16(0x3ce5c) = IO16(0x3ce5c) - sVar1;
       if (IO16(0x3ce5c) < 0) {
         if (0 < IO16(0x3ce5a)) {

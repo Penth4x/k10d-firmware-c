@@ -24,21 +24,19 @@ uint32_t poll_until_flag_or_timeout(void)
   
   uVar3 = 1;
   uVar2 = 0;
-  if ((IO8(0x3c036) & 1) == 0) {
+  if ((BITS8(0x3c036).b0 == 0)) {
     IO8(0x3c198) = 0;
     do {
       update_state_flag_and_dispatch_000db35a();
-      if ((IO8(0x3c198) & 4) != 0) {
+      if ((BITS8(0x3c198).b2 != 0)) {
         uVar3 = 0;
         break;
       }
       FUN_000d5642(1);
       uVar2 = uVar2 + 1;
     } while (uVar2 < 8000);
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 0xfe;
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 0xfd;
+    BITS8(0xb).b0 = 0;
+    BITS8(0xb).b1 = 0;
     IO16(0x13e) = 0x200;
     bVar1 = IO8(0x13e);
     IO8(0x13e) = bVar1 & 0x7f;

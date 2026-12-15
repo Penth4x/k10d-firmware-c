@@ -18,7 +18,7 @@ void clear_flag_and_conditional_call(void)
 
 {
   IO8(0x3c569) = 0;
-  if ((IO8(0x3c4d0) & 0x20) != 0) {
+  if ((BITS8(0x3c4d0).b5 != 0)) {
     lookup_table_entry_by_index();
     apply_signed_value_mode(__frv_reg_unset(4));
   }

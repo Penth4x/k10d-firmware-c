@@ -11,11 +11,11 @@
 void FUN_000f7164(void)
 
 {
-  if ((IO8(0x3c128) & 0x40) != 0) {
-    if ((IO8(0x3ce01) & 1) != 0) {
+  if ((BITS8(0x3c128).b6 != 0)) {
+    if ((BITS8(0x3ce01).b0 != 0)) {
       process_status_update(1);
     }
-    if ((IO8(0x3ce01) & 1) == 0) {
+    if ((BITS8(0x3ce01).b0 == 0)) {
       FUN_000f7078();
     }
     else {

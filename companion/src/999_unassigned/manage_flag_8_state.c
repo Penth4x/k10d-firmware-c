@@ -18,10 +18,10 @@
 void manage_flag_8_state(void)
 
 {
-  if (((IO8(0x3c021) & 8) != 0) && (IO8(0x3c029) != IO8(0x3c028))) {
-    IO8(0x3c021) = IO8(0x3c021) & 0xf7;
+  if (((BITS8(0x3c021).b3 != 0)) && (IO8(0x3c029) != IO8(0x3c028))) {
+    BITS8(0x3c021).b3 = 0;
   }
-  if (((IO8(0x3c008) & 1) != 0) && ((IO8(0x3c021) & 8) == 0)) {
+  if (((BITS8(0x3c008).b0 != 0)) && ((BITS8(0x3c021).b3 == 0))) {
     write_two_bit_field_to_dat_0003c008(0);
     IO8(0x3c029) = IO8(0x3c028);
     IO8(0x3c021) = IO8(0x3c021) | 8;

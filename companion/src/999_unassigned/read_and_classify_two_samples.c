@@ -26,12 +26,12 @@ signed char read_and_classify_two_samples(void)
   uint uVar4;
   
   if (((IO8(0x3c193) >> 7 ^ 0xff) & 1) == 0) {
-    IO8(0x3c193) = IO8(0x3c193) & 0xbf;
+    BITS8(0x3c193).b6 = 0;
   }
   else {
-    IO8(0x3c193) = IO8(0x3c193) | 0x40;
+    BITS8(0x3c193).b6 = 1;
   }
-  if ((IO8(0x3c193) & 0x80) == 0) {
+  if ((BITS8(0x3c193).b7 == 0)) {
     toggle_bit7_and_check_state();
     conditional_call_on_flag_bit2();
     FUN_000d5642(1);

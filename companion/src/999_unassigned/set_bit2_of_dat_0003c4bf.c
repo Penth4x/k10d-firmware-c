@@ -18,30 +18,30 @@
 void set_bit2_of_dat_0003c4bf(void)
 
 {
-  if ((((IO8(0x3c022) & 0x20) == 0) || ((IO8(0x3c193) & 1) == 0)) ||
-     (((IO8(0x3c18e) & 0x20) == 0 && ((IO8(0x3c18e) & 0x10) == 0)))) {
-    if ((((IO8(0x3c58b) & 0x10) == 0) || ((IO8(0x3c198) & 1) == 0)) &&
-       (((IO8(0x3c58b) & 4) == 0 || ((IO8(0x3c58b) & 2) == 0)))) {
-      if (((IO8(0x3c198) & 1) == 0) && ((IO8(0x3c58b) & 2) == 0)) {
-        if ((((IO8(0x3c58c) & 1) != 0) && ((IO8(0x3c4de) & 1) == 0)) && ((IO8(0x3c028) & 4) != 0)) {
-          IO8(0x3c4bf) = IO8(0x3c4bf) | 4;
+  if ((((BITS8(0x3c022).b5 == 0)) || ((BITS8(0x3c193).b0 == 0))) ||
+     (((BITS8(0x3c18e).b5 == 0) && ((BITS8(0x3c18e).b4 == 0))))) {
+    if ((((BITS8(0x3c58b).b4 == 0)) || ((BITS8(0x3c198).b0 == 0))) &&
+       (((BITS8(0x3c58b).b2 == 0) || ((BITS8(0x3c58b).b1 == 0))))) {
+      if (((BITS8(0x3c198).b0 == 0)) && ((BITS8(0x3c58b).b1 == 0))) {
+        if ((((BITS8(0x3c58c).b0 != 0)) && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c028).b2 != 0))) {
+          BITS8(0x3c4bf).b2 = 1;
         }
       }
       else {
-        IO8(0x3c4bf) = IO8(0x3c4bf) | 4;
+        BITS8(0x3c4bf).b2 = 1;
       }
     }
-    else if ((IO8(0x3c028) & 1) != 0) {
-      IO8(0x3c4bf) = IO8(0x3c4bf) | 4;
+    else if ((BITS8(0x3c028).b0 != 0)) {
+      BITS8(0x3c4bf).b2 = 1;
     }
   }
-  else if ((IO8(0x3c18e) & 1) == 0) {
-    if (((IO8(0x3c198) & 1) != 0) || ((IO8(0x3c58b) & 2) != 0)) {
-      IO8(0x3c4bf) = IO8(0x3c4bf) | 4;
+  else if ((BITS8(0x3c18e).b0 == 0)) {
+    if (((BITS8(0x3c198).b0 != 0)) || ((BITS8(0x3c58b).b1 != 0))) {
+      BITS8(0x3c4bf).b2 = 1;
     }
   }
-  else if ((IO8(0x3c028) & 1) != 0) {
-    IO8(0x3c4bf) = IO8(0x3c4bf) | 4;
+  else if ((BITS8(0x3c028).b0 != 0)) {
+    BITS8(0x3c4bf).b2 = 1;
   }
   return;
 }

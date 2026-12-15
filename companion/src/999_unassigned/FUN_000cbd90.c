@@ -17,10 +17,10 @@ int FUN_000cbd90(void)
   uVar1 = check_condition_flag();
   iVar2 = poll_event_and_dispatch_000cbe84(6,uVar1);
   if ((iVar2 == 0) && (iVar3 = FUN_000cc3f8(), iVar3 == 0)) {
-    if ((IO8(0x3ce03) & 4) == 0) {
+    if ((BITS8(0x3ce03).b2 == 0)) {
       update_nibble_and_flag_state();
     }
-    if ((IO8(0x3ce04) & 0x80) == 0) {
+    if ((BITS8(0x3ce04).b7 == 0)) {
       iVar3 = 0xc;
     }
     else {

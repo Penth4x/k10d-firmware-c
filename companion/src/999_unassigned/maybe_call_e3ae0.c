@@ -16,7 +16,7 @@
 void maybe_call_e3ae0(void)
 
 {
-  if ((IO8(0x3c3a6) == '\0') && ((IO8(0x3c396) & 1) == 0)) {
+  if ((IO8(0x3c3a6) == '\0') && ((BITS8(0x3c396).b0 == 0))) {
     toggle_state_bit_and_call_handler();
   }
   return;

@@ -11,8 +11,7 @@ void FUN_000e9db2(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x80;
+  BITS8(0x0).b7 = 1;
   wait_if_flag_is_two();
   IO8(0x3c217) = 10;
   FUN_000e9c7a();

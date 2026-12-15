@@ -11,12 +11,12 @@ uint FUN_000e06f6(void)
 {
   byte bVar1;
   
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
-    if ((IO8(0x3c02f) & 1) == 0) {
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
+    if ((BITS8(0x3c02f).b0 == 0)) {
       poll_byte_until_change();
       bVar1 = IO8(0x8);
       if ((bVar1 & 2) == 0) {
-        if ((IO8(0x3f3f2) & 2) == 0) {
+        if ((BITS8(0x3f3f2).b1 == 0)) {
           dispatch_on_state_flags_000e223e();
         }
       }

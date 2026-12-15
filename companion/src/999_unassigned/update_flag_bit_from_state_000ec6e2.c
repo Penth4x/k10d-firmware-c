@@ -19,7 +19,7 @@ void update_flag_bit_from_state_000ec6e2(void)
 {
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xf7;
   if ((((IO8(0x3c46d) == '\x01') || (IO8(0x3c46d) == '\x03')) || (IO8(0x3c46d) == '\t')) &&
-     (((IO8(0x3c58b) & 0x40) != 0 || (((IO8(0x3c58b) & 2) != 0 && ((IO8(0x3c58b) & 8) == 0)))))) {
+     (((BITS8(0x3c58b).b6 != 0) || (((BITS8(0x3c58b).b1 != 0) && ((BITS8(0x3c58b).b3 == 0))))))) {
     IO8(0x3c1eb) = IO8(0x3c1eb) | 8;
   }
   return;

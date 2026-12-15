@@ -24,10 +24,10 @@ void prepare_and_send_3_byte_packet(ushort param_1)
 {
   uint uVar1;
   
-  if (((IO8(0x3c128) & 0x40) != 0) && (IO16(0x3cc6a) != 0)) {
+  if (((BITS8(0x3c128).b6 != 0)) && (IO16(0x3cc6a) != 0)) {
     IO16(0x3ce22) = 0;
     IO16(0x3ce24) = param_1;
-    if (((IO8(0x3ce06) & 0x20) != 0) && ((IO8(0x3ce05) & 0x20) != 0)) {
+    if (((BITS8(0x3ce06).b5 != 0)) && ((BITS8(0x3ce05).b5 != 0))) {
       IO16(0x3ce24) = param_1 | 0x8000;
     }
     FUN_000f7094();
@@ -48,7 +48,7 @@ void prepare_and_send_3_byte_packet(ushort param_1)
       IO8(0x3c13d) = IO8(0x3c13d) | 0x80;
     }
     send_two_byte_command_with_payload(0x89,0x12,(void *)&DAT_0003c13c,3);
-    IO8(0x3ce05) = IO8(0x3ce05) | 0x10;
+    BITS8(0x3ce05).b4 = 1;
   }
   return;
 }

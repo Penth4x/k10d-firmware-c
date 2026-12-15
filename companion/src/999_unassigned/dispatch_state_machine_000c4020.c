@@ -21,12 +21,12 @@ void dispatch_state_machine_000c4020(void)
 {
   IO8(0x3c492) = 0xff;
   IO8(0x3c567) = 0;
-  IO8(0x3c4de) = IO8(0x3c4de) & 0xf7;
-  IO8(0x3c588) = IO8(0x3c588) & 0xbf;
-  if ((IO8(0x3c129) & 1) == 0) {
+  BITS8(0x3c4de).b3 = 0;
+  BITS8(0x3c588).b6 = 0;
+  if ((BITS8(0x3c129).b0 == 0)) {
     if ((IO8(0x3c589) & 1) == 0) {
-      if ((IO8(0x3c193) & 1) == 0) {
-        if ((IO8(0x3c004) & 2) != 0) {
+      if ((BITS8(0x3c193).b0 == 0)) {
+        if ((BITS8(0x3c004).b1 != 0)) {
           update_flag_bytes_on_state_bit();
         }
       }
@@ -59,7 +59,7 @@ void dispatch_state_machine_000c4020(void)
   else {
     update_state_flags_from_globals();
   }
-  if ((IO8(0x3c58b) & 2) != 0) {
+  if ((BITS8(0x3c58b).b1 != 0)) {
     IO8(0x3c589) = IO8(0x3c589) & 0xbf;
   }
   return;

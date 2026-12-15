@@ -26,10 +26,10 @@ int compute_and_flag_delta(int param_1)
       IO8(0x3c580) = IO8(0x3c580) | 0xc0;
     }
     else if (param_1 == 1) {
-      IO8(0x3c580) = IO8(0x3c580) | 0x40;
+      BITS8(0x3c580).b6 = 1;
     }
     else {
-      IO8(0x3c580) = IO8(0x3c580) | 0x80;
+      BITS8(0x3c580).b7 = 1;
     }
   }
   return ((uint)IO16(0x3c562) - (uint)IO8(0x3c564)) - (uint)IO8(0x3c565);

@@ -17,7 +17,7 @@
 uint read_and_clear_flag_pair(void)
 
 {
-  if ((IO8(0x3c128) & 0x40) != 0) {
+  if ((BITS8(0x3c128).b6 != 0)) {
     poll_keypad_with_retry(0x80,0x10);
   }
   return (IO8(0x3c128) & 0x7f) >> 6;

@@ -21,15 +21,14 @@ void handle_flag_0x40_event(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3c021) & 0x40) != 0) {
+  if ((BITS8(0x3c021).b6 != 0)) {
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 | 0x30;
     write_byte_to_ram_and_call_two_routines(9,0);
     write_byte_to_ram_and_call_two_routines(8,0xff);
     IO8(0x92) = 0;
     IO8(0x42d) = 0;
-    bVar1 = IO8(0xd);
-    IO8(0xd) = bVar1 & 0xfd;
+    BITS8(0xd).b1 = 0;
     bVar1 = IO8(0xf);
     IO8(0xf) = bVar1 | 0x10;
     bVar1 = IO8(0xf);

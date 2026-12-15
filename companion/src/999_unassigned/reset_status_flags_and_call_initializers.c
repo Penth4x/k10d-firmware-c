@@ -50,7 +50,7 @@ void reset_status_flags_and_call_initializers(void)
     IO16(0x3c374) = (undefined2)(1 << (IO8(0x3c467) - 1U & 0xf));
   }
   pack_two_byte_fields();
-  if ((IO8(0x3c07e) & 4) == 0) {
+  if ((BITS8(0x3c07e).b2 == 0)) {
     IO8(0x3c37d) = IO8(0x3c37d) & 0x7f;
   }
   else {

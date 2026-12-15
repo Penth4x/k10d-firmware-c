@@ -18,9 +18,9 @@
 void branch_on_three_flag_bits(void)
 
 {
-  if ((IO8(0x3c4de) & 1) == 0) {
-    if ((IO8(0x3c4df) & 8) == 0) {
-      if ((IO8(0x3c4d0) & 0x20) == 0) {
+  if ((BITS8(0x3c4de).b0 == 0)) {
+    if ((BITS8(0x3c4df).b3 == 0)) {
+      if ((BITS8(0x3c4d0).b5 == 0)) {
         store_value_and_clear_flag(IO8(0x3c47d));
       }
       else {
@@ -30,13 +30,13 @@ void branch_on_three_flag_bits(void)
     else {
       IO8(0x3c564) = 0x80;
       IO8(0x3c581) = IO8(0x3c581) & 0xfc;
-      IO8(0x3c5a2) = IO8(0x3c5a2) & 0xfe;
+      BITS8(0x3c5a2).b0 = 0;
     }
   }
   else {
     IO8(0x3c564) = 0x74;
     IO8(0x3c581) = IO8(0x3c581) & 0xfc;
-    IO8(0x3c5a2) = IO8(0x3c5a2) & 0xfe;
+    BITS8(0x3c5a2).b0 = 0;
   }
   return;
 }

@@ -24,14 +24,14 @@ void accumulate_flag_based_offset(void)
 {
   uint uVar1;
   
-  if ((((IO8(0x3ce01) & 0x20) == 0) || ((IO8(0x3cbd3) & 0xf) < 2)) || ((IO8(0x3cbd3) & 0x10) == 0))
+  if ((((BITS8(0x3ce01).b5 == 0)) || ((IO8(0x3cbd3) & 0xf) < 2)) || ((BITS8(0x3cbd3).b4 == 0)))
   {
     IO16(0x3ccc4) = (ushort)IO8(0x3cd4c);
-    if ((IO8(0x3cbb7) & 0x10) != 0) {
+    if ((BITS8(0x3cbb7).b4 != 0)) {
       IO16(0x3ccc4) = IO16(0x3ccc4) + IO16(0x3f402);
     }
-    if ((IO8(0x3ce06) & 8) == 0) {
-      if ((IO8(0x3cbb7) & 0x20) != 0) {
+    if ((BITS8(0x3ce06).b3 == 0)) {
+      if ((BITS8(0x3cbb7).b5 != 0)) {
         IO16(0x3ccc4) = IO16(0x3ccc4) + IO8(0x3f421);
       }
     }
@@ -42,9 +42,9 @@ void accumulate_flag_based_offset(void)
     if (2 < uVar1) {
       IO16(0x3ccc4) = IO16(0x3ccc4) + IO8(0x3f1ba);
     }
-    if ((IO8(0x3cf0e) & 0x80) == 0) {
-      if ((IO8(0x3cf0e) & 0x40) == 0) {
-        if (((IO8(0x3cfd0) & 1) != 0) && ((IO8(0x3cbd3) & 0xf) != 0)) {
+    if ((BITS8(0x3cf0e).b7 == 0)) {
+      if ((BITS8(0x3cf0e).b6 == 0)) {
+        if (((BITS8(0x3cfd0).b0 != 0)) && ((IO8(0x3cbd3) & 0xf) != 0)) {
           if (2 < uVar1) {
             uVar1 = uVar1 - 1;
           }

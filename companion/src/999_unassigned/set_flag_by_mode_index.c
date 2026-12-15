@@ -30,7 +30,7 @@ void set_flag_by_mode_index(void)
     break;
   case 4:
   case 5:
-    IO8(0x3c4b7) = IO8(0x3c4b7) | 0x10;
+    BITS8(0x3c4b7).b4 = 1;
   }
   return;
 }

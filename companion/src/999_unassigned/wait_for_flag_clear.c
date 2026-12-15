@@ -24,8 +24,7 @@ uint wait_for_flag_clear(void)
   
   bVar1 = IO8(0x8);
   if ((bVar1 & 2) == 0) {
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 0xfb;
+    BITS8(0xb).b2 = 0;
     bVar1 = IO8(0x8);
     IO8(0x8) = bVar1 | 2;
     sVar3 = -0x15a0;

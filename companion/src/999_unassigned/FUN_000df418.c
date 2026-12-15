@@ -31,8 +31,7 @@ void FUN_000df418(void)
   IO8(0x3f38c) = 0x4e;
   FUN_000ddc7e();
   FUN_000d5642(5);
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 4) == 0) {
     bVar1 = IO8(0x5);

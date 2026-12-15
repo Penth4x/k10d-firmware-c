@@ -8,7 +8,7 @@
 
 void FUN_000d66ea(void)
 {
-  IO8(0x3c330) = IO8(0x3c330) | 8;
+  BITS8(0x3c330).b3 = 1;
   toggle_bit5_of_dat_0003c410();
   return;
 }

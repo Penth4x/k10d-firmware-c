@@ -24,14 +24,14 @@ void wait_for_exit_condition(void)
   
   IO16(0x3c1e8) = 0;
   while( true ) {
-    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+    if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       bVar1 = IO8(0x57);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x57);
       }
       bVar1 = IO8(0x57);
       IO8(0x57) = bVar1 & 0xfb;
-      if ((IO8(0x3c1ed) & 0x10) == 0) {
+      if ((BITS8(0x3c1ed).b4 == 0)) {
         if (IO16(0x3c1e8) == 0x275) {
           set_two_byte_state_flags();
         }
@@ -53,6 +53,6 @@ LAB_000ec61c:
       return;
     }
   }
-  IO8(0x3c1eb) = IO8(0x3c1eb) & 0xf7;
+  BITS8(0x3c1eb).b3 = 0;
   goto LAB_000ec61c;
 }

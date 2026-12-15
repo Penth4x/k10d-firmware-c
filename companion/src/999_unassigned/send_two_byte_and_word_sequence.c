@@ -19,7 +19,7 @@ signed char send_two_byte_and_word_sequence(uint8_t param_1,uint param_2,int par
 {
   short sVar1;
   
-  if ((IO8(0x3c127) & 0x80) != 0) {
+  if ((BITS8(0x3c127).b7 != 0)) {
     empty_stub_000e2100();
     FUN_000e2102(param_1);
     sVar1 = 2;

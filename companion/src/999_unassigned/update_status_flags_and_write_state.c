@@ -34,10 +34,10 @@ void update_status_flags_and_write_state(int param_1)
   IO8(0x3cbb7) = *(byte *)(param_1 + 0x3cbb8) & 0x60;
   bVar2 = (&DAT_0003cf10)[param_1] & 0xf;
   if ((uint)IO8(0x3cc6f) == param_1 + 1U) {
-    IO8(0x3cbef) = IO8(0x3cbef) & 0xbf;
+    BITS8(0x3cbef).b6 = 0;
   }
   else {
-    IO8(0x3cbef) = IO8(0x3cbef) | 0x40;
+    BITS8(0x3cbef).b6 = 1;
   }
   if ((param_1 == 0x10) || (param_1 == 9)) {
     IO8(0x3cbd2) = IO8(0x3cbd2) | 2;
@@ -64,13 +64,13 @@ LAB_000d4c8e:
     IO8(0x3cbd4) = IO8(0x3cbd4) & 0x7d;
   }
   else if (iVar3 == 2) goto LAB_000d4c8e;
-  if ((IO8(0x3cb9b) & 0x10) == 0) {
+  if ((BITS8(0x3cb9b).b4 == 0)) {
     IO8(0x3cb80) = IO8(0x3cb80) & 0xef;
   }
   else {
     IO8(0x3cb80) = IO8(0x3cb80) | 0x10;
   }
-  if ((IO8(0x3cb9b) & 0x20) == 0) {
+  if ((BITS8(0x3cb9b).b5 == 0)) {
     IO8(0x3cb80) = IO8(0x3cb80) & 0xdf;
   }
   else {
@@ -78,7 +78,7 @@ LAB_000d4c8e:
   }
   IO8(0x3cbd2) = IO8(0x3cbd2) & 0xf0;
   bVar1 = false;
-  if (((IO8(0x3cb80) & 8) != 0) && ((IO8(0x3ce07) & 8) == 0)) {
+  if (((IO8(0x3cb80) & 8) != 0) && ((BITS8(0x3ce07).b3 == 0))) {
     bVar1 = true;
   }
   if (bVar1) {

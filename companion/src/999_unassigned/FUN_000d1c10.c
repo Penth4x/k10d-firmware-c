@@ -27,7 +27,7 @@ uint32_t FUN_000d1c10(uint32_t param_1,int param_2)
       param_2 = (param_2 + (uint)IO16(0x3ce18)) * 2 + iVar1;
     }
     if (((IO8(0x3ce05) & 2) == 0) &&
-       (IO8(0x3ce05) = IO8(0x3ce05) | 0x20, (IO8(0x3f281) & 0x20) != 0)) {
+       (IO8(0x3ce05) = IO8(0x3ce05) | 0x20, (BITS8(0x3f281).b5 != 0))) {
       IO8(0x3ce13) = 0x33;
     }
     uVar2 = compute_clamped_delta_value(param_1,param_2);

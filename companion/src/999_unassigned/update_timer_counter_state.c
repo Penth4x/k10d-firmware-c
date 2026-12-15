@@ -20,7 +20,7 @@ void update_timer_counter_state(void)
   
   bVar1 = false;
   write_nibble_to_ram_region(0x13);
-  if ((IO8(0x3c003) & 0x80) != 0) {
+  if ((BITS8(0x3c003).b7 != 0)) {
     if (IO8(0x3c1f7) == '\0') {
       IO8(0x3c1f6) = IO8(0x3c1f6) + '\x01';
     }

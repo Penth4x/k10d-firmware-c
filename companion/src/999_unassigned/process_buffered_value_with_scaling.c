@@ -22,9 +22,9 @@ void process_buffered_value_with_scaling(void)
   int iVar1;
   uint uVar2;
   
-  if ((IO8(0x3ce62) & 1) != 0) {
-    if ((IO8(0x3c036) & 1) == 0) {
-      if ((IO8(0x3ce08) & 2) == 0) {
+  if ((BITS8(0x3ce62).b0 != 0)) {
+    if ((BITS8(0x3c036).b0 == 0)) {
+      if ((BITS8(0x3ce08).b1 == 0)) {
         IO8(0x3ce17) = IO8(0x3f2db);
         uVar2 = (uint)IO8(0x3f2da);
         if (IO8(0x3f4b5) >> 4 != 0) {
@@ -35,9 +35,9 @@ void process_buffered_value_with_scaling(void)
         FUN_000d0fa6(uVar2);
         IO8(0x3ce63) = IO8(0x3ce63) + 1;
         if ((uint)IO8(0x3ce63) == (IO8(0x3f2dd) + 8) - (uint)IO8(0x3ce67)) {
-          IO8(0x3cf0e) = IO8(0x3cf0e) | 0x20;
+          BITS8(0x3cf0e).b5 = 1;
         }
-        if ((IO8(0x3ce62) & 2) == 0) {
+        if ((BITS8(0x3ce62).b1 == 0)) {
           set_bit1_of_dat_0003ce62(1);
         }
         IO8(0x3ce08) = IO8(0x3ce08) | 2;
@@ -48,8 +48,8 @@ void process_buffered_value_with_scaling(void)
       }
     }
     else {
-      IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;
-      IO8(0x3ce62) = IO8(0x3ce62) & 0xfe;
+      BITS8(0x3ce01).b7 = 0;
+      BITS8(0x3ce62).b0 = 0;
       IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
     }
   }

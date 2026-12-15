@@ -15,13 +15,11 @@ void FUN_000cffd2(int param_1, uint16_t param_2)
   if (param_1 < 4) {
     IO16(0x7a) = 0x8223;
     IO16(0x78) = 0x1004;
-    bVar1 = IO8(0x79);
-    IO8(0x79) = bVar1 & 0x7f;
+    BITS8(0x79).b7 = 0;
     clear_bit3_and_halt(*(undefined2 *)(param_1 * 2 + 0x3cfb0));
     IO16(0x48) = param_2 + -1;
     IO16(0x4e) = 0xd03;
-    bVar1 = IO8(0x79);
-    IO8(0x79) = bVar1 & 0x7f;
+    BITS8(0x79).b7 = 0;
     bVar1 = IO8(0x79);
     IO8(0x79) = bVar1 & 0xbf;
   }

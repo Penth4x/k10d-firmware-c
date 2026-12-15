@@ -18,16 +18,16 @@
 void build_status_byte_from_flags(void)
 
 {
-  if ((IO8(0x3c127) & 1) == 0) {
-    if ((IO8(0x3c127) & 2) == 0) {
-      if ((IO8(0x3c127) & 4) == 0) {
-        if ((IO8(0x3c126) & 0x20) == 0) {
-          if (((IO8(0x3c127) & 0x40) == 0) &&
-             (((IO8(0x3c127) & 0x20) == 0 || (IO8(0x3c12a) == '\0')))) {
-            if ((IO8(0x3c127) & 0x20) == 0) {
-              if ((IO8(0x3c126) & 0x10) == 0) {
-                if ((IO8(0x3c127) & 0x10) == 0) {
-                  if ((IO8(0x3c127) & 8) != 0) {
+  if ((BITS8(0x3c127).b0 == 0)) {
+    if ((BITS8(0x3c127).b1 == 0)) {
+      if ((BITS8(0x3c127).b2 == 0)) {
+        if ((BITS8(0x3c126).b5 == 0)) {
+          if (((BITS8(0x3c127).b6 == 0)) &&
+             (((BITS8(0x3c127).b5 == 0) || (IO8(0x3c12a) == '\0')))) {
+            if ((BITS8(0x3c127).b5 == 0)) {
+              if ((BITS8(0x3c126).b4 == 0)) {
+                if ((BITS8(0x3c127).b4 == 0)) {
+                  if ((BITS8(0x3c127).b3 != 0)) {
                     IO8(0x3c388) = IO8(0x3c388) & 0xf0 | 3;
                     IO8(0x3c38b) = IO8(0x3c12b);
                     IO8(0x3c38a) = 0;
@@ -74,23 +74,23 @@ void build_status_byte_from_flags(void)
   else {
     IO8(0x3c388) = IO8(0x3c388) & 0xf0;
   }
-  if ((IO8(0x3c128) & 0x10) != 0) {
-    IO8(0x3c388) = IO8(0x3c388) | 0x40;
+  if ((BITS8(0x3c128).b4 != 0)) {
+    BITS8(0x3c388).b6 = 1;
   }
-  if ((IO8(0x3c128) & 0x40) != 0) {
-    IO8(0x3c388) = IO8(0x3c388) | 0x20;
+  if ((BITS8(0x3c128).b6 != 0)) {
+    BITS8(0x3c388).b5 = 1;
   }
-  if ((IO8(0x3c128) & 0x80) != 0) {
-    IO8(0x3c388) = IO8(0x3c388) | 0x10;
+  if ((BITS8(0x3c128).b7 != 0)) {
+    BITS8(0x3c388).b4 = 1;
   }
-  if ((((IO8(0x3c126) & 0x20) == 0) || ((IO8(0x3c143) & 0x40) == 0)) || ((IO8(0x3c143) & 0x20) == 0)
+  if ((((BITS8(0x3c126).b5 == 0)) || ((BITS8(0x3c143).b6 == 0))) || ((BITS8(0x3c143).b5 == 0))
      ) {
-    if ((IO8(0x3c101) & 0x80) != 0) {
-      IO8(0x3c388) = IO8(0x3c388) | 0x80;
+    if ((BITS8(0x3c101).b7 != 0)) {
+      BITS8(0x3c388).b7 = 1;
     }
   }
-  else if ((IO8(0x3c12d) & 1) != 0) {
-    IO8(0x3c388) = IO8(0x3c388) | 0x80;
+  else if ((BITS8(0x3c12d).b0 != 0)) {
+    BITS8(0x3c388).b7 = 1;
   }
   IO8(0x3c389) = IO8(0x3c126) >> 1 & 7;
   return;

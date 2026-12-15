@@ -22,7 +22,7 @@ void select_and_store_mode_value(void)
   undefined4 uVar1;
   
   if ((IO8(0x3c3bd) == '\0') || (IO8(0x3c3bd) == '\x04')) {
-    if ((IO8(0x3c4df) & 2) == 0) {
+    if ((BITS8(0x3c4df).b1 == 0)) {
       if ((IO8(0x3c4df) & 4) != 0) {
         if (IO8(0x3c3bd) == '\0') {
           IO8(0x3c440) = 4;

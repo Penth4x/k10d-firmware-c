@@ -26,7 +26,7 @@ void copy_two_record_blocks(void)
   int iVar3;
   int iVar4;
   
-  if (((IO8(0x3f282) & 0x20) != 0) && (IO16(0x3ce42) != 0)) {
+  if (((BITS8(0x3f282).b5 != 0)) && (IO16(0x3ce42) != 0)) {
     if ((undefined2 *)(IO16(0x3ce42) | 0x30000) < (undefined2 *)0x3fc00) {
       iVar4 = 2;
       iVar3 = 0;

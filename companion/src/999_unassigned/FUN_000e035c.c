@@ -12,29 +12,29 @@ void FUN_000e035c(void)
   bool bVar1;
   
   bVar1 = false;
-  if (((IO8(0x3c127) & 0x20) == 0) && ((IO8(0x3c127) & 0x80) == 0)) {
-    if ((((IO8(0x3c127) & 8) != 0) || ((IO8(0x3c126) & 2) != 0)) &&
-       (((IO8(0x3f505) & 1) != 0 && ((IO8(0x3f505) & 2) != 0)))) {
+  if (((BITS8(0x3c127).b5 == 0)) && ((BITS8(0x3c127).b7 == 0))) {
+    if ((((BITS8(0x3c127).b3 != 0)) || ((BITS8(0x3c126).b1 != 0))) &&
+       (((BITS8(0x3f505).b0 != 0) && ((BITS8(0x3f505).b1 != 0))))) {
       bVar1 = true;
     }
   }
-  else if ((IO8(0x3f505) & 2) == 0) {
-    if ((((IO8(0x3f505) & 1) != 0) && ((IO8(0x3c128) & 0x80) != 0)) && ((IO8(0x3c128) & 4) != 0)) {
+  else if ((BITS8(0x3f505).b1 == 0)) {
+    if ((((BITS8(0x3f505).b0 != 0)) && ((BITS8(0x3c128).b7 != 0))) && ((BITS8(0x3c128).b2 != 0))) {
       bVar1 = true;
     }
   }
-  else if (((IO8(0x3c128) & 4) != 0) ||
-          (((IO8(0x3c127) & 0x20) != 0 && ((IO8(0x3c128) & 0x80) == 0)))) {
+  else if (((BITS8(0x3c128).b2 != 0)) ||
+          (((BITS8(0x3c127).b5 != 0) && ((BITS8(0x3c128).b7 == 0))))) {
     bVar1 = true;
   }
-  if ((bVar1) && ((IO8(0x3c02f) & 1) == 0)) {
-    if ((IO8(0x3c00f) & 0x40) == 0) {
+  if ((bVar1) && ((BITS8(0x3c02f).b0 == 0))) {
+    if ((BITS8(0x3c00f).b6 == 0)) {
       call_subroutine_with_arg_9();
       IO8(0x3c1ec) = IO8(0x3c1ec) | 2;
       update_state_flags_and_dispatch();
       IO8(0x3c1ec) = IO8(0x3c1ec) & 0xfd;
     }
-    if ((IO8(0x3c02f) & 1) == 0) {
+    if ((BITS8(0x3c02f).b0 == 0)) {
       run_gated_polling_loop();
     }
   }

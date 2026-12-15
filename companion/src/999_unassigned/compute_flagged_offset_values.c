@@ -32,7 +32,7 @@ void compute_flagged_offset_values(void)
   iStack_20 = 0;
   uVar4 = 0;
   IO8(0x3c582) = IO8(0x3c582) & 0xfc;
-  if (((IO8(0x3c127) & 8) == 0) || (IO8(0x3c440) == '\x11')) {
+  if (((BITS8(0x3c127).b3 == 0)) || (IO8(0x3c440) == '\x11')) {
     IO32(0x3f588) = 0;
     cVar3 = ((uint8_t *)&DAT_000f9b50)[uVar2];
     IO32(0x3f580) = ((IO8(0x3c129) & 0x7f) >> 4) * 4 + (int)(signed char)((uint8_t *)&DAT_000f9b54)[uVar2];
@@ -53,7 +53,7 @@ void compute_flagged_offset_values(void)
     IO32(0x3f588) = uVar2 + ((IO8(0x3c10c) & 0x7c) >> 1);
     IO32(0x3f584) = uVar2;
     set_flag_from_state_byte();
-    if ((IO8(0x3c126) & 8) != 0) {
+    if ((BITS8(0x3c126).b3 != 0)) {
       IO32(0x3f584) = iStack_20 + uVar2;
       cVar3 = cVar3 + (signed char)(uVar1 & 0x1f);
       if (uVar2 < uStack_1c) {
@@ -64,7 +64,7 @@ void compute_flagged_offset_values(void)
       }
     }
   }
-  if ((IO8(0x3c126) & 2) != 0) {
+  if ((BITS8(0x3c126).b1 != 0)) {
     IO32(0x3f584) = uVar2 + ((IO8(0x3c10c) & 0x7c) >> 1);
     if (uVar2 < (IO8(0x3c10d) & 0x7f)) {
       uVar4 = (IO8(0x3c10d) & 0x7f) - uVar2;
@@ -79,8 +79,8 @@ void compute_flagged_offset_values(void)
   IO8(0x3c577) = cVar3 + 'D';
   IO8(0x3c575) = (signed char)IO32(0x3f580) + 'D';
   IO8(0x3c576) = IO8(0x3c575);
-  if ((((IO8(0x3c127) & 8) != 0) && (IO8(0x3c440) != '\x11')) &&
-     (compute_char_from_flag_bits(), (IO8(0x3c126) & 8) != 0)) {
+  if ((((BITS8(0x3c127).b3 != 0)) && (IO8(0x3c440) != '\x11')) &&
+     (compute_char_from_flag_bits(), (BITS8(0x3c126).b3 != 0))) {
     if (uVar2 < uStack_1c) {
       IO8(0x3c575) = (signed char)((iStack_20 + uStack_1c + 4 & 0xfff8) >> 1) + 'D';
     }

@@ -25,13 +25,12 @@ void run_timed_polling_loop(void)
   byte bVar1;
   ushort uVar2;
   
-  if ((IO8(0x3c1ed) & 0x80) == 0) {
+  if ((BITS8(0x3c1ed).b7 == 0)) {
     FUN_000ed7b6();
   }
   IO16(0x3c1e8) = 0;
-  if ((((IO8(0x3c066) & 0x40) != 0) || ((IO8(0x3c05d) & 0x10) != 0)) || ((IO8(0x3c214) & 1) != 0)) {
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 | 1;
+  if ((((BITS8(0x3c066).b6 != 0)) || ((BITS8(0x3c05d).b4 != 0))) || ((BITS8(0x3c214).b0 != 0))) {
+    BITS8(0x2).b0 = 1;
     bVar1 = IO8(0x2);
     IO8(0x2) = bVar1 | 2;
   }
@@ -47,8 +46,7 @@ void run_timed_polling_loop(void)
   if ((IO8(0x3c579) != 0) && (IO8(0x3c579) != 0xff)) {
     IO16(0x56) = 0xd08;
     IO16(0x50) = IO8(0x3c579) - 1;
-    bVar1 = IO8(0x57);
-    IO8(0x57) = bVar1 | 2;
+    BITS8(0x57).b1 = 1;
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 | 1;
     __EI();
@@ -67,7 +65,7 @@ void run_timed_polling_loop(void)
     }
     dispatch_state_machine_000eb4de();
     IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
-    if ((IO16(0x3c1e8) == 5) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+    if ((IO16(0x3c1e8) == 5) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO16(0x3c1e8) = 0;
       if ((IO8(0x3c1ea) & 8) == 0) {
         update_status_flags_and_counters_000de274(1000);
@@ -89,7 +87,7 @@ void run_timed_polling_loop(void)
     IO8(0x4f) = bVar1 & 0xfb;
     count_flag_10_to_25();
   }
-  if ((IO8(0x3c1ed) & 0x80) == 0) {
+  if ((BITS8(0x3c1ed).b7 == 0)) {
     copy_and_send_two_values();
   }
   if (IO16(0x3c1e8) == 0) {
@@ -104,22 +102,20 @@ void run_timed_polling_loop(void)
   if (IO16(0x3c1e8) == 3) {
     busy_wait_on_mode_flag(200);
   }
-  bVar1 = IO8(0x4f);
-  IO8(0x4f) = bVar1 & 0xfb;
-  if (((IO8(0x3c1e7) & 0x10) == 0) && ((IO8(0x3c066) & 0x40) == 0)) {
-    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+  BITS8(0x4f).b2 = 0;
+  if (((IO8(0x3c1e7) & 0x10) == 0) && ((BITS8(0x3c066).b6 == 0))) {
+    if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO16(0x56) = 0;
       IO16(0x50) = 2000;
       IO16(0x56) = 0x418;
-      bVar1 = IO8(0x57);
-      IO8(0x57) = bVar1 | 2;
+      BITS8(0x57).b1 = 1;
       bVar1 = IO8(0x57);
       IO8(0x57) = bVar1 | 1;
       set_three_byte_flags_000ecde4();
       update_status_flags_and_counters_000de274(1000);
     }
     FUN_000c4e4c();
-    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+    if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO16(0x56) = 0;
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
@@ -133,7 +129,7 @@ void run_timed_polling_loop(void)
     }
     dispatch_mode_transition_000da2c4();
     set_flag_from_state_bits();
-    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+    if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
@@ -145,13 +141,13 @@ void run_timed_polling_loop(void)
       set_three_byte_flags_000ecde4();
       update_status_flags_and_counters_000de274(IO16(0x3c262));
     }
-    IO8(0x3c1ec) = IO8(0x3c1ec) & 0xfb;
-    if (((IO8(0x3c1ed) & 0x10) == 0) &&
-       (((((IO8(0x3c181) & 0x40) == 0 || ((IO8(0x3c589) & 1) == 0)) || (IO8(0x3c492) == '\0')) ||
-        (((IO8(0x3c181) & 0x40) != 0 && ((IO8(0x3c588) & 0x40) != 0)))))) {
+    BITS8(0x3c1ec).b2 = 0;
+    if (((BITS8(0x3c1ed).b4 == 0)) &&
+       (((((BITS8(0x3c181).b6 == 0) || ((BITS8(0x3c589).b0 == 0))) || (IO8(0x3c492) == '\0')) ||
+        (((BITS8(0x3c181).b6 != 0) && ((BITS8(0x3c588).b6 != 0))))))) {
       dispatch_event_by_code_000da3b8();
-      IO8(0x3c1ec) = IO8(0x3c1ec) | 4;
-      if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+      BITS8(0x3c1ec).b2 = 1;
+      if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
         bVar1 = IO8(0x4f);
         while ((bVar1 & 4) == 0) {
           bVar1 = IO8(0x4f);

@@ -16,27 +16,27 @@ void FUN_000c1954(void)
   undefined4 uVar3;
   bool bVar4;
   
-  IO8(0x3c580) = IO8(0x3c580) & 0xfe;
+  BITS8(0x3c580).b0 = 0;
   bVar4 = false;
-  if ((((IO8(0x3c193) & 1) != 0) && ((IO8(0x3c18f) & 0xe0) == DAT_000f9ddc)) &&
+  if ((((BITS8(0x3c193).b0 != 0)) && ((IO8(0x3c18f) & 0xe0) == DAT_000f9ddc)) &&
      ((IO8(0x3c190) & 0xc0) == 0x40)) {
     bVar1 = IO8(0x3c10c) & 3;
     uVar2 = (IO8(0x3c10a) & 7) >> 1;
     uVar3 = 0;
-    if ((IO8(0x3c127) & 8) == 0) {
-      if (((IO8(0x3c127) & 4) == 0) || ((IO8(0x3f324) & 4) == 0)) {
+    if ((BITS8(0x3c127).b3 == 0)) {
+      if (((BITS8(0x3c127).b2 == 0)) || ((BITS8(0x3f324).b2 == 0))) {
         bVar4 = true;
       }
-      else if ((IO8(0x3c126) & 2) == 0) {
+      else if ((BITS8(0x3c126).b1 == 0)) {
         bVar1 = 0;
         uVar2 = 0;
       }
     }
-    else if ((IO8(0x3c126) & 8) == 0) {
+    else if ((BITS8(0x3c126).b3 == 0)) {
       uVar3 = 1;
     }
     else {
-      bVar4 = (IO8(0x3f324) & 8) == 0;
+      bVar4 = (BITS8(0x3f324).b3 == 0);
     }
     if (!bVar4) {
       IO16(0x3c562) =

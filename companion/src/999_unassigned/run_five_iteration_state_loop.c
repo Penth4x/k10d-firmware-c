@@ -40,7 +40,7 @@ void run_five_iteration_state_loop(void)
   IO8(0xdb) = 0xb;
   set_three_byte_flags_000ecde4();
   do {
-    if (((IO8(0x3c02f) & 8) == 0) && ((IO8(0x3c003) & 0x10) != 0)) {
+    if (((BITS8(0x3c02f).b3 == 0)) && ((BITS8(0x3c003).b4 != 0))) {
       write_two_bit_field_to_dat_0003c008((IO8(0x3c028) & 1) << 1);
       if ((IO8(0x3c028) & 3 | 2) == 3) {
         clear_bit7_of_dat_00000006();
@@ -60,7 +60,7 @@ void run_five_iteration_state_loop(void)
     }
     update_low_address_byte_state();
     configure_timer_channels();
-    if ((IO8(0x3c030) & 4) == 0) {
+    if ((BITS8(0x3c030).b2 == 0)) {
       sVar2 = 5;
     }
     else if (sVar2 != 0) {
@@ -80,8 +80,7 @@ void run_five_iteration_state_loop(void)
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
       }
-      bVar1 = IO8(0x4f);
-      IO8(0x4f) = bVar1 & 0xfb;
+      BITS8(0x4f).b2 = 0;
       update_status_flags_and_counters_000de274(1000);
       bVar1 = IO8(0xed);
     }

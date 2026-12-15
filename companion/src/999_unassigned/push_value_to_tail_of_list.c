@@ -16,7 +16,7 @@
 void push_value_to_tail_of_list(uint16_t *param_1,uint16_t param_2)
 
 {
-  if ((IO8(0x3cbd4) & 4) != 0) {
+  if ((BITS8(0x3cbd4).b2 != 0)) {
     param_1 = (undefined2 *)&DAT_0003ccb6;
   }
   *param_1 = param_1[1];

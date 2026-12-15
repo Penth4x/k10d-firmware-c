@@ -28,20 +28,20 @@ int check_mode_transition_allowed(int param_1,int param_2)
   
   if (param_1 == 0) {
     bVar1 = IO8(0x3f2d8) & 0xf;
-    if (((IO8(0x3cf0e) & 0x80) != 0) && ((IO8(0x3f2d8) & 0xf) != 0)) {
+    if (((BITS8(0x3cf0e).b7 != 0)) && ((IO8(0x3f2d8) & 0xf) != 0)) {
       bVar1 = 0;
     }
-    if (((IO8(0x3cf0e) & 0x40) != 0) && (1 < bVar1)) {
+    if (((BITS8(0x3cf0e).b6 != 0)) && (1 < bVar1)) {
       bVar1 = 1;
     }
     if (((&DAT_0003cf10)[param_2] & 0xf) < bVar1) {
       param_1 = -1;
     }
   }
-  else if ((((((IO8(0x3f2d8) & 0x20) != 0) && ((IO8(0x3ce06) & 2) != 0)) &&
-            ((IO8(0x3cb80) & 8) == 0)) &&
+  else if ((((((IO8(0x3f2d8) & 0x20) != 0) && ((BITS8(0x3ce06).b1 != 0))) &&
+            ((BITS8(0x3cb80).b3 == 0))) &&
            ((IO16(0x3cc30) < 0x33 && ((IO8(0x3f285) & 0xf) <= (IO8(0x3cf0f) & 0xf))))) &&
-          (((IO8(0x3c101) & 4) != 0 && ((-1 < IO8(0x3cd57) && (IO8(0x3cd57) < '\x14')))))) {
+          (((BITS8(0x3c101).b2 != 0) && ((-1 < IO8(0x3cd57) && (IO8(0x3cd57) < '\x14')))))) {
     param_1 = 0;
   }
   return param_1;

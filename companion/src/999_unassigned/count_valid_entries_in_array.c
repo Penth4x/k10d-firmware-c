@@ -24,7 +24,7 @@ uint count_valid_entries_in_array(int param_1,short param_2,int param_3)
   short sVar4;
   
   uVar1 = 0;
-  if ((IO8(0x3c6f7) & 1) == 0) {
+  if ((BITS8(0x3c6f7).b0 == 0)) {
     if (param_3 == 1) {
       param_2 = (ushort)IO8(0x3c6f4) + param_2;
     }
@@ -47,7 +47,7 @@ uint count_valid_entries_in_array(int param_1,short param_2,int param_3)
       iVar2 = (int)(short)((short)iVar2 + 1);
     } while (iVar2 < 0x10);
     if ((sVar4 < 3) || (sVar4 == 0)) {
-      IO8(0x3c6f7) = IO8(0x3c6f7) | 1;
+      BITS8(0x3c6f7).b0 = 1;
       uVar1 = 0;
     }
   }

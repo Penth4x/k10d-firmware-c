@@ -17,7 +17,7 @@
 void check_two_bit_condition(void)
 
 {
-  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+  if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
     call_subroutine_with_0x40();
   }
   return;

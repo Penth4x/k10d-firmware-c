@@ -16,7 +16,7 @@
 void check_flag_and_call_sub(void)
 
 {
-  if ((IO8(0x3c008) & 2) != 0) {
+  if ((BITS8(0x3c008).b1 != 0)) {
     write_two_bit_field_to_dat_0003c008(0);
   }
   return;

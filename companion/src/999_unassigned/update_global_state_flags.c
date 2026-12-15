@@ -31,7 +31,7 @@ void update_global_state_flags(int param_1)
     }
     else {
       IO8(0x3f55e) = IO8(0x3f55e) | 0x10;
-      IO8(0x3c07e) = IO8(0x3c07e) | 0x40;
+      BITS8(0x3c07e).b6 = 1;
     }
   }
   if (IO8(0x3c8c8) == '\x01') {
@@ -41,7 +41,7 @@ void update_global_state_flags(int param_1)
     if ((IO8(0x3f55e) & 0x10) == 0) {
       IO8(0x3c800) = 0x42;
     }
-    else if (((IO8(0x3c394) & 1) == 0) && ((IO8(0x3c07e) & 0x40) == 0)) {
+    else if (((BITS8(0x3c394).b0 == 0)) && ((BITS8(0x3c07e).b6 == 0))) {
       IO8(0x3c800) = 0x22;
     }
     else {

@@ -13,8 +13,7 @@ void FUN_000eb9a4(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xcf);
-  IO8(0xcf) = bVar1 & 0xfe;
+  BITS8(0xcf).b0 = 0;
   IO16(0xce) = 0;
   IO16(0xc8) = IO16(0x3c1e2);
   IO16(0xce) = 0x412;
@@ -22,14 +21,12 @@ void FUN_000eb9a4(void)
     bVar1 = IO8(0x2);
     IO8(0x2) = bVar1 & 0xfe;
   }
-  else if ((IO8(0x3f3e6) & 0x80) == 0) {
+  else if ((BITS8(0x3f3e6).b7 == 0)) {
     IO16(0x56) = 0;
     IO16(0x50) = IO16(0x3c1e4);
     IO16(0x56) = 0x802;
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xfe;
-    bVar1 = IO8(0x57);
-    IO8(0x57) = bVar1 | 1;
+    BITS8(0x2).b0 = 0;
+    BITS8(0x57).b0 = 1;
     bVar1 = IO8(0x57);
     while ((bVar1 & 4) == 0) {
       bVar1 = IO8(0x57);
@@ -52,18 +49,14 @@ void FUN_000eb9a4(void)
       IO16(0x56) = 0;
       IO16(0x50) = IO16(0x3c1e4) * 4 - IO16(0x3c1e2);
       IO16(0x56) = 0x402;
-      bVar1 = IO8(0x2);
-      IO8(0x2) = bVar1 & 0xfd;
-      bVar1 = IO8(0x57);
-      IO8(0x57) = bVar1 | 1;
+      BITS8(0x2).b1 = 0;
+      BITS8(0x57).b0 = 1;
       bVar1 = IO8(0x57);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x57);
       }
-      bVar1 = IO8(0x57);
-      IO8(0x57) = bVar1 & 0xfe;
-      bVar1 = IO8(0x2);
-      IO8(0x2) = bVar1 & 0xfe;
+      BITS8(0x57).b0 = 0;
+      BITS8(0x2).b0 = 0;
       bVar1 = IO8(0xcf);
       IO8(0xcf) = bVar1 | 4;
     }

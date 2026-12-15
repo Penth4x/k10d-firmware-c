@@ -22,10 +22,10 @@ uint32_t check_keypad_state(void)
   int iVar3;
   
   uVar1 = 0;
-  if (((IO8(0x3f259) & 0x10) != 0) && ((IO8(0x3cb80) & 8) == 0)) {
-    if (((IO8(0x3f259) & 0x20) == 0) || ((IO8(0x3cb85) & 1) == 0)) {
-      if ((IO8(0x3f259) & 0x40) == 0) {
-        if (((IO8(0x3f25a) & 4) != 0) && ((IO8(0x3cf10) & 0xf) == 0)) {
+  if (((BITS8(0x3f259).b4 != 0)) && ((BITS8(0x3cb80).b3 == 0))) {
+    if (((BITS8(0x3f259).b5 == 0)) || ((IO8(0x3cb85) & 1) == 0)) {
+      if ((BITS8(0x3f259).b6 == 0)) {
+        if (((BITS8(0x3f25a).b2 != 0)) && ((IO8(0x3cf10) & 0xf) == 0)) {
           IO8(0x3cb80) = IO8(0x3cb80) & 0xfe;
           iVar3 = 0x11;
           do {

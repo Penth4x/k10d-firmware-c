@@ -22,7 +22,7 @@ void iterate_and_call_subroutine(void)
   uint uVar2;
   int iVar3;
   
-  if (((IO8(0x3c3b1) == '\x01') && ((IO8(0x3f286) & 0x10) != 0)) || ((IO8(0x3cbef) & 0x20) != 0)) {
+  if (((IO8(0x3c3b1) == '\x01') && ((BITS8(0x3f286).b4 != 0))) || ((BITS8(0x3cbef).b5 != 0))) {
     uVar1 = 0;
     iVar3 = 4;
     do {

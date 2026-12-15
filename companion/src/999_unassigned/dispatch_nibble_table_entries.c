@@ -49,7 +49,7 @@ void dispatch_nibble_table_entries(void)
   iVar5 = (int)(uint)bVar1 >> 4;
   or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000fadb2)[iVar5],((uint8_t *)&DAT_000fadc2)[iVar5],((uint8_t *)&DAT_000fadd2)[iVar5],
                ((uint8_t *)&DAT_000fade2)[iVar5]);
-  if ((IO8(0x3c028) & 2) == 0) {
+  if ((BITS8(0x3c028).b1 == 0)) {
     if (IO8(0x3c4a2) == '\0') {
       mask_four_byte_globals(0x3f,0x3f,0x3f,0x3f);
     }

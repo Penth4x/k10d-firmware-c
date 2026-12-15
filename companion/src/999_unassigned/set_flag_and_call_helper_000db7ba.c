@@ -19,8 +19,8 @@ uint32_t set_flag_and_call_helper_000db7ba(void)
 {
   undefined4 uVar1;
   
-  if (((IO8(0x3c193) & 0x80) == 0) && ((IO8(0x3c198) & 0x20) == 0)) {
-    IO8(0x3c198) = IO8(0x3c198) | 0x80;
+  if (((BITS8(0x3c193).b7 == 0)) && ((BITS8(0x3c198).b5 == 0))) {
+    BITS8(0x3c198).b7 = 1;
   }
   IO8(0x3c198) = IO8(0x3c198) & 0xf7 | 0x20;
   uVar1 = clear_flag_and_reset_state();

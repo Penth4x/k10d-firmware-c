@@ -38,7 +38,7 @@ uint32_t dispatch_state_machine_000cbc8e(int param_1)
       break;
     case 9:
       uVar1 = 0;
-      if (((IO8(0x3ce06) & 2) != 0) && ((IO8(0x3ce05) & 0x80) == 0)) {
+      if (((IO8(0x3ce06) & 2) != 0) && ((BITS8(0x3ce05).b7 == 0))) {
         uVar1 = 1;
       }
       update_ce06_status_flags(uVar1);

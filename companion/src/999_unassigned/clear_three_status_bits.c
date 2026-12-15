@@ -18,10 +18,10 @@ void clear_three_status_bits(void)
 {
   set_bits_4_and_5_of_global_000e36dc();
   IO8(0x3c038) = IO8(0x3c038) & 0xe7;
-  IO8(0x3c086) = IO8(0x3c086) & 0xfe;
+  BITS8(0x3c086).b0 = 0;
   IO8(0x3c41d) = IO8(0x3c41d) & 0xde;
   clear_state_flags_and_notify();
-  if ((IO8(0x3c1eb) & 0x20) == 0) {
+  if ((BITS8(0x3c1eb).b5 == 0)) {
     update_flag_and_notify();
   }
   return;

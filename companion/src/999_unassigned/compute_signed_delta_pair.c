@@ -20,7 +20,7 @@ void compute_signed_delta_pair(void)
 
 {
   FUN_000ed26e();
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x3c244) = IO8(0x3c02d);
     IO8(0x3c248) = '\0';
     if (IO8(0x3c02d) <= IO8(0x3c240)) {

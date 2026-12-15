@@ -9,7 +9,7 @@
 void FUN_000c9d46(void)
 {
   IO8(0x3c3a2) = IO8(0x3c285);
-  IO8(0x3c412) = IO8(0x3c412) | 1;
+  BITS8(0x3c412).b0 = 1;
   update_camera_state_flags();
   return;
 }

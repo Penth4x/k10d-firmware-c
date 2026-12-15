@@ -13,8 +13,7 @@ void FUN_000ec670(void)
   
   FUN_000da752();
   call_e31d6_with_0x1b_and_low_nibble();
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 & 0xfd;
+  BITS8(0x2).b1 = 0;
   FUN_000d5642(4);
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 & 0xfe;

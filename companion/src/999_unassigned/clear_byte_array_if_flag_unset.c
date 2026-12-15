@@ -21,7 +21,7 @@ void clear_byte_array_if_flag_unset(void)
   int iVar1;
   int iVar2;
   
-  if ((IO8(0x3f324) & 0x10) == 0) {
+  if ((BITS8(0x3f324).b4 == 0)) {
     iVar1 = 0;
     iVar2 = 4;
     do {

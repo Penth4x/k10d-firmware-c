@@ -21,9 +21,9 @@ uint32_t check_and_set_bit4_flag(void)
   undefined4 uVar1;
   
   uVar1 = 10;
-  if ((((IO8(0x3f281) & 0x10) != 0) && ((IO8(0x3ce06) & 0x10) == 0)) && ((IO8(0x3ce01) & 0x40) == 0)
+  if ((((BITS8(0x3f281).b4 != 0)) && ((BITS8(0x3ce06).b4 == 0))) && ((BITS8(0x3ce01).b6 == 0))
      ) {
-    IO8(0x3ce00) = IO8(0x3ce00) | 0x10;
+    BITS8(0x3ce00).b4 = 1;
     uVar1 = 2;
   }
   return uVar1;

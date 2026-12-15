@@ -39,7 +39,7 @@ uint32_t FUN_000cf824(void)
     }
   }
   uStack_24 = 0x3ff - IO16(0x3c010);
-  if ((IO8(0x3ce62) & 1) == 0) {
+  if ((BITS8(0x3ce62).b0 == 0)) {
     uVar4 = 0;
   }
   else {
@@ -47,7 +47,7 @@ uint32_t FUN_000cf824(void)
   }
   uVar7 = uVar7 >> 1;
   iStack_20 = IO8(0x3f484) + uVar7 + uVar4;
-  if ((IO8(0x3cf0e) & 0x20) == 0) {
+  if ((BITS8(0x3cf0e).b5 == 0)) {
     uVar4 = 0x90;
   }
   else {
@@ -65,24 +65,24 @@ uint32_t FUN_000cf824(void)
     if ((bVar1 & 0x80) == 0) {
       return 0;
     }
-    if ((IO8(0x3cf0e) & 0x20) != 0) {
+    if ((BITS8(0x3cf0e).b5 != 0)) {
       return 0;
     }
     if (3 < uVar6) {
       return 0;
     }
-    if ((IO8(0x3ce06) & 8) == 0) {
+    if ((BITS8(0x3ce06).b3 == 0)) {
       if ((IO8(0x3cf0e) & 0x80) != 0) {
         return 0;
       }
       if (((IO8(0x3cf0e) & 0x40) != 0) && (uVar6 != 0)) {
         return 0;
       }
-      if (((IO8(0x3ce06) & 4) != 0) && ((IO8(0x3f286) & 0xf) <= uVar6)) {
+      if (((BITS8(0x3ce06).b2 != 0)) && ((IO8(0x3f286) & 0xf) <= uVar6)) {
         return 0;
       }
-      if ((((2 < uVar6) && ((IO8(0x3ce01) & 0x20) != 0)) && (IO8(0x3f2ac) != 0)) &&
-         (((IO16(0x3cfc8) == 0 && ((IO8(0x3ce04) & 8) == 0)) && ((IO8(0x3ce06) & 0x10) == 0)))) {
+      if ((((2 < uVar6) && ((BITS8(0x3ce01).b5 != 0))) && (IO8(0x3f2ac) != 0)) &&
+         (((IO16(0x3cfc8) == 0 && ((BITS8(0x3ce04).b3 == 0))) && ((BITS8(0x3ce06).b4 == 0))))) {
         IO16(0x3cfc8) = (ushort)IO8(0x3f2ac);
         IO16(0x3cf2a) = IO16(0x3cf2a) + (ushort)IO8(0x3f2ac);
         IO8(0x3cf0e) = IO8(0x3cf0e) & 0xcf;

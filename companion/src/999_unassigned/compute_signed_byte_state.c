@@ -23,7 +23,7 @@ void compute_signed_byte_state(void)
   int iVar1;
   uint uVar2;
   
-  if ((IO8(0x3c129) & 1) == 0) {
+  if ((BITS8(0x3c129).b0 == 0)) {
     if (((((IO8(0x3c440) == '\x02') || (IO8(0x3c440) == '\x04')) || (IO8(0x3c440) == '\b')) &&
         (IO8(0x3c480) == IO8(0x3c576))) || (IO8(0x3c565) == IO8(0x3c576))) {
       IO8(0x3c579) = '\0';
@@ -54,7 +54,7 @@ void compute_signed_byte_state(void)
   }
   else {
     IO8(0x3c579) = '\0';
-    if ((IO8(0x3c440) == '\x11') || ((IO8(0x3c127) & 1) != 0)) {
+    if ((IO8(0x3c440) == '\x11') || ((BITS8(0x3c127).b0 != 0))) {
       IO8(0x3c579) = -1;
     }
   }

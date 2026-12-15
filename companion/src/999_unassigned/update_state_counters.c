@@ -28,11 +28,11 @@ int update_state_counters(void)
     if (bVar1 <= IO16(0x3ce32)) {
       return iVar2;
     }
-    if ((IO8(0x3ce01) & 0x10) != 0) {
+    if ((BITS8(0x3ce01).b4 != 0)) {
       IO8(0x3ce04) = IO8(0x3ce04) + 1;
     }
-    if ((((IO8(0x3ce04) & 2) == 0) || (IO16(0x3ce2c) < bVar1)) &&
-       (IO8(0x3ce03) = IO8(0x3ce03) + 1, (IO8(0x3ce03) & 2) != 0)) {
+    if ((((BITS8(0x3ce04).b1 == 0)) || (IO16(0x3ce2c) < bVar1)) &&
+       (IO8(0x3ce03) = IO8(0x3ce03) + 1, (BITS8(0x3ce03).b1 != 0))) {
       IO16(0x3ce24) = IO16(0x3ce24) << 1;
     }
     if (iVar2 + 1 == 3) break;

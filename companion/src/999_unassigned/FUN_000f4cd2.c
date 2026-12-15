@@ -17,11 +17,11 @@ uint32_t FUN_000f4cd2(int param_1)
     }
     return 0x35;
   }
-  if (((IO8(0x3c58b) & 1) == 0) || (IO8(0x3c564) != 0x80)) {
+  if (((BITS8(0x3c58b).b0 == 0)) || (IO8(0x3c564) != 0x80)) {
 LAB_000f4d28:
     if (param_1 == 1) {
-      if ((IO8(0x3c58b) & 1) == 0) {
-        if (((IO8(0x3c4de) & 2) == 0) || ((IO8(0x3c4d0) & 0x20) == 0)) {
+      if ((BITS8(0x3c58b).b0 == 0)) {
+        if (((BITS8(0x3c4de).b1 == 0)) || ((BITS8(0x3c4d0).b5 == 0))) {
           uVar1 = compute_clamped_index_000f4db6(IO8(0x3c47d));
         }
         else {
@@ -36,8 +36,8 @@ LAB_000f4d28:
 LAB_000f4d56:
       uVar1 = compute_clamped_index_000f4db6(IO8(0x3c564));
     }
-    if ((((((IO8(0x3c580) & 8) != 0) || ((IO8(0x3c581) & 4) != 0)) || ((IO8(0x3c581) & 8) != 0)) ||
-        (((IO8(0x3c581) & 2) != 0 || ((IO8(0x3c581) & 1) != 0)))) && ((IO8(0x3c028) & 2) == 0)) {
+    if ((((((BITS8(0x3c580).b3 != 0)) || ((IO8(0x3c581) & 4) != 0)) || ((IO8(0x3c581) & 8) != 0)) ||
+        (((IO8(0x3c581) & 2) != 0 || ((IO8(0x3c581) & 1) != 0)))) && ((BITS8(0x3c028).b1 == 0))) {
       if (IO8(0x3c3ac) == '\0') {
         uVar1 = 0x24;
       }

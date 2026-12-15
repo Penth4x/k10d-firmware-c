@@ -19,18 +19,13 @@ void update_bitmask_from_params(uint32_t param_1,int param_2,int param_3)
   byte bVar1;
   uint uVar2;
   
-  bVar1 = IO8(0x8);
-  IO8(0x8) = bVar1 & 0x7f;
-  bVar1 = IO8(0x8);
-  IO8(0x8) = bVar1 & 0xbf;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 | 1;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 & 0xfd;
+  BITS8(0x8).b7 = 0;
+  BITS8(0x8).b6 = 0;
+  BITS8(0x9).b0 = 1;
+  BITS8(0x9).b1 = 0;
   uVar2 = 0;
   do {
-    bVar1 = IO8(0x9);
-    IO8(0x9) = bVar1 & 0xfe;
+    BITS8(0x9).b0 = 0;
     if ((param_3 * 8 + param_2 & 0xffffU & 0x8000 >> (uVar2 & 0x1f) & 0xffffU) == 0) {
       bVar1 = IO8(0x9);
       IO8(0x9) = bVar1 & 0xfd;
@@ -51,12 +46,9 @@ void update_bitmask_from_params(uint32_t param_1,int param_2,int param_3)
     bVar1 = IO8(0x8);
     IO8(0x8) = bVar1 | 0x40;
   }
-  bVar1 = IO8(0x8);
-  IO8(0x8) = bVar1 & 0x7f;
-  bVar1 = IO8(0x8);
-  IO8(0x8) = bVar1 & 0xbf;
-  bVar1 = IO8(0x9);
-  IO8(0x9) = bVar1 | 1;
+  BITS8(0x8).b7 = 0;
+  BITS8(0x8).b6 = 0;
+  BITS8(0x9).b0 = 1;
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 & 0xfd;
   return;

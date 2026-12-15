@@ -16,9 +16,9 @@
 void clear_flag_bits_if_condition_met_000f4184(void)
 
 {
-  if ((IO8(0x3c4df) & 0x10) != 0) {
+  if ((BITS8(0x3c4df).b4 != 0)) {
     IO8(0x3c44a) = 0;
-    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    BITS8(0x3c4d0).b5 = 0;
     IO8(0x3c041) = 0;
     IO8(0x3c4d3) = IO8(0x3c4d3) & 0xe7;
   }

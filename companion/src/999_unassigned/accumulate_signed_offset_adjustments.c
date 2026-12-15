@@ -32,7 +32,7 @@ void accumulate_signed_offset_adjustments(void)
   int iVar8;
   
   IO16(0x3cc2c) = IO16(0x3cd40) + -0x100;
-  if ((IO8(0x3cbef) & 0x20) == 0) {
+  if ((BITS8(0x3cbef).b5 == 0)) {
     iVar7 = (int)IO16(0x3f24c) + (int)IO16(0x3f1be) >> 2;
     iVar8 = 0;
     iVar4 = 0;
@@ -48,20 +48,20 @@ void accumulate_signed_offset_adjustments(void)
       iVar8 = iVar8 + 1;
       iVar4 = iVar4 + 4;
     } while (iVar4 < 0x10);
-    if (((IO8(0x3f3e1) & 0x80) == 0) && (IO16(0x3cef0) < 9)) {
+    if (((BITS8(0x3f3e1).b7 == 0)) && (IO16(0x3cef0) < 9)) {
       iVar7 = iVar7 - (uint)IO8(0x3f1bc);
     }
     sVar3 = clamp_signed_value(iVar7);
     IO16(0x3cc2c) = IO16(0x3cc2c) + sVar3;
   }
-  if (((IO8(0x3f25a) & 1) != 0) && ((IO8(0x3cbef) & 0x20) == 0)) {
+  if (((BITS8(0x3f25a).b0 != 0)) && ((BITS8(0x3cbef).b5 == 0))) {
     uVar5 = (uint)(IO8(0x3cd47) >> 1);
     uVar2 = IO8(0x3ccd6) + 2;
-    if ((uVar2 < uVar5) && (((IO8(0x3cb9b) & 0x1f) == 0x15 || ((IO8(0x3cbd4) & 2) != 0)))) {
+    if ((uVar2 < uVar5) && (((IO8(0x3cb9b) & 0x1f) == 0x15 || ((BITS8(0x3cbd4).b1 != 0))))) {
       uVar2 = uVar5 - uVar2;
       iVar4 = (int)IO8(0x3cd2a);
     }
-    else if ((uVar2 < uVar5) || (((IO8(0x3cb9b) & 0x1f) != 0x1a && ((IO8(0x3cbd4) & 2) == 0)))) {
+    else if ((uVar2 < uVar5) || (((IO8(0x3cb9b) & 0x1f) != 0x1a && ((BITS8(0x3cbd4).b1 == 0))))) {
       iVar4 = 0;
     }
     else {

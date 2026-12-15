@@ -28,7 +28,7 @@ void poll_event_loop_until_exit(void)
   do {
     bVar1 = IO8(0xcf);
     while ((bVar1 & 4) == 0) {
-      if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+      if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) &&
          (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;
@@ -36,13 +36,12 @@ void poll_event_loop_until_exit(void)
       }
       bVar1 = IO8(0xcf);
     }
-    bVar1 = IO8(0xcf);
-    IO8(0xcf) = bVar1 & 0xfb;
+    BITS8(0xcf).b2 = 0;
     if (IO16(0x3c1e8) != 0xffff) {
       IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
     }
     dispatch_key_event(0x70,(uint32_t)&DAT_0003c12d);
-    if ((IO8(0x3c038) & 0x20) == 0) {
+    if ((BITS8(0x3c038).b5 == 0)) {
       bVar1 = IO8(0x1);
       if (((bVar1 & 4) != 0) ||
          ((((bVar1 = IO8(0x1), (bVar1 & 2) != 0 && (bVar1 = IO8(0x1), (bVar1 & 1) != 0)) &&
@@ -56,7 +55,7 @@ void poll_event_loop_until_exit(void)
     }
     else {
       bVar1 = IO8(0x1);
-      if ((((bVar1 & 4) != 0) || (iVar2 = check_and_set_flag_if_conditions_met(), iVar2 == 1)) || ((IO8(0x3c000) & 4) != 0))
+      if ((((bVar1 & 4) != 0) || (iVar2 = check_and_set_flag_if_conditions_met(), iVar2 == 1)) || ((BITS8(0x3c000).b2 != 0)))
       {
         handle_status_flag_transition();
         bVar1 = IO8(0x2);

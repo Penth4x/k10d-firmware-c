@@ -22,9 +22,9 @@ byte update_state_flag_and_dispatch_000db35a(void)
   byte bVar2;
   
   bVar2 = IO8(0x3c198);
-  if ((IO8(0x3c036) & 1) == 0) {
+  if ((BITS8(0x3c036).b0 == 0)) {
     bVar1 = IO8(0x3c193) | 0x20;
-    if ((((IO8(0x3c02f) & 1) == 0) && ((IO8(0x3c123) & 0x80) == 0)) && ((IO8(0x3c395) & 0x10) == 0))
+    if ((((BITS8(0x3c02f).b0 == 0)) && ((BITS8(0x3c123).b7 == 0))) && ((BITS8(0x3c395).b4 == 0)))
     {
       if ((IO8(0x3c198) & 0x40) == 0) {
         IO8(0x3c198) = 0x40;

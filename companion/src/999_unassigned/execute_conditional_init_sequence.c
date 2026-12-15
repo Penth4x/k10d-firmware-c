@@ -18,7 +18,7 @@
 void execute_conditional_init_sequence(void)
 
 {
-  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+  if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
     IO8(0x3c085) = 3;
     FUN_000d602c();
     FUN_000d6036();
@@ -31,7 +31,7 @@ void execute_conditional_init_sequence(void)
       IO8(0x3c1ed) = IO8(0x3c1ed) & 0xfe;
       FUN_000d5fbe();
     }
-    if ((IO8(0x3c391) & 2) != 0) {
+    if ((BITS8(0x3c391).b1 != 0)) {
       call_d5afc_with_0x4d();
       call_d5afc_with_0x4f();
       call_d5afc_with_0x54();

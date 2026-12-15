@@ -26,27 +26,27 @@ void dispatch_pending_status_flags(void)
   
   bVar1 = false;
   bVar2 = false;
-  if ((IO8(0x3c127) & 0x20) == 0) {
-    if (((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c114) & 0x40) != 0)) {
-      if (((IO8(0x3c128) & 0x80) != 0) &&
-         ((((IO8(0x3c12d) & 4) != 0 && ((IO8(0x3c128) & 8) != 0)) && ((IO8(0x3c02f) & 1) == 0)))) {
+  if ((BITS8(0x3c127).b5 == 0)) {
+    if (((IO8(0x3c127) & 0x80) != 0) && ((BITS8(0x3c114).b6 != 0))) {
+      if (((BITS8(0x3c128).b7 != 0)) &&
+         ((((BITS8(0x3c12d).b2 != 0) && ((BITS8(0x3c128).b3 != 0))) && ((IO8(0x3c02f) & 1) == 0)))) {
         check_key_enabled_and_dispatch(0xdb);
         bVar1 = true;
       }
-      if (((IO8(0x3c130) & 0x80) != 0) && ((IO8(0x3c02f) & 1) == 0)) {
-        IO8(0x3c130) = IO8(0x3c130) & 0x7f;
+      if (((BITS8(0x3c130).b7 != 0)) && ((IO8(0x3c02f) & 1) == 0)) {
+        BITS8(0x3c130).b7 = 0;
         update_status_byte_and_send_000e1b62();
         bVar2 = true;
       }
     }
   }
-  else if ((((IO8(0x3c128) & 0x80) != 0) && ((IO8(0x3c12c) & 0x20) != 0)) &&
-          (((IO8(0x3c128) & 8) != 0 && (iVar3 = check_and_dispatch_state_flags(), iVar3 == 1)))) {
+  else if ((((BITS8(0x3c128).b7 != 0)) && ((BITS8(0x3c12c).b5 != 0))) &&
+          (((BITS8(0x3c128).b3 != 0) && (iVar3 = check_and_dispatch_state_flags(), iVar3 == 1)))) {
     dispatch_event_if_enabled_000e1470(0xc5);
     bVar1 = true;
   }
   FUN_000e035c();
-  if ((bVar1) && (wait_for_status_bit_clear_000e042c(), (IO8(0x3c127) & 0x20) != 0)) {
+  if ((bVar1) && (wait_for_status_bit_clear_000e042c(), (BITS8(0x3c127).b5 != 0))) {
     clear_bit2_and_bit7_flags();
   }
   if (bVar2) {

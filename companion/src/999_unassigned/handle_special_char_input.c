@@ -23,7 +23,7 @@ void handle_special_char_input(void)
         ((IO8(0x3c492) == '\x0f' || ((IO8(0x3c492) == '\x16' || (IO8(0x3c492) == '\f')))))) ||
        (IO8(0x3c492) == '\0')) {
       IO8(0x3c493) = -1;
-      IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
+      BITS8(0x3c4de).b4 = 0;
     }
     dispatch_on_state_value_000c3740();
     if (IO8(0x3c440) == '\a') {

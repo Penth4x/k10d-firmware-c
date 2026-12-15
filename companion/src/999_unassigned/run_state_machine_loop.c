@@ -38,7 +38,7 @@ uint8_t run_state_machine_loop(void)
       initialize_state_variables_000cef92();
     case 0xf:
       uVar2 = 1;
-      if (((IO8(0x3ce06) & 1) != 0) && (iVar1 = toggle_bit2_of_dat_ce09(), iVar1 == 0)) {
+      if (((BITS8(0x3ce06).b0 != 0)) && (iVar1 = toggle_bit2_of_dat_ce09(), iVar1 == 0)) {
         uVar2 = poll_event_and_dispatch_000ceff6();
       }
       break;

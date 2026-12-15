@@ -19,13 +19,13 @@ void check_timer_state_flags(void)
 
 {
   if ((IO8(0x3c447) == '\x04') || (IO8(0x3c447) == '\x05')) {
-    if (((IO8(0x3c030) & 1) == 0) || ((IO8(0x3ce00) & 0xe0) != 0)) {
+    if (((BITS8(0x3c030).b0 == 0)) || ((IO8(0x3ce00) & 0xe0) != 0)) {
       IO16(0x3c024) = 0;
     }
     else if (299 < (uint)((int)(uint)IO16(0x3c024) >> 3)) {
       IO8(0x3c447) = '\0';
       IO8(0x3c449) = 0;
-      IO8(0x3c4d6) = IO8(0x3c4d6) & 0xfb;
+      BITS8(0x3c4d6).b2 = 0;
       IO16(0x3c024) = 0;
       set_bit_six_in_dat_0003c038();
     }

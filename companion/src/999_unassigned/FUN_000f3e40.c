@@ -31,7 +31,7 @@ void FUN_000f3e40(void)
       uVar1 = FUN_000c66b0((uint)IO8(0x3c47e));
       IO8(0x3c565) = (byte)uVar1;
       check_counter_delta_and_set_flag(1);
-      if (((IO8(0x3c58a) & 4) != 0) || ((IO8(0x3c58a) & 8) != 0)) {
+      if (((BITS8(0x3c58a).b2 != 0)) || ((BITS8(0x3c58a).b3 != 0))) {
         uVar2 = call_callee_with_fixed_args((uint)IO8(0x3c565));
         IO8(0x3c564) = (byte)uVar2;
         uVar2 = dispatch_on_flag_zero_000f3f7a(uVar2 & 0xff);

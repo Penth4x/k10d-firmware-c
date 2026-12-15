@@ -22,10 +22,10 @@ void update_state_flags_and_copy_params(int param_1)
 
 {
   if ((uint)IO8(0x3cc6f) == param_1 + 1U) {
-    IO8(0x3cbef) = IO8(0x3cbef) & 0xbf;
+    BITS8(0x3cbef).b6 = 0;
   }
   else {
-    IO8(0x3cbef) = IO8(0x3cbef) | 0x40;
+    BITS8(0x3cbef).b6 = 1;
   }
   IO8(0x3cbef) = IO8(0x3cbef) & 0xf0 | ((uint8_t *)&DAT_000fb334)[param_1] & 0xf;
   IO8(0x3cc6e) = (undefined1)(param_1 + 1U);

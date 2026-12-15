@@ -16,7 +16,7 @@
 uint32_t conditional_override_param2(uint32_t param_1,uint32_t param_2)
 
 {
-  if (((IO8(0x3c58a) & 0x40) != 0) || ((IO8(0x3c58a) & 0x80) != 0)) {
+  if (((BITS8(0x3c58a).b6 != 0)) || ((BITS8(0x3c58a).b7 != 0))) {
     param_2 = FUN_000c66b0(param_1);
   }
   return param_2;

@@ -19,8 +19,7 @@ void set_flag_bits_and_copy_globals(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xf);
-  IO8(0xf) = bVar1 | 8;
+  BITS8(0xf).b3 = 1;
   IO8(0x3c1ff) = IO8(0x3f3df);
   IO16(0x146) = 0xc00;
   IO16(0x142) = (ushort)IO8(0x3f3de);

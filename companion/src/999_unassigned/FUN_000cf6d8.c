@@ -17,10 +17,10 @@ int FUN_000cf6d8(int param_1,int param_2)
   if (-1 < param_1) {
     param_1 = -1;
     if ((IO8(0x3cf0e) & 0xf) == 0) {
-      if ((((IO8(0x3f287) & 4) != 0) && ((IO8(0x3ce09) & 0x80) == 0)) &&
+      if ((((IO8(0x3f287) & 4) != 0) && ((BITS8(0x3ce09).b7 == 0))) &&
          ((uint)IO8(0x3cc6e) != uVar1 + 1)) {
         if ((IO8(0x3cb80) & 1) == 0) {
-          if ((((IO8(0x3ce08) & 0x80) != 0) && (uVar1 != 4)) || (IO8(0x3ce2f) != '\0')) {
+          if ((((BITS8(0x3ce08).b7 != 0)) && (uVar1 != 4)) || (IO8(0x3ce2f) != '\0')) {
             param_1 = 1;
           }
         }

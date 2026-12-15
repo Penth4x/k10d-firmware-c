@@ -20,34 +20,34 @@ void update_state_flags_000f37ec(void)
 {
   if (IO8(0x3c455) == '\x05') {
     IO8(0x3c44a) = 2;
-    if (((IO8(0x3c4de) & 1) == 0) && ((IO8(0x3c4df) & 8) == 0)) {
-      IO8(0x3c4d0) = IO8(0x3c4d0) | 0x20;
+    if (((BITS8(0x3c4de).b0 == 0)) && ((BITS8(0x3c4df).b3 == 0))) {
+      BITS8(0x3c4d0).b5 = 1;
       IO8(0x3c45c) = 0;
       IO8(0x3c459) = 0;
       IO8(0x3c460) = 0;
       IO8(0x3c45d) = 0;
-      IO8(0x3c4d3) = IO8(0x3c4d3) & 0xf7;
+      BITS8(0x3c4d3).b3 = 0;
     }
     else {
-      IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+      BITS8(0x3c4d0).b5 = 0;
     }
   }
   else if (IO8(0x3c455) == '\x03') {
     IO8(0x3c44a) = 1;
-    if (((IO8(0x3c4de) & 1) == 0) && ((IO8(0x3c4df) & 8) == 0)) {
-      IO8(0x3c4d0) = IO8(0x3c4d0) | 0x20;
+    if (((BITS8(0x3c4de).b0 == 0)) && ((BITS8(0x3c4df).b3 == 0))) {
+      BITS8(0x3c4d0).b5 = 1;
       IO8(0x3c45c) = 0;
       IO8(0x3c459) = 0;
       IO8(0x3c460) = 0;
       IO8(0x3c45d) = 0;
-      IO8(0x3c4d3) = IO8(0x3c4d3) & 0xf7;
+      BITS8(0x3c4d3).b3 = 0;
     }
     else {
-      IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+      BITS8(0x3c4d0).b5 = 0;
     }
   }
   else {
-    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    BITS8(0x3c4d0).b5 = 0;
     IO8(0x3c44a) = 0;
   }
   return;

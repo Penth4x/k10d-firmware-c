@@ -34,7 +34,7 @@ void compute_signed_delta_and_store(void)
   uVar3 = IO16(0x3ccb0);
   uVar1 = IO16(0x3ccb4);
   uVar2 = IO16(0x3ccb2);
-  if ((IO8(0x3cbd4) & 4) != 0) {
+  if ((BITS8(0x3cbd4).b2 != 0)) {
     uVar3 = IO16(0x3ccba);
     uVar1 = IO16(0x3ccb6);
     uVar2 = IO16(0x3ccb8);
@@ -44,7 +44,7 @@ void compute_signed_delta_and_store(void)
   IO8(0x3cbd4) = IO8(0x3cbd4) & 0xe7;
   sVar8 = IO8(0x3cc95) * 0x100;
   if (uVar4 == uVar5) {
-    IO8(0x3cbd4) = IO8(0x3cbd4) | 0x10;
+    BITS8(0x3cbd4).b4 = 1;
     iVar6 = 0;
     iVar7 = 0;
   }
@@ -53,13 +53,13 @@ void compute_signed_delta_and_store(void)
     iVar6 = uVar5 - uVar2;
   }
   else {
-    IO8(0x3cbd4) = IO8(0x3cbd4) | 8;
+    BITS8(0x3cbd4).b3 = 1;
     iVar7 = uVar4 - uVar5;
     iVar6 = uVar4 - uVar2;
   }
   if (iVar7 != 0) {
     if (iVar6 == 0) {
-      IO8(0x3cb80) = IO8(0x3cb80) | 0x40;
+      BITS8(0x3cb80).b6 = 1;
     }
     else {
       uVar4 = unsigned_divide(iVar7 << 7, __frv_reg_unset(5));
@@ -72,7 +72,7 @@ void compute_signed_delta_and_store(void)
         }
       }
       else {
-        IO8(0x3cb80) = IO8(0x3cb80) | 0x40;
+        BITS8(0x3cb80).b6 = 1;
       }
     }
   }

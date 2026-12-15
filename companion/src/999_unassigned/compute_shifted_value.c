@@ -17,7 +17,7 @@ void compute_shifted_value(void)
 
 {
   IO8(0x3c378) = IO8(0x3c46b) << 4;
-  if ((IO8(0x3c4d3) & 8) != 0) {
+  if ((BITS8(0x3c4d3).b3 != 0)) {
     IO8(0x3c378) = IO8(0x3c378) | IO8(0x3c45d) & 0xf;
   }
   return;

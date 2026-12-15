@@ -33,8 +33,7 @@ signed char FUN_000e2fc2(int param_1)
     toggle_ram_flag_bit5();
     bVar1 = IO8(0x400);
     IO8(0x400) = bVar1 & 0xf0;
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 & 0xbf;
+    BITS8(0x0).b6 = 0;
     empty_stub_000e33c4();
     bVar1 = IO8(0x0);
     bVar2 = IO8(0x0);
@@ -42,8 +41,7 @@ signed char FUN_000e2fc2(int param_1)
     empty_stub_000e33c4();
     cVar3 = IO8(0x0);
     cVar3 = (bVar1 & 0xf) + cVar3 * '\x10';
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 | 0x40;
+    BITS8(0x0).b6 = 1;
     bVar1 = IO8(0x400);
     IO8(0x400) = bVar1 | 0xf;
     *(signed char *)(param_1 + 0x3c000) = cVar3;

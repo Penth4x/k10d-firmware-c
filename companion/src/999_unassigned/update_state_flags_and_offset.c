@@ -25,16 +25,16 @@ void update_state_flags_and_offset(uint16_t param_1)
   int iVar3;
   signed char cVar4;
   
-  if ((IO8(0x3c128) & 0x40) == 0) {
+  if ((BITS8(0x3c128).b6 == 0)) {
     IO16(0x5e) = 0xc92;
     IO16(0x58) = param_1;
     bVar1 = IO8(0xd2);
     IO8(0xd2) = bVar1 | 0xc;
-    if ((IO8(0x3ce06) & 4) == 0) {
-      if ((IO8(0x3ce04) & 4) == 0) {
+    if ((BITS8(0x3ce06).b2 == 0)) {
+      if ((BITS8(0x3ce04).b2 == 0)) {
         IO16(0x3ce22) = 0;
         IO8(0x3ce20) = IO8(0x3f2cd);
-        if ((((IO8(0x3f280) & 4) != 0) &&
+        if ((((BITS8(0x3f280).b2 != 0)) &&
             (uVar2 = (IO8(0x3f2ca) & 0xf0) * 2, IO16(0x3cc6a) <= uVar2 && uVar2 - IO16(0x3cc6a) != 0
             )) && (iVar3 = uVar2 - ((uint)IO16(0x3cc6a) + (uint)IO16(0x3ce2c)), -1 < iVar3)) {
           cVar4 = unsigned_divide(iVar3,IO8(0x3f2ca) & 0xf);
@@ -43,7 +43,7 @@ void update_state_flags_and_offset(uint16_t param_1)
       }
       bVar1 = IO8(0xd0);
       IO8(0xd0) = bVar1 & 0xdf;
-      IO8(0x3ce08) = IO8(0x3ce08) | 4;
+      BITS8(0x3ce08).b2 = 1;
     }
     bVar1 = IO8(0x5f);
     IO8(0x5f) = bVar1 | 1;

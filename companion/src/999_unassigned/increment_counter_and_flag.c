@@ -22,10 +22,8 @@ signed char increment_counter_and_flag(uint8_t *param_1)
   int iVar2;
   undefined1 uVar3;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 8;
-  bVar1 = IO8(0x3);
-  IO8(0x3) = bVar1 & 0xef;
+  BITS8(0x0).b3 = 1;
+  BITS8(0x3).b4 = 0;
   iVar2 = poll_flag_and_set_state(5);
   if (iVar2 == 0) {
     bVar1 = IO8(0x3);

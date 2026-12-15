@@ -22,8 +22,8 @@ uint32_t dispatch_state_transition_000cbdd8(void)
   
   uVar2 = 0;
   iVar1 = run_state_machine_loop();
-  if ((iVar1 == 0) && (uVar2 = 7, (IO8(0x3ce01) & 1) != 0)) {
-    if ((IO8(0x3cb80) & 1) == 0) {
+  if ((iVar1 == 0) && (uVar2 = 7, (BITS8(0x3ce01).b0 != 0))) {
+    if ((BITS8(0x3cb80).b0 == 0)) {
       build_and_send_status_byte();
       uVar2 = 6;
     }
@@ -31,7 +31,7 @@ uint32_t dispatch_state_transition_000cbdd8(void)
       IO8(0x3ce06) = IO8(0x3ce06) & 0xf7 | 4;
       uVar2 = 8;
       iVar1 = extract_and_pass_nibble();
-      if ((iVar1 == 0) && (((IO8(0x3ce03) & 0x80) != 0 || (iVar1 = check_buffer_overflow_and_update_flags(), iVar1 != 0)))) {
+      if ((iVar1 == 0) && (((BITS8(0x3ce03).b7 != 0) || (iVar1 = check_buffer_overflow_and_update_flags(), iVar1 != 0)))) {
         uVar2 = FUN_000cdb3e();
       }
     }

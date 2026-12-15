@@ -26,7 +26,7 @@ void initialize_ram_control_words(void)
   IO8(0x420) = 0;
   IO8(0x1) = 0;
   IO8(0x401) = 0x8f;
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x2) = 0;
   }
   else {
@@ -35,7 +35,7 @@ void initialize_ram_control_words(void)
   }
   IO8(0x402) = 0x7f;
   IO8(0x422) = 0;
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x3) = 0;
     IO8(0x403) = 0x93;
     IO8(0x503) = 0x6c;
@@ -53,7 +53,7 @@ void initialize_ram_control_words(void)
   IO8(0x4) = 0;
   IO8(0x404) = 0xff;
   IO8(0x424) = 0x8f;
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x5) = 0x18;
   }
   else {
@@ -64,7 +64,7 @@ void initialize_ram_control_words(void)
   }
   IO8(0x405) = 0x98;
   IO8(0x425) = 0;
-  if ((IO8(0x3c00f) & 0x40) == 0) {
+  if ((BITS8(0x3c00f).b6 == 0)) {
     IO8(0x6) = 0;
   }
   IO8(0x406) = 0xf0;
@@ -72,7 +72,7 @@ void initialize_ram_control_words(void)
   IO8(0x7) = 0;
   IO8(0x407) = 0;
   IO8(0x427) = 0;
-  if ((IO8(0x3c05d) & 0x40) == 0) {
+  if ((BITS8(0x3c05d).b6 == 0)) {
     IO8(0x8) = 1;
   }
   IO8(0x408) = 0xfb;
@@ -80,8 +80,8 @@ void initialize_ram_control_words(void)
   IO8(0x9) = 0xb1;
   IO8(0x409) = 0xff;
   IO8(0x429) = 0;
-  if ((IO8(0x3c066) & 1) == 0) {
-    if ((IO8(0x3c067) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
+    if ((BITS8(0x3c067).b0 == 0)) {
       bVar1 = IO8(0xa);
       IO8(0xa) = bVar1 & 0x18;
     }
@@ -105,7 +105,7 @@ void initialize_ram_control_words(void)
   }
   IO8(0x40a) = 0xfe;
   IO8(0x42a) = 0;
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     bVar1 = IO8(0xb);
     IO8(0xb) = bVar1 & 8;
   }
@@ -113,7 +113,7 @@ void initialize_ram_control_words(void)
     bVar1 = IO8(0xb);
     IO8(0xb) = bVar1 & 8;
   }
-  if ((IO8(0x3c022) & 1) == 0) {
+  if ((BITS8(0x3c022).b0 == 0)) {
     IO8(0xb) = 0;
   }
   IO8(0x40b) = 0xf;
@@ -121,10 +121,10 @@ void initialize_ram_control_words(void)
   IO8(0xc) = 0;
   IO8(0x40c) = 0;
   IO8(0x42c) = 0;
-  if ((IO8(0x3c00f) & 0x40) == 0) {
+  if ((BITS8(0x3c00f).b6 == 0)) {
     IO8(0xd) = 0;
   }
-  if ((IO8(0x3c021) & 0x80) == 0) {
+  if ((BITS8(0x3c021).b7 == 0)) {
     IO8(0x40d) = 2;
   }
   else {

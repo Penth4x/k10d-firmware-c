@@ -30,7 +30,7 @@ int compute_state_index_value(void)
   int iStack_20;
   
   uVar1 = (uint)IO8(0x3ce05);
-  IO8(0x3ce05) = IO8(0x3ce05) & 0xef;
+  BITS8(0x3ce05).b4 = 0;
   clamp_product_to_16bit_000d1ef8();
   iStack_20 = compute_signed_offset_value_000d1668();
   if (-1 < iStack_20) {
@@ -47,20 +47,20 @@ int compute_state_index_value(void)
     uVar2 = (uint)IO16(0x3ce18);
     bVar6 = IO8(0x3f4a8) >> 4;
     if ((IO8(0x3ce05) & 1) == 0) {
-      if ((IO8(0x3ce02) & 0x80) == 0) {
+      if ((BITS8(0x3ce02).b7 == 0)) {
         bVar6 = IO8(0x3f4a8) & 0xf;
       }
       extract_shifted_field_if_flag_set(bVar6);
     }
     else if ((IO8(0x3ce05) & 2) == 0) {
       uVar3 = scale_value_by_mode_factor(uVar3,0);
-      if ((IO8(0x3ce02) & 0x80) != 0) {
+      if ((BITS8(0x3ce02).b7 != 0)) {
         uVar3 = clamp_shifted_value_to_16_bits(uVar3);
       }
       IO16(0x3ce3a) = (undefined2)uVar3;
       IO16(0x3ce2c) = FUN_000d1c10(uVar3,uVar4 + uVar2);
       IO16(0x3ce1c) = IO16(0x3ce2c) ^ 0xffff;
-      if ((IO8(0x3c128) & 0x40) != 0) {
+      if ((BITS8(0x3c128).b6 != 0)) {
         IO16(0x3ce1c) = IO16(0x3ce1c) & 0x3fff;
       }
     }
@@ -81,7 +81,7 @@ int compute_state_index_value(void)
         uVar5 = uVar3;
       }
       IO16(0x3ce36) = (undefined2)uVar5;
-      if ((((IO8(0x3ce05) & 8) == 0) && ((IO8(0x3ce05) & 4) == 0)) && ((IO8(0x3ce02) & 0x20) != 0))
+      if ((((IO8(0x3ce05) & 8) == 0) && ((IO8(0x3ce05) & 4) == 0)) && ((BITS8(0x3ce02).b5 != 0)))
       {
         uVar3 = 0;
       }
@@ -89,8 +89,8 @@ int compute_state_index_value(void)
     IO16(0x3ce30) = (ushort)uVar3;
     IO16(0x3ce3c) = IO16(0x3cd52);
     if (((uVar3 == 0) || (uVar1 = clamp_shifted_value_to_16_bits(0x2000), uVar1 < uVar3)) ||
-       (((IO8(0x3c128) & 0x40) == 0 &&
-        (((IO8(0x3ce02) & 0x20) != 0 && ((IO8(0x3f4ad) & 0xf0) * 0x20 < uVar3)))))) {
+       (((BITS8(0x3c128).b6 == 0) &&
+        (((BITS8(0x3ce02).b5 != 0) && ((IO8(0x3f4ad) & 0xf0) * 0x20 < uVar3)))))) {
       iStack_20 = -1;
     }
   }

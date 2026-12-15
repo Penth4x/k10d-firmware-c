@@ -27,12 +27,10 @@ void load_and_copy_16_word_table(void)
   do {
     IO16(0x78) = 0x3000;
     IO16(0x7a) = 0xd88c;
-    bVar1 = IO8(0x79);
-    IO8(0x79) = bVar1 | 2;
+    BITS8(0x79).b1 = 1;
     IO16(0x84) = 0;
     IO16(0x86) = 0xd88c;
-    bVar1 = IO8(0x85);
-    IO8(0x85) = bVar1 | 2;
+    BITS8(0x85).b1 = 1;
     bVar1 = IO8(0x79);
     while ((bVar1 & 0x40) == 0) {
       bVar1 = IO8(0x79);

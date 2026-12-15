@@ -19,26 +19,26 @@ void update_state_flag_bits(void)
 {
   bool bVar1;
   
-  if ((IO8(0x3f283) & 0x80) != 0) {
-    if ((IO8(0x3ce08) & 0x80) == 0) {
-      if (((((IO8(0x3cb80) & 1) == 0) && ((IO8(0x3cbbc) & 0x30) == 0x30)) &&
-          ((IO8(0x3cbbc) & 0x80) == 0)) && (((IO8(0x3ce07) & 4) == 0 && ((IO8(0x3ce01) & 1) == 0))))
+  if ((BITS8(0x3f283).b7 != 0)) {
+    if ((BITS8(0x3ce08).b7 == 0)) {
+      if (((((BITS8(0x3cb80).b0 == 0)) && ((IO8(0x3cbbc) & 0x30) == 0x30)) &&
+          ((BITS8(0x3cbbc).b7 == 0))) && (((BITS8(0x3ce07).b2 == 0) && ((BITS8(0x3ce01).b0 == 0)))))
       {
         bVar1 = false;
-        if (((IO8(0x3ce01) & 0x20) != 0) || ((IO8(0x3ce62) & 8) != 0)) {
+        if (((BITS8(0x3ce01).b5 != 0)) || ((BITS8(0x3ce62).b3 != 0))) {
           bVar1 = true;
         }
         if (!bVar1) {
-          IO8(0x3ce08) = IO8(0x3ce08) | 0x80;
+          BITS8(0x3ce08).b7 = 1;
           IO8(0x3ce10) = 1;
         }
       }
     }
     else {
-      if (((IO8(0x3cb80) & 1) != 0) && ((IO8(0x3cb80) & 8) == 0)) {
-        IO8(0x3ce07) = IO8(0x3ce07) | 4;
+      if (((BITS8(0x3cb80).b0 != 0)) && ((BITS8(0x3cb80).b3 == 0))) {
+        BITS8(0x3ce07).b2 = 1;
       }
-      IO8(0x3ce08) = IO8(0x3ce08) & 0x7f;
+      BITS8(0x3ce08).b7 = 0;
     }
   }
   return;

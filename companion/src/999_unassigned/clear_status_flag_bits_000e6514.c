@@ -19,15 +19,15 @@
 void clear_status_flag_bits_000e6514(void)
 
 {
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x3c02f) = 0;
   }
   IO8(0x3c330) = IO8(0x3c330) & 0x88;
   IO8(0x3c06e) = 0;
   IO8(0x3c41d) = IO8(0x3c41d) & 0xfc;
-  IO8(0x3c086) = IO8(0x3c086) & 0xfe;
+  BITS8(0x3c086).b0 = 0;
   IO16(0x3c332) = 0;
   IO8(0x3c038) = IO8(0x3c038) & 99;
-  IO8(0x3c4dd) = IO8(0x3c4dd) & 0xfb;
+  BITS8(0x3c4dd).b2 = 0;
   return;
 }

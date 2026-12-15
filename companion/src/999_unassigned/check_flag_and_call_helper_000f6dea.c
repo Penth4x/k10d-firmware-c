@@ -17,7 +17,7 @@
 void check_flag_and_call_helper_000f6dea(void)
 
 {
-  if ((IO8(0x3c128) & 0x40) != 0) {
+  if ((BITS8(0x3c128).b6 != 0)) {
     send_two_byte_command_with_payload(0x89,0x22,(void *)&DAT_0003c141,1);
   }
   return;

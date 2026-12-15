@@ -8,7 +8,7 @@
 
 void FUN_000cedc6(void)
 {
-  if ((IO8(0x3c334) & 0x20) != 0) {
+  if ((BITS8(0x3c334).b5 != 0)) {
     FUN_000ce602();
     IO8(0x3c334) = IO8(0x3c334) & 0xdf;
     FUN_000d6248();

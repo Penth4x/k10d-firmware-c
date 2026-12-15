@@ -24,7 +24,7 @@ void update_range_clamp_state(void)
   uint uVar1;
   undefined4 uVar2;
   
-  if ((IO8(0x3c4df) & 2) == 0) {
+  if ((BITS8(0x3c4df).b1 == 0)) {
     if ((IO8(0x3c4df) & 4) == 0) {
       IO8(0x3c564) = clamp_value_to_max(IO8(0x3c47d));
       IO8(0x3c565) = IO8(0x3c480);
@@ -46,7 +46,7 @@ void update_range_clamp_state(void)
     }
     else {
       IO8(0x3c564) = IO8(0x3c571);
-      if ((IO8(0x3c127) & 8) != 0) {
+      if ((BITS8(0x3c127).b3 != 0)) {
         IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c565),0x1c,IO8(0x3c571));
       }
       uVar2 = FUN_000c66b0((uint)IO8(0x3c564));
@@ -57,7 +57,7 @@ void update_range_clamp_state(void)
     }
   }
   else {
-    if (((IO8(0x3c004) & 2) == 0) || (IO16(0x3c57a) == 0)) {
+    if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
       uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
       IO8(0x3c565) = (byte)uVar1;
       if (((uint)IO8(0x3c577) <= (uVar1 & 0xff)) || ((uVar1 & 0xff) <= (uint)IO8(0x3c576))) {

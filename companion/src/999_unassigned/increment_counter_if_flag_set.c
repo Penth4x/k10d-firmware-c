@@ -18,7 +18,7 @@
 uint increment_counter_if_flag_set(int param_1,uint param_2)
 
 {
-  if (((IO8(0x3c128) & 0x40) != 0) && (param_2 = (uint)IO16(0x3ce1c), param_1 != IO32(0x3cf00))) {
+  if (((BITS8(0x3c128).b6 != 0)) && (param_2 = (uint)IO16(0x3ce1c), param_1 != IO32(0x3cf00))) {
     poll_keypad_with_retry(0x80,0x22);
     param_2 = param_2 + 1;
     IO16(0x3ce1c) = (ushort)param_2;

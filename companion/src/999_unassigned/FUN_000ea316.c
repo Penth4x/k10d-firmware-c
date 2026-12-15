@@ -13,7 +13,7 @@ void FUN_000ea316(void)
   
   uVar1 = IO8(0x403);
   configure_timer_channels();
-  if ((IO8(0x3c003) & 0x80) != 0) {
+  if ((BITS8(0x3c003).b7 != 0)) {
     IO8(0x403) = uVar1;
     IO8(0x3c1eb) = IO8(0x3c1eb) | 4;
     wait_for_status_flag();

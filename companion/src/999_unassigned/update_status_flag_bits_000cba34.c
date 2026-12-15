@@ -23,20 +23,20 @@ void update_status_flag_bits_000cba34(void)
   int iVar2;
   
   bVar1 = true;
-  if ((IO8(0x3cb80) & 1) != 0) {
+  if ((BITS8(0x3cb80).b0 != 0)) {
     clamp_product_to_16bit_000d1ef8();
     iVar2 = check_buffer_overflow_and_update_flags();
     if (iVar2 == 0) {
       IO8(0x3ce06) = IO8(0x3ce06) | 0x80;
       bVar1 = false;
     }
-    else if ((IO8(0x3ce07) & 8) != 0) {
+    else if ((BITS8(0x3ce07).b3 != 0)) {
       bVar1 = false;
     }
   }
   if ((bVar1) &&
      (((FUN_000cd58c(), (IO8(0x3c330) & 2) != 0 || ((IO8(0x3c330) & 4) != 0)) &&
-      ((IO8(0x3c021) & 1) != 0)))) {
+      ((BITS8(0x3c021).b0 != 0))))) {
     IO8(0x3ce06) = IO8(0x3ce06) | 0x10;
   }
   return;

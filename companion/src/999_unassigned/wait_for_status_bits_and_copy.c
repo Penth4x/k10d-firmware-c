@@ -28,8 +28,7 @@ uint32_t wait_for_status_bits_and_copy(void)
   undefined4 uStack_18;
   uStack_18 = companion_read_ps();
   __DI();
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 & 0xf7;
+  BITS8(0x2).b3 = 0;
   busy_wait_on_mode_flag(2);
   IO8(0x77) = 0;
   IO16(0x74) = (ushort)IO8(0x3f490);

@@ -24,12 +24,12 @@ uint8_t dispatch_event_if_enabled_000e155a(uint param_1,uint32_t param_2,uint32_
   bool bVar2;
   
   bVar2 = false;
-  if ((IO8(0x3c127) & 0x20) != 0) {
+  if ((BITS8(0x3c127).b5 != 0)) {
     if ((param_1 < 0x90) || (0x9b < param_1)) {
       bVar2 = true;
     }
     else {
-      bVar2 = (IO8(0x3c128) & 0x80) != 0;
+      bVar2 = (BITS8(0x3c128).b7 != 0);
     }
   }
   if (bVar2) {

@@ -19,8 +19,8 @@ void adjust_counter_by_flag(void)
 {
   byte bVar1;
   
-  if ((((IO8(0x3c127) & 0x10) != 0) || ((IO8(0x3c127) & 0x40) != 0)) ||
-     (bVar1 = IO8(0x3f404), (IO8(0x3c127) & 0x80) != 0)) {
+  if ((((BITS8(0x3c127).b4 != 0)) || ((BITS8(0x3c127).b6 != 0))) ||
+     (bVar1 = IO8(0x3f404), (BITS8(0x3c127).b7 != 0))) {
     bVar1 = IO8(0x3c118);
   }
   IO16(0x3cc30) = IO16(0x3cc30) + (bVar1 & 0xf) * -4;

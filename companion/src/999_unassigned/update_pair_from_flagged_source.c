@@ -24,8 +24,8 @@ void update_pair_from_flagged_source(void)
 {
   undefined2 uVar1;
   
-  if ((IO8(0x3c4d0) & 0x20) == 0) {
-    if ((IO8(0x3c4df) & 8) == 0) {
+  if ((BITS8(0x3c4d0).b5 == 0)) {
+    if ((BITS8(0x3c4df).b3 == 0)) {
       IO8(0x3c564) = clamp_value_to_max(IO8(0x3c47d));
     }
     else {
@@ -34,7 +34,7 @@ void update_pair_from_flagged_source(void)
     IO8(0x3c565) = IO8(0x3c480);
   }
   else {
-    if ((IO8(0x3c4df) & 8) == 0) {
+    if ((BITS8(0x3c4df).b3 == 0)) {
       IO8(0x3c564) = clamp_value_to_max(IO8(0x3c496));
     }
     else {
@@ -45,7 +45,7 @@ void update_pair_from_flagged_source(void)
   uVar1 = IO16(0x3c562);
   if ((IO8(0x3c4d2) & 0x10) == 0) {
     IO16(0x3c562) = uVar1;
-    if ((IO8(0x3c4d3) & 4) != 0) {
+    if ((BITS8(0x3c4d3).b2 != 0)) {
       IO16(0x3c562) = IO16(0x3c58e);
       update_range_clamp_state();
       IO16(0x3c562) = uVar1;
@@ -53,7 +53,7 @@ void update_pair_from_flagged_source(void)
   }
   else {
     dispatch_state_transition_000c3bd4();
-    if ((IO8(0x3c4d3) & 4) != 0) {
+    if ((BITS8(0x3c4d3).b2 != 0)) {
       IO16(0x3c58e) = (ushort)IO8(0x3c564) + (ushort)IO8(0x3c565);
     }
     IO8(0x3c4d2) = IO8(0x3c4d2) & 0xef;

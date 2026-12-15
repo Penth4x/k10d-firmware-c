@@ -40,7 +40,7 @@ void update_key_state_flags_000c4400(void)
       IO8(0x3c492) = 4;
     }
   }
-  else if ((IO8(0x3c181) & 0x40) == 0) {
+  else if ((BITS8(0x3c181).b6 == 0)) {
     if ((((IO8(0x3c18e) & 0x10) == 0) || ((IO8(0x3c18e) & 4) != 0)) || ((IO8(0x3c18f) & 2) != 0)) {
       IO8(0x3c492) = 4;
     }

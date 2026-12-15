@@ -9,8 +9,8 @@
 void FUN_000c4820(void)
 {
   IO8(0x3c184) = IO8(0x3c184) | 0x50;
-  if (((IO8(0x3c588) & 2) == 0) || ((IO8(0x3c588) & 0x80) == 0)) {
-    if ((IO8(0x3c588) & 4) == 0) {
+  if (((BITS8(0x3c588).b1 == 0)) || ((BITS8(0x3c588).b7 == 0))) {
+    if ((BITS8(0x3c588).b2 == 0)) {
       IO8(0x3c185) = IO8(0x3c185) | 0x20;
       IO8(0x3c187) = map_global_value_to_char();
     }

@@ -13,10 +13,8 @@ void FUN_000dfda8(void)
   
   wait_for_two_status_bits();
   busy_wait_on_mode_flag(0x14);
-  bVar1 = IO8(0x420);
-  IO8(0x420) = bVar1 & 0xfb;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xfb;
+  BITS8(0x420).b2 = 0;
+  BITS8(0x0).b2 = 0;
   busy_wait_on_mode_flag(1);
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 | 0x20;

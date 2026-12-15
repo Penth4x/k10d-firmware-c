@@ -25,10 +25,8 @@ void run_timed_wait_loop(void)
   FUN_000ed7b6();
   busy_wait_on_mode_flag(100);
   IO16(0x3c1f8) = 5000;
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 & 0xfe;
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 & 0xfd;
+  BITS8(0x2).b0 = 0;
+  BITS8(0x2).b1 = 0;
   set_three_byte_flags_000ecda8();
   IO8(0x3c1e7) = IO8(0x3c1e7) & 0xfb | 10;
   IO8(0x3c1f4) = 0;

@@ -28,15 +28,15 @@ void update_pair_with_mode_offsets(uint32_t param_1,byte param_2)
   uVar1 = IO16(0x3c562);
   cVar3 = '\0';
   cVar2 = '\0';
-  if ((IO8(0x3c4d2) & 0x10) == 0) {
-    if ((IO8(0x3c4d3) & 4) == 0) {
+  if ((BITS8(0x3c4d2).b4 == 0)) {
+    if ((BITS8(0x3c4d3).b2 == 0)) {
       IO8(0x3c564) = (byte)param_1;
       IO16(0x3c562) = uVar1;
       IO8(0x3c565) = param_2;
     }
     else {
-      if ((IO8(0x3c4d0) & 0x20) != 0) {
-        if ((IO8(0x3c3ba) == '\x02') || ((IO8(0x3c4df) & 8) != 0)) {
+      if ((BITS8(0x3c4d0).b5 != 0)) {
+        if ((IO8(0x3c3ba) == '\x02') || ((BITS8(0x3c4df).b3 != 0))) {
           cVar3 = '\0';
           cVar2 = IO8(0x3c480) - IO8(0x3c497);
         }
@@ -52,8 +52,8 @@ void update_pair_with_mode_offsets(uint32_t param_1,byte param_2)
       IO16(0x3c562) = IO16(0x3c58e);
       store_and_dispatch_event(__frv_reg_unset(4), __frv_reg_unset(5));
       IO16(0x3c562) = uVar1;
-      if ((IO8(0x3c4d0) & 0x20) != 0) {
-        if ((IO8(0x3c3ba) == '\x02') || ((IO8(0x3c4df) & 8) != 0)) {
+      if ((BITS8(0x3c4d0).b5 != 0)) {
+        if ((IO8(0x3c3ba) == '\x02') || ((BITS8(0x3c4df).b3 != 0))) {
           IO8(0x3c496) = IO8(0x3c564);
           IO8(0x3c497) = IO8(0x3c565) - cVar2;
           IO8(0x3c565) = IO8(0x3c497);
@@ -73,8 +73,8 @@ void update_pair_with_mode_offsets(uint32_t param_1,byte param_2)
     }
   }
   else {
-    if ((IO8(0x3c4d0) & 0x20) != 0) {
-      if ((IO8(0x3c3ba) == '\x02') || ((IO8(0x3c4df) & 8) != 0)) {
+    if ((BITS8(0x3c4d0).b5 != 0)) {
+      if ((IO8(0x3c3ba) == '\x02') || ((BITS8(0x3c4df).b3 != 0))) {
         cVar3 = '\0';
         cVar2 = IO8(0x3c480) - IO8(0x3c497);
       }
@@ -87,17 +87,17 @@ void update_pair_with_mode_offsets(uint32_t param_1,byte param_2)
         cVar2 = IO8(0x3c480) - IO8(0x3c497);
       }
     }
-    if ((IO8(0x3c4df) & 8) == 0) {
+    if ((BITS8(0x3c4df).b3 == 0)) {
       dispatch_mode_change_event(IO8(0x3c47d),IO8(0x3c480));
     }
     else {
       dispatch_mode_change_event(param_1,IO8(0x3c480));
     }
-    if ((IO8(0x3c4d3) & 4) != 0) {
+    if ((BITS8(0x3c4d3).b2 != 0)) {
       IO16(0x3c58e) = (ushort)IO8(0x3c564) + (ushort)IO8(0x3c565);
     }
-    if ((IO8(0x3c4d0) & 0x20) != 0) {
-      if ((IO8(0x3c3ba) == '\x02') || ((IO8(0x3c4df) & 8) != 0)) {
+    if ((BITS8(0x3c4d0).b5 != 0)) {
+      if ((IO8(0x3c3ba) == '\x02') || ((BITS8(0x3c4df).b3 != 0))) {
         IO8(0x3c496) = IO8(0x3c564);
         IO8(0x3c497) = IO8(0x3c565) - cVar2;
         IO8(0x3c565) = IO8(0x3c497);
@@ -114,7 +114,7 @@ void update_pair_with_mode_offsets(uint32_t param_1,byte param_2)
         IO8(0x3c565) = IO8(0x3c497);
       }
     }
-    IO8(0x3c4d2) = IO8(0x3c4d2) & 0xef;
+    BITS8(0x3c4d2).b4 = 0;
   }
   return;
 }

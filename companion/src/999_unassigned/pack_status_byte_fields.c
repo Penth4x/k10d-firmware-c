@@ -26,7 +26,7 @@ void pack_status_byte_fields(void)
   bVar2 = IO8(0x3c384) & 0xf;
   IO8(0x3c384) = bVar2 | IO8(0x3c471) << 4;
   if ((IO8(0x3c471) == 0) &&
-     ((((IO8(0x3c127) & 2) != 0 || ((IO8(0x3c127) & 1) != 0)) || (IO8(0x3c440) == 0x11)))) {
+     ((((BITS8(0x3c127).b1 != 0) || ((BITS8(0x3c127).b0 != 0))) || (IO8(0x3c440) == 0x11)))) {
     IO8(0x3c37c) = 1;
     IO8(0x3c384) = bVar2 | 0x10;
   }
@@ -63,7 +63,7 @@ void pack_status_byte_fields(void)
     break;
   case 10:
     cVar1 = '\n';
-    if ((IO8(0x3c129) & 1) != 0) {
+    if ((BITS8(0x3c129).b0 != 0)) {
       cVar1 = '\0';
     }
     break;
@@ -124,9 +124,9 @@ void pack_status_byte_fields(void)
   if (IO8(0x3c492) == 0xff) {
     IO8(0x3c38e) = IO8(0x3c38e) | 0x3f;
   }
-  if ((IO8(0x3c589) & 1) == 0) {
-    if ((IO8(0x3c193) & 1) == 0) {
-      if ((IO8(0x3c004) & 2) == 0) {
+  if ((BITS8(0x3c589).b0 == 0)) {
+    if ((BITS8(0x3c193).b0 == 0)) {
+      if ((BITS8(0x3c004).b1 == 0)) {
         IO8(0x3c38e) = IO8(0x3c38e) & 0x3f;
       }
       else {
@@ -143,7 +143,7 @@ void pack_status_byte_fields(void)
   if (IO8(0x3c440) == 1) {
     IO8(0x3c37b) = 0xf3;
   }
-  else if ((IO8(0x3c440) == 8) && ((IO8(0x3c4df) & 8) != 0)) {
+  else if ((IO8(0x3c440) == 8) && ((BITS8(0x3c4df).b3 != 0))) {
     IO8(0x3c37b) = 0x9c;
   }
   else if ((IO8(0x3c440) == 0) || ((IO8(0x3c440) == 6 || (IO8(0x3c440) == 2)))) {

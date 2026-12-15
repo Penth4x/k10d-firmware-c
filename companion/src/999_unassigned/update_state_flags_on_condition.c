@@ -30,7 +30,7 @@ void update_state_flags_on_condition(void)
     }
     uVar1 = IO8(0x3c127);
     IO16(0x3c126) = IO16(0x3c126) | 0x200;
-    if ((IO8(0x3c107) & 0x20) != 0) {
+    if ((BITS8(0x3c107).b5 != 0)) {
       IO16(0x3c126) = CONCAT11(IO8(0x3c126),uVar1) | 0x400;
     }
   }

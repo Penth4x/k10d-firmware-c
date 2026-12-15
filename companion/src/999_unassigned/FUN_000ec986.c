@@ -14,9 +14,8 @@ void FUN_000ec986(void)
   write_masked_field_and_call_two_routines(0x1b,0);
   busy_wait_on_mode_flag(3);
   write_masked_field_and_call_two_routines(0x1b,0);
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
-  if ((((IO8(0x3c036) & 1) == 0) && ((IO8(0x3c58b) & 0x40) != 0)) && (IO8(0x3c493) != 0xff)) {
+  BITS8(0x0).b6 = 0;
+  if ((((BITS8(0x3c036).b0 == 0)) && ((BITS8(0x3c58b).b6 != 0))) && (IO8(0x3c493) != 0xff)) {
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 4;
     IO8(0x3c38c) = IO8(0x3c38c) | 4;

@@ -22,7 +22,7 @@ int dispatch_state_machine_000d52dc(void)
   int iVar1;
   int iVar2;
   
-  if (((IO8(0x3ce06) & 8) == 0) && ((IO8(0x3cbd4) & 0x80) != 0)) {
+  if (((BITS8(0x3ce06).b3 == 0)) && ((BITS8(0x3cbd4).b7 != 0))) {
     iVar1 = FUN_000d5358();
   }
   else {
@@ -36,7 +36,7 @@ int dispatch_state_machine_000d52dc(void)
         if (IO8(0x3cc95) < '\0') {
           iVar2 = -iVar2;
         }
-        if ((iVar2 < 3) && ((IO8(0x3cbef) & 0x20) == 0)) {
+        if ((iVar2 < 3) && ((BITS8(0x3cbef).b5 == 0))) {
           if ((IO8(0x3cb80) & 8) != 0) {
             iVar1 = FUN_000d5358();
           }

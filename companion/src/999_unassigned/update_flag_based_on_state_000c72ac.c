@@ -15,11 +15,11 @@
 void update_flag_based_on_state_000c72ac(void)
 
 {
-  if ((IO8(0x3c1eb) & 0x20) == 0) {
-    IO8(0x3c4d4) = IO8(0x3c4d4) & 0xf7;
+  if ((BITS8(0x3c1eb).b5 == 0)) {
+    BITS8(0x3c4d4).b3 = 0;
   }
-  else if ((IO8(0x3c4d4) & 8) == 0) {
-    IO8(0x3c4d4) = IO8(0x3c4d4) | 8;
+  else if ((BITS8(0x3c4d4).b3 == 0)) {
+    BITS8(0x3c4d4).b3 = 1;
     IO8(0x3c443) = IO8(0x3c440);
     IO8(0x3c494) = IO8(0x3c565);
   }

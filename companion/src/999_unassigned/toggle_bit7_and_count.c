@@ -17,15 +17,15 @@
 void toggle_bit7_and_count(void)
 
 {
-  if ((IO8(0x3c000) & 0x80) == 0) {
-    if ((((IO8(0x3c4d5) & 0x80) == 0) &&
-        (IO8(0x3c4d5) = IO8(0x3c4d5) | 0x80, (IO8(0x3c491) & 1) != 0)) &&
+  if ((BITS8(0x3c000).b7 == 0)) {
+    if ((((BITS8(0x3c4d5).b7 == 0)) &&
+        (IO8(0x3c4d5) = IO8(0x3c4d5) | 0x80, (BITS8(0x3c491).b0 != 0))) &&
        (IO8(0x3c4a2) = IO8(0x3c4a2) + 1, 3 < IO8(0x3c4a2))) {
       IO8(0x3c4a2) = 0;
     }
   }
   else {
-    IO8(0x3c4d5) = IO8(0x3c4d5) & 0x7f;
+    BITS8(0x3c4d5).b7 = 0;
   }
   return;
 }

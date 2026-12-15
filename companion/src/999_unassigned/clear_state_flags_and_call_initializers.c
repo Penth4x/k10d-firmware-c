@@ -20,8 +20,8 @@
 void clear_state_flags_and_call_initializers(void)
 
 {
-  IO8(0x3ce04) = IO8(0x3ce04) & 0x7f;
-  IO8(0x3ce01) = IO8(0x3ce01) & 0xef;
+  BITS8(0x3ce04).b7 = 0;
+  BITS8(0x3ce01).b4 = 0;
   FUN_000cd58c();
   FUN_000d19f0();
   clear_flag_bit_and_counter();

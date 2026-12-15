@@ -20,10 +20,10 @@ uint32_t check_and_set_state_flag_000e6376(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  if (((((IO8(0x3c066) & 1) == 0) && ((IO8(0x3c32c) & 2) != 0)) && ((IO8(0x3c067) & 2) == 0)) &&
-     ((((IO8(0x3c075) & 0xf) != 4 && ((IO8(0x3c067) & 0x10) == 0)) && ((IO8(0x3c075) & 0xf) != 0))))
+  if (((((BITS8(0x3c066).b0 == 0)) && ((BITS8(0x3c32c).b1 != 0))) && ((BITS8(0x3c067).b1 == 0))) &&
+     ((((IO8(0x3c075) & 0xf) != 4 && ((BITS8(0x3c067).b4 == 0))) && ((IO8(0x3c075) & 0xf) != 0))))
   {
-    IO8(0x3c066) = IO8(0x3c066) | 0x10;
+    BITS8(0x3c066).b4 = 1;
     uVar1 = 1;
   }
   return uVar1;

@@ -23,9 +23,9 @@ void set_flags_and_call_handler(int param_1, uint32_t param_x1)
   undefined1 uVar3;
   undefined1 uVar4;
   
-  IO8(0x3c4b9) = IO8(0x3c4b9) | 0x80;
-  IO8(0x3c4b7) = IO8(0x3c4b7) | 8;
-  IO8(0x3c4bb) = IO8(0x3c4bb) | 8;
+  BITS8(0x3c4b9).b7 = 1;
+  BITS8(0x3c4b7).b3 = 1;
+  BITS8(0x3c4bb).b3 = 1;
   if (IO8(0x3c3ac) == '\0') {
     uVar1 = ((uint8_t *)&DAT_000fab72)[param_1];
     uVar2 = ((uint8_t *)&DAT_000fab82)[param_1];
@@ -33,7 +33,7 @@ void set_flags_and_call_handler(int param_1, uint32_t param_x1)
     uVar4 = ((uint8_t *)&DAT_000faba2)[param_1];
     IO8(0x3c4b1) = IO8(0x3c4b1) | 7;
     IO8(0x3c4b5) = IO8(0x3c4b5) | 0x85;
-    IO8(0x3c4bd) = IO8(0x3c4bd) | 1;
+    BITS8(0x3c4bd).b0 = 1;
   }
   else {
     IO8(0x3c4b5) = IO8(0x3c4b5) | 0x87;
@@ -42,7 +42,7 @@ void set_flags_and_call_handler(int param_1, uint32_t param_x1)
     uVar2 = ((uint8_t *)&DAT_000fabc2)[param_1];
     uVar3 = ((uint8_t *)&DAT_000fabd2)[param_1];
     uVar4 = ((uint8_t *)&DAT_000fabe2)[param_1];
-    IO8(0x3c4b1) = IO8(0x3c4b1) | 1;
+    BITS8(0x3c4b1).b0 = 1;
   }
   update_four_byte_flags(uVar1,uVar2,uVar3,uVar4);
   return;

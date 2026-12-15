@@ -25,9 +25,9 @@ signed char read_bytes_if_enabled(uint param_1,uint8_t *param_2,short param_3)
   bool bVar4;
   
   bVar4 = false;
-  if ((IO8(0x3c127) & 0x20) != 0) {
+  if ((BITS8(0x3c127).b5 != 0)) {
     if ((param_1 < 0x3c) && (0x37 < param_1)) {
-      if (((IO8(0x3c127) & 0x40) != 0) && ((param_1 != 0x3b || ((IO8(0x3c114) & 4) != 0)))) {
+      if (((BITS8(0x3c127).b6 != 0)) && ((param_1 != 0x3b || ((BITS8(0x3c114).b2 != 0))))) {
         bVar4 = true;
       }
     }
@@ -35,7 +35,7 @@ signed char read_bytes_if_enabled(uint param_1,uint8_t *param_2,short param_3)
       bVar4 = true;
     }
     else {
-      bVar4 = (IO8(0x3c128) & 0x80) != 0;
+      bVar4 = (BITS8(0x3c128).b7 != 0);
     }
   }
   if (bVar4) {

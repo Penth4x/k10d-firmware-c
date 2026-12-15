@@ -27,13 +27,13 @@ uint compute_signed_offset_value_000d1668(void)
   
   iVar1 = 0;
   if ((ushort)((ushort)IO8(0x3ce12) << 1) < IO16(0x3cc30)) {
-    IO8(0x3ce05) = IO8(0x3ce05) & 0xf7;
+    BITS8(0x3ce05).b3 = 0;
   }
   else {
-    IO8(0x3ce05) = IO8(0x3ce05) | 8;
+    BITS8(0x3ce05).b3 = 1;
   }
   uVar2 = (uint)IO16(0x3cc6a);
-  if (((IO8(0x3ce05) & 2) != 0) || ((IO8(0x3ce02) & 0x80) != 0)) {
+  if (((BITS8(0x3ce05).b1 != 0)) || ((BITS8(0x3ce02).b7 != 0))) {
     FUN_000f7164();
     iVar1 = (uint)IO16(0x3ce1a) - (uint)IO16(0x3ce1c);
     iVar3 = iVar1;
@@ -45,7 +45,7 @@ uint compute_signed_offset_value_000d1668(void)
       IO8(0x3ce05) = IO8(0x3ce05) & 0xfb;
       uVar2 = uVar2 + iVar3;
     }
-    else if ((iVar1 == 3) && (IO8(0x3ce05) = IO8(0x3ce05) | 4, (IO8(0x3ce06) & 0x20) != 0)) {
+    else if ((iVar1 == 3) && (IO8(0x3ce05) = IO8(0x3ce05) | 4, (BITS8(0x3ce06).b5 != 0))) {
       uVar2 = iVar3 - uVar2;
     }
     else {
@@ -58,7 +58,7 @@ uint compute_signed_offset_value_000d1668(void)
     if ((IO8(0x3ce05) & 4) != 0) {
       IO16(0x3ce32) = -IO16(0x3cc6a);
     }
-    if (((int)uVar2 < 1) && ((IO8(0x3ce02) & 0x10) != 0)) {
+    if (((int)uVar2 < 1) && ((BITS8(0x3ce02).b4 != 0))) {
       uVar2 = 0;
     }
   }

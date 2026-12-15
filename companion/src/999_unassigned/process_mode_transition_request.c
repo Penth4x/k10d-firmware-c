@@ -30,25 +30,24 @@ uint32_t process_mode_transition_request(void)
   uVar3 = 0;
   if (((IO8(0x3c331) & 0x40) != 0) || ((IO8(0x3c075) & 0xf) == 4)) {
     IO8(0x3c331) = IO8(0x3c331) & 0xbf;
-    if ((IO8(0x3c00f) & 0x40) == 0) {
+    if ((BITS8(0x3c00f).b6 == 0)) {
       call_subroutine_with_arg_9();
     }
-    if (((IO8(0x3c02f) & 8) != 0) || ((IO8(0x3c003) & 0x10) == 0)) {
-      if (((IO8(0x3c036) & 1) == 0) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {
+    if (((BITS8(0x3c02f).b3 != 0)) || ((BITS8(0x3c003).b4 == 0))) {
+      if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {
         call_d5642_with_100();
       }
-      if ((IO8(0x3ce01) & 1) != 0) {
+      if ((BITS8(0x3ce01).b0 != 0)) {
         clear_bit1_of_dat_0003ce01();
       }
       set_flag_and_call_helper_000d014c();
       call_subroutine_with_0x40();
       IO8(0x3c214) = IO8(0x3c214) | 1;
-      IO8(0x3c066) = IO8(0x3c066) | 0x40;
-      IO8(0x3c07e) = IO8(0x3c07e) & 0xfd;
+      BITS8(0x3c066).b6 = 1;
+      BITS8(0x3c07e).b1 = 0;
       initialize_state_block(1000);
       run_timed_polling_loop();
-      bVar1 = IO8(0x2);
-      IO8(0x2) = bVar1 & 0xfe;
+      BITS8(0x2).b0 = 0;
       run_five_iteration_state_loop();
       bVar1 = IO8(0x2);
       IO8(0x2) = bVar1 & 0xfd;

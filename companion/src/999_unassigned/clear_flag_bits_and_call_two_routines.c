@@ -18,13 +18,13 @@
 void clear_flag_bits_and_call_two_routines(void)
 
 {
-  if ((IO8(0x3c022) & 1) == 0) {
-    IO8(0x3c58c) = IO8(0x3c58c) & 0xfe;
+  if ((BITS8(0x3c022).b0 == 0)) {
+    BITS8(0x3c58c).b0 = 0;
     IO8(0x3c58b) = IO8(0x3c58b) & 0xe9;
-    IO8(0x3c18e) = IO8(0x3c18e) & 0xfe;
+    BITS8(0x3c18e).b0 = 0;
   }
-  if ((IO8(0x3c036) & 1) == 0) {
-    IO8(0x3c58c) = IO8(0x3c58c) & 0xfe;
+  if ((BITS8(0x3c036).b0 == 0)) {
+    BITS8(0x3c58c).b0 = 0;
   }
   set_bit1_of_dat_0003c4b3();
   set_bit2_of_dat_0003c4bf();

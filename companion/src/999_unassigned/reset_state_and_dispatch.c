@@ -18,7 +18,7 @@
 void reset_state_and_dispatch(void)
 
 {
-  if ((IO8(0x3f282) & 0x80) == 0) {
+  if ((BITS8(0x3f282).b7 == 0)) {
     IO8(0x3cc6f) = IO8(0x3cc6e);
   }
   else {

@@ -22,7 +22,7 @@ void process_flagged_buffer_groups(void)
   int iVar2;
   int iStack_1c;
   
-  IO8(0x3cbef) = IO8(0x3cbef) | 0x80;
+  BITS8(0x3cbef).b7 = 1;
   iVar1 = 0;
   iStack_1c = 4;
   iVar2 = 0;

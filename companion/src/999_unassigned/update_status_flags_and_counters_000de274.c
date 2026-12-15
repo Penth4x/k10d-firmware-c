@@ -26,7 +26,7 @@ void update_status_flags_and_counters_000de274(int param_1)
   IO16(0x3c884) = unsigned_divide(param_1 + 500,1000);
   increment_capped_counter();
   toggle_bit6_based_on_counter();
-  IO8(0x3f55e) = IO8(0x3f55e) | 1;
+  BITS8(0x3f55e).b0 = 1;
   bVar1 = IO8(0x3c804) | 4;
   if (IO16(0x3c89e) < 10) {
     bVar1 = IO8(0x3c804) & 0xfb;
@@ -35,7 +35,7 @@ void update_status_flags_and_counters_000de274(int param_1)
   if (IO16(0x3c89e) != 0xffff) {
     IO16(0x3c89e) = IO16(0x3c89e) + 1;
   }
-  if ((IO8(0x3c1ed) & 2) == 0) {
+  if ((BITS8(0x3c1ed).b1 == 0)) {
     IO8(0x3f55f) = 0;
     IO8(0x3c80f) = IO8(0x3c80f) & 0xdf;
   }
@@ -81,7 +81,7 @@ void update_status_flags_and_counters_000de274(int param_1)
     IO8(0x3c800) = IO8(0x3c800) & 0xf9 | 1;
   }
   dispatch_state_machine_000de49c();
-  IO8(0x3f55e) = IO8(0x3f55e) & 0xfe;
+  BITS8(0x3f55e).b0 = 0;
   IO8(0x3c804) = IO8(0x3c804) & 0xf9;
   return;
 }

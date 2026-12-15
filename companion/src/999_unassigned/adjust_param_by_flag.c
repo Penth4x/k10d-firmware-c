@@ -22,11 +22,11 @@ uint adjust_param_by_flag(uint param_1)
   undefined4 uVar1;
   
   if (IO8(0x3c444) == '\0') {
-    if ((IO8(0x3c127) & 8) != 0) {
+    if ((BITS8(0x3c127).b3 != 0)) {
       param_1 = (IO8(0x3c576) + 8) * 3 >> 3;
     }
   }
-  else if ((IO8(0x3c444) == '\x02') && ((IO8(0x3c127) & 8) != 0)) {
+  else if ((IO8(0x3c444) == '\x02') && ((BITS8(0x3c127).b3 != 0))) {
     uVar1 = compute_centered_offset();
     param_1 = divide_two_integers(uVar1,4);
   }

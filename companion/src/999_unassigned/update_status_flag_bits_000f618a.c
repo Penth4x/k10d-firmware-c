@@ -20,49 +20,49 @@
 void update_status_flag_bits_000f618a(void)
 
 {
-  IO8(0x3c4db) = IO8(0x3c4db) & 0xf7;
-  if ((IO8(0x3f326) & 4) == 0) {
-    if ((IO8(0x3c410) & 0x40) == 0) {
+  BITS8(0x3c4db).b3 = 0;
+  if ((BITS8(0x3f326).b2 == 0)) {
+    if ((BITS8(0x3c410).b6 == 0)) {
       if ((IO8(0x3c483) < 0x30) || (IO8(0x3c3b0) != '\x01')) {
         if ((IO8(0x3c483) < 0x38) || (IO8(0x3c3b0) != '\x02')) {
           if ((IO8(0x3c483) < 0x40) || (IO8(0x3c3b0) != '\x03')) {
             if ((0x47 < IO8(0x3c483)) && (IO8(0x3c3b0) == '\x04')) {
               IO8(0x3c4db) = IO8(0x3c4db) | 8;
-              if ((IO8(0x3f327) & 1) == 0) {
-                IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+              if ((BITS8(0x3f327).b0 == 0)) {
+                BITS8(0x3c4bb).b0 = 1;
               }
               else {
-                IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+                BITS8(0x3c4b8).b1 = 1;
               }
             }
           }
           else {
             IO8(0x3c4db) = IO8(0x3c4db) | 8;
-            if ((IO8(0x3f327) & 1) == 0) {
-              IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+            if ((BITS8(0x3f327).b0 == 0)) {
+              BITS8(0x3c4bb).b0 = 1;
             }
             else {
-              IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+              BITS8(0x3c4b8).b1 = 1;
             }
           }
         }
         else {
           IO8(0x3c4db) = IO8(0x3c4db) | 8;
-          if ((IO8(0x3f327) & 1) == 0) {
-            IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+          if ((BITS8(0x3f327).b0 == 0)) {
+            BITS8(0x3c4bb).b0 = 1;
           }
           else {
-            IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+            BITS8(0x3c4b8).b1 = 1;
           }
         }
       }
       else {
         IO8(0x3c4db) = IO8(0x3c4db) | 8;
-        if ((IO8(0x3f327) & 1) == 0) {
-          IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+        if ((BITS8(0x3f327).b0 == 0)) {
+          BITS8(0x3c4bb).b0 = 1;
         }
         else {
-          IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+          BITS8(0x3c4b8).b1 = 1;
         }
       }
     }
@@ -72,47 +72,47 @@ void update_status_flag_bits_000f618a(void)
       if ((IO8(0x3c566) < 0x38) || (IO8(0x3c3b0) != '\x02')) {
         if ((IO8(0x3c566) < 0x40) || (IO8(0x3c3b0) != '\x03')) {
           if ((0x47 < IO8(0x3c566)) && (IO8(0x3c3b0) == '\x04')) {
-            if ((IO8(0x3f327) & 1) == 0) {
-              IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+            if ((BITS8(0x3f327).b0 == 0)) {
+              BITS8(0x3c4bb).b0 = 1;
             }
             else {
-              IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+              BITS8(0x3c4b8).b1 = 1;
             }
             clear_flag_bit_based_on_state();
           }
         }
         else {
-          if ((IO8(0x3f327) & 1) == 0) {
-            IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+          if ((BITS8(0x3f327).b0 == 0)) {
+            BITS8(0x3c4bb).b0 = 1;
           }
           else {
-            IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+            BITS8(0x3c4b8).b1 = 1;
           }
           clear_flag_bit_based_on_state();
         }
       }
       else {
-        if ((IO8(0x3f327) & 1) == 0) {
-          IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+        if ((BITS8(0x3f327).b0 == 0)) {
+          BITS8(0x3c4bb).b0 = 1;
         }
         else {
-          IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+          BITS8(0x3c4b8).b1 = 1;
         }
         clear_flag_bit_based_on_state();
       }
     }
     else {
-      if ((IO8(0x3f327) & 1) == 0) {
-        IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+      if ((BITS8(0x3f327).b0 == 0)) {
+        BITS8(0x3c4bb).b0 = 1;
       }
       else {
-        IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+        BITS8(0x3c4b8).b1 = 1;
       }
       clear_flag_bit_based_on_state();
     }
-    if (((((IO8(0x3c410) & 0x40) != 0) && (IO8(0x3c440) != '\x06')) && (IO8(0x3c440) != '\a')) &&
-       ((IO8(0x3c028) & 2) == 0)) {
-      if ((IO8(0x3f327) & 1) == 0) {
+    if (((((BITS8(0x3c410).b6 != 0)) && (IO8(0x3c440) != '\x06')) && (IO8(0x3c440) != '\a')) &&
+       ((BITS8(0x3c028).b1 == 0))) {
+      if ((BITS8(0x3f327).b0 == 0)) {
         IO8(0x3c4bb) = IO8(0x3c4bb) & 0xfe;
       }
       else {

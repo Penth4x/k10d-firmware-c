@@ -21,7 +21,7 @@ void update_state_variables_on_mode_change(void)
 {
   undefined2 uStack_1a;
   
-  if ((IO8(0x3f324) & 0x80) == 0) {
+  if ((BITS8(0x3f324).b7 == 0)) {
     uStack_1a = 0x40;
   }
   else {
@@ -49,10 +49,10 @@ void update_state_variables_on_mode_change(void)
     IO8(0x3c488) = clamp_value_to_range_000d9ac0(IO8(0x3c488),0x20,uStack_1a);
   }
   if ((IO8(0x3c3ac) & 1) == 0) {
-    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xdf;
+    BITS8(0x3c4d5).b5 = 0;
   }
   else {
-    IO8(0x3c4d5) = IO8(0x3c4d5) | 0x20;
+    BITS8(0x3c4d5).b5 = 1;
   }
   return;
 }

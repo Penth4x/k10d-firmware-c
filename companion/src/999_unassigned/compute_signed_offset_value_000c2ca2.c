@@ -22,8 +22,8 @@ void compute_signed_offset_value_000c2ca2(void)
 {
   signed char cVar1;
   
-  if (((IO8(0x3c127) & 8) == 0) && ((IO8(0x3c126) & 2) == 0)) {
-    if ((IO8(0x3c127) & 4) == 0) {
+  if (((BITS8(0x3c127).b3 == 0)) && ((BITS8(0x3c126).b1 == 0))) {
+    if ((BITS8(0x3c127).b2 == 0)) {
       IO8(0x3c560) = '\0';
     }
     else {

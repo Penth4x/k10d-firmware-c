@@ -20,8 +20,8 @@ uint clamp_and_store_offset(int param_1)
   uint uVar2;
   
   uVar2 = (uint)IO8(0x3f478);
-  if (((IO8(0x3ce01) & 1) != 0) ||
-     ((uVar1 = 0, (IO8(0x3ce06) & 2) != 0 && ((IO8(0x3ce06) & 0x20) == 0)))) {
+  if (((BITS8(0x3ce01).b0 != 0)) ||
+     ((uVar1 = 0, (BITS8(0x3ce06).b1 != 0) && ((BITS8(0x3ce06).b5 == 0))))) {
     uVar1 = param_1 - IO8(0x3cd5e);
     if ((int)uVar2 < param_1 - IO8(0x3cd5e)) {
       uVar1 = uVar2;

@@ -57,10 +57,10 @@ void compute_max_pair_diff(void)
     iVar6 = iVar6 + -1;
   } while (iVar6 != 0);
   if (IO8(0x3f405) < uVar1) {
-    IO8(0x3cb80) = IO8(0x3cb80) | 4;
+    BITS8(0x3cb80).b2 = 1;
   }
   else {
-    IO8(0x3cb80) = IO8(0x3cb80) & 0xfb;
+    BITS8(0x3cb80).b2 = 0;
   }
   IO8(0x3ccd6) = (signed char)iVar7;
   IO16(0x3ccd8) = (short)uVar1;

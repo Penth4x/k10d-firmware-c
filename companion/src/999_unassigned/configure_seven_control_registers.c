@@ -23,19 +23,14 @@ void configure_seven_control_registers(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xb);
-  IO8(0xb) = bVar1 | 1;
-  bVar1 = IO8(0xb);
-  IO8(0xb) = bVar1 & 0xfd;
+  BITS8(0xb).b0 = 1;
+  BITS8(0xb).b1 = 0;
   bVar1 = IO8(0x4);
   IO8(0x4) = bVar1 & 0x8f | 0x30;
   initialize_three_byte_state();
-  bVar1 = IO8(0x13e);
-  IO8(0x13e) = bVar1 | 0x80;
-  bVar1 = IO8(0x13e);
-  IO8(0x13e) = bVar1 | 0x40;
-  bVar1 = IO8(0x6);
-  IO8(0x6) = bVar1 | 0x40;
+  BITS8(0x13e).b7 = 1;
+  BITS8(0x13e).b6 = 1;
+  BITS8(0x6).b6 = 1;
   busy_wait_on_mode_flag(0x75);
   bVar1 = IO8(0x4);
   while ((bVar1 & 8) != 0) {
@@ -86,8 +81,7 @@ void configure_seven_control_registers(void)
   IO8(0x4) = bVar1 & 0x8f | 0x30;
   IO16(0x3c65c) = IO16(0x82);
   IO16(0x3c65e) = IO16(0x88);
-  bVar1 = IO8(0xb);
-  IO8(0xb) = bVar1 & 0xfe;
+  BITS8(0xb).b0 = 0;
   bVar1 = IO8(0xb);
   IO8(0xb) = bVar1 & 0xfd;
   return;

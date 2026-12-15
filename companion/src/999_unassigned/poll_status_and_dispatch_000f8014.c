@@ -25,8 +25,7 @@ int poll_status_and_dispatch_000f8014(void)
   
   iVar3 = 0;
   __DI();
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 2) != 0) {
     bVar1 = IO8(0x5);
@@ -46,8 +45,7 @@ int poll_status_and_dispatch_000f8014(void)
     while ((bVar1 & 2) == 0) {
       bVar1 = IO8(0x5);
     }
-    bVar1 = IO8(0xa);
-    IO8(0xa) = bVar1 | 0x80;
+    BITS8(0xa).b7 = 1;
     if (bVar4) {
       store_byte_and_constant(0x3d08);
       bVar1 = IO8(0x5);
@@ -85,8 +83,7 @@ int poll_status_and_dispatch_000f8014(void)
       while ((bVar1 & 2) == 0) {
         bVar1 = IO8(0x5);
       }
-      bVar1 = IO8(0xa);
-      IO8(0xa) = bVar1 | 0x80;
+      BITS8(0xa).b7 = 1;
       bVar1 = IO8(0x5);
       while ((bVar1 & 2) != 0) {
         bVar1 = IO8(0x5);

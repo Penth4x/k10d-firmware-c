@@ -26,14 +26,14 @@ byte tick_state_machine(void)
   iVar2 = compute_state_index_value();
   if (((((sVar1 == 0) || (IO16(0x3cc6a) < (ushort)((IO8(0x3c107) & 0xf) << 2))) ||
        ((short)IO16(0x3ce36) < 1)) ||
-      (((IO8(0x3ce02) & 0x10) != 0 && (IO16(0x3ce36) < IO16(0x3ce30))))) ||
-     (((IO8(0x3ce02) & 0x20) != 0 && (IO16(0x3ce30) < IO16(0x3ce36))))) {
+      (((BITS8(0x3ce02).b4 != 0) && (IO16(0x3ce36) < IO16(0x3ce30))))) ||
+     (((BITS8(0x3ce02).b5 != 0) && (IO16(0x3ce30) < IO16(0x3ce36))))) {
     IO16(0x3ce36) = IO16(0x3ce30);
     IO8(0x3ce05) = IO8(0x3ce05) & 0x7f;
   }
   IO8(0x3ce2e) = IO8(0x3ce2e) + -1;
   if ((IO8(0x3ce2e) == '\0') || ((IO8(0x3ce2f) != '\0' && ((IO8(0x3ce05) & 0x80) != 0)))) {
-    if ((iVar2 < 0) && (((IO8(0x3c128) & 0x40) != 0 || ((IO8(0x3ce05) & 8) != 0)))) {
+    if ((iVar2 < 0) && (((BITS8(0x3c128).b6 != 0) || ((IO8(0x3ce05) & 8) != 0)))) {
       IO8(0x3ce2e) = '\x01';
     }
     else {
@@ -49,7 +49,7 @@ byte tick_state_machine(void)
     IO8(0x3ce05) = IO8(0x3ce05) & 0x7f;
     if (-1 < iVar2) {
       IO8(0x3ce05) = IO8(0x3ce05) | 0x80;
-      IO8(0x3ce08) = IO8(0x3ce08) | 0x10;
+      BITS8(0x3ce08).b4 = 1;
     }
   }
   return IO8(0x3ce05) & 1;

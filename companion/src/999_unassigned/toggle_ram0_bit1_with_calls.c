@@ -19,8 +19,7 @@ void toggle_ram0_bit1_with_calls(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xfd;
+  BITS8(0x0).b1 = 0;
   busy_wait_on_mode_flag(0x13);
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 2;

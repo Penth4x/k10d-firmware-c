@@ -26,12 +26,12 @@ uint accumulate_and_flush_counters(uint param_1)
   int iVar2;
   
   IO16(0x3ce7a) = IO16(0x3ce7a) + (short)param_1;
-  if (((IO8(0x3ce7e) & 1) == 0) && ((IO8(0x3ce09) & 0x40) == 0)) {
+  if (((BITS8(0x3ce7e).b0 == 0)) && ((BITS8(0x3ce09).b6 == 0))) {
     update_state_flags_and_status_byte((uint)IO16(0x3ce7a) << 2);
     IO16(0x3ce7a) = 0;
   }
   sVar1 = (short)(param_1 >> 8);
-  if ((IO8(0x3f55e) & 0x20) == 0) {
+  if ((BITS8(0x3f55e).b5 == 0)) {
     IO16(0x3ce7c) = 0;
   }
   else {
@@ -42,8 +42,8 @@ uint accumulate_and_flush_counters(uint param_1)
   if ((IO8(0x3ce01) & 1) == 0) {
     if ((IO8(0x3ce01) & 2) != 0) {
       iVar2 = IO8(0x3ce21) - param_1;
-      if ((((iVar2 < 1) && (iVar2 = 0, (IO8(0x3ce06) & 1) == 0)) && ((IO8(0x3ce05) & 1) == 0)) &&
-         ((IO8(0x3ce07) & 8) == 0)) {
+      if ((((iVar2 < 1) && (iVar2 = 0, (BITS8(0x3ce06).b0 == 0))) && ((BITS8(0x3ce05).b0 == 0))) &&
+         ((BITS8(0x3ce07).b3 == 0))) {
         FUN_000cc6d6();
       }
       IO8(0x3ce21) = (byte)iVar2;
@@ -52,7 +52,7 @@ uint accumulate_and_flush_counters(uint param_1)
   else {
     IO16(0x3ce22) = IO16(0x3ce22) + sVar1;
   }
-  if ((IO8(0x3ce08) & 2) != 0) {
+  if ((BITS8(0x3ce08).b1 != 0)) {
     iVar2 = IO8(0x3ce17) - param_1;
     if (iVar2 < 0) {
       iVar2 = 0;

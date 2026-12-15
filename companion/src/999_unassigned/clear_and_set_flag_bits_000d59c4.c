@@ -21,8 +21,7 @@ void clear_and_set_flag_bits_000d59c4(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x402);
-  IO8(0x402) = bVar1 & 0x7f;
+  BITS8(0x402).b7 = 0;
   bVar1 = IO8(0x3);
   IO8(0x3) = bVar1 & 0xfe | 2;
   bVar1 = IO8(0x403);
@@ -34,14 +33,10 @@ void clear_and_set_flag_bits_000d59c4(void)
   IO8(0xc7) = 0;
   IO8(0x451) = 0x1f;
   IO8(0x452) = 0x1f;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xbf;
-  bVar1 = IO8(0x40a);
-  IO8(0x40a) = bVar1 | 0x40;
-  bVar1 = IO8(0x42a);
-  IO8(0x42a) = bVar1 & 0xbf;
-  bVar1 = IO8(0x405);
-  IO8(0x405) = bVar1 & 0xfe;
+  BITS8(0xa).b6 = 0;
+  BITS8(0x40a).b6 = 1;
+  BITS8(0x42a).b6 = 0;
+  BITS8(0x405).b0 = 0;
   bVar1 = IO8(0xd3);
   IO8(0xd3) = bVar1 & 0xfc | 2;
   IO8(0x455) = 0x10;
@@ -54,8 +49,7 @@ void clear_and_set_flag_bits_000d59c4(void)
   IO16(0x3c33c) = 0;
   IO16(0x3c33e) = 0;
   IO8(0x3c321) = 0;
-  bVar1 = IO8(0xd0);
-  IO8(0xd0) = bVar1 & 0xfe;
+  BITS8(0xd0).b0 = 0;
   bVar1 = IO8(0xd1);
   IO8(0xd1) = bVar1 | 1;
   return;

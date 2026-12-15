@@ -22,7 +22,7 @@ void run_event_dispatch_loop(void)
 {
   int iVar1;
   
-  IO8(0x3c1ec) = IO8(0x3c1ec) | 1;
+  BITS8(0x3c1ec).b0 = 1;
   rotate_and_average_four_values();
   rotate_and_average_three_values();
   FUN_000cb63e();
@@ -32,7 +32,7 @@ void run_event_dispatch_loop(void)
     FUN_000ccb24();
     iVar1 = poll_status_and_clear_flags(IO8(0x3ce10));
     if (iVar1 == 0) {
-      if ((IO8(0x3ce00) & 0x40) == 0) {
+      if ((BITS8(0x3ce00).b6 == 0)) {
         dispatch_state_transition_000cb9f0();
       }
       else {
@@ -40,7 +40,7 @@ void run_event_dispatch_loop(void)
       }
       update_status_flags_000ce11e(0);
     }
-  } while ((IO8(0x3ce08) & 1) == 0);
+  } while ((BITS8(0x3ce08).b0 == 0));
   set_two_globals_to_constants();
   return;
 }

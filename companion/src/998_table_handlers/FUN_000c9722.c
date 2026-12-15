@@ -11,7 +11,7 @@ void FUN_000c9722(void)
   IO8(0x3c395) = IO8(0x3c284);
   IO8(0x3c396) = IO8(0x3c285);
   if ((IO8(0x3c285) & 0x40) != 0) {
-    IO8(0x3c4dd) = IO8(0x3c4dd) | 4;
+    BITS8(0x3c4dd).b2 = 1;
   }
   return;
 }

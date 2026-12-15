@@ -67,10 +67,9 @@ void dispatch_pending_event_flags_000d6e60(void)
       FUN_000d62b6();
     }
   }
-  if ((((IO8(0x3c336) & 2) != 0) && (IO8(0x3c336) = IO8(0x3c336) & 0xfd, (IO8(0x3c126) & 0x20) != 0)
-      ) && ((IO8(0x3c143) & 0x40) != 0)) {
-    bVar1 = IO8(0xa);
-    IO8(0xa) = bVar1 & 0x7f;
+  if ((((IO8(0x3c336) & 2) != 0) && (IO8(0x3c336) = IO8(0x3c336) & 0xfd, (BITS8(0x3c126).b5 != 0))
+      ) && ((BITS8(0x3c143).b6 != 0))) {
+    BITS8(0xa).b7 = 0;
     call_d5afc_with_0xa9();
     iVar2 = poll_and_store_byte_stream();
     if (iVar2 == 0) {
@@ -81,8 +80,7 @@ void dispatch_pending_event_flags_000d6e60(void)
       else {
         wait_and_copy_byte_to_dat(0);
       }
-      bVar1 = IO8(0xa);
-      IO8(0xa) = bVar1 & 0x7f;
+      BITS8(0xa).b7 = 0;
       bVar1 = IO8(0x5);
       while ((bVar1 & 2) != 0) {
         bVar1 = IO8(0x1);
@@ -111,7 +109,7 @@ void dispatch_pending_event_flags_000d6e60(void)
       }
       FUN_000d5fbe();
       initialize_buffer_pair();
-      IO8(0x3f3f2) = IO8(0x3f3f2) & 0xfd;
+      BITS8(0x3f3f2).b1 = 0;
       copy_two_byte_value();
     }
   }

@@ -29,7 +29,7 @@ signed char read_bytes_until_flag(uint8_t *param_1,short param_2)
     param_2 = param_2 + -1;
     if (param_2 == 0) break;
   } while (IO8(0x3c122) == '\0');
-  if (((IO8(0x3c128) & 0x80) == 0) || (IO8(0x3c121) < 0xf0)) {
+  if (((BITS8(0x3c128).b7 == 0)) || (IO8(0x3c121) < 0xf0)) {
     poll_status_flag_and_set_ready();
   }
   else {

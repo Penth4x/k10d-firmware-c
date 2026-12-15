@@ -22,7 +22,7 @@ bool toggle_bit7_based_on_flag(void)
     IO8(0x3c018) = IO8(0x3c018) | 0x80;
   }
   else {
-    IO8(0x3c018) = IO8(0x3c018) & 0x7f;
+    BITS8(0x3c018).b7 = 0;
   }
   return IO16(0x3f3f0) == 0xa55a;
 }

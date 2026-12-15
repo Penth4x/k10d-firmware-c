@@ -18,7 +18,7 @@
 void select_and_store_value_000c3b8e(void)
 
 {
-  if ((IO8(0x3c4d0) & 0x20) == 0) {
+  if ((BITS8(0x3c4d0).b5 == 0)) {
     IO8(0x3c564) = clamp_value_to_max(IO8(0x3c47d));
   }
   else {

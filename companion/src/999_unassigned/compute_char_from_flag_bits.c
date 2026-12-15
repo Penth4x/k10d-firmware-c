@@ -27,8 +27,8 @@ void compute_char_from_flag_bits(void)
       IO8(0x3c575) = (signed char)((IO8(0x3c11e) & 0x30) >> 4) + IO8(0x3c575);
     }
   }
-  else if ((IO8(0x3c582) & 1) == 0) {
-    if ((IO8(0x3c582) & 2) != 0) {
+  else if ((BITS8(0x3c582).b0 == 0)) {
+    if ((BITS8(0x3c582).b1 != 0)) {
       IO8(0x3c575) = 'R';
     }
   }

@@ -8,7 +8,7 @@
 
 void FUN_000f117e(void)
 {
-  if ((IO8(0x3c338) & 1) != 0) {
+  if ((BITS8(0x3c338).b0 != 0)) {
     iterate_over_counted_items();
     IO8(0x3c338) = IO8(0x3c338) & 0xfe;
     FUN_000d6326();

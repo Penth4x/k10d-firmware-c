@@ -26,18 +26,18 @@ void check_counter_delta_and_set_flags(int param_1)
   iVar1 = ((uint)IO16(0x3c58e) - (uint)IO8(0x3c564)) - (uint)IO8(0x3c565);
   if ((2 < iVar1) || (iVar1 < -2)) {
     if (param_1 == 1) {
-      IO8(0x3c580) = IO8(0x3c580) | 4;
+      BITS8(0x3c580).b2 = 1;
     }
     else if (param_1 == 2) {
-      IO8(0x3c580) = IO8(0x3c580) | 8;
+      BITS8(0x3c580).b3 = 1;
     }
     else {
       IO8(0x3c580) = IO8(0x3c580) | 0xc;
     }
   }
   if (param_1 == 1) {
-    if ((IO8(0x3c58a) & 8) != 0) {
-      IO8(0x3c58a) = IO8(0x3c58a) | 0x10;
+    if ((BITS8(0x3c58a).b3 != 0)) {
+      BITS8(0x3c58a).b4 = 1;
       IO8(0x3c564) = (signed char)IO16(0x3c58e) - IO8(0x3c565);
       update_state_pointer();
     }

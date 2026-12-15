@@ -23,14 +23,10 @@ uint wait_for_bit6_and_return_word(void)
   undefined2 uVar2;
   undefined2 uVar3;
   
-  bVar1 = IO8(0x79);
-  IO8(0x79) = bVar1 | 0x80;
-  bVar1 = IO8(0x79);
-  IO8(0x79) = bVar1 | 2;
-  bVar1 = IO8(0x85);
-  IO8(0x85) = bVar1 | 0x80;
-  bVar1 = IO8(0x85);
-  IO8(0x85) = bVar1 | 2;
+  BITS8(0x79).b7 = 1;
+  BITS8(0x79).b1 = 1;
+  BITS8(0x85).b7 = 1;
+  BITS8(0x85).b1 = 1;
   bVar1 = IO8(0x79);
   while ((bVar1 & 0x40) == 0) {
     bVar1 = IO8(0x79);

@@ -23,8 +23,8 @@ uint32_t check_unknown_flag_condition(void)
   
   uVar2 = 0;
   if (((IO8(0x3c447) == '\x01') &&
-      ((((IO8(0x3c440) == '\b' || (IO8(0x3c440) == '\x11')) || ((IO8(0x3c4d1) & 8) != 0)) ||
-       ((IO8(0x3c4d0) & 0x40) != 0)))) && (bVar1 = IO8(0x1), (bVar1 & 2) == 0)) {
+      ((((IO8(0x3c440) == '\b' || (IO8(0x3c440) == '\x11')) || ((BITS8(0x3c4d1).b3 != 0))) ||
+       ((BITS8(0x3c4d0).b6 != 0))))) && (bVar1 = IO8(0x1), (bVar1 & 2) == 0)) {
     uVar2 = 1;
   }
   return uVar2;

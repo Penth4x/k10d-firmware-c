@@ -13,21 +13,20 @@ void FUN_000cc938(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3c128) & 0x40) == 0) {
+  if ((BITS8(0x3c128).b6 == 0)) {
     IO8(0xd7) = 0x17;
     IO16(0xee) = 0x31;
-    if (((IO8(0x3ce05) & 1) != 0) && (IO16(0x3ce24) = IO16(0x3ce30), (IO8(0x3ce05) & 0x10) != 0)) {
+    if (((BITS8(0x3ce05).b0 != 0)) && (IO16(0x3ce24) = IO16(0x3ce30), (BITS8(0x3ce05).b4 != 0))) {
       IO16(0x3ce24) = IO16(0x3ce30) >> 2;
     }
-    if ((IO8(0x3ce01) & 4) == 0) {
+    if ((BITS8(0x3ce01).b2 == 0)) {
       IO16(0x3ce2a) = extract_shifted_nibble();
     }
     update_byte_flags_and_counters(0);
-    bVar1 = IO8(0xd0);
-    IO8(0xd0) = bVar1 & 0xdf;
+    BITS8(0xd0).b5 = 0;
     bVar1 = IO8(0xd1);
     IO8(0xd1) = bVar1 | 0x20;
-    IO8(0x3ce03) = IO8(0x3ce03) | 4;
+    BITS8(0x3ce03).b2 = 1;
   }
   return;
 }

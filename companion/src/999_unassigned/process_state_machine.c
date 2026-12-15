@@ -19,7 +19,7 @@
 void process_state_machine(void)
 
 {
-  if ((IO8(0x3c1e7) & 4) == 0) {
+  if ((BITS8(0x3c1e7).b2 == 0)) {
     update_timer_state_flags_000efbec();
     switch(IO8(0x3c1fe)) {
     case 0:

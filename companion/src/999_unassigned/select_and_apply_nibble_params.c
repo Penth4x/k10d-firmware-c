@@ -27,22 +27,22 @@ void select_and_apply_nibble_params(void)
   uint uVar6;
   uint uVar7;
   
-  if ((IO8(0x3f324) & 0x80) == 0) {
+  if ((BITS8(0x3f324).b7 == 0)) {
     uVar4 = 0x40;
   }
   else {
     uVar4 = 0x48;
   }
-  if ((IO8(0x3f327) & 1) == 0) {
-    IO8(0x3c4bb) = IO8(0x3c4bb) | 1;
+  if ((BITS8(0x3f327).b0 == 0)) {
+    BITS8(0x3c4bb).b0 = 1;
   }
   else {
-    IO8(0x3c4b8) = IO8(0x3c4b8) | 2;
+    BITS8(0x3c4b8).b1 = 1;
   }
-  if (((IO8(0x3c022) & 1) != 0) ||
-     ((IO8(0x3c440) != '\a' && (((IO8(0x3c4db) & 0x20) == 0 || ((IO8(0x3c410) & 0x40) == 0)))))) {
+  if (((BITS8(0x3c022).b0 != 0)) ||
+     ((IO8(0x3c440) != '\a' && (((BITS8(0x3c4db).b5 == 0) || ((BITS8(0x3c410).b6 == 0))))))) {
     uVar2 = IO8(0x3c566);
-    if ((IO8(0x3c022) & 1) == 0) {
+    if ((BITS8(0x3c022).b0 == 0)) {
       uVar2 = IO8(0x3c483);
     }
     uVar3 = clamp_value_to_range_000d9ac0(uVar2,0x20,uVar4);
@@ -72,16 +72,16 @@ void select_and_apply_nibble_params(void)
       uVar5 = (uint)(uVar1 >> 0xc);
     }
     if (IO8(0x3c440) == '\x06') {
-      if (((((IO8(0x3c580) & 8) != 0) || ((IO8(0x3c58b) & 0x20) != 0)) ||
-          (((IO8(0x3c580) & 4) != 0 || (((IO8(0x3c581) & 2) != 0 || ((IO8(0x3c581) & 1) != 0))))))
-         && ((IO8(0x3c028) & 2) == 0)) {
+      if (((((BITS8(0x3c580).b3 != 0)) || ((BITS8(0x3c58b).b5 != 0))) ||
+          (((BITS8(0x3c580).b2 != 0) || (((BITS8(0x3c581).b1 != 0) || ((BITS8(0x3c581).b0 != 0)))))))
+         && ((BITS8(0x3c028).b1 == 0))) {
         uVar3 = DAT_000fa940 & 0xf;
         uVar7 = DAT_000fa940 >> 4 & 0xf;
         uVar6 = DAT_000fa940 >> 8 & 0xf;
         uVar5 = (uint)(DAT_000fa940 >> 0xc);
       }
     }
-    else if ((IO8(0x3c4db) & 2) != 0) {
+    else if ((BITS8(0x3c4db).b1 != 0)) {
       if (IO8(0x3c4a6) < 9) {
         uVar3 = 0xd;
         uVar7 = 0xd;
@@ -89,7 +89,7 @@ void select_and_apply_nibble_params(void)
         uVar5 = 0xd;
       }
       else {
-        IO8(0x3c4db) = IO8(0x3c4db) & 0xfd;
+        BITS8(0x3c4db).b1 = 0;
         IO8(0x3c4a6) = 0;
       }
     }

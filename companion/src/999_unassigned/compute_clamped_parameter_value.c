@@ -34,8 +34,8 @@ void compute_clamped_parameter_value(void)
     IO8(0x3cd5c) = compute_scaled_bit_position(IO16(0x3cd50));
   }
   IO16(0x3cd52) = (undefined2)iVar2;
-  if (((((IO8(0x3f258) & 0x40) == 0) || ((IO8(0x3c101) & 4) == 0)) || ((IO8(0x3c128) & 0x40) != 0))
-     || (((IO8(0x3c114) & 4) == 0 && (IO8(0x3c11f) == 0)))) {
+  if (((((BITS8(0x3f258).b6 == 0)) || ((BITS8(0x3c101).b2 == 0))) || ((BITS8(0x3c128).b6 != 0)))
+     || (((BITS8(0x3c114).b2 == 0) && (IO8(0x3c11f) == 0)))) {
     if (IO16(0x3cd60) < IO16(0x3c134)) {
       IO16(0x3ce0e) = IO16(0x3cd60);
     }
@@ -56,7 +56,7 @@ void compute_clamped_parameter_value(void)
     }
     iVar2 = ((IO8(0x3c11f) & 0x7f) >> 3) *
             (iVar2 + (uint)(byte)((uint8_t *)&DAT_000fb304)[IO8(0x3c11f) & 7] * -4);
-    if ((IO8(0x3c11f) & 0x80) != 0) {
+    if ((BITS8(0x3c11f).b7 != 0)) {
       iVar2 = -iVar2;
     }
     uVar4 = iVar2 + 0x100;

@@ -33,10 +33,8 @@ void accumulate_ten_sample_values_000e9304(void)
   do {
     if (IO16(0x3c21e) == 0) {
       IO16(0x78) = 0x200;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 0x80;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 2;
+      BITS8(0x79).b7 = 1;
+      BITS8(0x79).b1 = 1;
       bVar1 = IO8(0x79);
       while ((bVar1 & 0x40) == 0) {
         bVar1 = IO8(0x79);
@@ -47,10 +45,8 @@ void accumulate_ten_sample_values_000e9304(void)
     }
     else if (IO16(0x3c21e) == 1) {
       IO16(0x78) = 0x1200;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 0x80;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 2;
+      BITS8(0x79).b7 = 1;
+      BITS8(0x79).b1 = 1;
       bVar1 = IO8(0x79);
       while ((bVar1 & 0x40) == 0) {
         bVar1 = IO8(0x79);
@@ -61,10 +57,8 @@ void accumulate_ten_sample_values_000e9304(void)
     }
     else if (IO16(0x3c21e) == 2) {
       IO16(0x78) = 0x2200;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 0x80;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 2;
+      BITS8(0x79).b7 = 1;
+      BITS8(0x79).b1 = 1;
       bVar1 = IO8(0x79);
       while ((bVar1 & 0x40) == 0) {
         bVar1 = IO8(0x79);
@@ -75,10 +69,8 @@ void accumulate_ten_sample_values_000e9304(void)
     }
     else if (IO16(0x3c21e) == 3) {
       IO16(0x78) = 0x3200;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 0x80;
-      bVar1 = IO8(0x79);
-      IO8(0x79) = bVar1 | 2;
+      BITS8(0x79).b7 = 1;
+      BITS8(0x79).b1 = 1;
       bVar1 = IO8(0x79);
       while ((bVar1 & 0x40) == 0) {
         bVar1 = IO8(0x79);
@@ -89,10 +81,8 @@ void accumulate_ten_sample_values_000e9304(void)
     }
     else if (IO16(0x3c21e) == 4) {
       IO16(0x84) = 0x200;
-      bVar1 = IO8(0x85);
-      IO8(0x85) = bVar1 | 0x80;
-      bVar1 = IO8(0x85);
-      IO8(0x85) = bVar1 | 2;
+      BITS8(0x85).b7 = 1;
+      BITS8(0x85).b1 = 1;
       bVar1 = IO8(0x85);
       while ((bVar1 & 0x40) == 0) {
         bVar1 = IO8(0x85);

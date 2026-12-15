@@ -12,13 +12,13 @@ uint32_t FUN_000cba8c(void)
   undefined4 uVar1;
   
   FUN_000f6ffe();
-  if ((IO8(0x3ce04) & 8) == 0) {
-    if ((IO8(0x3cb80) & 0x10) == 0) {
+  if ((BITS8(0x3ce04).b3 == 0)) {
+    if ((BITS8(0x3cb80).b4 == 0)) {
       extract_nibble_from_byte();
     }
     clear_flag_bit_and_counter();
     FUN_000d19f0();
-    if ((IO8(0x3ce01) & 1) != 0) {
+    if ((BITS8(0x3ce01).b0 != 0)) {
       clear_bit1_of_dat_0003ce01();
     }
     uVar1 = 10;

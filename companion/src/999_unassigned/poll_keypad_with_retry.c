@@ -30,7 +30,7 @@ signed char poll_keypad_with_retry(byte param_1,uint8_t param_2)
   bVar2 = false;
   iVar4 = 0;
   iVar3 = 3;
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     bVar2 = true;
   }
   if (bVar2) {
@@ -40,8 +40,7 @@ signed char poll_keypad_with_retry(byte param_1,uint8_t param_2)
     FUN_000f3072();
     do {
       IO8(0x3c122) = '\0';
-      bVar1 = IO8(0x0);
-      IO8(0x0) = bVar1 | 2;
+      BITS8(0x0).b1 = 1;
       bVar1 = IO8(0x0);
       IO8(0x0) = bVar1 & 0xf7;
       if ((param_1 & 0xf0) == 0x80) {

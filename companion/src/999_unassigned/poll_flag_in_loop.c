@@ -27,7 +27,7 @@ void poll_flag_in_loop(void)
     process_buffered_value_with_scaling();
     FUN_000d5642(IO8(0x3ce17));
     IO8(0x3ce17) = 0;
-    IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
+    BITS8(0x3ce08).b1 = 0;
   } while ((IO8(0x3cf0e) & 0x20) == 0);
   clear_flag_and_set_state();
   FUN_000cdaa4();

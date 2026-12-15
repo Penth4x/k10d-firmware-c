@@ -16,7 +16,7 @@
 void clear_two_flag_bits_and_call(void)
 
 {
-  if ((IO8(0x3c333) & 1) == 0) {
+  if ((BITS8(0x3c333).b0 == 0)) {
     if ((IO8(0x3c337) & 0x20) != 0) {
       IO8(0x3c337) = IO8(0x3c337) & 0xdf;
       call_d5afc_with_0xa5();

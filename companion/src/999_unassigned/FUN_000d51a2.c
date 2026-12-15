@@ -22,7 +22,7 @@ uint32_t FUN_000d51a2(void)
   if ((IO8(0x3cb9b) & 0x20) == 0) {
     uVar1 = sum_four_dat_words();
     IO16(0x3ccc0) = (undefined2)(uVar1 >> 1);
-    if (((IO8(0x3ce00) & 0x40) == 0) || ('\0' < IO8(0x3cfc7))) {
+    if (((BITS8(0x3ce00).b6 == 0)) || ('\0' < IO8(0x3cfc7))) {
       IO8(0x3cbd4) = IO8(0x3cbd4) & 0x7f;
     }
     compute_max_pair_diff();

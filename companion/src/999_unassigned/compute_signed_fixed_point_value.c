@@ -29,27 +29,27 @@ int compute_signed_fixed_point_value(void)
   
   iVar4 = (uint)(IO8(0x3c108) >> 2) * 5 << ((IO8(0x3c108) & 3) << 1);
   iVar5 = iVar4;
-  if ((IO8(0x3c126) & 0x10) != 0) {
+  if ((BITS8(0x3c126).b4 != 0)) {
     uVar1 = (IO8(0x3c144) & 0x7e) >> 1;
-    if ((IO8(0x3c144) & 1) != 0) {
+    if ((BITS8(0x3c144).b0 != 0)) {
       uVar1 = uVar1 << 2;
     }
-    if ((IO8(0x3c144) & 0x80) != 0) {
+    if ((BITS8(0x3c144).b7 != 0)) {
       uVar1 = -uVar1;
     }
     iVar5 = iVar4 + uVar1;
     uVar1 = (IO8(0x3c145) & 0x7e) >> 1;
-    if ((IO8(0x3c145) & 1) != 0) {
+    if ((BITS8(0x3c145).b0 != 0)) {
       uVar1 = uVar1 << 2;
     }
-    if ((IO8(0x3c145) & 0x80) != 0) {
+    if ((BITS8(0x3c145).b7 != 0)) {
       uVar1 = -uVar1;
     }
     uVar2 = (IO8(0x3c146) & 0x7e) >> 1;
-    if ((IO8(0x3c146) & 1) != 0) {
+    if ((BITS8(0x3c146).b0 != 0)) {
       uVar2 = uVar2 << 3;
     }
-    if ((IO8(0x3c146) & 0x80) != 0) {
+    if ((BITS8(0x3c146).b7 != 0)) {
       uVar2 = -uVar2;
     }
     iVar3 = divide_two_integers((0x38 - (uint)(byte)((uint8_t *)&DAT_000f90e0)[IO8(0x3c102) & 7]) * uVar2,8);

@@ -19,9 +19,9 @@
 void reset_state_and_call_helpers(void)
 
 {
-  if ((IO8(0x3c022) & 1) == 0) {
-    IO8(0x3c58b) = IO8(0x3c58b) & 0xfe;
-    IO8(0x3c4d2) = IO8(0x3c4d2) & 0x7f;
+  if ((BITS8(0x3c022).b0 == 0)) {
+    BITS8(0x3c58b).b0 = 0;
+    BITS8(0x3c4d2).b7 = 0;
     IO8(0x3c041) = 0;
   }
   compute_flagged_offset_values();

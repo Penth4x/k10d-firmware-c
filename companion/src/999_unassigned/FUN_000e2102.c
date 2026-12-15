@@ -13,10 +13,8 @@ signed char FUN_000e2102(uint32_t param_1)
   int iVar2;
   
   IO8(0x3c121) = (undefined1)param_1;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xf7;
-  bVar1 = IO8(0x3);
-  IO8(0x3) = bVar1 & 0xef;
+  BITS8(0x0).b3 = 0;
+  BITS8(0x3).b4 = 0;
   iVar2 = poll_flag_and_set_state(0x32);
   if (iVar2 == 0) {
     bVar1 = IO8(0x3);

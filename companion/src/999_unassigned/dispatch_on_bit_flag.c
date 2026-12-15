@@ -19,7 +19,7 @@ void dispatch_on_bit_flag(void)
   undefined4 uVar1;
   undefined1 *puVar2;
   
-  if ((IO8(0x3c022) & 1) == 0) {
+  if ((BITS8(0x3c022).b0 == 0)) {
     uVar1 = 9;
     puVar2 = (undefined1 *)(&DAT_0003ce00);
   }

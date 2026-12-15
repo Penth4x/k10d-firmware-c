@@ -31,12 +31,10 @@ uint reverse_bits_in_word(uint param_1)
       bVar1 = IO8(0x0);
       IO8(0x0) = bVar1 | 2;
     }
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 | 4;
+    BITS8(0x0).b2 = 1;
     uVar3 = uVar3 >> 1;
     uVar2 = (uVar2 & 0x7fff) << 1;
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 & 0xfb;
+    BITS8(0x0).b2 = 0;
     bVar1 = IO8(0x0);
     if ((bVar1 & 1) != 0) {
       uVar2 = uVar2 | 1;

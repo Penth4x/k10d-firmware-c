@@ -34,7 +34,7 @@ void select_and_apply_byte_pair(int param_1,int param_2)
     uVar4 = ((uint8_t *)&DAT_000fac22)[param_1];
     IO8(0x3c4b1) = IO8(0x3c4b1) | 7;
     IO8(0x3c4b5) = IO8(0x3c4b5) | 5;
-    IO8(0x3c4bd) = IO8(0x3c4bd) | 1;
+    BITS8(0x3c4bd).b0 = 1;
   }
   else {
     IO8(0x3c4b5) = IO8(0x3c4b5) | 7;
@@ -43,12 +43,12 @@ void select_and_apply_byte_pair(int param_1,int param_2)
     uVar2 = ((uint8_t *)&DAT_000fac42)[param_1];
     uVar3 = ((uint8_t *)&DAT_000fac52)[param_1];
     uVar4 = ((uint8_t *)&DAT_000fac62)[param_1];
-    IO8(0x3c4b1) = IO8(0x3c4b1) | 1;
+    BITS8(0x3c4b1).b0 = 1;
   }
   update_four_byte_flags(uVar1,uVar2,uVar3,uVar4);
   bVar5 = IO8(0x3c4b5) | 0x80;
   bVar6 = IO8(0x3c4b7) | 8;
-  if ((param_2 == 1) && ((IO8(0x3c028) & 2) == 0)) {
+  if ((param_2 == 1) && ((BITS8(0x3c028).b1 == 0))) {
     bVar5 = IO8(0x3c4b5) & 0x7f;
     bVar6 = IO8(0x3c4b7) & 0xf7;
   }
@@ -56,7 +56,7 @@ void select_and_apply_byte_pair(int param_1,int param_2)
   IO8(0x3c4b5) = bVar5;
   bVar5 = IO8(0x3c4b9) | 0x80;
   bVar6 = IO8(0x3c4bb) | 8;
-  if ((param_2 == 2) && ((IO8(0x3c028) & 2) == 0)) {
+  if ((param_2 == 2) && ((BITS8(0x3c028).b1 == 0))) {
     bVar5 = IO8(0x3c4b9) & 0x7f;
     bVar6 = IO8(0x3c4bb) & 0xf7;
   }

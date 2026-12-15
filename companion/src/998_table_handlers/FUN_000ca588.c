@@ -69,7 +69,7 @@ void FUN_000ca588(void)
   }
   IO8(0x3c469) = 6;
 LAB_000ca642:
-  IO8(0x3c41b) = IO8(0x3c41b) | 0x40;
+  BITS8(0x3c41b).b6 = 1;
   update_camera_state_flags();
   return;
 }

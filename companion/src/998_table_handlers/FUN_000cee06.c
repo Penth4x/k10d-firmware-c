@@ -8,7 +8,7 @@
 
 void FUN_000cee06(void)
 {
-  if ((IO8(0x3c334) & 0x80) != 0) {
+  if ((BITS8(0x3c334).b7 != 0)) {
     empty_stub_000ce620();
     IO8(0x3c334) = IO8(0x3c334) & 0x7f;
     FUN_000d625c();

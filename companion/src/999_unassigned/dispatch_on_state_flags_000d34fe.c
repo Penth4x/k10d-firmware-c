@@ -17,7 +17,7 @@
 void dispatch_on_state_flags_000d34fe(void)
 
 {
-  if ((IO8(0x3c127) & 0x20) == 0) {
+  if ((BITS8(0x3c127).b5 == 0)) {
     if ((IO8(0x3c127) & 8) != 0) {
       if (IO8(0x3c100) == '\x18') {
         adjust_char_based_on_state();
@@ -27,7 +27,7 @@ void dispatch_on_state_flags_000d34fe(void)
       }
     }
   }
-  else if ((IO8(0x3c128) & 0x80) == 0) {
+  else if ((BITS8(0x3c128).b7 == 0)) {
     FUN_000d2ecc();
   }
   else {

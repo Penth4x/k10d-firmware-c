@@ -19,7 +19,7 @@ void compute_offset_from_flag_bits(void)
 
 {
   IO8(0x3c567) = ' ' - ((IO8(0x3c191) & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[IO8(0x3c191) & 3]);
-  if (((IO8(0x3c191) & 0x80) != 0) && ((IO8(0x3c192) & 0x60) == 0)) {
+  if (((BITS8(0x3c191).b7 != 0)) && ((IO8(0x3c192) & 0x60) == 0)) {
     IO8(0x3c567) = IO8(0x3c567) +
                    (' ' - ((IO8(0x3c192) & 0x1c) * '\x02' + ((uint8_t *)&DAT_000f9ba0)[IO8(0x3c192) & 3]));
   }

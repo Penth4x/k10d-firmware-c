@@ -25,6 +25,6 @@ void clear_bit1_of_dat_0003ce01(void)
   clear_flag_if_check_zero();
   uVar1 = IO16(0x5a);
   adjust_clamped_value(uVar1);
-  IO8(0x3ce01) = IO8(0x3ce01) & 0xfe;
+  BITS8(0x3ce01).b0 = 0;
   return;
 }

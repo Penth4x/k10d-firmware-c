@@ -40,8 +40,8 @@ void poll_byte_until_change(void)
     } while (iVar3 != 0);
     poll_input_and_fill_buffer(0x82,1,(void *)&DAT_0003c12d,1);
     update_low_nibble_if_flags_set(7);
-    if ((IO8(0x3c022) & 1) != 0) {
-      IO8(0x3c130) = IO8(0x3c130) | 8;
+    if ((BITS8(0x3c022).b0 != 0)) {
+      BITS8(0x3c130).b3 = 1;
       update_status_byte_and_send_000e1af0();
     }
   }

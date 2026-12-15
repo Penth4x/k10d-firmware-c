@@ -20,7 +20,7 @@ uint32_t map_status_bits_to_code(void)
   undefined4 uVar1;
   byte bVar2;
   
-  if ((IO8(0x3c589) & 1) == 0) {
+  if ((BITS8(0x3c589).b0 == 0)) {
     bVar2 = IO8(0x3c18d) & 0x3e;
     if (bVar2 == 4) {
       uVar1 = 0x79;
@@ -38,7 +38,7 @@ uint32_t map_status_bits_to_code(void)
       uVar1 = 0;
     }
   }
-  else if ((IO8(0x3c192) & 0x20) == 0) {
+  else if ((BITS8(0x3c192).b5 == 0)) {
     uVar1 = 0x81;
   }
   else {

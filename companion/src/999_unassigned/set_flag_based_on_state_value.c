@@ -16,10 +16,10 @@ void set_flag_based_on_state_value(void)
 
 {
   if (IO8(0x3c040) == 0xc0) {
-    IO8(0x3c022) = IO8(0x3c022) | 0x40;
+    BITS8(0x3c022).b6 = 1;
   }
   else if (IO8(0x3c040) == 0xf0) {
-    IO8(0x3f326) = IO8(0x3f326) | 1;
+    BITS8(0x3f326).b0 = 1;
   }
   return;
 }

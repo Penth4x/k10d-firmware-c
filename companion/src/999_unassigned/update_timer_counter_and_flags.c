@@ -46,8 +46,8 @@ void update_timer_counter_and_flags(uint8_t param_1)
   iVar5 = ((int)(uint)IO16(0x3cf2c) >> 1) * 0x100 + (uVar4 >> 1 & 0xff);
   bVar1 = IO8(0x2);
   uVar6 = (ushort)iVar5;
-  if (((((bVar1 & 0x10) == 0) || (IO16(0x3cf2a) <= IO16(0x3cf2c))) || ((IO8(0x3cf0e) & 0x20) != 0))
-     || ((IO8(0x3cf0e) & 0x10) != 0)) {
+  if (((((bVar1 & 0x10) == 0) || (IO16(0x3cf2a) <= IO16(0x3cf2c))) || ((BITS8(0x3cf0e).b5 != 0)))
+     || ((BITS8(0x3cf0e).b4 != 0))) {
     uVar2 = IO16(0x5a);
     wait_for_status_bits_and_copy();
     if (uVar10 == 0) {
@@ -94,10 +94,10 @@ void update_timer_counter_and_flags(uint8_t param_1)
        ) {
       uVar6 = IO16(0x3cf2e);
       if (IO16(0x3cfc8) == 0) {
-        IO8(0x3cf0e) = IO8(0x3cf0e) | 0x20;
+        BITS8(0x3cf0e).b5 = 1;
       }
       else {
-        IO8(0x3cf0e) = IO8(0x3cf0e) & 0xdf;
+        BITS8(0x3cf0e).b5 = 0;
       }
     }
   }

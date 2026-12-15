@@ -14,7 +14,7 @@ void FUN_000c7eea(int param_1)
   undefined4 uVar1;
   uint uVar2;
   
-  if ((((IO8(0x3c58a) & 2) == 0) || (param_1 < 1)) && (((IO8(0x3c58a) & 1) == 0 || (-1 < param_1))))
+  if ((((BITS8(0x3c58a).b1 == 0)) || (param_1 < 1)) && (((BITS8(0x3c58a).b0 == 0) || (-1 < param_1))))
   {
     if (IO8(0x3c3ac) == '\0') {
       compute_clamped_index_000c7f98(__frv_reg_unset(4));

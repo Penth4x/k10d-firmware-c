@@ -37,14 +37,14 @@ uint32_t compute_and_dispatch_flag(void)
       uVar2 = (bVar1 & 0xf) >> 3 | (uint)(IO8(0x3c3b3) != '\0');
     }
   }
-  if (((IO8(0x3f283) & 8) != 0) && ((IO8(0x3c12d) & 8) != 0)) {
+  if (((BITS8(0x3f283).b3 != 0)) && ((BITS8(0x3c12d).b3 != 0))) {
     uVar2 = 0;
   }
   uVar4 = 0;
   if (uVar2 != 0) {
     iVar3 = check_two_flag_bits_000ce7a6();
     if (iVar3 == 0) {
-      IO8(0x3ce06) = IO8(0x3ce06) | 0x80;
+      BITS8(0x3ce06).b7 = 1;
     }
     uVar4 = update_status_flags_000ce11e(uVar2);
   }

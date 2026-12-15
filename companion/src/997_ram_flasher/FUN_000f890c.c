@@ -16,8 +16,7 @@ void FUN_000f890c(uint param_1)
   IO8(0x3c00b) = IO8(0x3c00b) & 0xf | (byte)(param_1 & 0xf0);
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xe0 | 0x1a;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xdf;
+  BITS8(0x0).b5 = 0;
   FUN_000f88e8(5);
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 0x20;

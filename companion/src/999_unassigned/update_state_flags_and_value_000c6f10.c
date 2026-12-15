@@ -33,11 +33,11 @@ void update_state_flags_and_value_000c6f10(void)
     iVar4 = iVar3;
   } while (bVar1 && iVar3 != 0);
   uVar2 = (uint)IO8(0x3c468);
-  if ((IO8(0x3c035) & 4) == 0) {
-    if ((IO8(0x3c4d5) & 2) == 0) {
-      IO8(0x3c4d5) = IO8(0x3c4d5) | 2;
+  if ((BITS8(0x3c035).b2 == 0)) {
+    if ((BITS8(0x3c4d5).b1 == 0)) {
+      BITS8(0x3c4d5).b1 = 1;
       if (IO8(0x3c3b8) == '\0') {
-        IO8(0x3c4de) = IO8(0x3c4de) | 0x80;
+        BITS8(0x3c4de).b7 = 1;
       }
       if (uVar2 == 0) {
         uVar2 = 6;
@@ -49,7 +49,7 @@ void update_state_flags_and_value_000c6f10(void)
     IO8(0x3c4d5) = IO8(0x3c4d5) | 0x4c;
   }
   else {
-    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xfd;
+    BITS8(0x3c4d5).b1 = 0;
   }
   if (uVar2 != 0xff) {
     IO8(0x3c468) = (byte)uVar2;

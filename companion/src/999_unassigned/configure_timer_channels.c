@@ -19,7 +19,7 @@
 void configure_timer_channels(void)
 
 {
-  if ((IO8(0x3c395) & 8) == 0) {
+  if ((BITS8(0x3c395).b3 == 0)) {
     write_masked_field_and_call_two_routines(6,0xf);
     write_byte_to_ram_and_call_two_routines(8,0xdf);
     write_masked_field_and_call_two_routines(0x16,0x50);
@@ -35,11 +35,11 @@ void configure_timer_channels(void)
     IO8(0x3c035) = IO8(0x3c001);
     write_nibble_to_ram_region(0x13);
     FUN_000e2fc2(2);
-    if ((IO8(0x3c002) & 0x20) == 0) {
-      IO8(0x3c129) = IO8(0x3c129) & 0xfe;
+    if ((BITS8(0x3c002).b5 == 0)) {
+      BITS8(0x3c129).b0 = 0;
     }
     else {
-      IO8(0x3c129) = IO8(0x3c129) | 1;
+      BITS8(0x3c129).b0 = 1;
     }
     write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xdf | 0x50);
     call_d5678_with_0x14();
@@ -58,8 +58,8 @@ void configure_timer_channels(void)
     write_masked_field_and_call_two_routines(6,0);
     write_masked_field_and_call_two_routines(0x16,0x50);
     write_byte_to_ram_and_call_two_routines(8,0xff);
-    if ((IO8(0x3c000) & 4) != 0) {
-      IO8(0x3c05d) = IO8(0x3c05d) & 0xdf;
+    if ((BITS8(0x3c000).b2 != 0)) {
+      BITS8(0x3c05d).b5 = 0;
     }
   }
   return;

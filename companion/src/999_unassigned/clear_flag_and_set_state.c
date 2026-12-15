@@ -16,11 +16,11 @@
 void clear_flag_and_set_state(void)
 
 {
-  if ((IO8(0x3ce62) & 1) != 0) {
-    IO8(0x3ce08) = IO8(0x3ce08) & 0xfd;
+  if ((BITS8(0x3ce62).b0 != 0)) {
+    BITS8(0x3ce08).b1 = 0;
     IO8(0x3ce17) = 0;
-    if ((IO8(0x3c036) & 1) == 0) {
-      IO8(0x3ce62) = IO8(0x3ce62) | 8;
+    if ((BITS8(0x3c036).b0 == 0)) {
+      BITS8(0x3ce62).b3 = 1;
     }
   }
   return;

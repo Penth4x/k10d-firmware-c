@@ -11,13 +11,10 @@ void FUN_000dba0a(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3c036) & 1) == 0) {
-    bVar1 = IO8(0x1);
-    IO8(0x1) = bVar1 & 0xbf;
-    bVar1 = IO8(0x401);
-    IO8(0x401) = bVar1 | 0x40;
-    bVar1 = IO8(0x6);
-    IO8(0x6) = bVar1 & 0xbf;
+  if ((BITS8(0x3c036).b0 == 0)) {
+    BITS8(0x1).b6 = 0;
+    BITS8(0x401).b6 = 1;
+    BITS8(0x6).b6 = 0;
     FUN_000d5642(500);
     poll_and_average_status_bytes();
     quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);

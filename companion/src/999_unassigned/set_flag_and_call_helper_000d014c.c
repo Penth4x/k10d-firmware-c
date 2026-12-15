@@ -18,7 +18,7 @@ uint32_t set_flag_and_call_helper_000d014c(void)
 {
   undefined4 uVar1;
   
-  IO8(0x3cf09) = IO8(0x3cf09) | 8;
+  BITS8(0x3cf09).b3 = 1;
   uVar1 = clear_bit_and_dispatch_state();
   return uVar1;
 }

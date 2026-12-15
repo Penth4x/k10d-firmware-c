@@ -57,7 +57,7 @@ void populate_global_state_from_index(int param_1)
   IO16(0x3cd40) = *(undefined2 *)(param_1 + 0x3f1c0);
   IO8(0x3cd2a) = *(undefined1 *)(param_1 + 0x3f1e8);
   IO8(0x3cd2b) = *(undefined1 *)(param_1 + 0x3f1e9);
-  if (((IO8(0x3cbef) & 0x20) != 0) || (cVar4 = IO8(0x3f1bd), (IO8(0x3c4dd) & 4) != 0)) {
+  if (((BITS8(0x3cbef).b5 != 0)) || (cVar4 = IO8(0x3f1bd), (BITS8(0x3c4dd).b2 != 0))) {
     cVar4 = '\0';
   }
   IO8(0x3cd48) = *(signed char *)(iVar3 + 0x3f268) + cVar4;

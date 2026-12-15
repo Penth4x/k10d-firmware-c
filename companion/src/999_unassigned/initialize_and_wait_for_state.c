@@ -25,8 +25,7 @@ void initialize_and_wait_for_state(void)
   byte bVar1;
   
   IO16(0x3c1e8) = 0;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0x7f;
+  BITS8(0x0).b7 = 0;
   IO16(0x3c21a) = 0;
   do {
     check_and_run_two_routines(IO16(0x3c21a),0xa55a);
@@ -45,8 +44,7 @@ void initialize_and_wait_for_state(void)
     toggle_bit7_with_delay();
     bVar1 = bVar1 + 1;
   } while (bVar1 < 5);
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 4) == 0) {
     toggle_bit7_with_delay();

@@ -39,21 +39,21 @@ void initialize_status_flags_000c8950(void)
   compute_state_from_mode_index();
   update_status_flag_bits_000c9268();
   pack_status_byte_fields();
-  if (((IO8(0x3c4de) & 2) != 0) &&
-     (((IO8(0x3c129) & 1) == 0 ||
-      ((((IO8(0x3c129) & 1) != 0 && ((IO8(0x3c1eb) & 0x20) != 0)) && ((IO8(0x3c038) & 2) == 0))))))
+  if (((BITS8(0x3c4de).b1 != 0)) &&
+     (((BITS8(0x3c129).b0 == 0) ||
+      ((((BITS8(0x3c129).b0 != 0) && ((BITS8(0x3c1eb).b5 != 0))) && ((BITS8(0x3c038).b1 == 0)))))))
   {
     IO8(0x3c385) = IO8(0x3c574);
   }
   IO8(0x3c386) = (undefined1)((int)(uint)IO16(0x3c5a0) >> 2);
   build_status_byte_from_flags();
   accumulate_status_flags();
-  if ((IO8(0x3c58b) & 1) == 0) {
+  if ((BITS8(0x3c58b).b0 == 0)) {
     IO8(0x3c381) = IO8(0x3c578);
   }
   else {
     IO8(0x3c381) = IO8(0x3c571);
-    if (((((IO8(0x3c589) & 1) != 0) && ((IO8(0x3c18f) & 8) == 0)) ||
+    if (((((BITS8(0x3c589).b0 != 0)) && ((BITS8(0x3c18f).b3 == 0))) ||
         ((IO8(0x3c492) == '\x06' || ((IO8(0x3c492) == '\r' || (IO8(0x3c492) == '\x16')))))) ||
        (IO8(0x3c493) == '\n')) {
       IO8(0x3c381) = IO8(0x3c578);

@@ -17,8 +17,8 @@
 void check_and_clear_flag_bit_000ce8ee(void)
 
 {
-  if (((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) &&
-     ((IO8(0x3c067) & 4) != 0)) {
+  if (((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) &&
+     ((BITS8(0x3c067).b2 != 0))) {
     FUN_000f040e();
     IO8(0x3c067) = IO8(0x3c067) & 0xfb;
   }

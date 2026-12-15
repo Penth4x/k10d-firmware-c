@@ -20,7 +20,7 @@ void advance_buffer_pointer_by_param(short param_1)
 {
   undefined4 uVar1;
   
-  if ((IO8(0x3f324) & 0x80) == 0) {
+  if ((BITS8(0x3f324).b7 == 0)) {
     uVar1 = 0x40;
   }
   else {

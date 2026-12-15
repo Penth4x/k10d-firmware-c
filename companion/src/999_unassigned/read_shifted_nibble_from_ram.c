@@ -24,10 +24,8 @@ uint read_shifted_nibble_from_ram(int param_1,uint param_2)
   byte bVar1;
   
   if (param_1 < 4) {
-    bVar1 = IO8(0x79);
-    IO8(0x79) = bVar1 | 0x80;
-    bVar1 = IO8(0x79);
-    IO8(0x79) = bVar1 | 2;
+    BITS8(0x79).b7 = 1;
+    BITS8(0x79).b1 = 1;
     bVar1 = IO8(0x79);
     while ((bVar1 & 0x40) == 0) {
       bVar1 = IO8(0x79);
@@ -47,10 +45,8 @@ uint read_shifted_nibble_from_ram(int param_1,uint param_2)
     }
   }
   else {
-    bVar1 = IO8(0x85);
-    IO8(0x85) = bVar1 | 0x80;
-    bVar1 = IO8(0x85);
-    IO8(0x85) = bVar1 | 2;
+    BITS8(0x85).b7 = 1;
+    BITS8(0x85).b1 = 1;
     bVar1 = IO8(0x85);
     while ((bVar1 & 0x40) == 0) {
       bVar1 = IO8(0x85);

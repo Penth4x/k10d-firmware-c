@@ -32,23 +32,23 @@ void initialize_state_block(int param_1)
   else {
     IO16(0x3c80c) = IO16(0x3c806);
     clamp_and_store_short_value();
-    if ((IO8(0x3c396) & 0x80) != 0) {
+    if ((BITS8(0x3c396).b7 != 0)) {
       IO16(0x3c808) = 100;
     }
     IO8(0x3c80f) = IO8(0x3c80f) & 0xfc | IO8(0x3c3a5) & 3;
     compute_scaled_values();
     IO8(0x3c80e) = 0;
     toggle_bit0_from_bit1();
-    if ((IO8(0x3f55e) & 0x10) == 0) {
+    if ((BITS8(0x3f55e).b4 == 0)) {
       IO8(0x3c800) = 2;
     }
-    else if (((IO8(0x3c394) & 1) == 0) && ((IO8(0x3c07e) & 0x40) == 0)) {
+    else if (((BITS8(0x3c394).b0 == 0)) && ((BITS8(0x3c07e).b6 == 0))) {
       IO8(0x3c800) = 0x22;
     }
     else {
       IO8(0x3c800) = 0x82;
     }
-    if ((IO8(0x3c804) & 0x20) == 0) {
+    if ((BITS8(0x3c804).b5 == 0)) {
       IO8(0x3c800) = IO8(0x3c800) & 0xfd | 1;
     }
     dispatch_state_machine_000de49c();

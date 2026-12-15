@@ -19,15 +19,15 @@
 void toggle_state_bit_and_call_handler(void)
 
 {
-  if (((IO8(0x3c021) & 8) != 0) && (IO8(0x3c029) != IO8(0x3c028))) {
-    IO8(0x3c021) = IO8(0x3c021) & 0xf7;
+  if (((BITS8(0x3c021).b3 != 0)) && (IO8(0x3c029) != IO8(0x3c028))) {
+    BITS8(0x3c021).b3 = 0;
   }
-  if ((IO8(0x3c021) & 8) == 0) {
+  if ((BITS8(0x3c021).b3 == 0)) {
     IO8(0x3c029) = IO8(0x3c028);
-    if ((IO8(0x3c021) & 4) == 0) {
+    if ((BITS8(0x3c021).b2 == 0)) {
       IO8(0x3c029) = IO8(0x3c028) + '\x01';
     }
-    if ((IO8(0x3c008) & 1) == 0) {
+    if ((BITS8(0x3c008).b0 == 0)) {
       write_two_bit_field_to_dat_0003c008(1);
       IO8(0x3c021) = IO8(0x3c021) & 0xfb;
     }

@@ -50,14 +50,14 @@ void dispatch_state_machine_000de49c(void)
         if ((IO8(0x3c801) & 2) == 0) {
           if ((IO8(0x3c801) & 4) == 0) {
             clear_state_block();
-            if ((IO8(0x3f55e) & 0x10) == 0) {
+            if ((BITS8(0x3f55e).b4 == 0)) {
               clear_six_word_globals_000dbb52();
               clear_tenth_global_words();
             }
             clear_bit7_and_notify();
           }
           IO8(0x3c80f) = IO8(0x3c80f) & 0x3f;
-          IO8(0x3c805) = IO8(0x3c805) | 0x40;
+          BITS8(0x3c805).b6 = 1;
           IO8(0x3c801) = IO8(0x3c801) & 0xfa | 2;
         }
         FUN_000dbc14();
@@ -67,13 +67,13 @@ void dispatch_state_machine_000de49c(void)
       if ((IO8(0x3c801) & 1) == 0) {
         IO8(0x3c801) = IO8(0x3c801) & 0xf9 | 1;
         clear_state_block();
-        if ((IO8(0x3f55e) & 0x10) == 0) {
+        if ((BITS8(0x3f55e).b4 == 0)) {
           clear_six_word_globals_000dbb52();
           clear_tenth_global_words();
         }
         set_bit7_and_notify();
         IO8(0x3c80f) = IO8(0x3c80f) & 0x3f;
-        IO8(0x3c805) = IO8(0x3c805) | 0x40;
+        BITS8(0x3c805).b6 = 1;
       }
       FUN_000dbc14();
     }
@@ -119,13 +119,13 @@ void dispatch_state_machine_000de49c(void)
           update_two_offset_values();
           clamp_and_flag_range_limits();
           update_flag_and_counters();
-          if (((IO8(0x3c805) & 0x20) == 0) && ((IO8(0x3c805) & 0x10) == 0)) {
+          if (((BITS8(0x3c805).b5 == 0)) && ((BITS8(0x3c805).b4 == 0))) {
             call_two_unnamed_helpers();
           }
-          else if ((IO8(0x3f362) & 4) == 0) {
+          else if ((BITS8(0x3f362).b2 == 0)) {
             call_two_unnamed_helpers();
           }
-          else if ((IO8(0x3c396) & 0x80) == 0) {
+          else if ((BITS8(0x3c396).b7 == 0)) {
             dispatch_three_subcalls(0,0,0);
           }
           else {
@@ -156,7 +156,7 @@ void dispatch_state_machine_000de49c(void)
       step_toward_target_values(1,0,0,0);
       call_two_unnamed_helpers();
     }
-    if (((((IO8(0x3f284) & 8) != 0) && ((IO8(0x3c80f) & 8) != 0)) && ((IO8(0x3c804) & 4) != 0)) &&
+    if (((((BITS8(0x3f284).b3 != 0)) && ((IO8(0x3c80f) & 8) != 0)) && ((BITS8(0x3c804).b2 != 0))) &&
        (IO16(0x3c89e) < 0x512)) {
       write_two_halfwords_to_array((int)(short)IO16(0x3c89e));
       write_three_words_to_buffer_000f2100((int)(short)IO16(0x3c89e));

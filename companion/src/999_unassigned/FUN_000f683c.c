@@ -11,8 +11,8 @@ void FUN_000f683c(void)
 {
   uint uVar1;
   
-  IO8(0x3c4b7) = IO8(0x3c4b7) | 2;
-  IO8(0x3c4b3) = IO8(0x3c4b3) | 2;
+  BITS8(0x3c4b7).b1 = 1;
+  BITS8(0x3c4b3).b1 = 1;
   uVar1 = (uint)IO8(0x3c49e);
   or_bytes_into_four_globals_000f6ad6(((uint8_t *)&DAT_000faa83)[uVar1],((uint8_t *)&DAT_000faa92)[uVar1],((uint8_t *)&DAT_000faaa1)[uVar1],
                ((uint8_t *)&DAT_000faab0)[uVar1]);

@@ -17,7 +17,7 @@
 void conditional_copy_and_send_byte(void)
 
 {
-  if (((IO8(0x3c128) & 0x40) != 0) && (IO8(0x3cd5f) != 0xff)) {
+  if (((BITS8(0x3c128).b6 != 0)) && (IO8(0x3cd5f) != 0xff)) {
     IO8(0x3c13c) = IO8(0x3cd5f);
     send_two_byte_command_with_payload(0x89,0x10,(void *)&DAT_0003c13c,1);
   }

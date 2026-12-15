@@ -20,7 +20,7 @@ void write_two_bytes_to_mmio(byte param_1,uint param_2)
   byte bVar1;
   
   wait_if_flag_is_two();
-  if ((IO8(0x3c140) & 0x80) == 0) {
+  if ((BITS8(0x3c140).b7 == 0)) {
     param_1 = param_1 | (byte)((param_2 & 0x100) >> 5);
   }
   IO8(0x3c215) = IO8(0x61);
@@ -39,7 +39,7 @@ void write_two_bytes_to_mmio(byte param_1,uint param_2)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x60);
   }
-  if ((IO8(0x3c140) & 0x80) != 0) {
+  if ((BITS8(0x3c140).b7 != 0)) {
     IO8(0x61) = (signed char)(param_2 >> 8);
     wait_if_flag_is_two();
     bVar1 = IO8(0x60);

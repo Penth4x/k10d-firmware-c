@@ -39,10 +39,10 @@ void map_mode_index_to_flags(void)
   default:
     IO8(0x3c376) = 0;
   }
-  if ((IO8(0x3c4d0) & 0x20) != 0) {
+  if ((BITS8(0x3c4d0).b5 != 0)) {
     IO8(0x3c376) = IO8(0x3c376) | 0x40;
   }
-  if ((IO8(0x3c4d3) & 8) != 0) {
+  if ((BITS8(0x3c4d3).b3 != 0)) {
     IO8(0x3c376) = IO8(0x3c376) | 0x80;
   }
   return;

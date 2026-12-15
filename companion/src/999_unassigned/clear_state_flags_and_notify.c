@@ -19,9 +19,9 @@ void clear_state_flags_and_notify(void)
 
 {
   IO8(0x3c050) = 0;
-  IO8(0x3c023) = IO8(0x3c023) & 0xfb;
+  BITS8(0x3c023).b2 = 0;
   IO16(0x146) = 0;
-  if ((IO8(0x3c038) & 0x10) == 0) {
+  if ((BITS8(0x3c038).b4 == 0)) {
     write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a) & 2);
   }
   return;

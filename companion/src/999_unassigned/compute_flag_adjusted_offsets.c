@@ -21,7 +21,7 @@ void compute_flag_adjusted_offsets(void)
 
 {
   IO8(0x3c566) = IO8(0x3c483);
-  if ((IO8(0x3c4de) & 0x20) == 0) {
+  if ((BITS8(0x3c4de).b5 == 0)) {
     IO8(0x3c568) = IO8(0x3c483) + IO8(0x3c48a);
   }
   else {
@@ -29,10 +29,10 @@ void compute_flag_adjusted_offsets(void)
   }
   IO8(0x3c56a) = IO8(0x3c568);
   IO8(0x3c56b) = IO8(0x3c568);
-  if ((IO8(0x3c4de) & 0x40) == 0) {
+  if ((BITS8(0x3c4de).b6 == 0)) {
     IO8(0x3c56a) = IO8(0x3c568) - IO8(0x3c48d);
     IO8(0x3c56b) = IO8(0x3c568) - IO8(0x3c48d);
-    if ((IO8(0x3c589) & 1) != 0) {
+    if ((BITS8(0x3c589).b0 != 0)) {
       IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
     }
   }

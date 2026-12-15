@@ -23,13 +23,13 @@ void copy_bytes_and_update_flag(void)
   IO8(0x3c3e6) = IO8(0x3c286);
   IO8(0x3c3e7) = IO8(0x3c287);
   if ((IO8(0x3c287) & 0x10) == 0) {
-    IO8(0x3c410) = IO8(0x3c410) & 0xfe;
+    BITS8(0x3c410).b0 = 0;
   }
   else {
-    IO8(0x3c410) = IO8(0x3c410) | 1;
+    BITS8(0x3c410).b0 = 1;
   }
   IO8(0x3c398) = IO8(0x3c28a);
   IO8(0x3c399) = IO8(0x3c28b);
-  IO8(0x3c410) = IO8(0x3c410) & 0x7f;
+  BITS8(0x3c410).b7 = 0;
   return;
 }

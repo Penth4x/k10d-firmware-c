@@ -21,16 +21,15 @@ void update_status_flag_bits_000e7ade(void)
 {
   byte bVar1;
   
-  if (((IO8(0x3c030) & 4) == 0) || (IO8(0x3c081) == '\x01')) {
+  if (((BITS8(0x3c030).b2 == 0)) || (IO8(0x3c081) == '\x01')) {
     clear_flags_and_update_state();
-    IO8(0x3c32c) = IO8(0x3c32c) & 0xfd;
+    BITS8(0x3c32c).b1 = 0;
     IO8(0x3c060) = 1;
-    bVar1 = IO8(0x40d);
-    IO8(0x40d) = bVar1 | 1;
+    BITS8(0x40d).b0 = 1;
     bVar1 = IO8(0xd);
     IO8(0xd) = bVar1 | 1;
     configure_timer_channels();
-    if ((IO8(0x3c003) & 0x10) == 0) {
+    if ((BITS8(0x3c003).b4 == 0)) {
       IO8(0x3c060) = 4;
       set_flag_and_notify();
     }
@@ -47,17 +46,17 @@ void update_status_flag_bits_000e7ade(void)
       }
     }
   }
-  if ((IO8(0x3c003) & 0x10) == 0) {
-    IO8(0x3c066) = IO8(0x3c066) & 0x7f;
+  if ((BITS8(0x3c003).b4 == 0)) {
+    BITS8(0x3c066).b7 = 0;
   }
   else {
-    IO8(0x3c066) = IO8(0x3c066) | 0x80;
+    BITS8(0x3c066).b7 = 1;
   }
-  if ((IO8(0x3c000) & 0x40) == 0) {
-    IO8(0x3c067) = IO8(0x3c067) & 0xf7;
+  if ((BITS8(0x3c000).b6 == 0)) {
+    BITS8(0x3c067).b3 = 0;
   }
   else {
-    IO8(0x3c067) = IO8(0x3c067) | 8;
+    BITS8(0x3c067).b3 = 1;
   }
   return;
 }

@@ -19,14 +19,14 @@ void dispatch_on_state_flags_000ec0d6(void)
 {
   if (((IO8(0x3c46d) == '\x01') || (IO8(0x3c46d) == '\x03')) || (IO8(0x3c46d) == '\t')) {
     copy_global_and_call_helper();
-    if ((IO8(0x3c036) & 1) == 0) {
+    if ((BITS8(0x3c036).b0 == 0)) {
       if ((IO8(0x3c58b) & 0x40) == 0) {
         if ((((IO8(0x3c58b) & 2) != 0) && (IO8(0x3c564) < 0x81)) && ((IO8(0x3c58b) & 8) == 0)) {
           execute_gated_state_sequence();
         }
       }
-      else if ((((IO8(0x3c589) & 1) == 0) || ((IO8(0x3c184) & 0x80) == 0)) ||
-              ((IO8(0x3c1ed) & 0x10) == 0)) {
+      else if ((((BITS8(0x3c589).b0 == 0)) || ((BITS8(0x3c184).b7 == 0))) ||
+              ((BITS8(0x3c1ed).b4 == 0))) {
         FUN_000ec14a();
       }
     }

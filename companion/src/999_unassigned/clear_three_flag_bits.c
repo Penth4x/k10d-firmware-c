@@ -18,9 +18,9 @@ void clear_three_flag_bits(void)
 {
   byte bVar1;
   
-  IO8(0x3c1eb) = IO8(0x3c1eb) & 0x7f;
+  BITS8(0x3c1eb).b7 = 0;
   bVar1 = IO8(0x401);
   IO8(0x401) = bVar1 & 0xfd;
-  IO8(0x3c588) = IO8(0x3c588) & 0xfb;
+  BITS8(0x3c588).b2 = 0;
   return;
 }

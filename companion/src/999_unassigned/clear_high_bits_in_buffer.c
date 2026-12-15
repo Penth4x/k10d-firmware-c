@@ -21,10 +21,10 @@ void clear_high_bits_in_buffer(void)
   int iVar2;
   uint uVar3;
   
-  if ((IO8(0x3c391) & 2) == 0) {
-    IO8(0x3c4dd) = IO8(0x3c4dd) & 0xfe;
+  if ((BITS8(0x3c391).b1 == 0)) {
+    BITS8(0x3c4dd).b0 = 0;
   }
-  if (((IO8(0x3c4dd) & 1) != 0) && (1 < IO8(0x3c3ff))) {
+  if (((BITS8(0x3c4dd).b0 != 0)) && (1 < IO8(0x3c3ff))) {
     if (IO8(0x3c3ff) == 3) {
       uVar3 = 9;
       uVar1 = 0x13;

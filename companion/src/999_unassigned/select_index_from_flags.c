@@ -26,8 +26,8 @@ int select_index_from_flags(void)
   
   iVar3 = 4;
   uVar4 = 4;
-  if ((IO8(0x3c02b) & 0x80) == 0) {
-    if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c02b).b7 == 0)) {
+    if ((BITS8(0x3c066).b0 == 0)) {
       IO8(0x3c02d) = IO8(0x3c244);
       if (IO8(0x3c25b) == '\x02') {
         IO8(0x3c02d) = IO8(0x3c245);
@@ -40,7 +40,7 @@ int select_index_from_flags(void)
       IO8(0x3c02d) = IO8(0x3c246);
     }
   }
-  else if ((IO8(0x3c066) & 1) == 0) {
+  else if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x3c02d) = IO8(0x3c240);
     if (IO8(0x3c25b) == '\x02') {
       IO8(0x3c02d) = IO8(0x3c241);
@@ -74,8 +74,8 @@ int select_index_from_flags(void)
     iVar3 = 1;
     uVar2 = 3;
   }
-  if ((IO8(0x3c086) & 4) == 0) {
-    if ((IO8(0x3c066) & 1) != 0) {
+  if ((BITS8(0x3c086).b2 == 0)) {
+    if ((BITS8(0x3c066).b0 != 0)) {
       if (cVar1 == '\x04') {
         if (iVar3 == 2) {
           uVar4 = 3;
@@ -91,7 +91,7 @@ int select_index_from_flags(void)
         iVar3 = 3;
       }
     }
-    if ((IO8(0x3c05d) & 4) == 0) {
+    if ((BITS8(0x3c05d).b2 == 0)) {
       if ((cVar1 == '\x02') && ((iVar3 == 4 || (iVar3 == 3)))) {
         uVar4 = 2;
         iVar3 = 2;

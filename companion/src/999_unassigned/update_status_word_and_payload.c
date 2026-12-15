@@ -23,18 +23,18 @@ void update_status_word_and_payload(void)
   byte bVar1;
   
   bVar1 = IO8(0x3cbd4);
-  IO8(0x3cbd4) = IO8(0x3cbd4) | 0x20;
+  BITS8(0x3cbd4).b5 = 1;
   if ((bVar1 & 4) == 0) {
     IO16(0x3cd34) = IO16(0x3ccb0);
     IO16(0x3cd36) = IO16(0x3ccb2);
     IO16(0x3cd38) = IO16(0x3ccb4);
-    IO8(0x3cbd3) = IO8(0x3cbd3) & 0xbf;
+    BITS8(0x3cbd3).b6 = 0;
   }
   else {
     IO16(0x3cd34) = IO16(0x3ccb6);
     IO16(0x3cd36) = IO16(0x3ccb8);
     IO16(0x3cd38) = IO16(0x3ccba);
-    IO8(0x3cbd3) = IO8(0x3cbd3) | 0x40;
+    BITS8(0x3cbd3).b6 = 1;
   }
   IO8(0x3cd30) = IO8(0x3cc95);
   IO8(0x3cd31) = IO8(0x3cb80);

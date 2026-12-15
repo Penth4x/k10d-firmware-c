@@ -18,7 +18,7 @@ uint32_t clear_bit7_and_call_helper(void)
 {
   undefined4 uVar1;
   
-  IO8(0x3c198) = IO8(0x3c198) & 0x7f;
+  BITS8(0x3c198).b7 = 0;
   uVar1 = check_flag_and_call_helper_000db7e6();
   return uVar1;
 }

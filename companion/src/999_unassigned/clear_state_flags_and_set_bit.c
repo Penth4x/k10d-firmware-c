@@ -33,6 +33,6 @@ void clear_state_flags_and_set_bit(void)
   IO8(0x3c4bd) = 0;
   IO8(0x3c4be) = 0;
   IO8(0x3c4bf) = IO8(0x3c4bf) & 8;
-  IO8(0x3c4da) = IO8(0x3c4da) | 0x80;
+  BITS8(0x3c4da).b7 = 1;
   return;
 }

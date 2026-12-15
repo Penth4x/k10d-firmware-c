@@ -24,7 +24,7 @@ void compute_clamped_offset_and_update_registers(void)
   uint uVar1;
   signed char cVar2;
   
-  if ((((IO8(0x3c410) & 0x40) != 0) && ((IO8(0x3c4de) & 2) == 0)) && (IO8(0x3c440) != '\x06')) {
+  if ((((BITS8(0x3c410).b6 != 0)) && ((BITS8(0x3c4de).b1 == 0))) && (IO8(0x3c440) != '\x06')) {
     uVar1 = 0x8a - ((int)(uint)IO16(0x3c5a0) >> 2);
     if ((int)uVar1 < (int)(uint)IO8(0x3c3ad)) {
       uVar1 = (uint)IO8(0x3c3ad);
@@ -35,11 +35,11 @@ void compute_clamped_offset_and_update_registers(void)
     cVar2 = (signed char)uVar1;
     IO8(0x3c566) = cVar2;
     clear_flag_and_conditional_call();
-    if ((IO8(0x3c4de) & 0x40) == 0) {
+    if ((BITS8(0x3c4de).b6 == 0)) {
       IO8(0x3c568) = IO8(0x3c48a) + cVar2 + IO8(0x3c569);
       IO8(0x3c56a) = (IO8(0x3c48a) + cVar2 + IO8(0x3c569)) - IO8(0x3c48d);
       IO8(0x3c56b) = (IO8(0x3c48a) + cVar2 + IO8(0x3c569)) - IO8(0x3c48d);
-      if ((IO8(0x3c589) & 1) != 0) {
+      if ((BITS8(0x3c589).b0 != 0)) {
         IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
       }
     }

@@ -25,9 +25,9 @@ uint clamp_value_and_set_flag(uint param_1)
     bVar1 = IO8(0x3c576);
   }
   if ((int)param_1 <= (int)(uint)bVar1) {
-    if (((((IO8(0x3c118) & 0x20) == 0x20) && (IO8(0x3c565) < 0x75)) || ((IO8(0x3c582) & 1) != 0)) ||
-       ((IO8(0x3c582) & 2) != 0)) {
-      IO8(0x3c4d4) = IO8(0x3c4d4) | 0x10;
+    if (((((IO8(0x3c118) & 0x20) == 0x20) && (IO8(0x3c565) < 0x75)) || ((BITS8(0x3c582).b0 != 0))) ||
+       ((BITS8(0x3c582).b1 != 0))) {
+      BITS8(0x3c4d4).b4 = 1;
     }
     param_1 = (uint)IO8(0x3c575);
   }

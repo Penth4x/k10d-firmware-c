@@ -42,7 +42,7 @@ void dispatch_state_machine_000eb4de(void)
       clear_bit_23_after_call();
       IO16(0x3c1fc) = (ushort)IO8(0x3f3c0);
       IO8(0x3c1fe) = 2;
-      IO8(0x3c1ed) = IO8(0x3c1ed) | 2;
+      BITS8(0x3c1ed).b1 = 1;
     }
     break;
   case 2:

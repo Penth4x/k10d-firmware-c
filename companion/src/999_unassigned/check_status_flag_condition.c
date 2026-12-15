@@ -23,8 +23,8 @@ uint32_t check_status_flag_condition(void)
   undefined4 uVar3;
   
   uVar3 = 0;
-  if (((((IO8(0x3c000) & 4) != 0) || (bVar1 = IO8(0x1), (bVar1 & 4) != 0)) ||
-      ((IO8(0x3c021) & 2) != 0)) || (iVar2 = check_and_clear_state_flags_000e6ca2(), iVar2 == 1)) {
+  if (((((BITS8(0x3c000).b2 != 0)) || (bVar1 = IO8(0x1), (bVar1 & 4) != 0)) ||
+      ((BITS8(0x3c021).b1 != 0))) || (iVar2 = check_and_clear_state_flags_000e6ca2(), iVar2 == 1)) {
     uVar3 = 1;
   }
   return uVar3;

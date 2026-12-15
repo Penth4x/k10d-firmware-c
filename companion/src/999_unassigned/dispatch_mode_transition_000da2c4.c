@@ -25,7 +25,7 @@ void dispatch_mode_transition_000da2c4(void)
   ushort uVar3;
   
   bVar1 = false;
-  if ((((IO8(0x3c589) & 1) != 0) && ((IO8(0x3c58b) & 2) != 0)) && ((IO8(0x3c58b) & 8) == 0)) {
+  if ((((BITS8(0x3c589).b0 != 0)) && ((BITS8(0x3c58b).b1 != 0))) && ((BITS8(0x3c58b).b3 == 0))) {
     switch(IO8(0x3c492)) {
     case 4:
     case 5:
@@ -40,7 +40,7 @@ void dispatch_mode_transition_000da2c4(void)
     case 0x16:
       bVar1 = true;
       FUN_000dabe6();
-      if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+      if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
         IO8(0xdb) = 0x11;
         uVar3 = IO16(0xd8);
         IO32(0x3c270) = (uint)uVar3;
@@ -50,8 +50,7 @@ void dispatch_mode_transition_000da2c4(void)
         while ((bVar2 & 4) == 0) {
           bVar2 = IO8(0x4f);
         }
-        bVar2 = IO8(0x4f);
-        IO8(0x4f) = bVar2 & 0xfb;
+        BITS8(0x4f).b2 = 0;
         update_status_flags_and_counters_000de274(1000);
         FUN_000dab0e();
         IO16(0x3c1e8) = 0;
@@ -72,7 +71,7 @@ void dispatch_mode_transition_000da2c4(void)
       }
     }
   }
-  if ((!bVar1) && ((IO8(0x3c4de) & 0x10) != 0)) {
+  if ((!bVar1) && ((BITS8(0x3c4de).b4 != 0))) {
     FUN_000dafe6();
   }
   set_flag_bits_and_clear_counters();

@@ -21,27 +21,24 @@ void set_multiple_status_flags(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 8;
-  IO8(0x3c006) = IO8(0x3c006) | 0x80;
+  BITS8(0xa).b3 = 1;
+  BITS8(0x3c006).b7 = 1;
   write_masked_field_and_call_two_routines(0x15,IO8(0x3c006));
   FUN_000d5642(3);
-  IO8(0x3c00b) = IO8(0x3c00b) | 0x40;
+  BITS8(0x3c00b).b6 = 1;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   FUN_000d5642(2);
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 4;
+  BITS8(0xa).b2 = 1;
   configure_timer_channels();
-  if ((IO8(0x3c035) & 0x80) == 0) {
-    bVar1 = IO8(0x403);
-    IO8(0x403) = bVar1 | 1;
+  if ((BITS8(0x3c035).b7 == 0)) {
+    BITS8(0x403).b0 = 1;
     bVar1 = IO8(0x3);
     IO8(0x3) = bVar1 | 1;
   }
   FUN_000d5642(10);
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 | 2;
-  IO8(0x3c066) = IO8(0x3c066) | 1;
-  IO8(0x3c067) = IO8(0x3c067) | 1;
+  BITS8(0x3c066).b0 = 1;
+  BITS8(0x3c067).b0 = 1;
   return;
 }

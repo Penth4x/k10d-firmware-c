@@ -14,14 +14,14 @@ void FUN_000d184e(void)
   int iVar1;
   int iVar2;
   
-  if ((IO8(0x3ce05) & 1) != 0) {
+  if ((BITS8(0x3ce05).b0 != 0)) {
     IO16(0x3ce22) = 0;
-    if ((IO8(0x3ce05) & 2) == 0) {
+    if ((BITS8(0x3ce05).b1 == 0)) {
       FUN_000cc4cc();
       IO16(0x3ce5e) = IO16(0x3ce1c);
       IO8(0x3ce05) = IO8(0x3ce05) | 0x10;
     }
-    else if ((IO8(0x3c128) & 0x40) == 0) {
+    else if ((BITS8(0x3c128).b6 == 0)) {
       iVar1 = FUN_000d1cb8(IO16(0x3ce30));
       iVar2 = FUN_000d1c10(IO16(0x3ce30),IO8(0x3ce14));
       if (0 < (int)((iVar2 + iVar1) - (uint)IO16(0x3ce2c))) {

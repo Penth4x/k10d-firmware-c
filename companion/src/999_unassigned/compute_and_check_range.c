@@ -34,7 +34,7 @@ uint32_t compute_and_check_range(void)
       } while (uVar3 < 0x100);
     }
     if ((IO8(0x3c577) < uVar2) || (uVar2 < IO8(0x3c575))) {
-      IO8(0x3c58b) = IO8(0x3c58b) | 0x20;
+      BITS8(0x3c58b).b5 = 1;
     }
     uVar1 = clamp_value_to_range_000d9ac0((int)(short)uVar2,IO8(0x3c576),IO8(0x3c577));
   }

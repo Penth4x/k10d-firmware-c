@@ -24,14 +24,14 @@ void update_state_flags_and_counters_000cc7fc(void)
   byte bVar1;
   byte bVar2;
   
-  if (((IO8(0x3c128) & 0x40) == 0) && ((IO8(0x3ce01) & 1) != 0)) {
-    if ((IO8(0x3ce03) & 4) == 0) {
+  if (((BITS8(0x3c128).b6 == 0)) && ((BITS8(0x3ce01).b0 != 0))) {
+    if ((BITS8(0x3ce03).b2 == 0)) {
       bVar1 = IO8(0xd0);
       if ((bVar1 & 0x20) == 0) {
-        IO8(0x3ce04) = IO8(0x3ce04) & 0xbf;
+        BITS8(0x3ce04).b6 = 0;
       }
       else {
-        IO8(0x3ce08) = IO8(0x3ce08) & 0xfb;
+        BITS8(0x3ce08).b2 = 0;
         clear_bit_and_toggle_flag();
         if ((IO8(0x3ce04) & 0x40) == 0) {
           return;
@@ -39,7 +39,7 @@ void update_state_flags_and_counters_000cc7fc(void)
       }
     }
     bVar1 = IO8(0x3ce04) | 0x20;
-    if ((IO8(0x3ce03) & 4) == 0) {
+    if ((BITS8(0x3ce03).b2 == 0)) {
       IO16(0x3ce26) = IO16(0x3ce26) + -0x100;
     }
     else {

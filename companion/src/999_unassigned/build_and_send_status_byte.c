@@ -20,10 +20,10 @@ void build_and_send_status_byte(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3c128) & 0x40) != 0) {
+  if ((BITS8(0x3c128).b6 != 0)) {
     IO8(0x3c131) = IO8(0x3ce06) & 0x3c | (IO8(0x3ce05) & 1) << 1 | IO8(0x3cb80) & 1;
-    if ((IO8(0x3ce00) & 0x40) != 0) {
-      if ((IO8(0x3ce08) & 8) == 0) {
+    if ((BITS8(0x3ce00).b6 != 0)) {
+      if ((BITS8(0x3ce08).b3 == 0)) {
         bVar1 = 0x40;
       }
       else {

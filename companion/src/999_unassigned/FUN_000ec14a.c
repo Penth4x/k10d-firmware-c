@@ -19,19 +19,14 @@ void FUN_000ec14a(void)
   IO8(0x400) = bVar2 | 0xf;
   update_ram_byte_bits(0xb);
   IO8(0x0) = bVar1 & 0xf0;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x10;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
+  BITS8(0x0).b4 = 1;
+  BITS8(0x0).b6 = 0;
+  BITS8(0x0).b2 = 1;
   busy_wait_on_mode_flag(IO8(0x3f3ea));
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xfb;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x40;
-  IO8(0x3c1eb) = IO8(0x3c1eb) | 8;
-  if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+  BITS8(0x0).b2 = 0;
+  BITS8(0x0).b6 = 1;
+  BITS8(0x3c1eb).b3 = 1;
+  if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
     write_three_bytes_to_low_memory();
     IO8(0xdb) = 0x13;
     IO16(0x3c1e8) = 0;

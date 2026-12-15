@@ -8,11 +8,11 @@
 
 void FUN_000f0802(void)
 {
-  if ((IO8(0x3c022) & 0x40) != 0) {
-    IO8(0x3c066) = IO8(0x3c066) & 0xfb;
+  if ((BITS8(0x3c022).b6 != 0)) {
+    BITS8(0x3c066).b2 = 0;
   }
-  if ((IO8(0x3c330) & 2) != 0) {
-    IO8(0x3c066) = IO8(0x3c066) & 0xf7;
+  if ((BITS8(0x3c330).b1 != 0)) {
+    BITS8(0x3c066).b3 = 0;
   }
   IO8(0x3c2ca) = IO8(0x3c030);
   IO8(0x3c2cb) = IO8(0x3c080) & 0xf | IO8(0x3c4a3) << 4;

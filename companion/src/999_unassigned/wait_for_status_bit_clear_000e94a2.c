@@ -26,10 +26,8 @@ void wait_for_status_bit_clear_000e94a2(void)
   write_masked_field_and_call_two_routines(0x17,0xf0);
   write_masked_field_and_call_two_routines(0x17,0xc0);
   write_masked_field_and_call_two_routines(0x17,0);
-  bVar1 = IO8(0x3);
-  IO8(0x3) = bVar1 & 0xef;
-  bVar1 = IO8(0x3);
-  IO8(0x3) = bVar1 & 0x7f;
+  BITS8(0x3).b4 = 0;
+  BITS8(0x3).b7 = 0;
   bVar1 = IO8(0x403);
   IO8(0x403) = bVar1 | 0x10;
   bVar1 = IO8(0x403);
@@ -40,23 +38,18 @@ void wait_for_status_bit_clear_000e94a2(void)
     write_byte_to_ram_and_call_two_routines(7,IO8(0x3c008) | 4);
     busy_wait_on_mode_flag(0x32);
     write_nibble_to_ram_region(0x14);
-    bVar1 = IO8(0x3);
-    IO8(0x3) = bVar1 & 0xef;
-    bVar1 = IO8(0x3);
-    IO8(0x3) = bVar1 & 0x7f;
+    BITS8(0x3).b4 = 0;
+    BITS8(0x3).b7 = 0;
     write_masked_field_and_call_two_routines(0x1a,IO8(0x3c00b) & 0xdf);
     write_byte_to_ram_and_call_two_routines(7,0xc0);
     write_byte_to_ram_and_call_two_routines(7,0);
     switch((IO8(0x3c004) & 0x7f) >> 4) {
     case 0:
-      bVar1 = IO8(0x3);
-      IO8(0x3) = bVar1 | 0x10;
-      bVar1 = IO8(0x3);
-      IO8(0x3) = bVar1 | 0x80;
+      BITS8(0x3).b4 = 1;
+      BITS8(0x3).b7 = 1;
       break;
     case 1:
-      bVar1 = IO8(0x3);
-      IO8(0x3) = bVar1 | 0x10;
+      BITS8(0x3).b4 = 1;
       break;
     case 2:
       write_masked_field_and_call_two_routines(0x1a,IO8(0x3c00b) | 0x20);
@@ -66,15 +59,13 @@ void wait_for_status_bit_clear_000e94a2(void)
       write_byte_to_ram_and_call_two_routines(7,200);
       break;
     case 4:
-      bVar1 = IO8(0x3);
-      IO8(0x3) = bVar1 | 0x80;
+      BITS8(0x3).b7 = 1;
       break;
     case 6:
       write_byte_to_ram_and_call_two_routines(7,200);
       break;
     case 7:
-      bVar1 = IO8(0x3);
-      IO8(0x3) = bVar1 | 0x10;
+      BITS8(0x3).b4 = 1;
       bVar1 = IO8(0x3);
       IO8(0x3) = bVar1 | 0x80;
       write_masked_field_and_call_two_routines(0x1a,IO8(0x3c00b) | 0x20);

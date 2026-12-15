@@ -24,9 +24,9 @@ void update_state_flags_and_status_byte(int param_1)
   byte bVar1;
   uint uVar2;
   
-  if ((IO8(0x3c804) & 0x10) == 0) {
+  if ((BITS8(0x3c804).b4 == 0)) {
     IO16(0x3c884) = IO16(0x3f54c);
-    IO8(0x3c804) = IO8(0x3c804) | 0x10;
+    BITS8(0x3c804).b4 = 1;
   }
   else {
     IO16(0x3c884) = unsigned_divide(param_1 + 500,1000);
@@ -63,16 +63,16 @@ void update_state_flags_and_status_byte(int param_1)
   else {
     IO8(0x3f5d4) = '\0';
     toggle_bit0_from_bit1();
-    if ((((IO8(0x3c030) & 1) == 0) || (IO8(0x3c8c8) == '\x02')) || ((IO8(0x3c330) & 0x40) != 0)) {
+    if ((((BITS8(0x3c030).b0 == 0)) || (IO8(0x3c8c8) == '\x02')) || ((BITS8(0x3c330).b6 != 0))) {
       uVar2 = (uint)IO16(0x3c806) + (uint)IO16(0x3c884);
       if (0xffff < uVar2) {
         uVar2 = 0xffff;
       }
       IO16(0x3c806) = (ushort)uVar2;
-      if ((IO8(0x3f55e) & 0x10) == 0) {
+      if ((BITS8(0x3f55e).b4 == 0)) {
         IO8(0x3c800) = 2;
       }
-      else if (((IO8(0x3c394) & 1) == 0) && ((IO8(0x3c07e) & 0x40) == 0)) {
+      else if (((BITS8(0x3c394).b0 == 0)) && ((BITS8(0x3c07e).b6 == 0))) {
         IO8(0x3c800) = 0x22;
       }
       else {
@@ -81,10 +81,10 @@ void update_state_flags_and_status_byte(int param_1)
     }
     else {
       IO16(0x3c806) = 0;
-      if ((IO8(0x3f55e) & 0x10) == 0) {
+      if ((BITS8(0x3f55e).b4 == 0)) {
         IO8(0x3c800) = 1;
       }
-      else if (((IO8(0x3c394) & 1) == 0) && ((IO8(0x3c07e) & 0x40) == 0)) {
+      else if (((BITS8(0x3c394).b0 == 0)) && ((BITS8(0x3c07e).b6 == 0))) {
         IO8(0x3c800) = 0x21;
       }
       else {
@@ -95,7 +95,7 @@ void update_state_flags_and_status_byte(int param_1)
       IO8(0x3c800) = IO8(0x3c800) & 0xfd | 1;
     }
     dispatch_state_machine_000de49c();
-    if (((((IO8(0x3ce01) & 1) == 0) && ((IO8(0x3ce01) & 4) == 0)) && ((IO8(0x3ce01) & 2) == 0)) &&
+    if (((((BITS8(0x3ce01).b0 == 0)) && ((BITS8(0x3ce01).b2 == 0))) && ((BITS8(0x3ce01).b1 == 0))) &&
        (bVar1 = IO8(0x1), (bVar1 & 2) != 0)) {
       update_range_overflow_flags();
     }

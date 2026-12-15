@@ -21,7 +21,7 @@ void compute_two_derived_values_000c3a0e(void)
   undefined4 uVar1;
   
   IO8(0x3c564) = clamp_value_to_max(IO8(0x3c47d));
-  if (((IO8(0x3c004) & 2) == 0) || (IO16(0x3c57a) == 0)) {
+  if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
     uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
     IO8(0x3c565) = (signed char)uVar1;
   }

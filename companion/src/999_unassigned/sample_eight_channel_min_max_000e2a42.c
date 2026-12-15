@@ -65,12 +65,11 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
     IO8(0x3c5a3) = IO8(0x3c5a3) ^ 0xff;
     IO8(0x3c5a4) = IO8(0x3c5a4) ^ 0xff;
     FUN_000cdeb8();
-    if ((IO8(0x3c5a3) & 1) == 0) {
+    if ((BITS8(0x3c5a3).b0 == 0)) {
       busy_wait_on_mode_flag(0x19);
     }
     else if (IO8(0x3f501) != '\0') {
-      bVar1 = IO8(0x6);
-      IO8(0x6) = bVar1 & 0xbf;
+      BITS8(0x6).b6 = 0;
       FUN_000d5642(1);
       bVar1 = IO8(0x6);
       IO8(0x6) = bVar1 | 0x40;
@@ -153,10 +152,9 @@ void sample_eight_channel_min_max_000e2a42(short param_1)
   IO8(0x4) = bVar1 & 0x8f;
   IO16(0x78) = 0;
   IO16(0x84) = 0;
-  IO8(0x3c02b) = IO8(0x3c02b) & 0xf7;
+  BITS8(0x3c02b).b3 = 0;
   if (IO8(0x3f501) != '\0') {
-    bVar1 = IO8(0x6);
-    IO8(0x6) = bVar1 & 0xbf;
+    BITS8(0x6).b6 = 0;
     FUN_000d5642(1);
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 | 0x40;

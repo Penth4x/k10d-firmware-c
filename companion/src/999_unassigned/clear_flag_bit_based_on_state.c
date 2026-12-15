@@ -17,12 +17,12 @@
 void clear_flag_bit_based_on_state(void)
 
 {
-  if ((IO8(0x3c440) == '\x06') && ((IO8(0x3c028) & 2) == 0)) {
-    if ((IO8(0x3f327) & 1) == 0) {
-      IO8(0x3c4bb) = IO8(0x3c4bb) & 0xfe;
+  if ((IO8(0x3c440) == '\x06') && ((BITS8(0x3c028).b1 == 0))) {
+    if ((BITS8(0x3f327).b0 == 0)) {
+      BITS8(0x3c4bb).b0 = 0;
     }
     else {
-      IO8(0x3c4b8) = IO8(0x3c4b8) & 0xfd;
+      BITS8(0x3c4b8).b1 = 0;
     }
   }
   return;

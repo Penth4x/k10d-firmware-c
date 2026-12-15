@@ -16,7 +16,7 @@
 void set_two_flag_bits_if_enabled(void)
 
 {
-  if ((IO8(0x3c589) & 1) != 0) {
+  if ((BITS8(0x3c589).b0 != 0)) {
     IO8(0x3c185) = IO8(0x3c185) & 0xf | 0x10;
     IO8(0x3c186) = IO8(0x3c186) | 0xb;
   }

@@ -15,7 +15,7 @@
 void dispatch_on_flag_bit2(void)
 
 {
-  if ((IO8(0x3c021) & 4) == 0) {
+  if ((BITS8(0x3c021).b2 == 0)) {
     manage_flag_8_state();
   }
   else {

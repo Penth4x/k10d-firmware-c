@@ -18,16 +18,16 @@
 void update_status_flag_bits_000f3996(void)
 
 {
-  IO8(0x3c4d6) = IO8(0x3c4d6) & 0xfb;
+  BITS8(0x3c4d6).b2 = 0;
   IO8(0x3c447) = IO8(0x3c449);
   if ((IO8(0x3c449) == '\x04') || (IO8(0x3c449) == '\x05')) {
-    IO8(0x3c4d6) = IO8(0x3c4d6) | 4;
+    BITS8(0x3c4d6).b2 = 1;
   }
-  else if ((IO8(0x3c449) == '\x01') && ((IO8(0x3c4de) & 1) != 0)) {
+  else if ((IO8(0x3c449) == '\x01') && ((BITS8(0x3c4de).b0 != 0))) {
     IO8(0x3c447) = '\0';
   }
   if ((IO8(0x3c390) == '\x02') && ((IO8(0x3c394) & 0xf) >> 2 == 2)) {
-    IO8(0x3c4d6) = IO8(0x3c4d6) & 0xfb;
+    BITS8(0x3c4d6).b2 = 0;
     IO8(0x3c447) = '\0';
   }
   return;

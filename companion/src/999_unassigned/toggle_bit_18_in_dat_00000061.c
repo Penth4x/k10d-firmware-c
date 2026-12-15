@@ -27,18 +27,15 @@ void toggle_bit_18_in_dat_00000061(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x60);
   }
-  bVar1 = IO8(0x62);
-  IO8(0x62) = bVar1 | 1;
-  bVar1 = IO8(0x62);
-  IO8(0x62) = bVar1 | 2;
+  BITS8(0x62).b0 = 1;
+  BITS8(0x62).b1 = 1;
   IO8(0x61) = IO8(0x3c217);
   bVar1 = IO8(0x60);
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0x60);
   }
   IO8(0x3c217) = IO8(0x61);
-  bVar1 = IO8(0x62);
-  IO8(0x62) = bVar1 & 0xfe;
+  BITS8(0x62).b0 = 0;
   bVar1 = IO8(0x62);
   IO8(0x62) = bVar1 & 0xfd;
   return;

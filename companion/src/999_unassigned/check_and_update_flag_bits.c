@@ -20,8 +20,8 @@ uint32_t check_and_update_flag_bits(void)
   undefined4 uVar2;
   
   uVar2 = 1;
-  if (((IO8(0x3c330) & 1) == 0) && ((IO8(0x3c330) & 4) == 0)) {
-    IO8(0x3c06e) = IO8(0x3c06e) & 0xbf;
+  if (((BITS8(0x3c330).b0 == 0)) && ((BITS8(0x3c330).b2 == 0))) {
+    BITS8(0x3c06e).b6 = 0;
     bVar1 = IO8(0x1);
     if ((bVar1 & 1) == 0) {
       uVar2 = 0;
@@ -29,7 +29,7 @@ uint32_t check_and_update_flag_bits(void)
   }
   else {
     uVar2 = 0;
-    IO8(0x3c06e) = IO8(0x3c06e) | 0x40;
+    BITS8(0x3c06e).b6 = 1;
   }
   return uVar2;
 }

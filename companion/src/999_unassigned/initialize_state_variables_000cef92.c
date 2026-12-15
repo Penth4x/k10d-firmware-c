@@ -22,7 +22,7 @@ void initialize_state_variables_000cef92(void)
   dispatch_param_to_callees(IO16(0x3f250));
   IO32(0x3cf00) = 0;
   FUN_000d084e();
-  IO8(0x3ce06) = IO8(0x3ce06) | 1;
+  BITS8(0x3ce06).b0 = 1;
   IO16(0x48) = 0xffff;
   IO16(0x4e) = 0x813;
   IO16(0x3ce34) = IO16(0x3ce18);

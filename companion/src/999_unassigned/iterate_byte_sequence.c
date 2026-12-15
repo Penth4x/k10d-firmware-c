@@ -34,7 +34,7 @@ signed char iterate_byte_sequence(uint param_1)
   }
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xf7;
-  if ((IO8(0x3c128) & 0x80) == 0) {
+  if ((BITS8(0x3c128).b7 == 0)) {
     uVar2 = 1;
   }
   else {

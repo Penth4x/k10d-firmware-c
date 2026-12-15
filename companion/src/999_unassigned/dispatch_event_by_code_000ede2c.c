@@ -20,8 +20,7 @@ void dispatch_event_by_code_000ede2c(uint32_t param_1)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0x7f;
+  BITS8(0xa).b7 = 0;
   call_subroutine_with_arg_9();
   bVar1 = IO8(0x405);
   IO8(0x405) = bVar1 & 0xfb;

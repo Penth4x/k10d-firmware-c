@@ -26,13 +26,12 @@ uint32_t poll_status_flag_with_timeout(void)
   undefined4 uVar4;
   
   uVar4 = 0;
-  if ((IO8(0x3c447) == '\x03') || ((IO8(0x3c447) == '\x05' && ((IO8(0x3c022) & 0x40) != 0)))) {
-    IO8(0x3c023) = IO8(0x3c023) | 1;
+  if ((IO8(0x3c447) == '\x03') || ((IO8(0x3c447) == '\x05' && ((BITS8(0x3c022).b6 != 0))))) {
+    BITS8(0x3c023).b0 = 1;
     clear_bit_5_of_0x3c021_000e3aac();
-    bVar1 = IO8(0x401);
-    IO8(0x401) = bVar1 & 0xfb;
+    BITS8(0x401).b2 = 0;
     sVar3 = 0x10;
-    if ((IO8(0x3c447) == '\x05') && ((IO8(0x3c022) & 0x40) != 0)) {
+    if ((IO8(0x3c447) == '\x05') && ((BITS8(0x3c022).b6 != 0))) {
       sVar3 = 0x18;
     }
     IO8(0xdb) = 0x1f;
@@ -52,7 +51,7 @@ uint32_t poll_status_flag_with_timeout(void)
       }
       bVar1 = IO8(0xed);
       while ((bVar1 & 0x40) == 0) {
-        if ((((IO8(0x3f3e1) & 1) == 0) && ((IO8(0x3c396) & 0x10) == 0)) &&
+        if ((((BITS8(0x3f3e1).b0 == 0)) && ((BITS8(0x3c396).b4 == 0))) &&
            (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
           bVar1 = IO8(0x4f);
           IO8(0x4f) = bVar1 & 0xfb;
@@ -65,7 +64,7 @@ uint32_t poll_status_flag_with_timeout(void)
     }
     check_flag_and_call_sub();
     update_bit7_from_dat_0003c00f();
-    IO8(0x3c023) = IO8(0x3c023) & 0xfe;
+    BITS8(0x3c023).b0 = 0;
   }
   return uVar4;
 }

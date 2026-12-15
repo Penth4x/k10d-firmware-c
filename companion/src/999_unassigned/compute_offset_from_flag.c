@@ -23,7 +23,7 @@ void compute_offset_from_flag(void)
   short sVar2;
   
   sVar1 = IO16(0x3f498);
-  if ((IO8(0x3c023) & 8) != 0) {
+  if ((BITS8(0x3c023).b3 != 0)) {
     sVar1 = IO16(0x3f49a);
   }
   sVar2 = IO16(0xd8);

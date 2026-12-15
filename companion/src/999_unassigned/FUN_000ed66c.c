@@ -15,8 +15,7 @@ void FUN_000ed66c(void)
   
   bVar1 = IO8(0xf);
   IO8(0xf) = bVar1 & 0xe7;
-  bVar1 = IO8(0xf);
-  IO8(0xf) = bVar1 | 8;
+  BITS8(0xf).b3 = 1;
   bVar1 = IO8(0x5);
   IO8(0x5) = bVar1 | 0x18;
   busy_wait_on_mode_flag(0x14);

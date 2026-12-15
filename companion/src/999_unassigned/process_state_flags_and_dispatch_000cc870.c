@@ -22,11 +22,11 @@ int process_state_flags_and_dispatch_000cc870(void)
   int iVar1;
   
   iVar1 = 0;
-  if ((IO8(0x3ce04) & 0x80) != 0) {
-    if ((IO8(0x3ce05) & 1) == 0) {
+  if ((BITS8(0x3ce04).b7 != 0)) {
+    if ((BITS8(0x3ce05).b0 == 0)) {
       iVar1 = set_flag_and_call_helper_000d014c();
     }
-    if ((iVar1 == 0) && ((IO8(0x3ce01) & 1) == 0)) {
+    if ((iVar1 == 0) && ((BITS8(0x3ce01).b0 == 0))) {
       update_timer_state_flags_000d2222();
       clear_state_flags_and_call_initializers();
       if ((IO8(0x3ce02) & 0x40) == 0) {

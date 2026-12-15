@@ -18,29 +18,29 @@
 void update_status_flags_from_code(void)
 
 {
-  if ((IO8(0x3f3f2) & 1) != 0) {
+  if ((BITS8(0x3f3f2).b0 != 0)) {
     IO8(0x3c06b) = '\x04';
     IO8(0x3c064) = 4;
     IO8(0x3c065) = 4;
   }
   if (IO8(0x3c06b) == '\x01') {
-    IO8(0x3c02f) = IO8(0x3c02f) | 1;
-    IO8(0x3c067) = IO8(0x3c067) | 2;
+    BITS8(0x3c02f).b0 = 1;
+    BITS8(0x3c067).b1 = 1;
     IO8(0x3c072) = 0;
     IO8(0x3c073) = 0;
     IO8(0x3c074) = 0;
   }
   else if (IO8(0x3c06b) == '\x02') {
-    IO8(0x3c02f) = IO8(0x3c02f) | 2;
+    BITS8(0x3c02f).b1 = 1;
   }
   else if (IO8(0x3c06b) == '\x03') {
-    IO8(0x3c02f) = IO8(0x3c02f) | 4;
+    BITS8(0x3c02f).b2 = 1;
   }
   else if (IO8(0x3c06b) == '\x04') {
-    IO8(0x3c02f) = IO8(0x3c02f) | 8;
+    BITS8(0x3c02f).b3 = 1;
   }
   else {
-    IO8(0x3c066) = IO8(0x3c066) & 0xef;
+    BITS8(0x3c066).b4 = 0;
   }
   return;
 }

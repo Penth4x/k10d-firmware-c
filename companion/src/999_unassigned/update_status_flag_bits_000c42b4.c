@@ -17,8 +17,8 @@
 void update_status_flag_bits_000c42b4(void)
 
 {
-  if ((IO8(0x3c18f) & 8) == 0) {
-    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
+  if ((BITS8(0x3c18f).b3 == 0)) {
+    BITS8(0x3c588).b5 = 0;
     IO8(0x3c492) = 0x16;
     IO8(0x3c4de) = IO8(0x3c4de) & 0xef | 8;
   }
@@ -27,16 +27,16 @@ void update_status_flag_bits_000c42b4(void)
     IO8(0x3c4de) = IO8(0x3c4de) & 0xef | 8;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     if (IO8(0x3c46d) == '\b') {
-      IO8(0x3c589) = IO8(0x3c589) | 0x20;
+      BITS8(0x3c589).b5 = 1;
     }
     else if (IO8(0x3c46d) == '\t') {
-      IO8(0x3c589) = IO8(0x3c589) | 0x20;
+      BITS8(0x3c589).b5 = 1;
     }
     else if (IO8(0x3c46d) == '\n') {
-      IO8(0x3c589) = IO8(0x3c589) | 0x20;
+      BITS8(0x3c589).b5 = 1;
     }
     else {
-      IO8(0x3c589) = IO8(0x3c589) & 0xdf;
+      BITS8(0x3c589).b5 = 0;
     }
   }
   IO8(0x3c493) = 0xff;

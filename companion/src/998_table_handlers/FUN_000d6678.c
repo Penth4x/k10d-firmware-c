@@ -8,7 +8,7 @@
 
 void FUN_000d6678(void)
 {
-  IO8(0x3c331) = IO8(0x3c331) | 4;
+  BITS8(0x3c331).b2 = 1;
   toggle_bit3_with_callback();
   return;
 }

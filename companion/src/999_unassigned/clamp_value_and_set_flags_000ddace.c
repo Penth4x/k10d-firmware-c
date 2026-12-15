@@ -30,7 +30,7 @@ void clamp_value_and_set_flags_000ddace(int param_1)
   if (IO16(0x3f37e) < iVar2) {
     iVar2 = (int)IO16(0x3f37e);
   }
-  if ((IO8(0x3f363) & 0x40) == 0) {
+  if ((BITS8(0x3f363).b6 == 0)) {
     if (param_1 < 0) {
       local_5 = local_5 | 1;
     }
@@ -52,7 +52,7 @@ void clamp_value_and_set_flags_000ddace(int param_1)
     bVar1 = IO8(0x12e);
     IO8(0x12e) = bVar1 & 0xfd;
   }
-  if ((IO8(0x3f36d) & 1) != 0) {
+  if ((BITS8(0x3f36d).b0 != 0)) {
     iVar2 = 0;
   }
   IO16(0x12c) = (short)iVar2;

@@ -20,8 +20,7 @@ void toggle_ram_flag_and_call_sequence(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x80;
+  BITS8(0x0).b7 = 1;
   wait_if_flag_is_two();
   IO8(0x3c217) = 8;
   FUN_000e9c7a();

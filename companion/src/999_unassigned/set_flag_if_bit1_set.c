@@ -14,8 +14,8 @@
 void set_flag_if_bit1_set(void)
 
 {
-  if ((IO8(0x3c07e) & 2) != 0) {
-    IO8(0x3c4bb) = IO8(0x3c4bb) | 4;
+  if ((BITS8(0x3c07e).b1 != 0)) {
+    BITS8(0x3c4bb).b2 = 1;
   }
   return;
 }

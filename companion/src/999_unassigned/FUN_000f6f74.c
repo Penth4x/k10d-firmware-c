@@ -10,5 +10,5 @@ bool FUN_000f6f74(uint32_t param_x0)
 
 {
   check_and_update_byte_flag();
-  return (IO8(0x3c12e) & 0x10) == 0;
+  return (BITS8(0x3c12e).b4 == 0);
 }

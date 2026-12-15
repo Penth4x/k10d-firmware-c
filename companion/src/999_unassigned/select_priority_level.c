@@ -19,11 +19,11 @@ uint32_t select_priority_level(int param_1)
   undefined4 uVar1;
   
   uVar1 = 3;
-  if ((IO8(0x3ce01) & 0x20) != 0) {
+  if ((BITS8(0x3ce01).b5 != 0)) {
     if (((param_1 == 0xc) || (param_1 == 0xd)) || (param_1 == 0x12)) {
       uVar1 = 2;
     }
-    else if ((IO8(0x3cbd2) & 0x20) == 0) {
+    else if ((BITS8(0x3cbd2).b5 == 0)) {
       if (8 < param_1) {
         uVar1 = 2;
       }

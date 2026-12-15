@@ -12,7 +12,7 @@ void FUN_000f0998(void)
   uint uVar2;
   uint uVar3;
   
-  if ((IO8(0x3c02b) & 0x10) == 0) {
+  if ((BITS8(0x3c02b).b4 == 0)) {
     uVar3 = 8;
     uVar2 = 0;
     do {
@@ -23,9 +23,9 @@ void FUN_000f0998(void)
               0xffff;
     } while (uVar3 != 0);
     IO16(0x3c07c) = (ushort)(uVar2 >> 4);
-    IO8(0x3c383) = IO8(0x3c383) & 0xdf;
+    BITS8(0x3c383).b5 = 0;
     if (8 < IO16(0x3c07c)) {
-      IO8(0x3c383) = IO8(0x3c383) | 0x20;
+      BITS8(0x3c383).b5 = 1;
     }
   }
   IO8(0x3c2ca) = IO8(0x3c564);

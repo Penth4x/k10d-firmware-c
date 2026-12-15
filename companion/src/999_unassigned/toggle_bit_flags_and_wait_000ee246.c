@@ -57,20 +57,13 @@ void toggle_bit_flags_and_wait_000ee246(void)
   uVar13 = IO8(0x40c);
   uVar7 = IO8(0xc);
   uVar16 = IO8(0x42c);
-  bVar17 = IO8(0x401);
-  IO8(0x401) = bVar17 & 0xbf;
-  bVar17 = IO8(0x403);
-  IO8(0x403) = bVar17 | 4;
-  bVar17 = IO8(0x403);
-  IO8(0x403) = bVar17 | 8;
-  bVar17 = IO8(0x403);
-  IO8(0x403) = bVar17 | 0x10;
-  bVar17 = IO8(0x403);
-  IO8(0x403) = bVar17 | 0x20;
-  bVar17 = IO8(0x403);
-  IO8(0x403) = bVar17 | 0x40;
-  bVar17 = IO8(0x403);
-  IO8(0x403) = bVar17 | 0x80;
+  BITS8(0x401).b6 = 0;
+  BITS8(0x403).b2 = 1;
+  BITS8(0x403).b3 = 1;
+  BITS8(0x403).b4 = 1;
+  BITS8(0x403).b5 = 1;
+  BITS8(0x403).b6 = 1;
+  BITS8(0x403).b7 = 1;
   bVar17 = IO8(0x424);
   IO8(0x424) = bVar17 & 0xfd;
   bVar17 = IO8(0x425);
@@ -83,10 +76,8 @@ void toggle_bit_flags_and_wait_000ee246(void)
   IO8(0x40c) = bVar17 | 0x18;
   bVar17 = IO8(0x424);
   IO8(0x424) = bVar17 & 0xf7;
-  bVar17 = IO8(0x404);
-  IO8(0x404) = bVar17 | 8;
-  bVar17 = IO8(0xb);
-  IO8(0xb) = bVar17 | 2;
+  BITS8(0x404).b3 = 1;
+  BITS8(0xb).b1 = 1;
   IO16(0x3c1e8) = 0;
   clear_bit_5_of_dat_00000005();
   bVar17 = 0;
@@ -94,8 +85,7 @@ void toggle_bit_flags_and_wait_000ee246(void)
     increment_counter_and_update_registers();
     bVar17 = bVar17 + 1;
   } while (bVar17 < 5);
-  bVar17 = IO8(0xa);
-  IO8(0xa) = bVar17 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar17 = IO8(0x5);
   while ((bVar17 & 4) == 0) {
     increment_counter_and_update_registers();
@@ -106,8 +96,7 @@ void toggle_bit_flags_and_wait_000ee246(void)
     increment_counter_and_update_registers();
     bVar17 = IO8(0x5);
   }
-  bVar17 = IO8(0xa);
-  IO8(0xa) = bVar17 & 0x7f;
+  BITS8(0xa).b7 = 0;
   FUN_000ed6c8();
   bVar17 = IO8(0xb);
   IO8(0xb) = bVar17 & 0xfd;

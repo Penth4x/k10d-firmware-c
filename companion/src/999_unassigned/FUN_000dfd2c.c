@@ -13,8 +13,7 @@ void FUN_000dfd2c(void)
   undefined4 uStack_14;
   uStack_14 = companion_read_ps();
   __DI();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
+  BITS8(0x0).b2 = 1;
   busy_wait_on_mode_flag(1);
   bVar1 = IO8(0x420);
   IO8(0x420) = bVar1 | 4;

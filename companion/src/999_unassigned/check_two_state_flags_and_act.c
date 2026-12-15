@@ -24,20 +24,20 @@ void check_two_state_flags_and_act(void)
   bool bVar1;
   bool bVar2;
   
-  if ((((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c114) & 0x40) != 0)) && ((IO8(0x3c023) & 1) == 0)) {
+  if ((((BITS8(0x3c127).b7 != 0)) && ((BITS8(0x3c114).b6 != 0))) && ((BITS8(0x3c023).b0 == 0))) {
     bVar1 = false;
-    if (((IO8(0x3c130) & 0x80) == 0) && ((IO8(0x3c02f) & 1) == 0)) {
+    if (((BITS8(0x3c130).b7 == 0)) && ((BITS8(0x3c02f).b0 == 0))) {
       clear_bit7_and_call_helper();
       IO8(0x3c130) = IO8(0x3c130) | 0x80;
       update_status_byte_and_send_000e1b62();
       bVar1 = true;
     }
     bVar2 = false;
-    if ((IO8(0x3c128) & 0x80) != 0) {
-      if ((IO8(0x3c12d) & 4) == 0) {
+    if ((BITS8(0x3c128).b7 != 0)) {
+      if ((BITS8(0x3c12d).b2 == 0)) {
         IO8(0x3c123) = IO8(0x3c123) & 0xbf;
       }
-      else if (((IO8(0x3c123) & 0x40) == 0) && ((IO8(0x3c02f) & 1) == 0)) {
+      else if (((IO8(0x3c123) & 0x40) == 0) && ((BITS8(0x3c02f).b0 == 0))) {
         clear_bit7_and_call_helper();
         check_key_enabled_and_dispatch(0xda);
         IO8(0x3c123) = IO8(0x3c123) | 0x40;

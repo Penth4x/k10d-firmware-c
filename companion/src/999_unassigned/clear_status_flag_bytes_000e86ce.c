@@ -23,13 +23,13 @@ void clear_status_flag_bytes_000e86ce(void)
   IO8(0x3c394) = 0;
   IO8(0x3c395) = 0;
   IO8(0x3c396) = 0;
-  IO8(0x3c067) = IO8(0x3c067) & 0xef;
-  IO8(0x3c07e) = IO8(0x3c07e) & 0x7f;
-  if ((IO8(0x3c02f) & 1) != 0) {
+  BITS8(0x3c067).b4 = 0;
+  BITS8(0x3c07e).b7 = 0;
+  if ((BITS8(0x3c02f).b0 != 0)) {
     IO8(0x3c3ab) = 0;
     IO8(0x3c082) = 0;
   }
-  IO8(0x3c07f) = IO8(0x3c07f) & 0xdf;
+  BITS8(0x3c07f).b5 = 0;
   IO8(0x3c081) = 0;
   return;
 }

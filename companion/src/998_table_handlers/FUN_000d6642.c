@@ -8,8 +8,8 @@
 
 void FUN_000d6642(void)
 {
-  IO8(0x3c331) = IO8(0x3c331) | 1;
+  BITS8(0x3c331).b0 = 1;
   clear_two_flag_bits_and_call_helpers();
-  IO8(0x3c32c) = IO8(0x3c32c) | 2;
+  BITS8(0x3c32c).b1 = 1;
   return;
 }

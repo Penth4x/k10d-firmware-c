@@ -25,7 +25,7 @@ void adjust_scroll_position(int param_1)
   
   uVar1 = (uint)IO8(0x3c480);
   if (param_1 < 0) {
-    if (((((IO8(0x3c440) != '\x04') || ((IO8(0x3c58a) & 0x80) == 0)) || ((IO8(0x3c58b) & 1) != 0))
+    if (((((IO8(0x3c440) != '\x04') || ((IO8(0x3c58a) & 0x80) == 0)) || ((BITS8(0x3c58b).b0 != 0)))
         && ((IO8(0x3c440) != '\b' || ((IO8(0x3c58a) & 0x80) == 0)))) &&
        ((IO8(0x3c440) != '\a' || ((IO8(0x3c58a) & 0x80) == 0)))) {
       uVar2 = uVar1 & 7;
@@ -56,9 +56,9 @@ void adjust_scroll_position(int param_1)
       }
     }
   }
-  else if ((((IO8(0x3c440) != '\x04') || ((IO8(0x3c58a) & 0x40) == 0)) || ((IO8(0x3c58b) & 1) != 0))
-          && (((IO8(0x3c440) != '\b' || ((IO8(0x3c58a) & 0x40) == 0)) &&
-              ((IO8(0x3c440) != '\a' || ((IO8(0x3c58a) & 0x40) == 0)))))) {
+  else if ((((IO8(0x3c440) != '\x04') || ((BITS8(0x3c58a).b6 == 0))) || ((BITS8(0x3c58b).b0 != 0)))
+          && (((IO8(0x3c440) != '\b' || ((BITS8(0x3c58a).b6 == 0))) &&
+              ((IO8(0x3c440) != '\a' || ((BITS8(0x3c58a).b6 == 0))))))) {
     if ((((IO8(0x3c118) & 0x20) != 0x20) || (IO8(0x3c576) < uVar1)) &&
        (((IO8(0x3c113) != '\x03' || (IO8(0x3c576) < uVar1)) &&
         ((((IO8(0x3c113) != '\x18' || (IO8(0x3c576) < uVar1)) && (uVar1 <= IO8(0x3c575))) &&

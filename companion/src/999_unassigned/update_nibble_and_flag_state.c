@@ -21,14 +21,14 @@
 void update_nibble_and_flag_state(void)
 
 {
-  if (((IO8(0x3c101) & 0x20) == 0) && ((IO8(0x3c102) & 7) != 7)) {
+  if (((BITS8(0x3c101).b5 == 0)) && ((IO8(0x3c102) & 7) != 7)) {
     IO8(0x3ce2e) = IO8(0x3f4a9) & 0xf;
   }
   else {
     IO8(0x3ce2e) = IO8(0x3f4a9) >> 4;
   }
-  if ((IO8(0x3ce06) & 4) == 0) {
-    IO8(0x3ce05) = IO8(0x3ce05) & 0x7f;
+  if ((BITS8(0x3ce06).b2 == 0)) {
+    BITS8(0x3ce05).b7 = 0;
   }
   else {
     IO16(0x3ce36) = 0;

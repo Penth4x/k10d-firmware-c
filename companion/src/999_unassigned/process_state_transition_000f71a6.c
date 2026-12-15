@@ -20,13 +20,13 @@
 void process_state_transition_000f71a6(void)
 
 {
-  if ((IO8(0x3c128) & 0x40) != 0) {
+  if ((BITS8(0x3c128).b6 != 0)) {
     if ((IO16(0x3ce22) & 7) == 1) {
       FUN_000f7094();
       IO16(0x3ce22) = IO16(0x3ce22) + 1;
     }
     check_and_update_byte_flag();
-    if ((((IO8(0x3c12e) & 0x20) != 0) || ((IO8(0x3c12e) & 0xc) == 0)) || (200 < IO16(0x3ce22))) {
+    if ((((BITS8(0x3c12e).b5 != 0)) || ((IO8(0x3c12e) & 0xc) == 0)) || (200 < IO16(0x3ce22))) {
       IO16(0x3ce36) = IO16(0x3ce30);
       IO16(0x3ce30) = IO16(0x3ce24);
       if ((IO8(0x3ce05) & 2) != 0) {

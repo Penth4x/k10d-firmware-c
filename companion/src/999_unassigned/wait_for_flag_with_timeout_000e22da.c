@@ -23,8 +23,7 @@ uint wait_for_flag_with_timeout_000e22da(void)
   
   bVar1 = IO8(0xb);
   if ((bVar1 & 4) == 0) {
-    bVar1 = IO8(0x8);
-    IO8(0x8) = bVar1 & 0xfd;
+    BITS8(0x8).b1 = 0;
     bVar1 = IO8(0xb);
     IO8(0xb) = bVar1 | 4;
     sVar3 = -0x15a0;

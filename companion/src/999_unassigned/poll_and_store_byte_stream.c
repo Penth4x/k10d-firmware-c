@@ -32,20 +32,16 @@ int poll_and_store_byte_stream(void)
 LAB_000d7044:
       if (iVar4 == 0) {
         __DI();
-        bVar1 = IO8(0xd1);
-        IO8(0xd1) = bVar1 & 0xfe;
-        bVar1 = IO8(0xa);
-        IO8(0xa) = bVar1 | 0x80;
+        BITS8(0xd1).b0 = 0;
+        BITS8(0xa).b7 = 1;
         bVar1 = IO8(0x5);
         while ((bVar1 & 1) == 0) {
           bVar1 = IO8(0x5);
         }
         initialize_several_globals();
-        bVar1 = IO8(0xa);
-        IO8(0xa) = bVar1 | 0x40;
+        BITS8(0xa).b6 = 1;
         IO8(0xc1) = 0;
-        bVar1 = IO8(0xa);
-        IO8(0xa) = bVar1 & 0xbf;
+        BITS8(0xa).b6 = 0;
         bVar1 = IO8(0xc0);
         while ((bVar1 & 0x10) == 0) {
           bVar1 = IO8(0xc0);
@@ -58,15 +54,13 @@ LAB_000d7044:
         if (IO8(0x3c31a) == 0xf1) {
           uVar3 = 0;
           do {
-            bVar1 = IO8(0xa);
-            IO8(0xa) = bVar1 | 0x40;
+            BITS8(0xa).b6 = 1;
             bVar1 = IO8(0x5);
             while ((bVar1 & 1) == 0) {
               bVar1 = IO8(0x5);
             }
             IO8(0xc1) = 0;
-            bVar1 = IO8(0xa);
-            IO8(0xa) = bVar1 & 0xbf;
+            BITS8(0xa).b6 = 0;
             bVar1 = IO8(0xc0);
             while ((bVar1 & 0x10) == 0) {
               bVar1 = IO8(0xc0);
@@ -87,10 +81,10 @@ LAB_000d7044:
     if ((bVar1 & 4) != 0) {
       bVar1 = IO8(0x1);
       if ((bVar1 & 7) >> 2 == 0) {
-        IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+        BITS8(0x3c030).b2 = 0;
       }
       else {
-        IO8(0x3c030) = IO8(0x3c030) | 4;
+        BITS8(0x3c030).b2 = 1;
       }
       FUN_000d5fbe();
       iVar4 = 1;

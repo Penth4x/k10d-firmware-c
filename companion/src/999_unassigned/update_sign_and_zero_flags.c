@@ -32,7 +32,7 @@ void update_sign_and_zero_flags(int param_1)
   if (IO16(0x3f37e) < iVar2) {
     iVar2 = (int)IO16(0x3f37e);
   }
-  if ((IO8(0x3f363) & 0x80) == 0) {
+  if ((BITS8(0x3f363).b7 == 0)) {
     if (param_1 < 0) {
       local_5 = local_5 | 1;
     }
@@ -54,7 +54,7 @@ void update_sign_and_zero_flags(int param_1)
     bVar1 = IO8(0x136);
     IO8(0x136) = bVar1 & 0xfd;
   }
-  if ((IO8(0x3f36d) & 1) != 0) {
+  if ((BITS8(0x3f36d).b0 != 0)) {
     iVar2 = 0;
   }
   IO16(0x134) = (short)iVar2;

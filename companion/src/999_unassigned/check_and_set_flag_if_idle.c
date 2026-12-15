@@ -23,11 +23,11 @@ uint32_t check_and_set_flag_if_idle(void)
   undefined4 uVar2;
   
   uVar2 = 0;
-  if ((((IO8(0x3c02f) & 1) == 0) && ((IO8(0x3c018) & 0x80) == 0)) &&
+  if ((((BITS8(0x3c02f).b0 == 0)) && ((BITS8(0x3c018).b7 == 0))) &&
      (iVar1 = check_bit7_of_dat_0003c003(), iVar1 == 0)) {
     clear_flag_bits_in_globals_000e5f86();
     call_five_unnamed_functions();
-    IO8(0x3c1eb) = IO8(0x3c1eb) | 4;
+    BITS8(0x3c1eb).b2 = 1;
     wait_for_status_flag();
     call_single_helper();
     uVar2 = 4;

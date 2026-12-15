@@ -25,9 +25,9 @@ bool dispatch_state_change_request(int param_1)
   
   uVar3 = 1;
   if (param_1 == 10) {
-    IO8(0x3ce08) = IO8(0x3ce08) & 0xdf;
-    IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;
-    if ((IO8(0x3ce06) & 0x10) == 0) {
+    BITS8(0x3ce08).b5 = 0;
+    BITS8(0x3ce01).b7 = 0;
+    if ((BITS8(0x3ce06).b4 == 0)) {
       compute_and_dispatch_adjusted_value();
       FUN_000cd58c();
       IO8(0x3ce06) = IO8(0x3ce06) | 0x10;
@@ -43,8 +43,8 @@ bool dispatch_state_change_request(int param_1)
     }
     else if (param_1 != 9) goto LAB_000cb936;
     IO8(0x3ce06) = IO8(0x3ce06) | 2;
-    if ((((IO8(0x3f283) & 0x10) == 0) && ((IO8(0x3c127) & 0x20) != 0)) &&
-       ((IO8(0x3c128) & 0x80) == 0)) {
+    if ((((BITS8(0x3f283).b4 == 0)) && ((BITS8(0x3c127).b5 != 0))) &&
+       ((BITS8(0x3c128).b7 == 0))) {
       read_bytes_if_enabled(0x60,(void *)&DAT_0003c12c,1);
       wait_for_bit4_flag();
     }

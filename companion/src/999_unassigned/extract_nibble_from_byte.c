@@ -15,7 +15,7 @@
 void extract_nibble_from_byte(void)
 
 {
-  if ((IO8(0x3ce08) & 8) == 0) {
+  if ((BITS8(0x3ce08).b3 == 0)) {
     IO8(0x3ce11) = IO8(0x3f4a5) & 0xf;
   }
   else {

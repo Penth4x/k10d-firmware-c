@@ -19,8 +19,8 @@
 void dispatch_status_branch(void)
 
 {
-  if ((IO8(0x3c127) & 0x80) == 0) {
-    if (((IO8(0x3c126) & 0x20) == 0) || ((IO8(0x3c143) & 0x40) == 0)) {
+  if ((BITS8(0x3c127).b7 == 0)) {
+    if (((BITS8(0x3c126).b5 == 0)) || ((BITS8(0x3c143).b6 == 0))) {
       if ((IO8(0x3c127) & 0x20) == 0) {
         update_state_machine_flags();
       }

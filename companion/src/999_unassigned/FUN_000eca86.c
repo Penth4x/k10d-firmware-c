@@ -14,14 +14,14 @@ uint32_t FUN_000eca86(void)
   undefined4 uVar1;
   
   uVar1 = 4;
-  if ((IO8(0x3c003) & 0x10) != 0) {
-    IO8(0x3c1ea) = IO8(0x3c1ea) & 0xfe;
-    IO8(0x3c02f) = IO8(0x3c02f) & 0xfe;
-    IO8(0x3c00b) = IO8(0x3c00b) | 0x80;
+  if ((BITS8(0x3c003).b4 != 0)) {
+    BITS8(0x3c1ea).b0 = 0;
+    BITS8(0x3c02f).b0 = 0;
+    BITS8(0x3c00b).b7 = 1;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
     busy_wait_on_mode_flag(0x1e);
     accumulate_ten_sample_values_000ece5c();
-    IO8(0x3c00b) = IO8(0x3c00b) & 0x7f;
+    BITS8(0x3c00b).b7 = 0;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
     IO8(0x3c02d) = (byte)IO16(0x3c210);
     IO8(0x3c250) = IO8(0x3c02d);

@@ -18,17 +18,17 @@
 void accumulate_status_flags(void)
 
 {
-  if ((IO8(0x3c198) & 1) != 0) {
-    IO8(0x3c38c) = IO8(0x3c38c) | 1;
+  if ((BITS8(0x3c198).b0 != 0)) {
+    BITS8(0x3c38c).b0 = 1;
   }
-  if ((IO8(0x3c58b) & 2) != 0) {
-    IO8(0x3c38c) = IO8(0x3c38c) | 2;
+  if ((BITS8(0x3c58b).b1 != 0)) {
+    BITS8(0x3c38c).b1 = 1;
   }
-  if ((IO8(0x3c58b) & 1) != 0) {
-    IO8(0x3c38c) = IO8(0x3c38c) | 4;
+  if ((BITS8(0x3c58b).b0 != 0)) {
+    BITS8(0x3c38c).b2 = 1;
   }
-  if ((IO8(0x3c036) & 1) == 0) {
-    IO8(0x3c38c) = IO8(0x3c38c) | 8;
+  if ((BITS8(0x3c036).b0 == 0)) {
+    BITS8(0x3c38c).b3 = 1;
   }
   return;
 }

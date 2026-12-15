@@ -18,8 +18,8 @@
 void dispatch_on_flag_and_index(void)
 
 {
-  if ((IO8(0x3c588) & 1) == 0) {
-    if ((IO8(0x3c589) & 1) != 0) {
+  if ((BITS8(0x3c588).b0 == 0)) {
+    if ((BITS8(0x3c589).b0 != 0)) {
       if (IO8(0x3c492) == 0xff) {
         empty_stub_000c4620();
       }

@@ -14,7 +14,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"
 : "${XDG_RUNTIME_DIR:=/tmp/xdg-$(id -u)}"; mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"; export XDG_RUNTIME_DIR
 CPU=MB91F362; COPT=${COPT:--O1 -KSIZE -B -KLONGADDRESS}
 J=${J:-$(( $(nproc) / 2 ))}; [ "$J" -lt 1 ] && J=1; [ "$J" -gt 24 ] && J=24
-OUT="$HERE/out"; OBJ="$OUT/obj"; mkdir -p "$OBJ"
+OUT="${COMPANION_OUT:-$HERE/out}"; OBJ="$OUT/obj"; mkdir -p "$OBJ"   # COMPANION_OUT: build elsewhere (e.g. other COPT)
 ERRS="$OUT/compile_errors.txt"; : > "$ERRS"
 w(){ echo "Z:${1//\//\\}"; }
 INC="-I $(w "$HERE/include") -I $(w "$ROOT/cpu/include")"

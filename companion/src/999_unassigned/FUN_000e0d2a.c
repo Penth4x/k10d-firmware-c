@@ -25,8 +25,7 @@ void FUN_000e0d2a(void)
   write_masked_field_and_call_two_routines(0x17,0xe0);
   FUN_000e32ec(8);
   update_ram_byte_bits(0x1f);
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 & 0xfe;
+  BITS8(0x400).b0 = 0;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xbf;
   return;

@@ -24,22 +24,22 @@ void process_flag_gated_state_update(void)
 {
   int iVar1;
   
-  if ((IO8(0x3ce02) & 0x80) != 0) {
+  if ((BITS8(0x3ce02).b7 != 0)) {
     IO16(0x3ce30) = IO16(0x3ce36);
     IO16(0x3ce34) = IO16(0x3ce34) + IO16(0x3ce38);
     iVar1 = extract_and_pass_nibble();
     if (iVar1 == 0) {
-      if ((IO8(0x3f281) & 0x40) == 0) {
+      if ((BITS8(0x3f281).b6 == 0)) {
         tick_state_machine();
         IO8(0x3ce02) = IO8(0x3ce02) & 0x7f;
       }
       else {
-        IO8(0x3ce05) = IO8(0x3ce05) | 1;
+        BITS8(0x3ce05).b0 = 1;
       }
     }
     else {
       clear_state_flags_and_call_initializers();
-      IO8(0x3ce06) = IO8(0x3ce06) | 2;
+      BITS8(0x3ce06).b1 = 1;
     }
   }
   return;

@@ -20,8 +20,7 @@ void dispatch_on_byte_flag_000d7774(void)
   byte bVar1;
   
   if (IO8(0x3c3f7) == '\0') {
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xfe;
+    BITS8(0x2).b0 = 0;
     bVar1 = IO8(0x2);
     IO8(0x2) = bVar1 & 0xfd;
     clear_bit_3_of_global_a();

@@ -29,13 +29,10 @@ void initialize_interrupt_context(void)
   set_low_seven_bits_of_0x400();
   IO8(0x62) = 0;
   update_ram_byte_bits(0xb);
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 1;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 2;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
-  if ((IO8(0x3c181) & 0x40) == 0) {
+  BITS8(0x0).b0 = 1;
+  BITS8(0x0).b1 = 1;
+  BITS8(0x0).b2 = 1;
+  if ((BITS8(0x3c181).b6 == 0)) {
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0xf7;
     IO8(0x3c00c) = IO8(0x3c00c) & 0xf7 | 7;
@@ -49,8 +46,7 @@ void initialize_interrupt_context(void)
   uVar4 = companion_read_ps();
   *(undefined4 *)(puVar2 + -4) = uVar4;
   __DI();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
+  BITS8(0x0).b6 = 0;
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();

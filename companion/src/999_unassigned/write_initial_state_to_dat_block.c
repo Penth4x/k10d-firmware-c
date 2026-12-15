@@ -22,12 +22,9 @@ void write_initial_state_to_dat_block(void)
   
   IO8(0x67) = 0;
   IO16(0x64) = 0x7f;
-  bVar1 = IO8(0x67);
-  IO8(0x67) = bVar1 | 2;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 & 0xfe;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 1;
+  BITS8(0x67).b1 = 1;
+  BITS8(0x400).b0 = 0;
+  BITS8(0xa).b0 = 1;
   bVar1 = IO8(0x40a);
   IO8(0x40a) = bVar1 | 1;
   IO8(0x63) = 0xb2;

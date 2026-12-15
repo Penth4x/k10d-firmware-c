@@ -25,7 +25,7 @@ void update_clamped_value_and_flags(void)
   int iVar2;
   
   bVar1 = false;
-  if ((IO8(0x3c129) & 1) == 0) {
+  if ((BITS8(0x3c129).b0 == 0)) {
     iVar2 = ((uint)IO8(0x3c564) + (uint)IO8(0x3c565)) - (uint)IO16(0x3c562);
     if ((uint)IO8(0x3c564) + (uint)IO8(0x3c565) != (uint)IO16(0x3c562)) {
       bVar1 = true;
@@ -42,11 +42,11 @@ void update_clamped_value_and_flags(void)
         if (IO8(0x3c566) < IO8(0x3c3ad)) {
           IO8(0x3c566) = IO8(0x3c3ad);
         }
-        if ((IO8(0x3c4de) & 0x20) == 0) {
+        if ((BITS8(0x3c4de).b5 == 0)) {
           IO8(0x3c568) = IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569);
           IO8(0x3c56a) = (IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569)) - IO8(0x3c48d);
           IO8(0x3c56b) = (IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569)) - IO8(0x3c48d);
-          if ((IO8(0x3c589) & 1) != 0) {
+          if ((BITS8(0x3c589).b0 != 0)) {
             IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
           }
         }

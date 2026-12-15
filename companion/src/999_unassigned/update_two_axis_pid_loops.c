@@ -52,11 +52,11 @@ void update_two_axis_pid_loops(void)
       }
       IO16(0x3c80a) = IO16(0x3c80a) + 1;
     }
-    if ((((IO8(0x3f594) & 1) == 0) && (IO16(0x3c810) < 0x200)) && (-0x201 < IO16(0x3c810))) {
-      IO8(0x3f594) = IO8(0x3f594) | 1;
+    if ((((BITS8(0x3f594).b0 == 0)) && (IO16(0x3c810) < 0x200)) && (-0x201 < IO16(0x3c810))) {
+      BITS8(0x3f594).b0 = 1;
     }
-    if ((((IO8(0x3f594) & 2) == 0) && (IO16(0x3c812) < 0x200)) && (-0x201 < IO16(0x3c812))) {
-      IO8(0x3f594) = IO8(0x3f594) | 2;
+    if ((((BITS8(0x3f594).b1 == 0)) && (IO16(0x3c812) < 0x200)) && (-0x201 < IO16(0x3c812))) {
+      BITS8(0x3f594).b1 = 1;
     }
     if ((IO8(0x3c80f) & 0x10) == 0) {
       if ((IO8(0x3c80f) & 0x20) == 0) {
@@ -91,14 +91,14 @@ void update_two_axis_pid_loops(void)
       IO16(0x3c810) = IO16(0x3f5d8) + IO16(0x3c810);
       IO16(0x3c812) = IO16(0x3f5da) + IO16(0x3c812);
     }
-    if ((IO8(0x3f594) & 1) != 0) {
+    if ((BITS8(0x3f594).b0 != 0)) {
       if (0x1ff < IO16(0x3c810)) {
         IO16(0x3c810) = 0x1ff;
       }
       if ((signed char)(short)IO16(0x3c810) < -512) {
         IO16(0x3c810) = -0x200;
       }
-      if (((IO8(0x3f362) & 0x20) == 0) || ((IO8(0x3c804) & 4) == 0)) {
+      if (((BITS8(0x3f362).b5 == 0)) || ((BITS8(0x3c804).b2 == 0))) {
         IO32(0x3c840) = divide_two_integers(IO32(0x3c844),IO32(0x3c838));
         IO32(0x3c820) = IO16(0x3c810) * 0x100 - IO32(0x3c840);
         IO32(0x3c844) = IO32(0x3c844) + IO32(0x3c820);
@@ -111,14 +111,14 @@ void update_two_axis_pid_loops(void)
         IO32(0x3c844) = IO32(0x3c844) + IO32(0x3c820);
       }
     }
-    if ((IO8(0x3f594) & 2) != 0) {
+    if ((BITS8(0x3f594).b1 != 0)) {
       if (0x1ff < IO16(0x3c812)) {
         IO16(0x3c812) = 0x1ff;
       }
       if ((short)(short)IO16(0x3c812) < -512) {
         IO16(0x3c812) = -0x200;
       }
-      if (((IO8(0x3f362) & 0x20) == 0) || ((IO8(0x3c804) & 4) == 0)) {
+      if (((BITS8(0x3f362).b5 == 0)) || ((BITS8(0x3c804).b2 == 0))) {
         IO32(0x3c848) = divide_two_integers(IO32(0x3c84c),IO32(0x3c838));
         IO32(0x3c824) = IO16(0x3c812) * 0x100 - IO32(0x3c848);
         IO32(0x3c84c) = IO32(0x3c84c) + IO32(0x3c824);

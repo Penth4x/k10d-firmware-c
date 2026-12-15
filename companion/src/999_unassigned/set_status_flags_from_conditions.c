@@ -18,13 +18,13 @@ void set_status_flags_from_conditions(void)
 
 {
   if (IO8(0x3c3ac) == '\x01') {
-    IO8(0x3c371) = IO8(0x3c371) | 0x20;
+    BITS8(0x3c371).b5 = 1;
   }
   if (IO8(0x3c3b5) == '\x01') {
-    IO8(0x3c371) = IO8(0x3c371) | 0x80;
+    BITS8(0x3c371).b7 = 1;
   }
   if ((IO8(0x3c3bd) != '\0') && (IO8(0x3c3bd) != '\x04')) {
-    IO8(0x3c371) = IO8(0x3c371) | 0x40;
+    BITS8(0x3c371).b6 = 1;
   }
   return;
 }

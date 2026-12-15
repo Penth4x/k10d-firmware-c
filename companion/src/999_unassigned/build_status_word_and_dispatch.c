@@ -34,7 +34,7 @@ void build_status_word_and_dispatch(void)
   if ((IO8(0x3c493) == '\b') || (IO8(0x3c493) == '\n')) {
     uVar2 = clamp_and_scale_value_000c4a26(2);
   }
-  if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+  if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
     IO8(0xdb) = 0x11;
     IO16(0x3c262) = IO16(0xd8);
     set_two_byte_state_flags();

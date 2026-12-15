@@ -29,7 +29,7 @@ void update_indexed_counter_state(void)
     IO8(0x3cf0f) = (&DAT_0003cf0f)[uVar2];
     iVar3 = (uVar2 - 1) * 2;
     IO16(0x3cf2e) = *(ushort *)(iVar3 + 0x3cf30);
-    if ((IO8(0x3c128) & 0x40) == 0) {
+    if ((BITS8(0x3c128).b6 == 0)) {
       IO16(0x3ce1c) = (ushort)((uint)IO16(0x3ce1c) + (uint)*(ushort *)(iVar3 + 0x3cf6c) >> 1);
     }
     else {
@@ -41,23 +41,23 @@ void update_indexed_counter_state(void)
     IO16(0x3ce78) = IO16(0x3cf2c);
     uVar1 = IO16(0x3cf2e) >> 8;
     uVar2 = (uint)uVar1;
-    if (((((IO8(0x3f4aa) & 0xf0) <= uVar2) || ((IO8(0x3cbd4) & 2) != 0)) ||
-        ((IO8(0x3cb80) & 8) == 0)) ||
-       (((IO8(0x3ce07) & 8) != 0 || (((IO8(0x3f282) & 0x10) == 0 && ((IO8(0x3c101) & 8) != 0)))))) {
-      IO8(0x3ce05) = IO8(0x3ce05) | 0x40;
+    if (((((IO8(0x3f4aa) & 0xf0) <= uVar2) || ((BITS8(0x3cbd4).b1 != 0))) ||
+        ((BITS8(0x3cb80).b3 == 0))) ||
+       (((BITS8(0x3ce07).b3 != 0) || (((BITS8(0x3f282).b4 == 0) && ((BITS8(0x3c101).b3 != 0))))))) {
+      BITS8(0x3ce05).b6 = 1;
     }
     IO16(0x3ce34) = IO16(0x3ce34) + uVar1;
     IO16(0x3ce18) = IO16(0x3ce18) - uVar1;
   }
-  if (((IO8(0x3f284) & 0x40) != 0) && ((IO8(0x3ce01) & 1) == 0)) {
+  if (((BITS8(0x3f284).b6 != 0)) && ((BITS8(0x3ce01).b0 == 0))) {
     if ((uVar2 == 0) ||
-       (((((IO8(0x3ce00) & 0x40) == 0 || (1 < (IO8(0x3cf0f) & 0xf))) || ((IO8(0x3ce06) & 0x10) != 0)
-         ) || ((IO8(0x3ce01) & 0x40) != 0)))) {
-      IO8(0x3ce08) = IO8(0x3ce08) & 0xdf;
+       (((((BITS8(0x3ce00).b6 == 0) || (1 < (IO8(0x3cf0f) & 0xf))) || ((BITS8(0x3ce06).b4 != 0))
+         ) || ((BITS8(0x3ce01).b6 != 0))))) {
+      BITS8(0x3ce08).b5 = 0;
     }
     else if ((((uint)IO16(0x3f2a8) <= (uint)((int)(uint)IO16(0x3cf2e) >> 6)) &&
-             ((IO8(0x3cb80) & 8) != 0)) && ((IO8(0x3cf0f) & 0xf) == 0)) {
-      IO8(0x3ce08) = IO8(0x3ce08) | 0x20;
+             ((BITS8(0x3cb80).b3 != 0))) && ((IO8(0x3cf0f) & 0xf) == 0)) {
+      BITS8(0x3ce08).b5 = 1;
     }
   }
   return;

@@ -19,7 +19,7 @@ void copy_two_globals_conditionally(void)
 {
   IO8(0x3c565) = IO8(0x3c480);
   IO8(0x3c564) = IO8(0x3c571);
-  if ((IO8(0x3c127) & 8) != 0) {
+  if ((BITS8(0x3c127).b3 != 0)) {
     IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c480),IO8(0x3c570),IO8(0x3c571));
   }
   return;

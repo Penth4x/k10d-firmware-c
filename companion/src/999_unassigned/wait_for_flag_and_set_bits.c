@@ -29,16 +29,13 @@ void wait_for_flag_and_set_bits(void)
   IO16(0x56) = 0xc82;
   IO16(0xc8) = 0x262;
   IO16(0xce) = 0x1802;
-  bVar2 = IO8(0xcf);
-  IO8(0xcf) = bVar2 | 1;
-  bVar2 = IO8(0x57);
-  IO8(0x57) = bVar2 | 1;
+  BITS8(0xcf).b0 = 1;
+  BITS8(0x57).b0 = 1;
   bVar2 = IO8(0xcf);
   while ((bVar2 & 4) == 0) {
     bVar2 = IO8(0xcf);
   }
-  bVar2 = IO8(0x57);
-  IO8(0x57) = bVar2 & 0xfd;
+  BITS8(0x57).b1 = 0;
   bVar2 = IO8(0xcf);
   IO8(0xcf) = bVar2 & 0xfd;
   uVar1 = IO16(0x52);

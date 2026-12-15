@@ -19,11 +19,9 @@ undefined4 FUN_000f87aa(int param_1,uint param_2)
   while ((bVar1 & 1) == 0) {
     bVar1 = IO8(0x5);
   }
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x40;
+  BITS8(0xa).b6 = 1;
   IO8(0xc1) = 0;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xbf;
+  BITS8(0xa).b6 = 0;
   bVar1 = IO8(0xc0);
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0xc0);
@@ -37,15 +35,13 @@ undefined4 FUN_000f87aa(int param_1,uint param_2)
     uVar4 = 0;
     if (param_2 != 0) {
       do {
-        bVar1 = IO8(0xa);
-        IO8(0xa) = bVar1 | 0x40;
+        BITS8(0xa).b6 = 1;
         bVar1 = IO8(0x5);
         while ((bVar1 & 1) == 0) {
           bVar1 = IO8(0x5);
         }
         IO8(0xc1) = 0;
-        bVar1 = IO8(0xa);
-        IO8(0xa) = bVar1 & 0xbf;
+        BITS8(0xa).b6 = 0;
         bVar1 = IO8(0xc0);
         while ((bVar1 & 0x10) == 0) {
           bVar1 = IO8(0xc0);

@@ -35,7 +35,7 @@ void run_sequenced_delayed_initialization(void)
   clear_six_word_globals_000dbb52();
   clear_tenth_global_words();
   set_bit7_and_notify();
-  IO8(0x3c214) = IO8(0x3c214) | 1;
+  BITS8(0x3c214).b0 = 1;
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 | 1;
   bVar1 = IO8(0x2);
@@ -74,7 +74,7 @@ void run_sequenced_delayed_initialization(void)
     update_status_flags_and_counters_000de274(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 0x78);
-  IO8(0x3c804) = IO8(0x3c804) | 4;
+  BITS8(0x3c804).b2 = 1;
   sVar5 = 0;
   do {
     FUN_000d5642(1);
@@ -99,7 +99,7 @@ void run_sequenced_delayed_initialization(void)
     write_three_words_to_buffer_000f2100(iVar4);
     iVar4 = (int)(short)((short)iVar4 + 1);
   } while (iVar4 < 0x7d);
-  IO8(0x3c804) = IO8(0x3c804) & 0xfb;
+  BITS8(0x3c804).b2 = 0;
   sVar5 = 0;
   do {
     FUN_000d5642(1);
@@ -107,7 +107,7 @@ void run_sequenced_delayed_initialization(void)
     sVar5 = sVar5 + 1;
   } while (sVar5 < 200);
   wait_for_status_flag();
-  IO8(0x3c214) = IO8(0x3c214) & 0xfe;
+  BITS8(0x3c214).b0 = 0;
   IO8(0x3c8c8) = 0;
   sVar5 = 0;
   do {

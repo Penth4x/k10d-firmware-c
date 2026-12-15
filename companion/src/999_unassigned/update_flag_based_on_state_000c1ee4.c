@@ -17,8 +17,8 @@
 void update_flag_based_on_state_000c1ee4(void)
 
 {
-  if ((IO8(0x3c129) & 1) != 0) {
-    if ((((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 1) == 0)) && (IO8(0x3c440) != '\x11')) {
+  if ((BITS8(0x3c129).b0 != 0)) {
+    if ((((BITS8(0x3c127).b1 == 0)) && ((BITS8(0x3c127).b0 == 0))) && (IO8(0x3c440) != '\x11')) {
       IO8(0x3c565) = IO8(0x3c576);
     }
     else {

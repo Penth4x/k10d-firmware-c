@@ -23,12 +23,12 @@ void update_state_flags_000ccdc8(int param_1)
   ushort uVar1;
   
   if (param_1 == 0) {
-    if (((((IO8(0x3c128) & 0x40) == 0) && ((IO8(0x3ce04) & 0x80) == 0)) &&
-        ((((IO8(0x3c102) & 7) == 7 && ((IO8(0x3ce02) & 0x10) != 0)) ||
-         (((IO8(0x3c102) & 7) == 3 && ((IO8(0x3ce02) & 0x20) != 0)))))) &&
+    if (((((BITS8(0x3c128).b6 == 0)) && ((BITS8(0x3ce04).b7 == 0))) &&
+        ((((IO8(0x3c102) & 7) == 7 && ((BITS8(0x3ce02).b4 != 0))) ||
+         (((IO8(0x3c102) & 7) == 3 && ((BITS8(0x3ce02).b5 != 0))))))) &&
        ((uVar1 = IO16(0x5a), (ushort)IO8(0x3f4a6) < (uVar1 ^ 0xffff) &&
         ((IO16(0x3cc6a) < IO8(0x3f4a7) && (1 < IO16(0x3cc6a))))))) {
-      IO8(0x3ce04) = IO8(0x3ce04) | 0x80;
+      BITS8(0x3ce04).b7 = 1;
     }
   }
   else if (((param_1 == 3) && (IO16(0x3ce0c) != 0)) && (IO16(0x3ce0c) < IO16(0x3ce0e))) {

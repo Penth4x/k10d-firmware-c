@@ -29,7 +29,7 @@ void update_state_word_from_flags(void)
       IO8(0x3c023) = IO8(0x3c023) & 0xfd;
     }
   }
-  else if (((IO8(0x3c4d0) & 0x20) == 0) || (IO8(0x3c041) == '\0')) {
+  else if (((BITS8(0x3c4d0).b5 == 0)) || (IO8(0x3c041) == '\0')) {
     if ((IO8(0x3c394) & 0xf) >> 2 == 2) {
       IO16(0x3c058) = (ushort)IO8(0x3c05a);
     }

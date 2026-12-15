@@ -17,17 +17,14 @@ void FUN_000ef65e(void)
   
   uVar2 = IO8(0x401);
   uVar1 = IO8(0x1);
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 1;
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 2;
+  BITS8(0x401).b0 = 1;
+  BITS8(0x401).b1 = 1;
   bVar3 = 0;
   do {
     toggle_status_flags_based_on_read();
     bVar3 = bVar3 + 1;
   } while (bVar3 < 5);
-  bVar3 = IO8(0xa);
-  IO8(0xa) = bVar3 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar3 = IO8(0x5);
   while ((bVar3 & 4) == 0) {
     toggle_status_flags_based_on_read();

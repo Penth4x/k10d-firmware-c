@@ -16,8 +16,8 @@
 void set_flag_if_two_bits_set(void)
 
 {
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
-    IO8(0x3c130) = IO8(0x3c130) | 8;
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
+    BITS8(0x3c130).b3 = 1;
     update_status_byte_and_send_000e1af0();
   }
   return;

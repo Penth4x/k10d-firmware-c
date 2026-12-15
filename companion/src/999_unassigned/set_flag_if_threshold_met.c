@@ -17,16 +17,16 @@
 void set_flag_if_threshold_met(int param_1,uint param_2)
 
 {
-  if ((((IO8(0x3c127) & 8) == 0) || ((IO8(0x3c126) & 8) != 0)) && ((IO8(0x3c126) & 2) == 0)) {
+  if ((((BITS8(0x3c127).b3 == 0)) || ((BITS8(0x3c126).b3 != 0))) && ((BITS8(0x3c126).b1 == 0))) {
     if ((param_1 == 1) && ((uint)DAT_000f9ddb + (uint)DAT_000f9de3 <= param_2 >> 2)) {
-      IO8(0x3c5a2) = IO8(0x3c5a2) | 1;
+      BITS8(0x3c5a2).b0 = 1;
     }
   }
   else if ((param_1 == 1) && ((uint)DAT_000f9ddb <= param_2 >> 2)) {
-    IO8(0x3c5a2) = IO8(0x3c5a2) | 1;
+    BITS8(0x3c5a2).b0 = 1;
   }
-  if ((IO8(0x3c5a2) & 1) != 0) {
-    IO8(0x3c5a2) = IO8(0x3c5a2) | 2;
+  if ((BITS8(0x3c5a2).b0 != 0)) {
+    BITS8(0x3c5a2).b1 = 1;
   }
   return;
 }

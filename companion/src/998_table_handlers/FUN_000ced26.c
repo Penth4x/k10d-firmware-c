@@ -8,7 +8,7 @@
 
 void FUN_000ced26(void)
 {
-  if ((IO8(0x3c334) & 1) != 0) {
+  if ((BITS8(0x3c334).b0 != 0)) {
     process_flagged_buffer_groups();
     IO8(0x3c334) = IO8(0x3c334) & 0xfe;
     FUN_000d6216();

@@ -20,7 +20,7 @@ uint32_t select_status_code_by_param(int param_1)
   undefined4 uVar1;
   
   if ((param_1 == 0) || (param_1 == 4)) {
-    IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+    BITS8(0x3c4b6).b4 = 0;
     if (IO8(0x3c3ac) == '\0') {
       uVar1 = 0x1c;
     }
@@ -36,14 +36,14 @@ uint32_t select_status_code_by_param(int param_1)
     uVar1 = 0x1b;
     if ((param_1 == 2) && ((IO8(0x3c028) & 2) == 0)) {
       uVar1 = 0x1c;
-      IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+      BITS8(0x3c4b6).b4 = 0;
     }
   }
   else {
     uVar1 = 0x28;
     if ((param_1 == 2) && ((IO8(0x3c028) & 2) == 0)) {
       uVar1 = 0x29;
-      IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+      BITS8(0x3c4b6).b4 = 0;
     }
   }
   return uVar1;

@@ -15,9 +15,9 @@
 void toggle_bit1_flag_pair(void)
 
 {
-  if ((IO8(0x3c035) & 4) == 0) {
-    if ((IO8(0x3c4d5) & 2) == 0) {
-      IO8(0x3c4d5) = IO8(0x3c4d5) | 2;
+  if ((BITS8(0x3c035).b2 == 0)) {
+    if ((BITS8(0x3c4d5).b1 == 0)) {
+      BITS8(0x3c4d5).b1 = 1;
       if (IO8(0x3c49b) == '\0') {
         IO8(0x3c49b) = '\x02';
       }
@@ -27,7 +27,7 @@ void toggle_bit1_flag_pair(void)
     }
   }
   else {
-    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xfd;
+    BITS8(0x3c4d5).b1 = 0;
   }
   return;
 }

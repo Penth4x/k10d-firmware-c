@@ -21,11 +21,10 @@ uint32_t FUN_000e68ca(void)
       clear_dat_0003c01e();
       clear_flag_bits_in_globals_000e5f86();
       __EI();
-      bVar1 = IO8(0xf6);
-      IO8(0xf6) = bVar1 & 0x7f;
+      BITS8(0xf6).b7 = 0;
       call_five_unnamed_functions();
-      if (((IO8(0x3c440) != '\x11') || ((IO8(0x3c4de) & 1) != 0)) || ((IO8(0x3c4df) & 8) != 0)) {
-        IO8(0x3c1eb) = IO8(0x3c1eb) | 2;
+      if (((IO8(0x3c440) != '\x11') || ((BITS8(0x3c4de).b0 != 0))) || ((BITS8(0x3c4df).b3 != 0))) {
+        BITS8(0x3c1eb).b1 = 1;
         process_state_flags_and_dispatch_000cb0c6();
         dispatch_mode_transition_000dfc72(1,0);
       }
@@ -33,9 +32,9 @@ uint32_t FUN_000e68ca(void)
       call_single_helper();
       bVar1 = IO8(0xf6);
       IO8(0xf6) = bVar1 | 0x80;
-      IO8(0x3c023) = IO8(0x3c023) | 2;
+      BITS8(0x3c023).b1 = 1;
       IO8(0x3c022) = IO8(0x3c022) & 0x5f;
-      IO8(0x3c410) = IO8(0x3c410) | 4;
+      BITS8(0x3c410).b2 = 1;
       IO8(0x3c038) = IO8(0x3c038) & 0xdd;
       do {
         clear_dat_0003c01e();
@@ -50,11 +49,11 @@ uint32_t FUN_000e68ca(void)
         } while (iVar2 != 1);
       } while( true );
     }
-    if ((((IO8(0x3c05d) & 0x20) == 0) &&
+    if ((((BITS8(0x3c05d).b5 == 0)) &&
         ((((IO8(0x3c447) != '\x01' && ((IO8(0x3c44a) != '\x01' || (IO8(0x3c455) <= IO8(0x3c041)))))
-          && (((IO8(0x3c4d0) & 0x20) == 0 || (IO8(0x3c455) <= IO8(0x3c041))))) ||
+          && (((BITS8(0x3c4d0).b5 == 0) || (IO8(0x3c455) <= IO8(0x3c041))))) ||
          (bVar1 = IO8(0x1), (bVar1 & 2) != 0)))) &&
-       ((IO8(0x3c392) != '\x02' || ((IO8(0x3c391) & 8) != 0)))) {
+       ((IO8(0x3c392) != '\x02' || ((BITS8(0x3c391).b3 != 0))))) {
       IO8(0x3c038) = IO8(0x3c038) | 0x20;
       evaluate_state_transition();
       IO8(0x3c038) = IO8(0x3c038) & 0xdf;

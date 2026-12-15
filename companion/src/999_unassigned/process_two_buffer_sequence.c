@@ -39,17 +39,13 @@ void process_two_buffer_sequence(int param_1,int param_2)
   __DI();
   FUN_000db218();
   busy_wait_on_mode_flag(*(undefined2 *)(((uint8_t *)&DAT_000fc1ac) + param_2 * 2 + param_1 * 8));
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
+  BITS8(0x0).b6 = 0;
+  BITS8(0x0).b2 = 1;
   IO16(0x50) = 0xffff;
   IO16(0x56) = 0x803;
   call_d5678_with_0x14();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xfb;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x40;
+  BITS8(0x0).b2 = 0;
+  BITS8(0x0).b6 = 1;
   if (param_1 < 3) {
     uVar2 = IO16(0x52);
     while (0xff69 < uVar2) {
@@ -67,18 +63,13 @@ void process_two_buffer_sequence(int param_1,int param_2)
     IO8(0x57) = bVar1 & 0xfd;
   }
   else {
-    bVar1 = IO8(0x57);
-    IO8(0x57) = bVar1 & 0xfd;
+    BITS8(0x57).b1 = 0;
     FUN_000d5642(5);
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 & 0xbf;
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 | 4;
+    BITS8(0x0).b6 = 0;
+    BITS8(0x0).b2 = 1;
     call_d5678_with_0x14();
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 & 0xfb;
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 | 0x40;
+    BITS8(0x0).b2 = 0;
+    BITS8(0x0).b6 = 1;
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 & 0xfd;
   }

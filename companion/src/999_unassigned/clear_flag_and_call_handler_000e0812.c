@@ -17,7 +17,7 @@
 void clear_flag_and_call_handler_000e0812(void)
 
 {
-  if ((((IO8(0x3c127) & 0x80) != 0) && ((IO8(0x3c128) & 0x80) != 0)) && ((IO8(0x3c133) & 1) != 0)) {
+  if ((((BITS8(0x3c127).b7 != 0)) && ((BITS8(0x3c128).b7 != 0))) && ((BITS8(0x3c133).b0 != 0))) {
     IO8(0x3c133) = 0;
     check_key_and_dispatch(0xb9,0);
   }

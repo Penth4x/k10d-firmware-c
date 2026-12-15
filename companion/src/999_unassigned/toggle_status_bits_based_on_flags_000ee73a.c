@@ -22,68 +22,68 @@ void toggle_status_bits_based_on_flags_000ee73a(void)
   byte bVar1;
   
   configure_timer_channels();
-  if ((IO8(0x3c000) & 1) != 0) {
+  if ((BITS8(0x3c000).b0 != 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 | 0x10;
   }
-  if ((IO8(0x3c000) & 2) == 0) {
+  if ((BITS8(0x3c000).b1 == 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 1;
   }
-  if ((IO8(0x3c000) & 4) != 0) {
+  if ((BITS8(0x3c000).b2 != 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 2;
   }
-  if ((IO8(0x3c000) & 8) == 0) {
+  if ((BITS8(0x3c000).b3 == 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 8;
   }
-  if ((IO8(0x3c000) & 0x10) != 0) {
+  if ((BITS8(0x3c000).b4 != 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 0x10;
   }
-  if ((IO8(0x3c000) & 0x20) == 0) {
+  if ((BITS8(0x3c000).b5 == 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 0x40;
   }
-  if ((IO8(0x3c000) & 0x40) != 0) {
+  if ((BITS8(0x3c000).b6 != 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 0x80;
   }
-  if ((IO8(0x3c000) & 0x80) == 0) {
+  if ((BITS8(0x3c000).b7 == 0)) {
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
   busy_wait_on_mode_flag(0x1ea);
-  if ((IO8(0x3c000) & 1) != 0) {
+  if ((BITS8(0x3c000).b0 != 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
   }
-  if ((IO8(0x3c000) & 2) == 0) {
+  if ((BITS8(0x3c000).b1 == 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0xfe;
   }
-  if ((IO8(0x3c000) & 4) != 0) {
+  if ((BITS8(0x3c000).b2 != 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0xfd;
   }
-  if ((IO8(0x3c000) & 8) == 0) {
+  if ((BITS8(0x3c000).b3 == 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0xf7;
   }
-  if ((IO8(0x3c000) & 0x10) != 0) {
+  if ((BITS8(0x3c000).b4 != 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0xef;
   }
-  if ((IO8(0x3c000) & 0x20) == 0) {
+  if ((BITS8(0x3c000).b5 == 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0xbf;
   }
-  if ((IO8(0x3c000) & 0x40) != 0) {
+  if ((BITS8(0x3c000).b6 != 0)) {
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0x7f;
   }
-  if ((IO8(0x3c000) & 0x80) == 0) {
+  if ((BITS8(0x3c000).b7 == 0)) {
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }

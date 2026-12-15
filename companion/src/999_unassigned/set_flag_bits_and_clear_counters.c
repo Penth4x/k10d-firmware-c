@@ -17,24 +17,15 @@ void set_flag_bits_and_clear_counters(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 1;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 2;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x20;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x40;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 1;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 2;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 4;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 0x20;
+  BITS8(0x0).b0 = 1;
+  BITS8(0x0).b1 = 1;
+  BITS8(0x0).b2 = 1;
+  BITS8(0x0).b5 = 1;
+  BITS8(0x0).b6 = 1;
+  BITS8(0x400).b0 = 1;
+  BITS8(0x400).b1 = 1;
+  BITS8(0x400).b2 = 1;
+  BITS8(0x400).b5 = 1;
   bVar1 = IO8(0x400);
   IO8(0x400) = bVar1 | 0x40;
   IO8(0x62) = 0;

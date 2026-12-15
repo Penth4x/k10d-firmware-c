@@ -21,14 +21,14 @@ signed char check_and_wait_for_byte(uint param_1,int param_2,uint param_3)
   bool bVar1;
   
   bVar1 = false;
-  if ((IO8(0x3c127) & 0x80) != 0) {
+  if ((BITS8(0x3c127).b7 != 0)) {
     if ((param_1 < 0x74) || (0x7a < param_1)) {
       bVar1 = true;
     }
     else if (param_1 < 0x78) {
-      bVar1 = (IO8(0x3c128) & 0x40) != 0;
+      bVar1 = (BITS8(0x3c128).b6 != 0);
     }
-    else if ((IO8(0x3c128) & 0x80) != 0) {
+    else if ((BITS8(0x3c128).b7 != 0)) {
       bVar1 = true;
     }
   }

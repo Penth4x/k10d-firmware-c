@@ -47,7 +47,7 @@ void poll_status_and_dispatch_event(void)
            (bVar1 = IO8(0x3cb80) | 1, (*(byte *)(iVar2 + 0x3cb81) & 8) == 0)) ||
           ((*(byte *)(iVar2 + 0x3cbb8) & 0x10) != 0)) ||
          (((IO8(0x3cb80) = IO8(0x3cb80) | 9, bVar1 = IO8(0x3cb80), iVar2 == 0x10 || (iVar2 == 9)) ||
-          ((IO8(0x3f25a) & 2) != 0))))) {
+          ((BITS8(0x3f25a).b1 != 0)))))) {
     IO8(0x3cb80) = bVar1;
     iVar2 = iVar2 + 1;
     if (0x10 < iVar2) {

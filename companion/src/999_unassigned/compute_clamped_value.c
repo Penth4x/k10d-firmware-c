@@ -17,7 +17,7 @@ void compute_clamped_value(void)
 {
   undefined4 uVar1;
   
-  if ((IO8(0x3c589) & 0x20) == 0) {
+  if ((BITS8(0x3c589).b5 == 0)) {
     uVar1 = compute_and_write_scaled_value();
     IO8(0x3c570) = (signed char)uVar1 - 8;
   }

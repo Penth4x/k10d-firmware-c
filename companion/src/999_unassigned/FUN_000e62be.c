@@ -17,8 +17,8 @@ uint32_t FUN_000e62be(void)
   if (((iVar1 != 0) || (iVar1 = return_zero_stub_000e68c6(), iVar1 != 0)) || (iVar1 = check_and_set_state_flag_000e6376(), iVar1 != 0)
      ) {
     iVar1 = check_and_set_state_flag_000e6376();
-    if ((iVar1 != 0) || ((IO8(0x3c066) & 0x40) != 0)) {
-      IO8(0x3c07e) = IO8(0x3c07e) | 0x10;
+    if ((iVar1 != 0) || ((BITS8(0x3c066).b6 != 0))) {
+      BITS8(0x3c07e).b4 = 1;
     }
     uVar2 = 1;
   }

@@ -17,7 +17,7 @@
 void select_and_call_pair(void)
 
 {
-  if ((IO8(0x3c4d0) & 0x20) == 0) {
+  if ((BITS8(0x3c4d0).b5 == 0)) {
     update_pair_with_mode_offsets(IO8(0x3c47d),IO8(0x3c480));
   }
   else {

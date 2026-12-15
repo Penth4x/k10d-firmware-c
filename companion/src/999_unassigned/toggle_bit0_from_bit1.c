@@ -17,10 +17,10 @@ void toggle_bit0_from_bit1(void)
 
 {
   if ((((IO8(0x3c07e) & 3) >> 1 ^ 0xffffffff) & 1) == 0) {
-    IO8(0x3c804) = IO8(0x3c804) & 0xfe;
+    BITS8(0x3c804).b0 = 0;
   }
   else {
-    IO8(0x3c804) = IO8(0x3c804) | 1;
+    BITS8(0x3c804).b0 = 1;
   }
   return;
 }

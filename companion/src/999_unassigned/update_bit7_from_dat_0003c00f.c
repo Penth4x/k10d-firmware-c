@@ -18,9 +18,9 @@ void update_bit7_from_dat_0003c00f(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3c038) & 8) == 0) {
+  if ((BITS8(0x3c038).b3 == 0)) {
     bVar1 = IO8(0x6);
-    IO8(0x6) = bVar1 & 0x7f | ((IO8(0x3c00f) & 0x40) != 0) << 7;
+    IO8(0x6) = bVar1 & 0x7f | ((BITS8(0x3c00f).b6 != 0)) << 7;
   }
   return;
 }

@@ -9,13 +9,13 @@
 void FUN_000d660c(void)
 {
   if (IO8(0x3c284) == '\0') {
-    IO8(0x3c330) = IO8(0x3c330) & 0xef;
+    BITS8(0x3c330).b4 = 0;
   }
   else {
-    if ((IO8(0x3c330) & 0x10) == 0) {
-      IO8(0x3c038) = IO8(0x3c038) | 4;
+    if ((BITS8(0x3c330).b4 == 0)) {
+      BITS8(0x3c038).b2 = 1;
     }
-    IO8(0x3c330) = IO8(0x3c330) | 0x10;
+    BITS8(0x3c330).b4 = 1;
   }
   return;
 }

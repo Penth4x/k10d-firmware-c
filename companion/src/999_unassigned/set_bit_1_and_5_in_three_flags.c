@@ -18,16 +18,11 @@ void set_bit_1_and_5_in_three_flags(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x126);
-  IO8(0x126) = bVar1 | 2;
-  bVar1 = IO8(0x12e);
-  IO8(0x12e) = bVar1 | 2;
-  bVar1 = IO8(0x136);
-  IO8(0x136) = bVar1 | 2;
-  bVar1 = IO8(0x126);
-  IO8(0x126) = bVar1 | 0x40;
-  bVar1 = IO8(0x12e);
-  IO8(0x12e) = bVar1 | 0x40;
+  BITS8(0x126).b1 = 1;
+  BITS8(0x12e).b1 = 1;
+  BITS8(0x136).b1 = 1;
+  BITS8(0x126).b6 = 1;
+  BITS8(0x12e).b6 = 1;
   bVar1 = IO8(0x136);
   IO8(0x136) = bVar1 | 0x40;
   return;

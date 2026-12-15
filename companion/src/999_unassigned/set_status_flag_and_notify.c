@@ -19,10 +19,10 @@ void set_status_flag_and_notify(int param_1)
 
 {
   if (param_1 == 0) {
-    IO8(0x3ce02) = IO8(0x3ce02) | 0x10;
+    BITS8(0x3ce02).b4 = 1;
   }
   else {
-    IO8(0x3ce02) = IO8(0x3ce02) | 0x20;
+    BITS8(0x3ce02).b5 = 1;
   }
   update_flag_bits_based_on_param(__frv_reg_unset(4));
   IO8(0x3ce01) = IO8(0x3ce01) & 0xf8 | 1;

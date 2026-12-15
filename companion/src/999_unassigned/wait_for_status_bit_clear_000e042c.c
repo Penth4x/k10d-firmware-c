@@ -22,16 +22,16 @@ void wait_for_status_bit_clear_000e042c(void)
   int iVar1;
   short sVar2;
   
-  if ((IO8(0x3c128) & 0x80) != 0) {
+  if ((BITS8(0x3c128).b7 != 0)) {
     sVar2 = 400;
     while( true ) {
-      if ((IO8(0x3c127) & 0x20) == 0) {
+      if ((BITS8(0x3c127).b5 == 0)) {
         dispatch_key_event(0x78,(uint32_t)&DAT_0003c12f);
       }
       else {
         read_bytes_if_enabled(0x6a,(void *)&DAT_0003c12f,1);
       }
-      if ((IO8(0x3c12f) & 0x10) == 0) break;
+      if ((BITS8(0x3c12f).b4 == 0)) break;
       call_subroutine_with_ten();
       sVar2 = sVar2 + -1;
       if (sVar2 == 0) {

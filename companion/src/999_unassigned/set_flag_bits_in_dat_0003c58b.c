@@ -16,7 +16,7 @@ void set_flag_bits_in_dat_0003c58b(int param_1)
 
 {
   if (param_1 == 0) {
-    IO8(0x3c58b) = IO8(0x3c58b) | 8;
+    BITS8(0x3c58b).b3 = 1;
   }
   IO8(0x3c58b) = IO8(0x3c58b) & 0xbe | 0x80;
   return;

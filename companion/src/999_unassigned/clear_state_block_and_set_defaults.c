@@ -32,7 +32,7 @@ void clear_state_block_and_set_defaults(void)
   IO8(0x3c456) = 0;
   IO8(0x3c457) = 0;
   IO8(0x3c458) = 0;
-  IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+  BITS8(0x3c4d0).b5 = 0;
   IO8(0x3c041) = 0;
   IO8(0x3c48a) = 0x40;
   IO8(0x3c48b) = 0x40;

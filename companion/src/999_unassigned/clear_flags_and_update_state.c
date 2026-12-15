@@ -26,17 +26,15 @@ void clear_flags_and_update_state(void)
   IO8(0x3c064) = 0;
   IO8(0x3c065) = 0;
   bVar1 = IO8(0x3c00b) & 0x38;
-  IO8(0x3c00b) = IO8(0x3c00b) | 8;
+  BITS8(0x3c00b).b3 = 1;
   write_byte_to_ram_and_call_two_routines(10,bVar1 | 8);
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xfb;
-  IO8(0x3c006) = IO8(0x3c006) & 0x7f;
+  BITS8(0xa).b2 = 0;
+  BITS8(0x3c006).b7 = 0;
   write_masked_field_and_call_two_routines(0x15,IO8(0x3c006));
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 8;
+  BITS8(0xa).b3 = 1;
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 & 0xfd;
-  if ((IO8(0x3c066) & 1) != 0) {
+  if ((BITS8(0x3c066).b0 != 0)) {
     FUN_000d5642(5);
   }
   return;

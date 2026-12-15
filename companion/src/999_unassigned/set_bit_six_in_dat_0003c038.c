@@ -16,6 +16,6 @@
 void set_bit_six_in_dat_0003c038(void)
 
 {
-  IO8(0x3c038) = IO8(0x3c038) | 0x40;
+  BITS8(0x3c038).b6 = 1;
   return;
 }

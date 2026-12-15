@@ -25,8 +25,7 @@ bool toggle_bit7_and_check_state(void)
   bVar2 = IO8(0x3c193) & 0x80;
   call_e7714_with_arg_e();
   bVar1 = IO8(0x3c193) | 0x80;
-  bVar3 = IO8(0xb);
-  IO8(0xb) = bVar3 & 0xfe;
+  BITS8(0xb).b0 = 0;
   bVar3 = IO8(0xb);
   IO8(0xb) = bVar3 | 2;
   IO16(0x13e) = 0xc000;

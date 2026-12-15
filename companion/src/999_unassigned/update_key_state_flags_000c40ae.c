@@ -16,7 +16,7 @@
 void update_key_state_flags_000c40ae(void)
 
 {
-  if ((IO8(0x3c58b) & 2) != 0) {
+  if ((BITS8(0x3c58b).b1 != 0)) {
     IO8(0x3c492) = 0;
     if (IO8(0x3c493) == '\t') {
       set_bit5_and_clear_high_bits();

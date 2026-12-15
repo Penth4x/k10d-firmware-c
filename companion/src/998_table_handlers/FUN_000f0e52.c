@@ -9,7 +9,7 @@
 void FUN_000f0e52(void)
 {
   update_status_byte_from_flags();
-  IO8(0x3f569) = (IO8(0x3c037) & 4) == 0;
+  IO8(0x3f569) = (BITS8(0x3c037).b2 == 0);
   IO8(0x3c2ca) = IO8(0x3f568);
   IO8(0x3c2cb) = IO8(0x3f569);
   IO8(0x3c2cc) = IO8(0x3f56a);

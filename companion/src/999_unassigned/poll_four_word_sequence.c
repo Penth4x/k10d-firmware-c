@@ -26,12 +26,12 @@ void poll_four_word_sequence(void)
   int iVar2;
   undefined4 local_28 [4];
   
-  if ((IO8(0x3c391) & 2) == 0) {
+  if ((BITS8(0x3c391).b1 == 0)) {
     IO8(0x3ce80) = IO8(0x3ce80) & 0xfd;
   }
   else {
     if ((IO8(0x3c33b) & 8) != 0) {
-      IO8(0x3ce80) = IO8(0x3ce80) | 2;
+      BITS8(0x3ce80).b1 = 1;
       local_28[0] = 0xb80;
       local_28[1] = 0xf0;
       local_28[2] = 0x2880;
@@ -54,7 +54,7 @@ void poll_four_word_sequence(void)
     if ((IO8(0x3ce80) & 2) != 0) {
       IO8(0x3ce80) = IO8(0x3ce80) & 0xfd;
       call_subroutine_with_mode_delay();
-      IO8(0x3ce80) = IO8(0x3ce80) | 2;
+      BITS8(0x3ce80).b1 = 1;
     }
   }
   return;

@@ -34,8 +34,7 @@ int FUN_000f833a(uint param_1,int param_2)
       while ((bVar1 & 2) == 0) {
         bVar1 = IO8(0x5);
       }
-      bVar1 = IO8(0xa);
-      IO8(0xa) = bVar1 | 0x80;
+      BITS8(0xa).b7 = 1;
       iVar2 = FUN_000f87aa((int)&DAT_0003c100,0x2000);
       if (iVar2 == 0) {
         bVar1 = IO8(0x5);

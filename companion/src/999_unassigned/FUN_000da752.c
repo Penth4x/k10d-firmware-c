@@ -19,7 +19,7 @@ void FUN_000da752(void)
   busy_wait_on_mode_flag(0x55);
   write_nibble_to_ram_region(4);
   IO8(0x3c193) = IO8(0x3c193) & 0xfe;
-  if ((IO8(0x3c004) & 4) == 0) {
+  if ((BITS8(0x3c004).b2 == 0)) {
     IO8(0x3c193) = IO8(0x3c193) | 1;
     call_e31d6_with_masked_dat();
   }

@@ -23,7 +23,7 @@ void check_counter_delta_and_set_flag(int param_1)
   uint uVar1;
   int iVar2;
   
-  if ((IO8(0x3c129) & 1) == 0) {
+  if ((BITS8(0x3c129).b0 == 0)) {
     uVar1 = (uint)IO8(0x3c565);
   }
   else {

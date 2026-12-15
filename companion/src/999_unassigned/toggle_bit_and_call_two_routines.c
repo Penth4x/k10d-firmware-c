@@ -21,13 +21,10 @@ uint8_t toggle_bit_and_call_two_routines(uint32_t param_x0)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xd1);
-  IO8(0xd1) = bVar1 & 0xfe;
-  bVar1 = IO8(0xd1);
-  IO8(0xd1) = bVar1 & 0xfe;
-  bVar1 = IO8(0xd1);
-  IO8(0xd1) = bVar1 & 0xfe;
-  IO8(0x3c321) = IO8(0x3c321) | 2;
+  BITS8(0xd1).b0 = 0;
+  BITS8(0xd1).b0 = 0;
+  BITS8(0xd1).b0 = 0;
+  BITS8(0x3c321).b1 = 1;
   FUN_000d5b38(param_x0);   /* stock: r4 = param_x0, unchanged */
   dispatch_state_handler_000d64ca();
   IO8(0x3c321) = IO8(0x3c321) & 0xfd;

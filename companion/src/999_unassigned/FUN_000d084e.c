@@ -15,7 +15,7 @@ void FUN_000d084e(void)
   ushort uVar2;
   
   uVar2 = IO16(0x3f2aa);
-  if ((((IO8(0x3ce00) & 0x80) != 0) && ((IO8(0x3f55e) & 0x10) != 0)) &&
+  if ((((BITS8(0x3ce00).b7 != 0)) && ((BITS8(0x3f55e).b4 != 0))) &&
      (IO16(0x3ce18) < (ushort)((ushort)IO8(0x3f49d) + (ushort)IO8(0x3f49c)))) {
     FUN_000d5642((ushort)IO8(0x3f49d) - (IO16(0x3ce18) - IO8(0x3f49c)));
   }

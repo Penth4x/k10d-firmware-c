@@ -18,22 +18,22 @@
 uint32_t select_status_code_by_flags(uint32_t param_1)
 
 {
-  if (((((((IO8(0x3c58b) & 0x20) != 0) || ((IO8(0x3c580) & 4) != 0)) || ((IO8(0x3c581) & 4) != 0))
-       || (((IO8(0x3c581) & 8) != 0 || ((IO8(0x3c581) & 2) != 0)))) ||
-      (((IO8(0x3c581) & 1) != 0 || ((IO8(0x3c4d4) & 0x80) != 0)))) && ((IO8(0x3c028) & 2) == 0)) {
-    if ((IO8(0x3c4d4) & 0x10) == 0) {
-      if ((IO8(0x3c3ac) == '\0') || ((IO8(0x3c4d0) & 4) != 0)) {
+  if (((((((BITS8(0x3c58b).b5 != 0)) || ((BITS8(0x3c580).b2 != 0))) || ((BITS8(0x3c581).b2 != 0)))
+       || (((BITS8(0x3c581).b3 != 0) || ((BITS8(0x3c581).b1 != 0))))) ||
+      (((BITS8(0x3c581).b0 != 0) || ((BITS8(0x3c4d4).b7 != 0))))) && ((BITS8(0x3c028).b1 == 0))) {
+    if ((BITS8(0x3c4d4).b4 == 0)) {
+      if ((IO8(0x3c3ac) == '\0') || ((BITS8(0x3c4d0).b2 != 0))) {
         param_1 = 0x1c;
-        IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+        BITS8(0x3c4b6).b4 = 0;
       }
       else {
         param_1 = 0x29;
-        IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+        BITS8(0x3c4b6).b4 = 0;
       }
     }
     else {
       param_1 = 0x33;
-      IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+      BITS8(0x3c4b6).b4 = 0;
     }
   }
   return param_1;

@@ -43,10 +43,10 @@ void clear_state_flags_and_dispatch(void)
     }
   }
   FUN_000da752();
-  if ((IO8(0x3c193) & 1) != 0) {
+  if ((BITS8(0x3c193).b0 != 0)) {
     busy_wait_on_mode_flag(0x1ae);
     configure_state_and_dispatch();
-    if ((IO8(0x3c589) & 1) != 0) {
+    if ((BITS8(0x3c589).b0 != 0)) {
       busy_wait_on_mode_flag(0x15e);
       FUN_000dac3e();
     }

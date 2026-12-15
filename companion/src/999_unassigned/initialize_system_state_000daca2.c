@@ -24,23 +24,19 @@ void initialize_system_state_000daca2(void)
   
   IO8(0x420) = 0;
   call_e31d6_with_masked_dat();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
+  BITS8(0x0).b6 = 0;
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x40;
+  BITS8(0x0).b6 = 1;
   write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) & 0x7f | 0x80);
   write_masked_field_and_call_two_routines(0xf,0x18);
   update_ram_byte_bits(0x1f);
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
+  BITS8(0x0).b6 = 0;
   write_initial_state_to_dat_block();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 8;
+  BITS8(0x0).b3 = 1;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xbf;
   return;

@@ -37,12 +37,12 @@ uint compute_adjusted_value_000d1564(uint param_1)
   uVar4 = clamp_product_to_16bit_000ce692(uVar3,uVar3);
   uVar3 = clamp_product_to_16bit_000ce692(uVar4,param_1);
   uVar1 = IO16(0x3ce32);
-  if (((IO8(0x3ce02) & 0x10) != 0) && ((uVar3 < IO16(0x3ce36) || ((IO8(0x3c128) & 0x40) != 0)))) {
+  if (((BITS8(0x3ce02).b4 != 0)) && ((uVar3 < IO16(0x3ce36) || ((BITS8(0x3c128).b6 != 0))))) {
     uVar3 = 0;
   }
   iStack_1c = 0;
   uVar6 = (uint)IO16(0x3ce32);
-  if ((IO8(0x3ce06) & 0x20) != 0) {
+  if ((BITS8(0x3ce06).b5 != 0)) {
     iStack_1c = FUN_000d1c10(param_1,0);
     iStack_1c = iStack_1c - (uint)IO16(0x3ce2c);
     if (((IO8(0x3ce05) & 0x20) != 0) && ((IO8(0x3ce05) & 4) == 0)) {
@@ -55,8 +55,8 @@ uint compute_adjusted_value_000d1564(uint param_1)
   if ((int)uVar6 < 0) {
     uVar6 = uVar6 - uVar5;
   }
-  else if (((uVar5 < uVar6) && ((IO8(0x3ce02) & 0x20) == 0)) && ((IO8(0x3ce05) & 4) == 0)) {
-    if ((((IO8(0x3ce06) & 0x20) != 0) && (uVar3 == 0)) &&
+  else if (((uVar5 < uVar6) && ((BITS8(0x3ce02).b5 == 0))) && ((IO8(0x3ce05) & 4) == 0)) {
+    if ((((BITS8(0x3ce06).b5 != 0)) && (uVar3 == 0)) &&
        ((uVar6 = uVar6 - uVar5, (IO8(0x3ce05) & 0x20) != 0 &&
         ((uVar5 < uVar6 || (IO16(0x3ce36) < param_1)))))) {
       uVar6 = uVar6 - uVar5;

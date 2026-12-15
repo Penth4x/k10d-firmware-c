@@ -18,7 +18,7 @@
 void configure_gpio_port_bits(void)
 
 {
-  if ((IO8(0x3c067) & 1) == 0) {
+  if ((BITS8(0x3c067).b0 == 0)) {
     write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0x9f | 0x10);
   }
   else {
@@ -27,9 +27,9 @@ void configure_gpio_port_bits(void)
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b) & 0xce);
   write_byte_to_ram_and_call_two_routines(8,IO8(0x3c009) | 0xdf);
   write_byte_to_ram_and_call_two_routines(6,0x50);
-  if ((IO8(0x3c021) & 0x40) == 0) {
+  if ((BITS8(0x3c021).b6 == 0)) {
     if ((IO8(0x3c066) & 1) == 0) {
-      if ((IO8(0x3c067) & 1) == 0) {
+      if ((BITS8(0x3c067).b0 == 0)) {
         write_byte_to_ram_and_call_two_routines(10,0);
       }
       else {
@@ -43,7 +43,7 @@ void configure_gpio_port_bits(void)
   }
   else {
     if ((IO8(0x3c066) & 1) == 0) {
-      if ((IO8(0x3c067) & 1) == 0) {
+      if ((BITS8(0x3c067).b0 == 0)) {
         write_byte_to_ram_and_call_two_routines(10,0);
       }
       else {
@@ -58,7 +58,7 @@ void configure_gpio_port_bits(void)
   write_byte_to_ram_and_call_two_routines(8,0xff);
   write_two_bit_field_to_dat_0003c008(0);
   write_byte_to_ram_and_call_two_routines(0xb,1);
-  if ((IO8(0x3c00f) & 0x40) == 0) {
+  if ((BITS8(0x3c00f).b6 == 0)) {
     write_byte_to_ram_and_call_two_routines(0xc,0);
   }
   write_masked_field_and_call_two_routines(0xf,0);

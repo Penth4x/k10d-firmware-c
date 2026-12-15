@@ -19,13 +19,10 @@ void set_ram_flag_bits(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
+  BITS8(0x0).b6 = 0;
+  BITS8(0x0).b2 = 1;
   call_d5678_with_0x14();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xfb;
+  BITS8(0x0).b2 = 0;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 0x40;
   return;

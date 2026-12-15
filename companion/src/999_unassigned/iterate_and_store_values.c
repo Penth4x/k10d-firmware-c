@@ -32,18 +32,18 @@ int iterate_and_store_values(uint16_t *param_1)
   iVar4 = 2;
   do {
     iStack_20 = (int)IO8(0x3cc94) + uVar3;
-    IO8(0x3cbd4) = IO8(0x3cbd4) | 4;
+    BITS8(0x3cbd4).b2 = 1;
     uVar1 = uVar3;
     do {
       if ((int)uVar1 < 0) {
-        IO8(0x3cbd4) = IO8(0x3cbd4) & 0xfb;
+        BITS8(0x3cbd4).b2 = 0;
         iStack_1c = iStack_20 + -1;
       }
       else {
         iStack_1c = iStack_20 + 1;
       }
       uVar2 = sum_absolute_diffs_of_two_arrays(iStack_1c);
-      if ((IO8(0x3cbef) & 0x80) == 0) {
+      if ((BITS8(0x3cbef).b7 == 0)) {
         push_value_to_tail_of_list(param_1, __frv_reg_unset(5));
         iVar4 = update_state_flag_and_dispatch_000d38e4(iStack_20);
         if (iVar4 == 3) {

@@ -19,7 +19,7 @@
 int clamp_offset_to_range(int param_1,int param_2)
 
 {
-  if ((IO8(0x3c129) & 1) != 0) {
+  if ((BITS8(0x3c129).b0 != 0)) {
     param_2 = compute_signed_offset_value_000c66f6(1);
   }
   param_2 = ((0x40 - param_1) + (uint)IO16(0x3c562)) - param_2;

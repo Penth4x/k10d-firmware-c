@@ -19,9 +19,9 @@ uint32_t check_four_flag_conditions(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  IO8(0x3ce09) = IO8(0x3ce09) & 0xfe;
-  if ((((IO8(0x3f2da) != '\0') && ((IO8(0x3c036) & 1) == 0)) && ((IO8(0x3ce01) & 1) == 0)) &&
-     ((IO8(0x3ce04) & 8) == 0)) {
+  BITS8(0x3ce09).b0 = 0;
+  if ((((IO8(0x3f2da) != '\0') && ((BITS8(0x3c036).b0 == 0))) && ((BITS8(0x3ce01).b0 == 0))) &&
+     ((BITS8(0x3ce04).b3 == 0))) {
     uVar1 = 1;
   }
   return uVar1;

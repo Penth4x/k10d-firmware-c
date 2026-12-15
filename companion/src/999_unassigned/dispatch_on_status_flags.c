@@ -24,7 +24,7 @@ void dispatch_on_status_flags(void)
   IO8(0x3c100) = wait_for_flag_and_store_byte(0xff);
   if (((((IO8(0x3c125) & 0x10) == 0) || ((IO8(0x3c100) & 7) != 0)) &&
       (((IO8(0x3c125) & 1) == 0 || (IO8(0x3c100) != 0xff)))) &&
-     (((IO8(0x3c124) & 2) == 0 || (IO8(0x3c100) != 0x30)))) {
+     (((BITS8(0x3c124).b1 == 0) || (IO8(0x3c100) != 0x30)))) {
     read_bytes_with_ready_wait((void *)&DAT_0003c101,0x12);
   }
   else {

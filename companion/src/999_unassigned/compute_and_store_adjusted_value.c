@@ -25,23 +25,23 @@ uint compute_and_store_adjusted_value(void)
   
   uVar1 = (uint)IO8(0x3f2d2);
   uVar2 = (IO8(0x3f2d3) & 0xf0) >> 1;
-  if ((IO8(0x3ce03) & 2) != 0) {
+  if ((BITS8(0x3ce03).b1 != 0)) {
     uVar1 = uVar1 + uVar2;
-    if ((IO8(0x3ce03) & 1) != 0) {
+    if ((BITS8(0x3ce03).b0 != 0)) {
       uVar1 = uVar1 + uVar2;
     }
-    if ((((IO8(0x3ce03) & 0x10) == 0) && ((IO8(0x3ce03) & 8) == 0)) && ((IO8(0x3ce03) & 0x20) == 0))
+    if ((((BITS8(0x3ce03).b4 == 0)) && ((BITS8(0x3ce03).b3 == 0))) && ((BITS8(0x3ce03).b5 == 0)))
     {
       uVar2 = (uint)IO16(0x3ce28);
-      if ((IO8(0x3ce01) & 2) == 0) {
+      if ((BITS8(0x3ce01).b1 == 0)) {
         uVar2 = IO16(0x3ce24) - uVar2;
       }
-      if ((((IO8(0x3ce01) & 2) != 0) || (-1 < (int)uVar2)) &&
+      if ((((BITS8(0x3ce01).b1 != 0)) || (-1 < (int)uVar2)) &&
          (uVar1 = uVar1 - (uVar2 * (IO8(0x3f2d3) & 0xf) >> 5), (int)uVar1 < 0)) {
         uVar1 = 0;
       }
     }
-    else if ((IO8(0x3ce03) & 0x10) != 0) {
+    else if ((BITS8(0x3ce03).b4 != 0)) {
       uVar1 = (uint)IO8(0x3f2cc);
     }
   }

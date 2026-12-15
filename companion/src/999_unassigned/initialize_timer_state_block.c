@@ -20,7 +20,7 @@ void initialize_timer_state_block(void)
 
 {
   set_three_byte_flags_000ecda8();
-  IO8(0x3c1e7) = IO8(0x3c1e7) & 0xfb;
+  BITS8(0x3c1e7).b2 = 0;
   IO16(0x3c1f8) = 5000;
   IO8(0x3c1f4) = 0;
   IO8(0x3c1fe) = 0;

@@ -20,7 +20,7 @@
 void compute_index_with_offset(void)
 
 {
-  if ((IO8(0x3ce03) & 0x40) != 0) {
+  if ((BITS8(0x3ce03).b6 != 0)) {
     IO16(0x3ce2c) = IO8(0x3f2c4) & 0x3f;
     if ((IO8(0x3f2c4) & 0x40) == 0) {
       IO16(0x3cef4) = (IO8(0x3c107) & 0xf) * 4;

@@ -19,14 +19,14 @@ uint8_t dispatch_key_event(uint param_1,uint32_t param_2)
   bool bVar2;
   
   bVar2 = false;
-  if ((IO8(0x3c127) & 0x80) != 0) {
+  if ((BITS8(0x3c127).b7 != 0)) {
     if ((param_1 < 0x74) || (0x7a < param_1)) {
       bVar2 = true;
     }
     else if (param_1 < 0x78) {
-      bVar2 = (IO8(0x3c128) & 0x40) != 0;
+      bVar2 = (BITS8(0x3c128).b6 != 0);
     }
-    else if ((IO8(0x3c128) & 0x80) != 0) {
+    else if ((BITS8(0x3c128).b7 != 0)) {
       bVar2 = true;
     }
   }

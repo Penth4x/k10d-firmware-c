@@ -17,14 +17,14 @@
 void dispatch_sequential_subroutines(void)
 
 {
-  if ((IO8(0x3c193) & 1) != 0) {
+  if ((BITS8(0x3c193).b0 != 0)) {
     busy_wait_on_mode_flag(0xfa);
   }
   FUN_000da752();
-  if ((IO8(0x3c193) & 1) != 0) {
+  if ((BITS8(0x3c193).b0 != 0)) {
     busy_wait_on_mode_flag(0x1b2);
     configure_state_and_dispatch();
-    if ((IO8(0x3c589) & 1) != 0) {
+    if ((BITS8(0x3c589).b0 != 0)) {
       busy_wait_on_mode_flag(0x15e);
       FUN_000dab66();
       busy_wait_on_mode_flag(0x15e);

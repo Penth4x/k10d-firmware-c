@@ -22,13 +22,12 @@ void clear_two_flag_bits_and_call_helpers(void)
   byte bVar1;
   
   IO8(0x3c066) = IO8(0x3c066) & 0xfc;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xfd;
+  BITS8(0xa).b1 = 0;
   FUN_000d5642(5);
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 & 0xfb;
   FUN_000d5642(0x32);
-  IO8(0x3c00b) = IO8(0x3c00b) & 0xbf;
+  BITS8(0x3c00b).b6 = 0;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   FUN_000d5642(5);
   clear_flag_bits_in_globals_000d5a9e();

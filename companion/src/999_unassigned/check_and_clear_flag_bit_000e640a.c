@@ -19,8 +19,8 @@ uint32_t check_and_clear_flag_bit_000e640a(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  if (((IO8(0x3c030) & 4) != 0) || ((IO8(0x3c066) & 0x40) != 0)) {
-    IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+  if (((BITS8(0x3c030).b2 != 0)) || ((BITS8(0x3c066).b6 != 0))) {
+    BITS8(0x3c030).b2 = 0;
     uVar1 = 1;
   }
   return uVar1;

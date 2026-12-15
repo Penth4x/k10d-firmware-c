@@ -23,7 +23,7 @@ void initialize_state_flags_and_buffers(void)
 {
   int iVar1;
   
-  IO8(0x3cbd4) = IO8(0x3cbd4) | 2;
+  BITS8(0x3cbd4).b1 = 1;
   IO8(0x3cc94) = 0;
   IO8(0x3cc93) = 4;
   IO16(0x3ccb8) = sum_absolute_diffs_of_two_arrays(0);

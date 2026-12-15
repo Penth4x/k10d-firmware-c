@@ -16,7 +16,7 @@
 void check_state_and_call_subroutine(void)
 
 {
-  if ((IO8(0x3c036) & 1) == 0) {
+  if ((BITS8(0x3c036).b0 == 0)) {
     if (IO8(0x3c493) == '\b') {
       FUN_000db218();
     }

@@ -45,7 +45,7 @@ signed char initialize_state_variables_000e0f4a(void)
   IO8(0x67) = 2;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xf7;
-  if (((IO8(0x3f505) & 4) == 0) && ((IO8(0x3f505) & 8) == 0)) {
+  if (((BITS8(0x3f505).b2 == 0)) && ((BITS8(0x3f505).b3 == 0))) {
     uVar2 = 0xc9;
   }
   else {

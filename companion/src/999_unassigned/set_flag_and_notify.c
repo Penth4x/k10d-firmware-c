@@ -16,7 +16,7 @@
 void set_flag_and_notify(void)
 
 {
-  IO8(0x3c00b) = IO8(0x3c00b) | 8;
+  BITS8(0x3c00b).b3 = 1;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   set_multiple_status_flags();
   return;

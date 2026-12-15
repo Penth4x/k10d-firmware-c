@@ -8,7 +8,7 @@
 
 void FUN_000d66b4(void)
 {
-  IO8(0x3c331) = IO8(0x3c331) | 0x80;
+  BITS8(0x3c331).b7 = 1;
   toggle_bit4_around_call();
   return;
 }

@@ -17,22 +17,22 @@
 void update_flag_bytes_on_state_bit(void)
 
 {
-  if ((IO8(0x3c58b) & 2) != 0) {
+  if ((BITS8(0x3c58b).b1 != 0)) {
     IO8(0x3c492) = 0;
     IO8(0x3c493) = 0xff;
     IO8(0x3c4de) = IO8(0x3c4de) & 0xe7;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     if (IO8(0x3c46d) == '\b') {
-      IO8(0x3c589) = IO8(0x3c589) | 0x20;
+      BITS8(0x3c589).b5 = 1;
     }
     else if (IO8(0x3c46d) == '\t') {
-      IO8(0x3c589) = IO8(0x3c589) | 0x20;
+      BITS8(0x3c589).b5 = 1;
     }
     else if (IO8(0x3c46d) == '\n') {
-      IO8(0x3c589) = IO8(0x3c589) | 0x20;
+      BITS8(0x3c589).b5 = 1;
     }
     else {
-      IO8(0x3c589) = IO8(0x3c589) & 0xdf;
+      BITS8(0x3c589).b5 = 0;
     }
   }
   return;

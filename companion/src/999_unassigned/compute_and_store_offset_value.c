@@ -22,7 +22,7 @@ void compute_and_store_offset_value(void)
 {
   ushort uVar1;
   
-  if ((IO8(0x3c129) & 1) == 0) {
+  if ((BITS8(0x3c129).b0 == 0)) {
     uVar1 = (ushort)IO8(0x3c565);
   }
   else {

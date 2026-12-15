@@ -24,7 +24,7 @@ void update_low_address_byte_state(void)
   byte bVar4;
   undefined1 uVar5;
   
-  if ((IO8(0x3c395) & 8) == 0) {
+  if ((BITS8(0x3c395).b3 == 0)) {
     bVar3 = IO8(0x403);
     bVar1 = IO8(0x503);
     IO8(0x401) = 0;
@@ -39,7 +39,7 @@ void update_low_address_byte_state(void)
     uVar5 = IO8(0x1);
     uVar2 = IO8(0x3);
     IO16(0x3c030) = CONCAT11(uVar5,uVar2) & 0xfffc;
-    if (((IO8(0x3c126) & 0x20) == 0) || ((IO8(0x3c143) & 0x40) == 0)) {
+    if (((BITS8(0x3c126).b5 == 0)) || ((BITS8(0x3c143).b6 == 0))) {
       bVar4 = 0x6c;
     }
     else {
@@ -50,7 +50,7 @@ void update_low_address_byte_state(void)
     IO8(0x1) = bVar1 & 0x40;
     bVar1 = IO8(0x3);
     IO8(0x3) = bVar1 & 3;
-    if ((IO8(0x3c022) & 1) == 0) {
+    if ((BITS8(0x3c022).b0 == 0)) {
       uVar5 = 0x8f;
       IO8(0x501) = 0;
     }

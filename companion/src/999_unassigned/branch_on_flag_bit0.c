@@ -16,7 +16,7 @@
 void branch_on_flag_bit0(void)
 
 {
-  if ((IO8(0x3c4de) & 1) == 0) {
+  if ((BITS8(0x3c4de).b0 == 0)) {
     update_pair_from_flagged_source();
   }
   else {

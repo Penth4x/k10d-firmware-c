@@ -32,7 +32,7 @@ void process_flag_0x10_event(void)
   
   iVar5 = 1;
   uVar6 = 0;
-  if ((IO8(0x3c038) & 0x10) != 0) {
+  if ((BITS8(0x3c038).b4 != 0)) {
     uVar2 = IO8(0x401);
     uVar3 = IO8(0x501);
     bVar1 = IO8(0x501);
@@ -52,7 +52,7 @@ void process_flag_0x10_event(void)
       if (iVar4 != 0) {
         call_d5642_with_100();
       }
-      if (((IO8(0x3c038) & 0x10) != 0) && (bVar1 = IO8(0x1), (bVar1 & 4) == 0)) {
+      if (((BITS8(0x3c038).b4 != 0)) && (bVar1 = IO8(0x1), (bVar1 & 4) == 0)) {
         bVar1 = IO8(0x1);
         while ((bVar1 & 2) != 0) {
           forward_byte_with_flag(*(ushort *)(((uint8_t *)&DAT_000fc5e0) + iVar5 * 2) & 0x7fff);
@@ -65,13 +65,13 @@ void process_flag_0x10_event(void)
           uVar6 = uVar7 & 0xffff;
           if ((uVar7 & 0x7f) == 0x7f) {
             FUN_000e2fc2(0);
-            if (((IO8(0x3c000) & 0x80) != 0) || (bVar1 = IO8(0x1), (bVar1 & 2) == 0)) {
+            if (((BITS8(0x3c000).b7 != 0)) || (bVar1 = IO8(0x1), (bVar1 & 2) == 0)) {
               bVar1 = IO8(0x1);
               if ((bVar1 & 3) >> 1 == 0) {
-                IO8(0x3c030) = IO8(0x3c030) & 0xfd;
+                BITS8(0x3c030).b1 = 0;
               }
               else {
-                IO8(0x3c030) = IO8(0x3c030) | 2;
+                BITS8(0x3c030).b1 = 1;
               }
               FUN_000d5fbe();
             }
@@ -84,7 +84,7 @@ void process_flag_0x10_event(void)
               IO8(0x3c038) = IO8(0x3c038) & 0xef;
             }
           }
-          if (((IO8(0x3c038) & 0x10) == 0) || (bVar1 = IO8(0x1), (bVar1 & 4) != 0)) break;
+          if (((BITS8(0x3c038).b4 == 0)) || (bVar1 = IO8(0x1), (bVar1 & 4) != 0)) break;
           bVar1 = IO8(0x1);
         }
       }
@@ -102,17 +102,17 @@ void process_flag_0x10_event(void)
     IO8(0x401) = uVar2;
     bVar1 = IO8(0x1);
     if ((bVar1 & 7) >> 2 == 0) {
-      IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+      BITS8(0x3c030).b2 = 0;
     }
     else {
-      IO8(0x3c030) = IO8(0x3c030) | 4;
+      BITS8(0x3c030).b2 = 1;
     }
     bVar1 = IO8(0x1);
     if ((bVar1 & 3) >> 1 == 0) {
-      IO8(0x3c030) = IO8(0x3c030) & 0xfd;
+      BITS8(0x3c030).b1 = 0;
     }
     else {
-      IO8(0x3c030) = IO8(0x3c030) | 2;
+      BITS8(0x3c030).b1 = 1;
     }
     write_masked_field_and_call_two_routines(6,0);
   }

@@ -26,7 +26,7 @@ void update_state_machine_flags(void)
   update_status_flags_and_call_helpers();
   reset_state_block_by_mode(0);
   busy_wait_on_mode_flag(10);
-  if ((IO8(0x3c004) & 0x80) == 0) {
+  if ((BITS8(0x3c004).b7 == 0)) {
     IO16(0x3c126) = 4;
     FUN_000e0c4e();
   }
@@ -54,8 +54,8 @@ void update_state_machine_flags(void)
             else {
               FUN_000e0edc();
               IO16(0x3c126) = 0x1018;
-              if ((IO8(0x3f3f2) & 2) == 0) {
-                if ((IO8(0x3c143) & 0x40) != 0) {
+              if ((BITS8(0x3f3f2).b1 == 0)) {
+                if ((BITS8(0x3c143).b6 != 0)) {
                   IO16(0x3c126) = 0x3018;
                 }
               }

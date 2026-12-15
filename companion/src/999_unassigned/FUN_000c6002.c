@@ -18,7 +18,7 @@ void FUN_000c6002(void)
   update_status_flag_bits_000c6958();
   check_counter_delta_and_set_flag(2);
   if (IO8(0x3c3c1) == '\x01') {
-    if (((IO8(0x3c410) & 0x40) == 0) || ((IO8(0x3c581) & 0x10) != 0)) {
+    if (((BITS8(0x3c410).b6 == 0)) || ((BITS8(0x3c581).b4 != 0))) {
       iVar2 = compute_and_flag_delta(2);
       if (iVar2 != 0) {
         IO8(0x3c58a) = IO8(0x3c58a) & 0x3f;

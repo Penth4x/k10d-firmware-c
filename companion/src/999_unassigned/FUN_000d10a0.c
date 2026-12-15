@@ -15,7 +15,7 @@ void FUN_000d10a0(void)
   uint uVar4;
   int iVar5;
   
-  if (((IO8(0x3ce62) & 8) != 0) && ((IO8(0x3cb80) & 1) == 0)) {
+  if (((BITS8(0x3ce62).b3 != 0)) && ((BITS8(0x3cb80).b0 == 0))) {
     iVar5 = (int)IO8(0x3cd58);
     uVar3 = iVar5 >> 2;
     if ((IO8(0x3c102) & 7) != 7) {
@@ -25,15 +25,15 @@ void FUN_000d10a0(void)
       uVar3 = 0xf;
     }
     uVar4 = (uint)(IO8(0x3f4b1) >> 4);
-    if ((uVar4 != 0) && ((IO8(0x3c101) & 4) != 0)) {
+    if ((uVar4 != 0) && ((BITS8(0x3c101).b2 != 0))) {
       uVar1 = FUN_000d1156(uVar3,5);
       IO8(0x3ce65) = (byte)uVar1;
       uVar2 = FUN_000d1156(uVar3,iVar5 >> 2);
       IO8(0x3ce66) = (undefined1)uVar2;
       if ((((IO8(0x3ce65) < uVar4) && ((uVar2 & 0xff) < uVar4)) ||
           ((1 < (int)uVar3 && ((int)uVar3 < 4)))) &&
-         (IO8(0x3ce01) = IO8(0x3ce01) & 0x7f, (IO8(0x3f2d9) & 8) != 0)) {
-        IO8(0x3ce06) = IO8(0x3ce06) | 2;
+         (IO8(0x3ce01) = IO8(0x3ce01) & 0x7f, (BITS8(0x3f2d9).b3 != 0))) {
+        BITS8(0x3ce06).b1 = 1;
       }
     }
   }

@@ -35,8 +35,8 @@ void dispatch_first_pending_callback(void)
     *(undefined4 *)((int)auStack_50 + iVar5) = *(undefined4 *)((int)TBL_000faebc + iVar5);
     iVar5 = iVar4;
   } while (bVar1 && iVar4 != 0);
-  if (((IO8(0x3c022) & 1) != 0) && ((IO8(0x3ce00) & 0xe0) == 0)) {
-    IO8(0x3ce80) = IO8(0x3ce80) | 1;
+  if (((BITS8(0x3c022).b0 != 0)) && ((IO8(0x3ce00) & 0xe0) == 0)) {
+    BITS8(0x3ce80).b0 = 1;
   }
   uVar3 = 0xffffffff;
   uVar2 = (uint)IO16(0x3c334);

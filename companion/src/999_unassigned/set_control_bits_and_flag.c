@@ -20,16 +20,16 @@ void set_control_bits_and_flag(void)
   IO8(0x3c492) = 0xc;
   IO8(0x3c4de) = IO8(0x3c4de) & 0xef | 8;
   if (IO8(0x3c46d) == '\b') {
-    IO8(0x3c589) = IO8(0x3c589) | 0x20;
+    BITS8(0x3c589).b5 = 1;
   }
   else if (IO8(0x3c46d) == '\t') {
-    IO8(0x3c589) = IO8(0x3c589) | 0x20;
+    BITS8(0x3c589).b5 = 1;
   }
   else if (IO8(0x3c46d) == '\n') {
-    IO8(0x3c589) = IO8(0x3c589) | 0x20;
+    BITS8(0x3c589).b5 = 1;
   }
   else {
-    IO8(0x3c589) = IO8(0x3c589) & 0xdf;
+    BITS8(0x3c589).b5 = 0;
   }
   return;
 }

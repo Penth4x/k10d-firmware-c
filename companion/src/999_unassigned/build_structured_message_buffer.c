@@ -51,7 +51,7 @@ uint32_t build_structured_message_buffer(int param_1,uint param_2,uint16_t *para
     puVar2 = (undefined2 *)read_fifo_count_and_fill_buffer(param_2 - iStack_1c,param_3);
   }
   else {
-    if ((IO8(0x3f284) & 2) == 0) {
+    if ((BITS8(0x3f284).b1 == 0)) {
       bVar1 = IO8(0x79);
       IO8(0x79) = bVar1 & 0xbf;
       *param_3 = param_3[-1];

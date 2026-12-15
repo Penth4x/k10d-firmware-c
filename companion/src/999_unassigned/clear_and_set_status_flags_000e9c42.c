@@ -20,15 +20,11 @@ void clear_and_set_status_flags_000e9c42(void)
   byte bVar1;
   
   IO8(0x420) = 0;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0x7f;
+  BITS8(0x0).b7 = 0;
   wait_if_flag_is_two();
-  bVar1 = IO8(0x40a);
-  IO8(0x40a) = bVar1 & 0xfe;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 2;
+  BITS8(0x40a).b0 = 0;
+  BITS8(0x0).b2 = 1;
+  BITS8(0x0).b1 = 1;
   bVar1 = IO8(0x400);
   IO8(0x400) = bVar1 | 1;
   IO8(0x62) = 0x10;

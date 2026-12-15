@@ -35,12 +35,12 @@ void select_and_apply_nibble_pattern(void)
     uVar2 = 2;
   }
   else if ((IO16(0x3c126) & 1) == 0) {
-    if ((IO8(0x3c4d4) & 0x20) == 0) {
+    if ((BITS8(0x3c4d4).b5 == 0)) {
       if ((IO8(0x3c440) == '\b') || (IO8(0x3c440) == '\a')) {
         uVar2 = 1;
       }
       else if ((((IO8(0x3c440) == '\x03') || (IO8(0x3c440) == '\x05')) &&
-               (uVar2 = 1, (IO8(0x3c580) & 0x40) != 0)) && ((IO8(0x3c030) & 1) == 0)) {
+               (uVar2 = 1, (BITS8(0x3c580).b6 != 0))) && ((BITS8(0x3c030).b0 == 0))) {
         uVar2 = 0;
       }
     }
@@ -59,9 +59,9 @@ void select_and_apply_nibble_pattern(void)
   else if (IO8(0x3c440) == '\x11') {
     uVar2 = 1;
   }
-  if (((IO8(0x3c4de) & 1) == 0) || (bVar5)) {
-    if ((IO8(0x3c4df) & 8) == 0) {
-      if ((IO8(0x3c022) & 1) == 0) {
+  if (((BITS8(0x3c4de).b0 == 0)) || (bVar5)) {
+    if ((BITS8(0x3c4df).b3 == 0)) {
+      if ((BITS8(0x3c022).b0 == 0)) {
         iVar3 = select_value_by_param_and_flag(uVar2);
       }
       else {

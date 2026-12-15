@@ -39,7 +39,7 @@ void process_key_event(void)
   frame_.uStack_21c = companion_read_ps();
   __DI();
   uVar5 = 0;
-  if ((IO8(0x3c4de) & 0x10) == 0) {
+  if ((BITS8(0x3c4de).b4 == 0)) {
     FUN_000dab1c();
     IO16(0x50) = 0xffff;
     IO16(0x56) = 0x803;

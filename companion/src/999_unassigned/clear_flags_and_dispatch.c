@@ -18,7 +18,7 @@
 void clear_flags_and_dispatch(void)
 
 {
-  IO8(0x3c410) = IO8(0x3c410) & 0xbf;
+  BITS8(0x3c410).b6 = 0;
   IO8(0x3c4db) = IO8(0x3c4db) & 0xed;
   IO8(0x3c4a6) = 0;
   if (IO8(0x3c3c8) == '\0') {

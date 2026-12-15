@@ -38,7 +38,7 @@ void apply_signed_value_mode(int param_1)
     IO8(0x3c569) = IO8(0x3c452) * -2;
     adjust_clamped_counters(0,(uint)IO8(0x3c452) << 1);
   }
-  else if ((IO8(0x3c4de) & 2) != 0) {
+  else if ((BITS8(0x3c4de).b1 != 0)) {
     IO8(0x3c496) = IO8(0x3c47d);
   }
   return;

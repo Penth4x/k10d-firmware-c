@@ -21,23 +21,23 @@ void update_range_overflow_flags(void)
 
 {
   if (IO16(0x3f36a) < IO32(0x3c820)) {
-    IO8(0x3c80f) = IO8(0x3c80f) | 0x40;
+    BITS8(0x3c80f).b6 = 1;
   }
   if (IO32(0x3c820) < -(int)IO16(0x3f36a)) {
-    IO8(0x3c80f) = IO8(0x3c80f) | 0x40;
+    BITS8(0x3c80f).b6 = 1;
   }
   if (IO16(0x3f36a) < IO32(0x3c824)) {
-    IO8(0x3c80f) = IO8(0x3c80f) | 0x80;
+    BITS8(0x3c80f).b7 = 1;
   }
   if (IO32(0x3c824) < -(int)IO16(0x3f36a)) {
-    IO8(0x3c80f) = IO8(0x3c80f) | 0x80;
+    BITS8(0x3c80f).b7 = 1;
   }
-  if ((IO8(0x3f362) & 0x10) != 0) {
-    if (((IO8(0x3c80f) & 0x40) == 0) && ((IO8(0x3c80f) & 0x80) == 0)) {
-      IO8(0x3c805) = IO8(0x3c805) | 0x40;
+  if ((BITS8(0x3f362).b4 != 0)) {
+    if (((BITS8(0x3c80f).b6 == 0)) && ((BITS8(0x3c80f).b7 == 0))) {
+      BITS8(0x3c805).b6 = 1;
     }
     else {
-      IO8(0x3c805) = IO8(0x3c805) & 0xbf;
+      BITS8(0x3c805).b6 = 0;
     }
   }
   return;

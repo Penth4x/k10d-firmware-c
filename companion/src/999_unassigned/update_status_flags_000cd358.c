@@ -27,7 +27,7 @@ void update_status_flags_000cd358(int param_1)
   int iVar3;
   
   if (param_1 != 0) {
-    if ((IO16(0x3ce74) == 0) || ((IO8(0x3ce00) & 0x80) != 0)) {
+    if ((IO16(0x3ce74) == 0) || ((BITS8(0x3ce00).b7 != 0))) {
       merge_mask_bits_and_notify(IO16(0x3ce6e),1);
     }
     IO16(0x3ce86) = 0;
@@ -39,7 +39,7 @@ void update_status_flags_000cd358(int param_1)
     bVar2 = IO8(0x3ce06) & 0x20;
     IO8(0x3ce06) = bVar1;
     if (bVar2 != 0) {
-      if ((IO8(0x3c021) & 4) == 0) {
+      if ((BITS8(0x3c021).b2 == 0)) {
         clear_bit_5_of_0x3c021_000e3b8e();
       }
       IO8(0x3ce06) = IO8(0x3ce06) & 0xdf;
@@ -52,11 +52,11 @@ void update_status_flags_000cd358(int param_1)
       bVar4 = true;
     }
     if (bVar4) goto LAB_000cd432;
-    if (((IO8(0x3ce07) & 0x40) == 0) && ((IO8(0x3ce09) & 2) == 0)) {
+    if (((IO8(0x3ce07) & 0x40) == 0) && ((BITS8(0x3ce09).b1 == 0))) {
       dispatch_mode_transition_000dfc72(2,0);
       IO8(0x3ce07) = IO8(0x3ce07) | 0x40;
     }
-    if ((((IO8(0x3f287) & 0x10) == 0) || ((IO8(0x3cf0e) & 0xf) != 0)) && ((IO8(0x3c4dd) & 1) == 0))
+    if ((((BITS8(0x3f287).b4 == 0)) || ((IO8(0x3cf0e) & 0xf) != 0)) && ((BITS8(0x3c4dd).b0 == 0)))
     {
       merge_mask_bits_and_notify((&DAT_000fb008)[IO8(0x3cbef) & 0xf],2);
     }

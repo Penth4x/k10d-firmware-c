@@ -20,14 +20,14 @@
 void set_flag_0x10_if_bit0_clear(void)
 
 {
-  if ((IO8(0x3c021) & 0x10) == 0) {
-    if ((IO8(0x3c00f) & 0x40) == 0) {
+  if ((BITS8(0x3c021).b4 == 0)) {
+    if ((BITS8(0x3c00f).b6 == 0)) {
       call_subroutine_with_arg_9();
       update_state_flags_and_dispatch();
     }
-    if ((IO8(0x3c02f) & 1) == 0) {
+    if ((BITS8(0x3c02f).b0 == 0)) {
       IO16(0x3c024) = 0;
-      IO8(0x3c022) = IO8(0x3c022) & 0xbf;
+      BITS8(0x3c022).b6 = 0;
       IO8(0x3c021) = IO8(0x3c021) | 0x10;
     }
   }

@@ -24,12 +24,12 @@ uint compute_mode_adjusted_value(uint param_1)
     }
   }
   else if (IO8(0x3c444) == '\x01') {
-    if ((IO8(0x3c127) & 8) != 0) {
+    if ((BITS8(0x3c127).b3 != 0)) {
       param_1 = IO8(0x3c576) + 8;
     }
   }
   else if (IO8(0x3c444) == '\x03') {
-    if (((IO8(0x3c127) & 0x20) == 0) && ((IO8(0x3c127) & 0x10) == 0)) {
+    if (((BITS8(0x3c127).b5 == 0)) && ((BITS8(0x3c127).b4 == 0))) {
       if (IO8(0x3c576) < 0x6d) {
         iVar1 = 0x6c - (uint)IO8(0x3c576);
       }

@@ -20,8 +20,7 @@ signed char poll_status_flag_and_set_ready(void)
   byte bVar1;
   
   if (IO8(0x3c122) == '\0') {
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 | 8;
+    BITS8(0x0).b3 = 1;
     set_two_byte_state_pair_000d5828();
     bVar1 = IO8(0x0);
     if ((bVar1 & 1) == 0) {

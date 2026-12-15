@@ -16,7 +16,7 @@
 void update_value_if_flags_set(void)
 
 {
-  if (((IO8(0x3f504) & 8) != 0) && ((IO8(0x3c021) & 0x40) != 0)) {
+  if (((BITS8(0x3f504).b3 != 0)) && ((BITS8(0x3c021).b6 != 0))) {
     IO8(0x3c054) = compute_clamped_byte_value();
     IO8(0x96) = IO8(0x3c054);
   }

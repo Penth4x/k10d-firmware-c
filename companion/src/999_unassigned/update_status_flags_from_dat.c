@@ -20,14 +20,14 @@ void update_status_flags_from_dat(void)
 {
   int iVar1;
   
-  if ((IO8(0x3c4d3) & 8) == 0) {
-    IO8(0x3c07f) = IO8(0x3c07f) & 0xfe;
+  if ((BITS8(0x3c4d3).b3 == 0)) {
+    BITS8(0x3c07f).b0 = 0;
   }
   else {
-    IO8(0x3c07f) = IO8(0x3c07f) | 1;
+    BITS8(0x3c07f).b0 = 1;
   }
-  IO8(0x3c02b) = IO8(0x3c02b) & 0xdf;
-  if (((IO8(0x3c4d3) & 8) != 0) && ((iVar1 = decrement_byte_counter(), iVar1 == 0 || (IO8(0x3c45d) == '\0'))))
+  BITS8(0x3c02b).b5 = 0;
+  if (((BITS8(0x3c4d3).b3 != 0)) && ((iVar1 = decrement_byte_counter(), iVar1 == 0 || (IO8(0x3c45d) == '\0'))))
   {
     empty_stub_function();
     IO8(0x3c02b) = IO8(0x3c02b) | 0x20;

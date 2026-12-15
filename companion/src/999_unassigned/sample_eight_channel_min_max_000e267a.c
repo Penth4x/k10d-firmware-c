@@ -39,7 +39,7 @@ void sample_eight_channel_min_max_000e267a(void)
   IO8(0x78) = 0x30;
   IO8(0x85) = 0;
   IO8(0x84) = 0;
-  if (((IO8(0x3c022) & 2) == 0) && ((IO8(0x3c02b) & 8) == 0)) {
+  if (((BITS8(0x3c022).b1 == 0)) && ((BITS8(0x3c02b).b3 == 0))) {
     IO8(0x3c5a3) = 0;
     IO8(0x3c5a4) = 0;
   }
@@ -70,12 +70,11 @@ void sample_eight_channel_min_max_000e267a(void)
     IO8(0x4) = bVar2 & 0x8f;
     IO8(0x3c5a3) = IO8(0x3c5a3) ^ 0xff;
     IO8(0x3c5a4) = IO8(0x3c5a4) ^ 0xff;
-    if ((IO8(0x3c5a3) & 1) == 0) {
+    if ((BITS8(0x3c5a3).b0 == 0)) {
       busy_wait_on_mode_flag(0x19);
     }
     else if (IO8(0x3f501) != '\0') {
-      bVar2 = IO8(0x6);
-      IO8(0x6) = bVar2 & 0xbf;
+      BITS8(0x6).b6 = 0;
       FUN_000d5642(1);
       FUN_000cdeb8();
       busy_wait_on_mode_flag(500);
@@ -99,7 +98,7 @@ void sample_eight_channel_min_max_000e267a(void)
     *(undefined2 *)(iVar3 + 0x3c710) = 0x3ff;
     *(undefined2 *)(iVar3 + 0x3c730) = 0;
   } while (uVar7 != 0);
-  if ((IO8(0x3c022) & 2) == 0) {
+  if ((BITS8(0x3c022).b1 == 0)) {
     uVar7 = 0x30;
   }
   else {
@@ -120,7 +119,7 @@ void sample_eight_channel_min_max_000e267a(void)
       uVar9 = (undefined2)uVar5;
       if (((uVar5 & 0xffff) < (uint)*(ushort *)(iVar3 + 0x3c700)) &&
          (*(undefined2 *)(iVar3 + 0x3c700) = uVar9, uVar8 == 7)) {
-        if ((IO8(0x3c022) & 2) != 0) {
+        if ((BITS8(0x3c022).b1 != 0)) {
           IO16(0x3c052) = (short)uVar7 - (short)uVar4;
         }
         compute_offset_from_flag();
@@ -134,7 +133,7 @@ void sample_eight_channel_min_max_000e267a(void)
       if (*(ushort *)(iVar3 + 0x3c730) < uVar6) {
         *(ushort *)(iVar3 + 0x3c730) = uVar6;
       }
-      if (((IO8(0x3c022) & 2) != 0) && (uVar8 == 7)) {
+      if (((BITS8(0x3c022).b1 != 0)) && (uVar8 == 7)) {
         *(undefined2 *)((uVar7 - uVar4) * 2 + 0x3c740) = uVar9;
       }
     } while (uVar8 != 0);
@@ -150,7 +149,7 @@ void sample_eight_channel_min_max_000e267a(void)
     *(short *)(((uint)bVar2 * 2 + 1) * 2 + 0x3c500) =
          (short)((uint)*(ushort *)(iVar3 + 0x3c730) + (uint)*(ushort *)(iVar3 + 0x3c710) >> 1);
   } while (uVar4 != 0);
-  if ((IO8(0x3c022) & 2) != 0) {
+  if ((BITS8(0x3c022).b1 != 0)) {
     uVar6 = 0x3ff;
     if ((uint)IO16(0x3c052) < (uint)((int)uVar7 >> 1)) {
       uVar7 = (uint)(ushort)(IO16(0x3c052) + 0x14);
@@ -178,20 +177,19 @@ void sample_eight_channel_min_max_000e267a(void)
         } while (IO16(0x3c052) - 0x30 < uVar7);
       }
     }
-    IO8(0x3c023) = IO8(0x3c023) & 0xf7;
+    BITS8(0x3c023).b3 = 0;
     if (IO8(0x3c051) < IO8(0x3f51e)) {
-      IO8(0x3c023) = IO8(0x3c023) | 8;
+      BITS8(0x3c023).b3 = 1;
     }
   }
   bVar2 = IO8(0x4);
   IO8(0x4) = bVar2 & 0x8f;
   IO16(0x78) = 0;
   IO16(0x84) = 0;
-  IO8(0x3c02b) = IO8(0x3c02b) & 0xf7;
+  BITS8(0x3c02b).b3 = 0;
   if (IO8(0x3f501) != '\0') {
     FUN_000cdeb8();
-    bVar2 = IO8(0x6);
-    IO8(0x6) = bVar2 & 0xbf;
+    BITS8(0x6).b6 = 0;
     FUN_000d5642(1);
     FUN_000cdeb8();
     busy_wait_on_mode_flag(500);

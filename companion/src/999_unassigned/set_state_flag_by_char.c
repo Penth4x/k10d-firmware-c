@@ -21,7 +21,7 @@ void set_state_flag_by_char(void)
     IO16(0x3c126) = 1;
   }
   else {
-    IO8(0x3c123) = IO8(0x3c123) | 1;
+    BITS8(0x3c123).b0 = 1;
     IO16(0x3c126) = 2;
     IO8(0x3c122) = 0x11;
   }

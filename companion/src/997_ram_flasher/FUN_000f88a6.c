@@ -10,10 +10,8 @@ void FUN_000f88a6(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x501);
-  IO8(0x501) = bVar1 | 4;
-  bVar1 = IO8(0x401);
-  IO8(0x401) = bVar1 & 0xfb;
+  BITS8(0x501).b2 = 1;
+  BITS8(0x401).b2 = 0;
   FUN_000f88e8(5);
   bVar1 = IO8(0x1);
   while ((bVar1 & 4) == 0) {

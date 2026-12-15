@@ -18,16 +18,16 @@ void toggle_flag_bit_3(void)
 
 {
   if (IO8(0x3c45c) == '\x01') {
-    IO8(0x3c4d3) = IO8(0x3c4d3) | 8;
+    BITS8(0x3c4d3).b3 = 1;
     IO8(0x3c4a4) = 0;
-    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    BITS8(0x3c4d0).b5 = 0;
     IO8(0x3c44a) = 0;
     IO8(0x3c44c) = 0;
     IO8(0x3c44d) = 0;
     IO8(0x3c041) = 0;
   }
   else {
-    IO8(0x3c4d3) = IO8(0x3c4d3) & 0xf7;
+    BITS8(0x3c4d3).b3 = 0;
     IO8(0x3c4a4) = IO8(0x3c3bb);
   }
   return;

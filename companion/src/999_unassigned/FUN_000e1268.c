@@ -43,7 +43,7 @@ void FUN_000e1268(void)
   read_bytes_if_enabled(0x39,(void *)&DAT_0003c115,4);
   read_bytes_if_enabled((uint)(0x3a),(uint8_t *)(0x3c11b),(short)(4));
   read_bytes_if_enabled(0x3b,(void *)&DAT_0003c11f,1);
-  if ((IO8(0x3c022) & 1) == 0) {
+  if ((BITS8(0x3c022).b0 == 0)) {
     read_bytes_if_enabled(0x61,(void *)&DAT_0003c12c,1);
   }
   return;

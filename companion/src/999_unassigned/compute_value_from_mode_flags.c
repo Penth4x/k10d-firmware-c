@@ -21,7 +21,7 @@ uint compute_value_from_mode_flags(uint param_1)
   int iVar1;
   
   if (IO8(0x3c444) == '\0') {
-    if ((IO8(0x3c127) & 4) == 0) {
+    if ((BITS8(0x3c127).b2 == 0)) {
       iVar1 = compute_and_write_scaled_value();
       param_1 = (uint)(iVar1 * 5) >> 3;
     }
@@ -33,7 +33,7 @@ uint compute_value_from_mode_flags(uint param_1)
     param_1 = 0x7e;
   }
   else if (IO8(0x3c444) == '\x02') {
-    if ((IO8(0x3c127) & 4) == 0) {
+    if ((BITS8(0x3c127).b2 == 0)) {
       iVar1 = compute_and_write_scaled_value();
       param_1 = divide_two_integers(iVar1 * 3,4);
     }

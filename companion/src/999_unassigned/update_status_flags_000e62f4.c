@@ -20,20 +20,20 @@ void update_status_flags_000e62f4(void)
 {
   byte bVar1;
   
-  if ((((IO8(0x3c066) & 1) == 0) && ((IO8(0x3c32c) & 2) != 0)) && ((IO8(0x3c067) & 2) == 0)) {
-    if ((((IO8(0x3c075) & 0xf) != 4) && ((IO8(0x3c067) & 0x10) == 0)) && ((IO8(0x3c075) & 0xf) != 0)
+  if ((((BITS8(0x3c066).b0 == 0)) && ((BITS8(0x3c32c).b1 != 0))) && ((BITS8(0x3c067).b1 == 0))) {
+    if ((((IO8(0x3c075) & 0xf) != 4) && ((BITS8(0x3c067).b4 == 0))) && ((IO8(0x3c075) & 0xf) != 0)
        ) {
-      IO8(0x3c066) = IO8(0x3c066) | 0x10;
+      BITS8(0x3c066).b4 = 1;
     }
   }
   if (((IO8(0x3c392) != '\x02') && (IO8(0x3c392) != '\x03')) ||
-     ((bVar1 = IO8(0x1), (bVar1 & 4) != 0 || ((IO8(0x3c066) & 1) == 0)))) {
+     ((bVar1 = IO8(0x1), (bVar1 & 4) != 0 || ((BITS8(0x3c066).b0 == 0))))) {
     bVar1 = IO8(0x1);
     if ((bVar1 & 4) != 0) {
       check_and_clear_state_flags_000ce88c();
     }
     IO8(0x3c330) = IO8(0x3c330) & 0x88;
-    IO8(0x3c038) = IO8(0x3c038) & 0xfb;
+    BITS8(0x3c038).b2 = 0;
     IO8(0x3c06e) = 0;
   }
   return;

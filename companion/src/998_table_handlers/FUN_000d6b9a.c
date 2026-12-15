@@ -8,6 +8,6 @@
 
 void FUN_000d6b9a(void)
 {
-  IO8(0x3c33a) = IO8(0x3c33a) | 0x10;
+  BITS8(0x3c33a).b4 = 1;
   return;
 }

@@ -25,7 +25,7 @@ uint compute_adjusted_value_000d0770(uint param_1)
   uint uVar2;
   
   uVar2 = (uint)IO16(0x3f250) + (IO8(0x3cfc7) & 0x7f);
-  if ((IO8(0x3f255) != 0) && ((IO8(0x3cf0e) & 0x10) == 0)) {
+  if ((IO8(0x3f255) != 0) && ((BITS8(0x3cf0e).b4 == 0))) {
     iVar1 = 4;
     if (param_1 < 0x10) {
       param_1 = 0;

@@ -34,7 +34,7 @@ void decrement_timer_and_dispatch_state(void)
     else if (IO8(0x3c1fe) == '\x05') {
       FUN_000ed66c();
       IO8(0x3c1fe) = '\x06';
-      IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
+      BITS8(0x3c1e7).b2 = 1;
     }
   }
   return;

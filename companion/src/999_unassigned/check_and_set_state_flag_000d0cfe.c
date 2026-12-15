@@ -25,14 +25,14 @@ uint32_t check_and_set_state_flag_000d0cfe(void)
   uVar2 = 0x10;
   iVar1 = compute_clamped_offset_value_000cd256();
   if ((iVar1 == 0) && (((IO8(0x3ce04) & 8) == 0 || ((IO8(0x3f2d9) & 0x20) == 0)))) {
-    if ((((IO8(0x3ce04) & 8) == 0) || ((IO8(0x3f2d9) & 0x10) == 0)) && ((IO8(0x3c036) & 1) == 0)) {
-      if (((IO8(0x3c198) & 2) == 0) && (IO8(0x3ce67) == '\0')) {
+    if ((((IO8(0x3ce04) & 8) == 0) || ((IO8(0x3f2d9) & 0x10) == 0)) && ((BITS8(0x3c036).b0 == 0))) {
+      if (((BITS8(0x3c198).b1 == 0)) && (IO8(0x3ce67) == '\0')) {
         set_bit1_of_dat_0003ce62(1);
         IO8(0x3ce10) = 1;
         uVar2 = 0;
       }
       else {
-        IO8(0x3ce62) = IO8(0x3ce62) | 1;
+        BITS8(0x3ce62).b0 = 1;
         IO8(0x3ce63) = 0;
         IO8(0x3ce64) = 0;
       }

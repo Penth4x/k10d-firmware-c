@@ -13,7 +13,7 @@ uint32_t FUN_000cdaa4(void)
 {
   FUN_000d0eea();
   IO8(0x3ce63) = 0;
-  IO8(0x3ce62) = IO8(0x3ce62) & 0xf7;
+  BITS8(0x3ce62).b3 = 0;
   IO16(0x3ce2c) = 0;
   FUN_000cd58c();
   IO8(0x3ce01) = IO8(0x3ce01) & 0x8a;

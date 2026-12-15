@@ -11,9 +11,9 @@ void FUN_000cd7fe(void)
 {
   undefined4 uVar1;
   
-  IO8(0x3ce00) = IO8(0x3ce00) | 0x40;
-  if ((IO8(0x3ce01) & 1) != 0) {
-    IO8(0x3ce01) = IO8(0x3ce01) | 8;
+  BITS8(0x3ce00).b6 = 1;
+  if ((BITS8(0x3ce01).b0 != 0)) {
+    BITS8(0x3ce01).b3 = 1;
   }
   decrement_if_positive();
   uVar1 = 0;

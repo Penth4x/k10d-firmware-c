@@ -16,17 +16,17 @@
 void update_two_flag_bits(void)
 
 {
-  if ((IO8(0x3c4db) & 0x10) == 0) {
-    IO8(0x3c37d) = IO8(0x3c37d) & 0xfb;
+  if ((BITS8(0x3c4db).b4 == 0)) {
+    BITS8(0x3c37d).b2 = 0;
   }
   else {
-    IO8(0x3c37d) = IO8(0x3c37d) | 4;
+    BITS8(0x3c37d).b2 = 1;
   }
   if (IO8(0x3c3c8) == '\0') {
-    IO8(0x3c37d) = IO8(0x3c37d) & 0xfd;
+    BITS8(0x3c37d).b1 = 0;
   }
   else {
-    IO8(0x3c37d) = IO8(0x3c37d) | 2;
+    BITS8(0x3c37d).b1 = 1;
   }
   return;
 }

@@ -17,7 +17,7 @@
 void conditional_call_two_routines(void)
 
 {
-  if ((IO8(0x3f285) & 0x10) != 0) {
+  if ((BITS8(0x3f285).b4 != 0)) {
     sample_eight_channel_min_max_000e267a();
   }
   poll_status_and_set_flags();

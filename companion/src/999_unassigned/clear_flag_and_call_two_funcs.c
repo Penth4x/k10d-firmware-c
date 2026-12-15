@@ -16,7 +16,7 @@
 void clear_flag_and_call_two_funcs(void)
 
 {
-  if ((IO8(0x3c338) & 0x80) != 0) {
+  if ((BITS8(0x3c338).b7 != 0)) {
     FUN_000f1dfc();
     IO8(0x3c338) = IO8(0x3c338) & 0x7f;
     FUN_000d6388();

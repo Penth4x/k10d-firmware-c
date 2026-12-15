@@ -27,7 +27,7 @@ void dispatch_state_transition_000ed122(int param_1)
   if (param_1 == 0) {
     compute_signed_delta_from_flag();
     write_masked_field_and_call_two_routines(0xf,7);
-    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+    if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       busy_wait_on_mode_flag(0x2ee);
       set_three_byte_flags_000ecde4();
       update_state_flags_and_status_byte(1000);

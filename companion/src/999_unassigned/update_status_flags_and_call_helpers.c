@@ -22,14 +22,10 @@ void update_status_flags_and_call_helpers(void)
   byte bVar1;
   signed char cVar2;
   
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 & 0xef;
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 & 0x7f;
-  bVar1 = IO8(0x503);
-  IO8(0x503) = bVar1 | 0x10;
-  bVar1 = IO8(0x503);
-  IO8(0x503) = bVar1 | 0x80;
+  BITS8(0x403).b4 = 0;
+  BITS8(0x403).b7 = 0;
+  BITS8(0x503).b4 = 1;
+  BITS8(0x503).b7 = 1;
   write_byte_to_ram_and_call_two_routines(7,IO8(0x3c008) & 3 | 4);
   write_masked_field_and_call_two_routines(0x18,0xd0);
   bVar1 = IO8(0x3);
@@ -50,7 +46,7 @@ void update_status_flags_and_call_helpers(void)
   write_masked_field_and_call_two_routines(7,IO8(0x3c008) | 0xc);
   write_nibble_to_ram_region(0x12);
   write_masked_field_and_call_two_routines(0x18,0xf0);
-  if ((IO8(0x3c002) & 0x20) == 0) {
+  if ((BITS8(0x3c002).b5 == 0)) {
     IO8(0x3c129) = IO8(0x3c129) & 0xfe;
   }
   else {

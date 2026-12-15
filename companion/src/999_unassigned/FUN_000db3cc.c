@@ -11,9 +11,9 @@ void FUN_000db3cc(void)
 {
   int iVar1;
   
-  if ((IO8(0x3c198) & 4) == 0) {
-    if ((((IO8(0x3c198) & 8) == 0) && ((IO8(0x3c214) & 1) == 0)) &&
-       (((IO8(0x3ce62) & 2) == 0 || ((IO8(0x3f50c) & 0x80) != 0)))) {
+  if ((BITS8(0x3c198).b2 == 0)) {
+    if ((((BITS8(0x3c198).b3 == 0)) && ((BITS8(0x3c214).b0 == 0))) &&
+       (((BITS8(0x3ce62).b1 == 0) || ((BITS8(0x3f50c).b7 != 0))))) {
       call_subroutine_with_arg_9();
       iVar1 = update_state_flags_and_dispatch();
       if (iVar1 == 1) {
@@ -23,7 +23,7 @@ void FUN_000db3cc(void)
     }
     FUN_000ce05a();
     dispatch_state_transition_000db42a();
-    if (((IO8(0x3c198) & 8) == 0) || ((IO8(0x3c198) & 4) != 0)) {
+    if (((BITS8(0x3c198).b3 == 0)) || ((BITS8(0x3c198).b2 != 0))) {
       set_flag_bit3_clear_counter();
       IO8(0x3ce62) = IO8(0x3ce62) & 0xfb;
     }

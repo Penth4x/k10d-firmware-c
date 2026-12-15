@@ -18,7 +18,7 @@
 void dispatch_state_transition_000f01dc(uint8_t param_1)
 
 {
-  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
+  if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
     IO8(0x3c085) = param_1;
     call_subroutine_with_0x40();
     FUN_000d5fbe();
@@ -27,14 +27,14 @@ void dispatch_state_transition_000f01dc(uint8_t param_1)
     call_subroutine_with_0x46();
     call_d5afc_with_0x47();
     call_d5afc_with_0x53();
-    if ((IO8(0x3c038) & 0x40) != 0) {
-      IO8(0x3c038) = IO8(0x3c038) & 0xbf;
+    if ((BITS8(0x3c038).b6 != 0)) {
+      BITS8(0x3c038).b6 = 0;
       FUN_000d60e0();
     }
-    if ((IO8(0x3c02f) & 1) != 0) {
+    if ((BITS8(0x3c02f).b0 != 0)) {
       FUN_000d5ff0();
     }
-    if ((IO8(0x3c391) & 2) != 0) {
+    if ((BITS8(0x3c391).b1 != 0)) {
       call_d5afc_with_0x4d();
       call_d5afc_with_0x4f();
       call_d5afc_with_0x54();

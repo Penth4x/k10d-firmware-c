@@ -30,9 +30,9 @@ int compute_signed_offset_value_000c66f6(int param_1)
       uVar1 = -uVar1;
     }
   }
-  else if (((IO8(0x3c127) & 8) == 0) && ((IO8(0x3c127) & 1) == 0)) {
-    if ((IO8(0x3c127) & 4) == 0) {
-      if ((IO8(0x3c127) & 2) == 0) {
+  else if (((BITS8(0x3c127).b3 == 0)) && ((BITS8(0x3c127).b0 == 0))) {
+    if ((BITS8(0x3c127).b2 == 0)) {
+      if ((BITS8(0x3c127).b1 == 0)) {
         uVar1 = 0;
       }
       else {
@@ -56,7 +56,7 @@ int compute_signed_offset_value_000c66f6(int param_1)
     }
   }
   uVar2 = (uint)IO8(0x3c576);
-  if (((IO8(0x3c127) & 2) != 0) || (IO8(0x3c440) == '\x11')) {
+  if (((BITS8(0x3c127).b1 != 0)) || (IO8(0x3c440) == '\x11')) {
     uVar2 = 0x4c;
   }
   iVar3 = uVar2 + uVar1;

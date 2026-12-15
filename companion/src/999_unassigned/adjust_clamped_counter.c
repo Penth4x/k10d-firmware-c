@@ -20,7 +20,7 @@ void adjust_clamped_counter(int param_1)
 {
   short sVar1;
   
-  if ((IO8(0x3c4d7) & 0x40) == 0) {
+  if ((BITS8(0x3c4d7).b6 == 0)) {
     if ((IO8(0x3c4d7) & 0x80) == 0) {
       IO8(0x3c4d7) = IO8(0x3c4d7) & 0x3f;
       if (param_1 < 1) {
@@ -37,7 +37,7 @@ void adjust_clamped_counter(int param_1)
     }
   }
   else if (0 < param_1) {
-    IO8(0x3c4d7) = IO8(0x3c4d7) & 0xbf;
+    BITS8(0x3c4d7).b6 = 0;
     IO8(0x3c49a) = clamp_value_to_range_000d9ac0((int)(short)(IO8(0x3c49a) + 1),0xffffffe1,0x1f);
   }
   return;

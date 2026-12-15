@@ -23,8 +23,8 @@ uint compute_flag_based_value(void)
   int iVar2;
   
   uVar1 = (uint)DAT_000f9deb;
-  if ((IO8(0x3c126) & 0x10) == 0) {
-    if ((IO8(0x3c127) & 8) != 0) {
+  if ((BITS8(0x3c126).b4 == 0)) {
+    if ((BITS8(0x3c127).b3 != 0)) {
       iVar2 = 0;
       for (uVar1 = (uint)(IO8(0x3c108) >> 2) * 5; 0xf < uVar1; uVar1 = uVar1 >> 1) {
         iVar2 = iVar2 + 1;

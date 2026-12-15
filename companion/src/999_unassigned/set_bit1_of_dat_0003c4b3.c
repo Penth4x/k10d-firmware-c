@@ -18,18 +18,18 @@
 void set_bit1_of_dat_0003c4b3(void)
 
 {
-  if (((IO8(0x3c58b) & 0x10) == 0) || ((IO8(0x3c198) & 1) == 0)) {
-    if ((IO8(0x3c198) & 1) == 0) {
-      if ((((IO8(0x3c58c) & 1) != 0) && ((IO8(0x3c4de) & 1) == 0)) && ((IO8(0x3c028) & 4) != 0)) {
-        IO8(0x3c4b3) = IO8(0x3c4b3) | 2;
+  if (((BITS8(0x3c58b).b4 == 0)) || ((BITS8(0x3c198).b0 == 0))) {
+    if ((BITS8(0x3c198).b0 == 0)) {
+      if ((((BITS8(0x3c58c).b0 != 0)) && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c028).b2 != 0))) {
+        BITS8(0x3c4b3).b1 = 1;
       }
     }
     else {
-      IO8(0x3c4b3) = IO8(0x3c4b3) | 2;
+      BITS8(0x3c4b3).b1 = 1;
     }
   }
-  else if ((IO8(0x3c028) & 1) != 0) {
-    IO8(0x3c4b3) = IO8(0x3c4b3) | 2;
+  else if ((BITS8(0x3c028).b0 != 0)) {
+    BITS8(0x3c4b3).b1 = 1;
   }
   return;
 }

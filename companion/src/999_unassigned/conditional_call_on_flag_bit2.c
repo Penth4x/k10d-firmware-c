@@ -14,7 +14,7 @@
 void conditional_call_on_flag_bit2(void)
 
 {
-  if ((IO8(0x3c07f) & 4) != 0) {
+  if ((BITS8(0x3c07f).b2 != 0)) {
     FUN_000cdeb8();
   }
   return;

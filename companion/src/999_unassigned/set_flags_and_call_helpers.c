@@ -22,13 +22,12 @@ void set_flags_and_call_helpers(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 | 8;
+  BITS8(0x2).b3 = 1;
   bVar1 = IO8(0x422);
   IO8(0x422) = bVar1 | 0x60;
   write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) | 0x40);
   dispatch_param_to_callees(0);
-  if ((IO8(0x3f284) & 1) == 0) {
+  if ((BITS8(0x3f284).b0 == 0)) {
     IO8(0xac) = 10;
     write_masked_field_and_call_two_routines(0xd,IO16(0x3c00e) | 0x10);
   }

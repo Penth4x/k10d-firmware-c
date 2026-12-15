@@ -23,7 +23,7 @@ void compute_clamped_offset_value_000c8826(int param_1)
   uint uVar2;
   uint uVar3;
   
-  if ((IO8(0x3f324) & 0x80) == 0) {
+  if ((BITS8(0x3f324).b7 == 0)) {
     uVar3 = 0x40;
   }
   else {

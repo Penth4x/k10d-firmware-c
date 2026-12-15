@@ -19,7 +19,7 @@
 void copy_three_words_if_flag_clear(void)
 
 {
-  if ((IO8(0x3f55e) & 0x10) == 0) {
+  if ((BITS8(0x3f55e).b4 == 0)) {
     IO16(0x3f558) = IO16(0x3c814);
     IO16(0x3f55a) = IO16(0x3c816);
     IO16(0x3f55c) = IO16(0x3c818);

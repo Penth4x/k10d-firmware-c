@@ -27,7 +27,7 @@ void update_status_flags_from_counters(void)
   uint uVar5;
   undefined2 uStack_1a;
   
-  if ((IO8(0x3cbd4) & 4) == 0) {
+  if ((BITS8(0x3cbd4).b2 == 0)) {
     uStack_1a = IO16(0x3ccb4);
     uVar2 = IO16(0x3ccb2);
     uVar3 = IO16(0x3ccb0);
@@ -43,9 +43,9 @@ void update_status_flags_from_counters(void)
   if ((uint)IO16(0x3ccd4) < uVar4 << 1) {
     if (IO16(0x3ccd4) < uVar4) {
       bVar1 = IO8(0x3cb80) & 0xfd | 0x40;
-      if (((((IO8(0x3f259) & 4) != 0) && ((IO8(0x3cbd4) & 2) == 0)) && ((IO8(0x3ce01) & 0x20) == 0))
+      if (((((BITS8(0x3f259).b2 != 0)) && ((BITS8(0x3cbd4).b1 == 0))) && ((BITS8(0x3ce01).b5 == 0)))
          && (((IO8(0x3cb80) & 8) != 0 && (uVar4 >> 1 <= (uint)IO16(0x3ccd4))))) {
-        IO8(0x3cbd4) = IO8(0x3cbd4) | 0x40;
+        BITS8(0x3cbd4).b6 = 1;
         bVar1 = IO8(0x3cb80) & 0xbd;
       }
     }

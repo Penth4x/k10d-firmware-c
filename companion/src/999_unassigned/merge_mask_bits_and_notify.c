@@ -26,7 +26,7 @@ void merge_mask_bits_and_notify(uint param_1,int param_2)
   ushort uVar3;
   
   IO16(0x3ce6a) = (undefined2)param_1;
-  if (((param_1 != 0) && ((IO8(0x3ce09) & 2) == 0)) && (param_2 != 0)) {
+  if (((param_1 != 0) && ((BITS8(0x3ce09).b1 == 0))) && (param_2 != 0)) {
     if ((((IO8(0x3cf0e) & 0xf) == 0) && (param_2 == 1)) || (param_1 == DAT_000fb008)) {
       IO16(0x3ce74) = 0;
     }
@@ -41,10 +41,10 @@ void merge_mask_bits_and_notify(uint param_1,int param_2)
         param_1 = param_1 >> 1;
         iVar2 = iVar2 + 2;
       } while (iVar2 < 0x17);
-      if ((((param_2 == 2) && ((IO8(0x3ce06) & 0x20) == 0)) || (IO16(0x3ce74) != uVar3)) &&
-         ((IO8(0x3ce00) & 0x20) == 0)) {
+      if ((((param_2 == 2) && ((BITS8(0x3ce06).b5 == 0))) || (IO16(0x3ce74) != uVar3)) &&
+         ((BITS8(0x3ce00).b5 == 0))) {
         bVar1 = false;
-        if (((IO8(0x3c394) & 0x10) != 0) && ((IO8(0x3c394) & 0xc) == 0)) {
+        if (((BITS8(0x3c394).b4 != 0)) && ((IO8(0x3c394) & 0xc) == 0)) {
           bVar1 = true;
         }
         if (!bVar1) {

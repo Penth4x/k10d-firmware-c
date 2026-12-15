@@ -57,8 +57,7 @@ void increment_counter_and_update_registers(void)
   IO8(0x9) = bVar1 & 0xf;
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 | 0x50;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x20;
+  BITS8(0xa).b5 = 1;
   bVar1 = IO8(0xc);
   IO8(0xc) = bVar1 & 0xe7;
   bVar1 = IO8(0xc);
@@ -84,8 +83,7 @@ void increment_counter_and_update_registers(void)
   IO8(0x9) = bVar1 & 0xf;
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 | 0xa0;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xdf;
+  BITS8(0xa).b5 = 0;
   bVar1 = IO8(0xc);
   IO8(0xc) = bVar1 & 0xe7;
   bVar1 = IO8(0xc);

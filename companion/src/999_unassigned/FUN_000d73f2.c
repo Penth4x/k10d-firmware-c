@@ -38,8 +38,7 @@ void FUN_000d73f2(void)
   IO16(0xe6) = 0xffff;
   IO8(0xd7) = 9;
   write_byte_to_ram_and_call_two_routines(0xb,0xa7);
-  bVar1 = IO8(0x57);
-  IO8(0x57) = bVar1 | 1;
+  BITS8(0x57).b0 = 1;
   do {
     bVar1 = IO8(0x5);
     if ((bVar1 & 0x40) != 0) {

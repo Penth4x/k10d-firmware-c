@@ -23,9 +23,9 @@ ushort compute_clamped_offset_value_000cd256(void)
   ushort uVar1;
   
   uVar1 = 0;
-  if (((IO8(0x3cb80) & 1) != 0) && (uVar1 = (ushort)IO8(0x3f4b0), IO8(0x3f4b0) != 0)) {
+  if (((BITS8(0x3cb80).b0 != 0)) && (uVar1 = (ushort)IO8(0x3f4b0), IO8(0x3f4b0) != 0)) {
     uVar1 = uVar1 + IO8(0x3ce12);
-    if ((IO8(0x3f2d8) & 0x10) != 0) {
+    if ((BITS8(0x3f2d8).b4 != 0)) {
       uVar1 = uVar1 + IO8(0x3ce12);
     }
     if (uVar1 < IO16(0x3cc30)) {

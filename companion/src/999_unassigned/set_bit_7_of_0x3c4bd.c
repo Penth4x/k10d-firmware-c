@@ -17,13 +17,13 @@
 void set_bit_7_of_0x3c4bd(void)
 
 {
-  if ((IO8(0x3c4d1) & 8) == 0) {
-    if ((IO8(0x3c4d0) & 0x40) != 0) {
-      IO8(0x3c4bd) = IO8(0x3c4bd) | 0x80;
+  if ((BITS8(0x3c4d1).b3 == 0)) {
+    if ((BITS8(0x3c4d0).b6 != 0)) {
+      BITS8(0x3c4bd).b7 = 1;
     }
   }
   else {
-    IO8(0x3c4bd) = IO8(0x3c4bd) | 0x80;
+    BITS8(0x3c4bd).b7 = 1;
   }
   return;
 }

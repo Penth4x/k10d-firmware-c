@@ -13,10 +13,8 @@ void FUN_000e9c7a(void)
   
   write_initial_state_flags();
   wait_and_copy_byte();
-  bVar1 = IO8(0x40a);
-  IO8(0x40a) = bVar1 & 0xfe;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
+  BITS8(0x40a).b0 = 0;
+  BITS8(0x0).b2 = 1;
   bVar1 = IO8(0x400);
   IO8(0x400) = bVar1 | 1;
   IO8(0x62) = 0x10;

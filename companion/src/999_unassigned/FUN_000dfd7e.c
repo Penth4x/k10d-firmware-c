@@ -11,11 +11,9 @@ void FUN_000dfd7e(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 4;
+  BITS8(0x0).b2 = 1;
   busy_wait_on_mode_flag(1);
-  bVar1 = IO8(0x420);
-  IO8(0x420) = bVar1 | 4;
+  BITS8(0x420).b2 = 1;
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 & 0xdf;
   busy_wait_on_mode_flag(1);

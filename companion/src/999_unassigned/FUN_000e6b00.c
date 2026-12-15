@@ -12,7 +12,7 @@ void FUN_000e6b00(void)
   byte bVar1;
   int iVar2;
   
-  if (((IO8(0x3c440) == '\x11') && ((IO8(0x3c4de) & 1) == 0)) && ((IO8(0x3c4df) & 8) == 0)) {
+  if (((IO8(0x3c440) == '\x11') && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0))) {
     FUN_000d5642(200);
     clear_and_reset_flag_bytes();
     IO8(0xdb) = 0x1f;
@@ -23,8 +23,8 @@ void FUN_000e6b00(void)
     while( true ) {
       update_low_address_byte_state();
       configure_timer_channels();
-      if (((IO8(0x3c000) & 4) != 0) && ((IO8(0x3c038) & 2) != 0)) {
-        IO8(0x3c000) = IO8(0x3c000) & 0xfd;
+      if (((BITS8(0x3c000).b2 != 0)) && ((BITS8(0x3c038).b1 != 0))) {
+        BITS8(0x3c000).b1 = 0;
       }
       update_two_counter_deltas();
       update_camera_state_flags();
@@ -34,18 +34,18 @@ void FUN_000e6b00(void)
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
       dispatch_mode_transition_sequence();
-      if ((IO8(0x3f504) & 4) != 0) {
+      if ((BITS8(0x3f504).b2 != 0)) {
         poll_keypad_until_release();
       }
       process_state_flags_and_dispatch_000cb0c6();
       dispatch_mode_transition_000dfc72(1,0);
-      if (((IO8(0x3c023) & 4) == 0) && ((IO8(0x3f50e) & 1) != 0)) {
+      if (((BITS8(0x3c023).b2 == 0)) && ((BITS8(0x3f50e).b0 != 0))) {
         update_value_if_flags_set();
       }
       else {
         update_value_if_flags_set();
       }
-      if (((IO8(0x3c440) == '\x11') && ((IO8(0x3c4de) & 1) == 0)) && ((IO8(0x3c4df) & 8) == 0)) {
+      if (((IO8(0x3c440) == '\x11') && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0))) {
         process_pending_state_flags();
       }
       else {

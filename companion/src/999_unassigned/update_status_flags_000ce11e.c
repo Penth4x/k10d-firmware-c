@@ -20,17 +20,14 @@ int update_status_flags_000ce11e(int param_1)
   byte bVar1;
   
   if (param_1 == 0) {
-    if ((((IO8(0x3ce00) & 0xe0) == 0) && ((IO8(0x3c4d6) & 4) != 0)) &&
+    if ((((IO8(0x3ce00) & 0xe0) == 0) && ((BITS8(0x3c4d6).b2 != 0))) &&
        (bVar1 = IO8(0x1), (bVar1 & 0x10) == 0)) {
       __set_il(0x14);
-      bVar1 = IO8(0xd1);
-      IO8(0xd1) = bVar1 & 0xfe;
-      bVar1 = IO8(0xf6);
-      IO8(0xf6) = bVar1 & 0x7f;
+      BITS8(0xd1).b0 = 0;
+      BITS8(0xf6).b7 = 0;
       check_and_run_gated_sequence();
       __set_il(0x15);
-      bVar1 = IO8(0xd1);
-      IO8(0xd1) = bVar1 | 1;
+      BITS8(0xd1).b0 = 1;
       bVar1 = IO8(0xf6);
       IO8(0xf6) = bVar1 | 0x80;
     }

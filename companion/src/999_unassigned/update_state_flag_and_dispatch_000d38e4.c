@@ -31,7 +31,7 @@ uint32_t update_state_flag_and_dispatch_000d38e4(uint32_t param_1)
   uVar2 = IO16(0x3ccb2);
   uVar4 = IO16(0x3ccb0);
   uVar3 = IO16(0x3ccb4);
-  if ((IO8(0x3cbd4) & 4) != 0) {
+  if ((BITS8(0x3cbd4).b2 != 0)) {
     uVar2 = IO16(0x3ccb8);
     uVar4 = IO16(0x3ccba);
     uVar3 = IO16(0x3ccb6);
@@ -40,7 +40,7 @@ uint32_t update_state_flag_and_dispatch_000d38e4(uint32_t param_1)
     bVar1 = IO8(0x3cb80) & 0x7f;
   }
   IO8(0x3cb80) = bVar1;
-  if ((IO8(0x3cb80) & 0x80) == 0) {
+  if ((BITS8(0x3cb80).b7 == 0)) {
     accumulate_pairwise_differences(param_1);
     update_status_flags_from_counters();
     if (((IO8(0x3cb80) & 2) == 0) || ((IO8(0x3cb80) & 0x40) != 0)) {

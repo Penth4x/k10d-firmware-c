@@ -21,42 +21,34 @@ uint32_t update_status_flags_000e0010(void)
   undefined4 uVar2;
   
   uVar2 = 0;
-  IO8(0x3c023) = IO8(0x3c023) & 0xdf;
-  if ((IO8(0x3c127) & 0x80) == 0) {
-    if (((IO8(0x3c126) & 0x20) == 0) || ((IO8(0x3c143) & 0x40) == 0)) {
-      bVar1 = IO8(0x403);
-      IO8(0x403) = bVar1 & 0xef;
-      bVar1 = IO8(0x403);
-      IO8(0x403) = bVar1 & 0x7f;
-      bVar1 = IO8(0x503);
-      IO8(0x503) = bVar1 | 0x10;
-      bVar1 = IO8(0x503);
-      IO8(0x503) = bVar1 | 0x80;
+  BITS8(0x3c023).b5 = 0;
+  if ((BITS8(0x3c127).b7 == 0)) {
+    if (((BITS8(0x3c126).b5 == 0)) || ((BITS8(0x3c143).b6 == 0))) {
+      BITS8(0x403).b4 = 0;
+      BITS8(0x403).b7 = 0;
+      BITS8(0x503).b4 = 1;
+      BITS8(0x503).b7 = 1;
       call_d5678_with_0x14();
       bVar1 = IO8(0x3);
       if ((-((int)((uint)bVar1 << 0x1b) >> 0x1f) != -((int)((uint)IO8(0x3c129) << 0x1e) >> 0x1f)) ||
          (bVar1 = IO8(0x3), (uint)(bVar1 >> 7) != -((int)((uint)IO8(0x3c129) << 0x1d) >> 0x1f)))
       {
-        IO8(0x3c023) = IO8(0x3c023) | 0x20;
+        BITS8(0x3c023).b5 = 1;
         uVar2 = 1;
       }
       clear_and_set_flag_bits_000e00cc();
     }
     else {
-      bVar1 = IO8(0x403);
-      IO8(0x403) = bVar1 & 0xef;
-      bVar1 = IO8(0x403);
-      IO8(0x403) = bVar1 & 0x7f;
-      bVar1 = IO8(0x503);
-      IO8(0x503) = bVar1 | 0x10;
-      bVar1 = IO8(0x503);
-      IO8(0x503) = bVar1 | 0x80;
+      BITS8(0x403).b4 = 0;
+      BITS8(0x403).b7 = 0;
+      BITS8(0x503).b4 = 1;
+      BITS8(0x503).b7 = 1;
       call_d5678_with_0x14();
       bVar1 = IO8(0x3);
       if (((bVar1 & 0x10) == 0) ||
          (bVar1 = IO8(0x3), (uint)(bVar1 >> 7) != -((int)((uint)IO8(0x3c129) << 0x1d) >> 0x1f)))
       {
-        IO8(0x3c023) = IO8(0x3c023) | 0x20;
+        BITS8(0x3c023).b5 = 1;
         uVar2 = 1;
       }
       bVar1 = IO8(0x3);
@@ -70,7 +62,7 @@ uint32_t update_status_flags_000e0010(void)
   else {
     bVar1 = IO8(0x3);
     if (((bVar1 & 0x10) == 0) || (bVar1 = IO8(0x3), (bVar1 & 0x80) == 0)) {
-      IO8(0x3c023) = IO8(0x3c023) | 0x20;
+      BITS8(0x3c023).b5 = 1;
       uVar2 = 1;
     }
   }

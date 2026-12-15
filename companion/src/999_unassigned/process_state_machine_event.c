@@ -55,7 +55,7 @@ int process_state_machine_event(void)
           iVar2 = 3;
         }
       }
-      else if ((iVar1 == 0) && ((IO8(0x3ce05) & 0x40) == 0)) {
+      else if ((iVar1 == 0) && ((BITS8(0x3ce05).b6 == 0))) {
         iVar2 = tick_state_machine();
       }
       update_state_flags_000ccdc8(iVar1);

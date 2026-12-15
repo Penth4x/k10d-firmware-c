@@ -9,7 +9,7 @@
 void FUN_000e52be(void)
 
 {
-  IO8(0x3c020) = IO8(0x3c020) | 0x80;
+  BITS8(0x3c020).b7 = 1;
   clear_multiple_status_flags();
   clear_bit7_and_call_helper();
   handle_flag_0x80_event();

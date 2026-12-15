@@ -26,14 +26,14 @@ void wait_for_status_flag(void)
   signed char cVar3;
   
   cVar3 = '\0';
-  IO8(0x3c1ea) = IO8(0x3c1ea) & 0xdf;
+  BITS8(0x3c1ea).b5 = 0;
   if ((IO8(0x3c1eb) & 4) != 0) {
-    IO8(0x3c1ea) = IO8(0x3c1ea) | 0x20;
+    BITS8(0x3c1ea).b5 = 1;
     run_timed_polling_loop();
   }
   initialize_state_flags_and_counters();
-  if (((IO8(0x3c02f) & 1) == 0) || ((IO8(0x3c1ea) & 1) != 0)) {
-    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+  if (((BITS8(0x3c02f).b0 == 0)) || ((IO8(0x3c1ea) & 1) != 0)) {
+    if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO8(0xdb) = 0x13;
       uVar2 = IO16(0xd8);
       IO32(0x3c26c) = (uint)uVar2 << 2;
@@ -55,7 +55,7 @@ void wait_for_status_flag(void)
         __EI();
       }
       process_state_machine();
-      if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+      if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) &&
          (cVar3 = cVar3 + '\x01', cVar3 == '\x05')) {
         cVar3 = '\0';
         update_global_state_flags(1000);
@@ -67,7 +67,7 @@ void wait_for_status_flag(void)
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
     }
-    if ((IO8(0x3c1ed) & 0x80) == 0) {
+    if ((BITS8(0x3c1ed).b7 == 0)) {
       copy_and_send_two_values();
     }
     adjust_value_by_flag_bits();

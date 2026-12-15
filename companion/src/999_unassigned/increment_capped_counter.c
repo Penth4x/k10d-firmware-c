@@ -21,14 +21,14 @@ void increment_capped_counter(void)
 {
   uint uVar1;
   
-  if ((IO8(0x3c804) & 0x20) == 0) {
+  if ((BITS8(0x3c804).b5 == 0)) {
     uVar1 = (uint)IO16(0x3c88e) + (uint)IO16(0x3c884);
     if (0xffff < uVar1) {
       uVar1 = 0xffff;
     }
     IO16(0x3c88e) = (ushort)uVar1;
     if ((uint)IO16(0x3f3b6) < (uVar1 & 0xffff)) {
-      IO8(0x3c804) = IO8(0x3c804) | 0x20;
+      BITS8(0x3c804).b5 = 1;
     }
     IO16(0x3c806) = 0;
   }

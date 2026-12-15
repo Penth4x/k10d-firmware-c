@@ -23,14 +23,14 @@ uint compute_adjusted_offset(int param_1,int param_2,int param_3,int param_4)
   uint uVar1;
   
   uVar1 = (uint)IO16(0x3c562);
-  IO8(0x3c580) = IO8(0x3c580) | 1;
-  if ((((IO8(0x3c4d1) & 1) == 0) || ((IO8(0x3c4d1) & 8) == 0)) || ((IO8(0x3c022) & 2) != 0)) {
+  BITS8(0x3c580).b0 = 1;
+  if ((((BITS8(0x3c4d1).b0 == 0)) || ((BITS8(0x3c4d1).b3 == 0))) || ((BITS8(0x3c022).b1 != 0))) {
     uVar1 = ((param_4 - param_2) + param_1) - param_3;
-    if ((IO8(0x3c4d1) & 1) == 0) {
-      IO8(0x3c4d1) = IO8(0x3c4d1) & 0xf7;
+    if ((BITS8(0x3c4d1).b0 == 0)) {
+      BITS8(0x3c4d1).b3 = 0;
     }
     else {
-      IO8(0x3c4d1) = IO8(0x3c4d1) | 8;
+      BITS8(0x3c4d1).b3 = 1;
     }
   }
   return uVar1;

@@ -23,19 +23,15 @@ void set_state_flags_and_call_handler(void)
   byte bVar1;
   
   if (((IO8(0x3c122) != '\0') && (bVar1 = IO8(0x60), (bVar1 & 8) == 0)) &&
-     ((IO8(0x3c127) & 0x20) != 0)) {
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 | 0x40;
+     ((BITS8(0x3c127).b5 != 0))) {
+    BITS8(0x0).b6 = 1;
     IO8(0x67) = 0;
     IO8(0x63) = 0xb2;
     IO8(0x62) = 0x11;
     IO8(0x60) = 4;
-    bVar1 = IO8(0x400);
-    IO8(0x400) = bVar1 | 1;
-    bVar1 = IO8(0x400);
-    IO8(0x400) = bVar1 | 2;
-    bVar1 = IO8(0x400);
-    IO8(0x400) = bVar1 | 4;
+    BITS8(0x400).b0 = 1;
+    BITS8(0x400).b1 = 1;
+    BITS8(0x400).b2 = 1;
     bVar1 = IO8(0x484);
     if ((bVar1 & 3) == 2) {
       IO16(0x64) = 0x1f;

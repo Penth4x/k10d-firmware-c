@@ -11,46 +11,37 @@ void FUN_000e3e90(void)
 {
   byte bVar1;
   
-  IO8(0x3c020) = IO8(0x3c020) | 4;
-  bVar1 = IO8(0xf6);
-  IO8(0xf6) = bVar1 | 0x80;
+  BITS8(0x3c020).b2 = 1;
+  BITS8(0xf6).b7 = 1;
   check_state_and_dispatch();
   check_and_set_flag_if_idle();
   read_bytes_if_enabled(0x61,(void *)&DAT_0003c12c,1);
   dispatch_key_event(0x71,(uint32_t)&DAT_0003c12d);
-  IO8(0x3c804) = IO8(0x3c804) & 0xf7;
-  IO8(0x3c07e) = IO8(0x3c07e) & 0xbf;
-  IO8(0x3f55e) = IO8(0x3f55e) & 0xf7;
-  IO8(0x3c022) = IO8(0x3c022) & 0xbf;
+  BITS8(0x3c804).b3 = 0;
+  BITS8(0x3c07e).b6 = 0;
+  BITS8(0x3f55e).b3 = 0;
+  BITS8(0x3c022).b6 = 0;
   if ((IO8(0x3c021) & 0x10) == 0) {
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xf7;
+    BITS8(0x2).b3 = 0;
     IO8(0x422) = 0;
     IO16(0x72) = 0x90b2;
     infinite_loop_000e7a46();
     write_masked_field_and_call_two_routines(0x1d,0x280);
     write_masked_field_and_call_two_routines(0x1d,0);
     write_masked_field_and_call_two_routines(0xd,0);
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 0xf7;
+    BITS8(0xb).b3 = 0;
     handle_flag_0x40_event();
-    bVar1 = IO8(0x4);
-    IO8(0x4) = bVar1 & 0x7f;
+    BITS8(0x4).b7 = 0;
     IO8(0xac) = 0;
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xdf;
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xbf;
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xef;
-    bVar1 = IO8(0x402);
-    IO8(0x402) = bVar1 | 0x10;
-    bVar1 = IO8(0x5);
-    IO8(0x5) = bVar1 & 0x7f;
+    BITS8(0x2).b5 = 0;
+    BITS8(0x2).b6 = 0;
+    BITS8(0x2).b4 = 0;
+    BITS8(0x402).b4 = 1;
+    BITS8(0x5).b7 = 0;
     bVar1 = IO8(0x405);
     IO8(0x405) = bVar1 | 0x80;
     IO8(0x42c) = 0xe1;
-    if ((IO8(0x3c00f) & 0x40) == 0) {
+    if ((BITS8(0x3c00f).b6 == 0)) {
       IO8(0xd) = 0;
     }
     if ((IO8(0x3c021) & 0x80) == 0) {
@@ -61,18 +52,15 @@ void FUN_000e3e90(void)
     }
   }
   configure_gpio_port_bits();
-  bVar1 = IO8(0x79);
-  IO8(0x79) = bVar1 | 0x80;
-  bVar1 = IO8(0x79);
-  IO8(0x79) = bVar1 | 2;
+  BITS8(0x79).b7 = 1;
+  BITS8(0x79).b1 = 1;
   IO16(0x78) = 0;
-  bVar1 = IO8(0x85);
-  IO8(0x85) = bVar1 | 0x80;
+  BITS8(0x85).b7 = 1;
   bVar1 = IO8(0x85);
   IO8(0x85) = bVar1 | 2;
   IO16(0x84) = 0;
-  if (((IO8(0x3c003) & 0x10) == 0) && ((IO8(0x3c030) & 4) == 0)) {
-    IO8(0x3c00b) = IO8(0x3c00b) | 8;
+  if (((BITS8(0x3c003).b4 == 0)) && ((BITS8(0x3c030).b2 == 0))) {
+    BITS8(0x3c00b).b3 = 1;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   }
   IO8(0x3c020) = IO8(0x3c020) & 0xfb;

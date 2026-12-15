@@ -23,10 +23,10 @@ uint32_t check_and_set_flag_bit6(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  IO8(0x3ce08) = IO8(0x3ce08) & 0xbf;
-  if (((((IO8(0x3f283) & 0x40) != 0) && ((IO8(0x3cf0f) & 0xf) == (IO8(0x3f285) & 0xf))) &&
-      ((IO8(0x3ce06) & 2) != 0)) && (IO16(0x3ce0e) <= IO16(0x3ce32))) {
-    IO8(0x3ce08) = IO8(0x3ce08) | 0x40;
+  BITS8(0x3ce08).b6 = 0;
+  if (((((BITS8(0x3f283).b6 != 0)) && ((IO8(0x3cf0f) & 0xf) == (IO8(0x3f285) & 0xf))) &&
+      ((BITS8(0x3ce06).b1 != 0))) && (IO16(0x3ce0e) <= IO16(0x3ce32))) {
+    BITS8(0x3ce08).b6 = 1;
     uVar1 = 9;
   }
   return uVar1;

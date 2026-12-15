@@ -25,7 +25,7 @@ void compute_offset_from_state_flags(int param_1)
       }
     }
     else if (IO8(0x3c493) == '\x15') {
-      if ((IO8(0x3c181) & 0x80) == 0) {
+      if ((BITS8(0x3c181).b7 == 0)) {
         if (((IO8(0x3c492) == '\x02') || (IO8(0x3c492) == '\x04')) || (IO8(0x3c492) == '\x06')) {
           IO8(0x3c6f2) = IO8(0x3c56b) + '\b';
         }
@@ -36,8 +36,8 @@ void compute_offset_from_state_flags(int param_1)
     }
   }
   else if (IO8(0x3c492) == '\x04') {
-    if ((IO8(0x3c036) & 1) == 0) {
-      if ((IO8(0x3c181) & 0x80) == 0) {
+    if ((BITS8(0x3c036).b0 == 0)) {
+      if ((BITS8(0x3c181).b7 == 0)) {
         IO8(0x3c6f2) = IO8(0x3c56b) + '\b';
       }
       else {

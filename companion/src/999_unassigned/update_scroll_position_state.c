@@ -51,7 +51,7 @@ void update_scroll_position_state(void)
   }
   IO8(0x3cd5d) = (signed char)uVar5 - IO8(0x3cd5c);
   if (((uVar1 != (uVar3 >> 3 & 0xffff)) || (iVar6 != IO8(0x3cd58))) ||
-     (((IO8(0x3ce01) & 1) == 0 &&
+     (((BITS8(0x3ce01).b0 == 0) &&
       ((('\x02' < IO8(0x3cd5d) || ((signed char)(signed char)IO8(0x3cd5d) < -2)) || (uVar5 == uVar4)))))) {
     IO16(0x3cd50) = clamp_and_scale_value_000d21a6(iVar2);
     if (IO8(0x3cd5c) == '\x7f') {

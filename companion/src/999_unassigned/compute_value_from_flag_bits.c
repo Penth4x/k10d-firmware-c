@@ -23,8 +23,8 @@ int compute_value_from_flag_bits(void)
   uint uVar1;
   int iVar2;
   
-  if (((((IO8(0x3c127) & 1) == 0) && ((IO8(0x3c127) & 2) == 0)) && ((IO8(0x3c127) & 4) == 0)) &&
-     (((IO8(0x3c126) & 2) == 0 && ((IO8(0x3c126) & 4) == 0)))) {
+  if (((((BITS8(0x3c127).b0 == 0)) && ((BITS8(0x3c127).b1 == 0))) && ((BITS8(0x3c127).b2 == 0))) &&
+     (((BITS8(0x3c126).b1 == 0) && ((BITS8(0x3c126).b2 == 0))))) {
     compute_signed_fixed_point_value();
     iVar2 = (int)IO16(0x3c592);
     if ((IO8(0x3c126) & 0x10) == 0) {

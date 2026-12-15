@@ -21,7 +21,7 @@ uint8_t check_bit_and_set_flag(void)
 {
   int iVar1;
   
-  if ((IO8(0x3c127) & 0x80) != 0) {
+  if ((BITS8(0x3c127).b7 != 0)) {
     empty_stub_000e1dd8();
     set_two_byte_state_pair_000d5828();
     fill_buffer_with_repeated_byte((void *)&DAT_0003c100,0x20);

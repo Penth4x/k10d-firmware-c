@@ -25,17 +25,17 @@ void update_status_flags_and_value(void)
   short extraout_r4;
   
   IO8(0x3c6f4) = 0;
-  if ((IO8(0x3c127) & 8) == 0) {
-    IO8(0x3c589) = IO8(0x3c589) & 0x7f;
+  if ((BITS8(0x3c127).b3 == 0)) {
+    BITS8(0x3c589).b7 = 0;
   }
   else {
-    IO8(0x3c589) = IO8(0x3c589) | 0x80;
+    BITS8(0x3c589).b7 = 1;
   }
   uVar1 = update_mode_indexed_state();
   extraout_r4 = (short)uVar1;
   if (((((IO8(0x3c589) & 0x80) == 0) || (extraout_r4 < 0)) || (0x2f < extraout_r4)) ||
      ((((IO8(0x3c4de) & 8) != 0 || ((IO8(0x3c4de) & 0x10) != 0)) ||
-      (((IO8(0x3c192) & 0x20) != 0 || ((IO8(0x3ce06) & 0x20) == 0)))))) {
+      (((BITS8(0x3c192).b5 != 0) || ((BITS8(0x3ce06).b5 == 0))))))) {
     IO8(0x3c6f7) = IO8(0x3c6f7) | 1;
   }
   else {

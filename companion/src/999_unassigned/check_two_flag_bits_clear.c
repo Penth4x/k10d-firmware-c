@@ -18,7 +18,7 @@ uint32_t check_two_flag_bits_clear(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  if (((IO8(0x3c066) & 1) == 0) && ((IO8(0x3c067) & 2) == 0)) {
+  if (((BITS8(0x3c066).b0 == 0)) && ((BITS8(0x3c067).b1 == 0))) {
     uVar1 = 1;
   }
   return uVar1;

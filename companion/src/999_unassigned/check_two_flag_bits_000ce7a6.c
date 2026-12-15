@@ -20,7 +20,7 @@ uint32_t check_two_flag_bits_000ce7a6(void)
   
   uVar2 = 1;
   bVar1 = IO8(0x1);
-  if (((bVar1 & 2) == 0) || ((IO8(0x3c330) & 2) != 0)) {
+  if (((bVar1 & 2) == 0) || ((BITS8(0x3c330).b1 != 0))) {
     uVar2 = 0;
   }
   return uVar2;

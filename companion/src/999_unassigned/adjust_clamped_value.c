@@ -23,14 +23,14 @@ int adjust_clamped_value(uint32_t param_x0)
   int iVar2;
   
   iVar1 = compute_position_delta(param_x0);
-  if ((IO8(0x3cb80) & 1) == 0) {
+  if ((BITS8(0x3cb80).b0 == 0)) {
     iVar2 = 0;
   }
   else {
     iVar2 = (int)(uint)IO16(0x3cc30) >> (IO8(0x3cd56) & 0x1f);
   }
-  if ((((IO8(0x3ce01) & 1) == 0) && ((IO8(0x3ce02) & 4) != 0)) ||
-     (((IO8(0x3ce01) & 1) != 0 && ((IO8(0x3ce02) & 0x10) != 0)))) {
+  if ((((IO8(0x3ce01) & 1) == 0) && ((BITS8(0x3ce02).b2 != 0))) ||
+     (((IO8(0x3ce01) & 1) != 0 && ((BITS8(0x3ce02).b4 != 0))))) {
     IO16(0x3cd50) = IO16(0x3cd50) + (short)iVar1;
     if (0x7fff < IO16(0x3cd50)) {
       IO16(0x3cd50) = 0x7fff;

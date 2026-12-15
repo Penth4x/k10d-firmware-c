@@ -21,7 +21,7 @@ void update_timer_state_flags_000d2222(void)
 {
   uint uVar1;
   
-  if (((IO8(0x3ce02) & 0x10) == 0) || (IO8(0x3cd5c) < '\x1a')) {
+  if (((BITS8(0x3ce02).b4 == 0)) || (IO8(0x3cd5c) < '\x1a')) {
     if (((IO8(0x3ce02) & 0x20) != 0) && (IO8(0x3cd5c) < '\x04')) {
       IO16(0x3cd50) = IO16(0x3cd54);
       IO8(0x3cd5c) = '\0';

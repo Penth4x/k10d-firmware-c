@@ -24,15 +24,13 @@ uint32_t clear_flag_and_reset_state(void)
   bool bVar4;
   
   uVar3 = 1;
-  if ((IO8(0x3c193) & 0x80) == 0) {
+  if ((BITS8(0x3c193).b7 == 0)) {
     uVar3 = 0;
   }
   else {
     bVar1 = IO8(0x3c193) & 0x7f;
-    bVar2 = IO8(0xb);
-    IO8(0xb) = bVar2 & 0xfe;
-    bVar2 = IO8(0xb);
-    IO8(0xb) = bVar2 & 0xfd;
+    BITS8(0xb).b0 = 0;
+    BITS8(0xb).b1 = 0;
     IO16(0x13e) = 0x200;
     bVar2 = IO8(0x13e);
     IO8(0x13e) = bVar2 & 0x7f;
@@ -45,10 +43,8 @@ uint32_t clear_flag_and_reset_state(void)
     }
   }
   bVar1 = IO8(0x3c193) & 0x7f;
-  bVar2 = IO8(0xb);
-  IO8(0xb) = bVar2 & 0xfe;
-  bVar2 = IO8(0xb);
-  IO8(0xb) = bVar2 & 0xfd;
+  BITS8(0xb).b0 = 0;
+  BITS8(0xb).b1 = 0;
   IO16(0x13e) = 0x200;
   bVar2 = IO8(0x13e);
   IO8(0x13e) = bVar2 & 0x7f;

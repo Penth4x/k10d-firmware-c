@@ -22,7 +22,7 @@ int dispatch_state_machine_step(int param_1)
   int iVar1;
   undefined4 uVar2;
   
-  if ((IO8(0x3ce00) & 0x80) == 0) {
+  if ((BITS8(0x3ce00).b7 == 0)) {
     iVar1 = compute_and_dispatch_flag();
     if (iVar1 == 0) {
       param_1 = 0;
@@ -36,11 +36,11 @@ int dispatch_state_machine_step(int param_1)
     }
     else if (((IO8(0x3ce00) & 0x40) == 0) || ((IO8(0x3ce00) & 0x20) != 0)) {
       param_1 = 0;
-      if (((IO8(0x3c128) & 0x80) != 0) && ((IO8(0x3f281) & 1) != 0)) {
-        if ((IO8(0x3c12f) & 0x80) == 0) {
+      if (((BITS8(0x3c128).b7 != 0)) && ((BITS8(0x3f281).b0 != 0))) {
+        if ((BITS8(0x3c12f).b7 == 0)) {
           uVar2 = 0;
-          if ((((IO8(0x3ce07) & 0x10) != 0) && ((IO8(0x3f281) & 2) != 0)) &&
-             ((IO8(0x3ce01) & 1) == 0)) {
+          if ((((IO8(0x3ce07) & 0x10) != 0) && ((BITS8(0x3f281).b1 != 0))) &&
+             ((BITS8(0x3ce01).b0 == 0))) {
             uVar2 = 1;
           }
           param_1 = check_flag_and_clear_bit(uVar2);

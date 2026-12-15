@@ -31,7 +31,7 @@ void update_two_signed_offsets(int param_1)
   uVar3 = IO8(0x3cbd4);
   bVar2 = IO8(0x3cb9b);
   uVar1 = IO8(0x3cb80);
-  if ((IO8(0x3cbef) & 0x20) != 0) {
+  if ((BITS8(0x3cbef).b5 != 0)) {
     IO8(0x3cb80) = 0;
     IO8(0x3cbd4) = 0;
     populate_global_state_from_index(param_1);

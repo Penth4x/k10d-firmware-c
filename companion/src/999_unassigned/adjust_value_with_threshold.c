@@ -30,10 +30,10 @@ void adjust_value_with_threshold(void)
   uint uVar7;
   
   uVar1 = IO16(0x3ce24);
-  if (((IO8(0x3ce05) & 1) != 0) && ((IO8(0x3ce05) & 0x10) != 0)) {
+  if (((BITS8(0x3ce05).b0 != 0)) && ((BITS8(0x3ce05).b4 != 0))) {
     uVar7 = (uint)IO16(0x3cc6a);
     uVar5 = (uint)IO16(0x3ce18);
-    if ((IO8(0x3ce05) & 2) != 0) {
+    if ((BITS8(0x3ce05).b1 != 0)) {
       if (IO16(0x3ce38) < 0) {
         uVar5 = uVar5 + (int)IO16(0x3ce38);
         if ((int)uVar5 < 0) {
@@ -47,7 +47,7 @@ void adjust_value_with_threshold(void)
     uVar3 = compute_clamped_delta_value(IO16(0x3ce30),uVar5);
     uVar6 = (ushort)uVar3;
     uVar1 = uVar6;
-    if ((IO8(0x3c128) & 0x40) == 0) {
+    if ((BITS8(0x3c128).b6 == 0)) {
       uVar2 = (uint)IO16(0x3ce1c);
       iVar4 = FUN_000d1cf8(uVar5,(uint)IO16(0x3ce30),uVar3);
       uVar5 = (uVar2 - uVar7) - iVar4;
@@ -68,7 +68,7 @@ void adjust_value_with_threshold(void)
       uVar1 = IO16(0x5a);
       if (((uVar1 <= uVar5) || (200 < IO16(0x3ce22))) || (uVar1 = IO16(0x3ce24), IO16(0x3ce24) == 0)
          ) {
-        if ((IO8(0x3ce05) & 2) == 0) {
+        if ((BITS8(0x3ce05).b1 == 0)) {
           IO16(0x3ce36) = IO16(0x3ce30);
           IO16(0x3ce30) = uVar6;
         }

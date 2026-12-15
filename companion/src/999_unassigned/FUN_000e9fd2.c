@@ -13,7 +13,7 @@ uint32_t FUN_000e9fd2(uint32_t param_1)
   
   clear_interrupt_flags_and_update_counters();
   update_bitmask_status_byte(6,param_1);
-  if ((IO8(0x3c023) & 0x40) == 0) {
+  if ((BITS8(0x3c023).b6 == 0)) {
     uVar1 = reverse_bits_in_word(0);
   }
   else {

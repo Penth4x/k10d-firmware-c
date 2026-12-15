@@ -8,7 +8,7 @@
 
 void FUN_000ced86(void)
 {
-  if ((IO8(0x3c334) & 8) != 0) {
+  if ((BITS8(0x3c334).b3 != 0)) {
     conditional_call_two_routines();
     IO8(0x3c334) = IO8(0x3c334) & 0xf7;
     call_single_argument_function_000d6234();

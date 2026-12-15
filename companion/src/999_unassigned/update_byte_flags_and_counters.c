@@ -25,18 +25,15 @@ void update_byte_flags_and_counters(uint16_t param_1)
   if (IO16(0x3ce24) < 0xf) {
     IO16(0x3ce24) = 0xf;
   }
-  bVar2 = IO8(0xd7);
-  IO8(0xd7) = bVar2 | 0x10;
+  BITS8(0xd7).b4 = 1;
   IO16(0xd4) = param_1;
   sVar1 = IO16(0xd4);
   IO16(0xe6) = sVar1 + IO16(0x3ce24);
   IO16(0xe4) = IO16(0x3ce2a);
-  bVar2 = IO8(0xef);
-  IO8(0xef) = bVar2 & 0xbf;
-  if (((IO8(0x3ce01) & 2) == 0) ||
-     (bVar2 = IO8(0xef), IO8(0xef) = bVar2 & 0x7f, (IO8(0x3ce01) & 4) != 0)) {
-    bVar2 = IO8(0xef);
-    IO8(0xef) = bVar2 | 2;
+  BITS8(0xef).b6 = 0;
+  if (((BITS8(0x3ce01).b1 == 0)) ||
+     (bVar2 = IO8(0xef), IO8(0xef) = bVar2 & 0x7f, (BITS8(0x3ce01).b2 != 0))) {
+    BITS8(0xef).b1 = 1;
     bVar2 = IO8(0xd7);
     IO8(0xd7) = bVar2 & 0xef;
   }

@@ -25,8 +25,8 @@ void dispatch_state_update(int param_1)
   undefined4 uVar1;
   uint uVar2;
   
-  if ((((IO8(0x3c58a) & 0x20) == 0) || (param_1 < 1)) &&
-     (((IO8(0x3c58a) & 0x10) == 0 || (-1 < param_1)))) {
+  if ((((BITS8(0x3c58a).b5 == 0)) || (param_1 < 1)) &&
+     (((BITS8(0x3c58a).b4 == 0) || (-1 < param_1)))) {
     if (IO8(0x3c3ac) == '\0') {
       adjust_scroll_offset(__frv_reg_unset(4));
     }

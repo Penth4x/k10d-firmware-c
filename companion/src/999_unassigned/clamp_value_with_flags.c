@@ -18,13 +18,13 @@ int clamp_value_with_flags(int param_1)
 {
   int iVar1;
   
-  if ((IO8(0x3c4d4) & 0x10) == 0) {
+  if ((BITS8(0x3c4d4).b4 == 0)) {
     if (IO8(0x3c3ac) == '\0') {
       iVar1 = clamp_value_to_range_000f4a34(__frv_reg_unset(4));
     }
     else if (((IO8(0x3c575) < IO8(0x3c576)) && (param_1 <= (int)(uint)IO8(0x3c576))) ||
             ((IO8(0x3c576) <= IO8(0x3c575) && (param_1 <= (int)(uint)IO8(0x3c575))))) {
-      IO8(0x3c4d0) = IO8(0x3c4d0) | 4;
+      BITS8(0x3c4d0).b2 = 1;
       iVar1 = clamp_value_to_range_000f4a34(IO8(0x3c575));
     }
     else {

@@ -43,7 +43,7 @@ void wait_for_flag_with_timeout_000ea3d4(void)
   }
   IO16(0x56) = 0;
   clear_bit_3_of_global_a();
-  IO8(0x3c1eb) = IO8(0x3c1eb) & 0xef;
+  BITS8(0x3c1eb).b4 = 0;
   copy_and_send_two_values();
   return;
 }

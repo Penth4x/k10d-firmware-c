@@ -21,12 +21,12 @@ void update_two_byte_counter(void)
   
   bVar1 = false;
   write_nibble_to_ram_region(0x13);
-  if ((IO8(0x3c1f4) & 1) == 0) {
-    if ((IO8(0x3c003) & 0x20) == 0) {
+  if ((BITS8(0x3c1f4).b0 == 0)) {
+    if ((BITS8(0x3c003).b5 == 0)) {
       IO8(0x3c1f4) = IO8(0x3c1f4) + 1;
     }
   }
-  else if ((IO8(0x3c003) & 0x20) != 0) {
+  else if ((BITS8(0x3c003).b5 != 0)) {
     if (IO8(0x3c1f5) == '\0') {
       IO8(0x3c1f4) = IO8(0x3c1f4) + 1;
     }

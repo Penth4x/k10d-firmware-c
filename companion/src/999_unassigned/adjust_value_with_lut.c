@@ -22,7 +22,7 @@ void adjust_value_with_lut(int param_1)
   uint uVar3;
   uint uVar4;
   
-  if ((IO8(0x3f324) & 0x80) == 0) {
+  if ((BITS8(0x3f324).b7 == 0)) {
     uVar4 = 0x40;
   }
   else {

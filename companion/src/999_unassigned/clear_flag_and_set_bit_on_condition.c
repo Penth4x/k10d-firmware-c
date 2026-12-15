@@ -19,14 +19,12 @@ void clear_flag_and_set_bit_on_condition(void)
 {
   byte bVar1;
   
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
-    bVar1 = IO8(0x403);
-    IO8(0x403) = bVar1 & 0xef;
-    bVar1 = IO8(0x503);
-    IO8(0x503) = bVar1 | 0x10;
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
+    BITS8(0x403).b4 = 0;
+    BITS8(0x503).b4 = 1;
     bVar1 = IO8(0x8);
     if ((bVar1 & 2) != 0) {
-      IO8(0x3c130) = IO8(0x3c130) | 0x80;
+      BITS8(0x3c130).b7 = 1;
       update_status_byte_and_send_000e1af0();
     }
   }

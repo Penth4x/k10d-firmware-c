@@ -19,8 +19,7 @@ void FUN_000d850e(void)
   while ((bVar1 & 8) != 0) {
     bVar1 = IO8(0x4);
   }
-  bVar1 = IO8(0x13e);
-  IO8(0x13e) = bVar1 & 0x7f;
+  BITS8(0x13e).b7 = 0;
   busy_wait_on_mode_flag(4);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;

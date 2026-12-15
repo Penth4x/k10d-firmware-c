@@ -44,7 +44,7 @@ void initialize_global_state(void)
   IO16(0xee) = 0;
   IO16(0xec) = 0;
   IO8(0xe3) = 0;
-  if ((IO8(0x3c05d) & 0x40) == 0) {
+  if ((BITS8(0x3c05d).b6 == 0)) {
     IO16(0x126) = 0;
     IO16(0x12e) = 0;
     IO16(0x136) = 0;

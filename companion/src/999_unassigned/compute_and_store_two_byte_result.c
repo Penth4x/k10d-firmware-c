@@ -24,13 +24,13 @@ void compute_and_store_two_byte_result(void)
   undefined1 uVar3;
   
   uVar3 = IO8(0x3c571);
-  if ((IO8(0x3c58b) & 1) == 0) {
+  if ((BITS8(0x3c58b).b0 == 0)) {
     uVar3 = 0xa4;
   }
   uVar1 = clamp_value_with_offset(uVar3);
   uVar2 = FUN_000c66b0(uVar1);
-  if ((IO8(0x3c58a) & 4) == 0) {
-    if ((IO8(0x3c58a) & 8) != 0) {
+  if ((BITS8(0x3c58a).b2 == 0)) {
+    if ((BITS8(0x3c58a).b3 != 0)) {
       IO8(0x3c4d7) = IO8(0x3c4d7) | 0x40;
       uVar1 = clamp_value_and_set_flags_000c6682(uVar2,0x1c,uVar3);
     }

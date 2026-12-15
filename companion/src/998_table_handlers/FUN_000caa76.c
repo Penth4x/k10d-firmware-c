@@ -9,12 +9,12 @@
 void FUN_000caa76(void)
 {
   IO8(0x3c3ff) = IO8(0x3c284);
-  if ((IO8(0x3c284) == '\0') || ((IO8(0x3c391) & 2) == 0)) {
-    IO8(0x3c4dd) = IO8(0x3c4dd) & 0xfe;
+  if ((IO8(0x3c284) == '\0') || ((BITS8(0x3c391).b1 == 0))) {
+    BITS8(0x3c4dd).b0 = 0;
   }
   else {
-    IO8(0x3c4dd) = IO8(0x3c4dd) | 1;
+    BITS8(0x3c4dd).b0 = 1;
   }
-  IO8(0x3c41d) = IO8(0x3c41d) & 0xf7;
+  BITS8(0x3c41d).b3 = 0;
   return;
 }

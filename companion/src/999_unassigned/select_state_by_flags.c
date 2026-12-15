@@ -19,12 +19,12 @@ uint32_t select_state_by_flags(void)
   undefined4 uVar1;
   
   uVar1 = 1;
-  if ((IO8(0x3c127) & 1) == 0) {
-    if ((IO8(0x3c127) & 8) == 0) {
+  if ((BITS8(0x3c127).b0 == 0)) {
+    if ((BITS8(0x3c127).b3 == 0)) {
       if (((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 4) == 0)) {
         uVar1 = 4;
       }
-      else if ((IO8(0x3c126) & 2) == 0) {
+      else if ((BITS8(0x3c126).b1 == 0)) {
         uVar1 = 2;
       }
       else {

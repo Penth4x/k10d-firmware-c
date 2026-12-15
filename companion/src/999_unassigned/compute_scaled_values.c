@@ -22,7 +22,7 @@ void compute_scaled_values(void)
 {
   IO16(0x3f544) = 0x1498;
   IO16(0x3f546) = 0x1498;
-  if ((IO8(0x3c127) & 8) == 0) {
+  if ((BITS8(0x3c127).b3 == 0)) {
     if ((IO8(0x3c80f) & 3) == 0) {
       IO16(0x3f544) = 0xa4c;
       IO16(0x3f546) = 0xa4c;
@@ -32,7 +32,7 @@ void compute_scaled_values(void)
       IO16(0x3f546) = 0x1ee4;
     }
   }
-  if (((IO8(0x3f362) & 0x10) != 0) && ((IO8(0x3c805) & 0x40) != 0)) {
+  if (((BITS8(0x3f362).b4 != 0)) && ((BITS8(0x3c805).b6 != 0))) {
     IO16(0x3f544) = 0x10d;
     IO16(0x3f546) = 0x100;
   }

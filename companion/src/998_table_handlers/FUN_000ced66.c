@@ -8,7 +8,7 @@
 
 void FUN_000ced66(void)
 {
-  if ((IO8(0x3c334) & 4) != 0) {
+  if ((BITS8(0x3c334).b2 != 0)) {
     clamp_product_to_16bit_000d1ef8();
     IO8(0x3c334) = IO8(0x3c334) & 0xfb;
     FUN_000d622a();

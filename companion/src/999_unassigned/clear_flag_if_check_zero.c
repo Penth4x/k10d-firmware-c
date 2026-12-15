@@ -24,8 +24,7 @@ void clear_flag_if_check_zero(void)
   if (iVar2 == 0) {
     bVar1 = IO8(0x5);
     IO8(0x5) = bVar1 | 0x18;
-    bVar1 = IO8(0xef);
-    IO8(0xef) = bVar1 & 0xfd;
+    BITS8(0xef).b1 = 0;
     IO8(0x3ce21) = 100;
     bVar1 = IO8(0xf);
     IO8(0xf) = bVar1 & 0xf7;

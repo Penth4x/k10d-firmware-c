@@ -21,7 +21,7 @@ void fill_two_entry_blocks(uint16_t *param_1)
   undefined2 uVar1;
   undefined2 *puVar2;
   
-  IO8(0x3cbd4) = IO8(0x3cbd4) & 0xfd;
+  BITS8(0x3cbd4).b1 = 0;
   IO8(0x3cc94) = 0;
   uVar1 = sum_absolute_diffs_of_two_arrays(0);
   *param_1 = uVar1;
@@ -40,6 +40,6 @@ void fill_two_entry_blocks(uint16_t *param_1)
   uVar1 = sum_absolute_diffs_of_two_arrays(0xffffffff);
   puVar2[2] = uVar1;
   iterate_and_store_values(puVar2 + 3);
-  IO8(0x3cbd4) = IO8(0x3cbd4) & 0xfd;
+  BITS8(0x3cbd4).b1 = 0;
   return;
 }

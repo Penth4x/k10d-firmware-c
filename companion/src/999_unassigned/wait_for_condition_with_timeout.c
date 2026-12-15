@@ -31,7 +31,7 @@ void wait_for_condition_with_timeout(void)
     IO16(0x3c1e0) = IO16(0x3c1e0) + -1;
     bVar1 = IO8(0xcf);
     while ((bVar1 & 4) == 0) {
-      if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+      if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) &&
          (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;

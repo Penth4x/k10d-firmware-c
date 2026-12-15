@@ -30,7 +30,7 @@ void update_two_counter_deltas(void)
   cVar2 = IO8(0xb2);
   IO8(0x3c044) = (signed char)(cVar2 - IO8(0x3c04f)) / '\x02';
   if ((IO8(0x3c043) != '\0') || (IO8(0x3c044) != '\0')) {
-    IO8(0x3c021) = IO8(0x3c021) | 0x20;
+    BITS8(0x3c021).b5 = 1;
   }
   cVar2 = IO8(0xb3);
   if (IO8(0x3c04e) != cVar2) {
@@ -41,10 +41,8 @@ void update_two_counter_deltas(void)
     else {
       bVar1 = IO8(0x3);
       if (((bVar1 & 4) != 0) && (bVar1 = IO8(0x3), (bVar1 & 8) != 0)) {
-        bVar1 = IO8(0xb7);
-        IO8(0xb7) = bVar1 & 0x7f;
-        bVar1 = IO8(0xb5);
-        IO8(0xb5) = bVar1 & 0xf7;
+        BITS8(0xb7).b7 = 0;
+        BITS8(0xb5).b3 = 0;
         bVar1 = IO8(0xb7);
         IO8(0xb7) = bVar1 | 0x80;
         IO8(0x3c043) = '\0';
@@ -61,10 +59,8 @@ void update_two_counter_deltas(void)
     else {
       bVar1 = IO8(0x3);
       if (((bVar1 & 0x20) != 0) && (bVar1 = IO8(0x3), (bVar1 & 0x40) != 0)) {
-        bVar1 = IO8(0xbb);
-        IO8(0xbb) = bVar1 & 0x7f;
-        bVar1 = IO8(0xb9);
-        IO8(0xb9) = bVar1 & 0xf7;
+        BITS8(0xbb).b7 = 0;
+        BITS8(0xb9).b3 = 0;
         bVar1 = IO8(0xbb);
         IO8(0xbb) = bVar1 | 0x80;
         IO8(0x3c044) = '\0';

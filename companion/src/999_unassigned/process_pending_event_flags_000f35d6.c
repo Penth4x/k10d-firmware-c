@@ -21,7 +21,7 @@
 void process_pending_event_flags_000f35d6(void)
 
 {
-  if ((IO8(0x3c4d6) & 1) == 0) {
+  if ((BITS8(0x3c4d6).b0 == 0)) {
     compute_state_flag_from_bits();
     check_timer_state_flags();
     copy_dat_values_by_mode();
@@ -47,7 +47,7 @@ void process_pending_event_flags_000f35d6(void)
     if ((IO8(0x3c412) & 0x20) != 0) {
       copy_dat_0003c46c_to_0003c46b();
     }
-    if ((IO8(0x3c415) & 0x80) != 0) {
+    if ((BITS8(0x3c415).b7 != 0)) {
       IO8(0x3c444) = IO8(0x3c3bc);
     }
     if ((IO8(0x3c417) & 1) != 0) {
@@ -101,13 +101,13 @@ void process_pending_event_flags_000f35d6(void)
     if ((IO8(0x3c418) & 0x40) != 0) {
       select_and_store_result();
     }
-    if ((IO8(0x3c41a) & 4) != 0) {
+    if ((BITS8(0x3c41a).b2 != 0)) {
       FUN_000f3e40();
     }
-    if ((IO8(0x3c41a) & 8) != 0) {
+    if ((BITS8(0x3c41a).b3 != 0)) {
       FUN_000f3fa0();
     }
-    if ((IO8(0x3c41b) & 0x40) != 0) {
+    if ((BITS8(0x3c41b).b6 != 0)) {
       IO8(0x3c468) = IO8(0x3c469);
       compute_state_flag_from_bits();
     }
@@ -122,7 +122,7 @@ void process_pending_event_flags_000f35d6(void)
     IO8(0x3c41a) = 0;
     IO8(0x3c41b) = 0;
     IO8(0x3c41c) = 0;
-    IO8(0x3c4d6) = IO8(0x3c4d6) | 0x10;
+    BITS8(0x3c4d6).b4 = 1;
     clear_flag_bits_if_condition_met_000f4184();
   }
   if (IO8(0x3c447) != IO8(0x3c448)) {

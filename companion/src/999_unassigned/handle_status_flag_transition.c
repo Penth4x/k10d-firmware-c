@@ -20,7 +20,7 @@ void handle_status_flag_transition(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3c181) & 0x40) == 0) {
+  if ((BITS8(0x3c181).b6 == 0)) {
     if (((((IO8(0x3c589) & 0x40) != 0) && (IO8(0x3c493) == '\x15')) &&
         (FUN_000ec718(), (IO8(0x3c396) & 0x10) == 0)) && ((IO8(0x3f3e1) & 0x40) == 0)) {
       bVar1 = IO8(0x4f);
@@ -33,7 +33,7 @@ void handle_status_flag_transition(void)
     }
   }
   else {
-    if (((IO8(0x3c589) & 1) != 0) && ((IO8(0x3c1ec) & 4) == 0)) {
+    if (((BITS8(0x3c589).b0 != 0)) && ((BITS8(0x3c1ec).b2 == 0))) {
       dispatch_event_by_code_000da3b8();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         bVar1 = IO8(0x4f);
@@ -48,7 +48,7 @@ void handle_status_flag_transition(void)
         FUN_000d5642(1);
       }
     }
-    IO8(0x3c00c) = IO8(0x3c00c) & 0xf7;
+    BITS8(0x3c00c).b3 = 0;
     write_masked_field_and_call_two_routines(0xb,IO8(0x3c00c));
     if ((IO8(0x3c588) & 0x20) == 0) {
       if (IO8(0x3c493) == '\x15') {

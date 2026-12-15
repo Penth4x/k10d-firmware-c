@@ -17,9 +17,9 @@
 void update_flag_bits_0x20_and_0x20(void)
 
 {
-  IO8(0x3c581) = IO8(0x3c581) & 0xdf;
-  if (((IO8(0x3c129) & 1) != 0) || (((IO8(0x3c129) & 1) == 0 && (IO8(0x3c579) < 0xf)))) {
-    IO8(0x3c581) = IO8(0x3c581) | 0x20;
+  BITS8(0x3c581).b5 = 0;
+  if (((BITS8(0x3c129).b0 != 0)) || (((BITS8(0x3c129).b0 == 0) && (IO8(0x3c579) < 0xf)))) {
+    BITS8(0x3c581).b5 = 1;
   }
   return;
 }

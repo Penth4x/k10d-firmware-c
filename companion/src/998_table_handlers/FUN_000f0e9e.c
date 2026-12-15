@@ -14,7 +14,7 @@ void FUN_000f0e9e(void)
   IO8(0x3c2cd) = 0;
   IO8(0x3c2ce) = 0;
   IO8(0x3c2cf) = 0;
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     poll_input_and_fill_buffer(0x82,0x21,(void *)&DAT_0003c160,6);
     IO8(0x3c2ca) = IO8(0x3c160);
     IO8(0x3c2cb) = IO8(0x3c161);

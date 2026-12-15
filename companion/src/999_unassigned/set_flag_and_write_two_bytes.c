@@ -18,8 +18,7 @@ void set_flag_and_write_two_bytes(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xf);
-  IO8(0xf) = bVar1 | 8;
+  BITS8(0xf).b3 = 1;
   bVar1 = IO8(0xf);
   IO8(0xf) = bVar1 & 0xef;
   IO8(0x96) = 0xff;

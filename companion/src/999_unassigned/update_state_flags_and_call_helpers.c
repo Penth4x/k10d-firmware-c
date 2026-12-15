@@ -26,18 +26,18 @@ void update_state_flags_and_call_helpers(void)
   
   bVar1 = IO8(0x3f258) & 3;
   bVar2 = IO8(0x3f258) & 3;
-  IO8(0x3cb9b) = IO8(0x3cb9b) & 0x7f;
+  BITS8(0x3cb9b).b7 = 0;
   IO8(0x3cd2c) = IO8(0x3cd2c) & 0xf8;
-  if (((((IO8(0x3f25a) & 8) != 0) && ((IO8(0x3cbd3) & 0xf) != 0)) &&
-      (((IO8(0x3ce06) & 8) == 0 || ((IO8(0x3ce06) & 4) == 0)))) || ((IO8(0x3f25a) & 0x10) != 0)) {
+  if (((((BITS8(0x3f25a).b3 != 0)) && ((IO8(0x3cbd3) & 0xf) != 0)) &&
+      (((BITS8(0x3ce06).b3 == 0) || ((BITS8(0x3ce06).b2 == 0))))) || ((BITS8(0x3f25a).b4 != 0))) {
     reverse_ushort_array_in_place(1,IO32(0x3cc88),0x6f8);
     reverse_ushort_array_in_place(1,IO32(0x3cc8c),0x6f8);
     IO8(0x3cd2c) = IO8(0x3cd2c) | 3;
   }
   if (bVar1 != 0) {
-    IO8(0x3cbb7) = IO8(0x3cbb7) | 1;
-    if ((((2 < (IO8(0x3cbd3) & 0xf)) && ((IO8(0x3ce01) & 0x20) == 0)) &&
-        ((IO8(0x3f25a) & 0x40) != 0)) || ((IO8(0x3f25a) & 0x80) != 0)) {
+    BITS8(0x3cbb7).b0 = 1;
+    if ((((2 < (IO8(0x3cbd3) & 0xf)) && ((BITS8(0x3ce01).b5 == 0))) &&
+        ((BITS8(0x3f25a).b6 != 0))) || ((BITS8(0x3f25a).b7 != 0))) {
       shift_and_accumulate_short_array((int)(1),(ushort *)(IO32(0x3cc88)));
       shift_and_accumulate_short_array((int)(1),(ushort *)(IO32(0x3cc8c)));
       IO8(0x3cd2c) = IO8(0x3cd2c) | 5;
@@ -46,14 +46,14 @@ void update_state_flags_and_call_helpers(void)
     shift_and_average_ushort_array((int)(1),(ushort *)(IO32(0x3cc8c)));
     IO8(0x3cd2c) = IO8(0x3cd2c) | 5;
   }
-  if (((IO8(0x3ce01) & 0x20) == 0) && (1 < (IO8(0x3cbd3) & 0xf))) {
+  if (((BITS8(0x3ce01).b5 == 0)) && (1 < (IO8(0x3cbd3) & 0xf))) {
     if (1 < bVar2) {
-      IO8(0x3cbb7) = IO8(0x3cbb7) | 2;
+      BITS8(0x3cbb7).b1 = 1;
       shift_and_average_ushort_array((int)(2),(ushort *)(IO32(0x3cc88)));
       shift_and_average_ushort_array((int)(2),(ushort *)(IO32(0x3cc8c)));
     }
-    if ((((IO8(0x3ce06) & 8) == 0) && (2 < (IO8(0x3cbd3) & 0xf))) && (2 < bVar2)) {
-      IO8(0x3cbb7) = IO8(0x3cbb7) | 4;
+    if ((((BITS8(0x3ce06).b3 == 0)) && (2 < (IO8(0x3cbd3) & 0xf))) && (2 < bVar2)) {
+      BITS8(0x3cbb7).b2 = 1;
       shift_and_average_ushort_array((int)(4),(ushort *)(IO32(0x3cc88)));
       shift_and_average_ushort_array((int)(4),(ushort *)(IO32(0x3cc8c)));
     }

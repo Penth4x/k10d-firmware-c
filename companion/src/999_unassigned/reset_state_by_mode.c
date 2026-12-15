@@ -26,7 +26,7 @@ int reset_state_by_mode(uint16_t param_1,int param_2)
   
   sStack_1e = 4;
   IO8(0x3c25a) = (undefined1)param_1;
-  if ((IO8(0x3f3f2) & 1) == 0) {
+  if ((BITS8(0x3f3f2).b0 == 0)) {
     if ((param_2 == 0) || (param_2 == 1)) {
       IO8(0x3c24d) = IO8(0x3c24c);
       IO8(0x3c24c) = 4;
@@ -40,7 +40,7 @@ int reset_state_by_mode(uint16_t param_1,int param_2)
     IO8(0x3c257) = 0;
     IO8(0x3c252) = '\0';
     IO8(0x3c253) = '\0';
-    IO8(0x3c00b) = IO8(0x3c00b) | 0x80;
+    BITS8(0x3c00b).b7 = 1;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
     if (param_2 == 0) {
       IO8(0x3c25b) = 0;
@@ -55,20 +55,20 @@ int reset_state_by_mode(uint16_t param_1,int param_2)
       IO8(0x3c25b) = 2;
       wait_and_update_state_flags();
     }
-    if ((IO8(0x3c02b) & 0x80) == 0) {
+    if ((BITS8(0x3c02b).b7 == 0)) {
       dispatch_state_transition_000ed122(param_2);
       IO8(0x3c251) = IO8(0x3ce0a) - IO8(0x3c02d);
-      if ((IO8(0x3c066) & 1) == 0) {
+      if ((BITS8(0x3c066).b0 == 0)) {
         IO8(0x3c252) = '\x02';
         IO8(0x3c253) = '\x02';
       }
-      if ((((IO8(0x3c022) & 0x20) != 0) && ((IO8(0x3c036) & 1) == 0)) && ((IO8(0x3c066) & 1) == 0))
+      if ((((BITS8(0x3c022).b5 != 0)) && ((BITS8(0x3c036).b0 == 0))) && ((BITS8(0x3c066).b0 == 0)))
       {
         IO8(0x3c252) = IO8(0x3c252) + -1;
         IO8(0x3c253) = IO8(0x3c253) + -1;
       }
     }
-    IO8(0x3c00b) = IO8(0x3c00b) & 0x7f;
+    BITS8(0x3c00b).b7 = 0;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
     write_masked_field_and_call_two_routines(0xf,0);
     if ((param_2 == 0) || (param_2 == 2)) {
@@ -80,11 +80,11 @@ int reset_state_by_mode(uint16_t param_1,int param_2)
       cVar2 = IO8(0x3c229) + IO8(0x3c253);
       IO8(0x3c229) = cVar2 + -8;
       IO8(0x3c22a) = IO8(0x3c22a) + IO8(0x3c253) + -8;
-      if ((IO8(0x3c020) & 0x20) == 0) {
+      if ((BITS8(0x3c020).b5 == 0)) {
         IO8(0x3c228) = cVar1 + -0xb;
         IO8(0x3c229) = cVar2 + -0xb;
       }
-      if ((IO8(0x3c1ec) & 2) != 0) {
+      if ((BITS8(0x3c1ec).b1 != 0)) {
         IO8(0x3c228) = IO8(0x3c228) + -2;
         IO8(0x3c229) = IO8(0x3c229) + -2;
       }
@@ -99,11 +99,11 @@ int reset_state_by_mode(uint16_t param_1,int param_2)
       cVar2 = IO8(0x3c229) + IO8(0x3c252);
       IO8(0x3c229) = cVar2 + -7;
       IO8(0x3c22a) = IO8(0x3c22a) + IO8(0x3c252) + -7;
-      if ((IO8(0x3c020) & 0x20) == 0) {
+      if ((BITS8(0x3c020).b5 == 0)) {
         IO8(0x3c228) = cVar1 + -10;
         IO8(0x3c229) = cVar2 + -10;
       }
-      if ((IO8(0x3c1ec) & 2) != 0) {
+      if ((BITS8(0x3c1ec).b1 != 0)) {
         IO8(0x3c228) = IO8(0x3c228) + -2;
         IO8(0x3c229) = IO8(0x3c229) + -2;
       }

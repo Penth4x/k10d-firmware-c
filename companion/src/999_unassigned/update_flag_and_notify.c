@@ -18,11 +18,11 @@
 void update_flag_and_notify(void)
 
 {
-  if ((IO8(0x3c021) & 0x40) == 0) {
+  if ((BITS8(0x3c021).b6 == 0)) {
     IO8(0x3c00a) = IO8(0x3c00a) & 0xfd | 2;
   }
   else {
-    IO8(0x3c00a) = IO8(0x3c00a) & 0xfd;
+    BITS8(0x3c00a).b1 = 0;
   }
   write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a));
   return;

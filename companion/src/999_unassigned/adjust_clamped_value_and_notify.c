@@ -24,7 +24,7 @@ void adjust_clamped_value_and_notify(void)
   int iVar3;
   
   bVar1 = false;
-  if (((IO8(0x3c129) & 1) == 0) && ((IO8(0x3c582) & 4) == 0)) {
+  if (((BITS8(0x3c129).b0 == 0)) && ((BITS8(0x3c582).b2 == 0))) {
     iVar2 = clamp_offset_to_range(IO8(0x3c47d),IO8(0x3c480));
     iVar3 = 0;
     if (iVar2 != 0x40) {
@@ -34,22 +34,22 @@ void adjust_clamped_value_and_notify(void)
         iVar3 = -(uint)IO8(0x3c3ad);
       }
     }
-    if ((IO8(0x3c581) & 0x40) == 0) {
+    if ((BITS8(0x3c581).b6 == 0)) {
       if (bVar1) {
         IO8(0x3c566) = IO8(0x3c566) + (signed char)iVar3;
         if (IO8(0x3c3ae) < IO8(0x3c566)) {
           IO8(0x3c566) = IO8(0x3c3ae);
-          IO8(0x3c581) = IO8(0x3c581) | 4;
+          BITS8(0x3c581).b2 = 1;
         }
         if (IO8(0x3c566) < IO8(0x3c3ad)) {
           IO8(0x3c566) = IO8(0x3c3ad);
-          IO8(0x3c581) = IO8(0x3c581) | 8;
+          BITS8(0x3c581).b3 = 1;
         }
-        if ((IO8(0x3c4de) & 0x20) == 0) {
+        if ((BITS8(0x3c4de).b5 == 0)) {
           IO8(0x3c568) = IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569);
           IO8(0x3c56a) = (IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569)) - IO8(0x3c48d);
           IO8(0x3c56b) = (IO8(0x3c48a) + IO8(0x3c566) + IO8(0x3c569)) - IO8(0x3c48d);
-          if ((IO8(0x3c589) & 1) != 0) {
+          if ((BITS8(0x3c589).b0 != 0)) {
             IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
           }
         }

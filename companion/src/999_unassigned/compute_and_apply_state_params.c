@@ -25,13 +25,13 @@ void compute_and_apply_state_params(void)
   uint uVar2;
   uint uVar3;
   
-  IO8(0x3c4d0) = IO8(0x3c4d0) & 0xfb;
+  BITS8(0x3c4d0).b2 = 0;
   if (IO16(0x3c126) == 0) {
     iVar1 = 4;
   }
-  else if ((IO8(0x3c4d4) & 0x40) == 0) {
+  else if ((BITS8(0x3c4d4).b6 == 0)) {
     if ((IO16(0x3c126) & 1) == 0) {
-      if ((IO8(0x3c4d4) & 0x20) == 0) {
+      if ((BITS8(0x3c4d4).b5 == 0)) {
         if (((IO16(0x3c126) & 8) == 0) && ((IO16(0x3c126) & 4) == 0)) {
           iVar1 = 4;
         }
@@ -41,7 +41,7 @@ void compute_and_apply_state_params(void)
             iVar1 = 1;
           }
           else if ((((IO8(0x3c440) == '\x02') || (IO8(0x3c440) == '\x04')) &&
-                   (iVar1 = 1, (IO8(0x3c580) & 0x80) != 0)) && ((IO8(0x3c030) & 1) == 0)) {
+                   (iVar1 = 1, (BITS8(0x3c580).b7 != 0))) && ((BITS8(0x3c030).b0 == 0))) {
             iVar1 = 0;
           }
         }
@@ -57,8 +57,8 @@ void compute_and_apply_state_params(void)
   else {
     iVar1 = 2;
   }
-  IO8(0x3c4b6) = IO8(0x3c4b6) | 0x10;
-  if ((IO8(0x3c022) & 1) == 0) {
+  BITS8(0x3c4b6).b4 = 1;
+  if ((BITS8(0x3c022).b0 == 0)) {
     IO8(0x3c4d4) = IO8(0x3c4d4) & 0x6f;
     iVar1 = select_status_code_by_param(__frv_reg_unset(4));
   }

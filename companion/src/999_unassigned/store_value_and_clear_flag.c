@@ -19,7 +19,7 @@ void store_value_and_clear_flag(uint8_t param_1)
 
 {
   IO8(0x3c564) = param_1;
-  if ((IO8(0x3c4d2) & 8) != 0) {
+  if ((BITS8(0x3c4d2).b3 != 0)) {
     IO8(0x3c564) = compute_signed_offset_value_000c66f6(0);
     update_state_pointer();
     IO8(0x3c4d2) = IO8(0x3c4d2) & 0xf7;

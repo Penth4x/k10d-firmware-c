@@ -24,17 +24,13 @@ signed char retry_two_times_and_return_status(uint param_1)
   short sVar3;
   
   IO8(0x3c121) = (undefined1)param_1;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 2;
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xf7;
+  BITS8(0x0).b1 = 1;
+  BITS8(0x0).b3 = 0;
   sVar3 = 2;
   do {
     IO8(0x420) = 0;
-    bVar1 = IO8(0x400);
-    IO8(0x400) = bVar1 & 0xfb;
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 & 0xfd;
+    BITS8(0x400).b2 = 0;
+    BITS8(0x0).b1 = 0;
     busy_wait_on_mode_flag(0x50);
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 2;
@@ -45,10 +41,10 @@ signed char retry_two_times_and_return_status(uint param_1)
     if (IO8(0x3c122) == '\0') break;
   } while (sVar3 != 0);
   if (sVar3 == 0) {
-    IO8(0x3c123) = IO8(0x3c123) | 8;
+    BITS8(0x3c123).b3 = 1;
   }
   else {
-    IO8(0x3c123) = IO8(0x3c123) & 0xf7;
+    BITS8(0x3c123).b3 = 0;
   }
   if (param_1 < 0xf0) {
     iVar2 = poll_status_flag_and_set_ready();

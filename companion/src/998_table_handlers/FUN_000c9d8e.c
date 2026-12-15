@@ -10,7 +10,7 @@ void FUN_000c9d8e(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3f324) & 0x80) == 0) {
+  if ((BITS8(0x3f324).b7 == 0)) {
     bVar1 = 0x40;
   }
   else {
@@ -19,8 +19,8 @@ void FUN_000c9d8e(void)
   IO8(0x3c486) = IO8(0x3c285);
   if (IO8(0x3c285) == 0xff) {
     IO8(0x3c485) = IO8(0x3c3ad);
-    IO8(0x3c410) = IO8(0x3c410) | 0x40;
-    IO8(0x3c4db) = IO8(0x3c4db) | 0x10;
+    BITS8(0x3c410).b6 = 1;
+    BITS8(0x3c4db).b4 = 1;
   }
   else {
     if (IO8(0x3c285) < 0x20) {
@@ -32,10 +32,10 @@ void FUN_000c9d8e(void)
     if (bVar1 < IO8(0x3c485)) {
       IO8(0x3c485) = bVar1;
     }
-    IO8(0x3c410) = IO8(0x3c410) & 0xbf;
-    IO8(0x3c4db) = IO8(0x3c4db) & 0xef;
+    BITS8(0x3c410).b6 = 0;
+    BITS8(0x3c4db).b4 = 0;
   }
-  IO8(0x3c412) = IO8(0x3c412) | 4;
+  BITS8(0x3c412).b2 = 1;
   update_camera_state_flags();
   return;
 }

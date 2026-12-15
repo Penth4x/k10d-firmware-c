@@ -11,7 +11,7 @@ void FUN_000c97a8(void)
   byte bVar1;
   byte bVar2;
   
-  if ((IO8(0x3f324) & 0x80) == 0) {
+  if ((BITS8(0x3f324).b7 == 0)) {
     bVar2 = 0x40;
   }
   else {
@@ -44,8 +44,8 @@ void FUN_000c97a8(void)
   IO8(0x3c3ae) = IO8(0x3c295);
   if (IO8(0x3c286) == 0xff) {
     IO8(0x3c485) = IO8(0x3c294);
-    IO8(0x3c410) = IO8(0x3c410) | 0x40;
-    IO8(0x3c4db) = IO8(0x3c4db) | 0x10;
+    BITS8(0x3c410).b6 = 1;
+    BITS8(0x3c4db).b4 = 1;
   }
   else {
     if (IO8(0x3c286) < 0x20) {
@@ -57,8 +57,8 @@ void FUN_000c97a8(void)
     if (bVar2 < IO8(0x3c485)) {
       IO8(0x3c485) = bVar2;
     }
-    IO8(0x3c410) = IO8(0x3c410) & 0xbf;
-    IO8(0x3c4db) = IO8(0x3c4db) & 0xef;
+    BITS8(0x3c410).b6 = 0;
+    BITS8(0x3c4db).b4 = 0;
   }
   IO8(0x3c3af) = IO8(0x3c296);
   IO8(0x3c3b0) = IO8(0x3c297);
@@ -114,7 +114,7 @@ void FUN_000c97a8(void)
   }
   if (IO8(0x3c2b1) != 0xff) {
     IO8(0x3c44d) = IO8(0x3c2b1);
-    IO8(0x3c417) = IO8(0x3c417) | 0x20;
+    BITS8(0x3c417).b5 = 1;
   }
   IO8(0x3c454) = IO8(0x3c2b2);
   bVar2 = IO8(0x3c417) | 0x40;
@@ -125,11 +125,11 @@ void FUN_000c97a8(void)
   IO8(0x3c417) = bVar2;
   if (IO8(0x3c2b4) != 0xff) {
     IO8(0x3c45c) = IO8(0x3c2b4);
-    IO8(0x3c418) = IO8(0x3c418) | 1;
+    BITS8(0x3c418).b0 = 1;
   }
   if (IO8(0x3c2b5) != 0xff) {
     IO8(0x3c460) = IO8(0x3c2b5);
-    IO8(0x3c418) = IO8(0x3c418) | 2;
+    BITS8(0x3c418).b1 = 1;
   }
   IO8(0x3c476) = IO8(0x3c2b7);
   IO8(0x3c479) = IO8(0x3c2b9);
@@ -142,10 +142,10 @@ void FUN_000c97a8(void)
   IO8(0x3c418) = bVar2;
   if (IO8(0x3c2bd) != 0xff) {
     IO8(0x3c48c) = IO8(0x3c2bd);
-    IO8(0x3c418) = IO8(0x3c418) | 0x40;
+    BITS8(0x3c418).b6 = 1;
   }
   IO8(0x3c4a5) = IO8(0x3c2be);
-  IO8(0x3c418) = IO8(0x3c418) | 0x80;
+  BITS8(0x3c418).b7 = 1;
   IO8(0x3c3c7) = IO8(0x3c2bf);
   IO8(0x3c3c8) = IO8(0x3c2c0);
   IO8(0x3c419) = IO8(0x3c419) | 3;

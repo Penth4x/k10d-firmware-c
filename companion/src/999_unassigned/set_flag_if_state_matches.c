@@ -16,7 +16,7 @@ void set_flag_if_state_matches(void)
 
 {
   if ((IO8(0x3c110) & 0xf8) == 0x48) {
-    IO8(0x3c126) = IO8(0x3c126) | 8;
+    BITS8(0x3c126).b3 = 1;
   }
   return;
 }

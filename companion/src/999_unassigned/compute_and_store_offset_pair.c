@@ -30,17 +30,17 @@ void compute_and_store_offset_pair(void)
   int iVar4;
   ushort uVar5;
   
-  if (((IO8(0x3c004) & 2) == 0) || (IO16(0x3c57a) == 0)) {
+  if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
     iVar2 = clamp_value_and_set_flags_000c6682(IO8(0x3c572),IO8(0x3c570),IO8(0x3c571));
     uVar3 = clamp_value_and_set_flags_000c66c8(iVar2,IO8(0x3c572),IO8(0x3c573));
-    if (((IO8(0x3c193) & 1) != 0) && (((IO8(0x3c58b) & 2) != 0 && ((IO8(0x3c127) & 8) != 0)))) {
-      if ((IO8(0x3c101) & 0x20) == 0) {
+    if (((BITS8(0x3c193).b0 != 0)) && (((BITS8(0x3c58b).b1 != 0) && ((IO8(0x3c127) & 8) != 0)))) {
+      if ((BITS8(0x3c101).b5 == 0)) {
         iVar2 = update_mode_indexed_state();
       }
       else {
         iVar2 = -8;
       }
-      if ((IO8(0x3c589) & 1) == 0) {
+      if ((BITS8(0x3c589).b0 == 0)) {
         iVar4 = compute_clamped_offset_000c21d4(uVar3,1);
         iVar2 = ((iVar4 + -0x50) - iVar2) - (uint)DAT_000f9de4;
       }
@@ -53,7 +53,7 @@ void compute_and_store_offset_pair(void)
       }
       uVar3 = clamp_value_to_range_000c39b6(uVar3 + iVar2);
       iVar2 = clamp_value_and_set_flags_000c6682(uVar3,IO8(0x3c570),IO8(0x3c571));
-      if ((IO8(0x3c589) & 1) == 0) {
+      if ((BITS8(0x3c589).b0 == 0)) {
         if (IO8(0x3c56a) < 0x69) {
           iVar4 = uVar3 + iVar2 + -0x10;
           if (iVar4 < (int)(uint)IO16(0x3c562)) {
@@ -74,7 +74,7 @@ void compute_and_store_offset_pair(void)
     }
     uVar1 = IO16(0x3c562);
     uVar5 = (ushort)iVar2;
-    if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((IO8(0x3c589) & 0x20) == 0)))) {
+    if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((BITS8(0x3c589).b5 == 0))))) {
       uVar5 = (ushort)IO8(0x3c571);
     }
     IO8(0x3c565) = (undefined1)uVar3;
@@ -90,7 +90,7 @@ void compute_and_store_offset_pair(void)
   else {
     IO8(0x3c565) = compute_and_check_range();
     IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c565),IO8(0x3c570),IO8(0x3c571));
-    if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((IO8(0x3c589) & 0x20) == 0)))) {
+    if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((BITS8(0x3c589).b5 == 0))))) {
       IO8(0x3c564) = IO8(0x3c571);
     }
   }

@@ -21,11 +21,11 @@ void clear_bit_and_toggle_flag(void)
   
   bVar1 = IO8(0xd0);
   IO8(0xd0) = bVar1 & 0xdf;
-  if (((IO8(0x3ce04) & 0x20) == 0) || ((IO8(0x3ce04) & 0x40) != 0)) {
+  if (((BITS8(0x3ce04).b5 == 0)) || ((BITS8(0x3ce04).b6 != 0))) {
     clear_bits_and_shift_global();
   }
   else {
-    IO8(0x3ce04) = IO8(0x3ce04) | 0x40;
+    BITS8(0x3ce04).b6 = 1;
   }
   return;
 }

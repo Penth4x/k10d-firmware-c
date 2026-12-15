@@ -25,8 +25,7 @@ void clear_status_flag_bits_000cca22(void)
   IO8(0x3ce03) = 0;
   IO8(0x3ce04) = IO8(0x3ce04) & 0xf8;
   IO8(0x3ce06) = IO8(0x3ce06) & 0xf3;
-  bVar1 = IO8(0x5f);
-  IO8(0x5f) = bVar1 & 0xfb;
+  BITS8(0x5f).b2 = 0;
   bVar1 = IO8(0xd1);
   IO8(0xd1) = bVar1 & 0xdf;
   IO16(0xee) = 0;

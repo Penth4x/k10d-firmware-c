@@ -19,7 +19,7 @@ int compute_buffer_overflow_delta(void)
   int iVar1;
   
   iVar1 = 0;
-  if ((((IO8(0x3c129) & 1) != 0) && ((IO8(0x3c127) & 4) != 0)) && ((IO8(0x3c126) & 2) == 0)) {
+  if ((((BITS8(0x3c129).b0 != 0)) && ((BITS8(0x3c127).b2 != 0))) && ((BITS8(0x3c126).b1 == 0))) {
     if (IO8(0x3c560) + 0x4e < (int)(uint)IO8(0x3c576)) {
       iVar1 = 0;
     }

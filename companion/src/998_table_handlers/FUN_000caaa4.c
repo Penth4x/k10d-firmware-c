@@ -8,7 +8,7 @@
 
 void FUN_000caaa4(void)
 {
-  IO8(0x3c41d) = IO8(0x3c41d) | 0x10;
+  BITS8(0x3c41d).b4 = 1;
   IO8(0x3c40a) = (signed char)IO16(0x3c284);
   IO16(0x3f1be) = IO16(0x3f1be) + IO8(0x3c40a);
   check_and_run_two_routines(0x2df,IO16(0x3f1be));

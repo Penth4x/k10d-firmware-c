@@ -24,12 +24,12 @@ void update_status_flags_000cf38e(void)
   uint uVar2;
   int iVar3;
   
-  IO8(0x3cfd0) = IO8(0x3cfd0) & 0xfe;
+  BITS8(0x3cfd0).b0 = 0;
   bVar1 = IO8(0x3cf0e);
   if (IO8(0x3f1b2) == '\0') {
     if (IO16(0x3cd78) <= IO16(0x3f24e)) {
       if ((int)(uint)IO8(0x3f487) < (int)((uint)IO16(0x3f24e) - (uint)IO16(0x3cd78))) {
-        IO8(0x3cf0e) = IO8(0x3cf0e) | 0x40;
+        BITS8(0x3cf0e).b6 = 1;
       }
       bVar1 = IO8(0x3cf0e);
       if ((int)(uint)IO8(0x3f486) < (int)((uint)IO16(0x3f24e) - (uint)IO16(0x3cd78))) {
@@ -41,7 +41,7 @@ void update_status_flags_000cf38e(void)
     iVar3 = (uint)IO16(0x3cd78) - (uint)IO16(0x3f24e);
     if (IO16(0x3f24e) <= IO16(0x3cd78)) {
       if ((int)((uint)IO8(0x3f1b4) * 10 >> 4) < iVar3) {
-        IO8(0x3cfd0) = IO8(0x3cfd0) | 1;
+        BITS8(0x3cfd0).b0 = 1;
       }
       uVar2 = (uint)IO8(0x3f1b4) * 0xf >> 4;
       if (((int)uVar2 < iVar3) &&

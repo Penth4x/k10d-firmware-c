@@ -17,7 +17,7 @@ void clear_four_status_flags_000c51bc(void)
 
 {
   IO8(0x3c493) = 0xff;
-  IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
+  BITS8(0x3c4de).b4 = 0;
   IO8(0x3c588) = IO8(0x3c588) & 0x9f;
   IO8(0x3c181) = IO8(0x3c181) & 0x3f;
   return;

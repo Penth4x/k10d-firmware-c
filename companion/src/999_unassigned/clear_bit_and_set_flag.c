@@ -21,13 +21,12 @@ void clear_bit_and_set_flag(void)
   byte bVar1;
   
   configure_two_parameter_state(1,0);
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 & 0xef;
+  BITS8(0x403).b4 = 0;
   bVar1 = IO8(0x503);
   IO8(0x503) = bVar1 | 0x10;
   if ((IO8(0x3c122) != '\0') && ((IO8(0x3c122) == '\b' || (IO8(0x3c122) == '\t')))) {
     FUN_000e1798();
-    IO8(0x3c143) = IO8(0x3c143) | 0x40;
+    BITS8(0x3c143).b6 = 1;
   }
   return;
 }

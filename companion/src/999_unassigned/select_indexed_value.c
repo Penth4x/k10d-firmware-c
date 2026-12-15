@@ -18,10 +18,10 @@
 void select_indexed_value(void)
 
 {
-  if ((IO8(0x3c022) & 1) == 0) {
+  if ((BITS8(0x3c022).b0 == 0)) {
     IO8(0x3c4a3) = 0;
   }
-  else if ((IO8(0x3f327) & 2) == 0) {
+  else if ((BITS8(0x3f327).b1 == 0)) {
     IO8(0x3c4a3) = ((uint8_t *)&DAT_000fa120)[IO8(0x3c080) & 0xf];
   }
   else {

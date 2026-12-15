@@ -12,7 +12,7 @@ void FUN_000cc5a8(void)
   int iVar1;
   
   IO8(0x3ce03) = IO8(0x3ce03) & 0xfd | 1;
-  if (((IO8(0x3f280) & 1) == 0) || (iVar1 = compute_and_store_adjusted_value(), iVar1 == 0)) {
+  if (((BITS8(0x3f280).b0 == 0)) || (iVar1 = compute_and_store_adjusted_value(), iVar1 == 0)) {
     clear_flag_if_check_zero();
   }
   return;

@@ -21,14 +21,14 @@ bool toggle_bit2_of_dat_ce09(void)
   bool bVar1;
   
   bVar1 = false;
-  if ((IO8(0x3c036) & 1) == 0) {
-    bVar1 = (IO8(0x3ce09) & 4) == 0;
+  if ((BITS8(0x3c036).b0 == 0)) {
+    bVar1 = (BITS8(0x3ce09).b2 == 0);
     if (bVar1) {
-      IO8(0x3ce09) = IO8(0x3ce09) | 4;
+      BITS8(0x3ce09).b2 = 1;
       set_flag_and_call_helper_000d014c();
     }
   }
-  else if ((IO8(0x3ce09) & 4) != 0) {
+  else if ((BITS8(0x3ce09).b2 != 0)) {
     IO8(0x3ce09) = IO8(0x3ce09) & 0xfb;
     set_flag_and_call_helper_000d014c();
     bVar1 = true;

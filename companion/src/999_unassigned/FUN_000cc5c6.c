@@ -11,8 +11,8 @@ void FUN_000cc5c6(void)
 {
   int iVar1;
   
-  if (((IO8(0x3c128) & 0x40) == 0) &&
-     (((IO8(0x3f280) & 2) == 0 || (iVar1 = compute_and_store_adjusted_value(), iVar1 == 0)))) {
+  if (((BITS8(0x3c128).b6 == 0)) &&
+     (((BITS8(0x3f280).b1 == 0) || (iVar1 = compute_and_store_adjusted_value(), iVar1 == 0)))) {
     clear_flag_if_check_zero();
   }
   return;

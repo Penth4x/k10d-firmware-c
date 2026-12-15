@@ -20,7 +20,7 @@ uint32_t dispatch_on_flag_bits_000e7846(void)
   byte bVar1;
   undefined4 uVar2;
   
-  if ((IO8(0x3c00f) & 0x40) == 0) {
+  if ((BITS8(0x3c00f).b6 == 0)) {
     bVar1 = IO8(0x484);
     if ((bVar1 & 3) == 2) {
       infinite_loop_000e7a46();

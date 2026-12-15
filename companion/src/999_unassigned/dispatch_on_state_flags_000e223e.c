@@ -20,18 +20,18 @@ uint dispatch_on_state_flags_000e223e(void)
 {
   byte bVar1;
   
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
-    if ((IO8(0x3c02f) & 1) == 0) {
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
+    if ((BITS8(0x3c02f).b0 == 0)) {
       bVar1 = IO8(0x8);
       if ((bVar1 & 2) == 0) {
         clear_bit7_and_call_helper();
-        if ((IO8(0x3c00f) & 0x40) == 0) {
+        if ((BITS8(0x3c00f).b6 == 0)) {
           call_subroutine_with_arg_9();
           IO8(0x3c1ec) = IO8(0x3c1ec) | 2;
           update_state_flags_and_dispatch();
           IO8(0x3c1ec) = IO8(0x3c1ec) & 0xfd;
         }
-        if ((IO8(0x3c02f) & 1) == 0) {
+        if ((BITS8(0x3c02f).b0 == 0)) {
           wait_for_flag_clear();
         }
       }

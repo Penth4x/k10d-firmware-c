@@ -26,10 +26,10 @@ void accumulate_shifted_samples(void)
   int iVar3;
   
   iVar3 = 0;
-  if ((((IO8(0x3cbef) & 0x40) != 0) || ((IO8(0x3c021) & 1) != 0)) && (IO8(0x3cc90) != 0)) {
+  if ((((BITS8(0x3cbef).b6 != 0)) || ((BITS8(0x3c021).b0 != 0))) && (IO8(0x3cc90) != 0)) {
     clear_six_word_globals_000d41b0();
   }
-  if ((((IO8(0x3c021) & 1) == 0) &&
+  if ((((BITS8(0x3c021).b0 == 0)) &&
       (bVar1 = (byte)(((uint)IO8(0x3f258) << 0x1a) >> 0x1e), IO8(0x3cc91) = bVar1, bVar1 != 0)) &&
      (bVar1 != 3)) {
     IO8(0x3cc91) = bVar1 << 1;

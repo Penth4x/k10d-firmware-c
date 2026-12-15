@@ -22,7 +22,7 @@ void dispatch_mode_change_event(uint32_t param_1,uint32_t param_2)
 {
   undefined4 uVar1;
   
-  if ((IO8(0x3c3ba) == '\x02') || ((IO8(0x3c4df) & 8) != 0)) {
+  if ((IO8(0x3c3ba) == '\x02') || ((BITS8(0x3c4df).b3 != 0))) {
     uVar1 = FUN_000c66b0(param_1);
     IO8(0x3c565) = (undefined1)uVar1;
     IO8(0x3c564) = (undefined1)param_1;

@@ -23,8 +23,8 @@ void adjust_clamped_counters(int param_1,uint param_2)
   signed char cVar2;
   
   cVar2 = (signed char)param_2;
-  if ((IO8(0x3c58b) & 1) == 0) {
-    if ((IO8(0x3c4de) & 2) == 0) {
+  if ((BITS8(0x3c58b).b0 == 0)) {
+    if ((BITS8(0x3c4de).b1 == 0)) {
       if (param_1 == 0) {
         IO8(0x3c568) = IO8(0x3c568) - cVar2;
       }
@@ -39,7 +39,7 @@ void adjust_clamped_counters(int param_1,uint param_2)
       IO8(0x3c496) = IO8(0x3c47d) + cVar2;
       IO8(0x3c496) = clamp_value_to_range_000d9ac0(IO8(0x3c496),0x1c,0xa4);
     }
-    else if ((IO8(0x3c4df) & 8) == 0) {
+    else if ((BITS8(0x3c4df).b3 == 0)) {
       if ((param_2 & 1) == 1) {
         cVar2 = (signed char)(param_2 >> 1) + '\x01';
       }
@@ -65,7 +65,7 @@ void adjust_clamped_counters(int param_1,uint param_2)
     }
   }
   else {
-    if ((IO8(0x3c4de) & 2) != 0) {
+    if ((BITS8(0x3c4de).b1 != 0)) {
       if (IO8(0x3c440) == '\x11') {
         IO8(0x3c496) = IO8(0x3c47d);
       }

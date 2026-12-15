@@ -25,7 +25,7 @@ void dispatch_state_transition_000d314e(void)
     IO8(0x3c116) = IO8(0x3c105);
     IO8(0x3c115) = IO8(0x3c104);
     IO8(0x3c118) = 0;
-    if (((IO8(0x3c107) & 0x30) != 0x10) && ((IO8(0x3f258) & 0x80) == 0)) {
+    if (((IO8(0x3c107) & 0x30) != 0x10) && ((BITS8(0x3f258).b7 == 0))) {
       if (IO8(0x3c12a) == 0) {
         update_mode_dependent_globals();
       }

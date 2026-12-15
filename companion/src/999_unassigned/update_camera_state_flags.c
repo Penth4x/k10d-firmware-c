@@ -22,12 +22,12 @@ void update_camera_state_flags(void)
 
 {
   clear_flag_bits_if_condition_met_000cb528();
-  if (((IO8(0x3c030) & 4) == 0) || ((IO8(0x3c066) & 1) != 0)) {
-    if (((IO8(0x3c066) & 0x10) == 0) || ((IO8(0x3c066) & 1) != 0)) {
+  if (((BITS8(0x3c030).b2 == 0)) || ((BITS8(0x3c066).b0 != 0))) {
+    if (((BITS8(0x3c066).b4 == 0)) || ((BITS8(0x3c066).b0 != 0))) {
       if (((IO8(0x3c4d6) & 2) == 0) && ((IO8(0x3c036) & 0x1f) >> 1 == 9)) {
         IO8(0x3c410) = IO8(0x3c410) & 0xfe;
       }
-      if (((IO8(0x3c392) != '\x02') && (IO8(0x3c392) != '\x03')) || ((IO8(0x3c000) & 8) == 0)) {
+      if (((IO8(0x3c392) != '\x02') && (IO8(0x3c392) != '\x03')) || ((BITS8(0x3c000).b3 == 0))) {
         IO8(0x3c330) = IO8(0x3c330) & 0xcf;
       }
       if ((IO8(0x3c392) == '\x01') || (IO8(0x3c392) == '\x04')) {
@@ -64,7 +64,7 @@ void update_camera_state_flags(void)
           reset_status_flags_and_call_initializers();
         }
         update_status_flag_bits_000c737c();
-        if ((((IO8(0x3c4db) & 0x40) != 0) && ((IO8(0x3c394) & 0x10) == 0)) &&
+        if ((((IO8(0x3c4db) & 0x40) != 0) && ((BITS8(0x3c394).b4 == 0))) &&
            (IO8(0x3c3cf) == '\x02')) {
           if ((IO8(0x3c46d) == '\x05') || (IO8(0x3c46d) == '\x06')) {
             IO8(0x3c4db) = IO8(0x3c4db) | 0x80;

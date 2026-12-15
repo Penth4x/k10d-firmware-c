@@ -26,14 +26,14 @@ int update_state_flags_and_return_code(void)
   
   iVar3 = 4;
   bVar1 = IO8(0x3ce04) & 0xf7;
-  if ((IO8(0x3ce04) & 0x10) == 0) {
+  if ((BITS8(0x3ce04).b4 == 0)) {
     IO8(0x3ce04) = bVar1;
-    if ((IO8(0x3c4dd) & 2) == 0) {
+    if ((BITS8(0x3c4dd).b1 == 0)) {
       IO8(0x3ce04) = bVar1 | 0x10;
     }
     bVar1 = IO8(0x3ce02) & 0xf3;
-    if ((IO8(0x3ce02) & 0x20) == 0) {
-      if ((IO8(0x3ce02) & 0x10) == 0) {
+    if ((BITS8(0x3ce02).b5 == 0)) {
+      if ((BITS8(0x3ce02).b4 == 0)) {
         iVar3 = 10;
         IO8(0x3ce02) = bVar1;
       }
@@ -46,8 +46,8 @@ int update_state_flags_and_return_code(void)
       IO8(0x3ce02) = bVar1 | 4;
     }
     bVar2 = IO8(0x3ce02);
-    if (((iVar3 == 4) && (bVar2 = IO8(0x3ce02) & 0xfc, (IO8(0x3ce01) & 0x40) != 0)) &&
-       ((IO8(0x3ce02) & 4) != 0)) {
+    if (((iVar3 == 4) && (bVar2 = IO8(0x3ce02) & 0xfc, (BITS8(0x3ce01).b6 != 0))) &&
+       ((BITS8(0x3ce02).b2 != 0))) {
       IO8(0x3ce02) = bVar2;
       shift_and_store_value();
       iVar3 = 5;
@@ -56,7 +56,7 @@ int update_state_flags_and_return_code(void)
   }
   else {
     iVar3 = 10;
-    if ((IO8(0x3ce02) & 0x20) == 0) {
+    if ((BITS8(0x3ce02).b5 == 0)) {
       bVar2 = IO8(0x3ce02) | 1;
       IO8(0x3ce04) = bVar1;
     }

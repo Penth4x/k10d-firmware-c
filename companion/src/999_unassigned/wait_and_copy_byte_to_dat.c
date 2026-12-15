@@ -23,15 +23,13 @@ void wait_and_copy_byte_to_dat(uint8_t param_1)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x40;
+  BITS8(0xa).b6 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 1) == 0) {
     bVar1 = IO8(0x5);
   }
   IO8(0xc1) = 0xf1;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xbf;
+  BITS8(0xa).b6 = 0;
   bVar1 = IO8(0xc0);
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0xc0);
@@ -41,15 +39,13 @@ void wait_and_copy_byte_to_dat(uint8_t param_1)
   while ((bVar1 & 1) != 0) {
     bVar1 = IO8(0x5);
   }
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x40;
+  BITS8(0xa).b6 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 1) == 0) {
     bVar1 = IO8(0x5);
   }
   IO8(0xc1) = param_1;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 & 0xbf;
+  BITS8(0xa).b6 = 0;
   bVar1 = IO8(0xc0);
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0xc0);

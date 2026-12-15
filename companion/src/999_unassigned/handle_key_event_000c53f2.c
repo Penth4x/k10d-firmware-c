@@ -21,8 +21,8 @@ void handle_key_event_000c53f2(void)
 {
   if (((IO8(0x3c492) == '\v') || (IO8(0x3c492) == '\f')) || (IO8(0x3c492) == '\x0f')) {
     IO8(0x3c493) = 0xff;
-    IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
-    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
+    BITS8(0x3c4de).b4 = 0;
+    BITS8(0x3c588).b5 = 0;
     dispatch_on_state_value_000c3740();
     if (IO8(0x3c440) == '\a') {
       update_clamped_value_and_flags();
@@ -33,8 +33,8 @@ void handle_key_event_000c53f2(void)
   }
   else if ((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x16')) {
     IO8(0x3c493) = 0xff;
-    IO8(0x3c4de) = IO8(0x3c4de) & 0xef;
-    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
+    BITS8(0x3c4de).b4 = 0;
+    BITS8(0x3c588).b5 = 0;
   }
   else if (IO8(0x3c492) == '\0') {
     IO8(0x3c493) = 8;

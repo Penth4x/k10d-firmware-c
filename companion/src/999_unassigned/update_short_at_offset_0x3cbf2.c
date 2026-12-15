@@ -21,15 +21,15 @@
 void update_short_at_offset_0x3cbf2(int param_1)
 
 {
-  if ((IO8(0x3cc90) == '\0') && (((IO8(0x3cb80) & 8) == 0 || ((IO8(0x3ce07) & 8) != 0)))) {
+  if ((IO8(0x3cc90) == '\0') && (((BITS8(0x3cb80).b3 == 0) || ((BITS8(0x3ce07).b3 != 0))))) {
     param_1 = param_1 * 2;
     IO16(0x3cc82) = *(ushort *)(param_1 + 0x3cbf2);
-    if (((IO8(0x3ce07) & 8) == 0) || ((IO8(0x3ce08) & 0x40) != 0)) {
+    if (((BITS8(0x3ce07).b3 == 0)) || ((BITS8(0x3ce08).b6 != 0))) {
       IO16(0x3cc80) = *(ushort *)(param_1 + 0x3cbf2);
     }
     else {
       IO16(0x3cc84) = (short)((int)(short)IO16(0x3cc80) + (int)(short)IO16(0x3cc82) >> 1);
-      if ((((IO8(0x3f259) & 8) != 0) && (IO16(0x3cc84) < 1)) &&
+      if ((((BITS8(0x3f259).b3 != 0)) && (IO16(0x3cc84) < 1)) &&
          ((short)(IO16(0x3cc80) ^ IO16(0x3cc82)) < 0)) {
         *(short *)(param_1 + 0x3cbf2) = IO16(0x3cc84);
       }

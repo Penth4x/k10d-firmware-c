@@ -9,11 +9,11 @@
 void FUN_000c75fa(int param_1)
 {
   if ((param_1 == 0) || (param_1 == 1)) {
-    if ((IO8(0x3c4dd) & 2) == 0) {
-      IO8(0x3c4dd) = IO8(0x3c4dd) | 2;
+    if ((BITS8(0x3c4dd).b1 == 0)) {
+      BITS8(0x3c4dd).b1 = 1;
     }
     else {
-      IO8(0x3c4dd) = IO8(0x3c4dd) & 0xfd;
+      BITS8(0x3c4dd).b1 = 0;
     }
   }
   return;

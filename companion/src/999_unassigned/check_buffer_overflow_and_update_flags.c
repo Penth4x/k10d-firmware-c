@@ -26,7 +26,7 @@ uint32_t check_buffer_overflow_and_update_flags(void)
   uVar2 = 0;
   if (iVar1 + (uint)IO8(0x3ce13) < (uint)IO16(0x3cc30)) {
     uVar2 = 1;
-    if (((((IO8(0x3f280) & 0x80) == 0) || ((IO8(0x3ce07) & 8) != 0)) || ((IO8(0x3ce01) & 1) != 0))
+    if (((((BITS8(0x3f280).b7 == 0)) || ((IO8(0x3ce07) & 8) != 0)) || ((IO8(0x3ce01) & 1) != 0))
        || ((IO8(0x3ce01) & 0x40) != 0)) {
       IO8(0x3ce07) = IO8(0x3ce07) & 0xf7;
     }
@@ -36,7 +36,7 @@ uint32_t check_buffer_overflow_and_update_flags(void)
     }
   }
   else {
-    if (((IO8(0x3ce01) & 1) == 0) || ((IO8(0x3ce05) & 1) != 0)) {
+    if (((IO8(0x3ce01) & 1) == 0) || ((BITS8(0x3ce05).b0 != 0))) {
       update_status_flags_000cd358(0);
       if (((IO8(0x3cb80) & 8) == 0) || ((IO8(0x3ce07) & 8) != 0)) {
         IO8(0x3ce13) = 0x21;
@@ -44,8 +44,8 @@ uint32_t check_buffer_overflow_and_update_flags(void)
       else {
         IO8(0x3ce13) = 0xf;
       }
-      if (((IO8(0x3ce00) & 0x40) != 0) && ((IO8(0x3ce00) & 0x20) == 0)) {
-        if ((IO8(0x3ce05) & 1) == 0) {
+      if (((BITS8(0x3ce00).b6 != 0)) && ((BITS8(0x3ce00).b5 == 0))) {
+        if ((BITS8(0x3ce05).b0 == 0)) {
           IO8(0x3ce13) = IO8(0x3ce13) + (signed char)((uint)IO8(0x3f2c3) * (uint)IO8(0x3ce68) >> 3);
         }
         else {

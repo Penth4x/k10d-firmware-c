@@ -25,16 +25,16 @@ uint32_t evaluate_state_flags_and_dispatch(void)
   undefined4 uVar3;
   
   uVar3 = 9;
-  if ((IO8(0x3ce01) & 1) == 0) {
+  if ((BITS8(0x3ce01).b0 == 0)) {
     if ((IO8(0x3ce01) & 0x10) != 0) {
       IO8(0x3ce01) = IO8(0x3ce01) & 0xef;
-      IO8(0x3ce04) = IO8(0x3ce04) | 4;
+      BITS8(0x3ce04).b2 = 1;
       uVar3 = 5;
     }
   }
   else {
     uVar3 = 7;
-    if (((IO8(0x3ce03) & 4) == 0) && (bVar1 = IO8(0x5f), (bVar1 & 4) != 0)) {
+    if (((BITS8(0x3ce03).b2 == 0)) && (bVar1 = IO8(0x5f), (bVar1 & 4) != 0)) {
       clear_bit1_of_dat_0003ce01();
     }
   }

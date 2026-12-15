@@ -14,10 +14,10 @@ void FUN_000c96da(void)
   IO8(0x3c393) = IO8(0x3c287);
   IO8(0x3c394) = IO8(0x3c288);
   if ((IO8(0x3c287) & 0x20) == 0) {
-    IO8(0x3c4dd) = IO8(0x3c4dd) & 0x7f;
+    BITS8(0x3c4dd).b7 = 0;
   }
   else {
-    IO8(0x3c4dd) = IO8(0x3c4dd) | 0x80;
+    BITS8(0x3c4dd).b7 = 1;
   }
   return;
 }

@@ -16,12 +16,12 @@ void FUN_000f7094(void)
   uint uVar3;
   bool bVar4;
   
-  if ((IO8(0x3c128) & 0x40) != 0) {
+  if ((BITS8(0x3c128).b6 != 0)) {
     bVar4 = (IO16(0x3ce24) & 0x8000) == 0x8000;
     if (bVar4) {
       IO16(0x3ce24) = IO16(0x3ce24) & 0x7fff;
     }
-    if ((IO8(0x3ce01) & 1) == 0) {
+    if ((BITS8(0x3ce01).b0 == 0)) {
       uVar1 = compute_clamped_delta_value(IO16(0x3ce30),IO16(0x3ce18));
       uVar1 = uVar1 & 0xffff;
       uVar2 = FUN_000d1cf8((uint)IO16(0x3ce18),(uint)IO16(0x3ce30),uVar1);

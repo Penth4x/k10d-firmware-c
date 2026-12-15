@@ -67,7 +67,7 @@ void write_config_constants_and_call_helper(void)
     IO8(0x3f36d) = 0;
     initialize_dat_0003f368_block();
   }
-  if ((IO8(0x3f362) & 8) == 0) {
+  if ((BITS8(0x3f362).b3 == 0)) {
     initialize_dat_0003f368_block();
   }
   return;

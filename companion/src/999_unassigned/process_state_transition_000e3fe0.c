@@ -21,9 +21,9 @@ void process_state_transition_000e3fe0(void)
 {
   int iVar1;
   
-  IO8(0x3c020) = IO8(0x3c020) | 8;
+  BITS8(0x3c020).b3 = 1;
   clear_flag_bits_in_globals_000e5f86();
-  IO8(0x3c02b) = IO8(0x3c02b) & 0xfd;
+  BITS8(0x3c02b).b1 = 0;
   __EI();
   call_subroutine_with_arg_9();
   IO8(0x3c067) = IO8(0x3c067) & 0xfd;
@@ -33,9 +33,9 @@ void process_state_transition_000e3fe0(void)
   }
   else {
     check_state_and_dispatch();
-    if (((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c395) & 0x20) == 0)) {
-      if ((IO8(0x3c330) & 0x80) != 0) {
-        IO8(0x3c330) = IO8(0x3c330) & 0x7f;
+    if (((IO8(0x3c066) & 2) == 0) && ((BITS8(0x3c395).b5 == 0))) {
+      if ((BITS8(0x3c330).b7 != 0)) {
+        BITS8(0x3c330).b7 = 0;
         IO8(0x3c2ca) = 0;
         FUN_000d611c();
       }
@@ -48,11 +48,11 @@ void process_state_transition_000e3fe0(void)
     dispatch_mode_transition_000dfc72(1,0);
     toggle_status_flags_and_wait();
   }
-  if (((IO8(0x3c030) & 4) != 0) || ((IO8(0x3c067) & 0x10) != 0)) {
+  if (((BITS8(0x3c030).b2 != 0)) || ((IO8(0x3c067) & 0x10) != 0)) {
     clear_status_flag_bits_000e63c2();
   }
   update_status_flags_000e62f4();
-  if ((((((IO8(0x3c030) & 4) == 0) && ((IO8(0x3c066) & 0x10) != 0)) && ((IO8(0x3c02f) & 1) == 0)) &&
+  if ((((((BITS8(0x3c030).b2 == 0)) && ((IO8(0x3c066) & 0x10) != 0)) && ((BITS8(0x3c02f).b0 == 0))) &&
       ((IO8(0x3c066) & 0x40) == 0)) &&
      (((IO8(0x3c072) != '\0' || (IO8(0x3c073) != '\0')) || (IO8(0x3c074) != '\0')))) {
     initialize_status_flags_000e759a();
@@ -66,9 +66,9 @@ void process_state_transition_000e3fe0(void)
     IO8(0x3c074) = '\0';
     IO8(0x3c075) = IO8(0x3c075) & 0xf0;
   }
-  IO8(0x3c07f) = IO8(0x3c07f) & 0xfd;
-  if (((IO8(0x3c030) & 4) == 0) && ((IO8(0x3c066) & 0x10) != 0)) {
-    IO8(0x3c07f) = IO8(0x3c07f) | 2;
+  BITS8(0x3c07f).b1 = 0;
+  if (((BITS8(0x3c030).b2 == 0)) && ((IO8(0x3c066) & 0x10) != 0)) {
+    BITS8(0x3c07f).b1 = 1;
     IO8(0x3c075) = IO8(0x3c075) & 0xf0 | 1;
   }
   if ((IO8(0x3c066) & 0x40) != 0) {
@@ -77,7 +77,7 @@ void process_state_transition_000e3fe0(void)
   IO8(0x3c07e) = IO8(0x3c07e) & 0xcf;
   IO8(0x3c081) = 0;
   clear_status_flag_bits_000e6514();
-  IO8(0x3c1ea) = IO8(0x3c1ea) & 0xbf;
+  BITS8(0x3c1ea).b6 = 0;
   IO8(0x3c05d) = IO8(0x3c05d) & 0xbd;
   IO8(0x48c) = 0;
   while( true ) {
@@ -85,7 +85,7 @@ void process_state_transition_000e3fe0(void)
     configure_timer_channels();
     iVar1 = check_and_run_state_transitions_000e6426();
     if (iVar1 == 1) break;
-    if (((IO8(0x3c030) & 4) != 0) || ((IO8(0x3c032) & 4) != 0)) {
+    if (((BITS8(0x3c030).b2 != 0)) || ((BITS8(0x3c032).b2 != 0))) {
       clear_status_flag_bits_000e63c2();
       IO8(0x3c075) = IO8(0x3c075) & 0xf0;
     }
@@ -99,6 +99,6 @@ void process_state_transition_000e3fe0(void)
   }
   clear_status_flag_bits_000e63c2();
   update_low_address_byte_state();
-  IO8(0x3c020) = IO8(0x3c020) & 0xf7;
+  BITS8(0x3c020).b3 = 0;
   return;
 }

@@ -17,9 +17,9 @@
 void toggle_flag_bit2_via_callback(void)
 
 {
-  if ((IO8(0x3c035) & 1) == 0) {
-    if ((IO8(0x3c4d5) & 4) == 0) {
-      IO8(0x3c4d5) = IO8(0x3c4d5) | 4;
+  if ((BITS8(0x3c035).b0 == 0)) {
+    if ((BITS8(0x3c4d5).b2 == 0)) {
+      BITS8(0x3c4d5).b2 = 1;
       (*(code *)TBL_000fa130[IO8(0x3c49b)])(1);
     }
   }

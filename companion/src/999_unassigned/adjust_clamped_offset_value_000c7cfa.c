@@ -27,7 +27,7 @@ void adjust_clamped_offset_value_000c7cfa(int param_1)
   
   if (param_1 < 1) {
     if ((((param_1 < 0) &&
-         (((IO8(0x3c440) != '\x05' || ((IO8(0x3c58a) & 8) == 0)) || ((IO8(0x3c58b) & 1) != 0)))) &&
+         (((IO8(0x3c440) != '\x05' || ((IO8(0x3c58a) & 8) == 0)) || ((BITS8(0x3c58b).b0 != 0))))) &&
         ((IO8(0x3c440) != '\b' || (((IO8(0x3c58a) & 8) == 0 && ((IO8(0x3c58a) & 0x10) == 0)))))) &&
        ((IO8(0x3c440) != '\a' || (((IO8(0x3c58a) & 8) == 0 && ((IO8(0x3c58a) & 0x10) == 0)))))) {
       bVar2 = clamp_value_by_flags_000c7ea4(__frv_reg_unset(4));
@@ -60,9 +60,9 @@ void adjust_clamped_offset_value_000c7cfa(int param_1)
       }
     }
   }
-  else if ((((IO8(0x3c440) != '\x05') || ((IO8(0x3c58a) & 4) == 0)) || ((IO8(0x3c58b) & 1) != 0)) &&
-          (((IO8(0x3c440) != '\b' || (((IO8(0x3c58a) & 4) == 0 && ((IO8(0x3c58a) & 0x20) == 0)))) &&
-           ((IO8(0x3c440) != '\a' || (((IO8(0x3c58a) & 4) == 0 && ((IO8(0x3c58a) & 0x20) == 0)))))))
+  else if ((((IO8(0x3c440) != '\x05') || ((BITS8(0x3c58a).b2 == 0))) || ((BITS8(0x3c58b).b0 != 0))) &&
+          (((IO8(0x3c440) != '\b' || (((BITS8(0x3c58a).b2 == 0) && ((IO8(0x3c58a) & 0x20) == 0)))) &&
+           ((IO8(0x3c440) != '\a' || (((BITS8(0x3c58a).b2 == 0) && ((IO8(0x3c58a) & 0x20) == 0)))))))
           ) {
     bVar2 = IO8(0x3c47e) & 7;
     if (((IO8(0x3c47e) & 7) == 0) || (bVar2 == 3)) {

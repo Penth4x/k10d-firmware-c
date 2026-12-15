@@ -19,10 +19,8 @@ void set_ram_flags_and_counters(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x40;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 1;
+  BITS8(0x0).b6 = 1;
+  BITS8(0x400).b0 = 1;
   bVar1 = IO8(0x400);
   IO8(0x400) = bVar1 | 4;
   IO8(0x420) = 0;

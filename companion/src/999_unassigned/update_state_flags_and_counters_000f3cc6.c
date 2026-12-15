@@ -24,7 +24,7 @@ void update_state_flags_and_counters_000f3cc6(void)
     update_state_flags_000f37ec();
   }
   else {
-    IO8(0x3c4d0) = IO8(0x3c4d0) & 0xdf;
+    BITS8(0x3c4d0).b5 = 0;
     IO8(0x3c44a) = '\0';
   }
   IO8(0x3c44c) = IO8(0x3c44a);

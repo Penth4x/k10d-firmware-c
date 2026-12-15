@@ -28,7 +28,7 @@ uint32_t poll_status_with_retry_000e49a4(void)
   
   sVar3 = 4;
   uVar4 = 0;
-  if (((IO8(0x3c036) & 1) == 0) && ((IO8(0x3c02f) & 1) == 0)) {
+  if (((BITS8(0x3c036).b0 == 0)) && ((BITS8(0x3c02f).b0 == 0))) {
     check_state_and_dispatch();
   }
   iVar2 = update_state_flag_and_dispatch_000db35a();
@@ -46,7 +46,7 @@ uint32_t poll_status_with_retry_000e49a4(void)
           break;
         }
         check_and_run_gated_sequence();
-        if (((((IO8(0x3c022) & 0x40) != 0) || ((IO8(0x3c330) & 1) != 0)) ||
+        if (((((BITS8(0x3c022).b6 != 0)) || ((IO8(0x3c330) & 1) != 0)) ||
             ((IO8(0x3c330) & 2) != 0)) ||
            (((IO8(0x3c330) & 4) != 0 || (iVar2 = test_and_clear_bit(), iVar2 != 0)))) {
           uVar4 = 1;

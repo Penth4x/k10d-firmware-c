@@ -17,6 +17,6 @@ void set_flag_bit3_clear_counter(void)
 
 {
   IO8(0x3c199) = 0;
-  IO8(0x3c198) = IO8(0x3c198) | 8;
+  BITS8(0x3c198).b3 = 1;
   return;
 }

@@ -18,12 +18,12 @@ void toggle_bit7_of_dat_ce09(void)
 
 {
   if (((IO8(0x3c21f) ^ 0xff) & 1) == 0) {
-    IO8(0x3ce09) = IO8(0x3ce09) & 0x7f;
+    BITS8(0x3ce09).b7 = 0;
   }
   else {
-    IO8(0x3ce09) = IO8(0x3ce09) | 0x80;
+    BITS8(0x3ce09).b7 = 1;
   }
   run_state_machine_loop();
-  IO8(0x3ce09) = IO8(0x3ce09) & 0x7f;
+  BITS8(0x3ce09).b7 = 0;
   return;
 }

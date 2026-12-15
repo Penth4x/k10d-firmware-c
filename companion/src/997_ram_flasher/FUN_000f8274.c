@@ -42,13 +42,12 @@ void FUN_000f8274(int param_1)
     iVar3 = FUN_000f8422();
     if (iVar3 == 1) {
       FUN_000f88a6();
-      bVar1 = IO8(0xa);
-      IO8(0xa) = bVar1 & 0xfd;
+      BITS8(0xa).b1 = 0;
       FUN_000f88e8(0x270);
       bVar1 = IO8(0xa);
       IO8(0xa) = bVar1 & 0xfb;
       FUN_000f88e8(0x1869);
-      IO8(0x3c00b) = IO8(0x3c00b) & 0xbf;
+      BITS8(0x3c00b).b6 = 0;
       FUN_000f890c(IO8(0x3c00b));
       FUN_000f88e8(0x270);
       IO8(0x484) = 0x78;

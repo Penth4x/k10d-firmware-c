@@ -48,7 +48,7 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
     uVar8 = (ushort)IO8(0x3c564);
   }
   compute_offset_from_state_flags((int)param_1);
-  if (((IO8(0x3c127) & 4) == 0) || ((IO8(0x3c129) & 1) == 0)) {
+  if (((BITS8(0x3c127).b2 == 0)) || ((BITS8(0x3c129).b0 == 0))) {
     sVar9 = (uVar8 + IO8(0x3c565)) - (ushort)IO8(0x3c6f2);
   }
   else {
@@ -57,7 +57,7 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   if (IO8(0x3c493) == '\x15') {
     sVar7 = 0xac;
     sVar6 = clamp_value_to_range_000d9ac0(IO8(0x3f32a) & 0x7f,0,0x10);
-    if ((IO8(0x3f32a) & 0x80) != 0) {
+    if ((BITS8(0x3f32a).b7 != 0)) {
       sVar6 = -sVar6;
     }
     sVar6 = sVar9 + 6 + sVar6;
@@ -65,7 +65,7 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   else {
     sVar7 = 0xa4;
     sVar6 = clamp_value_to_range_000d9ac0(IO8(0x3f32b) & 0x7f,0,0x10);
-    if ((IO8(0x3f32b) & 0x80) != 0) {
+    if ((BITS8(0x3f32b).b7 != 0)) {
       sVar6 = -sVar6;
     }
     sVar6 = sVar9 + 2 + sVar6;
@@ -91,7 +91,7 @@ int compute_clamped_offset_value_000d8a3a(short param_1)
   }
   sVar9 = clamp_value_to_range_000d9ac0((int)sVar9,0xfffffffc,0);
   if (sVar5 == 0x10) {
-    if ((IO8(0x3c589) & 0x80) == 0) {
+    if ((BITS8(0x3c589).b7 == 0)) {
       sVar7 = sVar7 + -0x20;
     }
     else {

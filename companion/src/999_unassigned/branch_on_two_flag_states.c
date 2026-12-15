@@ -20,7 +20,7 @@ void branch_on_two_flag_states(void)
 
 {
   if (((IO8(0x3ce00) & 0xe0) == 0) &&
-     ((((IO8(0x3c021) & 0x10) != 0 && ((IO16(0x3c024) & 6) == 6)) || ((IO8(0x3c022) & 0x80) != 0))))
+     ((((BITS8(0x3c021).b4 != 0) && ((IO16(0x3c024) & 6) == 6)) || ((BITS8(0x3c022).b7 != 0)))))
   {
     clear_bit7_of_dat_00000006();
   }

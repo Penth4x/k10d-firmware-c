@@ -21,7 +21,7 @@ void check_state_and_dispatch(void)
   
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) != 2) {
-    if ((IO8(0x3c021) & 0x80) != 0) {
+    if ((BITS8(0x3c021).b7 != 0)) {
       bVar1 = IO8(0xd);
       IO8(0xd) = bVar1 | 1;
     }

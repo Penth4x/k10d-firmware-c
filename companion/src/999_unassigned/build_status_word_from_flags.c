@@ -30,26 +30,26 @@ void build_status_word_from_flags(void)
     else {
       IO16(0x3ce86) = IO16(0x3ce6a) | 0x8000;
     }
-    if ((IO8(0x3cb80) & 8) == 0) {
+    if ((BITS8(0x3cb80).b3 == 0)) {
       IO16(0x3ce86) = IO16(0x3ce86) & 0xbfff;
     }
     else {
       IO16(0x3ce86) = IO16(0x3ce86) | 0x4000;
     }
-    if ((IO8(0x3cb80) & 2) == 0) {
+    if ((BITS8(0x3cb80).b1 == 0)) {
       IO16(0x3ce86) = IO16(0x3ce86) & 0xdfff;
     }
     else {
       IO16(0x3ce86) = IO16(0x3ce86) | 0x2000;
     }
-    if ((IO8(0x3cbd4) & 0x80) == 0) {
+    if ((BITS8(0x3cbd4).b7 == 0)) {
       IO16(0x3ce86) = IO16(0x3ce86) & 0xefff;
     }
     else {
       IO16(0x3ce86) = IO16(0x3ce86) | 0x1000;
     }
     bVar1 = (IO8(0x3cf0f) & 7) << 4;
-    if ((IO8(0x3ce01) & 0x40) == 0) {
+    if ((BITS8(0x3ce01).b6 == 0)) {
       IO8(0x3ce82) = bVar1 | IO8(0x3ce82) & 0xf;
     }
     else {

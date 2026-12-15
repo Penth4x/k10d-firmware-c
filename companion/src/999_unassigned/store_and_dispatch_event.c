@@ -25,7 +25,7 @@ void store_and_dispatch_event(uint param_1,uint param_2)
   byte bVar3;
   
   bVar3 = (byte)param_1;
-  if ((IO8(0x3c4df) & 2) == 0) {
+  if ((BITS8(0x3c4df).b1 == 0)) {
     uVar2 = (undefined1)param_2;
     if ((IO8(0x3c4df) & 4) == 0) {
       if (((uint)IO8(0x3c576) < (param_2 & 0xff)) && ((param_2 & 0xff) < (uint)IO8(0x3c577))) {

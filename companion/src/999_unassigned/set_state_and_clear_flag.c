@@ -16,6 +16,6 @@ void set_state_and_clear_flag(void)
 
 {
   IO8(0x3c492) = 6;
-  IO8(0x3c589) = IO8(0x3c589) & 0xdf;
+  BITS8(0x3c589).b5 = 0;
   return;
 }

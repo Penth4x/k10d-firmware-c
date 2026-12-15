@@ -17,7 +17,7 @@
 void toggle_bit4_around_call(void)
 
 {
-  IO8(0x3c410) = IO8(0x3c410) | 0x10;
+  BITS8(0x3c410).b4 = 1;
   update_camera_state_flags();
   IO8(0x3c410) = IO8(0x3c410) & 0xef;
   return;

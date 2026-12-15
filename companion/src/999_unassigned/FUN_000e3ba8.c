@@ -9,9 +9,9 @@
 void FUN_000e3ba8(void)
 
 {
-  if ((IO8(0x3c3a7) == '\0') && ((IO8(0x3c396) & 1) == 0)) {
-    if ((IO8(0x3c008) & 1) == 0) {
-      IO8(0x3c021) = IO8(0x3c021) | 4;
+  if ((IO8(0x3c3a7) == '\0') && ((BITS8(0x3c396).b0 == 0))) {
+    if ((BITS8(0x3c008).b0 == 0)) {
+      BITS8(0x3c021).b2 = 1;
     }
     toggle_state_bit_and_call_handler();
   }

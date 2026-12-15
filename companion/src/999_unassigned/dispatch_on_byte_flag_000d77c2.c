@@ -25,17 +25,14 @@ void dispatch_on_byte_flag_000d77c2(void)
   
   if (IO8(0x3c3f8) == '\0') {
     clear_bit_in_dat_0003c00b();
-    IO8(0x3c00c) = IO8(0x3c00c) & 0xbf;
+    BITS8(0x3c00c).b6 = 0;
     write_masked_field_and_call_two_routines(0x1b,IO8(0x3c00c));
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 0xfd;
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 0xfe;
+    BITS8(0xb).b1 = 0;
+    BITS8(0xb).b0 = 0;
     IO16(0x13e) = 0;
     bVar1 = IO8(0x424);
     IO8(0x424) = bVar1 & 0xf7;
-    bVar1 = IO8(0x404);
-    IO8(0x404) = bVar1 | 8;
+    BITS8(0x404).b3 = 1;
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xf7;
     check_flag_and_call_helper_000e7944();
@@ -44,7 +41,7 @@ void dispatch_on_byte_flag_000d77c2(void)
     FUN_000ed8b8();
   }
   else if (IO8(0x3c3f8) == '\x02') {
-    IO8(0x3c00c) = IO8(0x3c00c) | 0x40;
+    BITS8(0x3c00c).b6 = 1;
     write_masked_field_and_call_two_routines(0x1b,IO8(0x3c00c));
   }
   return;

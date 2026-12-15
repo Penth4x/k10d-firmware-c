@@ -35,7 +35,7 @@ uint32_t dispatch_event_by_code_000d6552(uint32_t param_1)
     break;
   case 100:
     initialize_buffer_pair();
-    IO8(0x3f3f2) = IO8(0x3f3f2) & 0xfd;
+    BITS8(0x3f3f2).b1 = 0;
     copy_two_byte_value();
     FUN_000d5b38(100);
     break;

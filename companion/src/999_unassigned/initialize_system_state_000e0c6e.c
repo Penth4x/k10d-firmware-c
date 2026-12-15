@@ -53,10 +53,8 @@ void initialize_system_state_000e0c6e(void)
   }
   IO8(0x420) = 6;
   IO8(0x67) = 2;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 4;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 & 0xfe;
+  BITS8(0x400).b2 = 1;
+  BITS8(0x400).b0 = 0;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xbf;
   return;

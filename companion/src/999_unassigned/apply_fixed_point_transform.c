@@ -30,7 +30,7 @@ void apply_fixed_point_transform(int param_1,int param_2,int param_3,int param_4
     IO16(0x3f5be) = (short)param_2 - IO16(0x3c814);
     IO16(0x3f5c0) = (short)param_3 - IO16(0x3c816);
     IO16(0x3f5c2) = (short)param_4 - IO16(0x3c818);
-    IO8(0x3f55e) = IO8(0x3f55e) | 0x20;
+    BITS8(0x3f55e).b5 = 1;
   }
   if (IO16(0x3f5c4) < 0x3c) {
     IO16(0x3f5c4) = IO16(0x3f5c4) + IO16(0x3c884);

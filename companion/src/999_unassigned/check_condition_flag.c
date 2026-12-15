@@ -24,9 +24,9 @@ uint32_t check_condition_flag(void)
   undefined4 uVar2;
   
   uVar2 = 0;
-  if ((((IO8(0x3ce01) & 1) != 0) && ((IO8(0x3ce01) & 0x10) == 0)) &&
-     (((IO8(0x3ce05) & 1) == 0 || (IO16(0x3ce38) == 0)))) {
-    if ((IO8(0x3c128) & 0x40) == 0) {
+  if ((((BITS8(0x3ce01).b0 != 0)) && ((BITS8(0x3ce01).b4 == 0))) &&
+     (((BITS8(0x3ce05).b0 == 0) || (IO16(0x3ce38) == 0)))) {
+    if ((BITS8(0x3c128).b6 == 0)) {
       uVar1 = IO16(0x5a);
       if ((uint)IO8(0x3ce20) + (uint)IO16(0x3f47c) <= (uint)uVar1) {
         uVar2 = 1;

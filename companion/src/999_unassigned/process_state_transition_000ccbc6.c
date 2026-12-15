@@ -30,7 +30,7 @@ void process_state_transition_000ccbc6(int param_1)
   
   uVar3 = IO8(0x3ce10);
   bVar2 = IO8(0x3ce02);
-  if ((IO8(0x3c128) & 0x40) == 0) {
+  if ((BITS8(0x3c128).b6 == 0)) {
     IO8(0x3ce02) = bVar2;
     IO8(0x3ce10) = uVar3;
     if (param_1 != 0) {
@@ -53,7 +53,7 @@ void process_state_transition_000ccbc6(int param_1)
       }
       clear_bit1_of_dat_0003ce01();
       IO16(0x3cc6a) = 0;
-      if (((IO8(0x3ce00) & 0x40) != 0) && (IO8(0x3ce10) = uVar3, (IO8(0x3ce04) & 8) != 0)) {
+      if (((BITS8(0x3ce00).b6 != 0)) && (IO8(0x3ce10) = uVar3, (BITS8(0x3ce04).b3 != 0))) {
         IO8(0x3ce01) = IO8(0x3ce01) & 0xf7;
         IO8(0x3ce02) = bVar2;
       }

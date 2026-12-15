@@ -22,7 +22,7 @@ void update_status_flags_000f41ac(void)
   
   IO8(0x3c4de) = 0;
   IO8(0x3c4df) = 0;
-  if (((IO8(0x3c4d6) & 1) != 0) && ((IO8(0x3c412) & 1) != 0)) {
+  if (((BITS8(0x3c4d6).b0 != 0)) && ((BITS8(0x3c412).b0 != 0))) {
     if (IO8(0x3c3a2) == '\0') {
       IO8(0x3c4d7) = IO8(0x3c4d7) & 0xef | 0x20;
     }
@@ -31,11 +31,11 @@ void update_status_flags_000f41ac(void)
     }
   }
   compute_state_and_update_flags();
-  if (((IO8(0x3c036) & 0x80) == 0) && ((IO8(0x3c393) & 0x10) == 0)) {
+  if (((BITS8(0x3c036).b7 == 0)) && ((IO8(0x3c393) & 0x10) == 0)) {
     if (IO8(0x3c440) == '\x01') {
       bVar1 = IO8(0x3c4df) & 0xdf;
     }
-    else if ((IO8(0x3c4de) & 1) == 0) {
+    else if ((BITS8(0x3c4de).b0 == 0)) {
       bVar1 = IO8(0x3c4df) | 0x20;
       if ((IO8(0x3c440) == '\x11') && ((IO8(0x3c4df) & 8) != 0)) {
         bVar1 = IO8(0x3c4df) & 0xdf;
@@ -46,24 +46,24 @@ void update_status_flags_000f41ac(void)
     }
     IO8(0x3c4df) = bVar1;
     if (((((IO8(0x3f326) & 0x10) != 0) && ((IO8(0x3c4df) & 0x20) != 0)) &&
-        (((IO8(0x3c000) & 2) == 0 || ((IO8(0x3c410) & 4) == 0)))) && ((IO8(0x3c4d0) & 1) == 0)) {
+        (((BITS8(0x3c000).b1 == 0) || ((BITS8(0x3c410).b2 == 0))))) && ((BITS8(0x3c4d0).b0 == 0))) {
       IO8(0x3c44c) = 0;
       IO8(0x3c450) = 0;
     }
   }
   if ((((((IO8(0x3c4df) & 0x20) == 0) && ((IO8(0x3c393) & 0x10) == 0)) &&
-       ((IO8(0x3c000) & 0x80) == 0)) &&
-      (((IO8(0x3c4de) & 0x20) == 0 && (((IO8(0x3c000) & 2) == 0 || ((IO8(0x3c410) & 4) == 0)))))) &&
+       ((BITS8(0x3c000).b7 == 0))) &&
+      (((BITS8(0x3c4de).b5 == 0) && (((BITS8(0x3c000).b1 == 0) || ((BITS8(0x3c410).b2 == 0))))))) &&
      ((IO8(0x3c393) & 0x10) == 0)) {
     IO8(0x3c48b) = 0x40;
   }
-  if ((((IO8(0x3f326) & 1) == 0) || ((IO8(0x3c000) & 1) != 0)) || ((IO8(0x3c035) & 8) != 0)) {
-    if ((((IO8(0x3f326) & 1) != 0) && ((IO8(0x3c000) & 0x80) == 0)) && ((IO8(0x3c035) & 4) == 0)) {
-      IO8(0x3c4d6) = IO8(0x3c4d6) | 8;
+  if ((((IO8(0x3f326) & 1) == 0) || ((BITS8(0x3c000).b0 != 0))) || ((BITS8(0x3c035).b3 != 0))) {
+    if ((((IO8(0x3f326) & 1) != 0) && ((BITS8(0x3c000).b7 == 0))) && ((BITS8(0x3c035).b2 == 0))) {
+      BITS8(0x3c4d6).b3 = 1;
     }
   }
   else {
-    IO8(0x3c491) = IO8(0x3c491) | 1;
+    BITS8(0x3c491).b0 = 1;
   }
   select_table_by_masked_index_000c6d7a();
   select_table_entry_by_mask();

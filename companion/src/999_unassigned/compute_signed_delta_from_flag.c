@@ -19,7 +19,7 @@ void compute_signed_delta_from_flag(void)
 
 {
   FUN_000ed26e();
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x3c245) = IO8(0x3c02d);
     IO8(0x3c249) = '\0';
     if (IO8(0x3c02d) <= IO8(0x3c241)) {

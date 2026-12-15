@@ -24,10 +24,10 @@ void update_sign_flag_and_dispatch(void)
   
   if (IO16(0x3cc6a) < 0) {
     IO16(0x3cc6a) = -IO16(0x3cc6a);
-    IO8(0x3ce02) = IO8(0x3ce02) | 8;
+    BITS8(0x3ce02).b3 = 1;
   }
   else {
-    IO8(0x3ce02) = IO8(0x3ce02) | 4;
+    BITS8(0x3ce02).b2 = 1;
   }
   compute_state_offset_value();
   dispatch_state_machine_000cbc8e(0);

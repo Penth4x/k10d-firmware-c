@@ -17,16 +17,11 @@ void clear_and_set_flag_bits_000e00cc(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0x3);
-  IO8(0x3) = bVar1 & 0xef;
-  bVar1 = IO8(0x3);
-  IO8(0x3) = bVar1 & 0x7f;
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 | 0x10;
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 | 0x80;
-  bVar1 = IO8(0x503);
-  IO8(0x503) = bVar1 & 0xef;
+  BITS8(0x3).b4 = 0;
+  BITS8(0x3).b7 = 0;
+  BITS8(0x403).b4 = 1;
+  BITS8(0x403).b7 = 1;
+  BITS8(0x503).b4 = 0;
   bVar1 = IO8(0x503);
   IO8(0x503) = bVar1 & 0x7f;
   return;

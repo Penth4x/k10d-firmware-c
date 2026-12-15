@@ -25,8 +25,7 @@ uint32_t process_mode_transition(uint param_1)
   
   uVar2 = 0;
   if ((IO16(0x3c00e) & 0x40) == 0) {
-    bVar1 = IO8(0x6);
-    IO8(0x6) = bVar1 | 0x40;
+    BITS8(0x6).b6 = 1;
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 | 0x30;
     write_byte_to_ram_and_call_two_routines(9,0);
@@ -42,10 +41,8 @@ uint32_t process_mode_transition(uint param_1)
     else {
       IO8(0xac) = 8;
     }
-    bVar1 = IO8(0x405);
-    IO8(0x405) = bVar1 & 0x7f;
-    bVar1 = IO8(0x402);
-    IO8(0x402) = bVar1 & 0xef;
+    BITS8(0x405).b7 = 0;
+    BITS8(0x402).b4 = 0;
     write_masked_field_and_call_two_routines(0xc,IO8(0x3c00d) | 4);
     bVar1 = IO8(0xa);
     if ((bVar1 & 8) == 0) {
@@ -54,10 +51,9 @@ uint32_t process_mode_transition(uint param_1)
     }
     write_byte_to_ram_and_call_two_routines(0xd,0x289);
     write_masked_field_and_call_two_routines(0x1d,0x2c0);
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 | 8;
+    BITS8(0xb).b3 = 1;
     IO8(0xac) = 0xb;
-    if ((IO8(0x3c021) & 0x80) != 0) {
+    if ((BITS8(0x3c021).b7 != 0)) {
       bVar1 = IO8(0xd);
       IO8(0xd) = bVar1 | 1;
     }

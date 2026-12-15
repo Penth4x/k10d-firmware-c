@@ -18,8 +18,8 @@
 void set_flag_from_two_bit_conditions(void)
 
 {
-  if ((IO8(0x3c4de) & 1) == 0) {
-    if ((IO8(0x3c4df) & 8) == 0) {
+  if ((BITS8(0x3c4de).b0 == 0)) {
+    if ((BITS8(0x3c4df).b3 == 0)) {
       select_and_store_value_000c3b8e();
     }
     else {

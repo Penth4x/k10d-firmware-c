@@ -26,25 +26,18 @@ void toggle_bit_and_wait_for_flag_000eeb06(void)
   
   uVar2 = IO8(0x401);
   uVar1 = IO8(0x1);
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 1;
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 2;
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 8;
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 0x10;
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 0x40;
-  bVar3 = IO8(0x401);
-  IO8(0x401) = bVar3 | 0x80;
+  BITS8(0x401).b0 = 1;
+  BITS8(0x401).b1 = 1;
+  BITS8(0x401).b3 = 1;
+  BITS8(0x401).b4 = 1;
+  BITS8(0x401).b6 = 1;
+  BITS8(0x401).b7 = 1;
   bVar3 = 0;
   do {
     toggle_status_bits_based_on_flags_000eeb6c();
     bVar3 = bVar3 + 1;
   } while (bVar3 < 5);
-  bVar3 = IO8(0xa);
-  IO8(0xa) = bVar3 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar3 = IO8(0x5);
   while ((bVar3 & 4) == 0) {
     toggle_status_bits_based_on_flags_000eeb6c();

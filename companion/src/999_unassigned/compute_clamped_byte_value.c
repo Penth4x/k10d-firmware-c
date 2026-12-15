@@ -30,8 +30,8 @@ uint compute_clamped_byte_value(void)
   uint uVar7;
   
   iVar1 = 0;
-  if ((IO8(0x3c396) & 2) == 0) {
-    if ((IO8(0x3f325) & 1) == 0) {
+  if ((BITS8(0x3c396).b1 == 0)) {
+    if ((BITS8(0x3f325).b0 == 0)) {
       iVar3 = 0;
       iVar5 = 7;
       iVar6 = 0;
@@ -43,7 +43,7 @@ uint compute_clamped_byte_value(void)
       } while (0 < iVar5);
       uVar2 = unsigned_divide(iVar1 + iVar6,0xe);
     }
-    else if ((IO8(0x3ce06) & 0x20) == 0) {
+    else if ((BITS8(0x3ce06).b5 == 0)) {
       switch(IO8(0x3c467)) {
       case 1:
         uVar2 = (uint)IO8(0x3c523);

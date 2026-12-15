@@ -21,7 +21,7 @@ void update_dat_0003c564(void)
   undefined4 uVar1;
   
   IO8(0x3c564) = IO8(0x3c571);
-  if ((IO8(0x3c127) & 8) != 0) {
+  if ((BITS8(0x3c127).b3 != 0)) {
     uVar1 = compute_signed_offset_value_000c66f6(1);
     IO8(0x3c564) = clamp_value_and_set_flags_000c6682(uVar1,IO8(0x3c570),IO8(0x3c571));
   }

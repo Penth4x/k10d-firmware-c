@@ -32,7 +32,7 @@ void accumulate_pairwise_differences(int param_1)
   
   uVar3 = 0;
   uVar2 = 0;
-  if ((IO8(0x3cbd4) & 2) == 0) {
+  if ((BITS8(0x3cbd4).b1 == 0)) {
     if (param_1 < 0) {
       iVar6 = 0;
       iVar4 = (IO8(0x3cd47) - 1) + param_1;

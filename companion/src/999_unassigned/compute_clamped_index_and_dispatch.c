@@ -35,7 +35,7 @@ void compute_clamped_index_and_dispatch(void)
     iVar1 = 0xe;
     uVar2 = 2;
   }
-  if ((IO8(0x3c022) & 1) == 0) {
+  if ((BITS8(0x3c022).b0 == 0)) {
     iVar1 = 0xf;
     uVar2 = 0;
   }

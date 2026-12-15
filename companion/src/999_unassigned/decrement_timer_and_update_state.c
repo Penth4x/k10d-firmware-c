@@ -72,7 +72,7 @@ void decrement_timer_and_update_state(void)
       __EI();
     }
     else if (IO8(0x3c1fe) == '\x05') {
-      IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfb;
+      BITS8(0x3c1eb).b2 = 0;
       IO8(0x3c1e7) = IO8(0x3c1e7) & 0xcf | 4;
       IO8(0x3c1fe) = '\x06';
     }

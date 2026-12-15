@@ -33,15 +33,15 @@ void compute_signed_product_with_offset(void)
   IO16(0x3cc66) = (short)((uint)IO16(0x3cc26) * (uint)IO16(0x3cd44) >> 8);
   IO16(0x3cc68) = 0;
   uVar1 = 0;
-  if (((IO8(0x3ce00) & 1) != 0) && (uVar1 = (uint)(IO8(0x3c105) >> 5), (IO8(0x3c106) & 0x80) != 0))
+  if (((BITS8(0x3ce00).b0 != 0)) && (uVar1 = (uint)(IO8(0x3c105) >> 5), (BITS8(0x3c106).b7 != 0)))
   {
     uVar1 = -uVar1;
   }
-  IO8(0x3cbd3) = IO8(0x3cbd3) & 0x7f;
+  BITS8(0x3cbd3).b7 = 0;
   iVar2 = IO8(0x3cd46) + uVar1 + -7;
   if ((int)(IO8(0x3cd46) + uVar1) < 7) {
     iVar2 = -iVar2;
-    IO8(0x3cbd3) = IO8(0x3cbd3) | 0x80;
+    BITS8(0x3cbd3).b7 = 1;
   }
   if (iVar2 != 0) {
     uVar1 = uVar3 * uVar3 * iVar2 >> 0xf;

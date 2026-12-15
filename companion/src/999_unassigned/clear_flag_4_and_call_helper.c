@@ -20,10 +20,10 @@
 void clear_flag_4_and_call_helper(void)
 
 {
-  if ((IO8(0x3c021) & 0x10) != 0) {
+  if ((BITS8(0x3c021).b4 != 0)) {
     update_bit7_from_dat_0003c00f();
     IO16(0x3c024) = 0;
-    IO8(0x3c022) = IO8(0x3c022) & 0xbf;
+    BITS8(0x3c022).b6 = 0;
     IO8(0x3c021) = IO8(0x3c021) & 0xef;
   }
   return;

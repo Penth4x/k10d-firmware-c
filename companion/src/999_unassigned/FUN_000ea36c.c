@@ -15,10 +15,8 @@ void FUN_000ea36c(void)
   
   IO16(0x3c202) = 0;
   FUN_000ed7b6();
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 | 1;
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 | 2;
+  BITS8(0x2).b0 = 1;
+  BITS8(0x2).b1 = 1;
   FUN_000d5642(0x14);
   initialize_timer_state_block();
   bVar1 = IO8(0x57);

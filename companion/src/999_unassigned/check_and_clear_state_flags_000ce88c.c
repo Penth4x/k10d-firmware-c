@@ -21,14 +21,14 @@
 void check_and_clear_state_flags_000ce88c(void)
 
 {
-  if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
-    if ((IO16(0x3ce84) != IO16(0x3ce86)) || ((IO8(0x3c391) & 2) != 0)) {
+  if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
+    if ((IO16(0x3ce84) != IO16(0x3ce86)) || ((BITS8(0x3c391).b1 != 0))) {
       IO16(0x3ce84) = IO16(0x3ce86);
       FUN_000d5fe6();
     }
-    if (((IO8(0x3c330) & 1) != 0) && ((IO8(0x3c008) & 1) == 0)) {
+    if (((IO8(0x3c330) & 1) != 0) && ((BITS8(0x3c008).b0 == 0))) {
       IO8(0x3c330) = IO8(0x3c330) & 0xfe;
-      IO8(0x3c06e) = IO8(0x3c06e) & 0xbf;
+      BITS8(0x3c06e).b6 = 0;
       call_subroutine_with_0x40();
       call_subroutine_with_0x78();
     }

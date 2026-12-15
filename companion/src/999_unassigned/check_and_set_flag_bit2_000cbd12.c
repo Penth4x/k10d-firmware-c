@@ -37,12 +37,12 @@ uint32_t check_and_set_flag_bit2_000cbd12(void)
     FUN_000cc4cc();
     if ((IO8(0x3ce01) & 0x10) == 0) {
       bVar2 = false;
-      if (((IO8(0x3ce01) & 0x20) != 0) || ((IO8(0x3ce62) & 8) != 0)) {
+      if (((IO8(0x3ce01) & 0x20) != 0) || ((BITS8(0x3ce62).b3 != 0))) {
         bVar2 = true;
       }
-      if (((!bVar2) && ((IO8(0x3ce09) & 0x40) == 0)) &&
-         (((IO8(0x3f281) & 0x80) != 0 || ((IO8(0x3cf0f) & 0xf) == 0)))) {
-        IO8(0x3ce06) = IO8(0x3ce06) | 4;
+      if (((!bVar2) && ((BITS8(0x3ce09).b6 == 0))) &&
+         (((BITS8(0x3f281).b7 != 0) || ((IO8(0x3cf0f) & 0xf) == 0)))) {
+        BITS8(0x3ce06).b2 = 1;
       }
     }
   }

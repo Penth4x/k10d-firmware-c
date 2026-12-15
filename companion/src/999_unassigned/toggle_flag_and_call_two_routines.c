@@ -18,8 +18,8 @@
 void toggle_flag_and_call_two_routines(void)
 
 {
-  if ((IO8(0x3c193) & 1) != 0) {
-    IO8(0x3c588) = IO8(0x3c588) | 1;
+  if ((BITS8(0x3c193).b0 != 0)) {
+    BITS8(0x3c588).b0 = 1;
     reset_flag_after_call();
     FUN_000c209e();
     IO8(0x3c588) = IO8(0x3c588) & 0xfe;

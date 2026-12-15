@@ -26,7 +26,7 @@ int select_entry_by_threshold_000d4884(int param_1)
   
   IO8(0x3cc6c) = 0;
   iVar2 = param_1;
-  if (((IO8(0x3ce06) & 0x20) != 0) || ((IO8(0x3ce05) & 1) != 0)) {
+  if (((BITS8(0x3ce06).b5 != 0)) || ((BITS8(0x3ce05).b0 != 0))) {
     if ((ushort)((ushort)IO8(0x3ce12) + (ushort)IO8(0x3ce13)) < *(ushort *)(param_1 * 2 + 0x3cc32))
     {
       iVar1 = IO8(0x3cc6f) - 1;

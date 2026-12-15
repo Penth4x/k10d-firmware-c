@@ -20,15 +20,15 @@ void assemble_status_word(void)
 
 {
   IO8(0x3c180) = IO8(0x3c180) | ((uint8_t *)&DAT_000f9ac8)[IO8(0x3c440)];
-  if (((IO8(0x3c181) & 0x80) != 0) || ((IO8(0x3c181) & 0x40) != 0)) {
+  if (((BITS8(0x3c181).b7 != 0)) || ((BITS8(0x3c181).b6 != 0))) {
     IO8(0x3c180) = IO8(0x3c180) | 6;
   }
-  if ((IO8(0x3c58b) & 2) != 0) {
+  if ((BITS8(0x3c58b).b1 != 0)) {
     IO8(0x3c180) = IO8(0x3c180) | 1;
   }
   IO8(0x3c181) = (byte)(IO8(0x3c483) + 8 >> 1) | IO8(0x3c181);
   IO8(0x3c182) = map_raw_value_to_byte_level();
-  if ((((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 1) == 0)) && ((IO8(0x3c129) & 1) == 0)) {
+  if ((((IO8(0x3c127) & 2) == 0) && ((IO8(0x3c127) & 1) == 0)) && ((BITS8(0x3c129).b0 == 0))) {
     if (((IO8(0x3c492) == '\x06') || (IO8(0x3c492) == '\r')) || (IO8(0x3c492) == '\x16')) {
       IO8(0x3c183) = compute_clamped_offset_000c2238(__frv_reg_unset(4));
     }

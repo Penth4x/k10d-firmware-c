@@ -11,7 +11,7 @@ void FUN_000ca554(void)
   if (IO8(0x3c285) != 0xff) {
     IO8(0x3c482) = IO8(0x3c285);
     IO8(0x3c490) = IO8(0x3c286);
-    IO8(0x3c41a) = IO8(0x3c41a) | 8;
+    BITS8(0x3c41a).b3 = 1;
     update_camera_state_flags();
   }
   return;

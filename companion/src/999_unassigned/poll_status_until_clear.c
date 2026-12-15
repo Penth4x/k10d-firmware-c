@@ -26,10 +26,10 @@ int poll_status_until_clear(void)
   int iVar2;
   int iVar3;
   
-  IO8(0x3c07f) = IO8(0x3c07f) | 4;
+  BITS8(0x3c07f).b2 = 1;
   iVar3 = 0;
   FUN_000cdeb8();
-  if ((((IO8(0x3ce01) & 1) == 0) || ((IO8(0x3ce05) & 1) != 0)) && ((IO8(0x3ce06) & 1) == 0)) {
+  if ((((BITS8(0x3ce01).b0 == 0)) || ((BITS8(0x3ce05).b0 != 0))) && ((BITS8(0x3ce06).b0 == 0))) {
     iVar3 = update_state_flag_and_dispatch_000db35a();
     process_camera_state_flags_000c4a56();
     if (iVar3 == 1) {

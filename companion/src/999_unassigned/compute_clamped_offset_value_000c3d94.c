@@ -30,10 +30,10 @@ void compute_clamped_offset_value_000c3d94(void)
   }
   IO8(0x3c572) = (signed char)(uVar1 >> 1) + IO8(0x3c576) + -8;
   IO8(0x3c572) = clamp_value_to_range_000d9ac0(IO8(0x3c572),0x58,0x6c);
-  if ((((IO8(0x3c127) & 8) != 0) && ((IO8(0x3c101) & 0x20) == 0)) && (0x2f < IO8(0x3c566))) {
+  if ((((BITS8(0x3c127).b3 != 0)) && ((BITS8(0x3c101).b5 == 0))) && (0x2f < IO8(0x3c566))) {
     iVar2 = update_mode_indexed_state();
     iVar2 = (0x30 - iVar2) / 2;
-    if ((IO8(0x3c580) & 0x10) == 0) {
+    if ((BITS8(0x3c580).b4 == 0)) {
       if (iVar2 < 0) {
         iVar2 = 0;
       }

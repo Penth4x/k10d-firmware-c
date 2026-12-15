@@ -23,7 +23,7 @@ void toggle_bit6_based_on_counter(void)
   
   if (IO16(0x3f3b8) < IO16(0x3c806)) {
     bVar1 = IO8(0x3c804) | 0x40;
-    if ((IO8(0x3c804) & 0x20) != 0) {
+    if ((BITS8(0x3c804).b5 != 0)) {
       IO8(0x3c804) = IO8(0x3c804) | 0xc0;
       return;
     }

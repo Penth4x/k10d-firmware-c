@@ -8,9 +8,9 @@
 
 void FUN_000c466e(void)
 {
-  IO8(0x3c184) = IO8(0x3c184) | 0x20;
-  if (((IO8(0x3c588) & 2) == 0) || ((IO8(0x3c588) & 0x80) == 0)) {
-    if ((IO8(0x3c588) & 4) != 0) {
+  BITS8(0x3c184).b5 = 1;
+  if (((BITS8(0x3c588).b1 == 0)) || ((BITS8(0x3c588).b7 == 0))) {
+    if ((BITS8(0x3c588).b2 != 0)) {
       IO8(0x3c185) = IO8(0x3c185) | 100;
       clamp_and_store_byte_000c4898();
     }

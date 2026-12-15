@@ -23,7 +23,7 @@ void dispatch_state_transition_000c4fc0(void)
      (IO8(0x3c440) == '\a')) {
     decrement_state_counters();
   }
-  if ((((IO8(0x3c589) & 1) == 0) ||
+  if ((((BITS8(0x3c589).b0 == 0)) ||
       (((IO8(0x3c492) != '\x06' && (IO8(0x3c492) != '\r')) && (IO8(0x3c492) != '\x16')))) &&
      ((IO8(0x3c493) != '\n' && ((IO8(0x3c493) != '\x12' || (IO8(0x3c46d) != '\a')))))) {
     if ((IO8(0x3c493) == '\b') || (IO8(0x3c493) == '\t')) {

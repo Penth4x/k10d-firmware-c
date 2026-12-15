@@ -20,19 +20,19 @@
 void check_and_run_state_transitions_000e8460(void)
 
 {
-  if (((((IO8(0x3c02f) & 1) == 0) && ((IO8(0x3c067) & 0x20) != 0)) && ((IO8(0x3c00b) & 0x40) == 0))
-     && ((IO8(0x3c02f) & 1) == 0)) {
+  if (((((BITS8(0x3c02f).b0 == 0)) && ((BITS8(0x3c067).b5 != 0))) && ((BITS8(0x3c00b).b6 == 0)))
+     && ((BITS8(0x3c02f).b0 == 0))) {
     call_subroutine_with_arg_9();
     update_status_flag_bits_000e7ade();
-    if (((IO8(0x3f3e1) & 0x80) == 0) && ((IO8(0x3c066) & 1) != 0)) {
+    if (((BITS8(0x3f3e1).b7 == 0)) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
-      if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0))
+      if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((BITS8(0x3c395).b5 == 0)))
       {
         call_subroutine_with_arg_0x4e();
         call_d5afc_with_0x55();
         FUN_000d5ff0();
       }
-      if ((IO8(0x3c020) & 0x10) != 0) {
+      if ((BITS8(0x3c020).b4 != 0)) {
         IO8(0x48c) = 0;
       }
     }

@@ -25,8 +25,8 @@ void adjust_clamped_offset_value_000c22d2(void)
   int iVar1;
   signed char cVar2;
   
-  IO8(0x3c581) = IO8(0x3c581) & 0xef;
-  if (((((IO8(0x3c410) & 0x40) != 0) && ((IO8(0x3c4de) & 2) == 0)) && ((IO8(0x3c582) & 4) == 0)) &&
+  BITS8(0x3c581).b4 = 0;
+  if (((((BITS8(0x3c410).b6 != 0)) && ((BITS8(0x3c4de).b1 == 0))) && ((BITS8(0x3c582).b2 == 0))) &&
      (IO8(0x3c440) != '\x06')) {
     iVar1 = compute_and_write_scaled_value();
     iVar1 = iVar1 + -8;
@@ -64,7 +64,7 @@ void adjust_clamped_offset_value_000c22d2(void)
       break;
     case '\x03':
     case '\x05':
-      if ((IO8(0x3c58a) & 4) == 0) {
+      if ((BITS8(0x3c58a).b2 == 0)) {
         cVar2 = '\0';
       }
       else {
@@ -83,11 +83,11 @@ void adjust_clamped_offset_value_000c22d2(void)
       if (IO8(0x3c566) < IO8(0x3c3ad)) {
         IO8(0x3c566) = IO8(0x3c3ad);
       }
-      if ((IO8(0x3c4de) & 0x20) == 0) {
+      if ((BITS8(0x3c4de).b5 == 0)) {
         IO8(0x3c568) = IO8(0x3c566) + IO8(0x3c48a);
         IO8(0x3c56a) = (IO8(0x3c566) + IO8(0x3c48a)) - IO8(0x3c48d);
         IO8(0x3c56b) = (IO8(0x3c566) + IO8(0x3c48a)) - IO8(0x3c48d);
-        if ((IO8(0x3c589) & 1) != 0) {
+        if ((BITS8(0x3c589).b0 != 0)) {
           IO8(0x3c56a) = IO8(0x3c56a) + IO8(0x3c567);
         }
       }

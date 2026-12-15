@@ -18,9 +18,9 @@
 uint clamp_value_by_flags_000c7ea4(uint param_1)
 
 {
-  if (((((IO8(0x3c58b) & 1) != 0) && (IO8(0x3c492) != '\x06')) && (IO8(0x3c492) != '\r')) &&
+  if (((((BITS8(0x3c58b).b0 != 0)) && (IO8(0x3c492) != '\x06')) && (IO8(0x3c492) != '\r')) &&
      (IO8(0x3c493) != '\n')) {
-    if (((IO8(0x3c181) & 0x40) == 0) && ((IO8(0x3c181) & 0x80) == 0)) {
+    if (((BITS8(0x3c181).b6 == 0)) && ((BITS8(0x3c181).b7 == 0))) {
       if (IO8(0x3c571) < param_1) {
         param_1 = (uint)IO8(0x3c571);
       }

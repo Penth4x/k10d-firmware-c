@@ -19,11 +19,11 @@
 void handle_flag_0x80_event(void)
 
 {
-  if ((IO8(0x3c127) & 0x80) != 0) {
+  if ((BITS8(0x3c127).b7 != 0)) {
     check_key_enabled_and_dispatch(0xd1);
-    IO8(0x3c130) = IO8(0x3c130) & 0xf7;
+    BITS8(0x3c130).b3 = 0;
     update_status_byte_and_send_000e1b62();
-    if ((IO8(0x3c114) & 0x40) != 0) {
+    if ((BITS8(0x3c114).b6 != 0)) {
       wait_for_flag_clear_with_timeout();
     }
   }

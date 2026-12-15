@@ -16,9 +16,9 @@
 void update_flag_bit_from_byte(void)
 
 {
-  IO8(0x3c4d3) = IO8(0x3c4d3) & 0x7f;
+  BITS8(0x3c4d3).b7 = 0;
   if (IO8(0x3c3c6) != '\0') {
-    IO8(0x3c4d3) = IO8(0x3c4d3) | 0x80;
+    BITS8(0x3c4d3).b7 = 1;
   }
   return;
 }

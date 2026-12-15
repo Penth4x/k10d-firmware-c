@@ -33,7 +33,7 @@ void adjust_byte_counter_by_mode(void)
     IO8(0x3cc94) = 0xfb;
     IO8(0x3cc93) = IO8(0x3cc93) + -5;
   }
-  if (((IO8(0x3ce06) & 4) != 0) && ((IO8(0x3cbef) & 0x40) == 0)) {
+  if (((BITS8(0x3ce06).b2 != 0)) && ((BITS8(0x3cbef).b6 == 0))) {
     iVar2 = (int)IO8(0x3cc95);
     if (IO8(0x3cc95) < '\0') {
       iVar2 = iVar2 + -1;

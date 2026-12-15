@@ -23,12 +23,9 @@ void dispatch_mode_transition_000dfc72(int param_1,uint32_t param_2)
   undefined1 uVar3;
   
   if (param_1 == 0) {
-    bVar1 = IO8(0x409);
-    IO8(0x409) = bVar1 | 0x40;
-    bVar1 = IO8(0x9);
-    IO8(0x9) = bVar1 & 0xbf;
-    bVar1 = IO8(0x409);
-    IO8(0x409) = bVar1 | 0x20;
+    BITS8(0x409).b6 = 1;
+    BITS8(0x9).b6 = 0;
+    BITS8(0x409).b5 = 1;
     bVar1 = IO8(0x9);
     IO8(0x9) = bVar1 | 0x20;
   }
@@ -38,12 +35,9 @@ void dispatch_mode_transition_000dfc72(int param_1,uint32_t param_2)
   IO8(0x63) = 0xb2;
   IO8(0x62) = 0x11;
   IO8(0x60) = 4;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 1;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 2;
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 | 4;
+  BITS8(0x400).b0 = 1;
+  BITS8(0x400).b1 = 1;
+  BITS8(0x400).b2 = 1;
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
     IO16(0x64) = 0x1f;
@@ -52,14 +46,13 @@ void dispatch_mode_transition_000dfc72(int param_1,uint32_t param_2)
     IO16(0x64) = 1;
   }
   IO8(0x420) = 6;
-  bVar1 = IO8(0x67);
-  IO8(0x67) = bVar1 | 2;
+  BITS8(0x67).b1 = 1;
   if (param_1 == 0) {
     FUN_000dfd2c();
   }
   else if (param_1 == 1) {
     sync_16_byte_table(param_2);
-    if ((IO8(0x3c4da) & 0x80) == 0) {
+    if ((BITS8(0x3c4da).b7 == 0)) {
       bVar1 = IO8(0x9);
       IO8(0x9) = bVar1 & 0xbf;
     }
@@ -70,7 +63,7 @@ void dispatch_mode_transition_000dfc72(int param_1,uint32_t param_2)
   }
   else if (param_1 == 2) {
     set_bit3_of_dat_0003c4bf(param_2);
-    if ((IO8(0x3c4da) & 0x80) == 0) {
+    if ((BITS8(0x3c4da).b7 == 0)) {
       bVar1 = IO8(0x9);
       IO8(0x9) = bVar1 & 0xbf;
     }

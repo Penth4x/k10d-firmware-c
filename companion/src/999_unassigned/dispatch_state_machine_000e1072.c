@@ -34,8 +34,8 @@ void dispatch_state_machine_000e1072(void)
     set_flag_if_state_matches();
     IO8(0x3c023) = IO8(0x3c023) & 0x7f;
     if (((((IO16(0x3c126) & 0x80) != 0) || ((IO16(0x3c126) & 0x20) != 0)) &&
-        ((IO8(0x3f505) & 0x80) != 0)) && (bVar1 = IO8(0x484), (bVar1 & 3) != 2)) {
-      if ((IO8(0x3c021) & 0x80) != 0) {
+        ((BITS8(0x3f505).b7 != 0))) && (bVar1 = IO8(0x484), (bVar1 & 3) != 2)) {
+      if ((BITS8(0x3c021).b7 != 0)) {
         bVar1 = IO8(0xd);
         IO8(0xd) = bVar1 | 1;
       }
@@ -62,7 +62,7 @@ void dispatch_state_machine_000e1072(void)
       FUN_000e1210();
     }
     if ((IO8(0x3c023) & 0x80) != 0) {
-      if (((IO8(0x3c021) & 0x80) != 0) && ((IO8(0x3f50e) & 2) != 0)) {
+      if (((BITS8(0x3c021).b7 != 0)) && ((BITS8(0x3f50e).b1 != 0))) {
         bVar1 = IO8(0xd);
         IO8(0xd) = bVar1 & 0xfe;
       }

@@ -26,7 +26,7 @@ uint32_t run_gated_state_loop(void)
   
   uVar4 = 0;
   set_flag_from_byte_state(&sStack_16);
-  if ((sStack_16 != 0) && ((IO8(0x3c038) & 0x20) == 0)) {
+  if ((sStack_16 != 0) && ((BITS8(0x3c038).b5 == 0))) {
     IO8(0x3c023) = IO8(0x3c023) | 1;
     clear_bit_5_of_0x3c021_000e3aac();
     clear_and_reset_flag_bytes();
@@ -58,7 +58,7 @@ uint32_t run_gated_state_loop(void)
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
       dispatch_mode_transition_sequence();
-      if ((IO8(0x3f504) & 4) != 0) {
+      if ((BITS8(0x3f504).b2 != 0)) {
         process_pending_event_flags_000d6bf2();
         poll_keypad_until_release();
       }
@@ -66,7 +66,7 @@ uint32_t run_gated_state_loop(void)
       dispatch_state_transition_000f01dc(0);
       process_state_flags_and_dispatch_000cb0c6();
       dispatch_mode_transition_000dfc72(1,0);
-      if (((IO8(0x3c023) & 4) == 0) && ((IO8(0x3f50e) & 1) != 0)) {
+      if (((IO8(0x3c023) & 4) == 0) && ((BITS8(0x3f50e).b0 != 0))) {
         IO8(0x3c054) = 0xff;
         IO8(0x96) = 0xff;
       }

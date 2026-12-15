@@ -22,10 +22,10 @@ void wait_and_update_state_flags(void)
   byte bVar1;
   
   write_masked_field_and_call_two_routines(0xf,1);
-  if ((IO8(0x3c1ec) & 8) == 0) {
+  if ((BITS8(0x3c1ec).b3 == 0)) {
     busy_wait_on_mode_flag(2000);
   }
-  else if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+  else if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
     if (IO8(0x3c25b) == '\0') {
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
@@ -44,8 +44,7 @@ void wait_and_update_state_flags(void)
     while ((bVar1 & 4) == 0) {
       bVar1 = IO8(0x4f);
     }
-    bVar1 = IO8(0x4f);
-    IO8(0x4f) = bVar1 & 0xfb;
+    BITS8(0x4f).b2 = 0;
     set_two_byte_state_pair_000ecd6c();
     bVar1 = IO8(0x4f);
     IO8(0x4f) = bVar1 & 0xfb;
@@ -57,7 +56,7 @@ void wait_and_update_state_flags(void)
   accumulate_ten_sample_values_000ece5c();
   IO8(0x3c02d) = (byte)IO16(0x3c210);
   bVar1 = IO8(0x3c02d);
-  if ((IO8(0x3c066) & 1) == 0) {
+  if ((BITS8(0x3c066).b0 == 0)) {
     IO8(0x3c241) = IO8(0x3c02d);
     bVar1 = IO8(0x3c243);
   }

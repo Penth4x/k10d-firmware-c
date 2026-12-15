@@ -21,7 +21,7 @@ uint check_two_flags_and_return_shifted_value(void)
 {
   byte bVar1;
   
-  if (((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) {
+  if (((BITS8(0x3c127).b5 != 0)) && ((BITS8(0x3c128).b7 != 0))) {
     clear_bit2_and_bit7_flags();
   }
   bVar1 = IO8(0xb);

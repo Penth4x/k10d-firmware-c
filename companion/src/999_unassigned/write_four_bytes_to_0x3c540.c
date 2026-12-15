@@ -46,13 +46,13 @@ void write_four_bytes_to_0x3c540(void)
       iVar2 = iVar2 + -1;
     } while (0 < iVar2);
   }
-  else if (((((IO8(0x3c127) & 8) == 0) && ((IO8(0x3c127) & 1) == 0)) || ((IO8(0x3c126) & 8) != 0))
-          && ((IO8(0x3c126) & 2) == 0)) {
+  else if (((((BITS8(0x3c127).b3 == 0)) && ((BITS8(0x3c127).b0 == 0))) || ((BITS8(0x3c126).b3 != 0)))
+          && ((BITS8(0x3c126).b1 == 0))) {
     iVar2 = 0;
     iStack_28 = 4;
     do {
-      if ((IO8(0x3c126) & 8) == 0) {
-        if ((IO8(0x3c127) & 4) == 0) {
+      if ((BITS8(0x3c126).b3 == 0)) {
+        if ((BITS8(0x3c127).b2 == 0)) {
           *(signed char *)(iVar2 + 0x3c540) = -cVar1;
         }
         else {
@@ -67,8 +67,8 @@ void write_four_bytes_to_0x3c540(void)
       else {
         *(signed char *)(iVar2 + 0x3c540) = IO8(0x3c560) - DAT_000f9dda;
       }
-      if ((IO8(0x3c126) & 8) == 0) {
-        if ((IO8(0x3c127) & 4) == 0) {
+      if ((BITS8(0x3c126).b3 == 0)) {
+        if ((BITS8(0x3c127).b2 == 0)) {
           *(signed char *)(iVar2 + 0x3c541) = -cVar1;
         }
         else {
@@ -83,8 +83,8 @@ void write_four_bytes_to_0x3c540(void)
       else {
         *(signed char *)(iVar2 + 0x3c541) = IO8(0x3c560) - DAT_000f9dda;
       }
-      if ((IO8(0x3c126) & 8) == 0) {
-        if ((IO8(0x3c127) & 4) == 0) {
+      if ((BITS8(0x3c126).b3 == 0)) {
+        if ((BITS8(0x3c127).b2 == 0)) {
           *(signed char *)(iVar2 + 0x3c542) = -cVar1;
         }
         else {
@@ -99,8 +99,8 @@ void write_four_bytes_to_0x3c540(void)
       else {
         *(signed char *)(iVar2 + 0x3c542) = IO8(0x3c560) - DAT_000f9dda;
       }
-      if ((IO8(0x3c126) & 8) == 0) {
-        if ((IO8(0x3c127) & 4) == 0) {
+      if ((BITS8(0x3c126).b3 == 0)) {
+        if ((BITS8(0x3c127).b2 == 0)) {
           *(signed char *)(iVar2 + 0x3c543) = -cVar1;
         }
         else {
@@ -124,7 +124,7 @@ void write_four_bytes_to_0x3c540(void)
     iStack_2c = 4;
     do {
       cVar6 = '\0';
-      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
+      if (((BITS8(0x3c126).b1 != 0)) && (cVar6 = DAT_000f9dd9, (BITS8(0x3c127).b1 != 0))) {
         cVar6 = cVar1;
       }
       iVar7 = compute_shifted_byte_value(iVar2);
@@ -136,7 +136,7 @@ void write_four_bytes_to_0x3c540(void)
            cVar6;
       iVar7 = iVar2 + 1;
       cVar6 = '\0';
-      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
+      if (((BITS8(0x3c126).b1 != 0)) && (cVar6 = DAT_000f9dd9, (BITS8(0x3c127).b1 != 0))) {
         cVar6 = cVar1;
       }
       iVar3 = compute_shifted_byte_value(iVar7);
@@ -148,7 +148,7 @@ void write_four_bytes_to_0x3c540(void)
            cVar6;
       iVar7 = iVar2 + 2;
       cVar6 = '\0';
-      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
+      if (((BITS8(0x3c126).b1 != 0)) && (cVar6 = DAT_000f9dd9, (BITS8(0x3c127).b1 != 0))) {
         cVar6 = cVar1;
       }
       iVar3 = compute_shifted_byte_value(iVar7);
@@ -160,7 +160,7 @@ void write_four_bytes_to_0x3c540(void)
            cVar6;
       iVar7 = iVar2 + 3;
       cVar6 = '\0';
-      if (((IO8(0x3c126) & 2) != 0) && (cVar6 = DAT_000f9dd9, (IO8(0x3c127) & 2) != 0)) {
+      if (((BITS8(0x3c126).b1 != 0)) && (cVar6 = DAT_000f9dd9, (BITS8(0x3c127).b1 != 0))) {
         cVar6 = cVar1;
       }
       iVar3 = compute_shifted_byte_value(iVar7);

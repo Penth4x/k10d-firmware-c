@@ -27,7 +27,7 @@ uint sum_absolute_diffs_of_two_arrays(int param_1)
   ushort *puVar6;
   
   uVar1 = 0;
-  if ((IO8(0x3cbd4) & 2) == 0) {
+  if ((BITS8(0x3cbd4).b1 == 0)) {
     if (param_1 < 0) {
       iVar3 = 0;
       uVar2 = (uint)IO8(0x3cd47) + param_1;

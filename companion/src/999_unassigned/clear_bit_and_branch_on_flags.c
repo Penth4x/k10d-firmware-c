@@ -19,13 +19,13 @@ void clear_bit_and_branch_on_flags(void)
 
 {
   clear_state_flags_and_set_bit();
-  IO8(0x3c4bf) = IO8(0x3c4bf) & 0xf7;
-  if ((IO8(0x3c491) & 1) == 0) {
-    if ((IO8(0x3c030) & 4) != 0) {
-      IO8(0x3c028) = IO8(0x3c028) | 2;
+  BITS8(0x3c4bf).b3 = 0;
+  if ((BITS8(0x3c491).b0 == 0)) {
+    if ((BITS8(0x3c030).b2 != 0)) {
+      BITS8(0x3c028).b1 = 1;
     }
-    if ((IO8(0x3c393) & 8) != 0) {
-      IO8(0x3c4d0) = IO8(0x3c4d0) | 2;
+    if ((BITS8(0x3c393).b3 != 0)) {
+      BITS8(0x3c4d0).b1 = 1;
     }
     FUN_000f641a();
   }

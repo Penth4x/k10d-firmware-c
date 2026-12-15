@@ -26,8 +26,8 @@ uint32_t wait_for_status_bit_7(void)
   
   sVar3 = 4;
   dispatch_on_flag_bits_000e7846();
-  if ((IO8(0x3c021) & 0x80) != 0) {
-    if ((IO8(0x3f50e) & 2) == 0) {
+  if ((BITS8(0x3c021).b7 != 0)) {
+    if ((BITS8(0x3f50e).b1 == 0)) {
       bVar1 = IO8(0xd);
       IO8(0xd) = bVar1 | 1;
     }
@@ -36,15 +36,12 @@ uint32_t wait_for_status_bit_7(void)
       IO8(0xd) = bVar1 & 0xfe;
     }
   }
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xfe;
-  bVar1 = IO8(0x48c);
-  IO8(0x48c) = bVar1 | 0x40;
+  BITS8(0x0).b0 = 0;
+  BITS8(0x48c).b6 = 1;
   do {
     dispatch_on_flag_bits_000e7846();
     sVar3 = sVar3 + -1;
-    bVar1 = IO8(0x48c);
-    IO8(0x48c) = bVar1 | 0x40;
+    BITS8(0x48c).b6 = 1;
     IO8(0x481) = 0x91;
     standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
     standby_rd = IO8(0x481);
@@ -53,8 +50,7 @@ uint32_t wait_for_status_bit_7(void)
     __asm("\tNOP");
     __asm("\tNOP");
     __asm("\tNOP");
-    bVar1 = IO8(0x48c);
-    IO8(0x48c) = bVar1 & 0xbf;
+    BITS8(0x48c).b6 = 0;
     bVar1 = IO8(0x48c);
     while ((bVar1 & 0x80) == 0) {
       bVar1 = IO8(0x48c);

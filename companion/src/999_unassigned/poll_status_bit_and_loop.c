@@ -30,8 +30,7 @@ uint32_t poll_status_bit_and_loop(void)
     call_subroutine_with_arg_9();
     bVar1 = IO8(0x400);
     IO8(0x400) = bVar1 & 0xfe;
-    bVar1 = IO8(0xa);
-    IO8(0xa) = bVar1 | 1;
+    BITS8(0xa).b0 = 1;
     bVar1 = IO8(0x40a);
     IO8(0x40a) = bVar1 | 1;
     clear_state_flags_and_set_bit();

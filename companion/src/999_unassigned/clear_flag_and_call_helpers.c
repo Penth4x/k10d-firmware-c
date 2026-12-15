@@ -20,7 +20,7 @@ void clear_flag_and_call_helpers(void)
 {
   byte bVar1;
   
-  if ((IO8(0x3f504) & 2) != 0) {
+  if ((BITS8(0x3f504).b1 != 0)) {
     bVar1 = IO8(0x48c);
     IO8(0x48c) = bVar1 & 0xbf;
     poll_keypad_until_release();

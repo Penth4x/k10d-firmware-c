@@ -9,9 +9,9 @@
 bool FUN_000d52b4(void)
 
 {
-  IO8(0x3cbb7) = IO8(0x3cbb7) | 0x10;
+  BITS8(0x3cbb7).b4 = 1;
   update_two_pointer_pairs();
   accumulate_flag_based_offset();
   update_status_bits_from_flags();
-  return (IO8(0x3cb9b) & 0x20) != 0;
+  return (BITS8(0x3cb9b).b5 != 0);
 }

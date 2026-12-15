@@ -44,7 +44,7 @@ void dispatch_mode_transition_000cfe18(int param_1,int param_2,int param_3,uint3
     }
   }
   if ((3 < param_1) && (param_1 < 7)) {
-    IO8(0x3ce7e) = IO8(0x3ce7e) | 1;
+    BITS8(0x3ce7e).b0 = 1;
   }
   if ((*(uint *)(((uint8_t *)&DAT_000fb020) + param_1 * 4) & IO32(0x3cfa4)) == 0) {
     zero_fill_two_byte_array((int)(uVar5),(uint16_t *)(param_4));
@@ -56,7 +56,7 @@ void dispatch_mode_transition_000cfe18(int param_1,int param_2,int param_3,uint3
         sVar2 = IO16(0x4a);
       }
     }
-    IO8(0x3ce7e) = IO8(0x3ce7e) & 0xfe;
+    BITS8(0x3ce7e).b0 = 0;
   }
   else {
     FUN_000cffd2(param_1, __frv_reg_unset(5));
@@ -71,7 +71,7 @@ void dispatch_mode_transition_000cfe18(int param_1,int param_2,int param_3,uint3
     }
     generate_tone_ramp_values((uint)(uVar5),(ushort *)(param_4));
     clear_two_flag_bits_on_small_param(0,uVar4);
-    IO8(0x3ce7e) = IO8(0x3ce7e) & 0xfe;
+    BITS8(0x3ce7e).b0 = 0;
     if (2 < param_1) {
       uVar1 = IO16(0x4a);
       while (uVar4 <= uVar1) {

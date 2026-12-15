@@ -20,11 +20,11 @@
 void dispatch_event_by_code_000da3b8(void)
 
 {
-  if ((((IO8(0x3c589) & 1) == 0) || ((IO8(0x3c58b) & 2) == 0)) || ((IO8(0x3c58b) & 8) != 0)) {
+  if ((((BITS8(0x3c589).b0 == 0)) || ((BITS8(0x3c58b).b1 == 0))) || ((BITS8(0x3c58b).b3 != 0))) {
     if (IO8(0x3c493) == '\n') {
       IO16(0x3c19c) = compute_clamped_index_000c4a06();
     }
-    else if ((((IO8(0x3c193) & 1) != 0) && ((IO8(0x3c58b) & 2) != 0)) && ((IO8(0x3c58b) & 8) == 0))
+    else if ((((BITS8(0x3c193).b0 != 0)) && ((BITS8(0x3c58b).b1 != 0))) && ((BITS8(0x3c58b).b3 == 0)))
     {
       initialize_interrupt_context();
     }

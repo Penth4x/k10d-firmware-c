@@ -26,8 +26,7 @@ void toggle_bit_7_and_wait(void)
     toggle_two_register_states();
     bVar1 = bVar1 + 1;
   } while (bVar1 < 5);
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 0x80;
+  BITS8(0xa).b7 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 4) == 0) {
     toggle_two_register_states();

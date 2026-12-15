@@ -29,7 +29,7 @@ signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,uint8_t *par
   bVar2 = false;
   iVar4 = 0;
   iVar5 = 3;
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     bVar2 = true;
   }
   if (bVar2) {
@@ -39,10 +39,8 @@ signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,uint8_t *par
     FUN_000f3072();
     do {
       IO8(0x3c122) = '\0';
-      bVar1 = IO8(0x0);
-      IO8(0x0) = bVar1 | 2;
-      bVar1 = IO8(0x0);
-      IO8(0x0) = bVar1 & 0xf7;
+      BITS8(0x0).b1 = 1;
+      BITS8(0x0).b3 = 0;
       uStack_28 = param_1 & 0xf0;
       if (uStack_28 == 0x80) {
         iVar4 = wait_for_flag_and_set_state_000e1d48(5);

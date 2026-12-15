@@ -20,10 +20,10 @@ bool FUN_000f002a(void)
   write_masked_field_and_call_two_routines(6,uVar2);
   bVar1 = IO8(0x1);
   bVar3 = (bVar1 & 4) != 0;
-  if (((IO8(0x3c391) & 4) == 0) && ((IO8(0x3c000) & 8) == 0)) {
+  if (((BITS8(0x3c391).b2 == 0)) && ((BITS8(0x3c000).b3 == 0))) {
     bVar3 = true;
   }
-  if ((IO8(0x3c32c) & 2) != 0) {
+  if ((BITS8(0x3c32c).b1 != 0)) {
     bVar3 = true;
   }
   return bVar3;

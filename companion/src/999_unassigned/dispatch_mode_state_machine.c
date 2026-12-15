@@ -34,7 +34,7 @@ void dispatch_mode_state_machine(void)
       bVar1 = IO8(0xb);
       if ((bVar1 & 4) == 0) {
         clear_bit7_and_call_helper();
-        if ((IO8(0x3c00f) & 0x40) == 0) {
+        if ((BITS8(0x3c00f).b6 == 0)) {
           call_subroutine_with_arg_9();
           update_state_flags_and_dispatch();
         }
@@ -53,7 +53,7 @@ void dispatch_mode_state_machine(void)
       bVar1 = IO8(0x8);
       if ((bVar1 & 2) == 0) {
         clear_bit7_and_call_helper();
-        if ((IO8(0x3c00f) & 0x40) == 0) {
+        if ((BITS8(0x3c00f).b6 == 0)) {
           call_subroutine_with_arg_9();
           update_state_flags_and_dispatch();
         }

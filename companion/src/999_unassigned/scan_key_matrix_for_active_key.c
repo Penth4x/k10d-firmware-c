@@ -30,7 +30,7 @@ signed char scan_key_matrix_for_active_key(void)
   bool bVar8;
   
   cVar4 = '\0';
-  if ((((IO8(0x3ce00) & 0x20) == 0) && ((IO8(0x3ce01) & 0x80) != 0)) && ((IO8(0x3ce01) & 0x40) == 0)
+  if ((((BITS8(0x3ce00).b5 == 0)) && ((BITS8(0x3ce01).b7 != 0))) && ((BITS8(0x3ce01).b6 == 0))
      ) {
     cVar7 = '\x03';
     iVar5 = 0;
@@ -40,7 +40,7 @@ signed char scan_key_matrix_for_active_key(void)
       if (((&DAT_0003cf10)[iVar5] & 0x80) != 0) {
         bVar1 = *(byte *)(iVar5 + 0x3cb81);
         uVar3 = bVar1 & 1;
-        if (((IO8(0x3f286) & 0x80) == 0) || ((IO8(0x3c588) & 8) == 0)) {
+        if (((BITS8(0x3f286).b7 == 0)) || ((BITS8(0x3c588).b3 == 0))) {
           cVar7 = '\x01';
           if ((bVar1 & 1) == 0) {
             bVar8 = false;
@@ -53,7 +53,7 @@ signed char scan_key_matrix_for_active_key(void)
           }
         }
         bVar1 = IO8(0x3f48c);
-        if ((IO8(0x3ce09) & 1) == 0) {
+        if ((BITS8(0x3ce09).b0 == 0)) {
           cVar7 = -0x10;
           uVar3 = check_mode_transition_allowed(*(byte *)(iVar5 + 0x3cb81) & 1,iVar5);
           bVar1 = bVar2;
@@ -73,9 +73,9 @@ signed char scan_key_matrix_for_active_key(void)
     bVar8 = cVar4 != '\0';
     cVar4 = '\0';
     if (bVar8) {
-      IO8(0x3ce01) = IO8(0x3ce01) | 0x40;
-      IO8(0x3cb80) = IO8(0x3cb80) & 0xfe;
-      if ((IO8(0x3ce06) & 2) == 0) {
+      BITS8(0x3ce01).b6 = 1;
+      BITS8(0x3cb80).b0 = 0;
+      if ((BITS8(0x3ce06).b1 == 0)) {
         cVar4 = '\x01';
       }
       else {

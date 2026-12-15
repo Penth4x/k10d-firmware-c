@@ -30,11 +30,11 @@ int clamp_value_with_offset(int param_1)
     iVar1 = (uint)IO8(0x3c564) + (uint)(byte)((uint8_t *)&DAT_000fa098)[IO8(0x3c49a)];
   }
   if (param_1 <= iVar1) {
-    IO8(0x3c4d7) = IO8(0x3c4d7) | 0x80;
+    BITS8(0x3c4d7).b7 = 1;
     iVar1 = param_1;
   }
   if (iVar1 < 0x1d) {
-    IO8(0x3c4d7) = IO8(0x3c4d7) | 0x40;
+    BITS8(0x3c4d7).b6 = 1;
     iVar1 = 0x1c;
   }
   return iVar1;

@@ -15,7 +15,7 @@
 void set_flags_if_bit3_set(void)
 
 {
-  if ((IO8(0x3f50e) & 8) != 0) {
+  if ((BITS8(0x3f50e).b3 != 0)) {
     DAT_00007004 = 1;
     IO8(0x486) = 1;
     IO8(0x487) = 0xf0;

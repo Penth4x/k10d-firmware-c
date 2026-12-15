@@ -26,7 +26,7 @@ uint8_t check_and_update_status_flags(void)
   int iVar3;
   undefined4 uStack_18;
   
-  if (((IO8(0x3c126) & 0x20) != 0) && ((IO8(0x3c143) & 0x40) != 0)) {
+  if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     uStack_18 = companion_read_ps();
     __DI();
     uVar1 = IO8(0x420);

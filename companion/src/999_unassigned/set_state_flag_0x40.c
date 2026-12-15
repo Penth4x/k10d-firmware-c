@@ -23,20 +23,20 @@ void set_state_flag_0x40(void)
   
   uVar1 = FUN_000f5090();
   uVar2 = compute_and_dispatch_value();
-  if (((((IO8(0x3c393) & 0x10) == 0) && ((IO8(0x3c1eb) & 2) == 0)) && ((IO8(0x3c4d4) & 0x40) == 0))
-     && (((IO8(0x3c000) & 0x80) == 0 && ((IO8(0x3c4de) & 0x20) == 0)))) {
+  if (((((BITS8(0x3c393).b4 == 0)) && ((BITS8(0x3c1eb).b1 == 0))) && ((BITS8(0x3c4d4).b6 == 0)))
+     && (((BITS8(0x3c000).b7 == 0) && ((BITS8(0x3c4de).b5 == 0))))) {
     decode_two_nibble_indices(uVar1);
   }
-  if (((IO8(0x3c440) == '\b') || (IO8(0x3c440) == '\x11')) || ((IO8(0x3c4d4) & 0x40) != 0)) {
-    if ((IO8(0x3c4d4) & 0x40) == 0) {
-      if ((IO8(0x3c4de) & 0x20) == 0) {
+  if (((IO8(0x3c440) == '\b') || (IO8(0x3c440) == '\x11')) || ((BITS8(0x3c4d4).b6 != 0))) {
+    if ((BITS8(0x3c4d4).b6 == 0)) {
+      if ((BITS8(0x3c4de).b5 == 0)) {
         if (IO8(0x3c48a) != '@') {
           IO8(0x3c4bd) = IO8(0x3c4bd) | 0x40;
         }
         if (IO8(0x3c48d) != '\0') {
           IO8(0x3c4b1) = IO8(0x3c4b1) | 0x40;
         }
-        if (((IO8(0x3c393) & 0x10) == 0) && ((IO8(0x3c000) & 0x80) == 0)) {
+        if (((BITS8(0x3c393).b4 == 0)) && ((BITS8(0x3c000).b7 == 0))) {
           IO8(0x3c4bd) = IO8(0x3c4bd) | 0x40;
           set_flags_and_call_handler(uVar1,0);
         }
@@ -46,9 +46,9 @@ void set_state_flag_0x40(void)
       }
     }
   }
-  else if ((IO8(0x3c4d0) & 0x20) == 0) {
-    if ((IO8(0x3c4de) & 0x20) == 0) {
-      if ((IO8(0x3c000) & 0x80) == 0) {
+  else if ((BITS8(0x3c4d0).b5 == 0)) {
+    if ((BITS8(0x3c4de).b5 == 0)) {
+      if ((BITS8(0x3c000).b7 == 0)) {
         IO8(0x3c4bd) = IO8(0x3c4bd) | 0x40;
         set_flags_and_call_handler(uVar1,0);
       }
@@ -75,7 +75,7 @@ void set_state_flag_0x40(void)
       }
       else if (IO8(0x3c48a) == '@') {
         if ((IO8(0x3c48d) != '\0') &&
-           (IO8(0x3c4b1) = IO8(0x3c4b1) | 0x40, (IO8(0x3f326) & 0x80) != 0)) {
+           (IO8(0x3c4b1) = IO8(0x3c4b1) | 0x40, (BITS8(0x3f326).b7 != 0))) {
           set_flags_and_call_handler(uVar2,1);
         }
       }
@@ -87,8 +87,8 @@ void set_state_flag_0x40(void)
         }
       }
     }
-    else if ((((IO8(0x3c4de) & 0x40) == 0) && (IO8(0x3c48d) != '\0')) &&
-            (IO8(0x3c4b1) = IO8(0x3c4b1) | 0x40, (IO8(0x3f326) & 0x80) != 0)) {
+    else if ((((BITS8(0x3c4de).b6 == 0)) && (IO8(0x3c48d) != '\0')) &&
+            (IO8(0x3c4b1) = IO8(0x3c4b1) | 0x40, (BITS8(0x3f326).b7 != 0))) {
       set_flags_and_call_handler(uVar2,1);
     }
   }

@@ -33,7 +33,7 @@ uint scale_value_by_mode_factor(uint param_1,int param_2)
     uVar3 = clamp_shifted_value_to_16_bits((uint)IO16(0x3cd52));
     uVar4 = clamp_product_to_16bit_000ce692(uVar3, __frv_reg_unset(5));
     uVar3 = clamp_product_to_16bit_000ce692(uVar4,param_1);
-    if (((IO8(0x3ce02) & 0x10) != 0) && ((uVar3 < IO16(0x3ce36) || ((IO8(0x3c128) & 0x40) != 0)))) {
+    if (((IO8(0x3ce02) & 0x10) != 0) && ((uVar3 < IO16(0x3ce36) || ((BITS8(0x3c128).b6 != 0))))) {
       uVar3 = 0;
     }
     if ((param_2 == 0) ||

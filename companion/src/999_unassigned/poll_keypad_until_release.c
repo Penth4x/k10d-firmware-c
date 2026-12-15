@@ -28,19 +28,15 @@ uint32_t poll_keypad_until_release(void)
   uVar3 = 0;
   uStack_18 = companion_read_ps();
   __DI();
-  bVar1 = IO8(0x400);
-  IO8(0x400) = bVar1 & 0xfe;
-  bVar1 = IO8(0xa);
-  IO8(0xa) = bVar1 | 1;
-  bVar1 = IO8(0x40a);
-  IO8(0x40a) = bVar1 | 1;
+  BITS8(0x400).b0 = 0;
+  BITS8(0xa).b0 = 1;
+  BITS8(0x40a).b0 = 1;
   IO8(0x63) = 0xb2;
   IO8(0x62) = 0x10;
   call_d5678_with_0x14();
   iVar2 = poll_status_bit_and_loop();
   if (iVar2 == 0) {
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 | 0x80;
+    BITS8(0x0).b7 = 1;
     call_d5678_with_0x14();
     bVar1 = IO8(0x0);
     if ((bVar1 & 1) == 0) {

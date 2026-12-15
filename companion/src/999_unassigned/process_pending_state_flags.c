@@ -27,7 +27,7 @@ void process_pending_state_flags(void)
     FUN_000d6144();
     if (IO8(0x3c3ed) == '\x01') {
       IO8(0x3c3ed) = '\0';
-      if ((IO8(0x3c023) & 1) == 0) {
+      if ((BITS8(0x3c023).b0 == 0)) {
         check_and_set_flag_bit2_000e3bd0();
         IO8(0x3c041) = 0;
       }
@@ -44,7 +44,7 @@ void process_pending_state_flags(void)
   }
   if ((IO8(0x3c41d) & 1) == 0) {
     IO8(0x3c038) = IO8(0x3c038) & 0xe7;
-    IO8(0x3c086) = IO8(0x3c086) & 0xfe;
+    BITS8(0x3c086).b0 = 0;
   }
   else {
     if (IO8(0x3c3ee) == 3) {
@@ -66,13 +66,13 @@ void process_pending_state_flags(void)
       IO8(0x3c038) = IO8(0x3c038) | 0x10;
     }
     if (IO8(0x3c3ee) == 2) {
-      IO8(0x3c086) = IO8(0x3c086) | 1;
-      IO8(0x3c00a) = IO8(0x3c00a) | 2;
+      BITS8(0x3c086).b0 = 1;
+      BITS8(0x3c00a).b1 = 1;
       write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a));
     }
     else {
-      IO8(0x3c086) = IO8(0x3c086) & 0xfe;
-      IO8(0x3c00a) = IO8(0x3c00a) & 0xfd;
+      BITS8(0x3c086).b0 = 0;
+      BITS8(0x3c00a).b1 = 0;
       write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a));
     }
   }
@@ -88,7 +88,7 @@ void process_pending_state_flags(void)
   branch_on_state_byte();
   update_value_if_flags_set();
   if ((IO8(0x3c038) & 0x10) == 0) {
-    if ((IO8(0x3c023) & 1) == 0) {
+    if ((BITS8(0x3c023).b0 == 0)) {
       handle_15bit_event_code(*(undefined2 *)(((uint8_t *)&DAT_000fc5e0) + (uint)IO8(0x3c467) * 2));
     }
   }

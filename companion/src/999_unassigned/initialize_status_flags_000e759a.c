@@ -20,11 +20,9 @@ void initialize_status_flags_000e759a(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xf5);
-  IO8(0xf5) = bVar1 & 0xfe;
+  BITS8(0xf5).b0 = 0;
   IO16(0xf6) = 1;
-  bVar1 = IO8(0xf7);
-  IO8(0xf7) = bVar1 & 0xfe;
+  BITS8(0xf7).b0 = 0;
   IO8(0xf9) = 0;
   IO8(0xfa) = 0x40;
   IO8(0xfb) = 0;
@@ -46,7 +44,7 @@ void initialize_status_flags_000e759a(void)
     bVar1 = IO8(0xf6);
     IO8(0xf6) = bVar1 | 0x20;
   }
-  IO8(0x3c066) = IO8(0x3c066) | 0x20;
+  BITS8(0x3c066).b5 = 1;
   bVar1 = IO8(0xf7);
   IO8(0xf7) = bVar1 | 1;
   IO8(0xf5) = 1;

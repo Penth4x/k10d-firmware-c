@@ -16,8 +16,8 @@
 uint32_t check_two_flag_bits_000c5838(uint32_t param_1)
 
 {
-  if ((IO8(0x3c396) & 2) == 0) {
-    if ((IO8(0x3c4d2) & 0x80) == 0) {
+  if ((BITS8(0x3c396).b1 == 0)) {
+    if ((BITS8(0x3c4d2).b7 == 0)) {
       param_1 = 1;
     }
     else {

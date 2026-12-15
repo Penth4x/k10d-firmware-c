@@ -18,17 +18,15 @@ void FUN_000eaf7a(void)
   
   copy_global_and_call_helper();
   write_nibble_to_ram_region(0x13);
-  if ((IO8(0x3c003) & 0x80) != 0) {
+  if ((BITS8(0x3c003).b7 != 0)) {
     IO8(0x3c1eb) = IO8(0x3c1eb) | 4;
     wait_for_status_flag();
     IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfb;
   }
   IO8(0x3c588) = IO8(0x3c588) & 0xfb | 2;
-  IO8(0x3c1e7) = IO8(0x3c1e7) & 0xef;
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 | 1;
-  bVar1 = IO8(0x2);
-  IO8(0x2) = bVar1 | 2;
+  BITS8(0x3c1e7).b4 = 0;
+  BITS8(0x2).b0 = 1;
+  BITS8(0x2).b1 = 1;
   FUN_000ea136();
   /* stock: a 32-bit counter at 0x3f3ec (big-endian: high half 0x3f3ec, low half 0x3f3ee), incremented as a
      word; each half is then stored and passed on separately. Ghidra split the add into mismatched halves. */
@@ -43,9 +41,9 @@ void FUN_000eaf7a(void)
   IO16(0x3c21a) = 0x3f7;
   IO16(0x3c21c) = IO16(0x3f3ee);
   compare_and_adjust_value_000ea04e(0x3f7,IO16(0x3f3ee));
-  if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
-    if ((((IO8(0x3c440) != '\b') && (IO8(0x3c440) != '\x11')) && ((IO8(0x3c4d1) & 8) == 0)) &&
-       (((IO8(0x3c4d0) & 0x40) == 0 && ((IO8(0x3c1ec) & 1) == 0)))) {
+  if (((BITS8(0x3c396).b4 == 0)) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+    if ((((IO8(0x3c440) != '\b') && (IO8(0x3c440) != '\x11')) && ((BITS8(0x3c4d1).b3 == 0))) &&
+       (((BITS8(0x3c4d0).b6 == 0) && ((BITS8(0x3c1ec).b0 == 0))))) {
       call_four_initialization_routines_000e25b8();
     }
     IO8(0xdb) = 0x13;
@@ -59,14 +57,14 @@ void FUN_000eaf7a(void)
     call_four_initialization_routines_000e25aa();
   }
   FUN_000ea14a();
-  if (((IO8(0x3c036) & 1) == 0) && ((IO8(0x3c493) == '\t' || (IO8(0x3c493) == '\x15')))) {
+  if (((BITS8(0x3c036).b0 == 0)) && ((IO8(0x3c493) == '\t' || (IO8(0x3c493) == '\x15')))) {
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 & 0xbf;
   }
-  if ((IO8(0x3c066) & 0x40) == 0) {
+  if ((BITS8(0x3c066).b6 == 0)) {
     FUN_000d9e2c();
-    if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
-       (((IO8(0x3c193) & 1) != 0 || ((IO8(0x3c004) & 2) != 0)))) {
+    if ((((BITS8(0x3c396).b4 == 0)) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
+       (((BITS8(0x3c193).b0 != 0) || ((BITS8(0x3c004).b1 != 0))))) {
       IO8(0xd7) = 0x13;
       uVar2 = IO16(0xd4);
       IO32(0x3c268) = (uint)uVar2 << 2;
@@ -77,11 +75,9 @@ void FUN_000eaf7a(void)
     process_camera_state_flags_000c4a56();
     process_camera_state_flags_000da058();
   }
-  bVar1 = IO8(0x57);
-  IO8(0x57) = bVar1 & 0xfe;
-  bVar1 = IO8(0x6);
-  IO8(0x6) = bVar1 | 0x40;
-  if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+  BITS8(0x57).b0 = 0;
+  BITS8(0x6).b6 = 1;
+  if (((BITS8(0x3c396).b4 == 0)) && ((IO8(0x3f3e1) & 0x40) == 0)) {
     bVar1 = IO8(0x4f);
     while ((bVar1 & 4) == 0) {
       bVar1 = IO8(0x4f);

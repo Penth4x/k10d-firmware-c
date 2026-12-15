@@ -23,26 +23,24 @@ void process_status_flag_transition(void)
 {
   byte bVar1;
   
-  if (((IO8(0x3c181) & 0x80) != 0) || ((IO8(0x3c588) & 0x40) != 0)) {
+  if (((BITS8(0x3c181).b7 != 0)) || ((BITS8(0x3c588).b6 != 0))) {
     IO16(0x3c010) = IO16(0x3c56e) & 0x3ff;
-    IO8(0x3c00d) = IO8(0x3c00d) & 0xdf;
+    BITS8(0x3c00d).b5 = 0;
     if ((IO16(0x3c56e) & 0x8000) != 0) {
-      IO8(0x3c00d) = IO8(0x3c00d) | 0x20;
+      BITS8(0x3c00d).b5 = 1;
     }
-    if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
+    if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
       }
-      bVar1 = IO8(0x4f);
-      IO8(0x4f) = bVar1 & 0xfb;
+      BITS8(0x4f).b2 = 0;
       update_status_flags_and_counters_000de274(1000);
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
       }
-      bVar1 = IO8(0x4f);
-      IO8(0x4f) = bVar1 & 0xfb;
+      BITS8(0x4f).b2 = 0;
       update_status_flags_and_counters_000de274(1000);
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
@@ -60,16 +58,15 @@ void process_status_flag_transition(void)
     call_e30ec_with_e_and_dat_3c010();
     call_e31d6_with_0x1c();
     busy_wait_on_mode_flag(0x168);
-    IO8(0x3c00c) = IO8(0x3c00c) & 0xf7;
+    BITS8(0x3c00c).b3 = 0;
     write_masked_field_and_call_two_routines(0xb,IO8(0x3c00c));
     write_masked_field_and_call_two_routines(0x1b,0);
-    bVar1 = IO8(0x0);
-    IO8(0x0) = bVar1 & 0xbf;
+    BITS8(0x0).b6 = 0;
     busy_wait_on_mode_flag(0x14);
     busy_wait_on_mode_flag(0xf);
     busy_wait_on_mode_flag(1);
     if ((IO8(0x3c493) == '\t') && ((IO8(0x3c588) & 0x20) != 0)) {
-      IO8(0x3c00c) = IO8(0x3c00c) | 0x20;
+      BITS8(0x3c00c).b5 = 1;
       FUN_000ec718();
     }
     if (IO8(0x3c493) == '\0') {

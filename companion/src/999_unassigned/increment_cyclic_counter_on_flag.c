@@ -21,9 +21,9 @@ void increment_cyclic_counter_on_flag(void)
   uint uVar1;
   
   uVar1 = (uint)IO8(0x3c49b);
-  if ((IO8(0x3c035) & 8) == 0) {
-    if ((IO8(0x3c4d5) & 1) == 0) {
-      IO8(0x3c4d5) = IO8(0x3c4d5) | 1;
+  if ((BITS8(0x3c035).b3 == 0)) {
+    if ((BITS8(0x3c4d5).b0 == 0)) {
+      BITS8(0x3c4d5).b0 = 1;
       uVar1 = uVar1 + 1;
       if (2 < uVar1) {
         uVar1 = 0;
@@ -31,7 +31,7 @@ void increment_cyclic_counter_on_flag(void)
     }
   }
   else {
-    IO8(0x3c4d5) = IO8(0x3c4d5) & 0xfe;
+    BITS8(0x3c4d5).b0 = 0;
   }
   IO8(0x3c49b) = (signed char)uVar1;
   return;

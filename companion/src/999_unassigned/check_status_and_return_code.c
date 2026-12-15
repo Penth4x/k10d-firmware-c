@@ -24,13 +24,13 @@ uint32_t check_status_and_return_code(void)
   if ((IO8(0x3c12e) & 0xc) == 0) {
     iVar2 = call_with_low_two_bits();
     if (iVar2 == 0) {
-      IO8(0x3ce04) = IO8(0x3ce04) | 0x80;
+      BITS8(0x3ce04).b7 = 1;
     }
     clear_status_flag_bits_000cca22();
     IO8(0x3ce01) = IO8(0x3ce01) & 0xf8;
     uVar1 = 7;
   }
-  else if (((IO8(0x3c12e) & 0x10) != 0) || (((IO8(0x3ce06) & 4) == 0 && ((IO8(0x3ce06) & 8) == 0))))
+  else if (((BITS8(0x3c12e).b4 != 0)) || (((BITS8(0x3ce06).b2 == 0) && ((BITS8(0x3ce06).b3 == 0)))))
   {
     uVar1 = 6;
   }

@@ -32,15 +32,15 @@ int poll_event_and_dispatch_000ceff6(void)
     process_buffered_value_with_scaling();
     update_timer_counter_and_flags(0x80);
     if (IO8(0x3f489) <= IO16(0x3cf2c)) {
-      IO8(0x3ce07) = IO8(0x3ce07) | 4;
+      BITS8(0x3ce07).b2 = 1;
     }
     uVar2 = 0;
-    if (((IO8(0x3ce01) & 1) == 0) && (IO8(0x3f48b) <= IO16(0x3cf2c))) {
+    if (((BITS8(0x3ce01).b0 == 0)) && (IO8(0x3f48b) <= IO16(0x3cf2c))) {
       uVar2 = 1;
     }
     iVar3 = poll_event_and_dispatch_000cbe84(0xf,uVar2);
   } while ((((iVar3 == 0) && ((IO8(0x3cf0b) & 8) == 0)) &&
-           (((IO16(0x3cf2c) < IO16(0x3cf2a) && ((IO8(0x3cf0e) & 0x20) == 0)) ||
+           (((IO16(0x3cf2c) < IO16(0x3cf2a) && ((BITS8(0x3cf0e).b5 == 0))) ||
             (iVar3 = FUN_000cf824(), iVar3 != 0)))) && (bVar1 = IO8(0x5), (bVar1 & 0x80) != 0));
   iVar3 = 0;
   if (IO8(0x3ce10) == '\0') {
@@ -49,14 +49,14 @@ int poll_event_and_dispatch_000ceff6(void)
     check_flag_and_call_helper_000f6cb2();
     if ((IO8(0x3cf0b) & 8) == 0) {
       iVar4 = clear_flag_and_call_two_routines_000d1d30(0);
-      if (((IO8(0x3c128) & 0x40) == 0) || ((IO8(0x3ce06) & 4) == 0)) {
+      if (((BITS8(0x3c128).b6 == 0)) || ((IO8(0x3ce06) & 4) == 0)) {
         iVar3 = configure_parameter_blocks();
         set_flag_and_call_helper_000d014c();
       }
       else {
         check_and_update_byte_flag();
         bVar5 = false;
-        if (((IO8(0x3c12e) & 0x10) != 0) || ((IO8(0x3c12e) & 0xc) == 0)) {
+        if (((BITS8(0x3c12e).b4 != 0)) || ((IO8(0x3c12e) & 0xc) == 0)) {
           bVar5 = true;
         }
         if (!bVar5) {

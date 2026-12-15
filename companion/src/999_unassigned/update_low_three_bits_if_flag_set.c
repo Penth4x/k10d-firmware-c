@@ -17,7 +17,7 @@
 void update_low_three_bits_if_flag_set(byte param_1)
 
 {
-  if ((IO8(0x3c127) & 0x80) != 0) {
+  if ((BITS8(0x3c127).b7 != 0)) {
     IO8(0x3c130) = IO8(0x3c130) & 0xf8 | param_1 & 7;
     update_status_byte_and_send_000e1b62();
   }

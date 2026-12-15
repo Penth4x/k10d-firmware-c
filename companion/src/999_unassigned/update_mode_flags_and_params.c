@@ -25,9 +25,9 @@ void update_mode_flags_and_params(void)
   int iVar5;
   int iVar6;
   
-  IO8(0x3c4b5) = IO8(0x3c4b5) | 0x40;
-  IO8(0x3c4b7) = IO8(0x3c4b7) | 0x40;
-  IO8(0x3c4b3) = IO8(0x3c4b3) | 0x20;
+  BITS8(0x3c4b5).b6 = 1;
+  BITS8(0x3c4b7).b6 = 1;
+  BITS8(0x3c4b3).b5 = 1;
   if (IO8(0x3c44a) == '\0') {
     iVar4 = 0xe;
     iVar5 = 0xe;
@@ -55,12 +55,12 @@ void update_mode_flags_and_params(void)
   set_four_flag_bytes((&DAT_000fa9e2)[iVar6],(&DAT_000fa9f0)[iVar6],(&DAT_000fa9fe)[iVar6],
                (&DAT_000faa0c)[iVar6]);
   if (IO8(0x3c44a) == '\0') {
-    IO8(0x3c4b2) = IO8(0x3c4b2) | 0x80;
-    IO8(0x3c4be) = IO8(0x3c4be) | 0x20;
+    BITS8(0x3c4b2).b7 = 1;
+    BITS8(0x3c4be).b5 = 1;
   }
   else {
-    IO8(0x3c4ba) = IO8(0x3c4ba) | 0x40;
-    IO8(0x3c4b6) = IO8(0x3c4b6) & 0xef;
+    BITS8(0x3c4ba).b6 = 1;
+    BITS8(0x3c4b6).b4 = 0;
     if (IO8(0x3c3ac) == '\0') {
       bVar1 = ((uint8_t *)&DAT_000fc8f8)[(uint)IO8(0x3c44e) * 2];
       bVar2 = ((uint8_t *)&DAT_000fc8f9)[(uint)IO8(0x3c44e) * 2];

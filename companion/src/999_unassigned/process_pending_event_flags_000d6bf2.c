@@ -31,16 +31,14 @@ void process_pending_event_flags_000d6bf2(void)
     check_state_and_dispatch();
     IO8(0x3c054) = 0xff;
     IO8(0x96) = 0xff;
-    if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((IO8(0x3c395) & 0x20) == 0)) {
-      IO8(0x3c05d) = IO8(0x3c05d) | 0x10;
+    if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((BITS8(0x3c395).b5 == 0))) {
+      BITS8(0x3c05d).b4 = 1;
       IO16(0x3c332) = IO16(0x3c332) & 0xfffc;
       FUN_000d6126();
       uVar2 = IO8(0x401);
       uVar3 = IO8(0x501);
-      bVar1 = IO8(0x501);
-      IO8(0x501) = bVar1 | 4;
-      bVar1 = IO8(0x401);
-      IO8(0x401) = bVar1 & 0xfb;
+      BITS8(0x501).b2 = 1;
+      BITS8(0x401).b2 = 0;
       call_subroutine_with_0x40();
       bVar1 = IO8(0x1);
       while (((bVar1 & 4) == 0 && ((IO16(0x3c332) & 2) == 0))) {
@@ -68,10 +66,10 @@ void process_pending_event_flags_000d6bf2(void)
       IO8(0x401) = uVar2;
       bVar1 = IO8(0x1);
       if ((bVar1 & 7) >> 2 == 0) {
-        IO8(0x3c030) = IO8(0x3c030) & 0xfb;
+        BITS8(0x3c030).b2 = 0;
       }
       else {
-        IO8(0x3c030) = IO8(0x3c030) | 4;
+        BITS8(0x3c030).b2 = 1;
       }
     }
     clear_state_flags_and_notify();
@@ -79,7 +77,7 @@ void process_pending_event_flags_000d6bf2(void)
       IO16(0x3c332) = IO16(0x3c332) & 0xfffd;
       call_subroutine_with_0x81();
     }
-    IO8(0x3c05d) = IO8(0x3c05d) & 0xef;
+    BITS8(0x3c05d).b4 = 0;
   }
   return;
 }

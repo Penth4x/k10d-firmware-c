@@ -38,22 +38,19 @@ void reset_and_update_status_flags(void)
   __DI();
   IO8(0x420) = 0;
   call_e31d6_with_masked_dat();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
+  BITS8(0x0).b6 = 0;
   toggle_ram0_bit1_with_calls();
   toggle_ram0_bit1_with_calls();
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 0x40;
+  BITS8(0x0).b6 = 1;
   busy_wait_on_mode_flag(0x7e);
   write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) & 0x7f | 0x80);
   write_masked_field_and_call_two_routines(0xf,0x18);
   update_ram_byte_bits(0x1f);
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xbf;
+  BITS8(0x0).b6 = 0;
   write_initial_state_to_dat_block();
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xf7;
-  if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) && ((IO8(0x3c1ed) & 0x80) != 0)
+  if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) && ((BITS8(0x3c1ed).b7 != 0))
      ) {
     rotate_low_nibble_of_dat_0003c217_000dadbc();
     IO8(0xd7) = 0x13;
@@ -70,7 +67,7 @@ void reset_and_update_status_flags(void)
   IO8(0x3c18e) = IO8(0x3c217);
   rotate_low_nibble_of_dat_0003c217_000dad9a();
   IO8(0x3c18f) = IO8(0x3c217);
-  if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) && ((IO8(0x3c1ed) & 0x80) != 0)
+  if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) && ((BITS8(0x3c1ed).b7 != 0))
      ) {
     rotate_low_nibble_of_dat_0003c217_000dadbc();
     IO8(0xd7) = 0x13;
@@ -88,8 +85,8 @@ void reset_and_update_status_flags(void)
       (((IO8(0x3c18f) & 1) == -((int)((uint)IO8(0x3c18e) << 0x1c) >> 0x1f) &&
        (-((int)((uint)IO8(0x3c18f) << 0x1e) >> 0x1f) == -((int)((uint)IO8(0x3c18e) << 0x1d) >> 0x1f)
        )))))) {
-    IO8(0x3c589) = IO8(0x3c589) | 1;
-    IO8(0x3c588) = IO8(0x3c588) | 8;
+    BITS8(0x3c589).b0 = 1;
+    BITS8(0x3c588).b3 = 1;
     rotate_low_nibble_of_dat_0003c217_000dad9a();
     IO8(0x3c191) = IO8(0x3c217);
     if ((IO8(0x3c217) & 0x80) != 0) {

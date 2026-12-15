@@ -16,7 +16,7 @@
 void clear_flag_bit_and_counter(void)
 
 {
-  IO8(0x3ce02) = IO8(0x3ce02) & 0x7f;
+  BITS8(0x3ce02).b7 = 0;
   IO8(0x3ce2f) = 0;
   return;
 }

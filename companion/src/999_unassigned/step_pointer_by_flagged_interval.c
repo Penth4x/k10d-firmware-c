@@ -30,8 +30,8 @@ void step_pointer_by_flagged_interval(uint param_1)
   int iVar7;
   
   iVar6 = 0;
-  if ((IO8(0x3f285) & 0x10) != 0) {
-    if ((IO8(0x3c023) & 8) == 0) {
+  if ((BITS8(0x3f285).b4 != 0)) {
+    if ((BITS8(0x3c023).b3 == 0)) {
       iVar7 = 0x9c4;
       sVar2 = 500;
     }

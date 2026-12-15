@@ -20,8 +20,8 @@ uint check_two_flag_conditions_000e06a0(void)
 {
   byte bVar1;
   
-  if (((IO8(0x3c127) & 0x20) != 0) && ((IO8(0x3c128) & 0x80) != 0)) {
-    if (((IO8(0x3c12c) & 2) == 0) || ((IO8(0x3c02f) & 1) != 0)) {
+  if (((BITS8(0x3c127).b5 != 0)) && ((BITS8(0x3c128).b7 != 0))) {
+    if (((BITS8(0x3c12c).b1 == 0)) || ((BITS8(0x3c02f).b0 != 0))) {
       clear_bit2_and_bit7_flags();
     }
     else {

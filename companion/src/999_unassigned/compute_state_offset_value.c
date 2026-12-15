@@ -25,12 +25,12 @@ int compute_state_offset_value(void)
   int iVar2;
   
   iVar2 = 5;
-  if ((IO8(0x3c128) & 0x40) == 0) {
-    if ((IO8(0x3ce01) & 8) != 0) {
+  if ((BITS8(0x3c128).b6 == 0)) {
+    if ((BITS8(0x3ce01).b3 != 0)) {
       iVar1 = extract_and_pass_nibble();
       if (iVar1 == 3) {
         IO16(0x3ce2c) = (ushort)IO8(0x3f2c0);
-        if ((IO8(0x3f280) & 0x40) == 0) {
+        if ((BITS8(0x3f280).b6 == 0)) {
           if (IO16(0x3cef4) == 0) {
             IO16(0x3ce2c) = (IO8(0x3c107) & 0xf) * 4 + IO16(0x3ce2c);
           }
@@ -60,7 +60,7 @@ int compute_state_offset_value(void)
     }
   }
   else {
-    IO8(0x3ce01) = IO8(0x3ce01) & 0xf7;
+    BITS8(0x3ce01).b3 = 0;
     iVar2 = 5;
   }
   IO16(0x3cef4) = 0;

@@ -30,7 +30,7 @@ void FUN_000ecc26(void)
   FUN_000d5642(0x14);
   FUN_000da752();
   call_e31d6_with_0x1b_and_low_nibble();
-  IO8(0x3c4bf) = IO8(0x3c4bf) & 0xf7;
+  BITS8(0x3c4bf).b3 = 0;
   wait_for_status_flag();
   clear_three_flag_bits();
   return;

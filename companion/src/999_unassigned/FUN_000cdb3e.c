@@ -34,8 +34,8 @@ uint32_t FUN_000cdb3e(void)
         uVar5 = 1;
       }
       if (0 < (int)uVar5) {
-        if ((((IO8(0x3ce03) & 0x80) == 0) || (uVar5 < IO8(0x3ce20))) || ((IO8(0x3f280) & 8) == 0)) {
-          if ((((IO8(0x3f285) & 0x20) == 0) || ((IO8(0x3cf0f) & 0xf) < 2)) ||
+        if ((((IO8(0x3ce03) & 0x80) == 0) || (uVar5 < IO8(0x3ce20))) || ((BITS8(0x3f280).b3 == 0))) {
+          if ((((BITS8(0x3f285).b5 == 0)) || ((IO8(0x3cf0f) & 0xf) < 2)) ||
              (IO16(0x3cc6a) < IO16(0x3ce1c))) {
             IO16(0x3ce5e) = IO16(0x3cc6a);
             IO16(0x3cc6a) = (ushort)uVar5;

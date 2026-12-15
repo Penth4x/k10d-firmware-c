@@ -19,7 +19,7 @@
 void copy_cd30_block_to_ccb0(void)
 
 {
-  if ((IO8(0x3cbd3) & 0x40) == 0) {
+  if ((BITS8(0x3cbd3).b6 == 0)) {
     IO16(0x3ccb0) = IO16(0x3cd34);
     IO16(0x3ccb2) = IO16(0x3cd36);
     IO16(0x3ccb4) = IO16(0x3cd38);

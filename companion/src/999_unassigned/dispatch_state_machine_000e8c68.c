@@ -27,8 +27,7 @@ void dispatch_state_machine_000e8c68(void)
   switch(IO16(0x3c21e)) {
   case 0:
     run_timed_polling_loop();
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xfe;
+    BITS8(0x2).b0 = 0;
     break;
   case 1:
     wait_for_status_flag();
@@ -36,8 +35,7 @@ void dispatch_state_machine_000e8c68(void)
   case 2:
     IO8(0x3c214) = IO8(0x3c214) | 2;
     run_timed_polling_loop();
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xfe;
+    BITS8(0x2).b0 = 0;
     IO8(0x3c214) = IO8(0x3c214) & 0xfd;
     break;
   case 3:

@@ -32,7 +32,7 @@ int process_frame_timing_state(void)
   update_bit7_from_dat_0003c00f();
   clear_state_flags_and_notify();
   IO8(0x3c07f) = IO8(0x3c07f) & 0xbf;
-  if (((IO8(0x3c036) & 1) == 0) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {
+  if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {
     uVar3 = 0;
     do {
       uVar1 = IO16(0xd8);
@@ -47,17 +47,17 @@ int process_frame_timing_state(void)
       uVar3 = uVar3 + 1;
     } while (uVar3 < 0x61);
   }
-  if ((IO8(0x3ce01) & 1) != 0) {
+  if ((BITS8(0x3ce01).b0 != 0)) {
     clear_bit1_of_dat_0003ce01();
   }
   set_flag_and_call_helper_000d014c();
-  if ((IO8(0x3c02f) & 1) == 0) {
-    IO8(0x3c067) = IO8(0x3c067) | 0x40;
-    if ((IO8(0x3c003) & 0x10) == 0) {
-      IO8(0x3c1ec) = IO8(0x3c1ec) & 0xf7;
+  if ((BITS8(0x3c02f).b0 == 0)) {
+    BITS8(0x3c067).b6 = 1;
+    if ((BITS8(0x3c003).b4 == 0)) {
+      BITS8(0x3c1ec).b3 = 0;
     }
     else {
-      IO8(0x3c1ec) = IO8(0x3c1ec) | 8;
+      BITS8(0x3c1ec).b3 = 1;
       uVar3 = IO16(0xd8);
       iVar2 = (uint)uVar3 - (uint)IO16(0x3c262);
       if (iVar2 < 0) {
@@ -74,15 +74,15 @@ int process_frame_timing_state(void)
     if (iVar2 == 1) {
       iVar4 = 2;
     }
-    if ((IO8(0x3ce01) & 2) != 0) {
+    if ((BITS8(0x3ce01).b1 != 0)) {
       clear_bit1_of_dat_0003ce01();
     }
-    IO8(0x3c067) = IO8(0x3c067) & 0xbf;
+    BITS8(0x3c067).b6 = 0;
   }
   else {
     iVar4 = 2;
   }
-  if (((IO8(0x3c02f) & 1) != 0) || ((IO8(0x3c391) & 2) != 0)) {
+  if (((BITS8(0x3c02f).b0 != 0)) || ((BITS8(0x3c391).b1 != 0))) {
     FUN_000d5ff0();
   }
   if (iVar4 == 0) {
@@ -90,7 +90,7 @@ int process_frame_timing_state(void)
     if (iVar4 == 0) {
       FUN_000e0842();
       check_two_flags_and_return_shifted_value();
-      if ((IO8(0x3c1ec) & 8) == 0) {
+      if ((BITS8(0x3c1ec).b3 == 0)) {
         uVar3 = IO16(0xd8);
         iVar4 = (uint)uVar3 - (uint)IO16(0x3c262);
         if (iVar4 < 0) {
@@ -98,7 +98,7 @@ int process_frame_timing_state(void)
         }
         IO16(0x3c262) = (short)iVar4 * 4 + 100;
       }
-      IO8(0x3c02b) = IO8(0x3c02b) | 0x10;
+      BITS8(0x3c02b).b4 = 1;
       iVar4 = run_state_machine_sequence();
       IO8(0x3c02b) = IO8(0x3c02b) & 0xef;
       FUN_000e07d8();
@@ -107,7 +107,7 @@ int process_frame_timing_state(void)
       iVar4 = 2;
     }
   }
-  IO8(0x3c1ec) = IO8(0x3c1ec) & 0xf7;
+  BITS8(0x3c1ec).b3 = 0;
   FUN_000cd8be();
   return iVar4;
 }

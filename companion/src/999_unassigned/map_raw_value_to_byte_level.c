@@ -21,7 +21,7 @@ uint map_raw_value_to_byte_level(void)
   uint uVar1;
   
   uVar1 = (uint)IO8(0x3c182);
-  if (((IO8(0x3c127) & 8) != 0) && ((IO8(0x3c126) & 8) == 0)) {
+  if (((BITS8(0x3c127).b3 != 0)) && ((BITS8(0x3c126).b3 == 0))) {
     uVar1 = compute_signed_fixed_point_value();
     if (uVar1 < 0x92) {
       uVar1 = 0xe0;

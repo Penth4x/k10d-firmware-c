@@ -58,8 +58,8 @@ void decode_two_nibble_indices(int param_1)
   }
   else if (bVar2) {
     IO8(0x3c4b0) = IO8(0x3c4b0) | 1;
-    IO8(0x3c4bc) = IO8(0x3c4bc) | 1;
-    IO8(0x3c4b1) = IO8(0x3c4b1) | 0x80;
+    BITS8(0x3c4bc).b0 = 1;
+    BITS8(0x3c4b1).b7 = 1;
     bVar3 = IO8(0x3c4b4) | 9;
   }
   IO8(0x3c4b4) = bVar3;

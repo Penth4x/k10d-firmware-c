@@ -16,6 +16,6 @@
 void set_bit4_in_dat_0003c4bb(void)
 
 {
-  IO8(0x3c4bb) = IO8(0x3c4bb) | 0x10;
+  BITS8(0x3c4bb).b4 = 1;
   return;
 }

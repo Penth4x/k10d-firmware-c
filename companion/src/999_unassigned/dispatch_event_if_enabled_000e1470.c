@@ -20,9 +20,9 @@ uint8_t dispatch_event_if_enabled_000e1470(uint param_1)
   bool bVar1;
   
   bVar1 = false;
-  if ((IO8(0x3c127) & 0x20) != 0) {
+  if ((BITS8(0x3c127).b5 != 0)) {
     if ((param_1 == 0xc0) || ((0xc4 < param_1 && (param_1 < 0xcf)))) {
-      bVar1 = (IO8(0x3c128) & 0x80) != 0;
+      bVar1 = (BITS8(0x3c128).b7 != 0);
     }
     else {
       bVar1 = true;

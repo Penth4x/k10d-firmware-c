@@ -28,27 +28,27 @@ void compute_state_word_and_lookup_values(void)
   
   uVar2 = 0;
   uVar3 = 0;
-  if ((IO8(0x3f282) & 0x80) == 0) {
+  if ((BITS8(0x3f282).b7 == 0)) {
     bVar1 = IO8(0x3f2ad);
     if (IO8(0x3f2ad) == 0) {
       bVar1 = IO8(0x3c467);
     }
     uVar2 = (uint)bVar1;
-    if (((((IO8(0x3f286) & 0x20) == 0) || ((IO8(0x3c4dd) & 1) != 0)) || ((IO8(0x3cbef) & 0x20) != 0)
-        ) || ((((IO8(0x3c127) & 8) != 0 &&
-               (((((IO8(0x3c127) & 0x10) == 0 && ((IO8(0x3c127) & 0x40) == 0)) &&
-                 ((IO8(0x3c127) & 0x80) == 0)) || ((IO8(0x3c114) & 1) != 0)))) &&
-              (((IO8(0x3f282) & 4) == 0 || (IO8(0x3ce2f) != '\x06')))))) {
-      if ((IO8(0x3ce07) & 8) == 0) {
+    if (((((BITS8(0x3f286).b5 == 0)) || ((BITS8(0x3c4dd).b0 != 0))) || ((BITS8(0x3cbef).b5 != 0))
+        ) || ((((BITS8(0x3c127).b3 != 0) &&
+               (((((BITS8(0x3c127).b4 == 0) && ((BITS8(0x3c127).b6 == 0))) &&
+                 ((BITS8(0x3c127).b7 == 0))) || ((BITS8(0x3c114).b0 != 0))))) &&
+              (((BITS8(0x3f282).b2 == 0) || (IO8(0x3ce2f) != '\x06')))))) {
+      if ((BITS8(0x3ce07).b3 == 0)) {
         if (uVar2 == 0) {
-          if (((IO8(0x3f287) & 2) != 0) && (((IO8(0x3cb80) & 1) != 0 || (IO8(0x3ce2f) != '\0')))) {
+          if (((BITS8(0x3f287).b1 != 0)) && (((BITS8(0x3cb80).b0 != 0) || (IO8(0x3ce2f) != '\0')))) {
             uVar2 = 0x8000;
             uVar3 = 2;
           }
         }
-        else if (((IO8(0x3f287) & 1) == 0) &&
-                (((IO8(0x3c3b1) != '\x01' || ((IO8(0x3f286) & 0x10) == 0)) &&
-                 ((IO8(0x3cbef) & 0x20) == 0)))) {
+        else if (((BITS8(0x3f287).b0 == 0)) &&
+                (((IO8(0x3c3b1) != '\x01' || ((BITS8(0x3f286).b4 == 0))) &&
+                 ((BITS8(0x3cbef).b5 == 0))))) {
           uVar3 = 0;
         }
         else {

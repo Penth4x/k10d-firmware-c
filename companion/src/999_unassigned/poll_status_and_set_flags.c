@@ -32,13 +32,11 @@ int poll_status_and_set_flags(void)
     write_masked_field_and_call_two_routines(0xd,IO16(0x3c00e) | 0x10);
   }
   FUN_000d5642(IO8(0x3f497));
-  IO8(0x3cf03) = IO8(0x3cf03) & 0xfe;
+  BITS8(0x3cf03).b0 = 0;
   IO16(0x7a) = 0x8223;
   IO16(0x78) = 0x1004;
-  bVar1 = IO8(0x79);
-  IO8(0x79) = bVar1 & 0x7f;
-  bVar1 = IO8(0x79);
-  IO8(0x79) = bVar1 | 2;
+  BITS8(0x79).b7 = 0;
+  BITS8(0x79).b1 = 1;
   bVar1 = IO8(0x79);
   while ((bVar1 & 0x40) == 0) {
     bVar1 = IO8(0x79);

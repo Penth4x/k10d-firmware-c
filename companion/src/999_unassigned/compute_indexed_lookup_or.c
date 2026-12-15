@@ -120,12 +120,12 @@ void compute_indexed_lookup_or(int param_1)
   if (0xd < iVar12) {
     iVar12 = 0xf;
   }
-  if (((iVar10 < 1) && (iVar10 = 0xf, (IO8(0x3c028) & 2) == 0)) && ((IO8(0x3c022) & 1) != 0)) {
-    IO8(0x3c4b5) = IO8(0x3c4b5) & 0x7f;
+  if (((iVar10 < 1) && (iVar10 = 0xf, (BITS8(0x3c028).b1 == 0))) && ((BITS8(0x3c022).b0 != 0))) {
+    BITS8(0x3c4b5).b7 = 0;
     bVar4 = IO8(0x3c4b7) & 0xf7;
   }
   IO8(0x3c4b7) = bVar4;
-  if (((0xd < iVar9) && (iVar9 = 0xf, (IO8(0x3c028) & 2) == 0)) && ((IO8(0x3c022) & 1) != 0)) {
+  if (((0xd < iVar9) && (iVar9 = 0xf, (BITS8(0x3c028).b1 == 0))) && ((BITS8(0x3c022).b0 != 0))) {
     bVar6 = IO8(0x3c4b9) & 0x7f;
     bVar5 = IO8(0x3c4bb) & 0xf7;
   }
@@ -135,7 +135,7 @@ void compute_indexed_lookup_or(int param_1)
   iVar8 = iVar12;
   iVar11 = iVar10;
   iVar14 = iVar13;
-  if (((IO8(0x3c022) & 1) != 0) && ((IO8(0x3c028) & 2) == 0)) {
+  if (((BITS8(0x3c022).b0 != 0)) && ((BITS8(0x3c028).b1 == 0))) {
     iVar8 = iVar9;
     if ((((IO8(0x3c3c4) == '\0') && (IO8(0x3c041) == '\x01')) ||
         ((IO8(0x3c3c4) == '\x01' && (IO8(0x3c041) == '\x01')))) ||

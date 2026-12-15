@@ -20,13 +20,13 @@
 void increment_state_counters(void)
 
 {
-  if ((IO8(0x3c022) & 1) != 0) {
-    if (((IO8(0x3c022) & 0x20) != 0) && (IO8(0x3c028) == '\x17')) {
-      IO8(0x3c022) = IO8(0x3c022) & 0xdf;
+  if ((BITS8(0x3c022).b0 != 0)) {
+    if (((BITS8(0x3c022).b5 != 0)) && (IO8(0x3c028) == '\x17')) {
+      BITS8(0x3c022).b5 = 0;
       IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfe;
     }
-    if (((IO8(0x3c022) & 0x80) != 0) && (IO8(0x3c028) == '\x0f')) {
-      IO8(0x3c022) = IO8(0x3c022) & 0x7f;
+    if (((BITS8(0x3c022).b7 != 0)) && (IO8(0x3c028) == '\x0f')) {
+      BITS8(0x3c022).b7 = 0;
       IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfe;
     }
   }

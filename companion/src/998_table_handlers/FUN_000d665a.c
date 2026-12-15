@@ -10,7 +10,7 @@ void FUN_000d665a(void)
 {
   byte bVar1;
   
-  IO8(0x3c331) = IO8(0x3c331) | 2;
+  BITS8(0x3c331).b1 = 1;
   clear_two_flag_bits_and_call_helpers();
   dispatch_on_flag_bits_000e7846();
   bVar1 = IO8(0x481);

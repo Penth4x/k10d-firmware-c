@@ -8,7 +8,7 @@
 
 void FUN_000f11fe(void)
 {
-  if ((IO8(0x3c338) & 0x10) != 0) {
+  if ((BITS8(0x3c338).b4 != 0)) {
     clear_six_word_globals_000dbb52();
     IO8(0x3c338) = IO8(0x3c338) & 0xef;
     FUN_000d635e();

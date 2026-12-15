@@ -15,7 +15,7 @@
 void toggle_bit3_with_callback(void)
 
 {
-  IO8(0x3c410) = IO8(0x3c410) & 0xf7;
+  BITS8(0x3c410).b3 = 0;
   update_camera_state_flags();
   IO8(0x3c410) = IO8(0x3c410) | 8;
   return;

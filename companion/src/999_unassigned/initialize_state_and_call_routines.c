@@ -24,12 +24,11 @@ void initialize_state_and_call_routines(void)
   IO16(0xe8) = 0x100;
   IO16(0xec) = 3;
   IO8(0xdb) = 0xf;
-  bVar1 = IO8(0x401);
-  IO8(0x401) = bVar1 & 0xfe;
+  BITS8(0x401).b0 = 0;
   bVar1 = IO8(0x401);
   IO8(0x401) = bVar1 & 0xfd;
   FUN_000cdaa4();
-  IO8(0x3ce09) = IO8(0x3ce09) | 0x40;
+  BITS8(0x3ce09).b6 = 1;
   clear_and_set_status_flags_000cb73c(IO16(0x3ce40));
   return;
 }

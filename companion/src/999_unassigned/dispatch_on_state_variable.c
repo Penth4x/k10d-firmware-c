@@ -23,8 +23,7 @@ void dispatch_on_state_variable(void)
   switch(IO8(0x3c3f4)) {
   case 0:
     run_timed_polling_loop();
-    bVar1 = IO8(0x2);
-    IO8(0x2) = bVar1 & 0xfe;
+    BITS8(0x2).b0 = 0;
     break;
   case 1:
     wait_for_status_flag();

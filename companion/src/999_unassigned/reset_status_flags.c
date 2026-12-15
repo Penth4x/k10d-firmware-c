@@ -45,7 +45,7 @@ void reset_status_flags(void)
   if ((IO8(0x3c037) & 0x3f) >> 4 == 1) {
     IO8(0x3c373) = 0;
   }
-  else if ((IO8(0x3c037) & 0x10) == 0) {
+  else if ((BITS8(0x3c037).b4 == 0)) {
     IO8(0x3c373) = 1;
   }
   else {
@@ -66,14 +66,14 @@ void reset_status_flags(void)
     IO16(0x3c374) = (undefined2)(1 << (IO8(0x3c467) - 1U & 0xf));
   }
   pack_two_byte_fields();
-  if ((IO8(0x3c07e) & 4) == 0) {
+  if ((BITS8(0x3c07e).b2 == 0)) {
     IO8(0x3c37d) = IO8(0x3c37d) & 0x7f;
   }
   else {
     IO8(0x3c37d) = IO8(0x3c37d) | 0x80;
   }
   update_two_flag_bits();
-  if (((IO8(0x3c4d7) & 0x10) != 0) || ((IO8(0x3c4d7) & 0x20) != 0)) {
+  if (((BITS8(0x3c4d7).b4 != 0)) || ((BITS8(0x3c4d7).b5 != 0))) {
     IO8(0x3c37d) = IO8(0x3c37d) & 0xe7 | (IO8(0x3c3a2) & 3) << 3;
   }
   IO8(0x3c37d) = IO8(0x3c37d) & 0x9f | (IO8(0x3c4a3) & 3) << 5;

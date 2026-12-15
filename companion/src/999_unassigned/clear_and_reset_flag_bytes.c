@@ -22,27 +22,19 @@ void clear_and_reset_flag_bytes(void)
 {
   byte bVar1;
   
-  bVar1 = IO8(0xb7);
-  IO8(0xb7) = bVar1 & 0x7f;
-  bVar1 = IO8(0xbb);
-  IO8(0xbb) = bVar1 & 0x7f;
-  bVar1 = IO8(0xb5);
-  IO8(0xb5) = bVar1 & 0xf7;
-  bVar1 = IO8(0xb9);
-  IO8(0xb9) = bVar1 & 0xf7;
-  IO8(0x3c021) = IO8(0x3c021) & 0xdf;
+  BITS8(0xb7).b7 = 0;
+  BITS8(0xbb).b7 = 0;
+  BITS8(0xb5).b3 = 0;
+  BITS8(0xb9).b3 = 0;
+  BITS8(0x3c021).b5 = 0;
   IO8(0x3c043) = 0;
   IO8(0x3c044) = 0;
   IO8(0x3c04e) = 0;
   IO8(0x3c04f) = 0;
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 & 0xf7;
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 & 0xfb;
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 & 0xbf;
-  bVar1 = IO8(0x403);
-  IO8(0x403) = bVar1 & 0xdf;
+  BITS8(0x403).b3 = 0;
+  BITS8(0x403).b2 = 0;
+  BITS8(0x403).b6 = 0;
+  BITS8(0x403).b5 = 0;
   bVar1 = IO8(0x503);
   IO8(0x503) = bVar1 | 0x6c;
   call_d5678_with_0x14();
