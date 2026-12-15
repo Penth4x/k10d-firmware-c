@@ -54,6 +54,10 @@ teardown(){
   done
   sleep 1; rm -rf "$POOL"; }
 trap teardown EXIT
+# reap pools of builds that died before their trap ran (k10d_comp_wp.<pid>, pid gone): ~1.7G of tmpfs per slot
+for d in /dev/shm/k10d_comp_wp.*; do [ -d "$d" ] || continue; opid=${d##*.}; kill -0 "$opid" 2>/dev/null || rm -rf "$d"; done
+# with aggregation only the RAM flasher compiles per file: a few prefixes are plenty (each clone is ~1.7G of tmpfs)
+[ "${AGG:-1}" = 1 ] && [ "$J" -gt 4 ] && J=4
 mkdir -p "$POOL"
 for i in $(seq 1 "$J"); do
   cp -a "$GOLDEN" "$POOL/$i"
@@ -61,18 +65,50 @@ for i in $(seq 1 "$J"); do
 done
 
 K10D_TREE=companion python3 "$ROOT/scripts/header_deps.py" invalidate || { echo "header_deps.py FAILED"; exit 1; }
-N=$(find "$HERE/src" -name '*.c' | wc -l)
-echo "[1] compile $N companion files (J=$J, -cpu $CPU)"
-find "$HERE/src" -name '*.c' | parallel -j"$J" --line-buffer runone {%} {} >/dev/null 2>&1
+# AGG=1 (default): build-time aggregation -- the companion's code is ONE chunk, so it compiles as one generated
+# aggregate (scripts/gen_aggregates.py: every member #included in stock-address order) and every call between members is
+# same-file, which the assembler shortens (CALL32 8 bytes -> CALL 2). Only the RAM flasher (997_ram_flasher, linked
+# on its own) is still compiled per file. AGG=0: the old one-object-per-function build.
+AGG=${AGG:-1}; UNIT="$OUT/agg"; export UNIT
+if [ "$AGG" = 1 ]; then SRCS=$(find "$HERE/src/997_ram_flasher" -name '*.c'); else SRCS=$(find "$HERE/src" -name '*.c'); fi
+N=$(echo "$SRCS" | grep -c .)
+echo "[1] compile $N companion files one by one (J=$J, -cpu $CPU)"
+echo "$SRCS" | parallel -j"$J" --line-buffer runone {%} {} >/dev/null 2>&1
 for pass in 1 2; do
-  miss=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); fresh "$f" "$OBJ/$b.obj" || echo "$f"; done)
+  miss=$(echo "$SRCS" | while read -r f; do b=$(basename "$f" .c); fresh "$f" "$OBJ/$b.obj" || echo "$f"; done)
   [ -z "$miss" ] && break
   : > "$ERRS"
   echo "   retry pass $pass: $(echo "$miss" | wc -l) without an obj (J=2)"
   echo "$miss" | parallel -j2 runone {%} {} >/dev/null 2>&1
 done
-ok=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); fresh "$f" "$OBJ/$b.obj" && echo x; done | wc -l)
+ok=$(echo "$SRCS" | while read -r f; do b=$(basename "$f" .c); fresh "$f" "$OBJ/$b.obj" && echo x; done | wc -l)
+if [ "$AGG" = 1 ]; then
+  mkdir -p "$UNIT"
+  python3 "$ROOT/scripts/gen_aggregates.py" companion "$UNIT" --group whole --exclude 997_ram_flasher > "$UNIT/units.txt" || { echo "gen_aggregates.py FAILED"; exit 1; }
+  # an aggregate's object is fresh only if it is newer than its generated file AND every member (header_deps.py above
+  # touched every member that uses a changed header symbol, so header edits arrive the same way)
+  unit_fresh(){ local u="$1" m; fresh "$UNIT/$u.c" "$UNIT/$u.obj" || return 1
+    while read -r m; do [ "$UNIT/$u.obj" -nt "$m" ] || return 1; done < "$UNIT/$u.members"; return 0; }
+  while read -r u n; do
+    unit_fresh "$u" && { echo "   aggregate $u ($n members): up to date"; continue; }
+    echo "   aggregate $u ($n members): compiling"
+    rm -f "$UNIT/$u.obj"
+    # a failure without an E####X: diagnostic is wine flakiness (loader timeouts), not the C: retry it
+    for try in 1 2 3; do
+      cerr=$(WINEPREFIX="$POOL/$(( (try - 1) % J + 1 ))" bash "$ROOT/scripts/sfwine.sh" --out "$UNIT/$u.asm" --asm -- "$SOFTUNE/BIN/fcc911s.exe" -S $COPT -cpu $CPU $INC -o "$(w "$UNIT/$u.asm")" "$(w "$UNIT/$u.c")" 2>&1); rc=$?
+      [ $rc -eq 0 ] && break
+      echo "$cerr" | grep -qE 'E[0-9]{4}[A-Z]:' && break
+      echo "   aggregate $u: compile attempt $try failed without a diagnostic: $(echo "$cerr" | tail -2 | tr '\n' ' ')"
+    done
+    if [ $rc -ne 0 ]; then { echo "=== aggregate $u"; echo "$cerr" | grep -E 'E[0-9]{4}[A-Z]:' | head -20; echo "$cerr" | grep -qE 'E[0-9]{4}[A-Z]:' || echo "$cerr" | tail -5; } >> "$ERRS"; continue; fi
+    d=$(mktemp -d "$UNIT/.fasm.XXXXXX")
+    if WINEPREFIX="$POOL/1" timeout -k 5 600 bash "$ROOT/scripts/sfwine.sh" --out "$d/x.obj" --obj -- "$SOFTUNE/BIN/FASM911S.EXE" -cpu $CPU -o "$(w "$d/x.obj")" "$(w "$UNIT/$u.asm")" >/dev/null 2>&1; then
+      mv "$d/x.obj" "$UNIT/$u.obj"
+    else echo "=== aggregate $u: FASM failed" >> "$ERRS"; fi
+    rm -rf "$d"
+  done < <(grep -v '^$' "$UNIT/units.txt")
+fi
 nerr=$(grep -c '^===' "$ERRS")
 # record the headers only after a clean compile phase, so a failed build re-invalidates next time
 [ "$nerr" = 0 ] && K10D_TREE=companion python3 "$ROOT/scripts/header_deps.py" snapshot
-echo "compiled: $ok / $N   real fcc errors: $nerr (see $ERRS)"
+echo "compiled: $ok / $N per-file$( [ "$AGG" = 1 ] && echo ", aggregates: $(ls "$UNIT"/*.obj 2>/dev/null | wc -l) / $(grep -c . "$UNIT/units.txt")")   real fcc errors: $nerr (see $ERRS)"

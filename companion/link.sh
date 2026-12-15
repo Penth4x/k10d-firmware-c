@@ -24,9 +24,20 @@ for a in crt0 syms; do
   rm -rf "$d"
 done
 
-n_c=$(find "$HERE/src" -name '*.c' | wc -l)
-n_o=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); [ -s "$OBJ/$b.obj" ] && echo x; done | wc -l)
-[ "$n_c" = "$n_o" ] || { echo "only $n_o of $n_c sources have objects: run fcc_build.sh first"; exit 1; }
+# AGG=1 (default, as fcc_build.sh): the companion's code links from its generated aggregates (out/agg/*.obj), never
+# from per-function objects (out/obj holds stale ones from AGG=0 builds; linking both would double-define)
+AGG=${AGG:-1}; UNIT="$OUT/agg"
+if [ "$AGG" = 1 ]; then
+  n_u=$(grep -c . "$UNIT/units.txt" 2>/dev/null); n_o=$(ls "$UNIT"/*.obj 2>/dev/null | wc -l)
+  [ -n "$n_u" ] && [ "$n_u" = "$n_o" ] || { echo "only $n_o of ${n_u:-?} aggregates have objects: run fcc_build.sh first"; exit 1; }
+  for u in $(cut -d' ' -f1 "$UNIT/units.txt"); do [ "$UNIT/$u.obj" -nt "$UNIT/$u.c" ] || { echo "aggregate $u: object older than its source"; exit 1; }; done
+  CODEOBJS=$(ls "$UNIT"/*.obj; ls "$OBJ"/_gen_*.obj)
+else
+  n_c=$(find "$HERE/src" -name '*.c' | wc -l)
+  n_o=$(find "$HERE/src" -name '*.c' | while read -r f; do b=$(basename "$f" .c); [ -s "$OBJ/$b.obj" ] && echo x; done | wc -l)
+  [ "$n_c" = "$n_o" ] || { echo "only $n_o of $n_c sources have objects: run fcc_build.sh first"; exit 1; }
+  CODEOBJS=$(ls "$OBJ"/*.obj)
+fi
 
 # the RAM flasher (src/997_ram_flasher) is a separate program: linked on its own to RUN at FLASHER_RUN
 # (include/ram_flasher.h), its entry FUN_000f8274 first, and stored at FLASHER_LOAD by companion_image.py
@@ -36,7 +47,7 @@ is_flasher(){ echo "$FLASHER" | grep -qx "$1"; }
   echo "-sc INTVECT=0x000FFC00"; echo "-sc CODE=0x00100000"
   echo "-dt"; echo "-pw 1023"
   echo "-m $(w "$OUT/companion.map")"; echo "-o $(w "$OUT/companion.abs")"
-  for f in "$OBJ"/*.obj; do is_flasher "$(basename "$f" .obj)" || w "$f"; done; } > "$OUT/link.opt"
+  for f in $CODEOBJS; do is_flasher "$(basename "$f" .obj)" || w "$f"; done; } > "$OUT/link.opt"
 rm -f "$OUT/companion.abs"
 wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w "$OUT/link.opt")" > "$OUT/link.log" 2>&1
 if [ ! -s "$OUT/companion.abs" ] || grep -qiE 'E[0-9]+L:|unresolved' "$OUT/link.log"; then

@@ -14,12 +14,6 @@
 #include "bits8.h"
 
 /* the timer at 0x50/0x56: reload v-1, stop, start with ctl (stock's shared tail at 0xd5886) */
-static void start_timer_000d5886(unsigned int v, unsigned short ctl)
-{
-  IO16(0x50) = (unsigned short)(v - 1);
-  IO16(0x56) = 0;
-  IO16(0x56) = ctl;
-}
 
 /* stock 0xd582a: start the timer for n ms-ish ticks: n*500 counts (ctl 0x813) in clock mode 2, else n*125
    (ctl 0x413). Full-width multiply in stock (mulu); Ghidra made it 8-bit and dropped the 0x813 mode. */

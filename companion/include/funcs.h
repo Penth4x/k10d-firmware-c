@@ -2037,4 +2037,6 @@ undefined4 FUN_000f8832(void);
 void FUN_000f88a6(void);
 void FUN_000f88e8(undefined2 param_1);
 void FUN_000f890c(uint param_1);
+void wait_timer_periods_000d571c(int n);
+void start_timer_000d5886(unsigned int v, unsigned short ctl);
 #endif

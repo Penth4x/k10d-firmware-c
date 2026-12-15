@@ -121,18 +121,27 @@ def strip_file(path):
 
 
 if __name__ == '__main__':
-    # Usage: strip_frameptr.py <file.asm> [--src <file.c>] ...
+    # Usage: strip_frameptr.py <file.asm> [--src <file.c>] [--members <list>] ...
     # --src gives the C source whose @k10d header declares the origVA for the asm's function(s);
-    # without it, the origVA is looked up by searching the tree (slower).
+    # --members a file listing one source per line: an aggregate (scripts/gen_aggregates.py) compiles many
+    # functions into one .asm, and each needs ITS OWN origVA -- without it every function would look
+    # source-less and lose its frame pointer even where stock kept one;
+    # neither: the origVA is looked up by searching the tree for <asm basename>.c (slower).
     args = sys.argv[1:]
-    asms, src = [], None
+    asms, src, members = [], None, None
     i = 0
     while i < len(args):
         if args[i] == '--src' and i + 1 < len(args):
             src = args[i+1]; i += 2
+        elif args[i] == '--members' and i + 1 < len(args):
+            members = args[i+1]; i += 2
         else:
             asms.append(args[i]); i += 1
-    if src:
+    if members:
+        for c in open(members).read().split():
+            _load_src_vas(c)
+        if not _NAME2VA: sys.exit('strip_frameptr: no @k10d address in any member of %s' % members)
+    elif src:
         _load_src_vas(src)
     elif asms:
         import glob

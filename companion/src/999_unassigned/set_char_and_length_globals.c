@@ -14,12 +14,6 @@
 #include "bits8.h"
 
 /* the timer at 0x50/0x56: reload v-1, stop, start with ctl (stock's shared tail at 0xd5886) */
-static void start_timer_000d5886(unsigned int v, unsigned short ctl)
-{
-  IO16(0x50) = (unsigned short)(v - 1);
-  IO16(0x56) = 0;
-  IO16(0x56) = ctl;
-}
 
 /* stock 0xd585e: compute_index_from_mode(20), falling into it */
 void set_char_and_length_globals(void)
