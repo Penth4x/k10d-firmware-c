@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ram_flasher.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -53,7 +54,7 @@ uint32_t run_update_task_loop(void *param_1)
         process_object_with_wait_loop(param_1);
         copy_564_bytes_to_sram();
         copy_rodata_to_sram_10008114();
-        (*(code *)&SUB_8000067e)(0,1);
+        ramflash_8000067e(0,1);
       }
     }
     wait_and_release_subsystem(param_1);

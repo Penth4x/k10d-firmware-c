@@ -44,6 +44,10 @@ NOT_OURS = [(0x10006000, 0x10007FFF), (0x107E0000, 0x107EFFFF),
 SPECIAL = {'vtables', 'rodata_fnptrs', 'syms', 'crt0', 'rom_template_data', '__frv_stub', 'named_data',
            'syscall_traps', 'initialize_rtos_kernel',              # linked as they are (no CODE to rename)
            'data_image_fnptrs'}                                    # gen_data_image_fnptrs.py (not in units.mk yet)
+# the RAM update flasher (cpu/src/000_ram_flasher, #pragma section CODE=FLASHER): a ROM->RAM transfer section that runs
+# at 0x80000448; its image is stored in sector 0's erased gap at 0x10000200 (FLASHER_SIZE: the RAM span the copy routines copy,
+# up to the font + strings at 0x800019FC). That range is ours (not an island) and not free for code.
+FLASHER_RUN, FLASHER_ROM, FLASHER_SIZE = 0x80000448, 0x10000200, 0x15B4   # RAM up to 0x800019FB: the font + strings follow
 
 def w(p): return 'Z:' + p.replace('/', '\\')
 
@@ -108,7 +112,8 @@ def cmd_asm():
             for b, src in part:
                 t = open(src, errors='replace').read()
                 if not re.search(r'^\t\.SECTION\tCODE, CODE, ALIGN=\d+$', t, re.M):
-                    sys.exit('%s: no plain CODE section to rename' % src)
+                    if not re.search(r'^\t\.SECTION\tFLASHER, CODE', t, re.M):
+                        sys.exit('%s: no plain CODE section to rename' % src)
                 k += 1; sec = '%s%05d' % (L, k)
                 t = re.sub(r'^\t\.SECTION\tCODE, CODE,', '\t.SECTION\t%s, CODE,' % sec, t, flags=re.M)
                 # file-static functions/objects (a static in a header is compiled into every file that uses it,
@@ -144,6 +149,7 @@ def cmd_asm():
 def our_abs_ranges():
     out = []
     # absolute sections of generated asm that the appended build's map does not have yet
+    out.append((FLASHER_ROM, FLASHER_ROM + FLASHER_SIZE - 1))
     for g in ('data_image_fnptrs',):
         src = os.path.join(CPU, 'gen', g + '.asm')
         if os.path.exists(src):
@@ -189,7 +195,8 @@ def subtract(lo, hi, cuts):
 
 def cmd_link():
     fw = open(FW, 'rb').read()
-    free = free_ranges(fw); ours = our_abs_ranges()
+    free = [r for f in free_ranges(fw) for r in subtract(f[0], f[1], [(FLASHER_ROM, FLASHER_ROM + FLASHER_SIZE - 1)])]
+    ours = our_abs_ranges()
     islands = []
     for n, L, lo, hi in AREAS:
         holes = [(x, y) for x, y in NOT_OURS if x <= hi and y >= lo]
@@ -212,6 +219,7 @@ def cmd_link():
     opt = ['-cpu MB91F128', '-a', '-e _reset_entry', '-AL 1',
            '-ro ' + ','.join('%s=0x%08X/0x%08X' % (n, lo, hi) for n, L, lo, hi in AREAS),
            '-sc INIT=0x80014a60', '-sc DATA=0x8005b2b4',
+           '-sc FLASHER=0x%08X' % FLASHER_RUN, '-sc @FLASHER=0x%08X' % FLASHER_ROM,
            ] + ['-sc %s*=%s' % (L, n) for n, L, lo, hi in AREAS] + ['-sc CODE+CONST+SYSTRAP=MHI',   # CODE: the runtime library's modules (lib911.lib), not renamed
            '-dt', '-pw 1023', '-m ' + w(os.path.join(OUT, 'firmware.map')), '-o ' + w(os.path.join(OUT, 'firmware.abs'))]
     opt += [w(o) for o in objs]
@@ -254,6 +262,10 @@ def cmd_link():
             for n, L, lo, hi in AREAS:
                 if lo <= a <= hi: used[n] += int(m.group(3), 16)
     print('code placed per area:', used)
+    fl = re.search(r'^([0-9A-F]{8})-([0-9A-F]{8})\s+([0-9A-F]{8})\s+CODE\s.*#FLASHER', open(os.path.join(OUT, 'firmware.map'), errors='replace').read(), re.M)
+    if fl:
+        print('RAM flasher image: %d bytes at 0x%s (slot %d)' % (int(fl.group(3), 16), fl.group(1), FLASHER_SIZE))
+        if int(fl.group(3), 16) > FLASHER_SIZE: sys.exit('the RAM flasher outgrew its flash slot')
     print('stale stock code bytes erased:', blanked)
     print('candidate:', cand)
 

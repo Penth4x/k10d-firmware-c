@@ -7806,4 +7806,12 @@ extern volatile uint16_t DAT_4012834c;
 extern volatile uint16_t DAT_4012834e;
 extern volatile uint16_t DAT_40128350;
 extern volatile uint16_t DAT_40128352;
+/* absolute globals of recovered functions (declare_new_globals.py; width from stock) */
+extern volatile uint16_t DAT_1000009e;   /* RAM update flasher: stock access width (flash command / ID / IO / RAM) */
+extern volatile uint16_t DAT_100000aa;   /* RAM update flasher: stock access width (flash command / ID / IO / RAM) */
+extern volatile uint16_t DAT_10000554;   /* RAM update flasher: stock access width (flash command / ID / IO / RAM) */
+extern volatile uint16_t DAT_10000aaa;   /* RAM update flasher: stock access width (flash command / ID / IO / RAM) */
+extern volatile uint8_t DAT_5000010e;   /* RAM update flasher: stock access width (flash command / ID / IO / RAM) */
+extern volatile uint16_t _DAT_800042e2;   /* RAM update flasher: stock access width (flash command / ID / IO / RAM) */
+extern volatile uint16_t _DAT_800042e4;   /* RAM update flasher: stock access width (flash command / ID / IO / RAM) */
 #endif

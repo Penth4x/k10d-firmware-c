@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ram_flasher.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -61,7 +62,7 @@ uint32_t run_sequential_check_chain(void *param_1)
             teardown_object_at_offset_0x240(param_1);
             copy_564_bytes_to_sram();
             copy_rodata_to_sram_10008114();
-            (*(code *)&SUB_8000067e)(0,0);
+            ramflash_8000067e(0,0);
           }
         }
       }

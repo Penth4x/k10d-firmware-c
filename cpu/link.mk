@@ -57,7 +57,8 @@ $(RELS):
 # them after CODE the relocated CONST and SYSTRAP landed in RAM after DATA (and the image had no syscall traps).
 # This makefile is a prerequisite: a change to the link options must relink (it is filtered out of the inputs).
 $(OUT)/firmware.abs: $(RELS) $(HERE)/link.mk
-	@{ echo "-cpu $(CPU)"; echo "-a"; echo "-e _reset_entry"; echo "-sc INIT=0x80014a60"; echo "-sc DATA=0x8005b2b4"; echo "-sc CODE=$(CODEBASE)"; \
+	@{ echo "-cpu $(CPU)"; echo "-a"; echo "-e _reset_entry"; echo "-sc INIT=0x80014a60"; echo "-sc DATA=0x8005b2b4"; \
+	   echo "-sc FLASHER=0x80000448"; echo "-sc @FLASHER=0x10000200"; echo "-sc CODE=$(CODEBASE)"; \
 	   echo "-dt"; echo "-pw 1023"; \
 	   echo "-m $(call W,$(OUT)/firmware.map)"; echo "-o $(call W,$@)"; \
 	   for r in $(filter %.rel,$^); do echo "Z:$${r//\//\\}"; done; } > $(OUT)/link.opt
