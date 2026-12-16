@@ -1,21 +1,13 @@
-/* @k10d allocate_and_link_lens_fw_record @ 0x10538b88
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
+/* @k10d allocate_and_link_lens_fw_record @ 0x10538b86
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 234 bytes)
+ * unit: 294_runtime_lib_fatfs_lens_update (address-natural: after decrement_lens_update_step 0x10538732)
  * purpose:
- *   Allocates a 0x3c-byte record, copies lens firmware info from param_2, and appends it to
- *   a linked list.
- * summary:
- *   The function calls alloc_pool2_block to allocate 0x3c bytes. If successful, it
- *   initializes the block via fill_byte_array, copies 13 fields from the source structure
- *   in param_2 into the new block, and links the new node into a doubly-linked list managed
- *   by the object at param_1+100. It increments a count at offset 0x10 and updates the tail
- *   pointer at offset 0x18. The pointer to the new node is returned in param_3 (shifted
- *   right by 2).
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
 uint32_t allocate_and_link_lens_fw_record(int param_1,int *param_2,uint *param_3)
 
 {

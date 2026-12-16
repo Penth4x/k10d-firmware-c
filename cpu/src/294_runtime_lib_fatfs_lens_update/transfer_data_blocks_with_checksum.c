@@ -84,7 +84,7 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
           goto code_r0x1054410e;
         }
         _cfg_4c.auStack_4c[2] = 0;
-        iVar1 = FUN_10542f3a((int)(param_1), (uint *)(_cfg_4c.auStack_4c), (uint32_t *)(&_cfg_58.pvStack_58), (int *)(_cfg_60.auStack_60));
+        iVar1 = transfer_buffer_in_chunks_10542f3a((int)(param_1), (uint *)(_cfg_4c.auStack_4c), (uint32_t *)(&_cfg_58.pvStack_58), (int *)(_cfg_60.auStack_60));
         if (iVar1 != 0) {
           if (iVar1 != -0x1f5) goto code_r0x1054410e;
           if (_cfg_60.iStack_5c == 0) {

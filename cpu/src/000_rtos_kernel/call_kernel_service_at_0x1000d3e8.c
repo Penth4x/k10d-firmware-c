@@ -16,6 +16,6 @@
 uint32_t call_kernel_service_at_0x1000d3e8(void)
 
 {
-  FUN_1000d3e8();
+  set_bit4_in_kernel_state_word();
   return 0;
 }

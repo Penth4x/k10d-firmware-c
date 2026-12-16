@@ -25,12 +25,7 @@ OBJDUMP = os.path.join(
     "fr30-elf-objdump",
 )
 SPRINTF_VA = 0x10545140
-INTERIOR_TAIL_ALLOWLIST = {
-    "000_rtos_kernel/FUN_10011994.c",
-    "224_ae_settings_manager/FUN_104bd048.c",
-    "254_factory_screen/FUN_104e9da0.c",
-    "278_sr_calibration_ui/FUN_1051f9be.c",
-}
+INTERIOR_TAIL_ALLOWLIST = set()
 CALL_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(([^;{}]*__frv_reg_unset\([^;{}]*)\)")
 UNSET_RE = re.compile(r"__frv_reg_unset\((\d+)\)")
 ADDR_RE = re.compile(r"@ 0x([0-9a-fA-F]+)")

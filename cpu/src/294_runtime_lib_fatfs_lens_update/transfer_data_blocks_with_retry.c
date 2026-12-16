@@ -119,7 +119,7 @@ code_r0x105424ca:
         param_5[1] = _cfg_48.uStack_2c;
         iVar1 = _cfg_48.iStack_48 + _cfg_48.iStack_44;
         *piVar5 = (int)&_cfg_48.iStack_24;
-        iVar1 = FUN_10542b28((int)(param_1), (int)(iVar1 + -1), (int)(uVar2), (uint32_t *)(param_5), (int *)(*piVar5));
+        iVar1 = write_2d_region_with_padding((int)(param_1), (int)(iVar1 + -1), (int)(uVar2), (uint32_t *)(param_5), (int *)(*piVar5));
         if (-1 < iVar1) {
           param_5[1] = _cfg_48.iStack_34;
           *param_6 = _cfg_48.iStack_48 + _cfg_48.iStack_44 + -1;

@@ -33,7 +33,7 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
   
   piStack_34 = &param_1->field_0x80;
   FUN_1045c290((int)(_cfg_2c.auStack_28), (int)piStack_34);
-  FUN_1045bce8((int)(auStack_30), (int *)(param_2), (int *)(_cfg_2c.auStack_28));
+  compute_and_store_vector_delta((int)(auStack_30), (int *)(param_2), (int *)(_cfg_2c.auStack_28));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
@@ -43,7 +43,7 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
   free_heap_block_if_flagged_1045bc54(auStack_30,2);
   free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28,2);
   copy_eight_bytes_1045bf68(piStack_34,param_2);
-  FUN_1045bc90((int)(_cfg_2c.auStack_28), (int *)(&param_1->field_0xa4), (int *)(_cfg_2c.auStack_20));
+  add_two_point_structs((int)(_cfg_2c.auStack_28), (int *)(&param_1->field_0xa4), (int *)(_cfg_2c.auStack_20));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

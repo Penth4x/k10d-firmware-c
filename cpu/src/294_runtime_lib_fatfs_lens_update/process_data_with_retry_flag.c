@@ -1,41 +1,33 @@
-/* @k10d process_data_with_retry_flag @ 0x1054414a
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
+/* @k10d process_data_with_retry_flag @ 0x10544148
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 110 bytes)
+ * unit: 294_runtime_lib_fatfs_lens_update (address-natural: after transfer_data_blocks_with_checksum 0x10543f10)
  * purpose:
- *   Retrieves data, processes it, and conditionally re-processes based on a specific error
- *   code.
- * summary:
- *   The function calls lookup_table_entry_by_match to retrieve data into a stack variable.
- *   If successful, it calls start_update_if_flag_clear on that data. If
- *   start_update_if_flag_clear returns -6, it sets a flag and proceeds to call a function
- *   at 0x1053e63c. Finally, it calls init_lens_update_context_10537c34, returning -6 if the
- *   flag was set and the final call succeeded, otherwise returning the result of the final
- *   call.
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
 int process_data_with_retry_flag(void *param_1)
 
 {
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  uint32_t uStack_c;
+  uint32_t uStack_10;
   
-  iVar1 = lookup_table_entry_by_match(param_1,&uStack_c);
+  iVar1 = lookup_table_entry_by_match(param_1,&uStack_10);
   iVar2 = 0;
   if (iVar1 == 0) {
-    iVar1 = start_update_if_flag_clear((void *)(uStack_c));
+    iVar1 = start_update_if_flag_clear((void *)uStack_10);
     if (iVar1 != 0) {
       if (iVar1 != -6) {
         return iVar1;
       }
       iVar2 = 1;
     }
-    iVar1 = FUN_1053e63c((int)(uStack_c));
-    if ((iVar1 == 0) && (iVar1 = init_lens_update_context_10537c34((uint8_t *)(uStack_c),(uint32_t)(iVar2)), iVar2 == 1)) {
+    iVar1 = check_lens_fw_update_status((int)(uStack_10));
+    if ((iVar1 == 0) && (iVar1 = init_lens_update_context_10537c34((uint8_t *)uStack_10,iVar2), iVar2 == 1)) {
       iVar1 = -6;
     }
   }

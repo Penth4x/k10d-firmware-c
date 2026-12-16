@@ -78,7 +78,7 @@ void compute_exposure_compensation(void *param_1)
       uVar5 = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
     }
     pvVar13 = (void *)((int)param_1 + 0x3c);
-    FUN_104bbe6e((int)(frame_.auStack_54 + 3), (uint32_t *)pvVar13);
+    compute_centered_point_from_bounds((int)(frame_.auStack_54 + 3), (uint32_t *)pvVar13);
     compute_signed_16bit_deltas(_cfg_28.auStack_18,(int)pvVar13);
     iVar6 = 8;
     do {
@@ -86,7 +86,7 @@ void compute_exposure_compensation(void *param_1)
       *(uint32_t *)((int)frame_.auStack_44 + iVar6) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
       iVar6 = iVar14;
     } while (iVar14 != 0);
-    FUN_104bbbc2((int)(_cfg_28.auStack_18), (uint32_t *)(pvVar13));
+    copy_two_word_pair_to_buffer((int)(_cfg_28.auStack_18), (uint32_t *)(pvVar13));
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
@@ -165,8 +165,8 @@ void compute_exposure_compensation(void *param_1)
       }
       *(uint8_t *)((int)param_1 + 0x2c1) = 1;
     }
-    FUN_104bb656((int)(frame_.auStack_44 + 5), (int)(pvVar13));
-    FUN_104bbbc2((int)(&_cfg_28.uStack_28), (uint32_t *)(pvVar13));
+    copy_two_words_from_struct((int)(frame_.auStack_44 + 5), (int)(pvVar13));
+    copy_two_word_pair_to_buffer((int)(&_cfg_28.uStack_28), (uint32_t *)(pvVar13));
     lVar16 = multiply_two_floats((uint32_t)(uRam80004350 >> 32),(uint32_t)uRam80004350,0x408f4000,0);
     iVar6 = normalize_fixed_point_value_105448ac((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
     if (iVar6 == 0) {

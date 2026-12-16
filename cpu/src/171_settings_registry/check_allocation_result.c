@@ -21,7 +21,7 @@ uint32_t check_allocation_result(int param_1,uint32_t param_2)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = FUN_1053f8de((uint32_t)(param_2), (uint32_t)(0x1ff));
+  iVar1 = run_lens_update_sequence_1053f8de((uint32_t)(param_2), (uint32_t)(0x1ff));
   *(int *)(param_1 + 4) = iVar1;
   if ((iVar1 == 0) || (iVar1 == -0x11)) {
     uVar2 = 1;

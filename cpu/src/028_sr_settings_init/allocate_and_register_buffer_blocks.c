@@ -36,7 +36,7 @@ void allocate_and_register_buffer_blocks(cls_10557f3c *obj, uint32_t *out_block_
   dispatch_ptrs = (uint32_t *)zero_arg_buf;
   zero_args = (uint32_t *)zero_arg_buf;
   if (obj->field_0xb4 == 0) {
-    FUN_1038e1cc((int)(desc_a), (int)obj + 0x30);
+    register_menu_item_and_copy_data((int)(desc_a), (int)obj + 0x30);
     desc_ptr = desc_a;
     tmp = return_first_word_1045c514(desc_ptr);
     alloc_result = heap_alloc_2(tmp);
@@ -53,14 +53,14 @@ void allocate_and_register_buffer_blocks(cls_10557f3c *obj, uint32_t *out_block_
   }
   else {
     sub_obj_base = (int)obj + 0x58;
-    FUN_10408cc8((int)(sub_obj_buf), (int)(sub_obj_base), (int)(0));
+    copy_selected_8_byte_block((int)(sub_obj_buf), (int)(sub_obj_base), (int)(0));
     desc_array[2] = sub_obj_buf[1];
     desc_array[1] = sub_obj_buf[0];
-    FUN_10408cc8((int)(sub_obj_buf), (int)(sub_obj_base), (int)(1));
+    copy_selected_8_byte_block((int)(sub_obj_buf), (int)(sub_obj_base), (int)(1));
     desc_array[4] = sub_obj_buf[1];
     desc_array[3] = sub_obj_buf[0];
-    FUN_10408cc8((int)(desc_array + 5), (int)(sub_obj_base), (int)(2));
-    FUN_10408cc8((int)(desc_d), (int)(sub_obj_base), (int)(3));
+    copy_selected_8_byte_block((int)(desc_array + 5), (int)(sub_obj_base), (int)(2));
+    copy_selected_8_byte_block((int)(desc_d), (int)(sub_obj_base), (int)(3));
     desc_ptr = desc_array + 1;
     tmp = return_first_word_1045c514(desc_ptr);
     alloc_result = heap_alloc_2(tmp);

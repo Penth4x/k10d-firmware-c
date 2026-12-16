@@ -10,6 +10,6 @@ uint32_t call_kernel_service_at_0x1000d3ce(void)
 
 {
   /* Tail-call the RTOS kernel service entry at ROM 0x1000d3ce, then return 0. */
-  FUN_1000d3ce();
+  clear_bit1_of_kernel_flag();
   return 0;
 }
