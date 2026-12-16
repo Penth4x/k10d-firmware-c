@@ -34,7 +34,7 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   uintptr_t sp;
   int *piVar8;
   uint8_t auStack_704 [8];
-  struct {   /* stock frame layout: SP-0x6c4 .. SP-0x44 (0x680 bytes) */
+  struct {   /* stock frame layout: SP-0x6c4 .. SP-0x18 (0x6ac bytes: auStack_74 is 0x5c bytes) */
     uint uStack_6c4;  /* +0x00 */
     uint8_t auStack_6c0[4];  /* +0x04 */
     uint32_t uStack_6bc;  /* +0x08 */
@@ -44,6 +44,7 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
     cls_105b9458 cStack_288;  /* +0x43c */
     uint8_t auStack_74[44];  /* +0x650 */
     int iStack_48;  /* +0x67c */
+    uint8_t _pad_680[44];  /* +0x680..+0x6ab: tail of 0x5c-byte struct at auStack_74 */
   } _cfg_6c4;
   struct {   /* stock frame layout: SP-0x1c .. SP-0x8 (0x14 bytes, merged) */
     uint32_t uStack_1c;  /* +0x00 */
