@@ -16,7 +16,7 @@ int normalize_fixed_point_value_105448ac(uint param_1,uint param_2) { return sof
 uint64_t_ convert_signed_byte_to_unsigned(uint param_1) { return soft_float_to_double(param_1); }
 int count_leading_zeros(uint param_1) { return soft_float_to_int(param_1); }
 longlong multiply_two_floats(uint param_1,uint param_2,uint param_3,uint param_4) { return soft_double_multiply(param_1, param_2, param_3, param_4); }
-ulonglong compute_float_division(uint param_1,uint param_2) { return soft_float_multiply(param_1, param_2); }
+uint compute_float_division(uint param_1,uint param_2) { return soft_float_multiply(param_1, param_2); }
 uint unsigned_divide(uint dividend, uint divisor) { return soft_uint_divide(dividend, divisor); }
 uint64_t_ compute_lens_fw_crc32(uint param_1) { return soft_uint_to_double(param_1); }
 int compute_log2_index(uint param_1) { return soft_uint_to_float(param_1); }

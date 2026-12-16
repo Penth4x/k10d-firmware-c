@@ -13082,7 +13082,7 @@ int count_leading_zeros(uint param_1);
 uint64_t abs_uint32(uint param_1);
 uint negate_signed_integer(uint param_1);
 longlong multiply_two_floats(uint param_1,uint param_2,uint param_3,uint param_4);
-ulonglong compute_float_division(uint param_1,uint param_2);
+uint compute_float_division(uint param_1,uint param_2);
 uint unsigned_divide(uint dividend, uint divisor);
 uint64_t compute_lens_fw_crc32(uint param_1);
 int compute_log2_index(uint param_1);
