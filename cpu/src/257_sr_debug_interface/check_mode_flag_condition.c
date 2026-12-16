@@ -55,6 +55,8 @@ int check_mode_flag_condition(int param_1)
     if (bVar1 && iVar4 == 0) {
       iVar2 = 0;
     }
+  default:
+    break;
   }
   cls_105a6eac_delete(&cStack_10,2);
   return iVar2;

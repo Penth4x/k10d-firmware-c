@@ -55,6 +55,8 @@ void query_and_report_object_state_104a59c2(int param_1,int param_2)
     break;
   case 8:
     uVar2 = 8;
+  default:
+    break;
   }
   write_byte_to_struct_offset_104a8be2(param_2,0,uVar2);
   iVar3 = **(int **)(param_1 + 0x18);

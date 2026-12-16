@@ -46,6 +46,8 @@ int dispatch_two_stage_control_command(void *param_1,uint32_t param_2)
     break;
   case 6:
     iVar1 = set_twai_flag_via_helper(param_1,0);
+  default:
+    break;
   }
   return iVar1;
 }

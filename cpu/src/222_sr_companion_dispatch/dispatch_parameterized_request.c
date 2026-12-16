@@ -57,6 +57,8 @@ int dispatch_parameterized_request(int param_1,uint32_t param_2)
     case 5:
       uStack_9 = 1;
       uVar2 = 0xb;
+    default:
+      break;
     }
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
     iVar3 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),uVar2,&uStack_9);

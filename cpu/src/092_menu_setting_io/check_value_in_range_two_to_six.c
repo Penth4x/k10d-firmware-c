@@ -29,6 +29,8 @@ uint32_t check_value_in_range_two_to_six(uint32_t param_1)
   case 5:
   case 6:
     uVar2 = 1;
+  default:
+    break;
   }
   return uVar2;
 }

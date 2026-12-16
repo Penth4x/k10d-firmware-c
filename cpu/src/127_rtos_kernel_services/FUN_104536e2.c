@@ -50,6 +50,8 @@ void * FUN_104536e2(uint32_t param_1,uint32_t param_2)
     break;
   case 0xb:
     puVar1 = (void *)&DAT_40030330;
+  default:
+    break;
   }
   return puVar1;
 }

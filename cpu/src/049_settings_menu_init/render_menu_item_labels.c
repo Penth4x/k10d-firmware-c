@@ -81,6 +81,8 @@ void render_menu_item_labels(void *param_1)
       glyph_draw(pvVar5,pbVar3);
       uVar7 = 0x20a004a;
     }
+  default:
+    break;
   }
   iVar1 = menu_item_register(iVar8,uVar7);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);

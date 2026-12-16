@@ -54,6 +54,8 @@ void remap_mode_index_and_dispatch(int param_1,int param_2)
     break;
   case 6:
     uVar4 = 6;
+  default:
+    break;
   }
   write_word_to_dynamic_array(param_2,0,uVar4);
   return;

@@ -56,6 +56,8 @@ void reset_and_select_one_of_six_objects(int param_1,uint32_t param_2)
     break;
   case 5:
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,1);
+  default:
+    break;
   }
   return;
 }

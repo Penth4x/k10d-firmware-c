@@ -51,6 +51,8 @@ void map_mode_state_to_index(int param_1,int param_2)
     case 0xc:
     case 0xe:
       uVar2 = 8;
+    default:
+      break;
     }
     break;
   case 3:
@@ -81,6 +83,9 @@ switchD_104a1faa_caseD_0:
   case 0xf:
 switchD_104a1faa_caseD_3:
     uVar2 = 0;
+    break;
+  default:
+    break;
   }
   write_word_to_dynamic_array(param_2,0,uVar2);
   return;

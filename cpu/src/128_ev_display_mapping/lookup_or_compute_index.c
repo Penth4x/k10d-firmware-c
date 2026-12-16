@@ -81,6 +81,8 @@ uint lookup_or_compute_index(uint32_t first_param,uint expected_field_a,uint exp
       case 6:
       case 7:
         index_low_bits = 7;
+      default:
+        break;
       }
       index_low_bits = (index & 0xf8) + index_low_bits;
     }

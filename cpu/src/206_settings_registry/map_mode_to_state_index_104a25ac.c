@@ -33,6 +33,8 @@ void map_mode_to_state_index_104a25ac(int param_1,int param_2)
   case 5:
   case 6:
     uVar4 = 2;
+  default:
+    break;
   }
   write_word_to_dynamic_array(param_2,0,uVar4);
   return;

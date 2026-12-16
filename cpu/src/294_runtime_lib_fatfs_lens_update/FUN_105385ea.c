@@ -50,6 +50,8 @@ uint32_t FUN_105385ea(int param_1,int param_2,int *param_3,int *param_4)
     case 0x14:
     case 0x16:
       r3_in = 1;
+    default:
+      break;
     }
     *param_4 = 0;
     if (r3_in == 0) {

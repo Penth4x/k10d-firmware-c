@@ -62,6 +62,8 @@ void map_mode_to_index_and_dispatch(uint32_t param_x0)
     break;
   case 0xb:
     uVar3 = 0xd;
+  default:
+    break;
   }
   iVar1 = get_value_from_object();
   return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));

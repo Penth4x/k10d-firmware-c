@@ -80,6 +80,8 @@ void dispatch_state_change_event_103a9c3e(void *param_1)
     pvVar5 = (void *)menu_item_register(iVar7,0x200001c);
     glyph_draw(pvVar5,pbVar4);
     uVar6 = 0x200001c;
+  default:
+    break;
   }
   iVar2 = menu_item_register(iVar7,uVar6);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);

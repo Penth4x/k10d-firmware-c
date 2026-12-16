@@ -51,6 +51,8 @@ void toggle_virtual_state_flag_103ac016(int param_1,int param_2)
       break;
     case 5:
       uVar3 = 0x2090021;
+    default:
+      break;
     }
   }
   else {

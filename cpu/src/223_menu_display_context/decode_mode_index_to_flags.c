@@ -32,6 +32,8 @@ decode_mode_index_to_flags(uint32_t param_1,uint32_t param_2,uint8_t *param_3,ui
     break;
   case 5:
     *param_5 = 1;
+  default:
+    break;
   }
   return 1;
 }

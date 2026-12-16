@@ -31,6 +31,7 @@ ENFORCED_CHECKS = [
     "clang-analyzer-deadcode.DeadStores",
     "misc-redundant-expression",
     "bugprone-branch-clone",
+    "bugprone-unhandled-code-paths",
 ]
 
 DIAG_RE = re.compile(

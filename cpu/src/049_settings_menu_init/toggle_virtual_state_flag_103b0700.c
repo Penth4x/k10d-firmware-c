@@ -49,6 +49,8 @@ void toggle_virtual_state_flag_103b0700(void *param_1)
       break;
     case 5:
       uVar3 = 0x20a003f;
+    default:
+      break;
     }
   }
   iVar1 = menu_item_register((int)param_1 + 8,uVar3);

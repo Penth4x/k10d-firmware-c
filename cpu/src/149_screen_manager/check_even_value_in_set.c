@@ -26,6 +26,8 @@ uint32_t check_even_value_in_set(uint32_t param_1,uint32_t param_2)
   case 0x1c:
   case 0x1e:
     uVar1 = 1;
+  default:
+    break;
   }
   return uVar1;
 }

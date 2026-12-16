@@ -33,6 +33,8 @@ uint32_t map_index_to_code_104f1714(uint32_t param_1,uint32_t param_2)
     break;
   case 0xc:
     uVar1 = 0xc;
+  default:
+    break;
   }
   return uVar1;
 }

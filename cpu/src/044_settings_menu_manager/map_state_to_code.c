@@ -36,6 +36,8 @@ uint32_t map_state_to_code(cls_1056482c *param_1)
       break;
     case 5:
       uVar2 = 0x2020006;
+    default:
+      break;
     }
   }
   return uVar2;

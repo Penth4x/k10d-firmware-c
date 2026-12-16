@@ -235,6 +235,8 @@ switchD_1050506e_default:
     case 7:
       copy_sixteen_masked_words(uVar8,(ushort *)param_4[0x1d]);
       break;
+    default:
+      break;
     }
   }
   set_object_mode_flags((int)(param_1),(int)(param_2),(uint32_t)(param_3));

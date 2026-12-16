@@ -78,6 +78,8 @@ uint find_exposure_value_index(uint32_t unused_arg, short ev_num, int ev_den, ui
       case 6:
       case 7:
         result = 5;
+      default:
+        break;
       }
       result = (scan_idx & 0xf8) + result;
     }

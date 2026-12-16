@@ -63,6 +63,8 @@ uint32_t FUN_1046080c(int param_1,uint32_t param_2)
     if (*(char *)(param_1 + 0xb) == '\0') {
       uVar1 = 0;
     }
+  default:
+    break;
   }
   return uVar1;
 }

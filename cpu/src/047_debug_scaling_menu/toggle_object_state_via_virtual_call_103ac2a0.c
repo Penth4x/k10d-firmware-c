@@ -69,6 +69,8 @@ void toggle_object_state_via_virtual_call_103ac2a0(void *param_1)
           break;
         case 5:
           uVar4 = 0x2090021;
+        default:
+          break;
         }
       }
     }

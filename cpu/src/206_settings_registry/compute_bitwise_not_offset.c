@@ -65,6 +65,8 @@ uint32_t compute_bitwise_not_offset(uint32_t param_1,uint32_t param_2)
     break;
   case 0xe:
     uVar1 = 7;
+  default:
+    break;
   }
   return uVar1;
 }

@@ -56,6 +56,8 @@ uint32_t map_index_to_byte_count(uint32_t param_1,uint32_t param_2)
     break;
   case 0x11:
     uVar1 = 0x18;
+  default:
+    break;
   }
   return uVar1;
 }

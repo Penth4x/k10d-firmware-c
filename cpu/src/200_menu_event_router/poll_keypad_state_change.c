@@ -139,6 +139,8 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
         bVar3 = _DAT_80010540/*SDRAM*/ != 0xffff;
         _DAT_80010540/*SDRAM*/ = iVar1;
       }
+    default:
+      break;
     }
   }
   return bVar3;

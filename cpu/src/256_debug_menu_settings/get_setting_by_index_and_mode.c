@@ -61,6 +61,8 @@ uint32_t get_setting_by_index_and_mode(int param_1,uint param_2)
       break;
     case 0xe:
       iVar3 = 0x30;
+    default:
+      break;
     }
   }
   else {
@@ -109,6 +111,8 @@ uint32_t get_setting_by_index_and_mode(int param_1,uint param_2)
       break;
     case 0xe:
       iVar3 = 0x158;
+    default:
+      break;
     }
   }
   uVar2 = setting_get(*(int *)(param_1 + 0xc),iVar3);

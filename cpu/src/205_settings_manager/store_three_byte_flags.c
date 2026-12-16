@@ -53,6 +53,8 @@ void store_three_byte_flags(int param_1,int param_2)
     break;
   case 8:
     uVar3 = 9;
+  default:
+    break;
   }
   *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x74) = uVar3;
   iVar4 = *(int *)(param_1 + 0x10);

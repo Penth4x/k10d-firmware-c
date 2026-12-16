@@ -57,6 +57,8 @@ uint32_t map_index_to_offset_10532eae(uint32_t param_1,uint32_t param_2)
     break;
   case 0xffffffff:
     uVar1 = 6;
+  default:
+    break;
   }
   return uVar1;
 }

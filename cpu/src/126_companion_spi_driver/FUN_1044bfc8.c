@@ -50,6 +50,8 @@ uint32_t FUN_1044bfc8(int *param_1,uint32_t param_2)
     if (*param_1 != 2) {
       uVar1 = 0;
     }
+  default:
+    break;
   }
   return uVar1;
 }

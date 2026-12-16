@@ -41,6 +41,8 @@ uint32_t dispatch_param_two_handler(int *param_1,uint32_t param_2,uint32_t param
     else {
       uVar1 = 0;
     }
+  default:
+    break;
   }
   return uVar1;
 }

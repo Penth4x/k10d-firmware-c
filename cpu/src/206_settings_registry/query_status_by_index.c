@@ -78,6 +78,8 @@ int query_status_by_index(int param_1)
     break;
   case 0xe:
     iVar4 = 0x30;
+  default:
+    break;
   }
   if (bVar1) {
     iVar4 = 0;

@@ -58,6 +58,8 @@ void query_and_report_object_state_104a4ecc(int param_1,int param_2)
       break;
     case 0x10:
       uVar2 = 6;
+    default:
+      break;
     }
   }
   write_word_to_dynamic_array(param_2,0,uVar2);

@@ -80,6 +80,8 @@ void query_exposure_mode_state_104a4900(int param_1,int param_2)
       break;
     case 10:
       uVar3 = 0xb;
+    default:
+      break;
     }
     iVar4 = **(int **)(param_1 + 0x1c);
     iVar4 = (((vtbl_entry*)(iVar4))[3].fn)

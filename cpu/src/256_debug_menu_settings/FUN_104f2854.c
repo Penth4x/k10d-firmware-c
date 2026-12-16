@@ -116,6 +116,8 @@ uint32_t FUN_104f2854(uint32_t param_1,uint32_t param_2)
     break;
   case 0x21:
     uVar1 = 800;
+  default:
+    break;
   }
   return uVar1;
 }

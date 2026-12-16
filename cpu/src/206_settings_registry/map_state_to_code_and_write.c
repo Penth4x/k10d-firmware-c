@@ -62,6 +62,8 @@ void map_state_to_code_and_write(int param_1,int param_2)
     case 0xd:
     case 0xe:
       uVar3 = 0x11;
+    default:
+      break;
     }
   }
   write_word_to_dynamic_array(param_2,0,uVar3);

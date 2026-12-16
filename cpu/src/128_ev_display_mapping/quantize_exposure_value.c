@@ -85,6 +85,8 @@ uint quantize_exposure_value(uint32_t unused_arg,uint ev_num,uint ev_den,uint ev
     case 6:
     case 7:
       ev_table_idx = 5;
+    default:
+      break;
     }
     return (ev_scaled + 1 & 0xf8) + ev_table_idx;
   }

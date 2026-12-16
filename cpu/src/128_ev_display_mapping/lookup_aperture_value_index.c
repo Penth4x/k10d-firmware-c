@@ -100,6 +100,8 @@ uint lookup_aperture_value_index(uint32_t aperture_code, uint numerator, int den
         case 6:
         case 7:
           table_index = 7;
+        default:
+          break;
         }
         table_index = (quotient & 0xf8) + table_index;
       }

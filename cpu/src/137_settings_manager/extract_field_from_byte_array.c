@@ -53,6 +53,8 @@ LAB_104607ce:
     break;
   case 7:
     uVar1 = (uint)param_1->field_0xb;
+  default:
+    break;
   }
   return uVar1;
 }

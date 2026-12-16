@@ -53,6 +53,8 @@ void dispatch_event_to_object_104e0e92(int param_1)
     case 6:
       iVar1 = *(int *)(*(int *)(param_1 + 0x3c) + 0xc);
       (((vtbl_entry*)(iVar1))[4].fn)(*(int *)(param_1 + 0x3c) + (int)((vtbl_entry*)(iVar1))[4].adj);
+    default:
+      break;
     }
   }
   else if ((iVar1 == 1) || (iVar1 == 2)) {
