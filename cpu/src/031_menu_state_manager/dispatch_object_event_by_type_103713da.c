@@ -48,7 +48,7 @@ void dispatch_object_event_by_type_103713da(cls_10558104 *obj, int *event)
       }
       forward_param_to_global_offset(obj, forward_value);
     }
-    else if ((event_type != 5) && (event_type == 6)) {
+    else if (event_type == 6) {
       obj->field_0x6fc = 1;
     }
   }

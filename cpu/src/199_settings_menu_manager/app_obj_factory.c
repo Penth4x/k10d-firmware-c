@@ -28,7 +28,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   int count;
   uint32_t ctor_ret;
   uint type_id;
-  uint32_t free_flag;
   void *tmp_a;
   void *tmp_b;
   void *tmp_c;
@@ -93,7 +92,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   }
   obj_fields_plus1 = obj_fields + 1;
   *local_base = 0;
-  type_id = 0;
   tmp_c = (void *)0x0;
   tmp_b = (void *)0x0;
   allocate_and_init_object_1045bd94(obj_fields_plus1,0,0,0,*local_base);
@@ -150,7 +148,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   case 8:
     *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
     *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
-    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     ctor_ret = chain_two_helper_calls_10495d1a(desc,(uint16_t)((*(uint32_t *)&obj_fields[7]) & 0xffff),(uint32_t)arg_c,(uint32_t)arg_d,(ushort)((*(ushort *)&obj_fields[9])),(ushort)((*((ushort *)&obj_fields[9] + 1))));
     result = (void *)ctor_ret;
     break;
@@ -201,7 +198,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
       count = off;
     } while (off != 0);
     ctor_ret = copy_and_dispatch_buffer(desc,copy_dst + 1);
-    free_flag = 2;
     destroy_text_widget(copy_dst + 1,2);
     result = (void *)ctor_ret;
     arg_d = tmp_b;

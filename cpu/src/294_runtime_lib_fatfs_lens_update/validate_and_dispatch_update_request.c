@@ -25,7 +25,7 @@ int validate_and_dispatch_update_request(uint32_t param_1,int param_2)
         iVar1 = *(int *)(*piStack_10 + 0xc);
         if (*(short *)(*(int *)(iVar1 + 100) + 0xe) == 0) {
           iVar1 = iterate_32byte_records((void *)(iVar1), (int)(piStack_10), (uint32_t)(param_2));
-          if ((iVar1 != 0) && (iVar1 == -2)) {
+          if (iVar1 == -2) {
             iVar1 = 1;
           }
         }

@@ -34,7 +34,7 @@ void dispatch_event_by_type_and_code_1036840e(cls_10557a18 *obj,int *event)
       set_index_and_dispatch_event((cls_10558e74 *)&obj->field_0x6c,event_type - 1);
     }
   }
-  else if ((event_type != 2) && (event_type == 4)) {
+  else if (event_type == 4) {
     event_code = event[1];
     data_ptr = _DAT_105bb5f4/*ROM*/;
     if (event_code != 7) {

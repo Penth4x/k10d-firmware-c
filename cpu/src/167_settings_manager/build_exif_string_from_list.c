@@ -27,7 +27,6 @@ bool build_exif_string_from_list(int param_1,char *param_2)
   uint8_t auStack_b4 [16];
   int iStack_84;
   char acStack_68 [8];
-  char *pcStack_18;
   char *pcStack_14;
   uint16_t auStack_10 [4];
   
@@ -113,7 +112,6 @@ bool build_exif_string_from_list(int param_1,char *param_2)
     cVar1 = *pcVar2;
   }
   *pcStack_14 = '\0';
-  pcStack_18 = param_2;
   copy_null_terminated_string((void *)(acStack_68),(void *)(pvRam8000ff84));
   copy_string_to_buffer((char *)(acStack_68),(void *)(pvRam8000ffa8));
   puVar4[3] = 0;

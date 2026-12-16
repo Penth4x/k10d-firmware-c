@@ -269,7 +269,7 @@ int write_data_to_connected_device(uint32_t param_1,void *param_2,uint param_3,i
             if (iVar2 == 0) {
               if (uVar3 == 1) {
                 iVar2 = write_data_in_blocks((int)(pvVar7), (int)(frame_.uStack_50), (uint32_t *)(&frame_.pvStack_b4), (int *)(&frame_.uStack_a4));
-                if ((iVar2 < 0) && (iVar2 == -5)) {
+                if (iVar2 == -5) {
                   iVar2 = lens_fw_get_block_ptr(pvVar7,frame_.uStack_50,&frame_.iStack_2c);
                   if (iVar2 != 0) {
                     iVar2 = -0x389;

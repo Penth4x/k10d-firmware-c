@@ -38,7 +38,6 @@ void compute_exposure_adjustment(int param_1)
   uintptr_t sp;
   uint8_t *puVar14;
   int *piVar15;
-  char cVar16;
   uint8_t local_b8 [4];
   uint uStack_9c;
   uint uStack_8c;
@@ -156,7 +155,6 @@ void compute_exposure_adjustment(int param_1)
     copy_structured_record_104bbb28(_cfg_6c.local_50,(void *)param_1);
     uVar3 = 8;
     do {
-      cVar16 = 3 < uVar3;
       uVar13 = uVar3 - 4;
       *(uint32_t *)((int)&_cfg_6c.uStack_64 + uVar3) = *(uint32_t *)((int)&_cfg_6c.uStack_54 + uVar3);
       uVar3 = uVar13;

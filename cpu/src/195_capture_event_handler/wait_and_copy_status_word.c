@@ -23,7 +23,6 @@ void wait_and_copy_status_word(int param_1)
   int iVar2;
   uintptr_t sp;
   int local_1c;
-  uint32_t uStack_18;
   uint8_t local_14 [8];
   uint32_t uStack_c;
   
@@ -36,8 +35,6 @@ void wait_and_copy_status_word(int param_1)
   do {
     iVar1 = get_ui_root_object();
     pop_stack_frame_and_swap(local_14,iVar1);
-    /* stock copies the popped (event id, parameter) into the frame words local_1c / uStack_18 */
-    uStack_18 = *(uint32_t *)(local_14 + 4);
     local_1c = *(int *)(local_14 + 0);
   } while (local_1c != 0xffff);
   return;

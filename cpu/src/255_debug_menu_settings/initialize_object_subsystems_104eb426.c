@@ -26,10 +26,6 @@ void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t
   cls_105d8ab4 *pcVar5;
   uint32_t uVar6;
   uintptr_t sp;
-  uint8_t *puVar7;
-  uint8_t auStack_18 [4];
-  
-  puVar7 = auStack_18;
   iVar1 = heap_alloc((void *)0x18);
   if (iVar1 == 0) {
     iVar1 = 0;

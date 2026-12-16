@@ -27,14 +27,12 @@ void dispatch_virtual_method_with_params(int param_1)
   int iVar4;
   int iVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
   /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_44[8];
     uint8_t pad_0_[16];
     int aiStack_2c[9];
   } frame_;
-  puVar6 = frame_.auStack_44;
   iVar4 = *(int *)(**(int **)(param_1 + 0x60) + 0xc);
   iVar1 = (((vtbl_entry*)(iVar4))[18].fn)(**(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar4))[18].adj);
   frame_.aiStack_2c[0] = iVar1 + 4;

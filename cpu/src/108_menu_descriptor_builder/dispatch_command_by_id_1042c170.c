@@ -533,7 +533,7 @@ LAB_1042ccc6:
   case 0x2d:
     set_struct_field_at_offset_4(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
-    if (((uVar11 < 4) || (uVar11 < 0xb)) || (uVar11 == 0xff)) {
+    if ((uVar11 < 0xb) || (uVar11 == 0xff)) {
       iVar6 = call_helper_with_stack_param_10462cb2(*(int **)(param_1 + 0x20),uVar11 & 0xff);
       if (iVar6 != 0) {
         return 0;

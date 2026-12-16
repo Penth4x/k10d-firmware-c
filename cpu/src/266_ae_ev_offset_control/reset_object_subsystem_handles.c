@@ -24,13 +24,10 @@ void reset_object_subsystem_handles(int param_1,uint param_2)
   int iVar3;
   int iVar4;
   uintptr_t sp;
-  uint8_t *puVar5;
   bool bVar6;
   bool bVar7;
   bool bVar8;
-  uint8_t auStack_24 [4];
   
-  puVar5 = auStack_24;
   bVar6 = (param_2 & 1) != 0;
   bVar7 = (param_2 & 0x20) != 0;
   bVar8 = (param_2 & 4) != 0;

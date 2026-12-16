@@ -28,6 +28,8 @@ ENFORCED_CHECKS = [
     "clang-analyzer-core.UndefinedBinaryOperatorResult",
     "clang-analyzer-core.uninitialized.Assign",
     "clang-analyzer-core.NullDereference",
+    "clang-analyzer-deadcode.DeadStores",
+    "misc-redundant-expression",
 ]
 
 DIAG_RE = re.compile(

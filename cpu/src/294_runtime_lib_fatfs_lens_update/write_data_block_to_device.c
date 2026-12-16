@@ -208,7 +208,7 @@ code_r0x10541a12:
                   }
                   else {
                     iVar2 = write_data_block_with_offset((void *)(frame_.pvStack_34),(int)(frame_.uStack_38),(uint)(frame_.uStack_64));
-                    if ((iVar2 == 0) || (iVar2 != -5)) goto code_r0x10541a12;
+                    if (iVar2 != -5) goto code_r0x10541a12;
                     iVar2 = lens_fw_get_block_ptr((void *)(frame_.pvStack_34),(uint)(frame_.uStack_38),(int *)(&frame_.iStack_28));
                     if (iVar2 != 0) {
                       iVar2 = -0x389;

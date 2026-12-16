@@ -26,13 +26,7 @@ void register_menu_item_and_update_ev(cls_10597d1c *param_1,int param_2)
   vfn_menu_rect_t pcVar4;
   int iVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
-  uint8_t *puVar7;
-  uint8_t *puVar8;
-  uint8_t auStack_14 [8];
   
-  puVar7 = auStack_14;
-  puVar6 = auStack_14;
   param_1->field_0x18 = param_2;
   if (param_2 == 0x18f0011) {
     set_level_state_and_notify(param_1,param_1->field_0x22);
@@ -47,10 +41,8 @@ void register_menu_item_and_update_ev(cls_10597d1c *param_1,int param_2)
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
     iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
-    puVar8 = puVar6;
   }
   else {
-    puVar8 = auStack_14;
     if (param_2 == 0x18f005d) {
       set_level_state_and_notify(param_1,param_1->field_0x22);
       compute_ev_offset_and_dispatch(param_1);
@@ -64,7 +56,6 @@ void register_menu_item_and_update_ev(cls_10597d1c *param_1,int param_2)
       (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
       iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
-      puVar8 = puVar7;
     }
   }
   iVar5 = menu_item_register((int)param_1->field_0x0,0x18f005b);

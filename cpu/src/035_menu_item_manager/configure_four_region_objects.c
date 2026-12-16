@@ -39,7 +39,6 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   uint region_c_size;
   int loop_idx;
   uintptr_t sp;
-  byte flag_zero;
   byte flag_disabled;
   uint region_a_size;
   uint region_a_offset;
@@ -64,7 +63,6 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   alloc_two_word_pair_1045bc2e(pair_c,0,0);
   pair_d = region_buf + 7;
   alloc_two_word_pair_1045bc2e(pair_d,0,0);
-  flag_zero = 0;
   flag_disabled = enable_flag == 0;
   if (!(bool)flag_disabled) {
     tmp_val = return_first_word_1045c514(src_region_a);

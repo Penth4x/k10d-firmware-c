@@ -39,7 +39,6 @@ int process_buffer_with_status_check(char *param_1,void *param_2)
   uint32_t ent[0x34 / 4];
   puVar4 = (uint32_t *)frame_.auStack_5c;
   if (param_2 == 0) {
-    iVar2 = 0;
     iVar3 = -0x16;
   }
   else {

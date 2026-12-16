@@ -26,7 +26,7 @@ uint32_t dispatch_command_by_type_1047abb6(int param_1,int param_2,void *param_3
   else if (param_2 == 0x60001) {
     uVar1 = update_object_state_and_notify_1047c5f4(param_1,(int)param_3);
   }
-  else if ((param_2 != 0x60002) && (param_2 == 0x60003)) {
+  else if (param_2 == 0x60003) {
     uVar1 = copy_and_notify_state_change(param_1,(int)param_3);
   }
   return uVar1;

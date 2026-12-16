@@ -34,7 +34,7 @@ uint32_t handle_ui_event_by_id_103c08e8(cls_10594f8c *param_1,int param_2)
         param_1->field_0x37 = 0;
       }
     }
-    else if ((0x10036 < param_2) && (param_2 == 0x1160002)) {
+    else if (param_2 == 0x1160002) {
       switch(param_1->field_0x1c) {
       case 0x1020014:
       case 0x1020015:

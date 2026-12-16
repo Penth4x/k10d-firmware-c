@@ -28,11 +28,8 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   uint uVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t *puVar7;
   uint uVar8;
-  uint8_t auStack_48 [4];
   
-  puVar7 = auStack_48;
   puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(4));
   *puVar1 = 0;
   puVar1[1] = 1;

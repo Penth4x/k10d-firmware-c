@@ -12,10 +12,6 @@
 void ramflash_800016f4(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  undefined4 *puVar1;
-  undefined1 auStack_14 [4];
-  
-  puVar1 = (undefined4 *)auStack_14;
   ramflash_80001632((undefined4)(param_1), (uint)(0));
   ramflash_8000156c((undefined4)(param_1), (undefined4)(param_2), (undefined4)(0x80004232), (undefined4)(param_3), (ushort)((undefined2)0xffff));
   return;

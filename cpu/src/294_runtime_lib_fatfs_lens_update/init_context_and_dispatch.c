@@ -26,7 +26,6 @@ int init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,int p
   
   if (((param_2 == (uint32_t *)0x0) || (param_3 == (int *)0x0)) || (param_4 == 0)) {
     puVar2 = (uint32_t *)0xffffffea;
-    puVar1 = param_2;
   }
   else {
     puVar1 = (uint32_t *)lookup_table_entry_by_match(param_1,&iStack_c);

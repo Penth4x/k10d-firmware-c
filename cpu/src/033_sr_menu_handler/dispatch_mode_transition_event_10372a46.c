@@ -69,7 +69,7 @@ LAB_10372b1c:
   pcVar2 = param_1;
   if ((iVar1 == 1) || (iVar1 == 2)) goto code_r0x10373090;
   if (iVar1 != 4) {
-    if (((iVar1 != 5) && (iVar1 == 6)) && (param_1->field_0x28 != '\0')) {
+    if ((iVar1 == 6) && (param_1->field_0x28 != '\0')) {
       param_1->field_0x28 = 0;
       pcVar2 = (cls_105584bc *)dispatch_state_transition_1037354a(param_1);
     }

@@ -55,7 +55,7 @@ uint read_bytes_from_buffer(int *param_1,uint32_t *param_2,uint param_3)
         *param_2 = uVar6;
       }
     }
-    if ((uVar1 != 0) && (uVar1 != 0)) {
+    if (uVar1 != 0) {
       iVar2 = uVar1 - 3;
       if (2 < iVar2) {
         do {

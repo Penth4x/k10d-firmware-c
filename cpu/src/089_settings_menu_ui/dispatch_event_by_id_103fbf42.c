@@ -18,8 +18,6 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
   uint32_t uVar7;
   int iVar8;
   uintptr_t sp;
-  uint8_t *puVar9;
-  uint8_t *puVar10;
   /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_4c[8];
@@ -27,13 +25,10 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
     uint32_t auStack_18[2];
     uint32_t auStack_10[2];
   } frame_;
-  puVar9 = frame_.auStack_4c;
   uVar7 = 0;
-  puVar10 = frame_.auStack_4c;
   if (param_1->field_0x22 == 0xff) {
     uVar5 = setting_get(param_1->field_0x8,0xa5);
     param_1->field_0x22 = (char)uVar5;
-    puVar10 = puVar9;
   }
   if (param_2 == 0x18e006f) {
     iVar6 = setting_get(param_1->field_0x8,0xa9);

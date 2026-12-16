@@ -32,54 +32,54 @@ void destroy_member_objects_104335e0(cls_1059f284 *param_1)
   }
   param_1->field_0x2c = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0x8));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }
   param_1->field_0x8 = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }
   param_1->field_0xc = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0x10));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }
   param_1->field_0x10 = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0x14));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }
   param_1->field_0x14 = (uintptr_t)((void *)0x0);
-  if ((param_1->field_0x18 != 0) && (param_1->field_0x18 != 0)) {
+  if (param_1->field_0x18 != 0) {
     iVar3 = *(int *)(param_1->field_0x18 + 0x10);
     (((vtbl_entry*)(iVar3))[1].fn)(param_1->field_0x18 + *(short *)(iVar3 + 8),3);
   }
   param_1->field_0x18 = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0x1c));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }
   param_1->field_0x1c = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0x20));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }
   param_1->field_0x20 = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0x24));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }
   param_1->field_0x24 = (uintptr_t)((void *)0x0);
   puVar2 = (void *)((uintptr_t)(param_1->field_0x28));
-  if ((puVar2 != 0) && (puVar2 != 0)) {
+  if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x10)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x10) + 8),3)
     ;
   }

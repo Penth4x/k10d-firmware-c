@@ -28,7 +28,6 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
   void *pvVar3;
   char *pcVar6;
   uintptr_t sp;
-  int *piVar7;
   /* stock frame offsets 0x80..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_80[8];
@@ -36,7 +35,6 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
     byte abStack_5c[83];
     uint8_t uStack_9;
   } frame_;
-  piVar7 = (int *)frame_.auStack_80;
   heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
   if (param_2 == 0) {
     uVar4 = return_global_word_104592ce();
