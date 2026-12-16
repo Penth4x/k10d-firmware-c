@@ -54,7 +54,7 @@ if [ ! -f "$CAND_MAP" ] && [ -f "$CAND_ELF" ]; then
 fi
 
 # Step 1: Static/machine-code guards (HARD checks)
-echo "[1/31] Running check_stack_args.py (HARD check)..."
+echo "[1/32] Running check_stack_args.py (HARD check)..."
 STKARGS_RC=0
 if [ ! -f "$CAND_MAP" ]; then
     echo "  FAIL: candidate map missing ($CAND_MAP) — cannot run check_stack_args.py"
@@ -64,17 +64,17 @@ else
 fi
 echo ""
 
-echo "[2/31] Running check_extraout_uninit.py (HARD check)..."
+echo "[2/32] Running check_extraout_uninit.py (HARD check)..."
 EXTRAOUT_RC=0
 FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}"   python3 "$SCRIPT_DIR/check_extraout_uninit.py" | tee "$OUTDIR/check_extraout_uninit.txt" || EXTRAOUT_RC=$?
 echo ""
 
-echo "[3/31] Running frame_struct.py --check-sizeof (HARD check)..."
+echo "[3/32] Running frame_struct.py --check-sizeof (HARD check)..."
 FRAMESZ_RC=0
 python3 "$SCRIPT_DIR/frame_struct.py" --check-sizeof | tee "$OUTDIR/check_frame_sizeof.txt" || FRAMESZ_RC=$?
 echo ""
 
-echo "[4/31] Running check_epilogue_stack.py (HARD check)..."
+echo "[4/32] Running check_epilogue_stack.py (HARD check)..."
 EPILOG_RC=0
 if [ ! -f "$CAND_ELF" ]; then
     echo "  FAIL: candidate ELF missing ($CAND_ELF) — cannot run check_epilogue_stack.py"
@@ -85,7 +85,7 @@ else
 fi
 echo ""
 
-echo "[5/31] Running check_div1_steps.py (HARD check)..."
+echo "[5/32] Running check_div1_steps.py (HARD check)..."
 DIV1_RC=0
 if [ ! -f "$CAND_ELF" ]; then
     echo "  FAIL: candidate ELF missing ($CAND_ELF) — cannot run check_div1_steps.py"
@@ -96,33 +96,33 @@ else
 fi
 echo ""
 
-echo "[6/31] Running check_dead_stack_locals.py (HARD check)..."
+echo "[6/32] Running check_dead_stack_locals.py (HARD check)..."
 DEADSTK_RC=0
 python3 "$SCRIPT_DIR/check_dead_stack_locals.py" | tee "$OUTDIR/check_dead_stack_locals.txt" || DEADSTK_RC=$?
 echo ""
 
-echo "[7/31] Running check_cast_arity.py (HARD check)..."
+echo "[7/32] Running check_cast_arity.py (HARD check)..."
 CASTARITY_RC=0
 python3 "$SCRIPT_DIR/check_cast_arity.py" | tee "$OUTDIR/check_cast_arity.txt" || CASTARITY_RC=$?
 echo ""
 
-echo "[8/31] Running check_reg_unset.py (HARD check)..."
+echo "[8/32] Running check_reg_unset.py (HARD check)..."
 REGUNSET_RC=0
 FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}" \
   python3 "$SCRIPT_DIR/check_reg_unset.py" | tee "$OUTDIR/check_reg_unset.txt" || REGUNSET_RC=$?
 echo ""
 
-echo "[9/31] Running check_struct_overflow.py (HARD check)..."
+echo "[9/32] Running check_struct_overflow.py (HARD check)..."
 STROVF_RC=0
 python3 "$SCRIPT_DIR/check_struct_overflow.py" | tee "$OUTDIR/check_struct_overflow.txt" || STROVF_RC=$?
 echo ""
 
-echo "[10/31] Running check_pair_local_size.py (HARD check)..."
+echo "[10/32] Running check_pair_local_size.py (HARD check)..."
 PAIRLOCAL_RC=0
 python3 "$SCRIPT_DIR/check_pair_local_size.py" | tee "$OUTDIR/check_pair_local_size.txt" || PAIRLOCAL_RC=$?
 echo ""
 
-echo "[11/31] Running check_hoisted_polls.py (HARD check)..."
+echo "[11/32] Running check_hoisted_polls.py (HARD check)..."
 HOISTED_RC=0
 if [ ! -f "$CAND_ELF" ]; then
     echo "  FAIL: candidate ELF missing ($CAND_ELF) — cannot run check_hoisted_polls.py"
@@ -133,13 +133,13 @@ else
 fi
 echo ""
 
-echo "[12/31] Running check_uninit_local.py (HARD check)..."
+echo "[12/32] Running check_uninit_local.py (HARD check)..."
 UNINITLOC_RC=0
 FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}" \
   python3 "$SCRIPT_DIR/check_uninit_local.py" | tee "$OUTDIR/check_uninit_local.txt" || UNINITLOC_RC=$?
 echo ""
 
-echo "[13/31] Running check_call_deref.py (HARD check)..."
+echo "[13/32] Running check_call_deref.py (HARD check)..."
 CALLDEREF_RC=0
 if [ ! -f "$CAND_MAP" ]; then
     echo "  FAIL: candidate map missing ($CAND_MAP) — cannot run check_call_deref.py"
@@ -148,7 +148,7 @@ else
     python3 "$SCRIPT_DIR/check_call_deref.py" --cand "$BIN" --map "$CAND_MAP" --stock "$STOCK" | tee "$OUTDIR/check_call_deref.txt" || CALLDEREF_RC=$?
 fi
 echo ""
-echo "[14/31] Running check_call_const_args.py (HARD check)..."
+echo "[14/32] Running check_call_const_args.py (HARD check)..."
 CALLCONST_RC=0
 if [ ! -f "$CAND_MAP" ]; then
     echo "  FAIL: candidate map missing ($CAND_MAP) — cannot run check_call_const_args.py"
@@ -157,7 +157,7 @@ else
     python3 "$SCRIPT_DIR/check_call_const_args.py" --cand "$BIN" --map "$CAND_MAP" --stock "$STOCK" | tee "$OUTDIR/check_call_const_args.txt" || CALLCONST_RC=$?
 fi
 echo ""
-echo "[15/31] Running check_scalar_array_globals.py (HARD check)..."
+echo "[15/32] Running check_scalar_array_globals.py (HARD check)..."
 SCALARARR_RC=0
 if [ ! -f "$CAND_MAP" ]; then
     echo "  FAIL: candidate map missing ($CAND_MAP) — cannot run check_scalar_array_globals.py"
@@ -166,11 +166,11 @@ else
     python3 "$SCRIPT_DIR/check_scalar_array_globals.py" --cand "$BIN" --map "$CAND_MAP" --stock "$STOCK" | tee "$OUTDIR/check_scalar_array_globals.txt" || SCALARARR_RC=$?
 fi
 echo ""
-echo "[16/31] Running check_mid_entry_dups.py (HARD check)..."
+echo "[16/32] Running check_mid_entry_dups.py (HARD check)..."
 MIDDUP_RC=0
 python3 "$SCRIPT_DIR/check_mid_entry_dups.py" --stock "$STOCK" | tee "$OUTDIR/check_mid_entry_dups.txt" || MIDDUP_RC=$?
 echo ""
-echo "[17/31] Running check_raw_stock_addrs.py (HARD check)..."
+echo "[17/32] Running check_raw_stock_addrs.py (HARD check)..."
 RAWADDR_RC=0
 if [ -f "$CAND_ELF" ]; then
     python3 "$SCRIPT_DIR/check_raw_stock_addrs.py" "$CAND_ELF" --bin "$BIN" --stock "$STOCK" | tee "$OUTDIR/check_raw_stock_addrs.txt" || RAWADDR_RC=$?
@@ -179,53 +179,57 @@ else
     RAWADDR_RC=2
 fi
 echo ""
-echo "[18/31] Running check_in_stack_params.py (HARD check)..."
+echo "[18/32] Running check_in_stack_params.py (HARD check)..."
 INSTK_RC=0
 python3 "$SCRIPT_DIR/check_in_stack_params.py" --stock "$STOCK" | tee "$OUTDIR/check_in_stack_params.txt" || INSTK_RC=$?
 echo ""
-echo "[19/31] Running check_unrecovered_jumptable.py (HARD check)..."
+echo "[19/32] Running check_unrecovered_jumptable.py (HARD check)..."
 UNRECJT_RC=0
 python3 "$SCRIPT_DIR/check_unrecovered_jumptable.py" | tee "$OUTDIR/check_unrecovered_jumptable.txt" || UNRECJT_RC=$?
 echo ""
-echo "[20/31] Running check_bogus_param_x.py (HARD check)..."
+echo "[20/32] Running check_bogus_param_x.py (HARD check)..."
 PARAMX_RC=0
 python3 "$SCRIPT_DIR/check_bogus_param_x.py" --stock "$STOCK" | tee "$OUTDIR/check_bogus_param_x.txt" || PARAMX_RC=$?
 echo ""
-echo "[21/31] Running check_merged_tail_gate.py (HARD check)..."
+echo "[21/32] Running check_merged_tail_gate.py (HARD check)..."
 MTAIL_RC=0
 python3 "$SCRIPT_DIR/check_merged_tail_gate.py" --stock "$STOCK" | tee "$OUTDIR/check_merged_tail_gate.txt" || MTAIL_RC=$?
 echo ""
-echo "[22/31] Running check_mmio_loop_loads.py (HARD check)..."
+echo "[22/32] Running check_mmio_loop_loads.py (HARD check)..."
 MMIOLOOP_RC=0
 python3 "$SCRIPT_DIR/check_mmio_loop_loads.py" --stock "$STOCK" --cand "$BIN" --elf "$CAND_ELF" --nm "$NM" | tee "$OUTDIR/check_mmio_loop_loads.txt" || MMIOLOOP_RC=$?
 echo ""
-echo "[23/31] Running check_signed_compares_gate.py (HARD check)..."
+echo "[23/32] Running check_signed_compares_gate.py (HARD check)..."
 SIGNCMP_RC=0
 python3 "$SCRIPT_DIR/check_signed_compares_gate.py" --stock "$STOCK" --elf "$CAND_ELF" --nm "$NM" | tee "$OUTDIR/check_signed_compares_gate.txt" || SIGNCMP_RC=$?
 echo ""
-echo "[24/31] Running check_access_widths_gate.py (HARD check)..."
+echo "[24/32] Running check_access_widths_gate.py (HARD check)..."
 ACCWIDTH_RC=0
 python3 "$SCRIPT_DIR/check_access_widths_gate.py" --stock "$STOCK" --elf "$CAND_ELF" --nm "$NM" | tee "$OUTDIR/check_access_widths_gate.txt" || ACCWIDTH_RC=$?
 echo ""
-echo "[25/31] Running check_local_oob_gate.py (HARD check)..."
+echo "[25/32] Running check_local_oob_gate.py (HARD check)..."
 LOCALOOB_RC=0
 python3 "$SCRIPT_DIR/check_local_oob_gate.py" | tee "$OUTDIR/check_local_oob_gate.txt" || LOCALOOB_RC=$?
 echo ""
-echo "[26/31] Running check_int64_abi_gate.py (HARD check)..."
+echo "[26/32] Running check_int64_abi_gate.py (HARD check)..."
 INT64ABI_RC=0
 python3 "$SCRIPT_DIR/check_int64_abi_gate.py" --elf "$CAND_ELF" --nm "$NM" --objdump "$OBJDUMP" | tee "$OUTDIR/check_int64_abi_gate.txt" || INT64ABI_RC=$?
 echo ""
-echo "[27/31] Running check_clang_tidy_gate.py (HARD check)..."
+echo "[27/32] Running check_clang_tidy_gate.py (HARD check)..."
 CLANGTIDY_RC=0
 python3 "$SCRIPT_DIR/check_clang_tidy_gate.py" | tee "$OUTDIR/check_clang_tidy_gate.txt" || CLANGTIDY_RC=$?
 echo ""
-echo "[28/31] Running check_io_write_counts.py (HARD check)..."
+echo "[28/32] Running check_io_write_counts.py (HARD check)..."
 IOWRITES_RC=0
 python3 "$SCRIPT_DIR/check_io_write_counts.py" --elf "$CAND_ELF" --nm "$NM" --objdump "$OBJDUMP" | tee "$OUTDIR/check_io_write_counts.txt" || IOWRITES_RC=$?
 echo ""
+echo "[29/32] Running check_ptr_offsets.py (HARD check)..."
+PTROFF_RC=0
+python3 "$SCRIPT_DIR/check_ptr_offsets.py" --elf "$CAND_ELF" --stock "$STOCK" --nm "$NM" --objdump "$OBJDUMP" | tee "$OUTDIR/check_ptr_offsets.txt" || PTROFF_RC=$?
+echo ""
 
 # Step 13: Run 300M-insn full-mode boot with etrace
-echo "[29/31] Running 300M-insn full-mode boot..."
+echo "[30/32] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -237,7 +241,7 @@ echo "  Trace: $TRACESIZE bytes"
 echo ""
 
 # Step 7: BADPC scan
-echo "[30/31] Scanning for BADPC..."
+echo "[31/32] Scanning for BADPC..."
 BADPC=$(grep -c "BADPC" "$OUTDIR/qemu.log" 2>/dev/null || true)
 [ -z "$BADPC" ] && BADPC=0
 echo "  BADPC count: $BADPC"
@@ -248,7 +252,7 @@ fi
 echo ""
 
 # Step 8: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
-echo "[31/31] Running etr.py fdiff vs stock..."
+echo "[32/32] Running etr.py fdiff vs stock..."
 if [ "$IS_INPLACE" -eq 1 ]; then
     export ETR_CODEBASE="${ETR_CODEBASE:-0x10000000}"
 fi
@@ -404,6 +408,10 @@ if [ "$CLANGTIDY_RC" -ne 0 ]; then
 fi
 if [ "$IOWRITES_RC" -ne 0 ]; then
     echo "  FAIL: check_io_write_counts.py reported lost non-RAM/MMIO/flash writes (rc=$IOWRITES_RC)"
+    GATE_FAIL=1
+fi
+if [ "$PTROFF_RC" -ne 0 ]; then
+    echo "  FAIL: check_ptr_offsets.py reported scaled/shifted struct or pointer offset bugs (rc=$PTROFF_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then

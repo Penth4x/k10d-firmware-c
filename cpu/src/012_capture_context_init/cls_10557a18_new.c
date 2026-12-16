@@ -24,7 +24,7 @@ cls_10557c88 * cls_10557a18_new(cls_10557a18 *obj)
     ((cls_10557c88 *)obj)->field_0x0 = (uintptr_t)(&DAT_10557a18/*ROM*/);
     ((cls_10557c88 *)obj)->field8_0x14 = 0;
     ((cls_10557c88 *)obj)->field_0x15 = 0;
-    ((cls_10557c88 *)obj)->field_0x16 = 0;
+    *(uint16_t *)&((cls_10557c88 *)obj)->field_0x16 = 0;
     *(uint16_t *)&((cls_10557c88 *)obj)->field_0x18 = 0;
     init_0x50_byte_object_1051e840(&((cls_10557c88 *)obj)->field_0x1c);
     cls_10558e74_new((cls_10558e74 *)&((cls_10557c88 *)obj)->field65_0x6c);

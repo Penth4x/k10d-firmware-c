@@ -16,7 +16,7 @@ void cls_105aa498_delete(cls_105aa498 *param_1, uint param_2)
 {
   if (param_1 != (cls_105aa498 *)0x0) {
     param_1->field_0x0 = 0x105aa498/*ROM*/;
-    free_heap_if_flag_set_1045c56c((char *)((int)((char *)param_1 + 0x58)),2);
+    free_heap_if_flag_set_1045c56c(((char *)param_1 + 0x16),2);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

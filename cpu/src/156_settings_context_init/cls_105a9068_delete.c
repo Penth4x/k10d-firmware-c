@@ -19,7 +19,7 @@ void cls_105a9068_delete(cls_105a9068 *param_1, uint param_2)
     param_1->field_0x4 = 0x105a90a0/*ROM*/;
     param_1->field_0x8 = 0x105a90b8/*ROM*/;
     cls_105a2af8_delete(((char *)param_1 + 0x44),2);
-    cls_1059e408_delete(((char *)((char *)param_1 + 0x20)),0);
+    cls_1059e408_delete(((char *)param_1 + 0x8),0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {

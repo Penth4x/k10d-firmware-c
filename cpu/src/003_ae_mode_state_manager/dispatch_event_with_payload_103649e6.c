@@ -31,18 +31,18 @@ void dispatch_event_with_payload_103649e6(cls_105575b0 *obj)
   uint32_t vtbl_obj;
   uint32_t scratch_buf[4];
 
-  payload.word0 = *(uint32_t *)(*(int *)(obj + 0x214) * 0x214 + -0x7ffea0c8);
-  payload.word1 = *(uint32_t *)(*(int *)(obj + 0x214) * 0x214 + -0x7ffea0c4);
-  payload.word2 = *(uint32_t *)(*(int *)(obj + 0x214) * 0x214 + -0x7ffea0c0);
-  copy_two_words_from_param2((int)scratch_buf, *(int *)(obj + 0x214) * 0x214 + -0x7ffea0e8);
+  payload.word0 = *(uint32_t *)(*(int *)((uint8_t *)obj + 0x214) * 0x214 + -0x7ffea0c8);
+  payload.word1 = *(uint32_t *)(*(int *)((uint8_t *)obj + 0x214) * 0x214 + -0x7ffea0c4);
+  payload.word2 = *(uint32_t *)(*(int *)((uint8_t *)obj + 0x214) * 0x214 + -0x7ffea0c0);
+  copy_two_words_from_param2((int)scratch_buf, *(int *)((uint8_t *)obj + 0x214) * 0x214 + -0x7ffea0e8);
   word_val = return_first_word_1045c514(scratch_buf);
   payload.short_a = (short)word_val;
   word_val = read_struct_field_at_offset_4(scratch_buf);
-  vtbl_obj = *(uint32_t *)(obj + 0x70);
+  vtbl_obj = *(uint32_t *)((uint8_t *)obj + 0x70);
   payload.short_b = (short)word_val;
   (((vtbl_entry *)(*(uint32_t *)vtbl_obj))[19].fn)
             (vtbl_obj + (int)((vtbl_entry *)(*(uint32_t *)vtbl_obj))[19].adj,
-             *(uint32_t *)(obj + 0x214), &payload.word0);
+             *(uint32_t *)((uint8_t *)obj + 0x214), &payload.word0);
   free_heap_if_flagged_1045c402(scratch_buf, 2);
   return;
 }
