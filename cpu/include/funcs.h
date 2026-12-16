@@ -801,7 +801,7 @@ void init_struct_with_offset_field_10373690(void *param_1);
 uint32_t empty_stub_103736b6(uint32_t obj);
 void dispatch_state_transition_103736b8(cls_105584bc *menu_mgr);
 char poll_for_matching_event_103737b4(void *param_1,uint32_t param_2);
-uint32_t check_two_short_pairs_equal(cls_105584bc *obj);
+uint32_t check_two_short_pairs_equal(cls_105584bc *obj, uint32_t param_2);
 uint32_t poll_and_update_state_entry(void *param_1,uint32_t param_2);
 void copy_two_words_and_set_flag(cls_105584bc *obj);
 void check_and_update_pair_fields_103739d4(void *param_1);

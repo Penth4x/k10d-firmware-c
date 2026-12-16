@@ -25,10 +25,8 @@ uint find_exposure_value_index(uint32_t unused_arg, short ev_num, int ev_den, ui
   uint scan_idx;
   uint result;
   uint32_t fp_value;
-  uint reg_r4;
-  uint reg_r4_after;
-  void *reg_r5;
-  uint reg_r5_after;
+  uint64_t d1;
+  uint64_t d2;
 
   target_ev = (short)((ev_num * 10) / ev_den);
   scan_idx = 0;
@@ -58,9 +56,9 @@ uint find_exposure_value_index(uint32_t unused_arg, short ev_num, int ev_den, ui
   fp_value = compare_version_fields(scan_idx, result);
   fp_value = compute_float_division(fp_value, 0x41000000);
   scan_idx = compare_signed_fixed_point(0x42800000, fp_value);
-  convert_signed_byte_to_unsigned(scan_idx);
-  add_two_64_bit_integers(reg_r4, reg_r5, 0x3fe00000, 0);
-  scan_idx = normalize_fixed_point_value_105448ac(reg_r4_after, reg_r5_after);
+  d1 = convert_signed_byte_to_unsigned(scan_idx);
+  d2 = add_two_64_bit_integers((uint)(d1 >> 32), (void *)(uint)d1, 0x3fe00000, 0);
+  scan_idx = normalize_fixed_point_value_105448ac((uint)(d2 >> 32), (uint)d2);
 
   if ((scan_idx & 0xff) < 0x81) {
     scan_idx = (scan_idx & 0xff) + 1;

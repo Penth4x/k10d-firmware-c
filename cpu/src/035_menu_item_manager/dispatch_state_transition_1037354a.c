@@ -39,7 +39,7 @@ int * dispatch_state_transition_1037354a(int *param_1)
       }
       if (((*(short *)(param_1[0xd] + 4) != *(short *)(param_1 + 0xc)) ||
           (*(short *)(param_1[0xd] + 6) != *(short *)((int)param_1 + 0x32))) ||
-         (iVar1 = check_two_short_pairs_equal(param_1), iVar1 != 0)) {
+         (iVar1 = check_two_short_pairs_equal(param_1, 1), iVar1 != 0)) {
         copy_two_words_and_set_flag(param_1);
         param_1[9] = 2;
         (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
