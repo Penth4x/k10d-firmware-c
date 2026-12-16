@@ -57,7 +57,7 @@ cls_105576e0 * initialize_device_context(cls_105576e0 *ctx)
         if ((ctx->field_0x74 & 8) != 0) {
           ctx->field_0x7c = 3;
         }
-        if ((ctx->field_0x78 == -1) || (enable_byte = 1, ctx->field_0x7c == -1)) {
+        if ((ctx->field_0x78 == 0xffffffffu) || (enable_byte = 1, ctx->field_0x7c == 0xffffffffu)) {
           enable_byte = 0;
         }
         ctx->field_0x80 = enable_byte;

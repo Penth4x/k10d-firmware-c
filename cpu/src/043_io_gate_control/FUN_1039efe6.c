@@ -17,15 +17,15 @@ uint32_t FUN_1039efe6(int param_1,int param_2)
   
   *(uint8_t *)(param_1 + 0xd7) = 1;
   if ((*(char *)(param_1 + 0xc0) == '\0') && (*(char *)(param_1 + 0xc1) == '\0')) {
-    if (param_2 == _DAT_105bb5f8/*ROM*/) {
+    if (param_2 == (int)_DAT_105bb5f8/*ROM*/) {
       iVar1 = 0x84;
     }
-    else if (param_2 == _DAT_105bb5fc/*ROM*/) {
+    else if (param_2 == (int)_DAT_105bb5fc/*ROM*/) {
       iVar1 = 0x80;
     }
     else {
       iVar1 = 0x68;
-      if (param_2 != _DAT_105bb600/*ROM*/) {
+      if (param_2 != (int)_DAT_105bb600/*ROM*/) {
         iVar1 = 0x60;
       }
     }

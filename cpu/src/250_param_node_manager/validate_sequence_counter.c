@@ -32,7 +32,7 @@ uint32_t validate_sequence_counter(int *param_1)
   }
   else {
     iVar1 = _DAT_80010908/*SDRAM*/ + 1;
-    if (*(int *)(*param_1 + 0xc) != _DAT_80010908/*SDRAM*/ + 1) {
+    if (*(int *)(*param_1 + 0xc) != (int)(_DAT_80010908/*SDRAM*/ + 1)) {
       initialize_linked_struct_fields(param_1,0x2004);
       uVar2 = 0;
       iVar1 = _DAT_80010908/*SDRAM*/;

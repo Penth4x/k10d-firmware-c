@@ -44,7 +44,7 @@ bool process_buffer_entry_and_dispatch(int param_1,int param_2,uint32_t param_3)
     bVar1 = false;
     if ((((*pcVar5 != '\0') && (*(short *)(pcVar5 + 8) == *(short *)(puVar4 + 1))) &&
         (*(short *)(pcVar5 + 10) == *(short *)((int)puVar4 + 6))) &&
-       (*(int *)(pcVar5 + 0xc) == puVar4[2])) {
+       (*(int *)(pcVar5 + 0xc) == (int)puVar4[2])) {
       bVar1 = true;
     }
     if (bVar1) {

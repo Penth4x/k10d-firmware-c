@@ -65,7 +65,7 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
       merge_overlapping_fw_blocks(param_1,param_2);
       for (uVar3 = 0; uVar3 < *param_2; uVar3 = uVar3 + piVar6[1]) {
         piVar6 = (int *)(param_2[9] + uVar3 * 0x14);
-        if (param_3 == *piVar6 + piVar6[1]) {
+        if (param_3 == (uint)(*piVar6 + piVar6[1])) {
           uVar1 = uVar3 + piVar6[1];
           if (*param_2 <= uVar1) {
             uVar1 = 0;

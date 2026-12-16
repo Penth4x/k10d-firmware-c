@@ -44,7 +44,7 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
     int iStack_b8;
     int iStack_b4;
     uint8_t pad_1_[4];
-    uint uStack_ac;
+    int uStack_ac;
     uint8_t pad_2_[52];
     uint32_t auStack_74[4];
     uint32_t auStack_64[4];
@@ -138,7 +138,7 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
     puVar9 = puVar9 + uVar14;
     frame_.iStack_b8 = uVar14 * 4 + frame_.iStack_b8;
     puVar8 = puVar8 + uVar14;
-  } while (uVar15 < frame_.uStack_ac);
+  } while ((int)uVar15 < frame_.uStack_ac);
   puVar8 = &frame_.auStack_c[0];
   frame_.auStack_44[0] = param_1[2];
   frame_.auStack_44[1] = param_1[2];
@@ -172,7 +172,7 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
     puVar9 = puVar9 + uVar14;
     frame_.iStack_b8 = uVar14 * 4 + frame_.iStack_b8;
     puVar8 = puVar8 + uVar14;
-  } while (uVar15 < frame_.uStack_ac);
+  } while ((int)uVar15 < frame_.uStack_ac);
   heap_free_2((cls_105c0074 *)iVar11);
   heap_free_2((cls_105c0074 *)iVar13);
   frame_.auStack_14[0] = *(ushort *)(param_2 + 10);
@@ -201,7 +201,7 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
                           *(uint32_t *)((int)piVar16 + 0xc),*(uint32_t *)((int)piVar16 + 0x10));
     *(uint32_t *)(iVar13 + uVar14 * 4) = uVar10;
     uVar14 = uVar14 + 1 & 0xff;
-  } while (uVar14 < frame_.uStack_ac);
+  } while ((int)uVar14 < frame_.uStack_ac);
   frame_.auStack_34[4] = 1;
   frame_.auStack_34[5] = 1;
   frame_.auStack_34[6] = 0;
@@ -215,6 +215,6 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
                           *(uint32_t *)(param_1[6] + uVar14 * 4));
     *(uint32_t *)(iVar13 + uVar14 * 4) = uVar10;
     uVar14 = uVar14 + 1 & 0xff;
-  } while (uVar14 < frame_.uStack_ac);
+  } while ((int)uVar14 < frame_.uStack_ac);
   return 1;
 }

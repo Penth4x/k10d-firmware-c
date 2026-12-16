@@ -14,7 +14,7 @@ bool copy_and_dispatch_param_block(int param_1,uint32_t *param_2)
   void *pvVar3;
   bool bVar4;
   
-  if (param_2[2] == -1) {
+  if (param_2[2] == 0xffffffffu) {
     bVar4 = false;
   }
   else {

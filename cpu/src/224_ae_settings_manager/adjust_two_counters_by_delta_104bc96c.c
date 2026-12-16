@@ -33,7 +33,7 @@ uint32_t adjust_two_counters_by_delta_104bc96c(uint32_t *param_1)
     copy_two_word_pair(auStack_18,param_1);
     iVar2 = read_struct_field_at_offset_4(auStack_18);
     free_heap_if_flagged_1045c402(auStack_18,2);
-    if ((int)param_1[0xf] < (iVar2 >> 1) + param_1[0x15]) {
+    if ((int)param_1[0xf] < (int)((iVar2 >> 1) + param_1[0x15])) {
       param_1[0xf] = param_1[0xf] - iVar1;
     }
   }

@@ -35,7 +35,7 @@ bool apply_param_state_to_object(int param_1,uint32_t param_2,uint32_t *param_3)
   pcVar3 = *(char **)(param_1 + 0xfd94);
   if ((((*pcVar3 != '\0') && (*(short *)(pcVar3 + 8) == *(short *)(param_3 + 1))) &&
       (*(short *)(pcVar3 + 10) == *(short *)((int)param_3 + 6))) &&
-     (*(int *)(pcVar3 + 0xc) == param_3[2])) {
+     (*(int *)(pcVar3 + 0xc) == (int)param_3[2])) {
     bVar1 = true;
   }
   iStack_14 = 0;

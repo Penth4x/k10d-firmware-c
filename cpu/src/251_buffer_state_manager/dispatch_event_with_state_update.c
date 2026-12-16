@@ -28,7 +28,7 @@ uint32_t dispatch_event_with_state_update(cls_105be0a0 *param_1)
   iVar2 = _DAT_80010908/*SDRAM*/;
   if (((*(int *)(param_1->field_0x0 + 8) != 0) &&
       (iVar1 = *(int *)(param_1->field_0x0 + 0xc), iVar1 != 0)) &&
-     (iVar2 = _DAT_80010908/*SDRAM*/ + 1, iVar1 != _DAT_80010908/*SDRAM*/ + 1)) {
+     (iVar2 = _DAT_80010908/*SDRAM*/ + 1, iVar1 != (int)(_DAT_80010908/*SDRAM*/ + 1))) {
     initialize_linked_struct_fields(param_1,0x2004);
     iVar2 = _DAT_80010908/*SDRAM*/;
   }

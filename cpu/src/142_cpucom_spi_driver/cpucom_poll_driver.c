@@ -31,7 +31,7 @@ void cpucom_poll_driver(void *param_1,uint8_t *param_2)
   iVar2 = cpucom_spi_xfer(*(void **)((int)param_1 + 0x24),param_2,
                           *(uint8_t **)((int)param_1 + 0x28));
   *(int *)((int)param_1 + 0x130) = iVar2;
-  bVar5 = iVar2 != _DAT_105a7ce8/*ROM*/;
+  bVar5 = iVar2 != (int)_DAT_105a7ce8/*ROM*/;
   if (bVar5) {
     /* the event record passed (r6) to the mode controller: transfer status, then the type byte
      * and data pointer of the request (field 0x28) and of the response (param_2) */

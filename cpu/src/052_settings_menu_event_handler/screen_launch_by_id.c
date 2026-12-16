@@ -33,9 +33,9 @@ void screen_launch_by_id(cls_10594c54 *param_1)
     iVar3 = get_or_create_singleton_object_104fb12e();
     iVar3 = check_state_mismatch(*(uint32_t *)(iVar3 + 0x74));
     if (((iVar3 == 0) ||
-        ((((iVar3 = param_1->field_0x8, iVar3 == _DAT_105bb5bc/*ROM*/ || (iVar3 == _DAT_105bb5b8/*ROM*/)) ||
-          (iVar3 == _DAT_105bb5b4/*ROM*/)) && (iVar2 != 0)))) ||
-       ((((iVar3 == _DAT_105bb5a0/*ROM*/ || (iVar3 == _DAT_105bb5a8/*ROM*/)) || (iVar3 == _DAT_105bb5ac/*ROM*/)) &&
+        ((((iVar3 = param_1->field_0x8, iVar3 == (int)_DAT_105bb5bc/*ROM*/ || (iVar3 == (int)_DAT_105bb5b8/*ROM*/)) ||
+          (iVar3 == (int)_DAT_105bb5b4/*ROM*/)) && (iVar2 != 0)))) ||
+       ((((iVar3 == (int)_DAT_105bb5a0/*ROM*/ || (iVar3 == (int)_DAT_105bb5a8/*ROM*/)) || (iVar3 == (int)_DAT_105bb5ac/*ROM*/)) &&
         (iVar2 == 0)))) {
       param_1->field_0x65 = 1;
       return;
@@ -50,7 +50,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
     *(ushort *)&param_1->field_0x5c = *(ushort *)&param_1->field_0x5c | 4;
   }
   iVar2 = param_1->field_0x8;
-  if (iVar2 == _DAT_105bb5a4/*ROM*/) {
+  if (iVar2 == (int)_DAT_105bb5a4/*ROM*/) {
     iVar2 = first_run_flag_a_done(param_1->field_0x68);
     if (iVar2 == 0) {
       iVar2 = get_language_select_screen();
@@ -86,7 +86,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
       }
     }
   }
-  else if (iVar2 == _DAT_105bb5b0/*ROM*/) {
+  else if (iVar2 == (int)_DAT_105bb5b0/*ROM*/) {
     iVar2 = get_manual_focal_length_list();
     param_1->field_0x50 = iVar2;
     (((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[13].fn)
@@ -96,28 +96,28 @@ void screen_launch_by_id(cls_10594c54 *param_1)
               (param_1->field_0x50 + (int)((vtbl_entry*)(iVar2))[6].adj,
                *(uint16_t *)&param_1->field_0x5c);
   }
-  else if (iVar2 == _DAT_105bb5ac/*ROM*/) {
+  else if (iVar2 == (int)_DAT_105bb5ac/*ROM*/) {
     iVar2 = get_or_init_singleton_object_103c74d0();
     param_1->field_0x50 = iVar2;
     (((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].fn)
               (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].adj,*(uint16_t *)&param_1->field_0x5c
               );
   }
-  else if (iVar2 == _DAT_105bb5a8/*ROM*/) {
+  else if (iVar2 == (int)_DAT_105bb5a8/*ROM*/) {
     iVar2 = get_or_init_ram_object_103b95ee();
     param_1->field_0x50 = iVar2;
     (((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].fn)
               (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].adj,*(uint16_t *)&param_1->field_0x5c
               );
   }
-  else if (iVar2 == _DAT_105bb5a0/*ROM*/) {
+  else if (iVar2 == (int)_DAT_105bb5a0/*ROM*/) {
     iVar2 = get_or_init_ram_object_103b95ee();
     param_1->field_0x50 = iVar2;
     (((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].fn)
               (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].adj,*(uint16_t *)&param_1->field_0x5c
               );
   }
-  else if (iVar2 == _DAT_105bb5bc/*ROM*/) {
+  else if (iVar2 == (int)_DAT_105bb5bc/*ROM*/) {
     *(ushort *)&param_1->field_0x5c = *(ushort *)&param_1->field_0x5c | 1;
     iVar2 = get_or_init_singleton_object_103c74d0();
     param_1->field_0x50 = iVar2;
@@ -125,7 +125,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
               (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].adj,*(uint16_t *)&param_1->field_0x5c
               );
   }
-  else if (iVar2 == _DAT_105bb5b8/*ROM*/) {
+  else if (iVar2 == (int)_DAT_105bb5b8/*ROM*/) {
     *(ushort *)&param_1->field_0x5c = *(ushort *)&param_1->field_0x5c | 1;
     iVar2 = get_or_init_ram_object_103b95ee();
     param_1->field_0x50 = iVar2;
@@ -133,7 +133,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
               (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].adj,*(uint16_t *)&param_1->field_0x5c
               );
   }
-  else if (iVar2 == _DAT_105bb5b4/*ROM*/) {
+  else if (iVar2 == (int)_DAT_105bb5b4/*ROM*/) {
     *(ushort *)&param_1->field_0x5c = *(ushort *)&param_1->field_0x5c | 1;
     iVar2 = get_or_init_ram_object_103b95ee();
     param_1->field_0x50 = iVar2;

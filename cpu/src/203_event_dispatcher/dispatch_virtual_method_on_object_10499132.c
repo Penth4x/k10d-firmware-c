@@ -14,7 +14,7 @@ void dispatch_virtual_method_on_object_10499132(cls_105b5628 *param_1,int param_
   
   forward_two_args_to_helper_1049c38e(&param_1->field_0x4c,*(uint32_t *)(param_2 + 8));
   iVar2 = 0x18;
-  if (param_1->field_0x50 != -1) {
+  if (param_1->field_0x50 != 0xffffffffu) {
     iVar2 = 0x1c;
   }
   piVar1 = *(int **)((int)&param_1->field_0x0 + iVar2);

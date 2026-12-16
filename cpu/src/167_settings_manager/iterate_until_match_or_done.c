@@ -19,7 +19,7 @@ int iterate_until_match_or_done(int param_1)
   uVar3 = call_function_at_offset_8_104767d4(*(int *)(param_1 + 8));
   bVar1 = false;
   do {
-    if (uVar3 == iVar2) {
+    if (uVar3 == (uint)iVar2) {
       bVar1 = true;
     }
     iVar4 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),uVar3);

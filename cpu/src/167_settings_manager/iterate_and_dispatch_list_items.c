@@ -25,6 +25,6 @@ uint32_t iterate_and_dispatch_list_items(int param_1,int param_2)
       FUN_1047e50c((int *)(param_2), (int)(uVar4), (uint8_t)(1));
     }
     uVar4 = lookup_value_by_key(*(uint32_t *)(param_1 + 0xc),uVar4);
-  } while (uVar4 != iVar1);
+  } while (uVar4 != (uint)iVar1);
   return 1;
 }

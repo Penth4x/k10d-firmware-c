@@ -44,7 +44,7 @@ void insert_lens_fw_block(int param_1,int param_2,uint param_3)
       *(uint *)(iVar1 + 4) = *(int *)(iVar1 + 4) + param_3;
       return;
     }
-    if (*(int *)(iVar3 + iVar1) == param_2 + param_3) {
+    if (*(int *)(iVar3 + iVar1) == (int)(param_2 + param_3)) {
       *(int *)(iVar2 * 8 + iVar1) = param_2;
       iVar1 = iVar1 + iVar2 * 8;
       *(uint *)(iVar1 + 4) = *(int *)(iVar1 + 4) + param_3;

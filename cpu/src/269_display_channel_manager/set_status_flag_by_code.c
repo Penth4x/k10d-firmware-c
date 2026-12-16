@@ -25,7 +25,7 @@ uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
 
   iVar3 = dispatch_mode_update_request_10507fb0((int)(param_1),(int *)(param_3));
   status = (uint32_t *)0x0;
-  if (param_1->field_0x8c < 2) {
+  if ((int)param_1->field_0x8c < 2) {
     status = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
   }
   if (iVar3 == 0) {

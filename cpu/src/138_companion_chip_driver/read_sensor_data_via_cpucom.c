@@ -41,7 +41,7 @@ int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
     iStack_40 = *param_3;
     iVar2 = param_3[2];
     iVar1 = (int)uStack_3c >> 6;
-    if (uStack_3c != iVar1 * 0x40) {
+    if (uStack_3c != (uint)(iVar1 * 0x40)) {
       iVar1 = iVar1 + 1;
     }
     if (iVar1 != 0) {

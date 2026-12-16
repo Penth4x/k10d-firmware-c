@@ -121,7 +121,7 @@ void dispatch_event_queue_items(cls_105d624c *param_1)
           uStack_28 = uVar2;
         } while (bVar9 && uVar2 != 0);
       }
-      uStack_34 = (uint)(iVar4 == param_1->field_0x1f8);
+      uStack_34 = (uint)(iVar4 == (int)param_1->field_0x1f8);
     }
     if (0 < (int)uStack_34) {
       iStack_18 = 0;

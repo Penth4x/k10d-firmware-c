@@ -22,7 +22,7 @@ cls_105b48dc * iterate_virtual_handlers(cls_105b48dc *param_1,int param_2)
   int *piVar2;
   int iVar3;
   
-  if ((param_1->field_0x4 == param_2) && (param_1 != (cls_105b48dc *)0x0)) {
+  if (((int)param_1->field_0x4 == param_2) && (param_1 != (cls_105b48dc *)0x0)) {
     return param_1;
   }
   piVar2 = (void*)(param_1->field11_0x18);

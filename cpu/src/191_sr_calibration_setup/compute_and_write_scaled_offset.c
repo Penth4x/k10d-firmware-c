@@ -38,7 +38,7 @@ void compute_and_write_scaled_offset(ushort *param_1)
     sVar5 = param_1[1] + 0x14;
     uVar3 = (uint)*param_1;
   }
-  else if (uVar3 == param_1[0x13] - 1) {
+  else if (uVar3 == (uint)(param_1[0x13] - 1)) {
     uVar4 = *(uint32_t *)(param_1 + 0x16);
     sVar5 = param_1[1] + 0x14;
     uVar3 = (uint)(ushort)(*param_1 + 0xe8);

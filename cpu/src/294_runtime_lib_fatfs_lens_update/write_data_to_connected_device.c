@@ -223,7 +223,7 @@ int write_data_to_connected_device(uint32_t param_1,void *param_2,uint param_3,i
               goto LAB_10542112;
             }
           }
-          if (frame_.piStack_54[6] == frame_.uStack_50) {
+          if (frame_.piStack_54[6] == (int)frame_.uStack_50) {
             frame_.piStack_54[6] = frame_.uStack_34;
           }
         }
@@ -281,7 +281,7 @@ int write_data_to_connected_device(uint32_t param_1,void *param_2,uint param_3,i
                   if ((iVar2 != 0) ||
                      (iVar2 = dispatch_lens_update_step((int)pvVar7,frame_.uStack_48,frame_.uStack_28), iVar2 != 0))
                   goto LAB_10542112;
-                  if (frame_.piStack_54[6] == frame_.uStack_50) {
+                  if (frame_.piStack_54[6] == (int)frame_.uStack_50) {
                     frame_.piStack_54[6] = frame_.uStack_28;
                   }
                   frame_.uStack_50 = frame_.uStack_28;

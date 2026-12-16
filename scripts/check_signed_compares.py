@@ -32,6 +32,9 @@ def scan(root=ROOT):
         for pat in COMPARES:
             for m in re.finditer(pat, body):
                 if m.group(1) in unsigned:
+                    prefix = body[max(0, m.start(1) - 24):m.start(1)]
+                    if re.search(r'\(\s*(?:int|short|signed(?:\s+(?:char|short|int|long))?|schar|int8_t|int16_t|int32_t|int64_t)\s*\)\s*$', prefix):
+                        continue
                     hits.append((os.path.relpath(f, root), m.group(1), m.group(0).strip()))
     return sorted(set(hits))
 

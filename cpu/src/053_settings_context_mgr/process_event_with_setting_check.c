@@ -32,7 +32,7 @@ void process_event_with_setting_check(cls_10594c54 *param_1,int param_2)
     }
     else {
       iVar1 = (uint32_t)(dispatch_virtual_slot_15_103c72b2((void*)(param_1->field_0x50)));
-      if (iVar1 != param_1->field_0x50) {
+      if (iVar1 != (int)param_1->field_0x50) {
         param_1->field_0x54 = iVar1;
       }
       if (iVar1 == 0) {
