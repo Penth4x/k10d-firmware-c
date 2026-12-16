@@ -140,7 +140,7 @@ $(OUT)/link.cmd: $(GEN) k10d-gnu.lk scripts/gen_link_cmd.py
 $(COBJ)/%.o: cpu/src/%.c
 	@mkdir -p $(dir $@)
 	@rm -f $@.FAIL
-	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@; touch $@.FAIL; }
 
 # RAM flasher: rename .text -> .flasher (and .rodata* -> .flasher) so the
 # linker script can pin it at 0x80000448 AT(0x10000200). gcc ignores fcc's
@@ -150,7 +150,7 @@ $(COBJ)/%.o: cpu/src/%.c
 $(COBJ)/000_ram_flasher/%.o: cpu/src/000_ram_flasher/%.c
 	@mkdir -p $(dir $@)
 	@rm -f $@.FAIL
-	@$(CC) $(CFLAGS) -fno-function-sections -fno-data-sections -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+	@$(CC) $(CFLAGS) -fno-function-sections -fno-data-sections -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@; touch $@.FAIL; }
 	@for s in .rodata .rodata.*; do \
 	  $(OBJCOPY) --rename-section $$s=.flasher $@ 2>/dev/null || true; \
 	done
@@ -168,6 +168,8 @@ $(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
 # $(OUT)/candidate_inplace.BIN + its ELF/map. Uses the relocated link of the same objects for its pins.
 STOCK_BIN ?= /home/memorai/k10d-re/FWDC162B.BIN
 inplace: $(OUT)/firmware_gnu.elf
+	@n=$$(find $(COBJ) $(GENOBJ) -name '*.FAIL' | wc -l); \
+	if [ $$n -ne 0 ]; then echo "BUILD FAILED: $$((n)) object(s) did not compile; no in-place image"; rm -f $(OUT)/candidate_inplace.BIN; exit 1; fi
 	@python3 scripts/gen_inplace_gnu_lk.py --objdump $(OBJDUMP) --nm $(CROSS)nm --as $(AS) --objcopy $(OBJCOPY) \
 	  $(OUT)/objects.lst $(OUT)/firmware_gnu.elf $(OUT)/link.cmd $(OUT)/inplace.lk $(OUT)/ip.cmd
 	@$(LD) --relax @$(OUT)/ip.cmd -Map $(OUT)/ip.map -o $(OUT)/inplace.elf 2> $(OUT)/ip.err || { grep -v 'orphan section' $(OUT)/ip.err | head; exit 1; }
