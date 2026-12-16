@@ -2,9 +2,10 @@
  * cpu/src call sites still reference the old model-proposed names; each alias
  * forwards to the accurately-named definition. GNU-lane only.
  */
+#include <stdint.h>
 #include "runtime_decls.h"
-ulonglong compare_64_bit_integers(uint param_1,void *param_2,uint param_3,uint param_4) { return soft_double_subtract(param_1, param_2, param_3, param_4); }
-ulonglong add_two_64_bit_integers(uint param_1,void *param_2,uint param_3,uint param_4) { return soft_double_add(param_1, param_2, param_3, param_4); }
+ulonglong compare_64_bit_integers(uint param_1,void *param_2,uint param_3,uint param_4) { return soft_double_subtract(param_1, (uint)(uintptr_t)param_2, param_3, param_4); }
+ulonglong add_two_64_bit_integers(uint param_1,void *param_2,uint param_3,uint param_4) { return soft_double_add(param_1, (uint)(uintptr_t)param_2, param_3, param_4); }
 uint compare_signed_fixed_point(uint param_1,uint param_2) { return soft_float_subtract(param_1, param_2); }
 uint multiply_fixed_point_values_10544412(uint param_1,uint param_2) { return soft_float_add(param_1, param_2); }
 int compute_lens_fw_block_offset_10544502(uint param_1,void *param_2,uint param_3) { return soft_double_compare(param_1, param_2, param_3); }

@@ -106,7 +106,7 @@ int read_bytes_and_pack_words(int param_1,uint32_t param_2,int param_3,int param
         iVar4 = iVar4 + 4;
       }
     }
-    heap_free_2(iVar8);
+    heap_free_2((void *)(uintptr_t)(iVar8));
   }
   return iVar9;
 }

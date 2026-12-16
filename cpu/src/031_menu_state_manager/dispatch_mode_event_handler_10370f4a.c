@@ -236,7 +236,7 @@ LAB_103710b0:
     uVar2 = get_or_create_singleton_object_1036c796();
     uVar6 = 0xd;
 LAB_103710c6:
-    pcVar3 = (cls_10558104 *)read_array_element_bounded(uVar2,uVar6);
+    pcVar3 = (cls_10558104 *)read_array_element_bounded((uint32_t *)(uintptr_t)uVar2,uVar6);
     break;
   default:
   }
@@ -245,7 +245,7 @@ LAB_103713a4:
   if (param_1->field_0x18 == 0) {
     if (param_1->field_0x15 != '\0') {
       uVar2 = get_or_create_singleton_object_1036c796();
-      pcVar3 = (cls_10558104 *)read_array_element_bounded(uVar2,0xd);
+      pcVar3 = (cls_10558104 *)read_array_element_bounded((uint32_t *)(uintptr_t)uVar2,0xd);
     }
   }
   else {

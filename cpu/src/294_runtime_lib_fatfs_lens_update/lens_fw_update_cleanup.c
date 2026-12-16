@@ -20,7 +20,7 @@ void lens_fw_update_cleanup(cls_10621d20 *param_1)
   trigger_sr_cal_transfer_104867c0((int)param_1);
   call_helper_with_second_field_104867ae((int)param_1);
   if (param_1->field_0x54 != 0) {
-    heap_free_2(param_1->field_0x54);
+    heap_free_2((void *)(uintptr_t)(param_1->field_0x54));
   }
   return;
 }

@@ -50,8 +50,8 @@ uint32_t_ parse_lens_fw_update_format(int *param_1, int *param_2, uint32_t_ *par
 ulonglong parse_float_string_to_fixed(byte *param_1);
 
 /* accurate-named runtime prototypes (see per-file RENAMED notes) */
-ulonglong soft_double_add(uint hi_a, void *lo_a, uint hi_b, uint lo_b);
-ulonglong soft_double_subtract(uint hi_a, void *lo_a, uint hi_b, uint lo_b);
+ulonglong soft_double_add(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
+ulonglong soft_double_subtract(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
 longlong  soft_double_multiply(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
 longlong  soft_double_divide(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
 int       soft_double_compare(uint hi_a, void *lo_a, uint hi_b);

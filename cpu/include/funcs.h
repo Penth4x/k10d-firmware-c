@@ -354,7 +354,7 @@ void write_six_param_config_block_10364da4(int obj);
 uint32_t init_object_with_three_params_10364e66(cls_10559218 *obj);
 uint32_t check_and_send_status_packet_10364e9e(void *param_1);
 int retry_virtual_call_until_not_three_10364f3c(cls_10559218 *obj, int arg2, int arg3, int vtbl_base, uint32_t mode_id);
-int retry_operation_five_times_10364f94(int param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5,
+int retry_operation_five_times_10364f94(cls_10559218 *param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5,
                 uint32_t param_6);
 void invoke_virtual_slot2_on_three_objects(cls_10559218 *obj);
 void set_state_and_init_subobject(cls_10558a60 *obj);
@@ -5533,7 +5533,7 @@ int create_or_open_kernel_object(int *obj_ptr,int obj_id,int obj_type,uint16_t o
 uint32_t heap_alloc(void *alloc_size);
 uint32_t heap_free(void *block_ptr);
 uint32_t heap_alloc_2(int param_1);
-void heap_free_2(cls_105c0074 *block);
+void heap_free_2(void *block);
 void cls_105a2bf8_new(cls_105a2bf8 *self);
 void cls_105a2bf8_delete(void *param_1,uint param_2);
 void forward_three_args_to_helper_10459edc(int *sem_id_out, uint32_t sem_type, uint32_t sem_init_val);
@@ -5734,7 +5734,7 @@ void copy_word_array_1045cd46(void *unused_ctx, uint32_t *dest, int count, uint3
 void cls_105a5c3c_new(cls_105a5c3c *obj);
 void cls_105a5c3c_delete(uint32_t *param_1,uint param_2);
 void alloc_array_bytes(uint32_t param_1,int param_2);
-void forward_param_to_helper_1045cdb0(uint32_t param_1,int param_2);
+void forward_param_to_helper_1045cdb0(uint32_t param_1,void *param_2);
 void decrement_pointer_value_1045cdc0(int *param_1);
 void swap_first_word_and_call(uint32_t *param_1,uint32_t *param_2);
 void advance_pointer_by_four(int *param_1);
