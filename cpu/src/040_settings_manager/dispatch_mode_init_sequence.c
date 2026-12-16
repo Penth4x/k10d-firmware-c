@@ -38,14 +38,14 @@ void dispatch_mode_init_sequence(uint32_t param_x0)
     iVar4 = call_function_with_offset_arg_10392276(iVar1);
   }
   iVar1 = get_value_from_object();
-  return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
-  add_offset_to_pointer_104d6882((uint32_t)param_x0);
+  iVar1 = (int)return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
+  iVar1 = add_offset_to_pointer_104d6882(iVar1);
   if (iVar4 == 0) {
-    uVar2 = FUN_104d8aec((int)(__frv_reg_unset(4)));
+    uVar2 = FUN_104d8aec(iVar1);
     uVar3 = 1;
   }
   else {
-    uVar2 = FUN_104d8aec((int)(__frv_reg_unset(4)));
+    uVar2 = FUN_104d8aec(iVar1);
     uVar3 = 2;
   }
   FUN_104d5a0e((int)(uVar2), (uint32_t)(uVar3));

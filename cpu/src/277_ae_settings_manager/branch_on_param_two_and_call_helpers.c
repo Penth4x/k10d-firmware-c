@@ -22,7 +22,7 @@ void branch_on_param_two_and_call_helpers(int param_1,int param_2)
     DAT_0000044b = 0x1f;
   }
   else {
-    FUN_10440ec0((int)(__frv_reg_unset(4)));
+    FUN_10440ec0((int)(*(uint32_t *)(param_1 + 8)));
     FUN_104411cc((int)(*(uint32_t *)(param_1 + 8)));
     DAT_0000044b = 0x1c;
   }

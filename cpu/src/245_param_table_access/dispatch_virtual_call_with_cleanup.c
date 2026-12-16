@@ -27,7 +27,7 @@ uint32_t dispatch_virtual_call_with_cleanup(int param_1,uint32_t param_2)
   uintptr_t sp;
   cls_105ba0ac cStack_28;
   
-  FUN_104de094((int)(__frv_reg_unset(4)));
+  FUN_104de094((int)param_2);
   write_field_at_offset_0x2370(param_1,8);
   iVar3 = *(int *)(param_1 + 0x2b18);
   sVar1 = *(short *)(iVar3 + 0x50);

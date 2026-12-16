@@ -39,7 +39,7 @@ uint32_t process_two_config_entries_104db5e0(uint32_t param_1,void *param_2,uint
     bVar4 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar4) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar3 = FUN_104d795a((int)(__frv_reg_unset(4)));
+      uVar3 = FUN_104d795a((int)uVar2);
       get_next_item_from_list((int *)(uVar3),(int)(uStack_c));
       uVar2 = FUN_104d795a((int)(uVar2));
       (*(code *)&store_byte_at_offset_0xc_104d762e)(uVar2,1);

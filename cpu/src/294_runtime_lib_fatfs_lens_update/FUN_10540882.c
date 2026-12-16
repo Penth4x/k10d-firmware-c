@@ -128,7 +128,7 @@ int FUN_10540882(uint32_t param_1,uint32_t param_2)
     iVar4 = resolve_file_path_and_read((int)pvVar3,(char *)(frame_.pcStack_38),(int *)puVar2,(int *)&frame_.uStack_a0,(int *)*puVar5);
   }
   else {
-    iVar4 = FUN_1053e6ee((int)(__frv_reg_unset(4)), (int *)__frv_reg_unset(5));
+    iVar4 = FUN_1053e6ee((int)frame_.pvStack_28, (int *)(&frame_.uStack_d4));
     pvVar3 = frame_.pvStack_24;
     puVar2 = frame_.puStack_48;
     if (iVar4 != 0) goto LAB_10540d26;
