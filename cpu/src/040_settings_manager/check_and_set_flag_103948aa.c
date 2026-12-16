@@ -25,7 +25,7 @@ uint32_t check_and_set_flag_103948aa(uint32_t param_x0)
   iVar1 = get_value_from_object();
   uVar2 = return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
   uVar2 = FUN_104d7962((int)(compute_struct_offset_104d6852(uVar2,1)));
-  iVar1 = ((uint8_t (*)())FUN_104d7732)();
+  iVar1 = FUN_104d7732((int)uVar2);
   if (iVar1 == 0) {
     uVar2 = 0;
   }

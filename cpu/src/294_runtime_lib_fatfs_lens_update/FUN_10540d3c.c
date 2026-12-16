@@ -58,7 +58,7 @@ int FUN_10540d3c(uint32_t param_1)
               if (iVar2 == 0) {
                 iVar2 = init_buffer_with_0xe5_padding(frame_.pvStack_14,frame_.auStack_54);
                 if (iVar2 == 0) {
-                  if ((frame_.iStack_48 == 0) || (iVar2 = ((int (*)())FUN_1053d1a4)((void *)(frame_.pvStack_14)), iVar2 == 0)) {
+                  if ((frame_.iStack_48 == 0) || (iVar2 = FUN_1053d1a4((void *)(frame_.pvStack_14), frame_.iStack_48), iVar2 == 0)) {
                     iVar2 = decrement_lens_update_step(0xf,frame_.piStack_1c);
                     if (iVar2 == 0) {
                       iVar2 = try_primary_then_fallback_loader(frame_.pvStack_14);

@@ -36,8 +36,7 @@ uint32_t init_three_objects_and_dispatch_104d9a9a(uint32_t param_1,void *param_2
     cls_105bb0b8_new(&_cfg_68.cStack_48);
     iVar1 = check_flag_and_call_helper_104de66e(param_2,(uint)&cStack_48);
     if (iVar1 != 0) {
-      adjust_pointer_by_offset(param_3,1);
-      ((void (*)())FUN_104d7ce8)();
+      FUN_104d7ce8(adjust_pointer_by_offset(param_3,1));
       iVar1 = adjust_pointer_by_offset(param_3,1);
       advance_index_and_call_handler(iVar1,&_cfg_68.cStack_48);
       uVar2 = adjust_pointer_by_offset(param_3,1);

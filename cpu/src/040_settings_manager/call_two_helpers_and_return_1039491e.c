@@ -15,7 +15,6 @@ uint32_t call_two_helpers_and_return_1039491e(void)
   iVar1 = get_value_from_object();
   call_single_helper_104d8492(add_offset_to_pointer_104df392(iVar1));
   iVar1 = get_value_from_object();
-  return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1));
-  uVar2 = ((uint32_t (*)())FUN_104d689e)();
+  uVar2 = FUN_104d689e((int)return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1)));
   return uVar2;
 }

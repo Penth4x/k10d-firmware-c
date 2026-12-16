@@ -26,8 +26,7 @@ void conditional_init_with_callback(void *param_1)
   uint32_t auStack_10[2];
   
   iVar1 = get_value_from_object();
-  add_offset_to_pointer_104d6862((uint32_t)return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1)));
-  iVar1 = ((uint8_t (*)())FUN_104d7b5e)();
+  iVar1 = FUN_104d7b5e(add_offset_to_pointer_104d6862((uint32_t)return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1))));
   if (iVar1 != 0) {
     auStack_10[0] = 0;
     auStack_10[1] = 0;

@@ -80,7 +80,7 @@ uint32_t parse_and_store_error_code(int param_1,void *param_2,int *param_3)
     strip_whitespace_and_check_comment((void *)param_1,param_2);
   }
   else {
-    iVar6 = ((uint32_t (*)())FUN_104b6bb4)();
+    iVar6 = FUN_104b6bb4((int)param_2);
     *param_3 = iVar6;
   }
   return 0;

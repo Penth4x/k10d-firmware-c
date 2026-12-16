@@ -38,8 +38,7 @@ uint32_t dispatch_virtual_call_on_param1_104d84ca(int param_1)
       iVar1 = invoke_virtual_slot_seven_104d6d54(uVar2,param_1 + 0x2b1c);
     }
     else {
-      return_r4_passthrough_104d800e((uint32_t)param_1);
-      iVar1 = ((uint32_t (*)())FUN_104d689e)();
+      iVar1 = FUN_104d689e((int)return_r4_passthrough_104d800e((uint32_t)param_1));
       if (iVar1 == 6) {
         uVar2 = return_r4_passthrough_104d800e((uint32_t)param_1);
         iVar1 = invoke_virtual_slot_seven_104d6e3a(uVar2,param_1 + 0x2b1c);
