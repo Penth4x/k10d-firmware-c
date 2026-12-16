@@ -3684,7 +3684,8 @@ typedef struct cls_1059c10c {
   uint8_t _pad_0x463[0xa1];
   uint32_t field_0x504;
   uint8_t _pad_0x508[0x34];
-  uint32_t field_0x53c;
+  uint8_t field_0x53c;
+  uint8_t _pad_0x53d[0x3];
   uint8_t _pad_0x540[0x4];
   uint32_t field_0x544;
   uint8_t _pad_0x548[0x4];
@@ -8458,8 +8459,7 @@ typedef struct cls_105bb0ec {
   uint32_t field_0x60;
   uint8_t field46_0x64;
   uint8_t field_0x65;
-  uint8_t field_0x66;
-  uint8_t _pad_0x67[0x1];
+  uint16_t field_0x66;
   uint32_t field_0x68;
   uint32_t field_0x6c;
   uint32_t field_0x70;

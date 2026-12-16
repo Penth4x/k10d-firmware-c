@@ -51,12 +51,8 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
   int iStack_100;
   uint8_t auStack_f2 [16];
   byte abStack_e2 [16];
-  byte abStack_d2 [32];
-  byte bStack_b2;
-  byte bStack_b1;
-  byte abStack_b0 [32];
-  byte bStack_90;
-  byte bStack_8f;
+  byte abStack_d2 [34];
+  byte abStack_b0 [34];
   int aiStack_88 [3];
   int aiStack_7c [3];
   uint8_t auStack_70 [36];
@@ -646,8 +642,8 @@ LAB_1042ccc6:
       iVar6 = iVar6 + 8;
       iStack_104 = iStack_104 + -1;
     } while (-1 < iStack_104);
-    write_word_to_struct_array(param_3,(uint)bStack_b2,0x10);
-    uVar11 = (uint)bStack_b1;
+    write_word_to_struct_array(param_3,(uint)abStack_d2[0x20],0x10);
+    uVar11 = (uint)abStack_d2[0x21];
     iVar6 = 0x11;
     goto LAB_1042d71c;
   case 0x33:
@@ -687,8 +683,8 @@ LAB_1042ccc6:
       iVar6 = iVar6 + 8;
       iStack_10c = iStack_10c + -1;
     } while (-1 < iStack_10c);
-    write_word_to_struct_array(param_3,(uint)bStack_90,0x10);
-    uVar11 = (uint)bStack_8f;
+    write_word_to_struct_array(param_3,(uint)abStack_b0[0x20],0x10);
+    uVar11 = (uint)abStack_b0[0x21];
     iVar6 = 0x11;
     goto LAB_1042d71c;
   case 0x34:

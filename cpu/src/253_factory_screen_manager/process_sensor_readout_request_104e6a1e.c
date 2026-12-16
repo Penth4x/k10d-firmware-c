@@ -26,11 +26,15 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
   void *pvVar4;
   ushort uVar5;
   uintptr_t sp;
-  int auStack_2bc[2];
-  uint uStack_2b0;
-  int iStack_2ac;
-  uint16_t uStack_2a8;
-  uint16_t uStack_2a6;
+  struct {   /* stock frame layout: SP-0x2bc .. SP-0x80 (filled by swap_lens_info_fields) */
+    int auStack_2bc[2];        /* +0x00 .. +0x07 */
+    uint32_t _pad_2b4;         /* +0x08 .. +0x0b */
+    uint uStack_2b0;           /* +0x0c .. +0x0f */
+    int iStack_2ac;            /* +0x10 .. +0x13 */
+    uint16_t uStack_2a8;       /* +0x14 .. +0x15 */
+    uint16_t uStack_2a6;       /* +0x16 .. +0x17 */
+    uint8_t _tail_2a4[0x224];  /* +0x18 .. +0x23b */
+  } _cfg_2bc;
   struct {   /* stock frame layout: the callee reads past piStack_80 */
     int * piStack_80;
     ushort uStack_7c;
@@ -81,10 +85,10 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                 puStack_20 = auStack_40;
                 iVar1 = dispatch_param2_command((int)pvVar4,&_cfg_54.auStack_4c[0],puStack_20);
                 if (iVar1 == 0) {
-                  piStack_1c = &auStack_2bc[0];
+                  piStack_1c = &_cfg_2bc.auStack_2bc[0];
                   swap_lens_info_fields(puStack_20,1,piStack_1c);
-                  auStack_2bc[0] = piStack_10[5];
-                  auStack_2bc[1] = piStack_10[7] + -1;
+                  _cfg_2bc.auStack_2bc[0] = piStack_10[5];
+                  _cfg_2bc.auStack_2bc[1] = piStack_10[7] + -1;
                   iVar1 = check_flag_and_dispatch_104e6dd0(pvVar4,piStack_1c,param_2);
                   if ((iVar1 == 0) &&
                      (iVar1 = allocate_and_link_event_node_105382e4((int)pvVar4,uVar5,(int *)&_cfg_80.piStack_80,piStack_1c),
@@ -94,22 +98,22 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                        ) {
                       _cfg_80.uStack_78 = 1;
                       _cfg_80.uStack_7a = (uint16_t)param_2;
-                      _cfg_80.uStack_74 = uStack_2a8;
-                      _cfg_80.uStack_72 = uStack_2a6;
-                      _cfg_80.iStack_70 = iStack_2ac;
-                      _cfg_80.uStack_6c = uStack_2b0;
+                      _cfg_80.uStack_74 = _cfg_2bc.uStack_2a8;
+                      _cfg_80.uStack_72 = _cfg_2bc.uStack_2a6;
+                      _cfg_80.iStack_70 = _cfg_2bc.iStack_2ac;
+                      _cfg_80.uStack_6c = _cfg_2bc.uStack_2b0;
                       _cfg_80.auStack_68[0] = 0;
                       _cfg_80.auStack_68[4] = 0;
                       _cfg_54.pvStack_54 = (void *)0x0;
                       _cfg_54.uStack_50 = 0;
                       _cfg_80.uStack_7c = uVar5;
-                      if (iStack_2ac != 0) {
+                      if (_cfg_2bc.iStack_2ac != 0) {
                         if (param_2 == 0) {
                           iVar1 = FUN_1053d3a6((int)(pvVar4), (int)(&_cfg_80.piStack_80));
                         }
                         else {
-                          uVar2 = unsigned_divide(iStack_2ac - 1,*(uint *)((int)pvVar4 + 0x10));
-                          iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)pvVar4,uStack_2b0,uVar2,&_cfg_80.auStack_68[0]);
+                          uVar2 = unsigned_divide(_cfg_2bc.iStack_2ac - 1,*(uint *)((int)pvVar4 + 0x10));
+                          iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)pvVar4,_cfg_2bc.uStack_2b0,uVar2,&_cfg_80.auStack_68[0]);
                         }
                         if (iVar1 != 0) {
                           if (iVar1 == -0x1f5) {
@@ -139,10 +143,10 @@ int process_sensor_readout_request_104e6a1e(uint32_t param_1,uint param_2)
                       }
                       if ((param_2 & 8) == 0) {
                         (*(int *)&_cfg_80.auStack_68[1]) = 0;
-                        _cfg_80.auStack_68[2] = uStack_2b0;
+                        _cfg_80.auStack_68[2] = _cfg_2bc.uStack_2b0;
                       }
                       else {
-                        (*(int *)&_cfg_80.auStack_68[1]) = iStack_2ac;
+                        (*(int *)&_cfg_80.auStack_68[1]) = _cfg_2bc.iStack_2ac;
                         _cfg_80.auStack_68[2] = _cfg_80.auStack_68[0];
                       }
                       _cfg_80.auStack_68[3] = 0;

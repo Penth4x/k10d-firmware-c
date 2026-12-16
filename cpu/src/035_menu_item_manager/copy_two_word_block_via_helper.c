@@ -13,7 +13,7 @@ void copy_two_word_block_via_helper(void)
   int idx_next;
   int idx;
   uintptr_t unused_sp;
-  int dst_base;
+  int in_stack_00000008;
   uint32_t pair_buf[3];
 
   /* Allocate a two-word pair at pair_buf+1 (ctx-8 in original) */
@@ -34,7 +34,7 @@ void copy_two_word_block_via_helper(void)
   idx = 8;
   do {
     idx_next = idx - 4;
-    *(uint32_t *)(idx_next + dst_base) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + idx);
+    *(uint32_t *)(idx_next + in_stack_00000008) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + idx);
     idx = idx_next;
   } while (idx_next != 0);
   return;

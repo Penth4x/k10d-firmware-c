@@ -19,27 +19,20 @@
 int init_param_struct_and_dispatch_1054019a(int param_1,void *param_2)
 
 {
-  struct {
-    int iStack_38;
-    int iStack_34;
-    int iStack_30;
-  } _cfg_38;
+  int tm_buf[6];
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  ushort uStack_2a;
-  short sStack_26;
-  short sStack_22;
   
   *(uint32_t *)(param_1 + 0x78) = 0;
   iVar2 = *(int *)((int)param_2 + 0xc);
   *(uint32_t *)((int)param_2 + 0x10) = 0;
   *(uint32_t *)((int)param_2 + 0xc) = 0;
-  call_single_helper_1047f97e((uint32_t)(&_cfg_38.iStack_38));
+  call_single_helper_1047f97e((uint32_t)tm_buf);
   *(ushort *)((int)param_2 + 0x16) =
-       (ushort)(_cfg_38.iStack_38 / 2) | (ushort)(_cfg_38.iStack_34 << 5) | (ushort)(_cfg_38.iStack_30 << 0xb);
+       (ushort)(tm_buf[0] / 2) | (ushort)(tm_buf[1] << 5) | (ushort)(tm_buf[2] << 0xb);
   *(ushort *)((int)param_2 + 0x14) =
-       (sStack_26 + 1) * 0x20 | uStack_2a | (sStack_22 + -0x50) * 0x200;
+       (ushort)(((short)tm_buf[4] + 1) * 0x20 | (ushort)tm_buf[3] | ((short)tm_buf[5] + -0x50) * 0x200);
   *(uint16_t *)((int)param_2 + 0x1c) = *(uint16_t *)((int)param_2 + 0x14);
   iVar1 = process_buffered_data_block((void *)(param_1),(void *)(param_2));
   if (iVar1 == 0) {

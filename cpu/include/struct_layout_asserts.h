@@ -223,4 +223,9 @@ _Static_assert(offsetof(cls_105b3ee0, field_0x30) == 0x30 && sizeof(((cls_105b3e
 _Static_assert(offsetof(cls_105bc4d8, field_0x64) == 0x64 && sizeof(((cls_105bc4d8 *)0)->field_0x64) == 2, "cls_105bc4d8.field_0x64");
 _Static_assert(offsetof(cls_105bc4d8, field_0x66) == 0x66 && sizeof(((cls_105bc4d8 *)0)->field_0x66) == 2, "cls_105bc4d8.field_0x66");
 
+
+/* Task #38 FRN_UNINIT_STACK BE struct-width fixes */
+_Static_assert(offsetof(cls_1059c10c, field_0x53c) == 0x53c && sizeof(((cls_1059c10c *)0)->field_0x53c) == 1, "cls_1059c10c.field_0x53c");
+_Static_assert(offsetof(cls_105bb0ec, field_0x66) == 0x66 && sizeof(((cls_105bb0ec *)0)->field_0x66) == 2, "cls_105bb0ec.field_0x66");
+_Static_assert(offsetof(cls_105bb0ec, field_0x68) == 0x68, "cls_105bb0ec.field_0x68");
 #endif

@@ -82,9 +82,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
   uint32_t uStack_f8;
   int iStack_ec;
   int iStack_e0;
-  byte abStack_dc [8];
-  byte bStack_d4;
-  byte bStack_d3;
+  byte abStack_dc [10];
   struct {   /* stock frame layout: the callee reads past auStack_d2 */
     uint8_t pad_lead[2];
     uint8_t auStack_d2[4];
@@ -107,10 +105,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uint8_t uStack_92;
     uint8_t uStack_91;
   } _cfg_aa;
-  byte abStack_90 [4];
-  byte abStack_8c [4];
-  byte abStack_88 [4];
-  byte abStack_84 [16];
+  byte abStack_90 [28];
   
   puVar18 = auStack_140;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
@@ -186,7 +181,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)abStack_dc[7],(int)((uint)abStack_dc[6]),(int)(0),(byte)(puVar18[3]));
     write_word_to_struct_array(param_3,uVar14,3);
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bStack_d3,(int)((uint)bStack_d4),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)abStack_dc[9],(int)((uint)abStack_dc[8]),(int)(0),(byte)(puVar18[3]));
     iStack_104 = 4;
     goto LAB_104980cc;
   case 4:
@@ -429,9 +424,9 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,8);
     abStack_90[3] = (char)uVar11;
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,9);
-    abStack_8c[0] = (byte)((uint)uVar11 >> 8);
+    abStack_90[4 + (0)] = (byte)((uint)uVar11 >> 8);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,9);
-    abStack_8c[1] = (char)uVar11;
+    abStack_90[4 + (1)] = (char)uVar11;
     iVar7 = call_helper_with_offset_and_size_104635c0((int *)(param_1->field_0x8),(void *)(_cfg_aa.auStack_aa),(int)abStack_90);
     uStack_f8 = 0;
     if (iVar7 == 0) {
@@ -458,16 +453,16 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
       puVar18[3] = abStack_90[iStack_114];
       uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
       write_word_to_struct_array(param_3,uVar14,iStack_104);
-      bVar2 = abStack_8c[iStack_110];
-      bVar3 = abStack_8c[iStack_10c];
-      bVar4 = abStack_8c[iStack_108];
-      puVar18[3] = abStack_8c[iStack_114];
+      bVar2 = abStack_90[4 + (iStack_110)];
+      bVar3 = abStack_90[4 + (iStack_10c)];
+      bVar4 = abStack_90[4 + (iStack_108)];
+      puVar18[3] = abStack_90[4 + (iStack_114)];
       uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
       write_word_to_struct_array(param_3,uVar14,iStack_104 + 1);
-      bVar2 = abStack_88[iStack_110];
-      bVar3 = abStack_88[iStack_10c];
-      bVar4 = abStack_88[iStack_108];
-      puVar18[3] = abStack_88[iStack_114];
+      bVar2 = abStack_90[8 + (iStack_110)];
+      bVar3 = abStack_90[8 + (iStack_10c)];
+      bVar4 = abStack_90[8 + (iStack_108)];
+      puVar18[3] = abStack_90[8 + (iStack_114)];
       uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
       write_word_to_struct_array(param_3,uVar14,iStack_104 + 2);
       iStack_104 = iStack_104 + 3;
@@ -477,10 +472,10 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
       iVar15 = iStack_10c + 0xc;
       iVar6 = iStack_108 + 0xc;
     } while (-1 < iStack_100);
-    bVar2 = abStack_84[iStack_110];
-    bVar3 = abStack_84[iStack_10c];
-    bVar4 = abStack_84[iStack_108];
-    puVar18[3] = abStack_84[iStack_114];
+    bVar2 = abStack_90[12 + (iStack_110)];
+    bVar3 = abStack_90[12 + (iStack_10c)];
+    bVar4 = abStack_90[12 + (iStack_108)];
+    puVar18[3] = abStack_90[12 + (iStack_114)];
     uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
     goto LAB_104980cc;
   case 0xe:

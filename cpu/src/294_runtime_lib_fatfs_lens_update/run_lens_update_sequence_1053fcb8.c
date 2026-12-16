@@ -56,14 +56,11 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
     uint uStack_64;
     uint32_t auStack_60[5];
   } _cfg_78;
-  struct {   /* stock frame layout: the callee reads past pvStack_4c */
+  struct {   /* stock frame layout: the callee reads past pvStack_4c; auStack_44 is 6-int tm */
     void * pvStack_4c;
     uint32_t uStack_48;
-    int auStack_44[3];
+    int auStack_44[6];
   } _cfg_4c;
-  ushort uStack_36;
-  short sStack_32;
-  short sStack_2e;
   uint uStack_20;
   int iStack_1c;
   char *pcStack_18;
@@ -140,7 +137,7 @@ int run_lens_update_sequence_1053fcb8(char *param_1,uint param_2)
                     call_single_helper_1047f97e((uint32_t)(&_cfg_4c.auStack_44[0]));
                     _cfg_ac.uStack_96 = (ushort)(_cfg_4c.auStack_44[0] / 2) | (ushort)(_cfg_4c.auStack_44[1] << 5) |
                                 (ushort)(_cfg_4c.auStack_44[2] << 0xb);
-                    _cfg_ac.uStack_98 = (sStack_32 + 1) * 0x20 | uStack_36 | (sStack_2e + -0x50) * 0x200;
+                    _cfg_ac.uStack_98 = (ushort)(((short)_cfg_4c.auStack_44[4] + 1) * 0x20 | (ushort)_cfg_4c.auStack_44[3] | ((short)_cfg_4c.auStack_44[5] + -0x50) * 0x200);
                     _cfg_ac.uStack_94 = _cfg_ac.uStack_98;
                     _cfg_ac.uStack_92 = _cfg_ac.uStack_96;
                     _cfg_ac.uStack_90 = _cfg_ac.uStack_98;
