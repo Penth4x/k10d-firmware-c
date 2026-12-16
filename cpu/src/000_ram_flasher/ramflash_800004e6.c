@@ -12,8 +12,14 @@
 void ramflash_800004e6(undefined2 *param_1)
 
 {
+  /* the full six-cycle AMD sector erase, as stock (0x800004e6): AA 55 80 AA 55, then 30 to the sector. The
+     decompile kept only the last write to each command address, so the 80 setup and the first AA/55 pair were
+     lost: no erase was ever issued, and every update FROM this firmware programmed over unerased flash. */
   DAT_10000aaa = 0xaa;
   DAT_10000554 = 0x55;
-  *param_1 = 0x30;
+  DAT_10000aaa = 0x80;
+  DAT_10000aaa = 0xaa;
+  DAT_10000554 = 0x55;
+  *(volatile undefined2 *)param_1 = 0x30;
   return;
 }
