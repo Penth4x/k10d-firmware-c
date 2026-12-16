@@ -21,7 +21,7 @@ void initialize_object_with_subsystem_hooks(cls_10565d08 *param_1,uint32_t param
   uint8_t uVar3;
   uint32_t uVar1;
   uint uVar2;
-  uint8_t *puVar4;
+  uint32_t *puVar4;
   
   param_1->field_0x34 = 15000;
   if (param_1->field_0x4 == '\0') {

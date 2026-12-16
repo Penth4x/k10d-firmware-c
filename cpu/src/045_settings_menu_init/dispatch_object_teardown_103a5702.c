@@ -17,7 +17,7 @@
 void dispatch_object_teardown_103a5702(cls_10564e90 *param_1)
 
 {
-  uint8_t *puVar1;
+  uint32_t *puVar1;
   
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)

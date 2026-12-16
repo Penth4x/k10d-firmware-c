@@ -19,7 +19,7 @@ void show_status_message(cls_1056ac8c *param_1,int param_2)
 
 {
   int iVar1;
-  uint8_t *puVar2;
+  uint32_t *puVar2;
   
   empty_stub_function_103b76f0(0);
   empty_noop_stub_103b76f2(0);

@@ -24,7 +24,7 @@ void initialize_menu_item_context_103a0d50(cls_1056482c *param_1)
 {
   uint32_t uVar1;
   int iVar2;
-  uint8_t *puVar3;
+  uint32_t *puVar3;
   
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)

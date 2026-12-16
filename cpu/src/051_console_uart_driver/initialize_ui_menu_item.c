@@ -20,7 +20,7 @@ void initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
 
 {
   int iVar1;
-  uint8_t *puVar2;
+  uint32_t *puVar2;
   
   param_1->field_0x57 = '\0';
   iVar1 = get_or_create_singleton_object_1050b118();

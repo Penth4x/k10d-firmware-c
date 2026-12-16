@@ -25,7 +25,7 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
   uintptr_t sp;
   /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    int aiStack_1c[3];
+    cls_105a6f84 aiStack_1c;
     uint8_t auStack_10[8];
   } frame_;
   cVar1 = *(char *)(param_3 + 0x859);
@@ -110,11 +110,11 @@ LAB_1042ead0:
     break;
   case '\a':
     set_struct_field_at_offset_4(param_3,1);
-    cls_105a6f84_new(frame_.aiStack_1c);
-    copy_eight_bytes_from_struct(param_1[0x18],frame_.aiStack_1c);
-    uVar11 = invoke_virtual_slot_two_104609c8(frame_.aiStack_1c);
+    cls_105a6f84_new(&frame_.aiStack_1c);
+    copy_eight_bytes_from_struct(param_1[0x18],&frame_.aiStack_1c);
+    uVar11 = invoke_virtual_slot_two_104609c8(&frame_.aiStack_1c);
     write_word_to_struct_array(param_3,uVar11,0);
-    cls_105a6f84_delete(frame_.aiStack_1c,2);
+    cls_105a6f84_delete(&frame_.aiStack_1c,2);
     return 0;
   case '\b':
     puVar6 = (uint32_t *)add_eight_to_param(param_3);

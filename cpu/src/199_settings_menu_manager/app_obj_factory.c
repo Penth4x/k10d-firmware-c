@@ -41,7 +41,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   uint8_t local_buf [8];
   int obj_fields [10];             /* stock frame Stack_60..Stack_3a: the descriptor copy loop fills all of it;
                                      [7] = field_44, [8] = field_40, [9] = field_3c:field_3a (big-endian halves) */
-  uint8_t scratch_buf [8];
+  uint32_t scratch_buf[2];
   uint32_t pair_buf [2];
   uint32_t pair_lo[2];             /* alloc_two_word_pair_1045c3dc writes TWO words here */
   uint32_t copy_dst [5];

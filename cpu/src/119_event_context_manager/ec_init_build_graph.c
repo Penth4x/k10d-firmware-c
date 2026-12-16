@@ -54,13 +54,13 @@ void ec_init_build_graph(void *param_1)
   *(uint32_t *)((int)param_1 + 0x14) = uVar2;
   uVar2 = (uintptr_t)(cls_1059ef7c_new(0,4,0));
   *(uint32_t *)((int)param_1 + 0x18) = uVar2;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,2,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,2,0);
   *(int *)((int)param_1 + 0x24) = iVar1;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,0,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,0,0);
   *(int *)((int)param_1 + 0x1c) = iVar1;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,1,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,1,0);
   *(int *)((int)param_1 + 0x20) = iVar1;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,3,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,3,0);
   *(int *)((int)param_1 + 0x28) = iVar1;
   iVar1 = get_or_create_singleton_object_1046be62();
   if (*(int *)((int)param_1 + 4) == 0) {

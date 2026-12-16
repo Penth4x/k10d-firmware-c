@@ -25,7 +25,7 @@ cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
     uint32_t uStack_80;
     uint8_t pad_1_[8];
     uint32_t auStack_74[4];
-    uint8_t auStack_64[92];
+    uint32_t auStack_64[23];
   } frame_;
   puVar8 = (uint32_t *)frame_.auStack_b0;
   iVar1 = query_state_and_flag_range(&param_1->base_10557c88,(uint32_t *)0x0);

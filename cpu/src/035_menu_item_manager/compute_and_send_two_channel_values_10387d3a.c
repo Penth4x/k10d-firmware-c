@@ -30,8 +30,8 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
   uint8_t payload_buf[8];
   uint32_t buf_a[2];
   uint32_t buf_b[2];
-  uint8_t buf_a2[8];
-  uint8_t buf_b2[8];
+  uint32_t buf_a2[2];
+  uint32_t buf_b2[2];
   uint32_t pair_buf[9];
   int obj_a_ptr;
   int obj_b_ptr;

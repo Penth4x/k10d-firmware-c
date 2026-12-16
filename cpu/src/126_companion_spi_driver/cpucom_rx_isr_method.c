@@ -22,7 +22,7 @@ uint32_t cpucom_rx_isr_method(cls_105a04cc *param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = dispatch_single_subobj(&param_1->field_0x8,param_2);
+  uVar1 = dispatch_single_subobj(&param_1->sub_1059e408,param_2);
   sci_clear_status((int)(param_1));
   return uVar1;
 }

@@ -27,7 +27,7 @@ void initialize_menu_item_state(cls_10565468 *param_1,uint param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  uint8_t *puVar4;
+  uint32_t *puVar4;
   
   empty_stub_function_103b76f0(0);
   empty_noop_stub_103b76f2(0);

@@ -15,7 +15,7 @@ void initialize_exposure_state(cls_105649cc *param_1)
   int iVar4;
   uint8_t uVar6;
   uint32_t uVar5;
-  uint8_t *puVar7;
+  uint32_t *puVar7;
   
   empty_stub_function_103b76f0(0);
   empty_noop_stub_103b76f2(0);

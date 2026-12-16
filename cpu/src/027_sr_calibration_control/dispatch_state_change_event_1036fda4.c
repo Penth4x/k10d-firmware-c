@@ -26,7 +26,7 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
   uint32_t *msg_ptr;
   uint8_t msg_buf[8];
   uint32_t event_code;
-  uint8_t event_ctx[92];
+  uint32_t event_ctx[23];
   uint32_t pair_a[4];
   uint8_t pair_b[16];
 

@@ -34,8 +34,8 @@ void register_two_menu_items_1037bc0e(cls_10558b34 *param_1)
     uint8_t pad_0_[8];
     uint32_t auStack_48[2];
     uint32_t auStack_40[2];
-    uint8_t auStack_38[8];
-    uint8_t auStack_30[4];
+    uint32_t auStack_38[2];
+    uint32_t auStack_30[1];
     uint32_t auStack_2c[9];
   } frame_;
   uint8_t local_50 [8];

@@ -45,7 +45,7 @@ void process_sensor_readout_request_104cc5aa(int param_1)
     cls_105b9458 cStack_4a0;  /* +0x00 */
     cls_105b9458 cStack_28c;  /* +0x214 */
     uint32_t auStack_78[2];  /* +0x428 */
-    uint8_t auStack_70[44];  /* +0x430 */
+    uint32_t auStack_70[11];  /* +0x430 */
     int iStack_44;  /* +0x45c */
     uint8_t _pad_460[44];  /* +0x460..+0x48b: tail of 0x5c-byte struct at auStack_70 */
   } _cfg_4a0;

@@ -25,8 +25,8 @@ void build_mode_config_block(void *dest_cfg_ptr, void *mode_desc_ptr)
   int loop_next;
   int loop_idx;
   uint32_t ***cfg_local [9];
-  uint8_t buf_a [8];
-  uint8_t buf_b [8];
+  uint32_t buf_a[2];
+  uint32_t buf_b[2];
 
   /* cfg_local[0] = &cfg_local[5] encodes the dest_cfg_ptr - 32 offset
      in the original's frame layout; allocate_and_init_widget writes

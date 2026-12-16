@@ -5528,13 +5528,20 @@ typedef struct cls_105a04cc {
     uint32_t field_0x4;
     };
   };
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0xc];
+  union {
+    cls_1059e408 sub_1059e408;
+    struct {
+      uint32_t field_0x8;
+      uint8_t _pad_0xc[0x4];
+    };
+  };
+  uint8_t _pad_0x10[0x8];
   uint32_t field_0x18;
   uint32_t field_0x1c;
   uint32_t field_0x20;
   uint32_t field_0x24;
 } cls_105a04cc;
+_Static_assert(offsetof(cls_105a04cc, sub_1059e408) == 0x8, "cls_105a04cc.sub_1059e408 offset");
 _Static_assert(offsetof(cls_105a04cc, base_1059e2b8) == 0, "cls_105a04cc.base_1059e2b8 offset");
 
 typedef struct cls_105a05a0 {
@@ -5738,11 +5745,18 @@ typedef struct cls_105a0b94 {
     uint32_t field_0x4;
     };
   };
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x20];
+  union {
+    cls_1059e408 sub_1059e408;
+    struct {
+      uint32_t field_0x8;
+      uint8_t _pad_0xc[0x4];
+    };
+  };
+  uint8_t _pad_0x10[0x1c];
   uint32_t field_0x2c;
   uint8_t _tail[0xf];
 } cls_105a0b94;
+_Static_assert(offsetof(cls_105a0b94, sub_1059e408) == 0x8, "cls_105a0b94.sub_1059e408 offset");
 _Static_assert(offsetof(cls_105a0b94, base_1059e2b8) == 0, "cls_105a0b94.base_1059e2b8 offset");
 
 typedef struct cls_105a0bec {
@@ -5778,9 +5792,16 @@ typedef struct cls_105a0cd0 {
     uint32_t field_0x4;
     };
   };
-  uint32_t field_0x8;
-  uint8_t _tail[0x28];
+  union {
+    cls_1059e408 sub_1059e408;
+    struct {
+      uint32_t field_0x8;
+      uint8_t _pad_0xc[0x4];
+    };
+  };
+  uint8_t _tail[0x24];
 } cls_105a0cd0;
+_Static_assert(offsetof(cls_105a0cd0, sub_1059e408) == 0x8, "cls_105a0cd0.sub_1059e408 offset");
 _Static_assert(offsetof(cls_105a0cd0, base_1059e2b8) == 0, "cls_105a0cd0.base_1059e2b8 offset");
 
 typedef struct cls_105a0d28 {
@@ -9964,8 +9985,14 @@ typedef struct cls_105c1610 {
   uint32_t field_0x2c;
   uint8_t _pad_0x30[0x8];
   uint32_t field_0x38;
-  uint32_t field_0x3c;
-  uint8_t _pad_0x40[0x13c];
+  union {
+    uint16_t field_0x3c_u16[8];
+    struct {
+      uint32_t field_0x3c;
+      uint8_t _pad_0x40[0xc];
+    };
+  };
+  uint8_t _pad_0x4c[0x130];
   uint16_t field_0x17c;
   uint8_t _pad_0x17e[0x2];
   uint32_t field_0x180;

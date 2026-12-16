@@ -34,8 +34,8 @@ void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *menu_obj)
   uint8_t send_buf [8];
   uint32_t buf_a [2];
   uint32_t buf_b [2];
-  uint8_t auStack_38 [8];
-  uint8_t buf_d [8];
+  uint32_t auStack_38[2];
+  uint32_t buf_d[2];
   uint32_t pair_buf [9];
   
   iVar3 = menu_item_register((int)menu_obj,0x3140005);

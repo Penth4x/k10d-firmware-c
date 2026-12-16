@@ -21,7 +21,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
   uint32_t uVar3;
   uint8_t *puVar4;
   uint32_t *puVar5;
-  uint8_t *puVar6;
+  uint32_t *puVar6;
   cls_105b3cfc *pcVar7;
   cls_105b3d9c *pcVar8;
   int *piVar9;

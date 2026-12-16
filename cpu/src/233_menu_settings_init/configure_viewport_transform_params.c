@@ -39,7 +39,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
     uint8_t auStack_2bc[532];  /* +0x1c */
     uint8_t auStack_a8[8];  /* +0x230 */
     uint32_t auStack_a0[2];  /* +0x238 */
-    uint8_t auStack_98[92];  /* +0x240 */
+    uint32_t auStack_98[23];  /* +0x240 */
     uint32_t auStack_3c[2];  /* +0x29c */
     uint8_t auStack_34[4];  /* +0x2a4 */
     uint32_t uStack_30;  /* +0x2a8 */

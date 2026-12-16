@@ -17,9 +17,9 @@ void build_and_copy_struct(int param_1,uint16_t *param_2)
   /* stock frame offsets 0x40..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t* apuStack_40[5];
-    uint8_t auStack_2c[4];
+    uint32_t auStack_2c[1];
     uint32_t auStack_28[5];
-    uint8_t auStack_14[8];
+    uint32_t auStack_14[2];
   } frame_;
   alloc_and_zero_two_words_1045bc0e(frame_.auStack_2c);
   store_two_words_to_memory(frame_.auStack_2c,*param_2,param_2[1]);

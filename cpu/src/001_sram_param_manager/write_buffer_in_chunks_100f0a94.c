@@ -22,7 +22,7 @@ uint32_t write_buffer_in_chunks_100f0a94(int param_1,int param_2)
   uint uVar2;
   bool bVar3;
   uintptr_t sp;
-  uint8_t auStack_c [4];
+  uint32_t auStack_c[1];
   
   init_p67_base_and_vectors();
   if (param_2 == 0) {

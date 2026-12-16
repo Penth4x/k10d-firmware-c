@@ -33,8 +33,8 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   uint8_t send_buf[8];
   uint32_t buf_a[2];
   uint32_t buf_b[2];
-  uint8_t buf_c[8];
-  uint8_t buf_d[8];
+  uint32_t buf_c[2];
+  uint32_t buf_d[2];
   uint32_t pair_buf[9];
 
   obj_a = menu_item_register((int)menu_ctx,0x3020108);

@@ -26,7 +26,7 @@ void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
   uint16_t uVar1;
   uint8_t uVar3;
   uint32_t uVar2;
-  uint8_t *puVar4;
+  uint32_t *puVar4;
   
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)

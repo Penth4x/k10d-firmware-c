@@ -47,7 +47,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
     uint16_t uStack_2b6;
     uint16_t uStack_2b4;
   } _cfg_2cc;
-  uint8_t auStack_2b0 [92];
+  uint32_t auStack_2b0[23];
   cls_105b9458 cStack_254;
   struct {   /* stock frame layout: the callee reads past auStack_40 */
     uint32_t auStack_40[4];

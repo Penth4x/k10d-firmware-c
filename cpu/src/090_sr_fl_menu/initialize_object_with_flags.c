@@ -25,7 +25,7 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   char extraout_r4;
   byte *pbVar4;
   void *pvVar5;
-  uint8_t *puVar6;
+  uint32_t *puVar6;
   
   param_1->field_0xbc.b.field_0xbd = '\0';
   param_1->field_0xbc.b.field_0xbe = 0;

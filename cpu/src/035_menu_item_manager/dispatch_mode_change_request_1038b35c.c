@@ -21,7 +21,7 @@ void dispatch_mode_change_request_1038b35c(int obj_ptr, uint32_t mode_index)
   int first_obj;
   int second_obj;
   uint32_t mapped_code;
-  uint8_t work_buf[16];
+  uint32_t work_buf[4];
 
   first_obj  = menu_item_register(obj_ptr,0x3100049);
   second_obj = menu_item_register(obj_ptr,0x310004a);

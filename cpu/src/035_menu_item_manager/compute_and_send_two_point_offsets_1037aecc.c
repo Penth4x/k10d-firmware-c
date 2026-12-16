@@ -33,8 +33,8 @@ void compute_and_send_two_point_offsets_1037aecc(cls_10558990 *obj)
   uint8_t scratch [8];
   uint32_t buf_a [2];
   uint32_t buf_b [2];
-  uint8_t buf_a2 [8];
-  uint8_t buf_b2 [8];
+  uint32_t buf_a2[2];
+  uint32_t buf_b2[2];
   uint32_t pair_buf [9];
   
   iVar3 = menu_item_register((int)obj,0x3030005);

@@ -55,7 +55,7 @@ void process_sensor_readout_buffers(int param_1)
     cls_105b9458 cStack_304;  /* +0x00 */
     uint32_t auStack_f0[2];  /* +0x214 */
     uint8_t auStack_e8[8];  /* +0x21c */
-    uint8_t auStack_e0[88];  /* +0x224 */
+    uint32_t auStack_e0[22];  /* +0x224 */
     uint32_t auStack_88[22];  /* +0x27c */
     uint32_t auStack_30[7];  /* +0x2d4 */
   } _cfg_304;

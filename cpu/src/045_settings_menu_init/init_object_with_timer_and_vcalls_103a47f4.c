@@ -22,7 +22,7 @@ void init_object_with_timer_and_vcalls_103a47f4(cls_10564c80 *param_1)
   uint uVar1;
   uint32_t uVar2;
   int iVar3;
-  uint8_t *puVar4;
+  uint32_t *puVar4;
   
   empty_stub_function_103b76f0(0);
   empty_noop_stub_103b76f2(0);

@@ -34,8 +34,8 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
   uint8_t out_buf [8];
   uint32_t block_a [2];
   uint32_t block_b [2];
-  uint8_t delta_a [8];
-  uint8_t delta_b [8];
+  uint32_t delta_a[2];
+  uint32_t delta_b[2];
   uint32_t pair_result [9];
   
   iVar3 = menu_item_register((int)menu_ctx,0x3040005);

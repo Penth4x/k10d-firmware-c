@@ -24,6 +24,7 @@ void dispatch_mode_change_event_104e8e04(cls_105c1610 *param_1,uint32_t param_2)
   bool bVar1;
   uint16_t uVar2;
   uint32_t *puVar3;
+  uint16_t *puVar3_u16;
   
   bVar1 = false;
   if (param_1->field_0x180 == 0) {
@@ -47,22 +48,22 @@ void dispatch_mode_change_event_104e8e04(cls_105c1610 *param_1,uint32_t param_2)
     uVar2 = 3;
     break;
   case 0xc:
-    puVar3 = &param_1->field_0x3c;
-    write_two_words_to_struct_10513bca(puVar3,0,0xf,4);
-    write_two_words_to_struct_10513bca(puVar3,1,0x13,0);
-    write_two_words_to_struct_10513bca(puVar3,2,0x19,0);
-    write_two_words_to_struct_10513bca(puVar3,3,0x13,0);
-    set_object_field_0x20(param_1->field_0x180,puVar3);
+    puVar3_u16 = param_1->field_0x3c_u16;
+    write_two_words_to_struct_10513bca(puVar3_u16,0,0xf,4);
+    write_two_words_to_struct_10513bca(puVar3_u16,1,0x13,0);
+    write_two_words_to_struct_10513bca(puVar3_u16,2,0x19,0);
+    write_two_words_to_struct_10513bca(puVar3_u16,3,0x13,0);
+    set_object_field_0x20(param_1->field_0x180,puVar3_u16);
     goto LAB_104e8ee8;
   default:
     goto LAB_104e8ee4;
   }
-  puVar3 = &param_1->field_0x3c;
-  write_two_words_to_struct_10513bca(puVar3,0,0xf,uVar2);
-  write_two_words_to_struct_10513bca(puVar3,1,0x13,0);
-  write_two_words_to_struct_10513bca(puVar3,2,0x19,0);
-  write_two_words_to_struct_10513bca(puVar3,3,0x13,0);
-  set_object_field_0x20(param_1->field_0x180,puVar3);
+  puVar3_u16 = param_1->field_0x3c_u16;
+  write_two_words_to_struct_10513bca(puVar3_u16,0,0xf,uVar2);
+  write_two_words_to_struct_10513bca(puVar3_u16,1,0x13,0);
+  write_two_words_to_struct_10513bca(puVar3_u16,2,0x19,0);
+  write_two_words_to_struct_10513bca(puVar3_u16,3,0x13,0);
+  set_object_field_0x20(param_1->field_0x180,puVar3_u16);
   bVar1 = true;
 LAB_104e8ee4:
   if (bVar1) {

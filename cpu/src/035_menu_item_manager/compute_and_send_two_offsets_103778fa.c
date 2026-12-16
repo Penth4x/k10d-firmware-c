@@ -34,8 +34,8 @@ void compute_and_send_two_offsets_103778fa(cls_105586cc *param_1)
     uint8_t auStack_50[8];
     uint32_t auStack_48[2];
     uint32_t auStack_40[2];
-    uint8_t auStack_38[8];
-    uint8_t auStack_30[4];
+    uint32_t auStack_38[2];
+    uint32_t auStack_30[1];
     uint32_t auStack_2c[9];
   } frame_;
   iVar3 = menu_item_register((int)param_1,0x3000054);

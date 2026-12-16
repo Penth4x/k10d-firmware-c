@@ -28,7 +28,7 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   uint8_t uVar3;
   uint32_t uVar2;
   char cVar4;
-  uint8_t *puVar5;
+  uint32_t *puVar5;
   
   empty_stub_function_103b76f0(0);
   empty_noop_stub_103b76f2(0);
