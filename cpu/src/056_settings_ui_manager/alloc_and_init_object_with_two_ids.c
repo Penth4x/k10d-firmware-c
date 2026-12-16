@@ -23,15 +23,11 @@ void alloc_and_init_object_with_two_ids(cls_1059e078 *param_1)
   int iVar3;
   
   piVar1 = (int *)heap_alloc((void *)0x20);
-  if (piVar1 == (int *)0x0) {
-    piVar1 = (int *)0x0;
-    param_1->field_0x0 = (uintptr_t)((void *)0x0);
-  }
-  else {
+  param_1->field_0x0 = (uintptr_t)(piVar1);
+  if (piVar1 != (int *)0x0) {
     cls_105b4254_new(piVar1);
-    param_1->field_0x0 = (uintptr_t)(piVar1);
+    (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
   }
-  (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
   pvVar2 = (void *)get_or_init_static_buffer_10495746();
   param_1->field_0x4 = (uintptr_t)(pvVar2);
   iVar3 = get_or_create_singleton_object_10485138();

@@ -53,9 +53,11 @@ void init_object_with_two_subobjects(cls_105d6450 *param_1)
   *(uint32_t *)(param_1->field_0xc + 0x4c) = *(uint32_t *)(iVar2 + 0x34);
   *(uint32_t *)(param_1->field_0xc + 0x50) = *(uint32_t *)(iVar2 + 0x54);
   *(uint32_t *)(param_1->field_0xc + 0x54) = *(uint32_t *)(iVar2 + 0x50);
-  iVar2 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar2))[2].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[2].adj),0);
+  if (param_1->field_0x4 != 0) {
+    iVar2 = *(int *)param_1->field_0x4;
+    (((vtbl_entry*)(iVar2))[2].fn)
+              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[2].adj),0);
+  }
   iVar2 = *(int *)param_1->field_0xc;
   (((vtbl_entry*)(iVar2))[2].fn)
             ((void *)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar2))[2].adj),0);

@@ -161,53 +161,41 @@ void initialize_camera_subsystem_objects(cls_1059d568 *param_1)
   iVar18 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar18))[2].adj,0);
   pcVar12 = (cls_105a2820 *)heap_alloc((void *)0x14);
-  if (pcVar12 == (cls_105a2820 *)0x0) {
-    pcVar12 = (cls_105a2820 *)0x0;
-  }
-  else {
-    cls_105a2820_new(pcVar12);
-  }
   param_1->field_0x30 = (uintptr_t)(pcVar12);
-  pcVar12->field_0x10 = 0x40020000;
-  store_value_if_valid((int *)(param_1->field_0x30),(int)(0xc3));
-  iVar18 = *(int *)(param_1->field_0x30 + 4);
-  (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x30 + (int)((vtbl_entry*)(iVar18))[2].adj,0);
-  pcVar13 = (cls_105a28b4 *)heap_alloc((void *)0x14);
-  if (pcVar13 == (cls_105a28b4 *)0x0) {
-    pcVar13 = (cls_105a28b4 *)0x0;
-  }
-  else {
-    cls_105a28b4_new(pcVar13);
-  }
-  param_1->field_0x34 = (uintptr_t)(pcVar13);
-  pcVar13->field_0x10 = 0x40020000;
-  store_value_if_valid((int *)(param_1->field_0x34),(int)(0xc4));
-  iVar18 = *(int *)(param_1->field_0x34 + 4);
-  (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x34 + (int)((vtbl_entry*)(iVar18))[2].adj,0);
-  pcVar12 = (cls_105a2820 *)heap_alloc((void *)0x14);
-  if (pcVar12 == (cls_105a2820 *)0x0) {
-    pcVar12 = (cls_105a2820 *)0x0;
-  }
-  else {
+  if (pcVar12 != (cls_105a2820 *)0x0) {
     cls_105a2820_new(pcVar12);
+    pcVar12->field_0x10 = 0x40020000;
+    store_value_if_valid((int *)(param_1->field_0x30),(int)(0xc3));
+    iVar18 = *(int *)(param_1->field_0x30 + 4);
+    (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x30 + (int)((vtbl_entry*)(iVar18))[2].adj,0);
   }
-  param_1->field_0x38 = (uintptr_t)(pcVar12);
-  pcVar12->field_0x10 = 0x400f0000;
-  store_value_if_valid((int *)(param_1->field_0x38),(int)(0xc5));
-  iVar18 = *(int *)(param_1->field_0x38 + 4);
-  (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x38 + (int)((vtbl_entry*)(iVar18))[2].adj,0);
   pcVar13 = (cls_105a28b4 *)heap_alloc((void *)0x14);
-  if (pcVar13 == (cls_105a28b4 *)0x0) {
-    pcVar13 = (cls_105a28b4 *)0x0;
-  }
-  else {
+  param_1->field_0x34 = (uintptr_t)(pcVar13);
+  if (pcVar13 != (cls_105a28b4 *)0x0) {
     cls_105a28b4_new(pcVar13);
+    pcVar13->field_0x10 = 0x40020000;
+    store_value_if_valid((int *)(param_1->field_0x34),(int)(0xc4));
+    iVar18 = *(int *)(param_1->field_0x34 + 4);
+    (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x34 + (int)((vtbl_entry*)(iVar18))[2].adj,0);
   }
+  pcVar12 = (cls_105a2820 *)heap_alloc((void *)0x14);
+  param_1->field_0x38 = (uintptr_t)(pcVar12);
+  if (pcVar12 != (cls_105a2820 *)0x0) {
+    cls_105a2820_new(pcVar12);
+    pcVar12->field_0x10 = 0x400f0000;
+    store_value_if_valid((int *)(param_1->field_0x38),(int)(0xc5));
+    iVar18 = *(int *)(param_1->field_0x38 + 4);
+    (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x38 + (int)((vtbl_entry*)(iVar18))[2].adj,0);
+  }
+  pcVar13 = (cls_105a28b4 *)heap_alloc((void *)0x14);
   param_1->field_0x3c = (uintptr_t)(pcVar13);
-  pcVar13->field_0x10 = 0x400f0000;
-  store_value_if_valid((int *)(param_1->field_0x3c),(int)(0xc6));
-  iVar18 = *(int *)(param_1->field_0x3c + 4);
-  (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x3c + (int)((vtbl_entry*)(iVar18))[2].adj,0);
+  if (pcVar13 != (cls_105a28b4 *)0x0) {
+    cls_105a28b4_new(pcVar13);
+    pcVar13->field_0x10 = 0x400f0000;
+    store_value_if_valid((int *)(param_1->field_0x3c),(int)(0xc6));
+    iVar18 = *(int *)(param_1->field_0x3c + 4);
+    (((vtbl_entry*)(iVar18))[2].fn)(param_1->field_0x3c + (int)((vtbl_entry*)(iVar18))[2].adj,0);
+  }
   pcVar14 = (cls_105a2928 *)heap_alloc((void *)0x10);
   if (pcVar14 == (cls_105a2928 *)0x0) {
     pcVar14 = (cls_105a2928 *)0x0;

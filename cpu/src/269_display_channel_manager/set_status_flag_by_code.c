@@ -28,7 +28,7 @@ uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
   if ((int)param_1->field_0x8c < 2) {
     status = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
   }
-  if (iVar3 == 0) {
+  if ((iVar3 == 0) && (status != (uint32_t *)0x0)) {
     status[0xc] = 0;
   }
   /* stock: every case jumps into one shared tail with its own bit in r5 (set in the branch delay
@@ -43,7 +43,7 @@ uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
   case 0x10008: bit = 0x40; break;
   default: return 0;
   }
-  if (iVar3 != 0) {
+  if ((iVar3 != 0) && (status != (uint32_t *)0x0)) {
     status[0xc] |= bit;
   }
   set_flg_obj(&param_1->field_0x328, bit);

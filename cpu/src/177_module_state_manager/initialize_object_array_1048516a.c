@@ -69,13 +69,10 @@ void initialize_object_array_1048516a(void *param_1)
     iVar3 = iVar3 + 0x10;
   }
   piVar2 = (int *)heap_alloc((void *)0x1d4);
-  if (piVar2 == (int *)0x0) {
-    piVar2 = (int *)0x0;
-  }
-  else {
-    cls_105d6da0_new(piVar2);
-  }
   *(int **)((int)param_1 + 0x24) = piVar2;
-  (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2,0);
+  if (piVar2 != (int *)0x0) {
+    cls_105d6da0_new(piVar2);
+    (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2,0);
+  }
   return;
 }

@@ -14514,7 +14514,6 @@ void empty_stub_1052c5ea(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2
 void FUN_1052e43c(uint32_t param_1,uint32_t param_2,int param_3,uint32_t param_4,int param_5, int param_6);
 uint32_t FUN_1052fd72(int param_1,int param_2,int param_3);
 void FUN_1053072c(int param_1,int param_2,int param_3);
-void FUN_10530742(uint32_t param_1,uint32_t param_2,int param_3);
 void FUN_1053076c(int param_1,uint32_t param_2,int param_3);
 void empty_stub_105370b0(void);
 void empty_stub_105370be(void);

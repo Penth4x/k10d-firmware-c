@@ -119,8 +119,10 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
         cls_105aae34_delete(&_cfg_2e4.cStack_12c,2);
         cls_105b572c_delete(&_cfg_2e4.cStack_2e4,2);
       }
-      iVar1 = *(int *)param_1[2];
-      (((vtbl_entry*)(iVar1))[6].fn)(param_1[2] + (int)((vtbl_entry*)(iVar1))[6].adj,_cfg_2e4.uStack_c);
+      if (param_1[2] != 0) {
+        iVar1 = *(int *)param_1[2];
+        (((vtbl_entry*)(iVar1))[6].fn)(param_1[2] + (int)((vtbl_entry*)(iVar1))[6].adj,_cfg_2e4.uStack_c);
+      }
       return uVar2;
     }
     *(short *)(param_4 + 700) = (short)uVar2;

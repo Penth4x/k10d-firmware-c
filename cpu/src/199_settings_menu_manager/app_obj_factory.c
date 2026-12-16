@@ -77,6 +77,9 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     } while (obj_fields[0] != desc_w1);
   }
   count = 0;
+  if (entry == (uint *)0x0) {
+    return (void *)0;
+  }
   if (*entry != 0) {
     off = 0;
     do {

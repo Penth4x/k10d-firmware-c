@@ -80,7 +80,7 @@ code_r0x10490954:
       }
       else {
         pbVar3 = param_2 + 1;
-        if (*psVar8 == 0) {
+        if ((psVar8 == (short *)0x0) || (*psVar8 == 0)) {
           param_2 = param_2 + 2;
           goto code_r0x10490954;
         }

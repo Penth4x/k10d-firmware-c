@@ -20,17 +20,14 @@ uint32_t initialize_event_handler_table(void *param_1)
 
 {
   int *piVar1;
-  uint32_t uVar2;
+  uint32_t uVar2 = 0;
   
   piVar1 = (int *)heap_alloc((void *)0x88);
-  if (piVar1 == (int *)0x0) {
-    piVar1 = (int *)0x0;
-  }
-  else {
-    cls_105ab8ac_new(piVar1);
-  }
   *(int **)((int)param_1 + 4) = piVar1;
-  uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
+  if (piVar1 != (int *)0x0) {
+    cls_105ab8ac_new(piVar1);
+    uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
+  }
   set_field_if_zero_10483f6c(*(void **)((int)param_1 + 4),-0x7ffb7784);
   set_field_if_null(*(void **)((int)param_1 + 4),-0x7ffb7780);
   set_array_slot_if_empty(*(void **)((int)param_1 + 4),0,-0x7ffb777c);

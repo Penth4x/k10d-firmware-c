@@ -29,19 +29,16 @@ int allocate_and_initialize_object(void *param_1,void *param_2,void *param_3,voi
     uint32_t auStack_10[2];
   } frame_;
   pcVar2 = (cls_105d67fc *)heap_alloc((void *)0x10);
-  if (pcVar2 == (cls_105d67fc *)0x0) {
-    pcVar2 = (cls_105d67fc *)0x0;
-  }
-  else {
+  if (pcVar2 != (cls_105d67fc *)0x0) {
     cls_105d67fc_new(pcVar2);
+    puVar4 = (void *)((uintptr_t)(pcVar2->field_0xc));
+    sVar1 = *(short *)((char*)puVar4 + 0x10);
+    uVar3 = (uintptr_t)(alloc_two_word_pair_1045bc2e((uint32_t *)(frame_.auStack_18),(uint32_t)(param_2),(uint32_t)(param_3)));
+    (((vtbl_entry*)(puVar4))[2].fn)((int)&pcVar2->field_0x0 + (int)sVar1,uVar3);
+    free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
+    uVar3 = (uintptr_t)(alloc_two_word_pair_1045c3dc((uint32_t *)(frame_.auStack_10),(uint32_t)(param_4),(uint32_t)((uint)param_5)));
+    dispatch_two_word_event((uint32_t *)(pcVar2),(uint32_t *)(uVar3));
+    free_heap_if_flagged_1045c402(frame_.auStack_10,2);
   }
-  puVar4 = (void *)((uintptr_t)(pcVar2->field_0xc));
-  sVar1 = *(short *)((char*)puVar4 + 0x10);
-  uVar3 = (uintptr_t)(alloc_two_word_pair_1045bc2e((uint32_t *)(frame_.auStack_18),(uint32_t)(param_2),(uint32_t)(param_3)));
-  (((vtbl_entry*)(puVar4))[2].fn)((int)&pcVar2->field_0x0 + (int)sVar1,uVar3);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
-  uVar3 = (uintptr_t)(alloc_two_word_pair_1045c3dc((uint32_t *)(frame_.auStack_10),(uint32_t)(param_4),(uint32_t)((uint)param_5)));
-  dispatch_two_word_event((uint32_t *)(pcVar2),(uint32_t *)(uVar3));
-  free_heap_if_flagged_1045c402(frame_.auStack_10,2);
   return (int)pcVar2;
 }

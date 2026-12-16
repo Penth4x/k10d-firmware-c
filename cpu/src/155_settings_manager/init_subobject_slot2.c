@@ -21,13 +21,10 @@ void init_subobject_slot2(void *param_1)
   int *piVar1;
   
   piVar1 = (int *)heap_alloc((void *)0xc);
-  if (piVar1 == (int *)0x0) {
-    piVar1 = (int *)0x0;
-  }
-  else {
-    cls_105a8fd0_new(piVar1);
-  }
   *(int **)((int)param_1 + 4) = piVar1;
-  (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
+  if (piVar1 != (int *)0x0) {
+    cls_105a8fd0_new(piVar1);
+    (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
+  }
   return;
 }

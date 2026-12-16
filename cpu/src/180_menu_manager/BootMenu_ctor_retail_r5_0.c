@@ -26,21 +26,18 @@ uint32_t BootMenu_ctor_retail_r5_0(cls_105b2d48 *param_1)
 {
   cls_105b2b70 *pcVar1;
   int iVar2;
-  uint32_t uVar3;
+  uint32_t uVar3 = 0;
   
   pcVar1 = (cls_105b2b70 *)heap_alloc((void *)0xac);
-  if (pcVar1 == (cls_105b2b70 *)0x0) {
-    pcVar1 = (cls_105b2b70 *)0x0;
-  }
-  else {
-    cls_105b2b70_new(pcVar1);
-  }
   param_1->field_0x4 = (uint32_t)((void *)pcVar1);
-  iVar2 = get_sensor_singleton();
-  pcVar1->field_0xa0 = *(uint32_t *)(iVar2 + 4);
-  iVar2 = *(int *)param_1->field_0x4;
-  uVar3 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[2].adj),0);
+  if (pcVar1 != (cls_105b2b70 *)0x0) {
+    cls_105b2b70_new(pcVar1);
+    iVar2 = get_sensor_singleton();
+    pcVar1->field_0xa0 = *(uint32_t *)(iVar2 + 4);
+    iVar2 = *(int *)param_1->field_0x4;
+    uVar3 = (((vtbl_entry*)(iVar2))[2].fn)
+                      ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[2].adj),0);
+  }
   modset_parser_singleton();
   get_or_init_singleton_10489b4e();
   menu_ctor_TESTMODE();
