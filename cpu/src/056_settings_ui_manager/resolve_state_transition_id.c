@@ -19,7 +19,7 @@ uint32_t resolve_state_transition_id(cls_105953cc *param_1,int param_2)
 {
   char cVar1;
   int iVar2;
-  uint32_t uVar3;
+  uint32_t uVar3 = 0;
   uint uVar4;
   uint32_t *puVar5;
   uintptr_t sp;
@@ -105,7 +105,7 @@ uint32_t resolve_state_transition_id(cls_105953cc *param_1,int param_2)
       }
       puVar5 = auStack_28 + 6;
     }
-    uVar3 = puVar5[iVar2];
+    if (iVar2 != 0xff) { uVar3 = puVar5[iVar2]; }
   }
   return uVar3;
 }

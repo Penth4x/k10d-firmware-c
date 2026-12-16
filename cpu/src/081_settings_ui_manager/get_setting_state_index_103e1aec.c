@@ -24,7 +24,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
     uint8_t _pad_30[8];
   } _frm;
   int iVar1;
-  uint32_t uVar2;
+  uint32_t uVar2 = 0;
   uint uVar3;
   signed char cVar4;
   uintptr_t sp;
@@ -119,7 +119,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       }
       cVar4 = -8;
     }
-    uVar2 = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x30)) + 0x0) + (int)cVar4 + iVar1 * 4);
+    if (iVar1 != 0xff) { uVar2 = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x30)) + 0x0) + (int)cVar4 + iVar1 * 4); }
   }
   return uVar2;
 }

@@ -49,7 +49,7 @@ uint32_t get_setting_sub_id_by_index(cls_10597054 *param_1,int param_2)
     if (bRam10597050 == uVar3) {
       iVar2 = 4;
     }
-    uVar1 = auStack_1c[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_1c[iVar2]; }
   }
   return uVar1;
 }

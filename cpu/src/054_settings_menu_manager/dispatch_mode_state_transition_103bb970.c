@@ -90,7 +90,7 @@ uint32_t dispatch_mode_state_transition_103bb970(cls_10594e70 *param_1,int param
         iVar4 = iVar4 + -1;
         uVar1 = uVar1 + 3;
       } while (-1 < iVar4);
-      uVar6 = auStack_4c[uVar2];
+      if (uVar2 != 0xff) { uVar6 = auStack_4c[uVar2]; }
     }
     else if (param_2 == 0x1010031) {
       if (param_1->field_0x24 == 0x101002b) {
@@ -124,7 +124,7 @@ uint32_t dispatch_mode_state_transition_103bb970(cls_10594e70 *param_1,int param
     if (DAT_10594e46/*ROM*/ == uVar1) {
       iVar4 = 2;
     }
-    uVar6 = auStack_4c[iVar4 + 9];
+    if (iVar4 != 0xff) { uVar6 = auStack_4c[iVar4 + 9]; }
   }
   else if (param_2 == 0x101004c) {
     auStack_4c[0xc] = 0x1010045;
@@ -141,7 +141,7 @@ uint32_t dispatch_mode_state_transition_103bb970(cls_10594e70 *param_1,int param
     if (DAT_10594e49/*ROM*/ == uVar1) {
       iVar4 = 2;
     }
-    uVar6 = auStack_4c[iVar4 + 0xc];
+    if (iVar4 != 0xff) { uVar6 = auStack_4c[iVar4 + 0xc]; }
   }
   else if (param_2 == 0x101005a) {
     auStack_4c[0xf] = 0x1010054;
@@ -154,7 +154,7 @@ uint32_t dispatch_mode_state_transition_103bb970(cls_10594e70 *param_1,int param
     if (bRam10594e4b == uVar1) {
       iVar4 = 1;
     }
-    uVar6 = auStack_4c[iVar4 + 0xf];
+    if (iVar4 != 0xff) { uVar6 = auStack_4c[iVar4 + 0xf]; }
     if (uVar1 == 0) {
       uStack_50 = get_setting_by_index((int)param_1,0);
       uVar1 = get_setting_by_index((int)param_1,3);

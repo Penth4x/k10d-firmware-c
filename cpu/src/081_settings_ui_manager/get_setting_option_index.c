@@ -47,7 +47,7 @@ uint32_t get_setting_option_index(cls_10596bf0 *param_1,int param_2)
     if (bRam10596bec == uVar3) {
       iVar2 = 4;
     }
-    uVar1 = auStack_1c[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_1c[iVar2]; }
   }
   return uVar1;
 }

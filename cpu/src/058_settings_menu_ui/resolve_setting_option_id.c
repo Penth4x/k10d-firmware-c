@@ -63,7 +63,7 @@ uint32_t resolve_setting_option_id(cls_10595788 *param_1,int param_2)
     if (bRam10595773 == uVar4) {
       iVar3 = 3;
     }
-    uVar2 = auStack_28[iVar3];
+    if (iVar3 != 0xff) { uVar2 = auStack_28[iVar3]; }
   }
   else if (param_2 == 0x1030020) {
     auStack_28[4] = 0x1030023;
@@ -84,7 +84,7 @@ uint32_t resolve_setting_option_id(cls_10595788 *param_1,int param_2)
     if (bRam10595777 == uVar4) {
       iVar3 = 3;
     }
-    uVar2 = auStack_28[iVar3 + 4];
+    if (iVar3 != 0xff) { uVar2 = auStack_28[iVar3 + 4]; }
   }
   return uVar2;
 }

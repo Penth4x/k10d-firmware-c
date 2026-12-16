@@ -26,6 +26,7 @@ ENFORCED_CHECKS = [
     "clang-analyzer-core.CallAndMessage",
     "clang-analyzer-core.NullPointerArithm",
     "clang-analyzer-core.UndefinedBinaryOperatorResult",
+    "clang-analyzer-core.uninitialized.Assign",
 ]
 
 DIAG_RE = re.compile(

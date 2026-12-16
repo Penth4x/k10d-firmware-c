@@ -34,7 +34,7 @@ uint32_t get_setting_index_by_id_103ccdb2(cls_10595a64 *param_1,int param_2)
     if (bRam10595a61 == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_10[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_10[iVar2]; }
   }
   return uVar1;
 }

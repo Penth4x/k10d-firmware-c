@@ -37,7 +37,7 @@ uint32_t get_setting_state_index_10409252(cls_105999ec *param_1,int param_2)
     if (bRam105999e9 == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_10[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_10[iVar2]; }
   }
   return uVar1;
 }

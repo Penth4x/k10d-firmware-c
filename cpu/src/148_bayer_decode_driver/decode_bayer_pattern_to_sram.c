@@ -63,6 +63,9 @@ void decode_bayer_pattern_to_sram(uint32_t param_1,byte *param_2,int param_3,uin
     uVar6 = *(uint8_t *)(iVar17 + -0x7fffbe0a);
     uVar7 = *(uint8_t *)(iVar17 + -0x7fffbe0b);
   }
+  for (iVar17 = 0; iVar17 < (int)sizeof(local_250); iVar17++) {
+    local_250[iVar17] = 0;
+  }
   pbVar8 = local_250;
   iVar17 = 0;
   do {
@@ -100,22 +103,28 @@ void decode_bayer_pattern_to_sram(uint32_t param_1,byte *param_2,int param_3,uin
         uVar16 = uVar16 + 0xc;
         break;
       case 0x33:
-        *pbVar8 = pbVar8[-3];
-        pbVar8[1] = pbVar8[-2];
-        pbVar8[2] = pbVar8[-1];
+        if (pbVar8 >= local_250 + 3) {
+          *pbVar8 = pbVar8[-3];
+          pbVar8[1] = pbVar8[-2];
+          pbVar8[2] = pbVar8[-1];
+        }
         pbVar8 = pbVar8 + 3;
         uVar16 = uVar16 + 3;
         break;
       case 0x3c:
-        *pbVar8 = pbVar8[-6];
-        pbVar8[1] = pbVar8[-5];
+        if (pbVar8 >= local_250 + 6) {
+          *pbVar8 = pbVar8[-6];
+          pbVar8[1] = pbVar8[-5];
+        }
         pbVar8 = pbVar8 + 2;
         uVar16 = uVar16 + 2;
         break;
       case 0x3f:
-        *pbVar8 = pbVar8[-6];
-        pbVar8[1] = pbVar8[-5];
-        pbVar8[2] = pbVar8[-4];
+        if (pbVar8 >= local_250 + 6) {
+          *pbVar8 = pbVar8[-6];
+          pbVar8[1] = pbVar8[-5];
+          pbVar8[2] = pbVar8[-4];
+        }
         pbVar8 = pbVar8 + 3;
         uVar16 = uVar16 + 3;
         break;
@@ -127,16 +136,20 @@ void decode_bayer_pattern_to_sram(uint32_t param_1,byte *param_2,int param_3,uin
         uVar16 = uVar16 + 3;
         break;
       case 0xc3:
-        pbVar10 = pbVar8 + -6;
-        iVar12 = 1;
-        do {
-          *pbVar8 = *pbVar10;
-          pbVar8[1] = pbVar10[1];
-          pbVar8[2] = pbVar10[2];
-          pbVar8 = pbVar8 + 3;
-          iVar12 = iVar12 + -1;
-          pbVar10 = pbVar10 + 3;
-        } while (-1 < iVar12);
+        if (pbVar8 >= local_250 + 6) {
+          pbVar10 = pbVar8 + -6;
+          iVar12 = 1;
+          do {
+            *pbVar8 = *pbVar10;
+            pbVar8[1] = pbVar10[1];
+            pbVar8[2] = pbVar10[2];
+            pbVar8 = pbVar8 + 3;
+            iVar12 = iVar12 + -1;
+            pbVar10 = pbVar10 + 3;
+          } while (-1 < iVar12);
+        } else {
+          pbVar8 = pbVar8 + 6;
+        }
         uVar16 = uVar16 + 6;
         break;
       case 0xcc:
@@ -147,16 +160,20 @@ void decode_bayer_pattern_to_sram(uint32_t param_1,byte *param_2,int param_3,uin
         uVar16 = uVar16 + 3;
         break;
       case 0xcf:
-        pbVar10 = pbVar8 + -6;
-        iVar12 = 1;
-        do {
-          *pbVar8 = *pbVar10;
-          pbVar8[1] = pbVar10[1];
-          pbVar8[2] = pbVar10[2];
-          pbVar8 = pbVar8 + 3;
-          iVar12 = iVar12 + -1;
-          pbVar10 = pbVar10 + 3;
-        } while (-1 < iVar12);
+        if (pbVar8 >= local_250 + 6) {
+          pbVar10 = pbVar8 + -6;
+          iVar12 = 1;
+          do {
+            *pbVar8 = *pbVar10;
+            pbVar8[1] = pbVar10[1];
+            pbVar8[2] = pbVar10[2];
+            pbVar8 = pbVar8 + 3;
+            iVar12 = iVar12 + -1;
+            pbVar10 = pbVar10 + 3;
+          } while (-1 < iVar12);
+        } else {
+          pbVar8 = pbVar8 + 6;
+        }
         uVar16 = uVar16 + 6;
         break;
       case 0xf0:
@@ -178,17 +195,21 @@ void decode_bayer_pattern_to_sram(uint32_t param_1,byte *param_2,int param_3,uin
         uVar16 = uVar16 + 2;
         break;
       case 0xff:
-        pbVar10 = pbVar8 + -6;
-        iVar12 = 2;
-        do {
-          *pbVar8 = *pbVar10;
-          pbVar8[1] = pbVar10[1];
-          pbVar8[2] = pbVar10[2];
-          pbVar8[3] = pbVar10[3];
-          pbVar8 = pbVar8 + 4;
-          iVar12 = iVar12 + -1;
-          pbVar10 = pbVar10 + 4;
-        } while (-1 < iVar12);
+        if (pbVar8 >= local_250 + 6) {
+          pbVar10 = pbVar8 + -6;
+          iVar12 = 2;
+          do {
+            *pbVar8 = *pbVar10;
+            pbVar8[1] = pbVar10[1];
+            pbVar8[2] = pbVar10[2];
+            pbVar8[3] = pbVar10[3];
+            pbVar8 = pbVar8 + 4;
+            iVar12 = iVar12 + -1;
+            pbVar10 = pbVar10 + 4;
+          } while (-1 < iVar12);
+        } else {
+          pbVar8 = pbVar8 + 12;
+        }
         uVar16 = uVar16 + 0xc;
         break;
       default:

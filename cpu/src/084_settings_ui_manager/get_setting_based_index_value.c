@@ -36,7 +36,7 @@ uint32_t get_setting_based_index_value(cls_10597840 *param_1,int param_2)
     if (bRam1059783d == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_10[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_10[iVar2]; }
   }
   return uVar1;
 }

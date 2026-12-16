@@ -35,7 +35,7 @@ uint32_t map_setting_to_state_id(cls_10599a88 *param_1,int param_2)
     if (bRam10599a85 == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_18[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_18[iVar2]; }
   }
   else if (param_2 == 0x1830015) {
     auStack_18[2] = 0x1830017;
@@ -48,7 +48,7 @@ uint32_t map_setting_to_state_id(cls_10599a88 *param_1,int param_2)
     if (bRam10599a85 == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_18[iVar2 + 2];
+    if (iVar2 != 0xff) { uVar1 = auStack_18[iVar2 + 2]; }
   }
   return uVar1;
 }

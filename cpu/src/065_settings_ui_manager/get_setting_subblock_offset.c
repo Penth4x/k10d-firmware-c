@@ -48,7 +48,7 @@ uint32_t get_setting_subblock_offset(cls_10595d4c *param_1,int param_2)
     if (bRam10595d48 == uVar3) {
       iVar2 = 4;
     }
-    uVar1 = auStack_1c[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_1c[iVar2]; }
   }
   return uVar1;
 }

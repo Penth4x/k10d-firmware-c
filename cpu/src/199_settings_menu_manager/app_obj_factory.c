@@ -27,7 +27,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   int off;
   int count;
   uint32_t ctor_ret;
-  void *saved_r5;
   uint type_id;
   uint32_t free_flag;
   void *tmp_a;
@@ -74,7 +73,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
       tmp_b = (void *)0x0;
       swap_first_word_and_call(scratch_buf,obj_fields);
       desc_w1 = desc[1];
-      tmp_c = saved_r5;
       entry = (uint *)0x0;
     } while (obj_fields[0] != desc_w1);
   }

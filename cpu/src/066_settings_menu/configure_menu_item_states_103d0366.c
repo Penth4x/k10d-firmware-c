@@ -65,7 +65,7 @@ uint configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
     if (bRam10595e72 == uVar4) {
       iVar2 = 2;
     }
-    uVar4 = auStack_3c[iVar2];
+    if (iVar2 != 0xff) { uVar4 = auStack_3c[iVar2]; }
     iVar2 = menu_item_register((int)param_1->field_0x0,0x192001e);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
     iVar2 = menu_item_register((int)param_1->field_0x0,0x192001d);
