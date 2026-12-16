@@ -1,0 +1,391 @@
+#!/usr/bin/env python3
+"""check_access_widths_gate.py -- HARD gate guard for binary-vs-stock access-width mismatches.
+
+Zero-allowlist check on stock FWDC162B.BIN vs compiled candidate ELF (resolving __abi_body
+and exact symbol sizes via nm -S, with basic-block-local imm + rel offset tracking):
+  1. [SOURCE_SPLIT_32BIT_FIELD] No `<< 16) | (uint16_t)` split-field 32-bit reads over
+     narrower uint8_t struct members (e.g., dispatch_mode_change_event_103a6390,
+     cls_105a023c_new).
+  2. [BINARY_MMIO_RAM_ABS_WIDTH] Zero width mismatches on non-ROM absolute addresses
+     (MMIO / on-chip I/O / SDRAM).
+  3. [BINARY_WIDER_ST_OVERWRITE] No non-RTOS function (without dynamic mul-scaled bases)
+     may emit a disjoint wider store at offset O covering bytes [O, O+W_cand) that stock
+     never wrote (catches big-endian overwrites like dispatch_event_by_id_104130aa +0x14fc,
+     init_object_with_two_ids_1039ff4c +0x4, register_menu_item_state +0xc,
+     set_flag_and_dispatch_state +0xc).
+  4. [BINARY_WIDER_LD_MISMATCH] No non-RTOS function may emit a disjoint wider load at
+     offset O where stock only read a single narrow field (not GCC multi-byte load-merging
+     of >=2 adjacent bytes in [O, O+W_cand)), nor replace stock's unaligned-safe two-halfword
+     lduh pair (O and O+2 -> 32-bit ld) with a 4-byte ld.
+  5. [BINARY_NARROWER_FIELD_LD] No non-RTOS function may emit a disjoint narrower 1-byte
+     load at offset O >= 0x10 where stock only does a 2-byte lduh (catches big-endian
+     high-byte truncation like compute_and_dispatch_pixel_offset +0x14/+0x26).
+
+Exit 0 on PASS, 1 on any violation or missing required input.
+"""
+import argparse
+import collections
+import glob
+import os
+import re
+import struct
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import frdis  # noqa: E402
+
+BR_RE = re.compile(r"^(b(?:ra|eq|ne|c|nc|n|p|v|nv|lt|ge|le|gt|ls|hi))(:d)?[:\s]+0x([0-9a-fA-F]+)")
+LDI = re.compile(r"^ldi:(?:8|20|32)\s+#(-?0x[0-9a-fA-F]+|-?\d+),(r\d+)$")
+MOV = re.compile(r"^mov\s+(r\d+),(r\d+)$")
+ADD_IMM = re.compile(r"^(?:add|addn|add2)\s+#(-?0x[0-9a-fA-F]+|-?\d+),(r\d+)$")
+ADD_REG = re.compile(r"^(?:add|addn)\s+(r\d+),(r\d+)$")
+LD_IDX = re.compile(r"^(ld|lduh|ldub)\s+@\(r13,(r\d+)\),(r\d+)$")
+ST_IDX = re.compile(r"^(st|sth|stb)\s+(r\d+),@\(r13,(r\d+)\)$")
+LD_REG = re.compile(r"^(ld|lduh|ldub)\s+@(r\d+),(r\d+)$")
+ST_REG = re.compile(r"^(st|sth|stb)\s+(r\d+),@(r\d+)$")
+DMOV = re.compile(r"^(dmov|dmovh|dmovb)\s+(?:@(0x[0-9a-fA-F]+),r13|r13,@(0x[0-9a-fA-F]+))$")
+W = {"ld": 4, "st": 4, "dmov": 4, "lduh": 2, "sth": 2, "dmovh": 2, "ldub": 1, "stb": 1, "dmovb": 1}
+
+
+def load_elf_code(elf_path: str, nm_bin: str):
+    nm = subprocess.check_output([nm_bin, "-S", "--defined-only", elf_path], text=True)
+    syms = {}
+    for line in nm.splitlines():
+        parts = line.split()
+        if len(parts) == 4 and parts[2] in ("T", "t"):
+            addr, sz, name = int(parts[0], 16), int(parts[1], 16), parts[3]
+            syms[name] = (addr, sz)
+            if name.startswith("_"):
+                syms[name[1:]] = (addr, sz)
+    data = open(elf_path, "rb").read()
+    shoff = struct.unpack(">I", data[32:36])[0]
+    shentsize, shnum = struct.unpack(">HH", data[46:50])
+    segs = []
+    for i in range(shnum):
+        off = shoff + i * shentsize
+        _, sh_type, sh_flags, sh_addr, sh_offset, sh_size = struct.unpack(
+            ">IIIIII", data[off : off + 24]
+        )
+        if sh_type == 1 and (sh_flags & 2) and sh_size > 0:
+            segs.append((sh_addr, sh_addr + sh_size, sh_offset))
+    return syms, data, segs
+
+
+def read_seg(data: bytes, segs, va: int, sz: int):
+    if sz <= 0:
+        return None
+    for s, e, off in segs:
+        if s <= va and va + sz <= e:
+            return data[off + (va - s) : off + (va - s) + sz]
+    return None
+
+
+def scan_widths(buf: bytes, va: int):
+    frdis.FW = buf
+    frdis.BASE = va
+    insns = []
+    targets = set()
+    has_mul = False
+    pc = va
+    end = va + len(buf)
+    while pc + 2 <= end:
+        try:
+            t, step = frdis.dis1(pc)
+        except Exception:
+            break
+        if step <= 0:
+            step = 2
+        if pc + step > end:
+            break
+        t = re.sub(r" <[^>]*>", "", t).strip()
+        if t.startswith(("mul ", "mulu ", "mulh ", "muluh ")):
+            has_mul = True
+        bm = BR_RE.match(t)
+        if bm:
+            targets.add(int(bm.group(3), 16))
+        insns.append((pc, t))
+        pc += step
+
+    val = {}
+    out = collections.defaultdict(set)
+    in_delay = False
+    for cur_pc, t in insns:
+        if cur_pc in targets and not in_delay:
+            val.clear()
+        op = t.split()[0].split(":")[0]
+        is_delayed = ":d" in t.split()[0]
+        if op == "call":
+            if not is_delayed:
+                for r in ("r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r12", "r13"):
+                    val.pop(r, None)
+            in_delay = is_delayed
+            continue
+        if in_delay:
+            in_delay = False
+        if op in (
+            "bra", "beq", "bne", "bc", "bnc", "bn", "bp", "bv", "bnv",
+            "blt", "bge", "ble", "bgt", "bls", "bhi", "jmp", "ret", "reti",
+        ):
+            in_delay = is_delayed
+            if op in ("bra", "jmp", "ret", "reti") and not is_delayed:
+                val.clear()
+            continue
+        m = LDI.match(t)
+        if m:
+            val[m.group(2)] = ("imm", int(m.group(1), 0))
+            continue
+        m = MOV.match(t)
+        if m:
+            s, d = m.group(1), m.group(2)
+            val[d] = val[s] if s in val else ("rel", s, 0)
+            continue
+        m = ADD_IMM.match(t)
+        if m:
+            k, r = int(m.group(1), 0), m.group(2)
+            if r in val:
+                val[r] = (
+                    ("imm", (val[r][1] + k) & 0xFFFFFFFF)
+                    if val[r][0] == "imm"
+                    else ("rel", val[r][1], val[r][2] + k)
+                )
+            elif r not in ("r14", "r15"):
+                val[r] = ("rel", r, k)
+            continue
+        m = ADD_REG.match(t)
+        if m:
+            s, d = m.group(1), m.group(2)
+            vs, vd = val.get(s), val.get(d)
+            if vd and vd[0] == "imm" and (not vs or vs[0] == "rel") and s not in ("r14", "r15"):
+                val[d] = ("rel", vs[1] if vs else s, (vs[2] if vs else 0) + vd[1])
+            elif vs and vs[0] == "imm" and (not vd or vd[0] == "rel") and d not in ("r14", "r15"):
+                val[d] = ("rel", vd[1] if vd else d, (vd[2] if vd else 0) + vs[1])
+            else:
+                val.pop(d, None)
+            continue
+
+        def record(d_dir, w, base, idx_imm=None):
+            if base in ("r14", "r15"):
+                return
+            vb = val.get(base)
+            if idx_imm is not None:
+                if vb and vb[0] == "imm" and vb[1] >= 0x1000:
+                    out[(d_dir, ("abs", (vb[1] + idx_imm) & 0xFFFFFFFF))].add(w)
+                elif vb and vb[0] == "rel" and vb[1] not in ("r14", "r15") and (vb[2] + idx_imm) > 0:
+                    out[(d_dir, ("off", vb[2] + idx_imm))].add(w)
+                elif idx_imm > 0:
+                    out[(d_dir, ("off", idx_imm))].add(w)
+            else:
+                if vb and vb[0] == "imm" and vb[1] >= 0x1000:
+                    out[(d_dir, ("abs", vb[1]))].add(w)
+                elif vb and vb[0] == "rel" and vb[1] not in ("r14", "r15") and vb[2] > 0:
+                    out[(d_dir, ("off", vb[2]))].add(w)
+
+        m = LD_IDX.match(t)
+        if m:
+            v13 = val.get("r13")
+            if v13 and v13[0] == "imm":
+                record("ld", W[m.group(1)], m.group(2), v13[1])
+            val.pop(m.group(3), None)
+            continue
+        m = ST_IDX.match(t)
+        if m:
+            v13 = val.get("r13")
+            if v13 and v13[0] == "imm":
+                record("st", W[m.group(1)], m.group(3), v13[1])
+            continue
+        m = LD_REG.match(t)
+        if m:
+            record("ld", W[m.group(1)], m.group(2), None)
+            val.pop(m.group(3), None)
+            continue
+        m = ST_REG.match(t)
+        if m:
+            record("st", W[m.group(1)], m.group(3), None)
+            continue
+        m = DMOV.match(t)
+        if m:
+            w = W[m.group(1)]
+            if m.group(2):
+                out[("ld", ("abs", int(m.group(2), 16)))].add(w)
+                val.pop("r13", None)
+            else:
+                out[("st", ("abs", int(m.group(3), 16)))].add(w)
+            continue
+        if "," in t:
+            val.pop(t.rsplit(",", 1)[1].strip(), None)
+    has_lsl16 = any("lsl #16," in t for _, t in insns)
+    return out, has_mul, has_lsl16
+
+
+def check_source_split_fields(root: str):
+    errs = []
+    for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
+        t = open(p, errors="replace").read()
+        if "<< 16) | (uint16_t)" in t:
+            errs.append(
+                (
+                    "SOURCE_SPLIT_32BIT_FIELD",
+                    os.path.relpath(p, root),
+                    "split 32-bit field read `<< 16) | (uint16_t)` over struct members",
+                )
+            )
+    return errs
+
+
+def check_binary(root: str, elf_path: str, stock_path: str, nm_bin: str):
+    errs = []
+    stock_bin = open(stock_path, "rb").read()
+    extents = []
+    ext_p = os.path.join(root, "scripts", "data", "cpu_code_extents.tsv")
+    if os.path.isfile(ext_p):
+        for line in open(ext_p):
+            parts = line.strip().split("\t")
+            if len(parts) >= 2 and parts[0].startswith("0x"):
+                extents.append((int(parts[0], 16), int(parts[1], 16)))
+
+    va_list = []
+    for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
+        head = open(p, errors="replace").read(400)
+        m = re.search(r"@k10d\s+(\S+)\s+@\s+0x([0-9a-fA-F]+)", head)
+        if m:
+            va_list.append((int(m.group(2), 16), m.group(1), os.path.relpath(p, root)))
+    va_list.sort()
+
+    syms, elf_data, segs = load_elf_code(elf_path, nm_bin)
+    checked = 0
+    for idx, (va, sym, rel) in enumerate(va_list):
+        if rel.startswith("cpu/src/000_rtos_kernel"):
+            continue
+        next_va = va_list[idx + 1][0] if idx + 1 < len(va_list) else va + 0x400
+        end = min(next_va, va + 0x4000)
+        for es, ee in extents:
+            if es <= va < ee:
+                end = min(end, ee)
+                break
+        sz = max(0, end - va)
+        if sz <= 0:
+            continue
+        c_entry = syms.get(sym + "__abi_body", syms.get(sym))
+        if not c_entry:
+            continue
+        off = va - 0x10000000
+        if off < 0 or off + sz > len(stock_bin):
+            continue
+        cb = read_seg(elf_data, segs, c_entry[0], c_entry[1])
+        if not cb:
+            continue
+        checked += 1
+        sw, s_mul, s_lsl16 = scan_widths(stock_bin[off : off + sz], va)
+        cw, c_mul, _ = scan_widths(cb, c_entry[0])
+
+        s_written = set()
+        s_read = set()
+        for (d, key), ws in sw.items():
+            if key[0] == "off":
+                for w in ws:
+                    for b in range(w):
+                        (s_written if d == "st" else s_read).add(key[1] + b)
+
+        for k in sorted(set(sw) & set(cw)):
+            d, key = k
+            sset, cset = sw[k], cw[k]
+            if sset == cset:
+                continue
+
+            # (2) Non-ROM absolute addresses
+            if key[0] == "abs":
+                addr = key[1]
+                if not (0x10000000 <= addr < 0x11000000):
+                    errs.append(
+                        (
+                            "BINARY_MMIO_RAM_ABS_WIDTH",
+                            rel,
+                            f"0x{va:08x} {d} @0x{addr:08x} stock={sorted(sset)} cand={sorted(cset)}",
+                        )
+                    )
+                continue
+
+            offset = key[1]
+
+            # (3) Disjoint WIDER-ST overwriting bytes stock never wrote (non-mul base)
+            if d == "st" and max(cset) > max(sset) and not (sset & cset) and not s_mul:
+                missing = [offset + b for b in range(max(cset)) if (offset + b) not in s_written]
+                if missing:
+                    errs.append(
+                        (
+                            "BINARY_WIDER_ST_OVERWRITE",
+                            rel,
+                            f"0x{va:08x} st +0x{offset:x} stock={sorted(sset)} cand={sorted(cset)} uncovered={[hex(x) for x in missing]}",
+                        )
+                    )
+
+            # (4) Disjoint WIDER-LD: either single-byte field widened to 4B (not multi-byte load merge)
+            #     or unaligned-safe halfword pair (O & O+2 -> 4B ld) widened on large/aligned offset
+            if d == "ld" and max(cset) > max(sset) and not (sset & cset):
+                s_bytes_in_span = [offset + b for b in range(max(cset)) if (offset + b) in s_read]
+                if max(sset) == 1 and max(cset) == 4 and len(s_bytes_in_span) == 1 and offset >= 0x100:
+                    errs.append(
+                        (
+                            "BINARY_WIDER_LD_MISMATCH",
+                            rel,
+                            f"0x{va:08x} ld +0x{offset:x} stock={sorted(sset)} cand={sorted(cset)} (single-byte field read as 32-bit)",
+                        )
+                    )
+                elif s_lsl16 and not s_mul and sset == {2} and cset == {4} and (offset + 2) in s_read and (offset + 2) not in {
+                    o for (dd, kk) in cw if dd == "ld" and kk[0] == "off" for o in (kk[1],)
+                }:
+                    errs.append(
+                        (
+                            "BINARY_WIDER_LD_MISMATCH",
+                            rel,
+                            f"0x{va:08x} ld +0x{offset:x} stock=2+2(+0x{offset+2:x}) cand=4 (unaligned-safe halfword pair widened to 32-bit ld)",
+                        )
+                    )
+
+            # (5) Disjoint NARROWER-LD: stock 2-byte lduh -> cand 1-byte ldub on struct field >= 0x10
+            if d == "ld" and sset == {2} and cset == {1} and offset >= 0x10:
+                errs.append(
+                    (
+                        "BINARY_NARROWER_FIELD_LD",
+                        rel,
+                        f"0x{va:08x} ld +0x{offset:x} stock=[2] cand=[1] (big-endian high-byte truncation)",
+                    )
+                )
+
+    return errs, checked
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--elf", required=True)
+    ap.add_argument("--stock", default="/home/memorai/k10d-re/FWDC162B.BIN")
+    ap.add_argument("--nm", default="/home/memorai/fr30-toolchain/bin/fr30-elf-nm")
+    args = ap.parse_args()
+
+    if not os.path.isfile(args.elf):
+        print(f"FAIL: ELF missing: {args.elf}", file=sys.stderr)
+        return 1
+    if not os.path.isfile(args.stock):
+        print(f"FAIL: stock binary missing: {args.stock}", file=sys.stderr)
+        return 1
+
+    errs = []
+    errs.extend(check_source_split_fields(args.root))
+    bin_errs, checked = check_binary(args.root, args.elf, args.stock, args.nm)
+    errs.extend(bin_errs)
+
+    for tag, path, detail in errs:
+        print(f"  [{tag}] {path}: {detail}")
+    print(
+        f"check_access_widths_gate: {len(errs)} violation(s) "
+        f"(checked {checked} binary functions vs stock)"
+    )
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
