@@ -23,15 +23,10 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
   short sVar1;
   uint16_t uVar2;
   uint16_t uVar3;
-  code *pcVar4;
+  vfn_menu_rect_t pcVar4;
   int iVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
-  uint8_t *puVar7;
-  uint8_t auStack_14 [8];
   
-  puVar7 = auStack_14;
-  puVar6 = auStack_14;
   param_1->field_0x18 = param_2;
   if (param_2 == 0x18e0011) {
     set_exposure_mode_state(param_1,param_1->field_0x22);
@@ -39,11 +34,9 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
     iVar5 = menu_item_register((int)param_1->field_0x0,0x18e005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
-    pcVar4 = *(code **)(*(int *)(iVar5 + 0xc) + 0xf4);
+    pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar5 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar5 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar6 + 2) = 0xc;
-    *(uint16_t *)(puVar6 + 6) = 0xc;
-    (*pcVar4)(sVar1 + iVar5,0x10,uVar2,uVar3);
+    pcVar4(sVar1 + iVar5,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
     forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
     iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18e0012);
@@ -55,11 +48,9 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
     iVar5 = menu_item_register((int)param_1->field_0x0,0x18e005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
-    pcVar4 = *(code **)(*(int *)(iVar5 + 0xc) + 0xf4);
+    pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar5 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar5 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar7 + 2) = 0xc;
-    *(uint16_t *)(puVar7 + 6) = 0xc;
-    (*pcVar4)(sVar1 + iVar5,0x10,uVar2,uVar3);
+    pcVar4(sVar1 + iVar5,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
     forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
     iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18e0012);

@@ -41,6 +41,8 @@ typedef uint64_t uint5, uint6, uint7;
 /* Ghidra's `code` is a function type. Params are unspecified because the
  * decompiler doesn't know indirect-call targets' prototypes. */
 typedef uint32_t code();
+/* Typed vtable slot +0xf4 (dispatch_three_virtual_calls_10494a7a): args 5 & 6 are uint16_t stack params (stock lduh). */
+typedef void (*vfn_menu_rect_t)(int, uint32_t, uint32_t, uint32_t, uint16_t, uint16_t);
 /* A call site that passes fewer arguments than the callee reads: the callee sees
  * whatever the caller left in that argument register (r4..r7). Explicit in the source,
  * not a literal 0: every placeholder marks a value still to be recovered from stock.

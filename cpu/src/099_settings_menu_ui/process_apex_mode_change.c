@@ -25,20 +25,18 @@ cls_1059dd24 * process_apex_mode_change(cls_1059dd24 *param_1,int param_2)
   short sVar1;
   uint16_t uVar2;
   char cVar3;
-  code *pcVar4;
+  vfn_menu_rect_t pcVar4;
   uint32_t uVar5;
   int iVar6;
   cls_1059dd24 *pcVar7;
   int iVar8;
   uintptr_t sp;
-  uint8_t *puVar9;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_20[8];
     uint8_t pad_0_[14];
     ushort uStack_a;
   } frame_;
-  puVar9 = frame_.auStack_20;
   get_or_create_singleton_object_104fb12e();
   if (iRam8001d16c == 0) {
     iRam8001d16c = 1;
@@ -135,11 +133,9 @@ LAB_10423b02:
       if ((int)*(short *)(iVar6 + 0x1059dcf0/*ROM*/) == *(int *)&param_1->field_0x24) {
         iVar6 = menu_item_register((int)param_1->field_0x0,0x1bf0011);
         uVar2 = *(uint16_t *)(iVar8 * 2 + -0x7ffe2ecc);
-        pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
+        pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar6 + 0xc) + 0xf4);
         sVar1 = *(short *)(*(int *)(iVar6 + 0xc) + 0xf0);
-        *(uint16_t *)(puVar9 + 2) = 0x18;
-        *(uint16_t *)(puVar9 + 6) = 0x30;
-        (*pcVar4)(sVar1 + iVar6,2,uVar2,0x120);
+        pcVar4(sVar1 + iVar6,2,uVar2,0x120,(uint16_t)(0x18),(uint16_t)(0x30));
         (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
         break;
       }

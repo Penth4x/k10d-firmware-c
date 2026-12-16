@@ -23,7 +23,7 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
   short sVar1;
   uint16_t uVar2;
   uint16_t uVar3;
-  code *pcVar4;
+  vfn_menu_rect_t pcVar4;
   uint32_t uVar5;
   int iVar6;
   uint32_t uVar7;
@@ -87,11 +87,9 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
     iVar6 = menu_item_register((int)param_1->field_0x0,0x18f005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
-    pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
+    pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar6 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar6 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar10 + 2) = 0xc;
-    *(uint16_t *)(puVar10 + 6) = 0xc;
-    (*pcVar4)(sVar1 + iVar6,0x10,uVar2,uVar3);
+    pcVar4(sVar1 + iVar6,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
     forward_two_args_to_helper_10493bf8((int *)(iVar6),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
@@ -102,11 +100,9 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
     iVar6 = menu_item_register((int)param_1->field_0x0,0x18f005b);
     uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
     uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
-    pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
+    pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar6 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar6 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar10 + 2) = 0xc;
-    *(uint16_t *)(puVar10 + 6) = 0xc;
-    (*pcVar4)(sVar1 + iVar6,0x10,uVar2,uVar3);
+    pcVar4(sVar1 + iVar6,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
     forward_two_args_to_helper_10493bf8((int *)(iVar6),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);

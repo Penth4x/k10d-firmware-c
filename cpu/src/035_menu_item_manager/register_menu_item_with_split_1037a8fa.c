@@ -23,14 +23,13 @@ void register_menu_item_with_split_1037a8fa(int param_1)
   uint uVar2;
   uint uVar3;
   uint16_t uVar4;
-  code *pcVar5;
+  vfn_menu_rect_t pcVar5;
   int iVar6;
   uint uVar7;
   uint uVar8;
   uint32_t uVar9;
   int iVar10;
   uintptr_t sp;
-  uint8_t *puVar11;
   /* stock frame offsets 0x60..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_60[8];
@@ -38,7 +37,6 @@ void register_menu_item_with_split_1037a8fa(int param_1)
     uint32_t auStack_28[2];
     uint32_t auStack_20[6];
   } frame_;
-  puVar11 = frame_.auStack_60;
   iVar6 = menu_item_register(param_1,0x3010089);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,1);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[3].fn)
@@ -56,31 +54,25 @@ void register_menu_item_with_split_1037a8fa(int param_1)
   uVar7 = uVar7 & 0xffff;
   uVar4 = (uint16_t)uVar9;
   if ((uVar2 & 0xffff) != 0) {
-    pcVar5 = *(code **)(*(int *)(iVar10 + 0xc) + 0xf4);
+    pcVar5 = *(vfn_menu_rect_t *)(*(int *)(iVar10 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar10 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar11 + 2) = uVar4;
-    *(short *)(puVar11 + 6) = (short)uVar2;
-    (*pcVar5)(sVar1 + iVar10,0,uVar7,uVar8 & 0xffff);
+    pcVar5(sVar1 + iVar10,0,uVar7,uVar8 & 0xffff,(uint16_t)(uVar4),(uint16_t)((short)uVar2));
     (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,1);
   }
   iVar10 = menu_item_register(param_1,0x301008b);
   uVar8 = (uVar8 & 0xffff) + (uVar2 & 0xffff) & 0xffff;
   if ((uVar3 & 0xffff) != 0) {
-    pcVar5 = *(code **)(*(int *)(iVar10 + 0xc) + 0xf4);
+    pcVar5 = *(vfn_menu_rect_t *)(*(int *)(iVar10 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar10 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar11 + 2) = uVar4;
-    *(short *)(puVar11 + 6) = (short)uVar3;
-    (*pcVar5)(sVar1 + iVar10,0x19,uVar7,uVar8);
+    pcVar5(sVar1 + iVar10,0x19,uVar7,uVar8,(uint16_t)(uVar4),(uint16_t)((short)uVar3));
     (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,1);
   }
   iVar10 = menu_item_register(param_1,0x301008c);
   uVar2 = iVar6 - (uVar2 + uVar3);
   if ((uVar2 & 0xffff) != 0) {
     sVar1 = *(short *)(*(int *)(iVar10 + 0xc) + 0xf0);
-    pcVar5 = *(code **)(*(int *)(iVar10 + 0xc) + 0xf4);
-    *(uint16_t *)(puVar11 + 2) = uVar4;
-    *(short *)(puVar11 + 6) = (short)uVar2;
-    (*pcVar5)(sVar1 + iVar10,0,uVar7,uVar8 + (uVar3 & 0xffff) & 0xffff);
+    pcVar5 = *(vfn_menu_rect_t *)(*(int *)(iVar10 + 0xc) + 0xf4);
+    pcVar5(sVar1 + iVar10,0,uVar7,uVar8 + (uVar3 & 0xffff) & 0xffff,(uint16_t)(uVar4),(uint16_t)((short)uVar2));
     (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,1);
   }
   free_heap_if_flagged_1045c402(frame_.auStack_20,2);
