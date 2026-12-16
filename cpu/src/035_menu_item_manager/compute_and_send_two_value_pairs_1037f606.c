@@ -39,7 +39,7 @@ void compute_and_send_two_value_pairs_1037f606(cls_10558da4 *menu_mgr)
   uint32_t buf_a [2];
   uint32_t buf_b [2];
   uint8_t buf_a2 [8];
-  uint8_t buf_b2 [4];
+  uint8_t buf_b2 [8];
   iVar3 = menu_item_register((int)menu_mgr,0x307001b);
   iVar4 = menu_item_register((int)menu_mgr,0x307001c);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
