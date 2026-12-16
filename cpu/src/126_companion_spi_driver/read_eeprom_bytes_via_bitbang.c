@@ -26,7 +26,7 @@ uint32_t read_eeprom_bytes_via_bitbang(int param_1,uint8_t *param_2)
   int iVar2;
   uint8_t uVar3;
   uint32_t uVar4;
-  int iStack_c;
+  volatile int iStack_c;
   
   uVar4 = 0;
   call_two_helpers_on_field_10444b5e(param_1,0x1b);

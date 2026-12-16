@@ -17,6 +17,6 @@
 void clear_bit_at_offset_0x1c(int param_1)
 
 {
-  **(byte **)(param_1 + 0x1c) = **(byte **)(param_1 + 0x1c) & 0xef;
+  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) & 0xef;
   return;
 }

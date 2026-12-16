@@ -14,7 +14,7 @@ uint32_t check_flag_match_in_array(void *param_1,uint *param_2,uint param_3,uint
   uVar1 = 0;
   if (param_5 != 0) {
     do {
-      if ((param_3 & param_4) == (*param_2 & param_4)) {
+      if ((param_3 & param_4) == (*(const volatile uint *)param_2 & param_4)) {
         return 1;
       }
       uVar1 = uVar1 + 1;

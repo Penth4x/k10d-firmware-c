@@ -9,6 +9,6 @@
 void set_bit4_in_object_field(int param_1)
 
 {
-  **(byte **)(param_1 + 0x1c) = **(byte **)(param_1 + 0x1c) | 0x10;
+  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) | 0x10;
   return;
 }

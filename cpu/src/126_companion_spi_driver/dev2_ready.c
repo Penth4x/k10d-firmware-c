@@ -17,5 +17,5 @@
 bool dev2_ready(int param_1)
 
 {
-  return (**(byte **)(param_1 + 0x1c) & 1) != 0;
+  return (**(volatile byte **)(param_1 + 0x1c) & 1) != 0;
 }
