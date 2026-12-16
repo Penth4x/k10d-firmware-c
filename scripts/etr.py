@@ -41,7 +41,7 @@ if not MAPF:
     _side += [a + '.map' for a in sys.argv[1:] if a.endswith('.etr') and os.path.exists(a + '.map')]
     MAPF = _side[-1] if _side else os.path.join(FWC, 'cpu', 'out', 'firmware.map')
     if _side and __name__ == '__main__': print('etr: map %s (the trace\'s own)' % MAPF, file=sys.stderr)
-CODEBASE = 0x10622400
+CODEBASE = int(os.environ.get("ETR_CODEBASE", "0x10622400"), 16)   # in-place images: 0x10000000 (every candidate address is named from its map)
 CAND_BIN = os.environ.get('ETR_CAND', os.path.join(FWC, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
 # a trace's own image sits beside its map (<trace>.map / <trace>.bin, divergence_harness.snapshot_map): read
 # code bytes (veneers) from the image the trace ran on, not from whatever the tree was rebuilt to since
