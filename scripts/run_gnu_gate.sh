@@ -42,7 +42,12 @@ echo ""
 # Step 3: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
 echo "[3/3] Running etr.py fdiff vs stock..."
 STOCK_TRACE=/home/memorai/k10d-re/traces/harness_stock_9656f98ae9.etr
-CAND_MAP="$(dirname "$BIN")/$(basename "$BIN" .BIN).map"
+CAND_ELF="$(dirname "$BIN")/firmware_gnu.elf"
+CAND_MAP="${ETR_MAP:-$(dirname "$BIN")/$(basename "$BIN" .BIN).map}"
+if [ ! -f "$CAND_MAP" ] && [ -f "$CAND_ELF" ]; then
+    echo "  Generating $CAND_MAP via elf_to_etr_map.py..."
+    python3 /home/memorai/k10d-gnu/scripts/elf_to_etr_map.py "$CAND_ELF" "$CAND_MAP"
+fi
 if [ -f "$CAND_MAP" ]; then
     ETR_MAP="$CAND_MAP" ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || echo "WARN: fdiff failed"
 else
@@ -60,12 +65,14 @@ fi
 
 echo ""
 echo "=== Gate verdict: $LABEL ==="
-if [ "$BADPC" -eq 0 ]; then
+if [ "$TRACESIZE" -eq 0 ]; then
+    echo "  FAIL: empty or missing trace.etr (boot stalled before main CPU started)"
+    exit 1
+elif [ "$BADPC" -eq 0 ]; then
     echo "  PASS: No BADPC"
 else
     echo "  FAIL: BADPC detected"
 fi
-CAND_ELF="$(dirname "$BIN")/firmware_gnu.elf"
 OBJDUMP="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}/bin/fr30-elf-objdump"
 if [ -f "$CAND_ELF" ] && [ -x "$OBJDUMP" ]; then
     FSZ_HEX=$("$OBJDUMP" -h "$CAND_ELF" | awk '$2==".flasher"{print $3}')
