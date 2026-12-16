@@ -122,7 +122,7 @@ code_r0x104d4f32:
     uVar4 = 0x12e;
   }
   else if (iVar3 == 0) {
-    uVar4 = FUN_1051db2e((int)(uVar9), (int)(0x133), (int)(__frv_reg_unset(6)));
+    uVar4 = FUN_1051db2e((int)(uVar9), (int)(0x133), (int)(param_2));
     uStack_28 = read_byte_from_rodata_table(uVar2,uVar4);
     uVar4 = 0x134;
   }
@@ -167,7 +167,7 @@ code_r0x104d4f32:
   iVar3 = FUN_1051db2e((int)(uVar9), (int)(0x160), (int)(param_2));
   param_4[0x17] = iVar3;
   if (iVar3 == 0) {
-    iStack_14 = FUN_1051db2e((int)(uVar9), (int)(0x168), (int)(__frv_reg_unset(6)));
+    iStack_14 = FUN_1051db2e((int)(uVar9), (int)(0x168), (int)(param_2));
     iStack_18 = FUN_1051db2e((int)(uVar9), (int)(0x169), (int)(param_2));
     uVar8 = 0x16a;
   }

@@ -53,7 +53,7 @@ void reset_object_subsystem_handles(int param_1,uint param_2)
     FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x30)), (int)(bVar6), (int)(0));
   }
   else {
-    FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x28)), (int)(0), (int)(__frv_reg_unset(6)));
+    FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x28)), (int)(0), (int)(0));
     FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x2c)), (int)(0), (int)(0));
     FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x30)), (int)(0), (int)(0));
   }
