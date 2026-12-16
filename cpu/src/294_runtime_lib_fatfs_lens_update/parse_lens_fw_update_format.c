@@ -29,10 +29,9 @@ uint32_t parse_lens_fw_update_format(int *param_1,int *param_2,uint32_t *param_3
   byte bVar5;
   byte *pbVar4;
   uint uVar6;
-  uint extraout_r4;
+  uint64_t d_pf;
   uint32_t uVar7;
   byte *pbVar8;
-  uint extraout_r5;
   byte *pbVar9;
   uint caller_r9;
   uint uVar10;
@@ -327,18 +326,18 @@ code_r0x10546716:
     }
     *pbStack_50 = 0;
     if (uStack_24 == 0) {
-      parse_float_string_to_fixed(local_254);
-      uStack_38 = extraout_r4;
+      d_pf = parse_float_string_to_fixed(local_254);
+      uStack_38 = (uint)(d_pf >> 32);
       if (iStack_48 != 0) {
-        uStack_38 = extraout_r4 ^ 0x80000000/*SDRAM*/;
+        uStack_38 = uStack_38 ^ 0x80000000/*SDRAM*/;
       }
       if ((uStack_28 == 0x6c) || (uStack_28 == 0x4c)) {
         *puStack_54 = uStack_38;
-        puStack_54[1] = extraout_r5;
+        puStack_54[1] = (uint)d_pf;
       }
       else {
-        uStack_34 = extraout_r5;
-        uVar6 = encode_float32_to_fixed_point(uStack_38,extraout_r5);
+        uStack_34 = (uint)d_pf;
+        uVar6 = encode_float32_to_fixed_point(uStack_38,(uint)d_pf);
         *puStack_54 = uVar6;
       }
     }

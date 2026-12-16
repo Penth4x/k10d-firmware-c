@@ -19,27 +19,18 @@ int compute_shifted_bitfield(uint32_t param_1,uint32_t *param_2,uint32_t param_3
 
 {
   uint uVar1;
-  uint32_t extraout_r4;
-  uint32_t extraout_r4_00;
-  uint extraout_r4_01;
-  uint extraout_r4_02;
-  uint extraout_r4_03;
-  uint32_t extraout_r5;
-  uint32_t extraout_r5_00;
-  uint extraout_r5_01;
-  void *extraout_r5_02;
-  uint extraout_r5_03;
+  uint64_t d1, d2, d3, d4, d5;
   uint64_t uVar2;
   
   uVar1 = return_first_word_1045c514(param_2);
-  compute_lens_fw_crc32(uVar1);
+  d1 = compute_lens_fw_crc32(uVar1);
   uVar1 = read_struct_field_at_offset_4(param_2);
-  compute_lens_fw_crc32(uVar1);
+  d2 = compute_lens_fw_crc32(uVar1);
   uVar2 = abs_uint32(param_3);
-  multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3fa00000,0);
-  uVar2 = multiply_fixed_point_values_105445a2(extraout_r4_00,extraout_r5_00,extraout_r4,extraout_r5);
-  multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,extraout_r4_01,extraout_r5_01);
-  add_two_64_bit_integers(extraout_r4_02,extraout_r5_02,0x3fe00000,0);
-  uVar1 = normalize_fixed_point_value_105448ac(extraout_r4_03,extraout_r5_03);
+  d3 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3fa00000,0);
+  uVar2 = multiply_fixed_point_values_105445a2((uint)(d2 >> 32),(uint)d2,(uint)(d1 >> 32),(uint)d1);
+  d4 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,(uint)(d3 >> 32),(uint)d3);
+  d5 = add_two_64_bit_integers((uint)(d4 >> 32),(void *)(uint)d4,0x3fe00000,0);
+  uVar1 = normalize_fixed_point_value_105448ac((uint)(d5 >> 32),(uint)d5);
   return (uVar1 & 0x7ff) << 5;
 }

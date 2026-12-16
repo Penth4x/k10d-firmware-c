@@ -14,15 +14,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint abs_uint32(uint param_1)
+uint64_t abs_uint32(uint param_1)
 
 {
-  uint extraout_r4;
   uint uVar1;
   uint uVar2;
+  uint64_t d;
   
   uVar1 = (int)param_1 >> 0x1f;
   uVar2 = uVar1 << 0x1f;
-  extraout_r4 = (uint)compute_lens_fw_crc32((param_1 ^ uVar1) - uVar1);
-  return extraout_r4 | uVar2;
+  d = compute_lens_fw_crc32((param_1 ^ uVar1) - uVar1);
+  return d | ((uint64_t)uVar2 << 32);
 }

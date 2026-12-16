@@ -17,19 +17,10 @@ ulonglong parse_float_string_to_fixed(byte *param_1)
   bool bVar2;
   bool bVar3;
   uint uVar4;
-  uint32_t extraout_r4;
-  uint extraout_r4_00;
-  uint extraout_r4_01;
-  uint extraout_r4_02;
   int iVar5;
-  uint extraout_r4_03;
   byte bVar7;
-  uint extraout_r5;
-  void *extraout_r5_00;
-  uint extraout_r5_01;
-  uint extraout_r5_02;
   int iVar6;
-  uint extraout_r5_03;
+  uint64_t d1, d2, d3;
   byte *pbVar8;
   ushort uVar9;
   int iVar10;
@@ -125,19 +116,18 @@ LAB_10546ad2:
     uVar12 = uVar12 | 1;
   }
   if (uVar4 == 0) {
-    compute_lens_fw_crc32(uVar12);
-    uStack_24 = extraout_r5_02;
-    uStack_28 = extraout_r4_02;
+    d1 = compute_lens_fw_crc32(uVar12);
+    uStack_24 = (uint32_t)d1;
+    uStack_28 = (uint32_t)(d1 >> 32);
   }
   else {
-    extraout_r4 = (uint32_t)compute_lens_fw_crc32(uVar4);
-    uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((short)((uint)extraout_r4 >> 0x10))) & ((uint64_t)0xffff)) << 16);
-    uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)((uint16_t)extraout_r4)) & ((uint64_t)0xffff)) << 0);
+    d1 = compute_lens_fw_crc32(uVar4);
+    uStack_28 = (uint32_t)(d1 >> 32);
     uStack_28 = CONCAT22(((uint16_t)((uint64_t)(uStack_28) >> 16)) + 0x200,((uint16_t)((uint64_t)(uStack_28) >> 0)));
-    compute_lens_fw_crc32(uVar12);
-    add_two_64_bit_integers(extraout_r4_00,extraout_r5_00,uStack_28,extraout_r5);
-    uStack_24 = extraout_r5_01;
-    uStack_28 = extraout_r4_01;
+    d2 = compute_lens_fw_crc32(uVar12);
+    d3 = add_two_64_bit_integers((uint)(d2 >> 32),(void *)(uint)d2,uStack_28,(uint)d1);
+    uStack_24 = (uint32_t)d3;
+    uStack_28 = (uint32_t)(d3 >> 32);
   }
   uVar12 = 0;
   if ((*param_1 == 0x65) || (*param_1 == 0x45)) {
@@ -205,11 +195,11 @@ LAB_10546bd4:
         if (0x1ff < uVar12) goto LAB_10546c8a;
         do {
           if ((uVar12 & 1) != 0) {
-            multiply_two_floats(uStack_28,uStack_24,*(uint *)(psVar11 + 2),*(uint *)(psVar11 + 4));
-            uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((short)(extraout_r4_03 >> 0x10))) & ((uint64_t)0xffff)) << 16);
+            d1 = (uint64_t)multiply_two_floats(uStack_28,uStack_24,*(uint *)(psVar11 + 2),*(uint *)(psVar11 + 4));
+            uStack_28 = (uStack_28 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)((short)((uint)(d1 >> 32) >> 0x10))) & ((uint64_t)0xffff)) << 16);
             uVar9 = ((uint16_t)((uint64_t)(uStack_28) >> 16)) + (uVar9 & 0x7ff0) + *psVar11;
-            uStack_28 = extraout_r4_03 & 0x800fffff/*SDRAM*/ | 0x3ff00000;
-            if ((0x7fef < uVar9) || (uStack_24 = extraout_r5_03, uVar9 == 0)) goto LAB_10546c8a;
+            uStack_28 = (uint32_t)(d1 >> 32) & 0x800fffff/*SDRAM*/ | 0x3ff00000;
+            if ((0x7fef < uVar9) || (uStack_24 = (uint32_t)d1, uVar9 == 0)) goto LAB_10546c8a;
           }
           uVar12 = uVar12 >> 1;
           psVar11 = psVar11 + 6;

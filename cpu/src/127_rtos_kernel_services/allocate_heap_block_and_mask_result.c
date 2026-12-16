@@ -19,13 +19,12 @@
 uint allocate_heap_block_and_mask_result(uint32_t param_1,uint32_t param_2)
 
 {
-  uint extraout_r4;
   uint uVar1;
-  uint extraout_r5;
   uint64_t uVar2;
+  uint64_t uVar3;
   
   uVar2 = abs_uint32(param_2);
-  multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3ff80000,0);
-  uVar1 = normalize_fixed_point_value_105448ac(extraout_r4,extraout_r5);
+  uVar3 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3ff80000,0);
+  uVar1 = normalize_fixed_point_value_105448ac((uint)(uVar3 >> 32),(uint)uVar3);
   return uVar1 & 0xffff;
 }

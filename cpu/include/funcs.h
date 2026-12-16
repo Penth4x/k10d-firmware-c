@@ -13079,7 +13079,7 @@ uint encode_float32_to_fixed_point(uint param_1,uint param_2);
 int normalize_fixed_point_value_105448ac(uint param_1,uint param_2);
 uint64_t convert_signed_byte_to_unsigned(uint param_1);
 int count_leading_zeros(uint param_1);
-uint abs_uint32(uint param_1);
+uint64_t abs_uint32(uint param_1);
 uint negate_signed_integer(uint param_1);
 longlong multiply_two_floats(uint param_1,uint param_2,uint param_3,uint param_4);
 ulonglong compute_float_division(uint param_1,uint param_2);
@@ -13093,7 +13093,7 @@ uint compute_modulo_10544c28(uint dividend, uint divisor);
 #include <stdlib.h>
 
 #define parse_signed_decimal_token(s) ((int)atoi((const char *)(s)))
-uint build_lens_update_packet_10544cd0(uint param_1,void *param_2);
+uint64_t build_lens_update_packet_10544cd0(uint param_1,void *param_2);
 double log10_10544eca(double x);
 #define compare_byte_arrays(a, b, n) ((int)memcmp((const void *)(a), (const void *)(b), (size_t)(n)))
 #define memcpy_bytes(d, s, n) ((void)memcpy((void *)(d), (const void *)(s), (size_t)(n)))

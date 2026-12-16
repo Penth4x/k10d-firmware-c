@@ -28,9 +28,8 @@ void process_sensor_readout_event_104ccbe0(int param_1)
   int iVar6;
   uint uVar7;
   bool bVar10;
-  uint extraout_r4;
   uint uVar8;
-  uint extraout_r5;
+  uint64_t d_tmp;
   void **ppuVar11;
   uintptr_t sp;
   int *piVar12;
@@ -214,9 +213,9 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   uVar15 = abs_uint32(uVar7 & 0xffff);
                   uVar13 = multiply_fixed_point_values_105445a2((int)((ulonglong)uVar15 >> 0x20),(int)uVar15,
                                         (int)((ulonglong)uVar13 >> 0x20),(int)uVar13);
-                  multiply_two_floats((uint)((ulonglong)uVar13 >> 0x20),(uint)uVar13,
+                  d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar13 >> 0x20),(uint)uVar13,
                                (uint)((ulonglong)uVar14 >> 0x20),(uint)uVar14);
-                  uVar7 = normalize_fixed_point_value_105448ac(extraout_r4,extraout_r5);
+                  uVar7 = normalize_fixed_point_value_105448ac((uint)(d_tmp >> 32),(uint)d_tmp);
                   uVar8 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x2c));
                   _cfg_40.auStack_24[1] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x20);
                   _cfg_40.auStack_24[2] = *(uint32_t *)(*(int *)(param_1 + 0x1e4) + 0x24);

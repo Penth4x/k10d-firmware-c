@@ -13,14 +13,7 @@ uint lookup_aperture_value_index(uint32_t aperture_code, uint numerator, int den
   uint table_index;
   uint nibble;
   uint32_t version_cmp;
-  uint extraout_r4;
-  uint extraout_r4_00;
-  uint extraout_r4_01;
-  uint32_t extraout_r5;
-  uint32_t extraout_r5_00;
-  uint32_t extraout_r5_01;
-  void *extraout_r5_02;
-  uint extraout_r5_03;
+  uint64_t d1, d2, d3, d4;
   uint64_t fixed_product;
 
   /* signed 16-bit division: (numerator * 10) / denominator, truncated to 16 bits */
@@ -71,18 +64,18 @@ uint lookup_aperture_value_index(uint32_t aperture_code, uint numerator, int den
     table_index = negate_signed_integer(denominator);
     version_cmp = compare_version_fields(quotient, table_index);
     quotient = compute_float_division(version_cmp, version_cmp);
-    convert_signed_byte_to_unsigned(quotient);
-    quotient = build_lens_update_packet_10544cd0((uint)(extraout_r4), (void *)(extraout_r5));
-    table_index = build_lens_update_packet_10544cd0(0x40000000, 0);
-    fixed_product = multiply_fixed_point_values_105445a2(quotient, extraout_r5_00,
-                                                         table_index, extraout_r5_01);
+    d1 = convert_signed_byte_to_unsigned(quotient);
+    d2 = build_lens_update_packet_10544cd0((uint)(d1 >> 32), (void *)(uint)d1);
+    d3 = build_lens_update_packet_10544cd0(0x40000000, 0);
+    fixed_product = multiply_fixed_point_values_105445a2((uint)(d2 >> 32), (uint)d2,
+                                                         (uint)(d3 >> 32), (uint)d3);
     quotient = encode_float32_to_fixed_point((uint)((ulonglong)fixed_product >> 0x20),
                                              (uint)fixed_product);
     version_cmp = compute_float_division(quotient, 0x41000000);
     quotient = multiply_fixed_point_values_10544412(version_cmp, 0x42880000);
-    convert_signed_byte_to_unsigned(quotient);
-    add_two_64_bit_integers(extraout_r4_00, extraout_r5_02, 0x3fe00000, 0);
-    quotient = normalize_fixed_point_value_105448ac(extraout_r4_01, extraout_r5_03);
+    d1 = convert_signed_byte_to_unsigned(quotient);
+    d4 = add_two_64_bit_integers((uint)(d1 >> 32), (void *)(uint)d1, 0x3fe00000, 0);
+    quotient = normalize_fixed_point_value_105448ac((uint)(d4 >> 32), (uint)d4);
     table_index = quotient & 0xff;
 
     /* clamp result to valid aperture range [0x44, 0xac] */
