@@ -36,7 +36,7 @@ void build_two_menu_lists(cls_105590b8 *menu_mgr, int entry_count)
 
   sub_obj = menu_item_register((int)menu_mgr,0x30d009a);
   menu_list_build((int *)sub_obj,
-                  (uint16_t *)((uint32_t *)&menu_mgr->field_0x54 + entry_count * 2),
+                  (uint16_t *)((uint8_t *)&menu_mgr->field_0x54 + entry_count * 2),
                   (uint8_t)4, (uint8_t)0);
   ((vtbl_entry *)(*(int *)(sub_obj + 0xc)))[1].fn(
       sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8), 1);
