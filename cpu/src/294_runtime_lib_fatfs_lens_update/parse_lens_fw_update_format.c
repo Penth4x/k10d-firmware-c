@@ -47,7 +47,6 @@ uint32_t parse_lens_fw_update_format(int *param_1,int *param_2,uint32_t *param_3
   uint uStack_40;
   uint uStack_3c;
   uint uStack_38;
-  uint uStack_34;
   uint uStack_30;
   int iStack_2c;
   uint uStack_28;
@@ -336,7 +335,6 @@ code_r0x10546716:
         puStack_54[1] = (uint)d_pf;
       }
       else {
-        uStack_34 = (uint)d_pf;
         uVar6 = encode_float32_to_fixed_point(uStack_38,(uint)d_pf);
         *puStack_54 = uVar6;
       }

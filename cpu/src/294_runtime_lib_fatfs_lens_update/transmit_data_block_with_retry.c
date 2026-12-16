@@ -24,27 +24,29 @@ int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *p
   int iVar2;
   int iVar3;
   uintptr_t sp;
-  int local_3c [3];
-  uint32_t uStack_30;
+  struct {   /* stock SP-0x3c .. SP-0x2c (local_3c+2 is 2-word entry passed to merge) */
+    int local_3c[3];
+    uint32_t uStack_30;
+  } _cfg_3c;
   uint auStack_2c[2];
   
   iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_3,1,&auStack_2c[1]);
   if (iVar1 == 0) {
-    uStack_30 = 1;
-    local_3c[2] = param_3;
-    iVar1 = merge_lens_fw_block_entry(param_1,local_3c + 2);
+    _cfg_3c.uStack_30 = 1;
+    _cfg_3c.local_3c[2] = param_3;
+    iVar1 = merge_lens_fw_block_entry(param_1,_cfg_3c.local_3c + 2);
     if (iVar1 == 0) {
-      local_3c[1] = 1;
+      _cfg_3c.local_3c[1] = 1;
       iVar3 = 2;
       do {
-        iVar1 = allocate_lens_fw_buffer_1053d612(param_1,1,local_3c);
-        if ((iVar1 != 0) || (iVar1 = dispatch_lens_update_step((int)param_1,local_3c[0],auStack_2c[1]), iVar1 != 0))
+        iVar1 = allocate_lens_fw_buffer_1053d612(param_1,1,_cfg_3c.local_3c);
+        if ((iVar1 != 0) || (iVar1 = dispatch_lens_update_step((int)param_1,_cfg_3c.local_3c[0],auStack_2c[1]), iVar1 != 0))
         goto LAB_1054262a;
-        iVar1 = compute_indexed_lookup_value((int)param_1,param_2,local_3c,&auStack_2c[0]);
+        iVar1 = compute_indexed_lookup_value((int)param_1,param_2,_cfg_3c.local_3c,&auStack_2c[0]);
         iVar2 = 0;
         if (iVar1 != 0) {
-          if (((iVar1 == -6) || (iVar1 = merge_lens_fw_block_entry(param_1,local_3c), iVar1 != 0)) ||
-             (iVar1 = dispatch_lens_update_step((int)param_1,local_3c[0],*(int *)((int)param_1 + 0x50)),
+          if (((iVar1 == -6) || (iVar1 = merge_lens_fw_block_entry(param_1,_cfg_3c.local_3c), iVar1 != 0)) ||
+             (iVar1 = dispatch_lens_update_step((int)param_1,_cfg_3c.local_3c[0],*(int *)((int)param_1 + 0x50)),
              iVar1 != 0)) goto LAB_1054262a;
           iVar2 = -0x38a;
         }
@@ -55,7 +57,7 @@ int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *p
 LAB_10542608:
         iVar1 = dispatch_lens_update_step((int)param_1,param_3,*(int *)((int)param_1 + 0x50));
         if (iVar1 == 0) {
-          *param_4 = local_3c[0];
+          *param_4 = _cfg_3c.local_3c[0];
           return 0;
         }
       }

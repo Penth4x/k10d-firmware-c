@@ -21,12 +21,15 @@
 int process_two_object_transfer(char *param_1)
 
 {
-  struct {
+  struct {   /* stock SP-0x54 .. SP-0x3c (0x18-byte RTC time struct) */
     int iStack_54;
     int iStack_50;
     int iStack_4c;
+    uint8_t pad_48[2];
     ushort uStack_46;
+    uint8_t pad_44[2];
     short sStack_42;
+    uint8_t pad_40[2];
     short sStack_3e;
   } _cfg_54;
   struct {
@@ -64,22 +67,22 @@ int process_two_object_transfer(char *param_1)
     uint8_t auStack_98[4];  /* +0x24 */
     uint8_t auStack_94[12];  /* +0x28 */
   } _cfg_bc;
-  struct {   /* stock frame layout: the callee reads past aiStack_88 */
+  struct {   /* stock SP-0x88 .. SP-0x54 (0x34 bytes, mirrors _cfg_bc) */
     int aiStack_88[2];
     uint32_t uStack_80;
+    uint uStack_7c;
+    uint uStack_78;
+    uint16_t uStack_74;
+    uint16_t uStack_72;
+    ushort uStack_70;
+    ushort uStack_6e;
+    ushort uStack_6c;
+    uint8_t uStack_6a;
+    byte bStack_69;
+    uint32_t uStack_68;
+    uint8_t auStack_64[4];
+    uint8_t auStack_60[12];
   } _cfg_88;
-  uint uStack_7c;
-  uint uStack_78;
-  uint16_t uStack_74;
-  uint16_t uStack_72;
-  ushort uStack_70;
-  ushort uStack_6e;
-  ushort uStack_6c;
-  uint8_t uStack_6a;
-  byte bStack_69;
-  uint32_t uStack_68;
-  uint8_t auStack_64 [4];
-  uint8_t auStack_60 [12];
   uint *puStack_30;
   uint uStack_2c;
   piVar6 = (int *)auStack_c0;
@@ -139,20 +142,20 @@ int process_two_object_transfer(char *param_1)
     iVar5 = FUN_10539f70((void *)(_cfg_18.pvStack_14), (uint)(_cfg_28.uStack_1c), (uint *)(_cfg_88.aiStack_88));
   }
   if (iVar5 == -0x11) {
-    if ((bStack_69 & 0x10) == 0) {
+    if ((_cfg_88.bStack_69 & 0x10) == 0) {
       iVar5 = validate_lens_fw_update_params((int)_cfg_18.pvStack_14,_cfg_88.aiStack_88);
       if (iVar5 != 0) goto LAB_10543efa;
       bVar1 = true;
     }
     else {
-      _cfg_28.uStack_1c = uStack_7c;
+      _cfg_28.uStack_1c = _cfg_88.uStack_7c;
       _cfg_88.uStack_80 = _cfg_bc.uStack_b4;
-      uStack_68 = _cfg_bc.uStack_9c;
-      copy_null_terminated_string(auStack_60,_cfg_bc.auStack_94);
-      copy_null_terminated_string(auStack_64,_cfg_bc.auStack_98);
+      _cfg_88.uStack_68 = _cfg_bc.uStack_9c;
+      copy_null_terminated_string(_cfg_88.auStack_60,_cfg_bc.auStack_94);
+      copy_null_terminated_string(_cfg_88.auStack_64,_cfg_bc.auStack_98);
       iVar5 = FUN_10539f70((void *)(_cfg_18.pvStack_14), (uint)(_cfg_28.uStack_1c), (uint *)(_cfg_88.aiStack_88));
       if (iVar5 != -0x11) goto joined_r0x10543da6;
-      if ((bStack_69 & 0x10) != 0) {
+      if ((_cfg_88.bStack_69 & 0x10) != 0) {
         iVar5 = -0x15;
         goto LAB_10543efa;
       }
@@ -167,7 +170,7 @@ joined_r0x10543da6:
   pvVar4 = _cfg_18.pvStack_14;
   uVar2 = _cfg_bc.uStack_ac;
   if (iVar5 != 0) goto LAB_10543efa;
-  if ((bVar1) && ((bStack_69 & 1) != 0)) {
+  if ((bVar1) && ((_cfg_88.bStack_69 & 1) != 0)) {
     iVar5 = -0x1e;
   }
   else {
@@ -177,17 +180,17 @@ joined_r0x10543da6:
       if ((iVar5 != 0) || (iVar5 = lens_fw_update_step_1053db22((int)_cfg_18.pvStack_14), iVar5 != 0))
       goto LAB_10543eee;
     }
-    uStack_2c = uStack_7c;
-    bStack_69 = _cfg_bc.bStack_9d;
-    uStack_74 = _cfg_bc.uStack_a8;
-    uStack_72 = _cfg_bc.uStack_a6;
+    uStack_2c = _cfg_88.uStack_7c;
+    _cfg_88.bStack_69 = _cfg_bc.bStack_9d;
+    _cfg_88.uStack_74 = _cfg_bc.uStack_a8;
+    _cfg_88.uStack_72 = _cfg_bc.uStack_a6;
     call_single_helper_1047f97e((uint32_t)(&_cfg_54.iStack_54));
-    uStack_6e = (ushort)(_cfg_54.iStack_54 / 2) | (ushort)(_cfg_54.iStack_50 << 5) | (ushort)(_cfg_54.iStack_4c << 0xb);
-    uStack_70 = (_cfg_54.sStack_42 + 1) * 0x20 | _cfg_54.uStack_46 | (_cfg_54.sStack_3e + -0x50) * 0x200;
-    uStack_6a = _cfg_bc.uStack_9e;
-    uStack_78 = _cfg_bc.uStack_ac;
-    uStack_7c = _cfg_28.uStack_20;
-    uStack_6c = uStack_70;
+    _cfg_88.uStack_6e = (ushort)(_cfg_54.iStack_54 / 2) | (ushort)(_cfg_54.iStack_50 << 5) | (ushort)(_cfg_54.iStack_4c << 0xb);
+    _cfg_88.uStack_70 = (_cfg_54.sStack_42 + 1) * 0x20 | _cfg_54.uStack_46 | (_cfg_54.sStack_3e + -0x50) * 0x200;
+    _cfg_88.uStack_6a = _cfg_bc.uStack_9e;
+    _cfg_88.uStack_78 = _cfg_bc.uStack_ac;
+    _cfg_88.uStack_7c = _cfg_28.uStack_20;
+    _cfg_88.uStack_6c = _cfg_88.uStack_70;
     iVar5 = process_buffered_data_block(_cfg_18.pvStack_14,_cfg_88.aiStack_88);
     if (((iVar5 == 0) &&
         (((!bVar1 || (uStack_2c == 0)) ||

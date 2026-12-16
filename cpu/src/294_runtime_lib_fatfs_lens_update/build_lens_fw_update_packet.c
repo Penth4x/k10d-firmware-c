@@ -19,28 +19,34 @@ void build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
 
 {
   uintptr_t sp;
-  struct {   /* stock frame layout: the callee reads past auStack_4c */
+  struct {   /* stock SP-0x4c .. SP-0x2c (0x20-byte FAT dir entry) */
     uint8_t auStack_4c[11];
     uint8_t uStack_41;
+    uint8_t pad_40[2];
+    uint16_t uStack_3e;
+    uint16_t uStack_3c;
+    uint16_t uStack_3a;
+    uint8_t pad_38[2];
+    uint16_t uStack_36;
+    uint16_t uStack_34;
+    uint8_t pad_32[6];
   } _cfg_4c;
-  uint16_t uStack_3e;
-  uint16_t uStack_3c;
-  uint16_t uStack_3a;
-  uint16_t uStack_36;
-  uint16_t uStack_34;
-  int auStack_2c[2];
-  uint uStack_20;
-  int iStack_1c;
+  struct {   /* stock SP-0x2c .. SP-0x18 (0x14-byte RTC time struct) */
+    int auStack_2c[2];
+    uint8_t pad_24[4];
+    uint uStack_20;
+    int iStack_1c;
+  } _cfg_2c;
   
   fill_byte_array(_cfg_4c.auStack_4c,0,0x20);
   memcpy_bytes(_cfg_4c.auStack_4c,param_3,0xb);
   _cfg_4c.uStack_41 = 8;
-  call_single_helper_1047f97e((uint32_t)(&auStack_2c[0]));
-  uStack_3c = (uint16_t)(((uStack_20 | (iStack_1c + 1) * 0x20) & 0xff) << 8);
-  uStack_3e = (uint16_t)(((auStack_2c[0] / 2 | auStack_2c[1] << 5) & 0xffU) << 8);
-  uStack_3a = uStack_3c;
-  uStack_36 = uStack_3e;
-  uStack_34 = uStack_3c;
+  call_single_helper_1047f97e((uint32_t)(&_cfg_2c.auStack_2c[0]));
+  _cfg_4c.uStack_3c = (uint16_t)(((_cfg_2c.uStack_20 | (_cfg_2c.iStack_1c + 1) * 0x20) & 0xff) << 8);
+  _cfg_4c.uStack_3e = (uint16_t)(((_cfg_2c.auStack_2c[0] / 2 | _cfg_2c.auStack_2c[1] << 5) & 0xffU) << 8);
+  _cfg_4c.uStack_3a = _cfg_4c.uStack_3c;
+  _cfg_4c.uStack_36 = _cfg_4c.uStack_3e;
+  _cfg_4c.uStack_34 = _cfg_4c.uStack_3c;
   write_data_block_to_buffer(param_1,param_2,_cfg_4c.auStack_4c);
   return;
 }

@@ -31,19 +31,21 @@ int execute_lens_operation(char *param_1,int param_2)
     byte bStack_5d;  /* +0x1f */
     uint8_t _entry_tail_20[0x14];  /* +0x20: the rest of the 0x34-byte directory entry the path lookup fills */
   } _cfg_7c;
-  struct {   /* stock frame layout: the callee reads past piStack_48 */
+  struct {   /* stock SP-0x48 .. SP-0x14 (0x34 bytes) */
     int * piStack_48;
     uint16_t uStack_44;
     uint16_t uStack_42;
+    uint8_t pad_40[8];
+    uint32_t uStack_38;
+    uint32_t uStack_34;
+    uint8_t pad_30[4];
+    uint32_t uStack_2c;
+    uint32_t uStack_28;
+    uint32_t uStack_24;
+    uint32_t uStack_20;
+    uint32_t uStack_1c;
+    uint32_t uStack_18;
   } _cfg_48;
-  uint32_t uStack_38;
-  uint32_t uStack_34;
-  uint32_t uStack_2c;
-  uint32_t uStack_28;
-  uint32_t uStack_24;
-  uint32_t uStack_20;
-  uint32_t uStack_1c;
-  uint32_t uStack_18;
   char *pcStack_14;
   uint uStack_10;
   void *pvStack_c;
@@ -70,14 +72,14 @@ int execute_lens_operation(char *param_1,int param_2)
             if (iVar2 == 0) {
               _cfg_48.uStack_42 = 0;
               _cfg_48.uStack_44 = 0x14;
-              uStack_38 = 0;
-              uStack_34 = _cfg_7c.uStack_70;
-              uStack_2c = 1;
-              uStack_28 = _cfg_7c.uStack_70;
-              uStack_24 = 1;
-              uStack_20 = 0;
-              uStack_1c = 0;
-              uStack_18 = 0;
+              _cfg_48.uStack_38 = 0;
+              _cfg_48.uStack_34 = _cfg_7c.uStack_70;
+              _cfg_48.uStack_2c = 1;
+              _cfg_48.uStack_28 = _cfg_7c.uStack_70;
+              _cfg_48.uStack_24 = 1;
+              _cfg_48.uStack_20 = 0;
+              _cfg_48.uStack_1c = 0;
+              _cfg_48.uStack_18 = 0;
               iVar2 = FUN_10538b86((int)(pvStack_c), (int *)(&_cfg_48.piStack_48), (uint *)(param_2));
               if (iVar2 == 0) {
                 iVar2 = 0;
