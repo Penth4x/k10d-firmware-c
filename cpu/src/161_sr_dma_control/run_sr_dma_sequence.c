@@ -24,7 +24,6 @@ bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  uint8_t *puVar3;
   uint16_t *puVar3_h;
   bool bVar4;
   bool bVar5;
@@ -34,7 +33,6 @@ bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
     uint8_t pad_0_[39];
     char cStack_9;
   } frame_;
-  puVar3 = (uint8_t *)frame_.auStack_38;
   puVar3_h = (uint16_t *)frame_.auStack_38;
   bVar5 = false;
   frame_.cStack_9 = '\0';

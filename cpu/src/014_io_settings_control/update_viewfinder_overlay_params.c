@@ -29,13 +29,11 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   uint32_t *pair_ptr;
   int iVar9;
   uintptr_t sp;
-  uint8_t *scratch_buf;
   uint16_t *scratch_buf_h;
   uint32_t auStack_44[2];
   uint32_t pair_buf [3];
   uint8_t copy_dst [16];
   
-  scratch_buf = (uint8_t *)auStack_44;
   
   scratch_buf_h = (uint16_t *)auStack_44;
   iVar3 = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);

@@ -26,11 +26,9 @@ void update_four_corner_positions(cls_105b3cfc *param_1)
   ushort uVar4;
   ushort uVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
   uint16_t *puVar6_h;
   uint32_t auStackY_c[1];   /* grown: written through an alias up to +4 */
   
-  puVar6 = (uint8_t *)auStackY_c;
   
   puVar6_h = (uint16_t *)auStackY_c;
   if ((param_1->field_0x4 != 0) && (param_1->field_0x2c != 0)) {

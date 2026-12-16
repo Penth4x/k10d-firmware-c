@@ -21,11 +21,9 @@ void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
   uint uVar6;
   uint32_t uVar7;
   uintptr_t sp;
-  uint8_t *puVar8;
   uint16_t *puVar8_h;
   uint32_t auStack_14[1];
   
-  puVar8 = (uint8_t *)auStack_14;
   
   puVar8_h = (uint16_t *)auStack_14;
   set_pointer_and_clear_flag((int *)(param_1 + 0x4c),param_2);

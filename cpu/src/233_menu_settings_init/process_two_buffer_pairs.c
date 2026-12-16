@@ -33,7 +33,6 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
   uint32_t uVar10;
   uint32_t *puVar11;
   uintptr_t sp;
-  uint8_t *puVar12;
   uint16_t *puVar12_h;
   uint32_t auStack_2c0[1];
   uint32_t auStack_26c [2];
@@ -57,7 +56,6 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
     uint16_t uStack_14;
   } _cfg_48;
   
-  puVar12 = (uint8_t *)auStack_2c0;
   
   puVar12_h = (uint16_t *)auStack_2c0;
   *(uint8_t *)(param_1 + 0x219) = 0;

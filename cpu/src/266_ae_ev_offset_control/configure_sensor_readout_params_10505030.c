@@ -22,11 +22,9 @@ void configure_sensor_readout_params_10505030(int param_1,int param_2,void *para
   int iVar11;
   int iVar12;
   uintptr_t sp;
-  uint8_t *puVar13;
   uint16_t *puVar13_h;
   uint32_t auStack_2c[1];
   
-  puVar13 = (uint8_t *)auStack_2c;
   
   puVar13_h = (uint16_t *)auStack_2c;
   iVar7 = read_struct_field_by_flag_10506006(param_1,param_2);

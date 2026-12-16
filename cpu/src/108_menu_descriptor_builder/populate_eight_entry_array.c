@@ -26,12 +26,10 @@ uint32_t populate_eight_entry_array(int param_1,int *param_2)
   uint uVar4;
   uint uVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
   uint16_t *puVar6_h;
   uint32_t auStack_70[1];
   cls_105a6cfc acStack_54 [19];
   
-  puVar6 = (uint8_t *)auStack_70;
   
   puVar6_h = (uint16_t *)auStack_70;
   uVar1 = get_or_init_heap_block();

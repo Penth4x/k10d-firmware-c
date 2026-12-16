@@ -27,7 +27,6 @@ void compute_exposure_compensation(void *param_1)
   void *pvVar13;
   int iVar14;
   uintptr_t sp;
-  uint8_t *puVar15;
   uint16_t *puVar15_h;
   longlong lVar16;
   uint64_t uVar17;
@@ -61,7 +60,6 @@ void compute_exposure_compensation(void *param_1)
     uint8_t auStack_18[16];  /* +0x10 */
   } _cfg_28;
   
-  puVar15 = (uint8_t *)frame_.auStack_d8;
   
   puVar15_h = (uint16_t *)frame_.auStack_d8;
   uVar18 = uRam80004350;

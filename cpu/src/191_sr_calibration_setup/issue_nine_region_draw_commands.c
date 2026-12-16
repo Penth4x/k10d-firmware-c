@@ -27,7 +27,6 @@ void issue_nine_region_draw_commands(ushort *param_1)
   int iVar16;
   int iVar17;
   uintptr_t sp;
-  uint8_t *puVar18;
   uint16_t *puVar18_h;
   /* stock frame offsets 0x50..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
@@ -38,7 +37,6 @@ void issue_nine_region_draw_commands(ushort *param_1)
     uint8_t pad_1_[4];
     int iStack_2c;
   } frame_;
-  puVar18 = (uint8_t *)frame_.auStack_50;
   puVar18_h = (uint16_t *)frame_.auStack_50;
   iVar16 = get_sensor_singleton();
   bVar14 = bRam1059852f;

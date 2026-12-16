@@ -32,7 +32,6 @@ int compare_two_memory_blocks(int param_1)
   void *pvVar11;
   int iVar12;
   uintptr_t sp;
-  uint8_t *puVar13;
   uint16_t *puVar13_h;
   uint32_t auStack_90[2];
   uint8_t auStack_60 [80];
@@ -41,7 +40,6 @@ int compare_two_memory_blocks(int param_1)
     uint32_t uStack_c;
   } _cfg_10;
   
-  puVar13 = (uint8_t *)auStack_90;
   
   puVar13_h = (uint16_t *)auStack_90;
   pvVar4 = (void *)get_or_init_sram_buffer_104277bc();

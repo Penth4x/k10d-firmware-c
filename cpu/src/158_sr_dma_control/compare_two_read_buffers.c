@@ -30,7 +30,6 @@ bool compare_two_read_buffers(int param_1,void *param_2)
   int *piVar6;
   void *pvVar7;
   uintptr_t sp;
-  uint8_t *puVar8;
   uint16_t *puVar8_h;
   uint32_t auStackY_cc[2];   /* grown: written through an alias up to +8 */
   uint8_t auStack_88 [80];
@@ -43,7 +42,6 @@ bool compare_two_read_buffers(int param_1,void *param_2)
     uint32_t uStack_c;
   } _cfg_38;
   
-  puVar8 = (uint8_t *)auStackY_cc;
   
   puVar8_h = (uint16_t *)auStackY_cc;
   _cfg_38.uStack_34 = 0;

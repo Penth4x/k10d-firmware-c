@@ -20,11 +20,9 @@ void toggle_object_state_and_call_handler(int param_1)
 
 {
   uintptr_t sp;
-  uint8_t *puVar1;
   uint16_t *puVar1_h;
   uint32_t auStack_14[2];
   
-  puVar1 = (uint8_t *)auStack_14;
   
   puVar1_h = (uint16_t *)auStack_14;
   *(uint8_t *)(param_1 + 0x11) = 0;

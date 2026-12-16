@@ -27,11 +27,9 @@ void issue_sequential_config_commands(cls_105d71e4 *param_1)
   byte *pbVar7;
   int iVar8;
   uintptr_t sp;
-  uint8_t *puVar9;
   uint16_t *puVar9_h;
   uint32_t auStackY_24[2];   /* grown: written through an alias up to +8 */
   
-  puVar9 = (uint8_t *)auStackY_24;
   
   puVar9_h = (uint16_t *)auStackY_24;
   if (param_1->field_0x4 != 0) {

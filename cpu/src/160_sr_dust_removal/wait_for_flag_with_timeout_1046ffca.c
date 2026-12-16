@@ -22,11 +22,9 @@ void wait_for_flag_with_timeout_1046ffca(int param_1)
 {
   char cVar1;
   uintptr_t sp;
-  uint8_t *puVar2;
   uint16_t *puVar2_h;
   uint32_t auStack_14[2];
   
-  puVar2 = (uint8_t *)auStack_14;
   
   puVar2_h = (uint16_t *)auStack_14;
   *(uint8_t *)(param_1 + 0x13) = 0;

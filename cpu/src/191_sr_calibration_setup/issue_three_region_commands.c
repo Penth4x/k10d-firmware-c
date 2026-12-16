@@ -29,11 +29,9 @@ void issue_three_region_commands(ushort *param_1)
   int iVar18;
   uint32_t *puVar19;
   uintptr_t sp;
-  uint8_t *puVar20;
   uint16_t *puVar20_h;
   uint32_t auStack_40[3];
   
-  puVar20 = (uint8_t *)auStack_40;
   
   puVar20_h = (uint16_t *)auStack_40;
   iVar15 = get_sensor_singleton();

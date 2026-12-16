@@ -26,13 +26,11 @@ void run_release_cycles_1046f9e4(int param_1,uint8_t *param_2,int param_3,uint8_
   void *pvVar6;
   void *pvVar7;
   uintptr_t sp;
-  uint8_t *puVar8;
   uint16_t *puVar8_h;
   uint32_t auStack_84[2];
   uint8_t auStack_60 [80];
   cls_105a6eac cStack_10;
   
-  puVar8 = (uint8_t *)auStack_84;
   
   puVar8_h = (uint16_t *)auStack_84;
   iVar3 = get_or_create_singleton_object_104bb22a();

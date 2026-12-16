@@ -27,7 +27,6 @@ int read_card_data_in_chunks(int param_1,void *param_2)
   int *piVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t *puVar7;
   uint16_t *puVar7_h;
   uint32_t auStack_3c[2];
   struct {   /* stock frame layout: the callee reads past iStack_18 */
@@ -38,7 +37,6 @@ int read_card_data_in_chunks(int param_1,void *param_2)
     uint32_t uStack_c;
   } _cfg_18;
   
-  puVar7 = (uint8_t *)auStack_3c;
   
   puVar7_h = (uint16_t *)auStack_3c;
   _cfg_18.iStack_18 = 0;

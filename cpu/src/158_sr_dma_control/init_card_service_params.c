@@ -21,11 +21,9 @@ void init_card_service_params(int param_1)
 
 {
   uintptr_t sp;
-  uint8_t *puVar1;
   uint16_t *puVar1_h;
   uint32_t auStack_10[2];
   
-  puVar1 = (uint8_t *)auStack_10;
   
   puVar1_h = (uint16_t *)auStack_10;
   forward_event_to_subobject(param_1,1);

@@ -13,7 +13,6 @@ int allocate_and_init_object_1049655a(void *param_1,uint16_t param_2,int param_3
   cls_105b3cfc *pcVar1;
   void *uVar2;
   uintptr_t sp;
-  uint8_t *puVar3;
   uint16_t *puVar3_h;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
@@ -21,7 +20,6 @@ int allocate_and_init_object_1049655a(void *param_1,uint16_t param_2,int param_3
     uint8_t pad_0_[20];
     uint32_t auStack_10[2];
   } frame_;
-  puVar3 = (uint8_t *)frame_.auStack_28;
   puVar3_h = (uint16_t *)frame_.auStack_28;
   pcVar1 = (cls_105b3cfc *)heap_alloc((void *)0x30);
   if (pcVar1 == (cls_105b3cfc *)0x0) {

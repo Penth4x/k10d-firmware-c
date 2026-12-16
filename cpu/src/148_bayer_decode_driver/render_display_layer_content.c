@@ -29,7 +29,6 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
   int iVar6;
   int iVar7;
   uintptr_t sp;
-  uint8_t *puVar8;
   uint16_t *puVar8_h;
   /* stock frame offsets 0x7c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
@@ -42,7 +41,6 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
     byte abStack_56[70];
     uint32_t auStack_10[2];
   } frame_;
-  puVar8 = (uint8_t *)frame_.auStack_7c;
   puVar8_h = (uint16_t *)frame_.auStack_7c;
   bVar1 = false;
   frame_.auStack_10[0] = 0;

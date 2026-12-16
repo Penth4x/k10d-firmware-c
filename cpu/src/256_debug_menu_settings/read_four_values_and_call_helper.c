@@ -24,12 +24,10 @@ int read_four_values_and_call_helper(int param_1)
   int iVar4;
   uint32_t uVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
   uint16_t *puVar6_h;
   uint32_t auStack_6c[1];
   cls_105a6cfc acStack_54 [19];
   
-  puVar6 = (uint8_t *)auStack_6c;
   
   puVar6_h = (uint16_t *)auStack_6c;
   cls_105a6cfc_new(acStack_54);
