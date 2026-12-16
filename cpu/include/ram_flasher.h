@@ -44,5 +44,13 @@ void ramflash_80001978(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 void ramflash_80001994(undefined4 param_1,undefined4 param_2,undefined4 param_3);
 void ramflash_800019b0(undefined4 param_1,undefined4 param_2,undefined4 param_3);
 void ramflash_800019cc(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void __trap_call_kernel_service_at_0x1000d3ce(void);
+/* The flasher's kernel service call, INLINE as stock has it (0x100083b0: LDI:32 #service,R12 ; INT #0x40).
+   It must not go through the __trap_* thunk: that lives in main flash, which this code is rewriting, and a
+   sector 0 from another build would not have it at all. The service is in sector 0, written last, so it is
+   intact for the whole update. Clobbers: as a call. */
+static inline void flasher_kernel_service_d3ce(void)
+{
+    __asm__ volatile ("ldi:32 #_call_kernel_service_at_0x1000d3ce, r12\n\tint #0x40"
+                      ::: "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r12", "ac", "rp", "mdh", "mdl", "cc", "memory");
+}
 #endif

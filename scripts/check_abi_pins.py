@@ -51,6 +51,22 @@ for v in sorted(G.flasher_entries(fw)):
     n += 1
     if not at.get(v):
         bad += 1; print('BROKEN flasher entry %#x: no code symbol there' % v)
+# the RAM flasher runs while main flash is rewritten: it may name no main-firmware address except the ones
+# stock's own flasher (0x10008154..0x10009705) names -- flash sector bases, not code
+def flasher_main_refs(blob, base):
+    out = {}
+    for o in range(0, len(blob) - 5, 2):
+        if blob[o] == 0x9f and blob[o + 1] & 0xf0 == 0x80:
+            v = struct.unpack_from('>I', blob, o + 2)[0]
+            if 0x10010000 <= v < 0x10800000 and not 0x100F0000 <= v < 0x10100000: out.setdefault(v, base + o)
+    return out
+stock_ok = set(flasher_main_refs(fw[0x8154:0x9706], 0x80000448))
+import subprocess as _sp
+_fl = _sp.run([a.nm.replace('-nm', '-objcopy'), '-O', 'binary', '--only-section=.flasher', a.elf, '/dev/stdout'], capture_output=True).stdout
+for v, at_ in sorted(flasher_main_refs(_fl, 0x80000448).items()):
+    n += 1
+    if v not in stock_ok:
+        bad += 1; print('BROKEN RAM flasher names main address %#x (at %#x): it runs while main flash is rewritten' % (v, at_))
 for l in rows:
     f = l.rstrip('\n').split('\t')
     if l.startswith('#') or len(f) < 5 or f[2] != 'function' or f[0] == f[1] or (f[0], f[1]) == ('boot', 'main'): continue

@@ -23,7 +23,7 @@ void ramflash_8000067e(int param_1,int param_2)
   DAT_0000004e = 0;
   DAT_00000041 = 0;
   DAT_00000039 = 0;
-  __trap_call_kernel_service_at_0x1000d3ce();   /* stock: LDI #call_kernel_service_at_0x1000d3ce,R12; INT #0x40 */
+  flasher_kernel_service_d3ce();   /* stock: LDI #call_kernel_service_at_0x1000d3ce,R12; INT #0x40 */
   ramflash_80000610();
   if (param_2 == 1) {
     ramflash_800015e4();
