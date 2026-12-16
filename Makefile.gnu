@@ -29,7 +29,7 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
            -Werror=int-conversion \
            -Werror=int-to-pointer-cast \
            -Werror=pointer-to-int-cast \
-           -Wno-error=switch-outside-range \
+           -Werror=switch-outside-range \
            -Werror=overflow \
            -Werror=shift-count-overflow \
            -Werror=type-limits \
