@@ -17,6 +17,7 @@ import inplace_main as IM
 import gen_inplace_gnu_lk as G
 
 BASE = 0x10000000
+BOOT_LO, BOOT_HI = 0x100F0000, 0x10100000
 SHT_PROGBITS = 1
 
 def loadable(elf):
@@ -45,16 +46,21 @@ def main():
     # every hole the generator computed, used or not: recompute from stock exactly as the generator does
     pins = G.pinned_ranges(elf, os.path.join(os.environ.get('FR30_TOOLCHAIN', '/home/memorai/fr30-toolchain'), 'bin', 'fr30-elf-objdump'))
     cuts = pins + list(IM.NOT_OURS) + [(G.FLASHER_ROM, G.FLASHER_ROM + G.FLASHER_SLOT - 1)]
-    allholes = [h for hs in G.holes(bytes(img), cuts).values() for h in hs]      # [start, end)
+    allholes = [h for n, hs in G.holes(bytes(img), cuts).items() if n != 'BOOT' for h in hs]      # [start, end)
     erased = 0
     for lo, hi in allholes:
         img[lo - BASE:hi - BASE] = b'\xff' * (hi - lo); erased += hi - lo
     ok = [tuple(h) for h in allholes] + [(x, y + 1) for x, y in pins] + [(G.FLASHER_ROM, G.FLASHER_ROM + G.FLASHER_SLOT)]
-    ok.sort()
+    ok = [(x, y + 1) for x, y in IM.merge([(x, y - 1) for x, y in ok])]      # one range may span two areas (an ABI pin)
     def inside(lo, hi):
         return any(a <= lo and hi <= b for a, b in ok)
-    bad, n, tot = [], 0, 0
+    bad, n, tot, skipped = [], 0, 0, []
     for name, l, data in loadable(elf):
+        if BOOT_LO <= l < BOOT_HI or BOOT_LO < l + len(data) <= BOOT_HI:
+            # a user update never writes the boot block: the camera keeps stock's, so the image must too. CRT0 (the
+            # emulator-era reset stub) is dropped; anything else there would be code a real update never installs
+            if name == 'CRT0': skipped.append(name); continue
+            bad.append('%s [%#x,%#x) is in the boot block' % (name, l, l + len(data))); continue
         if not (BASE <= l and l + len(data) <= BASE + len(img)):
             bad.append('%s @%#x outside the image' % (name, l)); continue
         if not inside(l, l + len(data)):
@@ -66,8 +72,9 @@ def main():
     cd, vd = fix_checksum(img, 0x800000, 0x840000, 0x80007c)
     open(out, 'wb').write(img)
     rv = struct.unpack_from('>I', img, 0xffffc)[0]
-    print('erased %d holes (%d B); wrote %d sections (%d B); reset vector -> %08x; checksums %s -> %s'
-          % (len(allholes), erased, n, tot, rv, 'VALID' if vm == 0 and vd == 0 else 'BAD', out))
+    print('erased %d holes (%d B); wrote %d sections (%d B); kept the stock boot block (dropped %s); reset vector -> %08x; checksums %s -> %s'
+          % (len(allholes), erased, n, tot, ','.join(skipped) or 'nothing', rv, 'VALID' if vm == 0 and vd == 0 else 'BAD', out))
+    if img[BOOT_LO - BASE:BOOT_HI - BASE] != open(stock, 'rb').read()[BOOT_LO - BASE:BOOT_HI - BASE]: sys.exit('FATAL: boot block differs from stock')
     if len(img) != os.path.getsize(stock): sys.exit('FATAL: image size changed')
 
 if __name__ == '__main__':

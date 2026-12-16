@@ -29,8 +29,19 @@ import elf_sections as ES
 
 LETTER = {'SEC0': 'K', 'BOOT': 'B', 'MLO': 'L', 'MHI': 'M'}
 PINNED = re.compile(r'^(DP_|FP_|VT_)[0-9a-fA-F]{8}$|^(CRT0|ENTRY)$')
-SHF_ALLOC, SHT_NOBITS = 2, 8
+SHF_ALLOC, SHF_EXECINSTR, SHT_NOBITS = 2, 4, 8
+STUB = 8                                    # LDI:32 #fn,R12 ; JMP @R12
 FLASHER_ROM, FLASHER_SLOT = 0x10000200, 0x15B4
+
+def stock_entries(obj):
+    """every stock address an object's source declares (@k10d lines: the entry, and interior entries of a harvest)"""
+    m = re.search(r'/(?:obj|genobj)/(.+)\.o$', obj)
+    if not m: return set()
+    base = m.group(1)
+    for src in (os.path.join(ROOT, 'cpu', 'src', base + '.c'), os.path.join(ROOT, 'cpu', 'gen', os.path.basename(base) + '.asm')):
+        if os.path.exists(src):
+            return {int(x, 16) for x in re.findall(r'@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)', open(src, errors='replace').read(20000))}
+    return set()
 
 def stock_va(obj):
     """an object's stock address, from its source's @k10d header (C under cpu/src, harvested asm under cpu/gen)"""
@@ -42,6 +53,13 @@ def stock_va(obj):
             h = re.search(r'@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)', open(src, errors='replace').read(3000))
             if h: return int(h.group(1), 16)
     return None
+
+def entry_symbol(obj, nm):
+    """the global code symbol at offset 0 of an object's only code section (its function)"""
+    out = subprocess.run([nm, '--defined-only', '-g', obj], capture_output=True, text=True, check=True).stdout.split('\n')
+    s = [p[2] for p in (l.split() for l in out) if len(p) == 3 and p[1] in 'Tt' and int(p[0], 16) == 0]
+    if len(s) != 1: sys.exit('in-place: %s: cannot tell its entry symbol (%s)' % (obj, s))
+    return s[0]
 
 def area_of(va):
     if va is not None:
@@ -71,37 +89,114 @@ def main():
     ap = argparse.ArgumentParser()
     for a in ('objects', 'elf', 'linkcmd', 'out_lk', 'out_cmd'): ap.add_argument(a)
     ap.add_argument('--objdump', default='/home/memorai/fr30-toolchain/bin/fr30-elf-objdump')
+    ap.add_argument('--nm', default='/home/memorai/fr30-toolchain/bin/fr30-elf-nm')
+    ap.add_argument('--as', dest='as_', default='/home/memorai/fr30-toolchain/bin/fr30-elf-as')
     a = ap.parse_args()
     fw = open(IM.FW, 'rb').read()
     # the RAM flasher's ROM image (AT 0x10000200): its whole stock slot, whatever size ours is
     cuts = pinned_ranges(a.elf, a.objdump) + list(IM.NOT_OURS) + [(FLASHER_ROM, FLASHER_ROM + FLASHER_SLOT - 1)]
     per = holes(fw, cuts)
     # movable allocatable flash sections, per area
+    # the fixed-address ABI between flash layers (docs/flash_layout.md section 2): a function one layer calls in
+    # another stays at its stock address, so stock sector 0 + our main firmware (mid-update: the camera's old
+    # flasher and sector 0 drive the writing of the new main; a power cut before sector 0 is written) and our
+    # sector 0 + stock main both work. boot->main 0x10010000 is a flash sector base, not a call.
+    abi = {}
+    for l in open(os.path.join(ROOT, 'docs', 'data', 'flash_abi.tsv')):
+        f = l.rstrip('\n').split('\t')
+        if l.startswith('#') or len(f) < 5 or f[2] != 'function' or f[0] == f[1] or (f[0], f[1]) == ('boot', 'main'): continue
+        abi[int(f[3], 16)] = f[4] or f[3]
+    free = IM.merge([(h[0], h[1] - 1) for hs in per.values() for h in hs])    # pins may straddle an area boundary
     items = {n: [] for n in per}
-    bss, flasher = [], []
+    bss, flasher, pins, stubs, seen, cands = [], [], [], [], set(), []
     for o in (l.strip() for l in open(a.objects)):
         if not o: continue
-        area = area_of(stock_va(o))
+        va = stock_va(o)
+        area = area_of(va)
+        if area == 'BOOT': area = 'MHI'        # a user update never writes the boot block: it stays stock
+        code = []
         for name, size, align, flags, typ in ES.sections(o):
             if not size or not (flags & SHF_ALLOC) or PINNED.match(name): continue
             if name == '.flasher': flasher.append((o, name)); continue
             if typ == SHT_NOBITS or name.startswith('.bss'): bss.append((o, name)); continue
-            items[area].append((size, max(align, 1), o, name))
+            if flags & SHF_EXECINSTR: code.append((size, max(align, 1), o, name))
+            else: items[area].append((size, max(align, 1), o, name, False))
+        # an object whose code covers an ABI address: pinned whole at its stock address if it fits there
+        # (required when the address is an interior entry of a byte-faithful harvest); an ABI address that is
+        # only the object's ENTRY may instead get a jump stub there, with the function placed like any other
+        inside = sorted(x for x in stock_entries(o) if x in abi) if code else []
+        if inside:
+            if len(code) != 1: sys.exit('in-place: ABI function(s) %s in %s, which has %d code sections' % (inside, o, len(code)))
+            cands.append((va, inside, code[0], area, o)); code = []
+        items[area] += [c + (True,) for c in code]
+    # resolve: one claimant per stock address (a byte-faithful harvest beats a decompile of the same address:
+    # the catalog has both for some functions, task #37); pin whole where it ends before the next claimed
+    # address and fits the free space (required for interior entries), else an entry stub
+    byva = {}
+    for c in cands:
+        byva.setdefault(c[0], []).append(c)
+    dups = []
+    for v, cs in sorted(byva.items()):
+        if len(cs) > 1:
+            h = [c for c in cs if '/genobj/' in c[4]]
+            if len(h) != 1: sys.exit('in-place: %d objects claim stock %#x: %s' % (len(cs), v, [c[4] for c in cs]))
+            dups += ['%#x: %s over %s' % (v, os.path.basename(h[0][4]), ', '.join(os.path.basename(c[4]) for c in cs if c is not h[0]))]
+            for c in cs:
+                if c is not h[0]: items[c[3]].append(c[2] + (True,))      # the loser stays an ordinary function
+            byva[v] = h
+    order = sorted(byva)
+    for k, v in enumerate(order):
+        va, inside, (size, al, o, name), area, _ = byva[v][0]
+        nxt = order[k + 1] if k + 1 < len(order) else 1 << 32
+        if va + size <= nxt and any(x <= va and va + size - 1 <= y for x, y in free):
+            pins.append((va, size, o, name)); seen.update(inside)
+        elif inside == [va] and va + STUB <= nxt:
+            stubs.append((va, o, entry_symbol(o, a.nm), area)); seen.add(va)
+            items[area].append((size, al, o, name, True))
+        else:
+            sys.exit('in-place: %s (%#x, %d B, ABI entries %s) fits neither its stock slot nor a stub'
+                     % (o, va, size, ', '.join('%#x' % x for x in inside)))
+    if dups: print('duplicate claims (harvest pinned, the other placed as an ordinary function): ' + '; '.join(dups))
     if not flasher:
         sys.exit('in-place: no .flasher input section (the RAM flasher objects were not renamed): refusing to link')
-    # first-fit decreasing within each area
-    placed = {}                                   # (area, hole index) -> [(addr, obj, sec)]
+    missing = sorted(set(abi) - seen - {0x10008000})          # 0x10008000: the ENTRY section, pinned by the link
+    if missing:
+        sys.exit('in-place: %d ABI functions have no object of ours to pin: %s' % (len(missing), ', '.join('%s@%#x' % (abi[v], v) for v in missing[:10])))
+    # jump stubs: LDI:32 #fn,R12 ; JMP @R12 (8 bytes, stock's own veneer shape; R12 is the call-scratch register)
+    stub_s = os.path.splitext(a.out_lk)[0] + '_abistubs.s'
+    with open(stub_s, 'w') as f:
+        for va, o, sym, area in stubs:
+            f.write('\t.section .abistub_%08x,"ax"\n\t.globl _abi_stub_%08x\n_abi_stub_%08x:\n\tldi:32 #%s, r12\n\tjmp @r12\n'
+                    % (va, va, va, sym))
+    stub_o = stub_s[:-2] + '.o'
+    if stubs:
+        subprocess.run([a.as_, '-o', stub_o, stub_s], check=True)
+    used = [(va, size) for va, size, o, name in pins] + [(va, STUB) for va, *_ in stubs]
+    for va, size in used:
+        if not any(x <= va and va + size - 1 <= y for x, y in free):
+            sys.exit('in-place: no room for the ABI stub at %#x' % va)
+    u = sorted(used)
+    for (a0, s0), (a1, s1) in zip(u, u[1:]):
+        if a0 + s0 > a1:
+            sys.exit('in-place: ABI pins overlap: %#x+%d runs into %#x' % (a0, s0, a1))
+    per = {n: [list(x) for h in hs for x in IM.subtract(h[0], h[1] - 1, [(va, va + size - 1) for va, size in used])] for n, hs in per.items()}
+    per = {n: [[x, y + 1] for x, y in hs if y - x + 1 >= 4] for n, hs in per.items()}
+    per['BOOT'] = []
+    # first-fit decreasing within each area: all code first, then the data after it (a hole holds one code
+    # output section and one data output section, so code checkers never disassemble data)
+    placed = {}                                   # (area, hole index, is_code) -> [(addr, obj, sec)]
     errors = []
     for n, its in items.items():
         hs = per[n]
-        cur = [h[0] for h in hs]                  # next free address per hole
-        for size, al, o, name in sorted(its, key=lambda t: (-t[0], t[2], t[3])):
-            for i, (lo, hi) in enumerate(hs):
-                at = (cur[i] + al - 1) & ~(al - 1)
-                if at + size <= hi:
-                    placed.setdefault((n, i), []).append((at, o, name)); cur[i] = at + size; break
-            else:
-                errors.append('%s: no hole for %s(%s) size %d' % (n, o, name, size))
+        cur = [h[0] for h in hs]
+        for is_code in (True, False):
+            for size, al, o, name, c in sorted((x for x in its if x[4] == is_code), key=lambda t: (-t[0], t[2], t[3])):
+                for i, (lo, hi) in enumerate(hs):
+                    at = (cur[i] + al - 1) & ~(al - 1)
+                    if at + size <= hi:
+                        placed.setdefault((n, i, is_code), []).append((at, o, name)); cur[i] = at + size; break
+                else:
+                    errors.append('%s: no hole for %s(%s) size %d' % (n, o, name, size))
     if errors:
         print('\n'.join(errors[:20]), file=sys.stderr)
         sys.exit('in-place: %d sections do not fit their stock area' % len(errors))
@@ -109,14 +204,18 @@ def main():
          'INCLUDE "%s"' % os.path.join(os.path.dirname(os.path.abspath(a.objects)), 'syms_linker.inc'),
          'MEMORY', '{', '    KERNEL_RAM (rwx) : ORIGIN = 0x6a000000, LENGTH = 0x10000',
          '    FLASHER_RAM (rwx) : ORIGIN = 0x80000448, LENGTH = 0x15B4', '}', 'SECTIONS', '{']
-    for (n, i) in sorted(placed, key=lambda k: per[k[0]][k[1]][0]):
+    for (n, i, is_code) in sorted(placed, key=lambda k: (per[k[0]][k[1]][0], not k[2])):
         lo, hi = per[n][i]
-        lst = sorted(placed[(n, i)])
-        L.append('    .ip_%s%03d 0x%08x : {' % (LETTER[n], i, lo))
+        lst = sorted(placed[(n, i, is_code)])
+        L.append('    .ip%s_%s%03d 0x%08x : {' % ('' if is_code else 'd', LETTER[n], i, lst[0][0] if not is_code else lo))
         for at, o, name in lst:
             L.append('        %s(%s)' % (o, name))
         L.append('    }')
         L.append('    ASSERT(. <= 0x%08x, "in-place hole %s%03d overflows 0x%08x")' % (hi, LETTER[n], i, hi))
+    for va, size, o, name in sorted(pins):
+        L.append('    .abi_%08x 0x%08x : { %s(%s) }' % (va, va, o, name))
+    for va, *_ in sorted(stubs):
+        L.append('    .abistub_%08x 0x%08x : { %s(.abistub_%08x) }' % (va, va, stub_o, va))
     L += ['    .flasher : AT(0x10000200) { %s } > FLASHER_RAM' % ' '.join('%s(%s)' % f for f in flasher),
           '    _ROM_FLASHER = LOADADDR(.flasher);',
           '    .bss (NOLOAD) : { %s *(COMMON) } > KERNEL_RAM' % ' '.join('%s(%s)' % b for b in bss),
@@ -129,11 +228,11 @@ def main():
         if args[i] in ('-T', '-Ttext'): i += 2; continue
         if args[i] == '--section-start' and args[i + 1].startswith('SYSTRAP='): i += 2; continue
         keep.append(args[i]); i += 1
-    open(a.out_cmd, 'w').write(' '.join(['-T', os.path.abspath(a.out_lk), '--orphan-handling=warn'] + keep + ['@' + os.path.abspath(a.objects)]) + '\n')
+    open(a.out_cmd, 'w').write(' '.join(['-T', os.path.abspath(a.out_lk), '--orphan-handling=warn'] + keep + ([stub_o] if stubs else []) + ['@' + os.path.abspath(a.objects)]) + '\n')
     for n in per:
-        tot = sum(h[1] - h[0] for h in per[n]); use = sum(s for s, *_ in items[n])
-        print('%-4s %4d holes %8d B, %5d sections %8d B (%.0f%%), %d holes used' % (n, len(per[n]), tot, len(items[n]), use, 100.0 * use / max(tot, 1), sum(1 for k in placed if k[0] == n)))
-    print('pinned ranges: %d; bss %d, flasher %d input sections' % (len(cuts), len(bss), len(flasher)))
+        tot = sum(h[1] - h[0] for h in per[n]); use = sum(x[0] for x in items[n])
+        print('%-4s %4d holes %8d B, %5d sections %8d B (%.0f%%), %d holes used' % (n, len(per[n]), tot, len(items[n]), use, 100.0 * use / max(tot, 1), len({k[1] for k in placed if k[0] == n})))
+    print('pinned ranges: %d; ABI: %d objects pinned at their stock address, %d jump stubs; bss %d, flasher %d input sections' % (len(cuts), len(pins), len(stubs), len(bss), len(flasher)))
 
 if __name__ == '__main__':
     main()
