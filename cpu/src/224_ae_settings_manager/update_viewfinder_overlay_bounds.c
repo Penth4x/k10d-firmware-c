@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_viewfinder_overlay_bounds(int param_1,void *param_2,uint32_t param_3,uint16_t param_4,uint16_t param_5,uint32_t in_stack_00000004,uint32_t in_stack_00000008,uint32_t in_stack_0000000c,uint32_t in_stack_00000010,int in_stack_00000014,int in_stack_00000018)
+void update_viewfinder_overlay_bounds(int param_1,void *param_2,uint32_t param_3,uint16_t param_4,uint16_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,int param_10,int param_11)
 
 {
   uint uVar1;
@@ -35,42 +35,42 @@ void update_viewfinder_overlay_bounds(int param_1,void *param_2,uint32_t param_3
     uVar1 = return_first_word_1045c514(auStack_18);
     uVar2 = read_struct_field_at_offset_4(auStack_18);
     if (uVar5 == (uVar1 & 0xffff)) {
-      in_stack_0000000c = 0;
-      in_stack_00000014 = uVar5 - 1;
+      param_8 = 0;
+      param_10 = uVar5 - 1;
     }
     else {
       iVar3 = (int)(uVar1 & 0xffff) >> 1;
       if (iVar3 < *(int *)(param_1 + 0x38)) {
         if ((int)(uVar5 - iVar3) <= *(int *)(param_1 + 0x38)) {
-          in_stack_00000014 = uVar5 - 1;
+          param_10 = uVar5 - 1;
         }
       }
       else {
-        in_stack_0000000c = 0;
+        param_8 = 0;
       }
     }
     if (uVar4 == (uVar2 & 0xffff)) {
-      in_stack_00000010 = 0;
-      in_stack_00000018 = uVar4 - 1;
+      param_9 = 0;
+      param_11 = uVar4 - 1;
     }
     else {
       iVar3 = (int)(uVar2 & 0xffff) >> 1;
       if (iVar3 < *(int *)(param_1 + 0x3c)) {
         if ((int)(uVar4 - iVar3) <= *(int *)(param_1 + 0x3c)) {
-          in_stack_00000018 = uVar4 - 1;
+          param_11 = uVar4 - 1;
         }
       }
       else {
-        in_stack_00000010 = 0;
+        param_9 = 0;
       }
     }
     free_heap_if_flagged_1045c402(auStack_18,2);
   }
-  *(uint32_t *)(param_1 + 0x38) = in_stack_00000004;
-  *(uint32_t *)(param_1 + 0x3c) = in_stack_00000008;
-  *(uint32_t *)(param_1 + 0x40) = in_stack_0000000c;
-  *(uint32_t *)(param_1 + 0x44) = in_stack_00000010;
-  *(int *)(param_1 + 0x48) = in_stack_00000014;
-  *(int *)(param_1 + 0x4c) = in_stack_00000018;
+  *(uint32_t *)(param_1 + 0x38) = param_6;
+  *(uint32_t *)(param_1 + 0x3c) = param_7;
+  *(uint32_t *)(param_1 + 0x40) = param_8;
+  *(uint32_t *)(param_1 + 0x44) = param_9;
+  *(int *)(param_1 + 0x48) = param_10;
+  *(int *)(param_1 + 0x4c) = param_11;
   return;
 }
