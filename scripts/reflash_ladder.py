@@ -24,7 +24,10 @@ QEMU = os.environ.get('LADDER_QEMU', '/home/memorai/qemu-frn/build/qemu-system-f
 EXIT = int(os.environ.get('LADDER_EXIT', '2500000000'))
 BOOT_INSNS = int(os.environ.get('LADDER_BOOT', '100000000'))
 # YES is selected with UP once the prompt is up, OK starts the update
-SCRIPT = 'insns=60000000~70000000:key=up;insns=20000000~30000000:key=ret;insns=%d~%d:exit' % (EXIT, EXIT + 10000000)
+# done = the SD access LED (0x5000010E bit 0) turns on: the flasher blinks it forever after COMPLETE, as
+# reflash_check.py uses; LADDER_EXIT is only the cap. Exiting at once saves the flash cleanly instead of
+# running on to a fixed count and risking the wall-clock kill (-9 loses FRN_FLASH_SAVE).
+SCRIPT = 'insns=60000000~70000000:key=up;insns=20000000~30000000:key=ret;led=1~%d:exit' % EXIT
 
 
 def version(img):
