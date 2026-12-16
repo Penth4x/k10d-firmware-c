@@ -11,18 +11,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_1059f3b4_delete(uint32_t *param_1,uint param_2)
+void cls_1059f3b4_delete(cls_1059f3b4 *param_1, uint param_2)
 
 {
-  if (param_1 != (uint32_t *)0x0) {
-    *param_1 = 0x1059f3b4/*ROM*/;
-    param_1[1] = 0x1059f3f4/*ROM*/;
-    param_1[2] = 0x1059f40c/*ROM*/;
-    cls_105a2be0_delete(param_1 + 0x12,2);
-    cls_105a2af8_delete(param_1 + 0xe,2);
-    reset_vtable_and_free_if_owned_10428142(param_1 + 2,0);
-    reset_vtable_and_free_if_flagged_10428182(param_1 + 1,0);
-    reset_vtable_and_free_if_owned_10426e76(param_1,0);
+  if (param_1 != (cls_1059f3b4 *)0x0) {
+    param_1->field_0x0 = 0x1059f3b4/*ROM*/;
+    param_1->field_0x4 = 0x1059f3f4/*ROM*/;
+    param_1->field_0x8 = 0x1059f40c/*ROM*/;
+    cls_105a2be0_delete(((char *)param_1 + 0x48),2);
+    cls_105a2af8_delete(((char *)param_1 + 0x38),2);
+    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
+    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

@@ -83,7 +83,7 @@ void cls_105c2d24_delete(cls_105c2d24 *param_1,uint param_2)
     puVar1[1] = 0;
     lens_fw_update_teardown((int)((uint32_t)param_1 + 0x14),0x10,0x10,(void *)free_heap_if_flag_set_104ed9d0,0x0);
     param_1->field_0x4 = 0x105d9168/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264(param_1,0);
+    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

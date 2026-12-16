@@ -23,7 +23,7 @@ void cls_105d48e4_delete(cls_105d48e4 *param_1,uint param_2)
     cls_1059e288_delete(&param_1->field_0x34,2);
     cls_1059e288_delete(&param_1->field_0x1c,2);
     cls_1059e408_delete(&param_1->field_0x4,0);
-    reset_vtable_and_free_if_flagged_10428264(param_1,0);
+    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

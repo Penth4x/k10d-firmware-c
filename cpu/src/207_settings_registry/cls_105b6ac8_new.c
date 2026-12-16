@@ -15,11 +15,11 @@ cls_105b6a50 * cls_105b6ac8_new(cls_105b6ac8 *param_1)
 
 {
   if ((param_1 != (cls_105b6ac8 *)0x0) ||
-     (param_1 = (cls_105b6ac8 *)heap_alloc((void *)0xc), (cls_105b6a50 *)param_1 != (cls_105b6a50 *)0x0)) {
-    cls_105b6a50_new((cls_105b6a50 *)param_1);
-    ((cls_105b6a50 *)param_1)->field_0x0 = (uintptr_t)((void *)0x105b6ac8/*ROM*/);
-    ((cls_105b6a50 *)param_1)->field1_0x4 = (uintptr_t)((void *)0x0);
-    ((cls_105b6a50 *)param_1)->field2_0x8 = (uintptr_t)((void *)0x0);
+     (param_1 = (cls_105b6ac8 *)heap_alloc((void *)0xc), param_1 != (cls_105b6ac8 *)0x0)) {
+    cls_105b6a50_new(&param_1->base_105b6a50);
+    param_1->field_0x0 = (uintptr_t)((void *)0x105b6ac8/*ROM*/);
+    param_1->field_0x4 = (uintptr_t)((void *)0x0);
+    param_1->field_0x8 = (uintptr_t)((void *)0x0);
   }
-  return (cls_105b6a50 *)param_1;
+  return (param_1 != (cls_105b6ac8 *)0x0) ? &param_1->base_105b6a50 : (cls_105b6a50 *)0x0;
 }

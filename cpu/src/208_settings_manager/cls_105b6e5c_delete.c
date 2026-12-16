@@ -19,9 +19,9 @@ void cls_105b6e5c_delete(cls_105b6e5c *param_1,uint param_2)
     param_1->field_0x4 = 0x105b6e9c/*ROM*/;
     param_1->field_0x8 = 0x105b6ebc/*ROM*/;
     cls_105a2af8_delete(&param_1->field_0x1c,2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->field_0x8,0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->field_0x4,0);
-    reset_vtable_and_free_if_flagged_10428264(param_1,0);
+    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
+    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

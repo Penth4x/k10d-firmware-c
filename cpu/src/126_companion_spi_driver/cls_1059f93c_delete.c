@@ -16,7 +16,7 @@ void cls_1059f93c_delete(cls_1059f93c *param_1,uint param_2)
 {
   if (param_1 != (cls_1059f93c *)0x0) {
     *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_1059f93c/*ROM*/;
-    reset_vtable_and_free_heap((void *)param_1,0);
+    reset_vtable_and_free_heap(&param_1->base_105ab830,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }
