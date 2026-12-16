@@ -41,7 +41,7 @@ int build_string_from_rodata_segments(int param_1)
   frame_.auStack_2c[11] = 0;
   fill_byte_array(frame_.acStack_20,0,0x14);
   frame_.uStack_9 = 0x10;
-  puVar2 = (uint8_t *)&DAT_0000000c;
+  puVar2 = (uint8_t *)0xc;
   copy_bytes_if_flag_set(*(int *)(param_1 + 0xc),&frame_.uStack_9,1,0xc);
   format_string_to_buffer_10545140(&frame_.auStack_2c[0],(char *)0x105f9eb8/*ROM*/,(void *)0x7d6,puVar2);
   copy_string_to_buffer(frame_.acStack_20,&frame_.auStack_2c[0]);
@@ -54,7 +54,7 @@ int build_string_from_rodata_segments(int param_1)
   copy_string_to_buffer(frame_.acStack_20,&frame_.auStack_2c[6]);
   format_string_to_buffer_10545140(&frame_.auStack_2c[6],(char *)0x105f9edc/*ROM*/,(void *)0x19,puVar2);
   copy_string_to_buffer(frame_.acStack_20,&frame_.auStack_2c[6]);
-  format_string_to_buffer_10545140(&frame_.auStack_2c[6],(char *)0x105f9ee4/*ROM*/,(void *)&DAT_0000000c,puVar2);
+  format_string_to_buffer_10545140(&frame_.auStack_2c[6],(char *)0x105f9ee4/*ROM*/,(void *)0xc,puVar2);
   copy_string_to_buffer(frame_.acStack_20,&frame_.auStack_2c[6]);
   iVar1 = call_indirect_and_return_double_plus_one(*(int *)(param_1 + 0xc),frame_.acStack_20,0xd,0xf);
   return iVar1 + 1;

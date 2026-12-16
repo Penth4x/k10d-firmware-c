@@ -8,48 +8,48 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void * FUN_104536e2(uint32_t param_1,uint32_t param_2)
+volatile void * FUN_104536e2(uint32_t param_1,uint32_t param_2)
 
 {
-  void *puVar1;
+  volatile void *puVar1;
   
-  puVar1 = (void *)0x0;
+  puVar1 = (volatile void *)0x0;
   switch(param_2) {
   case 0:
-    puVar1 = (void *)&DAT_40030100;
+    puVar1 = (volatile void *)&DAT_40030100;
     break;
   case 1:
-    puVar1 = (void *)&DAT_40030140;
+    puVar1 = (volatile void *)&DAT_40030140;
     break;
   case 2:
-    puVar1 = (void *)&DAT_40030180;
+    puVar1 = (volatile void *)&DAT_40030180;
     break;
   case 3:
-    puVar1 = (void *)&DAT_400301c0;
+    puVar1 = (volatile void *)&DAT_400301c0;
     break;
   case 4:
-    puVar1 = (void *)&DAT_40030200;
+    puVar1 = (volatile void *)&DAT_40030200;
     break;
   case 5:
-    puVar1 = (void *)&DAT_40030210;
+    puVar1 = (volatile void *)&DAT_40030210;
     break;
   case 6:
-    puVar1 = (void *)&DAT_40030220;
+    puVar1 = (volatile void *)&DAT_40030220;
     break;
   case 7:
-    puVar1 = (void *)&DAT_40030230;
+    puVar1 = (volatile void *)&DAT_40030230;
     break;
   case 8:
-    puVar1 = (void *)&DAT_40030300;
+    puVar1 = (volatile void *)&DAT_40030300;
     break;
   case 9:
-    puVar1 = (void *)&DAT_40030310;
+    puVar1 = (volatile void *)&DAT_40030310;
     break;
   case 10:
-    puVar1 = (void *)&DAT_40030320;
+    puVar1 = (volatile void *)&DAT_40030320;
     break;
   case 0xb:
-    puVar1 = (void *)&DAT_40030330;
+    puVar1 = (volatile void *)&DAT_40030330;
   default:
     break;
   }

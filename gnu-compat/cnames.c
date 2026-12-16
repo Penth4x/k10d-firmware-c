@@ -21,12 +21,12 @@
 
 int atoi(const char *s)
 {
-	return parse_signed_decimal_token((unsigned char *)s);
+	return parse_signed_decimal_token((unsigned char *)(unsigned long)s);
 }
 
 long strtol(const char *s, char **endp, int base)
 {
-	return (long)allocate_buffer_with_status((void *)s, (unsigned int *)endp, base);
+	return (long)allocate_buffer_with_status((void *)(unsigned long)s, (unsigned int *)endp, base);
 }
 
 int memcmp(const void *a, const void *b, size_t n)
@@ -131,5 +131,5 @@ int strncmp(const char *a, const char *b, size_t n)
 
 char *strstr(const char *haystack, const char *needle)
 {
-	return find_common_string_prefix((char *)haystack, (char *)needle);
+	return find_common_string_prefix((char *)(unsigned long)haystack, (char *)(unsigned long)needle);
 }

@@ -73,7 +73,7 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
     *piVar5 = (int)frame_.auStack_1c;
     uVar1 = frame_.auStack_2c[0];
     piVar5[1] = 1;
-    iVar2 = write_buffered_data_block((int)param_1,uVar1,-0x7ffeb600,(void *)&DAT_00000040,(int *)*piVar5,
+    iVar2 = write_buffered_data_block((int)param_1,uVar1,-0x7ffeb600,(void *)0x40,(int *)*piVar5,
                          *(char *)((int)piVar5 + 7));
     if (iVar2 != 0) {
       if (iVar2 != -5) {

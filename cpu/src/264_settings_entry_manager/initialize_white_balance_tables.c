@@ -21,7 +21,7 @@
 void initialize_white_balance_tables(int param_1,uint param_2)
 
 {
-  uint8_t *puVar1;
+  volatile uint8_t *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
@@ -30,7 +30,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   uintptr_t sp;
   uint uVar8;
   
-  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(4));
+  puVar1 = (volatile uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(4));
   *puVar1 = 0;
   puVar1[1] = 1;
   puVar1[2] = 5;
@@ -47,7 +47,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[0xd] = 0;
   puVar1[0xe] = 0;
   puVar1[0xf] = 0;
-  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(5));
+  puVar1 = (volatile uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(5));
   *puVar1 = 0;
   puVar1[1] = 1;
   puVar1[2] = 2;
@@ -60,7 +60,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[9] = 9;
   puVar1[10] = 10;
   puVar1[0xb] = 0xb;
-  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(6));
+  puVar1 = (volatile uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(6));
   *puVar1 = 0;
   puVar1[1] = 2;
   puVar1[2] = 1;
@@ -84,7 +84,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
     *(uint8_t *)(iVar6 + iVar2) = *(uint8_t *)(iVar3 + 0x105d4afd/*ROM*/);
     iVar3 = iVar6;
   } while (iVar6 != 0);
-  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(8));
+  puVar1 = (volatile uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(8));
   *puVar1 = 0;
   puVar1[1] = 3;
   puVar1[2] = 1;
@@ -101,7 +101,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[0xd] = 0;
   puVar1[0xe] = 0;
   puVar1[0xf] = 0;
-  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(9));
+  puVar1 = (volatile uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(9));
   *puVar1 = 0;
   puVar1[1] = 1;
   puVar1[2] = 2;
@@ -114,7 +114,7 @@ void initialize_white_balance_tables(int param_1,uint param_2)
   puVar1[9] = 9;
   puVar1[10] = 10;
   puVar1[0xb] = 0xb;
-  puVar1 = (uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(10));
+  puVar1 = (volatile uint8_t *)FUN_104536e2((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (uint32_t)(10));
   *puVar1 = 0;
   puVar1[1] = 2;
   puVar1[2] = 1;

@@ -18,7 +18,7 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
     short sStack_a;
   } _cfg_14;
   int iVar1;
-  uint16_t *puVar2;
+  volatile uint16_t *puVar2;
   uint32_t uVar3;
   int iVar4;
   int iVar5;
@@ -39,7 +39,7 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
   FUN_1044e870((uint32_t)(param_1->field_0x8), (ushort *)(&_cfg_14.sStack_14));
   FUN_1044e930((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 8) + iVar4)));
   FUN_1044e96e((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 0x10) + iVar4)));
-  puVar2 = (uint16_t *)FUN_1044ef6a((uint32_t)(param_1->field_0x8));
+  puVar2 = (volatile uint16_t *)FUN_1044ef6a((uint32_t)(param_1->field_0x8));
   iVar1 = 0x1ff;
   iVar4 = *(int *)(*(int *)(param_3 + 4) + iVar5);
   iVar7 = 0;
@@ -52,7 +52,7 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
     iVar1 = iVar1 + -1;
     iVar7 = iVar7 + 8;
   } while (-1 < iVar1);
-  puVar2 = (uint16_t *)FUN_1044ef72((uint32_t)(param_1->field_0x8));
+  puVar2 = (volatile uint16_t *)FUN_1044ef72((uint32_t)(param_1->field_0x8));
   iVar1 = 0x1ff;
   iVar4 = *(int *)(*(int *)(param_3 + 0xc) + iVar5);
   iVar5 = 0;

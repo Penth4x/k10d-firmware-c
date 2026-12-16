@@ -12,27 +12,27 @@ void FUN_1044e3c4(uint32_t param_1,ushort param_2,int param_3)
 
 {
   bool bVar1;
-  ushort *puVar2;
+  volatile ushort *puVar2;
   
-  puVar2 = (ushort *)0x0;
+  puVar2 = (volatile ushort *)0x0;
   if (param_3 == 0) {
-    puVar2 = (ushort *)&DAT_40100106;
+    puVar2 = (volatile ushort *)&DAT_40100106;
     bVar1 = false;
   }
   else if (param_3 == 1) {
-    puVar2 = (ushort *)&DAT_4010010e;
+    puVar2 = (volatile ushort *)&DAT_4010010e;
     bVar1 = false;
   }
   else if (param_3 == 2) {
-    puVar2 = (ushort *)&DAT_40100116;
+    puVar2 = (volatile ushort *)&DAT_40100116;
     bVar1 = false;
   }
   else if (param_3 == 3) {
-    puVar2 = (ushort *)&DAT_4010011e;
+    puVar2 = (volatile ushort *)&DAT_4010011e;
     bVar1 = false;
   }
   else if (param_3 == 4) {
-    puVar2 = (ushort *)&DAT_40100126;
+    puVar2 = (volatile ushort *)&DAT_40100126;
     bVar1 = false;
   }
   else {

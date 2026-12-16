@@ -103,8 +103,8 @@ void instantiate_and_link_object_graph_103c0fcc(cls_105950ac *param_1,uint32_t p
   pvVar28 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x107001c,(void *)0x218,(void *)0x60);
   pvVar29 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x107001d,(void *)0x218,(void *)0x60);
   iVar26 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x107001e,(void *)0x248,(void *)0x60));
-  puVar36 = (uint8_t *)&DAT_00000200;
-  puVar39 = (uint8_t *)&DAT_00000060;
+  puVar36 = (uint8_t *)0x200;
+  puVar39 = (uint8_t *)0x60;
   iVar30 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x107001f,(void *)0x200,(void *)0x60));
   iterate_and_remove_list_entry(pvVar27,pvVar29,puVar36,puVar39);
   iterate_and_remove_list_entry(pvVar27,pvVar28,puVar36,puVar39);
@@ -118,7 +118,7 @@ void instantiate_and_link_object_graph_103c0fcc(cls_105950ac *param_1,uint32_t p
   pvVar32 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1070024,(void *)0x218,(void *)0x90);
   pvVar33 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1070025,(void *)0x218,(void *)0x90);
   pvVar37 = (void *)0x248;
-  puVar36 = (uint8_t *)&DAT_00000090;
+  puVar36 = (uint8_t *)0x90;
   iVar26 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1070026,(void *)0x248,(void *)0x90));
   iterate_and_remove_list_entry(pvVar28,pvVar29,pvVar37,puVar36);
   iterate_and_remove_list_entry(pvVar28,pvVar31,pvVar37,puVar36);

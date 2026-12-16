@@ -8,8 +8,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void * FUN_1044ef8a(uint32_t param_x0)
+volatile void * FUN_1044ef8a(uint32_t param_x0)
 
 {
-  return (void *)&DAT_4010c000;
+  return (volatile void *)&DAT_4010c000;
 }
