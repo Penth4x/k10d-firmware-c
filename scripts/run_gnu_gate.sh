@@ -3,6 +3,7 @@
 # Usage: run_gnu_gate.sh <candidate.BIN> [label]
 
 set -e
+set -o pipefail   # every hard check runs as `check | tee file || RC=$?`: without pipefail its status is tee's (0) and no check can fail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN="${1:?Usage: run_gnu_gate.sh <candidate.BIN> [label]}"
