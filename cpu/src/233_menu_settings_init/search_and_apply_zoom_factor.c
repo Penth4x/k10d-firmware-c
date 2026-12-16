@@ -140,9 +140,9 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     _cfg_bc.uStack_a6 = 0;
     _cfg_bc.uStack_a4 = 0;
     uVar6 = *(uint32_t *)(param_1 + 0x4c);
-    bVar2 = (&DAT_105b94e1/*ROM*/)[iVar10];
-    bVar1 = (&DAT_105b94e0/*ROM*/)[iVar10];
-    *(ushort *)((int)piVar20 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar10];
+    bVar2 = DAT_105b94e1[iVar10];
+    bVar1 = DAT_105b94e0[iVar10];
+    *(ushort *)((int)piVar20 + 2) = (ushort)(byte)DAT_105b94e2[iVar10];
     forward_event_with_payload(uVar6,&_cfg_bc.auStack_bc[0],(ushort)bVar1,(ushort)bVar2,*(uint16_t *)((int)piVar20 + 2));
     _cfg_bc.uStack_90 = 0;
     _cfg_bc.uStack_8e = 0;
@@ -221,10 +221,10 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     _cfg_bc.uStack_aa = (short)(iVar17 * uVar5);
     _cfg_bc.uStack_a6 = (short)(iVar13 - iVar18 * uVar5 >> 1);
     _cfg_bc.uStack_a4 = (short)(iVar14 - iVar11 * uVar5 >> 1);
-    bVar2 = (&DAT_105b94e1/*ROM*/)[iVar10];
-    bVar3 = (&DAT_105b94e2/*ROM*/)[iVar10];
+    bVar2 = DAT_105b94e1[iVar10];
+    bVar3 = DAT_105b94e2[iVar10];
     uVar6 = *(uint32_t *)(param_1 + 0x4c);
-    bVar1 = (&DAT_105b94e0/*ROM*/)[iVar10];
+    bVar1 = DAT_105b94e0[iVar10];
     *(uint16_t *)((int)piVar20 + 2) = _cfg_24.auStack_c[1];
     *(uint32_t **)((int)piVar20 + 4) = &auStack_3c[0];
     *(uint32_t **)((int)piVar20 + 8) = &auStack_3c[1];

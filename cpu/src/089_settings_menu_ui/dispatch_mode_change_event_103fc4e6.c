@@ -49,8 +49,8 @@ cls_10597dcc * dispatch_mode_change_event_103fc4e6(cls_10597dcc *param_1,int par
       set_exposure_mode_state(param_1, (uint32_t)param_2);
       dispatch_state_based_on_setting(param_1);
       iVar8 = menu_item_register((int)param_1->field_0x0,0x18e005b);
-      uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
-      uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
+      uVar2 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
+      uVar3 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
       pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
       sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
       pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
@@ -75,8 +75,8 @@ cls_10597dcc * dispatch_mode_change_event_103fc4e6(cls_10597dcc *param_1,int par
       set_exposure_mode_state(param_1,param_1->field_0x22);
       dispatch_state_based_on_setting(param_1);
       iVar8 = menu_item_register((int)param_1->field_0x0,0x18e005b);
-      uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
-      uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
+      uVar2 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
+      uVar3 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
       pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
       sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
       pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
@@ -105,8 +105,8 @@ cls_10597dcc * dispatch_mode_change_event_103fc4e6(cls_10597dcc *param_1,int par
         set_exposure_mode_state(param_1, (uint32_t)param_2);
         dispatch_state_based_on_setting(param_1);
         iVar8 = menu_item_register((int)param_1->field_0x0,0x18e005b);
-        uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
-        uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
+        uVar2 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
+        uVar3 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
         pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
         sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
         pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
@@ -130,8 +130,8 @@ cls_10597dcc * dispatch_mode_change_event_103fc4e6(cls_10597dcc *param_1,int par
         set_exposure_mode_state(param_1,param_1->field_0x22);
         dispatch_state_based_on_setting(param_1);
         iVar8 = menu_item_register((int)param_1->field_0x0,0x18e005b);
-        uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
-        uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
+        uVar2 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
+        uVar3 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
         pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
         sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
         pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));

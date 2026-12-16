@@ -278,9 +278,9 @@ code_r0x104c6a34:
     *(uint16_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xf0) = 0;
     iVar20 = param_6 * 3;
     uVar13 = *(uint32_t *)(param_1 + 0x4c);
-    bVar2 = (&DAT_105b94e1/*ROM*/)[iVar20];
-    bVar1 = (&DAT_105b94e0/*ROM*/)[iVar20];
-    *(ushort *)((int)piVar21 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar20];
+    bVar2 = DAT_105b94e1[iVar20];
+    bVar1 = DAT_105b94e0[iVar20];
+    *(ushort *)((int)piVar21 + 2) = (ushort)(byte)DAT_105b94e2[iVar20];
     forward_event_with_payload(uVar13,&_cfg_2d8.uStack_2d8,(ushort)bVar1,(ushort)bVar2,*(uint16_t *)((int)piVar21 + 2));
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xc0) = *(uint32_t *)(puStack_35c + 0x20);
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xc4) = *(uint32_t *)(puStack_35c + 0x24);
@@ -315,9 +315,9 @@ code_r0x104c6a34:
     _cfg_2d8.auStack_1c[1] = 0;
     _cfg_2d8.auStack_1c[2] = 0;
     _cfg_2d8.auStack_1c[3] = 0;
-    bVar2 = (&DAT_105b94e1/*ROM*/)[iVar20];
-    bVar3 = (&DAT_105b94e2/*ROM*/)[iVar20];
-    bVar1 = (&DAT_105b94e0/*ROM*/)[iVar20];
+    bVar2 = DAT_105b94e1[iVar20];
+    bVar3 = DAT_105b94e2[iVar20];
+    bVar1 = DAT_105b94e0[iVar20];
     uVar13 = *(uint32_t *)(param_1 + 0x4c);
     *(uint16_t *)((int)piVar21 + 2) = _cfg_2d8.auStack_c[1];
     *(int **)((int)piVar21 + 4) = &_cfg_2d8.auStack_24[0];

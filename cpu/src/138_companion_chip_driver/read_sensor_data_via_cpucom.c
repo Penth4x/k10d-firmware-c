@@ -59,8 +59,8 @@ int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
         _cfg_e.uStack_a = (uint8_t)(uVar9 >> 8);
         _cfg_e.uStack_9 = (uint8_t)uVar9;
         (((vtbl_entry*)(*param_1))[10].fn)((int)((vtbl_entry*)(*param_1))[10].adj + (int)param_1,&_cfg_e.uStack_e,6);
-        cpucom_msg_set_cmd((void*)(param_1[6]),DAT_105a72fc/*ROM*/);
-        cpucom_resp_set_insize((void *)param_1[6],(uint)DAT_105a72fd/*ROM*/);
+        cpucom_msg_set_cmd((void*)(param_1[6]),DAT_105a72fc[0]/*ROM*/);
+        cpucom_resp_set_insize((void *)param_1[6],(uint)DAT_105a72fd[0]/*ROM*/);
         pvVar6 = (void *)param_1[6];
         pvVar3 = (void *)(((vtbl_entry*)(*param_1))[13].fn)
                                    ((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1);
@@ -79,15 +79,15 @@ int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
             do {
               uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
                                 ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd/*ROM*/ + cVar8,0xff);
+                                 DAT_105a72fd[0]/*ROM*/ + cVar8,0xff);
               *(uint8_t *)(iVar2 + iVar7) = uVar5;
               uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
                                 ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd/*ROM*/ + cVar8 + '\x01',0xff);
+                                 DAT_105a72fd[0]/*ROM*/ + cVar8 + '\x01',0xff);
               *(uint8_t *)(iVar2 + iVar7 + 1) = uVar5;
               uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
                                 ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd/*ROM*/ + cVar8 + '\x02',0xff);
+                                 DAT_105a72fd[0]/*ROM*/ + cVar8 + '\x02',0xff);
               cVar8 = cVar8 + '\x03';
               *(uint8_t *)(iVar2 + iVar7 + 2) = uVar5;
               iVar10 = iVar10 + -3;
@@ -96,7 +96,7 @@ int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
           }
           for (iVar10 = iVar10 + 2; -1 < iVar10; iVar10 = iVar10 + -1) {
             uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
-                              ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,DAT_105a72fd/*ROM*/ + cVar8,
+                              ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,DAT_105a72fd[0]/*ROM*/ + cVar8,
                                0xff);
             cVar8 = cVar8 + '\x01';
             *(uint8_t *)(iVar2 + iVar7) = uVar5;

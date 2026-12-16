@@ -76,8 +76,8 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     iVar1 = 0;
   }
   else {
-    uVar8 = *(uint *)((uint8_t *)&DAT_105b94ec/*ROM*/ + param_5 * 4);
-    uStack_9c = *(uint *)((uint8_t *)&DAT_105b9530/*ROM*/ + param_5 * 4);
+    uVar8 = *(uint *)(DAT_105b94ec/*ROM*/ + param_5 * 4);
+    uStack_9c = *(uint *)(DAT_105b9530/*ROM*/ + param_5 * 4);
     if (*(char *)(param_1 + 0xe0) == '\0') {
       iVar1 = 5;
       bVar11 = false;
@@ -157,9 +157,9 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     *(uint **)(puVar10 + 0x10) = _cfg_58.auStack_1c + 2;
     *(uint **)(puVar10 + 0x14) = _cfg_58.auStack_1c + 3;
     *(uint **)(puVar10 + 0x18) = _cfg_58.auStack_1c + 4;
-    *(ushort *)(puVar10 + 0x1e) = (ushort)DAT_105b94e0/*ROM*/;
-    *(ushort *)(puVar10 + 0x22) = (ushort)DAT_105b94e1/*ROM*/;
-    *(ushort *)(puVar10 + 0x26) = (ushort)DAT_105b94e2/*ROM*/;
+    *(ushort *)(puVar10 + 0x1e) = (ushort)DAT_105b94e0[0]/*ROM*/;
+    *(ushort *)(puVar10 + 0x22) = (ushort)DAT_105b94e1[0]/*ROM*/;
+    *(ushort *)(puVar10 + 0x26) = (ushort)DAT_105b94e2[0]/*ROM*/;
     iVar1 = compute_six_fixed_point_values(uVar4,&_cfg_58.uStack_58,&_cfg_58.uStack_3c,
                          (short)(((uVar8 & 0xfffe) << 8) / (uVar5 & 0xffff)),
                          *(uint16_t *)(puVar10 + 2),*(int **)(puVar10 + 4),*(int **)(puVar10 + 8),

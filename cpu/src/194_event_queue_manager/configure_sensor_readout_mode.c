@@ -77,7 +77,7 @@ uint32_t configure_sensor_readout_mode(int param_1,int param_2,int param_3)
     frame_.iStack_3c = 1;
     iVar3 = 0;
     do {
-      uVar1 = *(uint32_t *)((uint8_t *)&DAT_105b3f94/*ROM*/ + iVar3);
+      uVar1 = *(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       *(uint16_t *)(puVar6 + 6) = 0x50;
       fill_2d_region_with_byte_1049096c(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],*(ushort *)(puVar6 + 6));
@@ -87,7 +87,7 @@ uint32_t configure_sensor_readout_mode(int param_1,int param_2,int param_3)
       puVar6[3] = (char)uVar1;
       *(uint16_t *)(puVar6 + 6) = 0x28;
       fill_2d_region_with_byte_1049096c(param_1,0x140,0xf0,iVar5,puVar6[3],*(ushort *)(puVar6 + 6));
-      uVar1 = *(uint32_t *)((uint8_t *)&DAT_105b3f98/*ROM*/ + iVar3);
+      uVar1 = *(uint32_t *)(DAT_105b3f98/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       *(uint16_t *)(puVar6 + 6) = 0x50;
       fill_2d_region_with_byte_1049096c(param_1,0x280,0x1e0,frame_.iStack_88 + 0x50,puVar6[3],*(ushort *)(puVar6 + 6));
@@ -97,7 +97,7 @@ uint32_t configure_sensor_readout_mode(int param_1,int param_2,int param_3)
       puVar6[3] = (char)uVar1;
       *(uint16_t *)(puVar6 + 6) = 0x28;
       fill_2d_region_with_byte_1049096c(param_1,0x140,0xf0,iVar5 + 0x28,puVar6[3],*(ushort *)(puVar6 + 6));
-      uVar1 = *(uint32_t *)((uint8_t *)&DAT_105b3f9c/*ROM*/ + iVar3);
+      uVar1 = *(uint32_t *)(DAT_105b3f9c/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       *(uint16_t *)(puVar6 + 6) = 0x50;
       fill_2d_region_with_byte_1049096c(param_1,0x280,0x1e0,frame_.iStack_88 + 0xa0,puVar6[3],*(ushort *)(puVar6 + 6));
@@ -107,7 +107,7 @@ uint32_t configure_sensor_readout_mode(int param_1,int param_2,int param_3)
       puVar6[3] = (char)uVar1;
       *(uint16_t *)(puVar6 + 6) = 0x28;
       fill_2d_region_with_byte_1049096c(param_1,0x140,0xf0,iVar5 + 0x50,puVar6[3],*(ushort *)(puVar6 + 6));
-      uVar1 = *(uint32_t *)((uint8_t *)&DAT_105b3fa0/*ROM*/ + iVar3);
+      uVar1 = *(uint32_t *)(DAT_105b3fa0/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       *(uint16_t *)(puVar6 + 6) = 0x50;
       fill_2d_region_with_byte_1049096c(param_1,0x280,0x1e0,frame_.iStack_88 + 0xf0,puVar6[3],*(ushort *)(puVar6 + 6));
@@ -162,13 +162,13 @@ uint32_t configure_sensor_readout_mode(int param_1,int param_2,int param_3)
   case 9:
   case 10:
     iVar3 = (param_2 + -2) * 4;
-    puVar6[3] = (char)((uint)*(uint32_t *)((uint8_t *)&DAT_105b3f94/*ROM*/ + iVar3) >> 0x10);
+    puVar6[3] = (char)((uint)*(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3) >> 0x10);
     *(uint16_t *)(puVar6 + 6) = 0x280;
     fill_2d_region_with_byte_1049096c(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],*(ushort *)(puVar6 + 6));
-    puVar6[3] = (char)((uint)*(uint32_t *)((uint8_t *)&DAT_105b3f94/*ROM*/ + iVar3) >> 8);
+    puVar6[3] = (char)((uint)*(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3) >> 8);
     *(uint16_t *)(puVar6 + 6) = 0x140;
     fill_2d_region_with_byte_1049096c(param_1,0x140,0xf0,frame_.iStack_84,puVar6[3],*(ushort *)(puVar6 + 6));
-    puVar6[3] = (char)*(uint32_t *)((uint8_t *)&DAT_105b3f94/*ROM*/ + iVar3);
+    puVar6[3] = (char)*(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3);
     *(uint16_t *)(puVar6 + 6) = 0x140;
     break;
   case 0xb:

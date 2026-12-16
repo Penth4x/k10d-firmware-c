@@ -20,7 +20,7 @@ typedef unsigned long long ulonglong;
 typedef long long          longlong;
 
 /* globals.h data symbols referenced by the runtime bodies */
-extern unsigned char DAT_106220f1;   /* escape-char lookup table (sscanf) */
+extern unsigned char DAT_106220f1[];   /* escape-char lookup table (sscanf) */
 extern unsigned int  DAT_10622234;   /* format spec table word */
 extern unsigned int  DAT_10622238;   /* format spec table word */
 extern unsigned int  _DAT_80014a6c;  /* sprintf scratch (format_string_to_buffer) */

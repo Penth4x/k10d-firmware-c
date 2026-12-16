@@ -21,6 +21,6 @@ void telemetry_dispatch_walker(uint32_t param_1,int param_2)
                        @r12.\nParams: param_1 = unused, param_2 = handler index (0-5).\nReturns:
                        void (never returns from handler). */
                     /* WARNING: Could not recover jumptable at 0x1050ee5a. Too many branches */
-  (**(code **)(&test_item_dispatch_jumptable + param_2 * 4))();
+  (**(code **)(test_item_dispatch_jumptable + param_2 * 4))();
   return;
 }

@@ -17,10 +17,10 @@ void FUN_10454246(uint32_t param_1,int param_2)
   iVar2 = 0x3ff;
   iVar1 = 0;
   do {
-    *(uint16_t *)(&DAT_4000e000 + iVar1) = *(uint16_t *)(iVar1 + param_2);
-    *(uint16_t *)(&DAT_4000e002 + iVar1) = *(uint16_t *)(iVar1 + 2 + param_2);
-    *(uint16_t *)(&DAT_4000e004 + iVar1) = *(uint16_t *)(iVar1 + 4 + param_2);
-    *(uint16_t *)(&DAT_4000e006 + iVar1) = *(uint16_t *)(iVar1 + 6 + param_2);
+    DAT_4000e000[(uint)iVar1 >> 1] = *(uint16_t *)(iVar1 + param_2);
+    DAT_4000e000[((uint)iVar1 >> 1) + 1] = *(uint16_t *)(iVar1 + 2 + param_2);
+    DAT_4000e000[((uint)iVar1 >> 1) + 2] = *(uint16_t *)(iVar1 + 4 + param_2);
+    DAT_4000e000[((uint)iVar1 >> 1) + 3] = *(uint16_t *)(iVar1 + 6 + param_2);
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 8;
   } while (-1 < iVar2);

@@ -34,8 +34,8 @@ uint32_t FUN_1045d3c8(int param_1,int param_2)
   }
   else {
     uVar1 = 1;
-    if ((*(byte *)(*(int *)(&DAT_105a5c64/*ROM*/ + param_2 * 8) + param_1 + 4) &
-        (&DAT_105a5c68/*ROM*/)[param_2 * 8]) == 0) {
+    if ((*(byte *)(*(int *)( DAT_105a5c64/*ROM*/ + param_2 * 8) + param_1 + 4) &
+        DAT_105a5c68[param_2 * 8]) == 0) {
       uVar1 = 0;
     }
   }

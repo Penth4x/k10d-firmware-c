@@ -33,9 +33,9 @@ void dispatch_virtual_call_and_notify(cls_10562400 *param_1)
   if (piVar2 != (int *)0x0) {
     iVar3 = *piVar2;
     sVar1 = *(short *)(iVar3 + 0x20);
-    auStack_14[2] = *(uint32_t *)((uint8_t *)&DAT_80019868/*SDRAM*/ + 12);
-    auStack_14[1] = *(uint32_t *)((uint8_t *)&DAT_80019868/*SDRAM*/ + 8);
-    auStack_14[0] = *(uint32_t *)((uint8_t *)&DAT_80019868/*SDRAM*/ + 4);
+    auStack_14[2] = *(uint32_t *)(DAT_80019868/*SDRAM*/ + 12);
+    auStack_14[1] = *(uint32_t *)(DAT_80019868/*SDRAM*/ + 8);
+    auStack_14[0] = *(uint32_t *)(DAT_80019868/*SDRAM*/ + 4);
     (((vtbl_entry*)(iVar3))[4].fn)((int)sVar1 + (int)piVar2,auStack_14);
   }
   call_single_helper_104df450((int)(param_1),(uint32_t)(param_1[0x46].field_0x74));

@@ -47,17 +47,17 @@ void populate_struct_with_obfuscated_bytes(void *param_1,uint32_t param_2,uint32
   do {
     *(byte *)((int)param_1 + iVar1 + 0x264) = (DAT_105a7fd8/*ROM*/)[iVar1] ^ 0xb4;
     *(byte *)((int)param_1 + iVar1 + 0x274) = (DAT_105a7fe8/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x284) = (&DAT_105a7ff8/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x265) = (&DAT_105a7fd9/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x275) = (&DAT_105a7fe9/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x285) = (&DAT_105a7ff9/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x266) = (&DAT_105a7fda/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x276) = (&DAT_105a7fea/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x286) = (&DAT_105a7ffa/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x267) = (&DAT_105a7fdb/*ROM*/)[iVar1] ^ 0xb4;
-    *(byte *)((int)param_1 + iVar1 + 0x277) = (&DAT_105a7feb/*ROM*/)[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x284) = DAT_105a7ff8[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x265) = DAT_105a7fd9[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x275) = DAT_105a7fe9[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x285) = DAT_105a7ff9[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x266) = DAT_105a7fda[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x276) = DAT_105a7fea[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x286) = DAT_105a7ffa[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x267) = DAT_105a7fdb[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x277) = DAT_105a7feb[iVar1] ^ 0xb4;
     iVar4 = iVar4 + -1;
-    *(byte *)((int)param_1 + iVar1 + 0x287) = (&DAT_105a7ffb/*ROM*/)[iVar1] ^ 0xb4;
+    *(byte *)((int)param_1 + iVar1 + 0x287) = DAT_105a7ffb[iVar1] ^ 0xb4;
     iVar1 = iVar1 + 4;
   } while (-1 < iVar4);
   *(uint8_t *)((int)param_1 + 0x26a) = _cfg_c.uStack_c;

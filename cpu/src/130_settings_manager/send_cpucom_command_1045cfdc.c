@@ -25,8 +25,8 @@ uint32_t send_cpucom_command_1045cfdc(int *param_1,void *param_2,int param_3,uin
     uStack_10 = 1;
     (((vtbl_entry*)(*param_1))[9].fn)((int)((vtbl_entry*)(*param_1))[9].adj + (int)param_1,0,param_4,0xff);
     iVar4 = (uint)(param_3 != 0) * 2;
-    cpucom_msg_set_cmd((void*)(param_1[6]),(&DAT_105a5c5c/*ROM*/)[iVar4]);
-    cpucom_resp_set_insize((void *)param_1[6],(uint)(byte)(&DAT_105a5c5d/*ROM*/)[iVar4]);
+    cpucom_msg_set_cmd((void*)(param_1[6]),DAT_105a5c5c[iVar4]);
+    cpucom_resp_set_insize((void *)param_1[6],(uint)(byte)DAT_105a5c5d[iVar4]);
     pvVar3 = (void *)param_1[6];
     pvVar1 = (void *)(((vtbl_entry*)(*param_1))[13].fn)((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1)
     ;

@@ -90,7 +90,7 @@ int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int
     local_52[2] = local_52[2] | 8;
     pbVar10 = pbVar9;
   }
-  if ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) == 0) {
+  if ((DAT_106220f1[*pbVar9] & 0x20) == 0) {
     if (*pbVar9 == 0x2a) {
       piVar3 = (int *)*param_3;
       pbVar9 = pbVar10 + 2;
@@ -107,11 +107,11 @@ int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int
     do {
       frame_.iStack_34 = frame_.iStack_34 * 10 + (uint)*pbVar9 + -0x30;
       pbVar9 = pbVar9 + 1;
-    } while ((((uint8_t *)&DAT_106220f1)[*pbVar9] & 0x20) != 0);
+    } while ((DAT_106220f1[*pbVar9] & 0x20) != 0);
   }
   if (*pbVar9 == 0x2e) {
     pbVar10 = pbVar9 + 1;
-    if ((((uint8_t *)&DAT_106220f1)[*pbVar10] & 0x20) == 0) {
+    if ((DAT_106220f1[*pbVar10] & 0x20) == 0) {
       if (*pbVar10 == 0x2a) {
         puVar4 = (uint32_t *)*param_3;
         *param_3 = (int)(puVar4 + 1);
@@ -123,7 +123,7 @@ int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int
       do {
         pbVar11 = (byte *)((int)pbVar11 * 10 + (uint)*pbVar10 + -0x30);
         pbVar10 = pbVar10 + 1;
-      } while ((((uint8_t *)&DAT_106220f1)[*pbVar10] & 0x20) != 0);
+      } while ((DAT_106220f1[*pbVar10] & 0x20) != 0);
     }
     uVar13 = 0;
     pbVar9 = pbVar10;

@@ -187,9 +187,9 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   _cfg_40.uStack_c = 0;
                   uVar3 = *(uint32_t *)(param_1 + 0x4c);
                   iVar4 = *(int *)(param_1 + 0x1f0) * 3;
-                  bVar1 = (&DAT_105b94e0/*ROM*/)[iVar4];
-                  bVar2 = (&DAT_105b94e1/*ROM*/)[iVar4];
-                  *(ushort *)((int)piVar12 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar4];
+                  bVar1 = DAT_105b94e0[iVar4];
+                  bVar2 = DAT_105b94e1[iVar4];
+                  *(ushort *)((int)piVar12 + 2) = (ushort)(byte)DAT_105b94e2[iVar4];
                   forward_event_with_payload(uVar3,&_cfg_40.auStack_24[0],(ushort)bVar1,(ushort)bVar2,
                                *(uint16_t *)((int)piVar12 + 2));
                   _cfg_40.auStack_40[1] = cStack_254.field_0x20;

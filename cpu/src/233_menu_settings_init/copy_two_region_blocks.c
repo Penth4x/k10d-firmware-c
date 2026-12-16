@@ -107,11 +107,11 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     _cfg_60.uStack_4a = 0;
     param_4 = param_4 * 3;
     uVar18 = *(uint32_t *)(param_1 + 0x4c);
-    pbVar7 = &DAT_105b94e0/*ROM*/ + param_4;
-    bVar3 = (&DAT_105b94e1/*ROM*/)[param_4];
+    pbVar7 = DAT_105b94e0/*ROM*/ + param_4;
+    bVar3 = DAT_105b94e1[param_4];
     bVar1 = *pbVar7;
     _cfg_60.uStack_48 = _cfg_60.uStack_4a;
-    *(ushort *)(puVar24 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[param_4];
+    *(ushort *)(puVar24 + 2) = (ushort)(byte)DAT_105b94e2[param_4];
     forward_event_with_payload(uVar18,&_cfg_60.auStack_60[0],(ushort)bVar1,(ushort)bVar3,*(uint16_t *)(puVar24 + 2));
     _cfg_44.uStack_34 = 0;
     (*(int *)&_cfg_44.auStack_44[1]) = *(int *)(param_2 + 0x20);
@@ -139,8 +139,8 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     _cfg_20.aiStack_1c[3] = 0;
     _cfg_20.aiStack_1c[4] = 0;
     bVar1 = *pbVar7;
-    bVar3 = (&DAT_105b94e1/*ROM*/)[param_4];
-    bVar4 = (&DAT_105b94e2/*ROM*/)[param_4];
+    bVar3 = DAT_105b94e1[param_4];
+    bVar4 = DAT_105b94e2[param_4];
     uVar18 = *(uint32_t *)(param_1 + 0x4c);
     *(uint16_t *)(puVar24 + 2) = 0x200;
     *(int **)(puVar24 + 4) = &_cfg_20.iStack_20;
@@ -181,10 +181,10 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
         _cfg_60.uStack_4e = (uint16_t)uVar18;
         _cfg_60.uStack_4a = 0;
         uVar18 = *(uint32_t *)(param_1 + 0x4c);
-        bVar5 = (&DAT_105b94e1/*ROM*/)[param_4];
+        bVar5 = DAT_105b94e1[param_4];
         bVar2 = *pbVar7;
         _cfg_60.uStack_48 = _cfg_60.uStack_4a;
-        *(ushort *)(puVar24 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[param_4];
+        *(ushort *)(puVar24 + 2) = (ushort)(byte)DAT_105b94e2[param_4];
         forward_event_with_payload(uVar18,&_cfg_60.auStack_60[0],(ushort)bVar2,(ushort)bVar5,*(uint16_t *)(puVar24 + 2));
         (*(int *)&_cfg_44.auStack_44[1]) = _cfg_27c.cStack_27c.field_0x20;
         (*(int *)&_cfg_44.auStack_44[2]) = _cfg_27c.cStack_27c.field_0x24;
