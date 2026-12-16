@@ -16,7 +16,7 @@
 uint32_t imgp_done_to_events(cls_105d48e4 *param_1,uint8_t *param_2,uint param_3)
 
 {
-  if (param_2 == &SUB_80000002) {
+  if (param_2 == (uint8_t *)&SUB_80000002) {
     if ((param_3 & 0x20) != 0) {
       invoke_virtual_slot_two_104272e4((void *)&param_1->field_0x1c,0x400001,0);
     }

@@ -39,7 +39,7 @@ void init_class_105a2c1c_fields(uint32_t param_1,void *param_2,void *param_3,voi
   pvVar2 = (void *)0x2;
   if (2 < frame_.sStack_1e) {
     do {
-      iVar1 = __trap_get_task_status_info((int)(short)pvVar2,frame_.auStack_48);
+      iVar1 = __trap_get_task_status_info((int)(short)(intptr_t)pvVar2,frame_.auStack_48);
       if (iVar1 == 0) {
         if (*frame_.piStack_28 == 0x5aa55aa5) {
           console_printf((void *)0x105a2c94/*ROM*/,pvVar2,(void *)(int)frame_.sStack_46,param_4);
