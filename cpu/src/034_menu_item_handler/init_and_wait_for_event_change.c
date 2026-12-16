@@ -57,7 +57,7 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
         if (bVar6) {
           param_1->field_0x34 = iStack_c;
           *(uint16_t *)&param_1->field_0x2c = *(uint16_t *)(iStack_c + 4);
-          param_1->field_0x2e = *(uint16_t *)(param_1->field_0x34 + 6);
+          param_1->field_0x2e.w = *(uint16_t *)(param_1->field_0x34 + 6);
           break;
         }
         iVar3 = dispatch_event_and_return_field(param_1,0xffffffff);

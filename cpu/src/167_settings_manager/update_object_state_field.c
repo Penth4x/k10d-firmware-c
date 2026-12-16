@@ -34,7 +34,7 @@ uint32_t update_object_state_field(int param_1,int param_2,void *param_3,uint32_
     }
   }
   else {
-    piVar3 = (int *)call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8));
+    piVar3 = (int *)call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8),(uint32_t)*(uint16_t *)((int)param_3 + 2));
     if (piVar3 == (int *)0x0) {
       uVar1 = 1;
     }

@@ -147,7 +147,7 @@ void instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t pa
   *(uint32_t *)&param_1->field_0x44 = *(uint32_t *)(param_1->field_0x3c + 4);
   *(uint32_t *)&param_1->field_0x48 = *(uint32_t *)(param_1->field_0x3c + 8);
   *(uint32_t *)&param_1->field_0x4c = *(uint32_t *)(param_1->field_0x3c + 0xc);
-  *(uint16_t *)&param_1->field_0x50 = 0x280;
+  param_1->field_0x50 = 0x280;
   param_1->field_0x52 = 0x1e0;
   uVar103 = uVar102;
   pvVar12 = (void *)get_or_init_static_buffer_10495746();

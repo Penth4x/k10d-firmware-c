@@ -11,7 +11,7 @@ bool store_result_and_check_zero_104804bc(int param_1,uint32_t param_2,void *par
 {
   int iVar1;
   
-  iVar1 = FUN_1053f374((uint32_t)(param_2), (int)(param_3));
+  iVar1 = validate_and_copy_lens_object_fields((uint32_t)(param_2), (int)(param_3));
   *(int *)(param_1 + 4) = iVar1;
   return iVar1 == 0;
 }

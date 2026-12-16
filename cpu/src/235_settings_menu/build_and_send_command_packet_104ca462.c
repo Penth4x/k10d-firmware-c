@@ -90,8 +90,8 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     *(uint16_t *)(param_1 + 0x1da) = *(uint16_t *)(param_1 + 0x1d2);
     *(uint16_t *)(param_1 + 0x1dc) = *(uint16_t *)(param_1 + 0x1d4);
     *(uint16_t *)(param_1 + 0x1de) = *(uint16_t *)(param_1 + 0x1d6);
-    bVar2 = DAT_105b94e1/*ROM*/;
-    bVar1 = DAT_105b94e0/*ROM*/;
+    bVar2 = DAT_105b94e1[0]/*ROM*/;
+    bVar1 = DAT_105b94e0[0]/*ROM*/;
     _cfg_24.uStack_20 = *(uint32_t *)(param_3 + 0x20);
     _cfg_24.uStack_1c = *(uint32_t *)(param_3 + 0x24);
     _cfg_24.uStack_18 = *(uint32_t *)(param_3 + 0x28);
@@ -100,7 +100,7 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_24.uStack_c = 0;
     uVar6 = *(uint32_t *)(param_1 + 0x4c);
     _cfg_24.uStack_10 = uVar5;
-    *(ushort *)(puVar11 + 2) = (ushort)DAT_105b94e2/*ROM*/;
+    *(ushort *)(puVar11 + 2) = (ushort)DAT_105b94e2[0]/*ROM*/;
     forward_event_with_payload(uVar6,&_cfg_24.uStack_24,(ushort)bVar1,(ushort)bVar2,*(uint16_t *)(puVar11 + 2));
     _cfg_40.auStack_40[1] = *(uint32_t *)(param_2 + 0x20);
     _cfg_40.auStack_40[2] = *(uint32_t *)(param_2 + 0x24);

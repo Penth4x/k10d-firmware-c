@@ -157,7 +157,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
         alloc_two_word_pair_1045c3dc(_cfg_2d8.auStack_a0,uVar17,uVar4);
         iVar10 = compute_buffer_size_and_init((cls_105b9458 *)_cfg_2d8.auStack_2bc,_cfg_2d8.auStack_a0,2);
         if (iVar10 == 0) {
-          if (((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 128)) == 2) {
+          if (*(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x10) == 2) {
             *(uint8_t *)(param_1 + 0x219) = 1;
           }
         }
@@ -171,10 +171,10 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
           _cfg_300.uStack_2e2 = (uint16_t)uVar4;
           _cfg_300.uStack_2de = 0;
           _cfg_300.uStack_2dc = (uint16_t)uVar8;
-          _cfg_2d8.uStack_2d4 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 256));
-          _cfg_2d8.uStack_2d0 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 288));
-          _cfg_2d8.uStack_2cc = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 320));
-          _cfg_2d8.uStack_2d8 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 224));
+          _cfg_2d8.uStack_2d4 = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x20);
+          _cfg_2d8.uStack_2d0 = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x24);
+          _cfg_2d8.uStack_2cc = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x28);
+          _cfg_2d8.uStack_2d8 = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x1c);
           puVar18 = (uint32_t *)(_cfg_2d8.auStack_2bc + 0x2c);
           _cfg_300.uStack_2e0 = (short)uVar13;
           uVar13 = return_first_word_1045c514(puVar18);
@@ -200,9 +200,9 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
               uVar7 = (uint16_t)puVar14[1];
             }
             uStack_368 = uStack_368 & 0xffff;
-            FUN_104bbace((int)(&_cfg_2d8.auStack_3c[0]), (int)(param_3));
+            transform_and_copy_two_words((int)(&_cfg_2d8.auStack_3c[0]), (int)(param_3));
             uVar4 = return_first_word_1045c514(&_cfg_2d8.auStack_3c[0]);
-            FUN_104bbace((int)(_cfg_2d8.auStack_2c), (int)(param_3));
+            transform_and_copy_two_words((int)(_cfg_2d8.auStack_2c), (int)(param_3));
             iVar10 = 8;
             do {
               iVar20 = iVar10 + -4;
@@ -278,9 +278,9 @@ code_r0x104c6a34:
     *(uint16_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xf0) = 0;
     iVar20 = param_6 * 3;
     uVar13 = *(uint32_t *)(param_1 + 0x4c);
-    bVar2 = (&DAT_105b94e1/*ROM*/)[iVar20];
-    bVar1 = (&DAT_105b94e0/*ROM*/)[iVar20];
-    *(ushort *)((int)piVar21 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar20];
+    bVar2 = DAT_105b94e1[iVar20];
+    bVar1 = DAT_105b94e0[iVar20];
+    *(ushort *)((int)piVar21 + 2) = (ushort)(byte)DAT_105b94e2[iVar20];
     forward_event_with_payload(uVar13,&_cfg_2d8.uStack_2d8,(ushort)bVar1,(ushort)bVar2,*(uint16_t *)((int)piVar21 + 2));
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xc0) = *(uint32_t *)(puStack_35c + 0x20);
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xc4) = *(uint32_t *)(puStack_35c + 0x24);
@@ -315,9 +315,9 @@ code_r0x104c6a34:
     _cfg_2d8.auStack_1c[1] = 0;
     _cfg_2d8.auStack_1c[2] = 0;
     _cfg_2d8.auStack_1c[3] = 0;
-    bVar2 = (&DAT_105b94e1/*ROM*/)[iVar20];
-    bVar3 = (&DAT_105b94e2/*ROM*/)[iVar20];
-    bVar1 = (&DAT_105b94e0/*ROM*/)[iVar20];
+    bVar2 = DAT_105b94e1[iVar20];
+    bVar3 = DAT_105b94e2[iVar20];
+    bVar1 = DAT_105b94e0[iVar20];
     uVar13 = *(uint32_t *)(param_1 + 0x4c);
     *(uint16_t *)((int)piVar21 + 2) = _cfg_2d8.auStack_c[1];
     *(int **)((int)piVar21 + 4) = &_cfg_2d8.auStack_24[0];

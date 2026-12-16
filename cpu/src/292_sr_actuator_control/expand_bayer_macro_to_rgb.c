@@ -75,8 +75,8 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
   frame_.pbStack_278 = (byte *)(iVar20 + iVar21 + param_4 * iVar7 + iVar19);
   iVar20 = (uint)param_8 * 3;
   uVar2 = (DAT_105984dc/*ROM*/)[iVar20];
-  uVar3 = (&DAT_105984de/*ROM*/)[iVar20];
-  uVar4 = (&DAT_105984dd/*ROM*/)[iVar20];
+  uVar3 = DAT_105984de[iVar20];
+  uVar4 = DAT_105984dd[iVar20];
   if (param_9 == 0xff) {
     uVar5 = 0;
     uVar9 = 0x80;
@@ -85,8 +85,8 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
   else {
     iVar20 = (uint)param_9 * 3;
     uVar5 = (DAT_105984dc/*ROM*/)[iVar20];
-    uVar6 = (&DAT_105984de/*ROM*/)[iVar20];
-    uVar9 = (&DAT_105984dd/*ROM*/)[iVar20];
+    uVar6 = DAT_105984de[iVar20];
+    uVar9 = DAT_105984dd[iVar20];
   }
   pbVar11 = frame_.abStack_250;
   iVar20 = 0;

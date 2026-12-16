@@ -17,13 +17,13 @@ void timer_delay_busywait(void *param_1,uint32_t param_2,ushort param_3)
 {
   ushort uVar1;
   
-  **(ushort **)((int)param_1 + 0x18) = param_3 | 0x1002;
-  **(uint32_t **)((int)param_1 + 0x1c) = param_2;
+  **(volatile ushort **)((int)param_1 + 0x18) = param_3 | 0x1002;
+  **(volatile uint32_t **)((int)param_1 + 0x1c) = param_2;
   update_status_word_bits_1043c816(param_1,0,0x1000);
   update_status_word_bits_1043c816(param_1,1,1);
-  uVar1 = **(ushort **)((int)param_1 + 0x18);
+  uVar1 = **(volatile ushort **)((int)param_1 + 0x18);
   while ((uVar1 & 4) == 0) {
-    uVar1 = **(ushort **)((int)param_1 + 0x18);
+    uVar1 = **(volatile ushort **)((int)param_1 + 0x18);
   }
   update_status_word_bits_1043c816(param_1,0,1);
   return;

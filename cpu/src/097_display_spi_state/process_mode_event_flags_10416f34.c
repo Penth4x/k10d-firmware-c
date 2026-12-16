@@ -140,7 +140,7 @@ void process_mode_event_flags_10416f34(int param_1)
     *(uint8_t *)(param_1 + 0x150e) = 0;
     set_mode_state_flag(param_1,1,0);
     check_kernel_call_success_10459fea(0x4);
-    classify_mode_from_flags(param_1);
+    uVar2 = classify_mode_from_flags(param_1);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130003,uVar2);
     *(uint *)(param_1 + 0x1508) = *(uint *)(param_1 + 0x1508) & 0xfffeffff;
   }

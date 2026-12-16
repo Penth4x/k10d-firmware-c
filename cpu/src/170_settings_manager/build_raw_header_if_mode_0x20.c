@@ -34,7 +34,7 @@ uint32_t build_raw_header_if_mode_0x20(cls_105aaebc *param_1,uint8_t *param_2)
     param_2[0x1e5] = 0x72;
     param_2[0x1e6] = 0x41;
     param_2[0x1e7] = 0x61;
-    iVar1 = ((param_1->field_0x18 - (uint)param_1->field_0x1e) -
+    iVar1 = ((param_1->field_0x18 - param_1->field_0x1e.w) -
             (uint)param_1->field_0x20 * param_1->field_0x24) / (uint)param_1->field_0x1c - 1;
     param_2[0x1e8] = (char)iVar1;
     param_2[0x1e9] = (char)((uint)iVar1 >> 8);

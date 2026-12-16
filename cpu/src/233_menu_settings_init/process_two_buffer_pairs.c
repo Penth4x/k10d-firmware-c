@@ -129,10 +129,10 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
         _cfg_48.uStack_14 = 0;
         uVar10 = *(uint32_t *)(param_1 + 0x4c);
         iVar9 = param_6 * 3;
-        bVar2 = (&DAT_105b94e1/*ROM*/)[iVar9];
-        bVar1 = (&DAT_105b94e0/*ROM*/)[iVar9];
+        bVar2 = DAT_105b94e1[iVar9];
+        bVar1 = DAT_105b94e0[iVar9];
         _cfg_48.uStack_1a = (short)uVar4;
-        *(ushort *)(puVar12 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar9];
+        *(ushort *)(puVar12 + 2) = (ushort)(byte)DAT_105b94e2[iVar9];
         forward_event_with_payload(uVar10,&_cfg_48.auStack_2c[0],(ushort)bVar1,(ushort)bVar2,*(uint16_t *)(puVar12 + 2));
         _cfg_48.auStack_48[1] = _cfg_264.cStack_264.field_0x20;
         _cfg_48.auStack_48[2] = _cfg_264.cStack_264.field_0x24;

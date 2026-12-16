@@ -18,7 +18,7 @@ configure_object_with_seven_params_104d6aea(uint32_t param_1,uint32_t param_2,in
   uintptr_t sp;
   cls_105ba0ac cStack_28;
   
-  FUN_104de094((int)(__frv_reg_unset(4)));
+  FUN_104de094((int)param_2);
   write_field_at_offset_0x2370(param_1,4);
   store_value_at_offset_0x2b14(param_1,param_3);
   if (param_3 == 2) {

@@ -40,7 +40,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
   } _cfg_40;
   
   puVar7 = (uint32_t *)auStack_64;
-  piVar1 = (int *)call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8));
+  piVar1 = (int *)call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8),(uint32_t)param_2);
   if (piVar1 == (int *)0x0) {
     uVar4 = 1;
   }

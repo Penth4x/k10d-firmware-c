@@ -30,8 +30,8 @@ uint32_t check_field_bit_or_string(cls_105a6d8c *param_1,int param_2)
   }
   else {
     uVar1 = 1;
-    if ((*(byte *)((int)&param_1[1].field_0x0 + *(int *)((uint8_t *)&DAT_105a6480/*ROM*/ + param_2 * 8)) &
-        (&DAT_105a6484/*ROM*/)[param_2 * 8]) == 0) {
+    if ((*(byte *)((int)&param_1[1].field_0x0 + *(int *)(DAT_105a6480/*ROM*/ + param_2 * 8)) &
+        DAT_105a6484[param_2 * 8]) == 0) {
       uVar1 = 0;
     }
   }

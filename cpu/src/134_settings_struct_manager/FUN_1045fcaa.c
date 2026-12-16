@@ -25,7 +25,7 @@ uint32_t FUN_1045fcaa(int param_1,int param_2)
   }
   else {
     uVar1 = 1;
-    if ((*(byte *)(*(int *)(&DAT_105a61c4/*ROM*/ + param_2 * 8) + param_1) & (&DAT_105a61c8/*ROM*/)[param_2 * 8])
+    if ((*(byte *)(*(int *)( DAT_105a61c4/*ROM*/ + param_2 * 8) + param_1) & DAT_105a61c8[param_2 * 8])
         == 0) {
       uVar1 = 0;
     }

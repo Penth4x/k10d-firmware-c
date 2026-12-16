@@ -26,7 +26,7 @@ void reset_and_flag_object_state(uint32_t *param_1)
   *(uint32_t *)param_1[0x16] = 0;
   *(uint32_t *)param_1[0x17] = 0;
   do {
-  } while ((*(ushort *)param_1[0x11] & 0x8000) != 0);
+  } while ((*(volatile ushort *)param_1[0x11] & 0x8000) != 0);
   *(ushort *)param_1[0x11] = 0;
   *(uint *)*param_1 = *(uint *)*param_1 & 0xfffdffff | 2;
   return;

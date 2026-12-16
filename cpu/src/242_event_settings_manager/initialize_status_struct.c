@@ -26,7 +26,7 @@ uint32_t initialize_status_struct(int param_1, uint32_t param_x1)
   *(uint32_t *)(param_1 + 8) = *(uint32_t *)(iVar1 + 4);
   iVar1 = sr_driver_singleton();
   *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 4);
-  ((uint32_t (*)())FUN_104836de)();
+  FUN_104836de(*(int *)(param_1 + 0xc));
   uVar2 = FUN_10520adc();
   *(uint32_t *)(param_1 + 0x1c) = uVar2;
   wait_flg_obj((char *)(param_1 + 0x10),0);

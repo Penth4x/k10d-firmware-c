@@ -45,6 +45,14 @@ CONFIRMED_TABLES = [
     # calls through it -- trace (user_update, ic 306M): CALL call_kernel_service_at_0x1000d3ce (0x1000fe60, from
     # 0x10011e94), stock's copy. The code words are not function addresses and are left alone.
     (0x10011df4, 0x10011f6c),   # kernel service table
+    # d350 (task #24): live RTOS jump/fn-ptr tables & missed Cfront vtable slots.
+    # test_task_state_bit.asm loads 0x10011d84 and jumps through it (13 entries -> caseD_* labels);
+    # dispatch_kernel_service_100119d8.c calls through PTR_FUN_10011db8 (15 entries -> return_*).
+    # Without relocating them, in-place builds jump straight into erased flash.
+    (0x10011d84, 0x10011db8),   # test_task_state_bit jump table (13 entries)
+    (0x10011db8, 0x10011df4),   # dispatch_kernel_service_100119d8 table PTR_FUN_10011db8 (15 entries)
+    (0x105626ac, 0x105626b0),   # cls_10562400 vtable 0x10562698 slot +0x14 -> FUN_103915d2
+    (0x105d54f4, 0x105d54f8),   # cls_105d54e0 vtable 0x105d54e0 slot +0x14 -> cls_105d54e0_advance_offsets (0x1050b102)
 ]
 import os, re, struct, glob, bisect, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

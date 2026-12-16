@@ -1,37 +1,30 @@
-/* @k10d read_data_into_buffer @ 0x1053d3a8
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
+/* @k10d read_data_into_buffer @ 0x1053d3a6
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 298 bytes)
+ * unit: 294_runtime_lib_fatfs_lens_update (address-natural: after dispatch_lens_update_step 0x1053d32c)
  * purpose:
- *   Allocates a 0x40-byte buffer and fills it by repeatedly calling a read helper until the
- *   requested size is met.
- * summary:
- *   The function initializes a structure at param_2, allocating a 0x40-byte buffer via
- *   alloc_pool2_block. It then enters a loop calling dispatch_lens_fw_update to fetch data
- *   chunks, writing them into the allocated buffer and updating a total size counter. If
- *   the allocation fails, it delegates to dispatch_lens_fw_update_step_1053d2bc. The
- *   function returns an error code if the read loop fails or if the requested size is not
- *   met.
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
 int read_data_into_buffer(int param_1,int param_2)
 
 {
-  struct {
-    uint uStack_1c;
-    int iStack_18;
-    uint uStack_14;
-    int iStack_10;
-    int iStack_c;
-  } _cfg_1c;
   uint32_t uVar1;
   uint uVar2;
   int iVar3;
   uint uVar4;
   uintptr_t sp;
-  _cfg_1c.iStack_10 = 0;
+  /* stock frame offsets 0x2c..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint uStack_2c;
+    int iStack_28;
+    uint uStack_24;
+    int iStack_20;
+    int iStack_1c;
+  } frame_;
+  frame_.iStack_20 = 0;
   *(uint32_t *)(param_2 + 0x28) = 0;
   uVar1 = alloc_pool2_block((void *)0x40);
   *(uint32_t *)(param_2 + 0x2c) = uVar1;
@@ -46,34 +39,34 @@ int read_data_into_buffer(int param_1,int param_2)
     if (uVar4 != 0) {
       uVar2 = uVar2 + 1;
     }
-    _cfg_1c.uStack_1c = *(uint *)(param_2 + 0x14);
-    iVar3 = _cfg_1c.iStack_10 << 3;
+    frame_.uStack_2c = *(uint *)(param_2 + 0x14);
+    iVar3 = frame_.iStack_20 << 3;
     while (uVar2 != 0) {
-      _cfg_1c.iStack_c = dispatch_lens_fw_update(param_1,uVar2,&_cfg_1c.uStack_1c);
-      if (_cfg_1c.iStack_c != 0) {
+      frame_.iStack_1c = dispatch_lens_fw_update(param_1,uVar2,&frame_.uStack_2c);
+      if (frame_.iStack_1c != 0) {
         release_heap_block_1047f9bc(*(void **)(param_2 + 0x2c));
         *(uint32_t *)(param_2 + 0x2c) = 0;
-        return _cfg_1c.iStack_c;
+        return frame_.iStack_1c;
       }
       if (iVar3 < 0x40) {
-        *(uint *)(iVar3 + *(int *)(param_2 + 0x2c)) = _cfg_1c.uStack_1c;
-        *(int *)(*(int *)(param_2 + 0x2c) + iVar3 + 4) = _cfg_1c.iStack_18;
-        *(int *)(param_2 + 0x28) = *(int *)(param_2 + 0x28) + _cfg_1c.iStack_18;
+        *(uint *)(iVar3 + *(int *)(param_2 + 0x2c)) = frame_.uStack_2c;
+        *(int *)(*(int *)(param_2 + 0x2c) + iVar3 + 4) = frame_.iStack_28;
+        *(int *)(param_2 + 0x28) = *(int *)(param_2 + 0x28) + frame_.iStack_28;
         iVar3 = iVar3 + 8;
         if (iVar3 == 0x40) {
-          *(uint *)(param_2 + 0x30) = _cfg_1c.uStack_14;
+          *(uint *)(param_2 + 0x30) = frame_.uStack_24;
         }
       }
-      uVar2 = uVar2 - _cfg_1c.iStack_18;
-      _cfg_1c.iStack_c = 0;
-      if (*(uint *)(param_1 + 0x50) < _cfg_1c.uStack_14) {
+      uVar2 = uVar2 - frame_.iStack_28;
+      frame_.iStack_1c = 0;
+      if (*(uint *)(param_1 + 0x50) < frame_.uStack_24) {
         if (uVar2 != 0) {
           return -0x390;
         }
-        *(uint *)(param_2 + 0x18) = _cfg_1c.uStack_1c + _cfg_1c.iStack_18 + -1;
+        *(uint *)(param_2 + 0x18) = frame_.uStack_2c + frame_.iStack_28 + -1;
       }
       else {
-        _cfg_1c.uStack_1c = _cfg_1c.uStack_14;
+        frame_.uStack_2c = frame_.uStack_24;
       }
     }
     if (*(int *)(param_2 + 0x18) == 0) {

@@ -100,7 +100,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
   alloc_two_word_pair_1045c3dc(&_cfg_2ec.uStack_bc,uVar4,uVar5);
   free_heap_if_flagged_1045c402(_cfg_2ec.auStack_2e0,2);
   free_heap_if_flagged_1045c402(_cfg_2ec.auStack_2e8,2);
-  FUN_104c6026((int)(_cfg_1c.auStack_10), (uint32_t)(param_1), (uint32_t *)(_cfg_2ec.auStack_c4), (uint32_t *)(&_cfg_2ec.uStack_bc));
+  compute_and_store_two_word_result((int)(_cfg_1c.auStack_10), (uint32_t)(param_1), (uint32_t *)(_cfg_2ec.auStack_c4), (uint32_t *)(&_cfg_2ec.uStack_bc));
   iVar6 = 8;
   do {
     iVar12 = iVar6 + -4;
@@ -169,9 +169,9 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     }
     else {
       alloc_and_zero_struct_104bb416(auStack_74);
-      FUN_104bbace((int)(_cfg_2ec.auStack_2e0), (int)(param_3));
+      transform_and_copy_two_words((int)(_cfg_2ec.auStack_2e0), (int)(param_3));
       uVar7 = return_first_word_1045c514((uint32_t *)_cfg_2ec.auStack_2e0);
-      FUN_104bbace((int)(_cfg_2ec.auStack_2e8), (int)(param_3));
+      transform_and_copy_two_words((int)(_cfg_2ec.auStack_2e8), (int)(param_3));
       uVar8 = read_struct_field_at_offset_4(_cfg_2ec.auStack_2e8);
       uVar9 = return_first_word_1045c514(puVar1);
       uVar4 = read_struct_field_at_offset_4(puVar1);

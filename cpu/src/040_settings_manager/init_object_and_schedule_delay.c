@@ -29,8 +29,7 @@ cls_10562d94 * init_object_and_schedule_delay(cls_10562d94 *param_1)
   param_1->field_0x4 = (uintptr_t)(&param_1->field_0x8);
   if (param_1->field_0x3c == '\0') {
     iVar1 = get_value_from_object();
-    add_offset_to_pointer_104d6862((uint32_t)return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1)));
-    iVar1 = ((uint8_t (*)())FUN_104d7b5e)();
+    iVar1 = FUN_104d7b5e(add_offset_to_pointer_104d6862((uint32_t)return_r4_passthrough_104d800e(add_offset_to_pointer_104df392(iVar1))));
     if (iVar1 != 0) {
       auStack_10[0] = 0;
       auStack_10[1] = 0;

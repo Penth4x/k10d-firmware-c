@@ -37,6 +37,7 @@ int transmit_data_block_with_progress(void *param_1,uint *param_2,uint *param_3)
   int local_24;
   
   piVar6 = (int *)frame_.auStack_3c;
+  frame_.iStack_2c = 0;
   frame_.uStack_30 = *(uint *)((int)param_1 + 0xc);
   frame_.uStack_34 = (*param_3 + param_3[1]) - 1;
   uVar5 = *param_3;

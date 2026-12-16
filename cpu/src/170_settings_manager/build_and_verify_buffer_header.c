@@ -27,7 +27,7 @@ uint32_t build_and_verify_buffer_header(cls_105aaebc *param_1,uint8_t *param_2)
   int iVar6;
   
   fill_byte_array(param_2,0,0x200);
-  iVar4 = param_1->field_0x14 + (uint)param_1->field_0x1e;
+  iVar4 = param_1->field_0x14 + param_1->field_0x1e.w;
   iVar3 = param_1->field_0x24 + iVar4;
   sVar1 = param_1->field_0x28;
   if (sVar1 == 0xc) {

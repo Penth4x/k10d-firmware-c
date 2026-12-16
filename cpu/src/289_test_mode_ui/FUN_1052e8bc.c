@@ -17,7 +17,7 @@ void FUN_1052e8bc(void)
   iVar2 = 0x40;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(&DAT_8005a8f0/*SDRAM*/ + iVar2) = *(uint32_t *)(iVar2 + 0x1000653c/*ROM*/);
+    *(uint32_t *)( DAT_8005a8f0/*SDRAM*/ + iVar2) = *(uint32_t *)(iVar2 + 0x1000653c/*ROM*/);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

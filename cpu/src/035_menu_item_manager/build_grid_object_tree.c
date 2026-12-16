@@ -79,22 +79,24 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   uint8_t *puStack_164;
   uint8_t *puStack_154;
   int iStack_150;
-  uint32_t auStack_f8 [4];
-  uint32_t auStack_e8 [4];
-  int aiStack_d8 [4];
-  uint32_t auStack_c8 [4];
-  uint32_t auStack_b8 [8];
-  uint32_t auStack_98 [4];
-  int aiStack_88 [4];
-  int aiStack_78 [4];
-  uint32_t auStack_68 [4];
-  uint32_t auStack_58 [4];
-  uint32_t auStack_48 [4];
-  uint32_t auStack_38 [4];
-  uint32_t auStack_28 [4];
-  uint32_t auStack_18 [4];
-  
-  puVar24 = ((uint8_t *)auStack_18 + 0x10);
+  struct {
+    uint32_t auStack_f8 [4];
+    uint32_t auStack_e8 [4];
+    int aiStack_d8 [4];
+    uint32_t auStack_c8 [4];
+    uint32_t auStack_b8 [8];
+    uint32_t auStack_98 [4];
+    int aiStack_88 [4];
+    int aiStack_78 [4];
+    uint32_t auStack_68 [4];
+    uint32_t auStack_58 [4];
+    uint32_t auStack_48 [4];
+    uint32_t auStack_38 [4];
+    uint32_t auStack_28 [4];
+    uint32_t auStack_18 [4];
+  } _grid;
+
+  puVar24 = ((uint8_t *)&_grid + 0xf0);
   param_1->field_0x3c = 0x20;
   param_1->field_0x40 = 0x18;
   *(uint32_t *)&param_1->field_0x44 = 0x120;
@@ -436,17 +438,17 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
       puVar26 = puVar26 + 4;
     } while (iStack_180 < (int)param_1->field_0x5c);
   }
-  graph_link_nextprev(aiStack_88[0],aiStack_d8[2],0xf,pvVar22);
-  graph_link_nextprev(aiStack_88[0],aiStack_d8[1],0xd,pvVar22);
-  graph_link_nextprev(aiStack_88[1],aiStack_d8[3],0xf,pvVar22);
-  graph_link_nextprev(aiStack_88[1],aiStack_d8[2],0xd,pvVar22);
-  graph_link_nextprev(aiStack_88[1],aiStack_d8[0],0xe,pvVar22);
-  graph_link_nextprev(aiStack_88[2],aiStack_d8[0],0x10,pvVar22);
-  graph_link_nextprev(aiStack_88[2],aiStack_d8[3],0xd,pvVar22);
-  graph_link_nextprev(aiStack_88[2],aiStack_d8[1],0xe,pvVar22);
-  graph_link_nextprev(aiStack_88[3],aiStack_d8[1],0x10,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[0],_grid.aiStack_d8[2],0xf,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[0],_grid.aiStack_d8[1],0xd,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[1],_grid.aiStack_d8[3],0xf,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[1],_grid.aiStack_d8[2],0xd,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[1],_grid.aiStack_d8[0],0xe,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[2],_grid.aiStack_d8[0],0x10,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[2],_grid.aiStack_d8[3],0xd,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[2],_grid.aiStack_d8[1],0xe,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[3],_grid.aiStack_d8[1],0x10,pvVar22);
   pvVar4 = (void *)0xe;
-  graph_link_nextprev(aiStack_88[3],aiStack_d8[2],0xe,pvVar22);
+  graph_link_nextprev(_grid.aiStack_88[3],_grid.aiStack_d8[2],0xe,pvVar22);
   iVar23 = 0;
   puVar26 = puVar24;
   if (0 < (int)param_1->field_0x5c) {

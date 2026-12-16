@@ -6,10 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_vtable_slot_and_set_flag(uint32_t *param_1)
+void call_vtable_slot_and_set_flag(uint32_t *param_1,uint16_t param_2)
 
 {
-  ((void (*)())FUN_1048f148)((int)(*param_1));
+  FUN_1048f148((int)(*param_1),param_2);
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;
 }

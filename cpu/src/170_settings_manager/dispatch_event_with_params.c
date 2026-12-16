@@ -39,10 +39,10 @@ uint32_t dispatch_event_with_params(cls_105aaebc *param_1,uint32_t param_2)
   copy_or_zero_buffer(&_cfg_1c.uStack_1c,0);
   alloc_and_zero_16_bytes_1047f12a(_cfg_1c.auStack_18);
   uVar2 = param_1->field_0x1d;
-  uVar1 = param_1->field_0x12;
+  uVar1 = param_1->field_0x12.w;
   iVar4 = param_1->field_0x14;
   iVar3 = param_1->field_0x18;
-  *(uint16_t *)(puVar6 + 2) = param_1->field_0x10;
+  *(uint16_t *)(puVar6 + 2) = param_1->field_0x10.w;
   *(int *)(puVar6 + 4) = iVar4;
   *(int *)(puVar6 + 8) = iVar3;
   init_struct_with_two_subblocks(_cfg_1c.auStack_18,1,uVar2,(uint)uVar1,*(uint16_t *)(puVar6 + 2),*(int *)(puVar6 + 4),

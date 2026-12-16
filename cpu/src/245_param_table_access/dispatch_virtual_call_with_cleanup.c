@@ -27,12 +27,11 @@ uint32_t dispatch_virtual_call_with_cleanup(int param_1,uint32_t param_2)
   uintptr_t sp;
   cls_105ba0ac cStack_28;
   
-  FUN_104de094((int)(__frv_reg_unset(4)));
+  FUN_104de094((int)param_2);
   write_field_at_offset_0x2370(param_1,8);
   iVar3 = *(int *)(param_1 + 0x2b18);
   sVar1 = *(short *)(iVar3 + 0x50);
-  add_offset_to_param_104d6ef6(param_1);
-  uVar2 = ((int (*)())FUN_104d7a06)();
+  uVar2 = FUN_104d7a06(add_offset_to_param_104d6ef6(param_1));
   iVar3 = (((vtbl_entry*)(iVar3))[10].fn)(sVar1 + param_1,uVar2);
   uVar2 = add_offset_to_param_104d6ef6(param_1);
   FUN_104d7a0a((int)(uVar2), (uint32_t)(iVar3));

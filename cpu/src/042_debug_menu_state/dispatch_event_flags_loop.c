@@ -158,7 +158,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
     }
     if ((uStack_c & 0x800) != 0) {
       if (param_1->field_0x38 == param_1->field_0x94) {
-        dispatch_mode_by_state_id((uint32_t)param_1);
+        dispatch_mode_by_state_id(param_1->field_0x94);
         uVar5 = 0;
       }
       else {

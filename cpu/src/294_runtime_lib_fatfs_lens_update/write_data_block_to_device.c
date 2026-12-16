@@ -1,45 +1,16 @@
-/* @k10d write_data_block_to_device @ 0x1054150a
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
+/* @k10d write_data_block_to_device @ 0x10541506
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 758 bytes)
+ * unit: 294_runtime_lib_fatfs_lens_update (address-natural: after start_update_if_flag_clear 0x1054149a)
  * purpose:
- *   Validates device state and writes a specified data range to the target device via a
- *   series of helper calls.
- * summary:
- *   The function checks the validity of the input pointer and the state of the device
- *   object (_cfg_20.pvStack_20). It calculates offsets and lengths using helper functions
- *   (unsigned_divide, compute_modulo_10544c28) and performs the write operation through
- *   dispatch_lens_fw_update_step_1053d2bc and dispatch_lens_fw_update_step_1053d138. It
- *   updates an internal progress or offset variable (uStack_d4) and returns the result of
- *   the final status check.
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
-int write_data_block_to_device(char *param_1,uint param_2)
+int write_data_block_to_device(uint32_t param_1,uint param_2,uint *param_3)
 
 {
-  struct {
-    int iStack_a8;
-    int iStack_a4;
-    int iStack_a0;
-    ushort uStack_9a;
-    short sStack_96;
-    short sStack_92;
-  } _cfg_a8;
-  struct {
-    char * pcStack_2c;
-    uint uStack_28;
-    uint uStack_24;
-  } _cfg_2c;
-  struct {
-    void * pvStack_20;
-    int * piStack_1c;
-    uint uStack_18;
-    int iStack_14;
-    uint uStack_10;
-    uint uStack_c;
-  } _cfg_20;
   void *pvVar1;
   int iVar2;
   uint uVar3;
@@ -47,199 +18,220 @@ int write_data_block_to_device(char *param_1,uint param_2)
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  uint *in_stack_00000010;
-  uint8_t auStack_e8 [4];
-  struct {   /* stock frame layout: SP-0xe4 .. SP-0xc4 (0x20 bytes) */
-    uint auStack_e4[3];  /* +0x00 */
-    uint uStack_d8;  /* +0x0c */
-    uint uStack_d4;  /* +0x10 */
-    ushort uStack_d0;  /* +0x14 */
-    ushort uStack_ce;  /* +0x16 */
-    uint8_t _pad_18[7];  /* +0x18 */
-    byte bStack_c5;  /* +0x1f */
-    uint8_t _entry_tail_20[0x14];  /* +0x20: the rest of the 0x34-byte directory entry the path lookup fills */
-  } _cfg_e4;
-  uint8_t auStack_b0 [4];
-  int iStack_ac;
-  int auStack_84[3];
-  ushort uStack_76;
-  short sStack_72;
-  short sStack_6e;
-  void *pvStack_60;
-  uint uStack_5c;
-  uint uStack_58;
-  uint uStack_54;
-  uint uStack_50;
-  uint uStack_4c;
-  uint uStack_48;
-  uint uStack_44;
-  uint uStack_40;
-  uint uStack_3c;
-  int iStack_38;
-  uint uStack_34;
-  uint uStack_30;
-  piVar6 = (int *)auStack_e8;
-  iStack_38 = 0;
-  if (in_stack_00000010 == (uint *)0x0) {
+  /* stock frame offsets 0xfc..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_fc[4];
+    uint auStack_f8[3];
+    uint uStack_ec;
+    uint uStack_e8;
+    ushort uStack_e4;
+    ushort uStack_e2;
+    uint8_t pad_0_[7];
+    byte bStack_d9;
+    uint8_t pad_1_[20];
+    uint8_t auStack_c4[4];
+    int iStack_c0;
+    int iStack_bc;
+    int iStack_b8;
+    int iStack_b4;
+    uint8_t pad_2_[2];
+    ushort uStack_ae;
+    uint8_t pad_3_[2];
+    short sStack_aa;
+    uint8_t pad_4_[2];
+    short sStack_a6;
+    uint8_t pad_5_[12];
+    int iStack_98;
+    int iStack_94;
+    int iStack_90;
+    uint8_t pad_6_[2];
+    ushort uStack_8a;
+    uint8_t pad_7_[2];
+    short sStack_86;
+    uint8_t pad_8_[2];
+    short sStack_82;
+    uint8_t pad_9_[12];
+    void* pvStack_74;
+    uint uStack_70;
+    uint uStack_6c;
+    uint uStack_68;
+    uint uStack_64;
+    uint uStack_60;
+    uint uStack_5c;
+    uint uStack_58;
+    uint uStack_54;
+    uint uStack_50;
+    int iStack_4c;
+    uint uStack_48;
+    uint uStack_44;
+    char* pcStack_40;
+    uint uStack_3c;
+    uint uStack_38;
+    void* pvStack_34;
+    int* piStack_30;
+    uint uStack_2c;
+    int iStack_28;
+    uint uStack_24;
+    uint uStack_20;
+  } frame_;
+  piVar6 = (int *)frame_.auStack_fc;
+  frame_.iStack_4c = 0;
+  if (param_3 == (uint *)0x0) {
     return -0x16;
   }
-  iVar2 = dispatch_parsed_string_result(param_1,&_cfg_20.pvStack_20,&_cfg_2c.pcStack_2c);
-  pvVar1 = _cfg_20.pvStack_20;
+  iVar2 = dispatch_parsed_string_result((char *)(param_1),(uint32_t *)(&frame_.pvStack_34),(int *)(&frame_.pcStack_40));
+  pvVar1 = frame_.pvStack_34;
   if (iVar2 != 0) {
     return iVar2;
   }
-  if (*(short *)(*(int *)((int)_cfg_20.pvStack_20 + 100) + 0xe) != 0) {
+  if (*(short *)(*(int *)((int)frame_.pvStack_34 + 100) + 0xe) != 0) {
     return -6;
   }
-  if (*(int *)((int)_cfg_20.pvStack_20 + 0x7c) == 1) {
+  if (*(int *)((int)frame_.pvStack_34 + 0x7c) == 1) {
     return -0x1e;
   }
-  *(uint32_t *)((int)_cfg_20.pvStack_20 + 0x78) = 0;
+  *(uint32_t *)((int)frame_.pvStack_34 + 0x78) = 0;
   *piVar6 = 0;
-  iVar2 = resolve_file_path_and_read((int)pvVar1,_cfg_2c.pcStack_2c,(int *)&_cfg_2c.uStack_28,(int *)_cfg_e4.auStack_e4,(int *)*piVar6);
+  iVar2 = resolve_file_path_and_read((int)pvVar1,(char *)(frame_.pcStack_40),(int *)&frame_.uStack_3c,(int *)frame_.auStack_f8,(int *)*piVar6);
   if (iVar2 != 0) {
     if (iVar2 != -0x191) {
       return iVar2;
     }
     return -0x15;
   }
-  iVar2 = process_0x20_byte_records(_cfg_20.pvStack_20,_cfg_2c.uStack_28,_cfg_e4.auStack_e4);
+  iVar2 = process_0x20_byte_records((void *)(frame_.pvStack_34),(uint)(frame_.uStack_3c),(uint *)(frame_.auStack_f8));
   if (iVar2 != 0) {
     return iVar2;
   }
-  if ((_cfg_e4.bStack_c5 & 0x10) == 0x10) {
+  if ((frame_.bStack_d9 & 0x10) == 0x10) {
     return -0x15;
   }
-  iVar2 = allocate_and_link_event_node_105382e4((int)_cfg_20.pvStack_20,7,(int *)&_cfg_20.piStack_1c,_cfg_e4.auStack_e4);
+  iVar2 = allocate_and_link_event_node_105382e4((int)frame_.pvStack_34,(ushort)(7),(int *)&frame_.piStack_30,(void *)(frame_.auStack_f8));
   if (iVar2 != 0) goto code_r0x10541a40;
-  iVar2 = validate_lens_fw_update_params((int)_cfg_20.pvStack_20,_cfg_e4.auStack_e4);
+  iVar2 = validate_lens_fw_update_params((int)frame_.pvStack_34,(void *)(frame_.auStack_f8));
   if (iVar2 == 0) {
-    uStack_34 = _cfg_e4.uStack_d4;
-    *in_stack_00000010 = _cfg_e4.uStack_d4;
-    if ((_cfg_e4.bStack_c5 & 1) == 0) {
-      if (param_2 == _cfg_e4.uStack_d4) {
+    frame_.uStack_48 = frame_.uStack_e8;
+    *param_3 = frame_.uStack_e8;
+    if ((frame_.bStack_d9 & 1) == 0) {
+      if (param_2 == frame_.uStack_e8) {
         iVar2 = 0;
       }
       else {
-        uVar5 = *(uint *)((int)_cfg_20.pvStack_20 + 0x10);
-        if (_cfg_e4.uStack_d4 < param_2) {
-          uStack_58 = _cfg_e4.uStack_d8;
-          if (_cfg_e4.uStack_d8 == 0) {
-            _cfg_2c.uStack_24 = 0;
+        uVar5 = *(uint *)((int)frame_.pvStack_34 + 0x10);
+        if (frame_.uStack_e8 < param_2) {
+          frame_.uStack_6c = frame_.uStack_ec;
+          if (frame_.uStack_ec == 0) {
+            frame_.uStack_38 = 0;
           }
           else {
-            uVar3 = unsigned_divide(_cfg_e4.uStack_d4 - 1,uVar5);
-            iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)_cfg_20.pvStack_20,uStack_58,uVar3,&_cfg_2c.uStack_24);
+            uVar3 = ((uint)(frame_.uStack_e8 - 1) / (uint)(uVar5));
+            iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)frame_.pvStack_34,(uint)(frame_.uStack_6c),(int)(uVar3),(uint *)(&frame_.uStack_38));
             if (iVar2 != 0) goto code_r0x10541a2e;
           }
-          uStack_3c = _cfg_2c.uStack_24;
-          uVar3 = compute_modulo_10544c28(uStack_34,uVar5);
-          pvVar1 = _cfg_20.pvStack_20;
-          iVar2 = param_2 - uStack_34;
-          *piVar6 = (int)&_cfg_2c.uStack_24;
-          iVar4 = FUN_10543452((void *)(pvVar1), (uint)(uVar3), (uint)(iVar2), (uint *)(auStack_b0), (uint *)(*piVar6));
-          uStack_54 = _cfg_e4.uStack_d8;
-          if (_cfg_e4.uStack_d8 == 0) {
-            _cfg_e4.uStack_d8 = _cfg_2c.uStack_24;
+          frame_.uStack_50 = frame_.uStack_38;
+          uVar3 = ((uint)(frame_.uStack_48) % (uint)(uVar5));
+          pvVar1 = frame_.pvStack_34;
+          iVar2 = param_2 - frame_.uStack_48;
+          iVar4 = transfer_buffer_block((void *)(pvVar1), (uint)(uVar3), (uint)(iVar2), (uint *)(frame_.auStack_c4), (uint *)(&frame_.uStack_38));
+          frame_.uStack_68 = frame_.uStack_ec;
+          if (frame_.uStack_ec == 0) {
+            frame_.uStack_ec = frame_.uStack_38;
           }
-          else if (uStack_3c != _cfg_2c.uStack_24) {
-            if (_cfg_e4.uStack_d8 == uStack_3c) {
-              _cfg_e4.uStack_d8 = _cfg_2c.uStack_24;
+          else if (frame_.uStack_50 != frame_.uStack_38) {
+            if (frame_.uStack_ec == frame_.uStack_50) {
+              frame_.uStack_ec = frame_.uStack_38;
             }
             else {
-              uVar5 = unsigned_divide(uStack_34 - 1,uVar5);
-              iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)_cfg_20.pvStack_20,uStack_54,uVar5 - 1,&_cfg_20.uStack_18);
+              uVar5 = ((uint)(frame_.uStack_48 - 1) / (uint)(uVar5));
+              iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)frame_.pvStack_34,(uint)(frame_.uStack_68),(int)(uVar5 - 1),(uint *)(&frame_.uStack_2c));
               if ((iVar2 != 0) ||
-                 (iVar2 = dispatch_lens_update_step((int)_cfg_20.pvStack_20,_cfg_20.uStack_18,_cfg_2c.uStack_24), iVar2 != 0))
+                 (iVar2 = dispatch_lens_update_step((int)frame_.pvStack_34,(uint)(frame_.uStack_2c),(int)(frame_.uStack_38)), iVar2 != 0))
               goto code_r0x10541a2e;
             }
           }
-          _cfg_e4.uStack_d4 = _cfg_e4.uStack_d4 + iStack_ac;
-          if (param_2 < _cfg_e4.uStack_d4) {
-            _cfg_e4.uStack_d4 = param_2;
+          frame_.uStack_e8 = frame_.uStack_e8 + frame_.iStack_c0;
+          if (param_2 < frame_.uStack_e8) {
+            frame_.uStack_e8 = param_2;
           }
-          iVar2 = iStack_38;
+          iVar2 = frame_.iStack_4c;
           if (((iVar4 == 0) || (iVar2 = iVar4, iVar4 == -0x1c)) &&
-             (iStack_38 = iVar2, iVar2 = lens_fw_update_step_1053db22((int)_cfg_20.pvStack_20),
-             iVar2 == 0)) {
-            call_single_helper_1047f97e((uint32_t)(&_cfg_a8.iStack_a8));
-            _cfg_e4.uStack_ce = (ushort)(_cfg_a8.iStack_a8 / 2) | (ushort)(_cfg_a8.iStack_a4 << 5) |
-                        (ushort)(_cfg_a8.iStack_a0 << 0xb);
-            _cfg_e4.uStack_d0 = (_cfg_a8.sStack_96 + 1) * 0x20 | _cfg_a8.uStack_9a | (_cfg_a8.sStack_92 + -0x50) * 0x200;
-            iVar2 = process_buffered_data_block(_cfg_20.pvStack_20,_cfg_e4.auStack_e4);
+             (frame_.iStack_4c = iVar2, iVar2 = lens_fw_update_step_1053db22((int)(frame_.pvStack_34)), iVar2 == 0)) {
+            call_single_helper_1047f97e((uint32_t)(&frame_.iStack_bc));
+            frame_.uStack_e2 = (ushort)(frame_.iStack_bc / 2) | (ushort)(frame_.iStack_b8 << 5) |
+                        (ushort)(frame_.iStack_b4 << 0xb);
+            frame_.uStack_e4 = (frame_.sStack_aa + 1) * 0x20 | frame_.uStack_ae | (frame_.sStack_a6 + -0x50) * 0x200;
+            iVar2 = process_buffered_data_block((void *)(frame_.pvStack_34),(void *)(frame_.auStack_f8));
           }
         }
         else {
-          _cfg_e4.uStack_d4 = param_2;
-          call_single_helper_1047f97e((uint32_t)(&auStack_84[0]));
-          _cfg_e4.uStack_ce = (ushort)(auStack_84[0] / 2) | (ushort)(auStack_84[1] << 5) |
-                      (ushort)(auStack_84[2] << 0xb);
-          _cfg_e4.uStack_d0 = (sStack_72 + 1) * 0x20 | uStack_76 | (sStack_6e + -0x50) * 0x200;
+          frame_.uStack_e8 = param_2;
+          call_single_helper_1047f97e((uint32_t)(&frame_.iStack_98));
+          frame_.uStack_e2 = (ushort)(frame_.iStack_98 / 2) | (ushort)(frame_.iStack_94 << 5) |
+                      (ushort)(frame_.iStack_90 << 0xb);
+          frame_.uStack_e4 = (frame_.sStack_86 + 1) * 0x20 | frame_.uStack_8a | (frame_.sStack_82 + -0x50) * 0x200;
           if (param_2 == 0) {
-            _cfg_2c.uStack_24 = _cfg_e4.uStack_d8;
-            _cfg_e4.uStack_d8 = 0;
-            iVar2 = process_buffered_data_block(_cfg_20.pvStack_20,_cfg_e4.auStack_e4);
+            frame_.uStack_38 = frame_.uStack_ec;
+            frame_.uStack_ec = 0;
+            iVar2 = process_buffered_data_block((void *)(frame_.pvStack_34),(void *)(frame_.auStack_f8));
             if ((iVar2 == 0) &&
-               (iVar2 = dispatch_lens_fw_update_step_1053d138(_cfg_20.pvStack_20,_cfg_2c.uStack_24,*(uint32_t *)((int)_cfg_20.pvStack_20 + 0x54),0)
+               (iVar2 = dispatch_lens_fw_update_step_1053d138((void *)(frame_.pvStack_34),(uint)(frame_.uStack_38),(uint)(*(uint32_t *)((int)frame_.pvStack_34 + 0x54)),(uint)(0))
                , iVar2 == 0)) goto code_r0x10541a12;
           }
           else {
-            iVar2 = process_buffered_data_block(_cfg_20.pvStack_20,_cfg_e4.auStack_e4);
+            iVar2 = process_buffered_data_block((void *)(frame_.pvStack_34),(void *)(frame_.auStack_f8));
             if (iVar2 == 0) {
-              pvStack_60 = _cfg_20.pvStack_20;
-              uStack_5c = _cfg_e4.uStack_d8;
-              uStack_4c = param_2 - 1;
-              uStack_48 = unsigned_divide(uStack_4c,uVar5);
-              iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)pvStack_60,uStack_5c,uStack_48,&_cfg_2c.uStack_24);
+              frame_.pvStack_74 = frame_.pvStack_34;
+              frame_.uStack_70 = frame_.uStack_ec;
+              frame_.uStack_60 = param_2 - 1;
+              frame_.uStack_5c = ((uint)(frame_.uStack_60) / (uint)(uVar5));
+              iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)frame_.pvStack_74,(uint)(frame_.uStack_70),(int)(frame_.uStack_5c),(uint *)(&frame_.uStack_38));
               if (iVar2 == 0) {
-                uStack_40 = unsigned_divide(uStack_34,uVar5);
-                uVar3 = compute_modulo_10544c28(uStack_34,uVar5);
+                frame_.uStack_54 = ((uint)(frame_.uStack_48) / (uint)(uVar5));
+                uVar3 = ((uint)(frame_.uStack_48) % (uint)(uVar5));
                 if (uVar3 != 0) {
-                  uStack_40 = uStack_40 + 1;
+                  frame_.uStack_54 = frame_.uStack_54 + 1;
                 }
-                uStack_44 = unsigned_divide(param_2,uVar5);
-                uStack_50 = compute_modulo_10544c28(param_2,uVar5);
-                if (uStack_50 != 0) {
-                  uStack_44 = uStack_44 + 1;
+                frame_.uStack_58 = ((uint)(param_2) / (uint)(uVar5));
+                frame_.uStack_64 = ((uint)(param_2) % (uint)(uVar5));
+                if (frame_.uStack_64 != 0) {
+                  frame_.uStack_58 = frame_.uStack_58 + 1;
                 }
-                if ((uStack_40 <= uStack_44) ||
-                   (iVar2 = dispatch_lens_fw_update_step_1053d138(_cfg_20.pvStack_20,_cfg_2c.uStack_24,
-                                         *(uint32_t *)((int)_cfg_20.pvStack_20 + 0x54),
-                                         *(uint32_t *)((int)_cfg_20.pvStack_20 + 0x54)), iVar2 == 0)) {
-                  uStack_30 = uStack_50;
-                  if (uStack_50 == 0) {
+                if ((frame_.uStack_54 <= frame_.uStack_58) ||
+                   (iVar2 = dispatch_lens_fw_update_step_1053d138((void *)(frame_.pvStack_34),(uint)(frame_.uStack_38),(uint)(*(uint32_t *)((int)frame_.pvStack_34 + 0x54)),(uint)(*(uint32_t *)((int)frame_.pvStack_34 + 0x54))), iVar2 == 0)) {
+                  frame_.uStack_44 = frame_.uStack_64;
+                  if (frame_.uStack_64 == 0) {
 code_r0x10541a12:
                     if (iVar2 == 0) {
-                      iVar2 = lens_fw_update_step_1053db22((int)_cfg_20.pvStack_20);
+                      iVar2 = lens_fw_update_step_1053db22((int)(frame_.pvStack_34));
                       goto code_r0x10541a2e;
                     }
                   }
                   else {
-                    iVar2 = write_data_block_with_offset(_cfg_20.pvStack_20,_cfg_2c.uStack_24,uStack_50);
+                    iVar2 = write_data_block_with_offset((void *)(frame_.pvStack_34),(int)(frame_.uStack_38),(uint)(frame_.uStack_64));
                     if ((iVar2 == 0) || (iVar2 != -5)) goto code_r0x10541a12;
-                    iVar2 = lens_fw_get_block_ptr(_cfg_20.pvStack_20,_cfg_2c.uStack_24,&_cfg_20.iStack_14);
+                    iVar2 = lens_fw_get_block_ptr((void *)(frame_.pvStack_34),(uint)(frame_.uStack_38),(int *)(&frame_.iStack_28));
                     if (iVar2 != 0) {
                       iVar2 = -0x389;
                       goto code_r0x10541a12;
                     }
-                    fill_byte_array((char *)(_cfg_20.iStack_14 + 8 + uStack_30),0,uVar5 - uStack_30);
-                    iVar2 = transmit_data_block_with_retry(_cfg_20.pvStack_20,_cfg_20.iStack_14 + 8,_cfg_2c.uStack_24,(int *)&_cfg_20.uStack_10);
-                    clear_lens_update_entry(_cfg_20.pvStack_20,_cfg_2c.uStack_24);
+                    memset((void *)(frame_.iStack_28 + 8 + frame_.uStack_44),0,uVar5 - frame_.uStack_44);
+                    iVar2 = transmit_data_block_with_retry((void *)(frame_.pvStack_34),(int)(frame_.iStack_28 + 8),(uint)(frame_.uStack_38),(int *)&frame_.uStack_24);
+                    clear_lens_update_entry((void *)(frame_.pvStack_34),(int)(frame_.uStack_38));
                     if (iVar2 == 0) {
-                      if (_cfg_e4.uStack_d8 == _cfg_2c.uStack_24) {
-                        _cfg_e4.uStack_d8 = _cfg_20.uStack_10;
-                        iVar2 = process_buffered_data_block(_cfg_20.pvStack_20,_cfg_e4.auStack_e4);
+                      if (frame_.uStack_ec == frame_.uStack_38) {
+                        frame_.uStack_ec = frame_.uStack_24;
+                        iVar2 = process_buffered_data_block((void *)(frame_.pvStack_34),(void *)(frame_.auStack_f8));
                       }
                       else {
-                        iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)_cfg_20.pvStack_20,_cfg_e4.uStack_d8,uStack_48 - 1,&_cfg_20.uStack_c);
+                        iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)frame_.pvStack_34,(uint)(frame_.uStack_ec),(int)(frame_.uStack_5c - 1),(uint *)(&frame_.uStack_20));
                         if (iVar2 != 0) goto code_r0x10541a24;
-                        iVar2 = dispatch_lens_update_step((int)_cfg_20.pvStack_20,_cfg_20.uStack_c,_cfg_20.uStack_10);
+                        iVar2 = dispatch_lens_update_step((int)frame_.pvStack_34,(uint)(frame_.uStack_20),(int)(frame_.uStack_24));
                       }
                       goto code_r0x10541a12;
                     }
                   }
 code_r0x10541a24:
-                  lens_fw_update_step_1053db22((int)_cfg_20.pvStack_20);
+                  lens_fw_update_step_1053db22((int)(frame_.pvStack_34));
                 }
               }
             }
@@ -252,11 +244,11 @@ code_r0x10541a24:
     }
   }
 code_r0x10541a2e:
-  *in_stack_00000010 = _cfg_e4.uStack_d4;
-  decrement_lens_update_step(7,_cfg_20.piStack_1c);
+  *param_3 = frame_.uStack_e8;
+  decrement_lens_update_step((uint16_t)(7),(int *)(frame_.piStack_30));
 code_r0x10541a40:
-  if (iStack_38 != 0) {
-    iVar2 = iStack_38;
+  if (frame_.iStack_4c != 0) {
+    iVar2 = frame_.iStack_4c;
   }
   return iVar2;
 }

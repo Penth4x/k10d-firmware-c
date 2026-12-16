@@ -13,7 +13,6 @@ cls_10557c18 * dispatch_event_by_two_codes(cls_10557c18 *self, int *event_pair)
 {
   int event_code;
   uint sub_code;
-  cls_10557c18 *call_ret;
   uint32_t global_offset;
 
   event_code = *event_pair;
@@ -35,8 +34,7 @@ cls_10557c18 * dispatch_event_by_two_codes(cls_10557c18 *self, int *event_pair)
         }
       }
     }
-    forward_param_to_global_offset(self, global_offset);
-    self = call_ret;
+    self = (cls_10557c18 *)forward_param_to_global_offset(self, global_offset);
   }
   return self;
 }

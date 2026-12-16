@@ -13,9 +13,9 @@ uint32_t * wait_for_flag_at_offset_0x31_1048a904(uint32_t *param_1)
   
   *(uint8_t *)((int)param_1 + 0x31) = 0;
   wait_for_flag_with_timeout_1046ffca(*param_1);
-  cVar1 = *(char *)((int)param_1 + 0x31);
+  cVar1 = *(volatile char *)((int)param_1 + 0x31);
   while (cVar1 == '\0') {
-    cVar1 = *(char *)((int)param_1 + 0x31);
+    cVar1 = *(volatile char *)((int)param_1 + 0x31);
   }
   return param_1;
 }

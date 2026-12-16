@@ -77,7 +77,7 @@ LAB_104bd932:
       if (iStack_1c != 0) {
         uVar5 = FUN_1047e4e6((int *)(pcVar7));
         *(uint16_t *)(param_1 + 0xeb82) = uVar5;
-        uVar6 = FUN_1047e4aa((int *)(pcVar7), (int)(__frv_reg_unset(5)));
+        uVar6 = FUN_1047e4aa((int *)(pcVar7), (int)uVar11);
         *(ushort *)(param_1 + 0xeb86) = uVar6;
         uVar3 = (uint)*(byte *)(param_1 + 0xeb88);
         iVar13 = (int)(uVar6 - 1) % (int)uVar3;

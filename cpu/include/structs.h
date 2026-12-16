@@ -30,11 +30,10 @@ typedef struct cls_105575b0 {
   uint32_t field_0x20c;
   uint32_t field_0x210;
   uint8_t _pad_0x214[0x8];
-  uint8_t field_0x21c;
-  uint8_t _pad_0x21d[0x1];
-  uint8_t field_0x21e;
-  uint8_t _pad_0x21f[0x1];
-  uint32_t field_0x220;
+  uint16_t field_0x21c;
+  uint16_t field_0x21e;
+  uint8_t field_0x220;
+  uint8_t _pad_0x221[0x3];
   uint32_t field_0x224;
   uint8_t _pad_0x228[0x14];
   uint32_t field_0x23c;
@@ -304,11 +303,10 @@ typedef struct cls_10557c88 {
   uint8_t _pad_0x219[0x1];
   uint8_t field_0x21a;
   uint8_t _pad_0x21b[0x1];
-  uint8_t field_0x21c;
-  uint8_t _pad_0x21d[0x1];
-  uint8_t field_0x21e;
-  uint8_t _pad_0x21f[0x1];
-  uint32_t field_0x220;
+  uint16_t field_0x21c;
+  uint16_t field_0x21e;
+  uint8_t field_0x220;
+  uint8_t _pad_0x221[0x3];
   uint32_t field_0x224;
   uint8_t _pad_0x228[0x14];
   uint32_t field_0x23c;
@@ -478,10 +476,7 @@ typedef struct cls_10558104 {
   uint8_t _pad_0x24[0x28];
   uint32_t field_0x4c;
   uint32_t field_0x50;
-  uint8_t field_0x54;
-  uint8_t field_0x55;
-  uint8_t field_0x56;
-  uint8_t field_0x57;
+  union { uint32_t w; struct { uint8_t field_0x54, field_0x55, field_0x56, field_0x57; } b; } field_0x54;
   uint8_t field_0x58;
   uint8_t field_0x59;
   uint8_t field_0x5a;
@@ -506,7 +501,8 @@ typedef struct cls_10558104 {
   uint8_t _pad_0x298[0x210];
   uint32_t field_0x4a8;
   uint8_t _pad_0x4ac[0x250];
-  uint32_t field_0x6fc;
+  uint8_t field_0x6fc;
+  uint8_t _pad_0x6fd[0x3];
 } cls_10558104;
 
 typedef struct cls_105584bc {
@@ -526,14 +522,10 @@ typedef struct cls_105584bc {
   uint8_t field_0x29;
   uint8_t field_0x2a;
   uint8_t _pad_0x2b[0x1];
-  uint8_t field_0x2c;
-  uint8_t _pad_0x2d[0x1];
-  uint8_t field_0x2e;
-  uint8_t _pad_0x2f[0x1];
-  uint8_t field_0x30;
-  uint8_t _pad_0x31[0x1];
-  uint8_t field_0x32;
-  uint8_t _pad_0x33[0x1];
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x2c;
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x2e;
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x30;
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x32;
   uint32_t field_0x34;
   uint32_t field_0x38;
   uint32_t field_0x3c;
@@ -552,7 +544,8 @@ typedef struct cls_10558568 {
   uint32_t field_0x24;
   uint8_t _pad_0x28[0x8];
   uint32_t field_0x30;
-  uint32_t field_0x34;
+  uint8_t field_0x34;
+  uint8_t _pad_0x35[0x3];
   uint8_t _pad_0x38[0x10];
   uint32_t field_0x48;
   uint32_t field_0x4c;
@@ -677,13 +670,12 @@ typedef struct cls_10558e74 {
   uint32_t field_0x48;
   uint32_t field_0x4c;
   uint8_t _pad_0x50[0x8];
-  uint8_t field_0x58;
-  uint8_t _pad_0x59[0x1];
-  uint8_t field_0x5a;
-  uint8_t _pad_0x5b[0x1];
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x58;
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x5a;
   uint32_t field_0x5c;
   uint8_t _pad_0x60[0xc];
-  uint32_t field_0x6c;
+  uint8_t field_0x6c;
+  uint8_t _pad_0x6d[0x3];
 } cls_10558e74;
 
 typedef struct cls_10558fd4 {
@@ -740,11 +732,14 @@ typedef struct cls_105592e8 {
   uint32_t field_0x24;
   uint8_t _pad_0x28[0x8];
   uint32_t field_0x30;
-  uint32_t field_0x34;
+  uint16_t field_0x34;
+  uint8_t _pad_0x36[0x2];
   uint8_t _pad_0x38[0x4];
-  uint32_t field_0x3c;
+  uint16_t field_0x3c;
+  uint8_t _pad_0x3e[0x2];
   uint8_t _pad_0x40[0x4];
-  uint32_t field_0x44;
+  uint8_t field_0x44;
+  uint8_t _pad_0x45[0x3];
   uint8_t _pad_0x48[0x4];
   uint32_t field_0x4c;
   uint32_t field_0x50;
@@ -766,11 +761,13 @@ typedef struct cls_10559448 {
   uint32_t field_0x24;
   uint8_t _pad_0x28[0x8];
   uint32_t field_0x30;
-  uint32_t field_0x34;
+  uint16_t field_0x34;
+  uint8_t _pad_0x36[0x2];
   uint8_t _pad_0x38[0xe];
   uint8_t field_0x46;
   uint8_t _pad_0x47[0x11];
-  uint32_t field_0x58;
+  uint8_t field_0x58;
+  uint8_t _pad_0x59[0x3];
   uint8_t _pad_0x5c[0xc];
   uint32_t field_0x68;
   uint32_t field_0x6c;
@@ -1065,7 +1062,8 @@ typedef struct cls_10562850 {
   uint32_t field_0x74;
   uint8_t _pad_0x78[0x4];
   uint32_t field_0x7c;
-  uint32_t field_0x80;
+  uint8_t field_0x80;
+  uint8_t _pad_0x81[0x3];
   uint8_t _tail[0x6];
 } cls_10562850;
 
@@ -1200,7 +1198,8 @@ typedef struct cls_10562e10 {
   uint8_t _pad_0xb8[0x4];
   uint32_t field_0xbc;
   uint8_t _pad_0xc0[0x4];
-  uint32_t field_0xc4;
+  uint8_t field_0xc4;
+  uint8_t _pad_0xc5[0x3];
   uint8_t _tail[0x30];
 } cls_10562e10;
 
@@ -1828,10 +1827,8 @@ typedef struct cls_10564530 {
   uint32_t field_0x38;
   uint32_t field_0x3c;
   uint8_t _pad_0x40[0xc];
-  uint8_t field_0x4c;
-  uint8_t _pad_0x4d[0x1];
-  uint8_t field_0x4e;
-  uint8_t _pad_0x4f[0x1];
+  uint16_t field_0x4c;
+  uint16_t field_0x4e;
   uint32_t field_0x50;
   uint16_t field_0x54;
   uint16_t field_0x56;
@@ -1931,10 +1928,8 @@ typedef struct cls_10564c80 {
   uint32_t field_0x40;
   uint32_t field_0x44;
   uint32_t field_0x48;
-  uint8_t field_0x4c;
-  uint8_t _pad_0x4d[0x1];
-  uint8_t field_0x4e;
-  uint8_t _pad_0x4f[0x1];
+  uint16_t field_0x4c;
+  uint16_t field_0x4e;
   uint8_t field_0x50;
   uint8_t _pad_0x51[0xf];
   uint16_t field_0x60;
@@ -2053,7 +2048,8 @@ typedef struct cls_10565040 {
 
 typedef struct cls_10565468 {
   uint32_t field_0x0;
-  uint32_t field_0x4;
+  uint8_t field_0x4;
+  uint8_t _pad_0x5[0x3];
   uint32_t field5_0x8;
   uint8_t _pad_0xc[0x1c];
   uint32_t field_0x28;
@@ -2131,15 +2127,11 @@ typedef struct cls_10566478 {
   uint8_t field_0x44;
   uint8_t field_0x45;
   uint16_t field_0x46;
-  uint8_t field_0x48;
-  uint8_t field_0x49;
-  uint8_t field_0x4a;
-  uint8_t field_0x4b;
-  uint8_t field_0x4c;
-  uint8_t field_0x4d;
+  uint16_t field_0x48;
+  uint16_t field_0x4a;
+  uint16_t field_0x4c;
   uint8_t _pad_0x4e[0x16];
-  uint8_t field_0x64;
-  uint8_t field_0x65;
+  uint16_t field_0x64;
   uint8_t field_0x66;
   uint8_t field_0x67;
   uint32_t field_0x68;
@@ -2162,10 +2154,8 @@ typedef struct cls_10566724 {
   uint32_t field_0x44;
   uint32_t field_0x48;
   uint32_t field_0x4c;
-  uint8_t field_0x50;
-  uint8_t _pad_0x51[0x1];
-  uint8_t field_0x52;
-  uint8_t _pad_0x53[0x1];
+  uint16_t field_0x50;
+  uint16_t field_0x52;
   uint8_t field_0x54;
   uint8_t field_0x55;
   uint8_t field_0x56;
@@ -2788,7 +2778,8 @@ typedef struct cls_1059656c {
   uint8_t field_0x21;
   uint8_t field_0x22;
   uint8_t field_0x23;
-  uint32_t field_0x24;
+  uint8_t field_0x24;
+  uint8_t _pad_0x25[0x3];
   uint8_t _tail[0x13];
 } cls_1059656c;
 
@@ -3058,7 +3049,8 @@ typedef struct cls_10596f7c {
   uint8_t _pad_0x3c[0x4];
   uint32_t field_0x40;
   uint32_t field_0x44;
-  uint32_t field_0x48;
+  uint8_t field_0x48;
+  uint8_t _pad_0x49[0x3];
   uint32_t field_0x4c;
 } cls_10596f7c;
 
@@ -3322,10 +3314,8 @@ typedef struct cls_10597c80 {
   uint8_t field_0x23;
   uint8_t field_0x24;
   uint8_t field_0x25;
-  uint8_t field_0x26;
-  uint8_t _pad_0x27[0x1];
-  uint8_t field_0x28;
-  uint8_t _pad_0x29[0x1];
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x26;
+  uint16_t field_0x28;
   uint8_t field_0x2a;
   uint8_t _pad_0x2b[0x7];
   uint8_t field_0x32;
@@ -3348,14 +3338,10 @@ typedef struct cls_10597d1c {
   uint8_t field_0x23;
   uint8_t field_0x24;
   uint8_t field_0x25;
-  uint8_t field_0x26;
-  uint8_t _pad_0x27[0x1];
-  uint8_t field_0x28;
-  uint8_t _pad_0x29[0x1];
-  uint8_t field_0x2a;
-  uint8_t _pad_0x2b[0x1];
-  uint8_t field_0x2c;
-  uint8_t _pad_0x2d[0x1];
+  uint16_t field_0x26;
+  uint16_t field_0x28;
+  uint16_t field_0x2a;
+  uint16_t field_0x2c;
   uint8_t field_0x2e;
   uint8_t _pad_0x2f[0x7];
   uint8_t field_0x36;
@@ -3378,10 +3364,8 @@ typedef struct cls_10597dcc {
   uint8_t field_0x23;
   uint8_t field_0x24;
   uint8_t field_0x25;
-  uint8_t field_0x26;
-  uint8_t _pad_0x27[0x1];
-  uint8_t field_0x28;
-  uint8_t _pad_0x29[0x1];
+  uint16_t field_0x26;
+  uint16_t field_0x28;
   uint8_t field_0x2a;
   uint8_t _pad_0x2b[0x7];
   uint8_t field_0x32;
@@ -3400,8 +3384,10 @@ typedef struct cls_10597e5c {
   uint32_t field_0x20;
   uint32_t field_0x24;
   uint32_t field_0x28;
-  uint32_t field_0x2c;
-  uint32_t field_0x30;
+  uint16_t field_0x2c;
+  uint8_t _pad_0x2e[0x2];
+  uint8_t field_0x30;
+  uint8_t _pad_0x31[0x3];
 } cls_10597e5c;
 
 typedef struct cls_105983cc {
@@ -3445,27 +3431,20 @@ typedef struct cls_105992d4 {
   uint32_t field_0x44;
   uint32_t field_0x48;
   uint32_t field_0x4c;
-  uint8_t field_0x50;
-  uint8_t _pad_0x51[0x1];
-  uint8_t field_0x52;
-  uint8_t _pad_0x53[0x1];
+  uint16_t field_0x50;
+  uint16_t field_0x52;
   uint8_t field_0x54;
   uint8_t field_0x55;
   uint8_t field_0x56;
   uint8_t field_0x57;
-  uint8_t field_0x58;
-  uint8_t field_0x59;
-  uint8_t field_0x5a;
-  uint8_t field_0x5b;
+  union { uint32_t w; struct { uint8_t field_0x58, field_0x59, field_0x5a, field_0x5b; } b; } field_0x58;
   uint32_t field_0x5c;
   uint8_t _pad_0x60[0x59];
   uint8_t field_0xb9;
   uint8_t field_0xba;
   uint8_t field_0xbb;
-  uint8_t field_0xbc;
-  uint8_t field_0xbd;
-  uint8_t field_0xbe;
-  uint8_t _tail[0x7b];
+  union { uint32_t w; struct { uint8_t field_0xbc, field_0xbd, field_0xbe, _pad_be[1]; } b; } field_0xbc;
+  uint8_t _tail[0x7a];
 } cls_105992d4;
 
 typedef struct cls_10599780 {
@@ -3705,7 +3684,8 @@ typedef struct cls_1059c10c {
   uint8_t _pad_0x463[0xa1];
   uint32_t field_0x504;
   uint8_t _pad_0x508[0x34];
-  uint32_t field_0x53c;
+  uint8_t field_0x53c;
+  uint8_t _pad_0x53d[0x3];
   uint8_t _pad_0x540[0x4];
   uint32_t field_0x544;
   uint8_t _pad_0x548[0x4];
@@ -4040,7 +4020,8 @@ typedef struct cls_1059dd24 {
   uint32_t field_0x14;
   uint32_t field_0x18;
   uint32_t field_0x1c;
-  uint32_t field_0x20;
+  uint8_t field_0x20;
+  uint8_t _pad_0x21[0x3];
   uint32_t field_0x24;
   uint8_t field_0x28;
   uint8_t field_0x29;
@@ -4197,7 +4178,8 @@ typedef struct cls_1059e2a8 {
   uint8_t _pad_0x0[0x8];
   uint32_t field_0x8;
   uint32_t field_0xc;
-  uint32_t field_0x10;
+  uint8_t field_0x10;
+  uint8_t _pad_0x11[0x3];
   uint32_t field_0x14;
 } cls_1059e2a8;
 
@@ -5698,7 +5680,8 @@ typedef struct cls_105a5be8 {
   uint32_t field_0x0;
   uint32_t field_0x4;
   uint32_t field_0x8;
-  uint32_t field_0xc;
+  uint8_t field_0xc;
+  uint8_t _pad_0xd[0x3];
   uint32_t field_0x10;
 } cls_105a5be8;
 
@@ -6204,16 +6187,13 @@ typedef struct cls_105aaebc {
   uint32_t field_0x4;
   uint32_t field_0x8;
   uint32_t field_0xc;
-  uint8_t field_0x10;
-  uint8_t _pad_0x11[0x1];
-  uint8_t field_0x12;
-  uint8_t _pad_0x13[0x1];
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x10;
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x12;
   uint32_t field_0x14;
   uint32_t field_0x18;
   uint8_t field_0x1c;
   uint8_t field_0x1d;
-  uint8_t field_0x1e;
-  uint8_t _pad_0x1f[0x1];
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x1e;
   uint8_t field_0x20;
   uint8_t _pad_20_field_0x20[3];
   uint32_t field_0x24;
@@ -6316,40 +6296,35 @@ typedef struct cls_105ab600 {
 typedef struct cls_105ab6a0 {
   uint8_t _pad_0x0[0xc];
   uint32_t field_0xc;
-  uint8_t field_0x10;
-  uint8_t _pad_0x11[0x1];
-  uint8_t field_0x12;
-  uint8_t _pad_0x13[0x1];
+  uint16_t field_0x10;
+  uint16_t field_0x12;
   uint32_t field_0x14;
   uint32_t field_0x18;
   uint8_t field_0x1c;
   uint8_t field_0x1d;
-  uint8_t field_0x1e;
-  uint8_t _pad_0x1f[0x1];
+  uint16_t field_0x1e;
   uint8_t field_0x20;
   uint8_t _pad_0x21[0x1];
-  uint8_t field_0x22;
-  uint8_t _pad_0x23[0x5];
-  uint32_t field_0x28;
-  uint8_t _pad_0x2c[0x4];
+  uint16_t field_0x22;
+  uint8_t _pad_0x24[0x4];
+  uint16_t field_0x28;
+  uint8_t _pad_0x2a[0x6];
   uint32_t field_0x30;
 } cls_105ab6a0;
 
 typedef struct cls_105ab6c0 {
   uint8_t _pad_0x0[0xc];
   uint32_t field_0xc;
-  uint8_t field_0x10;
-  uint8_t _pad_0x11[0x1];
-  uint8_t field_0x12;
-  uint8_t _pad_0x13[0x9];
+  uint16_t field_0x10;
+  uint16_t field_0x12;
+  uint8_t _pad_0x14[0x8];
   uint8_t field_0x1c;
   uint8_t _pad_0x1d[0x1];
-  uint8_t field_0x1e;
-  uint8_t _pad_0x1f[0x1];
+  uint16_t field_0x1e;
   uint8_t field_0x20;
   uint8_t _pad_0x21[0x1];
-  uint8_t field_0x22;
-  uint8_t _pad_0x23[0xd];
+  uint16_t field_0x22;
+  uint8_t _pad_0x24[0xc];
   uint32_t field_0x30;
 } cls_105ab6c0;
 
@@ -6536,7 +6511,8 @@ typedef struct cls_105b3658 {
   uint32_t field_0x44;
   uint32_t field_0x48;
   uint32_t field_0x4c;
-  uint32_t field_0x50;
+  uint8_t field_0x50;
+  uint8_t _pad_0x51[0x3];
 } cls_105b3658;
 
 typedef struct cls_105b3830 {
@@ -6588,9 +6564,11 @@ typedef struct cls_105b3998 {
   uint32_t field_0x44;
   uint32_t field_0x48;
   uint32_t field_0x4c;
-  uint32_t field_0x50;
+  uint16_t field_0x50;
+  uint8_t _pad_0x52[0x2];
   uint32_t field_0x54;
-  uint32_t field_0x58;
+  uint8_t field_0x58;
+  uint8_t _pad_0x59[0x3];
   uint32_t field_0x5c;
   uint32_t field_0x60;
   uint32_t field_0x64;
@@ -6662,17 +6640,15 @@ typedef struct cls_105b3cdc {
 } cls_105b3cdc;
 
 typedef struct cls_105b3cfc {
-  uint8_t field_0x0;
-  uint8_t _pad_0x1[0x1];
-  uint8_t field_0x2;
-  uint8_t _pad_0x3[0x1];
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x0;
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x2;
   uint32_t field_0x4;
   uint8_t _pad_0x8[0x18];
   uint32_t field_0x20;
   uint8_t _pad_0x24[0x2];
-  uint8_t field_0x26;
-  uint8_t _pad_0x27[0x1];
-  uint32_t field_0x28;
+  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x26;
+  uint16_t field_0x28;
+  uint8_t _pad_0x2a[0x2];
   uint16_t field_0x2c;
   uint8_t _pad_2c_field_0x2c[2];
 } cls_105b3cfc;
@@ -6680,15 +6656,12 @@ typedef struct cls_105b3cfc {
 typedef struct cls_105b3d34 {
   uint8_t _pad_0x0[0x20];
   uint32_t field_0x20;
-  uint8_t field_0x24;
-  uint8_t _pad_0x25[0x1];
-  uint8_t field_0x26;
-  uint8_t _pad_0x27[0x1];
-  uint8_t field_0x28;
-  uint8_t _pad_0x29[0x1];
-  uint8_t field_0x2a;
-  uint8_t _pad_0x2b[0x1];
-  uint32_t field_0x2c;
+  uint16_t field_0x24;
+  uint16_t field_0x26;
+  uint16_t field_0x28;
+  uint16_t field_0x2a;
+  uint16_t field_0x2c;
+  uint8_t _pad_0x2e[0x2];
   uint32_t field_0x30;
 } cls_105b3d34;
 
@@ -6764,10 +6737,7 @@ typedef struct cls_105b3ee0 {
   uint16_t field_0x2a;
   uint16_t field_0x2c;
   uint8_t _pad_0x2e[0x2];
-  uint8_t field_0x30;
-  uint8_t _pad_0x31[0x1];
-  uint8_t field_0x32;
-  uint8_t _tail[0x1];
+  uint32_t field_0x30;
 } cls_105b3ee0;
 
 typedef struct cls_105b3f00 {
@@ -7028,7 +6998,8 @@ typedef struct cls_105b4dac {
   uint8_t _pad_0x88[0x8];
   uint32_t field_0x90;
   uint8_t _pad_0x94[0xc];
-  uint32_t field_0xa0;
+  uint8_t field_0xa0;
+  uint8_t _pad_0xa1[0x3];
   uint32_t field_0xa4;
   uint32_t field_0xa8;
   uint8_t field_0xac;
@@ -7221,7 +7192,8 @@ typedef struct cls_105b5814 {
   uint32_t field_0x0;
   uint32_t field_0x4;
   uint32_t field_0x8;
-  uint32_t field_0xc;
+  uint8_t field_0xc;
+  uint8_t _pad_0xd[0x3];
 } cls_105b5814;
 
 typedef struct cls_105b5834 {
@@ -7581,7 +7553,8 @@ typedef struct cls_105b6e5c {
   uint32_t field_0xc;
   uint32_t field_0x10;
   uint32_t field_0x14;
-  uint32_t field_0x18;
+  uint8_t field_0x18;
+  uint8_t _pad_0x19[0x3];
   uint32_t field_0x1c;
 } cls_105b6e5c;
 
@@ -7891,7 +7864,8 @@ typedef struct cls_105b7994 {
   uint32_t field_0x1c;
   uint8_t _pad_0x20[0x4];
   uint32_t field_0x24;
-  uint32_t field_0x28;
+  uint8_t field_0x28;
+  uint8_t _pad_0x29[0x3];
   uint32_t field_0x2c;
   uint8_t _pad_0x30[0x4];
   uint32_t field_0x34;
@@ -8281,7 +8255,8 @@ typedef struct cls_105b9724 {
   uint32_t field_0x4;
   uint32_t field_0x8;
   uint32_t field_0xc;
-  uint32_t field_0x10;
+  uint8_t field_0x10;
+  uint8_t _pad_0x11[0x3];
   uint32_t field_0x14;
 } cls_105b9724;
 
@@ -8360,7 +8335,8 @@ typedef struct cls_105b9a7c {
 
 typedef struct cls_105b9aac {
   uint32_t field_0x0;
-  uint32_t field_0x4;
+  uint8_t field_0x4;
+  uint8_t _pad_0x5[0x3];
   uint32_t field_0x8;
   uint32_t field_0xc;
   uint32_t field_0x10;
@@ -8451,7 +8427,8 @@ typedef struct cls_105bb0b8 {
   uint32_t field_0x4;
   uint32_t field_0x8;
   uint32_t field_0xc;
-  uint32_t field_0x10;
+  uint8_t field_0x10;
+  uint8_t _pad_0x11[0x3];
   uint32_t field_0x14;
   uint32_t field_0x18;
   uint32_t field_0x1c;
@@ -8482,8 +8459,7 @@ typedef struct cls_105bb0ec {
   uint32_t field_0x60;
   uint8_t field46_0x64;
   uint8_t field_0x65;
-  uint8_t field_0x66;
-  uint8_t _pad_0x67[0x1];
+  uint16_t field_0x66;
   uint32_t field_0x68;
   uint32_t field_0x6c;
   uint32_t field_0x70;
@@ -8494,10 +8470,7 @@ typedef struct cls_105bb0ec {
   uint32_t field_0x84;
   uint32_t field_0x88;
   uint32_t field_0x8c;
-  uint8_t field59_0x90;
-  uint8_t field_0x91;
-  uint8_t field_0x92;
-  uint8_t field_0x93;
+  union { uint32_t w; struct { uint8_t field59_0x90, field_0x91, field_0x92, field_0x93; } b; } field_0x90;
   uint8_t field_0x94;
   uint8_t _pad_94_field_0x94[3];
   uint32_t field_0x98;
@@ -8614,10 +8587,8 @@ typedef struct cls_105bc4d8 {
   uint8_t field_0x5c;
   uint8_t _pad_0x5d[0x3];
   uint32_t field_0x60;
-  uint8_t field_0x64;
-  uint8_t _pad_0x65[0x1];
-  uint8_t field_0x66;
-  uint8_t _pad_0x67[0x1];
+  uint16_t field_0x64;
+  uint16_t field_0x66;
   uint32_t field_0x68;
   uint32_t field_0x6c;
   uint32_t field_0x70;
@@ -8803,9 +8774,7 @@ typedef struct cls_105bfd6c {
 } cls_105bfd6c;
 
 typedef struct cls_105c0074 {
-  uint8_t field_0x0;
-
-  uint8_t _pad_0_field_0x0[3];
+  uint32_t field_0x0;
   uint32_t field_0x4;
   uint32_t field_0x8;
   uint32_t field_0xc;
@@ -9503,7 +9472,8 @@ typedef struct cls_105d624c {
   uint8_t _pad_0x3c[0x1c];
   uint32_t field_0x58;
   uint8_t _pad_0x5c[0x14];
-  uint32_t field_0x70;
+  uint8_t field_0x70;
+  uint8_t _pad_0x71[0x3];
   uint32_t field_0x74;
   uint8_t _pad_0x78[0x180];
   uint32_t field_0x1f8;
@@ -9774,7 +9744,8 @@ typedef struct cls_105d6e14 {
   uint32_t field_0x44;
   uint32_t field_0x48;
   uint32_t field_0x4c;
-  uint32_t field_0x50;
+  uint8_t field_0x50;
+  uint8_t _pad_0x51[0x3];
 } cls_105d6e14;
 
 typedef struct cls_105d6fa0 {
@@ -9782,9 +9753,11 @@ typedef struct cls_105d6fa0 {
   uint32_t field_0x44;
   uint32_t field_0x48;
   uint32_t field_0x4c;
-  uint32_t field_0x50;
+  uint16_t field_0x50;
+  uint8_t _pad_0x52[0x2];
   uint32_t field_0x54;
-  uint32_t field_0x58;
+  uint8_t field_0x58;
+  uint8_t _pad_0x59[0x3];
   uint32_t field_0x5c;
   uint32_t field_0x60;
   uint32_t field_0x64;
@@ -9798,7 +9771,8 @@ typedef struct cls_105d6fa0 {
   uint8_t field_0x7e;
   uint8_t _pad_0x7f[0x1];
   uint32_t field_0x80;
-  uint32_t field_0x84;
+  uint8_t field_0x84;
+  uint8_t _pad_0x85[0x3];
 } cls_105d6fa0;
 
 typedef struct cls_105d7078 {
@@ -9840,36 +9814,32 @@ typedef struct cls_105d7168 {
 } cls_105d7168;
 
 typedef struct cls_105d71e4 {
-  uint8_t field_0x0;
-  uint8_t _pad_0x1[0x1];
-  uint8_t field_0x2;
-  uint8_t _pad_0x3[0x1];
+  uint16_t field_0x0;
+  uint16_t field_0x2;
   uint32_t field_0x4;
   uint8_t _pad_0x8[0x18];
   uint32_t field_0x20;
   uint32_t field_0x24;
   uint8_t _pad_0x28[0x4];
-  uint32_t field_0x2c;
+  uint16_t field_0x2c;
+  uint8_t _pad_0x2e[0x2];
   uint8_t _tail[0x4];
 } cls_105d71e4;
 
 typedef struct cls_105d722c {
-  uint8_t field_0x0;
-  uint8_t _pad_0x1[0x1];
-  uint8_t field_0x2;
-  uint8_t _pad_0x3[0x1];
+  uint16_t field_0x0;
+  uint16_t field_0x2;
   uint32_t field_0x4;
   uint8_t _pad_0x8[0xc];
-  uint8_t field_0x14;
-  uint8_t _pad_0x15[0x1];
-  uint8_t field_0x16;
-  uint8_t _pad_0x17[0x1];
-  uint32_t field_0x18;
-  uint8_t _pad_0x1c[0x4];
+  uint16_t field_0x14;
+  uint16_t field_0x16;
+  uint8_t field_0x18;
+  uint8_t _pad_0x19[0x7];
   uint32_t field_0x20;
   uint32_t field_0x24;
   uint8_t _pad_0x28[0x4];
-  uint32_t field_0x2c;
+  uint16_t field_0x2c;
+  uint8_t _pad_0x2e[0x2];
   uint8_t _tail[0x4];
 } cls_105d722c;
 
@@ -9958,7 +9928,8 @@ typedef struct cls_105d8b38 {
   uint8_t _pad_0xc[0xc];
   uint32_t field_0x18;
   uint8_t _pad_0x1c[0x4];
-  uint32_t field_0x20;
+  uint8_t field_0x20;
+  uint8_t _pad_0x21[0x3];
 } cls_105d8b38;
 
 typedef struct cls_105d8bc8 {
@@ -9967,7 +9938,8 @@ typedef struct cls_105d8bc8 {
   uint32_t field_0x18;
   uint8_t _pad_0x1c[0x4];
   uint32_t field_0x20;
-  uint32_t field_0x24;
+  uint16_t field_0x24;
+  uint8_t _pad_0x26[0x2];
   uint32_t field_0x28;
   uint8_t _pad_0x2c[0x4];
   uint8_t field_0x30;

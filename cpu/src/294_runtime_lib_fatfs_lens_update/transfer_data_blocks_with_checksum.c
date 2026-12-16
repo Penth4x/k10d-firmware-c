@@ -30,8 +30,10 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
   int iVar4;
   uintptr_t sp;
   int aiStack_68 [2];
-  uint8_t auStack_60 [4];
-  int iStack_5c;
+  struct {
+    uint8_t auStack_60[4];
+    int iStack_5c;
+  } _cfg_60;
   struct {   /* stock SP-0x4c .. SP-0x34 (auStack_4c+3 is 3-word block desc) */
     uint auStack_4c[4];
     int iStack_3c;
@@ -82,14 +84,14 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
           goto code_r0x1054410e;
         }
         _cfg_4c.auStack_4c[2] = 0;
-        iVar1 = FUN_10542f3a((int)(param_1), (uint *)(_cfg_4c.auStack_4c), (uint32_t *)(&_cfg_58.pvStack_58), (int *)(auStack_60));
+        iVar1 = transfer_buffer_in_chunks_10542f3a((int)(param_1), (uint *)(_cfg_4c.auStack_4c), (uint32_t *)(&_cfg_58.pvStack_58), (int *)(_cfg_60.auStack_60));
         if (iVar1 != 0) {
           if (iVar1 != -0x1f5) goto code_r0x1054410e;
-          if (iStack_5c == 0) {
+          if (_cfg_60.iStack_5c == 0) {
             iVar1 = -0x390;
             goto code_r0x1054410e;
           }
-          fill_byte_array((char *)((int)_cfg_58.pvStack_58 + iStack_5c),0,uStack_28 - iStack_5c);
+          fill_byte_array((char *)((int)_cfg_58.pvStack_58 + _cfg_60.iStack_5c),0,uStack_28 - _cfg_60.iStack_5c);
         }
         iVar1 = compute_indexed_lookup_value((int)param_4,(int)_cfg_58.pvStack_58,aiStack_68,&uStack_24);
         if (iVar1 != 0) {
@@ -101,8 +103,8 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
           break;
         }
         aiStack_68[0] = aiStack_68[0] + 1;
-        uVar3 = uVar3 + iStack_5c;
-        _cfg_58.iStack_50 = _cfg_58.iStack_50 + iStack_5c;
+        uVar3 = uVar3 + _cfg_60.iStack_5c;
+        _cfg_58.iStack_50 = _cfg_58.iStack_50 + _cfg_60.iStack_5c;
         if (_cfg_58.iStack_50 == iStack_2c) {
           _cfg_58.iStack_50 = 0;
           _cfg_4c.auStack_4c[0] = _cfg_4c.auStack_4c[2];

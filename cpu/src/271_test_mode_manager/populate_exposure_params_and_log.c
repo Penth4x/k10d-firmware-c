@@ -109,7 +109,7 @@ void populate_exposure_params_and_log(int param_1)
   uVar14 = read_offset_10_field(iVar25);
   auStack_10[1] = CONCAT22(((uint16_t)((uint64_t)(auStack_10[1]) >> 16)),uVar14);
   iVar25 = get_SVD((void*)(iVar24));
-  uVar8 = *(uint *)((uint8_t *)&DAT_105d5698/*ROM*/ + iVar25 * 4);
+  uVar8 = *(uint *)(DAT_105d5698/*ROM*/ + iVar25 * 4);
   iVar25 = param_1 + 0x2ac;
   uVar17 = settings_getter(iVar25,0x51);
   cVar16 = settings_getter(iVar25,0xba);

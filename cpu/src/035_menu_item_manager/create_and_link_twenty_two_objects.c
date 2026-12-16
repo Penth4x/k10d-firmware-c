@@ -76,7 +76,7 @@ void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_
 
   call_helper_and_set_flag_104b7726(obj_0x3130016, 0x240, 1);
   link_flag = (void *)0x1;
-  call_helper_and_set_flag_104b7744(obj_0x3130016, 0x90, (uint32_t)init_ctx);
+  call_helper_and_set_flag_104b7744(obj_0x3130016, 0x90, 1);
 
   iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130001, link_flag, link_target);
   iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130002, link_flag, link_target);

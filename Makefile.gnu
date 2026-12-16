@@ -30,8 +30,8 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
            -Wno-error=int-to-pointer-cast \
            -Wno-error=pointer-to-int-cast \
            -Wno-error=switch-outside-range \
-           -Wno-error=overflow \
-           -Wno-error=shift-count-overflow \
+           -Werror=overflow \
+           -Werror=shift-count-overflow \
            -Wno-error=compare-distinct-pointer-types \
            -I gnu-compat/include -I cpu/include
 GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))

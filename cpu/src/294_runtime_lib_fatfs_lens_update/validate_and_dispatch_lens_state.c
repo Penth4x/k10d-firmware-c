@@ -1,40 +1,36 @@
-/* @k10d validate_and_dispatch_lens_state @ 0x10543a46
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
+/* @k10d validate_and_dispatch_lens_state @ 0x10543a44
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 166 bytes)
+ * unit: 294_runtime_lib_fatfs_lens_update (address-natural: after validate_ascii_char 0x10543a20)
  * purpose:
- *   Checks a lens object's state and sub-field, then calls a sequence of helpers if valid.
- * summary:
- *   Retrieves a lens object via a helper, verifies its state is 2 and a specific short
- *   field is zero. If conditions are met, it calls two preparation functions and then a
- *   final dispatch function. Returns error codes -6 or -9 for invalid states.
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
 int validate_and_dispatch_lens_state(uint32_t param_1)
 
 {
   uint16_t uVar1;
   int iVar2;
-  int iVar3;
+  void *pvVar3;
   int *piVar4;
   uintptr_t sp;
-  int *piStack_c;
+  int *piStack_1c;
   
-  iVar2 = FUN_10538c70((uint32_t)(param_1), (int *)(&piStack_c));
+  iVar2 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&piStack_1c));
   if (iVar2 == 0) {
-    if (*(int *)(*piStack_c + 8) == 2) {
-      iVar3 = *(int *)(*piStack_c + 0xc);
-      if (*(short *)(*(int *)(iVar3 + 100) + 0xe) == 0) {
-        if (((*(short *)((int)piStack_c + 6) == 0) || (piStack_c[2] != 0)) ||
-           ((iVar2 = lens_fw_update_step_1053db22(iVar3), iVar2 == 0 &&
-            (iVar2 = validate_and_swap_block_fields((void *)(iVar3),(int *)(*piStack_c + 0x10),(void *)(piStack_c)), iVar2 == 0)))) {
-          piVar4 = (int *)*piStack_c;
-          uVar1 = *(uint16_t *)(piStack_c + 1);
-          iVar2 = FUN_10538c98((uint32_t)(param_1));
+    if (*(int *)(*piStack_1c + 8) == 2) {
+      pvVar3 = *(void **)(*piStack_1c + 0xc);
+      if (*(short *)(*(int *)((int)pvVar3 + 100) + 0xe) == 0) {
+        if (((*(short *)((int)piStack_1c + 6) == 0) || (piStack_1c[2] != 0)) ||
+           ((iVar2 = lens_fw_update_step_1053db22((int)(pvVar3)), iVar2 == 0 &&
+            (iVar2 = validate_and_swap_block_fields((void *)(pvVar3),(int *)(*piStack_1c + 0x10),(void *)(piStack_1c)), iVar2 == 0)))) {
+          piVar4 = (int *)*piStack_1c;
+          uVar1 = *(uint16_t *)(piStack_1c + 1);
+          iVar2 = remove_lens_fw_update_node((uint32_t)(param_1));
           if (iVar2 == 0) {
-            iVar2 = decrement_lens_update_step(uVar1,piVar4);
+            iVar2 = decrement_lens_update_step((uint16_t)(uVar1),(int *)(piVar4));
           }
         }
       }

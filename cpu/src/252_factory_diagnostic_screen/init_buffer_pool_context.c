@@ -38,13 +38,13 @@ bool init_buffer_pool_context(int *param_1)
   iVar7 = 0;
   piVar9[1] = 0;
   piVar9[2] = 0;
-  iVar8 = FUN_10546f88((int)(iVar8), (int)(0x2c), (void *)(construct_cls_105c03c8_object), (uint32_t)(0), (void *)(*piVar9));
+  iVar8 = forward_six_args_to_helper_10546f88((int)(iVar8), (int)(0x2c), (void *)(construct_cls_105c03c8_object), (uint32_t)(0), (void *)(*piVar9));
   param_1[0xc] = iVar8;
   iVar8 = param_1[2];
   *piVar9 = (int)allocate_block_from_pool_zero_104e639a;
   piVar9[1] = 0;
   piVar9[2] = 0;
-  iVar8 = FUN_10546f88((int)(iVar8), (int)(8), (void *)(alloc_or_zero_two_words), (uint32_t)(0), (void *)(*piVar9));
+  iVar8 = forward_six_args_to_helper_10546f88((int)(iVar8), (int)(8), (void *)(alloc_or_zero_two_words), (uint32_t)(0), (void *)(*piVar9));
   param_1[10] = iVar8;
   if (0 < *param_1) {
     iVar8 = 0;

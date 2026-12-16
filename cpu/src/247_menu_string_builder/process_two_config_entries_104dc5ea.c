@@ -39,7 +39,7 @@ uint32_t process_two_config_entries_104dc5ea(uint32_t param_1,void *param_2,uint
     bVar3 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar3) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar4 = FUN_104d7942((int)(__frv_reg_unset(4)));
+      uVar4 = FUN_104d7942((int)uVar2);
       iVar1 = call_helper_and_store_result_104d71d6((int *)(uVar4),(int)(uStack_c));
       if (iVar1 != 0) {
         uVar2 = FUN_104d7942((int)(uVar2));

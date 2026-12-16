@@ -41,7 +41,7 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
   
   puVar7 = (uint32_t *)auStack_68;
   uStack_48 = 1;
-  iVar1 = call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8));
+  iVar1 = call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8),(uint32_t)param_2);
   if (iVar1 != 0) {
     format_integer_as_four_digits_10477702(*(void **)(param_1 + 0x14),param_2);
     _cfg_40.auStack_40[0] = 0;

@@ -25,7 +25,6 @@ uint32_t refresh_and_apply_settings(int param_1,uint32_t param_2)
   
   settings_refresh_working_copy(*(void **)(param_1 + 4));
   iVar2 = *(int *)(param_1 + 4);
-  check_second_param_is_zero(param_1,param_2);
-  uVar1 = call_virtual_slot_2_10484db0(iVar2);
+  uVar1 = call_virtual_slot_2_10484db0(iVar2,(int)check_second_param_is_zero(param_1,param_2));
   return uVar1;
 }

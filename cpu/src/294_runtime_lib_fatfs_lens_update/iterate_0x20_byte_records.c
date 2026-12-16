@@ -1,39 +1,19 @@
-/* @k10d iterate_0x20_byte_records @ 0x1053a318
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
+/* @k10d iterate_0x20_byte_records @ 0x1053a314
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 444 bytes)
+ * unit: 294_runtime_lib_fatfs_lens_update (address-natural: after process_32_byte_record_stream_10539f74 0x10539f74)
  * purpose:
- *   Iterates over 0x20-byte records, skipping or processing them based on header byte
- *   flags.
- * summary:
- *   The function loops through a sequence of 0x20-byte records retrieved via
- *   write_block_with_offset_check. It inspects the first byte of each record: 0xe5 is
- *   treated as a skip marker, 0x00 terminates the loop, and other values trigger further
- *   checks on byte 0xb. Depending on flags in byte 0xb (bit 0xf or bit 8), it either skips
- *   the record or calls validate_block_sequence to process the block, potentially invoking
- *   dispatch_param2_command for larger blocks. The specific data type is not determinable
- *   from the code alone.
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
 /* WARNING: Instruction at (ram,0x1053a4ac) overlaps instruction at (ram,0x1053a4aa)
     */
 
-int iterate_0x20_byte_records(void *param_1)
+int iterate_0x20_byte_records(void *param_1,uint param_2)
 
 {
-  struct {
-    uint uStack_24;
-    uint uStack_20;
-    uint uStack_1c;
-    uint uStack_18;
-  } _cfg_24;
-  struct {
-    byte * pbStack_14;
-    uint uStack_10;
-    uint uStack_c;
-  } _cfg_14;
   int iVar1;
   uint uVar2;
   uint uVar3;
@@ -41,21 +21,30 @@ int iterate_0x20_byte_records(void *param_1)
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  uint in_stack_00000010;
-  uint8_t auStack_2cc [8];
-  uint8_t auStack_2c4 [672];
-  piVar6 = (int *)auStack_2cc;
+  /* stock frame offsets 0x2e0..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t auStack_2e0[8];
+    uint8_t auStack_2d8[672];
+    uint uStack_38;
+    uint uStack_34;
+    uint uStack_30;
+    uint uStack_2c;
+    byte* pbStack_28;
+    uint uStack_24;
+    uint uStack_20;
+  } frame_;
+  piVar6 = (int *)frame_.auStack_2e0;
   uVar5 = 3;
-  _cfg_14.uStack_10 = in_stack_00000010;
+  frame_.uStack_24 = param_2;
   uVar4 = 3;
   do {
-    uVar3 = _cfg_14.uStack_10;
-    if (in_stack_00000010 == 0) {
+    uVar3 = frame_.uStack_24;
+    if (param_2 == 0) {
       return -999;
     }
-    *piVar6 = (int)&_cfg_24.uStack_18;
-    piVar6[1] = (int)&_cfg_14.uStack_10;
-    iVar1 = write_block_with_offset_check(param_1,uVar3,uVar4,(int *)&_cfg_14.pbStack_14,(uint32_t *)*piVar6,
+    *piVar6 = (int)&frame_.uStack_2c;
+    piVar6[1] = (int)&frame_.uStack_24;
+    iVar1 = write_block_with_offset_check(param_1,uVar3,uVar4,(int *)&frame_.pbStack_28,(uint32_t *)*piVar6,
                          (uint *)piVar6[1]);
     if (iVar1 != 0) {
       if (iVar1 == -2) {
@@ -63,65 +52,65 @@ int iterate_0x20_byte_records(void *param_1)
       }
       return iVar1;
     }
-    for (; _cfg_24.uStack_18 < uVar4; uVar4 = uVar4 - _cfg_24.uStack_18) {
+    for (; frame_.uStack_2c < uVar4; uVar4 = uVar4 - frame_.uStack_2c) {
     }
     if (0x10000 < uVar5) {
       return -0x38f;
     }
-    _cfg_14.pbStack_14 = _cfg_14.pbStack_14 + (uVar4 - 1) * 0x20;
-    uVar3 = _cfg_24.uStack_18 - (uVar4 - 1);
+    frame_.pbStack_28 = frame_.pbStack_28 + (uVar4 - 1) * 0x20;
+    uVar3 = frame_.uStack_2c - (uVar4 - 1);
 LAB_1053a3b6:
     do {
-      if (*_cfg_14.pbStack_14 != 0xe5) {
-        if (*_cfg_14.pbStack_14 == 0) {
+      if (*frame_.pbStack_28 != 0xe5) {
+        if (*frame_.pbStack_28 == 0) {
           return 0;
         }
-        if (_cfg_14.pbStack_14[0xb] == 0xf) {
-          if ((*_cfg_14.pbStack_14 & 0x40) == 0) {
+        if (frame_.pbStack_28[0xb] == 0xf) {
+          if ((*frame_.pbStack_28 & 0x40) == 0) {
             uVar5 = uVar5 + 1;
             uVar4 = uVar4 + 1;
             if (uVar3 < 2) break;
             uVar3 = uVar3 - 1;
-            _cfg_14.pbStack_14 = _cfg_14.pbStack_14 + 0x20;
+            frame_.pbStack_28 = frame_.pbStack_28 + 0x20;
             goto LAB_1053a3b6;
           }
-          uVar2 = (*_cfg_14.pbStack_14 & 0xffffffbf) + 1;
+          uVar2 = (*frame_.pbStack_28 & 0xffffffbf) + 1;
           if (0x15 < uVar2) {
             uVar5 = uVar5 + 1;
             uVar4 = uVar4 + 1;
             if (uVar3 < 2) break;
             uVar3 = uVar3 - 1;
-            _cfg_14.pbStack_14 = _cfg_14.pbStack_14 + 0x20;
+            frame_.pbStack_28 = frame_.pbStack_28 + 0x20;
             goto LAB_1053a3b6;
           }
           if (uVar3 < uVar2) {
-            _cfg_24.uStack_24 = _cfg_14.uStack_10;
-            _cfg_24.uStack_20 = uVar4;
-            _cfg_24.uStack_1c = uVar2;
-            iVar1 = dispatch_param2_command((int)param_1,(int *)&_cfg_24.uStack_24,auStack_2c4);
+            frame_.uStack_38 = frame_.uStack_24;
+            frame_.uStack_34 = uVar4;
+            frame_.uStack_30 = uVar2;
+            iVar1 = dispatch_param2_command((int)param_1,(int *)&frame_.uStack_38,frame_.auStack_2d8);
             if (iVar1 != 0) {
               return iVar1;
             }
-            iVar1 = validate_block_sequence(auStack_2c4,_cfg_24.uStack_1c,&_cfg_14.uStack_c);
+            iVar1 = validate_block_sequence(frame_.auStack_2d8,frame_.uStack_30,&frame_.uStack_20);
             if (iVar1 != 0) {
-              uVar5 = uVar5 + _cfg_14.uStack_c;
-              uVar4 = uVar4 + _cfg_14.uStack_c;
+              uVar5 = uVar5 + frame_.uStack_20;
+              uVar4 = uVar4 + frame_.uStack_20;
               break;
             }
           }
           else {
-            iVar1 = validate_block_sequence(_cfg_14.pbStack_14,uVar2,&_cfg_14.uStack_c);
+            iVar1 = validate_block_sequence(frame_.pbStack_28,uVar2,&frame_.uStack_20);
             if (iVar1 != 0) {
-              uVar5 = uVar5 + _cfg_14.uStack_c;
-              uVar4 = uVar4 + _cfg_14.uStack_c;
-              if (uVar3 <= _cfg_14.uStack_c) break;
-              uVar3 = uVar3 - _cfg_14.uStack_c;
-              _cfg_14.pbStack_14 = _cfg_14.pbStack_14 + _cfg_14.uStack_c * 0x20;
+              uVar5 = uVar5 + frame_.uStack_20;
+              uVar4 = uVar4 + frame_.uStack_20;
+              if (uVar3 <= frame_.uStack_20) break;
+              uVar3 = uVar3 - frame_.uStack_20;
+              frame_.pbStack_28 = frame_.pbStack_28 + frame_.uStack_20 * 0x20;
               goto LAB_1053a3b6;
             }
           }
         }
-        else if ((_cfg_14.pbStack_14[0xb] & 8) != 0) {
+        else if ((frame_.pbStack_28[0xb] & 8) != 0) {
           uVar5 = uVar5 + 1;
           if (uVar3 < 2) {
             uVar4 = uVar4 + 1;
@@ -129,7 +118,7 @@ LAB_1053a3b6:
           }
           uVar4 = uVar4 + 1;
           uVar3 = uVar3 - 1;
-          _cfg_14.pbStack_14 = _cfg_14.pbStack_14 + 0x20;
+          frame_.pbStack_28 = frame_.pbStack_28 + 0x20;
           goto LAB_1053a3b6;
         }
         return -0x27;
@@ -137,7 +126,7 @@ LAB_1053a3b6:
       uVar5 = uVar5 + 1;
       uVar4 = uVar4 + 1;
       uVar3 = uVar3 - 1;
-      _cfg_14.pbStack_14 = _cfg_14.pbStack_14 + 0x20;
+      frame_.pbStack_28 = frame_.pbStack_28 + 0x20;
     } while (uVar3 != 0);
   } while( true );
 }

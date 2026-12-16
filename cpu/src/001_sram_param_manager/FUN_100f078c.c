@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint32_t FUN_100f078c(ushort *param_1,ushort param_2)
+uint32_t FUN_100f078c(volatile ushort *param_1,ushort param_2)
 
 {
   uint32_t uVar1;
