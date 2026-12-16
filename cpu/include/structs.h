@@ -6646,15 +6646,12 @@ typedef struct cls_105b3cfc {
 typedef struct cls_105b3d34 {
   uint8_t _pad_0x0[0x20];
   uint32_t field_0x20;
-  uint8_t field_0x24;
-  uint8_t _pad_0x25[0x1];
-  uint8_t field_0x26;
-  uint8_t _pad_0x27[0x1];
-  uint8_t field_0x28;
-  uint8_t _pad_0x29[0x1];
-  uint8_t field_0x2a;
-  uint8_t _pad_0x2b[0x1];
-  uint32_t field_0x2c;
+  uint16_t field_0x24;
+  uint16_t field_0x26;
+  uint16_t field_0x28;
+  uint16_t field_0x2a;
+  uint16_t field_0x2c;
+  uint8_t _pad_0x2e[0x2];
   uint32_t field_0x30;
 } cls_105b3d34;
 

@@ -157,7 +157,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
         alloc_two_word_pair_1045c3dc(_cfg_2d8.auStack_a0,uVar17,uVar4);
         iVar10 = compute_buffer_size_and_init((cls_105b9458 *)_cfg_2d8.auStack_2bc,_cfg_2d8.auStack_a0,2);
         if (iVar10 == 0) {
-          if (((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 128)) == 2) {
+          if (*(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x10) == 2) {
             *(uint8_t *)(param_1 + 0x219) = 1;
           }
         }
@@ -171,10 +171,10 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
           _cfg_300.uStack_2e2 = (uint16_t)uVar4;
           _cfg_300.uStack_2de = 0;
           _cfg_300.uStack_2dc = (uint16_t)uVar8;
-          _cfg_2d8.uStack_2d4 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 256));
-          _cfg_2d8.uStack_2d0 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 288));
-          _cfg_2d8.uStack_2cc = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 320));
-          _cfg_2d8.uStack_2d8 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 224));
+          _cfg_2d8.uStack_2d4 = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x20);
+          _cfg_2d8.uStack_2d0 = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x24);
+          _cfg_2d8.uStack_2cc = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x28);
+          _cfg_2d8.uStack_2d8 = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x1c);
           puVar18 = (uint32_t *)(_cfg_2d8.auStack_2bc + 0x2c);
           _cfg_300.uStack_2e0 = (short)uVar13;
           uVar13 = return_first_word_1045c514(puVar18);

@@ -96,7 +96,7 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
           *(uint32_t *)(param_4 + 0x2d8) = *(uint32_t *)(iVar1 + 4);
           iVar1 = compute_struct_array_offset((int)&_cfg_2e4.cStack_2e4,2);
           *(uint *)(param_4 + 0x2dc) = (uint)*(ushort *)(iVar1 + 0x24);
-          if ((((uint32_t)(*(uint64_t *)&_cfg_2e4.cStack_2e4 >> 3360)) != 0) &&
+          if ((*(uint32_t *)((char *)&_cfg_2e4.cStack_2e4 + 0x1a4) != 0) &&
              (puVar6 = &_cfg_2e4.cStack_2e4.field_0x1a8, puVar6 != (uint8_t *)0x0)) {
             uVar4 = read_first_word_1045c66c((void*)(puVar6));
             *(uint16_t *)(param_4 + 0x2aa) = uVar4;

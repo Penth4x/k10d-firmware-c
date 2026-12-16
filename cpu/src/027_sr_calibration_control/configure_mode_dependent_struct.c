@@ -70,18 +70,18 @@ void configure_mode_dependent_struct(void *param_1)
   if (bVar1) {
     allocate_and_register_buffer_blocks((void *)param_1,&_cfg_50.iStack_50,&_cfg_50.iStack_48,&_cfg_50.iStack_40,&_cfg_50.iStack_38);
   }
-  _cfg_50.uStack_2c = ((uint16_t)((uint64_t)(_cfg_50.uStack_4c) >> 0));
+  _cfg_50.uStack_2c = (uint16_t)(_cfg_50.uStack_4c >> 16);
   _cfg_50.iStack_30 = _cfg_50.iStack_50;
-  _cfg_50.uStack_2a = ((uint16_t)((uint64_t)(_cfg_50.uStack_4c) >> 16));
-  _cfg_50.uStack_24 = ((uint16_t)((uint64_t)(_cfg_50.uStack_44) >> 0));
+  _cfg_50.uStack_2a = (uint16_t)_cfg_50.uStack_4c;
+  _cfg_50.uStack_24 = (uint16_t)(_cfg_50.uStack_44 >> 16);
   _cfg_50.iStack_28 = _cfg_50.iStack_48;
-  _cfg_50.uStack_22 = ((uint16_t)((uint64_t)(_cfg_50.uStack_44) >> 16));
-  _cfg_50.uStack_1c = ((uint16_t)((uint64_t)(_cfg_50.uStack_3c) >> 0));
+  _cfg_50.uStack_22 = (uint16_t)_cfg_50.uStack_44;
+  _cfg_50.uStack_1c = (uint16_t)(_cfg_50.uStack_3c >> 16);
   _cfg_50.iStack_20 = _cfg_50.iStack_40;
-  _cfg_50.uStack_1a = ((uint16_t)((uint64_t)(_cfg_50.uStack_3c) >> 16));
-  _cfg_50.uStack_14 = ((uint16_t)((uint64_t)(_cfg_50.uStack_34) >> 0));
+  _cfg_50.uStack_1a = (uint16_t)_cfg_50.uStack_3c;
+  _cfg_50.uStack_14 = (uint16_t)(_cfg_50.uStack_34 >> 16);
   _cfg_50.iStack_18 = _cfg_50.iStack_38;
-  _cfg_50.uStack_12 = ((uint16_t)((uint64_t)(_cfg_50.uStack_34) >> 16));
+  _cfg_50.uStack_12 = (uint16_t)_cfg_50.uStack_34;
   if (*(int *)((int)param_1 + 0xb4) == 0) {
     iVar3 = (int)param_1 + 0x30;
     apply_mode_state_to_object_group(iVar3,2);

@@ -117,17 +117,14 @@ void compute_exposure_compensation(void *param_1)
                  ,*(uint16_t *)(puVar15 + 6));
     transform_and_store_value(pvVar13,uVar5);
     if (*(char *)((int)param_1 + 0x2c1) == '\0') {
-      uRam80004350 = (uRam80004350 & ~(((uint64_t)0xffffffff) << 0)) | ((((uint64_t)(0x3fe00000)) & ((uint64_t)0xffffffff)) << 0);
-      uRam80004350 = (uRam80004350 & ~(((uint64_t)0xffffffff) << 32)) | ((((uint64_t)(0)) & ((uint64_t)0xffffffff)) << 32);
-      uRam80004350 = 0x3fe0000000000000;
-      uRam80004358 = (uRam80004358 & ~(((uint64_t)0xffffffff) << 0)) | ((((uint64_t)(0x3fe00000)) & ((uint64_t)0xffffffff)) << 0);
-      uRam80004358 = (uRam80004358 & ~(((uint64_t)0xffffffff) << 32)) | ((((uint64_t)(0)) & ((uint64_t)0xffffffff)) << 32);
+      uRam80004350 = 0x3fe0000000000000ULL;
+      uRam80004358 = 0x3fe0000000000000ULL;
       if (bVar2) {
         if (iVar6 == 0) {
           uRam80004350 = 0;
         }
         else if (iVar14 == 0) {
-          uRam80004350 = 0x3ff0000000000000;
+          uRam80004350 = 0x3ff0000000000000ULL;
         }
         else {
           uVar18 = abs_uint32((uint32_t)read_first_word_1045bd4c(frame_.auStack_54 + 3));
@@ -150,7 +147,7 @@ void compute_exposure_compensation(void *param_1)
           uRam80004358 = 0;
         }
         else if (iVar8 == 0) {
-          uRam80004358 = 0x3ff0000000000000;
+          uRam80004358 = 0x3ff0000000000000ULL;
         }
         else {
           uVar18 = abs_uint32((uint32_t)get_second_word_of_struct(frame_.auStack_54 + 3));
@@ -170,7 +167,7 @@ void compute_exposure_compensation(void *param_1)
     }
     FUN_104bb656((int)(frame_.auStack_44 + 5), (int)(pvVar13));
     FUN_104bbbc2((int)(&_cfg_28.uStack_28), (uint32_t *)(pvVar13));
-    lVar16 = multiply_two_floats(((uint32_t)((uint64_t)(uRam80004350) >> 0)),((uint32_t)((uint64_t)(uRam80004350) >> 32)),0x408f4000,0);
+    lVar16 = multiply_two_floats((uint32_t)(uRam80004350 >> 32),(uint32_t)uRam80004350,0x408f4000,0);
     iVar6 = normalize_fixed_point_value_105448ac((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
     if (iVar6 == 0) {
       frame_.uStack_a4 = return_first_word_1045c514(frame_.auStack_44 + 5);
@@ -200,17 +197,15 @@ void compute_exposure_compensation(void *param_1)
       frame_.uStack_7c = (uint)((ulonglong)lVar16 >> 0x20);
       frame_.uStack_78 = (uint)lVar16;
       uVar20 = add_two_64_bit_integers(0x3fe00000,(void *)0x0,frame_.uStack_7c,frame_.uStack_78);
-      lVar16 = multiply_two_floats((uint)(uVar19 >> 0x20),(uint)uVar19,((uint32_t)((uint64_t)(uRam80004350) >> 0)),
-                            ((uint32_t)((uint64_t)(uRam80004350) >> 32)));
+      lVar16 = multiply_two_floats((uint)(uVar19 >> 0x20),(uint)uVar19,(uint32_t)(uRam80004350 >> 32),
+                            (uint32_t)uRam80004350);
       uVar19 = add_two_64_bit_integers((uint)((ulonglong)lVar16 >> 0x20),(void *)lVar16,(uint)(uVar20 >> 0x20),
                             (uint)uVar20);
       frame_.uStack_a4 = normalize_fixed_point_value_105448ac((uint)(uVar19 >> 0x20),(uint)uVar19);
       uVar18 = uRam80004358;
     }
-    uRam80004358 = (uRam80004358 & ~(((uint64_t)0xffffffff) << 0)) | ((((uint64_t)((uint)((ulonglong)uVar18 >> 0x20))) & ((uint64_t)0xffffffff)) << 0);
-    uRam80004358 = (uRam80004358 & ~(((uint64_t)0xffffffff) << 32)) | ((((uint64_t)((uint)uVar18)) & ((uint64_t)0xffffffff)) << 32);
-    lVar16 = multiply_two_floats(((uint32_t)((uint64_t)(uRam80004358) >> 0)),((uint32_t)((uint64_t)(uRam80004358) >> 32)),0x408f4000,0);
     uRam80004358 = uVar18;
+    lVar16 = multiply_two_floats((uint32_t)(uRam80004358 >> 32),(uint32_t)uRam80004358,0x408f4000,0);
     iVar6 = normalize_fixed_point_value_105448ac((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
     if (iVar6 == 0) {
       uVar9 = read_struct_field_at_offset_4(frame_.auStack_44 + 5);
@@ -239,7 +234,7 @@ void compute_exposure_compensation(void *param_1)
       uVar20 = add_two_64_bit_integers(0x3fe00000,(void *)0x0,frame_.uStack_68,frame_.uStack_64);
       frame_.uStack_70 = (uint)(uVar19 >> 0x20);
       frame_.uStack_6c = (uint)uVar19;
-      lVar16 = multiply_two_floats(frame_.uStack_70,frame_.uStack_6c,((uint32_t)((uint64_t)(uRam80004358) >> 0)),((uint32_t)((uint64_t)(uRam80004358) >> 32)));
+      lVar16 = multiply_two_floats(frame_.uStack_70,frame_.uStack_6c,(uint32_t)(uRam80004358 >> 32),(uint32_t)uRam80004358);
       uVar19 = add_two_64_bit_integers((uint)((ulonglong)lVar16 >> 0x20),(void *)lVar16,(uint)(uVar20 >> 0x20),
                             (uint)uVar20);
       uVar9 = normalize_fixed_point_value_105448ac((uint)(uVar19 >> 0x20),(uint)uVar19);
@@ -263,9 +258,7 @@ void compute_exposure_compensation(void *param_1)
     uVar18 = uRam80004350;
     uVar17 = uRam80004358;
   }
-  uRam80004358 = (uRam80004358 & ~(((uint64_t)0xffffffff) << 0)) | ((((uint64_t)((uint)((ulonglong)uVar17 >> 0x20))) & ((uint64_t)0xffffffff)) << 0);
-  uRam80004358 = (uRam80004358 & ~(((uint64_t)0xffffffff) << 32)) | ((((uint64_t)((uint)uVar17)) & ((uint64_t)0xffffffff)) << 32);
-  uRam80004350 = (uRam80004350 & ~(((uint64_t)0xffffffff) << 0)) | ((((uint64_t)((uint)((ulonglong)uVar18 >> 0x20))) & ((uint64_t)0xffffffff)) << 0);
-  uRam80004350 = (uRam80004350 & ~(((uint64_t)0xffffffff) << 32)) | ((((uint64_t)((uint)uVar18)) & ((uint64_t)0xffffffff)) << 32);
+  uRam80004358 = uVar17;
+  uRam80004350 = uVar18;
   return;
 }

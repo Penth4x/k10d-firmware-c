@@ -21,10 +21,10 @@ int construct_cls_105c03c8_object(uint32_t *param_1)
      (param_1 = (uint32_t *)allocate_system_heap_block((void *)0x2c), (cls_105c0074 *)param_1 != (cls_105c0074 *)0x0)) {
     cls_105c0074_new((cls_105c0074 *)param_1);
     ((cls_105c0074 *)param_1)->field_0x18 = 0x105c03c8/*ROM*/;
-    ((cls_105c0074 *)((int)param_1 + 0x1c))->field_0x0 = 0xffffffff;
-    ((cls_105c0074 *)((int)param_1 + 0x1c))->field_0x4 = 0;
-    ((cls_105c0074 *)((int)param_1 + 0x1c))->field_0x8 = (uintptr_t)((void *)0x0);
-    ((cls_105c0074 *)((int)param_1 + 0x1c))->field_0xc = 0;
+    *(uint32_t *)((int)param_1 + 0x1c) = 0xffffffff;
+    *(uint32_t *)((int)param_1 + 0x20) = 0;
+    *(uint32_t *)((int)param_1 + 0x24) = 0;
+    *(uint32_t *)((int)param_1 + 0x28) = 0;
   }
   return (int)(cls_105c0074 *)param_1;
 }
