@@ -10141,7 +10141,6 @@ uint32_t thunk_FUN_104d105a_104d0e48(void);
 uint32_t return_constant_0x82(void);
 uint32_t return_constant_0x83(void);
 uint32_t return_zero_stub_104d105a(void);
-uint32_t return_r8_passthrough(void);
 uint32_t dispatch_settings_command(cls_105b9bd0 *param_1,uint32_t param_2,int param_3);
 bool check_field_at_offset_0x18(int param_1);
 uint32_t validate_and_set_setting(int param_1,int param_2,uint param_3);

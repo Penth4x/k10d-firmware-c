@@ -91,7 +91,7 @@ int dispatch_setup_event(cls_10596808 *param_1,int param_2)
     if (cRam105967bd == param_1->field_0x22) {
       iVar5 = 1;
     }
-    return frame_.aiStack_20[iVar5];
+    return ((uint)iVar5 < 2) ? frame_.aiStack_20[iVar5] : 0;
   }
   if ((byte)param_1->field_0x24 != 0xff) {
     return (byte)param_1->field_0x24 + 0x1950013;

@@ -34,7 +34,7 @@ void poll_and_transmit_sensor_data(int param_1)
   } _cfg_18;
   
   puVar3 = frame_.auStack_a0;
-  *(uint8_t *)(param_1 + 0x12) = 0;
+  *(volatile uint8_t *)(param_1 + 0x12) = 0;
   forward_event_to_subobject(param_1,1);
   cls_105a6cb4_new(&_cfg_18.cStack_18);
   cls_105a6b4c_new(&_cfg_18.cStack_10);
@@ -43,7 +43,7 @@ void poll_and_transmit_sensor_data(int param_1)
   *(uint16_t *)(puVar3 + 2) = 3;
   *(uint16_t *)(puVar3 + 6) = 0xff;
   sr_dma_command(param_1,2,6,&DAT_105a9614/*ROM*/,*(uint16_t *)(puVar3 + 2),*(uint16_t *)(puVar3 + 6));
-  if (*(char *)(param_1 + 0x12) == '\0') {
+  if (*(volatile uint8_t *)(param_1 + 0x12) == 0) {
     do {
       copy_four_bytes_from_offset(*(int *)(param_1 + 0x30),&_cfg_18.cStack_18);
       copy_three_bytes_from_offset(*(int *)(param_1 + 0x30),&_cfg_18.cStack_10);
@@ -69,9 +69,9 @@ void poll_and_transmit_sensor_data(int param_1)
       sr_dma_command(param_1,7,2,frame_.auStack_68,*(uint16_t *)(puVar3 + 2),*(uint16_t *)(puVar3 + 6))
       ;
       check_kernel_call_success_10459fea(0x80);
-    } while (*(char *)(param_1 + 0x12) == '\0');
+    } while (*(volatile uint8_t *)(param_1 + 0x12) == 0);
   }
-  *(uint8_t *)(param_1 + 0x12) = 0;
+  *(volatile uint8_t *)(param_1 + 0x12) = 0;
   forward_event_to_subobject(param_1,0);
   cls_105a6b4c_delete(&_cfg_18.cStack_10,2);
   cls_105a6cb4_delete(&_cfg_18.cStack_18,2);
