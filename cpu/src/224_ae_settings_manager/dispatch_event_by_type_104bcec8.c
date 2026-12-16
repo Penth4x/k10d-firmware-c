@@ -56,7 +56,7 @@ uint32_t dispatch_event_by_type_104bcec8(int param_1,int param_2,int *param_3)
     (((vtbl_entry*)(*obj))[2].fn)((int)obj + (int)((vtbl_entry*)(*obj))[2].adj,param_2);
     return 0;
   }
-  if (mode == 0) {
+  if ((mode == 0) || (mode == 2)) {
     *(uint32_t *)(param_1 + 0x2c) = 0;
     if (deferred) goto listener;
     *(uint32_t *)(param_1 + 0x28) = 1;
@@ -65,11 +65,6 @@ uint32_t dispatch_event_by_type_104bcec8(int param_1,int param_2,int *param_3)
     *(int *)(param_1 + 0x2c) = param_3[1];
     if (deferred) goto listener;
     *(uint32_t *)(param_1 + 0x28) = 0;
-  }
-  else if (mode == 2) {
-    *(uint32_t *)(param_1 + 0x2c) = 0;
-    if (deferred) goto listener;
-    *(uint32_t *)(param_1 + 0x28) = 1;
   }
   else {
     return 0;

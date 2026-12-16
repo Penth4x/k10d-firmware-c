@@ -38,10 +38,7 @@ uint32_t get_apex_mode_setting_value(cls_10595294 *param_1,int param_2)
   
   if (param_2 == 0x10a0040) {
     cVar4 = param_1->field_0x21;
-    if (cVar4 == '^') {
-      uVar2 = 0x10a0017;
-    }
-    else if (cVar4 == 'U') {
+    if (cVar4 == 'U') {
       uVar2 = 0x10a001c;
     }
     else if (cVar4 == 'V') {
@@ -53,10 +50,7 @@ uint32_t get_apex_mode_setting_value(cls_10595294 *param_1,int param_2)
     else if (cVar4 == 'X') {
       uVar2 = 0x10a0032;
     }
-    else if (cVar4 == 'I') {
-      uVar2 = 0x10a003a;
-    }
-    else if (cVar4 == '\x15') {
+    else if ((cVar4 == 'I') || (cVar4 == '\x15')) {
       uVar2 = 0x10a003a;
     }
     else {

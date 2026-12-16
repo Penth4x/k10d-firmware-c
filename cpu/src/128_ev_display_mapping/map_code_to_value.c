@@ -12,8 +12,6 @@ uint32_t map_code_to_value(uint32_t unused_first, uint32_t input_code)
 
   switch (input_code) {
   case 0:
-    mapped_value = 0;
-    break;
   default:
     mapped_value = 0;
     break;

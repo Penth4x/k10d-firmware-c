@@ -24,12 +24,7 @@ void select_mode_table_and_notify(cls_10557d80 *obj)
   uint32_t notify_index_hi;
 
   mode_byte = *(uint8_t *)((int)obj + 0x6c);
-  if (mode_byte == 0) {
-    obj->field_0x70 = (uint32_t)((int)obj + 0xe4);
-    notify_index = 3;
-    notify_index_hi = 3;
-  }
-  else if (mode_byte == 1) {
+  if (mode_byte == 1) {
     obj->field_0x70 = (uint32_t)((int)obj + 0x74);
     notify_index = 2;
     notify_index_hi = 2;

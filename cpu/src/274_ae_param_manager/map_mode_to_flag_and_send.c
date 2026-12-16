@@ -14,10 +14,7 @@ void map_mode_to_flag_and_send(uint32_t param_1,int param_2,int param_3)
   
   iVar2 = *(int *)(param_3 + 0x1c);
   uVar1 = 1;
-  if (iVar2 == 0) {
-    uVar1 = 1;
-  }
-  else if (iVar2 == 2) {
+  if ((iVar2 == 0) || (iVar2 == 2)) {
     uVar1 = 1;
   }
   else if (iVar2 == 1) {

@@ -87,14 +87,10 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
     uVar7 = 0x300;
     break;
   case 1:
-    uVar7 = 0x200;
-    break;
   case 2:
     uVar7 = 0x200;
     break;
   case 3:
-    uVar7 = 0;
-    break;
   case 4:
     uVar7 = 0;
     break;

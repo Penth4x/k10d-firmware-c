@@ -30,8 +30,6 @@ void dispatch_virtual_state_toggle(void *param_1)
     uVar2 = 0x20a0027;
     break;
   default:
-    uVar2 = 0x20a0025;
-    break;
   case 8:
     uVar2 = 0x20a0025;
     break;

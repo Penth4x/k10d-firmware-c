@@ -26,10 +26,7 @@ uint32_t set_state_and_increment_counter(cls_105c23c4 *param_1)
   if (param_1->field_0x18 == 0x1000) {
     uVar1 = 0x2005;
   }
-  else if (param_1->field_0x18 == 0x101d) {
-    uVar1 = 0x2000;
-  }
-  else {
+else {
     uVar1 = 0x2000;
   }
   initialize_linked_struct_fields(param_1,uVar1);

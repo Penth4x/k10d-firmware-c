@@ -33,10 +33,7 @@ uint32_t map_mode_index_to_id_103a3df8(uint32_t param_1,uint32_t param_2,int par
     }
     break;
   case 2:
-    if (param_3 == 2) {
-      uVar1 = 0x201003b;
-    }
-    else if (param_3 == 3) {
+    if (param_3 == 3) {
       uVar1 = 0x201003c;
     }
     else {

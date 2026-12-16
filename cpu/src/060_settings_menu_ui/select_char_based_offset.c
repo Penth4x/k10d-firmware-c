@@ -40,14 +40,11 @@ uint32_t select_char_based_offset(cls_10595818 *param_1,int param_2)
     else if (cVar1 == '5') {
       uVar3 = 0x1040020;
     }
-    else if (cVar1 == '9') {
+    else if ((cVar1 == '9') || (cVar1 == '\t')) {
       uVar3 = 0x1040028;
     }
     else if (cVar1 == '6') {
       uVar3 = 0x1040023;
-    }
-    else if (cVar1 == '\t') {
-      uVar3 = 0x1040028;
     }
     else {
       uVar3 = 0x1040010;

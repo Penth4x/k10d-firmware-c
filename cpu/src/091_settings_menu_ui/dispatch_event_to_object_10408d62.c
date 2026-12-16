@@ -41,11 +41,7 @@ void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int
   piVar4 = (int *)menu_item_register(param_1,0x319000f);
   iVar5 = menu_item_register(param_1,0x3190010);
   iVar6 = menu_item_register(param_1,0x3190011);
-  if (param_4 == 0) {
-    piVar7 = piVar1;
-    uChan = 0x7;
-  }
-  else if (param_4 == 1) {
+  if (param_4 == 1) {
     piVar7 = piVar2;
     uChan = 0x15;
   }

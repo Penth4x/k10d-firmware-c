@@ -16,8 +16,6 @@ uint32_t FUN_1053386c(uint32_t param_1,int param_2)
   uVar1 = 0xffffffff;
   switch(param_2 >> 8 & 0xff) {
   case 1:
-    uVar1 = 0x5c;
-    break;
   case 2:
     uVar1 = 0x5c;
     break;

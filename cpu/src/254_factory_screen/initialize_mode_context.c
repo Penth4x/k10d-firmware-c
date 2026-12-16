@@ -331,18 +331,6 @@ LAB_104e9cc0:
     uVar4 = 2;
     goto LAB_104e9cf6;
   case 0xb:
-    pvVar7 = (void *)(param_1 + 0x3c);
-    write_two_words_to_struct_10513bca(pvVar7,0,2,2);
-    write_two_words_to_struct_10513bca(pvVar7,1,8,7);
-    write_two_words_to_struct_10513bca(pvVar7,2,0x13,0);
-    write_two_words_to_struct_10513bca(pvVar7,3,0xb,1);
-    write_two_words_to_struct_10513bca(pvVar7,4,0x13,0);
-    write_two_words_to_struct_10513bca(pvVar7,5,0xc,0);
-    write_two_words_to_struct_10513bca(pvVar7,6,0x13,0);
-    write_two_words_to_struct_10513bca(pvVar7,7,1,2);
-    write_two_words_to_struct_10513bca(pvVar7,8,0x19,0);
-    iVar8 = 9;
-    break;
   case 0xc:
     pvVar7 = (void *)(param_1 + 0x3c);
     write_two_words_to_struct_10513bca(pvVar7,0,2,2);

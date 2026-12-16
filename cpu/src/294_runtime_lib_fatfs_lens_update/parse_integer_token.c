@@ -62,10 +62,7 @@ LAB_10546868:
     iVar3 = (uint)*pbVar5 - iVar3;
     if ((int)param_2 <= iVar3) break;
     if ((uVar1 - 1 < uVar2) && (uVar4 == 0)) {
-      if (uVar1 < uVar2) {
-        uVar4 = 2;
-      }
-      else if (-iVar3 - 1U <= uVar2 * param_2 && uVar2 * param_2 - (-iVar3 - 1U) != 0) {
+      if ((uVar1 < uVar2) || (-iVar3 - 1U <= uVar2 * param_2 && uVar2 * param_2 - (-iVar3 - 1U) != 0)) {
         uVar4 = 2;
       }
     }

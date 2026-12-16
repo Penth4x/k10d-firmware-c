@@ -40,10 +40,7 @@ uint32_t select_static_address_by_index(uint32_t param_1,uint32_t param_2,int pa
     }
     break;
   case 2:
-    if (param_3 == 2) {
-      uVar1 = 0x20a00d0;
-    }
-    else if (param_3 == 3) {
+    if (param_3 == 3) {
       uVar1 = 0x20a00d1;
     }
     else {

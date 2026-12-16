@@ -28,8 +28,6 @@ bool map_exposure_mode_to_index(int param_1,uint32_t *param_2)
     uVar1 = 1;
     break;
   case 2:
-    uVar1 = 2;
-    break;
   case 3:
     uVar1 = 2;
     break;

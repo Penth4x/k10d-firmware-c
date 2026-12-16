@@ -29,10 +29,7 @@ uint32_t resolve_setting_value_index(cls_10595334 *param_1,int param_2)
   
   if (param_2 == 0x10b0038) {
     cVar4 = param_1->field_0x21;
-    if (cVar4 == 'Z') {
-      uVar2 = 0x10b0017;
-    }
-    else if (cVar4 == '[') {
+    if (cVar4 == '[') {
       uVar2 = 0x10b001c;
     }
     else if (cVar4 == 'M') {
@@ -44,10 +41,7 @@ uint32_t resolve_setting_value_index(cls_10595334 *param_1,int param_2)
     else if (cVar4 == 'F') {
       uVar2 = 0x10b002b;
     }
-    else if (cVar4 == 'O') {
-      uVar2 = 0x10b0030;
-    }
-    else if (cVar4 == '\x17') {
+    else if ((cVar4 == 'O') || (cVar4 == '\x17')) {
       uVar2 = 0x10b0030;
     }
     else {

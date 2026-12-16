@@ -36,12 +36,8 @@ void read_setting_and_send_packet(int param_1)
     iVar1 = 0xa7;
   }
   iVar1 = setting_get(*(int *)(param_1 + 8),iVar1);
-  if (iVar1 != 0) {
-    iVar3 = get_or_create_singleton_object_1046d20c();
-  }
-  else {
-    iVar3 = get_or_create_singleton_object_1046d20c();
-  }
+  iVar3 = get_or_create_singleton_object_1046d20c();
+
   call_two_helpers_with_byte(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x2a),uVar2,iVar1 != 0);
   iVar1 = get_or_create_singleton_object_1046d20c();
   iVar3 = *(int *)(iVar1 + 4);

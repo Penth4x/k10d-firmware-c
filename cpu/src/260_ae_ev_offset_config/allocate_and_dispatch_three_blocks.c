@@ -63,10 +63,7 @@ void allocate_and_dispatch_three_blocks(int param_1,int param_2,int param_3)
                    *(ushort *)((int)puVar12 + 0xe),*(uint16_t *)((int)puVar12 + 0x12),puVar12[5],
                    puVar12[6],puVar12[7]);
       iVar7 = get_or_init_sram_buffer_1052c5b8();
-      if (param_3 == 1) {
-        iVar11 = 0x74;
-      }
-      else if (param_3 == 2) {
+      if (param_3 == 2) {
         iVar11 = 0x78;
       }
       else if (param_3 == 3) {

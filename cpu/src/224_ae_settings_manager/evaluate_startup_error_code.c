@@ -29,13 +29,10 @@ uint32_t evaluate_startup_error_code(int param_1)
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
   iVar1 = invoke_virtual_method_on_object_104bfa5a(param_1,param_1 + 0x6c);
   uVar2 = 0;
-  if (iVar1 == 0) {
-    uVar2 = 5;
-  }
-  else if (*(char *)(param_1 + 0x6d) == '\0') {
+  if ((iVar1 != 0) && (*(char *)(param_1 + 0x6d) == '\0')) {
     uVar2 = 2;
   }
-  else if (*(char *)(param_1 + 0x6e) == '\0') {
+  else if ((iVar1 != 0) && (*(char *)(param_1 + 0x6e) == '\0')) {
     if (*(char *)(param_1 + 0x71) == '\0') {
       if (*(char *)(param_1 + 0x6f) == '\0') {
         uVar2 = 3;

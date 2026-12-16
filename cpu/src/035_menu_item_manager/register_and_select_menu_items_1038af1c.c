@@ -49,22 +49,13 @@ void register_and_select_menu_items_1038af1c(int param_1,uint param_2,uint param
   select_two_parameter_values_by_index(&_cfg_15.uStack_15,1,&_cfg_15.uStack_10,&_cfg_15.uStack_e);
   select_two_parameter_values_by_index(&_cfg_15.uStack_15,2,&_cfg_15.uStack_c,&_cfg_15.uStack_a);
   if ((param_4 & 3) != 0) {
-    if ((param_2 == _cfg_15.uStack_14) && (param_3 == _cfg_15.uStack_12)) {
+    if (((param_2 == _cfg_15.uStack_14) && (param_3 == _cfg_15.uStack_12)) || ((param_2 == _cfg_15.uStack_12) && (param_3 == _cfg_15.uStack_14))) {
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
     }
-    else if ((param_2 == _cfg_15.uStack_12) && (param_3 == _cfg_15.uStack_14)) {
-      (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
-    }
-    else if ((param_2 == _cfg_15.uStack_10) && (param_3 == _cfg_15.uStack_e)) {
+    else if (((param_2 == _cfg_15.uStack_10) && (param_3 == _cfg_15.uStack_e)) || ((param_2 == _cfg_15.uStack_e) && (param_3 == _cfg_15.uStack_10))) {
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
     }
-    else if ((param_2 == _cfg_15.uStack_e) && (param_3 == _cfg_15.uStack_10)) {
-      (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
-    }
-    else if ((param_2 == _cfg_15.uStack_c) && (param_3 == _cfg_15.uStack_a)) {
-      (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
-    }
-    else if ((param_2 == _cfg_15.uStack_a) && (param_3 == _cfg_15.uStack_c)) {
+    else if (((param_2 == _cfg_15.uStack_c) && (param_3 == _cfg_15.uStack_a)) || ((param_2 == _cfg_15.uStack_a) && (param_3 == _cfg_15.uStack_c))) {
       (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
     }
   }

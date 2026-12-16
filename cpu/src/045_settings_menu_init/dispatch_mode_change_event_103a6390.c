@@ -198,17 +198,6 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
       bVar2 = true;
       goto LAB_103a6ad8;
     case 0xf:
-      if (uVar4 != 1) {
-        if (uVar4 == 2) {
-          send_virtual_command_0x1120065(param_1);
-          goto LAB_103a6a46;
-        }
-        if (uVar4 == 3) {
-          send_virtual_command_0x1120065(param_1);
-          goto LAB_103a6a62;
-        }
-      }
-      break;
     case 0x10:
       if (uVar4 != 1) {
         if (uVar4 == 2) {
@@ -432,10 +421,7 @@ LAB_103a6ad8:
   if (!bVar2) {
     if (*(int *)&param_1->field_0x40 != 4) {
       iVar5 = get_setting_0xce(param_1->field_0x28);
-      if (iVar5 == 0) {
-        uVar3 = 1;
-      }
-      else if (iVar5 == 1) {
+      if (iVar5 == 1) {
         uVar3 = 5;
       }
       else if (iVar5 == 2) {

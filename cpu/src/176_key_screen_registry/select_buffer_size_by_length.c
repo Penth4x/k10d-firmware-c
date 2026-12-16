@@ -11,10 +11,7 @@ uint32_t select_buffer_size_by_length(uint32_t param_1,uint param_2)
 {
   uint32_t uVar1;
   
-  if (param_2 < 0x7fa9) {
-    uVar1 = 8;
-  }
-  else if (param_2 < 0x3ffd4) {
+  if ((0x7fa8 < param_2) && (param_2 < 0x3ffd4)) {
     uVar1 = 4;
   }
   else if (param_2 < 0x7ffa8) {

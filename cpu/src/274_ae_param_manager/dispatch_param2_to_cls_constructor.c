@@ -25,8 +25,6 @@ uint dispatch_param2_to_cls_constructor(uint32_t param_1,uint param_2)
   uVar1 = 0;
   switch(param_2) {
   case 0x201:
-    uVar3 = 4;
-    goto LAB_105173c2;
   case 0x202:
     uVar3 = 4;
     goto LAB_105173c2;

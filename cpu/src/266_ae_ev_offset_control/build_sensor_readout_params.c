@@ -94,10 +94,7 @@ void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *para
   update_camera_state_flags(pvVar5,4,uVar6);
   iVar4 = *param_4;
   bVar1 = false;
-  if (iVar4 == 0) {
-    _cfg_80.uStack_80 = 2;
-  }
-  else if (iVar4 == 1) {
+  if (iVar4 == 1) {
     _cfg_80.uStack_80 = 0;
   }
   else if (iVar4 == 2) {

@@ -27,10 +27,7 @@ uint32_t resolve_state_transition_id(cls_105953cc *param_1,int param_2)
   
   if (param_2 == 0x10d002d) {
     cVar1 = param_1->field_0x21;
-    if (cVar1 == 'a') {
-      uVar3 = 0x10d0016;
-    }
-    else if (cVar1 == 'b') {
+    if (cVar1 == 'b') {
       uVar3 = 0x10d001b;
     }
     else if (cVar1 == 'L') {
@@ -39,10 +36,7 @@ uint32_t resolve_state_transition_id(cls_105953cc *param_1,int param_2)
     else if (cVar1 == 'f') {
       uVar3 = 0x10d0025;
     }
-    else if (cVar1 == 'Q') {
-      uVar3 = 0x10d002a;
-    }
-    else if (cVar1 == '\r') {
+    else if ((cVar1 == 'Q') || (cVar1 == '\r')) {
       uVar3 = 0x10d002a;
     }
     else {

@@ -30,6 +30,7 @@ ENFORCED_CHECKS = [
     "clang-analyzer-core.NullDereference",
     "clang-analyzer-deadcode.DeadStores",
     "misc-redundant-expression",
+    "bugprone-branch-clone",
 ]
 
 DIAG_RE = re.compile(

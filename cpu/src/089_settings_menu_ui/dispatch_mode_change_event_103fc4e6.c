@@ -153,7 +153,7 @@ cls_10597dcc * dispatch_mode_change_event_103fc4e6(cls_10597dcc *param_1,int par
       param_1 = (cls_10597dcc *)get_or_init_singleton_object_103f21a6();
     }
     else {
-      if ((((param_2 == 7) || (param_2 == 0)) || (param_2 == 1)) || (param_2 == 3)) {
+      if ((((param_2 == 7) || (param_2 == 0)) || (param_2 == 1)) || (param_2 == 3) || (param_2 == 0x2c)) {
         register_nine_menu_items_103fd884(param_1);
         uVar6 = 0x8c;
       }
@@ -164,10 +164,6 @@ cls_10597dcc * dispatch_mode_change_event_103fc4e6(cls_10597dcc *param_1,int par
       else if (param_2 == 0x18) {
         register_nine_menu_items_103fd884(param_1);
         uVar6 = 0xb4;
-      }
-      else if (param_2 == 0x2c) {
-        register_nine_menu_items_103fd884(param_1);
-        uVar6 = 0x8c;
       }
       else {
         if (param_2 != 10) {

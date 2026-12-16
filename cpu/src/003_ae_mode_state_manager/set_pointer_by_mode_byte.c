@@ -22,11 +22,7 @@ void set_pointer_by_mode_byte(cls_105575b0 *obj)
   uint32_t mode_val;
 
   mode_byte = *(uint8_t *)((char *)obj + 0x6c);
-  if (mode_byte == 0) {
-    obj->field_0x70 = (uint32_t)&obj->field_0xd8;
-    mode_val = 3;
-  }
-  else if (mode_byte == 1) {
+  if (mode_byte == 1) {
     obj->field_0x70 = (uint32_t)&obj->field_0x74;
     mode_val = 2;
   }

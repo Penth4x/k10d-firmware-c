@@ -28,12 +28,8 @@ void send_two_settings_and_state(int param_1)
   
   uVar1 = setting_get(*(int *)(param_1 + 8),0xa5);
   iVar2 = setting_get(*(int *)(param_1 + 8),0xa7);
-  if (iVar2 != 0) {
-    iVar3 = get_or_create_singleton_object_1046d20c();
-  }
-  else {
-    iVar3 = get_or_create_singleton_object_1046d20c();
-  }
+  iVar3 = get_or_create_singleton_object_1046d20c();
+
   call_two_helpers_with_byte(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x2c),uVar1,iVar2 != 0);
   iVar2 = get_or_create_singleton_object_1046d20c();
   iVar3 = *(int *)(iVar2 + 4);

@@ -39,10 +39,7 @@ uint32_t select_static_data_by_index(uint32_t param_1,uint32_t param_2,int param
     }
     break;
   case 2:
-    if (param_3 == 2) {
-      uVar1 = 0x20a00c2;
-    }
-    else if (param_3 == 3) {
+    if (param_3 == 3) {
       uVar1 = 0x20a00c3;
     }
     else {

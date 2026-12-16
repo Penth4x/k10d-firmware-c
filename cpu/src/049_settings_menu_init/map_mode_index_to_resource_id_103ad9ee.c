@@ -40,10 +40,7 @@ uint32_t map_mode_index_to_resource_id_103ad9ee(uint32_t param_1,uint32_t param_
     }
     break;
   case 2:
-    if (param_3 == 2) {
-      uVar1 = 0x2090050;
-    }
-    else if (param_3 == 3) {
+    if (param_3 == 3) {
       uVar1 = 0x2090051;
     }
     else {

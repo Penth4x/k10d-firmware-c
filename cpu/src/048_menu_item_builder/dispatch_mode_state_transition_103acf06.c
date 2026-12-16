@@ -172,9 +172,6 @@ LAB_103ad0b4:
     uVar4 = 0x209007c;
     goto LAB_103ad1f2;
   case 0x18:
-    cVar1 = *(char *)((int)param_1 + 0x4d);
-    uVar4 = 0x209007a;
-    break;
   case 0x1c:
     cVar1 = *(char *)((int)param_1 + 0x4d);
     uVar4 = 0x209007a;

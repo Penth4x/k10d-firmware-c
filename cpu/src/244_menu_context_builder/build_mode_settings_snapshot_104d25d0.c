@@ -169,16 +169,9 @@ code_r0x104d295c:
       param_2[0x10] = 0;
     }
     uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0xb);
-    if (((((uVar7 == 0xf) || (uVar7 == 8)) || (uVar7 == 0xb)) || ((uVar7 == 9 || (uVar7 == 0xc))))
-       || ((uVar7 == 0x10 || (uVar7 == 0x11)))) {
-      *(uint8_t *)((int)piVar19 + 3) = uVar18;
-      uVar17 = lookup_two_byte_table_entry_1045a6c0(uVar2,uVar6 & 0xff,uVar4,uVar3,*(char *)((int)piVar19 + 3));
-      uVar6 = (uint)uVar17;
-    }
-    else if ((uVar7 == 0xd) || (uVar7 == 0xe)) {
-      uVar6 = 0;
-    }
-    else if (iVar5 == 0) {
+    if ((((((uVar7 == 0xf) || (uVar7 == 8)) || (uVar7 == 0xb)) || ((uVar7 == 9 || (uVar7 == 0xc))))
+        || ((uVar7 == 0x10 || (uVar7 == 0x11)))) ||
+       ((uVar7 != 0xd) && (uVar7 != 0xe) && (iVar5 == 0))) {
       *(uint8_t *)((int)piVar19 + 3) = uVar18;
       uVar17 = lookup_two_byte_table_entry_1045a6c0(uVar2,uVar6 & 0xff,uVar4,uVar3,*(char *)((int)piVar19 + 3));
       uVar6 = (uint)uVar17;

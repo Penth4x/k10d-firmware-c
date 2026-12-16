@@ -31,10 +31,7 @@ int poll_object_state_until_change(void *param_1,int param_2)
   call_helper_with_incremented_value(param_1);
   write_two_config_entries_1046919e(param_1,0);
   iVar3 = 0;
-  if (param_2 == 2) {
-    write_exposure_param_blocks(param_1,7,(uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1),0);
-  }
-  else if (param_2 == 0) {
+  if ((param_2 == 2) || (param_2 == 0)) {
     write_exposure_param_blocks(param_1,7,(uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1),0);
   }
   else if (param_2 == 1) {

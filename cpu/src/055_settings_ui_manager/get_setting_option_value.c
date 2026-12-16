@@ -53,14 +53,11 @@ uint32_t get_setting_option_value(cls_105950ac *param_1,int param_2)
     else if (cVar4 == 'B') {
       uVar1 = 0x1070031;
     }
-    else if (cVar4 == 'D') {
+    else if ((cVar4 == 'D') || (cVar4 == '\x0f')) {
       uVar1 = 0x1070039;
     }
     else if (cVar4 == '\x18') {
       uVar1 = 0x1070016;
-    }
-    else if (cVar4 == '\x0f') {
-      uVar1 = 0x1070039;
     }
   }
   else {

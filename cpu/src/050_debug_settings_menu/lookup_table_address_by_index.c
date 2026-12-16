@@ -40,10 +40,7 @@ uint32_t lookup_table_address_by_index(uint32_t param_1,uint32_t param_2,int par
     }
     break;
   case 2:
-    if (param_3 == 2) {
-      uVar1 = 0x20a00b4;
-    }
-    else if (param_3 == 3) {
+    if (param_3 == 3) {
       uVar1 = 0x20a00b5;
     }
     else {

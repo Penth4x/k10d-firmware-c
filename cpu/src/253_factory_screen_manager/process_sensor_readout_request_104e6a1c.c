@@ -57,10 +57,10 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
     uint uStack_1c;
   } frame_;
   if ((param_2 & 0xfffffcf4) == 0) {
-    if ((((param_2 & 1) == 0) && ((param_2 & 2) == 0)) && (param_2 != 0)) {
+    if (((((param_2 & 1) == 0) && ((param_2 & 2) == 0)) && (param_2 != 0)) || ((param_2 & 0x100) != 0)) {
       iVar1 = -0x16;
     }
-    else if ((param_2 & 0x100) == 0) {
+    else {
       iVar1 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&frame_.piStack_20));
       if (iVar1 == 0) {
         if (*(int *)(*frame_.piStack_20 + 8) == 1) {
@@ -189,9 +189,6 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
           iVar1 = -9;
         }
       }
-    }
-    else {
-      iVar1 = -0x16;
     }
   }
   else {

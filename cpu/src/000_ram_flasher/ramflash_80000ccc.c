@@ -161,7 +161,7 @@ void ramflash_80000ccc(int param_1,uint param_2,uint param_3,int param_4)
         }
         uVar15 = uVar15 + 0xc;
       }
-      else if (bVar16 == 0xcf) {
+      else if ((bVar16 == 0xcf) || (bVar16 == 0xc3)) {
         if (pbVar10 >= abStack_910 + 6) {
           pbVar13 = pbVar10 + -6;
           iVar9 = 1;
@@ -194,23 +194,6 @@ void ramflash_80000ccc(int param_1,uint param_2,uint param_3,int param_4)
         }
         pbVar10 = pbVar10 + 2;
         uVar15 = uVar15 + 2;
-      }
-      else if (bVar16 == 0xc3) {
-        if (pbVar10 >= abStack_910 + 6) {
-          pbVar13 = pbVar10 + -6;
-          iVar9 = 1;
-          do {
-            *pbVar10 = *pbVar13;
-            pbVar10[1] = pbVar13[1];
-            pbVar10[2] = pbVar13[2];
-            pbVar10 = pbVar10 + 3;
-            iVar9 = iVar9 + -1;
-            pbVar13 = pbVar13 + 3;
-          } while (-1 < iVar9);
-        } else {
-          pbVar10 = pbVar10 + 6;
-        }
-        uVar15 = uVar15 + 6;
       }
       else if (bVar16 == 0x33) {
         if (pbVar10 >= abStack_910 + 3) {

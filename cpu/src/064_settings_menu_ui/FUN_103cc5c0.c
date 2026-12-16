@@ -17,20 +17,14 @@ uint32_t FUN_103cc5c0(int param_1,int param_2)
   uVar2 = 0;
   if (param_2 == 0x106001c) {
     cVar1 = *(char *)(param_1 + 0x25);
-    if (cVar1 == ';') {
-      uVar2 = 0x1060010;
-    }
-    else if ((cVar1 == '<') || (cVar1 == 'e')) {
+    if ((cVar1 == '<') || (cVar1 == 'e')) {
       uVar2 = 0x1060013;
     }
-    else if (cVar1 == '=') {
+    else if ((cVar1 == '=') || (cVar1 == '\a') || (cVar1 == '\x1c')) {
       uVar2 = 0x1060019;
     }
     else if (cVar1 == 'd') {
       uVar2 = 0x1060016;
-    }
-    else if ((cVar1 == '\a') || (cVar1 == '\x1c')) {
-      uVar2 = 0x1060019;
     }
     else {
       uVar2 = 0x1060010;

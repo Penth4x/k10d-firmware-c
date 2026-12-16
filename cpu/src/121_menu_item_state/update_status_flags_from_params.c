@@ -40,10 +40,7 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
     iVar3 = 2;
     uVar1 = 0;
   }
-  else if (iVar3 == 3) {
-    iVar3 = 1;
-  }
-  else if (iVar3 == 4) {
+  else if ((iVar3 == 3) || (iVar3 == 4)) {
     iVar3 = 1;
   }
   else {

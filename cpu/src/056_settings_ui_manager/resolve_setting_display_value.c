@@ -35,10 +35,7 @@ uint32_t resolve_setting_display_value(cls_105951ec *param_1,int param_2)
   
   if (param_2 == 0x1090036) {
     cVar4 = param_1->field_0x21;
-    if (cVar4 == 'G') {
-      uVar2 = 0x1090017;
-    }
-    else if (cVar4 == 'S') {
+    if (cVar4 == 'S') {
       uVar2 = 0x109001d;
     }
     else if (cVar4 == 'H') {
@@ -50,10 +47,7 @@ uint32_t resolve_setting_display_value(cls_105951ec *param_1,int param_2)
     else if (cVar4 == '@') {
       uVar2 = 0x109002c;
     }
-    else if (cVar4 == 'P') {
-      uVar2 = 0x1090031;
-    }
-    else if (cVar4 == '\x13') {
+    else if ((cVar4 == 'P') || (cVar4 == '\x13')) {
       uVar2 = 0x1090031;
     }
     else {

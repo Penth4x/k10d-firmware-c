@@ -122,8 +122,6 @@ int allocate_and_link_event_node_105382e4(int param_1,ushort param_2,int *param_
       break;
     case 7:
     case 0xb:
-      *(short *)(*param_3 + 0x32) = *(short *)(*param_3 + 0x32) + 1;
-      break;
     case 8:
     case 10:
       *(short *)(*param_3 + 0x32) = *(short *)(*param_3 + 0x32) + 1;

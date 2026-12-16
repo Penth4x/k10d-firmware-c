@@ -45,14 +45,10 @@ void configure_sensor_readout_params_104f43c0(int param_1,void *param_2,uint32_t
     uVar5 = 0x300;
     break;
   case 1:
-    uVar5 = 0x200;
-    break;
   case 2:
     uVar5 = 0x200;
     break;
   case 3:
-    uVar5 = 0;
-    break;
   case 4:
     uVar5 = 0;
     break;

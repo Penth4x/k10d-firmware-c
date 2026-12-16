@@ -45,8 +45,6 @@ uint32_t map_index_to_byte_count(uint32_t param_1,uint32_t param_2)
     uVar1 = 0x1c;
     break;
   case 0xd:
-    uVar1 = 0x16;
-    break;
   case 0xe:
     uVar1 = 0x16;
     break;

@@ -101,11 +101,7 @@ void dispatch_mode_state_update_103ac814(void *param_1)
       iVar1 = menu_item_register((int)param_1 + 8,0x209006f);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }
-    else if (iVar1 == 3) {
-      iVar1 = menu_item_register((int)param_1 + 8,0x209006d);
-      (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-    }
-    else {
+else {
       iVar1 = menu_item_register((int)param_1 + 8,0x209006d);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }

@@ -56,13 +56,7 @@ LAB_104bd932:
       sVar1 = *psVar2;
       uVar11 = (uint)(ushort)psVar2[1];
     }
-    else if ((param_2 == 2) && (*(short *)(param_1 + 0xeb8c) == 0)) {
-      sVar1 = *(short *)(param_1 + 0xeb94);
-      uVar11 = (uint)*(ushort *)(param_1 + 0xeb96);
-      if ((sVar1 == 0) && (uVar11 == 0)) goto LAB_104bd932;
-      iVar13 = 0;
-    }
-    else if ((param_2 == 1) && (*(short *)(param_1 + 0xeb8c) == *(short *)(param_1 + 0xeb8a))) {
+    else if (((param_2 == 2) && (*(short *)(param_1 + 0xeb8c) == 0)) || ((param_2 == 1) && (*(short *)(param_1 + 0xeb8c) == *(short *)(param_1 + 0xeb8a)))) {
       sVar1 = *(short *)(param_1 + 0xeb94);
       uVar11 = (uint)*(ushort *)(param_1 + 0xeb96);
       if ((sVar1 == 0) && (uVar11 == 0)) goto LAB_104bd932;

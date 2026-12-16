@@ -21,13 +21,13 @@ uint32_t select_size_class_by_threshold(uint32_t param_1,uint param_2)
 {
   uint32_t uVar1;
   
-  if (param_2 < 0x4001) {
-    uVar1 = 0x10;
-  }
-  else if (param_2 < 0x200000) {
+  if ((0x4000 < param_2) && (param_2 < 0x200000)) {
     uVar1 = 0x20;
   }
-  else if ((param_2 < 0x200001) || (uVar1 = 0x40, 0x4000000 < param_2)) {
+  else if ((0x200000 < param_2) && (param_2 <= 0x4000000)) {
+    uVar1 = 0x40;
+  }
+  else {
     uVar1 = 0x10;
   }
   return uVar1;

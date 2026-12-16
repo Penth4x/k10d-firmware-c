@@ -20,10 +20,7 @@ uint32_t map_size_to_flag(uint32_t param_1,uint param_2)
   else if (param_2 < 0x80001) {
     uVar1 = 0x40;
   }
-  else if (param_2 < 0x400001) {
-    uVar1 = 0x80;
-  }
-  else if (param_2 < 0x4000001) {
+  else if ((0x400000 < param_2) && (param_2 < 0x4000001)) {
     uVar1 = 0x2000;
   }
   else {

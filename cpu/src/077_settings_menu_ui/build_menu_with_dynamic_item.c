@@ -36,10 +36,7 @@ void build_menu_with_dynamic_item(int *param_1)
     uVar2 = menu_item_register(*param_1,0x18c0054);
     psVar3 = &auStack_c[0];
   }
-  else if (uVar1 < 0xc) {
-    uVar2 = menu_item_register(*param_1,0x18c0054);
-  }
-  else if (uVar1 == 0xc) {
+  else if ((uVar1 < 0xc) || (uVar1 == 0xc)) {
     uVar2 = menu_item_register(*param_1,0x18c0054);
   }
   else {

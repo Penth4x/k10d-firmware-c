@@ -36,10 +36,7 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   
   scratch_buf = auStack_44;
   iVar3 = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);
-  if (iVar3 == 0) {
-    overlay_code = 1;
-  }
-  else if (iVar3 == 1) {
+  if (iVar3 == 1) {
     overlay_code = 5;
   }
   else if (iVar3 == 2) {

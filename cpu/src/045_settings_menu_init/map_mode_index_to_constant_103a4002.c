@@ -39,10 +39,7 @@ uint32_t map_mode_index_to_constant_103a4002(uint32_t param_1,uint32_t param_2,i
     }
     break;
   case 2:
-    if (param_3 == 2) {
-      uVar1 = 0x2010065;
-    }
-    else if (param_3 == 3) {
+    if (param_3 == 3) {
       uVar1 = 0x2010066;
     }
     else {

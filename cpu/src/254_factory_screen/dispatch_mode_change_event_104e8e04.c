@@ -32,8 +32,6 @@ void dispatch_mode_change_event_104e8e04(cls_105c1610 *param_1,uint32_t param_2)
   switch(param_2) {
   case 0:
   case 1:
-    uVar2 = 0;
-    break;
   case 2:
   case 3:
   case 4:
