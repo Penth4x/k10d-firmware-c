@@ -21,7 +21,7 @@ void compute_and_send_two_point_offsets_1037aecc(cls_10558990 *obj)
 
 {
   short sVar1;
-  short *vtbl_ptr;
+  vtbl_entry *vtbl_ptr;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -46,8 +46,8 @@ void compute_and_send_two_point_offsets_1037aecc(cls_10558990 *obj)
   vtbl_off_0x18 = 0x18;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
             (buf_a2,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  vtbl_ptr = (short *)(*(int *)(iVar4 + 0xc) + vtbl_off_0x18);
-  (**(code **)(vtbl_ptr + 2))(buf_b2,*vtbl_ptr + iVar4);
+  vtbl_ptr = (vtbl_entry *)(*(int *)(iVar4 + 0xc) + vtbl_off_0x18);
+  (vtbl_ptr->fn)(buf_b2,vtbl_ptr->adj + iVar4);
   iVar5 = return_first_word_1045c514(buf_b);
   iVar6 = return_first_word_1045c514(buf_a);
   second_word = get_second_word_of_struct(buf_a2);

@@ -24,7 +24,7 @@ int dispatch_virtual_then_table(uint32_t *param_1,uint32_t *param_2)
   int iVar3;
   void *pvVar4;
   int iVar5;
-  short *psVar6;
+  vtbl_entry *psVar6;
   
   *param_1 = (uint32_t)(param_2);
   param_1[1] = *param_2;
@@ -40,13 +40,13 @@ int dispatch_virtual_then_table(uint32_t *param_1,uint32_t *param_2)
       iVar5 = (int)*(short *)(iVar3 + 0x105aaee4/*ROM*/) + (int)param_1;
       pcVar1 = *(code **)(iVar3 + 0x105aaee8/*ROM*/);
       if (-1 < *(short *)(iVar3 + 0x105aaee6/*ROM*/)) {
-        psVar6 = (short *)(*(int *)((short)(intptr_t)pcVar1 + iVar5) + *(short *)(iVar3 + 0x105aaee6/*ROM*/) * 8);
-        iVar5 = *psVar6 + iVar5;
-        pcVar1 = *(code **)(psVar6 + 2);
+        psVar6 = (vtbl_entry *)(*(int *)((short)(intptr_t)pcVar1 + iVar5) + *(short *)(iVar3 + 0x105aaee6/*ROM*/) * 8);
+        iVar5 = psVar6->adj + iVar5;
+        pcVar1 = (code *)psVar6->fn;
       }
       iVar5 = (*pcVar1)(iVar5,pvVar2);
     } while ((iVar5 != 0) &&
-            (psVar6 = (short *)(iVar3 + 0x105aaeee/*ROM*/), iVar3 = iVar3 + 8, *psVar6 != 0));
+            (psVar6 = (vtbl_entry *)(iVar3 + 0x105aaeee/*ROM*/), iVar3 = iVar3 + 8, psVar6->adj != 0));
   }
   pvVar4 = (void *)get_system_heap();
   mempool_release_block(pvVar4,pvVar2);

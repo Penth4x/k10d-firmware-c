@@ -21,7 +21,7 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
 
 {
   short this_adj;
-  short *vtbl_b;
+  vtbl_entry *vtbl_b;
   int tmp_val;
   int tmp_val2;
   uint32_t second_word;
@@ -58,8 +58,8 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
       ((vtbl_entry *)(*(int *)(obj_a_ptr + 0xc)))[3].adj + obj_a_ptr);
 
   /* vtable entry[3] on obj_b (via offset 0x18): fill buf_b2 */
-  vtbl_b = (short *)(*(int *)(obj_b_ptr + 0xc) + offset_0x18);
-  (**(code **)(vtbl_b + 2))(buf_b2, *vtbl_b + obj_b_ptr);
+  vtbl_b = (vtbl_entry *)(*(int *)(obj_b_ptr + 0xc) + offset_0x18);
+  (vtbl_b->fn)(buf_b2, vtbl_b->adj + obj_b_ptr);
 
   tmp_val = return_first_word_1045c514(buf_b);
   tmp_val2 = return_first_word_1045c514(buf_a);

@@ -22,7 +22,7 @@ void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *menu_obj)
 
 {
   short this_adj;
-  short *vtbl_base;
+  vtbl_entry *vtbl_base;
   int iVar3;
   int reg_ret2;
   int iVar5;
@@ -47,8 +47,8 @@ void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *menu_obj)
   vtbl_slot_offset = 0x18;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
             (auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  vtbl_base = (short *)(*(int *)(reg_ret2 + 0xc) + vtbl_slot_offset);
-  (**(code **)(vtbl_base + 2))(buf_d,*vtbl_base + reg_ret2);
+  vtbl_base = (vtbl_entry *)(*(int *)(reg_ret2 + 0xc) + vtbl_slot_offset);
+  (vtbl_base->fn)(buf_d,vtbl_base->adj + reg_ret2);
   iVar5 = return_first_word_1045c514(buf_b);
   tmp_b = return_first_word_1045c514(buf_a);
   uVar7 = get_second_word_of_struct(auStack_38);

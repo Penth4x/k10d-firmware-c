@@ -31,7 +31,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
   char *pcVar8;
   char *pcVar9;
   code *pcVar10;
-  code *pcVar11;
+  void *pcVar11;
   int iVar12;
   uintptr_t sp;
   uint8_t *puVar13;
@@ -448,9 +448,9 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
   }
   pcVar10 = *(code **)(*param_2 + 0x34);
   iVar2 = (*pcVar10)((int)*(short *)(*param_2 + 0x30) + (int)param_2,0x16);
-  pcVar11 = pcVar10;
+  pcVar11 = (void *)pcVar10;
   if (iVar2 != 0 || param_3 != 0) {
-    pcVar11 = (code *)auStack_a4;
+    pcVar11 = auStack_a4;
     pvVar3 = (void *)(((vtbl_entry*)(*param_2))[7].fn)
                                ((int)((vtbl_entry*)(*param_2))[7].adj + (int)param_2,0x16);
     format_string_to_buffer_10545140((void*)(pcVar11),(void*)(&DAT_105b3c38/*ROM*/),pvVar3,pcVar10);

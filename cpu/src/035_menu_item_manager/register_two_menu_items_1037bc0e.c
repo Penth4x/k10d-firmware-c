@@ -20,7 +20,7 @@ void register_two_menu_items_1037bc0e(cls_10558b34 *param_1)
 
 {
   short sVar1;
-  short *psVar2;
+  vtbl_entry *psVar2;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -48,8 +48,8 @@ void register_two_menu_items_1037bc0e(cls_10558b34 *param_1)
   frame_.iStack_54 = 0x18;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
             (frame_.auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  psVar2 = (short *)(*(int *)(iVar4 + 0xc) + frame_.iStack_54);
-  (**(code **)(psVar2 + 2))(frame_.auStack_30,*psVar2 + iVar4);
+  psVar2 = (vtbl_entry *)(*(int *)(iVar4 + 0xc) + frame_.iStack_54);
+  (psVar2->fn)(frame_.auStack_30,psVar2->adj + iVar4);
   iVar5 = return_first_word_1045c514(frame_.auStack_40);
   iVar6 = return_first_word_1045c514(frame_.auStack_48);
   uVar7 = get_second_word_of_struct(frame_.auStack_38);

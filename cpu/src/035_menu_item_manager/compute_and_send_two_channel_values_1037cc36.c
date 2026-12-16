@@ -20,7 +20,7 @@ void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
 
 {
   short sVar1;
-  short *vtbl_slot3;
+  vtbl_entry *vtbl_slot3;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -50,8 +50,8 @@ void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
   frame_.iStack_54 = 0x18;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
             (frame_.auStack_38,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  vtbl_slot3 = (short *)(*(int *)(iVar4 + 0xc) + frame_.iStack_54);
-  (**(code **)(vtbl_slot3 + 2))(frame_.auStack_30,*vtbl_slot3 + iVar4);
+  vtbl_slot3 = (vtbl_entry *)(*(int *)(iVar4 + 0xc) + frame_.iStack_54);
+  (vtbl_slot3->fn)(frame_.auStack_30,vtbl_slot3->adj + iVar4);
   iVar5 = return_first_word_1045c514(frame_.auStack_40);
   iVar6 = return_first_word_1045c514(frame_.auStack_48);
   second_word = get_second_word_of_struct(frame_.auStack_38);

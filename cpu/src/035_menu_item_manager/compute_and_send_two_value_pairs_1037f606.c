@@ -21,7 +21,7 @@ void compute_and_send_two_value_pairs_1037f606(cls_10558da4 *menu_mgr)
 
 {
   short this_adj;
-  short *vtbl_b;
+  vtbl_entry *vtbl_b;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -49,8 +49,8 @@ void compute_and_send_two_value_pairs_1037f606(cls_10558da4 *menu_mgr)
   offset_0x18 = 0x18;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
             (buf_a2,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  vtbl_b = (short *)(*(int *)(iVar4 + 0xc) + offset_0x18);
-  (**(code **)(vtbl_b + 2))(buf_b2,*vtbl_b + iVar4);
+  vtbl_b = (vtbl_entry *)(*(int *)(iVar4 + 0xc) + offset_0x18);
+  (vtbl_b->fn)(buf_b2,vtbl_b->adj + iVar4);
   iVar5 = return_first_word_1045c514(buf_b);
   iVar6 = return_first_word_1045c514(buf_a);
   second_word = get_second_word_of_struct(buf_a2);

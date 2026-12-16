@@ -19,7 +19,8 @@
 uint32_t menu_build_pathB_substep_driver(void *param_1)
 
 {
-  short *psVar1;
+  struct { int16_t adj; int16_t idx; uint32_t fn_or_off; } *pmf1;
+  vtbl_entry *ve1;
   code *pcVar2;
   int iVar3;
   int iVar4;
@@ -27,15 +28,15 @@ uint32_t menu_build_pathB_substep_driver(void *param_1)
   *(uint32_t *)((int)param_1 + 0x3c4) = 0;
   iVar4 = 0;
   do {
-    psVar1 = (short *)((int)param_1 + iVar4 + 0x1c);
-    iVar3 = (int)*psVar1 + (int)param_1;
-    if (psVar1[1] < 0) {
-      pcVar2 = *(code **)(psVar1 + 2);
+    pmf1 = (void *)((int)param_1 + iVar4 + 0x1c);
+    iVar3 = (int)pmf1->adj + (int)param_1;
+    if (pmf1->idx < 0) {
+      pcVar2 = (code *)(uintptr_t)pmf1->fn_or_off;
     }
     else {
-      psVar1 = (short *)(*(int *)((short)*(uint32_t *)(psVar1 + 2) + iVar3) + psVar1[1] * 8);
-      iVar3 = *psVar1 + iVar3;
-      pcVar2 = *(code **)(psVar1 + 2);
+      ve1 = (vtbl_entry *)(*(int *)((short)pmf1->fn_or_off + iVar3) + pmf1->idx * 8);
+      iVar3 = ve1->adj + iVar3;
+      pcVar2 = (code *)ve1->fn;
     }
     iVar3 = (*pcVar2)(iVar3);
     iVar4 = iVar4 + 8;
