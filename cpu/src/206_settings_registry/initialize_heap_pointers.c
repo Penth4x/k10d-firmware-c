@@ -19,7 +19,9 @@
 void initialize_heap_pointers(void)
 
 {
+  void *pv_alloc_;
   _DAT_80049078/*SDRAM*/ = get_or_init_sram_buffer_1049c57c();
-  _DAT_8004907c/*SDRAM*/ = get_system_heap();
+  pv_alloc_ = get_system_heap();
+  _DAT_8004907c/*SDRAM*/ = (uintptr_t)pv_alloc_;
   return;
 }

@@ -12,7 +12,7 @@
  * initialised flag, construct the driver object at 0x8001ef6c, and link its
  * node (0x8000fd6c) onto the global singly-linked list.  Always returns the
  * driver object address. */
-uint32_t get_or_create_singleton_object_10443050(void)
+void * get_or_create_singleton_object_10443050(void)
 
 {
   if (_DAT_8001ef70/*SDRAM*/ == 0) {
@@ -20,5 +20,5 @@ uint32_t get_or_create_singleton_object_10443050(void)
     cls_105a0e78_new((cls_105a0e78 *)0x8001ef6c/*SDRAM*/);
     prepend_to_singly_linked_list((uint32_t *)0x8000fd6c/*SDRAM*/);
   }
-  return 0x8001ef6c/*SDRAM*/;
+  return (void *)0x8001ef6c/*SDRAM*/;
 }

@@ -14,6 +14,7 @@
 cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
 
 {
+  void *pv_alloc_;
   uint uVar1;
   uint32_t *puVar2;
   uint32_t *puVar3;
@@ -538,7 +539,8 @@ cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
       }
     }
     param_1->field_0x800 = (uintptr_t)(puVar2);
-    iVar4 = heap_alloc((void *)0x30);
+    pv_alloc_ = heap_alloc((void *)0x30);
+    iVar4 = (uintptr_t)pv_alloc_;
     if (iVar4 == 0) {
       iVar4 = 0;
     }

@@ -13,7 +13,7 @@
 
 /* WARNING: Struct "cls_105a04cc": ignoring multiple overlapping fields */
 
-int cls_105a04cc_new(cls_105a04cc *param_1,uint32_t *param_2)
+void * cls_105a04cc_new(cls_105a04cc *param_1,uint32_t *param_2)
 
 {
   if ((param_1 != (cls_105a04cc *)0x0) || (param_1 = (cls_105a04cc *)heap_alloc((void *)0x28), param_1 != (cls_105a04cc *)0x0)) {
@@ -29,5 +29,5 @@ int cls_105a04cc_new(cls_105a04cc *param_1,uint32_t *param_2)
     store_value_if_valid(&param_1->base_1059e2b8,param_2[6]);
     init_object_field_via_helper((int)param_1,param_2[7]);
   }
-  return (int)param_1;
+  return (void *)param_1;
 }

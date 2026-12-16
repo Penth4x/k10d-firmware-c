@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105a0b0c_new(cls_105a0b0c *param_1,uint32_t *param_2)
+void * cls_105a0b0c_new(cls_105a0b0c *param_1,uint32_t *param_2)
 
 {
   uint32_t uVar1;
@@ -39,5 +39,5 @@ int cls_105a0b0c_new(cls_105a0b0c *param_1,uint32_t *param_2)
                &((cls_1059e2e0 *)param_1)->field_0x8,
                *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x2c);
   }
-  return (int)(cls_1059e2e0 *)param_1;
+  return (void *)(cls_1059e2e0 *)param_1;
 }

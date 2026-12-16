@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_or_init_sram_object_104231ce(void)
+void * get_or_init_sram_object_104231ce(void)
 
 {
   if (iRam8001d168 == 0) {
@@ -14,5 +14,5 @@ uint32_t get_or_init_sram_object_104231ce(void)
     cls_1059dd24_new((cls_1059dd24 *)0x8001d108/*SDRAM*/,__frv_reg_unset(5),(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     prepend_to_singly_linked_list((void *)0x8000fbc8/*SDRAM*/);
   }
-  return 0x8001d108/*SDRAM*/;
+  return (void *)0x8001d108/*SDRAM*/;
 }

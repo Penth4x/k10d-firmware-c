@@ -10,7 +10,7 @@
 
 /* Lazy-init singleton: on first call, allocate the 3072-byte SRAM buffer
    and register it in the free-list; always returns the buffer base address. */
-uint32_t get_or_init_sram_buffer_104277bc(void)
+void * get_or_init_sram_buffer_104277bc(void)
 
 {
   /* _DAT_8001de24 is a one-shot init flag: 0 = not yet allocated, 1 = done */
@@ -22,5 +22,5 @@ uint32_t get_or_init_sram_buffer_104277bc(void)
     prepend_to_singly_linked_list((void *)0x8000fc2c/*SDRAM*/);
   }
   /* Always return the buffer base address */
-  return 0x8001d224/*SDRAM*/;
+  return (void *)0x8001d224/*SDRAM*/;
 }

@@ -17,9 +17,12 @@
 void init_object_with_heap_alloc_1046be94(void *param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   
-  iVar1 = heap_alloc((void *)0x1bc);
+  pv_alloc_ = heap_alloc((void *)0x1bc);
+  
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }

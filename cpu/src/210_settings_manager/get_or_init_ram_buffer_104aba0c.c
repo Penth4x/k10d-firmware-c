@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_or_init_ram_buffer_104aba0c(void)
+void * get_or_init_ram_buffer_104aba0c(void)
 
 {
   if (iRam8004919c == 0) {
@@ -14,5 +14,5 @@ uint32_t get_or_init_ram_buffer_104aba0c(void)
     alloc_and_zero_struct_104abf8c((void *)0x80049170/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8001063c/*SDRAM*/);
   }
-  return 0x80049170/*SDRAM*/;
+  return (void *)0x80049170/*SDRAM*/;
 }

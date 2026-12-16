@@ -10,7 +10,7 @@
    set it to 1, construct the AE-settings object at 0x8005a164, and
    link the list node at 0x800133bc into the global list.
    Always returns the object pointer 0x8005a164. */
-uint32_t get_or_init_singleton_object_1051d40e(void)
+void * get_or_init_singleton_object_1051d40e(void)
 
 {
   if (_DAT_8005a1d4 == 0) {
@@ -18,5 +18,5 @@ uint32_t get_or_init_singleton_object_1051d40e(void)
     cls_105d6d90_new((cls_105d6d90 *)0x8005a164);
     prepend_to_singly_linked_list((void *)0x800133bc);
   }
-  return 0x8005a164;
+  return (void *)0x8005a164;
 }

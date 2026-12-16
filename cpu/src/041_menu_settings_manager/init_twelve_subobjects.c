@@ -8,6 +8,7 @@
 
 uint32_t init_twelve_subobjects(cls_10564150 *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
+  void *pv_alloc_;
   uint32_t *puVar1;
   int iVar2;
   cls_10564e90 *pcVar3;
@@ -172,7 +173,8 @@ uint32_t init_twelve_subobjects(cls_10564150 *param_1, uint32_t param_2, uint32_
     iVar2 = *(int *)param_1->field_0x8c;
     (((vtbl_entry*)(iVar2))[9].fn)((int)param_1->field_0x8c + (int)((vtbl_entry*)(iVar2))[9].adj);
   }
-  iVar2 = heap_alloc((void *)0x638);
+  pv_alloc_ = heap_alloc((void *)0x638);
+  iVar2 = (uintptr_t)pv_alloc_;
   param_1->field_0x94 = iVar2;
   if (iVar2 != 0) {
     init_large_struct_with_subobjects((cls_105643d0 *)(iVar2),(uint32_t)((uint32_t)param_2),(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);

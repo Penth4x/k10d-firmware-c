@@ -18,6 +18,7 @@
 void init_object_with_heap_buffer_104e4f44(void *param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   uint32_t uVar2;
   
@@ -32,7 +33,8 @@ void init_object_with_heap_buffer_104e4f44(void *param_1)
   puRam80010bb8 = (uint8_t *)forward_second_field_call(*(void **)((int)param_1 + 0x4c),0);
   iVar1 = alloc_and_init_0x3c_object((void *)0x0);
   *(int *)((int)param_1 + 0x7c) = iVar1;
-  iVar1 = heap_alloc((void *)0x4c);
+  pv_alloc_ = heap_alloc((void *)0x4c);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }

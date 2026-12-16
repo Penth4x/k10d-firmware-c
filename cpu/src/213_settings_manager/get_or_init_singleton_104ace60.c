@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t get_or_init_singleton_104ace60(void)
+void * get_or_init_singleton_104ace60(void)
 
 {
   /* Get-or-init: construct the settings-manager singleton at 0x800491b4 on first use,
@@ -18,5 +18,5 @@ uint32_t get_or_init_singleton_104ace60(void)
     cls_105b7418_new((cls_105b7418 *)0x800491b4/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010650/*SDRAM*/);
   }
-  return 0x800491b4/*SDRAM*/;
+  return (void *)0x800491b4/*SDRAM*/;
 }

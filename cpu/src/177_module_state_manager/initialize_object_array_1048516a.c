@@ -12,6 +12,7 @@
 void initialize_object_array_1048516a(void *param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   int *piVar2;
   int iVar3;
@@ -20,7 +21,8 @@ void initialize_object_array_1048516a(void *param_1)
   iStack_10 = 1;
   iVar3 = 0;
   while( true ) {
-    iVar1 = heap_alloc((void *)0x358);
+    pv_alloc_ = heap_alloc((void *)0x358);
+    iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
       iVar1 = 0;
     }
@@ -31,7 +33,8 @@ void initialize_object_array_1048516a(void *param_1)
     piVar2 = *(int **)((int)param_1 + iVar3 + 4);
     iVar1 = *piVar2;
     (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0);
-    iVar1 = heap_alloc((void *)0x358);
+    pv_alloc_ = heap_alloc((void *)0x358);
+    iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
       iVar1 = 0;
     }
@@ -42,7 +45,8 @@ void initialize_object_array_1048516a(void *param_1)
     piVar2 = *(int **)((int)param_1 + iVar3 + 8);
     iVar1 = *piVar2;
     (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0);
-    iVar1 = heap_alloc((void *)0x358);
+    pv_alloc_ = heap_alloc((void *)0x358);
+    iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
       iVar1 = 0;
     }
@@ -53,7 +57,8 @@ void initialize_object_array_1048516a(void *param_1)
     piVar2 = *(int **)((int)param_1 + iVar3 + 0xc);
     iVar1 = *piVar2;
     (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0);
-    iVar1 = heap_alloc((void *)0x358);
+    pv_alloc_ = heap_alloc((void *)0x358);
+    iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
       iVar1 = 0;
     }

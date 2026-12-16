@@ -18,11 +18,13 @@
 uint32_t init_object_with_buffer(void *param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   
   forward_three_args_to_helper_10459edc((uint32_t *)((int)param_1 + 0x20),1,1);
   wait_flg_obj((char *)((int)param_1 + 0x34),0);
-  iVar1 = heap_alloc((void *)0x18);
+  pv_alloc_ = heap_alloc((void *)0x18);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }

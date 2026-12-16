@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105a0828_new(cls_105a0828 *param_1,uint32_t *param_2)
+void * cls_105a0828_new(cls_105a0828 *param_1,uint32_t *param_2)
 
 {
   int iVar1;
@@ -46,5 +46,5 @@ int cls_105a0828_new(cls_105a0828 *param_1,uint32_t *param_2)
     call_helper_with_offset_arg_1042778a((int)param_1,param_2[6]);
     param_1->field_0x128 = param_2[7];
   }
-  return (int)param_1;
+  return (void *)param_1;
 }

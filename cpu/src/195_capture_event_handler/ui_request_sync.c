@@ -17,6 +17,7 @@
 void ui_request_sync(int param_1,int param_2)
 
 {
+  void *pv_alloc_;
   int iVar1;
   int iVar2;
   uint32_t uVar3;
@@ -42,7 +43,8 @@ void ui_request_sync(int param_1,int param_2)
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 0x20;
   } while (-1 < iVar2);
-  iVar1 = heap_alloc((void *)0xc);
+  pv_alloc_ = heap_alloc((void *)0xc);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }

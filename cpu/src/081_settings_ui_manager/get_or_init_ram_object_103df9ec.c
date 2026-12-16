@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_or_init_ram_object_103df9ec(void)
+void * get_or_init_ram_object_103df9ec(void)
 
 {
   if (iRam8001c408 == 0) {
@@ -14,5 +14,5 @@ uint32_t get_or_init_ram_object_103df9ec(void)
     cls_10596b58_new((cls_10596b58 *)0x8001c3e4/*SDRAM*/,__frv_reg_unset(5),(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     prepend_to_singly_linked_list((void *)0x8000f8bc/*SDRAM*/);
   }
-  return 0x8001c3e4/*SDRAM*/;
+  return (void *)0x8001c3e4/*SDRAM*/;
 }

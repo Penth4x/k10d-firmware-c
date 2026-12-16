@@ -21,6 +21,7 @@
 void initialize_object_state_10430446(cls_1059f088 *obj)
 
 {
+  void *pv_alloc_;
   int heap_ptr;
   void *table_base;
 
@@ -31,7 +32,8 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   wait_flg_obj((char *)((int)obj + 0x84), 0);
   alloc_pool_and_init_task((cls_105a2c1c *)(((int)obj + 8)), 10, 0x2000, 4);
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x44), 1, 1);
-  heap_ptr = heap_alloc((void *)0x40);
+  pv_alloc_ = heap_alloc((void *)0x40);
+  heap_ptr = (uintptr_t)pv_alloc_;
   if (heap_ptr == 0) {
     heap_ptr = 0;
   }

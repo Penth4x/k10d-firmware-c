@@ -16,6 +16,7 @@ int cls_105b3d9c_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param
                       uint8_t param_9)
 
 {
+  void *pv_alloc_;
   uintptr_t sp;
   uint8_t *puVar1;
   uint8_t *puVar2;
@@ -24,7 +25,7 @@ int cls_105b3d9c_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param
   puVar1 = auStack_20;
   puVar2 = auStack_20;
   if ((param_1 != 0) ||
-     (param_1 = heap_alloc((void *)0x2c), puVar2 = puVar1, (uint16_t *)param_1 != (uint16_t *)0x0)) {
+     (pv_alloc_ = heap_alloc((void *)0x2c), param_1 = (uintptr_t)pv_alloc_, puVar2 = puVar1, (uint16_t *)param_1 != (uint16_t *)0x0)) {
     puVar2[3] = param_8;
     puVar2[7] = param_9;
     cls_105b3cdc_new_2((uint16_t *)param_1,(int)param_2,param_3,param_4,puVar2[3],puVar2[7]);

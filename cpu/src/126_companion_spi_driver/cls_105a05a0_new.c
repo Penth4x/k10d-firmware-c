@@ -13,7 +13,7 @@
 
 /* WARNING: Struct "cls_105a05a0": ignoring multiple overlapping fields */
 
-int cls_105a05a0_new(cls_105a05a0 *param_1,uint32_t *param_2)
+void * cls_105a05a0_new(cls_105a05a0 *param_1,uint32_t *param_2)
 
 {
   int iVar1;
@@ -33,5 +33,5 @@ int cls_105a05a0_new(cls_105a05a0 *param_1,uint32_t *param_2)
     (((vtbl_entry*)(iVar1))[3].fn)
               (param_2[8] + 8 + (int)((vtbl_entry*)(iVar1))[3].adj,&param_1->field_0x8,param_2[7]);
   }
-  return (int)param_1;
+  return (void *)param_1;
 }
