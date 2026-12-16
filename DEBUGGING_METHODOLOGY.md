@@ -21,7 +21,7 @@ Bug classes with worked examples: `BESTIARY.md`. FR CPU notes: `docs/FR_ARCHITEC
 | `qemu-frn` (branch `frn-publish`) | the K10D emulator: `FRN_ETRACE` effect trace, `FRN_INPUT` state-triggered input, `[BADPC]` wild-jump detector — see `docs/frn-k10d-debugging.md` there | running stock and candidate |
 | `k10d-re` (branch `ferro/harness2`) | the decompile pipeline (`harness2/`: Ghidra catalog `catalog.sqlite`, emit/cleanup tools), the stock image `FWDC162B.BIN`, the Softune toolchain (`softune/`), reference traces (`traces/`) | regenerating source; the catalog's function table is exported for the trace tools as `scripts/data/stock_functions.tsv` |
 | `k10d-ghidra-project` | the canonical Ghidra project | names, types, re-decompilation |
-| `gcc-src` (build dir `gcc-fr30-build`, install `fr30-toolchain`) | the fr30 gcc port; branch `fr30-earlyclobber-fix` holds the `*addsi_for_reload` fix | the GNU build |
+| `gcc-src` (build dir `gcc-fr30-build`, install `fr30-toolchain`) | the fr30 gcc port; branch `fr60` (formerly `fr30-earlyclobber-fix`) holds the fr30 backend fixes, including `*addsi_for_reload` | the GNU build |
 | `k10d-firmware-gnu` | the GNU (gcc) build of the same source (`Makefile.gnu`, overlay scripts) | second compiler: exposes fcc-only coincidences (§7) |
 
 Environment for `cpu/build.sh`: `SOFTUNE=/home/memorai/k10d-re/softune FW131=/home/memorai/k10d-re/FWDC162B.BIN`.

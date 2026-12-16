@@ -863,7 +863,7 @@ trap path (harvested asm) relies on it. **Fix:** take `r4_in` and return it. Gua
 ## TOOLCHAIN-1 (d339): fr30 gcc `*addsi_for_reload` missing earlyclobber
 Alternatives 2/3 (`ldi:20` / `ldi:32` then `addn %1,%0`) had `=r`, so reload could pick dst == src and the
 ldi destroyed the base (`ldi:20 0x20,r4; addn r4,r4`): 659 instances in the GNU ELF, among them a loop
-that zeroed every ICR (no irq63, no task dispatch). Fixed in `gcc-src` branch `fr30-earlyclobber-fix`
+that zeroed every ICR (no irq63, no task dispatch). Fixed in `gcc-src` branch `fr30-earlyclobber-fix` (now `fr60`)
 (`"=&r,&r,&r"`). Not a source bug; flags (`-fno-ivopts`) only moved it around.
 
 ## BUG CLASS INDEX (complete reference)

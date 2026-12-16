@@ -31,7 +31,7 @@ The repo is self-contained *source*, but building a runnable image needs three e
 3. **`qemu-system-frn`** — the QEMU FRN machine target, to boot and diff, from
    [Penth4x/qemu](https://github.com/Penth4x/qemu) branch `frn-publish`. Build it as below.
 4. *(optional, for the GNU build)* **`fr30-elf` GCC + binutils** — GCC from
-   [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr30-earlyclobber-fix` (upstream plus fixes to the
+   [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr60` (upstream plus fixes to the
    FR30 backend), binutils
    from upstream. See [GNU build](#gnu-build-optional).
 
@@ -90,7 +90,7 @@ The same sources also build with GCC, without Softune: `Makefile.gnu` compiles e
 (`scripts/fasm2gas.py`), links with `fr30-elf-ld` and `k10d-gnu.lk`, and overlays the result onto the
 original like the fcc build.
 
-The toolchain: GCC from [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr30-earlyclobber-fix`, which carries fixes to the
+The toolchain: GCC from [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr60`, which carries fixes to the
 upstream FR30 backend (`*addsi_for_reload` constraints; without them GCC miscompiles code this
 firmware needs — `toolchain/gcc-repros/` holds the reproducers), and upstream binutils.
 
@@ -102,7 +102,7 @@ mkdir binutils-build && cd binutils-build
 make -j$(nproc) && make install && cd ..
 
 # gcc (Penth4x fork)
-git clone -b fr30-earlyclobber-fix https://github.com/Penth4x/gcc.git gcc-src
+git clone -b fr60 https://github.com/Penth4x/gcc.git gcc-src
 mkdir gcc-build && cd gcc-build
 ../gcc-src/configure --target=fr30-elf --prefix=$HOME/fr30-toolchain --enable-languages=c \
     --disable-multilib --disable-nls --disable-libssp --disable-libquadmath --disable-libgomp \
@@ -199,7 +199,7 @@ Derived analysis only; the original firmware binary is not distributed here. You
 | repo | what |
 |------|------|
 | [Penth4x/qemu](https://github.com/Penth4x/qemu) (branch `frn-publish`) | QEMU with the `frn` CPU and the `k10d` machine — boots and traces the firmware |
-| [Penth4x/gcc](https://github.com/Penth4x/gcc) (branch `fr30-earlyclobber-fix`) | GCC with FR30 backend fixes, for the GNU build |
+| [Penth4x/gcc](https://github.com/Penth4x/gcc) (branch `fr60`) | GCC with FR30 backend fixes, for the GNU build |
 | [Penth4x/fujitsu-dev](https://github.com/Penth4x/fujitsu-dev) | Fujitsu Softune installers (the FR starter pack provides `fcc911s` / `fasm911s` / `flnk911s` / `f2ms`) |
 | [Penth4x/k10d-ghidra](https://github.com/Penth4x/k10d-ghidra) | the Ghidra project this C was decompiled from |
 | [Penth4x/ghidra_fujitsu_fr](https://github.com/Penth4x/ghidra_fujitsu_fr) | Ghidra processor module for the Fujitsu FR |
