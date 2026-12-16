@@ -61,7 +61,7 @@ uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,vo
       }
       else if (iVar5 == 1) {
         if (((uint)*(byte *)(param_1[2] + uVar7) == (uint)_frm.abStack_10[iVar4]) ||
-           ((uint)*(byte *)(param_1[2] + uVar7) == _frm.abStack_10[iVar4] + 0x20)) {
+           ((uint)*(byte *)(param_1[2] + uVar7) == (uint)(_frm.abStack_10[iVar4] + 0x20))) {
           iVar4 = iVar4 + 1;
         }
         else {

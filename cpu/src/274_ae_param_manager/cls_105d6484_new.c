@@ -15,13 +15,13 @@ cls_105b6a50 * cls_105d6484_new(cls_105d6484 *obj)
 
 {
   if ((obj != (cls_105d6484 *)0x0) ||
-     (obj = (cls_105d6484 *)heap_alloc((void *)0x10), (cls_105b6a50 *)obj != (cls_105b6a50 *)0x0)) {
-    cls_105b6a50 *base = (cls_105b6a50 *)obj;
-    cls_105b6a50_new(base);
-    base->field_0x0 = (uint32_t)&DAT_105d6484/*ROM*/;
-    base->field1_0x4 = 0;
-    base->field2_0x8 = 0;
-    base->field3_0xc = 0;
+     (obj = (cls_105d6484 *)heap_alloc((void *)0x10), obj != (cls_105d6484 *)0x0)) {
+    
+    cls_105b6a50_new(&obj->base_105b6a50);
+    obj->field_0x0 = (uint32_t)&DAT_105d6484/*ROM*/;
+    obj->field_0x4 = 0;
+    obj->field_0x8 = 0;
+    obj->field_0xc = 0;
   }
-  return (cls_105b6a50 *)obj;
+  return (obj != (cls_105d6484 *)0x0) ? &obj->base_105b6a50 : (cls_105b6a50 *)0x0;
 }

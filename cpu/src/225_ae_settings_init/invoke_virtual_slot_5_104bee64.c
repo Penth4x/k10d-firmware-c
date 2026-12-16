@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_virtual_slot_5_104bee64(int param_1)
+uint32_t invoke_virtual_slot_5_104bee64(int param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -23,6 +23,6 @@ uint32_t invoke_virtual_slot_5_104bee64(int param_1)
   
   iVar2 = **(int **)(param_1 + 0x488);
   uVar1 = (((vtbl_entry*)(iVar2))[6].fn)
-                    ((int)*(int **)(param_1 + 0x488) + (int)((vtbl_entry*)(iVar2))[6].adj);
+                    ((int)*(int **)(param_1 + 0x488) + (int)((vtbl_entry*)(iVar2))[6].adj,param_2);
   return uVar1;
 }

@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_four_words_and_call_helper(int *param_1,void *param_2)
+void copy_four_words_and_call_helper(int *param_1,void *param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -29,6 +29,6 @@ void copy_four_words_and_call_helper(int *param_1,void *param_2)
     *(uint32_t *)((int)aiStack_14 + iVar2) = *(uint32_t *)(iVar1 + (int)param_2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  copy_event_payload_and_notify(param_1,aiStack_14 + 1);
+  copy_event_payload_and_notify(param_1,aiStack_14 + 1,param_3);
   return;
 }

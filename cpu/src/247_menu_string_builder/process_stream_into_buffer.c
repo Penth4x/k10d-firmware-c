@@ -62,7 +62,7 @@ uint32_t process_stream_into_buffer(uint32_t param_1,int *param_2,uint32_t param
           }
           if (iVar6 == 0) {
             uVar2 = add_offset_by_flag(param_3,0);
-            (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,1);
+            store_value_at_offset_0x20_104d7eb2(uVar2,1);
           }
           else {
             FUN_104d5c94((int)(iVar1), (uint8_t)(1));

@@ -212,12 +212,12 @@ u64 soft_double_add_core(u32 ah, u32 al, u32 bh, u32 bl) {
     return pack_double(sa, ea - 1023, rh, rl);
 }
 
-ulonglong soft_double_add(uint ah, void *al_p, uint bh, uint bl) {
-    return (ulonglong)soft_double_add_core(ah, (u32)(uintptr_t)al_p, bh, bl);
+ulonglong soft_double_add(uint ah, uint al, uint bh, uint bl) {
+    return (ulonglong)soft_double_add_core(ah, al, bh, bl);
 }
 
-ulonglong soft_double_subtract(uint ah, void *al_p, uint bh, uint bl) {
-    return (ulonglong)soft_double_add_core(ah, (u32)(uintptr_t)al_p, bh ^ 0x80000000u, bl);
+ulonglong soft_double_subtract(uint ah, uint al, uint bh, uint bl) {
+    return (ulonglong)soft_double_add_core(ah, al, bh ^ 0x80000000u, bl);
 }
 
 s64 soft_double_multiply(u32 ah, u32 al, u32 bh, u32 bl) {

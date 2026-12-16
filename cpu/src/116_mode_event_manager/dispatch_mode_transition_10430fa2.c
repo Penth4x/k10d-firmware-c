@@ -49,7 +49,7 @@ code_r0x104310d2:
   }
   else {
     if (param_4 == 2) {
-      iVar1 = (*(code *)&read_byte_at_offset_0x14)(*(uint32_t *)(param_1 + 0x30));
+      iVar1 = read_byte_at_offset_0x14(*(uint32_t *)(param_1 + 0x30));
       if (iVar1 == 0) {
         uVar3 = *(uint32_t *)(param_1 + 0x30);
         iVar1 = 1;

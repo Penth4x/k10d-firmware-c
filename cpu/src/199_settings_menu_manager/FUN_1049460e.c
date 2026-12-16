@@ -16,7 +16,7 @@ uint32_t FUN_1049460e(int param_1,int param_2)
   piVar1 = *(int **)(param_1 + 0x30);
   if (piVar1 != *(int **)(param_1 + 0x34)) {
     do {
-      if (((uint32_t *)*piVar1)[1] == param_2) {
+      if ((int)((uint32_t *)*piVar1)[1] == param_2) {
         return *(uint32_t *)*piVar1;
       }
       piVar1 = piVar1 + 1;

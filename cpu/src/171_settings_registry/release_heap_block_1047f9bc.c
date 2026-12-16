@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_heap_block_1047f9bc(cls_105c0074 *block_ptr)
+void release_heap_block_1047f9bc(void *block_ptr)
 
 {
   void *heap;

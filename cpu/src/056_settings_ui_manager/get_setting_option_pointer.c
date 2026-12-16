@@ -29,7 +29,7 @@ uint32_t get_setting_option_pointer(cls_1059514c *param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  char cVar4;
+  signed char cVar4;
   uintptr_t sp;
   
   if (param_2 == 0x1080034) {

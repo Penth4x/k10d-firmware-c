@@ -52,14 +52,14 @@ bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
     *(uint16_t *)(puVar3 + 6) = 0xff;
     sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x10),(byte *)(0x105a96f0/*ROM*/),(uint16_t)(*(uint16_t *)(puVar3 + 2)),(uint16_t)(*(uint16_t *)(puVar3 + 6)));
     iVar1 = execute_multi_byte_transfer(iVar2,0xf1,param_2,param_3);
-    bVar4 = iVar1 == _DAT_105a7ce8/*ROM*/;
+    bVar4 = iVar1 == (int)_DAT_105a7ce8/*ROM*/;
     *(uint16_t *)(puVar3 + 2) = 3;
     *(uint16_t *)(puVar3 + 6) = 0xff;
     sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x11),(byte *)(0x105a96f4/*ROM*/),(uint16_t)(*(uint16_t *)(puVar3 + 2)),(uint16_t)(*(uint16_t *)(puVar3 + 6)));
     bVar5 = false;
     if (bVar4) {
       iVar1 = read_bytes_via_transfer_loop(iVar2,0xf1,(int)&frame_.cStack_9,1);
-      bVar4 = iVar1 == _DAT_105a7ce8/*ROM*/;
+      bVar4 = iVar1 == (int)_DAT_105a7ce8/*ROM*/;
       *(uint16_t *)(puVar3 + 2) = 3;
       *(uint16_t *)(puVar3 + 6) = 0xff;
       sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x12),(byte *)(0x105a96f8/*ROM*/),(uint16_t)(*(uint16_t *)(puVar3 + 2)), (uint16_t)(*(uint16_t *)(puVar3 + 6)));

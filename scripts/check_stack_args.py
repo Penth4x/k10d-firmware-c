@@ -166,7 +166,7 @@ out = {}
 for a in json.load(sys.stdin):
     # stack parameters start above the callee's frame: r14 points at the saved r14 (enter), above it
     # whatever the callee pushed before enter, then the caller's outgoing-argument words
-    pc, r13, pushed, entered, need = a, None, 0, False, 0
+    pc, r13, pushed, entered, need, seen_ret = a, None, 0, False, 0, False
     for _ in range(0x400):
         try: t, sz = frdis.dis1(pc)
         except Exception: break
@@ -175,14 +175,18 @@ for a in json.load(sys.stdin):
             m = re.match(r'stm[01] \((0x[0-9a-f]+)\)$', t)
             if m: pushed += 4 * bin(int(m.group(1), 16)).count('1')
             if t.startswith('enter'): entered = True
+            elif t in ('ret', 'reti', 'ret:d'): break
         else:
+            if seen_ret and (t.startswith(('st sr1,@-r15', 'enter ')) or re.match(r'stm[01] ', t)):
+                break
             base = 4 + pushed
             m = re.match(r'ldi:\d+ #(0x[0-9a-f]+),r13$', t)
             if m: r13 = int(m.group(1), 16)
+            elif re.search(r',r13$', t): r13 = None
             m = re.match(r'ld(ub|uh)? @\(r14,(\d+)\),', t)
             off = int(m.group(2)) if m else (r13 if re.match(r'ld(ub|uh)? @\(r13,r14\),', t) and r13 is not None and r13 < 0x80 else None)
             if off is not None and off >= base: need = max(need, (off - base) // 4 + 1)
-        if t in ('ret', 'reti', 'ret:d'): break
+            if t in ('ret', 'reti', 'ret:d'): seen_ret = True
         pc += max(sz, 2)
     out[str(a)] = need
 json.dump(out, sys.stdout)

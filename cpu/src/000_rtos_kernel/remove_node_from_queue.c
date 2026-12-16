@@ -53,7 +53,7 @@ void remove_node_from_queue(int tcb_array_base, uint32_t tcb_index, int requeue_
     }
     if ((next_index != old_next) && (next_index != -1)) {
       if (*(char *)(tcb_offset + 0x6a001c07) == '\x0e') {
-        (*(code *)PTR_FUN_10011c84)(tcb_array_base);
+        (*PTR_FUN_10011c84)(tcb_array_base);
       }
       else if (*(char *)(tcb_offset + 0x6a001c07) == '\b') {
         (*DAT_10011c80/*ROM*/)(tcb_array_base);

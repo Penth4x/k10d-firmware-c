@@ -32,7 +32,7 @@ uint32_t get_setting_option_value(cls_105950ac *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  char cVar4;
+  signed char cVar4;
   uintptr_t sp;
   
   uVar1 = 0;

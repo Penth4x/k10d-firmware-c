@@ -65,13 +65,15 @@ def usage(body, y):
     reads = [u for u in uses if not u[2] and not u[0]]
     return uses, addr, reads
 
-def escapes(body, x):
-    return re.search(r'\w\s*\([^;]*(?:&\s*%s\b|[(,]\s*(?:\([\w ]+\*\)\s*)?%s\s*[,)])' % (x, x), body)
+def escapes(body, x, is_array=True):
+    if is_array:
+        return re.search(r'\w\s*\([^;]*(?:&\s*%s\b|[(,]\s*(?:\([\w ]+\*\)\s*)?%s\s*[,)])' % (x, x), body)
+    return re.search(r'\w\s*\([^;]*&\s*%s\b' % x, body)
 
 def scan(t):
     locs = locals_of(t); body = body_of(t); out = []
     for x, L in locs.items():
-        if L['size'] is None or not escapes(body, x): continue
+        if L['size'] is None or not escapes(body, x, is_array=(L['n'] is not None)): continue
         nb = []
         for y, Y in locs.items():
             if y == x or not (L['off'] - 16 <= Y['off'] < L['off']): continue

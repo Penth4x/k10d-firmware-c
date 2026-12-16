@@ -24,7 +24,7 @@ uint32_t adjust_exposure_counters(uint32_t *param_1)
     copy_two_word_pair(auStack_18,param_1);
     iVar3 = return_first_word_1045c514(auStack_18);
     free_heap_if_flagged_1045c402(auStack_18,2);
-    if (iVar2 < (iVar3 >> 1) + param_1[0x15] + param_1[0xe]) {
+    if (iVar2 < (int)((iVar3 >> 1) + param_1[0x15] + param_1[0xe])) {
       param_1[0xe] = param_1[0xe] + iVar1;
     }
   }

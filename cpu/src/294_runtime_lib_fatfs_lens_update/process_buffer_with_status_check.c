@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
+int process_buffer_with_status_check(char *param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -75,5 +75,5 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
       }
     }
   }
-  return (uint64_t)(uint32_t)(iVar3);   /* stock returns this in r4; fcc's 64-bit types are 32 bits, so CONCAT44 kept only the low word */
+  return iVar3;   /* stock returns 32-bit int status in r4 */
 }

@@ -9,7 +9,7 @@
 void increment_byte_if_below_limit_1051eaae(int param_1)
 
 {
-  if (*(byte *)(param_1 + 5) + 1 < (uint)*(byte *)(param_1 + 4)) {
+  if (*(byte *)(param_1 + 5) + 1 < (int)*(byte *)(param_1 + 4)) {
     *(byte *)(param_1 + 5) = *(byte *)(param_1 + 5) + 1;
   }
   return;

@@ -26,13 +26,17 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
            -fno-aggressive-loop-optimizations \
            -Wno-implicit-function-declaration \
            -Wno-error=incompatible-pointer-types \
-           -Wno-error=int-conversion \
-           -Wno-error=int-to-pointer-cast \
-           -Wno-error=pointer-to-int-cast \
-           -Wno-error=switch-outside-range \
+           -Werror=int-conversion \
+           -Werror=int-to-pointer-cast \
+           -Werror=pointer-to-int-cast \
+           -Werror=switch-outside-range \
            -Werror=overflow \
            -Werror=shift-count-overflow \
-           -Wno-error=compare-distinct-pointer-types \
+           -Werror=type-limits \
+           -Werror=sign-compare \
+           --param=min-pagesize=0 -Warray-bounds=2 -Werror=array-bounds -Werror=stringop-overflow \
+           -Werror=compare-distinct-pointer-types \
+           -Wcast-function-type -Werror=cast-function-type \
            -I gnu-compat/include -I cpu/include
 GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
 # lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead

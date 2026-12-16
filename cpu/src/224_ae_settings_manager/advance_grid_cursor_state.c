@@ -172,7 +172,7 @@ LAB_104bd932:
     }
     else if (iVar13 == 1) {
       iStack_1c = 1;
-      if (*(ushort *)(param_1 + 0xeb8c) + 1 == (uint)*(ushort *)(param_1 + 0xeb8a)) {
+      if (*(ushort *)(param_1 + 0xeb8c) + 1 == (int)*(ushort *)(param_1 + 0xeb8a)) {
         uVar11 = (uint)*(ushort *)(param_1 + 0xeb82) % (uint)*(byte *)(param_1 + 0xeb88);
         if (uVar11 == 0) {
           *(byte *)(param_1 + 0xeb8e) = *(byte *)(param_1 + 0xeb88);

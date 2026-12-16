@@ -54,7 +54,7 @@ uint32_t process_two_config_entries_104dc9ee(uint32_t param_1,void *param_2,uint
     }
     else {
       uVar2 = add_offset_by_flag(param_3,0);
-      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
+      store_value_at_offset_0x20_104d7eb2(uVar2,4);
     }
   }
   reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);

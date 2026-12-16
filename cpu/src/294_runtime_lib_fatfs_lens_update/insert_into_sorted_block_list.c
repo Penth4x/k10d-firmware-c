@@ -65,11 +65,11 @@ void insert_into_sorted_block_list(int *param_1,int *param_2)
         ((uint32_t *)_DAT_80014b18)/*SDRAM*/[3] = (uintptr_t)(param_2);
         piVar6 = param_2;
       }
-      if (piVar6[1] == ((uint32_t *)_DAT_80014b18)/*SDRAM*/[2]) {
+      if (piVar6[1] == (int)((uint32_t *)_DAT_80014b18)/*SDRAM*/[2]) {
         *(uint32_t *)_DAT_80014b18/*SDRAM*/ = (uintptr_t)(piVar6);
       }
     }
-    if (*piVar6 + 4 + (int)piVar6 == ((uint32_t *)_DAT_80014b18)/*SDRAM*/[1]) {
+    if (*piVar6 + 4 + (int)piVar6 == (int)((uint32_t *)_DAT_80014b18)/*SDRAM*/[1]) {
       piVar3 = (int *)((uint32_t *)_DAT_80014b18)/*SDRAM*/[2];
       if (piVar3 == piVar6) {
         ((uint32_t *)_DAT_80014b18)/*SDRAM*/[2] = 0;

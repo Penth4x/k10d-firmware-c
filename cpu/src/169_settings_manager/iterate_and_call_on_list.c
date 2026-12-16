@@ -22,7 +22,7 @@ void iterate_and_call_on_list(int param_1)
   piVar1 = *(int **)(param_1 + 4);
   if (piVar1 != *(int **)(param_1 + 8)) {
     do {
-      heap_free_2(*piVar1);
+      heap_free_2((void *)(uintptr_t)(*piVar1));
       piVar1 = (int *)pop_stack_element((int *)(param_1 + 4),piVar1);
     } while (piVar1 != *(int **)(param_1 + 8));
   }

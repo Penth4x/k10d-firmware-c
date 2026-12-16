@@ -9,7 +9,7 @@
 void append_to_bounded_array(uint32_t *container, int value)
 
 {
-  if (container[0x83] < 0x10 && value != 0) {
+  if ((int)container[0x83] < 0x10 && value != 0) {
     container[0x85 + container[0x83]] = value;
     container[0x83] = container[0x83] + 1;
   }

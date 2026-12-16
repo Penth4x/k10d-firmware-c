@@ -49,7 +49,7 @@ uint32_t configure_two_objects_and_dispatch(uint32_t param_1,void *param_2,uint3
         return 1;
       }
       uVar2 = add_offset_by_flag(param_3,0);
-      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
+      store_value_at_offset_0x20_104d7eb2(uVar2,4);
       reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_2c,2);
     }
   }

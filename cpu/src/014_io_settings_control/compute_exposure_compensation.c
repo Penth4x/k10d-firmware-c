@@ -131,7 +131,7 @@ void compute_exposure_compensation(void *param_1)
           uVar9 = return_first_word_1045c514(frame_.auStack_44 + 1);
           uVar17 = compute_lens_fw_crc32(uVar9);
           lVar16 = multiply_two_floats((uint)((ulonglong)uVar17 >> 0x20),(uint)uVar17,0x3fe00000,0);
-          uVar19 = compare_64_bit_integers((uint)((ulonglong)uVar18 >> 0x20),(void *)uVar18,
+          uVar19 = compare_64_bit_integers((uint)((ulonglong)uVar18 >> 0x20),(uint)uVar18,
                                 (uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
           iVar6 = return_first_word_1045c514(frame_.auStack_44 + 3);
           iVar14 = return_first_word_1045c514(frame_.auStack_44 + 1);
@@ -154,7 +154,7 @@ void compute_exposure_compensation(void *param_1)
           uVar9 = read_struct_field_at_offset_4(frame_.auStack_44 + 1);
           uVar17 = compute_lens_fw_crc32(uVar9);
           lVar16 = multiply_two_floats((uint)((ulonglong)uVar17 >> 0x20),(uint)uVar17,0x3fe00000,0);
-          uVar19 = compare_64_bit_integers((uint)((ulonglong)uVar18 >> 0x20),(void *)uVar18,
+          uVar19 = compare_64_bit_integers((uint)((ulonglong)uVar18 >> 0x20),(uint)uVar18,
                                 (uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
           iVar6 = read_struct_field_at_offset_4(frame_.auStack_44 + 3);
           iVar14 = read_struct_field_at_offset_4(frame_.auStack_44 + 1);
@@ -193,13 +193,13 @@ void compute_exposure_compensation(void *param_1)
       uVar17 = compute_lens_fw_crc32(uVar9);
       uVar9 = (uint)((ulonglong)uVar17 >> 0x20);
       lVar16 = multiply_two_floats(uVar9,(uint)uVar17,0x3fe00000,0);
-      uVar19 = compare_64_bit_integers((uint)((ulonglong)uVar18 >> 0x20),(void *)uVar18,uVar9,(uint)uVar17);
+      uVar19 = compare_64_bit_integers((uint)((ulonglong)uVar18 >> 0x20),(uint)uVar18,uVar9,(uint)uVar17);
       frame_.uStack_7c = (uint)((ulonglong)lVar16 >> 0x20);
       frame_.uStack_78 = (uint)lVar16;
-      uVar20 = add_two_64_bit_integers(0x3fe00000,(void *)0x0,frame_.uStack_7c,frame_.uStack_78);
+      uVar20 = add_two_64_bit_integers(0x3fe00000,0x0,frame_.uStack_7c,frame_.uStack_78);
       lVar16 = multiply_two_floats((uint)(uVar19 >> 0x20),(uint)uVar19,(uint32_t)(uRam80004350 >> 32),
                             (uint32_t)uRam80004350);
-      uVar19 = add_two_64_bit_integers((uint)((ulonglong)lVar16 >> 0x20),(void *)lVar16,(uint)(uVar20 >> 0x20),
+      uVar19 = add_two_64_bit_integers((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16,(uint)(uVar20 >> 0x20),
                             (uint)uVar20);
       frame_.uStack_a4 = normalize_fixed_point_value_105448ac((uint)(uVar19 >> 0x20),(uint)uVar19);
       uVar18 = uRam80004358;
@@ -228,14 +228,14 @@ void compute_exposure_compensation(void *param_1)
       uVar18 = compute_lens_fw_crc32(uVar9);
       uVar9 = (uint)((ulonglong)uVar18 >> 0x20);
       lVar16 = multiply_two_floats(uVar9,(uint)uVar18,0x3fe00000,0);
-      uVar19 = compare_64_bit_integers((uint)(((uint32_t)((uint64_t)(frame_.uStack_60) >> 32))),(void *)(((uint32_t)((uint64_t)(frame_.uStack_60) >> 0))),(uint)(uVar9),(uint)uVar18);
+      uVar19 = compare_64_bit_integers((uint)(((uint32_t)((uint64_t)(frame_.uStack_60) >> 32))),(uint)(((uint32_t)((uint64_t)(frame_.uStack_60) >> 0))),(uint)(uVar9),(uint)uVar18);
       frame_.uStack_68 = (uint)((ulonglong)lVar16 >> 0x20);
       frame_.uStack_64 = (uint)lVar16;
-      uVar20 = add_two_64_bit_integers(0x3fe00000,(void *)0x0,frame_.uStack_68,frame_.uStack_64);
+      uVar20 = add_two_64_bit_integers(0x3fe00000,0x0,frame_.uStack_68,frame_.uStack_64);
       frame_.uStack_70 = (uint)(uVar19 >> 0x20);
       frame_.uStack_6c = (uint)uVar19;
       lVar16 = multiply_two_floats(frame_.uStack_70,frame_.uStack_6c,(uint32_t)(uRam80004358 >> 32),(uint32_t)uRam80004358);
-      uVar19 = add_two_64_bit_integers((uint)((ulonglong)lVar16 >> 0x20),(void *)lVar16,(uint)(uVar20 >> 0x20),
+      uVar19 = add_two_64_bit_integers((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16,(uint)(uVar20 >> 0x20),
                             (uint)uVar20);
       uVar9 = normalize_fixed_point_value_105448ac((uint)(uVar19 >> 0x20),(uint)uVar19);
     }

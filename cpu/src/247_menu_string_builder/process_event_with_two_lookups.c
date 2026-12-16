@@ -43,7 +43,7 @@ uint32_t process_event_with_two_lookups(uint32_t param_1,void *param_2,uint32_t 
       uVar3 = FUN_104d796a((int)uVar2);
       lookup_and_store_index((int *)(uVar3),(int)(uStack_c));
       uVar2 = FUN_104d796a((int)(uVar2));
-      (*(code *)&write_byte_at_offset_0xc)(uVar2,1);
+      write_byte_at_offset_0xc(uVar2,1);
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105baad4/*ROM*/);
       if (iVar1 != 0) {
@@ -55,7 +55,7 @@ uint32_t process_event_with_two_lookups(uint32_t param_1,void *param_2,uint32_t 
     }
     else {
       uVar2 = add_offset_by_flag(param_3,0);
-      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
+      store_value_at_offset_0x20_104d7eb2(uVar2,4);
     }
   }
   reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);

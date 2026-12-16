@@ -28,7 +28,7 @@ void zero_and_release_three_buffers(cls_105b71d4 *param_1)
       uVar1 = uVar1 + 1 & 0xff;
       *(uint32_t *)(param_1->field_0x50 + iVar2) = 0;
     } while (uVar1 < 5);
-    heap_free_2(param_1->field_0x50);
+    heap_free_2((void *)(uintptr_t)(param_1->field_0x50));
   }
   if (param_1->field_0x20 != 0) {
     uVar1 = 0;
@@ -38,7 +38,7 @@ void zero_and_release_three_buffers(cls_105b71d4 *param_1)
         uVar1 = uVar1 + 1 & 0xff;
       } while (uVar1 < (byte)param_1->field_0x15);
     }
-    heap_free_2(param_1->field_0x20);
+    heap_free_2((void *)(uintptr_t)(param_1->field_0x20));
   }
   if (param_1->field_0x1c != 0) {
     uVar1 = 0;
@@ -48,7 +48,7 @@ void zero_and_release_three_buffers(cls_105b71d4 *param_1)
         uVar1 = uVar1 + 1 & 0xff;
       } while (uVar1 < (byte)param_1->field_0x14);
     }
-    heap_free_2(param_1->field_0x1c);
+    heap_free_2((void *)(uintptr_t)(param_1->field_0x1c));
   }
   return;
 }

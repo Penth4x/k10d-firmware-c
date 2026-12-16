@@ -18,11 +18,11 @@ void release_two_pointers_at_offsets_0x44_0x48(cls_105b9274 *param_1)
 
 {
   if (param_1->field_0x44 != 0) {
-    heap_free_2(param_1->field_0x44);
+    heap_free_2((void *)(uintptr_t)(param_1->field_0x44));
   }
   param_1->field_0x44 = 0;
   if (param_1->field_0x48 != 0) {
-    heap_free_2(param_1->field_0x48);
+    heap_free_2((void *)(uintptr_t)(param_1->field_0x48));
   }
   param_1->field_0x48 = 0;
   return;

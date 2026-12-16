@@ -40,7 +40,7 @@ int dispatch_virtual_then_table(uint32_t *param_1,uint32_t *param_2)
       iVar5 = (int)*(short *)(iVar3 + 0x105aaee4/*ROM*/) + (int)param_1;
       pcVar1 = *(code **)(iVar3 + 0x105aaee8/*ROM*/);
       if (-1 < *(short *)(iVar3 + 0x105aaee6/*ROM*/)) {
-        psVar6 = (short *)(*(int *)((short)pcVar1 + iVar5) + *(short *)(iVar3 + 0x105aaee6/*ROM*/) * 8);
+        psVar6 = (short *)(*(int *)((short)(intptr_t)pcVar1 + iVar5) + *(short *)(iVar3 + 0x105aaee6/*ROM*/) * 8);
         iVar5 = *psVar6 + iVar5;
         pcVar1 = *(code **)(psVar6 + 2);
       }

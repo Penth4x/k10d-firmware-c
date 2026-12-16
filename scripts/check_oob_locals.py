@@ -19,6 +19,9 @@ SZ = {'uint8_t': 1, 'int8_t': 1, 'char': 1, 'byte': 1, 'undefined1': 1, 'bool': 
 DECL = re.compile(r'^\s+(\w+)\s+(\w+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]\s*;', re.M)
 
 def scan(t):
+    t = re.sub(r'/\*.*?\*/', ' ', t, flags=re.S)
+    t = re.sub(r'//[^\n]*', ' ', t)
+    t = re.sub(r'\bstruct\s*\{[^{}]*\}', ' ', t, flags=re.S)
     out = []
     for m in DECL.finditer(t):
         ty, name, n = m.group(1), m.group(2), int(m.group(3), 0)

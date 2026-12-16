@@ -28,8 +28,6 @@ void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_
   uint32_t uVar6;
   uint32_t uVar7;
   uintptr_t sp;
-  char cVar8;
-  char cVar9;
   uint64_t uVar10;
   uint8_t uStack_9;
   
@@ -41,23 +39,19 @@ void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_
             ((int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8) + (int)pvVar2,0);
   alloc_one_byte_if_null_10409cf6(&uStack_9);
   uVar3 = compute_pair_difference_10409fb6(&uStack_9,param_3,param_4);
-  cVar8 = '\0';
-  cVar9 = param_3 == 0;
-  if ((bool)cVar9) {
+  if (param_3 == 0) {
     pcVar5 = (char *)0x10559938/*ROM*/;
     uVar10 = CONCAT44(param_4,uVar4);
   }
   else {
     uVar10 = convert_signed_byte_to_unsigned(uVar3);
-    uVar4 = (uint)((ulonglong)uVar10 >> 0x20);
+    uVar4 = (uint)(uVar10 >> 32);
     uVar6 = 0x4023cccc;
     uVar7 = 0xcccccccd;
-    compute_lens_fw_block_offset_10544502(uVar4,(void *)uVar10,0x4023cccc);
-    if (cVar8 == '\x01') {
+    if (soft_double_compare4(uVar4,(uint)uVar10,0x4023cccc,0xcccccccd) == -1) {
       uVar6 = 0xc023cccc;
       uVar7 = 0xcccccccd;
-      compute_lens_fw_block_offset_10544502(uVar4,(void *)uVar10,0xc023cccc);
-      if (cVar8 == '\0' && cVar9 == '\0') {
+      if (soft_double_compare4(uVar4,(uint)uVar10,0xc023cccc,0xcccccccd) == 1) {
         pcVar5 = (char *)0x10559950/*ROM*/;
       }
       else {
@@ -70,7 +64,7 @@ void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_
       uVar10 = CONCAT44(uVar6,uVar7);
     }
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197c8/*SDRAM*/,pcVar5,(void *)((ulonglong)uVar10 >> 0x20),(void *)uVar10);
+  format_string_to_buffer_10545140((uint8_t *)0x800197c8/*SDRAM*/,pcVar5,(void *)(uintptr_t)((ulonglong)uVar10 >> 0x20),(void *)(uintptr_t)uVar10);
   if (param_2 == 2) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
     (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)

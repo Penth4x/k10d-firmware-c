@@ -22,12 +22,12 @@ void cls_10564150_delete(cls_10564150 *param_1,uint param_2)
     param_1->field_0x24 = 0x10564210/*ROM*/;
     param_1->field_0x28 = 0x10564228/*ROM*/;
     cls_105a2af8_delete(&param_1->field_0xcc,2);
-    reset_vtable_and_free_if_owned_10428142(&param_1->field_0x28,0);
+    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     cls_105a2a8c_delete(&param_1->field_0x20,0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->field_0x1c,0);
-    reset_vtable_and_free_if_owned_104281c2(&param_1->field_0x18,0);
+    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
     cls_105a2c1c_delete(&param_1->field_0x4,0);
-    reset_vtable_and_free_if_owned_10426e76(param_1,0);
+    reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

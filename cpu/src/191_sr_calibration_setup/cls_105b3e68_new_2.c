@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,byte in_stack_0000000f,byte in_stack_00000013)
+int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,byte param_8,byte param_9)
 
 {
   uintptr_t sp;
@@ -22,8 +22,8 @@ int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param
   puVar1 = auStack_2c;
   puVar2 = auStack_2c;
   if ((param_1 != 0) || (param_1 = heap_alloc((void *)0x2c), puVar2 = puVar1, param_1 != 0)) {
-    *(ushort *)(puVar2 + 2) = (ushort)in_stack_0000000f;
-    *(ushort *)(puVar2 + 6) = (ushort)in_stack_00000013;
+    *(ushort *)(puVar2 + 2) = (ushort)param_8;
+    *(ushort *)(puVar2 + 6) = (ushort)param_9;
     *(uint16_t *)(puVar2 + 10) = 7;
     puVar2[0xf] = 1;
     puVar2[0x13] = 0;

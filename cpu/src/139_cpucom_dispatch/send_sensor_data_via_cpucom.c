@@ -40,7 +40,7 @@ int send_sensor_data_via_cpucom(int *param_1,void *param_2,uint *param_3,int par
     uStack_30 = (uint)*(ushort *)(param_3 + 1);
     uVar2 = param_3[2];
     iVar1 = (int)uStack_30 >> 6;
-    if (uStack_30 != iVar1 * 0x40) {
+    if (uStack_30 != (uint)(iVar1 * 0x40)) {
       iVar1 = iVar1 + 1;
     }
     iStack_2c = 0;

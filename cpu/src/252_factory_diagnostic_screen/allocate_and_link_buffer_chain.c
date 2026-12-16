@@ -22,7 +22,7 @@ uint32_t allocate_and_link_buffer_chain(int param_1)
   int buf;
   uint i;
 
-  buf = get_lens_fw_update_status(0, 7, 0x320, (code *)cls_105c1150_new);
+  buf = get_lens_fw_update_status(0, 7, 0x320, (vec_ctor_fn)cls_105c1150_new);
   if (buf == 0) {
     return 0;
   }

@@ -51,7 +51,7 @@ int read_data_in_chunks(int *param_1,void *param_2,uint *param_3,int param_4)
     uStack_30 = (uint)*(ushort *)(param_3 + 1);
     uVar3 = param_3[2];
     iVar1 = (int)uStack_30 >> 6;
-    if (uStack_30 != iVar1 * 0x40) {
+    if (uStack_30 != (uint)(iVar1 * 0x40)) {
       iVar1 = iVar1 + 1;
     }
     iStack_2c = 0;

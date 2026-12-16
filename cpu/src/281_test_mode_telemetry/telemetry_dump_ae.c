@@ -18,7 +18,7 @@
 /* AE INFO / STROBE INFO / LENS INFO dump block start (telemetry family through 0x10525970). AF INFO
    section: [state+0xec] props 0/3/8/9/0xa/0xb/0xc/0xd. */
 
-void telemetry_dump_ae(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
+void telemetry_dump_ae(void)
 {
   code *pcVar1;
   int iVar2;
@@ -168,14 +168,14 @@ void telemetry_dump_ae(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, 
   *(uint32_t *)(caller_r14 + -0x24) = 1;
   do {
     piVar5 = (int *)(*(int *)(caller_r14 + -0x3c) + 0xc4);
-    (((vtbl_entry*)(*piVar5))[2].fn)((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,iVar3);
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
-    (((vtbl_entry*)(*piVar5))[2].fn)((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,iVar3 + 1);
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
-    (((vtbl_entry*)(*piVar5))[2].fn)((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,iVar3 + 2);
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
-    (((vtbl_entry*)(*piVar5))[2].fn)((int)piVar5 + (int)((vtbl_entry*)(*piVar5))[2].adj,iVar3 + 3);
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,iVar3);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,iVar3 + 1);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,iVar3 + 2);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)((int)piVar5 + (int)((vtbl_entry*)(*piVar5))[2].adj,iVar3 + 3);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
     iVar3 = iVar3 + 4;
     iVar2 = *(int *)(caller_r14 + -0x24) + -1;
     *(int *)(caller_r14 + -0x24) = iVar2;
@@ -185,21 +185,21 @@ void telemetry_dump_ae(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, 
   *(uint32_t *)(caller_r14 + -0x20) = 1;
   do {
     piVar5 = (int *)(*(int *)(caller_r14 + -0x3c) + 0xc4);
-    (((vtbl_entry*)(*piVar5))[2].fn)
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)
               ((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,*(uint32_t *)(caller_r14 + -0x40));
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
     *(int *)(caller_r14 + -0x40) = *(int *)(caller_r14 + -0x40) + 1;
-    (((vtbl_entry*)(*piVar5))[2].fn)
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)
               ((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,*(uint32_t *)(caller_r14 + -0x40));
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
     *(int *)(caller_r14 + -0x40) = *(int *)(caller_r14 + -0x40) + 1;
-    (((vtbl_entry*)(*piVar5))[2].fn)
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)
               ((int)((vtbl_entry*)(*piVar5))[2].adj + (int)piVar5,*(uint32_t *)(caller_r14 + -0x40));
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
     *(int *)(caller_r14 + -0x40) = *(int *)(caller_r14 + -0x40) + 1;
-    (((vtbl_entry*)(*piVar5))[2].fn)
+    pvVar4 = (void *)(((vtbl_entry*)(*piVar5))[2].fn)
               ((int)piVar5 + (int)((vtbl_entry*)(*piVar5))[2].adj,*(uint32_t *)(caller_r14 + -0x40));
-    copy_stream_bytes_into_struct((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(void *)(uint32_t)param_x3);
+    copy_stream_bytes_into_struct(caller_r8,pvVar4,0,(void *)0);
     *(int *)(caller_r14 + -0x40) = *(int *)(caller_r14 + -0x40) + 1;
     iVar3 = *(int *)(caller_r14 + -0x20) + -1;
     *(int *)(caller_r14 + -0x20) = iVar3;
@@ -392,31 +392,31 @@ void telemetry_dump_ae(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, 
   append_bytes_to_ring_buffer(caller_r8,0x105d8eec/*ROM*/,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f04/*ROM*/,0);
   iVar3 = *(int *)(caller_r14 + -0x3c) + 0x4b0;
-  pvVar4 = (void *)invoke_virtual_slot_two_1045d4b0((void*)(iVar3));
+  pvVar4 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d4b0((void*)(iVar3));
   parse_and_store_buffered_records(caller_r8,pvVar4,1,0);
   append_newline_to_buffer(caller_r8,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f0c/*ROM*/,0);
-  pvVar4 = (void *)invoke_virtual_slot_two_1045d4ce((void*)(iVar3));
+  pvVar4 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d4ce((void*)(iVar3));
   parse_and_store_buffered_records(caller_r8,pvVar4,1,0);
   append_newline_to_buffer(caller_r8,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f20/*ROM*/,0);
-  pvVar4 = (void *)invoke_virtual_slot_two_1045d4ec((void*)(iVar3));
+  pvVar4 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d4ec((void*)(iVar3));
   parse_and_store_buffered_records(caller_r8,pvVar4,1,0);
   append_newline_to_buffer(caller_r8,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f34/*ROM*/,0);
-  pvVar4 = (void *)call_virtual_slot_two_1045d50a((void*)(iVar3));
+  pvVar4 = (void *)(uintptr_t)call_virtual_slot_two_1045d50a((void*)(iVar3));
   parse_and_store_buffered_records(caller_r8,pvVar4,1,0);
   append_newline_to_buffer(caller_r8,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f48/*ROM*/,0);
-  pvVar4 = (void *)call_virtual_slot_two_1045d528((void*)(iVar3));
+  pvVar4 = (void *)(uintptr_t)call_virtual_slot_two_1045d528((void*)(iVar3));
   parse_and_store_buffered_records(caller_r8,pvVar4,1,0);
   append_newline_to_buffer(caller_r8,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f5c/*ROM*/,0);
-  pvVar4 = (void *)invoke_virtual_slot_two_1045d546((void*)(iVar3));
+  pvVar4 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d546((void*)(iVar3));
   parse_and_store_buffered_records(caller_r8,pvVar4,1,0);
   append_newline_to_buffer(caller_r8,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f70/*ROM*/,0);
-  pvVar4 = (void *)invoke_virtual_slot_two_1045d564((void*)(iVar3));
+  pvVar4 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d564((void*)(iVar3));
   parse_and_store_buffered_records(caller_r8,pvVar4,1,0);
   append_newline_to_buffer(caller_r8,0);
   append_bytes_to_ring_buffer(caller_r8,0x105d8f84/*ROM*/,0);

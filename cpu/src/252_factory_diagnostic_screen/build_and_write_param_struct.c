@@ -64,7 +64,7 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
       iVar2 = 8;
       do {
         iVar3 = iVar2 + -1;
-        frame_.auStack_19[iVar2 + 8] = _cfg_32c.auStack_30c[iVar2 + -0xd];
+        frame_.auStack_19[iVar2 + 8] = ((uint8_t *)&_cfg_32c.cStack_32c)[0x13 + iVar2];
         iVar2 = iVar3;
       } while (iVar3 != 0);
       iVar2 = 8;

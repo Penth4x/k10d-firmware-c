@@ -59,7 +59,7 @@ void build_date_time_menu_items(void *param_1)
   frame_.abStack_27[8] = 0x30;
   frame_.abStack_27[9] = 0x30;
   frame_.abStack_27[10] = 0;
-  pvVar2 = (void *)read_first_word_1045c66c(frame_.auStack_10);
+  pvVar2 = (void *)(uintptr_t)read_first_word_1045c66c(frame_.auStack_10);
   bVar7 = read_byte_at_offset_two(frame_.auStack_10);
   pvVar3 = (void *)(uint)bVar7;
   bVar7 = read_byte_at_offset_three(frame_.auStack_10);

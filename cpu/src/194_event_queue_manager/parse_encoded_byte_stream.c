@@ -87,7 +87,7 @@ code_r0x10490954:
         param_2 = param_2 + 2;
         psVar5 = psVar8;
         do {
-          if (*psVar5 == CONCAT11(bVar2,*pbVar3)) {
+          if (*(ushort *)psVar5 == (ushort)CONCAT11(bVar2,*pbVar3)) {
             uVar1 = psVar5[1];
             expand_2bit_pixel_data((void *)(param_1),(char *)((uint)uVar1 * 0x240 + iStack_10),(int)(0x30),(int)(0x30),
                                    (ushort)sVar7,(ushort)param_4,(int)param_5,param_6,param_7,

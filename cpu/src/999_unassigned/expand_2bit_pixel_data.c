@@ -16,7 +16,7 @@
 /* WARNING: Instruction at (ram,0x10490bb6) overlaps instruction at (ram,0x10490bb4)
     */
 
-void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,ushort in_stack_00000002,ushort in_stack_00000006,int in_stack_00000008,ushort in_stack_0000000e,ushort in_stack_00000012,ushort in_stack_00000016,ushort in_stack_0000001a,char in_stack_0000001f,char in_stack_00000023,char in_stack_00000027)
+void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,ushort param_5,ushort param_6,int param_7,ushort param_8,ushort param_9,ushort param_10,ushort param_11,char param_12,char param_13,char param_14)
 
 {
   byte bVar1;
@@ -48,29 +48,29 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,u
   uint8_t *puStack_14;
   uint8_t *puStack_10;
   
-  uVar18 = (uint)in_stack_0000000e;
+  uVar18 = (uint)param_8;
   iVar10 = (int)uVar18 >> 1;
-  iVar6 = iVar10 * ((int)(uint)in_stack_00000012 >> 1);
-  uVar20 = (uint)in_stack_00000006;
-  iVar17 = uVar18 * in_stack_00000012 + in_stack_00000008;
-  puStack_20 = (uint8_t *)(in_stack_00000008 + (uint)in_stack_00000002 + uVar20 * uVar18);
+  iVar6 = iVar10 * ((int)(uint)param_9 >> 1);
+  uVar20 = (uint)param_6;
+  iVar17 = uVar18 * param_9 + param_7;
+  puStack_20 = (uint8_t *)(param_7 + (uint)param_5 + uVar20 * uVar18);
   iVar21 = ((int)uVar20 >> 1) * iVar10;
-  iVar5 = (int)(uint)in_stack_00000002 >> 1;
+  iVar5 = (int)(uint)param_5 >> 1;
   iVar15 = iVar17 + iVar6;
   puStack_10 = (uint8_t *)(iVar17 + iVar21 + iVar5);
   puStack_14 = (uint8_t *)(iVar15 + iVar21 + iVar5);
   pbStack_18 = (byte *)(iVar6 + iVar15 + uVar20 * iVar10 + iVar5);
-  iVar6 = (uint)in_stack_00000016 * 3;
+  iVar6 = (uint)param_10 * 3;
   uVar13 = (DAT_105984dc/*ROM*/)[iVar6];
   uVar2 = DAT_105984de[iVar6];
   uVar3 = DAT_105984dd[iVar6];
-  if (in_stack_0000001a == 0xff) {
+  if (param_11 == 0xff) {
     uVar22 = 0;
     uVar11 = 0x80;
     uVar4 = 0x80;
   }
   else {
-    iVar6 = (uint)in_stack_0000001a * 3;
+    iVar6 = (uint)param_11 * 3;
     uVar4 = DAT_105984de[iVar6];
     uVar22 = (DAT_105984dc/*ROM*/)[iVar6];
     uVar11 = DAT_105984dd[iVar6];
@@ -85,7 +85,7 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,u
       if (0 < iVar6) {
         do {
           uVar12 = uVar22;
-          if (in_stack_0000001f == '\0') {
+          if (param_12 == '\0') {
             uVar12 = *puVar8;
           }
           bVar14 = *pbVar19;
@@ -136,7 +136,7 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,u
           puVar8 = puVar8 + 4;
         } while (iVar21 < iVar6);
       }
-      puStack_20 = puStack_20 + in_stack_0000000e;
+      puStack_20 = puStack_20 + param_8;
       iStack_1c = iStack_1c + 1;
     } while (iStack_1c < total_size);
   }
@@ -157,7 +157,7 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,u
             pbVar19 = pbVar19 + 1;
             uVar13 = uVar4;
             uVar22 = uVar11;
-            if (in_stack_0000001f == '\0') {
+            if (param_12 == '\0') {
               uVar13 = *puVar8;
               uVar22 = *puVar7;
             }
@@ -199,7 +199,7 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,u
       uStack_2c = uStack_2c + 1;
     } while ((int)uStack_2c < total_size);
   }
-  if ((in_stack_0000001f != '\0') && (iVar21 = 0, 0 < total_size)) {
+  if ((param_12 != '\0') && (iVar21 = 0, 0 < total_size)) {
     do {
       if (0 < iVar6) {
         iVar5 = 0;
@@ -209,12 +209,12 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,u
           uVar18 = (uint)bVar1;
           src = (void *)((int)src + 1);
           bVar14 = 0;
-          if ((((int)uVar18 >> 6 != 0) || (in_stack_0000001a != 0xff)) &&
-             (bVar14 = 0xf0, in_stack_00000023 == '\0')) {
+          if ((((int)uVar18 >> 6 != 0) || (param_11 != 0xff)) &&
+             (bVar14 = 0xf0, param_13 == '\0')) {
             bVar14 = 0xe0;
           }
-          if ((((int)uVar18 >> 4 & 3U) != 0) || (in_stack_0000001a != 0xff)) {
-            if (in_stack_00000023 == '\0') {
+          if ((((int)uVar18 >> 4 & 3U) != 0) || (param_11 != 0xff)) {
+            if (param_13 == '\0') {
               bVar14 = bVar14 | 0xe;
             }
             else {
@@ -222,7 +222,7 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,u
             }
           }
           if ((bVar14 == 0xe0) || (bVar14 == 0xf0)) {
-            if (in_stack_00000023 != '\0') {
+            if (param_13 != '\0') {
               bVar14 = 0xd0;
               goto code_r0x10490c34;
             }
@@ -235,21 +235,21 @@ code_r0x10490c34:
             if (bVar14 != 0xe) goto code_r0x10490c38;
 code_r0x10490c3c:
             bVar14 = 0xd;
-            if (in_stack_00000023 == '\0') {
+            if (param_13 == '\0') {
               bVar14 = 0xc;
             }
           }
-          if (in_stack_00000027 != '\0') {
+          if (param_14 != '\0') {
             bVar14 = bVar14 & 0x77;
           }
           *pbVar19 = bVar14;
           bVar14 = 0;
-          if (((((int)uVar18 >> 2 & 3U) != 0) || (in_stack_0000001a != 0xff)) &&
-             (bVar14 = 0xf0, in_stack_00000023 == '\0')) {
+          if (((((int)uVar18 >> 2 & 3U) != 0) || (param_11 != 0xff)) &&
+             (bVar14 = 0xf0, param_13 == '\0')) {
             bVar14 = 0xe0;
           }
-          if (((bVar1 & 3) != 0) || (in_stack_0000001a != 0xff)) {
-            if (in_stack_00000023 == '\0') {
+          if (((bVar1 & 3) != 0) || (param_11 != 0xff)) {
+            if (param_13 == '\0') {
               bVar14 = bVar14 | 0xe;
             }
             else {
@@ -257,7 +257,7 @@ code_r0x10490c3c:
             }
           }
           if ((bVar14 == 0xe0) || (bVar14 == 0xf0)) {
-            if (in_stack_00000023 != '\0') {
+            if (param_13 != '\0') {
               bVar14 = 0xd0;
               goto code_r0x10490cb0;
             }
@@ -270,11 +270,11 @@ code_r0x10490cb0:
             if (bVar14 != 0xe) goto code_r0x10490cb4;
 code_r0x10490cb8:
             bVar14 = 0xd;
-            if (in_stack_00000023 == '\0') {
+            if (param_13 == '\0') {
               bVar14 = 0xc;
             }
           }
-          if (in_stack_00000027 != '\0') {
+          if (param_14 != '\0') {
             bVar14 = bVar14 & 0x77;
           }
           pbVar19[1] = bVar14;

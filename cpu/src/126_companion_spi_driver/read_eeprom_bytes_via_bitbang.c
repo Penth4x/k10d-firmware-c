@@ -26,7 +26,7 @@ uint32_t read_eeprom_bytes_via_bitbang(int param_1,uint8_t *param_2)
   int iVar2;
   uint8_t uVar3;
   uint32_t uVar4;
-  int iStack_c;
+  volatile int iStack_c;
   
   uVar4 = 0;
   call_two_helpers_on_field_10444b5e(param_1,0x1b);
@@ -75,7 +75,7 @@ uint32_t read_eeprom_bytes_via_bitbang(int param_1,uint8_t *param_2)
             }
             iVar2 = test_bit7_of_offset_0x1c(*(uint32_t *)(param_1 + 0x10));
             if (iVar2 != 0) goto code_r0x10444ec6;
-            uVar3 = (*(code *)&dev2_recv)(*(uint32_t *)(param_1 + 0x10));
+            uVar3 = dev2_recv(*(uint32_t *)(param_1 + 0x10));
             param_2[iVar1] = uVar3;
             if (iVar1 == 0xe) {
               FUN_1043fdea(*(uint32_t *)(param_1 + 0x10));

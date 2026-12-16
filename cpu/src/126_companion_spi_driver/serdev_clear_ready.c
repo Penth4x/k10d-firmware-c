@@ -16,6 +16,6 @@
 void serdev_clear_ready(int param_1)
 
 {
-  **(byte **)(param_1 + 0x1c) = **(byte **)(param_1 + 0x1c) & 0xfe;
+  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) & 0xfe;
   return;
 }

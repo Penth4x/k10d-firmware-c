@@ -10,13 +10,13 @@ void release_three_pointers(int param_1)
 
 {
   if (*(int *)(param_1 + 0x18) != 0) {
-    heap_free_2(*(int *)(param_1 + 0x18));
+    heap_free_2(*(void **)(param_1 + 0x18));
   }
   if (*(int *)(param_1 + 0x14) != 0) {
-    heap_free_2(*(int *)(param_1 + 0x14));
+    heap_free_2(*(void **)(param_1 + 0x14));
   }
   if (*(int *)(param_1 + 0x10) != 0) {
-    heap_free_2(*(int *)(param_1 + 0x10));
+    heap_free_2(*(void **)(param_1 + 0x10));
   }
   return;
 }

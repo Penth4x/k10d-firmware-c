@@ -18,6 +18,6 @@ void call_two_helpers_with_offset_arg_1047faf6(int param_1)
 
 {
   release_lens_update_context_105441b6();
-  heap_free_2(*(int *)(param_1 + 8));
+  heap_free_2(*(void **)(param_1 + 8));
   return;
 }

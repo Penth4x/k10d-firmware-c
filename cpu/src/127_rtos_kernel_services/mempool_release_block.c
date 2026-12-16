@@ -20,7 +20,7 @@
 /* WARNING: Instruction at (ram,0x10459bd6) overlaps instruction at (ram,0x10459bd4)
     */
 
-uint32_t mempool_release_block(void *pool_desc, cls_105c0074 *block_ptr)
+uint32_t mempool_release_block(void *pool_desc, void *block_ptr)
 {
   /* Scan 7 pool entries (0x14 bytes each) for one whose [start,end] range
      contains block_ptr.  On match, extract the signed 16-bit pool id at

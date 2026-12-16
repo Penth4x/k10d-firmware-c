@@ -54,17 +54,17 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
     if (entry_ptr == 1) {
       *pair_buf = 0x80015af0/*SDRAM*/;
       pair_buf[1] = 0x800158dc/*SDRAM*/;
-      entry_ptr = retry_operation_five_times_10364f94((int)obj, 0, (void *)0x80018058/*SDRAM*/,
+      entry_ptr = retry_operation_five_times_10364f94(obj, 0, (void *)0x80018058/*SDRAM*/,
           0x80015d04/*SDRAM*/, *pair_buf, pair_buf[1]);
       if (entry_ptr == 0) {
         *pair_buf = 0x80015af0/*SDRAM*/;
         pair_buf[1] = 0x800158dc/*SDRAM*/;
-        entry_ptr = retry_operation_five_times_10364f94((int)obj, 1, (void *)0x80018058/*SDRAM*/,
+        entry_ptr = retry_operation_five_times_10364f94(obj, 1, (void *)0x80018058/*SDRAM*/,
             0x80015d04/*SDRAM*/, *pair_buf, pair_buf[1]);
         if (entry_ptr == 0) {
           *pair_buf = 0x80015af0/*SDRAM*/;
           pair_buf[1] = 0x800158dc/*SDRAM*/;
-          entry_ptr = retry_operation_five_times_10364f94((int)obj, 2, (void *)0x80018058/*SDRAM*/,
+          entry_ptr = retry_operation_five_times_10364f94(obj, 2, (void *)0x80018058/*SDRAM*/,
               0x80015d04/*SDRAM*/, *pair_buf, pair_buf[1]);
           if (entry_ptr == 0) {
             invoke_virtual_slot2_on_three_objects((void *)(obj));

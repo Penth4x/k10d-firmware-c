@@ -26,7 +26,7 @@ uint32_t check_sram_block_magic(int param_1)
   int iVar4;
   
   uVar1 = 0;
-  if (*(int *)(_DAT_800042c0/*SDRAM*/ + 0x10) == DAT_10000010/*ROM*/) {
+  if (*(int *)(_DAT_800042c0/*SDRAM*/ + 0x10) == (int)DAT_10000010/*ROM*/) {
     uVar1 = 1;
     if (param_1 == 0) {
       iVar4 = 1;
@@ -38,7 +38,7 @@ uint32_t check_sram_block_magic(int param_1)
       iVar3 = 0;
       do {
         piVar2 = (int *)(*(int *)(DAT_100f2024/*ROM*/ + iVar3) * 2 + _DAT_800042c0/*SDRAM*/);
-        if (*piVar2 != DAT_10000010/*ROM*/ * 0x10001) {
+        if (*piVar2 != (int)(DAT_10000010/*ROM*/ * 0x10001)) {
           return 0;
         }
         if (piVar2[1] != -0x5aa5a55b) {

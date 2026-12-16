@@ -21,8 +21,8 @@ typedef long long          longlong;
 
 /* globals.h data symbols referenced by the runtime bodies */
 extern unsigned char DAT_106220f1[];   /* escape-char lookup table (sscanf) */
-extern unsigned int  DAT_10622234;   /* format spec table word */
-extern unsigned int  DAT_10622238;   /* format spec table word */
+extern byte          DAT_10622234;   /* "Inf" ROM string */
+extern byte          DAT_10622238;   /* "NaN" ROM string */
 extern unsigned int  _DAT_80014a6c;  /* sprintf scratch (format_string_to_buffer) */
 extern unsigned int  _DAT_80014a70;  /* sprintf scratch (allocate_buffer_with_status) */
 
@@ -44,14 +44,14 @@ uint  compute_modulo_10544c28(uint dividend, uint divisor);
 uint  unsigned_divide(uint dividend, uint divisor);
 int   format_string_to_buffer_10545140(uint8_t_ *dest_buf, char *fmt, ...);
 int   count_lens_fw_update_chars(byte *param_1, byte *param_2, ...);
-int   format_value_into_buffer(uint8_t_ *dest_buf, uint32_t_ *param_2, int *param_3, int param_4);
-uint32_t_ increment_decimal_string(int *param_1, byte *param_2, int param_3, int param_4);
-uint32_t_ parse_lens_fw_update_format(int *param_1, int *param_2, uint32_t_ *param_3);
+int   format_value_into_buffer(uint8_t_ *dest_buf, void *param_2, void *param_3, int param_4);
+uint32_t_ increment_decimal_string(void *param_1, void *param_2, int param_3, int param_4);
+uint32_t_ parse_lens_fw_update_format(void *param_1, void *param_2, void *param_3);
 ulonglong parse_float_string_to_fixed(byte *param_1);
 
 /* accurate-named runtime prototypes (see per-file RENAMED notes) */
-ulonglong soft_double_add(uint hi_a, void *lo_a, uint hi_b, uint lo_b);
-ulonglong soft_double_subtract(uint hi_a, void *lo_a, uint hi_b, uint lo_b);
+ulonglong soft_double_add(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
+ulonglong soft_double_subtract(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
 longlong  soft_double_multiply(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
 longlong  soft_double_divide(uint hi_a, uint lo_a, uint hi_b, uint lo_b);
 int       soft_double_compare(uint hi_a, void *lo_a, uint hi_b);

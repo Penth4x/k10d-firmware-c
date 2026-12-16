@@ -18,39 +18,26 @@
 void dispatch_mode_specific_handler_1040508a(int param_1,int param_2,void *param_3,void *param_4)
 
 {
-  int iVar1;
   void *pvVar2;
   uint uVar3;
   int iVar4;
   byte *pbVar5;
   bool bVar6;
-  
-  iVar4 = 4;
+
   if (param_2 == 0xc) {
     iVar4 = 0;
-LAB_104050b6:
-    bVar6 = SBORROW4(iVar4,4);
-    iVar1 = iVar4 + -4;
-LAB_104050b8:
-    if (bVar6 == iVar1 < 0) {
-      return;
-    }
+  }
+  else if (param_2 == 0xd) {
+    iVar4 = 1;
+  }
+  else if (param_2 == 0xe) {
+    iVar4 = 2;
+  }
+  else if (param_2 == 0xf) {
+    iVar4 = 3;
   }
   else {
-    if (param_2 == 0xd) {
-      iVar4 = 1;
-      goto LAB_104050b6;
-    }
-    if (param_2 == 0xe) {
-      iVar4 = 2;
-      goto LAB_104050b6;
-    }
-    if (param_2 != 0xf) {
-      bVar6 = false;
-      iVar1 = 0;
-      goto LAB_104050b8;
-    }
-    iVar4 = 3;
+    return;
   }
   pbVar5 = (byte *)(iVar4 * 7 + -0x7ffe31ac);
   format_string_to_buffer_10545140(pbVar5,&DAT_10598608/*ROM*/,param_3,param_4);

@@ -89,7 +89,7 @@ int convert_be32_array_to_le_bytes(int param_1,uint32_t param_2,int param_3,int 
     _cfg_14.uStack_14 = param_2;
     _cfg_14.iStack_c = iVar6;
     iVar7 = dispatch_event_with_timeout_1046f1d8(param_1,&_cfg_14.uStack_14);
-    heap_free_2(iVar6);
+    heap_free_2((void *)(uintptr_t)(iVar6));
   }
   return iVar7;
 }

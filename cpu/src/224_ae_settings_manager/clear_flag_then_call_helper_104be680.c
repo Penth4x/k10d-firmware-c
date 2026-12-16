@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_flag_then_call_helper_104be680(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4)
+void clear_flag_then_call_helper_104be680(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 
 {
   *(uint8_t *)(param_1 + 0xfd98) = 0;

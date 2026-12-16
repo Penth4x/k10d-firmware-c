@@ -74,7 +74,7 @@ uint lookup_aperture_value_index(uint32_t aperture_code, uint numerator, int den
     version_cmp = compute_float_division(quotient, 0x41000000);
     quotient = multiply_fixed_point_values_10544412(version_cmp, 0x42880000);
     d1 = convert_signed_byte_to_unsigned(quotient);
-    d4 = add_two_64_bit_integers((uint)(d1 >> 32), (void *)(uint)d1, 0x3fe00000, 0);
+    d4 = add_two_64_bit_integers((uint)(d1 >> 32), (uint)d1, 0x3fe00000, 0);
     quotient = normalize_fixed_point_value_105448ac((uint)(d4 >> 32), (uint)d4);
     table_index = quotient & 0xff;
 

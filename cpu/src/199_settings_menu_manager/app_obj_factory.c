@@ -166,18 +166,18 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_b;
     break;
   case 0xb:
-    *(short *)((int)local_base + 2) = (short)arg_d;
+    *(short *)((int)local_base + 2) = (short)(intptr_t)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d62(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)arg_d));
+    ctor_ret = chain_two_helper_calls_10495d62(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)(intptr_t)arg_d));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;
   case 0xc:
-    *(short *)((int)local_base + 2) = (short)arg_d;
+    *(short *)((int)local_base + 2) = (short)(intptr_t)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d8a(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)arg_d));
+    ctor_ret = chain_two_helper_calls_10495d8a(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)(intptr_t)arg_d));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;

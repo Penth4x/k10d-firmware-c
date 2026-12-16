@@ -20,9 +20,12 @@
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t parse_lens_fw_update_format(int *param_1,int *param_2,uint32_t *param_3)
+uint32_t parse_lens_fw_update_format(void *param_1_p,void *param_2_p,void *param_3_p)
 
 {
+  int *param_1 = param_1_p;
+  int *param_2 = param_2_p;
+  uint32_t *param_3 = param_3_p;
   uint *puVar1;
   uint32_t *puVar2;
   int iVar3;

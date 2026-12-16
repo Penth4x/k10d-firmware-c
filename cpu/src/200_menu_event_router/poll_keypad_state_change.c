@@ -30,21 +30,21 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
     switch(param_2) {
     case 0x22:
       iVar1 = extract_status_bitfield(&param_1->field_0x4,0x16);
-      if (_DAT_8001051c/*SDRAM*/ != iVar1) {
+      if (_DAT_8001051c/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_8001051c/*SDRAM*/ != 0xffff;
         _DAT_8001051c/*SDRAM*/ = iVar1;
       }
       break;
     case 0x23:
       iVar1 = extract_status_bitfield(&param_1->field_0x4,0x1a);
-      if (_DAT_80010520/*SDRAM*/ != iVar1) {
+      if (_DAT_80010520/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010520/*SDRAM*/ != 0xffff;
         _DAT_80010520/*SDRAM*/ = iVar1;
       }
       break;
     case 0x24:
       iVar1 = extract_status_bitfield(&param_1->field_0x4,0x20);
-      if (_DAT_80010524/*SDRAM*/ != iVar1) {
+      if (_DAT_80010524/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010524/*SDRAM*/ != 0xffff;
         _DAT_80010524/*SDRAM*/ = iVar1;
       }
@@ -99,21 +99,21 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
       break;
     case 0x29:
       iVar1 = extract_status_bitfield(&param_1->field_0x4,0x2e);
-      if (_DAT_80010518/*SDRAM*/ != iVar1) {
+      if (_DAT_80010518/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010518/*SDRAM*/ != 0xffff;
         _DAT_80010518/*SDRAM*/ = iVar1;
       }
       break;
     case 0x2a:
       iVar1 = extract_status_bitfield(&param_1->field_0x4,8);
-      if (_DAT_80010528/*SDRAM*/ != iVar1) {
+      if (_DAT_80010528/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010528/*SDRAM*/ != 0xffff;
         _DAT_80010528/*SDRAM*/ = iVar1;
       }
       break;
     case 0x2b:
       iVar1 = extract_status_bitfield(&param_1->field_0x4,0x2f);
-      if (_DAT_8001052c/*SDRAM*/ != iVar1) {
+      if (_DAT_8001052c/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_8001052c/*SDRAM*/ != 0xffff;
         _DAT_8001052c/*SDRAM*/ = iVar1;
       }
@@ -125,7 +125,7 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
       }
       else {
         iVar1 = extract_status_bitfield(&param_1->field_0x4,0x31);
-        if (_DAT_80010530/*SDRAM*/ != iVar1) {
+        if (_DAT_80010530/*SDRAM*/ != (uint32_t)iVar1) {
           bVar3 = _DAT_80010530/*SDRAM*/ != 0xffff;
           _DAT_80010530/*SDRAM*/ = iVar1;
           uVar2 = get_or_init_sram_block_105342fe();
@@ -135,7 +135,7 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
       break;
     case 0x2d:
       iVar1 = extract_status_bitfield(&param_1->field_0x4,0x32);
-      if (_DAT_80010540/*SDRAM*/ != iVar1) {
+      if (_DAT_80010540/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010540/*SDRAM*/ != 0xffff;
         _DAT_80010540/*SDRAM*/ = iVar1;
       }
