@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void split_value_and_write_parts(int *param_1,uint8_t param_2,uint32_t param_3)
+void split_value_and_write_parts(cls_10594e70 *_self_p1,uint8_t param_2,uint32_t param_3)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint uVar1;
   uint uVar2;
   int iVar3;

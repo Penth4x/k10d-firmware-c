@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_byte_at_offset_0x42(int *param_1,uint8_t param_2)
+void set_byte_at_offset_0x42(cls_105aaf90 *_self_p1,uint8_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   *(uint8_t *)(*param_1 + 0x42) = param_2;
   return;
 }

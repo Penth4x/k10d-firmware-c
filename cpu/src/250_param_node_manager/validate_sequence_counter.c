@@ -18,22 +18,23 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t validate_sequence_counter(int *param_1)
+uint32_t validate_sequence_counter(cls_105bbbb4 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   uint32_t uVar2;
   
   uVar2 = 1;
   if (DAT_8001090c/*SDRAM*/ == '\0') {
-    initialize_linked_struct_fields(param_1,0x2013);
+    initialize_linked_struct_fields(_self_p1,0x2013);
     uVar2 = 0;
     iVar1 = _DAT_80010908/*SDRAM*/;
   }
   else {
     iVar1 = _DAT_80010908/*SDRAM*/ + 1;
     if (*(int *)(*param_1 + 0xc) != (int)(_DAT_80010908/*SDRAM*/ + 1)) {
-      initialize_linked_struct_fields(param_1,0x2004);
+      initialize_linked_struct_fields(_self_p1,0x2004);
       uVar2 = 0;
       iVar1 = _DAT_80010908/*SDRAM*/;
     }

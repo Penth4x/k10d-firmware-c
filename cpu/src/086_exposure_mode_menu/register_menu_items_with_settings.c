@@ -17,9 +17,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void register_menu_items_with_settings(int *param_1)
+void register_menu_items_with_settings(cls_10597b5c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint uVar1;
   int iVar2;
   int iVar3;

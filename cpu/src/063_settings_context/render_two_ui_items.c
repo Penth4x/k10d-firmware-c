@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void render_two_ui_items(int *param_1)
+void render_two_ui_items(cls_105958e8 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   int iVar2;
   uint32_t uVar3;

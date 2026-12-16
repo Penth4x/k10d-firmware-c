@@ -23,7 +23,7 @@ int cls_105a0df8_new(cls_105a0df8 *param_1,uint32_t *param_2)
     ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a0e20/*ROM*/;
     ((cls_1059e2e0 *)param_1)->field3_0x10 = *param_2;
     ((cls_1059e2e0 *)param_1)->field4_0x14 = param_2[1];
-    store_value_if_valid(param_1,param_2[2]);
+    store_value_if_valid(&param_1->base_1059e2b8,param_2[2]);
   }
   return (int)(cls_1059e2e0 *)param_1;
 }

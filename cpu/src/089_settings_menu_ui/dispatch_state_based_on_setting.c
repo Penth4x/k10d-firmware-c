@@ -17,9 +17,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_state_based_on_setting(int *param_1)
+void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   ushort uVar2;
   char cVar3;

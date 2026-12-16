@@ -59,7 +59,7 @@ uint32_t process_buffer_state_transition_104dfc94(void *param_1)
         if (iVar2 == 0) {
           return 9;
         }
-        iVar2 = advance_state_machine((char *)(*(uint32_t *)((int)param_1 + 0x4c)),
+        iVar2 = advance_state_machine((int *)(*(uint32_t *)((int)param_1 + 0x4c)),
                              *(uint32_t *)((int)param_1 + 0x28));
         if (iVar2 == 0) {
           FUN_104dfafa((int)(param_1), (uint16_t)(0x2009));

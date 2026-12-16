@@ -11,9 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_1059c10c_new(uint32_t *param_1)
+uint32_t * cls_1059c10c_new(cls_1059c10c *_self_p1)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   uint32_t *puVar1;
   int iVar2;
   int iVar3;

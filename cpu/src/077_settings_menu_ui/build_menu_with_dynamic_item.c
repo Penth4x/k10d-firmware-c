@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_menu_with_dynamic_item(int *param_1)
+void build_menu_with_dynamic_item(cls_1059639c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   ushort uVar1;
   uint32_t uVar2;
   short *psVar3;

@@ -17,9 +17,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void render_two_objects_by_setting_103bd7be(int *param_1)
+void render_two_objects_by_setting_103bd7be(cls_10594e70 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   int iVar2;
   uint32_t uVar3;

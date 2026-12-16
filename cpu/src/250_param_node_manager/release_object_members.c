@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_object_members(int *param_1)
+void release_object_members(cls_105bbbb4 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   
   copy_field_and_clear_offset(param_1[3]);
@@ -26,6 +27,6 @@ void release_object_members(int *param_1)
     (((vtbl_entry*)(*(int *)(iVar1 + 0x40)))[5].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0x40)))[5].adj + iVar1);
   }
   zero_struct_fields_104e0e38(param_1[1]);
-  initialize_linked_struct_fields(param_1,0x2001);
+  initialize_linked_struct_fields(_self_p1,0x2001);
   return;
 }

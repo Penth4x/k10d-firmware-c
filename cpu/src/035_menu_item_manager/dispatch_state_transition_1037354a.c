@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-int * dispatch_state_transition_1037354a(int *param_1)
+int * dispatch_state_transition_1037354a(cls_105584bc *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   uint32_t uVar2;
   int *piVar3;

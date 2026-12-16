@@ -21,11 +21,11 @@ uint32_t init_object_with_two_ids_104e2dc6(cls_105bf53c *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  release_object_members((int *)param_1);
-  iVar1 = validate_sequence_counter(param_1);
+  release_object_members(&param_1->base_105bbbb4);
+  iVar1 = validate_sequence_counter(&param_1->base_105bbbb4);
   uVar2 = 9;
   if (iVar1 != 0) {
-    dispatch_virtual_slot_two_104df936(param_1,0x1005,0x28);
+    dispatch_virtual_slot_two_104df936(&param_1->base_105bbbb4,0x1005,0x28);
     param_1->field_0x1c = 0;
     param_1->field_0x20 = 0;
     param_1->field_0x24 = 0;

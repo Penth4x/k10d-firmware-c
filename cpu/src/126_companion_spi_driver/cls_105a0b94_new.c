@@ -37,7 +37,7 @@ int cls_105a0b94_new(cls_105a0b94 *param_1,uint32_t *param_2)
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x38 = param_2[10];
     *(uint16_t *)&((cls_1059e2e0 *)param_1)->field_0x3c = 0;
     ((cls_1059e2e0 *)param_1)->field_0x3e = 0;
-    store_value_if_valid(param_1,param_2[0xb]);
+    store_value_if_valid(&param_1->base_1059e2b8,param_2[0xb]);
     init_object_field_via_helper((int)param_1,*(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x34);
     init_object_field_via_helper((int)param_1,*(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x38);
   }

@@ -38,7 +38,7 @@ int cls_105a023c_new(cls_105a023c *param_1,uint32_t *param_2)
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x24 = param_2[6];
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x28 = param_2[7];
     *(uint8_t *)&((cls_1059e2e0 *)param_1)->field_0x2c = 0;
-    store_value_if_valid(param_1,param_2[4]);
+    store_value_if_valid(&param_1->base_1059e2b8,param_2[4]);
     iVar2 = *(int *)&((cls_1059e2e0 *)param_1)->field5_0x18;
     if (iVar2 == 0) {
       *(uint8_t **)&((cls_1059e2e0 *)param_1)->field5_0x18 =

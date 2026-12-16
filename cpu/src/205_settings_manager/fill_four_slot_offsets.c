@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fill_four_slot_offsets(int *param_1,void *param_2)
+void fill_four_slot_offsets(cls_105b5c34 *_self_p1,void *param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   int iVar3;

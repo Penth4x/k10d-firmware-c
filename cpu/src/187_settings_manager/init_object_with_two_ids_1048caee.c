@@ -19,7 +19,7 @@ void init_object_with_two_ids_1048caee(int param_1)
     uint32_t auStack_14[3];  /* +0x04 */
   } _cfg_18;
   
-  uVar2 = select_buffer_by_index((char *)(*(uint32_t *)(param_1 + 0x1c)));
+  uVar2 = select_buffer_by_index((uint32_t *)(*(uint32_t *)(param_1 + 0x1c)));
   *(uint32_t *)(param_1 + 4) = uVar2;
   *(uint32_t *)(param_1 + 8) = 0;
   *(uint32_t *)(param_1 + 0xc) = 0;

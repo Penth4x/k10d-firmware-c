@@ -11,9 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_1055a304_new(uint32_t *obj)
+uint32_t * cls_1055a304_new(cls_1055a304 *_self_p1)
 
 {
+  uint32_t *obj = (uint32_t *)(void *)_self_p1;
   if ((obj != (uint32_t *)0x0) ||
      (obj = (uint32_t *)heap_alloc((void *)0x84), obj != (uint32_t *)0x0)) {
     cls_1059e128_new(obj);

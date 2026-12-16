@@ -18,9 +18,10 @@
 /* WARNING: Instruction at (ram,0x103f00ee) overlaps instruction at (ram,0x103f00ec)
     */
 
-void build_menu_items_for_mode_103efe12(int *param_1)
+void build_menu_items_for_mode_103efe12(cls_10597b5c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   uint uVar2;
   short sVar3;

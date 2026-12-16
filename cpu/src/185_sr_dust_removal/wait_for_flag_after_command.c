@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * wait_for_flag_after_command(uint32_t *param_1)
+uint32_t * wait_for_flag_after_command(cls_105b3928 *_self_p1)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   char cVar1;
   uint32_t uVar2;
   

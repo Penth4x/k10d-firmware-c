@@ -25,8 +25,8 @@ uint32_t load_system_parameter_entry_10535d4e(cls_10621c08 *param_1)
   uint32_t uVar2;
   uint32_t uVar3;
   
-  release_object_members((int *)param_1);
-  iVar1 = validate_sequence_counter(param_1);
+  release_object_members(&param_1->base_105bbbb4);
+  iVar1 = validate_sequence_counter(&param_1->base_105bbbb4);
   if (iVar1 == 0) {
     uVar2 = 9;
   }
@@ -38,14 +38,14 @@ uint32_t load_system_parameter_entry_10535d4e(cls_10621c08 *param_1)
     }
     else {
       if (iVar1 != 1) {
-        initialize_linked_struct_fields(param_1,0x201d);
+        initialize_linked_struct_fields(&param_1->base_105bbbb4,0x201d);
         return 9;
       }
       uVar3 = 1;
     }
     iVar1 = call_slot_handler_if_index_valid(param_1->field_0x8,uVar2,uVar3);
     if (iVar1 == 0) {
-      initialize_linked_struct_fields(param_1,0x2009);
+      initialize_linked_struct_fields(&param_1->base_105bbbb4,0x2009);
     }
     uVar2 = 1;
   }

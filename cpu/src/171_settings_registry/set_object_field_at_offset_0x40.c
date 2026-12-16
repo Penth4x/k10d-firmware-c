@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_object_field_at_offset_0x40(int *param_1,uint8_t param_2)
+void set_object_field_at_offset_0x40(cls_105aaf90 *_self_p1,uint8_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   *(uint8_t *)(*param_1 + 0x40) = param_2;
   return;
 }

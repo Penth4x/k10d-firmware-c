@@ -54,7 +54,7 @@ void test_item_dispatch_capture(int param_1,uint32_t param_2, uint32_t param_3)
     break;
   case 4:
     uVar2 = test_mode_config_singleton();
-    exposure_cfg_loader(uVar2,(char *)(param_1 + 0x148),5);
+    exposure_cfg_loader(uVar2,(int *)(param_1 + 0x148),5);
     uVar1 = 1;
     *(uint8_t *)(param_1 + 0x6b8) = 1;
     goto LAB_1050ef36;
@@ -68,7 +68,7 @@ void test_item_dispatch_capture(int param_1,uint32_t param_2, uint32_t param_3)
     uVar2 = test_mode_config_singleton();
     uVar5 = 0;
   }
-  exposure_cfg_loader(uVar2,(char *)(param_1 + 0x148),uVar5);
+  exposure_cfg_loader(uVar2,(int *)(param_1 + 0x148),uVar5);
   uVar1 = *(uint8_t *)(param_1 + 0x6b8);
 LAB_1050ef36:
   *(uint8_t *)(param_1 + 0x654) = uVar1;

@@ -21,13 +21,13 @@ int cls_105b7e7c_new(cls_105b7e7c *param_1,int param_2,uint32_t param_3,int para
      (param_1 = (cls_105b7e7c *)heap_alloc((void *)0xc), param_1 != (cls_105b7e7c *)0x0)) {
     cls_105b7e2c_new((cls_105b7e2c *)param_1,10,6);
     ((cls_105b7e2c *)param_1)->field_0x8 = 0x105b7e7c/*ROM*/;
-    insert_element_at_index(param_1,uRam105f9c0a,2,1);
-    set_byte_in_buffer_if_in_range(param_1,0,4);
-    set_byte_in_buffer_if_in_range(param_1,0,5);
-    set_byte_in_buffer_if_in_range(param_1,0,6);
-    set_byte_in_buffer_if_in_range(param_1,*(uint8_t *)(param_2 + 0x105f9bc9/*ROM*/),7);
-    set_byte_in_buffer_if_in_range(param_1,*(uint8_t *)(param_4 + 5),8);
-    set_byte_in_buffer_if_in_range(param_1,0,9);
+    insert_element_at_index(&param_1->base_105b7e2c,uRam105f9c0a,2,1);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,0,4);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,0,5);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,0,6);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,*(uint8_t *)(param_2 + 0x105f9bc9/*ROM*/),7);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,*(uint8_t *)(param_4 + 5),8);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,0,9);
   }
   return (int)param_1;
 }

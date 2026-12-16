@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void destroy_range_of_objects(int *param_1)
+void destroy_range_of_objects(cls_105a5be8 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   struct {
     uint32_t uStack_1c;
     uint32_t uStack_18;

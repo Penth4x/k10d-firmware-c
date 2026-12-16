@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_u32_to_obj_offset_0x43(int *param_1,uint32_t param_2)
+void write_u32_to_obj_offset_0x43(cls_105aaf90 *_self_p1,uint32_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   *(char *)(*param_1 + 0x43) = (char)param_2;
   *(char *)(*param_1 + 0x44) = (char)((uint)param_2 >> 8);
   *(char *)(*param_1 + 0x45) = (char)((uint)param_2 >> 0x10);

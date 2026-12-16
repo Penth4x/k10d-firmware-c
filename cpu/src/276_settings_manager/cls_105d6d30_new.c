@@ -25,7 +25,7 @@ int cls_105d6d30_new(cls_105d6d30 *param_1,uint16_t *param_2,int param_3)
     uVar1 = 2;
     if (2 < (int)uVar2) {
       do {
-        insert_element_at_index(param_1,*param_2,uVar1,0);
+        insert_element_at_index(&param_1->base_105b7e2c,*param_2,uVar1,0);
         uVar1 = uVar1 + 2 & 0xff;
         param_2 = param_2 + 1;
       } while ((int)uVar1 < (int)uVar2);

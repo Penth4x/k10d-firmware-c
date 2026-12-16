@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void register_and_configure_menu_item_103ffe78(int *param_1,int param_2)
+void register_and_configure_menu_item_103ffe78(cls_105983cc *_self_p1,int param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   vfn_menu_rect_t pcVar2;
   int iVar3;

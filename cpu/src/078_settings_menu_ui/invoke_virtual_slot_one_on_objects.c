@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_one_on_objects(int *param_1,int param_2)
+void invoke_virtual_slot_one_on_objects(cls_1059656c *_self_p1,int param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   

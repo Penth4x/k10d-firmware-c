@@ -24,8 +24,8 @@ uint32_t process_event_and_update_state_104e2142(cls_105be63c *param_1)
   uint32_t uVar3;
   int iVar4;
   
-  release_object_members((int *)param_1);
-  iVar2 = validate_sequence_counter(param_1);
+  release_object_members(&param_1->base_105bbbb4);
+  iVar2 = validate_sequence_counter(&param_1->base_105bbbb4);
   if (iVar2 == 0) {
     uVar3 = 9;
   }
@@ -34,12 +34,12 @@ uint32_t process_event_and_update_state_104e2142(cls_105be63c *param_1)
     iVar4 = param_1->field_0x10;
     iVar2 = dispatch_param_by_index_104e4d00(param_1->field_0x8,uVar3,param_1->field_0x18);
     if (iVar2 == 0) {
-      initialize_linked_struct_fields(param_1,0x2009);
+      initialize_linked_struct_fields(&param_1->base_105bbbb4,0x2009);
       uVar3 = 9;
     }
     else {
       *(uint32_t *)(param_1->field_0x4 + 0x34) = 4;
-      dispatch_virtual_slot_two_104df936(param_1,0x1009,*(int *)((int)param_1->field_0x18 + 0x2c0) + 0xc);
+      dispatch_virtual_slot_two_104df936(&param_1->base_105bbbb4,0x1009,*(int *)((int)param_1->field_0x18 + 0x2c0) + 0xc);
       *(uint32_t *)(iVar4 + 0x28) = uVar3;
       sVar1 = *(short *)((int)param_1->field_0x18 + 700);
       advance_state_machine((int *)(param_1->field_0x1c),(int)(uVar3));

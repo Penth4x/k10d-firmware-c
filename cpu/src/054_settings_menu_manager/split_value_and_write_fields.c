@@ -19,9 +19,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void split_value_and_write_fields(int *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+void split_value_and_write_fields(cls_10594f8c *_self_p1,uint32_t param_2,uint32_t param_3,int param_4)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint uVar1;
   uint uVar2;
   int iVar3;

@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_5_104e18cc(int *param_1,uint32_t param_2)
+void invoke_virtual_slot_5_104e18cc(cls_10621600 *_self_p1,uint32_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   
   iVar1 = *(int *)param_1[1];

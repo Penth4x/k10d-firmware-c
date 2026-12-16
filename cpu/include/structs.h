@@ -4,6 +4,31 @@
 #include <stddef.h>
 
 /* === Pure 4-byte interface base classes (vtable-only, stock heap_alloc(4)) === */
+typedef struct cls_1059e2b8 {
+  uint32_t field_0x0;
+  uint32_t field_0x4;
+} cls_1059e2b8;
+_Static_assert(sizeof(cls_1059e2b8) == 0x8, "cls_1059e2b8 size");
+
+typedef struct cls_105b7e2c {
+  uint32_t field_0x0;
+  uint8_t field_0x4;
+  uint8_t field_0x5;
+  uint8_t _pad_0x6[0x2];
+  uint32_t field_0x8;
+} cls_105b7e2c;
+_Static_assert(sizeof(cls_105b7e2c) == 0xc, "cls_105b7e2c size");
+
+typedef struct cls_105bbbb4 {
+  uint32_t field_0x0;
+  uint32_t field_0x4;
+  uint32_t field_0x8;
+  uint32_t field_0xc;
+  uint32_t field_0x10;
+  uint32_t field_0x14;
+} cls_105bbbb4;
+_Static_assert(sizeof(cls_105bbbb4) == 0x18, "cls_105bbbb4 size");
+
 typedef struct cls_1059e100 {
   uint32_t field_0x0;
 } cls_1059e100;
@@ -3806,8 +3831,13 @@ _Static_assert(offsetof(cls_1059a294, base_1059e478) == 0x0, "cls_1059a294.base_
 _Static_assert(sizeof(cls_1059a294) == 0x18, "cls_1059a294 size");
 
 typedef struct cls_1059be70 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0x4];
   uint32_t field_0x10;
@@ -3898,6 +3928,7 @@ typedef struct cls_1059be70 {
   uint32_t field_0xd8;
   uint32_t field_0xdc;
 } cls_1059be70;
+_Static_assert(offsetof(cls_1059be70, base_1059e2b8) == 0, "cls_1059be70.base_1059e2b8 offset");
 
 typedef struct cls_1059c10c {
   uint32_t field_0x0;
@@ -4469,10 +4500,6 @@ typedef struct cls_1059e2a8 {
   uint32_t field_0x14;
 } cls_1059e2a8;
 
-typedef struct cls_1059e2b8 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-} cls_1059e2b8;
 
 typedef struct cls_1059e2e0 {
   uint8_t _pad_0x0[0x4];
@@ -5326,14 +5353,20 @@ typedef struct cls_105a020c {
 } cls_105a020c;
 
 typedef struct cls_105a023c {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0x10];
   uint8_t field_0x1c;
   uint8_t _pad_0x1d[0x3];
   uint8_t _tail[0xd];
 } cls_105a023c;
+_Static_assert(offsetof(cls_105a023c, base_1059e2b8) == 0, "cls_105a023c.base_1059e2b8 offset");
 
 typedef struct cls_105a0468 {
   uint32_t field_0x0;
@@ -5394,8 +5427,13 @@ typedef struct cls_105a0468 {
 } cls_105a0468;
 
 typedef struct cls_105a04cc {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0xc];
   uint32_t field_0x18;
@@ -5403,10 +5441,16 @@ typedef struct cls_105a04cc {
   uint32_t field_0x20;
   uint32_t field_0x24;
 } cls_105a04cc;
+_Static_assert(offsetof(cls_105a04cc, base_1059e2b8) == 0, "cls_105a04cc.base_1059e2b8 offset");
 
 typedef struct cls_105a05a0 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0xc];
   uint32_t field_0x18;
@@ -5414,6 +5458,7 @@ typedef struct cls_105a05a0 {
   uint32_t field_0x20;
   uint32_t field_0x24;
 } cls_105a05a0;
+_Static_assert(offsetof(cls_105a05a0, base_1059e2b8) == 0, "cls_105a05a0.base_1059e2b8 offset");
 
 typedef struct cls_105a0648 {
   uint8_t _pad_0x0[0x4];
@@ -5513,14 +5558,20 @@ typedef struct cls_105a0978 {
 } cls_105a0978;
 
 typedef struct cls_105a09fc {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0x48];
   uint32_t field_0x54;
   uint8_t _pad_0x58[0x4];
   uint32_t field_0x5c;
 } cls_105a09fc;
+_Static_assert(offsetof(cls_105a09fc, base_1059e2b8) == 0, "cls_105a09fc.base_1059e2b8 offset");
 
 typedef struct cls_105a0a54 {
   uint32_t field_0x0;
@@ -5546,11 +5597,17 @@ typedef struct cls_105a0a54 {
 } cls_105a0a54;
 
 typedef struct cls_105a0a84 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x35];
 } cls_105a0a84;
+_Static_assert(offsetof(cls_105a0a84, base_1059e2b8) == 0, "cls_105a0a84.base_1059e2b8 offset");
 
 typedef struct cls_105a0adc {
   uint32_t field_0x0;
@@ -5559,11 +5616,17 @@ typedef struct cls_105a0adc {
 } cls_105a0adc;
 
 typedef struct cls_105a0b0c {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x26];
 } cls_105a0b0c;
+_Static_assert(offsetof(cls_105a0b0c, base_1059e2b8) == 0, "cls_105a0b0c.base_1059e2b8 offset");
 
 typedef struct cls_105a0b64 {
   uint32_t field_0x0;
@@ -5574,13 +5637,19 @@ typedef struct cls_105a0b64 {
 } cls_105a0b64;
 
 typedef struct cls_105a0b94 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0x20];
   uint32_t field_0x2c;
   uint8_t _tail[0xf];
 } cls_105a0b94;
+_Static_assert(offsetof(cls_105a0b94, base_1059e2b8) == 0, "cls_105a0b94.base_1059e2b8 offset");
 
 typedef struct cls_105a0bec {
   uint32_t field_0x0;
@@ -5589,11 +5658,17 @@ typedef struct cls_105a0bec {
 } cls_105a0bec;
 
 typedef struct cls_105a0c1c {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a0c1c;
+_Static_assert(offsetof(cls_105a0c1c, base_1059e2b8) == 0, "cls_105a0c1c.base_1059e2b8 offset");
 
 typedef struct cls_105a0c74 {
   uint32_t field_0x0;
@@ -5602,11 +5677,17 @@ typedef struct cls_105a0c74 {
 } cls_105a0c74;
 
 typedef struct cls_105a0cd0 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x28];
 } cls_105a0cd0;
+_Static_assert(offsetof(cls_105a0cd0, base_1059e2b8) == 0, "cls_105a0cd0.base_1059e2b8 offset");
 
 typedef struct cls_105a0d28 {
   uint32_t field_0x0;
@@ -5618,14 +5699,20 @@ typedef struct cls_105a0d28 {
 } cls_105a0d28;
 
 typedef struct cls_105a0d5c {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0x8];
   uint32_t field_0x14;
   uint32_t field_0x18;
   uint8_t _tail[0xc];
 } cls_105a0d5c;
+_Static_assert(offsetof(cls_105a0d5c, base_1059e2b8) == 0, "cls_105a0d5c.base_1059e2b8 offset");
 
 typedef struct cls_105a0db4 {
   uint32_t field_0x0;
@@ -5634,11 +5721,17 @@ typedef struct cls_105a0db4 {
 } cls_105a0db4;
 
 typedef struct cls_105a0df8 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0xc];
 } cls_105a0df8;
+_Static_assert(offsetof(cls_105a0df8, base_1059e2b8) == 0, "cls_105a0df8.base_1059e2b8 offset");
 
 typedef struct cls_105a0e48 {
   uint32_t field_0x0;
@@ -5652,8 +5745,13 @@ typedef struct cls_105a0e78 {
 } cls_105a0e78;
 
 typedef struct cls_105a0f08 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0xc];
   uint32_t field_0x18;
@@ -5669,6 +5767,7 @@ typedef struct cls_105a0f08 {
   uint8_t field_0x84;
   uint8_t _pad_0x85[0x3];
 } cls_105a0f08;
+_Static_assert(offsetof(cls_105a0f08, base_1059e2b8) == 0, "cls_105a0f08.base_1059e2b8 offset");
 
 typedef struct cls_105a0f58 {
   uint32_t field_0x0;
@@ -5677,11 +5776,17 @@ typedef struct cls_105a0f58 {
 } cls_105a0f58;
 
 typedef struct cls_105a13c8 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x4];
 } cls_105a13c8;
+_Static_assert(offsetof(cls_105a13c8, base_1059e2b8) == 0, "cls_105a13c8.base_1059e2b8 offset");
 
 typedef struct cls_105a1418 {
   uint32_t field_0x0;
@@ -5690,11 +5795,17 @@ typedef struct cls_105a1418 {
 } cls_105a1418;
 
 typedef struct cls_105a1648 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x2a];
 } cls_105a1648;
+_Static_assert(offsetof(cls_105a1648, base_1059e2b8) == 0, "cls_105a1648.base_1059e2b8 offset");
 
 typedef struct cls_105a1698 {
   uint32_t field_0x0;
@@ -5877,11 +5988,17 @@ typedef struct cls_105a1a84 {
 } cls_105a1a84;
 
 typedef struct cls_105a1bec {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a1bec;
+_Static_assert(offsetof(cls_105a1bec, base_1059e2b8) == 0, "cls_105a1bec.base_1059e2b8 offset");
 
 typedef struct cls_105a1c3c {
   uint32_t field_0x0;
@@ -5890,71 +6007,130 @@ typedef struct cls_105a1c3c {
 } cls_105a1c3c;
 
 typedef struct cls_105a1e3c {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a1e3c;
+_Static_assert(offsetof(cls_105a1e3c, base_1059e2b8) == 0, "cls_105a1e3c.base_1059e2b8 offset");
 
 typedef struct cls_105a1f0c {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a1f0c;
+_Static_assert(offsetof(cls_105a1f0c, base_1059e2b8) == 0, "cls_105a1f0c.base_1059e2b8 offset");
 
 typedef struct cls_105a2010 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a2010;
+_Static_assert(offsetof(cls_105a2010, base_1059e2b8) == 0, "cls_105a2010.base_1059e2b8 offset");
 
 typedef struct cls_105a20cc {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a20cc;
+_Static_assert(offsetof(cls_105a20cc, base_1059e2b8) == 0, "cls_105a20cc.base_1059e2b8 offset");
 
 typedef struct cls_105a2260 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a2260;
+_Static_assert(offsetof(cls_105a2260, base_1059e2b8) == 0, "cls_105a2260.base_1059e2b8 offset");
 
 typedef struct cls_105a22e4 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a22e4;
+_Static_assert(offsetof(cls_105a22e4, base_1059e2b8) == 0, "cls_105a22e4.base_1059e2b8 offset");
 
 typedef struct cls_105a2388 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a2388;
+_Static_assert(offsetof(cls_105a2388, base_1059e2b8) == 0, "cls_105a2388.base_1059e2b8 offset");
 
 typedef struct cls_105a2450 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a2450;
+_Static_assert(offsetof(cls_105a2450, base_1059e2b8) == 0, "cls_105a2450.base_1059e2b8 offset");
 
 typedef struct cls_105a2524 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x10];
 } cls_105a2524;
+_Static_assert(offsetof(cls_105a2524, base_1059e2b8) == 0, "cls_105a2524.base_1059e2b8 offset");
 
 typedef struct cls_105a2728 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _pad_0xc[0x8];
   uint32_t field_0x14;
@@ -5964,13 +6140,20 @@ typedef struct cls_105a2728 {
   uint32_t field_0x4c;
   uint8_t _tail[0x34];
 } cls_105a2728;
+_Static_assert(offsetof(cls_105a2728, base_1059e2b8) == 0, "cls_105a2728.base_1059e2b8 offset");
 
 typedef struct cls_105a27a8 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x78];
 } cls_105a27a8;
+_Static_assert(offsetof(cls_105a27a8, base_1059e2b8) == 0, "cls_105a27a8.base_1059e2b8 offset");
 
 typedef struct cls_105a2820 {
   uint8_t _pad_0x0[0x4];
@@ -5991,25 +6174,43 @@ typedef struct cls_105a28b4 {
 } cls_105a28b4;
 
 typedef struct cls_105a2928 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x78];
 } cls_105a2928;
+_Static_assert(offsetof(cls_105a2928, base_1059e2b8) == 0, "cls_105a2928.base_1059e2b8 offset");
 
 typedef struct cls_105a29b4 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x78];
 } cls_105a29b4;
+_Static_assert(offsetof(cls_105a29b4, base_1059e2b8) == 0, "cls_105a29b4.base_1059e2b8 offset");
 
 typedef struct cls_105a2a34 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
+  union {
+    cls_1059e2b8 base_1059e2b8;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint32_t field_0x4;
+    };
+  };
   uint32_t field_0x8;
   uint8_t _tail[0x78];
 } cls_105a2a34;
+_Static_assert(offsetof(cls_105a2a34, base_1059e2b8) == 0, "cls_105a2a34.base_1059e2b8 offset");
 
 
 typedef struct cls_105a2ab0 {
@@ -8520,39 +8721,62 @@ typedef struct cls_105b7da4 {
 } cls_105b7da4;
 
 typedef struct cls_105b7dfc {
-  uint8_t _pad_0x0[0x4];
-  uint8_t field_0x4;
-  uint8_t _pad_0x5[0x3];
-  uint32_t field_0x8;
+  union {
+    cls_105b7e2c base_105b7e2c;
+    struct {
+    uint8_t _pad_0x0[0x4];
+    uint8_t field_0x4;
+    uint8_t _pad_0x5[0x3];
+    uint32_t field_0x8;
+    };
+  };
 } cls_105b7dfc;
+_Static_assert(offsetof(cls_105b7dfc, base_105b7e2c) == 0, "cls_105b7dfc.base_105b7e2c offset");
 
 typedef struct cls_105b7e14 {
-  uint8_t _pad_0x0[0x8];
-  uint32_t field_0x8;
+  union {
+    cls_105b7e2c base_105b7e2c;
+    struct {
+    uint8_t _pad_0x0[0x8];
+    uint32_t field_0x8;
+    };
+  };
 } cls_105b7e14;
+_Static_assert(offsetof(cls_105b7e14, base_105b7e2c) == 0, "cls_105b7e14.base_105b7e2c offset");
 
-typedef struct cls_105b7e2c {
-  uint32_t field_0x0;
-  uint8_t field_0x4;
-  uint8_t field_0x5;
-  uint8_t _pad_0x6[0x2];
-  uint32_t field_0x8;
-} cls_105b7e2c;
 
 typedef struct cls_105b7e7c {
-  uint8_t _pad_0x0[0x8];
-  uint32_t field_0x8;
+  union {
+    cls_105b7e2c base_105b7e2c;
+    struct {
+    uint8_t _pad_0x0[0x8];
+    uint32_t field_0x8;
+    };
+  };
 } cls_105b7e7c;
+_Static_assert(offsetof(cls_105b7e7c, base_105b7e2c) == 0, "cls_105b7e7c.base_105b7e2c offset");
 
 typedef struct cls_105b7e94 {
-  uint8_t _pad_0x0[0x8];
-  uint32_t field_0x8;
+  union {
+    cls_105b7e2c base_105b7e2c;
+    struct {
+    uint8_t _pad_0x0[0x8];
+    uint32_t field_0x8;
+    };
+  };
 } cls_105b7e94;
+_Static_assert(offsetof(cls_105b7e94, base_105b7e2c) == 0, "cls_105b7e94.base_105b7e2c offset");
 
 typedef struct cls_105b7eac {
-  uint8_t _pad_0x0[0x8];
-  uint32_t field_0x8;
+  union {
+    cls_105b7e2c base_105b7e2c;
+    struct {
+    uint8_t _pad_0x0[0x8];
+    uint32_t field_0x8;
+    };
+  };
 } cls_105b7eac;
+_Static_assert(offsetof(cls_105b7eac, base_105b7e2c) == 0, "cls_105b7eac.base_105b7e2c offset");
 
 
 typedef struct cls_105b7f08 {
@@ -9192,21 +9416,19 @@ _Static_assert(offsetof(cls_105bb69c, base_1059e87c) == 0x0, "cls_105bb69c.base_
 _Static_assert(sizeof(cls_105bb69c) == 0x10, "cls_105bb69c size");
 
 typedef struct cls_105bb920 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint8_t _pad_0x8[0xc];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint8_t _pad_0x8[0xc];
+    uint32_t field_0x14;
+    };
+  };
   uint32_t field_0x18;
 } cls_105bb920;
+_Static_assert(offsetof(cls_105bb920, base_105bbbb4) == 0, "cls_105bb920.base_105bbbb4 offset");
 
-typedef struct cls_105bbbb4 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint32_t field_0xc;
-  uint32_t field_0x10;
-  uint32_t field_0x14;
-} cls_105bbbb4;
 
 typedef struct cls_105bbeb0 {
   uint32_t field_0x0;
@@ -9317,20 +9539,32 @@ typedef struct cls_105bd140 {
 } cls_105bd140;
 
 typedef struct cls_105bd454 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint8_t _pad_0x8[0x8];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint8_t _pad_0x8[0x8];
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
 } cls_105bd454;
+_Static_assert(offsetof(cls_105bd454, base_105bbbb4) == 0, "cls_105bd454.base_105bbbb4 offset");
 
 typedef struct cls_105bd6c8 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint8_t _pad_0x8[0x8];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint8_t _pad_0x8[0x8];
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
 } cls_105bd6c8;
+_Static_assert(offsetof(cls_105bd6c8, base_105bbbb4) == 0, "cls_105bd6c8.base_105bbbb4 offset");
 
 typedef struct cls_105bd93c {
   uint32_t field_0x0;
@@ -9339,11 +9573,17 @@ typedef struct cls_105bd93c {
 } cls_105bd93c;
 
 typedef struct cls_105bdba0 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint8_t _pad_0x8[0xc];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint8_t _pad_0x8[0xc];
+    uint32_t field_0x14;
+    };
+  };
 } cls_105bdba0;
+_Static_assert(offsetof(cls_105bdba0, base_105bbbb4) == 0, "cls_105bdba0.base_105bbbb4 offset");
 
 typedef struct cls_105bde1c {
   uint8_t _pad_0x0[0x8];
@@ -9358,71 +9598,118 @@ typedef struct cls_105bde1c {
 } cls_105bde1c;
 
 typedef struct cls_105be0a0 {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0xc];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0xc];
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
 } cls_105be0a0;
+_Static_assert(offsetof(cls_105be0a0, base_105bbbb4) == 0, "cls_105be0a0.base_105bbbb4 offset");
 
 typedef struct cls_105be3a8 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x8];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint32_t field_0x8;
+    uint8_t _pad_0xc[0x8];
+    uint32_t field_0x14;
+    };
+  };
 } cls_105be3a8;
+_Static_assert(offsetof(cls_105be3a8, base_105bbbb4) == 0, "cls_105be3a8.base_105bbbb4 offset");
 
 typedef struct cls_105be63c {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x4];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint32_t field_0x8;
+    uint8_t _pad_0xc[0x4];
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
   uint32_t field_0x18;
   uint32_t field_0x1c;
 } cls_105be63c;
+_Static_assert(offsetof(cls_105be63c, base_105bbbb4) == 0, "cls_105be63c.base_105bbbb4 offset");
 
 typedef struct cls_105be9a0 {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0x4];
-  uint32_t field_0x8;
-  uint32_t field_0xc;
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0x4];
+    uint32_t field_0x8;
+    uint32_t field_0xc;
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
 } cls_105be9a0;
+_Static_assert(offsetof(cls_105be9a0, base_105bbbb4) == 0, "cls_105be9a0.base_105bbbb4 offset");
 
 typedef struct cls_105bec34 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint8_t _pad_0x8[0xc];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint8_t _pad_0x8[0xc];
+    uint32_t field_0x14;
+    };
+  };
   uint32_t field_0x18;
   uint32_t field_0x1c;
 } cls_105bec34;
+_Static_assert(offsetof(cls_105bec34, base_105bbbb4) == 0, "cls_105bec34.base_105bbbb4 offset");
 
 typedef struct cls_105befcc {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x4];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint32_t field_0x4;
+    uint32_t field_0x8;
+    uint8_t _pad_0xc[0x4];
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
   uint32_t field_0x18;
 } cls_105befcc;
+_Static_assert(offsetof(cls_105befcc, base_105bbbb4) == 0, "cls_105befcc.base_105bbbb4 offset");
 
 typedef struct cls_105bf240 {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0x10];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0x10];
+    uint32_t field_0x14;
+    };
+  };
 } cls_105bf240;
+_Static_assert(offsetof(cls_105bf240, base_105bbbb4) == 0, "cls_105bf240.base_105bbbb4 offset");
 
 typedef struct cls_105bf53c {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0x4];
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x8];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0x4];
+    uint32_t field_0x8;
+    uint8_t _pad_0xc[0x8];
+    uint32_t field_0x14;
+    };
+  };
   uint32_t field_0x18;
   uint32_t field_0x1c;
   uint32_t field_0x20;
@@ -9433,16 +9720,23 @@ typedef struct cls_105bf53c {
   uint32_t field_0x34;
   uint32_t field_0x38;
 } cls_105bf53c;
+_Static_assert(offsetof(cls_105bf53c, base_105bbbb4) == 0, "cls_105bf53c.base_105bbbb4 offset");
 
 typedef struct cls_105bf838 {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0x4];
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x4];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0x4];
+    uint32_t field_0x8;
+    uint8_t _pad_0xc[0x4];
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
   uint32_t field_0x18;
 } cls_105bf838;
+_Static_assert(offsetof(cls_105bf838, base_105bbbb4) == 0, "cls_105bf838.base_105bbbb4 offset");
 
 typedef struct cls_105bfd6c {
   uint32_t field_0x0;
@@ -9613,11 +9907,17 @@ typedef struct cls_105c2120 {
 } cls_105c2120;
 
 typedef struct cls_105c23c4 {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0x10];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0x10];
+    uint32_t field_0x14;
+    };
+  };
   uint32_t field_0x18;
 } cls_105c23c4;
+_Static_assert(offsetof(cls_105c23c4, base_105bbbb4) == 0, "cls_105c23c4.base_105bbbb4 offset");
 
 typedef struct cls_105c26f0 {
   uint32_t field_0x0;
@@ -10549,11 +10849,17 @@ typedef struct cls_105d6ce0 {
 } cls_105d6ce0;
 
 typedef struct cls_105d6d30 {
-  uint32_t field_0x0;
-  uint8_t field_0x4;
-  uint8_t _pad_4_field_0x4[3];
-  uint32_t field_0x8;
+  union {
+    cls_105b7e2c base_105b7e2c;
+    struct {
+    uint32_t field_0x0;
+    uint8_t field_0x4;
+    uint8_t _pad_4_field_0x4[3];
+    uint32_t field_0x8;
+    };
+  };
 } cls_105d6d30;
+_Static_assert(offsetof(cls_105d6d30, base_105b7e2c) == 0, "cls_105d6d30.base_105b7e2c offset");
 
 typedef struct cls_105d6d48 {
   union { cls_1059e458 base_1059e458; uint32_t field_0x0; };
@@ -10910,11 +11216,17 @@ _Static_assert(offsetof(cls_105f9bb0, base_1059e478) == 0x0, "cls_105f9bb0.base_
 _Static_assert(sizeof(cls_105f9bb0) == 0x10, "cls_105f9bb0 size");
 
 typedef struct cls_105f9e98 {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0xc];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0xc];
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    };
+  };
 } cls_105f9e98;
+_Static_assert(offsetof(cls_105f9e98, base_105bbbb4) == 0, "cls_105f9e98.base_105bbbb4 offset");
 
 typedef struct cls_105fa6ac {
   union { cls_105b7ee0 base_105b7ee0; uint32_t field_0x0; };
@@ -11173,18 +11485,30 @@ typedef struct cls_10621600 {
 } cls_10621600;
 
 typedef struct cls_1062190c {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0x10];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0x10];
+    uint32_t field_0x14;
+    };
+  };
 } cls_1062190c;
+_Static_assert(offsetof(cls_1062190c, base_105bbbb4) == 0, "cls_1062190c.base_105bbbb4 offset");
 
 typedef struct cls_10621c08 {
-  uint32_t field_0x0;
-  uint8_t _pad_0x4[0x4];
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x8];
-  uint32_t field_0x14;
+  union {
+    cls_105bbbb4 base_105bbbb4;
+    struct {
+    uint32_t field_0x0;
+    uint8_t _pad_0x4[0x4];
+    uint32_t field_0x8;
+    uint8_t _pad_0xc[0x8];
+    uint32_t field_0x14;
+    };
+  };
 } cls_10621c08;
+_Static_assert(offsetof(cls_10621c08, base_105bbbb4) == 0, "cls_10621c08.base_105bbbb4 offset");
 
 typedef struct cls_10621c28 {
   uint32_t field_0x0;

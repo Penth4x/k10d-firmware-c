@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_eleven_bytes(int *param_1,int param_2)
+void copy_eleven_bytes(cls_105aaf90 *_self_p1,int param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   

@@ -18,9 +18,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_menu_with_setting_items(int *param_1)
+void build_menu_with_setting_items(cls_10597b5c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   uint uVar2;
   uint32_t uVar3;

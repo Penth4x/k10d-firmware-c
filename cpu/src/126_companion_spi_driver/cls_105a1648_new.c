@@ -45,7 +45,7 @@ int cls_105a1648_new(cls_105a1648 *param_1)
     pvVar3 = (void *)get_or_init_sram_buffer_104277bc();
     uVar4 = read_table_entry_field(pvVar3,0xb0);
     ((cls_1059e2e0 *)param_1)->field3_0x10 = uVar4;
-    store_value_if_valid(param_1,0xb1);
+    store_value_if_valid(&param_1->base_1059e2b8,0xb1);
   }
   return (int)(cls_1059e2e0 *)param_1;
 }

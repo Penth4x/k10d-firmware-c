@@ -20,8 +20,8 @@ uint32_t init_object_with_status_check(cls_105bd454 *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  release_object_members((int *)param_1);
-  iVar1 = validate_sequence_counter((int *)param_1);
+  release_object_members(&param_1->base_105bbbb4);
+  iVar1 = validate_sequence_counter(&param_1->base_105bbbb4);
   if (iVar1 == 0) {
     uVar2 = 9;
   }

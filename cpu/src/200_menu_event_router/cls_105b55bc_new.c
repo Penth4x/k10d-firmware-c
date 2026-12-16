@@ -11,9 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_105b55bc_new(uint32_t *param_1,uint32_t param_2)
+uint32_t * cls_105b55bc_new(cls_105b55bc *_self_p1,uint32_t param_2)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x20), param_1 != (uint32_t *)0x0)) {
     cls_1059e478_new(param_1);

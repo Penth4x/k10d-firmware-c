@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_object_field_0x24(int *param_1,uint8_t param_2)
+void set_object_field_0x24(cls_105aaf78 *_self_p1,uint8_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   *(uint8_t *)(*param_1 + 0x24) = param_2;
   return;
 }

@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * wait_for_flag_at_offset_0x31_104870fa(uint32_t *param_1)
+uint32_t * wait_for_flag_at_offset_0x31_104870fa(cls_105b2f68 *_self_p1)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   char cVar1;
   
   *(uint8_t *)((int)param_1 + 0x31) = 0;

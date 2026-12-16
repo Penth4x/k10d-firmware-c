@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_object_fields_and_dispatch(int *param_1,uint32_t param_2)
+void update_object_fields_and_dispatch(cls_10597c80 *_self_p1,uint32_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   ushort uVar2;
   char cVar3;

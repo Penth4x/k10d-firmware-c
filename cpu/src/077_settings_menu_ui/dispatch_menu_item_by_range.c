@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_menu_item_by_range(int *param_1)
+void dispatch_menu_item_by_range(cls_1059639c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   int iVar2;
   uint32_t uVar3;

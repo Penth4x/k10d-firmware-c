@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_linked_struct_fields(int *param_1,uint16_t param_2)
+void initialize_linked_struct_fields(cls_105bbbb4 *_self_p1,uint16_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   if (param_1[1] != 0) {
     *(uint32_t *)(param_1[1] + 0xc) = 0xc;
     *(uint16_t *)(param_1[1] + 0x10) = param_2;

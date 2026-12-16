@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_ev_offset_and_dispatch(int *param_1)
+void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   ushort uVar2;
   char cVar3;

@@ -347,7 +347,7 @@ LAB_104e9cc0:
   default:
     goto code_r0x104e9e44;
   }
-  write_two_words_to_struct_10513bca((char *)(param_1 + 0x3c),iVar8,0x13,0);
+  write_two_words_to_struct_10513bca((uint16_t *)(param_1 + 0x3c),iVar8,0x13,0);
 code_r0x104e9e44:
 LAB_104e9e46:
   if ((((param_3 != 0xb) && (param_3 != 0xc)) && (param_3 != 0)) && (param_3 != 1)) {

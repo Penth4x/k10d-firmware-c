@@ -22,14 +22,14 @@ int cls_105b7dfc_new(cls_105b7dfc *param_1,char param_2,uint32_t param_3,int par
     cls_105b7e2c_new((cls_105b7e2c *)param_1,
                      (uint)(byte)(*(char *)(param_7 + 0x10) + '\t' + *(char *)(param_8 + 0x10)),2);
     param_1->field_0x8 = 0x105b7dfc/*ROM*/;
-    set_byte_in_buffer_if_in_range(param_1,9,0);
-    insert_element_at_index(param_1,param_1->field_0x4,2,1);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,9,0);
+    insert_element_at_index(&param_1->base_105b7e2c,param_1->field_0x4,2,1);
     if (param_4 != 0) {
-      set_byte_in_buffer_if_in_range(param_1,7,1);
+      set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,7,1);
     }
-    set_byte_in_buffer_if_in_range(param_1,*(uint8_t *)(param_7 + 5),4);
-    set_byte_in_buffer_if_in_range(param_1,param_2 + '\x01',5);
-    set_byte_in_buffer_if_in_range(param_1,param_3,6);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,*(uint8_t *)(param_7 + 5),4);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,param_2 + '\x01',5);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,param_3,6);
     uVar1 = 0xc0;
     if (*(char *)(param_5 + 0x105f9c01/*ROM*/) == '\0') {
       uVar1 = 0x80;
@@ -37,8 +37,8 @@ int cls_105b7dfc_new(cls_105b7dfc *param_1,char param_2,uint32_t param_3,int par
     if (*(char *)(param_5 + 0x105f9c03/*ROM*/) != '\0') {
       uVar1 = uVar1 | 0x20;
     }
-    set_byte_in_buffer_if_in_range(param_1,uVar1,7);
-    set_byte_in_buffer_if_in_range(param_1,(int)(*(ushort *)(param_5 * 2 + 0x105f9c06/*ROM*/) + 2) >> 1 & 0xff,8);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,uVar1,7);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,(int)(*(ushort *)(param_5 * 2 + 0x105f9c06/*ROM*/) + 2) >> 1 & 0xff,8);
     uVar1 = iterate_and_dispatch_byte_records((int *)param_1,param_7,9);
     iterate_and_dispatch_byte_records((int *)param_1,param_8,uVar1);
   }

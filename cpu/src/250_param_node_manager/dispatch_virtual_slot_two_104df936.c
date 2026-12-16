@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_slot_two_104df936(int *param_1,uint16_t param_2,uint32_t param_3)
+void dispatch_virtual_slot_two_104df936(cls_105bbbb4 *_self_p1,uint16_t param_2,uint32_t param_3)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   
   iVar1 = *(int *)(param_1[4] + 0x40);
