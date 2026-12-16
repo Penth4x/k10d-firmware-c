@@ -22,9 +22,10 @@ void poll_and_transmit_sensor_data(int param_1)
   uint8_t *puVar2;
   uintptr_t sp;
   uint8_t *puVar3;
+  uint16_t *puVar3_h;
   /* stock frame offsets 0xa0..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_a0[8];
+    uint32_t auStack_a0[2];
     uint8_t pad_0_[48];
     uint8_t auStack_68[80];
   } frame_;
@@ -33,40 +34,42 @@ void poll_and_transmit_sensor_data(int param_1)
     cls_105a6b4c cStack_10;  /* +0x08 */
   } _cfg_18;
   
-  puVar3 = frame_.auStack_a0;
+  puVar3 = (uint8_t *)frame_.auStack_a0;
+  
+  puVar3_h = (uint16_t *)frame_.auStack_a0;
   *(volatile uint8_t *)(param_1 + 0x12) = 0;
   forward_event_to_subobject(param_1,1);
   cls_105a6cb4_new(&_cfg_18.cStack_18);
   cls_105a6b4c_new(&_cfg_18.cStack_10);
   check_kernel_call_success_10459fea(0x100);
   puVar2 = &DAT_105a9614/*ROM*/;
-  *(uint16_t *)(puVar3 + 2) = 3;
-  *(uint16_t *)(puVar3 + 6) = 0xff;
-  sr_dma_command(param_1,2,6,&DAT_105a9614/*ROM*/,*(uint16_t *)(puVar3 + 2),*(uint16_t *)(puVar3 + 6));
+  puVar3_h[1] = 3;
+  puVar3_h[3] = 0xff;
+  sr_dma_command(param_1,2,6,&DAT_105a9614/*ROM*/,puVar3_h[1],puVar3_h[3]);
   if (*(volatile uint8_t *)(param_1 + 0x12) == 0) {
     do {
       copy_four_bytes_from_offset(*(int *)(param_1 + 0x30),&_cfg_18.cStack_18);
       copy_three_bytes_from_offset(*(int *)(param_1 + 0x30),&_cfg_18.cStack_10);
       pvVar1 = (void *)read_pair_from_object(&_cfg_18.cStack_18,0);
       format_string_to_buffer_10545140(frame_.auStack_68,&DAT_105a9624/*ROM*/,pvVar1,puVar2);
-      *(uint16_t *)(puVar3 + 2) = 7;
-      *(uint16_t *)(puVar3 + 6) = 0xff;
+      puVar3_h[1] = 7;
+      puVar3_h[3] = 0xff;
       puVar2 = frame_.auStack_68;
-      sr_dma_command(param_1,4,2,frame_.auStack_68,*(uint16_t *)(puVar3 + 2),*(uint16_t *)(puVar3 + 6))
+      sr_dma_command(param_1,4,2,frame_.auStack_68,puVar3_h[1],puVar3_h[3])
       ;
       pvVar1 = (void *)read_pair_from_object(&_cfg_18.cStack_18,1);
       format_string_to_buffer_10545140(frame_.auStack_68,&DAT_105a9638/*ROM*/,pvVar1,puVar2);
-      *(uint16_t *)(puVar3 + 2) = 7;
-      *(uint16_t *)(puVar3 + 6) = 0xff;
+      puVar3_h[1] = 7;
+      puVar3_h[3] = 0xff;
       puVar2 = frame_.auStack_68;
-      sr_dma_command(param_1,5,2,frame_.auStack_68,*(uint16_t *)(puVar3 + 2),*(uint16_t *)(puVar3 + 6))
+      sr_dma_command(param_1,5,2,frame_.auStack_68,puVar3_h[1],puVar3_h[3])
       ;
       pvVar1 = (void *)read_two_byte_field(&_cfg_18.cStack_10);
       format_string_to_buffer_10545140(frame_.auStack_68,&DAT_105a964c/*ROM*/,pvVar1,puVar2);
-      *(uint16_t *)(puVar3 + 2) = 7;
-      *(uint16_t *)(puVar3 + 6) = 0xff;
+      puVar3_h[1] = 7;
+      puVar3_h[3] = 0xff;
       puVar2 = frame_.auStack_68;
-      sr_dma_command(param_1,7,2,frame_.auStack_68,*(uint16_t *)(puVar3 + 2),*(uint16_t *)(puVar3 + 6))
+      sr_dma_command(param_1,7,2,frame_.auStack_68,puVar3_h[1],puVar3_h[3])
       ;
       check_kernel_call_success_10459fea(0x80);
     } while (*(volatile uint8_t *)(param_1 + 0x12) == 0);

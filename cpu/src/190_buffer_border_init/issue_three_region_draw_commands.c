@@ -25,13 +25,15 @@ void issue_three_region_draw_commands(cls_105b3e68 *param_1)
   int iVar14;
   uintptr_t sp;
   uint8_t *puVar15;
+  uint16_t *puVar15_h;
   /* stock frame offsets 0x34..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_34[8];
+    uint32_t auStack_34[2];
     uint8_t pad_0_[16];
     int iStack_1c;
   } frame_;
-  puVar15 = frame_.auStack_34;
+  puVar15 = (uint8_t *)frame_.auStack_34;
+  puVar15_h = (uint16_t *)frame_.auStack_34;
   iVar11 = get_sensor_singleton();
   iVar14 = *(int *)(iVar11 + 4);
   iVar11 = (uint)(ushort)param_1->field_0x24 * 3;
@@ -58,29 +60,29 @@ void issue_three_region_draw_commands(cls_105b3e68 *param_1)
   iVar1 = ((int)uVar10 >> 1) * iVar8;
   iVar9 = (int)(uint)uVar2 >> 1;
   uVar4 = param_1->field_0x26;
-  *(uint16_t *)(puVar15 + 2) = param_1->field_0x28;
-  *(ushort *)(puVar15 + 6) = uVar3;
+  puVar15_h[1] = param_1->field_0x28;
+  puVar15_h[3] = uVar3;
   init_object_with_two_ids_1048f478(iVar14,uVar10 * uVar3 + iVar11 + (uint)uVar2,(ushort)bVar5,uVar4,
-               *(uint16_t *)(puVar15 + 2),*(uint16_t *)(puVar15 + 6));
+               puVar15_h[1],puVar15_h[3]);
   uVar2 = param_1->field_0x26;
   uVar3 = param_1->field_0x14;
-  *(short *)(puVar15 + 2) = (short)((int)(uint)(ushort)param_1->field_0x28 >> 1);
-  *(short *)(puVar15 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar15_h)[1] = (short)((int)(uint)(ushort)param_1->field_0x28 >> 1);
+  ((int16_t *)puVar15_h)[3] = (short)((int)(uint)uVar3 >> 1);
   init_object_with_two_ids_1048f478(iVar14,iVar13 + iVar1 + iVar9,(ushort)bVar6,(short)((int)(uint)uVar2 >> 1),
-               *(uint16_t *)(puVar15 + 2),*(uint16_t *)(puVar15 + 6));
+               puVar15_h[1],puVar15_h[3]);
   uVar2 = param_1->field_0x26;
   uVar3 = param_1->field_0x14;
-  *(short *)(puVar15 + 2) = (short)((int)(uint)(ushort)param_1->field_0x28 >> 1);
-  *(short *)(puVar15 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar15_h)[1] = (short)((int)(uint)(ushort)param_1->field_0x28 >> 1);
+  ((int16_t *)puVar15_h)[3] = (short)((int)(uint)uVar3 >> 1);
   init_object_with_two_ids_1048f478(iVar14,iVar1 + iVar12 + iVar9,(ushort)bVar7,(short)((int)(uint)uVar2 >> 1),
-               *(uint16_t *)(puVar15 + 2),*(uint16_t *)(puVar15 + 6));
+               puVar15_h[1],puVar15_h[3]);
   if (param_1->field_0x18 != '\0') {
     uVar2 = param_1->field_0x26;
     uVar3 = param_1->field_0x14;
-    *(uint16_t *)(puVar15 + 2) = param_1->field_0x28;
-    *(short *)(puVar15 + 6) = (short)((int)(uint)uVar3 >> 1);
+    puVar15_h[1] = param_1->field_0x28;
+    ((int16_t *)puVar15_h)[3] = (short)((int)(uint)uVar3 >> 1);
     init_object_with_two_ids_1048f478(iVar14,uVar10 * iVar8 + frame_.iStack_1c + iVar9,0xee,(short)((int)(uint)uVar2 >> 1),
-                 *(uint16_t *)(puVar15 + 2),*(uint16_t *)(puVar15 + 6));
+                 puVar15_h[1],puVar15_h[3]);
   }
   return;
 }

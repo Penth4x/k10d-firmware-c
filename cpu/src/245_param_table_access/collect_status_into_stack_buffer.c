@@ -30,9 +30,12 @@ uint32_t collect_status_into_stack_buffer(int param_1,uint32_t param_2)
   int iVar10;
   uintptr_t sp;
   uint8_t *puVar11;
-  uint8_t auStack_50 [28];
+  uint32_t *puVar11_w;
+  uint32_t auStack_50[7];
   
-  puVar11 = auStack_50;
+  puVar11 = (uint8_t *)auStack_50;
+  
+  puVar11_w = (uint32_t *)auStack_50;
   iVar10 = param_1 + 0x1990;
   iVar1 = FUN_104d5a14(FUN_104d8aec((int)(iVar10)));
   iVar9 = *(int *)(param_1 + 0x2b14);
@@ -44,15 +47,15 @@ uint32_t collect_status_into_stack_buffer(int param_1,uint32_t param_2)
   uVar7 = FUN_104d5e94(FUN_104d8b22((int)(iVar10)));
   uVar8 = FUN_104d8afc((int)(iVar10));
   puVar11[3] = iVar1 == 2;
-  *(uint32_t *)(puVar11 + 0x18) = uVar8;
-  *(uint32_t *)(puVar11 + 4) = uVar3;
-  *(uint32_t *)(puVar11 + 8) = uVar4;
-  *(uint32_t *)(puVar11 + 0xc) = uVar5;
-  *(uint32_t *)(puVar11 + 0x10) = uVar6;
-  *(uint32_t *)(puVar11 + 0x14) = uVar7;
-  uVar2 = configure_object_with_seven_params_104d6aea(param_1,param_2,iVar9,uVar2,puVar11[3],*(void **)(puVar11 + 4),
-                       *(uint32_t *)(puVar11 + 8),*(uint32_t *)(puVar11 + 0xc),
-                       *(uint32_t *)(puVar11 + 0x10),*(uint32_t *)(puVar11 + 0x14),
-                       *(uint32_t *)(puVar11 + 0x18));
+  puVar11_w[6] = uVar8;
+  puVar11_w[1] = uVar3;
+  puVar11_w[2] = uVar4;
+  puVar11_w[3] = uVar5;
+  puVar11_w[4] = uVar6;
+  puVar11_w[5] = uVar7;
+  uVar2 = configure_object_with_seven_params_104d6aea(param_1,param_2,iVar9,uVar2,puVar11[3],((void * *)puVar11_w)[1],
+                       puVar11_w[2],puVar11_w[3],
+                       puVar11_w[4],puVar11_w[5],
+                       puVar11_w[6]);
   return uVar2;
 }

@@ -31,7 +31,8 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   uint32_t *puVar10;
   uintptr_t sp;
   uint8_t *puVar11;
-  uint8_t auStack_78 [4];
+  uint16_t *puVar11_h;
+  uint32_t auStack_78[1];
   struct {   /* stock frame layout: the callee reads past auStack_40 */
     uint32_t auStack_40[4];
     uint16_t uStack_30;
@@ -43,7 +44,9 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   uint16_t uVar5;
   uint16_t extraout_r4;
   
-  puVar11 = auStack_78;
+  puVar11 = (uint8_t *)auStack_78;
+  
+  puVar11_h = (uint16_t *)auStack_78;
   uVar6 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
   uVar7 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));
   puVar10 = (uint32_t *)(param_3 + 0x1c);
@@ -100,8 +103,8 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_24.uStack_c = 0;
     uVar6 = *(uint32_t *)(param_1 + 0x4c);
     _cfg_24.uStack_10 = uVar5;
-    *(ushort *)(puVar11 + 2) = (ushort)DAT_105b94e2[0]/*ROM*/;
-    forward_event_with_payload(uVar6,&_cfg_24.uStack_24,(ushort)bVar1,(ushort)bVar2,*(uint16_t *)(puVar11 + 2));
+    puVar11_h[1] = (ushort)DAT_105b94e2[0]/*ROM*/;
+    forward_event_with_payload(uVar6,&_cfg_24.uStack_24,(ushort)bVar1,(ushort)bVar2,puVar11_h[1]);
     _cfg_40.auStack_40[1] = *(uint32_t *)(param_2 + 0x20);
     _cfg_40.auStack_40[2] = *(uint32_t *)(param_2 + 0x24);
     _cfg_40.auStack_40[3] = *(uint32_t *)(param_2 + 0x28);

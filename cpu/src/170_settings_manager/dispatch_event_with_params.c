@@ -27,13 +27,19 @@ uint32_t dispatch_event_with_params(cls_105aaebc *param_1,uint32_t param_2)
   uint32_t uVar5;
   uintptr_t sp;
   uint8_t *puVar6;
-  uint8_t auStack_34 [12];
+  uint16_t *puVar6_h;
+  uint32_t *puVar6_w;
+  uint32_t auStack_34[3];
   struct {   /* stock frame layout: SP-0x1c .. SP-0x8 (0x14 bytes) */
     uint32_t uStack_1c;  /* +0x00 */
     uint8_t auStack_18[16];  /* +0x04 */
   } _cfg_1c;
   
-  puVar6 = auStack_34;
+  puVar6 = (uint8_t *)auStack_34;
+  
+  puVar6_h = (uint16_t *)auStack_34;
+  
+  puVar6_w = (uint32_t *)auStack_34;
   alloc_and_store_pointer(&_cfg_1c.uStack_1c,(void *)0x0);
   _cfg_1c.uStack_1c = param_2;
   copy_or_zero_buffer(&_cfg_1c.uStack_1c,0);
@@ -42,11 +48,11 @@ uint32_t dispatch_event_with_params(cls_105aaebc *param_1,uint32_t param_2)
   uVar1 = param_1->field_0x12.w;
   iVar4 = param_1->field_0x14;
   iVar3 = param_1->field_0x18;
-  *(uint16_t *)(puVar6 + 2) = param_1->field_0x10.w;
-  *(int *)(puVar6 + 4) = iVar4;
-  *(int *)(puVar6 + 8) = iVar3;
-  init_struct_with_two_subblocks(_cfg_1c.auStack_18,1,uVar2,(uint)uVar1,*(uint16_t *)(puVar6 + 2),*(int *)(puVar6 + 4),
-               *(int *)(puVar6 + 8));
+  puVar6_h[1] = param_1->field_0x10.w;
+  ((int *)puVar6_w)[1] = iVar4;
+  ((int *)puVar6_w)[2] = iVar3;
+  init_struct_with_two_subblocks(_cfg_1c.auStack_18,1,uVar2,(uint)uVar1,puVar6_h[1],((int *)puVar6_w)[1],
+               ((int *)puVar6_w)[2]);
   FUN_1047f3fa((int *)(&_cfg_1c.uStack_1c), (uint)(0), (int)(_cfg_1c.auStack_18));
   FUN_1047f3fa((int *)(&_cfg_1c.uStack_1c), (uint)(1), (int)(0));
   FUN_1047f3fa((int *)(&_cfg_1c.uStack_1c), (uint)(2), (int)(0));

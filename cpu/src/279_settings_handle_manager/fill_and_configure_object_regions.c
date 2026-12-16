@@ -34,9 +34,12 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
   byte *pbVar12;
   uintptr_t sp;
   uint8_t *puVar13;
-  uint8_t auStackY_28[8];   /* grown: written through an alias up to +8 */
+  uint16_t *puVar13_h;
+  uint32_t auStackY_28[2];   /* grown: written through an alias up to +8 */
   
-  puVar13 = auStackY_28;
+  puVar13 = (uint8_t *)auStackY_28;
+  
+  puVar13_h = (uint16_t *)auStackY_28;
   if (param_1->field_0x4 != 0) {
     dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)param_1->field_0x0,(uint)(ushort)param_1->field_0x2,
                  0x1e0,0xa8,0);
@@ -66,46 +69,46 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
     }
     uVar11 = param_1->field_0x0;
     uVar9 = param_1->field_0x2;
-    *(uint16_t *)(puVar13 + 2) = 4;
-    *(uint16_t *)(puVar13 + 6) = 8;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)uVar9,0x1e0,*(uint16_t *)(puVar13 + 2),
-                 *(uint16_t *)(puVar13 + 6));
+    puVar13_h[1] = 4;
+    puVar13_h[3] = 8;
+    dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)uVar9,0x1e0,puVar13_h[1],
+                 puVar13_h[3]);
     sVar1 = param_1->field_0x2;
     uVar11 = param_1->field_0x0;
-    *(uint16_t *)(puVar13 + 2) = 4;
-    *(uint16_t *)(puVar13 + 6) = 8;
+    puVar13_h[1] = 4;
+    puVar13_h[3] = 8;
     dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)(ushort)(sVar1 + 0xa4),0x1e0,
-                 *(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6));
+                 puVar13_h[1],puVar13_h[3]);
     uVar11 = param_1->field_0x0;
     uVar9 = param_1->field_0x2;
-    *(uint16_t *)(puVar13 + 2) = 0xa8;
-    *(uint16_t *)(puVar13 + 6) = 6;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)uVar9,8,*(uint16_t *)(puVar13 + 2),
-                 *(uint16_t *)(puVar13 + 6));
+    puVar13_h[1] = 0xa8;
+    puVar13_h[3] = 6;
+    dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)uVar9,8,puVar13_h[1],
+                 puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     uVar11 = param_1->field_0x2;
-    *(uint16_t *)(puVar13 + 2) = 0xa8;
-    *(uint16_t *)(puVar13 + 6) = 4;
+    puVar13_h[1] = 0xa8;
+    puVar13_h[3] = 4;
     dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0x1d8),(uint)uVar11,8,
-                 *(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6));
+                 puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
-    *(uint16_t *)(puVar13 + 2) = 0xa0;
-    *(uint16_t *)(puVar13 + 6) = 0;
+    puVar13_h[1] = 0xa0;
+    puVar13_h[3] = 0;
     dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0x78),(uint)(ushort)(sVar2 + 4),2,
-                 *(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6));
+                 puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
-    *(uint16_t *)(puVar13 + 2) = 0xa0;
-    *(uint16_t *)(puVar13 + 6) = 0;
+    puVar13_h[1] = 0xa0;
+    puVar13_h[3] = 0;
     dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0xf0),(uint)(ushort)(sVar2 + 4),2,
-                 *(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6));
+                 puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
-    *(uint16_t *)(puVar13 + 2) = 0xa0;
-    *(uint16_t *)(puVar13 + 6) = 0;
+    puVar13_h[1] = 0xa0;
+    puVar13_h[3] = 0;
     dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0x168),(uint)(ushort)(sVar2 + 4),2,
-                 *(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6));
+                 puVar13_h[1],puVar13_h[3]);
     uVar6 = (uint)*(ushort *)((int)*(uint32_t **)&param_1->field_0x24 + 6);
     pbVar12 = (byte *)**(uint32_t **)&param_1->field_0x24;
     iVar7 = 0;
@@ -120,10 +123,10 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
         }
         sVar1 = param_1->field_0x2;
         uVar3 = param_1->field_0x2c;
-        *(ushort *)(puVar13 + 2) = uVar9;
-        *(uint16_t *)(puVar13 + 6) = uVar3;
+        puVar13_h[1] = uVar9;
+        puVar13_h[3] = uVar3;
         dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)(ushort)((sVar1 - uVar9) + 0xa0),2,
-                     *(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6));
+                     puVar13_h[1],puVar13_h[3]);
         uVar11 = uVar11 + 1;
         iVar7 = iVar7 + 1;
       } while (iVar7 < (int)uVar6);

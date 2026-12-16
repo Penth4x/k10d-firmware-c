@@ -27,14 +27,16 @@ int * sibling_item_register(int *param_1,uint32_t param_2,uint32_t param_3,void 
   int iVar5;
   uintptr_t sp;
   uint8_t *puVar6;
+  uint16_t *puVar6_h;
   /* stock frame offsets 0x8c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_8c[12];
+    uint32_t auStack_8c[3];
     uint8_t pad_0_[36];
     uint8_t auStack_5c[83];
     uint8_t uStack_9;
   } frame_;
-  puVar6 = frame_.auStack_8c;
+  puVar6 = (uint8_t *)frame_.auStack_8c;
+  puVar6_h = (uint16_t *)frame_.auStack_8c;
   uVar2 = param_1[0x11];
   cVar4 = read_byte_at_offset_0x50_104894f0((int)param_1);
   heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
@@ -67,92 +69,92 @@ int * sibling_item_register(int *param_1,uint32_t param_2,uint32_t param_3,void 
     }
   }
 LAB_104892a0:
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,2,0,&DAT_105b36d8/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,2,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,3,0,&DAT_105b36d8/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,3,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,4,0,&DAT_105b36d8/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,4,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,5,0,&DAT_105b36d8/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,5,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,6,0,&DAT_105b36d8/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,6,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,uVar2 & 0xffff,0,&DAT_105b36dc/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,uVar2 & 0xffff,0,&DAT_105b36dc/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0xd;
-  build_and_dispatch_draw_params((int)param_1,1,7,&DAT_105b36e0/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
+  build_and_dispatch_draw_params((int)param_1,1,7,&DAT_105b36e0/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
   iVar5 = uVar2 * 2;
   uVar1 = *(uint16_t *)(DAT_105b2df0/*ROM*/ + iVar5);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = uVar1;
+  puVar6_h[1] = 7;
+  puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,2,2,&DAT_105b36f0/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
+  build_and_dispatch_draw_params((int)param_1,2,2,&DAT_105b36f0/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e04/*ROM*/ + iVar5);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = uVar1;
+  puVar6_h[1] = 7;
+  puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,3,2,&DAT_105b3708/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
+  build_and_dispatch_draw_params((int)param_1,3,2,&DAT_105b3708/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e18/*ROM*/ + iVar5);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = uVar1;
+  puVar6_h[1] = 7;
+  puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,4,2,&DAT_105b3720/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
+  build_and_dispatch_draw_params((int)param_1,4,2,&DAT_105b3720/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e2c/*ROM*/ + iVar5);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = uVar1;
+  puVar6_h[1] = 7;
+  puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,5,2,&DAT_105b3738/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
+  build_and_dispatch_draw_params((int)param_1,5,2,&DAT_105b3738/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e40/*ROM*/ + iVar5);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = uVar1;
+  puVar6_h[1] = 7;
+  puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,6,2,&DAT_105b3750/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 1;
+  build_and_dispatch_draw_params((int)param_1,6,2,&DAT_105b3750/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 1;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,8,2,&DAT_105b3768/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,8,2,&DAT_105b3768/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,8,8,&DAT_105b3770/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 1;
+  build_and_dispatch_draw_params((int)param_1,8,8,&DAT_105b3770/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 1;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,8,0x12,&DAT_105b3778/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
-  *(uint16_t *)(puVar6 + 2) = 7;
-  *(uint16_t *)(puVar6 + 6) = 0xff;
+  build_and_dispatch_draw_params((int)param_1,8,0x12,&DAT_105b3778/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
+  puVar6_h[1] = 7;
+  puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,8,0x16,&DAT_105b3780/*ROM*/,*(uint16_t *)(puVar6 + 2),
-               *(uint16_t *)(puVar6 + 6),puVar6[0xb]);
+  build_and_dispatch_draw_params((int)param_1,8,0x16,&DAT_105b3780/*ROM*/,puVar6_h[1],
+               puVar6_h[3],puVar6[0xb]);
   clear_flag_at_offset_0x50_104894f6(param_1);
   heap_free_if_flagged(&frame_.uStack_9,2);
   return param_1;

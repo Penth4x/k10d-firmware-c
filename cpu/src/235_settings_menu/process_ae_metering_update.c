@@ -57,13 +57,19 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
   uint32_t *puVar9;
   uintptr_t sp;
   uint8_t *puVar10;
+  uint16_t *puVar10_h;
+  uint32_t *puVar10_w;
   bool bVar11;
   uint64_t uVar12;
   uint64_t uVar13;
-  uint8_t auStack_d4 [40];
+  uint32_t auStack_d4[10];
   uint uStack_9c;
   
-  puVar10 = auStack_d4;
+  puVar10 = (uint8_t *)auStack_d4;
+  
+  puVar10_h = (uint16_t *)auStack_d4;
+  
+  puVar10_w = (uint32_t *)auStack_d4;
   copy_large_struct((uint32_t *)(param_4 + 0x34),(uint32_t *)(param_3 + 0x34));
   *(uint32_t *)(param_4 + 0x18) = *(uint32_t *)(param_3 + 0x18);
   *(uint8_t *)(param_1 + 0x219) = 0;
@@ -150,23 +156,23 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     _cfg_58.auStack_1c[4] = 0;
     _cfg_58.auStack_1c[0] = (uVar7 & 0xffff) / 2;
     uVar4 = *(uint32_t *)(param_1 + 0x4c);
-    *(short *)(puVar10 + 2) = (short)(((uVar3 & 0xfffe) << 8) / (uVar6 & 0xffff));
+    ((int16_t *)puVar10_h)[1] = (short)(((uVar3 & 0xfffe) << 8) / (uVar6 & 0xffff));
     *(uint **)(puVar10 + 4) = &_cfg_58.uStack_20;
     *(uint **)(puVar10 + 8) = _cfg_58.auStack_1c;
     *(uint **)(puVar10 + 0xc) = _cfg_58.auStack_1c + 1;
     *(uint **)(puVar10 + 0x10) = _cfg_58.auStack_1c + 2;
     *(uint **)(puVar10 + 0x14) = _cfg_58.auStack_1c + 3;
     *(uint **)(puVar10 + 0x18) = _cfg_58.auStack_1c + 4;
-    *(ushort *)(puVar10 + 0x1e) = (ushort)DAT_105b94e0[0]/*ROM*/;
-    *(ushort *)(puVar10 + 0x22) = (ushort)DAT_105b94e1[0]/*ROM*/;
-    *(ushort *)(puVar10 + 0x26) = (ushort)DAT_105b94e2[0]/*ROM*/;
+    puVar10_h[15] = (ushort)DAT_105b94e0[0]/*ROM*/;
+    puVar10_h[17] = (ushort)DAT_105b94e1[0]/*ROM*/;
+    puVar10_h[19] = (ushort)DAT_105b94e2[0]/*ROM*/;
     iVar1 = compute_six_fixed_point_values(uVar4,&_cfg_58.uStack_58,&_cfg_58.uStack_3c,
                          (short)(((uVar8 & 0xfffe) << 8) / (uVar5 & 0xffff)),
-                         *(uint16_t *)(puVar10 + 2),*(int **)(puVar10 + 4),*(int **)(puVar10 + 8),
-                         *(int **)(puVar10 + 0xc),*(int **)(puVar10 + 0x10),
-                         *(int **)(puVar10 + 0x14),*(int **)(puVar10 + 0x18),
-                         *(uint16_t *)(puVar10 + 0x1e),*(uint16_t *)(puVar10 + 0x22),
-                         *(uint16_t *)(puVar10 + 0x26));
+                         puVar10_h[1],((int * *)puVar10_w)[1],((int * *)puVar10_w)[2],
+                         ((int * *)puVar10_w)[3],((int * *)puVar10_w)[4],
+                         ((int * *)puVar10_w)[5],((int * *)puVar10_w)[6],
+                         puVar10_h[15],puVar10_h[17],
+                         puVar10_h[19]);
     *(bool *)(param_4 + 0x210) = iVar1 != 0;
   }
   return iVar1;

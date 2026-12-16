@@ -31,7 +31,8 @@ bool compare_two_read_buffers(int param_1,void *param_2)
   void *pvVar7;
   uintptr_t sp;
   uint8_t *puVar8;
-  uint8_t auStackY_cc[8];   /* grown: written through an alias up to +8 */
+  uint16_t *puVar8_h;
+  uint32_t auStackY_cc[2];   /* grown: written through an alias up to +8 */
   uint8_t auStack_88 [80];
   struct {   /* stock frame layout: the callee reads past uStack_38 */
     uint32_t uStack_38;
@@ -42,7 +43,9 @@ bool compare_two_read_buffers(int param_1,void *param_2)
     uint32_t uStack_c;
   } _cfg_38;
   
-  puVar8 = auStackY_cc;
+  puVar8 = (uint8_t *)auStackY_cc;
+  
+  puVar8_h = (uint16_t *)auStackY_cc;
   _cfg_38.uStack_34 = 0;
   _cfg_38.uStack_38 = 0;
   _cfg_38.iStack_30 = 0;
@@ -89,23 +92,23 @@ bool compare_two_read_buffers(int param_1,void *param_2)
         pvVar7 = (void *)0x0;
         do {
           format_string_to_buffer_10545140(auStack_88,(char *)0x105a9560/*ROM*/,pvVar7,puVar5);
-          *(uint16_t *)(puVar8 + 2) = 7;
-          *(uint16_t *)(puVar8 + 6) = 0xff;
+          puVar8_h[1] = 7;
+          puVar8_h[3] = 0xff;
           puVar5 = auStack_88;
-          sr_dma_command(param_1,3,1,auStack_88,*(uint16_t *)(puVar8 + 2),
-                         *(uint16_t *)(puVar8 + 6));
+          sr_dma_command(param_1,3,1,auStack_88,puVar8_h[1],
+                         puVar8_h[3]);
           if (*(char *)((int)pvVar7 + iVar1) != *(char *)((int)pvVar7 + iVar3)) {
             format_string_to_buffer_10545140(auStack_88,(char *)0x105a9574/*ROM*/,pvVar7,puVar5);
-            *(uint16_t *)(puVar8 + 2) = 7;
-            *(uint16_t *)(puVar8 + 6) = 0xff;
-            sr_dma_command(param_1,4,1,auStack_88,*(uint16_t *)(puVar8 + 2),
-                           *(uint16_t *)(puVar8 + 6));
+            puVar8_h[1] = 7;
+            puVar8_h[3] = 0xff;
+            sr_dma_command(param_1,4,1,auStack_88,puVar8_h[1],
+                           puVar8_h[3]);
             format_string_to_buffer_10545140(auStack_88,(char *)0x105a9588/*ROM*/,(char *)(uint)*(byte *)((int)pvVar7 + iVar3),
                          (char *)(uint)*(byte *)((int)pvVar7 + iVar1));
-            *(uint16_t *)(puVar8 + 2) = 7;
-            *(uint16_t *)(puVar8 + 6) = 0xff;
-            sr_dma_command(param_1,5,1,auStack_88,*(uint16_t *)(puVar8 + 2),
-                           *(uint16_t *)(puVar8 + 6));
+            puVar8_h[1] = 7;
+            puVar8_h[3] = 0xff;
+            sr_dma_command(param_1,5,1,auStack_88,puVar8_h[1],
+                           puVar8_h[3]);
             bVar4 = false;
             break;
           }
@@ -115,19 +118,19 @@ bool compare_two_read_buffers(int param_1,void *param_2)
       }
       else {
         format_string_to_buffer_10545140(auStack_88,(char *)0x105a959c/*ROM*/,(void *)0x800,puVar5);
-        *(uint16_t *)(puVar8 + 2) = 4;
-        *(uint16_t *)(puVar8 + 6) = 7;
-        sr_dma_command(param_1,5,3,auStack_88,*(uint16_t *)(puVar8 + 2),
-                       *(uint16_t *)(puVar8 + 6));
+        puVar8_h[1] = 4;
+        puVar8_h[3] = 7;
+        sr_dma_command(param_1,5,3,auStack_88,puVar8_h[1],
+                       puVar8_h[3]);
       }
       heap_free_2((cls_105c0074 *)iVar1);
       heap_free_2((void *)puVar2);
       reset_subobject_at_offset_0x2c_104706b2(param_1);
       if (bVar4 != false) {
-        *(uint16_t *)(puVar8 + 2) = 0;
-        *(uint16_t *)(puVar8 + 6) = 0xff;
-        sr_dma_command(param_1,4,5,(void*)(0x105a95b4/*ROM*/),*(uint16_t *)(puVar8 + 2),
-                       *(uint16_t *)(puVar8 + 6));
+        puVar8_h[1] = 0;
+        puVar8_h[3] = 0xff;
+        sr_dma_command(param_1,4,5,(void*)(0x105a95b4/*ROM*/),puVar8_h[1],
+                       puVar8_h[3]);
       }
     }
   }

@@ -28,7 +28,8 @@ int read_card_data_in_chunks(int param_1,void *param_2)
   int iVar6;
   uintptr_t sp;
   uint8_t *puVar7;
-  uint8_t auStack_3c [8];
+  uint16_t *puVar7_h;
+  uint32_t auStack_3c[2];
   struct {   /* stock frame layout: the callee reads past iStack_18 */
     int iStack_18;
     uint16_t uStack_14;
@@ -37,7 +38,9 @@ int read_card_data_in_chunks(int param_1,void *param_2)
     uint32_t uStack_c;
   } _cfg_18;
   
-  puVar7 = auStack_3c;
+  puVar7 = (uint8_t *)auStack_3c;
+  
+  puVar7_h = (uint16_t *)auStack_3c;
   _cfg_18.iStack_18 = 0;
   _cfg_18.uStack_14 = 0;
   _cfg_18.iStack_10 = 0;
@@ -71,9 +74,9 @@ LAB_1046ef52:
     reset_subobject_at_offset_0x2c_104706b2(param_1);
   }
   if (iVar1 == 0) {
-    *(uint16_t *)(puVar7 + 2) = 7;
-    *(uint16_t *)(puVar7 + 6) = 0xff;
-    sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),*(uint16_t *)(puVar7 + 2),*(uint16_t *)(puVar7 + 6)
+    puVar7_h[1] = 7;
+    puVar7_h[3] = 0xff;
+    sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),puVar7_h[1],puVar7_h[3]
                   );
   }
   return iVar1;

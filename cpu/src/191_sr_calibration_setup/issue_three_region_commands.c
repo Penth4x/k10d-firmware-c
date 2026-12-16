@@ -30,9 +30,12 @@ void issue_three_region_commands(ushort *param_1)
   uint32_t *puVar19;
   uintptr_t sp;
   uint8_t *puVar20;
-  uint8_t auStack_40 [12];
+  uint16_t *puVar20_h;
+  uint32_t auStack_40[3];
   
-  puVar20 = auStack_40;
+  puVar20 = (uint8_t *)auStack_40;
+  
+  puVar20_h = (uint16_t *)auStack_40;
   iVar15 = get_sensor_singleton();
   iVar15 = *(int *)(iVar15 + 4);
   puVar19 = *(uint32_t **)(param_1 + 0x12);
@@ -59,31 +62,31 @@ void issue_three_region_commands(ushort *param_1)
   uVar2 = *param_1;
   iVar1 = ((int)uVar14 >> 1) * iVar13;
   iVar11 = (int)(uint)uVar2 >> 1;
-  *(ushort *)(puVar20 + 2) = uVar4;
-  *(ushort *)(puVar20 + 6) = uVar3;
-  *(ushort *)(puVar20 + 10) = uVar5;
-  dispatch_virtual_method_one(iVar15,uVar8,uVar14 * uVar5 + iVar12 + (uint)uVar2,uVar3,*(uint16_t *)(puVar20 + 2)
-               ,*(uint16_t *)(puVar20 + 6),*(uint16_t *)(puVar20 + 10));
+  puVar20_h[1] = uVar4;
+  puVar20_h[3] = uVar3;
+  puVar20_h[5] = uVar5;
+  dispatch_virtual_method_one(iVar15,uVar8,uVar14 * uVar5 + iVar12 + (uint)uVar2,uVar3,puVar20_h[1]
+               ,puVar20_h[3],puVar20_h[5]);
   uVar7 = (uint16_t)((int)(uint)uVar3 >> 1);
   uVar3 = param_1[10];
   uVar6 = (uint16_t)((int)(uint)uVar4 >> 1);
-  *(uint16_t *)(puVar20 + 2) = uVar6;
-  *(uint16_t *)(puVar20 + 6) = uVar7;
-  *(short *)(puVar20 + 10) = (short)((int)(uint)uVar3 >> 1);
-  dispatch_virtual_method_one(iVar15,uVar9,iVar17 + iVar1 + iVar11,uVar7,*(uint16_t *)(puVar20 + 2),
-               *(uint16_t *)(puVar20 + 6),*(uint16_t *)(puVar20 + 10));
+  puVar20_h[1] = uVar6;
+  puVar20_h[3] = uVar7;
+  ((int16_t *)puVar20_h)[5] = (short)((int)(uint)uVar3 >> 1);
+  dispatch_virtual_method_one(iVar15,uVar9,iVar17 + iVar1 + iVar11,uVar7,puVar20_h[1],
+               puVar20_h[3],puVar20_h[5]);
   uVar3 = param_1[10];
-  *(uint16_t *)(puVar20 + 2) = uVar6;
-  *(uint16_t *)(puVar20 + 6) = uVar7;
-  *(short *)(puVar20 + 10) = (short)((int)(uint)uVar3 >> 1);
-  dispatch_virtual_method_one(iVar15,uVar10,iVar1 + iVar16 + iVar11,uVar7,*(uint16_t *)(puVar20 + 2),
-               *(uint16_t *)(puVar20 + 6),*(uint16_t *)(puVar20 + 10));
+  puVar20_h[1] = uVar6;
+  puVar20_h[3] = uVar7;
+  ((int16_t *)puVar20_h)[5] = (short)((int)(uint)uVar3 >> 1);
+  dispatch_virtual_method_one(iVar15,uVar10,iVar1 + iVar16 + iVar11,uVar7,puVar20_h[1],
+               puVar20_h[3],puVar20_h[5]);
   if (*(char *)(param_1 + 0xc) != '\0') {
     uVar3 = param_1[10];
-    *(ushort *)(puVar20 + 2) = uVar4;
-    *(short *)(puVar20 + 6) = (short)((int)(uint)uVar3 >> 1);
-    init_object_with_two_ids_1048f478(iVar15,uVar14 * iVar13 + iVar18 + iVar11,0xee,uVar7,*(uint16_t *)(puVar20 + 2),
-                 *(uint16_t *)(puVar20 + 6));
+    puVar20_h[1] = uVar4;
+    ((int16_t *)puVar20_h)[3] = (short)((int)(uint)uVar3 >> 1);
+    init_object_with_two_ids_1048f478(iVar15,uVar14 * iVar13 + iVar18 + iVar11,0xee,uVar7,puVar20_h[1],
+                 puVar20_h[3]);
   }
   return;
 }

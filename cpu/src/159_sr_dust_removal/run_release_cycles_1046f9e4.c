@@ -27,11 +27,14 @@ void run_release_cycles_1046f9e4(int param_1,uint8_t *param_2,int param_3,uint8_
   void *pvVar7;
   uintptr_t sp;
   uint8_t *puVar8;
-  uint8_t auStack_84 [8];
+  uint16_t *puVar8_h;
+  uint32_t auStack_84[2];
   uint8_t auStack_60 [80];
   cls_105a6eac cStack_10;
   
-  puVar8 = auStack_84;
+  puVar8 = (uint8_t *)auStack_84;
+  
+  puVar8_h = (uint16_t *)auStack_84;
   iVar3 = get_or_create_singleton_object_104bb22a();
   uVar4 = *(uint32_t *)(iVar3 + 4);
   *(uint8_t *)(param_1 + 0x10) = 0;
@@ -50,9 +53,9 @@ void run_release_cycles_1046f9e4(int param_1,uint8_t *param_2,int param_3,uint8_
   }
   if (param_3 != 0) {
     param_4 = (uint8_t *)0x105a95d8/*ROM*/;
-    *(uint16_t *)(puVar8 + 2) = 7;
-    *(uint16_t *)(puVar8 + 6) = 0xff;
-    sr_dma_command((int)(param_1),(uint32_t)(2),(uint32_t)(5),(byte *)(0x105a95d8/*ROM*/),(uint16_t)(*(uint16_t *)(puVar8 + 2)),(uint16_t)(*(uint16_t *)(puVar8 + 6)));
+    puVar8_h[1] = 7;
+    puVar8_h[3] = 0xff;
+    sr_dma_command((int)(param_1),(uint32_t)(2),(uint32_t)(5),(byte *)(0x105a95d8/*ROM*/),(uint16_t)(puVar8_h[1]),(uint16_t)(puVar8_h[3]));
   }
   bVar2 = 0 < (int)param_2;
   pvVar6 = (void *)0x0;
@@ -71,9 +74,9 @@ void run_release_cycles_1046f9e4(int param_1,uint8_t *param_2,int param_3,uint8_
         }
         format_string_to_buffer_10545140(auStack_60,pcVar5,pvVar6,param_4);
         param_4 = auStack_60;
-        *(uint16_t *)(puVar8 + 2) = 7;
-        *(uint16_t *)(puVar8 + 6) = 0xff;
-        sr_dma_command(param_1,4,7,param_4,*(uint16_t *)(puVar8 + 2),*(uint16_t *)(puVar8 + 6));
+        puVar8_h[1] = 7;
+        puVar8_h[3] = 0xff;
+        sr_dma_command(param_1,4,7,param_4,puVar8_h[1],puVar8_h[3]);
       }
       release_three_sub_objects(*(uint32_t *)(param_1 + 0x38));
       if (bVar2) {
@@ -133,9 +136,9 @@ void run_release_cycles_1046f9e4(int param_1,uint8_t *param_2,int param_3,uint8_
   release_context_two_fields(*(void **)(param_1 + 0x38));
   forward_event_to_subobject(param_1,0);
   if (param_3 != 0) {
-    *(uint16_t *)(puVar8 + 2) = 2;
-    *(uint16_t *)(puVar8 + 6) = 0xff;
-    sr_dma_command((int)(param_1),(uint32_t)(6),(uint32_t)(8),(byte *)(0x105a95f8/*ROM*/),(uint16_t)(*(uint16_t *)(puVar8 + 2)),(uint16_t)(*(uint16_t *)(puVar8 + 6)));
+    puVar8_h[1] = 2;
+    puVar8_h[3] = 0xff;
+    sr_dma_command((int)(param_1),(uint32_t)(6),(uint32_t)(8),(byte *)(0x105a95f8/*ROM*/),(uint16_t)(puVar8_h[1]),(uint16_t)(puVar8_h[3]));
   }
   *(uint8_t *)(param_1 + 0x10) = 0;
   forward_event_to_subobject(param_1,0);

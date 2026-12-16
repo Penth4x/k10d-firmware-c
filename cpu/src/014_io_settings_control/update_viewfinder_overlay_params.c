@@ -30,11 +30,14 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   int iVar9;
   uintptr_t sp;
   uint8_t *scratch_buf;
-  uint8_t auStack_44 [8];
+  uint16_t *scratch_buf_h;
+  uint32_t auStack_44[2];
   uint32_t pair_buf [3];
   uint8_t copy_dst [16];
   
-  scratch_buf = auStack_44;
+  scratch_buf = (uint8_t *)auStack_44;
+  
+  scratch_buf_h = (uint16_t *)auStack_44;
   iVar3 = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);
   if (iVar3 == 1) {
     overlay_code = 5;
@@ -70,10 +73,10 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
     pair_word0 = return_first_word_1045c514(pair_ptr);
     pair_word1 = read_struct_field_at_offset_4(pair_ptr);
     lookup_half = *(uint16_t *)((uint)*(uint8_t *)((int)obj + 0x2b0) * 2 + 0x10557b14/*ROM*/);
-    *(uint16_t *)(scratch_buf + 2) = (uint16_t)pair_word1;
-    *(uint16_t *)(scratch_buf + 6) = lookup_half;
+    scratch_buf_h[1] = (uint16_t)pair_word1;
+    scratch_buf_h[3] = lookup_half;
     dispatch_six_param_object_ops((void *)((int)obj + 0x3c),coord_a & 0xffff,coord_b & 0xffff,pair_word0 & 0xffff,
-                 *(uint16_t *)(scratch_buf + 2),*(uint16_t *)(scratch_buf + 6));
+                 scratch_buf_h[1],scratch_buf_h[3]);
     transform_and_store_value((void *)((int)obj + 0x3c),pair_buf[0]);
   }
   else {

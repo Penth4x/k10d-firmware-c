@@ -22,9 +22,12 @@ void cmd_error_report(uint32_t *param_1,uint32_t param_2)
   void *puVar1;
   uintptr_t sp;
   uint8_t *puVar2;
-  uint8_t auStackY_14[12];   /* grown: written through an alias up to +12 */
+  uint16_t *puVar2_h;
+  uint32_t auStackY_14[3];   /* grown: written through an alias up to +12 */
   
-  puVar2 = auStackY_14;
+  puVar2 = (uint8_t *)auStackY_14;
+  
+  puVar2_h = (uint16_t *)auStackY_14;
   switch(param_2) {
   case 0x80:
     puVar1 = &DAT_105b8704/*ROM*/;
@@ -48,10 +51,10 @@ void cmd_error_report(uint32_t *param_1,uint32_t param_2)
     puVar1 = &DAT_105b8760/*ROM*/;
   }
   build_and_dispatch_parameter_block(param_1,0,0,puVar1,7,0xff,'\0');
-  *(uint16_t *)(puVar2 + 2) = 7;
-  *(uint16_t *)(puVar2 + 6) = 0xff;
+  puVar2_h[1] = 7;
+  puVar2_h[3] = 0xff;
   puVar2[0xb] = 0;
-  build_and_dispatch_parameter_block(param_1,1,0,&DAT_105b8780/*ROM*/,*(uint16_t *)(puVar2 + 2),*(uint16_t *)(puVar2 + 6),
+  build_and_dispatch_parameter_block(param_1,1,0,&DAT_105b8780/*ROM*/,puVar2_h[1],puVar2_h[3],
                puVar2[0xb]);
   check_kernel_call_success_10459fea(0x3e8);
   return;

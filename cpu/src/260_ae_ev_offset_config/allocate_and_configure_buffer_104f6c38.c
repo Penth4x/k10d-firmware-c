@@ -28,13 +28,17 @@ void allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
   int iVar6;
   uintptr_t sp;
   uint8_t *puVar7;
+  uint16_t *puVar7_h;
+  uint32_t *puVar7_w;
   /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_4c[32];
+    uint32_t auStack_4c[8];
     uint8_t pad_0_[18];
     uint16_t auStack_1a[9];
   } frame_;
-  puVar7 = frame_.auStack_4c;
+  puVar7 = (uint8_t *)frame_.auStack_4c;
+  puVar7_h = (uint16_t *)frame_.auStack_4c;
+  puVar7_w = (uint32_t *)frame_.auStack_4c;
   call_helper_with_128_128(param_1,param_2);
   uVar1 = *(ushort *)(param_2 + 4);
   uVar2 = *(ushort *)((int)param_2 + 0x12);
@@ -52,22 +56,22 @@ void allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
     frame_.auStack_1a[8] = 0x100;
     iVar6 = param_2[1];
     uVar3 = *(uint16_t *)(param_2 + 4);
-    *(uint16_t *)(puVar7 + 2) = *(uint16_t *)((int)param_2 + 0x12);
+    puVar7_h[1] = *(uint16_t *)((int)param_2 + 0x12);
     *(uint16_t **)(puVar7 + 4) = &frame_.auStack_1a[0];
-    *(uint16_t *)(puVar7 + 10) = 0;
-    *(uint16_t *)(puVar7 + 0xe) = 0;
-    *(uint16_t *)(puVar7 + 0x12) = 0;
-    *(uint16_t *)(puVar7 + 0x16) = 0;
+    puVar7_h[5] = 0;
+    puVar7_h[7] = 0;
+    puVar7_h[9] = 0;
+    puVar7_h[11] = 0;
     puVar7[0x1b] = 1;
-    *(uint16_t *)(puVar7 + 0x1e) = 0x80;
-    init_event_struct_and_dispatch_104f8314(param_1,iVar6,pvVar4,uVar3,*(uint16_t *)(puVar7 + 2),*(uint32_t *)(puVar7 + 4),
-                 *(uint16_t *)(puVar7 + 10),*(uint16_t *)(puVar7 + 0xe),
-                 *(uint16_t *)(puVar7 + 0x12),*(uint16_t *)(puVar7 + 0x16),puVar7[0x1b],
-                 *(uint16_t *)(puVar7 + 0x1e));
+    puVar7_h[15] = 0x80;
+    init_event_struct_and_dispatch_104f8314(param_1,iVar6,pvVar4,uVar3,puVar7_h[1],puVar7_w[1],
+                 puVar7_h[5],puVar7_h[7],
+                 puVar7_h[9],puVar7_h[11],puVar7[0x1b],
+                 puVar7_h[15]);
     iVar6 = param_2[1];
     uVar3 = *(uint16_t *)(param_2 + 4);
-    *(uint16_t *)(puVar7 + 2) = *(uint16_t *)((int)param_2 + 0x12);
-    register_event_handler_104f80dc(param_1,pvVar4,iVar6,uVar3,*(uint16_t *)(puVar7 + 2));
+    puVar7_h[1] = *(uint16_t *)((int)param_2 + 0x12);
+    register_event_handler_104f80dc(param_1,pvVar4,iVar6,uVar3,puVar7_h[1]);
     pvVar5 = (void *)get_system_heap();
     mempool_release_block(pvVar5,pvVar4);
   }

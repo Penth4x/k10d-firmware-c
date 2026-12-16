@@ -22,14 +22,17 @@ void init_card_service_params(int param_1)
 {
   uintptr_t sp;
   uint8_t *puVar1;
-  uint8_t auStack_10 [8];
+  uint16_t *puVar1_h;
+  uint32_t auStack_10[2];
   
-  puVar1 = auStack_10;
+  puVar1 = (uint8_t *)auStack_10;
+  
+  puVar1_h = (uint16_t *)auStack_10;
   forward_event_to_subobject(param_1,1);
   initialize_adjustment_state(param_1,1);
-  *(uint16_t *)(puVar1 + 2) = 3;
-  *(uint16_t *)(puVar1 + 6) = 0xff;
-  sr_dma_command(param_1,3,1,&DAT_105a90e0/*ROM*/,*(uint16_t *)(puVar1 + 2),*(uint16_t *)(puVar1 + 6));
+  puVar1_h[1] = 3;
+  puVar1_h[3] = 0xff;
+  sr_dma_command(param_1,3,1,&DAT_105a90e0/*ROM*/,puVar1_h[1],puVar1_h[3]);
   check_kernel_call_success_10459fea(0x3e8);
   return;
 }

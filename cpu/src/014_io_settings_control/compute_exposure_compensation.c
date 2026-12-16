@@ -28,6 +28,7 @@ void compute_exposure_compensation(void *param_1)
   int iVar14;
   uintptr_t sp;
   uint8_t *puVar15;
+  uint16_t *puVar15_h;
   longlong lVar16;
   uint64_t uVar17;
   uint64_t uVar18;
@@ -35,7 +36,7 @@ void compute_exposure_compensation(void *param_1)
   ulonglong uVar20;
   /* stock frame offsets 0xd8..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_d8[8];
+    uint32_t auStack_d8[2];
     uint8_t pad_0_[44];
     uint uStack_a4;
     uint8_t pad_1_[4];
@@ -60,7 +61,9 @@ void compute_exposure_compensation(void *param_1)
     uint8_t auStack_18[16];  /* +0x10 */
   } _cfg_28;
   
-  puVar15 = frame_.auStack_d8;
+  puVar15 = (uint8_t *)frame_.auStack_d8;
+  
+  puVar15_h = (uint16_t *)frame_.auStack_d8;
   uVar18 = uRam80004350;
   uVar17 = uRam80004358;
   if ((iRam80015b08 == 2) && (cRam80015d00 != '\0')) {
@@ -111,10 +114,10 @@ void compute_exposure_compensation(void *param_1)
     uVar11 = return_first_word_1045c514(puVar4);
     uVar12 = read_struct_field_at_offset_4(puVar4);
     uVar1 = *(uint16_t *)((uint)*(byte *)((int)param_1 + 0x2b0) * 2 + 0x10557b14/*ROM*/);
-    *(short *)(puVar15 + 2) = (short)uVar12;
-    *(uint16_t *)(puVar15 + 6) = uVar1;
-    dispatch_six_param_object_ops(pvVar13,uVar9 & 0xffff,uVar10 & 0xffff,uVar11 & 0xffff,*(uint16_t *)(puVar15 + 2)
-                 ,*(uint16_t *)(puVar15 + 6));
+    ((int16_t *)puVar15_h)[1] = (short)uVar12;
+    puVar15_h[3] = uVar1;
+    dispatch_six_param_object_ops(pvVar13,uVar9 & 0xffff,uVar10 & 0xffff,uVar11 & 0xffff,puVar15_h[1]
+                 ,puVar15_h[3]);
     transform_and_store_value(pvVar13,uVar5);
     if (*(char *)((int)param_1 + 0x2c1) == '\0') {
       uRam80004350 = 0x3fe0000000000000ULL;

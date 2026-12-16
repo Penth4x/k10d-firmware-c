@@ -23,17 +23,20 @@ void write_three_entries_if_flag_not_one(void *param_1,int param_2)
   ushort uVar1;
   uintptr_t sp;
   uint8_t *puVar2;
-  uint8_t auStackY_14[4];   /* grown: written through an alias up to +4 */
+  uint16_t *puVar2_h;
+  uint32_t auStackY_14[1];   /* grown: written through an alias up to +4 */
   
-  puVar2 = auStackY_14;
+  puVar2 = (uint8_t *)auStackY_14;
+  
+  puVar2_h = (uint16_t *)auStackY_14;
   if (param_2 != 1) {
     forward_params_to_helper_1046a5be(param_1,0,(uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1),&DAT_105a8398/*ROM*/,7);
     uVar1 = _DAT_800042d0/*SDRAM*/ + 1;
-    *(uint16_t *)(puVar2 + 2) = 7;
-    forward_params_to_helper_1046a5be(param_1,1,(uint)uVar1,&DAT_105a83ac/*ROM*/,*(uint16_t *)(puVar2 + 2));
+    puVar2_h[1] = 7;
+    forward_params_to_helper_1046a5be(param_1,1,(uint)uVar1,&DAT_105a83ac/*ROM*/,puVar2_h[1]);
     uVar1 = _DAT_800042d0/*SDRAM*/ + 1;
-    *(uint16_t *)(puVar2 + 2) = 7;
-    forward_params_to_helper_1046a5be(param_1,2,(uint)uVar1,&DAT_105a83b4/*ROM*/,*(uint16_t *)(puVar2 + 2));
+    puVar2_h[1] = 7;
+    forward_params_to_helper_1046a5be(param_1,2,(uint)uVar1,&DAT_105a83b4/*ROM*/,puVar2_h[1]);
   }
   return;
 }

@@ -25,9 +25,12 @@ uint run_memory_write_tests(int param_1)
   uint uVar12;
   uintptr_t sp;
   uint8_t *puVar13;
-  uint8_t auStack_3c [12];
+  uint16_t *puVar13_h;
+  uint32_t auStack_3c[3];
   
-  puVar13 = auStack_3c;
+  puVar13 = (uint8_t *)auStack_3c;
+  
+  puVar13_h = (uint16_t *)auStack_3c;
   pvVar11 = (void *)(0x1001000 - _DAT_105a9824/*ROM*/);
   pvVar7 = (void *)get_system_heap();
   uVar8 = mempool_get_block(pvVar7,pvVar11,0);
@@ -59,15 +62,15 @@ uint run_memory_write_tests(int param_1)
   } while ((uVar6 < 4) && (uVar12 == 7));
   check_kernel_call_success_10459fea(0x3e8);
   trigger_sr_cal_transfer_1047142a(param_1);
-  *(uint16_t *)(puVar13 + 2) = 5;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 5;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa018/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa018/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa028/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa028/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if (uVar12 == 7) {
     uVar6 = 0;
@@ -86,15 +89,15 @@ uint run_memory_write_tests(int param_1)
   }
   check_kernel_call_success_10459fea(0x3e8);
   trigger_sr_cal_transfer_1047142a(param_1);
-  *(uint16_t *)(puVar13 + 2) = 5;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 5;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa040/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa040/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa050/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa050/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   uVar6 = 0;
   if (uVar12 == 7) {
@@ -124,15 +127,15 @@ uint run_memory_write_tests(int param_1)
   }
   check_kernel_call_success_10459fea(0x3e8);
   trigger_sr_cal_transfer_1047142a(param_1);
-  *(uint16_t *)(puVar13 + 2) = 5;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 5;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa064/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa064/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa074/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa074/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if (uVar12 == 7) {
     uVar6 = 0;
@@ -155,15 +158,15 @@ uint run_memory_write_tests(int param_1)
   }
   check_kernel_call_success_10459fea(0x3e8);
   trigger_sr_cal_transfer_1047142a(param_1);
-  *(uint16_t *)(puVar13 + 2) = 5;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 5;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa08c/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa08c/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa09c/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa09c/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   uVar6 = 0;
   if (uVar12 == 7) {
@@ -193,15 +196,15 @@ uint run_memory_write_tests(int param_1)
   }
   check_kernel_call_success_10459fea(0x3e8);
   trigger_sr_cal_transfer_1047142a(param_1);
-  *(uint16_t *)(puVar13 + 2) = 5;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 5;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa0b4/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa0b4/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa0c4/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,2,0,&DAT_105aa0c4/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if (uVar12 == 7) {
     uVar6 = 0;
@@ -224,10 +227,10 @@ uint run_memory_write_tests(int param_1)
   }
   check_kernel_call_success_10459fea(0x3e8);
   trigger_sr_cal_transfer_1047142a(param_1);
-  *(uint16_t *)(puVar13 + 2) = 5;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 5;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa0dc/*ROM*/,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,0,3,&DAT_105aa0dc/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if ((uVar12 & 1) == 1) {
     puVar10 = &DAT_105aa0ec/*ROM*/;
@@ -235,10 +238,10 @@ uint run_memory_write_tests(int param_1)
   else {
     puVar10 = &DAT_105aa104/*ROM*/;
   }
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,2,1,puVar10,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,2,1,puVar10,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if ((uVar12 & 2) == 2) {
     puVar10 = &DAT_105aa11c/*ROM*/;
@@ -246,10 +249,10 @@ uint run_memory_write_tests(int param_1)
   else {
     puVar10 = &DAT_105aa134/*ROM*/;
   }
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,3,1,puVar10,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,3,1,puVar10,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if ((uVar12 & 4) == 4) {
     puVar10 = &DAT_105aa14c/*ROM*/;
@@ -257,10 +260,10 @@ uint run_memory_write_tests(int param_1)
   else {
     puVar10 = &DAT_105aa164/*ROM*/;
   }
-  *(uint16_t *)(puVar13 + 2) = 4;
-  *(uint16_t *)(puVar13 + 6) = 0xff;
+  puVar13_h[1] = 4;
+  puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,1,puVar10,*(uint16_t *)(puVar13 + 2),*(uint16_t *)(puVar13 + 6),
+  dispatch_actuator_drive_command(param_1,4,1,puVar10,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   return uVar12;
 }

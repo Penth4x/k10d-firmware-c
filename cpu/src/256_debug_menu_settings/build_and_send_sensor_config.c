@@ -29,11 +29,14 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   uint32_t uVar8;
   uintptr_t sp;
   uint8_t *puVar9;
-  uint8_t auStack_a4 [20];
+  uint16_t *puVar9_h;
+  uint32_t auStack_a4[5];
   cls_105a6abc acStack_68 [5];
   cls_105a6cfc acStack_54 [19];
   
-  puVar9 = auStack_a4;
+  puVar9 = (uint8_t *)auStack_a4;
+  
+  puVar9_h = (uint16_t *)auStack_a4;
   cls_105a6abc_new(acStack_68);
   copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 8),acStack_68);
   uVar1 = get_setting_0xb2(param_1);
@@ -49,10 +52,10 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   puVar9[3] = (char)iVar3;
   puVar9[7] = (char)iVar5;
   puVar9[0xb] = (char)iVar6;
-  *(short *)(puVar9 + 0xe) = (short)iVar7;
+  ((int16_t *)puVar9_h)[7] = (short)iVar7;
   puVar9[0x13] = (char)iVar4;
   uVar1 = dispatch_rtos_call_with_conditional_args(uVar8,param_2,uVar1,uVar2 & 0xff,puVar9[3],puVar9[7],puVar9[0xb],
-                       *(uint16_t *)(puVar9 + 0xe),puVar9[0x13]);
+                       puVar9_h[7],puVar9[0x13]);
   cls_105a6cfc_delete(acStack_54,2);
   cls_105a6abc_delete(acStack_68,2);
   return uVar1;

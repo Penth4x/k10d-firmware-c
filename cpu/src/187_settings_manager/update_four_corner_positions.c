@@ -27,9 +27,12 @@ void update_four_corner_positions(cls_105b3cfc *param_1)
   ushort uVar5;
   uintptr_t sp;
   uint8_t *puVar6;
-  uint8_t auStackY_c[4];   /* grown: written through an alias up to +4 */
+  uint16_t *puVar6_h;
+  uint32_t auStackY_c[1];   /* grown: written through an alias up to +4 */
   
-  puVar6 = auStackY_c;
+  puVar6 = (uint8_t *)auStackY_c;
+  
+  puVar6_h = (uint16_t *)auStackY_c;
   if ((param_1->field_0x4 != 0) && (param_1->field_0x2c != 0)) {
     fill_bayer_pattern_region((int)param_1,(uint)param_1->field_0x0.w,(uint)param_1->field_0x2.w,
                  (uint)param_1->field_0x26.w,param_1->field_0x2c);
@@ -38,21 +41,21 @@ void update_four_corner_positions(cls_105b3cfc *param_1)
     uVar4 = param_1->field_0x2c;
     uVar5 = param_1->field_0x26.w;
     uVar1 = param_1->field_0x0.w;
-    *(ushort *)(puVar6 + 2) = uVar4;
+    puVar6_h[1] = uVar4;
     fill_bayer_pattern_region((int)param_1,(uint)uVar1,((uint)uVar2 + (uint)uVar3) - (uint)uVar4 & 0xffff,
-                 (uint)uVar5,*(ushort *)(puVar6 + 2));
+                 (uint)uVar5,puVar6_h[1]);
     uVar2 = param_1->field_0x2.w;
     uVar3 = param_1->field_0x2c;
     uVar1 = param_1->field_0x0.w;
-    *(ushort *)(puVar6 + 2) = param_1->field_0x28;
-    fill_bayer_pattern_region((int)param_1,(uint)uVar1,(uint)uVar2,(uint)uVar3,*(ushort *)(puVar6 + 2));
+    puVar6_h[1] = param_1->field_0x28;
+    fill_bayer_pattern_region((int)param_1,(uint)uVar1,(uint)uVar2,(uint)uVar3,puVar6_h[1]);
     uVar2 = param_1->field_0x26.w;
     uVar3 = param_1->field_0x2c;
     uVar4 = param_1->field_0x2.w;
     uVar1 = param_1->field_0x0.w;
-    *(ushort *)(puVar6 + 2) = param_1->field_0x28;
+    puVar6_h[1] = param_1->field_0x28;
     fill_bayer_pattern_region((int)param_1,((uint)uVar1 + (uint)uVar2) - (uint)uVar3 & 0xffff,(uint)uVar4,
-                 (uint)uVar3,*(ushort *)(puVar6 + 2));
+                 (uint)uVar3,puVar6_h[1]);
   }
   return;
 }

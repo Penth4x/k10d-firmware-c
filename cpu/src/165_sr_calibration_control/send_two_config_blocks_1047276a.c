@@ -24,9 +24,12 @@ void send_two_config_blocks_1047276a(int param_1)
   void *pvVar1;
   uintptr_t sp;
   uint8_t *puVar2;
-  uint8_t auStackY_28[12];   /* grown: written through an alias up to +12 */
+  uint16_t *puVar2_h;
+  uint32_t auStackY_28[3];   /* grown: written through an alias up to +12 */
   
-  puVar2 = auStackY_28;
+  puVar2 = (uint8_t *)auStackY_28;
+  
+  puVar2_h = (uint16_t *)auStackY_28;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f48/*ROM*/,6,0xff,'\0');
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   pvVar1 = (void *)read_table_entry_field(pvVar1,0xcd);
@@ -37,10 +40,10 @@ void send_two_config_blocks_1047276a(int param_1)
   toggle_state_via_param_flag(param_1,0);
   trigger_sr_cal_transfer_1047142a(param_1);
   invoke_object_method_at_offset_0x10_104ea71c(pvVar1);
-  *(uint16_t *)(puVar2 + 2) = 6;
-  *(uint16_t *)(puVar2 + 6) = 0xff;
+  puVar2_h[1] = 6;
+  puVar2_h[3] = 0xff;
   puVar2[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f5c/*ROM*/,*(uint16_t *)(puVar2 + 2),*(uint16_t *)(puVar2 + 6),
+  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f5c/*ROM*/,puVar2_h[1],puVar2_h[3],
                puVar2[0xb]);
   return;
 }

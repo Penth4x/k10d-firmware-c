@@ -25,17 +25,20 @@ uint dispatch_rtos_call_with_conditional_args(uint32_t param_1,uint param_2,uint
   uint uVar1;
   uintptr_t sp;
   uint8_t *puVar3;
-  uint8_t auStack_24[12];   /* grown: written through an alias up to +12 */
+  uint16_t *puVar3_h;
+  uint32_t auStack_24[3];   /* grown: written through an alias up to +12 */
   
-  puVar3 = auStack_24;
+  puVar3 = (uint8_t *)auStack_24;
+  
+  puVar3_h = (uint16_t *)auStack_24;
   uVar2 = lookup_table_entry_by_index_1045a478(param_1,param_2,param_3,(uint)param_9,param_5);
   uVar1 = (uint)uVar2;
   if (((param_4 == 1) || ((int)param_2 < (int)(uint)param_5)) ||
      (((uint)param_5 < (uint)param_9 && (param_9 == param_2)))) {
     puVar3[3] = param_7;
-    *(uint16_t *)(puVar3 + 6) = param_8;
+    puVar3_h[3] = param_8;
     puVar3[0xb] = param_9;
-    uVar1 = wrap_kernel_call_with_flag_override(param_1,param_5,0,(uint)param_6,puVar3[3],*(short *)(puVar3 + 6),
+    uVar1 = wrap_kernel_call_with_flag_override(param_1,param_5,0,(uint)param_6,puVar3[3],((int16_t *)puVar3_h)[3],
                          puVar3[0xb]);
   }
   if (param_2 == 0) {

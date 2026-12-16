@@ -20,15 +20,18 @@ void write_two_config_records_10472540(int param_1)
 {
   uintptr_t sp;
   uint8_t *puVar1;
-  uint8_t auStackY_20[12];   /* grown: written through an alias up to +12 */
+  uint16_t *puVar1_h;
+  uint32_t auStackY_20[3];   /* grown: written through an alias up to +12 */
   
-  puVar1 = auStackY_20;
+  puVar1 = (uint8_t *)auStackY_20;
+  
+  puVar1_h = (uint16_t *)auStackY_20;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9e98/*ROM*/,6,0xff,'\0');
   wait_for_state_two_with_optional_delay(param_1,0);
-  *(uint16_t *)(puVar1 + 2) = 6;
-  *(uint16_t *)(puVar1 + 6) = 0xff;
+  puVar1_h[1] = 6;
+  puVar1_h[3] = 0xff;
   puVar1[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9ea8/*ROM*/,*(uint16_t *)(puVar1 + 2),*(uint16_t *)(puVar1 + 6),
+  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9ea8/*ROM*/,puVar1_h[1],puVar1_h[3],
                puVar1[0xb]);
   return;
 }
