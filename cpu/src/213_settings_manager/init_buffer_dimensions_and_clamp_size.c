@@ -22,6 +22,7 @@ void init_buffer_dimensions_and_clamp_size(cls_105b77e8 *param_1,int param_2,uin
 {
   uint32_t *puVar1;
   int iVar2;
+  uint32_t uClamped;
   
   param_1->field_0x28 = param_4;
   *(int *)&param_1->field_0x20 = param_2;
@@ -32,9 +33,11 @@ void init_buffer_dimensions_and_clamp_size(cls_105b77e8 *param_1,int param_2,uin
   param_1->field_0x30 = iVar2;
   puVar1 = (uint32_t *)(iVar2 * param_1->field_0x34);
   param_1->field_0x24 = (uintptr_t)(puVar1);
+  uClamped = 0;
   if (param_3 <= (uint32_t)(puVar1) && (int)puVar1 - param_3 != 0) {
     param_1->field_0x24 = (uintptr_t)((uint32_t *)param_3);
+    uClamped = 1;
   }
-  invoke_virtual_slot_1((int *)param_1,*(uint32_t *)&param_1->field_0x20,(int)param_1->field_0x24);
+  invoke_virtual_slot_1((int *)param_1,*(uint32_t *)&param_1->field_0x20,(int)param_1->field_0x24,uClamped);
   return;
 }

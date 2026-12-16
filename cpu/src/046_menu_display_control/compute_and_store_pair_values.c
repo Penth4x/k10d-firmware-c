@@ -43,6 +43,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
   uintptr_t sp;
   int *piVar9;
   uint32_t *puVar10;
+  uint32_t uChan;
   uint8_t local_d4 [12];
   uint32_t uStack_60;
   uint32_t local_5c[2];   /* a two-word pair: stock's next slot is its second word */
@@ -102,6 +103,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     _DAT_8001a790/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.auStack_24,2);
     iVar1 = 0x68;
+    uChan = 0x7;
   }
   else {
     iVar1 = dispatch_event_with_payload_1050c0e0(param_1[0xe],0x8001acbc/*SDRAM*/,&_cfg_18.iStack_18);
@@ -163,7 +165,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = read_struct_field_at_offset_4(puVar7);
     _DAT_8001a790/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(puVar7,2);
-    copy_four_words_and_call_helper((int *)param_1[0x1d],&DAT_8001a78c/*SDRAM*/);
+    copy_four_words_and_call_helper((int *)param_1[0x1d],&DAT_8001a78c/*SDRAM*/,0x7);
     iVar1 = param_1[0xe];
     *piVar9 = (int)&_cfg_18.iStack_10;
     piVar9[1] = -0x7ffe4744;
@@ -238,7 +240,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
     _DAT_8001a798/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    copy_four_words_and_call_helper((int *)param_1[0x1e],&DAT_8001a794/*SDRAM*/);
+    copy_four_words_and_call_helper((int *)param_1[0x1e],&DAT_8001a794/*SDRAM*/,0x15);
     copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x1f]);
     iVar1 = 8;
     do {
@@ -277,7 +279,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
     _DAT_8001a7a0/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    copy_four_words_and_call_helper((int *)param_1[0x1f],&DAT_8001a79c/*SDRAM*/);
+    copy_four_words_and_call_helper((int *)param_1[0x1f],&DAT_8001a79c/*SDRAM*/,0x16);
     copy_virtual_result_to_buffer_10493ea4(_cfg_58.local_44,(int *)param_1[0x20]);
     iVar1 = 8;
     do {
@@ -306,7 +308,8 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     _DAT_8001a7a8/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
     iVar1 = 0x80;
+    uChan = 0x17;
   }
-  copy_four_words_and_call_helper(*(int **)(iVar1 + (int)param_1),puVar6);
+  copy_four_words_and_call_helper(*(int **)(iVar1 + (int)param_1),puVar6,uChan);
   return;
 }

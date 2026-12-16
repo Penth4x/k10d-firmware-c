@@ -14,6 +14,7 @@ uint32_t process_buffer_chunk(cls_105b77e8 *param_1)
   uint32_t uVar3;
   int iVar4;
   uint uVar5;
+  uint32_t uClamped;
   
   if (param_1->field_0x24 != (uint32_t)((uint32_t *)0x0)) {
     uVar5 = (uint)param_1->field_0x24 / (uint)param_1->field_0x34;
@@ -24,11 +25,13 @@ uint32_t process_buffer_chunk(cls_105b77e8 *param_1)
     param_1->field_0x30 = iVar4;
     puVar1 = (uint32_t *)(iVar4 * param_1->field_0x34);
     if ((iVar2 != 0) && (puVar1 != (uint32_t *)0x0)) {
+      uClamped = 0;
       if ((uint32_t)(puVar1) < param_1->field_0x24) {
         param_1->field_0x24 = (uintptr_t)(puVar1);
+        uClamped = 1;
       }
       uVar3 = invoke_virtual_slot_1((int *)param_1,*(uint32_t *)&param_1->field_0x20,
-                           (int)param_1->field_0x24);
+                           (int)param_1->field_0x24,uClamped);
       return uVar3;
     }
   }

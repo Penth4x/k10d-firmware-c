@@ -8162,8 +8162,8 @@ void call_if_pointer_non_null(cls_1061e4c0 *param_1,uint32_t param_2);
 void call_helper_if_pointer_nonzero(cls_1061e4c0 *param_1, uint32_t);
 void call_single_helper_with_two_args_10493df8(int *param_1,void *param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5);
-void copy_four_words_and_call_helper(int *param_1,void *param_2);
-void copy_event_payload_and_notify(int *param_1,int *param_2);
+void copy_four_words_and_call_helper(int *param_1,void *param_2,uint32_t param_3);
+void copy_event_payload_and_notify(int *param_1,int *param_2,uint32_t param_3);
 void copy_virtual_result_to_buffer_10493ea4(void *param_1,int *param_2);
 cls_105b49ec * cls_105b46cc_new(cls_105b46cc *param_1);
 void cls_105b46cc_delete(cls_105b46cc *param_1,uint param_2);
@@ -9128,7 +9128,7 @@ int init_object_with_buffer_and_callback_104af018(int param_1,uint8_t *param_2,i
                  uint32_t param_6);
 uint32_t increment_field_and_invoke_virtual(int param_1,int param_2);
 uint32_t dispatch_virtual_slot_two_104af096(int param_1,int param_2,uint32_t param_3);
-uint32_t invoke_virtual_slot_1(int *param_1,uint32_t param_2,int param_3);
+uint32_t invoke_virtual_slot_1(int *param_1,uint32_t param_2,int param_3,uint32_t param_4);
 uint32_t invoke_virtual_slot_two_104af0c8(int *param_1,void *param_2,int param_3);
 void invoke_virtual_slot_3_104af0e6(int *param_1);
 uint32_t invoke_virtual_slot_4_104af106(int *param_1);
@@ -9788,7 +9788,7 @@ int process_buffered_data_entries_104bea6c(int param_1,uint32_t param_2);
 bool query_object_state_and_flag(int param_1, uint32_t *param_2, uint8_t *param_3, uint32_t param_x3, uint32_t param_5);
 uint32_t configure_capture_mode_params(int param_1,uint32_t param_2,int param_3,uint32_t param_4,int param_5,
             uint32_t param_6,uint32_t param_7,uint32_t param_8);
-uint32_t invoke_virtual_slot_5_104bee64(int param_1);
+uint32_t invoke_virtual_slot_5_104bee64(int param_1,uint32_t param_2);
 bool process_buffer_entry_and_dispatch(int param_1,int param_2,uint32_t param_3);
 uint32_t * cls_105b93b8_new(uint32_t *param_1);
 void cls_105b93b8_delete(uint32_t *param_1,uint param_2);
