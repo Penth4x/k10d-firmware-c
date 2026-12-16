@@ -61,7 +61,7 @@ def rung(work, n, boot, target):
                FRN_FLASH_SAVE=saved, FRN_FRAMES=frames)
     with open(os.path.join(d, 'run.out'), 'w') as out:
         subprocess.run([sys.executable, os.path.join(HERE, 'input_run.py'), boot, os.path.join(d, 'run'),
-                        SCRIPT, '--timeout', '3000', '--qemu', QEMU], env=env, stdout=out,
+                        SCRIPT, '--timeout', os.environ.get('LADDER_TIMEOUT', '3000'), '--qemu', QEMU], env=env, stdout=out,
                        stderr=subprocess.STDOUT)
     shots = FR.load(frames) if os.path.isdir(frames) else []
     if not os.path.exists(saved):

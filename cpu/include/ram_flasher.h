@@ -7,7 +7,7 @@ undefined4 ramflash_8000048e(int param_1,int param_2,uint param_3);
 void ramflash_800004da(void);
 void ramflash_800004e6(undefined2 *param_1);
 void ramflash_80000508(undefined2 *param_1,undefined2 param_2);
-undefined4 ramflash_80000524(ushort *param_1,ushort param_2);
+undefined4 ramflash_80000524(volatile ushort *param_1,ushort param_2);
 undefined2 ramflash_800005e4(void);
 void ramflash_80000610(void);
 void ramflash_80000646(void);
