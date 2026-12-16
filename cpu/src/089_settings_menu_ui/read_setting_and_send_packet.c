@@ -19,7 +19,6 @@
 void read_setting_and_send_packet(int param_1)
 
 {
-  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   uint32_t uVar2;
   int iVar3;
@@ -49,7 +48,7 @@ void read_setting_and_send_packet(int param_1)
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -1;
-    (((uint8_t *)stk_frame + 0x0))[iVar1] = *(uint8_t *)(iVar4 + param_1 + 0x2a);
+    auStack_10[iVar4] = *(uint8_t *)(iVar4 + param_1 + 0x2a);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   forward_param_to_helper_1046c8e8(iVar3,auStack_10);

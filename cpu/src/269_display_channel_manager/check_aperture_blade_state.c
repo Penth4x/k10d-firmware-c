@@ -23,7 +23,6 @@
 bool check_aperture_blade_state(int param_1)
 
 {
-  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   uint32_t *puVar2;
   int iVar3;
@@ -39,7 +38,7 @@ bool check_aperture_blade_state(int param_1)
     iVar1 = 4;
     do {
       iVar3 = iVar1 + -1;
-      (((uint8_t *)stk_frame + 0x0))[iVar1] = *(uint8_t *)(iVar3 + param_1 + 0x9c);
+      auStack_10[iVar3] = *(uint8_t *)(iVar3 + param_1 + 0x9c);
       iVar1 = iVar3;
     } while (iVar3 != 0);
     puVar2 = (uint32_t *)(param_1 + 0x328);
