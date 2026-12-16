@@ -53,12 +53,14 @@ def check(path):
         for dm in DECL.finditer(body):
             arr = dm.group(1)
             rest = body[:dm.start()] + body[dm.end():]
-            # a member of a frame struct (_frm.auStack_28, written so a callee can read past it): the struct's
-            # address escapes, so the array is live -- never flag it
-            if re.search(r'[.>]\s*%s\b' % re.escape(arr), rest) or re.search(r'struct\s*\{[^}]*\b%s\b' % re.escape(arr), body):
+            # a member of a frame struct (_frm.auStack_28): live only if the STRUCT's address escapes (&_frm passed
+            # to a callee or stored), which is how a callee legitimately reads past it. A frame struct whose address
+            # never escapes is the same dead-stack-arg pattern in disguise (d349: 15 such sites hid behind this).
+            owners = set(re.findall(r'\b(\w+)\s*\.\s*%s\b' % re.escape(arr), rest))
+            if owners and any(re.search(r'&\s*\(?\s*%s\b' % re.escape(o), body) for o in owners):
                 continue
             # alias pointers: p = arr;  p = (T *)arr;  p = &arr[0];
-            aliases = set(re.findall(r'\b(\w+)\s*=\s*(?:\([^()]*\)\s*)?&?\s*%s\b(?:\s*\[\s*0\s*\])?\s*;' % re.escape(arr), rest))
+            aliases = set(re.findall(r'\b(\w+)\s*=\s*(?:\([^()]*\)\s*)?&?\s*(?:\w+\s*\.\s*)?%s\b(?:\s*\[\s*0\s*\])?\s*;' % re.escape(arr), rest))
             names = {arr} | aliases
             writes = reads = 0
             for nm in names:
@@ -69,7 +71,7 @@ def check(path):
                     if re.match(r'^\s*(?:const\s+|volatile\s+|unsigned\s+|signed\s+)*\w+[\s\*]+%s\s*(?:\[[^\]]*\])?\s*;\s*$' % re.escape(nm), line):
                         continue                                        # its declaration
                     after = rest[u.end():line_e if line_e >= 0 else len(rest)]
-                    if (re.match(r'\s*\w+\s*=\s*(?:\([^()]*\)\s*)?&?\s*$', before) and nm == arr
+                    if (re.match(r'\s*\w+\s*=\s*(?:\([^()]*\)\s*)?&?\s*(?:\w+\s*\.\s*)?$', before) and nm == arr
                             and re.match(r'\s*(?:\[\s*0\s*\])?\s*;', after)):
                         continue                                        # the alias assignment itself (p = arr;)
                     if re.match(r'^\s*\w+\s*=', line) and re.match(r'^\s*%s\s*=' % re.escape(nm), line):
