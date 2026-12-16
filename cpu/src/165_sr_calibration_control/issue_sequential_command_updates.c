@@ -47,13 +47,13 @@ void issue_sequential_command_updates(int param_1)
   puVar8[3] = 0;
   puVar8[7] = 0;
   puVar8[0xb] = 0;
-  puVar6 = (uint16_t *)(frame_.auStack_19 + 9);
+  puVar6 = frame_.auStack_10;
   puVar8[0xf] = 0;
   alloc_and_init_small_struct_1045c524(puVar6,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar8[3],puVar8[7],puVar8[0xb],puVar8[0xf]);
   iVar2 = 8;
   do {
     iVar7 = iVar2 + -1;
-    frame_.auStack_19[iVar2] = frame_.auStack_19[iVar2 + 8];
+    frame_.auStack_19[iVar2] = ((uint8_t *)frame_.auStack_10)[iVar2 - 1];
     iVar2 = iVar7;
   } while (iVar7 != 0);
   forward_param_to_helper_1046c8e8(iVar1,frame_.auStack_19 + 1);

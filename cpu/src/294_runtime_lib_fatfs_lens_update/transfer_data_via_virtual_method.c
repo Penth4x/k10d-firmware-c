@@ -11,7 +11,7 @@ int transfer_data_via_virtual_method(int param_1,int param_2,uint param_3,int pa
 {
   int iVar1;
   uint *puVar2;
-  char cVar3;
+  signed char cVar3;
   int iVar4;
   uint uVar5;
   

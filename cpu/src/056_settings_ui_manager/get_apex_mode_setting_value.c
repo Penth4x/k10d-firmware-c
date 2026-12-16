@@ -33,7 +33,7 @@ uint32_t get_apex_mode_setting_value(cls_10595294 *param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  char cVar4;
+  signed char cVar4;
   uintptr_t sp;
   
   if (param_2 == 0x10a0040) {

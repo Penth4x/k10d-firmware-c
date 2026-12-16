@@ -34,6 +34,7 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
            -Werror=shift-count-overflow \
            -Werror=type-limits \
            -Werror=sign-compare \
+           --param=min-pagesize=0 -Warray-bounds=2 -Werror=array-bounds -Werror=stringop-overflow \
            -Wno-error=compare-distinct-pointer-types \
            -I gnu-compat/include -I cpu/include
 GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))

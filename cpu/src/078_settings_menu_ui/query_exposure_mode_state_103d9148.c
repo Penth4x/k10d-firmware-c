@@ -27,7 +27,7 @@ uint32_t query_exposure_mode_state_103d9148(cls_1059656c *param_1,int param_2)
   uint uVar3;
   uint uVar4;
   uint32_t uVar5;
-  char cVar6;
+  signed char cVar6;
   uintptr_t sp;
   
   iVar1 = menu_item_register((int)param_1->field_0x0,0x180000b);

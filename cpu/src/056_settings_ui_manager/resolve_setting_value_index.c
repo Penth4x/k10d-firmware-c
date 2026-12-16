@@ -24,7 +24,7 @@ uint32_t resolve_setting_value_index(cls_10595334 *param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  char cVar4;
+  signed char cVar4;
   uintptr_t sp;
   
   if (param_2 == 0x10b0038) {

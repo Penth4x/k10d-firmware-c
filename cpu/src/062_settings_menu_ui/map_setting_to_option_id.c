@@ -28,7 +28,7 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
   uint uVar3;
   uint uVar4;
   uint32_t uVar5;
-  char cVar6;
+  signed char cVar6;
   uintptr_t sp;
   
   if (param_2 == 0x1050080) {

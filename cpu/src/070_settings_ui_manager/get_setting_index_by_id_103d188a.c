@@ -15,7 +15,7 @@ uint32_t get_setting_index_by_id_103d188a(cls_10595f9c *param_1,int param_2)
   } _frm;
   int iVar1;
   uint uVar2;
-  char cVar3;
+  signed char cVar3;
   uintptr_t sp;
   
   if (param_2 == 0x18b0012) {
