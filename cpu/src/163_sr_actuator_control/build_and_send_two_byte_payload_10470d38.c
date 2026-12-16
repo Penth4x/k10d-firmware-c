@@ -28,7 +28,7 @@ void build_and_send_two_byte_payload_10470d38(int param_1,uint32_t param_2,uint3
     uint8_t auStack_58[80];
   } frame_;
   puVar2 = frame_.auStack_6c;
-  pvVar1 = (void *)read_dat_50000000_upper_nibble();
+  pvVar1 = (void *)(uintptr_t)read_dat_50000000_upper_nibble();
   format_string_to_buffer_10545140(frame_.auStack_58,&DAT_105a9788/*ROM*/,pvVar1,param_4);
   *(uint16_t *)(puVar2 + 2) = 7;
   *(uint16_t *)(puVar2 + 6) = 0xff;

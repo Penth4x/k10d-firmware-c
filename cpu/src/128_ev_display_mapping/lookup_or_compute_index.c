@@ -58,7 +58,7 @@ uint lookup_or_compute_index(uint32_t first_param,uint expected_field_a,uint exp
   version_compare_result = compute_float_division(index,0x41000000);
   index = multiply_fixed_point_values_10544412(version_compare_result,0x42880000);
   d1 = convert_signed_byte_to_unsigned(index);
-  d4 = add_two_64_bit_integers((uint)(d1 >> 32),(void *)(uint)d1,0x3fe00000,0);
+  d4 = add_two_64_bit_integers((uint)(d1 >> 32),(uint)d1,0x3fe00000,0);
   index = normalize_fixed_point_value_105448ac((uint)(d4 >> 32),(uint)d4);
   index_low_bits = index & 0xff;
   if (index_low_bits < 0x1c) {

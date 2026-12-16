@@ -17,6 +17,6 @@ void call_two_helpers_with_params_10485e6c(uint32_t param_1,uint32_t param_2,voi
                  uint16_t param_5,uint16_t param_6)
 {
   store_two_word_pair((uint32_t)param_1, (uint32_t)param_2);
-  build_and_apply_two_stage_update((void *)(param_3),(char *)(param_4),(uint32_t)(param_5),(void *)(param_6));
+  build_and_apply_two_stage_update((void *)(param_3),(char *)(param_4),(uint32_t)(param_5),(void *)(uintptr_t)(param_6));
   return;
 }

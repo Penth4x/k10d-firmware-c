@@ -33,15 +33,15 @@ void serialize_state_to_buffer(uint32_t param_1,int param_2)
     uVar1 = *(ushort *)(iVar5 + 0x14);
     puVar3 = *(uint16_t **)(iVar5 + 0x18);
     append_bytes_to_ring_buffer(param_2,0x105d9110/*ROM*/,0);
-    copy_stream_bytes_into_struct((int)(param_2),(char *)(*(uint16_t *)(iVar5 + 0x14)),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(param_2),(char *)(uintptr_t)(*(uint16_t *)(iVar5 + 0x14)),(int)(1),(void *)(0));
     append_newline_to_buffer(param_2,0);
     iVar2 = 0;
     if (uVar1 != 0) {
       do {
         append_bytes_to_ring_buffer(param_2,0x105d9120/*ROM*/,0);
-        copy_stream_bytes_into_struct((int)(param_2),(void *)(*puVar3),(int)(1),(void *)(0));
+        copy_stream_bytes_into_struct((int)(param_2),(void *)(uintptr_t)(*puVar3),(int)(1),(void *)(0));
         append_bytes_to_ring_buffer(param_2,0x105d9128/*ROM*/,0);
-        copy_stream_bytes_into_struct((int)(param_2),(void *)(puVar3[1]),(int)(1),(void *)(0));
+        copy_stream_bytes_into_struct((int)(param_2),(void *)(uintptr_t)(puVar3[1]),(int)(1),(void *)(0));
         append_bytes_to_ring_buffer(param_2,0x105d9130/*ROM*/,0);
         copy_stream_bytes_into_struct((int)(param_2),(void *)(puVar3[2] & 0xf),(int)(1),(void *)(0));
         append_bytes_to_ring_buffer(param_2,0x105d9138/*ROM*/,0);
@@ -58,12 +58,12 @@ void serialize_state_to_buffer(uint32_t param_1,int param_2)
     append_bytes_to_ring_buffer(param_2,0x105d9148/*ROM*/,0);
     parse_and_store_buffered_records(param_2,puVar3,1,0);
     copy_stream_bytes_into_struct((int)(param_2),(void *)(uVar4),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(param_2),(char *)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(param_2),(char *)(uintptr_t)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
     append_newline_to_buffer(param_2,0);
     iVar2 = 0;
     if (uVar4 != 0) {
       do {
-        copy_stream_bytes_into_struct((int)(param_2),(void *)(*puVar3),(int)(1),(void *)(0));
+        copy_stream_bytes_into_struct((int)(param_2),(void *)(uintptr_t)(*puVar3),(int)(1),(void *)(0));
         append_newline_to_buffer(param_2,0);
         iVar2 = iVar2 + 1;
         puVar3 = puVar3 + 1;
@@ -74,12 +74,12 @@ void serialize_state_to_buffer(uint32_t param_1,int param_2)
     append_bytes_to_ring_buffer(param_2,0x105d9150/*ROM*/,0);
     parse_and_store_buffered_records(param_2,puVar3,1,0);
     copy_stream_bytes_into_struct((int)(param_2),(void *)(uVar4),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(param_2),(char *)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(param_2),(char *)(uintptr_t)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
     append_newline_to_buffer(param_2,0);
     iVar2 = 0;
     if (uVar4 != 0) {
       do {
-        copy_stream_bytes_into_struct((int)(param_2),(void *)(*puVar3),(int)(1),(void *)(0));
+        copy_stream_bytes_into_struct((int)(param_2),(void *)(uintptr_t)(*puVar3),(int)(1),(void *)(0));
         append_newline_to_buffer(param_2,0);
         iVar2 = iVar2 + 1;
         puVar3 = puVar3 + 1;
@@ -90,12 +90,12 @@ void serialize_state_to_buffer(uint32_t param_1,int param_2)
     append_bytes_to_ring_buffer(param_2,0x105d9158/*ROM*/,0);
     parse_and_store_buffered_records(param_2,puVar3,1,0);
     copy_stream_bytes_into_struct((int)(param_2),(void *)(uVar4),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(param_2),(char *)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(param_2),(char *)(uintptr_t)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
     append_newline_to_buffer(param_2,0);
     iVar2 = 0;
     if (uVar4 != 0) {
       do {
-        copy_stream_bytes_into_struct((int)(param_2),(void *)(*puVar3),(int)(1),(void *)(0));
+        copy_stream_bytes_into_struct((int)(param_2),(void *)(uintptr_t)(*puVar3),(int)(1),(void *)(0));
         append_newline_to_buffer(param_2,0);
         iVar2 = iVar2 + 1;
         puVar3 = puVar3 + 1;
@@ -106,12 +106,12 @@ void serialize_state_to_buffer(uint32_t param_1,int param_2)
     append_bytes_to_ring_buffer(param_2,0x105d9160/*ROM*/,0);
     parse_and_store_buffered_records(param_2,puVar3,1,0);
     copy_stream_bytes_into_struct((int)(param_2),(void *)(uVar4),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(param_2),(char *)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(param_2),(char *)(uintptr_t)(puVar3[uVar4 - 1]),(int)(1),(void *)(0));
     append_newline_to_buffer(param_2,0);
     iVar2 = 0;
     if (uVar4 != 0) {
       do {
-        copy_stream_bytes_into_struct((int)(param_2),(void *)(*puVar3),(int)(1),(void *)(0));
+        copy_stream_bytes_into_struct((int)(param_2),(void *)(uintptr_t)(*puVar3),(int)(1),(void *)(0));
         append_newline_to_buffer(param_2,0);
         iVar2 = iVar2 + 1;
         puVar3 = puVar3 + 1;

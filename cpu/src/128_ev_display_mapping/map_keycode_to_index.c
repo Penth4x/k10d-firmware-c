@@ -42,7 +42,7 @@ uint map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
   compare_result = compare_signed_fixed_point(scan_index,0x3f800000);
   scan_index = compute_float_division(compare_result,0x41000000);
   d1 = convert_signed_byte_to_unsigned(scan_index);
-  d4 = add_two_64_bit_integers((uint)(d1 >> 32),(void *)(uint)d1,0x3fe00000,0);
+  d4 = add_two_64_bit_integers((uint)(d1 >> 32),(uint)d1,0x3fe00000,0);
   scan_index = normalize_fixed_point_value_105448ac((uint)(d4 >> 32),(uint)d4);
   adjusted_index = scan_index & 0xff;
   if (adjusted_index < 0x20) {

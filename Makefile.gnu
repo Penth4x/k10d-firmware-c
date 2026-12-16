@@ -27,7 +27,7 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
            -Wno-implicit-function-declaration \
            -Wno-error=incompatible-pointer-types \
            -Werror=int-conversion \
-           -Wno-error=int-to-pointer-cast \
+           -Werror=int-to-pointer-cast \
            -Werror=pointer-to-int-cast \
            -Wno-error=switch-outside-range \
            -Werror=overflow \

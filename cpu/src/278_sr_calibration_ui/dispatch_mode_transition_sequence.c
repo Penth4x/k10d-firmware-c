@@ -50,7 +50,7 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
       build_and_send_16_byte_command((int)(*param_1),(void *)(0x105d6e5c/*ROM*/));
     }
     else if (uVar5 == 5) {
-      pvVar2 = (void *)get_cached_high_nibble();
+      pvVar2 = (void *)(uintptr_t)get_cached_high_nibble();
       format_string_to_buffer_10545140(frame_.auStack_58,(char *)0x105d6e6c/*ROM*/,pvVar2,param_4);
       *(uint16_t *)(puVar7 + 2) = 7;
       *(uint16_t *)(puVar7 + 6) = 0xff;

@@ -64,7 +64,7 @@ void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_
       uVar10 = CONCAT44(uVar6,uVar7);
     }
   }
-  format_string_to_buffer_10545140((uint8_t *)0x800197c8/*SDRAM*/,pcVar5,(void *)((ulonglong)uVar10 >> 0x20),(void *)uVar10);
+  format_string_to_buffer_10545140((uint8_t *)0x800197c8/*SDRAM*/,pcVar5,(void *)(uintptr_t)((ulonglong)uVar10 >> 0x20),(void *)(uintptr_t)uVar10);
   if (param_2 == 2) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
     (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)

@@ -60,7 +60,7 @@ uint quantize_exposure_value(uint32_t unused_arg,uint ev_num,uint ev_den,uint ev
   ev_negated_num = compare_version_fields(ev_scaled,ev_table_idx);
   ev_scaled = compute_float_division(ev_negated_num,0x41000000);
   d1 = convert_signed_byte_to_unsigned(ev_scaled);
-  d2 = add_two_64_bit_integers((uint)(d1 >> 32), (void *)(uint)d1, 0x3fe00000, 0);
+  d2 = add_two_64_bit_integers((uint)(d1 >> 32), (uint)d1, 0x3fe00000, 0);
   ev_scaled = normalize_fixed_point_value_105448ac((uint)(d2 >> 32), (uint)d2);
   ev_scaled = ev_scaled & 0xff;
   if (ev_mode == 1) {

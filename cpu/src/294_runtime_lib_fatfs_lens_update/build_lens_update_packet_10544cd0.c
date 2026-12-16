@@ -69,8 +69,8 @@ uint64_t build_lens_update_packet_10544cd0(uint param_1,void *param_2)
     }
     uVar7 = abs_uint32(iVar4);
     uVar1 = (uint)(uVar7 >> 32);
-    d_sub = compare_64_bit_integers(uStack_8,(void *)uStack_4,0x3ff00000,0);
-    d_add = add_two_64_bit_integers(uStack_8,(void *)uStack_4,0x3ff00000,0);
+    d_sub = compare_64_bit_integers(uStack_8,(uint)uStack_4,0x3ff00000,0);
+    d_add = add_two_64_bit_integers(uStack_8,(uint)uStack_4,0x3ff00000,0);
     uVar8 = multiply_fixed_point_values_105445a2((uint)(d_sub >> 32),(uint)d_sub,(uint)(d_add >> 32),(uint)d_add);
     uVar2 = (uint)(uVar8 >> 32);
     uVar3 = (uint)uVar8;
@@ -79,19 +79,19 @@ uint64_t build_lens_update_packet_10544cd0(uint param_1,void *param_2)
     uStack_4 = DAT_10622230;
     for (puVar5 = &DAT_10622224; (uint *)((int)&DAT_106221f8 + 3) < puVar5; puVar5 = puVar5 + -2) {
       d_p = (uint64_t)multiply_two_floats(uStack_8,uStack_4,(uint)(d_z2 >> 32),(uint)d_z2);
-      d_p = add_two_64_bit_integers((uint)(d_p >> 32),(void *)(uint)d_p,*puVar5,puVar5[1]);
+      d_p = add_two_64_bit_integers((uint)(d_p >> 32),(uint)d_p,*puVar5,puVar5[1]);
       uStack_8 = (uint)(d_p >> 32);
       uStack_4 = (uint)d_p;
     }
     d_p = (uint64_t)multiply_two_floats(uStack_8,uStack_4,(uint)(d_z2 >> 32),(uint)d_z2);
     d_t1 = (uint64_t)multiply_two_floats((uint)(d_p >> 32),(uint)d_p,uVar2,uVar3);
     d_t2 = (uint64_t)multiply_two_floats((uint)(d_sub >> 32),(uint)d_sub,uVar2,uVar3);
-    d_t3 = compare_64_bit_integers((uint)(d_t1 >> 32),(void *)(uint)d_t1,(uint)(d_t2 >> 32),(uint)d_t2);
+    d_t3 = compare_64_bit_integers((uint)(d_t1 >> 32),(uint)d_t1,(uint)(d_t2 >> 32),(uint)d_t2);
     d_t4 = (uint64_t)multiply_two_floats(uVar1,(uint)uVar7,0x3d53de6a,0xf278ece6);
-    d_t3 = add_two_64_bit_integers((uint)(d_t3 >> 32),(void *)(uint)d_t3,(uint)(d_t4 >> 32),(uint)d_t4);
-    d_t3 = add_two_64_bit_integers((uint)(d_t3 >> 32),(void *)(uint)d_t3,(uint)(d_sub >> 32),(uint)d_sub);
+    d_t3 = add_two_64_bit_integers((uint)(d_t3 >> 32),(uint)d_t3,(uint)(d_t4 >> 32),(uint)d_t4);
+    d_t3 = add_two_64_bit_integers((uint)(d_t3 >> 32),(uint)d_t3,(uint)(d_sub >> 32),(uint)d_sub);
     d_t4 = (uint64_t)multiply_two_floats(uVar1,(uint)uVar7,0x3fe62e42,0xfefa3000);
-    d_res = add_two_64_bit_integers((uint)(d_t4 >> 32),(void *)(uint)d_t4,(uint)(d_t3 >> 32),(uint)d_t3);
+    d_res = add_two_64_bit_integers((uint)(d_t4 >> 32),(uint)d_t4,(uint)(d_t3 >> 32),(uint)d_t3);
     return d_res;
   }
 }

@@ -125,7 +125,7 @@ LAB_10546ad2:
     uStack_28 = (uint32_t)(d1 >> 32);
     uStack_28 = CONCAT22(((uint16_t)((uint64_t)(uStack_28) >> 16)) + 0x200,((uint16_t)((uint64_t)(uStack_28) >> 0)));
     d2 = compute_lens_fw_crc32(uVar12);
-    d3 = add_two_64_bit_integers((uint)(d2 >> 32),(void *)(uint)d2,uStack_28,(uint)d1);
+    d3 = add_two_64_bit_integers((uint)(d2 >> 32),(uint)d2,uStack_28,(uint)d1);
     uStack_24 = (uint32_t)d3;
     uStack_28 = (uint32_t)(d3 >> 32);
   }

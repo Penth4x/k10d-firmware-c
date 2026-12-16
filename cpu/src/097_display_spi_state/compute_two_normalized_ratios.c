@@ -123,10 +123,10 @@ void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_
         param_1->field_0xae = (short)((uint)(_cfg_a8.iStack_80 + _cfg_a8.iStack_7c) / uVar3);
         if (*(char *)(param_1->field_0xf4 + 0x40) != '\0') {
           append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3dc/*ROM*/,0);
-          copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(param_1->field_0xac),1,0);
+          copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(uintptr_t)(param_1->field_0xac),1,0);
           append_newline_to_buffer(param_1->field_0xf4,0);
           append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3e4/*ROM*/,0);
-          copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(param_1->field_0xae),1,0);
+          copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(uintptr_t)(param_1->field_0xae),1,0);
           append_newline_to_buffer(param_1->field_0xf4,0);
         }
       }
@@ -174,10 +174,10 @@ void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_
       param_1->field_0xb0 = (short)((uint)(_cfg_a8.iStack_24 + _cfg_a8.iStack_28) / uVar3);
       if (*(char *)(param_1->field_0xf4 + 0x40) != '\0') {
         append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3f0/*ROM*/,0);
-        copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(param_1->field_0xb2),1,0);
+        copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(uintptr_t)(param_1->field_0xb2),1,0);
         append_newline_to_buffer(param_1->field_0xf4,0);
         append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3f8/*ROM*/,0);
-        copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(param_1->field_0xb0),1,0);
+        copy_stream_bytes_into_struct(param_1->field_0xf4,(void*)(uintptr_t)(param_1->field_0xb0),1,0);
         append_newline_to_buffer(param_1->field_0xf4,0);
       }
     }
