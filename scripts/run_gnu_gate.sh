@@ -195,8 +195,20 @@ if [ -f "$OUTDIR/fdiff.txt" ]; then
 fi
 
 echo ""
+# In-place images (sections .ip_*): the cross-layer ABI must hold -- every function, data pointer, vector entry
+# and RAM-flasher entry one flash layer reaches in another at its stock address, and the RAM flasher naming no
+# main-firmware code (scripts/check_abi_pins.py). A relocated image keeps all of stock underneath and is exempt.
+ABI_RC=0
+if [ -f "$CAND_ELF" ] && "${OBJDUMP:-fr30-elf-objdump}" -h "$CAND_ELF" | grep -q " \.ip_"; then
+    echo "[in-place] Running check_abi_pins.py (HARD check)..."
+    python3 "$SCRIPT_DIR/check_abi_pins.py" --nm "$(dirname "${OBJDUMP:-/home/memorai/fr30-toolchain/bin/fr30-elf-objdump}")/fr30-elf-nm" "$CAND_ELF" | tee "$OUTDIR/check_abi_pins.txt" || ABI_RC=$?
+fi
 echo "=== Gate verdict: $LABEL ==="
 GATE_FAIL=0
+if [ "$ABI_RC" -ne 0 ]; then
+    echo "  FAIL: check_abi_pins.py: the in-place image breaks the cross-layer ABI (rc=$ABI_RC)"
+    GATE_FAIL=1
+fi
 if [ "$STKARGS_RC" -ne 0 ]; then
     echo "  FAIL: check_stack_args.py reported dropped stack arguments (rc=$STKARGS_RC)"
     GATE_FAIL=1

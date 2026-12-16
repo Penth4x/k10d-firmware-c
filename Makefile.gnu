@@ -58,7 +58,7 @@ CNAMESOBJ  = $(OUT)/cnames.o
 BRIDGEOBJ  = $(OUT)/softfloat_bridge.o
 ALIASOBJ   = $(OUT)/runtime_aliases.o
 
-.PHONY: all clean link
+.PHONY: all clean link inplace
 all: $(OUT)/firmware_gnu.elf
 
 $(SHIMOBJ): gnu-compat/libgcc_shim.c
@@ -158,6 +158,18 @@ $(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
 	@python3 scripts/fasm2gas.py $< $(dir $@)/$*.s
 	@rm -f $@.FAIL
 	@$(AS) -o $@ $(dir $@)/$*.s 2> $@.err || { echo "ASM FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+
+# In-place image: every function back in stock's own flash layout (no relocation), the cross-layer ABI at
+# stock addresses (scripts/check_abi_pins.py must pass), stock's boot block kept. Output:
+# $(OUT)/candidate_inplace.BIN + its ELF/map. Uses the relocated link of the same objects for its pins.
+STOCK_BIN ?= /home/memorai/k10d-re/FWDC162B.BIN
+inplace: $(OUT)/firmware_gnu.elf
+	@python3 scripts/gen_inplace_gnu_lk.py --objdump $(OBJDUMP) --nm $(CROSS)nm --as $(AS) --objcopy $(OBJCOPY) \
+	  $(OUT)/objects.lst $(OUT)/firmware_gnu.elf $(OUT)/link.cmd $(OUT)/inplace.lk $(OUT)/ip.cmd
+	@$(LD) --relax @$(OUT)/ip.cmd -Map $(OUT)/ip.map -o $(OUT)/inplace.elf 2> $(OUT)/ip.err || { grep -v 'orphan section' $(OUT)/ip.err | head; exit 1; }
+	@python3 scripts/check_abi_pins.py --nm $(CROSS)nm $(OUT)/inplace.elf
+	@FR30_TOOLCHAIN=$(FR30_TOOLCHAIN) python3 scripts/gnu_inplace_pack.py $(OUT)/inplace.elf $(STOCK_BIN) $(OUT)/inplace.lk $(OUT)/candidate_inplace.BIN
+	@python3 scripts/elf_to_etr_map.py $(OUT)/inplace.elf $(OUT)/candidate_inplace.map
 
 clean:
 	rm -rf $(OUT)
