@@ -11,8 +11,11 @@
 void FUN_100f0770(uint16_t *param_1,uint16_t param_2)
 
 {
+  /* Full AMD word program, matching stock (0x100f0770): AA 55 A0, then data.
+   * Ghidra dropped the first AA write to 0x10000aaa (same class as ramflash_80000508). */
+  (*(volatile uint16_t *)0x10000aaa) = 0xaa;
   (*(volatile uint16_t *)0x10000554) = 0x55;
   (*(volatile uint16_t *)0x10000aaa) = 0xa0;
-  *param_1 = param_2;
+  (*(volatile uint16_t *)param_1) = param_2;
   return;
 }

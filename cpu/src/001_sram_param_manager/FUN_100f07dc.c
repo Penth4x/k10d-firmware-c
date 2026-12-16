@@ -11,6 +11,9 @@
 uint16_t FUN_100f07dc(void)
 
 {
+  /* Full AMD autoselect entry + CFI query, matching stock (0x100f07dc): AA 55 90, then 98.
+   * Ghidra dropped the first AA write to 0x10000aaa (same class as ramflash_800005e4). */
+  (*(volatile uint16_t *)0x10000aaa) = 0xaa;
   (*(volatile uint16_t *)0x10000554) = 0x55;
   (*(volatile uint16_t *)0x10000aaa) = 0x90;
   (*(volatile uint16_t *)0x100000aa) = 0x98;

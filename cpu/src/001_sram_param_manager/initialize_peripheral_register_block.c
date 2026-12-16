@@ -8,6 +8,8 @@
 
 void initialize_peripheral_register_block(void)
 {
+  byte strap;
+
   /* Block 1 (0x50000100): offset 9 = 0 */
   DAT_50000109 = 0;
 
@@ -21,8 +23,10 @@ void initialize_peripheral_register_block(void)
   DAT_50000100 = 0;
   DAT_50000200 = 0;
 
-  /* Offset 1: conditional on (DAT_50000109 & 0xf0) — always takes else path
-     since DAT_50000109 was just set to 0 above */
+  /* Read hardware board-revision strap pins (bits 4-7 of PDR9; DDR9=0x05 -> inputs).
+     Stock 0x100f00dc..0x100f0102 checks (strap == 0xf0 || strap == 0x10) before offset 1
+     (both branches write identical values 0/0x70/0xf) and again at offset 13 (0x40 vs 0). */
+  strap = DAT_50000109 & 0xf0;
   DAT_50000301 = 0xf;
   DAT_50000201 = 0x70;
   DAT_50000101 = 0;
@@ -73,10 +77,14 @@ void initialize_peripheral_register_block(void)
   DAT_5000010c = 0;
   DAT_5000020c = 0xf3;
 
-  /* Offset 13 (0x0d): second conditional on (DAT_50000109 & 0xf0) —
-     always takes else path (value is still 0) */
+  /* Offset 13 (0x0d): board-revision strap check (stock 0x100f0162..0x100f017a). */
   DAT_5000030c = 0;
-  DAT_5000010d = 0;
+  if ((strap == 0xf0) || (strap == 0x10)) {
+    DAT_5000010d = 0x40;
+  }
+  else {
+    DAT_5000010d = 0;
+  }
   DAT_5000020d = 0xff;
 
   /* Offset 14 (0x0e) */
