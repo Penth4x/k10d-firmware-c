@@ -15,9 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint copy_bytes_with_alignment(uint32_t *param_1,uint32_t *param_2,uint param_3,uint param_4)
+uint copy_bytes_with_alignment(void *param_1_p,void *param_2_p,uint param_3,uint param_4)
 
 {
+  uint32_t *param_1 = param_1_p;
+  uint32_t *param_2 = param_2_p;
   int iVar1;
   uint32_t uVar2;
   
