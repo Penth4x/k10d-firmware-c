@@ -15,11 +15,11 @@
 bool sd_cmd3_get_rca(void *param_1)
 
 {
-  int extraout_r4;
+  uint32_t ret;
   
-  sd_cmd12_stop_transfer(param_1);
-  if (extraout_r4 != 0) {
+  ret = sd_cmd12_stop_transfer(param_1);
+  if (ret != 0) {
     *(short *)((int)param_1 + 0xe0) = (short)((uint)*(uint32_t *)((int)param_1 + 0x3b4) >> 0x10);
   }
-  return extraout_r4 != 0;
+  return ret != 0;
 }

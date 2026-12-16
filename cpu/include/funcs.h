@@ -4869,7 +4869,7 @@ uint32_t sdhc_send_command(void *param_1,uint param_2,uint32_t param_3,uint32_t 
 uint check_sd_command_allowed(void *param_1,uint param_2);
 void sdhc_send_cmd0(void *param_1);
 uint32_t sdhc_send_command_209(void *param_1);
-void sd_cmd12_stop_transfer(void *param_1);
+uint32_t sd_cmd12_stop_transfer(void *param_1);
 uint32_t sdhc_read_one_block(int param_1,uint32_t param_2,void *param_3);
 uint32_t sdhc_select_card(void *param_1,int param_2);
 uint32_t sd_cmd8_send_if_cond(void *param_1,int param_2,ushort *param_3);
