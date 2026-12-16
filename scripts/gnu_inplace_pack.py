@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""gnu_inplace_pack.py -- the in-place gcc ELF (scripts/gen_inplace_gnu_lk.py) -> a candidate firmware image.
+
+Starts from stock, ERASES (0xff) every in-place hole first -- stock code a hole held is replaced, not left
+behind for a wild branch to land in -- then writes every loadable section at its load address, and refuses
+any section that would write outside the holes, the pinned ranges or the flasher's slot (stock data islands
+stay byte-identical). Fixes both partition checksums.
+
+  gnu_inplace_pack.py <inplace.elf> <stock.BIN> <inplace.lk> <out.BIN>
+"""
+import os, re, struct, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from gnu_overlay_fixed import fix_checksum
+import inplace_main as IM
+import gen_inplace_gnu_lk as G
+
+BASE = 0x10000000
+SHT_PROGBITS = 1
+
+def loadable(elf):
+    """(name, lma, bytes) of every PROGBITS alloc section, LMA from objdump -h, contents from the section headers"""
+    b = open(elf, 'rb').read()
+    shoff, = struct.unpack_from('>I', b, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from('>HHH', b, 0x2e)
+    hdr = [struct.unpack_from('>IIIIIIIIII', b, shoff + i * shentsize) for i in range(shnum)]
+    stroff = hdr[shstrndx][4]
+    lma = {}
+    txt = subprocess.check_output([os.path.join(os.environ.get('FR30_TOOLCHAIN', '/home/memorai/fr30-toolchain'), 'bin', 'fr30-elf-objdump'), '-h', elf], text=True)
+    for m in re.finditer(r'^\s*\d+\s+(\S+)\s+([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)', txt, re.M):
+        lma[m.group(1)] = int(m.group(4), 16)
+    out = []
+    for name, typ, flags, addr, off, size, *_ in hdr[1:]:
+        n = b[stroff + name: b.index(b'\0', stroff + name)].decode()
+        if typ == SHT_PROGBITS and flags & 2 and size:
+            out.append((n, lma.get(n, addr), b[off:off + size]))
+    return out
+
+def main():
+    elf, stock, lk, out = sys.argv[1:5]
+    img = bytearray(open(stock, 'rb').read())
+    holes = [(int(m.group(1), 16), int(m.group(2), 16)) for m in
+             re.finditer(r'\.ip_\w+ 0x([0-9a-f]+) :.*?ASSERT\(\. <= 0x([0-9a-f]+)', open(lk).read(), re.S)]
+    # every hole the generator computed, used or not: recompute from stock exactly as the generator does
+    pins = G.pinned_ranges(elf, os.path.join(os.environ.get('FR30_TOOLCHAIN', '/home/memorai/fr30-toolchain'), 'bin', 'fr30-elf-objdump'))
+    cuts = pins + list(IM.NOT_OURS) + [(G.FLASHER_ROM, G.FLASHER_ROM + G.FLASHER_SLOT - 1)]
+    allholes = [h for hs in G.holes(bytes(img), cuts).values() for h in hs]      # [start, end)
+    erased = 0
+    for lo, hi in allholes:
+        img[lo - BASE:hi - BASE] = b'\xff' * (hi - lo); erased += hi - lo
+    ok = [tuple(h) for h in allholes] + [(x, y + 1) for x, y in pins] + [(G.FLASHER_ROM, G.FLASHER_ROM + G.FLASHER_SLOT)]
+    ok.sort()
+    def inside(lo, hi):
+        return any(a <= lo and hi <= b for a, b in ok)
+    bad, n, tot = [], 0, 0
+    for name, l, data in loadable(elf):
+        if not (BASE <= l and l + len(data) <= BASE + len(img)):
+            bad.append('%s @%#x outside the image' % (name, l)); continue
+        if not inside(l, l + len(data)):
+            bad.append('%s [%#x,%#x) is not inside one hole / pinned range / the flasher slot' % (name, l, l + len(data))); continue
+        img[l - BASE:l - BASE + len(data)] = data; n += 1; tot += len(data)
+    if bad:
+        print('\n'.join(bad[:20])); sys.exit('FATAL: %d section(s) would write outside the in-place areas' % len(bad))
+    cm, vm = fix_checksum(img, 0, 0x800000, 0xfc)
+    cd, vd = fix_checksum(img, 0x800000, 0x840000, 0x80007c)
+    open(out, 'wb').write(img)
+    rv = struct.unpack_from('>I', img, 0xffffc)[0]
+    print('erased %d holes (%d B); wrote %d sections (%d B); reset vector -> %08x; checksums %s -> %s'
+          % (len(allholes), erased, n, tot, rv, 'VALID' if vm == 0 and vd == 0 else 'BAD', out))
+    if len(img) != os.path.getsize(stock): sys.exit('FATAL: image size changed')
+
+if __name__ == '__main__':
+    main()

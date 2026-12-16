@@ -18,7 +18,10 @@ OBJCOPY = $(CROSS)objcopy
 OBJDUMP = $(CROSS)objdump
 
 CODEBASE ?= 0x10840000
-CFLAGS   = -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
+# in-place link (scripts/gen_inplace_gnu_lk.py): one section per function and per const object, so the linker can
+# place each into the stock code holes (--enable-non-contiguous-regions)
+INPLACE_CFLAGS ?= -ffunction-sections -fdata-sections
+CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
            -D'__interrupt=__attribute__((interrupt))' \
            -fno-aggressive-loop-optimizations \
            -Wno-implicit-function-declaration \
@@ -137,12 +140,13 @@ $(COBJ)/%.o: cpu/src/%.c
 
 # RAM flasher: rename .text -> .flasher (and .rodata* -> .flasher) so the
 # linker script can pin it at 0x80000448 AT(0x10000200). gcc ignores fcc's
-# #pragma section CODE=FLASHER, so we post-process the objects.
+# #pragma section CODE=FLASHER, so we post-process the objects. One .text per object (no per-function sections),
+# or the rename below has nothing to match.
 
 $(COBJ)/000_ram_flasher/%.o: cpu/src/000_ram_flasher/%.c
 	@mkdir -p $(dir $@)
 	@rm -f $@.FAIL
-	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+	@$(CC) $(CFLAGS) -fno-function-sections -fno-data-sections -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
 	@for s in .rodata .rodata.*; do \
 	  $(OBJCOPY) --rename-section $$s=.flasher $@ 2>/dev/null || true; \
 	done
