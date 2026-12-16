@@ -9,9 +9,10 @@
 /* WARNING: Instruction at (ram,0x103688a2) overlaps instruction at (ram,0x103688a0)
     */
 
-uint32_t dispatch_mode_change_event_10368890(cls_10558e74 *ctx, uint32_t event_id)
+uint32_t dispatch_mode_change_event_10368890(cls_10557a18 *_self_p1, uint32_t event_id)
 
 {
+  cls_10558e74 *ctx = (cls_10558e74 *)(void *)_self_p1;
   bool cond_ok;
   char byte_4c;
   char byte_before;

@@ -108,11 +108,11 @@ void populate_struct_from_global_block(cls_10557f3c *obj)
   status_word = init_sram_block_and_store_param(obj);
   if ((status_word & 1) == 0) {
     if ((status_word & 2) != 0) {
-      dispatch_event_and_return_offset(obj, &global_block_ptr, 1);
+      dispatch_event_and_return_offset(&obj->base_10557c88, &global_block_ptr, 1);
     }
   }
   else {
-    dispatch_event_and_return_offset(obj, &global_block_ptr, 0);
+    dispatch_event_and_return_offset(&obj->base_10557c88, &global_block_ptr, 0);
   }
   obj_base2 = (int)obj + 0x80;
   field_val = FUN_104c285c((int)(global_block_ptr), (int)(2));

@@ -33,7 +33,7 @@ cls_105577f8 * initialize_camera_mode_context_1036669e(cls_105577f8 *param_1)
   param_1->field_0x1c = 0;
   param_1->field_0x50 = 0;
   frame_.iStack_c = 5;
-  iVar1 = query_state_and_flag_range(param_1,&frame_.iStack_c);
+  iVar1 = query_state_and_flag_range(&param_1->base_10557c88,&frame_.iStack_c);
   if (iVar1 != 0) {
     uVar2 = get_or_create_singleton_object_1036c796();
     uVar7 = 1;
@@ -77,7 +77,7 @@ cls_105577f8 * initialize_camera_mode_context_1036669e(cls_105577f8 *param_1)
     uVar2 = 0;
   }
   uVar3 = 0;
-  dispatch_event_and_return_offset(param_1,&param_1->field_0x68,uVar2);
+  dispatch_event_and_return_offset(&param_1->base_10557c88,&param_1->field_0x68,uVar2);
   iVar4 = read_field_at_offset_100((void *)(param_1));
   pvVar5 = (char*)(param_1) ->field_0x68;
   iVar1 = *(int *)((int)pvVar5 + 8);

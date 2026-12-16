@@ -52,7 +52,7 @@ LAB_103739a6:
       return 0;
     }
     iStack_c = 0;
-    dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
+    dispatch_event_and_return_offset((cls_10557c88_hdr *)(void *)param_1,&iStack_c,0xffffffff);
     if (iStack_c == 0) {
       if (*(char *)((int)param_1 + 0x1c) == '\0') {
         *(uint8_t *)((int)param_1 + 0x29) = 1;

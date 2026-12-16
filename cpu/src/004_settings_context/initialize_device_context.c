@@ -32,13 +32,13 @@ cls_105576e0 * initialize_device_context(cls_105576e0 *ctx)
   int flag_out;
 
   flag_out = 5;
-  status = query_state_and_flag_range(ctx, &flag_out);
+  status = query_state_and_flag_range(&ctx->base_10557c88, &flag_out);
   if (status == 0) {
     if (flag_out == 1) {
       init_object_with_state_three_10365dc4((void *)(uint32_t)ctx);
       return ctx;
     }
-    status = dispatch_event_and_return_offset(ctx, &ctx->field_0x70, 0xffffffff);
+    status = dispatch_event_and_return_offset(&ctx->base_10557c88, &ctx->field_0x70, 0xffffffff);
     if (status == 1) {
       if (*(char *)(ctx->field_0x70 + 0x28) == '\0') {
         sram_flags = init_sram_block_and_store_param(ctx);

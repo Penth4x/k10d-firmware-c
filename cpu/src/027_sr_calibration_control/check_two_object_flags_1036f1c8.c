@@ -22,7 +22,7 @@ uint32_t check_two_object_flags_1036f1c8(cls_10557f3c *obj)
   check_result = process_event_and_return_field_1036bb6e(obj, 0xffffffff);
   result = 0;
   if ((check_result == 1) &&
-     (check_result = dispatch_event_and_return_offset(obj, (void *)((char *)obj + 0x28), 0xffffffff),
+     (check_result = dispatch_event_and_return_offset(&obj->base_10557c88, (void *)((char *)obj + 0x28), 0xffffffff),
       check_result == 1)) {
     result = 1;
   }

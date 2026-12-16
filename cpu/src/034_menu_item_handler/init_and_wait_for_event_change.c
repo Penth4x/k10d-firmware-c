@@ -23,7 +23,7 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
   param_1->field_0x14 = 0;
   param_1->field_0x15 = 0;
   param_1->field_0x1f = 0;
-  iVar3 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
+  iVar3 = query_state_and_flag_range(&param_1->base_10557c88,(uint32_t *)0x0);
   if ((iVar3 == 0) && (iVar3 = process_event_and_return_field_1036bb6e(param_1,0xffffffff), iVar3 == 1)) {
     write_second_field_of_struct(param_1,0);
     *(uint16_t *)((uint8_t *)param_1 + 0x2c) = 0x0;
@@ -47,7 +47,7 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
     *(uint32_t *)((uint8_t *)param_1 + 0x38) = 0x0;
     toggle_pointer_between_two_offsets((int)param_1);
     iStack_c = 0;
-    dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
+    dispatch_event_and_return_offset(&param_1->base_10557c88,&iStack_c,0xffffffff);
     if (iStack_c != 0) {
       uVar1 = *(ushort *)(iStack_c + 4);
       uVar2 = *(ushort *)(iStack_c + 6);
@@ -62,7 +62,7 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
         }
         iVar3 = dispatch_event_and_return_field(param_1,0xffffffff);
         if (iVar3 != 1) break;
-        dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
+        dispatch_event_and_return_offset(&param_1->base_10557c88,&iStack_c,0xffffffff);
       } while (((uint)*(ushort *)(iStack_c + 4) != (uint)uVar1) || ((uint)*(ushort *)(iStack_c + 6) != (uint)uVar2));
       if (param_1->field_0x34 == 0) {
         dispatch_three_params_and_return_offset(param_1,(uint)uVar1,(uint)uVar2);

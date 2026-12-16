@@ -28,7 +28,7 @@ cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
     uint8_t auStack_64[92];
   } frame_;
   puVar8 = (uint32_t *)frame_.auStack_b0;
-  iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
+  iVar1 = query_state_and_flag_range(&param_1->base_10557c88,(uint32_t *)0x0);
   if ((iVar1 != 0) || (iVar1 = check_two_object_flags_1036f1c8(param_1), iVar1 == 0)) {
     uVar2 = get_or_create_singleton_object_1036c796();
     pcVar3 = (cls_10557f3c *)read_array_element_bounded((uint32_t *)uVar2,1);

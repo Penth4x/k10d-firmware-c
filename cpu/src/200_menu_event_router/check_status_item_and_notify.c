@@ -16,7 +16,7 @@ bool check_status_item_and_notify(cls_105b5410 *param_1,int param_2)
   bool bVar5;
   
   if (param_2 == 0x1a) {
-    iVar1 = status_item_asserted(&param_1->field_0x4,iRam105b532c);
+    iVar1 = status_item_asserted(&param_1->sub_105a8a1c,iRam105b532c);
     iVar3 = iRam80010534;
     if (iVar1 == 0) {
       return false;
@@ -30,7 +30,7 @@ bool check_status_item_and_notify(cls_105b5410 *param_1,int param_2)
   }
   else {
     if (param_2 == 0x1e) {
-      iVar3 = status_item_asserted(&param_1->field_0x4,iRam105b533c);
+      iVar3 = status_item_asserted(&param_1->sub_105a8a1c,iRam105b533c);
       if (iVar3 == 0) {
         return false;
       }
@@ -45,7 +45,7 @@ bool check_status_item_and_notify(cls_105b5410 *param_1,int param_2)
       bVar5 = status_item_newly_asserted(&param_1->field_0x4,*(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
       return bVar5;
     }
-    iVar1 = status_item_asserted(&param_1->field_0x4,iRam105b52f0);
+    iVar1 = status_item_asserted(&param_1->sub_105a8a1c,iRam105b52f0);
     iVar3 = iRam80010544;
     if (iVar1 == 0) {
       return false;

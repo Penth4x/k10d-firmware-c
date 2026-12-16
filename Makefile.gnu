@@ -24,7 +24,7 @@ INPLACE_CFLAGS ?= -ffunction-sections -fdata-sections
 CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
            -D'__interrupt=__attribute__((interrupt))' \
            -fno-aggressive-loop-optimizations \
-           -Wno-implicit-function-declaration \
+           -Werror=implicit-function-declaration \
            -Wno-error=incompatible-pointer-types \
            -Werror=int-conversion \
            -Werror=int-to-pointer-cast \

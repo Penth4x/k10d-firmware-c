@@ -70,4 +70,9 @@ uint      soft_uint_divide(uint dividend, uint divisor);
 uint      soft_uint_modulo(uint dividend, uint divisor);
 uint64_t_ soft_uint_to_double(uint u);
 int       soft_uint_to_float(uint u);
+uint  parse_integer_token(void *param_1, uint param_2, void *param_3);
+int   normalize_fixed_point_value_10546d6a(void *param_1);
+int   convert_uint_to_hex_string(void *param_1, void *param_2, uint param_3);
+int   integer_divide(int param_1, int param_2);
+int   compute_modulo_10546d1c(int param_1, int param_2);
 #endif

@@ -32,7 +32,7 @@ uint32_t check_status_and_send_command(void *param_1)
     int iStack_c;
   } frame_;
   frame_.iStack_c = 0;
-  dispatch_event_and_return_offset(param_1,&frame_.iStack_c,0xffffffff);
+  dispatch_event_and_return_offset((cls_10557c88_hdr *)(void *)param_1,&frame_.iStack_c,0xffffffff);
   uVar2 = 1;
   if ((((frame_.iStack_c != 0) && (*(short *)(frame_.iStack_c + 4) == _DAT_80015d3c/*SDRAM*/)) && (*(short *)(frame_.iStack_c + 6) == _DAT_80015d3e/*SDRAM*/)) && ((_DAT_80015d1c/*SDRAM*/ == 2 && (DAT_80015f14/*SDRAM*/ != '\0')))) {
     copy_two_words_from_param2((int)frame_.auStack_1c,-0x7ffea2fc);
