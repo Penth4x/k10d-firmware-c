@@ -42,17 +42,16 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
     uVar4 = return_global_word_104592ce();
     uVar5 = return_global_word_104592ce();
     pcVar6 = (char *)0x105b9800/*ROM*/;
+    format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(int)(uint)uVar4 >> 8,(int)(uVar5 & 0xff));
   }
   else {
     uVar4 = return_global_word_104592ce();
     uVar5 = return_global_word_104592ce();
     iVar1 = return_global_word_104592d8((uint32_t)(&frame_.uStack_9));
     uVar2 = return_global_word_104592d8((uint32_t)(&frame_.uStack_9));
-    *piVar7 = iVar1 >> 8;
-    piVar7[1] = uVar2 & 0xff;
     pcVar6 = (char *)0x105b97e4/*ROM*/;
+    format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(int)(uint)uVar4 >> 8,(int)(uVar5 & 0xff),iVar1 >> 8,(int)(uVar2 & 0xff));
   }
-  format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(void *)((int)(uint)uVar4 >> 8),(void *)(uVar5 & 0xff));
   pvVar3 = (void *)menu_item_register(*(int *)(param_1 + 0x38),0x4000001);
   glyph_draw(pvVar3,frame_.abStack_5c);
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)
