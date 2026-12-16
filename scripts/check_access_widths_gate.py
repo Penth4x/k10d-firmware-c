@@ -20,6 +20,13 @@ and exact symbol sizes via nm -S, with basic-block-local imm + rel offset tracki
   5. [BINARY_NARROWER_FIELD_LD] No non-RTOS function may emit a disjoint narrower 1-byte
      load at offset O >= 0x10 where stock only does a 2-byte lduh (catches big-endian
      high-byte truncation like compute_and_dispatch_pixel_offset +0x14/+0x26).
+  6. [SOURCE_STACK_BE_WIDEN] No local 32-bit array element `arr[i] = narrow_fn(...)`
+     may store an 8-bit/16-bit funcs.h return value into a 32-bit stack array slot
+     (on big-endian FR30, 32-bit st puts the narrow value at +3/+2 instead of +0,
+     corrupting callees that read a struct byte/halfword at +0 — e.g. cpucom_poll_driver).
+  7. [BINARY_STACK_RECORD_BE_WIDEN] No non-RTOS function where stock writes a call
+     return value r4 via `stb/sth r4,@(r14,-N)` into a stack record passed to a callee
+     may emit zero `stb`/`sth` instructions while emitting 32-bit `st` into the stack.
 
 Exit 0 on PASS, 1 on any violation or missing required input.
 """
@@ -47,6 +54,20 @@ ST_IDX = re.compile(r"^(st|sth|stb)\s+(r\d+),@\(r13,(r\d+)\)$")
 LD_REG = re.compile(r"^(ld|lduh|ldub)\s+@(r\d+),(r\d+)$")
 ST_REG = re.compile(r"^(st|sth|stb)\s+(r\d+),@(r\d+)$")
 DMOV = re.compile(r"^(dmov|dmovh|dmovb)\s+(?:@(0x[0-9a-fA-F]+),r13|r13,@(0x[0-9a-fA-F]+))$")
+STB_R14_R4 = re.compile(r"^stb\s+r4,@\(r14,(-?\d+)\)$")
+STH_R14_R4 = re.compile(r"^sth\s+r4,@\(r14,(-?\d+)\)$")
+R14_ARG = re.compile(r"^(?:addn|add|mov)\s+r14,(r[4567])$")
+ST_STACK = re.compile(r"^st\s+r\d+,@\(r1[45],")
+NARROW_RET_DECL = re.compile(
+    r"^\s*(?:extern\s+)?(?:(?:unsigned|signed)\s+)?"
+    r"(?:uint8_t|int8_t|byte|uchar|char|uint16_t|int16_t|ushort|short|bool|_Bool)\s+"
+    r"([A-Za-z_]\w*)\s*\(",
+    re.M,
+)
+LOCAL_32BIT_ARR = re.compile(
+    r"\b(?:uint32_t|int32_t|u32|s32|uint|int|unsigned\s+int|long|unsigned\s+long)\s+"
+    r"([A-Za-z_]\w*)\s*\[\s*\d+\s*\]"
+)
 W = {"ld": 4, "st": 4, "dmov": 4, "lduh": 2, "sth": 2, "dmovh": 2, "ldub": 1, "stb": 1, "dmovb": 1}
 
 
@@ -217,21 +238,62 @@ def scan_widths(buf: bytes, va: int):
         if "," in t:
             val.pop(t.rsplit(",", 1)[1].strip(), None)
     has_lsl16 = any("lsl #16," in t for _, t in insns)
-    return out, has_mul, has_lsl16
+    has_r14_arg = any(R14_ARG.match(t) for _, t in insns)
+    call_ret_stb = []
+    call_ret_sth = []
+    if has_r14_arg:
+        for i, (_, t) in enumerate(insns):
+            if t.startswith("call"):
+                for j in range(i + 1, min(i + 5, len(insns))):
+                    t2 = insns[j][1]
+                    mb = STB_R14_R4.match(t2)
+                    if mb:
+                        call_ret_stb.append(int(mb.group(1)))
+                        break
+                    mh = STH_R14_R4.match(t2)
+                    if mh:
+                        call_ret_sth.append(int(mh.group(1)))
+                        break
+    stack_info = (
+        call_ret_stb,
+        call_ret_sth,
+        any(t.startswith("stb ") for _, t in insns),
+        any(t.startswith("sth ") for _, t in insns),
+        any(ST_STACK.match(t) for _, t in insns),
+    )
+    return out, has_mul, has_lsl16, stack_info
 
 
 def check_source_split_fields(root: str):
     errs = []
+    funcs_h = os.path.join(root, "cpu", "include", "funcs.h")
+    narrow_fns = set()
+    if os.path.isfile(funcs_h):
+        narrow_fns = set(NARROW_RET_DECL.findall(open(funcs_h, errors="replace").read()))
     for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
         t = open(p, errors="replace").read()
+        rel = os.path.relpath(p, root)
         if "<< 16) | (uint16_t)" in t:
             errs.append(
                 (
                     "SOURCE_SPLIT_32BIT_FIELD",
-                    os.path.relpath(p, root),
+                    rel,
                     "split 32-bit field read `<< 16) | (uint16_t)` over struct members",
                 )
             )
+        if narrow_fns:
+            arrs = set(LOCAL_32BIT_ARR.findall(t))
+            for a in sorted(arrs):
+                for m in re.finditer(rf"\b{re.escape(a)}\s*\[[^\]]+\]\s*=\s*([A-Za-z_]\w*)\s*\(", t):
+                    fn = m.group(1)
+                    if fn in narrow_fns:
+                        errs.append(
+                            (
+                                "SOURCE_STACK_BE_WIDEN",
+                                rel,
+                                f"narrow-returning {fn}() stored into 32-bit local array `{m.group(0)}...)` (big-endian byte/halfword offset bug)",
+                            )
+                        )
     return errs
 
 
@@ -278,8 +340,29 @@ def check_binary(root: str, elf_path: str, stock_path: str, nm_bin: str):
         if not cb:
             continue
         checked += 1
-        sw, s_mul, s_lsl16 = scan_widths(stock_bin[off : off + sz], va)
-        cw, c_mul, _ = scan_widths(cb, c_entry[0])
+        sw, s_mul, s_lsl16, s_stk = scan_widths(stock_bin[off : off + sz], va)
+        cw, c_mul, _, c_stk = scan_widths(cb, c_entry[0])
+
+        # (7) Stock builds stack record with call->stb/sth r4,@(r14,-N) passed to callee,
+        #     but candidate emits 0 stb/sth while emitting 32-bit st to stack (BE widening bug).
+        s_ret_stb, s_ret_sth, _, _, _ = s_stk
+        _, _, c_has_stb, c_has_sth, c_has_st_stack = c_stk
+        if s_ret_stb and not c_has_stb and c_has_st_stack:
+            errs.append(
+                (
+                    "BINARY_STACK_RECORD_BE_WIDEN",
+                    rel,
+                    f"0x{va:08x} stock writes call-ret stb @(r14,{s_ret_stb}) into passed stack record, candidate has 0 stb (32-bit BE widen)",
+                )
+            )
+        if s_ret_sth and not c_has_sth and c_has_st_stack:
+            errs.append(
+                (
+                    "BINARY_STACK_RECORD_BE_WIDEN",
+                    rel,
+                    f"0x{va:08x} stock writes call-ret sth @(r14,{s_ret_sth}) into passed stack record, candidate has 0 sth (32-bit BE widen)",
+                )
+            )
 
         s_written = set()
         s_read = set()

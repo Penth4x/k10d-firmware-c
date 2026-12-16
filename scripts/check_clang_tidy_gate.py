@@ -66,7 +66,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--clang-tidy", default=os.environ.get("CLANG_TIDY", DEFAULT_CLANG_TIDY))
-    ap.add_argument("--jobs", type=int, default=40)
+    ap.add_argument("--jobs", type=int, default=16)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--files", nargs="*", help="Optional explicit file list (for known-answer tests)")
     args = ap.parse_args()

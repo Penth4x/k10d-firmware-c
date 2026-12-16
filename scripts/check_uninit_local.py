@@ -96,7 +96,7 @@ def main():
         return os.path.relpath(path, root), hits
 
     bad = []
-    workers = os.cpu_count() or 8
+    workers = min(16, os.cpu_count() or 8)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for rel, hits in ex.map(check_one, files):
             if hits:
