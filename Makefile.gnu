@@ -174,6 +174,7 @@ inplace: $(OUT)/firmware_gnu.elf
 	  $(OUT)/objects.lst $(OUT)/firmware_gnu.elf $(OUT)/link.cmd $(OUT)/inplace.lk $(OUT)/ip.cmd
 	@$(LD) --relax @$(OUT)/ip.cmd -Map $(OUT)/ip.map -o $(OUT)/inplace.elf 2> $(OUT)/ip.err || { grep -v 'orphan section' $(OUT)/ip.err | head; exit 1; }
 	@python3 scripts/check_abi_pins.py --nm $(CROSS)nm $(OUT)/inplace.elf
+	@python3 scripts/check_flasher_stores.py --objdump $(OBJDUMP) --nm $(CROSS)nm --stock $(STOCK_BIN) $(OUT)/inplace.elf
 	@FR30_TOOLCHAIN=$(FR30_TOOLCHAIN) python3 scripts/gnu_inplace_pack.py $(OUT)/inplace.elf $(STOCK_BIN) $(OUT)/inplace.lk $(OUT)/candidate_inplace.BIN
 	@python3 scripts/elf_to_etr_map.py $(OUT)/inplace.elf $(OUT)/candidate_inplace.map
 
