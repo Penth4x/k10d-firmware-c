@@ -26,7 +26,7 @@ double __divdf3(double a, double b)
 
 int __ltdf2(double a, double b)
 {
-	int c = soft_double_compare((u32)(b64(a)>>32), (u32)b64(a), (u32)(b64(b)>>32));
+	int c = soft_double_compare4((u32)(b64(a)>>32), (u32)b64(a), (u32)(b64(b)>>32), (u32)b64(b));
 	if (c) return c < 0 ? -1 : (c > 0 ? 1 : 0);
 	return 0;
 }
@@ -37,7 +37,7 @@ double __extendsfdf2(float f)
 int __fixdfsi(double a)
 { return soft_double_to_int((u32)(b64(a)>>32), (u32)b64(a)); }
 double __floatsidf(int i)
-{ return f64((u64)soft_uint_to_double((u32)i)); }
+{ return f64((u64)soft_int_to_double(i)); }
 double __floatunsidf(unsigned int u)
 { return f64((u64)soft_uint_to_double(u)); }
 

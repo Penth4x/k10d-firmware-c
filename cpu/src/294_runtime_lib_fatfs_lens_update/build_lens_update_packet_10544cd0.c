@@ -59,7 +59,8 @@ uint64_t build_lens_update_packet_10544cd0(uint param_1,void *param_2)
   else {
     iVar4 = ((int)(short)uVar1 >> 4) + -0x3ff;
     uStack_8 = (param_1 & 0xfffff) | 0x3fe00000;
-    cmp_res = compute_lens_fw_block_offset_10544502(uStack_8,(void *)uStack_4,DAT_106221f4);
+    extern int soft_double_compare4(uint, uint, uint, uint);
+    cmp_res = soft_double_compare4(uStack_8, uStack_4, DAT_106221f4, DAT_106221f8);
     if (cmp_res < 0) {
       uStack_8 = uStack_8 + 0x100000;
     }
