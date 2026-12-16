@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_function_with_offset_arg_1047a594(int param_1)
+void call_function_with_offset_arg_1047a594(int param_1,int param_2,int param_3)
 
 {
-  FUN_10478c5a((int)(*(uint32_t *)(param_1 + 4)), (int)(__frv_reg_unset(5)), (int)(__frv_reg_unset(6)));
+  FUN_10478c5a((int)(*(uint32_t *)(param_1 + 4)), param_2, param_3);
   return;
 }
