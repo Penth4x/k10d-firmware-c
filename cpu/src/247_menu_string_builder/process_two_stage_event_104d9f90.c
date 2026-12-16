@@ -29,7 +29,7 @@ uint32_t process_two_stage_event_104d9f90(uint32_t param_1,void *param_2,uint32_
       iVar1 = FUN_104d7dca((int)(uVar2), (int)(uStack_c));
       if (iVar1 == 0) {
         uVar2 = add_offset_by_flag(param_3,0);
-        (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
+        store_value_at_offset_0x20_104d7eb2(uVar2,4);
       }
       else {
         uVar2 = adjust_pointer_by_offset(param_3,1);

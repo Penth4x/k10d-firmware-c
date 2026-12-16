@@ -16,7 +16,7 @@
 void dispatch_kernel_service_100119d8(int service_index)
 
 {
-    code *target_fn = (code *)(&PTR_FUN_10011db8)[service_index];
+    void (*target_fn)() = (&PTR_FUN_10011db8)[service_index];
     target_fn();
     return;
 }

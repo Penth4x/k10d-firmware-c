@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int alloc_and_init_lens_fw_buffer(int buf_addr,int entry_count,int entry_stride,code *init_fn,code *alloc_fn,int use_custom_alloc)
+int alloc_and_init_lens_fw_buffer(int buf_addr,int entry_count,int entry_stride,vec_ctor_fn init_fn,code *alloc_fn,int use_custom_alloc)
 
 {
   int alloc_size;
@@ -32,9 +32,9 @@ int alloc_and_init_lens_fw_buffer(int buf_addr,int entry_count,int entry_stride,
     }
     *(int *)(buf_addr - _DAT_80014a74/*SDRAM*/) = entry_count;
   }
-  if ((init_fn != (code *)0x0) && (i = 0, 0 < entry_count)) {
+  if ((init_fn != (vec_ctor_fn)0x0) && (i = 0, 0 < entry_count)) {
     do {
-      (*init_fn)(buf_addr + i * entry_stride);
+      ((void (*)(void *))init_fn)((void *)(buf_addr + i * entry_stride));
       i = i + 1;
     } while (i < entry_count);
   }
