@@ -30,7 +30,7 @@ uint32_t * init_object_with_address_table(uint32_t *param_1)
     param_1[8] = 0;
     *(uint8_t *)(param_1 + 9) = 0;
     *param_1 = 0x10000000/*ROM*/;
-    param_1[1] = switchD_1000ff64__caseD_d;
+    param_1[1] = 0x10010000/*ROM*/;
     param_1[2] = 0x10020000/*ROM*/;
     param_1[3] = 0x10020001/*ROM*/;
     param_1[4] = 0x10020002/*ROM*/;

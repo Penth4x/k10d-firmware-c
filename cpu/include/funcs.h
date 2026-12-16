@@ -11640,6 +11640,7 @@ uint32_t compute_clipped_viewport(uint32_t param_1,int *param_2,int *param_3);
 int process_exposure_parameter_update(int param_1,int *param_2);
 int cls_105d54e0_new(cls_105d54e0 *param_1);
 void cls_105d54e0_delete(cls_105d54e0 *param_1,uint param_2);
+void cls_105d54e0_advance_offsets(cls_105d54e0 *param_1);
 void set_field_and_call_helper_1050b06c(int *param_1,int param_2);
 void set_object_flag_and_reset(int *param_1,int param_2);
 uint32_t get_or_create_singleton_object_1050b118(void);
