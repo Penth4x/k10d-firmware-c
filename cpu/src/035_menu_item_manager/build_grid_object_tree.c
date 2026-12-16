@@ -392,10 +392,10 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   iVar2 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3000051,(void *)0x80,(void *)0xd8));
   write_field_at_offset_0x48(pvVar16,uVar5);
   write_field_at_offset_0x48(pvVar18,uVar17);
-  invoke_virtual_then_call_helper_10494188((int)pvVar16,iVar23);
-  invoke_virtual_then_call_helper_10494188((int)pvVar16,iVar2);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18,iVar1);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18,iVar25);
+  invoke_virtual_then_call_helper_10494188((int)pvVar16, (void *)(iVar23));
+  invoke_virtual_then_call_helper_10494188((int)pvVar16, (void *)(iVar2));
+  invoke_virtual_then_call_helper_10494188((int)pvVar18, (void *)(iVar1));
+  invoke_virtual_then_call_helper_10494188((int)pvVar18, (void *)(iVar25));
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3000048,(void *)0x78,(void *)0xa0);
   puVar26 = (uint8_t *)0x78;
   pvVar21 = (void *)0xa0;
@@ -418,8 +418,8 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   if (0 < (int)param_1->field_0x5c) {
     do {
       iVar25 = *(int *)(puVar26 + -0x70);
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar26 + -0xd0),iVar25);
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar26 + -0x80),iVar25);
+      invoke_virtual_then_call_helper_10494188(*(int *)(puVar26 + -0xd0), (void *)(iVar25));
+      invoke_virtual_then_call_helper_10494188(*(int *)(puVar26 + -0x80), (void *)(iVar25));
       iVar23 = iVar23 + 1;
       puVar26 = puVar26 + 4;
     } while (iVar23 < (int)param_1->field_0x5c);

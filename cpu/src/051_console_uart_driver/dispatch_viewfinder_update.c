@@ -27,7 +27,7 @@ void dispatch_viewfinder_update(int param_1,uint param_2)
   int iVar3;
   int iVar4;
   int iVar5;
-  uint32_t uVar6;
+  void *uVar6;
   int iVar7;
   uintptr_t sp;
   uint32_t auStack_10 [2];
@@ -51,7 +51,7 @@ void dispatch_viewfinder_update(int param_1,uint param_2)
     (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
     iVar7 = *(int *)(iVar3 + 0xc);
     sVar1 = *(short *)(iVar7 + 0x10);
-    uVar6 = (uint32_t)(alloc_two_word_pair_1045bc2e(auStack_10, (500 - ((int)(uint)_DAT_1056a468/*ROM*/ >> 1)) + ((iVar2 + -7) * 100) / 10 & 0xffff,(0x114 - ((int)(uint)_DAT_1056a468/*ROM*/ >> 1)) - ((iVar_setting + -7) * 100) / 10 & 0xffff));
+    uVar6 = alloc_two_word_pair_1045bc2e(auStack_10, (500 - ((int)(uint)_DAT_1056a468/*ROM*/ >> 1)) + ((iVar2 + -7) * 100) / 10 & 0xffff,(0x114 - ((int)(uint)_DAT_1056a468/*ROM*/ >> 1)) - ((iVar_setting + -7) * 100) / 10 & 0xffff);
     (((vtbl_entry*)(iVar7))[2].fn)(sVar1 + iVar3,uVar6);
     free_heap_block_if_flagged_1045bc54(auStack_10,2);
     if ((iVar2 == 7) && (iVar_setting == 7)) {

@@ -31,11 +31,11 @@ void build_object_graph_from_ids_1040ade4(cls_10599b9c *param_1,uint32_t param_2
   void *pvVar11;
   void *pvVar12;
   void *pvVar13;
-  int iVar14;
+  void *iVar14;
   void *pvVar15;
   void *pvVar16;
   void *pvVar17;
-  int iVar18;
+  void *iVar18;
   void *pvVar19;
   uint8_t *puVar20;
   
@@ -57,21 +57,21 @@ void build_object_graph_from_ids_1040ade4(cls_10599b9c *param_1,uint32_t param_2
   (((vtbl_entry*)(*(int *)((int)pvVar12 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar12 + 0xc) + 8) + (int)pvVar12,0);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000a,(void *)0x20,(void *)0x60);
-  iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000b,(void *)0x20,(void *)0x60));
-  invoke_virtual_then_call_helper_10494188((int)pvVar13,iVar14);
+  iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000b,(void *)0x20,(void *)0x60);
+  invoke_virtual_then_call_helper_10494188((int)pvVar13, iVar14);
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000d,(void *)0x20,(void *)0x90);
-  iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000e,(void *)0x20,(void *)0x90));
-  invoke_virtual_then_call_helper_10494188((int)pvVar15,iVar14);
+  iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000e,(void *)0x20,(void *)0x90);
+  invoke_virtual_then_call_helper_10494188((int)pvVar15, iVar14);
   pvVar16 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb0010,(void *)0x1e8,(void *)0x90);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb000f,(void *)0x1e8,(void *)0x90);
-  iVar14 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb0011,(void *)0x230,(void *)0x90));
+  iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb0011,(void *)0x230,(void *)0x90);
   pvVar19 = (void *)0x1b8;
   puVar20 = (uint8_t *)0x90;
-  iVar18 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb0012,(void *)0x1b8,(void *)0x90));
+  iVar18 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1bb0012,(void *)0x1b8,(void *)0x90);
   iterate_and_remove_list_entry(pvVar15,pvVar16,pvVar19,puVar20);
   iterate_and_remove_list_entry(pvVar15,pvVar17,pvVar19,puVar20);
-  invoke_virtual_then_call_helper_10494188((int)pvVar15,iVar14);
-  invoke_virtual_then_call_helper_10494188((int)pvVar15,iVar18);
+  invoke_virtual_then_call_helper_10494188((int)pvVar15, iVar14);
+  invoke_virtual_then_call_helper_10494188((int)pvVar15, iVar18);
   graph_link_nextprev((int)pvVar16,(int)pvVar17,0xd,puVar20);
   graph_link_nextprev((int)pvVar16,(int)pvVar17,0xe,puVar20);
   graph_link_nextprev((int)pvVar17,(int)pvVar16,0xd,puVar20);

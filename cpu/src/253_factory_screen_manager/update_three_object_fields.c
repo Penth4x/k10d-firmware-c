@@ -20,7 +20,7 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
 {
   short sVar1;
   int *piVar2;
-  uint32_t uVar3;
+  void *uVar3;
   uint32_t *puVar4;
   int *piVar5;
   int iVar6;
@@ -36,7 +36,7 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   piVar2 = (int *)(param_1->field_0x1c);
   sVar1 = *(short *)(piVar2 + 4);
   puVar4 = frame_.auStack_1c + 1;
-  uVar3 = (uint32_t)(alloc_two_word_pair_1045bc2e(puVar4,8,8));
+  uVar3 = alloc_two_word_pair_1045bc2e(puVar4,8,8);
   compute_and_store_vector_delta((int)(frame_.auStack_20), (int *)(param_2), (int *)(uVar3));
   iVar8 = 8;
   do {
@@ -51,7 +51,7 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   free_heap_block_if_flagged_1045bc54(puVar4,2);
   iVar6 = param_1->field_0x3c;
   frame_.aiStack_2c[0] = (int)&param_1->field_0x30 + (int)*(short *)(iVar6 + 0x10);
-  uVar3 = (uint32_t)(alloc_two_word_pair_1045bc2e(piVar5,4,4));
+  uVar3 = alloc_two_word_pair_1045bc2e(piVar5,4,4);
   compute_and_store_vector_delta((int)(frame_.auStack_20), (int *)(param_2), (int *)(uVar3));
   iVar8 = 8;
   do {

@@ -14,8 +14,8 @@ void build_circular_node_list(cls_1059dec8 *param_1,uint32_t param_2,void *param
   void *pvVar3;
   void *pvVar4;
   void *pvVar5;
-  int iVar6;
-  int iVar7;
+  void *iVar6;
+  void *iVar7;
   void *pvVar8;
   void *pvVar9;
   void *pvVar10;
@@ -83,8 +83,8 @@ void build_circular_node_list(cls_1059dec8 *param_1,uint32_t param_2,void *param
   pvVar3 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00003,(void *)0x20,(void *)0x48);
   pvVar4 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00004,(void *)0x20,(void *)0x198);
   pvVar5 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00005,(void *)0x20,(void *)0xc0);
-  iVar6 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00006,(void *)0x248,(void *)0xc0));
-  iVar7 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00007,(void *)8,(void *)0xc0));
+  iVar6 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00006,(void *)0x248,(void *)0xc0);
+  iVar7 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00007,(void *)8,(void *)0xc0);
   pvVar8 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00008,(void *)0x20,(void *)0xc0);
   pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c00009,(void *)0x20,(void *)0xc0);
   pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1c0000a,(void *)0x20,(void *)0xc0);
@@ -203,8 +203,8 @@ void build_circular_node_list(cls_1059dec8 *param_1,uint32_t param_2,void *param
   iterate_and_remove_list_entry(pvVar5,pvVar63,pvVar66,pvVar67);
   iterate_and_remove_list_entry(pvVar5,pvVar64,pvVar66,pvVar67);
   iterate_and_remove_list_entry(pvVar5,pvVar65,pvVar66,pvVar67);
-  invoke_virtual_then_call_helper_10494188((int)pvVar5,iVar7);
-  invoke_virtual_then_call_helper_10494188((int)pvVar5,iVar6);
+  invoke_virtual_then_call_helper_10494188((int)pvVar5, iVar7);
+  invoke_virtual_then_call_helper_10494188((int)pvVar5, iVar6);
   graph_link_nextprev((int)pvVar8,(int)pvVar9,0xd,pvVar67);
   graph_link_nextprev((int)pvVar8,(int)pvVar64,0xe,pvVar67);
   graph_link_nextprev((int)pvVar9,(int)pvVar10,0xd,pvVar67);

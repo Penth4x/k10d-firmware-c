@@ -29,7 +29,7 @@ void register_fourteen_subobjects(cls_10595f08 *param_1,uint32_t param_2,void *p
   void *pvVar8;
   void *pvVar9;
   void *pvVar10;
-  int iVar11;
+  void *iVar11;
   void *pvVar12;
   void *pvVar13;
   void *pvVar14;
@@ -49,8 +49,8 @@ void register_fourteen_subobjects(cls_10595f08 *param_1,uint32_t param_2,void *p
   pvVar8 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a0008,(void *)0x20,(void *)0x198);
   pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a0009,(void *)0x80,(void *)0x198);
   pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000c,(void *)0x38,(void *)0x18);
-  iVar11 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000d,(void *)0x20,(void *)0x18));
-  invoke_virtual_then_call_helper_10494188((int)pvVar10,iVar11);
+  iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000d,(void *)0x20,(void *)0x18);
+  invoke_virtual_then_call_helper_10494188((int)pvVar10, iVar11);
   pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000e,(void *)0x1b8,(void *)0x18);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000f,(void *)0x200,(void *)0x18);
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a0010,(void *)0x1a0,(void *)0x18);

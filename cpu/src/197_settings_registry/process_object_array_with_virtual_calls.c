@@ -21,7 +21,7 @@
 void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
   short sVar1;
-  uint32_t uVar2;
+  void *uVar2;
   uint32_t **ppuVar3;
   int iVar4;
   int iVar5;
@@ -78,7 +78,7 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
       iVar6 = *piStack_6c;
       iVar4 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
-      uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0));
+      uVar2 = alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0);
       add_two_point_structs((int)(pair_18), (int *)(&param_1->field_0x10), (int *)(uVar2));
       *(uint32_t *)auStack_28 = pair_18[0];
       *(uint32_t *)((uint8_t *)auStack_28 + 4) = pair_18[1];

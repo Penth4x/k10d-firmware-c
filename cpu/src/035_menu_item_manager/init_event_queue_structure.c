@@ -35,12 +35,12 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   void *evt_0x0a;
   uint32_t evt_0x0b_ptr;
   void *evt_0x0d;
-  uint32_t evt_0x0f_ptr;
-  uint32_t evt_0x11_ptr;
+  void *evt_0x0f_ptr;
+  void *evt_0x11_ptr;
   uint32_t evt_0x0c_ptr;
   void *evt_0x0e;
-  uint32_t evt_0x10_ptr;
-  uint32_t evt_0x12_ptr;
+  void *evt_0x10_ptr;
+  void *evt_0x12_ptr;
   void *arg_size_0x50;
   void *arg_size_0x150;
 
@@ -63,15 +63,15 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   evt_0x0d = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000d, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)evt_0x0b_ptr, (uint16_t)0x1e0, (uint16_t)1);
 
-  evt_0x0f_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000f, (void *)0x50, (void *)0x120);
-  evt_0x11_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150011, (void *)0x50, (void *)0x120);
+  evt_0x0f_ptr = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000f, (void *)0x50, (void *)0x120);
+  evt_0x11_ptr = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150011, (void *)0x50, (void *)0x120);
   evt_0x0c_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000c, (void *)0x50, (void *)0x150);
 
   evt_0x0e = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x315000e, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)evt_0x0c_ptr, (uint16_t)0x1e0, (uint16_t)1);
 
-  evt_0x10_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150010, (void *)0x50, (void *)0x150);
-  evt_0x12_ptr = (uintptr_t)app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150012,
+  evt_0x10_ptr = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150010, (void *)0x50, (void *)0x150);
+  evt_0x12_ptr = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150012,
                                             (void *)(uint32_t)factory_arg_c, (void *)(uint32_t)factory_arg_d);
 
   write_field_at_offset_0x48(evt_0x0d, evt_0x0b_ptr);

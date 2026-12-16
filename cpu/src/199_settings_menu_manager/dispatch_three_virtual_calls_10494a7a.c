@@ -11,7 +11,7 @@ void dispatch_three_virtual_calls_10494a7a(cls_105b989c *param_1,uint32_t param_
 
 {
   short sVar1;
-  uint32_t uVar2;
+  void *uVar2;
   void *puVar3;
   int iVar4;
   uintptr_t sp;
@@ -25,7 +25,7 @@ void dispatch_three_virtual_calls_10494a7a(cls_105b989c *param_1,uint32_t param_
             ((int)param_1->field_0x0 + (int)((vtbl_entry*)(iVar4))[4].adj,param_5,param_6,param_2);
   puVar3 = (void *)((uintptr_t)(param_1->field_0xc));
   sVar1 = *(short *)((char*)puVar3 + 0x10);
-  uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,param_3,param_4));
+  uVar2 = alloc_two_word_pair_1045bc2e(auStack_10,param_3,param_4);
   (((vtbl_entry*)(puVar3))[2].fn)((int)&param_1->field_0x0 + (int)sVar1,uVar2);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   param_1->field_0x9 = 1;

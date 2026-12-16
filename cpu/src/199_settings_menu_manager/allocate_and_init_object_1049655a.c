@@ -11,7 +11,7 @@ int allocate_and_init_object_1049655a(void *param_1,uint16_t param_2,int param_3
 
 {
   cls_105b3cfc *pcVar1;
-  uint32_t uVar2;
+  void *uVar2;
   uintptr_t sp;
   uint8_t *puVar3;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
@@ -28,7 +28,7 @@ int allocate_and_init_object_1049655a(void *param_1,uint16_t param_2,int param_3
   else {
     cls_105b3cfc_new(pcVar1);
   }
-  uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10,param_3,param_4));
+  uVar2 = alloc_two_word_pair_1045bc2e(frame_.auStack_10,param_3,param_4);
   copy_two_shorts_from_source((uint16_t *)(pcVar1),(uint32_t *)(uVar2));
   free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
   *(uint16_t *)(puVar3 + 2) = param_2;

@@ -31,10 +31,10 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   void *pvVar9;
   void *pvVar10;
   void *pvVar11;
-  int iVar12;
+  void *iVar12;
   void *pvVar13;
   void *pvVar14;
-  int iVar15;
+  void *iVar15;
   void *pvVar16;
   uint8_t *puVar17;
   
@@ -50,18 +50,18 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba0009,(void *)0x80,(void *)0x198);
   pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000a,(void *)0x38,(void *)0x18);
   pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000b,(void *)0x20,(void *)0x60);
-  iVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000c,(void *)0x20,(void *)0x60));
-  invoke_virtual_then_call_helper_10494188((int)pvVar11,iVar12);
+  iVar12 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000c,(void *)0x20,(void *)0x60);
+  invoke_virtual_then_call_helper_10494188((int)pvVar11, iVar12);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000e,(void *)0x1e8,(void *)0x60);
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000d,(void *)0x1e8,(void *)0x60);
-  iVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000f,(void *)0x230,(void *)0x60));
+  iVar12 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000f,(void *)0x230,(void *)0x60);
   pvVar16 = (void *)0x1b8;
   puVar17 = (uint8_t *)0x60;
-  iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba0010,(void *)0x1b8,(void *)0x60));
+  iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba0010,(void *)0x1b8,(void *)0x60);
   iterate_and_remove_list_entry(pvVar11,pvVar13,pvVar16,puVar17);
   iterate_and_remove_list_entry(pvVar11,pvVar14,pvVar16,puVar17);
-  invoke_virtual_then_call_helper_10494188((int)pvVar11,iVar12);
-  invoke_virtual_then_call_helper_10494188((int)pvVar11,iVar15);
+  invoke_virtual_then_call_helper_10494188((int)pvVar11, iVar12);
+  invoke_virtual_then_call_helper_10494188((int)pvVar11, iVar15);
   graph_link_nextprev((int)pvVar13,(int)pvVar14,0xd,puVar17);
   graph_link_nextprev((int)pvVar13,(int)pvVar14,0xe,puVar17);
   graph_link_nextprev((int)pvVar14,(int)pvVar13,0xd,puVar17);
