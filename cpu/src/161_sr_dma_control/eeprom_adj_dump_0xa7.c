@@ -46,6 +46,6 @@ uint32_t eeprom_adj_dump_0xa7(uint32_t param_1,void *param_2)
       (((vtbl_entry*)(*piVar5))[6].fn)((int)((vtbl_entry*)(*piVar5))[6].adj + (int)piVar5,uStack_c);
     }
   }
-  heap_free_2(iVar3);
+  heap_free_2((cls_105c0074 *)(iVar3));
   return uVar6;
 }

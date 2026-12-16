@@ -41,7 +41,10 @@ if not MAPF:
     _side += [a + '.map' for a in sys.argv[1:] if a.endswith('.etr') and os.path.exists(a + '.map')]
     MAPF = _side[-1] if _side else os.path.join(FWC, 'cpu', 'out', 'firmware.map')
     if _side and __name__ == '__main__': print('etr: map %s (the trace\'s own)' % MAPF, file=sys.stderr)
-CODEBASE = 0x10622400
+# where the candidate's own code starts: the appended layout puts it past the stock image. An IN-PLACE image
+# (scripts/inplace_main.py) puts it over stock's addresses, so every candidate address is named through its map:
+# ETR_CODEBASE=0x10000000 (candidate side only; stock addresses are always named by the @k10d headers)
+CODEBASE = int(os.environ.get('ETR_CODEBASE', '0x10622400'), 16)
 CAND_BIN = os.environ.get('ETR_CAND', os.path.join(FWC, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
 # a trace's own image sits beside its map (<trace>.map / <trace>.bin, divergence_harness.snapshot_map): read
 # code bytes (veneers) from the image the trace ran on, not from whatever the tree was rebuilt to since
@@ -50,7 +53,7 @@ if 'ETR_CAND' not in os.environ and MAPF.endswith('.map') and os.path.exists(MAP
 ROM_LO, ROM_HI = 0x10000000, 0x11000000   # flash window; relocated code lives past the stock image end (0x10840000+)
 
 LEN = {0x01: 9, 0x02: 9, 0x04: 9, 0x11: 9, 0x12: 9, 0x14: 9, 0x20: 25, 0x21: 9,
-       0x22: 5, 0x23: 6, 0x24: 6, 0x25: 17, 0x26: 10, 0x27: 9, 0x30: 5, 0x31: 9, 0x32: 3}
+       0x22: 5, 0x23: 6, 0x24: 6, 0x25: 17, 0x26: 10, 0x27: 9, 0x28: 21, 0x30: 5, 0x31: 9, 0x32: 3}
 
 
 _DATA = {}
@@ -128,6 +131,8 @@ def decode_from(path, token=None, tokens=False):
             yield pos, None, (ic, task, t) + u('<II', data, i + 1)
         elif t == 0x25:      # REGS: r8..r11 after the preceding CALL / RET (FRN_ETRACE_REGS=1)
             yield pos, None, (ic, task, t) + u('<4I', data, i + 1)
+        elif t == 0x28:      # STKA: sp + the 4 words at [sp] on arrival at the preceding CALL's callee (FRN_ETRACE_STKARGS=1)
+            yield pos, None, (ic, task, t) + u('<5I', data, i + 1)
         elif t == 0x30:
             sppg = u('<I', data, i + 1)[0]; task = ctxkey(); pos -= 1
         elif t == 0x32:
@@ -202,6 +207,10 @@ class Maps:
                 if a < CODEBASE or a >= ROM_HI: continue
                 nm = m.group(2)
                 if nm.startswith('__trap_'): self.traps.add(a)
+                # a gcc image's runtime helpers (libgcc: __modsi3, __udivsi3, __mulsi3, ...) are TRANSPARENT like fcc's
+                # LIB helpers: whether arithmetic is inlined or called is the compiler's choice, not behaviour
+                if re.match(r'fr60_(udivrem|divrem|\w+div\w*)$|__(u?(div|mod|mul)[sdh]i3|ashl|ashr|lshr|cmp|ucmp|neg|ffs|clz|ctz|popcount|bswap|\w+[sd]f\d)', nm):
+                    self.traps.add(a)
                 if re.search(r'\bAddr\.\s+LIB\b', line):
                     if nm in lib_in_stock:                   # a C library function stock calls too: a real call
                         pk.setdefault(a, lib_in_stock[nm]); continue
@@ -212,8 +221,20 @@ class Maps:
                     if mm: ov = int(mm.group(1), 16)
                 pk.setdefault(a, ov)          # None = packed label we can't place
         self.pstarts = sorted(pk)
+        # libgcc helpers call internal routines that have no map symbol: a call to any address between a transparent
+        # helper's entry and the next map symbol is transparent too
+        starts = sorted(set(self.pstarts) | self.traps)
+        self.trap_ranges = []
+        for s in sorted(self.traps):
+            k = bisect.bisect_right(starts, s)
+            self.trap_ranges.append((s, starts[k] if k < len(starts) else s + 0x400))
         self.porig = [pk[a] for a in self.pstarts]
         self.cbin = open(CAND_BIN, 'rb').read() if os.path.exists(CAND_BIN) else b''
+
+    def is_trap(self, a):
+        if a in self.traps: return True
+        k = bisect.bisect_right(self.trap_ranges, (a, 1 << 40)) - 1
+        return k >= 0 and self.trap_ranges[k][0] <= a < self.trap_ranges[k][1]
 
     def veneer(self, a):
         """harvested asm reaches out-of-range callees through a VENEER after its body:
@@ -414,7 +435,7 @@ def _call_seqs(M, path, c):
     per = defaultdict(list); open_ = defaultdict(list)       # ctx -> [(return address, index or None)]
     for pos, r in enumerate(decode(path)):
         if r[2] == 0x20:
-            if r[3] in M.traps:
+            if M.is_trap(r[3]):
                 open_[r[1]].append((r[4], None)); continue
             f, _ = M.fn(r[3], c)
             per[r[1]].append([f, r, pos, None])
@@ -511,6 +532,47 @@ def main():
             print('=== %s  last ic=%d' % (task, dq[-1][0]))
             for r in dq:
                 print('  %10d %s' % (r[0], fmt(M, r, cand)))
+    elif cmd == 'stkdiff':
+        # STACK-ARGUMENT diff (needs FRN_ETRACE_STKARGS=1 on both runs). r4-r7 are compared by diff; arguments 5+
+        # travel on the stack, where a dropped or garbage argument is otherwise invisible. Per context, the k-th
+        # call of each function in stock is paired with the k-th in the candidate; the slots compared are those
+        # the STOCK callee is seen to load from [sp, sp+16) before its first nested call or its return.
+        def collect(path, side_cand):
+            out = defaultdict(lambda: defaultdict(list))      # ctx -> fn -> [(ic, sp, words, read-slot set)]
+            open_ = {}                                        # ctx -> [fn, sp, words, reads, ic] of the innermost call
+            last_call = {}
+            for r in decode(path):
+                ic, ctx, ty = r[0], r[1], r[2]
+                if ty == 0x20:
+                    if ctx in open_: out[ctx][open_[ctx][0]].append(tuple(open_.pop(ctx)[1:]))
+                    last_call[ctx] = M.label(r[3], side_cand, entry=True)
+                elif ty == 0x28 and ctx in last_call:
+                    open_[ctx] = [last_call.pop(ctx), r[3], r[4:8], set(), ic]
+                elif ty < 0x10 and ctx in open_:              # a LOAD inside the callee, before any nested call
+                    sp = open_[ctx][1]
+                    if sp <= r[3] < sp + 16: open_[ctx][3].add((r[3] - sp) // 4)
+                elif ty == 0x21 and ctx in open_:
+                    out[ctx][open_[ctx][0]].append(tuple(open_.pop(ctx)[1:]))
+            return out
+        S, C = collect(sys.argv[2], False), collect(sys.argv[3], True)
+        shown = 0
+        for ctx in sorted(S):
+            first = None
+            for fn, scalls in S[ctx].items():
+                ccalls = C.get(ctx, {}).get(fn, [])
+                for k, (sp, sw, reads, ic) in enumerate(scalls):
+                    if k >= len(ccalls) or not reads: continue
+                    cw = ccalls[k][1]
+                    bad = [s for s in sorted(reads) if sw[s] != cw[s]]
+                    if bad and (first is None or ic < first[0]):
+                        first = (ic, fn, k, bad, sw, cw)
+            if first:
+                ic, fn, k, bad, sw, cw = first
+                print('%s: first STACK-ARG divergence at stock ic %d: %s call #%d, slot(s) %s  stock [%s]  cand [%s]' % (
+                    ctx, ic, fn, k, ','.join('sp+%d' % (4 * s) for s in bad),
+                    ' '.join('%08x' % w for w in sw), ' '.join('%08x' % w for w in cw)))
+                shown += 1
+        print('stkdiff: %d context(s) with a stack-argument divergence' % shown, file=sys.stderr)
     elif cmd == 'calls':
         want = arg('--task', None)
         depth = defaultdict(int)
@@ -547,7 +609,7 @@ def main():
                 ctx = r[1]
                 if want is not None and ctx != want: continue
                 if r[2] == 0x20:
-                    if r[3] in M.traps:
+                    if M.is_trap(r[3]):
                         open_[ctx].append(None); continue
                     f, _ = M.fn(r[3], c)
                     per[ctx].append([f, r, Counter(), None])

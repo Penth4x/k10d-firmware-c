@@ -16,7 +16,7 @@
 void release_two_object_refs_10478b92(int param_1)
 
 {
-  heap_free_2(*(int *)(param_1 + 8));
-  heap_free_2(*(int *)(param_1 + 0xc));
+  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 8)));
+  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 0xc)));
   return;
 }

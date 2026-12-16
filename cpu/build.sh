@@ -53,7 +53,7 @@ fasm(){ local src="$1" out="$2" d rc=1 try; d=$(mktemp -d "$(dirname "$out")/.fa
 export SOFTUNE CPU COPT INC OBJ HERE PERMFAIL
 one(){ f="$1"; b=$(basename "$f" .c)
   asm="$OBJ/$b.asm"; obj="$OBJ/$b.obj"
-  [ -s "$obj" ] && [ "$obj" -nt "$f" ] && return
+  fresh_obj "$f" "$obj" && return
   # fcc emits W1450B "long long nonstandard" on every 64-bit typedef, and funcs.h declares 60
   # uint64_t-returning functions so EVERY file pulls the type in — W1450B is therefore unavoidable
   # (fcc911s: no __int64, no per-message -w, no pragma) and pure noise. (The old USES_64_BIT gate was
@@ -81,12 +81,17 @@ one(){ f="$1"; b=$(basename "$f" .c)
   # Strip fcc's gratuitous (never-used) R14 frame pointer ONLY where the original Pentax compiler
   # also omitted it (decided per-function from the source's @k10d origVA vs the reference binary;
   # see scripts/strip_frameptr.py). Set NO_FPSTRIP=1 to disable.
-  [ -n "$NO_FPSTRIP" ] || python3 "$HERE/../scripts/strip_frameptr.py" "$asm" --src "$f" >/dev/null 2>&1
+  if [ -z "$NO_FPSTRIP" ]; then
+    case "$f" in "$AGGD"/*) python3 "$HERE/../scripts/strip_frameptr.py" "$asm" --members "${f%.c}.members" >/dev/null 2>&1;;
+                 *) python3 "$HERE/../scripts/strip_frameptr.py" "$asm" --src "$f" >/dev/null 2>&1;; esac
+  fi
   # sfwine.sh FAILS (non-zero) if FASM emits an E/F diagnostic OR leaves a missing/truncated obj
   # (FASM911S under wine can crash on an ntdll loader_section timeout yet exit 0 with a TRUNCATED
   # .obj; --obj requires the 0xfa module-terminator byte). On any such failure, delete the obj and
   # report ASM FAIL so the low-parallelism retry re-assembles it instead of linking a stale/corrupt
   # object silently. (The explicit terminator re-check is kept as a belt-and-braces backstop.)
+  # an aggregate: per-function views of its .asm (out/obj/<function>.asm) for asmdiff and the divergence harness
+  case "$f" in "$AGGD"/*) python3 "$HERE/../scripts/split_aggregate_asm.py" "$asm" "$OBJ" >/dev/null 2>&1;; esac
   if ! fasm "$asm" "$obj"; then
     rm -f "$obj"; echo "ASM FAIL $b"
   fi; }
@@ -121,7 +126,29 @@ python3 "$HERE/../scripts/header_deps.py" invalidate || { echo "   header_deps.p
 # object), so one that fails to compile is retried on timestamps alone -- waiting for a clean pass made every
 # failed build re-touch ALL callers of every symbol changed since the last good one (1,327 files a round)
 python3 "$HERE/../scripts/header_deps.py" snapshot
-STALE_N=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo x; done | wc -l)
+# ---- build-time aggregation (AGG=1, default) ---------------------------------------------------------
+# The tree keeps one function per .c; the build compiles one generated file per module and flash area
+# (scripts/gen_aggregates.py -> out/agg/<module>_<AREA>.c, members #included in stock-address order), so calls
+# inside a module are same-file and FASM shortens them (CALL32 -> CALL). gen_aggregates.py rewrites a file only
+# when its member list changed, so an untouched module keeps its mtime. Compiled per file: the RAM flasher (its
+# own CODE=FLASHER transfer section) and the root cpu/src/*.c. AGG=0: one object per function, as before.
+AGG=${AGG:-1}; AGGD="$OUT/agg"; export AGG AGGD
+if [ "$AGG" = 1 ]; then
+  mkdir -p "$AGGD"
+  # AGG_EXCLUDE="mod1 mod2": modules compiled per file even with AGG=1 (bisecting an aggregation regression)
+  python3 "$HERE/../scripts/gen_aggregates.py" cpu "$AGGD" --group module-area --exclude 000_ram_flasher \
+    $(for m in ${AGG_EXCLUDE:-}; do echo "--exclude $m"; done) > "$AGGD/aggregates.txt" \
+    || { echo "   gen_aggregates.py FAILED"; exit 1; }
+fi
+sources(){ if [ "$AGG" = 1 ]; then find "$HERE/src" -maxdepth 1 -name '*.c'; find "$HERE/src/000_ram_flasher" -name '*.c'; ls "$AGGD"/*.c
+             for m in ${AGG_EXCLUDE:-}; do find "$HERE/src/$m" -name '*.c'; done
+           else find "$HERE/src" -name '*.c'; fi; }
+# an object is fresh when it is newer than its source -- and, for an aggregate, newer than every member
+# (header_deps.py touched each member that uses a changed header symbol, so header edits arrive the same way)
+fresh_obj(){ local f="$1" o="$2" m; [ -s "$o" ] && [ "$o" -nt "$f" ] || return 1
+  case "$f" in "$AGGD"/*) while read -r m; do [ "$o" -nt "$m" ] || return 1; done < "${f%.c}.members";; esac; return 0; }
+export -f fresh_obj
+STALE_N=$(sources | while read f; do b=$(basename "$f" .c); fresh_obj "$f" "$OBJ/$b.obj" || echo x; done | wc -l)
 # Also count gen asm needing re-assembly: phase [2] now parallelizes through the pool too, so a
 # bulk asm rebuild (e.g. re-stamping all headers) must ARM the pool even when no .c changed —
 # otherwise it falls back to serial J=1 and times out on hundreds of files.
@@ -193,7 +220,7 @@ wp_run(){ local jobs="$1"
   fi; }
 
 echo "[1] compile+assemble C (J=$J)"
-find "$HERE/src" -name '*.c' | wp_run "$J" 2>&1 | grep -c FAIL | sed 's/^/   failures: /'
+sources | wp_run "$J" 2>&1 | grep -c FAIL | sed 's/^/   failures: /'
 # FAIL FAST on real compile errors: a permanent fcc error (E#### ) won't fix itself on retry, so
 # abort now with the diagnostics instead of burning three J=4 retry passes on them.
 if [ -z "${NO_FAILFAST:-}" ] && [ -s "$PERMFAIL" ]; then
@@ -208,13 +235,13 @@ for pass in 1 2 3; do
   # A silently-failed parallel-wine compile can leave a STALE .obj (exits 0, writes nothing),
   # which "-s" alone treats as present -> old code links, masking an edited source. Count an obj
   # that is NOT newer than its .c as missing too, so it gets retried / aborted on.
-  miss=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo "$f"; done)
+  miss=$(sources | while read f; do b=$(basename "$f" .c); fresh_obj "$f" "$OBJ/$b.obj" || echo "$f"; done)
   [ -z "$miss" ] && break
   n=$(echo "$miss" | wc -l); echo "   [1b pass $pass] retry $n missing at J=4"
   echo "$miss" | wp_run 4
 done
 # Gate the link on a COMPLETE object set — a partial link only floods unresolved-symbol errors.
-STILL=$(find "$HERE/src" -name '*.c' | while read f; do b=$(basename "$f" .c); { [ -s "$OBJ/$b.obj" ] && [ "$OBJ/$b.obj" -nt "$f" ]; } || echo "$b"; done)
+STILL=$(sources | while read f; do b=$(basename "$f" .c); fresh_obj "$f" "$OBJ/$b.obj" || echo "$b"; done)
 if [ -n "$STILL" ]; then echo "   ABORT: $(echo "$STILL"|wc -l) functions still fail to compile:"; echo "$STILL"|sed 's/^/     /'|head; exit 1; fi
 python3 "$HERE/../scripts/header_deps.py" snapshot    # every object now matches the current headers
 # The remaining sequential wine steps (gen asm, link, S-records) need a reliable prefix. Use a pool
@@ -264,7 +291,14 @@ STALE=$(python3 - "$HERE" <<'PY'
 import glob,os,sys
 H=sys.argv[1]; live=set()
 for f in glob.glob(H+"/src/*.c")+glob.glob(H+"/src/*/*.c"): live.add(os.path.basename(f)[:-2])
+if os.environ.get("AGG") == "1":
+    # an aggregate's object is live; its members' own objects stay too (kept for AGG=0 / AGG_EXCLUDE builds),
+    # and emit_units_mk.py leaves them out of the link while their aggregate is in use
+    for m in glob.glob(H+"/out/agg/*.members"): live.add(os.path.basename(m)[:-8])
 for f in glob.glob(H+"/gen/*.asm"): live.add(os.path.basename(f)[:-4])
+import re
+for o in glob.glob(H+"/out/obj/*.obj"):     # aggregate objects (<NNN_module>_<AREA>) are kept: emit_units_mk.py chooses
+    if re.match(r"^\d{3}_\w+_(SEC0|BOOT|MLO|MHI|RAM)$", os.path.basename(o)[:-4]): live.add(os.path.basename(o)[:-4])
 n=0
 for o in glob.glob(H+"/out/obj/*.obj"):
     if os.path.basename(o)[:-4] not in live: os.remove(o); n+=1

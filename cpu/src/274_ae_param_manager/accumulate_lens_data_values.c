@@ -88,7 +88,7 @@ void accumulate_lens_data_values(int param_1,int param_2)
       iVar3 = iVar3 + 4;
     }
   }
-  heap_free_2(iVar5);
+  heap_free_2((cls_105c0074 *)(iVar5));
   if (param_2 != 0) {
     check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x344));
   }

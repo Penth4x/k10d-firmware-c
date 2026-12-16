@@ -22,7 +22,7 @@ void release_object_resources_104b4bdc(int param_1, uint32_t param_x1)
   *(uint32_t *)(param_1 + 0x70) = 0;
   *(uint32_t *)(param_1 + 0x74) = 0;
   if (*(int *)(param_1 + 0x6c) != 0) {
-    heap_free_2(*(int *)(param_1 + 0x6c));
+    heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 0x6c)));
     *(uint32_t *)(param_1 + 0x6c) = 0;
   }
   call_helper_with_0x50000(param_1,0);

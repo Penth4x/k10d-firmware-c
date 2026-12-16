@@ -33,8 +33,28 @@ for sf in (glob.glob(SRC + "/*.c") + glob.glob(SRC + "/*/*.c")
     d = os.path.basename(os.path.dirname(sf))
     unit[strip(os.path.basename(sf))] = "root" if d == "src" else d
 
+# build-time aggregates (cpu/build.sh AGG=1): <module>_<AREA>.obj belongs to its members' module
+for m in (glob.glob(os.path.join(ROOT, "cpu", "out", "agg", "*.members")) if os.environ.get("AGG") == "1" else []):
+    first = open(m).readline().strip()
+    if first: unit[os.path.basename(m)[:-8]] = os.path.basename(os.path.dirname(first))
+
+# an aggregated member's own object (left from an AGG=0 build) is linked through its aggregate, never itself
+# AGG_EXCLUDE="mod ...": those modules link their members' own objects instead of the aggregate (bisecting)
+import re
+excl = set(os.environ.get("AGG_EXCLUDE", "").split())
+aggregated = set(); agg_off = set()
+for m in (glob.glob(os.path.join(ROOT, "cpu", "out", "agg", "*.members")) if os.environ.get("AGG") == "1" else []):
+    name = os.path.basename(m)[:-8]
+    if re.sub(r"_(SEC0|BOOT|MLO|MHI|RAM)$", "", name) in excl: agg_off.add(name); continue
+    aggregated.update(os.path.basename(s)[:-2] for s in open(m).read().split())
+
 groups = {}
 for o in glob.glob(OBJ + "/*.obj"):
+    b = os.path.basename(o)[:-4]
+    if b in aggregated: continue
+    if re.match(r"^\d{3}_\w+_(SEC0|BOOT|MLO|MHI|RAM)$", b) and (os.environ.get("AGG") != "1" or b in agg_off
+                                                               or not os.path.exists(os.path.join(ROOT, "cpu", "out", "agg", b + ".members"))):
+        continue                                 # an aggregate not in use in this link
     u = unit.get(os.path.basename(o)[:-4], "_misc")
     groups.setdefault(u, []).append(os.path.abspath(o))
 

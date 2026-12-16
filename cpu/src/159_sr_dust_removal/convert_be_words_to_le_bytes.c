@@ -90,7 +90,7 @@ int convert_be_words_to_le_bytes(int param_1,uint32_t param_2,int param_3,int pa
     _cfg_14.uStack_14 = param_2;
     _cfg_14.iStack_c = iVar6;
     iVar7 = call_subroutine_and_set_flag(param_1,&_cfg_14.uStack_14,0);
-    heap_free_2(iVar6);
+    heap_free_2((cls_105c0074 *)(iVar6));
   }
   return iVar7;
 }

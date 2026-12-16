@@ -19,7 +19,7 @@ int retry_operation_five_times_10364f94(int param_1,uint32_t param_2,void *param
   puVar3 = (uint32_t *)local_40;
   iVar2 = 0;
   do {
-    invoke_virtual_slot2_on_three_objects(param_1);
+    invoke_virtual_slot2_on_three_objects((cls_10559218 *)(param_1));
     *puVar3 = param_5;
     puVar3[3] = 3;
     puVar3[1] = param_6;

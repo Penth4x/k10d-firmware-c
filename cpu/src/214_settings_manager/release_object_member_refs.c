@@ -45,7 +45,7 @@ void release_object_member_refs(int *param_1)
   param_1[0x12] = 0;
   free_heap_block_if_flagged_104b4186(param_1[8],3);
   param_1[8] = 0;
-  heap_free_2(param_1[7]);
+  heap_free_2((cls_105c0074 *)(param_1[7]));
   param_1[7] = 0;
   piVar1 = (int *)param_1[0x11];
   if (piVar1 != (int *)0x0) {
@@ -62,7 +62,7 @@ void release_object_member_refs(int *param_1)
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
   param_1[0xf] = 0;
-  heap_free_2(param_1[0xe]);
+  heap_free_2((cls_105c0074 *)(param_1[0xe]));
   uVar2 = 2;
   do {
     iVar3 = (uVar2 - 1) * 4;
@@ -73,7 +73,7 @@ void release_object_member_refs(int *param_1)
     uVar2 = uVar2 - 1 & 0xff;
     *(uint32_t *)(param_1[0xd] + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2(param_1[0xd]);
+  heap_free_2((cls_105c0074 *)(param_1[0xd]));
   param_1[0xd] = 0;
   uVar2 = 2;
   do {
@@ -85,7 +85,7 @@ void release_object_member_refs(int *param_1)
     uVar2 = uVar2 - 1 & 0xff;
     *(uint32_t *)(param_1[4] + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2(param_1[4]);
+  heap_free_2((cls_105c0074 *)(param_1[4]));
   param_1[4] = 0;
   uVar2 = 2;
   do {
@@ -97,7 +97,7 @@ void release_object_member_refs(int *param_1)
     uVar2 = uVar2 - 1 & 0xff;
     *(uint32_t *)(param_1[3] + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2(param_1[3]);
+  heap_free_2((cls_105c0074 *)(param_1[3]));
   param_1[3] = 0;
   uVar2 = 2;
   do {
@@ -109,7 +109,7 @@ void release_object_member_refs(int *param_1)
     uVar2 = uVar2 - 1 & 0xff;
     *(uint32_t *)(param_1[2] + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2(param_1[2]);
+  heap_free_2((cls_105c0074 *)(param_1[2]));
   param_1[2] = 0;
   uVar2 = 2;
   do {
@@ -121,7 +121,7 @@ void release_object_member_refs(int *param_1)
     uVar2 = uVar2 - 1 & 0xff;
     *(uint32_t *)(*param_1 + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2(*param_1);
+  heap_free_2((cls_105c0074 *)(*param_1));
   *param_1 = 0;
   uVar2 = 2;
   do {
@@ -133,7 +133,7 @@ void release_object_member_refs(int *param_1)
     uVar2 = uVar2 - 1 & 0xff;
     *(uint32_t *)(param_1[1] + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2(param_1[1]);
+  heap_free_2((cls_105c0074 *)(param_1[1]));
   param_1[1] = 0;
   return;
 }

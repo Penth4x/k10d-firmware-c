@@ -45,9 +45,10 @@ SPECIAL = {'vtables', 'rodata_fnptrs', 'syms', 'crt0', 'rom_template_data', '__f
            'syscall_traps', 'initialize_rtos_kernel',              # linked as they are (no CODE to rename)
            'data_image_fnptrs'}                                    # gen_data_image_fnptrs.py (not in units.mk yet)
 # the RAM update flasher (cpu/src/000_ram_flasher, #pragma section CODE=FLASHER): a ROM->RAM transfer section that runs
-# at 0x80000448; its image is stored in sector 0's erased gap at 0x10000200 (FLASHER_SIZE: the RAM span the copy routines copy,
+# at 0x80000448. The LINKER places its ROM image in sector 0 (-sc @FLASHER=SEC0): pinned at a fixed address it was not
+# counted as occupied, and -AL put a code section on top of it (FLASHER_SIZE: the RAM span the copy routines copy,
 # up to the font + strings at 0x800019FC). That range is ours (not an island) and not free for code.
-FLASHER_RUN, FLASHER_ROM, FLASHER_SIZE = 0x80000448, 0x10000200, 0x15B4   # RAM up to 0x800019FB: the font + strings follow
+FLASHER_RUN, FLASHER_SIZE = 0x80000448, 0x15B4   # RAM up to 0x800019FB: the font + strings follow
 
 def w(p): return 'Z:' + p.replace('/', '\\')
 
@@ -95,6 +96,10 @@ def fasm(src, obj):
 def cmd_asm():
     os.makedirs(OUT, exist_ok=True)
     idx, cat = stock_addresses()
+    # build-time aggregates (cpu/build.sh AGG=1): one per module and area, placed by its first member's address
+    for m in glob.glob(os.path.join(CPU, 'out', 'agg', '*.members')):
+        first = open(m).readline().strip()
+        if first: idx[os.path.basename(m)[:-8]] = idx.get(os.path.basename(first)[:-2])
     groups = {L: [] for n, L, lo, hi in AREAS}; n = 0
     for b in linked_objects():
         if b.lstrip('_') in SPECIAL or b in SPECIAL: continue
@@ -105,6 +110,8 @@ def cmd_asm():
             m = re.search(r'([0-9a-f]{8})$', b)
             a = int(m.group(1), 16) if m else cat.get(b)
         groups[layer_of(a)].append((b, src))
+    # batches of an earlier run (it may have had more of them) must not be linked with this run's
+    for f in glob.glob(os.path.join(OUT, 'B*.obj')) + glob.glob(os.path.join(OUT, 'B*.asm')): os.remove(f)
     jobs = []; k = 0
     for L, items in groups.items():
         for i in range(0, len(items), BATCH):
@@ -149,7 +156,6 @@ def cmd_asm():
 def our_abs_ranges():
     out = []
     # absolute sections of generated asm that the appended build's map does not have yet
-    out.append((FLASHER_ROM, FLASHER_ROM + FLASHER_SIZE - 1))
     for g in ('data_image_fnptrs',):
         src = os.path.join(CPU, 'gen', g + '.asm')
         if os.path.exists(src):
@@ -195,7 +201,7 @@ def subtract(lo, hi, cuts):
 
 def cmd_link():
     fw = open(FW, 'rb').read()
-    free = [r for f in free_ranges(fw) for r in subtract(f[0], f[1], [(FLASHER_ROM, FLASHER_ROM + FLASHER_SIZE - 1)])]
+    free = free_ranges(fw)
     ours = our_abs_ranges()
     islands = []
     for n, L, lo, hi in AREAS:
@@ -219,7 +225,7 @@ def cmd_link():
     opt = ['-cpu MB91F128', '-a', '-e _reset_entry', '-AL 1',
            '-ro ' + ','.join('%s=0x%08X/0x%08X' % (n, lo, hi) for n, L, lo, hi in AREAS),
            '-sc INIT=0x80014a60', '-sc DATA=0x8005b2b4',
-           '-sc FLASHER=0x%08X' % FLASHER_RUN, '-sc @FLASHER=0x%08X' % FLASHER_ROM,
+           '-sc FLASHER=0x%08X' % FLASHER_RUN, '-sc @FLASHER=SEC0',
            ] + ['-sc %s*=%s' % (L, n) for n, L, lo, hi in AREAS] + ['-sc CODE+CONST+SYSTRAP=MHI',   # CODE: the runtime library's modules (lib911.lib), not renamed
            '-dt', '-pw 1023', '-m ' + w(os.path.join(OUT, 'firmware.map')), '-o ' + w(os.path.join(OUT, 'firmware.abs'))]
     opt += [w(o) for o in objs]
@@ -265,7 +271,13 @@ def cmd_link():
     fl = re.search(r'^([0-9A-F]{8})-([0-9A-F]{8})\s+([0-9A-F]{8})\s+CODE\s.*#FLASHER', open(os.path.join(OUT, 'firmware.map'), errors='replace').read(), re.M)
     if fl:
         print('RAM flasher image: %d bytes at 0x%s (slot %d)' % (int(fl.group(3), 16), fl.group(1), FLASHER_SIZE))
-        if int(fl.group(3), 16) > FLASHER_SIZE: sys.exit('the RAM flasher outgrew its flash slot')
+        if int(fl.group(3), 16) > FLASHER_SIZE: sys.exit('the RAM flasher outgrew its RAM span (its font starts at 0x800019FC)')
+        # no code section may share the image's flash bytes (the overlap that broke the aggregated boot)
+        lo, hi = int(fl.group(1), 16), int(fl.group(2), 16)
+        for l in open(os.path.join(OUT, 'firmware.map'), errors='replace'):
+            m = re.match(r'^([0-9A-F]{8})-([0-9A-F]{8})\s+[0-9A-F]{8}\s+\w+\s+\S+\s+\S+\s+\S+\s+\w+\s+(\S+)\s*$', l)
+            if m and m.group(3) != '#FLASHER' and int(m.group(1), 16) <= hi and int(m.group(2), 16) >= lo:
+                sys.exit('section %s (%s-%s) overlaps the RAM flasher image' % (m.group(3), m.group(1), m.group(2)))
     print('stale stock code bytes erased:', blanked)
     print('candidate:', cand)
 

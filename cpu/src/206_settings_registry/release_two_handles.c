@@ -16,7 +16,7 @@
 void release_two_handles(cls_105b6554 *param_1)
 
 {
-  heap_free_2(param_1->field_0x68);
-  heap_free_2(param_1->field_0x6c);
+  heap_free_2((cls_105c0074 *)(param_1->field_0x68));
+  heap_free_2((cls_105c0074 *)(param_1->field_0x6c));
   return;
 }
