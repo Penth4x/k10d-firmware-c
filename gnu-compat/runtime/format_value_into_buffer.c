@@ -19,9 +19,11 @@
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int param_4)
+int format_value_into_buffer(uint8_t *param_1,void *param_2_p,void *param_3_p,int param_4)
 
 {
+  uint32_t *param_2 = param_2_p;
+  int *param_3 = param_3_p;
   byte bVar1;
   bool bVar2;
   int *piVar3;

@@ -19,9 +19,11 @@
 #include "../runtime_decls.h"
 /* funcs.h excluded: lib911 macros (3583ef12) rewrite these function names; runtime_decls.h supplies the surface (GNU-lane) */
 
-uint32_t increment_decimal_string(int *param_1,byte *param_2,int param_3,int param_4)
+uint32_t increment_decimal_string(void *param_1_p,void *param_2_p,int param_3,int param_4)
 
 {
+  int *param_1 = param_1_p;
+  byte *param_2 = param_2_p;
   byte bVar1;
   byte *pbVar2;
   uint32_t uVar3;

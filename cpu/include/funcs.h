@@ -13004,10 +13004,10 @@ int count_lens_fw_update_chars(byte *param_1, byte *param_2, ...);
 #define find_common_string_prefix(a, b) ((char *)strstr((const char *)(a), (const char *)(b)))
 #define allocate_buffer_with_status(s, e, b) ((int)strtol((const char *)(s), (char **)(e), (int)(b)))
 int format_string_to_buffer_1054542a(uint8_t *param_1,char *param_2,void *param_3);
-int format_value_into_buffer(uint8_t *param_1,uint32_t *param_2,int *param_3,int param_4);
+int format_value_into_buffer(uint8_t *param_1,void *param_2,void *param_3,int param_4);
 int convert_uint_to_hex_string(char *param_1,uint *param_2,uint param_3);
-uint32_t increment_decimal_string(int *param_1,byte *param_2,int param_3,int param_4);
-uint32_t parse_lens_fw_update_format(int *param_1,int *param_2,uint32_t *param_3);
+uint32_t increment_decimal_string(void *param_1,void *param_2,int param_3,int param_4);
+uint32_t parse_lens_fw_update_format(void *param_1,void *param_2,void *param_3);
 uint32_t check_value_in_range_list(uint param_1,byte *param_2,byte *param_3);
 uint parse_integer_token(uint32_t *param_1,uint param_2,uint *param_3);
 ulonglong parse_float_string_to_fixed(byte *param_1);
