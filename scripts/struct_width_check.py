@@ -294,10 +294,10 @@ def rebuild_struct(name, members, fw_w, protected=frozenset()):
     return lines, changes, skipped
 
 def parse_c_cls_params():
-    """Parse every cpu/src .c file for functions that have ANY parameter or local typed cls_*.
-    Returns {cls_name -> [(fn_name, va)]} using the C source's own type declarations.
-    The sweep will attribute accesses by POINTER IDENTITY (which register holds which pointer),
-    not just param_1."""
+    """Parse every cpu/src .c file for functions whose PARAMETER is typed cls_*.
+    Returns {cls_name -> [(fn_name, va)]} — ONLY param types, NOT locals.
+    The probe tracks pointer identity: r4 = param_1 at entry. Local variables are
+    other objects the function uses, not the `this` pointer being tracked."""
     all_files = file_va_name()
     byname = {n: (f, va) for f, va, n in all_files}
     # Match: return_type fn_name(params...) { ... }
@@ -305,8 +305,6 @@ def parse_c_cls_params():
         r'(?:^|\n)\s*[\w\s\*]*?\b(\w+)\s*\(([^)]*)\)\s*\{',
         re.M
     )
-    # Local declarations: cls_XXXX *local
-    LOCAL_CLS = re.compile(r'\b(cls_\w+)\s*\*\s*(\w+)')
     cls_fns = {}
     for f, va, fn in all_files:
         if fn not in byname:
@@ -315,18 +313,12 @@ def parse_c_cls_params():
             src = open(f, errors="ignore").read()
         except:
             continue
-        found_cls = set()
-        # Check function parameters
+        # Check function PARAMETERS only (not locals)
         m = FN_DEF.search(src)
         if m:
             params = m.group(2)
             for cls_m in re.finditer(r'\b(cls_\w+)\s*\*', params):
-                found_cls.add(cls_m.group(1))
-        # Check local variables
-        for lm in LOCAL_CLS.finditer(src):
-            found_cls.add(lm.group(1))
-        for c in found_cls:
-            cls_fns.setdefault(c, []).append((fn, va))
+                cls_fns.setdefault(cls_m.group(1), []).append((fn, va))
     # Deduplicate
     for c in cls_fns:
         seen = set()
@@ -339,102 +331,97 @@ def parse_c_cls_params():
     return cls_fns
 
 def probe_pointer_accesses(va, cls_names, cap=0x800):
-    """Probe a function tracking MULTIPLE pointer identities (not just r4=this).
-    Returns {cls_name -> {offset -> width}} for accesses we can attribute to a known pointer.
-    Accesses we CAN'T attribute (register identity unknown) are tracked separately as ambiguous."""
-    # Track: reg -> set of cls_names that could be in this register
-    # r4 = param_1 at entry; if param_1 is cls_X, then r4 starts with {cls_X}
-    # MOV/LD propagate identities; memory loads create new (unknown) identities
-    ptr_id = {}  # reg -> set of cls_names
-    const = {}   # reg -> immediate value
-    toff = {}    # reg -> offset-from-pointer (for this-relative addressing)
+    """Probe a function tracking pointer VALUES (not per-register provenance).
+    
+    Value model:
+    - PARAM1: the value of param_1 at entry. Starts in r4. Survives CALL in r8-r11
+      (callee-saved) if it was moved there via MOV. Does NOT survive in r4-r7/r12/r13.
+    - NEW: a value loaded from memory or returned from a call. Unknown object type.
+    
+    Rules:
+    - ENTRY: r4 = PARAM1
+    - MOV ri,rj: ri gets rj's value (PARAM1 or NEW)
+    - LOAD ri,@(...): ri = NEW (unknown object, never PARAM1)
+    - CALL: r4-r7/r12/r13 die. r8-r11 keep their current value. r4 = NEW (return value).
+    - IMM/other writes to ri: ri loses its pointer value.
+    
+    Returns {cls_name -> {offset -> width}} for accesses attributed to PARAM1,
+    and ambiguous count for accesses through NEW/unknown pointers."""
+    # reg -> 'PARAM1' | 'NEW' | None (no pointer)
+    val = {}
+    const = {}  # reg -> immediate value
     pc = va; end = va + cap
     stop_at = None
-    results = {c: {} for c in cls_names}  # cls -> {offset -> width}
-    ambiguous = []  # list of (offset, width) we couldn't attribute
+    results = {c: {} for c in cls_names}
+    ambiguous = 0
     
-    # Initialize r4 = param_1 (all cls_names that are param_1)
-    # We don't know which cls is param_1 vs local, so start with all of them in r4
-    ptr_id[4] = set(cls_names)
+    val[4] = 'PARAM1'
     
     while pc < end:
         w = r16(pc); op = (w >> 8) & 0xff; hi4 = (w >> 12) & 0xf
         t12 = (w >> 4) & 0xfff
         ri = w & 0xf; rj = (w >> 4) & 0xf; xc = (w >> 4) & 0xf
         sz = 2
-        # --- calls: clobber all registers (conservative) ---
+        
+        # --- CALL: r4-r7/r12/r13 die, r8-r11 survive, r4 = NEW ---
         if t12 == 0x971 or t12 == 0x9F1 or (w >> 11) == 0x1A or (w >> 11) == 0x1B:
-            # After a call, only r4 may retain identity (return value)
-            old_r4 = ptr_id.get(4, set())
-            ptr_id.clear()
+            for r in (4, 5, 6, 7, 12, 13):
+                val.pop(r, None)
+            # r8-r11 keep their current value (whatever it is)
+            val[4] = 'NEW'  # return value
             const.clear()
-            toff.clear()
-            if old_r4:
-                ptr_id[4] = old_r4  # r4 = return value, may be a new object
             pc += sz; continue
+        
         # --- memory accesses -------------------------------------------------
         if op in STORE or op in LOAD:
             width = STORE.get(op, LOAD.get(op))
             if op in INDEXED:                       # EA = r13 + rj
-                # Try to attribute: which pointer is in r13 or rj?
-                base_cls = None
                 foff = None
-                if 13 in ptr_id and rj in const:
-                    base_cls = ptr_id[13]; foff = const[rj]
-                elif rj in ptr_id and 13 in const:
-                    base_cls = ptr_id[rj]; foff = const[13]
-                if base_cls is not None and foff is not None and foff >= 0:
-                    for c in base_cls:
+                base_val = None
+                if 13 in const and rj in val:
+                    foff = const[13]; base_val = val[rj]
+                elif rj in const and 13 in val:
+                    foff = const[rj]; base_val = val[13]
+                if base_val == 'PARAM1' and foff is not None and foff >= 0:
+                    for c in cls_names:
                         results[c].setdefault(foff, width)
                 else:
-                    ambiguous.append((foff, width))
+                    ambiguous += 1
             else:                                   # @rj, EA = rj
-                if rj in ptr_id:
-                    for c in ptr_id[rj]:
-                        results[c].setdefault(0, width)  # offset unknown without const tracking
+                if val.get(rj) == 'PARAM1':
+                    for c in cls_names:
+                        results[c].setdefault(0, width)
                 else:
-                    ambiguous.append((None, width))
-            # loads write ri; stores write nothing
+                    ambiguous += 1
             if op in LOAD:
-                ptr_id.pop(ri, None)
+                val[ri] = 'NEW'  # loaded value is always a NEW object
         # --- immediates ------------------------------------------------------
         elif hi4 == 0xC:                            # ldi:8 #imm,ri
-            const[ri] = (w >> 4) & 0xff; ptr_id.pop(ri, None); toff.pop(ri, None)
+            const[ri] = (w >> 4) & 0xff; val.pop(ri, None)
         elif op == 0x9B:                            # ldi:20
-            xl = r16(pc + 2); const[ri] = ((xc << 16) | xl) & 0xfffff; ptr_id.pop(ri, None); toff.pop(ri, None); sz = 4
+            xl = r16(pc + 2); const[ri] = ((xc << 16) | xl) & 0xfffff; val.pop(ri, None); sz = 4
         elif (w >> 4) & 0xfff == 0x9F8:             # ldi:32
-            const[ri] = struct.unpack(">I", FW[pc + 2 - BASE:pc + 6 - BASE])[0]; ptr_id.pop(ri, None); toff.pop(ri, None); sz = 6
-        # --- moves / arithmetic that carry pointer-ness ----------------------
-        elif op == 0x8B:                            # mov rj,ri
-            if rj in ptr_id:
-                ptr_id[ri] = set(ptr_id[rj])
+            const[ri] = struct.unpack(">I", FW[pc + 2 - BASE:pc + 6 - BASE])[0]; val.pop(ri, None); sz = 6
+        # --- moves -----------------------------------------------------------
+        elif op == 0x8B:                            # mov ri,rj (dest=ri, src=rj)
+            if rj in val:
+                val[ri] = val[rj]  # copy the value (PARAM1 or NEW)
             else:
-                ptr_id.pop(ri, None)
+                val.pop(ri, None)
             if rj in const:
                 const[ri] = const[rj]
             else:
                 const.pop(ri, None)
+        # --- arithmetic (offset changes, value preserved) --------------------
         elif op in (0xA0, 0xA4):                    # addn/add #u4,ri
-            if ri in ptr_id:
-                pass  # offset changes but pointer identity preserved
-            # const tracking for offsets
             if ri in const:
                 const[ri] += xc
         elif op in (0xA1, 0xA5):                    # addn2/add2 #(-16+u4),ri
-            if ri in ptr_id:
-                pass
             if ri in const:
                 const[ri] += (xc - 16)
         elif op in (0xA2, 0xA6):                    # addn/add rj,ri
-            # pointer + offset = new pointer at different offset
-            if ri in ptr_id and rj in const:
-                pass  # identity preserved, offset changes
-            elif rj in ptr_id and ri in const:
-                pass
-            else:
-                ptr_id.pop(ri, None)
-            const.pop(ri, None)
-        # --- control flow: stop at first return (after delay slot) -----------
+            val.pop(ri, None); const.pop(ri, None)
+        # --- control flow ----------------------------------------------------
         elif w in (0x9720, 0x9730) or (w >> 4) & 0xfff in (0x970,):   # ret / reti / jmp @ri
             stop_at = pc + 2
         elif w == 0x9F20 or (w >> 4) & 0xfff == 0x9F0:                # ret:d / jmp:d
@@ -442,7 +429,7 @@ def probe_pointer_accesses(va, cls_names, cap=0x800):
         else:
             # any other op with ri as destination clobbers it
             if hi4 in (0x2, 0x4, 0x6) or op in (0xB0,0xB1,0xB2,0xB4,0xB5,0xB6,0xB8,0x82,0x92,0x9A,0xAC,0xAE,0x97):
-                ptr_id.pop(ri, None); const.pop(ri, None); toff.pop(ri, None)
+                val.pop(ri, None); const.pop(ri, None)
         pc += sz
         if stop_at is not None and pc >= stop_at:
             break
@@ -489,7 +476,7 @@ def sweep_all_accesses():
             for off, width in probe_res.get(c, {}).items():
                 if off in declared:
                     fw_widths.setdefault(off, {})[fn] = width
-            ambiguous_count += len(ambiguous)
+            ambiguous_count += ambiguous
         total_ambiguous += ambiguous_count
         cls_result = {}
         for off in sorted(declared):
