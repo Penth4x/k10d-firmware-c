@@ -17,7 +17,7 @@ int execute_lens_operation(uint32_t param_1,int param_2)
   uint32_t *puVar3;
   /* stock frame offsets 0x90..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_90[4];
+    uint32_t auStack_90[1];
     uint auStack_8c[3];
     uint32_t uStack_80;
     uint8_t pad_0_[15];

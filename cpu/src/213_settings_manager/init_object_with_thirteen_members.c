@@ -18,7 +18,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   uint32_t uVar7;
   uintptr_t sp;
   int *piVar8;
-  uint8_t auStack_30 [4];
+  uint32_t auStack_30[1];
   
   piVar8 = (int *)auStack_30;
   uVar5 = heap_alloc_2(0xd);

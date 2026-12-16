@@ -40,7 +40,7 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
   uint *puVar14;
   /* stock frame offsets 0x70..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_70[32];
+    uint32_t auStack_70[8];
     uint8_t pad_0_[56];
     uint32_t auStack_18[4];
   } frame_;

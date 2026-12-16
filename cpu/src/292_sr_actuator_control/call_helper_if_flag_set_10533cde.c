@@ -22,7 +22,7 @@ void call_helper_if_flag_set_10533cde(uint32_t param_1,uint16_t param_2,uint16_t
   int iVar1;
   uintptr_t sp;
   uint32_t *puVar2;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[1];
   
   puVar2 = (uint32_t *)auStack_18;
   iVar1 = validate_event_code((uint32_t)param_1, (uint32_t)param_2);

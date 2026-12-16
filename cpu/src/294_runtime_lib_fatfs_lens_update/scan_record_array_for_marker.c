@@ -21,7 +21,7 @@ int scan_record_array_for_marker(void *param_1,uint32_t *param_2,void *param_3)
   int *piVar6;
   /* stock frame offsets 0x2e0..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2e0[8];
+    uint32_t auStack_2e0[2];
     char acStack_2d8[672];
     uint uStack_38;
     int iStack_34;

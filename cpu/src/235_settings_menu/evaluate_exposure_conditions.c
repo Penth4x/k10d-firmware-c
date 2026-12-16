@@ -34,7 +34,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
   int *piVar10;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_30[12];
+    uint32_t auStack_30[3];
     uint8_t pad_0_[20];
     uint32_t auStack_10[2];
   } frame_;

@@ -22,7 +22,7 @@ uint32_t process_object_with_helper_chain(int param_1,uint16_t *param_2,ushort *
   uint32_t uVar2;
   uintptr_t sp;
   uint32_t *puVar3;
-  uint8_t auStack_1d8 [4];
+  uint32_t auStack_1d8[1];
   cls_105b572c cStack_1c0;
   
   puVar3 = (uint32_t *)auStack_1d8;

@@ -29,7 +29,7 @@ uint32_t allocate_and_fill_buffer_104e2276(cls_105be9a0 *param_1)
   int *piVar6;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2c[4];
+    uint32_t auStack_2c[1];
     uint8_t pad_0_[16];
     uint32_t uStack_18;
     int aiStack_14[3];

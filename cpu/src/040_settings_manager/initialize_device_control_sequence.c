@@ -25,7 +25,7 @@ void initialize_device_control_sequence(cls_10563940 *param_1,uint32_t param_2,v
   int iVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_2c [16];
+  uint32_t auStack_2c[4];
   
   piVar3 = (int *)auStack_2c;
   forward_call_via_offset_0x20(param_1,(uint *)0x10561c68/*ROM*/,param_3,param_4);

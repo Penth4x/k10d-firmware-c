@@ -26,7 +26,7 @@ int process_block_buffer_with_gaps(void *param_1,uint *param_2)
   int *piVar9;
   /* stock frame offsets 0x68..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_68[4];
+    uint32_t auStack_68[1];
     int iStack_64;
     uint uStack_60;
     uint uStack_5c;

@@ -25,7 +25,7 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uint32_t uVar3;
   uintptr_t sp;
   int *piVar4;
-  uint8_t auStack_68 [4];
+  uint32_t auStack_68[1];
   struct {   /* stock frame layout: SP-0x44 .. SP-0x2a (0x1a bytes) */
     uint32_t auStack_44[4];
     uint16_t uStack_34;

@@ -37,7 +37,7 @@ void configure_sensor_readout_params_1039877e(cls_10563404 *param_1,uint32_t par
   int iVar8;
   uintptr_t sp;
   uint *puVar9;
-  uint8_t auStack_30 [16];
+  uint32_t auStack_30[4];
   
   puVar9 = (uint *)auStack_30;
   forward_call_via_offset_0x20(param_1,(uint *)0x105610c0/*ROM*/,param_3,param_4);

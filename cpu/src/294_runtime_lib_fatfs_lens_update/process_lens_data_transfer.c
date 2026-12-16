@@ -37,7 +37,7 @@ int process_lens_data_transfer(void *param_1)
   int iVar5;
   uintptr_t sp;
   uint32_t *puVar6;
-  uint8_t auStack_40 [8];
+  uint32_t auStack_40[2];
   uint8_t auStack_38 [12];
   uint uStack_c;
   

@@ -27,7 +27,7 @@ uint32_t update_state_on_mismatch(int param_1,uint32_t param_2)
   int iVar4;
   uintptr_t sp;
   uint32_t *puVar6;
-  uint8_t auStack_5c [4];
+  uint32_t auStack_5c[1];
   struct {   /* stock S0-0x40 .. S0-0x8: 0x18-byte find header + 0x20-byte cls_105ab468 */
     uint32_t auStack_40[2];
     uint8_t uStack_38;

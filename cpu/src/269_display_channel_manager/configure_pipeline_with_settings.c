@@ -73,7 +73,7 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
   int iVar13;
   uintptr_t sp;
   int *piVar14;
-  uint8_t auStack_e4 [4];
+  uint32_t auStack_e4[1];
   piVar14 = (int *)auStack_e4;
   cVar3 = '\0';
   iVar9 = get_field_at_offset_0x28(param_1);

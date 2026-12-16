@@ -70,7 +70,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
   int iVar20;
   uintptr_t sp;
   int *piVar21;
-  uint8_t auStack_3b4 [40];
+  uint32_t auStack_3b4[10];
   uint uStack_368;
   uint8_t *puStack_35c;
   uint uStack_310;

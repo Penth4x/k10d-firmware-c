@@ -26,7 +26,7 @@ void init_object_with_seven_handles(cls_10563d1c *param_1,uint32_t param_2,void 
   int iVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_40 [16];
+  uint32_t auStack_40[4];
   
   piVar5 = (int *)auStack_40;
   forward_call_via_offset_0x20(param_1,(uint *)0x105622d0/*ROM*/,param_3,param_4);

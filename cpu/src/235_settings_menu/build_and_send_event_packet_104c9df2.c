@@ -22,7 +22,7 @@ int build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *param
   uint32_t *puVar9;
   /* stock frame offsets 0x58..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_58[28];
+    uint32_t auStack_58[7];
     uint8_t pad_0_[40];
     uint32_t auStack_14[2];
     uint32_t uStack_c;

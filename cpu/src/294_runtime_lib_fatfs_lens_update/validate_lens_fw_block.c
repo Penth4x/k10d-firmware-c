@@ -29,7 +29,7 @@ int validate_lens_fw_block(void *param_1,int *param_2)
   uint *puVar7;
   /* stock frame offsets 0x30..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_30[8];
+    uint32_t auStack_30[2];
     int iStack_28;
     uint uStack_24;
     int iStack_20;

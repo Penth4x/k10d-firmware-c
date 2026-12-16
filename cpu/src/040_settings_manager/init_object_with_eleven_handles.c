@@ -13,7 +13,7 @@ void init_object_with_eleven_handles(cls_105635ac *param_1,uint32_t param_2,void
   int iVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_34 [16];
+  uint32_t auStack_34[4];
   
   piVar3 = (int *)auStack_34;
   forward_call_via_offset_0x20(param_1,(uint *)0x105616d0/*ROM*/,param_3,param_4);

@@ -15,7 +15,7 @@ void dispatch_virtual_call_with_offset(cls_105aac00 *param_1,uint32_t param_2,ui
   int *piVar3;
   uintptr_t sp;
   uint32_t *puVar4;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[1];
   
   puVar4 = (uint32_t *)auStack_18;
   piVar3 = (int *)dispatch_on_state_check((int)param_1,param_3);

@@ -17,7 +17,7 @@ int run_seven_step_state_sequence_10540d3c(uint32_t param_1)
   uint32_t *puVar3;
   /* stock frame offsets 0x58..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_58[4];
+    uint32_t auStack_58[1];
     uint auStack_54[3];
     int iStack_48;
     uint8_t pad_0_[15];

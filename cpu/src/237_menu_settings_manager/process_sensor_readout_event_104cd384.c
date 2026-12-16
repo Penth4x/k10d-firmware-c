@@ -23,7 +23,7 @@ void process_sensor_readout_event_104cd384(int param_1)
   int iVar12;
   uintptr_t sp;
   int *piVar13;
-  uint8_t auStack_30 [4];
+  uint32_t auStack_30[1];
   
   piVar13 = (int *)auStack_30;
   *(uint32_t *)(param_1 + 0x210) = 0xc0016;

@@ -16,7 +16,7 @@ cls_10557fec * initialize_object_with_three_entries(cls_10557fec *param_1)
   uint32_t *puVar4;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_28[8];
+    uint32_t auStack_28[2];
     uint8_t pad_0_[20];
     int iStack_c;
   } frame_;

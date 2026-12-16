@@ -24,7 +24,7 @@ int process_two_buffer_transfer(uint32_t param_1,uint32_t param_2)
   uint32_t *puVar5;
   /* stock frame offsets 0xd8..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_d8[4];
+    uint32_t auStack_d8[1];
     uint uStack_d4;
     int iStack_d0;
     uint32_t uStack_cc;

@@ -33,7 +33,7 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   int iVar7;
   uintptr_t sp;
   int *piVar8;
-  uint8_t auStack_704 [8];
+  uint32_t auStack_704[2];
   struct {   /* stock frame layout: SP-0x6c4 .. SP-0x18 (0x6ac bytes: auStack_74 is 0x5c bytes) */
     uint uStack_6c4;  /* +0x00 */
     uint32_t auStack_6c0[1];  /* +0x04 */

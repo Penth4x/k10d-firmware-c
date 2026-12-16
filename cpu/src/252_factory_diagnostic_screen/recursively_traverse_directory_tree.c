@@ -26,7 +26,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
   int *piVar5;
   uintptr_t sp;
   uint32_t *puVar6;
-  uint8_t auStack_18c [4];
+  uint32_t auStack_18c[1];
   uint uStack_170;
   char acStack_14c [256];
   uint32_t auStack_14[2];

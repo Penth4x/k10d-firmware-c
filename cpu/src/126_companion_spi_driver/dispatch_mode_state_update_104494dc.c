@@ -25,7 +25,7 @@ int dispatch_mode_state_update_104494dc(void *param_1,int param_2,uint param_3,u
   int iVar1;
   uintptr_t sp;
   int *piVar2;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[1];
   
   piVar2 = (int *)auStack_18;
   compute_and_store_timeout_value(param_1,0,param_3);

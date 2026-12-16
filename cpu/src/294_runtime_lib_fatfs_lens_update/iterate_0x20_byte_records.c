@@ -23,7 +23,7 @@ int iterate_0x20_byte_records(void *param_1,uint param_2)
   int *piVar6;
   /* stock frame offsets 0x2e0..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2e0[8];
+    uint32_t auStack_2e0[2];
     uint8_t auStack_2d8[672];
     uint uStack_38;
     uint uStack_34;

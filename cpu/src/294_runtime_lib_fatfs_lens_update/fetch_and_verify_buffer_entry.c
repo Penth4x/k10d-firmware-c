@@ -32,7 +32,7 @@ int fetch_and_verify_buffer_entry(void *param_1,uint param_2,uint param_3,uint *
   uint uVar4;
   uintptr_t sp;
   uint32_t *puVar5;
-  uint8_t auStack_38 [4];
+  uint32_t auStack_38[1];
   puVar5 = (uint32_t *)auStack_38;
   _cfg_34.uStack_24 = 1;
   pvVar1 = (void *)alloc_pool2_block((void *)0x2a0);

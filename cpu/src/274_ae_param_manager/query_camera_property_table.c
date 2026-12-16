@@ -32,7 +32,7 @@ void query_camera_property_table(int param_1)
   uint32_t *puVar9;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_34[4];
+    uint32_t auStack_34[1];
     uint8_t pad_0_[28];
     int aiStack_14[3];
   } frame_;

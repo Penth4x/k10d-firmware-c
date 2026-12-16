@@ -22,7 +22,7 @@ void call_virtual_slot_and_forward_result_104633ba(int *param_1,int *param_2)
   uint32_t uVar1;
   uintptr_t sp;
   int *piVar2;
-  uint8_t auStack_10 [4];
+  uint32_t auStack_10[1];
   
   piVar2 = (int *)auStack_10;
   uVar1 = (((vtbl_entry*)(*param_2))[5].fn)((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,param_2);

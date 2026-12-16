@@ -20,7 +20,7 @@ void compute_exposure_time_value(int param_1,int param_2)
   int *piVar8;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_34[12];
+    uint32_t auStack_34[3];
     uint8_t pad_0_[28];
     ushort auStack_c[2];
   } frame_;

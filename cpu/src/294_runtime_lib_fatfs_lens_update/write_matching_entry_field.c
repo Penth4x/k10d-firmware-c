@@ -31,7 +31,7 @@ int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param
   uint uVar3;
   uintptr_t sp;
   uint32_t *puVar4;
-  uint8_t auStack_3c [4];
+  uint32_t auStack_3c[1];
   int iStack_c;
   
   puVar4 = (uint32_t *)auStack_3c;

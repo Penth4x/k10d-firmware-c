@@ -25,7 +25,7 @@ void allocate_and_configure_buffer_1041941c(int param_1)
   void *pvVar5;
   uintptr_t sp;
   uint *puVar6;
-  uint8_t auStack_14 [4];
+  uint32_t auStack_14[1];
   
   puVar6 = (uint *)auStack_14;
   if (((*(short *)(param_1 + 0x1572) != 0) && (*(short *)(param_1 + 0x1574) != 0)) &&

@@ -24,7 +24,7 @@ int insert_list_node_by_name(int param_1,int param_2,char *param_3)
   int *piVar8;
   /* stock frame offsets 0x2ac..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2ac[524];
+    uint32_t auStack_2ac[131];
     uint32_t uStack_a0;
     uint32_t auStack_9c[7];
     uint8_t pad_0_[3];

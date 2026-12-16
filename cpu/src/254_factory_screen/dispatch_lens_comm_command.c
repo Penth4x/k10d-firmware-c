@@ -41,7 +41,7 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
   void *pvVar12;
   uintptr_t sp;
   uint32_t *puVar13;
-  uint8_t auStack_6c [4];
+  uint32_t auStack_6c[1];
   uint32_t auStack_38[5];
   uint uStack_24;
   puVar13 = (uint32_t *)auStack_6c;

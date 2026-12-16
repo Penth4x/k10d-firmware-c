@@ -15,7 +15,7 @@ void copy_struct_fields_to_buffer_10429056(int param_1,int param_2)
   int iVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_10 [4];
+  uint32_t auStack_10[1];
   
   piVar5 = (int *)auStack_10;
   iVar3 = compute_struct_offset_10428532(param_1,0);

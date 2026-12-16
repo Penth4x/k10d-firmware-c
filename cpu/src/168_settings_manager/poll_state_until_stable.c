@@ -30,7 +30,7 @@ void poll_state_until_stable(int param_1,ushort *param_2)
   int iVar1;
   int *piVar2;
   uint32_t *puVar4;
-  uint8_t auStack_1e4 [4];
+  uint32_t auStack_1e4[1];
   int iStack_1d0;
   cls_105b572c cStack_1c8;
   puVar4 = (uint32_t *)auStack_1e4;

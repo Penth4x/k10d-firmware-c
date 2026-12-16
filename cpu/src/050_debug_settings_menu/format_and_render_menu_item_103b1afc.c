@@ -27,7 +27,7 @@ void format_and_render_menu_item_103b1afc(void *param_1)
   int *piVar6;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_20[4];
+    uint32_t auStack_20[1];
     uint8_t pad_0_[9];
     byte abStack_13[7];
     ushort auStack_c[2];

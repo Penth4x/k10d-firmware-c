@@ -26,7 +26,7 @@ int process_sequential_data_blocks(void *param_1,uint *param_2,uint param_3,uint
   int *piVar5;
   /* stock frame offsets 0x3c..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_3c[4];
+    uint32_t auStack_3c[1];
     int iStack_38;
     uint uStack_34;
     uint uStack_30;

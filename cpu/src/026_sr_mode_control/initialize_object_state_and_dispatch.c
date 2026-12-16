@@ -20,7 +20,7 @@ cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
   uint32_t *puVar8;
   /* stock frame offsets 0xb0..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_b0[8];
+    uint32_t auStack_b0[2];
     uint8_t pad_0_[40];
     uint32_t uStack_80;
     uint8_t pad_1_[8];

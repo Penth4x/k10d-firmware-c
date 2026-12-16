@@ -22,7 +22,7 @@ void init_two_sram_objects(void)
   uint32_t uVar1;
   uintptr_t sp;
   uint32_t *puVar2;
-  uint8_t auStack_8 [4];
+  uint32_t auStack_8[1];
   
   puVar2 = (uint32_t *)auStack_8;
   uVar1 = get_or_create_sram_object_1040a240();

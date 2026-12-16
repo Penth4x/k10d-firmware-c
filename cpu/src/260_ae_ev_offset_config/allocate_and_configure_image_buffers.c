@@ -96,7 +96,7 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   int iVar17;
   uintptr_t sp;
   uint32_t *puVar18;
-  uint8_t auStack_1cc [20];
+  uint32_t auStack_1cc[5];
   uint16_t auStack_116[9];
   struct {   /* stock frame layout: SP-0x104 .. SP-0xea (0x1a bytes) */
     uint32_t auStack_104[4];

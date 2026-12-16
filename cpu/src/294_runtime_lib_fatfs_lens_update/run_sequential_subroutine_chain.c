@@ -25,7 +25,7 @@ int run_sequential_subroutine_chain(int param_1,uint *param_2)
   int *piVar3;
   /* stock frame offsets 0x1c..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_1c[4];
+    uint32_t auStack_1c[1];
     uint8_t auStack_18[4];
   } frame_;
   piVar3 = (int *)frame_.auStack_1c;

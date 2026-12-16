@@ -16,7 +16,7 @@ void init_buffer_chain_with_handles(cls_10563824 *param_1,uint32_t param_2,void 
   int iVar5;
   uintptr_t sp;
   uint *puVar6;
-  uint8_t auStack_2c [16];
+  uint32_t auStack_2c[4];
   
   puVar6 = (uint *)auStack_2c;
   forward_call_via_offset_0x20(param_1,(uint *)0x105619d4/*ROM*/,param_3,param_4);

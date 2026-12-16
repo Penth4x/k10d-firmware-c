@@ -25,7 +25,7 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
   void *pvVar4;
   uintptr_t sp;
   uint32_t *puVar5;
-  uint8_t auStack_a0 [4];
+  uint32_t auStack_a0[1];
   uint32_t uStack_8c;
   struct {   /* stock SP-0x7c .. SP-0x8 (0x74 bytes): 0x18-byte find header + cls_105ab468 + 0x3c obj */
     uint32_t auStack_7c[2];

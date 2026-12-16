@@ -29,7 +29,7 @@ uint32_t compute_min_of_four_values(uint32_t *param_1,uint32_t *param_2,uint32_t
   uint32_t uVar7;
   uintptr_t sp;
   int *piVar8;
-  uint8_t auStack_2c [4];
+  uint32_t auStack_2c[1];
   
   piVar8 = (int *)auStack_2c;
   iVar1 = call_single_helper_1045c0f2(param_2);

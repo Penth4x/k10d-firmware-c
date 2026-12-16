@@ -30,7 +30,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
   void *pvVar6;
   uintptr_t sp;
   uint32_t *puVar7;
-  uint8_t auStack_64 [4];
+  uint32_t auStack_64[1];
   int iStack_4c;
   struct {   /* stock S0-0x40 .. S0-0x8: 0x18-byte find header + 0x20-byte cls_105ab468 */
     uint32_t auStack_40[2];

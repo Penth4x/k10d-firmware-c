@@ -20,7 +20,7 @@ void cls_105d624c_delete(cls_105d624c *param_1,uint param_2)
 {
   uintptr_t sp;
   uint32_t *puVar1;
-  uint8_t auStack_1c [8];
+  uint32_t auStack_1c[2];
   
   puVar1 = (uint32_t *)auStack_1c;
   if (param_1 != (cls_105d624c *)0x0) {

@@ -32,7 +32,7 @@ int process_buffered_items(void *param_1,int *param_2,int *param_3)
   uint uVar7;
   uintptr_t sp;
   int *piVar8;
-  uint8_t auStack_134 [4];
+  uint32_t auStack_134[1];
   char acStack_114 [256];
   piVar8 = (int *)auStack_134;
   fill_byte_array(acStack_114,0,0x100);

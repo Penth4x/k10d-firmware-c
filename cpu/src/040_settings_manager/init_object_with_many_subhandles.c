@@ -13,7 +13,7 @@ void init_object_with_many_subhandles(cls_10563348 *param_1,uint32_t param_2,voi
   int iVar2;
   uintptr_t sp;
   uint *puVar3;
-  uint8_t auStack_34 [16];
+  uint32_t auStack_34[4];
   
   puVar3 = (uint *)auStack_34;
   forward_call_via_offset_0x20(param_1,(uint *)0x10560ee0/*ROM*/,param_3,param_4);

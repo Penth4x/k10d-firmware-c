@@ -16,7 +16,7 @@ void cls_105b572c_delete(cls_105b572c *param_1,uint param_2)
 {
   uintptr_t sp;
   uint32_t *puVar1;
-  uint8_t auStack_14 [8];
+  uint32_t auStack_14[2];
   
   puVar1 = (uint32_t *)auStack_14;
   if (param_1 != (cls_105b572c *)0x0) {

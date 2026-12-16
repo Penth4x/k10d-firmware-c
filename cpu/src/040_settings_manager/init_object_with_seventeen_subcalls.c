@@ -13,7 +13,7 @@ void init_object_with_seventeen_subcalls(cls_105639fc *param_1,uint32_t param_2,
   int iVar2;
   uintptr_t sp;
   uint *puVar3;
-  uint8_t auStack_44 [16];
+  uint32_t auStack_44[4];
   
   puVar3 = (uint *)auStack_44;
   forward_call_via_offset_0x20(param_1,(uint *)0x10561d1c/*ROM*/,param_3,param_4);
