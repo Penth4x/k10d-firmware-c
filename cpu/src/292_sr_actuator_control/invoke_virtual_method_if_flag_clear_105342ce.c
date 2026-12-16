@@ -11,7 +11,7 @@ void invoke_virtual_method_if_flag_clear_105342ce(cls_1061e4c0 *param_1)
 {
   int iVar1;
   
-  iVar1 = ((uint8_t (*)())FUN_10493dba)();
+  iVar1 = FUN_10493dba((int)param_1);
   if (iVar1 == 0) {
     iVar1 = *(int *)(param_1->field_0x10 + 0xc);
     (((vtbl_entry*)(iVar1))[22].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[22].adj);

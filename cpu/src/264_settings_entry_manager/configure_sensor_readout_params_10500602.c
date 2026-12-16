@@ -58,7 +58,7 @@ void configure_sensor_readout_params_10500602(int param_1,uint32_t *param_2)
     uVar2 = (uint)*(ushort *)(param_2 + 4);
   }
   else {
-    iVar1 = ((uint32_t (*)())FUN_10452d50)();
+    iVar1 = FUN_10452d50((uint32_t)(*(uint32_t *)(param_1 + 0x14)));
     if (iVar1 == 1) {
       uVar2 = 2;
     }

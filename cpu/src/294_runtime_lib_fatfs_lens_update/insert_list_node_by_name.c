@@ -44,8 +44,11 @@ int insert_list_node_by_name(void *param_1,int param_2,char *param_3)
     uint8_t _pad_20[3];  /* +0x20 */
     uint8_t uStack_6d;  /* +0x23 */
   } _cfg_90;
-  uint32_t auStack_5c [8];
-  uint8_t uStack_39;
+  struct {   /* stock SP-0x5c .. SP-0x38 (0x24 bytes, mirrors _cfg_90) */
+    uint32_t auStack_5c[8];
+    uint8_t _pad_20[3];
+    uint8_t uStack_39;
+  } _cfg_5c;
   uint32_t uStack_24;
   piVar8 = (int *)auStack_29c;
   if ((*param_3 == '\\') || (*param_3 == '/')) {
@@ -85,11 +88,11 @@ LAB_1053e884:
           do {
             iVar7 = iVar4 + -4;
             bVar1 = 3 < iVar4;
-            *(uint32_t *)((int)auStack_5c + iVar4) = *(uint32_t *)(iVar7 + iVar6);
+            *(uint32_t *)((int)_cfg_5c.auStack_5c + iVar4) = *(uint32_t *)(iVar7 + iVar6);
             iVar4 = iVar7;
           } while (bVar1 && iVar7 != 0);
-          uStack_39 = 0x10;
-          iVar4 = allocate_and_link_event_node_105382e4((int)param_1,0x16,&_cfg_20.iStack_c,auStack_5c + 1);
+          _cfg_5c.uStack_39 = 0x10;
+          iVar4 = allocate_and_link_event_node_105382e4((int)param_1,0x16,&_cfg_20.iStack_c,_cfg_5c.auStack_5c + 1);
           if (iVar4 != 0) {
             return iVar4;
           }

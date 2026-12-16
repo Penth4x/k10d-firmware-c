@@ -13,7 +13,7 @@ bool FUN_100f06d6(uint32_t param_1)
 {
   int iVar1;
   
-  ((void (*)())FUN_100f074e)();
+  FUN_100f074e((uint16_t *)param_1);
   iVar1 = FUN_100f078c((ushort *)(param_1), (ushort)(0xffff));
   return iVar1 == 0;
 }

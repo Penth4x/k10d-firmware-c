@@ -37,12 +37,11 @@ void populate_struct_with_virtual_queries(int param_1)
   puVar8 = (uint32_t *)_frm.auStack_24;
   piVar2 = (int *)get_or_init_singleton_object_10517512();
   iVar4 = param_1 + 0x7c;
-  iVar7 = 8;
-  do {
-    iVar6 = iVar7 + -4;
-    *(uint32_t *)(iVar6 + param_1 + 0x9c) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x10)) + 0x0) + iVar7);
-    iVar7 = iVar6;
-  } while (iVar6 != 0);
+  /* Stock 0x10518c52..0x10518c72: stores 0 and 2 into @(r14,-8) and @(r14,-4),
+   * then copies those 8 bytes into param_1 + 0x9c..0xa0. Ghidra dropped the two
+   * initial stores and copied uninitialized stack bytes. */
+  *(uint32_t *)(param_1 + 0x9c) = 0;
+  *(uint32_t *)(param_1 + 0xa0) = 2;
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0xfe);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x100);

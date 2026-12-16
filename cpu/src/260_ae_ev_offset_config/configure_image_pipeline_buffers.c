@@ -97,7 +97,7 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     uint16_t uStack_d2;  /* +0x0a */
     uint16_t uStack_d0;  /* +0x0c */
   } _cfg_dc;
-  struct {   /* stock frame layout: the callee reads past auStack_cc */
+  struct {   /* stock frame layout: SP-0xcc .. SP-0x92 (0x3a bytes) */
     uint32_t auStack_cc[2];
     short sStack_c4;
     ushort uStack_c2;
@@ -112,74 +112,81 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     uint16_t uStack_ae;
     uint16_t uStack_ac;
     uint16_t uStack_aa;
+    uint8_t uStack_a8;
+    uint8_t uStack_a7;
+    uint8_t pad_a6[2];
+    void *pvStack_a4;
+    uint8_t uStack_a0;
+    uint8_t uStack_9f;
+    uint8_t uStack_9e;
+    uint8_t pad_9d[1];
+    uint16_t uStack_9c;
+    uint16_t uStack_9a;
+    uint8_t uStack_98;
+    uint8_t pad_97[1];
+    uint16_t uStack_96;
+    uint16_t uStack_94;
   } _cfg_cc;
-  uint8_t uStack_a8;
-  uint8_t uStack_a7;
-  void *pvStack_a4;
-  uint8_t uStack_a0;
-  uint8_t uStack_9f;
-  uint8_t uStack_9e;
-  uint16_t uStack_9c;
-  uint16_t uStack_9a;
-  uint8_t uStack_98;
-  uint16_t uStack_96;
-  uint16_t uStack_94;
-  struct {   /* stock frame layout: the callee reads past uStack_90 */
+  struct {   /* stock frame layout: SP-0x90 .. SP-0x56 (0x3a bytes) */
     uint32_t uStack_90;
     void * pvStack_8c;
-  } _cfg_90;
-  struct {   /* stock frame layout: the callee reads past uStack_88 */
     uint16_t uStack_88;
     uint16_t uStack_86;
-  } _cfg_88;
-  uint16_t uStack_84;
-  void *pvStack_80;
-  short sStack_7c;
-  ushort uStack_7a;
-  ushort uStack_78;
-  uint16_t uStack_76;
-  uint16_t uStack_74;
-  uint16_t uStack_72;
-  uint16_t uStack_70;
-  uint16_t uStack_6e;
-  uint8_t uStack_6c;
-  uint8_t uStack_6b;
-  uint32_t uStack_68;
-  uint8_t uStack_64;
-  uint8_t uStack_63;
-  uint8_t uStack_62;
-  uint16_t uStack_60;
-  uint16_t uStack_5e;
-  uint8_t uStack_5c;
-  uint16_t uStack_5a;
-  uint16_t uStack_58;
-  struct {   /* stock frame layout: the callee reads past uStack_54 */
+    uint16_t uStack_84;
+    uint8_t pad_82[2];
+    void *pvStack_80;
+    short sStack_7c;
+    ushort uStack_7a;
+    ushort uStack_78;
+    uint16_t uStack_76;
+    uint16_t uStack_74;
+    uint16_t uStack_72;
+    uint16_t uStack_70;
+    uint16_t uStack_6e;
+    uint8_t uStack_6c;
+    uint8_t uStack_6b;
+    uint8_t pad_6a[2];
+    uint32_t uStack_68;
+    uint8_t uStack_64;
+    uint8_t uStack_63;
+    uint8_t uStack_62;
+    uint8_t pad_61[1];
+    uint16_t uStack_60;
+    uint16_t uStack_5e;
+    uint8_t uStack_5c;
+    uint8_t pad_5b[1];
+    uint16_t uStack_5a;
+    uint16_t uStack_58;
+  } _cfg_90;
+  struct {   /* stock frame layout: SP-0x54 .. SP-0x14 (0x40 bytes) */
     uint32_t uStack_54;
     ushort uStack_50;
     ushort uStack_4e;
+    short sStack_4c;
+    short sStack_4a;
+    short sStack_48;
+    uint8_t pad_46[2];
+    int iStack_44;
+    void *pvStack_40;
+    void *pvStack_3c;
+    uint32_t uStack_38;
+    uint16_t uStack_34;
+    uint16_t uStack_32;
+    uint16_t uStack_30;
+    uint16_t uStack_2e;
+    uint16_t uStack_2c;
+    uint16_t uStack_2a;
+    uint16_t uStack_28;
+    uint16_t uStack_26;
+    uint16_t uStack_24;
+    uint16_t uStack_22;
+    uint16_t uStack_20;
+    uint16_t uStack_1e;
+    uint8_t uStack_1c;
+    uint8_t uStack_1b;
+    uint8_t pad_1a[2];
+    uint32_t uStack_18;
   } _cfg_54;
-  short sStack_4c;
-  short sStack_4a;
-  short sStack_48;
-  int iStack_44;
-  void *pvStack_40;
-  void *pvStack_3c;
-  uint32_t uStack_38;
-  uint16_t uStack_34;
-  uint16_t uStack_32;
-  uint16_t uStack_30;
-  uint16_t uStack_2e;
-  uint16_t uStack_2c;
-  uint16_t uStack_2a;
-  uint16_t uStack_28;
-  uint16_t uStack_26;
-  uint16_t uStack_24;
-  uint16_t uStack_22;
-  uint16_t uStack_20;
-  uint16_t uStack_1e;
-  uint8_t uStack_1c;
-  uint8_t uStack_1b;
-  uint32_t uStack_18;
   puVar23 = (uint32_t *)local_260;
   if (*(ushort *)(param_2 + 4) < 0x401) {
     allocate_and_configure_image_buffers(param_1,param_2,param_3);
@@ -368,25 +375,25 @@ LAB_104f5298:
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       _cfg_cc.auStack_cc[0] = 0;
-      uStack_a8 = 0;
-      pvStack_a4 = (void *)0x0;
-      uStack_a0 = 0;
+      _cfg_cc.uStack_a8 = 0;
+      _cfg_cc.pvStack_a4 = (void *)0x0;
+      _cfg_cc.uStack_a0 = 0;
       _cfg_cc.sStack_c4 = _cfg_11.uStack_c + 0x20;
       _cfg_cc.uStack_c2 = _cfg_11.uStack_c;
       _cfg_cc.uStack_c0 = _cfg_11.uStack_a;
       _cfg_cc.uStack_b2 = 0;
       _cfg_cc.uStack_b0 = 0;
-      _cfg_88.uStack_88 = (uint16_t)iVar20;
-      uStack_84 = (uint16_t)iVar9;
+      _cfg_90.uStack_88 = (uint16_t)iVar20;
+      _cfg_90.uStack_84 = (uint16_t)iVar9;
       _cfg_cc.uStack_ae = 0;
       _cfg_cc.uStack_ac = 0;
       _cfg_cc.uStack_aa = 0;
-      uStack_9e = 1;
-      uStack_9c = 0;
-      uStack_9a = 0;
-      uStack_96 = 0x800;
-      uStack_94 = 0x800;
-      uStack_a7 = uStack_a8;
+      _cfg_cc.uStack_9e = 1;
+      _cfg_cc.uStack_9c = 0;
+      _cfg_cc.uStack_9a = 0;
+      _cfg_cc.uStack_96 = 0x800;
+      _cfg_cc.uStack_94 = 0x800;
+      _cfg_cc.uStack_a7 = _cfg_cc.uStack_a8;
       if (param_3 == 2) {
         iVar9 = 0;
         iVar20 = 0x3f;
@@ -404,16 +411,16 @@ LAB_104f5298:
           iVar20 = iVar20 + -1;
           iVar9 = iVar9 + 4;
         } while (-1 < iVar20);
-        uStack_a7 = 1;
-        pvStack_a4 = pvVar12;
+        _cfg_cc.uStack_a7 = 1;
+        _cfg_cc.pvStack_a4 = pvVar12;
       }
       (*(int *)&_cfg_cc.auStack_cc[1]) = iVar21;
       _cfg_cc.pvStack_bc = pvVar11;
-      _cfg_cc.uStack_b8 = _cfg_88.uStack_88;
-      _cfg_cc.uStack_b6 = _cfg_88.uStack_88;
-      _cfg_cc.uStack_b4 = uStack_84;
-      uStack_9f = uStack_a0;
-      uStack_98 = uStack_9e;
+      _cfg_cc.uStack_b8 = _cfg_90.uStack_88;
+      _cfg_cc.uStack_b6 = _cfg_90.uStack_88;
+      _cfg_cc.uStack_b4 = _cfg_90.uStack_84;
+      _cfg_cc.uStack_9f = _cfg_cc.uStack_a0;
+      _cfg_cc.uStack_98 = _cfg_cc.uStack_9e;
       eventflag_clr_flg(puVar15,1);
       build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_cc.auStack_cc[0]));
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
@@ -428,152 +435,152 @@ LAB_104f5298:
       auStack_186[18] = auStack_186[17];
       auStack_186[19] = auStack_186[17];
       auStack_186[20] = auStack_186[17];
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
-      *(uint16_t *)((int)puVar23 + 2) = uStack_84;
+      *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_88.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       _cfg_90.uStack_90 = 0;
-      uStack_6c = 0;
-      uStack_6b = 0;
-      uStack_68 = 0;
-      uStack_64 = 0;
-      uStack_63 = 0;
-      uStack_60 = 0;
-      uStack_5e = 0;
-      uStack_76 = 0;
-      uStack_74 = 0;
-      uStack_7a = _cfg_11.uStack_c;
-      sStack_7c = _cfg_11.uStack_c + 0x20;
-      uStack_72 = (uint16_t)((uVar6 + (uint)uVar3 * -0x100 >> 6) << 5);
-      uStack_78 = _cfg_11.uStack_a;
-      uStack_70 = (uint16_t)((uVar5 + (uint)uVar4 * -0x100 >> 2) << 1);
-      uStack_62 = 1;
-      uStack_5c = 1;
-      uStack_6e = 0;
-      uStack_5a = 0x20;
+      _cfg_90.uStack_6c = 0;
+      _cfg_90.uStack_6b = 0;
+      _cfg_90.uStack_68 = 0;
+      _cfg_90.uStack_64 = 0;
+      _cfg_90.uStack_63 = 0;
+      _cfg_90.uStack_60 = 0;
+      _cfg_90.uStack_5e = 0;
+      _cfg_90.uStack_76 = 0;
+      _cfg_90.uStack_74 = 0;
+      _cfg_90.uStack_7a = _cfg_11.uStack_c;
+      _cfg_90.sStack_7c = _cfg_11.uStack_c + 0x20;
+      _cfg_90.uStack_72 = (uint16_t)((uVar6 + (uint)uVar3 * -0x100 >> 6) << 5);
+      _cfg_90.uStack_78 = _cfg_11.uStack_a;
+      _cfg_90.uStack_70 = (uint16_t)((uVar5 + (uint)uVar4 * -0x100 >> 2) << 1);
+      _cfg_90.uStack_62 = 1;
+      _cfg_90.uStack_5c = 1;
+      _cfg_90.uStack_6e = 0;
+      _cfg_90.uStack_5a = 0x20;
       _cfg_90.pvStack_8c = pvVar11;
-      _cfg_88.uStack_86 = _cfg_88.uStack_88;
-      pvStack_80 = pvVar10;
-      uStack_58 = uStack_5a;
+      _cfg_90.uStack_86 = _cfg_90.uStack_88;
+      _cfg_90.pvStack_80 = pvVar10;
+      _cfg_90.uStack_58 = _cfg_90.uStack_5a;
       eventflag_clr_flg(puVar15,1);
       build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_90.uStack_90));
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
       if (param_3 == 0) {
-        uStack_34 = 0x4c;
-        uStack_32 = 0x34;
+        _cfg_54.uStack_34 = 0x4c;
+        _cfg_54.uStack_32 = 0x34;
       }
       else {
-        uStack_34 = 0x40;
+        _cfg_54.uStack_34 = 0x40;
         if (param_3 == 1) {
-          uStack_32 = 0x40;
+          _cfg_54.uStack_32 = 0x40;
         }
         else {
-          uStack_34 = 0x34;
-          uStack_32 = 0x4c;
+          _cfg_54.uStack_34 = 0x34;
+          _cfg_54.uStack_32 = 0x4c;
         }
       }
-      uStack_1b = 1;
-      uStack_18 = 0;
-      uStack_30 = 0x80;
-      uStack_2e = 0x80;
-      uStack_2c = 0x80;
-      uStack_2a = 0x80;
-      uStack_28 = 0x80;
-      uStack_26 = 0x80;
-      uStack_24 = 0x80;
-      uStack_22 = 0x80;
+      _cfg_54.uStack_1b = 1;
+      _cfg_54.uStack_18 = 0;
+      _cfg_54.uStack_30 = 0x80;
+      _cfg_54.uStack_2e = 0x80;
+      _cfg_54.uStack_2c = 0x80;
+      _cfg_54.uStack_2a = 0x80;
+      _cfg_54.uStack_28 = 0x80;
+      _cfg_54.uStack_26 = 0x80;
+      _cfg_54.uStack_24 = 0x80;
+      _cfg_54.uStack_22 = 0x80;
       _cfg_54.uStack_4e = _cfg_11.uStack_a;
-      uStack_38 = 0;
+      _cfg_54.uStack_38 = 0;
       _cfg_54.uStack_50 = _cfg_11.uStack_c;
-      sStack_4c = _cfg_11.uStack_c + 0x20;
-      uStack_20 = 0;
-      uStack_1e = 0;
-      uStack_1c = 0;
+      _cfg_54.sStack_4c = _cfg_11.uStack_c + 0x20;
+      _cfg_54.uStack_20 = 0;
+      _cfg_54.uStack_1e = 0;
+      _cfg_54.uStack_1c = 0;
       _cfg_54.uStack_54 = 2;
       puVar15 = (uint32_t *)(param_1 + 0x38);
-      sStack_4a = sStack_4c;
-      sStack_48 = sStack_4c;
-      iStack_44 = iVar21;
-      pvStack_40 = pvVar10;
-      pvStack_3c = pvVar13;
+      _cfg_54.sStack_4a = _cfg_54.sStack_4c;
+      _cfg_54.sStack_48 = _cfg_54.sStack_4c;
+      _cfg_54.iStack_44 = iVar21;
+      _cfg_54.pvStack_40 = pvVar10;
+      _cfg_54.pvStack_3c = pvVar13;
       eventflag_clr_flg(puVar15,1);
       iVar9 = param_1 + 4;
       imgp_c_program_and_start_104fe976((int)(*(uint32_t *)(param_1 + 0x24)),(void *)(iVar9),(int *)(&_cfg_54.uStack_54));

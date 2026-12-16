@@ -41,7 +41,6 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
     uint uStack_3c;
   } _cfg_48;
   uint uStack_38;
-  uint uStack_34;
   uint uStack_30;
   uint uStack_2c;
   uint uStack_28;
@@ -75,7 +74,6 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
           if (iVar1 != 0) {
             return iVar1;
           }
-          uStack_34 = _cfg_54.uStack_4c;
           uStack_38 = uVar3 - _cfg_54.uStack_4c;
           _cfg_48.uStack_3c = _cfg_54.uStack_50;
           uStack_2c = uStack_38;

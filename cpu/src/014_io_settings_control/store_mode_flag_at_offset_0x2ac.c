@@ -21,8 +21,7 @@ void store_mode_flag_at_offset_0x2ac(cls_10557b38 *obj)
   int mode_query_result;
 
   singleton_handle = get_or_create_singleton_object_1036c796();
-  read_array_element_bounded((uint32_t *)singleton_handle, 2);
-  mode_query_result = ((uint32_t (*)())FUN_1036e97c)();
+  mode_query_result = FUN_1036e97c((int)read_array_element_bounded((uint32_t *)singleton_handle, 2));
   obj->field_0x2ac = (uint)(mode_query_result == 3);
   return;
 }

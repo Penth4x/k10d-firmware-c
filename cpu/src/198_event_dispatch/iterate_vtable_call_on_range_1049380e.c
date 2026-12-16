@@ -21,7 +21,7 @@ void iterate_vtable_call_on_range_1049380e(cls_105b4dac *param_1,uint32_t param_
   int *piVar1;
   int iVar2;
   
-  ((void (*)())FUN_10494608)();
+  FUN_10494608((int)param_1, (uint32_t)param_2);
   piVar1 = *(int **)&param_1->field_0x48;
   if ((uint32_t)(piVar1) != param_1->field_0x4c) {
     do {

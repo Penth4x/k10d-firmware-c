@@ -30,10 +30,10 @@ void configure_subobject_with_state(int menu_obj)
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
+    uint16_t uStack_1a;
   } _cfg_28;
   uint32_t word_val;
   cls_10558b34 *sub_obj;
-  uint16_t second_id;
   uint32_t scratch_buf[4];
   uint16_t *id_pair;
 
@@ -50,7 +50,7 @@ void configure_subobject_with_state(int menu_obj)
     word_val = return_first_word_1045c514(scratch_buf);
     _cfg_28.uStack_1c = (short)word_val;
     word_val = read_struct_field_at_offset_4(scratch_buf);
-    second_id = (short)word_val;
+    _cfg_28.uStack_1a = (uint16_t)word_val;
     register_menu_item_with_data_1037bdfa(sub_obj,1,&_cfg_28.uStack_28);
     invoke_virtual_method_on_object_1037be60((int)(sub_obj),(uint32_t)(1));
     free_heap_if_flagged_1045c402(scratch_buf,2);

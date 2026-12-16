@@ -26,6 +26,7 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
+    uint16_t uStack_1a;
   } menu_cfg;
   uint16_t entry_half;
   int sub_obj_ptr;
@@ -35,7 +36,6 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
   cls_10559218 *menu_item;
   uint32_t *pair_buf;
   uint8_t pair_buf_raw[8];
-  uint16_t menu_cfg_half;
   uint32_t word_buf[4];
   uint8_t state_byte;
 
@@ -84,7 +84,7 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
       menu_cfg.uStack_1c = (short)word_val;
       word_val = read_struct_field_at_offset_4(word_buf);
       menu_item = (cls_10559218 *)((int)obj + 0x1b4);
-      menu_cfg_half = (short)word_val;
+      menu_cfg.uStack_1a = (uint16_t)word_val;
       register_menu_item_with_data_10385198(menu_item, 1, &menu_cfg.uStack_28);
       sub_obj_ptr = read_array_element_at_offset(sub_obj_ptr, state_byte_u);
       state_byte = *(byte *)(sub_obj_ptr + 4);
