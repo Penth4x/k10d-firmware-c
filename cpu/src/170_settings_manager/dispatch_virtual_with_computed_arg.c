@@ -26,7 +26,7 @@ void dispatch_virtual_with_computed_arg(cls_105aaebc *param_1)
   int iVar4;
   int iVar5;
   
-  uVar1 = param_1->field_0x1e;
+  uVar1 = param_1->field_0x1e.w;
   iVar4 = param_1->field_0x14;
   bVar2 = param_1->field_0x20;
   iVar5 = param_1->field_0x24;

@@ -62,10 +62,10 @@ cls_105bb0ec * cls_105bb0ec_new(cls_105bb0ec *param_1)
     param_1->field_0x84 = 0;
     param_1->field_0x88 = 0;
     param_1->field_0x8c = 0;
-    param_1->field59_0x90 = '\0';
-    param_1->field_0x91 = '\0';
-    param_1->field_0x92 = '\0';
-    param_1->field_0x93 = '\0';
+    param_1->field_0x90.b.field59_0x90 = '\0';
+    param_1->field_0x90.b.field_0x91 = '\0';
+    param_1->field_0x90.b.field_0x92 = '\0';
+    param_1->field_0x90.b.field_0x93 = '\0';
     param_1->field_0x94 = '\0';
   }
   return param_1;

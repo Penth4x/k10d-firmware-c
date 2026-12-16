@@ -31,25 +31,25 @@ void update_four_corner_positions(cls_105b3cfc *param_1)
   
   puVar6 = auStackY_c;
   if ((param_1->field_0x4 != 0) && (param_1->field_0x2c != 0)) {
-    fill_bayer_pattern_region((int)param_1,(uint)param_1->field_0x0,(uint)param_1->field_0x2,
-                 (uint)param_1->field_0x26,param_1->field_0x2c);
-    uVar2 = param_1->field_0x2;
+    fill_bayer_pattern_region((int)param_1,(uint)param_1->field_0x0.w,(uint)param_1->field_0x2.w,
+                 (uint)param_1->field_0x26.w,param_1->field_0x2c);
+    uVar2 = param_1->field_0x2.w;
     uVar3 = param_1->field_0x28;
     uVar4 = param_1->field_0x2c;
-    uVar5 = param_1->field_0x26;
-    uVar1 = param_1->field_0x0;
+    uVar5 = param_1->field_0x26.w;
+    uVar1 = param_1->field_0x0.w;
     *(ushort *)(puVar6 + 2) = uVar4;
     fill_bayer_pattern_region((int)param_1,(uint)uVar1,((uint)uVar2 + (uint)uVar3) - (uint)uVar4 & 0xffff,
                  (uint)uVar5,*(ushort *)(puVar6 + 2));
-    uVar2 = param_1->field_0x2;
+    uVar2 = param_1->field_0x2.w;
     uVar3 = param_1->field_0x2c;
-    uVar1 = param_1->field_0x0;
+    uVar1 = param_1->field_0x0.w;
     *(ushort *)(puVar6 + 2) = param_1->field_0x28;
     fill_bayer_pattern_region((int)param_1,(uint)uVar1,(uint)uVar2,(uint)uVar3,*(ushort *)(puVar6 + 2));
-    uVar2 = param_1->field_0x26;
+    uVar2 = param_1->field_0x26.w;
     uVar3 = param_1->field_0x2c;
-    uVar4 = param_1->field_0x2;
-    uVar1 = param_1->field_0x0;
+    uVar4 = param_1->field_0x2.w;
+    uVar1 = param_1->field_0x0.w;
     *(ushort *)(puVar6 + 2) = param_1->field_0x28;
     fill_bayer_pattern_region((int)param_1,((uint)uVar1 + (uint)uVar2) - (uint)uVar3 & 0xffff,(uint)uVar4,
                  (uint)uVar3,*(ushort *)(puVar6 + 2));
