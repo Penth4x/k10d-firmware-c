@@ -45,6 +45,12 @@ for i in range(0, 0x400, 4):
         w = word(0x10003C00 + i, 4)
         if w is None or struct.unpack('>I', w)[0] != st:
             bad += 1; print('BROKEN vector %#x: %s, stock %#x' % (0x10003C00 + i, w.hex() if w else 'missing', st))
+# main -> RAM flasher: every flasher address stock main names must be a code symbol of ours (an entry stub)
+for v in sorted(G.flasher_entries(fw)):
+    if v >= 0x800019fc: continue                     # the font, data
+    n += 1
+    if not at.get(v):
+        bad += 1; print('BROKEN flasher entry %#x: no code symbol there' % v)
 for l in rows:
     f = l.rstrip('\n').split('\t')
     if l.startswith('#') or len(f) < 5 or f[2] != 'function' or f[0] == f[1] or (f[0], f[1]) == ('boot', 'main'): continue

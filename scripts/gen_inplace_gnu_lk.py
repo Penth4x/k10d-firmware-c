@@ -32,6 +32,18 @@ PINNED = re.compile(r'^(DP_|FP_|VT_)[0-9a-fA-F]{8}$|^(CRT0|ENTRY)$')
 SHF_ALLOC, SHF_EXECINSTR, SHT_NOBITS = 2, 4, 8
 STUB = 8                                    # LDI:32 #fn,R12 ; JMP @R12
 FLASHER_ROM, FLASHER_SLOT = 0x10000200, 0x15B4
+FLASHER_RUN, FLASHER_RAM_LEN = 0x80000448, 0x15B4
+
+def flasher_entries(fw):
+    """RAM-flasher addresses stock MAIN firmware names (ldi:32 operands): the main -> flasher ABI"""
+    import struct
+    out = set()
+    for o in range(0x10000, 0x800000, 2):
+        if 0xF0000 <= o < 0x100000: continue
+        if fw[o] == 0x9f and fw[o + 1] & 0xf0 == 0x80:
+            v = struct.unpack_from('>I', fw, o + 2)[0]
+            if FLASHER_RUN <= v < FLASHER_RUN + FLASHER_RAM_LEN: out.add(v)
+    return out
 
 def stock_entries(obj):
     """every stock address an object's source declares (@k10d lines: the entry, and interior entries of a harvest)"""
@@ -224,6 +236,7 @@ def main():
     # a stubbed function's symbol must BE the stock address, so every reference -- a call from the other layer,
     # a pointer in our vector table or data -- resolves to the stub: rename the body in a copy of its object
     stubdir = os.path.splitext(a.out_lk)[0] + '_abiobj'
+    flstub_o = os.path.splitext(a.out_lk)[0] + '_flstubs.o'
     os.makedirs(stubdir, exist_ok=True)
     ren = {}
     for k, (va, o, sym, area) in enumerate(stubs):
@@ -306,7 +319,66 @@ def main():
         L.append('    .abi_%08x 0x%08x : { %s(%s) }' % (va, va, o, name))
     for va, *_ in sorted(stubs):
         L.append('    .abistub_%08x 0x%08x : { %s(.abistub_%08x) }' % (va, va, stub_o, va))
-    L += ['    .flasher : AT(0x10000200) { %s } > FLASHER_RAM' % ' '.join('%s(%s)' % f for f in flasher),
+    # the RAM flasher keeps stock's layout: main calls its entry points at fixed RAM addresses (stock main:
+    # ldi:32 #0x8000046e / 0x8000048e / 0x80000610 / 0x80000646 / 0x8000067e), and each sector 0 brings its own
+    # flasher, so a sector 0 and a main from different builds must agree on them. Each routine goes at
+    # MAX(., its stock RAM address); the entries main calls are ASSERTed to land exactly there.
+    flentries = sorted(flasher_entries(fw))
+    byva_fl = {stock_va(o): (o, nm) for o, nm in flasher}
+    missing_fl = [v for v in flentries if v not in byva_fl]
+    if missing_fl: sys.exit('in-place: flasher entries main calls have no routine of ours: %s' % ', '.join(map(hex, missing_fl)))
+    # relaxed sizes from the relocated link of the same objects (pre-relaxation sizes overstate by ~250 B)
+    relaxed = {}
+    for l in subprocess.run([a.nm, '-S', a.elf], capture_output=True, text=True, check=True).stdout.splitlines():
+        q = l.split()
+        if len(q) == 4 and q[3].startswith('_ramflash_'): relaxed[q[3]] = int(q[1], 16)
+    # each entry: an 8-byte stub at its stock RAM address carrying the routine's name; the body is renamed
+    flstubs = []
+    for v in flentries:
+        o, nm = byva_fl[v]
+        sym = entry_symbol(o, a.nm)
+        new = os.path.join(stubdir, 'fl_%08x_%s' % (v, os.path.basename(o)))
+        subprocess.run([a.objcopy, '--redefine-sym', '%s=%s__abi_body' % (sym, sym), o, new], check=True)
+        ren[o] = new
+        flasher = [(new if x == o else x, y) for x, y in flasher]
+        flstubs.append((v, sym))
+    with open(objlist, 'w') as f:
+        for l in open(a.objects):
+            if l.strip(): f.write(ren.get(l.strip(), l.strip()) + '\n')
+    # gaps between the stubs, then first-fit decreasing by relaxed size (2-byte aligned)
+    edges = [FLASHER_RUN] + [x for v in flentries for x in (v, v + STUB)] + [FLASHER_RUN + FLASHER_RAM_LEN]
+    gaps = [[edges[i], edges[i + 1]] for i in range(0, len(edges), 2)]
+    cur = [g[0] for g in gaps]; packs = [[] for g in gaps]
+    def rsize(o):
+        sym = entry_symbol(o, a.nm)
+        sym = sym[:-len('__abi_body')] if sym.endswith('__abi_body') else sym
+        if sym not in relaxed: sys.exit('in-place: no relaxed size for flasher routine %s' % sym)
+        return (relaxed[sym] + 1) & ~1
+    def psize(o):                                   # pre-relaxation size: what ld counts before it relaxes
+        return sum((s + 1) & ~1 for n, s, al, fl, ty in ES.sections(o) if n == '.flasher')
+    for o, nm in sorted(flasher, key=lambda f: -rsize(f[0])):
+        for i, g in enumerate(gaps):
+            # a gap that ends at a fixed stub must hold the routine at its unrelaxed size (ld places with those
+            # before relaxing); the last gap ends at the section end and may count relaxed sizes
+            z = rsize(o) if i == len(gaps) - 1 else psize(o)
+            if cur[i] + z <= g[1]:
+                packs[i].append((o, nm)); cur[i] += z; break
+        else:
+            sys.exit('in-place: the RAM flasher does not fit around its %d fixed entries (routine %s, %d B)' % (len(flentries), o, rsize(o)))
+    body = []
+    for i, g in enumerate(gaps):
+        body.append('. = 0x%x;' % (g[0] - FLASHER_RUN))
+        body += ['%s(%s)' % f for f in packs[i]]
+        body.append('ASSERT(ABSOLUTE(.) <= 0x%x, "RAM flasher gap %d overflows into the entry stub at 0x%x");' % (g[1], i, g[1]))
+        if i < len(flstubs):
+            body.append('. = 0x%x;' % (flstubs[i][0] - FLASHER_RUN))
+            body.append('%s(.flstub_%08x)' % (flstub_o, flstubs[i][0]))
+    flstub_s = os.path.splitext(a.out_lk)[0] + '_flstubs.s'
+    with open(flstub_s, 'w') as f:
+        for v, sym in flstubs:
+            f.write('\t.section .flstub_%08x,"ax"\n\t.globl %s\n%s:\n\tldi:32 #%s__abi_body, r12\n\tjmp @r12\n' % (v, sym, sym, sym))
+    subprocess.run([a.as_, '-o', flstub_o, flstub_s], check=True)
+    L += ['    .flasher : AT(0x10000200) { %s } > FLASHER_RAM' % ' '.join(body),
           '    _ROM_FLASHER = LOADADDR(.flasher);',
           '    .bss (NOLOAD) : { %s *(COMMON) } > KERNEL_RAM' % ' '.join('%s(%s)' % b for b in bss),
           '    /DISCARD/ : { *(.comment) }', '}']
@@ -318,7 +390,7 @@ def main():
         if args[i] in ('-T', '-Ttext'): i += 2; continue
         if args[i] == '--section-start' and args[i + 1].startswith('SYSTRAP='): i += 2; continue
         keep.append(args[i]); i += 1
-    open(a.out_cmd, 'w').write(' '.join(['-T', os.path.abspath(a.out_lk), '--orphan-handling=warn'] + keep + ([stub_o] if stubs else []) + ['@' + os.path.abspath(objlist)]) + '\n')
+    open(a.out_cmd, 'w').write(' '.join(['-T', os.path.abspath(a.out_lk), '--orphan-handling=warn'] + keep + ([stub_o] if stubs else []) + [flstub_o] + ['@' + os.path.abspath(objlist)]) + '\n')
     for n in per:
         tot = sum(h[1] - h[0] for h in per[n]); use = sum(x[0] for x in items[n])
         print('%-4s %4d holes %8d B, %5d sections %8d B (%.0f%%), %d holes used' % (n, len(per[n]), tot, len(items[n]), use, 100.0 * use / max(tot, 1), len({k[1] for k in placed if k[0] == n})))
