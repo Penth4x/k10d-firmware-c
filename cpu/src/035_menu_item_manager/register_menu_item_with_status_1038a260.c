@@ -29,8 +29,6 @@ void register_menu_item_with_status_1038a260(int param_1,int param_2,uint param_
   uint32_t uVar8;
   uint32_t uVar9;
   uintptr_t sp;
-  char cVar10;
-  char cVar11;
   uint64_t uVar12;
   uint8_t uStack_9;
   
@@ -45,33 +43,27 @@ void register_menu_item_with_status_1038a260(int param_1,int param_2,uint param_
   alloc_one_byte_if_null_10409cf6(&uStack_9);
   uVar7 = param_4;
   uVar3 = compute_range_from_two_values(&uStack_9,param_3,param_4);
-  if (param_4 != 0) {
-    cVar10 = '\0';
-    cVar11 = param_3 == 0;
-    if (!(bool)cVar11) {
-      uVar12 = convert_signed_byte_to_unsigned(uVar3);
-      uVar4 = (uint)((ulonglong)uVar12 >> 0x20);
-      uVar8 = 0x4023cccc;
+  if (param_4 != 0 && param_3 != 0) {
+    uVar12 = convert_signed_byte_to_unsigned(uVar3);
+    uVar4 = (uint)(uVar12 >> 32);
+    uVar8 = 0x4023cccc;
+    uVar9 = 0xcccccccd;
+    if (soft_double_compare4(uVar4,(uint)uVar12,0x4023cccc,0xcccccccd) == -1) {
+      uVar8 = 0xc023cccc;
       uVar9 = 0xcccccccd;
-      compute_lens_fw_block_offset_10544502(uVar4,(void *)uVar12,0x4023cccc);
-      if (cVar10 == '\x01') {
-        uVar8 = 0xc023cccc;
-        uVar9 = 0xcccccccd;
-        compute_lens_fw_block_offset_10544502(uVar4,(void *)uVar12,0xc023cccc);
-        if (cVar10 == '\0' && cVar11 == '\0') {
-          pcVar6 = (char *)0x105598e8/*ROM*/;
-        }
-        else {
-          pcVar6 = (char *)0x105598e0/*ROM*/;
-          uVar12 = CONCAT44(uVar8,uVar9);
-        }
+      if (soft_double_compare4(uVar4,(uint)uVar12,0xc023cccc,0xcccccccd) == 1) {
+        pcVar6 = (char *)0x105598e8/*ROM*/;
       }
       else {
-        pcVar6 = (char *)0x105598d8/*ROM*/;
+        pcVar6 = (char *)0x105598e0/*ROM*/;
         uVar12 = CONCAT44(uVar8,uVar9);
       }
-      goto LAB_1038a35c;
     }
+    else {
+      pcVar6 = (char *)0x105598d8/*ROM*/;
+      uVar12 = CONCAT44(uVar8,uVar9);
+    }
+    goto LAB_1038a35c;
   }
   pcVar6 = (char *)0x105598d0/*ROM*/;
   uVar12 = CONCAT44(uVar7,uVar4);

@@ -24,8 +24,6 @@ void format_and_register_menu_item_103b22a2(void *param_1,uint32_t param_2,uint 
   void *pvVar6;
   char *pcVar7;
   uintptr_t sp;
-  char cVar8;
-  char cVar9;
   bool bVar10;
   uint64_t uVar11;
   byte abStack_f [7];
@@ -43,20 +41,15 @@ void format_and_register_menu_item_103b22a2(void *param_1,uint32_t param_2,uint 
   bVar10 = false;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   if (uVar2 < 0xf41dd) {
-    cVar8 = 1000 < uVar2;
-    cVar9 = uVar2 == 1000;
     if (uVar2 < 1000) {
       uVar11 = compute_lens_fw_crc32(uVar2);
-      uVar4 = (uint)((ulonglong)uVar11 >> 0x20);
-      param_4 = (uint)(void *)uVar11;
-      compute_lens_fw_block_offset_10544502(0x40240000,(void *)0x0,uVar4);
-      if (cVar8 == '\0' && cVar9 == '\0') {
-        cVar8 = '\0';
+      uVar4 = (uint)(uVar11 >> 32);
+      param_4 = (uint)uVar11;
+      if (soft_double_compare4(0x40240000,0,uVar4,(uint)uVar11) == 1) {
         if (uVar2 != 0) {
           param_3 = 0x40240000;
           param_4 = 0;
-          compute_lens_fw_block_offset_10544502(uVar4,(void *)uVar11,0x40240000);
-          if (cVar8 != '\0') {
+          if (soft_double_compare4(uVar4,(uint)uVar11,0x40240000,0) == -1) {
             pcVar7 = (char *)0x10565f94/*ROM*/;
             goto code_r0x103b244e;
           }
