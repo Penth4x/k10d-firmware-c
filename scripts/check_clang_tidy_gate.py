@@ -25,6 +25,7 @@ ENFORCED_CHECKS = [
     "clang-analyzer-core.uninitialized.UndefReturn",
     "clang-analyzer-core.CallAndMessage",
     "clang-analyzer-core.NullPointerArithm",
+    "clang-analyzer-core.UndefinedBinaryOperatorResult",
 ]
 
 DIAG_RE = re.compile(
@@ -79,7 +80,11 @@ def main() -> int:
 
     root = os.path.abspath(args.root)
     if args.files:
-        files = [os.path.abspath(f) for f in args.files]
+        files = [f if os.path.isabs(f) else os.path.abspath(os.path.join(root, f)) for f in args.files]
+        missing = [f for f in files if not os.path.isfile(f)]
+        if missing:
+            print(f"FAIL: check_clang_tidy_gate.py: missing file(s): {', '.join(missing[:5])}")
+            return 2
     else:
         files = sorted(glob.glob(os.path.join(root, "cpu", "src", "**", "*.c"), recursive=True))
 

@@ -46,6 +46,8 @@ int transfer_data_blocks_with_retry(void *param_1,int param_2,int param_3,uint32
   int iStack_8;
   
   piVar5 = (int *)auStack_58;
+  _cfg_48.iStack_48 = 0;
+  _cfg_48.iStack_44 = 0;
   _cfg_48.uStack_2c = param_5[1];
   *param_7 = 0;
   _cfg_48.uStack_30 = *(uint *)((int)param_1 + 0x10);

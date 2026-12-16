@@ -17,9 +17,5 @@
 bool debug_flag_reader_0x10(int param_1)
 
 {
-  uint32_t r0_in;
-  int r13_in;
-  
-  *(uint32_t *)(r13_in + param_1) = r0_in;
   return *(int *)(param_1 + 0x10) == 0x5aa5a55a;
 }

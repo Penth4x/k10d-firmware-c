@@ -8,13 +8,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint32_t FUN_104e620a(void)
+uint32_t FUN_104e620a(int param_1, int param_2, int param_3, int param_4)
 
 {
-  int r7_in;
-  
-  *(uint16_t *)(r7_in + 700) = 0x3001;
-  *(uint16_t *)(r7_in + 0x2be) = 0;
-  *(uint16_t *)(r7_in + 0x2e4) = 1;
+  (void)param_1;
+  (void)param_2;
+  (void)param_3;
+  *(uint16_t *)(param_4 + 700) = 0x3001;
+  *(uint16_t *)(param_4 + 0x2be) = 0;
+  *(uint16_t *)(param_4 + 0x2e4) = 1;
   return 1;
 }

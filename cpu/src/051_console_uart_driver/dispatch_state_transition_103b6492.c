@@ -65,8 +65,8 @@ uint32_t dispatch_state_transition_103b6492(cls_10566724 *param_1,int param_2)
       set_object_and_three_substates(param_1,1);
       uVar3 = 0x2030003;
     }
-    get_setting_by_mode_flag_104f08ac(param_1->field_0x28);
-    invoke_virtual_slot_two_with_flags((int)param_1);
+    iVar2 = get_setting_by_mode_flag_104f08ac(param_1->field_0x28);
+    invoke_virtual_slot_two_with_flags((int)param_1,iVar2);
   }
   else if (param_2 == 0x2030001) {
     iVar2 = get_setting_by_mode_flag_104f08ac(param_1->field_0x28);

@@ -36,7 +36,7 @@ uint32_t parse_lens_fw_update_format(void *param_1_p,void *param_2_p,void *param
   uint32_t uVar7;
   byte *pbVar8;
   byte *pbVar9;
-  uint caller_r9;
+  uint caller_r9 = 0;
   uint uVar10;
   byte *pbVar11;
   uintptr_t sp;

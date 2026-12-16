@@ -93,7 +93,7 @@ LAB_103b6736:
     uVar3 = 6;
     set_setting_based_on_flag_104f0860(param_1->field_0x28,6);
 LAB_103b66a2:
-    invoke_virtual_slot_two_with_flags((int)param_1);
+    invoke_virtual_slot_two_with_flags((int)param_1,(int)uVar3);
     bVar1 = false;
     goto LAB_103b6764;
   case 0x203001d:

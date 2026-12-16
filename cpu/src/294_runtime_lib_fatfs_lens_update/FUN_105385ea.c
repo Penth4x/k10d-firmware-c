@@ -15,7 +15,7 @@ uint32_t FUN_105385ea(int param_1,int param_2,int *param_3,int *param_4)
 
 {
   int iVar1;
-  int r3_in;
+  int r3_in = -2;
   uint32_t uVar2;
   int iVar3;
   

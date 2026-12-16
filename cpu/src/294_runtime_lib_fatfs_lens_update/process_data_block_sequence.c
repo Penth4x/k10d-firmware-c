@@ -23,7 +23,7 @@ int process_data_block_sequence(void *param_1,uint *param_2,uint param_3,uint *p
   uint uVar3;
   int iVar4;
   int iVar5;
-  uint caller_r9;
+  uint caller_r9 = 0;
   uint uVar6;
   uintptr_t sp;
   int *piVar7;

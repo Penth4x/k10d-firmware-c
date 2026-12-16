@@ -49,7 +49,7 @@ int insert_list_node_by_name(int param_1,int param_2,char *param_3)
   else {
     iVar6 = *(int *)((uint)*(ushort *)(param_1 + 10) * 8 + param_2 + 0xc);
   }
-  frame_.uStack_a0 = (frame_.uStack_a0 & ~(((uint64_t)0xff) << 8)) | ((((uint64_t)(0)) & ((uint64_t)0xff)) << 8);
+  *(uint8_t *)((char *)&frame_.uStack_a0 + 2) = 0;
   pcVar2 = (char *)parse_delimited_token(param_3,(void *)((int)&frame_.uStack_a0 + 2),&frame_.iStack_30,&frame_.iStack_2c);
   if (frame_.iStack_30 != 0) {
     for (pcVar3 = (char *)((int)&frame_.uStack_a0 + 1); *pcVar3 == '\0'; pcVar3 = pcVar3 + -1) {

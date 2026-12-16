@@ -13101,24 +13101,6 @@
 	.DATA.L	_return_0_stub_10513224
 	.SECTION	FP_105d5ee0, CONST, LOCATE=0x105d5ee0
 	.DATA.L	_return_0_stub_10513228
-	.SECTION	FP_105d5fe8, CONST, LOCATE=0x105d5fe8
-	.DATA.L	_test_item_handler_0_capture_init
-	.SECTION	FP_105d5fec, CONST, LOCATE=0x105d5fec
-	.DATA.L	_test_item_handler_1_system_init
-	.SECTION	FP_105d5ff0, CONST, LOCATE=0x105d5ff0
-	.DATA.L	_test_item_handler_2_af_test_init
-	.SECTION	FP_105d5ff4, CONST, LOCATE=0x105d5ff4
-	.DATA.L	_test_item_handler_3_strings_disp_init
-	.SECTION	FP_105d5ff8, CONST, LOCATE=0x105d5ff8
-	.DATA.L	_test_item_handler_4_af_area_test_init
-	.SECTION	FP_105d5ffc, CONST, LOCATE=0x105d5ffc
-	.DATA.L	_test_item_handler_5_focus_corr_init
-	.SECTION	FP_105d6000, CONST, LOCATE=0x105d6000
-	.DATA.L	_telemetry_cluster_B_handler_0
-	.SECTION	FP_105d603c, CONST, LOCATE=0x105d603c
-	.DATA.L	_telemetry_cluster_C_handler_0
-	.SECTION	FP_105d6060, CONST, LOCATE=0x105d6060
-	.DATA.L	_telemetry_cluster_D_handler_0
 	.SECTION	FP_105d6270, CONST, LOCATE=0x105d6270
 	.DATA.L	_empty_stub_10514050
 	.SECTION	FP_105d6278, CONST, LOCATE=0x105d6278

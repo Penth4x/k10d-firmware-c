@@ -25,7 +25,7 @@ int validate_segmented_data_table(void *param_1,uint *param_2,uint param_3,uint 
   uint uVar3;
   int iVar4;
   uint uVar5;
-  uint caller_r11;
+  uint caller_r11 = 0;
   uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x3c..0x30: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
