@@ -79,7 +79,7 @@ def main():
             kind = "LIB" if is_lib_sym(sym, lib911_syms) else "OM/LM"
             if kind == "LIB":
                 n_lib += 1
-            f.write(f"{addr_s}(ABS)      Addr.  {kind:<5s}  {sym}\n")
+            f.write(f"{addr_s.upper()}(ABS)      Addr.  {kind:<5s}  {sym}\n")
             n_total += 1
     print(f"elf_to_etr_map: {n_total} symbols ({n_lib} LIB) -> {args.out_map}")
 
