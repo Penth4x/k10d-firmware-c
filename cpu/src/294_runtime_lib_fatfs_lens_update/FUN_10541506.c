@@ -132,8 +132,7 @@ int FUN_10541506(uint32_t param_1,uint param_2,uint *param_3)
           uVar3 = ((uint)(frame_.uStack_48) % (uint)(uVar5));
           pvVar1 = frame_.pvStack_34;
           iVar2 = param_2 - frame_.uStack_48;
-          *piVar6 = (int)&frame_.uStack_38;
-          iVar4 = ((int (*)())FUN_10543452)((void *)(pvVar1), (uint)(uVar3), (uint)(iVar2), (uint *)(frame_.auStack_c4));
+          iVar4 = FUN_10543452((void *)(pvVar1), (uint)(uVar3), (uint)(iVar2), (uint *)(frame_.auStack_c4), (uint *)(&frame_.uStack_38));
           frame_.uStack_68 = frame_.uStack_ec;
           if (frame_.uStack_ec == 0) {
             frame_.uStack_ec = frame_.uStack_38;

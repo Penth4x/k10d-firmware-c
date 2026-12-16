@@ -21,10 +21,7 @@ void write_parameter_block_to_mmio(uint32_t param_1,int param_2,uint16_t *param_
   uint16_t uVar2;
   uint16_t uVar3;
   uintptr_t sp;
-  uint8_t *puVar4;
-  uint8_t auStack_10 [4];
   
-  puVar4 = auStack_10;
   param_2 = param_2 + 4;
   FUN_104550ca((int *)(param_2), (ushort)(*param_3));
   FUN_104550e8((int *)(param_2), (ushort)(param_3[1]));
@@ -39,7 +36,6 @@ void write_parameter_block_to_mmio(uint32_t param_1,int param_2,uint16_t *param_
   uVar1 = param_3[10];
   uVar2 = param_3[0xb];
   uVar3 = param_3[0xc];
-  *(uint16_t *)(puVar4 + 2) = param_3[0xd];
   FUN_10455192((int *)(param_2), (uint)(uVar1), (uint)(uVar2), (uint)(uVar3), (ushort)(param_3[0xd]));   /* stack arg: stock stores it at @(r15+2, halfword at +0x1a) */
   FUN_104554c6((int *)(param_2), (ushort)(param_3[0xe]));
   FUN_104554d4((int *)(param_2), (ushort)(param_3[0xf]));

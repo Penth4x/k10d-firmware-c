@@ -100,8 +100,7 @@ int FUN_10541a56(uint32_t param_1,void *param_2,uint param_3,int *param_4)
     iVar2 = frame_.uStack_5c - frame_.uStack_58;
     frame_.uStack_4c = frame_.piStack_54[6];
     uVar3 = compute_modulo_10544c28(frame_.uStack_58,uVar8);
-    *piVar9 = (int)&frame_.uStack_4c;
-    iVar2 = ((int (*)())FUN_10543452)((void *)(pvVar7), (uint)(uVar3), (uint)(iVar2), (uint *)(&frame_.uStack_a8));
+    iVar2 = FUN_10543452((void *)(pvVar7), (uint)(uVar3), (uint)(iVar2), (uint *)(&frame_.uStack_a8), (uint *)(&frame_.uStack_4c));
     frame_.uStack_74 = frame_.piStack_54[5];
     if (frame_.uStack_74 == 0) {
       frame_.piStack_54[5] = frame_.uStack_4c;

@@ -24,10 +24,7 @@ void dispatch_seven_param_updates(int param_1,uint8_t *param_2)
   uint16_t uVar3;
   uint32_t uVar4;
   uintptr_t sp;
-  uint8_t *puVar5;
-  uint8_t auStack_10 [4];
   
-  puVar5 = auStack_10;
   FUN_10454290((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(*param_2));
   FUN_1045430c((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[2]));
   FUN_1045434a((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[3]));
@@ -38,7 +35,6 @@ void dispatch_seven_param_updates(int param_1,uint8_t *param_2)
   uVar1 = *(uint16_t *)(param_2 + 10);
   uVar2 = *(uint16_t *)(param_2 + 0xc);
   uVar3 = *(uint16_t *)(param_2 + 0xe);
-  *(uint16_t *)(puVar5 + 2) = *(uint16_t *)(param_2 + 0x10);
-  ((void (*)())FUN_104543e6)((uint32_t)(uVar4), (ushort)(uVar1), (ushort)(uVar2), (ushort)(uVar3));
+  FUN_104543e6((uint32_t)(uVar4), (ushort)(uVar1), (ushort)(uVar2), (ushort)(uVar3), (ushort)(*(uint16_t *)(param_2 + 0x10)));
   return;
 }

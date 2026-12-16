@@ -94,17 +94,13 @@ void apply_wb_gain_matrix(cls_105c29f8 *param_1,int param_2,int *param_3)
   FUN_1044e67c((uint32_t)(param_1->field_0x8), (ushort *)(frame_.asStack_2c));
   FUN_1044f238((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(*(uint32_t *)(iVar4 + param_3[1])));
   iVar7 = param_1->field_0x8;
-  *(uint16_t *)((int)puVar11 + 2) = 0;
   FUN_1044f32e((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
-  *(uint16_t *)((int)puVar11 + 2) = 0;
   FUN_1044f35c((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
-  *(uint16_t *)((int)puVar11 + 2) = 0;
   FUN_1044f38a((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
-  *(uint16_t *)((int)puVar11 + 2) = 0;
-  ((void (*)())FUN_1044f3b8)((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0));
+  FUN_1044f3b8((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));
   iVar7 = param_1->field_0x8;
   *puVar11 = 0;
   puVar11[1] = 0;
