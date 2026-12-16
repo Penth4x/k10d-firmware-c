@@ -1819,9 +1819,8 @@ typedef struct cls_10564530 {
   uint32_t field_0x38;
   uint32_t field_0x3c;
   uint8_t _pad_0x40[0xc];
-  union { uint16_t w; struct { uint8_t hi, lo; } b; } field_0x4c;
-  uint8_t field_0x4e;
-  uint8_t _pad_0x4f[0x1];
+  uint16_t field_0x4c;
+  uint16_t field_0x4e;
   uint32_t field_0x50;
   uint16_t field_0x54;
   uint16_t field_0x56;
@@ -3449,7 +3448,7 @@ typedef struct cls_105992d4 {
   uint8_t field_0xba;
   uint8_t field_0xbb;
   union { uint32_t w; struct { uint8_t field_0xbc, field_0xbd, field_0xbe, _pad_be[1]; } b; } field_0xbc;
-  uint8_t _tail[0x79];
+  uint8_t _tail[0x7a];
 } cls_105992d4;
 
 typedef struct cls_10599780 {

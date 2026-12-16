@@ -130,7 +130,7 @@ cls_10558104 * dispatch_mode_event_handler_10370f4a(cls_10558104 *param_1,int *p
       }
       break;
     case 0xf:
-      param_1->field_0x58 = param_1->field_0x54.w;
+      param_1->field_0x58 = param_1->field_0x54.b.field_0x54;
       param_1->field_0x59 = param_1->field_0x54.b.field_0x55;
       param_1->field_0x5a = param_1->field_0x54.b.field_0x56;
       param_1->field_0x5b = param_1->field_0x54.b.field_0x57;
@@ -140,7 +140,7 @@ cls_10558104 * dispatch_mode_event_handler_10370f4a(cls_10558104 *param_1,int *p
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
       goto LAB_103712e4;
     case 0x10:
-      param_1->field_0x58 = param_1->field_0x54.w;
+      param_1->field_0x58 = param_1->field_0x54.b.field_0x54;
       param_1->field_0x59 = param_1->field_0x54.b.field_0x55;
       param_1->field_0x5a = param_1->field_0x54.b.field_0x56;
       param_1->field_0x5b = param_1->field_0x54.b.field_0x57;
