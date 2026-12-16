@@ -14,7 +14,6 @@
 int cls_10597c80_new(cls_10597c80 *param_1)
 
 {
-  uint32_t extraout_r5;
   void *pvVar1;
   void *pvVar2;
   uintptr_t sp;
@@ -52,7 +51,7 @@ int cls_10597c80_new(cls_10597c80 *param_1)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[2].adj);
     (((vtbl_entry*)(param_1->field_0x10))[3].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[3].adj);
-    init_object_with_many_subobjects_103f21de(param_1,extraout_r5,pvVar1,pvVar2);
+    init_object_with_many_subobjects_103f21de(param_1,0,pvVar1,pvVar2);
   }
   return (int)param_1;
 }

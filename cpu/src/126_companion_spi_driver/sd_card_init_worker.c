@@ -17,7 +17,6 @@ uint32_t sd_card_init_worker(void *param_1)
 
 {
   int iVar1;
-  uint32_t extraout_r4;
   uint32_t uVar2;
   
   set_flag_and_notify_object(param_1,1);

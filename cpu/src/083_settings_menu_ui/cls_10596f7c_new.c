@@ -15,7 +15,6 @@ int cls_10596f7c_new(uint32_t *param_1,uint32_t param_2,void *r6_in,void *r7_in)
 
 {
   int iVar1;
-  uint32_t extraout_r5;
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x50), param_1 != (uint32_t *)0x0)) {
@@ -40,7 +39,7 @@ int cls_10596f7c_new(uint32_t *param_1,uint32_t param_2,void *r6_in,void *r7_in)
     wait_flg_obj(param_1 + 8,0);
     (((vtbl_entry*)(param_1[4]))[2].fn)((int)((vtbl_entry*)(param_1[4]))[2].adj + (int)param_1);
     (((vtbl_entry*)(param_1[4]))[3].fn)((int)((vtbl_entry*)(param_1[4]))[3].adj + (int)param_1);
-    init_child_objects_and_link(param_1,extraout_r5,r6_in,r7_in);
+    init_child_objects_and_link(param_1,0,r6_in,r7_in);
     iVar1 = get_or_create_singleton_object_103b9478();
     param_1[0x13] = *(uint32_t *)(iVar1 + 4);
     create_kernel_object(param_1 + 6);

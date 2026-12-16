@@ -19,8 +19,6 @@ uint32_t dispatch_on_predicate_result(int param_1)
 
 {
   bool bVar2;
-  uint32_t extraout_r4;
-  uint32_t extraout_r4_00;
   uint32_t uVar1;
   
   bVar2 = check_setting_0x96_enabled(param_1);
