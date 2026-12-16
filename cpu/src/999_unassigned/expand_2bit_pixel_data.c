@@ -16,7 +16,7 @@
 /* WARNING: Instruction at (ram,0x10490bb6) overlaps instruction at (ram,0x10490bb4)
     */
 
-void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size)
+void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,ushort in_stack_00000002,ushort in_stack_00000006,int in_stack_00000008,ushort in_stack_0000000e,ushort in_stack_00000012,ushort in_stack_00000016,ushort in_stack_0000001a,char in_stack_0000001f,char in_stack_00000023,char in_stack_00000027)
 
 {
   byte bVar1;
@@ -41,16 +41,6 @@ void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size)
   uint uVar20;
   int iVar21;
   uint8_t uVar22;
-  ushort in_stack_00000002;
-  ushort in_stack_00000006;
-  int in_stack_00000008;
-  ushort in_stack_0000000e;
-  ushort in_stack_00000012;
-  ushort in_stack_00000016;
-  ushort in_stack_0000001a;
-  char in_stack_0000001f;
-  char in_stack_00000023;
-  char in_stack_00000027;
   uint uStack_2c;
   uint8_t *puStack_20;
   int iStack_1c;

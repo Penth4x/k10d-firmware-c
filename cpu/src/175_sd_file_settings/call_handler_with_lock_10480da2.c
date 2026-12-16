@@ -21,14 +21,8 @@ uint32_t call_handler_with_lock_10480da2(int param_1,uint32_t param_2,uint32_t p
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
-  uint32_t *puVar2;
-  uint8_t auStack_20 [4];
-  
-  puVar2 = (uint32_t *)auStack_20;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0xc));
   uVar1 = *(uint32_t *)(param_1 + 8);
-  *puVar2 = 1;
   uVar1 = store_result_and_check_zero_1047fc38(uVar1,param_2,param_3,param_4);
   check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0xc));
   return uVar1;

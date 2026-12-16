@@ -334,14 +334,10 @@ code_r0x104c6a34:
                           *(uint16_t *)((int)piVar21 + 0x1e),*(uint16_t *)((int)piVar21 + 0x22),
                           *(uint16_t *)((int)piVar21 + 0x26));
     if (iVar10 != 0) {
-      *(uint16_t *)((int)piVar21 + 2) = _cfg_2d8.auStack_c[1];
-      *(int *)((int)piVar21 + 4) = _cfg_2d8.auStack_24[0];
-      *(int *)((int)piVar21 + 8) = _cfg_2d8.auStack_24[1];
-      *(uint32_t *)((int)piVar21 + 0xc) = _cfg_2d8.auStack_1c[0];
-      *(uint32_t *)((int)piVar21 + 0x10) = _cfg_2d8.auStack_1c[1];
-      *(uint32_t *)((int)piVar21 + 0x14) = _cfg_2d8.auStack_1c[2];
-      *(uint32_t *)((int)piVar21 + 0x18) = _cfg_2d8.auStack_1c[3];
-      update_viewfinder_overlay_bounds(param_3,piVar5);
+      update_viewfinder_overlay_bounds(param_3,piVar5,0,0,_cfg_2d8.auStack_c[1],
+                                       (uint32_t)_cfg_2d8.auStack_24[0],(uint32_t)_cfg_2d8.auStack_24[1],
+                                       _cfg_2d8.auStack_1c[0],_cfg_2d8.auStack_1c[1],
+                                       (int)_cfg_2d8.auStack_1c[2],(int)_cfg_2d8.auStack_1c[3]);
       cls_105b9458_delete((cls_105b9458 *)_cfg_2d8.auStack_2bc,2);
       return iVar10;
     }

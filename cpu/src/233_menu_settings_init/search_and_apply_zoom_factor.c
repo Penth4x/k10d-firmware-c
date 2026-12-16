@@ -315,14 +315,9 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
                               *(uint16_t *)((int)piVar20 + 0x22),
                               *(uint16_t *)((int)piVar20 + 0x26));
         if (iVar10 != 0) {
-          *(uint16_t *)((int)piVar20 + 2) = _cfg_24.auStack_c[1];
-          *(uint32_t *)((int)piVar20 + 4) = auStack_3c[0];
-          *(uint32_t *)((int)piVar20 + 8) = auStack_3c[1];
-          *(uint32_t *)((int)piVar20 + 0xc) = auStack_3c[2];
-          *(uint32_t *)((int)piVar20 + 0x10) = auStack_3c[3];
-          *(uint32_t *)((int)piVar20 + 0x14) = auStack_3c[4];
-          *(uint32_t *)((int)piVar20 + 0x18) = auStack_3c[5];
-          update_viewfinder_overlay_bounds(param_3,&_cfg_bc.auStack_a0[0]);
+          update_viewfinder_overlay_bounds(param_3,&_cfg_bc.auStack_a0[0],0,0,_cfg_24.auStack_c[1],
+                                           auStack_3c[0],auStack_3c[1],auStack_3c[2],auStack_3c[3],
+                                           (int)auStack_3c[4],(int)auStack_3c[5]);
           free_heap_if_flagged_1045c402(_cfg_2d8.auStack_c4,2);
           cls_105b9458_delete(&_cfg_2d8.cStack_2d8,2);
           return iVar10;

@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_viewfinder_overlay_bounds(int param_1,void *param_2)
+void update_viewfinder_overlay_bounds(int param_1,void *param_2,uint32_t param_3,uint16_t param_4,uint16_t param_5,uint32_t in_stack_00000004,uint32_t in_stack_00000008,uint32_t in_stack_0000000c,uint32_t in_stack_00000010,int in_stack_00000014,int in_stack_00000018)
 
 {
   uint uVar1;
@@ -26,12 +26,6 @@ void update_viewfinder_overlay_bounds(int param_1,void *param_2)
   uint uVar4;
   uint uVar5;
   uintptr_t sp;
-  uint32_t in_stack_00000004;
-  uint32_t in_stack_00000008;
-  uint32_t in_stack_0000000c;
-  uint32_t in_stack_00000010;
-  int in_stack_00000014;
-  int in_stack_00000018;
   uint32_t auStack_18 [4];
   
   if (*(short *)(param_1 + 0x32) != 100) {

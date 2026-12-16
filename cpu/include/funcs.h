@@ -7956,7 +7956,7 @@ void store_value_at_offset_0x24_1048d938(int param_1,uint32_t param_2);
 void issue_three_region_commands(ushort *param_1);
 void deinterlace_rgb_to_yuv(ushort *param_1);
 cls_105b3d9c * cls_105b3e68_new(cls_105b3e68 *param_1);
-int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4);
+int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,byte in_stack_0000000f,byte in_stack_00000013);
 void cls_105b3e68_delete(cls_105b3e68 *param_1,uint param_2);
 void dispatch_on_two_state_fields(cls_105b3e68 *param_1);
 void build_and_copy_twenty_byte_record_1048dcd4(uint32_t param_1,uint16_t *param_2,uint32_t param_3,uint32_t param_4,
@@ -8044,7 +8044,7 @@ void parse_encoded_byte_stream(uint32_t param_1,byte *param_2,short param_3,shor
                  byte param_10,uint8_t param_11,uint8_t param_12,uint8_t param_13);
 void fill_2d_region_with_byte_1049096c(uint32_t param_1,int param_2,int param_3,int param_4,uint8_t param_5,
                  ushort param_6);
-void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size);
+void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,ushort in_stack_00000002,ushort in_stack_00000006,int in_stack_00000008,ushort in_stack_0000000e,ushort in_stack_00000012,ushort in_stack_00000016,ushort in_stack_0000001a,char in_stack_0000001f,char in_stack_00000023,char in_stack_00000027);
 uint32_t get_sensor_singleton(void);
 void allocate_and_init_subobject_10490d2e(cls_105b4094 *param_1,uint32_t param_2);
 uint32_t invoke_virtual_slot_4_with_zero(cls_105b4094 *param_1);
@@ -9760,7 +9760,7 @@ void compute_centered_point_from_bounds(uint32_t param_1,uint32_t *param_2,uint3
                  int param_5);
 void compute_two_deltas_by_mode(uint32_t *param_1,uint32_t *param_2);
 void compute_percent_from_two_values(void *param_1,int param_2);
-void update_viewfinder_overlay_bounds(int param_1,void *param_2);
+void update_viewfinder_overlay_bounds(int param_1,void *param_2,uint32_t param_3,uint16_t param_4,uint16_t param_5,uint32_t in_stack_00000004,uint32_t in_stack_00000008,uint32_t in_stack_0000000c,uint32_t in_stack_00000010,int in_stack_00000014,int in_stack_00000018);
 void zero_struct_fields_0x38_to_0x52(int param_1);
 void call_two_param_setters(uint32_t *param_1,uint32_t param_2,uint32_t param_3);
 void write_two_words_to_struct_104bc2b8(int param_1,uint16_t param_2,uint16_t param_3);

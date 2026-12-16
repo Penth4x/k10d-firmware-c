@@ -11,14 +11,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4)
+int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,byte in_stack_0000000f,byte in_stack_00000013)
 
 {
   uintptr_t sp;
   uint8_t *puVar1;
   uint8_t *puVar2;
-  byte in_stack_0000000f;
-  byte in_stack_00000013;
   uint8_t auStack_2c [20];
   
   puVar1 = auStack_2c;
