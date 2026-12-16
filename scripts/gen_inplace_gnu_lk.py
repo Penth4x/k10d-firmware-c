@@ -135,7 +135,9 @@ def main():
         f = l.rstrip('\n').split('\t')
         if l.startswith('#') or len(f) < 5 or f[2] != 'function' or f[0] == f[1] or (f[0], f[1]) == ('boot', 'main'): continue
         abi[int(f[3], 16)] = f[4] or f[3]
-    for v, why in data_abi(fw).items():
+    dab = data_abi(fw)
+    vectors = {v for v, why in dab.items() if why.startswith('vector')}
+    for v, why in dab.items():
         abi.setdefault(v, why)
     # where a pin may go: all stock code and erased space minus the fixed cuts, with no minimum size (a 2-byte
     # 'bra self' is a real function) and across area boundaries (a harvest can straddle sector 0 / main)
@@ -143,6 +145,21 @@ def main():
     free = IM.merge(free)
     fstarts = sorted(x for x, y in free)
     import bisect
+    def faithful(o, name, va, size):
+        # the object's section bytes equal stock's at va, ignoring relocated fields: pinning it there rewrites
+        # stock's own code with the same code, whatever the catalogue says about that span (stock's per-vector
+        # ISR stubs are split into an 8-byte "gap" and a 32-byte extent)
+        if any(c0 <= va + size - 1 and va <= c1 for c0, c1 in cuts): return False
+        blob = subprocess.run([a.objcopy, '-O', 'binary', '--only-section=' + name, o, '/dev/stdout'], capture_output=True, check=True).stdout
+        if len(blob) != size: return False
+        rel = subprocess.run([a.objdump, '-r', '-j', name, o], capture_output=True, text=True).stdout
+        mask = bytearray(size)
+        for m in re.finditer(r'^([0-9a-f]{8})\s+R_FR30_(\w+)', rel, re.M):
+            off = int(m.group(1), 16); w = {'48': 6, '32': 4, '20': 4, '24': 4}.get(m.group(2), 4)
+            for i in range(max(0, off - 2), min(size, off + w)): mask[i] = 1
+        st = fw[va - 0x10000000: va - 0x10000000 + size]
+        return all(mask[i] or blob[i] == st[i] for i in range(size))
+
     def fits(va, size):
         # in free space, or in a catalogue gap that a header-declared entry owns: ends before the next
         # catalogued/free range and touches no fixed range (pinned tables, per-unit areas, flasher slot)
@@ -191,8 +208,11 @@ def main():
     for k, v in enumerate(order):
         va, inside, (size, al, o, name), area, _ = byva[v][0]
         nxt = order[k + 1] if k + 1 < len(order) else 1 << 32
-        if va + size <= nxt and fits(va, size):
+        if va + size <= nxt and (fits(va, size) or ('/genobj/' in o and faithful(o, name, va, size))):
             pins.append((va, size, o, name)); seen.update(inside)
+        elif inside == [va] and va + STUB <= nxt and va in vectors:
+            sys.exit('in-place: interrupt handler %s (%#x) must be pinned whole: an LDI:32/JMP @R12 stub would clobber '
+                     'R12 of the interrupted code' % (o, va))
         elif inside == [va] and va + STUB <= nxt:
             stubs.append((va, o, entry_symbol(o, a.nm), area)); seen.add(va)
             items[area].append((size, al, o, name, True))
@@ -234,8 +254,9 @@ def main():
     if stubs:
         subprocess.run([a.as_, '-o', stub_o, stub_s], check=True)
     used = [(va, size) for va, size, o, name in pins] + [(va, STUB) for va, *_ in stubs]
+    okpin = {va for va, size, o, name in pins}
     for va, size in used:
-        if not fits(va, size):
+        if va not in okpin and not fits(va, size):
             sys.exit('in-place: no room for the ABI stub at %#x' % va)
     u = sorted(used)
     for (a0, s0), (a1, s1) in zip(u, u[1:]):
