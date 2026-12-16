@@ -19,10 +19,10 @@ void release_two_member_objects_10466960(cls_105a7db4 *param_1)
 
 {
   if (param_1->field_0x4 != 0) {
-    kernel_diag_taskstack((int *)(param_1->field_0x4 + 4));
+    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 4)));
   }
   if (param_1->field_0x10 != 0) {
-    kernel_diag_taskstack((int *)(param_1->field_0x10 + 0xc));
+    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x10 + 0xc)));
   }
   return;
 }

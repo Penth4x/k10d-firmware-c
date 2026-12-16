@@ -22,7 +22,7 @@ void cls_105c1610_delete(cls_105c1610 *param_1,uint param_2)
     ((uint32_t *)&(param_1->field_0x10))[4] = (uint32_t)((void *)0x105c16c0/*ROM*/);
     cls_105a2af8_delete(&param_1->field_0x188,2);
     free_heap_if_flag_set_10513bb2(&param_1->field_0x3c,2);
-    cls_105a2b50_delete(&param_1->field_0x10,0);
+    cls_105a2b50_delete(&param_1->base_105a2b50,0);
     reset_vtable_and_free_if_flagged_10428202(&param_1->base_1059e4b0,0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

@@ -20,10 +20,10 @@ uint32_t * cls_105a7d6c_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x140), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
-    cls_105a2c1c_new(param_1 + 1);
+    cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 1));
     *param_1 = 0x105a7d6c/*ROM*/;
     param_1[5] = 0x105a7d9c/*ROM*/;
-    cls_105a2b30_new(param_1 + 6);
+    cls_105a2b30_new((cls_105a2b30 *)(param_1 + 6));
     param_1[8] = 0;
     param_1[9] = 0;
     param_1[10] = 0;

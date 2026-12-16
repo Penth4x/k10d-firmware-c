@@ -21,7 +21,7 @@ uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
   void *pvVar1;
   uint32_t uVar2;
   
-  alloc_pool_and_init_task(&param_1->field_0x4,0x10,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0xcc,0);
   pvVar1 = (void *)get_system_heap();
   uVar2 = mempool_get_block(pvVar1,(void *)0x96100,0);

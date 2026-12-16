@@ -12,7 +12,7 @@ void init_object_with_three_refs_1049a906(cls_105b573c *param_1)
   int iVar1;
   int iVar2;
   
-  alloc_pool_and_init_task((int *)&param_1->field_0x8,0x14,0x2000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x14,0x2000,4);
   iVar2 = (uintptr_t)(cls_105b56ec_new((cls_105b56ec *)0x0));
   param_1->field_0x3c = iVar2;
   (((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[2].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[2].adj,0);

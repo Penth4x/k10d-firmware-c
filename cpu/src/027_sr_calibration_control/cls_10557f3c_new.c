@@ -40,7 +40,7 @@ cls_10557c88 * cls_10557f3c_new(cls_10557f3c *obj)
     ((cls_10557c88 *)obj)->field125_0xc6 = 0;
     ((cls_10557c88 *)obj)->field126_0xc7 = 0;
     wait_flg_obj(&((cls_10557c88 *)obj)->field115_0xbc, 2);
-    alloc_pool_and_init_task((int *)&((cls_10557c88 *)obj)->field8_0x14, 0x10, 0x1000, 4);
+    alloc_pool_and_init_task((cls_105a2c1c *)(&((cls_10557c88 *)obj)->field8_0x14), 0x10, 0x1000, 4);
   }
   return (cls_10557c88 *)obj;
 }

@@ -18,7 +18,7 @@ uint32_t * cls_105d51fc_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x330), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
     cls_1059e478_new(param_1 + 1);
-    cls_105a2b50_new(param_1 + 2);
+    cls_105a2b50_new((cls_105a2b50 *)(param_1 + 2));
     *param_1 = 0x105d51fc/*ROM*/;
     param_1[1] = 0x105d5234/*ROM*/;
     param_1[6] = 0x105d524c/*ROM*/;
@@ -31,7 +31,7 @@ uint32_t * cls_105d51fc_new(uint32_t *param_1)
     param_1[0xbf] = 0;
     param_1[0xc0] = 0;
     param_1[0xc1] = 0;
-    cls_105a2be0_new(param_1 + 0xc2);
+    cls_105a2be0_new((cls_105a2be0 *)(param_1 + 0xc2));
     param_1[0xc4] = 0;
     param_1[0xc5] = 0;
     param_1[0xc6] = 0;
@@ -39,7 +39,7 @@ uint32_t * cls_105d51fc_new(uint32_t *param_1)
     *(uint8_t *)((int)param_1 + 0x31d) = 0;
     param_1[200] = 0;
     param_1[0xc9] = 0;
-    cls_105a2af8_new(param_1 + 0xca);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0xca));
   }
   return param_1;
 }

@@ -17,16 +17,16 @@ uint32_t * cls_105d48e4_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x90), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
-    cls_1059e408_new(param_1 + 1);
+    cls_1059e408_new((cls_1059e408 *)(param_1 + 1));
     *param_1 = 0x105d48e4/*ROM*/;
     param_1[1] = 0x105d4914/*ROM*/;
     param_1[3] = 0;
     param_1[4] = 0;
     param_1[5] = 0;
     param_1[6] = 0;
-    cls_1059e288_new(param_1 + 7);
-    cls_1059e288_new(param_1 + 0xd);
-    cls_1059e288_new(param_1 + 0x13);
+    cls_1059e288_new((cls_1059e288 *)(param_1 + 7));
+    cls_1059e288_new((cls_1059e288 *)(param_1 + 0xd));
+    cls_1059e288_new((cls_1059e288 *)(param_1 + 0x13));
     param_1[0x19] = 6;
     param_1[0x1a] = 0;
     param_1[0x1b] = 0;

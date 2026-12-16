@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int alloc_pool_and_init_task(cls_105b7994 *task_ctrl, int task_id, int pool_idx, int stack_size)
+int alloc_pool_and_init_task(cls_105a2c1c *task_ctrl, int task_id, int pool_idx, int stack_size)
 
 {
   uint32_t heap_desc;

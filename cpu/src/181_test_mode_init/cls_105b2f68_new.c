@@ -20,10 +20,10 @@ int cls_105b2f68_new(cls_105b2f68 *param_1)
     cls_105a2c1c_new((cls_105a2c1c *)&param_1->field_0x4c);
     param_1->field_0x48 = (uintptr_t)(&DAT_105b2f68/*ROM*/);
     param_1->field_0x5c = (uintptr_t)(&DAT_105b2f98/*ROM*/);
-    cls_105a2af8_new(&param_1->field_0x60);
+    cls_105a2af8_new((cls_105a2af8 *)&param_1->field_0x60);
     param_1->field_0x68 = 0;
     wait_flg_obj(&param_1->field_0x60,0);
-    alloc_pool_and_init_task((int *)&param_1->field_0x4c,0x10,0x1000,4);
+    alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x1000,4);
   }
   return (int)param_1;
 }

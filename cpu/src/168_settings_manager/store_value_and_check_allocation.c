@@ -21,6 +21,6 @@ bool store_value_and_check_allocation(cls_105aaa50 *param_1,uint32_t *param_2)
   int iVar1;
   
   param_1->field_0x28 = *param_2;
-  iVar1 = alloc_pool_and_init_task((int *)&param_1->field_0x8,0x14,0x800,4);
+  iVar1 = alloc_pool_and_init_task(&param_1->base_105a2c1c,0x14,0x800,4);
   return 0 < iVar1;
 }

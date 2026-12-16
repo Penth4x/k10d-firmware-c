@@ -25,19 +25,19 @@ void release_subobject_references(cls_105d436c *param_1)
   
   piVar1 = (int *)get_or_create_sram_object_104ecffc();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  kernel_diag_taskstack((int *)(param_1->field_0x4 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x6c + 0x10));
-  kernel_diag_taskstack((int *)(param_1->field_0xc + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x3c + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x20 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x4c + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x18 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x64 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x34 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x44 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x50 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x54 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x68 + 8));
-  kernel_diag_taskstack((int *)(param_1->field_0x7c + 4));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x6c + 0x10)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0xc + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x3c + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x20 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4c + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x18 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x64 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x34 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x44 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x50 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x54 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x68 + 8)));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x7c + 4)));
   return;
 }

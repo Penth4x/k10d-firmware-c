@@ -17,7 +17,7 @@ cls_105ab830 * cls_1059fa0c_new(cls_1059fa0c *this)
   if ((this != NULL) ||
      (this = (cls_1059fa0c *)heap_alloc((void *)4), this != NULL)) {
     cls_105ab830 *base = (cls_105ab830 *)this;
-    cls_105ab830_new(base);
+    cls_105ab830_new((cls_105ab830 *)base);
     base->field_0x0 = (uint32_t)&DAT_1059fa0c/*ROM*/;
   }
   return (cls_105ab830 *)this;

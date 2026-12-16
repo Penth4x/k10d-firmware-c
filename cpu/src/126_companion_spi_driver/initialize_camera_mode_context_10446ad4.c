@@ -55,7 +55,7 @@ uint32_t initialize_camera_mode_context_10446ad4(void *param_1,int param_2)
   uVar2 = *(uint32_t *)(iVar1 + 0x105a1898/*ROM*/);
   pcVar7 = (cls_105a2be0 *)heap_alloc((void *)0xc);
   if (pcVar7 != (cls_105a2be0 *)0x0) {
-    cls_105a2be0_new(pcVar7);
+    cls_105a2be0_new((cls_105a2be0 *)pcVar7);
     pcVar7[1].field_0x0 = uVar2;
   }
   *(cls_105a2be0 **)((int)param_1 + iVar8 + 0xc) = pcVar7;

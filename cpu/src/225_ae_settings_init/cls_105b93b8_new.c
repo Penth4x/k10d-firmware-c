@@ -28,11 +28,11 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0xfd9c), puVar3 = puVar2, param_1 != (uint32_t *)0x0)) {
     cls_1059e478_new(param_1);
     *param_1 = 0x105b93b8/*ROM*/;
-    cls_1059e288_new(param_1 + 1);
+    cls_1059e288_new((cls_1059e288 *)(param_1 + 1));
     *(uint8_t *)(param_1 + 7) = 0;
     *(uint8_t *)((int)param_1 + 0x1d) = 0;
     *(uint8_t *)((int)param_1 + 0x1e) = 1;
-    cls_105a2af8_new(param_1 + 8);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 8));
     param_1[10] = 0;
     param_1[0xb] = 0;
     *(uint8_t *)(param_1 + 0xc) = 0;

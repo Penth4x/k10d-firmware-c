@@ -23,7 +23,7 @@ int cls_10621d20_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x14) = 0;
     param_1[0x15] = 0;
     *(uint8_t *)(param_1 + 0x1b) = 0;
-    cls_105a2af8_new(param_1 + 0x1c);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x1c));
     wait_flg_obj(param_1 + 0x1c,0);
     *(uint8_t *)(param_1 + 0x16) = 0;
     *(uint16_t *)(param_1 + 0x17) = 0;

@@ -19,6 +19,6 @@ uint32_t init_object_fields_and_buffer(cls_105d3f20 *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x38,0);
-  alloc_pool_and_init_task((int *)&param_1->field_0x8,0xf,0x1000,4);
+  alloc_pool_and_init_task((cls_105a2c1c *)&param_1->field_0x8,0xf,0x1000,4);
   return 1;
 }

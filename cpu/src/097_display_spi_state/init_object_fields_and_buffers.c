@@ -26,7 +26,7 @@ uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
   
   iVar1 = get_or_create_singleton_object_10485138();
   param_1->field_0x7c = *(uint32_t *)(iVar1 + 8);
-  alloc_pool_and_init_task(&param_1->field_0x1c,0xc,0x2000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2c1c,0xc,0x2000,4);
   wait_flg_obj(&param_1[1].field_0x580,0);
   wait_flg_obj(&param_1[1].field_0x588,0);
   wait_flg_obj(&param_1[1].field_0x590,0);

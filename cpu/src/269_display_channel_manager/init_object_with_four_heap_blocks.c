@@ -22,7 +22,7 @@ uint32_t init_object_with_four_heap_blocks(cls_105d5584 *param_1)
   void *pvVar1;
   uint32_t uVar2;
   
-  alloc_pool_and_init_task((int *)&param_1->field_0xc,0x10,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0x68,0);
   forward_three_args_to_helper_10459d64(&param_1->field_0x60,1,0x1f);
   *(void ***)(param_1->field_0x28 + 0x6c) = &param_1->field_0x4;

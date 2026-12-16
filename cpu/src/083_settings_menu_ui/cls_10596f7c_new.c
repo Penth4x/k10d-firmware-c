@@ -20,11 +20,11 @@ int cls_10596f7c_new(uint32_t *param_1,uint32_t param_2,void *r6_in,void *r7_in)
      (param_1 = (uint32_t *)heap_alloc((void *)0x50), param_1 != (uint32_t *)0x0)) {
     cls_105956e0_new(param_1);
     cls_1059e478_new(param_1 + 5);
-    cls_105a2a8c_new(param_1 + 6);
+    cls_105a2a8c_new((cls_105a2a8c *)(param_1 + 6));
     param_1[4] = 0x10596f7c/*ROM*/;
     param_1[5] = 0x10597014/*ROM*/;
     param_1[7] = 0x1059702c/*ROM*/;
-    cls_105a2af8_new(param_1 + 8);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 8));
     param_1[10] = 0;
     param_1[0xb] = 0;
     param_1[0xc] = 0;

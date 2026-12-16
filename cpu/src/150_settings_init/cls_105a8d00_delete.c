@@ -23,7 +23,7 @@ void cls_105a8d00_delete(cls_105a8d00 *param_1, uint param_2)
     cls_105a2bf8_delete(((char *)param_1 + 0xb8),2);
     reset_vtable_and_free_if_flagged_10428202(&param_1->base_1059e4b0,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    cls_105a2b50_delete(((char *)param_1 + 0x4),0);
+    cls_105a2b50_delete((cls_105a2b50 *)(void *)((char *)param_1 + 0x4),0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

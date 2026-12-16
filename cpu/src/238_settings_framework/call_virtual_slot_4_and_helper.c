@@ -22,6 +22,6 @@ void call_virtual_slot_4_and_helper(cls_105b96e4 *param_1)
   
   piVar1 = (int *)get_or_create_singleton_object_104cfcea();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  kernel_diag_taskstack((int *)(param_1->field_0x4 + 8));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 8)));
   return;
 }

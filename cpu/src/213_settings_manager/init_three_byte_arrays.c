@@ -36,7 +36,7 @@ uint32_t init_three_byte_arrays(cls_105b7994 *param_1)
               uVar1 = uVar1 + 1 & 0xff;
             } while (uVar1 < param_1->field_0x38);
           }
-          alloc_pool_and_init_task((int *)param_1,0x12,0x2000,4);
+          alloc_pool_and_init_task((cls_105a2c1c *)param_1,0x12,0x2000,4);
           return 1;
         }
       }

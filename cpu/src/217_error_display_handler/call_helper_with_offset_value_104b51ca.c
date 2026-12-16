@@ -17,6 +17,6 @@
 void call_helper_with_offset_value_104b51ca(cls_105b857c *param_1)
 
 {
-  kernel_diag_taskstack((char *)(param_1->field_0x4 + 0x1c));
+  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 0x1c)));
   return;
 }

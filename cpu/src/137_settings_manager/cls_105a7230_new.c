@@ -27,7 +27,7 @@ uint32_t * cls_105a7230_new(uint32_t *param_1)
     allocate_cpucom_transaction_context(param_1,0x100,0x100);
     *param_1 = 0x105a7230/*ROM*/;
     param_1[1] = 0x105a72c0/*ROM*/;
-    cls_105a2be0_new(param_1 + 0x12);
+    cls_105a2be0_new((cls_105a2be0 *)(param_1 + 0x12));
     *(uint8_t *)(param_1 + 0x14) = 0;
     *(uint8_t *)((int)param_1 + 0x51) = 0;
     iVar2 = 0;

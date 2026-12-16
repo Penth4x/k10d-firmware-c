@@ -23,7 +23,7 @@ bool allocate_and_init_subobject_104b333a(cls_105b7f68 *param_1)
   param_1->field_0x44 = (uintptr_t)(pvVar1);
   if (pvVar1 != 0) {
     wait_flg_obj(pvVar1,0);
-    alloc_pool_and_init_task(&param_1->field_0x4,0x13,0x2000,4);
+    alloc_pool_and_init_task(&param_1->base_105a2c1c,0x13,0x2000,4);
   }
   return pvVar1 != 0;
 }
