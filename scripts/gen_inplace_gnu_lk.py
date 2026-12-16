@@ -61,6 +61,34 @@ def entry_symbol(obj, nm):
     if len(s) != 1: sys.exit('in-place: %s: cannot tell its entry symbol (%s)' % (obj, s))
     return s[0]
 
+def data_abi(fw):
+    """functions one layer reaches through a POINTER held in another layer's data, which flash_abi.tsv (code
+    references only) does not list: the interrupt vector table in sector 0 (TBR 0x10003C00) pointing at handlers
+    in main, and pointer tables in main data pointing at sector-0 functions. Those targets must also be at their
+    stock addresses, or a mixed sector 0 / main pair dispatches into the wrong code."""
+    import bisect, struct
+    ext = [tuple(int(x, 16) for x in l.split()[:2]) for l in open(os.path.join(HERE, 'data', 'cpu_code_extents.tsv')) if not l.startswith('#')]
+    starts = sorted(a for a, b in ext); end = dict(ext)
+    def incode(x):
+        k = bisect.bisect_right(starts, x) - 1
+        return k >= 0 and x <= end[starts[k]]
+    def layer(x):
+        if 0x10000000 <= x < 0x10010000: return 'sector0'
+        if 0x100F0000 <= x < 0x10100000: return 'boot'
+        if 0x10010000 <= x < 0x10800000: return 'main'
+    out = {}
+    for o in range(0x3C00, 0x4000, 4):                       # the vector table
+        v = struct.unpack_from('>I', fw, o)[0]
+        if layer(v) == 'main': out[v] = 'vector %#x' % (0x10000000 + o)
+    S = set(starts)
+    for o in range(0, 0x800000, 4):                          # pointer words in data, to the other layer's functions
+        x = 0x10000000 + o
+        if incode(x): continue
+        v = struct.unpack_from('>I', fw, o)[0]
+        if v in S and layer(x) and layer(v) and {layer(x), layer(v)} == {'sector0', 'main'}:
+            out.setdefault(v, 'pointer at %#x' % x)
+    return out
+
 def area_of(va):
     if va is not None:
         for n, L, lo, hi in IM.AREAS:
@@ -91,6 +119,7 @@ def main():
     ap.add_argument('--objdump', default='/home/memorai/fr30-toolchain/bin/fr30-elf-objdump')
     ap.add_argument('--nm', default='/home/memorai/fr30-toolchain/bin/fr30-elf-nm')
     ap.add_argument('--as', dest='as_', default='/home/memorai/fr30-toolchain/bin/fr30-elf-as')
+    ap.add_argument('--objcopy', default='/home/memorai/fr30-toolchain/bin/fr30-elf-objcopy')
     a = ap.parse_args()
     fw = open(IM.FW, 'rb').read()
     # the RAM flasher's ROM image (AT 0x10000200): its whole stock slot, whatever size ours is
@@ -106,7 +135,21 @@ def main():
         f = l.rstrip('\n').split('\t')
         if l.startswith('#') or len(f) < 5 or f[2] != 'function' or f[0] == f[1] or (f[0], f[1]) == ('boot', 'main'): continue
         abi[int(f[3], 16)] = f[4] or f[3]
-    free = IM.merge([(h[0], h[1] - 1) for hs in per.values() for h in hs])    # pins may straddle an area boundary
+    for v, why in data_abi(fw).items():
+        abi.setdefault(v, why)
+    # where a pin may go: all stock code and erased space minus the fixed cuts, with no minimum size (a 2-byte
+    # 'bra self' is a real function) and across area boundaries (a harvest can straddle sector 0 / main)
+    free = [r for lo, hi in IM.merge(IM.free_ranges(fw)) for r in IM.subtract(lo, hi, cuts)]
+    free = IM.merge(free)
+    fstarts = sorted(x for x, y in free)
+    import bisect
+    def fits(va, size):
+        # in free space, or in a catalogue gap that a header-declared entry owns: ends before the next
+        # catalogued/free range and touches no fixed range (pinned tables, per-unit areas, flasher slot)
+        if any(x <= va and va + size - 1 <= y for x, y in free): return True
+        k = bisect.bisect_right(fstarts, va)
+        nxt = fstarts[k] if k < len(fstarts) else 1 << 32
+        return va + size <= nxt and not any(c0 <= va + size - 1 and va <= c1 for c0, c1 in cuts)
     items = {n: [] for n in per}
     bss, flasher, pins, stubs, seen, cands = [], [], [], [], set(), []
     for o in (l.strip() for l in open(a.objects)):
@@ -148,7 +191,7 @@ def main():
     for k, v in enumerate(order):
         va, inside, (size, al, o, name), area, _ = byva[v][0]
         nxt = order[k + 1] if k + 1 < len(order) else 1 << 32
-        if va + size <= nxt and any(x <= va and va + size - 1 <= y for x, y in free):
+        if va + size <= nxt and fits(va, size):
             pins.append((va, size, o, name)); seen.update(inside)
         elif inside == [va] and va + STUB <= nxt:
             stubs.append((va, o, entry_symbol(o, a.nm), area)); seen.add(va)
@@ -156,6 +199,25 @@ def main():
         else:
             sys.exit('in-place: %s (%#x, %d B, ABI entries %s) fits neither its stock slot nor a stub'
                      % (o, va, size, ', '.join('%#x' % x for x in inside)))
+    # a stubbed function's symbol must BE the stock address, so every reference -- a call from the other layer,
+    # a pointer in our vector table or data -- resolves to the stub: rename the body in a copy of its object
+    stubdir = os.path.splitext(a.out_lk)[0] + '_abiobj'
+    os.makedirs(stubdir, exist_ok=True)
+    ren = {}
+    for k, (va, o, sym, area) in enumerate(stubs):
+        new = os.path.join(stubdir, '%08x_%s' % (va, os.path.basename(o)))
+        subprocess.run([a.objcopy, '--redefine-sym', '%s=%s__abi_body' % (sym, sym), o, new], check=True)
+        ren[o] = new
+        stubs[k] = (va, new, sym, area)
+    if ren:
+        fix = lambda o: ren.get(o, o)
+        for n in items: items[n] = [(s, al, fix(o), nm, c) for s, al, o, nm, c in items[n]]
+        bss = [(fix(o), nm) for o, nm in bss]; flasher = [(fix(o), nm) for o, nm in flasher]
+        pins = [(va, s, fix(o), nm) for va, s, o, nm in pins]
+    objlist = os.path.splitext(a.out_lk)[0] + '_objects.lst'
+    with open(objlist, 'w') as f:
+        for l in open(a.objects):
+            if l.strip(): f.write(ren.get(l.strip(), l.strip()) + '\n')
     if dups: print('duplicate claims (harvest pinned, the other placed as an ordinary function): ' + '; '.join(dups))
     if not flasher:
         sys.exit('in-place: no .flasher input section (the RAM flasher objects were not renamed): refusing to link')
@@ -166,14 +228,14 @@ def main():
     stub_s = os.path.splitext(a.out_lk)[0] + '_abistubs.s'
     with open(stub_s, 'w') as f:
         for va, o, sym, area in stubs:
-            f.write('\t.section .abistub_%08x,"ax"\n\t.globl _abi_stub_%08x\n_abi_stub_%08x:\n\tldi:32 #%s, r12\n\tjmp @r12\n'
-                    % (va, va, va, sym))
+            f.write('\t.section .abistub_%08x,"ax"\n\t.globl %s\n\t.globl _abi_stub_%08x\n%s:\n_abi_stub_%08x:\n\tldi:32 #%s__abi_body, r12\n\tjmp @r12\n'
+                    % (va, sym, va, sym, va, sym))
     stub_o = stub_s[:-2] + '.o'
     if stubs:
         subprocess.run([a.as_, '-o', stub_o, stub_s], check=True)
     used = [(va, size) for va, size, o, name in pins] + [(va, STUB) for va, *_ in stubs]
     for va, size in used:
-        if not any(x <= va and va + size - 1 <= y for x, y in free):
+        if not fits(va, size):
             sys.exit('in-place: no room for the ABI stub at %#x' % va)
     u = sorted(used)
     for (a0, s0), (a1, s1) in zip(u, u[1:]):
@@ -228,7 +290,7 @@ def main():
         if args[i] in ('-T', '-Ttext'): i += 2; continue
         if args[i] == '--section-start' and args[i + 1].startswith('SYSTRAP='): i += 2; continue
         keep.append(args[i]); i += 1
-    open(a.out_cmd, 'w').write(' '.join(['-T', os.path.abspath(a.out_lk), '--orphan-handling=warn'] + keep + ([stub_o] if stubs else []) + ['@' + os.path.abspath(a.objects)]) + '\n')
+    open(a.out_cmd, 'w').write(' '.join(['-T', os.path.abspath(a.out_lk), '--orphan-handling=warn'] + keep + ([stub_o] if stubs else []) + ['@' + os.path.abspath(objlist)]) + '\n')
     for n in per:
         tot = sum(h[1] - h[0] for h in per[n]); use = sum(x[0] for x in items[n])
         print('%-4s %4d holes %8d B, %5d sections %8d B (%.0f%%), %d holes used' % (n, len(per[n]), tot, len(items[n]), use, 100.0 * use / max(tot, 1), len({k[1] for k in placed if k[0] == n})))

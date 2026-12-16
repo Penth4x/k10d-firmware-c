@@ -20,8 +20,25 @@ def word(addr, n):
     for s in secs:
         if s[1] == 1 and s[3] <= addr and addr + n <= s[3] + s[5]: return img[s[4] + addr - s[3]: s[4] + addr - s[3] + n]
     return None
-bad = n = 0
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import gen_inplace_gnu_lk as G, inplace_main as IM
+fw = open(IM.FW, 'rb').read()
+rows = []
 for l in open(os.path.join(ROOT, 'docs', 'data', 'flash_abi.tsv')):
+    rows.append(l)
+for v, why in sorted(G.data_abi(fw).items()):
+    rows.append('data\tptr\tfunction\t%#x\t%s\t1\t-\n' % (v, why.replace(' ', '_')))
+bad = n = 0
+# the vector table (sector 0, TBR 0x10003C00): every entry that points into MAIN must equal stock's word, since
+# stock main or our main may be paired with either sector 0 (entries into sector 0 move together with their table)
+for i in range(0, 0x400, 4):
+    st = struct.unpack_from('>I', fw, 0x3C00 + i)[0]
+    if 0x10010000 <= st < 0x10800000 and not 0x100F0000 <= st < 0x10100000:
+        n += 1
+        w = word(0x10003C00 + i, 4)
+        if w is None or struct.unpack('>I', w)[0] != st:
+            bad += 1; print('BROKEN vector %#x: %s, stock %#x' % (0x10003C00 + i, w.hex() if w else 'missing', st))
+for l in rows:
     f = l.rstrip('\n').split('\t')
     if l.startswith('#') or len(f) < 5 or f[2] != 'function' or f[0] == f[1] or (f[0], f[1]) == ('boot', 'main'): continue
     va, name = int(f[3], 16), f[4]

@@ -50,7 +50,19 @@ def main():
     erased = 0
     for lo, hi in allholes:
         img[lo - BASE:hi - BASE] = b'\xff' * (hi - lo); erased += hi - lo
-    ok = [tuple(h) for h in allholes] + [(x, y + 1) for x, y in pins] + [(G.FLASHER_ROM, G.FLASHER_ROM + G.FLASHER_SLOT)]
+    # ABI pins and stubs (.abi_*, .abistub_*) sit at stock entry addresses, some in catalogue gaps rather than
+    # holes; the generator placed them clear of every fixed range -- re-check that here
+    import bisect
+    fixed = sorted((x, y + 1) for x, y in cuts)
+    fstart = [x for x, y in fixed]
+    abi = [(l, l + len(d)) for nm, l, d in loadable(elf) if nm.startswith(('.abi_', '.abistub_'))]
+    for x, y in abi:
+        k = bisect.bisect_right(fstart, y - 1) - 1          # the last fixed range starting before y
+        while k >= 0 and fixed[k][0] < y:
+            if fixed[k][1] > x: sys.exit('FATAL: ABI section [%#x,%#x) overlaps fixed range [%#x,%#x)' % (x, y) + fixed[k])
+            k -= 1
+            if k >= 0 and fixed[k][1] <= x and fixed[k][0] < x - 0x10000: break
+    ok = abi + [tuple(h) for h in allholes] + [(x, y + 1) for x, y in pins] + [(G.FLASHER_ROM, G.FLASHER_ROM + G.FLASHER_SLOT)]
     ok = [(x, y + 1) for x, y in IM.merge([(x, y - 1) for x, y in ok])]      # one range may span two areas (an ABI pin)
     def inside(lo, hi):
         return any(a <= lo and hi <= b for a, b in ok)
