@@ -22,8 +22,7 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
 
 {
   bool bVar1;
-  int extraout_r4;
-  int extraout_r4_00;
+  int iVar_cmd;
   uint32_t uVar2;
   uint32_t uVar3;
   uint32_t uVar4;
@@ -52,8 +51,8 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
       uVar4 = *(uint32_t *)((int)param_1 + 0x30);
       *piVar5 = *(uint32_t *)((int)param_1 + 0x34);
       piVar5[1] = uVar4;
-      write_two_stage_command(param_1,0,uVar2,uVar3,*piVar5,piVar5[1]);
-      if ((extraout_r4 != 2) && (extraout_r4 != 0)) {
+      iVar_cmd = write_two_stage_command(param_1,0,uVar2,uVar3,*piVar5,piVar5[1]);
+      if ((iVar_cmd != 2) && (iVar_cmd != 0)) {
         return 1;
       }
     }
@@ -71,8 +70,8 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
         uVar4 = *(uint32_t *)((int)param_1 + 0x30);
         *piVar5 = *(uint32_t *)((int)param_1 + 0x34);
         piVar5[1] = uVar4;
-        write_two_stage_command(param_1,0,uVar2,uVar3,*piVar5,piVar5[1]);
-        if ((extraout_r4_00 != 2) && (extraout_r4_00 != 0)) {
+        iVar_cmd = write_two_stage_command(param_1,0,uVar2,uVar3,*piVar5,piVar5[1]);
+        if ((iVar_cmd != 2) && (iVar_cmd != 0)) {
           return 1;
         }
       }

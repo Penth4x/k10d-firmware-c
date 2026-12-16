@@ -44,8 +44,6 @@ int write_data_block_to_device(char *param_1,uint param_2)
   int iVar2;
   uint uVar3;
   int iVar4;
-  int extraout_r4;
-  int extraout_r4_00;
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
@@ -162,8 +160,8 @@ int write_data_block_to_device(char *param_1,uint param_2)
           }
           iVar2 = iStack_38;
           if (((iVar4 == 0) || (iVar2 = iVar4, iVar4 == -0x1c)) &&
-             (iStack_38 = iVar2, lens_fw_update_step_1053db22((int)_cfg_20.pvStack_20), iVar2 = extraout_r4,
-             extraout_r4 == 0)) {
+             (iStack_38 = iVar2, iVar2 = lens_fw_update_step_1053db22((int)_cfg_20.pvStack_20),
+             iVar2 == 0)) {
             call_single_helper_1047f97e((uint32_t)(&_cfg_a8.iStack_a8));
             _cfg_e4.uStack_ce = (ushort)(_cfg_a8.iStack_a8 / 2) | (ushort)(_cfg_a8.iStack_a4 << 5) |
                         (ushort)(_cfg_a8.iStack_a0 << 0xb);
@@ -212,8 +210,7 @@ int write_data_block_to_device(char *param_1,uint param_2)
                   if (uStack_50 == 0) {
 code_r0x10541a12:
                     if (iVar2 == 0) {
-                      lens_fw_update_step_1053db22((int)_cfg_20.pvStack_20);
-                      iVar2 = extraout_r4_00;
+                      iVar2 = lens_fw_update_step_1053db22((int)_cfg_20.pvStack_20);
                       goto code_r0x10541a2e;
                     }
                   }

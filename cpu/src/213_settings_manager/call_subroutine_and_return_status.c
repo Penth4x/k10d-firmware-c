@@ -17,11 +17,9 @@
 uint32_t call_subroutine_and_return_status(void *param_1,uint32_t param_2)
 
 {
-  int extraout_r4;
   uint32_t uVar1;
   
-  select_lens_fw_update_entry(*(uint32_t **)((int)param_1 + 0xc),param_2);
-  if (extraout_r4 == 0) {
+  if (select_lens_fw_update_entry(*(uint32_t **)((int)param_1 + 0xc),param_2) == 0) {
     call_with_offset_c_field_104af9be((int)param_1);
     uVar1 = 3;
   }

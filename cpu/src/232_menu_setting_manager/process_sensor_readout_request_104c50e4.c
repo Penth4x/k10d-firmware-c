@@ -26,7 +26,6 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
   int iVar2;
   uint uVar3;
   int extraout_r4;
-  int extraout_r4_00;
   int iVar5;
   uint32_t uVar6;
   uintptr_t sp;
@@ -86,8 +85,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
         uVar3 = get_aligned_next_pointer((int)param_2);
         uVar1 = FUN_104bcd52((int *)(param_2));
         *puVar7 = *(uint32_t *)((int)param_2 + 0x3c);
-        extraout_r4 = init_buffer_and_dispatch(iVar2,iVar5,uVar3,uVar1,*puVar7);
-        iVar5 = extraout_r4_00;
+        iVar5 = init_buffer_and_dispatch(iVar2,iVar5,uVar3,uVar1,*puVar7);
       }
       if (((iVar5 == 0) && (iVar2 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48)), iVar2 == 0)) &&
          (iVar2 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)) {

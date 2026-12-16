@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void pack_and_call_helper(int *param_1,uint8_t param_2,uint8_t param_3,uint8_t param_4,
+int pack_and_call_helper(int *param_1,uint8_t param_2,uint8_t param_3,uint8_t param_4,
                  uint8_t param_5)
 
 {
@@ -29,6 +29,5 @@ void pack_and_call_helper(int *param_1,uint8_t param_2,uint8_t param_3,uint8_t p
   _cfg_c.uStack_c = param_2;
   _cfg_c.uStack_b = param_3;
   _cfg_c.uStack_a = param_4;
-  issue_indexed_command_and_wait(param_1,param_1 + 1,0x2d,&_cfg_c.uStack_c,0);
-  return;
+  return issue_indexed_command_and_wait(param_1,param_1 + 1,0x2d,&_cfg_c.uStack_c,0);
 }

@@ -17,12 +17,10 @@
 int try_primary_then_fallback_loader(void *param_1)
 
 {
-  int extraout_r4;
   int iVar1;
   
-  lens_fw_update_step_1053db22((int)param_1);
-  iVar1 = extraout_r4;
-  if (extraout_r4 == 0) {
+  iVar1 = lens_fw_update_step_1053db22((int)param_1);
+  if (iVar1 == 0) {
     iVar1 = process_unhandled_list_entries(param_1);
   }
   return iVar1;

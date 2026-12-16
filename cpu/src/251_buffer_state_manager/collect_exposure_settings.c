@@ -25,7 +25,6 @@ uint32_t collect_exposure_settings(void)
   uint32_t uVar5;
   uint32_t uVar6;
   uint32_t uVar7;
-  uint32_t extraout_r4;
   int iVar8;
   void *pvVar9;
   uintptr_t sp;
@@ -75,6 +74,5 @@ uint32_t collect_exposure_settings(void)
   puVar10[3] = (char)uVar5;
   puVar10[7] = (char)uVar6;
   puVar10[0xb] = (char)uVar7;
-  call_helper_and_notify_result(&frame_.uStack_9,iVar1,iVar3,uVar4,puVar10[3],puVar10[7],puVar10[0xb]);
-  return extraout_r4;
+  return call_helper_and_notify_result(&frame_.uStack_9,iVar1,iVar3,uVar4,puVar10[3],puVar10[7],puVar10[0xb]);
 }

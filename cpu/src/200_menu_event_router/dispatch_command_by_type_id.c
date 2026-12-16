@@ -57,7 +57,6 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
   uint32_t uVar8;
   uint32_t uVar9;
   uint32_t uVar10;
-  int extraout_r4;
   uint32_t uVar11;
   uint uVar12;
   uint uVar13;
@@ -199,8 +198,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uVar10 = read_struct_field_at_index_1046c7ca(param_3,3);
     piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
     puVar18[3] = (char)uVar10;
-    pack_and_call_helper(piVar16,(char)uVar11,(char)uVar8,(char)uVar9,puVar18[3]);
-    if (extraout_r4 == 0) {
+    if (pack_and_call_helper(piVar16,(char)uVar11,(char)uVar8,(char)uVar9,puVar18[3]) == 0) {
       uStack_f8 = 0x82;
     }
     else {

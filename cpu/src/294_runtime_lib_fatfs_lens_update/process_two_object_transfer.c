@@ -46,7 +46,6 @@ int process_two_object_transfer(char *param_1)
   uint *puVar3;
   void *pvVar4;
   int iVar5;
-  int extraout_r4;
   uintptr_t sp;
   int *piVar6;
   uint32_t in_stack_00000010;
@@ -175,7 +174,7 @@ joined_r0x10543da6:
     if (_cfg_bc.uStack_ac != 0) {
       *piVar6 = (int)&_cfg_28.uStack_20;
       iVar5 = transfer_data_blocks_with_checksum((int)_cfg_18.pvStack_18,_cfg_bc.uStack_b0,uVar2,pvVar4,(int *)*piVar6);
-      if ((iVar5 != 0) || (lens_fw_update_step_1053db22((int)_cfg_18.pvStack_14), iVar5 = extraout_r4, extraout_r4 != 0))
+      if ((iVar5 != 0) || (iVar5 = lens_fw_update_step_1053db22((int)_cfg_18.pvStack_14), iVar5 != 0))
       goto LAB_10543eee;
     }
     uStack_2c = uStack_7c;

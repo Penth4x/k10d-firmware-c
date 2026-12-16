@@ -22,7 +22,6 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
   int iVar1;
   uint uVar2;
   int extraout_r4;
-  int extraout_r4_00;
   uint uVar3;
   uint uVar4;
   int iVar5;
@@ -104,7 +103,7 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
       uVar2 = *param_2;
       *puVar7 = 0;
       puVar7[1] = (uint)&frame_.uStack_c;
-      compute_lens_fw_block_offset_10542e98(in_stack_00000010,uVar2,iVar6,uVar4,*puVar7,puVar7[1]);
+      iVar5 = compute_lens_fw_block_offset_10542e98(in_stack_00000010,uVar2,iVar6,uVar4,*puVar7,puVar7[1]);
       uVar4 = uVar4 - frame_.uStack_c;
       iVar6 = iVar6 + frame_.uStack_c;
       if (frame_.uStack_c != 0) {
@@ -115,8 +114,7 @@ int transfer_buffer_in_chunks_10542f3e(uint32_t param_1,uint *param_2)
         }
         *in_stack_00000018 = *param_2 + frame_.uStack_10;
       }
-      iVar5 = extraout_r4_00;
-      if ((extraout_r4_00 < 0) || (uVar4 != 0)) break;
+      if ((iVar5 < 0) || (uVar4 != 0)) break;
     }
     else {
       iVar5 = compute_lens_fw_offset((void *)(in_stack_00000010),(void *)(iVar6),(int *)(param_2),(uint *)(&frame_.uStack_c));

@@ -22,13 +22,6 @@ uint dispatch_event_by_type_104b4d1c(int param_1,uint32_t param_2,uint32_t param
   int iVar1;
   uint uVar2;
   bool bVar3;
-  uint extraout_r4;
-  uint extraout_r4_00;
-  uint extraout_r4_01;
-  uint extraout_r4_02;
-  uint extraout_r4_03;
-  uint extraout_r4_04;
-  uint extraout_r4_05;
   int *piVar4;
   uintptr_t sp;
   /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
@@ -58,8 +51,7 @@ uint dispatch_event_by_type_104b4d1c(int param_1,uint32_t param_2,uint32_t param
       uVar2 = (uint)bVar3;
       break;
     case 5:
-      forward_param_to_callee_104b4ebe(param_1,frame_.auStack_5c);
-      uVar2 = extraout_r4;
+      uVar2 = forward_param_to_callee_104b4ebe(param_1,frame_.auStack_5c);
       break;
     case 6:
       uVar2 = call_subroutine_on_offset_0x5c(param_1);
@@ -77,8 +69,7 @@ uint dispatch_event_by_type_104b4d1c(int param_1,uint32_t param_2,uint32_t param
       uVar2 = call_subroutine_with_offset_5c_104b4f40(param_1,(uint)frame_.auStack_5c);
       break;
     case 0xb:
-      call_helper_with_offset_5c_104b4f54(param_1,frame_.auStack_5c);
-      uVar2 = extraout_r4_00;
+      uVar2 = call_helper_with_offset_5c_104b4f54(param_1,frame_.auStack_5c);
       break;
     case 0xc:
       uVar2 = call_subroutine_with_offset_5c_104b4f66(param_1,frame_.auStack_5c);
@@ -87,24 +78,19 @@ uint dispatch_event_by_type_104b4d1c(int param_1,uint32_t param_2,uint32_t param
       uVar2 = check_and_process_field_5c(param_1,frame_.auStack_5c);
       break;
     case 0xe:
-      forward_field_5c_to_helper_104b4faa(param_1,(uint)frame_.auStack_5c);
-      uVar2 = extraout_r4_01;
+      uVar2 = forward_field_5c_to_helper_104b4faa(param_1,(uint)frame_.auStack_5c);
       break;
     case 0xf:
-      call_subroutine_on_field_5c(param_1);
-      uVar2 = extraout_r4_02;
+      uVar2 = call_subroutine_on_field_5c(param_1);
       break;
     case 0x10:
-      call_subroutine_with_offset_5c_104b4fce(param_1,frame_.auStack_5c);
-      uVar2 = extraout_r4_03;
+      uVar2 = call_subroutine_with_offset_5c_104b4fce(param_1,frame_.auStack_5c);
       break;
     case 0x11:
-      call_helper_with_struct_field_104b4fe0(param_1,frame_.auStack_5c);
-      uVar2 = extraout_r4_04;
+      uVar2 = call_helper_with_struct_field_104b4fe0(param_1,frame_.auStack_5c);
       break;
     case 0x12:
-      call_helper_with_offset_5c_104b4ff2(param_1,frame_.auStack_5c);
-      uVar2 = extraout_r4_05;
+      uVar2 = call_helper_with_offset_5c_104b4ff2(param_1,frame_.auStack_5c);
       break;
     case 0x13:
       uVar2 = call_subroutine_with_offset_5c_104b5004(param_1,(uint)frame_.auStack_5c);

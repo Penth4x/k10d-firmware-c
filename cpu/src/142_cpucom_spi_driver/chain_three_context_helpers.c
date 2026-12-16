@@ -18,12 +18,12 @@
 uint chain_three_context_helpers(int *param_1)
 
 {
-  uint extraout_r4;
+  uint uVar0;
   int iVar1;
   uint uVar2;
   
-  run_three_step_operation_10464c4c(param_1);
+  uVar0 = run_three_step_operation_10464c4c(param_1);
   iVar1 = run_three_step_operation_10464bee(param_1);
-  uVar2 = pack_two_word_value_10465232(param_1,extraout_r4,iVar1);
+  uVar2 = pack_two_word_value_10465232(param_1,uVar0,iVar1);
   return uVar2;
 }

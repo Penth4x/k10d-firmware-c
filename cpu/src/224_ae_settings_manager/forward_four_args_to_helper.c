@@ -16,8 +16,5 @@
 uint32_t forward_four_args_to_helper(int r4_in,int r5_in,uint r6_in,int *r7_in)
 
 {
-  uint32_t extraout_r4;
-  
-  init_event_handler_context(r4_in,r5_in,r6_in,r7_in);
-  return extraout_r4;
+  return init_event_handler_context(r4_in,r5_in,r6_in,r7_in);
 }

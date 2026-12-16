@@ -23,7 +23,7 @@ uint32_t process_object_state_transition_1040a96a(void *param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  int extraout_r4;
+  int iVar_cmd;
   uint32_t uVar3;
   uint32_t uVar4;
   uintptr_t sp;
@@ -45,8 +45,8 @@ uint32_t process_object_state_transition_1040a96a(void *param_1)
         uVar4 = *(uint32_t *)((int)param_1 + 0x30);
         *puVar5 = *(uint32_t *)((int)param_1 + 0x34);
         puVar5[1] = uVar4;
-        write_two_stage_command(param_1,0,uVar2,uVar3,*puVar5,puVar5[1]);
-        if ((extraout_r4 == 2) || (extraout_r4 == 0)) {
+        iVar_cmd = write_two_stage_command(param_1,0,uVar2,uVar3,*puVar5,puVar5[1]);
+        if ((iVar_cmd == 2) || (iVar_cmd == 0)) {
           uVar2 = poll_until_two_shorts_change(param_1);
         }
         else {

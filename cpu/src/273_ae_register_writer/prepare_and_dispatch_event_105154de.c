@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void prepare_and_dispatch_event_105154de(int param_1,int param_2,int param_3,uint8_t param_4,uint param_5)
+uint prepare_and_dispatch_event_105154de(int param_1,int param_2,int param_3,uint8_t param_4,uint param_5)
 
 {
   uint uVar1;
@@ -33,7 +33,6 @@ void prepare_and_dispatch_event_105154de(int param_1,int param_2,int param_3,uin
   *(uint8_t *)((int)puVar3 + 7) = param_4;
   *(bool *)((int)puVar3 + 0xb) = param_5 != 0;
   puVar3[3] = param_5;
-  compute_clamped_division_value(uVar1,param_2,param_3,uVar2,*puVar3,*(char *)((int)puVar3 + 7),
+  return compute_clamped_division_value(uVar1,param_2,param_3,uVar2,*puVar3,*(char *)((int)puVar3 + 7),
                *(char *)((int)puVar3 + 0xb),puVar3[3]);
-  return;
 }

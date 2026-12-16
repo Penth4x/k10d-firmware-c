@@ -16,14 +16,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void run_three_step_operation_10464c4c(int *param_1)
+uint run_three_step_operation_10464c4c(int *param_1)
 
 {
-  ushort extraout_r4;
+  ushort uVar0;
   uint32_t uVar1;
   
-  invoke_virtual_slot_11_10464c2e(param_1);
+  uVar0 = (ushort)invoke_virtual_slot_11_10464c2e(param_1);
   uVar1 = invoke_virtual_slot_11_10464c10(param_1);
-  pack_two_byte_value_10465228(param_1,extraout_r4,(short)uVar1);
-  return;
+  return (uint)pack_two_byte_value_10465228(param_1,uVar0,(short)uVar1);
 }

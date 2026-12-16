@@ -14,9 +14,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_on_field_5c(int param_1)
+uint call_subroutine_on_field_5c(int param_1)
 
 {
-  pop_next_line_from_buffer(*(uint32_t *)(param_1 + 0x5c));
-  return;
+  return (uint)pop_next_line_from_buffer(*(uint32_t *)(param_1 + 0x5c));
 }

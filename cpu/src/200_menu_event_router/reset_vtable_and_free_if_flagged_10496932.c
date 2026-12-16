@@ -9,11 +9,9 @@
 uint32_t * reset_vtable_and_free_if_flagged_10496932(uint32_t *param_1,uint param_2)
 
 {
-  uint32_t *extraout_r4;
   
   if ((param_1 != (uint32_t *)0x0) && (*param_1 = (uint32_t)&DAT_105b5264/*ROM*/, (param_2 & 1) != 0)) {
     heap_free((void *)param_1);
-    param_1 = extraout_r4;
   }
   return param_1;
 }

@@ -13,7 +13,6 @@ int calculate_lens_fw_transfer_bounds(void *param_1,int *param_2,int *param_3)
   uint uVar2;
   int extraout_r4;
   uint uVar3;
-  int extraout_r4_00;
   uint uVar4;
   uint uVar5;
   int iVar6;
@@ -28,9 +27,8 @@ int calculate_lens_fw_transfer_bounds(void *param_1,int *param_2,int *param_3)
   uVar2 = param_3[2];
   if (uVar2 == 0) {
     if (uVar5 < uVar3) {
-      extraout_r4 = compute_lens_fw_block_offset_10542e98((int)param_1,*param_2,*param_3,uVar5,0,(int)&uStack_c);
+      iStack_10 = compute_lens_fw_block_offset_10542e98((int)param_1,*param_2,*param_3,uVar5,0,(int)&uStack_c);
       iVar6 = uVar5 - uStack_c;
-      iStack_10 = extraout_r4_00;
       if (uStack_c != 0) {
         uVar3 = unsigned_divide(uStack_c,uVar1);
         uVar1 = compute_modulo_10544c28(uStack_c,uVar1);

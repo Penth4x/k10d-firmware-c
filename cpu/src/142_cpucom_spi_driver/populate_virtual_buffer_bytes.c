@@ -19,7 +19,6 @@
 uint32_t populate_virtual_buffer_bytes(int *param_1)
 
 {
-  uint8_t extraout_var;
   uint8_t *puVar1;
   uint16_t uVar2;
   uint8_t uVar3;
@@ -36,8 +35,7 @@ uint32_t populate_virtual_buffer_bytes(int *param_1)
   *puVar1 = (char)((ushort)uVar2 >> 8);
   uVar2 = return_global_word_104592ce();
   puVar1[1] = (char)uVar2;
-  return_global_word_104592d8((uint32_t)(&uStack_9));
-  puVar1[2] = extraout_var;
+  puVar1[2] = (uint8_t)return_global_word_104592d8((uint32_t)(&uStack_9));
   uVar3 = return_global_word_104592d8((uint32_t)(&uStack_9));
   puVar1[3] = uVar3;
   cVar4 = get_ram_byte_at_10000068((uint32_t)(&uStack_9));

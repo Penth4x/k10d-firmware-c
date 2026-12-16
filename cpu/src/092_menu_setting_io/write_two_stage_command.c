@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_stage_command(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+int write_two_stage_command(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5,uint32_t param_6)
 
 {
@@ -30,7 +30,7 @@ void write_two_stage_command(void *param_1,uint32_t param_2,uint32_t param_3,uin
   if (iVar1 == 0) {
     *puVar2 = param_5;
     puVar2[1] = param_6;
-    retry_operation_five_times_1040ab6e(param_1,2,param_3,param_4,*puVar2,puVar2[1]);
+    iVar1 = retry_operation_five_times_1040ab6e(param_1,2,param_3,param_4,*puVar2,puVar2[1]);
   }
-  return;
+  return iVar1;
 }

@@ -18,12 +18,12 @@
 uint run_three_step_operation_10464bee(int *param_1)
 
 {
-  ushort extraout_r4;
+  ushort uVar0;
   uint32_t uVar1;
   ushort uVar2;
   
-  invoke_virtual_slot_11_with_0xff(param_1);
+  uVar0 = (ushort)invoke_virtual_slot_11_with_0xff(param_1);
   uVar1 = invoke_virtual_slot_11_10464bb2(param_1);
-  uVar2 = pack_two_byte_value_10465228(param_1,extraout_r4,(short)uVar1);
+  uVar2 = pack_two_byte_value_10465228(param_1,uVar0,(short)uVar1);
   return (uint)uVar2;
 }

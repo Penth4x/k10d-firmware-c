@@ -12,7 +12,6 @@ cls_10599c24 * dispatch_event_by_type_and_code_1040b634(cls_10599c24 *param_1,in
 
 {
   uint uVar1;
-  cls_10599c24 *extraout_r4;
   uint32_t uVar2;
   
   if (*param_2 == 4) {
@@ -34,8 +33,7 @@ cls_10599c24 * dispatch_event_by_type_and_code_1040b634(cls_10599c24 *param_1,in
         }
       }
     }
-    forward_param_to_global_offset(param_1,uVar2);
-    param_1 = extraout_r4;
+    param_1 = (cls_10599c24 *)forward_param_to_global_offset(param_1,uVar2);
   }
   return param_1;
 }

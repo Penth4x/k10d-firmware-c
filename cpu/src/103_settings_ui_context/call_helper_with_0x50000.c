@@ -15,9 +15,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_with_0x50000(uint32_t param_1,uint32_t param_2)
+uint32_t call_helper_with_0x50000(uint32_t param_1,uint32_t param_2)
 
 {
-  invoke_virtual_method_on_object_10427056(param_1,0x50000,param_2);
-  return;
+  return invoke_virtual_method_on_object_10427056(param_1,0x50000,param_2);
 }

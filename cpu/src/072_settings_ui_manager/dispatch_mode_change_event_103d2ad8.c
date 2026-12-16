@@ -23,7 +23,6 @@ cls_105960c0 * dispatch_mode_change_event_103d2ad8(cls_105960c0 *param_1,int par
 
 {
   int iVar1;
-  int extraout_r4;
   int iVar2;
   cls_105960c0 *pcVar3;
   
@@ -33,8 +32,7 @@ cls_105960c0 * dispatch_mode_change_event_103d2ad8(cls_105960c0 *param_1,int par
     if (param_1->field_0x18 == 0x193000e) {
       iVar1 = get_or_init_singleton_104aa272();
       iVar1 = *(int *)(iVar1 + 8);
-      send_command_and_wait_ack(iVar1);
-      if (extraout_r4 != 0) {
+      if (send_command_and_wait_ack(iVar1) != 0) {
         iVar2 = query_class_state_value_104aa82c(iVar1);
         if ((iVar2 == 4) || (iVar1 = dispatch_class_state_two_or_three(iVar1), iVar1 == 4)) {
           iVar1 = get_or_create_singleton_object_1050b118();

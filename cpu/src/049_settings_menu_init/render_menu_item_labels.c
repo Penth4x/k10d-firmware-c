@@ -23,7 +23,7 @@ void render_menu_item_labels(void *param_1)
   int iVar1;
   int iVar2;
   byte *pbVar3;
-  uint32_t extraout_r4;
+  uint32_t uVar_setting;
   uint32_t uVar4;
   void *pvVar5;
   void *pvVar6;
@@ -86,13 +86,13 @@ void render_menu_item_labels(void *param_1)
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   iVar1 = *(int *)((int)param_1 + 0x28);
   uVar7 = get_setting_by_mode_flag_104f07f4(iVar1);
-  read_setting_by_index(iVar1,uVar7);
+  uVar_setting = read_setting_by_index(iVar1,uVar7);
   iVar1 = *(int *)((int)param_1 + 0x28);
   uVar7 = get_setting_by_mode_flag_104f07f4(iVar1);
   uVar4 = get_setting_by_index_and_mode(iVar1,uVar7);
   pvVar5 = (void *)menu_item_register(iVar8,0x20a004c);
   pvVar6 = (void *)menu_item_register(iVar8,0x20a004d);
-  switch(extraout_r4) {
+  switch(uVar_setting) {
   case 0:
     pbVar3 = &DAT_10565dc0/*ROM*/;
     break;

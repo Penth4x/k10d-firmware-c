@@ -23,7 +23,6 @@ cls_10557ecc * dispatch_mode_four_event_1036dd1a(cls_10557ecc *param_1,int *para
 {
   int iVar1;
   uint uVar2;
-  cls_10557ecc *extraout_r4;
   uint32_t uVar3;
   
   iVar1 = *param_2;
@@ -45,8 +44,7 @@ cls_10557ecc * dispatch_mode_four_event_1036dd1a(cls_10557ecc *param_1,int *para
         }
       }
     }
-    forward_param_to_global_offset(param_1,uVar3);
-    param_1 = extraout_r4;
+    param_1 = (cls_10557ecc *)forward_param_to_global_offset(param_1,uVar3);
   }
   return param_1;
 }
