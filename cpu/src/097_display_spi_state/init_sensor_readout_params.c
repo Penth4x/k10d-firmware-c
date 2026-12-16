@@ -34,7 +34,7 @@ void init_sensor_readout_params(int param_1)
   iVar1 = sr_driver_singleton();
   module_array_getter(*(void **)(iVar1 + 4),5);
   uVar2 = FUN_10435ec2();
-  uVar4 = ((uint16_t (*)())FUN_10435d02)();
+  uVar4 = FUN_10435d02((int)uVar2);
   *(uint16_t *)(param_1 + 0x7e) = uVar4;
   uVar4 = FUN_10435d08((int)(uVar2));
   *(uint16_t *)(param_1 + 0x80) = uVar4;

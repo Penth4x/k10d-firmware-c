@@ -27,8 +27,7 @@ void check_mode_transition_preconditions(int param_1,uint32_t param_2)
   int *piVar4;
   
   if (*(char *)(param_1 + 0x1522) == '\0') {
-    test_mode_config_singleton();
-    iVar1 = ((uint8_t (*)())FUN_1052482c)();
+    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
     if (iVar1 == 0) {
       return;
     }
@@ -55,8 +54,7 @@ void check_mode_transition_preconditions(int param_1,uint32_t param_2)
     }
   }
   else {
-    test_mode_config_singleton();
-    iVar1 = ((uint8_t (*)())FUN_1052482c)();
+    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
     if (iVar1 == 0) {
       return;
     }

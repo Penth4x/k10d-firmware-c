@@ -74,8 +74,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   if (iVar8 != 10) {
     iVar12 = iVar7;
   }
-  test_mode_config_singleton();
-  iVar7 = ((uint8_t (*)())FUN_1052482c)();
+  iVar7 = FUN_1052482c((int)test_mode_config_singleton());
   if (iVar7 != 0) {
     iVar9 = 2;
   }

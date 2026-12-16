@@ -47,8 +47,7 @@ void send_exposure_timer_command(int param_1)
   update_camera_state_flags(pvVar1,0x19,uVar4);
   if (*(char *)(param_1 + 0x1520) != '\0') {
     uVar2 = test_mode_config_singleton();
-    test_mode_config_singleton();
-    uVar3 = ((uint8_t (*)())FUN_1052482c)();
+    uVar3 = FUN_1052482c((int)test_mode_config_singleton());
     apply_setting_pair_to_target(uVar2,uVar3,0);
     *(uint8_t *)(param_1 + 0x1520) = 0;
   }
