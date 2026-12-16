@@ -23,7 +23,7 @@ void iterate_and_call_virtual_method(cls_105b4dac *param_1,int param_2)
   int iVar1;
   int *piVar2;
   
-  iVar1 = (*(code *)match_obj_by_field4_10493dc4)();
+  iVar1 = match_obj_by_field4_10493dc4((int)param_1, param_2);
   if (((iVar1 == 0) && (iVar1 = (uint32_t)(iterate_virtual_handlers((cls_105b48dc *)param_1,param_2)), iVar1 == 0)) &&
      (piVar2 = *(int **)&param_1->field_0x48, (uint32_t)(piVar2) != param_1->field_0x4c)) {
     do {

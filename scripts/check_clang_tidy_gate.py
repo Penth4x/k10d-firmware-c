@@ -23,6 +23,8 @@ ENFORCED_CHECKS = [
     "bugprone-infinite-loop",
     "bugprone-chained-comparison",
     "clang-analyzer-core.uninitialized.UndefReturn",
+    "clang-analyzer-core.CallAndMessage",
+    "clang-analyzer-core.NullPointerArithm",
 ]
 
 DIAG_RE = re.compile(

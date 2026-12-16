@@ -22,26 +22,21 @@ void write_two_config_blocks_10469cf0(void *param_1,int param_2)
   uint uVar1;
   uint uVar2;
   byte *pbVar3;
-  uintptr_t sp;
-  uint8_t *puVar4;
-  uint8_t *puVar5;
-  uint8_t auStackY_14[4];   /* grown: written through an alias up to +4 */
+  uint16_t u5;
   
-  puVar5 = auStackY_14;
-  puVar4 = auStackY_14;
   uVar2 = (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1);
   if (param_2 == 1) {
     forward_params_to_helper_1046a5be(param_1,(uint)*(ushort *)((int)param_1 + 0x262),uVar2,&DAT_105a8410/*ROM*/,4);
     uVar1 = (uint)(ushort)(*(short *)((int)param_1 + 0x262) + 1);
     uVar2 = (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1);
     pbVar3 = &DAT_105a8428/*ROM*/;
-    *(uint16_t *)(puVar4 + 2) = 4;
-    puVar5 = puVar4;
+    u5 = 4;
   }
   else {
     pbVar3 = &DAT_105a8434/*ROM*/;
     uVar1 = 9;
+    u5 = 7; /* stock 0x10469d48: ldi:8 0x7,r0; sth r0,@(r13,r15) */
   }
-  forward_params_to_helper_1046a5be(param_1,uVar1,uVar2,pbVar3,*(uint16_t *)(puVar5 + 2));
+  forward_params_to_helper_1046a5be(param_1,uVar1,uVar2,pbVar3,u5);
   return;
 }

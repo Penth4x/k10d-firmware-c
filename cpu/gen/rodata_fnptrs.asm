@@ -11099,36 +11099,6 @@
 	.DATA.L	_cls_105b8354_delete
 	.SECTION	FP_105b8510, CONST, LOCATE=0x105b8510
 	.DATA.L	_set_flag_at_offset_100_104b49da
-	.SECTION	FP_105b8540, CONST, LOCATE=0x105b8540
-	.DATA.L	_trampoline_to_handler
-	.SECTION	FP_105b8544, CONST, LOCATE=0x105b8544
-	.DATA.L	_call_single_helper_104b4dac
-	.SECTION	FP_105b8548, CONST, LOCATE=0x105b8548
-	.DATA.L	_call_single_helper_104b4db4
-	.SECTION	FP_105b854c, CONST, LOCATE=0x105b854c
-	.DATA.L	_call_single_helper_with_two_args_104b4dbc
-	.SECTION	FP_105b8550, CONST, LOCATE=0x105b8550
-	.DATA.L	_call_single_helper_104b4dc4
-	.SECTION	FP_105b8554, CONST, LOCATE=0x105b8554
-	.DATA.L	_call_single_helper_104b4dcc
-	.SECTION	FP_105b8558, CONST, LOCATE=0x105b8558
-	.DATA.L	_call_single_helper_104b4dd2
-	.SECTION	FP_105b855c, CONST, LOCATE=0x105b855c
-	.DATA.L	_call_single_helper_104b4dda
-	.SECTION	FP_105b8560, CONST, LOCATE=0x105b8560
-	.DATA.L	_call_single_helper_104b4de2
-	.SECTION	FP_105b8564, CONST, LOCATE=0x105b8564
-	.DATA.L	_call_single_helper_104b4dea
-	.SECTION	FP_105b8568, CONST, LOCATE=0x105b8568
-	.DATA.L	_call_single_helper_104b4df2
-	.SECTION	FP_105b856c, CONST, LOCATE=0x105b856c
-	.DATA.L	_call_single_helper_104b4dfa
-	.SECTION	FP_105b8570, CONST, LOCATE=0x105b8570
-	.DATA.L	_call_single_helper_104b4e02
-	.SECTION	FP_105b8574, CONST, LOCATE=0x105b8574
-	.DATA.L	_call_single_helper_104b4e0a
-	.SECTION	FP_105b8578, CONST, LOCATE=0x105b8578
-	.DATA.L	_call_single_helper_104b4e12
 	.SECTION	FP_105b8ab8, CONST, LOCATE=0x105b8ab8
 	.DATA.L	_copy_stack_bytes_to_buffer
 	.SECTION	FP_105b8ac0, CONST, LOCATE=0x105b8ac0

@@ -38,17 +38,14 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   param_1->field_0x14 = (uintptr_t)((void *)piVar1);
   (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
   puVar2 = (void *)heap_alloc((void *)8);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d4ce8_new(puVar2);
-  }
   param_1->field_0x28 = (uintptr_t)(puVar2);
-  iVar3 = get_cls_105a7db4_singleton();
-  *(uint32_t *)((char*)puVar2 + 4) = *(uint32_t *)(iVar3 + 8);
-  iVar3 = *(int *)param_1->field_0x28;
-  (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x28 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d4ce8_new(puVar2);
+    iVar3 = get_cls_105a7db4_singleton();
+    *(uint32_t *)((char*)puVar2 + 4) = *(uint32_t *)(iVar3 + 8);
+    iVar3 = *(int *)param_1->field_0x28;
+    (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x28 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+  }
   iVar3 = heap_alloc((void *)0x24);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -76,75 +73,57 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   piVar1 = (int *)get_or_create_sram_object_104ecffc();
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,param_2);
   puVar2 = (void *)heap_alloc((void *)0x2c);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105c2e20_new(puVar2);
-  }
   param_1->field_0x8 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0xc) = (void *)((uintptr_t)(param_1->field_0x14));
-  iVar3 = *(int *)param_1->field_0x8;
-  (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+  if (puVar2 != (void *)0x0) {
+    cls_105c2e20_new(puVar2);
+    *(void **)((char*)puVar2 + 0xc) = (void *)((uintptr_t)(param_1->field_0x14));
+    iVar3 = *(int *)param_1->field_0x8;
+    (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+  }
   puVar2 = (void *)heap_alloc((void *)0x30);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105c3a34_new(puVar2);
-  }
   param_1->field_0x10 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x14) = (void *)((uintptr_t)(param_1->field_0x14));
-  iVar3 = *(int *)param_1->field_0x10;
-  (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x10 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+  if (puVar2 != (void *)0x0) {
+    cls_105c3a34_new(puVar2);
+    *(void **)((char*)puVar2 + 0x14) = (void *)((uintptr_t)(param_1->field_0x14));
+    iVar3 = *(int *)param_1->field_0x10;
+    (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x10 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+  }
   puVar2 = (void *)heap_alloc((void *)0x90);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d48e4_new(puVar2);
-  }
   param_1->field_0x1c = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x18) = (void *)((uintptr_t)(param_1->field_0x14));
-  iVar3 = *(int *)param_1->field_0x1c;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x1c + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d48e4_new(puVar2);
+    *(void **)((char*)puVar2 + 0x18) = (void *)((uintptr_t)(param_1->field_0x14));
+    iVar3 = *(int *)param_1->field_0x1c;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x1c + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   puVar2 = (void *)heap_alloc((void *)0x44);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d4c70_new(puVar2);
-  }
   param_1->field_0x24 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x18) = (void *)((uintptr_t)(param_1->field_0x14));
-  iVar3 = *(int *)param_1->field_0x24;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x24 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d4c70_new(puVar2);
+    *(void **)((char*)puVar2 + 0x18) = (void *)((uintptr_t)(param_1->field_0x14));
+    iVar3 = *(int *)param_1->field_0x24;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x24 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   puVar2 = (void *)heap_alloc((void *)0x2c);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d4d10_new(puVar2);
-  }
   param_1->field_0x2c = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x10) = (void *)((uintptr_t)(param_1->field_0x14));
-  iVar3 = *(int *)param_1->field_0x2c;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d4d10_new(puVar2);
+    *(void **)((char*)puVar2 + 0x10) = (void *)((uintptr_t)(param_1->field_0x14));
+    iVar3 = *(int *)param_1->field_0x2c;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   puVar2 = (void *)heap_alloc((void *)0x44);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d4d68_new(puVar2);
-  }
   param_1->field_0x30 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x10) = (void *)((uintptr_t)(param_1->field_0x14));
-  iVar3 = *(int *)param_1->field_0x30;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d4d68_new(puVar2);
+    *(void **)((char*)puVar2 + 0x10) = (void *)((uintptr_t)(param_1->field_0x14));
+    iVar3 = *(int *)param_1->field_0x30;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   piVar1 = (int *)heap_alloc((void *)0x1c);
   if (piVar1 == (int *)0x0) {
     piVar1 = (int *)0x0;
@@ -182,17 +161,14 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   iVar3 = *(int *)param_1->field_0x6c;
   (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x6c + (int)((vtbl_entry*)(iVar3))[2].adj,0);
   puVar2 = (void *)heap_alloc((void *)0x2c);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d4e80_new(puVar2);
-  }
   param_1->field_0x38 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x10) = (void *)((uintptr_t)(param_1->field_0x14));
-  iVar3 = *(int *)param_1->field_0x38;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d4e80_new(puVar2);
+    *(void **)((char*)puVar2 + 0x10) = (void *)((uintptr_t)(param_1->field_0x14));
+    iVar3 = *(int *)param_1->field_0x38;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   iVar3 = heap_alloc((void *)0x50);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -257,49 +233,40 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   (((vtbl_entry*)(iVar3))[2].fn)
             ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
   puVar2 = (void *)heap_alloc((void *)0x40);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105c39a4_new(puVar2);
-  }
   param_1->field_0xc = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x24) = (void *)((uintptr_t)(param_1->field_0x10));
-  puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
-  iVar3 = get_or_create_sram_object_104ecffc();
-  *(uint32_t *)((char*)puVar2 + 0x28) = *(uint32_t *)(iVar3 + 4);
-  puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
-  iVar3 = get_or_create_sram_object_104ecffc();
-  *(uint32_t *)((char*)puVar2 + 0x2c) = *(uint32_t *)(iVar3 + 8);
-  *(uint32_t *)(param_1->field_0xc + 0x30) = param_1->field_0x5c;
-  iVar3 = *(int *)param_1->field_0xc;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105c39a4_new(puVar2);
+    *(void **)((char*)puVar2 + 0x24) = (void *)((uintptr_t)(param_1->field_0x10));
+    puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
+    iVar3 = get_or_create_sram_object_104ecffc();
+    *(uint32_t *)((char*)puVar2 + 0x28) = *(uint32_t *)(iVar3 + 4);
+    puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
+    iVar3 = get_or_create_sram_object_104ecffc();
+    *(uint32_t *)((char*)puVar2 + 0x2c) = *(uint32_t *)(iVar3 + 8);
+    *(uint32_t *)(param_1->field_0xc + 0x30) = param_1->field_0x5c;
+    iVar3 = *(int *)param_1->field_0xc;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   puVar2 = (void *)heap_alloc((void *)0x34);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d4ed8_new(puVar2);
-  }
   param_1->field_0x3c = (uintptr_t)(puVar2);
-  *(uint32_t *)((char*)puVar2 + 0x24) = param_1->field_0x40;
-  *(void **)(param_1->field_0x3c + 0x28) = (void *)((uintptr_t)(param_1->field_0x1c));
-  iVar3 = *(int *)param_1->field_0x3c;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x3c + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d4ed8_new(puVar2);
+    *(uint32_t *)((char*)puVar2 + 0x24) = param_1->field_0x40;
+    *(void **)(param_1->field_0x3c + 0x28) = (void *)((uintptr_t)(param_1->field_0x1c));
+    iVar3 = *(int *)param_1->field_0x3c;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x3c + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   puVar2 = (void *)heap_alloc((void *)0x44);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d49dc_new(puVar2);
-  }
   param_1->field_0x20 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x30) = (void *)((uintptr_t)(param_1->field_0x24));
-  iVar3 = *(int *)param_1->field_0x20;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x20 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d49dc_new(puVar2);
+    *(void **)((char*)puVar2 + 0x30) = (void *)((uintptr_t)(param_1->field_0x24));
+    iVar3 = *(int *)param_1->field_0x20;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x20 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   iVar3 = heap_alloc((void *)0x330);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -319,18 +286,15 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   iVar3 = *(int *)param_1->field_0x4c;
   (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar3))[2].adj,0);
   puVar2 = (void *)heap_alloc((void *)0x34);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d47d4_new(puVar2);
-  }
   param_1->field_0x18 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x24) = (void *)((uintptr_t)(param_1->field_0x1c));
-  *(uint32_t *)(param_1->field_0x18 + 0x28) = param_1->field_0x40;
-  iVar3 = *(int *)param_1->field_0x18;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x18 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d47d4_new(puVar2);
+    *(void **)((char*)puVar2 + 0x24) = (void *)((uintptr_t)(param_1->field_0x1c));
+    *(uint32_t *)(param_1->field_0x18 + 0x28) = param_1->field_0x40;
+    iVar3 = *(int *)param_1->field_0x18;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x18 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   iVar3 = heap_alloc((void *)0x34);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -344,17 +308,14 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   iVar3 = *(int *)param_1->field_0x64;
   (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x64 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
   puVar2 = (void *)heap_alloc((void *)0x30);
-  if (puVar2 == 0) {
-    puVar2 = (void *)0x0;
-  }
-  else {
-    cls_105d4e10_new(puVar2);
-  }
   param_1->field_0x34 = (uintptr_t)(puVar2);
-  *(void **)((char*)puVar2 + 0x24) = (void *)((uintptr_t)(param_1->field_0x38));
-  iVar3 = *(int *)param_1->field_0x34;
-  (((vtbl_entry*)(iVar3))[2].fn)
-            ((void *)((int)param_1->field_0x34 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  if (puVar2 != (void *)0x0) {
+    cls_105d4e10_new(puVar2);
+    *(void **)((char*)puVar2 + 0x24) = (void *)((uintptr_t)(param_1->field_0x38));
+    iVar3 = *(int *)param_1->field_0x34;
+    (((vtbl_entry*)(iVar3))[2].fn)
+              ((void *)((int)param_1->field_0x34 + (int)((vtbl_entry*)(iVar3))[2].adj),0);
+  }
   iVar3 = heap_alloc((void *)0x30);
   if (iVar3 == 0) {
     iVar3 = 0;
