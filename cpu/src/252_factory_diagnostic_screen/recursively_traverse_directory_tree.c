@@ -12,10 +12,12 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
 
 {
   uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
-  struct {
+  struct {   /* stock SP-0x4c .. SP-0x14: 0x18-byte find header + 0x20-byte cls_105ab468 */
     uint32_t uStack_4c;
     uint32_t uStack_48;
     uint8_t uStack_44;
+    uint8_t pad_0_[0x18 - 9];
+    cls_105ab468 cStack_34;
   } _cfg_4c;
   int iVar1;
   uint32_t uVar2;
@@ -26,9 +28,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
   uint32_t *puVar6;
   uint8_t auStack_18c [4];
   uint uStack_170;
-  uint32_t uStack_150;
   char acStack_14c [256];
-  char acStack_35 [33];
   uint32_t auStack_14[2];
   uint16_t uStack_a;
   
@@ -45,8 +45,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     acStack_14c[iVar1] = '\\';
     _cfg_4c.uStack_4c = 0;
     _cfg_4c.uStack_48 = 0;
-    uStack_150 = -0x2c;
-    cls_105ab468_new((cls_105ab468 *)((int)acStack_35 + 1));
+    cls_105ab468_new(&_cfg_4c.cStack_34);
     _cfg_4c.uStack_44 = 0;
     auStack_14[0] = 0;
     uStack_170 = 0;
@@ -58,7 +57,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
       if (iVar3 == 1) {
         do {
           uStack_a = 0;
-          uVar2 = (int)acStack_35 + 1;
+          uVar2 = (uintptr_t)&_cfg_4c.cStack_34;
           iVar3 = chain_two_helper_calls_104e58d4(param_1,(void *)uVar2,&uStack_a);
           if (iVar3 == 1) {
             uVar4 = allocate_queue_slot(param_1);
@@ -93,7 +92,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     *param_5 = *param_5 + (*(int *)&auStack_14[1]);
     process_pending_event_list((void *)param_1,param_3,uStack_170,auStack_14[0]);
     *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + -1;
-    cls_105ab468_delete((cls_105ab468 *)((int)acStack_35 + 1),2);   /* fp-8 + (-0x2c) = fp-0x34, the object built above */
+    cls_105ab468_delete(&_cfg_4c.cStack_34,2);   /* fp-8 + (-0x2c) = fp-0x34, the object built above */
     uVar2 = 1;
   }
   else {

@@ -33,11 +33,12 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
   uintptr_t sp;
   uint32_t *puVar8;
   uint8_t auStack_64 [4];
-  struct {   /* stock frame layout: the callee reads past auStack_40 */
+  struct {   /* stock S0-0x40 .. S0-0x8: 0x18-byte find header + 0x20-byte cls_105ab468 */
     uint32_t auStack_40[2];
     uint8_t uStack_38;
+    uint8_t pad_0_[0x18 - 9];
+    cls_105ab468 cStack_28;
   } _cfg_40;
-  cls_105ab468 cStack_28;
   
   puVar8 = (uint32_t *)auStack_64;
   piVar1 = (int *)call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8));
@@ -53,7 +54,7 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
       write_field_at_offset_0x1a(*(uint32_t *)(param_1 + 0x14));
       _cfg_40.auStack_40[0] = 0;
       _cfg_40.auStack_40[1] = 0;
-      cls_105ab468_new(&cStack_28);
+      cls_105ab468_new(&_cfg_40.cStack_28);
       _cfg_40.uStack_38 = 0;
       iVar2 = *(int *)(param_1 + 4);
       pvVar3 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
@@ -63,9 +64,9 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
       if (iVar2 != 0) {
         iVar2 = 1;
         do {
-          iVar5 = validate_iso_code_string(*(uint32_t *)(param_1 + 0xc),&cStack_28,(ushort *)0x0);
+          iVar5 = validate_iso_code_string(*(uint32_t *)(param_1 + 0xc),&_cfg_40.cStack_28,(ushort *)0x0);
           if (iVar5 != 0) {
-            copy_12_bytes_if_length_12(*(uint32_t *)(param_1 + 0x10),(void*)(&cStack_28));
+            copy_12_bytes_if_length_12(*(uint32_t *)(param_1 + 0x10),(void*)(&_cfg_40.cStack_28));
             pvVar7 = *(void **)(param_1 + 4);
             pvVar3 = (void *)FUN_10477a62((int)(*(uint32_t *)(param_1 + 0x10)));
             iVar2 = call_with_offset_lock_10480e32(pvVar7,pvVar3);
@@ -88,7 +89,7 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
         }
       }
       call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
-      cls_105ab468_delete(&cStack_28,2);
+      cls_105ab468_delete(&_cfg_40.cStack_28,2);
     }
   }
   return uVar6;
