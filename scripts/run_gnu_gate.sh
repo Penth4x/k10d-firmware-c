@@ -26,7 +26,7 @@ if [ ! -f "$CAND_MAP" ] && [ -f "$CAND_ELF" ]; then
 fi
 
 # Step 1: Static/machine-code guards (HARD checks)
-echo "[1/7] Running check_stack_args.py (HARD check)..."
+echo "[1/8] Running check_stack_args.py (HARD check)..."
 STKARGS_RC=0
 if [ ! -f "$CAND_MAP" ]; then
     echo "  FAIL: candidate map missing ($CAND_MAP) — cannot run check_stack_args.py"
@@ -36,17 +36,17 @@ else
 fi
 echo ""
 
-echo "[2/7] Running check_extraout_uninit.py (HARD check)..."
+echo "[2/8] Running check_extraout_uninit.py (HARD check)..."
 EXTRAOUT_RC=0
 FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}"   python3 "$SCRIPT_DIR/check_extraout_uninit.py" | tee "$OUTDIR/check_extraout_uninit.txt" || EXTRAOUT_RC=$?
 echo ""
 
-echo "[3/7] Running frame_struct.py --check-sizeof (HARD check)..."
+echo "[3/8] Running frame_struct.py --check-sizeof (HARD check)..."
 FRAMESZ_RC=0
 python3 "$SCRIPT_DIR/frame_struct.py" --check-sizeof | tee "$OUTDIR/check_frame_sizeof.txt" || FRAMESZ_RC=$?
 echo ""
 
-echo "[4/7] Running check_epilogue_stack.py (HARD check)..."
+echo "[4/8] Running check_epilogue_stack.py (HARD check)..."
 EPILOG_RC=0
 if [ ! -f "$CAND_ELF" ]; then
     echo "  FAIL: candidate ELF missing ($CAND_ELF) — cannot run check_epilogue_stack.py"
@@ -57,8 +57,19 @@ else
 fi
 echo ""
 
-# Step 5: Run 300M-insn full-mode boot with etrace
-echo "[5/7] Running 300M-insn full-mode boot..."
+echo "[5/8] Running check_div1_steps.py (HARD check)..."
+DIV1_RC=0
+if [ ! -f "$CAND_ELF" ]; then
+    echo "  FAIL: candidate ELF missing ($CAND_ELF) — cannot run check_div1_steps.py"
+    DIV1_RC=1
+else
+    FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}" \
+      python3 "$SCRIPT_DIR/check_div1_steps.py" "$CAND_ELF" | tee "$OUTDIR/check_div1_steps.txt" || DIV1_RC=$?
+fi
+echo ""
+
+# Step 6: Run 300M-insn full-mode boot with etrace
+echo "[6/8] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -69,8 +80,8 @@ TRACESIZE=$(stat -c '%s' "$OUTDIR/trace.etr" 2>/dev/null || echo 0)
 echo "  Trace: $TRACESIZE bytes"
 echo ""
 
-# Step 4: BADPC scan
-echo "[6/7] Scanning for BADPC..."
+# Step 7: BADPC scan
+echo "[7/8] Scanning for BADPC..."
 BADPC=$(grep -c "BADPC" "$OUTDIR/qemu.log" 2>/dev/null || true)
 [ -z "$BADPC" ] && BADPC=0
 echo "  BADPC count: $BADPC"
@@ -80,9 +91,9 @@ if [ "$BADPC" -gt 0 ]; then
 fi
 echo ""
 
-# Step 5: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
-echo "[7/7] Running etr.py fdiff vs stock..."
-STOCK_TRACE=/home/memorai/k10d-re/traces/harness_stock_9656f98ae9.etr
+# Step 8: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
+echo "[8/8] Running etr.py fdiff vs stock..."
+STOCK_TRACE="${STOCK_TRACE:-/home/memorai/k10d-re/traces/harness_stock_9656f98ae9.etr}"
 if [ -f "$CAND_MAP" ]; then
     ETR_MAP="$CAND_MAP" ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || echo "WARN: fdiff failed"
 else
@@ -115,6 +126,10 @@ if [ "$FRAMESZ_RC" -ne 0 ]; then
 fi
 if [ "$EPILOG_RC" -ne 0 ]; then
     echo "  FAIL: check_epilogue_stack.py reported post-dealloc stack accesses in epilogue (rc=$EPILOG_RC)"
+    GATE_FAIL=1
+fi
+if [ "$DIV1_RC" -ne 0 ]; then
+    echo "  FAIL: check_div1_steps.py reported non-32-step div0u/div0s sequences (rc=$DIV1_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
