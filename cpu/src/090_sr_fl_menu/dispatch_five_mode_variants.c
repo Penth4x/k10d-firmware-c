@@ -25,30 +25,20 @@ void dispatch_five_mode_variants(int param_1,int param_2)
   int iVar5;
   int iVar6;
   uintptr_t sp;
-  struct {   /* stock frame layout: SP-0x48 .. SP-0x34 (0x14 bytes) */
+  struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes, merged) */
     uint32_t uStack_48;  /* +0x00 */
     uint32_t auStack_44[4];  /* +0x04 */
+    uint32_t uStack_34;  /* +0x14 */
+    uint8_t local_30[4];  /* +0x18 */
+    uint32_t uStack_2c;  /* +0x1c */
+    uint8_t local_28[4];  /* +0x20 */
+    uint32_t uStack_24;  /* +0x24 */
+    uint8_t local_20[4];  /* +0x28 */
+    uint32_t uStack_1c;  /* +0x2c */
+    uint8_t local_18[4];  /* +0x30 */
+    uint32_t uStack_14;  /* +0x34 */
+    uint8_t local_10[8];  /* +0x38 */
   } _cfg_48;
-  struct {   /* stock frame layout: SP-0x34 .. SP-0x2c (0x8 bytes) */
-    uint32_t uStack_34;  /* +0x00 */
-    uint8_t local_30[4];  /* +0x04 */
-  } _cfg_34;
-  struct {   /* stock frame layout: SP-0x2c .. SP-0x24 (0x8 bytes) */
-    uint32_t uStack_2c;  /* +0x00 */
-    uint8_t local_28[4];  /* +0x04 */
-  } _cfg_2c;
-  struct {   /* stock frame layout: SP-0x24 .. SP-0x1c (0x8 bytes) */
-    uint32_t uStack_24;  /* +0x00 */
-    uint8_t local_20[4];  /* +0x04 */
-  } _cfg_24;
-  struct {   /* stock frame layout: SP-0x1c .. SP-0x14 (0x8 bytes) */
-    uint32_t uStack_1c;  /* +0x00 */
-    uint8_t local_18[4];  /* +0x04 */
-  } _cfg_1c;
-  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
-    uint32_t uStack_14;  /* +0x00 */
-    uint8_t local_10[8];  /* +0x04 */
-  } _cfg_14;
   
   iVar2 = menu_item_register(param_1,0x3160036);
   iVar3 = menu_item_register(param_1,0x3160037);
@@ -67,11 +57,11 @@ void dispatch_five_mode_variants(int param_1,int param_2)
     iVar2 = 8;
     do {
       iVar6 = iVar2 + -4;
-      *(uint32_t *)((int)&_cfg_34.uStack_34 + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
+      *(uint32_t *)((int)&_cfg_48.uStack_34 + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
       iVar2 = iVar6;
     } while (iVar6 != 0);
-    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_34.local_30);
-    free_heap_block_if_flagged_1045bc54(_cfg_34.local_30,2);
+    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_48.local_30);
+    free_heap_block_if_flagged_1045bc54(_cfg_48.local_30,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
   }
   else if (param_2 == 1) {
@@ -84,11 +74,11 @@ void dispatch_five_mode_variants(int param_1,int param_2)
     iVar2 = 8;
     do {
       iVar6 = iVar2 + -4;
-      *(uint32_t *)((int)&_cfg_2c.uStack_2c + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
+      *(uint32_t *)((int)&_cfg_48.uStack_2c + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
       iVar2 = iVar6;
     } while (iVar6 != 0);
-    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_2c.local_28);
-    free_heap_block_if_flagged_1045bc54(_cfg_2c.local_28,2);
+    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_48.local_28);
+    free_heap_block_if_flagged_1045bc54(_cfg_48.local_28,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
   }
   else if (param_2 == 2) {
@@ -101,11 +91,11 @@ void dispatch_five_mode_variants(int param_1,int param_2)
     iVar2 = 8;
     do {
       iVar6 = iVar2 + -4;
-      *(uint32_t *)((int)&_cfg_24.uStack_24 + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
+      *(uint32_t *)((int)&_cfg_48.uStack_24 + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
       iVar2 = iVar6;
     } while (iVar6 != 0);
-    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_24.local_20);
-    free_heap_block_if_flagged_1045bc54(_cfg_24.local_20,2);
+    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_48.local_20);
+    free_heap_block_if_flagged_1045bc54(_cfg_48.local_20,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
   }
   else if (param_2 == 3) {
@@ -118,11 +108,11 @@ void dispatch_five_mode_variants(int param_1,int param_2)
     iVar2 = 8;
     do {
       iVar6 = iVar2 + -4;
-      *(uint32_t *)((int)&_cfg_1c.uStack_1c + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
+      *(uint32_t *)((int)&_cfg_48.uStack_1c + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
       iVar2 = iVar6;
     } while (iVar6 != 0);
-    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_1c.local_18);
-    free_heap_block_if_flagged_1045bc54(_cfg_1c.local_18,2);
+    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_48.local_18);
+    free_heap_block_if_flagged_1045bc54(_cfg_48.local_18,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
   }
   else if (param_2 == 4) {
@@ -135,11 +125,11 @@ void dispatch_five_mode_variants(int param_1,int param_2)
     iVar2 = 8;
     do {
       iVar6 = iVar2 + -4;
-      *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
+      *(uint32_t *)((int)&_cfg_48.uStack_14 + iVar2) = *(uint32_t *)((int)_cfg_48.auStack_44 + iVar2);
       iVar2 = iVar6;
     } while (iVar6 != 0);
-    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_14.local_10);
-    free_heap_block_if_flagged_1045bc54(_cfg_14.local_10,2);
+    (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,_cfg_48.local_10);
+    free_heap_block_if_flagged_1045bc54(_cfg_48.local_10,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
   }
   free_heap_block_if_flagged_1045bc54(puVar4,2);

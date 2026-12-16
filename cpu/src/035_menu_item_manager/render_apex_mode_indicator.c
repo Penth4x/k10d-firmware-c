@@ -26,22 +26,16 @@ void render_apex_mode_indicator(int param_1,int param_2)
   int iVar6;
   int iVar7;
   uintptr_t sp;
-  struct {   /* stock frame layout: SP-0x38 .. SP-0x24 (0x14 bytes) */
+  struct {   /* stock frame layout: SP-0x38 .. SP-0x8 (0x30 bytes, merged) */
     uint32_t uStack_38;  /* +0x00 */
     uint32_t auStack_34[4];  /* +0x04 */
+    uint32_t uStack_24;  /* +0x14 */
+    uint8_t local_20[4];  /* +0x18 */
+    uint32_t uStack_1c;  /* +0x1c */
+    uint8_t local_18[4];  /* +0x20 */
+    uint32_t uStack_14;  /* +0x24 */
+    uint8_t local_10[8];  /* +0x28 */
   } _cfg_38;
-  struct {   /* stock frame layout: SP-0x24 .. SP-0x1c (0x8 bytes) */
-    uint32_t uStack_24;  /* +0x00 */
-    uint8_t local_20[4];  /* +0x04 */
-  } _cfg_24;
-  struct {   /* stock frame layout: SP-0x1c .. SP-0x14 (0x8 bytes) */
-    uint32_t uStack_1c;  /* +0x00 */
-    uint8_t local_18[4];  /* +0x04 */
-  } _cfg_1c;
-  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
-    uint32_t uStack_14;  /* +0x00 */
-    uint8_t local_10[8];  /* +0x04 */
-  } _cfg_14;
   
   iVar3 = menu_item_register(param_1,0x306001f);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
@@ -71,11 +65,11 @@ void render_apex_mode_indicator(int param_1,int param_2)
     iVar5 = 8;
     do {
       iVar7 = iVar5 + -4;
-      *(uint32_t *)((int)&_cfg_24.uStack_24 + iVar5) = *(uint32_t *)((int)_cfg_38.auStack_34 + iVar5);
+      *(uint32_t *)((int)&_cfg_38.uStack_24 + iVar5) = *(uint32_t *)((int)_cfg_38.auStack_34 + iVar5);
       iVar5 = iVar7;
     } while (iVar7 != 0);
-    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,_cfg_24.local_20);
-    free_heap_block_if_flagged_1045bc54(_cfg_24.local_20,2);
+    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,_cfg_38.local_20);
+    free_heap_block_if_flagged_1045bc54(_cfg_38.local_20,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
@@ -89,11 +83,11 @@ void render_apex_mode_indicator(int param_1,int param_2)
     iVar5 = 8;
     do {
       iVar7 = iVar5 + -4;
-      *(uint32_t *)((int)&_cfg_1c.uStack_1c + iVar5) = *(uint32_t *)((int)_cfg_38.auStack_34 + iVar5);
+      *(uint32_t *)((int)&_cfg_38.uStack_1c + iVar5) = *(uint32_t *)((int)_cfg_38.auStack_34 + iVar5);
       iVar5 = iVar7;
     } while (iVar7 != 0);
-    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,_cfg_1c.local_18);
-    free_heap_block_if_flagged_1045bc54(_cfg_1c.local_18,2);
+    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,_cfg_38.local_18);
+    free_heap_block_if_flagged_1045bc54(_cfg_38.local_18,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
@@ -114,11 +108,11 @@ void render_apex_mode_indicator(int param_1,int param_2)
     iVar5 = 8;
     do {
       iVar7 = iVar5 + -4;
-      *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar5) = *(uint32_t *)((int)_cfg_38.auStack_34 + iVar5);
+      *(uint32_t *)((int)&_cfg_38.uStack_14 + iVar5) = *(uint32_t *)((int)_cfg_38.auStack_34 + iVar5);
       iVar5 = iVar7;
     } while (iVar7 != 0);
-    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,_cfg_14.local_10);
-    free_heap_block_if_flagged_1045bc54(_cfg_14.local_10,2);
+    (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,_cfg_38.local_10);
+    free_heap_block_if_flagged_1045bc54(_cfg_38.local_10,2);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
