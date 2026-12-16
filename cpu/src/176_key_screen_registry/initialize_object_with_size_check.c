@@ -30,7 +30,7 @@ uint32_t initialize_object_with_size_check(cls_105ab6c0 *param_1,int param_2)
   uVar2 = map_size_to_shift_amount((uint32_t)(param_1),(uint)(param_1->field_0xc));
   param_1->field_0x12 = uVar2;
   if ((uint)param_1->field_0xc < 0x4000001) {
-    uVar3 = select_size_class_by_threshold((uint32_t)(param_1), (uint)((uint32_t)param_2));
+    uVar3 = select_size_class_by_threshold((uint32_t)(param_1), (uint)(param_1->field_0xc));
     param_1->field_0x1c = uVar3;
     if ((uint)param_1->field_0xc < 0x400001) {
       compute_exposure_step_index((uint32_t)param_1);
@@ -40,8 +40,8 @@ uint32_t initialize_object_with_size_check(cls_105ab6c0 *param_1,int param_2)
     }
     else {
       compute_windowed_offset((int)(param_1));
-      *(uint16_t *)((uint8_t *)param_1 + 0x22) = 0x0;
-      *(uint8_t *)((uint8_t *)param_1 + 0x20) = 0x2;
+      param_1->field_0x22 = 0;
+      param_1->field_0x20 = 2;
     }
     uVar1 = 1;
   }

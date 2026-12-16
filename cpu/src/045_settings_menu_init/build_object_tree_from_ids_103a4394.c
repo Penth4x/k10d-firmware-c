@@ -60,7 +60,7 @@ void build_object_tree_from_ids_103a4394(cls_10564c80 *param_1,uint32_t param_2,
   *(uint32_t *)&param_1->field_0x40 = *(uint32_t *)(param_1->field_0x3c + 4);
   *(uint32_t *)&param_1->field_0x44 = *(uint32_t *)(param_1->field_0x3c + 8);
   *(uint32_t *)&param_1->field_0x48 = *(uint32_t *)(param_1->field_0x3c + 0xc);
-  *(uint16_t *)&param_1->field_0x4c = 0x280;
+  param_1->field_0x4c = 0x280;
   param_1->field_0x4e = 0x1e0;
   pvVar3 = (void *)get_or_init_static_buffer_10495746();
   iterate_range_and_call_match(pvVar3,(uint *)0x1056762c/*ROM*/,param_3,param_4);

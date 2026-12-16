@@ -67,7 +67,7 @@ void init_object_with_many_subobjects_10406802(cls_105992d4 *param_1,uint32_t pa
   *(uint32_t *)&param_1->field_0x44 = *(uint32_t *)(param_1->field_0x3c + 4);
   *(uint32_t *)&param_1->field_0x48 = *(uint32_t *)(param_1->field_0x3c + 8);
   *(uint32_t *)&param_1->field_0x4c = *(uint32_t *)(param_1->field_0x3c + 0xc);
-  *(uint16_t *)&param_1->field_0x50 = 0x280;
+  param_1->field_0x50 = 0x280;
   param_1->field_0x52 = 0x1e0;
   pvVar1 = (void *)get_or_init_static_buffer_10495746();
   iterate_range_and_call_match(pvVar1,(uint *)0x10598df8/*ROM*/,param_3,param_4);
