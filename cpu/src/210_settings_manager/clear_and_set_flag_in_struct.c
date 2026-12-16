@@ -17,7 +17,7 @@ void clear_and_set_flag_in_struct(uint32_t *param_1)
   *(uint32_t *)param_1[0xd] = 0;
   *(uint32_t *)param_1[0xe] = 0;
   do {
-  } while ((*(ushort *)param_1[8] & 0x8000) != 0);
+  } while ((*(volatile ushort *)param_1[8] & 0x8000) != 0);
   *(ushort *)param_1[8] = 0;
   *(uint *)*param_1 = *(uint *)*param_1 & 0xfffbffff | 4;
   return;

@@ -154,9 +154,9 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                   puVar12[0xb] = 0;
                   build_and_dispatch_draw_params((int)param_1,4,8,frame_.auStack_ac,*(uint16_t *)(puVar12 + 2),
                                *(uint16_t *)(puVar12 + 6),puVar12[0xb]);
-                  cVar1 = *(char *)((int)param_1 + 0x31);
+                  cVar1 = *(volatile char *)((int)param_1 + 0x31);
                   while (cVar1 == '\0') {
-                    cVar1 = *(char *)((int)param_1 + 0x31);
+                    cVar1 = *(volatile char *)((int)param_1 + 0x31);
                   }
                 }
               }
@@ -176,9 +176,9 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                 puVar12[0xb] = 0;
                 build_and_dispatch_draw_params((int)param_1,4,8,frame_.auStack_ac,*(uint16_t *)(puVar12 + 2),
                              *(uint16_t *)(puVar12 + 6),puVar12[0xb]);
-                cVar1 = *(char *)((int)param_1 + 0x31);
+                cVar1 = *(volatile char *)((int)param_1 + 0x31);
                 while (cVar1 == '\0') {
-                  cVar1 = *(char *)((int)param_1 + 0x31);
+                  cVar1 = *(volatile char *)((int)param_1 + 0x31);
                 }
               }
             }
@@ -190,9 +190,9 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
               puVar12[0xb] = 0;
               build_and_dispatch_draw_params((int)param_1,4,8,frame_.auStack_ac,*(uint16_t *)(puVar12 + 2),
                            *(uint16_t *)(puVar12 + 6),puVar12[0xb]);
-              cVar1 = *(char *)((int)param_1 + 0x31);
+              cVar1 = *(volatile char *)((int)param_1 + 0x31);
               while (cVar1 == '\0') {
-                cVar1 = *(char *)((int)param_1 + 0x31);
+                cVar1 = *(volatile char *)((int)param_1 + 0x31);
               }
             }
           }
@@ -218,9 +218,9 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
             puVar12[0xb] = 0;
             build_and_dispatch_draw_params((int)param_1,4,8,frame_.auStack_ac,*(uint16_t *)(puVar12 + 2),
                          *(uint16_t *)(puVar12 + 6),puVar12[0xb]);
-            cVar1 = *(char *)((int)param_1 + 0x31);
+            cVar1 = *(volatile char *)((int)param_1 + 0x31);
             while (cVar1 == '\0') {
-              cVar1 = *(char *)((int)param_1 + 0x31);
+              cVar1 = *(volatile char *)((int)param_1 + 0x31);
             }
           }
         }
@@ -245,9 +245,9 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
           puVar12[0xb] = 0;
           build_and_dispatch_draw_params((int)param_1,4,8,frame_.auStack_ac,*(uint16_t *)(puVar12 + 2),
                        *(uint16_t *)(puVar12 + 6),puVar12[0xb]);
-          cVar1 = *(char *)((int)param_1 + 0x31);
+          cVar1 = *(volatile char *)((int)param_1 + 0x31);
           while (cVar1 == '\0') {
-            cVar1 = *(char *)((int)param_1 + 0x31);
+            cVar1 = *(volatile char *)((int)param_1 + 0x31);
           }
         }
       }
@@ -279,9 +279,9 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
         puVar12[0xb] = 0;
         build_and_dispatch_draw_params((int)param_1,3,8,frame_.auStack_ac,*(uint16_t *)(puVar12 + 2),
                      *(uint16_t *)(puVar12 + 6),puVar12[0xb]);
-        cVar1 = *(char *)((int)param_1 + 0x31);
+        cVar1 = *(volatile char *)((int)param_1 + 0x31);
         while (cVar1 == '\0') {
-          cVar1 = *(char *)((int)param_1 + 0x31);
+          cVar1 = *(volatile char *)((int)param_1 + 0x31);
         }
       }
     }
@@ -298,18 +298,18 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
       puVar12[0xb] = 0;
       build_and_dispatch_draw_params((int)param_1,4,8,frame_.auStack_ac,*(uint16_t *)(puVar12 + 2),
                    *(uint16_t *)(puVar12 + 6),puVar12[0xb]);
-      cVar1 = *(char *)((int)param_1 + 0x31);
+      cVar1 = *(volatile char *)((int)param_1 + 0x31);
       while (cVar1 == '\0') {
-        cVar1 = *(char *)((int)param_1 + 0x31);
+        cVar1 = *(volatile char *)((int)param_1 + 0x31);
       }
     }
   }
   else {
     deactivate_app_mode_context(*param_1);
     dispatch_two_param_operation(*param_1,2,1,__frv_reg_unset(7));
-    cVar1 = *(char *)((int)param_1 + 0x31);
+    cVar1 = *(volatile char *)((int)param_1 + 0x31);
     while (cVar1 == '\0') {
-      cVar1 = *(char *)((int)param_1 + 0x31);
+      cVar1 = *(volatile char *)((int)param_1 + 0x31);
     }
   }
   heap_free_if_flagged(&frame_.uStack_9,2);

@@ -9,7 +9,7 @@
 #include "funcs.h"
 #include "ram_flasher.h"
 
-undefined4 ramflash_80000524(ushort *param_1,ushort param_2)
+undefined4 ramflash_80000524(volatile ushort *param_1,ushort param_2)
 
 {
   undefined4 uVar1;

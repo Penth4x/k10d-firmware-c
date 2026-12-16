@@ -15363,7 +15363,7 @@ uint32_t FUN_100f06f6(int param_1,int param_2,uint param_3);
 void FUN_100f0742(void);
 void FUN_100f074e(uint16_t *param_1);
 void FUN_100f0770(uint16_t *param_1,uint16_t param_2);
-uint32_t FUN_100f078c(ushort *param_1,ushort param_2);
+uint32_t FUN_100f078c(volatile ushort *param_1,ushort param_2);
 uint16_t FUN_100f07dc(void);
 void empty_stub_103635fe(void);
 void empty_stub_103649dc(void);
