@@ -27,7 +27,7 @@ if [ ! -f "$CAND_MAP" ] && [ -f "$CAND_ELF" ]; then
 fi
 
 # Step 1: Static/machine-code guards (HARD checks)
-echo "[1/9] Running check_stack_args.py (HARD check)..."
+echo "[1/10] Running check_stack_args.py (HARD check)..."
 STKARGS_RC=0
 if [ ! -f "$CAND_MAP" ]; then
     echo "  FAIL: candidate map missing ($CAND_MAP) — cannot run check_stack_args.py"
@@ -37,17 +37,17 @@ else
 fi
 echo ""
 
-echo "[2/9] Running check_extraout_uninit.py (HARD check)..."
+echo "[2/10] Running check_extraout_uninit.py (HARD check)..."
 EXTRAOUT_RC=0
 FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}"   python3 "$SCRIPT_DIR/check_extraout_uninit.py" | tee "$OUTDIR/check_extraout_uninit.txt" || EXTRAOUT_RC=$?
 echo ""
 
-echo "[3/9] Running frame_struct.py --check-sizeof (HARD check)..."
+echo "[3/10] Running frame_struct.py --check-sizeof (HARD check)..."
 FRAMESZ_RC=0
 python3 "$SCRIPT_DIR/frame_struct.py" --check-sizeof | tee "$OUTDIR/check_frame_sizeof.txt" || FRAMESZ_RC=$?
 echo ""
 
-echo "[4/9] Running check_epilogue_stack.py (HARD check)..."
+echo "[4/10] Running check_epilogue_stack.py (HARD check)..."
 EPILOG_RC=0
 if [ ! -f "$CAND_ELF" ]; then
     echo "  FAIL: candidate ELF missing ($CAND_ELF) — cannot run check_epilogue_stack.py"
@@ -58,7 +58,7 @@ else
 fi
 echo ""
 
-echo "[5/9] Running check_div1_steps.py (HARD check)..."
+echo "[5/10] Running check_div1_steps.py (HARD check)..."
 DIV1_RC=0
 if [ ! -f "$CAND_ELF" ]; then
     echo "  FAIL: candidate ELF missing ($CAND_ELF) — cannot run check_div1_steps.py"
@@ -69,13 +69,18 @@ else
 fi
 echo ""
 
-echo "[6/9] Running check_dead_stack_locals.py (HARD check)..."
+echo "[6/10] Running check_dead_stack_locals.py (HARD check)..."
 DEADSTK_RC=0
 python3 "$SCRIPT_DIR/check_dead_stack_locals.py" | tee "$OUTDIR/check_dead_stack_locals.txt" || DEADSTK_RC=$?
 echo ""
 
-# Step 7: Run 300M-insn full-mode boot with etrace
-echo "[7/9] Running 300M-insn full-mode boot..."
+echo "[7/10] Running check_cast_arity.py (HARD check)..."
+CASTARITY_RC=0
+python3 "$SCRIPT_DIR/check_cast_arity.py" | tee "$OUTDIR/check_cast_arity.txt" || CASTARITY_RC=$?
+echo ""
+
+# Step 8: Run 300M-insn full-mode boot with etrace
+echo "[8/10] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -87,7 +92,7 @@ echo "  Trace: $TRACESIZE bytes"
 echo ""
 
 # Step 7: BADPC scan
-echo "[8/9] Scanning for BADPC..."
+echo "[9/10] Scanning for BADPC..."
 BADPC=$(grep -c "BADPC" "$OUTDIR/qemu.log" 2>/dev/null || true)
 [ -z "$BADPC" ] && BADPC=0
 echo "  BADPC count: $BADPC"
@@ -98,7 +103,7 @@ fi
 echo ""
 
 # Step 8: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
-echo "[9/9] Running etr.py fdiff vs stock..."
+echo "[10/10] Running etr.py fdiff vs stock..."
 STOCK_TRACE="${STOCK_TRACE:-/home/memorai/k10d-re/traces/harness_stock_9656f98ae9.etr}"
 if [ -f "$CAND_MAP" ]; then
     ETR_MAP="$CAND_MAP" ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || echo "WARN: fdiff failed"
@@ -140,6 +145,10 @@ if [ "$DIV1_RC" -ne 0 ]; then
 fi
 if [ "$DEADSTK_RC" -ne 0 ]; then
     echo "  FAIL: check_dead_stack_locals.py reported write-only *Stack_* locals (rc=$DEADSTK_RC)"
+    GATE_FAIL=1
+fi
+if [ "$CASTARITY_RC" -ne 0 ]; then
+    echo "  FAIL: check_cast_arity.py reported arity-dropping function-pointer casts (rc=$CASTARITY_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
