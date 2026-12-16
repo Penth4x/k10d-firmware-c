@@ -20,17 +20,19 @@ uint64_t call_kernel_service_with_args_1000d50a(uint32_t param_1,uint32_t param_
 {
   uintptr_t sp;
   uint8_t *puVar1;
-  uint8_t auStack_40[20];   /* grown: written through an alias up to +20 */
-  uint32_t uStack_30;
-  uint32_t uStack_2c;
-  uint32_t uStack_28;
-  uint32_t uStack_24;
+  struct {   /* stock frame layout: SP-0x40 .. SP-0x20 (0x20 bytes) */
+    uint8_t auStack_40[16];
+    uint32_t uStack_30;
+    uint32_t uStack_2c;
+    uint32_t uStack_28;
+    uint32_t uStack_24;
+  } _cfg_40;
   
-  puVar1 = auStack_40;
-  uStack_30 = param_1;
-  uStack_2c = param_2;
-  uStack_28 = param_3;
-  uStack_24 = param_4;
+  puVar1 = _cfg_40.auStack_40;
+  _cfg_40.uStack_30 = param_1;
+  _cfg_40.uStack_2c = param_2;
+  _cfg_40.uStack_28 = param_3;
+  _cfg_40.uStack_24 = param_4;
   (*pcRam10011c6c)(puVar1);
   return *(uint64_t *)(puVar1 + 0x10);
 }

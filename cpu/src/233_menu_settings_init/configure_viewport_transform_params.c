@@ -77,26 +77,28 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
   uint uStack_30c;
   uint16_t uStack_306;
   uint16_t uStack_302;
-  int aiStack_300 [7];
-  uint16_t uStack_2e4;
-  uint16_t uStack_2e2;
-  uint16_t uStack_2e0;
-  uint16_t uStack_2de;
-  uint16_t uStack_2dc;
+  struct {   /* stock frame layout: SP-0x300 .. SP-0x2da (aiStack_300+3 is 0x1a-byte desc) */
+    int aiStack_300[7];
+    uint16_t uStack_2e4;
+    uint16_t uStack_2e2;
+    uint16_t uStack_2e0;
+    uint16_t uStack_2de;
+    uint16_t uStack_2dc;
+  } _cfg_300;
   
   piVar21 = (int *)auStack_3b4;
   *(uint8_t *)(param_1 + 0x219) = 0;
-  piVar5 = aiStack_300 + 3;
-  aiStack_300[0] = -0xf4;
-  aiStack_300[3] = 1;
-  aiStack_300[4] = 0;
-  aiStack_300[5] = 0;
-  aiStack_300[6] = 0;
-  uStack_2e4 = 0;
-  uStack_2e2 = 0;
-  uStack_2e0 = 0;
-  uStack_2de = 0;
-  uStack_2dc = 0;
+  piVar5 = _cfg_300.aiStack_300 + 3;
+  _cfg_300.aiStack_300[0] = -0xf4;
+  _cfg_300.aiStack_300[3] = 1;
+  _cfg_300.aiStack_300[4] = 0;
+  _cfg_300.aiStack_300[5] = 0;
+  _cfg_300.aiStack_300[6] = 0;
+  _cfg_300.uStack_2e4 = 0;
+  _cfg_300.uStack_2e2 = 0;
+  _cfg_300.uStack_2e0 = 0;
+  _cfg_300.uStack_2de = 0;
+  _cfg_300.uStack_2dc = 0;
   _cfg_2d8.uStack_2d8 = 1;
   _cfg_2d8.uStack_2d4 = 0;
   _cfg_2d8.uStack_2d0 = 0;
@@ -110,10 +112,10 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
   iVar10 = 8;
   do {
     iVar20 = iVar10 + -4;
-    *(uint32_t *)((int)aiStack_300 + iVar10) = *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0x210);
+    *(uint32_t *)((int)_cfg_300.aiStack_300 + iVar10) = *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0x210);
     iVar10 = iVar20;
   } while (iVar20 != 0);
-  piVar6 = aiStack_300 + 1;
+  piVar6 = _cfg_300.aiStack_300 + 1;
   uStack_30c = return_first_word_1045c514(piVar6);
   uStack_30c = uStack_30c & 0xffff;
   free_heap_if_flagged_1045c402(piVar6,2);
@@ -121,7 +123,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
   iVar10 = 8;
   do {
     iVar20 = iVar10 + -4;
-    *(uint32_t *)((int)aiStack_300 + iVar10) = *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0x210);
+    *(uint32_t *)((int)_cfg_300.aiStack_300 + iVar10) = *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0x210);
     iVar10 = iVar20;
   } while (iVar20 != 0);
   uStack_310 = read_struct_field_at_offset_4(piVar6);
@@ -160,21 +162,21 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
           }
         }
         else {
-          aiStack_300[4] = *(int *)(param_4 + 0x20);
-          aiStack_300[5] = *(int *)(param_4 + 0x24);
-          aiStack_300[6] = *(int *)(param_4 + 0x28);
-          aiStack_300[3] = *(int *)(param_4 + 0x1c);
+          _cfg_300.aiStack_300[4] = *(int *)(param_4 + 0x20);
+          _cfg_300.aiStack_300[5] = *(int *)(param_4 + 0x24);
+          _cfg_300.aiStack_300[6] = *(int *)(param_4 + 0x28);
+          _cfg_300.aiStack_300[3] = *(int *)(param_4 + 0x1c);
           uVar13 = return_first_word_1045c514(puVar18);
-          uStack_2e4 = (uint16_t)uVar17;
-          uStack_2e2 = (uint16_t)uVar4;
-          uStack_2de = 0;
-          uStack_2dc = (uint16_t)uVar8;
+          _cfg_300.uStack_2e4 = (uint16_t)uVar17;
+          _cfg_300.uStack_2e2 = (uint16_t)uVar4;
+          _cfg_300.uStack_2de = 0;
+          _cfg_300.uStack_2dc = (uint16_t)uVar8;
           _cfg_2d8.uStack_2d4 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 256));
           _cfg_2d8.uStack_2d0 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 288));
           _cfg_2d8.uStack_2cc = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 320));
           _cfg_2d8.uStack_2d8 = ((uint32_t)((uint64_t)(_cfg_2d8.auStack_2bc) >> 224));
           puVar18 = (uint32_t *)(_cfg_2d8.auStack_2bc + 0x2c);
-          uStack_2e0 = (short)uVar13;
+          _cfg_300.uStack_2e0 = (short)uVar13;
           uVar13 = return_first_word_1045c514(puVar18);
           _cfg_2d8.uStack_2c4 = (short)uVar13;
           uVar13 = return_first_word_1045c514(puVar18);
@@ -254,17 +256,17 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
   }
 code_r0x104c6a34:
   iVar20 = compute_buffer_size_and_init((void *)param_5,param_2,2);
-  iVar10 = aiStack_300[0];
+  iVar10 = _cfg_300.aiStack_300[0];
   if (iVar20 == 0) {
     if (*(int *)(param_5 + 0x10) == 2) {
       *(uint8_t *)(param_1 + 0x219) = 1;
     }
   }
   else {
-    *(uint32_t *)(_cfg_2d8.auStack_2bc + aiStack_300[0] + 0xdc) = *(uint32_t *)(param_5 + 0x20);
-    *(uint32_t *)(_cfg_2d8.auStack_2bc + aiStack_300[0] + 0xe0) = *(uint32_t *)(param_5 + 0x24);
-    *(uint32_t *)(_cfg_2d8.auStack_2bc + aiStack_300[0] + 0xe4) = *(uint32_t *)(param_5 + 0x28);
-    *(uint32_t *)(_cfg_2d8.auStack_2bc + aiStack_300[0] + 0xd8) = *(uint32_t *)(param_5 + 0x1c);
+    *(uint32_t *)(_cfg_2d8.auStack_2bc + _cfg_300.aiStack_300[0] + 0xdc) = *(uint32_t *)(param_5 + 0x20);
+    *(uint32_t *)(_cfg_2d8.auStack_2bc + _cfg_300.aiStack_300[0] + 0xe0) = *(uint32_t *)(param_5 + 0x24);
+    *(uint32_t *)(_cfg_2d8.auStack_2bc + _cfg_300.aiStack_300[0] + 0xe4) = *(uint32_t *)(param_5 + 0x28);
+    *(uint32_t *)(_cfg_2d8.auStack_2bc + _cfg_300.aiStack_300[0] + 0xd8) = *(uint32_t *)(param_5 + 0x1c);
     puVar18 = (uint32_t *)(param_5 + 0x2c);
     uVar13 = return_first_word_1045c514(puVar18);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xec) = (short)uVar13;
