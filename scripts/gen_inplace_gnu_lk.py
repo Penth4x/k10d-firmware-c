@@ -85,7 +85,9 @@ def data_abi(fw):
         x = 0x10000000 + o
         if incode(x): continue
         v = struct.unpack_from('>I', fw, o)[0]
-        if v in S and layer(x) and layer(v) and {layer(x), layer(v)} == {'sector0', 'main'}:
+        # any code address, not only catalogued starts: kernel tables in main hold interior entries of sector-0
+        # code (0x10011c20 -> 0x10008098, the continuation of initialize_rtos_kernel)
+        if not v & 1 and incode(v) and layer(x) and layer(v) and {layer(x), layer(v)} == {'sector0', 'main'}:
             out.setdefault(v, 'pointer at %#x' % x)
     return out
 
@@ -242,6 +244,11 @@ def main():
     if not flasher:
         sys.exit('in-place: no .flasher input section (the RAM flasher objects were not renamed): refusing to link')
     missing = sorted(set(abi) - seen - {0x10008000})          # 0x10008000: the ENTRY section, pinned by the link
+    loose = [v for v in missing if v in dab and not dab[v].startswith('vector')]
+    if loose:
+        print('WARNING: %d data-pointer ABI target(s) claimed by no object (interior label or stray value), not pinned: %s'
+              % (len(loose), ', '.join('%#x (%s)' % (v, dab[v]) for v in loose)))
+        missing = [v for v in missing if v not in loose]
     if missing:
         sys.exit('in-place: %d ABI functions have no object of ours to pin: %s' % (len(missing), ', '.join('%s@%#x' % (abi[v], v) for v in missing[:10])))
     # jump stubs: LDI:32 #fn,R12 ; JMP @R12 (8 bytes, stock's own veneer shape; R12 is the call-scratch register)

@@ -26,7 +26,14 @@ fw = open(IM.FW, 'rb').read()
 rows = []
 for l in open(os.path.join(ROOT, 'docs', 'data', 'flash_abi.tsv')):
     rows.append(l)
+import glob, re
+claimed = set()
+for f in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
+    claimed.update(int(x, 16) for x in re.findall(r'@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)', open(f, errors='replace').read(20000)))
 for v, why in sorted(G.data_abi(fw).items()):
+    if v not in claimed and not why.startswith('vector'):
+        print('WARNING data-pointer target %#x (%s) is claimed by no source: an interior label or a stray value, not checked' % (v, why))
+        continue
     rows.append('data\tptr\tfunction\t%#x\t%s\t1\t-\n' % (v, why.replace(' ', '_')))
 bad = n = 0
 # the vector table (sector 0, TBR 0x10003C00): every entry that points into MAIN must equal stock's word, since
