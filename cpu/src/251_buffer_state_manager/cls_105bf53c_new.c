@@ -14,6 +14,7 @@
 int cls_105bf53c_new(cls_105bf53c *param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   
   if ((param_1 != (cls_105bf53c *)0x0) ||
@@ -29,7 +30,8 @@ int cls_105bf53c_new(cls_105bf53c *param_1)
     param_1->field_0x30 = 0;
     param_1->field_0x34 = 0;
     param_1->field_0x38 = 0;
-    iVar1 = heap_alloc((void *)0x10);
+    pv_alloc_ = heap_alloc((void *)0x10);
+    iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
       iVar1 = 0;
     }

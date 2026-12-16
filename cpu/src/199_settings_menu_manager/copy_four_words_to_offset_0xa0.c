@@ -6,17 +6,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_four_words_to_offset_0xa0(void *param_1,int param_2)
+void copy_four_words_to_offset_0xa0(void *param_1,void *param_2)
 
 {
   int iVar1;
   int iVar2;
+  int p2_ = (int)param_2;
   
   *(uint8_t *)((int)param_1 + 0xa0) = 1;
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)param_1 + iVar2 + 0xa0) = *(uint32_t *)(iVar1 + param_2);
+    *(uint32_t *)((int)param_1 + iVar2 + 0xa0) = *(uint32_t *)(iVar1 + p2_);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

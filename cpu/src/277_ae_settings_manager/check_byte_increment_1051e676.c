@@ -9,5 +9,5 @@
 bool check_byte_increment_1051e676(int param_1)
 
 {
-  return (uint)*(byte *)(param_1 + 5) == *(byte *)(param_1 + 4) - 1;
+  return (int)*(byte *)(param_1 + 5) == *(byte *)(param_1 + 4) - 1;
 }

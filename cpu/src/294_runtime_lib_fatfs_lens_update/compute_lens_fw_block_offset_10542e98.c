@@ -25,7 +25,7 @@ int compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,in
   uint uVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_28 [8];
+  uint32_t auStack_28[2];
   
   piVar5 = (int *)auStack_28;
   iVar2 = *(int *)(param_1 + 0x14);

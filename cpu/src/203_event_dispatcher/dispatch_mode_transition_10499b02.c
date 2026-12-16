@@ -52,6 +52,8 @@ uint dispatch_mode_transition_10499b02(cls_105b5694 *param_1,int param_2)
       uVar4 = process_object_with_callback((int)param_1,iVar1);
       (((vtbl_entry*)(param_1->field_0x10))[7].fn)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[7].adj,iVar1);
+    default:
+      break;
     }
   }
   return uVar4;

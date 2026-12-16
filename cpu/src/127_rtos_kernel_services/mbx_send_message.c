@@ -24,7 +24,7 @@ int mbx_send_message(uint32_t *mailbox_id_ptr, void *payload, uint32_t priority)
   success = 0;
   if (msg != (uint32_t *)0x0) {
     /* pack 32-bit payload big-endian at msg+8..msg+11 */
-    *(uint8_t *)((int)msg + 8)  = (uint8_t)payload;
+    *(uint8_t *)((int)msg + 8)  = (uint8_t)(uintptr_t)payload;
     *(uint8_t *)((int)msg + 9)  = (uint8_t)((uint)payload >> 8);
     *(uint8_t *)((int)msg + 10) = (uint8_t)((uint)payload >> 16);
     *(uint8_t *)((int)msg + 11) = (uint8_t)((uint)payload >> 24);

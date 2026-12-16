@@ -22,10 +22,11 @@ void configure_sensor_readout_params_10505030(int param_1,int param_2,void *para
   int iVar11;
   int iVar12;
   uintptr_t sp;
-  uint8_t *puVar13;
-  uint8_t auStack_2c [4];
+  uint16_t *puVar13_h;
+  uint32_t auStack_2c[1];
   
-  puVar13 = auStack_2c;
+  
+  puVar13_h = (uint16_t *)auStack_2c;
   iVar7 = read_struct_field_by_flag_10506006(param_1,param_2);
   uVar8 = read_struct_field_by_flag_10506012(param_1,param_2);
   uVar10 = 2;
@@ -218,8 +219,8 @@ switchD_1050506e_default:
   uVar1 = *(ushort *)(param_4 + 0x1b);
   uVar2 = *(ushort *)((int)param_4 + 0x6e);
   uVar3 = *(ushort *)(param_4 + 0x1c);
-  *(uint16_t *)(puVar13 + 2) = *(uint16_t *)((int)param_4 + 0x72);
-  write_packed_nibble_word(iVar7,uVar1,uVar2,uVar3,*(ushort *)(puVar13 + 2));
+  puVar13_h[1] = *(uint16_t *)((int)param_4 + 0x72);
+  write_packed_nibble_word(iVar7,uVar1,uVar2,uVar3,puVar13_h[1]);
   /* stock: jump table 0x105d5034 indexed by iVar12 - 2; every case then joins the common tail */
   if (param_4[0x1d] != 0) {
     switch (iVar12) {
@@ -234,6 +235,8 @@ switchD_1050506e_default:
     case 3:
     case 7:
       copy_sixteen_masked_words(uVar8,(ushort *)param_4[0x1d]);
+      break;
+    default:
       break;
     }
   }

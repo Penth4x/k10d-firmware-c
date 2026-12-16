@@ -13,9 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void sd_cmd12_stop_transfer(void *param_1)
+uint32_t sd_cmd12_stop_transfer(void *param_1)
 
 {
-  sdhc_send_command(param_1,0x31a,0,0);
-  return;
+  return sdhc_send_command(param_1,0x31a,0,0);
 }

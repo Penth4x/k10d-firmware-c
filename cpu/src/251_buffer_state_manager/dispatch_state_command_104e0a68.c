@@ -42,6 +42,8 @@ uint32_t dispatch_state_command_104e0a68(int *param_1,uint32_t param_2)
   case 8:
   case 9:
     uVar1 = invoke_callback_at_offset_0x18(param_1);
+  default:
+    break;
   }
   return uVar1;
 }

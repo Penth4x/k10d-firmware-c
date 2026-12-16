@@ -24,7 +24,7 @@ uint32_t init_object_fields_and_flags(cls_105b2b70 *param_1)
 {
   uint32_t uVar1;
   
-  alloc_pool_and_init_task(&param_1->field_0x1c,0xf,0x1800,4);
+  alloc_pool_and_init_task(&param_1->base_105a2c1c,0xf,0x1800,4);
   wait_flg_obj(&param_1->field_0x48,0);
   create_kernel_object(&param_1->field_0x40);
   uVar1 = get_or_create_singleton_object_10486db8();

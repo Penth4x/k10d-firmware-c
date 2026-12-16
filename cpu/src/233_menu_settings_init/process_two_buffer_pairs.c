@@ -33,8 +33,8 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
   uint32_t uVar10;
   uint32_t *puVar11;
   uintptr_t sp;
-  uint8_t *puVar12;
-  uint8_t auStack_2c0 [4];
+  uint16_t *puVar12_h;
+  uint32_t auStack_2c0[1];
   uint32_t auStack_26c [2];
   struct {   /* stock frame layout: SP-0x264 .. SP-0x48 (0x21c bytes) */
     cls_105b9458 cStack_264;  /* +0x00 */
@@ -56,7 +56,8 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
     uint16_t uStack_14;
   } _cfg_48;
   
-  puVar12 = auStack_2c0;
+  
+  puVar12_h = (uint16_t *)auStack_2c0;
   *(uint8_t *)(param_1 + 0x219) = 0;
   cls_105b9458_new(&_cfg_264.cStack_264);
   alloc_two_word_pair_1045c3dc(_cfg_264.auStack_50,0x3c0,0x280);
@@ -129,11 +130,11 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
         _cfg_48.uStack_14 = 0;
         uVar10 = *(uint32_t *)(param_1 + 0x4c);
         iVar9 = param_6 * 3;
-        bVar2 = (&DAT_105b94e1/*ROM*/)[iVar9];
-        bVar1 = (&DAT_105b94e0/*ROM*/)[iVar9];
+        bVar2 = DAT_105b94e1[iVar9];
+        bVar1 = DAT_105b94e0[iVar9];
         _cfg_48.uStack_1a = (short)uVar4;
-        *(ushort *)(puVar12 + 2) = (ushort)(byte)(&DAT_105b94e2/*ROM*/)[iVar9];
-        forward_event_with_payload(uVar10,&_cfg_48.auStack_2c[0],(ushort)bVar1,(ushort)bVar2,*(uint16_t *)(puVar12 + 2));
+        puVar12_h[1] = (ushort)(byte)DAT_105b94e2[iVar9];
+        forward_event_with_payload(uVar10,&_cfg_48.auStack_2c[0],(ushort)bVar1,(ushort)bVar2,puVar12_h[1]);
         _cfg_48.auStack_48[1] = _cfg_264.cStack_264.field_0x20;
         _cfg_48.auStack_48[2] = _cfg_264.cStack_264.field_0x24;
         _cfg_48.auStack_48[3] = _cfg_264.cStack_264.field_0x28;

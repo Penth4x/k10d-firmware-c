@@ -28,7 +28,7 @@ uint32_t poll_and_process_char_event(void *param_1)
   int *piVar3;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_28[12];
+    uint32_t auStack_28[3];
     uint8_t pad_0_[12];
     uint32_t uStack_10;
     uint8_t pad_1_[3];

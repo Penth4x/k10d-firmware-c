@@ -62,6 +62,8 @@ void update_three_ui_elements(void *param_1)
     uVar2 = uVar2 + 0x24;
 LAB_103b0c4e:
     uVar2 = uVar2 & 0xffff;
+  default:
+    break;
   }
   iVar6 = *(int *)(iVar4 + 0xc);
   sVar1 = *(short *)(iVar6 + 0x10);
@@ -98,6 +100,8 @@ LAB_103b0c4e:
     uVar2 = uVar2 + 0x24;
 LAB_103b0d30:
     uVar2 = uVar2 & 0xffff;
+  default:
+    break;
   }
   iVar6 = *(int *)(iVar4 + 0xc);
   sVar1 = *(short *)(iVar6 + 0x10);

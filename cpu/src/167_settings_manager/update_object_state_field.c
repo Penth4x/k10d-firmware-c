@@ -18,10 +18,7 @@ uint32_t update_object_state_field(int param_1,int param_2,void *param_3,uint32_
     uVar1 = call_with_offset_c_field_10476678(*(int *)(param_1 + 8));
     iVar2 = get_or_init_sram_object_10483206();
     iVar2 = call_helper_with_second_field_1048325a(iVar2);
-    if (*(char *)(param_2 + 8) == '\0') {
-      *(short *)((int)param_3 + 2) = (short)uVar1;
-    }
-    else if (iVar2 == 9999) {
+    if ((*(char *)(param_2 + 8) == '\0') || (iVar2 == 9999)) {
       *(short *)((int)param_3 + 2) = (short)uVar1;
     }
     else {
@@ -34,7 +31,7 @@ uint32_t update_object_state_field(int param_1,int param_2,void *param_3,uint32_
     }
   }
   else {
-    piVar3 = (int *)call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8));
+    piVar3 = (int *)call_subroutine_with_offset_c_104766ae(*(int *)(param_1 + 8),(uint32_t)*(uint16_t *)((int)param_3 + 2));
     if (piVar3 == (int *)0x0) {
       uVar1 = 1;
     }

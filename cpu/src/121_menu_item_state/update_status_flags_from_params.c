@@ -40,10 +40,7 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
     iVar3 = 2;
     uVar1 = 0;
   }
-  else if (iVar3 == 3) {
-    iVar3 = 1;
-  }
-  else if (iVar3 == 4) {
+  else if ((iVar3 == 3) || (iVar3 == 4)) {
     iVar3 = 1;
   }
   else {
@@ -75,7 +72,7 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
   }
   write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(1),(uint)(iVar5));
   uVar6 = *(uint32_t *)(param_1 + 0x1c);
-  iVar3 = (*(code *)&read_byte_at_offset_0x14)(param_1);
+  iVar3 = read_byte_at_offset_0x14(param_1);
   write_object_field_byte((int *)(uVar6),(int)(3),(uint)(iVar3 != 0));
   uVar6 = *(uint32_t *)(param_1 + 0x1c);
   iVar3 = read_byte_at_offset_0x15(param_1);

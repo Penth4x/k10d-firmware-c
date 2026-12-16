@@ -22,11 +22,11 @@ cls_10562e10 * init_object_with_table_copy(cls_10562e10 *param_1)
 
 {
   int iVar1;
-  int extraout_r4;
+  int iVar_ret;
   int iVar2;
   uintptr_t sp;
   uint32_t *puVar3;
-  uint8_t auStack_14 [8];
+  uint32_t auStack_14[2];
   
   puVar3 = (uint32_t *)auStack_14;
   process_four_param_blocks((uint32_t)param_1);
@@ -45,11 +45,11 @@ cls_10562e10 * init_object_with_table_copy(cls_10562e10 *param_1)
     invoke_virtual_slot2_on_four_objects_10394478();
     *puVar3 = 0x80019e6c/*SDRAM*/;
     puVar3[1] = 0x80019c58/*SDRAM*/;
-    forward_six_params_via_helper((void *)(param_1),(uint32_t)(0),(uint32_t)(&param_1->field_0xbc),(uint32_t)(0x8001a080/*SDRAM*/),(uint32_t)(*puVar3),(uint32_t)(puVar3[1]));
-    if (extraout_r4 == 2) {
+    iVar_ret = forward_six_params_via_helper((void *)(param_1),(uint32_t)(0),(uint32_t)(&param_1->field_0xbc),(uint32_t)(0x8001a080/*SDRAM*/),(uint32_t)(*puVar3),(uint32_t)(puVar3[1]));
+    if (iVar_ret == 2) {
       return param_1;
     }
-    if (extraout_r4 == 0) {
+    if (iVar_ret == 0) {
       return param_1;
     }
   }

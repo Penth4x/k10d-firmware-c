@@ -26,7 +26,7 @@ void route_two_byte_code_payload(uint32_t param_1,uint8_t *param_2,void *param_3
   iVar1 = cpucom_resp_get_byte0(param_2);
   if ((iVar1 == 0x46) || (iVar1 = cpucom_resp_get_byte0(param_2), iVar1 == 0x48)) {
     iVar2 = get_cpucom_msg_data_ptr_104655aa(param_2);
-    pvVar3 = (void *)cpucom_resp_get_byte0(param_2);
+    pvVar3 = (void *)(uintptr_t)cpucom_resp_get_byte0(param_2);
     iVar1 = get_cpucom_msg_data_ptr_104655b6(param_2);
     console_printf((void *)0x105a7cb4/*ROM*/,pvVar3,param_3,param_4);
     iVar4 = 0;

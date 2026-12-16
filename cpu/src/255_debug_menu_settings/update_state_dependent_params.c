@@ -79,9 +79,6 @@ LAB_104ecbe0:
   if (iVar12 == 0) {
     iVar14 = 0xa4;
   }
-  else if (iVar12 == 1) {
-    iVar14 = 0xcc;
-  }
   else {
     iVar14 = 0xcc;
   }
@@ -103,16 +100,11 @@ LAB_104ecbe0:
     uRam80010c90 = (ushort)*(uint32_t *)(param_2 + 4);
   }
   if (bVar1 || (uVar7 != (uVar11 & 0xffff) || uVar8 != (uVar4 & 0xffff))) {
-    if (*(int *)(param_2 + 0x18) == 0) {
-      iVar12 = *(int *)((uint)*(byte *)(uVar13 + 0x105c2aa0/*ROM*/) * 4 + piVar15[8]);
-      uVar10 = 0;
-    }
-    else if (*(int *)(param_2 + 0x18) == 1) {
-      iVar12 = *(int *)((uint)*(byte *)(uVar13 + 0x105c2aa0/*ROM*/) * 4 + piVar15[8]);
+    iVar12 = *(int *)((uint)*(byte *)(uVar13 + 0x105c2aa0/*ROM*/) * 4 + piVar15[8]);
+    if (*(int *)(param_2 + 0x18) == 1) {
       uVar10 = 1;
     }
     else {
-      iVar12 = *(int *)((uint)*(byte *)(uVar13 + 0x105c2aa0/*ROM*/) * 4 + piVar15[8]);
       uVar10 = 0;
     }
     *(uint8_t *)(iVar12 + 0x10) = uVar10;

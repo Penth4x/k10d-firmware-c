@@ -169,16 +169,9 @@ code_r0x104d295c:
       param_2[0x10] = 0;
     }
     uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0xb);
-    if (((((uVar7 == 0xf) || (uVar7 == 8)) || (uVar7 == 0xb)) || ((uVar7 == 9 || (uVar7 == 0xc))))
-       || ((uVar7 == 0x10 || (uVar7 == 0x11)))) {
-      *(uint8_t *)((int)piVar19 + 3) = uVar18;
-      uVar17 = lookup_two_byte_table_entry_1045a6c0(uVar2,uVar6 & 0xff,uVar4,uVar3,*(char *)((int)piVar19 + 3));
-      uVar6 = (uint)uVar17;
-    }
-    else if ((uVar7 == 0xd) || (uVar7 == 0xe)) {
-      uVar6 = 0;
-    }
-    else if (iVar5 == 0) {
+    if ((((((uVar7 == 0xf) || (uVar7 == 8)) || (uVar7 == 0xb)) || ((uVar7 == 9 || (uVar7 == 0xc))))
+        || ((uVar7 == 0x10 || (uVar7 == 0x11)))) ||
+       ((uVar7 != 0xd) && (uVar7 != 0xe) && (iVar5 == 0))) {
       *(uint8_t *)((int)piVar19 + 3) = uVar18;
       uVar17 = lookup_two_byte_table_entry_1045a6c0(uVar2,uVar6 & 0xff,uVar4,uVar3,*(char *)((int)piVar19 + 3));
       uVar6 = (uint)uVar17;
@@ -211,14 +204,14 @@ code_r0x104d295c:
     param_2[0x14] = iVar5;
     iVar11 = 0;
     iVar8 = 0;
-    puVar1 = &DAT_105b9d04/*ROM*/;
+    puVar1 = DAT_105b9d04/*ROM*/;
     do {
       if (*(int *)((char*)puVar1 + 0xb4) == iVar5) {
         iVar5 = setting_get(*(int *)(param_1 + 0x14),
-                             *(int *)((uint8_t *)&DAT_105b9dbc/*ROM*/ + iVar11 * 0xc) + iVar10);
+                             *(int *)(DAT_105b9dbc/*ROM*/ + iVar11 * 0xc) + iVar10);
         param_2[0x15] = iVar5;
         iVar5 = setting_get(*(int *)(param_1 + 0x14),
-                             *(int *)((uint8_t *)&DAT_105b9dc0/*ROM*/ + iVar11 * 0xc) + iVar10);
+                             *(int *)(DAT_105b9dc0/*ROM*/ + iVar11 * 0xc) + iVar10);
         param_2[0x16] = iVar5;
         break;
       }
@@ -436,10 +429,10 @@ LAB_104d307c:
   iVar5 = 0;
   iVar10 = 0;
   do {
-    if (*(int *)((uint8_t *)&DAT_105b9d04/*ROM*/ + iVar10) == iVar8) {
-      iVar8 = setting_get(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9d08/*ROM*/ + iVar5 * 0xc));
+    if (*(int *)(DAT_105b9d04/*ROM*/ + iVar10) == iVar8) {
+      iVar8 = setting_get(*(int *)(param_1 + 0x14),*(int *)(DAT_105b9d08/*ROM*/ + iVar5 * 0xc));
       param_2[0x15] = iVar8;
-      iVar5 = setting_get(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9d0c/*ROM*/ + iVar5 * 0xc));
+      iVar5 = setting_get(*(int *)(param_1 + 0x14),*(int *)(DAT_105b9d0c/*ROM*/ + iVar5 * 0xc));
       param_2[0x16] = iVar5;
       break;
     }

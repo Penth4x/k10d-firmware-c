@@ -26,7 +26,7 @@ void check_and_update_pair_fields_103739d4(void *param_1)
   if (((*(char *)((int)param_1 + 0x1f) != '\0') && (*(short *)((int)param_1 + 0x30) != 0)) &&
      (*(short *)((int)param_1 + 0x32) != 0)) {
     iStack_c = 0;
-    dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
+    dispatch_event_and_return_offset((cls_10557c88_hdr *)(void *)param_1,&iStack_c,0xffffffff);
     if (iStack_c != 0) {
       if (((uint)*(ushort *)(iStack_c + 4) != (uint)*(ushort *)((int)param_1 + 0x30)) ||
          (*(short *)(iStack_c + 6) != *(short *)((int)param_1 + 0x32))) {

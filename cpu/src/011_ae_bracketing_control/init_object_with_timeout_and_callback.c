@@ -28,10 +28,10 @@ cls_10557a18 * init_object_with_timeout_and_callback(cls_10557a18 *obj)
   obj->field_0x14 = 0;
   obj->field_0x15 = 0;
   obj->field_0x114 = 0;
-  status = query_state_and_flag_range(obj, (uint32_t *)0x0);
+  status = query_state_and_flag_range(&obj->base_10557c88, (uint32_t *)0x0);
   if (status == 0) {
     event_offset = 0;
-    status = dispatch_event_and_return_offset(obj, &event_offset, 0xffffffff);
+    status = dispatch_event_and_return_offset(&obj->base_10557c88, &event_offset, 0xffffffff);
     if ((status == 1) && (event_offset != 0)) {
       obj->field_0x16 = *(uint16_t *)(event_offset + 4);
       *(uint16_t *)&obj->field_0x18 = *(uint16_t *)(event_offset + 6);

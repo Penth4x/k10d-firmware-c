@@ -22,10 +22,10 @@ int cls_105b7e94_new(cls_105b7e94 *param_1,byte param_2,char param_3,uint32_t pa
      (param_1 = (cls_105b7e94 *)heap_alloc((void *)0xc), param_1 != (cls_105b7e94 *)0x0)) {
     cls_105b7e2c_new((cls_105b7e2c *)param_1,7,5);
     ((cls_105b7e2c *)param_1)->field_0x8 = 0x105b7e94/*ROM*/;
-    set_byte_in_buffer_if_in_range(param_1,param_3 << 7 | param_2,2);
-    set_byte_in_buffer_if_in_range(param_1,param_4,3);
-    insert_element_at_index(param_1,param_5,4,1);
-    set_byte_in_buffer_if_in_range(param_1,param_6,6);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,param_3 << 7 | param_2,2);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,param_4,3);
+    insert_element_at_index(&param_1->base_105b7e2c,param_5,4,1);
+    set_byte_in_buffer_if_in_range(&param_1->base_105b7e2c,param_6,6);
   }
   return (int)param_1;
 }

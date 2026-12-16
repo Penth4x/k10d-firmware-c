@@ -9,6 +9,7 @@
 uint32_t * allocate_and_zero_struct_104e43a4(uint32_t *param_1)
 
 {
+  void *pv_alloc_;
   uint32_t uVar1;
   
   if ((param_1 != (uint32_t *)0x0) ||
@@ -32,7 +33,8 @@ uint32_t * allocate_and_zero_struct_104e43a4(uint32_t *param_1)
     param_1[0x10] = 0;
     param_1[0x11] = 0;
     param_1[0x12] = 0;
-    uVar1 = get_system_heap();
+    pv_alloc_ = get_system_heap();
+    uVar1 = (uintptr_t)pv_alloc_;
     param_1[0x12] = uVar1;
   }
   return param_1;

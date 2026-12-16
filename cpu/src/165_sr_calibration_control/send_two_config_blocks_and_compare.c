@@ -30,14 +30,16 @@ void send_two_config_blocks_and_compare(int param_1)
   uint32_t uVar4;
   uintptr_t sp;
   uint8_t *puVar5;
-  uint8_t auStackY_a8[16];   /* grown: written through an alias up to +16 */
+  uint16_t *puVar5_h;
+  uint32_t auStackY_a8[4];   /* grown: written through an alias up to +16 */
   /* stock frame offsets 0x68..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_68[80];
     uint16_t auStack_18[4];
     uint16_t auStack_10[4];
   } frame_;
-  puVar5 = auStackY_a8;
+  puVar5 = (uint8_t *)auStackY_a8;
+  puVar5_h = (uint16_t *)auStackY_a8;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9fcc/*ROM*/,6,0xff,'\0');
   iVar1 = get_or_create_singleton_object_1046d20c();
   iVar1 = *(int *)(iVar1 + 4);
@@ -50,10 +52,10 @@ void send_two_config_blocks_and_compare(int param_1)
   bVar2 = read_byte_at_offset_six(frame_.auStack_18);
   bVar3 = read_byte_at_offset_seven(frame_.auStack_18);
   format_string_to_buffer_10545140(frame_.auStack_68,&DAT_105a9fd8/*ROM*/,(void *)(uint)bVar2,(void *)(uint)bVar3);
-  *(uint16_t *)(puVar5 + 2) = 6;
-  *(uint16_t *)(puVar5 + 6) = 0xff;
+  puVar5_h[1] = 6;
+  puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,frame_.auStack_68,*(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6),
+  dispatch_actuator_drive_command(param_1,5,2,frame_.auStack_68,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
   puVar5[3] = 0;
   puVar5[7] = 0;
@@ -75,15 +77,15 @@ LAB_10472af8:
     uVar4 = 1;
   }
   wait_for_state_two_with_optional_delay(param_1,uVar4);
-  *(uint16_t *)(puVar5 + 2) = 6;
-  *(uint16_t *)(puVar5 + 6) = 0xff;
+  puVar5_h[1] = 6;
+  puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9ff0/*ROM*/,*(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6),
+  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9ff0/*ROM*/,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
-  *(uint16_t *)(puVar5 + 2) = 6;
-  *(uint16_t *)(puVar5 + 6) = 0xff;
+  puVar5_h[1] = 6;
+  puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,&DAT_105aa004/*ROM*/,*(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6),
+  dispatch_actuator_drive_command(param_1,5,2,&DAT_105aa004/*ROM*/,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
   free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   free_heap_if_flag_set_1045c56c(frame_.auStack_18,2);

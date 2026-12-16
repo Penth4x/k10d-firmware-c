@@ -19,7 +19,7 @@
 uint32_t init_object_with_two_ids_104e803e(cls_105c1610 *param_1)
 
 {
-  alloc_pool_and_init_task((int *)&param_1->field_0x10,0x10,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0x188,0);
   param_1->field_0x17c = 3;
   return 1;

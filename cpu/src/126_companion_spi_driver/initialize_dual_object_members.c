@@ -31,7 +31,7 @@ void initialize_dual_object_members(cls_105a1718 *param_1)
     cls_105a1748_new(pcVar1);
   }
   param_1->field_0x4 = (uint32_t)((void *)pcVar1);
-  store_value_if_valid((void*)(pcVar1),0xa2);
+  store_value_if_valid((cls_1059e2b8 *)(void *)(pcVar1),0xa2);
   iVar3 = *(int *)(param_1->field_0x4 + 4);
   iVar3 = (((vtbl_entry*)(iVar3))[2].fn)(param_1->field_0x4 + ((vtbl_entry*)(iVar3))[2].adj,0);
   if (iVar3 != 0) {
@@ -43,7 +43,7 @@ void initialize_dual_object_members(cls_105a1718 *param_1)
       cls_105a16c8_new(pcVar2);
     }
     param_1->field_0x8 = (uint32_t)((void *)pcVar2);
-    store_value_if_valid((void*)(pcVar2),0xa3);
+    store_value_if_valid((cls_1059e2b8 *)(void *)(pcVar2),0xa3);
     iVar3 = *(int *)(param_1->field_0x8 + 4);
     (((vtbl_entry*)(iVar3))[2].fn)(param_1->field_0x8 + ((vtbl_entry*)(iVar3))[2].adj,0);
   }

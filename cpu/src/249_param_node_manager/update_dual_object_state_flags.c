@@ -26,11 +26,11 @@ void update_dual_object_state_flags(int param_1)
   int iVar2;
   
   *(uint32_t *)(param_1 + 0x8c) = 1;
-  if (*(int *)(param_1 + 8) == _DAT_105bb618/*ROM*/) {
+  if (*(int *)(param_1 + 8) == (int)_DAT_105bb618/*ROM*/) {
     *(uint32_t *)(param_1 + 0x8c) = 2;
   }
   uVar1 = 1;
-  if (*(int *)(param_1 + 8) != _DAT_105bb614/*ROM*/) {
+  if (*(int *)(param_1 + 8) != (int)_DAT_105bb614/*ROM*/) {
     uVar1 = 2;
   }
   iVar2 = **(int **)(param_1 + 0x78);

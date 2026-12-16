@@ -37,7 +37,7 @@ uint32_t get_setting_toggle_value(cls_10596430 *param_1,int param_2)
     if (bRam1059642d == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_18[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_18[iVar2]; }
   }
   else if (param_2 == 0x1860013) {
     auStack_18[2] = 0x1860016;
@@ -50,7 +50,7 @@ uint32_t get_setting_toggle_value(cls_10596430 *param_1,int param_2)
     if (bRam1059642f == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_18[iVar2 + 2];
+    if (iVar2 != 0xff) { uVar1 = auStack_18[iVar2 + 2]; }
   }
   return uVar1;
 }

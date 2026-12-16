@@ -24,7 +24,7 @@ uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
   uint32_t *puVar3;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_14[4];
+    uint32_t auStack_14[1];
     uint8_t pad_0_[7];
     uint8_t uStack_9;
   } frame_;

@@ -14,7 +14,6 @@
 int cls_10597d1c_new(cls_10597d1c *param_1)
 
 {
-  uint32_t extraout_r5;
   void *pvVar1;
   void *pvVar2;
   uintptr_t sp;
@@ -29,19 +28,19 @@ int cls_10597d1c_new(cls_10597d1c *param_1)
   {
     cls_105956e0_new((cls_105956e0 *)param_1);
     param_1->field_0x10 = (uintptr_t)((void *)0x10597d1c/*ROM*/);
-    *(uint32_t *)((uint8_t *)param_1 + 0x14) = 0x0;
-    *(uint32_t *)((uint8_t *)param_1 + 0x18) = 0x0;
-    *(uint32_t *)((uint8_t *)param_1 + 0x1c) = 0x0;
+    param_1->field_0x14 = 0x0;
+    param_1->field_0x18 = 0x0;
+    param_1->field_0x1c = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x20) = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x21) = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x22) = 0xff;
     *(uint8_t *)((uint8_t *)param_1 + 0x23) = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x24) = 0xff;
     *(uint8_t *)((uint8_t *)param_1 + 0x25) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x26) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x28) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x2a) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x2c) = 0x0;
+    param_1->field_0x26 = 0x0;
+    param_1->field_0x28 = 0x0;
+    param_1->field_0x2a = 0x0;
+    param_1->field_0x2c = 0x0;
     puVar4[3] = 0;
     puVar4[7] = 0;
     puVar4[0xb] = 0;
@@ -54,7 +53,7 @@ int cls_10597d1c_new(cls_10597d1c *param_1)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[2].adj);
     (((vtbl_entry*)(param_1->field_0x10))[3].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[3].adj);
-    init_object_subsystem_103f6d4c(param_1,extraout_r5,pvVar1,pvVar2);
+    init_object_subsystem_103f6d4c(param_1,0,pvVar1,pvVar2);
   }
   return (int)param_1;
 }

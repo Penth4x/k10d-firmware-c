@@ -22,7 +22,7 @@ void write_sensor_config_block(cls_105c2968 *param_1,int param_2,int *param_3)
 {
   int iVar1;
   int iVar2;
-  uint8_t *puVar3;
+  volatile uint8_t *puVar3;
   int iVar4;
   
   FUN_10450a66((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(*param_3 + param_2)));
@@ -36,7 +36,7 @@ void write_sensor_config_block(cls_105c2968 *param_1,int param_2,int *param_3)
   FUN_10450c42((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[6] + iVar4)));
   FUN_10450c82((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(0));
   FUN_10450cb6((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[7] + iVar4)));
-  puVar3 = (uint8_t *)FUN_10450cee((uint32_t)(param_1->field_0x8 + 0x12));
+  puVar3 = (volatile uint8_t *)FUN_10450cee((uint32_t)(param_1->field_0x8 + 0x12));
   iVar1 = *(int *)(param_3[8] + param_2 * 4);
   iVar4 = 0;
   iVar2 = 0x3f;

@@ -33,7 +33,7 @@ int process_32_byte_record_stream_10539d34(void *param_1,int param_2,uint param_
   uint uVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_23c [8];
+  uint32_t auStack_23c[2];
   byte abStack_234 [512];
   int iStack_34;
   uint uStack_30;

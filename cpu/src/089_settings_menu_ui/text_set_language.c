@@ -18,7 +18,7 @@ void text_set_language(int param_1,uint8_t param_2)
   int iVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_10 [8];
+  uint32_t auStack_10[2];
   
   piVar3 = (int *)auStack_10;
   *(uint8_t *)(param_1 + 0x58) = param_2;

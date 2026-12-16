@@ -115,6 +115,8 @@ uint32_t map_index_to_group_id(void *param_1,uint32_t param_2,int param_3)
     case 0x56:
     case 0x57:
       uVar1 = 0x58;
+    default:
+      break;
     }
   }
   if (param_3 < 0) {
@@ -220,6 +222,8 @@ uint32_t map_index_to_group_id(void *param_1,uint32_t param_2,int param_3)
     case 0x56:
     case 0x57:
       uVar1 = 0x47;
+    default:
+      break;
     }
   }
   return uVar1;

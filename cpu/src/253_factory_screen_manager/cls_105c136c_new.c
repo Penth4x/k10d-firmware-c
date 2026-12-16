@@ -21,7 +21,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
   uint32_t uVar3;
   uint8_t *puVar4;
   uint32_t *puVar5;
-  uint8_t *puVar6;
+  uint32_t *puVar6;
   cls_105b3cfc *pcVar7;
   cls_105b3d9c *pcVar8;
   int *piVar9;
@@ -30,17 +30,14 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
   int iVar12;
   int iVar13;
   uintptr_t sp;
-  /* stock frame offsets 0x34..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x34..0x8: contiguous 44-byte region (uVar3 = apcStack_34+7 writes 8B across auStack_18+uStack_14) */
   struct {
-    cls_105b4bbc* apcStack_34[5];
-    uint8_t pad_0_[8];
-    uint8_t auStack_18[4];
+    cls_105b4bbc* apcStack_34[5];  /* -0x34 .. -0x20 */
+    uint8_t pad_0_[8];             /* -0x20 .. -0x18 */
+    uint8_t auStack_18[4];         /* -0x18 .. -0x14 */
+    uint32_t uStack_14;            /* -0x14 .. -0x10 */
+    uint8_t local_10[8];           /* -0x10 .. -0x08 */
   } frame_;
-  uint8_t local_20 [8];
-  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
-    uint32_t uStack_14;  /* +0x00 */
-    uint8_t local_10[8];  /* +0x04 */
-  } _cfg_14;
   
   if ((param_1 != (cls_105c136c *)0x0) || (param_1 = (cls_105c136c *)heap_alloc((void *)0x48), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
     cls_105b49ec_new((cls_105b49ec *)param_1);
@@ -85,11 +82,11 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     (((vtbl_entry*)(iVar12))[16].fn)((int)puVar5 + (int)sVar1,pcVar8,0);
     uVar10 = (uintptr_t)(frame_.apcStack_34 + 5);
     piVar11 = (int *)alloc_two_word_pair_1045c3dc((uint32_t *)uVar10,0x10,0x10);
-    add_two_structs_into_param1(_cfg_14.local_10,(int *)puVar6,piVar11);
+    add_two_structs_into_param1(frame_.local_10,(int *)puVar6,piVar11);
     iVar12 = 8;
     do {
       iVar13 = iVar12 + -4;
-      *(uint32_t *)(iVar13 + (int)(frame_.apcStack_34 + 3)) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar12);
+      *(uint32_t *)(iVar13 + (int)(frame_.apcStack_34 + 3)) = *(uint32_t *)((int)&frame_.uStack_14 + iVar12);
       iVar12 = iVar13;
     } while (iVar13 != 0);
     ppcVar2 = frame_.apcStack_34 + 1;

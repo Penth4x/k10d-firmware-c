@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_eleven_bytes_to_offset_0x2b(int *param_1,int param_2)
+void copy_eleven_bytes_to_offset_0x2b(cls_105aaf78 *_self_p1,int param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   

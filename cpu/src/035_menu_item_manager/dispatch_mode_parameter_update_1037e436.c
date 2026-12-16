@@ -26,124 +26,101 @@ void dispatch_mode_parameter_update_1037e436(int menu_id, uint32_t case_index)
   int obj_b;
   int vtbl_b;
   int copy_off;
-  uint32_t buf_a;
+  uint32_t buf_a[2];
   uint32_t pair_words[4];
-  uint8_t scratch_0[4];
-  uint8_t scratch_4[4];
-  uint8_t scratch_5[4];
-  uint8_t scratch_2[4];
-  uint8_t scratch_1[4];
-  uint8_t scratch_3[8];
+  uint32_t scratch_pair[2];
 
   obj_a = menu_item_register(menu_id,0x306001d);
   obj_b = menu_item_register(menu_id,0x306001e);
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
   (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 0);
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].fn)
-            (&buf_a, obj_a + ((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].adj);
+            (buf_a, obj_a + ((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].adj);
   pair_buf = pair_words + 1;
   alloc_two_word_pair_1045bc2e(pair_buf, 0, 0);
   switch (case_index) {
   case 0:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(&buf_a);
-    vtbl_b = get_second_word_of_struct(&buf_a);
+    obj_a = read_first_word_1045bd4c(buf_a);
+    vtbl_b = get_second_word_of_struct(buf_a);
     store_two_words_to_memory(pair_buf, obj_a + 0x5e, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
-    copy_off = 8;
-    do {
-      copy_off += -4;
-      *(uint32_t *)((int)scratch_0 + copy_off) = *(uint32_t *)((int)pair_words + copy_off);
-    } while (copy_off != 0);
-    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_0);
-    free_heap_block_if_flagged_1045bc54(scratch_0, 2);
+    scratch_pair[1] = pair_buf[1];
+    scratch_pair[0] = pair_buf[0];
+    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
+    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 1:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(&buf_a);
-    vtbl_b = get_second_word_of_struct(&buf_a);
+    obj_a = read_first_word_1045bd4c(buf_a);
+    vtbl_b = get_second_word_of_struct(buf_a);
     store_two_words_to_memory(pair_buf, obj_a + 0xbe, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
-    copy_off = 8;
-    do {
-      copy_off += -4;
-      *(uint32_t *)((int)scratch_1 + copy_off) = *(uint32_t *)((int)pair_words + copy_off);
-    } while (copy_off != 0);
-    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_1);
-    free_heap_block_if_flagged_1045bc54(scratch_1, 2);
+    scratch_pair[1] = pair_buf[1];
+    scratch_pair[0] = pair_buf[0];
+    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
+    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 2:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(&buf_a);
-    vtbl_b = get_second_word_of_struct(&buf_a);
+    obj_a = read_first_word_1045bd4c(buf_a);
+    vtbl_b = get_second_word_of_struct(buf_a);
     store_two_words_to_memory(pair_buf, obj_a + 0xa6, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
-    copy_off = 8;
-    do {
-      copy_off += -4;
-      *(uint32_t *)((int)scratch_2 + copy_off) = *(uint32_t *)((int)pair_words + copy_off);
-    } while (copy_off != 0);
-    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_2);
-    free_heap_block_if_flagged_1045bc54(scratch_2, 2);
+    scratch_pair[1] = pair_buf[1];
+    scratch_pair[0] = pair_buf[0];
+    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
+    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 3:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(&buf_a);
-    vtbl_b = get_second_word_of_struct(&buf_a);
+    obj_a = read_first_word_1045bd4c(buf_a);
+    vtbl_b = get_second_word_of_struct(buf_a);
     store_two_words_to_memory(pair_buf, obj_a + 0xd4, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
-    copy_off = 8;
-    do {
-      copy_off += -4;
-      *(uint32_t *)((int)scratch_3 + copy_off) = *(uint32_t *)((int)pair_words + copy_off);
-    } while (copy_off != 0);
-    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_3);
-    free_heap_block_if_flagged_1045bc54(scratch_3, 2);
+    scratch_pair[1] = pair_buf[1];
+    scratch_pair[0] = pair_buf[0];
+    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
+    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 4:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(&buf_a);
-    vtbl_b = get_second_word_of_struct(&buf_a);
+    obj_a = read_first_word_1045bd4c(buf_a);
+    vtbl_b = get_second_word_of_struct(buf_a);
     store_two_words_to_memory(pair_buf, obj_a + 0x76, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
-    copy_off = 8;
-    do {
-      copy_off += -4;
-      *(uint32_t *)((int)scratch_4 + copy_off) = *(uint32_t *)((int)pair_words + copy_off);
-    } while (copy_off != 0);
-    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_4);
-    free_heap_block_if_flagged_1045bc54(scratch_4, 2);
+    scratch_pair[1] = pair_buf[1];
+    scratch_pair[0] = pair_buf[0];
+    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
+    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 5:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(&buf_a);
-    vtbl_b = get_second_word_of_struct(&buf_a);
+    obj_a = read_first_word_1045bd4c(buf_a);
+    vtbl_b = get_second_word_of_struct(buf_a);
     store_two_words_to_memory(pair_buf, obj_a + 0x8e, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
-    copy_off = 8;
-    do {
-      copy_off += -4;
-      *(uint32_t *)((int)scratch_5 + copy_off) = *(uint32_t *)((int)pair_words + copy_off);
-    } while (copy_off != 0);
-    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_5);
-    free_heap_block_if_flagged_1045bc54(scratch_5, 2);
+    scratch_pair[1] = pair_buf[1];
+    scratch_pair[0] = pair_buf[0];
+    (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
+    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   default:
     break;
   }
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
-  free_heap_block_if_flagged_1045bc54(&buf_a, 2);
+  free_heap_block_if_flagged_1045bc54(buf_a, 2);
   return;
 }

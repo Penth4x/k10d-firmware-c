@@ -29,7 +29,7 @@ void dispatch_event_by_type_and_code_1036cb20(cls_10557d80 *obj,int *event)
       }
     }
   }
-  else if ((event_type != 2) && (event_type == 4)) {
+  else if (event_type == 4) {
     event_code = event[1];
     global_offset = _DAT_105bb5f4/*ROM*/;
     if (event_code != 7) {

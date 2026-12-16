@@ -51,17 +51,7 @@ void dispatch_exposure_mode_command(int obj_base, int mode_code, int sub_mode, i
       *(short *)(*(int *)(item_d + 0xc) + 8) + item_d, 0);
 
   if (cmd_flag == 1) {
-    if ((sub_mode == 3) || (sub_mode == 2) || (sub_mode == 1)) {
-      ((vtbl_entry *)(*(int *)(item_a + 0xc)))[1].fn(
-          *(short *)(*(int *)(item_a + 0xc) + 8) + item_a, 1);
-      ((vtbl_entry *)(*(int *)(item_c + 0xc)))[1].fn(
-          *(short *)(*(int *)(item_c + 0xc) + 8) + item_c, 1);
-      *scratch_word = 7;
-      compute_indexed_pair_offsets(obj_base, item_d, pair_buf, 5, *scratch_word);
-      ((vtbl_entry *)(*(int *)(item_d + 0xc)))[1].fn(
-          *(short *)(*(int *)(item_d + 0xc) + 8) + item_d, 1);
-    }
-    else if (mode_code == 0xfffe) {
+    if (((sub_mode == 3) || (sub_mode == 2) || (sub_mode == 1)) || (mode_code == 0xfffe)) {
       ((vtbl_entry *)(*(int *)(item_a + 0xc)))[1].fn(
           *(short *)(*(int *)(item_a + 0xc) + 8) + item_a, 1);
       ((vtbl_entry *)(*(int *)(item_c + 0xc)))[1].fn(

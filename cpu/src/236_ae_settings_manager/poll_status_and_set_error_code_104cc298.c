@@ -24,15 +24,10 @@ void poll_status_and_set_error_code_104cc298(int param_1)
   uint32_t uVar1;
   int iVar2;
   uintptr_t sp;
-  uint8_t *puVar3;
   bool bVar4;
-  /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2c[4];
-    uint8_t pad_0_[28];
     uint uStack_c;
   } frame_;
-  puVar3 = frame_.auStack_2c;
   bVar4 = false;
   if (*(char *)(param_1 + 0x9c) == '\0') {
     iVar2 = forward_call_with_fixed_args(*(uint32_t *)(param_1 + 0x48),(uint)*(ushort *)(param_1 + 0xa2),
@@ -50,8 +45,7 @@ LAB_104cc3b4:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    puVar3[3] = *(uint8_t *)(param_1 + 0xa5);
-    iVar2 = call_helper_with_fixed_last_arg(*(uint32_t *)(param_1 + 0x48),0x18 + (uint32_t)param_1,(uint16_t)uVar1,*(uint8_t *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
+    iVar2 = call_helper_with_fixed_last_arg(*(uint32_t *)(param_1 + 0x48),0x18 + (uint32_t)param_1,*(uint16_t *)(param_1 + 0xa2),*(uint8_t *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
     if (iVar2 != 0) {
       frame_.uStack_c = 0;
       while( true ) {

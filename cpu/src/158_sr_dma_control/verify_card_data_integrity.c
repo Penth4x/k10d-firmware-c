@@ -88,7 +88,7 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
         puVar5[_cfg_38.cStack_2c.field_0x10] = 0;
         iVar4 = heap_alloc_2((int)pvVar6);
         _cfg_38.uStack_38 = 0;
-        uVar13 = SUB42(pvVar6,0);
+        uVar13 = (uint16_t)(uintptr_t)pvVar6;
         _cfg_38.uStack_34 = uVar13;
         _cfg_38.iStack_30 = iVar4;
         call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,0);

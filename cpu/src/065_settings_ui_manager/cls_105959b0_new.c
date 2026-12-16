@@ -13,10 +13,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cls_105959b0_new(uint32_t *param_1,uint32_t param_2,void *r6_in,void *r7_in)
+int cls_105959b0_new(cls_105959b0 *_self_p1,uint32_t param_2,void *r6_in,void *r7_in)
 
 {
-  uint32_t extraout_r5;
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x28), param_1 != (uint32_t *)0x0)) {
@@ -33,7 +33,7 @@ int cls_105959b0_new(uint32_t *param_1,uint32_t param_2,void *r6_in,void *r7_in)
     *(uint8_t *)((int)param_1 + 0x27) = 0;
     (*_DAT_105959c4/*ROM*/)((int)_DAT_105959c0/*ROM*/ + (int)param_1);
     (((vtbl_entry*)(param_1[4]))[3].fn)((int)((vtbl_entry*)(param_1[4]))[3].adj + (int)param_1);
-    init_object_substructures_103cc040(param_1,extraout_r5,r6_in,r7_in);
+    init_object_substructures_103cc040(param_1,0,r6_in,r7_in);
   }
   return (int)param_1;
 }

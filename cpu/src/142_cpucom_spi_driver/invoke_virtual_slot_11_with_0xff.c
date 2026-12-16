@@ -6,9 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_11_with_0xff(int *param_1)
+uint32_t invoke_virtual_slot_11_with_0xff(int *param_1)
 
 {
-  (((vtbl_entry*)(*param_1))[11].fn)((int)((vtbl_entry*)(*param_1))[11].adj + (int)param_1,1,0xff);
-  return;
+  return (((vtbl_entry*)(*param_1))[11].fn)((int)((vtbl_entry*)(*param_1))[11].adj + (int)param_1,1,0xff);
 }

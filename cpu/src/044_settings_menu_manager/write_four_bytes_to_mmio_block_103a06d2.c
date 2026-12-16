@@ -19,7 +19,7 @@
 uint32_t write_four_bytes_to_mmio_block_103a06d2(cls_10564530 *param_1)
 
 {
-  uint8_t *puVar1;
+  uint32_t *puVar1;
   
   puVar1 = &param_1->field5_0x8;
   call_helper_on_fetched_object(puVar1,0x10);

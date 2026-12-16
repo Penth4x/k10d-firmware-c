@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_four_buffer_offsets(uint32_t *param_1,void *param_2)
+void compute_four_buffer_offsets(cls_105d65d0 *_self_p1,void *param_2)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   int iVar3;

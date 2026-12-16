@@ -39,52 +39,55 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   int iVar4;
   int iVar5;
   uintptr_t sp;
-  uint32_t auStack_5c[4];
-  uint16_t uStack_4c;
-  uint32_t uStack_48;
-  uint32_t uStack_44;
-  int iStack_40;
-  int iStack_3c;
-  int iStack_38;
-  int iStack_34;
-  char cStack_30;
+  struct {   /* stock frame layout: SP-0x5c .. SP-0x2f (0x2d bytes) */
+    uint32_t auStack_5c[4];
+    uint16_t uStack_4c;
+    uint8_t pad_4a[2];
+    uint32_t uStack_48;
+    uint32_t uStack_44;
+    int iStack_40;
+    int iStack_3c;
+    int iStack_38;
+    int iStack_34;
+    char cStack_30;
+  } _cfg_5c;
   iVar2 = get_or_create_singleton_object_104fb12e();
   iVar2 = *(int *)(iVar2 + 0x78);
-  auStack_5c[0] = 0;
-  auStack_5c[1] = 0;
-  auStack_5c[2] = 0;
-  auStack_5c[3] = 0;
-  uStack_4c = 0;
-  uStack_48 = 0;
-  uStack_44 = 0;
-  iStack_40 = 0;
-  iStack_3c = 0;
-  iStack_38 = 0;
-  iStack_34 = 0;
-  cStack_30 = '\0';
+  _cfg_5c.auStack_5c[0] = 0;
+  _cfg_5c.auStack_5c[1] = 0;
+  _cfg_5c.auStack_5c[2] = 0;
+  _cfg_5c.auStack_5c[3] = 0;
+  _cfg_5c.uStack_4c = 0;
+  _cfg_5c.uStack_48 = 0;
+  _cfg_5c.uStack_44 = 0;
+  _cfg_5c.iStack_40 = 0;
+  _cfg_5c.iStack_3c = 0;
+  _cfg_5c.iStack_38 = 0;
+  _cfg_5c.iStack_34 = 0;
+  _cfg_5c.cStack_30 = '\0';
   alloc_and_zero_struct_1041a95a(&_cfg_2c.uStack_2c);
   _cfg_2c.iStack_c = 0;
-  auStack_5c[0] = *(uint32_t *)(iVar2 + 0x30);
-  auStack_5c[1] = *(uint32_t *)(iVar2 + 0x34);
-  auStack_5c[2] = *(uint32_t *)(iVar2 + 0x38);
-  auStack_5c[3] = *(uint32_t *)(iVar2 + 0x3c);
-  uStack_48 = 0x2b00;
+  _cfg_5c.auStack_5c[0] = *(uint32_t *)(iVar2 + 0x30);
+  _cfg_5c.auStack_5c[1] = *(uint32_t *)(iVar2 + 0x34);
+  _cfg_5c.auStack_5c[2] = *(uint32_t *)(iVar2 + 0x38);
+  _cfg_5c.auStack_5c[3] = *(uint32_t *)(iVar2 + 0x3c);
+  _cfg_5c.uStack_48 = 0x2b00;
   if (*(int *)(param_1 + 0x84) != 0) {
     _cfg_2c.iStack_c = *(int *)(param_1 + 0x84) + 0x880;
   }
-  uStack_4c = param_4;
-  uStack_44 = param_2;
-  iStack_40 = param_3;
-  iStack_3c = param_3;
-  iStack_38 = param_3;
-  iStack_34 = param_3;
+  _cfg_5c.uStack_4c = param_4;
+  _cfg_5c.uStack_44 = param_2;
+  _cfg_5c.iStack_40 = param_3;
+  _cfg_5c.iStack_3c = param_3;
+  _cfg_5c.iStack_38 = param_3;
+  _cfg_5c.iStack_34 = param_3;
   eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),0x100);
   iVar5 = **(int **)(param_1 + 0x4c);
   (((vtbl_entry*)(iVar5))[10].fn)
-            ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[10].adj,&auStack_5c[0]);
+            ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[10].adj,&_cfg_5c.auStack_5c[0]);
   eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),0x100,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  cVar1 = cStack_30;
-  if (cStack_30 == '\0') {
+  cVar1 = _cfg_5c.cStack_30;
+  if (_cfg_5c.cStack_30 == '\0') {
     *(uint32_t *)(iVar2 + 0x40) = _cfg_2c.uStack_1c;
     *(uint32_t *)(iVar2 + 0x44) = _cfg_2c.uStack_18;
     *(uint32_t *)(iVar2 + 0x48) = _cfg_2c.uStack_14;
@@ -99,7 +102,7 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
     *(uint32_t *)(iVar2 + 0x44) = _cfg_2c.uStack_18;
     *(uint32_t *)(iVar2 + 0x48) = _cfg_2c.uStack_14;
     *(uint32_t *)(iVar2 + 0x4c) = _cfg_2c.uStack_10;
-    copy_struct_fields_to_buffer_1052a012((uint32_t)param_1);
+    copy_struct_fields_to_buffer_1052a012((uint32_t)iVar2);
     if ((*(int *)(param_1 + 0x84) != 0) &&
        (iVar5 = *(int *)(param_1 + 0x84) + 0x880,
        *(char *)(*(int *)(param_1 + 0x84) + 0x8c0) != '\0')) {

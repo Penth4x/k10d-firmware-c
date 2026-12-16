@@ -42,6 +42,8 @@ uint dispatch_mode_transition_1051a964(cls_105d6684 *param_1,int param_2)
       uVar4 = initialize_object_from_source_1051ac4e((int)param_1,iVar1);
       (((vtbl_entry*)(param_1->field_0x10))[7].fn)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[7].adj,iVar1);
+    default:
+      break;
     }
   }
   return uVar4;

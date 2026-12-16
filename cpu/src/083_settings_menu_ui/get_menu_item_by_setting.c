@@ -23,6 +23,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
   int iVar1;
   uint uVar2;
   uint32_t *puVar3;
+  int tbl_len;
   uintptr_t sp;
   uint32_t auStack_28[8];
   
@@ -50,6 +51,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
       iVar1 = 3;
     }
     puVar3 = &auStack_28[0];
+    tbl_len = 4;
   }
   else if (param_2 == 0x185001d) {
     auStack_28[4] = 0x1850020;
@@ -63,6 +65,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
       iVar1 = 1;
     }
     puVar3 = &auStack_28[4];
+    tbl_len = 2;
   }
   else {
     if (param_2 != 0x1850023) {
@@ -79,6 +82,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
       iVar1 = 1;
     }
     puVar3 = &auStack_28[6];
+    tbl_len = 2;
   }
-  return puVar3[iVar1];
+  return ((uint)iVar1 < (uint)tbl_len) ? puVar3[iVar1] : 0;
 }

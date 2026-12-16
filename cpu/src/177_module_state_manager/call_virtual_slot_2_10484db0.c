@@ -14,11 +14,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_virtual_slot_2_10484db0(int param_1)
+uint32_t call_virtual_slot_2_10484db0(int param_1,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_1042844c((int)(param_1 + 0x14), (int)(__frv_reg_unset(5)));
+  uVar1 = FUN_1042844c((int)(param_1 + 0x14), param_2);
   return uVar1;
 }

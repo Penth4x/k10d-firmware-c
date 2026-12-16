@@ -26,8 +26,8 @@ uint32_t dispatch_virtual_method_by_id(cls_105be3a8 *param_1)
   uint32_t uVar5;
   
   bVar1 = false;
-  release_object_members((int *)param_1);
-  iVar2 = validate_sequence_counter(param_1);
+  release_object_members(&param_1->base_105bbbb4);
+  iVar2 = validate_sequence_counter(&param_1->base_105bbbb4);
   if (iVar2 == 0) {
     return 9;
   }
@@ -74,7 +74,7 @@ LAB_104e2062:
 LAB_104e205c:
       uVar5 = 0x2014;
     }
-    initialize_linked_struct_fields(param_1,uVar5);
+    initialize_linked_struct_fields(&param_1->base_105bbbb4,uVar5);
   }
   uVar5 = 1;
   if (bVar1) {

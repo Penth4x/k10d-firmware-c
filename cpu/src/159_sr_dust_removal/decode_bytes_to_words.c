@@ -107,7 +107,7 @@ int decode_bytes_to_words(int param_1,uint32_t param_2,int param_3,int param_4)
         iVar4 = iVar4 + 4;
       }
     }
-    heap_free_2((cls_105c0074 *)(iVar8));
+    heap_free_2((void *)(uintptr_t)(iVar8));
   }
   return iVar9;
 }

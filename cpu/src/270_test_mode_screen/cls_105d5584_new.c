@@ -18,8 +18,8 @@ uint32_t * cls_105d5584_new(uint32_t *obj)
      (obj = (uint32_t *)heap_alloc((void *)0x84), obj != (uint32_t *)0x0)) {
     cls_1059e4e0_new(obj);
     cls_1059e478_new(obj + 1);
-    cls_1059e458_new(obj + 2);
-    cls_105a2b50_new(obj + 3);
+    cls_1059e458_new((cls_1059e458 *)(obj + 2));
+    cls_105a2b50_new((cls_105a2b50 *)(obj + 3));
     *obj = (uintptr_t)(&DAT_105d5584/*ROM*/);
     obj[1] = (uintptr_t)(&DAT_105d55cc/*ROM*/);
     obj[2] = (uintptr_t)(&DAT_105d55e4/*ROM*/);
@@ -38,8 +38,8 @@ uint32_t * cls_105d5584_new(uint32_t *obj)
     obj[0x15] = 0;
     obj[0x16] = 0;
     obj[0x17] = 0;
-    cls_105a2be0_new(obj + 0x18);
-    cls_105a2af8_new(obj + 0x1a);
+    cls_105a2be0_new((cls_105a2be0 *)(obj + 0x18));
+    cls_105a2af8_new((cls_105a2af8 *)(obj + 0x1a));
     *(uint8_t *)(obj + 0x20) = 0;
     *(uint8_t *)((int)obj + 0x81) = 0;
   }

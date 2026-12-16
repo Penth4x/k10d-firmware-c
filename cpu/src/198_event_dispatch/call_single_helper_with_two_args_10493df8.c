@@ -18,6 +18,6 @@ void call_single_helper_with_two_args_10493df8(int *param_1,void *param_2,uint32
                  uint16_t param_5)
 
 {
-  copy_four_words_and_call_helper(param_1,param_2);
+  copy_four_words_and_call_helper(param_1,param_2,(uint32_t)param_5);
   return;
 }

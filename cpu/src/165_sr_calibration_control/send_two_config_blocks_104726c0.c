@@ -22,19 +22,22 @@ void send_two_config_blocks_104726c0(int param_1)
   int iVar2;
   uintptr_t sp;
   uint8_t *puVar3;
-  uint8_t auStackY_2c[12];   /* grown: written through an alias up to +12 */
+  uint16_t *puVar3_h;
+  uint32_t auStackY_2c[3];   /* grown: written through an alias up to +12 */
   
-  puVar3 = auStackY_2c;
+  puVar3 = (uint8_t *)auStackY_2c;
+  
+  puVar3_h = (uint16_t *)auStackY_2c;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f28/*ROM*/,6,0xff,'\0');
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   iVar2 = read_table_entry_field(pvVar1,0xb8);
   (((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].fn)(((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].adj + iVar2,1);
   wait_for_state_two_with_optional_delay(param_1,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].adj,0);
-  *(uint16_t *)(puVar3 + 2) = 6;
-  *(uint16_t *)(puVar3 + 6) = 0xff;
+  puVar3_h[1] = 6;
+  puVar3_h[3] = 0xff;
   puVar3[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f34/*ROM*/,*(uint16_t *)(puVar3 + 2),*(uint16_t *)(puVar3 + 6),
+  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f34/*ROM*/,puVar3_h[1],puVar3_h[3],
                puVar3[0xb]);
   return;
 }

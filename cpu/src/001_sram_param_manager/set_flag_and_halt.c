@@ -15,7 +15,7 @@ void set_flag_and_halt(int ack_count)
 {
   volatile unsigned short *cmd_reg    = (volatile unsigned short *)0x58;
   volatile unsigned short *status_reg = (volatile unsigned short *)0x5e;
-  int ack_iter;
+  uint ack_iter;
 
   if (ack_count == 0) {
     return;
@@ -23,7 +23,7 @@ void set_flag_and_halt(int ack_count)
   *status_reg = 0;
   *cmd_reg    = 0x80e;
   *status_reg = 0x813;
-  for (ack_iter = 0; ack_iter < ack_count; ack_iter++) {
+  for (ack_iter = 0; ack_iter < (uint)ack_count; ack_iter++) {
     while ((*status_reg & 4) == 0) {
       /* spin until coprocessor sets ack bit 2 in 0x5e */
     }

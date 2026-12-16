@@ -31,7 +31,7 @@ int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param
   uint uVar3;
   uintptr_t sp;
   uint32_t *puVar4;
-  uint8_t auStack_3c [4];
+  uint32_t auStack_3c[1];
   int iStack_c;
   
   puVar4 = (uint32_t *)auStack_3c;
@@ -55,7 +55,7 @@ int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param
       if ((((int)(uint)*(ushort *)((int)pvVar1 + iVar2 * 0x20 + 0x14) >> 8 |
            (*(ushort *)((int)pvVar1 + iVar2 * 0x20 + 0x14) & 0xff) << 8) << 0x10 |
           (*(ushort *)((int)pvVar1 + iVar2 * 0x20 + 0x1a) & 0xff) << 8 |
-          (int)(uint)*(ushort *)((int)pvVar1 + iVar2 * 0x20 + 0x1a) >> 8) == param_3) {
+          (int)(uint)*(ushort *)((int)pvVar1 + iVar2 * 0x20 + 0x1a) >> 8) == (int)param_3) {
         *(short *)((int)pvVar1 + iVar2 * 0x20 + 0x1a) = (short)_cfg_38.uStack_28;
         *(short *)((int)pvVar1 + iVar2 * 0x20 + 0x14) = (short)_cfg_38.uStack_2c;
         iVar2 = write_data_block_to_buffer(param_1,&_cfg_38.iStack_38,pvVar1);

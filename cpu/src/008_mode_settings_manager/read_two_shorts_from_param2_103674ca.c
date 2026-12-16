@@ -23,10 +23,10 @@ void read_two_shorts_from_param2_103674ca(void *menu_obj, void *src)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint16_t uStack_14;
+    uint16_t uStack_12;
   } cfg;
   uint32_t word_val;
   uint32_t scratch_words[2];
-  uint16_t second_short;
 
   cfg.uStack_20 = *(uint32_t *)((int)src + 0x20);
   cfg.uStack_1c = *(uint32_t *)((int)src + 0x24);
@@ -37,7 +37,7 @@ void read_two_shorts_from_param2_103674ca(void *menu_obj, void *src)
   free_heap_if_flagged_1045c402(scratch_words, 2);
   copy_two_words_from_param2((int)scratch_words, (int)src);
   word_val = read_struct_field_at_offset_4(scratch_words);
-  second_short = (short)word_val;
+  cfg.uStack_12 = (uint16_t)word_val;
   free_heap_if_flagged_1045c402(scratch_words, 2);
   register_menu_item_with_data_1037dab4((cls_10558c04 *)((int)menu_obj + 0x20), 1, &cfg.uStack_20);
   return;

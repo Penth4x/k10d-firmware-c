@@ -33,11 +33,14 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   int iVar12;
   uintptr_t sp;
   uint8_t *puVar13;
-  uint8_t auStack_44 [16];
+  uint32_t *puVar13_w;
+  uint32_t auStack_44[4];
   cls_1059e05c cStack_10;
   uint8_t uStack_9;
   
-  puVar13 = auStack_44;
+  puVar13 = (uint8_t *)auStack_44;
+  
+  puVar13_w = (uint32_t *)auStack_44;
   settings_refresh_working_copy(*(void **)(param_1 + 0x7c));
   uVar5 = check_object_property_43(*(int *)(param_1 + 0x5c));
   if (uVar5 == 0) {
@@ -74,8 +77,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   if (iVar8 != 10) {
     iVar12 = iVar7;
   }
-  test_mode_config_singleton();
-  iVar7 = ((uint8_t (*)())FUN_1052482c)();
+  iVar7 = FUN_1052482c((int)test_mode_config_singleton());
   if (iVar7 != 0) {
     iVar9 = 2;
   }
@@ -119,11 +121,11 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
       uVar3 = 3;
     }
     puVar13[3] = param_2;
-    *(uint32_t *)(puVar13 + 4) = uVar6;
-    *(uint *)(puVar13 + 8) = uVar5;
-    *(uint32_t *)(puVar13 + 0xc) = uVar3;
-    extraout_r4 = prepare_and_dispatch_event_10515402(iVar7,(int *)(param_1 + 0x40),0,iVar8,puVar13[3],*(int *)(puVar13 + 4),
-                 *(int *)(puVar13 + 8),*(uint *)(puVar13 + 0xc));
+    puVar13_w[1] = uVar6;
+    puVar13_w[2] = uVar5;
+    puVar13_w[3] = uVar3;
+    extraout_r4 = prepare_and_dispatch_event_10515402(iVar7,(int *)(param_1 + 0x40),0,iVar8,puVar13[3],((int *)puVar13_w)[1],
+                 ((int *)puVar13_w)[2],puVar13_w[3]);
     *(uint32_t *)(param_1 + 0x14e4) = extraout_r4;
   }
   else {

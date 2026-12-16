@@ -34,22 +34,15 @@ void parse_encoded_byte_stream(uint32_t param_1,byte *param_2,short param_3,shor
   short sVar7;
   short *psVar8;
   uintptr_t sp;
-  uint8_t *puVar9;
-  /* stock frame offsets 0x4c..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
-  struct {
-    uint8_t auStack_4c[40];
-    uint8_t pad_0_[20];
-    int iStack_10;
-  } frame_;
-  puVar9 = frame_.auStack_4c;
-  frame_.iStack_10 = 0;
+  int iStack_10;
+  iStack_10 = 0;
   iVar6 = count_string_bytes((char *)param_2);
   if (iVar6 != 0) {
     psVar8 = (short *)0x0;
     uVar4 = (uint)param_10;
     if ((((uVar4 == 9) || (uVar4 == 10)) || (uVar4 == 0xb)) || ((uVar4 == 0xc || (uVar4 == 0xd)))) {
       iVar6 = (uVar4 - 9) * 0xc;
-      frame_.iStack_10 = *(int *)(iVar6 + 0x1036313c/*ROM*/);
+      iStack_10 = *(int *)(iVar6 + 0x1036313c/*ROM*/);
       psVar8 = *(short **)(iVar6 + 0x10363140/*ROM*/);
     }
     bVar2 = *param_2;
@@ -76,17 +69,9 @@ void parse_encoded_byte_stream(uint32_t param_1,byte *param_2,short param_3,shor
           else {
             iVar6 = iRam10363130 + (uVar4 - 0x40) * 0x120;
           }
-          *(short *)(puVar9 + 2) = sVar7;
-          *(short *)(puVar9 + 6) = param_4;
-          *(uint32_t *)(puVar9 + 8) = param_5;
-          *(uint16_t *)(puVar9 + 0xe) = param_6;
-          *(uint16_t *)(puVar9 + 0x12) = param_7;
-          *(uint16_t *)(puVar9 + 0x16) = param_8;
-          *(uint16_t *)(puVar9 + 0x1a) = param_9;
-          puVar9[0x1f] = param_11;
-          puVar9[0x23] = param_12;
-          puVar9[0x27] = param_13;
-          expand_2bit_pixel_data((void *)(param_1),(void *)(iVar6),(int)(0x18),(int)(0x30));
+          expand_2bit_pixel_data((void *)(param_1),(void *)(iVar6),(int)(0x18),(int)(0x30),
+                                 (ushort)sVar7,(ushort)param_4,(int)param_5,param_6,param_7,
+                                 param_8,param_9,(char)param_11,(char)param_12,(char)param_13);
           param_2 = param_2 + 1;
           sVar7 = sVar7 + 0x18;
         }
@@ -95,26 +80,18 @@ code_r0x10490954:
       }
       else {
         pbVar3 = param_2 + 1;
-        if (*psVar8 == 0) {
+        if ((psVar8 == (short *)0x0) || (*psVar8 == 0)) {
           param_2 = param_2 + 2;
           goto code_r0x10490954;
         }
         param_2 = param_2 + 2;
         psVar5 = psVar8;
         do {
-          if (*psVar5 == CONCAT11(bVar2,*pbVar3)) {
+          if (*(ushort *)psVar5 == (ushort)CONCAT11(bVar2,*pbVar3)) {
             uVar1 = psVar5[1];
-            *(short *)(puVar9 + 2) = sVar7;
-            *(short *)(puVar9 + 6) = param_4;
-            *(uint32_t *)(puVar9 + 8) = param_5;
-            *(uint16_t *)(puVar9 + 0xe) = param_6;
-            *(uint16_t *)(puVar9 + 0x12) = param_7;
-            *(uint16_t *)(puVar9 + 0x16) = param_8;
-            *(uint16_t *)(puVar9 + 0x1a) = param_9;
-            puVar9[0x1f] = param_11;
-            puVar9[0x23] = param_12;
-            puVar9[0x27] = param_13;
-            expand_2bit_pixel_data((void *)(param_1),(char *)((uint)uVar1 * 0x240 + frame_.iStack_10),(int)(0x30),(int)(0x30));
+            expand_2bit_pixel_data((void *)(param_1),(char *)((uint)uVar1 * 0x240 + iStack_10),(int)(0x30),(int)(0x30),
+                                   (ushort)sVar7,(ushort)param_4,(int)param_5,param_6,param_7,
+                                   param_8,param_9,(char)param_11,(char)param_12,(char)param_13);
             sVar7 = sVar7 + 0x30;
             goto code_r0x10490954;
           }

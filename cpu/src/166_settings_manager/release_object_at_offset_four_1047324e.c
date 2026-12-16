@@ -18,7 +18,7 @@ void release_object_at_offset_four_1047324e(cls_105aa2f4 *param_1)
 
 {
   if (param_1->field_0x4 != 0) {
-    kernel_diag_taskstack((int *)(param_1->field_0x4 + 8));
+    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 8)));
   }
   return;
 }

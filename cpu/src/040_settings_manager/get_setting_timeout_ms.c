@@ -18,10 +18,7 @@ uint32_t get_setting_timeout_ms(int *param_1)
     settings_refresh_working_copy((void *)*param_1);
   }
   iVar1 = setting_get(*param_1,0x7f);
-  if (iVar1 == 0) {
-    uVar2 = 3000;
-  }
-  else if (iVar1 == 1) {
+  if (iVar1 == 1) {
     uVar2 = 5000;
   }
   else if (iVar1 == 2) {

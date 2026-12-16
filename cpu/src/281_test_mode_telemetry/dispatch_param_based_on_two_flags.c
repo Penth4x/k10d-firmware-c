@@ -33,7 +33,7 @@ uint32_t dispatch_param_based_on_two_flags(int *param_1)
     iVar1 = *(int *)(param_1[8] + 0x24);
     iVar3 = *(int *)(param_1[8] + 0x28);
     if ((iVar1 != 0) && (iVar3 != 0)) {
-      uVar2 = invoke_virtual_slot_1(param_1,iVar1,iVar3);
+      uVar2 = invoke_virtual_slot_1(param_1,iVar1,iVar3,0);
     }
   }
   else {

@@ -31,7 +31,7 @@ int retry_operation_until_state_changes(int param_1,uint32_t param_2)
   do {
     iVar2 = iterate_list_until_error(param_1,uVar3,param_2);
     uVar3 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),uVar3);
-    if (uVar3 == iVar1) {
+    if (uVar3 == (uint)iVar1) {
       return iVar2;
     }
   } while (iVar2 == 1);

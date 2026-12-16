@@ -25,29 +25,17 @@ uint32_t state_accessor_disp(cls_1059d1d8 *param_1,uint32_t param_2)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[21].adj,param_2);
     break;
   case 0x80000004/*SDRAM*/:
-    (((vtbl_entry*)(param_1->field_0x0))[21].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[21].adj);
-    break;
   case 0x80000005/*SDRAM*/:
-    (((vtbl_entry*)(param_1->field_0x0))[21].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[21].adj);
-    break;
   case 0x80000006/*SDRAM*/:
     (((vtbl_entry*)(param_1->field_0x0))[21].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[21].adj);
     break;
   case 0x80000008/*SDRAM*/:
-    (((vtbl_entry*)(param_1->field_0x0))[22].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[22].adj);
-    break;
   case 0x80000009/*SDRAM*/:
     (((vtbl_entry*)(param_1->field_0x0))[22].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[22].adj);
     break;
   case 0x8000000b/*SDRAM*/:
-    (((vtbl_entry*)(param_1->field_0x0))[23].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[23].adj);
-    break;
   case 0x8000000c/*SDRAM*/:
     (((vtbl_entry*)(param_1->field_0x0))[23].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[23].adj);

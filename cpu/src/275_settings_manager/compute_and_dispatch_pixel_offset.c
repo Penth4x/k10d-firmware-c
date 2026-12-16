@@ -20,21 +20,15 @@
 
 void compute_and_dispatch_pixel_offset(cls_105d6afc *param_1, uint32_t param_2, uint32_t param_3)
 {
-  uint extraout_r4;
-  uint extraout_r4_00;
-  uint extraout_r4_01;
   int iVar1;
-  uint extraout_r5;
-  void *extraout_r5_00;
-  uint extraout_r5_01;
-  uint64_t uVar2;
+  uint64_t uVar2, d1, d2, d3;
   
   if ((param_1->field_0x8 == 0) && (param_1->field_0xc == 0)) {
-    compute_lens_fw_crc32(param_1->field_0x4);
+    d1 = compute_lens_fw_crc32(param_1->field_0x4);
     uVar2 = abs_uint32((uint)param_1->field_0x14 * (uint)param_1->field_0x16);
-    multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3ff80000,0);
-    add_two_64_bit_integers(extraout_r4_00,extraout_r5_00,extraout_r4,extraout_r5);
-    iVar1 = normalize_fixed_point_value_105448ac(extraout_r4_01,extraout_r5_01);
+    d2 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3ff80000,0);
+    d3 = add_two_64_bit_integers((uint)(d2 >> 32),(uint)d2,(uint)(d1 >> 32),(uint)d1);
+    iVar1 = normalize_fixed_point_value_105448ac((uint)(d3 >> 32),(uint)d3);
   }
   else {
     iVar1 = param_1->field_0x10;

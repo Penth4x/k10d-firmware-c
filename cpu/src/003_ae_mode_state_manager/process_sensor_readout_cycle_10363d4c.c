@@ -55,7 +55,7 @@ void * process_sensor_readout_cycle_10363d4c(void *param_1)
     write_second_field_of_struct(param_1, 1);
     if (iVar2 == 1) {
       uStack_c = 0;
-      iVar2 = dispatch_event_and_return_offset(param_1, &uStack_c, 0xffffffff);
+      iVar2 = dispatch_event_and_return_offset((cls_10557c88_hdr *)(void *)param_1, &uStack_c, 0xffffffff);
       if (iVar2 == 1) {
         uVar3 = get_or_create_singleton_object_1036c796();
         pvVar4 = (void *)read_array_element_bounded((uint32_t *)uVar3, 3);

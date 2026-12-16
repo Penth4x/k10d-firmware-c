@@ -31,15 +31,8 @@ void process_sensor_readout_buffers(int param_1)
   int *piVar10;
   uint uVar11;
   uint uVar12;
-  uint32_t extraout_r4;
-  uint32_t extraout_r4_00;
-  uint extraout_r4_01;
-  uint extraout_r4_02;
+  uint64_t d1, d2, d3, d4;
   int iVar13;
-  uint32_t extraout_r5;
-  uint32_t extraout_r5_00;
-  uint extraout_r5_01;
-  uint extraout_r5_02;
   uint32_t *puVar14;
   int iVar15;
   int iVar16;
@@ -48,7 +41,7 @@ void process_sensor_readout_buffers(int param_1)
   uint64_t uVar18;
   /* stock frame offsets 0x3b4..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_3b4[12];
+    uint32_t auStack_3b4[3];
     uint8_t pad_0_[28];
     uint uStack_38c;
     uint uStack_388;
@@ -62,7 +55,7 @@ void process_sensor_readout_buffers(int param_1)
     cls_105b9458 cStack_304;  /* +0x00 */
     uint32_t auStack_f0[2];  /* +0x214 */
     uint8_t auStack_e8[8];  /* +0x21c */
-    uint8_t auStack_e0[88];  /* +0x224 */
+    uint32_t auStack_e0[22];  /* +0x224 */
     uint32_t auStack_88[22];  /* +0x27c */
     uint32_t auStack_30[7];  /* +0x2d4 */
   } _cfg_304;
@@ -96,12 +89,12 @@ void process_sensor_readout_buffers(int param_1)
   free_heap_if_flagged_1045c402(puVar14,2);
   if ((uVar11 < 0x281) || (uVar12 < 0x1e1)) {
     frame_.uStack_38c = ((uVar11 >> 5) - 1) * 0x20;
-    compute_lens_fw_crc32(uVar11);
-    compute_lens_fw_crc32(uVar12);
-    compute_lens_fw_crc32(frame_.uStack_38c);
-    uVar18 = multiply_fixed_point_values_105445a2(extraout_r4_00,extraout_r5_00,extraout_r4,extraout_r5);
-    multiply_two_floats((uint)((ulonglong)uVar18 >> 0x20),(uint)uVar18,extraout_r4_01,extraout_r5_01);
-    frame_.uStack_388 = normalize_fixed_point_value_105448ac(extraout_r4_02,extraout_r5_02);
+    d1 = compute_lens_fw_crc32(uVar11);
+    d2 = compute_lens_fw_crc32(uVar12);
+    d3 = compute_lens_fw_crc32(frame_.uStack_38c);
+    uVar18 = multiply_fixed_point_values_105445a2((uint)(d2 >> 32),(uint)d2,(uint)(d1 >> 32),(uint)d1);
+    d4 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar18 >> 0x20),(uint)uVar18,(uint)(d3 >> 32),(uint)d3);
+    frame_.uStack_388 = normalize_fixed_point_value_105448ac((uint)(d4 >> 32),(uint)d4);
     frame_.uStack_388 = frame_.uStack_388 & 0xfffe;
   }
   else {

@@ -23,7 +23,7 @@ uint32_t poll_until_two_shorts_change(void *param_1)
   short sVar2;
   bool bVar3;
   int iVar4;
-  int extraout_r4;
+  int iVar_cmd;
   uint32_t uVar5;
   uint32_t uVar6;
   short sVar7;
@@ -31,7 +31,7 @@ uint32_t poll_until_two_shorts_change(void *param_1)
   uint32_t uVar9;
   uintptr_t sp;
   uint32_t *puVar10;
-  uint8_t auStack_28 [8];
+  uint32_t auStack_28[2];
   
   puVar10 = (uint32_t *)auStack_28;
   sVar8 = 0;
@@ -49,8 +49,8 @@ uint32_t poll_until_two_shorts_change(void *param_1)
     uVar9 = *(uint32_t *)((int)param_1 + 0x30);
     *puVar10 = *(uint32_t *)((int)param_1 + 0x34);
     puVar10[1] = uVar9;
-    write_two_stage_command(param_1,0,uVar5,uVar6,*puVar10,puVar10[1]);
-    if ((extraout_r4 != 2) && (extraout_r4 != 0)) break;
+    iVar_cmd = write_two_stage_command(param_1,0,uVar5,uVar6,*puVar10,puVar10[1]);
+    if ((iVar_cmd != 2) && (iVar_cmd != 0)) break;
     if (bVar3) {
       sVar8 = *(short *)(*(int *)((int)param_1 + 0x38) + 0x38);
       sVar1 = *(short *)(*(int *)((int)param_1 + 0x38) + 0x3a);

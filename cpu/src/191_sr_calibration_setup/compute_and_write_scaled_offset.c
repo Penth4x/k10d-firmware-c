@@ -28,15 +28,7 @@ void compute_and_write_scaled_offset(ushort *param_1)
   short sVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t *puVar7;
-  uint8_t auStack_18[8];   /* grown: written through an alias up to +8 */
-  uint8_t uStack_15;
-  uint8_t uStack_11;
-  
-  puVar7 = auStack_18;
   uVar1 = param_1[0x13];
-  uStack_15 = *(uint8_t *)(param_1 + 0xc);
-  uStack_11 = *(uint8_t *)((int)param_1 + 0x19);
   FUN_1048cc66((uint16_t *)(*(uint32_t *)(param_1 + 0x14)), (int)(param_1 + 2), (uint16_t)(*param_1), (uint16_t)(param_1[1]), (uint8_t)(*(uint8_t *)((int)param_1 + 0x18)), (uint8_t)(*(uint8_t *)((int)param_1 + 0x19)));   /* stack args: stock stb @(r15+3/+7) */
   iVar6 = *(int *)(*(int *)(param_1 + 0x14) + 0x20);
   (((vtbl_entry*)(iVar6))[2].fn)(*(int *)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj);
@@ -46,7 +38,7 @@ void compute_and_write_scaled_offset(ushort *param_1)
     sVar5 = param_1[1] + 0x14;
     uVar3 = (uint)*param_1;
   }
-  else if (uVar3 == param_1[0x13] - 1) {
+  else if (uVar3 == (uint)(param_1[0x13] - 1)) {
     uVar4 = *(uint32_t *)(param_1 + 0x16);
     sVar5 = param_1[1] + 0x14;
     uVar3 = (uint)(ushort)(*param_1 + 0xe8);

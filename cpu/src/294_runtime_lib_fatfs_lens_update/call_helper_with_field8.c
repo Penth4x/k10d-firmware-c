@@ -17,8 +17,5 @@
 uint32_t call_helper_with_field8(int param_1,int r5_in)
 
 {
-  uint32_t extraout_r4;
-  
-  increment_field_and_invoke_virtual(*(int *)(param_1 + 8),r5_in);
-  return extraout_r4;
+  return increment_field_and_invoke_virtual(*(int *)(param_1 + 8),r5_in);
 }

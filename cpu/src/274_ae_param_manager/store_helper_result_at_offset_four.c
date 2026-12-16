@@ -21,6 +21,6 @@ uint32_t store_helper_result_at_offset_four(cls_105d6524 *param_1)
   void *puVar1;
   
   puVar1 = (void *)get_or_create_singleton_object_10516ff2();
-  *(uint32_t *)((uint8_t *)param_1 + 4) = (uint32_t)puVar1;
+  param_1->field_0x4 = (uint32_t)puVar1;
   return 1;
 }

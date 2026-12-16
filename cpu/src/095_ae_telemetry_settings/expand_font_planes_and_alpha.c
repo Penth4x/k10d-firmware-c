@@ -19,7 +19,7 @@ void expand_font_planes_and_alpha(int param_1,int param_2,uint param_3,uint para
   uint uVar7;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_20 [4];
+  uint32_t auStack_20[1];
   
   puVar8 = (uint32_t *)auStack_20;
   uVar7 = (uint)param_5;

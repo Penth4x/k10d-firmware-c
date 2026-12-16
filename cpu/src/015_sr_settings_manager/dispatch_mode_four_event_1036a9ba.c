@@ -23,7 +23,6 @@ cls_10557ba8 * dispatch_mode_four_event_1036a9ba(cls_10557ba8 *self, int *event_
 {
   int mode;
   uint event_id;
-  cls_10557ba8 *call_result;
   uint32_t forward_constant;
 
   mode = *event_pair;
@@ -45,8 +44,7 @@ cls_10557ba8 * dispatch_mode_four_event_1036a9ba(cls_10557ba8 *self, int *event_
         }
       }
     }
-    forward_param_to_global_offset(self, forward_constant);
-    self = call_result;
+    self = (cls_10557ba8 *)forward_param_to_global_offset(self, forward_constant);
   }
   return self;
 }

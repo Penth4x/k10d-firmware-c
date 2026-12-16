@@ -17,9 +17,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_state_based_on_setting(int *param_1)
+void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   ushort uVar2;
   char cVar3;
@@ -36,12 +37,8 @@ void dispatch_state_based_on_setting(int *param_1)
   } frame_;
   frame_.sStack_a = 0;
   cVar3 = *(char *)(param_1 + 9);
-  if (cVar3 != '\0') {
-    iVar4 = get_or_create_singleton_object_1046d20c();
-  }
-  else {
-    iVar4 = get_or_create_singleton_object_1046d20c();
-  }
+  iVar4 = get_or_create_singleton_object_1046d20c();
+
   call_two_helpers_with_byte(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),
                (uint)*(byte *)((int)param_1 + 0x22),cVar3 != '\0');
   bVar6 = read_byte_at_offset_5((char *)((int)param_1 + 0x2a));

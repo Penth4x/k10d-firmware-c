@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_offsets_to_buffer_1049f4fe(uint32_t *param_1,void *param_2)
+void write_two_offsets_to_buffer_1049f4fe(cls_105b5b6c *_self_p1,void *param_2)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   int iVar3;

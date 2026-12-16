@@ -31,7 +31,7 @@ void send_data_blocks_via_channel(uint32_t param_1,int param_2,int param_3,int p
     iStack_2c = iStack_2c + -3;
     if (2 < iStack_2c) {
       do {
-        if (uVar1 == ((int)uVar1 >> 6) * 0x40) {
+        if (uVar1 == (uint)(((int)uVar1 >> 6) * 0x40)) {
           append_bytes_to_ring_buffer(param_2,0x105d8ffc/*ROM*/,3);
           append_bytes_to_ring_buffer(param_2,0x105d9058/*ROM*/,3);
           append_bytes_to_ring_buffer(param_2,0x105d90b4/*ROM*/,3);
@@ -40,7 +40,7 @@ void send_data_blocks_via_channel(uint32_t param_1,int param_2,int param_3,int p
         parse_two_string_lists_into_array(param_2,param_5,param_3,(void *)3);
         append_newline_to_buffer(param_2,3);
         uVar1 = uVar1 + 1 & 0xffff;
-        if (uVar1 == ((int)uVar1 >> 6) * 0x40) {
+        if (uVar1 == (uint)(((int)uVar1 >> 6) * 0x40)) {
           append_bytes_to_ring_buffer(param_2,0x105d8ffc/*ROM*/,3);
           append_bytes_to_ring_buffer(param_2,0x105d9058/*ROM*/,3);
           append_bytes_to_ring_buffer(param_2,0x105d90b4/*ROM*/,3);
@@ -49,7 +49,7 @@ void send_data_blocks_via_channel(uint32_t param_1,int param_2,int param_3,int p
         parse_two_string_lists_into_array((int)(param_2),(char *)((int)param_5 + 0x10),(int)(param_3 + 0x10),(void *)3);
         append_newline_to_buffer(param_2,3);
         uVar1 = uVar1 + 1 & 0xffff;
-        if (uVar1 == ((int)uVar1 >> 6) * 0x40) {
+        if (uVar1 == (uint)(((int)uVar1 >> 6) * 0x40)) {
           append_bytes_to_ring_buffer(param_2,0x105d8ffc/*ROM*/,3);
           append_bytes_to_ring_buffer(param_2,0x105d9058/*ROM*/,3);
           append_bytes_to_ring_buffer(param_2,0x105d90b4/*ROM*/,3);
@@ -64,7 +64,7 @@ void send_data_blocks_via_channel(uint32_t param_1,int param_2,int param_3,int p
       } while (-1 < iStack_2c);
     }
     for (iStack_2c = iStack_2c + 2; -1 < iStack_2c; iStack_2c = iStack_2c + -1) {
-      if (uVar1 == ((int)uVar1 >> 6) * 0x40) {
+      if (uVar1 == (uint)(((int)uVar1 >> 6) * 0x40)) {
         append_bytes_to_ring_buffer(param_2,0x105d8ffc/*ROM*/,3);
         append_bytes_to_ring_buffer(param_2,0x105d9058/*ROM*/,3);
         append_bytes_to_ring_buffer(param_2,0x105d90b4/*ROM*/,3);

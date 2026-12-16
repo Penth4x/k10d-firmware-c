@@ -16,7 +16,6 @@
 int cls_10597b5c_new(cls_10597b5c *param_1,uint32_t param_2,void *r6_in,void *r7_in)
 
 {
-  uint32_t extraout_r5;
   
   if ((param_1 != (cls_10597b5c *)0x0) ||
      (param_1 = (cls_10597b5c *)heap_alloc((void *)0x24), param_1 != (cls_10597b5c *)0x0)) {
@@ -31,7 +30,7 @@ int cls_10597b5c_new(cls_10597b5c *param_1,uint32_t param_2,void *r6_in,void *r7
     (*_DAT_10597b70/*ROM*/)((int)&param_1->field_0x0 + (int)_DAT_10597b6c/*ROM*/);
     (((vtbl_entry*)(param_1->field_0x10))[3].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[3].adj);
-    init_hundred_object_slots(param_1,extraout_r5,r6_in,r7_in);
+    init_hundred_object_slots(param_1,0,r6_in,r7_in);
   }
   return (int)param_1;
 }

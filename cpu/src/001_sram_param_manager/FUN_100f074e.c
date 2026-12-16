@@ -11,8 +11,13 @@
 void FUN_100f074e(uint16_t *param_1)
 
 {
+  /* Full six-cycle AMD sector erase, matching stock (0x100f074e): AA 55 80 AA 55, then 30 to sector.
+   * Ghidra kept only the last write per address, dropping 80 AA 55 (same class as ramflash_800004e6). */
   (*(volatile uint16_t *)0x10000aaa) = 0xaa;
   (*(volatile uint16_t *)0x10000554) = 0x55;
-  *param_1 = 0x30;
+  (*(volatile uint16_t *)0x10000aaa) = 0x80;
+  (*(volatile uint16_t *)0x10000aaa) = 0xaa;
+  (*(volatile uint16_t *)0x10000554) = 0x55;
+  (*(volatile uint16_t *)param_1) = 0x30;
   return;
 }

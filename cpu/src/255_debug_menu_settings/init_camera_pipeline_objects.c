@@ -38,7 +38,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
   uint32_t *puVar15;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_34[20];
+    uint32_t auStack_34[5];
     uint8_t pad_0_[16];
     uint32_t uStack_10;
     uint32_t uStack_c;

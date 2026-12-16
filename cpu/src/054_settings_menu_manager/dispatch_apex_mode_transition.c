@@ -20,9 +20,11 @@
 uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
 
 {
-  struct {   /* the stock frame: SP-0x40 .. SP+0x0, every local at its stock offset */
-    uint32_t auStack_40[14];
-    uint8_t _pad_38[8];
+  struct {   /* the stock frame: SP-0x58 .. SP+0x0 (all 5 lookup tables from stock 0x103bf978) */
+    uint32_t tbl_1e[3];        /* SP-0x58 .. SP-0x4c */
+    uint32_t tbl_1f[3];        /* SP-0x4c .. SP-0x40 */
+    uint32_t tbl_2d[2];        /* SP-0x40 .. SP-0x38 */
+    uint32_t auStack_40[14];   /* SP-0x38 .. SP-0x00 (tbl_2f[5] + tbl_37[9]) */
   } _frm;
   ushort uVar1;
   uint uVar2;
@@ -30,7 +32,7 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
   uint uVar4;
   uint uVar5;
   uint32_t uVar6;
-  char cVar7;
+  signed char cVar7;
   uintptr_t sp;
   
   uVar6 = 0;
@@ -93,6 +95,9 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
   }
   else {
     if (param_2 == 0x102001e) {
+      _frm.tbl_1e[0] = 0x01020014;
+      _frm.tbl_1e[1] = 0x01020017;
+      _frm.tbl_1e[2] = 0x0102001a;
       uVar4 = get_setting_by_index((int)param_1,5);
       iVar3 = 0xff;
       if (DAT_10594f70/*ROM*/ == uVar4) {
@@ -107,6 +112,9 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
       cVar7 = -0x58;
     }
     else if (param_2 == 0x102001f) {
+      _frm.tbl_1f[0] = 0x01020015;
+      _frm.tbl_1f[1] = 0x01020018;
+      _frm.tbl_1f[2] = 0x0102001b;
       uVar4 = get_setting_by_index((int)param_1,5);
       iVar3 = 0xff;
       if (DAT_10594f70/*ROM*/ == uVar4) {
@@ -145,7 +153,7 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
           if (bRam10594f79 == uVar4) {
             iVar3 = 4;
           }
-          uVar6 = _frm.auStack_40[iVar3];
+          if (iVar3 != 0xff) { uVar6 = _frm.auStack_40[iVar3]; }
           iVar3 = menu_item_register((int)param_1->field_0x0,0x102002f);
           if (param_1->field_0x32 == '\0') {
             (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[14].fn)
@@ -185,7 +193,7 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
           iVar3 = iVar3 + -1;
           uVar4 = uVar4 + 3;
         } while (-1 < iVar3);
-        uVar6 = _frm.auStack_40[uVar2 + 5];
+        if (uVar2 != 0xff) { uVar6 = _frm.auStack_40[uVar2 + 5]; }
         iVar3 = menu_item_register((int)param_1->field_0x0,0x1020037);
         if (((param_1->field_0x32 != '\0') && ((param_1->field_0xc & 2) != 2)) &&
            ((param_1->field_0xc & 4) != 4)) {
@@ -197,6 +205,8 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
                   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[14].adj + iVar3,0);
         return uVar6;
       }
+      _frm.tbl_2d[0] = 0x01020028;
+      _frm.tbl_2d[1] = 0x0102002a;
       uVar4 = get_setting_by_index((int)param_1,0x47);
       iVar3 = 0xff;
       if (DAT_10594f73/*ROM*/ == uVar4) {
@@ -207,7 +217,7 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
       }
       cVar7 = -0x40;
     }
-    uVar6 = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x38)) + 0x0) + (int)cVar7 + iVar3 * 4);
+    if (iVar3 != 0xff) { uVar6 = *(uint32_t *)((uint8_t *)&_frm + 0x58 + (int)cVar7 + iVar3 * 4); }
   }
   return uVar6;
 }

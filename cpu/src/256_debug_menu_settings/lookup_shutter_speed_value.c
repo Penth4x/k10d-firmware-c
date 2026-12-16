@@ -100,6 +100,8 @@ uint32_t lookup_shutter_speed_value(uint32_t param_1,uint32_t param_2)
     break;
   case 0x19:
     uVar1 = 0xc80;
+  default:
+    break;
   }
   return uVar1;
 }

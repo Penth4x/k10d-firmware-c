@@ -26,7 +26,7 @@ void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
   uint16_t uVar1;
   uint8_t uVar3;
   uint32_t uVar2;
-  uint8_t *puVar4;
+  uint32_t *puVar4;
   
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -52,9 +52,7 @@ void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
   }
   *(uint16_t *)&param_1->field_0x46 = uVar1;
   param_1->field_0x48 = param_1->field_0x64;
-  param_1->field_0x49 = param_1->field_0x65;
   param_1->field_0x4a = param_1->field_0x4c;
-  param_1->field_0x4b = param_1->field_0x4d;
   dispatch_object_event_103b456c(param_1);
   dispatch_mode_state_update_103b4092(param_1);
   dispatch_event_to_object_10492252((cls_105b4254 *)puVar4,param_1);

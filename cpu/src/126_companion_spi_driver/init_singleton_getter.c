@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t init_singleton_getter(void)
+void * init_singleton_getter(void)
 
 {
   if (iRam8001ebe4 == 0) {
@@ -22,5 +22,5 @@ uint32_t init_singleton_getter(void)
     cls_105a020c_new((cls_105a020c *)0x8001ebe0/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8000fc7c/*SDRAM*/);
   }
-  return 0x8001ebe0/*SDRAM*/;
+  return (void *)0x8001ebe0/*SDRAM*/;
 }

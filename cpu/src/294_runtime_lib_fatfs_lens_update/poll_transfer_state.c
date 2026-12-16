@@ -23,7 +23,7 @@ uint32_t poll_transfer_state(int *param_1)
   uint32_t uVar1;
   int iVar2;
   int iVar3;
-  uint64_t uVar4;
+  uint32_t uVar4;
   
   if (*param_1 == -1) {
     uVar1 = 0xffffffff;
@@ -51,7 +51,7 @@ uint32_t poll_transfer_state(int *param_1)
       }
     }
     uVar4 = return_zero_stub_1045bc04(*param_1);
-    if ((int)((ulonglong)uVar4 >> 0x20) == 0) {
+    if (uVar4 == 0) {
       if ((*(byte *)(param_1 + 1) & 0x20) != 0) {
         insert_into_sorted_block_list((int *)param_1[2],(int *)uVar4);
       }

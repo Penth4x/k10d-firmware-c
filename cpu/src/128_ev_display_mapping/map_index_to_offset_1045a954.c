@@ -15,8 +15,6 @@ uint32_t map_index_to_offset_1045a954(uint32_t unused,int enabled,uint32_t index
   if (enabled != 0) {
     switch(index) {
     case 0:
-      result = 0;
-      break;
     default:
       result = 0;
       break;

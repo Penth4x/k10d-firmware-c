@@ -11,7 +11,7 @@ int allocate_and_init_object_1049645a(void *param_1,uint32_t param_2,uint32_t pa
 
 {
   cls_105b3e68 *pcVar1;
-  uint32_t uVar2;
+  void *uVar2;
   uintptr_t sp;
   uint32_t auStack_10 [2];
   
@@ -28,7 +28,7 @@ int allocate_and_init_object_1049645a(void *param_1,uint32_t param_2,uint32_t pa
   else {
     cls_105b3e68_new(pcVar1);
   }
-  uVar2 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,param_3,param_4));
+  uVar2 = alloc_two_word_pair_1045bc2e(auStack_10,param_3,param_4);
   copy_two_shorts_from_source((uint16_t *)(pcVar1),(uint32_t *)(uVar2));
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   store_three_words_at_offset_0x24((int)(pcVar1),(uint16_t)(param_5),(uint16_t)(param_6),(uint16_t)(param_2));

@@ -42,7 +42,7 @@ uint32_t process_exposure_sequence(void *param_1)
   uint32_t *puVar14;
   /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_84[20];
+    uint32_t auStack_84[5];
     uint8_t pad_0_[68];
     int iStack_2c;
     uint8_t pad_1_[12];
@@ -95,7 +95,7 @@ uint32_t process_exposure_sequence(void *param_1)
           return 0;
         }
         pcVar3 = (cls_10558e74 *)((int)param_1 + 0x6c);
-        FUN_10381cd8((int)(frame_.auStack_10), (int)(pcVar3));
+        transform_and_copy_six_words((int)(frame_.auStack_10), (int)(pcVar3));
         iVar5 = 8;
         do {
           iVar5 = iVar5 + -4;

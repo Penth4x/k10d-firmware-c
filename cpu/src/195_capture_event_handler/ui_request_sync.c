@@ -17,6 +17,7 @@
 void ui_request_sync(int param_1,int param_2)
 
 {
+  void *pv_alloc_;
   int iVar1;
   int iVar2;
   uint32_t uVar3;
@@ -27,22 +28,23 @@ void ui_request_sync(int param_1,int param_2)
   iVar2 = 1;
   iVar1 = 0;
   do {
-    if (*(int *)((uint8_t *)&DAT_105b4214/*ROM*/ + iVar1) == param_2) {
-      uVar3 = *(uint32_t *)((uint8_t *)&DAT_105b4218/*ROM*/ + iVar1);
+    if (*(int *)(DAT_105b4214/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4218/*ROM*/ + iVar1);
     }
-    if (*(int *)((uint8_t *)&DAT_105b421c/*ROM*/ + iVar1) == param_2) {
-      uVar3 = *(uint32_t *)((uint8_t *)&DAT_105b4220/*ROM*/ + iVar1);
+    if (*(int *)(DAT_105b421c/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4220/*ROM*/ + iVar1);
     }
-    if (*(int *)((uint8_t *)&DAT_105b4224/*ROM*/ + iVar1) == param_2) {
-      uVar3 = *(uint32_t *)((uint8_t *)&DAT_105b4228/*ROM*/ + iVar1);
+    if (*(int *)(DAT_105b4224/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4228/*ROM*/ + iVar1);
     }
-    if (*(int *)((uint8_t *)&DAT_105b422c/*ROM*/ + iVar1) == param_2) {
-      uVar3 = *(uint32_t *)((uint8_t *)&DAT_105b4230/*ROM*/ + iVar1);
+    if (*(int *)(DAT_105b422c/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4230/*ROM*/ + iVar1);
     }
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 0x20;
   } while (-1 < iVar2);
-  iVar1 = heap_alloc((void *)0xc);
+  pv_alloc_ = heap_alloc((void *)0xc);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }

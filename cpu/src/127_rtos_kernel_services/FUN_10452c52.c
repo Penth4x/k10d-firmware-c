@@ -15,10 +15,7 @@ void FUN_10452c52(uint32_t param_1,int param_2)
   
   uVar1 = DAT_40030f00;
   uVar1 = uVar1 & 0xc33d;
-  if ((param_2 == 0) || (param_2 == 1)) {
-    DAT_40030f00 = uVar1;
-  }
-  else if (param_2 == 2) {
+  if (param_2 == 2) {
     DAT_40030f00 = uVar1 | 0x80;
   }
   else if (param_2 == 3) {

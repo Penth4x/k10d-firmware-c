@@ -75,8 +75,8 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
   frame_.pbStack_278 = (byte *)(iVar20 + iVar21 + param_4 * iVar7 + iVar19);
   iVar20 = (uint)param_8 * 3;
   uVar2 = (DAT_105984dc/*ROM*/)[iVar20];
-  uVar3 = (&DAT_105984de/*ROM*/)[iVar20];
-  uVar4 = (&DAT_105984dd/*ROM*/)[iVar20];
+  uVar3 = DAT_105984de[iVar20];
+  uVar4 = DAT_105984dd[iVar20];
   if (param_9 == 0xff) {
     uVar5 = 0;
     uVar9 = 0x80;
@@ -85,8 +85,11 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
   else {
     iVar20 = (uint)param_9 * 3;
     uVar5 = (DAT_105984dc/*ROM*/)[iVar20];
-    uVar6 = (&DAT_105984de/*ROM*/)[iVar20];
-    uVar9 = (&DAT_105984dd/*ROM*/)[iVar20];
+    uVar6 = DAT_105984de[iVar20];
+    uVar9 = DAT_105984dd[iVar20];
+  }
+  for (iVar20 = 0; iVar20 < (int)sizeof(frame_.abStack_250); iVar20++) {
+    frame_.abStack_250[iVar20] = 0;
   }
   pbVar11 = frame_.abStack_250;
   iVar20 = 0;
@@ -125,22 +128,28 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
         uVar18 = uVar18 + 0xc;
         break;
       case 0x33:
-        *pbVar11 = pbVar11[-3];
-        pbVar11[1] = pbVar11[-2];
-        pbVar11[2] = pbVar11[-1];
+        if (pbVar11 >= frame_.abStack_250 + 3) {
+          *pbVar11 = pbVar11[-3];
+          pbVar11[1] = pbVar11[-2];
+          pbVar11[2] = pbVar11[-1];
+        }
         pbVar11 = pbVar11 + 3;
         uVar18 = uVar18 + 3;
         break;
       case 0x3c:
-        *pbVar11 = pbVar11[-6];
-        pbVar11[1] = pbVar11[-5];
+        if (pbVar11 >= frame_.abStack_250 + 6) {
+          *pbVar11 = pbVar11[-6];
+          pbVar11[1] = pbVar11[-5];
+        }
         pbVar11 = pbVar11 + 2;
         uVar18 = uVar18 + 2;
         break;
       case 0x3f:
-        *pbVar11 = pbVar11[-6];
-        pbVar11[1] = pbVar11[-5];
-        pbVar11[2] = pbVar11[-4];
+        if (pbVar11 >= frame_.abStack_250 + 6) {
+          *pbVar11 = pbVar11[-6];
+          pbVar11[1] = pbVar11[-5];
+          pbVar11[2] = pbVar11[-4];
+        }
         pbVar11 = pbVar11 + 3;
         uVar18 = uVar18 + 3;
         break;
@@ -152,16 +161,20 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
         uVar18 = uVar18 + 3;
         break;
       case 0xc3:
-        pbVar13 = pbVar11 + -6;
-        iVar8 = 1;
-        do {
-          *pbVar11 = *pbVar13;
-          pbVar11[1] = pbVar13[1];
-          pbVar11[2] = pbVar13[2];
-          pbVar11 = pbVar11 + 3;
-          iVar8 = iVar8 + -1;
-          pbVar13 = pbVar13 + 3;
-        } while (-1 < iVar8);
+        if (pbVar11 >= frame_.abStack_250 + 6) {
+          pbVar13 = pbVar11 + -6;
+          iVar8 = 1;
+          do {
+            *pbVar11 = *pbVar13;
+            pbVar11[1] = pbVar13[1];
+            pbVar11[2] = pbVar13[2];
+            pbVar11 = pbVar11 + 3;
+            iVar8 = iVar8 + -1;
+            pbVar13 = pbVar13 + 3;
+          } while (-1 < iVar8);
+        } else {
+          pbVar11 = pbVar11 + 6;
+        }
         uVar18 = uVar18 + 6;
         break;
       case 0xcc:
@@ -172,16 +185,20 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
         uVar18 = uVar18 + 3;
         break;
       case 0xcf:
-        pbVar13 = pbVar11 + -6;
-        iVar8 = 1;
-        do {
-          *pbVar11 = *pbVar13;
-          pbVar11[1] = pbVar13[1];
-          pbVar11[2] = pbVar13[2];
-          pbVar11 = pbVar11 + 3;
-          iVar8 = iVar8 + -1;
-          pbVar13 = pbVar13 + 3;
-        } while (-1 < iVar8);
+        if (pbVar11 >= frame_.abStack_250 + 6) {
+          pbVar13 = pbVar11 + -6;
+          iVar8 = 1;
+          do {
+            *pbVar11 = *pbVar13;
+            pbVar11[1] = pbVar13[1];
+            pbVar11[2] = pbVar13[2];
+            pbVar11 = pbVar11 + 3;
+            iVar8 = iVar8 + -1;
+            pbVar13 = pbVar13 + 3;
+          } while (-1 < iVar8);
+        } else {
+          pbVar11 = pbVar11 + 6;
+        }
         uVar18 = uVar18 + 6;
         break;
       case 0xf0:
@@ -203,17 +220,21 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
         uVar18 = uVar18 + 2;
         break;
       case 0xff:
-        pbVar13 = pbVar11 + -6;
-        iVar8 = 2;
-        do {
-          *pbVar11 = *pbVar13;
-          pbVar11[1] = pbVar13[1];
-          pbVar11[2] = pbVar13[2];
-          pbVar11[3] = pbVar13[3];
-          pbVar11 = pbVar11 + 4;
-          iVar8 = iVar8 + -1;
-          pbVar13 = pbVar13 + 4;
-        } while (-1 < iVar8);
+        if (pbVar11 >= frame_.abStack_250 + 6) {
+          pbVar13 = pbVar11 + -6;
+          iVar8 = 2;
+          do {
+            *pbVar11 = *pbVar13;
+            pbVar11[1] = pbVar13[1];
+            pbVar11[2] = pbVar13[2];
+            pbVar11[3] = pbVar13[3];
+            pbVar11 = pbVar11 + 4;
+            iVar8 = iVar8 + -1;
+            pbVar13 = pbVar13 + 4;
+          } while (-1 < iVar8);
+        } else {
+          pbVar11 = pbVar11 + 12;
+        }
         uVar18 = uVar18 + 0xc;
         break;
       default:

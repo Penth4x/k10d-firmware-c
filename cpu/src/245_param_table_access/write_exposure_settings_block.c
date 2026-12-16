@@ -162,12 +162,12 @@ LAB_104d4914:
   iVar15 = 0x83;
   iVar3 = 0;
   iVar9 = 0;
-  puVar12 = &DAT_105b9d04/*ROM*/;
+  puVar12 = DAT_105b9d04/*ROM*/;
   do {
     if (*(uint *)((char*)puVar12 + 0xb4) == uVar2) {
-      setting_set(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9dbc/*ROM*/ + iVar3 * 0xc) + iVar13,
+      setting_set(*(int *)(param_1 + 0x14),*(int *)(DAT_105b9dbc/*ROM*/ + iVar3 * 0xc) + iVar13,
                    param_2[0x12] & 0xff);
-      setting_set(*(int *)(param_1 + 0x14),*(int *)((uint8_t *)&DAT_105b9dc0/*ROM*/ + iVar3 * 0xc) + iVar13,
+      setting_set(*(int *)(param_1 + 0x14),*(int *)(DAT_105b9dc0/*ROM*/ + iVar3 * 0xc) + iVar13,
                    param_2[0x13] & 0xff);
       iVar15 = 0;
       break;

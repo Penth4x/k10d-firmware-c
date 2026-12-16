@@ -30,10 +30,7 @@ uint32_t map_iso_code_to_index(int param_1)
         uVar2 = 2;
       }
       else if (iVar3 < 0x29) {
-        if (iVar3 == 0x19) {
-          uVar2 = 0;
-        }
-        else if (iVar3 == 0x20) {
+        if (iVar3 == 0x20) {
           uVar2 = 1;
         }
         else {

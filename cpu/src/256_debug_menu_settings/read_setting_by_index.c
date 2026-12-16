@@ -69,6 +69,8 @@ uint32_t read_setting_by_index(int param_1,uint param_2)
       break;
     case 0xe:
       iVar2 = 0x2f;
+    default:
+      break;
     }
   }
   else {
@@ -117,6 +119,8 @@ uint32_t read_setting_by_index(int param_1,uint param_2)
       break;
     case 0xe:
       iVar2 = 0x157;
+    default:
+      break;
     }
   }
   /* stock returns this call's result (it is the last call; r4 untouched after it) */

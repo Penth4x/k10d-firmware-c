@@ -24,9 +24,9 @@ void reset_state_and_invoke_callback(cls_1055a304 *param_1)
   if (piVar2 != (int *)0x0) {
     iVar3 = *piVar2;
     sVar1 = *(short *)(iVar3 + 0x20);
-    auStack_14[2] = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + 12);
-    auStack_14[1] = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + 8);
-    auStack_14[0] = *(uint32_t *)((uint8_t *)&DAT_80019844/*SDRAM*/ + 4);
+    auStack_14[2] = *(uint32_t *)(DAT_80019844/*SDRAM*/ + 12);
+    auStack_14[1] = *(uint32_t *)(DAT_80019844/*SDRAM*/ + 8);
+    auStack_14[0] = *(uint32_t *)(DAT_80019844/*SDRAM*/ + 4);
     (((vtbl_entry*)(iVar3))[4].fn)((int)sVar1 + (int)piVar2,auStack_14);
   }
   set_flg_obj(&param_1->field_0x4c, 0x8);

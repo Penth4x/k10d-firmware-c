@@ -20,7 +20,7 @@ void dispatch_lens_update_callback(int param_1,int param_2,code *param_3,int par
 
 {
   if (param_3 == (code *)0x0) {
-    heap_free_2((cls_105c0074 *)(param_1 - _DAT_80014a74/*SDRAM*/));
+    heap_free_2((void *)(uintptr_t)(param_1 - _DAT_80014a74/*SDRAM*/));
   }
   else if (param_4 == 0) {
     (*param_3)(param_1 - _DAT_80014a74/*SDRAM*/,param_2 + _DAT_80014a74/*SDRAM*/);

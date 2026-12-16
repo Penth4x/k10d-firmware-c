@@ -12,8 +12,11 @@
 void ramflash_80000508(undefined2 *param_1,undefined2 param_2)
 
 {
+  /* the full AMD word program, as stock (0x80000508): AA 55 A0, then the data. The decompile dropped the first
+     AA (two writes to the same command address, only the later kept). */
+  DAT_10000aaa = 0xaa;
   DAT_10000554 = 0x55;
   DAT_10000aaa = 0xa0;
-  *param_1 = param_2;
+  *(volatile undefined2 *)param_1 = param_2;
   return;
 }

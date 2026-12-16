@@ -20,19 +20,17 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
 
 {
   short sVar1;
-  code *pcVar2;
+  vfn_menu_rect_t pcVar2;
   int iVar3;
   uint32_t uVar4;
   uint32_t uVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_28[8];
     uint8_t pad_0_[22];
     short sStack_a;
   } frame_;
-  puVar6 = frame_.auStack_28;
   iVar3 = get_or_create_singleton_object_104fb12e();
   iVar3 = *(int *)(iVar3 + 0x74);
   frame_.sStack_a = 0;
@@ -77,11 +75,9 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
   uVar4 = menu_item_register((int)param_1->field_0x0,0x1bf000e);
   menu_list_build((int *)(uVar4),(uint16_t *)(&frame_.sStack_a),(uint8_t)(3),(uint8_t)(1));
   iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0011);
-  pcVar2 = *(code **)(*(int *)(iVar3 + 0xc) + 0xf4);
+  pcVar2 = *(vfn_menu_rect_t *)(*(int *)(iVar3 + 0xc) + 0xf4);
   sVar1 = *(short *)(*(int *)(iVar3 + 0xc) + 0xf0);
-  *(uint16_t *)(puVar6 + 2) = 0x18;
-  *(uint16_t *)(puVar6 + 6) = 0x30;
-  (*pcVar2)(sVar1 + iVar3,2,0x14c,0x120);
+  pcVar2(sVar1 + iVar3,2,0x14c,0x120,(uint16_t)(0x18),(uint16_t)(0x30));
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   *(uint8_t *)&param_1->field_0x2a = 0;
   return 0x1bf0007;

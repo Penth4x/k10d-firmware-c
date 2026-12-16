@@ -20,18 +20,15 @@ void init_object_with_hash_and_flag(void *param_1,int param_2)
 
 {
   int iVar1;
-  uint extraout_r4;
-  uint extraout_r4_00;
   uint32_t uVar2;
-  uint extraout_r5;
-  uint extraout_r5_00;
+  uint64_t d1, d2;
   uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iVar1 = return_first_word_1045c514((uint32_t *)((int)param_1 + 0x40));
-  compute_lens_fw_crc32(iVar1 * param_2);
-  multiply_two_floats(extraout_r4,extraout_r5,0x3f847ae1,0x47ae147b);
-  iVar1 = normalize_fixed_point_value_105448ac(extraout_r4_00,extraout_r5_00);
+  d1 = compute_lens_fw_crc32(iVar1 * param_2);
+  d2 = (uint64_t)multiply_two_floats((uint)(d1 >> 32),(uint)d1,0x3f847ae1,0x47ae147b);
+  iVar1 = normalize_fixed_point_value_105448ac((uint)(d2 >> 32),(uint)d2);
   uVar2 = read_struct_field_at_offset_4((uint32_t *)((int)param_1 + 0x40));
   uVar2 = (uintptr_t)(alloc_two_word_pair_1045c3dc(auStack_10,iVar1,uVar2));
   dispatch_two_word_event((uint32_t *)((int)param_1 + 0x20),(uint32_t *)(uVar2));

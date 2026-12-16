@@ -13,7 +13,7 @@
 
 /* WARNING: Struct "cls_105a0cd0": ignoring multiple overlapping fields */
 
-int cls_105a0cd0_new(cls_105a0cd0 *param_1,uint32_t *param_2)
+void * cls_105a0cd0_new(cls_105a0cd0 *param_1,uint32_t *param_2)
 
 {
   uint32_t uVar1;
@@ -34,7 +34,7 @@ int cls_105a0cd0_new(cls_105a0cd0 *param_1,uint32_t *param_2)
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x2c = param_2[7];
     ((cls_1059e2e0 *)param_1)->field27_0x30 = param_2[8];
     init_object_field_via_helper((int)param_1,param_2[10]);
-    store_value_if_valid(param_1,param_2[9]);
+    store_value_if_valid(&param_1->base_1059e2b8,param_2[9]);
   }
-  return (int)(cls_1059e2e0 *)param_1;
+  return (void *)(cls_1059e2e0 *)param_1;
 }

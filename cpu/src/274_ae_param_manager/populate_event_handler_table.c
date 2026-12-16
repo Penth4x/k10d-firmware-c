@@ -31,7 +31,7 @@ void populate_event_handler_table(int param_1)
   uint32_t *puVar8;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_28[4];
+    uint32_t auStack_28[1];
     uint8_t pad_0_[16];
     int aiStack_14[3];
   } frame_;
@@ -83,7 +83,7 @@ void populate_event_handler_table(int param_1)
   uVar3 = (((vtbl_entry*)(*piVar2))[4].fn)((int)((vtbl_entry*)(*piVar2))[4].adj + (int)piVar2,0x828d);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);
   sVar1 = *(short *)(*piVar2 + frame_.aiStack_14[0]);
-  pcVar5 = *(code **)((short *)(*piVar2 + frame_.aiStack_14[0]) + 2);
+  pcVar5 = (code *)((vtbl_entry *)(*piVar2 + frame_.aiStack_14[0]))->fn;
   *puVar8 = 0;
   uVar3 = (*pcVar5)((int)sVar1 + (int)piVar2,0x828e,1,4,*puVar8);
   forward_two_params_to_helper_104a874a(iVar4,uVar3);

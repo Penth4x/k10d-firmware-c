@@ -28,7 +28,7 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
   int *piVar5;
   /* stock frame offsets 0x34..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_34[8];
+    uint32_t auStack_34[2];
     uint auStack_2c[2];
     uint* puStack_24;
     uint8_t pad_0_[4];
@@ -73,7 +73,7 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
     *piVar5 = (int)frame_.auStack_1c;
     uVar1 = frame_.auStack_2c[0];
     piVar5[1] = 1;
-    iVar2 = write_buffered_data_block((int)param_1,uVar1,-0x7ffeb600,(void *)&DAT_00000040,(int *)*piVar5,
+    iVar2 = write_buffered_data_block((int)param_1,uVar1,-0x7ffeb600,(void *)0x40,(int *)*piVar5,
                          *(char *)((int)piVar5 + 7));
     if (iVar2 != 0) {
       if (iVar2 != -5) {

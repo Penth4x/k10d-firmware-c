@@ -27,7 +27,7 @@ bool process_event_with_callback_104c1bae(int param_1,uint32_t *param_2)
   int iVar4;
   uint32_t uVar5;
   
-  if (param_2[2] == -1) {
+  if (param_2[2] == 0xffffffffu) {
     bVar2 = false;
   }
   else {

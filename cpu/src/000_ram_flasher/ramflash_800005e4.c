@@ -12,6 +12,9 @@
 undefined2 ramflash_800005e4(void)
 
 {
+  /* the full autoselect entry, as stock (0x800005e4): AA 55 90, then CFI query 98. The decompile dropped the
+     first AA (two writes to the same command address, only the later kept). */
+  DAT_10000aaa = 0xaa;
   DAT_10000554 = 0x55;
   DAT_10000aaa = 0x90;
   DAT_100000aa = 0x98;

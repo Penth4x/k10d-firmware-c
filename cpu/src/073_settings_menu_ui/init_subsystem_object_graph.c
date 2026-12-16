@@ -33,7 +33,7 @@ void init_subsystem_object_graph(cls_10596278 *param_1,uint32_t param_2,void *pa
   void *pvVar12;
   uint32_t uVar13;
   void *pvVar14;
-  int iVar15;
+  void *iVar15;
   void *pvVar16;
   void *pvVar17;
   void *pvVar18;
@@ -62,14 +62,14 @@ void init_subsystem_object_graph(cls_10596278 *param_1,uint32_t param_2,void *pa
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar13),(uint16_t)(0x210),(uint16_t)(1));
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a8000f,(void *)(0),(void *)(0));
   write_field_at_offset_0x48(pvVar14,uVar13);
-  iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80011,(void *)0x38,(void *)0x120));
-  invoke_virtual_then_call_helper_10494188((int)pvVar14,iVar15);
+  iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80011,(void *)0x38,(void *)0x120);
+  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar15);
   uVar13 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80013,(void *)0x38,(void *)0x150));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar13),(uint16_t)(0x210),(uint16_t)(1));
   pvVar16 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80012,(void *)(0),(void *)(0));
   write_field_at_offset_0x48(pvVar16,uVar13);
-  iVar15 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80014,(void *)0x38,(void *)0x150));
-  invoke_virtual_then_call_helper_10494188((int)pvVar16,iVar15);
+  iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80014,(void *)0x38,(void *)0x150);
+  invoke_virtual_then_call_helper_10494188((int)pvVar16, iVar15);
   pvVar18 = (void *)0x0;
   pvVar19 = (void *)0x0;
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80015,0x0,0x0);

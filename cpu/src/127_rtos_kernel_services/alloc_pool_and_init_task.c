@@ -15,14 +15,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-int alloc_pool_and_init_task(cls_105b7994 *task_ctrl, int task_id, int pool_idx, int stack_size)
+int alloc_pool_and_init_task(cls_105a2c1c *task_ctrl, int task_id, int pool_idx, int stack_size)
 
 {
-  uint32_t heap_desc;
+  uint8_t *heap_desc;
   uint32_t *block_ptr;
   int result;
 
-  heap_desc = get_system_heap();
+  heap_desc = (uint8_t *)get_system_heap();
   /* B-3 dropped-arg: the decompiler emitted mempool_get_block(heap, pool_idx, pool_idx) leaving the
    * 4th parameter (stack_size) unused. The ORIGINAL (0x1045a072 disasm) passes p3 as arg2 and p4 as
    * arg3: `mov r6,r8; ... mov r8,r5` (arg2=p3) then `mov r7,r9; ... mov r9,r6` (arg3=p4). arg3 is the
@@ -31,7 +31,7 @@ int alloc_pool_and_init_task(cls_105b7994 *task_ctrl, int task_id, int pool_idx,
    * block_ptr==0 branch was taken, create_message_box was SKIPPED, the task-ID field (obj+0) stayed
    * 0, and kernel_diag_taskstack's `if (0 < *task_obj)` guard then skipped sta_tsk -> the task was
    * never activated (no act_tsk, dead event layer, no menu). Pass the 4th param as arg3. */
-  block_ptr = (uint32_t *)mempool_get_block((uint8_t *)heap_desc, (void *)pool_idx, stack_size);
+  block_ptr = (uint32_t *)mempool_get_block(heap_desc, (void *)pool_idx, stack_size);
   if (block_ptr == (uint32_t *)0x0) {
     result = -1;
   }

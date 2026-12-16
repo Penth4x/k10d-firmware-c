@@ -20,12 +20,12 @@ void wait_for_sci_transmit_complete(void *param_1,uint16_t param_2,ushort param_
 {
   ushort uVar1;
   
-  **(ushort **)((int)param_1 + 0x18) = param_3 | 2;
-  **(uint16_t **)((int)param_1 + 0x1c) = param_2;
+  **(volatile ushort **)((int)param_1 + 0x18) = param_3 | 2;
+  **(volatile uint16_t **)((int)param_1 + 0x1c) = param_2;
   sci_strobe_ctrl(param_1,1,1);
-  uVar1 = **(ushort **)((int)param_1 + 0x18);
+  uVar1 = **(volatile ushort **)((int)param_1 + 0x18);
   while ((uVar1 & 4) == 0) {
-    uVar1 = **(ushort **)((int)param_1 + 0x18);
+    uVar1 = **(volatile ushort **)((int)param_1 + 0x18);
   }
   sci_strobe_ctrl(param_1,0,1);
   return;

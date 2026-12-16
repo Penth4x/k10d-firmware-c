@@ -26,11 +26,12 @@ uint32_t populate_eight_entry_array(int param_1,int *param_2)
   uint uVar4;
   uint uVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
-  uint8_t auStack_70 [4];
+  uint16_t *puVar6_h;
+  uint32_t auStack_70[1];
   cls_105a6cfc acStack_54 [19];
   
-  puVar6 = auStack_70;
+  
+  puVar6_h = (uint16_t *)auStack_70;
   uVar1 = get_or_init_heap_block();
   cls_105a6cfc_new(acStack_54);
   copy_0x45_byte_block(*(int *)(param_1 + 0xc),acStack_54);
@@ -46,8 +47,8 @@ uint32_t populate_eight_entry_array(int param_1,int *param_2)
   uVar4 = extract_field_from_struct_1045fc62(acStack_54,0x36);
   uVar5 = extract_field_from_struct_1045fc62(acStack_54,1);
   iVar2 = extract_field_from_struct_1045fc62(acStack_54,8);
-  *(short *)(puVar6 + 2) = (short)iVar2;
-  iVar2 = compute_exposure_value_from_table(uVar1,uVar3 & 0xff,uVar4 & 0xff,uVar5 & 0xff,*(short *)(puVar6 + 2));
+  ((int16_t *)puVar6_h)[1] = (short)iVar2;
+  iVar2 = compute_exposure_value_from_table(uVar1,uVar3 & 0xff,uVar4 & 0xff,uVar5 & 0xff,((int16_t *)puVar6_h)[1]);
   param_2[4] = iVar2;
   param_2[5] = 100;
   uVar3 = extract_field_from_struct_1045fc62(acStack_54,0xc);

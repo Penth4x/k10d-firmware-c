@@ -32,7 +32,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   uint16_t *puVar7;
   uintptr_t sp;
   uint32_t *puVar8;
-  uint8_t auStack_40 [12];
+  uint32_t auStack_40[3];
   uint16_t metering_keys[6];          /* contiguous: passed to the class ctors as a uint16_t table */
   
   puVar8 = (uint32_t *)auStack_40;
@@ -174,7 +174,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
       *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x28) + 0x20) + iVar5) =
            *(uint32_t *)(*(int *)(param_1 + 0x24) + iVar5);
     } while (uVar4 < 3);
-    iVar5 = store_value_if_valid((char *)(*(uint32_t *)(param_1 + 0x28)),0xaa);
+    iVar5 = store_value_if_valid((cls_1059e2b8 *)(void *)((*(uint32_t *)(param_1 + 0x28))),0xaa);
     if (iVar5 == 0) {
       uVar1 = 0;
     }

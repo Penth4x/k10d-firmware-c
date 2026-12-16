@@ -29,15 +29,12 @@ uint32_t get_setting_option_pointer(cls_1059514c *param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  char cVar4;
+  signed char cVar4;
   uintptr_t sp;
   
   if (param_2 == 0x1080034) {
     cVar4 = param_1->field_0x21;
-    if (cVar4 == 'E') {
-      uVar2 = 0x1080014;
-    }
-    else if (cVar4 == 'C') {
+    if (cVar4 == 'C') {
       uVar2 = 0x1080019;
     }
     else if (cVar4 == 'T') {
@@ -49,10 +46,7 @@ uint32_t get_setting_option_pointer(cls_1059514c *param_1,int param_2)
     else if (cVar4 == ']') {
       uVar2 = 0x108002a;
     }
-    else if (cVar4 == '_') {
-      uVar2 = 0x108002f;
-    }
-    else if (cVar4 == '\x11') {
+    else if ((cVar4 == '_') || (cVar4 == '\x11')) {
       uVar2 = 0x108002f;
     }
     else {

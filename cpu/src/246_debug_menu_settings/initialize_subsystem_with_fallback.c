@@ -32,8 +32,7 @@ uint32_t initialize_subsystem_with_fallback(int param_1)
   }
   else {
     uVar1 = return_r4_passthrough_104d800e((uint32_t)param_1);
-    add_offset_by_flag(uVar1,1);
-    iVar2 = ((uint32_t (*)())FUN_104d7eda)();
+    iVar2 = FUN_104d7eda(add_offset_by_flag(uVar1,1));
     uVar1 = 1;
     if (iVar2 != 0) {
       uVar1 = 0;

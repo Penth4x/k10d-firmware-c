@@ -9,13 +9,15 @@
 void init_context_with_four_objects(void *param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   int iVar2;
   void *pvVar3;
   
   pvVar3 = (void *)((int)param_1 + 0x14);
   forward_three_args_to_helper_10459d64(pvVar3,1,0x1f);
-  iVar1 = heap_alloc((void *)0x28);
+  pv_alloc_ = heap_alloc((void *)0x28);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -26,7 +28,8 @@ void init_context_with_four_objects(void *param_1)
   *(void **)(iVar1 + 0x24) = pvVar3;
   iVar1 = **(int **)((int)param_1 + 0xc);
   (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)((int)param_1 + 0xc) + (int)((vtbl_entry*)(iVar1))[2].adj,0);
-  iVar1 = heap_alloc((void *)0x3c);
+  pv_alloc_ = heap_alloc((void *)0x3c);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -48,7 +51,8 @@ void init_context_with_four_objects(void *param_1)
   *(void **)(*(int *)((int)param_1 + 8) + 0x38) = pvVar3;
   iVar2 = **(int **)((int)param_1 + 8);
   (((vtbl_entry*)(iVar2))[2].fn)((int)*(int **)((int)param_1 + 8) + (int)((vtbl_entry*)(iVar2))[2].adj,0);
-  iVar2 = heap_alloc((void *)0x140);
+  pv_alloc_ = heap_alloc((void *)0x140);
+  iVar2 = (uintptr_t)pv_alloc_;
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -58,7 +62,8 @@ void init_context_with_four_objects(void *param_1)
   *(int *)((int)param_1 + 4) = iVar2;
   *(uint32_t *)(iVar2 + 0x24) = *(uint32_t *)((int)param_1 + 0xc);
   *(uint32_t *)(*(int *)((int)param_1 + 4) + 0x20) = *(uint32_t *)((int)param_1 + 8);
-  iVar2 = heap_alloc((void *)0x54);
+  pv_alloc_ = heap_alloc((void *)0x54);
+  iVar2 = (uintptr_t)pv_alloc_;
   if (iVar2 == 0) {
     iVar2 = 0;
   }

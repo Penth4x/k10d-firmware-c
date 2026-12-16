@@ -96,7 +96,7 @@ cls_10558104 * dispatch_mode_event_handler_10370f4a(cls_10558104 *param_1,int *p
     case 0xd:
       iVar1 = step_mode_parameter_value(param_1,1);
       if (iVar1 != 0) {
-        if ((*(int *)&param_1->field_0x54 == 0) || (*(int *)&param_1->field_0x54 == 1)) {
+        if ((*(int *)&param_1->field_0x54.w == 0) || (*(int *)&param_1->field_0x54.w == 1)) {
           param_1->field_0x4c = 6;
           (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                     ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
@@ -114,7 +114,7 @@ cls_10558104 * dispatch_mode_event_handler_10370f4a(cls_10558104 *param_1,int *p
     case 0xe:
       iVar1 = step_mode_parameter_value(param_1,0);
       if (iVar1 != 0) {
-        if ((*(int *)&param_1->field_0x54 == 0) || (*(int *)&param_1->field_0x54 == 1)) {
+        if ((*(int *)&param_1->field_0x54.w == 0) || (*(int *)&param_1->field_0x54.w == 1)) {
           param_1->field_0x4c = 6;
           (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                     ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
@@ -130,20 +130,20 @@ cls_10558104 * dispatch_mode_event_handler_10370f4a(cls_10558104 *param_1,int *p
       }
       break;
     case 0xf:
-      param_1->field_0x58 = param_1->field_0x54;
-      param_1->field_0x59 = param_1->field_0x55;
-      param_1->field_0x5a = param_1->field_0x56;
-      param_1->field_0x5b = param_1->field_0x57;
+      param_1->field_0x58 = param_1->field_0x54.b.field_0x54;
+      param_1->field_0x59 = param_1->field_0x54.b.field_0x55;
+      param_1->field_0x5a = param_1->field_0x54.b.field_0x56;
+      param_1->field_0x5b = param_1->field_0x54.b.field_0x57;
       toggle_state_bit(param_1,1);
       param_1->field_0x4c = 5;
       (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
       goto LAB_103712e4;
     case 0x10:
-      param_1->field_0x58 = param_1->field_0x54;
-      param_1->field_0x59 = param_1->field_0x55;
-      param_1->field_0x5a = param_1->field_0x56;
-      param_1->field_0x5b = param_1->field_0x57;
+      param_1->field_0x58 = param_1->field_0x54.b.field_0x54;
+      param_1->field_0x59 = param_1->field_0x54.b.field_0x55;
+      param_1->field_0x5a = param_1->field_0x54.b.field_0x56;
+      param_1->field_0x5b = param_1->field_0x54.b.field_0x57;
       toggle_state_bit(param_1,0);
       param_1->field_0x4c = 5;
       (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -236,7 +236,7 @@ LAB_103710b0:
     uVar2 = get_or_create_singleton_object_1036c796();
     uVar6 = 0xd;
 LAB_103710c6:
-    pcVar3 = (cls_10558104 *)read_array_element_bounded((uint32_t *)(uVar2), uVar6);
+    pcVar3 = (cls_10558104 *)read_array_element_bounded((uint32_t *)(uintptr_t)uVar2,uVar6);
     break;
   default:
   }
@@ -245,7 +245,7 @@ LAB_103713a4:
   if (param_1->field_0x18 == 0) {
     if (param_1->field_0x15 != '\0') {
       uVar2 = get_or_create_singleton_object_1036c796();
-      pcVar3 = (cls_10558104 *)read_array_element_bounded((uint32_t *)(uVar2), 0xd);
+      pcVar3 = (cls_10558104 *)read_array_element_bounded((uint32_t *)(uintptr_t)uVar2,0xd);
     }
   }
   else {

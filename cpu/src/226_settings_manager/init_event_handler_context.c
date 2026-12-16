@@ -18,7 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_event_handler_context(int param_1,int param_2,uint param_3,int *param_4)
+uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *param_4)
 
 {
   uint uVar1;
@@ -60,12 +60,12 @@ void init_event_handler_context(int param_1,int param_2,uint param_3,int *param_
   if (param_2 == 0) {
     bVar3 = invoke_object_method_and_reset_flag(param_1,puVar4);
     if (bVar3) {
-      init_object_and_check_flag(param_1);
+      return init_object_and_check_flag(param_1);
     }
+    return 0;
   }
   else {
     set_pointer_and_clear_flag((int *)(param_1 + 4),(void *)param_2);
-    invoke_virtual_method_on_object_104bfb44(param_1,param_1,puVar4);
+    return invoke_virtual_method_on_object_104bfb44(param_1,param_1,puVar4);
   }
-  return;
 }

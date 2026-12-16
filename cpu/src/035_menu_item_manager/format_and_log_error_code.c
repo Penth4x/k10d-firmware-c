@@ -28,45 +28,45 @@ void format_and_log_error_code(int menu_item_id, uint status_code, uint ***sub_s
   uint8_t out_first_slot[4];
   char msg_buf[10];
   uint8_t alloc_flag;
-  uint **out_second_val;
-  uint **out_first_val;
+  uint out_second_val;
+  uint out_first_val;
 
   out_first_addr = (int *)out_first_slot;
   alloc_one_byte_if_null_10409cf6(&alloc_flag);
-  out_second_val = (uint **)0x0;
-  out_first_val = (uint **)0x0;
-  out_second = &out_second_val;
+  out_second_val = 0;
+  out_first_val = 0;
+  out_second = (uint ***)&out_second_val;
   *out_first_addr = (int)&out_first_val;
   compute_aspect_ratio_components(&alloc_flag, status_code, (uint)sub_status,
-                                  (uint *)out_second, (uint *)*out_first_addr);
-  if (((uint ***)out_first_val == (uint ***)0x0) ||
-     (out_second = (uint ***)out_second_val, (uint ***)out_second_val == (uint ***)0x0)) {
+                                  &out_second_val, (uint *)*out_first_addr);
+  if ((out_first_val == 0) ||
+     (out_second = (uint ***)(uintptr_t)out_second_val, out_second_val == 0)) {
     msg_str = (char *)0x10559f4c/*ROM*/;
   }
-  else if ((uint ***)out_first_val == (uint ***)0x1) {
-    if (out_second_val < (uint ***)0x186a0) {
+  else if (out_first_val == 1) {
+    if (out_second_val < 0x186a0) {
       msg_str = (char *)0x10559f5c/*ROM*/;
-      sub_status = (uint ***)out_second_val;
+      sub_status = (uint ***)(uintptr_t)out_second_val;
     }
     else {
       msg_str = (char *)0x10559f54/*ROM*/;
     }
   }
-  else if ((uint ***)out_first_val == (uint ***)0xa) {
-    if ((uint ***)out_second_val == (uint ***)0x1) {
+  else if (out_first_val == 0xa) {
+    if (out_second_val == 1) {
       msg_str = (char *)0x10559f60/*ROM*/;
     }
     else {
       msg_str = (char *)0x10559f68/*ROM*/;
-      sub_status = (uint ***)((uint)out_second_val / 10);
-      out_second = (uint ***)((uint)out_second_val % 10);
+      sub_status = (uint ***)(uintptr_t)(out_second_val / 10);
+      out_second = (uint ***)(uintptr_t)(out_second_val % 10);
     }
   }
   else {
-    if ((uint ***)out_second_val != (uint ***)0x1) goto LAB_1038e3fa;
-    if (out_first_val < (uint ***)0x2710) {
+    if (out_second_val != 1) goto LAB_1038e3fa;
+    if (out_first_val < 0x2710) {
       msg_str = (char *)0x10559f78/*ROM*/;
-      sub_status = (uint ***)out_first_val;
+      sub_status = (uint ***)(uintptr_t)out_first_val;
     }
     else {
       msg_str = (char *)0x10559f70/*ROM*/;

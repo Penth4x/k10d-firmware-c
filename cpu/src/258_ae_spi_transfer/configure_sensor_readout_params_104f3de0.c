@@ -87,14 +87,10 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
     uVar7 = 0x300;
     break;
   case 1:
-    uVar7 = 0x200;
-    break;
   case 2:
     uVar7 = 0x200;
     break;
   case 3:
-    uVar7 = 0;
-    break;
   case 4:
     uVar7 = 0;
     break;
@@ -162,7 +158,7 @@ LAB_104f40b0:
   _cfg_18.uStack_a = 0;
   write_masked_shorts_to_mmio_block(*(uint32_t *)(param_1 + 0x10),&_cfg_18.uStack_18,&_cfg_18.uStack_18);
   if (((*(char *)(param_3 + 0xe) != '\0') && (param_3[0x10] != 0)) && (param_3[0x11] != 0)) {
-    set_bit15_of_dat_40100d00(*(uint32_t *)(param_1 + 0x10), (uint32_t)param_2);
+    set_bit15_of_dat_40100d00(*(uint32_t *)(param_1 + 0x10), *(uint8_t *)(param_3 + 0xe));
     write_mmio_control_word(*(uint32_t *)(param_1 + 0x10),*(uint16_t *)((int)param_3 + 0x3a),
                  *(uint16_t *)(param_3 + 0xf));
     write_masked_shorts_to_mmio_block((uint32_t)(*(uint32_t *)(param_1 + 0x10)),(ushort *)(param_3[0x10]),(ushort *)(param_3[0x11]));

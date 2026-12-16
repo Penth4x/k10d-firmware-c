@@ -18,6 +18,6 @@ uint32_t init_object_with_two_helpers_1042619a(cls_1059df50 *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x2c,0);
-  alloc_pool_and_init_task((void *)&param_1->field_0x8,0xf,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2c1c,0xf,0x1000,4);
   return 1;
 }

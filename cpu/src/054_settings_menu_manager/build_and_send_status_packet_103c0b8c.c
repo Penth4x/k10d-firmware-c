@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,int param_4)
+uint build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,int param_4)
 
 {
   uint32_t uVar1;
@@ -49,6 +49,5 @@ void build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,i
   puVar8[3] = (char)uVar2;
   puVar8[7] = (char)uVar5;
   puVar8[0xb] = uVar6;
-  call_helper_and_notify_result(&frame_.uStack_9,param_2,param_3,uVar1,puVar8[3],puVar8[7],puVar8[0xb]);
-  return;
+  return call_helper_and_notify_result(&frame_.uStack_9,param_2,param_3,uVar1,puVar8[3],puVar8[7],puVar8[0xb]);
 }

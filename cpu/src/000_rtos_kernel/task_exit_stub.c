@@ -17,21 +17,10 @@
 
 void task_exit_stub(void)
 {
-  uint32_t saved_r8;
   int entry_index;
-  uint32_t saved_r9;
   int table_offset;
-  uint32_t saved_r10;
-  uint32_t saved_r11;
-  uintptr_t stack_ptr;
-  uint32_t saved_retaddr;
   
   __trap_rtos_sched_start_gate();
-  *(uint32_t *)(stack_ptr - 4) = saved_retaddr;
-  *(uint32_t *)(stack_ptr - 8) = saved_r11;
-  *(uint32_t *)(stack_ptr - 0xc) = saved_r10;
-  *(uint32_t *)(stack_ptr - 0x10) = saved_r9;
-  *(uint32_t *)(stack_ptr - 0x14) = saved_r8;
   entry_index = 0;
   if (0 < DAT_10011d18/*ROM*/) {
     table_offset = 0;

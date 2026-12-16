@@ -1,58 +1,51 @@
-/* @k10d copy_twelve_bytes_to_param5 @ 0x1048f072
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 191_sr_calibration_setup (unit names are model-proposed)
+/* @k10d copy_twelve_bytes_to_param5 @ 0x1048f070
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 191_sr_calibration_setup (address-natural: after call_helper_if_field_nonzero_1048f060 0x1048f060)
  * purpose:
- *   Copies 12 bytes from a stack buffer to the memory location pointed to by param_5.
- * summary:
- *   The function initializes several local stack buffers using a series of helper functions
- *   (alloc_and_zero_two_words_1045bc0e, store_two_words_to_memory, etc.). It then performs
- *   a loop that copies 12 bytes (3 words) from a local stack area (apuStack_3c) to the
- *   destination address provided in param_5. The specific data being copied is derived from
- *   the helper function calls, but the primary observable behavior is this 12-byte memory
- *   copy.
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
-void copy_twelve_bytes_to_param5(uint32_t param_1,uint16_t *param_2,uint32_t param_3,uint32_t param_4,
-                 int param_5)
+void copy_twelve_bytes_to_param5(int param_1,uint16_t *param_2)
 
 {
-  struct {   /* the stock frame: SP-0x3c .. SP+0x0, every local at its stock offset */
-    uint8_t *apuStack_3c[5];
-    uint8_t auStack_28[8];
-    uint32_t auStack_20[4];
-    uint8_t auStack_10[4];
-    uint32_t uStack_c;
-    uint8_t _pad_34[8];
-  } _frm;
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  
-  alloc_and_zero_two_words_1045bc0e(_frm.auStack_28);
-  store_two_words_to_memory(_frm.auStack_28,*param_2,param_2[1]);
-  _frm.apuStack_3c[0] = (uint8_t *)0xffffffe8;
-  allocate_and_init_widget(_frm.auStack_20);
-  copy_eight_bytes_1045bf68(_frm.auStack_20,_frm.auStack_28);
-  alloc_and_zero_two_words_1045c3bc(_frm.auStack_10);
-  write_two_words_to_memory(_frm.auStack_10,0x78,0x30);
-  copy_four_words(_frm.auStack_20,_frm.auStack_10);
-  _frm.apuStack_3c[0] = ((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x34)) + 0x0) + (int)_frm.apuStack_3c[0];
+  /* stock frame offsets 0x40..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t* apuStack_40[5];
+    uint32_t auStack_2c[2];
+    uint32_t auStack_24[4];
+    uint32_t auStack_14[1];
+    uint32_t uStack_10;
+  } frame_;
+  /* stk_frame (stack0xfffffff4, entry SP - 0xc) is a position in the same stock frame as frame_ (entry SP - 0x40), not a separate buffer */
+  uint8_t *const stk_frame = (uint8_t *)&frame_ + 0x34;
+  alloc_and_zero_two_words_1045bc0e(frame_.auStack_2c);
+  store_two_words_to_memory(frame_.auStack_2c,*param_2,param_2[1]);
+  frame_.apuStack_40[0] = (uint8_t *)0xffffffe8;
+  allocate_and_init_widget(frame_.auStack_24);
+  copy_eight_bytes_1045bf68(frame_.auStack_24,frame_.auStack_2c);
+  alloc_and_zero_two_words_1045c3bc(frame_.auStack_14);
+  write_two_words_to_memory(frame_.auStack_14,0x78,0x30);
+  copy_four_words(frame_.auStack_24,frame_.auStack_14);
+  frame_.apuStack_40[0] = ((uint8_t *)stk_frame + 0x0) + (int)frame_.apuStack_40[0];
   iVar2 = 0x10;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)_frm.apuStack_3c + iVar2) = *(uint32_t *)(_frm.apuStack_3c[0] + iVar1);
+    *(uint32_t *)((int)frame_.apuStack_40 + iVar2) = *(uint32_t *)(frame_.apuStack_40[0] + iVar1);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_10,2);
-  destroy_text_widget(_frm.auStack_20,2);
-  free_heap_block_if_flagged_1045bc54(_frm.auStack_28,2);
+  free_heap_if_flagged_1045c402(frame_.auStack_14,2);
+  destroy_text_widget(frame_.auStack_24,2);
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_2c,2);
   iVar2 = 0x10;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + param_5) = *(uint32_t *)((int)_frm.apuStack_3c + iVar2);
+    *(uint32_t *)(iVar1 + param_1) = *(uint32_t *)((int)frame_.apuStack_40 + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

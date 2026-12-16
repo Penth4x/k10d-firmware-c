@@ -11,7 +11,7 @@ bool store_result_and_check_zero_1047fe0e(int param_1,void *param_2,void *param_
 {
   int iVar1;
   
-  iVar1 = FUN_10543b54((uint32_t)(param_2), (uint32_t)(param_3));
+  iVar1 = process_two_object_transfer((uint32_t)(param_2), (uint32_t)(param_3));
   *(int *)(param_1 + 4) = iVar1;
   return iVar1 == 0;
 }

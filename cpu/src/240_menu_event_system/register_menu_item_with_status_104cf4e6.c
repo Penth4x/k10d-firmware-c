@@ -28,7 +28,6 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
   void *pvVar3;
   char *pcVar6;
   uintptr_t sp;
-  int *piVar7;
   /* stock frame offsets 0x80..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_80[8];
@@ -36,23 +35,21 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
     byte abStack_5c[83];
     uint8_t uStack_9;
   } frame_;
-  piVar7 = (int *)frame_.auStack_80;
   heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
   if (param_2 == 0) {
     uVar4 = return_global_word_104592ce();
     uVar5 = return_global_word_104592ce();
     pcVar6 = (char *)0x105b9800/*ROM*/;
+    format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(int)(uint)uVar4 >> 8,(int)(uVar5 & 0xff));
   }
   else {
     uVar4 = return_global_word_104592ce();
     uVar5 = return_global_word_104592ce();
     iVar1 = return_global_word_104592d8((uint32_t)(&frame_.uStack_9));
     uVar2 = return_global_word_104592d8((uint32_t)(&frame_.uStack_9));
-    *piVar7 = iVar1 >> 8;
-    piVar7[1] = uVar2 & 0xff;
     pcVar6 = (char *)0x105b97e4/*ROM*/;
+    format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(int)(uint)uVar4 >> 8,(int)(uVar5 & 0xff),iVar1 >> 8,(int)(uVar2 & 0xff));
   }
-  format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(void *)((int)(uint)uVar4 >> 8),(void *)(uVar5 & 0xff));
   pvVar3 = (void *)menu_item_register(*(int *)(param_1 + 0x38),0x4000001);
   glyph_draw(pvVar3,frame_.abStack_5c);
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)

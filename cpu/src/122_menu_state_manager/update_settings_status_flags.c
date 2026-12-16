@@ -20,7 +20,7 @@ void update_settings_status_flags(int param_1,int param_2)
   uint32_t uVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_2c [4];
+  uint32_t auStack_2c[1];
   piVar5 = (int *)auStack_2c;
   call_helper_with_flag_based_on_param(*(int **)(param_1 + 0x5c),(uint)(*(int *)(param_1 + 0x40) == 1),2);
   if (param_2 == 0) {

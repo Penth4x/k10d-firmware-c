@@ -11,10 +11,7 @@ uint32_t map_mode_code_to_index_104bb5c4(int param_1)
 {
   uint32_t uVar1;
   
-  if (param_1 == 1) {
-    uVar1 = 0;
-  }
-  else if (param_1 == 8) {
+  if (param_1 == 8) {
     uVar1 = 1;
   }
   else if (param_1 == 3) {

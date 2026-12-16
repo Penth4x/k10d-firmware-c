@@ -21,10 +21,7 @@ uint32_t map_param_to_bitmask(uint32_t param_1,int param_2)
     else if (param_2 == 1) {
       uVar1 = 0;
     }
-    else if (param_2 == 0x80) {
-      uVar1 = 2;
-    }
-    else {
+else {
       uVar1 = 2;
     }
   }

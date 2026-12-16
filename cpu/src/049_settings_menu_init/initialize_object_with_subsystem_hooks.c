@@ -21,8 +21,7 @@ void initialize_object_with_subsystem_hooks(cls_10565d08 *param_1,uint32_t param
   uint8_t uVar3;
   uint32_t uVar1;
   uint uVar2;
-  uint8_t *puVar4;
-  undefined5 uVar5;
+  uint32_t *puVar4;
   
   param_1->field_0x34 = 15000;
   if (param_1->field_0x4 == '\0') {
@@ -37,9 +36,8 @@ void initialize_object_with_subsystem_hooks(cls_10565d08 *param_1,uint32_t param
   param_1->field_0x49 = (char)uVar2;
   uVar3 = classify_state_by_two_checks(param_1->field_0x28);
   param_1->field_0x4e = uVar3;
-  uVar5 = compute_value_from_object_state(param_1->field_0x28,0);
-  uVar1 = (uint32_t)uVar5;
-  param_1->field_0x4f = (char)((uint5)uVar5 >> 0x20);
+  uVar1 = compute_value_from_object_state(param_1->field_0x28,0);
+  param_1->field_0x4f = (char)uVar1;
   dispatch_virtual_state_toggle(param_1);
   dispatch_state_change_via_vtable_103b055a(param_1);
   dispatch_mode_state_change_103b05ee(param_1);

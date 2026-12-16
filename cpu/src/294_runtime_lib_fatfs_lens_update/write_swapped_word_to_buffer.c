@@ -16,7 +16,7 @@ int write_swapped_word_to_buffer(void *param_1,uint *param_2,uint param_3,uint p
   int *piVar4;
   /* stock frame offsets 0x2c..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2c[4];
+    uint32_t auStack_2c[1];
     uint uStack_28;
   } frame_;
   int local_24;

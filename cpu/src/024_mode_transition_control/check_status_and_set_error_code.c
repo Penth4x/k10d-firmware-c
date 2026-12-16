@@ -13,7 +13,7 @@ uint32_t check_status_and_set_error_code(cls_10557ecc *obj, uint32_t *p_error_co
   int status;
 
   result = 1;
-  status = read_field_from_param_offset((void *)obj);
+  status = read_field_from_param_offset(&obj->base_10557c88);
   if (status == 1) {
     *p_error_code = 0xe;
     result = 0;

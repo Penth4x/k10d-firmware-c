@@ -27,10 +27,7 @@ uint32_t map_mode_bit_to_field_1039f06e(int param_1,uint param_2)
       iVar1 = 0x68;
     }
     else if (param_2 < 0x40001) {
-      if (param_2 == 0x10000) {
-        iVar1 = 0x60;
-      }
-      else if (param_2 == 0x20000) {
+      if (param_2 == 0x20000) {
         iVar1 = 100;
       }
       else {

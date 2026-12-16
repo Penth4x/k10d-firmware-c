@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t invoke_virtual_slot_two_10460a5c(int *param_1)
+uint8_t invoke_virtual_slot_two_10460a5c(cls_105a6f84 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint8_t uVar1;
   
   uVar1 = (((vtbl_entry*)(*param_1))[2].fn)((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1,7);

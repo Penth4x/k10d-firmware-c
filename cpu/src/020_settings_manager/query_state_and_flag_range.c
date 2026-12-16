@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t query_state_and_flag_range(cls_10557c18 *obj, uint32_t *state_out)
+uint32_t query_state_and_flag_range(cls_10557c88_hdr *obj, uint32_t *state_out)
 
 {
   uint32_t state_value;
@@ -32,6 +32,8 @@ uint32_t query_state_and_flag_range(cls_10557c18 *obj, uint32_t *state_out)
   case 5:
   case 6:
     result = 1;
+  default:
+    break;
   }
   return result;
 }

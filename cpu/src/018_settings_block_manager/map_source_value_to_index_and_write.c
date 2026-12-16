@@ -32,7 +32,7 @@ void map_source_value_to_index_and_write(cls_10557c18 *obj)
   }
   select_idx = iRam800043a4;
   if (iRam800043a4 == 0) {
-    source_code = read_field_from_param_offset(obj);
+    source_code = read_field_from_param_offset(&obj->base_10557c88);
     if (source_code == 2) {
       select_idx = 0;
     }

@@ -35,12 +35,6 @@ int check_mode_flag_condition(int param_1)
   uVar5 = get_setting_by_mode_flag_104f147e(param_1,0);
   switch(uVar5) {
   case 2:
-    bVar1 = iVar2 == 0;
-    iVar2 = 1;
-    if (bVar1 && iVar3 == 0) {
-      iVar2 = 0;
-    }
-    break;
   case 3:
     bVar1 = iVar2 == 0;
     iVar2 = 1;
@@ -61,6 +55,8 @@ int check_mode_flag_condition(int param_1)
     if (bVar1 && iVar4 == 0) {
       iVar2 = 0;
     }
+  default:
+    break;
   }
   cls_105a6eac_delete(&cStack_10,2);
   return iVar2;

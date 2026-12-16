@@ -25,13 +25,15 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uint32_t uVar3;
   uintptr_t sp;
   int *piVar4;
-  uint8_t auStack_68 [4];
-  uint32_t auStack_44[4];
-  uint16_t uStack_34;
-  uint16_t uStack_32;
-  uint16_t uStack_30;
-  uint16_t uStack_2e;
-  uint16_t uStack_2c;
+  uint32_t auStack_68[1];
+  struct {   /* stock frame layout: SP-0x44 .. SP-0x2a (0x1a bytes) */
+    uint32_t auStack_44[4];
+    uint16_t uStack_34;
+    uint16_t uStack_32;
+    uint16_t uStack_30;
+    uint16_t uStack_2e;
+    uint16_t uStack_2c;
+  } _cfg_44;
   struct {   /* stock frame layout: the callee reads past auStack_28 */
     uint32_t auStack_28[4];
     uint16_t uStack_18;
@@ -49,28 +51,28 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uVar3 = return_first_word_1045c514((uint32_t *)(param_3 + 0x2c));
   extraout_r4 = (uint16_t)uVar3;
   uVar3 = read_struct_field_at_offset_4((uint32_t *)(param_3 + 0x2c));
-  uStack_2e = 0;
-  uStack_2c = 0;
+  _cfg_44.uStack_2e = 0;
+  _cfg_44.uStack_2c = 0;
   _cfg_28.uStack_12 = 0;
   _cfg_28.uStack_10 = 0;
-  auStack_44[1] = *(uint32_t *)((int)param_2 + 0x20);
-  auStack_44[2] = *(uint32_t *)((int)param_2 + 0x24);
-  auStack_44[3] = *(uint32_t *)((int)param_2 + 0x28);
-  auStack_44[0] = *(uint32_t *)((int)param_2 + 0x1c);
-  uStack_34 = (uint16_t)uVar1;
-  uStack_32 = (uint16_t)uVar2;
+  _cfg_44.auStack_44[1] = *(uint32_t *)((int)param_2 + 0x20);
+  _cfg_44.auStack_44[2] = *(uint32_t *)((int)param_2 + 0x24);
+  _cfg_44.auStack_44[3] = *(uint32_t *)((int)param_2 + 0x28);
+  _cfg_44.auStack_44[0] = *(uint32_t *)((int)param_2 + 0x1c);
+  _cfg_44.uStack_34 = (uint16_t)uVar1;
+  _cfg_44.uStack_32 = (uint16_t)uVar2;
   _cfg_28.auStack_28[1] = *(uint32_t *)(param_3 + 0x20);
   _cfg_28.auStack_28[2] = *(uint32_t *)(param_3 + 0x24);
   _cfg_28.auStack_28[3] = *(uint32_t *)(param_3 + 0x28);
   _cfg_28.auStack_28[0] = *(uint32_t *)(param_3 + 0x1c);
   *(uint16_t *)(param_1 + 0x1d0) = 0;
   *(uint16_t *)(param_1 + 0x1d2) = extraout_r4;
-  uStack_30 = uStack_34;
+  _cfg_44.uStack_30 = _cfg_44.uStack_34;
   _cfg_28.uStack_18 = extraout_r4;
   _cfg_28.uStack_16 = (short)uVar3;
   _cfg_28.uStack_14 = extraout_r4;
   *piVar4 = param_1 + 0x1d6;
-  compute_centered_range_bounds(&uStack_9,(int)&auStack_44[0],(int)&_cfg_28.auStack_28[0],(short *)(param_1 + 0x1d4),(short *)*piVar4
+  compute_centered_range_bounds(&uStack_9,(int)&_cfg_44.auStack_44[0],(int)&_cfg_28.auStack_28[0],(short *)(param_1 + 0x1d4),(short *)*piVar4
               );
   return;
 }

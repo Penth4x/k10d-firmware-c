@@ -39,6 +39,8 @@ uint32_t map_even_index_to_odd_104f063e(uint32_t param_1,uint32_t param_2)
     break;
   case 0x18:
     param_2 = 0x17;
+  default:
+    break;
   }
   return param_2;
 }

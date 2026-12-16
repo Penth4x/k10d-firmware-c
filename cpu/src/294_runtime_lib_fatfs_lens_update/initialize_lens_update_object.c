@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_lens_update_object(uint8_t *buf, int byte_count)
+void initialize_lens_update_object(void *buf, int byte_count)
 
 {
   /* Zero-fill `byte_count` bytes at `buf` via fill_byte_array (fill value = 0). */

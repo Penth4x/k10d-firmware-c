@@ -22,7 +22,6 @@
 void poll_state_machine_until_done(cls_105b8354 *param_1)
 
 {
-  uint32_t extraout_r5;
   uint *puVar1;
   void *pvVar2;
   uint uVar3;
@@ -44,7 +43,7 @@ void poll_state_machine_until_done(cls_105b8354 *param_1)
       }
     }
     else {
-      uVar3 = dispatch_event_by_type_104b4d1c((int)param_1,(uint32_t)(extraout_r5),(uint32_t)(puVar1),(void *)(pvVar2));
+      uVar3 = dispatch_event_by_type_104b4d1c((int)param_1,(uint32_t)(0),(uint32_t)(puVar1),(void *)(pvVar2));
     }
   } while (uVar3 != 0);
   release_object_resources_104b4bdc((int)(param_1),(uint32_t)(0));

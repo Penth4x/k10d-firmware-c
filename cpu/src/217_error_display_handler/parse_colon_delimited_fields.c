@@ -40,10 +40,7 @@ void parse_colon_delimited_fields(int param_1)
       else {
         iVar6 = *(int *)(param_1 + 8);
         cVar1 = *(char *)(iVar6 + uVar5);
-        if ((cVar1 == ' ') || (cVar1 == '\t')) {
-          bVar8 = true;
-        }
-        else if ((cVar1 == '/') && (*(char *)(iVar6 + iVar2) == '/')) {
+        if (((cVar1 == ' ') || (cVar1 == '\t')) || ((cVar1 == '/') && (*(char *)(iVar6 + iVar2) == '/'))) {
           bVar8 = true;
         }
         else if (((*(char *)(iVar6 + iVar7) != '\r') || (iVar4 = iVar2, cVar1 != '\n')) &&

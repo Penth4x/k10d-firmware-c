@@ -41,7 +41,7 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
   *scratch_word = 0;
   fmt_arg1 = config_block;
   status_word_as_ptr = (uint16_t *)status_word;
-  first_word = (uint16_t *)read_first_word_1045c66c(config_block);
+  first_word = (uint16_t *)(uintptr_t)read_first_word_1045c66c(config_block);
   byte_val = read_byte_at_offset_two(config_block);
   fmt_arg2 = (uint16_t *)(uint)byte_val;
   byte_val = read_byte_at_offset_three(config_block);

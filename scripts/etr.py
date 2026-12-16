@@ -41,10 +41,7 @@ if not MAPF:
     _side += [a + '.map' for a in sys.argv[1:] if a.endswith('.etr') and os.path.exists(a + '.map')]
     MAPF = _side[-1] if _side else os.path.join(FWC, 'cpu', 'out', 'firmware.map')
     if _side and __name__ == '__main__': print('etr: map %s (the trace\'s own)' % MAPF, file=sys.stderr)
-# where the candidate's own code starts: the appended layout puts it past the stock image. An IN-PLACE image
-# (scripts/inplace_main.py) puts it over stock's addresses, so every candidate address is named through its map:
-# ETR_CODEBASE=0x10000000 (candidate side only; stock addresses are always named by the @k10d headers)
-CODEBASE = int(os.environ.get('ETR_CODEBASE', '0x10622400'), 16)
+CODEBASE = int(os.environ.get("ETR_CODEBASE", "0x10622400"), 16)   # in-place images: 0x10000000 (every candidate address is named from its map)
 CAND_BIN = os.environ.get('ETR_CAND', os.path.join(FWC, 'cpu', 'out', 'candidate_FWDC162B.BIN'))
 # a trace's own image sits beside its map (<trace>.map / <trace>.bin, divergence_harness.snapshot_map): read
 # code bytes (veneers) from the image the trace ran on, not from whatever the tree was rebuilt to since
@@ -325,10 +322,29 @@ def is_stack(task, a, sp=None):
     return p and p - 0x4000 <= a < p + 0x8000
 
 
+_STOCK_IMG = []
+def same_bytes(M, v, n=8):
+    if not _STOCK_IMG:
+        _STOCK_IMG.append(open(os.environ.get('FW131', '/home/memorai/k10d-re/FWDC162B.BIN'), 'rb').read())
+    o = v - 0x10000000
+    a, b = M.cbin[o:o + n], _STOCK_IMG[0][o:o + n]
+    return len(a) == n and a == b
+
+def val_fn(M, v, cand):
+    """the function a stored/passed VALUE points into, or None. In an in-place image the candidate's map knows
+    symbol STARTS only, so a table pinned at its stock address (a vtable, a pointer table) would take the name
+    of whatever function precedes it: a non-entry value where the candidate holds stock's own bytes is the same
+    object at the same address in both images, and stays a number."""
+    f, exact = M.fn(v, cand)
+    if f is not None and cand and not exact and CODEBASE <= v < 0x10800000 and same_bytes(M, v):
+        return None
+    return f
+
 def norm_val(M, v, cand):
     """values that are code pointers normalize to function names; others stay raw."""
     if ROM_LO <= v < ROM_HI:
         f, exact = M.fn(v, cand)
+        f = val_fn(M, v, cand)
         if f is not None:
             return '&' + M.name.get(f, 'FUN_%08x' % f) + ('' if exact else '+?')
     return '0x%x' % v
@@ -427,7 +443,9 @@ CACHE_VER = 4          # 2: call entries carry the returned r4 (RET records); 3:
                        # 4: stock's arithmetic helpers transparent
 def _ckey(path):
     st = os.stat(path); ct = os.stat(FUNCS_TSV).st_mtime if os.path.exists(FUNCS_TSV) else 0
-    return (CACHE_VER, st.st_size, st.st_mtime, ct, DB)
+    # everything the decoded labels depend on: the candidate map and image, the code base, and this file
+    mt = lambda f: os.stat(f).st_mtime if os.path.exists(f) else 0
+    return (CACHE_VER, st.st_size, st.st_mtime, ct, DB, MAPF, mt(MAPF), CAND_BIN, mt(CAND_BIN), CODEBASE, mt(__file__))
 
 def _call_seqs(M, path, c):
     """per task: [(fn, CALL record, position, returned r4 or None)]. A RET goes back to the open call whose
@@ -625,7 +643,7 @@ def main():
                     if in_stack(r[3]): continue
                     v = r[4]
                     if ROM_LO <= v < ROM_HI:
-                        f, _ = M.fn(v, c); v = ('fn', f) if f is not None else v
+                        f = val_fn(M, v, c); v = ('fn', f) if f is not None else v
                     elif in_stack(v):
                         v = ('stk', 0)                 # a stack address stored as data (saved SP)
                     per[ctx][st[-1]][2][((r[2] & 0xf) * 8, r[3], v)] += 1
@@ -659,7 +677,7 @@ def main():
             # across compilers, so stack addresses compare only as 'stk'
             if any(sp and sp - 0x4000 <= v < sp + 0x8000 for sp in sps): return 'stk'
             if ROM_LO <= v < ROM_HI:
-                f, _ = M.fn(v, cand)
+                f = val_fn(M, v, cand)
                 return ('fn', f) if f is not None else v
             return v
         def ram(v): return 0x80000000 <= v < 0x90000000 or 0x6a000000 <= v < 0x6a100000

@@ -22,7 +22,7 @@ int retry_virtual_call_with_timeout_10373b24(int param_1,uint32_t param_2,void *
   int iVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_44 [20];
+  uint32_t auStack_44[5];
   
   piVar3 = (int *)auStack_44;
   iVar2 = 0;

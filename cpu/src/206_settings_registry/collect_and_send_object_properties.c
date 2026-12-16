@@ -34,9 +34,12 @@ void collect_and_send_object_properties(int param_1,int param_2)
   int iVar10;
   uintptr_t sp;
   uint8_t *puVar11;
-  uint8_t auStack_48 [20];
+  uint16_t *puVar11_h;
+  uint32_t auStack_48[5];
   
-  puVar11 = auStack_48;
+  puVar11 = (uint8_t *)auStack_48;
+  
+  puVar11_h = (uint16_t *)auStack_48;
   uVar1 = *(uint32_t *)(param_1 + 0x50);
   iVar9 = **(int **)(param_1 + 0x14);
   uVar2 = (((vtbl_entry*)(iVar9))[2].fn)
@@ -63,10 +66,10 @@ void collect_and_send_object_properties(int param_1,int param_2)
   puVar11[3] = uVar5;
   puVar11[7] = uVar6;
   puVar11[0xb] = uVar7;
-  *(uint16_t *)(puVar11 + 0xe) = uVar4;
+  puVar11_h[7] = uVar4;
   puVar11[0x13] = uVar8;
   uVar1 = dispatch_rtos_call_with_conditional_args(uVar1,uVar2 & 0xff,uVar3,iVar9,puVar11[3],puVar11[7],puVar11[0xb],
-                       *(uint16_t *)(puVar11 + 0xe),puVar11[0x13]);
+                       puVar11_h[7],puVar11[0x13]);
   write_word_to_dynamic_array(param_2,0,(short)uVar1);
   return;
 }

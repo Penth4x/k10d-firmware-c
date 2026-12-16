@@ -82,8 +82,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
       goto LAB_103a6ad8;
     case 0xf:
       send_virtual_command_0x1120065(param_1);
-      iVar8 = (iVar8 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 16);
-      iVar8 = (iVar8 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 0);
+      iVar8 = (int)param_1->field_0x48;
       if (iVar8 == 2) {
         iVar5 = *(int *)(*(int *)&param_1->field_0xdc + 0xc);
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xdc + (int)*(short *)(iVar5 + 8),0);
@@ -93,14 +92,12 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xe4 + (int)*(short *)(iVar5 + 8),1);
         iVar5 = *(int *)(*(int *)&param_1->field_0xe0 + 0xc);
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xe0 + (int)*(short *)(iVar5 + 8),1);
-        param_1->field_0x48 = 0;
-        param_1->field_0x4a = 1;
+        param_1->field_0x48 = 1;
       }
       break;
     case 0x10:
       send_virtual_command_0x1120065(param_1);
-      iVar6 = (iVar6 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 16);
-      iVar6 = (iVar6 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 0);
+      iVar6 = (int)param_1->field_0x48;
       if (iVar6 == 1) {
         iVar5 = *(int *)(*(int *)&param_1->field_0xdc + 0xc);
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xdc + (int)*(short *)(iVar5 + 8),1);
@@ -110,13 +107,11 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xe4 + (int)*(short *)(iVar5 + 8),0);
         iVar5 = *(int *)(*(int *)&param_1->field_0xe0 + 0xc);
         (((vtbl_entry*)(iVar5))[1].fn)(*(int *)&param_1->field_0xe0 + (int)*(short *)(iVar5 + 8),0);
-        param_1->field_0x48 = 0;
-        param_1->field_0x4a = 2;
+        param_1->field_0x48 = 2;
       }
       break;
     case 0x11:
-      iVar5 = (iVar5 & ~(((uint64_t)0xffff) << 16)) | ((((uint64_t)(param_1->field_0x48)) & ((uint64_t)0xffff)) << 16);
-      iVar5 = (iVar5 & ~(((uint64_t)0xffff) << 0)) | ((((uint64_t)(param_1->field_0x4a)) & ((uint64_t)0xffff)) << 0);
+      iVar5 = (int)param_1->field_0x48;
       if (iVar5 == 2) {
         (((vtbl_entry*)(param_1->field_0x0))[14].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x112000d,
@@ -203,17 +198,6 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
       bVar2 = true;
       goto LAB_103a6ad8;
     case 0xf:
-      if (uVar4 != 1) {
-        if (uVar4 == 2) {
-          send_virtual_command_0x1120065(param_1);
-          goto LAB_103a6a46;
-        }
-        if (uVar4 == 3) {
-          send_virtual_command_0x1120065(param_1);
-          goto LAB_103a6a62;
-        }
-      }
-      break;
     case 0x10:
       if (uVar4 != 1) {
         if (uVar4 == 2) {
@@ -437,10 +421,7 @@ LAB_103a6ad8:
   if (!bVar2) {
     if (*(int *)&param_1->field_0x40 != 4) {
       iVar5 = get_setting_0xce(param_1->field_0x28);
-      if (iVar5 == 0) {
-        uVar3 = 1;
-      }
-      else if (iVar5 == 1) {
+      if (iVar5 == 1) {
         uVar3 = 5;
       }
       else if (iVar5 == 2) {

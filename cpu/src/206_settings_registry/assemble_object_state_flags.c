@@ -53,6 +53,8 @@ void assemble_object_state_flags(int param_1,int param_2)
       break;
     case 4:
       uVar1 = 0x10;
+    default:
+      break;
     }
     if (((iVar2 == 1) || (iVar2 == 3)) || (iVar2 == 9)) {
       uVar1 = uVar1 | 0x40;

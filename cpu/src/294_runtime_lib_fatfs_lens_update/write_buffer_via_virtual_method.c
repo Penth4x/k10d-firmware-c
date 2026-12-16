@@ -22,7 +22,7 @@ int write_buffer_via_virtual_method(void *obj, int dst_offset, uint remaining,
 {
   int    stride;
   uint  *chunk_size_ptr;
-  char   ret_code;
+  signed char ret_code;
   int    call_result;
   uint   chunk_len;
 

@@ -28,18 +28,8 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
   void *pvVar2;
   int iVar3;
   uint uVar4;
-  bool bVar6;
   uint32_t uVar5;
   char cVar7;
-  uint32_t extraout_r5;
-  uint32_t extraout_r5_00;
-  uint32_t extraout_r5_01;
-  uint32_t extraout_r5_02;
-  uint32_t extraout_r5_03;
-  uint32_t extraout_r5_04;
-  uint32_t extraout_r5_05;
-  uint32_t extraout_r5_06;
-  uint32_t extraout_r5_07;
   uint *puVar8;
   void *pvVar9;
   int iVar10;
@@ -63,8 +53,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
       if (uVar4 == 0) {
         iVar10 = 0;
         while ((param_1->field_0xd8 == '\0' && (param_1->field_0xd9 == '\0'))) {
-          bVar6 = check_kernel_call_success_10459fea(0x10);
-          uVar4 = (uint)bVar6;
+          check_kernel_call_success_10459fea(0x10);
           iVar10 = iVar10 + 1;
           if ((100 < iVar10) || (uVar4 = check_state_mismatch(param_1->field_0xbc), uVar4 != 0)) break;
         }
@@ -135,44 +124,44 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
       if (param_1->field_0x40 == '\0') {
         uVar5 = (*(code *)map_mode_bit_to_field_1039f06e)(param_1,(uint32_t)(uStack_c & 0xffff0000));
         dispatch_state_transition_1039ed80((uint32_t)(param_1),(void*)(uVar5));
-        uVar5 = extraout_r5_00;
+        uVar5 = 0;
       }
       else {
         dispatch_state_transition_1039ed80((uint32_t)(param_1),(void*)(param_1->field_0x3c));
-        uVar5 = extraout_r5;
+        uVar5 = 0;
       }
     }
     if ((uStack_c & 1) != 0) {
       dispatch_virtual_event_0x1170001((uint32_t)(param_1));
-      uVar5 = extraout_r5_01;
+      uVar5 = 0;
     }
     if ((uStack_c & 2) != 0) {
       reset_object_and_notify_slot((uint32_t)(param_1));
       param_1->field_0xc0 = 0;
       param_1->field_0xc1 = 0;
-      uVar5 = extraout_r5_02;
+      uVar5 = 0;
     }
     if ((uStack_c & 4) != 0) {
       update_object_from_pointer((uint32_t)(param_1));
-      uVar5 = extraout_r5_03;
+      uVar5 = 0;
     }
     if ((uStack_c & 0x40) != 0) {
       invoke_virtual_slot_two_with_flag((uint32_t)(param_1));
-      uVar5 = extraout_r5_04;
+      uVar5 = 0;
     }
     if (((uStack_c & 0x100) != 0) && (piVar1 = (int *)param_1->field_0x38, piVar1 != (int *)0x0)) {
       (((vtbl_entry*)(*piVar1))[11].fn)
                 ((int)((vtbl_entry*)(*piVar1))[11].adj + (int)piVar1,param_1->field_0xd5);
-      uVar5 = extraout_r5_05;
+      uVar5 = 0;
     }
     if ((uStack_c & 0x800) != 0) {
       if (param_1->field_0x38 == param_1->field_0x94) {
-        dispatch_mode_by_state_id((uint32_t)param_1);
-        uVar5 = extraout_r5_06;
+        dispatch_mode_by_state_id(param_1->field_0x94);
+        uVar5 = 0;
       }
       else {
-        check_kernel_object_id_valid((char *)(param_1->field_0x94 + 0x40));
-        uVar5 = extraout_r5_07;
+        check_kernel_object_id_valid((int *)(param_1->field_0x94 + 0x40));
+        uVar5 = 0;
       }
     }
     if ((uStack_c & 0x1000) != 0) {
@@ -181,7 +170,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         invoke_virtual_slot_and_dispatch(pvVar2,uVar5,puVar8,pvVar9);
       }
       else {
-        check_kernel_object_id_valid((char *)((int)pvVar2 + 0x40));
+        check_kernel_object_id_valid((int *)((int)pvVar2 + 0x40));
       }
     }
     if ((uStack_c & 0x8000) != 0) {
@@ -189,7 +178,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         check_and_dispatch_state_change_103ac0ee((int *)(*(uint32_t *)((int)param_1 + 0x84)));
       }
       else {
-        check_kernel_object_id_valid((char *)(param_1->field_0x84 + 0x40));
+        check_kernel_object_id_valid((int *)(param_1->field_0x84 + 0x40));
       }
     }
     if (((uStack_c & 0x2000) != 0) &&

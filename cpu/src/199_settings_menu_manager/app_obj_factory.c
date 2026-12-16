@@ -27,9 +27,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   int off;
   int count;
   uint32_t ctor_ret;
-  void *saved_r5;
   uint type_id;
-  uint32_t free_flag;
   void *tmp_a;
   void *tmp_b;
   void *tmp_c;
@@ -37,12 +35,13 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   int off2;
   uintptr_t sp_unused;
   int *local_base;
-  uint64_t sub_ret;
+  int sub_ret;                     /* stock returns a plain int (r4); the
+                                     64-bit type was a decompiler artifact */
   void *result;
   uint8_t local_buf [8];
   int obj_fields [10];             /* stock frame Stack_60..Stack_3a: the descriptor copy loop fills all of it;
                                      [7] = field_44, [8] = field_40, [9] = field_3c:field_3a (big-endian halves) */
-  uint8_t scratch_buf [8];
+  uint32_t scratch_buf[2];
   uint32_t pair_buf [2];
   uint32_t pair_lo[2];             /* alloc_two_word_pair_1045c3dc writes TWO words here */
   uint32_t copy_dst [5];
@@ -60,18 +59,26 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   if (desc_w2 != desc_w1) {
     local_base = (int *)local_buf;
     do {
+      /* stock disasm 0x1049582e-0x10495836: the helper's int result (r4 =
+         *obj_fields - 4) is used DIRECTLY as a pointer (ld @r4,r1; ld @r1,r12)
+         — there is no 64-bit return and no >>0x20. The old form
+         `entry = *(int *)((ulonglong)sub_ret >> 0x20)` read a phantom high
+         half: gcc correctly zero-extends (hi=0) -> entry=*(int*)0; fcc's
+         codegen left r5 stale, which masked it (coincidental register
+         crossover). */
       sub_ret = subtract_four_from_pointer(obj_fields);
-      tmp_c = (void *)sub_ret;
-      entry = (uint *)*(int *)((ulonglong)sub_ret >> 0x20);
+      entry = *(int **)(uintptr_t)sub_ret;
       if ((*entry & 0xffff0000) == ((uint)type_tag & 0xffff0000)) break;
       tmp_b = (void *)0x0;
       swap_first_word_and_call(scratch_buf,obj_fields);
       desc_w1 = desc[1];
-      tmp_c = saved_r5;
       entry = (uint *)0x0;
     } while (obj_fields[0] != desc_w1);
   }
   count = 0;
+  if (entry == (uint *)0x0) {
+    return (void *)0;
+  }
   if (*entry != 0) {
     off = 0;
     do {
@@ -85,7 +92,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   }
   obj_fields_plus1 = obj_fields + 1;
   *local_base = 0;
-  type_id = 0;
   tmp_c = (void *)0x0;
   tmp_b = (void *)0x0;
   allocate_and_init_object_1045bd94(obj_fields_plus1,0,0,0,*local_base);
@@ -142,7 +148,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   case 8:
     *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
     *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
-    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
     ctor_ret = chain_two_helper_calls_10495d1a(desc,(uint16_t)((*(uint32_t *)&obj_fields[7]) & 0xffff),(uint32_t)arg_c,(uint32_t)arg_d,(ushort)((*(ushort *)&obj_fields[9])),(ushort)((*((ushort *)&obj_fields[9] + 1))));
     result = (void *)ctor_ret;
     break;
@@ -159,18 +164,18 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
     arg_d = tmp_b;
     break;
   case 0xb:
-    *(short *)((int)local_base + 2) = (short)arg_d;
+    *(short *)((int)local_base + 2) = (short)(intptr_t)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d62(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)arg_d));
+    ctor_ret = chain_two_helper_calls_10495d62(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)(intptr_t)arg_d));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;
   case 0xc:
-    *(short *)((int)local_base + 2) = (short)arg_d;
+    *(short *)((int)local_base + 2) = (short)(intptr_t)arg_d;
     tmp_c = (void *)0x7;
     arg_d = arg_c;
-    ctor_ret = chain_two_helper_calls_10495d8a(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)arg_d));
+    ctor_ret = chain_two_helper_calls_10495d8a(desc,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),(short)((short)(intptr_t)arg_d));
     result = (void *)ctor_ret;
     arg_c = tmp_c;
     break;
@@ -193,7 +198,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
       count = off;
     } while (off != 0);
     ctor_ret = copy_and_dispatch_buffer(desc,copy_dst + 1);
-    free_flag = 2;
     destroy_text_widget(copy_dst + 1,2);
     result = (void *)ctor_ret;
     arg_d = tmp_b;

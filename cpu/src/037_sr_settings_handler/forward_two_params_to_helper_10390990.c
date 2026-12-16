@@ -6,9 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_two_params_to_helper_10390990(uint32_t param_1,uint32_t param_2)
+uint32_t forward_two_params_to_helper_10390990(uint32_t param_1,uint32_t param_2)
 
 {
-  call_helper_with_0x50000(param_1,param_2);
-  return;
+  return call_helper_with_0x50000(param_1,param_2);
 }

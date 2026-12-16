@@ -45,7 +45,7 @@ uint32_t get_mode_specific_setting_id_103e6110(cls_1059717c *param_1,int param_2
     if (bRam1059717b == uVar3) {
       iVar2 = 3;
     }
-    uVar1 = auStack_18[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_18[iVar2]; }
   }
   return uVar1;
 }

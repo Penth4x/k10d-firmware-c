@@ -48,7 +48,7 @@ uint32_t get_setting_pointer_by_index(cls_1059796c *param_1,int param_2)
     if (bRam10597968 == uVar3) {
       iVar2 = 4;
     }
-    uVar1 = auStack_1c[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_1c[iVar2]; }
   }
   return uVar1;
 }

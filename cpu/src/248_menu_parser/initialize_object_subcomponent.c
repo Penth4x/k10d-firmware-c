@@ -22,7 +22,7 @@ uint32_t initialize_object_subcomponent(cls_105bb0ec *param_1)
   uint32_t uVar2;
   uint32_t *puVar3;
   
-  iVar1 = alloc_pool_and_init_task(&param_1->field_0x1c,0x10,0x2000,4);
+  iVar1 = alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x2000,4);
   uVar2 = 0;
   if (iVar1 != 0) {
     puVar3 = (uint32_t *)cls_105a2af8_new((cls_105a2af8 *)0x0);

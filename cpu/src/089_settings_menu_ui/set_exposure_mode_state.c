@@ -19,9 +19,10 @@
 /* WARNING: Instruction at (ram,0x103fcae0) overlaps instruction at (ram,0x103fcade)
     */
 
-void set_exposure_mode_state(int *param_1,int param_2)
+void set_exposure_mode_state(cls_10597dcc *_self_p1,int param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   
   if ((param_2 < 0xc) && (*(char *)((int)param_1 + 0x23) != '\x01')) {

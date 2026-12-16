@@ -32,6 +32,7 @@ void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int
   uintptr_t sp;
   int aiStack_14 [3];
   int iVar9;
+  uint32_t uChan;
   
   aiStack_14[0] = param_2;
   piVar1 = (int *)menu_item_register(param_1,0x319000c);
@@ -40,10 +41,21 @@ void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int
   piVar4 = (int *)menu_item_register(param_1,0x319000f);
   iVar5 = menu_item_register(param_1,0x3190010);
   iVar6 = menu_item_register(param_1,0x3190011);
-  piVar7 = piVar1;
-  if ((((param_4 != 0) && (piVar7 = piVar2, param_4 != 1)) && (piVar7 = piVar3, param_4 != 2)) &&
-     (piVar7 = piVar4, param_4 != 3)) {
+  if (param_4 == 1) {
+    piVar7 = piVar2;
+    uChan = 0x15;
+  }
+  else if (param_4 == 2) {
+    piVar7 = piVar3;
+    uChan = 0x16;
+  }
+  else if (param_4 == 3) {
+    piVar7 = piVar4;
+    uChan = 0x17;
+  }
+  else {
     piVar7 = piVar1;
+    uChan = 0x7;
   }
   (((vtbl_entry*)(piVar7[3]))[1].fn)((int)*(short *)(piVar7[3] + 8) + (int)piVar7,0);
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,0);
@@ -55,7 +67,7 @@ void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int
       *(uint32_t *)((int)aiStack_14 + iVar9) = *(uint32_t *)(iVar8 + (int)param_3);
       iVar9 = iVar8;
     } while (iVar8 != 0);
-    copy_event_payload_and_notify(piVar7,aiStack_14 + 1);
+    copy_event_payload_and_notify(piVar7,aiStack_14 + 1,uChan);
     (((vtbl_entry*)(piVar7[3]))[1].fn)((int)*(short *)(piVar7[3] + 8) + (int)piVar7,1);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,1);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,1);

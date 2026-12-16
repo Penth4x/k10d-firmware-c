@@ -24,9 +24,9 @@ uint32_t process_param2_entries(uint32_t param_1,void *param_2,uint32_t param_3)
   cls_105bb0b8_new(&_cfg_4c.cStack_4c);
   iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_4c.cStack_4c,(char *)0x105ba868/*ROM*/);
   if (iVar1 != 0) {
-    adjust_pointer_by_flag(param_3,1);
+    iVar1 = adjust_pointer_by_flag(param_3,1);
     iVar5 = 0;
-    iVar1 = FUN_104d659e((int)(__frv_reg_unset(4)));
+    iVar1 = FUN_104d659e(iVar1);
     write_three_bytes_to_struct_104d5900(iVar1,0);
     uStack_c = 0;
     while (bVar4 = get_upper_half_of_result(param_2,&uStack_c), bVar4) {
@@ -36,7 +36,7 @@ uint32_t process_param2_entries(uint32_t param_1,void *param_2,uint32_t param_3)
     }
     if (iVar5 == 0) {
       uVar3 = add_offset_by_flag(param_3,0);
-      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar3,1);
+      store_value_at_offset_0x20_104d7eb2(uVar3,1);
     }
     else {
       FUN_104d5a26((int)(iVar1), (uint8_t)(1));

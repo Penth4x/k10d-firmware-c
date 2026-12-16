@@ -17,6 +17,8 @@
 
 void init_spi_register_table_15(void)
 {
+  byte strap;
+
   /* SPI/CCD timing IC register table: each slot XX has an address byte (0x1XX),
      a data byte (0x2XX), and a control byte (0x3XX). */
 
@@ -28,6 +30,9 @@ void init_spi_register_table_15(void)
   /* slot 0x0 */
   DAT_50000100 = 0;
   DAT_50000200 = 0;
+  /* Read hardware board-revision strap pins (bits 4-7 of PDR9; DDR9=0x05 -> inputs),
+     matching stock 0x1043944a..0x1043944e. */
+  strap = DAT_50000109 & 0xf0;
   DAT_50000301 = 0xf;
   DAT_50000201 = 0x70;
   DAT_50000101 = 0;
@@ -79,8 +84,13 @@ void init_spi_register_table_15(void)
   DAT_5000020c = 0xf3;
   DAT_5000030c = 0;
 
-  /* slot 0xd */
-  DAT_5000010d = 0;
+  /* slot 0xd: board-revision strap check (stock 0x104394d0..0x104394e8). */
+  if ((strap == 0xf0) || (strap == 0x10)) {
+    DAT_5000010d = 0x40;
+  }
+  else {
+    DAT_5000010d = 0;
+  }
   DAT_5000020d = 0xff;
 
   /* slot 0xe */

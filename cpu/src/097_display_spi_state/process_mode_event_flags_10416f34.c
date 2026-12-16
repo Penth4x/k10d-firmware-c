@@ -56,8 +56,7 @@ void process_mode_event_flags_10416f34(int param_1)
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffdff;
   }
   if ((uVar5 & 0x400) != 0) {
-    test_mode_config_singleton();
-    iVar1 = ((uint8_t (*)())FUN_1052482c)();
+    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
     uVar2 = test_mode_config_singleton();
     apply_setting_pair_to_target(uVar2,iVar1 == 0,0);
     iVar1 = initialize_singleton_object_1045d6a0();
@@ -85,8 +84,7 @@ void process_mode_event_flags_10416f34(int param_1)
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffbff;
   }
   if ((uVar5 & 0x800) != 0) {
-    test_mode_config_singleton();
-    iVar1 = ((uint8_t (*)())FUN_1052482c)();
+    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
     if (iVar1 != 0) {
       uVar2 = test_mode_config_singleton();
       apply_setting_pair_to_target(uVar2,0,0);
@@ -110,8 +108,7 @@ void process_mode_event_flags_10416f34(int param_1)
   }
   if ((uVar5 & 0x2000) != 0) {
     *(uint8_t *)(param_1 + 0x1522) = 0;
-    test_mode_config_singleton();
-    iVar1 = ((uint8_t (*)())FUN_1052482c)();
+    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
     if (((iVar1 != 0) && (iVar1 = setting_get(*(int *)(param_1 + 0x7c),0xc9), iVar1 == 0)) &&
        (iVar1 = check_object_property_15(*(uint32_t *)(param_1 + 0x5c)), iVar1 == 0)) {
       uVar2 = test_mode_config_singleton();
@@ -143,7 +140,7 @@ void process_mode_event_flags_10416f34(int param_1)
     *(uint8_t *)(param_1 + 0x150e) = 0;
     set_mode_state_flag(param_1,1,0);
     check_kernel_call_success_10459fea(0x4);
-    classify_mode_from_flags(param_1);
+    uVar2 = classify_mode_from_flags(param_1);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130003,uVar2);
     *(uint *)(param_1 + 0x1508) = *(uint *)(param_1 + 0x1508) & 0xfffeffff;
   }

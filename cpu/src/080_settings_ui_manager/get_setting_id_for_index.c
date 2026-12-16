@@ -42,7 +42,7 @@ uint32_t get_setting_id_for_index(cls_105968d4 *param_1,int param_2)
     if (bRam105968d3 == uVar3) {
       iVar2 = 3;
     }
-    uVar1 = auStack_18[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_18[iVar2]; }
   }
   return uVar1;
 }

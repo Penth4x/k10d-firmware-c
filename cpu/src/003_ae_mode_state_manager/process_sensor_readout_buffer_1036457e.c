@@ -43,7 +43,7 @@ uint32_t process_sensor_readout_buffer_1036457e(void *param_1)
   uint32_t *puVar17;
   /* stock frame offsets 0x70..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_70[20];
+    uint32_t auStack_70[5];
     uint8_t pad_0_[52];
     int iStack_28;
     uint8_t pad_1_[8];

@@ -22,14 +22,14 @@ cls_105575b0 * initialize_object_with_timer(cls_105575b0 *self)
   self->field_0x204 = 0;
   self->field_0x20c = 0;
   flag_pair[0] = 5;
-  state_result = query_state_and_flag_range(self, flag_pair);
+  state_result = query_state_and_flag_range(&self->base_10557c88, flag_pair);
   if (state_result == 0) {
     if (flag_pair[0] == 1) {
       init_object_field_and_call_helpers_103650b8((void *)(uint32_t)self);
       return self;
     }
     flag_pair[1] = 0;
-    state_result = dispatch_event_and_return_offset(self, flag_pair + 1, 0xffffffff);
+    state_result = dispatch_event_and_return_offset(&self->base_10557c88, flag_pair + 1, 0xffffffff);
     if (state_result == 1) {
       state_result = allocate_dual_buffers_for_object((cls_105aae94 *)&self->field_0x224, 0, 10000);
       if (state_result != 0) {

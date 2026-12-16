@@ -22,16 +22,17 @@ void wait_for_flag_with_timeout_1046ffca(int param_1)
 {
   char cVar1;
   uintptr_t sp;
-  uint8_t *puVar2;
-  uint8_t auStack_14 [8];
+  uint16_t *puVar2_h;
+  uint32_t auStack_14[2];
   
-  puVar2 = auStack_14;
+  
+  puVar2_h = (uint16_t *)auStack_14;
   *(uint8_t *)(param_1 + 0x13) = 0;
   forward_event_to_subobject(param_1,1);
   configure_timer_object(param_1,1);
-  *(uint16_t *)(puVar2 + 2) = 3;
-  *(uint16_t *)(puVar2 + 6) = 0xff;
-  sr_dma_command((int)(param_1),(uint32_t)(3),(uint32_t)(1),(byte *)(0x105a9660/*ROM*/),(uint16_t)(*(uint16_t *)(puVar2 + 2)),(uint16_t)(*(uint16_t *)(puVar2 + 6)));
+  puVar2_h[1] = 3;
+  puVar2_h[3] = 0xff;
+  sr_dma_command((int)(param_1),(uint32_t)(3),(uint32_t)(1),(byte *)(0x105a9660/*ROM*/),(uint16_t)(puVar2_h[1]),(uint16_t)(puVar2_h[3]));
   set_param_via_object(param_1,1);
   cVar1 = *(char *)(param_1 + 0x13);
   while (cVar1 == '\0') {

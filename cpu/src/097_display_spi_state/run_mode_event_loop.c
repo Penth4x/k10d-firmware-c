@@ -129,10 +129,7 @@ void run_mode_event_loop(cls_1059c10c *param_1)
       if ((*(uint *)&param_1[1].field_0x574 & 2) != 0) {
         iVar5 = get_setting_by_mode_flag_104f147e(*(uint32_t *)&param_1->field_0x5c,0);
         param_1[1].field_0x56a = iVar5 == 1;
-        if (param_1->field_0x91 == '\0') {
-          set_mode_state_flag((uint32_t)(param_1),0,0);
-        }
-        else if (*(int *)&param_1[1].field_0x55c == 0) {
+        if ((param_1->field_0x91 == '\0') || (*(int *)&param_1[1].field_0x55c == 0)) {
           set_mode_state_flag((uint32_t)(param_1),0,0);
         }
         else {

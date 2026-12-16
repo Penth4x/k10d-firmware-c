@@ -25,13 +25,15 @@ void send_two_config_packets_104728ce(int param_1)
   void *puVar4;
   uintptr_t sp;
   uint8_t *puVar5;
-  uint8_t auStackY_88[12];   /* grown: written through an alias up to +12 */
+  uint16_t *puVar5_h;
+  uint32_t auStackY_88[3];   /* grown: written through an alias up to +12 */
   /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_5c[83];
     uint8_t uStack_9;
   } frame_;
-  puVar5 = auStackY_88;
+  puVar5 = (uint8_t *)auStackY_88;
+  puVar5_h = (uint16_t *)auStackY_88;
   puVar4 = &DAT_105a9f94/*ROM*/;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f94/*ROM*/,6,0xff,'\0');
   iVar1 = get_or_create_camera_object();
@@ -48,10 +50,10 @@ void send_two_config_packets_104728ce(int param_1)
   }
   wait_for_state_two_with_optional_delay(param_1,iVar1);
   check_kernel_call_success_10459fea(0x3e8);
-  *(uint16_t *)(puVar5 + 2) = 6;
-  *(uint16_t *)(puVar5 + 6) = 0xff;
+  puVar5_h[1] = 6;
+  puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9fb8/*ROM*/,*(uint16_t *)(puVar5 + 2),*(uint16_t *)(puVar5 + 6),
+  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9fb8/*ROM*/,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
   return;
 }

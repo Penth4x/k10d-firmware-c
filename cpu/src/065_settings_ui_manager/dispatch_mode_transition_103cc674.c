@@ -15,7 +15,6 @@ cls_105959b0 * dispatch_mode_transition_103cc674(cls_105959b0 *param_1,int param
   int iVar1;
   int iVar2;
   cls_105959b0 *pcVar3;
-  int extraout_r4;
   
   iVar1 = get_or_init_singleton_104aa272();
   iVar1 = *(int *)(iVar1 + 8);
@@ -73,7 +72,7 @@ cls_105959b0 * dispatch_mode_transition_103cc674(cls_105959b0 *param_1,int param
     if (param_1->field_0x18 == 0x10) {
       pcVar3 = (cls_105959b0 *)init_singleton_object_103c9046();
     }
-    else if ((param_1->field_0x18 == 0xd) && (send_command_and_wait_ack(iVar1), extraout_r4 != 0)) {
+    else if ((param_1->field_0x18 == 0xd) && (send_command_and_wait_ack(iVar1) != 0)) {
       pcVar3 = (cls_105959b0 *)get_or_init_sram_object_103cfbca();
     }
   }

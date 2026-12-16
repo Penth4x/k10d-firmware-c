@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void register_six_menu_items_103d6b6a(int *param_1)
+void register_six_menu_items_103d6b6a(cls_1059639c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   
   iVar1 = menu_item_register(*param_1,0x18c0033);

@@ -27,7 +27,7 @@ uint32_t * cls_105b9410_new(uint32_t *param_1)
     param_1[5] = 0;
     param_1[6] = 0;
     alloc_and_zero_struct_104bb416(param_1 + 7);
-    cls_105a2af8_new(param_1 + 0x1e);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x1e));
     param_1[0x20] = 0;
     param_1[0x21] = 0;
     alloc_two_word_pair_1045c3dc(param_1 + 0x22,0,0);

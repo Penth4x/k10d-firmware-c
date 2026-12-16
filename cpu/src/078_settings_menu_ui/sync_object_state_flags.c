@@ -29,7 +29,7 @@ void sync_object_state_flags(cls_1059656c *param_1,uint32_t param_2)
     apply_setting_from_table(param_1,0x10,0);
   }
   iVar2 = get_setting_by_index((int)param_1,0xb);
-  if ((iVar2 != 0) && (param_1->field_0x24 == -1)) {
+  if ((iVar2 != 0) && (param_1->field_0x24 == 0xff)) {
     uVar3 = get_setting_by_index((int)param_1,5);
     param_1->field_0x24 = (char)uVar3;
     apply_setting_from_table(param_1,5,0);

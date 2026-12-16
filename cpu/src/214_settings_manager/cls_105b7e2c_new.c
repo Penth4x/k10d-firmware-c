@@ -23,8 +23,8 @@ cls_105b7e2c * cls_105b7e2c_new(cls_105b7e2c *param_1,int param_2,uint8_t param_
     param_1->field_0x0 = (uint32_t)puVar1;
     param_1->field_0x4 = (byte)param_2;
     param_1->field_0x5 = param_3;
-    set_byte_in_buffer_if_in_range((void *)param_1,param_2,0);
-    set_byte_in_buffer_if_in_range((void *)param_1,param_1->field_0x5,1);
+    set_byte_in_buffer_if_in_range(param_1,param_2,0);
+    set_byte_in_buffer_if_in_range(param_1,param_1->field_0x5,1);
   }
   return param_1;
 }

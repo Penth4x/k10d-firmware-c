@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int retry_operation_five_times_10364f94(int param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5,
+int retry_operation_five_times_10364f94(cls_10559218 *param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint32_t param_5,
                 uint32_t param_6)
 
 {

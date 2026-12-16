@@ -34,7 +34,7 @@ cls_105b41d0 * construct_event_handler_list(cls_105b41d0 *existing_obj)
   cls_105b41d0_new(obj);
   obj->field_0x8 = (uintptr_t)(&DAT_105b4188/*ROM*/);
   cls_105a5c2c_new((cls_105a5c2c *)(obj + 1),0);
-  handler_table = get_lens_fw_update_status(0, 0x2e, 0xc, (code *)cls_105b41d0_new);
+  handler_table = get_lens_fw_update_status(0, 0x2e, 0xc, (vec_ctor_fn)cls_105b41d0_new);
   handler_index = 0;
   remaining = 0x16;
   table_offset = 0;

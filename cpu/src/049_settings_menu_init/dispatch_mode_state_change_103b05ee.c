@@ -98,6 +98,8 @@ switchD_103b0680_caseD_8:
       goto LAB_103b06dc;
     case 8:
       goto switchD_103b0680_caseD_8;
+    default:
+      break;
     }
     break;
   case 0x18:
@@ -114,6 +116,8 @@ switchD_103b0680_caseD_8:
       goto switchD_103b0680_caseD_1;
     case 8:
       goto switchD_103b0680_caseD_8;
+    default:
+      break;
     }
   }
 LAB_103b06da:

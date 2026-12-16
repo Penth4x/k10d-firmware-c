@@ -26,7 +26,7 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
   uint32_t *msg_ptr;
   uint8_t msg_buf[8];
   uint32_t event_code;
-  uint8_t event_ctx[92];
+  uint32_t event_ctx[23];
   uint32_t pair_a[4];
   uint8_t pair_b[16];
 
@@ -34,7 +34,7 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
   saved_state = obj->field_0x2c;
   dispatch_event_with_state_check_1036f384(obj, 0);
   initialize_mode_context_block(obj);
-  if (saved_state != obj->field_0x2c) {
+  if (saved_state != (int)obj->field_0x2c) {
     if (DAT_800043a0/*SDRAM*/ == '\0') {
       event_code = 5;
     }
@@ -64,7 +64,7 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
     destroy_five_member_objects(event_ctx, 2);
   }
   (((vtbl_entry *)(obj->field_0x0))[8].fn)((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
-  if (saved_state != obj->field_0x2c) {
+  if (saved_state != (int)obj->field_0x2c) {
     release_object_at_offset_0x2c_1036f2b4(obj);
   }
   saved_state = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));

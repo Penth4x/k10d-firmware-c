@@ -25,10 +25,10 @@ void read_two_shorts_from_buffer(int mode_ctrl)
     uint32_t word_0xc0;
     uint32_t word_0xc4;
     uint16_t short_first;
+    uint16_t short_second;
   } cfg;
   uint32_t tmp;
   uint32_t pair_buf[2];
-  uint16_t short_second;
 
   cfg.word_0xbc = *(uint32_t *)(mode_ctrl + 0xbc);
   cfg.word_0xc0 = *(uint32_t *)(mode_ctrl + 0xc0);
@@ -41,7 +41,7 @@ void read_two_shorts_from_buffer(int mode_ctrl)
 
   copy_two_words_from_param2((int)pair_buf, mode_ctrl + 0x9c);
   tmp = read_struct_field_at_offset_4(pair_buf);
-  short_second = (short)tmp;
+  cfg.short_second = (uint16_t)tmp;
   free_heap_if_flagged_1045c402(pair_buf, 2);
 
   register_menu_item_and_update_1038d246(

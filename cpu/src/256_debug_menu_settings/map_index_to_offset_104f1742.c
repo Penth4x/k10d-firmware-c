@@ -24,8 +24,6 @@ uint32_t map_index_to_offset_104f1742(uint32_t param_1,uint32_t param_2)
     uVar1 = 0;
     break;
   case 1:
-    uVar1 = 2;
-    break;
   case 3:
     uVar1 = 2;
     break;
@@ -33,8 +31,6 @@ uint32_t map_index_to_offset_104f1742(uint32_t param_1,uint32_t param_2)
     uVar1 = 4;
     break;
   case 5:
-    uVar1 = 6;
-    break;
   case 7:
     uVar1 = 6;
     break;
@@ -49,6 +45,8 @@ uint32_t map_index_to_offset_104f1742(uint32_t param_1,uint32_t param_2)
     break;
   case 0xc:
     uVar1 = 0xc;
+  default:
+    break;
   }
   return uVar1;
 }

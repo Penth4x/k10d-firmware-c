@@ -43,7 +43,7 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
   cls_105c23c4 *pcVar18;
   uintptr_t sp;
   uint32_t *puVar19;
-  uint8_t auStack_2c [8];
+  uint32_t auStack_2c[2];
   
   puVar19 = (uint32_t *)auStack_2c;
   pcVar3 = (cls_105be0a0 *)heap_alloc((void *)0x18);

@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
+int process_buffer_with_status_check(char *param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -27,7 +27,7 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
   uint32_t *puVar4;
   /* stock frame offsets 0x5c..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_5c[4];
+    uint32_t auStack_5c[1];
     uint8_t pad_0_[52];
     char* pcStack_24;
     uint uStack_20;
@@ -39,7 +39,6 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
   uint32_t ent[0x34 / 4];
   puVar4 = (uint32_t *)frame_.auStack_5c;
   if (param_2 == 0) {
-    iVar2 = 0;
     iVar3 = -0x16;
   }
   else {
@@ -75,5 +74,5 @@ uint64_t process_buffer_with_status_check(char *param_1,void *param_2)
       }
     }
   }
-  return (uint64_t)(uint32_t)(iVar3);   /* stock returns this in r4; fcc's 64-bit types are 32 bits, so CONCAT44 kept only the low word */
+  return iVar3;   /* stock returns 32-bit int status in r4 */
 }

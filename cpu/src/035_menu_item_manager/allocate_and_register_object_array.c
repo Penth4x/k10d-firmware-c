@@ -57,16 +57,16 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   uintptr_t sp;
   void *item_18;
   uint8_t copy_buf [8];
-  uint32_t vtbl_out;
+  uint32_t vtbl_out [2];
   uint32_t pair_buf [5];
   
   iterate_range_and_call_match((char*)(mgr) ->field_0x24,(uint *)0x10560260/*ROM*/,param_3,alloc_height);
   base_obj = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110000,(void *)(0),(void *)(0));
   template_obj = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110001,(void *)(0),(void *)(0));
   (((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].fn)
-            (&vtbl_out,(int)((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].adj + (int)template_obj);
-  field_a = return_first_word_1045c514(&vtbl_out);
-  field_b = read_struct_field_at_offset_4(&vtbl_out);
+            (vtbl_out,(int)((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].adj + (int)template_obj);
+  field_a = return_first_word_1045c514(vtbl_out);
+  field_b = read_struct_field_at_offset_4(vtbl_out);
   alloc_two_word_pair_1045bc2e(pair_buf + 1,(0x240U - field_a >> 1) + 0x20,(0x1b0U - field_b >> 1) + 0x18);
   field_b = *(int *)((int)template_obj + 0xc);
   sub_offset = *(short *)(field_b + 0x10);
@@ -179,6 +179,6 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   iterate_and_remove_list_entry(base_obj,pvVar32,pvVar33,reg_height);
   set_object_field_at_offset_0x10(mgr,base_obj);
   free_heap_block_if_flagged_1045bc54(pair_buf + 1,2);
-  free_heap_if_flagged_1045c402(&vtbl_out,2);
+  free_heap_if_flagged_1045c402(vtbl_out,2);
   return;
 }

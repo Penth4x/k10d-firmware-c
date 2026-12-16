@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_ev_offset_and_dispatch(int *param_1)
+void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   ushort uVar2;
   char cVar3;
@@ -42,12 +43,8 @@ void compute_ev_offset_and_dispatch(int *param_1)
   } frame_;
   frame_.sStack_a = 0;
   bVar14 = *(char *)(param_1 + 9) != '\0';
-  if (bVar14) {
-    iVar6 = get_or_create_singleton_object_1046d20c();
-  }
-  else {
-    iVar6 = get_or_create_singleton_object_1046d20c();
-  }
+  iVar6 = get_or_create_singleton_object_1046d20c();
+
   pvVar12 = (void *)(uint)bVar14;
   call_two_helpers_with_byte(*(uint32_t *)(iVar6 + 4),(uint16_t *)((int)param_1 + 0x2e),
                (uint)*(byte *)((int)param_1 + 0x22),bVar14);
@@ -222,21 +219,12 @@ void compute_ev_offset_and_dispatch(int *param_1)
   uVar7 = menu_item_register(*param_1,0x18f0070);
   menu_list_build((int *)(uVar7),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
   menu_item_register(*param_1,0x18f006a);
-  if (uVar5 == uVar4) {
-    iVar6 = menu_item_register(*param_1,0x18f006f);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-    iVar6 = menu_item_register(*param_1,0x18f0071);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-    iVar6 = menu_item_register(*param_1,0x18f0070);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-  }
-  else {
-    iVar6 = menu_item_register(*param_1,0x18f006f);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-    iVar6 = menu_item_register(*param_1,0x18f0071);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-    iVar6 = menu_item_register(*param_1,0x18f0070);
-    (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
-  }
+  iVar6 = menu_item_register(*param_1,0x18f006f);
+  (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
+  iVar6 = menu_item_register(*param_1,0x18f0071);
+  (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
+  iVar6 = menu_item_register(*param_1,0x18f0070);
+  (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
+
   return;
 }

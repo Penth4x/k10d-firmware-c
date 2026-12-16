@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t initialize_singleton_object_10445b64(void)
+void * initialize_singleton_object_10445b64(void)
 
 {
   if (_DAT_8002efa4/*SDRAM*/ == 0) {
@@ -24,5 +24,5 @@ uint32_t initialize_singleton_object_10445b64(void)
     cls_105a1718_new((cls_105a1718 *)0x8002ef98/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8000fdbc/*SDRAM*/);
   }
-  return 0x8002ef98/*SDRAM*/;
+  return (void *)0x8002ef98/*SDRAM*/;
 }

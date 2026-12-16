@@ -28,10 +28,7 @@ uint32_t * construct_cls_105a2728_object(uint32_t *param_1,int param_2)
     alloc_and_init_pointer_slot(param_1 + 4,param_2);
     alloc_mmio_base_pointer_104562c8(param_1 + 5,param_2);
     alloc_mmio_base_pointer_10456600(param_1 + 6,param_2);
-    if (param_2 == 0) {
-      *param_1 = 0x40000000;
-    }
-    else if (param_2 == 1) {
+    if (param_2 == 1) {
       *param_1 = 0x40004000;
     }
     else if (param_2 == 2) {

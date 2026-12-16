@@ -19,13 +19,13 @@ void ec_start_diagnostics(cls_1059f284 *param_1)
 
 {
   if (param_1->field_0x2c != 0) {
-    kernel_diag_taskstack((int *)(param_1->field_0x2c + 4));
+    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x2c + 4)));
   }
   if (param_1->field_0x4 != 0) {
-    kernel_diag_taskstack((int *)(param_1->field_0x4 + 8));
+    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 8)));
   }
   if (param_1->field_0x38 != 0) {
-    kernel_diag_taskstack((int *)(param_1->field_0x38 + 4));
+    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x38 + 4)));
   }
   return;
 }

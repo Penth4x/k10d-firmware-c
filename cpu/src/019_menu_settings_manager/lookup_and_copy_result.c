@@ -13,7 +13,7 @@ int lookup_and_copy_result(void *mode_mgr, uint32_t *dest_buf)
   uint32_t *src_ptr;
 
   src_ptr = (uint32_t *)0x0;
-  dispatch_ret = dispatch_event_and_return_offset(mode_mgr, &src_ptr, 0xffffffff);
+  dispatch_ret = dispatch_event_and_return_offset((cls_10557c88_hdr *)(void *)mode_mgr, &src_ptr, 0xffffffff);
   if ((dispatch_ret == 1) && (src_ptr != (uint32_t *)0x0)) {
     copy_large_struct(dest_buf, src_ptr);
   }

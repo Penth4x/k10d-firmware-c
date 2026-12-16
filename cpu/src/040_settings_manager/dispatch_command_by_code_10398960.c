@@ -15,10 +15,10 @@ uint32_t dispatch_command_by_code_10398960(cls_10563404 *param_1,int param_2)
     uVar1 = FUN_10399818((int)(param_1));
   }
   else if (param_2 == 0x506002f) {
-    uVar1 = FUN_10399852((int)(__frv_reg_unset(4)));
+    uVar1 = FUN_10399852((int)(param_1));
   }
   else if (param_2 == 0x506003c) {
-    uVar1 = FUN_1039988c((int)(__frv_reg_unset(4)));
+    uVar1 = FUN_1039988c((int)(param_1));
   }
   else if (param_2 == 0x5060000) {
     uVar1 = param_1->field_0xe4;

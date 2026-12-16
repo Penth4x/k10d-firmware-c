@@ -17,6 +17,6 @@
 void dev2_send(int param_1,uint8_t param_2)
 
 {
-  **(uint8_t **)(param_1 + 0x34) = param_2;
+  **(volatile uint8_t **)(param_1 + 0x34) = param_2;
   return;
 }

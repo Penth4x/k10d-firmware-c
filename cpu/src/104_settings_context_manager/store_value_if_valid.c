@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t store_value_if_valid(int *param_1,int param_2)
+uint32_t store_value_if_valid(cls_1059e2b8 *_self_p1,int param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   void *pvVar1;
   int iVar2;
   uint32_t uVar3;

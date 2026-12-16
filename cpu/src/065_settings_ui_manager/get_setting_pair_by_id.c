@@ -27,7 +27,7 @@ uint32_t get_setting_pair_by_id(cls_10595b8c *param_1,int param_2)
     if (bRam10595b89 == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_10[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_10[iVar2]; }
   }
   return uVar1;
 }

@@ -17,7 +17,7 @@ void dispatch_exposure_mode_change(cls_105992d4 *param_1,uint param_2,uint param
   int iVar3;
   
   dispatch_event_0x29_via_vtable((cls_105643d0 *)param_1,param_2,param_3);
-  if (param_1->field_0xbd != '\0') {
+  if (param_1->field_0xbc.b.field_0xbd != '\0') {
     return;
   }
   if (param_2 == 0xf) {
@@ -37,12 +37,12 @@ void dispatch_exposure_mode_change(cls_105992d4 *param_1,uint param_2,uint param
           bVar1 = false;
         }
         else if (param_2 == 0xd) {
-          set_mode_index_and_dispatch_10407c62(param_1,(byte)param_1->field_0x58 + 1);
+          set_mode_index_and_dispatch_10407c62(param_1,param_1->field_0x58.b.field_0x58 + 1);
           bVar1 = true;
         }
         else {
           if (param_2 == 0xe) {
-            set_mode_index_and_dispatch_10407c62(param_1,(byte)param_1->field_0x58 - 1);
+            set_mode_index_and_dispatch_10407c62(param_1,param_1->field_0x58.b.field_0x58 - 1);
             goto code_r0x10407452;
           }
           bVar1 = true;
@@ -119,29 +119,29 @@ code_r0x10407454:
     iVar3 = -1;
   }
   else if (param_2 == 0x27) {
-    if (param_1->field_0x59 == '\0') {
+    if (param_1->field_0x58.b.field_0x59 == '\0') {
       iVar3 = 10;
     }
     else {
-      if (param_1->field_0x59 != '\x01') goto code_r0x104074d8;
+      if (param_1->field_0x58.b.field_0x59 != '\x01') goto code_r0x104074d8;
       iVar3 = 5;
     }
   }
   else {
     if (param_2 != 0x28) goto code_r0x104074d8;
-    if (param_1->field_0x59 == '\0') {
+    if (param_1->field_0x58.b.field_0x59 == '\0') {
       iVar3 = -10;
     }
     else {
-      if (param_1->field_0x59 != '\x01') goto code_r0x104074d8;
+      if (param_1->field_0x58.b.field_0x59 != '\x01') goto code_r0x104074d8;
       iVar3 = -5;
     }
   }
   step_clamped_index_and_notify(param_1,iVar3,param_3);
 code_r0x104074d8:
-  if ((param_1->field_0xbe == '\0') &&
+  if ((param_1->field_0xbc.b.field_0xbe == '\0') &&
      ((((param_2 == 0x10 || (param_2 == 0xf)) || (param_2 == 0xd)) || (param_2 == 0xe)))) {
-    param_1->field_0xbe = 1;
+    param_1->field_0xbc.b.field_0xbe = 1;
     call_helper_on_fetched_pointer();
   }
   return;

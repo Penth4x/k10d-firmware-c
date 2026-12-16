@@ -23,7 +23,7 @@ uint32_t dispatch_event_by_id_1050b652(cls_105d5584 *param_1,int param_2)
   case 0x10e0001: case 0x10f0001: case 0x10f0002: case 0x10f0003:
     bits = 0x1; break;                                  /* 0x1050b7fc */
   case 0x600001:            bits = 0x10000; break;      /* 0x1050b7e4 */
-  case 0x700003:            bits = 0x20000; break;      /* 0x1050b7ec */
+  case 0x700003:
   case 0x700006:            bits = 0x20000; break;      /* 0x1050b7f4 */
   case 0x1130001:           bits = 0x40000; break;      /* 0x1050b812 */
   case 0xa00007:            bits = 0x80000; break;      /* 0x1050b80a */

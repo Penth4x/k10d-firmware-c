@@ -26,7 +26,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
   short sVar1;
   int iVar2;
   int iVar3;
-  uint32_t uVar4;
+  void *uVar4;
   uint uVar5;
   int iVar6;
   int iVar7;
@@ -75,7 +75,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       iVar8 = menu_item_register(param_1 + 8,uVar5);
       iVar7 = *(int *)(iVar8 + 0xc);
       sVar1 = *(short *)(iVar7 + 0x10);
-      uVar4 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,uStack_4c & 0xffff,param_4));
+      uVar4 = alloc_two_word_pair_1045bc2e(auStack_10,uStack_4c & 0xffff,param_4);
       (((vtbl_entry*)(iVar7))[2].fn)(iVar8 + sVar1,uVar4);
       free_heap_block_if_flagged_1045bc54(auStack_10,2);
       iVar8 = menu_item_register(param_1 + 8,uVar5);
@@ -112,7 +112,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       iVar8 = menu_item_register(param_1 + 8,uVar5);
       iVar7 = *(int *)(iVar8 + 0xc);
       sVar1 = *(short *)(iVar7 + 0x10);
-      uVar4 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,uStack_4c - 0x18 & 0xffff,param_4));
+      uVar4 = alloc_two_word_pair_1045bc2e(auStack_10,uStack_4c - 0x18 & 0xffff,param_4);
       (((vtbl_entry*)(iVar7))[2].fn)(iVar8 + sVar1,uVar4);
       free_heap_block_if_flagged_1045bc54(auStack_10,2);
       iVar8 = menu_item_register(param_1 + 8,uVar5);

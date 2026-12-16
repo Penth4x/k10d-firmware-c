@@ -18,6 +18,7 @@
 uint32_t init_composite_object_members_1042d952(int param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   int iVar2;
   uint32_t uVar3;
@@ -25,7 +26,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   
   iVar1 = get_or_create_singleton_object_1046c502();
   uVar4 = *(uint32_t *)(iVar1 + 4);
-  iVar1 = heap_alloc((void *)0x18);
+  pv_alloc_ = heap_alloc((void *)0x18);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -35,7 +37,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   *(int *)(param_1 + 8) = iVar1;
   initialize_object_from_globals(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x23), (uint32_t)(*(uint32_t *)(param_1 + 8)));
-  iVar1 = heap_alloc((void *)0x10);
+  pv_alloc_ = heap_alloc((void *)0x10);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -45,7 +48,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   *(int *)(param_1 + 0xc) = iVar1;
   copy_two_fields_from_global(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x1d), (uint32_t)(*(uint32_t *)(param_1 + 0xc)));
-  iVar1 = heap_alloc((void *)0x34);
+  pv_alloc_ = heap_alloc((void *)0x34);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -56,7 +60,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   populate_struct_from_three_sources(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x10), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
   FUN_1046c236((int)(uVar4), (int)(0x11), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
-  iVar1 = heap_alloc((void *)0x14);
+  pv_alloc_ = heap_alloc((void *)0x14);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -67,7 +72,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   copy_three_fields_from_source_1042a8ba(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x16), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
   FUN_1046c236((int)(uVar4), (int)(0x17), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
-  iVar1 = heap_alloc((void *)0x14);
+  pv_alloc_ = heap_alloc((void *)0x14);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -78,7 +84,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   copy_three_fields_from_source_1042b4aa(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x14), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
   FUN_1046c236((int)(uVar4), (int)(0x15), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
-  iVar1 = heap_alloc((void *)0x20);
+  pv_alloc_ = heap_alloc((void *)0x20);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -89,7 +96,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   copy_state_fields_from_source(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x1a), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
   FUN_1046c236((int)(uVar4), (int)(0x1b), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
-  iVar1 = heap_alloc((void *)0x14);
+  pv_alloc_ = heap_alloc((void *)0x14);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -99,7 +107,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   *(int *)(param_1 + 0x20) = iVar1;
   copy_three_fields_from_struct(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x13), (uint32_t)(*(uint32_t *)(param_1 + 0x20)));
-  iVar1 = heap_alloc((void *)0x10);
+  pv_alloc_ = heap_alloc((void *)0x10);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -112,7 +121,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   copy_word_from_global_1042e68a(*(uint32_t *)(param_1 + 0x24),0);
   FUN_1046c236((int)(uVar4), (int)(4), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
   FUN_1046c236((int)(uVar4), (int)(5), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
-  iVar1 = heap_alloc((void *)0x38);
+  pv_alloc_ = heap_alloc((void *)0x38);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -122,7 +132,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   *(int *)(param_1 + 0x28) = iVar1;
   initialize_object_fields_1042e1f4(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(9), (uint32_t)(*(uint32_t *)(param_1 + 0x28)));
-  iVar1 = heap_alloc((void *)0x10);
+  pv_alloc_ = heap_alloc((void *)0x10);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -141,7 +152,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   copy_word_from_global_104df702(*(uint32_t *)(param_1 + 0x2c),0);
   FUN_1046c236((int)(uVar4), (int)(2), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
   FUN_1046c236((int)(uVar4), (int)(3), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
-  iVar1 = heap_alloc((void *)0x18);
+  pv_alloc_ = heap_alloc((void *)0x18);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -152,7 +164,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   populate_struct_from_three_getters(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x18), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
   FUN_1046c236((int)(uVar4), (int)(0x19), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
-  iVar1 = heap_alloc((void *)0x20);
+  pv_alloc_ = heap_alloc((void *)0x20);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -163,7 +176,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   initialize_status_struct(iVar1,0);
   FUN_1046c236((int)(uVar4), (int)(0x20), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
   FUN_1046c236((int)(uVar4), (int)(0x21), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
-  iVar1 = heap_alloc((void *)0x7c);
+  pv_alloc_ = heap_alloc((void *)0x7c);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }

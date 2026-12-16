@@ -1,41 +1,37 @@
-/* @k10d copy_two_word_block_via_helper @ 0x103891e6
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 035_menu_item_manager (unit names are model-proposed)
+/* @k10d copy_two_word_block_via_helper @ 0x103891e4
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 84 bytes)
+ * unit: 035_menu_item_manager (address-natural: after create_and_link_eighty_eight_children 0x10388490)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
-void copy_two_word_block_via_helper(void)
+void copy_two_word_block_via_helper(int param_1, uint32_t param_x1)
 
 {
-  uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
-  int idx_next;
-  int idx;
-  uintptr_t unused_sp;
-  int dst_base;
-  uint32_t pair_buf[3];
-
-  /* Allocate a two-word pair at pair_buf+1 (ctx-8 in original) */
-  alloc_two_word_pair_1045c3dc(pair_buf + 1, 0x100, 0xc0);
-
-  /* Copy 2 words from pair_buf (ctx-8,ctx-4) down to ((uint8_t *)stk_frame)[0x0] (ctx-16,ctx-12) */
-  idx = 8;
+  /* Cfront struct-return temporary at stock FP-0x20 (Ghidra: stack0xffffffe0); bytes 4..11 are used,
+     and stock's overlap with element 0 of the array below is never read: a plain local is equivalent */
+  uint32_t ret_tmp_[3];
+  int iVar1;
+  int iVar2;
+  uintptr_t sp;
+  uint32_t auStack_18 [3];
+  
+  alloc_two_word_pair_1045c3dc(auStack_18 + 1,0x100,0xc0);
+  iVar2 = 8;
   do {
-    idx_next = idx - 4;
-    *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + idx) = *(uint32_t *)((int)pair_buf + idx);
-    idx = idx_next;
-  } while (idx_next != 0);
-
-  /* Free the allocated pair */
-  free_heap_if_flagged_1045c402(pair_buf + 1, 2);
-
-  /* Copy 2 words from ((uint8_t *)stk_frame)[0x0] (ctx-16,ctx-12) up to *(ctx+8) destination */
-  idx = 8;
+    iVar1 = iVar2 + -4;
+    *(uint32_t *)((uint8_t *)ret_tmp_ + iVar2) = *(uint32_t *)((int)auStack_18 + iVar2);
+    iVar2 = iVar1;
+  } while (iVar1 != 0);
+  free_heap_if_flagged_1045c402(auStack_18 + 1,2);
+  iVar2 = 8;
   do {
-    idx_next = idx - 4;
-    *(uint32_t *)(idx_next + dst_base) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + idx);
-    idx = idx_next;
-  } while (idx_next != 0);
+    iVar1 = iVar2 + -4;
+    *(uint32_t *)(iVar1 + param_1) = *(uint32_t *)((uint8_t *)ret_tmp_ + iVar2);
+    iVar2 = iVar1;
+  } while (iVar1 != 0);
   return;
 }

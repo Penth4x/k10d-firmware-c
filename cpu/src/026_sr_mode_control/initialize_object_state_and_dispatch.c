@@ -20,15 +20,15 @@ cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
   uint32_t *puVar8;
   /* stock frame offsets 0xb0..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_b0[8];
+    uint32_t auStack_b0[2];
     uint8_t pad_0_[40];
     uint32_t uStack_80;
     uint8_t pad_1_[8];
     uint32_t auStack_74[4];
-    uint8_t auStack_64[92];
+    uint32_t auStack_64[23];
   } frame_;
   puVar8 = (uint32_t *)frame_.auStack_b0;
-  iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
+  iVar1 = query_state_and_flag_range(&param_1->base_10557c88,(uint32_t *)0x0);
   if ((iVar1 != 0) || (iVar1 = check_two_object_flags_1036f1c8(param_1), iVar1 == 0)) {
     uVar2 = get_or_create_singleton_object_1036c796();
     pcVar3 = (cls_10557f3c *)read_array_element_bounded((uint32_t *)uVar2,1);

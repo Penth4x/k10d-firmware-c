@@ -45,14 +45,10 @@ void configure_sensor_readout_params_104f43c0(int param_1,void *param_2,uint32_t
     uVar5 = 0x300;
     break;
   case 1:
-    uVar5 = 0x200;
-    break;
   case 2:
     uVar5 = 0x200;
     break;
   case 3:
-    uVar5 = 0;
-    break;
   case 4:
     uVar5 = 0;
     break;
@@ -71,12 +67,12 @@ LAB_104f4532:
   store_masked_value_to_dat_1044d96e(*(uint32_t *)(param_1 + 0xc),param_3[6]);
   write_masked_value_to_dat_40128210(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 7));
   if (*(char *)(param_3 + 3) == '\0') {
-    set_dat_40100b00_flag(*(uint32_t *)(param_1 + 0x10), (uint32_t)param_2);
+    set_dat_40100b00_flag(*(uint32_t *)(param_1 + 0x10), 0);
     set_two_bit_field_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),0);
     uVar5 = 0;
     goto LAB_104f45c2;
   }
-  set_dat_40100b00_flag((uint32_t)param_1,0x0);
+  set_dat_40100b00_flag(*(uint32_t *)(param_1 + 0x10), *(uint8_t *)(param_3 + 3));
   set_two_bit_field_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),param_3[2]);
   iVar2 = param_3[2];
   if (iVar2 == 2) {

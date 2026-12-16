@@ -178,6 +178,8 @@ void register_and_select_menu_items_1038c638(int param_1,uint32_t param_2,int pa
     break;
   case 0x17:
     iVar24 = iVar23;
+  default:
+    break;
   }
   if (iVar24 != 0) {
     (((vtbl_entry*)(*(int *)(iVar24 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar24 + 0xc) + 8) + iVar24,1);

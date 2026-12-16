@@ -13,7 +13,7 @@ void dispatch_mode_change_event_103b65d0(cls_10566724 *param_1,uint32_t param_2)
 
 {
   bool bVar1;
-  uint32_t extraout_r4;
+  uint32_t uVar_setting;
   uint32_t uVar2;
   uint uVar3;
   int iVar4;
@@ -93,7 +93,7 @@ LAB_103b6736:
     uVar3 = 6;
     set_setting_based_on_flag_104f0860(param_1->field_0x28,6);
 LAB_103b66a2:
-    invoke_virtual_slot_two_with_flags((int)param_1);
+    invoke_virtual_slot_two_with_flags((int)param_1,(int)uVar3);
     bVar1 = false;
     goto LAB_103b6764;
   case 0x203001d:
@@ -125,9 +125,9 @@ LAB_103b6764:
       call_helper_on_fetched_pointer();
     }
     set_setting_based_on_check(param_1->field_0x28,uVar3);
-    read_setting_by_index(param_1->field_0x28,uVar3);
+    uVar_setting = read_setting_by_index(param_1->field_0x28,uVar3);
     uVar2 = get_setting_by_index_and_mode(param_1->field_0x28,uVar3);
-    set_mode_dependent_settings(param_1->field_0x28,extraout_r4,uVar2,uVar3);
+    set_mode_dependent_settings(param_1->field_0x28,uVar_setting,uVar2,uVar3);
     dispatch_viewfinder_update((int)param_1,uVar3);
   }
   return;

@@ -17,7 +17,7 @@ void release_object_field_pointer(cls_105a8e3c *param_1)
 
 {
   if (param_1->field_0x4 != 0) {
-    kernel_diag_taskstack((int *)(param_1->field_0x4 + 4));
+    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 4)));
   }
   return;
 }

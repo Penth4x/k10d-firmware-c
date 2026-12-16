@@ -22,7 +22,11 @@ uint32_t fwupdate_check_version_104686f2(int param_1,int param_2)
   
   uVar1 = 0;
   if (param_2 == 0) {
-    if (*(uint *)(param_1 + 600) <= *(uint *)(_DAT_800042c0/*SDRAM*/ + 0x1c)) {
+    const volatile ushort *cur_p = (const volatile ushort *)(param_1 + 0x258);
+    const volatile ushort *img_p = (const volatile ushort *)(_DAT_800042c0/*SDRAM*/ + 0x1c);
+    uint cur_ver = ((uint)cur_p[0] << 16) | (uint)cur_p[1];
+    uint img_ver = ((uint)img_p[0] << 16) | (uint)img_p[1];
+    if (cur_ver <= img_ver) {
       uVar1 = 1;
     }
   }

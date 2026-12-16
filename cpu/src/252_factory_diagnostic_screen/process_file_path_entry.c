@@ -45,13 +45,8 @@ uint32_t process_file_path_entry(int param_1)
     pvVar2 = (void *)insert_node_into_array(param_1,100,uVar4);
     iVar3 = count_string_bytes(&_cfg_68.cStack_68);
     iVar5 = iVar3 + -1;
-    if (*(char *)((int)&uStack_6c + iVar3 + 3) != '\\') {
-      iVar3 = (int)&_cfg_68.cStack_28.field_0x1c + iVar3 + 3;
-      do {
-        pcVar1 = (char *)(iVar3 + -0x61);
-        iVar5 = iVar5 + -1;
-        iVar3 = iVar3 + -1;
-      } while (*pcVar1 != '\\');
+    while ((&_cfg_68.cStack_68)[iVar5] != '\\') {
+      iVar5 = iVar5 + -1;
     }
     (((vtbl_entry*)(*(int *)((int)pvVar2 + 0x18)))[8].fn)
               ((int)((vtbl_entry*)(*(int *)((int)pvVar2 + 0x18)))[8].adj + (int)pvVar2,_cfg_68.auStack_67 + iVar5

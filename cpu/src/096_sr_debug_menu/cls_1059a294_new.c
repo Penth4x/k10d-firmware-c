@@ -11,9 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_1059a294_new(uint32_t *param_1)
+uint32_t * cls_1059a294_new(cls_1059a294 *_self_p1)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   void *pvVar1;
   uint32_t uVar2;
   int iVar3;
@@ -30,7 +31,7 @@ uint32_t * cls_1059a294_new(uint32_t *param_1)
     param_1[2] = uVar2;
     param_1[3] = 0;
     param_1[4] = 0;
-    cls_105a2af8_new(param_1 + 5);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 5));
     iVar3 = get_or_create_singleton_object_104fb12e();
     param_1[3] = *(uint32_t *)(iVar3 + 0x18);
     param_1[4] = *(uint32_t *)(iVar3 + 100);

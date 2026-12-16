@@ -52,7 +52,7 @@ LAB_10365a46:
   if (event_id == 1) {
     invoke_virtual_slot_two_on_four_objects_1036b766();
     dispatch_result = 0;
-    event_id = dispatch_event_and_return_offset(event_obj, &dispatch_result, 0xffffffff);
+    event_id = dispatch_event_and_return_offset(&event_obj->base_10557c88, &dispatch_result, 0xffffffff);
     if (event_id == 1) {
       array_base = get_or_create_singleton_object_1036c796();
       array_index = 2;

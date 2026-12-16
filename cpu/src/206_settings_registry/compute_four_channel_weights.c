@@ -64,6 +64,9 @@ void compute_four_channel_weights(int param_1,void *param_2,uint32_t param_3)
   }
   puVar2 = *(ushort **)(iVar3 + iVar1);
 LAB_104a608c:
+  if (puVar2 == (ushort *)0x0) {
+    return;
+  }
   write_word_to_dynamic_array((int)param_2,0,
                (short)((int)((uint)*puVar2 * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1a)) /
                       (int)(uint)**(ushort **)(*(int *)(param_1 + 100) + 0x38)));

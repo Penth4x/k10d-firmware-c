@@ -27,7 +27,7 @@ int write_aligned_data_block(int param_1,int param_2,int param_3,int param_4,uin
   uint *puVar4;
   /* stock frame offsets 0x38..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_38[8];
+    uint32_t auStack_38[2];
     uint uStack_30;
     uint uStack_2c;
   } frame_;

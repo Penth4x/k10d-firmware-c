@@ -21,7 +21,6 @@ int dispatch_update_with_fallback(void *param_1,int param_2,int param_3,uint32_t
 
 {
   int iVar1;
-  int extraout_r4;
   uint uVar2;
   
   uVar2 = ((int)(uint)*(ushort *)(param_2 + 0x34) >> 8 | (*(ushort *)(param_2 + 0x34) & 0xff) << 8)
@@ -48,8 +47,7 @@ int dispatch_update_with_fallback(void *param_1,int param_2,int param_3,uint32_t
     replace_id_in_linked_lists(param_1,param_3,*param_4);
     iVar1 = update_lens_fw_entry_value(param_1,param_3,*param_4);
     if (iVar1 == 0) {
-      lens_fw_update_step_1053db22((int)param_1);
-      iVar1 = extraout_r4;
+      iVar1 = lens_fw_update_step_1053db22((int)param_1);
     }
   }
   return iVar1;

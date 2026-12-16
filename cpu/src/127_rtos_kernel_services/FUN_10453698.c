@@ -11,10 +11,7 @@
 void FUN_10453698(uint32_t param_1,int param_2)
 
 {
-  if (param_2 == 1) {
-    DAT_40030012 = 1;
-  }
-  else if (param_2 == 2) {
+  if (param_2 == 2) {
     DAT_40030012 = 2;
   }
   else {

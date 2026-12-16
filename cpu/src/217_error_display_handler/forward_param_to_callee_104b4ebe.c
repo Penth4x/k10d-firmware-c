@@ -14,9 +14,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_param_to_callee_104b4ebe(int param_1,void *param_2)
+uint forward_param_to_callee_104b4ebe(int param_1,void *param_2)
 
 {
-  check_condition_then_call_helper(*(int *)(param_1 + 0x5c),(int)param_2);
-  return;
+  return check_condition_then_call_helper(*(int *)(param_1 + 0x5c),(int)param_2);
 }

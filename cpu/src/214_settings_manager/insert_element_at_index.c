@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t insert_element_at_index(int *param_1,uint32_t param_2,uint param_3,int param_4)
+uint32_t insert_element_at_index(cls_105b7e2c *_self_p1,uint32_t param_2,uint param_3,int param_4)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint32_t uVar1;
   
   uVar1 = 0;

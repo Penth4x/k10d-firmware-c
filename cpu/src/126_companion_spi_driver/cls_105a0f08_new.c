@@ -45,7 +45,7 @@ int cls_105a0f08_new(cls_105a0f08 *param_1)
     } while (-1 < iVar2);
     param_1->field_0x81 = 0;
     param_1->field_0x82 = 0x80;
-    store_value_if_valid(param_1,0xa9);
+    store_value_if_valid(&param_1->base_1059e2b8,0xa9);
   }
   return (int)param_1;
 }

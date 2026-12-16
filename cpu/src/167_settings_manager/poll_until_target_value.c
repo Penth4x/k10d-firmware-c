@@ -25,7 +25,7 @@ int poll_until_target_value(int param_1,int param_2)
       if (auStack_10[1] != 0) {
         return uVar1;
       }
-    } while (uVar1 != param_2);
+    } while (uVar1 != (uint)param_2);
   }
   return uVar1;
 }

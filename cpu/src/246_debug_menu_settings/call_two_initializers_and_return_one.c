@@ -9,7 +9,6 @@
 uint32_t call_two_initializers_and_return_one(uint32_t param_1)
 
 {
-  return_r4_passthrough_104d800e(param_1);
-  ((uint32_t (*)())FUN_104d6dbc)();
+  FUN_104d6dbc((int)return_r4_passthrough_104d800e(param_1));
   return 1;
 }

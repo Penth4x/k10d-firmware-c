@@ -23,7 +23,7 @@ int transmit_bytes_with_retry(int param_1,uint8_t *param_2)
   int iVar1;
   int iVar2;
   int iVar3;
-  int iStack_c;
+  volatile int iStack_c;
   
   iVar3 = 0;
   call_two_helpers_on_field_10444b5e(param_1,0x1b);

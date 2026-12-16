@@ -74,7 +74,7 @@ uint32_t dispatch_mode_transition_event_103e2bba(cls_10596dc4 *param_1,int param
         iVar3 = iVar3 + -1;
         uVar1 = uVar1 + 3;
       } while (-1 < iVar3);
-      uVar5 = auStack_34[uVar2];
+      if (uVar2 != 0xff) { uVar5 = auStack_34[uVar2]; }
     }
     else if (param_2 == 0x181002a) {
       if (*(int *)&param_1->field_0x20 == 0x1810024) {
@@ -104,7 +104,7 @@ uint32_t dispatch_mode_transition_event_103e2bba(cls_10596dc4 *param_1,int param
     if (bRam10596dc2 == uVar1) {
       iVar3 = 1;
     }
-    uVar5 = auStack_34[iVar3 + 9];
+    if (iVar3 != 0xff) { uVar5 = auStack_34[iVar3 + 9]; }
   }
   return uVar5;
 }

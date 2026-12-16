@@ -17,9 +17,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void register_menu_items_with_settings(int *param_1)
+void register_menu_items_with_settings(cls_10597b5c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint uVar1;
   int iVar2;
   int iVar3;
@@ -85,7 +86,7 @@ void register_menu_items_with_settings(int *param_1)
   if ((*(uint8_t *)0x10597a25/*ROM*/) == uVar4) {
     iVar2 = 3;
   }
-  iVar2 = menu_item_register(*param_1,auStack_3c[iVar2]);
+  iVar2 = menu_item_register(*param_1,(uint)iVar2 < 4 ? auStack_3c[iVar2] : 0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   if (uVar4 == 1) {
     uVar5 = get_setting_by_index((int)param_1,0xc);
@@ -105,7 +106,7 @@ void register_menu_items_with_settings(int *param_1)
       iVar2 = iVar2 + -1;
       uVar4 = uVar4 + 3;
     } while (-1 < iVar2);
-    iVar2 = menu_item_register(*param_1,auStack_3c[uVar1 + 4]);
+    iVar2 = menu_item_register(*param_1,uVar1 < 6 ? auStack_3c[uVar1 + 4] : 0);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     return;
   }
@@ -131,7 +132,7 @@ LAB_103efdb8:
   if ((*(uint8_t *)0x10597a2e/*ROM*/) == uVar4) {
     iVar2 = 2;
   }
-  iVar2 = menu_item_register(*param_1,auStack_3c[iVar2 + 10]);
+  iVar2 = menu_item_register(*param_1,(uint)iVar2 < 3 ? auStack_3c[iVar2 + 10] : 0);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;
 }

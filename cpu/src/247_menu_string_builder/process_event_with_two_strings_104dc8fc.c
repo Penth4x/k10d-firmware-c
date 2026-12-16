@@ -39,10 +39,10 @@ uint32_t process_event_with_two_strings_104dc8fc(uint32_t param_1,void *param_2,
     bVar4 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar4) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar3 = FUN_104d795a((int)(__frv_reg_unset(4)));
+      uVar3 = FUN_104d795a((int)uVar2);
       get_next_item_from_list((int *)(uVar3),(int)(uStack_c));
       uVar2 = FUN_104d795a((int)(uVar2));
-      (*(code *)&store_byte_at_offset_0xc_104d762e)(uVar2,1);
+      store_byte_at_offset_0xc_104d762e(uVar2,1);
       cls_105bb0b8_new(&_cfg_4c.cStack_2c);
       iVar1 = check_and_process_two_params(param_2,&_cfg_4c.cStack_2c,(char *)0x105bad58/*ROM*/);
       if (iVar1 != 0) {
@@ -54,7 +54,7 @@ uint32_t process_event_with_two_strings_104dc8fc(uint32_t param_1,void *param_2,
     }
     else {
       uVar2 = add_offset_by_flag(param_3,0);
-      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
+      store_value_at_offset_0x20_104d7eb2(uVar2,4);
     }
   }
   reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);

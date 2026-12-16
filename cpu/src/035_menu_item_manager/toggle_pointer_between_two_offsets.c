@@ -9,10 +9,7 @@
 void toggle_pointer_between_two_offsets(int param_1)
 
 {
-  if (*(int *)(param_1 + 0x38) == 0) {
-    *(int *)(param_1 + 0x38) = param_1 + 0x3c;
-  }
-  else if (*(int *)(param_1 + 0x38) == param_1 + 0x3c) {
+  if (*(int *)(param_1 + 0x38) == param_1 + 0x3c) {
     *(int *)(param_1 + 0x38) = param_1 + 0x250;
   }
   else {

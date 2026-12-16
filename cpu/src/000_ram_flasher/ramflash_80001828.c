@@ -12,8 +12,6 @@
 void ramflash_80001828(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  undefined4 in_stack_fffffff8;
-  
-  ramflash_8000156c((undefined4)(param_1), (undefined4)(param_2), (undefined4)(0x80004262), (undefined4)(param_3), (ushort)(CONCAT22((short)((uint)in_stack_fffffff8 >> 0x10),0xffff)));
+  ramflash_8000156c((undefined4)(param_1), (undefined4)(param_2), (undefined4)(0x80004262), (undefined4)(param_3), (ushort)(0xffff));
   return;
 }

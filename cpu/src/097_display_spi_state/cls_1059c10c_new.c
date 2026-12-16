@@ -11,9 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_1059c10c_new(uint32_t *param_1)
+uint32_t * cls_1059c10c_new(cls_1059c10c *_self_p1)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   uint32_t *puVar1;
   int iVar2;
   int iVar3;
@@ -22,7 +23,7 @@ uint32_t * cls_1059c10c_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x15d4), param_1 != (uint32_t *)0x0)) {
     cls_1059e128_new(param_1);
     cls_1059e478_new(param_1 + 0x10);
-    cls_1059e408_new(param_1 + 0x11);
+    cls_1059e408_new((cls_1059e408 *)(param_1 + 0x11));
     *param_1 = 0x1059c10c/*ROM*/;
     param_1[1] = 0x1059c1cc/*ROM*/;
     param_1[6] = 0x1059c1ec/*ROM*/;
@@ -97,11 +98,11 @@ uint32_t * cls_1059c10c_new(uint32_t *param_1)
     param_1[0x54c] = 0;
     *(uint8_t *)(param_1 + 0x54d) = 0;
     *(uint8_t *)((int)param_1 + 0x1535) = 0;
-    cls_105a2af8_new(param_1 + 0x54e);
-    cls_105a2af8_new(param_1 + 0x550);
-    cls_105a2af8_new(param_1 + 0x552);
-    cls_105a2be0_new(param_1 + 0x554);
-    cls_105a2be0_new(param_1 + 0x556);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x54e));
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x550));
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x552));
+    cls_105a2be0_new((cls_105a2be0 *)(param_1 + 0x554));
+    cls_105a2be0_new((cls_105a2be0 *)(param_1 + 0x556));
     param_1[0x558] = 0;
     param_1[0x559] = 0;
     param_1[0x55a] = 0;
@@ -116,7 +117,7 @@ uint32_t * cls_1059c10c_new(uint32_t *param_1)
     *(uint16_t *)(param_1 + 0x560) = 0x200;
     *(uint8_t *)((int)param_1 + 0x1582) = 0;
     param_1[0x561] = 0;
-    get_lens_fw_update_status((char *)param_1 + 0x1588, 9, 8, (code *)alloc_and_zero_small_struct_1041a71a);
+    get_lens_fw_update_status((char *)param_1 + 0x1588, 9, 8, (vec_ctor_fn)alloc_and_zero_small_struct_1041a71a);
     param_1[0x574] = 100;
     iVar3 = 2;
     iVar2 = 0;

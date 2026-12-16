@@ -20,6 +20,7 @@
 void ec_init_build_graph(void *param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   uint32_t uVar2;
   int *piVar3;
@@ -27,7 +28,9 @@ void ec_init_build_graph(void *param_1)
   int iVar5;
   void *pvVar6;
   
-  iVar1 = heap_alloc((void *)0xa8);
+  pv_alloc_ = heap_alloc((void *)0xa8);
+  
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -54,13 +57,13 @@ void ec_init_build_graph(void *param_1)
   *(uint32_t *)((int)param_1 + 0x14) = uVar2;
   uVar2 = (uintptr_t)(cls_1059ef7c_new(0,4,0));
   *(uint32_t *)((int)param_1 + 0x18) = uVar2;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,2,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,2,0);
   *(int *)((int)param_1 + 0x24) = iVar1;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,0,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,0,0);
   *(int *)((int)param_1 + 0x1c) = iVar1;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,1,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,1,0);
   *(int *)((int)param_1 + 0x20) = iVar1;
-  iVar1 = cls_1059ef8c_new((uint32_t *)0x0,3,0);
+  iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,3,0);
   *(int *)((int)param_1 + 0x28) = iVar1;
   iVar1 = get_or_create_singleton_object_1046be62();
   if (*(int *)((int)param_1 + 4) == 0) {
@@ -78,7 +81,8 @@ void ec_init_build_graph(void *param_1)
     iVar5 = *(int *)((int)param_1 + 4) + 4;
   }
   *(int *)(*(int *)(iVar1 + 4) + 0x134) = iVar5;
-  iVar1 = heap_alloc((void *)0x40);
+  pv_alloc_ = heap_alloc((void *)0x40);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -90,7 +94,8 @@ void ec_init_build_graph(void *param_1)
   iVar1 = **(int **)((int)param_1 + 0x3c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)((int)param_1 + 0x3c) + (int)((vtbl_entry*)(iVar1))[2].adj,0)
   ;
-  iVar1 = heap_alloc((void *)0xd0);
+  pv_alloc_ = heap_alloc((void *)0xd0);
+  iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
@@ -146,27 +151,21 @@ void ec_init_build_graph(void *param_1)
   uVar2 = (uintptr_t)(cls_105b55d4_new(0,1));
   *(uint32_t *)((int)param_1 + 0x34) = uVar2;
   piVar3 = (int *)heap_alloc((void *)0x40);
-  if (piVar3 == (int *)0x0) {
-    piVar3 = (int *)0x0;
-  }
-  else {
-    cls_105b979c_new(piVar3);
-  }
   *(int **)((int)param_1 + 0x38) = piVar3;
-  (((vtbl_entry*)(*piVar3))[2].fn)((int)((vtbl_entry*)(*piVar3))[2].adj + (int)piVar3,0);
-  iVar1 = heap_alloc((void *)100);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (piVar3 != (int *)0x0) {
+    cls_105b979c_new(piVar3);
+    (((vtbl_entry*)(*piVar3))[2].fn)((int)((vtbl_entry*)(*piVar3))[2].adj + (int)piVar3,0);
   }
-  else {
-    cls_1059f3b4_new((uint32_t *)(iVar1));
-  }
+  pv_alloc_ = heap_alloc((void *)100);
+  iVar1 = (uintptr_t)pv_alloc_;
   *(int *)((int)param_1 + 0x30) = iVar1;
-  *(uint32_t *)(iVar1 + 0x5c) = *(uint32_t *)((int)param_1 + 0x34);
-  *(uint32_t *)(*(int *)((int)param_1 + 0x30) + 0x60) = *(uint32_t *)((int)param_1 + 0x38);
-  iVar1 = **(int **)((int)param_1 + 0x30);
-  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)((int)param_1 + 0x30) + (int)((vtbl_entry*)(iVar1))[2].adj,0)
-  ;
+  if (iVar1 != 0) {
+    cls_1059f3b4_new((uint32_t *)(iVar1));
+    *(uint32_t *)(iVar1 + 0x5c) = *(uint32_t *)((int)param_1 + 0x34);
+    *(uint32_t *)(*(int *)((int)param_1 + 0x30) + 0x60) = *(uint32_t *)((int)param_1 + 0x38);
+    iVar1 = **(int **)((int)param_1 + 0x30);
+    (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)((int)param_1 + 0x30) + (int)((vtbl_entry*)(iVar1))[2].adj,0);
+  }
   *(uint32_t *)(*(int *)((int)param_1 + 4) + 0x30) = *(uint32_t *)((int)param_1 + 0x30);
   iVar1 = **(int **)((int)param_1 + 4);
   (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)((int)param_1 + 4) + (int)((vtbl_entry*)(iVar1))[2].adj,0);

@@ -18,11 +18,12 @@
 void zero_initialize_twelve_words(int param_1)
 
 {
+  void *pv_alloc_;
   int iVar1;
   int iVar2;
   int iVar3;
   
-  if ((param_1 != 0) || (iVar3 = heap_alloc((void *)1), iVar3 != 0)) {
+  if ((param_1 != 0) || (pv_alloc_ = heap_alloc((void *)1), iVar3 = (uintptr_t)pv_alloc_, iVar3 != 0)) {
     iVar2 = 0xd;
     iVar3 = 0;
     do {

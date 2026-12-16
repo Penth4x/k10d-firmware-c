@@ -18,7 +18,7 @@
 uint32_t copy_two_rodata_words_to_sram(uint32_t param_1)
 
 {
-  _DAT_80048310/*SDRAM*/ = (uint)DAT_105a7a3d/*ROM*/;
+  _DAT_80048310/*SDRAM*/ = (uint)DAT_105a7a3d[0]/*ROM*/;
   _DAT_80048314/*SDRAM*/ = (uint)DAT_105a7a41/*ROM*/;
   return param_1;
 }

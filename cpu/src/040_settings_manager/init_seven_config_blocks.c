@@ -24,7 +24,7 @@ void init_seven_config_blocks(cls_105634f0 *param_1,uint32_t param_2,void *param
   int iVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_2c [16];
+  uint32_t auStack_2c[4];
   
   piVar3 = (int *)auStack_2c;
   forward_call_via_offset_0x20(param_1,(uint *)0x1056161c/*ROM*/,param_3,param_4);

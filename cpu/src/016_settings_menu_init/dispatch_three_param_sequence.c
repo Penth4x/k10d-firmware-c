@@ -30,7 +30,7 @@ cls_10557ba8 * dispatch_three_param_sequence(cls_10557ba8 *obj)
   uint8_t pair_buf_raw[8];
 
   pair_buf = (uint32_t *)pair_buf_raw;
-  status = query_state_and_flag_range(obj, (uint32_t *)0x0);
+  status = query_state_and_flag_range(&obj->base_10557c88, (uint32_t *)0x0);
   if (status == 0) {
     status = check_and_send_status_packet_1036ac68(obj);
     if (status == 1) {

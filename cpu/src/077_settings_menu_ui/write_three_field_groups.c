@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_three_field_groups(int *param_1)
+void write_three_field_groups(cls_1059639c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint32_t uVar1;
   int iVar2;
   int *piVar3;

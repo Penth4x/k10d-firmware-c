@@ -11,6 +11,15 @@ MEMORY
     
     /* RAM for data and bss - kernel uses 0x6a... addresses */
     KERNEL_RAM (rwx) : ORIGIN = 0x6a000000, LENGTH = 0x10000
+
+    /* True RAM budget for the update flasher (0x80000448..0x800019FB; font
+       starts at 0x800019FC).  Keep LENGTH at the real 0x15B4 limit.  */
+    FLASHER_RAM (rwx) : ORIGIN = 0x80000448, LENGTH = 0x15B4
+
+    /* Temporary overflow region so the GNU build stays linkable until the
+       flasher font moves into a C const object in .flasher.  Makefile.gnu
+       prints a loud warning whenever SIZEOF(.flasher) > 0x15B4.  */
+    FLASHER_OVF (rwx) : ORIGIN = 0x80000448, LENGTH = 0x4000
 }
 
 SECTIONS
@@ -38,6 +47,15 @@ SECTIONS
         *(.data.*)
     } > FLASH
     
+    /* RAM update flasher: ROM image at 0x10000200, runs at RAM 0x80000448.
+       _ROM_FLASHER = load address (the copy-routines read from here).
+       Placed in FLASHER_OVF temporarily (true limit is FLASHER_RAM = 0x15B4;
+       Makefile.gnu warns loudly on overflow until font/strings move into C). */
+    .flasher : AT(0x10000200) {
+        *(.flasher)
+    } > FLASHER_OVF
+    _ROM_FLASHER = LOADADDR(.flasher);
+
     /* BSS section - NOLOAD means it's not stored in the image, just reserved in RAM */
     .bss (NOLOAD) : {
         *(.bss)

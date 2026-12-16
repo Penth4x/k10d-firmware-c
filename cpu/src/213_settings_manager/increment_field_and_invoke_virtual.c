@@ -6,11 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void increment_field_and_invoke_virtual(int param_1,int param_2)
+uint32_t increment_field_and_invoke_virtual(int param_1,int param_2)
 
 {
   *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + param_2;
-  (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[3].fn)
+  return (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[3].fn)
             (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[3].adj + param_1,param_2);
-  return;
 }

@@ -33,7 +33,7 @@ void destroy_object_and_free_members(int param_1)
     }
     uVar4 = uVar4 - 1 & 0xff;
   } while (uVar4 != 0);
-  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 8)));
+  heap_free_2(*(void **)(param_1 + 8));
   *(uint32_t *)(param_1 + 8) = 0;
   iVar3 = *(int *)(param_1 + 0x10);
   if (iVar3 != 0) {
@@ -45,7 +45,7 @@ void destroy_object_and_free_members(int param_1)
     (((vtbl_entry*)(*(int *)(iVar3 + 0x18)))[1].fn)(*(short *)(*(int *)(iVar3 + 0x18) + 8) + iVar3,3);
   }
   *(uint32_t *)(param_1 + 0xc) = 0;
-  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 4)));
+  heap_free_2(*(void **)(param_1 + 4));
   *(uint32_t *)(param_1 + 4) = 0;
   return;
 }

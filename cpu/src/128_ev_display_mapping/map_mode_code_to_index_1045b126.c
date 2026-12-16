@@ -18,8 +18,6 @@ uint32_t map_mode_code_to_index_1045b126(uint32_t ignored_current_index, uint32_
    */
   switch (mode_code) {
   case 0:
-    mapped_index = 8;
-    break;
   default:
     mapped_index = 8;
     break;

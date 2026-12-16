@@ -18,12 +18,12 @@ int modset_parser_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x88), param_1 != (uint32_t *)0x0)) {
     cls_105b2e98_new(param_1);
-    cls_105a2c1c_new(param_1 + 0x13);
+    cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 0x13));
     cls_1059e478_new(param_1 + 0x18);
     param_1[0x12] = (uintptr_t)(&DAT_105b2fd8/*ROM*/);
     param_1[0x17] = (uintptr_t)(&DAT_105b3010/*ROM*/);
     param_1[0x18] = (uintptr_t)(&DAT_105b3028/*ROM*/);
-    cls_105a2af8_new(param_1 + 0x19);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x19));
     *(uint8_t *)(param_1 + 0x1b) = 0;
     *(uint8_t *)((int)param_1 + 0x6d) = 0;
     *(uint8_t *)((int)param_1 + 0x6e) = 0;
@@ -50,7 +50,7 @@ int modset_parser_new(uint32_t *param_1)
     *(uint8_t *)((int)param_1 + 0x83) = 0;
     param_1[0x21] = 0;
     wait_flg_obj(param_1 + 0x19,0);
-    alloc_pool_and_init_task(param_1 + 0x13,0x10,0x1000,4);
+    alloc_pool_and_init_task((cls_105a2c1c *)(param_1 + 0x13),0x10,0x1000,4);
   }
   return (int)param_1;
 }

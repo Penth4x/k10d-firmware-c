@@ -26,8 +26,6 @@ switchD_1045b3f6_caseD_0:
     mapped_index = 6;
     break;
   case 5:
-    mapped_index = 8;
-    break;
   case 6:
     mapped_index = 8;
     break;

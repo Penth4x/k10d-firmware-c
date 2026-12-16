@@ -21,14 +21,11 @@ void allocate_and_init_subobject_10490d2e(cls_105b4094 *param_1,uint32_t param_2
   int *piVar1;
   
   piVar1 = (int *)heap_alloc((void *)0x38);
-  if (piVar1 == (int *)0x0) {
-    piVar1 = (int *)0x0;
-  }
-  else {
-    cls_105b3fbc_new(piVar1);
-  }
   param_1->field_0x4 = (uintptr_t)((void *)piVar1);
-  (((vtbl_entry*)(*piVar1))[3].fn)
-            ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),param_2);
+  if (piVar1 != (int *)0x0) {
+    cls_105b3fbc_new(piVar1);
+    (((vtbl_entry*)(*piVar1))[3].fn)
+              ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),param_2);
+  }
   return;
 }

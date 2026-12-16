@@ -18,9 +18,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_event_with_timeout_103a5214(int *param_1)
+void dispatch_event_with_timeout_103a5214(cls_10564c80 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   struct {
     uint8_t uStack_1c;
     uint8_t uStack_1b;

@@ -79,10 +79,7 @@ void copy_config_fields_to_struct(int param_1)
   *(uint8_t *)(param_1 + 0x5e) = uVar1;
 LAB_103727ea:
   iVar3 = read_struct_field_at_index_104c2890(*(void **)(param_1 + 0x7c),1);
-  if (iVar3 == 1) {
-    uVar1 = 0;
-  }
-  else if (iVar3 == 2) {
+  if (iVar3 == 2) {
     uVar1 = 1;
   }
   else {

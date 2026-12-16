@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint64_t init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,int param_4)
+int init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,int param_4)
 
 {
   uint32_t *puVar1;
@@ -26,7 +26,6 @@ uint64_t init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,
   
   if (((param_2 == (uint32_t *)0x0) || (param_3 == (int *)0x0)) || (param_4 == 0)) {
     puVar2 = (uint32_t *)0xffffffea;
-    puVar1 = param_2;
   }
   else {
     puVar1 = (uint32_t *)lookup_table_entry_by_match(param_1,&iStack_c);
@@ -43,5 +42,5 @@ uint64_t init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,
       }
     }
   }
-  return (uint64_t)(uint32_t)(puVar2);   /* stock returns this in r4; fcc's 64-bit types are 32 bits, so CONCAT44 kept only the low word */
+  return (int)puVar2;   /* stock returns 32-bit int status in r4 */
 }

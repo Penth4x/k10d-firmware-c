@@ -41,6 +41,6 @@ uint32_t init_object_with_three_pools(cls_105d51fc *param_1)
   param_1->field_0x318 = uVar3;
   param_1->field_0x24 = 0;
   param_1->field_0x58 = 1;
-  alloc_pool_and_init_task((int *)&param_1->field_0x8,0xe,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0xe,0x1000,4);
   return 1;
 }

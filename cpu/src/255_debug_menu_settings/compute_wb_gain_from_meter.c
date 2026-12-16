@@ -79,7 +79,7 @@ void compute_wb_gain_from_meter(int param_1,ushort *param_2,int param_3,int para
   uint uVar15;
   uint uVar16;
   uint uVar17;
-  uint8_t auStack_c8 [8];
+  uint32_t auStack_c8[2];
   
   piVar13 = (int *)auStack_c8;
   _cfg_9c.uStack_6c = 0x100;

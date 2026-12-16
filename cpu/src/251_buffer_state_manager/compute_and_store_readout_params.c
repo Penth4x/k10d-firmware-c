@@ -28,8 +28,8 @@ uint32_t compute_and_store_readout_params(cls_105befcc *param_1)
   uint uVar5;
   int iVar6;
   
-  release_object_members((int *)param_1);
-  iVar1 = validate_sequence_counter(param_1);
+  release_object_members(&param_1->base_105bbbb4);
+  iVar1 = validate_sequence_counter(&param_1->base_105bbbb4);
   if (iVar1 == 0) {
     uVar2 = 9;
   }
@@ -40,7 +40,7 @@ uint32_t compute_and_store_readout_params(cls_105befcc *param_1)
     iVar6 = param_1->field_0x10;
     iVar4 = dispatch_param_by_index_104e4d00(param_1->field_0x8,uVar2,param_1->field_0x18);
     if (iVar4 == 0) {
-      initialize_linked_struct_fields(param_1,0x2009);
+      initialize_linked_struct_fields(&param_1->base_105bbbb4,0x2009);
       uVar2 = 9;
     }
     else {
@@ -48,7 +48,7 @@ uint32_t compute_and_store_readout_params(cls_105befcc *param_1)
       if (uVar5 <= uVar3) {
         uVar3 = uVar5;
       }
-      dispatch_virtual_slot_two_104df936(param_1,0x101b,uVar3 + 0xc);
+      dispatch_virtual_slot_two_104df936(&param_1->base_105bbbb4,0x101b,uVar3 + 0xc);
       *(int *)(iVar6 + 0x50) = iVar1;
       *(uint32_t *)(iVar6 + 0x28) = uVar2;
       uVar2 = 0;
@@ -56,7 +56,7 @@ uint32_t compute_and_store_readout_params(cls_105befcc *param_1)
         uVar2 = 2;
       }
       *(uint32_t *)(iVar6 + 0x48) = uVar2;
-      initialize_linked_struct_fields(param_1,0x2001);
+      initialize_linked_struct_fields(&param_1->base_105bbbb4,0x2001);
       *(uint32_t *)(param_1->field_0x4 + 0xc) = 0xc;
       FUN_104e0e6c((int)(param_1->field_0x4), (uint32_t)(uVar3));
       *(uint32_t *)(param_1->field_0x4 + 0x30) = 1;

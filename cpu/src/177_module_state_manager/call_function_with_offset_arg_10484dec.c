@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_function_with_offset_arg_10484dec(int param_1)
+void call_function_with_offset_arg_10484dec(int param_1,int param_2,int param_3,int param_4)
 
 {
-  ((void (*)())FUN_104284dc)((int)(param_1 + 0x14), (int)(__frv_reg_unset(5)), (int)(__frv_reg_unset(6)));
+  FUN_104284dc((int)(param_1 + 0x14),param_2,param_3,param_4);
   return;
 }

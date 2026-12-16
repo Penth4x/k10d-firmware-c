@@ -30,16 +30,13 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
   int iVar8;
   
   piVar1 = (int *)heap_alloc((void *)0x20);
-  if (piVar1 == (int *)0x0) {
-    piVar1 = (int *)0x0;
-  }
-  else {
-    cls_105b4254_new(piVar1);
-  }
   param_1->field_0x38 = (uintptr_t)(piVar1);
-  (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
-  iVar8 = *(int *)param_1->field_0x38;
-  (((vtbl_entry*)(iVar8))[8].fn)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar8))[8].adj,0);
+  if (piVar1 != (int *)0x0) {
+    cls_105b4254_new(piVar1);
+    (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
+    iVar8 = *(int *)param_1->field_0x38;
+    (((vtbl_entry*)(iVar8))[8].fn)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar8))[8].adj,0);
+  }
   pvVar2 = (void *)get_or_init_static_buffer_10495746();
   param_1->field_0x3c = (uintptr_t)(pvVar2);
   iterate_range_and_call_match(pvVar2,(uint *)0x105b9838/*ROM*/,param_3,param_4);
@@ -48,7 +45,7 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
   set_struct_fields_and_flag(pvVar3,0x240,1);
   pvVar4 = (void *)app_obj_factory((int *)(param_1->field_0x3c),(void *)0x4000002,(void *)0x20,(void *)0xf0);
   set_struct_fields_and_flag(pvVar4,0x240,1);
-  puVar7 = (uint8_t *)&DAT_00000078;
+  puVar7 = (uint8_t *)0x78;
   pvVar5 = (void *)app_obj_factory((int *)(param_1->field_0x3c),(void *)0x4000003,(void *)0x20,(void *)0x78);   /* stock: ldi #0x78,r7 */
   call_helper_and_set_flag_104b7726(pvVar5,0x240,1);
   pvVar6 = (void *)0x1;

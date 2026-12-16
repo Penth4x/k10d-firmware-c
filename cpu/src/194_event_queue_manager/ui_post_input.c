@@ -15,6 +15,7 @@
 uint32_t ui_post_input(cls_105b4254 *param_1,uint32_t param_2)
 
 {
+  void *pv_alloc_;
   int iVar1;
   uint32_t uVar2;
   
@@ -24,7 +25,8 @@ uint32_t ui_post_input(cls_105b4254 *param_1,uint32_t param_2)
   if (iVar1 != 0) {
     uVar2 = get_ui_root_object();
     uVar2 = (uint32_t)(allocate_and_init_ui_event(uVar2,param_2));
-    iVar1 = heap_alloc((void *)0xc);
+    pv_alloc_ = heap_alloc((void *)0xc);
+    iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
       iVar1 = 0;
     }

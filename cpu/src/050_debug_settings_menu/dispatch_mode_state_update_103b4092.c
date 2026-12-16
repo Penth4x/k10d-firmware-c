@@ -44,6 +44,8 @@ void dispatch_mode_state_update_103b4092(void *param_1)
     break;
   case 0x18:
     *(uint32_t *)((int)param_1 + 0x40) = 3;
+  default:
+    break;
   }
   iVar4 = (int)param_1 + 8;
   iVar2 = menu_item_register(iVar4,0x2040002);

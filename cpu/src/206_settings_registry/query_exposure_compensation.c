@@ -20,10 +20,11 @@ void query_exposure_compensation(int param_1,int *param_2)
   byte bVar9;
   int iVar10;
   uintptr_t sp;
-  uint8_t *puVar11;
-  uint8_t auStack_34 [4];
+  uint16_t *puVar11_h;
+  uint32_t auStack_34[1];
   
-  puVar11 = auStack_34;
+  
+  puVar11_h = (uint16_t *)auStack_34;
   uVar1 = *(uint32_t *)(param_1 + 0x2c);
   iVar10 = **(int **)(param_1 + 0x10);
   uVar2 = (((vtbl_entry*)(iVar10))[2].fn)
@@ -37,8 +38,8 @@ void query_exposure_compensation(int param_1,int *param_2)
   iVar10 = **(int **)(param_1 + 0x10);
   uVar7 = (((vtbl_entry*)(iVar10))[2].fn)
                     ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,8);
-  *(uint16_t *)(puVar11 + 2) = uVar7;
-  iVar10 = compute_exposure_value_from_table(uVar1,uVar2 & 0xff,uVar3 & 0xff,uVar4 & 0xff,*(short *)(puVar11 + 2));
+  puVar11_h[1] = uVar7;
+  iVar10 = compute_exposure_value_from_table(uVar1,uVar2 & 0xff,uVar3 & 0xff,uVar4 & 0xff,((int16_t *)puVar11_h)[1]);
   *param_2 = iVar10;
   if (iVar10 == 0) {
     iVar10 = **(int **)(param_1 + 0x20);

@@ -9,9 +9,9 @@
 void release_two_pointers_104b420c(int param_1)
 
 {
-  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 4)));
+  heap_free_2(*(void **)(param_1 + 4));
   *(uint32_t *)(param_1 + 4) = 0;
-  heap_free_2((cls_105c0074 *)(*(int *)(param_1 + 8)));
+  heap_free_2(*(void **)(param_1 + 8));
   *(uint32_t *)(param_1 + 8) = 0;
   return;
 }

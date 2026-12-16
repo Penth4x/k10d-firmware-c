@@ -20,7 +20,7 @@ void cls_105d624c_delete(cls_105d624c *param_1,uint param_2)
 {
   uintptr_t sp;
   uint32_t *puVar1;
-  uint8_t auStack_1c [8];
+  uint32_t auStack_1c[2];
   
   puVar1 = (uint32_t *)auStack_1c;
   if (param_1 != (cls_105d624c *)0x0) {
@@ -46,10 +46,10 @@ void cls_105d624c_delete(cls_105d624c *param_1,uint param_2)
     lens_fw_update_teardown((int)((uint32_t)param_1 + 0x78),0xa,0xc,(void *)free_heap_if_flag_set_10516a8c,0);
     cls_105a2ab0_delete(&param_1->field_0x28,0);
     cls_105a2c1c_delete(&((uint32_t *)&(param_1->field_0xc))[2],0);
-    cls_1059e408_delete(&param_1->field_0xc,0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->field_0x8,0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->field_0x4,0);
-    reset_vtable_and_free_if_flagged_10428264(param_1,0);
+    cls_1059e408_delete((cls_1059e408 *)&param_1->field_0xc,0);
+    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
+    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

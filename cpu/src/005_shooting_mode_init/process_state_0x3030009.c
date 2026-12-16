@@ -41,7 +41,7 @@ uint32_t process_state_0x3030009(void *obj)
     if (event_code == 1) {
       invoke_virtual_slot_two_on_four_objects_1036b766();
       dispatch_result = 0;
-      event_code = dispatch_event_and_return_offset(obj, &dispatch_result, 0xffffffff);
+      event_code = dispatch_event_and_return_offset((cls_10557c88_hdr *)(void *)obj, &dispatch_result, 0xffffffff);
       if (event_code == 1) {
         sram_val = get_or_create_singleton_object_1036c796();
         dispatch_param = 2;

@@ -24,7 +24,7 @@ uint32_t dispatch_settings_command(cls_105b9bd0 *param_1,uint32_t param_2,int pa
   void *pvVar10;
   uintptr_t sp;
   uint32_t *puVar11;
-  uint8_t auStack_64 [4];
+  uint32_t auStack_64[1];
   
   puVar11 = (uint32_t *)auStack_64;
   uVar1 = *(uint8_t *)(param_3 + 0x859);

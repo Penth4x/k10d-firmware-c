@@ -24,7 +24,7 @@ bool call_helper_with_lock_10480d58(int param_1,uint32_t param_2,uint32_t param_
   bool bVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_20 [4];
+  uint32_t auStack_20[1];
   
   piVar3 = (int *)auStack_20;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0xc));

@@ -79,6 +79,8 @@ uint32_t query_parameter_by_index(int param_1)
     break;
   case 0xe:
     iVar5 = 0x2f;
+  default:
+    break;
   }
   uVar2 = 0;
   if (!bVar1) {

@@ -19,7 +19,7 @@ void process_pending_update_queue(void)
 
 {
   int iVar1;
-  int *caller_r8;
+  int *caller_r8 = (int *)&_DAT_8005b494;
   
   iVar1 = *caller_r8;
   while (iVar1 != 0) {

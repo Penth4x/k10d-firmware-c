@@ -93,7 +93,7 @@ uint32_t dispatch_mode_event(cls_105983cc *param_1,int param_2)
       if (cRam10598386 == cVar2) {
         iVar3 = 2;
       }
-      uVar6 = frame_.auStack_24[iVar3];
+      if (iVar3 != 0xff) { uVar6 = frame_.auStack_24[iVar3]; }
       param_1->field_0x21 = cVar2;
       register_and_configure_menu_item_103ffe78(param_1,iVar3);
     }

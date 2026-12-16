@@ -23,7 +23,7 @@ void dispatch_event_with_two_objects_104f1d3a(int param_1,uint param_2,int param
   uint uVar2;
   uintptr_t sp;
   uint32_t *puVar3;
-  uint8_t auStack_60 [12];
+  uint32_t auStack_60[3];
   cls_105a6abc acStack_3c [5];
   cls_105a6ef4 acStack_28 [8];
   

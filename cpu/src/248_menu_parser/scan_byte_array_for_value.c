@@ -15,9 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool scan_byte_array_for_value(int *param_1,int *param_2,uint param_3)
+bool scan_byte_array_for_value(cls_105bb0b8 *_self_p1,cls_105bb0b8 *_self_p2,uint param_3)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
+  int *param_2 = (int *)(void *)_self_p2;
   bool bVar1;
   uint uVar2;
   int iVar3;

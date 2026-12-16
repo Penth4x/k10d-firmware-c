@@ -14,7 +14,7 @@ void FUN_104aaf94(uint32_t *param_1,uint32_t param_2,uint32_t param_3,int param_
   *(ushort *)param_1[9] = *(ushort *)param_1[9] & 0x7fff;
   *(ushort *)param_1[9] = *(ushort *)param_1[9] | 0x800;
   do {
-  } while ((*(ushort *)param_1[8] & 0x8000) != 0);
+  } while ((*(volatile ushort *)param_1[8] & 0x8000) != 0);
   *(uint32_t *)*param_1 = 6;
   *(int *)param_1[4] = param_4;
   *(uint16_t *)param_1[7] = 0x813;

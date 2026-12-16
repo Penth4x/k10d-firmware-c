@@ -14,8 +14,6 @@ uint32_t map_mode_index_to_flag_1047cfd6(int param_1)
   uVar1 = 0xffffffff;
   switch(*(uint32_t *)(param_1 + 0x60)) {
   case 0:
-    uVar1 = 2;
-    break;
   case 1:
     uVar1 = 2;
     break;

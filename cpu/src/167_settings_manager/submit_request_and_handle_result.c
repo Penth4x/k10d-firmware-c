@@ -20,23 +20,25 @@
 void submit_request_and_handle_result(int param_1)
 
 {
-  struct {
+  struct {   /* stock SP-0x20 .. SP-0x8 (0x18 bytes; init_small_struct_fields zeroes 0x18) */
     uint32_t uStack_20;
     uint32_t uStack_1c;
     uint16_t uStack_18;
     uint16_t uStack_16;  /* +0x0a */
+    uint32_t pad_14;     /* +0x0c */
+    uint32_t pad_10;     /* +0x10 */
+    int iStack_c;        /* +0x14 */
   } _cfg_20;
   int iVar1;
   uint32_t uVar2;
   uint16_t *puVar3;
   uintptr_t sp;
-  int iStack_c;
   
   iVar1 = check_flag_and_null_byte(param_1 + 0x48);
   if (iVar1 != 0) {
     puVar3 = (uint16_t *)**(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);
     init_small_struct_fields(&_cfg_20.uStack_20);
-    iStack_c = param_1 + 0x20;
+    _cfg_20.iStack_c = param_1 + 0x20;
     _cfg_20.uStack_20 = 1;
     _cfg_20.uStack_1c = 1;
     _cfg_20.uStack_18 = *puVar3;

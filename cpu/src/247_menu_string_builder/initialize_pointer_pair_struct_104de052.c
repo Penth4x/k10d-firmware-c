@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_pointer_pair_struct_104de052(uint32_t *param_1,char *param_2)
+void initialize_pointer_pair_struct_104de052(cls_105bb0b8 *_self_p1,char *param_2)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   int iVar1;
   
   *param_1 = (uint32_t)param_2;

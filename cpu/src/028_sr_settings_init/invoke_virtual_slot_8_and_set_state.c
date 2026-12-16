@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_8_and_set_state(int *param_1)
+void invoke_virtual_slot_8_and_set_state(cls_10557f3c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   
   dispatch_event_with_state_check_1036f384(param_1,0);

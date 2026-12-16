@@ -9,6 +9,6 @@
 void call_with_field_at_offset_0x70(cls_105d6608 *param_1)
 
 {
-  heap_free_2((cls_105c0074 *)(param_1->field_0x70));
+  heap_free_2((void *)(uintptr_t)(param_1->field_0x70));
   return;
 }

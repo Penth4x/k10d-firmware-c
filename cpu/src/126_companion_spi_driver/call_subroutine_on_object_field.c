@@ -14,9 +14,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_on_object_field(int param_1)
+bool call_subroutine_on_object_field(int param_1)
 
 {
-  test_flag_set(*(void **)(param_1 + 0x14));
-  return;
+  return test_flag_set(*(void **)(param_1 + 0x14));
 }

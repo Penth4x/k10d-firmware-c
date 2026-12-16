@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void heap_free_2(cls_105c0074 *block)
+void heap_free_2(void *block)
 
 {
   void *pool_desc;

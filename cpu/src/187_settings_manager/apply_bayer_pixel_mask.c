@@ -25,10 +25,7 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
   uint32_t uVar3;
   uint uVar4;
   void *pvVar5;
-  uint extraout_r4;
-  uint extraout_r4_00;
-  uint extraout_r5;
-  uint extraout_r5_00;
+  uint64_t d_tmp;
   int *piVar6;
   uint uVar7;
   int iVar8;
@@ -50,7 +47,7 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
     uint32_t auStack_10[2];
   } frame_;
   frame_.aiStack_6c[0] = param_2;
-  uVar3 = select_channel_by_index((char *)(*(uint32_t *)(param_1 + 0x1c)));
+  uVar3 = select_channel_by_index((uint32_t *)(*(uint32_t *)(param_1 + 0x1c)));
   *(uint32_t *)(param_1 + 4) = uVar3;
   *(uint32_t *)(param_1 + 8) = 0;
   *(uint32_t *)(param_1 + 0xc) = 0;
@@ -154,8 +151,8 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
       free_heap_if_flagged_1045c402(frame_.auStack_30,2);
       uVar1 = *(ushort *)(param_1 + 0x14);
       uVar11 = abs_uint32(*(uint16_t *)(param_1 + 0x16));
-      multiply_two_floats((uint)((ulonglong)uVar11 >> 0x20),(uint)uVar11,0x3ff80000,0);
-      iVar8 = normalize_fixed_point_value_105448ac(extraout_r4,extraout_r5);
+      d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar11 >> 0x20),(uint)uVar11,0x3ff80000,0);
+      iVar8 = normalize_fixed_point_value_105448ac((uint)(d_tmp >> 32),(uint)d_tmp);
       iVar9 = *(int *)(param_1 + 4);
       iVar2 = call_single_helper_1045c0f2(piVar6);
       iVar10 = call_single_helper_with_param_1045c10e((int)piVar6);
@@ -212,8 +209,8 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
     free_heap_if_flagged_1045c402(frame_.auStack_10,2);
     uVar1 = *(ushort *)(param_1 + 0x14);
     uVar11 = abs_uint32(*(uint16_t *)(param_1 + 0x16));
-    multiply_two_floats((uint)((ulonglong)uVar11 >> 0x20),(uint)uVar11,0x3ff80000,0);
-    iVar8 = normalize_fixed_point_value_105448ac(extraout_r4_00,extraout_r5_00);
+    d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar11 >> 0x20),(uint)uVar11,0x3ff80000,0);
+    iVar8 = normalize_fixed_point_value_105448ac((uint)(d_tmp >> 32),(uint)d_tmp);
     iVar9 = *(int *)(param_1 + 4);
     iVar2 = call_single_helper_1045c0f2(frame_.auStack_28);
     iVar10 = call_single_helper_with_param_1045c10e((int)frame_.auStack_28);

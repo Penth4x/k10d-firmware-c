@@ -16,7 +16,7 @@
 void write_two_words_to_struct_10381f44(cls_10558e74 *param_1,uint16_t param_2,uint16_t param_3)
 
 {
-  *(uint16_t *)&param_1->field_0x58 = param_2;
-  param_1->field_0x5a = param_3;
+  param_1->field_0x58.w = param_2;
+  param_1->field_0x5a.w = param_3;
   return;
 }

@@ -21,7 +21,7 @@ uint32_t prepare_and_dispatch_event_104be6aa(int param_1,int param_2,uint32_t pa
   uint32_t *puVar1;
   uintptr_t sp;
   uint32_t *puVar2;
-  uint8_t auStack_20 [8];
+  uint32_t auStack_20[2];
   
   puVar2 = (uint32_t *)auStack_20;
   *(uint8_t *)(param_1 + 0xfd98) = 1;

@@ -26,7 +26,7 @@ uint32_t dispatch_mode_event_by_id_103d5ac4(cls_1059639c *param_1,int param_2)
   short sVar1;
   char cVar2;
   int iVar3;
-  uint32_t uVar4;
+  void *uVar4;
   uint32_t uVar5;
   int iVar6;
   uintptr_t sp;
@@ -152,7 +152,7 @@ uint32_t dispatch_mode_event_by_id_103d5ac4(cls_1059639c *param_1,int param_2)
         iVar3 = menu_item_register((int)param_1->field_0x0,0x18c0052);
         iVar6 = *(int *)(iVar3 + 0xc);
         sVar1 = *(short *)(iVar6 + 0x10);
-        uVar4 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10,0x218,0x138));
+        uVar4 = alloc_two_word_pair_1045bc2e(frame_.auStack_10,0x218,0x138);
         (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + sVar1,uVar4);
       }
       else {
@@ -163,7 +163,7 @@ uint32_t dispatch_mode_event_by_id_103d5ac4(cls_1059639c *param_1,int param_2)
         iVar3 = menu_item_register((int)param_1->field_0x0,0x18c0052);
         iVar6 = *(int *)(iVar3 + 0xc);
         sVar1 = *(short *)(iVar6 + 0x10);
-        uVar4 = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10,0x1d0,0x138));
+        uVar4 = alloc_two_word_pair_1045bc2e(frame_.auStack_10,0x1d0,0x138);
         (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + sVar1,uVar4);
       }
       free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);

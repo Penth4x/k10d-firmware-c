@@ -39,16 +39,14 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   uint region_c_size;
   int loop_idx;
   uintptr_t sp;
-  byte flag_zero;
   byte flag_disabled;
   uint region_a_size;
   uint region_a_offset;
   uint region_b_size;
   uint region_b_offset;
   uint32_t *region_buf [9];
-  uint8_t scratch_a [4];
-  uint32_t scratch_b;
-  uint8_t scratch_c [8];
+  uint32_t scratch_a [2];
+  uint32_t scratch_c [2];
 
   region_buf[0] = src_region_b;
   handle_a = menu_item_register(register_id,0x3090013);
@@ -65,7 +63,6 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   alloc_two_word_pair_1045bc2e(pair_c,0,0);
   pair_d = region_buf + 7;
   alloc_two_word_pair_1045bc2e(pair_d,0,0);
-  flag_zero = 0;
   flag_disabled = enable_flag == 0;
   if (!(bool)flag_disabled) {
     tmp_val = return_first_word_1045c514(src_region_a);
@@ -136,57 +133,33 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     call_helper_and_set_flag_104cf6c8((int *)(handle_a),(uint16_t)(2));
     tmp_i2 = *(int *)(handle_a + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
-    loop_idx = 8;
-    do {
-      loop_idx = loop_idx + -4;
-      *(uint32_t *)((int)region_buf + loop_idx + 0x20) =
-           *(uint32_t *)((int)region_buf + loop_idx + 0x10);
-    } while (loop_idx != 0);
+    scratch_a[1] = *(uint32_t *)(pair_c + 1);
+    scratch_a[0] = *(uint32_t *)pair_c;
     (((vtbl_entry*)(tmp_i2))[2].fn)(vtbl_adj + handle_a,scratch_a);
     free_heap_block_if_flagged_1045bc54(scratch_a,2);
-    loop_idx = 8;
-    do {
-      tmp_i2 = loop_idx + -4;
-      *(uint32_t *)((int)&scratch_b + loop_idx) = *(uint32_t *)((int)region_buf + loop_idx);
-      loop_idx = tmp_i2;
-    } while (tmp_i2 != 0);
+    scratch_c[1] = *(uint32_t *)(pair_a + 1);
+    scratch_c[0] = *(uint32_t *)pair_a;
     dispatch_two_word_event((uint32_t *)(handle_a),(uint32_t *)(scratch_c));
     free_heap_if_flagged_1045c402(scratch_c,2);
     tmp_i2 = *(int *)(handle_b + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
-    loop_idx = 8;
-    do {
-      loop_idx = loop_idx + -4;
-      *(uint32_t *)((int)region_buf + loop_idx + 0x20) =
-           *(uint32_t *)((int)region_buf + loop_idx + 0x10);
-    } while (loop_idx != 0);
+    scratch_a[1] = *(uint32_t *)(pair_c + 1);
+    scratch_a[0] = *(uint32_t *)pair_c;
     (((vtbl_entry*)(tmp_i2))[2].fn)(vtbl_adj + handle_b,scratch_a);
     free_heap_block_if_flagged_1045bc54(scratch_a,2);
-    loop_idx = 8;
-    do {
-      tmp_i2 = loop_idx + -4;
-      *(uint32_t *)((int)&scratch_b + loop_idx) = *(uint32_t *)((int)region_buf + loop_idx);
-      loop_idx = tmp_i2;
-    } while (tmp_i2 != 0);
+    scratch_c[1] = *(uint32_t *)(pair_a + 1);
+    scratch_c[0] = *(uint32_t *)pair_a;
     dispatch_two_word_event((uint32_t *)(handle_b),(uint32_t *)(scratch_c));
     free_heap_if_flagged_1045c402(scratch_c,2);
     call_helper_and_set_flag_104cf6c8((int *)(handle_c),(uint16_t)(4));
     tmp_i2 = *(int *)(handle_c + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
-    loop_idx = 8;
-    do {
-      loop_idx = loop_idx + -4;
-      *(uint32_t *)((int)region_buf + loop_idx + 0x20) =
-           *(uint32_t *)((int)region_buf + loop_idx + 0x18);
-    } while (loop_idx != 0);
+    scratch_a[1] = *(uint32_t *)(pair_d + 1);
+    scratch_a[0] = *(uint32_t *)pair_d;
     (((vtbl_entry*)(tmp_i2))[2].fn)(vtbl_adj + handle_c,scratch_a);
     free_heap_block_if_flagged_1045bc54(scratch_a,2);
-    loop_idx = 8;
-    do {
-      tmp_i2 = loop_idx + -4;
-      *(uint32_t *)((int)&scratch_b + loop_idx) = *(uint32_t *)((int)region_buf + loop_idx + 8);
-      loop_idx = tmp_i2;
-    } while (tmp_i2 != 0);
+    scratch_c[1] = *(uint32_t *)(pair_b + 1);
+    scratch_c[0] = *(uint32_t *)pair_b;
     dispatch_two_word_event((uint32_t *)(handle_c),(uint32_t *)(scratch_c));
     free_heap_if_flagged_1045c402(scratch_c,2);
     (((vtbl_entry*)(*(int *)(handle_a + 0xc)))[1].fn)(*(short *)(*(int *)(handle_a + 0xc) + 8) + handle_a,1);

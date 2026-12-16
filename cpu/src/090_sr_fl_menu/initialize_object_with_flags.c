@@ -25,10 +25,10 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   char extraout_r4;
   byte *pbVar4;
   void *pvVar5;
-  uint8_t *puVar6;
+  uint32_t *puVar6;
   
-  param_1->field_0xbd = '\0';
-  param_1->field_0xbe = 0;
+  param_1->field_0xbc.b.field_0xbd = '\0';
+  param_1->field_0xbc.b.field_0xbe = 0;
   iVar1 = get_or_create_singleton_object_1050b118();
   *(uint8_t **)(iVar1 + 0x58) = &param_1->field_0x40;
   param_1->field_0xba = (param_2 & 1) != 0;
@@ -46,15 +46,15 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   uVar2 = get_setting_by_mode_flag_104f07f4(param_1->field_0x28);
   param_1->field_0x54 = (char)uVar2;
   uVar3 = check_object_property_43(param_1->field_0x28);
-  param_1->field_0xbc = (char)uVar3;
+  param_1->field_0xbc.b.field_0xbc = (char)uVar3;
   extraout_r4 = read_setting_by_index(param_1->field_0x28,(uint)(byte)param_1->field_0x54);
   param_1->field_0x57 = extraout_r4;
   uVar2 = get_setting_by_index_and_mode(param_1->field_0x28,(uint)(byte)param_1->field_0x54);
-  param_1->field_0x58 = (char)uVar2;
+  param_1->field_0x58.b.field_0x58 = (char)uVar2;
   param_1->field_0x55 = param_1->field_0x57;
   param_1->field_0x56 = (char)uVar2;
   set_mode_index_and_dispatch_10407a52(param_1,(uint)(byte)param_1->field_0x57);
-  set_mode_index_and_dispatch_10407c62(param_1,(uint)(byte)param_1->field_0x58);
+  set_mode_index_and_dispatch_10407c62(param_1,param_1->field_0x58.b.field_0x58);
   iVar1 = menu_item_register((int)puVar6,0x2070002);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = check_mode_byte_is_special(param_1);
@@ -62,14 +62,14 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
     iVar1 = menu_item_register((int)puVar6,0x2070002);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     uVar2 = get_setting_by_mode_flag_104f0946(param_1->field_0x28);
-    param_1->field_0x5a = (char)uVar2;
+    param_1->field_0x58.b.field_0x5a = (char)uVar2;
     uVar2 = get_setting_0xc3(param_1->field_0x28);
-    param_1->field_0x59 = (char)uVar2;
-    uVar2 = get_setting_by_mode_index_104f0e20(param_1->field_0x28,(uint)(byte)param_1->field_0x5a);
-    param_1->field_0x5b = (byte)uVar2;
+    param_1->field_0x58.b.field_0x59 = (char)uVar2;
+    uVar2 = get_setting_by_mode_index_104f0e20(param_1->field_0x28,(uint)(byte)param_1->field_0x58.b.field_0x5a);
+    param_1->field_0x58.b.field_0x5b = (byte)uVar2;
     *(byte *)&param_1->field_0x5c = (byte)uVar2;
     pbVar4 = (byte *)select_and_copy_rodata_entry(param_1->field_0x28,uVar2,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
-    if (param_1->field_0x5b == 0x58) {
+    if (param_1->field_0x58.b.field_0x5b == 0x58) {
       iVar1 = menu_item_register((int)puVar6,0x207002a);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       iVar1 = menu_item_register((int)puVar6,0x2070029);

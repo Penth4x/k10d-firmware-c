@@ -30,7 +30,7 @@ void check_and_update_pair_fields_10373a3e(cls_105584bc *obj)
 
   if ((pair_lo != 0) && (pair_hi != 0)) {
     source_handle = 0;
-    dispatch_event_and_return_offset(obj, &source_handle, 0xffffffff);
+    dispatch_event_and_return_offset(&obj->base_10557c88, &source_handle, 0xffffffff);
     if (source_handle != 0) {
       /* re-read obj fields after the dispatch call (original re-loads them) */
       pair_lo = *(uint16_t *)((int)obj + 0x2c);

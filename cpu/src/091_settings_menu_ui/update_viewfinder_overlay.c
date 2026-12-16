@@ -22,7 +22,7 @@ void update_viewfinder_overlay(void *param_1)
 {
   short sVar1;
   int iVar2;
-  uint32_t uVar3;
+  void *uVar3;
   int iVar4;
   int iVar5;
   uintptr_t sp;
@@ -35,7 +35,7 @@ void update_viewfinder_overlay(void *param_1)
   iVar2 = menu_item_register(iVar5,0x207001d);
   iVar4 = *(int *)(iVar2 + 0xc);
   sVar1 = *(short *)(iVar4 + 0x10);
-  uVar3 = (uint32_t)(alloc_two_word_pair_1045bc2e(auStack_10, (500 - ((int)(uint)_DAT_10598df4/*ROM*/ >> 1)) + (int)((*(byte *)((int)param_1 + 0x58) - 7) * 100) / 10 & 0xffff, (0x114 - ((int)(uint)_DAT_10598df4/*ROM*/ >> 1)) - (int)((*(byte *)((int)param_1 + 0x57) - 7) * 100) / 10 & 0xffff));
+  uVar3 = alloc_two_word_pair_1045bc2e(auStack_10, (500 - ((int)(uint)_DAT_10598df4/*ROM*/ >> 1)) + (int)((*(byte *)((int)param_1 + 0x58) - 7) * 100) / 10 & 0xffff, (0x114 - ((int)(uint)_DAT_10598df4/*ROM*/ >> 1)) - (int)((*(byte *)((int)param_1 + 0x57) - 7) * 100) / 10 & 0xffff);
   (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar2,uVar3);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   if ((*(char *)((int)param_1 + 0x58) == '\a') && (*(char *)((int)param_1 + 0x57) == '\a')) {

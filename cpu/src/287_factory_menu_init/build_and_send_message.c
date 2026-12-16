@@ -36,7 +36,7 @@ uint32_t build_and_send_message(uint32_t param_1,uint param_2)
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
   iVar1 = get_shared_sram_buffer();
   lookup_and_call_entry(iVar1,param_2,auStack_10);
-  pvVar2 = (void *)read_first_word_1045c66c(auStack_10);
+  pvVar2 = (void *)(uintptr_t)read_first_word_1045c66c(auStack_10);
   bVar3 = read_byte_at_offset_two(auStack_10);
   bVar4 = read_byte_at_offset_three(auStack_10);
   *puVar5 = (uint)bVar4;

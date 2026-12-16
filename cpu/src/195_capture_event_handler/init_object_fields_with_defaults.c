@@ -20,7 +20,7 @@
 uint32_t init_object_fields_with_defaults(cls_105b432c *param_1)
 
 {
-  alloc_pool_and_init_task((int *)&param_1->field_0x4,0x10,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x10,0x1000,4);
   forward_three_args_to_helper_10459d64(&param_1->field_0x24,1,0x1f);
   forward_three_args_to_helper_10459edc(&param_1->field_0x2c,1,1);
   forward_three_args_to_helper_10459edc(&param_1->field_0x34,1,1);

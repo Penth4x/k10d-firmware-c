@@ -18,6 +18,9 @@ void set_two_values_from_mode_table(uint32_t param_1,void *param_2,int param_3)
   else if (*(int *)(param_3 + 0x20) == 1) {
     puVar1 = (uint16_t *)0x105b5ad2/*ROM*/;
   }
+  if (puVar1 == (uint16_t *)0x0) {
+    return;
+  }
   write_word_to_dynamic_array((int)param_2,0,*puVar1);
   write_word_to_dynamic_array((int)param_2,1,puVar1[1]);
   return;

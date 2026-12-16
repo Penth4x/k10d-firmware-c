@@ -27,7 +27,7 @@ uint32_t initialize_subobject_slot_104447c4(cls_105a1418 *param_1)
     cls_105a13c8_new(pcVar1);
   }
   param_1->field_0x4 = (uintptr_t)((void *)pcVar1);
-  store_value_if_valid(pcVar1,0xa7);
+  store_value_if_valid(&pcVar1->base_1059e2b8,0xa7);
   iVar2 = *(int *)(param_1->field_0x4 + 4);
   (((vtbl_entry*)(iVar2))[2].fn)(param_1->field_0x4 + ((vtbl_entry*)(iVar2))[2].adj,0);
   return 1;

@@ -29,10 +29,10 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
   int iVar6;
   int iVar7;
   uintptr_t sp;
-  uint8_t *puVar8;
+  uint16_t *puVar8_h;
   /* stock frame offsets 0x7c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_7c[4];
+    uint32_t auStack_7c[1];
     uint8_t pad_0_[16];
     byte* pbStack_68;
     int iStack_64;
@@ -41,7 +41,7 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
     byte abStack_56[70];
     uint32_t auStack_10[2];
   } frame_;
-  puVar8 = frame_.auStack_7c;
+  puVar8_h = (uint16_t *)frame_.auStack_7c;
   bVar1 = false;
   frame_.auStack_10[0] = 0;
   (*(int *)&frame_.auStack_10[1]) = 0;
@@ -94,11 +94,11 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
     sr_state_machine(*(int *)((int)param_1 + 0x24c),_DAT_800042c8/*SDRAM*/,_DAT_800042c4/*SDRAM*/);
     display_output_enable(*(uint32_t *)((int)param_1 + 0x24c));
     uVar4 = _DAT_800042d0/*SDRAM*/ + 1;
-    *(uint16_t *)(puVar8 + 2) = 3;
-    forward_params_to_helper_1046a5be(param_1,1,(uint)uVar4,frame_.pbStack_68,*(uint16_t *)(puVar8 + 2));
+    puVar8_h[1] = 3;
+    forward_params_to_helper_1046a5be(param_1,1,(uint)uVar4,frame_.pbStack_68,puVar8_h[1]);
     uVar4 = _DAT_800042d0/*SDRAM*/ + 1;
-    *(uint16_t *)(puVar8 + 2) = 3;
-    forward_params_to_helper_1046a5be(param_1,2,(uint)uVar4,(void*)(&DAT_105a84f4/*ROM*/),*(uint16_t *)(puVar8 + 2));
+    puVar8_h[1] = 3;
+    forward_params_to_helper_1046a5be(param_1,2,(uint)uVar4,(void*)(&DAT_105a84f4/*ROM*/),puVar8_h[1]);
     iVar6 = **(int **)((int)param_1 + 0x248);
     iVar6 = (((vtbl_entry*)(iVar6))[7].fn)
                       ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar6))[7].adj,
@@ -113,8 +113,8 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
       uVar2 = 6;
     }
     bVar1 = iVar6 != 0;
-    *(uint16_t *)(puVar8 + 2) = uVar2;
-    forward_params_to_helper_1046a5be(param_1,2,(uint)uVar4,pbVar5,*(uint16_t *)(puVar8 + 2));
+    puVar8_h[1] = uVar2;
+    forward_params_to_helper_1046a5be(param_1,2,(uint)uVar4,pbVar5,puVar8_h[1]);
     iVar6 = **(int **)((int)param_1 + 0x248);
     (((vtbl_entry*)(iVar6))[6].fn)
               ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar6))[6].adj,frame_.auStack_10[0]);

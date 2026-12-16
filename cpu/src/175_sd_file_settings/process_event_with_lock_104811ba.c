@@ -13,7 +13,7 @@ uint32_t process_event_with_lock_104811ba(int param_1,void *param_2,char *param_
   uint32_t uVar2;
   uintptr_t sp;
   uint32_t *puVar3;
-  uint8_t auStack_64 [4];
+  uint32_t auStack_64[1];
   struct {   /* stock S0-0x40 .. S0-0x8: the 0x18-byte record dispatch_param_if_valid fills, then the 0x20 object */
     uint32_t auStack_40[2];
     uint8_t uStack_38;

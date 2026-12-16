@@ -14,10 +14,7 @@ void map_mode_value_to_command(uint32_t param_1,void *param_2,int param_3)
   
   iVar1 = *(int *)(param_3 + 0x20);
   uVar2 = 0;
-  if (iVar1 == 2) {
-    uVar2 = 6;
-  }
-  else if (iVar1 == 1) {
+  if ((iVar1 == 2) || (iVar1 == 1)) {
     uVar2 = 6;
   }
   else if (iVar1 == 3) {

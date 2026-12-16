@@ -34,6 +34,8 @@ uint32_t normalize_mode_index(uint32_t param_1,uint32_t param_2)
   case 0x17:
   case 0x18:
     param_2 = 0x15;
+  default:
+    break;
   }
   return param_2;
 }

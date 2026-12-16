@@ -26,7 +26,7 @@ void poll_and_process_event_pair(int param_1,ushort *param_2,ushort *param_3)
   int iVar4;
   uintptr_t sp;
   uint32_t *puVar5;
-  uint8_t auStack_3a4 [4];
+  uint32_t auStack_3a4[1];
   struct {   /* stock frame layout: SP-0x37c .. SP-0x8 (0x374 bytes) */
     cls_105b572c cStack_37c;  /* +0x00 */
     cls_105b572c cStack_1c4;  /* +0x1b8 */

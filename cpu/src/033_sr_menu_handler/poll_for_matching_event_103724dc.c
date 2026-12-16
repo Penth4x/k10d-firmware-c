@@ -57,7 +57,7 @@ int poll_for_matching_event_103724dc(cls_105b9458 *obj)
 LAB_1037253c:
       if (dispatch_mode == -1) break;
     }
-    dispatch_event_and_return_offset(obj, (char *)((int)obj + 0x7c), dispatch_mode);
+    dispatch_event_and_return_offset(&obj->base_10557c88, (char *)((int)obj + 0x7c), dispatch_mode);
     event_ptr = *(void **)((int)obj + 0x7c);
     if (event_ptr == 0)
       break;

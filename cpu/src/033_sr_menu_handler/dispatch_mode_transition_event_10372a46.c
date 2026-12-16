@@ -69,7 +69,7 @@ LAB_10372b1c:
   pcVar2 = param_1;
   if ((iVar1 == 1) || (iVar1 == 2)) goto code_r0x10373090;
   if (iVar1 != 4) {
-    if (((iVar1 != 5) && (iVar1 == 6)) && (param_1->field_0x28 != '\0')) {
+    if ((iVar1 == 6) && (param_1->field_0x28 != '\0')) {
       param_1->field_0x28 = 0;
       pcVar2 = (cls_105584bc *)dispatch_state_transition_1037354a(param_1);
     }
@@ -134,7 +134,7 @@ code_r0x10373068:
       if (iVar1 == 0xd) {
         if (param_1->field_0x29 == '\0') {
           if (param_1->field_0x2a == '\0') goto code_r0x10373090;
-          iVar1 = check_two_short_pairs_equal(param_1);
+          iVar1 = check_two_short_pairs_equal(param_1, 0);
           if (iVar1 == 0) {
             if (param_1->field_0x14 != '\0') goto code_r0x10373090;
             if (param_1->field_0x29 != '\0') {
@@ -249,7 +249,7 @@ LAB_10372e42:
                         ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
             }
             else {
-              iVar1 = check_two_short_pairs_equal(param_1);
+              iVar1 = check_two_short_pairs_equal(param_1, 0);
               if (iVar1 == 0) {
                 if (param_1->field_0x14 != '\0') goto code_r0x10373090;
                 if (param_1->field_0x29 != '\0') {

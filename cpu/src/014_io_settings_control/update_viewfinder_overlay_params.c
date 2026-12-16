@@ -29,17 +29,15 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   uint32_t *pair_ptr;
   int iVar9;
   uintptr_t sp;
-  uint8_t *scratch_buf;
-  uint8_t auStack_44 [8];
+  uint16_t *scratch_buf_h;
+  uint32_t auStack_44[2];
   uint32_t pair_buf [3];
   uint8_t copy_dst [16];
   
-  scratch_buf = auStack_44;
+  
+  scratch_buf_h = (uint16_t *)auStack_44;
   iVar3 = get_setting_0xce_with_refresh((int *)0x800158d4/*SDRAM*/);
-  if (iVar3 == 0) {
-    overlay_code = 1;
-  }
-  else if (iVar3 == 1) {
+  if (iVar3 == 1) {
     overlay_code = 5;
   }
   else if (iVar3 == 2) {
@@ -59,12 +57,8 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   alloc_two_word_pair_1045c3dc(pair_ptr, 0, 0);
   if ((iRam80015b08 == 2) && (cRam80015d00 != '\0')) {
     copy_two_words_from_param2((int)copy_dst,-0x7ffea510);
-    iVar3 = 8;
-    do {
-      iVar9 = iVar3 + -4;
-      *(uint32_t *)((int)pair_buf + iVar3) = *(uint32_t *)((int)pair_buf + iVar3 + 8);
-      iVar3 = iVar9;
-    } while (iVar9 != 0);
+    pair_ptr[1] = *(uint32_t *)(copy_dst + 4);
+    pair_ptr[0] = *(uint32_t *)copy_dst;
     free_heap_if_flagged_1045c402(copy_dst,2);
     if (DAT_800043a0/*SDRAM*/ == '\0') {
       pair_buf[0] = 5;
@@ -77,19 +71,15 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
     pair_word0 = return_first_word_1045c514(pair_ptr);
     pair_word1 = read_struct_field_at_offset_4(pair_ptr);
     lookup_half = *(uint16_t *)((uint)*(uint8_t *)((int)obj + 0x2b0) * 2 + 0x10557b14/*ROM*/);
-    *(uint16_t *)(scratch_buf + 2) = (uint16_t)pair_word1;
-    *(uint16_t *)(scratch_buf + 6) = lookup_half;
+    scratch_buf_h[1] = (uint16_t)pair_word1;
+    scratch_buf_h[3] = lookup_half;
     dispatch_six_param_object_ops((void *)((int)obj + 0x3c),coord_a & 0xffff,coord_b & 0xffff,pair_word0 & 0xffff,
-                 *(uint16_t *)(scratch_buf + 2),*(uint16_t *)(scratch_buf + 6));
+                 scratch_buf_h[1],scratch_buf_h[3]);
     transform_and_store_value((void *)((int)obj + 0x3c),pair_buf[0]);
   }
   else {
-    iVar3 = 8;
-    do {
-      iVar9 = iVar3 + -4;
-      *(uint32_t *)((int)pair_buf + iVar3) = *(uint32_t *)(iVar3 + -0x7ffe7fac);
-      iVar3 = iVar9;
-    } while (iVar9 != 0);
+    pair_ptr[1] = *(uint32_t *)0x8001805c/*SDRAM*/;
+    pair_ptr[0] = *(uint32_t *)0x80018058/*SDRAM*/;
     coord_a = return_first_word_1045c514(pair_ptr);
     *(uint32_t *)((int)obj + 0x74) = coord_a >> 1;
     coord_a = read_struct_field_at_offset_4(pair_ptr);

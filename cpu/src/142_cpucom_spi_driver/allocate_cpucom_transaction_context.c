@@ -29,8 +29,8 @@ allocate_cpucom_transaction_context(uint32_t *param_1,uint32_t param_2,uint32_t 
     param_1[4] = 0;
     param_1[5] = param_3;
     param_1[6] = 0;
-    cls_1059e288_new(param_1 + 7);
-    cls_105a2af8_new(param_1 + 0xd);
+    cls_1059e288_new((cls_1059e288 *)(param_1 + 7));
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0xd));
     param_1[0xf] = 0;
     param_1[0x10] = 0;
     param_1[0x11] = 0;
@@ -42,7 +42,7 @@ allocate_cpucom_transaction_context(uint32_t *param_1,uint32_t param_2,uint32_t 
         pvVar3 = (void *)0x0;
       }
       else {
-        cls_105a2be0_new(pvVar3);
+        cls_105a2be0_new((cls_105a2be0 *)pvVar3);
       }
       param_1[0xf] = (uintptr_t)(pvVar3);
       forward_three_args_to_helper_10459d64(pvVar3,1,0x1f);
@@ -62,7 +62,7 @@ allocate_cpucom_transaction_context(uint32_t *param_1,uint32_t param_2,uint32_t 
         pvVar3 = (void *)0x0;
       }
       else {
-        cls_105a2be0_new(pvVar3);
+        cls_105a2be0_new((cls_105a2be0 *)pvVar3);
       }
       param_1[0x10] = (uintptr_t)(pvVar3);
       forward_three_args_to_helper_10459d64(pvVar3,1,0x1f);

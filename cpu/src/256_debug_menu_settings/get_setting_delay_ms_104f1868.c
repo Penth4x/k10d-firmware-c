@@ -19,10 +19,7 @@ uint32_t get_setting_delay_ms_104f1868(int param_1)
   uint32_t uVar2;
   
   iVar1 = setting_get(*(int *)(param_1 + 0xc),0x73);
-  if (iVar1 == 3) {
-    uVar2 = 0;
-  }
-  else if (iVar1 == 0) {
+  if (iVar1 == 0) {
     uVar2 = 1000;
   }
   else if (iVar1 == 1) {

@@ -12,12 +12,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t heap_alloc(void *alloc_size)
+void * heap_alloc(void *alloc_size)
 {
-  uint32_t heap_desc;
+  uint8_t *heap_desc;
   uint32_t block_ptr;
 
-  heap_desc = get_system_heap();
-  block_ptr = mempool_get_block((uint8_t *)heap_desc, alloc_size, 3);
-  return block_ptr;
+  heap_desc = (uint8_t *)get_system_heap();
+  block_ptr = mempool_get_block(heap_desc, alloc_size, 3);
+  return (void *)block_ptr;
 }

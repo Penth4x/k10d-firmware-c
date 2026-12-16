@@ -27,7 +27,7 @@ uint32_t check_and_send_status_message(cls_105576e0 *ctx)
   int status_ptr;
 
   status_ptr = 0;
-  dispatch_event_and_return_offset(ctx, &status_ptr, 0xffffffff);
+  dispatch_event_and_return_offset(&ctx->base_10557c88, &status_ptr, 0xffffffff);
   status = 1;
   if ((((status_ptr != 0) && (*(short *)(status_ptr + 4) == _DAT_80015d3c/*SDRAM*/)) &&
       (*(short *)(status_ptr + 6) == _DAT_80015d3e/*SDRAM*/)) &&

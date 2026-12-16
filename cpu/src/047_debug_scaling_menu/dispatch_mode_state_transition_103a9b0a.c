@@ -60,6 +60,8 @@ switchD_103a9bfc_caseD_1:
     case 8:
 switchD_103a9bfc_caseD_8:
       uVar3 = 0x2000011;
+    default:
+      break;
     }
     break;
   default:
@@ -80,6 +82,8 @@ switchD_103a9bfc_caseD_0:
     case 3:
     case 6:
       uVar3 = 0x200000a;
+    default:
+      break;
     }
     break;
   case 0xe:
@@ -101,6 +105,8 @@ switchD_103a9bfc_caseD_0:
       break;
     case 8:
       goto switchD_103a9bfc_caseD_8;
+    default:
+      break;
     }
     break;
   case 0x18:

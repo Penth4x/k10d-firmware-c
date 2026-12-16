@@ -28,7 +28,7 @@ void compute_mode_dependent_pair_values(int param_1,int param_2)
   int *piVar6;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_30[12];
+    uint32_t auStack_30[3];
     uint8_t pad_0_[24];
     ushort auStack_c[2];
   } frame_;

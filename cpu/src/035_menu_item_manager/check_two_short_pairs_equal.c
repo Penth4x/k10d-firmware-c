@@ -14,15 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_two_short_pairs_equal(cls_105584bc *obj)
+uint32_t check_two_short_pairs_equal(cls_105584bc *obj, uint32_t param_2)
 
 {
   uint32_t result;
-  uint32_t caller_r5;
 
   if ((*(short *)((int)obj->field_0x34 + 4) == *(short *)((int)obj + 0x30)) &&
       (*(short *)((int)obj->field_0x34 + 6) == *(short *)((int)obj + 0x32))) {
-    result = poll_and_update_state_entry(obj, caller_r5);
+    result = poll_and_update_state_entry(obj, param_2);
   }
   else {
     result = 1;

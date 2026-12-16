@@ -12,10 +12,7 @@ uint32_t map_mode_code_to_index_1045b5a6(uint32_t param_1,uint param_2)
   uint32_t uVar1;
   
   param_2 = param_2 & 0xf;
-  if (param_2 == 1) {
-    uVar1 = 0;
-  }
-  else if ((param_2 == 4) || (param_2 == 8)) {
+  if ((param_2 == 4) || (param_2 == 8)) {
     uVar1 = 1;
   }
   else if ((param_2 == 5) || (param_2 == 9)) {

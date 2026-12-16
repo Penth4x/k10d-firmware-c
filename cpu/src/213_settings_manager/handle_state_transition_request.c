@@ -16,16 +16,7 @@ uint32_t handle_state_transition_request(int *param_1,int param_2)
     *param_1 = 0;
     uVar1 = 3;
   }
-  else if (param_2 == 2) {
-    if (*param_1 == 1) {
-      invoke_virtual_update_callback(param_1[3]);
-      uVar1 = 1;
-    }
-    else {
-      uVar1 = 0;
-    }
-  }
-  else if (param_2 == 0x40) {
+  else if ((param_2 == 2) || (param_2 == 0x40)) {
     if (*param_1 == 1) {
       invoke_virtual_update_callback(param_1[3]);
       uVar1 = 1;

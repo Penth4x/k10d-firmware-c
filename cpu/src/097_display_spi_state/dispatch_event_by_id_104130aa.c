@@ -170,13 +170,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
         iVar2 = 0x1548;
       }
     }
-    else if (param_2 == 0x1170001) {
-      iVar2 = 0x1540;
-    }
-    else if (param_2 == 0x1170002) {
-      iVar2 = 0x1540;
-    }
-    else if (param_2 == 0x1170003) {
+    else if (((param_2 == 0x1170001) || (param_2 == 0x1170002)) || (param_2 == 0x1170003)) {
       iVar2 = 0x1540;
     }
     else {

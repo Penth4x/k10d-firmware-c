@@ -14,7 +14,7 @@ void copy_four_words_to_param1(int param_1,uint32_t param_2)
   uint8_t auStack_18 [16];
   int iVar2;
   
-  FUN_1045bc90((int)(auStack_18), (int *)(param_1), (int *)(param_2));
+  add_two_point_structs((int)(auStack_18), (int *)(param_1), (int *)(param_2));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

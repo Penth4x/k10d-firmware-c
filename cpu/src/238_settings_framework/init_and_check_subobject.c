@@ -20,7 +20,7 @@ bool init_and_check_subobject(cls_105b9674 *param_1)
 {
   int iVar1;
   
-  alloc_pool_and_init_task((int *)&param_1->field_0x8,0x14,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x14,0x1000,4);
   iVar1 = wait_flg_obj(&param_1->field_0x24,0);
   return 0 < iVar1;
 }

@@ -74,7 +74,7 @@ code_r0x10481470:
               }
               pbVar2 = pbVar2 + 1;
               bVar1 = *pbVar2;
-              while ((bVar1 != 0 && (bVar1 == 0x2a))) {
+              while (bVar1 == 0x2a) {
                 pbVar2 = pbVar2 + 1;
                 bVar1 = *pbVar2;
               }

@@ -26,7 +26,7 @@ uint32_t pick_min_of_four_fields(uint32_t *param_1,uint32_t *param_2,uint32_t *p
   int iVar6;
   uintptr_t sp;
   int *piVar7;
-  uint8_t auStack_28 [4];
+  uint32_t auStack_28[1];
   
   piVar7 = (int *)auStack_28;
   iVar1 = call_single_helper_1045c0f2(param_2);

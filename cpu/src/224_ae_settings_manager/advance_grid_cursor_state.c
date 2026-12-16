@@ -56,13 +56,7 @@ LAB_104bd932:
       sVar1 = *psVar2;
       uVar11 = (uint)(ushort)psVar2[1];
     }
-    else if ((param_2 == 2) && (*(short *)(param_1 + 0xeb8c) == 0)) {
-      sVar1 = *(short *)(param_1 + 0xeb94);
-      uVar11 = (uint)*(ushort *)(param_1 + 0xeb96);
-      if ((sVar1 == 0) && (uVar11 == 0)) goto LAB_104bd932;
-      iVar13 = 0;
-    }
-    else if ((param_2 == 1) && (*(short *)(param_1 + 0xeb8c) == *(short *)(param_1 + 0xeb8a))) {
+    else if (((param_2 == 2) && (*(short *)(param_1 + 0xeb8c) == 0)) || ((param_2 == 1) && (*(short *)(param_1 + 0xeb8c) == *(short *)(param_1 + 0xeb8a)))) {
       sVar1 = *(short *)(param_1 + 0xeb94);
       uVar11 = (uint)*(ushort *)(param_1 + 0xeb96);
       if ((sVar1 == 0) && (uVar11 == 0)) goto LAB_104bd932;
@@ -77,7 +71,7 @@ LAB_104bd932:
       if (iStack_1c != 0) {
         uVar5 = FUN_1047e4e6((int *)(pcVar7));
         *(uint16_t *)(param_1 + 0xeb82) = uVar5;
-        uVar6 = FUN_1047e4aa((int *)(pcVar7), (int)(__frv_reg_unset(5)));
+        uVar6 = FUN_1047e4aa((int *)(pcVar7), (int)uVar11);
         *(ushort *)(param_1 + 0xeb86) = uVar6;
         uVar3 = (uint)*(byte *)(param_1 + 0xeb88);
         iVar13 = (int)(uVar6 - 1) % (int)uVar3;
@@ -172,7 +166,7 @@ LAB_104bd932:
     }
     else if (iVar13 == 1) {
       iStack_1c = 1;
-      if (*(ushort *)(param_1 + 0xeb8c) + 1 == (uint)*(ushort *)(param_1 + 0xeb8a)) {
+      if (*(ushort *)(param_1 + 0xeb8c) + 1 == (int)*(ushort *)(param_1 + 0xeb8a)) {
         uVar11 = (uint)*(ushort *)(param_1 + 0xeb82) % (uint)*(byte *)(param_1 + 0xeb88);
         if (uVar11 == 0) {
           *(byte *)(param_1 + 0xeb8e) = *(byte *)(param_1 + 0xeb88);

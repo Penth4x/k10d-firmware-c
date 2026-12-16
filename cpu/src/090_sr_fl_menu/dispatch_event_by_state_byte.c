@@ -23,11 +23,11 @@ void dispatch_event_by_state_byte(cls_105992d4 *param_1)
   uint uVar2;
   int iVar3;
   
-  if (param_1->field_0xbd == '\0') {
+  if (param_1->field_0xbc.b.field_0xbd == '\0') {
     cVar1 = param_1->field_0x54;
     if (((cVar1 == '\t') || (cVar1 == '\n')) || (cVar1 == '\v')) {
       uVar2 = check_object_property_43(param_1->field_0x28);
-      if (uVar2 == (byte)param_1->field_0xbc) {
+      if (uVar2 == param_1->field_0xbc.b.field_0xbc) {
         iVar3 = *(uint32_t *)(param_1->field_0x2c);
         (((vtbl_entry*)(iVar3))[2].fn)
                   ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[2].adj,0x1120065,0);

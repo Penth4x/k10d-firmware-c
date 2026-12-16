@@ -167,7 +167,7 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
     iVar14 = _DAT_105f9778/*ROM*/ * uVar15 + _DAT_105f977c/*ROM*/ * 0x100 + _DAT_105f9780/*ROM*/ * uVar7;
     uVar8 = (uint16_t)
             *(uint32_t *)
-             ((uint8_t *)&DAT_105f99a8/*ROM*/ +
+             (DAT_105f99a8/*ROM*/ +
              (uint)*(byte *)(*(int *)(param_1 + 0x3118) +
                             (((int)(((uint)(iVar16 >> 0xb) >> 0x14) + iVar16) >> 0xc) * 0x36) /
                             iVar9 + ((((int)(((uint)(iVar14 >> 0xb) >> 0x14) + iVar14) >> 0xc) *

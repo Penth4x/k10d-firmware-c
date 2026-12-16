@@ -16,13 +16,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_with_sram_pointers(int *param_1)
+void init_object_with_sram_pointers(cls_10557b38 *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   uintptr_t sp;
   uint32_t *puVar2;
-  uint8_t auStack_1c [20];
+  uint32_t auStack_1c[5];
   
   puVar2 = (uint32_t *)auStack_1c;
   dispatch_event_and_return_field(param_1,0xffffffff);

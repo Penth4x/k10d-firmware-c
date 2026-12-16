@@ -45,7 +45,7 @@ uint32_t process_param2_with_two_lookups(uint32_t param_1,void *param_2,uint32_t
     }
     if (iVar5 == 0) {
       uVar3 = add_offset_by_flag(param_3,0);
-      (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar3,1);
+      store_value_at_offset_0x20_104d7eb2(uVar3,1);
     }
     else {
       FUN_104d546c((int)(iVar1), (uint8_t)(1));

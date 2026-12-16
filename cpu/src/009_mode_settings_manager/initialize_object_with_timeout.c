@@ -14,7 +14,7 @@ cls_105579a8 * initialize_object_with_timeout(cls_105579a8 *obj)
   int state_flag;
 
   state_flag = 5;
-  query_result = query_state_and_flag_range(obj, &state_flag);
+  query_result = query_state_and_flag_range(&obj->base_10557c88, &state_flag);
   if (query_result == 0) {
     if (state_flag == 1) {
       init_object_with_state_three_1036822e((void *)(uint32_t)obj);

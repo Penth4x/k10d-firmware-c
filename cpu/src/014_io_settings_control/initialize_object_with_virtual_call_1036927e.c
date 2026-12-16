@@ -24,7 +24,7 @@ cls_10557b38 * initialize_object_with_virtual_call_1036927e(cls_10557b38 *obj)
   int query_result;
   uint32_t singleton_base;
 
-  query_result = query_state_and_flag_range(obj, (uint32_t *)0x0);
+  query_result = query_state_and_flag_range(&obj->base_10557c88, (uint32_t *)0x0);
   if (query_result == 0) {
     FUN_1036a736((int)(obj));
     store_mode_flag_at_offset_0x2ac(obj);

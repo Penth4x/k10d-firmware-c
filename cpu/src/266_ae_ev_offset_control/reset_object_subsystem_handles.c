@@ -24,13 +24,10 @@ void reset_object_subsystem_handles(int param_1,uint param_2)
   int iVar3;
   int iVar4;
   uintptr_t sp;
-  uint8_t *puVar5;
   bool bVar6;
   bool bVar7;
   bool bVar8;
-  uint8_t auStack_24 [4];
   
-  puVar5 = auStack_24;
   bVar6 = (param_2 & 1) != 0;
   bVar7 = (param_2 & 0x20) != 0;
   bVar8 = (param_2 & 4) != 0;
@@ -53,13 +50,13 @@ void reset_object_subsystem_handles(int param_1,uint param_2)
     FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x30)), (int)(bVar6), (int)(0));
   }
   else {
-    FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x28)), (int)(0), (int)(__frv_reg_unset(6)));
+    FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x28)), (int)(0), (int)(0));
     FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x2c)), (int)(0), (int)(0));
     FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x30)), (int)(0), (int)(0));
   }
   FUN_104567be((int *)(*(uint32_t *)(param_1 + 0x34)), (int)(!bVar8 && bVar6), (int)(0));
   if (bVar8) {
-    FUN_10456d0a((int *)(__frv_reg_unset(4)), (int)(0x0));
+    FUN_10456d0a((int *)(*(uint32_t *)(param_1 + 0x38)), (int)(0x0));
     FUN_10456d0a((int *)(*(uint32_t *)(param_1 + 0x3c)), (int)(0));
     FUN_10456d0a((int *)(*(uint32_t *)(param_1 + 0x40)), (int)(0));
     iVar2 = FUN_10456d36((int *)(*(uint32_t *)(param_1 + 0x38)));

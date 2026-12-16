@@ -21,10 +21,11 @@ void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
   uint uVar6;
   uint32_t uVar7;
   uintptr_t sp;
-  uint8_t *puVar8;
-  uint8_t auStack_14 [4];
+  uint16_t *puVar8_h;
+  uint32_t auStack_14[1];
   
-  puVar8 = auStack_14;
+  
+  puVar8_h = (uint16_t *)auStack_14;
   set_pointer_and_clear_flag((int *)(param_1 + 0x4c),param_2);
   pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
   uVar6 = read_bounded_array_element_1051d696(pvVar5,7);
@@ -80,14 +81,14 @@ switchD_104fe9c2_default:
     uVar1 = *(ushort *)(param_3 + 9);
     uVar2 = *(ushort *)((int)param_3 + 0x26);
     uVar3 = *(ushort *)(param_3 + 10);
-    *(uint16_t *)(puVar8 + 2) = *(uint16_t *)((int)param_3 + 0x2a);
-    write_four_mmio_values(uVar7,uVar1,uVar2,uVar3,*(ushort *)(puVar8 + 2));
+    puVar8_h[1] = *(uint16_t *)((int)param_3 + 0x2a);
+    write_four_mmio_values(uVar7,uVar1,uVar2,uVar3,puVar8_h[1]);
     uVar7 = *(uint32_t *)(param_1 + 0x14);
     uVar1 = *(ushort *)(param_3 + 0xb);
     uVar2 = *(ushort *)((int)param_3 + 0x2e);
     uVar3 = *(ushort *)(param_3 + 0xc);
-    *(uint16_t *)(puVar8 + 2) = *(uint16_t *)((int)param_3 + 0x32);
-    write_four_12bit_fields_to_mmio(uVar7,uVar1,uVar2,uVar3,*(ushort *)(puVar8 + 2));
+    puVar8_h[1] = *(uint16_t *)((int)param_3 + 0x32);
+    write_four_12bit_fields_to_mmio(uVar7,uVar1,uVar2,uVar3,puVar8_h[1]);
   }
   else if (iVar4 == 2) {
     write_12bit_field_to_gpio_port_10451de0(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)(param_3 + 8));

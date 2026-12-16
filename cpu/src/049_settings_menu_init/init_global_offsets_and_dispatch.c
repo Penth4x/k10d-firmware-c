@@ -22,7 +22,7 @@ void init_global_offsets_and_dispatch(void *param_1)
 {
   short sVar1;
   int iVar2;
-  uint32_t uVar3;
+  void *uVar3;
   uint uVar4;
   uint uVar5;
   int iVar6;
@@ -187,7 +187,7 @@ void init_global_offsets_and_dispatch(void *param_1)
     iVar2 = menu_item_register(iVar7,0x20a006b);
     iVar6 = *(int *)(iVar2 + 0xc);
     sVar1 = *(short *)(iVar6 + 0x10);
-    uVar3 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,uVar4,uVar5));
+    uVar3 = alloc_two_word_pair_1045bc2e(auStack_10,uVar4,uVar5);
     (((vtbl_entry*)(iVar6))[2].fn)(iVar2 + sVar1,uVar3);
     free_heap_block_if_flagged_1045bc54(auStack_10,2);
     iVar2 = menu_item_register(iVar7,0x20a006b);
@@ -199,7 +199,7 @@ void init_global_offsets_and_dispatch(void *param_1)
     iVar2 = menu_item_register(iVar7,0x20a006a);
     iVar6 = *(int *)(iVar2 + 0xc);
     sVar1 = *(short *)(iVar6 + 0x10);
-    uVar3 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,(uint)uRam8001bcc4,(uint)uRam8001bcc6));
+    uVar3 = alloc_two_word_pair_1045bc2e(auStack_10,(uint)uRam8001bcc4,(uint)uRam8001bcc6);
     (((vtbl_entry*)(iVar6))[2].fn)(iVar2 + sVar1,uVar3);
     free_heap_block_if_flagged_1045bc54(auStack_10,2);
     iVar2 = menu_item_register(iVar7,0x20a006a);

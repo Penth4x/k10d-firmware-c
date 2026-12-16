@@ -20,8 +20,6 @@ uint32_t FUN_10532efe(uint32_t param_1,uint param_2)
       uVar1 = 0;
       break;
     case 1:
-      uVar1 = 1;
-      break;
     case 2:
       uVar1 = 1;
       break;

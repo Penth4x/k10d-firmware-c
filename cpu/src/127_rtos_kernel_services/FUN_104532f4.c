@@ -33,6 +33,8 @@ void FUN_104532f4(uint32_t param_1,uint32_t param_2)
     break;
   case 6:
     DAT_40030000 = bVar1 | 6;
+  default:
+    break;
   }
   return;
 }

@@ -24,6 +24,7 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
   uintptr_t sp;
   uint32_t *puVar3;
   uint8_t *puVar4;
+  int iFlagSrc;
   /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_24[4];
@@ -38,13 +39,19 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
     iVar1 = get_or_create_singleton_object_10485138();
     settings_refresh_working_copy(*(void **)(iVar1 + 0x14));
     iVar1 = get_or_create_singleton_object_10485138();
-    setting_get(*(int *)(iVar1 + 0x14),0xc2);
+    iFlagSrc = (int)setting_get(*(int *)(iVar1 + 0x14),0xc2);
     puVar3 = (uint32_t *)puVar4;
   }
   else {
-    read_struct_field_at_index_104c2890(*(void **)(param_1 + 0xd8),6);
+    iFlagSrc = read_struct_field_at_index_104c2890(*(void **)(param_1 + 0xd8),6);
+    if (iFlagSrc == 1) {
+      iFlagSrc = 0;
+    }
+    else if (iFlagSrc == 2) {
+      iFlagSrc = 1;
+    }
   }
-  iVar1 = invoke_virtual_slot_5_104bee64(*(int *)(param_1 + 0x48));
+  iVar1 = invoke_virtual_slot_5_104bee64(*(int *)(param_1 + 0x48),(uint32_t)(iFlagSrc != 0));
   frame_.iStack_10 = 0;
   frame_.cStack_9 = '\0';
   uVar2 = *(uint32_t *)(param_1 + 0x48);

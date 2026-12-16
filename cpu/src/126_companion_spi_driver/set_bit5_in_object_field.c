@@ -16,6 +16,6 @@
 void set_bit5_in_object_field(int param_1)
 
 {
-  **(byte **)(param_1 + 0x38) = **(byte **)(param_1 + 0x38) | 0x20;
+  **(volatile byte **)(param_1 + 0x38) = **(volatile byte **)(param_1 + 0x38) | 0x20;
   return;
 }

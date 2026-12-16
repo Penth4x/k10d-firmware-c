@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t get_or_init_object_at_8001c66c(void)
+void * get_or_init_object_at_8001c66c(void)
 
 {
   if (_DAT_8001c6a0/*SDRAM*/ == 0) {
@@ -16,5 +16,5 @@ uint32_t get_or_init_object_at_8001c66c(void)
     cls_10597680_new((cls_10597680 *)0x8001c66c/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8000f9e8/*SDRAM*/);
   }
-  return 0x8001c66c/*SDRAM*/;
+  return (void *)0x8001c66c/*SDRAM*/;
 }

@@ -1,4 +1,7 @@
 # Makefile — K10D firmware via fr30-elf-gcc/as/ld (no Softune). Mode A packed-overlay.
+# -Os (not -O2): GNU .text exceeded the 2MiB code budget (SYSTRAP@0x10a40000) by
+# 6,223B; size-opt closes it. --gc-sections is FORBIDDEN here: it strips
+# dispatch-table-reachable code and would ship a stock/GNU hybrid.
 # Builds ALL cpu/src/*.c + cpu/gen/*.asm, links into gnu-out/firmware_gnu.elf.
 # Outputs go to gnu-out/ (never touches cpu/out/ — the fcc build).
 
@@ -15,19 +18,31 @@ OBJCOPY = $(CROSS)objcopy
 OBJDUMP = $(CROSS)objdump
 
 CODEBASE ?= 0x10840000
-CFLAGS   = -O2 -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
+# in-place link (scripts/gen_inplace_gnu_lk.py): one section per function and per const object, so the linker can
+# place each into the stock code holes (--enable-non-contiguous-regions)
+INPLACE_CFLAGS ?= -ffunction-sections -fdata-sections
+CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigned-char -fleading-underscore -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -fno-ivopts \
+           -D'__interrupt=__attribute__((interrupt))' \
            -fno-aggressive-loop-optimizations \
-           -Wno-implicit-function-declaration \
+           -Werror=implicit-function-declaration \
            -Wno-error=incompatible-pointer-types \
-           -Wno-error=int-conversion \
-           -Wno-error=int-to-pointer-cast \
-           -Wno-error=pointer-to-int-cast \
-           -Wno-error=switch-outside-range \
-           -Wno-error=overflow \
-           -Wno-error=shift-count-overflow \
-           -Wno-error=compare-distinct-pointer-types \
+           -Werror=int-conversion \
+           -Werror=int-to-pointer-cast \
+           -Werror=pointer-to-int-cast \
+           -Werror=switch-outside-range \
+           -Werror=overflow \
+           -Werror=shift-count-overflow \
+           -Werror=type-limits \
+           -Werror=sign-compare \
+           --param=min-pagesize=0 -Warray-bounds=2 -Werror=array-bounds -Werror=stringop-overflow \
+           -Werror=compare-distinct-pointer-types \
+           -Wcast-function-type -Werror=cast-function-type \
+           -Wcast-qual -Werror=cast-qual \
            -I gnu-compat/include -I cpu/include
-GEN      = $(wildcard cpu/gen/*.asm)
+GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
+# lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead
+# compiles the restored decompiled runtime (gnu-compat/runtime/) + C-name
+# shims (gnu-compat/cnames.c) — GNU-side code only, no stock-address jumps.
 CSRC     = $(wildcard cpu/src/*/*.c)
 OUT      = gnu-out
 COBJ     = $(OUT)/obj
@@ -40,10 +55,15 @@ COBJS    = $(patsubst cpu/src/%.c,$(COBJ)/%.o,$(CSRC))
 GENOBJS  = $(patsubst cpu/gen/%.asm,$(GENOBJ)/%.o,$(GEN))
 # libgcc shim (divsi3/modsi3/frv_reg_unset) — this GCC mirror has no libgcc.a
 SHIMOBJ  = $(OUT)/libgcc_shim.o
-# libc shim (strncpy) — freestanding build, no libc
-LIBCOBJ  = $(OUT)/libc_shim.o
+# restored decompiled stock runtime (3583ef12^ bodies, GNU-lane only) + C-name
+# shims for the funcs.h lib911 macros (gnu-compat/cnames.c)
+RUNTIMESRC = $(wildcard gnu-compat/runtime/*.c)
+RUNTIMEOBJ = $(patsubst gnu-compat/runtime/%.c,$(OUT)/runtime/%.o,$(RUNTIMESRC))
+CNAMESOBJ  = $(OUT)/cnames.o
+BRIDGEOBJ  = $(OUT)/softfloat_bridge.o
+ALIASOBJ   = $(OUT)/runtime_aliases.o
 
-.PHONY: all clean link
+.PHONY: all clean link inplace
 all: $(OUT)/firmware_gnu.elf
 
 $(SHIMOBJ): gnu-compat/libgcc_shim.c
@@ -54,7 +74,29 @@ $(LIBCOBJ): gnu-compat/libc_shim.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.cmd $(OUT)/syms_linker.inc
+$(OUT)/runtime/%.o: gnu-compat/runtime/%.c gnu-compat/runtime_decls.h
+	@mkdir -p $(dir $@)
+	# self-contained TU: runtime_decls.h replaces funcs.h/globals.h (the lib911
+	# macros would rewrite these function names inside their own definitions)
+	@$(CC) $(CFLAGS) -U__K10D_FUNCS_H__ -Dgnu_runtime_no_funcs -include gnu-compat/runtime_decls.h -ffunction-sections -c -o $@ $<
+
+$(CNAMESOBJ): gnu-compat/cnames.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+$(BRIDGEOBJ): gnu-compat/softfloat_bridge.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -I gnu-compat -c -o $@ $<
+
+$(ALIASOBJ): gnu-compat/runtime_aliases.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -I gnu-compat -c -o $@ $<
+
+$(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ) $(OUT)/link.cmd $(OUT)/syms_linker.inc
+	# LIBCOBJ (libc_shim.c: _strncpy) is NOT linked: the restored runtime body
+	# (copy_string_with_limit.c etc.) + cnames.c shims cover the C names the
+	# funcs.h macros need. No stock-address thunks: Andrew/Ferro veto — the GNU
+	# candidate must not jump into stock bytes; runtime = GNU-side decompiled C.
 	@echo "=== BUILD SUMMARY ==="
 	@echo "C objects:   $(shell find $(COBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(CSRC))"
 	@echo "Gen objects: $(shell find $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(GEN))"
@@ -65,15 +107,25 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(LIBCOBJ) $(OUT)/link.c
 	@n=$$(find $(COBJ) $(GENOBJ) -name '*.FAIL' | wc -l); \
 	if [ $$n -ne 0 ]; then echo "BUILD FAILED: $$((n)) object(s) did not compile; not linking"; rm -f $@; exit 1; fi
 	@# Link all objects — use a RESPONSE FILE (too many for argv)
-	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst; \
-	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst; \
-	echo "$(LIBCOBJ)" >> $(OUT)/objects.lst; \
+	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst.tmp; \
+	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst.tmp; \
+	for o in $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ); do echo "$$o" >> $(OUT)/objects.lst.tmp; done; \
+	awk '!seen[$$0]++' $(OUT)/objects.lst.tmp > $(OUT)/objects.lst; \
+	rm -f $(OUT)/objects.lst.tmp; \
 	echo "LINKING $$(wc -l < $(OUT)/objects.lst) objects..." ; \
 	{ cat $(OUT)/link.cmd; echo "@$(OUT)/objects.lst"; } > $(OUT)/ldfull.cmd; \
-	$(LD) @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
+	$(LD) --relax @$(OUT)/ldfull.cmd -o $@ 2> $(OUT)/link.err; \
 	rc=$$?; \
 	if [ $$rc -ne 0 ]; then echo "LINK FAILED (rc=$$rc):"; head -15 $(OUT)/link.err; rm -f $@; exit $$rc; else \
-	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|CRT0|ENTRY|SYSTRAP" | head -6; fi
+	echo "Linked OK. Sections:"; $(OBJDUMP) -h $@ | grep -E "\.text|\.flasher|CRT0|ENTRY|SYSTRAP" | head -8; \
+	fsz_hex=$$($(OBJDUMP) -h $@ | awk '$$2==".flasher"{print $$3}'); \
+	if [ -n "$$fsz_hex" ]; then \
+	  fsz=$$((0x$$fsz_hex)); \
+	  if [ $$fsz -gt $$((0x15b4)) ]; then \
+	    over=$$((fsz - 0x15b4)); \
+	    echo "!!! gcc RAM flasher is $$over bytes over 0x15B4 (0x$$fsz_hex): overlaps its font, user_update is BROKEN on this image"; \
+	  fi; \
+	fi; fi
 
 # Generate the ld command (section-start for every LOCATEd section + CODE base + entry)
 # absolute data symbols for k10d-gnu.lk (INCLUDEd from gnu-out/), regenerated from the fcc build's .EQU maps
@@ -89,7 +141,21 @@ $(OUT)/link.cmd: $(GEN) k10d-gnu.lk scripts/gen_link_cmd.py
 $(COBJ)/%.o: cpu/src/%.c
 	@mkdir -p $(dir $@)
 	@rm -f $@.FAIL
-	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@; touch $@.FAIL; }
+
+# RAM flasher: rename .text -> .flasher (and .rodata* -> .flasher) so the
+# linker script can pin it at 0x80000448 AT(0x10000200). gcc ignores fcc's
+# #pragma section CODE=FLASHER, so we post-process the objects. One .text per object (no per-function sections),
+# or the rename below has nothing to match.
+
+$(COBJ)/000_ram_flasher/%.o: cpu/src/000_ram_flasher/%.c
+	@mkdir -p $(dir $@)
+	@rm -f $@.FAIL
+	@$(CC) $(CFLAGS) -fno-function-sections -fno-data-sections -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@; touch $@.FAIL; }
+	@for s in .rodata .rodata.*; do \
+	  $(OBJCOPY) --rename-section $$s=.flasher $@ 2>/dev/null || true; \
+	done
+	@$(OBJCOPY) --rename-section .text=.flasher $@
 
 # Gen asm: convert FASM->gas, assemble (record failures too)
 $(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
@@ -97,6 +163,21 @@ $(GENOBJ)/%.o: cpu/gen/%.asm scripts/fasm2gas.py
 	@python3 scripts/fasm2gas.py $< $(dir $@)/$*.s
 	@rm -f $@.FAIL
 	@$(AS) -o $@ $(dir $@)/$*.s 2> $@.err || { echo "ASM FAIL $<"; head -2 $@.err; touch $@.FAIL; }
+
+# In-place image: every function back in stock's own flash layout (no relocation), the cross-layer ABI at
+# stock addresses (scripts/check_abi_pins.py must pass), stock's boot block kept. Output:
+# $(OUT)/candidate_inplace.BIN + its ELF/map. Uses the relocated link of the same objects for its pins.
+STOCK_BIN ?= /home/memorai/k10d-re/FWDC162B.BIN
+inplace: $(OUT)/firmware_gnu.elf
+	@n=$$(find $(COBJ) $(GENOBJ) -name '*.FAIL' | wc -l); \
+	if [ $$n -ne 0 ]; then echo "BUILD FAILED: $$((n)) object(s) did not compile; no in-place image"; rm -f $(OUT)/candidate_inplace.BIN; exit 1; fi
+	@python3 scripts/gen_inplace_gnu_lk.py --objdump $(OBJDUMP) --nm $(CROSS)nm --as $(AS) --objcopy $(OBJCOPY) \
+	  $(OUT)/objects.lst $(OUT)/firmware_gnu.elf $(OUT)/link.cmd $(OUT)/inplace.lk $(OUT)/ip.cmd
+	@$(LD) --relax @$(OUT)/ip.cmd -Map $(OUT)/ip.map -o $(OUT)/inplace.elf 2> $(OUT)/ip.err || { grep -v 'orphan section' $(OUT)/ip.err | head; exit 1; }
+	@python3 scripts/check_abi_pins.py --nm $(CROSS)nm $(OUT)/inplace.elf
+	@python3 scripts/check_flasher_stores.py --objdump $(OBJDUMP) --nm $(CROSS)nm --stock $(STOCK_BIN) $(OUT)/inplace.elf
+	@FR30_TOOLCHAIN=$(FR30_TOOLCHAIN) python3 scripts/gnu_inplace_pack.py $(OUT)/inplace.elf $(STOCK_BIN) $(OUT)/inplace.lk $(OUT)/candidate_inplace.BIN
+	@python3 scripts/elf_to_etr_map.py $(OUT)/inplace.elf $(OUT)/candidate_inplace.map
 
 clean:
 	rm -rf $(OUT)

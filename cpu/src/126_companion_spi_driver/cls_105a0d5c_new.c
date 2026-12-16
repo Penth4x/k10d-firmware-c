@@ -28,7 +28,7 @@ int cls_105a0d5c_new(cls_105a0d5c *param_1,int *param_2)
     *(int *)&((cls_1059e2e0 *)param_1)->field_0x1c = param_2[4];
     *(int *)&((cls_1059e2e0 *)param_1)->field_0x20 = param_2[5];
     *(int *)&((cls_1059e2e0 *)param_1)->field_0x24 = param_2[6];
-    store_value_if_valid(param_1,param_2[7]);
+    store_value_if_valid(&param_1->base_1059e2b8,param_2[7]);
     iVar1 = *(int *)(*param_2 + 8);
     (((vtbl_entry*)(iVar1))[3].fn)
               (*param_2 + 8 + (int)((vtbl_entry*)(iVar1))[3].adj,&((cls_1059e2e0 *)param_1)->field_0x8,

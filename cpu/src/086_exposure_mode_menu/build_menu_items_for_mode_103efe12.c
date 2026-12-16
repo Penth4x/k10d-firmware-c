@@ -18,9 +18,10 @@
 /* WARNING: Instruction at (ram,0x103f00ee) overlaps instruction at (ram,0x103f00ec)
     */
 
-void build_menu_items_for_mode_103efe12(int *param_1)
+void build_menu_items_for_mode_103efe12(cls_10597b5c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   uint uVar2;
   short sVar3;
@@ -110,10 +111,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
     uVar5 = 0;
     iVar6 = 0xc;
     do {
-      if ((ushort)((uint8_t *)&DAT_10597a34/*ROM*/)[uVar5] == (uVar11 & 0xff)) {
+      if ((ushort)DAT_10597a34[uVar5] == (uVar11 & 0xff)) {
         uVar12 = uVar5 & 0xff;
       }
-      if ((ushort)((uint8_t *)&DAT_10597a35/*ROM*/)[uVar5] == (uVar11 & 0xff)) {
+      if ((ushort)DAT_10597a35[uVar5] == (uVar11 & 0xff)) {
         uVar12 = uVar5 + 1 & 0xff;
       }
       iVar6 = iVar6 + -1;
@@ -136,10 +137,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
       uVar2 = 0;
       iVar6 = 0xc;
       do {
-        if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+        if (DAT_10597a34[uVar2] == uVar5) {
           uVar12 = uVar2 & 0xff;
         }
-        if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+        if (DAT_10597a35[uVar2] == uVar5) {
           uVar12 = uVar2 + 1 & 0xff;
         }
         iVar6 = iVar6 + -1;
@@ -162,10 +163,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         uVar2 = 0;
         iVar6 = 0xc;
         do {
-          if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a34[uVar2] == uVar5) {
             uVar12 = uVar2 & 0xff;
           }
-          if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a35[uVar2] == uVar5) {
             uVar12 = uVar2 + 1 & 0xff;
           }
           iVar6 = iVar6 + -1;
@@ -187,10 +188,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         uVar2 = 0;
         iVar6 = 0xc;
         do {
-          if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a34[uVar2] == uVar5) {
             uVar12 = uVar2 & 0xff;
           }
-          if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a35[uVar2] == uVar5) {
             uVar12 = uVar2 + 1 & 0xff;
           }
           iVar6 = iVar6 + -1;
@@ -215,12 +216,12 @@ void build_menu_items_for_mode_103efe12(int *param_1)
       uVar5 = 0;
       iVar6 = 0xc;
       do {
-        if (((((uint8_t *)&DAT_10597a34/*ROM*/)[uVar5] == uVar2) && (uVar12 = uVar5 & 0xff, 4 < (int)uVar5)) &&
+        if (((DAT_10597a34[uVar5] == uVar2) && (uVar12 = uVar5 & 0xff, 4 < (int)uVar5)) &&
            ((int)uVar5 < 0x12)) {
           sVar3 = sVar3 + 1;
         }
         uVar4 = uVar5 + 1;
-        if (((((uint8_t *)&DAT_10597a35/*ROM*/)[uVar5] == uVar2) && (uVar12 = uVar4 & 0xff, 4 < (int)uVar4)) &&
+        if (((DAT_10597a35[uVar5] == uVar2) && (uVar12 = uVar4 & 0xff, 4 < (int)uVar4)) &&
            ((int)uVar4 < 0x12)) {
           sVar3 = sVar3 + 1;
         }
@@ -245,10 +246,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
       uVar2 = 0;
       iVar6 = 0xc;
       do {
-        if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+        if (DAT_10597a34[uVar2] == uVar5) {
           uVar12 = uVar2 & 0xff;
         }
-        if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+        if (DAT_10597a35[uVar2] == uVar5) {
           uVar12 = uVar2 + 1 & 0xff;
         }
         iVar6 = iVar6 + -1;
@@ -266,10 +267,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
       uVar2 = 0;
       iVar6 = 0xc;
       do {
-        if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+        if (DAT_10597a34[uVar2] == uVar5) {
           uVar12 = uVar2 & 0xff;
         }
-        if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+        if (DAT_10597a35[uVar2] == uVar5) {
           uVar12 = uVar2 + 1 & 0xff;
         }
         iVar6 = iVar6 + -1;
@@ -294,12 +295,12 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         uVar5 = 0;
         iVar6 = 0xc;
         do {
-          if (((((uint8_t *)&DAT_10597a34/*ROM*/)[uVar5] == uVar2) && (uVar12 = uVar5 & 0xff, 4 < (int)uVar5))
+          if (((DAT_10597a34[uVar5] == uVar2) && (uVar12 = uVar5 & 0xff, 4 < (int)uVar5))
              && ((int)uVar5 < 0x12)) {
             sVar3 = sVar3 + 1;
           }
           uVar4 = uVar5 + 1;
-          if (((((uint8_t *)&DAT_10597a35/*ROM*/)[uVar5] == uVar2) && (uVar12 = uVar4 & 0xff, 4 < (int)uVar4))
+          if (((DAT_10597a35[uVar5] == uVar2) && (uVar12 = uVar4 & 0xff, 4 < (int)uVar4))
              && ((int)uVar4 < 0x12)) {
             sVar3 = sVar3 + 1;
           }
@@ -324,10 +325,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         frame_.uStack_130 = 0;
         iVar6 = 0xc;
         do {
-          if (((uint8_t *)&DAT_10597a34/*ROM*/)[frame_.uStack_130] == uVar5) {
+          if (DAT_10597a34[frame_.uStack_130] == uVar5) {
             uVar12 = frame_.uStack_130 & 0xff;
           }
-          if (((uint8_t *)&DAT_10597a35/*ROM*/)[frame_.uStack_130] == uVar5) {
+          if (DAT_10597a35[frame_.uStack_130] == uVar5) {
             uVar12 = frame_.uStack_130 + 1 & 0xff;
           }
           frame_.uStack_130 = frame_.uStack_130 + 2;
@@ -345,10 +346,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         uVar2 = 0;
         iVar6 = 0xc;
         do {
-          if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a34[uVar2] == uVar5) {
             uVar12 = uVar2 & 0xff;
           }
-          if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a35[uVar2] == uVar5) {
             uVar12 = uVar2 + 1 & 0xff;
           }
           iVar6 = iVar6 + -1;
@@ -372,12 +373,12 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         uVar5 = 0;
         iVar6 = 0xc;
         do {
-          if (((((uint8_t *)&DAT_10597a34/*ROM*/)[uVar5] == uVar2) && (uVar12 = uVar5 & 0xff, 4 < (int)uVar5))
+          if (((DAT_10597a34[uVar5] == uVar2) && (uVar12 = uVar5 & 0xff, 4 < (int)uVar5))
              && ((int)uVar5 < 0x12)) {
             sVar3 = sVar3 + 1;
           }
           uVar4 = uVar5 + 1;
-          if (((((uint8_t *)&DAT_10597a35/*ROM*/)[uVar5] == uVar2) && (uVar12 = uVar4 & 0xff, 4 < (int)uVar4))
+          if (((DAT_10597a35[uVar5] == uVar2) && (uVar12 = uVar4 & 0xff, 4 < (int)uVar4))
              && ((int)uVar4 < 0x12)) {
             sVar3 = sVar3 + 1;
           }
@@ -402,10 +403,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         uVar2 = 0;
         iVar6 = 0xc;
         do {
-          if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a34[uVar2] == uVar5) {
             uVar12 = uVar2 & 0xff;
           }
-          if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a35[uVar2] == uVar5) {
             uVar12 = uVar2 + 1 & 0xff;
           }
           iVar6 = iVar6 + -1;
@@ -423,10 +424,10 @@ void build_menu_items_for_mode_103efe12(int *param_1)
         uVar2 = 0;
         iVar6 = 0xc;
         do {
-          if (((uint8_t *)&DAT_10597a34/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a34[uVar2] == uVar5) {
             uVar12 = uVar2 & 0xff;
           }
-          if (((uint8_t *)&DAT_10597a35/*ROM*/)[uVar2] == uVar5) {
+          if (DAT_10597a35[uVar2] == uVar5) {
             uVar12 = uVar2 + 1 & 0xff;
           }
           iVar6 = iVar6 + -1;

@@ -19,8 +19,8 @@
 uint32_t init_object_fields_with_helpers_1046c13a(int param_1)
 
 {
-  alloc_pool_and_init_task((int *)(param_1 + 4),0x12,0x2000,4);
-  forward_three_args_to_helper_10459edc((char *)(param_1 + 0xb8),8,8);
+  alloc_pool_and_init_task((cls_105a2c1c *)((param_1 + 4)),0x12,0x2000,4);
+  forward_three_args_to_helper_10459edc((uint32_t *)(param_1 + 0xb8),8,8);
   wait_flg_obj((char *)(param_1 + 0xc0),0);
   return 1;
 }

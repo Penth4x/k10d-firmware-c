@@ -13,14 +13,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_virtual_then_call_helper_10494188(int param_1,int param_2)
+uint32_t invoke_virtual_then_call_helper_10494188(int param_1,void *param_2)
 
 {
   uintptr_t sp;
   int iStack_c;
+  int p2_ = (int)param_2;
   
-  (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[1].fn)(*(short *)(*(int *)(param_2 + 0xc) + 8) + param_2,0);
-  iStack_c = param_2;
+  (((vtbl_entry*)(*(int *)(p2_ + 0xc)))[1].fn)(*(short *)(*(int *)(p2_ + 0xc) + 8) + p2_,0);
+  iStack_c = p2_;
   forward_struct_and_second_field((int *)(param_1 + 0x18),&iStack_c);
   return 1;
 }

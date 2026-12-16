@@ -11,9 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_10599b14_new(uint32_t *param_1)
+uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   uint32_t uVar1;
   int iVar2;
   int *piVar3;
@@ -25,7 +26,7 @@ uint32_t * cls_10599b14_new(uint32_t *param_1)
     *param_1 = 0x10599b14/*ROM*/;
     param_1[5] = 0x10599b34/*ROM*/;
     piVar3 = param_1 + 6;
-    cls_105a2af8_new(piVar3);
+    cls_105a2af8_new((cls_105a2af8 *)piVar3);
     param_1[8] = 0;
     param_1[9] = 0;
     param_1[10] = 0;
@@ -42,7 +43,7 @@ uint32_t * cls_10599b14_new(uint32_t *param_1)
     param_1[0x16] = 0;
     *(uint16_t *)(param_1 + 0x17) = 0;
     *(uint16_t *)((int)param_1 + 0x5e) = 0;
-    cls_105a2af8_new(param_1 + 0x18);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x18));
     *(uint8_t *)(param_1 + 0x1a) = 0;
     *(uint8_t *)((int)param_1 + 0x69) = 0;
     *(uint16_t *)((int)param_1 + 0x6a) = 0;
@@ -68,7 +69,7 @@ uint32_t * cls_10599b14_new(uint32_t *param_1)
       param_1[0xb] = *(uint32_t *)(iVar2 + 4);
     }
     wait_flg_obj(param_1 + 0x18,2);
-    alloc_pool_and_init_task(param_1 + 1,0x10,0x1000,4);
+    alloc_pool_and_init_task((cls_105a2c1c *)(param_1 + 1),0x10,0x1000,4);
   }
   return param_1;
 }

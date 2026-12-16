@@ -13,7 +13,7 @@ int retry_virtual_call_until_success_1036f0fe(int param_1,int param_2,uint32_t p
   int iVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_24 [4];
+  uint32_t auStack_24[1];
   
   piVar3 = (int *)auStack_24;
   iVar2 = 0;

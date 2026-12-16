@@ -22,7 +22,7 @@ void call_render_callback_with_lock(int param_1,uint32_t param_2,uint32_t param_
 {
   uintptr_t sp;
   uint32_t *puVar1;
-  uint8_t auStack_20 [4];
+  uint32_t auStack_20[1];
   
   puVar1 = (uint32_t *)auStack_20;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x1ac));

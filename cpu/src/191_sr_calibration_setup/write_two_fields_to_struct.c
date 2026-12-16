@@ -13,9 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_fields_to_struct(uint8_t *obj,uint32_t word_val,uint16_t half_val)
+void write_two_fields_to_struct(cls_105b3ee0 *_self_p1,uint32_t word_val,uint16_t half_val)
 
 {
+  uint8_t *obj = (uint8_t *)(void *)_self_p1;
   /* sth r6,@(r13,r4): store 16-bit half_val at byte offset 0x24 */
   *(uint16_t *)(obj + 0x24) = half_val;
   /* st r5,@(r13,r4) in ret:d delay slot: store 32-bit word_val at byte offset 0x30 */

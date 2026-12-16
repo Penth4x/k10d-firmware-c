@@ -31,7 +31,7 @@ uint32_t fetch_and_scan_buffer_segments(int param_1,uint *param_2)
   int *piVar7;
   /* stock frame offsets 0x4c..0x20: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_4c[4];
+    uint32_t auStack_4c[1];
     uint uStack_48;
     uint uStack_44;
     uint uStack_40;

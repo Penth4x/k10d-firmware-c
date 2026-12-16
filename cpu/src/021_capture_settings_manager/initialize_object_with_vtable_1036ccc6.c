@@ -34,10 +34,10 @@ cls_10557d80 * initialize_object_with_vtable_1036ccc6(cls_10557d80 *param_1)
   param_1->field_0x15 = 0;
   param_1->field_0x244 = 0;
   param_1->field_0x248 = 0;
-  iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
+  iVar1 = query_state_and_flag_range(&param_1->base_10557c88,(uint32_t *)0x0);
   if (iVar1 == 0) {
     uStack_c = 0;
-    iVar1 = dispatch_event_and_return_offset(param_1,&uStack_c,0xffffffff);
+    iVar1 = dispatch_event_and_return_offset(&param_1->base_10557c88,&uStack_c,0xffffffff);
     if (iVar1 == 1) {
       dispatch_event_with_buffer_lock(param_1,0,&param_1->field_0x1c);
       uVar2 = get_setting_0x71_with_refresh((int *)0x800158d4/*SDRAM*/);

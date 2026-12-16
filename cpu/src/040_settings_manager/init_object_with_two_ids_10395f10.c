@@ -11,7 +11,7 @@ void init_object_with_two_ids_10395f10(void *param_1)
 {
   uintptr_t sp;
   uint32_t *puVar1;
-  uint8_t auStack_10 [8];
+  uint32_t auStack_10[2];
   
   puVar1 = (uint32_t *)auStack_10;
   invoke_virtual_slot2_on_four_objects_10394478();

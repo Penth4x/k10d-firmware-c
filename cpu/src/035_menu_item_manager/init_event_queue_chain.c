@@ -27,10 +27,10 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
   void *child_0x3140006;
   uint32_t child_0x3140007;
   void *child_0x3140009;
-  uint32_t child_0x314000b;
+  void *child_0x314000b;
   uint32_t child_0x3140008;
   void *child_0x314000a;
-  uint32_t child_0x314000c;
+  void *child_0x314000c;
   void *link_size_lo;
   void *link_size_hi;
 
@@ -50,19 +50,19 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
   child_0x3140009 = app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x3140009, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)child_0x3140007, 0x1e0, 1);
 
-  child_0x314000b = (uint32_t)app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000b, (void *)0x50, (void *)0x120);
+  child_0x314000b = app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000b, (void *)0x50, (void *)0x120);
   child_0x3140008 = (uint32_t)app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x3140008, (void *)0x50, (void *)0x150);
   child_0x314000a = app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000a, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)child_0x3140008, 0x1e0, 1);
 
   link_size_hi = (void *)0x150;
   link_size_lo = (void *)0x50;
-  child_0x314000c = (uint32_t)app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000c, (void *)(uint32_t)match_key, (void *)(uint32_t)match_val);
+  child_0x314000c = app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000c, (void *)(uint32_t)match_key, (void *)(uint32_t)match_val);
 
   write_field_at_offset_0x48(child_0x3140009, child_0x3140007);
   write_field_at_offset_0x48(child_0x314000a, child_0x3140008);
-  invoke_virtual_then_call_helper_10494188((int)child_0x3140009, (int)child_0x314000b);
-  invoke_virtual_then_call_helper_10494188((int)child_0x314000a, (int)child_0x314000c);
+  invoke_virtual_then_call_helper_10494188((int)child_0x3140009, child_0x314000b);
+  invoke_virtual_then_call_helper_10494188((int)child_0x314000a, child_0x314000c);
 
   iterate_and_remove_list_entry(parent_node, child_0x3140001, link_size_lo, link_size_hi);
   iterate_and_remove_list_entry(parent_node, child_0x3140002, link_size_lo, link_size_hi);

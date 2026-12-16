@@ -23,10 +23,7 @@ void FUN_104b5d02(int param_1)
       if ((cVar1 == '/') && (uVar2 < 2)) {
         uVar2 = uVar2 + 1;
       }
-      else if (uVar2 < 2) {
-        uVar2 = 0;
-      }
-      else if ((cVar1 == '\n') || (cVar1 == '\r')) {
+      else if ((uVar2 < 2) || ((cVar1 == '\n') || (cVar1 == '\r'))) {
         uVar2 = 0;
       }
       else {

@@ -14,7 +14,7 @@ void dispatch_event_handler(void *param_1,void *param_2)
   int *piVar3;
   int iVar4;
   int *piVar5;
-  short *psVar6;
+  vtbl_entry *psVar6;
   
   *(void **)((int)param_1 + 0x70) = param_2;
   iVar4 = 0;
@@ -28,9 +28,9 @@ void dispatch_event_handler(void *param_1,void *param_2)
         iVar2 = (int)*(short *)(iVar4 + 0x105aa748/*ROM*/) + (int)param_1;
         pcVar1 = *(code **)(iVar4 + 0x105aa74c/*ROM*/);
         if (-1 < *(short *)(iVar4 + 0x105aa74a/*ROM*/)) {
-          psVar6 = (short *)(*(int *)((short)pcVar1 + iVar2) + *(short *)(iVar4 + 0x105aa74a/*ROM*/) * 8);
-          iVar2 = *psVar6 + iVar2;
-          pcVar1 = *(code **)(psVar6 + 2);
+          psVar6 = (vtbl_entry *)(*(int *)((short)(intptr_t)pcVar1 + iVar2) + *(short *)(iVar4 + 0x105aa74a/*ROM*/) * 8);
+          iVar2 = psVar6->adj + iVar2;
+          pcVar1 = (code *)psVar6->fn;
         }
         (*pcVar1)(iVar2);
         piVar3 = *(int **)(*(int *)((int)param_1 + 0x70) + 8);

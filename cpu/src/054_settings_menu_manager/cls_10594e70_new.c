@@ -11,10 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_10594e70_new(uint32_t *param_1,uint32_t param_2,void *r6_in,void *r7_in)
+int cls_10594e70_new(cls_10594e70 *_self_p1,uint32_t param_2,void *r6_in,void *r7_in)
 
 {
-  uint32_t extraout_r5;
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x3c), param_1 != (uint32_t *)0x0)) {
@@ -37,7 +37,7 @@ int cls_10594e70_new(uint32_t *param_1,uint32_t param_2,void *r6_in,void *r7_in)
     *(uint8_t *)((int)param_1 + 0x3a) = 0;
     (((vtbl_entry*)(param_1[4]))[2].fn)((int)((vtbl_entry*)(param_1[4]))[2].adj + (int)param_1);
     (((vtbl_entry*)(param_1[4]))[3].fn)((int)((vtbl_entry*)(param_1[4]))[3].adj + (int)param_1);
-    instantiate_and_link_object_graph_103b9626(param_1,extraout_r5,r6_in,r7_in);
+    instantiate_and_link_object_graph_103b9626(param_1,0,r6_in,r7_in);
   }
   return (int)param_1;
 }

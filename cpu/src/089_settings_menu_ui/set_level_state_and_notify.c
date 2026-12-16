@@ -20,9 +20,10 @@
 /* WARNING: Instruction at (ram,0x103f9312) overlaps instruction at (ram,0x103f9310)
     */
 
-void set_level_state_and_notify(int *param_1,int param_2)
+void set_level_state_and_notify(cls_10597d1c *_self_p1,int param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   
   if ((param_2 < 0xc) && (*(char *)((int)param_1 + 0x23) != '\x01')) {

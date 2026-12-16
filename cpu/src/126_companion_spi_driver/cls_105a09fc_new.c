@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105a09fc_new(cls_105a09fc *param_1,uint32_t *param_2)
+void * cls_105a09fc_new(cls_105a09fc *param_1,uint32_t *param_2)
 
 {
   uint32_t uVar1;
@@ -46,11 +46,11 @@ int cls_105a09fc_new(cls_105a09fc *param_1,uint32_t *param_2)
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x5c = param_2[0x13];
     ((cls_1059e2e0 *)param_1)->field52_0x4c = iVar2 << 1;
     *(int *)&((cls_1059e2e0 *)param_1)->field_0x50 = iVar2 << 2;
-    store_value_if_valid(param_1,param_2[0x10]);
+    store_value_if_valid(&param_1->base_1059e2b8,param_2[0x10]);
     iVar2 = *(int *)(*(int *)&((cls_1059e2e0 *)param_1)->field_0x5c + 8);
     (((vtbl_entry*)(iVar2))[3].fn)
               (*(int *)&((cls_1059e2e0 *)param_1)->field_0x5c + 8 + (int)((vtbl_entry*)(iVar2))[3].adj,
                &((cls_1059e2e0 *)param_1)->field_0x8,param_2[0x11]);
   }
-  return (int)(cls_1059e2e0 *)param_1;
+  return (void *)(cls_1059e2e0 *)param_1;
 }

@@ -27,7 +27,7 @@ uint32_t write_buffer_in_chunks_1053b988(int param_1,uint *param_2)
   int *piVar7;
   /* stock frame offsets 0x58..0x20: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_58[4];
+    uint32_t auStack_58[1];
     uint uStack_54;
     uint uStack_50;
     uint uStack_4c;

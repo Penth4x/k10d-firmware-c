@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_or_create_singleton_object_103da4b4(void)
+void * get_or_create_singleton_object_103da4b4(void)
 
 {
   if (iRam8001c2ec == 0) {
@@ -14,5 +14,5 @@ uint32_t get_or_create_singleton_object_103da4b4(void)
     cls_10596690_new((cls_10596690 *)0x8001c2c8/*SDRAM*/,__frv_reg_unset(5),(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     prepend_to_singly_linked_list((void *)0x8000f830/*SDRAM*/);
   }
-  return 0x8001c2c8/*SDRAM*/;
+  return (void *)0x8001c2c8/*SDRAM*/;
 }

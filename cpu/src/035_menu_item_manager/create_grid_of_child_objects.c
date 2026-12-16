@@ -24,7 +24,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   void *pvVar2;
   void *pvVar3;
   int iVar4;
-  uint32_t uVar5;
+  void *uVar5;
   void *pvVar6;
   void *pvVar7;
   void *pvVar8;
@@ -131,8 +131,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     iVar20 = 0x30d0012;
     frame_.puStack_2e4 = puVar18;
     do {
-      uVar5 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20),(void *)(0),(void *)(0)));
-      *(uint32_t *)(frame_.puStack_2e4 + -0x200) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20),(void *)(0),(void *)(0));
+      *(uint32_t *)(frame_.puStack_2e4 + -0x200) = (uintptr_t)uVar5;
       frame_.puStack_2e4 = frame_.puStack_2e4 + 4;
       iVar16 = iVar16 + 1;
       iVar20 = iVar20 + 1;
@@ -154,8 +154,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     iVar20 = 0x30d0022;
     frame_.puStack_2a8 = puVar18;
     do {
-      uVar5 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20),(void *)(0),(void *)(0)));
-      *(uint32_t *)(frame_.puStack_2a8 + -0x1c0) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20),(void *)(0),(void *)(0));
+      *(uint32_t *)(frame_.puStack_2a8 + -0x1c0) = (uintptr_t)uVar5;
       frame_.puStack_2a8 = frame_.puStack_2a8 + 4;
       iVar16 = iVar16 + 1;
       iVar20 = iVar20 + 1;
@@ -175,8 +175,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     iVar20 = 0x30d0032;
     frame_.puStack_2b0 = puVar18;
     do {
-      uVar5 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20), (char *)(param_1->field_0x88 + param_1->field_0x90 * (iVar16 % (int)param_1->field_0xa4) & 0xffff), (char *)(param_1->field_0x8c + param_1->field_0x94 * (iVar16 / (int)param_1->field_0xa4) & 0xffff)));
-      *(uint32_t *)(frame_.puStack_2b0 + -0x180) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20), (char *)(param_1->field_0x88 + param_1->field_0x90 * (iVar16 % (int)param_1->field_0xa4) & 0xffff), (char *)(param_1->field_0x8c + param_1->field_0x94 * (iVar16 / (int)param_1->field_0xa4) & 0xffff));
+      *(uint32_t *)(frame_.puStack_2b0 + -0x180) = (uintptr_t)uVar5;
       frame_.puStack_2b0 = frame_.puStack_2b0 + 4;
       iVar16 = iVar16 + 1;
       iVar20 = iVar20 + 1;
@@ -187,8 +187,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     iVar20 = 0x30d0042;
     puVar19 = puVar18;
     do {
-      uVar5 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20),(void *)(0),(void *)(0)));
-      *(uint32_t *)(puVar19 + -0x140) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar20),(void *)(0),(void *)(0));
+      *(uint32_t *)(puVar19 + -0x140) = (uintptr_t)uVar5;
       iVar20 = iVar20 + 1;
       iVar16 = iVar16 + 1;
       puVar19 = puVar19 + 4;
@@ -214,8 +214,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     frame_.iStack_2c8 = 0x30d0052;
     frame_.puStack_2e0 = puVar18;
     do {
-      uVar5 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2c8), (char *)(param_1->field_0x90 * (frame_.iStack_2b8 % (int)param_1->field_0xa4) + iVar20 + (iVar16 - iVar21) / 2 + -0x18 & 0xffff), (char *)(param_1->field_0x94 * (frame_.iStack_2b8 / (int)param_1->field_0xa4) + iVar1 + (iVar4 - iVar22) / 2 + -0x18 & 0xffff)));
-      *(uint32_t *)(frame_.puStack_2e0 + -0x100) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2c8), (char *)(param_1->field_0x90 * (frame_.iStack_2b8 % (int)param_1->field_0xa4) + iVar20 + (iVar16 - iVar21) / 2 + -0x18 & 0xffff), (char *)(param_1->field_0x94 * (frame_.iStack_2b8 / (int)param_1->field_0xa4) + iVar1 + (iVar4 - iVar22) / 2 + -0x18 & 0xffff));
+      *(uint32_t *)(frame_.puStack_2e0 + -0x100) = (uintptr_t)uVar5;
       frame_.iStack_2b8 = frame_.iStack_2b8 + 1;
       frame_.iStack_2c8 = frame_.iStack_2c8 + 1;
       frame_.puStack_2e0 = frame_.puStack_2e0 + 4;
@@ -226,8 +226,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     frame_.iStack_2d8 = 0x30d0062;
     puVar19 = puVar18;
     do {
-      uVar5 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2d8),(void *)(0),(void *)(0)));
-      *(uint32_t *)(puVar19 + -0xc0) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2d8),(void *)(0),(void *)(0));
+      *(uint32_t *)(puVar19 + -0xc0) = (uintptr_t)uVar5;
       puVar19 = puVar19 + 4;
       frame_.iStack_2c0 = frame_.iStack_2c0 + 1;
       frame_.iStack_2d8 = frame_.iStack_2d8 + 1;
@@ -247,8 +247,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     frame_.iStack_2c4 = 0x30d0072;
     frame_.puStack_2dc = puVar18;
     do {
-      uVar5 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2c4),(void *)(0),(void *)(0)));
-      *(uint32_t *)(frame_.puStack_2dc + -0x80) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2c4),(void *)(0),(void *)(0));
+      *(uint32_t *)(frame_.puStack_2dc + -0x80) = (uintptr_t)uVar5;
       frame_.iStack_29c = frame_.iStack_29c + 1;
       frame_.iStack_2c4 = frame_.iStack_2c4 + 1;
       frame_.puStack_2dc = frame_.puStack_2dc + 4;
@@ -268,8 +268,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     frame_.iStack_2d4 = 0x30d0082;
     frame_.puStack_2cc = puVar18;
     do {
-      uVar5 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2d4), (char *)(param_1->field_0x88 + param_1->field_0x90 * (frame_.iStack_2f4 % (int)param_1->field_0xa4) & 0xffff), (char *)(param_1->field_0x8c + param_1->field_0x94 * (frame_.iStack_2f4 / (int)param_1->field_0xa4) & 0xffff)));
-      *(uint32_t *)(frame_.puStack_2cc + -0x40) = uVar5;
+      uVar5 = app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_2d4), (char *)(param_1->field_0x88 + param_1->field_0x90 * (frame_.iStack_2f4 % (int)param_1->field_0xa4) & 0xffff), (char *)(param_1->field_0x8c + param_1->field_0x94 * (frame_.iStack_2f4 / (int)param_1->field_0xa4) & 0xffff));
+      *(uint32_t *)(frame_.puStack_2cc + -0x40) = (uintptr_t)uVar5;
       call_helper_and_set_flag_104cf6c8((int *)(uVar5),(uint16_t)(8));
       frame_.iStack_2f4 = frame_.iStack_2f4 + 1;
       frame_.iStack_2d4 = frame_.iStack_2d4 + 1;
@@ -284,7 +284,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d0097,(void *)0x68,(void *)0x198);
   pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d0098,(void *)0x1a0,(void *)0x198);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d0099,(void *)0x1e8,(void *)0x198);
-  puVar19 = (uint8_t *)&DAT_00000200;
+  puVar19 = (uint8_t *)0x200;
   pvVar15 = (void *)0x198;
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x30d009a,(void *)0x200,(void *)0x198);
   iterate_and_remove_list_entry(pvVar2,pvVar3,puVar19,pvVar15);
@@ -293,8 +293,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   if (0 < (int)param_1->field_0xa8) {
     do {
       iVar20 = *(int *)(puVar19 + -0x40);
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar19 + -0x1c0),iVar20);
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar19 + -0x80),iVar20);
+      invoke_virtual_then_call_helper_10494188(*(int *)(puVar19 + -0x1c0), (void *)(iVar20));
+      invoke_virtual_then_call_helper_10494188(*(int *)(puVar19 + -0x80), (void *)(iVar20));
       iVar16 = iVar16 + 1;
       puVar19 = puVar19 + 4;
     } while (iVar16 < (int)param_1->field_0xa8);

@@ -14,10 +14,7 @@ uint32_t check_range_overlap(void *param_1,uint param_2,int param_3)
   
   uVar2 = get_or_init_vtable_slot2((int *)(uint32_t)param_1);
   uVar1 = 0;
-  if (uVar2 < param_2) {
-    uVar1 = 8;
-  }
-  else if (uVar2 < param_3 + param_2) {
+  if ((uVar2 < param_2) || (uVar2 < param_3 + param_2)) {
     uVar1 = 8;
   }
   return uVar1;

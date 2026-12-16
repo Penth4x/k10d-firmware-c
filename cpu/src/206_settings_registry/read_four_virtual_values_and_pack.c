@@ -27,10 +27,11 @@ void read_four_virtual_values_and_pack(int param_1,int param_2)
   uint16_t uVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t *puVar7;
-  uint8_t auStack_28 [4];
+  uint16_t *puVar7_h;
+  uint32_t auStack_28[1];
   
-  puVar7 = auStack_28;
+  
+  puVar7_h = (uint16_t *)auStack_28;
   uVar1 = *(uint32_t *)(param_1 + 0x50);
   iVar6 = **(int **)(param_1 + 0x18);
   uVar2 = (((vtbl_entry*)(iVar6))[2].fn)
@@ -44,8 +45,8 @@ void read_four_virtual_values_and_pack(int param_1,int param_2)
   iVar6 = **(int **)(param_1 + 0x18);
   uVar5 = (((vtbl_entry*)(iVar6))[2].fn)
                     ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar6))[2].adj,8);
-  *(uint16_t *)(puVar7 + 2) = uVar5;
-  iVar6 = compute_exposure_value_from_table(uVar1,uVar2 & 0xff,uVar3 & 0xff,uVar4 & 0xff,*(short *)(puVar7 + 2));
+  puVar7_h[1] = uVar5;
+  iVar6 = compute_exposure_value_from_table(uVar1,uVar2 & 0xff,uVar3 & 0xff,uVar4 & 0xff,((int16_t *)puVar7_h)[1]);
   write_to_dynamic_array(param_2,0,iVar6);
   return;
 }

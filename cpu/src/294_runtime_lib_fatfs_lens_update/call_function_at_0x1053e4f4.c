@@ -11,6 +11,6 @@ uint32_t call_function_at_0x1053e4f4(void)
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_1053e4f4();
+  uVar1 = find_and_activate_lens_fw_entry();
   return uVar1;
 }

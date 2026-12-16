@@ -25,11 +25,7 @@ void dispatch_state_to_virtual_slot(int param_1,void *param_2)
   short sVar1;
   
   sVar1 = *(short *)(*(int *)((int)param_2 + 0x20) + 0xa0 + *(int *)((int)param_2 + 0x24) * 2);
-  if (sVar1 == 0) {
-    (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,1,0,0);
-  }
-  else if (sVar1 == 1) {
+  if (sVar1 == 1) {
     (((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].fn)
               ((int)((vtbl_entry*)(*(int *)((int)param_2 + 0x8d4)))[32].adj + (int)param_2,1,0,0,0);
   }

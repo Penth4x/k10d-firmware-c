@@ -25,16 +25,16 @@ bool load_firmware_update_file_1046a2b4(void *param_1,int param_2,int param_3)
   int iVar5;
   int iVar6;
   uintptr_t sp;
-  uint8_t *puVar7;
+  uint16_t *puVar7_h;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2c[4];
+    uint32_t auStack_2c[1];
     uint8_t pad_0_[19];
     bool bStack_15;
     uint8_t pad_1_[4];
     uint32_t auStack_10[2];
   } frame_;
-  puVar7 = frame_.auStack_2c;
+  puVar7_h = (uint16_t *)frame_.auStack_2c;
   frame_.auStack_10[0] = 0;
   (*(int *)&frame_.auStack_10[1]) = 0;
   frame_.bStack_15 = false;
@@ -67,8 +67,8 @@ LAB_1046a310:
     sr_state_machine(*(int *)((int)param_1 + 0x24c),_DAT_800042c8/*SDRAM*/,_DAT_800042c4/*SDRAM*/);
     display_output_enable(*(uint32_t *)((int)param_1 + 0x24c));
     uVar3 = _DAT_800042d0/*SDRAM*/ + 1;
-    *(uint16_t *)(puVar7 + 2) = 7;
-    forward_params_to_helper_1046a5be(param_1,0,(uint)uVar3,(void*)(&DAT_105a8524/*ROM*/),*(uint16_t *)(puVar7 + 2));
+    puVar7_h[1] = 7;
+    forward_params_to_helper_1046a5be(param_1,0,(uint)uVar3,(void*)(&DAT_105a8524/*ROM*/),puVar7_h[1]);
     iVar6 = **(int **)((int)param_1 + 0x248);
     iVar1 = (((vtbl_entry*)(iVar6))[7].fn)
                       ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar6))[7].adj,

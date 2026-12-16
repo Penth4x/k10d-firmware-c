@@ -44,5 +44,5 @@ uint32_t map_key_code_to_event_id(void *param_1,uint param_2)
     uVar4 = uVar2 + 3 & 0xff;
   }
   register_menu_item_by_index_103bd0e0(param_1,uVar4);
-  return auStack_24[uVar4];
+  return (uVar4 < 7) ? auStack_24[uVar4] : 0;
 }

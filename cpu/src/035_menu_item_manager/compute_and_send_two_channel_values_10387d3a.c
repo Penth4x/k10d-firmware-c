@@ -21,7 +21,7 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
 
 {
   short this_adj;
-  short *vtbl_b;
+  vtbl_entry *vtbl_b;
   int tmp_val;
   int tmp_val2;
   uint32_t second_word;
@@ -30,8 +30,8 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
   uint8_t payload_buf[8];
   uint32_t buf_a[2];
   uint32_t buf_b[2];
-  uint8_t buf_a2[8];
-  uint8_t buf_b2[4];
+  uint32_t buf_a2[2];
+  uint32_t buf_b2[2];
   uint32_t pair_buf[9];
   int obj_a_ptr;
   int obj_b_ptr;
@@ -58,8 +58,8 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
       ((vtbl_entry *)(*(int *)(obj_a_ptr + 0xc)))[3].adj + obj_a_ptr);
 
   /* vtable entry[3] on obj_b (via offset 0x18): fill buf_b2 */
-  vtbl_b = (short *)(*(int *)(obj_b_ptr + 0xc) + offset_0x18);
-  (**(code **)(vtbl_b + 2))(buf_b2, *vtbl_b + obj_b_ptr);
+  vtbl_b = (vtbl_entry *)(*(int *)(obj_b_ptr + 0xc) + offset_0x18);
+  (vtbl_b->fn)(buf_b2, vtbl_b->adj + obj_b_ptr);
 
   tmp_val = return_first_word_1045c514(buf_b);
   tmp_val2 = return_first_word_1045c514(buf_a);
@@ -70,28 +70,22 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
   second_word = get_second_word_of_struct(buf_b2);
   alloc_two_word_pair_1045bc2e(&pair_buf[3], 0x260 - tmp_val, second_word);
 
-  /* Copy pair_buf[0..1] into payload_buf, dispatch vtable entry[2] on obj_a */
+  /* Copy pair_buf[1..2] into payload_buf, dispatch vtable entry[2] on obj_a */
   {
     int vtbl_a = *(int *)(obj_a_ptr + 0xc);
     this_adj = *(short *)(vtbl_a + 0x10);
-    copy_idx = 8;
-    do {
-      copy_idx -= 4;
-      *(uint32_t *)(payload_buf + copy_idx) = *(uint32_t *)((int)pair_buf + copy_idx);
-    } while (copy_idx != 0);
+    *(uint32_t *)(payload_buf + 4) = pair_buf[2];
+    *(uint32_t *)(payload_buf + 0) = pair_buf[1];
     (((vtbl_entry *)(vtbl_a))[2].fn)(obj_a_ptr + this_adj, payload_buf);
     free_heap_block_if_flagged_1045bc54(payload_buf, 2);
   }
 
-  /* Copy pair_buf[2..3] into payload_buf, dispatch vtable entry[2] on obj_b */
+  /* Copy pair_buf[3..4] into payload_buf, dispatch vtable entry[2] on obj_b */
   {
     int vtbl_b2 = *(int *)(obj_b_ptr + 0xc);
     this_adj = *(short *)(vtbl_b2 + 0x10);
-    copy_idx_b = 8;
-    do {
-      copy_idx_b -= 4;
-      *(uint32_t *)(payload_buf + copy_idx_b) = *(uint32_t *)((int)pair_buf + copy_idx_b + 8);
-    } while (copy_idx_b != 0);
+    *(uint32_t *)(payload_buf + 4) = pair_buf[4];
+    *(uint32_t *)(payload_buf + 0) = pair_buf[3];
     (((vtbl_entry *)(vtbl_b2))[2].fn)(this_adj + obj_b_ptr, payload_buf);
     free_heap_block_if_flagged_1045bc54(payload_buf, 2);
   }

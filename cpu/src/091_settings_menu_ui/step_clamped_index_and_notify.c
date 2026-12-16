@@ -37,17 +37,12 @@ void step_clamped_index_and_notify(void *param_1,int param_2,uint param_3)
     }
     else {
       iVar5 = param_2 * iVar5 + iVar1;
-      if ((iVar1 == 0x4b) && (0 < param_2)) {
+      if (((iVar1 == 0x4b) && (0 < param_2)) ||
+          ((0x4b < iVar5) && !((iVar1 == 0) && (param_2 < 0)))) {
         iVar5 = 0x4b;
       }
-      else if ((iVar1 == 0) && (param_2 < 0)) {
+      else if (((iVar1 == 0) && (param_2 < 0)) || (iVar5 < 0)) {
         iVar5 = 0;
-      }
-      else if (iVar5 < 0) {
-        iVar5 = 0;
-      }
-      else if (0x4b < iVar5) {
-        iVar5 = 0x4b;
       }
     }
     *(uint8_t *)((int)param_1 + 0x5b) = *(uint8_t *)((int)param_1 + iVar5 + 0x5d);
@@ -60,17 +55,12 @@ void step_clamped_index_and_notify(void *param_1,int param_2,uint param_3)
     }
     else {
       iVar5 = param_2 * iVar5 + iVar1;
-      if ((iVar1 == 0xf) && (0 < param_2)) {
+      if (((iVar1 == 0xf) && (0 < param_2)) ||
+          ((0xf < iVar5) && !((iVar1 == 0) && (param_2 < 0)))) {
         iVar5 = 0xf;
       }
-      else if ((iVar1 == 0) && (param_2 < 0)) {
+      else if (((iVar1 == 0) && (param_2 < 0)) || (iVar5 < 0)) {
         iVar5 = 0;
-      }
-      else if (iVar5 < 0) {
-        iVar5 = 0;
-      }
-      else if (0xf < iVar5) {
-        iVar5 = 0xf;
       }
     }
     *(uint8_t *)((int)param_1 + 0x5b) = *(uint8_t *)((int)param_1 + iVar5 + 0xa9);

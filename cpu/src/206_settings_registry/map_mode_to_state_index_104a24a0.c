@@ -13,9 +13,9 @@ void map_mode_to_state_index_104a24a0(int param_1,int param_2)
   uint16_t uVar2;
   
   /* stock passes the member's VALUE: ld @(0xc,r9),r4 / ld @(0x14,r9),r4 in each call's delay slot */
-  iVar1 = invoke_virtual_slot_two_1045ffda((char *)*(int *)(param_1 + 0xc));
+  iVar1 = invoke_virtual_slot_two_1045ffda((int *)*(int *)(param_1 + 0xc));
   if (((iVar1 == 0) || (iVar1 == 1)) || (uVar2 = 0, iVar1 == 2)) {
-    iVar1 = get_AEB_XVD((char *)*(int *)(param_1 + 0x14));
+    iVar1 = get_AEB_XVD((int *)*(int *)(param_1 + 0x14));
     if (iVar1 == 5) {
       uVar2 = 2;
     }

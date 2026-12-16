@@ -34,7 +34,7 @@ int process_sensor_readout_status(int param_1)
   uint32_t *puVar7;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_30[8];
+    uint32_t auStack_30[2];
     uint8_t pad_0_[28];
     uint uStack_c;
   } frame_;

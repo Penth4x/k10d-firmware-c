@@ -15,10 +15,10 @@ cls_105b7ee0 * cls_105d70f0_new(cls_105d70f0 *param_1)
 
 {
   if ((param_1 != (cls_105d70f0 *)0x0) ||
-     (param_1 = (cls_105d70f0 *)heap_alloc((void *)8), (cls_105b7ee0 *)param_1 != (cls_105b7ee0 *)0x0)) {
-    cls_105b7ee0_new((cls_105b7ee0 *)param_1);
-    ((cls_105b7ee0 *)param_1)->field_0x0 = 0x105d70f0/*ROM*/;
-    ((cls_105b7ee0 *)param_1)->field1_0x4 = 0;
+     (param_1 = (cls_105d70f0 *)heap_alloc((void *)8), param_1 != (cls_105d70f0 *)0x0)) {
+    cls_105b7ee0_new(&param_1->base_105b7ee0);
+    param_1->field_0x0 = 0x105d70f0/*ROM*/;
+    param_1->field_0x4 = 0;
   }
-  return (cls_105b7ee0 *)param_1;
+  return (param_1 != (cls_105d70f0 *)0x0) ? &param_1->base_105b7ee0 : (cls_105b7ee0 *)0x0;
 }

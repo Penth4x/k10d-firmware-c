@@ -21,7 +21,7 @@ uint32_t * cls_105ab47c_new(uint32_t *param_1)
     *param_1 = 0x105ab47c/*ROM*/;
     param_1[1] = 0x105ab4cc/*ROM*/;
     param_1[2] = 0;
-    cls_105a2be0_new((char *)(param_1 + 3));
+    cls_105a2be0_new((cls_105a2be0 *)((param_1 + 3)));
   }
   return param_1;
 }

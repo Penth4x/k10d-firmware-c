@@ -25,23 +25,25 @@ void run_infinite_event_loop(int param_1)
   void *pvVar3;
   uintptr_t sp;
   uint8_t *puVar4;
+  uint16_t *puVar4_h;
   /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_84[12];
+    uint32_t auStack_84[3];
     uint8_t pad_0_[28];
     void* pvStack_5c;
     uint8_t auStack_58[80];
   } frame_;
-  puVar4 = frame_.auStack_84;
+  puVar4 = (uint8_t *)frame_.auStack_84;
+  puVar4_h = (uint16_t *)frame_.auStack_84;
   eventflag_wai_flg((uint32_t *)(param_1 + 0x4c),1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg((uint32_t *)(param_1 + 0x4c),1);
   dispatch_seven_subroutines(param_1);
   allocate_display_buffers_and_enable(param_1);
   trigger_sr_cal_transfer_1047142a(param_1);
-  *(uint16_t *)(puVar4 + 2) = 6;
-  *(uint16_t *)(puVar4 + 6) = 0xff;
+  puVar4_h[1] = 6;
+  puVar4_h[3] = 0xff;
   puVar4[0xb] = 0;
-  dispatch_actuator_drive_command((int)(param_1),(uint32_t)(1),(uint32_t)(2),(byte *)(0x105a9b30/*ROM*/),(uint16_t)(*(uint16_t *)(puVar4 + 2)),(uint16_t)(*(uint16_t *)(puVar4 + 6)), (char)(puVar4[0xb]));
+  dispatch_actuator_drive_command((int)(param_1),(uint32_t)(1),(uint32_t)(2),(byte *)(0x105a9b30/*ROM*/),(uint16_t)(puVar4_h[1]),(uint16_t)(puVar4_h[3]), (char)(puVar4[0xb]));
   dispatch_on_flag_with_context(param_1,1);
   pvVar3 = (void *)0x105a9b58/*ROM*/;
   frame_.pvStack_5c = (void *)0x105a9b58/*ROM*/;
@@ -49,12 +51,12 @@ void run_infinite_event_loop(int param_1)
     pvVar1 = (void *)poll_and_store_value_at_offset_0x44(param_1);
     trigger_sr_cal_transfer_1047142a(param_1);
     format_string_to_buffer_10545140(frame_.auStack_58,(char *)0x105a9b44/*ROM*/,pvVar1,pvVar3);
-    *(uint16_t *)(puVar4 + 2) = 6;
-    *(uint16_t *)(puVar4 + 6) = 0xff;
+    puVar4_h[1] = 6;
+    puVar4_h[3] = 0xff;
     puVar4[0xb] = 0;
-    dispatch_actuator_drive_command(param_1,3,2,frame_.auStack_58,*(uint16_t *)(puVar4 + 2),*(uint16_t *)(puVar4 + 6), puVar4[0xb]);
+    dispatch_actuator_drive_command(param_1,3,2,frame_.auStack_58,puVar4_h[1],puVar4_h[3], puVar4[0xb]);
     release_struct_fields_10466d8a(*(void **)(param_1 + 0x1c));
-    dispatch_timer_callback((int)(param_1),(uint8_t)(pvVar1));
+    dispatch_timer_callback((int)(param_1),(uint8_t)(uintptr_t)(pvVar1));
     release_three_sub_objects(*(uint32_t *)(param_1 + 0x1c));
     iVar2 = check_mode_in_valid_set(param_1,pvVar1);
     if (iVar2 != 0) {
@@ -70,10 +72,10 @@ void run_infinite_event_loop(int param_1)
     }
     release_three_sub_objects(*(uint32_t *)(param_1 + 0x1c));
     release_object_at_offset_0x24_104717e6(param_1);
-    *(uint16_t *)(puVar4 + 2) = 6;
-    *(uint16_t *)(puVar4 + 6) = 0xff;
+    puVar4_h[1] = 6;
+    puVar4_h[3] = 0xff;
     puVar4[0xb] = 0;
     pvVar3 = frame_.pvStack_5c;
-    dispatch_actuator_drive_command((int)(param_1),(uint32_t)(7),(uint32_t)(2),(byte *)(0x105a9b58/*ROM*/),(uint16_t)(*(uint16_t *)(puVar4 + 2)),(uint16_t)(*(uint16_t *)(puVar4 + 6)), (char)(puVar4[0xb]));
+    dispatch_actuator_drive_command((int)(param_1),(uint32_t)(7),(uint32_t)(2),(byte *)(0x105a9b58/*ROM*/),(uint16_t)(puVar4_h[1]),(uint16_t)(puVar4_h[3]), (char)(puVar4[0xb]));
   } while( true );
 }

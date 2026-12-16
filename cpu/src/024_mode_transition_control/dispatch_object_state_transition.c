@@ -14,7 +14,7 @@ cls_10557ecc * dispatch_object_state_transition(cls_10557ecc *param_1)
   cls_10557ecc *pcVar3;
   uint32_t uVar4;
   
-  iVar1 = query_state_and_flag_range(param_1,(uint32_t *)0x0);
+  iVar1 = query_state_and_flag_range(&param_1->base_10557c88,(uint32_t *)0x0);
   if (iVar1 == 0) {
     if (cRam80015d00 == '\0') {
       uVar2 = get_or_create_singleton_object_1036c796();

@@ -49,7 +49,7 @@ uint32_t resolve_setting_value_id(cls_105977ac *param_1,int param_2)
     if (bRam105977a7 == uVar2) {
       iVar1 = 3;
     }
-    uVar3 = auStack_20[iVar1];
+    if (iVar1 != 0xff) { uVar3 = auStack_20[iVar1]; }
   }
   else if (param_2 == 0x187001d) {
     auStack_20[4] = 0x1870020;
@@ -62,7 +62,7 @@ uint32_t resolve_setting_value_id(cls_105977ac *param_1,int param_2)
     if (bRam105977a9 == uVar2) {
       iVar1 = 1;
     }
-    uVar3 = auStack_20[iVar1 + 4];
+    if (iVar1 != 0xff) { uVar3 = auStack_20[iVar1 + 4]; }
   }
   return uVar3;
 }

@@ -17,9 +17,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t read_field_from_param_offset(cls_10557c18 *obj)
+uint32_t read_field_from_param_offset(cls_10557c88_hdr *_self_p1)
 
 {
+  cls_10557c18 *obj = (cls_10557c18 *)(void *)_self_p1;
   uint32_t source_code;
   eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/), (uint)(0x20));
   init_object_with_two_ids_104c46ce(_DAT_8000439c/*SDRAM*/, obj);

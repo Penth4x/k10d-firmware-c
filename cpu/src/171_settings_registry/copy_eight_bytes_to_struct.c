@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_eight_bytes_to_struct(int *param_1,uint32_t param_2)
+void copy_eight_bytes_to_struct(cls_105aaf78 *_self_p1,uint32_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint32_t uVar1;
   int iVar2;
   int iVar3;

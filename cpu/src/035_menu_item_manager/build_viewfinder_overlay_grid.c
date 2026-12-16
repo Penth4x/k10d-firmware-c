@@ -26,7 +26,7 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
 {
   void *pvVar1;
   void *pvVar2;
-  uint32_t uVar3;
+  void *uVar3;
   void *pvVar4;
   void *pvVar5;
   void *pvVar6;
@@ -104,13 +104,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar14 = 0x3080002;
   frame_.iStack_288 = 0;
   do {
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3)) - 8U & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3)) - 0x20U & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_140 + frame_.iStack_288) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3)) - 8U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3)) - 0x20U & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_140 + frame_.iStack_288 + 4) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3)) - 8U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3)) - 0x20U & 0xffff)));
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3)) - 8U & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3)) - 0x20U & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_140 + frame_.iStack_288) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3)) - 8U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3)) - 0x20U & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_140 + frame_.iStack_288 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3)) - 8U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3)) - 0x20U & 0xffff));
     iVar11 = iVar11 + 3;
-    *(uint32_t *)((int)frame_.auStack_140 + frame_.iStack_288 + 8) = uVar3;
+    *(uint32_t *)((int)frame_.auStack_140 + frame_.iStack_288 + 8) = (uintptr_t)uVar3;
     iVar14 = iVar14 + 3;
     frame_.iStack_288 = frame_.iStack_288 + 0xc;
     frame_.iStack_180 = frame_.iStack_180 + -1;
@@ -119,12 +119,12 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar14 = 0;
   iVar11 = 0x3080008;
   do {
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_128 + iVar14) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_128 + iVar14 + 4) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_128 + iVar14 + 8) = uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_128 + iVar14) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_128 + iVar14 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_128 + iVar14 + 8) = (uintptr_t)uVar3;
     iVar11 = iVar11 + 3;
     iVar14 = iVar14 + 0xc;
     frame_.iStack_18c = frame_.iStack_18c + -1;
@@ -143,13 +143,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_29c = 0;
   iVar14 = 0x308000e;
   do {
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3) & 0xffff), (char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3) & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_110 + frame_.iStack_29c) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3) & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_110 + frame_.iStack_29c + 4) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3) & 0xffff)));
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3) & 0xffff), (char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3) & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_110 + frame_.iStack_29c) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3) & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_110 + frame_.iStack_29c + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3) & 0xffff));
     iVar11 = iVar11 + 3;
-    *(uint32_t *)((int)frame_.auStack_110 + frame_.iStack_29c + 8) = uVar3;
+    *(uint32_t *)((int)frame_.auStack_110 + frame_.iStack_29c + 8) = (uintptr_t)uVar3;
     iVar14 = iVar14 + 3;
     frame_.iStack_29c = frame_.iStack_29c + 0xc;
     frame_.iStack_188 = frame_.iStack_188 + -1;
@@ -158,13 +158,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar14 = 0;
   iVar11 = 0x3080014;
   do {
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_f8 + iVar14) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_f8 + iVar14 + 4) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0)));
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_f8 + iVar14) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_f8 + iVar14 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0));
     iVar11 = iVar11 + 3;
-    *(uint32_t *)((int)frame_.auStack_f8 + iVar14 + 8) = uVar3;
+    *(uint32_t *)((int)frame_.auStack_f8 + iVar14 + 8) = (uintptr_t)uVar3;
     iVar14 = iVar14 + 0xc;
     frame_.iStack_1a4 = frame_.iStack_1a4 + -1;
   } while (-1 < frame_.iStack_1a4);
@@ -177,20 +177,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
     iVar11 = iVar11 + 0xc;
     frame_.iStack_184 = frame_.iStack_184 + -1;
   } while (-1 < frame_.iStack_184);
-  frame_.iStack_17c = 1;
-  frame_.iStack_284 = 0;
   frame_.iStack_28c = 0x308001a;
-  do {
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_28c),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.aiStack_e0 + frame_.iStack_284) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_28c + 1),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.aiStack_e0 + frame_.iStack_284 + 4) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_28c + 2),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.aiStack_e0 + frame_.iStack_284 + 8) = uVar3;
+  for (iVar14 = 0; iVar14 < 6; iVar14 += 3) {
+    frame_.aiStack_e0[iVar14]     = (int)(uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_28c),(void *)(0),(void *)(0)));
+    frame_.aiStack_e0[iVar14 + 1] = (int)(uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_28c + 1),(void *)(0),(void *)(0)));
+    frame_.aiStack_e0[iVar14 + 2] = (int)(uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_28c + 2),(void *)(0),(void *)(0)));
     frame_.iStack_28c = frame_.iStack_28c + 3;
-    frame_.iStack_284 = frame_.iStack_284 + 0xc;
-    frame_.iStack_17c = frame_.iStack_17c + -1;
-  } while (-1 < frame_.iStack_17c);
+  }
   frame_.iStack_1f4 = 1;
   iVar11 = 0;
   do {
@@ -205,12 +198,12 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_274 = 0;
   frame_.iStack_270 = 0x3080020;
   do {
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_270), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * (frame_.iStack_290 % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (frame_.iStack_290 / 3) & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_c8 + frame_.iStack_274) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_270 + 1), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((frame_.iStack_290 + 1) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((frame_.iStack_290 + 1) / 3) & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_c8 + frame_.iStack_274 + 4) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_270 + 2), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((frame_.iStack_290 + 2) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((frame_.iStack_290 + 2) / 3) & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_c8 + frame_.iStack_274 + 8) = uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_270), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * (frame_.iStack_290 % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (frame_.iStack_290 / 3) & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_c8 + frame_.iStack_274) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_270 + 1), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((frame_.iStack_290 + 1) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((frame_.iStack_290 + 1) / 3) & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_c8 + frame_.iStack_274 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_270 + 2), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((frame_.iStack_290 + 2) % 3) & 0xffff),(char *)(*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((frame_.iStack_290 + 2) / 3) & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_c8 + frame_.iStack_274 + 8) = (uintptr_t)uVar3;
     frame_.iStack_290 = frame_.iStack_290 + 3;
     frame_.iStack_270 = frame_.iStack_270 + 3;
     frame_.iStack_274 = frame_.iStack_274 + 0xc;
@@ -220,12 +213,12 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_298 = 0;
   iVar11 = 0x3080026;
   do {
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_b0 + frame_.iStack_298) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_b0 + frame_.iStack_298 + 4) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_b0 + frame_.iStack_298 + 8) = uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_b0 + frame_.iStack_298) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_b0 + frame_.iStack_298 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_b0 + frame_.iStack_298 + 8) = (uintptr_t)uVar3;
     iVar11 = iVar11 + 3;
     frame_.iStack_298 = frame_.iStack_298 + 0xc;
     frame_.iStack_1ec = frame_.iStack_1ec + -1;
@@ -246,12 +239,12 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar13 = 0;
   frame_.iStack_280 = 0x308002c;
   do {
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_280), (char *)(*(int *)&param_1->field_0x38 * (iVar12 % 3) + iVar11 & 0xffff), (char *)(*(int *)&param_1->field_0x3c * (iVar12 / 3) + iVar14 & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_98 + iVar13) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_280 + 1), (char *)(*(int *)&param_1->field_0x38 * ((iVar12 + 1) % 3) + iVar11 & 0xffff), (char *)(*(int *)&param_1->field_0x3c * ((iVar12 + 1) / 3) + iVar14 & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_98 + iVar13 + 4) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_280 + 2), (char *)(*(int *)&param_1->field_0x38 * ((iVar12 + 2) % 3) + iVar11 & 0xffff), (char *)(*(int *)&param_1->field_0x3c * ((iVar12 + 2) / 3) + iVar14 & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_98 + iVar13 + 8) = uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(frame_.iStack_280), (char *)(*(int *)&param_1->field_0x38 * (iVar12 % 3) + iVar11 & 0xffff), (char *)(*(int *)&param_1->field_0x3c * (iVar12 / 3) + iVar14 & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_98 + iVar13) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_280 + 1), (char *)(*(int *)&param_1->field_0x38 * ((iVar12 + 1) % 3) + iVar11 & 0xffff), (char *)(*(int *)&param_1->field_0x3c * ((iVar12 + 1) / 3) + iVar14 & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_98 + iVar13 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(frame_.iStack_280 + 2), (char *)(*(int *)&param_1->field_0x38 * ((iVar12 + 2) % 3) + iVar11 & 0xffff), (char *)(*(int *)&param_1->field_0x3c * ((iVar12 + 2) / 3) + iVar14 & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_98 + iVar13 + 8) = (uintptr_t)uVar3;
     iVar12 = iVar12 + 3;
     frame_.iStack_280 = frame_.iStack_280 + 3;
     iVar13 = iVar13 + 0xc;
@@ -261,13 +254,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar14 = 0;
   iVar11 = 0x3080032;
   do {
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_80 + iVar14) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_80 + iVar14 + 4) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0)));
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_80 + iVar14) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_80 + iVar14 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0));
     iVar11 = iVar11 + 3;
-    *(uint32_t *)((int)frame_.auStack_80 + iVar14 + 8) = uVar3;
+    *(uint32_t *)((int)frame_.auStack_80 + iVar14 + 8) = (uintptr_t)uVar3;
     iVar14 = iVar14 + 0xc;
     frame_.iStack_1e4 = frame_.iStack_1e4 + -1;
   } while (-1 < frame_.iStack_1e4);
@@ -280,20 +273,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1e0 = frame_.iStack_1e0 + -1;
   } while (-1 < frame_.iStack_1e0);
-  frame_.iStack_1dc = 1;
-  iVar14 = 0;
   iVar11 = 0x3080038;
-  do {
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.aiStack_68 + iVar14) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.aiStack_68 + iVar14 + 4) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.aiStack_68 + iVar14 + 8) = uVar3;
+  for (iVar14 = 0; iVar14 < 6; iVar14 += 3) {
+    frame_.aiStack_68[iVar14]     = (int)(uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar11),(void *)(0),(void *)(0)));
+    frame_.aiStack_68[iVar14 + 1] = (int)(uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 1),(void *)(0),(void *)(0)));
+    frame_.aiStack_68[iVar14 + 2] = (int)(uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar11 + 2),(void *)(0),(void *)(0)));
     iVar11 = iVar11 + 3;
-    iVar14 = iVar14 + 0xc;
-    frame_.iStack_1dc = frame_.iStack_1dc + -1;
-  } while (-1 < frame_.iStack_1dc);
+  }
   frame_.iStack_1d8 = 1;
   iVar11 = 0;
   do {
@@ -308,13 +294,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar12 = 0;
   iVar14 = 0x308003e;
   do {
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3) & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3) ) - 0x18U & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_50 + iVar12) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3) & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3)) - 0x18U & 0xffff)));
-    *(uint32_t *)((int)frame_.auStack_50 + iVar12 + 4) = uVar3;
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3) & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3)) - 0x18U & 0xffff)));
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3) & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3) ) - 0x18U & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_50 + iVar12) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3) & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3)) - 0x18U & 0xffff));
+    *(uint32_t *)((int)frame_.auStack_50 + iVar12 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2), (char *)(param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3) & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3)) - 0x18U & 0xffff));
     iVar11 = iVar11 + 3;
-    *(uint32_t *)((int)frame_.auStack_50 + iVar12 + 8) = uVar3;
+    *(uint32_t *)((int)frame_.auStack_50 + iVar12 + 8) = (uintptr_t)uVar3;
     iVar14 = iVar14 + 3;
     iVar12 = iVar12 + 0xc;
     frame_.iStack_1d4 = frame_.iStack_1d4 + -1;
@@ -323,13 +309,13 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar11 = 0;
   iVar14 = 0x3080044;
   do {
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_38 + iVar11) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1),(void *)(0),(void *)(0)));
-    *(uint32_t *)((int)frame_.auStack_38 + iVar11 + 4) = uVar3;
-    uVar3 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2),(void *)(0),(void *)(0)));
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar14),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_38 + iVar11) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 1),(void *)(0),(void *)(0));
+    *(uint32_t *)((int)frame_.auStack_38 + iVar11 + 4) = (uintptr_t)uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar14 + 2),(void *)(0),(void *)(0));
     iVar14 = iVar14 + 3;
-    *(uint32_t *)((int)frame_.auStack_38 + iVar11 + 8) = uVar3;
+    *(uint32_t *)((int)frame_.auStack_38 + iVar11 + 8) = (uintptr_t)uVar3;
     iVar12 = iVar12 + -1;
     iVar11 = iVar11 + 0xc;
   } while (-1 < iVar12);
@@ -347,15 +333,15 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar14 = 0;
   iVar12 = 0x308004a;
   do {
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar12), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3)) - 0x10U & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3)) - 0x28U & 0xffff)));
-    *(uint32_t *)((int)frame_.aiStack_20 + iVar14) = uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(void *)(iVar12), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * (iVar11 % 3)) - 0x10U & 0xffff),(char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * (iVar11 / 3)) - 0x28U & 0xffff));
+    *(uint32_t *)((int)frame_.aiStack_20 + iVar14) = (uintptr_t)uVar3;
     call_helper_and_set_flag_104cf6c8((int *)(uVar3),(uint16_t)(8));
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar12 + 1), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3)) - 0x10U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3)) - 0x28U & 0xffff)));
-    *(uint32_t *)((int)frame_.aiStack_20 + iVar14 + 4) = uVar3;
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar12 + 1), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 1) % 3)) - 0x10U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 1) / 3)) - 0x28U & 0xffff));
+    *(uint32_t *)((int)frame_.aiStack_20 + iVar14 + 4) = (uintptr_t)uVar3;
     call_helper_and_set_flag_104cf6c8((int *)(uVar3),(uint16_t)(8));
-    uVar3 = (uint32_t)(app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar12 + 2), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3)) - 0x10U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3)) - 0x28U & 0xffff)));
+    uVar3 = app_obj_factory((int *)(param_1->field_0x24),(char *)(iVar12 + 2), (char *)((param_1->field_0x30 + *(int *)&param_1->field_0x38 * ((iVar11 + 2) % 3)) - 0x10U & 0xffff), (char *)((*(int *)&param_1->field_0x34 + *(int *)&param_1->field_0x3c * ((iVar11 + 2) / 3)) - 0x28U & 0xffff));
     iVar11 = iVar11 + 3;
-    *(uint32_t *)((int)frame_.aiStack_20 + iVar14 + 8) = uVar3;
+    *(uint32_t *)((int)frame_.aiStack_20 + iVar14 + 8) = (uintptr_t)uVar3;
     call_helper_and_set_flag_104cf6c8((int *)(uVar3),(uint16_t)(8));
     iVar12 = iVar12 + 3;
     iVar14 = iVar14 + 0xc;
@@ -373,14 +359,14 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar11 = 0;
   do {
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11),iVar14);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11),iVar14);
+    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11), (void *)(iVar14));
+    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11), (void *)(iVar14));
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11 + 4);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11 + 4),iVar14);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11 + 4),iVar14);
+    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11 + 4), (void *)(iVar14));
+    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11 + 4), (void *)(iVar14));
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11 + 8);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11 + 8),iVar14);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11 + 8),iVar14);
+    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11 + 8), (void *)(iVar14));
+    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11 + 8), (void *)(iVar14));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1cc = frame_.iStack_1cc + -1;
   } while (-1 < frame_.iStack_1cc);

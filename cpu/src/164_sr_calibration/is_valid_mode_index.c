@@ -44,6 +44,8 @@ uint32_t is_valid_mode_index(uint32_t param_1,uint32_t param_2)
   case 0x1e:
   case 0x1f:
     uVar1 = 1;
+  default:
+    break;
   }
   return uVar1;
 }

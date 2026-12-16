@@ -35,6 +35,8 @@ void map_virtual_result_to_code(int param_1,int param_2)
     break;
   case 5:
     uVar2 = 6;
+  default:
+    break;
   }
   write_word_to_dynamic_array(param_2,0,uVar2);
   return;

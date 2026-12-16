@@ -26,10 +26,7 @@ void write_exposure_params_to_mmio(int param_1,uint8_t *param_2)
   uint32_t uVar4;
   int iVar5;
   uintptr_t sp;
-  uint8_t *puVar6;
-  uint8_t auStack_14 [4];
   
-  puVar6 = auStack_14;
   FUN_1044cf6e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(*param_2));
   FUN_1044cfb4((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[1]));
   FUN_1044d02a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[2]));
@@ -70,8 +67,7 @@ LAB_104ef552:
   uVar1 = param_2[0x34];
   uVar2 = param_2[0x35];
   uVar3 = param_2[0x36];
-  puVar6[3] = param_2[0x37];
-  ((void (*)())FUN_1044d3de)((uint32_t)(uVar4), (ushort)(uVar1), (short)(uVar2), (short)(uVar3));
+  FUN_1044d3de((uint32_t)(uVar4), (ushort)(uVar1), (short)(uVar2), (short)(uVar3), (byte)(param_2[0x37]));
   FUN_1044d316((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x38) >> 0x10));
   FUN_1044d320((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x38) & 0xffff));
   FUN_1044d33e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x3c) >> 0x10));

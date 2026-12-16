@@ -50,7 +50,7 @@ uint32_t * cls_105a6a14_new(uint32_t *param_1)
     param_1[0x26] = 0;
     param_1[0x27] = 0;
     param_1[0x28] = 0;
-    cls_105a2be0_new(param_1 + 0x29);
+    cls_105a2be0_new((cls_105a2be0 *)(param_1 + 0x29));
     iVar1 = 0;
     iVar2 = 0x32;
     do {

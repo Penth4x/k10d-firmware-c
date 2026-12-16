@@ -74,10 +74,7 @@ void init_timer_object_with_flags(cls_10565040 *param_1,int param_2)
       iVar2 = 2;
     }
   }
-  if (iVar2 == 1) {
-    activate_object_state_once(param_1);
-  }
-  else if (iVar2 == 2) {
+  if (iVar2 == 2) {
     deactivate_mode_context_103a7c22(param_1);
   }
   else if (iVar2 == 3) {

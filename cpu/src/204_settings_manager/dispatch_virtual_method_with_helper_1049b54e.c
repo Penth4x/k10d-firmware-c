@@ -28,7 +28,7 @@ int dispatch_virtual_method_with_helper_1049b54e(int param_1,int param_2,int *pa
   int iVar3;
   uintptr_t sp;
   uint32_t *puVar4;
-  uint8_t auStack_20 [4];
+  uint32_t auStack_20[1];
   
   puVar4 = (uint32_t *)auStack_20;
   process_virtual_object_event(param_1,(uint)*(ushort *)(_DAT_80048fe8/*SDRAM*/ + 6) + param_2,(int *)(uint32_t)param_3);

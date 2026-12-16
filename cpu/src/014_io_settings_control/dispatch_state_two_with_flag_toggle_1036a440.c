@@ -20,7 +20,7 @@ void dispatch_state_two_with_flag_toggle_1036a440(cls_10557b38 *param_1)
 
 {
   char cVar1;
-  uint8_t *puVar2;
+  uint32_t *puVar2;
   
   puVar2 = &param_1->field_0x14;
   cVar1 = read_byte_at_offset_0x1d((int)puVar2);

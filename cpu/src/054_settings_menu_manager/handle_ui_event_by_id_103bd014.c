@@ -31,7 +31,7 @@ uint32_t handle_ui_event_by_id_103bd014(cls_10594e70 *param_1,int param_2)
         param_1->field_0x3a = 0;
       }
     }
-    else if ((0x10036 < param_2) && (param_2 == 0x1160002)) {
+    else if (param_2 == 0x1160002) {
       switch(param_1->field_0x1c) {
       case 0x1010038:
         uVar1 = (uint)DAT_10594e44/*ROM*/;

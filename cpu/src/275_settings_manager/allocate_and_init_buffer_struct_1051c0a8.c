@@ -22,7 +22,7 @@ uint8_t * allocate_and_init_buffer_struct_1051c0a8(uint8_t *param_1,byte *param_
   
   if ((param_1 != (uint8_t *)0x0) ||
      (param_1 = (uint8_t *)heap_alloc((void *)0xc), param_1 != (uint8_t *)0x0)) {
-    *param_1 = (char)param_3;
+    *param_1 = (char)(uintptr_t)param_3;
     uVar1 = heap_alloc_2((int)param_3);
     *(uint32_t *)(param_1 + 4) = uVar1;
     uVar1 = heap_alloc_2((int)param_3 << 1);

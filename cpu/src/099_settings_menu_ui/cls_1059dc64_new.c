@@ -14,7 +14,6 @@
 int cls_1059dc64_new(cls_1059dc64 *param_1,uint32_t param_2,void *r6_in,void *r7_in)
 
 {
-  uint32_t extraout_r5;
   
   if ((param_1 != (cls_1059dc64 *)0x0) ||
      (param_1 = (cls_1059dc64 *)heap_alloc((void *)0x18), param_1 != (cls_1059dc64 *)0x0)) {
@@ -26,7 +25,7 @@ int cls_1059dc64_new(cls_1059dc64 *param_1,uint32_t param_2,void *r6_in,void *r7
     (*pcRam1059dc78)((int)&param_1->field_0x0 + (int)sRam1059dc74);
     (((vtbl_entry*)(param_1->field_0x10))[3].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[3].adj);
-    init_child_objects_and_register(param_1,extraout_r5,r6_in,r7_in);
+    init_child_objects_and_register(param_1,0,r6_in,r7_in);
   }
   return (int)param_1;
 }

@@ -33,12 +33,11 @@ int process_lens_data_transfer(void *param_1)
   int iVar1;
   int iVar2;
   uint uVar3;
-  int extraout_r4;
   uint uVar4;
   int iVar5;
   uintptr_t sp;
   uint32_t *puVar6;
-  uint8_t auStack_40 [8];
+  uint32_t auStack_40[2];
   uint8_t auStack_38 [12];
   uint uStack_c;
   
@@ -120,14 +119,13 @@ int process_lens_data_transfer(void *param_1)
         return -0x388;
       }
     }
-    lens_fw_update_step_1053db22((int)param_1);
-    iVar2 = extraout_r4;
-    if (extraout_r4 == 0) {
+    iVar2 = lens_fw_update_step_1053db22((int)param_1);
+    if (iVar2 == 0) {
       if (_cfg_2c.iStack_10 == 1) {
         _cfg_2c.uStack_2c = *(uint32_t *)((int)param_1 + 0x28);
         _cfg_2c.uStack_28 = 1;
         _cfg_2c.uStack_24 = 1;
-        iVar2 = FUN_1053a6e2((void *)(param_1), (int *)(&_cfg_2c.uStack_2c), (void *)(auStack_38));
+        iVar2 = build_lens_fw_update_packet((void *)(param_1), (int *)(&_cfg_2c.uStack_2c), (void *)(auStack_38));
         if (iVar2 != 0) {
           return iVar2;
         }

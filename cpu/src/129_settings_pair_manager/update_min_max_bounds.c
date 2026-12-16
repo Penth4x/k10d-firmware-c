@@ -17,7 +17,7 @@ int update_min_max_bounds(int param_1)
   if ((param_1 < 0x19001) && (-1 < param_1)) {
     iVar1 = _DAT_8000fe44/*SDRAM*/ + -0x7ffd0f6c;
     _DAT_8000fe44/*SDRAM*/ = param_1;
-    if (_DAT_8000fe48/*SDRAM*/ < param_1) {
+    if ((int)_DAT_8000fe48/*SDRAM*/ < param_1) {
       _DAT_8000fe48/*SDRAM*/ = param_1;
     }
   }

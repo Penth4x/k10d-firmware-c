@@ -76,10 +76,7 @@ void adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
     if (param_2[9] == 2) {
       _cfg_3c.uStack_14 = 2;
     }
-    else if (param_2[9] == 1) {
-      _cfg_3c.uStack_14 = 1;
-    }
-    else {
+else {
       _cfg_3c.uStack_14 = 1;
     }
     _cfg_3c.uStack_2c = *(uint16_t *)(param_2 + 4);
@@ -140,10 +137,7 @@ LAB_104ffac8:
   if (param_2[9] == 2) {
     _cfg_6c.uStack_44 = 2;
   }
-  else if (param_2[9] == 1) {
-    _cfg_6c.uStack_44 = 1;
-  }
-  else {
+else {
     _cfg_6c.uStack_44 = 1;
   }
   _cfg_6c.uStack_5c = *(uint16_t *)(param_2 + 4);

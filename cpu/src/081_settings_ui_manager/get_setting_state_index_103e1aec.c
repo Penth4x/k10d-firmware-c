@@ -24,9 +24,9 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
     uint8_t _pad_30[8];
   } _frm;
   int iVar1;
-  uint32_t uVar2;
+  uint32_t uVar2 = 0;
   uint uVar3;
-  char cVar4;
+  signed char cVar4;
   uintptr_t sp;
   
   if (param_2 == 0x1820033) {
@@ -39,6 +39,8 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
   }
   else {
     if (param_2 == 0x182000f) {
+      _frm.auStack_38[0] = 0x01820011;
+      _frm.auStack_38[1] = 0x01820012;
       uVar3 = setting_get(param_1->field_0x8,0x39);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
@@ -50,6 +52,8 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       cVar4 = -0x30;
     }
     else if (param_2 == 0x1820015) {
+      _frm.auStack_38[2] = 0x01820017;
+      _frm.auStack_38[3] = 0x01820018;
       uVar3 = setting_get(param_1->field_0x8,0x38);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
@@ -61,6 +65,8 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       cVar4 = -0x28;
     }
     else if (param_2 == 0x182001b) {
+      _frm.auStack_38[4] = 0x0182001d;
+      _frm.auStack_38[5] = 0x0182001e;
       uVar3 = setting_get(param_1->field_0x8,0x3b);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
@@ -72,6 +78,8 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       cVar4 = -0x20;
     }
     else if (param_2 == 0x1820021) {
+      _frm.auStack_38[6] = 0x01820023;
+      _frm.auStack_38[7] = 0x01820024;
       uVar3 = setting_get(param_1->field_0x8,0x3a);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
@@ -83,6 +91,8 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       cVar4 = -0x18;
     }
     else if (param_2 == 0x1820027) {
+      _frm.auStack_38[8] = 0x01820029;
+      _frm.auStack_38[9] = 0x0182002a;
       uVar3 = setting_get(param_1->field_0x8,0x3e);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
@@ -97,6 +107,8 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       if (param_2 != 0x182002d) {
         return 0;
       }
+      _frm.auStack_38[10] = 0x0182002f;
+      _frm.auStack_38[11] = 0x01820030;
       uVar3 = setting_get(param_1->field_0x8,0x3f);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
@@ -107,7 +119,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       }
       cVar4 = -8;
     }
-    uVar2 = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x30)) + 0x0) + (int)cVar4 + iVar1 * 4);
+    if (iVar1 != 0xff) { uVar2 = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x30)) + 0x0) + (int)cVar4 + iVar1 * 4); }
   }
   return uVar2;
 }

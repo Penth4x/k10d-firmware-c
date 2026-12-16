@@ -20,7 +20,7 @@ uint32_t invoke_object_method_with_three_words(int *param_1)
   code *pcVar9;
   uintptr_t sp;
   int *piVar10;
-  uint8_t auStack_28 [4];
+  uint32_t auStack_28[1];
   
   piVar10 = (int *)auStack_28;
   pbVar8 = *(byte **)param_1[2];

@@ -24,7 +24,7 @@ void write_struct_fields_to_object(cls_105c2c74 *param_1,int param_2,int *param_
   uint16_t *puVar3;
   uint16_t *puVar4;
   uint16_t *puVar5;
-  uint32_t uStack_c;
+  uint32_t uStack_c = 0;
   
   FUN_1044dba2
             (param_1->field_0x8 + 0x10,*(uint8_t *)(param_3[1] + param_2),

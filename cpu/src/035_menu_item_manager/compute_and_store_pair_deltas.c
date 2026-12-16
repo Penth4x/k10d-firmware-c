@@ -22,7 +22,7 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
 
 {
   short this_adj;
-  short *vtbl_offset_ptr;
+  vtbl_entry *vtbl_offset_ptr;
   int iVar3;
   int obj_b;
   int iVar5;
@@ -34,8 +34,8 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
   uint8_t out_buf [8];
   uint32_t block_a [2];
   uint32_t block_b [2];
-  uint8_t delta_a [8];
-  uint8_t delta_b [4];
+  uint32_t delta_a[2];
+  uint32_t delta_b[2];
   uint32_t pair_result [9];
   
   iVar3 = menu_item_register((int)menu_ctx,0x3040005);
@@ -47,8 +47,8 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
   vtbl_slot_offset = 0x18;
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
             (delta_a,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
-  vtbl_offset_ptr = (short *)(*(int *)(obj_b + 0xc) + vtbl_slot_offset);
-  (**(code **)(vtbl_offset_ptr + 2))(delta_b,*vtbl_offset_ptr + obj_b);
+  vtbl_offset_ptr = (vtbl_entry *)(*(int *)(obj_b + 0xc) + vtbl_slot_offset);
+  (vtbl_offset_ptr->fn)(delta_b,vtbl_offset_ptr->adj + obj_b);
   iVar5 = return_first_word_1045c514(block_b);
   iVar6 = return_first_word_1045c514(block_a);
   second_word = get_second_word_of_struct(delta_a);

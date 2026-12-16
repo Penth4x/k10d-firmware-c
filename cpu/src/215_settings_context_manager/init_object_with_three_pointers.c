@@ -24,7 +24,7 @@ uint32_t init_object_with_three_pointers(cls_105b8354 *param_1)
   uint32_t uVar1;
   int iVar2;
   
-  alloc_pool_and_init_task(&param_1->field_0x1c,0xf,0x1000,4);
+  alloc_pool_and_init_task(&param_1->base_105a2c1c,0xf,0x1000,4);
   wait_flg_obj(&param_1->field_0x64,0);
   uVar1 = get_or_init_sram_buffer_104b7278();
   param_1->field_0x58 = uVar1;

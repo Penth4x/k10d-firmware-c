@@ -9,12 +9,7 @@
 void compute_aspect_ratio_components(void *param_1,uint param_2,uint param_3,uint *param_4,uint *param_5)
 
 {
-  uint extraout_r4;
-  uint32_t extraout_r4_00;
-  uint32_t extraout_r4_01;
-  uint extraout_r5;
-  uint32_t extraout_r5_00;
-  uint32_t extraout_r5_01;
+  uint64_t d1, d2, d3;
   uint uVar1;
   uint uVar2;
   uint uVar3;
@@ -46,11 +41,11 @@ void compute_aspect_ratio_components(void *param_1,uint param_2,uint param_3,uin
         }
         else {
           uVar3 = compute_log2_index(param_2);
-          convert_signed_byte_to_unsigned(uVar3);
-          multiply_two_floats(extraout_r4,extraout_r5,0x40240000,0);
+          d1 = convert_signed_byte_to_unsigned(uVar3);
+          d2 = (uint64_t)multiply_two_floats((uint)(d1 >> 32),(uint)d1,0x40240000,0);
           uVar3 = compute_log2_index(param_3);
-          convert_signed_byte_to_unsigned(uVar3);
-          uVar4 = multiply_fixed_point_values_105445a2(extraout_r4_00,extraout_r5_00,extraout_r4_01,extraout_r5_01);
+          d3 = convert_signed_byte_to_unsigned(uVar3);
+          uVar4 = multiply_fixed_point_values_105445a2((uint)(d2 >> 32),(uint)d2,(uint)(d3 >> 32),(uint)d3);
         }
         uVar3 = normalize_fixed_point_value_105448ac((uint)((ulonglong)uVar4 >> 0x20),(uint)uVar4);
         *param_4 = uVar3;

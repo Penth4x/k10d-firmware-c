@@ -29,10 +29,10 @@ void init_object_with_seventeen_subobjects(cls_10558990 *param_1,uint32_t param_
   void *pvVar7;
   uint32_t uVar8;
   void *pvVar9;
-  int iVar10;
+  void *iVar10;
   uint32_t uVar11;
   void *pvVar12;
-  int iVar13;
+  void *iVar13;
   void *pvVar14;
   void *pvVar15;
   
@@ -49,17 +49,17 @@ void init_object_with_seventeen_subobjects(cls_10558990 *param_1,uint32_t param_
   uVar8 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3030007,(void *)0x50,(void *)0x120));
   pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3030009,(void *)(0),(void *)(0));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar8),(uint16_t)(0x1e0),(uint16_t)(1));
-  iVar10 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x303000b,(void *)0x50,(void *)0x120));
+  iVar10 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x303000b,(void *)0x50,(void *)0x120);
   uVar11 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3030008,(void *)0x50,(void *)0x150));
   pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x303000a,(void *)(0),(void *)(0));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar11),(uint16_t)(0x1e0),(uint16_t)(1));
   pvVar15 = (void *)0x150;
   pvVar14 = (void *)0x50;
-  iVar13 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x303000c,(void *)0x50,(void *)0x150));
+  iVar13 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x303000c,(void *)0x50,(void *)0x150);
   write_field_at_offset_0x48(pvVar9,uVar8);
   write_field_at_offset_0x48(pvVar12,uVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar9,iVar10);
-  invoke_virtual_then_call_helper_10494188((int)pvVar12,iVar13);
+  invoke_virtual_then_call_helper_10494188((int)pvVar9, iVar10);
+  invoke_virtual_then_call_helper_10494188((int)pvVar12, iVar13);
   iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar14,pvVar15);
   iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar14,pvVar15);
   iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar14,pvVar15);

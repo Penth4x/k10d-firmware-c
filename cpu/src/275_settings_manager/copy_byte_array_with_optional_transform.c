@@ -11,14 +11,14 @@ int copy_byte_array_with_optional_transform(ushort *param_1,byte *param_2,void *
 {
   ushort uVar1;
   uint uVar2;
-  void *pvStack_c;
+  int iStack_c;
   
-  pvStack_c = param_3;
-  if (param_3 == 0) {
-    pvStack_c = (void *)count_string_length(param_2);
+  iStack_c = (int)(intptr_t)param_3;
+  if (iStack_c == 0) {
+    iStack_c = (int)count_string_length(param_2);
   }
   uVar2 = 0;
-  if (0 < (int)pvStack_c) {
+  if (0 < iStack_c) {
     do {
       uVar1 = (ushort)*param_2;
       if (param_4 == 0) {
@@ -28,7 +28,7 @@ int copy_byte_array_with_optional_transform(ushort *param_1,byte *param_2,void *
       param_2 = param_2 + 1;
       uVar2 = uVar2 + 1 & 0xff;
       param_1 = param_1 + 1;
-    } while ((int)uVar2 < (int)pvStack_c);
+    } while ((int)uVar2 < iStack_c);
   }
-  return (int)pvStack_c;
+  return iStack_c;
 }

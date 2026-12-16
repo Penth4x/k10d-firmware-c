@@ -25,7 +25,7 @@ void dispatch_reply_code_five(uint32_t param_1,uint8_t *param_2,void *param_3,vo
   iVar1 = cpucom_resp_get_byte0(param_2);
   if (iVar1 == 5) {
     iVar1 = get_cpucom_msg_data_ptr_104655aa(param_2);
-    pvVar2 = (void *)cpucom_resp_get_byte0(param_2);
+    pvVar2 = (void *)(uintptr_t)cpucom_resp_get_byte0(param_2);
     get_cpucom_msg_data_ptr_104655b6(param_2);
     console_printf((void *)0x105a7c98/*ROM*/,pvVar2,param_3,param_4);
     pvVar2 = (void *)(uint)*(byte *)(iVar1 + 2);

@@ -11,13 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a7320_delete(uint32_t *param_1,uint param_2)
+void cls_105a7320_delete(cls_105a7320 *param_1, uint param_2)
 
 {
-  if (param_1 != (uint32_t *)0x0) {
-    *param_1 = 0x105a7320/*ROM*/;
-    param_1[1] = 0x105a73b0/*ROM*/;
-    cls_105a7bf0_delete(param_1,0);
+  if (param_1 != (cls_105a7320 *)0x0) {
+    param_1->field_0x0 = 0x105a7320/*ROM*/;
+    param_1->field_0x4 = 0x105a73b0/*ROM*/;
+    cls_105a7bf0_delete(&param_1->base_105a7bf0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

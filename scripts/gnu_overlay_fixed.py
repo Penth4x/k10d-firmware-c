@@ -11,13 +11,23 @@ import os, struct, sys, subprocess, re
 CODE_HI = 0x10622400   # end of original code; spans >= this are relocated packed code/data
 
 def parse_sections(elf_path):
-    """Parse ELF section headers -> list of (name, vaddr, file_off, size)."""
-    out = subprocess.check_output([os.path.join(os.environ.get('FR30_TOOLCHAIN', '/home/memorai/fr30-toolchain'), 'bin', 'fr30-elf-readelf'),'-S',elf_path], text=True)
+    """Parse ELF section headers -> list of (name, vaddr, laddr, file_off, size).
+    laddr is the LMA (load address); for sections with AT() it differs from vaddr."""
+    tc = os.path.join(os.environ.get('FR30_TOOLCHAIN', '/home/memorai/fr30-toolchain'), 'bin')
+    # Get VMA+LMA from objdump -h (format: Idx Name Size VMA LMA Fileoff Algn)
+    out2 = subprocess.check_output([os.path.join(tc, 'fr30-elf-objdump'),'-h',elf_path], text=True)
+    lma_map = {}
+    for m in re.finditer(r'^\s*\d+\s+(\S+)\s+([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)', out2, re.MULTILINE):
+        name, size, vma, lma, foff = m.group(1), int(m.group(2),16), int(m.group(3),16), int(m.group(4),16), int(m.group(5),16)
+        lma_map[name] = lma
+    # Get file offsets from readelf -S
+    out = subprocess.check_output([os.path.join(tc, 'fr30-elf-readelf'),'-S',elf_path], text=True)
     secs=[]
     for m in re.finditer(r'\[\s*\d+\]\s+(\S+)\s+PROGBITS\s+([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)', out):
         name, vaddr, off, size = m.group(1), int(m.group(2),16), int(m.group(3),16), int(m.group(4),16)
         if size == 0: continue
-        secs.append((name, vaddr, off, size))
+        laddr = lma_map.get(name, vaddr)
+        secs.append((name, vaddr, laddr, off, size))
     return secs
 
 def fix_checksum(img, lo, hi, corr_off):
@@ -41,33 +51,34 @@ def main():
     elf_data = open(elf_path,'rb').read()
 
     # Grow the image if any section extends past stock size (packed code links past 0x840000).
+    # Use LMA (load address) for the file offset — sections with AT() have VMA != LMA.
     stock_size = len(img)
-    max_end = max((v - BASE + sz) for _, v, _, sz in secs) if secs else 0
+    max_end = max((l - BASE + sz) for _, _, l, _, sz in secs) if secs else 0
     if max_end > len(img):
         img.extend(b'\xff' * (max_end - len(img)))
         print('extended image %d -> %d bytes to hold spans past stock ROM end 0x%x'
               % (stock_size, len(img), stock_size))
 
-    # GUARD: relocated code/data (>= CODE_HI) must land only on ERASED stock bytes (0xff).
+    # GUARD: relocated code/data (LMA >= CODE_HI) must land only on ERASED stock bytes (0xff).
     clobber = []
-    for name, vaddr, off, size in secs:
-        if vaddr >= CODE_HI and (vaddr - BASE) < stock_size:
-            seg = img[vaddr-BASE : min(vaddr-BASE+size, stock_size)]
+    for name, vaddr, laddr, off, size in secs:
+        if laddr >= CODE_HI and (laddr - BASE) < stock_size:
+            seg = img[laddr-BASE : min(laddr-BASE+size, stock_size)]
             if any(x != 0xff for x in seg):
-                clobber.append((name, vaddr))
+                clobber.append((name, laddr))
     if clobber:
         print('FATAL %d relocated span(s) overwrite LIVE stock data above 0x%x, first %s @ %#x'
               ' — move CODEBASE' % (len(clobber), CODE_HI, clobber[0][0], clobber[0][1]))
         sys.exit(1)
 
     n=0; tot=0; orig_cnt=0; packed_cnt=0; skipped=0
-    for name, vaddr, off, size in secs:
+    for name, vaddr, laddr, off, size in secs:
         data = elf_data[off:off+size]
-        file_off = vaddr - BASE
+        file_off = laddr - BASE  # Use LMA, not VMA
         if 0 <= file_off and file_off + size <= len(img):
             img[file_off:file_off+size] = data
             n+=1; tot+=size
-            if vaddr < CODE_HI: orig_cnt+=1
+            if laddr < CODE_HI: orig_cnt+=1
             else: packed_cnt+=1
         else:
             skipped+=1
@@ -79,7 +90,7 @@ def main():
     # Verify reset vector
     RESET = 0xffffc
     rv = struct.unpack_from('>I', img, RESET)[0]
-    entry_touched = any(v <= 0x100f0000 < v+sz for _,v,_,sz in secs)
+    entry_touched = any(l <= 0x100f0000 < l+sz for _,_,l,_,sz in secs)
     print('reset vector @0xffffc -> %08x (crt0 overlaid=%s)'%(rv, entry_touched))
 
     # Fix checksums

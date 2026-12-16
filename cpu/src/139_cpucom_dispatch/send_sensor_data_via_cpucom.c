@@ -40,7 +40,7 @@ int send_sensor_data_via_cpucom(int *param_1,void *param_2,uint *param_3,int par
     uStack_30 = (uint)*(ushort *)(param_3 + 1);
     uVar2 = param_3[2];
     iVar1 = (int)uStack_30 >> 6;
-    if (uStack_30 != iVar1 * 0x40) {
+    if (uStack_30 != (uint)(iVar1 * 0x40)) {
       iVar1 = iVar1 + 1;
     }
     iStack_2c = 0;
@@ -93,7 +93,7 @@ int send_sensor_data_via_cpucom(int *param_1,void *param_2,uint *param_3,int par
         if (param_4 != 0) {
           iVar7 = 8;
         }
-        cpucom_msg_set_cmd((void*)(param_1[6]),(&DAT_105a72fc/*ROM*/)[iVar7 * 2]);
+        cpucom_msg_set_cmd((void*)(param_1[6]),DAT_105a72fc[iVar7 * 2]);
         cpucom_resp_set_insize((void *)param_1[6],uStack_34 + 4);
         pvVar6 = (void *)param_1[6];
         pvVar4 = (void *)(((vtbl_entry*)(*param_1))[13].fn)

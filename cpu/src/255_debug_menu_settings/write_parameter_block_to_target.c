@@ -22,12 +22,12 @@ void write_parameter_block_to_target(cls_105c2720 *param_1,int param_2,uint32_t 
 
 {
   short sVar1;
-  uint32_t r1_in;
+  uint32_t r1_in = 0;
   uint32_t uVar2;
-  uint32_t caller_r10;
+  uint32_t caller_r10 = 0;
   int iVar3;
-  uint32_t uStack_14;
-  uint32_t uStack_10;
+  uint32_t uStack_14 = 0;
+  uint32_t uStack_10 = 0;
   
   sVar1 = *(short *)*param_3;
   if (sVar1 == 2) {

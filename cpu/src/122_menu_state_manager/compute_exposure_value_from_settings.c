@@ -22,7 +22,6 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   uint32_t uVar3;
-  uint extraout_r4;
   int iVar5;
   uint uVar6;
   uint8_t uVar7;
@@ -67,9 +66,8 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
   puVar9[3] = uVar8;
   puVar9[7] = uVar7;
   puVar9[0xb] = (char)uVar2;
-  call_helper_and_notify_result(&frame_.uStack_9,frame_.iStack_10,iVar1,frame_.uStack_14,puVar9[3],puVar9[7],puVar9[0xb]);
-  uVar6 = extraout_r4;
-  if (9999 < extraout_r4) {
+  uVar6 = call_helper_and_notify_result(&frame_.uStack_9,frame_.iStack_10,iVar1,frame_.uStack_14,puVar9[3],puVar9[7],puVar9[0xb]);
+  if (9999 < uVar6) {
     uVar6 = 9999;
   }
   iVar1 = get_or_init_singleton_104aa272();

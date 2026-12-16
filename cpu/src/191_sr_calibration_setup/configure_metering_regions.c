@@ -36,8 +36,8 @@ void configure_metering_regions(ushort *param_1)
   int iVar15;
   int iVar16;
   uintptr_t sp;
-  uint8_t *puVar17;
-  uint8_t auStackY_4c[8];   /* grown: written through an alias up to +8 */
+  uint16_t *puVar17_h;
+  uint32_t auStackY_4c[2];   /* grown: written through an alias up to +8 */
   int iStack_34;
   int iStack_2c;
   
@@ -49,7 +49,7 @@ void configure_metering_regions(ushort *param_1)
   uVar8 = uRam10598529;
   uVar7 = uRam10598528;
   uVar6 = uRam10598527;
-  puVar17 = auStackY_4c;
+  puVar17_h = (uint16_t *)auStackY_4c;
   iVar14 = *(int *)(param_1 + 2);
   iVar16 = *(int *)(param_1 + 4);
   if ((iVar16 == 0) && (*(int *)(param_1 + 6) == 0)) {
@@ -69,71 +69,71 @@ void configure_metering_regions(ushort *param_1)
                uRam1059852d,(uint)param_1[0x13],param_1[0x14],uVar2);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
-  *(short *)(puVar17 + 2) = (short)((int)(uint)param_1[0x14] >> 1);
-  *(short *)(puVar17 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar17_h)[1] = (short)((int)(uint)param_1[0x14] >> 1);
+  ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iVar16 + iVar15),uVar13,(int)(uint)uVar2 >> 1,
-               *(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
-  *(short *)(puVar17 + 2) = (short)((int)(uint)param_1[0x14] >> 1);
-  *(short *)(puVar17 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar17_h)[1] = (short)((int)(uint)param_1[0x14] >> 1);
+  ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar12,(int)(uint)uVar2 >> 1,
-               *(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               puVar17_h[1],puVar17_h[3]);
   uVar3 = param_1[1];
   uVar4 = param_1[10];
   iVar1 = ((int)(uint)uVar3 >> 1) * ((int)(uint)uVar4 >> 1);
   uVar5 = param_1[0x13];
   uVar2 = *param_1;
-  *(ushort *)(puVar17 + 2) = param_1[0x14] - 4;
+  puVar17_h[1] = param_1[0x14] - 4;
   iVar15 = (int)(uint)uVar2 >> 1;
-  *(ushort *)(puVar17 + 6) = uVar4;
+  puVar17_h[3] = uVar4;
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)((uint)uVar3 * (uint)uVar4 + iVar14 + (uint)uVar2),uVar6,
-               (uint)(ushort)(uVar5 - 4),*(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               (uint)(ushort)(uVar5 - 4),puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
-  *(short *)(puVar17 + 2) = (short)((int)(param_1[0x14] - 4) >> 1);
-  *(short *)(puVar17 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 4) >> 1);
+  ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iVar16 + iVar15),uVar8,(int)(uVar2 - 4) >> 1 & 0xffff,
-               *(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
-  *(short *)(puVar17 + 2) = (short)((int)(param_1[0x14] - 4) >> 1);
-  *(short *)(puVar17 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 4) >> 1);
+  ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar7,
-               (int)(uVar2 - 4) >> 1 & 0xffff,*(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               (int)(uVar2 - 4) >> 1 & 0xffff,puVar17_h[1],puVar17_h[3]);
   uVar3 = param_1[1];
   uVar4 = param_1[10];
   uVar2 = *param_1;
   iVar1 = ((int)(uVar3 + 4) >> 1) * ((int)(uint)uVar4 >> 1);
   uVar5 = param_1[0x13];
-  *(ushort *)(puVar17 + 2) = param_1[0x14] - 8;
+  puVar17_h[1] = param_1[0x14] - 8;
   iVar15 = (int)(uVar2 + 4) >> 1;
-  *(ushort *)(puVar17 + 6) = uVar4;
+  puVar17_h[3] = uVar4;
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)((uVar3 + 4) * (uint)uVar4 + 4 + iVar14 + (uint)uVar2),uVar9,
-               (uint)(ushort)(uVar5 - 8),*(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               (uint)(ushort)(uVar5 - 8),puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
-  *(short *)(puVar17 + 2) = (short)((int)(param_1[0x14] - 8) >> 1);
-  *(short *)(puVar17 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 8) >> 1);
+  ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar16 + iVar1 + iVar15),uVar11,(int)(uVar2 - 8) >> 1 & 0xffff
-               ,*(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               ,puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
-  *(short *)(puVar17 + 2) = (short)((int)(param_1[0x14] - 8) >> 1);
-  *(short *)(puVar17 + 6) = (short)((int)(uint)uVar3 >> 1);
+  ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 8) >> 1);
+  ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
   fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar10,
-               (int)(uVar2 - 8) >> 1 & 0xffff,*(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+               (int)(uVar2 - 8) >> 1 & 0xffff,puVar17_h[1],puVar17_h[3]);
   if (*(char *)(param_1 + 0xc) != '\0') {
     uVar3 = param_1[1];
     uVar4 = param_1[10];
     uVar5 = param_1[0x13];
     uVar2 = *param_1;
-    *(ushort *)(puVar17 + 2) = param_1[0x14];
-    *(short *)(puVar17 + 6) = (short)((int)(uint)uVar4 >> 1);
+    puVar17_h[1] = param_1[0x14];
+    ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar4 >> 1);
     fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)
                          ((uint)uVar3 * ((int)(uint)uVar4 >> 1) + iStack_2c +
                          ((int)(uint)uVar2 >> 1)),0xee,(int)(uint)uVar5 >> 1,
-                 *(ushort *)(puVar17 + 2),*(ushort *)(puVar17 + 6));
+                 puVar17_h[1],puVar17_h[3]);
   }
   return;
 }

@@ -41,11 +41,13 @@ int transfer_data_blocks_with_retry(void *param_1,int param_2,int param_3,uint32
   int iVar4;
   uintptr_t sp;
   int *piVar5;
-  uint8_t auStack_58 [4];
+  uint32_t auStack_58[1];
   uint auStack_54 [3];
   int iStack_8;
   
   piVar5 = (int *)auStack_58;
+  _cfg_48.iStack_48 = 0;
+  _cfg_48.iStack_44 = 0;
   _cfg_48.uStack_2c = param_5[1];
   *param_7 = 0;
   _cfg_48.uStack_30 = *(uint *)((int)param_1 + 0x10);
@@ -119,7 +121,7 @@ code_r0x105424ca:
         param_5[1] = _cfg_48.uStack_2c;
         iVar1 = _cfg_48.iStack_48 + _cfg_48.iStack_44;
         *piVar5 = (int)&_cfg_48.iStack_24;
-        iVar1 = FUN_10542b28((int)(param_1), (int)(iVar1 + -1), (int)(uVar2), (uint32_t *)(param_5), (int *)(*piVar5));
+        iVar1 = write_2d_region_with_padding((int)(param_1), (int)(iVar1 + -1), (int)(uVar2), (uint32_t *)(param_5), (int *)(*piVar5));
         if (-1 < iVar1) {
           param_5[1] = _cfg_48.iStack_34;
           *param_6 = _cfg_48.iStack_48 + _cfg_48.iStack_44 + -1;

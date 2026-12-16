@@ -123,10 +123,10 @@ void dispatch_four_virtual_queries(int param_1)
   (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c);
   if (*(char *)(*(int *)(param_1 + 0xf4) + 0x40) != '\0') {
     append_bytes_to_ring_buffer(*(int *)(param_1 + 0xf4),0x1059d500/*ROM*/,0);
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_10),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_e),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_c),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_a),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_10),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_e),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_c),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_a),(int)(1),(void *)(0));
     append_newline_to_buffer(*(int *)(param_1 + 0xf4),0);
   }
   iVar2 = *(int *)(param_1 + 0x2c);
@@ -138,10 +138,10 @@ void dispatch_four_virtual_queries(int param_1)
   (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c);
   if (*(char *)(*(int *)(param_1 + 0xf4) + 0x40) != '\0') {
     append_bytes_to_ring_buffer(*(int *)(param_1 + 0xf4),0x1059d50c/*ROM*/,0);
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_10),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_e),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_c),(int)(1),(void *)(0));
-    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(_cfg_10.uStack_a),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_10),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_e),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_c),(int)(1),(void *)(0));
+    copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_a),(int)(1),(void *)(0));
     append_newline_to_buffer(*(int *)(param_1 + 0xf4),0);
   }
   return;

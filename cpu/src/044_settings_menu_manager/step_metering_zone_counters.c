@@ -42,7 +42,7 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
   uint *puVar16;
   /* stock frame offsets 0x88..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_88[20];
+    uint32_t auStack_88[5];
     uint8_t pad_0_[8];
     uint16_t* apuStack_6c[4];
     uint16_t* puStack_5c;

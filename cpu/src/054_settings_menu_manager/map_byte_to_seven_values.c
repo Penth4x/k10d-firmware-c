@@ -44,5 +44,5 @@ uint32_t map_byte_to_seven_values(void *param_1,uint param_2)
     uVar4 = uVar2 + 3 & 0xff;
   }
   dispatch_seven_virtual_commands_103bd574(param_1,uVar4);
-  return auStack_24[uVar4];
+  return (uVar4 < 7) ? auStack_24[uVar4] : 0;
 }

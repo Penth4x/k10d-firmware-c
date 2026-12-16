@@ -14,7 +14,7 @@ uint32_t FUN_10366686(int param_1)
   uint32_t uVar1;
   
   uVar1 = 0;
-  if ((*(int *)(param_1 + 0x1c) != 0) && (*(int *)(param_1 + 0x1c) == 1)) {
+  if (*(int *)(param_1 + 0x1c) == 1) {
     uVar1 = 0x3060032;
   }
   return uVar1;

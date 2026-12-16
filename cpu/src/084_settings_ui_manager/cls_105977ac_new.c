@@ -14,7 +14,6 @@
 int cls_105977ac_new(cls_105977ac *param_1,uint32_t param_2,void *r6_in,void *r7_in)
 
 {
-  uint32_t extraout_r5;
   
   if ((param_1 != (cls_105977ac *)0x0) ||
      (param_1 = (cls_105977ac *)heap_alloc((void *)0x24), param_1 != (cls_105977ac *)0x0)) {
@@ -29,7 +28,7 @@ int cls_105977ac_new(cls_105977ac *param_1,uint32_t param_2,void *r6_in,void *r7
     (*pcRam105977c0)((int)&param_1->field_0x0 + (int)sRam105977bc);
     (((vtbl_entry*)(param_1->field_0x10))[3].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[3].adj);
-    build_object_graph_from_factory(param_1,extraout_r5,r6_in,r7_in);
+    build_object_graph_from_factory(param_1,0,r6_in,r7_in);
   }
   return (int)param_1;
 }

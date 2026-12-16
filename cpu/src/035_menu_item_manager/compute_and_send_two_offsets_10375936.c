@@ -33,8 +33,8 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   uint8_t send_buf[8];
   uint32_t buf_a[2];
   uint32_t buf_b[2];
-  uint8_t buf_c[8];
-  uint8_t buf_d[4];
+  uint32_t buf_c[2];
+  uint32_t buf_d[2];
   uint32_t pair_buf[9];
 
   obj_a = menu_item_register((int)menu_ctx,0x3020108);
@@ -71,25 +71,19 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   /* pair_buf[3] = 0x260 - word_a, pair_buf[4] = second_word */
   alloc_two_word_pair_1045bc2e(pair_buf + 3, 0x260 - word_a, second_word);
 
-  /* Copy pair_buf[0..1] (8 bytes) into send_buf, then vtbl[2] on obj_a */
+  /* Copy pair_buf[1..2] (8 bytes) into send_buf, then vtbl[2] on obj_a */
   vtbl_a = *(int *)(obj_a + 0xc);
   this_adj = *(short *)(vtbl_a + 0x10);
-  copy_off = 8;
-  do {
-    copy_off -= 4;
-    *(uint32_t *)(send_buf + copy_off) = *(uint32_t *)(pair_buf + copy_off);
-  } while (copy_off != 0);
+  *(uint32_t *)(send_buf + 4) = pair_buf[2];
+  *(uint32_t *)(send_buf + 0) = pair_buf[1];
   ((vtbl_entry *)vtbl_a)[2].fn(obj_a + this_adj, send_buf);
   free_heap_block_if_flagged_1045bc54(send_buf, 2);
 
-  /* Copy pair_buf[2..3] (8 bytes) into send_buf, then vtbl[2] on obj_b */
+  /* Copy pair_buf[3..4] (8 bytes) into send_buf, then vtbl[2] on obj_b */
   vtbl_b = *(int *)(obj_b + 0xc);
   this_adj = *(short *)(vtbl_b + 0x10);
-  copy_off = 8;
-  do {
-    copy_off -= 4;
-    *(uint32_t *)(send_buf + copy_off) = *(uint32_t *)(pair_buf + copy_off + 8);
-  } while (copy_off != 0);
+  *(uint32_t *)(send_buf + 4) = pair_buf[4];
+  *(uint32_t *)(send_buf + 0) = pair_buf[3];
   ((vtbl_entry *)vtbl_b)[2].fn(obj_b + this_adj, send_buf);
   free_heap_block_if_flagged_1045bc54(send_buf, 2);
 

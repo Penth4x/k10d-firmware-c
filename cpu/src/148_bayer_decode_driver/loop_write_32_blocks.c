@@ -39,7 +39,7 @@ int loop_write_32_blocks(void *param_1,int param_2)
       iVar1 = check_transaction_context_flag(*(int *)((int)param_1 + 0x244));
     }
     iVar1 = execute_multi_byte_transfer(*(int *)((int)param_1 + 0x240),0xf0,iVar4,0x2000);
-    if (iVar1 != _DAT_105a7ce8/*ROM*/) {
+    if (iVar1 != (int)_DAT_105a7ce8/*ROM*/) {
       iVar3 = 0;
     }
     release_context_two_fields(*(void **)((int)param_1 + 0x244));

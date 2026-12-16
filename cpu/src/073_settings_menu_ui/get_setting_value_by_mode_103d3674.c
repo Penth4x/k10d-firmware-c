@@ -36,7 +36,7 @@ uint32_t get_setting_value_by_mode_103d3674(cls_105961e8 *param_1,int param_2)
     if (bRam105961e5 == uVar3) {
       iVar2 = 1;
     }
-    uVar1 = auStack_10[iVar2];
+    if (iVar2 != 0xff) { uVar1 = auStack_10[iVar2]; }
   }
   return uVar1;
 }

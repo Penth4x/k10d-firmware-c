@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param_3)
+uint build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -58,6 +58,5 @@ void build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param
   puVar7[3] = param_2;
   puVar7[7] = (char)uVar1;
   puVar7[0xb] = uVar6;
-  call_helper_and_notify_result(&frame_.uStack_9,iVar3,iVar5,param_3,puVar7[3],puVar7[7],puVar7[0xb]);
-  return;
+  return call_helper_and_notify_result(&frame_.uStack_9,iVar3,iVar5,param_3,puVar7[3],puVar7[7],puVar7[0xb]);
 }

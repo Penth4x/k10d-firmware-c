@@ -95,8 +95,6 @@ void set_mode_index_and_dispatch_10407a52(void *param_1,uint32_t param_2)
     pbVar4 = (byte *)0x105993c4/*ROM*/;
     break;
   case 0xf:
-    bVar1 = true;
-    goto LAB_10407bc0;
   case 0xffffffff:
     bVar1 = true;
     goto LAB_10407bc0;

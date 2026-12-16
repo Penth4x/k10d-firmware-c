@@ -28,7 +28,7 @@ void finalize_and_clear_object_state(int param_1)
   iVar4 = *(int *)(*(int *)(param_1 + 0x8c) + 0x8d4);
   (((vtbl_entry*)(iVar4))[18].fn)(*(int *)(param_1 + 0x8c) + (int)((vtbl_entry*)(iVar4))[18].adj);
   if (*(ushort *)(*(int *)(param_1 + 0x8c) + 0x690) + 1 ==
-      (uint)*(ushort *)(*(int *)(param_1 + 0x8c) + 0x692)) {
+      (int)*(ushort *)(*(int *)(param_1 + 0x8c) + 0x692)) {
     init_event_queue_and_send_msg(param_1);
     check_mode_transition_preconditions(param_1,0);
   }

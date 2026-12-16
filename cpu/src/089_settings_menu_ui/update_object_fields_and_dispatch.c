@@ -15,9 +15,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_object_fields_and_dispatch(int *param_1,uint32_t param_2)
+void update_object_fields_and_dispatch(cls_10597c80 *_self_p1,uint32_t param_2)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   short sVar1;
   ushort uVar2;
   char cVar3;
@@ -34,12 +35,8 @@ void update_object_fields_and_dispatch(int *param_1,uint32_t param_2)
   } frame_;
   frame_.sStack_a = 0;
   cVar3 = *(char *)(param_1 + 9);
-  if (cVar3 != '\0') {
-    iVar4 = get_or_create_singleton_object_1046d20c();
-  }
-  else {
-    iVar4 = get_or_create_singleton_object_1046d20c();
-  }
+  iVar4 = get_or_create_singleton_object_1046d20c();
+
   call_two_helpers_with_byte(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),param_2,cVar3 != '\0')
   ;
   bVar6 = read_byte_at_offset_5((char *)((int)param_1 + 0x2a));

@@ -20,7 +20,7 @@ uint32_t try_primary_then_fallback_handler(void *param_1,uint8_t *param_2,uint *
 
 {
   bool bVar1;
-  int extraout_r4;
+  int iVar_cmd;
   uint32_t uVar2;
   uint32_t uVar3;
   uint32_t uVar4;
@@ -28,7 +28,7 @@ uint32_t try_primary_then_fallback_handler(void *param_1,uint8_t *param_2,uint *
   int *piVar5;
   /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_24[8];
+    uint32_t auStack_24[2];
     uint8_t pad_0_[16];
     uint8_t auStack_c[2];
     uint8_t auStack_a[2];
@@ -46,8 +46,8 @@ uint32_t try_primary_then_fallback_handler(void *param_1,uint8_t *param_2,uint *
       uVar4 = *(uint32_t *)((int)param_1 + 0x30);
       *piVar5 = *(uint32_t *)((int)param_1 + 0x34);
       piVar5[1] = uVar4;
-      write_two_stage_command(param_1,0,uVar2,uVar3,*piVar5,piVar5[1]);
-      if ((extraout_r4 != 2) && (extraout_r4 != 0)) {
+      iVar_cmd = write_two_stage_command(param_1,0,uVar2,uVar3,*piVar5,piVar5[1]);
+      if ((iVar_cmd != 2) && (iVar_cmd != 0)) {
         return 1;
       }
     }

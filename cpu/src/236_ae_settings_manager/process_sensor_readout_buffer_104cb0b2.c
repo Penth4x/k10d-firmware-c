@@ -33,26 +33,25 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   int iVar7;
   uintptr_t sp;
   int *piVar8;
-  uint8_t auStack_704 [8];
-  struct {   /* stock frame layout: SP-0x6c4 .. SP-0x44 (0x680 bytes) */
+  uint32_t auStack_704[2];
+  struct {   /* stock frame layout: SP-0x6c4 .. SP-0x18 (0x6ac bytes: auStack_74 is 0x5c bytes) */
     uint uStack_6c4;  /* +0x00 */
-    uint8_t auStack_6c0[4];  /* +0x04 */
+    uint32_t auStack_6c0[1];  /* +0x04 */
     uint32_t uStack_6bc;  /* +0x08 */
     uint8_t auStack_6b8[8];  /* +0x0c */
     cls_105b9458 cStack_6b0;  /* +0x14 */
     cls_105b9458 cStack_49c;  /* +0x228 */
     cls_105b9458 cStack_288;  /* +0x43c */
-    uint8_t auStack_74[44];  /* +0x650 */
+    uint32_t auStack_74[11];  /* +0x650 */
     int iStack_48;  /* +0x67c */
+    uint8_t _pad_680[44];  /* +0x680..+0x6ab: tail of 0x5c-byte struct at auStack_74 */
   } _cfg_6c4;
-  struct {   /* stock frame layout: SP-0x1c .. SP-0x14 (0x8 bytes) */
+  struct {   /* stock frame layout: SP-0x1c .. SP-0x8 (0x14 bytes, merged) */
     uint32_t uStack_1c;  /* +0x00 */
     uint8_t auStack_18[4];  /* +0x04 */
+    uint32_t uStack_14;  /* +0x08 */
+    uint8_t auStack_10[8];  /* +0x0c */
   } _cfg_1c;
-  struct {   /* stock frame layout: SP-0x14 .. SP-0x8 (0xc bytes) */
-    uint32_t uStack_14;  /* +0x00 */
-    uint8_t auStack_10[8];  /* +0x04 */
-  } _cfg_14;
   
   piVar8 = (int *)auStack_704;
   cls_105b9458_new(&_cfg_6c4.cStack_6b0);
@@ -85,11 +84,11 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   } while (iVar7 != 0);
   _cfg_6c4.uStack_6c4 = return_first_word_1045c514((uint32_t *)_cfg_6c4.auStack_6c0);
   _cfg_6c4.uStack_6c4 = _cfg_6c4.uStack_6c4 & 0xffff;
-  copy_two_words_from_param2((int)_cfg_14.auStack_10,(int)pcVar6);
+  copy_two_words_from_param2((int)_cfg_1c.auStack_10,(int)pcVar6);
   iVar2 = 8;
   do {
     iVar7 = iVar2 + -4;
-    *(uint32_t *)(_cfg_6c4.auStack_6b8 + iVar2 + -4) = *(uint32_t *)((int)&_cfg_14.uStack_14 + iVar2);
+    *(uint32_t *)(_cfg_6c4.auStack_6b8 + iVar2 + -4) = *(uint32_t *)((int)&_cfg_1c.uStack_14 + iVar2);
     iVar2 = iVar7;
   } while (iVar7 != 0);
   uVar3 = read_struct_field_at_offset_4(_cfg_6c4.auStack_6b8);

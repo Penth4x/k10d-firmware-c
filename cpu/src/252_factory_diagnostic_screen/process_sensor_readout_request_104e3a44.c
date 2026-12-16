@@ -96,7 +96,7 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
           *(uint32_t *)(param_4 + 0x2d8) = *(uint32_t *)(iVar1 + 4);
           iVar1 = compute_struct_array_offset((int)&_cfg_2e4.cStack_2e4,2);
           *(uint *)(param_4 + 0x2dc) = (uint)*(ushort *)(iVar1 + 0x24);
-          if ((((uint32_t)(*(uint64_t *)&_cfg_2e4.cStack_2e4 >> 3360)) != 0) &&
+          if ((*(uint32_t *)((char *)&_cfg_2e4.cStack_2e4 + 0x1a4) != 0) &&
              (puVar6 = &_cfg_2e4.cStack_2e4.field_0x1a8, puVar6 != (uint8_t *)0x0)) {
             uVar4 = read_first_word_1045c66c((void*)(puVar6));
             *(uint16_t *)(param_4 + 0x2aa) = uVar4;
@@ -119,8 +119,10 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
         cls_105aae34_delete(&_cfg_2e4.cStack_12c,2);
         cls_105b572c_delete(&_cfg_2e4.cStack_2e4,2);
       }
-      iVar1 = *(int *)param_1[2];
-      (((vtbl_entry*)(iVar1))[6].fn)(param_1[2] + (int)((vtbl_entry*)(iVar1))[6].adj,_cfg_2e4.uStack_c);
+      if (param_1[2] != 0) {
+        iVar1 = *(int *)param_1[2];
+        (((vtbl_entry*)(iVar1))[6].fn)(param_1[2] + (int)((vtbl_entry*)(iVar1))[6].adj,_cfg_2e4.uStack_c);
+      }
       return uVar2;
     }
     *(short *)(param_4 + 700) = (short)uVar2;

@@ -27,45 +27,45 @@ void format_and_render_menu_item_10389774(int menu_item_id, uint status_code, ui
   int *pair_addr_slot;
   uint8_t pair_addr_buf[4];
   uint8_t heap_flag;
-  uint **ratio_b;
-  uint **ratio_a;
+  uint ratio_b;
+  uint ratio_a;
 
   pair_addr_slot = (int *)pair_addr_buf;
   alloc_one_byte_if_null_10409cf6(&heap_flag);
-  ratio_b = (uint **)0x0;
-  ratio_a = (uint **)0x0;
-  fmt_arg2 = &ratio_b;
+  ratio_b = 0;
+  ratio_a = 0;
+  fmt_arg2 = (uint ***)&ratio_b;
   *pair_addr_slot = (int)&ratio_a;
   compute_aspect_ratio_components(&heap_flag, status_code, (uint)status_detail,
-                                  (uint *)fmt_arg2, (uint *)*pair_addr_slot);
-  if (((uint ***)ratio_a == (uint ***)0x0) ||
-     (fmt_arg2 = (uint ***)ratio_b, (uint ***)ratio_b == (uint ***)0x0)) {
+                                  &ratio_b, (uint *)*pair_addr_slot);
+  if ((ratio_a == 0) ||
+     (fmt_arg2 = (uint ***)(uintptr_t)ratio_b, ratio_b == 0)) {
     fmt_string = (char *)0x10559830/*ROM*/;
   }
-  else if ((uint ***)ratio_a == (uint ***)0x1) {
-    if (ratio_b < (uint ***)0x186a0) {
+  else if (ratio_a == 1) {
+    if (ratio_b < 0x186a0) {
       fmt_string = (char *)0x10559840/*ROM*/;
-      status_detail = (uint ***)ratio_b;
+      status_detail = (uint ***)(uintptr_t)ratio_b;
     }
     else {
       fmt_string = (char *)0x10559838/*ROM*/;
     }
   }
-  else if ((uint ***)ratio_a == (uint ***)0xa) {
-    if ((uint ***)ratio_b == (uint ***)0x1) {
+  else if (ratio_a == 0xa) {
+    if (ratio_b == 1) {
       fmt_string = (char *)0x10559844/*ROM*/;
     }
     else {
       fmt_string = (char *)0x1055984c/*ROM*/;
-      status_detail = (uint ***)((uint)ratio_b / 10);
-      fmt_arg2 = (uint ***)((uint)ratio_b % 10);
+      status_detail = (uint ***)(uintptr_t)(ratio_b / 10);
+      fmt_arg2 = (uint ***)(uintptr_t)(ratio_b % 10);
     }
   }
   else {
-    if ((uint ***)ratio_b != (uint ***)0x1) goto LAB_10389882;
-    if (ratio_a < (uint ***)0x2710) {
+    if (ratio_b != 1) goto LAB_10389882;
+    if (ratio_a < 0x2710) {
       fmt_string = (char *)0x1055985c/*ROM*/;
-      status_detail = (uint ***)ratio_a;
+      status_detail = (uint ***)(uintptr_t)ratio_a;
     }
     else {
       fmt_string = (char *)0x10559854/*ROM*/;

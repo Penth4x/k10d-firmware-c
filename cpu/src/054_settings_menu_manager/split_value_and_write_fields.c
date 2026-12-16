@@ -19,13 +19,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void split_value_and_write_fields(int *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+void split_value_and_write_fields(cls_10594f8c *_self_p1,uint32_t param_2,uint32_t param_3,int param_4)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   uint uVar1;
   uint uVar2;
   int iVar3;
-  uint extraout_r4;
+  uint uVar_val;
   uint uVar4;
   uint32_t uVar5;
   uintptr_t sp;
@@ -34,9 +35,9 @@ void split_value_and_write_fields(int *param_1,uint32_t param_2,uint32_t param_3
   
   auStack_c[0] = 0;
   auStack_c[1] = 0;
-  build_and_send_status_packet_103c0b8c((int)param_1,param_2,param_3,param_4);
-  auStack_c[0] = (short)(extraout_r4 / 10000);
-  auStack_c[1] = (short)extraout_r4 + auStack_c[0] * -10000;
+  uVar_val = build_and_send_status_packet_103c0b8c((int)param_1,param_2,param_3,param_4);
+  auStack_c[0] = (short)(uVar_val / 10000);
+  auStack_c[1] = (short)uVar_val + auStack_c[0] * -10000;
   if ((*(ushort *)(param_1 + 3) & 2) == 2) {
     auStack_24[0] = 0x102004d;
     auStack_24[1] = 0x102004e;

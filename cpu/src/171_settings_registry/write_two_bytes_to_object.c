@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_bytes_to_object(int *param_1,uint8_t param_2,uint8_t param_3)
+void write_two_bytes_to_object(cls_105aaf90 *_self_p1,uint8_t param_2,uint8_t param_3)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   *(uint8_t *)(*param_1 + 0x2a) = param_2;
   *(uint8_t *)(*param_1 + 0x2b) = param_3;
   return;

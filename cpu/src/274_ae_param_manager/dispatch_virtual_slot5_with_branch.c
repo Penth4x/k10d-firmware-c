@@ -23,7 +23,7 @@ void dispatch_virtual_slot5_with_branch(cls_105d6484 *param_1,uint32_t param_2,u
   int iVar1;
   uintptr_t sp;
   uint32_t *puVar2;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[1];
   
   puVar2 = (uint32_t *)auStack_18;
   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)

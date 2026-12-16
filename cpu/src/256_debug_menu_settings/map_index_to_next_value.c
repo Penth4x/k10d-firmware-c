@@ -27,6 +27,8 @@ uint32_t map_index_to_next_value(uint32_t param_1,uint32_t param_2)
     break;
   case 0x17:
     param_2 = 0x18;
+  default:
+    break;
   }
   return param_2;
 }

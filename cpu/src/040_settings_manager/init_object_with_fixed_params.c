@@ -24,7 +24,7 @@ void init_object_with_fixed_params(cls_10563ba4 *param_1,uint32_t param_2,void *
   void *pvVar1;
   uintptr_t sp;
   int *piVar2;
-  uint8_t auStack_10 [4];
+  uint32_t auStack_10[1];
   
   piVar2 = (int *)auStack_10;
   forward_call_via_offset_0x20(param_1,(uint *)0x10562230/*ROM*/,param_3,param_4);

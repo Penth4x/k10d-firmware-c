@@ -44,5 +44,5 @@ uint32_t map_key_code_to_stack_index(void *param_1,uint param_2)
     uVar4 = uVar2 + 3 & 0xff;
   }
   dispatch_virtual_event_by_index(param_1,uVar4);
-  return auStack_24[uVar4];
+  return (uVar4 < 7) ? auStack_24[uVar4] : 0;
 }

@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void build_menu_with_dynamic_item(int *param_1)
+void build_menu_with_dynamic_item(cls_1059639c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   ushort uVar1;
   uint32_t uVar2;
   short *psVar3;
@@ -36,10 +37,7 @@ void build_menu_with_dynamic_item(int *param_1)
     uVar2 = menu_item_register(*param_1,0x18c0054);
     psVar3 = &auStack_c[0];
   }
-  else if (uVar1 < 0xc) {
-    uVar2 = menu_item_register(*param_1,0x18c0054);
-  }
-  else if (uVar1 == 0xc) {
+  else if ((uVar1 < 0xc) || (uVar1 == 0xc)) {
     uVar2 = menu_item_register(*param_1,0x18c0054);
   }
   else {

@@ -39,13 +39,13 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     current_target = (uint32_t *)obj->field_0xc8;
     if ((current_target != (uint32_t *)0x0) && (arg_ptr == (uint32_t *)0x0)) {
       current_mode = obj->field_0x38;
-      if ((current_mode == obj->field_0x74) && (current_target == (uint32_t *)0x1)) {
+      if ((current_mode == (int)obj->field_0x74) && (current_target == (uint32_t *)0x1)) {
         clear_flag_and_invoke_virtual_slot(obj->field_0x74);
       }
-      else if ((current_mode == obj->field_0x90) && (current_target == (uint32_t *)0x1)) {
+      else if ((current_mode == (int)obj->field_0x90) && (current_target == (uint32_t *)0x1)) {
         clear_flag_and_invoke_virtual_10407630(obj->field_0x90);
       }
-      else if (current_mode == obj->field_0x8c) {
+      else if (current_mode == (int)obj->field_0x8c) {
         obj->field_0xc8 = 0;
         set_flg_obj(&obj->field_0xcc, 0x10000);
       }

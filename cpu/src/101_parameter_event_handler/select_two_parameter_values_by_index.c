@@ -11,11 +11,7 @@ void select_two_parameter_values_by_index(void *param_1,int param_2,uint16_t *pa
 {
   uint16_t uVar1;
   
-  if (param_2 == 0) {
-    *param_3 = 0xf20;
-    uVar1 = 0xa20;
-  }
-  else if (param_2 == 1) {
+  if (param_2 == 1) {
     *param_3 = 0xbc0;
     uVar1 = 2000;
   }

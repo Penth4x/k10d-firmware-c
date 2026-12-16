@@ -21,8 +21,6 @@ uint32_t map_event_code_to_value(uint32_t unused_event_context, uint32_t event_c
 
   switch (event_code) {
   case 0:
-    mapped_value = 8;
-    break;
   default:
     mapped_value = 8;
     break;

@@ -17,8 +17,10 @@
 int heap_alloc_one_byte_1045926e(int existing_ptr)
 
 {
+  void *pv_alloc_;
   if (existing_ptr == 0) {
-    existing_ptr = heap_alloc((void *)1);
+    pv_alloc_ = heap_alloc((void *)1);
+    existing_ptr = (uintptr_t)pv_alloc_;
   }
   return existing_ptr;
 }

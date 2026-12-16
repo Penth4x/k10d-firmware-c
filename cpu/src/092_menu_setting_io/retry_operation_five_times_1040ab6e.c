@@ -13,7 +13,7 @@ int retry_operation_five_times_1040ab6e(void *param_1,uint32_t param_2,int param
   int iVar2;
   uintptr_t sp;
   int *piVar3;
-  uint8_t auStack_2c [8];
+  uint32_t auStack_2c[2];
   
   piVar3 = (int *)auStack_2c;
   iVar2 = 0;

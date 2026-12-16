@@ -23,14 +23,12 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
   short sVar1;
   uint16_t uVar2;
   uint16_t uVar3;
-  code *pcVar4;
+  vfn_menu_rect_t pcVar4;
   uint32_t uVar5;
   int iVar6;
   uint32_t uVar7;
   int iVar8;
   uintptr_t sp;
-  uint8_t *puVar9;
-  uint8_t *puVar10;
   /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_4c[8];
@@ -38,13 +36,10 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
     uint32_t auStack_18[2];
     uint32_t auStack_10[2];
   } frame_;
-  puVar9 = frame_.auStack_4c;
   uVar7 = 0;
-  puVar10 = frame_.auStack_4c;
   if (param_1->field_0x22 == 0xff) {
     uVar5 = setting_get(param_1->field_0x8,0xa6);
     param_1->field_0x22 = (char)uVar5;
-    puVar10 = puVar9;
   }
   if (param_2 == 0x18f0072) {
     iVar6 = setting_get(param_1->field_0x8,0xa9);
@@ -85,13 +80,11 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
   if (param_2 == 0x18f0011) {
     set_level_state_and_notify(param_1,param_1->field_0x22);
     iVar6 = menu_item_register((int)param_1->field_0x0,0x18f005b);
-    uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
-    uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
-    pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
+    uVar2 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
+    uVar3 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
+    pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar6 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar6 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar10 + 2) = 0xc;
-    *(uint16_t *)(puVar10 + 6) = 0xc;
-    (*pcVar4)(sVar1 + iVar6,0x10,uVar2,uVar3);
+    pcVar4(sVar1 + iVar6,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
     forward_two_args_to_helper_10493bf8((int *)(iVar6),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
@@ -100,13 +93,11 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
   if (param_2 == 0x18f005d) {
     set_level_state_and_notify(param_1,param_1->field_0x22);
     iVar6 = menu_item_register((int)param_1->field_0x0,0x18f005b);
-    uVar2 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
-    uVar3 = *(uint16_t *)((uint8_t *)&DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
-    pcVar4 = *(code **)(*(int *)(iVar6 + 0xc) + 0xf4);
+    uVar2 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + (uint)(byte)param_1->field_0x22 * 4);
+    uVar3 = *(uint16_t *)(DAT_8001cca0/*SDRAM*/ + ((uint)(byte)param_1->field_0x22 * 2 + 1) * 2);
+    pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar6 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar6 + 0xc) + 0xf0);
-    *(uint16_t *)(puVar10 + 2) = 0xc;
-    *(uint16_t *)(puVar10 + 6) = 0xc;
-    (*pcVar4)(sVar1 + iVar6,0x10,uVar2,uVar3);
+    pcVar4(sVar1 + iVar6,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
     forward_two_args_to_helper_10493bf8((int *)(iVar6),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);

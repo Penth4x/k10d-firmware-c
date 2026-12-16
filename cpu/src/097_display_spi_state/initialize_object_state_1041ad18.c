@@ -18,13 +18,15 @@
 uint32_t initialize_object_state_1041ad18(cls_1059cbf0 *param_1)
 
 {
+  void *pv_alloc_;
   uint32_t uVar1;
   void *pvVar2;
   uint32_t *puVar3;
   int iVar4;
   
-  alloc_pool_and_init_task(&param_1->field_0x10,10,0x2000,4);
-  uVar1 = get_or_init_singleton_object_1051d40e();
+  alloc_pool_and_init_task(&param_1->base_105a2c1c,10,0x2000,4);
+  pv_alloc_ = get_or_init_singleton_object_1051d40e();
+  uVar1 = (uintptr_t)pv_alloc_;
   param_1->field_0x44 = uVar1;
   uVar1 = get_sysparam_store_instance();
   param_1->field_0x48 = uVar1;

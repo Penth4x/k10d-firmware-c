@@ -11,17 +11,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_10564150_new(uint32_t *param_1)
+uint32_t * cls_10564150_new(cls_10564150 *_self_p1)
 
 {
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0xdc), param_1 != (uint32_t *)0x0)) {
     cls_1059e100_new(param_1);
-    cls_105a2c1c_new(param_1 + 1);
-    cls_1059e490_new(param_1 + 6);
+    cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 1));
+    cls_1059e490_new((cls_1059e490 *)(param_1 + 6));
     cls_1059e478_new(param_1 + 7);
-    cls_105a2a8c_new(param_1 + 8);
-    cls_1059e458_new(param_1 + 10);
+    cls_105a2a8c_new((cls_105a2a8c *)(param_1 + 8));
+    cls_1059e458_new((cls_1059e458 *)(param_1 + 10));
     *param_1 = 0x10564150/*ROM*/;
     param_1[5] = 0x105641c0/*ROM*/;
     param_1[6] = 0x105641d8/*ROM*/;
@@ -76,7 +77,7 @@ uint32_t * cls_10564150_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x31) = 0;
     *(uint8_t *)((int)param_1 + 0xc5) = 0;
     param_1[0x32] = 0;
-    cls_105a2af8_new(param_1 + 0x33);
+    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x33));
     *(uint8_t *)(param_1 + 0x35) = 0;
     *(uint8_t *)((int)param_1 + 0xd5) = 0;
     *(uint8_t *)((int)param_1 + 0xd6) = 0;

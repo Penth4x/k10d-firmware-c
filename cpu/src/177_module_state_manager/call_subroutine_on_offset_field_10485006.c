@@ -13,9 +13,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_on_offset_field_10485006(int param_1)
+void call_subroutine_on_offset_field_10485006(int param_1,int param_2,int param_3)
 
 {
-  FUN_10428ee4((int)(param_1 + 0x14), (int)(__frv_reg_unset(5)), (int)(__frv_reg_unset(6)));
+  FUN_10428ee4((int)(param_1 + 0x14), param_2, param_3);
   return;
 }

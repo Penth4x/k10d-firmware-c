@@ -15,8 +15,8 @@ uint32_t FUN_1045f4b4(int param_1,int param_2)
   
   if ((param_2 == 0) || (param_2 == 3)) {
     uVar1 = 0;
-    if ((*(char *)(param_1 + 4 + *(int *)(&DAT_105a5fcc/*ROM*/ + param_2 * 8) + 1) != '\0') ||
-       ((*(byte *)(param_1 + 4 + *(int *)(&DAT_105a5fcc/*ROM*/ + param_2 * 8)) & 7) != 0)) {
+    if ((*(char *)(param_1 + 4 + *(int *)( DAT_105a5fcc/*ROM*/ + param_2 * 8) + 1) != '\0') ||
+       ((*(byte *)(param_1 + 4 + *(int *)( DAT_105a5fcc/*ROM*/ + param_2 * 8)) & 7) != 0)) {
       uVar1 = 1;
     }
   }
@@ -29,8 +29,8 @@ uint32_t FUN_1045f4b4(int param_1,int param_2)
   }
   else {
     uVar1 = 1;
-    if ((*(byte *)(*(int *)(&DAT_105a5fcc/*ROM*/ + param_2 * 8) + param_1 + 4) &
-        (&DAT_105a5fd0/*ROM*/)[param_2 * 8]) == 0) {
+    if ((*(byte *)(*(int *)( DAT_105a5fcc/*ROM*/ + param_2 * 8) + param_1 + 4) &
+        DAT_105a5fd0[param_2 * 8]) == 0) {
       uVar1 = 0;
     }
   }

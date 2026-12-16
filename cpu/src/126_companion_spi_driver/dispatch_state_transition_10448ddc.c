@@ -22,7 +22,7 @@ int dispatch_state_transition_10448ddc(void *param_1,int param_2,uint param_3,ui
   int iVar1;
   uintptr_t sp;
   int *piVar2;
-  uint8_t auStack_18 [4];
+  uint32_t auStack_18[1];
   
   piVar2 = (int *)auStack_18;
   compute_and_store_timeout_value(param_1,1,param_3);

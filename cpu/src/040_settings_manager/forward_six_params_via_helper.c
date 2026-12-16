@@ -14,19 +14,18 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_six_params_via_helper(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+int forward_six_params_via_helper(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5,uint32_t param_6)
 
 {
   void *pvVar1;
   uintptr_t sp;
   uint32_t *puVar2;
-  uint8_t auStack_1c [8];
+  uint32_t auStack_1c[2];
   
   puVar2 = (uint32_t *)auStack_1c;
   pvVar1 = (void *)get_or_create_sram_object_1040a240();
   *puVar2 = param_5;
   puVar2[1] = param_6;
-  write_two_stage_command(pvVar1,param_2,param_3,param_4,*puVar2,puVar2[1]);
-  return;
+  return write_two_stage_command(pvVar1,param_2,param_3,param_4,*puVar2,puVar2[1]);
 }

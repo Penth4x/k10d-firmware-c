@@ -32,14 +32,16 @@ void issue_sequential_command_updates(int param_1)
   int iVar7;
   uintptr_t sp;
   uint8_t *puVar8;
-  uint8_t auStackY_a0[16];   /* grown: written through an alias up to +16 */
+  uint16_t *puVar8_h;
+  uint32_t auStackY_a0[4];   /* grown: written through an alias up to +16 */
   /* stock frame offsets 0x68..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_68[79];
     uint8_t auStack_19[9];
     uint16_t auStack_10[4];
   } frame_;
-  puVar8 = auStackY_a0;
+  puVar8 = (uint8_t *)auStackY_a0;
+  puVar8_h = (uint16_t *)auStackY_a0;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9b68/*ROM*/,6,0xff,'\0');
   iVar2 = get_or_create_singleton_object_1046d20c();
   iVar1 = *(int *)(iVar2 + 4);
@@ -47,13 +49,13 @@ void issue_sequential_command_updates(int param_1)
   puVar8[3] = 0;
   puVar8[7] = 0;
   puVar8[0xb] = 0;
-  puVar6 = (uint16_t *)(frame_.auStack_19 + 9);
+  puVar6 = frame_.auStack_10;
   puVar8[0xf] = 0;
   alloc_and_init_small_struct_1045c524(puVar6,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar8[3],puVar8[7],puVar8[0xb],puVar8[0xf]);
   iVar2 = 8;
   do {
     iVar7 = iVar2 + -1;
-    frame_.auStack_19[iVar2] = frame_.auStack_19[iVar2 + 8];
+    frame_.auStack_19[iVar2] = ((uint8_t *)frame_.auStack_10)[iVar2 - 1];
     iVar2 = iVar7;
   } while (iVar7 != 0);
   forward_param_to_helper_1046c8e8(iVar1,frame_.auStack_19 + 1);
@@ -62,21 +64,21 @@ void issue_sequential_command_updates(int param_1)
   bVar4 = read_byte_at_offset_six(puVar6);
   bVar5 = read_byte_at_offset_seven(puVar6);
   format_string_to_buffer_10545140(frame_.auStack_68,&DAT_105a9b74/*ROM*/,(void *)(uint)bVar4,(void *)(uint)bVar5);
-  *(uint16_t *)(puVar8 + 2) = 6;
-  *(uint16_t *)(puVar8 + 6) = 0xff;
+  puVar8_h[1] = 6;
+  puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,frame_.auStack_68,*(uint16_t *)(puVar8 + 2),*(uint16_t *)(puVar8 + 6),
+  dispatch_actuator_drive_command(param_1,5,2,frame_.auStack_68,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   wait_for_state_two_with_optional_delay(param_1,uVar3);
-  *(uint16_t *)(puVar8 + 2) = 6;
-  *(uint16_t *)(puVar8 + 6) = 0xff;
+  puVar8_h[1] = 6;
+  puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9b8c/*ROM*/,*(uint16_t *)(puVar8 + 2),*(uint16_t *)(puVar8 + 6),
+  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9b8c/*ROM*/,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
-  *(uint16_t *)(puVar8 + 2) = 6;
-  *(uint16_t *)(puVar8 + 6) = 0xff;
+  puVar8_h[1] = 6;
+  puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,&DAT_105a9ba0/*ROM*/,*(uint16_t *)(puVar8 + 2),*(uint16_t *)(puVar8 + 6),
+  dispatch_actuator_drive_command(param_1,5,2,&DAT_105a9ba0/*ROM*/,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   free_heap_if_flag_set_1045c56c(puVar6,2);
   return;

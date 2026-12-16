@@ -47,7 +47,7 @@ char poll_for_matching_event_103737b4(void *param_1,uint32_t param_2)
     iVar2 = read_field_at_offset_eight_1036ba06(param_1,0xffffffff);
     if (iVar2 != 1) goto LAB_1037386a;
     iStack_c = 0;
-    dispatch_event_and_return_offset(param_1,&iStack_c,0xffffffff);
+    dispatch_event_and_return_offset((cls_10557c88_hdr *)(void *)param_1,&iStack_c,0xffffffff);
     if ((iStack_c == 0) ||
        ((*(short *)(iStack_c + 4) == *(short *)((int)param_1 + 0x30) &&
         (*(short *)(iStack_c + 6) == *(short *)((int)param_1 + 0x32))))) goto LAB_1037386a;

@@ -30,10 +30,7 @@ uint32_t advance_state_on_virtual_call(int param_1,int *param_2)
     }
     else {
       iVar1 = *(int *)(param_1 + 0x40);
-      if (iVar1 < 4) {
-        iVar1 = iVar1 + 1;
-      }
-      else if (iVar1 < 5) {
+      if (iVar1 < 5) {
         iVar1 = iVar1 + 1;
       }
       else {

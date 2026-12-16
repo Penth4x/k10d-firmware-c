@@ -64,12 +64,8 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
     }
     if (entry_idx == 0) {
       bit_is_clear = (new_val & 2) == 0;
-      if (bit_is_clear) {
-        singleton = initialize_singleton_object_1045d6a0();
-      }
-      else {
-        singleton = initialize_singleton_object_1045d6a0();
-      }
+      singleton = initialize_singleton_object_1045d6a0();
+    
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x15, (uint)(!bit_is_clear));
       if ((new_val & 4) == 0) {
         singleton = initialize_singleton_object_1045d6a0();
@@ -95,20 +91,12 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
       }
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x17, (uint)sub_flag);
       bit_is_clear = (new_val & 4) == 0;
-      if (bit_is_clear) {
-        singleton = initialize_singleton_object_1045d6a0();
-      }
-      else {
-        singleton = initialize_singleton_object_1045d6a0();
-      }
+      singleton = initialize_singleton_object_1045d6a0();
+    
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xd, (uint)(!bit_is_clear));
       bit_is_clear = (new_val & 8) == 0;
-      if (bit_is_clear) {
-        singleton = initialize_singleton_object_1045d6a0();
-      }
-      else {
-        singleton = initialize_singleton_object_1045d6a0();
-      }
+      singleton = initialize_singleton_object_1045d6a0();
+    
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xc, (uint)(!bit_is_clear));
       if ((new_val & 0x10) == 0) {
         singleton = initialize_singleton_object_1045d6a0();

@@ -20,7 +20,6 @@
 void copy_struct_to_buffer(void *param_1)
 
 {
-  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   int iVar2;
   void *pvVar3;
@@ -42,7 +41,7 @@ void copy_struct_to_buffer(void *param_1)
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -1;
-    (((uint8_t *)stk_frame + 0x0))[iVar1] = *(uint8_t *)(iVar4 + (int)pvVar3);
+    auStack_10[iVar4] = *(uint8_t *)(iVar4 + (int)pvVar3);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   forward_param_to_helper_1046c8e8(iVar2,auStack_10);

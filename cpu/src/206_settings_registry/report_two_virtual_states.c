@@ -87,6 +87,8 @@ void report_two_virtual_states(int param_1,int param_2)
     break;
   case 0x11:
     uVar2 = 0x11;
+  default:
+    break;
   }
   write_byte_to_struct_offset_104a8be2(param_2,0,uVar2);
   uVar2 = 0;
@@ -150,6 +152,8 @@ void report_two_virtual_states(int param_1,int param_2)
     break;
   case 0x12:
     uVar2 = 0x12;
+  default:
+    break;
   }
   write_byte_to_struct_offset_104a8be2(param_2,1,uVar2);
   iVar3 = query_object_slot_three_104a6a48(param_1);

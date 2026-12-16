@@ -41,7 +41,7 @@ uint32_t process_three_stage_operation(uint32_t param_1,void *param_2,uint32_t p
   if (iVar1 == 0) {
 LAB_104dde96:
     uVar2 = add_offset_by_flag(param_3,0);
-    (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,4);
+    store_value_at_offset_0x20_104d7eb2(uVar2,4);
   }
   else {
     _cfg_6c.iStack_c = 0;

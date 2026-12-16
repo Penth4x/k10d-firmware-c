@@ -40,7 +40,7 @@ uint32_t process_two_config_entries_104dc6f0(uint32_t param_1,void *param_2,uint
     bVar3 = get_upper_half_of_result(param_2,&uStack_c);
     if (bVar3) {
       uVar2 = compute_struct_offset_104d6852(param_3,1);
-      uVar4 = FUN_104d794a((int)(__frv_reg_unset(4)));
+      uVar4 = FUN_104d794a((int)uVar2);
       iVar1 = call_subroutine_and_store_result((int *)(uVar4),(int)(uStack_c));
       if (iVar1 != 0) {
         uVar2 = FUN_104d794a((int)(uVar2));
@@ -62,7 +62,7 @@ uint32_t process_two_config_entries_104dc6f0(uint32_t param_1,void *param_2,uint
       uVar2 = add_offset_by_flag(param_3,0);
       uVar4 = 3;
     }
-    (*(code *)&store_value_at_offset_0x20_104d7eb2)(uVar2,uVar4);
+    store_value_at_offset_0x20_104d7eb2(uVar2,uVar4);
   }
 LAB_104dc7ca:
   reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_4c.cStack_4c,2);

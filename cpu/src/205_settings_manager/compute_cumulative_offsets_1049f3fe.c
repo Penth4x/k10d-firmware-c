@@ -16,9 +16,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void compute_cumulative_offsets_1049f3fe(int *param_1)
+void compute_cumulative_offsets_1049f3fe(cls_105b5b6c *_self_p1)
 
 {
+  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   int *piVar2;
   int iVar3;

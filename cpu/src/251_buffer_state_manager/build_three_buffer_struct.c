@@ -48,7 +48,7 @@ void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
   puVar5[10] = 0;
   puVar7 = (ushort *)heap_alloc_2(iVar1 * 2);
   pbVar8 = (byte *)read_nested_pointer_field(param_2,0);
-  pvVar9 = (void *)read_byte_from_table_104e1efa(param_2,0);
+  pvVar9 = (void *)(uintptr_t)read_byte_from_table_104e1efa(param_2,0);
   copy_byte_array_with_optional_transform(puVar7,pbVar8,pvVar9,0);
   iVar1 = read_byte_from_table_104e1efa(param_2,0);
   iVar1 = iVar1 * 2;
@@ -59,7 +59,7 @@ void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
   heap_free_2((void *)puVar7);
   puVar7 = (ushort *)heap_alloc_2(iVar2 * 2);
   pbVar8 = (byte *)read_nested_pointer_field(param_2,2);
-  pvVar9 = (void *)read_byte_from_table_104e1efa(param_2,2);
+  pvVar9 = (void *)(uintptr_t)read_byte_from_table_104e1efa(param_2,2);
   copy_byte_array_with_optional_transform(puVar7,pbVar8,pvVar9,0);
   iVar1 = read_byte_from_table_104e1efa(param_2,2);
   iVar1 = iVar1 * 2;

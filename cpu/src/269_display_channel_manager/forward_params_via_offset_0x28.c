@@ -15,9 +15,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_params_via_offset_0x28(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+uint forward_params_via_offset_0x28(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  prepare_and_dispatch_event_105154de(*(uint32_t *)(param_1 + 0x28),0,param_2,param_3,param_4);
-  return;
+  return prepare_and_dispatch_event_105154de(*(uint32_t *)(param_1 + 0x28),0,param_2,param_3,param_4);
 }

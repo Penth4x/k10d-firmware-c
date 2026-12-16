@@ -44,6 +44,8 @@ uint32_t FUN_104f1c3a(uint32_t param_1,uint32_t param_2)
     break;
   case 9:
     uVar1 = 9;
+  default:
+    break;
   }
   return uVar1;
 }

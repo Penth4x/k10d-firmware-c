@@ -21,14 +21,11 @@ void initialize_subobject_slot_10390f1c(cls_1055a4d4 *param_1)
   cls_1055a304 *pcVar1;
   
   pcVar1 = (cls_1055a304 *)heap_alloc((void *)0x84);
-  if (pcVar1 == (cls_1055a304 *)0x0) {
-    pcVar1 = (cls_1055a304 *)0x0;
-  }
-  else {
-    cls_1055a304_new(pcVar1);
-  }
   param_1->field_0x4 = (uintptr_t)(pcVar1);
-  (((vtbl_entry*)(pcVar1->field_0x0))[2].fn)
-            ((int)&pcVar1->field_0x0 + (int)((vtbl_entry*)(pcVar1->field_0x0))[2].adj,0);
+  if (pcVar1 != (cls_1055a304 *)0x0) {
+    cls_1055a304_new(pcVar1);
+    (((vtbl_entry*)(pcVar1->field_0x0))[2].fn)
+              ((int)&pcVar1->field_0x0 + (int)((vtbl_entry*)(pcVar1->field_0x0))[2].adj,0);
+  }
   return;
 }

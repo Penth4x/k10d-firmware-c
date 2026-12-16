@@ -23,7 +23,7 @@ void configure_context_with_two_commands(cls_10563694 *param_1,uint32_t param_2,
   void *pvVar1;
   uintptr_t sp;
   int *piVar2;
-  uint8_t auStack_20 [16];
+  uint32_t auStack_20[4];
   
   piVar2 = (int *)auStack_20;
   forward_call_via_offset_0x20(param_1,(uint *)0x105618d0/*ROM*/,param_3,param_4);

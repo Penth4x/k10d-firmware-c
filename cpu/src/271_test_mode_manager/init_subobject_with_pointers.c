@@ -28,7 +28,7 @@ void init_subobject_with_pointers(int param_1,uint8_t param_2)
   int *piVar4;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint8_t auStack_2c[4];
+    uint32_t auStack_2c[1];
     uint8_t pad_0_[31];
     uint8_t uStack_9;
   } frame_;

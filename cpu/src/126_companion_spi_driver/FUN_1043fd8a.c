@@ -8,6 +8,6 @@
 void FUN_1043fd8a(int param_1)
 
 {
-  **(byte **)(param_1 + 0x1c) = **(byte **)(param_1 + 0x1c) | 0x20;
+  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) | 0x20;
   return;
 }

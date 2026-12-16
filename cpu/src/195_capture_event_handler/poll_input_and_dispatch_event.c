@@ -31,13 +31,9 @@ uint32_t poll_input_and_dispatch_event(int *param_1,int *param_2)
   if (iVar2 != 0) {
     while( true ) {
       pop_stack_frame_and_swap(local_10,aiStack_1c[0]);
-      iVar2 = 8;
-      do {
-        iVar3 = iVar2 + -4;
-        *(uint32_t *)((int)aiStack_1c + iVar2) = *(uint32_t *)(local_10 + iVar3);
-        iVar1 = aiStack_1c[1];
-        iVar2 = iVar3;
-      } while (iVar3 != 0);
+      aiStack_1c[2] = *(int *)(local_10 + 4);
+      aiStack_1c[1] = *(int *)local_10;
+      iVar1 = aiStack_1c[1];
       if ((aiStack_1c[1] == 0xffff) ||
          (iVar2 = (((vtbl_entry*)(*param_1))[2].fn)((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1),
          iVar2 == 0)) break;

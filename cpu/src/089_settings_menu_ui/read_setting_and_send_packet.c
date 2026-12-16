@@ -19,7 +19,6 @@
 void read_setting_and_send_packet(int param_1)
 
 {
-  uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffef..) */
   int iVar1;
   uint32_t uVar2;
   int iVar3;
@@ -37,19 +36,15 @@ void read_setting_and_send_packet(int param_1)
     iVar1 = 0xa7;
   }
   iVar1 = setting_get(*(int *)(param_1 + 8),iVar1);
-  if (iVar1 != 0) {
-    iVar3 = get_or_create_singleton_object_1046d20c();
-  }
-  else {
-    iVar3 = get_or_create_singleton_object_1046d20c();
-  }
+  iVar3 = get_or_create_singleton_object_1046d20c();
+
   call_two_helpers_with_byte(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x2a),uVar2,iVar1 != 0);
   iVar1 = get_or_create_singleton_object_1046d20c();
   iVar3 = *(int *)(iVar1 + 4);
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -1;
-    (((uint8_t *)stk_frame + 0x0))[iVar1] = *(uint8_t *)(iVar4 + param_1 + 0x2a);
+    auStack_10[iVar4] = *(uint8_t *)(iVar4 + param_1 + 0x2a);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   forward_param_to_helper_1046c8e8(iVar3,auStack_10);
