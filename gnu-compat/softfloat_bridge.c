@@ -24,13 +24,23 @@ double __muldf3(double a, double b)
 double __divdf3(double a, double b)
 { return f64((u64)soft_double_divide((u32)(b64(a)>>32), (u32)b64(a), (u32)(b64(b)>>32), (u32)b64(b))); }
 
+static int is_nan_d(u32 h, u32 l)
+{ return ((h >> 20) & 0x7ffu) == 0x7ffu && (((h & 0xfffffu) | l) != 0); }
+
 int __ltdf2(double a, double b)
 {
-	int c = soft_double_compare4((u32)(b64(a)>>32), (u32)b64(a), (u32)(b64(b)>>32), (u32)b64(b));
-	if (c) return c < 0 ? -1 : (c > 0 ? 1 : 0);
-	return 0;
+	u64 ua = b64(a), ub = b64(b);
+	u32 ah = (u32)(ua >> 32), al = (u32)ua, bh = (u32)(ub >> 32), bl = (u32)ub;
+	if (is_nan_d(ah, al) || is_nan_d(bh, bl)) return 1;
+	return soft_double_compare4(ah, al, bh, bl);
 }
-int __gtdf2(double a, double b) { int c = __ltdf2(a, b); return -c; }
+int __gtdf2(double a, double b)
+{
+	u64 ua = b64(a), ub = b64(b);
+	u32 ah = (u32)(ua >> 32), al = (u32)ua, bh = (u32)(ub >> 32), bl = (u32)ub;
+	if (is_nan_d(ah, al) || is_nan_d(bh, bl)) return -1;
+	return soft_double_compare4(ah, al, bh, bl);
+}
 
 double __extendsfdf2(float f)
 { union { float f; u32 u; } x; x.f = f; return f64((u64)soft_float_to_double(x.u)); }
