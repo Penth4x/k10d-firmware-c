@@ -31,8 +31,8 @@ cls_105b3cdc * cls_105b3ec0_new(cls_105b3ec0 *param_1)
     ((cls_105b3cdc *)param_1)->field_0x20 = (uintptr_t)(&DAT_105b3ec0/*ROM*/);
     *(uint16_t *)((uint8_t *)param_1 + 0x24) = 0x0;
     *(uint16_t *)((uint8_t *)param_1 + 0x26) = 0x0;
-    *(uint32_t *)((uint8_t *)param_1 + 0x28) = 0x0;
-    *(uint32_t *)((uint8_t *)param_1 + 0x2c) = 0x0;
+    param_1->field_0x28 = 0x0;
+    param_1->field_0x2c = 0x0;
     uVar1 = ((cls_105b3cdc *)param_1)->field_0x0;
     uVar2 = ((cls_105b3cdc *)param_1)->field_0x2;
     *(uint16_t *)(puVar5 + 2) = 0x103;

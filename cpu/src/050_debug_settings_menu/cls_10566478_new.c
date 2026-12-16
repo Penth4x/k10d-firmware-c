@@ -22,13 +22,13 @@ cls_105643d0 * cls_10566478_new(cls_10566478 *param_1)
     *(uint32_t *)((uint8_t *)param_1 + 0x40) = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x44) = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x45) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x46) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x48) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x4a) = 0x0;
+    param_1->field_0x46 = 0x0;
+    param_1->field_0x48 = 0x0;
+    param_1->field_0x4a = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x66) = 0x0;
     *(uint8_t *)((uint8_t *)param_1 + 0x67) = 0x0;
-    *(uint32_t *)((uint8_t *)param_1 + 0x68) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x64) = 0x24;
+    param_1->field_0x68 = 0x0;
+    param_1->field_0x64 = 0x24;
     *(uint16_t *)((uint8_t *)param_1 + 0x62) = 0x22;
     *(uint16_t *)((uint8_t *)param_1 + 0x60) = 0x21;
     *(uint16_t *)((uint8_t *)param_1 + 0x5e) = 0x20;
@@ -40,7 +40,7 @@ cls_105643d0 * cls_10566478_new(cls_10566478 *param_1)
     *(uint16_t *)((uint8_t *)param_1 + 0x52) = 0x16;
     *(uint16_t *)((uint8_t *)param_1 + 0x50) = 0x15;
     *(uint16_t *)((uint8_t *)param_1 + 0x4e) = 0x14;
-    *(uint16_t *)((uint8_t *)param_1 + 0x4c) = 0x12;
+    param_1->field_0x4c = 0x12;
   }
   return (cls_105643d0 *)param_1;
 }
