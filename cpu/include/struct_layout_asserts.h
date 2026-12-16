@@ -71,4 +71,33 @@ _Static_assert(offsetof(cls_105ab6c0, field_0x1e) == 0x1e, "cls_105ab6c0 field_0
 _Static_assert(offsetof(cls_105ab6c0, field_0x22) == 0x22, "cls_105ab6c0 field_0x22");
 _Static_assert(offsetof(cls_105ab6c0, field_0x30) == 0x30, "cls_105ab6c0 field_0x30");
 
+_Static_assert(offsetof(cls_105575b0, field_0x21c) == 0x21c, "cls_105575b0 field_0x21c");
+_Static_assert(offsetof(cls_105575b0, field_0x21e) == 0x21e, "cls_105575b0 field_0x21e");
+_Static_assert(offsetof(cls_105575b0, field_0x220) == 0x220, "cls_105575b0 field_0x220");
+
+_Static_assert(offsetof(cls_10557c88, field_0x21c) == 0x21c, "cls_10557c88 field_0x21c");
+_Static_assert(offsetof(cls_10557c88, field_0x21e) == 0x21e, "cls_10557c88 field_0x21e");
+_Static_assert(offsetof(cls_10557c88, field_0x220) == 0x220, "cls_10557c88 field_0x220");
+
+_Static_assert(sizeof(cls_105ab6a0) == 0x34, "sizeof(cls_105ab6a0)");
+_Static_assert(offsetof(cls_105ab6a0, field_0x10) == 0x10, "cls_105ab6a0 field_0x10");
+_Static_assert(offsetof(cls_105ab6a0, field_0x12) == 0x12, "cls_105ab6a0 field_0x12");
+_Static_assert(offsetof(cls_105ab6a0, field_0x1e) == 0x1e, "cls_105ab6a0 field_0x1e");
+_Static_assert(offsetof(cls_105ab6a0, field_0x22) == 0x22, "cls_105ab6a0 field_0x22");
+_Static_assert(offsetof(cls_105ab6a0, field_0x28) == 0x28, "cls_105ab6a0 field_0x28");
+_Static_assert(offsetof(cls_105ab6a0, field_0x30) == 0x30, "cls_105ab6a0 field_0x30");
+
+_Static_assert(sizeof(cls_105d71e4) == 0x34, "sizeof(cls_105d71e4)");
+_Static_assert(offsetof(cls_105d71e4, field_0x0) == 0x0, "cls_105d71e4 field_0x0");
+_Static_assert(offsetof(cls_105d71e4, field_0x2) == 0x2, "cls_105d71e4 field_0x2");
+_Static_assert(offsetof(cls_105d71e4, field_0x4) == 0x4, "cls_105d71e4 field_0x4");
+
+_Static_assert(sizeof(cls_105d722c) == 0x34, "sizeof(cls_105d722c)");
+_Static_assert(offsetof(cls_105d722c, field_0x0) == 0x0, "cls_105d722c field_0x0");
+_Static_assert(offsetof(cls_105d722c, field_0x2) == 0x2, "cls_105d722c field_0x2");
+_Static_assert(offsetof(cls_105d722c, field_0x14) == 0x14, "cls_105d722c field_0x14");
+_Static_assert(offsetof(cls_105d722c, field_0x16) == 0x16, "cls_105d722c field_0x16");
+_Static_assert(offsetof(cls_105d722c, field_0x18) == 0x18, "cls_105d722c field_0x18");
+_Static_assert(offsetof(cls_105d722c, field_0x20) == 0x20, "cls_105d722c field_0x20");
+
 #endif

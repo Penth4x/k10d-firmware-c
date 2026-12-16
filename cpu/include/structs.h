@@ -30,10 +30,8 @@ typedef struct cls_105575b0 {
   uint32_t field_0x20c;
   uint32_t field_0x210;
   uint8_t _pad_0x214[0x8];
-  uint8_t field_0x21c;
-  uint8_t _pad_0x21d[0x1];
-  uint8_t field_0x21e;
-  uint8_t _pad_0x21f[0x1];
+  uint16_t field_0x21c;
+  uint16_t field_0x21e;
   uint32_t field_0x220;
   uint32_t field_0x224;
   uint8_t _pad_0x228[0x14];
@@ -304,10 +302,8 @@ typedef struct cls_10557c88 {
   uint8_t _pad_0x219[0x1];
   uint8_t field_0x21a;
   uint8_t _pad_0x21b[0x1];
-  uint8_t field_0x21c;
-  uint8_t _pad_0x21d[0x1];
-  uint8_t field_0x21e;
-  uint8_t _pad_0x21f[0x1];
+  uint16_t field_0x21c;
+  uint16_t field_0x21e;
   uint32_t field_0x220;
   uint32_t field_0x224;
   uint8_t _pad_0x228[0x14];
@@ -6290,22 +6286,19 @@ typedef struct cls_105ab600 {
 typedef struct cls_105ab6a0 {
   uint8_t _pad_0x0[0xc];
   uint32_t field_0xc;
-  uint8_t field_0x10;
-  uint8_t _pad_0x11[0x1];
-  uint8_t field_0x12;
-  uint8_t _pad_0x13[0x1];
+  uint16_t field_0x10;
+  uint16_t field_0x12;
   uint32_t field_0x14;
   uint32_t field_0x18;
   uint8_t field_0x1c;
   uint8_t field_0x1d;
-  uint8_t field_0x1e;
-  uint8_t _pad_0x1f[0x1];
+  uint16_t field_0x1e;
   uint8_t field_0x20;
   uint8_t _pad_0x21[0x1];
-  uint8_t field_0x22;
-  uint8_t _pad_0x23[0x5];
-  uint32_t field_0x28;
-  uint8_t _pad_0x2c[0x4];
+  uint16_t field_0x22;
+  uint8_t _pad_0x24[0x4];
+  uint16_t field_0x28;
+  uint8_t _pad_0x2a[0x6];
   uint32_t field_0x30;
 } cls_105ab6a0;
 
@@ -9806,10 +9799,8 @@ typedef struct cls_105d7168 {
 } cls_105d7168;
 
 typedef struct cls_105d71e4 {
-  uint8_t field_0x0;
-  uint8_t _pad_0x1[0x1];
-  uint8_t field_0x2;
-  uint8_t _pad_0x3[0x1];
+  uint16_t field_0x0;
+  uint16_t field_0x2;
   uint32_t field_0x4;
   uint8_t _pad_0x8[0x18];
   uint32_t field_0x20;
@@ -9820,18 +9811,14 @@ typedef struct cls_105d71e4 {
 } cls_105d71e4;
 
 typedef struct cls_105d722c {
-  uint8_t field_0x0;
-  uint8_t _pad_0x1[0x1];
-  uint8_t field_0x2;
-  uint8_t _pad_0x3[0x1];
+  uint16_t field_0x0;
+  uint16_t field_0x2;
   uint32_t field_0x4;
   uint8_t _pad_0x8[0xc];
-  uint8_t field_0x14;
-  uint8_t _pad_0x15[0x1];
-  uint8_t field_0x16;
-  uint8_t _pad_0x17[0x1];
-  uint32_t field_0x18;
-  uint8_t _pad_0x1c[0x4];
+  uint16_t field_0x14;
+  uint16_t field_0x16;
+  uint8_t field_0x18;
+  uint8_t _pad_0x19[0x7];
   uint32_t field_0x20;
   uint32_t field_0x24;
   uint8_t _pad_0x28[0x4];
