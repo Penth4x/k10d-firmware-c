@@ -1,13 +1,14 @@
 #!/bin/bash
-# run_gnu_gate.sh — K10D GNU equivalence gate (minimal recreation for v9)
+# run_gnu_gate.sh — K10D GNU equivalence gate
 # Usage: run_gnu_gate.sh <candidate.BIN> [label]
 
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN="${1:?Usage: run_gnu_gate.sh <candidate.BIN> [label]}"
 LABEL="${2:-gnu}"
 QEMU=/home/memorai/qemu-frn/build/qemu-system-frn
-ETR=/home/memorai/k10d-gnu/scripts/etr.py
+ETR="$SCRIPT_DIR/etr.py"
 STOCK=/home/memorai/k10d-re/FWDC162B.BIN
 OUTDIR="${GATE_OUTDIR:-/dev/shm/gate_${LABEL}}"
 mkdir -p "$OUTDIR"
@@ -16,8 +17,37 @@ echo "=== K10D GNU Gate: $LABEL ==="
 echo "BIN: $BIN ($(stat -c '%s' "$BIN") bytes, md5 $(md5sum "$BIN" | cut -d' ' -f1))"
 echo ""
 
-# Step 1: Run 300M-insn full-mode boot with etrace
-echo "[1/3] Running 300M-insn full-mode boot..."
+# Ensure candidate map exists (generate from sibling firmware_gnu.elf if needed)
+CAND_ELF="$(dirname "$BIN")/firmware_gnu.elf"
+CAND_MAP="${ETR_MAP:-$(dirname "$BIN")/$(basename "$BIN" .BIN).map}"
+if [ ! -f "$CAND_MAP" ] && [ -f "$CAND_ELF" ]; then
+    echo "  Generating $CAND_MAP via elf_to_etr_map.py..."
+    python3 "$SCRIPT_DIR/elf_to_etr_map.py" "$CAND_ELF" "$CAND_MAP"
+fi
+
+# Step 1: Static/machine-code guards (HARD checks)
+echo "[1/6] Running check_stack_args.py (HARD check)..."
+STKARGS_RC=0
+if [ ! -f "$CAND_MAP" ]; then
+    echo "  FAIL: candidate map missing ($CAND_MAP) — cannot run check_stack_args.py"
+    STKARGS_RC=1
+else
+    python3 "$SCRIPT_DIR/check_stack_args.py" --cand "$BIN" --map "$CAND_MAP" | tee "$OUTDIR/check_stack_args.txt" || STKARGS_RC=$?
+fi
+echo ""
+
+echo "[2/6] Running check_extraout_uninit.py (HARD check)..."
+EXTRAOUT_RC=0
+FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}"   python3 "$SCRIPT_DIR/check_extraout_uninit.py" | tee "$OUTDIR/check_extraout_uninit.txt" || EXTRAOUT_RC=$?
+echo ""
+
+echo "[3/6] Running frame_struct.py --check-sizeof (HARD check)..."
+FRAMESZ_RC=0
+python3 "$SCRIPT_DIR/frame_struct.py" --check-sizeof | tee "$OUTDIR/check_frame_sizeof.txt" || FRAMESZ_RC=$?
+echo ""
+
+# Step 4: Run 300M-insn full-mode boot with etrace
+echo "[4/6] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -28,8 +58,8 @@ TRACESIZE=$(stat -c '%s' "$OUTDIR/trace.etr" 2>/dev/null || echo 0)
 echo "  Trace: $TRACESIZE bytes"
 echo ""
 
-# Step 2: BADPC scan
-echo "[2/3] Scanning for BADPC..."
+# Step 4: BADPC scan
+echo "[5/6] Scanning for BADPC..."
 BADPC=$(grep -c "BADPC" "$OUTDIR/qemu.log" 2>/dev/null || true)
 [ -z "$BADPC" ] && BADPC=0
 echo "  BADPC count: $BADPC"
@@ -39,15 +69,9 @@ if [ "$BADPC" -gt 0 ]; then
 fi
 echo ""
 
-# Step 3: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
-echo "[3/3] Running etr.py fdiff vs stock..."
+# Step 5: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
+echo "[6/6] Running etr.py fdiff vs stock..."
 STOCK_TRACE=/home/memorai/k10d-re/traces/harness_stock_9656f98ae9.etr
-CAND_ELF="$(dirname "$BIN")/firmware_gnu.elf"
-CAND_MAP="${ETR_MAP:-$(dirname "$BIN")/$(basename "$BIN" .BIN).map}"
-if [ ! -f "$CAND_MAP" ] && [ -f "$CAND_ELF" ]; then
-    echo "  Generating $CAND_MAP via elf_to_etr_map.py..."
-    python3 /home/memorai/k10d-gnu/scripts/elf_to_etr_map.py "$CAND_ELF" "$CAND_MAP"
-fi
 if [ -f "$CAND_MAP" ]; then
     ETR_MAP="$CAND_MAP" ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || echo "WARN: fdiff failed"
 else
@@ -65,13 +89,26 @@ fi
 
 echo ""
 echo "=== Gate verdict: $LABEL ==="
+GATE_FAIL=0
+if [ "$STKARGS_RC" -ne 0 ]; then
+    echo "  FAIL: check_stack_args.py reported dropped stack arguments (rc=$STKARGS_RC)"
+    GATE_FAIL=1
+fi
+if [ "$EXTRAOUT_RC" -ne 0 ]; then
+    echo "  FAIL: check_extraout_uninit.py reported uninitialized extraout_* warnings (rc=$EXTRAOUT_RC)"
+    GATE_FAIL=1
+fi
+if [ "$FRAMESZ_RC" -ne 0 ]; then
+    echo "  FAIL: frame_struct.py --check-sizeof reported frame overflow or split _cfg_ pairs (rc=$FRAMESZ_RC)"
+    GATE_FAIL=1
+fi
 if [ "$TRACESIZE" -eq 0 ]; then
     echo "  FAIL: empty or missing trace.etr (boot stalled before main CPU started)"
-    exit 1
-elif [ "$BADPC" -eq 0 ]; then
-    echo "  PASS: No BADPC"
-else
-    echo "  FAIL: BADPC detected"
+    GATE_FAIL=1
+fi
+if [ "$BADPC" -ne 0 ]; then
+    echo "  FAIL: BADPC detected ($BADPC)"
+    GATE_FAIL=1
 fi
 OBJDUMP="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}/bin/fr30-elf-objdump"
 if [ -f "$CAND_ELF" ] && [ -x "$OBJDUMP" ]; then
@@ -84,4 +121,8 @@ if [ -f "$CAND_ELF" ] && [ -x "$OBJDUMP" ]; then
         fi
     fi
 fi
+if [ "$GATE_FAIL" -eq 0 ]; then
+    echo "  PASS: No BADPC, 0 dropped stack args, 0 uninit extraout_*"
+fi
 echo "Output: $OUTDIR/"
+exit "$GATE_FAIL"

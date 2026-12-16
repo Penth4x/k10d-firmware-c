@@ -25,22 +25,117 @@ import json, os, re, sys
 PERSIST = os.environ.get('CSA_PERSIST') == '1'
 sys.path.insert(0, %(here)r)
 import frdis
+
+def _parse_imm(s):
+    return int(s, 16) if s.startswith(('0x', '-0x')) else int(s, 10)
+
+def _check_store(t, r13, sp_off, slots):
+    m = re.match(r'st[bh]? r\d+,@\(r13,(r\d+)\)$', t)
+    if m and r13 is not None:
+        base = 0 if m.group(1) == 'r15' else sp_off.get(m.group(1))
+        if base is not None and 0 <= base + r13 < 0x40:
+            slots.add((base + r13) // 4)
+    m = re.match(r'st[bh]? r\d+,@\(r15,(\d+)\)$', t)
+    if m and int(m.group(1)) < 0x40:
+        slots.add(int(m.group(1)) // 4)
+    m = re.match(r'st[bh]? r\d+,@(r\d+)$', t)
+    if m:
+        base = 0 if m.group(1) == 'r15' else sp_off.get(m.group(1))
+        if base is not None and 0 <= base < 0x40:
+            slots.add(base // 4)
+
 jobs = json.load(sys.stdin); out = {}
 for name, start, length in jobs:
     pc, end = start, start + length
-    calls = []; slots = set(); r13 = None; tgt = None; prev = None; regs = {}
+    calls = []; slots = set(); r13 = None; tgt = None; prev = None
+    regs = {}       # rN -> direct ROM target address (invalidated on overwrite)
+    sp_off = {}     # rN -> offset from r15 (for GCC mov r15,rY; addn K,rY; st rX,@rY)
+    consts = {}     # rN -> known small constant
+    alias = {}      # rN -> rM copied via mov rM,rN
+    last_cmp = None # (imm, rX) from cmp #imm,rX
     while pc < end:
         try: t, sz = frdis.dis1(pc)
         except Exception: break
-        m = re.match(r'ldi:\d+ #(0x[0-9a-f]+),r13$', t)
-        if m: r13 = int(m.group(1), 16)
-        m = re.match(r'st[bh]? r\d+,@\(r13,r15\)$', t)
-        if m and r13 is not None and r13 < 0x40: slots.add(r13 // 4)
-        m = re.match(r'st[bh]? r\d+,@\(r15,(\d+)\)$', t)
-        if m and int(m.group(1)) < 0x40: slots.add(int(m.group(1)) // 4)
-        if re.match(r'st[bh]? r\d+,@r15$', t): slots.add(0)
-        m = re.match(r'ldi:32 #(0x1[0-9a-f]{7})(?: <[^>]*>)?,(r\d+)$', t)   # frdis names known targets: '#0x... <name>,r12'
-        if m: regs[m.group(2)] = int(m.group(1), 16)       # per register: a ROM pointer in r7 is an argument, not the target
+        # Track outgoing stack-argument stores (direct @r15 / @(r15,K) / @(r13,r15) and sp-derived base regs)
+        _check_store(t, r13, sp_off, slots)
+
+        # Track fallthrough equality from cmp #K,rX; bne (e.g. mov r5,r13; cmp #8,r5; bne ... -> r13==8)
+        mc = re.match(r'cmp #(-?(?:0x[0-9a-f]+|\d+)),(r\d+)$', t)
+        if mc:
+            last_cmp = (_parse_imm(mc.group(1)), mc.group(2))
+        elif t.startswith('bne') and last_cmp is not None:
+            k_val, r_cmp = last_cmp
+            consts[r_cmp] = k_val
+            for rk, rv in list(alias.items()):
+                if rv == r_cmp:
+                    consts[rk] = k_val
+                    if rk == 'r13':
+                        r13 = k_val
+            last_cmp = None
+        elif not t.startswith(('st', 'mov')):
+            last_cmp = None
+
+        # Update register state (invalidate overwritten destinations so indirect loads do not inherit stale ldi:32)
+        op = t.split()[0]
+        if op == 'addsp':
+            sp_off.clear()
+        elif op in ('ldi:8', 'ldi:20', 'ldi:32'):
+            m = re.match(r'ldi:\d+ #(0x[0-9a-f]+)(?: <[^>]*>)?,(r\d+)$', t)
+            if m:
+                val, dst = int(m.group(1), 16), m.group(2)
+                sp_off.pop(dst, None); alias.pop(dst, None)
+                for rk in [k for k, v in alias.items() if v == dst]: alias.pop(rk, None)
+                consts[dst] = val
+                if dst == 'r13': r13 = val
+                if op == 'ldi:32' and 0x10000000 <= val < 0x20000000:
+                    regs[dst] = val
+                else:
+                    regs.pop(dst, None)
+        elif op == 'mov':
+            m = re.match(r'mov (r\d+),(r\d+)$', t)
+            if m:
+                src, dst = m.group(1), m.group(2)
+                for rk in [k for k, v in alias.items() if v == dst]: alias.pop(rk, None)
+                if src in regs: regs[dst] = regs[src]
+                else: regs.pop(dst, None)
+                if src == 'r15': sp_off[dst] = 0
+                elif src in sp_off: sp_off[dst] = sp_off[src]
+                else: sp_off.pop(dst, None)
+                if src in consts:
+                    consts[dst] = consts[src]
+                    alias.pop(dst, None)
+                    if dst == 'r13': r13 = consts[dst]
+                else:
+                    consts.pop(dst, None)
+                    alias[dst] = src
+                    if dst == 'r13': r13 = None
+        elif op in ('addn', 'addn2', 'add', 'add2'):
+            m = re.match(r'addn?2? #(-?(?:0x[0-9a-f]+|\d+)),(r\d+)$', t)
+            if m:
+                imm, dst = _parse_imm(m.group(1)), m.group(2)
+                regs.pop(dst, None); alias.pop(dst, None)
+                for rk in [k for k, v in alias.items() if v == dst]: alias.pop(rk, None)
+                if dst in sp_off: sp_off[dst] += imm
+                if dst in consts:
+                    consts[dst] += imm
+                    if dst == 'r13': r13 = consts[dst]
+                elif dst == 'r13':
+                    r13 = None
+            else:
+                md = re.search(r',(r\d+)$', t)
+                if md:
+                    dst = md.group(1)
+                    regs.pop(dst, None); sp_off.pop(dst, None); consts.pop(dst, None); alias.pop(dst, None)
+                    for rk in [k for k, v in alias.items() if v == dst]: alias.pop(rk, None)
+                    if dst == 'r13': r13 = None
+        elif not op.startswith(('st', 'cmp', 'btst', 'call', 'b', 'jmp', 'ret', 'nop')):
+            md = re.search(r',(r\d+)$', t)
+            if md:
+                dst = md.group(1)
+                regs.pop(dst, None); sp_off.pop(dst, None); consts.pop(dst, None); alias.pop(dst, None)
+                for rk in [k for k, v in alias.items() if v == dst]: alias.pop(rk, None)
+                if dst == 'r13': r13 = None
+
         if t.startswith('call'):
             m = re.match(r'call(?::d)? (0x[0-9a-f]+)', t)
             mr = re.match(r'call(?::d)? @(r\d+)', t)
@@ -48,13 +143,16 @@ for name, start, length in jobs:
             if t.startswith('call:d'):          # the delay-slot instruction runs BEFORE the call
                 try:
                     d, _ = frdis.dis1(pc + max(sz, 2))
-                    md = re.match(r'st[bh]? r\d+,@\(r15,(\d+)\)$', d) or re.match(r'st[bh]? r\d+,@r15$', d)
-                    if md: slots.add(int(md.group(1)) // 4 if md.groups() else 0)
+                    _check_store(d, r13, sp_off, slots)
                 except Exception: pass
             calls.append((int(m.group(1), 16) if m else tgt, len(slots)))
             if not PERSIST: slots = set()
+            # Caller-saved regs (r0..r7, r12, r13) are clobbered by the call
+            for clob in ('r0','r1','r2','r3','r4','r5','r6','r7','r12','r13'):
+                regs.pop(clob, None); sp_off.pop(clob, None); consts.pop(clob, None); alias.pop(clob, None)
+            r13 = None
         if t in ('ret', 'ret:d') and prev not in ('call', ): pass
-        prev = t.split()[0]
+        prev = op
         pc += max(sz, 2)
     out[name] = calls
 json.dump(out, sys.stdout)

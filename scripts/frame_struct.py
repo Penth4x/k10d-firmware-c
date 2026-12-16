@@ -104,7 +104,93 @@ def rewrite(src):
     body = re.sub(r'(struct \{\n(?:.*\n)*?  \} frame_;)', lambda m: m.group(1).replace('frame_.', ''), body, count=1)
     return src[:i] + body + src[j:]
 
+
+def check_sizeof():
+    """Verify every frame_ / _cfg_ struct does not exceed its stock frame size and has no dangerous split pairs."""
+    import subprocess
+    stock = os.environ.get("FW131", "/home/memorai/k10d-re/FWDC162B.BIN")
+    env = dict(os.environ, K10D_BIN=stock)
+    # Collect all files with frame_ / _cfg_ structs
+    jobs = []
+    adj_bad = []
+    for f in sorted(glob.glob(os.path.join(ROOT, TREE, "src", "*", "*.c"))):
+        txt = open(f, errors="replace").read()
+        if "_cfg_" not in txt and "frame_" not in txt:
+            continue
+        m_addr = re.search(r"@k10d (\w+) @ 0x([0-9a-f]{8})", txt.splitlines()[0])
+        if not m_addr:
+            continue
+        addr = int(m_addr.group(2), 16)
+        structs = list(re.finditer(r"struct\s*\{([^}]*)\}\s*(\w+)\s*;", txt, re.S))
+        ranges = []
+        for m in structs:
+            body, name = m.group(1), m.group(2)
+            rm = re.search(r"SP-0x([0-9a-f]+)\s*\.\.\s*SP-0x([0-9a-f]+)", body)
+            if not rm:
+                pre = txt[max(0, m.start()-180):m.start()]
+                rm = re.search(r"offsets\s+0x([0-9a-f]+)\.\.0x([0-9a-f]+)", pre)
+            if rm:
+                hi, lo = int(rm.group(1), 16), int(rm.group(2), 16)
+                ranges.append((hi, lo, name, body))
+                jobs.append((os.path.relpath(f, ROOT), addr, name, hi, lo))
+        ranges.sort(reverse=True)
+        for i in range(len(ranges)-1):
+            hi1, lo1, n1, b1 = ranges[i]
+            hi2, lo2, n2, _ = ranges[i+1]
+            if lo1 == hi2:
+                lines = [l.strip() for l in b1.splitlines() if l.strip() and not l.strip().startswith("/*")]
+                last = lines[-1] if lines else ""
+                if "[4];" in last or re.search(r"&%s\.\w+\s*\+\s*\w+" % re.escape(n1), txt):
+                    adj_bad.append((os.path.relpath(f, ROOT), n1, hex(hi1), hex(lo1), n2, last))
+    # Query stock frame sizes via frdis in a child process (so K10D_BIN takes effect)
+    import json
+    worker = r'''
+import json, re, sys
+sys.path.insert(0, %r)
+import frdis
+out = {}
+for addr in sorted(set(json.load(sys.stdin))):
+    pc, fsz, max_fsz, r12 = addr, 0, 0, None
+    for _ in range(48):
+        try: t, sz = frdis.dis1(pc)
+        except Exception: break
+        pc += max(sz, 2)
+        me = re.match(r'enter #(\d+)', t)
+        if me: fsz += int(me.group(1))
+        ms = re.match(r'stm[01] \((0x[0-9a-f]+)\)', t)
+        if ms: fsz += 4 * bin(int(ms.group(1), 16)).count('1')
+        if re.match(r'st (r\d+|sr1|rp),@-r15$', t): fsz += 4
+        ml = re.match(r'ldi:\d+ #(0x[0-9a-f]+),r12$', t)
+        if ml: r12 = int(ml.group(1), 16)
+        if t == 'sub r12,r15' and r12 is not None: fsz += r12
+        ma = re.match(r'addsp #-(\d+)', t)
+        if ma: fsz += int(ma.group(1))
+        if fsz > max_fsz: max_fsz = fsz
+        if t in ('ret', 'ret:d'): break
+    out[str(addr)] = max_fsz
+json.dump(out, sys.stdout)
+''' % HERE
+    r = subprocess.run([sys.executable, "-c", worker], input=json.dumps([j[1] for j in jobs]),
+                       capture_output=True, text=True, env=env)
+    if r.returncode:
+        sys.exit(r.stderr[-2000:])
+    fsizes = {int(k): v for k, v in json.loads(r.stdout).items()}
+    over = []
+    for rel, addr, name, hi, lo in jobs:
+        fsz = fsizes.get(addr, 0)
+        if fsz and (hi - lo) > fsz + 4:
+            over.append((rel, name, hi - lo, fsz))
+    print("frame_struct --check-sizeof: %d structs checked, %d exceed stock frame, %d dangerous adjacent split pairs"
+          % (len(jobs), len(over), len(adj_bad)))
+    for x in over:
+        print("  OVER: %s %s: %d B > stock frame %d B" % x)
+    for x in adj_bad:
+        print("  SPLIT: %s %s(%s..%s) + %s last=%s" % x)
+    return 1 if (over or adj_bad) else 0
+
 def main():
+    if '--check-sizeof' in sys.argv:
+        sys.exit(check_sizeof())
     apply = '--apply' in sys.argv; only = set(a for a in sys.argv[1:] if not a.startswith('--'))
     counts = {'rewrite': 0, 'refuse': 0}
     for f in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
