@@ -25,11 +25,11 @@ void update_object_state_and_data(int param_1)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint16_t uStack_14;
+    uint16_t uStack_12;
   } cfg_buf;
   uint32_t word_val;
   int vtbl_ptr;
   uint32_t scratch_buf[2];
-  uint16_t second_word;
 
   cfg_buf.uStack_20 = _DAT_80015d24/*SDRAM*/;
   cfg_buf.uStack_1c = _DAT_80015d28/*SDRAM*/;
@@ -40,7 +40,7 @@ void update_object_state_and_data(int param_1)
   free_heap_if_flagged_1045c402(scratch_buf, 2);
   copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
   word_val = read_struct_field_at_offset_4(scratch_buf);
-  second_word = (short)word_val;
+  cfg_buf.uStack_12 = (uint16_t)word_val;
   free_heap_if_flagged_1045c402(scratch_buf, 2);
   vtbl_ptr = **(int **)(param_1 + 0x2c);
   ((vtbl_entry *)vtbl_ptr)[15].fn((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry *)vtbl_ptr)[15].adj, 0);

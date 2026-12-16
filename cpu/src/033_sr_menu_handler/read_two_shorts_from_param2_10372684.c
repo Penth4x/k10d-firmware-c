@@ -24,10 +24,10 @@ void read_two_shorts_from_param2_10372684(void *mode_obj, void *src_ptr)
     uint32_t uStack_24;
     uint32_t uStack_20;
     uint16_t uStack_1c;
+    uint16_t uStack_1a;
   } pair_buf;
   uint32_t word_val;
   bool has_pair;
-  uint16_t second_short;
   uint32_t scratch[4];
 
   has_pair = *(uint8_t *)((int)src_ptr + 0x210) != 0;
@@ -41,7 +41,7 @@ void read_two_shorts_from_param2_10372684(void *mode_obj, void *src_ptr)
     free_heap_if_flagged_1045c402(scratch, 2);
     copy_two_words_from_param2((int)scratch, (int)src_ptr);
     word_val = read_struct_field_at_offset_4(scratch);
-    second_short = (short)word_val;
+    pair_buf.uStack_1a = (uint16_t)word_val;
     free_heap_if_flagged_1045c402(scratch, 2);
   }
   copy_buffer_and_dispatch_event_10404858(
