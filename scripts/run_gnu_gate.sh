@@ -291,14 +291,20 @@ python3 "$SCRIPT_DIR/check_dropped_stack_init.py" --self-test --stock "$STOCK" &
 python3 "$SCRIPT_DIR/check_dropped_stack_init.py" --stock "$STOCK" | tee "$OUTDIR/check_dropped_stack_init.txt" || STKINIT_RC=$?
 echo ""
 
-echo "[41/44] Running check_vcall_stack_args.py (HARD check)..."
+echo "[41/45] Running check_vcall_stack_args.py (HARD check)..."
 VCALLSTK_RC=0
 python3 "$SCRIPT_DIR/check_vcall_stack_args.py" --self-test --stock "$STOCK" && \
 python3 "$SCRIPT_DIR/check_vcall_stack_args.py" --stock "$STOCK" | tee "$OUTDIR/check_vcall_stack_args.txt" || VCALLSTK_RC=$?
 echo ""
 
+echo "[42/45] Running check_frm_pad_reads.py (HARD check)..."
+FRMPAD_RC=0
+python3 "$SCRIPT_DIR/check_frm_pad_reads.py" --self-test && \
+python3 "$SCRIPT_DIR/check_frm_pad_reads.py" | tee "$OUTDIR/check_frm_pad_reads.txt" || FRMPAD_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
-echo "[42/44] Running 300M-insn full-mode boot..."
+echo "[43/45] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -529,6 +535,10 @@ if [ "$STKINIT_RC" -ne 0 ]; then
 fi
 if [ "$VCALLSTK_RC" -ne 0 ]; then
     echo "  FAIL: check_vcall_stack_args.py reported indirect/vtable calls missing 5th+ stack args (rc=$VCALLSTK_RC)"
+    GATE_FAIL=1
+fi
+if [ "$FRMPAD_RC" -ne 0 ]; then
+    echo "  FAIL: check_frm_pad_reads.py reported reads into uninitialized _frm._pad_* regions (rc=$FRMPAD_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then

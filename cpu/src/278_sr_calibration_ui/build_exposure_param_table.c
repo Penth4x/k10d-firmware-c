@@ -23,7 +23,8 @@ int * build_exposure_param_table(int *param_1)
 {
   struct {   /* the stock frame: SP-0xc8 .. SP+0x0, every local at its stock offset */
     uint8_t auStack_c8[12];
-    uint8_t _pad_c[100];
+    uint8_t _pad_c[68];
+    uint16_t auStack_78[16]; /* stock 0x1051fa28..0x1051fa7c (FP-0x70..-0x50): 4x4 bg-color highlight table */
     uint8_t auStack_58[80];
     uint8_t _pad_c0[8];
   } _frm;
@@ -46,6 +47,23 @@ int * build_exposure_param_table(int *param_1)
   uint8_t *puVar16;
   
   puVar16 = _frm.auStack_c8;
+  /* Stock 0x1051fa28..0x1051fa7c (dropped by Ghidra due to extsb+addn r14 addressing): */
+  _frm.auStack_78[0] = 0xff;
+  _frm.auStack_78[1] = 1;
+  _frm.auStack_78[2] = 1;
+  _frm.auStack_78[3] = 1;
+  _frm.auStack_78[4] = 1;
+  _frm.auStack_78[5] = 0xff;
+  _frm.auStack_78[6] = 1;
+  _frm.auStack_78[7] = 1;
+  _frm.auStack_78[8] = 1;
+  _frm.auStack_78[9] = 1;
+  _frm.auStack_78[10] = 0xff;
+  _frm.auStack_78[11] = 1;
+  _frm.auStack_78[12] = 1;
+  _frm.auStack_78[13] = 1;
+  _frm.auStack_78[14] = 1;
+  _frm.auStack_78[15] = 0xff;
   uVar2 = *(uint *)(param_1[0x11] * 4 + 0x105d6f90/*ROM*/);
   iVar3 = param_1[0x17];
   iVar4 = param_1[0x18];
