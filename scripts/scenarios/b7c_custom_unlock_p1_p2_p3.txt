@@ -1,0 +1,69 @@
+# Batch 7c: Unlock Custom Setting [check] -> walk Custom 1/4, 2/4, 3/4 items and enter sub-screens (cls_10595e74, cls_10595f08, cls_1059dc64)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# m -> right x3 -> down -> right (unlock Custom pages!)
+idle=10000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+# Custom 1/4: down -> right -> down -> ret -> down -> right -> down -> ret -> down -> right -> ret
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+# Custom 2/4 (dot): items 1..4
+idle=10000000:key=dot;
+idle=10000000:pause;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=ret;
+# Custom 3/4 (dot): items 1..4
+idle=10000000:key=dot;
+idle=10000000:pause;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:exit;

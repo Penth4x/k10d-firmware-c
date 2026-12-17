@@ -1,0 +1,71 @@
+# Batch 7: Fixed Rec Mode 1/2 (Image Tone/Sat/Sharp/Contrast) + Fn WB fine-tune (clean exit) + Rec Mode 2/2 Multi-exposure 2 shots!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Rec Mode 1/2: Image Tone (down x3 -> right -> down -> ret), Saturation (down -> right -> right -> ret)
+idle=10000000:key=m;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=ret;
+# Rec Mode 2/2 (dot) -> down x3 (item 4 = Multi-exposure!) -> right -> up (2 shots, Auto EV) -> ret -> m
+idle=10000000:key=dot;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=up;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:pause;
+# Fn -> left (WB) -> down (Daylight) -> right (WB fine-tune G/M B/A!) -> up -> right -> ret -> ret
+idle=10000000:key=f;
+insns=25000000~30000000:key=left;
+idle=12000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=up;
+idle=10000000:key=right;
+idle=10000000:key=ret;
+idle=15000000:pause;
+# Shoot 2 Multi-exposure frames -> combined into 1 blended JPEG!
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=55000000:pause;
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=55000000:pause;
+idle=15000000:exit;

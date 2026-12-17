@@ -1,0 +1,9 @@
+# Batch 7e: Remaining 3 untested MODSET.TXT tokens (DSP_ROM_STORE, EEPROM_LOAD, WRITE_CF_VNDR DIS) via door-open boot!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:DSP_ROM_STORE|EEPROM_LOAD|WRITE_CF_VNDR DIS
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=50000000~55000000:exit;

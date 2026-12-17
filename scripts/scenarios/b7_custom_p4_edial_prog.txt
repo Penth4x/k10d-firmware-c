@@ -1,0 +1,63 @@
+# Batch 7: Custom Menu Page 4/4 (0x10e) -> enter ALL 3 sub-screens (E-Dial Programming, Button Custom, etc.) + cycle options
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Open Menu -> right x3 (Custom 1/4) -> dot (2/4) -> dot (3/4) -> dot (4/4 = 0x10e!)
+idle=10000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=10000000:pause;
+# Also visit Set-up 2/3 item 6 -> wait, stay on Custom 4/4! Item 1 (0x10e0009): right -> down -> right -> ret -> left
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=left;
+# Item 2 (0x10e000c): down -> right -> down -> right -> ret -> left
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=left;
+# Item 3 (0x10e000f): down -> right -> down -> ret -> m
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:pause;
+idle=10000000:key=m;
+idle=15000000:exit;

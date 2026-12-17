@@ -1,0 +1,64 @@
+# Batch 7e: Memory Page 2/2 (cls_10599a88) + Set-up 1/3 Sound Effects OFF/ON (cls_10595f08) + World Time Destination City (cls_10597dcc)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Rec Mode 2/2 -> Memory (down x4) -> right (Memory 1/2) -> dot (Memory 2/2 = cls_10599a88!)
+idle=10000000:key=m;
+idle=10000000:key=dot;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=dot;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=m;
+# Re-open Menu -> right x2 (Set-up 1/3) -> down x3 -> right (0x104001b Sound Effects!) -> right (toggles setting 0x90 -> cls_10595f08!)
+idle=10000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=left;
+# Down x2 -> right (0x1040023 World Time!) -> down -> right (Destination City = cls_10597dcc!) -> right -> ret -> m
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=right;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:exit;
