@@ -22,14 +22,15 @@ int accumulate_until_pointer_matches(int param_1)
   int iVar1;
   int iVar2;
   uint uVar3;
+  int cur;
   
   uVar3 = 0;
   iVar1 = call_function_at_offset_8_104767d4(*(int *)(param_1 + 0xc));
-  iVar2 = iVar1;
+  cur = iVar1;
   do {
-    iVar2 = call_helper_or_fallback(*(uint32_t *)(param_1 + 0xc),iVar2);
+    iVar2 = call_helper_or_fallback(*(uint32_t *)(param_1 + 0xc),cur);
     uVar3 = iVar2 + uVar3;
-    iVar2 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 0xc),uVar3);
-  } while (iVar2 != iVar1);
+    cur = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 0xc),cur);
+  } while (cur != iVar1);
   return uVar3;
 }

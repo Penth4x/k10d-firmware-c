@@ -21,14 +21,15 @@ int accumulate_loop_values(int param_1)
   int iVar1;
   int iVar2;
   int iVar3;
+  int cur;
   
   iVar3 = 0;
   iVar1 = call_function_at_offset_8_104767d4(*(int *)(param_1 + 8));
-  iVar2 = iVar1;
+  cur = iVar1;
   do {
-    iVar2 = compute_difference_of_two_values(param_1,iVar2);
+    iVar2 = compute_difference_of_two_values(param_1,cur);
     iVar3 = iVar2 + iVar3;
-    iVar2 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),iVar3);
-  } while (iVar2 != iVar1);
+    cur = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),cur);
+  } while (cur != iVar1);
   return iVar3;
 }
