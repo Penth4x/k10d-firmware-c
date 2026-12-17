@@ -1,0 +1,6 @@
+# Batch 50: User FWDC162D.BIN bad size (146/run_sequential_check_chain -> 148/select_and_send_mode_config + wait_and_release_subsystem)
+#env FRN_CARD_SLOT=0
+#env FRN_BOOT_MENU=1
+#env FRN_STRAP_BITS=
+#env FRN_SD=@fwupd_d_badsize
+insns=8000000~10000000:exit;

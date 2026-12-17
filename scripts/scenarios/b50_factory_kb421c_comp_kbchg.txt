@@ -1,0 +1,6 @@
+# Batch 50: Factory KB421C.BIN + KBCHG.BIN + NOWAIT (146/run_sequential_state_machine_10467f2c + 148/call_helper_with_flag_one_1046a298 + write_sequential_data_entries)
+#env FRN_CARD_SLOT=1
+#env FRN_GPIO107=80
+#env FRN_SD=@factory_kb421c_comp
+insns=60000000~65000000:pause;
+insns=100000000~110000000:exit;

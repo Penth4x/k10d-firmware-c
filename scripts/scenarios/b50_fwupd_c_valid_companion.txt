@@ -1,0 +1,9 @@
+# Batch 50: User FWDC162C.BIN companion-only update (146/run_sequential_state_machine_104682dc -> 148/call_helper_with_four + deinit_subobject_at_offset_0x240)
+#env FRN_CARD_SLOT=0
+#env FRN_BOOT_MENU=1
+#env FRN_STRAP_BITS=
+#env FRN_SD=@fwupd_c_valid
+insns=60000000~70000000:key=up;
+insns=20000000~30000000:key=ret;
+insns=100000000~120000000:pause;
+insns=100000000~120000000:exit;

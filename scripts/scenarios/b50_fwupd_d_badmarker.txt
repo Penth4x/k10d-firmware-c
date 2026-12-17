@@ -1,0 +1,6 @@
+# Batch 50: User FWDC162D.BIN bad markers (146/run_sequential_check_chain -> 148/select_and_call_two_variants)
+#env FRN_CARD_SLOT=0
+#env FRN_BOOT_MENU=1
+#env FRN_STRAP_BITS=
+#env FRN_SD=@fwupd_d_badmarker
+insns=12000000~14000000:exit;
