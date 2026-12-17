@@ -313,7 +313,9 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     goto LAB_103a6ad8;
   case 0xd:
     send_virtual_command_0x1120065(param_1);
-    iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000a);
+    /* Bug #20: stock jtab 0x105651a4 maps 0xd->0x103a6826 (0x205000d), 0xe->0x103a67c4 (0x205000c),
+     * 0xf->0x103a6760 (0x205000b), 0x10->0x103a66fe (0x205000a); 53603df6 paired by ascending PC. */
+    iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000d);
     iVar6 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar6 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0xa0);
@@ -326,7 +328,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     break;
   case 0xe:
     send_virtual_command_0x1120065(param_1);
-    iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000b);
+    iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000c);
     iVar8 = *(int *)(iVar6 + 0xc);
     sVar1 = *(short *)(iVar8 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0x9c);
@@ -341,7 +343,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     break;
   case 0xf:
     send_virtual_command_0x1120065(param_1);
-    iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000c);
+    iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000b);
     iVar6 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar6 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0x98);
@@ -354,7 +356,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     break;
   case 0x10:
     send_virtual_command_0x1120065(param_1);
-    iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000d);
+    iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000a);
     iVar8 = *(int *)(iVar6 + 0xc);
     sVar1 = *(short *)(iVar8 + 8);
     uVar7 = read_byte_at_offset_8(param_1->field_0x94);

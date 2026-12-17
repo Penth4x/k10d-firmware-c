@@ -308,9 +308,14 @@ MMIORMW_RC=0
 python3 "$SCRIPT_DIR/check_mmio_rmw_read.py" --self-test --stock "$STOCK" | tee "$OUTDIR/check_mmio_rmw_read.txt" || MMIORMW_RC=$?
 echo ""
 
-echo "[44/47] Running check_vtable_missing_deref.py (HARD check)..."
+echo "[44/48] Running check_vtable_missing_deref.py (HARD check)..."
 VTBLDEREF_RC=0
 python3 "$SCRIPT_DIR/check_vtable_missing_deref.py" --self-test | tee "$OUTDIR/check_vtable_missing_deref.txt" || VTBLDEREF_RC=$?
+echo ""
+
+echo "[45/48] Running check_menu_item_register_switches.py (HARD check)..."
+MIRSW_RC=0
+python3 "$SCRIPT_DIR/check_menu_item_register_switches.py" --self-test --stock "$STOCK" | tee "$OUTDIR/check_menu_item_register_switches.txt" || MIRSW_RC=$?
 echo ""
 
 # Step 13: Run 300M-insn full-mode boot with etrace
@@ -557,6 +562,10 @@ if [ "$MMIORMW_RC" -ne 0 ]; then
 fi
 if [ "$VTBLDEREF_RC" -ne 0 ]; then
     echo "  FAIL: check_vtable_missing_deref.py reported missing-deref vtable loads (rc=$VTBLDEREF_RC)"
+    GATE_FAIL=1
+fi
+if [ "$MIRSW_RC" -ne 0 ]; then
+    echo "  FAIL: check_menu_item_register_switches.py reported scrambled menu_item_register switch item IDs (rc=$MIRSW_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
