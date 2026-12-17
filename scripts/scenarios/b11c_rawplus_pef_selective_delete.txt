@@ -1,0 +1,69 @@
+# Batch 11c: RAW+ (PEF+JPG) 2 shots -> Playback backspace selective delete (JPEG-only on IMGP0002, Both on IMGP0001)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Rec Mode 2/2 -> File Format = RAW+ (down x2: JPEG -> RAW -> RAW+!)
+idle=12000000:key=m;
+idle=10000000:key=down;
+idle=10000000:key=dot;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:pause;
+# Shot 1 (IMGP0001.PEF + .JPG)
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=75000000:pause;
+# Shot 2 (IMGP0002.PEF + .JPG)
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=75000000:pause;
+# Playback -> backspace (RAW+ delete dialog: Delete JPEG / Delete RAW / Delete RAW+JPEG / Cancel) -> up (Delete JPEG!) -> ret!
+idle=15000000:key=d;
+idle=25000000:pause;
+idle=10000000:key=backspace;
+idle=15000000:pause;
+idle=10000000:key=up;
+idle=10000000:pause;
+idle=10000000:key=ret;
+idle=30000000:pause;
+# Prev (IMGP0001) -> backspace -> up x3 (Delete RAW+JPEG!) -> ret!
+idle=10000000:key=left;
+idle=20000000:pause;
+idle=10000000:key=backspace;
+idle=15000000:pause;
+idle=10000000:key=up;
+idle=10000000:key=up;
+idle=10000000:key=up;
+idle=10000000:pause;
+idle=10000000:key=ret;
+idle=30000000:pause;
+idle=15000000:exit;

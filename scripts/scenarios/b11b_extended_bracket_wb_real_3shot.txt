@@ -1,0 +1,50 @@
+# Batch 11b: Rec Mode 2/2 Extended Bracket = White Balance (right->down->ret) -> shoot 3 WB-bracketed JPEGs from 1 exposure!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# m -> down -> dot (Rec Mode 2/2 row 0) -> down x2 (row 2 = Extended Bracket) -> right (enter) -> right (open dropdown) -> down (White Balance!) -> ret -> down (Bracketing amount) -> right -> m
+idle=12000000:key=m;
+idle=10000000:key=down;
+idle=10000000:key=dot;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=m;
+idle=10000000:key=m;
+idle=15000000:pause;
+# Shoot -> K10D Extended Bracket generates 3 WB-bracketed JPEGs from 1 shutter release!
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=150000000:pause;
+idle=15000000:exit;

@@ -1,0 +1,17 @@
+# Batch 11b: Zero-poke Debug Mode + SYSPARAM.TXT factory engineering stores on capture!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset_sysparam:DEBUG_MODE EN|OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=10000000:key=m;
+idle=20000000:pause;
+# Shoot 1 frame in Debug Mode with SYSPARAM.TXT -> parses SYSPARAM.TXT & dumps factory artifacts!
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=150000000:pause;
+idle=15000000:exit;
