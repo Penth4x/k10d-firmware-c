@@ -1,0 +1,32 @@
+# Batch 6c: ura-menu -> Page 2 LENS COM CHECK, Page 3 DSP ROM SAVE, Page 4 LENS ROM SAVE!
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+# Step down x8 to Page 2 item 3 (LENS COM CHECK) -> right -> pause -> menu back
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=15000000:pause;
+idle=8000000:key=m;
+# Step down x8 to Page 3 item 5 (DSP ROM SAVE) -> right -> pause -> menu back
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=20000000:pause;
+idle=8000000:key=m;
+idle=15000000:exit;

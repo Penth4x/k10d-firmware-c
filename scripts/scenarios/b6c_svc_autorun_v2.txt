@@ -1,0 +1,13 @@
+# Batch 6c: Full AUTORUN.421 v2 script engine (verified %A-%J syntax: all 13 arithmetic/bitwise ops, WHILE, IF/ELSE, TIMERON/WAIT/TIMEROFF, FILEOUT->CHKDAT.421, FSEARCH, END)
+#env FRN_SD=@autorun_v2
+#env FRN_CARD_SLOT=1
+#env FRN_POKE=8001e2f0:5aa5a55a
+#env FRN_POKE_SZ=4
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=500000
+#env FRN_POKE_PERIOD=8000
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+idle=20000000:pause;
+idle=15000000:exit;

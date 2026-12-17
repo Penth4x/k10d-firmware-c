@@ -1,0 +1,56 @@
+# Batch 6b: Cycle Metering lever (F5) + AF-point lever (F6 -> SEL -> arrow keys move AF point -> ret) + Green button + AE-L in Av!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+#env FRN_SOUND_LOG=1
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Step to Av (pgup x1)
+idle=10000000:key=pgup;
+idle=15000000:pause;
+# Cycle Metering lever F5 (Multi -> Center -> Spot -> Multi)
+idle=10000000:key=f5;
+idle=15000000:pause;
+idle=10000000:key=f5;
+idle=15000000:pause;
+idle=10000000:key=f5;
+idle=15000000:pause;
+# Cycle AF-point lever F6 -> SEL mode -> move AF point right/up/left/down + center with ret!
+idle=10000000:key=f6;
+idle=15000000:pause;
+idle=10000000:key=right;
+idle=10000000:key=up;
+idle=10000000:key=left;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=15000000:pause;
+idle=10000000:key=f6;
+idle=15000000:pause;
+# Press Green button (g) and AE-L (l) with S held -> beep!
+idle=10000000:key=g;
+idle=15000000:pause;
+idle=10000000:down=s;
+insns=20000000~22000000:key=l;
+insns=20000000~22000000:up=s;
+idle=20000000:pause;
+idle=15000000:exit;

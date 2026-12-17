@@ -1,0 +1,50 @@
+# Batch 6: Switch to P mode -> Fn -> RIGHT (Flash Mode: Red-Eye, Slow-Sync, Wireless + Flash Exp Comp) -> shoot!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Step mode dial to P (PgUp x3 from M)
+idle=10000000:key=pgup;
+idle=10000000:key=pgup;
+idle=10000000:key=pgup;
+idle=15000000:pause;
+# Fn -> RIGHT (Flash Mode) -> cycle flash modes (right x4), adjust Flash Exp Comp (down -> right x2 -> left x3), confirm (ret -> ret)
+idle=12000000:key=f;
+insns=25000000~30000000:key=right;
+insns=25000000~30000000:key=right;
+insns=25000000~30000000:key=right;
+insns=25000000~30000000:key=right;
+insns=25000000~30000000:key=down;
+insns=25000000~30000000:key=right;
+insns=25000000~30000000:key=right;
+insns=25000000~30000000:key=left;
+insns=25000000~30000000:key=ret;
+insns=25000000~30000000:key=ret;
+idle=20000000:pause;
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=55000000:pause;
+idle=15000000:exit;

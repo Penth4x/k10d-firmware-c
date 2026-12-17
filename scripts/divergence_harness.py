@@ -123,6 +123,46 @@ def scenario_card(spec):
                             '%s=MODSET.TXT' % modset], check=True, stdout=subprocess.DEVNULL)
             os.rename(card + '.tmp', card)
         return card
+    if spec == '@autorun_v2':
+        card = os.path.join(TRACES, 'harness_autorun421_v2.img')
+        if not os.path.exists(card):
+            ar = card + '.AUTORUN.421'
+            open(ar, 'w').write(
+                '// K10D full script engine v2 (verified %A-%J syntax)\r\n'
+                '#DEFINE LIM 3\r\n'
+                'ALLCLR\r\n'
+                'CLS\r\n'
+                'COLOR 7\r\n'
+                'LANGUAGE 0\r\n'
+                'PRINT "K10D V2"\r\n'
+                '%A=1\r\n'
+                '%A+=2\r\n'
+                '%A++\r\n'
+                '%A-=1\r\n'
+                '%A--\r\n'
+                '%A*=3\r\n'
+                '%A/=2\r\n'
+                '%A%=3\r\n'
+                '%A|=4\r\n'
+                '%A&=7\r\n'
+                '%A^=1\r\n'
+                '%A<<=1\r\n'
+                '%A>>=1\r\n'
+                '%B=0\r\n'
+                'WHILE %B<LIM\r\n{\r\n%B++\r\n}\r\n'
+                'IF %B==3\r\n{\r\nPRINT "IF OK"\r\n}\r\nELSE\r\n{\r\nPRINT "NO"\r\n}\r\n'
+                'TIMERON\r\n'
+                'WAIT 10\r\n'
+                'TIMEROFF\r\n'
+                'FILEOUT "CHKDAT_OK"\r\n'
+                'FSEARCH "AUTORUN.421"\r\n'
+                'PRINT "ALL DONE"\r\n'
+                'END\r\n'
+            )
+            subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '32',
+                            '%s=AUTORUN.421' % ar], check=True, stdout=subprocess.DEVNULL)
+            os.rename(card + '.tmp', card)
+        return card
     if spec == '@autorun_full':
         card = os.path.join(TRACES, 'harness_autorun421_full.img')
         if not os.path.exists(card):
