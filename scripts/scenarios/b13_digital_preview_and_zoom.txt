@@ -1,0 +1,56 @@
+# Batch 13: Set Custom Preview method = Digital Preview -> trigger PRV lever (w) -> digital preview capture (no SD save) -> zoom/info -> shoot!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Hold w (PRV lever) in default (Optical Preview) first, then switch Custom Setting 3/6 Preview Method = Digital Preview & trigger w!
+idle=12000000:down=w;
+insns=30000000~35000000:up=w;
+idle=15000000:pause;
+# Menu -> Custom (right x3 -> down -> right [unlock]) -> dot x2 (Custom 3/6) -> down x4 (Preview Method) -> right -> down (Digital Preview) -> ret -> m
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:pause;
+# Trigger Digital Preview (w)!
+idle=12000000:down=w;
+insns=40000000~45000000:up=w;
+idle=60000000:pause;
+idle=10000000:key=dot;
+idle=10000000:key=i;
+idle=15000000:pause;
+idle=15000000:exit;
