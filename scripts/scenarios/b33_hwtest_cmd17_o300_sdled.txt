@@ -1,0 +1,12 @@
+# Batch 33: Board-Level Factory Self-Test Jig cmd 0x17 (35 O300 and SDLED)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+#env FRN_PORT9_IN=0x20
+#env FRN_POKE=5000010c:08,50000107:17
+#env FRN_POKE_SZ=1
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=1000
+#env FRN_POKE_PERIOD=200000
+insns=6000000~6500000:pause;
+insns=20000000~22000000:pause;
+insns=5000000~6000000:exit;
