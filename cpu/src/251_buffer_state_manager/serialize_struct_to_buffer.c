@@ -30,9 +30,13 @@ int serialize_struct_to_buffer(int param_1)
   char *pcVar3;
   uintptr_t sp;
   int iStack_48;
-  uint8_t auStack_30 [6] = {0};
-  uint8_t auStack_2a [6] = {0};
+  uint8_t auStack_30 [6];
+  uint8_t auStack_2a [6];
   char acStack_24 [20];
+  auStack_30[0] = 0; auStack_30[1] = 0; auStack_30[2] = 0;
+  auStack_30[3] = 0; auStack_30[4] = 0; auStack_30[5] = 0;
+  auStack_2a[0] = 0; auStack_2a[1] = 0; auStack_2a[2] = 0;
+  auStack_2a[3] = 0; auStack_2a[4] = 0; auStack_2a[5] = 0;
   _cfg_10.uStack_c = 0;
   _cfg_10.uStack_10 = 0;
   fill_byte_array(acStack_24,0,0x14);
