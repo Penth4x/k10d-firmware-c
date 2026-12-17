@@ -649,6 +649,201 @@ def check_text_reassigned_locals(text: str, rel_path: str, name2va: dict, name2p
     return bad
 
 
+KNOWN_BAD_ACCUMULATE_LOOP = """/* @k10d accumulate_loop_values @ 0x10474410 */
+int accumulate_loop_values(int param_1)
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  iVar3 = 0;
+  iVar1 = call_function_at_offset_8_104767d4(*(int *)(param_1 + 8));
+  iVar2 = iVar1;
+  do {
+    iVar2 = compute_difference_of_two_values(param_1,iVar2);
+    iVar3 = iVar2 + iVar3;
+    iVar2 = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),iVar3);
+  } while (iVar2 != iVar1);
+  return iVar3;
+}
+"""
+
+KNOWN_GOOD_ACCUMULATE_LOOP = """/* @k10d accumulate_loop_values @ 0x10474410 */
+int accumulate_loop_values(int param_1)
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int cur;
+  iVar3 = 0;
+  iVar1 = call_function_at_offset_8_104767d4(*(int *)(param_1 + 8));
+  cur = iVar1;
+  do {
+    iVar2 = compute_difference_of_two_values(param_1,cur);
+    iVar3 = iVar2 + iVar3;
+    cur = call_helper_on_field_at_offset_8_1047681c(*(int *)(param_1 + 8),cur);
+  } while (cur != iVar1);
+  return iVar3;
+}
+"""
+
+KNOWN_BAD_ITERATE_LIST = """/* @k10d iterate_list_until_error @ 0x104749c0 */
+uint32_t iterate_list_until_error(int param_1,uint32_t param_2,uint32_t param_3)
+{
+  int iVar1, iVar2, iVar4;
+  uint32_t uVar3;
+  bool bVar5;
+  uVar3 = 0;
+  iVar2 = call_vtable_slot_at_offset_c(*(int *)(param_1 + 8));
+  iVar4 = 0;
+  iVar1 = iVar2;
+  if (iVar2 != 0) {
+    do {
+      iVar4 = process_event_with_retry_10474a2e(param_1,iVar1,param_3);
+      iVar1 = call_with_offset_c_field_1047668a(*(int *)(param_1 + 8),uVar3);
+      bVar5 = iVar4 == 0;
+      if (iVar1 == iVar2) goto LAB_10474a1a;
+    } while (bVar5);
+  }
+LAB_10474a1a:
+  return 1;
+}
+"""
+
+KNOWN_GOOD_ITERATE_LIST = KNOWN_BAD_ITERATE_LIST.replace(
+    "call_with_offset_c_field_1047668a(*(int *)(param_1 + 8),uVar3)",
+    "call_with_offset_c_field_1047668a(*(int *)(param_1 + 8),iVar1)",
+)
+
+KNOWN_BAD_ASM_REGUNSET = """/* @k10d init_object_with_heap_blocks_104b4b44 @ 0x104b4b44 */
+void init_object_with_heap_blocks_104b4b44(int param_1, uint32_t param_x1)
+{
+  call_two_helpers_on_field_104b59c8(*(uint32_t *)(param_1 + 0x5c),__frv_reg_unset(5),__frv_reg_unset(6));
+}
+"""
+
+KNOWN_GOOD_ASM_REGUNSET = """/* @k10d init_object_with_heap_blocks_104b4b44 @ 0x104b4b44 */
+void init_object_with_heap_blocks_104b4b44(int param_1, uint32_t param_x1)
+{
+  call_two_helpers_on_field_104b59c8(*(uint32_t *)(param_1 + 0x5c),*(uint32_t *)(param_1 + 0x70),0);
+}
+"""
+
+
+def check_text_loop_wrong_cursor(text: str, rel_path: str, name2va: dict):
+    """Pass 3: Detect circular `do { ... } while (cur != init)` / `if (cur == init)` loops
+    where the next-cursor call `cur = next_fn(..., w)` passes a zero-local or running
+    accumulator `w != cur` instead of the loop cursor `cur` (e.g. 7c572d7b bugs in
+    accumulate_loop_values, accumulate_until_pointer_matches, accumulate_values_in_range,
+    iterate_list_until_error)."""
+    if "do {" not in text:
+        return []
+    hm = re.search(r"@k10d (\S+) @ 0x([0-9a-f]+)", text)
+    if not hm:
+        return []
+    caller_fn = hm.group(1)
+    caller_va = int(hm.group(2), 16)
+    code = mask_comments(text)
+    b = code.find("{")
+    if b < 0:
+        return []
+    body = code[b:]
+    bad = []
+    for dm in re.finditer(r"\bdo\s*\{", body):
+        pre = body[: dm.start()]
+        # Find matching '}' of this do-block
+        depth = 0
+        end_idx = -1
+        for i in range(dm.end() - 1, len(body)):
+            if body[i] == "{":
+                depth += 1
+            elif body[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    end_idx = i
+                    break
+        if end_idx < 0:
+            continue
+        lbody = body[dm.end() : end_idx]
+        tail = body[end_idx : end_idx + 120]
+        # Find circular exit comparisons `cur != init` or `cur == init`
+        cond_pairs = set()
+        for cm in re.finditer(r"\b([A-Za-z_]\w*)\s*(?:!=|==)\s*([A-Za-z_]\w*)\b", lbody + " " + tail):
+            v1, v2 = cm.group(1), cm.group(2)
+            if v1 != v2 and v1 not in C_KEYWORDS and v2 not in C_KEYWORDS:
+                cond_pairs.add((v1, v2))
+                cond_pairs.add((v2, v1))
+        for cur, init_v in sorted(cond_pairs):
+            # Must have `cur = init_v;` before `do {`
+            if not re.search(rf"\b{re.escape(cur)}\s*=\s*{re.escape(init_v)}\s*;", pre):
+                continue
+            # Find calls `cur = next_fn(a0, a1, ...)` inside the loop
+            for am in re.finditer(rf"\b{re.escape(cur)}\s*=\s*([A-Za-z_]\w*)\s*\(", lbody):
+                fn = am.group(1)
+                if fn not in name2va:
+                    continue
+                # Extract argument list of this call
+                for ca, _, args in calls(lbody[am.start() :], fn):
+                    if len(args) >= 2:
+                        # Check whether `cur` is NOT passed in args[1:], while another local `w` is
+                        if any(re.search(rf"\b{re.escape(cur)}\b", a) for a in args[1:]):
+                            break
+                        for ai, a in enumerate(args[1:], 1):
+                            mi = BARE_IDENT_RE.match(a.strip())
+                            if not mi:
+                                continue
+                            w = mi.group(1)
+                            if w == cur or w == init_v:
+                                continue
+                            # Is `w` a zero-constant before loop (never modified inside loop)
+                            # OR a running accumulator `w = ... + w;` inside loop?
+                            is_acc = re.search(rf"\b{re.escape(w)}\s*=\s*[^;]*\+\s*{re.escape(w)}\b", lbody) or re.search(
+                                rf"\b{re.escape(w)}\s*=\s*{re.escape(w)}\s*\+", lbody
+                            )
+                            is_zero_const = (
+                                re.search(rf"\b{re.escape(w)}\s*=\s*0\s*;", pre)
+                                and not re.search(rf"\b{re.escape(w)}\s*=(?!=)", lbody)
+                            )
+                            if is_acc or is_zero_const:
+                                why = "ACCUMULATOR_AS_CURSOR" if is_acc else "ZERO_LOCAL_AS_CURSOR"
+                                bad.append((
+                                    rel_path, caller_fn, fn, 0, ai, a.strip(),
+                                    (why, f"passed `{w}` instead of cursor `{cur}` (init `{init_v}`)"),
+                                    caller_va,
+                                ))
+                    break
+    return bad
+
+
+def check_text_regunset_to_asm_harvest(text: str, rel_path: str, name2va: dict, name2path: dict):
+    """Pass 4: Ban ANY `__frv_reg_unset(...)` argument passed to a `cpu/gen/*.asm`
+    harvested function (whose hand-harvested assembly reads the real register r5..r7
+    directly, so passing `__frv_reg_unset(N)` silently passes 0 and breaks runtime)."""
+    if "__frv_reg_unset(" not in text:
+        return []
+    hm = re.search(r"@k10d (\S+) @ 0x([0-9a-f]+)", text)
+    if not hm:
+        return []
+    caller_fn = hm.group(1)
+    caller_va = int(hm.group(2), 16)
+    code = mask_comments(text)
+    bad = []
+    for cm_m in CALL_IDENT_RE.finditer(code):
+        fn = cm_m.group(1)
+        p = name2path.get(fn, "")
+        if not p.endswith(".asm"):
+            continue
+        for k, (_, _, args) in enumerate(calls(code, fn)):
+            for ai, a in enumerate(args):
+                if "__frv_reg_unset(" in a:
+                    bad.append((
+                        rel_path, caller_fn, fn, k, ai, a.strip(),
+                        ("REGUNSET_TO_ASM_HARVEST", f"{os.path.basename(p)} reads real r{4+ai}"),
+                        caller_va,
+                    ))
+    # Deduplicate (CALL_IDENT_RE may match multiple calls to same fn)
+    return sorted(set(bad))
+
+
 def run_self_test(name2va, name2path, va2name):
     specs = [(5, "map_mode_index_to_constant_103b2b3a"), (6, "map_mode_index_to_constant_103b2b3a")]
     use_cache = {}
@@ -702,10 +897,26 @@ def run_self_test(name2va, name2path, va2name):
     if len(good4) != 0:
         print(f"SELF-TEST FAIL: expected 0 hits on fixed initialize_sensor_object_from_config, got {len(good4)}")
         return 1
+    bad5 = check_text_loop_wrong_cursor(KNOWN_BAD_ACCUMULATE_LOOP, "fixture/acc_loop_bad.c", name2va)
+    good5 = check_text_loop_wrong_cursor(KNOWN_GOOD_ACCUMULATE_LOOP, "fixture/acc_loop_good.c", name2va)
+    if len(bad5) != 1 or len(good5) != 0:
+        print(f"SELF-TEST FAIL: accumulate_loop_values bad={len(bad5)} good={len(good5)}")
+        return 1
+    bad6 = check_text_loop_wrong_cursor(KNOWN_BAD_ITERATE_LIST, "fixture/iter_list_bad.c", name2va)
+    good6 = check_text_loop_wrong_cursor(KNOWN_GOOD_ITERATE_LIST, "fixture/iter_list_good.c", name2va)
+    if len(bad6) != 1 or len(good6) != 0:
+        print(f"SELF-TEST FAIL: iterate_list_until_error bad={len(bad6)} good={len(good6)}")
+        return 1
+    bad7 = check_text_regunset_to_asm_harvest(KNOWN_BAD_ASM_REGUNSET, "fixture/asm_regunset_bad.c", name2va, name2path)
+    good7 = check_text_regunset_to_asm_harvest(KNOWN_GOOD_ASM_REGUNSET, "fixture/asm_regunset_good.c", name2va, name2path)
+    if len(bad7) != 2 or len(good7) != 0:
+        print(f"SELF-TEST FAIL: regunset_to_asm_harvest bad={len(bad7)} good={len(good7)}")
+        return 1
     print(
-        "check_reg_unset_subst --self-test: PASS (8/8: "
+        "check_reg_unset_subst --self-test: PASS (14/14: "
         "render_exposure_value_digits, compute_and_dispatch_pixel_offset, "
-        "init_fifteen_subobjects & initialize_sensor_object_from_config BAD/GOOD)"
+        "init_fifteen_subobjects, initialize_sensor_object_from_config, "
+        "accumulate_loop_values, iterate_list_until_error & regunset_to_asm_harvest BAD/GOOD)"
     )
     return 0
 
@@ -746,7 +957,7 @@ def main():
         total_checked += chk
         all_bad.extend(bad)
 
-    # Pass 2: tree-wide stale reassigned-local RETVAL check across all cpu/src C files
+    # Pass 2/3/4: tree-wide stale reassigned-local RETVAL, wrong-cursor loop & asm-harvest __frv_reg_unset scans
     local_files = 0
     src_root = os.path.join(args.repo, "cpu", "src")
     for root_d, _, files in os.walk(src_root):
@@ -758,11 +969,13 @@ def main():
             local_files += 1
             text = open(full, "r", errors="replace").read()
             all_bad.extend(check_text_reassigned_locals(text, rel, name2va, name2path, va2name, use_cache))
+            all_bad.extend(check_text_loop_wrong_cursor(text, rel, name2va))
+            all_bad.extend(check_text_regunset_to_asm_harvest(text, rel, name2va, name2path))
 
     nfiles = len({b[0] for b in all_bad})
     print(
         f"check_reg_unset_subst: {total_checked} sweep-substituted param_K arg(s) across "
-        f"{len(by_file)} file(s) + stale-local RETVAL scan across {local_files} file(s), "
+        f"{len(by_file)} file(s) + stale-local/wrong-cursor/asm-regunset scans across {local_files} file(s), "
         f"{len(all_bad)} violation(s) in {nfiles} file(s)"
     )
     for rel, caller_fn, cm, k, ai, arg, val, cpc in all_bad:

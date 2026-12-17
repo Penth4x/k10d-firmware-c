@@ -19,10 +19,15 @@ void clear_field_if_two_checks_pass_1047b648(int param_1)
 
 {
   int iVar1;
+  uint32_t *puVar2;
   
   iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
-  if ((iVar1 != 0) && (iVar1 = call_subroutine_with_offset_c_10477e8c(*(int *)(param_1 + 0x50),__frv_reg_unset(5),__frv_reg_unset(6),__frv_reg_unset(7)), iVar1 != 0)) {
-    *(uint32_t *)(param_1 + 0x34) = 0;
+  if (iVar1 != 0) {
+    puVar2 = *(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);
+    iVar1 = call_subroutine_with_offset_c_10477e8c(*(int *)(param_1 + 0x50),puVar2[0],puVar2[1],puVar2[2]);
+    if (iVar1 != 0) {
+      *(uint32_t *)(param_1 + 0x34) = 0;
+    }
   }
   return;
 }
