@@ -38,7 +38,7 @@ void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_
       piVar3 = (int *)*param_2;
     }
     else {
-      allocate_and_dispatch_three_blocks((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+      allocate_and_dispatch_three_blocks((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
       piVar3 = (int *)*param_2;
     }
     break;

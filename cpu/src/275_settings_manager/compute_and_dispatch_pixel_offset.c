@@ -34,7 +34,11 @@ void compute_and_dispatch_pixel_offset(cls_105d6afc *param_1, uint32_t param_2, 
     iVar1 = param_1->field_0x10;
   }
   if ((uint)param_1->field_0x26 == ((int)(uint)param_1->field_0x26 >> 5) * 0x20) {
-    allocate_and_process_buffer((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+    allocate_and_process_buffer((int)param_1,
+                 (int)((uint)param_1->field_0x2 * (uint)param_1->field_0x14 + param_1->field_0x4 +
+                       (uint)param_1->field_0x0),
+                 (int)((uint)param_1->field_0x2 * ((int)(uint)param_1->field_0x14 >> 1) + iVar1 +
+                       ((int)(uint)param_1->field_0x0 >> 1)));
   }
   else {
     clear_zero_high_nibble_bytes(param_1,(uint)param_1->field_0x2 * (uint)param_1->field_0x14 + param_1->field_0x4 +

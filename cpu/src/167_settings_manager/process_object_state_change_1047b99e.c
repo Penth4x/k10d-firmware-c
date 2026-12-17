@@ -23,7 +23,7 @@ void process_object_state_change_1047b99e(int param_1, uint32_t param_2, uint32_
       bVar2 = iVar1 == 0;
     }
     else if (*(int *)(iVar1 + 4) == 3) {
-      iVar1 = dispatch_state_transition_1047bfb0(param_1,(short *)(uint32_t)param_2,(short *)(uint32_t)param_3);
+      iVar1 = dispatch_state_transition_1047bfb0(param_1,(short *)(&auStack_c[0]),(short *)(*(uint32_t *)(iVar1 + 0xc)));
       bVar2 = iVar1 == 0;
     }
     else {

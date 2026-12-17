@@ -416,27 +416,36 @@ def collect_sweep_sites(repo_root: str, name2va: dict):
             errors="replace",
         )
         cur = None
-        minus = []
         for l in diff.splitlines():
             if l.startswith("+++ b/"):
                 cur = l[6:]
-                minus = []
                 continue
-            if l.startswith("-") and not l.startswith("---"):
-                minus.append(l[1:])
-                continue
-            if l.startswith("+") and not l.startswith("+++") and minus:
-                old = minus.pop(0)
-                if "__frv_reg_unset(" in old:
-                    for m in re.finditer(r"__frv_reg_unset\((\d)\)", old):
-                        reg_n = int(m.group(1))
-                        cm = None
-                        for cm_m in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", old):
-                            if cm_m.group(1) in name2va and f"__frv_reg_unset({reg_n})" in old[cm_m.end() :]:
-                                cm = cm_m.group(1)
-                        if cm and cur:
-                            by_file.setdefault(cur, set()).add((reg_n, cm))
+            if l.startswith("-") and not l.startswith("---") and "__frv_reg_unset(" in l:
+                old = l[1:]
+                for m in re.finditer(r"__frv_reg_unset\((\d)\)", old):
+                    reg_n = int(m.group(1))
+                    cm = None
+                    for cm_m in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", old):
+                        if cm_m.group(1) in name2va and f"__frv_reg_unset({reg_n})" in old[cm_m.end() :]:
+                            cm = cm_m.group(1)
+                    if cm and cur:
+                        by_file.setdefault(cur, set()).add((reg_n, cm))
     return by_file
+
+
+KNOWN_BAD_COMPUTE_PIXEL_OFFSET = """/* @k10d compute_and_dispatch_pixel_offset @ 0x1051ba92 */
+void compute_and_dispatch_pixel_offset(void *param_1, uint32_t param_2, uint32_t param_3)
+{
+  allocate_and_process_buffer((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+}
+"""
+
+KNOWN_GOOD_COMPUTE_PIXEL_OFFSET = """/* @k10d compute_and_dispatch_pixel_offset @ 0x1051ba92 */
+void compute_and_dispatch_pixel_offset(void *param_1, uint32_t param_2, uint32_t param_3)
+{
+  allocate_and_process_buffer((int)param_1, 0, 0);
+}
+"""
 
 
 def run_self_test(name2va, name2path):
@@ -454,9 +463,22 @@ def run_self_test(name2va, name2path):
     if len(good_hits) != 0:
         print(f"SELF-TEST FAIL: expected 0 hits on fixed render_exposure_value_digits, got {len(good_hits)}")
         return 1
+    specs2 = [(5, "allocate_and_process_buffer"), (6, "allocate_and_process_buffer")]
+    _, bad2 = check_text_sites(
+        KNOWN_BAD_COMPUTE_PIXEL_OFFSET, "fixture/pixel_offset_bad.c", specs2, name2va, name2path, use_cache
+    )
+    _, good2 = check_text_sites(
+        KNOWN_GOOD_COMPUTE_PIXEL_OFFSET, "fixture/pixel_offset_good.c", specs2, name2va, name2path, use_cache
+    )
+    if len(bad2) != 2:
+        print(f"SELF-TEST FAIL: expected 2 hits on pre-fix compute_and_dispatch_pixel_offset, got {len(bad2)}: {bad2}")
+        return 1
+    if len(good2) != 0:
+        print(f"SELF-TEST FAIL: expected 0 hits on fixed compute_and_dispatch_pixel_offset, got {len(good2)}")
+        return 1
     print(
-        "check_reg_unset_subst --self-test: PASS "
-        "(pre-fix render_exposure_value_digits_103b27c6 fails with 2 hits [r5, r6]; fixed passes with 0)"
+        "check_reg_unset_subst --self-test: PASS (4/4: "
+        "render_exposure_value_digits & compute_and_dispatch_pixel_offset BAD/GOOD)"
     )
     return 0
 
