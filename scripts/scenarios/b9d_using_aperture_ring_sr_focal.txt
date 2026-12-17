@@ -1,0 +1,62 @@
+# Batch 9d: Enable Custom 6/6 Using aperture ring = 2 (Permitted -> setting 0xd2=1!) + latch SR ON -> Rec Mode 2/2 row 5 (Input Focal Length = cls_105983cc_new — 153rd/153 reachable UI screen!)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Latch SR switch ON (rec5_04_00)
+idle=10000000:key=rec5_04_00;
+# Unlock Custom Setting [check] -> comma (Custom 6/6) -> down x2 (Using aperture ring) -> right -> down (2: Permitted!) -> ret!
+idle=10000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=comma;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+# Exit menu & re-open -> lands on Rec Mode -> down -> dot (Rec Mode 2/2) -> down x5 (Shake Reduction NOW ENABLED!) -> right (cls_105983cc_new!)
+idle=10000000:key=m;
+idle=12000000:key=m;
+idle=10000000:key=down;
+idle=10000000:key=dot;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:pause;
+idle=10000000:key=right;
+idle=12000000:pause;
+# Pick focal length (right x2) -> ret -> m!
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:pause;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:exit;

@@ -1,0 +1,42 @@
+# Batch 9b: Drive Mode (Fn -> UP) -> 2-second Self-timer (right x3 -> ret) -> trigger 2s self-timer countdown + mirror-up capture!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+idle=12000000:key=f;
+insns=25000000~30000000:key=up;
+insns=15000000~20000000:key=right;
+insns=15000000~20000000:key=right;
+insns=15000000~20000000:key=right;
+insns=15000000~20000000:pause;
+insns=15000000~20000000:key=ret;
+insns=25000000~30000000:pause;
+# Press shutter -> triggers 2-second self-timer countdown & mirror-up capture!
+insns=15000000~20000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=15000000~16000000:up=spc;
+insns=5000000~6000000:up=s;
+insns=160000000~165000000:pause;
+idle=60000000:pause;
+idle=15000000:exit;
