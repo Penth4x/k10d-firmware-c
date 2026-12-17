@@ -11,7 +11,7 @@ void set_high_byte_of_struct_field(void *param_1,short param_2)
 {
   DAT_00000300 = 0;
   DAT_00000300 = 0;
-  *(short *)(*(int *)((int)param_1 + 8) + 0x2c) =
-       (short)CONCAT21(param_2,(char)*(uint16_t *)(*(int *)((int)param_1 + 8) + 0x2c));
+  volatile uint16_t *reg = (volatile uint16_t *)(*(int *)((int)param_1 + 8) + 0x2c);
+  *reg = (uint16_t)CONCAT21(param_2,(char)*reg);
   return;
 }

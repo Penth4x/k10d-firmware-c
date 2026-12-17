@@ -20,5 +20,5 @@ bool layout_ready_chk2(void *param_1)
 
 {
   _DAT_00000300 = 0;
-  return (*(uint *)(*(int *)((int)param_1 + 8) + 0x24) & 0x10000) != 0;
+  return (*(volatile uint *)(*(int *)((int)param_1 + 8) + 0x24) & 0x10000) != 0;
 }

@@ -12,5 +12,5 @@ bool check_bit_8_of_nested_pointer(void *param_1)
 
 {
   _DAT_00000300 = 0;
-  return (*(ushort *)(*(int *)((int)param_1 + 8) + 0x42) & 0x100) != 0;
+  return (*(volatile ushort *)(*(int *)((int)param_1 + 8) + 0x42) & 0x100) != 0;
 }

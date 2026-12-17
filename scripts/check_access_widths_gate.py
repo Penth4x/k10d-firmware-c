@@ -27,6 +27,11 @@ and exact symbol sizes via nm -S, with basic-block-local imm + rel offset tracki
   7. [BINARY_STACK_RECORD_BE_WIDEN] No non-RTOS function where stock writes a call
      return value r4 via `stb/sth r4,@(r14,-N)` into a stack record passed to a callee
      may emit zero `stb`/`sth` instructions while emitting 32-bit `st` into the stack.
+  8. [BINARY_INDIRECT_MMIO_WIDTH] Every indirect-MMIO accessor (functions writing the
+     0x00000300 bus-sync register, i.e., SDHC indirect MMIO driver) must preserve exact
+     stock load/store instruction widths (prevents GCC -Os narrowing 32->16 or 16->8 on
+     non-volatile SDHC register pointers like layout_ready_chk2,
+     set_high_byte_of_struct_field, check_bit_8_of_nested_pointer).
 
 Exit 0 on PASS, 1 on any violation or missing required input.
 """
@@ -239,6 +244,11 @@ def scan_widths(buf: bytes, va: int):
             val.pop(t.rsplit(",", 1)[1].strip(), None)
     has_lsl16 = any("lsl #16," in t for _, t in insns)
     has_r14_arg = any(R14_ARG.match(t) for _, t in insns)
+    writes_0300 = any(
+        val_t.startswith("ldi:") and ("#0x300," in val_t or "#768," in val_t)
+        for _, val_t in insns
+    )
+    mem_ops = tuple(sorted({t.split()[0] for _, t in insns if t.split()[0] in ("ld", "lduh", "ldub", "st", "sth", "stb")}))
     call_ret_stb = []
     call_ret_sth = []
     if has_r14_arg:
@@ -260,6 +270,8 @@ def scan_widths(buf: bytes, va: int):
         any(t.startswith("stb ") for _, t in insns),
         any(t.startswith("sth ") for _, t in insns),
         any(ST_STACK.match(t) for _, t in insns),
+        writes_0300,
+        mem_ops,
     )
     return out, has_mul, has_lsl16, stack_info
 
@@ -345,8 +357,16 @@ def check_binary(root: str, elf_path: str, stock_path: str, nm_bin: str):
 
         # (7) Stock builds stack record with call->stb/sth r4,@(r14,-N) passed to callee,
         #     but candidate emits 0 stb/sth while emitting 32-bit st to stack (BE widening bug).
-        s_ret_stb, s_ret_sth, _, _, _ = s_stk
-        _, _, c_has_stb, c_has_sth, c_has_st_stack = c_stk
+        s_ret_stb, s_ret_sth, _, _, _, s_w300, s_mops = s_stk
+        _, _, c_has_stb, c_has_sth, c_has_st_stack, _, c_mops = c_stk
+        if s_w300 and (set(c_mops) - set(s_mops)):
+            errs.append(
+                (
+                    "BINARY_INDIRECT_MMIO_WIDTH",
+                    rel,
+                    f"0x{va:08x} indirect-MMIO (0x300 barrier) extra access width(s) {sorted(set(c_mops) - set(s_mops))}: stock={list(s_mops)} cand={list(c_mops)}",
+                )
+            )
         if s_ret_stb and not c_has_stb and c_has_st_stack:
             errs.append(
                 (
