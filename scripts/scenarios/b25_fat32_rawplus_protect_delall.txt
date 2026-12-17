@@ -1,0 +1,51 @@
+# Batch 25: 64MB MBR FAT32 -> shoot RAW+ (PEF+JPG multi-cluster chains!) -> Playback Protect + Delete All (FAT32 multi-cluster free + protect refusal)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard_fat32
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=15000000:pause;
+idle=10000000:key=r;
+idle=12000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=70000000:pause;
+idle=12000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=60000000:pause;
+# Playback -> Menu -> Playback tab -> Protect (row 4? Let us use delete on shot 2, then Playback Fn -> Protect or Playback Menu Delete All!)
+idle=15000000:key=d;
+idle=20000000:pause;
+idle=12000000:key=delete;
+idle=15000000:pause;
+idle=10000000:key=up;
+idle=10000000:key=ret;
+idle=40000000:pause;
+idle=12000000:key=delete;
+idle=15000000:pause;
+idle=10000000:key=up;
+idle=10000000:key=ret;
+idle=45000000:pause;
+idle=15000000:exit;
