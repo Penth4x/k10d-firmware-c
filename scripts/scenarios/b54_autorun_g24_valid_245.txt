@@ -1,0 +1,12 @@
+# Batch 54: AUTORUN.421 Group 24 valid-arg sweep -> 245_param_table_access (11,17,21,23,26,30..36,25)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@autorun_b54_g24_valid
+#env FRN_POKE=8001e2f0:5aa5a55a
+#env FRN_POKE_SZ=4
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=100000
+#env FRN_POKE_PERIOD=200000
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=20000000~22000000:key=ret;
+insns=15000000~16000000:exit;
