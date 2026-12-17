@@ -268,13 +268,25 @@ STKCLOB_RC=0
 python3 "$SCRIPT_DIR/check_stack_arg_clobber.py" --self-test | tee "$OUTDIR/check_stack_arg_clobber.txt" || STKCLOB_RC=$?
 echo ""
 
-echo "[37/40] Running check_copy_loop_oob.py (HARD check)..."
+echo "[37/42] Running check_copy_loop_oob.py (HARD check)..."
 COPYOOB_RC=0
 python3 "$SCRIPT_DIR/check_copy_loop_oob.py" --self-test | tee "$OUTDIR/check_copy_loop_oob.txt" || COPYOOB_RC=$?
 echo ""
 
+echo "[38/42] Running check_set_flg_patterns.py (HARD check)..."
+SETFLG_RC=0
+python3 "$SCRIPT_DIR/check_set_flg_patterns.py" --self-test --stock "$STOCK" && \
+python3 "$SCRIPT_DIR/check_set_flg_patterns.py" --stock "$STOCK" | tee "$OUTDIR/check_set_flg_patterns.txt" || SETFLG_RC=$?
+echo ""
+
+echo "[39/42] Running check_narrow_struct_width.py (HARD check)..."
+NARROWST_RC=0
+python3 "$SCRIPT_DIR/check_narrow_struct_width.py" --self-test --stock "$STOCK" && \
+python3 "$SCRIPT_DIR/check_narrow_struct_width.py" --stock "$STOCK" | tee "$OUTDIR/check_narrow_struct_width.txt" || NARROWST_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
-echo "[38/40] Running 300M-insn full-mode boot..."
+echo "[40/42] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -286,7 +298,7 @@ echo "  Trace: $TRACESIZE bytes"
 echo ""
 
 # Step 7: BADPC scan
-echo "[39/40] Scanning for BADPC..."
+echo "[41/42] Scanning for BADPC..."
 BADPC=$(grep -c "BADPC" "$OUTDIR/qemu.log" 2>/dev/null || true)
 [ -z "$BADPC" ] && BADPC=0
 echo "  BADPC count: $BADPC"
@@ -297,7 +309,7 @@ fi
 echo ""
 
 # Step 8: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
-echo "[40/40] Running etr.py fdiff vs stock..."
+echo "[42/42] Running etr.py fdiff vs stock..."
 if [ "$IS_INPLACE" -eq 1 ]; then
     export ETR_CODEBASE="${ETR_CODEBASE:-0x10000000}"
 fi
@@ -489,6 +501,14 @@ if [ "$STKCLOB_RC" -ne 0 ]; then
 fi
 if [ "$COPYOOB_RC" -ne 0 ]; then
     echo "  FAIL: check_copy_loop_oob.py reported out-of-bounds stack copy loops (rc=$COPYOOB_RC)"
+    GATE_FAIL=1
+fi
+if [ "$SETFLG_RC" -ne 0 ]; then
+    echo "  FAIL: check_set_flg_patterns.py reported set_flg_obj eventflag pattern mismatches vs stock (rc=$SETFLG_RC)"
+    GATE_FAIL=1
+fi
+if [ "$NARROWST_RC" -ne 0 ]; then
+    echo "  FAIL: check_narrow_struct_width.py reported 32-bit values truncated via narrow struct fields (rc=$NARROWST_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
