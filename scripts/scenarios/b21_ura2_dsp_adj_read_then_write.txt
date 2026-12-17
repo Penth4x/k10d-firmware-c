@@ -1,0 +1,34 @@
+# Batch 21: Zero-poke ura-menu 2 -> DSP ADJ DAT READ (dumps C:\KB421.ADJ) -> DSP ADJ DAT WRITE (loads C:\KB421.ADJ) -> AF PINT DISP!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=15000000:pause;
+# down x10 -> ura-menu 2 row 6 (DSP ADJ DAT READ)!
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=ret;
+insns=50000000~55000000:pause;
+insns=15000000~16000000:key=ret;
+# down -> row 7 (DSP ADJ DAT WRITE) -> ret!
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=ret;
+insns=50000000~55000000:pause;
+insns=15000000~16000000:key=ret;
+# up x2 -> row 5 (AF PINT DISP) -> ret!
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=ret;
+insns=35000000~38000000:pause;
+insns=15000000~16000000:exit;

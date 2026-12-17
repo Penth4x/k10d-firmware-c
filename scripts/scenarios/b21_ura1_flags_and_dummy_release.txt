@@ -1,0 +1,27 @@
+# Batch 21: Zero-poke ura-menu 1 -> toggle DEBUG/CARDDOOR/WRITE_VNDR/SCRIPT_EN flags -> DUMMY RELEASE (row 7) -> fire dummy shutter!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=15000000:pause;
+insns=12000000~13000000:key=right;
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=right;
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=right;
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=right;
+# down x2 -> skip USR DAT CLEAR -> row 7 (DUMMY RELEASE) -> ret!
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=ret;
+insns=30000000~32000000:pause;
+insns=12000000~13000000:down=s;
+insns=15000000~16000000:down=spc;
+insns=10000000~11000000:up=spc;
+insns=10000000~11000000:up=s;
+insns=40000000~45000000:pause;
+insns=15000000~16000000:exit;
