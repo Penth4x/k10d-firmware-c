@@ -17,8 +17,6 @@
 void invoke_virtual_slot_7_103686ac(cls_10557a18 *obj)
 
 {
-  /* Original passes (0x6c + adj) as first arg — the bare offset, not obj+0x6c+adj.
-     See B-12 finding. Preserved faithfully. */
-  (((vtbl_entry *)(obj->field_0x6c))[7].fn)(0x6c + (int)((vtbl_entry *)(obj->field_0x6c))[7].adj, 0);
+  (((vtbl_entry *)(obj->field_0x6c))[7].fn)((int)&obj->field_0x6c + (int)((vtbl_entry *)(obj->field_0x6c))[7].adj, 0);
   return;
 }

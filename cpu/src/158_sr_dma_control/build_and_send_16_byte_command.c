@@ -69,7 +69,7 @@ int build_and_send_16_byte_command(int param_1,void *param_2)
   _cfg_18.uStack_c = 0;
   call_with_offset_lock_10480e32(piVar3,param_2);
   puVar9 = &_cfg_18.uStack_c;
-  iVar7 = (((vtbl_entry*)(*piVar3))[5].fn)((int)((vtbl_entry*)(*piVar3))[5].adj + (int)piVar3,param_2,0);
+  iVar7 = (((vtbl_entry*)(*piVar3))[5].fn)((int)((vtbl_entry*)(*piVar3))[5].adj + (int)piVar3,param_2,0,&_cfg_18.uStack_c);
   if (iVar7 != 0) {
     iVar8 = heap_alloc_2(0x800);
     _cfg_18.uStack_18 = 0;
@@ -107,7 +107,7 @@ int build_and_send_16_byte_command(int param_1,void *param_2)
         iVar4 = *piVar3;
         sVar1 = *(short *)(iVar4 + 0x40);
         puVar9 = (uint32_t *)count_string_bytes(pcVar5);
-        (((vtbl_entry*)(iVar4))[8].fn)((int)sVar1 + (int)piVar3,_cfg_18.uStack_c,pcVar5);
+        (((vtbl_entry*)(iVar4))[8].fn)((int)sVar1 + (int)piVar3,_cfg_18.uStack_c,pcVar5,puVar9);
       }
       format_string_to_buffer_10545140(pcVar5,(char *)0x105a94c4/*ROM*/,pvStack_6c,puVar9);
       format_string_to_buffer_10545140(puVar6,(char *)0x105a94d0/*ROM*/,(char *)(uint)*(byte *)(iVar8 + iStack_2c),puVar9);
@@ -146,7 +146,7 @@ int build_and_send_16_byte_command(int param_1,void *param_2)
       sVar1 = *(short *)(iVar4 + 0x40);
       puVar9 = (uint32_t *)count_string_bytes(pcVar5);
       pcVar11 = pcVar5;
-      (((vtbl_entry*)(iVar4))[8].fn)((int)sVar1 + (int)piVar3,_cfg_18.uStack_c);
+      (((vtbl_entry*)(iVar4))[8].fn)((int)sVar1 + (int)piVar3,_cfg_18.uStack_c,pcVar11,puVar9);
       iStack_2c = iStack_2c + 0x10;
       iStack_30 = iStack_30 + 0x10;
       iStack_34 = iStack_34 + 0x10;

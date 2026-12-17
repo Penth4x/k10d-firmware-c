@@ -38,7 +38,7 @@ uint32_t dispatch_virtual_method_on_result(uint32_t param_1,uint32_t param_2,cha
     (((vtbl_entry*)(*piVar2))[3].fn)((int)((vtbl_entry*)(*piVar2))[3].adj + (int)piVar2,uVar1,_cfg_2c.uStack_c);
   }
   else {
-    (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2);
+    (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2,uVar1,_cfg_2c.uStack_c);
   }
   reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_2c.cStack_2c,2);
   return 1;

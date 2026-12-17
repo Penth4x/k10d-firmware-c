@@ -53,7 +53,8 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
       *(uint32_t *)(param_1 + 0x18) = 3;
       iVar3 = **(int **)(param_1 + 0x10);
       (((vtbl_entry*)(iVar3))[14].fn)
-                ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[14].adj,param_1 + 8,0);
+                ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[14].adj,param_1 + 8,0,
+                 (uint32_t *)(param_1 + 0x14));
       twai_flg_obj((uint32_t *)(param_1 + 0x2c),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
       uVar4 = 0;
     }

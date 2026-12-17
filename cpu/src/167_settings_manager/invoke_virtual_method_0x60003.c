@@ -25,6 +25,7 @@ uint32_t invoke_virtual_method_0x60003(int param_1)
   *(int *)(param_1 + 0x7c) = *(int *)(param_1 + 0x7c) + 1;
   iVar2 = **(int **)(param_1 + 0x88);
   uVar1 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x88) + (int)((vtbl_entry*)(iVar2))[2].adj,0x60003);
+                    ((int)*(int **)(param_1 + 0x88) + (int)((vtbl_entry*)(iVar2))[2].adj,0x60003,
+                     (uint32_t *)(param_1 + 0x74));
   return uVar1;
 }

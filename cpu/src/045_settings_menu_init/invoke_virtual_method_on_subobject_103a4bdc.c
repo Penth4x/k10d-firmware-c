@@ -27,7 +27,7 @@ bool invoke_virtual_method_on_subobject_103a4bdc(cls_10564c80 *param_1)
     (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0x1120004,0);
   }
   else {
-    (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0x1120009);
+    (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0x1120009,0);
   }
   return bVar2;
 }

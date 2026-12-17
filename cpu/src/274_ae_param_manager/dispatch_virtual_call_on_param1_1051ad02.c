@@ -49,7 +49,8 @@ uint32_t dispatch_virtual_call_on_param1_1051ad02(int param_1,int param_2,uint32
         if (*(int *)(*(int *)(param_1 + 4) + 0x1b0) != 0) {
           iVar5 = **(int **)(param_1 + 0x50);
           uVar3 = (((vtbl_entry*)(iVar5))[2].fn)
-                            ((int)*(int **)(param_1 + 0x50) + (int)((vtbl_entry*)(iVar5))[2].adj,iVar1);
+                            ((int)*(int **)(param_1 + 0x50) + (int)((vtbl_entry*)(iVar5))[2].adj,iVar1,
+                             *(uint32_t *)(param_1 + 4));
         }
       }
     }

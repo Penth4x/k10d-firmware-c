@@ -51,7 +51,8 @@ void poll_and_process_event_pair(int param_1,ushort *param_2,ushort *param_3)
       *(int *)(param_1 + 0x3c) = *(int *)(param_1 + 0x3c) + 1;
       piVar2 = *(int **)(*(int *)(param_1 + 0x70) + 8);
       iVar4 = *piVar2;
-      (((vtbl_entry*)(iVar4))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar4))[2].adj,0x1000d);
+      (((vtbl_entry*)(iVar4))[2].fn)
+                ((int)piVar2 + (int)((vtbl_entry*)(iVar4))[2].adj,0x1000d,(uint32_t *)(param_1 + 0x34));
     }
     forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,(void *)_cfg_37c.auStack_c);
     if ((_cfg_37c.auStack_c[0] <= *param_2) && (_cfg_37c.auStack_c[1] <= param_2[1])) break;
@@ -75,7 +76,8 @@ LAB_1047c25c:
             *(int *)(param_1 + 0x3c) = *(int *)(param_1 + 0x3c) + 1;
             piVar2 = *(int **)(*(int *)(param_1 + 0x70) + 8);
             iVar4 = *piVar2;
-            (((vtbl_entry*)(iVar4))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar4))[2].adj,0x1000d);
+            (((vtbl_entry*)(iVar4))[2].fn)
+                ((int)piVar2 + (int)((vtbl_entry*)(iVar4))[2].adj,0x1000d,(uint32_t *)(param_1 + 0x34));
           }
           forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x2,(void *)_cfg_37c.auStack_c);
           if ((*param_2 == _cfg_37c.auStack_c[0]) && (param_2[1] == _cfg_37c.auStack_c[1])) break;

@@ -26,15 +26,15 @@ void dispatch_object_virtual_command(int param_1,int param_2)
   }
   else if (param_2 == 1) {
     iVar1 = *(int *)(*(int *)(param_1 + 0x20) + 4);
-    (((vtbl_entry*)(iVar1))[8].fn)(*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar1))[8].adj);
+    (((vtbl_entry*)(iVar1))[8].fn)(*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar1))[8].adj,param_2);
   }
   else if (param_2 == 3) {
     iVar1 = *(int *)(*(int *)(param_1 + 0x20) + 4);
-    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar1))[10].adj);
+    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar1))[10].adj,param_2);
   }
   else {
     iVar1 = *(int *)(*(int *)(param_1 + 0x20) + 4);
-    (((vtbl_entry*)(iVar1))[9].fn)(*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar1))[9].adj);
+    (((vtbl_entry*)(iVar1))[9].fn)(*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar1))[9].adj,param_2);
   }
   iVar1 = *(int *)(*(int *)(param_1 + 0x20) + 4);
   (((vtbl_entry*)(iVar1))[13].fn)(*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar1))[13].adj,1);

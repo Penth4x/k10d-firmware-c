@@ -29,7 +29,7 @@ void invoke_virtual_slot_6_1049abb8(int param_1)
   **(int **)(iVar5 + param_1 + 0x24) = param_1 + 4;
   iVar5 = *(int *)(iVar5 + param_1 + 0x24);
   iVar4 = *(int *)(iVar5 + 0x10);
-  iVar5 = (((vtbl_entry*)(iVar4))[6].fn)(iVar5 + ((vtbl_entry*)(iVar4))[6].adj);
+  iVar5 = (((vtbl_entry*)(iVar4))[6].fn)(iVar5 + ((vtbl_entry*)(iVar4))[6].adj,*puVar3);
   *piVar1 = iVar5;
   if (iVar5 == 0) {
     *(uint32_t *)(param_1 + 0x40) = 1;

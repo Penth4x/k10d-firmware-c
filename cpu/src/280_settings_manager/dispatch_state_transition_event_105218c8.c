@@ -28,7 +28,7 @@ void dispatch_state_transition_event_105218c8(cls_105d7b7c *param_1,int param_2)
   }
   else if ((param_1->field_0x24 == 6) && (param_2 == 5)) {
     iVar1 = *(int *)param_1->field_0x2c;
-    (((vtbl_entry*)(iVar1))[8].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[8].adj);
+    (((vtbl_entry*)(iVar1))[8].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[8].adj,param_2);
   }
   param_1->field_0x24 = 0;
   return;

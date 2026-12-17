@@ -99,7 +99,7 @@ code_r0x1041d3c6:
       (((vtbl_entry*)(*piVar4))[2].fn)((int)piVar4 + (int)((vtbl_entry*)(*piVar4))[2].adj,0xd00005,0);
     }
     else {
-      (((vtbl_entry*)(*piVar4))[2].fn)((int)piVar4 + (int)((vtbl_entry*)(*piVar4))[2].adj,0xd00009);
+      (((vtbl_entry*)(*piVar4))[2].fn)((int)piVar4 + (int)((vtbl_entry*)(*piVar4))[2].adj,0xd00009,0);
       param_1->field_0xa0 = 0;
     }
   }

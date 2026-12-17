@@ -19,7 +19,8 @@ uint32_t update_object_state_and_call_virtual(int param_1,int param_2)
     uVar2 = 0;
   }
   else {
-    uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x50000);
+    uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)
+              ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x50000,(uint32_t *)(param_1 + 0x1c));
   }
   return uVar2;
 }

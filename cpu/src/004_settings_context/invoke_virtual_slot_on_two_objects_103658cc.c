@@ -12,6 +12,6 @@ void invoke_virtual_slot_on_two_objects_103658cc(cls_105576e0 *obj)
   vtbl_entry *vt1 = (vtbl_entry *)obj->field_0x18;
   vtbl_entry *vt2 = (vtbl_entry *)obj->field_0x40;
 
-  vt1[12].fn(0x18 + (int)vt1[12].adj);
-  vt2[12].fn(0x40 + (int)vt2[12].adj);
+  vt1[12].fn((int)&obj->field_0x18 + (int)vt1[12].adj);
+  vt2[12].fn((int)&obj->field_0x40 + (int)vt2[12].adj);
 }

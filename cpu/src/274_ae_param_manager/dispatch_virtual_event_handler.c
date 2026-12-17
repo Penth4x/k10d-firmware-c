@@ -44,7 +44,8 @@ uint32_t dispatch_virtual_event_handler(int param_1,int param_2,uint32_t param_3
       if (*(int *)(*(int *)(param_1 + 4) + 0x1b0) != 0) {
         iVar4 = **(int **)(param_1 + 0x50);
         uVar2 = (((vtbl_entry*)(iVar4))[2].fn)
-                          ((int)*(int **)(param_1 + 0x50) + (int)((vtbl_entry*)(iVar4))[2].adj,iVar1);
+                          ((int)*(int **)(param_1 + 0x50) + (int)((vtbl_entry*)(iVar4))[2].adj,iVar1,
+                           *(uint32_t *)(param_1 + 4));
       }
     }
   }

@@ -21,7 +21,7 @@ uint32_t dispatch_virtual_call_on_flag(cls_105c2050 *param_1,uint param_2)
   else {
     piVar2 = (void*)(param_1->field_0x10);
     if (piVar2 != (int *)0x0) {
-      uVar1 = (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2);
+      uVar1 = (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2,param_2);
     }
   }
   return uVar1;

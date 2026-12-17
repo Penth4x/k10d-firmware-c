@@ -53,7 +53,7 @@ uint32_t dispatch_event_by_type_104bcec8(int param_1,int param_2,int *param_3)
       *(uint8_t *)((int)param_3 + 0x10) = 1;
     }
     obj = *(int **)(param_1 + 4);
-    (((vtbl_entry*)(*obj))[2].fn)((int)obj + (int)((vtbl_entry*)(*obj))[2].adj,param_2);
+    (((vtbl_entry*)(*obj))[2].fn)((int)obj + (int)((vtbl_entry*)(*obj))[2].adj,param_2,param_3);
     return 0;
   }
   if ((mode == 0) || (mode == 2)) {

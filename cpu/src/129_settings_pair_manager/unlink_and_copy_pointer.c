@@ -19,7 +19,8 @@ void unlink_and_copy_pointer(uint32_t *param_1,void *param_2,uint32_t *param_3)
     *(int *)piStack_10[1] = *piStack_10;
     piStack_10[2] = 0;
     iVar1 = **(int **)((int)param_2 + 4);
-    (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)((int)param_2 + 4) + (int)((vtbl_entry*)(iVar1))[3].adj);
+    (((vtbl_entry*)(iVar1))[3].fn)
+              ((int)*(int **)((int)param_2 + 4) + (int)((vtbl_entry*)(iVar1))[3].adj,piStack_10);
     *(int *)((int)param_2 + 8) = *(int *)((int)param_2 + 8) + -1;
   }
   *param_1 = *param_3;

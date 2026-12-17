@@ -46,16 +46,16 @@ void build_status_bitmask_and_notify(int param_1,int *param_2,int param_3)
       }
       if (param_3 == 0) {
         *(uint *)(param_1 + 0x33c) = uVar3;
-        (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00006);
+        (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00006,uVar3);
       }
       else {
         *(uint *)(param_1 + 0x340) = uVar3;
-        (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00008);
+        (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00008,uVar3);
       }
     }
     if (*(char *)(iVar1 + 8) != '\0') {
       if (param_3 == 0) {
-        (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00007);
+        (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00007,0x10000);
       }
       else {
         (((vtbl_entry*)(*param_2))[2].fn)

@@ -47,7 +47,8 @@ uint32_t dispatch_virtual_method_chain_10499e5e(int param_1,int param_2,uint32_t
         if (*(int *)(*(int *)(param_1 + 4) + 0x1b0) != 0) {
           iVar5 = **(int **)(param_1 + 0x50);
           uVar3 = (((vtbl_entry*)(iVar5))[2].fn)
-                            ((int)*(int **)(param_1 + 0x50) + (int)((vtbl_entry*)(iVar5))[2].adj,iVar1);
+                            ((int)*(int **)(param_1 + 0x50) + (int)((vtbl_entry*)(iVar5))[2].adj,iVar1,
+                             *(uint32_t *)(param_1 + 4));
         }
       }
     }

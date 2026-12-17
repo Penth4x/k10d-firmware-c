@@ -327,7 +327,7 @@ LAB_1050cf78:
       iVar7 = mempool_get_block(pvVar2,(void *)puVar1[0x1c],0);
       bVar10 = iVar7 == 0;
       if (!bVar10) {
-        (((vtbl_entry*)(puVar1[0x235]))[10].fn)((int)((vtbl_entry*)(puVar1[0x235]))[10].adj + (int)puVar1);
+        (((vtbl_entry*)(puVar1[0x235]))[10].fn)((int)((vtbl_entry*)(puVar1[0x235]))[10].adj + (int)puVar1,iVar7);
       }
       iVar7 = 0x78;
       goto LAB_1050cf78;

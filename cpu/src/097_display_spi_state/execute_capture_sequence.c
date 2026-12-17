@@ -106,7 +106,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
         (((vtbl_entry*)(*piVar5))[2].fn)((int)piVar5 + (int)((vtbl_entry*)(*piVar5))[2].adj,0xd00005,0);
       }
       else {
-        (((vtbl_entry*)(*piVar5))[2].fn)((int)piVar5 + (int)((vtbl_entry*)(*piVar5))[2].adj,0xd00009);
+        (((vtbl_entry*)(*piVar5))[2].fn)((int)piVar5 + (int)((vtbl_entry*)(*piVar5))[2].adj,0xd00009,0);
         param_1->field_0xa0 = 0;
       }
     }

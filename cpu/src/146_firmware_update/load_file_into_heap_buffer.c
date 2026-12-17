@@ -49,7 +49,7 @@ void load_file_into_heap_buffer(void *param_1)
     pvVar4 = frame_.pvStack_c;
     iVar5 = (((vtbl_entry*)(iVar5))[7].fn)
                       ((int)*(int **)((int)param_1 + 0x248) + (int)((vtbl_entry*)(iVar5))[7].adj,
-                       frame_.uStack_10,pbVar1);
+                       frame_.uStack_10,pbVar1,frame_.pvStack_c);
     if (iVar5 != 0) {
       pbVar1[(int)frame_.pvStack_c] = 0;
       count_lens_fw_update_chars(pbVar1,(void*)(&DAT_105a8070/*ROM*/),(char *)((int)param_1 + 0x25c),pvVar4);
