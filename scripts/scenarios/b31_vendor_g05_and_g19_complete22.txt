@@ -1,0 +1,12 @@
+# Batch 31: Pure-decimal Groups 25 (0x19: 6..10) + 5 (0x05) -> completes 22/22 (100%) registered vendor command groups!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@autorun_b31_1
+#env FRN_POKE=8001e2f0:5aa5a55a
+#env FRN_POKE_SZ=4
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=100000
+#env FRN_POKE_PERIOD=200000
+insns=80000000~85000000:pause;
+insns=60000000~65000000:pause;
+insns=15000000~17000000:key=ret;
+insns=15000000~16000000:exit;
