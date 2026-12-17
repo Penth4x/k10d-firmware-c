@@ -13,10 +13,10 @@ void format_ratio_with_special_cases(void *param_1,void *param_2,void *param_3,u
   uint8_t *puVar2;
   void *pvVar3;
   
-  pvVar3 = (void *)((uint)((int)param_2 << 0x10) / (uint)param_3);
+  pvVar3 = (void *)(((uint)param_2 & 0xffff) / (uint)param_3);
   puVar2 = param_4;
   if ((int)pvVar3 < 99999) {
-    if ((int)((uint)((int)param_3 << 0x10) / (uint)param_2) < 99999) {
+    if ((int)(((uint)param_3 & 0xffff) / (uint)param_2) < 99999) {
       if (param_3 == (void *)0x1) {
         pcVar1 = &DAT_10565eec/*ROM*/;
         param_3 = param_2;
