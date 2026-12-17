@@ -13,12 +13,14 @@
 bool build_exif_string_from_list(int param_1,char *param_2)
 
 {
-  struct {
+  struct {   /* stock frame layout: SP-0x68 .. SP-0x14 (0x54 bytes; acStack_68[8] + cStack_60.. + timestamp tail) */
+    char acStack_68[8];
     char cStack_60;
     char cStack_5f;
     char cStack_5e;
     uint8_t uStack_5d;
-  } _cfg_60;
+    uint8_t tail_[72];
+  } _cfg_68;
   char cVar1;
   char *pcVar2;
   int iVar3;
@@ -26,7 +28,6 @@ bool build_exif_string_from_list(int param_1,char *param_2)
   uint8_t *puVar4;
   uint8_t auStack_b4 [16];
   int iStack_84;
-  char acStack_68 [8];
   char *pcStack_14;
   uint16_t auStack_10 [4];
   
@@ -112,8 +113,8 @@ bool build_exif_string_from_list(int param_1,char *param_2)
     cVar1 = *pcVar2;
   }
   *pcStack_14 = '\0';
-  copy_null_terminated_string((void *)(acStack_68),(void *)(pvRam8000ff84));
-  copy_string_to_buffer((char *)(acStack_68),(void *)(pvRam8000ffa8));
+  copy_null_terminated_string((void *)(_cfg_68.acStack_68),(void *)(pvRam8000ff84));
+  copy_string_to_buffer((char *)(_cfg_68.acStack_68),(void *)(pvRam8000ffa8));
   puVar4[3] = 0;
   puVar4[7] = 0;
   puVar4[0xb] = 0;
@@ -123,9 +124,9 @@ bool build_exif_string_from_list(int param_1,char *param_2)
   collect_and_forward_object_state(*(uint32_t *)(iVar3 + 4),auStack_10);
   puVar4[3] = 0;
   puVar4[7] = 0x3a;
-  format_ordered_numeric_fields(param_1,&_cfg_60.cStack_60,auStack_10,0,puVar4[3],puVar4[7]);
-  pcVar2 = acStack_68;
-  cVar1 = acStack_68[0];
+  format_ordered_numeric_fields(param_1,&_cfg_68.cStack_60,auStack_10,0,puVar4[3],puVar4[7]);
+  pcVar2 = _cfg_68.acStack_68;
+  cVar1 = _cfg_68.acStack_68[0];
   while (cVar1 != '\0') {
     cVar1 = *pcVar2;
     pcVar2 = pcVar2 + 1;
@@ -167,13 +168,13 @@ bool build_exif_string_from_list(int param_1,char *param_2)
       cVar1 = *pcVar2;
     }
     *pcStack_14 = '\0';
-    copy_null_terminated_string((void *)(acStack_68),(void *)(pvRam8000ff88));
-    _cfg_60.uStack_5d = 0;
-    _cfg_60.cStack_60 = (char)(iStack_84 / 100) + '0';
-    _cfg_60.cStack_5f = (char)((iStack_84 % 100) / 10) + '0';
-    pcVar2 = acStack_68;
-    _cfg_60.cStack_5e = (char)iStack_84 + (char)(iStack_84 / 10) * -10 + '0';
-    cVar1 = acStack_68[0];
+    copy_null_terminated_string((void *)(_cfg_68.acStack_68),(void *)(pvRam8000ff88));
+    _cfg_68.uStack_5d = 0;
+    _cfg_68.cStack_60 = (char)(iStack_84 / 100) + '0';
+    _cfg_68.cStack_5f = (char)((iStack_84 % 100) / 10) + '0';
+    pcVar2 = _cfg_68.acStack_68;
+    _cfg_68.cStack_5e = (char)iStack_84 + (char)(iStack_84 / 10) * -10 + '0';
+    cVar1 = _cfg_68.acStack_68[0];
     while (cVar1 != '\0') {
       cVar1 = *pcVar2;
       pcVar2 = pcVar2 + 1;
@@ -212,13 +213,13 @@ bool build_exif_string_from_list(int param_1,char *param_2)
       cVar1 = *pcVar2;
     }
     *pcStack_14 = '\0';
-    copy_null_terminated_string((void *)(acStack_68),(void *)(pvRam8000ff90));
-    _cfg_60.cStack_60 = '0';
-    _cfg_60.cStack_5f = (char)(((uint)*(ushort *)(iVar3 + 4) % 100) / 10) + '0';
-    _cfg_60.cStack_5e = (char)*(ushort *)(iVar3 + 4) + (char)(*(ushort *)(iVar3 + 4) / 10) * -10 + '0';
-    pcVar2 = acStack_68;
-    _cfg_60.uStack_5d = 0;
-    cVar1 = acStack_68[0];
+    copy_null_terminated_string((void *)(_cfg_68.acStack_68),(void *)(pvRam8000ff90));
+    _cfg_68.cStack_60 = '0';
+    _cfg_68.cStack_5f = (char)(((uint)*(ushort *)(iVar3 + 4) % 100) / 10) + '0';
+    _cfg_68.cStack_5e = (char)*(ushort *)(iVar3 + 4) + (char)(*(ushort *)(iVar3 + 4) / 10) * -10 + '0';
+    pcVar2 = _cfg_68.acStack_68;
+    _cfg_68.uStack_5d = 0;
+    cVar1 = _cfg_68.acStack_68[0];
     while (cVar1 != '\0') {
       cVar1 = *pcVar2;
       pcVar2 = pcVar2 + 1;

@@ -13,13 +13,14 @@ int process_lens_update_entry(char *param_1)
 {
   int iVar1;
   uintptr_t sp;
-  /* stock frame offsets 0x28..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     char acStack_28[12];
     char* pcStack_1c;
     int iStack_18;
     int iStack_14;
     int* piStack_10;
+    uint8_t tail_[4];
   } frame_;
   iVar1 = parse_and_validate_short_token(param_1,frame_.acStack_28,(int *)&frame_.pcStack_1c);
   if ((iVar1 == 0) && (iVar1 = allocate_lens_update_slot(&frame_.iStack_14), iVar1 == 0)) {

@@ -16,10 +16,11 @@ int set_lens_update_state(void *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uintptr_t sp;
-  /* stock frame offsets 0x14..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int* piStack_14;
     int iStack_10;
+    uint8_t tail_[4];
   } frame_;
   if ((param_2 == 1) || (param_2 == 0)) {
     iVar2 = lookup_table_entry_by_match(param_1,&frame_.iStack_10);

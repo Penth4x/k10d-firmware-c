@@ -21,7 +21,7 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
   ushort uVar5;
   uintptr_t sp;
   uint32_t *puVar6;
-  /* stock frame offsets 0xc4..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0xc4..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_c4[1];
     uint auStack_c0[3];
@@ -66,6 +66,7 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
     uint uStack_28;
     void* pvStack_24;
     uint uStack_20;
+    uint8_t tail_[4];
   } frame_;
   puVar6 = (uint32_t *)frame_.auStack_c4;
   if ((param_2 & 0xfffffcf4) == 0) {

@@ -18,7 +18,7 @@ int write_data_block_to_device(uint32_t param_1,uint param_2,uint *param_3)
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  /* stock frame offsets 0xfc..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0xfc..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_fc[1];
     uint auStack_f8[3];
@@ -73,6 +73,7 @@ int write_data_block_to_device(uint32_t param_1,uint param_2,uint *param_3)
     int iStack_28;
     uint uStack_24;
     uint uStack_20;
+    uint8_t tail_[4];
   } frame_;
   piVar6 = (int *)frame_.auStack_fc;
   frame_.iStack_4c = 0;

@@ -12,7 +12,7 @@ int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
 
 {
   uintptr_t sp;
-  /* stock frame offsets 0x5c..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x5c..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_5c[11];
     uint8_t uStack_51;
@@ -29,6 +29,7 @@ int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
     uint8_t pad_3_[4];
     uint uStack_30;
     int iStack_2c;
+    uint8_t tail_[16];
   } frame_;
   fill_byte_array(frame_.auStack_5c,0,0x20);
   memcpy_bytes(frame_.auStack_5c,param_3,0xb);

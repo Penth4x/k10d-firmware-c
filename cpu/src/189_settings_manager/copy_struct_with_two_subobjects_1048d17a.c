@@ -14,13 +14,14 @@ void copy_struct_with_two_subobjects_1048d17a(int param_1,uint16_t *param_2)
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  /* stock frame offsets 0x40..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x40..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t* apuStack_40[5];
     uint32_t auStack_2c[2];
     uint32_t auStack_24[4];
     uint32_t auStack_14[1];
     uint32_t uStack_10;
+    uint8_t tail_[4];
   } frame_;
   /* stk_frame (stack0xfffffff4, entry SP - 0xc) is a position in the same stock frame as frame_ (entry SP - 0x40), not a separate buffer */
   uint8_t *const stk_frame = (uint8_t *)&frame_ + 0x34;

@@ -33,7 +33,7 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
     uint8_t pad_0_[787];
     uint8_t auStack_19[17];
   } frame_;
-  struct {   /* stock frame layout: SP-0x32c .. SP-0x56 (0x2d6 bytes) */
+  struct {   /* stock frame layout: SP-0x32c .. SP-0x18 (0x314 bytes; init_0x2f4_byte_object fills +0x20..+0x314) */
     cls_105ab468 cStack_32c;  /* +0x00 */
     uint8_t auStack_30c[682];  /* +0x20 */
     uint16_t uStack_62;  /* +0x2ca */
@@ -47,6 +47,7 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
     byte bStack_59;  /* +0x2d3 */
     uint8_t _pad_2d4[1];  /* +0x2d4 */
     byte bStack_57;  /* +0x2d5 */
+    uint8_t tail_[62];  /* +0x2d6..+0x313 */
   } _cfg_32c;
   if (param_2 == (uint16_t *)0x0) {
     uVar1 = 0;

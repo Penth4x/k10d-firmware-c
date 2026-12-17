@@ -14,12 +14,13 @@ void build_and_copy_struct(int param_1,uint16_t *param_2)
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  /* stock frame offsets 0x40..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x40..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t* apuStack_40[5];
     uint32_t auStack_2c[1];
     uint32_t auStack_28[5];
     uint32_t auStack_14[2];
+    uint8_t tail_[4];
   } frame_;
   alloc_and_zero_two_words_1045bc0e(frame_.auStack_2c);
   store_two_words_to_memory(frame_.auStack_2c,*param_2,param_2[1]);

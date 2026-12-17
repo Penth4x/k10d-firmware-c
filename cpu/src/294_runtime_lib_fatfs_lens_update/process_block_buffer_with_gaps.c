@@ -24,7 +24,7 @@ int process_block_buffer_with_gaps(void *param_1,uint *param_2)
   uint uVar8;
   uintptr_t sp;
   int *piVar9;
-  /* stock frame offsets 0x68..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x68..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_68[1];
     int iStack_64;
@@ -45,6 +45,7 @@ int process_block_buffer_with_gaps(void *param_1,uint *param_2)
     uint uStack_28;
     uint8_t auStack_24[4];
     uint8_t auStack_20[4];
+    uint8_t tail_[4];
   } frame_;
   piVar9 = (int *)frame_.auStack_68;
   frame_.uStack_28 = (*(uint *)((int)param_1 + 0x50) | 0xff0000) >> 8 |

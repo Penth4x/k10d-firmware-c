@@ -11,11 +11,12 @@ uint32_t dispatch_event_if_pending(int param_1,uint16_t *param_2)
 {
   int iVar1;
   uintptr_t sp;
-  /* stock frame offsets 0x70..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x70..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint16_t auStack_70[44];
     uint16_t uStack_18;
     uint16_t uStack_16;
+    uint8_t tail_[12];
   } frame_;
   iVar1 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
   if ((*(int *)(iVar1 + 4) != 0) ||

@@ -20,7 +20,7 @@ void build_default_path_string(uint32_t param_1,void *param_2,void *param_3)
 
 {
   uintptr_t sp;
-  struct {   /* stock frame layout: SP-0x58 .. SP-0x3b (0x1e-byte path buffer) */
+  struct {   /* stock frame layout: SP-0x58 .. SP-0x08 (0x50-byte path buffer) */
     uint8_t auStack_58[2];
     uint8_t uStack_56;
     uint8_t auStack_55[4];
@@ -29,6 +29,7 @@ void build_default_path_string(uint32_t param_1,void *param_2,void *param_3)
     uint8_t uStack_48;
     uint8_t pad_47[12];
     uint8_t uStack_3b;
+    uint8_t tail_[50];
   } _cfg_58;
   
   copy_null_terminated_string(_cfg_58.auStack_58,(char *)((int)param_3 + 4));

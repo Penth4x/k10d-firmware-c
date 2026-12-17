@@ -17,11 +17,12 @@ void compute_centered_point_from_bounds(int param_1,uint32_t *param_2)
   int iVar4;
   uint32_t **ppuVar5;
   uintptr_t sp;
-  /* stock frame offsets 0x40..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x40..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t* apuStack_40[5];
     uint32_t uStack_2c;
     uint32_t auStack_28[7];
+    uint8_t tail_[4];
   } frame_;
   compute_signed_16bit_deltas(frame_.apuStack_40 + 3,(int)param_2);
   compute_two_16bit_deltas(&frame_.uStack_2c,param_2);

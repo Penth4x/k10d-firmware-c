@@ -24,11 +24,12 @@ void apply_mode_setting_defaults_103e8d02(int param_1)
   uint32_t uVar4;
   uintptr_t sp;
   uint32_t *puVar5;
-  /* stock frame offsets 0x4c..0x2c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_4c[1];
     uint8_t pad_0_[24];
     int iStack_30;
+    uint8_t tail_[36];
   } frame_;
   puVar5 = (uint32_t *)frame_.auStack_4c;
   frame_.iStack_30 = 4;

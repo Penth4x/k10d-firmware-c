@@ -20,7 +20,7 @@ void text_widget_layout(int param_1,ushort *param_2)
   uint32_t *puVar7;
   int iVar8;
   uintptr_t sp;
-  /* stock frame offsets 0x4c..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_4c;
     uint32_t uStack_48;
@@ -28,6 +28,7 @@ void text_widget_layout(int param_1,ushort *param_2)
     uint32_t auStack_40[5];
     uint32_t uStack_2c;
     uint32_t auStack_28[7];
+    uint8_t tail_[4];
   } frame_;
   iVar2 = get_or_create_singleton_object_10485138();
   iVar2 = setting_get(*(int *)(iVar2 + 0x10),0xa9);

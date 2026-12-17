@@ -19,12 +19,13 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
   uintptr_t sp;
   uint8_t *puVar8;
   uint16_t *puVar8_h;
-  /* stock frame offsets 0x3c..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x3c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_3c[3];
     uint8_t pad_0_[24];
     int iStack_18;
     uint32_t* puStack_14;
+    uint8_t tail_[8];
   } frame_;
   puVar8 = (uint8_t *)frame_.auStack_3c;
   puVar8_h = (uint16_t *)frame_.auStack_3c;

@@ -26,11 +26,12 @@ int iterate_and_process_entries(char *param_1,uint16_t *param_2,int *param_3,int
   uint uVar5;
   uintptr_t sp;
   int *piVar6;
-  /* stock frame offsets 0x30..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_30[1];
     uint8_t pad_0_[24];
     int iStack_14;
+    uint8_t tail_[8];
   } frame_;
   piVar6 = (int *)frame_.auStack_30;
   frame_.iStack_14 = 1;

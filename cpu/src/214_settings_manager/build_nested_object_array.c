@@ -28,13 +28,14 @@ build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_
   uint uVar6;
   uintptr_t sp;
   uint32_t *puVar7;
-  /* stock frame offsets 0x38..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_38[1];
     uint8_t pad_0_[16];
     uint16_t* puStack_24;
     uint8_t pad_1_[12];
     uint uStack_14;
+    uint8_t tail_[8];
   } frame_;
   puVar7 = (uint32_t *)frame_.auStack_38;
   puVar1 = (uint16_t *)heap_alloc_2(param_2 << 1);

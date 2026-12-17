@@ -14,10 +14,11 @@ void copy_stack_buffer_via_helper(int param_1)
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  /* stock frame offsets 0x1c..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_1c;
     uint32_t auStack_18[3];
+    uint8_t tail_[4];
   } frame_;
   /* stk_frame (stack0xffffffe0, entry SP - 0x20) is a position in the same stock frame as frame_ (entry SP - 0x1c), not a separate buffer */
   uint8_t *const stk_frame = (uint8_t *)&frame_ - 0x4;

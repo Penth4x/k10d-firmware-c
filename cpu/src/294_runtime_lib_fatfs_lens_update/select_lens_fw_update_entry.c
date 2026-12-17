@@ -27,7 +27,7 @@ int select_lens_fw_update_entry(uint32_t *param_1,int param_2)
   uintptr_t sp;
   uint32_t *puVar5;
   uint8_t local_54 [8];
-  /* stock frame offsets 0x38..0x20: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_38[4];
     uint uStack_34;
@@ -35,6 +35,7 @@ int select_lens_fw_update_entry(uint32_t *param_1,int param_2)
     uint8_t pad_0_[4];
     byte* pbStack_28;
     int iStack_24;
+    uint8_t tail_[24];
   } frame_;
   puVar5 = (uint32_t *)local_54;
   parse_usb_sysparam_record(frame_.auStack_38,(int *)param_1[4],param_2);

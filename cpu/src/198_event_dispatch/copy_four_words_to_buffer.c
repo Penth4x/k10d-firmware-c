@@ -14,11 +14,12 @@ void copy_four_words_to_buffer(int param_1,int *param_2)
   int iVar1;
   int iVar2;
   uintptr_t sp;
-  /* stock frame offsets 0x3c..0xc: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  /* stock frame offsets 0x3c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_3c[12];
     uint32_t uStack_30;
     uint8_t auStack_2c[32];
+    uint8_t tail_[4];
   } frame_;
   iVar1 = *(int *)(*param_2 + 0x20);
   (((vtbl_entry*)(iVar1))[3].fn)(frame_.auStack_3c,*param_2 + (int)((vtbl_entry*)(iVar1))[3].adj);
