@@ -1,0 +1,32 @@
+# Batch 51: FAT16 Long Filename (LFN) SD card Playback + Set-up Format (294 FAT LFN validate_block_sequence + compute_byte_checksum)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@photocard_lfn
+insns=10000000~12000000:pause;
+idle=20000000:pause;
+idle=10000000:key=ret;
+idle=15000000:pause;
+idle=10000000:key=ret;
+idle=15000000:pause;
+idle=10000000:key=p;
+idle=15000000:pause;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=m;
+idle=15000000:pause;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=down;
+idle=15000000:pause;
+idle=10000000:key=down;
+idle=15000000:pause;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=up;
+idle=15000000:pause;
+idle=10000000:key=ret;
+idle=25000000:pause;
+idle=15000000:exit;

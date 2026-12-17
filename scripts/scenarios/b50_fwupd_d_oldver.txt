@@ -1,0 +1,6 @@
+# Batch 50: User FWDC162D.BIN old version v1.00 (146/run_sequential_check_chain -> 148/write_three_entries_if_flag_not_one)
+#env FRN_CARD_SLOT=0
+#env FRN_BOOT_MENU=1
+#env FRN_STRAP_BITS=
+#env FRN_SD=@fwupd_d_oldver
+insns=12000000~14000000:exit;
