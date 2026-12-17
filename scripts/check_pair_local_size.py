@@ -52,7 +52,10 @@ SHADOW_DECL_RE_TMPL = r"^\s+(?:uint\d+_t|int\d*_t|uint|int|byte|char|short|ushor
 
 
 def check_tree(root):
-    files = sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c")))
+    files = sorted(
+        glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))
+        + glob.glob(os.path.join(root, "gnu-compat", "runtime", "*.c"))
+    )
     findings = []
     files_with_hits = set()
 
@@ -102,6 +105,29 @@ def check_tree(root):
                 if re.search(SHADOW_DECL_RE_TMPL.format(mem=re.escape(mem)), stripped, re.M):
                     files_with_hits.add(rel)
                     findings.append(f"  {rel}: shadow local {mem} duplicates _cfg_/frame_ member")
+
+        # 4. Backwards-decrementing pointer into a small (<=64B) standalone stack array
+        #    (catches split buffers like gnu-compat/runtime/format_value_into_buffer.c where
+        #    local_52[6] was split from local_250[510] and %d/%x walked backwards smashing stack).
+        if "+ -1;" in txt or "-= 1;" in txt:
+            for nm, (sz, is_arr, desc) in locals_info.items():
+                if not is_arr or sz > 64:
+                    continue
+                ptrs = set(re.findall(
+                    rf"\b(\w+(?:\.\w+)?)\s*=\s*(?:\([^)]*\)\s*)?{re.escape(nm)}(?:\s*\+\s*(?:0x[0-9a-fA-F]+|\d+))?\s*;",
+                    txt,
+                ))
+                for p1 in list(ptrs):
+                    ptrs |= set(re.findall(rf"\b(\w+(?:\.\w+)?)\s*=\s*{re.escape(p1)}\s*;", txt))
+                for pv in sorted(ptrs):
+                    if re.search(rf"\b{re.escape(pv)}\s*=\s*{re.escape(pv)}\s*\+\s*-1\s*;", txt) or re.search(
+                        rf"\b{re.escape(pv)}\s*-=\s*1\s*;", txt
+                    ):
+                        files_with_hits.add(rel)
+                        findings.append(
+                            f"  {rel}: backwards-decrementing pointer {pv} into small standalone array "
+                            f"{nm} ({desc}, {sz}B) — must be grouped in frame_ struct with lower neighbor"
+                        )
 
     print(
         f"check_pair_local_size: {len(findings)} stack-local hazard(s) in {len(files_with_hits)} file(s) across {len(files)} files"
