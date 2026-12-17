@@ -1,0 +1,51 @@
+# Batch 45: Color Temp 5300K WB (up x1 -> right -> up x2 -> ret x3) + RAW+ (.PEF with MakerNote 0x0019=0x11, 0x0050=Kelvin) -> Playback -> Fn -> DOWN (RAW->JPEG!) -> OK -> UP -> OK -> 291/FUN_10532f92 (2.3KB!)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Fn -> LEFT (WB) -> up x1 (5000K) -> right -> up x2 (5300K) -> ret x3 (exit to Shooting) -> RAW (r) -> shoot PEF+JPEG!
+idle=12000000:key=f;
+insns=20000000~24000000:key=left;
+insns=20000000~24000000:key=up;
+insns=15000000~18000000:key=right;
+insns=15000000~18000000:key=up;
+insns=15000000~18000000:key=up;
+insns=15000000~18000000:key=ret;
+insns=15000000~18000000:key=ret;
+insns=15000000~18000000:key=ret;
+idle=15000000:key=r;
+idle=12000000:down=s;
+insns=22000000~24000000:down=spc;
+insns=25000000~27000000:up=spc;
+insns=8000000~10000000:up=s;
+idle=60000000:pause;
+# Playback -> Fn -> DOWN (RAW->JPEG!) -> OK -> UP -> OK (execute Kelvin RAW Development -> 291/FUN_10532f92!)
+idle=12000000:key=v;
+idle=20000000:key=f;
+insns=15000000~18000000:key=down;
+idle=25000000:key=ret;
+idle=20000000:key=up;
+idle=15000000:key=ret;
+insns=120000000~130000000:pause;
+idle=20000000:exit;

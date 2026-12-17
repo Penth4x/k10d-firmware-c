@@ -1,0 +1,54 @@
+# Batch 45: Playback 9-thumb (bracket_right) -> Fn (key=f = 0x18 -> 0x30a!) -> RIGHT (16-image grid 0x30d!) -> nav + backspace (16-image Select & Delete 0x302!) -> select & delete!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@photocard_12
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Playback -> 9-thumb (bracket_right) -> Fn (key=f = 0x18) -> RIGHT (16-image grid 0x30d!)
+idle=12000000:key=v;
+idle=30000000:pause;
+idle=15000000:key=bracket_right;
+idle=35000000:pause;
+idle=15000000:key=f;
+idle=20000000:pause;
+idle=15000000:key=right;
+idle=45000000:pause;
+# Navigate 16-image grid (left, up, right, down)
+idle=15000000:key=left;
+idle=15000000:key=up;
+idle=15000000:key=right;
+idle=15000000:key=down;
+# Enter 16-image Select & Delete (backspace -> 0x302!) -> mark 3 photos -> confirm delete!
+idle=15000000:key=backspace;
+idle=45000000:pause;
+idle=15000000:key=ret;
+idle=15000000:key=left;
+idle=15000000:key=ret;
+idle=15000000:key=up;
+idle=15000000:key=ret;
+idle=15000000:key=backspace;
+idle=20000000:pause;
+idle=15000000:key=up;
+idle=15000000:key=ret;
+idle=45000000:pause;
+idle=15000000:exit;

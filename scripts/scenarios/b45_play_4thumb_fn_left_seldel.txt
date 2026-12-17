@@ -1,0 +1,59 @@
+# Batch 45: Playback 9-thumb (bracket_right) -> Fn (key=f = 0x18 -> 0x30a 4/9/16 selector!) -> LEFT (4-image grid 0x30b!) -> nav + e-dial -> backspace (4-image Select & Delete 0x300!) -> select & delete!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@photocard_12
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Playback -> 9-thumb (bracket_right) -> Fn (key=f = 0x18 -> 4/9/16 selector 0x30a!) -> LEFT (4-image grid 0x30b!)
+idle=12000000:key=v;
+idle=30000000:pause;
+idle=15000000:key=bracket_right;
+idle=35000000:pause;
+idle=15000000:key=f;
+idle=20000000:pause;
+idle=15000000:key=left;
+idle=35000000:pause;
+# Navigate 4-image grid (left, up, down, dot next page, comma prev page)
+idle=15000000:key=left;
+idle=15000000:key=up;
+idle=15000000:key=down;
+idle=15000000:key=dot;
+idle=25000000:pause;
+idle=15000000:key=comma;
+idle=25000000:pause;
+# Enter 4-image Select & Delete (backspace -> 0x300!) -> mark 2 photos across pages -> confirm delete!
+idle=15000000:key=backspace;
+idle=30000000:pause;
+idle=15000000:key=ret;
+idle=15000000:key=left;
+idle=15000000:key=ret;
+idle=15000000:key=up;
+idle=15000000:key=up;
+idle=25000000:pause;
+idle=15000000:key=ret;
+idle=15000000:key=backspace;
+idle=20000000:pause;
+idle=15000000:key=up;
+idle=15000000:key=ret;
+idle=45000000:pause;
+idle=15000000:exit;
