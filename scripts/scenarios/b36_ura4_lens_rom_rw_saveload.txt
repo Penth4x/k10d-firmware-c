@@ -1,0 +1,40 @@
+# Batch 36: Zero-poke OPEN_DEBUG_MENU + LENSEEP.LNS -> URA-MENU 4 -> row 4 LENS ROM READ/WRITE (cls_105d6fa0) -> row 3 SAVE -> row 2 LOAD
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset_lenseep
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=15000000~16000000:key=rec2_08_08;
+# Ura-Menu 1 -> UP -> Ura-Menu 4 row 7 -> UP x3 -> row 4 (LENS ROM READ/WRITE)
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:pause;
+# Enter LENS ROM READ/WRITE (cls_105d6fa0)
+insns=15000000~16000000:key=ret;
+insns=20000000~22000000:pause;
+# Exercise hex editor controls: e-dial +/-, arrows, OK, MENU back
+insns=10000000~11000000:key=bracket_right;
+insns=10000000~11000000:key=bracket_left;
+insns=10000000~11000000:key=right;
+insns=10000000~11000000:key=bracket_right;
+insns=10000000~11000000:key=down;
+insns=10000000~11000000:key=bracket_right;
+insns=10000000~11000000:key=bracket_left;
+insns=10000000~11000000:key=left;
+insns=10000000~11000000:key=up;
+insns=10000000~11000000:pause;
+insns=10000000~11000000:key=ret;
+insns=20000000~22000000:pause;
+insns=10000000~11000000:key=m;
+insns=20000000~22000000:pause;
+# Back on Ura-Menu 4 row 4 -> UP -> row 3 (LENS ROM SAVE to FILE) -> ret
+insns=10000000~11000000:key=up;
+insns=10000000~11000000:key=ret;
+insns=40000000~45000000:pause;
+# UP -> row 2 (LENS ROM LOAD from FILE) -> ret
+insns=10000000~11000000:key=up;
+insns=10000000~11000000:key=ret;
+insns=40000000~45000000:pause;
+insns=15000000~16000000:exit;
