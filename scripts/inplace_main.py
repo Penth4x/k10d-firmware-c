@@ -38,6 +38,10 @@ AREAS = [('SEC0', 'K', 0x10000000, 0x1000FFFF), ('BOOT', 'B', 0x100F0000, 0x100F
 # the per-unit areas: blank in the update file, but they hold each camera's own data and no software path writes
 # them -- never code, even where the image shows erased flash
 NOT_OURS = [(0x10006000, 0x10007FFF), (0x107E0000, 0x107EFFFF),
+            # factory-default 64-byte user-data block for SDRAM 0x8001eb20 (copied by
+            # copy_sixteen_words_to_dat_block_10438116 during USR DAT CLEAR): never code,
+            # even though Ghidra's bogus dispatch_task_event_state @ 0x1000cd5a overlapped it
+            (0x1000CD58, 0x1000CD97),
             # the boot-time .data image (initialize_rtos_kernel copies 0x10830 bytes from here to RAM 0x800042EC):
             # never code, even where the catalog has "functions" in it (Ghidra disassembled its start)
             (0x10011FE4, 0x10011FE4 + 0x10830 - 1)]

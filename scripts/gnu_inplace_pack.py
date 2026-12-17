@@ -47,6 +47,18 @@ def main():
     pins = G.pinned_ranges(elf, os.path.join(os.environ.get('FR30_TOOLCHAIN', '/home/memorai/fr30-toolchain'), 'bin', 'fr30-elf-objdump'))
     cuts = pins + list(IM.NOT_OURS) + [(G.FLASHER_ROM, G.FLASHER_ROM + G.FLASHER_SLOT - 1)]
     allholes = [h for n, hs in G.holes(bytes(img), cuts).items() if n != 'BOOT' for h in hs]      # [start, end)
+    # Refuse any hole that starts with non-erased 0x0000 / 0xffff bytes in stock: that signature catches
+    # Ghidra false-disassembly of factory-default data tables (e.g. 0x1000cd58..0x1000cd97) before they
+    # can be silently wiped to 0xff.
+    suspicious_holes = []
+    for lo, hi in allholes:
+        sl = img[lo - BASE:hi - BASE]
+        if len(sl) >= 2 and sl[:2] in (b'\x00\x00', b'\xff\xff') and not all(b == 0xff for b in sl):
+            suspicious_holes.append((lo, hi, sl[:8].hex()))
+    if suspicious_holes:
+        for lo, hi, hx in suspicious_holes[:10]:
+            print(f'FATAL: non-erased hole [{lo:#x},{hi:#x}) starts with data-like bytes {hx}')
+        sys.exit('FATAL: %d hole(s) start with non-FF 0x0000/0xffff data bytes (check cpu_code_extents.tsv / NOT_OURS)' % len(suspicious_holes))
     erased = 0
     for lo, hi in allholes:
         img[lo - BASE:hi - BASE] = b'\xff' * (hi - lo); erased += hi - lo
