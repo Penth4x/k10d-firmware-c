@@ -33,7 +33,7 @@ void finalize_object_state_and_release(void *param_1)
     }
     else {
       iVar3 = *(int *)(*(int *)((int)param_1 + 0xec) + 0xc);
-      (((vtbl_entry*)(iVar3))[1].fn)(*(int *)((int)param_1 + 0xec) + (int)*(short *)(iVar3 + 8));
+      (((vtbl_entry*)(iVar3))[1].fn)(*(int *)((int)param_1 + 0xec) + (int)*(short *)(iVar3 + 8),1);
     }
     iVar3 = *(int *)(*(int *)((int)param_1 + 0x74) + 0xc);
     (((vtbl_entry*)(iVar3))[1].fn)(*(int *)((int)param_1 + 0x74) + (int)*(short *)(iVar3 + 8),1);

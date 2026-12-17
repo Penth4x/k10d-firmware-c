@@ -33,7 +33,7 @@ void dispatch_event_on_state_match(cls_10564c80 *param_1)
   }
   else {
     (((vtbl_entry*)(param_1->field_0x0))[14].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x1120004);
+              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x1120004,0);
   }
   return;
 }

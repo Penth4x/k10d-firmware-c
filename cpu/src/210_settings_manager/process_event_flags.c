@@ -24,11 +24,11 @@ uint32_t process_event_flags(void *param_1)
     clear_object_flags(param_1,iVar2);
     if (*(char *)((int)param_1 + 0x16) == '\0') {
       *(uint8_t *)((int)param_1 + 0x16) = 1;
-      invoke_virtual_slot_5_104acd10(param_1);
+      invoke_virtual_slot_5_104acd10(param_1,iVar2);
       uVar1 = 1;
     }
     else {
-      invoke_virtual_slot_two_104acd48((uint32_t)param_1);
+      invoke_virtual_slot_two_104acd48((uint32_t)param_1,iVar2);
       uVar1 = 1;
     }
   }

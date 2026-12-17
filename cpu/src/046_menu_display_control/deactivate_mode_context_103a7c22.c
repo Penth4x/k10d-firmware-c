@@ -30,7 +30,7 @@ void deactivate_mode_context_103a7c22(void *param_1)
     }
     else {
       iVar2 = *(int *)(*(int *)((int)param_1 + 0xec) + 0xc);
-      (((vtbl_entry*)(iVar2))[1].fn)(*(int *)((int)param_1 + 0xec) + (int)*(short *)(iVar2 + 8));
+      (((vtbl_entry*)(iVar2))[1].fn)(*(int *)((int)param_1 + 0xec) + (int)*(short *)(iVar2 + 8),1);
     }
     iVar2 = *(int *)(*(int *)((int)param_1 + 0x68) + 0xc);
     (((vtbl_entry*)(iVar2))[1].fn)(*(int *)((int)param_1 + 0x68) + (int)*(short *)(iVar2 + 8),1);

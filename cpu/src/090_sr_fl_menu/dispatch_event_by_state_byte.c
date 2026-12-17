@@ -37,7 +37,7 @@ void dispatch_event_by_state_byte(cls_105992d4 *param_1)
       }
       else {
         (((vtbl_entry*)(param_1->field_0x0))[14].fn)
-                  ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x1120004);
+                  ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x1120004,0);
       }
     }
     else {

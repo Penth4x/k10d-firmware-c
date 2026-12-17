@@ -29,7 +29,7 @@ void activate_object_state_once(void *param_1)
     }
     else {
       iVar2 = *(int *)(*(int *)((int)param_1 + 0xec) + 0xc);
-      (((vtbl_entry*)(iVar2))[1].fn)(*(int *)((int)param_1 + 0xec) + (int)*(short *)(iVar2 + 8));
+      (((vtbl_entry*)(iVar2))[1].fn)(*(int *)((int)param_1 + 0xec) + (int)*(short *)(iVar2 + 8),1);
     }
     *(uint32_t *)((int)param_1 + 0x40) = 1;
   }

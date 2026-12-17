@@ -33,7 +33,7 @@ void dispatch_virtual_call_on_pair(int menu_base, int flag_zero, int flag_one)
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
   }
   else {
-    (((vtbl_entry*)(*(int *)(obj_second + 0xc)))[1].fn)(*(short *)(*(int *)(obj_second + 0xc) + 8) + obj_second);
+    (((vtbl_entry*)(*(int *)(obj_second + 0xc)))[1].fn)(*(short *)(*(int *)(obj_second + 0xc) + 8) + obj_second,1);
   }
   return;
 }

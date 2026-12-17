@@ -6,12 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_two_104acd48(int param_1)
+void invoke_virtual_slot_two_104acd48(int param_1,int param_2)
 
 {
   int iVar1;
   
   iVar1 = **(int **)(param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[2].adj);
+  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[2].adj,param_2);
   return;
 }

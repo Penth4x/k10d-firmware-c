@@ -32,7 +32,7 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
       bit = 1;
     }
     else if (param_1->field_0x3b == '\0') {
-      iVar1 = menu_item_register((int)param_1->field_0x0,0x189000a);
+      iVar1 = menu_item_register((int)param_1->field_0x0,0x1890008);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       pvVar2 = (void *)menu_item_register((int)param_1->field_0x0,0x189000d);
       (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
@@ -41,7 +41,7 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
       bit = 2;
     }
     else {
-      iVar1 = menu_item_register((int)param_1->field_0x0,0x1890008);
+      iVar1 = menu_item_register((int)param_1->field_0x0,0x189000a);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
       iVar1 = menu_item_register((int)param_1->field_0x0,0x189000d);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);

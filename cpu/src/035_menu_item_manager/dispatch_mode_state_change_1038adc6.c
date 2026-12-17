@@ -55,9 +55,8 @@ void dispatch_mode_state_change_1038adc6(int obj_base, uint mode_mask)
           *(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     }
     else {
-      /* B-3: original passes r5=1 here; C omits it */
       (((vtbl_entry *)(*(int *)(obj_e + 0xc)))[1].fn)(
-          *(short *)(*(int *)(obj_e + 0xc) + 8) + obj_e);
+          *(short *)(*(int *)(obj_e + 0xc) + 8) + obj_e, 1);
     }
   }
   else if ((mode_mask & 3) == 0) {
@@ -65,9 +64,8 @@ void dispatch_mode_state_change_1038adc6(int obj_base, uint mode_mask)
         *(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
   }
   else {
-    /* B-3: original passes r5=1 here; C omits it */
     (((vtbl_entry *)(*(int *)(obj_d + 0xc)))[1].fn)(
-        *(short *)(*(int *)(obj_d + 0xc) + 8) + obj_d);
+        *(short *)(*(int *)(obj_d + 0xc) + 8) + obj_d, 1);
   }
   return;
 }
