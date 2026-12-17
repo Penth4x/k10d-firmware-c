@@ -1,0 +1,65 @@
+# Custom Setting unlocked (Setting [x]): Page 5 & Reset Custom Functions via front e-dial page flip
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+idle=12000000:key=m;
+idle=10000000:key=left;
+idle=10000000:key=down;
+idle=10000000:key=right;
+# Flip to Page 5 (dot x4)
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=12000000:pause;
+# Walk Page 5 items 1..5
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+# Flip one more page (Page 6 / Reset Custom Functions)
+idle=10000000:key=dot;
+idle=12000000:pause;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=m;
+idle=10000000:key=m;
+idle=15000000:exit;

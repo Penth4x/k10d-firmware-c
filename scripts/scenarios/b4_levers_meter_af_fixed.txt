@@ -1,0 +1,56 @@
+# Metering lever (F5 x3) + AF-point switch (F6 x3) + INFO + shutter (insns-driven after F6 so Cmd:70 polling never stalls stock)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Switch to Av mode (PgUp) so metering icons show clearly on INFO
+idle=12000000:key=pgup;
+idle=12000000:key=i;
+idle=15000000:pause;
+# Step metering lever F5 through all 3 positions (Multi / Center / Spot)
+idle=10000000:key=f5;
+idle=15000000:pause;
+idle=10000000:key=f5;
+idle=15000000:pause;
+idle=10000000:key=f5;
+idle=15000000:pause;
+# Step AF-point switch F6 through all 3 positions (Auto / Select / Center)
+idle=10000000:key=f6;
+idle=15000000:pause;
+# Select AF point with arrow keys while in Select mode
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=15000000:pause;
+idle=10000000:key=f6;
+idle=15000000:pause;
+idle=10000000:key=f6;
+idle=15000000:pause;
+idle=10000000:key=i;
+# Half-press + shoot using insns= so AF Cmd:70 retries cannot stall idle= wait
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+insns=60000000~65000000:pause;
+insns=15000000~20000000:exit;

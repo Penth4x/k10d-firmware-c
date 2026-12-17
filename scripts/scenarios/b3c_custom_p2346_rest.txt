@@ -1,0 +1,68 @@
+# Custom Setting unlocked (Setting [x]): remaining items on Pages 2, 3, 4, and Page 6
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+idle=12000000:key=m;
+idle=10000000:key=left;
+idle=10000000:key=down;
+idle=10000000:key=right;
+# Page 2 items 3, 4, 5, 6
+idle=10000000:key=dot;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+# Page 3 items 5, 6 (dot -> down x4)
+idle=10000000:key=dot;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+# Page 6 (dot x3 from P3 -> P6): pause + enter items
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=10000000:key=dot;
+idle=12000000:pause;
+idle=15000000:exit;

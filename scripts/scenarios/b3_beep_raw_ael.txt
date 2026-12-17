@@ -1,0 +1,70 @@
+# Beep RAW & AE-L: M/B silent, Av AE-L + RAW hold beep, untick AE-L & RAW in Set-up > Beep -> silent
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# AE-L in M (silent)
+idle=12000000:down=s;
+insns=15000000~16000000:down=e;
+insns=12000000~13000000:up=e;
+insns=8000000~9000000:up=s;
+# PgDn to B -> AE-L (silent)
+idle=12000000:key=pgdn;
+idle=12000000:down=s;
+insns=15000000~16000000:down=e;
+insns=12000000~13000000:up=e;
+insns=8000000~9000000:up=s;
+# PgUp x2 to Av -> AE-L (BEEPS!) + RAW hold (BEEPS!)
+idle=12000000:key=pgup;
+idle=12000000:key=pgup;
+idle=12000000:down=s;
+insns=15000000~16000000:down=e;
+insns=12000000~13000000:up=e;
+insns=8000000~9000000:up=s;
+idle=12000000:down=r;
+insns=18000000~19000000:up=r;
+# Set-up > Beep -> untick AE-L (row 2) and RAW (row 3), exit MENU
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=m;
+idle=10000000:key=m;
+# Re-test RAW hold & AE-L in Av -> BOTH SILENT!
+idle=12000000:down=r;
+insns=18000000~19000000:up=r;
+idle=12000000:down=s;
+insns=15000000~16000000:down=e;
+insns=12000000~13000000:up=e;
+insns=8000000~9000000:up=s;
+idle=15000000:exit;

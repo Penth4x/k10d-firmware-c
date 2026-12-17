@@ -1,0 +1,68 @@
+# Per-mode shooting & metering: B (Bulb), X (X-sync), USER, and Program/Sv steps
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# B mode (PgDn from M): INFO + Bulb capture
+idle=12000000:key=pgdn;
+idle=12000000:key=i;
+idle=12000000:pause;
+idle=12000000:key=i;
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=45000000:pause;
+# X mode (PgDn x2 -> code 12): INFO + X-sync capture
+idle=12000000:key=pgdn;
+idle=12000000:key=pgdn;
+idle=12000000:key=i;
+idle=12000000:pause;
+idle=12000000:key=i;
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=45000000:pause;
+# USER mode (PgDn x3 -> code 9): INFO + dials + capture
+idle=12000000:key=pgdn;
+idle=12000000:key=pgdn;
+idle=12000000:key=pgdn;
+idle=12000000:key=dot;
+idle=12000000:key=bracket_right;
+idle=12000000:key=i;
+idle=12000000:pause;
+idle=12000000:key=i;
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=45000000:pause;
+# Step to Program (code 8) + half-press S + INFO
+idle=12000000:key=pgdn;
+idle=12000000:down=s;
+insns=15000000~16000000:up=s;
+idle=12000000:key=i;
+idle=12000000:pause;
+idle=15000000:exit;

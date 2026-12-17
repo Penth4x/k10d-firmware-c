@@ -91,8 +91,9 @@ def scenario_env(path):
     return env
 
 def scenario_card(spec):
-    """the card image file an FRN_SD value names (@fatcard / @blankcard are built on first use):
-    @fatcard holds the stock update file, @blankcard only a README (no DCIM -- the camera makes it)"""
+    """the card image file an FRN_SD value names (@fatcard / @blankcard / @modsetcard are built on first use):
+    @fatcard holds the stock update file, @blankcard only a README (no DCIM -- the camera makes it),
+    @modsetcard holds MODSET.TXT ([OPEN_DEBUG_MENU]) for the card-door debug-menu scenario"""
     if spec == '@blankcard':
         card = os.path.join(TRACES, 'harness_blankcard.img')
         if not os.path.exists(card):
@@ -100,6 +101,15 @@ def scenario_card(spec):
             open(readme, 'w').write('blank\n')
             subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '64',
                             '%s=README.TXT' % readme], check=True, stdout=subprocess.DEVNULL)
+            os.rename(card + '.tmp', card)
+        return card
+    if spec == '@modsetcard':
+        card = os.path.join(TRACES, 'harness_modsetcard.img')
+        if not os.path.exists(card):
+            modset = card + '.MODSET.TXT'
+            open(modset, 'w').write('[OPEN_DEBUG_MENU]\r\n')
+            subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '64',
+                            '%s=MODSET.TXT' % modset], check=True, stdout=subprocess.DEVNULL)
             os.rename(card + '.tmp', card)
         return card
     if spec != '@fatcard': return spec

@@ -1,0 +1,64 @@
+# Set-up > Beep toggle all 5 checkboxes + Fn > UP (Drive) > Self-timer 2s shot (countdown beeps)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+# Toggle all 5 checkboxes off, then re-enable Self-timer (row 4)
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=10000000:pause;
+idle=8000000:key=up;
+idle=8000000:key=right;
+idle=10000000:key=m;
+idle=10000000:key=m;
+# Fn -> UP (Drive) -> right x3 (Self-timer 2s) -> ret -> shoot! (insns= inside Fn because arrows blink!)
+idle=12000000:key=f;
+insns=25000000~35000000:key=up;
+insns=20000000~30000000:key=right;
+insns=20000000~30000000:key=right;
+insns=20000000~30000000:key=right;
+insns=20000000~30000000:pause;
+insns=20000000~30000000:key=ret;
+insns=20000000~30000000:key=f;
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=25000000~26000000:up=spc;
+insns=5000000~6000000:up=s;
+insns=120000000~125000000:pause;
+idle=20000000:exit;

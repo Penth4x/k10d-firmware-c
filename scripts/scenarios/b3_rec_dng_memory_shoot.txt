@@ -1,0 +1,66 @@
+# Rec Mode Page 1 & 2: Image Tone, Color Space, RAW File Format -> DNG, Memory, then shoot DNG!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+idle=12000000:key=m;
+# Page 1: Image Tone (down x3 -> right -> down -> ret)
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+# Flip to Page 2/2 (dot)!
+idle=10000000:key=dot;
+idle=12000000:pause;
+# Page 2 items: Color Space (down 1 -> AdobeRGB), Instant Review (down 2), Digital Preview (down 3), RAW Format (down 4 -> DNG!), Memory (down 5)
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=8000000:key=down;
+idle=10000000:key=ret;
+idle=12000000:pause;
+idle=8000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=8000000:key=down;
+idle=8000000:key=right;
+idle=10000000:key=m;
+idle=10000000:key=m;
+# Enable RAW (r) and capture a DNG RAW photo + Playback!
+idle=12000000:key=r;
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=50000000~51000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=60000000:pause;
+idle=15000000:key=d;
+idle=25000000:pause;
+idle=15000000:exit;

@@ -1,0 +1,29 @@
+# Batch 4d: Real on-camera hidden debug menu (ura-menu 1) via SD card door open + MODSET.TXT ([OPEN_DEBUG_MENU])
+# Exercises modset_dumper_menu_gate, modset_parse_and_post, modset_tokenise, match_service_token,
+# service_op_dispatch, and ura-menu 1 navigation/toggle (dispatch_mode_transition_104884a8).
+#env FRN_SD=@modsetcard
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=40000000~50000000:pause;
+idle=15000000:pause;
+# Inside ura-menu 1: step down through menu items and toggle DEBUG MODE (<DIS> -> <EN> -> <DIS>)
+idle=12000000:key=right;
+idle=12000000:pause;
+idle=12000000:key=left;
+idle=12000000:pause;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=12000000:pause;
+# Navigate into next debug menu page (cycling_page_keyhandler) and back
+idle=12000000:key=down;
+idle=15000000:pause;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=15000000:pause;
+idle=12000000:key=m;
+idle=15000000:pause;
+idle=10000000:exit;
