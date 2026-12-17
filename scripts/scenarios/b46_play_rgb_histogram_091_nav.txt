@@ -1,0 +1,57 @@
+# Batch 46: Playback INFO -> Histogram (field_0xb0=1) -> UP (toggle_flag_and_notify -> RGB Histogram field_0xb4=1!) -> photo nav -> toggle back -> cycle all INFO modes! Targets ALL 17 uncovered funcs in 091_settings_menu_ui (0x319)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@photocard_12
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Enter 1-image Playback (v)
+idle=12000000:key=v;
+idle=30000000:pause;
+# INFO (i -> 0x09) -> Histogram (field_0xb0 == 1)
+idle=15000000:key=i;
+idle=25000000:pause;
+# UP (0x10) -> toggle_flag_and_notify -> RGB Histogram (field_0xb4 == 1, 091_settings_menu_ui 0x319!)
+idle=15000000:key=up;
+idle=30000000:pause;
+# Browse photos in RGB Histogram mode (right, right, left, dot, comma)
+idle=15000000:key=right;
+idle=30000000:pause;
+idle=15000000:key=right;
+idle=30000000:pause;
+idle=15000000:key=left;
+idle=30000000:pause;
+idle=15000000:key=dot;
+idle=30000000:pause;
+# Toggle back to Luminance Histogram via DOWN (0x0f) -> then RGB again via UP
+idle=15000000:key=down;
+idle=25000000:pause;
+idle=15000000:key=up;
+idle=25000000:pause;
+# Cycle remaining INFO modes (i -> Detailed Info, i -> No Info, i -> Standard)
+idle=15000000:key=i;
+idle=20000000:pause;
+idle=15000000:key=i;
+idle=20000000:pause;
+idle=15000000:key=i;
+idle=20000000:pause;
+idle=15000000:exit;

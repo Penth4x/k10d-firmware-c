@@ -1,0 +1,59 @@
+# Batch 46: Playback AE-L (key=e = event 0x05) -> 0x314 Protect -> key=e (Protect ALL 031/set_flag_and_init_subobject + 035/compute_and_send_two_point_offsets_1038eab4) -> Menu cancel -> ret (Protect 1) -> Protect ALL -> attempt Delete protected!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@photocard_12
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Enter 1-image Playback (v)
+idle=12000000:key=v;
+idle=30000000:pause;
+# Press AE-L (key=e = event 0x05) -> enters 0x314 Protect screen (field_0x14 == 0)!
+idle=15000000:key=e;
+idle=20000000:pause;
+# Press AE-L again (key=e) -> set_flag_and_init_subobject (field_0x14 = 1, Protect ALL!) -> compute_and_send_two_point_offsets_1038eab4!
+idle=15000000:key=e;
+idle=20000000:pause;
+# Press MENU (key=m = 0x0c) -> init_object_with_three_helpers_10370a68 (back to single Protect)!
+idle=15000000:key=m;
+idle=20000000:pause;
+# Press OK (ret = 0x11) -> protect single image!
+idle=15000000:key=ret;
+idle=25000000:pause;
+# Enter Protect again (e) -> Protect ALL (e) -> OK (ret -> process_sensor_readout_cycle_103708ca)!
+idle=15000000:key=e;
+idle=20000000:pause;
+idle=15000000:key=e;
+idle=20000000:pause;
+idle=15000000:key=ret;
+idle=45000000:pause;
+# Try deleting protected photo (backspace) -> should show Protected / refuse!
+idle=15000000:key=backspace;
+idle=20000000:pause;
+idle=15000000:key=ret;
+idle=20000000:pause;
+# Unprotect single photo via e -> ret
+idle=15000000:key=e;
+idle=20000000:pause;
+idle=15000000:key=ret;
+idle=25000000:pause;
+idle=15000000:exit;
