@@ -1,0 +1,62 @@
+# Batch 48: Playback Menu Row 4 (0x1030020 -> 084_settings_ui_manager 0x187: 4-option setting 0x7f + ON/OFF toggle 0x80) -> Quick Zoom test! Targets ALL 10 uncovered funcs in 084_settings_ui_manager!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@photocard_12
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Menu -> Playback tab (right) -> Row 4 (down x4 -> 0x1030020 -> 0x187!) -> enter (right)
+idle=12000000:key=m;
+idle=15000000:pause;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=15000000:pause;
+idle=12000000:key=right;
+idle=20000000:pause;
+# Inside 0x187: Row 0 (0x187001c) -> open dropdown (right), step through all 4 options (0x1870012/14/16/18), select option 2 (ret)!
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=up;
+idle=12000000:key=ret;
+idle=15000000:pause;
+# Row 1 (0x187001d) -> toggle ON/OFF (setting 0x80: 0x187001f/20)
+idle=10000000:key=down;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=12000000:key=right;
+idle=15000000:pause;
+# Exit menu -> enter Playback (v) -> test Quick Zoom (bracket_left)
+idle=12000000:key=m;
+idle=15000000:key=m;
+idle=20000000:pause;
+idle=12000000:key=v;
+idle=30000000:pause;
+idle=15000000:key=bracket_left;
+idle=25000000:pause;
+idle=15000000:exit;
