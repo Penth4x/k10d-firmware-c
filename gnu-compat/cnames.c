@@ -31,34 +31,46 @@ long strtol(const char *s, char **endp, int base)
 
 int memcmp(const void *a, const void *b, size_t n)
 {
-	/* d341: inline loop, same realignment as memset/memcpy. */
+	/* Match stock compare_byte_arrays @ 0x10545108: signed int count (<= 0 -> 0). */
 	const uint8_t_ *pa = (const uint8_t_ *)a;
 	const uint8_t_ *pb = (const uint8_t_ *)b;
-	while (n--) {
+	int rem = (int)n;
+	while (rem > 0) {
 		if (*pa != *pb) return (int)*pa - (int)*pb;
 		pa++; pb++;
+		rem--;
 	}
 	return 0;
 }
 
 void *memset(void *d, int v, size_t n)
 {
-	/* d341: inline the fill loop directly. The wrapper->fill_byte_array
-	 * call level added one CALL record per memset where stock emits one,
-	 * shifting t1's call-stream alignment (gate t1#3512 class). Byte loop
-	 * matches the decompiled body's semantics exactly. */
+	/* Match stock fill_byte_array @ 0x10545132: signed int count (<= 0 -> no-op)
+	 * and backwards byte fill from d[n-1] down to d[0]. Forward fill diverged
+	 * fatally on stock's own DNG RAW Dev NULL-alloc quirk (0x0c000000 bytes),
+	 * wiping FR60 on-chip I/O (0x0000..0x0fff) + IRQ stack (0x875c) -> BADPC 0x0. */
 	uint8_t_ *p = (uint8_t_ *)d;
 	uint8_t_ b = (uint8_t_)v;
-	while (n--) *p++ = b;
+	int i = (int)n;
+	while (i > 0) {
+		i--;
+		p[i] = b;
+	}
 	return (void *)d;
 }
 
 void *memcpy(void *d, const void *s, size_t n)
 {
-	/* d341: same realignment as memset -- inline, no wrapper call level. */
+	/* Match stock memcpy_bytes @ 0x10545122: signed int count (<= 0 -> no-op)
+	 * and backwards byte copy from [n-1] down to [0] (preserves overlapping
+	 * right-shifts where d > s). */
 	uint8_t_ *dp = (uint8_t_ *)d;
 	const uint8_t_ *sp = (const uint8_t_ *)s;
-	while (n--) *dp++ = *sp++;
+	int i = (int)n;
+	while (i > 0) {
+		i--;
+		dp[i] = sp[i];
+	}
 	return (void *)d;
 }
 
