@@ -35,9 +35,9 @@ uint32_t build_and_validate_config(int *param_1,uint32_t param_2)
   FUN_1047f6c0((int *)(&cStack_10), (uint32_t)(param_1[5]));
   FUN_1047f624((int *)(&cStack_10), (uint)(param_1[6]));
   FUN_1047f8b2((int *)(&cStack_10), (uint32_t)(param_1[9]));
-  iVar1 = call_virtual_slot_6_and_helper(param_1,param_1[5],1);
+  iVar1 = call_virtual_slot_6_and_helper(param_1,param_1[5],1,param_2);
   uVar2 = 0;
-  if ((iVar1 != 0) && (iVar1 = call_virtual_slot_6_and_helper(param_1,param_1[5] + 6,1), iVar1 != 0)) {
+  if ((iVar1 != 0) && (iVar1 = call_virtual_slot_6_and_helper(param_1,param_1[5] + 6,1,param_2), iVar1 != 0)) {
     uVar2 = 1;
   }
   cls_105aaf90_delete(&cStack_10,2);

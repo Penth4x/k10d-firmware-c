@@ -56,7 +56,7 @@ uint32_t dispatch_event_with_params(cls_105aaebc *param_1,uint32_t param_2)
   FUN_1047f3fa((int *)(&_cfg_1c.uStack_1c), (uint)(2), (int)(0));
   FUN_1047f3fa((int *)(&_cfg_1c.uStack_1c), (uint)(3), (int)(0));
   FUN_1047f46a((int *)(&_cfg_1c.uStack_1c));
-  uVar5 = call_virtual_slot_6_and_helper((int *)param_1,0,1);
+  uVar5 = call_virtual_slot_6_and_helper((int *)param_1,0,1,_cfg_1c.uStack_1c);
   free_heap_block_if_flagged_1047f182(_cfg_1c.auStack_18,2);
   free_heap_if_flag_set_1047f3b6(&_cfg_1c.uStack_1c,2);
   return uVar5;

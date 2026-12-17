@@ -36,7 +36,7 @@ uint32_t build_object_from_param_fields(int *param_1,uint32_t param_2)
   FUN_1047f6b0((int *)(&cStack_10), (uint32_t)(*(uint16_t *)((int)param_1 + 0x12)));
   FUN_1047f6c0((int *)(&cStack_10), (uint32_t)(param_1[5]));
   copy_eight_bytes_to_struct(&cStack_10,*(uint16_t *)(param_1 + 10));
-  uVar1 = call_virtual_slot_6_and_helper(param_1,param_1[5],1);
+  uVar1 = call_virtual_slot_6_and_helper(param_1,param_1[5],1,param_2);
   cls_105aaf78_delete(&cStack_10,2);
   return uVar1;
 }

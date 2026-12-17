@@ -33,10 +33,10 @@ uint32_t dispatch_virtual_slot_two_by_flag(cls_105aaa50 *param_1,uint32_t param_
       uVar3 = dispatch_virtual_method_on_object_1047ce52((int)param_1,param_2,param_3);
     }
     else if (cVar1 == '\x01') {
-      uVar3 = invoke_virtual_slot_11_1047ce9a((int)param_1);
+      uVar3 = invoke_virtual_slot_11_1047ce9a((int)param_1,param_2,param_3);
     }
     else if (cVar1 == 0xff) {
-      uVar3 = invoke_virtual_slot_11_1047ceb6((int)param_1);
+      uVar3 = invoke_virtual_slot_11_1047ceb6((int)param_1,param_2,param_3);
     }
     else {
       uVar3 = 0x81;

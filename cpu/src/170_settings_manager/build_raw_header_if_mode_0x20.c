@@ -49,8 +49,8 @@ uint32_t build_raw_header_if_mode_0x20(cls_105aaebc *param_1,uint8_t *param_2)
     param_2[0x1fe] = 0x55;
     param_2[0x1ff] = 0xaa;
     uVar2 = 0;
-    iVar1 = call_virtual_slot_6_and_helper((int *)param_1,param_1->field_0x14 + 1,1);
-    if ((iVar1 != 0) && (iVar1 = call_virtual_slot_6_and_helper((int *)param_1,param_1->field_0x14 + 7,1), iVar1 != 0)
+    iVar1 = call_virtual_slot_6_and_helper((int *)param_1,param_1->field_0x14 + 1,1,(uint32_t)param_2);
+    if ((iVar1 != 0) && (iVar1 = call_virtual_slot_6_and_helper((int *)param_1,param_1->field_0x14 + 7,1,(uint32_t)param_2), iVar1 != 0)
        ) {
       uVar2 = 1;
     }

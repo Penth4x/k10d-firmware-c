@@ -111,7 +111,24 @@ KNOWN_GOOD_DISPATCH_EVENT_BY_TYPE = KNOWN_BAD_DISPATCH_EVENT_BY_TYPE.replace(
     ", param_2);", ", param_2, param_3);"
 )
 
+KNOWN_BAD_SLOT6_PASSTHROUGH = """/* @k10d call_virtual_slot_6_and_helper @ 0x1047e86c */
+uint32_t call_virtual_slot_6_and_helper(int *param_1, uint32_t param_2, uint32_t param_3) {
+  int iVar2 = *(int *)(param_1[1] + 4);
+  uint32_t uVar1 = (((vtbl_entry*)(iVar2))[6].fn)(param_1[1] + (int)((vtbl_entry*)(iVar2))[6].adj, param_2, param_3);
+  invoke_virtual_slot_two_1047eeb0(param_1, param_3);
+  return uVar1;
+}
+"""
+
+KNOWN_GOOD_SLOT6_PASSTHROUGH = KNOWN_BAD_SLOT6_PASSTHROUGH.replace(
+    "uint32_t param_3)", "uint32_t param_3, uint32_t param_4)"
+).replace(
+    ", param_2, param_3);", ", param_2, param_3, param_4);"
+)
+
 FN_ANY_CALL_RE = re.compile(r"\.fn\)?\s*\(")
+CALL_IMM_RE = re.compile(r"^call(?::d)?\s+0x([0-9a-fA-F]+)$")
+LDI32_R12_RE = re.compile(r"^ldi:32\s+0x([0-9a-fA-F]+),r12$")
 
 
 
@@ -469,6 +486,210 @@ def check_one_function(name: str, src: str, addr: int, end_limit: int, func_addr
     return errors
 
 
+def count_c_params(clean: str) -> int:
+    b = clean.find("{")
+    if b < 0:
+        return 0
+    hdr = clean[:b]
+    p2 = hdr.rfind(")")
+    if p2 < 0:
+        return 0
+    depth, p1 = 0, -1
+    for i in range(p2, -1, -1):
+        if hdr[i] == ")":
+            depth += 1
+        elif hdr[i] == "(":
+            depth -= 1
+            if depth == 0:
+                p1 = i
+                break
+    if p1 < 0:
+        return 0
+    inner = hdr[p1 + 1:p2].strip()
+    if not inner or inner == "void":
+        return 0
+    return len(inner.split(","))
+
+
+def untouched_vcall_passthrough_regs(start: int, end_limit: int, func_addrs: set, rom: bytes, c_params: int):
+    """Return sorted list of incoming registers (r5/r6/r7 with index >= max(1, c_params))
+    that reach a non-direct `call @r12` untouched along some call-free CFG path from entry."""
+    if c_params >= 4:
+        return []
+    insns = disasm_func_cfg(start, end_limit, func_addrs, rom)
+    if not insns or not any(mn.startswith("call") and "@r12" in mn for _, mn, _ in insns):
+        return []
+    by_pc = {pc: (mn, sz) for pc, mn, sz in insns}
+    succs, ops = {}, {}
+    for pc, mn, sz in insns:
+        nxt = pc + sz
+        if (":d " in mn or mn.endswith(":d")) and nxt in by_pc:
+            dmn, dsz = by_pc[nxt]
+            after = nxt + dsz
+            ops[pc] = [(nxt, dmn), (pc, mn)]
+        else:
+            after = nxt
+            ops[pc] = [(pc, mn)]
+        s = []
+        if mn.startswith(("ret", "reti", "jmp")):
+            pass
+        elif mn.startswith("bra"):
+            m = BRANCH_TGT_RE.search(mn)
+            if m and int(m.group(1), 16) in by_pc:
+                s.append(int(m.group(1), 16))
+        elif mn.startswith("b") and not mn.startswith(("btst", "band", "bor", "beor")):
+            m = BRANCH_TGT_RE.search(mn)
+            if m and int(m.group(1), 16) in by_pc:
+                s.append(int(m.group(1), 16))
+            if after in by_pc:
+                s.append(after)
+        else:
+            if after in by_pc:
+                s.append(after)
+        succs[pc] = s
+
+    init_mask = 0
+    for idx in range(max(1, c_params), 4):
+        init_mask |= 1 << (idx - 1)
+    seen = set()
+    q = deque([(start, init_mask, False)])
+    hit_regs = set()
+    while q:
+        pc, mask, r12d = q.popleft()
+        if not mask or (pc, mask, r12d) in seen:
+            continue
+        seen.add((pc, mask, r12d))
+        cur_mask, cur_r12d = mask, r12d
+        called = False
+        for _, omn in ops[pc]:
+            if omn.startswith("call"):
+                if "@r12" in omn and not cur_r12d:
+                    for bit, rnm in ((1, "r5"), (2, "r6"), (4, "r7")):
+                        if cur_mask & bit:
+                            hit_regs.add(rnm)
+                called = True
+                break
+            if omn.startswith("ldi:32 ") and omn.endswith(",r12"):
+                cur_r12d = True
+            elif omn.startswith(("ld ", "ldub ", "lduh ")) and omn.endswith(",r12"):
+                cur_r12d = False
+            if not omn.startswith(NON_WRITE_PREFIXES):
+                md = DST_RE.search(omn)
+                if md:
+                    r = md.group(1)
+                    if r == "r5":
+                        cur_mask &= ~1
+                    elif r == "r6":
+                        cur_mask &= ~2
+                    elif r == "r7":
+                        cur_mask &= ~4
+        if not called and cur_mask:
+            for v in succs.get(pc, []):
+                if v in ops:
+                    q.append((v, cur_mask, cur_r12d))
+    return sorted(hit_regs)
+
+
+def check_passthrough_forwarders(funcs, func_addrs: set, rom: bytes):
+    """Interprocedural Pass: catch narrow vtable passthrough forwarders whose C signature
+    drops an incoming arg register (r5/r6/r7) that stock callers explicitly set and that
+    the forwarder passes straight through untouched into `call @r12` (e.g. SD card format
+    buffer pointer `r7` in `call_virtual_slot_6_and_helper`)."""
+    end_map = {
+        f[0]: min(funcs[i + 1][0] if i + 1 < len(funcs) else ROM_BASE + len(rom), f[0] + 0x8000)
+        for i, f in enumerate(funcs)
+    }
+    candidates = {}
+    for addr, name, path, txt in funcs:
+        if ".fn)" not in txt:
+            continue
+        clean = mask_comments(txt)
+        c_params = count_c_params(clean)
+        if c_params >= 4:
+            continue
+        pass_regs = untouched_vcall_passthrough_regs(addr, end_map[addr], func_addrs, rom, c_params)
+        if pass_regs:
+            candidates[addr] = (name, path, c_params, pass_regs)
+
+    if not candidates:
+        return []
+
+    cand_set = set(candidates.keys())
+    hits = {}
+    for addr, name, path, _ in funcs:
+        insns = disasm_func_cfg(addr, end_map[addr], func_addrs, rom)
+        if not insns:
+            continue
+        r12_val = None
+        for idx_i, (pc, mn, _) in enumerate(insns):
+            m_ldi = LDI32_R12_RE.match(mn)
+            if m_ldi:
+                r12_val = int(m_ldi.group(1), 16)
+                continue
+            tgt = None
+            m_c = CALL_IMM_RE.match(mn)
+            if m_c:
+                tgt = int(m_c.group(1), 16)
+            elif mn.startswith("call") and "@r12" in mn and r12_val is not None:
+                tgt = r12_val
+            if mn.startswith("call"):
+                r12_val = None
+            elif mn.endswith(",r12"):
+                r12_val = None
+            if tgt not in cand_set:
+                continue
+            end_i = idx_i + 2 if ":d" in mn else idx_i + 1
+            start_i = idx_i - 1
+            while start_i >= 0:
+                pmn = insns[start_i][1]
+                if pmn.startswith(("call", "bra", "ret", "jmp")):
+                    start_i += 2 if ":d" in pmn else 1
+                    break
+                start_i -= 1
+            else:
+                start_i = 0
+            set_regs = set()
+            for j in range(start_i, min(end_i, len(insns))):
+                _, jmn, _ = insns[j]
+                if jmn.startswith("call"):
+                    continue
+                if jmn.startswith("mov "):
+                    ps = jmn[4:].split(",")
+                    if len(ps) == 2:
+                        if ps[0] in ("r5", "r6", "r7") and ps[1] != ps[0]:
+                            set_regs.discard(ps[0])
+                        if ps[1] in ("r5", "r6", "r7"):
+                            set_regs.add(ps[1])
+                    continue
+                if jmn.startswith(("st ", "sth ", "stb ")):
+                    ps = jmn.split(None, 1)[1].split(",", 1)
+                    if len(ps) == 2 and ps[0].strip() in ("r5", "r6", "r7") and "r14" in ps[1]:
+                        set_regs.discard(ps[0].strip())
+                    continue
+                if jmn.startswith(NON_WRITE_PREFIXES):
+                    continue
+                md = DST_RE.search(jmn)
+                if md and md.group(1) in ("r5", "r6", "r7"):
+                    set_regs.add(md.group(1))
+            _, _, c_params, pass_regs = candidates[tgt]
+            next_reg = f"r{4 + max(1, c_params)}"
+            if next_reg in pass_regs and next_reg in set_regs:
+                hits.setdefault(tgt, []).append((name, pc, sorted(set_regs)))
+
+    failures = []
+    for tgt, clist in sorted(hits.items()):
+        nm, path, c_params, pass_regs = candidates[tgt]
+        rel = os.path.relpath(path, REPO_ROOT) if os.path.isabs(path) else path
+        c0_nm, c0_pc, c0_regs = clist[0]
+        failures.append((
+            rel, nm, tgt,
+            f"narrow vtable passthrough forwarder: C has {c_params} param(s) but stock leaves "
+            f"{pass_regs} untouched into `call @r12` and {len(clist)} caller(s) set {c0_regs} "
+            f"(e.g. {c0_nm} @ 0x{c0_pc:08x})"
+        ))
+    return failures
+
+
 def run_self_test(rom: bytes) -> int:
     frdis.FW = rom
     frdis.BASE = ROM_BASE
@@ -508,6 +729,24 @@ def run_self_test(rom: bytes) -> int:
             ok = False
         else:
             print(f"SELF-TEST PASS [{label}]: fail={got_fail} ({len(errs)} hit(s))")
+
+    pt_addrs = {0x1047e7f6, 0x1047e86c, 0x1047e898}
+    for label, src, expect_fail in (
+        ("call_virtual_slot_6_and_helper passthrough BAD", KNOWN_BAD_SLOT6_PASSTHROUGH, True),
+        ("call_virtual_slot_6_and_helper passthrough GOOD", KNOWN_GOOD_SLOT6_PASSTHROUGH, False),
+    ):
+        mini = [
+            (0x1047e7f6, "copy_data_in_chunks", "copy_data_in_chunks.c", "void copy_data_in_chunks(void){}"),
+            (0x1047e86c, "call_virtual_slot_6_and_helper", "call_virtual_slot_6_and_helper.c", src),
+            (0x1047e898, "sentinel", "sentinel.c", "void sentinel(void){}"),
+        ]
+        errs = check_passthrough_forwarders(mini, pt_addrs, rom)
+        got_fail = bool(errs)
+        if got_fail != expect_fail:
+            print(f"SELF-TEST FAIL [{label}]: expect_fail={expect_fail} got={errs}")
+            ok = False
+        else:
+            print(f"SELF-TEST PASS [{label}]: fail={got_fail} ({len(errs)} hit(s))")
     return 0 if ok else 1
 
 
@@ -536,6 +775,8 @@ def main() -> int:
         for e in errs:
             rel = os.path.relpath(path, REPO_ROOT)
             failures.append((rel, name, addr, e))
+
+    failures.extend(check_passthrough_forwarders(funcs, func_addrs, rom))
 
     if failures:
         print(f"FAIL: {len(failures)} direct vtable-call arity mismatch(es) across {len(funcs)} ROM funcs:")

@@ -62,13 +62,13 @@ uint32_t build_and_verify_buffer_header(cls_105aaebc *param_1,uint8_t *param_2)
   }
   param_2[iVar6] = uVar2;
 LAB_1047eda4:
-  iVar6 = call_virtual_slot_6_and_helper((int *)param_1,iVar4,1);
+  iVar6 = call_virtual_slot_6_and_helper((int *)param_1,iVar4,1,(uint32_t)param_2);
   uVar5 = 0;
   if (iVar6 != 0) {
     iVar4 = (((vtbl_entry*)(param_1->field_0x30))[3].fn)
                       ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x30))[3].adj,
                        iVar4 + 1,param_1->field_0x24 + -1);
-    if (((iVar4 != 0) && (iVar4 = call_virtual_slot_6_and_helper((int *)param_1,iVar3,1), iVar4 != 0)) &&
+    if (((iVar4 != 0) && (iVar4 = call_virtual_slot_6_and_helper((int *)param_1,iVar3,1,(uint32_t)param_2), iVar4 != 0)) &&
        (iVar3 = (((vtbl_entry*)(param_1->field_0x30))[3].fn)
                           ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x30))[3].adj,
                            iVar3 + 1,param_1->field_0x24 + -1), iVar3 != 0)) {
