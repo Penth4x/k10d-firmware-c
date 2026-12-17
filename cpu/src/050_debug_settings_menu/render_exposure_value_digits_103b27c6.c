@@ -50,7 +50,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       iVar8 = iVar8 % 10;
       if (param_5 == '\0') {
         if (iVar3 == 0) {
-          uVar5 = map_mode_index_to_constant_103b2b3a((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+          uVar5 = map_mode_index_to_constant_103b2b3a(param_1,iVar8,iVar6);
         }
         else {
           uVar5 = map_mode_index_to_constant_103b2be2(param_1,iVar8,iVar6);
@@ -58,7 +58,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       }
       else if (param_5 == '\x01') {
         if (iVar3 == 0) {
-          uVar5 = map_mode_index_to_constant_103b2d38((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+          uVar5 = map_mode_index_to_constant_103b2d38(param_1,iVar8,iVar6);
         }
         else {
           uVar5 = lookup_table_address_by_index(param_1,iVar8,iVar6);
@@ -66,7 +66,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       }
       else if (param_5 == '\x02') {
         if (iVar3 == 0) {
-          uVar5 = select_static_data_by_index((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+          uVar5 = select_static_data_by_index(param_1,iVar8,iVar6);
         }
         else {
           uVar5 = select_static_address_by_index(param_1,iVar8,iVar6);
@@ -87,7 +87,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       iVar8 = iVar8 % 10;
       if (param_5 == '\0') {
         if (iVar3 == 0) {
-          uVar5 = map_mode_index_to_constant_103b2b3a((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+          uVar5 = map_mode_index_to_constant_103b2b3a(param_1,iVar8,iVar7);
         }
         else {
           uVar5 = map_mode_index_to_constant_103b2be2(param_1,iVar8,iVar7);
@@ -95,7 +95,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       }
       else if (param_5 == '\x01') {
         if (iVar3 == 0) {
-          uVar5 = map_mode_index_to_constant_103b2d38((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+          uVar5 = map_mode_index_to_constant_103b2d38(param_1,iVar8,iVar7);
         }
         else {
           uVar5 = lookup_table_address_by_index(param_1,iVar8,iVar7);
@@ -103,7 +103,7 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
       }
       else if (param_5 == '\x02') {
         if (iVar3 == 0) {
-          uVar5 = select_static_data_by_index((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+          uVar5 = select_static_data_by_index(param_1,iVar8,iVar7);
         }
         else {
           uVar5 = select_static_address_by_index(param_1,iVar8,iVar7);

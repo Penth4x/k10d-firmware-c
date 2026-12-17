@@ -28,7 +28,7 @@ int resolve_pointer_with_fallback(int param_1,uint param_2,int param_3)
     iVar2 = find_first_active_entry(param_1 + 0x2c4c + (param_2 & 0xffff) * 0xb34,param_3);
   }
   if (iVar2 == param_1 + 0x1408) {
-    initialize_large_struct((uint32_t *)(uint32_t)param_1);
+    initialize_large_struct((uint32_t *)(param_1 + 0x1408));
   }
   return iVar2;
 }

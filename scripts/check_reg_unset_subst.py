@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""check_reg_unset_subst.py — HARD gate check for bad __frv_reg_unset(4..7) -> param_K substitutions.
+
+Historical sweeps (e.g. 5dce103a / 8873ea2e and follow-ups) replaced Ghidra's
+`__frv_reg_unset(N)` call-argument placeholders with the caller's incoming
+parameter `param_{N-3}` (r4..r7). That substitution is ONLY valid when stock's
+machine code still holds the incoming parameter in rN at that call site (never
+clobbered by an earlier call or overwritten with another value).
+
+Caught live by runtime scenarios:
+  - render_exposure_value_digits_103b27c6 (Av/USER INFO BADPC -> 0x0 crash)
+  - format_and_register_menu_item_103b1ed8 (ISO rendered as "5" instead of "100")
+  - 167_settings_manager DCF file lookup/delete (RAW+ shown as JPEG, delete skipped)
+
+Algorithm:
+  For every C call site in `cpu/src/` that was touched by a historical
+  `__frv_reg_unset` resolution commit (or explicitly passed via `--file`) and
+  passes a bare/cast `param_K` (not mutated by `param_K = ...` in the C body):
+    1. Disassemble the caller in stock FWDC162B.BIN and run converged forward
+       basic-block CFG dataflow on r0..r13 + frame spills (`stm0`, `st @(r14/r15)`),
+       modeling delay slots, switch jump tables, and `this || (this = heap_alloc)`
+       C++ constructor joins.
+    2. At the matching k-th stock call to the callee, verify that argument
+       register `r{4+arg_idx}` actually holds `("PARAM", K)`.
+    3. If not, check whether the callee actually uses `param_{arg_idx+1}` in a
+       non-varargs role (excluding `sprintf` / `console_printf` dummy padding).
+       If yes, report FAIL with the exact stock producer instruction!
+
+Usage:
+  python3 scripts/check_reg_unset_subst.py [--stock <FWDC162B.BIN>]
+  python3 scripts/check_reg_unset_subst.py --self-test
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+from collections import defaultdict
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+DEFAULT_STOCK = os.environ.get("K10D_STOCK_BIN", "/home/memorai/k10d-re/FWDC162B.BIN")
+
+sys.path.insert(0, SCRIPT_DIR)
+import frdis
+import k10d_headers as K
+from audit_regunset_subst import calls, mask_comments, stock_calls, stock_insns
+
+TOP = ("TOP", None)
+BARE_PARAM_RE = re.compile(
+    r"\(?\s*(?:\([A-Za-z0-9_ *]+\)\s*)*\(?\s*param_([1-4])\s*\)?\s*\)?"
+)
+VARARGS_CALLEES = frozenset({
+    "format_string_to_buffer_10545140",
+    "console_printf",
+    "sprintf",
+})
+
+# Pre-fix snippet of render_exposure_value_digits_103b27c6 @ 0x103b27c6 (known-bad fixture)
+KNOWN_BAD_RENDER_EXPOSURE = """/* @k10d render_exposure_value_digits_103b27c6 @ 0x103b27c6 */
+void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int param_3,uint32_t param_4,char param_5)
+{
+  int iVar2 = lookup_shutter_speed_value(*(uint32_t *)(param_1 + 0x28),param_2);
+  int iVar3 = check_buffer_size_by_type(*(uint32_t *)(param_1 + 0x28),param_2);
+  int iVar8 = iVar2 % 10;
+  uint uVar5 = map_mode_index_to_constant_103b2b3a((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+}
+"""
+
+KNOWN_GOOD_RENDER_EXPOSURE = """/* @k10d render_exposure_value_digits_103b27c6 @ 0x103b27c6 */
+void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int param_3,uint32_t param_4,char param_5)
+{
+  int iVar2 = lookup_shutter_speed_value(*(uint32_t *)(param_1 + 0x28),param_2);
+  int iVar3 = check_buffer_size_by_type(*(uint32_t *)(param_1 + 0x28),param_2);
+  int iVar8 = iVar2 % 10;
+  int iVar6 = 0;
+  uint uVar5 = map_mode_index_to_constant_103b2b3a(param_1, iVar8, iVar6);
+}
+"""
+
+
+def param_is_mutated_before(text: str, pnum: int, call_offset: int) -> bool:
+    code = mask_comments(text)
+    b = code.find("{")
+    if b < 0 or call_offset <= b:
+        return False
+    pre = code[b:call_offset]
+    # Direct reassignment of param_K (not `*param_K =`, not `param_K->f =`, not `param_1 = heap_alloc(...)`)
+    for m in re.finditer(rf"(?<![*\.>])\bparam_{pnum}\s*(?:[+\-*/&|^]?=(?!=)|\+\+|--)", pre):
+        # Check preceding non-space char is not '*' or '>' (deref / arrow)
+        prev_idx = m.start() - 1
+        while prev_idx >= 0 and pre[prev_idx].isspace():
+            prev_idx -= 1
+        if prev_idx >= 0 and pre[prev_idx] in ("*", ">", "."):
+            continue
+        # Ignore C++ constructor `param_1 = (...)heap_alloc(...)`
+        rhs = pre[m.end() : m.end() + 60]
+        if pnum == 1 and "heap_alloc" in rhs:
+            continue
+        return True
+    # Direct prefix ++/-- on param_K
+    if re.search(rf"(?:\+\+|--)\s*param_{pnum}\b", pre):
+        return True
+    return False
+
+
+def callee_uses_param_non_varargs(callee_path: str, pnum: int, cache: dict) -> bool:
+    """Return True if the callee C body uses its pnum-th parameter outside varargs printf/sprintf padding."""
+    key = (callee_path, pnum)
+    if key in cache:
+        return cache[key]
+    if not callee_path or not os.path.exists(callee_path):
+        cache[key] = True
+        return True
+    raw = open(callee_path, "r", errors="replace").read()
+    code = mask_comments(raw)
+    b = code.find("{")
+    if b < 0:
+        cache[key] = False
+        return False
+    # Extract actual N-th parameter identifier from signature before '{'
+    sig_head = code[:b]
+    rp = sig_head.rfind(")")
+    lp = sig_head.rfind("(", 0, rp) if rp >= 0 else -1
+    pname = f"param_{pnum}"
+    if lp >= 0 and rp > lp:
+        plist = [p.strip() for p in sig_head[lp + 1 : rp].split(",") if p.strip()]
+        if pnum - 1 < len(plist):
+            toks = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", plist[pnum - 1])
+            if toks:
+                pname = toks[-1]
+    body = code[b:]
+    if not re.search(rf"\b{re.escape(pname)}\b", body):
+        cache[key] = False
+        return False
+    # Check if EVERY occurrence of pname is purely as an arg to a varargs printf/sprintf
+    masked = body
+    for vc in VARARGS_CALLEES:
+        for a, e, _ in calls(masked, vc):
+            masked = masked[:a] + (" " * (e - a)) + masked[e:]
+    used = re.search(rf"\b{re.escape(pname)}\b", masked) is not None
+    cache[key] = used
+    return used
+
+
+def build_cfg_and_solve(va: int):
+    insns = stock_insns(va, 0x4000)
+    if not insns:
+        return insns, {}
+    n = len(insns)
+    pc2idx = {pc: i for i, (pc, _, _) in enumerate(insns)}
+    flows = [frdis.flow(pc) for pc, _, _ in insns]
+
+    leaders = {0}
+    jmp_targets = {}
+    for i, (pc, t, L) in enumerate(insns):
+        kind, tgt, delayed, _ = flows[i]
+        if kind in ("bra", "bcc"):
+            if tgt in pc2idx:
+                leaders.add(pc2idx[tgt])
+            nxt = i + 2 if delayed else i + 1
+            if nxt < n:
+                leaders.add(nxt)
+        elif kind == "jmp":
+            tgts = []
+            if "@r12" in t:
+                for j in range(i - 1, max(-1, i - 5), -1):
+                    mm = re.match(r"ldi:32 #0x([0-9a-f]{8}),r12", insns[j][1])
+                    if mm:
+                        tva = int(mm.group(1), 16)
+                        if tva in pc2idx:
+                            tgts.append(pc2idx[tva])
+                        break
+            if not tgts:
+                for j in range(i - 1, max(-1, i - 14), -1):
+                    mm = re.match(r"ldi:32 #0x([0-9a-f]{8}),r\d+", insns[j][1])
+                    if mm:
+                        tbl = int(mm.group(1), 16)
+                        if 0x10000000 <= tbl < 0x10800000:
+                            off = tbl - frdis.BASE
+                            cnt = 0
+                            cand_tgts = []
+                            while off + 4 <= len(frdis.FW) and cnt < 128:
+                                w = int.from_bytes(frdis.FW[off : off + 4], "big")
+                                if w in pc2idx:
+                                    cand_tgts.append(pc2idx[w])
+                                    off += 4
+                                    cnt += 1
+                                else:
+                                    break
+                            if cnt >= 2:
+                                tgts = cand_tgts
+                                break
+            jmp_targets[i] = tgts
+            for tg in tgts:
+                leaders.add(tg)
+            nxt = i + 2 if delayed else i + 1
+            if nxt < n:
+                leaders.add(nxt)
+        elif kind == "ret":
+            nxt = i + 2 if delayed else i + 1
+            if nxt < n:
+                leaders.add(nxt)
+
+    lead_list = sorted(leaders)
+    idx2bb = {}
+    bbs = []
+    for bi, s in enumerate(lead_list):
+        e = lead_list[bi + 1] if bi + 1 < len(lead_list) else n
+        bbs.append((s, e))
+        idx2bb[s] = bi
+
+    # Detect prologue `enter #N` + `stm0` to know if r4..r7 were saved at positive @(r14, off)
+    # In FR30/FR60, varargs/std prologues do `stm0 (r4..r7)` BEFORE `enter`, so positive r14 offsets hold r4..r7.
+    def exec_one(st, t, pc):
+        parts = t.split(None, 1)
+        op = parts[0].split(":")[0]
+        ops = parts[1].strip() if len(parts) > 1 else ""
+        if op in ("st", "sth", "stb"):
+            a = ops.split(",", 1)
+            if len(a) == 2:
+                src, dst = a[0].strip(), a[1].strip()
+                if dst.startswith(("@(r14,", "@(r15,")):
+                    if op == "st" and src in st:
+                        st[dst] = st[src]
+                    else:
+                        st[dst] = ("WRITE", f"0x{pc:x}:{t}")
+            return
+        if op in (
+            "cmp", "btst", "bra", "beq", "bne", "blt", "bge", "ble", "bgt",
+            "bl", "bls", "bh", "bhi", "bc", "bnc", "bn", "bp", "bv", "bnv",
+            "jmp", "ret", "reti", "nop", "stm0", "stm1", "enter", "leave",
+            "ldm0", "ldm1", "call",
+        ):
+            return
+        if "," in ops:
+            src, dst = ops.rsplit(",", 1)
+            src, dst = src.strip(), dst.strip()
+            if re.fullmatch(r"r\d+", dst):
+                if op == "mov" and re.fullmatch(r"r\d+", src):
+                    st[dst] = st.get(src, ("WRITE", f"0x{pc:x}:{t}"))
+                elif op == "ld" and src.startswith(("@(r14,", "@(r15,")):
+                    st[dst] = st.get(src, ("WRITE", f"0x{pc:x}:{t}"))
+                elif op == "ldi":
+                    m = re.match(r"#(-?0x[0-9a-f]+|-?\d+)", src)
+                    st[dst] = ("LIT", int(m.group(1), 0)) if m else ("WRITE", f"0x{pc:x}:{t}")
+                else:
+                    st[dst] = ("WRITE", f"0x{pc:x}:{t}")
+        elif re.fullmatch(r"r\d+", ops):
+            if op in ("extub", "extuh", "extsb", "extsh"):
+                prev = st.get(ops)
+                if not (prev and prev[0] == "PARAM"):
+                    st[ops] = ("WRITE", f"0x{pc:x}:{t}")
+            else:
+                st[ops] = ("WRITE", f"0x{pc:x}:{t}")
+
+    def merge(a, b):
+        if a is None:
+            return dict(b)
+        changed = False
+        out = dict(a)
+        for k in set(a) | set(b):
+            va_, vb_ = a.get(k), b.get(k)
+            if va_ != vb_:
+                # C++ constructor pattern: `this || (this = heap_alloc(...))` preserves PARAM 1
+                pair = {va_, vb_}
+                if ("PARAM", 1) in pair and any(
+                    isinstance(x, tuple) and x[0] == "HEAP_THIS" for x in pair
+                ):
+                    nv = ("PARAM", 1)
+                else:
+                    nv = TOP
+                if out.get(k) != nv:
+                    out[k] = nv
+                    changed = True
+        return out if changed else None
+
+    init = {
+        "r4": ("PARAM", 1),
+        "r5": ("PARAM", 2),
+        "r6": ("PARAM", 3),
+        "r7": ("PARAM", 4),
+    }
+    in_bb = [None] * len(bbs)
+    in_bb[0] = init
+    wl = [0]
+    in_wl = {0}
+    call_states = {}
+
+    iters = 0
+    while wl and iters < 20000:
+        iters += 1
+        bi = wl.pop(0)
+        in_wl.discard(bi)
+        st = dict(in_bb[bi])
+        s, e = bbs[bi]
+        i = s
+        succs = []
+        while i < e:
+            pc, t, L = insns[i]
+            kind, tgt, delayed, _ = flows[i]
+            if kind in ("call", "callr"):
+                if delayed and i + 1 < n:
+                    exec_one(st, insns[i + 1][1], insns[i + 1][0])
+                prev_cs = call_states.get(i)
+                if prev_cs is None:
+                    call_states[i] = dict(st)
+                else:
+                    m_cs = merge(prev_cs, st)
+                    if m_cs is not None:
+                        call_states[i] = m_cs
+                for cr in ("r0", "r1", "r2", "r3", "r5", "r6", "r7", "r12", "r13"):
+                    st[cr] = ("CLOBBER", f"call@0x{pc:x}")
+                if "<heap_alloc>" in (insns[i - 1][1] if i > 0 else "") or "<heap_alloc>" in (insns[i - 2][1] if i > 1 else ""):
+                    st["r4"] = ("HEAP_THIS", f"call@0x{pc:x}")
+                else:
+                    st["r4"] = ("RETVAL", f"call@0x{pc:x}")
+                i += 2 if delayed else 1
+            elif kind == "bra":
+                if delayed and i + 1 < n:
+                    exec_one(st, insns[i + 1][1], insns[i + 1][0])
+                if tgt in pc2idx and pc2idx[tgt] in idx2bb:
+                    succs.append(idx2bb[pc2idx[tgt]])
+                break
+            elif kind == "bcc":
+                if delayed and i + 1 < n:
+                    exec_one(st, insns[i + 1][1], insns[i + 1][0])
+                nxt = i + 2 if delayed else i + 1
+                if nxt in idx2bb:
+                    succs.append(idx2bb[nxt])
+                if tgt in pc2idx and pc2idx[tgt] in idx2bb:
+                    succs.append(idx2bb[pc2idx[tgt]])
+                break
+            elif kind == "jmp":
+                if delayed and i + 1 < n:
+                    exec_one(st, insns[i + 1][1], insns[i + 1][0])
+                for tg in jmp_targets.get(i, ()):
+                    if tg in idx2bb:
+                        succs.append(idx2bb[tg])
+                break
+            elif kind == "ret":
+                break
+            else:
+                exec_one(st, t, pc)
+                i += 1
+        else:
+            if e in idx2bb:
+                succs.append(idx2bb[e])
+        for sb in succs:
+            m = merge(in_bb[sb], st)
+            if m is not None:
+                in_bb[sb] = m
+                if sb not in in_wl:
+                    wl.append(sb)
+                    in_wl.add(sb)
+    return insns, call_states
+
+
+def check_text_sites(text: str, rel_path: str, site_specs, name2va: dict, name2path: dict, use_cache: dict):
+    """Check specified (reg_n, callee_name) sites in `text` against stock CFG."""
+    hm = re.search(r"@k10d (\S+) @ 0x([0-9a-f]+)", text)
+    if not hm:
+        return 0, []
+    caller_fn = hm.group(1)
+    caller_va = int(hm.group(2), 16)
+    mut_cache = {}
+    insns = None
+    call_states = None
+    checked = 0
+    bad = []
+    for reg_n, cm in sorted(site_specs):
+        if reg_n < 4 or reg_n > 7 or cm not in name2va:
+            continue
+        ai = reg_n - 4
+        cva = name2va[cm]
+        cpath = name2path.get(cm)
+        for k, (a, b, args) in enumerate(calls(text, cm)):
+            if ai >= len(args):
+                continue
+            arg = args[ai].strip()
+            m_p = BARE_PARAM_RE.fullmatch(arg)
+            if not m_p:
+                continue
+            pnum = int(m_p.group(1))
+            if param_is_mutated_before(text, pnum, a):
+                continue
+            checked += 1
+            if insns is None:
+                insns, call_states = build_cfg_and_solve(caller_va)
+            sc = stock_calls(insns, cva)
+            if k >= len(sc):
+                continue
+            ci = sc[k]
+            cst = call_states.get(ci)
+            if cst is None:
+                continue
+            val = cst.get(f"r{4+ai}")
+            if val == ("PARAM", pnum):
+                continue
+            if not callee_uses_param_non_varargs(cpath, ai + 1, use_cache):
+                continue
+            bad.append((rel_path, caller_fn, cm, k, ai, arg, val, insns[ci][0]))
+    return checked, bad
+
+
+def collect_sweep_sites(repo_root: str, name2va: dict):
+    commits = subprocess.check_output(
+        ["git", "-C", repo_root, "log", "--format=%H", "-S", "__frv_reg_unset", "--", "cpu/src"],
+        text=True,
+    ).splitlines()
+    by_file = {}
+    for c in commits:
+        diff = subprocess.check_output(
+            ["git", "-C", repo_root, "show", "-U0", "--format=", c, "--", "cpu/src"],
+            text=True,
+            errors="replace",
+        )
+        cur = None
+        minus = []
+        for l in diff.splitlines():
+            if l.startswith("+++ b/"):
+                cur = l[6:]
+                minus = []
+                continue
+            if l.startswith("-") and not l.startswith("---"):
+                minus.append(l[1:])
+                continue
+            if l.startswith("+") and not l.startswith("+++") and minus:
+                old = minus.pop(0)
+                if "__frv_reg_unset(" in old:
+                    for m in re.finditer(r"__frv_reg_unset\((\d)\)", old):
+                        reg_n = int(m.group(1))
+                        cm = None
+                        for cm_m in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", old):
+                            if cm_m.group(1) in name2va and f"__frv_reg_unset({reg_n})" in old[cm_m.end() :]:
+                                cm = cm_m.group(1)
+                        if cm and cur:
+                            by_file.setdefault(cur, set()).add((reg_n, cm))
+    return by_file
+
+
+def run_self_test(name2va, name2path):
+    specs = [(5, "map_mode_index_to_constant_103b2b3a"), (6, "map_mode_index_to_constant_103b2b3a")]
+    use_cache = {}
+    _, bad_hits = check_text_sites(
+        KNOWN_BAD_RENDER_EXPOSURE, "fixture/render_exposure_bad.c", specs, name2va, name2path, use_cache
+    )
+    _, good_hits = check_text_sites(
+        KNOWN_GOOD_RENDER_EXPOSURE, "fixture/render_exposure_good.c", specs, name2va, name2path, use_cache
+    )
+    if len(bad_hits) != 2:
+        print(f"SELF-TEST FAIL: expected 2 hits on pre-fix render_exposure_value_digits, got {len(bad_hits)}: {bad_hits}")
+        return 1
+    if len(good_hits) != 0:
+        print(f"SELF-TEST FAIL: expected 0 hits on fixed render_exposure_value_digits, got {len(good_hits)}")
+        return 1
+    print(
+        "check_reg_unset_subst --self-test: PASS "
+        "(pre-fix render_exposure_value_digits_103b27c6 fails with 2 hits [r5, r6]; fixed passes with 0)"
+    )
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=REPO_ROOT)
+    ap.add_argument("--stock", default=DEFAULT_STOCK)
+    ap.add_argument("--self-test", action="store_true")
+    args = ap.parse_args()
+
+    # Load stock binary into frdis if non-default
+    if args.stock and os.path.exists(args.stock):
+        frdis.FW = open(args.stock, "rb").read()
+
+    name2va = {}
+    name2path = {}
+    for n, va, p in K.all_entries(asm=True):
+        if K.entries(p)[0][1] == va:
+            name2va[n] = va
+            name2path[n] = p
+
+    if args.self_test:
+        sys.exit(run_self_test(name2va, name2path))
+
+    by_file = collect_sweep_sites(args.repo, name2va)
+    use_cache = {}
+    total_checked = 0
+    all_bad = []
+    for rel, specs in sorted(by_file.items()):
+        full = os.path.join(args.repo, rel)
+        if not os.path.exists(full):
+            continue
+        text = open(full, "r", errors="replace").read()
+        chk, bad = check_text_sites(text, rel, specs, name2va, name2path, use_cache)
+        total_checked += chk
+        all_bad.extend(bad)
+
+    nfiles = len({b[0] for b in all_bad})
+    print(
+        f"check_reg_unset_subst: {total_checked} sweep-substituted param_K arg(s) across "
+        f"{len(by_file)} file(s), {len(all_bad)} violation(s) in {nfiles} file(s)"
+    )
+    for rel, caller_fn, cm, k, ai, arg, val, cpc in all_bad:
+        print(f"  FAIL {rel}: {cm}()#{k} arg{ai+1}={arg} @0x{cpc:x} stock={val}")
+    sys.exit(1 if all_bad else 0)
+
+
+if __name__ == "__main__":
+    main()
