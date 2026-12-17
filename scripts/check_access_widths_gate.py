@@ -32,6 +32,17 @@ and exact symbol sizes via nm -S, with basic-block-local imm + rel offset tracki
      stock load/store instruction widths (prevents GCC -Os narrowing 32->16 or 16->8 on
      non-volatile SDHC register pointers like layout_ready_chk2,
      set_high_byte_of_struct_field, check_bit_8_of_nested_pointer).
+  9. [BINARY_ROM_ABS_WIDER_LD] No non-RTOS function may emit a wider load on a ROM
+     absolute address (0x10000000..0x11000000) than stock (with r14-spill tracking,
+     catching uint32_t declarations of 16-bit/8-bit ROM constants like
+     draw_viewfinder_crosshair _DAT_10567626/_DAT_10567628 and send_buffer_in_chunks
+     uRam105a72fe).
+ 10. [BINARY_MISALIGNED_ABS_ACCESS] No non-RTOS function may emit a misaligned
+     absolute load/store (addr % width != 0) on FR30 (where hardware silently masks
+     low address bits — e.g. draw_viewfinder_crosshair @0x10567626,
+     quantize_exposure_value @0x105a47fa..480e, send_buffer_in_chunks @0x105a72fe).
+ 11. [SOURCE_MISALIGNED_SCALAR_EXTERN] No value-accessed scalar extern in globals.h
+     (DAT_/_DAT_/uRam/iRam/sRam/bRam/cRam) may have addr % sizeof(type) != 0.
 
 Exit 0 on PASS, 1 on any violation or missing required input.
 """
@@ -59,6 +70,8 @@ ST_IDX = re.compile(r"^(st|sth|stb)\s+(r\d+),@\(r13,(r\d+)\)$")
 LD_REG = re.compile(r"^(ld|lduh|ldub)\s+@(r\d+),(r\d+)$")
 ST_REG = re.compile(r"^(st|sth|stb)\s+(r\d+),@(r\d+)$")
 DMOV = re.compile(r"^(dmov|dmovh|dmovb)\s+(?:@(0x[0-9a-fA-F]+),r13|r13,@(0x[0-9a-fA-F]+))$")
+ST_R14 = re.compile(r"^st\s+(r\d+),@\(r14,(-?\d+)\)$")
+LD_R14 = re.compile(r"^ld\s+@\(r14,(-?\d+)\),(r\d+)$")
 STB_R14_R4 = re.compile(r"^stb\s+r4,@\(r14,(-?\d+)\)$")
 STH_R14_R4 = re.compile(r"^sth\s+r4,@\(r14,(-?\d+)\)$")
 R14_ARG = re.compile(r"^(?:addn|add|mov)\s+r14,(r[4567])$")
@@ -136,66 +149,36 @@ def scan_widths(buf: bytes, va: int):
         pc += step
 
     val = {}
+    spills = {}
     out = collections.defaultdict(set)
-    in_delay = False
+    post_delay_action = None  # 'clear' | 'clobber_call' | None
     for cur_pc, t in insns:
-        if cur_pc in targets and not in_delay:
+        if cur_pc in targets and post_delay_action is None:
             val.clear()
         op = t.split()[0].split(":")[0]
         is_delayed = ":d" in t.split()[0]
         if op == "call":
-            if not is_delayed:
+            if is_delayed:
+                post_delay_action = "clobber_call"
+            else:
                 for r in ("r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r12", "r13"):
                     val.pop(r, None)
-            in_delay = is_delayed
             continue
-        if in_delay:
-            in_delay = False
         if op in (
             "bra", "beq", "bne", "bc", "bnc", "bn", "bp", "bv", "bnv",
             "blt", "bge", "ble", "bgt", "bls", "bhi", "jmp", "ret", "reti",
         ):
-            in_delay = is_delayed
-            if op in ("bra", "jmp", "ret", "reti") and not is_delayed:
-                val.clear()
-            continue
-        m = LDI.match(t)
-        if m:
-            val[m.group(2)] = ("imm", int(m.group(1), 0))
-            continue
-        m = MOV.match(t)
-        if m:
-            s, d = m.group(1), m.group(2)
-            val[d] = val[s] if s in val else ("rel", s, 0)
-            continue
-        m = ADD_IMM.match(t)
-        if m:
-            k, r = int(m.group(1), 0), m.group(2)
-            if r in val:
-                val[r] = (
-                    ("imm", (val[r][1] + k) & 0xFFFFFFFF)
-                    if val[r][0] == "imm"
-                    else ("rel", val[r][1], val[r][2] + k)
-                )
-            elif r not in ("r14", "r15"):
-                val[r] = ("rel", r, k)
-            continue
-        m = ADD_REG.match(t)
-        if m:
-            s, d = m.group(1), m.group(2)
-            vs, vd = val.get(s), val.get(d)
-            if vd and vd[0] == "imm" and (not vs or vs[0] == "rel") and s not in ("r14", "r15"):
-                val[d] = ("rel", vs[1] if vs else s, (vs[2] if vs else 0) + vd[1])
-            elif vs and vs[0] == "imm" and (not vd or vd[0] == "rel") and d not in ("r14", "r15"):
-                val[d] = ("rel", vd[1] if vd else d, (vd[2] if vd else 0) + vs[1])
-            else:
-                val.pop(d, None)
+            if op in ("bra", "jmp", "ret", "reti"):
+                if is_delayed:
+                    post_delay_action = "clear"
+                else:
+                    val.clear()
             continue
 
         def record(d_dir, w, base, idx_imm=None):
-            if base in ("r14", "r15"):
-                return
             vb = val.get(base)
+            if base == "r15" or (base == "r14" and not (vb and vb[0] == "imm")):
+                return
             if idx_imm is not None:
                 if vb and vb[0] == "imm" and vb[1] >= 0x1000:
                     out[(d_dir, ("abs", (vb[1] + idx_imm) & 0xFFFFFFFF))].add(w)
@@ -209,39 +192,74 @@ def scan_widths(buf: bytes, va: int):
                 elif vb and vb[0] == "rel" and vb[1] not in ("r14", "r15") and vb[2] > 0:
                     out[(d_dir, ("off", vb[2]))].add(w)
 
-        m = LD_IDX.match(t)
+        m = ST_R14.match(t)
         if m:
+            r, off = m.group(1), int(m.group(2))
+            if r in val and val[r][0] == "imm":
+                spills[off] = val[r]
+            else:
+                spills.pop(off, None)
+        elif (m := LD_R14.match(t)):
+            off, r = int(m.group(1)), m.group(2)
+            if off in spills:
+                val[r] = spills[off]
+            else:
+                val.pop(r, None)
+        elif (m := LDI.match(t)):
+            val[m.group(2)] = ("imm", int(m.group(1), 0))
+        elif (m := MOV.match(t)):
+            s, d = m.group(1), m.group(2)
+            val[d] = val[s] if s in val else ("rel", s, 0)
+        elif (m := ADD_IMM.match(t)):
+            k, r = int(m.group(1), 0), m.group(2)
+            if r in val:
+                val[r] = (
+                    ("imm", (val[r][1] + k) & 0xFFFFFFFF)
+                    if val[r][0] == "imm"
+                    else ("rel", val[r][1], val[r][2] + k)
+                )
+            elif r not in ("r14", "r15"):
+                val[r] = ("rel", r, k)
+        elif (m := ADD_REG.match(t)):
+            s, d = m.group(1), m.group(2)
+            vs, vd = val.get(s), val.get(d)
+            if vd and vd[0] == "imm" and (not vs or vs[0] == "rel") and s not in ("r14", "r15"):
+                val[d] = ("rel", vs[1] if vs else s, (vs[2] if vs else 0) + vd[1])
+            elif vs and vs[0] == "imm" and (not vd or vd[0] == "rel") and d not in ("r14", "r15"):
+                val[d] = ("rel", vd[1] if vd else d, (vd[2] if vd else 0) + vs[1])
+            else:
+                val.pop(d, None)
+        elif (m := LD_IDX.match(t)):
             v13 = val.get("r13")
             if v13 and v13[0] == "imm":
                 record("ld", W[m.group(1)], m.group(2), v13[1])
             val.pop(m.group(3), None)
-            continue
-        m = ST_IDX.match(t)
-        if m:
+        elif (m := ST_IDX.match(t)):
             v13 = val.get("r13")
             if v13 and v13[0] == "imm":
                 record("st", W[m.group(1)], m.group(3), v13[1])
-            continue
-        m = LD_REG.match(t)
-        if m:
+        elif (m := LD_REG.match(t)):
             record("ld", W[m.group(1)], m.group(2), None)
             val.pop(m.group(3), None)
-            continue
-        m = ST_REG.match(t)
-        if m:
+        elif (m := ST_REG.match(t)):
             record("st", W[m.group(1)], m.group(3), None)
-            continue
-        m = DMOV.match(t)
-        if m:
+        elif (m := DMOV.match(t)):
             w = W[m.group(1)]
             if m.group(2):
                 out[("ld", ("abs", int(m.group(2), 16)))].add(w)
                 val.pop("r13", None)
             else:
                 out[("st", ("abs", int(m.group(3), 16)))].add(w)
-            continue
-        if "," in t:
+        elif "," in t:
             val.pop(t.rsplit(",", 1)[1].strip(), None)
+
+        if post_delay_action == "clear":
+            val.clear()
+            post_delay_action = None
+        elif post_delay_action == "clobber_call":
+            for r in ("r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r12", "r13"):
+                val.pop(r, None)
+            post_delay_action = None
     has_lsl16 = any("lsl #16," in t for _, t in insns)
     has_r14_arg = any(R14_ARG.match(t) for _, t in insns)
     writes_0300 = any(
@@ -282,9 +300,56 @@ def check_source_split_fields(root: str):
     narrow_fns = set()
     if os.path.isfile(funcs_h):
         narrow_fns = set(NARROW_RET_DECL.findall(open(funcs_h, errors="replace").read()))
+    globals_h = os.path.join(root, "cpu", "include", "globals.h")
+    misaligned_externs = {}
+    if os.path.isfile(globals_h):
+        type_sz = {
+            "uint32_t": 4, "int32_t": 4, "uint": 4, "int": 4,
+            "unsigned int": 4, "long": 4, "unsigned long": 4, "float": 4,
+            "undefined4": 4, "dword": 4,
+            "uint16_t": 2, "int16_t": 2, "ushort": 2, "short": 2,
+            "unsigned short": 2, "undefined2": 2, "word": 2,
+        }
+        ext_re = re.compile(
+            r"^\s*extern\s+(?:volatile\s+)?(?:const\s+)?"
+            r"(uint32_t|int32_t|uint16_t|int16_t|unsigned\s+int|unsigned\s+short|unsigned\s+long|"
+            r"uint|int|ushort|short|long|float|undefined4|undefined2|dword|word)\s+"
+            r"((?:_?DAT_|[uiwscb]Ram)([0-9a-fA-F]{8}))\s*;",
+            re.M,
+        )
+        for m in ext_re.finditer(open(globals_h, errors="replace").read()):
+            ty = " ".join(m.group(1).split())
+            sym = m.group(2)
+            addr = int(m.group(3), 16)
+            sz = type_sz.get(ty, 0)
+            if sz > 1 and (addr % sz) != 0:
+                misaligned_externs[sym] = (ty, addr, sz)
+    mis_pat = (
+        re.compile(r"(?<![&\w])(" + "|".join(re.escape(k) for k in sorted(misaligned_externs)) + r")\b")
+        if misaligned_externs
+        else None
+    )
     for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
         t = open(p, errors="replace").read()
         rel = os.path.relpath(p, root)
+        if mis_pat:
+            # Strip comments so docstring mentions don't trigger
+            t_noc = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+            t_noc = re.sub(r"//[^\n]*", "", t_noc)
+            seen_mis = set()
+            for m in mis_pat.finditer(t_noc):
+                sym = m.group(1)
+                if sym in seen_mis:
+                    continue
+                seen_mis.add(sym)
+                ty, addr, sz = misaligned_externs[sym]
+                errs.append(
+                    (
+                        "SOURCE_MISALIGNED_SCALAR_EXTERN",
+                        rel,
+                        f"value access to misaligned `{ty} {sym}` (0x{addr:08x} % {sz} = {addr % sz} != 0)",
+                    )
+                )
         if "<< 16) | (uint16_t)" in t:
             errs.append(
                 (
@@ -392,13 +457,27 @@ def check_binary(root: str, elf_path: str, stock_path: str, nm_bin: str):
                     for b in range(w):
                         (s_written if d == "st" else s_read).add(key[1] + b)
 
+        # (10) Misaligned absolute load/store in candidate (FR30 hardware silently masks low bits)
+        for (d, key), cws in sorted(cw.items()):
+            if key[0] == "abs":
+                addr = key[1]
+                for w in sorted(cws):
+                    if w > 1 and (addr % w) != 0:
+                        errs.append(
+                            (
+                                "BINARY_MISALIGNED_ABS_ACCESS",
+                                rel,
+                                f"0x{va:08x} {d} @0x{addr:08x} width={w} (addr % {w} = {addr % w} != 0)",
+                            )
+                        )
+
         for k in sorted(set(sw) & set(cw)):
             d, key = k
             sset, cset = sw[k], cw[k]
             if sset == cset:
                 continue
 
-            # (2) Non-ROM absolute addresses
+            # (2) Non-ROM absolute addresses, and (9) ROM wider loads
             if key[0] == "abs":
                 addr = key[1]
                 if not (0x10000000 <= addr < 0x11000000):
@@ -407,6 +486,14 @@ def check_binary(root: str, elf_path: str, stock_path: str, nm_bin: str):
                             "BINARY_MMIO_RAM_ABS_WIDTH",
                             rel,
                             f"0x{va:08x} {d} @0x{addr:08x} stock={sorted(sset)} cand={sorted(cset)}",
+                        )
+                    )
+                elif d == "ld" and max(cset) > max(sset):
+                    errs.append(
+                        (
+                            "BINARY_ROM_ABS_WIDER_LD",
+                            rel,
+                            f"0x{va:08x} ld @0x{addr:08x} stock={sorted(sset)} cand={sorted(cset)} (wider ROM load than stock)",
                         )
                     )
                 continue

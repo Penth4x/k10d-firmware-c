@@ -903,10 +903,10 @@ extern char DAT_10565f34;
 extern uint32_t _DAT_10565f34;
 extern uint16_t DAT_10567624;
 extern uint16_t _DAT_10567624;
-extern uint32_t DAT_10567626;
-extern uint32_t _DAT_10567626;
-extern uint32_t DAT_10567628;
-extern uint32_t _DAT_10567628;
+extern uint16_t DAT_10567626;
+extern uint16_t _DAT_10567626;
+extern uint16_t DAT_10567628;
+extern uint16_t _DAT_10567628;
 extern uint16_t DAT_1056a468;
 extern uint16_t _DAT_1056a468;
 extern char DAT_1056ad38;
@@ -7109,19 +7109,19 @@ extern uint8_t uRam1059852d;
 extern uint8_t uRam1059852e;
 extern uint8_t uRam1059852f;
 extern uint32_t uRam105a2b18;
-extern uint32_t uRam105a47f4;
-extern uint32_t uRam105a47fa;
-extern uint32_t uRam105a47fe;
-extern uint32_t uRam105a4804;
-extern uint32_t uRam105a480a;
-extern uint32_t uRam105a480e;
+extern uint16_t uRam105a47f4;
+extern uint16_t uRam105a47fa;
+extern uint16_t uRam105a47fe;
+extern uint16_t uRam105a4804;
+extern uint16_t uRam105a480a;
+extern uint16_t uRam105a480e;
 extern uint8_t uRam105a6938;
 extern uint8_t uRam105a71d8;  /* B-12 FIX (d329): byte companion-command/data const, was uint32_t -> word-read truncated */
 extern uint8_t uRam105a71e4;  /* B-12 FIX (d329): byte companion-command/data const, was uint32_t -> word-read truncated */
 extern uint8_t uRam105a71e8;  /* B-12 FIX (d329): byte companion-command/data const, was uint32_t -> word-read truncated */
 extern uint8_t uRam105a71ea;  /* B-12 FIX (d329): byte companion-command/data const, was uint32_t -> word-read truncated */
 extern uint8_t uRam105a71ec;  /* B-12 FIX (d329): byte companion-command/data const, was uint32_t -> word-read truncated */
-extern uint32_t uRam105a72fe;
+extern uint8_t uRam105a72fe;  /* Bug #19 FIX: byte companion cmd 0x61 at 0x105a72fe, stock uses ldub (was uint32_t -> misaligned ld at 0x105a72fc truncated to 0xff) */
 extern uint8_t uRam105a7814;  /* B-12 FIX (d329): byte companion-command/data const, was uint32_t -> word-read truncated */
 /* B-12 FIX (d329): byte-wide ROM const (the companion POST command, =0x04 at 0x105a7b44; the next byte
  * 0x105a7b45 is bRam105a7b45=0x05, the POST insize). Was declared uint32_t -> execute_cpucom_transaction
@@ -7240,20 +7240,20 @@ extern uint16_t uRam800102d8;
 extern uint8_t uRam800102da;
 extern uint32_t uRam80010500;
 extern uint8_t uRam80010930;
-extern uint8_t uRam80010a18;
-extern uint8_t uRam80010a20;
-extern uint8_t uRam80010a28;
-extern uint8_t uRam80010a38;
+extern uint32_t uRam80010a18;
+extern uint32_t uRam80010a20;
+extern uint32_t uRam80010a28;
+extern uint32_t uRam80010a38;
 extern uint32_t uRam80010b74;
 extern uint32_t uRam80010b98;
 extern uint32_t uRam80010b9c;
 extern uint32_t uRam80010bb8;
 extern uint16_t uRam80010c8c;
 extern uint16_t uRam80010c8e;
-extern uint8_t uRam80010c90;
-extern uint8_t uRam80010c92;
+extern uint16_t uRam80010c90;
+extern uint16_t uRam80010c92;
 extern uint16_t uRam80010c94;
-extern uint8_t uRam80010c96;
+extern uint16_t uRam80010c96;
 extern uint16_t uRam80014a0e;
 extern uint16_t uRam80014a10;
 extern uint16_t uRam80014a12;
