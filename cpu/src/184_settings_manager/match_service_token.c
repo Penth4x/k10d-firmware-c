@@ -42,8 +42,24 @@ uint32_t match_service_token(void *param_1,void *param_2,uint8_t *param_3)
   int iVar6;
   int iVar7;
   uintptr_t sp;
-  uint8_t auStack_4b [15];
+  uint8_t auStack_4b [16];
   uint8_t auStack_3c [36];
+  auStack_4b[0] = 0x66;
+  auStack_4b[1] = 0x79;
+  auStack_4b[2] = 0x6c;
+  auStack_4b[3] = 0x67;
+  auStack_4b[4] = 0x76;
+  auStack_4b[5] = 0x6d;
+  auStack_4b[6] = 0x6c;
+  auStack_4b[7] = 0x6b;
+  auStack_4b[8] = 0x7c;
+  auStack_4b[9] = 0x6e;
+  auStack_4b[10] = 0x76;
+  auStack_4b[11] = 0x64;
+  auStack_4b[12] = 0x6c;
+  auStack_4b[13] = 0x67;
+  auStack_4b[14] = 0x7c;
+  auStack_4b[15] = 0x29;
   auStack_3c[0] = 0x29;
   iVar6 = 0x11;
   do {

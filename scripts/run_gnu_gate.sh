@@ -279,14 +279,20 @@ python3 "$SCRIPT_DIR/check_set_flg_patterns.py" --self-test --stock "$STOCK" && 
 python3 "$SCRIPT_DIR/check_set_flg_patterns.py" --stock "$STOCK" | tee "$OUTDIR/check_set_flg_patterns.txt" || SETFLG_RC=$?
 echo ""
 
-echo "[39/42] Running check_narrow_struct_width.py (HARD check)..."
+echo "[39/43] Running check_narrow_struct_width.py (HARD check)..."
 NARROWST_RC=0
 python3 "$SCRIPT_DIR/check_narrow_struct_width.py" --self-test --stock "$STOCK" && \
 python3 "$SCRIPT_DIR/check_narrow_struct_width.py" --stock "$STOCK" | tee "$OUTDIR/check_narrow_struct_width.txt" || NARROWST_RC=$?
 echo ""
 
+echo "[40/43] Running check_dropped_stack_init.py (HARD check)..."
+STKINIT_RC=0
+python3 "$SCRIPT_DIR/check_dropped_stack_init.py" --self-test --stock "$STOCK" && \
+python3 "$SCRIPT_DIR/check_dropped_stack_init.py" --stock "$STOCK" | tee "$OUTDIR/check_dropped_stack_init.txt" || STKINIT_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
-echo "[40/42] Running 300M-insn full-mode boot..."
+echo "[41/43] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -298,7 +304,7 @@ echo "  Trace: $TRACESIZE bytes"
 echo ""
 
 # Step 7: BADPC scan
-echo "[41/42] Scanning for BADPC..."
+echo "[42/43] Scanning for BADPC..."
 BADPC=$(grep -c "BADPC" "$OUTDIR/qemu.log" 2>/dev/null || true)
 [ -z "$BADPC" ] && BADPC=0
 echo "  BADPC count: $BADPC"
@@ -509,6 +515,10 @@ if [ "$SETFLG_RC" -ne 0 ]; then
 fi
 if [ "$NARROWST_RC" -ne 0 ]; then
     echo "  FAIL: check_narrow_struct_width.py reported 32-bit values truncated via narrow struct fields (rc=$NARROWST_RC)"
+    GATE_FAIL=1
+fi
+if [ "$STKINIT_RC" -ne 0 ]; then
+    echo "  FAIL: check_dropped_stack_init.py reported unwritten stack arrays initialized in stock (rc=$STKINIT_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
