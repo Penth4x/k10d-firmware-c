@@ -1,0 +1,9 @@
+# Batch 8b: Secret XOR-0x29 MODSET token [LENS_CPU_FIRMUP] -> opens ===LENS CPU F/W UPDATE=== (294_runtime_lib_fatfs_lens_update)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:LENS_CPU_FIRMUP
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=40000000~45000000:key=down;
+insns=30000000~35000000:pause;
+insns=20000000~25000000:exit;

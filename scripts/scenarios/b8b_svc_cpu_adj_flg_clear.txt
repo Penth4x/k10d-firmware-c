@@ -1,0 +1,8 @@
+# Batch 8b: Exclusive MODSET [CPU_ADJ_FLG_CLEAR] -> calls initialize_twai_flag_object!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:CPU_ADJ_FLG_CLEAR
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=40000000~45000000:pause;
+insns=30000000~35000000:exit;

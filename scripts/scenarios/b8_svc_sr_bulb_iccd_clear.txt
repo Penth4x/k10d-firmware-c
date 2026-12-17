@@ -1,0 +1,8 @@
+# Batch 8: MODSET [ICCD_PINT_OFF_CLEAR|SR_BULB] -> exercises init_card_service_params + SR Bulb CPUCOM 0xe=1!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:ICCD_PINT_OFF_CLEAR|SR_BULB
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=40000000~45000000:pause;
+insns=30000000~35000000:exit;

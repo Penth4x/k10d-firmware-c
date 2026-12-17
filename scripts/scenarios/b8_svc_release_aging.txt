@@ -1,0 +1,13 @@
+# Batch 8: Exclusive MODSET [RELEASE_AGING] -> opens Release Aging screen (10489b4e) + step settings!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:RELEASE_AGING
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=12000000~17000000:key=down;
+insns=12000000~17000000:key=right;
+insns=12000000~17000000:pause;
+insns=12000000~17000000:key=down;
+insns=12000000~17000000:key=right;
+insns=12000000~17000000:pause;
+insns=12000000~17000000:exit;

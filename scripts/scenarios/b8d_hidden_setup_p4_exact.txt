@@ -1,0 +1,41 @@
+# Batch 8d: ZERO-POKE HIDDEN Set-up 4/4 (cls_1059de3c/ddb0/dd24/dec8): Set-up tab bar (0x1040010) -> UP (NO down!) -> HIDDEN Set-up 4/4!
+#env FRN_SD=@modset:DEBUG_MODE EN|OPEN_DEBUG_MENU
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+# Close card door & press m to exit ura-menu 1 -> stays powered ON in live shooting mode with DEBUG_MODE EN!
+idle=10000000:key=rec2_08_08;
+idle=10000000:key=m;
+idle=20000000:pause;
+# Open Menu -> right x2 (Set-up tab bar 0x1040010!) -> UP directly wraps to HIDDEN Set-up 4/4 (cls_1059de3c_new)!
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=up;
+idle=12000000:pause;
+# Item 1 (0x10e0009 = cls_1059ddb0): down (into body) -> right -> down -> ret -> left
+idle=10000000:key=down;
+idle=10000000:pause;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=left;
+# Item 2 (0x10e000c = cls_1059dd24): down -> right -> down -> ret -> left
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=left;
+# Item 3 (0x10e000f = cls_1059dec8): down -> right -> down -> ret -> m
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:exit;

@@ -1,0 +1,13 @@
+# Batch 8c: Clean insns-only MODSET [AF_PINT_DISP] factory AF focus/pint display + half-shutter!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:AF_PINT_DISP
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=15000000~20000000:down=s;
+insns=30000000~35000000:pause;
+insns=10000000~12000000:up=s;
+insns=15000000~20000000:pause;
+insns=15000000~20000000:key=right;
+insns=15000000~20000000:pause;
+insns=15000000~20000000:exit;

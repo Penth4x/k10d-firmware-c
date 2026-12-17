@@ -1,0 +1,8 @@
+# Batch 8b: Exclusive MODSET [USR_DAT_CLEAR] -> clears user data EEPROM block!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:USR_DAT_CLEAR
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=60000000~65000000:pause;
+insns=30000000~35000000:exit;

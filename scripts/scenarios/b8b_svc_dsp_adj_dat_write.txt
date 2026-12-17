@@ -1,0 +1,8 @@
+# Batch 8b: Exclusive MODSET [DSP_ADJ_DAT_WRITE] -> exercises read_eeprom_blocks_to_heap (no KB421.ADJ -> ERROR... path)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:DSP_ADJ_DAT_WRITE
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=40000000~45000000:pause;
+insns=30000000~35000000:exit;

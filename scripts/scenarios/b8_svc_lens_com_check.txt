@@ -1,0 +1,11 @@
+# Batch 8: Exclusive MODSET [LENS_COMUNICATION_CHECK] -> opens menu_ctor_TESTMODE()!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:LENS_COMUNICATION_CHECK
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=12000000~17000000:key=down;
+insns=12000000~17000000:pause;
+insns=12000000~17000000:key=ret;
+insns=15000000~20000000:pause;
+insns=12000000~17000000:exit;

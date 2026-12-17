@@ -1,0 +1,8 @@
+# Batch 8: Exclusive MODSET [DSP_ADJ_DAT_READ] -> calls eeprom_adj_dump_0xa7, dumps KB421.ADJ to SD card!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:DSP_ADJ_DAT_READ
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=80000000~85000000:pause;
+insns=40000000~45000000:exit;

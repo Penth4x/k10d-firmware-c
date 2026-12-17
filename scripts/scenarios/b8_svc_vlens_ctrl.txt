@@ -1,0 +1,16 @@
+# Batch 8: Exclusive MODSET [VLENS_CTRL] -> opens VLENS CTRL (294_runtime_lib_fatfs_lens_update) + steps PZ/SDM controls!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:VLENS_CTRL
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=12000000~17000000:key=down;
+insns=12000000~17000000:key=right;
+insns=12000000~17000000:pause;
+insns=12000000~17000000:key=down;
+insns=12000000~17000000:key=right;
+insns=12000000~17000000:pause;
+insns=12000000~17000000:key=up;
+insns=12000000~17000000:key=left;
+insns=12000000~17000000:pause;
+insns=12000000~17000000:exit;

@@ -1,0 +1,9 @@
+# Batch 8: Exclusive MODSET [DSP_ROM_STORE] -> dumps KB421DSP.BIN to SD card!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:DSP_ROM_STORE
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=100000000~105000000:pause;
+insns=100000000~105000000:pause;
+insns=40000000~45000000:exit;
