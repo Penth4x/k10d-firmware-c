@@ -1,0 +1,12 @@
+# Batch 53: AUTORUN.421 Group 21 139_cpucom_dispatch commands (1..16)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@autorun_b53_g21_lo
+#env FRN_POKE=8001e2f0:5aa5a55a
+#env FRN_POKE_SZ=4
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=100000
+#env FRN_POKE_PERIOD=200000
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=20000000~22000000:key=ret;
+insns=15000000~16000000:exit;
