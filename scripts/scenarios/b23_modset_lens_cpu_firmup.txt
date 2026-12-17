@@ -1,0 +1,15 @@
+# Batch 23: Zero-poke card-door MODSET [LENS_CPU_FIRMUP] (hidden XOR-0x29 token!) -> cls_105b3370 lens firmware update screen!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:LENS_CPU_FIRMUP
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+insns=20000000~22000000:pause;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=right;
+insns=15000000~16000000:key=ret;
+insns=25000000~26000000:pause;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:exit;

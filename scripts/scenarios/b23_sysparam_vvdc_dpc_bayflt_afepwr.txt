@@ -1,0 +1,38 @@
+# Batch 23: Persistent DEBUG_MODE + SYSPARAM.TXT (@sysparam_extra_flags: VVDC/DISABLEDPC/DISABLEBAYFLT/AFEPOWERCTRL) + early key=r shoot!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@sysparam_extra_flags
+#env FRN_POKE=8001e2fc:5aa5a55a
+#env FRN_POKE_SZ=4
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=100000
+#env FRN_POKE_PERIOD=8000
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=5000000:pause;
+idle=5000000:key=r;
+idle=10000000:down=s;
+insns=20000000~22000000:down=spc;
+insns=12000000~14000000:up=spc;
+insns=12000000~14000000:up=s;
+insns=180000000~190000000:pause;
+idle=25000000:exit;

@@ -1,0 +1,10 @@
+# Batch 23: Zero-poke card-door MODSET [CPU_ROM_STORE] -> dumps companion CPU ROM KB421CPU.BIN to SD card!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:CPU_ROM_STORE
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=120000000~130000000:pause;
+idle=20000000:pause;
+idle=10000000:key=rec2_08_08;
+insns=20000000~22000000:pause;
+insns=15000000~16000000:exit;

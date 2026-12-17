@@ -1,0 +1,12 @@
+# Batch 23: Zero-poke card-door MODSET [SW_DEBUG_MENU EN] + [SI_ALL_ON] -> XOR-0x29 SW_DEBUG_MENU + CPUCOM SI LEDs ON!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:SW_DEBUG_MENU EN|SI_ALL_ON
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+insns=25000000~26000000:pause;
+insns=15000000~16000000:key=m;
+insns=20000000~22000000:pause;
+insns=15000000~16000000:exit;
