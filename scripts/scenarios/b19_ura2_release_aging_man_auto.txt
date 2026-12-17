@@ -1,0 +1,30 @@
+# Batch 19: Zero-poke ura-menu 2 -> RELEASE AGING <MAN>/<AUTO> (row 3)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=15000000:pause;
+# down x7 -> ura-menu 2 row 3 (RELEASE AGING <MAN>)
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+# Toggle <MAN> -> <AUTO> (right), then <AUTO> -> <MAN> (left), then enter <MAN> (ret) + shutter!
+insns=15000000~16000000:key=right;
+insns=15000000~16000000:pause;
+insns=15000000~16000000:key=left;
+insns=15000000~16000000:key=ret;
+insns=30000000~32000000:pause;
+insns=15000000~16000000:down=s;
+insns=15000000~16000000:down=spc;
+insns=10000000~12000000:up=spc;
+insns=10000000~12000000:up=s;
+insns=40000000~45000000:pause;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:exit;

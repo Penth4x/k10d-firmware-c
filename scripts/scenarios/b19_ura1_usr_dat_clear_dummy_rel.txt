@@ -1,0 +1,27 @@
+# Batch 19: Zero-poke ura-menu 1 -> USR DAT CLEAR (row 6) + DUMMY RELEASE (row 7)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=15000000:pause;
+# row 2 -> down x4 = row 6 (USR DAT CLEAR) -> ret!
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=ret;
+insns=35000000~38000000:pause;
+# row 7: DUMMY RELEASE -> ret + exercise shutter in dummy release!
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=ret;
+insns=30000000~32000000:pause;
+insns=15000000~16000000:down=s;
+insns=15000000~16000000:down=spc;
+insns=10000000~12000000:up=spc;
+insns=10000000~12000000:up=s;
+insns=35000000~38000000:pause;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:exit;

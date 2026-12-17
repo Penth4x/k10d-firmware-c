@@ -1,0 +1,36 @@
+# Batch 19: Zero-poke DEBUG_MODE -> Set-up 4/4 TEST MODE -> AF TEST + STRINGS DISP TEST!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:DEBUG_MODE EN|OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=10000000:key=m;
+idle=20000000:pause;
+# MENU -> Set-up (right x2) -> up x3 (TEST MODE -> AF TEST!)
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=up;
+idle=10000000:key=up;
+# up x2 from Set-up 1/4 wraps to Set-up 4/4 row 1 (AF TEST) or row 2 (STRINGS DISP TEST)!
+# Let us enter AF TEST (up x3 -> down -> right) then STRINGS DISP TEST (down -> right)
+idle=10000000:key=up;
+idle=10000000:key=down;
+idle=10000000:key=right;
+insns=25000000~26000000:pause;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=right;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=m;
+# Now row 2: STRINGS DISP TEST!
+idle=10000000:key=down;
+idle=10000000:key=right;
+insns=25000000~26000000:pause;
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=right;
+insns=15000000~16000000:key=dot;
+insns=15000000~16000000:key=dot;
+insns=15000000~16000000:key=m;
+idle=15000000:exit;

@@ -1,0 +1,21 @@
+# Batch 19: Zero-poke ura-menu 3 -> DSP ROM SAVE to FILE (row 6 -> C:\KB421DSP.BIN)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=15000000:pause;
+# up x7 -> ura-menu 3 row 6 (DSP ROM SAVE to FILE) -> ret!
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=ret;
+insns=80000000~85000000:pause;
+insns=15000000~16000000:key=ret;
+insns=20000000~22000000:exit;
