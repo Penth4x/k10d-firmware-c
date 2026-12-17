@@ -54,7 +54,9 @@ uint32_t initialize_camera_state_object(void *param_1)
     int iStack_58;
     int iStack_54;
     int iStack_50;
-  } _cfg_84;
+  
+  uint8_t tail_[4];
+} _cfg_84;
   int *piVar1;
   int *piVar2;
   int *piVar3;

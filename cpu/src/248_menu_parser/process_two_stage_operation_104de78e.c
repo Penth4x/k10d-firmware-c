@@ -26,7 +26,9 @@ uint32_t process_two_stage_operation_104de78e(uint32_t param_1,int *param_2,void
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
     cls_105bb0b8 cStack_48;  /* +0x00 */
     cls_105bb0b8 cStack_28;  /* +0x20 */
-  } _cfg_48;
+  
+  uint8_t tail_[28];
+} _cfg_48;
   
   cls_105bb0b8_new(&_cfg_48.cStack_48);
   pcVar1 = (char *)copy_bytes_to_sram_buffer(param_3);

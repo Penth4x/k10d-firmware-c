@@ -50,7 +50,9 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
     uint16_t uStack_24;
     uint16_t uStack_22;
     uint16_t uStack_20;
-  } _cfg_50;
+  
+  uint8_t tail_[2];
+} _cfg_50;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
   iVar1 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar1 != 0) {

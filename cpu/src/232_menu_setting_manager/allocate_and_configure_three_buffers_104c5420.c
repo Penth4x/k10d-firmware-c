@@ -19,7 +19,9 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_24;
+  
+  uint8_t tail_[2];
+} _cfg_24;
   uint32_t uVar1;
   cls_105b934c *pcVar2;
   cls_105b9458 *pcVar3;
@@ -53,7 +55,9 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
     uint32_t uStack_238;       /* +0x3c .. +0x3f (SP-0x238) */
     uint32_t uStack_234;       /* +0x40 .. +0x43 (SP-0x234) */
     uint32_t auStack_230 [122];/* +0x44 .. +0x22b (SP-0x230) */
-  } _cfg_274;
+  
+  uint8_t tail_[8];
+} _cfg_274;
   uint32_t auStack_48 [2];
   struct {   /* stock frame layout: the callee reads past auStack_40 */
     uint32_t auStack_40[4];
@@ -62,7 +66,9 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
     uint16_t uStack_2c;
     uint16_t uStack_2a;
     uint16_t uStack_28;
-  } _cfg_40;
+  
+  uint8_t tail_[2];
+} _cfg_40;
   puVar17 = (uint *)auStack_308;
   uVar12 = FUN_104c285c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
   uVar13 = FUN_104c286c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));

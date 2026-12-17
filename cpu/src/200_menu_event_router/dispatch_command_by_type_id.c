@@ -46,7 +46,9 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     byte bStack_ad;
     byte bStack_ac;
     byte bStack_ab;
-  } _cfg_b2;
+  
+  uint8_t tail_[4];
+} _cfg_b2;
   uint8_t uVar1;
   byte bVar2;
   byte bVar3;
@@ -96,7 +98,9 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uint8_t uStack_b5;
     uint8_t uStack_b4;
     uint8_t uStack_b3;
-  } _cfg_d2;
+  
+  uint8_t tail_[1];
+} _cfg_d2;
   struct {   /* stock frame layout: the callee reads past auStack_aa */
     uint8_t pad_lead[2];
     uint8_t auStack_aa[4];
@@ -104,7 +108,9 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uint8_t auStack_a2[16];
     uint8_t uStack_92;
     uint8_t uStack_91;
-  } _cfg_aa;
+  
+  uint8_t tail_[28];
+} _cfg_aa;
   byte abStack_90 [28];
   
   puVar18 = auStack_140;

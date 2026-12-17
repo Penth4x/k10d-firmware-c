@@ -65,7 +65,9 @@ void compute_exposure_adjustment(int param_1)
     uint16_t uStack_18;
     uint16_t uStack_16;
     uint16_t uStack_14;
-  } _cfg_48;
+  
+  uint8_t tail_[5];
+} _cfg_48;
   uint8_t uStack_d;
   uint16_t auStack_c[2];
   

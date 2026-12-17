@@ -34,7 +34,9 @@ void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t para
     uint16_t uStack_24;  /* +0x04 */
     uint16_t uStack_22;  /* +0x06 */
     uint16_t uStack_20;  /* +0x08 */
-  } _cfg_28;
+  
+  uint8_t tail_[4];
+} _cfg_28;
   _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
   _cfg_1c.puStack_18 = &_cfg_28.uStack_28;
   _cfg_28.uStack_20 = param_5;

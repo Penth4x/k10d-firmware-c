@@ -29,7 +29,9 @@ int process_lens_data_transfer(void *param_1)
     int iStack_18;  /* +0x14 */
     uint8_t _pad_18[4];  /* +0x18 */
     int iStack_10;  /* +0x1c */
-  } _cfg_2c;
+  
+  uint8_t tail_[4];
+} _cfg_2c;
   int iVar1;
   int iVar2;
   uint uVar3;

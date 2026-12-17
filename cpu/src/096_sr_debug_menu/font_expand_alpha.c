@@ -51,7 +51,9 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
     uint32_t uStack_94;  /* +0x28 */
     uint32_t uStack_90;  /* +0x2c */
     uint16_t uStack_8c;  /* +0x30 */
-  } _cfg_bc;
+  
+  uint8_t tail_[4];
+} _cfg_bc;
   struct {   /* stock frame layout: the callee reads past iStack_88 */
     int iStack_88;
     uint32_t * puStack_84;
@@ -98,7 +100,9 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
     uint32_t uStack_18;  /* +0x70 */
     uint32_t uStack_14;  /* +0x74 */
     uint32_t uStack_10;  /* +0x78 */
-  } _cfg_88;
+  
+  uint8_t tail_[4];
+} _cfg_88;
   uint32_t uStack_c;
   
   uVar2 = (int)(((uint)(param_3 >> 1) >> 0x1e) + param_3) >> 2;

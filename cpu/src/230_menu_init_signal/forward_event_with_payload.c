@@ -24,7 +24,9 @@ forward_event_with_payload(int param_1,void *param_2,uint16_t param_3,uint16_t p
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_14;
+  
+  uint8_t tail_[2];
+} _cfg_14;
   uintptr_t sp;
   _cfg_14.uStack_c = param_5;
   _cfg_14.pvStack_14 = param_2;

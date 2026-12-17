@@ -37,7 +37,9 @@ int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
     void *pvStack_70;  /* +0x00 */
     uint uStack_6c;  /* +0x04 */
     uint uStack_68;  /* +0x08 */
-  } _cfg_70;
+  
+  uint8_t tail_[8];
+} _cfg_70;
   struct {   /* stock frame layout: the callee reads past auStack_64 */
     uint auStack_64[2];
     void * pvStack_5c;
@@ -49,7 +51,9 @@ int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
     void *pvStack_40;  /* +0x24 */
     uint uStack_3c;  /* +0x28 */
     uint uStack_38;  /* +0x2c */
-  } _cfg_64;
+  
+  uint8_t tail_[4];
+} _cfg_64;
   piVar6 = (int *)auStack_78;
   puVar5 = auStack_78;
   _cfg_64.uStack_44 = *(uint *)((int)param_1 + 0x10);

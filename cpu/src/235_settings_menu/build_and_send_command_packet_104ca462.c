@@ -19,7 +19,9 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_24;
+  
+  uint8_t tail_[2];
+} _cfg_24;
   byte bVar1;
   byte bVar2;
   uint32_t *puVar3;
@@ -39,7 +41,9 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     uint16_t uStack_2c;
     uint16_t uStack_2a;
     uint16_t uStack_28;
-  } _cfg_40;
+  
+  uint8_t tail_[2];
+} _cfg_40;
   uint16_t uVar5;
   uint16_t extraout_r4;
   

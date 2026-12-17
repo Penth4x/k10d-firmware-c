@@ -25,7 +25,9 @@ char acquire_sem_and_invoke_virtual(int param_1,uint32_t *param_2,uint32_t *para
     uint32_t uStack_1c;
     uint32_t uStack_18;
     char cStack_14;
-  } _cfg_20;
+  
+  uint8_t tail_[7];
+} _cfg_20;
   int iVar1;
   int *piVar2;
   char cVar3;

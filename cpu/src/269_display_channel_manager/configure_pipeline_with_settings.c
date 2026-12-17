@@ -52,7 +52,9 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
     uint32_t uStack_1c;  /* +0x50 */
     uint32_t uStack_18;  /* +0x54 */
     void *puStack_14;  /* +0x58 */
-  } _cfg_6c;
+  
+  uint8_t tail_[3];
+} _cfg_6c;
   struct {
     uint8_t uStack_d;
     uint16_t uStack_c;

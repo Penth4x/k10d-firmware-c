@@ -52,7 +52,9 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
   struct {   /* stock frame layout: SP-0x27c .. SP-0x60 (0x21c bytes) */
     cls_105b9458 cStack_27c;  /* +0x00 */
     uint32_t auStack_68[2];  /* +0x214 */
-  } _cfg_27c;
+  
+  uint8_t tail_[16];
+} _cfg_27c;
   struct {   /* stock frame layout: SP-0x60 .. SP-0x46 (0x1a bytes) */
     uint32_t auStack_60[4];
     uint16_t uStack_50;
@@ -60,7 +62,9 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     uint16_t uStack_4c;
     uint16_t uStack_4a;
     uint16_t uStack_48;
-  } _cfg_60;
+  
+  uint8_t tail_[2];
+} _cfg_60;
   struct {   /* stock frame layout: SP-0x44 .. SP-0x2a (0x1a bytes) */
     uint32_t auStack_44[4];
     uint16_t uStack_34;
@@ -68,7 +72,9 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     uint16_t uStack_30;
     uint16_t uStack_2e;
     uint16_t uStack_2c;
-  } _cfg_44;
+  
+  uint8_t tail_[2];
+} _cfg_44;
   uint32_t auStack_28 [2];
   struct {   /* stock frame layout: SP-0x20 .. SP-0x8 (0x18 bytes) */
     int iStack_20;  /* +0x00 */

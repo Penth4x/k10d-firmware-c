@@ -39,7 +39,9 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
   struct {   /* stock frame layout: SP-0x264 .. SP-0x48 (0x21c bytes) */
     cls_105b9458 cStack_264;  /* +0x00 */
     uint32_t auStack_50[2];  /* +0x214 */
-  } _cfg_264;
+  
+  uint8_t tail_[16];
+} _cfg_264;
   struct {   /* stock frame layout: the callee reads past auStack_48 */
     uint32_t auStack_48[4];
     uint16_t uStack_38;
@@ -54,7 +56,9 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
     uint16_t uStack_18;
     uint16_t uStack_16;
     uint16_t uStack_14;
-  } _cfg_48;
+  
+  uint8_t tail_[10];
+} _cfg_48;
   
   
   puVar12_h = (uint16_t *)auStack_2c0;

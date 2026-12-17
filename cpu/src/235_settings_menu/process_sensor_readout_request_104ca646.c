@@ -32,7 +32,9 @@ int process_sensor_readout_request_104ca646(int param_1,void *param_2,int param_
     uint16_t uStack_34;  /* +0x24 */
     uint16_t uStack_32;  /* +0x26 */
     uint16_t uStack_30;  /* +0x28 */
-  } _cfg_58;
+  
+  uint8_t tail_[16];
+} _cfg_58;
   struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes; includes auStack_14 + local_10) */
     uint32_t auStack_2c[4];
     uint16_t uStack_1c;

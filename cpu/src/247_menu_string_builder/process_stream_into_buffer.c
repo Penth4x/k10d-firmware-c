@@ -33,7 +33,9 @@ uint32_t process_stream_into_buffer(uint32_t param_1,int *param_2,uint32_t param
     cls_105bb0b8 cStack_6c;  /* +0x20 */
     cls_105bb0b8 cStack_4c;  /* +0x40 */
     cls_105bb0b8 cStack_2c;  /* +0x60 */
-  } _cfg_8c;
+  
+  uint8_t tail_[28];
+} _cfg_8c;
   uint uStack_c;
   cls_105bb0b8 cStack_4c;
   

@@ -42,7 +42,9 @@ void init_object_and_wait_for_idle(int param_1)
     uint16_t uStack_3e;
     uint16_t uStack_3c;
     uint32_t uStack_38;
-  } _cfg_50;
+  
+  uint8_t tail_[4];
+} _cfg_50;
   int iVar1;
   uint32_t *puVar2;
   int iVar3;
@@ -54,7 +56,9 @@ void init_object_and_wait_for_idle(int param_1)
     uint32_t uStack_30;
     uint32_t uStack_2c;
     uint32_t uStack_28;
-  } _cfg_34;
+  
+  uint8_t tail_[4];
+} _cfg_34;
   iVar4 = 2;
   iVar3 = 0;
   do {

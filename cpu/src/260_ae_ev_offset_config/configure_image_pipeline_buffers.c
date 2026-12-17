@@ -53,7 +53,9 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     ushort uStack_148;  /* +0x14 */
     uint16_t uStack_146;  /* +0x16 */
     uint16_t uStack_144;  /* +0x18 */
-  } _cfg_15c;
+  
+  uint8_t tail_[4];
+} _cfg_15c;
   struct {   /* stock frame layout: SP-0x140 .. SP-0x126 (0x1a bytes) */
     uint32_t uStack_140;  /* +0x00 */
     void *pvStack_13c;  /* +0x04 */
@@ -64,7 +66,9 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     ushort uStack_12c;  /* +0x14 */
     uint16_t uStack_12a;  /* +0x16 */
     uint16_t uStack_128;  /* +0x18 */
-  } _cfg_140;
+  
+  uint8_t tail_[4];
+} _cfg_140;
   struct {   /* stock frame layout: the callee reads past iStack_124 */
     int iStack_124;
     uint32_t ** ppuStack_120;
@@ -89,14 +93,18 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     uint16_t uStack_e4;  /* +0x40 */
     uint16_t uStack_e2;  /* +0x42 */
     uint16_t uStack_e0;  /* +0x44 */
-  } _cfg_124;
+  
+  uint8_t tail_[4];
+} _cfg_124;
   struct {   /* stock frame layout: SP-0xdc .. SP-0xce (0xe bytes) */
     uint32_t *puStack_dc;  /* +0x00 */
     uint32_t *puStack_d8;  /* +0x04 */
     uint16_t uStack_d4;  /* +0x08 */
     uint16_t uStack_d2;  /* +0x0a */
     uint16_t uStack_d0;  /* +0x0c */
-  } _cfg_dc;
+  
+  uint8_t tail_[8];
+} _cfg_dc;
   struct {   /* stock frame layout: SP-0xcc .. SP-0x92 (0x3a bytes) */
     uint32_t auStack_cc[2];
     short sStack_c4;
@@ -126,7 +134,9 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     uint8_t pad_97[1];
     uint16_t uStack_96;
     uint16_t uStack_94;
-  } _cfg_cc;
+  
+  uint8_t tail_[2];
+} _cfg_cc;
   struct {   /* stock frame layout: SP-0x90 .. SP-0x56 (0x3a bytes) */
     uint32_t uStack_90;
     void * pvStack_8c;
@@ -157,7 +167,9 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     uint8_t pad_5b[1];
     uint16_t uStack_5a;
     uint16_t uStack_58;
-  } _cfg_90;
+  
+  uint8_t tail_[2];
+} _cfg_90;
   struct {   /* stock frame layout: SP-0x54 .. SP-0x14 (0x40 bytes) */
     uint32_t uStack_54;
     ushort uStack_50;
@@ -186,7 +198,9 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
     uint8_t uStack_1b;
     uint8_t pad_1a[2];
     uint32_t uStack_18;
-  } _cfg_54;
+  
+  uint8_t tail_[3];
+} _cfg_54;
   puVar23 = (uint32_t *)local_260;
   if (*(ushort *)(param_2 + 4) < 0x401) {
     allocate_and_configure_image_buffers(param_1,param_2,param_3);

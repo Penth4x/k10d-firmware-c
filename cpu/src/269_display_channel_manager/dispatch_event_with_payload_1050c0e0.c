@@ -44,7 +44,9 @@ bool dispatch_event_with_payload_1050c0e0(int param_1,uint32_t param_2,uint *par
     uint8_t _pad_16[2];  /* +0x16 */
     uint32_t uStack_24;  /* +0x18 */
     uint32_t uStack_20;  /* +0x1c */
-  } _cfg_3c;
+  
+  uint8_t tail_[4];
+} _cfg_3c;
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
   iVar1 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar1 != 0) {

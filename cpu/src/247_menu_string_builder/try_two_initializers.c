@@ -15,7 +15,9 @@ uint32_t try_two_initializers(uint32_t param_1,int *param_2)
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
     cls_105bb0b8 cStack_48;  /* +0x00 */
     cls_105bb0b8 cStack_28;  /* +0x20 */
-  } _cfg_48;
+  
+  uint8_t tail_[28];
+} _cfg_48;
   
   cls_105bb0b8_new(&_cfg_48.cStack_48);
   iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_48.cStack_48,(char *)0x105baea0/*ROM*/);

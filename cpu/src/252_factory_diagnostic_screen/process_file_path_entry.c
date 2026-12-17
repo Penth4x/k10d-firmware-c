@@ -31,7 +31,9 @@ uint32_t process_file_path_entry(int param_1)
     char cStack_68;  /* +0x00 */
     uint8_t auStack_67[63];  /* +0x01 */
     cls_105ab468 cStack_28;  /* +0x40 */
-  } _cfg_68;
+  
+  uint8_t tail_[28];
+} _cfg_68;
   
   cls_105ab468_new(&_cfg_68.cStack_28);
   fill_byte_array(&_cfg_68.cStack_68,0,0x40);

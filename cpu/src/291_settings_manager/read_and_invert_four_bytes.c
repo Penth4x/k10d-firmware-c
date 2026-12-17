@@ -14,7 +14,9 @@ void read_and_invert_four_bytes(int param_1,int param_2)
     byte bStack_f;
     byte bStack_e;
     byte bStack_d;
-  } _cfg_10;
+  
+  uint8_t tail_[4];
+} _cfg_10;
   int *piVar1;
   uintptr_t sp;
   piVar1 = (int *)(*(int *)(param_1 + 0x14) + 0xa4);

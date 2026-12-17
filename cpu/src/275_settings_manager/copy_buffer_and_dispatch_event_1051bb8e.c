@@ -49,7 +49,9 @@ void copy_buffer_and_dispatch_event_1051bb8e(int param_1,int param_2,int param_3
     uint32_t uStack_18;  /* +0x08 */
     uint32_t *puStack_14;  /* +0x0c */
     void *puStack_10;  /* +0x10 */
-  } _cfg_20;
+  
+  uint8_t tail_[4];
+} _cfg_20;
   iVar3 = get_or_create_singleton_object_104fb12e();
   iVar7 = *(int *)(iVar3 + 100);
   iVar3 = 0;

@@ -28,7 +28,9 @@ uint32_t process_event_with_two_strings_104d8e86(uint32_t param_1,int *param_2,u
     cls_105bb0b8 cStack_68;  /* +0x00 */
     cls_105bb0b8 cStack_48;  /* +0x20 */
     cls_105bb0b8 cStack_28;  /* +0x40 */
-  } _cfg_68;
+  
+  uint8_t tail_[28];
+} _cfg_68;
   
   cls_105bb0b8_new(&_cfg_68.cStack_68);
   iVar1 = retry_operation_until_success_104de540(param_2,&_cfg_68.cStack_68);

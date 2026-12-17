@@ -29,7 +29,9 @@ void set_three_object_properties(uint32_t param_1,char *param_2,void *param_3,ch
     cls_105bb0b8 cStack_68;  /* +0x00 */
     cls_105bb0b8 cStack_48;  /* +0x20 */
     cls_105bb0b8 cStack_28;  /* +0x40 */
-  } _cfg_68;
+  
+  uint8_t tail_[28];
+} _cfg_68;
   
   cls_105bb0b8_new(&_cfg_68.cStack_68);
   initialize_pointer_pair_struct_104de052(&_cfg_68.cStack_68,param_2);

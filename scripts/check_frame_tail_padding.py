@@ -109,7 +109,7 @@ def check_cfg_structs(src, rel, addr, fp_off):
         out_offs = [o for o in all_offs if fp_off <= o < end_off and o not in in_offs]
         next_limit = max(out_offs) if out_offs else fp_off
         gap = end_off - next_limit
-        if gap >= 0x30 and re.search(rf"&\s*_cfg_{cfg_off:x}\.|_cfg_{cfg_off:x}\.[A-Za-z0-9_]+\s*[,)]", src):
+        if gap > 0 and re.search(rf"&\s*_cfg_{cfg_off:x}\.|_cfg_{cfg_off:x}\.[A-Za-z0-9_]+\s*[,)]", src):
             hits.append((rel, addr, cfg_off, end_off, next_limit, fp_off, gap))
     return hits
 
@@ -200,12 +200,37 @@ bool build_exif_string_from_list(int param_1, char *param_2) {
   return 0;
 }
 """
+    invert4_bad = """/* @k10d read_and_invert_four_bytes @ 0x105323b4 */
+void read_and_invert_four_bytes(int param_1, int param_2) {
+  struct {
+    byte bStack_10;
+    byte bStack_f;
+    byte bStack_e;
+    byte bStack_d;
+  } _cfg_10;
+  foo(&_cfg_10.bStack_10);
+}
+"""
+    invert4_good = """/* @k10d read_and_invert_four_bytes @ 0x105323b4 */
+void read_and_invert_four_bytes(int param_1, int param_2) {
+  struct {
+    byte bStack_10;
+    byte bStack_f;
+    byte bStack_e;
+    byte bStack_d;
+    uint8_t tail_[4];
+  } _cfg_10;
+  foo(&_cfg_10.bStack_10);
+}
+"""
     ok = True
     for label, fixture, expect_fail in [
         ("dispatch_event_if_pending BAD", bad_fixture, True),
         ("dispatch_event_if_pending GOOD", good_fixture, False),
         ("build_exif_string_from_list BAD", exif_bad, True),
         ("build_exif_string_from_list GOOD", exif_good, False),
+        ("read_and_invert_four_bytes BAD", invert4_bad, True),
+        ("read_and_invert_four_bytes GOOD", invert4_good, False),
     ]:
         h = check_source(fixture, label + ".c", rom)
         got = len(h) > 0

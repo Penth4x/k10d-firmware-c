@@ -50,7 +50,9 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
     int iStack_38;
     int iStack_34;
     char cStack_30;
-  } _cfg_5c;
+  
+  uint8_t tail_[3];
+} _cfg_5c;
   iVar2 = get_or_create_singleton_object_104fb12e();
   iVar2 = *(int *)(iVar2 + 0x78);
   _cfg_5c.auStack_5c[0] = 0;

@@ -27,7 +27,9 @@ int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *p
   struct {   /* stock SP-0x3c .. SP-0x2c (local_3c+2 is 2-word entry passed to merge) */
     int local_3c[3];
     uint32_t uStack_30;
-  } _cfg_3c;
+  
+  uint8_t tail_[8];
+} _cfg_3c;
   uint auStack_2c[2];
   
   iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)param_1,param_3,1,&auStack_2c[1]);

@@ -30,7 +30,9 @@ compute_six_fixed_point_values(int param_1,void *param_2,void *param_3,uint16_t 
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_3c;
+  
+  uint8_t tail_[2];
+} _cfg_3c;
   uintptr_t sp;
   _cfg_3c.uStack_2c = 1;
   _cfg_3c.uStack_2b = 0;

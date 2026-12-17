@@ -29,7 +29,9 @@ uint32_t build_three_object_sequence_104d9ba8(uint32_t param_1,void *param_2,uin
     cls_105bb0b8 cStack_68;  /* +0x00 */
     cls_105bb0b8 cStack_48;  /* +0x20 */
     cls_105bb0b8 cStack_28;  /* +0x40 */
-  } _cfg_68;
+  
+  uint8_t tail_[28];
+} _cfg_68;
   
   cls_105bb0b8_new(&_cfg_68.cStack_68);
   iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_68.cStack_68,(char *)0x105ba5d4/*ROM*/);

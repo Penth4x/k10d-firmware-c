@@ -26,7 +26,9 @@ void build_and_send_status_packet_1047b38a(int param_1)
     uint8_t uStack_f;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_18;
+  
+  uint8_t tail_[2];
+} _cfg_18;
   int iVar1;
   char cVar2;
   int iVar3;

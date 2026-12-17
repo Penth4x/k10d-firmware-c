@@ -105,7 +105,9 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
     ushort uStack_f0;
     uint16_t uStack_ee;
     uint16_t uStack_ec;
-  } _cfg_104;
+  
+  uint8_t tail_[2];
+} _cfg_104;
   struct {   /* stock frame layout: SP-0xe8 .. SP-0xce (0x1a bytes) */
     uint32_t uStack_e8;  /* +0x00 */
     void *pvStack_e4;  /* +0x04 */
@@ -116,7 +118,9 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
     ushort uStack_d4;  /* +0x14 */
     uint16_t uStack_d2;  /* +0x16 */
     uint16_t uStack_d0;  /* +0x18 */
-  } _cfg_e8;
+  
+  uint8_t tail_[4];
+} _cfg_e8;
   struct {   /* stock frame layout: the callee reads past iStack_cc */
     int iStack_cc;
     uint32_t ** ppuStack_c8;
@@ -141,7 +145,9 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
     uint16_t uStack_8c;
     uint16_t uStack_8a;
     uint16_t uStack_88;
-  } _cfg_cc;
+  
+  uint8_t tail_[2];
+} _cfg_cc;
   puVar18 = (uint32_t *)auStack_1cc;
   _cfg_cc.uStack_c4 = 0;
   _cfg_104.auStack_104[0] = 1;

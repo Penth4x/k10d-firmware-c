@@ -31,7 +31,9 @@ void poll_and_transmit_sensor_data(int param_1)
   struct {   /* stock frame layout: SP-0x18 .. SP-0x8 (0x10 bytes) */
     cls_105a6cb4 cStack_18;  /* +0x00 */
     cls_105a6b4c cStack_10;  /* +0x08 */
-  } _cfg_18;
+  
+  uint8_t tail_[4];
+} _cfg_18;
   
   
   puVar3_h = (uint16_t *)frame_.auStack_a0;

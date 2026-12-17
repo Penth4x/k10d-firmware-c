@@ -23,7 +23,9 @@ void populate_struct_with_obfuscated_bytes(void *param_1,uint32_t param_2,uint32
     uint8_t uStack_c;
     uint8_t uStack_b;
     uint8_t uStack_a;
-  } _cfg_c;
+  
+  uint8_t tail_[1];
+} _cfg_c;
   int iVar1;
   void *pvVar2;
   uint32_t uVar3;

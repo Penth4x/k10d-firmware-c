@@ -26,7 +26,9 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
     uint32_t uStack_20;
     uint32_t uStack_1c;
     uint uStack_18;
-  } _cfg_20;
+  
+  uint8_t tail_[12];
+} _cfg_20;
   char cVar1;
   uint8_t cVar2;
   uint32_t *puVar3;

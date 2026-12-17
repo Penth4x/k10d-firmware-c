@@ -39,7 +39,9 @@ int process_event_with_state_update(int param_1,void *param_2,int param_3,int pa
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_40;
+  
+  uint8_t tail_[2];
+} _cfg_40;
   uint32_t *puVar1;
   int iVar2;
   uint32_t uVar3;

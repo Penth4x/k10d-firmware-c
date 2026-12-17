@@ -58,7 +58,9 @@ void process_sensor_readout_buffers(int param_1)
     uint32_t auStack_e0[22];  /* +0x224 */
     uint32_t auStack_88[22];  /* +0x27c */
     uint32_t auStack_30[7];  /* +0x2d4 */
-  } _cfg_304;
+  
+  uint8_t tail_[3];
+} _cfg_304;
   piVar17 = (int *)frame_.auStack_3b4;
   piVar7 = (int *)heap_alloc_2(0x400);
   piVar8 = (int *)heap_alloc_2(0x400);

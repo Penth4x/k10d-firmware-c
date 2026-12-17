@@ -67,7 +67,9 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
     uint32_t uStack_2c;  /* +0x5c */
     uint32_t uStack_28;  /* +0x60 */
     uint32_t uStack_24;  /* +0x64 */
-  } _cfg_88;
+  
+  uint8_t tail_[4];
+} _cfg_88;
   struct {   /* stock frame layout: the callee reads past iStack_20 */
     int iStack_20;
     uint32_t * puStack_1c;

@@ -54,7 +54,9 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     uint16_t uStack_98;  /* +0x254 */
     uint16_t uStack_96;  /* +0x256 */
     uint16_t uStack_94;  /* +0x258 */
-  } _cfg_2ec;
+  
+  uint8_t tail_[16];
+} _cfg_2ec;
   struct {   /* stock frame layout: the callee reads past auStack_90 */
     uint32_t auStack_90[4];
     uint16_t uStack_80;
@@ -62,7 +64,9 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     uint16_t uStack_7c;
     uint16_t uStack_7a;
     uint16_t uStack_78;
-  } _cfg_90;
+  
+  uint8_t tail_[2];
+} _cfg_90;
   uint32_t auStack_74[23];  /* alloc_and_zero_struct_104bb416 writes 0x5c (92) bytes */
   struct {   /* stock frame layout: SP-0x1c .. SP-0x8 (0x14 bytes, merged) */
     uint32_t uStack_1c;  /* +0x00 */

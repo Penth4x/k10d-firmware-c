@@ -46,7 +46,9 @@ void process_sensor_readout_event_104ccbe0(int param_1)
     uint16_t uStack_2b8;
     uint16_t uStack_2b6;
     uint16_t uStack_2b4;
-  } _cfg_2cc;
+  
+  uint8_t tail_[2];
+} _cfg_2cc;
   uint32_t auStack_2b0[23];
   cls_105b9458 cStack_254;
   struct {   /* stock frame layout: the callee reads past auStack_40 */
@@ -63,7 +65,9 @@ void process_sensor_readout_event_104ccbe0(int param_1)
     uint16_t uStack_10;
     ushort uStack_e;
     uint16_t uStack_c;
-  } _cfg_40;
+  
+  uint8_t tail_[2];
+} _cfg_40;
   
   piVar12 = (int *)auStack_540;
   *(uint32_t *)(param_1 + 0x210) = 0xc0015;

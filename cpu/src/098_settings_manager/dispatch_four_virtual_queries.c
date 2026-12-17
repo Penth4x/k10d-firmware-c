@@ -33,7 +33,9 @@ void dispatch_four_virtual_queries(int param_1)
     ushort *puStack_38;  /* +0x00 */
     uint8_t _pad_04[3];  /* +0x04 */
     uint8_t uStack_31;  /* +0x07 */
-  } _cfg_38;
+  
+  uint8_t tail_[29];
+} _cfg_38;
   ppuVar5 = &_cfg_38.puStack_38;
   _cfg_10.uStack_10 = 0;
   _cfg_10.uStack_e = 0;

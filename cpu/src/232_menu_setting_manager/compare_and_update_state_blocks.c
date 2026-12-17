@@ -39,7 +39,9 @@ int compare_and_update_state_blocks(int param_1,uint32_t *param_2,int param_3,in
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_40;
+  
+  uint8_t tail_[2];
+} _cfg_40;
   uint32_t *puVar1;
   int iVar2;
   uint32_t uVar3;

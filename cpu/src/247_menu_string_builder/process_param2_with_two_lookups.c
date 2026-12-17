@@ -28,7 +28,9 @@ uint32_t process_param2_with_two_lookups(uint32_t param_1,void *param_2,uint32_t
   struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
     cls_105bb0b8 cStack_4c;  /* +0x00 */
     cls_105bb0b8 cStack_2c;  /* +0x20 */
-  } _cfg_4c;
+  
+  uint8_t tail_[28];
+} _cfg_4c;
   uint uStack_c;
   
   cls_105bb0b8_new(&_cfg_4c.cStack_4c);

@@ -158,7 +158,9 @@ void populate_and_send_capture_params(void *param_1)
     uint8_t uStack_35;  /* +0x163 */
     uint8_t uStack_34;  /* +0x164 */
     uint8_t uStack_33;  /* +0x165 */
-  } _cfg_198;
+  
+  uint8_t tail_[15];
+} _cfg_198;
   struct {
     uint8_t uStack_d;
     uint8_t uStack_c;
@@ -178,7 +180,9 @@ void populate_and_send_capture_params(void *param_1)
     uint32_t uStack_1c;
     uint32_t uStack_18;
     uint32_t uStack_14;
-  } _cfg_30;
+  
+  uint8_t tail_[3];
+} _cfg_30;
   _cfg_d.uStack_d = 1;
   _cfg_d.uStack_c = 1;
   _cfg_d.uStack_b = 1;

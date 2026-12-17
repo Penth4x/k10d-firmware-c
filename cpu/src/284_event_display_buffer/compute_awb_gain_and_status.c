@@ -40,7 +40,9 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
   struct {   /* stock frame layout: the callee reads past auStack_1c */
     int auStack_1c[3];
     uint16_t uStack_10;
-  } _cfg_1c;
+  
+  uint8_t tail_[5];
+} _cfg_1c;
   uint8_t uStack_9;
   
   piVar20 = (int *)local_64;

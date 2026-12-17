@@ -23,7 +23,9 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
     void * pvStack_54;
     uint uStack_50;
     uint uStack_4c;
-  } _cfg_54;
+  
+  uint8_t tail_[12];
+} _cfg_54;
   struct {
     int iStack_24;
     int iStack_20;
@@ -39,7 +41,9 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
   struct {   /* stock frame layout: the callee reads past aiStack_48 */
     int aiStack_48[3];
     uint uStack_3c;
-  } _cfg_48;
+  
+  uint8_t tail_[8];
+} _cfg_48;
   uint uStack_38;
   uint uStack_30;
   uint uStack_2c;

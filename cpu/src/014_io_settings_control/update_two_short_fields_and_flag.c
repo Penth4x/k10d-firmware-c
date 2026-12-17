@@ -26,7 +26,9 @@ void update_two_short_fields_and_flag(int obj)
     uint32_t uStack_18;
     uint16_t uStack_14;
     uint16_t uStack_12;  /* +0x0e */
-  } _cfg_20;
+  
+  uint8_t tail_[6];
+} _cfg_20;
   uint32_t uVar1;
   cls_10558fd4 *pcVar2;
   uintptr_t sp;

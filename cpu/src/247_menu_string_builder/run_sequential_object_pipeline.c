@@ -37,7 +37,9 @@ uint32_t run_sequential_object_pipeline(uint32_t param_1,void *param_2,uint32_t 
     cls_105bb0b8 cStack_68;  /* +0x40 */
     cls_105bb0b8 cStack_48;  /* +0x60 */
     cls_105bb0b8 cStack_28;  /* +0x80 */
-  } _cfg_a8;
+  
+  uint8_t tail_[28];
+} _cfg_a8;
   
   cls_105bb0b8_new(&_cfg_a8.cStack_a8);
   iVar1 = check_two_conditions_and_return_flag(param_2,&_cfg_a8.cStack_a8,(char *)0x105bab84/*ROM*/);

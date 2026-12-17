@@ -33,7 +33,9 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
     uint16_t uStack_30;
     uint16_t uStack_2e;
     uint16_t uStack_2c;
-  } _cfg_44;
+  
+  uint8_t tail_[2];
+} _cfg_44;
   struct {   /* stock frame layout: the callee reads past auStack_28 */
     uint32_t auStack_28[4];
     uint16_t uStack_18;
@@ -41,7 +43,9 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
     uint16_t uStack_14;
     uint16_t uStack_12;
     uint16_t uStack_10;
-  } _cfg_28;
+  
+  uint8_t tail_[5];
+} _cfg_28;
   uint8_t uStack_9;
   uint16_t extraout_r4;
   

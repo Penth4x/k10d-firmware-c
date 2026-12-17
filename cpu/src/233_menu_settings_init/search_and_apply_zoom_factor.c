@@ -49,7 +49,9 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
   struct {   /* stock frame layout: SP-0x2d8 .. SP-0xbc (0x21c bytes) */
     cls_105b9458 cStack_2d8;  /* +0x00 */
     uint32_t auStack_c4[2];  /* +0x214 */
-  } _cfg_2d8;
+  
+  uint8_t tail_[16];
+} _cfg_2d8;
   struct {   /* stock frame layout: SP-0xbc .. SP-0x7c (0x40 bytes; includes auStack_88 + local_84) */
     uint32_t auStack_bc[4];
     uint16_t uStack_ac;
@@ -73,7 +75,9 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     uint16_t uStack_68;
     uint16_t uStack_66;
     uint16_t uStack_64;
-  } _cfg_7c;
+  
+  uint8_t tail_[2];
+} _cfg_7c;
   struct {   /* stock frame layout: SP-0x60 .. SP-0x3c (0x24 bytes; includes local_44) */
     uint32_t auStack_60[4];
     uint16_t uStack_50;

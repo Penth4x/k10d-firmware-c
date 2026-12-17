@@ -48,7 +48,9 @@ uint32_t process_two_point_event(int param_1,uint32_t *param_2,uint8_t *param_3,
     uint16_t uStack_68;
     uint16_t uStack_66;
     uint16_t uStack_64;
-  } _cfg_98;
+  
+  uint8_t tail_[2];
+} _cfg_98;
   uint32_t auStack_60 [2];
   uint32_t auStack_58 [2];
   uint32_t auStack_50 [4];
@@ -66,7 +68,9 @@ uint32_t process_two_point_event(int param_1,uint32_t *param_2,uint8_t *param_3,
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_40;
+  
+  uint8_t tail_[2];
+} _cfg_40;
   
   *(uint8_t *)(param_1 + 0x219) = 0;
   cls_105b9458_new(&cStack_2ac);

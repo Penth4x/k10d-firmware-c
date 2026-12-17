@@ -15,7 +15,9 @@ void read_two_shorts_and_store_10395f56(int param_1)
     uint32_t uStack_18;
     uint16_t uStack_14;
     uint16_t uStack_12;  /* +0x0e */
-  } _cfg_20;
+  
+  uint8_t tail_[6];
+} _cfg_20;
   uint32_t uVar1;
   uintptr_t sp;
   uint32_t auStack_28 [2];

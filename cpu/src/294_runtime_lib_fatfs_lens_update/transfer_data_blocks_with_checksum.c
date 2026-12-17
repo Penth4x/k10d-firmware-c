@@ -23,7 +23,9 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
     void * pvStack_58;
     uint uStack_54;
     int iStack_50;
-  } _cfg_58;
+  
+  uint8_t tail_[16];
+} _cfg_58;
   int iVar1;
   uint uVar2;
   uint uVar3;
@@ -33,12 +35,16 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
   struct {
     uint8_t auStack_60[4];
     int iStack_5c;
-  } _cfg_60;
+  
+  uint8_t tail_[4];
+} _cfg_60;
   struct {   /* stock SP-0x4c .. SP-0x34 (auStack_4c+3 is 3-word block desc) */
     uint auStack_4c[4];
     int iStack_3c;
     uint32_t uStack_38;
-  } _cfg_4c;
+  
+  uint8_t tail_[4];
+} _cfg_4c;
   int iStack_34;
   uint uStack_30;
   int iStack_2c;

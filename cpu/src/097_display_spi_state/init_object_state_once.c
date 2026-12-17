@@ -41,14 +41,18 @@ void init_object_state_once(int param_1)
     uint16_t uStack_3e;
     uint16_t uStack_3c;
     uint32_t uStack_38;
-  } _cfg_50;
+  
+  uint8_t tail_[4];
+} _cfg_50;
   uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past auStack_34 */
     uint8_t auStack_34[4];
     uint32_t uStack_30;
     uint32_t uStack_2c;
     uint32_t uStack_28;
-  } _cfg_34;
+  
+  uint8_t tail_[4];
+} _cfg_34;
   if (*(char *)(param_1 + 0x80) == '\0') {
     *(uint8_t *)(param_1 + 0x80) = 1;
     _cfg_50.iStack_44 = 8;

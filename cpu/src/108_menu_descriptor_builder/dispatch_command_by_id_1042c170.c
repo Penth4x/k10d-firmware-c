@@ -21,7 +21,9 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
     byte bStack_8b;
     byte bStack_8a;
     byte bStack_89;
-  } _cfg_8e;
+  
+  uint8_t tail_[12];
+} _cfg_8e;
   struct {
     byte bStack_b;
     byte bStack_a;

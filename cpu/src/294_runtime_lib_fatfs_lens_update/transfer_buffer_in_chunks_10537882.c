@@ -21,7 +21,9 @@ int transfer_buffer_in_chunks_10537882(void *param_1,uint param_2,uint param_3,i
     uint uStack_28;
     uint uStack_24;
     int iStack_20;
-  } _cfg_28;
+  
+  uint8_t tail_[4];
+} _cfg_28;
   uint uVar1;
   int iVar2;
   int iVar3;

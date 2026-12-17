@@ -61,7 +61,9 @@ void adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
     uint8_t pad_46[2];
     uint32_t uStack_44;
     uint8_t uStack_40;
-  } _cfg_6c;
+  
+  uint8_t tail_[3];
+} _cfg_6c;
   _cfg_3c.uStack_c = 0;
   uVar1 = 0;
   uVar5 = 0x251c;

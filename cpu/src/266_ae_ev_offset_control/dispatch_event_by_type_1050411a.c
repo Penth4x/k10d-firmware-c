@@ -33,7 +33,9 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
     uint16_t uStack_1c;
     uint16_t uStack_1a;
     uint16_t uStack_18;
-  } _cfg_30;
+  
+  uint8_t tail_[5];
+} _cfg_30;
   struct {
     uint8_t uStack_11;
     uint32_t uStack_10;

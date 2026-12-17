@@ -31,7 +31,9 @@ void configure_subobject_with_state(int menu_obj)
     uint32_t uStack_20;
     uint16_t uStack_1c;
     uint16_t uStack_1a;
-  } _cfg_28;
+  
+  uint8_t tail_[16];
+} _cfg_28;
   uint32_t word_val;
   cls_10558b34 *sub_obj;
   uint32_t scratch_buf[4];

@@ -59,7 +59,9 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uint32_t uStack_30;  /* +0x28 */
     uint8_t auStack_2c[8];  /* +0x2c */
     uint32_t auStack_24[2];  /* +0x34 */
-  } _cfg_58;
+  
+  uint8_t tail_[3];
+} _cfg_58;
   uint8_t uStack_19;
   piVar9 = (int *)local_d4;
   puVar10 = (uint32_t *)local_d4;

@@ -32,7 +32,9 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
     cls_105ab468 cStack_48;  /* +0x00 */
     cls_105ab468 cStack_28;  /* +0x20 */
-  } _cfg_48;
+  
+  uint8_t tail_[28];
+} _cfg_48;
   
   cls_105ab468_new(&_cfg_48.cStack_48);
   bVar6 = false;

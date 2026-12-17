@@ -30,7 +30,9 @@ int send_data_chunk_with_retry(void *param_1,int param_2,int *param_3,int *param
   struct {   /* stock frame layout: the callee reads past auStack_40 */
     int auStack_40[2];
     uint32_t uStack_38;
-  } _cfg_40;
+  
+  uint8_t tail_[8];
+} _cfg_40;
   int aiStack_34 [2];
   int *piStack_2c;
   int iStack_28;

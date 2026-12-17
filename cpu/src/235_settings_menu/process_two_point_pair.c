@@ -38,7 +38,9 @@ uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,i
     uint32_t auStack_60[2];  /* +0x214 */
     uint32_t auStack_58[2];  /* +0x21c */
     uint32_t auStack_50[4];  /* +0x224 */
-  } _cfg_274;
+  
+  uint8_t tail_[16];
+} _cfg_274;
   struct {   /* stock frame layout: the callee reads past auStack_40 */
     uint32_t auStack_40[4];
     uint16_t uStack_30;
@@ -53,7 +55,9 @@ uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,i
     uint16_t uStack_10;
     uint16_t uStack_e;
     uint16_t uStack_c;
-  } _cfg_40;
+  
+  uint8_t tail_[2];
+} _cfg_40;
   
   cls_105b9458_new(&_cfg_274.cStack_274);
   puVar1 = (uint32_t *)(param_2 + 0x2c);
