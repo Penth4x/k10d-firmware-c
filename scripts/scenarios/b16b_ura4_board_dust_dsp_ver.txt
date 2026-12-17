@@ -1,0 +1,23 @@
+# Batch 16b: Zero-poke ura-menu 4 -> DSP CHIP VER (row 7), DUST REDUCTION TEST (row 6), BOARD VER (row 5)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=15000000:pause;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=ret;
+insns=30000000~32000000:pause;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=ret;
+insns=45000000~48000000:pause;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=ret;
+insns=30000000~32000000:pause;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:exit;

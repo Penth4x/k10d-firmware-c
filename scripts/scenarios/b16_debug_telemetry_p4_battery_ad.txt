@@ -1,0 +1,26 @@
+# Batch 16: Zero-poke DEBUG_MODE -> Set-up 4/4 CAPTURE/SYSTEM TEST entry[2]=3 -> live 096/097 telemetry Page 4 (BODY/VALID AD, KIND, NI-MH)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:DEBUG_MODE EN|OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=10000000:key=m;
+idle=20000000:pause;
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=up;
+idle=10000000:key=up;
+idle=10000000:key=up;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=ret;
+insns=160000000~170000000:pause;
+idle=15000000:exit;
