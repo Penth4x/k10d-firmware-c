@@ -1,0 +1,38 @@
+# Batch 39: Playback >4096px oversize baseline JPEG (4200x2800 -> scale < 1/16) -> 233_menu_settings_init/process_sensor_readout_request_104c6e54 (1.4KB) + copy_two_region_blocks (2.4KB!)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@oversize_jpeg_4200
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Playback 4200x2800 JPEG -> display, info overlays, zoom in/pan/out!
+idle=12000000:key=v;
+idle=50000000:pause;
+idle=20000000:key=i;
+idle=20000000:key=i;
+idle=20000000:key=bracket_right;
+idle=30000000:key=bracket_right;
+idle=20000000:key=right;
+idle=20000000:key=down;
+idle=20000000:key=bracket_left;
+idle=20000000:key=bracket_left;
+idle=20000000:exit;

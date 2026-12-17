@@ -1,0 +1,49 @@
+# Batch 37: Instant Review active interaction (zoom/pan/info/delete right after shutter) -> compute_and_store_pair_values (14.5KB!) + cls_10565040
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Shoot photo and interact IMMEDIATELY during Instant Review (wait for activate_object_state_once!)
+idle=10000000:down=s;
+insns=20000000~22000000:down=spc;
+insns=15000000~17000000:up=spc;
+insns=8000000~10000000:up=s;
+fn=activate_object_state_once~120000000:pause;
+insns=8000000~10000000:key=dot;
+insns=12000000~14000000:key=dot;
+insns=12000000~14000000:key=dot;
+insns=12000000~14000000:key=right;
+insns=12000000~14000000:key=down;
+insns=12000000~14000000:key=left;
+insns=12000000~14000000:key=up;
+insns=12000000~14000000:key=comma;
+insns=12000000~14000000:key=comma;
+insns=12000000~14000000:key=comma;
+insns=12000000~14000000:key=i;
+insns=12000000~14000000:key=i;
+insns=12000000~14000000:key=x;
+insns=12000000~14000000:key=right;
+insns=12000000~14000000:key=ret;
+idle=35000000:pause;
+idle=15000000:exit;
