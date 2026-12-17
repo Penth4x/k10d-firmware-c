@@ -79,14 +79,34 @@ void render_exposure_value_digits_103b27c6(int param_1,uint32_t param_2,int para
 """
 
 
-def param_is_mutated_before(text: str, pnum: int, call_offset: int) -> bool:
+def extract_sig_param_map(text: str) -> dict:
+    """Map the first 4 declared C parameter names to 1-based FR60 ABI slots (r4..r7)."""
+    code = mask_comments(text)
+    b = code.find("{")
+    if b < 0:
+        return {f"param_{i}": i for i in range(1, 5)}
+    sig_area = code[:b].strip()
+    m = re.search(r"\(([^()]*)\)\s*$", sig_area)
+    if not m:
+        return {f"param_{i}": i for i in range(1, 5)}
+    params = [x.strip() for x in m.group(1).split(",") if x.strip() and x.strip() != "void"]
+    out = {}
+    for i, prm in enumerate(params[:4]):
+        id_m = re.search(r"([A-Za-z_][A-Za-z0-9_]*)\s*(?:\[[^\]]*\])?$", prm)
+        if id_m:
+            out[id_m.group(1)] = i + 1
+    return out
+
+
+def param_is_mutated_before(text: str, pname: str, pnum: int, call_offset: int) -> bool:
     code = mask_comments(text)
     b = code.find("{")
     if b < 0 or call_offset <= b:
         return False
     pre = code[b:call_offset]
-    # Direct reassignment of param_K (not `*param_K =`, not `param_K->f =`, not `param_1 = heap_alloc(...)`)
-    for m in re.finditer(rf"(?<![*\.>])\bparam_{pnum}\s*(?:[+\-*/&|^]?=(?!=)|\+\+|--)", pre):
+    # Direct reassignment of pname (not `*pname =`, not `pname->f =`, not `param_1 = heap_alloc(...)`)
+    esc = re.escape(pname)
+    for m in re.finditer(rf"(?<![*\.>])\b{esc}\s*(?:[+\-*/&|^]?=(?!=)|\+\+|--)", pre):
         # Check preceding non-space char is not '*' or '>' (deref / arrow)
         prev_idx = m.start() - 1
         while prev_idx >= 0 and pre[prev_idx].isspace():
@@ -98,8 +118,8 @@ def param_is_mutated_before(text: str, pnum: int, call_offset: int) -> bool:
         if pnum == 1 and "heap_alloc" in rhs:
             continue
         return True
-    # Direct prefix ++/-- on param_K
-    if re.search(rf"(?:\+\+|--)\s*param_{pnum}\b", pre):
+    # Direct prefix ++/-- on pname
+    if re.search(rf"(?:\+\+|--)\s*{esc}\b", pre):
         return True
     return False
 
@@ -363,7 +383,14 @@ def check_text_sites(text: str, rel_path: str, site_specs, name2va: dict, name2p
         return 0, []
     caller_fn = hm.group(1)
     caller_va = int(hm.group(2), 16)
-    mut_cache = {}
+    pmap = extract_sig_param_map(text)
+    if not pmap:
+        return 0, []
+    bare_param_re = re.compile(
+        r"\(?\s*(?:\([A-Za-z0-9_ *]+\)\s*)*\(?\s*("
+        + "|".join(re.escape(k) for k in pmap)
+        + r")\s*\)?\s*\)?"
+    )
     insns = None
     call_states = None
     checked = 0
@@ -378,11 +405,12 @@ def check_text_sites(text: str, rel_path: str, site_specs, name2va: dict, name2p
             if ai >= len(args):
                 continue
             arg = args[ai].strip()
-            m_p = BARE_PARAM_RE.fullmatch(arg)
+            m_p = bare_param_re.fullmatch(arg)
             if not m_p:
                 continue
-            pnum = int(m_p.group(1))
-            if param_is_mutated_before(text, pnum, a):
+            pname = m_p.group(1)
+            pnum = pmap[pname]
+            if param_is_mutated_before(text, pname, pnum, a):
                 continue
             checked += 1
             if insns is None:
@@ -448,6 +476,34 @@ void compute_and_dispatch_pixel_offset(void *param_1, uint32_t param_2, uint32_t
 """
 
 
+KNOWN_BAD_INIT_FIFTEEN = """/* @k10d init_fifteen_subobjects @ 0x10387aba */
+void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, void *match_lo, void *match_hi)
+{
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0000, (void *)0, (void *)0);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0001, (void *)0, (void *)0);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0002, (void *)0xe0, (void *)0x78);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0003, (void *)0x20, (void *)0x18);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0004, (void *)0x110, (void *)0x30);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0005, (void *)0x1b8, (void *)0xb4);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0006, (void *)0x68, (void *)0xb4);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0007, (void *)0xc8, (void *)0x138);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0008, (void *)0x128, (void *)0x138);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e0009, (void *)0x158, (void *)0x138);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000a, (void *)0x128, (void *)0x78);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000b, (void *)0x170, (void *)0xc0);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000c, (void *)0xe0, (void *)0xc0);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000d, (void *)0x128, (void *)0x108);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000e, (void *)0x1b8, (void *)0x198);
+  app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000f, (void *)(uint32_t)match_lo, (void *)(uint32_t)match_hi);
+}
+"""
+
+KNOWN_GOOD_INIT_FIFTEEN = KNOWN_BAD_INIT_FIFTEEN.replace(
+    "(void *)(uint32_t)match_lo, (void *)(uint32_t)match_hi",
+    "(void *)0x200, (void *)0x198",
+)
+
+
 def run_self_test(name2va, name2path):
     specs = [(5, "map_mode_index_to_constant_103b2b3a"), (6, "map_mode_index_to_constant_103b2b3a")]
     use_cache = {}
@@ -476,9 +532,23 @@ def run_self_test(name2va, name2path):
     if len(good2) != 0:
         print(f"SELF-TEST FAIL: expected 0 hits on fixed compute_and_dispatch_pixel_offset, got {len(good2)}")
         return 1
+    specs3 = [(6, "app_obj_factory"), (7, "app_obj_factory")]
+    _, bad3 = check_text_sites(
+        KNOWN_BAD_INIT_FIFTEEN, "fixture/init_fifteen_bad.c", specs3, name2va, name2path, use_cache
+    )
+    _, good3 = check_text_sites(
+        KNOWN_GOOD_INIT_FIFTEEN, "fixture/init_fifteen_good.c", specs3, name2va, name2path, use_cache
+    )
+    if len(bad3) != 2:
+        print(f"SELF-TEST FAIL: expected 2 hits on pre-fix init_fifteen_subobjects, got {len(bad3)}: {bad3}")
+        return 1
+    if len(good3) != 0:
+        print(f"SELF-TEST FAIL: expected 0 hits on fixed init_fifteen_subobjects, got {len(good3)}")
+        return 1
     print(
-        "check_reg_unset_subst --self-test: PASS (4/4: "
-        "render_exposure_value_digits & compute_and_dispatch_pixel_offset BAD/GOOD)"
+        "check_reg_unset_subst --self-test: PASS (6/6: "
+        "render_exposure_value_digits, compute_and_dispatch_pixel_offset & "
+        "init_fifteen_subobjects renamed-param BAD/GOOD)"
     )
     return 0
 

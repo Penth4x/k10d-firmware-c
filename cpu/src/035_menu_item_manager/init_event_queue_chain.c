@@ -57,7 +57,7 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
 
   link_size_hi = (void *)0x150;
   link_size_lo = (void *)0x50;
-  child_0x314000c = app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000c, (void *)(uint32_t)match_key, (void *)(uint32_t)match_val);
+  child_0x314000c = app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000c, (void *)0x50, (void *)0x150);
 
   write_field_at_offset_0x48(child_0x3140009, child_0x3140007);
   write_field_at_offset_0x48(child_0x314000a, child_0x3140008);

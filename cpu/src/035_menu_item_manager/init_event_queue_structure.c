@@ -72,7 +72,7 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
 
   evt_0x10_ptr = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150010, (void *)0x50, (void *)0x150);
   evt_0x12_ptr = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150012,
-                                            (void *)(uint32_t)factory_arg_c, (void *)(uint32_t)factory_arg_d);
+                                            (void *)0x50, (void *)0x150);
 
   write_field_at_offset_0x48(evt_0x0d, evt_0x0b_ptr);
   write_field_at_offset_0x48(evt_0x0e, evt_0x0c_ptr);

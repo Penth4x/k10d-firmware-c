@@ -16,7 +16,6 @@
 
 void call_two_unnamed_helpers_103905ba(cls_1055a304 *obj)
 {
-  get_or_create_singleton_object_1036c796();
-  invoke_virtual_slot_on_four_object_arrays((uint32_t)obj);
+  invoke_virtual_slot_on_four_object_arrays((int)get_or_create_singleton_object_1036c796());
   return;
 }

@@ -55,7 +55,7 @@ void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, voi
   subobj_12 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000c, (void *)0xe0,  (void *)0xc0);
   subobj_13 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000d, (void *)0x128, (void *)0x108);
   subobj_14 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000e, (void *)0x1b8, (void *)0x198);
-  subobj_15 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000f, (void *)(uint32_t)match_lo, (void *)(uint32_t)match_hi);
+  subobj_15 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x30e000f, (void *)0x200, (void *)0x198);
 
   match_table      = (void *)0x200;
   match_table_size = (void *)0x198;
