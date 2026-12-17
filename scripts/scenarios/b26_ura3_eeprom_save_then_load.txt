@@ -1,0 +1,20 @@
+# Batch 26: Zero-poke OPEN_DEBUG_MENU -> ura-menu 3 -> row 1 EEPROM SAVE (writes KB421.EEP) -> UP to row 0 EEPROM LOAD (hits verify_card_data_integrity!)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=15000000~16000000:key=rec2_08_08;
+# ura-menu 1 -> right x2 -> ura-menu 3 (row 0 = EEPROM LOAD, row 1 = EEPROM SAVE)
+insns=15000000~16000000:key=right;
+insns=15000000~16000000:key=right;
+insns=15000000~16000000:pause;
+# row 1: EEPROM SAVE -> ret -> wait
+insns=15000000~16000000:key=down;
+insns=15000000~16000000:key=ret;
+insns=100000000~105000000:pause;
+# UP to row 0: EEPROM LOAD -> ret -> verify_card_data_integrity!
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=ret;
+insns=100000000~105000000:pause;
+insns=15000000~16000000:exit;

@@ -1,0 +1,24 @@
+# Batch 26: Zero-poke card-door MODSET [SWITCH_TEST] pure insns= (dot instead of period!) -> presses all buttons & dials cleanly!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:SWITCH_TEST
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=15000000~16000000:key=rec2_08_08;
+insns=15000000~16000000:key=up;
+insns=12000000~14000000:key=down;
+insns=12000000~14000000:key=left;
+insns=12000000~14000000:key=right;
+insns=12000000~14000000:key=ret;
+insns=12000000~14000000:key=f;
+insns=12000000~14000000:key=i;
+insns=12000000~14000000:key=d;
+insns=12000000~14000000:key=g;
+insns=12000000~14000000:key=r;
+insns=12000000~14000000:key=bracket_left;
+insns=12000000~14000000:key=bracket_right;
+insns=12000000~14000000:key=comma;
+insns=12000000~14000000:key=dot;
+insns=20000000~22000000:pause;
+insns=12000000~14000000:key=m;
+insns=15000000~16000000:exit;

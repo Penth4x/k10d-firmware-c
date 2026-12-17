@@ -1,0 +1,9 @@
+# Batch 26: Zero-poke card-door MODSET [DSP_ADJ_DAT_READ] pure insns= -> dumps 73728B KB421.ADJ cleanly!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:DSP_ADJ_DAT_READ
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=120000000~125000000:pause;
+insns=20000000~22000000:key=rec2_08_08;
+insns=20000000~22000000:pause;
+insns=15000000~16000000:exit;
