@@ -126,20 +126,42 @@ KNOWN_GOOD_SLOT6_PASSTHROUGH = KNOWN_BAD_SLOT6_PASSTHROUGH.replace(
     ", param_2, param_3);", ", param_2, param_3, param_4);"
 )
 
+KNOWN_BAD_FORMAT_FOUR_ITEMS = """/* @k10d format_and_dispatch_four_items @ 0x10507ff6 */
+void format_and_dispatch_four_items(int param_1, void *param_2, void *param_3) {
+  int *piVar8 = *(int **)(param_1 + 0x300);
+  int iVar3 = *piVar8;
+  uint32_t uStack_c = 0;
+  iVar3 = (((vtbl_entry*)(iVar3))[5].fn)((int)piVar8 + (int)((vtbl_entry*)(iVar3))[5].adj, param_2, 0);
+  if (iVar3 != 0) {
+    iVar3 = *piVar8;
+    (((vtbl_entry*)(iVar3))[8].fn)((int)piVar8 + (int)((vtbl_entry*)(iVar3))[8].adj, uStack_c, param_3);
+  }
+  iVar3 = *piVar8;
+  (((vtbl_entry*)(iVar3))[6].fn)((int)piVar8 + (int)((vtbl_entry*)(iVar3))[6].adj, uStack_c);
+}
+"""
+
+KNOWN_GOOD_FORMAT_FOUR_ITEMS = KNOWN_BAD_FORMAT_FOUR_ITEMS.replace(
+    "param_2, 0);", "param_2, 0, &uStack_c);"
+).replace(
+    "uStack_c, param_3);", "uStack_c, param_3, 16);"
+)
+
 FN_ANY_CALL_RE = re.compile(r"\.fn\)?\s*\(")
 CALL_IMM_RE = re.compile(r"^call(?::d)?\s+0x([0-9a-fA-F]+)$")
+CALL_REG_RE = re.compile(r"^call(?::d)?\s+@(r\d+)$")
 LDI32_R12_RE = re.compile(r"^ldi:32\s+0x([0-9a-fA-F]+),r12$")
-
+CALLEE_SAVED_REGS = frozenset({"r8", "r9", "r10", "r11"})
 
 
 def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: bytes, in_regs=()):
     """Run forward CFG MUST-dataflow returning list of (call_pc, slot, need_argc, set_regs)
-    for every indirect vtable call `call @r12` (where r12 was not loaded by ldi:32).
+    for every indirect vtable call `call @rN` (where rN was not loaded by ldi:32).
     """
     insns = disasm_func_cfg(start, end_limit, func_addrs, rom)
     if not insns:
         return []
-    if not any(mn.startswith("call") and "@r12" in mn for _, mn, _ in insns):
+    if not any(CALL_REG_RE.match(mn) for _, mn, _ in insns):
         return []
     by_pc = {pc: (mn, sz) for pc, mn, sz in insns}
 
@@ -181,24 +203,32 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
     def step_transfer(st, ops):
         # set_regs: frozenset of r5/r6/r7 explicitly set since entry/last call
         # flag_regs: frozenset of r5/r6/r7 that were ONLY loaded as a byte flag for cmp #0,rX; bne
-        set_regs, flag_regs, r12_direct, consts, slot = st
+        # direct_regs: frozenset of registers currently holding a direct ldi:32 function address
+        # reg_slots: tuple of (reg, slot) tracking vtable entry pointers (preserved across calls in r8..r11)
+        set_regs, flag_regs, direct_regs, consts, reg_slots, last_slot = st
         set_regs = set(set_regs)
         flag_regs = set(flag_regs)
+        direct_regs = set(direct_regs)
         consts = dict(consts)
+        reg_slots = dict(reg_slots)
         for opc, omn in ops:
             if omn.startswith("call"):
                 set_regs.clear()
                 flag_regs.clear()
-                r12_direct = False
-                consts.clear()
-                slot = None
+                direct_regs = {r for r in direct_regs if r in CALLEE_SAVED_REGS}
+                consts = {k: v for k, v in consts.items() if k in CALLEE_SAVED_REGS}
+                reg_slots = {k: v for k, v in reg_slots.items() if k in CALLEE_SAVED_REGS}
+                last_slot = None
                 continue
             iw = parse_imm_write(omn)
             if iw:
                 r, v = iw
                 consts[r] = v
-                if r == "r12":
-                    r12_direct = omn.startswith("ldi:32 ")
+                reg_slots.pop(r, None)
+                if omn.startswith("ldi:32 "):
+                    direct_regs.add(r)
+                else:
+                    direct_regs.discard(r)
                 if r in ("r5", "r6", "r7"):
                     set_regs.add(r)
                     flag_regs.discard(r)
@@ -208,10 +238,14 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
                 if m:
                     v, rd = int(m.group(1), 0), f"r{m.group(2)}"
                     if v >= 8 and v % 8 == 0 and rd in ("r12", "r0", "r1", "r2", "r3", "r4", "r8", "r9", "r10", "r11"):
-                        slot = v // 8
+                        reg_slots[rd] = v // 8
+                        last_slot = v // 8
+                    else:
+                        reg_slots.pop(rd, None)
                     if rd in ("r5", "r6", "r7"):
                         set_regs.add(rd)
                         flag_regs.discard(rd)
+                    direct_regs.discard(rd)
                     consts.pop(rd, None)
                 continue
             if omn.startswith("addn r"):
@@ -219,25 +253,24 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
                 if len(parts) == 2:
                     rs, rd = parts
                     if rs in consts and consts[rs] >= 8 and consts[rs] % 8 == 0 and rd in ("r12", "r0", "r1", "r2", "r3", "r4", "r8", "r9", "r10", "r11"):
-                        slot = consts[rs] // 8
+                        reg_slots[rd] = consts[rs] // 8
+                        last_slot = consts[rs] // 8
+                    else:
+                        reg_slots.pop(rd, None)
                     if rd in ("r5", "r6", "r7"):
                         set_regs.add(rd)
                         flag_regs.discard(rd)
                     if rs in ("r5", "r6", "r7") and rd != rs:
                         set_regs.discard(rs)
+                    direct_regs.discard(rd)
                     consts.pop(rd, None)
                 continue
             if omn.startswith("cmp #0,"):
                 r = omn[7:].strip()
                 if r in ("r5", "r6", "r7"):
-                    # Mark if r was tested against 0 after ldub (common guard flag `if (*p == 0)`)
                     flag_regs.add(r)
                 continue
             if omn.startswith(("st ", "sth ", "stb ")):
-                # Do NOT discard r5/r6/r7 when used as a store BASE (@r6): Softune
-                # routinely builds an event struct directly in an outgoing arg register
-                # (`r6 = param_1 + 0x74; st r12,@r6; call @r12`, e.g. invoke_virtual_method_0x60003).
-                # DO discard r5/r6/r7 when spilled as the VALUE to the frame (`st r7,@(r14,-12)`).
                 parts = omn.split(None, 1)[1].split(",", 1)
                 if len(parts) == 2 and parts[0].strip() in ("r5", "r6", "r7") and "r14" in parts[1]:
                     set_regs.discard(parts[0].strip())
@@ -247,10 +280,18 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
                 lhs = omn.rsplit(",", 1)[0]
                 if m:
                     rd = m.group(1)
-                    if rd == "r12":
-                        r12_direct = False
-                        if slot is None and consts.get("r13") == 4 and "@(r13," in lhs:
-                            slot = 0
+                    direct_regs.discard(rd)
+                    mb = re.search(r"@\(r13,(r\d+)\)", lhs)
+                    if mb and consts.get("r13") == 4 and omn.startswith("ld "):
+                        rb = mb.group(1)
+                        if rb in reg_slots:
+                            reg_slots[rd] = reg_slots[rb]
+                            last_slot = reg_slots[rb]
+                        elif last_slot is None:
+                            reg_slots[rd] = 0
+                            last_slot = 0
+                    else:
+                        reg_slots.pop(rd, None)
                     if rd in ("r5", "r6", "r7"):
                         set_regs.add(rd)
                         if omn.startswith("ldub "):
@@ -270,6 +311,14 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
                         set_regs.add(rd)
                         flag_regs.discard(rd)
                         flag_regs.discard(rd + "_ldub")
+                    if rs in direct_regs:
+                        direct_regs.add(rd)
+                    else:
+                        direct_regs.discard(rd)
+                    if rs in reg_slots:
+                        reg_slots[rd] = reg_slots[rs]
+                    else:
+                        reg_slots.pop(rd, None)
                     if rs in consts:
                         consts[rd] = consts[rs]
                     else:
@@ -280,23 +329,34 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
             m = DST_RE.search(omn)
             if m:
                 rd = m.group(1)
+                direct_regs.discard(rd)
+                reg_slots.pop(rd, None)
                 if rd in ("r5", "r6", "r7"):
                     set_regs.add(rd)
                     flag_regs.discard(rd)
                     flag_regs.discard(rd + "_ldub")
                 consts.pop(rd, None)
-        return (frozenset(set_regs), frozenset(flag_regs), r12_direct, tuple(sorted(consts.items())), slot)
+        return (
+            frozenset(set_regs),
+            frozenset(flag_regs),
+            frozenset(direct_regs),
+            tuple(sorted(consts.items())),
+            tuple(sorted(reg_slots.items())),
+            last_slot,
+        )
 
     def merge(a, b):
         sr = a[0] & b[0]
         fr = a[1] | b[1]
-        r12d = a[2] and b[2]
+        dr = a[2] & b[2]
         ca, cb = dict(a[3]), dict(b[3])
         cc = tuple(sorted((k, v) for k, v in ca.items() if cb.get(k) == v))
-        sl = a[4] if a[4] == b[4] else None
-        return (sr, fr, r12d, cc, sl)
+        ra, rb = dict(a[4]), dict(b[4])
+        rs = tuple(sorted((k, v) for k, v in ra.items() if rb.get(k) == v))
+        sl = a[5] if a[5] == b[5] else None
+        return (sr, fr, dr, cc, rs, sl)
 
-    state_in = {start: (frozenset(in_regs), frozenset(), False, (), None)}
+    state_in = {start: (frozenset(in_regs), frozenset(), frozenset(), (), (), None)}
     q = deque([start])
     has_pred = {start}
     for u, ss in succs.items():
@@ -304,7 +364,7 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
             has_pred.add(v)
     for pc in step_ops:
         if pc not in has_pred and (pc not in delay_owner or pc in explicit_targets):
-            state_in[pc] = (frozenset(), frozenset(), False, (), None)
+            state_in[pc] = (frozenset(), frozenset(), frozenset(), (), (), None)
             q.append(pc)
     iters = 0
     while q and iters < 30000:
@@ -329,11 +389,16 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
             continue
         st = state_in[u]
         for opc, omn in ops:
-            if omn.startswith("call") and "@r12" in omn:
-                set_regs, flag_regs, r12_direct, _, slot = st
-                if not r12_direct:
-                    # Exclude a register that was ONLY `ldub` + `cmp #0, rX` (boolean guard temp)
-                    eff = {r for r in set_regs if not (r in flag_regs and (r + "_ldub") in flag_regs)}
+            cm = CALL_REG_RE.match(omn)
+            if cm:
+                reg = cm.group(1)
+                set_regs, flag_regs, direct_regs, _, reg_slots, last_slot = st
+                if reg not in direct_regs:
+                    slot = dict(reg_slots).get(reg, last_slot)
+                    eff = {
+                        r for r in set_regs
+                        if r != reg and not (r in flag_regs and (r + "_ldub") in flag_regs)
+                    }
                     need = 1
                     if "r5" in eff:
                         need = 2
@@ -347,9 +412,14 @@ def analyze_vtbl_calls_stock(start: int, end_limit: int, func_addrs: set, rom: b
 
 
 # Known-benign scratch-register reuse where stock happened to leave an earlier
-# unrelated store temp in r5 before a 1-arg vtable getter (verified in stock callee):
+# unrelated temp in r5 before a 1-arg vtable getter or 0-arg callback (verified in stock disasm):
 KNOWN_1ARG_CALLERS = frozenset({
     "dispatch_mode_event_handler_103634d0",  # slot 25 is a 1-arg getter; r5 held field stored before branch
+    "process_pending_update_queue",          # 0x105470ca: C++ atexit callback `call @r0` with 0 args on `r5 == 0` beq branch
+})
+KNOWN_BENIGN_SCRATCH_SLOTS = frozenset({
+    ("populate_and_send_capture_params", 23),        # 0x1041e5fe: 1st of 4 identical 1-arg slot-23 getters; r5 was scratch base ptr for @(r13,r5)
+    ("populate_and_send_four_property_structs", 23), # 0x1041f556: 1st of 4 identical 1-arg slot-23 getters; r5 was scratch base ptr
 })
 
 
@@ -455,6 +525,8 @@ def check_one_function(name: str, src: str, addr: int, end_limit: int, func_addr
             by_slot_stock.setdefault(slot, []).append((opc, need, eff))
 
     for slot, scalls in by_slot_stock.items():
+        if (name, slot) in KNOWN_BENIGN_SCRATCH_SLOTS:
+            continue
         c_slot = [len(a) for _, s, a in c_vc if s == slot]
         if not c_slot:
             continue
@@ -474,7 +546,7 @@ def check_one_function(name: str, src: str, addr: int, end_limit: int, func_addr
 
     # Check 2: total vcall multiset check (catches spilled-vtable-ptr calls like write_card_data_in_chunks [8].fn)
     if len(c_vc) == len(stock_vc):
-        s_needs = sorted(n for _, _, n, _ in stock_vc)
+        s_needs = sorted(1 if (name, s) in KNOWN_BENIGN_SCRATCH_SLOTS else n for _, s, n, _ in stock_vc)
         c_lens = sorted(len(a) for _, _, a in c_vc)
         # Only report Check 2 if not already reported by Check 1 AND there is a genuine deficit
         if any(cn < sn for cn, sn in zip(c_lens, s_needs)) and not errors:
@@ -696,7 +768,7 @@ def run_self_test(rom: bytes) -> int:
     func_addrs = {
         0x10477018, 0x10477064, 0x1052be1e, 0x1052beb4,
         0x103658cc, 0x10365906, 0x10478080, 0x104780b0,
-        0x104bcec8, 0x104bd0f4,
+        0x104bcec8, 0x104bd0f4, 0x10507ff6, 0x1050825e,
     }
     tests = [
         ("poll_virtual_method_until_nonzero BAD", "poll_virtual_method_until_nonzero",
@@ -719,6 +791,10 @@ def run_self_test(rom: bytes) -> int:
          KNOWN_BAD_DISPATCH_EVENT_BY_TYPE, 0x104bcec8, 0x104bd0f4, True),
         ("dispatch_event_by_type_104bcec8 GOOD", "dispatch_event_by_type_104bcec8",
          KNOWN_GOOD_DISPATCH_EVENT_BY_TYPE, 0x104bcec8, 0x104bd0f4, False),
+        ("format_and_dispatch_four_items call @r0 BAD", "format_and_dispatch_four_items",
+         KNOWN_BAD_FORMAT_FOUR_ITEMS, 0x10507ff6, 0x1050825e, True),
+        ("format_and_dispatch_four_items call @r0 GOOD", "format_and_dispatch_four_items",
+         KNOWN_GOOD_FORMAT_FOUR_ITEMS, 0x10507ff6, 0x1050825e, False),
     ]
     ok = True
     for label, nm, src, addr, end, expect_fail in tests:

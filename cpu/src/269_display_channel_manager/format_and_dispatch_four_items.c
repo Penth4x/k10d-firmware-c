@@ -67,7 +67,7 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
         puVar6 = &frame_.uStack_c;
         iVar3 = (((vtbl_entry*)(iVar3))[5].fn)
                           ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar3))[5].adj,
-                           frame_.auStack_64,0);
+                           frame_.auStack_64,0,puVar6);
         uVar2 = frame_.uStack_c;
         if (iVar3 != 0) {
           piVar8 = *(int **)(param_1 + 0x300);
@@ -75,7 +75,7 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
           sVar1 = *(short *)(iVar3 + 0x40);
           uVar4 = read_fourth_word_from_array(*(uint32_t *)((int)param_2 + 0x18),iVar7);
           puVar6 = (uint32_t *)compute_indexed_offset_delta(*(uint32_t *)((int)param_2 + 0x18),iVar7);
-          (((vtbl_entry*)(iVar3))[8].fn)((int)piVar8 + (int)sVar1,uVar2,uVar4);
+          (((vtbl_entry*)(iVar3))[8].fn)((int)piVar8 + (int)sVar1,uVar2,uVar4,puVar6);
         }
         iVar3 = **(int **)(param_1 + 0x300);
         (((vtbl_entry*)(iVar3))[6].fn)
