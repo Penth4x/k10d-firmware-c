@@ -9,6 +9,12 @@
 void write_word_at_offset_0x28(void *param_1,uint16_t param_2)
 
 {
-  **(uint16_t **)((int)param_1 + 0x28) = param_2;
+  /* Bug #17 (d351): Stock FCC emitted a volatile 16-bit full-mask RMW
+   * (lduh @r1, r0; and #0xffff0000, r0; or r5, r0; sth r0, @r1) on MMIO 0x5c003020.
+   * Ghidra simplified `(*reg & 0) | param_2` to a plain store, dropping both volatile
+   * and the bus read. Preserve the read+write transaction. */
+  volatile uint16_t *reg = *(volatile uint16_t **)((int)param_1 + 0x28);
+  (void)*reg;
+  *reg = param_2;
   return;
 }

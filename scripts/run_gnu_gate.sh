@@ -297,10 +297,15 @@ python3 "$SCRIPT_DIR/check_vcall_stack_args.py" --self-test --stock "$STOCK" && 
 python3 "$SCRIPT_DIR/check_vcall_stack_args.py" --stock "$STOCK" | tee "$OUTDIR/check_vcall_stack_args.txt" || VCALLSTK_RC=$?
 echo ""
 
-echo "[42/45] Running check_frm_pad_reads.py (HARD check)..."
+echo "[42/46] Running check_frm_pad_reads.py (HARD check)..."
 FRMPAD_RC=0
 python3 "$SCRIPT_DIR/check_frm_pad_reads.py" --self-test && \
 python3 "$SCRIPT_DIR/check_frm_pad_reads.py" | tee "$OUTDIR/check_frm_pad_reads.txt" || FRMPAD_RC=$?
+echo ""
+
+echo "[43/46] Running check_mmio_rmw_read.py (HARD check)..."
+MMIORMW_RC=0
+python3 "$SCRIPT_DIR/check_mmio_rmw_read.py" --self-test --stock "$STOCK" | tee "$OUTDIR/check_mmio_rmw_read.txt" || MMIORMW_RC=$?
 echo ""
 
 # Step 13: Run 300M-insn full-mode boot with etrace
@@ -539,6 +544,10 @@ if [ "$VCALLSTK_RC" -ne 0 ]; then
 fi
 if [ "$FRMPAD_RC" -ne 0 ]; then
     echo "  FAIL: check_frm_pad_reads.py reported reads into uninitialized _frm._pad_* regions (rc=$FRMPAD_RC)"
+    GATE_FAIL=1
+fi
+if [ "$MMIORMW_RC" -ne 0 ]; then
+    echo "  FAIL: check_mmio_rmw_read.py reported dropped volatile 16-bit full-mask MMIO RMW reads (rc=$MMIORMW_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then

@@ -17,7 +17,11 @@ void timer_delay_busywait(void *param_1,uint32_t param_2,ushort param_3)
 {
   ushort uVar1;
   
-  **(volatile ushort **)((int)param_1 + 0x18) = param_3 | 0x1002;
+  /* Bug #17 (d351): Stock FCC emitted a volatile 16-bit full-mask RMW
+   * (lduh @r1, r0; and #0xffff0000, r0; or r6, r0; sth r0, @r1) before the write. */
+  volatile ushort *ctrl = *(volatile ushort **)((int)param_1 + 0x18);
+  (void)*ctrl;
+  *ctrl = param_3 | 0x1002;
   **(volatile uint32_t **)((int)param_1 + 0x1c) = param_2;
   update_status_word_bits_1043c816(param_1,0,0x1000);
   update_status_word_bits_1043c816(param_1,1,1);
