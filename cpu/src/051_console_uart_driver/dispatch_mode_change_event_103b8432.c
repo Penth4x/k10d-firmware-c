@@ -21,7 +21,8 @@ void dispatch_mode_change_event_103b8432(cls_1056ac8c *param_1)
   }
   else if (((((iVar1 == 1) || (iVar1 == 2)) || ((iVar1 == 4 || ((iVar1 == 5 || (iVar1 == 8)))))) ||
            (iVar1 == 7)) || (iVar1 == 6)) {
-    iVar1 = *(int *)&param_1->field_0x2c;
+    /* Bug #18: field_0x2c is a pointer to cls_10564150; load its vtable *(int *)(param_1->field_0x2c). */
+    iVar1 = *(int *)(param_1->field_0x2c);
     (((vtbl_entry*)(iVar1))[2].fn)
               ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120065,0);
     iVar1 = call_two_helpers_in_sequence_10491ff0();

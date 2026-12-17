@@ -63,7 +63,9 @@ void dispatch_event_to_object_103a4926(cls_10564c80 *param_1,int param_2,uint32_
     case 0xf:
     case 0x10:
       if (*(char *)&param_1->field_0x50 != '\x01') goto LAB_103a4a24;
-      iVar2 = *(int *)&param_1->field_0x2c;
+      /* Bug #18: field_0x2c is a pointer to cls_10564150; load its vtable *(int *)(param_1->field_0x2c),
+       * not *(int *)&param_1->field_0x2c (which loaded the object pointer itself as the vtable). */
+      iVar2 = *(int *)(param_1->field_0x2c);
       (((vtbl_entry*)(iVar2))[2].fn)
                 ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[2].adj,0x1120065,0);
       adjust_exposure_value_counter(param_1,param_2);
@@ -77,7 +79,9 @@ void dispatch_event_to_object_103a4926(cls_10564c80 *param_1,int param_2,uint32_
       break;
     case 0x27:
     case 0x28:
-      iVar2 = *(int *)&param_1->field_0x2c;
+      /* Bug #18: field_0x2c is a pointer to cls_10564150; load its vtable *(int *)(param_1->field_0x2c),
+       * not *(int *)&param_1->field_0x2c (which loaded the object pointer itself as the vtable). */
+      iVar2 = *(int *)(param_1->field_0x2c);
       (((vtbl_entry*)(iVar2))[2].fn)
                 ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[2].adj,0x1120065,0);
       bVar4 = *(char *)&param_1->field_0x50 != '\x01';

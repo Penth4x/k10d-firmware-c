@@ -75,7 +75,8 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     case 0x2d:
       break;
     case 0xc:
-      iVar5 = *(int *)&param_1->field_0x2c;
+      /* Bug #18: field_0x2c is a pointer to cls_10564150; load its vtable *(int *)(param_1->field_0x2c). */
+      iVar5 = *(int *)(param_1->field_0x2c);
       (((vtbl_entry*)(iVar5))[2].fn)
                 ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar5))[2].adj,0x1120066,0);
       bVar2 = true;
@@ -192,7 +193,8 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
       bVar2 = true;
       goto LAB_103a6ad8;
     case 0xc:
-      iVar5 = *(int *)&param_1->field_0x2c;
+      /* Bug #18: field_0x2c is a pointer to cls_10564150; load its vtable *(int *)(param_1->field_0x2c). */
+      iVar5 = *(int *)(param_1->field_0x2c);
       (((vtbl_entry*)(iVar5))[2].fn)
                 ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar5))[2].adj,0x1120066,0);
       bVar2 = true;
@@ -303,7 +305,8 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     bVar2 = true;
     goto LAB_103a6ad8;
   case 0xc:
-    iVar5 = *(int *)&param_1->field_0x2c;
+    /* Bug #18: field_0x2c is a pointer to cls_10564150; load its vtable *(int *)(param_1->field_0x2c). */
+    iVar5 = *(int *)(param_1->field_0x2c);
     (((vtbl_entry*)(iVar5))[2].fn)
               ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar5))[2].adj,0x1120066,0);
     bVar2 = true;

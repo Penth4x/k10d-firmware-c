@@ -303,9 +303,14 @@ python3 "$SCRIPT_DIR/check_frm_pad_reads.py" --self-test && \
 python3 "$SCRIPT_DIR/check_frm_pad_reads.py" | tee "$OUTDIR/check_frm_pad_reads.txt" || FRMPAD_RC=$?
 echo ""
 
-echo "[43/46] Running check_mmio_rmw_read.py (HARD check)..."
+echo "[43/47] Running check_mmio_rmw_read.py (HARD check)..."
 MMIORMW_RC=0
 python3 "$SCRIPT_DIR/check_mmio_rmw_read.py" --self-test --stock "$STOCK" | tee "$OUTDIR/check_mmio_rmw_read.txt" || MMIORMW_RC=$?
+echo ""
+
+echo "[44/47] Running check_vtable_missing_deref.py (HARD check)..."
+VTBLDEREF_RC=0
+python3 "$SCRIPT_DIR/check_vtable_missing_deref.py" --self-test | tee "$OUTDIR/check_vtable_missing_deref.txt" || VTBLDEREF_RC=$?
 echo ""
 
 # Step 13: Run 300M-insn full-mode boot with etrace
@@ -548,6 +553,10 @@ if [ "$FRMPAD_RC" -ne 0 ]; then
 fi
 if [ "$MMIORMW_RC" -ne 0 ]; then
     echo "  FAIL: check_mmio_rmw_read.py reported dropped volatile 16-bit full-mask MMIO RMW reads (rc=$MMIORMW_RC)"
+    GATE_FAIL=1
+fi
+if [ "$VTBLDEREF_RC" -ne 0 ]; then
+    echo "  FAIL: check_vtable_missing_deref.py reported missing-deref vtable loads (rc=$VTBLDEREF_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
