@@ -37,7 +37,7 @@ def run(image, card, d):
     os.makedirs(d)
     mycard, saved, frames = (os.path.join(d, x) for x in ('card.img', 'saved.bin', 'frames'))
     shutil.copyfile(card, mycard)
-    env = dict(os.environ, FRN_BOOT_MENU='1', FRN_STRAP_BITS='', FRN_SD=mycard,
+    env = dict(os.environ, FRN_CARD_SLOT='0', FRN_BOOT_MENU='1', FRN_STRAP_BITS='', FRN_SD=mycard,
                FRN_FLASH_SAVE=saved, FRN_FRAMES=frames)
     with open(os.path.join(d, 'run.out'), 'w') as out:
         subprocess.run([sys.executable, os.path.join(HERE, 'input_run.py'), image, os.path.join(d, 'run'),

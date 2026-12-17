@@ -3,6 +3,7 @@
 # PHASE 1/2 (companion) and 2/2 (main flash), COMPLETE. Done = the SD access LED (0x5000010E bit 0) turns
 # on: the flasher blinks it forever after COMPLETE (led= trigger, qemu-frn). Compared screen for
 # screen with stock (reflash_check.py additionally checks the card is untouched and the flash result).
+#env FRN_CARD_SLOT=0
 #env FRN_BOOT_MENU=1
 #env FRN_STRAP_BITS=
 #env FRN_SD=@selfcard

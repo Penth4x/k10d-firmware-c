@@ -96,8 +96,8 @@ in_bootblock = lambda pc: pc is not None and 0x100F0000 <= pc < 0x10100000
 
 def case_first_boot_bit6(c):
     fb = scenario('first_boot')
-    r0, _, f0 = c.run('fb_bit6_low', fb, dict(IDLE_IGNORE))
-    r1, _, f1 = c.run('fb_bit6_high', fb, dict(IDLE_IGNORE, FRN_GPIO107='c0'))
+    r0, _, f0 = c.run('fb_bit6_low', fb, dict(IDLE_IGNORE, FRN_CARD_SLOT='0'))
+    r1, _, f1 = c.run('fb_bit6_high', fb, dict(IDLE_IGNORE, FRN_CARD_SLOT='0', FRN_GPIO107='c0'))
     a, b = frames_digests(f0), frames_digests(f1)
     ok = 'PASS' in r0 and 'PASS' in r1 and a == b and len(a) >= 20
     return ok, 'bit6 low: %s, %d screens; bit6 high: %s, %d screens; identical: %s' % (r0, len(a), r1, len(b), a == b)
@@ -167,7 +167,7 @@ def case_mode1_bit6_high(c):
 
 def case_capture(c):
     card = c.card('capture')
-    res, _, _ = c.run('capture', scenario('capture'), dict(IDLE_IGNORE, FRN_SD=card), timeout=3000)
+    res, _, _ = c.run('capture', scenario('capture'), dict(IDLE_IGNORE, FRN_SD=card, FRN_CARD_SLOT='0'), timeout=3000)
     sys.path.insert(0, HERE)
     jpeg = fat_read(card, ['DCIM', '100PENTX', 'IMGP0001.JPG'])
     size = None
