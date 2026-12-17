@@ -42,11 +42,10 @@ void dispatch_four_virtual_queries(int param_1)
   _cfg_10.uStack_c = 0;
   _cfg_10.uStack_a = 0;
   iVar2 = *(int *)(*(int *)(param_1 + 0x2c) + 4);
-  _cfg_38.uStack_31 = 1;
-  _cfg_38.puStack_38 = &_cfg_10.uStack_a;
+  /* Stock (0x104214c2/ca): st r11,@r15 and stb r9,@(7,r15) pass 5th (&uStack_a) and 6th (1) stack args. */
   (((vtbl_entry*)(iVar2))[28].fn)
-            (*(int *)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar2))[28].adj,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c
-            );
+            (*(int *)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar2))[28].adj,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c,
+             &_cfg_10.uStack_a,1);
   if (*(char *)(*(int *)(param_1 + 0xf4) + 0x40) != '\0') {
     append_bytes_to_ring_buffer(*(int *)(param_1 + 0xf4),0x1059d428/*ROM*/,0);
     parse_and_store_buffered_records(*(int *)(param_1 + 0xf4),(void *)(uint)_cfg_10.uStack_10,1,0);
@@ -82,9 +81,8 @@ void dispatch_four_virtual_queries(int param_1)
   iVar3 = *(int *)(iVar2 + 4);
   sVar1 = *(short *)(iVar3 + 0xe0);
   pcVar4 = *(code **)(iVar3 + 0xe4);
-  *ppuVar5 = &_cfg_10.uStack_a;
-  *(uint8_t *)((int)ppuVar5 + 7) = 0;
-  (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c);
+  /* Stock (0x1042161a/22, 0x10421808/10): passes 5th (&uStack_a) and 6th (0) stack args. */
+  (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c,&_cfg_10.uStack_a,0);
   if (*(char *)(*(int *)(param_1 + 0xf4) + 0x40) != '\0') {
     append_bytes_to_ring_buffer(*(int *)(param_1 + 0xf4),0x1059d494/*ROM*/,0);
     parse_and_store_buffered_records(*(int *)(param_1 + 0xf4),(void *)(uint)_cfg_10.uStack_10,1,0);
@@ -120,9 +118,8 @@ void dispatch_four_virtual_queries(int param_1)
   iVar3 = *(int *)(iVar2 + 4);
   sVar1 = *(short *)(iVar3 + 0xe8);
   pcVar4 = *(code **)(iVar3 + 0xec);
-  *ppuVar5 = &_cfg_10.uStack_a;
-  *(uint8_t *)((int)ppuVar5 + 7) = 1;
-  (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c);
+  /* Stock (0x10421772/78): passes 5th (&uStack_a) and 6th (1) stack args. */
+  (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c,&_cfg_10.uStack_a,1);
   if (*(char *)(*(int *)(param_1 + 0xf4) + 0x40) != '\0') {
     append_bytes_to_ring_buffer(*(int *)(param_1 + 0xf4),0x1059d500/*ROM*/,0);
     copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_10),(int)(1),(void *)(0));
@@ -135,9 +132,8 @@ void dispatch_four_virtual_queries(int param_1)
   iVar3 = *(int *)(iVar2 + 4);
   sVar1 = *(short *)(iVar3 + 0xe8);
   pcVar4 = *(code **)(iVar3 + 0xec);
-  *ppuVar5 = &_cfg_10.uStack_a;
-  *(uint8_t *)((int)ppuVar5 + 7) = 0;
-  (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c);
+  /* Stock (0x1042161a/22, 0x10421808/10): passes 5th (&uStack_a) and 6th (0) stack args. */
+  (*pcVar4)(iVar2 + sVar1,&_cfg_10.uStack_10,&_cfg_10.uStack_e,&_cfg_10.uStack_c,&_cfg_10.uStack_a,0);
   if (*(char *)(*(int *)(param_1 + 0xf4) + 0x40) != '\0') {
     append_bytes_to_ring_buffer(*(int *)(param_1 + 0xf4),0x1059d50c/*ROM*/,0);
     copy_stream_bytes_into_struct((int)(*(uint32_t *)(param_1 + 0xf4)),(void *)(uintptr_t)(_cfg_10.uStack_10),(int)(1),(void *)(0));

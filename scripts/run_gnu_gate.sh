@@ -285,14 +285,20 @@ python3 "$SCRIPT_DIR/check_narrow_struct_width.py" --self-test --stock "$STOCK" 
 python3 "$SCRIPT_DIR/check_narrow_struct_width.py" --stock "$STOCK" | tee "$OUTDIR/check_narrow_struct_width.txt" || NARROWST_RC=$?
 echo ""
 
-echo "[40/43] Running check_dropped_stack_init.py (HARD check)..."
+echo "[40/44] Running check_dropped_stack_init.py (HARD check)..."
 STKINIT_RC=0
 python3 "$SCRIPT_DIR/check_dropped_stack_init.py" --self-test --stock "$STOCK" && \
 python3 "$SCRIPT_DIR/check_dropped_stack_init.py" --stock "$STOCK" | tee "$OUTDIR/check_dropped_stack_init.txt" || STKINIT_RC=$?
 echo ""
 
+echo "[41/44] Running check_vcall_stack_args.py (HARD check)..."
+VCALLSTK_RC=0
+python3 "$SCRIPT_DIR/check_vcall_stack_args.py" --self-test --stock "$STOCK" && \
+python3 "$SCRIPT_DIR/check_vcall_stack_args.py" --stock "$STOCK" | tee "$OUTDIR/check_vcall_stack_args.txt" || VCALLSTK_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
-echo "[41/43] Running 300M-insn full-mode boot..."
+echo "[42/44] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
 FRN_ETRACE_MAXINSN=300000000 \
 FRN_INPUT_IDLE_IGNORE=2,5,6,23 \
@@ -519,6 +525,10 @@ if [ "$NARROWST_RC" -ne 0 ]; then
 fi
 if [ "$STKINIT_RC" -ne 0 ]; then
     echo "  FAIL: check_dropped_stack_init.py reported unwritten stack arrays initialized in stock (rc=$STKINIT_RC)"
+    GATE_FAIL=1
+fi
+if [ "$VCALLSTK_RC" -ne 0 ]; then
+    echo "  FAIL: check_vcall_stack_args.py reported indirect/vtable calls missing 5th+ stack args (rc=$VCALLSTK_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
