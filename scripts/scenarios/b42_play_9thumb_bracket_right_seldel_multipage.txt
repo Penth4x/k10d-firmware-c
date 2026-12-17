@@ -1,0 +1,45 @@
+# Batch 42: Playback 9-thumb Select & Delete multipage (@photocard_12) via bracket_right (0x28 = 9-thumb!) -> backspace (Select&Delete!) -> mark #12/#11 -> up x3 to page 1 -> mark -> backspace -> up -> ret -> 003/process_sensor_readout_buffer_1036457e (1.1KB!)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@photocard_12
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Playback -> bracket_right (0x28 = 9-thumb grid!) -> backspace (Select&Delete!) -> ret (mark #12) -> left -> ret (mark #11) -> up x3 (cross to page 1!) -> ret (mark on page 1!) -> down x3 -> backspace -> up -> ret!
+idle=12000000:key=v;
+idle=30000000:key=bracket_right;
+idle=35000000:key=backspace;
+idle=25000000:key=ret;
+idle=20000000:key=left;
+idle=20000000:key=ret;
+idle=20000000:key=up;
+idle=20000000:key=up;
+idle=20000000:key=up;
+idle=30000000:key=ret;
+idle=20000000:key=down;
+idle=20000000:key=down;
+idle=20000000:key=down;
+idle=25000000:key=backspace;
+idle=25000000:key=up;
+idle=20000000:key=ret;
+idle=45000000:pause;
+idle=15000000:exit;

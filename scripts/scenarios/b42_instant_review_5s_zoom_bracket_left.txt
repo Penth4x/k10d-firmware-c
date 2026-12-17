@@ -1,0 +1,64 @@
+# Batch 42: Instant Review 5sec + Histogram [x] + Bright/Dark [x] -> wait on compute_and_store_pair_values -> up/down RGB histogram -> bracket_left x3 (0x27 Zoom IN!) -> pan -> bracket_right x3 -> backspace Delete -> up -> ret! Targets ALL 046_menu_display_control funcs!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Menu -> Playback (right) -> Instant Review (down x2 -> right) -> Display Time (right -> down x2 = 5sec -> ret) -> Histogram (down -> right) -> Bright/Dark (down -> right) -> m -> m!
+idle=12000000:key=m;
+idle=12000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=12000000:key=right;
+idle=12000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=12000000:key=ret;
+idle=10000000:key=down;
+idle=12000000:key=right;
+idle=10000000:key=down;
+idle=12000000:key=right;
+idle=12000000:key=m;
+idle=12000000:key=m;
+idle=15000000:pause;
+# Shoot -> wait for compute_and_store_pair_values (State 2 Histogram!) -> up (RGB!) -> down (Bright!) -> bracket_left x3 (0x27 Zoom IN!) -> pan -> bracket_right x3 -> backspace Delete -> up -> ret!
+idle=12000000:down=s;
+insns=22000000~24000000:down=spc;
+insns=25000000~27000000:up=spc;
+insns=8000000~10000000:up=s;
+fn=compute_and_store_pair_values~120000000:pause;
+insns=10000000~12000000:key=up;
+insns=18000000~20000000:key=down;
+insns=18000000~20000000:key=bracket_left;
+insns=15000000~18000000:key=bracket_left;
+insns=15000000~18000000:key=bracket_left;
+insns=15000000~18000000:key=right;
+insns=15000000~18000000:key=down;
+insns=15000000~18000000:key=bracket_right;
+insns=15000000~18000000:key=bracket_right;
+insns=15000000~18000000:key=bracket_right;
+insns=15000000~18000000:key=backspace;
+insns=15000000~18000000:key=up;
+insns=15000000~18000000:key=ret;
+idle=35000000:pause;
+idle=15000000:exit;

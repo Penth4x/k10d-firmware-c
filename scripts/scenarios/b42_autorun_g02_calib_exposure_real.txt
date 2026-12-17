@@ -1,0 +1,12 @@
+# Batch 42: AUTORUN.421 (with FRN_POKE=8001e2f0:5aa5a55a!) Group 0x02 cmd 4 ($ 2 4 3 1 100 1) -> store_and_call_helper -> process_sensor_readout_data -> run_exposure_sequence_1041cd02 (1.5KB!) -> populate_and_send_four_property_structs (3.8KB!)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@autorun_b41_g02_calib
+#env FRN_POKE=8001e2f0:5aa5a55a
+#env FRN_POKE_SZ=4
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=100000
+#env FRN_POKE_PERIOD=200000
+insns=120000000~125000000:pause;
+insns=120000000~125000000:pause;
+insns=20000000~22000000:key=ret;
+insns=15000000~16000000:exit;
