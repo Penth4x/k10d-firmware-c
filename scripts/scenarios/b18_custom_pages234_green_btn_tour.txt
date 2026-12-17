@@ -1,0 +1,59 @@
+# Batch 18: Unlock Custom Setting -> traverse Custom 2/6, 3/6, 4/6 -> Custom 4/6 row 5 (Green button in TAv & M = 2: Tv Shift) -> shoot JPEG!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# m -> left (Custom 1/6) -> down -> right (unlock [x])
+idle=10000000:key=m;
+idle=10000000:key=left;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+# Custom 2/6
+idle=10000000:key=dot;
+idle=12000000:pause;
+# Custom 3/6
+idle=10000000:key=dot;
+idle=12000000:pause;
+# Custom 4/6
+idle=10000000:key=dot;
+idle=12000000:pause;
+# Row 5 (down x5 -> Color Space?): right -> down -> ret -> m -> shoot!
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=down;
+idle=10000000:key=ret;
+idle=10000000:key=m;
+idle=15000000:pause;
+idle=10000000:down=s;
+insns=20000000~22000000:down=spc;
+insns=12000000~14000000:up=spc;
+insns=12000000~14000000:up=s;
+idle=40000000:pause;
+idle=15000000:exit;

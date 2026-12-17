@@ -1,0 +1,12 @@
+# Batch 18: Zero-poke door-open MODSET.TXT exercising 8 untested service tokens (SI_ALL_ON, SR_BULB, VLENS_CTRL, DSP_ADJ_DAT_WRITE/READ, AF_PINT_DISP, CPU_ADJ_FLG_CLEAR, ICCD_PINT_OFF_CLEAR)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset_service_tokens
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=80000000~85000000:pause;
+insns=20000000~22000000:key=rec2_08_08;
+insns=60000000~65000000:pause;
+insns=20000000~22000000:key=ret;
+insns=40000000~45000000:pause;
+insns=20000000~22000000:key=m;
+insns=30000000~35000000:exit;

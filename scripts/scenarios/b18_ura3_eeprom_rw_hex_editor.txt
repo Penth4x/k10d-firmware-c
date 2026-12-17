@@ -1,0 +1,41 @@
+# Batch 18: Zero-poke ura-menu 3 -> EEPROM READ/WRITE hex editor (186_sr_calibration_ui/draw_eeprom_rw_screen_1048a0ec)!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+idle=15000000:pause;
+# up x9: ura1 row2 -> ura4 row7..2 (6 ups) -> ura3 row6..4 (3 ups = EEPROM READ/WRITE!)
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=up;
+insns=15000000~16000000:key=ret;
+insns=25000000~26000000:pause;
+# Edit ADDRESS nibbles + move to DATA row + edit 4-digit DATA nibbles + READ + WRITE
+insns=12000000~13000000:key=dot;
+insns=12000000~13000000:key=right;
+insns=12000000~13000000:key=dot;
+insns=12000000~13000000:key=comma;
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=dot;
+insns=12000000~13000000:key=right;
+insns=12000000~13000000:key=dot;
+insns=12000000~13000000:key=right;
+insns=12000000~13000000:key=dot;
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=ret;
+insns=25000000~26000000:pause;
+insns=12000000~13000000:key=down;
+insns=12000000~13000000:key=ret;
+insns=25000000~26000000:pause;
+insns=12000000~13000000:key=m;
+insns=15000000~16000000:key=m;
+insns=15000000~16000000:exit;
