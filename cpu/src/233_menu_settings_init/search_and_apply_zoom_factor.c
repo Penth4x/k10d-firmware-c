@@ -50,7 +50,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     cls_105b9458 cStack_2d8;  /* +0x00 */
     uint32_t auStack_c4[2];  /* +0x214 */
   } _cfg_2d8;
-  struct {   /* stock frame layout: the callee reads past auStack_bc */
+  struct {   /* stock frame layout: SP-0xbc .. SP-0x7c (0x40 bytes; includes auStack_88 + local_84) */
     uint32_t auStack_bc[4];
     uint16_t uStack_ac;
     uint16_t uStack_aa;
@@ -63,26 +63,26 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     uint16_t uStack_8e;
     uint16_t uStack_8c;
     uint16_t uStack_8a;
+    uint16_t auStack_88[2];
+    uint8_t local_84[8];
   } _cfg_bc;
-  uint16_t auStack_88 [2];
-  uint8_t local_84 [8];
   struct {   /* stock frame layout: SP-0x7c .. SP-0x62 (0x1a bytes) */
-    uint8_t auStack_7c[16];
+    uint32_t auStack_7c[4];
     uint16_t uStack_6c;
     uint16_t uStack_6a;
     uint16_t uStack_68;
     uint16_t uStack_66;
     uint16_t uStack_64;
   } _cfg_7c;
-  struct {   /* stock frame layout: SP-0x60 .. SP-0x44 (0x1c bytes) */
+  struct {   /* stock frame layout: SP-0x60 .. SP-0x3c (0x24 bytes; includes local_44) */
     uint32_t auStack_60[4];
     uint16_t uStack_50;
     uint16_t uStack_4e;
     uint16_t uStack_4c;
     uint16_t uStack_4a;
     uint16_t auStack_48[2];
+    uint32_t local_44[2];
   } _cfg_60;
-  uint32_t local_44 [2];
   uint32_t auStack_3c[6];
   struct {   /* stock frame layout: SP-0x24 .. SP-0x8 (0x1c bytes) */
     uint uStack_24;  /* +0x00 */
@@ -148,7 +148,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     _cfg_bc.uStack_8e = 0;
     _cfg_bc.uStack_8c = 0;
     _cfg_bc.uStack_8a = 0;
-    auStack_88[0] = 0;
+    _cfg_bc.auStack_88[0] = 0;
     _cfg_bc.auStack_a0[1] = *(uint32_t *)(param_4 + 0x20);
     _cfg_bc.auStack_a0[2] = *(uint32_t *)(param_4 + 0x24);
     _cfg_bc.auStack_a0[3] = *(uint32_t *)(param_4 + 0x28);
@@ -161,42 +161,42 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     uVar6 = read_struct_field_at_offset_4(puVar15);
     _cfg_bc.uStack_8e = (uint16_t)uVar6;
     _cfg_bc.uStack_8a = 0;
-    auStack_88[0] = 0;
-    copy_transformed_pair(local_84,(void *)param_3);
+    _cfg_bc.auStack_88[0] = 0;
+    copy_transformed_pair(_cfg_bc.local_84,(void *)param_3);
     iVar11 = 8;
     do {
       iVar16 = iVar11 + -4;
-      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)auStack_88 + iVar11);
+      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)_cfg_bc.auStack_88 + iVar11);
       iVar11 = iVar16;
     } while (iVar16 != 0);
     puVar15 = auStack_2e4 + 1;
     iVar16 = return_first_word_1045c514(puVar15);
     free_heap_if_flagged_1045c402(puVar15,2);
-    copy_transformed_pair(local_84,(void *)param_3);
+    copy_transformed_pair(_cfg_bc.local_84,(void *)param_3);
     iVar11 = 8;
     do {
       iVar17 = iVar11 + -4;
-      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)auStack_88 + iVar11);
+      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)_cfg_bc.auStack_88 + iVar11);
       iVar11 = iVar17;
     } while (iVar17 != 0);
     iVar17 = read_struct_field_at_offset_4(puVar15);
     free_heap_if_flagged_1045c402(puVar15,2);
     iVar13 = return_first_word_1045c514(_cfg_2d8.auStack_c4);
-    copy_transformed_pair(local_84,(void *)param_3);
+    copy_transformed_pair(_cfg_bc.local_84,(void *)param_3);
     iVar11 = 8;
     do {
       iVar18 = iVar11 + -4;
-      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)auStack_88 + iVar11);
+      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)_cfg_bc.auStack_88 + iVar11);
       iVar11 = iVar18;
     } while (iVar18 != 0);
     iVar18 = return_first_word_1045c514(puVar15);
     free_heap_if_flagged_1045c402(puVar15,2);
     iVar14 = read_struct_field_at_offset_4(_cfg_2d8.auStack_c4);
-    copy_transformed_pair(local_84,(void *)param_3);
+    copy_transformed_pair(_cfg_bc.local_84,(void *)param_3);
     iVar11 = 8;
     do {
       iVar19 = iVar11 + -4;
-      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)auStack_88 + iVar11);
+      *(uint32_t *)((int)auStack_2e4 + iVar11) = *(uint32_t *)((int)_cfg_bc.auStack_88 + iVar11);
       iVar11 = iVar19;
     } while (iVar19 != 0);
     iVar11 = read_struct_field_at_offset_4(puVar15);
@@ -254,6 +254,11 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
         _cfg_7c.uStack_68 = 0;
         _cfg_7c.uStack_66 = 0;
         _cfg_7c.uStack_64 = 0;
+        /* stock 0x104c7b7e..0x104c7ba6 (dropped by Ghidra deadcode elimination): copy Stage-1 YUV buffer pointers */
+        _cfg_7c.auStack_7c[1] = _cfg_2d8.cStack_2d8.field_0x20;
+        _cfg_7c.auStack_7c[2] = _cfg_2d8.cStack_2d8.field_0x24;
+        _cfg_7c.auStack_7c[3] = _cfg_2d8.cStack_2d8.field_0x28;
+        _cfg_7c.auStack_7c[0] = _cfg_2d8.cStack_2d8.field_0x1c;
         uVar6 = return_first_word_1045c514(ppuVar12);
         _cfg_7c.uStack_68 = (uint16_t)uVar6;
         uVar6 = return_first_word_1045c514(ppuVar12);
@@ -281,20 +286,20 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
         _cfg_60.auStack_48[0] = _cfg_60.uStack_50;
         uVar6 = return_first_word_1045c514((uint32_t *)(param_5 + 0x2c));
         _cfg_60.uStack_4c = (uint16_t)uVar6;
-        copy_two_words_from_param2((int)local_84,param_5);
+        copy_two_words_from_param2((int)_cfg_bc.local_84,param_5);
         iVar10 = 8;
         do {
           iVar11 = iVar10 + -4;
-          *(uint32_t *)((int)_cfg_60.auStack_48 + iVar10) = *(uint32_t *)((int)auStack_88 + iVar10);
+          *(uint32_t *)((int)_cfg_60.auStack_48 + iVar10) = *(uint32_t *)((int)_cfg_bc.auStack_88 + iVar10);
           iVar10 = iVar11;
         } while (iVar11 != 0);
-        uVar6 = return_first_word_1045c514(local_44);
+        uVar6 = return_first_word_1045c514(_cfg_60.local_44);
         _cfg_60.uStack_50 = (uint16_t)uVar6;
-        free_heap_if_flagged_1045c402(local_44,2);
-        copy_two_words_from_param2((int)local_44,param_5);
-        uVar6 = read_struct_field_at_offset_4(local_44);
+        free_heap_if_flagged_1045c402(_cfg_60.local_44,2);
+        copy_two_words_from_param2((int)_cfg_60.local_44,param_5);
+        uVar6 = read_struct_field_at_offset_4(_cfg_60.local_44);
         _cfg_60.uStack_4e = (uint16_t)uVar6;
-        free_heap_if_flagged_1045c402(local_44,2);
+        free_heap_if_flagged_1045c402(_cfg_60.local_44,2);
         _cfg_60.uStack_4a = 0;
         _cfg_60.auStack_48[0] = 0;
         uVar6 = *(uint32_t *)(param_1 + 0x4c);
