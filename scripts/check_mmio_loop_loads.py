@@ -45,7 +45,7 @@ ALLREGS = frozenset(f"r{i}" for i in range(16))
 
 GLOB_ADDR_RE = re.compile(
     r"\b_?(?:DAT|uRam|iRam|bRam|sRam|cRam|auRam|abRam|aiRam|asRam|"
-    r"puRam|piRam|pbRam|pRam|PTR_DAT)_([0-9a-fA-F]{8})\b"
+    r"puRam|piRam|pbRam|pRam|PTR_DAT)_?([0-9a-fA-F]{8})\b"
 )
 LIT_DEREF_RE = re.compile(
     r"\*\s*\(\s*([^()]*\*)\s*\)\s*(?:\(\s*)?(0x[0-9a-fA-F]{3,8})\b"
@@ -57,6 +57,7 @@ def is_mmio_addr(a: int) -> bool:
         (0 <= a < 0x1000)
         or (0x40000000 <= a < 0x60000000)
         or (0x66000000 <= a < 0x69000000)
+        or (0x6b000000 <= a < 0x6c000000)
     )
 
 
