@@ -20,8 +20,7 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
 
 {
   short this_adj;
-  int vtbl_ptr_b;
-  int copy_off;
+  vtbl_entry *vtbl_slot3;
   int word_a;
   int word_b;
   uint32_t second_word;
@@ -54,9 +53,9 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   vtbl_a = *(int *)(obj_a + 0xc);
   ((vtbl_entry *)vtbl_a)[3].fn(buf_c, ((vtbl_entry *)vtbl_a)[3].adj + obj_a);
 
-  /* vtbl[2] on obj_b (at offset 0x18 in vtable): fill buf_d */
-  vtbl_ptr_b = *(int *)(obj_b + 0xc) + vtbl_off_0x18;
-  (**(code **)(vtbl_ptr_b + 2))(buf_d, *(short *)vtbl_ptr_b + obj_b);
+  /* vtbl[3] on obj_b (at offset 0x18 in vtable): fill buf_d */
+  vtbl_slot3 = (vtbl_entry *)(*(int *)(obj_b + 0xc) + vtbl_off_0x18);
+  (vtbl_slot3->fn)(buf_d, vtbl_slot3->adj + obj_b);
 
   word_a = return_first_word_1045c514(buf_b);
   word_b = return_first_word_1045c514(buf_a);

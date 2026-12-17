@@ -318,6 +318,11 @@ MIRSW_RC=0
 python3 "$SCRIPT_DIR/check_menu_item_register_switches.py" --self-test --stock "$STOCK" | tee "$OUTDIR/check_menu_item_register_switches.txt" || MIRSW_RC=$?
 echo ""
 
+echo "[46/49] Running check_unaligned_int_derefs.py (HARD check)..."
+UNALDEREF_RC=0
+python3 "$SCRIPT_DIR/check_unaligned_int_derefs.py" --self-test | tee "$OUTDIR/check_unaligned_int_derefs.txt" || UNALDEREF_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
 echo "[43/45] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
@@ -566,6 +571,10 @@ if [ "$VTBLDEREF_RC" -ne 0 ]; then
 fi
 if [ "$MIRSW_RC" -ne 0 ]; then
     echo "  FAIL: check_menu_item_register_switches.py reported scrambled menu_item_register switch item IDs (rc=$MIRSW_RC)"
+    GATE_FAIL=1
+fi
+if [ "$UNALDEREF_RC" -ne 0 ]; then
+    echo "  FAIL: check_unaligned_int_derefs.py reported unaligned scalar-base pointer derefs (rc=$UNALDEREF_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
