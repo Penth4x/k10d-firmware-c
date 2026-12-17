@@ -1,0 +1,10 @@
+# Batch 24: Zero-poke card-door MODSET [EEPROM_STORE] -> service_op_dispatch param_2[10] -> dumps KB421.EEP!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:EEPROM_STORE
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=120000000~130000000:pause;
+idle=25000000:pause;
+idle=10000000:key=rec2_08_08;
+insns=20000000~22000000:pause;
+insns=15000000~16000000:exit;

@@ -1,0 +1,10 @@
+# Batch 24: Zero-poke card-door MODSET [USR_DAT_CLEAR] -> service_op_dispatch param_2[4] -> clears user settings!
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:USR_DAT_CLEAR
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=80000000~85000000:pause;
+idle=20000000:pause;
+idle=10000000:key=rec2_08_08;
+insns=20000000~22000000:pause;
+insns=15000000~16000000:exit;
