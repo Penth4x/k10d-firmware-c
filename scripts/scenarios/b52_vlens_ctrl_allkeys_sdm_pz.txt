@@ -1,0 +1,27 @@
+# Batch 52: MODSET [VLENS_CTRL] pressing all camera keys to hit SDM On (key 9 -> 161/set_flag_from_bool_104706f6) & PZ On (key 10 -> 161/set_flag_at_offset_0x2c)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@modset:VLENS_CTRL
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+idle=10000000:key=rec2_08_08;
+insns=20000000~22000000:pause;
+insns=10000000~12000000:key=e;
+insns=10000000~12000000:key=g;
+insns=10000000~12000000:key=w;
+insns=10000000~12000000:key=z;
+insns=10000000~12000000:key=u;
+insns=10000000~12000000:key=r;
+insns=10000000~12000000:key=x;
+insns=10000000~12000000:key=a;
+insns=10000000~12000000:key=s;
+insns=10000000~12000000:key=i;
+insns=10000000~12000000:key=f;
+insns=10000000~12000000:key=v;
+insns=10000000~12000000:key=backspace;
+insns=10000000~12000000:key=dot;
+insns=10000000~12000000:key=comma;
+insns=10000000~12000000:key=bracket_right;
+insns=10000000~12000000:key=bracket_left;
+insns=15000000~18000000:exit;

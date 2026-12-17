@@ -1,0 +1,6 @@
+# Batch 52: Factory KB421.BIN + KBCHG.BIN + NOWAIT full main-flash update to COMPLETE LED blink
+#env FRN_CARD_SLOT=1
+#env FRN_GPIO107=80
+#env FRN_SD=@factory_kb421_main
+insns=14000000~15000000:pause;
+led=1~3000000000:exit;
