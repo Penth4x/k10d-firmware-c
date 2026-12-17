@@ -362,12 +362,12 @@ LAB_1050cf78:
     bVar10 = false;
   }
   else {
-    puVar1 = (uint32_t *)(param_1 + 0x68);
+    uint32_t *evflg = (uint32_t *)(param_1 + 0x68);
     *(uint8_t *)(param_1 + 0x80) = 0;
-    eventflag_clr_flg(puVar1,0x200000);
+    eventflag_clr_flg(evflg,0x200000);
     call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28),(uint)puVar1);
-    eventflag_wai_flg(puVar1,0x200000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar1,0x200000);
+    eventflag_wai_flg(evflg,0x200000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+    eventflag_clr_flg(evflg,0x200000);
     if (param_4 != 0) {
       dispatch_event_via_virtual_slot_1050d12e(param_1,(void *)param_4,0);
     }

@@ -503,8 +503,153 @@ KNOWN_GOOD_INIT_FIFTEEN = KNOWN_BAD_INIT_FIFTEEN.replace(
     "(void *)0x200, (void *)0x198",
 )
 
+KNOWN_BAD_INIT_SENSOR = """/* @k10d initialize_sensor_object_from_config @ 0x1050c472 */
+bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,int param_4,int param_5)
+{
+  uint32_t *puVar1;
+  puVar1 = (uint32_t *)alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x2c),param_1 + 4);
+  if (param_2 == 0) {
+    remove_node_from_list(*(int *)(param_1 + 0x2c),puVar1);
+  }
+  else {
+    puVar1 = (uint32_t *)(param_1 + 0x68);
+    *(uint8_t *)(param_1 + 0x80) = 0;
+    eventflag_clr_flg(puVar1,0x200000);
+    call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28),(uint)puVar1);
+    eventflag_wai_flg(puVar1,0x200000,(uint32_t *)0x0,_DAT_105a2af0);
+  }
+  return true;
+}
+"""
 
-def run_self_test(name2va, name2path):
+KNOWN_GOOD_INIT_SENSOR = """/* @k10d initialize_sensor_object_from_config @ 0x1050c472 */
+bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,int param_4,int param_5)
+{
+  uint32_t *puVar1;
+  puVar1 = (uint32_t *)alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x2c),param_1 + 4);
+  if (param_2 == 0) {
+    remove_node_from_list(*(int *)(param_1 + 0x2c),puVar1);
+  }
+  else {
+    uint32_t *evflg = (uint32_t *)(param_1 + 0x68);
+    *(uint8_t *)(param_1 + 0x80) = 0;
+    eventflag_clr_flg(evflg,0x200000);
+    call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28),(uint)puVar1);
+    eventflag_wai_flg(evflg,0x200000,(uint32_t *)0x0,_DAT_105a2af0);
+  }
+  return true;
+}
+"""
+
+BARE_IDENT_RE = re.compile(
+    r"^\(?\s*(?:\([A-Za-z0-9_ *]+\)\s*)*\(?\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)?\s*\)?$"
+)
+CALL_IDENT_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+LOCAL_ASSIGN_RE = re.compile(r"(?<![A-Za-z0-9_.*>])\b([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)\s*([^;]+);")
+C_KEYWORDS = frozenset({"if", "while", "for", "return", "else", "switch"})
+
+
+def _stock_call_target_name(insns, call_pc: int, va2name: dict) -> str:
+    for i, (pc, t, _) in enumerate(insns):
+        if pc == call_pc:
+            m = re.search(r"<([A-Za-z_][A-Za-z0-9_]*)>", t)
+            if m:
+                return m.group(1)
+            m0 = re.search(r"0x([0-9a-f]{8})", t)
+            if m0:
+                tva = int(m0.group(1), 16)
+                return va2name.get(tva, f"0x{tva:08x}")
+            for j in range(i - 1, max(-1, i - 6), -1):
+                m2 = re.search(r"ldi:32 #0x([0-9a-f]{8})[^,]*,r12", insns[j][1])
+                if m2:
+                    tva = int(m2.group(1), 16)
+                    return va2name.get(tva, f"0x{tva:08x}")
+            return "INDIRECT"
+    return "UNKNOWN"
+
+
+def check_text_reassigned_locals(text: str, rel_path: str, name2va: dict, name2path: dict, va2name: dict, use_cache: dict):
+    """Detect locals previously assigned a call result, overwritten by a non-call
+    assignment in the same straight-line block, then passed where stock passes
+    the earlier call's RETVAL (e.g. initialize_sensor_object_from_config)."""
+    hm = re.search(r"@k10d (\S+) @ 0x([0-9a-f]+)", text)
+    if not hm:
+        return []
+    caller_fn = hm.group(1)
+    caller_va = int(hm.group(2), 16)
+    if not (frdis.BASE <= caller_va < frdis.BASE + len(frdis.FW) - 4):
+        return []
+    code = mask_comments(text)
+    b = code.find("{")
+    if b < 0:
+        return []
+    body = code[b:]
+    assigns_by_var = {}
+    for m in LOCAL_ASSIGN_RE.finditer(body):
+        v = m.group(1)
+        if v in C_KEYWORDS:
+            continue
+        assigns_by_var.setdefault(v, []).append((m.start(), m.end(), m.group(2).strip()))
+    sig_params = extract_sig_param_map(text)
+    sus = []
+    for v, alist in assigns_by_var.items():
+        if len(alist) < 2 or v in sig_params:
+            continue
+        call_fns = set()
+        for idx, (_, e, rhs) in enumerate(alist):
+            rhs_fns = {cm.group(1) for cm in CALL_IDENT_RE.finditer(rhs) if cm.group(1) in name2va}
+            if rhs_fns:
+                call_fns |= rhs_fns
+            elif call_fns:
+                nxt_a = alist[idx + 1][0] if idx + 1 < len(alist) else len(body)
+                seg = body[e:nxt_a]
+                stop = re.search(r"[{}]|LAB_[0-9a-fA-F]+:", seg)
+                if stop:
+                    seg = seg[: stop.start()]
+                if re.search(rf"\b{re.escape(v)}\b", seg):
+                    sus.append((v, rhs, call_fns.copy(), e, e + len(seg)))
+    if not sus:
+        return []
+    try:
+        insns, call_states = build_cfg_and_solve(caller_va)
+    except Exception:
+        return []
+    if not insns:
+        return []
+    bad = []
+    for v, rhs, prev_fns, seg_s, seg_e in sus:
+        seg = code[b + seg_s : b + seg_e]
+        callees_in_seg = {cm.group(1) for cm in CALL_IDENT_RE.finditer(seg) if cm.group(1) in name2va}
+        for callee in sorted(callees_in_seg):
+            cva = name2va[callee]
+            c_calls = calls(code, callee)
+            s_idxs = stock_calls(insns, cva)
+            if len(c_calls) != len(s_idxs) or not c_calls:
+                continue
+            for k, (ca, _, args) in enumerate(c_calls):
+                if not (b + seg_s <= ca < b + seg_e):
+                    continue
+                for ai, arg in enumerate(args[:4]):
+                    mi = BARE_IDENT_RE.match(arg.strip())
+                    if not mi or mi.group(1) != v:
+                        continue
+                    cst = call_states.get(s_idxs[k], {})
+                    val = cst.get(f"r{4 + ai}")
+                    if val and val[0] == "RETVAL":
+                        call_pc = int(val[1].split("@0x")[1], 16)
+                        src_fn = _stock_call_target_name(insns, call_pc, va2name)
+                        if src_fn in prev_fns and callee_uses_param_non_varargs(
+                            name2path.get(callee, ""), ai + 1, use_cache
+                        ):
+                            bad.append((
+                                rel_path, caller_fn, callee, k, ai, arg.strip(),
+                                ("STALE_LOCAL_RETVAL", f"overwritten={rhs[:40]} vs stock={src_fn}()"),
+                                insns[s_idxs[k]][0],
+                            ))
+    return bad
+
+
+def run_self_test(name2va, name2path, va2name):
     specs = [(5, "map_mode_index_to_constant_103b2b3a"), (6, "map_mode_index_to_constant_103b2b3a")]
     use_cache = {}
     _, bad_hits = check_text_sites(
@@ -545,10 +690,22 @@ def run_self_test(name2va, name2path):
     if len(good3) != 0:
         print(f"SELF-TEST FAIL: expected 0 hits on fixed init_fifteen_subobjects, got {len(good3)}")
         return 1
+    bad4 = check_text_reassigned_locals(
+        KNOWN_BAD_INIT_SENSOR, "fixture/init_sensor_bad.c", name2va, name2path, va2name, use_cache
+    )
+    good4 = check_text_reassigned_locals(
+        KNOWN_GOOD_INIT_SENSOR, "fixture/init_sensor_good.c", name2va, name2path, va2name, use_cache
+    )
+    if len(bad4) != 1:
+        print(f"SELF-TEST FAIL: expected 1 hit on pre-fix initialize_sensor_object_from_config, got {len(bad4)}: {bad4}")
+        return 1
+    if len(good4) != 0:
+        print(f"SELF-TEST FAIL: expected 0 hits on fixed initialize_sensor_object_from_config, got {len(good4)}")
+        return 1
     print(
-        "check_reg_unset_subst --self-test: PASS (6/6: "
-        "render_exposure_value_digits, compute_and_dispatch_pixel_offset & "
-        "init_fifteen_subobjects renamed-param BAD/GOOD)"
+        "check_reg_unset_subst --self-test: PASS (8/8: "
+        "render_exposure_value_digits, compute_and_dispatch_pixel_offset, "
+        "init_fifteen_subobjects & initialize_sensor_object_from_config BAD/GOOD)"
     )
     return 0
 
@@ -566,13 +723,15 @@ def main():
 
     name2va = {}
     name2path = {}
+    va2name = {}
     for n, va, p in K.all_entries(asm=True):
         if K.entries(p)[0][1] == va:
             name2va[n] = va
             name2path[n] = p
+            va2name[va] = n
 
     if args.self_test:
-        sys.exit(run_self_test(name2va, name2path))
+        sys.exit(run_self_test(name2va, name2path, va2name))
 
     by_file = collect_sweep_sites(args.repo, name2va)
     use_cache = {}
@@ -587,10 +746,24 @@ def main():
         total_checked += chk
         all_bad.extend(bad)
 
+    # Pass 2: tree-wide stale reassigned-local RETVAL check across all cpu/src C files
+    local_files = 0
+    src_root = os.path.join(args.repo, "cpu", "src")
+    for root_d, _, files in os.walk(src_root):
+        for fn in sorted(files):
+            if not fn.endswith(".c"):
+                continue
+            full = os.path.join(root_d, fn)
+            rel = os.path.relpath(full, args.repo)
+            local_files += 1
+            text = open(full, "r", errors="replace").read()
+            all_bad.extend(check_text_reassigned_locals(text, rel, name2va, name2path, va2name, use_cache))
+
     nfiles = len({b[0] for b in all_bad})
     print(
         f"check_reg_unset_subst: {total_checked} sweep-substituted param_K arg(s) across "
-        f"{len(by_file)} file(s), {len(all_bad)} violation(s) in {nfiles} file(s)"
+        f"{len(by_file)} file(s) + stale-local RETVAL scan across {local_files} file(s), "
+        f"{len(all_bad)} violation(s) in {nfiles} file(s)"
     )
     for rel, caller_fn, cm, k, ai, arg, val, cpc in all_bad:
         print(f"  FAIL {rel}: {cm}()#{k} arg{ai+1}={arg} @0x{cpc:x} stock={val}")
