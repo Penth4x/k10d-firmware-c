@@ -73,7 +73,7 @@ cls_105958e8 * apply_setting_change_by_id(cls_105958e8 *param_1,int param_2,int 
     else if (iVar1 == 0xc) {
       setting_set(param_1->field_0x8,0x98,(uint)(byte)param_1->field_0x23);
       uVar3 = get_or_init_sram_block_1052b6fc();
-      call_three_helpers_on_struct_1052b7f2((uint32_t *)(uVar3),(uint32_t)((int)*(char *)((byte)param_1->field_0x23 + 0x105958d9/*ROM*/)));
+      call_three_helpers_on_struct_1052b7f2((uint32_t *)(uVar3),(uint32_t)((int)*(signed char *)((byte)param_1->field_0x23 + 0x105958d9/*ROM*/)));
     }
     else if (((iVar1 == 7) || (iVar1 == 0)) || ((iVar1 == 1 || (iVar1 == 3)))) {
       param_1->field_0x23 = param_1->field_0x20;

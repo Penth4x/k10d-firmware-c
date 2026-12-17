@@ -19,8 +19,8 @@
 void write_two_indexed_values(int param_1,int param_2)
 
 {
-  char cVar2;
-  char cVar3;
+  signed char cVar2;
+  signed char cVar3;
   int iVar1;
   uint8_t uVar4;
   int iVar5;

@@ -18,7 +18,7 @@
 void store_two_byte_values_from_source(int param_1,int param_2)
 
 {
-  char cVar1;
+  signed char cVar1;
   int iVar2;
   
   iVar2 = *(int *)(param_1 + 0x10);

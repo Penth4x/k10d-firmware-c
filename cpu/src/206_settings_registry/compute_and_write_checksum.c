@@ -9,7 +9,7 @@
 void compute_and_write_checksum(int param_1,int param_2)
 
 {
-  char cVar1;
+  signed char cVar1;
   int iVar2;
   int iVar3;
   int iVar4;

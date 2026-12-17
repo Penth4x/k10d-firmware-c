@@ -11,12 +11,12 @@ void clamp_and_write_byte_field(void *param_1,int param_2)
 {
   uint uVar1;
   
-  *(char *)((int)param_1 + 0x81) = (char)param_2;
+  *(signed char *)((int)param_1 + 0x81) = (signed char)param_2;
   if (param_2 < 1) {
-    uVar1 = ((uint)*(byte *)((int)param_1 + 0x82) + *(char *)((int)param_1 + 0x81) * -2) - 0x80;
+    uVar1 = ((uint)*(byte *)((int)param_1 + 0x82) + *(signed char *)((int)param_1 + 0x81) * -2) - 0x80;
   }
   else {
-    uVar1 = *(char *)((int)param_1 + 0x81) * 2 + (uint)*(byte *)((int)param_1 + 0x82);
+    uVar1 = *(signed char *)((int)param_1 + 0x81) * 2 + (uint)*(byte *)((int)param_1 + 0x82);
   }
   if (0xff < (int)uVar1) {
     uVar1 = 0xff;

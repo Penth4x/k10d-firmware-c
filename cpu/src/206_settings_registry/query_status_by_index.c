@@ -22,7 +22,7 @@ int query_status_by_index(int param_1)
 {
   bool bVar1;
   uint8_t uVar2;
-  char cVar3;
+  signed char cVar3;
   int iVar4;
   
   iVar4 = 0;
@@ -87,7 +87,7 @@ int query_status_by_index(int param_1)
   else {
     uVar2 = settings_getter(*(int *)(param_1 + 0x44),iVar4);
     cVar3 = compute_bitwise_not_offset(param_1,uVar2);
-    iVar4 = (int)-cVar3;
+    iVar4 = (int)(signed char)(-cVar3);
   }
   return iVar4;
 }

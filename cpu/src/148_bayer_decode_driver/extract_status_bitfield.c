@@ -34,7 +34,7 @@ int extract_status_bitfield(cls_105a8a1c *param_1,uint32_t param_2)
     break;
   case 0x29:
   case 0x2a:
-    iVar1 = (int)(char)(*(byte *)((int)&param_1[1].field_0x0 + *piVar2) & *(byte *)(piVar2 + 1));
+    iVar1 = (int)(signed char)(*(byte *)((int)&param_1[1].field_0x0 + *piVar2) & *(byte *)(piVar2 + 1));
   }
   return iVar1;
 }

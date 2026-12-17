@@ -24,15 +24,15 @@ void configure_display_layer_params(int param_1)
   bool bVar3;
   void *pvVar4;
   uintptr_t sp;
-  char acStack_17 [15];
+  signed char acStack_17 [15];
   
   acStack_17[0] = -7;
-  acStack_17[1] = 0xfa;
-  acStack_17[2] = 0xfb;
-  acStack_17[3] = 0xfc;
-  acStack_17[4] = 0xfd;
-  acStack_17[5] = 0xfe;
-  acStack_17[6] = 0xff;
+  acStack_17[1] = -6;
+  acStack_17[2] = -5;
+  acStack_17[3] = -4;
+  acStack_17[4] = -3;
+  acStack_17[5] = -2;
+  acStack_17[6] = -1;
   acStack_17[7] = 0;
   acStack_17[8] = 1;
   acStack_17[9] = 2;
