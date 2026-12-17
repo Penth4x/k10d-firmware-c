@@ -1,0 +1,10 @@
+# Batch 5d: Hold PLAY (d) at power-on (playback-only boot path)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+insns=500000:down=d;
+insns=2000000:down=d;
+insns=60000000~65000000:pause;
+insns=60000000~65000000:pause;
+insns=20000000~25000000:up=d;
+insns=50000000~55000000:pause;
+insns=20000000~25000000:exit;

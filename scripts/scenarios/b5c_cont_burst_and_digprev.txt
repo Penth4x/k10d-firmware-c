@@ -1,0 +1,59 @@
+# Batch 5c: Playback->Digital Preview settings + Continuous Hi burst (Fn->UP->right->ret->ret -> hold shutter!)
+#env FRN_CARD_SLOT=1
+#env FRN_SD=@blankcard
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# MENU -> Playback (right) -> Digital Preview (down x3 -> right) -> toggle options -> m -> m
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=12000000:pause;
+idle=10000000:key=m;
+idle=10000000:key=m;
+idle=15000000:pause;
+# Pull PRV switch (W)
+idle=12000000:down=w;
+insns=40000000~45000000:up=w;
+idle=25000000:pause;
+# Switch Drive to Continuous shooting (Fn -> up -> right -> ret -> ret to exit Fn!)
+idle=12000000:key=f;
+insns=25000000~30000000:key=up;
+insns=25000000~30000000:key=right;
+insns=25000000~30000000:key=ret;
+insns=25000000~30000000:key=ret;
+idle=20000000:pause;
+# Hold shutter full-press for Continuous Hi burst!
+idle=15000000:down=s;
+insns=25000000~26000000:down=spc;
+insns=140000000~145000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=70000000:pause;
+idle=15000000:exit;

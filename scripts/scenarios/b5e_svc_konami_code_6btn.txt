@@ -1,0 +1,21 @@
+# Batch 5e: K10D 6-button Konami code (SW_DEBUG_MENU EN + hold OK+DISP at boot -> Fn, Fn, INFO, MENU -> ura-menu 1)
+#env FRN_CARD_SLOT=0
+#env FRN_POKE=8001e2f8:5aa5a55a
+#env FRN_POKE_SZ=4
+#env FRN_POKE_ANYPC=1
+#env FRN_POKE_AT=500000
+#env FRN_POKE_PERIOD=8000
+insns=500000:down=ret;
+insns=600000:down=d;
+insns=5000000:key=rec3_10_00;
+insns=5100000:key=rec2_20_00;
+insns=100000000~105000000:up=ret;
+insns=105000000~110000000:up=d;
+idle=15000000:pause;
+# 4-button Konami tail: Fn, Fn, INFO, MENU!
+idle=12000000:key=f;
+insns=20000000~25000000:key=f;
+insns=20000000~25000000:key=i;
+insns=20000000~25000000:key=m;
+idle=25000000:pause;
+idle=15000000:exit;

@@ -1,0 +1,35 @@
+# Batch 5b: Write all 4 persistent debug flags (DEBUG_MODE/CFDOOR_OPEN/SCRIPT_EN_MODE/SW_DEBUG_MENU EN) + enter ura-menu 1 sub-menus
+#env FRN_SD=@modset:DEBUG_MODE EN|CFDOOR_OPEN EN|SCRIPT_EN_MODE EN|SW_DEBUG_MENU EN|OPEN_DEBUG_MENU
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+# Step through ura-menu 1 items and enter sub-menus with ret/right + back with m
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=12000000:key=m;
+idle=12000000:key=down;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=12000000:key=m;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=15000000:pause;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=12000000:key=m;
+idle=12000000:key=down;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=12000000:key=m;
+idle=12000000:key=down;
+idle=12000000:key=down;
+idle=15000000:pause;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=12000000:key=m;
+idle=15000000:exit;

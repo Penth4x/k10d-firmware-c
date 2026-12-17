@@ -1,0 +1,8 @@
+# Batch 5d: MODSET.TXT [CPU_ADJ_FLG_CLEAR] via door-open (initialize_twai_flag_object)
+#env FRN_SD=@modset:CPU_ADJ_FLG_CLEAR
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=50000000~55000000:pause;
+insns=20000000~25000000:exit;

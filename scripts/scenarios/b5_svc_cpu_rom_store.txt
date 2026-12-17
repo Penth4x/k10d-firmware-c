@@ -1,0 +1,13 @@
+# Batch 5a: Companion CPU ROM dump to SD card (KB421CPU.BIN) via door-open + MODSET.TXT ([CPU_ROM_STORE])
+# Exercises service_op_dispatch CPU_ROM_STORE, companion ROM readback over CPUCOM, and FAT file write
+#env FRN_SD=@modset:CPU_ROM_STORE
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=40000000~45000000:exit;

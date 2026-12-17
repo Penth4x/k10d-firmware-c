@@ -1,0 +1,8 @@
+# Batch 5e: Factory KB421B.BIN firmware updater path (FRN_GPIO107=80 -> 146_firmware_update)
+#env FRN_SD=@factorycard
+#env FRN_CARD_SLOT=1
+#env FRN_GPIO107=80
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=40000000~45000000:exit;

@@ -1,0 +1,44 @@
+# Batch 5c: DEBUG_MODE EN saved via [OK] in ura-menu 1 -> inspect MENU Set-up & Custom hidden debug pages/tabs
+#env FRN_SD=@modset:DEBUG_MODE EN|OPEN_DEBUG_MENU
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+# Press OK ([OK]OK) to accept DEBUG MODE <EN> and return to normal camera
+idle=12000000:key=ret;
+idle=25000000:pause;
+# Open MENU -> right x2 (Set-up) -> flip pages with dot x5 + check extra tab past Custom!
+idle=12000000:key=m;
+idle=15000000:pause;
+idle=12000000:key=right;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=dot;
+idle=12000000:pause;
+idle=10000000:key=dot;
+idle=12000000:pause;
+idle=10000000:key=dot;
+idle=12000000:pause;
+idle=10000000:key=dot;
+idle=12000000:pause;
+idle=10000000:key=dot;
+idle=12000000:pause;
+# Step to Set-up Page 4/x items if present, then right to Custom and right past Custom (5th tab?)
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=m;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=m;
+idle=10000000:key=m;
+idle=12000000:key=m;
+idle=12000000:key=right;
+idle=12000000:key=right;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=12000000:key=right;
+idle=15000000:pause;
+idle=15000000:exit;

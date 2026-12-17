@@ -1,0 +1,35 @@
+# Batch 5e: ura-menu 3 -> EEPROM READ/WRITE interactive hex editor (companion EEPROM bus!)
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+# Navigate down x14 from ura-menu 1 item 0 -> ura-menu 3 item 2 (EEPROM READ/WRITE)
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=6000000:key=down;
+idle=8000000:pause;
+# Enter EEPROM READ/WRITE (ret) -> step address & read -> exit (m)
+idle=8000000:key=ret;
+idle=20000000:pause;
+idle=8000000:key=up;
+idle=8000000:key=right;
+idle=8000000:key=up;
+idle=8000000:key=down;
+idle=8000000:key=ret;
+idle=20000000:pause;
+idle=8000000:key=m;
+idle=15000000:pause;
+idle=15000000:exit;

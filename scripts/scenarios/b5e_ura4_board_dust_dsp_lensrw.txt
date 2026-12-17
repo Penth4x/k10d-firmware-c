@@ -1,0 +1,37 @@
+# Batch 5e: ura-menu 4 -> LENS ROM READ/WRITE, BOARD VER, DUST REDUCTION TEST, DSP CHIP VER (278_sr_calibration_ui)
+#env FRN_SD=@modset:OPEN_DEBUG_MENU
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+# Go UP x4 wraps directly into ura-menu 4! (down x19 = up x4 -> DSP CHIP VER / DUST REDUCTION TEST / BOARD VER / LENS ROM READ/WRITE)
+idle=10000000:key=up;
+idle=12000000:pause;
+# Item 5: DSP CHIP VER -> enter (ret) -> pause -> back (m)
+idle=12000000:key=ret;
+idle=20000000:pause;
+idle=12000000:key=m;
+idle=15000000:pause;
+# Item 4: DUST REDUCTION TEST -> enter (ret) -> pause -> back (m)
+idle=10000000:key=up;
+idle=12000000:key=ret;
+insns=40000000~45000000:pause;
+idle=12000000:key=m;
+idle=15000000:pause;
+# Item 3: BOARD VER -> enter (ret) -> pause -> back (m)
+idle=10000000:key=up;
+idle=12000000:key=ret;
+idle=20000000:pause;
+idle=12000000:key=m;
+idle=15000000:pause;
+# Item 2: LENS ROM READ/WRITE -> enter (ret) -> step hex editor -> back (m)
+idle=10000000:key=up;
+idle=12000000:key=ret;
+idle=20000000:pause;
+idle=12000000:key=up;
+idle=12000000:key=right;
+idle=12000000:key=down;
+idle=12000000:key=m;
+idle=15000000:pause;
+idle=15000000:exit;

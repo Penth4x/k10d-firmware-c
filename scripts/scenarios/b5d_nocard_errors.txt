@@ -1,0 +1,45 @@
+# Batch 5d: No-card error paths (FRN_CARD_SLOT=0): Playback, Shutter, and Set-up Format dialogs
+#env FRN_CARD_SLOT=0
+fn=get_language_select_screen~300000000:pause;
+idle=5000000:down=down;
+fn=process_event_with_setting_check~100000000:up=down;
+idle=20000000:pause;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=5000000:down=ret;
+fn=get_or_init_second_first_run_screen~100000000:up=ret;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=cls_1059639c_new~100000000:up=ret;
+idle=5000000:down=down;
+fn=display_set_layer_b_frame~60000000:up=down;
+idle=5000000:down=right;
+fn=display_set_layer_b_frame~60000000:up=right;
+idle=5000000:down=up;
+fn=display_set_layer_b_frame~60000000:up=up;
+idle=20000000:pause;
+idle=5000000:down=ret;
+fn=run_mode_event_loop~200000000:up=ret;
+idle=20000000:pause;
+# Press Playback (d) with no card
+idle=12000000:key=d;
+idle=20000000:pause;
+# Press shutter with no card
+idle=12000000:down=s;
+insns=20000000~25000000:down=spc;
+insns=25000000~30000000:up=spc;
+insns=5000000~6000000:up=s;
+idle=20000000:pause;
+# MENU -> Set-up -> Format (item 2) with no card
+idle=12000000:key=m;
+idle=10000000:key=right;
+idle=10000000:key=right;
+idle=10000000:key=down;
+idle=10000000:key=down;
+idle=10000000:key=right;
+idle=15000000:pause;
+idle=10000000:key=m;
+idle=10000000:key=m;
+idle=15000000:exit;

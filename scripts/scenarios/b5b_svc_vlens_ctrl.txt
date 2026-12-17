@@ -1,0 +1,12 @@
+# Batch 5b: Factory VLENS_CTRL via door-open + MODSET.TXT ([VLENS_CTRL])
+#env FRN_SD=@modset:VLENS_CTRL
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=50000000~55000000:pause;
+insns=20000000~25000000:key=down;
+insns=20000000~25000000:key=right;
+insns=20000000~25000000:key=ret;
+insns=25000000~30000000:pause;
+insns=20000000~25000000:exit;

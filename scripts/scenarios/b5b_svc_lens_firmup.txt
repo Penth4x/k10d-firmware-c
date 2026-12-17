@@ -1,0 +1,10 @@
+# Batch 5b: Lens CPU firmware update UI via door-open + MODSET.TXT ([LENS_CPU_FIRMUP])
+#env FRN_SD=@modset:LENS_CPU_FIRMUP
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=50000000~55000000:pause;
+insns=25000000~30000000:key=ret;
+insns=30000000~35000000:pause;
+insns=25000000~30000000:exit;

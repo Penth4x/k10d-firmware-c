@@ -1,0 +1,10 @@
+# Batch 5b: DSP adjustment data dump to SD card via door-open + MODSET.TXT ([DSP_ADJ_DAT_READ])
+#env FRN_SD=@modset:DSP_ADJ_DAT_READ
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=60000000~65000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=40000000~45000000:exit;

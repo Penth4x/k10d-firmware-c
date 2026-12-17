@@ -112,6 +112,74 @@ def scenario_card(spec):
                             '%s=MODSET.TXT' % modset], check=True, stdout=subprocess.DEVNULL)
             os.rename(card + '.tmp', card)
         return card
+    if spec.startswith('@modset:'):
+        toks = [t.strip() for t in spec[len('@modset:'):].split('|') if t.strip()]
+        h = hashlib.sha1('|'.join(toks).encode()).hexdigest()[:10]
+        card = os.path.join(TRACES, 'harness_modset_%s.img' % h)
+        if not os.path.exists(card):
+            modset = card + '.MODSET.TXT'
+            open(modset, 'w').write(''.join('[%s]\r\n' % t for t in toks))
+            subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '32',
+                            '%s=MODSET.TXT' % modset], check=True, stdout=subprocess.DEVNULL)
+            os.rename(card + '.tmp', card)
+        return card
+    if spec == '@autorun_full':
+        card = os.path.join(TRACES, 'harness_autorun421_full.img')
+        if not os.path.exists(card):
+            ar = card + '.AUTORUN.421'
+            open(ar, 'w').write(
+                '// K10D full script engine exercise\r\n'
+                '#DEFINE LIM 3\r\n'
+                'ALLCLR\r\n'
+                'CLS\r\n'
+                'COLOR 7,0\r\n'
+                'LANGUAGE 0\r\n'
+                'PRINT "SCRIPT FULL"\r\n'
+                '$0 = 1\r\n'
+                '$1 = $0 + 2\r\n'
+                'TIMERON 1\r\n'
+                'WAIT 10\r\n'
+                'TIMEROFF\r\n'
+                'IF $0 == 1\r\n{\r\nPRINT "IF OK"\r\n}\r\nELSE\r\n{\r\nPRINT "ELSE"\r\n}\r\n'
+                'WHILE $0 < LIM\r\n{\r\n$0 = $0 + 1\r\n}\r\n'
+                'GOSUB %SUB1\r\n'
+                'IFGOSUB $0 == 3 %SUB1\r\n'
+                'FILEOUT "K10D_OK"\r\n'
+                'FSEARCH "AUTORUN.421"\r\n'
+                'IFGOTO $0 == 3 %DONE\r\n'
+                'GOTO %DONE\r\n'
+                '%SUB1\r\n'
+                'PRINT "IN SUB"\r\n'
+                'RETURN\r\n'
+                '%DONE\r\n'
+                'PRINT "ALL DONE"\r\n'
+                'END\r\n'
+            )
+            subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '32',
+                            '%s=AUTORUN.421' % ar], check=True, stdout=subprocess.DEVNULL)
+            os.rename(card + '.tmp', card)
+        return card
+    if spec == '@autorun':
+        card = os.path.join(TRACES, 'harness_autorun421.img')
+        if not os.path.exists(card):
+            ar = card + '.AUTORUN.421'
+            open(ar, 'w').write(
+                '// K10D autorun test script\r\n#DEFINE N 2\r\nCLS\r\nCOLOR 7\r\n'
+                'PRINT "HELLO K10D"\r\nTIMERON\r\nWAIT 10\r\nTIMEROFF\r\n'
+                'FILEOUT "TEST_OK"\r\nGOSUB SUB1\r\nGOTO DONE\r\n'
+                'SUB1:\r\nPRINT "IN SUB"\r\nRETURN\r\nDONE:\r\nEND\r\n'
+            )
+            subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '32',
+                            '%s=AUTORUN.421' % ar], check=True, stdout=subprocess.DEVNULL)
+            os.rename(card + '.tmp', card)
+        return card
+    if spec == '@factorycard':
+        card = os.path.join(TRACES, 'harness_factorycard_KB421B.img')
+        if not os.path.exists(card):
+            subprocess.run(['python3', os.path.join(HERE, 'make_fat_card.py'), '--mbr', card + '.tmp', '32',
+                            '%s=KB421B.BIN' % STOCK_BIN], check=True, stdout=subprocess.DEVNULL)
+            os.rename(card + '.tmp', card)
+        return card
     if spec != '@fatcard': return spec
     card = os.path.join(TRACES, 'harness_fatcard_FWDC162B.img')
     if not os.path.exists(card):

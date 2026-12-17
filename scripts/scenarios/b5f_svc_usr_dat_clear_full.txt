@@ -1,0 +1,9 @@
+# Batch 5f: MODSET.TXT [USR_DAT_CLEAR] with 250M insn budget so both stock & cand complete _ramflash_* NOR write
+#env FRN_SD=@modset:USR_DAT_CLEAR
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=80000000~85000000:pause;
+insns=40000000~45000000:exit;

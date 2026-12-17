@@ -1,0 +1,14 @@
+# Batch 5e: Live 096_sr_debug_menu 1000ms timer overlay (DEBUG_MODE EN -> exit ura-menu 1 with m -> pause 250M insns!)
+#env FRN_SD=@modset:DEBUG_MODE EN|OPEN_DEBUG_MENU
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+idle=15000000:pause;
+# Close card door, press MENU to leave ura-menu 1 -> live shooting with DEBUG MODE <EN> -> wait for 1000ms timer!
+idle=10000000:key=rec2_08_08;
+idle=10000000:key=m;
+insns=100000000~105000000:pause;
+insns=100000000~105000000:pause;
+insns=100000000~105000000:pause;
+idle=15000000:exit;

@@ -1,0 +1,16 @@
+# Batch 5a: Factory AF_PINT_DISP (menu_ctor_classic_wrapper) via door-open + MODSET.TXT
+#env FRN_SD=@modset:AF_PINT_DISP
+#env FRN_CARD_SLOT=1
+insns=500000:key=rec2_08_00;
+insns=5000000:key=rec2_08_00;
+insns=50000000~55000000:pause;
+insns=50000000~55000000:pause;
+insns=20000000~25000000:key=down;
+insns=20000000~25000000:key=right;
+insns=20000000~25000000:key=left;
+insns=20000000~25000000:key=up;
+insns=20000000~25000000:key=ret;
+insns=25000000~30000000:pause;
+insns=20000000~25000000:key=m;
+insns=25000000~30000000:pause;
+insns=20000000~25000000:exit;
