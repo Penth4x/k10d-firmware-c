@@ -17,8 +17,8 @@
 
 uint32_t fwupdater_flash_companion_blocks(void *param_1, int param_2, int param_3)
 {
+  int ok;
   int attempt;
-  bool ok;
   void *result;
 
   result = (void *)0x0;
@@ -34,8 +34,8 @@ uint32_t fwupdater_flash_companion_blocks(void *param_1, int param_2, int param_
       conditionally_call_helper_with_id(param_1, param_3);
 
       /* [3] Write 32 blocks. */
-      attempt = loop_write_32_blocks(param_1, param_3);
-      if (attempt == 0) {
+      ok = loop_write_32_blocks(param_1, param_3);
+      if (ok == 0) {
         send_two_config_packets_10469dca(param_1, param_3);
         return 0;
       }
@@ -43,15 +43,15 @@ uint32_t fwupdater_flash_companion_blocks(void *param_1, int param_2, int param_
       wait_for_pointer_flag_clear_1046908e(param_1);
 
       /* [4] Copy buffer block. */
-      ok = wait_and_copy_buffer_block(param_1);
-      if (!ok) {
+      attempt = wait_and_copy_buffer_block(param_1);
+      if (attempt == 0) {
         send_two_config_commands(param_1, param_3);
         return 0;
       }
 
       /* [5] Compare two SRAM blocks. */
-      attempt = compare_two_sram_blocks();
-      if (attempt != 0) {
+      ok = compare_two_sram_blocks();
+      if (ok != 0) {
         drain_queue_at_offset_0x244((int)param_1);
         send_sequential_command_blocks(param_1, param_2, param_3);
         return 1;

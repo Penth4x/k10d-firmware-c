@@ -15,18 +15,18 @@ void fwupdater_fill_model_and_version(int param_1)
 {
   FwUpdater *obj = (FwUpdater *)param_1;
 
-  /* Resolve model ID: use override if set, otherwise query the sub-object. */
+  /* Resolve model ID: use override if set, otherwise query the model_info object. */
   if (obj->kb_model_override == 0) {
-    obj->model_id = get_kernel_object_id(param_1 + 0x204);
+    obj->model_id = get_kernel_object_id((int)&obj->model_info);
   } else {
     obj->model_id = obj->kb_model_override;
   }
 
   /* Store current firmware version words. */
   obj->current_fw_version_hi = return_global_word_104592ce();
-  obj->current_fw_version_lo = return_global_word_104592d8(param_1 + 0x204);
+  obj->current_fw_version_lo = return_global_word_104592d8((int)&obj->model_info);
 
   /* Copy "PENTAX K10D" to fixed SDRAM for display. */
   copy_null_terminated_string((void *)0x800042d2/*SDRAM*/,
-                               (void *)return_pentax_k10d_string_104592f4(param_1 + 0x204));
+                               (void *)return_pentax_k10d_string_104592f4((int)&obj->model_info));
 }

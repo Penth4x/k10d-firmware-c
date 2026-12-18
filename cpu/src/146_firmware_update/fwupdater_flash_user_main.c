@@ -26,7 +26,7 @@ uint32_t fwupdater_flash_user_main(void *param_1)
   int ok;
   uint8_t file_size_buf[4];
 
-  /* [1] Probe SD for C:\FWDC162M.BIN (main image). */
+  /* [1] Probe SD for C:\FWDC162D.BIN (main image). */
   found = call_helper_with_string_arg_1046a44a(param_1, file_size_buf);
   if (found != 0) {
     /* [2] Allocate SDRAM staging pools, release old slots, notify. */

@@ -38,7 +38,7 @@ void fwupdater_init_kb_paths(void *param_1, uint32_t param_2, uint32_t param_3, 
 
   /* Format model ID into cfg buffer using "%03d" template. */
   format_string_to_buffer_10545140(&cfg_buf.cfg_hi, &DAT_105a8068/*ROM*/,
-                                    get_kernel_object_id((int)param_1 + 0x204), cfg);
+                                    get_kernel_object_id((int)&obj->model_info), cfg);
 
   /* Decode three XOR-0xb4 obfuscated KB path tables into the FwUpdater.
    * Each table is 16 bytes; the loop runs 4 iterations × 4 bytes = 16 bytes per path.

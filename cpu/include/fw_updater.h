@@ -98,7 +98,7 @@ typedef struct {
   uint8_t  cpucom_tx_buf[256]; /* +0x104..+0x203: CPUCOM TX buffer (zeroed in ctor) */
 
   /* --- FwUpdater-specific fields --- */
-  uint8_t  sub_obj_1byte;      /* +0x204: 1-byte embedded sub-object (heap_alloc_one_byte) */
+  uint8_t  model_info;         /* +0x204: Model info object (kernel ID / K10D string) */
   FwVersion fw_version;        /* +0x205..+0x20c: firmware version word array             */
   uint8_t  _pad_20d[3];        /* +0x20d..+0x20f: padding                                 */
   CpucomRing cpucom_rx_ring;   /* +0x210..+0x233: CPUCOM 'A' record ring (0x24 bytes)     */
@@ -138,7 +138,7 @@ typedef char _fwupdater_size_check[(sizeof(FwUpdater) == 0x294) ? 1 : -1];
 typedef char _fwupdater_off_vtable_check[(offsetof(FwUpdater, vtable) == 0x000) ? 1 : -1];
 typedef char _fwupdater_off_rxbuf_check[(offsetof(FwUpdater, cpucom_rx_buf) == 0x004) ? 1 : -1];
 typedef char _fwupdater_off_txbuf_check[(offsetof(FwUpdater, cpucom_tx_buf) == 0x104) ? 1 : -1];
-typedef char _fwupdater_off_subobj_check[(offsetof(FwUpdater, sub_obj_1byte) == 0x204) ? 1 : -1];
+typedef char _fwupdater_off_modelinfo_check[(offsetof(FwUpdater, model_info) == 0x204) ? 1 : -1];
 typedef char _fwupdater_off_fwver_check[(offsetof(FwUpdater, fw_version) == 0x205) ? 1 : -1];
 typedef char _fwupdater_off_pad20d_check[(offsetof(FwUpdater, _pad_20d) == 0x20d) ? 1 : -1];
 typedef char _fwupdater_off_ring_check[(offsetof(FwUpdater, cpucom_rx_ring) == 0x210) ? 1 : -1];
@@ -160,5 +160,32 @@ typedef char _fwupdater_off_262_check[(offsetof(FwUpdater, field_0x262) == 0x262
 typedef char _fwupdater_off_kbmain_check[(offsetof(FwUpdater, kb_main_path) == 0x264) ? 1 : -1];
 typedef char _fwupdater_off_kbcompc_check[(offsetof(FwUpdater, kb_companion_c_path) == 0x274) ? 1 : -1];
 typedef char _fwupdater_off_kbboth_check[(offsetof(FwUpdater, kb_both_path) == 0x284) ? 1 : -1];
+
+/* ---------------------------------------------------------------------------
+ * SdFs vtable wrappers — typed access to the SD filesystem object
+ *
+ * The sd_fs_obj at FwUpdater+0x248 has a vtable with:
+ *   slot 5 = open(path, mode, handle_out) -> int (0 on failure)
+ *   slot 7 = read(handle, buf, size)      -> int (0 on failure)
+ *   slot 6 = close(handle)                -> void
+ * --------------------------------------------------------------------------- */
+
+static inline int sdfs_open(void *sd_fs, const void *path, int mode, uint32_t *handle_out)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)sd_fs;
+  return vt[5].fn((uint8_t *)sd_fs + vt[5].adj, path, mode, handle_out);
+}
+
+static inline int sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t size)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)sd_fs;
+  return vt[7].fn((uint8_t *)sd_fs + vt[7].adj, handle, buf, size);
+}
+
+static inline void sdfs_close(void *sd_fs, uint32_t handle)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)sd_fs;
+  vt[6].fn((uint8_t *)sd_fs + vt[6].adj, handle);
+}
 
 #endif /* FW_UPDATER_H */
