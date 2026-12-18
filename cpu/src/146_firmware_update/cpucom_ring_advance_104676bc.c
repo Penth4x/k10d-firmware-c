@@ -1,17 +1,17 @@
-/* @k10d advance_two_wrapping_counters @ 0x104676bc
- * name: verified (structural evidence: increments write_idx and read_idx with wrap-at-2, copies total_count to prev)
+/* @k10d cpucom_ring_advance_104676bc @ 0x104676bc
+ * name: verified (structural evidence: increments write_idx and read_idx with wrap-at-2, saves read_idx to prev_read_idx)
  * unit: 146_firmware_update
  * purpose:
  *   Advances the write and read indices of a CPUCOM 'A' record ring. Both indices wrap
- *   at 2 (i.e., if already >= 1, reset to 0; otherwise increment). The total_count is
- *   copied to prev_total before being incremented with the same wrap-at-2 logic.
+ *   at 2 (i.e., if already >= 1, reset to 0; otherwise increment). The current read_idx
+ *   is saved to prev_read_idx before being advanced.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fw_updater.h"
 
-void advance_two_wrapping_counters(int ring_base)
+void cpucom_ring_advance_104676bc(int ring_base)
 {
   CpucomRing *ring = (CpucomRing *)ring_base;
 
