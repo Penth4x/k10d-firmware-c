@@ -1,4 +1,4 @@
-/* @k10d cpucom_ring_advance_104676bc @ 0x104676bc
+/* @k10d cpucom_ring_advance @ 0x104676bc
  * name: verified (structural evidence: increments write_idx and read_idx with wrap-at-2, saves read_idx to prev_read_idx)
  * unit: 146_firmware_update
  * purpose:
@@ -11,7 +11,7 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-void cpucom_ring_advance_104676bc(int ring_base)
+void cpucom_ring_advance(int ring_base)
 {
   CpucomRing *ring = (CpucomRing *)ring_base;
 

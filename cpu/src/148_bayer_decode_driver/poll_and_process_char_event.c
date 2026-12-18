@@ -49,7 +49,7 @@ uint32_t poll_and_process_char_event(void *param_1)
   status = cpucom_spi_transaction(iVar1,0,(int)param_1 + 0x104,0,(uint8_t *)*piVar3,piVar3[1],(uint *)piVar3[2]);
   if ((status == _DAT_105a7ce8/*ROM*/) && (frame_.cStack_9 == 'A')) {
     uVar2 = 1;
-    copy_bytes_to_ring_slot((int)param_1 + 0x210,(int)param_1 + 4,0x41,frame_.uStack_10);
+    cpucom_ring_push((int)param_1 + 0x210,(int)param_1 + 4,0x41,frame_.uStack_10);
   }
   return uVar2;
 }
