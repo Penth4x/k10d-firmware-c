@@ -26,11 +26,11 @@ uint32_t firmware_update_handler(void *param_1,uint32_t param_2,uint32_t r6_in,v
   int iVar2;
   
   release_struct_fields_10466d8a(*(void **)((int)param_1 + 0x244));
-  uVar1 = fwupdate_mode_flag_test(param_1);
+   uVar1 = fwupdater_is_factory_mode(param_1);
   if (uVar1 == 0) {
-    iVar2 = rear_pathA_inner((int)param_1);
+    iVar2 = fwupdater_is_cpucom_ready((int)param_1);
     if (iVar2 != 0) {
-      populate_struct_with_obfuscated_bytes(param_1,0,r6_in,r7_in);
+       fwupdater_init_kb_paths(param_1,0,r6_in,r7_in);
       iVar2 = sd_file_lookup_locked(*(void **)((int)param_1 + 0x248),&DAT_1054739e/*ROM*/);
       if (iVar2 != 0) {
         call_helper_fifteen_times(param_1);
@@ -42,7 +42,7 @@ uint32_t firmware_update_handler(void *param_1,uint32_t param_2,uint32_t r6_in,v
     }
   }
   else {
-    populate_struct_with_obfuscated_bytes(param_1,0,r6_in,r7_in);
+    fwupdater_init_kb_paths(param_1,0,r6_in,r7_in);
     iVar2 = sd_file_lookup_locked(*(void **)((int)param_1 + 0x248),&DAT_1054739e/*ROM*/);
     if (iVar2 != 0) {
       call_helper_fifteen_times(param_1);

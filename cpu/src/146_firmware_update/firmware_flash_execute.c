@@ -42,7 +42,7 @@ uint32_t firmware_flash_execute(void *param_1)
       select_and_send_mode_config(param_1,0);
     }
     else {
-      populate_update_status_fields((int)param_1);
+       fwupdater_fill_model_and_version((int)param_1);
       iVar2 = fwupdate_check_markers_1046861c(param_1,0);
       if ((iVar2 == 0) || (iVar2 = fwupdate_check_markers_1046861c(param_1,1), iVar2 == 0)) {
         select_and_call_two_variants((int)param_1,0);

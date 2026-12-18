@@ -38,7 +38,7 @@ uint32_t run_update_task_loop(void *param_1)
       select_and_send_mode_config(param_1,1);
     }
     else {
-      populate_update_status_fields((int)param_1);
+       fwupdater_fill_model_and_version((int)param_1);
       iVar1 = fwupdate_check_markers_1046861c(param_1,0);
       if (iVar1 == 0) {
         select_and_call_two_variants((int)param_1,1);

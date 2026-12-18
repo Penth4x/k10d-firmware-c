@@ -41,7 +41,7 @@ uint32_t run_sequential_state_machine_10467f2c(void *param_1)
     select_and_send_mode_config(param_1,1);
   }
   else {
-    populate_update_status_fields((int)param_1);
+     fwupdater_fill_model_and_version((int)param_1);
     iVar1 = fwupdate_check_markers_1046861c(param_1,1);
     if (iVar1 == 0) {
       select_and_call_two_variants((int)param_1,1);

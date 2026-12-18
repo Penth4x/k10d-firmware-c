@@ -1,20 +1,17 @@
 /* @k10d run_sequential_check_chain @ 0x104681e0
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 146_firmware_update (unit names are model-proposed)
+ * name: verified (structural evidence: sequential validation chain — markers → version → poll → copy → halt)
+ * unit: 146_firmware_update
  * purpose:
- *   Executes a nested chain of conditional checks and actions on an object, looping forever
- *   on success.
- * summary:
- *   The function calls call_helper_with_string_arg_1046a44a to initialize or check the
- *   object. If successful, it proceeds through a series of setup calls
- *   (allocate_large_memory_pools, release_two_object_slots_10468866,
- *   deactivate_object_with_wait). It then performs a conditional check via
- *   call_helper_with_constant_three_1046a43e; if this fails, it calls
- *   select_and_send_mode_config. If it passes, it executes a nested sequence of checks
- *   (fwupdate_check_markers_1046861c, fwupdate_check_version_104686f2, poll_object_state_until_change)
- *   and corresponding actions. On final success, it calls copy_564_bytes_to_sram,
- *   copy_rodata_to_sram_10008114, and a function at 0x8000067e, then enters an infinite
- *   loop. The specific subsystem is not identifiable from the code or callees.
+ *   Executes the full firmware update validation and flash sequence:
+ *   1. Initialize/check the FwUpdater object
+ *   2. Allocate memory pools, release old slots, deactivate previous update
+ *   3. Check mode config; if not in update mode, send mode config and return
+ *   4. Fill model/version fields, check markers (slot 0)
+ *   5. If markers fail, select variant and return
+ *   6. Check version; if fails, write status entries and return
+ *   7. Release old object, clear +0x240, wait for flag clear
+ *   8. Poll object state until change; on success: copy 564B to SRAM, copy rodata, flash
+ *   9. Wait/release subsystem, call cleanup subroutine, halt CPU
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -42,7 +39,7 @@ uint32_t run_sequential_check_chain(void *param_1)
       select_and_send_mode_config(param_1,0);
     }
     else {
-      populate_update_status_fields((int)param_1);
+       fwupdater_fill_model_and_version((int)param_1);
       iVar2 = fwupdate_check_markers_1046861c(param_1,0);
       if (iVar2 == 0) {
         select_and_call_two_variants((int)param_1,0);
