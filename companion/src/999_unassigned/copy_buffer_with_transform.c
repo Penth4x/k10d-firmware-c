@@ -33,7 +33,7 @@ void copy_buffer_with_transform(void)
     iVar3 = 0;
     do {
       uVar1 = FUN_000e9fd2(IO32(0x3c324) + uVar2 & 0xffff);
-      *(undefined2 *)(&DAT_0003c2ce + iVar3) = uVar1;
+      IO16(0x3c2ce + iVar3) = uVar1;
       uVar2 = uVar2 + 1;
       iVar3 = iVar3 + 2;
     } while (uVar2 < IO16(0x3c328));

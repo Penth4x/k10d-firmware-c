@@ -15,9 +15,9 @@ void FUN_000f0d3a(void)
   do {
     uVar2 = uVar2 - 1 & 0xffff;
     iVar1 = uVar2 * 2;
-    *(short *)(&DAT_0003c2ca + uVar2 * 4) =
+    IO16(0x3c2ca + uVar2 * 4) =
          *(short *)(iVar1 + 0x3c720) - *(short *)(iVar1 + 0x3c700);
-    *(short *)(&DAT_0003c2ca + (iVar1 + 1) * 2) =
+    IO16(0x3c2ca + (iVar1 + 1) * 2) =
          *(short *)(iVar1 + 0x3c730) - *(short *)(iVar1 + 0x3c710);
   } while (uVar2 != 0);
   return;

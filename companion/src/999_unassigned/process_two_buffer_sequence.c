@@ -23,19 +23,14 @@ void process_two_buffer_sequence(int param_1,int param_2)
 {
   byte bVar1;
   ushort uVar2;
-  undefined1 *puVar3;
-  undefined4 *puVar4;
   undefined4 uVar5;
   /* stock frame offsets 0x218..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     undefined1 auStack_218[256];
     undefined1 auStack_118[256];
   } frame_;
-  puVar3 = frame_.auStack_218;
   set_flag_and_call_helper_000db7a8();
-  puVar4 = (undefined4 *)(puVar3 + -4);
   uVar5 = companion_read_ps();
-  *(undefined4 *)(puVar3 + -4) = uVar5;
   __DI();
   FUN_000db218();
   busy_wait_on_mode_flag(*(undefined2 *)(((uint8_t *)&DAT_000fc1ac) + param_2 * 2 + param_1 * 8));
@@ -73,6 +68,6 @@ void process_two_buffer_sequence(int param_1,int param_2)
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 & 0xfd;
   }
-  companion_write_ps(*puVar4);
+  companion_write_ps(uVar5);
   return;
 }

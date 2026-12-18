@@ -32,14 +32,14 @@ uint16_t select_top_three_values(int param_1,int param_2,int param_3)
   do {
     iVar7 = iVar3 + -1;
     bVar1 = 0 < iVar3;
-    *(undefined1 *)((int)local_4c + iVar3 + -1) = (&DAT_000fc06f)[iVar3];
+    *(undefined1 *)((int)local_4c + iVar3 + -1) = ((undefined1 *)0xfc06f)[iVar3];
     iVar3 = iVar7;
   } while (bVar1 && iVar7 != 0);
   iVar3 = 0x1c;
   do {
     iVar7 = iVar3 + -1;
     bVar1 = 0 < iVar3;
-    *(undefined1 *)((int)local_2c + iVar3 + -1) = (&DAT_000fc08f)[iVar3];
+    *(undefined1 *)((int)local_2c + iVar3 + -1) = ((undefined1 *)0xfc08f)[iVar3];
     iVar3 = iVar7;
   } while (bVar1 && iVar7 != 0);
   sVar6 = 0;

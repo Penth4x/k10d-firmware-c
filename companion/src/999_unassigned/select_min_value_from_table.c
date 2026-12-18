@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 
 uint32_t select_min_value_from_table(void)
 
@@ -45,9 +46,9 @@ uint32_t select_min_value_from_table(void)
     if (*(short *)(((uint8_t *)&DAT_0003cbf0) + iVar4) < 0) {
       uVar7 = -uVar7;
     }
-    if ((((&DAT_0003cb80)[iVar5] & 1) == 0) ||
+    if (((IO8(0x3cb80 + iVar5) & 1) == 0) ||
        (((DAT_0003cb80 & 8) != 0 &&
-        ((((&DAT_0003cb80)[iVar5] & 8) == 0 || (((&DAT_0003cbb7)[iVar5] & 0x10) != 0)))))) {
+        ((IO8(0x3cb80 + iVar5) & 8) == 0 || ((IO8(0x3cbb7 + iVar5) & 0x10) != 0))))) {
 LAB_000d473a:
       uVar7 = 0xffff0001;
     }

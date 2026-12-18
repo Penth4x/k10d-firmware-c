@@ -62,8 +62,8 @@ void unpack_and_write_byte_pairs(void)
       check_and_run_two_routines(sVar4 + 1,
                    (uint)*(byte *)(iStack_24 + 0x3f312) * 0x100 + (uint)*(byte *)(iVar1 + 0x3f312));
       check_and_run_two_routines(sVar5 + 2,
-                   (uint)(byte)(&DAT_0003f304)[iStack_24] * 0x100 +
-                   (uint)(byte)(&DAT_0003f304)[iVar1]);
+                   (uint)(byte)((volatile uint32_t *)0x3f304)[iStack_24] * 0x100 +
+                   (uint)(byte)((volatile uint32_t *)0x3f304)[iVar1]);
       check_and_run_two_routines(sVar4 + 2,
                    (uint)*(byte *)(iStack_24 + 0x3f314) * 0x100 + (uint)*(byte *)(iVar1 + 0x3f314));
       check_and_run_two_routines(sVar5 + 3,

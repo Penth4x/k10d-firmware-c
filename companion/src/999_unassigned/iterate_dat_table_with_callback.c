@@ -26,7 +26,7 @@ void iterate_dat_table_with_callback(void)
   if (IO16(0x3c328) != 0) {
     iVar2 = 0;
     do {
-      check_and_run_two_routines(IO32(0x3c324) + uVar1 & 0xffff,*(undefined2 *)(&DAT_0003c288 + iVar2));
+      check_and_run_two_routines(IO32(0x3c324) + uVar1 & 0xffff, IO16(0x3c288 + iVar2));
       uVar1 = uVar1 + 1;
       iVar2 = iVar2 + 2;
     } while (uVar1 < IO16(0x3c328));

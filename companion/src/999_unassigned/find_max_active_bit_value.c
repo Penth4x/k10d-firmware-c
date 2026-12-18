@@ -32,14 +32,14 @@ ushort find_max_active_bit_value(int param_1,int param_2)
   do {
     iVar5 = iVar6 + -1;
     bVar2 = 0 < iVar6;
-    *(undefined1 *)((int)local_44 + iVar6 + -1) = (&DAT_000fc0cb)[iVar6];
+    *(undefined1 *)((int)local_44 + iVar6 + -1) = ((undefined1 *)0xfc0cb)[iVar6];
     iVar6 = iVar5;
   } while (bVar2 && iVar5 != 0);
   iVar6 = 0x20;
   do {
     iVar5 = iVar6 + -1;
     bVar2 = 0 < iVar6;
-    *(undefined1 *)((int)local_24 + iVar6 + -1) = (&DAT_000fc0eb)[iVar6];
+    *(undefined1 *)((int)local_24 + iVar6 + -1) = ((undefined1 *)0xfc0eb)[iVar6];
     iVar6 = iVar5;
   } while (bVar2 && iVar5 != 0);
   uVar3 = 0;

@@ -34,7 +34,7 @@ int select_entry_by_threshold_000d4884(int param_1)
       iVar5 = 0x22;
       do {
         iVar3 = iVar4 + -1;
-        if ((((&DAT_0003cb80)[iVar4] & 1) != 0) && (((&DAT_0003cb80)[iVar4] & 8) != 0)) {
+        if (((IO8(0x3cb80 + iVar4) & 1) != 0) && ((IO8(0x3cb80 + iVar4) & 8) != 0)) {
           if ((iVar3 == iVar1) &&
              (iVar2 = iVar1,
              *(ushort *)(iVar1 * 2 + 0x3cc32) <=

@@ -30,11 +30,11 @@ uint32_t check_keypad_state(void)
           iVar3 = 0x11;
           do {
             iVar2 = iVar3 + -1;
-            if (((&DAT_0003cbb7)[iVar3] & 0x10) == 0) {
+            if ((IO8(0x3cbb7 + iVar3) & 0x10) == 0) {
               IO8(0x3cb80) = IO8(0x3cb80) | 1;
             }
             else {
-              (&DAT_0003cb80)[iVar3] = (&DAT_0003cb80)[iVar3] & 0xfe;
+              IO8(0x3cb80 + iVar3) = IO8(0x3cb80 + iVar3) & 0xfe;
             }
             iVar3 = iVar2;
           } while (iVar2 != 0);

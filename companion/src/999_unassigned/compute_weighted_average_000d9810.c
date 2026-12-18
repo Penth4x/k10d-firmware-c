@@ -30,7 +30,7 @@ short compute_weighted_average_000d9810(int param_1,int param_2,int param_3,int 
   do {
     iVar6 = iVar4 + -1;
     bVar1 = 0 < iVar4;
-    *(undefined1 *)((int)local_34 + iVar4 + -1) = (&DAT_000fc0ab)[iVar4];
+    *(undefined1 *)((int)local_34 + iVar4 + -1) = ((undefined1 *)0xfc0ab)[iVar4];
     iVar4 = iVar6;
   } while (bVar1 && iVar6 != 0);
   uVar3 = 0;

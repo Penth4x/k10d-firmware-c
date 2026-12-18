@@ -22,7 +22,7 @@ void copy_16_halfwords_from_0x3c500(void)
   uVar1 = 0x10;
   do {
     uVar1 = uVar1 - 1 & 0xffff;
-    *(undefined2 *)(&DAT_0003c2ca + uVar1 * 2) = *(undefined2 *)(uVar1 * 2 + 0x3c500);
+    IO16(0x3c2ca + uVar1 * 2) = *(undefined2 *)(uVar1 * 2 + 0x3c500);
   } while (uVar1 != 0);
   return;
 }

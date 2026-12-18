@@ -33,7 +33,7 @@ int copy_entry_from_indexed_table(int param_1)
   if ((('\x10' < (signed char)IO8(0x3cf0d)) && (9 < param_1)) && (param_1 < 0x10)) {
     iVar4 = param_1 * 2;
     uVar1 = *(undefined2 *)(iVar4 + 0x3cf6c);
-    uVar2 = (&DAT_0003cf10)[param_1];
+    uVar2 = IO8(0x3cf10 + param_1);
     uVar3 = *(undefined1 *)(param_1 + 0x3f238);
     uVar7 = 0xc000 >> (param_1 - 10U & 0x1e);
     uVar6 = IO32(0x3cfa4) & uVar7;

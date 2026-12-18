@@ -47,7 +47,7 @@ uint32_t advance_state_machine_counter(void)
         return 0;
       }
       uVar2 = IO16(0x5a);
-      if (uVar2 < (byte)(&DAT_0003f2cd)[uVar3]) {
+      if (uVar2 < (byte)IO8(0x3f2cd + uVar3)) {
         IO8(0x3ce03) = IO8(0x3ce03) + 1;
         IO16(0x3ce24) = IO16(0x3ce24) << 1;
         uVar4 = 7;

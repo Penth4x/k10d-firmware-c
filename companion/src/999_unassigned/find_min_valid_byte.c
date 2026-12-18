@@ -28,7 +28,7 @@ ushort find_min_valid_byte(int param_1)
   do {
     iVar4 = iVar3 + -1;
     bVar2 = 0 < iVar3;
-    *(undefined1 *)((int)local_24 + iVar3 + -1) = (&DAT_000fc10b)[iVar3];
+    *(undefined1 *)((int)local_24 + iVar3 + -1) = ((undefined1 *)0xfc10b)[iVar3];
     iVar3 = iVar4;
   } while (bVar2 && iVar4 != 0);
   iVar3 = 0;

@@ -16,14 +16,14 @@ void FUN_000c95f8(void)
   iVar1 = 4;
   iVar3 = 0;
   do {
-    *(ushort *)(&DAT_0003c2ca + iVar3) =
-         (*(byte *)(iVar2 + 0x3c530) & 3) + (ushort)(byte)(&DAT_0003c520)[iVar2] * 4;
-    *(ushort *)(&DAT_0003c2cc + iVar3) =
-         (*(byte *)(iVar2 + 0x3c531) & 3) + (ushort)(byte)(&DAT_0003c521)[iVar2] * 4;
-    *(ushort *)(&DAT_0003c2ce + iVar3) =
-         (*(byte *)(iVar2 + 0x3c532) & 3) + (ushort)(byte)(&DAT_0003c522)[iVar2] * 4;
-    *(ushort *)(((uint8_t *)&DAT_0003c2d0) + iVar3) =
-         (*(byte *)(iVar2 + 0x3c533) & 3) + (ushort)(byte)(&DAT_0003c523)[iVar2] * 4;
+    IO16(0x3c2ca + iVar3) =
+         (*(byte *)(iVar2 + 0x3c530) & 3) + (ushort)(byte)((volatile byte *)0x3c520)[iVar2] * 4;
+    IO16(0x3c2cc + iVar3) =
+         (*(byte *)(iVar2 + 0x3c531) & 3) + (ushort)(byte)((volatile byte *)0x3c521)[iVar2] * 4;
+    IO16(0x3c2ce + iVar3) =
+         (*(byte *)(iVar2 + 0x3c532) & 3) + (ushort)(byte)((volatile byte *)0x3c522)[iVar2] * 4;
+    IO16(0x3c2d0 + iVar3) =
+         (*(byte *)(iVar2 + 0x3c533) & 3) + (ushort)(byte)((volatile byte *)0x3c523)[iVar2] * 4;
     iVar3 = iVar3 + 8;
     iVar2 = iVar2 + 4;
     iVar1 = iVar1 + -1;

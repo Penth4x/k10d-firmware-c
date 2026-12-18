@@ -35,7 +35,7 @@ void shift_and_accumulate_short_array(int param_1,ushort *param_2)
   do {
     iVar9 = iVar7 + -1;
     bVar1 = 0 < iVar7;
-    *(uint8_t *)((int)uStack_1a + iVar7 + 1) = (&DAT_000fb0b3)[iVar7];
+    *(uint8_t *)((int)uStack_1a + iVar7 + 1) = ((undefined1 *)0xfb0b3)[iVar7];
     iVar7 = iVar9;
   } while (bVar1 && iVar9 != 0);
   if ((DAT_0003cd2c & 1) == 0) {
