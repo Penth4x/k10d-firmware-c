@@ -1,4 +1,4 @@
-/* @k10d run_sequential_check_chain @ 0x104681e0
+/* @k10d fwupdater_flash_user_main @ 0x104681e0
  * name: verified (structural evidence: sequential validation chain — markers → version → poll → copy → halt)
  * unit: 146_firmware_update
  * purpose:
@@ -20,7 +20,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t run_sequential_check_chain(void *param_1)
+uint32_t fwupdater_flash_user_main(void *param_1)
 
 {
   uint uVar1;

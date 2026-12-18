@@ -1,4 +1,4 @@
-/* @k10d loop_process_blocks_with_checks @ 0x1046851a
+/* @k10d fwupdater_flash_companion_blocks @ 0x1046851a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 146_firmware_update (unit names are model-proposed)
  * purpose:
@@ -20,7 +20,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t loop_process_blocks_with_checks(void *param_1,int param_2,int param_3)
+uint32_t fwupdater_flash_companion_blocks(void *param_1,int param_2,int param_3)
 
 {
   int iVar1;

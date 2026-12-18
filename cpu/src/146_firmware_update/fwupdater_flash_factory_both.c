@@ -1,4 +1,4 @@
-/* @k10d run_update_state_machine @ 0x10468070
+/* @k10d fwupdater_flash_factory_both @ 0x10468070
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 146_firmware_update (unit names are model-proposed)
  * purpose:
@@ -23,7 +23,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t run_update_state_machine(void *param_1)
+uint32_t fwupdater_flash_factory_main(void *param_1)
 
 {
   int iVar1;
@@ -63,7 +63,7 @@ uint32_t run_update_state_machine(void *param_1)
           send_nowait_message_and_wait(param_1,(uint)(ushort)(*(short *)((int)param_1 + 0x260) + 6),
                        (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1));
           wait_for_subobject_flag_clear_10468dce(param_1);
-          iVar1 = loop_process_blocks_with_checks(param_1,2,1);
+          iVar1 = fwupdater_flash_companion_blocks(param_1,2,1);
           if (iVar1 != 0) {
             call_subroutine_on_struct_field(param_1);
             teardown_object_at_offset_0x240(param_1);

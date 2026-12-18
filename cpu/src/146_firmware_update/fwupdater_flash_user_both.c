@@ -1,4 +1,4 @@
-/* @k10d firmware_flash_execute @ 0x104683e2
+/* @k10d fwupdater_flash_user_both @ 0x104683e2
  * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed run_firmware_update_sequence)
  * unit: 146_firmware_update (unit names are model-proposed)
  * purpose:
@@ -23,7 +23,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t firmware_flash_execute(void *param_1)
+uint32_t fwupdater_flash_user_both(void *param_1)
 
 {
   uint uVar1;
@@ -64,7 +64,7 @@ uint32_t firmware_flash_execute(void *param_1)
             iVar2 = poll_object_state_until_change(param_1,2);
             if (iVar2 != 0) {
               wait_for_subobject_flag_clear_10468dce(param_1);
-              iVar2 = loop_process_blocks_with_checks(param_1,2,0);
+              iVar2 = fwupdater_flash_companion_blocks(param_1,2,0);
               if (iVar2 != 0) {
                 call_subroutine_on_struct_field(param_1);
                 teardown_object_at_offset_0x240(param_1);

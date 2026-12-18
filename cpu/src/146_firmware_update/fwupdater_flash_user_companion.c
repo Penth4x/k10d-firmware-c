@@ -1,4 +1,4 @@
-/* @k10d run_sequential_state_machine_104682dc @ 0x104682dc
+/* @k10d fwupdater_flash_user_companion @ 0x104682dc
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 146_firmware_update (unit names are model-proposed)
  * purpose:
@@ -22,7 +22,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t run_sequential_state_machine_104682dc(void *param_1)
+uint32_t fwupdater_flash_factory_both(void *param_1)
 
 {
   uint uVar1;
@@ -65,7 +65,7 @@ uint32_t run_sequential_state_machine_104682dc(void *param_1)
           iVar2 = poll_object_state_until_change(param_1,1);
           if (iVar2 != 0) {
             wait_for_subobject_flag_clear_10468dce(param_1);
-            iVar2 = loop_process_blocks_with_checks(param_1,1,0);
+            iVar2 = fwupdater_flash_companion_blocks(param_1,1,0);
             if (iVar2 != 0) {
               call_subroutine_on_struct_field(param_1);
               deinit_subobject_at_offset_0x240(param_1);

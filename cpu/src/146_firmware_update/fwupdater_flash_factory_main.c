@@ -1,4 +1,4 @@
-/* @k10d run_update_task_loop @ 0x10467e18
+/* @k10d fwupdater_flash_factory_main @ 0x10467e18
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 146_firmware_update (unit names are model-proposed)
  * purpose:
@@ -20,7 +20,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t run_update_task_loop(void *param_1)
+uint32_t fwupdater_flash_factory_companion(void *param_1)
 
 {
   int iVar1;
