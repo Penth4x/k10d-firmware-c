@@ -63,6 +63,9 @@ void set_three_word_state_from_index(int param_1,uint32_t param_2)
     IO32(0x3c830) = iVar1 * -0x100;
     IO32(0x3c834) = iVar1 << 8;
     IO32(0x3c880) = IO32(0x3c834);
+    break;
+  default:
+    break;
   }
   return;
 }

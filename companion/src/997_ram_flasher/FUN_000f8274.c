@@ -9,7 +9,6 @@
 void FUN_000f8274(int param_1)
 {
   byte bVar1;
-  undefined1 uVar2;
   int iVar3;
   uint uVar4;
   
@@ -60,8 +59,8 @@ void FUN_000f8274(int param_1)
       }
       do {
         IO8(0x481) = 1;
-        uVar2 = IO8(0x481);
-        uVar2 = IO8(0x481);
+        (void)IO8(0x481);
+        (void)IO8(0x481);
       } while( true );
     }
   } while( true );

@@ -46,7 +46,7 @@ uint count_valid_entries_in_array(int param_1,short param_2,int param_3)
       }
       iVar2 = (int)(short)((short)iVar2 + 1);
     } while (iVar2 < 0x10);
-    if ((sVar4 < 3) || (sVar4 == 0)) {
+    if (sVar4 < 3) {
       BITS8(0x3c6f7).b0 = 1;
       uVar1 = 0;
     }

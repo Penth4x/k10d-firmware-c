@@ -35,7 +35,7 @@ uint32_t dispatch_state_transition_000e996a(void)
     poll_status_bit_sequence();
     FUN_000d5642(IO16(0x3c21e));
   }
-  else if ((IO8(0x3c219) != 0xfc) && (IO8(0x3c219) == 0xfd)) {
+  else if (IO8(0x3c219) == 0xfd) {
     uVar1 = 1;
     IO8(0xdb) = 0x1f;
     IO16(0xd8) = 0;

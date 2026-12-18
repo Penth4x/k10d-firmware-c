@@ -16,53 +16,34 @@
 void bubble_sort_ushort_array(int param_1,int param_2)
 
 {
-  bool bVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   int iVar6;
-  int iVar7;
   int iVar8;
-  uint32_t uStack_18[6];   /* stock frame fp-0x18 reaches up to the frame pointer */
-  ushort local_14 [4];
+  uint32_t key_rec[2];   /* 8-byte record: key = high 16 bits of word 0 (big-endian FR30) */
   
   if (1 < param_2) {
     iVar5 = 8;
     iVar2 = 0;
     do {
-      iVar3 = 8;
-      do {
-        iVar6 = iVar3 + -4;
-        bVar1 = 3 < iVar3;
-        *(uint32_t *)((int)uStack_18 + iVar3) = *(uint32_t *)(iVar6 + param_1 + iVar5);
-        iVar3 = iVar6;
-      } while (bVar1 && iVar6 != 0);
+      key_rec[0] = *(uint32_t *)(param_1 + iVar5);
+      key_rec[1] = *(uint32_t *)(param_1 + iVar5 + 4);
       iVar3 = iVar2;
-      if ((-1 < iVar2) && (iVar6 = iVar2 * 8, local_14[0] < *(ushort *)(iVar6 + param_1))) {
+      if ((-1 < iVar2) && (iVar6 = iVar2 * 8, (ushort)(key_rec[0] >> 16) < *(ushort *)(iVar6 + param_1))) {
         iVar4 = (iVar2 + 1) * 8;
         iVar8 = iVar2;
         do {
-          iVar3 = 8;
-          do {
-            iVar7 = iVar3 + -4;
-            bVar1 = 3 < iVar3;
-            *(uint32_t *)(iVar7 + param_1 + iVar4) = *(uint32_t *)(iVar7 + param_1 + iVar6);
-            iVar3 = iVar7;
-          } while (bVar1 && iVar7 != 0);
+          *(uint32_t *)(param_1 + iVar4) = *(uint32_t *)(param_1 + iVar6);
+          *(uint32_t *)(param_1 + iVar4 + 4) = *(uint32_t *)(param_1 + iVar6 + 4);
           iVar3 = iVar8 + -1;
           iVar6 = iVar6 + -8;
           iVar4 = iVar4 + -8;
-        } while ((0 < iVar8) && (iVar8 = iVar3, local_14[0] < *(ushort *)(iVar6 + param_1)));
+        } while ((0 < iVar8) && (iVar8 = iVar3, (ushort)(key_rec[0] >> 16) < *(ushort *)(iVar6 + param_1)));
       }
-      iVar6 = 8;
-      do {
-        iVar8 = iVar6 + -4;
-        bVar1 = 3 < iVar6;
-        *(uint32_t *)(iVar8 + param_1 + (iVar3 + 1) * 8) =
-             *(uint32_t *)((int)uStack_18 + iVar6);
-        iVar6 = iVar8;
-      } while (bVar1 && iVar8 != 0);
+      *(uint32_t *)(param_1 + (iVar3 + 1) * 8) = key_rec[0];
+      *(uint32_t *)(param_1 + (iVar3 + 1) * 8 + 4) = key_rec[1];
       iVar2 = iVar2 + 1;
       iVar5 = iVar5 + 8;
     } while (iVar2 < param_2 + -1);

@@ -26,16 +26,12 @@ void process_key_event(void)
   ushort uVar3;
   int iVar4;
   undefined4 uVar5;
-  undefined4 *puVar6;
-  undefined4 *puVar7;
   /* stock frame offsets 0x21c..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     undefined4 uStack_21c;
     undefined1 auStack_218[256];
     undefined1 auStack_118[256];
   } frame_;
-  puVar7 = &frame_.uStack_21c;
-  puVar6 = &frame_.uStack_21c;
   frame_.uStack_21c = companion_read_ps();
   __DI();
   uVar5 = 0;
@@ -63,7 +59,6 @@ void process_key_event(void)
     IO16(0x50) = 0xffff;
     IO16(0x56) = 0x803;
     FUN_000db218();
-    puVar7 = puVar6;
   }
   uVar3 = IO16(0x52);
   while (0xff69 < uVar3) {

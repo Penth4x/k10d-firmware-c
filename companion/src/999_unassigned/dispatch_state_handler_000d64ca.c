@@ -46,6 +46,9 @@ void dispatch_state_handler_000d64ca(void)
   case 0xc:
   case 0xd:
     call_function_from_table_000d6732(IO8(0x3c31a));
+    break;
+  default:
+    break;
   }
   return;
 }

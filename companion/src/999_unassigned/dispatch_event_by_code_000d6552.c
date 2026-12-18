@@ -54,6 +54,9 @@ uint32_t dispatch_event_by_code_000d6552(uint32_t param_1)
   case 0x68:
     FUN_000d68fc();
     FUN_000d5b38(0x68);
+    break;
+  default:
+    break;
   }
   return 0;
 }

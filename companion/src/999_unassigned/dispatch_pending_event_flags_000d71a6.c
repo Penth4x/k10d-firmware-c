@@ -20,20 +20,14 @@
 void dispatch_pending_event_flags_000d71a6(void)
 
 {
-  uint32_t frm_ffec[16];   /* stock frame slot (Ghidra: stack0xffffffec), reached only through the pointer below */
   byte bVar1;
   ushort uVar2;
   undefined1 uVar3;
-  undefined1 *puVar4;
-  undefined1 *puVar5;
   undefined4 uVar7;
   
-  puVar4 = ((uint8_t *)frm_ffec + 32);
-  puVar5 = ((uint8_t *)frm_ffec + 32);
   if ((IO8(0x3c33b) & 1) != 0) {
     IO8(0x3c33b) = IO8(0x3c33b) & 0xfe;
     FUN_000d6396();
-    puVar5 = puVar4;
   }
   if ((IO8(0x3c33b) & 2) != 0) {
     IO8(0x3c33b) = IO8(0x3c33b) & 0xfd;

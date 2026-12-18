@@ -47,6 +47,8 @@ void compare_two_16bit_values(int param_1)
   } while (bVar1 && iVar5 != 0);
   frame_.uStack_20 = 0xffff;
   frame_.uStack_1e = 0xffff;
+  frame_.uStack_1c = 0;
+  frame_.uStack_1a = 0;
   if (((param_1 != 4) && (param_1 != 8)) && (update_status_flags_and_write_state(uVar4), (DAT_0003cb80 & 1) != 0)) {
     frame_.uStack_20 = *(ushort *)(uVar4 * 2 + 0x3cc32);
     frame_.uStack_1c = _DAT_0003ccd4;

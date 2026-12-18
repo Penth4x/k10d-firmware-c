@@ -26,7 +26,7 @@ void update_bitmask_from_params(uint32_t param_1,int param_2,int param_3)
   uVar2 = 0;
   do {
     BITS8(0x9).b0 = 0;
-    if ((param_3 * 8 + param_2 & 0xffffU & 0x8000 >> (uVar2 & 0x1f) & 0xffffU) == 0) {
+    if ((param_3 * 8 + param_2 & 0x8000 >> (uVar2 & 0x1f)) == 0) {
       bVar1 = IO8(0x9);
       IO8(0x9) = bVar1 & 0xfd;
     }

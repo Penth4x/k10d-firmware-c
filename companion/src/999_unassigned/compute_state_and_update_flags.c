@@ -99,7 +99,7 @@ void compute_state_and_update_flags(void)
   }
   IO8(0x3c440) = (byte)uVar3;
   if ((((uVar3 == 0) && (IO8(0x3c3bd) != '\0')) && (IO8(0x3c3bd) != '\x04')) ||
-     ((uVar3 == 1 || (uVar3 != 0)))) {
+     (uVar3 != 0)) {
     if ((BITS8(0x3c393).b4 == 0)) {
       if (IO8(0x3c498) != '\0') {
         BITS8(0x3c4df).b1 = 1;

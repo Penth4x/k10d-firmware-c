@@ -34,7 +34,7 @@ void update_sign_and_zero_flags(int param_1)
   }
   if ((BITS8(0x3f363).b7 == 0)) {
     if (param_1 < 0) {
-      local_5 = local_5 | 1;
+      local_5 = 1;
     }
     else {
       local_5 = 0;
@@ -44,7 +44,7 @@ void update_sign_and_zero_flags(int param_1)
     local_5 = 0;
   }
   else {
-    local_5 = local_5 | 1;
+    local_5 = 1;
   }
   if (iVar2 == 0) {
     bVar1 = IO8(0x136);

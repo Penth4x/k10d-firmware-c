@@ -24,7 +24,6 @@ uint32_t read_five_words_with_status_waits(uint16_t *param_1)
 
 {
   byte bVar1;
-  undefined1 uVar2;
   undefined2 uVar3;
   uint uVar4;
   undefined4 uVar5;
@@ -46,7 +45,7 @@ uint32_t read_five_words_with_status_waits(uint16_t *param_1)
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0x70);
   }
-  uVar2 = IO8(0x71);
+  (void)IO8(0x71);
   uVar4 = wait_flag_and_return_masked_value();
   param_1[3] = (short)uVar4;
   uVar4 = wait_flag_and_return_masked_value();
@@ -55,7 +54,7 @@ uint32_t read_five_words_with_status_waits(uint16_t *param_1)
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0x70);
   }
-  uVar2 = IO8(0x71);
+  (void)IO8(0x71);
   uVar5 = (undefined4)((undefined4)read_fifo_count_and_fill_buffer(4,param_1 + 5));
   return uVar5;
 }

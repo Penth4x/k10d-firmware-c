@@ -21,12 +21,12 @@ void write_byte_to_ram_and_call_two_routines(int param_1,uint param_2)
 
 {
   byte bVar1;
-  uint unaff_r11;
+  uint unaff_r11 = 0;
   undefined4 uStack_20;
   byte bStack_1c;
   undefined1 uStack_1b;
   byte bStack_1a;
-  byte bStack_19;
+  byte bStack_19 = 0;
   uStack_20 = companion_read_ps();
   __DI();
   uStack_1b = IO8(0x420);

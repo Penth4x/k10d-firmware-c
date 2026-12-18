@@ -15,7 +15,5 @@
 uint32_t return_r7_passthrough(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
 
 {
-  undefined4 in_r7;
-  
-  return in_r7;
+  return param_x3;   /* FR30 r7 = 4th argument */
 }

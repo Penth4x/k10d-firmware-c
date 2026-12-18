@@ -30,10 +30,10 @@ uint32_t clamp_and_sum_16_values(int param_1)
   iVar4 = 4;
   iVar3 = 0;
   do {
-    *(uint *)((int)local_4c + iVar3) = *(int *)(iVar3 + param_1) - (uint)IO16(0x3c5a0);
-    *(uint *)((int)local_4c + iVar3 + 4) = *(int *)(param_1 + iVar3 + 4) - (uint)IO16(0x3c5a0);
-    *(uint *)((int)local_4c + iVar3 + 8) = *(int *)(param_1 + iVar3 + 8) - (uint)IO16(0x3c5a0);
-    *(uint *)((int)local_4c + iVar3 + 0xc) = *(int *)(param_1 + iVar3 + 0xc) - (uint)IO16(0x3c5a0);
+    local_4c[iVar3 / 4]     = *(int *)(param_1 + iVar3)     - (uint)IO16(0x3c5a0);
+    local_4c[iVar3 / 4 + 1] = *(int *)(param_1 + iVar3 + 4) - (uint)IO16(0x3c5a0);
+    local_4c[iVar3 / 4 + 2] = *(int *)(param_1 + iVar3 + 8) - (uint)IO16(0x3c5a0);
+    local_4c[iVar3 / 4 + 3] = *(int *)(param_1 + iVar3 + 0xc) - (uint)IO16(0x3c5a0);
     iVar3 = iVar3 + 0x10;
     iVar4 = iVar4 + -1;
   } while (0 < iVar4);

@@ -85,6 +85,9 @@ void dispatch_event_by_code_000ede2c(uint32_t param_1)
     break;
   case 0x1f:
     FUN_000df418();
+    break;
+  default:
+    break;
   }
   return;
 }

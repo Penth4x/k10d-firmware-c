@@ -64,6 +64,9 @@ uint dispatch_command_by_index(uint32_t param_1)
     break;
   case 0xc:
     poll_flag_in_loop();
+    break;
+  default:
+    break;
   }
   return uVar1;
 }

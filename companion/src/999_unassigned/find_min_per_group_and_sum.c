@@ -28,24 +28,22 @@ uint32_t find_min_per_group_and_sum(int param_1)
   int iVar7;
   uint local_64 [12];
   uint local_34 [6];
-  int iStack_1c;
   
   iVar5 = 3;
   iVar4 = 0;
   iVar2 = 8;
   do {
-    *(undefined4 *)((int)local_64 + iVar4) = *(undefined4 *)(iVar2 + param_1);
-    *(undefined4 *)((int)local_64 + iVar4 + 4) = *(undefined4 *)(param_1 + iVar2 + 4);
-    *(undefined4 *)((int)local_64 + iVar4 + 8) = *(undefined4 *)(param_1 + iVar2 + 8);
-    *(undefined4 *)((int)local_64 + iVar4 + 0xc) = *(undefined4 *)(param_1 + iVar2 + 0xc);
+    local_64[iVar4 / 4]     = *(uint *)(param_1 + iVar2);
+    local_64[iVar4 / 4 + 1] = *(uint *)(param_1 + iVar2 + 4);
+    local_64[iVar4 / 4 + 2] = *(uint *)(param_1 + iVar2 + 8);
+    local_64[iVar4 / 4 + 3] = *(uint *)(param_1 + iVar2 + 0xc);
     iVar4 = iVar4 + 0x10;
     iVar2 = iVar2 + 0x10;
     iVar5 = iVar5 + -1;
   } while (0 < iVar5);
   iVar2 = 0;
-  iStack_1c = 0;
   do {
-    *(uint *)((int)local_34 + iStack_1c) = local_64[0];
+    local_34[iVar2] = local_64[0];
     iVar4 = 0;
     iVar5 = 1;
     iVar7 = 0xb;
@@ -80,7 +78,6 @@ uint32_t find_min_per_group_and_sum(int param_1)
     } while (0 < iVar7);
     local_64[iVar4] = 0xffff;
     iVar2 = iVar2 + 1;
-    iStack_1c = iStack_1c + 4;
   } while (iVar2 < 6);
   uVar1 = unsigned_divide(local_34[4] + local_34[2] + local_34[0] + local_34[1] + local_34[3] +
                        local_34[5],6);

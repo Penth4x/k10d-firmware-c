@@ -9,7 +9,6 @@
 undefined4 FUN_000f8832(void)
 {
   byte bVar1;
-  undefined1 uVar2;
   int iVar3;
   signed char *pcVar4;
   
@@ -24,7 +23,7 @@ undefined4 FUN_000f8832(void)
   while ((bVar1 & 0x10) == 0) {
     bVar1 = IO8(0xc0);
   }
-  uVar2 = IO8(0xc1);
+  (void)IO8(0xc1);
   bVar1 = IO8(0x5);
   while ((bVar1 & 1) != 0) {
     bVar1 = IO8(0x5);
@@ -44,7 +43,7 @@ undefined4 FUN_000f8832(void)
     while ((bVar1 & 0x10) == 0) {
       bVar1 = IO8(0xc0);
     }
-    uVar2 = IO8(0xc1);
+    (void)IO8(0xc1);
     bVar1 = IO8(0x5);
     while ((bVar1 & 1) != 0) {
       bVar1 = IO8(0x5);
