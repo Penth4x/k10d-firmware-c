@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-void read_bytes_with_ready_wait(uint8_t *param_1,short param_2)
+void read_bytes_with_ready_wait(volatile uint8_t *param_1,short param_2)
 
 {
   byte bVar1;

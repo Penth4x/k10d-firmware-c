@@ -40,7 +40,7 @@ ushort compute_timing_parameters(short param_1)
     uint8_t auStack_6c[7];
     uint8_t uStack_65;
     uint8_t pad_0_[32];
-    uint8_t* puStack_44;
+    volatile uint8_t* puStack_44;
     ushort* puStack_40;
     short sStack_3c;
     ushort uStack_3a;
@@ -72,7 +72,7 @@ ushort compute_timing_parameters(short param_1)
   } while (bVar1 && iVar15 != 0);
   frame_.sStack_3c = 0;
   bVar1 = false;
-  frame_.puStack_44 = (void *)&DAT_0003c520;
+  frame_.puStack_44 = (volatile void *)&DAT_0003c520;
   quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
   transform_four_byte_blocks((int)frame_.puStack_44,0x3c550);
   FUN_000c145c();

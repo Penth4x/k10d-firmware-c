@@ -23,7 +23,7 @@ void copy_83_bytes_from_rodata(void)
   iVar2 = 0x53;
   do {
     iVar1 = iVar2 + -1;
-    ((uint8_t *)&DAT_0003f307)[iVar2] = *(undefined1 *)(iVar2 + 0xf897b);
+    ((volatile uint8_t *)&DAT_0003f307)[iVar2] = *(undefined1 *)(iVar2 + 0xf897b);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;

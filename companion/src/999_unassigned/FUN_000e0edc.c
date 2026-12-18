@@ -11,6 +11,6 @@ void FUN_000e0edc(void)
 {
   initialize_unknown_state_flags();
   call_subroutine_with_0x1e();
-  fill_buffer_with_repeated_byte((void *)&DAT_0003c140,8);
+  fill_buffer_with_repeated_byte((volatile void *)&DAT_0003c140,8);
   return;
 }

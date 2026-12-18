@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-signed char read_bytes_if_enabled(uint param_1,uint8_t *param_2,short param_3)
+signed char read_bytes_if_enabled(uint param_1,volatile uint8_t *param_2,short param_3)
 
 {
   byte bVar1;

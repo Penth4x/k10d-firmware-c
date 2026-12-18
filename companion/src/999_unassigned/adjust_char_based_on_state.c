@@ -21,7 +21,7 @@ void adjust_char_based_on_state(void)
   IO8(0x3cd63) = IO8(0x3c108);
   IO8(0x3cd62) = 0x16;
   IO32(0x3cd68) = (uint32_t)(&DAT_000fb0d4);
-  lookup_next_byte_in_table((void *)&DAT_0003c12b);
+  lookup_next_byte_in_table((volatile void *)&DAT_0003c12b);
   if (IO8(0x3c12b) == ' ') {
     if (IO8(0x3c109) == '8') {
       IO8(0x3c12b) = '!';

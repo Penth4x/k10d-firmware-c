@@ -11,6 +11,6 @@
 uint16_t FUN_000f7078(void)
 
 {
-  poll_input_and_fill_buffer(0x82,0x11,(void *)&DAT_0003c13c,2);
+  poll_input_and_fill_buffer(0x82,0x11,(volatile void *)&DAT_0003c13c,2);
   return IO16(0x3c13c);
 }

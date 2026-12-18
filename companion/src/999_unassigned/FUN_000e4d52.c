@@ -42,7 +42,7 @@ uint32_t FUN_000e4d52(void)
       IO8(0x3c066) = IO8(0x3c066) | 2;
     }
   }
-  read_bytes_if_enabled(0x60,(void *)&DAT_0003c12c,1);
+  read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
   call_subroutine_with_arg_two();
   FUN_000da752();
   if (((BITS8(0x3c003).b4 == 0)) && ((BITS8(0x3c030).b2 == 0))) {

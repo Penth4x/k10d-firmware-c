@@ -33,7 +33,7 @@ void update_state_flags_and_values(void)
   if (iVar1 == 2) {
     IO16(0x3ccb2) = IO16(0x3ccb8);
     IO16(0x3ccb4) = IO16(0x3ccb6);
-    iVar1 = iterate_and_store_values((void *)&DAT_0003ccb0);
+    iVar1 = iterate_and_store_values((volatile void *)&DAT_0003ccb0);
   }
   if (iVar1 == 3) {
     IO8(0x3cb80) = IO8(0x3cb80) & 0x7f;

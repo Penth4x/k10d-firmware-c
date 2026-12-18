@@ -62,8 +62,8 @@ void compute_two_derived_values_000d3d56(void)
     IO16(0x3cc72) =
          IO16(0x3cc72) + (short)*(undefined4 *)(((uint8_t *)&DAT_000fb30c) + (uint)(IO8(0x3c118) >> 6) * 4);
     IO16(0x3cc7a) = (IO8(0x3c116) & 0x1f) << 3;
-    apply_signed_offset_pair((void *)&DAT_0003cc70);
-    apply_signed_offset_pair((void *)&DAT_0003cc78);
+    apply_signed_offset_pair((volatile void *)&DAT_0003cc70);
+    apply_signed_offset_pair((volatile void *)&DAT_0003cc78);
   }
   return;
 }

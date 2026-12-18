@@ -9,7 +9,7 @@
 void FUN_000e23d0(void)
 {
   ushort uVar1;
-  byte *pbVar2;
+  volatile byte *pbVar2;
   ushort uVar3;
   
   poll_status_bit_sequence();
@@ -17,13 +17,13 @@ void FUN_000e23d0(void)
   poll_status_bit_sequence();
   uVar3 = IO16(0x3c21e);
   if ((uVar1 == 0x31) || (uVar1 == 0x33)) {
-    pbVar2 = (void *)&DAT_0003c100;
+    pbVar2 = (volatile void *)&DAT_0003c100;
   }
   else if (uVar1 == 0x32) {
-    pbVar2 = (void *)&DAT_0003c108;
+    pbVar2 = (volatile void *)&DAT_0003c108;
   }
   else {
-    pbVar2 = (void *)&DAT_0003c13c;
+    pbVar2 = (volatile void *)&DAT_0003c13c;
   }
   read_bytes_if_enabled(uVar1,pbVar2,IO16(0x3c21e));
   check_and_wait_for_byte(uVar1,(int)pbVar2,uVar3);

@@ -18,7 +18,7 @@ void check_flag_and_call_helper_000f6f56(void)
 
 {
   if ((BITS8(0x3c128).b6 != 0)) {
-    poll_input_and_fill_buffer(0x82,1,(void *)&DAT_0003c12d,1);
+    poll_input_and_fill_buffer(0x82,1,(volatile void *)&DAT_0003c12d,1);
   }
   return;
 }

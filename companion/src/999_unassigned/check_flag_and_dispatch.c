@@ -19,7 +19,7 @@ uint8_t check_flag_and_dispatch(void)
 
 {
   if ((BITS8(0x3c127).b5 != 0)) {
-    read_bytes_if_enabled(0x33,(void *)&DAT_0003c100,0x10);
+    read_bytes_if_enabled(0x33,(volatile void *)&DAT_0003c100,0x10);
     set_flag_if_byte_equals_8();
   }
   return IO8(0x3c122);

@@ -17,15 +17,15 @@ void dispatch_on_bit_flag(void)
 
 {
   undefined4 uVar1;
-  undefined1 *puVar2;
+  volatile undefined1 *puVar2;
   
   if ((BITS8(0x3c022).b0 == 0)) {
     uVar1 = 9;
-    puVar2 = (undefined1 *)(&DAT_0003ce00);
+    puVar2 = (volatile undefined1 *)(&DAT_0003ce00);
   }
   else {
     uVar1 = 6;
-    puVar2 = (undefined1 *)(&DAT_0003ce03);
+    puVar2 = (volatile undefined1 *)(&DAT_0003ce03);
   }
   zero_memory_bytes(uVar1,puVar2);
   return;

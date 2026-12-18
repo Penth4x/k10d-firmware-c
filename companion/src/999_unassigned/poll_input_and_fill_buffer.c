@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,uint8_t *param_3,short param_4)
+signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,volatile uint8_t *param_3,short param_4)
 
 {
   byte bVar1;

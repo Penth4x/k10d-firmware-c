@@ -34,7 +34,7 @@ void write_conditional_byte_to_0x89(void)
     else {
       IO8(0x3c13c) = 0x53;
     }
-    send_two_byte_command_with_payload(0x89,0x24,(void *)&DAT_0003c13c,1);
+    send_two_byte_command_with_payload(0x89,0x24,(volatile void *)&DAT_0003c13c,1);
   }
   return;
 }

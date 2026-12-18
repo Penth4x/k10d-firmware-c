@@ -29,7 +29,7 @@ void wait_for_status_bit_clear_000e042c(void)
         dispatch_key_event(0x78,(uint32_t)&DAT_0003c12f);
       }
       else {
-        read_bytes_if_enabled(0x6a,(void *)&DAT_0003c12f,1);
+        read_bytes_if_enabled(0x6a,(volatile void *)&DAT_0003c12f,1);
       }
       if ((BITS8(0x3c12f).b4 == 0)) break;
       call_subroutine_with_ten();

@@ -19,7 +19,7 @@ void FUN_000f7164(void)
       FUN_000f7078();
     }
     else {
-      poll_input_and_fill_buffer(0x82,0x15,(void *)&DAT_0003c13c,2);
+      poll_input_and_fill_buffer(0x82,0x15,(volatile void *)&DAT_0003c13c,2);
     }
     IO16(0x3ce1c) = IO16(0x3c13c);
   }

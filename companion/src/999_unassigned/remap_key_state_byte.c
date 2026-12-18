@@ -23,7 +23,7 @@ void remap_key_state_byte(void)
   IO8(0x3cd63) = IO8(0x3c102) & 0xf8;
   IO8(0x3cd62) = 0x14;
   IO32(0x3cd68) = (uint32_t)(&DAT_000fb0ea);
-  lookup_next_byte_in_table((void *)&DAT_0003c12b);
+  lookup_next_byte_in_table((volatile void *)&DAT_0003c12b);
   if (IO8(0x3c12b) == '\x16') {
     if (IO8(0x3c10d) == 'A') {
       IO8(0x3c12b) = '\x13';

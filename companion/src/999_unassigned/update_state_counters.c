@@ -36,7 +36,7 @@ int update_state_counters(void)
       IO16(0x3ce24) = IO16(0x3ce24) << 1;
     }
     if (iVar2 + 1 == 3) break;
-    bVar1 = ((uint8_t *)&DAT_0003f2ce)[iVar2];
+    bVar1 = ((volatile uint8_t *)&DAT_0003f2ce)[iVar2];
     iVar2 = iVar2 + 1;
   }
   return 3;

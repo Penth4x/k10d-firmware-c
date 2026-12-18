@@ -42,6 +42,6 @@ void update_status_byte_and_send_000e1af0(void)
       BITS8(0x3c130).b6 = 1;
     }
   }
-  send_two_byte_command_with_payload(0x89,0x26,(void *)&DAT_0003c130,1);
+  send_two_byte_command_with_payload(0x89,0x26,(volatile void *)&DAT_0003c130,1);
   return;
 }

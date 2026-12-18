@@ -31,7 +31,7 @@ void run_gated_polling_loop(void)
       wait_for_bit2_of_dat_00000057();
       IO16(0x3ce22) = IO16(0x3ce22) + 1;
       if ((IO16(0x3ce22) & 0x7f) == 0) {
-        read_bytes_if_enabled(0x60,(void *)&DAT_0003c12c,1);
+        read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
         if ((BITS8(0x3c128).b6 != 0)) {
           check_flag_and_call_helper_000f6f56();
           check_and_update_byte_flag();

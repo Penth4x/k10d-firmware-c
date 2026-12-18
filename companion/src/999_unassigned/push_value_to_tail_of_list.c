@@ -13,11 +13,11 @@
 #include "funcs.h"
 #include "bits8.h"
 
-void push_value_to_tail_of_list(uint16_t *param_1,uint16_t param_2)
+void push_value_to_tail_of_list(volatile uint16_t *param_1,uint16_t param_2)
 
 {
   if ((BITS8(0x3cbd4).b2 != 0)) {
-    param_1 = (undefined2 *)&DAT_0003ccb6;
+    param_1 = (volatile undefined2 *)&DAT_0003ccb6;
   }
   *param_1 = param_1[1];
   param_1[1] = param_1[2];

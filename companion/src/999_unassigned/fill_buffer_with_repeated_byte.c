@@ -15,7 +15,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-void fill_buffer_with_repeated_byte(uint8_t *param_1,short param_2)
+void fill_buffer_with_repeated_byte(volatile uint8_t *param_1,short param_2)
 
 {
   undefined1 uVar1;

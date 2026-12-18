@@ -45,15 +45,15 @@ void quantize_four_sample_deltas(int param_1,int param_2,int param_3)
     uVar2 = clamp_and_call_helper(uVar2 + (uint)IO8(0x3f320) * 4);
     *(signed char *)(iVar4 + param_2) = (signed char)(uVar2 >> 2);
     *(byte *)(iVar4 + param_3) = (byte)uVar2 & 3;
-    iVar3 = (uint)(byte)((uint8_t *)&DAT_0003f2e1)[iVar4] * 4 + (uint)(byte)((uint8_t *)&DAT_0003f2f1)[iVar4];
+    iVar3 = (uint)(byte)((volatile uint8_t *)&DAT_0003f2e1)[iVar4] * 4 + (uint)(byte)((volatile uint8_t *)&DAT_0003f2f1)[iVar4];
     iVar1 = (uint)*(ushort *)(param_1 + iVar5 + 2) - iVar3;
     bVar6 = iVar1 < 0;
     if (bVar6) {
       iVar1 = -iVar1;
     }
     uVar2 = unsigned_divide(iVar1 * ((uint)IO8(0x3f320) - (uint)IO8(0x3f321)) * 4,
-                         iVar3 - ((uint)(byte)((uint8_t *)&DAT_0003f301)[iVar4] * 4 +
-                                 (uint)(byte)((uint8_t *)&DAT_0003f311)[iVar4]));
+                          iVar3 - ((uint)(byte)((volatile uint8_t *)&DAT_0003f301)[iVar4] * 4 +
+                                  (uint)(byte)((volatile uint8_t *)&DAT_0003f311)[iVar4]));
     if (bVar6) {
       uVar2 = (uVar2 ^ 0xffffffff) + 1;
     }
@@ -75,15 +75,15 @@ void quantize_four_sample_deltas(int param_1,int param_2,int param_3)
     uVar2 = clamp_and_call_helper(uVar2 + (uint)IO8(0x3f320) * 4);
     *(signed char *)(param_2 + iVar4 + 2) = (signed char)(uVar2 >> 2);
     *(byte *)(param_3 + iVar4 + 2) = (byte)uVar2 & 3;
-    iVar3 = (uint)(byte)((uint8_t *)&DAT_0003f2e3)[iVar4] * 4 + (uint)(byte)((uint8_t *)&DAT_0003f2f3)[iVar4];
+    iVar3 = (uint)(byte)((volatile uint8_t *)&DAT_0003f2e3)[iVar4] * 4 + (uint)(byte)((volatile uint8_t *)&DAT_0003f2f3)[iVar4];
     iVar1 = (uint)*(ushort *)(param_1 + iVar5 + 6) - iVar3;
     bVar6 = iVar1 < 0;
     if (bVar6) {
       iVar1 = -iVar1;
     }
     uVar2 = unsigned_divide(iVar1 * ((uint)IO8(0x3f320) - (uint)IO8(0x3f321)) * 4,
-                         iVar3 - ((uint)(byte)((uint8_t *)&DAT_0003f303)[iVar4] * 4 +
-                                 (uint)(byte)((uint8_t *)&DAT_0003f313)[iVar4]));
+                          iVar3 - ((uint)(byte)((volatile uint8_t *)&DAT_0003f303)[iVar4] * 4 +
+                                  (uint)(byte)((volatile uint8_t *)&DAT_0003f313)[iVar4]));
     if (bVar6) {
       uVar2 = (uVar2 ^ 0xffffffff) + 1;
     }

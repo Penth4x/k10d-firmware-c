@@ -79,7 +79,7 @@ void compute_indexed_status_word(int param_1)
           IO16(0x3cfaa) = uVar5;
         }
         if (((IO16(0x3cf0a) & 0x70) == 0x70) &&
-           (*(undefined2 *)(((uint8_t *)&DAT_0003cfaa) + iVar9) = uVar5, iVar8 != 0)) {
+            (*(volatile undefined2 *)(((volatile uint8_t *)&DAT_0003cfaa) + iVar9) = uVar5, iVar8 != 0)) {
           ((volatile uint32_t *)0x3cfc4)[iVar8] =
                ((volatile uint32_t *)0x3cfc4)[iVar6] -
                IO8(0x3f274 + (byte)((uint8_t *)0xfb348)[(byte)((uint8_t *)0xfb047)[iVar4]]);

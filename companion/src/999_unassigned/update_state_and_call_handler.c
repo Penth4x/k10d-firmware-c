@@ -23,7 +23,7 @@ void update_state_and_call_handler(void)
   IO8(0x3cd63) = (undefined1)IO16(0x3c136);
   IO8(0x3cd62) = 8;
   IO32(0x3cd68) = (uint32_t)(&DAT_000fb110);
-  lookup_next_byte_in_table((void *)&DAT_0003c12b);
+  lookup_next_byte_in_table((volatile void *)&DAT_0003c12b);
   if ((IO8(0x3c12b) == '\f') && (IO16(0x3c138) == 0x69)) {
     IO8(0x3c12b) = '\x0f';
   }

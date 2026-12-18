@@ -14,8 +14,8 @@ void FUN_000e016a(int param_1)
       dispatch_status_branch();
     }
     else {
-      read_bytes_if_enabled(0x31,(void *)&DAT_0003c100,8);
-      read_bytes_if_enabled(0x3b,(void *)&DAT_0003c11f,1);
+      read_bytes_if_enabled(0x31,(volatile void *)&DAT_0003c100,8);
+      read_bytes_if_enabled(0x3b,(volatile void *)&DAT_0003c11f,1);
     }
   }
   return;

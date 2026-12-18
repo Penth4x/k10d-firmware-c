@@ -27,11 +27,11 @@ void dispatch_status_branch(void)
       else {
         check_flag_and_dispatch();
         check_and_run_gated_sequence();
-        read_bytes_if_enabled(100,(void *)&DAT_0003c119,2);
-        read_bytes_if_enabled(0x39,(void *)&DAT_0003c115,4);
+        read_bytes_if_enabled(100,(volatile void *)&DAT_0003c119,2);
+        read_bytes_if_enabled(0x39,(volatile void *)&DAT_0003c115,4);
         check_and_run_gated_sequence();
         read_bytes_if_enabled((uint)(0x3a),(uint8_t *)(0x3c11b),(short)(4));
-        read_bytes_if_enabled(0x3b,(void *)&DAT_0003c11f,1);
+        read_bytes_if_enabled(0x3b,(volatile void *)&DAT_0003c11f,1);
       }
     }
     else {

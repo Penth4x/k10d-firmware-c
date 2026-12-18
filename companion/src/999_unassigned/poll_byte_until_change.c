@@ -30,7 +30,7 @@ void poll_byte_until_change(void)
   if ((bVar1 & 2) != 0) {
     iVar3 = 2;
     do {
-      poll_input_and_fill_buffer(0x82,5,(void *)&DAT_0003c128,1);
+      poll_input_and_fill_buffer(0x82,5,(volatile void *)&DAT_0003c128,1);
       if (cVar2 == IO8(0x3c128)) {
         iVar3 = 0;
       }
@@ -38,7 +38,7 @@ void poll_byte_until_change(void)
         iVar3 = iVar3 + -1;
       }
     } while (iVar3 != 0);
-    poll_input_and_fill_buffer(0x82,1,(void *)&DAT_0003c12d,1);
+    poll_input_and_fill_buffer(0x82,1,(volatile void *)&DAT_0003c12d,1);
     update_low_nibble_if_flags_set(7);
     if ((BITS8(0x3c022).b0 != 0)) {
       BITS8(0x3c130).b3 = 1;

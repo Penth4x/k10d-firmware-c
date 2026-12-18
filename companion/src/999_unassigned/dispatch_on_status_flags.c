@@ -25,12 +25,12 @@ void dispatch_on_status_flags(void)
   if (((((IO8(0x3c125) & 0x10) == 0) || ((IO8(0x3c100) & 7) != 0)) &&
       (((IO8(0x3c125) & 1) == 0 || (IO8(0x3c100) != 0xff)))) &&
      (((BITS8(0x3c124).b1 == 0) || (IO8(0x3c100) != 0x30)))) {
-    read_bytes_with_ready_wait((void *)&DAT_0003c101,0x12);
+    read_bytes_with_ready_wait((volatile void *)&DAT_0003c101,0x12);
   }
   else {
     initialize_unknown_state_flags();
     call_subroutine_with_0x1e();
-    fill_buffer_with_repeated_byte((void *)&DAT_0003c101,0x12);
+    fill_buffer_with_repeated_byte((volatile void *)&DAT_0003c101,0x12);
   }
   return;
 }

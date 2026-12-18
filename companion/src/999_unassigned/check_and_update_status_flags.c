@@ -42,8 +42,8 @@ uint8_t check_and_update_status_flags(void)
     update_ram_byte_bits(0x1f);
     write_ram_config_bytes();
     call_subroutine_with_0x1e();
-    fill_buffer_with_repeated_byte((void *)&DAT_0003c100,0x20);
-    fill_buffer_with_repeated_byte((void *)&DAT_0003c140,8);
+    fill_buffer_with_repeated_byte((volatile void *)&DAT_0003c100,0x20);
+    fill_buffer_with_repeated_byte((volatile void *)&DAT_0003c140,8);
     iVar3 = subtract_popcount(IO8(0x3c100) >> 3,2);
     if ((iVar3 != 0) || (iVar3 = subtract_popcount(IO8(0x3c10f) & 7,2), iVar3 != 0)) {
       IO8(0x3c122) = 0x11;

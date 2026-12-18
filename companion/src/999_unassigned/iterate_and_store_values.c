@@ -18,7 +18,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-int iterate_and_store_values(uint16_t *param_1)
+int iterate_and_store_values(volatile uint16_t *param_1)
 
 {
   uint uVar1;

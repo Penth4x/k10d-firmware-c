@@ -23,11 +23,11 @@ void update_status_bits_from_flags(void)
   ushort uVar1;
   ushort uVar2;
   byte bVar3;
-  ushort *puVar4;
+  volatile ushort *puVar4;
   
   uVar1 = 0x801;
   uVar2 = 0xf0;
-  puVar4 = (ushort *)&DAT_0003ccc8;
+  puVar4 = (volatile ushort *)&DAT_0003ccc8;
   do {
     if (IO16(0x3ccc4) < *puVar4) {
       uVar2 = uVar2 | uVar1;

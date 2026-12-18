@@ -28,14 +28,14 @@ void branch_on_mode_code_and_value(void)
   IO8(0x3cd63) = IO8(0x3c12a);
   IO8(0x3cd62) = 4;
   IO32(0x3cd68) = (uint32_t)(&DAT_000fb118);
-  lookup_next_byte_in_table((void *)&DAT_0003c117);
+  lookup_next_byte_in_table((volatile void *)&DAT_0003c117);
   uVar1 = 0;
   do {
     if ((&DAT_000fb27b)[uVar1] == IO8(0x3c12a)) {
       IO8(0x3cd62) = (&DAT_000fb278)[uVar1];
       IO32(0x3cd68) = (uint32_t)((&PTR_DAT_000fb22c)[uVar1]);
       IO8(0x3cd63) = IO8(0x3c106);
-      lookup_next_byte_in_table((void *)&DAT_0003c117);
+      lookup_next_byte_in_table((volatile void *)&DAT_0003c117);
       break;
     }
     uVar1 = uVar1 + 1 & 0xff;
@@ -50,7 +50,7 @@ void branch_on_mode_code_and_value(void)
       IO8(0x3cd62) = 0xe;
       IO32(0x3cd68) = (uint32_t)(&DAT_000fb132);
     }
-    lookup_next_byte_in_table((void *)&DAT_0003c116);
+    lookup_next_byte_in_table((volatile void *)&DAT_0003c116);
   }
   else if (IO8(0x3c12a) == 4) {
     if (iVar2 == 0x4488) {

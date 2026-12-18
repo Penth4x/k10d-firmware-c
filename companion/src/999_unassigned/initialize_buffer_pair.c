@@ -29,7 +29,7 @@ void initialize_buffer_pair(void)
     IO16(0x3f514) = 0;
   }
   else {
-    copy_words_via_callback(IO16(0x3f512),(void *)&DAT_0003f580,IO8(0x3f515));
+    copy_words_via_callback(IO16(0x3f512),(volatile void *)&DAT_0003f580,IO8(0x3f515));
   }
   count_short_sentinel_values(0,(void *)&SUB_0003ec00,0x400);
   compute_sixteen_byte_table();

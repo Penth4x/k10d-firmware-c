@@ -20,7 +20,7 @@ void check_flag_and_copy_word(void)
 
 {
   if ((BITS8(0x3c128).b6 != 0)) {
-    poll_input_and_fill_buffer(0x82,9,(void *)&DAT_0003c13c,2);
+    poll_input_and_fill_buffer(0x82,9,(volatile void *)&DAT_0003c13c,2);
   }
   IO16(0x3c134) = IO16(0x3c13c);
   return;

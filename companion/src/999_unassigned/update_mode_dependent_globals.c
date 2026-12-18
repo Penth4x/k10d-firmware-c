@@ -28,7 +28,7 @@ void update_mode_dependent_globals(void)
   IO8(0x3cd63) = IO8(0x3c12b);
   IO8(0x3cd62) = 0x16;
   IO32(0x3cd68) = (uint32_t)(&DAT_000fb11c);
-  lookup_next_byte_in_table((void *)&DAT_0003c117);
+  lookup_next_byte_in_table((volatile void *)&DAT_0003c117);
   uVar1 = 0;
   do {
     if ((&DAT_000fb28e)[uVar1] == IO8(0x3c12b)) {
@@ -36,11 +36,11 @@ void update_mode_dependent_globals(void)
       IO32(0x3cd68) = (uint32_t)((&PTR_DAT_000fb238)[uVar1]);
       if (IO8(0x3c12b) == 0xf) {
         IO8(0x3cd63) = IO8(0x3c104);
-        lookup_next_byte_in_table((void *)&DAT_0003c115);
+        lookup_next_byte_in_table((volatile void *)&DAT_0003c115);
       }
       else {
         IO8(0x3cd63) = IO8(0x3c106);
-        lookup_next_byte_in_table((void *)&DAT_0003c117);
+        lookup_next_byte_in_table((volatile void *)&DAT_0003c117);
       }
       break;
     }

@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void lookup_next_byte_in_table(uint8_t *param_1)
+void lookup_next_byte_in_table(volatile uint8_t *param_1)
 
 {
   uint uVar1;

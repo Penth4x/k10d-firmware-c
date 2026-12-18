@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-void apply_signed_offset_pair(short *param_1)
+void apply_signed_offset_pair(volatile short *param_1)
 
 {
   int iVar1;

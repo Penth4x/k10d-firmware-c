@@ -15,7 +15,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-signed char transmit_bytes_if_enabled(uint param_1,uint8_t *param_2,uint param_3)
+signed char transmit_bytes_if_enabled(uint param_1,volatile uint8_t *param_2,uint param_3)
 
 {
   bool bVar1;

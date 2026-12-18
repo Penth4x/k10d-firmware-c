@@ -34,13 +34,13 @@ uint32_t clear_and_set_status_flags_000cb73c(int param_1)
   IO8(0x3ce00) = IO8(0x3ce00) & 0xf8 | bVar2 & 7;
   if ((BITS8(0x3ce06).b0 == 0)) {
     if (param_1 != 1) {
-      read_bytes_if_enabled(0x6a,(void *)&DAT_0003c12f,1);
+      read_bytes_if_enabled(0x6a,(volatile void *)&DAT_0003c12f,1);
       dispatch_key_event(0x78,(uint32_t)&DAT_0003c12f);
       build_and_send_status_byte();
       check_and_update_byte_flag();
       conditional_copy_and_send_byte();
     }
-    read_bytes_if_enabled(0x39,(void *)&DAT_0003c115,4);
+    read_bytes_if_enabled(0x39,(volatile void *)&DAT_0003c115,4);
     dispatch_state_transition_000d314e();
     compute_two_derived_values_000d3d56();
     update_scroll_position_state();

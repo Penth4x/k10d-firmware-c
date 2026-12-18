@@ -47,7 +47,7 @@ void prepare_and_send_3_byte_packet(ushort param_1)
     if ((short)IO16(0x3cc6a) < 0) {
       IO8(0x3c13d) = IO8(0x3c13d) | 0x80;
     }
-    send_two_byte_command_with_payload(0x89,0x12,(void *)&DAT_0003c13c,3);
+    send_two_byte_command_with_payload(0x89,0x12,(volatile void *)&DAT_0003c13c,3);
     BITS8(0x3ce05).b4 = 1;
   }
   return;

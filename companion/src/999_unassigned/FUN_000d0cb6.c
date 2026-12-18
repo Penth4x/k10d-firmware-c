@@ -9,7 +9,7 @@
 void FUN_000d0cb6(void)
 
 {
-  zero_fill_two_byte_array(0x48,(void *)&DAT_0003cf10);
+  zero_fill_two_byte_array(0x48,(volatile void *)&DAT_0003cf10);
   IO8(0x3ce62) = 0;
   return;
 }

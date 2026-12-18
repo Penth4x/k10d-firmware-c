@@ -38,7 +38,7 @@ uint32_t process_status_update(int param_1)
       if ((BITS8(0x3ce02).b2 == 0)) {
         IO8(0x3c13c) = IO8(0x3c13c) | 0x8000;
       }
-      send_two_byte_command_with_payload(0x89,0,(void *)&DAT_0003c13c,2);
+      send_two_byte_command_with_payload(0x89,0,(volatile void *)&DAT_0003c13c,2);
     }
     else {
       IO8(0x3c13c) = CONCAT11((signed char)IO16(0x3ce1c),(signed char)((ushort)IO16(0x3cc30) >> 8)) & 0xff3f;
@@ -62,7 +62,7 @@ uint32_t process_status_update(int param_1)
           return 1;
         }
       }
-      send_two_byte_command_with_payload(0x89,0x12,(void *)&DAT_0003c13c,3);
+      send_two_byte_command_with_payload(0x89,0x12,(volatile void *)&DAT_0003c13c,3);
     }
   }
   return 1;

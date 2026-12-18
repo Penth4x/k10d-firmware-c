@@ -31,7 +31,7 @@ void build_and_send_status_byte(void)
       }
       IO8(0x3c131) = IO8(0x3c131) | bVar1;
     }
-    send_two_byte_command_with_payload(0x89,0x20,(void *)&DAT_0003c131,1);
+    send_two_byte_command_with_payload(0x89,0x20,(volatile void *)&DAT_0003c131,1);
   }
   return;
 }

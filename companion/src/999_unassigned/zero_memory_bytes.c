@@ -13,7 +13,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-void zero_memory_bytes(int param_1,uint8_t *param_2)
+void zero_memory_bytes(int param_1,volatile uint8_t *param_2)
 
 {
   do {

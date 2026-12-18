@@ -52,7 +52,7 @@ uint32_t wait_for_status_bits_and_copy(void)
     }
     iVar4 = iVar3 + 1;
     uVar2 = IO8(0x71);
-    ((uint8_t *)&DAT_0003cf00)[iVar3] = uVar2;
+    ((volatile uint8_t *)&DAT_0003cf00)[iVar3] = uVar2;
     iVar3 = iVar4;
   } while (iVar4 < 4);
   busy_wait_on_mode_flag(8);

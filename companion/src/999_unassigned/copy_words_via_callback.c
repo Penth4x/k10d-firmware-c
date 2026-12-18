@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "bits8.h"
 
-void copy_words_via_callback(uint param_1,uint16_t *param_2,uint param_3)
+void copy_words_via_callback(uint param_1,volatile uint16_t *param_2,uint param_3)
 
 {
   undefined2 uVar1;

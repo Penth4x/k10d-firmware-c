@@ -31,7 +31,7 @@ uint32_t verify_buffer_checksum(int param_1)
   poll_keypad_with_retry(0xa0,0x55);
   busy_wait_on_mode_flag(100);
   do {
-    poll_input_and_fill_buffer(0xa2,1,(void *)&DAT_0003c13c,1);
+    poll_input_and_fill_buffer(0xa2,1,(volatile void *)&DAT_0003c13c,1);
     if (IO8(0x3c13c) == 1) {
       bVar1 = true;
     }
@@ -53,7 +53,7 @@ uint32_t verify_buffer_checksum(int param_1)
       uVar3 = uVar3 + 1;
     } while (uVar3 < 0x1bfe);
     busy_wait_on_mode_flag(100);
-    poll_input_and_fill_buffer(0xa2,0x83,(void *)&DAT_0003c13c,1);
+    poll_input_and_fill_buffer(0xa2,0x83,(volatile void *)&DAT_0003c13c,1);
     FUN_000d5642(100);
     if (IO8(0x3c13c) == bVar5) {
       poll_keypad_with_retry(0xa0,0x80);

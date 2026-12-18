@@ -48,7 +48,7 @@ void accumulate_shifted_samples(void)
     if (bVar1 != 0) {
       iVar2 = 0;
       do {
-        iVar3 = iVar3 + *(short *)(((uint8_t *)&DAT_0003cc80) + iVar2);
+        iVar3 = iVar3 + (short)IO16(0x3cc80 + iVar2);
         iVar2 = iVar2 + 2;
       } while (iVar2 < (int)((uint)IO8(0x3cc91) * 2));
     }

@@ -23,7 +23,7 @@ void check_and_update_byte_flag(void)
   bVar1 = IO8(0x3c12e);
   IO8(0x3c12e) = bVar1;
   if ((BITS8(0x3c128).b6 != 0)) {
-    poll_input_and_fill_buffer(0x82,3,(void *)&DAT_0003c12e,1);
+    poll_input_and_fill_buffer(0x82,3,(volatile void *)&DAT_0003c12e,1);
     if ((IO8(0x3c12e) & 0xc) == 0xc) {
       IO8(0x3c12e) = bVar1;
     }

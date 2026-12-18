@@ -50,7 +50,7 @@ void dispatch_state_transition_000dfe8e(void)
         }
       }
       else {
-        read_bytes_if_enabled(0x61,(void *)&DAT_0003c12c,1);
+        read_bytes_if_enabled(0x61,(volatile void *)&DAT_0003c12c,1);
         check_and_set_state_flag_000e01b0();
         check_two_flag_conditions_000e06a0();
       }
@@ -80,7 +80,7 @@ void dispatch_state_transition_000dfe8e(void)
     if ((IO16(0x3c126) & 0x80) == 0) {
       if (((IO16(0x3c126) & 0x2000) == 0) || ((BITS8(0x3c143).b6 == 0))) {
         if ((IO16(0x3c126) & 0x20) != 0) {
-          read_bytes_if_enabled(0x60,(void *)&DAT_0003c12c,1);
+          read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
           check_and_set_state_flag_000e01b0();
           check_two_flag_conditions_000e06a0();
         }
