@@ -41,7 +41,7 @@ void copy_two_record_blocks(void)
         puVar1 = puVar2 + 3;
       } while (0 < iVar4);
       puVar2[3] = IO16(0x3ce34);
-      IO16(0x3ce42) = (short)puVar2 + 10;
+      IO16(0x3ce42) = (short)((uint32_t)puVar2 + 10);
       puVar2[4] = IO16(0x3ce60);
       if (IO16(0x3ce50) != 0) {
         puVar2[-4] = (IO16(0x3ce60) + IO16(0x3ce50)) - IO16(0x3ce52);

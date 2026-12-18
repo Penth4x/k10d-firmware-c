@@ -58,7 +58,7 @@ void find_max_pairwise_diff_index(void)
     iVar2 = iVar2 + 2;
     iVar7 = iVar7 + -1;
   } while (iVar7 != 0);
-  IO8(0x3ccd7) = (signed char)puVar5;
+  IO8(0x3ccd7) = (signed char)(uint32_t)puVar5;
   IO16(0x3ccda) = (short)uVar1;
   return;
 }

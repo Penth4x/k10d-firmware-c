@@ -9,6 +9,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "bits8.h"
 void start_timer_000d5886(unsigned int v, unsigned short ctl)
 {
   IO16(0x50) = (unsigned short)(v - 1);

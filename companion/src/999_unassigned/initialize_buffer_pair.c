@@ -23,7 +23,7 @@ void initialize_buffer_pair(void)
   int iVar1;
   
   advance_seven_state_counter();
-  copy_words_via_callback(0,&SUB_0003ec00,0x400);
+  copy_words_via_callback(0,(void *)&SUB_0003ec00,0x400);
   iVar1 = toggle_bit7_based_on_flag();
   if (iVar1 == 0) {
     IO16(0x3f514) = 0;
@@ -31,7 +31,7 @@ void initialize_buffer_pair(void)
   else {
     copy_words_via_callback(IO16(0x3f512),(void *)&DAT_0003f580,IO8(0x3f515));
   }
-  count_short_sentinel_values(0,&SUB_0003ec00,0x400);
+  count_short_sentinel_values(0,(void *)&SUB_0003ec00,0x400);
   compute_sixteen_byte_table();
   return;
 }

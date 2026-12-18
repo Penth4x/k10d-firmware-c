@@ -108,9 +108,9 @@ void compute_shift_parameter(int param_1)
   iStack_38 = unsigned_divide(iVar2 * (*(int *)&frm_b0[11]) + iStack_64 + iVar6,
                            iStack_68 + sStack_1a + iVar2 + 0x80);
   uStack_3c = frm_b0[14] + frm_b0[15] >> 1;
-  iStack_40 = find_min_in_12_uint_array(((uint8_t *)frm_b0));
-  iStack_60 = find_min_per_group_and_sum((int)((uint8_t *)frm_b0));
-  iStack_44 = find_max_in_12_uint_array(((uint8_t *)frm_b0));
+  iStack_40 = find_min_in_12_uint_array(frm_b0);
+  iStack_60 = find_min_per_group_and_sum((int)frm_b0);
+  iStack_44 = find_max_in_12_uint_array(frm_b0);
   if (param_1 == 2) {
     _DAT_0003c5a0 = (*(short *)((uint8_t *)frm_b0 + 2));
   }
@@ -122,7 +122,7 @@ void compute_shift_parameter(int param_1)
                         );
     uVar3 = unsigned_divide(iVar8 + iVar2,3);
     store_computed_index(uVar7,uVar3,uStack_3c);
-    accumulate_threshold_offsets(((uint8_t *)frm_b0));
+    accumulate_threshold_offsets(frm_b0);
   }
   else {
     iStack_30 = compute_offset_difference();
@@ -184,7 +184,7 @@ void compute_shift_parameter(int param_1)
     if ((((DAT_0003c3b1 == '\x01') && ((DAT_0003ce06 & 0x20) != 0)) && (iStack_34 == 1)) &&
        ((DAT_0003c580 & 0x10) == 0)) {
       iVar2 = map_mode_to_group(iVar2);
-      iStack_38 = select_field_by_mode(((uint8_t *)frm_b0),iStack_38);
+      iStack_38 = select_field_by_mode(frm_b0,iStack_38);
       if (0x80 < (uint)(iStack_44 - iStack_40)) {
         iVar8 = 0;
       }
@@ -203,7 +203,7 @@ void compute_shift_parameter(int param_1)
         _DAT_0003c5a0 = _DAT_0003c5a0 + sVar4;
       }
     }
-    accumulate_threshold_offsets(((uint8_t *)frm_b0));
+    accumulate_threshold_offsets(frm_b0);
   }
   return;
 }
