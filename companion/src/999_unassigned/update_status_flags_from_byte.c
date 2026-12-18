@@ -36,11 +36,7 @@ void update_status_flags_from_byte(void)
       IO8(0x3c493) = 9;
       BITS8(0x3c4de).b4 = 1;
     }
-    else if (IO8(0x3c46d) == '\b') {
-      IO8(0x3c493) = 0x15;
-      BITS8(0x3c589).b5 = 1;
-    }
-    else if (IO8(0x3c46d) == '\t') {
+    else if (IO8(0x3c46d) == '\b' || IO8(0x3c46d) == '\t') {
       IO8(0x3c493) = 0x15;
       BITS8(0x3c589).b5 = 1;
     }

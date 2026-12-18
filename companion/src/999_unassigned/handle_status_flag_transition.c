@@ -54,10 +54,7 @@ void handle_status_flag_transition(void)
       if (IO8(0x3c493) == '\x15') {
         FUN_000ec718();
       }
-      else if (IO8(0x3c493) == '\0') {
-        set_state_flags_and_call_helpers();
-      }
-      else if (((IO8(0x3c588) & 0x20) == 0) && ((IO8(0x3c588) & 0x40) == 0)) {
+      else if ((IO8(0x3c493) == '\0') || (((IO8(0x3c588) & 0x20) == 0) && ((IO8(0x3c588) & 0x40) == 0))) {
         set_state_flags_and_call_helpers();
       }
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {

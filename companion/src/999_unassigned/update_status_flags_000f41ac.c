@@ -32,10 +32,7 @@ void update_status_flags_000f41ac(void)
   }
   compute_state_and_update_flags();
   if (((BITS8(0x3c036).b7 == 0)) && ((IO8(0x3c393) & 0x10) == 0)) {
-    if (IO8(0x3c440) == '\x01') {
-      bVar1 = IO8(0x3c4df) & 0xdf;
-    }
-    else if ((BITS8(0x3c4de).b0 == 0)) {
+    if ((IO8(0x3c440) != '\x01') && ((BITS8(0x3c4de).b0 == 0))) {
       bVar1 = IO8(0x3c4df) | 0x20;
       if ((IO8(0x3c440) == '\x11') && ((IO8(0x3c4df) & 8) != 0)) {
         bVar1 = IO8(0x3c4df) & 0xdf;

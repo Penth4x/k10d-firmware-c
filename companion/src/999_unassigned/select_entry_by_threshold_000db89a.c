@@ -28,10 +28,8 @@ void select_entry_by_threshold_000db89a(int param_1)
         if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34a)[iVar1] < param_1) {
           if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34b)[iVar1] < param_1) {
             if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34c)[iVar1] < param_1) {
-              if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34c)[iVar1] < param_1) {
-                IO16(0x13a) = *(const ushort *)(0xfc314 + (uint)IO8(0x3c19e) * 0xe);
-                IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc338)[(uint)IO8(0x3c19e) * 7];
-              }
+              IO16(0x13a) = *(const ushort *)(0xfc314 + (uint)IO8(0x3c19e) * 0xe);
+              IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc338)[(uint)IO8(0x3c19e) * 7];
             }
             else {
               IO16(0x13a) = *(const ushort *)(0xfc312 + (uint)IO8(0x3c19e) * 0xe);

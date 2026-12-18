@@ -29,10 +29,7 @@ byte update_status_flag_bits_000e0776(void)
           IO8(0x3c123) = IO8(0x3c123) | 0x80;
         }
       }
-      if ((BITS8(0x3f283).b3 == 0)) {
-        IO8(0x3c123) = IO8(0x3c123) & 0xdf;
-      }
-      else if ((IO8(0x3c12d) & 8) == 0) {
+      if ((BITS8(0x3f283).b3 == 0) || ((IO8(0x3c12d) & 8) == 0)) {
         IO8(0x3c123) = IO8(0x3c123) & 0xdf;
       }
       else {

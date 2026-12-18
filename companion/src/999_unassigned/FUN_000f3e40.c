@@ -39,13 +39,7 @@ void FUN_000f3e40(void)
         IO8(0x3c47e) = clamp_value_to_range_000d9ac0(uVar2 & 0xff,0x1c,IO8(0x3c578));
       }
     }
-    else if ((IO8(0x3c440) == 8) && ((IO8(0x3c4d3) & 4) != 0)) {
-      IO8(0x3c47e) = clamp_value_to_range_000d9ac0(IO8(0x3c47e),0x1c,IO8(0x3c578));
-      IO8(0x3c4df) = IO8(0x3c4df) | 2;
-      process_camera_state_flags_000c4a56();
-      IO8(0x3c4df) = IO8(0x3c4df) & 0xfd;
-    }
-    else if ((IO8(0x3c440) == 7) && ((IO8(0x3c4d3) & 4) != 0)) {
+    else if (((IO8(0x3c440) == 8 || IO8(0x3c440) == 7)) && ((IO8(0x3c4d3) & 4) != 0)) {
       IO8(0x3c47e) = clamp_value_to_range_000d9ac0(IO8(0x3c47e),0x1c,IO8(0x3c578));
       IO8(0x3c4df) = IO8(0x3c4df) | 2;
       process_camera_state_flags_000c4a56();

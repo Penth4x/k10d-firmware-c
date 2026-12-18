@@ -20,16 +20,10 @@ uint32_t select_priority_level(int param_1)
   
   uVar1 = 3;
   if ((BITS8(0x3ce01).b5 != 0)) {
-    if (((param_1 == 0xc) || (param_1 == 0xd)) || (param_1 == 0x12)) {
-      uVar1 = 2;
-    }
-    else if ((BITS8(0x3cbd2).b5 == 0)) {
-      if (8 < param_1) {
-        uVar1 = 2;
-      }
-    }
-    else if ((((param_1 == 0) || (param_1 == 2)) ||
-             ((param_1 == 3 || ((param_1 == 5 || (param_1 == 6)))))) || (param_1 == 8)) {
+    if (((param_1 == 0xc) || (param_1 == 0xd)) || (param_1 == 0x12) ||
+        ((BITS8(0x3cbd2).b5 == 0) && (8 < param_1)) ||
+        ((((param_1 == 0) || (param_1 == 2)) ||
+         ((param_1 == 3 || ((param_1 == 5 || (param_1 == 6)))))) || (param_1 == 8))) {
       uVar1 = 2;
     }
   }

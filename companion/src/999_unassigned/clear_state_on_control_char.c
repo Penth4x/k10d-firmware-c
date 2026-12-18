@@ -16,17 +16,7 @@
 void clear_state_on_control_char(void)
 
 {
-  if (IO8(0x3c493) == '\b') {
-    IO8(0x3c493) = -1;
-    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
-    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
-  }
-  else if (IO8(0x3c493) == '\t') {
-    IO8(0x3c493) = -1;
-    IO8(0x3c588) = IO8(0x3c588) & 0x9f;
-    IO8(0x3c181) = IO8(0x3c181) & 0x3f;
-  }
-  else if (IO8(0x3c493) == '\n') {
+  if (IO8(0x3c493) == '\b' || IO8(0x3c493) == '\t' || IO8(0x3c493) == '\n') {
     IO8(0x3c493) = -1;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
     IO8(0x3c181) = IO8(0x3c181) & 0x3f;

@@ -16,13 +16,7 @@ void FUN_000c4316(void)
         IO8(0x3c493) = '\b';
         BITS8(0x3c4de).b4 = 1;
       }
-      if (IO8(0x3c46d) == '\b') {
-        IO8(0x3c589) = IO8(0x3c589) | 0x20;
-      }
-      else if (IO8(0x3c46d) == '\t') {
-        IO8(0x3c589) = IO8(0x3c589) | 0x20;
-      }
-      else if (IO8(0x3c46d) == '\n') {
+      if (IO8(0x3c46d) == '\b' || IO8(0x3c46d) == '\t' || IO8(0x3c46d) == '\n') {
         IO8(0x3c589) = IO8(0x3c589) | 0x20;
       }
       else {

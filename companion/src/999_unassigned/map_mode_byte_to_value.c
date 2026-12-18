@@ -16,10 +16,7 @@
 void map_mode_byte_to_value(void)
 
 {
-  if (IO8(0x3c3b7) == '\0') {
-    IO8(0x3c05a) = 0x50;
-  }
-  else if (IO8(0x3c3b7) == '\x01') {
+  if (IO8(0x3c3b7) == '\x01') {
     IO8(0x3c05a) = 0x18;
   }
   else if (IO8(0x3c3b7) == '\x02') {

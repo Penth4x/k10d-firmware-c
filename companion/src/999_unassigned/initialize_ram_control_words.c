@@ -105,14 +105,8 @@ void initialize_ram_control_words(void)
   }
   IO8(0x40a) = 0xfe;
   IO8(0x42a) = 0;
-  if ((BITS8(0x3c066).b0 == 0)) {
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 8;
-  }
-  else {
-    bVar1 = IO8(0xb);
-    IO8(0xb) = bVar1 & 8;
-  }
+  bVar1 = IO8(0xb);
+  IO8(0xb) = bVar1 & 8;
   if ((BITS8(0x3c022).b0 == 0)) {
     IO8(0xb) = 0;
   }

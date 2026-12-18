@@ -21,13 +21,7 @@ void update_two_state_flags(void)
   else {
     IO8(0x3c492) = 5;
   }
-  if (IO8(0x3c46d) == '\b') {
-    BITS8(0x3c589).b5 = 1;
-  }
-  else if (IO8(0x3c46d) == '\t') {
-    BITS8(0x3c589).b5 = 1;
-  }
-  else if (IO8(0x3c46d) == '\n') {
+  if (IO8(0x3c46d) == '\b' || IO8(0x3c46d) == '\t' || IO8(0x3c46d) == '\n') {
     BITS8(0x3c589).b5 = 1;
   }
   else {

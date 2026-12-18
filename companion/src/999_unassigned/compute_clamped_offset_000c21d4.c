@@ -23,10 +23,7 @@ int compute_clamped_offset_000c21d4(int param_1,int param_2)
   iVar2 = 0;
   iVar1 = map_status_bits_to_code();
   if (iVar1 != 0) {
-    if (param_2 == 1) {
-      iVar2 = (iVar1 + (uint)IO8(0x3c568)) - param_1;
-    }
-    else if (((IO8(0x3c492) == '\x01') || (IO8(0x3c492) == '\x02')) || (IO8(0x3c492) == '\x03')) {
+    if ((param_2 != 1) && (((IO8(0x3c492) == '\x01') || (IO8(0x3c492) == '\x02')) || (IO8(0x3c492) == '\x03'))) {
       iVar2 = (iVar1 + (uint)IO8(0x3c56a)) - param_1;
     }
     else {

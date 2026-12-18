@@ -20,13 +20,10 @@ uint8_t dispatch_key_event(uint param_1,uint32_t param_2)
   
   bVar2 = false;
   if ((BITS8(0x3c127).b7 != 0)) {
-    if ((param_1 < 0x74) || (0x7a < param_1)) {
-      bVar2 = true;
-    }
-    else if (param_1 < 0x78) {
+    if (((param_1 >= 0x74) && (param_1 < 0x78))) {
       bVar2 = (BITS8(0x3c128).b6 != 0);
     }
-    else if ((BITS8(0x3c128).b7 != 0)) {
+    else if ((param_1 < 0x74) || (0x7a < param_1) || (BITS8(0x3c128).b7 != 0)) {
       bVar2 = true;
     }
   }

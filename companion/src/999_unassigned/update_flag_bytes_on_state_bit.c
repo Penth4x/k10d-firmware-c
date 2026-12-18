@@ -22,13 +22,7 @@ void update_flag_bytes_on_state_bit(void)
     IO8(0x3c493) = 0xff;
     IO8(0x3c4de) = IO8(0x3c4de) & 0xe7;
     IO8(0x3c588) = IO8(0x3c588) & 0x9f;
-    if (IO8(0x3c46d) == '\b') {
-      BITS8(0x3c589).b5 = 1;
-    }
-    else if (IO8(0x3c46d) == '\t') {
-      BITS8(0x3c589).b5 = 1;
-    }
-    else if (IO8(0x3c46d) == '\n') {
+    if (IO8(0x3c46d) == '\b' || IO8(0x3c46d) == '\t' || IO8(0x3c46d) == '\n') {
       BITS8(0x3c589).b5 = 1;
     }
     else {

@@ -18,10 +18,7 @@
 void compute_status_flag_bits(void)
 
 {
-  if ((BITS8(0x3c021).b0 == 0)) {
-    IO8(0x3c373) = 0;
-  }
-  else if ((BITS8(0x3c127).b0 == 0)) {
+  if (((BITS8(0x3c021).b0 != 0)) && ((BITS8(0x3c127).b0 == 0))) {
     if (((BITS8(0x3c126).b1 == 0)) && (((BITS8(0x3c127).b1 != 0) || ((BITS8(0x3c127).b2 != 0))))) {
       IO8(0x3c373) = 0;
     }
@@ -35,13 +32,10 @@ void compute_status_flag_bits(void)
   else {
     IO8(0x3c373) = 0;
   }
-  if (IO8(0x3c464) == '\0') {
+  if (IO8(0x3c464) == '\0' || IO8(0x3c464) == '\x01') {
     if ((((BITS8(0x3c127).b2 != 0)) || ((BITS8(0x3c127).b1 != 0))) || ((BITS8(0x3c127).b0 != 0))) {
       IO8(0x3c373) = IO8(0x3c373) | 0x20;
     }
-  }
-  else if (IO8(0x3c464) == '\x01') {
-    IO8(0x3c373) = IO8(0x3c373) | 0x20;
   }
   else if (((BITS8(0x3c127).b2 == 0)) && ((BITS8(0x3c127).b1 == 0))) {
     IO8(0x3c373) = IO8(0x3c373) | 0x10;

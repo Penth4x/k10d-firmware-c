@@ -29,22 +29,12 @@ void store_and_dispatch_event(uint param_1,uint param_2)
     uVar2 = (undefined1)param_2;
     if ((IO8(0x3c4df) & 4) == 0) {
       if (((uint)IO8(0x3c576) < (param_2 & 0xff)) && ((param_2 & 0xff) < (uint)IO8(0x3c577))) {
-        if ((bVar3 < 0x1d) || ((uint)IO8(0x3c578) <= (param_1 & 0xff))) {
-          IO8(0x3c564) = bVar3;
-          IO8(0x3c565) = uVar2;
-          uVar1 = FUN_000c66b0(param_1 & 0xff);
-          IO8(0x3c565) = (undefined1)uVar1;
-          check_counter_delta_and_set_flags(1);
-          update_byte_from_two_callees();
-        }
-        else {
-          IO8(0x3c564) = bVar3;
-          IO8(0x3c565) = uVar2;
-          uVar1 = FUN_000c66b0(param_1 & 0xff);
-          IO8(0x3c565) = (undefined1)uVar1;
-          check_counter_delta_and_set_flags(1);
-          update_byte_from_two_callees();
-        }
+        IO8(0x3c564) = bVar3;
+        IO8(0x3c565) = uVar2;
+        uVar1 = FUN_000c66b0(param_1 & 0xff);
+        IO8(0x3c565) = (undefined1)uVar1;
+        check_counter_delta_and_set_flags(1);
+        update_byte_from_two_callees();
       }
       else {
         IO8(0x3c564) = bVar3;

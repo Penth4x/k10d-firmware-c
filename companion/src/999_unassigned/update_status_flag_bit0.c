@@ -22,10 +22,7 @@ void update_status_flag_bit0(void)
     if ((BITS8(0x3c127).b7 == 0)) {
       if (((BITS8(0x3c126).b5 == 0)) || ((BITS8(0x3c143).b6 == 0))) {
         if ((BITS8(0x3c127).b5 == 0)) {
-          if (((BITS8(0x3c127).b3 == 0)) && ((BITS8(0x3c126).b1 == 0))) {
-            BITS8(0x3c021).b0 = 1;
-          }
-          else if ((BITS8(0x3c101).b7 != 0)) {
+          if ((((BITS8(0x3c127).b3 == 0)) && ((BITS8(0x3c126).b1 == 0))) || ((BITS8(0x3c101).b7 != 0))) {
             BITS8(0x3c021).b0 = 1;
           }
         }

@@ -143,13 +143,9 @@ void pack_status_byte_fields(void)
   if (IO8(0x3c440) == 1) {
     IO8(0x3c37b) = 0xf3;
   }
-  else if ((IO8(0x3c440) == 8) && ((BITS8(0x3c4df).b3 != 0))) {
-    IO8(0x3c37b) = 0x9c;
-  }
-  else if ((IO8(0x3c440) == 0) || ((IO8(0x3c440) == 6 || (IO8(0x3c440) == 2)))) {
-    IO8(0x3c37b) = 0x9c;
-  }
-  else if (((IO8(0x3c440) == 3) || (IO8(0x3c440) == 7)) || (IO8(0x3c440) == 8)) {
+  else if (((IO8(0x3c440) == 8) && ((BITS8(0x3c4df).b3 != 0))) ||
+          (((IO8(0x3c440) == 0) || ((IO8(0x3c440) == 6 || (IO8(0x3c440) == 2))) ||
+           (((IO8(0x3c440) == 3) || (IO8(0x3c440) == 7)) || (IO8(0x3c440) == 8))))) {
     IO8(0x3c37b) = 0x9c;
   }
   else if ((IO8(0x3c440) < 9) || (0x10 < IO8(0x3c440))) {

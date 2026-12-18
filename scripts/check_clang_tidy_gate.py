@@ -39,7 +39,7 @@ DIAG_RE = re.compile(
 )
 
 
-def run_batch(clang_tidy: str, root: str, checks_arg: str, batch: list[str]) -> list[str]:
+def run_batch(clang_tidy: str, root: str, checks_arg: str, batch: list[str], is_companion: bool) -> list[str]:
     cmd = [
         clang_tidy,
         f"--checks={checks_arg}",
@@ -53,9 +53,19 @@ def run_batch(clang_tidy: str, root: str, checks_arg: str, batch: list[str]) -> 
         "-fno-strict-aliasing",
         "-D__interrupt=__attribute__((interrupt))",
         "-Wno-everything",
-        "-I", os.path.join(root, "gnu-compat", "include"),
-        "-I", os.path.join(root, "cpu", "include"),
     ]
+    if is_companion:
+        cmd += [
+            "-include", os.path.join(root, "gnu-compat", "include-gnu", "gnu_compat_intrinsics.h"),
+            "-I", os.path.join(root, "gnu-compat", "include"),
+            "-I", os.path.join(root, "companion", "include"),
+            "-I", os.path.join(root, "cpu", "include"),
+        ]
+    else:
+        cmd += [
+            "-I", os.path.join(root, "gnu-compat", "include"),
+            "-I", os.path.join(root, "cpu", "include"),
+        ]
     r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     hits = []
     for line in r.stdout.splitlines():
@@ -92,15 +102,24 @@ def main() -> int:
             print(f"FAIL: check_clang_tidy_gate.py: missing file(s): {', '.join(missing[:5])}")
             return 2
     else:
-        files = sorted(glob.glob(os.path.join(root, "cpu", "src", "**", "*.c"), recursive=True))
+        files = sorted(
+            glob.glob(os.path.join(root, "cpu", "src", "**", "*.c"), recursive=True)
+            + glob.glob(os.path.join(root, "companion", "src", "**", "*.c"), recursive=True)
+        )
+
+    # Partition into cpu vs companion batches (branched include flags)
+    cpu_files = [f for f in files if not os.path.relpath(f, root).startswith("companion/")]
+    comp_files = [f for f in files if os.path.relpath(f, root).startswith("companion/")]
 
     checks_arg = "-*," + ",".join(ENFORCED_CHECKS)
-    batches = [files[i : i + args.batch_size] for i in range(0, len(files), args.batch_size)]
+    cpu_batches = [cpu_files[i : i + args.batch_size] for i in range(0, len(cpu_files), args.batch_size)]
+    comp_batches = [comp_files[i : i + args.batch_size] for i in range(0, len(comp_files), args.batch_size)]
 
     t0 = time.monotonic()
     violations: list[str] = []
-    with ThreadPoolExecutor(max_workers=max(1, min(args.jobs, len(batches)))) as ex:
-        for batch_hits in ex.map(lambda b: run_batch(args.clang_tidy, root, checks_arg, b), batches):
+    with ThreadPoolExecutor(max_workers=max(1, min(args.jobs, len(cpu_batches) + len(comp_batches)))) as ex:
+        for batch_hits in ex.map(lambda b: run_batch(args.clang_tidy, root, checks_arg, b[0], b[1]),
+                                  [(b, False) for b in cpu_batches] + [(b, True) for b in comp_batches]):
             violations.extend(batch_hits)
     elapsed = time.monotonic() - t0
 

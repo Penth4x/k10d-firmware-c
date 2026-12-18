@@ -21,12 +21,10 @@ void update_mode_dependent_flags(void)
   byte bVar1;
   byte bVar2;
   
-  if ((IO8(0x3c440) == 8) && ((BITS8(0x3c4de).b0 == 0))) {
-    compute_clamped_index_and_dispatch();
-  }
-  else if (((IO8(0x3c440) == 0x11) &&
-           ((((BITS8(0x3c4d4).b6 == 0) && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0)))
-           )) && (((BITS8(0x3c1eb).b5 != 0) && ((BITS8(0x3c038).b1 == 0))))) {
+  if (((IO8(0x3c440) == 8) && ((BITS8(0x3c4de).b0 == 0))) ||
+      (((IO8(0x3c440) == 0x11) &&
+       ((((BITS8(0x3c4d4).b6 == 0) && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0))))
+       ) && (((BITS8(0x3c1eb).b5 != 0) && ((BITS8(0x3c038).b1 == 0)))))) {
     compute_clamped_index_and_dispatch();
   }
   bVar1 = IO8(0x3c4b3);

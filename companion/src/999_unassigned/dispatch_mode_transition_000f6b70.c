@@ -22,29 +22,26 @@ uint32_t dispatch_mode_transition_000f6b70(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  if (((BITS8(0x3c066).b0 == 0)) || ((BITS8(0x3c066).b4 != 0))) {
-    BITS8(0x3c41d).b1 = 0;
-  }
-  else if (IO8(0x3c3ef) == '\0') {
+  if (!(((BITS8(0x3c066).b0 == 0)) || ((BITS8(0x3c066).b4 != 0))) && (IO8(0x3c3ef) == '\0')) {
     clear_state_flags_and_set_bit();
     BITS8(0x3c4bf).b3 = 0;
     compare_four_byte_blocks();
     dispatch_mode_transition_000dfc72(1,0);
     uVar1 = 1;
   }
-  else if (IO8(0x3c3ef) == '\x01') {
+  else if (!(((BITS8(0x3c066).b0 == 0)) || ((BITS8(0x3c066).b4 != 0))) && (IO8(0x3c3ef) == '\x01')) {
     fill_four_bytes_with_pattern(0);
     compare_four_byte_blocks();
     dispatch_mode_transition_000dfc72(1,0);
     uVar1 = 1;
   }
-  else if (IO8(0x3c3ef) == '\x02') {
+  else if (!(((BITS8(0x3c066).b0 == 0)) || ((BITS8(0x3c066).b4 != 0))) && (IO8(0x3c3ef) == '\x02')) {
     fill_four_bytes_with_pattern(1);
     compare_four_byte_blocks();
     dispatch_mode_transition_000dfc72(1,0);
     uVar1 = 1;
   }
-  else if (IO8(0x3c3ef) == '\x03') {
+  else if (!(((BITS8(0x3c066).b0 == 0)) || ((BITS8(0x3c066).b4 != 0))) && (IO8(0x3c3ef) == '\x03')) {
     fill_four_bytes_with_pattern(2);
     compare_four_byte_blocks();
     dispatch_mode_transition_000dfc72(1,0);

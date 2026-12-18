@@ -16,15 +16,7 @@
 void update_char_flag_bytes(void)
 
 {
-  if (IO8(0x3c493) == '\t') {
-    set_state_and_flag_bit();
-    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
-  }
-  else if (IO8(0x3c493) == '\b') {
-    set_state_and_flag_bit();
-    IO8(0x3c588) = IO8(0x3c588) & 0xdf;
-  }
-  else if (IO8(0x3c493) == '\n') {
+  if (IO8(0x3c493) == '\t' || IO8(0x3c493) == '\b' || IO8(0x3c493) == '\n') {
     set_state_and_flag_bit();
     IO8(0x3c588) = IO8(0x3c588) & 0xdf;
   }
@@ -34,13 +26,7 @@ void update_char_flag_bytes(void)
   else {
     IO8(0x3c492) = 4;
   }
-  if (IO8(0x3c46d) == '\b') {
-    IO8(0x3c589) = IO8(0x3c589) | 0x20;
-  }
-  else if (IO8(0x3c46d) == '\t') {
-    IO8(0x3c589) = IO8(0x3c589) | 0x20;
-  }
-  else if (IO8(0x3c46d) == '\n') {
+  if (IO8(0x3c46d) == '\b' || IO8(0x3c46d) == '\t' || IO8(0x3c46d) == '\n') {
     IO8(0x3c589) = IO8(0x3c589) | 0x20;
   }
   else {

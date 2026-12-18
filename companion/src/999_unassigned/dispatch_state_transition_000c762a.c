@@ -30,10 +30,7 @@ void dispatch_state_transition_000c762a(void)
       }
       else if ((BITS8(0x3c4df).b5 == 0)) {
         if (IO8(0x3c440) == 0) {
-          if (((BITS8(0x3c000).b7 == 0)) && ((IO8(0x3c4de) & 0x20) == 0)) {
-            dispatch_on_flag_zero_000c8252();
-          }
-          else if (IO8(0x3c3bd) == '\x01') {
+          if ((((BITS8(0x3c000).b7 == 0)) && ((IO8(0x3c4de) & 0x20) == 0)) || (IO8(0x3c3bd) == '\x01')) {
             dispatch_on_flag_zero_000c8252();
           }
           else if (IO8(0x3c3bd) == '\x02') {
@@ -57,10 +54,7 @@ void dispatch_state_transition_000c762a(void)
           }
         }
         else if (IO8(0x3c440) == 3) {
-          if (((BITS8(0x3c000).b7 == 0)) && ((IO8(0x3c4de) & 0x20) == 0)) {
-            dispatch_on_flag_zero_000c8252();
-          }
-          else if (IO8(0x3c3c0) == '\x02') {
+          if ((((BITS8(0x3c000).b7 == 0)) && ((IO8(0x3c4de) & 0x20) == 0)) || (IO8(0x3c3c0) == '\x02')) {
             dispatch_on_flag_zero_000c8252();
           }
           else if (IO8(0x3c3c0) == '\x04') {

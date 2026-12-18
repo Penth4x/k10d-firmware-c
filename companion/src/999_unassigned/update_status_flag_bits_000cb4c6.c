@@ -21,10 +21,8 @@ void update_status_flag_bits_000cb4c6(void)
 
 {
   IO8(0x3c4d0) = IO8(0x3c4d0) & 0xfc;
-  if (((IO8(0x3c39b) == '\0') && ((BITS8(0x3c393).b5 != 0))) && (IO16(0x3c398) != 0)) {
-    BITS8(0x3c4d0).b1 = 1;
-  }
-  else if ((BITS8(0x3c393).b3 != 0)) {
+  if ((((IO8(0x3c39b) == '\0') && ((BITS8(0x3c393).b5 != 0))) && (IO16(0x3c398) != 0)) ||
+      ((BITS8(0x3c393).b3 != 0))) {
     BITS8(0x3c4d0).b1 = 1;
   }
   if (((BITS8(0x3c393).b1 == 0)) || ((BITS8(0x3c395).b2 == 0))) {

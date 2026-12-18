@@ -39,12 +39,7 @@ void FUN_000e6b00(void)
       }
       process_state_flags_and_dispatch_000cb0c6();
       dispatch_mode_transition_000dfc72(1,0);
-      if (((BITS8(0x3c023).b2 == 0)) && ((BITS8(0x3f50e).b0 != 0))) {
-        update_value_if_flags_set();
-      }
-      else {
-        update_value_if_flags_set();
-      }
+      update_value_if_flags_set();
       if (((IO8(0x3c440) == '\x11') && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0))) {
         process_pending_state_flags();
       }

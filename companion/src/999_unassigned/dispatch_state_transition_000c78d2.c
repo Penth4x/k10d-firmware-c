@@ -51,7 +51,7 @@ void dispatch_state_transition_000c78d2(void)
                 dispatch_on_flag_zero_000c8252();
               }
             }
-            else if (IO8(0x3c3c0) == '\x02') {
+            else if (IO8(0x3c3c0) == '\x02' || IO8(0x3c3c0) == '\x04') {
               if ((BITS8(0x3c035).b4 != 0)) {
                 dispatch_state_update(__frv_reg_unset(4));
               }
@@ -61,18 +61,13 @@ void dispatch_state_transition_000c78d2(void)
                 clear_flags_and_dispatch();
               }
             }
-            else if (IO8(0x3c3c0) == '\x04') {
-              if ((BITS8(0x3c035).b4 != 0)) {
-                dispatch_state_update(__frv_reg_unset(4));
-              }
-            }
             else {
               dispatch_state_update(__frv_reg_unset(4));
             }
           }
         }
         else if (IO8(0x3c440) == 2) {
-          if (IO8(0x3c3bf) == '\0') {
+          if (IO8(0x3c3bf) == '\0' || IO8(0x3c3bf) == '\x01' || IO8(0x3c3bf) == '\x03') {
             if ((BITS8(0x3c035).b4 != 0)) {
               FUN_000c7eea(__frv_reg_unset(4));
             }
@@ -82,19 +77,9 @@ void dispatch_state_transition_000c78d2(void)
               dispatch_on_flag_zero_000c8252();
             }
           }
-          else if (IO8(0x3c3bf) == '\x01') {
-            if ((BITS8(0x3c035).b4 != 0)) {
-              FUN_000c7eea(__frv_reg_unset(4));
-            }
-          }
           else if (IO8(0x3c3bf) == '\x04') {
             if ((BITS8(0x3c035).b4 != 0)) {
               clear_flags_and_dispatch();
-            }
-          }
-          else if (IO8(0x3c3bf) == '\x03') {
-            if ((BITS8(0x3c035).b4 != 0)) {
-              FUN_000c7eea(__frv_reg_unset(4));
             }
           }
           else {
@@ -104,15 +89,7 @@ void dispatch_state_transition_000c78d2(void)
         else if ((IO8(0x3c440) < 9) || (0x10 < IO8(0x3c440))) {
           if (IO8(0x3c440) == 8) {
             if (((BITS8(0x3c035).b4 != 0)) || ((BITS8(0x3c4db).b5 != 0))) {
-              if ((BITS8(0x3c4de).b0 == 0)) {
-                if ((BITS8(0x3c4df).b3 == 0)) {
-                  FUN_000c7eea(__frv_reg_unset(4));
-                }
-                else {
-                  FUN_000c7eea(__frv_reg_unset(4));
-                }
-              }
-              else if ((BITS8(0x3c036).b7 != 0)) {
+              if ((BITS8(0x3c4de).b0 == 0) || (BITS8(0x3c036).b7 != 0)) {
                 FUN_000c7eea(__frv_reg_unset(4));
               }
             }

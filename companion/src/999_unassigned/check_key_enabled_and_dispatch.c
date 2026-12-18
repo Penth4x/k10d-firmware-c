@@ -21,16 +21,13 @@ uint8_t check_key_enabled_and_dispatch(uint param_1)
   
   bVar1 = false;
   if ((BITS8(0x3c127).b7 != 0)) {
-    if ((param_1 < 0xd3) || (0xdc < param_1)) {
-      bVar1 = true;
-    }
-    else if (param_1 < 0xd5) {
+    if (((param_1 >= 0xd3) && (param_1 < 0xd5))) {
       bVar1 = (BITS8(0x3c128).b4 != 0);
     }
-    else if (param_1 < 0xda) {
+    else if (((param_1 >= 0xd5) && (param_1 < 0xda))) {
       bVar1 = (BITS8(0x3c128).b6 != 0);
     }
-    else if ((BITS8(0x3c128).b7 != 0)) {
+    else if ((param_1 < 0xd3) || (0xdc < param_1) || (BITS8(0x3c128).b7 != 0)) {
       bVar1 = true;
     }
   }

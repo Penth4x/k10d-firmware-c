@@ -144,12 +144,7 @@ LAB_000e51c8:
     clear_flag_and_run_cleanup();
     process_state_flags_and_dispatch_000cb0c6();
     dispatch_mode_transition_000dfc72(1,0);
-    if (((IO8(0x3c023) & 4) == 0) && ((BITS8(0x3f50e).b0 != 0))) {
-      update_value_if_flags_set();
-    }
-    else {
-      update_value_if_flags_set();
-    }
+    update_value_if_flags_set();
     process_pending_state_flags();
     call_if_flag_0x12_set();
     FUN_000e68ca();

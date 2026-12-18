@@ -36,14 +36,6 @@ void adjust_clamped_offset_value_000c22d2(void)
     switch(IO8(0x3c440)) {
     case '\0':
     case '\x01':
-      if ((int)(uint)IO8(0x3c564) < iVar1) {
-        cVar2 = (signed char)iVar1 - IO8(0x3c564);
-        IO8(0x3c581) = IO8(0x3c581) | 0x10;
-      }
-      else {
-        cVar2 = '\0';
-      }
-      break;
     case '\x02':
     case '\x04':
     case '\t':

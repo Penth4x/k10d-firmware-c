@@ -47,21 +47,11 @@ void process_key_event_flags(void)
           }
         }
       }
-      else if ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 4)) || (IO8(0x3c440) == 5)) {
-        IO8(0x3c4d2) = bVar1 | 3;
-        if (((IO8(0x3f326) & 2) != 0) && ((IO8(0x3c023) & 1) == 0)) {
-          check_and_set_flag_bit2_000e3bd0();
-        }
-      }
-      else if ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 0)) &&
-              ((IO8(0x3c3bd) != '\0' && (IO8(0x3c3bd) != '\x04')))) {
-        IO8(0x3c4d2) = bVar1 | 3;
-        if (((IO8(0x3f326) & 2) != 0) && ((IO8(0x3c023) & 1) == 0)) {
-          check_and_set_flag_bit2_000e3bd0();
-        }
-      }
-      else if ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 6)) &&
-              ((IO8(0x3c3be) == '\x01' || (IO8(0x3c3be) == '\x02')))) {
+      else if ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 4)) || (IO8(0x3c440) == 5) ||
+              ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 0)) &&
+               ((IO8(0x3c3bd) != '\0' && (IO8(0x3c3bd) != '\x04')))) ||
+              ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 6)) &&
+               ((IO8(0x3c3be) == '\x01' || (IO8(0x3c3be) == '\x02'))))) {
         IO8(0x3c4d2) = bVar1 | 3;
         if (((IO8(0x3f326) & 2) != 0) && ((IO8(0x3c023) & 1) == 0)) {
           check_and_set_flag_bit2_000e3bd0();

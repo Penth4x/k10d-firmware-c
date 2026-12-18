@@ -33,29 +33,12 @@ void compute_clamped_offset_value_000c8826(int param_1)
   if (param_1 < 1) {
     if (param_1 < 0) {
       uVar3 = uVar1 & 7;
-      if ((IO8(0x3c566) & 7) == 0) {
-        uVar1 = uVar1 - 3;
-      }
-      else if (uVar3 == 1) {
-        uVar1 = uVar1 - 4;
-      }
-      else if (uVar3 == 2) {
-        uVar1 = uVar1 - 2;
-      }
-      else if (uVar3 == 3) {
-        uVar1 = uVar1 - 3;
-      }
-      else if (uVar3 == 4) {
-        uVar1 = uVar1 - 1;
-      }
-      else if (uVar3 == 5) {
-        uVar1 = uVar1 - 2;
-      }
-      else if (uVar3 == 6) {
-        uVar1 = uVar1 - 3;
-      }
-      else if (uVar3 == 7) {
-        uVar1 = uVar1 - 2;
+      switch (uVar3) {
+      case 0: case 3: case 6: uVar1 = uVar1 - 3; break;
+      case 1:                 uVar1 = uVar1 - 4; break;
+      case 2: case 5: case 7: uVar1 = uVar1 - 2; break;
+      case 4:                 uVar1 = uVar1 - 1; break;
+      default: break;
       }
       param_1 = -param_1;
       uVar3 = uVar1 & 7;
@@ -79,29 +62,11 @@ void compute_clamped_offset_value_000c8826(int param_1)
   }
   else {
     uVar2 = uVar1 & 7;
-    if ((IO8(0x3c566) & 7) == 0) {
-      uVar1 = uVar1 + 3;
-    }
-    else if (uVar2 == 1) {
-      uVar1 = uVar1 + 2;
-    }
-    else if (uVar2 == 2) {
-      uVar1 = uVar1 + 3;
-    }
-    else if (uVar2 == 3) {
-      uVar1 = uVar1 + 2;
-    }
-    else if (uVar2 == 4) {
-      uVar1 = uVar1 + 4;
-    }
-    else if (uVar2 == 5) {
-      uVar1 = uVar1 + 3;
-    }
-    else if (uVar2 == 6) {
-      uVar1 = uVar1 + 2;
-    }
-    else if (uVar2 == 7) {
-      uVar1 = uVar1 + 4;
+    switch (uVar2) {
+    case 0: case 2: case 5: uVar1 = uVar1 + 3; break;
+    case 1: case 3: case 6: uVar1 = uVar1 + 2; break;
+    case 4: case 7:         uVar1 = uVar1 + 4; break;
+    default: break;
     }
     if ((uVar1 & 7) == 3) {
       uVar2 = (uint)(byte)(&DAT_000fa1f7)[param_1];

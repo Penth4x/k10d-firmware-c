@@ -27,11 +27,7 @@ uint32_t dispatch_state_update_by_param(int param_1)
     uVar1 = clamp_value_with_flags(__frv_reg_unset(4));
   }
   else if (param_1 == 1) {
-    if (((IO8(0x3c440) == '\b') && ((IO8(0x3c4d0) & 0x20) != 0)) && ((IO8(0x3c58b) & 1) == 0)) {
-      clamp_value_and_set_flag(IO8(0x3c565));
-    }
-    else if (((IO8(0x3c440) == '\a') && ((IO8(0x3c4d0) & 0x20) != 0)) && ((IO8(0x3c58b) & 1) == 0))
-    {
+    if ((((IO8(0x3c440) == '\b') || (IO8(0x3c440) == '\a')) && ((IO8(0x3c4d0) & 0x20) != 0)) && ((IO8(0x3c58b) & 1) == 0)) {
       clamp_value_and_set_flag(IO8(0x3c565));
     }
     else {

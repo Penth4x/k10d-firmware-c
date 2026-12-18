@@ -119,13 +119,8 @@ void dispatch_state_machine_000de49c(void)
           update_two_offset_values();
           clamp_and_flag_range_limits();
           update_flag_and_counters();
-          if (((BITS8(0x3c805).b5 == 0)) && ((BITS8(0x3c805).b4 == 0))) {
-            call_two_unnamed_helpers();
-          }
-          else if ((BITS8(0x3f362).b2 == 0)) {
-            call_two_unnamed_helpers();
-          }
-          else if ((BITS8(0x3c396).b7 == 0)) {
+          if ((((BITS8(0x3c805).b5 != 0)) || ((BITS8(0x3c805).b4 != 0))) &&
+              ((BITS8(0x3f362).b2 != 0)) && ((BITS8(0x3c396).b7 == 0))) {
             dispatch_three_subcalls(0,0,0);
           }
           else {

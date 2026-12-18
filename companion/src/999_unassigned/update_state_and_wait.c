@@ -22,10 +22,7 @@ void update_state_and_wait(void)
   byte bVar1;
   
   write_masked_field_and_call_two_routines(0xf,7);
-  if ((BITS8(0x3c1ec).b3 == 0)) {
-    busy_wait_on_mode_flag(2000);
-  }
-  else if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
+  if (((BITS8(0x3c1ec).b3 != 0)) && ((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
     busy_wait_on_mode_flag(400);
     set_three_byte_flags_000ecde4();
     update_state_flags_and_status_byte(IO16(0x3c262) + 400);

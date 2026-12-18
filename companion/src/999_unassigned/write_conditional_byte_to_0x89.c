@@ -22,13 +22,10 @@ void write_conditional_byte_to_0x89(void)
   
   if ((((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) &&
      (bVar1 = IO8(0x8), (bVar1 & 2) != 0)) {
-    if ((BITS8(0x3c003).b4 == 0)) {
-      IO8(0x3c13c) = 0x53;
-    }
-    else if (IO8(0x3c060) == '\x03') {
+    if ((BITS8(0x3c003).b4 != 0) && (IO8(0x3c060) == '\x03')) {
       IO8(0x3c13c) = IO8(0x3c1ef);
     }
-    else if (IO8(0x3c060) == '\x02') {
+    else if ((BITS8(0x3c003).b4 != 0) && (IO8(0x3c060) == '\x02')) {
       IO8(0x3c13c) = IO8(0x3c1ee);
     }
     else {

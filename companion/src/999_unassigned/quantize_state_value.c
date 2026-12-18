@@ -17,7 +17,7 @@ void quantize_state_value(void)
 
 {
   if (IO8(0x3c3ac) == '\0') {
-    if (IO8(0x3c454) < 3) {
+    if (IO8(0x3c454) < 3 || IO8(0x3c454) >= 0x13) {
       IO8(0x3c454) = 0;
     }
     else if (IO8(0x3c454) < 6) {
@@ -29,11 +29,8 @@ void quantize_state_value(void)
     else if (IO8(0x3c454) < 0xe) {
       IO8(0x3c454) = 0xc;
     }
-    else if (IO8(0x3c454) < 0x13) {
-      IO8(0x3c454) = 0x10;
-    }
     else {
-      IO8(0x3c454) = 0;
+      IO8(0x3c454) = 0x10;
     }
   }
   else if (IO8(0x3c454) < 2) {

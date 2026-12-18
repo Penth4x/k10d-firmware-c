@@ -19,26 +19,15 @@ void update_flag_bit_from_state_000c7488(void)
 
 {
   BITS8(0x3c4d3).b6 = 0;
-  if (IO8(0x3c390) == '\x03') {
+  if (IO8(0x3c390) == '\x03' ||
+      ((IO8(0x3c390) == '\x04') && ((BITS8(0x3c393).b4 != 0))) ||
+      ((IO8(0x3c390) == '\x02') && (((BITS8(0x3c393).b4 != 0) && ((BITS8(0x3c394).b4 != 0)))))) {
     BITS8(0x3c4d3).b6 = 1;
-  }
-  else if ((IO8(0x3c390) == '\x04') && ((BITS8(0x3c393).b4 != 0))) {
-    BITS8(0x3c4d3).b6 = 1;
-  }
-  else if ((IO8(0x3c390) == '\x02') &&
-          (((BITS8(0x3c393).b4 != 0) && ((BITS8(0x3c394).b4 != 0))))) {
-    BITS8(0x3c4d3).b6 = 1;
-  }
-  else if ((BITS8(0x3c396).b3 == 0)) {
-    if (IO8(0x3c3c3) == '\x01') {
-      BITS8(0x3c4d3).b6 = 1;
-    }
-    else if ((BITS8(0x3c410).b1 == 0)) {
-      BITS8(0x3c4d3).b6 = 1;
-    }
   }
   else {
-    BITS8(0x3c4d3).b6 = 1;
+    if ((BITS8(0x3c396).b3 != 0) || IO8(0x3c3c3) == '\x01' || (BITS8(0x3c410).b1 == 0)) {
+      BITS8(0x3c4d3).b6 = 1;
+    }
   }
   return;
 }

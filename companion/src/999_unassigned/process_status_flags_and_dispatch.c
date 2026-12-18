@@ -51,18 +51,20 @@ uint32_t process_status_flags_and_dispatch(void)
     if (((IO8(0x3cb80) & 1) == 0) || ((BITS8(0x3ce01).b6 != 0))) {
       IO8(0x3cfc7) = 0;
     }
-    else if (IO8(0x3cfc7) == 0) {
-      if (((BITS8(0x3cb9b).b7 != 0)) && (IO16(0x3cc30) < 0x100)) {
-        IO8(0x3cfc7) = IO8(0x3f485);
-        uVar3 = dispatch_state_change_request(1);
-      }
-    }
-    else if ((((signed char)IO8(0x3cfc7) < '\0') && ((BITS8(0x3cbef).b6 != 0))) ||
-            ((IO8(0x3cb80) & 8) == 0)) {
-      IO8(0x3cfc7) = 0;
-    }
     else {
-      IO8(0x3cfc7) = IO8(0x3cfc7) | 0x80;
+      if (IO8(0x3cfc7) == 0) {
+        if (((BITS8(0x3cb9b).b7 != 0)) && (IO16(0x3cc30) < 0x100)) {
+          IO8(0x3cfc7) = IO8(0x3f485);
+          uVar3 = dispatch_state_change_request(1);
+        }
+      }
+      else if ((((signed char)IO8(0x3cfc7) < '\0') && ((BITS8(0x3cbef).b6 != 0))) ||
+              ((IO8(0x3cb80) & 8) == 0)) {
+        IO8(0x3cfc7) = 0;
+      }
+      else {
+        IO8(0x3cfc7) = IO8(0x3cfc7) | 0x80;
+      }
     }
   }
   return uVar3;
