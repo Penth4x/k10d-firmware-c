@@ -90,7 +90,7 @@ int compute_state_index_value(void)
     IO16(0x3ce3c) = IO16(0x3cd52);
     if (((uVar3 == 0) || (uVar1 = clamp_shifted_value_to_16_bits(0x2000), uVar1 < uVar3)) ||
        (((BITS8(0x3c128).b6 == 0) &&
-        (((BITS8(0x3ce02).b5 != 0) && ((IO8(0x3f4ad) & 0xf0) * 0x20 < uVar3)))))) {
+         (((BITS8(0x3ce02).b5 != 0) && ((uint)((IO8(0x3f4ad) & 0xf0) * 0x20) < uVar3)))))) {
       iStack_20 = -1;
     }
   }

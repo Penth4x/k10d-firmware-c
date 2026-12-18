@@ -11,7 +11,6 @@ void FUN_000f641a(void)
 
 {
   ushort uVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_18;

@@ -45,7 +45,7 @@ int copy_entry_from_indexed_table(int param_1)
       *(undefined1 *)(uVar5 + 0x3cf21) = uVar2;
       *(undefined1 *)(uVar5 + 0x3f249) = uVar3;
     }
-    else if ((uint)IO8(0x3cf0d) == param_1) {
+    else if ((uint)(int)IO8(0x3cf0d) == (uint)param_1) {
       IO32(0x3cfa0) = IO32(0x3cfa0) & IO32(0x3cf00) & (uVar7 ^ 0xffffffff);
     }
   }

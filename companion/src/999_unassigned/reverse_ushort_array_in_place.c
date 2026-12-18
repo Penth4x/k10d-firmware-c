@@ -27,7 +27,6 @@ void reverse_ushort_array_in_place(int param_1,int param_2,uint param_3)
   int iVar8;
   int iVar9;
   int iVar10;
-  uintptr_t sp;
   /* stock frame offsets 0x58..0x20: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_58;

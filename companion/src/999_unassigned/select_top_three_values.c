@@ -25,9 +25,7 @@ uint16_t select_top_three_values(int param_1,int param_2,int param_3)
   int iVar5;
   short sVar6;
   int iVar7;
-  undefined1 uStack_4d;
   ushort local_4c [15];
-  undefined1 uStack_2d;
   ushort local_2c [14];
   
   iVar3 = 0x20;

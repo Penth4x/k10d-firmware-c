@@ -29,8 +29,6 @@ void compute_shift_parameter(int param_1)
   int iVar6;
   uint uVar7;
   int iVar8;
-  uintptr_t sp;
-  uint uStack_b4;
   uint32_t frm_b0[16];   /* stock fp-0xb0..-0x71: ONE array (stack0xffffff50) that Ghidra split into the locals below */
   int iStack_70;
   int iStack_6c;

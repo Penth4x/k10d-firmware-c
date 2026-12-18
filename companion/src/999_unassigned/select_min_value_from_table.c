@@ -26,7 +26,6 @@ uint32_t select_min_value_from_table(void)
   uint uVar7;
   uint uVar8;
   uint uVar9;
-  uintptr_t sp;
   /* stock frame offsets 0x90..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint auStack_90[17];

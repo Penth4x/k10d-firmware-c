@@ -24,7 +24,7 @@ void FUN_000d0eea(void)
       if (((IO8(0x3f4b2) & 0xf) != 0) && (uVar2 < IO8(0x3f4b2) >> 4)) {
         iVar1 = unsigned_divide(__frv_reg_unset(4), __frv_reg_unset(5));
         uVar2 = (iVar1 + 1) * (uint)IO8(0x3f4b3);
-        if (uVar2 < IO8(0x3f2dd) + 8) {
+        if (uVar2 < (uint)(IO8(0x3f2dd) + 8)) {
           IO8(0x3ce67) = (signed char)uVar2;
         }
       }

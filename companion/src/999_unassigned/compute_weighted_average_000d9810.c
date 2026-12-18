@@ -24,7 +24,6 @@ short compute_weighted_average_000d9810(int param_1,int param_2,int param_3,int 
   int iVar4;
   short sVar5;
   int iVar6;
-  undefined1 uStack_35;
   ushort local_34 [16];
   
   iVar4 = 0x20;

@@ -22,7 +22,7 @@ void compute_clamped_offset_value_000c3d94(void)
   int iVar2;
   
   iVar2 = 0;
-  if (IO8(0x3c566) + 0x4c < (uint)IO8(0x3c576)) {
+  if ((uint)(IO8(0x3c566) + 0x4c) < (uint)IO8(0x3c576)) {
     uVar1 = 0;
   }
   else {

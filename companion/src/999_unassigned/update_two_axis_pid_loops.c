@@ -95,7 +95,7 @@ void update_two_axis_pid_loops(void)
       if (0x1ff < IO16(0x3c810)) {
         IO16(0x3c810) = 0x1ff;
       }
-      if ((signed char)(short)IO16(0x3c810) < -512) {
+      if ((short)(short)IO16(0x3c810) < -512) {
         IO16(0x3c810) = -0x200;
       }
       if (((BITS8(0x3f362).b5 == 0)) || ((BITS8(0x3c804).b2 == 0))) {

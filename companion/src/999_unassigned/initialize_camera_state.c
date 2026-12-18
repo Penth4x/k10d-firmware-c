@@ -25,7 +25,6 @@ void initialize_camera_state(void)
 {
   volatile uint8_t standby_rd;   /* fcc drops a discarded volatile read */
   byte bVar1;
-  undefined1 uVar2;
   
   clear_status_bits_and_dispatch();
   IO8(0x3c081) = 0;

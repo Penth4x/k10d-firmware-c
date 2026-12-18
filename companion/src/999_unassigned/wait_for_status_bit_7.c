@@ -21,7 +21,6 @@ uint32_t wait_for_status_bit_7(void)
 {
   volatile uint8_t standby_rd;   /* fcc drops a discarded volatile read */
   byte bVar1;
-  undefined1 uVar2;
   short sVar3;
   
   sVar3 = 4;

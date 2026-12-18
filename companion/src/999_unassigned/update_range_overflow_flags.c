@@ -20,16 +20,16 @@
 void update_range_overflow_flags(void)
 
 {
-  if (IO16(0x3f36a) < IO32(0x3c820)) {
+  if ((unsigned long)IO16(0x3f36a) < IO32(0x3c820)) {
     BITS8(0x3c80f).b6 = 1;
   }
-  if (IO32(0x3c820) < -(int)IO16(0x3f36a)) {
+  if (IO32(0x3c820) < -(unsigned long)IO16(0x3f36a)) {
     BITS8(0x3c80f).b6 = 1;
   }
-  if (IO16(0x3f36a) < IO32(0x3c824)) {
+  if ((unsigned long)IO16(0x3f36a) < IO32(0x3c824)) {
     BITS8(0x3c80f).b7 = 1;
   }
-  if (IO32(0x3c824) < -(int)IO16(0x3f36a)) {
+  if (IO32(0x3c824) < -(unsigned long)IO16(0x3f36a)) {
     BITS8(0x3c80f).b7 = 1;
   }
   if ((BITS8(0x3f362).b4 != 0)) {

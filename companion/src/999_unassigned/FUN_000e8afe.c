@@ -9,7 +9,6 @@ uint32_t FUN_000e8afe(void)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x1a..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t pad_0_[2];

@@ -28,7 +28,6 @@ void shift_and_accumulate_short_array(int param_1,ushort *param_2)
   int iVar7;
   ushort *puVar8;
   int iVar9;
-  uintptr_t sp;
   uint16_t uStack_1a[13];   /* stock frame fp-0x1a reaches up to the frame pointer */
   ushort local_18 [4];
   

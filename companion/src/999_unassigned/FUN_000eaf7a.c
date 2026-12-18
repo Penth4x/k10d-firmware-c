@@ -13,8 +13,6 @@ void FUN_000eaf7a(void)
 {
   byte bVar1;
   ushort uVar2;
-  undefined2 uVar3;
-  uint uVar4;
   
   copy_global_and_call_helper();
   write_nibble_to_ram_region(0x13);

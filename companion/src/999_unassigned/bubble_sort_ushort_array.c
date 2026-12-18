@@ -24,7 +24,6 @@ void bubble_sort_ushort_array(int param_1,int param_2)
   int iVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   uint32_t uStack_18[6];   /* stock frame fp-0x18 reaches up to the frame pointer */
   ushort local_14 [4];
   

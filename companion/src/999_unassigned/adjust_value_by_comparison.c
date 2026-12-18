@@ -35,7 +35,7 @@ void adjust_value_by_comparison(void)
     if ((int)(uint)IO16(0x3c056) < (int)(IO16(0x3f24e) - 0x10)) {
       IO16(0x3c1fc) = IO16(0x3c1fc) + IO8(0x3f3c8);
     }
-    if (IO16(0x3f24e) + 0x30 < (uint)IO16(0x3c056)) {
+    if ((uint)(IO16(0x3f24e) + 0x30) < (uint)IO16(0x3c056)) {
       IO16(0x3c1fc) = IO16(0x3c1fc) - IO8(0x3f3c8);
     }
     IO8(0x3c1fe) = 4;

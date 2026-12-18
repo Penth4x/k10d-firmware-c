@@ -27,7 +27,7 @@ void update_state_variables_on_mode_change(void)
   else {
     uStack_1a = 0x48;
   }
-  if ((uint)IO8(0x3c3ac) != -((int)((uint)IO8(0x3c4d5) << 0x1a) >> 0x1f)) {
+  if ((int)IO8(0x3c3ac) != -((int)((uint)IO8(0x3c4d5) << 0x1a) >> 0x1f)) {
     IO8(0x3c49a) = 0;
     IO8(0x3c4d7) = IO8(0x3c4d7) & 0x3f;
     if (IO8(0x3c3ac) == 0) {

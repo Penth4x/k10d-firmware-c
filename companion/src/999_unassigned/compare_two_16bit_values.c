@@ -27,7 +27,6 @@ void compare_two_16bit_values(int param_1)
   uint uVar3;
   uint uVar4;
   int iVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x20..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     ushort uStack_20;

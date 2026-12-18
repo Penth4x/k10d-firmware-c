@@ -34,7 +34,6 @@ ushort compute_timing_parameters(short param_1)
   int iVar13;
   int iVar14;
   int iVar15;
-  uintptr_t sp;
   uint *puVar16;
   /* stock frame offsets 0x6c..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

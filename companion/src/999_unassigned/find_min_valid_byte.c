@@ -22,7 +22,6 @@ ushort find_min_valid_byte(int param_1)
   bool bVar2;
   int iVar3;
   int iVar4;
-  undefined1 uStack_25;
   ushort local_24 [16];
   
   iVar3 = 0x20;

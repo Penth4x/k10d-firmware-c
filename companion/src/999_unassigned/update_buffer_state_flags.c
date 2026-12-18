@@ -27,8 +27,8 @@ void update_buffer_state_flags(void)
   if ((BITS8(0x3ce01).b1 == 0)) {
     if ((((IO16(0x3ce24) < 0x500) && ((BITS8(0x3ce03).b5 == 0))) &&
         ((IO16(0x3ce24) >> 8 != 2 ||
-         (((BITS8(0x3ce03).b5 == 0) && ((uint)IO16(0x3ce28) < IO16(0x3ce24) + 0x80)))))) &&
-       ((BITS8(0x3ce03).b3 == 0))) {
+          (((BITS8(0x3ce03).b5 == 0) && ((uint)IO16(0x3ce28) < (uint)IO16(0x3ce24) + 0x80U)))))) &&
+        ((BITS8(0x3ce03).b3 == 0))) {
       BITS8(0x3ce03).b3 = 1;
       compute_clamped_delta();
       return;

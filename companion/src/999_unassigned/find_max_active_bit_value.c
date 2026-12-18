@@ -25,9 +25,7 @@ ushort find_max_active_bit_value(int param_1,int param_2)
   ushort uVar4;
   int iVar5;
   int iVar6;
-  undefined1 uStack_45;
   ushort local_44 [15];
-  undefined1 uStack_25;
   ushort local_24 [16];
   
   iVar6 = 0x20;
