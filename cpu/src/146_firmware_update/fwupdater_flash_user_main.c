@@ -1,69 +1,75 @@
 /* @k10d fwupdater_flash_user_main @ 0x104681e0
- * name: verified (structural evidence: sequential validation chain — markers → version → poll → copy → halt)
+ * name: verified (structural evidence: user-mode flash of main CPU only, halts on success)
  * unit: 146_firmware_update
  * purpose:
- *   Executes the full firmware update validation and flash sequence:
- *   1. Initialize/check the FwUpdater object
- *   2. Allocate memory pools, release old slots, deactivate previous update
- *   3. Check mode config; if not in update mode, send mode config and return
- *   4. Fill model/version fields, check markers (slot 0)
- *   5. If markers fail, select variant and return
- *   6. Check version; if fails, write status entries and return
- *   7. Release old object, clear +0x240, wait for flag clear
- *   8. Poll object state until change; on success: copy 564B to SRAM, copy rodata, flash
- *   9. Wait/release subsystem, call cleanup subroutine, halt CPU
+ *   Executes the user-mode firmware update sequence for the main CPU only:
+ *   [1] Probe SD for C:\FWDC162D.BIN (main image); return 0 if absent.
+ *   [2] Allocate SDRAM staging pools, release old slots, notify obj->notify_obj.
+ *   [3] Load image from SD into SDRAM (_DAT_800042c0).
+ *   [4] Fill model_id + running version, verify header markers (slot 0).
+ *   [5] USER mode: enforce 32-bit version downgrade guard (fwupdate_check_version_104686f2)
+ *       + LCD YES/NO confirmation (poll_object_state_until_change). FACTORY mode skips both.
+ *   [6] Copy SRAM NOR flasher + rodata, jump to ramflash_8000067e(RAMFLASH_TARGET_MAIN, RAMFLASH_MODE_USER), __halt().
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fw_updater.h"
 #include "ram_flasher.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t fwupdater_flash_user_main(void *param_1)
-
 {
-  uint uVar1;
-  int iVar2;
-  uintptr_t sp;
-  uint8_t auStack_c [4];
-  
-  uVar1 = call_helper_with_string_arg_1046a44a(param_1,auStack_c);
-  if (uVar1 != 0) {
+  FwUpdater *obj = (FwUpdater *)param_1;
+  uint found;
+  int ok;
+  uint8_t file_size_buf[4];
+
+  /* [1] Probe SD for C:\FWDC162M.BIN (main image). */
+  found = call_helper_with_string_arg_1046a44a(param_1, file_size_buf);
+  if (found != 0) {
+    /* [2] Allocate SDRAM staging pools, release old slots, notify. */
     allocate_large_memory_pools(param_1);
     release_two_object_slots_10468866(param_1);
-    deactivate_object_with_wait(param_1,0);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x238));
-    iVar2 = call_helper_with_constant_three_1046a43e(param_1,_DAT_800042c0/*SDRAM*/);
-    if (iVar2 == 0) {
-      select_and_send_mode_config(param_1,0);
-    }
-    else {
-       fwupdater_fill_model_and_version((int)param_1);
-      iVar2 = fwupdate_check_markers_1046861c(param_1,0);
-      if (iVar2 == 0) {
-        select_and_call_two_variants((int)param_1,0);
-      }
-      else {
-        iVar2 = fwupdate_check_version_104686f2((int)param_1,0);
-        if (iVar2 == 0) {
-          write_three_entries_if_flag_not_one(param_1,0);
-        }
-        else {
-          release_object_with_wait((int)param_1,0);
+    deactivate_object_with_wait(param_1, RAMFLASH_TARGET_MAIN);
+    set_flag_with_notify(obj->notify_obj);
+
+    /* [3] Load image from SD into SDRAM. */
+    ok = call_helper_with_constant_three_1046a43e(param_1, _DAT_800042c0/*SDRAM*/);
+    if (ok == 0) {
+      select_and_send_mode_config(param_1, RAMFLASH_MODE_USER);
+    } else {
+      /* [4] Fill model_id + running version, verify header markers. */
+      fwupdater_fill_model_and_version((int)param_1);
+      ok = fwupdate_check_markers_1046861c(param_1, FW_SECTION_MAIN);
+      if (ok == 0) {
+        select_and_call_two_variants((int)param_1, RAMFLASH_MODE_USER);
+      } else {
+        /* [5] USER mode: enforce version downgrade guard + LCD YES/NO confirmation. */
+        ok = fwupdate_check_version_104686f2((int)param_1, FW_SECTION_MAIN);
+        if (ok == 0) {
+          write_three_entries_if_flag_not_one(param_1, RAMFLASH_MODE_USER);
+        } else {
+          /* Release old object and prepare for flash. */
+          release_object_with_wait((int)param_1, RAMFLASH_MODE_USER);
           clear_field_at_offset_0x240(param_1);
           wait_for_pointer_flag_clear_10468d2e(param_1);
-          iVar2 = poll_object_state_until_change(param_1,0);
-          if (iVar2 != 0) {
+
+          /* [6] LCD YES/NO confirmation + copy SRAM NOR flasher + rodata, jump to ramflash. */
+          ok = poll_object_state_until_change(param_1, RAMFLASH_TARGET_MAIN);
+          if (ok != 0) {
             wait_for_subobject_flag_clear_10468dce(param_1);
             teardown_object_at_offset_0x240(param_1);
             copy_564_bytes_to_sram();
             copy_rodata_to_sram_10008114();
-            ramflash_8000067e(0,0);
+            ramflash_8000067e(RAMFLASH_TARGET_MAIN, RAMFLASH_MODE_USER);
           }
         }
       }
     }
+
+    /* Final cleanup and halt. */
     wait_and_release_subsystem(param_1);
     call_subroutine_on_struct_field(param_1);
     __halt();

@@ -24,6 +24,7 @@
 #define FW_SECTION_COMPANION    1       /* Companion MCU firmware section       */
 #define FW_COMPANION_MAX_RETRIES 3      /* Max retries for companion update     */
 #define RAMFLASH_TARGET_MAIN    0       /* ramflash: target main CPU only       */
+#define RAMFLASH_TARGET_COMPANION 1     /* ramflash: target companion MCU only  */
 #define RAMFLASH_TARGET_BOTH    2       /* ramflash: target main + companion    */
 #define RAMFLASH_MODE_USER      0       /* ramflash: user-mode update           */
 #define RAMFLASH_MODE_FACTORY   1       /* ramflash: factory-mode update        */

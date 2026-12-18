@@ -36,7 +36,7 @@ uint32_t firmware_update_handler(void *param_1,uint32_t param_2,uint32_t r6_in,v
         call_helper_fifteen_times(param_1);
         fwupdater_flash_user_both(param_1);
         fwupdater_flash_user_main(param_1);
-        fwupdater_flash_factory_both(param_1);
+        fwupdater_flash_user_companion(param_1);
         call_helper_with_lock_10481298(*(int *)((int)param_1 + 0x248),&DAT_1054739e/*ROM*/);
       }
     }
@@ -46,9 +46,9 @@ uint32_t firmware_update_handler(void *param_1,uint32_t param_2,uint32_t r6_in,v
     iVar2 = sd_file_lookup_locked(*(void **)((int)param_1 + 0x248),&DAT_1054739e/*ROM*/);
     if (iVar2 != 0) {
       call_helper_fifteen_times(param_1);
+      fwupdater_flash_factory_both(param_1);
       fwupdater_flash_factory_main(param_1);
       fwupdater_flash_factory_companion(param_1);
-      fwupdater_flash_user_companion(param_1);
       call_helper_with_lock_10481298(*(int *)((int)param_1 + 0x248),&DAT_1054739e/*ROM*/);
     }
   }
