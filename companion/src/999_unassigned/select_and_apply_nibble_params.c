@@ -48,16 +48,16 @@ void select_and_apply_nibble_params(void)
     uVar3 = clamp_value_to_range_000d9ac0(uVar2,0x20,uVar4);
     if (((IO8(0x3c440) == '\x06') || (IO8(0x3c440) == '\a')) || (IO8(0x3c3c8) != '\0')) {
       if (IO8(0x3c3ac) == '\0') {
-        uVar1 = *(ushort *)(((uint8_t *)&DAT_000fa926) + ((uVar3 + 2 >> 2) - 6) * 2);
+        uVar1 = *(const ushort *)(0xfa926 + ((uVar3 + 2 >> 2) - 6) * 2);
         uVar3 = uVar1 & 0xf;
         uVar7 = uVar1 >> 4 & 0xf;
         uVar6 = uVar1 >> 8 & 0xf;
         uVar5 = (uint)(uVar1 >> 0xc);
       }
       else {
-        uVar1 = *(ushort *)
-                 (((uint8_t *)&DAT_000fa942) +
-                 ((uVar3 >> 3) * 3 + (uint)(byte)((uint8_t *)&DAT_000fc8f0)[uVar3 & 7] + -9) * 2);
+        uVar1 = *(const ushort *)
+                (0xfa942 +
+                ((uVar3 >> 3) * 3 + (uint)(byte)((volatile uint8_t *)&DAT_000fc8f0)[uVar3 & 7] + -9) * 2);
         uVar3 = uVar1 & 0xf;
         uVar7 = uVar1 >> 4 & 0xf;
         uVar6 = uVar1 >> 8 & 0xf;
@@ -65,7 +65,7 @@ void select_and_apply_nibble_params(void)
       }
     }
     else {
-      uVar1 = *(ushort *)(((uint8_t *)&DAT_000fa916) + ((uVar3 + 3 >> 3) - 3) * 2);
+      uVar1 = *(const ushort *)(0xfa916 + ((uVar3 + 3 >> 3) - 3) * 2);
       uVar3 = uVar1 & 0xf;
       uVar7 = uVar1 >> 4 & 0xf;
       uVar6 = uVar1 >> 8 & 0xf;

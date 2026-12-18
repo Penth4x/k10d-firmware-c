@@ -33,7 +33,7 @@ void process_two_buffer_sequence(int param_1,int param_2)
   uVar5 = companion_read_ps();
   __DI();
   FUN_000db218();
-  busy_wait_on_mode_flag(*(undefined2 *)(((uint8_t *)&DAT_000fc1ac) + param_2 * 2 + param_1 * 8));
+  busy_wait_on_mode_flag(*(const ushort *)(0xfc1ac + param_2 * 2 + param_1 * 8));
   BITS8(0x0).b6 = 0;
   BITS8(0x0).b2 = 1;
   IO16(0x50) = 0xffff;

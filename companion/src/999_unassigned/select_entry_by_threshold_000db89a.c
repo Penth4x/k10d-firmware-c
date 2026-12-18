@@ -29,37 +29,37 @@ void select_entry_by_threshold_000db89a(int param_1)
           if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34b)[iVar1] < param_1) {
             if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34c)[iVar1] < param_1) {
               if ((int)(uint)(byte)((uint8_t *)&DAT_000fc34c)[iVar1] < param_1) {
-                IO16(0x13a) = *(undefined2 *)(((uint8_t *)&DAT_000fc314) + (uint)IO8(0x3c19e) * 0xe);
-                IO16(0x13c) = (ushort)(byte)((uint8_t *)&DAT_000fc338)[(uint)IO8(0x3c19e) * 7];
+                IO16(0x13a) = *(const ushort *)(0xfc314 + (uint)IO8(0x3c19e) * 0xe);
+                IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc338)[(uint)IO8(0x3c19e) * 7];
               }
             }
             else {
-              IO16(0x13a) = *(undefined2 *)(((uint8_t *)&DAT_000fc312) + (uint)IO8(0x3c19e) * 0xe);
-              IO16(0x13c) = (ushort)(byte)((uint8_t *)&DAT_000fc337)[(uint)IO8(0x3c19e) * 7];
+              IO16(0x13a) = *(const ushort *)(0xfc312 + (uint)IO8(0x3c19e) * 0xe);
+              IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc337)[(uint)IO8(0x3c19e) * 7];
             }
           }
           else {
-            IO16(0x13a) = *(undefined2 *)(((uint8_t *)&DAT_000fc310) + (uint)IO8(0x3c19e) * 0xe);
-            IO16(0x13c) = (ushort)(byte)((uint8_t *)&DAT_000fc336)[(uint)IO8(0x3c19e) * 7];
+            IO16(0x13a) = *(const ushort *)(0xfc310 + (uint)IO8(0x3c19e) * 0xe);
+            IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc336)[(uint)IO8(0x3c19e) * 7];
           }
         }
         else {
-          IO16(0x13a) = *(undefined2 *)(((uint8_t *)&DAT_000fc30e) + (uint)IO8(0x3c19e) * 0xe);
-          IO16(0x13c) = (ushort)(byte)((uint8_t *)&DAT_000fc335)[(uint)IO8(0x3c19e) * 7];
+          IO16(0x13a) = *(const ushort *)(0xfc30e + (uint)IO8(0x3c19e) * 0xe);
+          IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc335)[(uint)IO8(0x3c19e) * 7];
         }
       }
       else {
-        IO16(0x13a) = *(undefined2 *)(((uint8_t *)&DAT_000fc30c) + (uint)IO8(0x3c19e) * 0xe);
-        IO16(0x13c) = (ushort)(byte)((uint8_t *)&DAT_000fc334)[(uint)IO8(0x3c19e) * 7];
+        IO16(0x13a) = *(const ushort *)(0xfc30c + (uint)IO8(0x3c19e) * 0xe);
+        IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc334)[(uint)IO8(0x3c19e) * 7];
       }
     }
     else {
-      IO16(0x13a) = *(undefined2 *)(((uint8_t *)&DAT_000fc30a) + (uint)IO8(0x3c19e) * 0xe);
-      IO16(0x13c) = (ushort)(byte)((uint8_t *)&DAT_000fc333)[(uint)IO8(0x3c19e) * 7];
+      IO16(0x13a) = *(const ushort *)(0xfc30a + (uint)IO8(0x3c19e) * 0xe);
+      IO16(0x13c) = (ushort)(byte)((volatile uint8_t *)&DAT_000fc333)[(uint)IO8(0x3c19e) * 7];
     }
   }
   else {
-    IO16(0x13a) = *(undefined2 *)(((uint8_t *)&DAT_000fc308) + (uint)IO8(0x3c19e) * 0xe);
+    IO16(0x13a) = *(const ushort *)(0xfc308 + (uint)IO8(0x3c19e) * 0xe);
     IO16(0x13c) = (ushort)(byte)((uint8_t *)&DAT_000fc332)[(uint)IO8(0x3c19e) * 7];
   }
   return;

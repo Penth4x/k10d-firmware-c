@@ -42,8 +42,8 @@ uint32_t select_min_value_from_table(void)
   do {
     iVar2 = iVar5 + -1;
     uVar9 = uVar9 - 1;
-    uVar7 = (uint)*(volatile ushort *)(((volatile uint8_t *)&DAT_0003cc30) + iVar4);
-    if (*(volatile short *)(((volatile uint8_t *)&DAT_0003cbf0) + iVar4) < 0) {
+    uVar7 = (uint)IO16(0x3cc30 + iVar4);
+    if ((short)IO16(0x3cbf0 + iVar4) < 0) {
       uVar7 = -uVar7;
     }
     if (((IO8(0x3cb80 + iVar5) & 1) == 0) ||

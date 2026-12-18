@@ -70,7 +70,7 @@ void compute_state_word_and_lookup_values(void)
   if ((short)uVar2 < 0) {
     uVar4 = IO8(0x3cbef) & 0xf;
   }
-  IO32(0x3cf04) = *(uint *)(((uint8_t *)&DAT_000faf18) + uVar4 * 0xc + uVar3 * 4) & IO32(0x3f2bc);
+  IO32(0x3cf04) = *(const uint *)(0xfaf18 + uVar4 * 0xc + uVar3 * 4) & IO32(0x3f2bc);
   if (1 < uVar3) {
     uVar3 = 1;
   }

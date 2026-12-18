@@ -26,7 +26,6 @@ void dispatch_pending_event_flags_000d71a6(void)
   undefined1 uVar3;
   undefined1 *puVar4;
   undefined1 *puVar5;
-  undefined4 *puVar6;
   undefined4 uVar7;
   
   puVar4 = ((uint8_t *)frm_ffec + 32);
@@ -107,12 +106,10 @@ void dispatch_pending_event_flags_000d71a6(void)
   }
   if ((IO8(0x3c33a) & 4) != 0) {
     IO8(0x3c33a) = IO8(0x3c33a) & 0xfb;
-    puVar6 = (undefined4 *)(puVar5 + -4);
     uVar7 = companion_read_ps();
-    *(undefined4 *)(puVar5 + -4) = uVar7;
     __DI();
     IO16(0x3c2ca) = dispatch_command_by_index(IO8(0x3c40d));
-    companion_write_ps(*puVar6);
+    companion_write_ps(uVar7);
     FUN_000d6422();
   }
   if ((IO8(0x3c33a) & 8) != 0) {

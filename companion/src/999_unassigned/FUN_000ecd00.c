@@ -20,7 +20,7 @@ void FUN_000ecd00(void)
        (short)(((uint)(byte)((uint8_t *)&DAT_000fc6e8)[bVar2 & 7] << (((uint8_t *)&DAT_000fc6ed)[uVar1 & 0xff] & 0xf)) <<
               1);
   if ((BITS8(0x3c4de).b0 == 0)) {
-    IO16(0x3c1e0) = *(undefined2 *)(((uint8_t *)&DAT_000fc704) + ((uVar1 & 0xff) - 3) * 2);
+    IO16(0x3c1e0) = *(const ushort *)(0xfc704 + ((uVar1 & 0xff) - 3) * 2);
   }
   else {
     IO16(0x3c1e0) = 0;

@@ -82,7 +82,7 @@ void select_and_apply_nibble_pattern(void)
     iVar3 = 0x34;
   }
   if (IO8(0x3c3ac) == '\0') {
-    uVar1 = *(ushort *)(((uint8_t *)&DAT_000fa85c) + iVar3 * 2);
+    uVar1 = *(const ushort *)(0xfa85c + iVar3 * 2);
     uVar4 = uVar1 & 0xf;
     uVar6 = uVar1 >> 4 & 0xf;
     uVar8 = uVar1 >> 8 & 0xf;

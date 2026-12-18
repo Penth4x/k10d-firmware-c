@@ -21,14 +21,10 @@
 void build_status_word_and_dispatch(void)
 
 {
-  uint32_t frm_ffec[16];   /* stock frame slot (Ghidra: stack0xffffffec), reached only through the pointer below */
   undefined4 uVar1;
   undefined4 uVar2;
-  undefined1 *puVar3;
-  undefined4 *puVar4;
   undefined4 uVar5;
   
-  puVar3 = ((uint8_t *)frm_ffec + 32);
   uVar2 = 0;
   uVar1 = clamp_and_scale_value_000c4a26(1);
   if ((IO8(0x3c493) == '\b') || (IO8(0x3c493) == '\n')) {
@@ -40,9 +36,7 @@ void build_status_word_and_dispatch(void)
     set_two_byte_state_flags();
     update_status_flags_and_counters_000de274(IO16(0x3c262));
   }
-  puVar4 = (undefined4 *)(puVar3 + -4);
   uVar5 = companion_read_ps();
-  *(undefined4 *)(puVar3 + -4) = uVar5;
   __DI();
   FUN_000db218();
   busy_wait_on_mode_flag(uVar1);
@@ -51,6 +45,6 @@ void build_status_word_and_dispatch(void)
     busy_wait_on_mode_flag(uVar2);
     set_ram_flag_bits();
   }
-  companion_write_ps(*puVar4);
+  companion_write_ps(uVar5);
   return;
 }

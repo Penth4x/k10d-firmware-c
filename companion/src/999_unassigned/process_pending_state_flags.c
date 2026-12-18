@@ -89,7 +89,7 @@ void process_pending_state_flags(void)
   update_value_if_flags_set();
   if ((IO8(0x3c038) & 0x10) == 0) {
     if ((BITS8(0x3c023).b0 == 0)) {
-      handle_15bit_event_code(*(undefined2 *)(((uint8_t *)&DAT_000fc5e0) + (uint)IO8(0x3c467) * 2));
+      handle_15bit_event_code(*(const ushort *)(0xfc5e0 + (uint)IO8(0x3c467) * 2));
     }
   }
   else {

@@ -46,7 +46,7 @@ void dispatch_mode_transition_000cfe18(int param_1,int param_2,int param_3,uint3
   if ((3 < param_1) && (param_1 < 7)) {
     BITS8(0x3ce7e).b0 = 1;
   }
-  if ((*(uint *)(((uint8_t *)&DAT_000fb020) + param_1 * 4) & IO32(0x3cfa4)) == 0) {
+  if ((*(const uint *)(0xfb020 + param_1 * 4) & IO32(0x3cfa4)) == 0) {
     zero_fill_two_byte_array((int)(uVar5),(uint16_t *)(param_4));
     zero_fill_two_byte_array((int)(uVar5),(uint16_t *)(param_5));
     if (2 < param_1) {

@@ -110,7 +110,7 @@ void compute_shift_parameter(int param_1)
   iStack_60 = find_min_per_group_and_sum((int)frm_b0);
   iStack_44 = find_max_in_12_uint_array(frm_b0);
   if (param_1 == 2) {
-    _DAT_0003c5a0 = (*(short *)((uint8_t *)frm_b0 + 2));
+    _DAT_0003c5a0 = (short)frm_b0[0];
   }
   else if ((((param_1 == 1) || ((DAT_0003c127 & 2) != 0)) || ((DAT_0003c127 & 1) != 0)) ||
           (DAT_0003c440 == '\x11')) {

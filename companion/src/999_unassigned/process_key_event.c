@@ -54,7 +54,7 @@ void process_key_event(void)
     else {
       iVar4 = 2;
     }
-    sVar1 = *(short *)(((uint8_t *)&DAT_000fc1ac) + (uint)IO8(0x3c49e) * 2 + iVar4 * 8);
+    sVar1 = *(const short *)(0xfc1ac + (uint)IO8(0x3c49e) * 2 + iVar4 * 8);
     FUN_000db218();
     busy_wait_on_mode_flag(sVar1 + -0xbe);
     bVar2 = IO8(0x0);

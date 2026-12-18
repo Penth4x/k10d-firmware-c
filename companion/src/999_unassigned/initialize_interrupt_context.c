@@ -19,13 +19,9 @@
 void initialize_interrupt_context(void)
 
 {
-  uint32_t frm_fffc[16];   /* stock frame slot (Ghidra: stack0xfffffffc), reached only through the pointer below */
   byte bVar1;
-  undefined1 *puVar2;
-  undefined4 *puVar3;
   undefined4 uVar4;
   
-  puVar2 = ((uint8_t *)frm_fffc + 32);
   set_low_seven_bits_of_0x400();
   IO8(0x62) = 0;
   update_ram_byte_bits(0xb);
@@ -42,9 +38,7 @@ void initialize_interrupt_context(void)
     IO8(0x0) = bVar1 | 8;
     IO8(0x3c00c) = IO8(0x3c00c) | 0xf;
   }
-  puVar3 = (undefined4 *)(puVar2 + -4);
   uVar4 = companion_read_ps();
-  *(undefined4 *)(puVar2 + -4) = uVar4;
   __DI();
   BITS8(0x0).b6 = 0;
   toggle_ram0_bit1_with_calls();
@@ -52,6 +46,6 @@ void initialize_interrupt_context(void)
   toggle_ram0_bit1_with_calls();
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 0x40;
-  companion_write_ps(*puVar3);
+  companion_write_ps(uVar4);
   return;
 }

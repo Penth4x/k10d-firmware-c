@@ -34,7 +34,7 @@ void apply_fixed_point_transform(int param_1,int param_2,int param_3,int param_4
   }
   if (IO16(0x3f5c4) < 0x3c) {
     IO16(0x3f5c4) = IO16(0x3f5c4) + IO16(0x3c884);
-    iVar1 = (int)*(short *)(((uint8_t *)&DAT_000fc40a) + (uint)IO16(0x3f5c4) * 2);
+    iVar1 = (int)*(const short *)(0xfc40a + (uint)IO16(0x3f5c4) * 2);
     param_2 = (int)(short)(IO16(0x3f5b8) +
                           (short)(IO16(0x3f5be) * iVar1 +
                                   ((uint)(IO16(0x3f5be) * iVar1 >> 7) >> 0x18) >> 8));

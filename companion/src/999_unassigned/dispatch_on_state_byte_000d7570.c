@@ -38,7 +38,7 @@ void dispatch_on_state_byte_000d7570(void)
   else if ((9 < IO8(0x3c3ee)) && (IO8(0x3c3ee) < 0x16)) {
     update_value_if_flags_set();
     BITS8(0x3c023).b2 = 1;
-    forward_byte_with_flag(*(ushort *)(((uint8_t *)&DAT_000fc5e0) + (IO8(0x3c3ee) - 10) * 2) & 0x7fff);
+    forward_byte_with_flag(*(const ushort *)(0xfc5e0 + (IO8(0x3c3ee) - 10) * 2) & 0x7fff);
   }
   return;
 }

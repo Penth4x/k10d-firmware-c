@@ -61,7 +61,7 @@ void update_status_flags_000cd358(int param_1)
       merge_mask_bits_and_notify((&DAT_000fb008)[IO8(0x3cbef) & 0xf],2);
     }
     else {
-      merge_mask_bits_and_notify(*(undefined2 *)(((uint8_t *)&DAT_000fae54) + (uint)IO8(0x3cc6e) * 2),2);
+      merge_mask_bits_and_notify(*(const ushort *)(0xfae54 + (uint)IO8(0x3cc6e) * 2),2);
     }
     build_status_word_from_flags();
   }

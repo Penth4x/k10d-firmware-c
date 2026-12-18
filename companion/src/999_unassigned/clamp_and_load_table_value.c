@@ -36,7 +36,7 @@ void clamp_and_load_table_value(void)
   }
   IO16(0x13a) = 0x3c0;
   IO16(0x13c) = 0x2f;
-  IO16(0x3c6ee) = *(undefined2 *)(((uint8_t *)&DAT_000fbf8e) + IO16(0x3c6f0) * 2);
+  IO16(0x3c6ee) = *(const ushort *)(0xfbf8e + IO16(0x3c6f0) * 2);
   IO8(0x3c19f) = 0;
   return;
 }

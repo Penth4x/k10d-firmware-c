@@ -67,8 +67,8 @@ void populate_global_state_from_index(int param_1)
   IO8(0x3cd43) = *(undefined1 *)(iVar3 + 0x3f434);
   IO8(0x3cd42) = *(undefined1 *)(iVar3 + 0x3f428);
   iVar5 = (uint)(byte)((uint8_t *)&DAT_000fb35c)[iVar3] * 2;
-  IO16(0x3cc2a) = *(volatile undefined2 *)(((volatile uint8_t *)&DAT_0003cc70) + iVar5);
-  IO16(0x3cc2e) = *(volatile undefined2 *)(((volatile uint8_t *)&DAT_0003cc78) + iVar5);
+  IO16(0x3cc2a) = IO16(0x3cc70 + iVar5);
+  IO16(0x3cc2e) = IO16(0x3cc78 + iVar5);
   IO16(0x3cd7a) = FUN_000d42d6(*(undefined1 *)((byte)((uint8_t *)&DAT_000fb35c)[iVar3] + 0x3f1b6));
   bVar2 = IO8(0x3cd47) >> 1;
   IO8(0x3cd4d) = bVar2 - 2;

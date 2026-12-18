@@ -60,7 +60,7 @@ ushort compute_timing_parameters(short param_1)
     short sStack_1e;
   } frame_;
   ushort local_64 [16];
-  puVar16 = (uint *)frame_.auStack_6c;
+  puVar16 = (uint *)(void *)frame_.auStack_6c;
   frame_.sStack_2a = 0;
   frame_.uStack_34 = 0;
   iVar3 = 0x20;

@@ -195,6 +195,8 @@ def main():
         "-Werror=stringop-overflow",
         "-Warray-bounds",
         "-Werror=array-bounds",
+        "-Wcast-align",
+        "-Werror=cast-align",
         "-Wcast-qual",
         "-Werror=cast-qual",
         "-Wdiscarded-qualifiers",

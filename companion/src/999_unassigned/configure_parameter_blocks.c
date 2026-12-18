@@ -27,10 +27,10 @@ uint32_t configure_parameter_blocks(void)
   int *piVar5;
   /* stock frame offsets 0x20..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    undefined1 auStack_20[4];
+    int auStack_20[1];
     undefined4 uStack_1c;
   } frame_;
-  piVar5 = (int *)frame_.auStack_20;
+  piVar5 = frame_.auStack_20;
   frame_.uStack_1c = 0xe;
   check_two_flag_conditions_000cc6f0();
   if (IO16(0x3ce7c) != 0) {
