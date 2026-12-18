@@ -121,7 +121,7 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
   }
   if (frame_.iStack_64 == (*(int *)&frame_.auStack_10[1])) {
     if (bVar1) {
-      load_file_into_heap_buffer(param_1);
+       fwupdater_load_kbchg_override(param_1);
     }
   }
   else {
