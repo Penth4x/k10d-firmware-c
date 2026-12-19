@@ -5,9 +5,9 @@
  *   Creates a temporary object, passes it to a helper with a field from param_1, and
  *   returns a 16-bit result.
  * summary:
- *   The function allocates a stack object via cls_105a6d8c_new. It calls
+ *   The function allocates a stack object via cpucom_body_status_new. It calls
  *   cpucom_status_get_pkt_b with a pointer from param_1+8 and the new object. It then
- *   invokes virtual slot 2 (extract_field_from_struct_1045ff0e) on the object with argument
+ *   invokes virtual slot 2 (cpucom_body_status_get_field) on the object with argument
  *   10, deletes the object, and returns the lower 16 bits of the result.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,9 +21,9 @@ uint query_object_property_as_short(int param_1)
   uint uVar1;
   cls_105a6d8c acStack_24 [7];
   
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  uVar1 = extract_field_from_struct_1045ff0e(acStack_24,10);
-  cls_105a6d8c_delete(acStack_24,2);
+  uVar1 = cpucom_body_status_get_field(acStack_24,10);
+  cpucom_body_status_delete(acStack_24,2);
   return uVar1 & 0xffff;
 }

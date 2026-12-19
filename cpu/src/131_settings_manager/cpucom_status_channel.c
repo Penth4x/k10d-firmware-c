@@ -150,37 +150,37 @@ uint32_t cpucom_status_channel_register_cmds(CpucomStatusChannel *self)
   self->pkt_v = pkt;
   pkt = heap_alloc((void *)0x4c);
   if (pkt != (void *)0x0) {
-    cls_105a6cfc_new((cls_105a6cfc *)pkt);
+    cpucom_lens_info_new((cls_105a6cfc *)pkt);
   }
   self->pkt_fh = pkt;
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
-    cls_105a6d44_new((cls_105a6d44 *)pkt);
+    cpucom_ae_ram_dump_new((cls_105a6d44 *)pkt);
   }
   self->pkt_j = pkt;
   pkt = heap_alloc((void *)0x1c);
   if (pkt != (void *)0x0) {
-    cls_105a6d8c_new((cls_105a6d8c *)pkt);
+    cpucom_body_status_new((cls_105a6d8c *)pkt);
   }
   self->pkt_b = pkt;
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
-    cls_105a6dd4_new((cls_105a6dd4 *)pkt);
+    cpucom_strobe_pre_ach_new((cls_105a6dd4 *)pkt);
   }
   self->pkt_k = pkt;
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
-    cls_105a6e1c_new((cls_105a6e1c *)pkt);
+    cpucom_strobe_pre_bch_new((cls_105a6e1c *)pkt);
   }
   self->pkt_l = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cls_105a6e64_new((cls_105a6e64 *)pkt);
+    cpucom_release_count_new((cls_105a6e64 *)pkt);
   }
   self->pkt_r = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cls_105a6eac_new((cls_105a6eac *)pkt);
+    cpucom_status_at_pkt_new((cls_105a6eac *)pkt);
   }
   self->pkt_at = pkt;
   pkt = heap_alloc((void *)0x20);
@@ -825,7 +825,7 @@ void cpucom_status_update_pkt_fh(CpucomStatusChannel *self, uint32_t rx_buf, int
   call_kernel_with_short_id(self->data_lock);
   pkt = self->pkt_fh;
   if (is_full == 0) {
-    scatter_bytes_via_offset_table_1045fd2e((int *)pkt, (int)rx_buf);
+    cpucom_lens_info_apply_delta((int *)pkt, (int)rx_buf);
   }
   else {
     cpucom_status_pkt_unpack(pkt, rx_buf);

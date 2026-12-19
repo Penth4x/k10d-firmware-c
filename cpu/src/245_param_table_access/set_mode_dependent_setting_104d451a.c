@@ -27,9 +27,9 @@ uint32_t set_mode_dependent_setting_104d451a(int param_1,int param_2,uint param_
   cls_105a6d8c acStack_24 [7];
   
   uStack_28 = 0;
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
+  iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
   if (iVar1 < 1) {
     if (param_2 == 0) {
       iVar2 = *(int *)(param_1 + 0x14);
@@ -81,6 +81,6 @@ uint32_t set_mode_dependent_setting_104d451a(int param_1,int param_2,uint param_
   }
   setting_set(iVar2,iVar1,param_3 & 0xff);
 LAB_104d461a:
-  cls_105a6d8c_delete(acStack_24,2);
+  cpucom_body_status_delete(acStack_24,2);
   return uStack_28;
 }

@@ -146,11 +146,11 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     break;
   case 0xb:
     set_struct_field_at_offset_4(param_3,1);
-    cls_105a6eac_new((void*)(auStack_10));
+    cpucom_status_at_pkt_new((void*)(auStack_10));
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),auStack_10);
-    iVar3 = extract_field_by_index_10460366((void*)(auStack_10),0x14);
+    iVar3 = cpucom_status_at_pkt_get_field((void*)(auStack_10),0x14);
     write_word_to_struct_array(param_3,iVar3,0);
-    cls_105a6eac_delete((void*)(auStack_10),2);
+    cpucom_status_at_pkt_delete((void*)(auStack_10),2);
     iVar3 = 0;
     break;
   case 0xc:

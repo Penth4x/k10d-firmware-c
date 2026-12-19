@@ -16,9 +16,9 @@ uint32_t select_value_by_two_indices(int param_1,int param_2)
   uint32_t uVar2;
   cls_105a6d8c acStack_24 [7];
   
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),acStack_24);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
+  iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
   if (param_2 == 1) {
     uVar2 = _DAT_105bb5b4/*ROM*/;
     if (((iVar1 != 1) && (uVar2 = _DAT_105bb5b4/*ROM*/, iVar1 != 2)) && (uVar2 = _DAT_105bb5a0/*ROM*/, iVar1 == 3)
@@ -50,6 +50,6 @@ uint32_t select_value_by_two_indices(int param_1,int param_2)
       }
     }
   }
-  cls_105a6d8c_delete(acStack_24,2);
+  cpucom_body_status_delete(acStack_24,2);
   return uVar2;
 }

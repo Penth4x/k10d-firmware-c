@@ -35,11 +35,11 @@ uint32_t compute_exposure_params(int param_1,int param_2)
   cls_105a6abc acStack_1c [5];
   
   puVar7 = auStack_54;
-  cls_105a6d8c_new(acStack_38);
+  cpucom_body_status_new(acStack_38);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_38);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_38,0);
+  iVar1 = cpucom_body_status_get_field(acStack_38,0);
   if (param_2 == 0) {
-    uVar2 = extract_field_from_struct_1045ff0e(acStack_38,0x30);
+    uVar2 = cpucom_body_status_get_field(acStack_38,0x30);
   }
   else {
     cpucom_ae_info_new((CpucomAeInfo *)(acStack_1c));
@@ -53,6 +53,6 @@ uint32_t compute_exposure_params(int param_1,int param_2)
   puVar7[3] = (char)iVar1;
   uVar6 = lookup_two_byte_table_entry_1045a6c0(uVar3,uVar2 & 0xff,iVar4,iVar5,puVar7[3]);
   uVar3 = map_iso_to_index(param_1,uVar6);
-  cls_105a6d8c_delete(acStack_38,2);
+  cpucom_body_status_delete(acStack_38,2);
   return uVar3;
 }

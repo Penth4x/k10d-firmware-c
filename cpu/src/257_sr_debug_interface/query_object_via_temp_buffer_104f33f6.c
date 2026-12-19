@@ -8,7 +8,7 @@
  *   Allocates a stack-based instance of cls_105a6e64. It calls
  *   cpucom_status_get_pkt_r with the value at param_1+8 and the
  *   temporary object as arguments. It then invokes virtual slot 2
- *   (read_four_bytes_from_object) on the temporary object, cleans up the object, and
+ *   (cpucom_release_count_get_field) on the temporary object, cleans up the object, and
  *   returns the result of that virtual call.
  * @end */
 #include "frv_intrinsics.h"
@@ -22,9 +22,9 @@ uint32_t query_object_via_temp_buffer_104f33f6(int param_1)
   uint32_t uVar1;
   cls_105a6e64 cStack_10;
   
-  cls_105a6e64_new(&cStack_10);
+  cpucom_release_count_new(&cStack_10);
   cpucom_status_get_pkt_r((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  uVar1 = read_four_bytes_from_object(&cStack_10);
-  cls_105a6e64_delete(&cStack_10,2);
+  uVar1 = cpucom_release_count_get_field(&cStack_10);
+  cpucom_release_count_delete(&cStack_10,2);
   return uVar1;
 }

@@ -59,23 +59,23 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   piVar19 = (int *)local_178;
   settings_refresh_working_copy(*(void **)(param_1 + 0x14));
   uVar2 = get_or_init_heap_block();
-  cls_105a6d8c_new(acStack_ac);
+  cpucom_body_status_new(acStack_ac);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_ac);
-  uVar3 = extract_field_from_struct_1045ff0e(acStack_ac,3);
+  uVar3 = cpucom_body_status_get_field(acStack_ac,3);
   uVar3 = uVar3 & 0xff;
-  uVar4 = extract_field_from_struct_1045ff0e(acStack_ac,0x29);
+  uVar4 = cpucom_body_status_get_field(acStack_ac,0x29);
   uVar4 = uVar4 & 0xff;
-  iVar5 = check_field_bit_or_string(acStack_ac,0x2a);
-  uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0);
+  iVar5 = cpucom_body_status_has_field(acStack_ac,0x2a);
+  uVar6 = cpucom_body_status_get_field(acStack_ac,0);
   uVar7 = uVar6 & 0xff;
-  iVar8 = extract_field_from_struct_1045ff0e(acStack_ac,0x2b);
-  iVar9 = extract_field_from_struct_1045ff0e(acStack_ac,0xc);
-  iVar10 = extract_field_from_struct_1045ff0e(acStack_ac,0xd);
-  iVar11 = extract_field_from_struct_1045ff0e(acStack_ac,0xe);
+  iVar8 = cpucom_body_status_get_field(acStack_ac,0x2b);
+  iVar9 = cpucom_body_status_get_field(acStack_ac,0xc);
+  iVar10 = cpucom_body_status_get_field(acStack_ac,0xd);
+  iVar11 = cpucom_body_status_get_field(acStack_ac,0xe);
   iVar9 = map_mode_params_to_index(*(uint32_t *)(param_1 + 0xc),iVar9,iVar10,iVar11);
   cpucom_ae_info_new((CpucomAeInfo *)(acStack_90));
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_90);
-  cls_105a6cfc_new(acStack_7c);
+  cpucom_lens_info_new(acStack_7c);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_7c);
   cls_105a6ef4_new(acStack_30);
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
@@ -83,7 +83,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   if (0 < iVar8) {
     iVar10 = (iVar8 + -1) * 0x80;
     *param_2 = iVar8;
-    uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,7);
+    uVar6 = cpucom_body_status_get_field(acStack_ac,7);
     iVar8 = map_mode_code_to_index_1045b3e8(uVar2,uVar6 & 0xff,uVar7);
     param_2[1] = iVar8;
     if (uVar3 == 0) {
@@ -104,7 +104,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
     else {
       auStack_10[0] = 0;
       auStack_10[1] = 0;
-      uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2e);
+      uVar6 = cpucom_body_status_get_field(acStack_ac,0x2e);
       uVar13 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),5);
       *piVar19 = (int)&auStack_10[0];
       piVar19[1] = (int)&auStack_10[1];
@@ -115,12 +115,12 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
       uVar6 = (uint)auStack_10[1];
     }
     param_2[5] = uVar6;
-    uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2f);
+    uVar6 = cpucom_body_status_get_field(acStack_ac,0x2f);
     uVar13 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),0x10);
     iVar8 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),0x12);
-    iVar11 = extract_field_from_struct_1045fc62(acStack_7c,0x29);
-    iVar14 = extract_field_from_struct_1045fc62(acStack_7c,1);
-    iVar15 = extract_field_from_struct_1045fc62(acStack_7c,8);
+    iVar11 = cpucom_lens_info_get_field(acStack_7c,0x29);
+    iVar14 = cpucom_lens_info_get_field(acStack_7c,1);
+    iVar15 = cpucom_lens_info_get_field(acStack_7c,8);
     iVar16 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),0x13);
     *(char *)((int)piVar19 + 3) = (char)iVar8;
     *(char *)((int)piVar19 + 7) = (char)iVar11;
@@ -132,17 +132,17 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
                          *(uint16_t *)((int)piVar19 + 0xe),*(byte *)((int)piVar19 + 0x13));
     param_2[6] = iVar8;
     param_2[7] = 10;
-    uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x31);
+    uVar6 = cpucom_body_status_get_field(acStack_ac,0x31);
     iVar8 = lookup_two_byte_table_entry_1045a89c(uVar2,uVar3,uVar6 & 0xff);
     param_2[8] = iVar8;
     param_2[9] = 10;
-    iVar8 = extract_field_from_struct_1045ff0e(acStack_ac,0xf);
+    iVar8 = cpucom_body_status_get_field(acStack_ac,0xf);
     param_2[10] = iVar8;
-    uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x11);
+    uVar6 = cpucom_body_status_get_field(acStack_ac,0x11);
     iVar8 = map_index_to_offset_1045a954(uVar2,1,uVar6 & 0xff);
     param_2[0xb] = iVar8;
     param_2[0xc] = 10;
-    iVar8 = extract_field_from_struct_1045ff0e(acStack_ac,0x12);
+    iVar8 = cpucom_body_status_get_field(acStack_ac,0x12);
     param_2[0xd] = iVar8;
     iVar8 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x128);
     param_2[0xe] = iVar8;
@@ -169,7 +169,7 @@ code_r0x104d295c:
       }
       param_2[0x10] = 0;
     }
-    uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0xb);
+    uVar6 = cpucom_body_status_get_field(acStack_ac,0xb);
     if ((((((uVar7 == 0xf) || (uVar7 == 8)) || (uVar7 == 0xb)) || ((uVar7 == 9 || (uVar7 == 0xc))))
         || ((uVar7 == 0x10 || (uVar7 == 0x11)))) ||
        ((uVar7 != 0xd) && (uVar7 != 0xe) && (iVar5 == 0))) {
@@ -201,7 +201,7 @@ code_r0x104d295c:
     param_2[0x12] = iVar5;
     iVar5 = lookup_two_byte_table_entry_1045a690(uVar2,uVar12,uVar4,uVar3);
     param_2[0x13] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x15);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,0x15);
     param_2[0x14] = iVar5;
     iVar11 = 0;
     iVar8 = 0;
@@ -221,7 +221,7 @@ code_r0x104d295c:
       puVar1 = (char*)puVar1 + 0xc;
     } while (iVar8 < 0xb4);
     uVar12 = get_or_init_heap_block();
-    uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x1b);
+    uVar6 = cpucom_body_status_get_field(acStack_ac,0x1b);
     iVar5 = map_mode_code_to_index_1045b5a6(uVar12,uVar6 & 0xff);
     param_2[0x17] = iVar5;
     iVar5 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x162);
@@ -250,34 +250,34 @@ code_r0x104d295c:
     param_2[0x1f] = iVar5;
     param_2[0x20] = uVar3;
     param_2[0x21] = uVar4;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,5);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,5);
     param_2[0x22] = iVar5;
     iVar5 = setting_get(*(int *)(param_1 + 0x14),0xab);
     param_2[0x23] = iVar5;
     param_2[0x24] = uVar7;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,1);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,1);
     param_2[0x25] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,6);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,6);
     param_2[0x26] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,8);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,8);
     param_2[0x27] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,9);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,9);
     param_2[0x28] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,10);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,10);
     param_2[0x29] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x27);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,0x27);
     param_2[0x2a] = iVar5;
-    uVar3 = extract_field_from_struct_1045ff0e(acStack_ac,0x28);
+    uVar3 = cpucom_body_status_get_field(acStack_ac,0x28);
     iVar5 = map_mode_code_to_index_1045b3e8(uVar2,uVar3 & 0xff,uVar7);
     param_2[0x2b] = iVar5;
     param_2[0x2c] = iVar9;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,2);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,2);
     param_2[0x2d] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x2c);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,0x2c);
     param_2[0x2e] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x2d);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,0x2d);
     param_2[0x2f] = iVar5;
-    iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x13);
+    iVar5 = cpucom_body_status_get_field(acStack_ac,0x13);
     param_2[0x30] = iVar5;
     iVar5 = map_mode_index_to_code_1045b524(uVar2,uVar7);
     param_2[0x31] = iVar5;
@@ -302,7 +302,7 @@ code_r0x104d295c:
     goto LAB_104d3406;
   }
   *param_2 = iVar8;
-  uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,7);
+  uVar6 = cpucom_body_status_get_field(acStack_ac,7);
   iVar8 = map_mode_code_to_index_1045b3e8(uVar2,uVar6 & 0xff,uVar7);
   param_2[1] = iVar8;
   iVar8 = 2;
@@ -321,7 +321,7 @@ code_r0x104d295c:
   else {
     auStack_10[2] = 0;
     auStack_10[3] = 0;
-    uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2e);
+    uVar6 = cpucom_body_status_get_field(acStack_ac,0x2e);
     uVar13 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),5);
     *piVar19 = (int)&auStack_10[2];
     piVar19[1] = (int)&auStack_10[3];
@@ -332,12 +332,12 @@ code_r0x104d295c:
     uVar6 = (uint)auStack_10[3];
   }
   param_2[5] = uVar6;
-  uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2f);
+  uVar6 = cpucom_body_status_get_field(acStack_ac,0x2f);
   uVar13 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),0x10);
   iVar8 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),0x12);
-  iVar10 = extract_field_from_struct_1045fc62(acStack_7c,0x29);
-  iVar11 = extract_field_from_struct_1045fc62(acStack_7c,1);
-  iVar14 = extract_field_from_struct_1045fc62(acStack_7c,8);
+  iVar10 = cpucom_lens_info_get_field(acStack_7c,0x29);
+  iVar11 = cpucom_lens_info_get_field(acStack_7c,1);
+  iVar14 = cpucom_lens_info_get_field(acStack_7c,8);
   iVar15 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_90),0x13);
   *(char *)((int)piVar19 + 3) = (char)iVar8;
   *(char *)((int)piVar19 + 7) = (char)iVar10;
@@ -349,17 +349,17 @@ code_r0x104d295c:
                        *(uint16_t *)((int)piVar19 + 0xe),*(byte *)((int)piVar19 + 0x13));
   param_2[6] = iVar8;
   param_2[7] = 10;
-  uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x31);
+  uVar6 = cpucom_body_status_get_field(acStack_ac,0x31);
   iVar8 = lookup_two_byte_table_entry_1045a89c(uVar2,uVar3,uVar6 & 0xff);
   param_2[8] = iVar8;
   param_2[9] = 10;
-  iVar8 = extract_field_from_struct_1045ff0e(acStack_ac,0xf);
+  iVar8 = cpucom_body_status_get_field(acStack_ac,0xf);
   param_2[10] = iVar8;
-  uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x11);
+  uVar6 = cpucom_body_status_get_field(acStack_ac,0x11);
   iVar8 = map_index_to_offset_1045a954(uVar2,1,uVar6 & 0xff);
   param_2[0xb] = iVar8;
   param_2[0xc] = 10;
-  iVar8 = extract_field_from_struct_1045ff0e(acStack_ac,0x12);
+  iVar8 = cpucom_body_status_get_field(acStack_ac,0x12);
   param_2[0xd] = iVar8;
   iVar8 = setting_get(*(int *)(param_1 + 0x14),0);
   param_2[0xe] = iVar8;
@@ -386,7 +386,7 @@ LAB_104d3012:
     }
     param_2[0x10] = 0;
   }
-  uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0xb);
+  uVar6 = cpucom_body_status_get_field(acStack_ac,0xb);
   if ((((uVar7 == 0xf) || (uVar7 == 8)) || (uVar7 == 0xb)) ||
      (((uVar7 == 9 || (uVar7 == 0xc)) || ((uVar7 == 0x10 || (uVar7 == 0x11)))))) {
     *(uint8_t *)((int)piVar19 + 3) = uVar18;
@@ -425,7 +425,7 @@ LAB_104d307c:
   param_2[0x12] = iVar5;
   iVar5 = lookup_two_byte_table_entry_1045a690(uVar2,uVar12,uVar4,uVar3);
   param_2[0x13] = iVar5;
-  iVar8 = extract_field_from_struct_1045ff0e(acStack_ac,0x15);
+  iVar8 = cpucom_body_status_get_field(acStack_ac,0x15);
   param_2[0x14] = iVar8;
   iVar5 = 0;
   iVar10 = 0;
@@ -441,7 +441,7 @@ LAB_104d307c:
     iVar5 = iVar5 + 1;
   } while (iVar10 < 0xb4);
   uVar12 = get_or_init_heap_block();
-  uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x1b);
+  uVar6 = cpucom_body_status_get_field(acStack_ac,0x1b);
   iVar5 = map_mode_code_to_index_1045b5a6(uVar12,uVar6 & 0xff);
   param_2[0x17] = iVar5;
   iVar5 = setting_get(*(int *)(param_1 + 0x14),0x52);
@@ -470,34 +470,34 @@ LAB_104d307c:
   param_2[0x1f] = iVar5;
   param_2[0x20] = uVar3;
   param_2[0x21] = uVar4;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,5);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,5);
   param_2[0x22] = iVar5;
   iVar5 = setting_get(*(int *)(param_1 + 0x14),0xab);
   param_2[0x23] = iVar5;
   param_2[0x24] = uVar7;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,1);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,1);
   param_2[0x25] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,6);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,6);
   param_2[0x26] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,8);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,8);
   param_2[0x27] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,9);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,9);
   param_2[0x28] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,10);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,10);
   param_2[0x29] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x27);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,0x27);
   param_2[0x2a] = iVar5;
-  uVar3 = extract_field_from_struct_1045ff0e(acStack_ac,0x28);
+  uVar3 = cpucom_body_status_get_field(acStack_ac,0x28);
   iVar5 = map_mode_code_to_index_1045b3e8(uVar2,uVar3 & 0xff,uVar7);
   param_2[0x2b] = iVar5;
   param_2[0x2c] = iVar9;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,2);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,2);
   param_2[0x2d] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x2c);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,0x2c);
   param_2[0x2e] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x2d);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,0x2d);
   param_2[0x2f] = iVar5;
-  iVar5 = extract_field_from_struct_1045ff0e(acStack_ac,0x13);
+  iVar5 = cpucom_body_status_get_field(acStack_ac,0x13);
   param_2[0x30] = iVar5;
   iVar5 = map_mode_index_to_code_1045b524(uVar2,uVar7);
   param_2[0x31] = iVar5;
@@ -525,8 +525,8 @@ LAB_104d3406:
   iVar5 = read_two_byte_table_entry(uVar2,uVar12);
   param_2[0x35] = iVar5;
   cls_105a6ef4_delete(acStack_30,2);
-  cls_105a6cfc_delete(acStack_7c,2);
+  cpucom_lens_info_delete(acStack_7c,2);
   cpucom_ae_info_delete((CpucomAeInfo *)(acStack_90),2);
-  cls_105a6d8c_delete(acStack_ac,2);
+  cpucom_body_status_delete(acStack_ac,2);
   return 0x36;
 }

@@ -27,11 +27,11 @@ int check_mode_flag_condition(int param_1)
   uint32_t uVar5;
   cls_105a6eac cStack_10;
   
-  cls_105a6eac_new(&cStack_10);
+  cpucom_status_at_pkt_new(&cStack_10);
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  iVar2 = test_field_bit_or_nonzero(&cStack_10,8);
-  iVar3 = test_field_bit_or_nonzero(&cStack_10,0xd);
-  iVar4 = test_field_bit_or_nonzero(&cStack_10,0xe);
+  iVar2 = cpucom_status_at_pkt_has_field(&cStack_10,8);
+  iVar3 = cpucom_status_at_pkt_has_field(&cStack_10,0xd);
+  iVar4 = cpucom_status_at_pkt_has_field(&cStack_10,0xe);
   uVar5 = get_setting_by_mode_flag_104f147e(param_1,0);
   switch(uVar5) {
   case 2:
@@ -58,6 +58,6 @@ int check_mode_flag_condition(int param_1)
   default:
     break;
   }
-  cls_105a6eac_delete(&cStack_10,2);
+  cpucom_status_at_pkt_delete(&cStack_10,2);
   return iVar2;
 }

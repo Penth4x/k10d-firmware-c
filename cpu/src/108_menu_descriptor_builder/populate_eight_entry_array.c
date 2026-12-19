@@ -7,7 +7,7 @@
  * summary:
  *   The function creates a local instance of cls_105a6cfc, initializes it using a pointer
  *   from param_1, and then populates the array pointed to by param_2. It retrieves several
- *   values via the virtual method extract_field_from_struct_1045fc62 (slot 2) with various
+ *   values via the virtual method cpucom_lens_info_get_field (slot 2) with various
  *   indices, calls helper functions compute_exposure_value_from_table,
  *   compute_exposure_compensation_value_1045a2a6, and compute_scaled_offset to compute
  *   specific entries, and sets one entry to the constant 100. It returns the constant 8,
@@ -33,30 +33,30 @@ uint32_t populate_eight_entry_array(int param_1,int *param_2)
   
   puVar6_h = (uint16_t *)auStack_70;
   uVar1 = get_or_init_heap_block();
-  cls_105a6cfc_new(acStack_54);
+  cpucom_lens_info_new(acStack_54);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),acStack_54);
-  iVar2 = extract_field_from_struct_1045fc62(acStack_54,0);
+  iVar2 = cpucom_lens_info_get_field(acStack_54,0);
   *param_2 = iVar2;
-  iVar2 = extract_field_from_struct_1045fc62(acStack_54,6);
+  iVar2 = cpucom_lens_info_get_field(acStack_54,6);
   param_2[1] = iVar2;
-  iVar2 = extract_field_from_struct_1045fc62(acStack_54,7);
+  iVar2 = cpucom_lens_info_get_field(acStack_54,7);
   param_2[2] = iVar2;
-  iVar2 = extract_field_from_struct_1045fc62(acStack_54,8);
+  iVar2 = cpucom_lens_info_get_field(acStack_54,8);
   param_2[3] = iVar2;
-  uVar3 = extract_field_from_struct_1045fc62(acStack_54,0x14);
-  uVar4 = extract_field_from_struct_1045fc62(acStack_54,0x36);
-  uVar5 = extract_field_from_struct_1045fc62(acStack_54,1);
-  iVar2 = extract_field_from_struct_1045fc62(acStack_54,8);
+  uVar3 = cpucom_lens_info_get_field(acStack_54,0x14);
+  uVar4 = cpucom_lens_info_get_field(acStack_54,0x36);
+  uVar5 = cpucom_lens_info_get_field(acStack_54,1);
+  iVar2 = cpucom_lens_info_get_field(acStack_54,8);
   ((int16_t *)puVar6_h)[1] = (short)iVar2;
   iVar2 = compute_exposure_value_from_table(uVar1,uVar3 & 0xff,uVar4 & 0xff,uVar5 & 0xff,((int16_t *)puVar6_h)[1]);
   param_2[4] = iVar2;
   param_2[5] = 100;
-  uVar3 = extract_field_from_struct_1045fc62(acStack_54,0xc);
+  uVar3 = cpucom_lens_info_get_field(acStack_54,0xc);
   iVar2 = compute_exposure_compensation_value_1045a2a6(uVar1,uVar3 & 0xff);
   param_2[6] = iVar2;
-  uVar3 = extract_field_from_struct_1045fc62(acStack_54,0xe);
+  uVar3 = cpucom_lens_info_get_field(acStack_54,0xe);
   iVar2 = compute_scaled_offset(uVar1,uVar3 & 0xff);
   param_2[7] = iVar2;
-  cls_105a6cfc_delete(acStack_54,2);
+  cpucom_lens_info_delete(acStack_54,2);
   return 8;
 }

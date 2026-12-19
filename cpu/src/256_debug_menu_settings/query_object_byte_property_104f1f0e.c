@@ -23,9 +23,9 @@ uint query_object_byte_property_104f1f0e(int param_1)
   uint uVar1;
   cls_105a6d8c acStack_24 [7];
   
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  uVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2f);
-  cls_105a6d8c_delete(acStack_24,2);
+  uVar1 = cpucom_body_status_get_field(acStack_24,0x2f);
+  cpucom_body_status_delete(acStack_24,2);
   return uVar1 & 0xff;
 }

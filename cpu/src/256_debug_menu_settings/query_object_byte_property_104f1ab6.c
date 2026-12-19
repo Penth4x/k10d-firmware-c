@@ -7,7 +7,7 @@
  * summary:
  *   Allocates a stack instance of cls_105a6d8c. Calls cpucom_status_get_pkt_b with the
  *   value at param_1+8 and the new object. Invokes virtual slot 2
- *   (extract_field_from_struct_1045ff0e) on the object with argument 0. Deletes the object
+ *   (cpucom_body_status_get_field) on the object with argument 0. Deletes the object
  *   and returns the low 8 bits of the result.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,9 +21,9 @@ uint query_object_byte_property_104f1ab6(int param_1)
   uint uVar1;
   cls_105a6d8c acStack_24 [7];
   
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  uVar1 = extract_field_from_struct_1045ff0e(acStack_24,0);
-  cls_105a6d8c_delete(acStack_24,2);
+  uVar1 = cpucom_body_status_get_field(acStack_24,0);
+  cpucom_body_status_delete(acStack_24,2);
   return uVar1 & 0xff;
 }

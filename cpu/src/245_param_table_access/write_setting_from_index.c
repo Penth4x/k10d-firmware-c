@@ -6,7 +6,7 @@
  *   setting_set.
  * summary:
  *   Creates a temporary cls_105a6d8c object, calls virtual slot 2
- *   (extract_field_from_struct_1045ff0e) with argument 0x2b to obtain an index. If the
+ *   (cpucom_body_status_get_field) with argument 0x2b to obtain an index. If the
  *   index is <1, it uses a fixed ID (0x5c-0x5f) based on param_2; otherwise it computes
  *   (index-1)*0x80 + offset (0x16c-0x16f). It then calls setting_set with the target
  *   pointer from param_1+0x14, the computed ID, and param_3 & 0xff. Returns 0 on success,
@@ -26,9 +26,9 @@ uint32_t write_setting_from_index(int param_1,int param_2,uint param_3)
   cls_105a6d8c acStack_24 [7];
   
   uStack_28 = 0;
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
+  iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
   if (iVar1 < 1) {
     if (param_2 == 1) {
       iVar2 = *(int *)(param_1 + 0x14);
@@ -74,6 +74,6 @@ LAB_104d3f54:
   }
   setting_set(iVar2,iVar1,param_3 & 0xff);
 LAB_104d3f56:
-  cls_105a6d8c_delete(acStack_24,2);
+  cpucom_body_status_delete(acStack_24,2);
   return uStack_28;
 }

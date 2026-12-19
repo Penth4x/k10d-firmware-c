@@ -5,10 +5,10 @@
  *   Creates a temporary object, passes a pointer from param_1 to a helper, calls virtual
  *   slot 2 with arg 1, and returns the low byte of the result.
  * summary:
- *   Allocates a stack object via cls_105a6cfc_new, calls cpucom_status_get_pkt_fh with
+ *   Allocates a stack object via cpucom_lens_info_new, calls cpucom_status_get_pkt_fh with
  *   *(param_1+8) and the new object, then invokes virtual method slot 2
- *   (extract_field_from_struct_1045fc62) on that object with argument 1. The object is
- *   destroyed via cls_105a6cfc_delete, and the low 8 bits of the virtual call's return
+ *   (cpucom_lens_info_get_field) on that object with argument 1. The object is
+ *   destroyed via cpucom_lens_info_delete, and the low 8 bits of the virtual call's return
  *   value are returned to the caller. The role of the underlying data or subsystem is not
  *   determinable from the pseudocode alone.
  * @end */
@@ -23,9 +23,9 @@ uint query_object_via_temp_buffer_104f2788(int param_1)
   uint uVar1;
   cls_105a6cfc acStack_54 [19];
   
-  cls_105a6cfc_new(acStack_54);
+  cpucom_lens_info_new(acStack_54);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_54);
-  uVar1 = extract_field_from_struct_1045fc62(acStack_54,1);
-  cls_105a6cfc_delete(acStack_54,2);
+  uVar1 = cpucom_lens_info_get_field(acStack_54,1);
+  cpucom_lens_info_delete(acStack_54,2);
   return uVar1 & 0xff;
 }

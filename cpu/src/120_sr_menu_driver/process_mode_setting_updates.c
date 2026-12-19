@@ -41,16 +41,16 @@ void process_mode_setting_updates(int param_1,int param_2)
   cls_105a6d8c acStack_28 [7];
   piVar11 = (int *)local_54;
   if (param_2 == 0) {
-    cls_105a6d8c_new(acStack_28);
+    cpucom_body_status_new(acStack_28);
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),acStack_28);
-    uVar4 = extract_field_from_struct_1045ff0e(acStack_28,0);
+    uVar4 = cpucom_body_status_get_field(acStack_28,0);
     uVar4 = uVar4 & 0xff;
     if (((uVar4 != 0xf) && (uVar4 != 0xd)) && (uVar4 != 0xe)) {
-      uVar4 = extract_field_from_struct_1045ff0e(acStack_28,0x2b);
-      uVar5 = extract_field_from_struct_1045ff0e(acStack_28,0xb);
-      iVar6 = extract_field_from_struct_1045ff0e(acStack_28,3);
-      iVar7 = extract_field_from_struct_1045ff0e(acStack_28,0x29);
-      iVar8 = check_field_bit_or_string(acStack_28,0x2a);
+      uVar4 = cpucom_body_status_get_field(acStack_28,0x2b);
+      uVar5 = cpucom_body_status_get_field(acStack_28,0xb);
+      iVar6 = cpucom_body_status_get_field(acStack_28,3);
+      iVar7 = cpucom_body_status_get_field(acStack_28,0x29);
+      iVar8 = cpucom_body_status_has_field(acStack_28,0x2a);
       if (iVar8 == 0) {
         uVar5 = uVar5 & 0xff;
       }
@@ -68,7 +68,7 @@ void process_mode_setting_updates(int param_1,int param_2)
         puVar10[4] = 1;
       }
     }
-    cls_105a6d8c_delete(acStack_28,2);
+    cpucom_body_status_delete(acStack_28,2);
   }
   else {
     _cfg_c.bStack_b = 0;

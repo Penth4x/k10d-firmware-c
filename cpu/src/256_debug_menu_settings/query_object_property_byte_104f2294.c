@@ -7,7 +7,7 @@
  * summary:
  *   Allocates a stack-based instance of cls_105a6d8c. Calls cpucom_status_get_pkt_b with a
  *   pointer from param_1+8 and the new object. Invokes virtual slot 2
- *   (extract_field_from_struct_1045ff0e) with argument 0x1b to retrieve a value. Passes
+ *   (cpucom_body_status_get_field) with argument 0x1b to retrieve a value. Passes
  *   this value (masked to 8 bits) to map_mode_code_to_index_1045b5a6 along with the result
  *   of get_or_init_heap_block. Cleans up the temporary object and returns the final result.
  * @end */
@@ -23,11 +23,11 @@ uint32_t query_object_property_byte_104f2294(int param_1)
   uint32_t uVar2;
   cls_105a6d8c acStack_24 [7];
   
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  uVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x1b);
+  uVar1 = cpucom_body_status_get_field(acStack_24,0x1b);
   uVar2 = get_or_init_heap_block();
   uVar2 = map_mode_code_to_index_1045b5a6(uVar2,uVar1 & 0xff);
-  cls_105a6d8c_delete(acStack_24,2);
+  cpucom_body_status_delete(acStack_24,2);
   return uVar2;
 }

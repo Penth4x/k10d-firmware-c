@@ -6,7 +6,7 @@
  * summary:
  *   If param_3 is less than 1, returns 0x83. Otherwise, instantiates a temporary
  *   cls_105a6d8c object, calls cpucom_status_get_pkt_b with a field from param_1, and
- *   retrieves two values via virtual slot 2 (extract_field_from_struct_1045ff0e) with
+ *   retrieves two values via virtual slot 2 (cpucom_body_status_get_field) with
  *   indices 0x2b and 3. It calls find_exposure_value_index with these values and
  *   param_2/param_3 to produce a result. It then calculates an index based on the first
  *   retrieved value (clamped to 0x68 if <1, otherwise (val-1)*0x80 + 0x178) and calls
@@ -30,11 +30,11 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
     uVar2 = 0x83;
   }
   else {
-    cls_105a6d8c_new(acStack_24);
+    cpucom_body_status_new(acStack_24);
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-    iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
+    iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
     uVar2 = get_or_init_heap_block();
-    uVar3 = extract_field_from_struct_1045ff0e(acStack_24,3);
+    uVar3 = cpucom_body_status_get_field(acStack_24,3);
     uVar3 = find_exposure_value_index(uVar2,param_2,(int)(short)param_3,uVar3 & 0xff);
     if (iVar1 < 1) {
       iVar1 = 0x68;
@@ -43,7 +43,7 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
       iVar1 = (iVar1 + -1) * 0x80 + 0x178;
     }
     setting_set(*(int *)(param_1 + 0x14),iVar1,uVar3);
-    cls_105a6d8c_delete(acStack_24,2);
+    cpucom_body_status_delete(acStack_24,2);
     uVar2 = 0;
   }
   return uVar2;

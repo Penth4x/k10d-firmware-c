@@ -52,8 +52,8 @@ ScreenManager *screen_mgr_new(ScreenManager *self)
     cls_105a8a1c_new((cls_105a8a1c *)self->key_record);
     self->cpucom_ctx = NULL;
     get_lens_fw_update_status((char *)self->sub_bc, 2, 0x10, (vec_ctor_fn)cls_105a705c_new);
-    get_lens_fw_update_status((char *)self->sub_dc, 2, 0x1c, (vec_ctor_fn)cls_105a6d8c_new);
-    get_lens_fw_update_status((char *)self->sub_114, 2, 0x4c, (vec_ctor_fn)cls_105a6cfc_new);
+    get_lens_fw_update_status((char *)self->sub_dc, 2, 0x1c, (vec_ctor_fn)cpucom_body_status_new);
+    get_lens_fw_update_status((char *)self->sub_114, 2, 0x4c, (vec_ctor_fn)cpucom_lens_info_new);
     cls_105a2be0_new((cls_105a2be0 *)self->lock_sem);
     cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
     /* Initialize 15 segment bytes x 4 arrays */
@@ -90,10 +90,10 @@ void screen_mgr_delete(ScreenManager *self, uint flags)
     cls_105a2be0_delete((cls_105a2be0 *)self->lock_sem, 2);
     *uptr1 = 0;
     uptr1[1] = 0;
-    lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_114, 0x2, 0x4c, (void *)cls_105a6cfc_delete, 0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_114, 0x2, 0x4c, (void *)cpucom_lens_info_delete, 0);
     *uptr1 = 0;
     uptr1[1] = 0;
-    lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_dc, 0x2, 0x1c, (void *)cls_105a6d8c_delete, 0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_dc, 0x2, 0x1c, (void *)cpucom_body_status_delete, 0);
     *uptr1 = 0;
     uptr1[1] = 0;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_bc, 0x2, 0x10, (void *)cls_105a705c_delete, 0);

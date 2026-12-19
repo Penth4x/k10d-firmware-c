@@ -31,9 +31,9 @@ void write_exposure_settings_from_object(int param_1,int param_2)
   cls_105a6d8c acStack_64 [7];
   cls_105a8a1c acStack_48 [16];
   
-  cls_105a6d8c_new(acStack_64);
+  cpucom_body_status_new(acStack_64);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_64);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_64,0x2b);
+  iVar1 = cpucom_body_status_get_field(acStack_64,0x2b);
   if (iVar1 < 1) {
     cls_105a8a1c_new(acStack_48);
     iVar2 = 0;
@@ -47,17 +47,17 @@ void write_exposure_settings_from_object(int param_1,int param_2)
     iVar2 = (iVar1 + -1) * 0x80;
   }
   uStack_68 = (uint)(iVar1 >= 1);
-  uVar4 = extract_field_from_struct_1045ff0e(acStack_64,0x31);
+  uVar4 = cpucom_body_status_get_field(acStack_64,0x31);
   iVar1 = uStack_68 * 4;
   setting_set(param_2,*(int *)(iVar1 + 0x105b906c/*ROM*/) + iVar2,uVar4 & 0xff);
-  uVar4 = extract_field_from_struct_1045ff0e(acStack_64,0xf);
+  uVar4 = cpucom_body_status_get_field(acStack_64,0xf);
   setting_set(param_2,*(int *)(iVar1 + 0x105b9074/*ROM*/) + iVar2,uVar4 & 0xff);
-  uVar4 = extract_field_from_struct_1045ff0e(acStack_64,0x11);
+  uVar4 = cpucom_body_status_get_field(acStack_64,0x11);
   setting_set(param_2,*(int *)(iVar1 + 0x105b907c/*ROM*/) + iVar2,uVar4 & 0xff);
-  uVar4 = extract_field_from_struct_1045ff0e(acStack_64,0x12);
+  uVar4 = cpucom_body_status_get_field(acStack_64,0x12);
   setting_set(param_2,*(int *)(iVar1 + 0x105b9084/*ROM*/) + iVar2,uVar4 & 0xff);
-  uVar4 = extract_field_from_struct_1045ff0e(acStack_64,0x30);
+  uVar4 = cpucom_body_status_get_field(acStack_64,0x30);
   setting_set(param_2,*(int *)(iVar1 + 0x105b908c/*ROM*/) + iVar2,uVar4 & 0xff);
-  cls_105a6d8c_delete(acStack_64,2);
+  cpucom_body_status_delete(acStack_64,2);
   return;
 }

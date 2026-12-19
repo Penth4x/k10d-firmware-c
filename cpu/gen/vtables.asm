@@ -4370,49 +4370,49 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6cfc_delete
+	.DATA.L	_cpucom_lens_info_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_field_from_struct_1045fc62
+	.DATA.L	_cpucom_lens_info_get_field
 	.SECTION	VT_105a6d44, CONST, LOCATE=0x105a6d44
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6d44_delete
+	.DATA.L	_cpucom_ae_ram_dump_delete
 	.SECTION	VT_105a6d8c, CONST, LOCATE=0x105a6d8c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6d8c_delete
+	.DATA.L	_cpucom_body_status_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_field_from_struct_1045ff0e
+	.DATA.L	_cpucom_body_status_get_field
 	.DATA.L	0x00000000
-	.DATA.L	_check_field_bit_or_string
+	.DATA.L	_cpucom_body_status_has_field
 	.SECTION	VT_105a6dd4, CONST, LOCATE=0x105a6dd4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6dd4_delete
+	.DATA.L	_cpucom_strobe_pre_ach_delete
 	.SECTION	VT_105a6e1c, CONST, LOCATE=0x105a6e1c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6e1c_delete
+	.DATA.L	_cpucom_strobe_pre_bch_delete
 	.SECTION	VT_105a6e64, CONST, LOCATE=0x105a6e64
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6e64_delete
+	.DATA.L	_cpucom_release_count_delete
 	.DATA.L	0x00000000
-	.DATA.L	_read_four_bytes_from_object
+	.DATA.L	_cpucom_release_count_get_field
 	.SECTION	VT_105a6eac, CONST, LOCATE=0x105a6eac
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6eac_delete
+	.DATA.L	_cpucom_status_at_pkt_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_field_by_index_10460366
+	.DATA.L	_cpucom_status_at_pkt_get_field
 	.DATA.L	0x00000000
-	.DATA.L	_test_field_bit_or_nonzero
+	.DATA.L	_cpucom_status_at_pkt_has_field
 	.SECTION	VT_105a6ef4, CONST, LOCATE=0x105a6ef4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

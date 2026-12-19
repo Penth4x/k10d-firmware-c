@@ -6,7 +6,7 @@
  *   class query.
  * summary:
  *   Creates a temporary cls_105a6d8c object, initializes it from param_1+8, and calls
- *   virtual slot 2 (extract_field_from_struct_1045ff0e) with argument 0x2b to obtain an
+ *   virtual slot 2 (cpucom_body_status_get_field) with argument 0x2b to obtain an
  *   index. If the index is <1, it writes param_2&0xff to setting slot 0xd and, for specific
  *   param_2 values (4-6 or 0xc-0xe), also writes to slot 0xe or 0x10. If the index is >=1,
  *   it computes a base offset (index-1)*0x80 + 0x135 and writes to that slot and a nearby
@@ -25,9 +25,9 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
   uint uVar2;
   cls_105a6d8c acStack_24 [7];
   
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
+  iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
   uVar2 = param_2 & 0xff;
   if (iVar1 < 1) {
     setting_set(*(int *)(param_1 + 0x14),0xd,uVar2);
@@ -52,6 +52,6 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
   }
   setting_set(*(int *)(param_1 + 0x14),iVar1,uVar2);
 LAB_104d3d10:
-  cls_105a6d8c_delete(acStack_24,2);
+  cpucom_body_status_delete(acStack_24,2);
   return 0;
 }

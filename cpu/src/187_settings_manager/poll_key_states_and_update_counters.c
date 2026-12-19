@@ -397,22 +397,22 @@ LAB_1048ad20:
       *(uint32_t *)(param_1 + 0x108) = 0;
     }
   }
-  cls_105a6cfc_new(acStack_54);
+  cpucom_lens_info_new(acStack_54);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x4c)),acStack_54);
   bVar1 = *(byte *)(param_1 + 0x11c);
-  uVar4 = extract_field_from_struct_1045fc62(acStack_54,9);
+  uVar4 = cpucom_lens_info_get_field(acStack_54,9);
   if (bVar1 == uVar4) {
     *(uint8_t *)(param_1 + 0x11e) = 0;
   }
   else {
     *(uint8_t *)(param_1 + 0x11e) = 1;
-    iVar2 = extract_field_from_struct_1045fc62(acStack_54,9);
+    iVar2 = cpucom_lens_info_get_field(acStack_54,9);
     *(char *)(param_1 + 0x11c) = (char)iVar2;
   }
   empty_stub_function_103b76f0(0);
   register_visible_ui_items(param_1,param_2,*(char *)(param_1 + 0x11d) == '\0',(char *)__frv_reg_unset(7));
   empty_noop_stub_103b76f2(0);
   *(uint8_t *)(param_1 + 0x11d) = 1;
-  cls_105a6cfc_delete(acStack_54,2);
+  cpucom_lens_info_delete(acStack_54,2);
   return;
 }

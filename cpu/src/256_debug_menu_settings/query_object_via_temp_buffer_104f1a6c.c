@@ -6,9 +6,9 @@
  *   field from param_1, then calls virtual slot 2 on the temp object and returns the
  *   result.
  * summary:
- *   Allocates a stack-local cls_105a6d8c instance via cls_105a6d8c_new. Calls
+ *   Allocates a stack-local cls_105a6d8c instance via cpucom_body_status_new. Calls
  *   cpucom_status_get_pkt_b with the value at param_1+8 and the new object as arguments.
- *   Then invokes virtual method slot 2 (extract_field_from_struct_1045ff0e) on the
+ *   Then invokes virtual method slot 2 (cpucom_body_status_get_field) on the
  *   temporary object with argument 9, capturing the return value. Finally deletes the
  *   temporary object and returns the captured value. The role of cpucom_status_get_pkt_b
  *   and the meaning of the constant 9 are unknown.
@@ -24,9 +24,9 @@ int query_object_via_temp_buffer_104f1a6c(int param_1)
   int iVar1;
   cls_105a6d8c acStack_24 [7];
   
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_24,9);
-  cls_105a6d8c_delete(acStack_24,2);
+  iVar1 = cpucom_body_status_get_field(acStack_24,9);
+  cpucom_body_status_delete(acStack_24,2);
   return iVar1;
 }

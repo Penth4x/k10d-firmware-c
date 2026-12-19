@@ -57,16 +57,16 @@ uint32_t dispatch_sensor_readout_mode(int param_1,uint32_t param_2,int param_3)
   case 0:
     set_struct_field_at_offset_4(param_3,0x45);
     puVar4 = &frame_.obj_f0;
-    cls_105a6cfc_new(puVar4);
+    cpucom_lens_info_new(puVar4);
     cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar4);
     uVar6 = 0;
     iVar3 = 0x16;
     do {
-      bVar8 = read_byte_and_mask_1045fd04(&frame_.obj_f0,uVar6 & 0xff,0xff);
+      bVar8 = cpucom_lens_info_mask_byte(&frame_.obj_f0,uVar6 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6);
-      bVar8 = read_byte_and_mask_1045fd04(&frame_.obj_f0,uVar6 + 1 & 0xff,0xff);
+      bVar8 = cpucom_lens_info_mask_byte(&frame_.obj_f0,uVar6 + 1 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 1);
-      bVar8 = read_byte_and_mask_1045fd04(&frame_.obj_f0,uVar6 + 2 & 0xff,0xff);
+      bVar8 = cpucom_lens_info_mask_byte(&frame_.obj_f0,uVar6 + 2 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 2);
       iVar3 = iVar3 + -1;
       uVar6 = uVar6 + 3;
@@ -75,22 +75,22 @@ uint32_t dispatch_sensor_readout_mode(int param_1,uint32_t param_2,int param_3)
   case 1:
     set_struct_field_at_offset_4(param_3,0x45);
     puVar4 = &frame_.obj_a4;
-    cls_105a6cfc_new(puVar4);
+    cpucom_lens_info_new(puVar4);
     call_virtual_slot_and_forward_result_104633ec((int *)(*(uint32_t *)(param_1 + 0x10)),(int *)(puVar4));
     uVar6 = 0;
     iVar3 = 0x16;
     do {
-      bVar8 = read_byte_and_mask_1045fd04(&frame_.obj_a4,uVar6 & 0xff,0xff);
+      bVar8 = cpucom_lens_info_mask_byte(&frame_.obj_a4,uVar6 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6);
-      bVar8 = read_byte_and_mask_1045fd04(&frame_.obj_a4,uVar6 + 1 & 0xff,0xff);
+      bVar8 = cpucom_lens_info_mask_byte(&frame_.obj_a4,uVar6 + 1 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 1);
-      bVar8 = read_byte_and_mask_1045fd04(&frame_.obj_a4,uVar6 + 2 & 0xff,0xff);
+      bVar8 = cpucom_lens_info_mask_byte(&frame_.obj_a4,uVar6 + 2 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 2);
       iVar3 = iVar3 + -1;
       uVar6 = uVar6 + 3;
     } while (-1 < iVar3);
 LAB_10429ebe:
-    cls_105a6cfc_delete(puVar4,2);
+    cpucom_lens_info_delete(puVar4,2);
     return 0;
   case 2:
     set_struct_field_at_offset_4(param_3,0x1b);

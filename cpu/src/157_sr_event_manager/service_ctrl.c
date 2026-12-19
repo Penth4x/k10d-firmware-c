@@ -1385,13 +1385,13 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   release_context_two_fields(rel_ctx);
   release_three_sub_objects((uint32_t)rel_ctx);
   configure_object_subsystem((int)(uintptr_t)self,0);
-  cls_105a6eac_new(&cfg);
+  cpucom_status_at_pkt_new(&cfg);
 
   /* Wait for initial state */
   if (self->cancel_flag == '\0') {
     do {
       cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg),&cfg);
-      if (test_field_bit_or_nonzero(&cfg,4) != 0) break;
+      if (cpucom_status_at_pkt_has_field(&cfg,4) != 0) break;
       check_kernel_call_success_10459fea(0xa);
     } while (self->cancel_flag == '\0');
   }
@@ -1465,7 +1465,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
 
   self->cancel_flag = 0;
   svc_display_mgr_post_event(self,0);
-  cls_105a6eac_delete(&cfg,2);
+  cpucom_status_at_pkt_delete(&cfg,2);
 }
 
 /* @k10d svc_set_cancel_flag @ 0x1046fd04
@@ -2108,16 +2108,16 @@ uint32_t svc_lens_fw_poll_ready_and_init(ServiceCtrl *self)
   svc_diag_ctrl_enter_service_mode(self);
   attempt = 0;
   do {
-    cls_105a6eac_new(&status);
+    cpucom_status_at_pkt_new(&status);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg), &status);
-    ready = test_field_bit_or_nonzero(&status, 8);
+    ready = cpucom_status_at_pkt_has_field(&status, 8);
     if (ready != 0) {
-      cls_105a6eac_delete(&status, 2);
+      cpucom_status_at_pkt_delete(&status, 2);
       found = true;
       break;
     }
     check_kernel_call_success_10459fea(0x10);
-    cls_105a6eac_delete(&status, 2);
+    cpucom_status_at_pkt_delete(&status, 2);
     attempt = attempt + 1;
   } while (attempt < 0x40);
   result = 0;

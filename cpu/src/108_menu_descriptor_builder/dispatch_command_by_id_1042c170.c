@@ -207,7 +207,7 @@ joined_r0x1042c538:
   case 0xb:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_44;
-    cls_105a6eac_new(puVar8);
+    cpucom_status_at_pkt_new(puVar8);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar8);
     iVar6 = 0x15;
     goto LAB_1042c67e;
@@ -221,7 +221,7 @@ joined_r0x1042c538:
   case 0xd:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_3c;
-    cls_105a6eac_new(puVar8);
+    cpucom_status_at_pkt_new(puVar8);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar8);
     iVar6 = 0x11;
     goto LAB_1042c67e;
@@ -235,7 +235,7 @@ joined_r0x1042c538:
   case 0xf:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_34;
-    cls_105a6eac_new(puVar8);
+    cpucom_status_at_pkt_new(puVar8);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar8);
     iVar6 = 0x17;
     goto LAB_1042c67e;
@@ -312,7 +312,7 @@ joined_r0x1042c538:
   case 0x19:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_2c;
-    cls_105a6eac_new(puVar8);
+    cpucom_status_at_pkt_new(puVar8);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar8);
     iVar6 = 0x18;
     goto LAB_1042c67e;
@@ -326,7 +326,7 @@ joined_r0x1042c538:
   case 0x1b:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_24;
-    cls_105a6eac_new(puVar8);
+    cpucom_status_at_pkt_new(puVar8);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar8);
     iVar6 = 0x19;
     goto LAB_1042c67e;
@@ -340,14 +340,14 @@ joined_r0x1042c538:
   case 0x1d:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_1c;
-    cls_105a6eac_new(puVar8);
+    cpucom_status_at_pkt_new(puVar8);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar8);
     iVar6 = 0x1a;
 LAB_1042c67e:
-    iVar6 = extract_field_by_index_10460366(puVar8,iVar6);
+    iVar6 = cpucom_status_at_pkt_get_field(puVar8,iVar6);
     write_word_to_struct_array(param_3,iVar6,0);
 LAB_1042d008:
-    cls_105a6eac_delete(puVar8,2);
+    cpucom_status_at_pkt_delete(puVar8,2);
     iStack_100 = 0;
     break;
   case 0x1e:
@@ -482,9 +482,9 @@ LAB_1042ccc6:
   case 0x27:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_14.obj;
-    cls_105a6eac_new(puVar8);
+    cpucom_status_at_pkt_new(puVar8);
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar8);
-    iVar6 = extract_field_by_index_10460366(puVar8,8);
+    iVar6 = cpucom_status_at_pkt_get_field(puVar8,8);
     write_word_to_struct_array(param_3,iVar6,0);
     goto LAB_1042d008;
   case 0x28:

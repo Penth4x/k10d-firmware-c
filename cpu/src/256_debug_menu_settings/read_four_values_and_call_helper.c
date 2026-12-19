@@ -6,7 +6,7 @@
  * summary:
  *   The function creates a temporary cls_105a6cfc object, initializes it with a value from
  *   param_1+8, and then reads four specific fields (at offsets 0x14, 0x36, 1, and 8) using
- *   the virtual method extract_field_from_struct_1045fc62. It then calls
+ *   the virtual method cpucom_lens_info_get_field. It then calls
  *   compute_exposure_value_from_table with these four values (truncated to bytes/shorts)
  *   and a value from get_or_init_heap_block, returning the result. The temporary object is
  *   deleted before returning.
@@ -30,15 +30,15 @@ int read_four_values_and_call_helper(int param_1)
   
   
   puVar6_h = (uint16_t *)auStack_6c;
-  cls_105a6cfc_new(acStack_54);
+  cpucom_lens_info_new(acStack_54);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_54);
-  uVar1 = extract_field_from_struct_1045fc62(acStack_54,0x14);
-  uVar2 = extract_field_from_struct_1045fc62(acStack_54,0x36);
-  uVar3 = extract_field_from_struct_1045fc62(acStack_54,1);
-  iVar4 = extract_field_from_struct_1045fc62(acStack_54,8);
+  uVar1 = cpucom_lens_info_get_field(acStack_54,0x14);
+  uVar2 = cpucom_lens_info_get_field(acStack_54,0x36);
+  uVar3 = cpucom_lens_info_get_field(acStack_54,1);
+  iVar4 = cpucom_lens_info_get_field(acStack_54,8);
   uVar5 = get_or_init_heap_block();
   ((int16_t *)puVar6_h)[1] = (short)iVar4;
   iVar4 = compute_exposure_value_from_table(uVar5,uVar1 & 0xff,uVar2 & 0xff,uVar3 & 0xff,((int16_t *)puVar6_h)[1]);
-  cls_105a6cfc_delete(acStack_54,2);
+  cpucom_lens_info_delete(acStack_54,2);
   return iVar4;
 }

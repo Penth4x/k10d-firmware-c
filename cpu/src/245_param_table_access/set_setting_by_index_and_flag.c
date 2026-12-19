@@ -7,7 +7,7 @@
  * summary:
  *   Creates a temporary cls_105a6d8c object and populates it via cpucom_status_get_pkt_b
  *   using a pointer from param_1. It queries the object's size/count via virtual slot 2
- *   (extract_field_from_struct_1045ff0e) and selects a base index (0x2b/0x2e/0x31 or
+ *   (cpucom_body_status_get_field) and selects a base index (0x2b/0x2e/0x31 or
  *   0x153/0x156/0x159) based on param_2 and whether the count is less than 1. If the count
  *   is >= 1, it adjusts the index by (count-1)*0x80. Finally, it calls setting_set with the
  *   computed index and a value derived from get_or_init_heap_block and param_3, then cleans
@@ -28,9 +28,9 @@ int set_setting_by_index_and_flag(int param_1,int param_2,uint16_t param_3)
   cls_105a6d8c acStack_24 [7];
   
   iVar4 = 0;
-  cls_105a6d8c_new(acStack_24);
+  cpucom_body_status_new(acStack_24);
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
+  iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
   iVar3 = 0;
   if (iVar1 < 1) {
     if (param_2 == 0) {
@@ -71,6 +71,6 @@ LAB_104d46b0:
     setting_set(iVar1,iVar3,uVar2);
   }
 LAB_104d46dc:
-  cls_105a6d8c_delete(acStack_24,2);
+  cpucom_body_status_delete(acStack_24,2);
   return iVar4;
 }

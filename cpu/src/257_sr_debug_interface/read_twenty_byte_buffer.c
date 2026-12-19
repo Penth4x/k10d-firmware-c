@@ -6,7 +6,7 @@
  * summary:
  *   The function calls cpucom_status_request_pkt with a length of 10 (likely 20
  *   bytes) to perform a read operation. If successful, it initializes a temporary object
- *   via cls_105a6d44_new, calls cpucom_status_get_pkt_j, and then extracts 20
+ *   via cpucom_ae_ram_dump_new, calls cpucom_status_get_pkt_j, and then extracts 20
  *   individual bytes (indices 0-19) from the temporary object using a helper at 0x1045fe1e,
  *   storing them sequentially into param_2. It finally cleans up the temporary object.
  * @end */
@@ -30,41 +30,41 @@ int read_twenty_byte_buffer(int param_1,uint8_t *param_2)
   if (iVar1 != 0) {
     eventflag_wai_flg((uint32_t *)(param_1 + 0x28),4,&uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);
-    cls_105a6d44_new(acStack_20);
+    cpucom_ae_ram_dump_new(acStack_20);
     cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_20);
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0));
     *param_2 = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(1));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(1));
     param_2[1] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(2));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(2));
     param_2[2] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(3));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(3));
     param_2[3] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(4));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(4));
     param_2[4] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(5));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(5));
     param_2[5] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(6));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(6));
     param_2[6] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(7));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(7));
     param_2[7] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(8));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(8));
     param_2[8] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(9));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(9));
     param_2[9] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(10));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(10));
     param_2[10] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0xb));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xb));
     param_2[0xb] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0xc));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xc));
     param_2[0xc] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0xd));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xd));
     param_2[0xd] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0xe));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xe));
     param_2[0xe] = uVar2;
-    uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0xf));
+    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xf));
     param_2[0xf] = uVar2;
-    cls_105a6d44_delete(acStack_20,2);
+    cpucom_ae_ram_dump_delete(acStack_20,2);
   }
   return iVar1;
 }
