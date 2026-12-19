@@ -14,12 +14,12 @@ uint32_t read_two_values_from_object_1042b964(int param_1,int *param_2)
   cls_105a6b04 acStack_18 [4];
   
   get_or_init_heap_block();
-  cls_105a6b04_new(acStack_18);
+  cpucom_af_info_new(acStack_18);
   cpucom_status_get_pkt_d((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
-  iVar1 = extract_field_from_param_table(acStack_18,0);
+  iVar1 = cpucom_af_info_get_field(acStack_18,0);
   *param_2 = iVar1;
-  iVar1 = extract_field_from_param_table(acStack_18,3);
+  iVar1 = cpucom_af_info_get_field(acStack_18,3);
   param_2[1] = iVar1;
-  cls_105a6b04_delete(acStack_18,2);
+  cpucom_af_info_delete(acStack_18,2);
   return 2;
 }

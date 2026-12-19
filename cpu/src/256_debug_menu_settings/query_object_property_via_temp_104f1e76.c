@@ -8,7 +8,7 @@
  *   The function allocates a stack-based object of class cls_105a6abc. It calls
  *   cpucom_status_get_pkt_c with the value at param_1+8 and the new object, likely
  *   initializing or linking them. It then invokes virtual slot 2
- *   (extract_bitfield_from_byte_array) on the temporary object with an argument of 5,
+ *   (cpucom_ae_info_get_field) on the temporary object with an argument of 5,
  *   cleans up the object, and returns the result masked to 8 bits.
  * @end */
 #include "frv_intrinsics.h"
@@ -22,9 +22,9 @@ uint query_object_property_via_temp_104f1e76(int param_1)
   uint uVar1;
   cls_105a6abc acStack_1c [5];
   
-  cls_105a6abc_new(acStack_1c);
+  cpucom_ae_info_new(acStack_1c);
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_1c);
-  uVar1 = extract_bitfield_from_byte_array(acStack_1c,5);
-  cls_105a6abc_delete(acStack_1c,2);
+  uVar1 = cpucom_ae_info_get_field(acStack_1c,5);
+  cpucom_ae_info_delete(acStack_1c,2);
   return uVar1 & 0xff;
 }

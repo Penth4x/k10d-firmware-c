@@ -55,16 +55,16 @@ void populate_exposure_params_and_log(int param_1)
   *(uint8_t *)(*(int *)(param_1 + 0x7e4) + 0x5d) = *(uint8_t *)(param_1 + 0x29);
   iVar25 = *(int *)(param_1 + 0x7e4);
   iVar24 = param_1 + 0x164;
-  uVar14 = get_TVD((void*)(iVar24));
+  uVar14 = cpucom_ae_get_tvd((void*)(iVar24));
   *(uint16_t *)(iVar25 + 0x10) = uVar14;
   iVar25 = *(int *)(param_1 + 0x7e4);
-  uVar14 = get_SVD((void*)(iVar24));
+  uVar14 = cpucom_ae_get_svd((void*)(iVar24));
   *(uint16_t *)(iVar25 + 0x12) = uVar14;
   iVar25 = *(int *)(param_1 + 0x7e4);
-  uVar14 = get_TVD((void*)(iVar24));
+  uVar14 = cpucom_ae_get_tvd((void*)(iVar24));
   *(uint16_t *)(iVar25 + 0x14) = uVar14;
   iVar25 = *(int *)(param_1 + 0x7e4);
-  uVar14 = get_SVD((void*)(iVar24));
+  uVar14 = cpucom_ae_get_svd((void*)(iVar24));
   *(uint16_t *)(iVar25 + 0x16) = uVar14;
   iVar25 = *(int *)(param_1 + 0x7e4);
   uVar15 = *(ushort *)(param_1 + 0x116);
@@ -84,7 +84,7 @@ void populate_exposure_params_and_log(int param_1)
   *(uint16_t *)(iVar25 + 0x3e) = uVar4;
   iVar23 = param_1 + 0x880;
   *(int *)(*(int *)(param_1 + 0x7e4) + 0xf4) = iVar23;
-  uVar14 = get_SVD((void*)(iVar24));
+  uVar14 = cpucom_ae_get_svd((void*)(iVar24));
   *(uint16_t *)(*(int *)(param_1 + 0x7e4) + 0x12) = uVar14;
   *(uint16_t *)(*(int *)(param_1 + 0x7e4) + 0x16) = uVar14;
   auStack_10[0] = 0x20002000;
@@ -107,7 +107,7 @@ void populate_exposure_params_and_log(int param_1)
   iVar25 = return_sram_address_104357ec();
   uVar14 = read_offset_10_field(iVar25);
   auStack_10[1] = CONCAT22(((uint16_t)((uint64_t)(auStack_10[1]) >> 16)),uVar14);
-  iVar25 = get_SVD((void*)(iVar24));
+  iVar25 = cpucom_ae_get_svd((void*)(iVar24));
   uVar8 = *(uint *)(DAT_105d5698/*ROM*/ + iVar25 * 4);
   iVar25 = param_1 + 0x2ac;
   uVar17 = settings_getter(iVar25,0x51);
@@ -116,7 +116,7 @@ void populate_exposure_params_and_log(int param_1)
     uVar17 = 2;
   }
   puVar9 = *(uint **)(param_1 + 0x838);
-  uVar18 = get_AVD((void*)(iVar24));
+  uVar18 = cpucom_ae_get_avd((void*)(iVar24));
   uVar19 = settings_getter(iVar25,0xd);
   uVar20 = settings_getter(iVar25,0x2b);
   uVar21 = settings_getter(iVar25,0x2e);

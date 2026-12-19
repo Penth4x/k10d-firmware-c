@@ -6,7 +6,7 @@
  * summary:
  *   The function decrements a counter at param_1+0x84 and writes the value 8 to the head of
  *   a struct at param_1+0x7f0. It calls get_or_init_sram_buffer_1052c5b8 to get a base
- *   pointer and get_SVD to get an index, using them to conditionally load two 16-bit values
+ *   pointer and cpucom_ae_get_svd to get an index, using them to conditionally load two 16-bit values
  *   into offsets 0x34 and 0x36 of the target struct. The remaining fields of the struct are
  *   populated with values copied from various offsets in param_1 and constants (0x10, 6,
  *   0x80).
@@ -33,7 +33,7 @@ void populate_struct_from_params_and_table(int param_1)
   iVar1 = get_or_init_sram_buffer_1052c5b8();
   iVar4 = *(int *)(iVar1 + 0xa4);
   iVar3 = *(int *)(iVar1 + 0xa8);
-  iVar1 = get_SVD((int *)(param_1 + 0x164));
+  iVar1 = cpucom_ae_get_svd((int *)(param_1 + 0x164));
   if (iVar1 < 0x51) {
     *(uint16_t *)(*(int *)(param_1 + 0x7f0) + 0x34) = *(uint16_t *)(iVar4 + iVar1 * 2);
     *(uint16_t *)(*(int *)(param_1 + 0x7f0) + 0x36) = *(uint16_t *)(iVar3 + iVar1 * 2);

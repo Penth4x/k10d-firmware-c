@@ -4314,58 +4314,58 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6abc_delete
+	.DATA.L	_cpucom_ae_info_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_bitfield_from_byte_array
+	.DATA.L	_cpucom_ae_info_get_field
 	.DATA.L	0x00000000
-	.DATA.L	_test_flag_bit_in_table
+	.DATA.L	_cpucom_ae_info_has_field
 	.SECTION	VT_105a6b04, CONST, LOCATE=0x105a6b04
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6b04_delete
+	.DATA.L	_cpucom_af_info_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_field_from_param_table
+	.DATA.L	_cpucom_af_info_get_field
 	.SECTION	VT_105a6b4c, CONST, LOCATE=0x105a6b4c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6b4c_delete
+	.DATA.L	_cpucom_pint_shift_pkt_delete
 	.DATA.L	0x00000000
-	.DATA.L	_read_two_byte_field
+	.DATA.L	_cpucom_pint_shift_pkt_get_field
 	.SECTION	VT_105a6b94, CONST, LOCATE=0x105a6b94
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6b94_delete
+	.DATA.L	_cpucom_pkt_t_delete
 	.DATA.L	0x00000000
-	.DATA.L	_read_two_byte_value_at_offset_1045f6ea
+	.DATA.L	_cpucom_pkt_t_get_field
 	.SECTION	VT_105a6bdc, CONST, LOCATE=0x105a6bdc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6bdc_delete
+	.DATA.L	_cpucom_pkt_m_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_two_bytes_1045f80c
+	.DATA.L	_cpucom_pkt_m_get_field
 	.SECTION	VT_105a6c24, CONST, LOCATE=0x105a6c24
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6c24_delete
+	.DATA.L	_cpucom_eeprom_dump_pkt_delete
 	.DATA.L	0x00000000
-	.DATA.L	_read_two_byte_value_at_offset_1045f92e
+	.DATA.L	_cpucom_eeprom_dump_pkt_get_field
 	.SECTION	VT_105a6c6c, CONST, LOCATE=0x105a6c6c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6c6c_delete
+	.DATA.L	_cpucom_ram_dump_pkt_delete
 	.SECTION	VT_105a6cb4, CONST, LOCATE=0x105a6cb4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6cb4_delete
+	.DATA.L	_cpucom_af_pint_pkt_delete
 	.DATA.L	0x00000000
-	.DATA.L	_read_pair_from_object
+	.DATA.L	_cpucom_af_pint_pkt_get_field
 	.SECTION	VT_105a6cfc, CONST, LOCATE=0x105a6cfc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

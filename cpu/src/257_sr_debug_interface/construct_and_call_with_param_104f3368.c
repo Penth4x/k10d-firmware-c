@@ -5,10 +5,10 @@
  *   Constructs a temporary object, initializes it from param_1, calls a function with it
  *   and param_2, then destroys it.
  * summary:
- *   The function allocates a stack-based object using cls_105a6abc_new. It passes the
+ *   The function allocates a stack-based object using cpucom_ae_info_new. It passes the
  *   object and a value from param_1+8 to cpucom_status_get_pkt_c, likely for
  *   initialization. It then calls an unknown function at 0x1045f2da with the object and
- *   param_2. Finally, it cleans up the object with cls_105a6abc_delete. The specific camera
+ *   param_2. Finally, it cleans up the object with cpucom_ae_info_delete. The specific camera
  *   subsystem is not identifiable from the provided callees.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,9 +21,9 @@ void construct_and_call_with_param_104f3368(int param_1,void *param_2)
 {
   cls_105a6abc acStack_1c [5];
   
-  cls_105a6abc_new(acStack_1c);
+  cpucom_ae_info_new(acStack_1c);
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_1c);
-  FUN_1045f2da((int)(acStack_1c), (int)(param_2));
-  cls_105a6abc_delete(acStack_1c,2);
+  cpucom_ae_info_copy_out((int)(acStack_1c), (int)(param_2));
+  cpucom_ae_info_delete(acStack_1c,2);
   return;
 }

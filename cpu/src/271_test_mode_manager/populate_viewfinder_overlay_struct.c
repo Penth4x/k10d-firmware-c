@@ -10,7 +10,7 @@
  *   It calculates a value from *(param_1+0x838)+0x54 and writes it to offsets 0x68-0x6e of
  *   the sub-structure. It calls get_sysparam_store_instance and get_sysparam_store_byte,
  *   and if the result is zero, it clears offsets 0x58-0x5e. It then calls
- *   get_or_init_sram_buffer_1052c5b8 and get_SVD, and invokes a function at 0x1052c5ea with
+ *   get_or_init_sram_buffer_1052c5b8 and cpucom_ae_get_svd, and invokes a function at 0x1052c5ea with
  *   the values from param_1+0x11c-0x122 (zeroed if param_1+0x29 is non-zero). The results
  *   are negated (two's complement) and written to offsets 0x58-0x5e of the sub-structure.
  *   The offsets 0x58-0x5e likely represent EV or exposure compensation values given the
@@ -88,7 +88,7 @@ void populate_viewfinder_overlay_struct(int param_1,int param_2)
     _cfg_10.sStack_a = 0;
   }
   uVar2 = get_or_init_sram_buffer_1052c5b8();
-  (void)get_SVD((int *)(param_1 + 0x164));
+  (void)cpucom_ae_get_svd((int *)(param_1 + 0x164));
   empty_stub_1052c5ea((uint32_t)(uVar2), (uint32_t)(&_cfg_10.sStack_10), (uint32_t)(&_cfg_10.sStack_e), (uint32_t)(&_cfg_10.sStack_c));
   *(ushort *)(*(int *)(param_1 + 0x82c) + 0x58) = _cfg_10.sStack_10 - 1U ^ 0xffff;
   *(ushort *)(*(int *)(param_1 + 0x82c) + 0x5a) = _cfg_10.sStack_e - 1U ^ 0xffff;

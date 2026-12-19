@@ -8474,101 +8474,101 @@
 	.SECTION	FP_105a6ab8, CONST, LOCATE=0x105a6ab8
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a6ae0, CONST, LOCATE=0x105a6ae0
-	.DATA.L	_FUN_1045f2da
+	.DATA.L	_cpucom_ae_info_copy_out
 	.SECTION	FP_105a6ae8, CONST, LOCATE=0x105a6ae8
-	.DATA.L	_FUN_1045f2e8
+	.DATA.L	_cpucom_ae_info_data_ptr
 	.SECTION	FP_105a6af0, CONST, LOCATE=0x105a6af0
-	.DATA.L	_read_byte_and_mask_1045f2ec
+	.DATA.L	_cpucom_ae_info_mask_byte
 	.SECTION	FP_105a6af8, CONST, LOCATE=0x105a6af8
-	.DATA.L	_FUN_1045f2f8
+	.DATA.L	_cpucom_ae_info_test_bits
 	.SECTION	FP_105a6b00, CONST, LOCATE=0x105a6b00
-	.DATA.L	_FUN_1045f308
+	.DATA.L	_cpucom_ae_info_copy_in
 	.SECTION	FP_105a6b20, CONST, LOCATE=0x105a6b20
-	.DATA.L	_FUN_1045f4b4
+	.DATA.L	_cpucom_af_info_has_field
 	.SECTION	FP_105a6b28, CONST, LOCATE=0x105a6b28
-	.DATA.L	_FUN_1045f538
+	.DATA.L	_cpucom_af_info_copy_out
 	.SECTION	FP_105a6b30, CONST, LOCATE=0x105a6b30
-	.DATA.L	_FUN_1045f546
+	.DATA.L	_cpucom_af_info_data_ptr
 	.SECTION	FP_105a6b38, CONST, LOCATE=0x105a6b38
-	.DATA.L	_FUN_1045f54a
+	.DATA.L	_cpucom_af_info_mask_byte
 	.SECTION	FP_105a6b40, CONST, LOCATE=0x105a6b40
-	.DATA.L	_FUN_1045f556
+	.DATA.L	_cpucom_af_info_test_bits
 	.SECTION	FP_105a6b48, CONST, LOCATE=0x105a6b48
-	.DATA.L	_FUN_1045f566
+	.DATA.L	_cpucom_af_info_copy_in
 	.SECTION	FP_105a6b68, CONST, LOCATE=0x105a6b68
-	.DATA.L	_FUN_1045f602
+	.DATA.L	_cpucom_pint_shift_pkt_has_field
 	.SECTION	FP_105a6b70, CONST, LOCATE=0x105a6b70
-	.DATA.L	_FUN_1045f61c
+	.DATA.L	_cpucom_pint_shift_pkt_copy_out
 	.SECTION	FP_105a6b78, CONST, LOCATE=0x105a6b78
-	.DATA.L	_FUN_1045f62a
+	.DATA.L	_cpucom_pint_shift_pkt_data_ptr
 	.SECTION	FP_105a6b80, CONST, LOCATE=0x105a6b80
-	.DATA.L	_FUN_1045f62e
+	.DATA.L	_cpucom_pint_shift_pkt_mask_byte
 	.SECTION	FP_105a6b88, CONST, LOCATE=0x105a6b88
-	.DATA.L	_FUN_1045f63a
+	.DATA.L	_cpucom_pint_shift_pkt_test_bits
 	.SECTION	FP_105a6b90, CONST, LOCATE=0x105a6b90
-	.DATA.L	_FUN_1045f64a
+	.DATA.L	_cpucom_pint_shift_pkt_copy_in
 	.SECTION	FP_105a6bb0, CONST, LOCATE=0x105a6bb0
-	.DATA.L	_FUN_1045f712
+	.DATA.L	_cpucom_pkt_t_has_field
 	.SECTION	FP_105a6bb8, CONST, LOCATE=0x105a6bb8
-	.DATA.L	_FUN_1045f73e
+	.DATA.L	_cpucom_pkt_t_copy_out
 	.SECTION	FP_105a6bc0, CONST, LOCATE=0x105a6bc0
-	.DATA.L	_FUN_1045f74c
+	.DATA.L	_cpucom_pkt_t_data_ptr
 	.SECTION	FP_105a6bc8, CONST, LOCATE=0x105a6bc8
-	.DATA.L	_read_byte_and_mask_1045f750
+	.DATA.L	_cpucom_pkt_t_mask_byte
 	.SECTION	FP_105a6bd0, CONST, LOCATE=0x105a6bd0
-	.DATA.L	_FUN_1045f75c
+	.DATA.L	_cpucom_pkt_t_test_bits
 	.SECTION	FP_105a6bd8, CONST, LOCATE=0x105a6bd8
-	.DATA.L	_FUN_1045f76c
+	.DATA.L	_cpucom_pkt_t_copy_in
 	.SECTION	FP_105a6bf8, CONST, LOCATE=0x105a6bf8
-	.DATA.L	_FUN_1045f834
+	.DATA.L	_cpucom_pkt_m_has_field
 	.SECTION	FP_105a6c00, CONST, LOCATE=0x105a6c00
-	.DATA.L	_FUN_1045f860
+	.DATA.L	_cpucom_pkt_m_copy_out
 	.SECTION	FP_105a6c08, CONST, LOCATE=0x105a6c08
-	.DATA.L	_FUN_1045f86e
+	.DATA.L	_cpucom_pkt_m_data_ptr
 	.SECTION	FP_105a6c10, CONST, LOCATE=0x105a6c10
-	.DATA.L	_read_byte_and_mask_1045f872
+	.DATA.L	_cpucom_pkt_m_mask_byte
 	.SECTION	FP_105a6c18, CONST, LOCATE=0x105a6c18
-	.DATA.L	_FUN_1045f87e
+	.DATA.L	_cpucom_pkt_m_test_bits
 	.SECTION	FP_105a6c20, CONST, LOCATE=0x105a6c20
-	.DATA.L	_FUN_1045f88e
+	.DATA.L	_cpucom_pkt_m_copy_in
 	.SECTION	FP_105a6c40, CONST, LOCATE=0x105a6c40
-	.DATA.L	_FUN_1045f956
+	.DATA.L	_cpucom_eeprom_dump_pkt_has_field
 	.SECTION	FP_105a6c48, CONST, LOCATE=0x105a6c48
-	.DATA.L	_FUN_1045f982
+	.DATA.L	_cpucom_eeprom_dump_pkt_copy_out
 	.SECTION	FP_105a6c50, CONST, LOCATE=0x105a6c50
-	.DATA.L	_FUN_1045f990
+	.DATA.L	_cpucom_eeprom_dump_pkt_data_ptr
 	.SECTION	FP_105a6c58, CONST, LOCATE=0x105a6c58
-	.DATA.L	_read_byte_and_mask_1045f994
+	.DATA.L	_cpucom_eeprom_dump_pkt_mask_byte
 	.SECTION	FP_105a6c60, CONST, LOCATE=0x105a6c60
-	.DATA.L	_FUN_1045f9a0
+	.DATA.L	_cpucom_eeprom_dump_pkt_test_bits
 	.SECTION	FP_105a6c68, CONST, LOCATE=0x105a6c68
-	.DATA.L	_FUN_1045f9b0
+	.DATA.L	_cpucom_eeprom_dump_pkt_copy_in
 	.SECTION	FP_105a6c80, CONST, LOCATE=0x105a6c80
-	.DATA.L	_FUN_1045fa50
+	.DATA.L	_cpucom_ram_dump_pkt_get_field
 	.SECTION	FP_105a6c88, CONST, LOCATE=0x105a6c88
-	.DATA.L	_FUN_1045fa58
+	.DATA.L	_cpucom_ram_dump_pkt_has_field
 	.SECTION	FP_105a6c90, CONST, LOCATE=0x105a6c90
-	.DATA.L	_FUN_1045fa68
+	.DATA.L	_cpucom_ram_dump_pkt_copy_out
 	.SECTION	FP_105a6c98, CONST, LOCATE=0x105a6c98
-	.DATA.L	_FUN_1045fa76
+	.DATA.L	_cpucom_ram_dump_pkt_data_ptr
 	.SECTION	FP_105a6ca0, CONST, LOCATE=0x105a6ca0
-	.DATA.L	_FUN_1045fa7a
+	.DATA.L	_cpucom_ram_dump_pkt_mask_byte
 	.SECTION	FP_105a6ca8, CONST, LOCATE=0x105a6ca8
-	.DATA.L	_FUN_1045fa86
+	.DATA.L	_cpucom_ram_dump_pkt_test_bits
 	.SECTION	FP_105a6cb0, CONST, LOCATE=0x105a6cb0
-	.DATA.L	_FUN_1045fa96
+	.DATA.L	_cpucom_ram_dump_pkt_copy_in
 	.SECTION	FP_105a6cd0, CONST, LOCATE=0x105a6cd0
-	.DATA.L	_FUN_1045fb5a
+	.DATA.L	_cpucom_af_pint_pkt_has_field
 	.SECTION	FP_105a6cd8, CONST, LOCATE=0x105a6cd8
-	.DATA.L	_FUN_1045fb9a
+	.DATA.L	_cpucom_af_pint_pkt_copy_out
 	.SECTION	FP_105a6ce0, CONST, LOCATE=0x105a6ce0
-	.DATA.L	_FUN_1045fba8
+	.DATA.L	_cpucom_af_pint_pkt_data_ptr
 	.SECTION	FP_105a6ce8, CONST, LOCATE=0x105a6ce8
-	.DATA.L	_FUN_1045fbac
+	.DATA.L	_cpucom_af_pint_pkt_mask_byte
 	.SECTION	FP_105a6cf0, CONST, LOCATE=0x105a6cf0
-	.DATA.L	_FUN_1045fbb8
+	.DATA.L	_cpucom_af_pint_pkt_test_bits
 	.SECTION	FP_105a6cf8, CONST, LOCATE=0x105a6cf8
-	.DATA.L	_FUN_1045fbc8
+	.DATA.L	_cpucom_af_pint_pkt_copy_in
 	.SECTION	FP_105a6d18, CONST, LOCATE=0x105a6d18
 	.DATA.L	_FUN_1045fcaa
 	.SECTION	FP_105a6d20, CONST, LOCATE=0x105a6d20

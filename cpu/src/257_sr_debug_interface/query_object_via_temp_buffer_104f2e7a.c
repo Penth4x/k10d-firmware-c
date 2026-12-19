@@ -13,9 +13,9 @@ int query_object_via_temp_buffer_104f2e7a(int param_1)
   int iVar1;
   cls_105a6b4c cStack_10;
   
-  cls_105a6b4c_new(&cStack_10);
+  cpucom_pint_shift_pkt_new(&cStack_10);
   cpucom_status_get_pkt_w((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  iVar1 = read_two_byte_field(&cStack_10);
-  cls_105a6b4c_delete(&cStack_10,2);
+  iVar1 = cpucom_pint_shift_pkt_get_field(&cStack_10);
+  cpucom_pint_shift_pkt_delete(&cStack_10,2);
   return iVar1;
 }

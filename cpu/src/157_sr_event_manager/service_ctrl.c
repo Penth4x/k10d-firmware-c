@@ -1618,8 +1618,8 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
   cfg_h = (uint16_t *)frame_.auStack_a0;
   self->af_pint_cancel = 0;
   svc_display_mgr_post_event(self, 1);
-  cls_105a6cb4_new(&_cfg_18.cStack_18);
-  cls_105a6b4c_new(&_cfg_18.cStack_10);
+  cpucom_af_pint_pkt_new(&_cfg_18.cStack_18);
+  cpucom_pint_shift_pkt_new(&_cfg_18.cStack_10);
   check_kernel_call_success_10459fea(0x100);
   /* Show "AF PINT OFFSET" header */
   osd_buf = &DAT_105a9614/*ROM*/;
@@ -1634,7 +1634,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       cpucom_status_get_pkt_w((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg), &_cfg_18.cStack_10);
 
       /* ICCD PINT: %4d[UM] */
-      val = (void *)read_pair_from_object(&_cfg_18.cStack_18, 0);
+      val = (void *)cpucom_af_pint_pkt_get_field(&_cfg_18.cStack_18, 0);
       format_string_to_buffer_10545140(frame_.auStack_68, &DAT_105a9624/*ROM*/, val, osd_buf);
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
@@ -1642,7 +1642,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       sr_dma_command((int)(uintptr_t)self, 4, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       /* OBJ 2M : %4d[MM] */
-      val = (void *)read_pair_from_object(&_cfg_18.cStack_18, 1);
+      val = (void *)cpucom_af_pint_pkt_get_field(&_cfg_18.cStack_18, 1);
       format_string_to_buffer_10545140(frame_.auStack_68, &DAT_105a9638/*ROM*/, val, osd_buf);
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
@@ -1650,7 +1650,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       sr_dma_command((int)(uintptr_t)self, 5, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       /* PINT SHIFT:%5d[UM] */
-      val = (void *)read_two_byte_field(&_cfg_18.cStack_10);
+      val = (void *)cpucom_pint_shift_pkt_get_field(&_cfg_18.cStack_10);
       format_string_to_buffer_10545140(frame_.auStack_68, &DAT_105a964c/*ROM*/, val, osd_buf);
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
@@ -1664,8 +1664,8 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
   /* Teardown */
   self->af_pint_cancel = 0;
   svc_display_mgr_post_event(self, 0);
-  cls_105a6b4c_delete(&_cfg_18.cStack_10, 2);
-  cls_105a6cb4_delete(&_cfg_18.cStack_18, 2);
+  cpucom_pint_shift_pkt_delete(&_cfg_18.cStack_10, 2);
+  cpucom_af_pint_pkt_delete(&_cfg_18.cStack_18, 2);
 }
 
 /* @k10d svc_af_pint_monitor_cancel @ 0x1046ffc2

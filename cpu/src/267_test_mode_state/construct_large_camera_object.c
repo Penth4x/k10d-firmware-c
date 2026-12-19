@@ -26,7 +26,7 @@ cls_105a6d8c * construct_large_camera_object(cls_105a6d8c *cam_obj)
       cam_obj != (cls_105a6d8c *)0x0))
   {
     cls_105a6d8c_new(cam_obj);
-    cls_105a6abc_new((cls_105a6abc *)(cam_obj + 7));
+    cpucom_ae_info_new((cls_105a6abc *)(cam_obj + 7));
     cls_105a6cfc_new((cls_105a6cfc *)(cam_obj + 0xc));
     cls_105a6ef4_new((cls_105a6ef4 *)(cam_obj + 0x1f));
     cls_105a6f3c_new((cls_105a6f3c *)(cam_obj + 0x27));
@@ -34,12 +34,12 @@ cls_105a6d8c * construct_large_camera_object(cls_105a6d8c *cam_obj)
     cls_105a6d44_new((cls_105a6d44 *)(cam_obj + 0x2c));
     cls_105a6dd4_new((cls_105a6dd4 *)(cam_obj + 0x31));
     cls_105a6e1c_new((cls_105a6e1c *)(cam_obj + 0x36));
-    cls_105a6b04_new((cls_105a6b04 *)(cam_obj + 0x3b));
+    cpucom_af_info_new((cls_105a6b04 *)(cam_obj + 0x3b));
     cls_105a705c_new((cls_105a705c *)(cam_obj + 0x3f));
     cls_105a6e64_new((cls_105a6e64 *)(cam_obj + 0x43));
     cls_105a6eac_new((cls_105a6eac *)(cam_obj + 0x45));
-    cls_105a6c24_new((cls_105a6c24 *)(cam_obj + 0x47));
-    cls_105a6c6c_new((cls_105a6c6c *)(cam_obj + 0x50));
+    cpucom_eeprom_dump_pkt_new((cls_105a6c24 *)(cam_obj + 0x47));
+    cpucom_ram_dump_pkt_new((cls_105a6c6c *)(cam_obj + 0x50));
     initialize_lens_update_object(cam_obj + 0x59, 0x344);
 
     sp_flags[3] = 0;

@@ -45,23 +45,23 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     switch(uVar1) {
     case 0:
       set_struct_field_at_offset_4(param_3,0x10);
-      cls_105a6abc_new(acStack_c4);
+      cpucom_ae_info_new(acStack_c4);
       cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_c4);
       uVar5 = 0;
       iVar3 = 3;
       do {
-        bVar4 = read_byte_and_mask_1045f2ec(acStack_c4,uVar5 & 0xff,0xff);
+        bVar4 = cpucom_ae_info_mask_byte(acStack_c4,uVar5 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5);
-        bVar4 = read_byte_and_mask_1045f2ec(acStack_c4,uVar5 + 1 & 0xff,0xff);
+        bVar4 = cpucom_ae_info_mask_byte(acStack_c4,uVar5 + 1 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 1);
-        bVar4 = read_byte_and_mask_1045f2ec(acStack_c4,uVar5 + 2 & 0xff,0xff);
+        bVar4 = cpucom_ae_info_mask_byte(acStack_c4,uVar5 + 2 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 2);
-        bVar4 = read_byte_and_mask_1045f2ec(acStack_c4,uVar5 + 3 & 0xff,0xff);
+        bVar4 = cpucom_ae_info_mask_byte(acStack_c4,uVar5 + 3 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 3);
         iVar3 = iVar3 + -1;
         uVar5 = uVar5 + 4;
       } while (-1 < iVar3);
-      cls_105a6abc_delete(acStack_c4,2);
+      cpucom_ae_info_delete(acStack_c4,2);
       uVar6 = 0;
       break;
     case 1:
@@ -129,23 +129,23 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
       break;
     case 4:
       set_struct_field_at_offset_4(param_3,0x20);
-      cls_105a6bdc_new(acStack_74);
+      cpucom_pkt_m_new(acStack_74);
       cpucom_status_get_pkt_m((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_74);
       uVar5 = 0;
       iVar3 = 7;
       do {
-        bVar4 = read_byte_and_mask_1045f872(acStack_74,uVar5 & 0xff,0xff);
+        bVar4 = cpucom_pkt_m_mask_byte(acStack_74,uVar5 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5);
-        bVar4 = read_byte_and_mask_1045f872(acStack_74,uVar5 + 1 & 0xff,0xff);
+        bVar4 = cpucom_pkt_m_mask_byte(acStack_74,uVar5 + 1 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 1);
-        bVar4 = read_byte_and_mask_1045f872(acStack_74,uVar5 + 2 & 0xff,0xff);
+        bVar4 = cpucom_pkt_m_mask_byte(acStack_74,uVar5 + 2 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 2);
-        bVar4 = read_byte_and_mask_1045f872(acStack_74,uVar5 + 3 & 0xff,0xff);
+        bVar4 = cpucom_pkt_m_mask_byte(acStack_74,uVar5 + 3 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 3);
         iVar3 = iVar3 + -1;
         uVar5 = uVar5 + 4;
       } while (-1 < iVar3);
-      cls_105a6bdc_delete(acStack_74,2);
+      cpucom_pkt_m_delete(acStack_74,2);
       uVar6 = 0;
       break;
     case 5:
@@ -160,44 +160,44 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
       break;
     case 6:
       set_struct_field_at_offset_4(param_3,0x20);
-      cls_105a6c24_new(acStack_50);
+      cpucom_eeprom_dump_pkt_new(acStack_50);
       cpucom_status_get_pkt_o((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_50);
       uVar5 = 0;
       iVar3 = 7;
       do {
-        bVar4 = read_byte_and_mask_1045f994(acStack_50,uVar5 & 0xff,0xff);
+        bVar4 = cpucom_eeprom_dump_pkt_mask_byte(acStack_50,uVar5 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5);
-        bVar4 = read_byte_and_mask_1045f994(acStack_50,uVar5 + 1 & 0xff,0xff);
+        bVar4 = cpucom_eeprom_dump_pkt_mask_byte(acStack_50,uVar5 + 1 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 1);
-        bVar4 = read_byte_and_mask_1045f994(acStack_50,uVar5 + 2 & 0xff,0xff);
+        bVar4 = cpucom_eeprom_dump_pkt_mask_byte(acStack_50,uVar5 + 2 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 2);
-        bVar4 = read_byte_and_mask_1045f994(acStack_50,uVar5 + 3 & 0xff,0xff);
+        bVar4 = cpucom_eeprom_dump_pkt_mask_byte(acStack_50,uVar5 + 3 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 3);
         iVar3 = iVar3 + -1;
         uVar5 = uVar5 + 4;
       } while (-1 < iVar3);
-      cls_105a6c24_delete(acStack_50,2);
+      cpucom_eeprom_dump_pkt_delete(acStack_50,2);
       uVar6 = 0;
       break;
     case 7:
       set_struct_field_at_offset_4(param_3,0x20);
-      cls_105a6b94_new(acStack_2c);
+      cpucom_pkt_t_new(acStack_2c);
       cpucom_status_get_pkt_t((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_2c);
       uVar5 = 0;
       iVar3 = 7;
       do {
-        bVar4 = read_byte_and_mask_1045f750(acStack_2c,uVar5 & 0xff,0xff);
+        bVar4 = cpucom_pkt_t_mask_byte(acStack_2c,uVar5 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5);
-        bVar4 = read_byte_and_mask_1045f750(acStack_2c,uVar5 + 1 & 0xff,0xff);
+        bVar4 = cpucom_pkt_t_mask_byte(acStack_2c,uVar5 + 1 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 1);
-        bVar4 = read_byte_and_mask_1045f750(acStack_2c,uVar5 + 2 & 0xff,0xff);
+        bVar4 = cpucom_pkt_t_mask_byte(acStack_2c,uVar5 + 2 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 2);
-        bVar4 = read_byte_and_mask_1045f750(acStack_2c,uVar5 + 3 & 0xff,0xff);
+        bVar4 = cpucom_pkt_t_mask_byte(acStack_2c,uVar5 + 3 & 0xff,0xff);
         write_word_to_struct_array(param_3,(uint)bVar4,uVar5 + 3);
         iVar3 = iVar3 + -1;
         uVar5 = uVar5 + 4;
       } while (-1 < iVar3);
-      cls_105a6b94_delete(acStack_2c,2);
+      cpucom_pkt_t_delete(acStack_2c,2);
       uVar6 = 0;
       break;
     default:

@@ -72,7 +72,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   iVar10 = extract_field_from_struct_1045ff0e(acStack_ac,0xd);
   iVar11 = extract_field_from_struct_1045ff0e(acStack_ac,0xe);
   iVar9 = map_mode_params_to_index(*(uint32_t *)(param_1 + 0xc),iVar9,iVar10,iVar11);
-  cls_105a6abc_new(acStack_90);
+  cpucom_ae_info_new(acStack_90);
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_90);
   cls_105a6cfc_new(acStack_7c);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_7c);
@@ -104,7 +104,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
       auStack_10[0] = 0;
       auStack_10[1] = 0;
       uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2e);
-      uVar13 = extract_bitfield_from_byte_array(acStack_90,5);
+      uVar13 = cpucom_ae_info_get_field(acStack_90,5);
       *piVar19 = (int)&auStack_10[0];
       piVar19[1] = (int)&auStack_10[1];
       piVar19[2] = (int)acStack_30;
@@ -115,12 +115,12 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
     }
     param_2[5] = uVar6;
     uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2f);
-    uVar13 = extract_bitfield_from_byte_array(acStack_90,0x10);
-    iVar8 = extract_bitfield_from_byte_array(acStack_90,0x12);
+    uVar13 = cpucom_ae_info_get_field(acStack_90,0x10);
+    iVar8 = cpucom_ae_info_get_field(acStack_90,0x12);
     iVar11 = extract_field_from_struct_1045fc62(acStack_7c,0x29);
     iVar14 = extract_field_from_struct_1045fc62(acStack_7c,1);
     iVar15 = extract_field_from_struct_1045fc62(acStack_7c,8);
-    iVar16 = extract_bitfield_from_byte_array(acStack_90,0x13);
+    iVar16 = cpucom_ae_info_get_field(acStack_90,0x13);
     *(char *)((int)piVar19 + 3) = (char)iVar8;
     *(char *)((int)piVar19 + 7) = (char)iVar11;
     *(char *)((int)piVar19 + 0xb) = (char)iVar14;
@@ -321,7 +321,7 @@ code_r0x104d295c:
     auStack_10[2] = 0;
     auStack_10[3] = 0;
     uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2e);
-    uVar13 = extract_bitfield_from_byte_array(acStack_90,5);
+    uVar13 = cpucom_ae_info_get_field(acStack_90,5);
     *piVar19 = (int)&auStack_10[2];
     piVar19[1] = (int)&auStack_10[3];
     piVar19[2] = (int)acStack_30;
@@ -332,12 +332,12 @@ code_r0x104d295c:
   }
   param_2[5] = uVar6;
   uVar6 = extract_field_from_struct_1045ff0e(acStack_ac,0x2f);
-  uVar13 = extract_bitfield_from_byte_array(acStack_90,0x10);
-  iVar8 = extract_bitfield_from_byte_array(acStack_90,0x12);
+  uVar13 = cpucom_ae_info_get_field(acStack_90,0x10);
+  iVar8 = cpucom_ae_info_get_field(acStack_90,0x12);
   iVar10 = extract_field_from_struct_1045fc62(acStack_7c,0x29);
   iVar11 = extract_field_from_struct_1045fc62(acStack_7c,1);
   iVar14 = extract_field_from_struct_1045fc62(acStack_7c,8);
-  iVar15 = extract_bitfield_from_byte_array(acStack_90,0x13);
+  iVar15 = cpucom_ae_info_get_field(acStack_90,0x13);
   *(char *)((int)piVar19 + 3) = (char)iVar8;
   *(char *)((int)piVar19 + 7) = (char)iVar10;
   *(char *)((int)piVar19 + 0xb) = (char)iVar11;
@@ -525,7 +525,7 @@ LAB_104d3406:
   param_2[0x35] = iVar5;
   cls_105a6ef4_delete(acStack_30,2);
   cls_105a6cfc_delete(acStack_7c,2);
-  cls_105a6abc_delete(acStack_90,2);
+  cpucom_ae_info_delete(acStack_90,2);
   cls_105a6d8c_delete(acStack_ac,2);
   return 0x36;
 }

@@ -7,7 +7,7 @@
  * summary:
  *   Allocates a stack object of class cls_105a6b04, passes the value at param_1+8 to
  *   cpucom_status_get_pkt_d along with the object, then invokes virtual method slot 2
- *   (extract_field_from_param_table) with offset 8 to retrieve a value. The result is
+ *   (cpucom_af_info_get_field) with offset 8 to retrieve a value. The result is
  *   masked to 8 bits and returned. The temporary object is destroyed before returning.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,9 +21,9 @@ uint read_byte_via_virtual_slot(int param_1)
   uint uVar1;
   cls_105a6b04 acStack_18 [4];
   
-  cls_105a6b04_new(acStack_18);
+  cpucom_af_info_new(acStack_18);
   cpucom_status_get_pkt_d((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
-  uVar1 = extract_field_from_param_table(acStack_18,8);
-  cls_105a6b04_delete(acStack_18,2);
+  uVar1 = cpucom_af_info_get_field(acStack_18,8);
+  cpucom_af_info_delete(acStack_18,2);
   return uVar1 & 0xff;
 }

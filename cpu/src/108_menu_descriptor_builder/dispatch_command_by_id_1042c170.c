@@ -143,23 +143,23 @@ LAB_1042c27a:
     goto joined_r0x1042c538;
   case 5:
     set_struct_field_at_offset_4(param_3,0x20);
-    cls_105a6c6c_new(&auStack_70.obj);
+    cpucom_ram_dump_pkt_new(&auStack_70.obj);
     cpucom_status_get_pkt_q((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),&auStack_70.obj);
     uVar11 = 0;
     iStack_108 = 7;
     do {
-      uVar12 = FUN_1045fa7a((int)(auStack_70.raw), (int)(uVar11 & 0xff), (byte)(0xff));
+      uVar12 = cpucom_ram_dump_pkt_mask_byte((int)(auStack_70.raw), (int)(uVar11 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11);
-      uVar12 = FUN_1045fa7a((int)(auStack_70.raw), (int)(uVar11 + 1 & 0xff), (byte)(0xff));
+      uVar12 = cpucom_ram_dump_pkt_mask_byte((int)(auStack_70.raw), (int)(uVar11 + 1 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11 + 1);
-      uVar12 = FUN_1045fa7a((int)(auStack_70.raw), (int)(uVar11 + 2 & 0xff), (byte)(0xff));
+      uVar12 = cpucom_ram_dump_pkt_mask_byte((int)(auStack_70.raw), (int)(uVar11 + 2 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11 + 2);
-      uVar12 = FUN_1045fa7a((int)(auStack_70.raw), (int)(uVar11 + 3 & 0xff), (byte)(0xff));
+      uVar12 = cpucom_ram_dump_pkt_mask_byte((int)(auStack_70.raw), (int)(uVar11 + 3 & 0xff), (byte)(0xff));
       write_word_to_struct_array(param_3,uVar12,uVar11 + 3);
       uVar11 = uVar11 + 4;
       iStack_108 = iStack_108 + -1;
     } while (-1 < iStack_108);
-    cls_105a6c6c_delete(&auStack_70.obj,2);
+    cpucom_ram_dump_pkt_delete(&auStack_70.obj,2);
     iStack_100 = 0;
     break;
   case 6:

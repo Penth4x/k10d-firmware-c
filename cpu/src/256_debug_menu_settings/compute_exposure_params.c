@@ -41,10 +41,10 @@ uint32_t compute_exposure_params(int param_1,int param_2)
     uVar2 = extract_field_from_struct_1045ff0e(acStack_38,0x30);
   }
   else {
-    cls_105a6abc_new(acStack_1c);
+    cpucom_ae_info_new(acStack_1c);
     cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_1c);
-    uVar2 = extract_bitfield_from_byte_array(acStack_1c,2);
-    cls_105a6abc_delete(acStack_1c,2);
+    uVar2 = cpucom_ae_info_get_field(acStack_1c,2);
+    cpucom_ae_info_delete(acStack_1c,2);
   }
   uVar3 = get_or_init_heap_block();
   iVar4 = classify_state_by_two_checks(param_1);

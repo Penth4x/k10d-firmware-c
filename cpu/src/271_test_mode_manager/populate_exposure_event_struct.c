@@ -94,7 +94,7 @@ void populate_exposure_event_struct(int param_1,uint8_t param_2,uint8_t param_3,
     *(uint *)(iVar8 + 0x8c) = (uint)bVar5;
   }
   iVar8 = *(int *)(param_1 + 0x7f8);
-  uVar3 = get_SVD((int *)(param_1 + 0x164));
+  uVar3 = cpucom_ae_get_svd((int *)(param_1 + 0x164));
   *(uint32_t *)(iVar8 + 0x94) = uVar3;
   iVar8 = *(int *)(param_1 + 0x7f8);
   bVar5 = settings_getter(iVar2,0xc2);
@@ -232,16 +232,16 @@ LAB_10510918:
   iVar8 = *(int *)(param_1 + 0x7f8);
   piVar1 = (int *)(param_1 + 0x148);
   piVar10 = (int *)(param_1 + 0x164);
-  uVar3 = get_AVD(piVar10);
+  uVar3 = cpucom_ae_get_avd(piVar10);
   *(uint32_t *)(iVar8 + 0xfc) = uVar3;
   iVar8 = *(int *)(param_1 + 0x7f8);
-  uVar3 = get_TVD(piVar10);
+  uVar3 = cpucom_ae_get_tvd(piVar10);
   *(uint32_t *)(iVar8 + 0x100) = uVar3;
   iVar8 = *(int *)(param_1 + 0x7f8);
-  uVar3 = get_SVD(piVar10);
+  uVar3 = cpucom_ae_get_svd(piVar10);
   *(uint32_t *)(iVar8 + 0x108) = uVar3;
   iVar8 = *(int *)(param_1 + 0x7f8);
-  uVar3 = get_XVD(piVar10);
+  uVar3 = cpucom_ae_get_xvd(piVar10);
   *(uint32_t *)(iVar8 + 0x10c) = uVar3;
   *(int *)(*(int *)(param_1 + 0x7f8) + 0x11c) = param_1 + 0x880;
   iVar8 = *(int *)(param_1 + 0x7f8);

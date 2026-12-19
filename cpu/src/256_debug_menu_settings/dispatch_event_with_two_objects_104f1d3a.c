@@ -6,7 +6,7 @@
  *   event parameters.
  * summary:
  *   The function allocates two stack-based objects (cls_105a6abc and cls_105a6ef4) and
- *   initializes them using data from param_1. It calls extract_bitfield_from_byte_array
+ *   initializes them using data from param_1. It calls cpucom_ae_info_get_field
  *   (virtual slot 2 of the first object) to retrieve a value, masks it to a byte, and
  *   passes it along with param_2, param_3, and pointers from param_4/param_5 to
  *   validate_and_lookup_pair. The temporary objects are then destroyed. The specific
@@ -28,18 +28,18 @@ void dispatch_event_with_two_objects_104f1d3a(int param_1,uint param_2,int param
   cls_105a6ef4 acStack_28 [8];
   
   puVar3 = (uint32_t *)auStack_60;
-  cls_105a6abc_new(acStack_3c);
+  cpucom_ae_info_new(acStack_3c);
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_3c);
   cls_105a6ef4_new(acStack_28);
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_28);
   uVar1 = get_or_init_heap_block();
-  uVar2 = extract_bitfield_from_byte_array(acStack_3c,0);
+  uVar2 = cpucom_ae_info_get_field(acStack_3c,0);
   *puVar3 = (uintptr_t)(param_4);
   puVar3[1] = param_5;
   puVar3[2] = (uintptr_t)(acStack_28);
   validate_and_lookup_pair(uVar1,uVar2 & 0xff,param_2,param_3,(uint16_t *)*puVar3,(uint16_t *)puVar3[1],
                (int *)puVar3[2]);
   cls_105a6ef4_delete(acStack_28,2);
-  cls_105a6abc_delete(acStack_3c,2);
+  cpucom_ae_info_delete(acStack_3c,2);
   return;
 }
