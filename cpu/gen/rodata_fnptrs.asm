@@ -9536,15 +9536,15 @@
 	.SECTION	FP_105b2f1c, CONST, LOCATE=0x105b2f1c
 	.DATA.L	_poll_flag_and_dispatch_10486c86
 	.SECTION	FP_105b2f4c, CONST, LOCATE=0x105b2f4c
-	.DATA.L	_FUN_10486edc
+	.DATA.L	_fw_ver_screen_on_timeout
 	.SECTION	FP_105b2f5c, CONST, LOCATE=0x105b2f5c
-	.DATA.L	_cls_105b2f20_delete
+	.DATA.L	_fw_ver_screen_delete
 	.SECTION	FP_105b2f64, CONST, LOCATE=0x105b2f64
-	.DATA.L	_FUN_10486edc
+	.DATA.L	_fw_ver_screen_on_timeout
 	.SECTION	FP_105b2fa4, CONST, LOCATE=0x105b2fa4
-	.DATA.L	_cls_105b2f68_delete
+	.DATA.L	_lens_com_check_screen_delete
 	.SECTION	FP_105b2fac, CONST, LOCATE=0x105b2fac
-	.DATA.L	_poll_flag_and_dispatch_104870b0
+	.DATA.L	_lens_com_check_screen_task_loop
 	.SECTION	FP_105b2fec, CONST, LOCATE=0x105b2fec
 	.DATA.L	_FUN_104872ca
 	.SECTION	FP_105b2ff4, CONST, LOCATE=0x105b2ff4

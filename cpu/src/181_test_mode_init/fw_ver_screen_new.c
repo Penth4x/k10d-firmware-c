@@ -1,17 +1,16 @@
-/* @k10d cls_105b2f20_new @ 0x10486cfe
- * name: verified (structural evidence: heap_alloc(0x5c) when NULL; stores vtable 0x105b2f20; returns param_1)
- * unit: 181_test_mode_init (unit names are model-proposed)
+/* @k10d fw_ver_screen_new @ 0x10486cfe
+ * name: verified (ROM-verified: Firmware Version Splash Screen constructor, vtable 0x105b2f20, 0x5c bytes)
+ * unit: 181_test_mode_init
  * purpose:
- *   Constructor of class cls_105b2f20 (vtable 0x105b2f20, 0x5c bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x5c) when NULL; stores vtable 0x105b2f20; returns param_1
+ *   Constructor of class cls_105b2f20 (Firmware Version Splash Screen).
+ *   Displays K10D FW version/debug banner via svc_menu_display_dispatch.
+ *   Heap-allocates the object when this is NULL, initializes base + timer fields, returns it.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b2f20_new(cls_105b2f20 *param_1)
+int fw_ver_screen_new(cls_105b2f20 *param_1)
 
 {
   int *piVar1;

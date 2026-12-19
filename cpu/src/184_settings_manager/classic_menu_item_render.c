@@ -7,7 +7,7 @@
  * summary:
  *   The function reads a mode code from param_1[0x11] and branches on values 3 through 7.
  *   For each branch, it calls trigger_sr_cal_transfer_104867c0 and then specific helpers
- *   like get_or_init_singleton_10489b4e, menu_ctor_TESTMODE, or menu_ctor_classic_wrapper.
+ *   like get_or_init_singleton_10489b4e, lens_com_check_screen_get_instance, or menu_ctor_classic_wrapper.
  *   It also calls build_and_dispatch_draw_params repeatedly with various parameters, likely
  *   to update display or state registers. The function concludes by calling
  *   clear_flag_at_offset_0x4c_10488f62 and clear_byte_at_offset_0x4d_10488f82 and returning
@@ -63,7 +63,7 @@ classic_menu_item_render(uint32_t *param_1,uint32_t param_2,uint32_t param_3,voi
     }
     else if (uVar2 == 4) {
       trigger_sr_cal_transfer_104867c0((int)param_1);
-      frame_.puStack_68 = (uint32_t *)menu_ctor_TESTMODE();
+       frame_.puStack_68 = (uint32_t *)lens_com_check_screen_get_instance();
     }
     else {
       if (uVar2 != 5) {

@@ -10,7 +10,7 @@
  *   It then copies a value from get_sensor_singleton into the sub-object at offset 0xa0 and
  *   calls virtual slot 2 of the sub-object with argument 0. Finally, it calls
  *   modset_parser_singleton and four other functions (get_or_init_singleton_10489b4e,
- *   menu_ctor_TESTMODE, menu_ctor_classic_wrapper, get_or_create_singleton_object_1048a800)
+ *   lens_com_check_screen_get_instance, menu_ctor_classic_wrapper, get_or_create_singleton_object_1048a800)
  *   before returning the result of the virtual call.
  * @end */
 #include "frv_intrinsics.h"
@@ -40,7 +40,7 @@ uint32_t BootMenu_ctor_retail_r5_0(cls_105b2d48 *param_1)
   }
   modset_parser_singleton();
   get_or_init_singleton_10489b4e();
-  menu_ctor_TESTMODE();
+   lens_com_check_screen_get_instance();
   menu_ctor_classic_wrapper();
   si_all_on_screen_get_instance();
   return uVar3;

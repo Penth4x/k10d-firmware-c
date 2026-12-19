@@ -434,9 +434,9 @@
 	.SECTION	DP_1001dffc, CONST, LOCATE=0x1001dffc
 	.DATA.L	_cls_105b2ed8_delete
 	.SECTION	DP_1001e010, CONST, LOCATE=0x1001e010
-	.DATA.L	_cls_105b2f20_delete
+	.DATA.L	_fw_ver_screen_delete
 	.SECTION	DP_1001e024, CONST, LOCATE=0x1001e024
-	.DATA.L	_cls_105b2f68_delete
+	.DATA.L	_lens_com_check_screen_delete
 	.SECTION	DP_1001e038, CONST, LOCATE=0x1001e038
 	.DATA.L	_cls_105b2fd8_delete
 	.SECTION	DP_1001e04c, CONST, LOCATE=0x1001e04c

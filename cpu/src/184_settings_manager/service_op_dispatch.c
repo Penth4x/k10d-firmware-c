@@ -119,7 +119,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                           }
                           else {
                             trigger_sr_cal_transfer_104867c0((int)param_1);
-                            frame_.uStack_d8 = menu_ctor_TESTMODE();
+                             frame_.uStack_d8 = lens_com_check_screen_get_instance();
                           }
                         }
                         else {

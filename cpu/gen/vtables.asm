@@ -5631,26 +5631,26 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b2f20_delete
+	.DATA.L	_fw_ver_screen_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_two_10486dea
+	.DATA.L	_fw_ver_screen_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_timer_delay
+	.DATA.L	_fw_ver_screen_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_four_virtual_helpers
+	.DATA.L	_fw_ver_screen_on_exit
 	.SECTION	VT_105b2f68, CONST, LOCATE=0x105b2f68
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b2f68_delete
+	.DATA.L	_lens_com_check_screen_delete
 	.DATA.L	0x00000000
-	.DATA.L	_handle_mode_change_event_10487028
+	.DATA.L	_lens_com_check_screen_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_slot3
+	.DATA.L	_lens_com_check_screen_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_initializers_10487092
+	.DATA.L	_lens_com_check_screen_on_exit
 	.DATA.L	0x00000000
-	.DATA.L	_poll_flag_and_dispatch_104870b0
+	.DATA.L	_lens_com_check_screen_task_loop
 	.SECTION	VT_105b2fd8, CONST, LOCATE=0x105b2fd8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

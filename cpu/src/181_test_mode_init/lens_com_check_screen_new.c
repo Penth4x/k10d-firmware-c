@@ -1,17 +1,16 @@
-/* @k10d cls_105b2f68_new @ 0x10486f18
- * name: verified (structural evidence: heap_alloc(0x6c) when NULL; stores vtable 0x105b2f68; returns param_1)
- * unit: 181_test_mode_init (unit names are model-proposed)
+/* @k10d lens_com_check_screen_new @ 0x10486f18
+ * name: verified (ROM-verified: Lens Communication Check Screen constructor, vtable 0x105b2f68, 0x6c bytes)
+ * unit: 181_test_mode_init
  * purpose:
- *   Constructor of class cls_105b2f68 (vtable 0x105b2f68, 0x6c bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x6c) when NULL; stores vtable 0x105b2f68; returns param_1
+ *   Constructor of class cls_105b2f68 (Lens Communication Check Screen).
+ *   Runs svc_lens_comm_check / svc_lens_comm_check_cancel.
+ *   Heap-allocates the object when this is NULL, initializes base + wait_flg + task pool, returns it.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b2f68_new(cls_105b2f68 *param_1)
+int lens_com_check_screen_new(cls_105b2f68 *param_1)
 
 {
   if ((param_1 != (cls_105b2f68 *)0x0) ||

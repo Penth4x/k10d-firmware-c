@@ -22,7 +22,7 @@ void init_object_with_heap_blocks_10486238(int param_1,int param_2)
   *(uint32_t *)(param_1 + 0xa8) = uVar2;
   invoke_three_callbacks_if_valid(param_1);
   if (param_2 == 0) {
-    uVar2 = get_or_create_singleton_object_10486db8();
+     uVar2 = fw_ver_screen_get_instance();
   }
   else if (param_2 == 1) {
     uVar2 = modset_parser_singleton();

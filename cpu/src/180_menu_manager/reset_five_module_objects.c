@@ -24,7 +24,7 @@ void reset_five_module_objects(cls_105b2d48 *param_1)
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));
   iVar1 = get_or_init_singleton_10489b4e();
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));
-  iVar1 = menu_ctor_TESTMODE();
+   iVar1 = lens_com_check_screen_get_instance();
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));
   iVar1 = menu_ctor_classic_wrapper();
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));

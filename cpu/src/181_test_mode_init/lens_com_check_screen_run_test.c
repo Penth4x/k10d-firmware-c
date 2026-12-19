@@ -1,12 +1,14 @@
-/* @k10d wait_for_flag_at_offset_0x31_104870fa @ 0x104870fa
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 181_test_mode_init (unit names are model-proposed)
+/* @k10d lens_com_check_screen_run_test @ 0x104870fa
+ * name: verified (ROM-verified: Lens Communication Check Screen helper — runs lens comm check and waits for exit flag)
+ * unit: 181_test_mode_init
+ * purpose:
+ *   Clears +0x31, calls svc_lens_comm_check, then polls +0x31 until non-zero (exit flag).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * wait_for_flag_at_offset_0x31_104870fa(cls_105b2f68 *_self_p1)
+uint32_t * lens_com_check_screen_run_test(cls_105b2f68 *_self_p1)
 
 {
   uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
