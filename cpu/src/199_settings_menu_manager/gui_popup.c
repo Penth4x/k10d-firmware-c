@@ -29,6 +29,7 @@
 #include "funcs.h"
 #include "gui_item.h"
 #include "gui_popup.h"
+#include "osd_surface_mgr.h"
 
 /* @k10d gui_popup_set_preview_pos @ 0x10494c12
  * name: verified (enables preview and copies 8-byte preview position point)
@@ -80,7 +81,7 @@ GuiPopupWindow *gui_popup_new(GuiPopupWindow *self, void *rect_src,
     self->saved_state[2] = 0;
     self->saved_state[3] = 0;
     self->saved_state[4] = 0;
-    singleton = get_or_init_singleton_10491684();
+    singleton = osd_surface_mgr_get_instance();
     self->osd_ctx = singleton;
   }
   return self;
@@ -558,8 +559,8 @@ uint32_t gui_popup_get_osd_fb_base(void)
   int osd_singleton;
   uint32_t fb_base;
 
-  osd_singleton = get_or_init_singleton_10491684();
-  fb_base = select_channel_by_index((uint32_t *)(*(uint32_t *)((uintptr_t)osd_singleton + 4)));
+  osd_singleton = osd_surface_mgr_get_instance();
+  fb_base = osd_tb_select_channel((OsdTripleBuffer *)(void *)(*(uint32_t *)((uintptr_t)osd_singleton + 4)));
   return fb_base;
 }
 

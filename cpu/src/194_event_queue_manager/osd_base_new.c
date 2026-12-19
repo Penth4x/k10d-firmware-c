@@ -1,4 +1,4 @@
-/* @k10d cls_105b40c4_new @ 0x10491514
+/* @k10d osd_base_new @ 0x10491514
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b40c4; returns param_1)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b40c4_new(cls_105b40c4 *obj)
+void osd_base_new(cls_105b40c4 *obj)
 
 {
   if ((obj != 0) ||

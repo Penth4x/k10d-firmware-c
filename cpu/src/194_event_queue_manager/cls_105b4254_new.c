@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_event_mgr.h"
 
 uint32_t * cls_105b4254_new(uint32_t *obj)
 
@@ -30,7 +31,7 @@ uint32_t * cls_105b4254_new(uint32_t *obj)
     obj[6] = 0;
     *(uint8_t *)(obj + 7) = 1;
     *(uint8_t *)((int)obj + 0x1d) = 0;
-    singleton_handle = get_or_init_singleton_10491b82();
+    singleton_handle = osd_event_mgr_get_instance();
     obj[3] = singleton_handle;
   }
   return obj;

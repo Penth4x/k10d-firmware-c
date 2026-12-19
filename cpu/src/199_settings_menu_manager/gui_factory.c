@@ -61,6 +61,7 @@
 #include "gui_leaf.h"
 #include "gui_item.h"
 #include "gui_factory.h"
+#include "osd_surface_mgr.h"
 #include "gui_component.h"
 #include "gui_popup.h"
 #include "gui_numeric.h"
@@ -1300,7 +1301,7 @@ int gui_factory_new_text_centered_drawable(GuiComponentFactory *self, int font_p
 }
 
 /* @k10d gui_factory_new @ 0x1049679a
- * name: verified (structural evidence: heap_alloc(0x1c); stores vtable; calls get_or_init_singleton_10491684)
+ * name: verified (structural evidence: heap_alloc(0x1c); stores vtable; calls osd_surface_mgr_get_instance)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and initializes a GuiComponentFactory (28 bytes): sets up the OSD context
@@ -1316,7 +1317,7 @@ GuiComponentFactory *gui_factory_new(GuiComponentFactory *self)
   if ((self != (GuiComponentFactory *)0) ||
       (self = (GuiComponentFactory *)heap_alloc((void *)0x1c), self != (GuiComponentFactory *)0)) {
     cls_105a5c2c_new((cls_105a5c2c *)(void *)&self->info_tables, 0);
-    helper_ret = get_or_init_singleton_10491684();
+    helper_ret = osd_surface_mgr_get_instance();
     self->osd_ctx = helper_ret;
     entry_idx = 0;
     loop_count = 0x2e;

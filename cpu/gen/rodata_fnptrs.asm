@@ -514,7 +514,7 @@
 	.SECTION	FP_10003ff8, CONST, LOCATE=0x10003ff8
 	.DATA.L	_kernel_cyclic_tick_isr
 	.SECTION	FP_10011c14, CONST, LOCATE=0x10011c14
-	.DATA.L	_idle_task
+	.DATA.L	_osd_idle_task
 	.SECTION	FP_10011c20, CONST, LOCATE=0x10011c20
 	.DATA.L	_hw_init_runner
 	.SECTION	FP_10011c30, CONST, LOCATE=0x10011c30
@@ -522,7 +522,7 @@
 	.SECTION	FP_10011c4c, CONST, LOCATE=0x10011c4c
 	.DATA.L	_app_main_task1
 	.SECTION	FP_10011c70, CONST, LOCATE=0x10011c70
-	.DATA.L	_empty_noop_stub_10491510
+	.DATA.L	_osd_idle_task_noop
 	.SECTION	FP_10011c74, CONST, LOCATE=0x10011c74
 	.DATA.L	_terminate_task_chain
 	.SECTION	FP_10011c78, CONST, LOCATE=0x10011c78
@@ -9630,23 +9630,23 @@
 	.SECTION	FP_105b4010, CONST, LOCATE=0x105b4010
 	.DATA.L	_empty_stub_1048f438
 	.SECTION	FP_105b4128, CONST, LOCATE=0x105b4128
-	.DATA.L	_return_0_stub_10491680
+	.DATA.L	_osd_tb_stub_false
 	.SECTION	FP_105b4154, CONST, LOCATE=0x105b4154
-	.DATA.L	_return_1_stub_104919cc
+	.DATA.L	_osd_tb_stub_true
 	.SECTION	FP_105b4184, CONST, LOCATE=0x105b4184
-	.DATA.L	_return_0_stub_10491680
+	.DATA.L	_osd_tb_stub_false
 	.SECTION	FP_105b41a4, CONST, LOCATE=0x105b41a4
 	.DATA.L	_FUN_10491dd2
 	.SECTION	FP_105b41ac, CONST, LOCATE=0x105b41ac
-	.DATA.L	_iterate_range_and_call_virtual_10491c22
+	.DATA.L	_osd_event_mgr_dispatch_all
 	.SECTION	FP_105b41b4, CONST, LOCATE=0x105b41b4
-	.DATA.L	_iterate_vtable_callers
+	.DATA.L	_osd_event_mgr_iterate_handlers
 	.SECTION	FP_105b41bc, CONST, LOCATE=0x105b41bc
 	.DATA.L	_call_virtual_slot_6_10491e2a
 	.SECTION	FP_105b41c4, CONST, LOCATE=0x105b41c4
 	.DATA.L	_invoke_virtual_slot_seven_10491e4a
 	.SECTION	FP_105b41cc, CONST, LOCATE=0x105b41cc
-	.DATA.L	_write_field_at_offset_c
+	.DATA.L	_osd_event_mgr_register_handler
 	.SECTION	FP_105b41ec, CONST, LOCATE=0x105b41ec
 	.DATA.L	_FUN_10491dd2
 	.SECTION	FP_105b41f4, CONST, LOCATE=0x105b41f4

@@ -1,4 +1,4 @@
-/* @k10d idle_task @ 0x10491512
+/* @k10d osd_idle_task @ 0x10491512
  * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed idle_task_infinite_loop)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void idle_task(void)
+void osd_idle_task(void)
 
 {
   __halt();

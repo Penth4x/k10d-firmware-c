@@ -1,4 +1,4 @@
-/* @k10d reset_vtable_and_free_if_flagged_10491534 @ 0x10491534
+/* @k10d osd_base_delete @ 0x10491534
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void reset_vtable_and_free_if_flagged_10491534(cls_105b40c4 *param_1, uint param_2)
+void osd_base_delete(cls_105b40c4 *param_1, uint param_2)
 
 {
   if ((param_1 != (cls_105b40c4 *)0x0) && (param_1->field_0x0 = (uint32_t)&DAT_105b40c4/*ROM*/, (param_2 & 1) != 0)) {

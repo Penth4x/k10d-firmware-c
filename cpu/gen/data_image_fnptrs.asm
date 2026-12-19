@@ -468,9 +468,9 @@
 	.SECTION	DP_1001e164, CONST, LOCATE=0x1001e164
 	.DATA.L	_cls_105b4094_delete
 	.SECTION	DP_1001e178, CONST, LOCATE=0x1001e178
-	.DATA.L	_free_heap_block_if_flagged_10491810
+	.DATA.L	_osd_tb_free_if_flagged
 	.SECTION	DP_1001e18c, CONST, LOCATE=0x1001e18c
-	.DATA.L	_cls_105b4188_delete
+	.DATA.L	_osd_event_mgr_delete
 	.SECTION	DP_1001e1a4, CONST, LOCATE=0x1001e1a4
 	.DATA.L	_cls_105a2af8_delete
 	.SECTION	DP_1001e1b4, CONST, LOCATE=0x1001e1b4

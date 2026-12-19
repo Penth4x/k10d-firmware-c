@@ -5892,7 +5892,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_10491534
+	.DATA.L	_osd_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -5909,7 +5909,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b4104_delete
+	.DATA.L	_osd_triple_buffer_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -5918,16 +5918,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b4130_delete
+	.DATA.L	_osd_triple_buffer_yuv_alpha_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_two_10491970
+	.DATA.L	_osd_surface_mgr_dispatch_slot2
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_two_results
+	.DATA.L	_osd_surface_mgr_call_two_results
 	.SECTION	VT_105b4160, CONST, LOCATE=0x105b4160
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b4160_delete
+	.DATA.L	_osd_triple_buffer_yuv420_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_helper_with_two_args_10491b26
 	.DATA.L	0x00000000
@@ -5936,14 +5936,14 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b4188_delete
+	.DATA.L	_osd_event_mgr_delete
 	.DATA.L	0x00000000
 	.DATA.L	_set_single_word_field
 	.SECTION	VT_105b41d0, CONST, LOCATE=0x105b41d0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b41d0_delete
+	.DATA.L	_osd_event_entry_delete
 	.DATA.L	0x00000000
 	.DATA.L	_set_single_word_field
 	.SECTION	VT_105b4254, CONST, LOCATE=0x105b4254

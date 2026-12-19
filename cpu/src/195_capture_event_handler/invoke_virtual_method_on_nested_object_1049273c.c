@@ -8,12 +8,13 @@
  *   Reads a pointer from offset 0x10 of the input parameter. If non-null, it performs a
  *   virtual call on the object at offset 0xc of that nested pointer. If the result is non-
  *   zero, it performs a second virtual call on the nested pointer and calls
- *   dispatch_two_param_operations with the value at offset 0x14 of the input parameter and
+ *   osd_surface_mgr_dispatch with the value at offset 0x14 of the input parameter and
  *   0. Returns 1 unconditionally.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_surface_mgr.h"
 
 uint32_t invoke_virtual_method_on_nested_object_1049273c(void *param_1)
 
@@ -26,7 +27,7 @@ uint32_t invoke_virtual_method_on_nested_object_1049273c(void *param_1)
                         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[9].adj + iVar1), iVar1 != 0)) {
     iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
     (((vtbl_entry*)(iVar1))[10].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[10].adj);
-    dispatch_two_param_operations((uint32_t *)(*(uint32_t *)((int)param_1 + 0x14)),0);
+    osd_surface_mgr_dispatch((OsdSurfaceMgr *)(void *)(*(uint32_t *)((int)param_1 + 0x14)),0);
   }
   return 1;
 }
