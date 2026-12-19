@@ -26,7 +26,7 @@ cls_105b2f20 * init_object_with_timer_delay(cls_105b2f20 *param_1)
   piVar1 = (int *)get_or_init_singleton_104895da();
   param_1->field_0x54 = (uintptr_t)(piVar1);
   enable_display_output(param_1);
-  iVar2 = query_object_flag_at_offset_0x1c_1046d6f8(param_1->field_0x0);
+  iVar2 = svc_is_debug_mode_enabled(param_1->field_0x0);
   if (iVar2 == 0) {
     iVar3 = 0;
   }

@@ -11,5 +11,5 @@
 void svc_check_sw_debug_menu_flag(int param_1)
 
 {
-  debug_flag_writer_0x18(*(void **)(svc_ctrl_get_debug_flags(param_1)));
+  debug_flag_writer_0x18(svc_ctrl_get_debug_flags(param_1));
 }

@@ -9,6 +9,6 @@
 void svc_set_write_cf_vndr_flag(int param_1, int param_2)
 
 {
-  debug_flag_writer_0x0c(*(int *)(svc_ctrl_get_debug_flags(param_1)), param_2);
+  debug_flag_writer_0x0c((int)(uintptr_t)svc_ctrl_get_debug_flags(param_1), param_2);
   svc_ctrl_notify_debug_changed(param_1, 1);
 }

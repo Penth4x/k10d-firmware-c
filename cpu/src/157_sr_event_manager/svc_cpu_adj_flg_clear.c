@@ -12,6 +12,6 @@ void svc_cpu_adj_flg_clear(int param_1)
 
 {
   eventflag_clr_flg(svc_obj_get_done_flg(param_1), 1);
-  send_cpucom_command_sequence_10462982((char *)(uintptr_t)svc_obj_get_cpucom_drv(param_1), (char *)(param_1 + 4));
+  send_cpucom_command_sequence_10462982((char *)(uintptr_t)svc_obj_get_cpucom_drv(param_1), (char *)svc_obj_get_listener_cb(param_1));
   twai_flg_obj(svc_obj_get_done_flg(param_1), 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
 }

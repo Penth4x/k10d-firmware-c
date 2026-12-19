@@ -128,8 +128,9 @@ static inline void *svc_ctrl_get_debug_flags(int svc)
 /* Notify +0x18 vtable[4](state) — wraps the Cfront virtual call cleanly so ZERO vtbl_entry soup remains in Unit 157 */
 static inline void svc_ctrl_notify_debug_changed(int self, int state)
 {
-  const vtbl_entry *vt = *(const vtbl_entry *const *)(self + 0x18);
-  vt[4].fn((uint8_t *)(self + 0x18) + vt[4].adj, state);
+  int *obj = *(int **)(self + 0x18);
+  const vtbl_entry *vt = (const vtbl_entry *)(*obj);
+  vt[4].fn((int)obj + (int)vt[4].adj, state);
 }
 
 static inline uint32_t *svc_ctrl_get_blink_timer_state(int svc)

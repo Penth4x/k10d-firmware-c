@@ -8948,17 +8948,17 @@
 	.SECTION	FP_105a908c, CONST, LOCATE=0x105a908c
 	.DATA.L	_empty_stub_1046d582
 	.SECTION	FP_105a9094, CONST, LOCATE=0x105a9094
-	.DATA.L	_set_flag_on_event_id
+	.DATA.L	_svc_ctrl_on_cpucom_event
 	.SECTION	FP_105a909c, CONST, LOCATE=0x105a909c
-	.DATA.L	_advance_timer_on_event_0x2d
+	.DATA.L	_svc_ctrl_on_blink_timer_0x2d
 	.SECTION	FP_105a90ac, CONST, LOCATE=0x105a90ac
 	.DATA.L	_cls_105a9068_delete
 	.SECTION	FP_105a90b4, CONST, LOCATE=0x105a90b4
-	.DATA.L	_set_flag_on_event_id
+	.DATA.L	_svc_ctrl_on_cpucom_event
 	.SECTION	FP_105a90c4, CONST, LOCATE=0x105a90c4
 	.DATA.L	_cls_105a9068_delete
 	.SECTION	FP_105a90cc, CONST, LOCATE=0x105a90cc
-	.DATA.L	_advance_timer_on_event_0x2d
+	.DATA.L	_svc_ctrl_on_blink_timer_0x2d
 	.SECTION	FP_105a90d4, CONST, LOCATE=0x105a90d4
 	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105a90dc, CONST, LOCATE=0x105a90dc

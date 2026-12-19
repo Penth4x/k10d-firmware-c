@@ -9,6 +9,6 @@
 void svc_set_sw_debug_menu_flag(int param_1, int param_2)
 
 {
-  debug_flag_writer_0x14(*(int *)(svc_ctrl_get_debug_flags(param_1)), param_2);
+  debug_flag_writer_0x14((int)(uintptr_t)svc_ctrl_get_debug_flags(param_1), param_2);
   svc_ctrl_notify_debug_changed(param_1, 1);
 }

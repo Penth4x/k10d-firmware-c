@@ -35,13 +35,13 @@ void init_display_buffers_and_enable(int param_1)
     sr_enable_channels(*(uint32_t *)(param_1 + 0x20),0x7fff);
     sr_cal_transfer(*(uint32_t *)(param_1 + 0x20),*(uint32_t *)(param_1 + 0x24),1);
     sr_cal_transfer(*(uint32_t *)(param_1 + 0x20),*(uint32_t *)(param_1 + 0x28),0);
-    iVar3 = query_object_flag_at_offset_0x1c_1046d6f8(param_1);
+    iVar3 = svc_is_debug_mode_enabled(param_1);
     if (iVar3 == 0) {
-      uVar2 = query_object_flag_at_offset_0x1c_1046d6f8(param_1);
+      uVar2 = svc_is_debug_mode_enabled(param_1);
       iVar3 = 0;
     }
     else {
-      uVar2 = query_object_flag_at_offset_0x1c_1046d6f8(param_1);
+      uVar2 = svc_is_debug_mode_enabled(param_1);
       iVar3 = 2;
     }
     svc_menu_display_dispatch(param_1,iVar3,uVar2,__frv_reg_unset(7));

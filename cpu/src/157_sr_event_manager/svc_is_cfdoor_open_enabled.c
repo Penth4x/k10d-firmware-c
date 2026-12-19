@@ -9,5 +9,5 @@
 uint svc_is_cfdoor_open_enabled(int param_1)
 
 {
-  return (uint)debug_flag_reader_0x0c(*(void **)(svc_ctrl_get_debug_flags(param_1)));
+  return (uint)debug_flag_reader_0x0c(svc_ctrl_get_debug_flags(param_1));
 }

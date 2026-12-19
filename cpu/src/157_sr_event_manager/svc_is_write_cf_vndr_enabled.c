@@ -9,5 +9,5 @@
 uint svc_is_write_cf_vndr_enabled(int param_1)
 
 {
-  return (uint)check_magic_at_offset_0xc(*(void **)(svc_ctrl_get_debug_flags(param_1)));
+  return (uint)check_magic_at_offset_0xc(svc_ctrl_get_debug_flags(param_1));
 }
