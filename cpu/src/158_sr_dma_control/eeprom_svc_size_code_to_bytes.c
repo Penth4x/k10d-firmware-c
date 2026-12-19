@@ -1,6 +1,9 @@
-/* @k10d map_index_to_bitmask @ 0x1046e3d8
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 158_sr_dma_control (unit names are model-proposed)
+/* @k10d eeprom_svc_size_code_to_bytes @ 0x1046e3d8
+ * name: verified (ROM-verified: EEPROM size-code to byte-count mapper)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Maps EEPROM size code to byte count: 1->0x80, 2->0x100, 3->0x200, 4->0x400,
+ *   5->0x800, 6->0x1000, 7->0x2000, 8->0x4000.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -9,43 +12,23 @@
 uint32_t eeprom_svc_size_code_to_bytes(int param_1)
 
 {
-  uint32_t uVar1;
-  cls_105a6f84 cStack_14;
-  
-  cls_105a6f84_new(&cStack_14);
-  copy_eight_bytes_from_struct(*(int *)(param_1 + 0x30),&cStack_14);
-  uVar1 = invoke_virtual_slot_two_10460a5c((void *)&cStack_14);
-  switch(uVar1) {
-  case 0:
-    uVar1 = 0;
-    break;
-  case 1:
-    uVar1 = 0x80;
-    break;
-  case 2:
-    uVar1 = 0x100;
-    break;
-  case 3:
-    uVar1 = 0x200;
-    break;
-  case 4:
-    uVar1 = 0x400;
-    break;
-  case 5:
-    uVar1 = 0x800;
-    break;
-  case 6:
-    uVar1 = 0x1000;
-    break;
-  case 7:
-    uVar1 = 0x2000;
-    break;
-  case 8:
-    uVar1 = 0x4000;
-    break;
-  default:
-    uVar1 = 0;
+  uint32_t size_code;
+  cls_105a6f84 eeprom_cfg;
+
+  cls_105a6f84_new(&eeprom_cfg);
+  copy_eight_bytes_from_struct(*(int *)(param_1 + 0x30),&eeprom_cfg);
+  size_code = invoke_virtual_slot_two_10460a5c((void *)&eeprom_cfg);
+  cls_105a6f84_delete(&eeprom_cfg,2);
+
+  switch(size_code) {
+    case 1:  return 0x80;
+    case 2:  return 0x100;
+    case 3:  return 0x200;
+    case 4:  return 0x400;
+    case 5:  return 0x800;
+    case 6:  return 0x1000;
+    case 7:  return 0x2000;
+    case 8:  return 0x4000;
+    default: return 0;
   }
-  cls_105a6f84_delete(&cStack_14,2);
-  return uVar1;
 }

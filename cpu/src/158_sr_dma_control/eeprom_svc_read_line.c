@@ -1,34 +1,32 @@
-/* @k10d copy_line_until_crlf @ 0x1046ee6c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 158_sr_dma_control (unit names are model-proposed)
+/* @k10d eeprom_svc_read_line @ 0x1046ee6c
+ * name: verified (ROM-verified: CRLF line splitter)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Copies a line from source buffer to destination until CRLF is found.
+ *   Returns byte count in *param_3, and 1 if line was terminated by CRLF.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t eeprom_svc_read_line(uint32_t param_1,char *param_2,int *param_3,void *param_4)
+uint32_t eeprom_svc_read_line(uint32_t param_1,char *src,int *len_out,void *dst)
 
 {
-  int iVar1;
-  int iVar2;
-  uint32_t uVar3;
-  
-  iVar1 = 0;
-  uVar3 = 0;
-  if (*param_2 != '\0') {
-    iVar2 = 1;
+  int pos = 0;
+  uint32_t terminated = 0;
+
+  if (*src != '\0') {
     do {
-      if ((param_2[iVar1] == '\r') && (param_2[iVar2] == '\n')) {
-        *(uint8_t *)((int)param_4 + iVar1) = 0;
-        iVar1 = iVar1 + 2;
-        uVar3 = 1;
+      if ((src[pos] == '\r') && (src[pos + 1] == '\n')) {
+        *(uint8_t *)((int)dst + pos) = 0;
+        pos += 2;
+        terminated = 1;
         break;
       }
-      *(char *)(iVar1 + (int)param_4) = param_2[iVar1];
-      iVar1 = iVar1 + 1;
-      iVar2 = iVar2 + 1;
-    } while (param_2[iVar1] != '\0');
+      *(char *)((int)dst + pos) = src[pos];
+      pos++;
+    } while (src[pos] != '\0');
   }
-  *param_3 = iVar1;
-  return uVar3;
+  *len_out = pos;
+  return terminated;
 }

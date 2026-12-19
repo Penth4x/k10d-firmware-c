@@ -1,80 +1,56 @@
-/* @k10d read_card_data_in_chunks @ 0x1046eea6
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 158_sr_dma_control (unit names are model-proposed)
+/* @k10d rom_dump_companion_to_sd @ 0x1046eea6
+ * name: verified (ROM-verified: COMPANION 256 KiB ROM dumper to SD)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
  * purpose:
- *   Allocates a 16KB buffer and iteratively reads 16KB chunks from a card device until the
- *   read operation fails or 16 chunks are processed.
- * summary:
- *   The function initializes a local structure and calls a virtual method (slot 5) on an
- *   object retrieved from get_or_create_camera_object, passing param_2. If successful, it
- *   allocates a 0x4000 (16KB) heap buffer. It then enters a loop up to 16 times, calling
- *   dispatch_event_with_timeout_1046f01e with an incrementing offset (starting at 0xc0000)
- *   and writing the result to the buffer via a virtual call (slot 8). After the loop, it
- *   calls a virtual method (slot 6) and frees the buffer. If the initial check or the loop
- *   fails, it sets error codes in a local struct and calls sr_dma_command.
+ *   Dumps 256 KiB of companion ROM to SD card in 16 x 16 KiB chunks
+ *   from 0x0C0000..0x0FFFFF -> CPU_ROM_STORE. Service menu item 7.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 int rom_dump_companion_to_sd(int param_1,void *param_2)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  int iVar6;
-  uint16_t *puVar7_h;
-  uint32_t auStack_3c[2];
-  struct {   /* stock frame layout: the callee reads past iStack_18 */
-    int iStack_18;
-    uint16_t uStack_14;
-    uint8_t pad_12[2];
-    int iStack_10;
-    uint32_t uStack_c;
-  } _cfg_18;
-  
-  
-  puVar7_h = (uint16_t *)auStack_3c;
-  _cfg_18.iStack_18 = 0;
-  _cfg_18.uStack_14 = 0;
-  _cfg_18.iStack_10 = 0;
-  iVar1 = get_or_create_camera_object();
-  piVar5 = *(int **)(iVar1 + 0xc);
-  _cfg_18.uStack_c = 0;
-  iVar2 = (((vtbl_entry*)(*piVar5))[5].fn)
-                    ((int)((vtbl_entry*)(*piVar5))[5].adj + (int)piVar5,param_2,0,&_cfg_18.uStack_c);
-  iVar1 = 0;
-  if (iVar2 != 0) {
+  EepromTransferReq cfg;
+  void *sd_fs;
+  uint8_t *rom_buf;
+  uint32_t handle = 0;
+  int ok;
+  uint chunk;
+  uint rom_addr;
+  uint16_t err_cmd[4];
+
+  cfg.offset = 0;
+  cfg.size = 0;
+  cfg.buffer = 0;
+  sd_fs = sdfs_from_camera();
+  call_with_offset_lock_10480e32(sd_fs,param_2);
+  ok = sdfs_open(sd_fs, param_2, 0, &handle);
+  if (ok != 0) {
     reset_subobject_at_offset_0x2c_104706a0(param_1);
-    iVar4 = 0;
-    iVar2 = heap_alloc_2(0x4000);
-    iVar3 = 0xc0000;
-    _cfg_18.uStack_14 = 0x4000;
-    _cfg_18.iStack_10 = iVar2;
-    do {
-      _cfg_18.iStack_18 = iVar3;
-      iVar1 = dispatch_event_with_timeout_1046f01e(param_1,&_cfg_18.iStack_18);
-      iVar6 = *piVar5;
-      if (iVar1 == 0) goto LAB_1046ef52;
-      (((vtbl_entry*)(iVar6))[8].fn)((int)((vtbl_entry*)(iVar6))[8].adj + (int)piVar5,_cfg_18.uStack_c,iVar2,0x4000)
-      ;
-      iVar3 = iVar3 + 0x4000;
-      iVar4 = iVar4 + 1;
-    } while (iVar4 < 0x10);
-    iVar6 = *piVar5;
-LAB_1046ef52:
-    (((vtbl_entry*)(iVar6))[6].fn)((int)((vtbl_entry*)(iVar6))[6].adj + (int)piVar5,_cfg_18.uStack_c);
-    heap_free_2((cls_105c0074 *)(iVar2));
+    rom_buf = (uint8_t *)heap_alloc_2(0x4000);
+    rom_addr = CPU_ROM_STORE;
+    cfg.size = 0x4000;
+    cfg.buffer = rom_buf;
+    for (chunk = 0; chunk < 16; chunk++) {
+      cfg.offset = rom_addr;
+      ok = dispatch_event_with_timeout_1046f01e(param_1,&cfg.offset);
+      if (ok == 0) break;
+      sdfs_write(sd_fs, handle, rom_buf, 0x4000);
+      rom_addr += 0x4000;
+    }
+    sdfs_close(sd_fs, handle);
+    heap_free_2((void *)rom_buf);
     reset_subobject_at_offset_0x2c_104706b2(param_1);
   }
-  if (iVar1 == 0) {
-    puVar7_h[1] = 7;
-    puVar7_h[3] = 0xff;
-    sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),puVar7_h[1],puVar7_h[3]
-                  );
+  if (ok == 0) {
+    err_cmd[0] = 0;
+    err_cmd[1] = 7;
+    err_cmd[2] = 0;
+    err_cmd[3] = 0xff;
+    sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),err_cmd[1],err_cmd[3]);
   }
-  return iVar1;
+  return ok;
 }

@@ -1,20 +1,14 @@
-/* @k10d compare_two_read_buffers @ 0x1046e95c
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 158_sr_dma_control (unit names are model-proposed)
+/* @k10d eeprom_svc_load_verify_lens_csv @ 0x1046e95c
+ * name: verified (ROM-verified: LENS 8-bit EEPROM load + verify from CSV)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
  * purpose:
- *   Reads two 0x800-byte buffers via helper calls, compares them byte-by-byte, and logs any
- *   mismatch.
- * summary:
- *   The function allocates two 0x800-byte heap buffers and calls
- *   call_subroutine_and_flag_on_error to populate each. It then iterates through the 2048
- *   bytes, comparing the contents of the two buffers. If a mismatch is found, it logs the
- *   offset and differing values using format_string_to_buffer_10545140 and sr_dma_command,
- *   and returns false. If all bytes match, it returns true. The function also manages a C++
- *   object (cls_105ab468) and calls sr_dma_command for logging at various stages.
+ *   Loads lens 8-bit EEPROM from CSV, writes back via CPUCOM SPI 0x67, re-reads and
+ *   compares byte-by-byte. Preserves exact 0x800 byte-compare verify loop.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 /* WARNING: Instruction at (ram,0x1046e9d6) overlaps instruction at (ram,0x1046e9d4)
     */
@@ -22,117 +16,106 @@
 bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
 
 {
-  int iVar1;
-  uint8_t *puVar2;
-  bool bVar4;
-  int iVar3;
-  uint8_t *puVar5;
-  int *piVar6;
-  void *pvVar7;
-  uint16_t *puVar8_h;
-  uint32_t auStackY_cc[2];   /* grown: written through an alias up to +8 */
-  uint8_t auStack_88 [80];
-  struct {   /* stock frame layout: the callee reads past uStack_38 */
-    uint32_t uStack_38;
-    uint16_t uStack_34;
-    uint8_t pad_32[2];
-    int iStack_30;
-    cls_105ab468 cStack_2c;
-    uint32_t uStack_c;
-  } _cfg_38;
-  
-  
-  puVar8_h = (uint16_t *)auStackY_cc;
-  _cfg_38.uStack_34 = 0;
-  _cfg_38.uStack_38 = 0;
-  _cfg_38.iStack_30 = 0;
+  EepromTransferReq cfg;
+  void *sd_fs;
+  uint8_t *csv_buf;
+  uint8_t *eeprom_buf;
+  uint8_t *verify_buf;
+  int eeprom_size = 0x800;
+  uint32_t handle = 0;
+  int ok;
+  bool verified;
+  char osd_buf[80];
+  uint16_t cmd[4];
+  cls_105ab468 file_obj;
+  int i;
+
+  cfg.offset = 0;
+  cfg.size = 0;
+  cfg.buffer = 0;
+  sd_fs = sdfs_from_camera();
   sr_dma_command(param_1,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
-  iVar1 = get_or_create_camera_object();
-  piVar6 = *(int **)(iVar1 + 0xc);
-  cls_105ab468_new(&_cfg_38.cStack_2c);
-  iVar1 = call_with_offset_lock_1048101c(piVar6,param_2,&_cfg_38.cStack_2c);
-  if (iVar1 == 0) {
-    bVar4 = false;
+  cls_105ab468_new(&file_obj);
+  ok = call_with_offset_lock_1048101c(sd_fs,param_2,&file_obj);
+  if (ok == 0) {
+    return false;
+  }
+  cfg.buffer = &handle;
+  ok = sdfs_open(sd_fs, param_2, 1, &handle);
+  if (ok == 0) {
+    return false;
+  }
+  csv_buf = (uint8_t *)heap_alloc_2(file_obj.field_0x10 + 1);
+  sdfs_read(sd_fs, handle, csv_buf, file_obj.field_0x10);
+  sdfs_close(sd_fs, handle);
+  reset_subobject_at_offset_0x2c_104706a0(param_1);
+  csv_buf[file_obj.field_0x10] = 0;
+  eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+  cfg.offset = 0;
+  cfg.size = (uint16_t)eeprom_size;
+  cfg.buffer = eeprom_buf;
+  call_subroutine_and_flag_on_error(param_1,&cfg,1);
+  verified = eeprom_svc_parse_csv_hex(param_1,(int)eeprom_buf,eeprom_size,(int)csv_buf);
+  if (verified) {
+    /* Write CSV data back to EEPROM */
+    cfg.offset = 0;
+    cfg.size = (uint16_t)eeprom_size;
+    cfg.buffer = eeprom_buf;
+    call_subroutine_and_set_flag(param_1,&cfg,1);
+    /* Re-read and verify */
+    verify_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+    cfg.offset = 0;
+    cfg.size = (uint16_t)eeprom_size;
+    cfg.buffer = verify_buf;
+    call_subroutine_and_flag_on_error(param_1,&cfg,1);
+    /* Exact stock verify loop: compare byte-by-byte */
+    for (i = 0; i < eeprom_size; i++) {
+      format_string_to_buffer_10545140(osd_buf,(char *)0x105a9560/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
+      cmd[0] = 0;
+      cmd[1] = 7;
+      cmd[2] = 0;
+      cmd[3] = 0xff;
+      sr_dma_command(param_1,3,1,osd_buf,cmd[1],cmd[3]);
+      if (eeprom_buf[i] != verify_buf[i]) {
+        format_string_to_buffer_10545140(osd_buf,(char *)0x105a9574/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
+        cmd[0] = 0;
+        cmd[1] = 7;
+        cmd[2] = 0;
+        cmd[3] = 0xff;
+        sr_dma_command(param_1,4,1,osd_buf,cmd[1],cmd[3]);
+        format_string_to_buffer_10545140(osd_buf,(char *)0x105a9588/*ROM*/,
+          (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)eeprom_buf[i]);
+        cmd[0] = 0;
+        cmd[1] = 7;
+        cmd[2] = 0;
+        cmd[3] = 0xff;
+        sr_dma_command(param_1,5,1,osd_buf,cmd[1],cmd[3]);
+        verified = false;
+        break;
+      }
+    }
+    heap_free_2((void *)verify_buf);
   }
   else {
-    _cfg_38.uStack_c = 0;
-    iVar1 = (((vtbl_entry*)(*piVar6))[5].fn)
-                      ((int)((vtbl_entry*)(*piVar6))[5].adj + (int)piVar6,param_2,1,&_cfg_38.uStack_c);
-    if (iVar1 == 0) {
-      bVar4 = false;
-    }
-    else {
-      puVar2 = (uint8_t *)heap_alloc_2(_cfg_38.cStack_2c.field_0x10 + 1);
-      (((vtbl_entry*)(*piVar6))[7].fn)
-                ((int)((vtbl_entry*)(*piVar6))[7].adj + (int)piVar6,_cfg_38.uStack_c,puVar2,_cfg_38.cStack_2c.field_0x10)
-      ;
-      (((vtbl_entry*)(*piVar6))[6].fn)((int)((vtbl_entry*)(*piVar6))[6].adj + (int)piVar6,_cfg_38.uStack_c);
-      reset_subobject_at_offset_0x2c_104706a0(param_1);
-      puVar2[_cfg_38.cStack_2c.field_0x10] = 0;
-      iVar1 = heap_alloc_2(0x800);
-      _cfg_38.uStack_38 = 0;
-      _cfg_38.uStack_34 = 0x800;
-      _cfg_38.iStack_30 = iVar1;
-      call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,1);
-      puVar5 = puVar2;
-      bVar4 = eeprom_svc_parse_csv_hex(param_1,iVar1,0x800,(int)puVar2);
-      if (bVar4) {
-        _cfg_38.uStack_38 = 0;
-        _cfg_38.uStack_34 = 0x800;
-        _cfg_38.iStack_30 = iVar1;
-        call_subroutine_and_set_flag(param_1,&_cfg_38.uStack_38,1);
-        iVar3 = heap_alloc_2(0x800);
-        _cfg_38.uStack_38 = 0;
-        _cfg_38.uStack_34 = 0x800;
-        _cfg_38.iStack_30 = iVar3;
-        call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,1);
-        pvVar7 = (void *)0x0;
-        do {
-          format_string_to_buffer_10545140(auStack_88,(char *)0x105a9560/*ROM*/,pvVar7,puVar5);
-          puVar8_h[1] = 7;
-          puVar8_h[3] = 0xff;
-          puVar5 = auStack_88;
-          sr_dma_command(param_1,3,1,auStack_88,puVar8_h[1],
-                         puVar8_h[3]);
-          if (*(char *)((int)pvVar7 + iVar1) != *(char *)((int)pvVar7 + iVar3)) {
-            format_string_to_buffer_10545140(auStack_88,(char *)0x105a9574/*ROM*/,pvVar7,puVar5);
-            puVar8_h[1] = 7;
-            puVar8_h[3] = 0xff;
-            sr_dma_command(param_1,4,1,auStack_88,puVar8_h[1],
-                           puVar8_h[3]);
-            format_string_to_buffer_10545140(auStack_88,(char *)0x105a9588/*ROM*/,(char *)(uint)*(byte *)((int)pvVar7 + iVar3),
-                         (char *)(uint)*(byte *)((int)pvVar7 + iVar1));
-            puVar8_h[1] = 7;
-            puVar8_h[3] = 0xff;
-            sr_dma_command(param_1,5,1,auStack_88,puVar8_h[1],
-                           puVar8_h[3]);
-            bVar4 = false;
-            break;
-          }
-          pvVar7 = (void *)((int)pvVar7 + 1);
-        } while ((int)pvVar7 < 0x800);
-        heap_free_2((cls_105c0074 *)iVar3);
-      }
-      else {
-        format_string_to_buffer_10545140(auStack_88,(char *)0x105a959c/*ROM*/,(void *)0x800,puVar5);
-        puVar8_h[1] = 4;
-        puVar8_h[3] = 7;
-        sr_dma_command(param_1,5,3,auStack_88,puVar8_h[1],
-                       puVar8_h[3]);
-      }
-      heap_free_2((cls_105c0074 *)iVar1);
-      heap_free_2((void *)puVar2);
-      reset_subobject_at_offset_0x2c_104706b2(param_1);
-      if (bVar4 != false) {
-        puVar8_h[1] = 0;
-        puVar8_h[3] = 0xff;
-        sr_dma_command(param_1,4,5,(void*)(0x105a95b4/*ROM*/),puVar8_h[1],
-                       puVar8_h[3]);
-      }
-    }
+    format_string_to_buffer_10545140(osd_buf,(char *)0x105a959c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
+    cmd[0] = 0;
+    cmd[1] = 4;
+    cmd[2] = 0;
+    cmd[3] = 7;
+    sr_dma_command(param_1,5,3,osd_buf,cmd[1],cmd[3]);
+  }
+  heap_free_2((void *)eeprom_buf);
+  heap_free_2((void *)csv_buf);
+  reset_subobject_at_offset_0x2c_104706b2(param_1);
+  if (verified) {
+    cmd[0] = 0;
+    cmd[1] = 0;
+    cmd[2] = 0;
+    cmd[3] = 0xff;
+    sr_dma_command(param_1,4,5,(void*)(0x105a95b4/*ROM*/),cmd[1],cmd[3]);
   }
   check_kernel_call_success_10459fea(0x7d0);
   update_field_at_offset_0x20(param_1);
-  cls_105ab468_delete(&_cfg_38.cStack_2c,2);
-  return bVar4;
+  cls_105ab468_delete(&file_obj,2);
+  return verified;
 }
