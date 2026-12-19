@@ -24,7 +24,7 @@ void initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
   
   param_1->field_0x57 = '\0';
   iVar1 = get_or_create_singleton_object_1050b118();
-  *(uint8_t **)(iVar1 + 0x58) = &param_1->field_0x40;
+  *(uint8_t **)(iVar1 + 0x58) = (uint8_t *)&param_1->field_0x40;
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);

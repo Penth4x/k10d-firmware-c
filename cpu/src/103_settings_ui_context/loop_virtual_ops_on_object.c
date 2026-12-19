@@ -27,7 +27,7 @@ void loop_virtual_ops_on_object(cls_105bb314 *param_1)
   
   (((vtbl_entry*)(param_1->field_0x0))[9].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[9].adj,0);
-  ppuVar2 = &((uint32_t *)&(param_1->field_0x4))[1];
+  ppuVar2 = (void **)&((uint32_t *)&(param_1->field_0x4))[1];
   set_flag_at_offset_eight_10427ba8(ppuVar2);
   do {
     init_object_with_two_ids_10427bba(ppuVar2);

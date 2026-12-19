@@ -21,8 +21,8 @@ int cls_105b7994_new(uint32_t *param_1,uint8_t param_2)
      (param_1 = (uint32_t *)heap_alloc((void *)0x6c), param_1 != (uint32_t *)0x0)) {
     cls_105a2c1c_new((cls_105a2c1c *)param_1);
     cls_1059e4e0_new(param_1 + 5);
-    cls_105b827c_new(param_1 + 6);
-    cls_105d8ae4_new(param_1 + 7);
+    cls_105b827c_new((cls_105b827c *)(param_1 + 6));
+    cls_105d8ae4_new((cls_105d8ae4 *)(param_1 + 7));
     param_1[4] = 0x105b7994/*ROM*/;
     param_1[5] = 0x105b7a3c/*ROM*/;
     param_1[6] = 0x105b7a64/*ROM*/;

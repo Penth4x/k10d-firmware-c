@@ -43,7 +43,7 @@ LAB_104c91d8:
     return false;
   }
   uVar1 = FUN_104c287e((int)(*(uint32_t *)(param_1 + 0xd8)), (int)(2));
-  iVar2 = init_buffer_with_pool_alloc(&_cfg_22c.cStack_22c,uVar1);
+  iVar2 = init_buffer_with_pool_alloc((int *)&_cfg_22c.cStack_22c, uVar1);
   if (iVar2 == 0) {
     uVar1 = 3;
     if (_cfg_22c.cStack_22c.field_0x10 != 2) {

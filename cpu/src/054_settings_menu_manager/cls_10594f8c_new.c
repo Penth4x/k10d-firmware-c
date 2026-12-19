@@ -37,7 +37,7 @@ int cls_10594f8c_new(cls_10594f8c *_self_p1,uint32_t param_2,void *r6_in,void *r
     *(uint8_t *)((int)param_1 + 0x37) = 0;
     (((vtbl_entry*)(param_1[4]))[2].fn)((int)((vtbl_entry*)(param_1[4]))[2].adj + (int)param_1);
     (((vtbl_entry*)(param_1[4]))[3].fn)((int)((vtbl_entry*)(param_1[4]))[3].adj + (int)param_1);
-    instantiate_and_link_object_graph_103be3a4(param_1,0,r6_in,r7_in);
+    instantiate_and_link_object_graph_103be3a4((cls_10594f8c *)param_1, 0, r6_in, r7_in);
   }
   return (int)param_1;
 }

@@ -30,7 +30,7 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   param_1->field_0xbc.b.field_0xbd = '\0';
   param_1->field_0xbc.b.field_0xbe = 0;
   iVar1 = get_or_create_singleton_object_1050b118();
-  *(uint8_t **)(iVar1 + 0x58) = &param_1->field_0x40;
+  *(uint8_t **)(iVar1 + 0x58) = (uint8_t *)&param_1->field_0x40;
   param_1->field_0xba = (param_2 & 1) != 0;
   param_1->field_0xbb = (param_2 & 0x10) != 0;
   if (param_1->field_0x4 == '\0') {

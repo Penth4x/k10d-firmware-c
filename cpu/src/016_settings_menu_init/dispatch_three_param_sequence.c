@@ -63,7 +63,7 @@ cls_10557ba8 * dispatch_three_param_sequence(cls_10557ba8 *obj)
     /* vtable entry 8: signed 16-bit this-adjustment + function pointer */
     ((vtbl_entry *)obj->field_0x0)[8].fn(
       (int)obj + (int)((vtbl_entry *)obj->field_0x0)[8].adj);
-    init_object_with_offset_field_1036add0(obj);
+    init_object_with_offset_field_1036add0((cls_105595a8 *)obj);
     write_second_field_via_helper_1036c486(obj, 180000);
     write_second_field_of_struct(obj, 0);
   }

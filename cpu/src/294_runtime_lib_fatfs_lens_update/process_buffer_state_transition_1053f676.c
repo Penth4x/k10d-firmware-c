@@ -27,7 +27,7 @@ int process_buffer_state_transition_1053f676(char *name_str, void *payload_src, 
   else {
     result = validate_alphanumeric_string(name_str);
     if ((result == 0) &&
-        (result = initialize_0x80_byte_record(name_str, payload_src, record_word, &record_ptr),
+        (result = initialize_0x80_byte_record(name_str, payload_src, record_word, (int *)&record_ptr),
          result == 0)) {
       if (*record_ptr == '\x11') {
         result = process_block_range(record_ptr);

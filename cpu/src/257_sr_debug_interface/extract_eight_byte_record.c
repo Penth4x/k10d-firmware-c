@@ -46,15 +46,15 @@ void extract_eight_byte_record(int param_1,uint8_t *param_2)
     param_2[1] = (char)uVar2;
     uVar2 = dispatch_on_state_two_or_three_1045d5da(acStack_18);
     param_2[2] = (char)uVar2;
-    uVar3 = invoke_virtual_slot_two_1045d4b0(acStack_18);
+    uVar3 = invoke_virtual_slot_two_1045d4b0((int *)acStack_18);
     param_2[3] = uVar3;
     uVar2 = invoke_virtual_slot_3_1045d494((int *)acStack_18);
     param_2[4] = (char)uVar2;
-    uVar3 = invoke_virtual_slot_two_1045d4ce(acStack_18);
+    uVar3 = invoke_virtual_slot_two_1045d4ce((int *)acStack_18);
     param_2[5] = uVar3;
-    uVar3 = call_virtual_slot_two_1045d50a(acStack_18);
+    uVar3 = call_virtual_slot_two_1045d50a((int *)acStack_18);
     param_2[6] = uVar3;
-    uVar3 = call_virtual_slot_two_1045d528(acStack_18);
+    uVar3 = call_virtual_slot_two_1045d528((int *)acStack_18);
     param_2[7] = uVar3;
   }
   cls_105a5d5c_delete(acStack_18,2);

@@ -103,7 +103,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
           _cfg_2cc.auStack_2cc[1] = cStack_4e0.field_0x20;
           _cfg_2cc.auStack_2cc[2] = cStack_4e0.field_0x24;
           _cfg_2cc.auStack_2cc[3] = cStack_4e0.field_0x28;
-          ppuVar11 = &cStack_4e0.field_0x2c;
+          ppuVar11 = (void **)&cStack_4e0.field_0x2c;
           _cfg_2cc.auStack_2cc[0] = cStack_4e0.field_0x1c;
           uVar3 = return_first_word_1045c514(ppuVar11);
           _cfg_2cc.uStack_2b8 = (short)uVar3;
@@ -200,7 +200,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   _cfg_40.auStack_40[2] = cStack_254.field_0x24;
                   _cfg_40.auStack_40[3] = cStack_254.field_0x28;
                   _cfg_40.auStack_40[0] = cStack_254.field_0x1c;
-                  ppuVar11 = &cStack_254.field_0x2c;
+                  ppuVar11 = (void **)&cStack_254.field_0x2c;
                   uVar3 = return_first_word_1045c514(ppuVar11);
                   _cfg_40.uStack_2c = (short)uVar3;
                   uVar3 = return_first_word_1045c514(ppuVar11);

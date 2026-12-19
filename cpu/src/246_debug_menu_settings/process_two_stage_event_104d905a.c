@@ -48,7 +48,7 @@ uint32_t process_two_stage_event_104d905a(uint32_t param_1,int *param_2,uint32_t
     if (((bVar1) || (iVar2 = read_two_config_values(param_1,param_2,param_3), iVar2 != 0)) &&
        (iVar2 = dispatch_event_to_handler_104d9160(param_1,param_2,param_3), iVar2 != 0)) {
       cls_105bb0b8_new(&_cfg_48.cStack_28);
-      iVar2 = extract_substring_from_buffer(param_2,&_cfg_48.cStack_28);
+      iVar2 = extract_substring_from_buffer(param_2, (int *)&_cfg_48.cStack_28);
       if (iVar2 != 0) {
         if (bVar1) {
           iVar2 = validate_and_copy_string((uint32_t *)(&_cfg_48.cStack_28),(char *)(0x105ba3ec/*ROM*/));

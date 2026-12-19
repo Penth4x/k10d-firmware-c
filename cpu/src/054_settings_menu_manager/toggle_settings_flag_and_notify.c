@@ -36,7 +36,7 @@ void toggle_settings_flag_and_notify(cls_10594e70 *param_1,uint16_t param_2)
   uVar2 = param_1->field_0xc & 1;
   if ((uVar2 == 1) && (param_1->field_0x38 == '\0')) {
     write_value_to_seventy_ids(param_1,1);
-    register_menu_item_with_value(param_1,0x1010014,0xffffffe8);
+    register_menu_item_with_value((int *)param_1, 0x1010014, 0xffffffe8);
     iVar1 = menu_item_register((int)param_1->field_0x0,0x1010015);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     iVar1 = menu_item_register((int)param_1->field_0x0,0x1010033);
@@ -49,7 +49,7 @@ void toggle_settings_flag_and_notify(cls_10594e70 *param_1,uint16_t param_2)
   }
   else if ((uVar2 != 1) && (param_1->field_0x38 != '\0')) {
     write_value_to_seventy_ids(param_1,0);
-    register_menu_item_with_value(param_1,0x1010014,0x18);
+    register_menu_item_with_value((int *)param_1, 0x1010014, 0x18);
     iVar1 = menu_item_register((int)param_1->field_0x0,0x1010015);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
     iVar1 = menu_item_register((int)param_1->field_0x0,0x1010033);

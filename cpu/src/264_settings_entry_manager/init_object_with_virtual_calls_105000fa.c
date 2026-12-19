@@ -20,7 +20,7 @@ uint32_t init_object_with_virtual_calls_105000fa(cls_105d4c70 *param_1)
   uVar2 = read_table_entry_field(pvVar1,0xc0);
   param_1->field_0x14 = uVar2;
   iVar4 = *(int *)(param_1->field_0x18 + 4);
-  pcVar3 = &param_1->field_0x4;
+  pcVar3 = (cls_1059e408 *)&param_1->field_0x4;
   (((vtbl_entry*)(iVar4))[3].fn)
             (param_1->field_0x18 + 4 + (int)((vtbl_entry*)(iVar4))[3].adj,pcVar3,0x8000000e/*SDRAM*/);
   iVar4 = *(int *)(param_1->field_0x18 + 4);

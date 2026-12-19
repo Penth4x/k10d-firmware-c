@@ -18,7 +18,7 @@ uint32_t * cls_10562400_new(uint32_t *param_1)
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x2c68), param_1 != (uint32_t *)0x0)) {
-    cls_105bb314_new(param_1);
+    cls_105bb314_new((cls_105bb314 *)param_1);
     cls_1059e478_new(param_1 + 0xb07);
     cls_105a2a8c_new((cls_105a2a8c *)(param_1 + 0xb08));
     *param_1 = 0x10562400/*ROM*/;
@@ -48,7 +48,7 @@ uint32_t * cls_10562400_new(uint32_t *param_1)
     *(uint8_t *)((int)param_1 + 0x2c4d) = 0;
     *(uint8_t *)((int)param_1 + 0x2c4e) = 0;
     *(uint8_t *)((int)param_1 + 0x2c4f) = 1;
-    cls_105626c8_new(param_1 + 0xb14);
+    cls_105626c8_new((cls_105626c8 *)(param_1 + 0xb14));
   }
   return param_1;
 }

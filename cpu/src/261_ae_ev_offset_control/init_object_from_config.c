@@ -35,7 +35,7 @@ uint32_t init_object_from_config(cls_105d4190 *param_1)
   uVar2 = read_table_entry_field(pvVar1,0xb);
   param_1->field_0x114 = uVar2;
   uVar2 = irq_dispatch_prologue();
-  pcVar3 = &param_1->field_0x4;
+  pcVar3 = (cls_1059e430 *)&param_1->field_0x4;
   set_if_null_and_report((uint32_t)(uVar2),(int)(0x12),(uint32_t)(pcVar3));
   set_if_null_and_report((uint32_t)(uVar2),(int)(0x13),(uint32_t)(pcVar3));
   set_if_null_and_report((uint32_t)(uVar2),(int)(0x14),(uint32_t)(pcVar3));

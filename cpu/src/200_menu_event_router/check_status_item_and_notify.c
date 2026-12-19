@@ -42,7 +42,7 @@ bool check_status_item_and_notify(cls_105b5410 *param_1,int param_2)
       return bVar5;
     }
     if (param_2 != 0xb) {
-      bVar5 = status_item_newly_asserted(&param_1->field_0x4,*(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
+      bVar5 = status_item_newly_asserted((cls_105a8a1c *)&param_1->field_0x4, *(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
       return bVar5;
     }
     iVar1 = status_item_asserted(&param_1->sub_105a8a1c,iRam105b52f0);

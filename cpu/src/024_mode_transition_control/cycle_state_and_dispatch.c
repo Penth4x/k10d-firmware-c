@@ -41,7 +41,7 @@ LAB_1036e332:
   if (state != 0) {
     mapped_pair = map_mode_state_pair(obj);
     set_field_and_call_handler(&obj->field_0x40, mapped_pair);
-    init_object_with_three_params_1036e1d6(obj);
+    init_object_with_three_params_1036e1d6((cls_105b9458 *)obj);
     (((vtbl_entry *)obj->field_0x0)[8].fn)((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
     request_ui_sync_code_4(&obj->field_0x18);
   }

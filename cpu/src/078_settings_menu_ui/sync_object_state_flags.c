@@ -39,6 +39,6 @@ void sync_object_state_flags(cls_1059656c *param_1,uint32_t param_2)
     apply_setting_from_table(param_1,5,(uint)(byte)param_1->field_0x24);
     param_1->field_0x24 = 0xff;
   }
-  update_state_and_notify(param_1,param_2);
+  update_state_and_notify((uint32_t *)param_1, param_2);
   return;
 }

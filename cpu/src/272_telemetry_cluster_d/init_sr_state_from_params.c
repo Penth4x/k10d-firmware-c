@@ -36,6 +36,6 @@ void init_sr_state_from_params(int param_1)
   bVar3 = settings_getter(iVar4,0x52);
   iVar4 = lookup_table_value_minus_offset(&cStack_c,(uint)bVar2,(uint)bVar3);
   *(int *)(param_1 + 0x130) = iVar4;
-  virtual_destructor_free_104266ce(&cStack_c,2);
+  virtual_destructor_free_104266ce((uint32_t *)&cStack_c, 2);
   return;
 }

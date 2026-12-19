@@ -41,11 +41,11 @@ cls_105b41d0 * construct_event_handler_list(cls_105b41d0 *existing_obj)
   do {
     entry_ptr = handler_table + table_offset;
     (((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].fn)(((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].adj + entry_ptr,handler_index);
-    write_field_at_offset_c(obj,entry_ptr);
+    write_field_at_offset_c((cls_105b4160 *)obj, entry_ptr);
     entry_ptr = handler_table + table_offset + 0xc;
     (((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].fn)
               (((vtbl_entry*)(*(int *)(entry_ptr + 8)))[2].adj + entry_ptr,handler_index + 1);
-    write_field_at_offset_c(obj,entry_ptr);
+    write_field_at_offset_c((cls_105b4160 *)obj, entry_ptr);
     handler_index = handler_index + 2;
     table_offset = table_offset + 0x18;
     remaining = remaining + -1;

@@ -17,7 +17,7 @@ int cls_105ba0cc_new(cls_105ba0cc *param_1)
   if ((param_1 != (cls_105ba0cc *)0x0) ||
      (param_1 = (cls_105ba0cc *)heap_alloc((void *)0x2b1c), param_1 != (cls_105ba0cc *)0x0)) {
     *(uint32_t *)&param_1[2].field_0xde0 = 0x105ba0cc/*ROM*/;
-    initialize_heap_object(param_1);
+    initialize_heap_object((uint32_t *)param_1);
     initialize_heap_object(&param_1->field_0x2f8);
     construct_object_with_six_subinits(&param_1->field_0x5f0);
     construct_object_with_six_subinits(&param_1->field_0xe98);

@@ -35,7 +35,7 @@ void copy_and_dispatch_two_params(void *dest_buf, void *src_ptr)
     *(uint32_t *)(dst_buf + off) = *(uint32_t *)(clamp_dest + off);
     idx = off;
   } while (off != 0);
-  copy_four_words(dest_buf, dst_buf);
+  copy_four_words(dest_buf, (uint32_t *)dst_buf);
   free_heap_if_flagged_1045c402(dst_buf, 2);
   free_heap_if_flagged_1045c402(pair, 2);
   return;

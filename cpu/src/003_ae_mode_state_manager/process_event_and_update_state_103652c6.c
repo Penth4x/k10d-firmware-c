@@ -33,7 +33,7 @@ uint32_t process_event_and_update_state_103652c6(int *obj)
       slot_result = FUN_1047e4e6((int *)(sub_obj));
       *(uint16_t *)((int)obj + 0x21e) = slot_result;
     }
-    init_object_and_call_virtual_slot_10364b70(obj);
+    init_object_and_call_virtual_slot_10364b70((cls_105aae94 *)obj);
     return_code = 1;
   }
   else {

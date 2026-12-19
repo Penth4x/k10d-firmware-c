@@ -85,7 +85,7 @@ code_r0x1036651c:
     break;
   case 0xd:
     call_helper_on_struct_field_1036c4a8();
-    event_code = poll_subsystem_state_change(mode_obj);
+    event_code = poll_subsystem_state_change((cls_105b9458 *)mode_obj);
     if (event_code == 0) {
       if ((mode_obj->field_0x14 == '\0') &&
           (byte_0x27c = read_byte_at_offset_0x27c(mode_obj), byte_0x27c == '\0')) {
@@ -101,7 +101,7 @@ code_r0x1036651c:
     goto LAB_10366486;
   case 0xe:
     call_helper_on_struct_field_1036c4a8();
-    event_code = poll_and_confirm_state_change(mode_obj);
+    event_code = poll_and_confirm_state_change((cls_105b9458 *)mode_obj);
     if (event_code == 0) {
       if ((mode_obj->field_0x14 == '\0') &&
           (byte_0x27c = read_byte_at_offset_0x27c(mode_obj), byte_0x27c == '\0')) {

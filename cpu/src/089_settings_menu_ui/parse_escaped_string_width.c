@@ -82,7 +82,7 @@ LAB_103fe762:
   if (uVar6 < uVar5) {
     uVar6 = uVar5;
   }
-  alloc_two_word_pair_1045c3dc(apuStack_20 + 1,uVar6,uStack_28);
+  alloc_two_word_pair_1045c3dc((uint32_t *)(apuStack_20 + 1), uVar6, uStack_28);
   iVar3 = 8;
   do {
     iVar7 = iVar3 + -4;

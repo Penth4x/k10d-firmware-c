@@ -18,7 +18,7 @@ void cls_105b5834_delete(cls_105b5834 *param_1,uint param_2)
     param_1->field_0x0 = 0x105b5834/*ROM*/;
     param_1->field_0x8 = 0x105b5864/*ROM*/;
     reset_vtable_and_free_if_flagged_104cee74(&param_1->field_0x4,0);
-    cls_105b57dc_delete(param_1,0);
+    cls_105b57dc_delete((uint32_t *)param_1, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

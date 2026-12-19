@@ -126,9 +126,9 @@ LAB_1042ead0:
     iVar7 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xd));
     iVar8 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0x15));
     read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xb));
-    cls_105a6eac_new(frame_.auStack_10);
+    cls_105a6eac_new((cls_105a6eac *)frame_.auStack_10);
     copy_four_bytes_from_struct_field_1045e59a(param_1[0x18],frame_.auStack_10);
-    iVar9 = extract_field_by_index_10460366(frame_.auStack_10,0);
+    iVar9 = extract_field_by_index_10460366((cls_105a6eac *)frame_.auStack_10, 0);
     if (((((iVar9 == 7) || (iVar9 == 8)) || ((iVar9 == 9 || ((iVar9 == 10 || (iVar9 == 0xb)))))) ||
         (iVar9 == 0xc)) || (((iVar3 == 1 || (iVar7 == 1)) || (iVar8 == 1)))) {
       uVar11 = 0x82;
@@ -166,7 +166,7 @@ LAB_1042ead0:
       }
     }
 LAB_1042eca0:
-    cls_105a6eac_delete(frame_.auStack_10,2);
+    cls_105a6eac_delete((cls_105a6eac *)frame_.auStack_10, 2);
     return uVar11;
   default:
     return 0x81;

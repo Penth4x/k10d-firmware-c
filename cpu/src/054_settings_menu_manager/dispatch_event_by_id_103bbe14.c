@@ -318,7 +318,7 @@ code_r0x103bc2d4:
                     apply_setting_from_table(param_1,iVar1,(uint)bRam10594e60);
                     uVar4 = 6;
                   }
-                  dispatch_seven_virtual_commands_103bd574(param_1,uVar4);
+                  dispatch_seven_virtual_commands_103bd574((int *)param_1, uVar4);
                   return;
                 }
                 if (iVar3 == 0) {
@@ -330,14 +330,14 @@ code_r0x103bc2d4:
                 apply_setting_from_table(param_1,iVar1,(uint)bRam10594e59);
                 uVar4 = 6;
               }
-              dispatch_virtual_event_by_index(param_1,uVar4);
+              dispatch_virtual_event_by_index((int *)param_1, uVar4);
               return;
             }
             apply_setting_from_table(param_1,(uint)(iVar3 != 0),(uint)bRam10594e52);
             uVar4 = 6;
           }
         }
-        register_menu_item_by_index_103bd0e0(param_1,uVar4);
+        register_menu_item_by_index_103bd0e0((int *)param_1, uVar4);
         return;
       }
     }

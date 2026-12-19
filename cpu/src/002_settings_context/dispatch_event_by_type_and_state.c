@@ -128,7 +128,7 @@ joined_r0x10363314:
     break;
   case 0x19:
     if (obj->field_0x21e != 0) {
-      set_state_and_init_subobject(obj);
+      set_state_and_init_subobject((cls_10558a60 *)obj);
     }
     break;
   case 0x25:
@@ -149,7 +149,7 @@ LAB_10363490:
     break;
   case 0x27:
   case 0x28:
-    dispatch_mode_transition_10364bdc(obj);
+    dispatch_mode_transition_10364bdc((cls_10559218 *)obj);
     break;
   default:
   }

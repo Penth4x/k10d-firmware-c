@@ -22,7 +22,7 @@ cls_105bb0ec * cls_105bb0ec_new(cls_105bb0ec *param_1)
   
   if ((param_1 != (cls_105bb0ec *)0x0) || (param_1 = (cls_105bb0ec *)heap_alloc((void *)0x98), param_1 != (cls_105bb0ec *)0x0)) {
     cls_1059e128_new((cls_1059e128 *)param_1);
-    cls_105b8234_new(&param_1->field_0x40);
+    cls_105b8234_new((cls_105b8234 *)&param_1->field_0x40);
     param_1->field_0x0 = (uintptr_t)((void *)0x105bb0ec/*ROM*/);
     ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105bb1d4/*ROM*/);
     param_1->field_0x18 = (uintptr_t)((void *)0x105bb1f4/*ROM*/);

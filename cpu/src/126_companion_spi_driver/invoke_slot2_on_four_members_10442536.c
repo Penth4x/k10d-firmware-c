@@ -15,7 +15,7 @@ bool invoke_slot2_on_four_members_10442536(cls_105a0d28 *param_1)
   bool bVar4;
   bool bVar5;
   
-  ppuVar1 = &param_1->field_0x4;
+  ppuVar1 = (void **)&param_1->field_0x4;
   puVar2 = *ppuVar1;
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)*ppuVar1 + 4)))[3].fn)

@@ -29,12 +29,12 @@ int update_state_and_set_timeout_flags(cls_105983cc *param_1,int param_2)
     if (param_2 == 0xe) {
       if (param_1->field_0x20 != '\0') {
         param_1->field_0x20 = param_1->field_0x20 + -1;
-        update_two_values_with_digit_count(param_1);
+        update_two_values_with_digit_count((int *)param_1);
       }
     }
     else if ((param_2 == 0xd) && ((byte)param_1->field_0x20 < 0x21)) {
       param_1->field_0x20 = param_1->field_0x20 + 1;
-      update_two_values_with_digit_count(param_1);
+      update_two_values_with_digit_count((int *)param_1);
     }
   }
   pcVar1 = param_1;

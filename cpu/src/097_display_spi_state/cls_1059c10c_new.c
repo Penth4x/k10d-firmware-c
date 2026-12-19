@@ -59,13 +59,13 @@ uint32_t * cls_1059c10c_new(cls_1059c10c *_self_p1)
     init_0x142_byte_buffer((char *)((int)param_1 + 0x96a));
     init_0x142_byte_buffer(param_1 + 0x2ab);
     init_0x142_byte_buffer((char *)((int)param_1 + 0xbee));
-    init_0x142_byte_buffer(param_1 + 0x34c);
+    init_0x142_byte_buffer((void *)(param_1 + 0x34c));
     init_0x142_byte_buffer((char *)((int)param_1 + 0xe72));
-    init_0x142_byte_buffer(param_1 + 0x3ed);
+    init_0x142_byte_buffer((void *)(param_1 + 0x3ed));
     init_0x142_byte_buffer((char *)((int)param_1 + 0x10f6));
-    init_0x142_byte_buffer(param_1 + 0x48e);
+    init_0x142_byte_buffer((void *)(param_1 + 0x48e));
     init_0x142_byte_buffer((char *)((int)param_1 + 0x137a));
-    cls_105d54e0_new(param_1 + 0x52f);
+    cls_105d54e0_new((cls_105d54e0 *)(param_1 + 0x52f));
     param_1[0x538] = 0;
     param_1[0x539] = 0;
     param_1[0x53a] = 0;

@@ -38,7 +38,7 @@ void initialize_mode_dependent_context(void *dest_base, void *mode_desc)
   alloc_and_zero_two_words_1045bc0e(heap_pair_a);
   alloc_and_zero_two_words_1045c3bc(heap_pair_b);
   store_two_words_to_memory(heap_pair_a, 0, 0);
-  copy_eight_bytes_1045bf68(ctx_arr[0], heap_pair_a);
+  copy_eight_bytes_1045bf68((uint32_t *)ctx_arr[0], heap_pair_a);
 
   mode_sel = *(char *)((int)mode_desc + 0x34);
   if ((mode_sel == '\0') || (mode_sel == '\x01')) {

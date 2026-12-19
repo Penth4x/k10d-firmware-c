@@ -16,6 +16,6 @@
 void call_slot2_on_offset4(int param_1,uint32_t param_2)
 
 {
-  dispatch_single_subobj((char *)(param_1 + 4),param_2);
+  dispatch_single_subobj((cls_1059e408 *)(param_1 + 4), param_2);
   return;
 }

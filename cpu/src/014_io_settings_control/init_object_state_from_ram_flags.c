@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t init_object_state_from_ram_flags(cls_105b9458 *obj)
+uint32_t init_object_state_from_ram_flags(void *obj)
 
 {
   uint32_t stack_buf[1];

@@ -76,7 +76,7 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
     else {
       frame_.uStack_34 = param_2 & 0x100;
       if ((frame_.uStack_34 == 0) || ((param_3 & 0xffd9) == 0)) {
-        iVar2 = dispatch_parsed_string_result((char *)param_1,&frame_.pvStack_24,&frame_.pcStack_2c);
+        iVar2 = dispatch_parsed_string_result((char *)param_1, &frame_.pvStack_24, (int *)&frame_.pcStack_2c);
         pvVar1 = frame_.pvStack_24;
         if (iVar2 == 0) {
           if (*(short *)(*(int *)((int)frame_.pvStack_24 + 100) + 0xe) == 0) {

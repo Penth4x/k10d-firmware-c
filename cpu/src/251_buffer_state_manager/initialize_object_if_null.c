@@ -27,7 +27,7 @@ uint32_t initialize_object_if_null(cls_105bce58 *param_1)
   if ((param_1->field_0x0 == 0) && (iVar1 = call_helper_on_field_0x28_104e0bfc((int)param_1), iVar1 != 0)) {
     init_two_pointers_via_helper(param_1,1);
     invoke_virtual_then_call_helper_104e0c0e(param_1);
-    uVar2 = dispatch_state_handler(param_1,2,0);
+    uVar2 = dispatch_state_handler((int *)param_1, 2, 0);
   }
   return uVar2;
 }

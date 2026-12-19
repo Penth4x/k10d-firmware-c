@@ -126,7 +126,7 @@ cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
     param_1->field_0x13c = 0;
     param_1->field_0x140 = 0;
     param_1->field_0x144 = 0;
-    construct_large_camera_object(&param_1->field_0x148);
+    construct_large_camera_object((cls_105a6d8c *)&param_1->field_0x148);
     param_1->field_0x678 = 0;
     param_1->field_0x67a = 0;
     param_1->field_0x690 = 0;
@@ -324,7 +324,7 @@ cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
         *(uint8_t *)(puVar3 + 0x17) = 0;
         *(uint8_t *)((int)puVar3 + 0x5d) = 0;
         *(uint8_t *)((int)puVar3 + 0x5e) = 0;
-        zero_init_0x94_byte_struct(puVar3 + 0x18);
+        zero_init_0x94_byte_struct((uint16_t *)(puVar3 + 0x18));
         puVar3[0x3d] = 0;
       }
     }
@@ -483,12 +483,12 @@ cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
         *(uint8_t *)((int)puStack_4c + 0x39) = 1;
         *(uint8_t *)((int)puStack_4c + 0x3a) = 0;
         *(uint8_t *)((int)puStack_4c + 0x3b) = 0;
-        zero_init_36_byte_struct(puStack_4c + 0xf);
-        init_0x20_byte_object(puStack_4c + 0x18);
+        zero_init_36_byte_struct((uint16_t *)(puStack_4c + 0xf));
+        init_0x20_byte_object((uint8_t *)(puStack_4c + 0x18));
         init_100_byte_struct(puStack_4c + 0x20);
         zero_initialize_60_byte_object(puStack_4c + 0x39);
-        alloc_and_init_0x2050_buffer(puStack_4c + 0x48);
-        init_16_byte_struct(puStack_4c + 0x85c);
+        alloc_and_init_0x2050_buffer((uint16_t *)(puStack_4c + 0x48));
+        init_16_byte_struct((uint16_t *)(puStack_4c + 0x85c));
         *(uint8_t *)(puStack_4c + 0x860) = 0;
         puStack_4c[0x861] = 0;
       }

@@ -35,7 +35,7 @@ int get_lens_info_string(void *param_1,char *param_2)
     iVar1 = -0x16;
   }
   else {
-    iVar1 = lookup_table_entry_by_match(param_1,&frame_.pvStack_14);
+    iVar1 = lookup_table_entry_by_match(param_1, (uint32_t *)&frame_.pvStack_14);
     if (iVar1 == 0) {
       if (*(short *)(*(int *)((int)frame_.pvStack_14 + 100) + 0xe) == 0) {
         iVar1 = scan_record_array_for_marker(frame_.pvStack_14,frame_.auStack_20,frame_.acStack_2c);

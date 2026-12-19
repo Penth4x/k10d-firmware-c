@@ -91,7 +91,7 @@ cls_10558104 * dispatch_mode_event_handler_10370f4a(cls_10558104 *param_1,int *p
     case 0x17:
       break;
     case 0xc:
-      copy_struct_bytes_to_sram(param_1);
+      copy_struct_bytes_to_sram((uint8_t *)param_1);
       goto LAB_10371340;
     case 0xd:
       iVar1 = step_mode_parameter_value(param_1,1);
@@ -156,7 +156,7 @@ LAB_103712e4:
       set_fields_and_call_virtual_slot(param_1);
       goto LAB_103713a4;
     case 0x18:
-      copy_struct_bytes_to_sram(param_1);
+      copy_struct_bytes_to_sram((uint8_t *)param_1);
 LAB_10371340:
       init_object_and_call_virtual_slot_103721ea(param_1);
       goto LAB_103713a4;
@@ -199,7 +199,7 @@ code_r0x1037138e:
   case 0xd:
   case 0x25:
     call_helper_on_struct_field_1036c4a8();
-    iVar1 = poll_for_matching_event_103724dc(param_1);
+    iVar1 = poll_for_matching_event_103724dc((cls_105b9458 *)param_1);
     if (iVar1 == 0) {
       if ((param_1->field_0x14 == '\0') && (cVar4 = read_byte_at_offset_0x290(param_1), cVar4 == '\0')) {
         init_object_with_sram_ref_103722e0(param_1,0x13);
@@ -215,7 +215,7 @@ code_r0x1037138e:
   case 0xe:
   case 0x26:
     call_helper_on_struct_field_1036c4a8();
-    iVar1 = poll_sensor_status_change(param_1);
+    iVar1 = poll_sensor_status_change((cls_105b9458 *)param_1);
     if (iVar1 == 0) {
       if ((param_1->field_0x14 == '\0') && (cVar4 = read_byte_at_offset_0x290(param_1), cVar4 == '\0')) {
         init_object_with_sram_ref_103722e0(param_1,0x13);

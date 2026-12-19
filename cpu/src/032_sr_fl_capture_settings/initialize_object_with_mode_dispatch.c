@@ -75,7 +75,7 @@ LAB_10371590:
       register_three_menu_items_10404a44(puVar6,*(uint16_t *)(param_1->field_0x7c + 4),
                    *(uint16_t *)(param_1->field_0x7c + 6));
       read_two_shorts_from_param2_10372684(param_1,&param_1->field_0x80);
-      init_object_with_offset_0x20(param_1);
+      init_object_with_offset_0x20((cls_10598538 *)param_1);
     }
     if (param_1->field_0x18 == 0) {
       if (param_1->field_0x15 != '\0') {

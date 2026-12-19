@@ -23,6 +23,6 @@ cls_105b34ec * init_menu_item_object(cls_105b34ec *param_1, uint32_t param_2, ui
   enable_display_output(param_1);
   clear_flag_at_offset_0x4c_10488f62(param_1);
   clear_byte_at_offset_0x4d_10488f82(param_1);
-  classic_menu_item_render(param_1,(uint32_t)param_2,(uint32_t)param_3,(void *)(uint32_t)param_4);
+  classic_menu_item_render((uint32_t *)param_1, (uint32_t)param_2, (uint32_t)param_3, (void *)(uint32_t)param_4);
   return param_1;
 }

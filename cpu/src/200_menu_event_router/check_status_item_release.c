@@ -52,7 +52,7 @@ uint check_status_item_release(cls_105b5410 *param_1,int param_2)
       return (uint)bVar6;
     }
     if (param_2 != 0xb) {
-      uVar4 = status_item_newly_released(&param_1->field_0x4,*(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
+      uVar4 = status_item_newly_released((cls_105a8a1c *)&param_1->field_0x4, *(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
       return uVar4;
     }
     iVar1 = test_status_item_bit_1046b1a2(&param_1->sub_105a8a1c,iRam105b52f0);

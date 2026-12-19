@@ -48,10 +48,10 @@ void handle_object_state_transition(int *param_1,int param_2)
       puVar4[1] = 0x800158dc/*SDRAM*/;
       retry_operation_five_times_1036f156((void *)param_1,2,param_1 + 0x2a,0x80015d04/*SDRAM*/,*puVar4,puVar4[1]);
     }
-    dispatch_event_with_state_check_1036f384(param_1,0);
+    dispatch_event_with_state_check_1036f384((cls_10557f3c *)param_1, 0);
     (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
     request_ui_sync_code_4((void *)param_1[0xb]);
-    clear_two_flags_and_init_subobj(param_1);
+    clear_two_flags_and_init_subobj((cls_10557f3c *)param_1);
     return;
   }
   bVar1 = false;
@@ -63,6 +63,6 @@ void handle_object_state_transition(int *param_1,int param_2)
     return;
   }
 LAB_1036efdc:
-  init_three_stage_object(param_1);
+  init_three_stage_object((cls_10557f3c *)param_1);
   return;
 }

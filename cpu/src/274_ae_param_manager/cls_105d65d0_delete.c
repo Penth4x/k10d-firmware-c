@@ -19,7 +19,7 @@ void cls_105d65d0_delete(cls_105d65d0 *param_1,uint param_2)
   if (param_1 != (cls_105d65d0 *)0x0) {
     param_1->field_0x8 = 0x105d65d0/*ROM*/;
     cls_105b6554_delete((cls_105b6554 *)&((uint32_t *)&(param_1->field_0x1b4))[12],2);
-    cls_105b6174_delete(&param_1->field_0x1b4,2);
+    cls_105b6174_delete((cls_105b6174 *)&param_1->field_0x1b4, 2);
     cls_105d6608_delete((cls_105d6608 *)&param_1->field_0x140,2);
     destroy_cls_105b6a00_members(&param_1->field_0xfc,2);
     cls_105b6aa0_delete((cls_105b6aa0 *)&param_1->field_0xec,2);

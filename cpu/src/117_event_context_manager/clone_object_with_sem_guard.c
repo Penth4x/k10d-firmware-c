@@ -34,7 +34,7 @@ int clone_object_with_sem_guard(int param_1,void *param_2)
       pcVar2[2].field_0x0 = 0;
       *(uint8_t *)&pcVar2[2].field_0x4 = 0;
       pcVar2[2].field_0x8 = 0;
-      copy_four_words_and_byte(pcVar2,param_2);
+      copy_four_words_and_byte((uint32_t *)pcVar2, (uint32_t *)param_2);
       copy_four_words_and_byte((uint32_t *)(pcVar2 + 1),(uint32_t *)((int)param_2 + 0x14));
       pcVar2[2].field_0x0 = *(uint32_t *)((int)param_2 + 0x28);
       *(uint8_t *)&pcVar2[2].field_0x4 = *(uint8_t *)((int)param_2 + 0x2c);

@@ -31,12 +31,12 @@ void build_mode_config_block(void *dest_cfg_ptr, void *mode_desc_ptr)
   /* cfg_local[0] = &cfg_local[5] encodes the dest_cfg_ptr - 32 offset
      in the original's frame layout; allocate_and_init_widget writes
      the 16-byte config block at that address. */
-  cfg_local[0] = cfg_local + 5;
-  allocate_and_init_widget(cfg_local[0]);
+  cfg_local[0] = (uint32_t ***)&cfg_local[5];
+  allocate_and_init_widget((uint32_t *)cfg_local[0]);
   alloc_and_zero_two_words_1045bc0e(buf_a);
   alloc_and_zero_two_words_1045c3bc(buf_b);
   store_two_words_to_memory(buf_a, 0, 0);
-  copy_eight_bytes_1045bf68(cfg_local[0], buf_a);
+  copy_eight_bytes_1045bf68((uint32_t *)cfg_local[0], buf_a);
 
   /* mode selector byte at offset 0x34 in the mode descriptor */
   mode_sel = *(char *)((int)mode_desc_ptr + 0x34);

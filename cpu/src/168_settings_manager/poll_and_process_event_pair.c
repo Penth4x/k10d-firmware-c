@@ -44,7 +44,7 @@ void poll_and_process_event_pair(int param_1,ushort *param_2,ushort *param_3)
   iVar3 = 1;
   while( true ) {
     cls_105b572c_new(&_cfg_37c.cStack_37c);
-    iVar4 = configure_and_dispatch_event(param_1,&_cfg_37c.auStack_c[0],0,&_cfg_37c.cStack_37c);
+    iVar4 = configure_and_dispatch_event(param_1, &_cfg_37c.auStack_c[0], 0, (int *)&_cfg_37c.cStack_37c);
     if (iVar4 != 0) {
       *puVar5 = (uintptr_t)(&_cfg_37c.cStack_37c);
       iVar3 = build_event_from_params(param_1,&_cfg_37c.auStack_c[0],0,param_3,(int *)*puVar5);
@@ -69,7 +69,7 @@ LAB_1047c25c:
         iVar3 = 1;
         while( true ) {
           cls_105b572c_new(&_cfg_37c.cStack_1c4);
-          iVar4 = configure_and_dispatch_event(param_1,&_cfg_37c.auStack_c[0],0,&_cfg_37c.cStack_1c4);
+          iVar4 = configure_and_dispatch_event(param_1, &_cfg_37c.auStack_c[0], 0, (int *)&_cfg_37c.cStack_1c4);
           if (iVar4 != 0) {
             *puVar5 = (uintptr_t)(&_cfg_37c.cStack_1c4);
             iVar3 = build_event_from_params(param_1,&_cfg_37c.auStack_c[0],0,param_3,(int *)*puVar5);

@@ -13,7 +13,7 @@ void destroy_derived_object_members(cls_105a18b4 *param_1)
   void *puVar2;
   int iVar3;
   
-  ppuVar1 = &param_1->field_0x4;
+  ppuVar1 = (void **)&param_1->field_0x4;
   (((vtbl_entry*)(*(int *)((char*)*ppuVar1 + 4)))[4].fn)((char*)*ppuVar1 + ((vtbl_entry*)(*(int *)((char*)*ppuVar1 + 4)))[4].adj)
   ;
   if (*ppuVar1 != 0) {

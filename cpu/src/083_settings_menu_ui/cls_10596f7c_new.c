@@ -40,7 +40,7 @@ int cls_10596f7c_new(cls_10596f7c *_self_p1,uint32_t param_2,void *r6_in,void *r
     wait_flg_obj(param_1 + 8,0);
     (((vtbl_entry*)(param_1[4]))[2].fn)((int)((vtbl_entry*)(param_1[4]))[2].adj + (int)param_1);
     (((vtbl_entry*)(param_1[4]))[3].fn)((int)((vtbl_entry*)(param_1[4]))[3].adj + (int)param_1);
-    init_child_objects_and_link(param_1,0,r6_in,r7_in);
+    init_child_objects_and_link((cls_10596f7c *)param_1, 0, r6_in, r7_in);
     iVar1 = get_or_create_singleton_object_103b9478();
     param_1[0x13] = *(uint32_t *)(iVar1 + 4);
     create_kernel_object(param_1 + 6);

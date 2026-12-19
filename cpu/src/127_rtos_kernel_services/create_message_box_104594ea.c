@@ -36,7 +36,7 @@ int create_message_box_104594ea(int *param_1,int param_2)
   else {
     _cfg_18.uStack_18 = 0;
     _cfg_18.uStack_8 = 0;
-    _cfg_18.pcStack_10 = call_virtual_slot_two_1045962a;
+    _cfg_18.pcStack_10 = (code *)(void *)call_virtual_slot_two_1045962a;
     _cfg_18.piStack_14 = param_1;
     _cfg_18.iStack_c = param_2;
     iVar1 = __trap_find_free_tcb_slot_1000d6e4(&_cfg_18.uStack_18);

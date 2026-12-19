@@ -42,7 +42,7 @@ int cls_105a023c_new(cls_105a023c *param_1,uint32_t *param_2)
     iVar2 = *(int *)&((cls_1059e2e0 *)param_1)->field5_0x18;
     if (iVar2 == 0) {
       *(uint8_t **)&((cls_1059e2e0 *)param_1)->field5_0x18 =
-           &((cls_1059e2e0 *)param_1)->field_0x2c;
+           (uint8_t *)&((cls_1059e2e0 *)param_1)->field_0x2c;
     }
   }
   return (int)(cls_1059e2e0 *)param_1;

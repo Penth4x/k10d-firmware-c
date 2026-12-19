@@ -49,7 +49,7 @@ void process_two_entry_pairs(int param_1,uint16_t *param_2)
           auStack_18[iVar4] = auStack_18[iVar2 + 7];
           iVar2 = iVar4;
         } while (iVar4 != 0);
-        write_field_at_offset_0x20(iVar1,auStack_18);
+        write_field_at_offset_0x20(iVar1, (uint16_t *)auStack_18);
         free_heap_if_flag_set_1045c56c(auStack_18,2);
       }
     }
@@ -78,7 +78,7 @@ void process_two_entry_pairs(int param_1,uint16_t *param_2)
           auStack_18[iVar4] = auStack_18[iVar2 + 7];
           iVar2 = iVar4;
         } while (iVar4 != 0);
-        write_field_at_offset_0x20(iVar1,auStack_18);
+        write_field_at_offset_0x20(iVar1, (uint16_t *)auStack_18);
         free_heap_if_flag_set_1045c56c(auStack_18,2);
       }
     }

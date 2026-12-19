@@ -123,7 +123,7 @@ uint32_t process_two_point_event(int param_1,uint32_t *param_2,uint8_t *param_3,
       _cfg_40.auStack_24[2] = cStack_2ac.field_0x24;
       _cfg_40.auStack_24[3] = cStack_2ac.field_0x28;
       _cfg_40.auStack_24[0] = cStack_2ac.field_0x1c;
-      ppuVar12 = &cStack_2ac.field_0x2c;
+      ppuVar12 = (void **)&cStack_2ac.field_0x2c;
       _cfg_40.uStack_2e = (short)uVar7;
       uVar7 = return_first_word_1045c514(ppuVar12);
       _cfg_40.uStack_10 = (short)uVar7;
@@ -159,7 +159,7 @@ code_r0x104cadf0:
       _cfg_98.auStack_98[2] = pcStack_2d4->field_0x24;
       _cfg_98.auStack_98[3] = pcStack_2d4->field_0x28;
       _cfg_98.auStack_98[0] = pcStack_2d4->field_0x1c;
-      ppuVar12 = &pcStack_2d4->field_0x2c;
+      ppuVar12 = (void **)&pcStack_2d4->field_0x2c;
       uVar7 = return_first_word_1045c514(ppuVar12);
       _cfg_98.uStack_84 = (short)uVar7;
       uVar7 = return_first_word_1045c514(ppuVar12);

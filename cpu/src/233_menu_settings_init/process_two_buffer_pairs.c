@@ -98,7 +98,7 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
     _cfg_48.auStack_2c[2] = _cfg_264.cStack_264.field_0x24;
     _cfg_48.auStack_2c[3] = _cfg_264.cStack_264.field_0x28;
     _cfg_48.auStack_2c[0] = _cfg_264.cStack_264.field_0x1c;
-    ppuVar5 = &_cfg_264.cStack_264.field_0x2c;
+    ppuVar5 = (void **)&_cfg_264.cStack_264.field_0x2c;
     _cfg_48.uStack_36 = (short)uVar4;
     uVar4 = return_first_word_1045c514(ppuVar5);
     _cfg_48.uStack_18 = (short)uVar4;

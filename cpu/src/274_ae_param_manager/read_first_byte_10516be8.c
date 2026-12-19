@@ -6,8 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t read_first_byte_10516be8(uint8_t *param_1)
+uint8_t read_first_byte_10516be8(const void *param_1)
 
 {
-  return *param_1;
+  return *(const uint8_t *)param_1;
 }

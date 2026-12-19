@@ -25,7 +25,7 @@ uint32_t init_object_with_four_heap_blocks(cls_105d5584 *param_1)
   alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0x68,0);
   forward_three_args_to_helper_10459d64(&param_1->field_0x60,1,0x1f);
-  *(void ***)(param_1->field_0x28 + 0x6c) = &param_1->field_0x4;
+  *(void ***)(param_1->field_0x28 + 0x6c) = (void **)&param_1->field_0x4;
   pvVar1 = (void *)get_system_heap();
   uVar2 = mempool_get_block(pvVar1,(void *)0xe1180,0);
   param_1->field_0x5c = uVar2;

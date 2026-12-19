@@ -37,11 +37,11 @@ void mode_ctrl_on_status_h_104329b0(int param_1,void *param_2)
     *(uint32_t *)(buf + 0x28) = param_1 + 0x20;
     buf[0x2c] = 0;
     *(uint32_t *)(buf + 0x30) = (uint32_t)0x0;
-    store_value_to_pointer_1043309c(pObj1,2);
+    store_value_to_pointer_1043309c((uint32_t *)pObj1, 2);
     write_field_at_offset_four_104330a0(pObj1,0);
     store_value_at_offset_eight_104330a6(pObj1,0);
     set_byte_at_offset_0xc(pObj1,0);
-    store_value_to_pointer_1043309c(pObj2,3);
+    store_value_to_pointer_1043309c((uint32_t *)pObj2, 3);
     write_field_at_offset_four_104330a0(pObj2,0);
     store_value_at_offset_eight_104330a6(pObj2,0);
     set_byte_at_offset_0xc(pObj2,0);

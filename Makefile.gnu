@@ -25,7 +25,9 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
            -D'__interrupt=__attribute__((interrupt))' \
            -fno-aggressive-loop-optimizations \
            -Werror=implicit-function-declaration \
-           -Wno-error=incompatible-pointer-types \
+            -Werror=incompatible-pointer-types \
+            -Wdiscarded-qualifiers -Werror=discarded-qualifiers \
+            -Wignored-qualifiers -Werror=ignored-qualifiers \
            -Werror=int-conversion \
            -Werror=int-to-pointer-cast \
            -Werror=pointer-to-int-cast \

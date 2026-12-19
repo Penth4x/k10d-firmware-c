@@ -42,7 +42,7 @@ int run_seven_step_state_sequence_105406f4(char *param_1)
     uint8_t _entry_tail_20[0x14];  /* +0x20: the rest of the 0x34-byte directory entry the path lookup fills */
   } _cfg_54;
   puVar3 = (uint32_t *)frame_.auStack_58;
-  iVar2 = dispatch_parsed_string_result(param_1,&frame_.pvStack_14,&frame_.pcStack_20);
+  iVar2 = dispatch_parsed_string_result(param_1, &frame_.pvStack_14, (int *)&frame_.pcStack_20);
   pvVar1 = frame_.pvStack_14;
   if (iVar2 == 0) {
     if (*(short *)(*(int *)((int)frame_.pvStack_14 + 100) + 0xe) == 0) {

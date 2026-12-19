@@ -123,7 +123,7 @@ uint32_t init_cpucom_command_table(void *param_1)
     puVar2 = (uint32_t *)0x0;
   }
   else {
-    cls_105a6d8c_new(puVar2);
+    cls_105a6d8c_new((cls_105a6d8c *)puVar2);
   }
   *(uint32_t **)((int)param_1 + 0x70) = puVar2;
   pv_alloc_ = heap_alloc((void *)0x14);

@@ -37,7 +37,7 @@ int iterate_32byte_records(void *param_1,int param_2,uint32_t param_3)
         return -999;
       }
       frame_.pbStack_28 = frame_.abStack_2d8;
-      iVar2 = validate_and_dispatch_lens_write(param_1,*(uint32_t *)(param_2 + 0x1c),&frame_.pbStack_28,&frame_.uStack_2c);
+      iVar2 = validate_and_dispatch_lens_write(param_1, *(uint32_t *)(param_2 + 0x1c), (uint32_t *)&frame_.pbStack_28, &frame_.uStack_2c);
       uVar1 = compute_modulo_10544c28(*(int *)(param_2 + 0x1c) - 1,frame_.uStack_2c);
     }
     else {

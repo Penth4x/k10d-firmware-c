@@ -58,7 +58,7 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
       do {
         iVar4 = validate_iso_code_string(*(uint32_t *)(param_1 + 0xc),&_cfg_40.cStack_28,(ushort *)0x0);
         if (iVar4 != 0) {
-          copy_12_bytes_if_length_12(*(uint32_t *)(param_1 + 0x10),&_cfg_40.cStack_28);
+          copy_12_bytes_if_length_12(*(uint32_t *)(param_1 + 0x10), (char *)&_cfg_40.cStack_28);
           if (param_3 == 0) {
             bVar5 = _cfg_40.cStack_28.field_0xd & 0xfe;
           }

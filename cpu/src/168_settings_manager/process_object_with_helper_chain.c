@@ -29,7 +29,7 @@ uint32_t process_object_with_helper_chain(int param_1,uint16_t *param_2,ushort *
   cls_105b572c_new(&cStack_1c0);
   iVar1 = call_helper_with_second_field_1047a570(*(int *)(param_1 + 0x54));
   uVar2 = 0;
-  if ((iVar1 != 0) && (iVar1 = configure_and_dispatch_event(param_1,param_2,0,&cStack_1c0), iVar1 != 0)) {
+  if ((iVar1 != 0) && (iVar1 = configure_and_dispatch_event(param_1, param_2, 0, (int *)&cStack_1c0), iVar1 != 0)) {
     *puVar3 = (uintptr_t)(&cStack_1c0);
     iVar1 = build_event_from_params(param_1,param_2,0,param_3,(int *)*puVar3);
     if (iVar1 != 0) {

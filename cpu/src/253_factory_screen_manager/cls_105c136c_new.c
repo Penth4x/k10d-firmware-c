@@ -44,7 +44,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     ((cls_105b49ec *)param_1)->field_0xc = (uintptr_t)(&DAT_105c136c/*ROM*/);
     piVar9 = &((cls_105b49ec *)param_1)->field_0x10;
     cls_105b989c_new((cls_105b989c *)piVar9);
-    puVar4 = &((cls_105b49ec *)param_1)->field_0x20;
+    puVar4 = (uint8_t *)&((cls_105b49ec *)param_1)->field_0x20;
     cls_105b4bbc_new((cls_105b4bbc *)puVar4);
     puVar5 = &((cls_105b49ec *)param_1)->field_0x30;
     cls_105b4bbc_new((cls_105b4bbc *)puVar5);
@@ -92,7 +92,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     ppcVar2 = frame_.apcStack_34 + 1;
     frame_.apcStack_34[1] = frame_.apcStack_34[3];
     frame_.apcStack_34[2] = frame_.apcStack_34[4];
-    dispatch_two_word_event(piVar9,ppcVar2);
+    dispatch_two_word_event((uint32_t *)piVar9, (uint32_t *)ppcVar2);
     free_heap_if_flagged_1045c402(ppcVar2,2);
     free_heap_if_flagged_1045c402(frame_.apcStack_34 + 3,2);
     free_heap_if_flagged_1045c402((void *)uVar10,2);

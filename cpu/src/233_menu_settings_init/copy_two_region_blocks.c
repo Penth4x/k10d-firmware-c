@@ -107,7 +107,7 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
     (*(int *)&_cfg_60.auStack_60[2]) = _cfg_27c.cStack_27c.field_0x24;
     (*(int *)&_cfg_60.auStack_60[3]) = _cfg_27c.cStack_27c.field_0x28;
     _cfg_60.auStack_60[0] = _cfg_27c.cStack_27c.field_0x1c;
-    ppuVar17 = &_cfg_27c.cStack_27c.field_0x2c;
+    ppuVar17 = (void **)&_cfg_27c.cStack_27c.field_0x2c;
     uVar18 = return_first_word_1045c514(ppuVar17);
     _cfg_60.uStack_4c = (uint16_t)uVar18;
     uVar18 = return_first_word_1045c514(ppuVar17);

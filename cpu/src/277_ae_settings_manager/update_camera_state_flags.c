@@ -44,7 +44,7 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
          ((uint)*(ushort *)((int)state_obj + 0x68) != (new_val & 0xffff))) {
         *(char *)((int)state_obj + 0x6a) = (char)packed_field;
         *(short *)((int)state_obj + 0x68) = (short)new_val;
-        alloc_and_zero_small_struct_104bb18e(cfg_buf);
+        alloc_and_zero_small_struct_104bb18e((uint16_t *)cfg_buf);
         FUN_104bb1da((uint16_t *)(cfg_buf), (uint16_t)(*(uint16_t *)((int)state_obj + 0x68)));
         sub_flag = 2;
         if ((new_val & 0x80000000) == 0) {

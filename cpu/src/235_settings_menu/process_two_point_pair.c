@@ -109,7 +109,7 @@ uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,i
       _cfg_40.auStack_24[2] = _cfg_274.cStack_274.field_0x24;
       _cfg_40.auStack_24[3] = _cfg_274.cStack_274.field_0x28;
       _cfg_40.auStack_24[0] = _cfg_274.cStack_274.field_0x1c;
-      ppuVar12 = &_cfg_274.cStack_274.field_0x2c;
+      ppuVar12 = (void **)&_cfg_274.cStack_274.field_0x2c;
       _cfg_40.uStack_2e = (short)uVar8;
       uVar8 = return_first_word_1045c514(ppuVar12);
       _cfg_40.uStack_10 = (short)uVar8;

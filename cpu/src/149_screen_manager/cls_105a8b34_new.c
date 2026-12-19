@@ -29,7 +29,7 @@ uint32_t * cls_105a8b34_new(uint32_t *param_1)
     param_1[0x1b] = 0;
     param_1[0x1c] = 0;
     *(uint8_t *)(param_1 + 0x1d) = 1;
-    cls_105a8a1c_new(param_1 + 0x1e);
+    cls_105a8a1c_new((cls_105a8a1c *)(param_1 + 0x1e));
     param_1[0x2e] = 0;
     get_lens_fw_update_status((char *)param_1 + 0xbc, 2, 0x10, (vec_ctor_fn)cls_105a705c_new);
     get_lens_fw_update_status((char *)param_1 + 0xdc, 2, 0x1c, (vec_ctor_fn)cls_105a6d8c_new);

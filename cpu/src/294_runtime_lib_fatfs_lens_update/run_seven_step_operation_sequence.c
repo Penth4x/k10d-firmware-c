@@ -43,7 +43,7 @@ int run_seven_step_operation_sequence(char *param_1,uint param_2)
   } _cfg_58;
   puVar3 = (uint32_t *)frame_.auStack_5c;
   if ((param_2 & 0xffffffd8) == 0) {
-    iVar2 = dispatch_parsed_string_result(param_1,&frame_.pvStack_18,&frame_.pcStack_24);
+    iVar2 = dispatch_parsed_string_result(param_1, &frame_.pvStack_18, (int *)&frame_.pcStack_24);
     pvVar1 = frame_.pvStack_18;
     if (iVar2 == 0) {
       if (*(short *)(*(int *)((int)frame_.pvStack_18 + 100) + 0xe) == 0) {

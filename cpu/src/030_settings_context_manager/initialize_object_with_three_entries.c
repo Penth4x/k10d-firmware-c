@@ -54,7 +54,7 @@ cls_10557fec * initialize_object_with_three_entries(cls_10557fec *param_1)
         init_object_with_three_params_10370ca6((void *)param_1);
       }
       initialize_subobject_with_flags((int)param_1);
-      init_struct_with_two_zero_fields(param_1);
+      init_struct_with_two_zero_fields((cls_1055a164 *)param_1);
       param_1->field_0x75 = 0;
       write_second_field_via_helper_1036c486(param_1,0xfa);
       return param_1;

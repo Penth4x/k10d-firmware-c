@@ -36,7 +36,7 @@ uint32_t try_two_step_operation(uint32_t param_1,int *param_2)
   }
   else {
     cls_105bb0b8_new(&_cfg_48.cStack_28);
-    iVar1 = extract_substring_from_buffer(param_2,&_cfg_48.cStack_28);
+    iVar1 = extract_substring_from_buffer(param_2, (int *)&_cfg_48.cStack_28);
     if (iVar1 == 0) {
       reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_48.cStack_28,2);
       reset_vtable_and_free_if_flagged_104ddfe6(&_cfg_48.cStack_48,2);

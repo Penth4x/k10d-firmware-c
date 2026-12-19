@@ -26,7 +26,7 @@ cls_105579a8 * initialize_object_with_timeout(cls_105579a8 *obj)
       init_object_with_three_params_10367c9e(obj);
       ((vtbl_entry *)(obj->field_0x0))[8].fn(
           (int)obj + (int)((vtbl_entry *)(obj->field_0x0))[8].adj);
-      init_struct_with_three_calls(obj);
+      init_struct_with_three_calls((cls_10558da4 *)obj);
       write_second_field_via_helper_1036c486(obj, 180000);
       write_second_field_of_struct(obj, 0);
     }

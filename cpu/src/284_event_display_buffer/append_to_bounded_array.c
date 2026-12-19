@@ -6,12 +6,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void append_to_bounded_array(uint32_t *container, int value)
+void append_to_bounded_array(void *container, int value)
 
 {
-  if ((int)container[0x83] < 0x10 && value != 0) {
-    container[0x85 + container[0x83]] = value;
-    container[0x83] = container[0x83] + 1;
+  uint32_t *arr;
+
+  arr = (uint32_t *)container;
+  if ((int)arr[0x83] < 0x10 && value != 0) {
+    arr[0x85 + arr[0x83]] = value;
+    arr[0x83] = arr[0x83] + 1;
   }
   return;
 }

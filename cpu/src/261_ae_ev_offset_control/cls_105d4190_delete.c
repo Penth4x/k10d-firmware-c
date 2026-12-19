@@ -18,7 +18,7 @@ void cls_105d4190_delete(cls_105d4190 *param_1,uint param_2)
     param_1->field_0x0 = (uintptr_t)((void *)0x105d4190/*ROM*/);
     ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105d41c0/*ROM*/);
     cls_105a2be0_delete(&param_1->field_0x118,2);
-    cls_1059e430_delete(&param_1->field_0x4,0);
+    cls_1059e430_delete((cls_1059e430 *)&param_1->field_0x4, 0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

@@ -36,7 +36,7 @@ uint32_t * cls_1059f088_new(uint32_t *param_1)
     param_1[0xf] = 0;
     *(uint8_t *)(param_1 + 0x10) = 0;
     *(uint8_t *)((int)param_1 + 0x41) = 1;
-    cls_1059e298_new(param_1 + 0x11);
+    cls_1059e298_new((cls_1059e298 *)(param_1 + 0x11));
     cls_105a2b30_new((cls_105a2b30 *)(param_1 + 0x19));
     cls_105a2bf8_new((cls_105a2bf8 *)(param_1 + 0x1b));
     cls_105a2bf8_new((cls_105a2bf8 *)(param_1 + 0x1d));

@@ -15,6 +15,6 @@ void init_object_and_call_virtual_slot_1036701e(cls_105577f8 *mode_obj)
   mode_obj->field_0x4c = 2;
   vtbl = (vtbl_entry *)mode_obj->field_0x0;
   vtbl[8].fn((int)vtbl[8].adj + (int)mode_obj);
-  init_object_with_offset_field_10366c8a(mode_obj);
+  init_object_with_offset_field_10366c8a((cls_10558c04 *)mode_obj);
   return;
 }

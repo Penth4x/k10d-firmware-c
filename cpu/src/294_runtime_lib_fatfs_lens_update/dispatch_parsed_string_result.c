@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int dispatch_parsed_string_result(char *param_1,uint32_t *param_2,int *param_3)
+int dispatch_parsed_string_result(char *param_1, void *param_2, int *param_3)
 
 {
   int iVar1;
@@ -34,7 +34,7 @@ int dispatch_parsed_string_result(char *param_1,uint32_t *param_2,int *param_3)
     else if (frame_.acStack_24[0] == '\0') {
       iVar1 = allocate_lens_update_slot(&frame_.iStack_18);
       if (iVar1 == 0) {
-        *param_2 = *(uint32_t *)(frame_.iStack_18 + 8);
+        *(uint32_t *)param_2 = *(uint32_t *)(frame_.iStack_18 + 8);
       }
     }
     else {

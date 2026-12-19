@@ -65,7 +65,7 @@ uint32_t cpucom_spi_xfer(void *param_1,uint8_t *param_2,uint8_t *param_3)
       if (bVar7 < 0xff) {
         uVar10 = (uint)bVar7;
       }
-      cpucom_resp_set_insize(param_3,uVar10);
+      cpucom_resp_set_insize((uint32_t *)param_3, uVar10);
       spi_wait_flag_set(param_1);
       store_word_at_offset_0x20(param_1,3);
       iVar11 = get_cpucom_msg_data_ptr_104655aa(param_2);

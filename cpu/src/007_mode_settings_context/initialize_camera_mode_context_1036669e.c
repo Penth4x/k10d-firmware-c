@@ -94,7 +94,7 @@ cls_105577f8 * initialize_camera_mode_context_1036669e(cls_105577f8 *param_1)
       call_helper_on_struct_field_1036c46c();
       call_helper_on_struct_field_1036c41a(param_1,(void *)0x80018060/*SDRAM*/,1);
       write_second_field_of_struct(param_1,0);
-      uVar3 = poll_and_dispatch_event(param_1);
+      uVar3 = poll_and_dispatch_event((cls_105b9458 *)param_1);
       write_second_field_of_struct(param_1,1);
     }
     bVar9 = uVar3 == 0;
@@ -135,7 +135,7 @@ LAB_103668ea:
     transition_mode_state(&param_1->field_0x20,param_1->field_0x18);
     dispatch_six_mode_cases(param_1);
     read_two_shorts_from_param2_103674ca(param_1,&param_1->field_0x280);
-    init_object_with_offset_field_10366c8a(param_1);
+    init_object_with_offset_field_10366c8a((cls_10558c04 *)param_1);
   }
   if (param_1->field_0x1c == 0) {
     if (param_1->field_0x15 != '\0') {

@@ -29,7 +29,7 @@ int run_seven_step_state_sequence_10540d3c(uint32_t param_1)
     void* pvStack_14;
   } frame_;
   puVar3 = (uint32_t *)frame_.auStack_58;
-  iVar2 = dispatch_parsed_string_result((char *)param_1,&frame_.pvStack_14,&frame_.pcStack_20);
+  iVar2 = dispatch_parsed_string_result((char *)param_1, &frame_.pvStack_14, (int *)&frame_.pcStack_20);
   pvVar1 = frame_.pvStack_14;
   if (iVar2 == 0) {
     if (*(short *)(*(int *)((int)frame_.pvStack_14 + 100) + 0xe) == 0) {

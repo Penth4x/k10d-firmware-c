@@ -14,7 +14,7 @@ void unlink_and_copy_pointer(uint32_t *param_1,void *param_2,uint32_t *param_3)
   int *piStack_10;
   
   if (*(int *)((int)param_2 + 8) != 0) {
-    swap_first_word_and_call_helper_1045b9e2(&piStack_10,param_3,0);
+    swap_first_word_and_call_helper_1045b9e2((uint32_t *)&piStack_10, param_3, 0);
     *(int *)(*piStack_10 + 4) = piStack_10[1];
     *(int *)piStack_10[1] = *piStack_10;
     piStack_10[2] = 0;

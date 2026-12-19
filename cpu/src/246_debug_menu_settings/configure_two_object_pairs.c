@@ -31,8 +31,8 @@ uint32_t configure_two_object_pairs(uint32_t param_1,int *param_2)
   
   cls_105bb0b8_new(&_cfg_48.cStack_48);
   iVar1 = retry_operation_until_success_104de540(param_2,&_cfg_48.cStack_48);
-  if (((iVar1 != 0) && (iVar1 = trim_buffer_by_byte_value(&_cfg_48.cStack_48,0x3f,0), iVar1 != 0)) &&
-     (iVar1 = trim_buffer_by_byte_value(&_cfg_48.cStack_48,0x3f,1), iVar1 != 0)) {
+  if (((iVar1 != 0) && (iVar1 = trim_buffer_by_byte_value((int *)&_cfg_48.cStack_48, 0x3f, 0), iVar1 != 0)) &&
+      (iVar1 = trim_buffer_by_byte_value((int *)&_cfg_48.cStack_48, 0x3f, 1), iVar1 != 0)) {
     cls_105bb0b8_new(&_cfg_48.cStack_28);
     iVar1 = scan_buffer_for_matching_bytes(&_cfg_48.cStack_48,&_cfg_48.cStack_28);
     if (((iVar1 != 0) && (iVar1 = validate_and_copy_string((uint32_t *)(&_cfg_48.cStack_28),(char *)(0x105ba378/*ROM*/)), iVar1 != 0)) &&

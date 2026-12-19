@@ -43,7 +43,7 @@ LAB_1053a4ec:
         return -999;
       }
       frame_.pcStack_28 = frame_.acStack_2d8;
-      frame_.iStack_34 = validate_and_dispatch_lens_write(param_1,uVar3,&frame_.pcStack_28,&frame_.auStack_30[0]);
+      frame_.iStack_34 = validate_and_dispatch_lens_write(param_1, uVar3, (uint32_t *)&frame_.pcStack_28, &frame_.auStack_30[0]);
       uVar1 = compute_modulo_10544c28(uVar3 - 1,frame_.auStack_30[0]);
     }
     else {

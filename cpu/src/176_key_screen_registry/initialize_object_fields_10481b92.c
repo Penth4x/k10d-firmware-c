@@ -22,11 +22,11 @@ uint32_t initialize_object_fields_10481b92(void *param_1,uint32_t *param_2)
   int iVar1;
   
   *(uint32_t *)((int)param_1 + 8) = *param_2;
-  iVar1 = cls_105ab540_new((uint32_t *)0x0);
+  iVar1 = cls_105ab540_new((cls_105ab540 *)0x0);
   *(int *)((int)param_1 + 0xc) = iVar1;
-  iVar1 = cls_105ab6a0_new((uint32_t *)0x0);
+  iVar1 = cls_105ab6a0_new((cls_105ab6a0 *)0x0);
   *(int *)((int)param_1 + 0x10) = iVar1;
-  iVar1 = cls_105ab6c0_new((uint32_t *)0x0);
+  iVar1 = cls_105ab6c0_new((cls_105ab6c0 *)0x0);
   *(int *)((int)param_1 + 0x14) = iVar1;
   return 1;
 }

@@ -17,7 +17,7 @@ void cls_105b7f50_delete(cls_105b7f50 *param_1,uint param_2)
   if (param_1 != (cls_105b7f50 *)0x0) {
     param_1->field_0x0 = 0x105b7f50/*ROM*/;
     zero_four_words_and_maybe_free((uint32_t *)(param_1->field_0xc),(uint)(3));
-    cls_105b7f08_delete(param_1,0);
+    cls_105b7f08_delete((uint32_t *)param_1, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

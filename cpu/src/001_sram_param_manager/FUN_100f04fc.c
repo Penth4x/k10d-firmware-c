@@ -77,7 +77,7 @@ int FUN_100f04fc(void)
   if ((((iVar2 == 0) && (iVar2 = FUN_100f065e((int)(0x10000000/*ROM*/), (uint32_t)(0x1000)), iVar2 == 0)) &&
       (iVar2 = FUN_100f065e((int)(0x10002000/*ROM*/), (uint32_t)(0x1000)), iVar2 == 0)) &&
      (iVar2 = FUN_100f065e((int)(0x10004000/*ROM*/), (uint32_t)(0x1000)), iVar2 == 0)) {
-    pcVar5 = initialize_rtos_kernel;
+    pcVar5 = (code *)initialize_rtos_kernel;
     iVar1 = 4;
     do {
       iVar2 = FUN_100f065e((int)(pcVar5), (uint32_t)(0x1000));

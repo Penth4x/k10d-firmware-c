@@ -42,7 +42,7 @@ int process_buffer_with_status_check(char *param_1,void *param_2)
     iVar3 = -0x16;
   }
   else {
-    iVar2 = dispatch_parsed_string_result(param_1,&frame_.pvStack_18,&frame_.pcStack_24);
+    iVar2 = dispatch_parsed_string_result(param_1, &frame_.pvStack_18, (int *)&frame_.pcStack_24);
     pvVar1 = frame_.pvStack_18;
     iVar3 = iVar2;
     if (iVar2 == 0) {

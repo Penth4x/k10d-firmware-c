@@ -54,7 +54,7 @@ int process_0x20_byte_records(void *param_1,uint param_2,uint *param_3)
         return -999;
       }
       _cfg_30.pbStack_30 = abStack_2e4;
-      iStack_38 = validate_and_dispatch_lens_write(param_1,uVar5,&_cfg_30.pbStack_30,&uStack_34);
+      iStack_38 = validate_and_dispatch_lens_write(param_1, uVar5, (uint32_t *)&_cfg_30.pbStack_30, &uStack_34);
       uVar1 = compute_modulo_10544c28(uVar5 - 1,uStack_34);
     }
     else {

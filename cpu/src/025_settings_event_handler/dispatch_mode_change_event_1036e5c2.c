@@ -25,11 +25,11 @@ int dispatch_mode_change_event_1036e5c2(cls_10557f3c *param_1,int *param_2)
     iVar1 = param_2[1];
     if ((iVar1 == 0xe) || (iVar1 == 0x26)) {
       set_flag_and_call_two_helpers_1037030c((void *)param_1);
-      call_helper_with_zero_arg_1036ef66((int *)param_1);
+      call_helper_with_zero_arg_1036ef66((cls_10557f3c *)param_1);
     }
     else if ((iVar1 == 0xd) || (iVar1 == 0x25)) {
       set_flag_and_call_two_helpers_1037030c((void *)param_1);
-      call_helper_with_flag_one_1036ef70((int *)param_1);
+      call_helper_with_flag_one_1036ef70((cls_10557f3c *)param_1);
     }
     else {
       pcVar3 = param_1;

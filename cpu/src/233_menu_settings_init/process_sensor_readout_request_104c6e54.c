@@ -154,7 +154,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     _cfg_90.auStack_90[1] = _cfg_2ec.cStack_2d8.field_0x20;
     _cfg_90.auStack_90[2] = _cfg_2ec.cStack_2d8.field_0x24;
     _cfg_90.auStack_90[3] = _cfg_2ec.cStack_2d8.field_0x28;
-    ppuVar10 = &_cfg_2ec.cStack_2d8.field_0x2c;
+    ppuVar10 = (void **)&_cfg_2ec.cStack_2d8.field_0x2c;
     uVar4 = return_first_word_1045c514(ppuVar10);
     _cfg_90.uStack_7c = (short)uVar4;
     uVar4 = return_first_word_1045c514(ppuVar10);

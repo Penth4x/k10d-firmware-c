@@ -133,7 +133,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     _cfg_bc.auStack_bc[2] = _cfg_2d8.cStack_2d8.field_0x24;
     _cfg_bc.auStack_bc[3] = _cfg_2d8.cStack_2d8.field_0x28;
     _cfg_bc.auStack_bc[0] = _cfg_2d8.cStack_2d8.field_0x1c;
-    ppuVar12 = &_cfg_2d8.cStack_2d8.field_0x2c;
+    ppuVar12 = (void **)&_cfg_2d8.cStack_2d8.field_0x2c;
     uVar6 = return_first_word_1045c514(ppuVar12);
     _cfg_bc.uStack_a8 = (uint16_t)uVar6;
     uVar6 = return_first_word_1045c514(ppuVar12);

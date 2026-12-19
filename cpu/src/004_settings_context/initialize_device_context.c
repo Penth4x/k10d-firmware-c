@@ -91,7 +91,7 @@ cls_105576e0 * initialize_device_context(cls_105576e0 *ctx)
           init_object_with_three_params_10365f02((void *)ctx);
         }
         configure_subobject_with_state((int)ctx);
-        init_object_with_subroutine_calls(ctx);
+        init_object_with_subroutine_calls((cls_10558b34 *)ctx);
         ctx->field_0x81 = 0;
         write_second_field_via_helper_1036c486(ctx, 0xfa);
         return ctx;

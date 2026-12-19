@@ -11,16 +11,19 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105956e0_new(cls_105956e0 *param_1)
+void cls_105956e0_new(void *param_1)
 
 {
-  if ((param_1 != (cls_105956e0 *)0x0) ||
-     (param_1 = (cls_105956e0 *)heap_alloc((void *)0x14), param_1 != (cls_105956e0 *)0x0)) {
-    *(uint32_t *)&param_1->field_0x10 = (uint32_t)&DAT_105956e0/*ROM*/;
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)(int *)0x0;
-    param_1->field_0x4 = 0;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
+  cls_105956e0 *obj;
+
+  if ((param_1 != (void *)0x0) ||
+     (param_1 = heap_alloc((void *)0x14), param_1 != (void *)0x0)) {
+    obj = (cls_105956e0 *)param_1;
+    *(uint32_t *)&obj->field_0x10 = (uint32_t)&DAT_105956e0/*ROM*/;
+    *(uint32_t *)&obj->field_0x0 = (uint32_t)(int *)0x0;
+    obj->field_0x4 = 0;
+    obj->field_0x8 = 0;
+    obj->field_0xc = 0;
   }
   return;
 }

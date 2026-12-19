@@ -18,7 +18,7 @@ uint32_t initialize_member_at_offset_0x10(void *param_1)
 {
   int iVar1;
   
-  iVar1 = cls_105ab600_new((uint32_t *)0x0,0xffffffff);
+  iVar1 = cls_105ab600_new((cls_105ab600 *)0x0, 0xffffffff);
   *(int *)((int)param_1 + 0x10) = iVar1;
   return 1;
 }

@@ -11,25 +11,28 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_1059e128_new(uint32_t *obj)
+uint32_t * cls_1059e128_new(void *obj)
 
 {
-  if ((obj != (uint32_t *)0x0) ||
-     (obj = (uint32_t *)heap_alloc((void *)0x40), obj != (uint32_t *)0x0)) {
+  uint32_t *arr;
+
+  if ((obj != (void *)0x0) ||
+     (obj = heap_alloc((void *)0x40), obj != (void *)0x0)) {
+    arr = (uint32_t *)obj;
     cls_1059e100_new(obj);
-    cls_1059e458_new((cls_1059e458 *)(obj + 1));
-    cls_1059e3b0_new((cls_1059e3b0 *)(obj + 2));
-    cls_105a2c1c_new((cls_105a2c1c *)(obj + 7));
-    cls_1059e490_new((cls_1059e490 *)(obj + 0xc));
-    cls_105b5224_new((cls_105b5224 *)(obj + 0xd));
-    obj[0]  = (uint32_t)&DAT_1059e128/*ROM*/;
-    obj[1]  = (uint32_t)&DAT_1059e1c0/*ROM*/;
-    obj[6]  = (uint32_t)&DAT_1059e1e0/*ROM*/;
-    obj[0xb]= (uint32_t)&DAT_1059e210/*ROM*/;
-    obj[0xc]= (uint32_t)&DAT_1059e228/*ROM*/;
-    obj[0xd]= (uint32_t)&DAT_1059e248/*ROM*/;
-    obj[0xe]= 0;
-    obj[0xf]= 0;
+    cls_1059e458_new((cls_1059e458 *)(arr + 1));
+    cls_1059e3b0_new((cls_1059e3b0 *)(arr + 2));
+    cls_105a2c1c_new((cls_105a2c1c *)(arr + 7));
+    cls_1059e490_new((cls_1059e490 *)(arr + 0xc));
+    cls_105b5224_new((cls_105b5224 *)(arr + 0xd));
+    arr[0]  = (uint32_t)&DAT_1059e128/*ROM*/;
+    arr[1]  = (uint32_t)&DAT_1059e1c0/*ROM*/;
+    arr[6]  = (uint32_t)&DAT_1059e1e0/*ROM*/;
+    arr[0xb]= (uint32_t)&DAT_1059e210/*ROM*/;
+    arr[0xc]= (uint32_t)&DAT_1059e228/*ROM*/;
+    arr[0xd]= (uint32_t)&DAT_1059e248/*ROM*/;
+    arr[0xe]= 0;
+    arr[0xf]= 0;
   }
   return obj;
 }

@@ -107,7 +107,7 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   transform_and_store_value(_cfg_6c4.auStack_74,uVar3);
   copy_structured_record_104bbb28(_cfg_6c4.auStack_6b8,_cfg_6c4.auStack_74);
   copy_two_words_from_param2((int)_cfg_6c4.auStack_6c0,(int)pcVar6);
-  iVar2 = compare_two_int_pairs(_cfg_6c4.auStack_6b8,_cfg_6c4.auStack_6c0);
+  iVar2 = compare_two_int_pairs((int *)_cfg_6c4.auStack_6b8, (int *)_cfg_6c4.auStack_6c0);
   free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6c0,2);
   free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6b8,2);
   if (iVar2 == 0) {

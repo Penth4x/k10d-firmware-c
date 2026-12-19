@@ -29,7 +29,7 @@ uint32_t dispatch_event_with_state_check_10431c74(int param_1,void *param_2)
   if (iVar1 == iVar2) {
     cls_105a8a1c_new(acStack_48);
     copy_struct_under_semaphore(param_1,acStack_48);
-    iVar1 = process_settings_event(*(uint32_t *)(param_1 + 0x30),acStack_48);
+    iVar1 = process_settings_event(*(uint32_t *)(param_1 + 0x30), (int *)acStack_48);
     if (iVar1 == 0) {
       uVar3 = *(uint32_t *)(param_1 + 0x30);
       iVar1 = check_setting_0x97_active(uVar3);

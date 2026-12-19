@@ -22,11 +22,11 @@ int init_object_with_seven_helpers_104883fc(cls_105b3370 *param_1)
 {
   set_two_fields_to_four((int)param_1);
   set_byte_at_offset_0x52(param_1,0);
-  store_four_status_bytes(param_1);
+  store_four_status_bytes((int *)param_1);
   param_1->field_0x53 = 0;
   enable_display_output(param_1);
   clear_flag_at_offset_0x4c_104888d2(param_1);
   clear_byte_at_offset_0x4d_104888fe(param_1);
-  dispatch_mode_transition_104884a8(param_1);
+  dispatch_mode_transition_104884a8((uint32_t *)param_1);
   return (int)param_1;
 }

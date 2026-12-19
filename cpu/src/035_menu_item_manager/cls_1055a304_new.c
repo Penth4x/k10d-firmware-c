@@ -37,7 +37,7 @@ uint32_t * cls_1055a304_new(cls_1055a304 *_self_p1)
     *(uint8_t *)((int)obj + 0x5f) = 1;
     obj[0x18] = 0;
     obj[0x19] = 0;
-    cls_1055a4c4_new(obj + 0x1a);
+    cls_1055a4c4_new((cls_1055a4c4 *)(obj + 0x1a));
     *(uint8_t *)(obj + 0x20) = 0;
   }
   return obj;

@@ -56,22 +56,22 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   (((vtbl_entry*)(*(int *)(handle_b + 0xc)))[1].fn)(*(short *)(*(int *)(handle_b + 0xc) + 8) + handle_b,0);
   (((vtbl_entry*)(*(int *)(handle_c + 0xc)))[1].fn)(*(short *)(*(int *)(handle_c + 0xc) + 8) + handle_c,0);
   pair_a = region_buf + 1;
-  alloc_two_word_pair_1045c3dc(pair_a,0,0);
+  alloc_two_word_pair_1045c3dc((uint32_t *)pair_a, 0, 0);
   pair_b = region_buf + 3;
-  alloc_two_word_pair_1045c3dc(pair_b,0,0);
+  alloc_two_word_pair_1045c3dc((uint32_t *)pair_b, 0, 0);
   pair_c = region_buf + 5;
-  alloc_two_word_pair_1045bc2e(pair_c,0,0);
+  alloc_two_word_pair_1045bc2e((uint32_t *)pair_c, 0, 0);
   pair_d = region_buf + 7;
-  alloc_two_word_pair_1045bc2e(pair_d,0,0);
+  alloc_two_word_pair_1045bc2e((uint32_t *)pair_d, 0, 0);
   flag_disabled = enable_flag == 0;
   if (!(bool)flag_disabled) {
     tmp_val = return_first_word_1045c514(src_region_a);
     tmp_i = compute_log2_index(tmp_val);
-    tmp_val = read_struct_field_at_offset_4(src_region_a);
+    tmp_val = read_struct_field_at_offset_4((void *)src_region_a);
     tmp_i2 = compute_log2_index(tmp_val);
     tmp_val2 = compare_version_fields(tmp_i,tmp_i2);
     if (lib911_fcmp(tmp_val2,0x3f800000) <= 0) {   /* stock: __cmpf vs 1.0f; bls */
-      tmp_val = read_struct_field_at_offset_4(src_region_a);
+      tmp_val = read_struct_field_at_offset_4((void *)src_region_a);
       tmp_i = compute_log2_index(tmp_val);
       tmp_val2 = compute_float_division(tmp_i,0x3c088889);
       tmp_val = return_first_word_1045c514(src_region_a);
@@ -87,7 +87,7 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
       tmp_i = compute_log2_index(tmp_val);
       tmp_val2 = compute_float_division(tmp_i,0x3c088889);
       region_b_size = 0x78;
-      tmp_val = read_struct_field_at_offset_4(src_region_a);
+      tmp_val = read_struct_field_at_offset_4((void *)src_region_a);
       tmp_i = compute_log2_index(tmp_val);
       tmp_val = compare_version_fields(tmp_i,tmp_val2);
       tmp_i = count_leading_zeros(tmp_val);
@@ -122,14 +122,14 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
        (region_c_offset = ((region_a_size + region_a_offset) - (region_c_offset + tmp_val)) + region_c_offset, region_c_offset < region_a_size)) {
       tmp_val = region_a_offset;
     }
-    store_word_to_pointer_1045bd48(pair_c,0x20);
-    write_field_at_offset_four_1045bd50(pair_c,region_a_size);
-    store_value_to_pointer_1045c510(pair_a,region_b_size);
-    write_field_at_offset_four_1045c518(pair_a,region_a_offset);
-    store_word_to_pointer_1045bd48(pair_d,region_c_size);
-    write_field_at_offset_four_1045bd50(pair_d,region_c_offset);
-    store_value_to_pointer_1045c510(pair_b,region_b_offset);
-    write_field_at_offset_four_1045c518(pair_b,tmp_val);
+    store_word_to_pointer_1045bd48((uint32_t *)pair_c, 0x20);
+    write_field_at_offset_four_1045bd50((uint32_t *)pair_c, region_a_size);
+    store_value_to_pointer_1045c510((uint32_t *)pair_a, region_b_size);
+    write_field_at_offset_four_1045c518((uint32_t *)pair_a, region_a_offset);
+    store_word_to_pointer_1045bd48((uint32_t *)pair_d, region_c_size);
+    write_field_at_offset_four_1045bd50((uint32_t *)pair_d, region_c_offset);
+    store_value_to_pointer_1045c510((uint32_t *)pair_b, region_b_offset);
+    write_field_at_offset_four_1045c518((uint32_t *)pair_b, tmp_val);
     call_helper_and_set_flag_104cf6c8((int *)(handle_a),(uint16_t)(2));
     tmp_i2 = *(int *)(handle_a + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
@@ -166,9 +166,9 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     (((vtbl_entry*)(*(int *)(handle_b + 0xc)))[1].fn)(*(short *)(*(int *)(handle_b + 0xc) + 8) + handle_b,1);
     (((vtbl_entry*)(*(int *)(handle_c + 0xc)))[1].fn)(*(short *)(*(int *)(handle_c + 0xc) + 8) + handle_c,1);
   }
-  free_heap_block_if_flagged_1045bc54(pair_d,2);
-  free_heap_block_if_flagged_1045bc54(pair_c,2);
-  free_heap_if_flagged_1045c402(pair_b,2);
-  free_heap_if_flagged_1045c402(pair_a,2);
+  free_heap_block_if_flagged_1045bc54((void *)pair_d, 2);
+  free_heap_block_if_flagged_1045bc54((void *)pair_c, 2);
+  free_heap_if_flagged_1045c402((void *)pair_b, 2);
+  free_heap_if_flagged_1045c402((void *)pair_a, 2);
   return;
 }

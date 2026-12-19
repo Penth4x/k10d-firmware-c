@@ -33,11 +33,11 @@ int dispatch_param2_command(int param_1,int *param_2,void *param_3)
       iVar1 = -0x16;
     }
     else {
-      iVar1 = validate_lens_fw_chunk(param_1,&_cfg_14.pvStack_14);
+      iVar1 = validate_lens_fw_chunk(param_1, (uint32_t *)&_cfg_14.pvStack_14);
     }
   }
   else {
-    iVar1 = transfer_buffer_in_chunks_10537284((void *)param_1,*param_2,&_cfg_14.pvStack_14);
+    iVar1 = transfer_buffer_in_chunks_10537284((void *)param_1, *param_2, (uint32_t *)&_cfg_14.pvStack_14);
   }
   return iVar1;
 }

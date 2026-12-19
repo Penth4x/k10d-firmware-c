@@ -33,7 +33,7 @@ int cls_10595818_new(cls_10595818 *_self_p1,uint32_t param_2,void *r6_in,void *r
     *(uint8_t *)((int)param_1 + 0x27) = 0;
     (*_DAT_1059582c/*ROM*/)((int)_DAT_10595828/*ROM*/ + (int)param_1);
     (((vtbl_entry*)(param_1[4]))[3].fn)((int)((vtbl_entry*)(param_1[4]))[3].adj + (int)param_1);
-    init_object_hierarchy(param_1,0,r6_in,r7_in);
+    init_object_hierarchy((cls_10595818 *)param_1, 0, r6_in, r7_in);
   }
   return (int)param_1;
 }

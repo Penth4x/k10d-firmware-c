@@ -26,7 +26,7 @@ cls_10557ecc * dispatch_object_state_transition(cls_10557ecc *param_1)
         set_object_field_from_flag(param_1);
         *(uint32_t *)&param_1->field_0x2b0 = 1;
         write_six_param_block_to_offset_0x40(param_1);
-        init_object_with_three_params_1036e1d6(param_1);
+        init_object_with_three_params_1036e1d6((cls_105b9458 *)param_1);
         (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
         release_object_at_offset_0x14_1036dfd0(param_1);

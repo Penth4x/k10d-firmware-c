@@ -17,7 +17,7 @@ int modset_parser_new(uint32_t *param_1)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x88), param_1 != (uint32_t *)0x0)) {
-    cls_105b2e98_new(param_1);
+    cls_105b2e98_new((cls_105b2e98 *)param_1);
     cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 0x13));
     cls_1059e478_new(param_1 + 0x18);
     param_1[0x12] = (uintptr_t)(&DAT_105b2fd8/*ROM*/);

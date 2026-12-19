@@ -28,7 +28,7 @@ void destroy_object_list_entries(cls_105b44b4 *param_1)
   uVar1 = get_or_init_sram_block_10409fec();
   empty_stub_1040a01e((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
   dispatch_object_event_and_notify((cls_105b48dc *)param_1);
-  ppiVar3 = &param_1->field47_0x48;
+  ppiVar3 = (int **)&param_1->field47_0x48;
   piVar2 = *ppiVar3;
   if ((uint32_t)(piVar2) != param_1->field_0x4c) {
     do {

@@ -42,7 +42,7 @@ void * cls_105a0828_new(cls_105a0828 *param_1,uint32_t *param_2)
     param_1->field_0x114 = param_2[2];
     param_1->field_0x118 = param_2[3];
     param_1->field_0x10c = *param_2;
-    set_value_if_valid(param_1,param_2[5]);
+    set_value_if_valid((int *)param_1, param_2[5]);
     call_helper_with_offset_arg_1042778a((int)param_1,param_2[6]);
     param_1->field_0x128 = param_2[7];
   }

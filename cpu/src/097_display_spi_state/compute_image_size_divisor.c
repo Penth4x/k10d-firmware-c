@@ -174,6 +174,6 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   if ((iVar9 == 0) && (uVar2 * 2 < uVar1)) {
     *(uint *)(param_1 + 0x14e8) = (uVar1 + iVar12 * -2) / uVar5;
   }
-  virtual_destructor_free_104266ce(&cStack_10,2);
+  virtual_destructor_free_104266ce((uint32_t *)&cStack_10, 2);
   return;
 }

@@ -19,7 +19,7 @@ uint32_t release_two_virtual_objects(cls_105a18b4 *param_1)
 {
   void **ppuVar1;
   
-  ppuVar1 = &param_1->field_0x4;
+  ppuVar1 = (void **)&param_1->field_0x4;
   if (*ppuVar1 != 0) {
     (((vtbl_entry*)(*(int *)((char*)*ppuVar1 + 4)))[11].fn)
               ((char*)*ppuVar1 + ((vtbl_entry*)(*(int *)((char*)*ppuVar1 + 4)))[11].adj,0);
