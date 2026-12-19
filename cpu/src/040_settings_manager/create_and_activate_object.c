@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void create_and_activate_object(int param_1,int param_2,void *param_3)
 
@@ -24,7 +25,7 @@ void create_and_activate_object(int param_1,int param_2,void *param_3)
   
   pvVar2 = (void *)0x0;
   pvVar3 = (void *)0x0;
-  pvVar1 = (void *)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(0),(void *)(0));
+  pvVar1 = (void *)gui_factory_create_component((GuiComponentFactory *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(0),(void *)(0));
   iterate_and_remove_list_entry((void *)param_2,pvVar1,pvVar2,pvVar3);
   (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
             ((int)pvVar1 + (int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8),1);

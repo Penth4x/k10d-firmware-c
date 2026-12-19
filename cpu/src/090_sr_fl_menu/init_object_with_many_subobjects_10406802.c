@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void init_object_with_many_subobjects_10406802(cls_105992d4 *param_1,uint32_t param_2,void *param_3,void *param_4)
 

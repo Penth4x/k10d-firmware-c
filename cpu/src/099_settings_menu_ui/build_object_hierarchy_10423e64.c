@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void build_object_hierarchy_10423e64(cls_1059ddb0 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -39,53 +40,53 @@ void build_object_hierarchy_10423e64(cls_1059ddb0 *param_1,uint32_t param_2,void
   void *pvVar18;
   
   gui_factory_register_info_table((void *)(param_1->field_0x4),(uint *)0x10556b64/*ROM*/,(void *)(param_3),(void *)(param_4));
-  pvVar1 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0001,(void *)(0),(void *)(0));
-  pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0002,(void *)0x20,(void *)0x198);
-  pvVar3 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0003,(void *)0x80,(void *)0x198);
-  pvVar4 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0004,(void *)0x20,(void *)0x18);
-  pvVar5 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0005,(void *)0x20,(void *)0x60);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0006,(void *)0x20,(void *)0x60);
+  pvVar1 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0001,(void *)(0),(void *)(0));
+  pvVar2 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0002,(void *)0x20,(void *)0x198);
+  pvVar3 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0003,(void *)0x80,(void *)0x198);
+  pvVar4 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0004,(void *)0x20,(void *)0x18);
+  pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0005,(void *)0x20,(void *)0x60);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0006,(void *)0x20,(void *)0x60);
   gui_item_add_sub_item((int)pvVar5, iVar6);
-  pvVar7 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0007,(void *)0x200,(void *)0x60);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0008,(void *)0x218,(void *)0x60);
+  pvVar7 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0007,(void *)0x200,(void *)0x60);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0008,(void *)0x218,(void *)0x60);
   gui_item_add_sub_item((int)pvVar5, iVar6);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0009,(void *)0x1e8,(void *)0x60);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0009,(void *)0x1e8,(void *)0x60);
   gui_item_add_sub_item((int)pvVar5, iVar6);
-  pvVar8 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be000a,(void *)0x20,(void *)0x90);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be000b,(void *)0x20,(void *)0x90);
+  pvVar8 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be000a,(void *)0x20,(void *)0x90);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be000b,(void *)0x20,(void *)0x90);
   gui_item_add_sub_item((int)pvVar8, iVar6);
-  pvVar9 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be000c,(void *)0x200,(void *)0x90);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be000d,(void *)0x218,(void *)0x90);
+  pvVar9 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be000c,(void *)0x200,(void *)0x90);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be000d,(void *)0x218,(void *)0x90);
   gui_item_add_sub_item((int)pvVar8, iVar6);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be000e,(void *)0x1e8,(void *)0x90);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be000e,(void *)0x1e8,(void *)0x90);
   gui_item_add_sub_item((int)pvVar8, iVar6);
-  pvVar10 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be000f,(void *)0x20,(void *)0xc0);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0010,(void *)0x20,(void *)0xc0);
+  pvVar10 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be000f,(void *)0x20,(void *)0xc0);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0010,(void *)0x20,(void *)0xc0);
   gui_item_add_sub_item((int)pvVar10, iVar6);
-  pvVar11 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0011,(void *)0x200,(void *)0xc0);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0012,(void *)0x218,(void *)0xc0);
+  pvVar11 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0011,(void *)0x200,(void *)0xc0);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0012,(void *)0x218,(void *)0xc0);
   gui_item_add_sub_item((int)pvVar10, iVar6);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0013,(void *)0x1e8,(void *)0xc0);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0013,(void *)0x1e8,(void *)0xc0);
   gui_item_add_sub_item((int)pvVar10, iVar6);
-  pvVar12 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0014,(void *)0x20,(void *)0xf0);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0015,(void *)0x20,(void *)0xf0);
+  pvVar12 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0014,(void *)0x20,(void *)0xf0);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0015,(void *)0x20,(void *)0xf0);
   gui_item_add_sub_item((int)pvVar12, iVar6);
-  pvVar13 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0016,(void *)0x200,(void *)0xf0);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0017,(void *)0x218,(void *)0xf0);
+  pvVar13 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0016,(void *)0x200,(void *)0xf0);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0017,(void *)0x218,(void *)0xf0);
   gui_item_add_sub_item((int)pvVar12, iVar6);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0018,(void *)0x1e8,(void *)0xf0);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0018,(void *)0x1e8,(void *)0xf0);
   gui_item_add_sub_item((int)pvVar12, iVar6);
-  pvVar14 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be0019,(void *)0x20,(void *)0x120);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be001a,(void *)0x20,(void *)0x120);
+  pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be0019,(void *)0x20,(void *)0x120);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be001a,(void *)0x20,(void *)0x120);
   gui_item_add_sub_item((int)pvVar14, iVar6);
-  pvVar15 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be001b,(void *)0x200,(void *)0x120);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be001c,(void *)0x218,(void *)0x120);
+  pvVar15 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be001b,(void *)0x200,(void *)0x120);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be001c,(void *)0x218,(void *)0x120);
   gui_item_add_sub_item((int)pvVar14, iVar6);
-  iVar6 = gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be001d,(void *)0x1e8,(void *)0x120);
+  iVar6 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be001d,(void *)0x1e8,(void *)0x120);
   gui_item_add_sub_item((int)pvVar14, iVar6);
   pvVar17 = (void *)0x0;
   pvVar18 = (void *)0x0;
-  pvVar16 = (void *)gui_factory_create_component((int *)(param_1->field_0x4),(void *)0x1be001e,0x0,0x0);
+  pvVar16 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1be001e,0x0,0x0);
   iterate_and_remove_list_entry(pvVar16,pvVar1,pvVar17,pvVar18);
   iterate_and_remove_list_entry(pvVar16,pvVar2,pvVar17,pvVar18);
   iterate_and_remove_list_entry(pvVar16,pvVar3,pvVar17,pvVar18);

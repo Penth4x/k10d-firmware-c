@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void build_object_tree_from_ids_103adb80(cls_10565d08 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -288,14 +289,14 @@ void build_object_tree_from_ids_103adb80(cls_10565d08 *param_1,uint32_t param_2,
   pvVar34 = (void *)gui_factory_create_component(pvVar8,(void *)0x20a0019,0,0);
   pvVar35 = (void *)gui_factory_create_component(pvVar8,(void *)0x20a001a,0,0);
   pvVar36 = (void *)gui_factory_create_component(pvVar8,(void *)0x20a001b,0,0);
-  pvVar37 = (void *)gui_factory_create_component((int *)(pvVar8),(void *)0x20a001c,(char *)(0x1c4U - ((int)uVar1 >> 1) & 0xffff),(char *)(0xe4U - ((int)uVar1 >> 1) & 0xffff));
-  pvVar38 = (void *)gui_factory_create_component((int *)(pvVar8),(void *)0x20a001d,(void *)(0),(char *)(0x144U - ((int)uVar2 >> 1) & 0xffff));
-  pvVar39 = (void *)gui_factory_create_component((int *)(pvVar8),(void *)0x20a001e,(void *)(0),(char *)(0x18cU - ((int)uVar3 >> 1) & 0xffff));
-  pvVar40 = (void *)gui_factory_create_component((int *)(pvVar8),(void *)0x20a001f,(void *)(0),(void *)(intptr_t)(sVar6));
+  pvVar37 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x20a001c,(char *)(0x1c4U - ((int)uVar1 >> 1) & 0xffff),(char *)(0xe4U - ((int)uVar1 >> 1) & 0xffff));
+  pvVar38 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x20a001d,(void *)(0),(char *)(0x144U - ((int)uVar2 >> 1) & 0xffff));
+  pvVar39 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x20a001e,(void *)(0),(char *)(0x18cU - ((int)uVar3 >> 1) & 0xffff));
+  pvVar40 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x20a001f,(void *)(0),(void *)(intptr_t)(sVar6));
   pvVar41 = (void *)gui_factory_create_component(pvVar8,(void *)0x20a0020,0,0);
-  pvVar42 = (void *)gui_factory_create_component((int *)(pvVar8),(void *)0x20a0021,(char *)(0x14cU - ((int)uVar4 >> 1) & 0xffff),(char *)(0x144U - ((int)uVar4 >> 1) & 0xffff));
-  pvVar43 = (void *)gui_factory_create_component((int *)(pvVar8),(void *)0x20a0022,(char *)(0x1c4U - ((int)uVar5 >> 1) & 0xffff),(void *)(0));
-  pvVar44 = (void *)gui_factory_create_component((int *)(pvVar8),(void *)0x20a0023,(void *)(intptr_t)(sVar7),(void *)(0));
+  pvVar42 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x20a0021,(char *)(0x14cU - ((int)uVar4 >> 1) & 0xffff),(char *)(0x144U - ((int)uVar4 >> 1) & 0xffff));
+  pvVar43 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x20a0022,(char *)(0x1c4U - ((int)uVar5 >> 1) & 0xffff),(void *)(0));
+  pvVar44 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x20a0023,(void *)(intptr_t)(sVar7),(void *)(0));
   pvVar45 = (void *)gui_factory_create_component(pvVar8,(void *)0x20a0024,(void *)0x20,(void *)0x18);
   pvVar46 = (void *)gui_factory_create_component(pvVar8,(void *)0x20a0025,(void *)0x20,(void *)0x18);
   pvVar47 = (void *)gui_factory_create_component(pvVar8,(void *)0x20a0026,(void *)0x20,(void *)0x18);

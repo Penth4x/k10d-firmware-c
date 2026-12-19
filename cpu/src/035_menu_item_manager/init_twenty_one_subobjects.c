@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 #include "gui_component.h"
 
 void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *param_3,void *param_4)
@@ -45,30 +46,30 @@ void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *par
   uint8_t *puVar24;
   
   gui_factory_register_info_table((GuiComponentFactory *)(param_1) ->field_0x24,(uint *)0x10560a1c/*ROM*/,param_3,param_4);
-  pvVar1 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170000,(void *)(0),(void *)(0));
-  pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170001,(void *)0x20,(void *)0x30);
+  pvVar1 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170000,(void *)(0),(void *)(0));
+  pvVar2 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170001,(void *)0x20,(void *)0x30);
   call_helper_and_set_flag_104b7726(pvVar2,0x240,1);
-  pvVar3 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170002,(void *)0x20,(void *)0x18);
-  pvVar4 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170003,(void *)0xe0,(void *)0x90);
-  pvVar5 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170004,(void *)0xe0,(void *)0xd8);
-  pvVar6 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170005,(void *)0x170,(void *)0xd8);
-  pvVar7 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170006,(void *)0x128,(void *)0x120);
-  pvVar8 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170007,(void *)0x98,(void *)0xd8);
-  pvVar9 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170008,(void *)0x1a0,(void *)0xd8);
-  pvVar10 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170009,(void *)0x128,(void *)0x150);
-  pvVar11 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x317000a,(void *)0x1a0,(void *)0x78);
-  pvVar12 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x317000b,(void *)0x1d0,(void *)0x78);
-  pvVar13 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x317000c,(void *)(0),(void *)(0));
-  pvVar14 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x317000d,(void *)0x20,(void *)0x18);
-  pvVar15 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x317000e,(void *)0x20,(void *)0x18);
-  pvVar16 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x317000f,(void *)0x20,(void *)0x18);
-  pvVar17 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170010,(void *)0x200,(void *)0x168);
-  pvVar18 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170011,(void *)0x200,(void *)0x168);
-  pvVar19 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170012,(void *)0x200,(void *)0x168);
-  pvVar20 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170013,(void *)0x200,(void *)0x168);
-  pvVar21 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170014,(void *)0x200,(void *)0x168);
+  pvVar3 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170002,(void *)0x20,(void *)0x18);
+  pvVar4 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170003,(void *)0xe0,(void *)0x90);
+  pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170004,(void *)0xe0,(void *)0xd8);
+  pvVar6 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170005,(void *)0x170,(void *)0xd8);
+  pvVar7 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170006,(void *)0x128,(void *)0x120);
+  pvVar8 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170007,(void *)0x98,(void *)0xd8);
+  pvVar9 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170008,(void *)0x1a0,(void *)0xd8);
+  pvVar10 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170009,(void *)0x128,(void *)0x150);
+  pvVar11 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x317000a,(void *)0x1a0,(void *)0x78);
+  pvVar12 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x317000b,(void *)0x1d0,(void *)0x78);
+  pvVar13 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x317000c,(void *)(0),(void *)(0));
+  pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x317000d,(void *)0x20,(void *)0x18);
+  pvVar15 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x317000e,(void *)0x20,(void *)0x18);
+  pvVar16 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x317000f,(void *)0x20,(void *)0x18);
+  pvVar17 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170010,(void *)0x200,(void *)0x168);
+  pvVar18 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170011,(void *)0x200,(void *)0x168);
+  pvVar19 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170012,(void *)0x200,(void *)0x168);
+  pvVar20 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170013,(void *)0x200,(void *)0x168);
+  pvVar21 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170014,(void *)0x200,(void *)0x168);
   puVar24 = (uint8_t *)0x78;
-  pvVar22 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3170015,(void *)0x20,(void *)(0x78));
+  pvVar22 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170015,(void *)0x20,(void *)(0x78));
   call_helper_and_set_flag_104b7726(pvVar22,0x240,1);
   pvVar23 = (void *)0x1;
   call_helper_and_set_flag_104b7744(pvVar22,0x90,0x1);

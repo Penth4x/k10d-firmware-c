@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 int allocate_and_init_object_entry(int param_1,int param_2,void *param_3,short param_4,int param_5,uint8_t param_6,
                 int param_7,short param_8)
@@ -24,7 +25,7 @@ int allocate_and_init_object_entry(int param_1,int param_2,void *param_3,short p
   void *pvVar2;
   
   pvVar2 = (void *)((param_5 + -1) * 0x18 + 0x18U & 0xffff);
-  pvVar1 = (void *)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff),pvVar2);
+  pvVar1 = (void *)gui_factory_create_component((GuiComponentFactory *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff),pvVar2);
   if (param_7 != 0) {
     call_helper_and_set_flag_104b7726(pvVar1,param_8 * 0x18, (uint32_t)param_7);
   }

@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void init_object_graph_with_links(cls_10565468 *param_1,uint32_t param_2,void *param_3,void *param_4)
 

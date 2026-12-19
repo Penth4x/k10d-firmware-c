@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 #include "gui_component.h"
 
 void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void *match_key, void *match_val)
@@ -37,28 +38,28 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
 
   gui_factory_register_info_table((GuiComponentFactory *)queue_ctx->field_0x24, (uint *)0x10560774, match_key, match_val);
 
-  parent_node = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140000, (void *)0, (void *)0);
-  child_0x3140001 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140001, (void *)0x20, (void *)0x18);
-  child_0x3140002 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140002, (void *)0x20, (void *)0x78);
+  parent_node = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140000, (void *)0, (void *)0);
+  child_0x3140001 = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140001, (void *)0x20, (void *)0x18);
+  child_0x3140002 = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140002, (void *)0x20, (void *)0x78);
   call_helper_and_set_flag_104b7726((uint32_t *)child_0x3140002, 0x240, 1);
   call_helper_and_set_flag_104b7744((uint32_t *)child_0x3140002, 0x90, 1);
 
-  child_0x3140003 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140003, (void *)0x20, (void *)0x198);
-  child_0x3140004 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140004, (void *)0x80, (void *)0x198);
-  child_0x3140005 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140005, (void *)0x1b8, (void *)0x198);
-  child_0x3140006 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140006, (void *)0x200, (void *)0x198);
-  child_0x3140007 = (uint32_t)gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140007, (void *)0x50, (void *)0x120);
-  child_0x3140009 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140009, (void *)0, (void *)0);
+  child_0x3140003 = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140003, (void *)0x20, (void *)0x198);
+  child_0x3140004 = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140004, (void *)0x80, (void *)0x198);
+  child_0x3140005 = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140005, (void *)0x1b8, (void *)0x198);
+  child_0x3140006 = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140006, (void *)0x200, (void *)0x198);
+  child_0x3140007 = (uint32_t)gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140007, (void *)0x50, (void *)0x120);
+  child_0x3140009 = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140009, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)child_0x3140007, 0x1e0, 1);
 
-  child_0x314000b = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x314000b, (void *)0x50, (void *)0x120);
-  child_0x3140008 = (uint32_t)gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140008, (void *)0x50, (void *)0x150);
-  child_0x314000a = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x314000a, (void *)0, (void *)0);
+  child_0x314000b = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x314000b, (void *)0x50, (void *)0x120);
+  child_0x3140008 = (uint32_t)gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x3140008, (void *)0x50, (void *)0x150);
+  child_0x314000a = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x314000a, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)child_0x3140008, 0x1e0, 1);
 
   link_size_hi = (void *)0x150;
   link_size_lo = (void *)0x50;
-  child_0x314000c = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x314000c, (void *)0x50, (void *)0x150);
+  child_0x314000c = gui_factory_create_component((GuiComponentFactory *)queue_ctx->field_0x24, (void *)0x314000c, (void *)0x50, (void *)0x150);
 
   gui_decorator_set_wrapped(child_0x3140009, child_0x3140007);
   gui_decorator_set_wrapped(child_0x314000a, child_0x3140008);

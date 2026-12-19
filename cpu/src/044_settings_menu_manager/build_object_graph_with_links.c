@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void build_object_graph_with_links(cls_1056482c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -58,12 +59,12 @@ void build_object_graph_with_links(cls_1056482c *param_1,uint32_t param_2,void *
   pvVar13 = (void *)gui_factory_create_component(pvVar8,(void *)0x2020004,(void *)0x140,(void *)0x18);
   pvVar14 = (void *)gui_factory_create_component(pvVar8,(void *)0x2020005,(void *)0x188,(void *)0x18);
   pvVar15 = (void *)gui_factory_create_component(pvVar8,(void *)0x2020006,(void *)0x1d0,(void *)0x18);
-  iVar16 = gui_factory_create_component((int *)(pvVar8),(void *)0x2020007,(void *)(intptr_t)(sVar1),(void *)(intptr_t)(sVar7));
-  iVar17 = gui_factory_create_component((int *)(pvVar8),(void *)0x2020008,(void *)(intptr_t)(sVar2),(void *)(intptr_t)(sVar7));
-  iVar18 = gui_factory_create_component((int *)(pvVar8),(void *)0x2020009,(void *)(intptr_t)(sVar3),(void *)(intptr_t)(sVar7));
-  iVar19 = gui_factory_create_component((int *)(pvVar8),(void *)0x202000a,(void *)(intptr_t)(sVar4),(void *)(intptr_t)(sVar7));
-  iVar20 = gui_factory_create_component((int *)(pvVar8),(void *)0x202000b,(void *)(intptr_t)(sVar5),(void *)(intptr_t)(sVar7));
-  iVar21 = gui_factory_create_component((int *)(pvVar8),(void *)0x202000c,(void *)(intptr_t)(sVar6),(void *)(intptr_t)(sVar7));
+  iVar16 = gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x2020007,(void *)(intptr_t)(sVar1),(void *)(intptr_t)(sVar7));
+  iVar17 = gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x2020008,(void *)(intptr_t)(sVar2),(void *)(intptr_t)(sVar7));
+  iVar18 = gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x2020009,(void *)(intptr_t)(sVar3),(void *)(intptr_t)(sVar7));
+  iVar19 = gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x202000a,(void *)(intptr_t)(sVar4),(void *)(intptr_t)(sVar7));
+  iVar20 = gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x202000b,(void *)(intptr_t)(sVar5),(void *)(intptr_t)(sVar7));
+  iVar21 = gui_factory_create_component((GuiComponentFactory *)(pvVar8),(void *)0x202000c,(void *)(intptr_t)(sVar6),(void *)(intptr_t)(sVar7));
   iVar22 = gui_factory_create_component(pvVar8,(void *)0x202000e,(void *)0x20,(void *)0x108);
   pvVar23 = (void *)gui_factory_create_component(pvVar8,(void *)0x202000d,(void *)0x20,(void *)0xd8);
   iVar24 = gui_factory_create_component(pvVar8,(void *)0x202000f,(void *)0x20,(void *)0x108);

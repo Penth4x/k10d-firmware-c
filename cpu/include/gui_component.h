@@ -158,22 +158,6 @@ typedef char _gui_textcomp_size_check[(sizeof(GuiTextComponent) == 0x18) ? 1 : -
 typedef char _gui_textcomp_off_textbuf_check[(offsetof(GuiTextComponent, text_buf) == 0x10) ? 1 : -1];
 
 /* ---------------------------------------------------------------------------
- * GuiComponentFactory — 0x1c bytes (28 bytes)
- * Backed by Shift-JIS ROM strings:
- *   0x105b50e0: GuiInformationTable duplicate offset
- *   0x105b511c: unregistered component ID
- *   0x105b5158: unrecognized component type
- * --------------------------------------------------------------------------- */
-
-typedef struct GuiComponentFactory {
-  uint32_t     osd_ctx;      /* +0x00: OSD singleton (from get_or_init_singleton_10491684) */
-  GuiPtrVec    info_tables;  /* +0x04..+0x1b: vector of GuiInformationTable* pointers      */
-} GuiComponentFactory;
-
-typedef char _gui_factory_size_check[(sizeof(GuiComponentFactory) == 0x1c) ? 1 : -1];
-typedef char _gui_factory_off_info_tables_check[(offsetof(GuiComponentFactory, info_tables) == 0x04) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
  * Genuine virtual-call inline helpers
  *
  * GuiComponent's own vtable pointer is at self->vtable (+0x0c).

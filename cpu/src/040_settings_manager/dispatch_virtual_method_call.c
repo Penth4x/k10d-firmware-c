@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void dispatch_virtual_method_call(int param_1,int param_2,void *param_3,uint param_4,uint param_5)
 
@@ -23,7 +24,7 @@ void dispatch_virtual_method_call(int param_1,int param_2,void *param_3,uint par
   
   pvVar3 = (void *)(param_4 & 0xffff);
   pvVar1 = (void *)(param_5 & 0xffff);
-  pvVar2 = (void *)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),pvVar3,pvVar1);
+  pvVar2 = (void *)gui_factory_create_component((GuiComponentFactory *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),pvVar3,pvVar1);
   iterate_and_remove_list_entry((void *)param_2,pvVar2,pvVar3,pvVar1);
   (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
             ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8),1);

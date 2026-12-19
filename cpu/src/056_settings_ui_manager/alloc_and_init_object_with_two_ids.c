@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void alloc_and_init_object_with_two_ids(cls_1059e078 *param_1)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 #include "gui_component.h"
 
 void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, void *match_lo, void *match_hi)
@@ -41,22 +42,22 @@ void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, voi
 
   gui_factory_register_info_table((GuiComponentFactory *)menu_mgr->field_0x24, (uint *)0x1055f964 /* ROM */, match_lo, match_hi);
 
-  subobj_0  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0000, (void *)0,     (void *)0);
-  subobj_1  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0001, (void *)0,     (void *)0);
-  subobj_2  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0002, (void *)0xe0,  (void *)0x78);
-  subobj_3  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0003, (void *)0x20,  (void *)0x18);
-  subobj_4  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0004, (void *)0x110, (void *)0x30);
-  subobj_5  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0005, (void *)0x1b8, (void *)0xb4);
-  subobj_6  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0006, (void *)0x68,  (void *)0xb4);
-  subobj_7  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0007, (void *)0xc8,  (void *)0x138);
-  subobj_8  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0008, (void *)0x128, (void *)0x138);
-  subobj_9  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0009, (void *)0x158, (void *)0x138);
-  subobj_10 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e000a, (void *)0x128, (void *)0x78);
-  subobj_11 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e000b, (void *)0x170, (void *)0xc0);
-  subobj_12 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e000c, (void *)0xe0,  (void *)0xc0);
-  subobj_13 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e000d, (void *)0x128, (void *)0x108);
-  subobj_14 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e000e, (void *)0x1b8, (void *)0x198);
-  subobj_15 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e000f, (void *)0x200, (void *)0x198);
+  subobj_0  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0000, (void *)0,     (void *)0);
+  subobj_1  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0001, (void *)0,     (void *)0);
+  subobj_2  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0002, (void *)0xe0,  (void *)0x78);
+  subobj_3  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0003, (void *)0x20,  (void *)0x18);
+  subobj_4  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0004, (void *)0x110, (void *)0x30);
+  subobj_5  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0005, (void *)0x1b8, (void *)0xb4);
+  subobj_6  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0006, (void *)0x68,  (void *)0xb4);
+  subobj_7  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0007, (void *)0xc8,  (void *)0x138);
+  subobj_8  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0008, (void *)0x128, (void *)0x138);
+  subobj_9  = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e0009, (void *)0x158, (void *)0x138);
+  subobj_10 = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e000a, (void *)0x128, (void *)0x78);
+  subobj_11 = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e000b, (void *)0x170, (void *)0xc0);
+  subobj_12 = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e000c, (void *)0xe0,  (void *)0xc0);
+  subobj_13 = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e000d, (void *)0x128, (void *)0x108);
+  subobj_14 = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e000e, (void *)0x1b8, (void *)0x198);
+  subobj_15 = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x30e000f, (void *)0x200, (void *)0x198);
 
   match_table      = (void *)0x200;
   match_table_size = (void *)0x198;

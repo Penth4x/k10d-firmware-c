@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -74,8 +75,8 @@ void build_object_tree_from_ids_103a4394(cls_10564c80 *param_1,uint32_t param_2,
   pvVar11 = (void *)gui_factory_create_component(pvVar3,(void *)0x2080008,(void *)0x230,(void *)0xd8);
   pvVar12 = (void *)gui_factory_create_component(pvVar3,(void *)0x2080009,(void *)0x20,(void *)0xd8);
   pvVar13 = (void *)gui_factory_create_component(pvVar3,(void *)0x208000a,0,(void *)0x18);
-  pvVar14 = (void *)gui_factory_create_component((int *)(pvVar3),(void *)0x208000b,(void *)(0),(void *)(intptr_t)(sVar2));
-  pvVar15 = (void *)gui_factory_create_component((int *)(pvVar3),(void *)0x208000c,(void *)(intptr_t)(sVar1),(void *)0x18);
+  pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar3),(void *)0x208000b,(void *)(0),(void *)(intptr_t)(sVar2));
+  pvVar15 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar3),(void *)0x208000c,(void *)(intptr_t)(sVar1),(void *)0x18);
   pvVar16 = (void *)gui_factory_create_component(pvVar3,(void *)0x208000d,0,(void *)0x18);
   pvVar17 = (void *)gui_factory_create_component(pvVar3,(void *)0x208000e,0,0);
   pvVar18 = (void *)gui_factory_create_component(pvVar3,(void *)0x208000f,0,0);

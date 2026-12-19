@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 #include "gui_component.h"
 
 void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2,
@@ -48,31 +49,31 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   gui_factory_register_info_table((GuiComponentFactory *)queue_obj->field_0x24,
                                (uint *)0x1056088c, factory_arg_c, factory_arg_d);
 
-  evt_root   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150000, (void *)0, (void *)0);
-  evt_0x01   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150001, (void *)0x20,  (void *)0x18);
-  evt_0x02   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150002, (void *)0,     (void *)0);
-  evt_0x03   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150003, (void *)0x1a0, (void *)0x18);
-  evt_0x04   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150004, (void *)0x1e8, (void *)0x18);
-  evt_0x05   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150005, (void *)0x200, (void *)0x18);
-  evt_0x06   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150006, (void *)0x218, (void *)0x48);
-  evt_0x07   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150007, (void *)0x20,  (void *)0x198);
-  evt_0x08   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150008, (void *)0x68,  (void *)0x198);
-  evt_0x09   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150009, (void *)0x1b8, (void *)0x198);
-  evt_0x0a   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x315000a, (void *)0x200, (void *)0x198);
-  evt_0x0b_ptr = (uintptr_t)gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x315000b, (void *)0x50, (void *)0x120);
+  evt_root   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150000, (void *)0, (void *)0);
+  evt_0x01   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150001, (void *)0x20,  (void *)0x18);
+  evt_0x02   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150002, (void *)0,     (void *)0);
+  evt_0x03   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150003, (void *)0x1a0, (void *)0x18);
+  evt_0x04   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150004, (void *)0x1e8, (void *)0x18);
+  evt_0x05   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150005, (void *)0x200, (void *)0x18);
+  evt_0x06   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150006, (void *)0x218, (void *)0x48);
+  evt_0x07   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150007, (void *)0x20,  (void *)0x198);
+  evt_0x08   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150008, (void *)0x68,  (void *)0x198);
+  evt_0x09   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150009, (void *)0x1b8, (void *)0x198);
+  evt_0x0a   = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000a, (void *)0x200, (void *)0x198);
+  evt_0x0b_ptr = (uintptr_t)gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000b, (void *)0x50, (void *)0x120);
 
-  evt_0x0d = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x315000d, (void *)0, (void *)0);
+  evt_0x0d = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000d, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)evt_0x0b_ptr, (uint16_t)0x1e0, (uint16_t)1);
 
-  evt_0x0f_ptr = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x315000f, (void *)0x50, (void *)0x120);
-  evt_0x11_ptr = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150011, (void *)0x50, (void *)0x120);
-  evt_0x0c_ptr = (uintptr_t)gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x315000c, (void *)0x50, (void *)0x150);
+  evt_0x0f_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000f, (void *)0x50, (void *)0x120);
+  evt_0x11_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150011, (void *)0x50, (void *)0x120);
+  evt_0x0c_ptr = (uintptr_t)gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000c, (void *)0x50, (void *)0x150);
 
-  evt_0x0e = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x315000e, (void *)0, (void *)0);
+  evt_0x0e = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000e, (void *)0, (void *)0);
   call_helper_and_set_flag_104b7726((uint32_t *)evt_0x0c_ptr, (uint16_t)0x1e0, (uint16_t)1);
 
-  evt_0x10_ptr = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150010, (void *)0x50, (void *)0x150);
-  evt_0x12_ptr = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150012,
+  evt_0x10_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150010, (void *)0x50, (void *)0x150);
+  evt_0x12_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150012,
                                             (void *)0x50, (void *)0x150);
 
   gui_decorator_set_wrapped(evt_0x0d, evt_0x0b_ptr);

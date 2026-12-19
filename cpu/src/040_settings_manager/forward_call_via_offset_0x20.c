@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 void forward_call_via_offset_0x20(void *param_1,uint *param_2,void *param_3,void *param_4)
 

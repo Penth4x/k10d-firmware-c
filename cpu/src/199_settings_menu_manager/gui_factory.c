@@ -1,0 +1,1343 @@
+/* ---------------------------------------------------------------------------
+ * gui_factory.c — GuiComponentFactory singleton (0x1c bytes, 49 methods)
+ *
+ * Methods (in ROM address order):
+ *   gui_factory_get_instance                 @ 0x10495746
+ *   gui_factory_register_info_table          @ 0x1049577e
+ *   gui_factory_create_component             @ 0x104957de
+ *   gui_factory_build_bitmap_item            @ 0x10495b9c
+ *   gui_factory_build_bitmap_leaf            @ 0x10495bb0
+ *   gui_factory_build_icon_item              @ 0x10495bc4
+ *   gui_factory_build_icon_leaf              @ 0x10495bd8
+ *   gui_factory_build_box                    @ 0x10495bec
+ *   gui_factory_build_rect                   @ 0x10495c06
+ *   gui_factory_build_rounded_rect           @ 0x10495c2e
+ *   gui_factory_build_frame_rect             @ 0x10495c5c
+ *   gui_factory_build_numeric                @ 0x10495cf2
+ *   gui_factory_build_progress_bar           @ 0x10495d1a
+ *   gui_factory_build_overlay_leaf           @ 0x10495d48
+ *   gui_factory_build_text_left              @ 0x10495d62
+ *   gui_factory_build_text_centered          @ 0x10495d8a
+ *   gui_factory_build_sprite_leaf            @ 0x10495db2
+ *   gui_factory_new_container                @ 0x10495dc6
+ *   gui_factory_build_popup                  @ 0x10495df2
+ *   gui_factory_new_popup_with_preview       @ 0x10495e7c
+ *   gui_factory_new_focus_container          @ 0x10495eda
+ *   gui_factory_build_bitmap_focus_container @ 0x10495f06
+ *   gui_factory_build_icon_focus_container   @ 0x10495f4e
+ *   gui_factory_build_glyph_label            @ 0x10495f96
+ *   gui_factory_build_custom_leaf            @ 0x1049600e
+ *   gui_factory_new_decorator                @ 0x1049609e
+ *   gui_factory_new_spacer                   @ 0x104960ca
+ *   gui_factory_wrap_item                    @ 0x104960f6
+ *   gui_factory_wrap_leaf                    @ 0x10496128
+ *   gui_factory_wrap_numeric                 @ 0x1049615a
+ *   gui_factory_wrap_progress_bar            @ 0x1049618c
+ *   gui_factory_wrap_rect                    @ 0x104961be
+ *   gui_factory_wrap_rounded_rect            @ 0x104961f0
+ *   gui_factory_wrap_text                    @ 0x10496222
+ *   gui_factory_wrap_overlay_leaf            @ 0x10496254
+ *   gui_factory_wrap_box                     @ 0x10496286
+ *   gui_factory_wrap_sprite_leaf             @ 0x104962b8
+ *   gui_factory_new_bitmap_drawable          @ 0x104962ea
+ *   gui_factory_new_icon_drawable            @ 0x1049635c
+ *   gui_factory_new_rect_drawable            @ 0x104963cc
+ *   gui_factory_new_rounded_rect_drawable    @ 0x1049645a
+ *   gui_factory_new_numeric_drawable         @ 0x104964de
+ *   gui_factory_new_progress_drawable        @ 0x1049655a
+ *   gui_factory_new_box_drawable             @ 0x104965d4
+ *   gui_factory_new_overlay_drawable         @ 0x10496644
+ *   gui_factory_new_text_left_drawable       @ 0x104966a2
+ *   gui_factory_new_text_centered_drawable   @ 0x1049671e
+ *   gui_factory_new                          @ 0x1049679a
+ *   gui_factory_delete                       @ 0x10496838
+ * --------------------------------------------------------------------------- */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "gui_factory.h"
+#include "gui_component.h"
+#include "gui_popup.h"
+#include "gui_numeric.h"
+#include "gui_rounded_rect.h"
+
+/* @k10d gui_factory_get_instance @ 0x10495746
+ * name: verified (structural evidence: lazy one-time init at 0x80048fb0; returns 0x80048f94)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Returns the singleton GuiComponentFactory pointer, initializing it once on first call.
+ * @end */
+GuiComponentFactory *gui_factory_get_instance(void)
+{
+  /* Lazy one-time init: set flag, allocate 28-byte object, prepend to linked list */
+  if (_DAT_80048fb0/*SDRAM*/ == 0) {
+    _DAT_80048fb0/*SDRAM*/ = 1;
+    gui_factory_new((GuiComponentFactory *)0x80048f94/*SDRAM*/);
+    prepend_to_singly_linked_list((uint32_t *)0x80010508/*SDRAM*/);
+  }
+  return (GuiComponentFactory *)0x80048f94/*SDRAM*/;
+}
+
+/* @k10d gui_factory_register_info_table @ 0x1049577e
+ * name: verified (structural evidence: iterates info_tables vector; console_printf on high-16-bit match)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Registers a GuiInformationTable with the factory: checks for duplicate offset (high 16 bits),
+ *   then forwards the struct and second field to the linked list.
+ * @end */
+void gui_factory_register_info_table(GuiComponentFactory *self, uint *table_id, void *arg3, void *arg4)
+{
+  uint *table_ptr;
+  void **iter;
+  uint *local_table;
+
+  iter = self->info_tables.begin;
+  table_ptr = table_id;
+  if (iter != self->info_tables.end) {
+    do {
+      if ((*(uint *)*iter & 0xffff0000) == (*table_id & 0xffff0000)) {
+        console_printf(&DAT_105b50e0/*ROM*/, table_ptr, arg3, arg4);
+      }
+      iter = iter + 1;
+    } while (iter != self->info_tables.end);
+  }
+  local_table = table_id;
+  forward_struct_and_second_field((int *)(void *)&self->info_tables, &local_table);
+}
+
+/* @k10d gui_factory_create_component @ 0x104957de
+ * name: verified (structural evidence: large switch on type_id; per-type ctor dispatch; gui_component_set_id)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Selects and invokes a type-specific constructor based on a descriptor field to build a
+ *   GUI component. Iterates the info table to find a matching entry, then dispatches to one
+ *   of ~24 per-type builders (icon/rect/rounded_rect/frame_rect/bitmap/progress_bar/numeric/
+ *   overlay/text_left/text_centered/box/popup/focus_container/glyph_label/container/decorator/
+ *   spacer/sprite/custom_leaf).
+ * @end */
+
+void * gui_factory_create_component(GuiComponentFactory *self, void *type_tag, void *arg_c, void *arg_d)
+{
+  uint *entry;
+  int off;
+  int count;
+  uint32_t ctor_ret;
+  uint type_id;
+  void *tmp_a;
+  void *tmp_b;
+  void *tmp_c;
+  int *obj_fields_plus1;
+  int off2;
+  int *local_base;
+  int sub_ret;
+  void *result;
+  uint8_t local_buf [8];
+  int obj_fields [10];
+  uint32_t scratch_buf[2];
+  uint32_t pair_buf [2];
+  uint32_t pair_lo[2];
+  uint32_t copy_dst [5];
+  int desc_w2;
+  int desc_w1;
+
+  local_base = (int *)local_buf;
+  desc_w2 = (int)(uintptr_t)self->info_tables.end;
+  obj_fields[0] = desc_w2;
+  desc_w1 = (int)(uintptr_t)self->info_tables.begin;
+  tmp_c = type_tag;
+  tmp_b = arg_c;
+  tmp_a = arg_d;
+  entry = (uint *)0x0;
+  if (desc_w2 != desc_w1) {
+    local_base = (int *)local_buf;
+    do {
+      sub_ret = subtract_four_from_pointer(obj_fields);
+      entry = *(int **)(uintptr_t)sub_ret;
+      if ((*entry & 0xffff0000) == ((uint)type_tag & 0xffff0000)) break;
+      tmp_b = (void *)0x0;
+      swap_first_word_and_call(scratch_buf,obj_fields);
+      desc_w1 = (int)(uintptr_t)self->info_tables.begin;
+      entry = (uint *)0x0;
+    } while (obj_fields[0] != desc_w1);
+  }
+  count = 0;
+  if (entry == (uint *)0x0) {
+    return (void *)0;
+  }
+  if (*entry != 0) {
+    off = 0;
+    do {
+      if (type_tag == *(void **)((int)entry + off)) break;
+      off = off + 0x14;
+      count = count + 1;
+    } while (*(int *)((int)entry + off) != 0);
+  }
+  if (entry[count * 5] == 0) {
+    console_printf(&DAT_105b511c/*ROM*/,tmp_c,tmp_b,tmp_a);
+  }
+  obj_fields_plus1 = obj_fields + 1;
+  *local_base = 0;
+  tmp_c = (void *)0x0;
+  tmp_b = (void *)0x0;
+  allocate_and_init_object_1045bd94(obj_fields_plus1,0,0,0,*local_base);
+  result = (void *)0;
+  off = 0x14;
+  do {
+    off2 = off + -4;
+    *(uint32_t *)((int)obj_fields + off + 0x10) =
+         *(uint32_t *)(off2 + (int)(entry + count * 5));
+    off = off2;
+  } while (off2 != 0);
+  switch(obj_fields[6]) {
+  case 1:
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
+    ctor_ret = gui_factory_build_icon_leaf(self,type_id,arg_c,arg_d);
+    result = (void *)ctor_ret;
+    break;
+  case 2:
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
+    ctor_ret = gui_factory_build_icon_item(self,type_id,arg_c,arg_d);
+    result = (void *)ctor_ret;
+    break;
+  case 3:
+    *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
+    ctor_ret = gui_factory_build_rect(self,type_id,(uint32_t)arg_c,(uint32_t)arg_d,
+                                               (*(ushort *)&obj_fields[9]),(*((ushort *)&obj_fields[9] + 1)));
+    result = (void *)ctor_ret;
+    break;
+  case 4:
+    *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
+    ctor_ret = gui_factory_build_rounded_rect(self,type_id,(uint32_t)arg_c,(uint32_t)arg_d,(ushort)((*(ushort *)&obj_fields[9])),(ushort)((*((ushort *)&obj_fields[9] + 1))));
+    result = (void *)ctor_ret;
+    break;
+  case 5:
+    tmp_c = (void *)(uint)(*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 2) = (*((ushort *)&obj_fields[9] + 1));
+    count = gui_factory_build_frame_rect(self,arg_c,arg_d,tmp_c,*(ushort *)((int)local_base + 2));
+    result = (void *)count;
+    arg_c = arg_d;
+    arg_d = tmp_c;
+    break;
+  case 6:
+    ctor_ret = gui_factory_build_bitmap_leaf(self,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d);
+    result = (void *)ctor_ret;
+    break;
+  case 7:
+    ctor_ret = gui_factory_build_bitmap_item(self,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d);
+    result = (void *)ctor_ret;
+    break;
+  case 8:
+    *(ushort *)((int)local_base + 2) = (*(ushort *)&obj_fields[9]);
+    *(ushort *)((int)local_base + 6) = (*((ushort *)&obj_fields[9] + 1));
+    ctor_ret = gui_factory_build_progress_bar(self,(uint16_t)((*(uint32_t *)&obj_fields[7]) & 0xffff),(uint32_t)arg_c,(uint32_t)arg_d,(ushort)((*(ushort *)&obj_fields[9])),(ushort)((*((ushort *)&obj_fields[9] + 1))));
+    result = (void *)ctor_ret;
+    break;
+  case 9:
+    *(uint8_t *)((int)local_base + 3) = 5;
+    *(uint8_t *)((int)local_base + 7) = 1;
+    ctor_ret = gui_factory_build_numeric(self,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d,(uint8_t)(5),(uint8_t)(1));
+    result = (void *)ctor_ret;
+    break;
+  case 10:
+    ctor_ret = gui_factory_build_overlay_leaf(self,(uint32_t)arg_c,(uint32_t)arg_d);
+    result = (void *)ctor_ret;
+    arg_c = arg_d;
+    arg_d = tmp_b;
+    break;
+  case 0xb:
+    *(short *)((int)local_base + 2) = (short)(intptr_t)arg_d;
+    tmp_c = (void *)0x7;
+    arg_d = arg_c;
+    ctor_ret = gui_factory_build_text_left(self,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),*(short *)((int)local_base + 2));
+    result = (void *)ctor_ret;
+    arg_c = tmp_c;
+    break;
+  case 0xc:
+    *(short *)((int)local_base + 2) = (short)(intptr_t)arg_d;
+    tmp_c = (void *)0x7;
+    arg_d = arg_c;
+    ctor_ret = gui_factory_build_text_centered(self,(*(uint32_t *)&obj_fields[7]),0x7,(uint32_t)(arg_c),*(short *)((int)local_base + 2));
+    result = (void *)ctor_ret;
+    arg_c = tmp_c;
+    break;
+  case 0xd:
+    ctor_ret = gui_factory_build_box(self,(*(uint32_t *)&obj_fields[7]),(uint32_t)arg_c,(uint32_t)arg_d);
+    result = (void *)ctor_ret;
+    break;
+  case 0xe:
+    tmp_c = (void *)alloc_two_word_pair_1045bc2e((uint32_t *)(pair_buf),(uint32_t)(arg_c),(uint32_t)(arg_d));
+    copy_eight_bytes_1045bf68(obj_fields_plus1,tmp_c);
+    free_heap_block_if_flagged_1045bc54(pair_buf,2);
+    arg_c = (void *)(uint)(*((ushort *)&obj_fields[9] + 1));
+    tmp_c = (void *)alloc_two_word_pair_1045c3dc((uint32_t *)(pair_lo),(uint32_t)((uint)(*(ushort *)&obj_fields[9])),(uint32_t)(arg_c));
+    copy_and_dispatch_two_params(obj_fields_plus1,tmp_c);
+    free_heap_if_flagged_1045c402(pair_lo,2);
+    count = 0x10;
+    do {
+      off = count + -4;
+      *(uint32_t *)((int)copy_dst + count) = *(uint32_t *)((int)obj_fields + count);
+      count = off;
+    } while (off != 0);
+    ctor_ret = gui_factory_build_popup(self,copy_dst + 1);
+    destroy_text_widget(copy_dst + 1,2);
+    result = (void *)ctor_ret;
+    arg_d = tmp_b;
+    break;
+  case 0xf:
+    count = gui_factory_build_bitmap_focus_container(self,(int)(*(byte **)&obj_fields[7]),arg_c,arg_d);
+    result = (void *)count;
+    break;
+  case 0x10:
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
+    count = gui_factory_build_icon_focus_container(self,type_id,arg_c,arg_d);
+    result = (void *)count;
+    break;
+  case 0x11:
+    result = (void *)(gui_factory_new_focus_container(self));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
+    break;
+  case 0x12:
+    count = gui_factory_build_glyph_label(self,(*(byte **)&obj_fields[7]),arg_c,arg_d);
+    result = (void *)count;
+    break;
+  case 0x13:
+    result = (void *)(gui_factory_new_container(self));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
+    break;
+  case 0x14:
+    result = (void *)(gui_factory_new_decorator(self));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
+    break;
+  case 0x15:
+    result = (void *)(gui_factory_new_spacer(self));
+    arg_c = tmp_c;
+    arg_d = tmp_b;
+    break;
+  case 0x16:
+    ctor_ret = gui_factory_build_sprite_leaf(self,(int)((*(byte **)&obj_fields[7])),(uint32_t)arg_c,(uint32_t)arg_d);
+    result = (void *)ctor_ret;
+    break;
+  case 0x17:
+    type_id = (uint)(*(byte **)&obj_fields[7]) & 0xffff;
+    count = gui_factory_build_custom_leaf(self,type_id,arg_c,arg_d);
+    result = (void *)count;
+    break;
+  default:
+    arg_c = tmp_c;
+    arg_d = tmp_b;
+  }
+  tmp_c = result;
+  if (tmp_c == 0) {
+    console_printf(&DAT_105b5158/*ROM*/,result,arg_c,arg_d);
+  }
+  gui_component_set_id(tmp_c,obj_fields[5]);
+  if ((obj_fields[8] == 2) || (obj_fields[6] == 5)) {
+    gui_comp_vcall1((GuiComponent *)(void *)tmp_c, 27, *(uint32_t *)(self->osd_ctx + 4));
+  }
+  else {
+    gui_comp_vcall1((GuiComponent *)(void *)tmp_c, 27, *(uint32_t *)(uintptr_t)self->osd_ctx);
+  }
+  destroy_text_widget(obj_fields_plus1,2);
+  return tmp_c;
+}
+
+/* @k10d gui_factory_build_bitmap_item @ 0x10495b9c
+ * name: verified (structural evidence: two-step wrapper: new_bitmap_drawable -> wrap_item)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a bitmap item component: creates the drawable, then wraps it in a GuiItem.
+ * @end */
+int gui_factory_build_bitmap_item(GuiComponentFactory *self, int r5_in, uint32_t r6_in, uint32_t r7_in)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_bitmap_drawable(self, r5_in, r6_in, r7_in);
+  drawable_ret = gui_factory_wrap_item(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_bitmap_leaf @ 0x10495bb0
+ * name: verified (structural evidence: two-step wrapper: new_bitmap_drawable -> wrap_leaf)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a bitmap leaf component: creates the drawable, then wraps it in a GuiLeaf.
+ * @end */
+int gui_factory_build_bitmap_leaf(GuiComponentFactory *self, int r5_in, uint32_t r6_in, uint32_t r7_in)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_bitmap_drawable(self, r5_in, r6_in, r7_in);
+  drawable_ret = gui_factory_wrap_leaf(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_icon_item @ 0x10495bc4
+ * name: verified (structural evidence: two-step wrapper: new_icon_drawable -> wrap_item)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds an icon item component: creates the drawable, then wraps it in a GuiItem.
+ * @end */
+int gui_factory_build_icon_item(GuiComponentFactory *self, int r5_in, void *arg3, void *arg4)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_icon_drawable(self, r5_in, arg3, arg4);
+  drawable_ret = gui_factory_wrap_item(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_icon_leaf @ 0x10495bd8
+ * name: verified (structural evidence: two-step wrapper: new_icon_drawable -> wrap_leaf)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds an icon leaf component: creates the drawable, then wraps it in a GuiLeaf.
+ * @end */
+int gui_factory_build_icon_leaf(GuiComponentFactory *self, int r5_in, void *arg3, void *arg4)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_icon_drawable(self, r5_in, arg3, arg4);
+  drawable_ret = gui_factory_wrap_leaf(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_box @ 0x10495bec
+ * name: verified (structural evidence: two-step wrapper: new_box_drawable -> wrap_box)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a box component: creates the drawable, then wraps it in a GuiBox.
+ * @end */
+int gui_factory_build_box(GuiComponentFactory *self, int r5_in, uint32_t r6_in, uint32_t r7_in)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_box_drawable(self, r5_in, r6_in, r7_in);
+  drawable_ret = gui_factory_wrap_box(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_rect @ 0x10495c06
+ * name: verified (structural evidence: two-step wrapper: new_rect_drawable -> wrap_rect)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a rect component: creates the drawable, then wraps it in a GuiRect.
+ * @end */
+int gui_factory_build_rect(GuiComponentFactory *self, uint32_t r5_in, uint32_t r6_in, uint32_t r7_in,
+                           ushort width, ushort height)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_rect_drawable(self, r5_in, r6_in, r7_in, width, height);
+  drawable_ret = gui_factory_wrap_rect(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_rounded_rect @ 0x10495c2e
+ * name: verified (structural evidence: two-step wrapper: new_rounded_rect_drawable -> wrap_rounded_rect)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a rounded rect component: creates the drawable, then wraps it in a GuiRoundedRect.
+ * @end */
+int gui_factory_build_rounded_rect(GuiComponentFactory *self, uint32_t r5_in, uint32_t r6_in, uint32_t r7_in,
+                                   ushort width, ushort height)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_rounded_rect_drawable(self, r5_in, r6_in, r7_in, width, height);
+  drawable_ret = gui_factory_wrap_rounded_rect(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_frame_rect @ 0x10495c5c
+ * name: verified (structural evidence: heap_alloc(0x10); cls_105d67fc_new; vt[2] with *(short*)(vt+0x10) adj; gui_rect_set_size)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a frame rect component: allocates a 16-byte object, constructs it, and
+ *   initializes its drawable (slot 2 with non-standard adj) and size.
+ * @end */
+int gui_factory_build_frame_rect(GuiComponentFactory *self, void *pos_x, void *pos_y, void *width, ushort height)
+{
+  short adj_offset;
+  cls_105d67fc *frame_obj;
+  void *pair_result;
+  void *drawable_vtbl;
+  /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_18[2];
+    uint32_t auStack_10[2];
+  } frame_;
+
+  frame_obj = (cls_105d67fc *)heap_alloc((void *)0x10);
+  if (frame_obj != (cls_105d67fc *)0x0) {
+    cls_105d67fc_new(frame_obj);
+    drawable_vtbl = (void *)(uintptr_t)(((GuiComponent *)(void *)frame_obj)->vtable);
+    adj_offset = *(short *)((char *)drawable_vtbl + 0x10);
+    pair_result = alloc_two_word_pair_1045bc2e((uint32_t *)(frame_.auStack_18), (uint32_t)(pos_x), (uint32_t)(pos_y));
+    {
+      vtbl_entry *vt = (vtbl_entry *)drawable_vtbl;
+      vt[2].fn((int)frame_obj + (int)adj_offset, pair_result);
+    }
+    free_heap_block_if_flagged_1045bc54(frame_.auStack_18, 2);
+    pair_result = alloc_two_word_pair_1045c3dc((uint32_t *)(frame_.auStack_10), (uint32_t)(width), (uint32_t)((uint)height));
+    gui_rect_set_size((uint32_t *)(frame_obj), (uint32_t *)(pair_result));
+    free_heap_if_flagged_1045c402(frame_.auStack_10, 2);
+  }
+  return (int)frame_obj;
+}
+
+/* @k10d gui_factory_build_numeric @ 0x10495cf2
+ * name: verified (structural evidence: two-step wrapper: new_numeric_drawable -> wrap_numeric)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a numeric component: creates the drawable, then wraps it in a GuiNumeric.
+ * @end */
+int gui_factory_build_numeric(GuiComponentFactory *self, int r5_in, uint32_t r6_in, uint32_t r7_in,
+                              uint8_t min_digits, char max_digits)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_numeric_drawable(self, r5_in, r6_in, r7_in, min_digits, max_digits);
+  drawable_ret = gui_factory_wrap_numeric(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_progress_bar @ 0x10495d1a
+ * name: verified (structural evidence: two-step wrapper: new_progress_drawable -> wrap_progress_bar)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a progress bar component: creates the drawable, then wraps it in a GuiProgressBar.
+ * @end */
+int gui_factory_build_progress_bar(GuiComponentFactory *self, uint16_t r5_in, int r6_in, int r7_in,
+                                   uint16_t width, uint16_t height)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_progress_drawable(self, r5_in, r6_in, r7_in, width, height);
+  drawable_ret = gui_factory_wrap_progress_bar(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_overlay_leaf @ 0x10495d48
+ * name: verified (structural evidence: two-step wrapper: new_overlay_drawable -> wrap_overlay_leaf)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds an overlay leaf component: creates the drawable, then wraps it in a GuiOverlayLeaf.
+ * @end */
+int gui_factory_build_overlay_leaf(GuiComponentFactory *self, uint32_t r5_in, uint32_t r6_in)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_overlay_drawable(self, r5_in, r6_in);
+  drawable_ret = gui_factory_wrap_overlay_leaf(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_text_left @ 0x10495d62
+ * name: verified (structural evidence: two-step wrapper: new_text_left_drawable -> wrap_text)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a left-aligned text component: creates the drawable, then wraps it in a GuiText.
+ * @end */
+int gui_factory_build_text_left(GuiComponentFactory *self, int r5_in, uint32_t r6_in, uint32_t r7_in, ushort style)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_text_left_drawable(self, r5_in, r6_in, r7_in, style);
+  drawable_ret = gui_factory_wrap_text(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_text_centered @ 0x10495d8a
+ * name: verified (structural evidence: two-step wrapper: new_text_centered_drawable -> wrap_text)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a centered text component: creates the drawable, then wraps it in a GuiText.
+ * @end */
+int gui_factory_build_text_centered(GuiComponentFactory *self, int r5_in, uint32_t r6_in, uint32_t r7_in, ushort style)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_text_centered_drawable(self, r5_in, r6_in, r7_in, style);
+  drawable_ret = gui_factory_wrap_text(self, drawable_ret);
+  return drawable_ret;
+}
+
+/* @k10d gui_factory_build_sprite_leaf @ 0x10495db2
+ * name: verified (structural evidence: two-step wrapper: new_bitmap_drawable -> wrap_sprite_leaf)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a sprite leaf component: creates the drawable, then wraps it in a GuiSpriteLeaf.
+ * @end */
+/* r5..r7 are the caller's arguments, forwarded to the first helper (qemu FRN_ARITY: arity 4). */
+int gui_factory_build_sprite_leaf(GuiComponentFactory *self, int sprite_id, uint32_t arg3, uint32_t arg4)
+{
+  int drawable_ret;
+
+  drawable_ret = gui_factory_new_bitmap_drawable(self, sprite_id, arg3, arg4);
+  return gui_factory_wrap_sprite_leaf(self, drawable_ret);
+}
+
+/* @k10d gui_factory_new_container @ 0x10495dc6
+ * name: verified (structural evidence: heap_alloc(0x68); gui_container_new)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a GuiContainer (0x68 bytes).
+ * @end */
+cls_105b44b4 * gui_factory_new_container(GuiComponentFactory *self)
+{
+  cls_105b44b4 *obj_ptr;
+
+  obj_ptr = (cls_105b44b4 *)heap_alloc((void *)0x68);
+  if (obj_ptr == (cls_105b44b4 *)0x0) {
+    obj_ptr = (cls_105b44b4 *)0x0;
+  }
+  else {
+    gui_container_new(obj_ptr);
+  }
+  return obj_ptr;
+}
+
+/* @k10d gui_factory_build_popup @ 0x10495df2
+ * name: verified (structural evidence: copies 16B rect; gui_factory_new_popup_with_preview)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a popup component: copies the 16-byte bounding rect, then constructs the
+ *   popup with preview.
+ * @end */
+int gui_factory_build_popup(GuiComponentFactory *self, void *rect_src)
+{
+  int popup_ret;
+  int copy_idx;
+  uint32_t rect_copy[4];         /* stock SP-0x28: the 16-byte copy of rect_src */
+  uint32_t pair_18 [2];            /* stock SP-0x18..SP-0x10: copy of pair_10 */
+  uint32_t pair_10 [2];            /* stock SP-0x10..SP-0x8 */
+
+  alloc_and_zero_two_words_1045bc0e(pair_10);
+  store_two_words_to_memory(pair_10,0,0);
+  for (copy_idx = 3; copy_idx >= 0; copy_idx--) {
+    rect_copy[copy_idx] = ((uint32_t *)rect_src)[copy_idx];
+  }
+  pair_18[1] = pair_10[1];
+  pair_18[0] = pair_10[0];
+  popup_ret = gui_factory_new_popup_with_preview(self, rect_copy, 0, pair_18);
+  free_heap_block_if_flagged_1045bc54(pair_18, 2);
+  destroy_text_widget(rect_copy, 2);
+  free_heap_block_if_flagged_1045bc54(pair_10, 2);
+  return popup_ret;
+}
+
+/* @k10d gui_factory_new_popup_with_preview @ 0x10495e7c
+ * name: verified (structural evidence: copies 16B rect + 8B preview; gui_popup_new)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Constructs a GuiPopupWindow with preview: copies the bounding rect and preview
+ *   position, then calls the popup constructor.
+ * @end */
+int gui_factory_new_popup_with_preview(GuiComponentFactory *self, void *rect_src, uint32_t flags, void *preview_src)
+{
+  struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
+    uint8_t _pad_0[4];
+    uint32_t auStack_20[6];
+    uint8_t _pad_1c[8];
+  } _frm;
+  int popup_ret;
+  int copy_idx;
+
+  copy_idx = 0x10;
+  do {
+    int next_idx = copy_idx + -4;
+    *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + copy_idx) = *(uint32_t *)(next_idx + (int)rect_src);
+    copy_idx = next_idx;
+  } while (copy_idx != 0);
+  copy_idx = 8;
+  do {
+    int next_idx = copy_idx + -4;
+    *(uint32_t *)((int)_frm.auStack_20 + copy_idx + 0xc) = *(uint32_t *)(next_idx + (int)preview_src);
+    copy_idx = next_idx;
+  } while (copy_idx != 0);
+  popup_ret = (int)(uintptr_t)gui_popup_new((GuiPopupWindow *)0x0, _frm.auStack_20, (uint8_t)flags, _frm.auStack_20 + 4);
+  free_heap_block_if_flagged_1045bc54(_frm.auStack_20 + 4, 2);
+  destroy_text_widget(_frm.auStack_20, 2);
+  return popup_ret;
+}
+
+/* @k10d gui_factory_new_focus_container @ 0x10495eda
+ * name: verified (structural evidence: heap_alloc(0x68); gui_focus_container_new)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a GuiFocusContainer (0x68 bytes).
+ * @end */
+cls_105b47b4 * gui_factory_new_focus_container(GuiComponentFactory *self)
+{
+  cls_105b47b4 *obj_ptr;
+
+  obj_ptr = (cls_105b47b4 *)heap_alloc((void *)0x68);
+  if (obj_ptr == (cls_105b47b4 *)0x0) {
+    obj_ptr = (cls_105b47b4 *)0x0;
+  }
+  else {
+    gui_focus_container_new(obj_ptr);
+  }
+  return obj_ptr;
+}
+
+/* @k10d gui_factory_build_bitmap_focus_container @ 0x10495f06
+ * name: verified (structural evidence: new_bitmap_drawable; heap_alloc(0x68); gui_focus_container_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a bitmap focus container: creates the drawable, allocates and constructs a
+ *   GuiFocusContainer, then attaches the drawable via vtable slot 16.
+ * @end */
+int gui_factory_build_bitmap_focus_container(GuiComponentFactory *self, int r5_in, void *arg3, void *arg4)
+{
+  int drawable_ret;
+  cls_105b47b4 *obj_ptr;
+
+  drawable_ret = gui_factory_new_bitmap_drawable(self, r5_in, (uint32_t)(arg3), (uint32_t)(arg4));
+  obj_ptr = (cls_105b47b4 *)heap_alloc((void *)0x68);
+  if (obj_ptr != (cls_105b47b4 *)0x0) {
+    gui_focus_container_new(obj_ptr);
+    gui_comp_vcall2((GuiComponent *)(void *)obj_ptr, 16, drawable_ret, 0);
+  }
+  return (int)obj_ptr;
+}
+
+/* @k10d gui_factory_build_icon_focus_container @ 0x10495f4e
+ * name: verified (structural evidence: new_icon_drawable; heap_alloc(0x68); gui_focus_container_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds an icon focus container: creates the drawable, allocates and constructs a
+ *   GuiFocusContainer, then attaches the drawable via vtable slot 16.
+ * @end */
+int gui_factory_build_icon_focus_container(GuiComponentFactory *self, int r5_in, void *arg3, void *arg4)
+{
+  int drawable_ret;
+  cls_105b47b4 *obj_ptr;
+
+  drawable_ret = gui_factory_new_icon_drawable(self, r5_in, arg3, arg4);
+  obj_ptr = (cls_105b47b4 *)heap_alloc((void *)0x68);
+  if (obj_ptr != (cls_105b47b4 *)0x0) {
+    gui_focus_container_new(obj_ptr);
+    gui_comp_vcall2((GuiComponent *)(void *)obj_ptr, 16, drawable_ret, 0);
+  }
+  return (int)obj_ptr;
+}
+
+/* @k10d gui_factory_build_glyph_label @ 0x10495f96
+ * name: verified (structural evidence: heap_alloc(0x40); cls_105b43cc_new; vt[2] with *(short*)(vt+0x10) adj; glyph_draw)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a glyph label component: allocates a 0x40-byte object, constructs it, and
+ *   initializes its drawable (slot 2 with non-standard adj) and string content.
+ * @end */
+int gui_factory_build_glyph_label(GuiComponentFactory *self, byte *glyph_string, void *pos_x, void *pos_y)
+{
+  short adj_offset;
+  cls_105b43cc *label_obj;
+  void *pair_result;
+  void *drawable_vtbl;
+  uint32_t pair_buf[2];
+
+  label_obj = (cls_105b43cc *)heap_alloc((void *)0x40);
+  if (label_obj != (cls_105b43cc *)0x0) {
+    cls_105b43cc_new(label_obj);
+    drawable_vtbl = (void *)(uintptr_t)(((GuiComponent *)(void *)label_obj)->vtable);
+    adj_offset = *(short *)((char*)drawable_vtbl + 0x10);
+    pair_result = alloc_two_word_pair_1045bc2e((uint32_t *)(pair_buf), (uint32_t)(pos_x), (uint32_t)(pos_y));
+    {
+      vtbl_entry *vt = (vtbl_entry *)drawable_vtbl;
+      vt[2].fn((int)label_obj + (int)adj_offset, pair_result);
+    }
+    free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+    glyph_draw(label_obj, glyph_string);
+  }
+  return (int)label_obj;
+}
+
+/* @k10d gui_factory_build_custom_leaf @ 0x1049600e
+ * name: verified (structural evidence: heap_alloc(0x48); cls_105c136c_new; vt[2] with *(short*)(vt+0x10) adj)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Builds a custom leaf component: allocates a 0x48-byte object, constructs it, and
+ *   initializes its drawable (slot 2 with non-standard adj) and three fields.
+ * @end */
+int gui_factory_build_custom_leaf(GuiComponentFactory *self, uint32_t field_val, void *pos_x, void *pos_y)
+{
+  short adj_offset;
+  cls_105c136c *leaf_obj;
+  void *pair_result;
+  void *drawable_vtbl;
+  uint32_t pair_buf[2];
+
+  leaf_obj = (cls_105c136c *)heap_alloc((void *)0x48);
+  if (leaf_obj != (cls_105c136c *)0x0) {
+    cls_105c136c_new(leaf_obj);
+    drawable_vtbl = (void *)(uintptr_t)(((GuiComponent *)(void *)leaf_obj)->vtable);
+    adj_offset = *(short *)((char*)drawable_vtbl + 0x10);
+    pair_result = alloc_two_word_pair_1045bc2e((uint32_t *)(pair_buf), (uint32_t)(pos_x), (uint32_t)(pos_y));
+    {
+      vtbl_entry *vt = (vtbl_entry *)drawable_vtbl;
+      vt[2].fn((int)leaf_obj + (int)adj_offset, pair_result);
+    }
+    free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+    init_struct_and_set_flag((int)(leaf_obj), (uint16_t)(field_val));
+    set_flag_and_call_helper_104e7640((int)(leaf_obj), (uint16_t)(0));
+    invoke_virtual_slot_23((int)(leaf_obj), (uint32_t)(8));
+  }
+  return (int)leaf_obj;
+}
+
+/* @k10d gui_factory_new_decorator @ 0x1049609e
+ * name: verified (structural evidence: heap_alloc(0x4c); gui_decorator_new)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a GuiDecoratorItem (0x4c bytes).
+ * @end */
+cls_105b4ad4 * gui_factory_new_decorator(GuiComponentFactory *self)
+{
+  cls_105b4ad4 *obj_ptr;
+
+  obj_ptr = (cls_105b4ad4 *)heap_alloc((void *)0x4c);
+  if (obj_ptr == (cls_105b4ad4 *)0x0) {
+    obj_ptr = (cls_105b4ad4 *)0x0;
+  }
+  else {
+    gui_decorator_new(obj_ptr);
+  }
+  return obj_ptr;
+}
+
+/* @k10d gui_factory_new_spacer @ 0x104960ca
+ * name: verified (structural evidence: heap_alloc(0x14); cls_1061e4c0_new)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a spacer component (0x14 bytes).
+ * @end */
+cls_1061e4c0 * gui_factory_new_spacer(GuiComponentFactory *self)
+{
+  cls_1061e4c0 *obj_ptr;
+
+  obj_ptr = (cls_1061e4c0 *)heap_alloc((void *)0x14);
+  if (obj_ptr == (cls_1061e4c0 *)0x0) {
+    obj_ptr = (cls_1061e4c0 *)0x0;
+  }
+  else {
+    cls_1061e4c0_new(obj_ptr);
+  }
+  return obj_ptr;
+}
+
+/* @k10d gui_factory_wrap_item @ 0x104960f6
+ * name: verified (structural evidence: gui_item_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiItem: allocates the item, then attaches the drawable via
+ *   vtable slot 16.
+ * @end */
+int gui_factory_wrap_item(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int item_obj;
+
+  item_obj = gui_item_new((cls_105b48dc *)0x0);
+  gui_comp_vcall2((GuiComponent *)(void *)item_obj, 16, (int)drawable_ptr, 0);
+  return item_obj;
+}
+
+/* @k10d gui_factory_wrap_leaf @ 0x10496128
+ * name: verified (structural evidence: gui_leaf_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiLeaf: allocates the leaf, then attaches the drawable via
+ *   vtable slot 16.
+ * @end */
+int gui_factory_wrap_leaf(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int leaf_obj;
+
+  leaf_obj = gui_leaf_new((cls_105b49ec *)0x0);
+  gui_comp_vcall2((GuiComponent *)(void *)leaf_obj, 16, (int)drawable_ptr, 0);
+  return leaf_obj;
+}
+
+/* @k10d gui_factory_wrap_numeric @ 0x1049615a
+ * name: verified (structural evidence: gui_numeric_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiNumeric: allocates the numeric, then attaches the drawable via
+ *   vtable slot 16.
+ * @end */
+int gui_factory_wrap_numeric(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int numeric_obj;
+
+  numeric_obj = (uintptr_t)(gui_numeric_new((GuiNumeric *)0x0));
+  gui_comp_vcall2((GuiComponent *)(void *)numeric_obj, 16, (int)drawable_ptr, 0);
+  return numeric_obj;
+}
+
+/* @k10d gui_factory_wrap_progress_bar @ 0x1049618c
+ * name: verified (structural evidence: cls_105b989c_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiProgressBar: allocates the progress bar, then attaches the
+ *   drawable via vtable slot 16.
+ * @end */
+int gui_factory_wrap_progress_bar(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int progress_obj;
+
+  progress_obj = cls_105b989c_new((cls_105b989c *)0x0);
+  gui_comp_vcall2((GuiComponent *)(void *)progress_obj, 16, (int)drawable_ptr, 0);
+  return progress_obj;
+}
+
+/* @k10d gui_factory_wrap_rect @ 0x104961be
+ * name: verified (structural evidence: gui_rect_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiRect: allocates the rect, then attaches the drawable via
+ *   vtable slot 16.
+ * @end */
+int gui_factory_wrap_rect(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int rect_obj;
+
+  rect_obj = gui_rect_new((cls_105b4bbc *)0x0);
+  gui_comp_vcall2((GuiComponent *)(void *)rect_obj, 16, (int)drawable_ptr, 0);
+  return rect_obj;
+}
+
+/* @k10d gui_factory_wrap_rounded_rect @ 0x104961f0
+ * name: verified (structural evidence: gui_rounded_rect_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiRoundedRect: allocates the rounded rect, then attaches the
+ *   drawable via vtable slot 16.
+ * @end */
+int gui_factory_wrap_rounded_rect(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int rounded_obj;
+
+  rounded_obj = (uintptr_t)(gui_rounded_rect_new((GuiRoundedRect *)0x0));
+  gui_comp_vcall2((GuiComponent *)(void *)rounded_obj, 16, (int)drawable_ptr, 0);
+  return rounded_obj;
+}
+
+/* @k10d gui_factory_wrap_text @ 0x10496222
+ * name: verified (structural evidence: gui_text_component_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiTextComponent: allocates the text component, then attaches the
+ *   drawable via vtable slot 16.
+ * @end */
+int gui_factory_wrap_text(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int text_obj;
+
+  text_obj = (uintptr_t)(gui_text_component_new((cls_105b46cc *)0x0));
+  gui_comp_vcall2((GuiComponent *)(void *)text_obj, 16, (int)drawable_ptr, 0);
+  return text_obj;
+}
+
+/* @k10d gui_factory_wrap_overlay_leaf @ 0x10496254
+ * name: verified (structural evidence: cls_105b8bc4_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiOverlayLeaf: allocates the overlay leaf, then attaches the
+ *   drawable via vtable slot 16.
+ * @end */
+int gui_factory_wrap_overlay_leaf(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int overlay_obj;
+
+  overlay_obj = (uintptr_t)(cls_105b8bc4_new((cls_105b8bc4 *)0x0));
+  gui_comp_vcall2((GuiComponent *)(void *)overlay_obj, 16, (int)drawable_ptr, 0);
+  return overlay_obj;
+}
+
+/* @k10d gui_factory_wrap_box @ 0x10496286
+ * name: verified (structural evidence: gui_box_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiBox: allocates the box, then attaches the drawable via
+ *   vtable slot 16.
+ * @end */
+int gui_factory_wrap_box(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int box_obj;
+
+  box_obj = (uintptr_t)(gui_box_new((cls_105b4cbc *)0x0));
+  gui_comp_vcall2((GuiComponent *)(void *)box_obj, 16, (int)drawable_ptr, 0);
+  return box_obj;
+}
+
+/* @k10d gui_factory_wrap_sprite_leaf @ 0x104962b8
+ * name: verified (structural evidence: cls_105b8a9c_new; vt[16])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Wraps a drawable in a GuiSpriteLeaf: allocates the sprite leaf, then attaches the
+ *   drawable via vtable slot 16.
+ * @end */
+int gui_factory_wrap_sprite_leaf(GuiComponentFactory *self, uint32_t drawable_ptr)
+{
+  int sprite_obj;
+
+  sprite_obj = (int)cls_105b8a9c_new((cls_105b8a9c *)0x0);
+  gui_comp_vcall2((GuiComponent *)(void *)sprite_obj, 16, (int)drawable_ptr, 0);
+  return sprite_obj;
+}
+
+/* @k10d gui_factory_new_bitmap_drawable @ 0x104962ea
+ * name: verified (structural evidence: heap_alloc(0x34); cls_105b3ee0_new; alloc_two_word_pair; copy_two_shorts; write_two_fields)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a bitmap drawable (0x34 bytes), initializing its dimensions
+ *   and optional field.
+ * @end */
+int gui_factory_new_bitmap_drawable(GuiComponentFactory *self, int field_value, uint32_t pair_arg_lo, uint32_t pair_arg_hi)
+{
+  cls_105b3ee0 *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  obj = (cls_105b3ee0 *)heap_alloc((void *)0x34);
+  if (obj == (cls_105b3ee0 *)0x0) {
+    obj = (cls_105b3ee0 *)0x0;
+  }
+  else {
+    cls_105b3ee0_new(obj);
+  }
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pair_arg_lo, pair_arg_hi));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  if (field_value != 0) {
+    write_two_fields_to_struct(obj, field_value, 7);
+  }
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_icon_drawable @ 0x1049635c
+ * name: verified (structural evidence: heap_alloc(0x28); cls_105b3ea0_new; alloc_two_word_pair; copy_two_shorts; write_two_bytes)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs an icon drawable (0x28 bytes), initializing its dimensions
+ *   and optional field.
+ * @end */
+int gui_factory_new_icon_drawable(GuiComponentFactory *self, int field_value, void *pos_x, void *pos_y)
+{
+  cls_105b3ea0 *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  obj = (cls_105b3ea0 *)heap_alloc((void *)0x28);
+  if (obj == (cls_105b3ea0 *)0x0) {
+    obj = (cls_105b3ea0 *)0x0;
+  }
+  else {
+    cls_105b3ea0_new(obj);
+  }
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, (uint32_t)(pos_x), (uint32_t)(pos_y)));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  if (field_value != 0) {
+    write_two_bytes_to_offset_0x24((int)obj, (short)field_value);
+  }
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_rect_drawable @ 0x104963cc
+ * name: verified (structural evidence: heap_alloc(0x2c); cls_105b3d9c_new; alloc_two_word_pair; copy_two_shorts; drawable vt[4])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a rect drawable (0x2c bytes), clamping dimensions to minimum
+ *   2, and initializing its size via the drawable vtable.
+ * @end */
+int gui_factory_new_rect_drawable(GuiComponentFactory *self, uint32_t color, uint32_t pos_x, uint32_t pos_y,
+                                  ushort width, ushort height)
+{
+  cls_105b3d9c *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  if (width < 2) {
+    width = 2;
+  }
+  if (height < 2) {
+    height = 2;
+  }
+  obj = (cls_105b3d9c *)heap_alloc((void *)0x2c);
+  if (obj != (cls_105b3d9c *)0x0) {
+    cls_105b3d9c_new(obj);
+    pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
+    copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+    free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+    {
+      vtbl_entry *vt = (vtbl_entry *)(uintptr_t)gui_drawable_vtable((void *)obj);
+      vt[4].fn((int)obj + (int)vt[4].adj, width, height, color);
+    }
+  }
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_rounded_rect_drawable @ 0x1049645a
+ * name: verified (structural evidence: heap_alloc(0x2c); cls_105b3e68_new; alloc_two_word_pair; copy_two_shorts; store_three_words)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a rounded rect drawable (0x2c bytes), clamping dimensions to
+ *   minimum 8, and initializing its size and corner radius.
+ * @end */
+int gui_factory_new_rounded_rect_drawable(GuiComponentFactory *self, uint32_t color, uint32_t pos_x, uint32_t pos_y,
+                                          ushort width, ushort height)
+{
+  cls_105b3e68 *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  if (width < 8) {
+    width = 8;
+  }
+  if (height < 8) {
+    height = 8;
+  }
+  obj = (cls_105b3e68 *)heap_alloc((void *)0x2c);
+  if (obj == (cls_105b3e68 *)0x0) {
+    obj = (cls_105b3e68 *)0x0;
+  }
+  else {
+    cls_105b3e68_new(obj);
+  }
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  store_three_words_at_offset_0x24((int)(obj), (uint16_t)(width), (uint16_t)(height), (uint16_t)(color));
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_numeric_drawable @ 0x104964de
+ * name: verified (structural evidence: heap_alloc(0x30); cls_105b3f00_new; alloc_two_word_pair; copy_two_shorts; store_three_field_record)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a numeric drawable (0x30 bytes), initializing its dimensions
+ *   and optional format fields.
+ * @end */
+int gui_factory_new_numeric_drawable(GuiComponentFactory *self, int format_ptr, uint32_t pos_x, uint32_t pos_y,
+                                     uint8_t min_digits, char max_digits)
+{
+  cls_105b3f00 *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  obj = (cls_105b3f00 *)heap_alloc((void *)0x30);
+  if (obj == (cls_105b3f00 *)0x0) {
+    obj = (cls_105b3f00 *)0x0;
+  }
+  else {
+    cls_105b3f00_new(obj);
+  }
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  if (format_ptr != 0) {
+    store_three_field_record((int)obj, (uint16_t *)format_ptr, min_digits, max_digits == '\0');
+  }
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_progress_drawable @ 0x1049655a
+ * name: verified (structural evidence: heap_alloc(0x30); cls_105b3cfc_new; alloc_two_word_pair; copy_two_shorts; store_four_words)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a progress drawable (0x30 bytes), initializing its dimensions,
+ *   fill color, and bar thickness.
+ * @end */
+int gui_factory_new_progress_drawable(GuiComponentFactory *self, uint16_t fill_color, int pos_x, int pos_y,
+                                      uint16_t width, uint16_t height)
+{
+  cls_105b3cfc *obj;
+  uint32_t pair_result;
+  uint16_t *fill_ptr;
+  /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_28[1];
+    uint8_t pad_0_[20];
+    uint32_t auStack_10[2];
+  } frame_;
+
+  fill_ptr = (uint16_t *)frame_.auStack_28;
+  obj = (cls_105b3cfc *)heap_alloc((void *)0x30);
+  if (obj == (cls_105b3cfc *)0x0) {
+    obj = (cls_105b3cfc *)0x0;
+  }
+  else {
+    cls_105b3cfc_new(obj);
+  }
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10, pos_x, pos_y));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(frame_.auStack_10, 2);
+  fill_ptr[1] = fill_color;
+  store_four_words_at_struct_offsets((int)obj, width, height, 4, fill_ptr[1]);
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_box_drawable @ 0x104965d4
+ * name: verified (structural evidence: heap_alloc(0x28); cls_105b3e0c_new; alloc_two_word_pair; copy_two_shorts; store_value_at_offset)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a box drawable (0x28 bytes), initializing its dimensions and
+ *   optional fill color.
+ * @end */
+int gui_factory_new_box_drawable(GuiComponentFactory *self, int fill_color, uint32_t pos_x, uint32_t pos_y)
+{
+  cls_105b3e0c *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  obj = (cls_105b3e0c *)heap_alloc((void *)0x28);
+  if (obj == (cls_105b3e0c *)0x0) {
+    obj = (cls_105b3e0c *)0x0;
+  }
+  else {
+    cls_105b3e0c_new(obj);
+  }
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  if (fill_color != 0) {
+    store_value_at_offset_0x24_1048d938((int)obj, fill_color);
+  }
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_overlay_drawable @ 0x10496644
+ * name: verified (structural evidence: heap_alloc(0x30); cls_105b3ec0_new; alloc_two_word_pair; copy_two_shorts)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs an overlay drawable (0x30 bytes), initializing its dimensions.
+ * @end */
+int gui_factory_new_overlay_drawable(GuiComponentFactory *self, uint32_t pos_x, uint32_t pos_y)
+{
+  cls_105b3ec0 *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  obj = (cls_105b3ec0 *)heap_alloc((void *)0x30);
+  if (obj == (cls_105b3ec0 *)0x0) {
+    obj = (cls_105b3ec0 *)0x0;
+  }
+  else {
+    cls_105b3ec0_new(obj);
+  }
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_text_left_drawable @ 0x104966a2
+ * name: verified (structural evidence: heap_alloc(0x34); cls_105d722c_new; alloc_two_word_pair; copy_two_shorts; drawable vt[4])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a left-aligned text drawable (0x34 bytes), initializing its
+ *   dimensions and optional font.
+ * @end */
+int gui_factory_new_text_left_drawable(GuiComponentFactory *self, int font_ptr, uint32_t font_size, uint32_t pos_x, ushort pos_y)
+{
+  cls_105d722c *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  obj = (cls_105d722c *)heap_alloc((void *)0x34);
+  if (obj != (cls_105d722c *)0x0) {
+    cls_105d722c_new(obj);
+    pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, (uint)pos_y));
+    copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+    free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+    if (font_ptr != 0) {
+      vtbl_entry *vt = (vtbl_entry *)(uintptr_t)gui_drawable_vtable((void *)obj);
+      vt[4].fn((int)obj + (int)vt[4].adj, font_ptr, font_size);
+    }
+  }
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new_text_centered_drawable @ 0x1049671e
+ * name: verified (structural evidence: heap_alloc(0x34); cls_105d71e4_new; alloc_two_word_pair; copy_two_shorts; drawable vt[4])
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a centered text drawable (0x34 bytes), initializing its
+ *   dimensions and optional font.
+ * @end */
+int gui_factory_new_text_centered_drawable(GuiComponentFactory *self, int font_ptr, uint32_t font_size, uint32_t pos_x, ushort pos_y)
+{
+  cls_105d71e4 *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  obj = (cls_105d71e4 *)heap_alloc((void *)0x34);
+  if (obj != (cls_105d71e4 *)0x0) {
+    cls_105d71e4_new(obj);
+    pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, (uint)pos_y));
+    copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+    free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+    if (font_ptr != 0) {
+      vtbl_entry *vt = (vtbl_entry *)(uintptr_t)gui_drawable_vtable((void *)obj);
+      vt[4].fn((int)obj + (int)vt[4].adj, font_ptr, font_size);
+    }
+  }
+  return (int)obj;
+}
+
+/* @k10d gui_factory_new @ 0x1049679a
+ * name: verified (structural evidence: heap_alloc(0x1c); stores vtable; calls get_or_init_singleton_10491684)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and initializes a GuiComponentFactory (28 bytes): sets up the OSD context
+ *   singleton and registers 46 sprite leaf components in pairs.
+ * @end */
+
+GuiComponentFactory *gui_factory_new(GuiComponentFactory *self)
+{
+  uint32_t helper_ret;
+  int loop_count;
+  int entry_idx;
+
+  if ((self != (GuiComponentFactory *)0) ||
+      (self = (GuiComponentFactory *)heap_alloc((void *)0x1c), self != (GuiComponentFactory *)0)) {
+    cls_105a5c2c_new((cls_105a5c2c *)(void *)&self->info_tables, 0);
+    helper_ret = get_or_init_singleton_10491684();
+    self->osd_ctx = helper_ret;
+    entry_idx = 0;
+    loop_count = 0x2e;
+    do {
+      helper_ret = gui_factory_build_sprite_leaf(self, entry_idx * _DAT_1056b224 * 4 + -0x7fffb944, 0, 0);
+      send_param_to_80048f7c(helper_ret);
+      helper_ret = gui_factory_build_sprite_leaf(self, (entry_idx + 1) * _DAT_1056b224 * 4 + -0x7fffb944, 0, 0);
+      send_param_to_80048f7c(helper_ret);
+      loop_count = loop_count + -1;
+      entry_idx = entry_idx + 2;
+    } while (-1 < loop_count);
+  }
+  return self;
+}
+
+/* @k10d gui_factory_delete @ 0x10496838
+ * name: verified (structural evidence: cls_105a5c2c_delete on self->info_tables; heap_free under (flags & 1))
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Deletes a GuiComponentFactory: calls the info_tables vector destructor, then frees
+ *   the heap block if the flag bit is set.
+ * @end */
+void gui_factory_delete(GuiComponentFactory *self, uint flags)
+{
+  if ((self != (GuiComponentFactory *)0) &&
+      (cls_105a5c2c_delete((cls_105a5c2c *)&self->info_tables, 2), (flags & 1) != 0)) {
+    heap_free((void *)self);
+  }
+}

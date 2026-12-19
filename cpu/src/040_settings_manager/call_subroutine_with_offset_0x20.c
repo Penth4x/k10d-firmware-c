@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_factory.h"
 
 uint32_t call_subroutine_with_offset_0x20(int param_1,void *param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = (uint32_t)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),param_2,0,0);
+  uVar1 = (uint32_t)gui_factory_create_component((GuiComponentFactory *)(*(uint32_t *)(param_1 + 0x20)),param_2,0,0);
   return uVar1;
 }
