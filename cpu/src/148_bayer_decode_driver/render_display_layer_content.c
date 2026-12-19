@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fw_updater.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -120,7 +121,7 @@ bool render_display_layer_content(void *param_1,int param_2,int param_3)
   }
   if (frame_.iStack_64 == (*(int *)&frame_.auStack_10[1])) {
     if (bVar1) {
-       fwupdater_load_kbchg_override(param_1);
+       fwupdater_load_kbchg_override((FwUpdater *)(void *)param_1);
     }
   }
   else {

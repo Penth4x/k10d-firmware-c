@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ring.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -42,7 +43,7 @@ int poll_object_state_until_change(void *param_1,int param_2)
       iVar1 = poll_and_process_char_event(param_1);
     } while (iVar1 == 0);
     iVar2 = (int)param_1 + 0x210;
-    iVar1 = cpucom_ring_test_cancel_key(iVar2);
+    iVar1 = cpucom_ring_test_cancel_key((CpucomRing *)(uintptr_t)iVar2);
     if (iVar1 != 0) break;
     iVar1 = call_helper_with_byte_and_ptr_104675a2(iVar2);
     if (iVar1 != 0) goto LAB_1046884e;
