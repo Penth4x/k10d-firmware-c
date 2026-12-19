@@ -20,6 +20,6 @@ void call_helper_on_struct_field_10433ff4(uint32_t param_x0)
   int iVar1;
   
   iVar1 = get_or_create_singleton_object_10470d84();
-  deactivate_app_mode_context(*(uint32_t *)(iVar1 + 4));
+  svc_usr_dat_clear_reset_all(*(uint32_t *)(iVar1 + 4));
   return;
 }

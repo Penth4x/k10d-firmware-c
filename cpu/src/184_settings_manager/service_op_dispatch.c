@@ -61,30 +61,30 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                     frame_.uStack_d8 = 0;
                     cVar1 = *param_2;
                     if (cVar1 != '\0') {
-                      invoke_virtual_method_one_arg(*param_1,cVar1 == '\x01');
+                      svc_set_debug_mode_flag(*param_1,cVar1 == '\x01');
                     }
                     cVar2 = param_2[1];
                     if (cVar2 != '\0') {
-                      invoke_virtual_method_one(*param_1,cVar2 == '\x01');
+                      svc_set_cfdoor_open_flag(*param_1,cVar2 == '\x01');
                     }
                     cVar3 = param_2[2];
                     if (cVar3 != '\0') {
-                      invoke_virtual_method_with_arg(*param_1,cVar3 == '\x01');
+                      svc_set_write_cf_vndr_flag(*param_1,cVar3 == '\x01');
                     }
                     cVar4 = param_2[3];
                     if (cVar4 != '\0') {
-                      invoke_virtual_slot_one_1046d78e(*param_1,cVar4 == '\x01');
+                      svc_set_script_en_mode_flag(*param_1,cVar4 == '\x01');
                     }
                     cVar5 = param_2[0x16];
                     if (cVar5 != '\0') {
-                      call_virtual_slot_two_with_one_1046d7d0(*param_1,cVar5 == '\x01');
+                      svc_set_sw_debug_menu_flag(*param_1,cVar5 == '\x01');
                     }
                     if (param_2[0xe] != '\0') {
                       eeprom_svc_clear_iccd_pint(*param_1);
                     }
                     if (cVar5 != '\0' ||
                         (cVar4 != '\0' || (cVar3 != '\0' || (cVar2 != '\0' || cVar1 != '\0')))) {
-                      save_settings_with_lock(*param_1);
+                      svc_settings_sync_and_save_all(*param_1);
                     }
                     if (param_2[0x15] == '\0') {
                       if (param_2[5] == '\0') {
@@ -185,7 +185,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
             }
             else {
               format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32fc/*ROM*/,param_3,param_4);
-              initialize_twai_flag_object(*param_1);
+              svc_cpu_adj_flg_clear(*param_1);
               puVar12_h[1] = 0xb;
               puVar12_h[3] = 0xff;
               puVar12[0xb] = 0;
@@ -306,7 +306,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
     }
   }
   else {
-    deactivate_app_mode_context(*param_1);
+    svc_usr_dat_clear_reset_all(*param_1);
     svc_menu_display_dispatch(*param_1,2,1,__frv_reg_unset(7));
     cVar1 = *(volatile char *)((int)param_1 + 0x31);
     while (cVar1 == '\0') {

@@ -54,18 +54,18 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
     case 3:
     case 4:
     case 5:
-      invoke_virtual_method_one_arg(*param_1,*(uint8_t *)((int)param_1 + 0x4e));
-      invoke_virtual_method_one(*param_1,*(uint8_t *)((int)param_1 + 0x4f));
-      invoke_virtual_method_with_arg(*param_1,*(uint8_t *)(param_1 + 0x14));
-      invoke_virtual_slot_one_1046d78e(*param_1,*(uint8_t *)((int)param_1 + 0x51));
-      call_single_helper_1046d812(*param_1);
+      svc_set_debug_mode_flag(*param_1,*(uint8_t *)((int)param_1 + 0x4e));
+      svc_set_cfdoor_open_flag(*param_1,*(uint8_t *)((int)param_1 + 0x4f));
+      svc_set_write_cf_vndr_flag(*param_1,*(uint8_t *)(param_1 + 0x14));
+      svc_set_script_en_mode_flag(*param_1,*(uint8_t *)((int)param_1 + 0x51));
+      svc_settings_sync_all_entry(*param_1);
       trigger_sr_cal_transfer_104867c0((int)param_1);
       set_byte_at_offset_0x52(param_1,1);
       frame_.puStack_14 = (uint32_t *)0x0;
       break;
     case 6:
       *(uint8_t *)((int)param_1 + 0x53) = 1;
-      deactivate_app_mode_context(*param_1);
+      svc_usr_dat_clear_reset_all(*param_1);
       store_four_status_bytes(param_1);
       trigger_sr_cal_transfer_104867c0((int)param_1);
       svc_menu_display_dispatch(*param_1,2,1,__frv_reg_unset(7));

@@ -463,7 +463,7 @@ LAB_1042ccc6:
   case 0x25:
     set_struct_field_at_offset_4(param_3,0);
     iVar6 = get_or_create_singleton_object_10470d84();
-    initialize_twai_flag_object(*(uint32_t *)(iVar6 + 4));
+    svc_cpu_adj_flg_clear(*(uint32_t *)(iVar6 + 4));
     goto LAB_1042c5c2;
   case 0x26:
     set_struct_field_at_offset_4(param_3,0);

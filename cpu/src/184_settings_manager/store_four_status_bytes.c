@@ -22,13 +22,13 @@ void store_four_status_bytes(int *param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = query_object_flag_at_offset_0x1c_1046d6f8(*param_1);
+  uVar1 = svc_is_debug_mode_enabled(*param_1);
   *(char *)((int)param_1 + 0x4e) = (char)uVar1;
-  uVar1 = query_object_flag_at_offset_0x1c_1046d73a(*param_1);
+  uVar1 = svc_is_cfdoor_open_enabled(*param_1);
   *(char *)((int)param_1 + 0x4f) = (char)uVar1;
-  uVar1 = query_object_flag_at_offset_0x1c_1046d77c(*param_1);
+  uVar1 = svc_is_write_cf_vndr_enabled(*param_1);
   *(char *)(param_1 + 0x14) = (char)uVar1;
-  uVar1 = check_object_flag_at_offset_0x1c(*param_1);
+  uVar1 = svc_is_script_en_mode_enabled(*param_1);
   *(char *)((int)param_1 + 0x51) = (char)uVar1;
   return;
 }
