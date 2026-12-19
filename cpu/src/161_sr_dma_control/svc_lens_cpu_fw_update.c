@@ -45,7 +45,7 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
   int poll_result = poll_context_flag_until_status_set(release_ctx, 5000);
 
   if (poll_result == 0) {
-    /* VERIFY ERROR */
+    /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
     sr_dma_command(param_1, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
@@ -53,7 +53,7 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
     int xfer_result = execute_multi_byte_transfer(handler, 0xf1, param_2, param_3);
     transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
 
-    /* ERROR */
+    /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
     sr_dma_command(param_1, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
@@ -63,7 +63,7 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
       int read_result = read_bytes_via_transfer_loop(handler, 0xf1, (int)&frame_.cStack_9, 1);
       transfer_ok = read_result == (int)_DAT_105a7ce8/*ROM*/;
 
-      /* POWER OFF */
+      /* progress dots after UPDATING */
       osd_cfg_h[1] = 3;
       osd_cfg_h[3] = 0xff;
       sr_dma_command(param_1, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
@@ -83,7 +83,7 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
   update_field_at_offset_0x20(param_1);
 
   if (success == false) {
-    /* VERIFY ERROR */
+    /* ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
     sr_dma_command(param_1, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
@@ -96,7 +96,7 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
       sr_dma_command(param_1, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       goto LAB_104709a6;
     }
-    /* ERROR */
+    /* VERIFY ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
     sr_dma_command(param_1, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
