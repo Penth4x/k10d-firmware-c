@@ -1,4 +1,4 @@
-/* @k10d menu_list_build @ 0x10495682
+/* @k10d gui_numeric_set_format @ 0x10495682
  * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed set_flag_after_helper_call)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 
 /* Menu list-entry builder (digit-width classify r6=1/2/3). */
 
-void menu_list_build(int *param_1,uint16_t *param_2,uint8_t param_3,uint8_t param_4)
+void gui_numeric_set_format(int *param_1,uint16_t *param_2,uint8_t param_3,uint8_t param_4)
 
 {
   store_three_field_record(*param_1,param_2,param_3,param_4);

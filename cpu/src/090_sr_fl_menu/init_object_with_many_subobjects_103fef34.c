@@ -129,11 +129,11 @@ void init_object_with_many_subobjects_103fef34(cls_105983cc *param_1,uint32_t pa
   (((vtbl_entry*)(*(int *)((int)pvVar30 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar30 + 0xc) + 8) + (int)pvVar30,0);
   pvVar31 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1840012,(void *)0x98,(void *)0xd8);
-  invoke_virtual_slot_and_set_flag_104956ba(pvVar31,0x48,1);
+  gui_numeric_set_range(pvVar31,0x48,1);
   (((vtbl_entry*)(*(int *)((int)pvVar31 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar31 + 0xc) + 8) + (int)pvVar31,0);
   pvVar32 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1840014,(void *)0x1a0,(void *)0xd8);
-  invoke_virtual_slot_and_set_flag_104956ba(pvVar32,0x48,1);
+  gui_numeric_set_range(pvVar32,0x48,1);
   (((vtbl_entry*)(*(int *)((int)pvVar32 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar32 + 0xc) + 8) + (int)pvVar32,0);
   pvVar33 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1840015,(void *)0xb0,(void *)0x150);

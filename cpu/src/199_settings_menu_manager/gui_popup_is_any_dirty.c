@@ -1,4 +1,4 @@
-/* @k10d check_condition_with_virtual_call @ 0x10494db4
+/* @k10d gui_popup_is_any_dirty @ 0x10494db4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_condition_with_virtual_call(cls_105b4dac *param_1)
+bool gui_popup_is_any_dirty(cls_105b4dac *param_1)
 
 {
   int iVar1;

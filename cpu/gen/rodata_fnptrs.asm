@@ -10240,23 +10240,23 @@
 	.SECTION	FP_105b4da0, CONST, LOCATE=0x105b4da0
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4dc8, CONST, LOCATE=0x105b4dc8
-	.DATA.L	_copy_stack_buffer_to_memory_10494fee
+	.DATA.L	_gui_popup_get_origin
 	.SECTION	FP_105b4dd0, CONST, LOCATE=0x105b4dd0
 	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4dd8, CONST, LOCATE=0x105b4dd8
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4de0, CONST, LOCATE=0x105b4de0
-	.DATA.L	_cls_105b4dac_delete
+	.DATA.L	_gui_popup_delete
 	.SECTION	FP_105b4de8, CONST, LOCATE=0x105b4de8
-	.DATA.L	_init_object_if_flag_clear
+	.DATA.L	_gui_popup_open
 	.SECTION	FP_105b4df0, CONST, LOCATE=0x105b4df0
-	.DATA.L	_finalize_object_and_invoke_virtual
+	.DATA.L	_gui_popup_close
 	.SECTION	FP_105b4df8, CONST, LOCATE=0x105b4df8
-	.DATA.L	_check_condition_with_virtual_call
+	.DATA.L	_gui_popup_is_any_dirty
 	.SECTION	FP_105b4e00, CONST, LOCATE=0x105b4e00
-	.DATA.L	_dispatch_object_method_if_flags_set
+	.DATA.L	_gui_popup_render_preview
 	.SECTION	FP_105b4e08, CONST, LOCATE=0x105b4e08
-	.DATA.L	_clear_flag_and_call_handler
+	.DATA.L	_gui_popup_update_and_close
 	.SECTION	FP_105b4e10, CONST, LOCATE=0x105b4e10
 	.DATA.L	_iterate_vtable_call_on_range_1049343a
 	.SECTION	FP_105b4e18, CONST, LOCATE=0x105b4e18
@@ -10280,13 +10280,13 @@
 	.SECTION	FP_105b4e60, CONST, LOCATE=0x105b4e60
 	.DATA.L	_gui_container_check_children_dirty
 	.SECTION	FP_105b4e68, CONST, LOCATE=0x105b4e68
-	.DATA.L	_deactivate_object_if_flag_set
+	.DATA.L	_gui_popup_render_overlay
 	.SECTION	FP_105b4e70, CONST, LOCATE=0x105b4e70
 	.DATA.L	_gui_item_deactivate_sub_items
 	.SECTION	FP_105b4e78, CONST, LOCATE=0x105b4e78
 	.DATA.L	_gui_container_find_by_id
 	.SECTION	FP_105b4e80, CONST, LOCATE=0x105b4e80
-	.DATA.L	_store_value_if_check_passes
+	.DATA.L	_gui_popup_handle_nav_key
 	.SECTION	FP_105b4e88, CONST, LOCATE=0x105b4e88
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4e90, CONST, LOCATE=0x105b4e90
@@ -10304,7 +10304,7 @@
 	.SECTION	FP_105b4f1c, CONST, LOCATE=0x105b4f1c
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4f24, CONST, LOCATE=0x105b4f24
-	.DATA.L	_cls_105b4ef0_delete
+	.DATA.L	_gui_rounded_rect_delete
 	.SECTION	FP_105b4f2c, CONST, LOCATE=0x105b4f2c
 	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4f34, CONST, LOCATE=0x105b4f34
@@ -10354,7 +10354,7 @@
 	.SECTION	FP_105b4fe4, CONST, LOCATE=0x105b4fe4
 	.DATA.L	_gui_rect_set_bounds
 	.SECTION	FP_105b4fec, CONST, LOCATE=0x105b4fec
-	.DATA.L	_FUN_1049566c
+	.DATA.L	_gui_rounded_rect_clamp_min_size
 	.SECTION	FP_105b500c, CONST, LOCATE=0x105b500c
 	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b5014, CONST, LOCATE=0x105b5014
@@ -10362,7 +10362,7 @@
 	.SECTION	FP_105b501c, CONST, LOCATE=0x105b501c
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b5024, CONST, LOCATE=0x105b5024
-	.DATA.L	_cls_105b4ff0_delete
+	.DATA.L	_gui_numeric_delete
 	.SECTION	FP_105b502c, CONST, LOCATE=0x105b502c
 	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b5034, CONST, LOCATE=0x105b5034

@@ -8,7 +8,7 @@
  *   The function retrieves a global pointer via get_or_create_singleton_object_104fb12e and
  *   accesses offset 0x74. It calls menu_item_register repeatedly to resolve an object
  *   pointer, then invokes virtual methods at offsets 0xc and 0xf4 of that object's vtable.
- *   It also calls menu_list_build with varying parameters and writes to local stack
+ *   It also calls gui_numeric_set_format with varying parameters and writes to local stack
  *   variables and the input parameter's memory. The specific camera subsystem is not
  *   identifiable from the provided callees or code structure.
  * @end */
@@ -37,7 +37,7 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
   uVar5 = get_setting_0xa0(iVar3);
   param_1->field_0x20 = (char)uVar5;
   frame_.sStack_a = (short)uVar5;
-  menu_list_build((int *)(uVar4),(uint16_t *)(&frame_.sStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&frame_.sStack_a),(uint8_t)(1),(uint8_t)(0));
   uVar4 = menu_item_register((int)param_1->field_0x0,0x1bf000f);
   iVar3 = query_object_via_temp_buffer_104f2e7a(iVar3);
   frame_.sStack_a = (short)iVar3;
@@ -63,7 +63,7 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
     iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0018);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   }
-  menu_list_build((int *)(uVar4),(uint16_t *)(&frame_.sStack_a),(uint8_t)(3),(uint8_t)(0));
+  gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&frame_.sStack_a),(uint8_t)(3),(uint8_t)(0));
   *(uint32_t *)&param_1->field_0x24 = 0;
   frame_.sStack_a = 0;
   iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0017);
@@ -72,7 +72,7 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   frame_.sStack_a = (short)*(uint32_t *)&param_1->field_0x24;
   uVar4 = menu_item_register((int)param_1->field_0x0,0x1bf000e);
-  menu_list_build((int *)(uVar4),(uint16_t *)(&frame_.sStack_a),(uint8_t)(3),(uint8_t)(1));
+  gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&frame_.sStack_a),(uint8_t)(3),(uint8_t)(1));
   iVar3 = menu_item_register((int)param_1->field_0x0,0x1bf0011);
   pcVar2 = *(vfn_menu_rect_t *)(*(int *)(iVar3 + 0xc) + 0xf4);
   sVar1 = *(short *)(*(int *)(iVar3 + 0xc) + 0xf0);

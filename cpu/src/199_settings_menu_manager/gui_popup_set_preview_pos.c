@@ -1,4 +1,4 @@
-/* @k10d copy_four_words_to_offset_0xa0 @ 0x10494c12
+/* @k10d gui_popup_set_preview_pos @ 0x10494c12
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_four_words_to_offset_0xa0(void *param_1,void *param_2)
+void gui_popup_set_preview_pos(void *param_1,void *param_2)
 
 {
   int iVar1;

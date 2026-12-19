@@ -1,4 +1,4 @@
-/* @k10d compute_weighted_sum_from_struct_1049552c @ 0x1049552c
+/* @k10d gui_popup_calc_alpha_plane_offset @ 0x1049552c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int compute_weighted_sum_from_struct_1049552c(int param_1)
+int gui_popup_calc_alpha_plane_offset(int param_1)
 
 {
   struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */

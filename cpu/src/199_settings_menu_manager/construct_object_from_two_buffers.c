@@ -6,7 +6,7 @@
  *   constructor with param_3.
  * summary:
  *   The function performs two backward loops to copy 16 bytes from param_2 and 8 bytes from
- *   param_4 into a local stack array. It then calls cls_105b4dac_new with a null pointer,
+ *   param_4 into a local stack array. It then calls gui_popup_new with a null pointer,
  *   the stack buffer, param_3, and a pointer to the second half of the buffer. Finally, it
  *   calls two unknown functions on the buffer segments and returns the result of the
  *   constructor call.
@@ -38,7 +38,7 @@ int construct_object_from_two_buffers(void *param_1,void *param_2,uint32_t param
     *(uint32_t *)((int)_frm.auStack_20 + iVar1 + 0xc) = *(uint32_t *)(iVar2 + (int)param_4);
     iVar1 = iVar2;
   } while (iVar2 != 0);
-  iVar1 = cls_105b4dac_new((cls_105b4dac *)0x0,_frm.auStack_20,(uint8_t)param_3,_frm.auStack_20 + 4);
+  iVar1 = gui_popup_new((cls_105b4dac *)0x0,_frm.auStack_20,(uint8_t)param_3,_frm.auStack_20 + 4);
   free_heap_block_if_flagged_1045bc54(_frm.auStack_20 + 4,2);
   destroy_text_widget(_frm.auStack_20,2);
   return iVar1;

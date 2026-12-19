@@ -144,7 +144,7 @@ void instantiate_and_link_object_graph_103be3a4(cls_10594f8c *param_1,uint32_t p
   pvVar36 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x102001e,(void *)0x1b4,(void *)(0x5c));
   puVar39 = (uint8_t *)0x60;
   iVar37 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60);
-  copy_four_words_to_offset_0xa0(pvVar36, iVar37);
+  gui_popup_set_preview_pos(pvVar36, iVar37);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   iterate_and_remove_list_entry(pvVar36,pvVar32,puVar39,puVar42);
   iterate_and_remove_list_entry(pvVar36,pvVar33,puVar39,puVar42);
@@ -180,7 +180,7 @@ void instantiate_and_link_object_graph_103be3a4(cls_10594f8c *param_1,uint32_t p
   pvVar38 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x102001f,(void *)0x1b4,(void *)(0x5c));
   puVar39 = (uint8_t *)0x60;
   iVar37 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60);
-  copy_four_words_to_offset_0xa0(pvVar38, iVar37);
+  gui_popup_set_preview_pos(pvVar38, iVar37);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   iterate_and_remove_list_entry(pvVar38,pvVar32,puVar39,puVar42);
   iterate_and_remove_list_entry(pvVar38,pvVar33,puVar39,puVar42);
@@ -233,7 +233,7 @@ void instantiate_and_link_object_graph_103be3a4(cls_10594f8c *param_1,uint32_t p
   pvVar38 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x102002d,(void *)0x1b4,(void *)(0x8c));
   puVar39 = (uint8_t *)0x90;
   iVar37 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x90);
-  copy_four_words_to_offset_0xa0(pvVar38, iVar37);
+  gui_popup_set_preview_pos(pvVar38, iVar37);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   iterate_and_remove_list_entry(pvVar38,pvVar34,puVar39,puVar42);
   iterate_and_remove_list_entry(pvVar38,pvVar36,puVar39,puVar42);

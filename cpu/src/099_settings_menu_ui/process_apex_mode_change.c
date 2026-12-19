@@ -7,7 +7,7 @@
  * summary:
  *   The function initializes a static lookup table on first call and processes mode change
  *   events (param_1[5]). It adjusts exposure values (param_1[8] and param_1[9]) based on
- *   the new mode (e.g., 0xd/0xe for Tv/Av adjustments) and calls menu_list_build to send
+ *   the new mode (e.g., 0xd/0xe for Tv/Av adjustments) and calls gui_numeric_set_format to send
  *   data. It also performs virtual calls via menu_item_register to update state, likely for
  *   the OSD or sensor controller, and sets specific flags in the object structure based on
  *   the mode ID.
@@ -89,7 +89,7 @@ LAB_10423ad8:
   }
   uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf0009);
   frame_.uStack_a = (ushort)(byte)param_1->field_0x20;
-  menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(1),(uint8_t)(0));
 LAB_10423b02:
   if (param_1->field_0x18 == 0x1bf000c) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -126,7 +126,7 @@ LAB_10423b02:
     }
     iVar8 = 0;
     uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf000e);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(3),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(3),(uint8_t)(1));
     iVar6 = 0;
     do {
       if ((int)*(short *)(iVar6 + 0x1059dcf0/*ROM*/) == *(int *)&param_1->field_0x24) {

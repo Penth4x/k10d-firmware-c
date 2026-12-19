@@ -120,7 +120,7 @@ void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void
   pvVar31 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x192001a,(void *)0x7c,(void *)(0x5c));
   puVar33 = (uint8_t *)0x60;
   iVar32 = alloc_two_word_pair_1045bc2e(auStack_10,0x80,0x60);
-  copy_four_words_to_offset_0xa0(pvVar31, iVar32);
+  gui_popup_set_preview_pos(pvVar31, iVar32);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   iterate_and_remove_list_entry(pvVar31,pvVar24,puVar33,puVar34);
   iterate_and_remove_list_entry(pvVar31,pvVar25,puVar33,puVar34);

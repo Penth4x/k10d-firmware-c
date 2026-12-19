@@ -1,6 +1,6 @@
-/* @k10d copy_stack_buffer_to_memory_10494fee @ 0x10494fee
+/* @k10d gui_popup_get_origin @ 0x10494fee
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 199_settings_menu_manager (address-natural: after copy_two_blocks_into_object 0x10494f30)
+ * unit: 199_settings_menu_manager (address-natural: after gui_popup_set_rect 0x10494f30)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void copy_stack_buffer_to_memory_10494fee(int param_1,int param_2)
+void gui_popup_get_origin(int param_1,int param_2)
 
 {
   int iVar1;

@@ -8,7 +8,7 @@
  *   Calls build_event_payload_and_dispatch to compute a value in r4. Splits this value into
  *   high (div 10000) and low (mod 10000) shorts. If bit 1 of param_1[3] is set, it reads
  *   setting 0xab and calls a virtual method with arg 1. Otherwise, it uses
- *   menu_item_register to get an object and menu_list_build to write the high or low parts
+ *   menu_item_register to get an object and gui_numeric_set_format to write the high or low parts
  *   to it, bracketing the writes with virtual method calls (likely enable/disable or
  *   refresh).
  * @end */
@@ -65,17 +65,17 @@ void split_value_and_write_parts(cls_10594e70 *_self_p1,uint8_t param_2,uint32_t
     iVar3 = menu_item_register(*param_1,0x1010082);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     uVar5 = menu_item_register(*param_1,0x1010083);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(1));
     iVar3 = menu_item_register(*param_1,0x1010083);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   }
   else {
     uVar5 = menu_item_register(*param_1,0x1010082);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register(*param_1,0x1010082);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     uVar5 = menu_item_register(*param_1,0x1010083);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(0));
     iVar3 = menu_item_register(*param_1,0x1010083);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   }

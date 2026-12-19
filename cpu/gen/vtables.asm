@@ -6049,7 +6049,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_gui_container_broadcast_slot1
 	.DATA.L	0x00000000
-	.DATA.L	_copy_two_blocks_into_object
+	.DATA.L	_gui_popup_set_rect
 	.SECTION	VT_105b4ef0, CONST, LOCATE=0x105b4ef0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

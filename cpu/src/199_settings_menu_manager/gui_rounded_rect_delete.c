@@ -1,4 +1,4 @@
-/* @k10d cls_105b4ef0_delete @ 0x10495634
+/* @k10d gui_rounded_rect_delete @ 0x10495634
  * name: verified (structural evidence: stores vtable 0x105b4ef0 to *this; heap_free(this) under (param_2 & 1))
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b4ef0_delete(cls_105b4ef0 *param_1,uint param_2)
+void gui_rounded_rect_delete(cls_105b4ef0 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b4ef0 *)0x0) {

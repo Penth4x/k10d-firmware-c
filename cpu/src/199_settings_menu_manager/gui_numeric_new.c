@@ -1,4 +1,4 @@
-/* @k10d cls_105b4ff0_new @ 0x104956d8
+/* @k10d gui_numeric_new @ 0x104956d8
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b4ff0; returns param_1)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b49ec * cls_105b4ff0_new(cls_105b4ff0 *param_1)
+cls_105b49ec * gui_numeric_new(cls_105b4ff0 *param_1)
 
 {
   if ((param_1 != (cls_105b4ff0 *)0x0) ||

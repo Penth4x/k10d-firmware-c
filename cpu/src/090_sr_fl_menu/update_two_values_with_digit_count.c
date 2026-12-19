@@ -9,7 +9,7 @@
  *   get an object pointer and invokes a virtual method (slot 2) with argument 1 twice. If
  *   the byte is 0, it calls the same virtual method with 0 twice. Otherwise, it looks up a
  *   value in a table at DAT_10598388, determines the number of digits (1, 2, or 3) based on
- *   the value's magnitude, and calls menu_list_build. It then calls
+ *   the value's magnitude, and calls gui_numeric_set_format. It then calls
  *   send_mode_specific_commands. Finally, if the byte is 0x21, it calls the virtual method
  *   with 0 twice; otherwise, it performs a similar table lookup and update for a second
  *   value.
@@ -49,7 +49,7 @@ void update_two_values_with_digit_count(int *param_1)
     else if (uStack_a < 10) {
       uVar2 = 1;
     }
-    menu_list_build((int *)(uVar4),(uint16_t *)(&uStack_a),(uint8_t)(uVar2),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&uStack_a),(uint8_t)(uVar2),(uint8_t)(1));
     iVar1 = menu_item_register(*param_1,0x1840012);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
@@ -70,7 +70,7 @@ void update_two_values_with_digit_count(int *param_1)
       uVar4 = 1;
     }
     uVar2 = menu_item_register(*param_1,0x1840014);
-    menu_list_build((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(uVar4),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(uVar4),(uint8_t)(1));
     iVar1 = menu_item_register(*param_1,0x1840014);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }

@@ -1,4 +1,4 @@
-/* @k10d report_three_sensor_metrics @ 0x10495188
+/* @k10d gui_popup_clear_osd_region @ 0x10495188
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -9,14 +9,14 @@
  *   zero, it calls an error handler. It then copies 8 bytes from a linked list node into a
  *   local buffer, calls a processing helper, and reads three integer values from param_1
  *   via separate getters. It calculates half-values of two of these integers and calls
- *   fill_buffer_with_repeated_byte three times with different combinations of the raw and
+ *   gui_popup_fill_plane_rect three times with different combinations of the raw and
  *   halved values, likely reporting different sensor or AFE metrics.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-void report_three_sensor_metrics(int param_1,void *param_2,void *param_3,void *param_4)
+void gui_popup_clear_osd_region(int param_1,void *param_2,void *param_3,void *param_4)
 
 {
   uint16_t uVar1;
@@ -72,25 +72,25 @@ void report_three_sensor_metrics(int param_1,void *param_2,void *param_3,void *p
   uVar5 = increment_callee_result_1045c1de(puVar8);
   call_single_helper_1045c0f2(puVar8);
   iVar3 = return_first_word_1045c514(puVar2);
-  iVar10 = get_second_field_via_helper();
-  iVar6 = compute_weighted_sum_from_struct_10495384(param_1);
+  iVar10 = gui_popup_get_osd_fb_base();
+  iVar6 = gui_popup_calc_cb_plane_offset(param_1);
   uVar1 = (uint16_t)(iVar3 / 2);
   puVar11_h[1] = uVar1;
   frame_.uStack_24 = 0x80;
   uVar7 = iVar4 / 2 & 0xffff;
   uVar9 = (int)uVar5 / 2 & 0xffff;
   puVar11[7] = 0x80;
-  fill_buffer_with_repeated_byte(param_1,iVar10 + iVar6,uVar7,uVar9,puVar11_h[1],puVar11[7]);
-  iVar4 = get_second_field_via_helper();
-  iVar3 = compute_weighted_product_sum(param_1);
+  gui_popup_fill_plane_rect(param_1,iVar10 + iVar6,uVar7,uVar9,puVar11_h[1],puVar11[7]);
+  iVar4 = gui_popup_get_osd_fb_base();
+  iVar3 = gui_popup_calc_cr_plane_offset(param_1);
   puVar11_h[1] = uVar1;
   puVar11[7] = (char)frame_.uStack_24;
-  fill_buffer_with_repeated_byte(param_1,iVar4 + iVar3,uVar7,uVar9,puVar11_h[1],puVar11[7]);
-  iVar4 = get_second_field_via_helper();
-  iVar3 = compute_weighted_sum_from_struct_1049552c(param_1);
+  gui_popup_fill_plane_rect(param_1,iVar4 + iVar3,uVar7,uVar9,puVar11_h[1],puVar11[7]);
+  iVar4 = gui_popup_get_osd_fb_base();
+  iVar3 = gui_popup_calc_alpha_plane_offset(param_1);
   puVar11_h[1] = uVar1;
   puVar11[7] = 0;
-  fill_buffer_with_repeated_byte(param_1,iVar4 + iVar3,uVar7,uVar5 & 0xffff,puVar11_h[1],puVar11[7]);
+  gui_popup_fill_plane_rect(param_1,iVar4 + iVar3,uVar7,uVar5 & 0xffff,puVar11_h[1],puVar11[7]);
   free_heap_if_flagged_1045c402(puVar2,2);
   return;
 }

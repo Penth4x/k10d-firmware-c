@@ -1,4 +1,4 @@
-/* @k10d cls_105b4ff0_delete @ 0x1049570e
+/* @k10d gui_numeric_delete @ 0x1049570e
  * name: verified (structural evidence: stores vtable 0x105b4ff0 to *this; heap_free(this) under (param_2 & 1))
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b4ff0_delete(cls_105b4ff0 *param_1,uint param_2)
+void gui_numeric_delete(cls_105b4ff0 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b4ff0 *)0x0) {

@@ -9,7 +9,7 @@
  *   type field (offset 0x18) against five specific values (0x1be0005, 0x1be000a, 0x1be000f,
  *   0x1be0014, 0x1be0019). For each matching type, it adjusts a corresponding counter
  *   (offsets 0x20, 0x24, 0x28, 0x2c, 0x30) by +1 or -1 (wrapping 0-4) if param_2 is 0xd or
- *   0xe, and calls menu_list_build with the result. Finally, it dispatches based on the
+ *   0xe, and calls gui_numeric_set_format with the result. Finally, it dispatches based on the
  *   stored event code: if 0x11, it calls set_sysparam_store_entry five times with the
  *   counter values; if 0xc, it calls get_or_init_sram_object_104248cc; otherwise it sets a
  *   byte at offset 0x35 to a value determined by the event code.
@@ -53,7 +53,7 @@ LAB_10424520:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be0007);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x20;
-    menu_list_build((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 == 0x1be000a) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -77,7 +77,7 @@ LAB_10424582:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be000c);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x24;
-    menu_list_build((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 == 0x1be000f) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -101,7 +101,7 @@ LAB_104245e4:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be0011);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x28;
-    menu_list_build((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 == 0x1be0014) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -125,7 +125,7 @@ LAB_10424646:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be0016);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x2c;
-    menu_list_build((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 != 0x1be0019) goto LAB_104246d4;
   if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -149,7 +149,7 @@ LAB_104246a8:
   }
   uVar2 = menu_item_register((int)param_1->field_0x0,0x1be001b);
   uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x30;
-  menu_list_build((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
 LAB_104246d4:
   pcVar3 = param_1;
   if (*(int *)&param_1->field_0x14 == 0x11) {

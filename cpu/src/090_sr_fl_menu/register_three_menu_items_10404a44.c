@@ -7,7 +7,7 @@
  * summary:
  *   The function writes param_2 and param_3 to global variables at 0x8000fb00 and
  *   0x8000fb02. It calls menu_item_register three times with param_1 to obtain three
- *   pointers (iVar1, iVar2, iVar3). It then calls menu_list_build twice, passing the first
+ *   pointers (iVar1, iVar2, iVar3). It then calls gui_numeric_set_format twice, passing the first
  *   and third pointers along with the stored data addresses and lengths (3 and 4 bytes
  *   respectively). Finally, it performs virtual calls on all three objects, invoking the
  *   method at vtable offset 0xc with an argument of 1.
@@ -30,8 +30,8 @@ void register_three_menu_items_10404a44(void *param_1,uint16_t param_2,uint16_t 
   iVar1 = menu_item_register((int)param_1,0x316000b);
   iVar2 = menu_item_register((int)param_1,0x316000c);
   iVar3 = menu_item_register((int)param_1,0x316000d);
-  menu_list_build((int *)(iVar1),(uint16_t *)(&DAT_8000fb00/*SDRAM*/),(uint8_t)(3),(uint8_t)(0));
-  menu_list_build((int *)(iVar3),(uint16_t *)(&DAT_8000fb02/*SDRAM*/),(uint8_t)(4),(uint8_t)(0));
+  gui_numeric_set_format((int *)(iVar1),(uint16_t *)(&DAT_8000fb00/*SDRAM*/),(uint8_t)(3),(uint8_t)(0));
+  gui_numeric_set_format((int *)(iVar3),(uint16_t *)(&DAT_8000fb02/*SDRAM*/),(uint8_t)(4),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);

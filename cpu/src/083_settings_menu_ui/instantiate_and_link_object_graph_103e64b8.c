@@ -90,7 +90,7 @@ void instantiate_and_link_object_graph_103e64b8(cls_10597214 *param_1,uint32_t p
   pvVar22 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x185001c,(void *)0x1b4,(void *)(0x5c));
   puVar24 = (uint8_t *)0x60;
   iVar23 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60);
-  copy_four_words_to_offset_0xa0(pvVar22, iVar23);
+  gui_popup_set_preview_pos(pvVar22, iVar23);
   free_heap_block_if_flagged_1045bc54(auStack_10,2);
   iterate_and_remove_list_entry(pvVar22,pvVar16,puVar24,puVar26);
   iterate_and_remove_list_entry(pvVar22,pvVar17,puVar24,puVar26);

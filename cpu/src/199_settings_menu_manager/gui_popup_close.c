@@ -1,4 +1,4 @@
-/* @k10d finalize_object_and_invoke_virtual @ 0x10494d62
+/* @k10d gui_popup_close @ 0x10494d62
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void finalize_object_and_invoke_virtual(cls_105b4dac *param_1)
+void gui_popup_close(cls_105b4dac *param_1)
 
 {
   int *piVar1;

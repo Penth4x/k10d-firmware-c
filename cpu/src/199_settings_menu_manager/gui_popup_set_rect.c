@@ -1,4 +1,4 @@
-/* @k10d copy_two_blocks_into_object @ 0x10494f30
+/* @k10d gui_popup_set_rect @ 0x10494f30
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
+void gui_popup_set_rect(cls_105b4dac *param_1,void *param_2)
 
 {
   int iVar1;

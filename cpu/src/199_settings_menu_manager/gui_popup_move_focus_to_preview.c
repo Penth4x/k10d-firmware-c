@@ -1,4 +1,4 @@
-/* @k10d dispatch_virtual_method_with_params @ 0x10495072
+/* @k10d gui_popup_move_focus_to_preview @ 0x10495072
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -18,7 +18,7 @@
 
 /* WARNING: Type propagation algorithm not settling */
 
-void dispatch_virtual_method_with_params(int param_1)
+void gui_popup_move_focus_to_preview(int param_1)
 
 {
   int iVar1;

@@ -1,4 +1,4 @@
-/* @k10d cls_105b4dac_new @ 0x10494c28
+/* @k10d gui_popup_new @ 0x10494c28
  * name: verified (structural evidence: heap_alloc(0xb4) when NULL; stores vtable 0x105b4dac; returns param_1)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b4dac_new(cls_105b4dac *param_1,void *param_2,uint8_t param_3,uint32_t *param_4)
+int gui_popup_new(cls_105b4dac *param_1,void *param_2,uint8_t param_3,uint32_t *param_4)
 
 {
   uint32_t uVar1;

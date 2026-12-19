@@ -7,7 +7,7 @@
  * summary:
  *   Writes param_2 and param_3 to SDRAM locations 0x800044c4 and 0x800044c6. Calls
  *   menu_item_register twice with param_1 to obtain two source pointers, then calls
- *   menu_list_build to copy 3 bytes from the first pointer to 0x800044c4 and 4 bytes from
+ *   gui_numeric_set_format to copy 3 bytes from the first pointer to 0x800044c4 and 4 bytes from
  *   the second pointer to 0x800044c6. The specific camera subsystem is not determinable
  *   from the available information.
  * @end */
@@ -25,7 +25,7 @@ void register_two_menu_items_10382b02(int param_1,uint16_t param_2,uint16_t para
   uRam800044c6 = param_3;
   uVar1 = menu_item_register(param_1,0x3090002);
   uVar2 = menu_item_register(param_1,0x3090004);
-  menu_list_build((void *)uVar1,(void *)0x800044c4/*SDRAM*/,3,0);
-  menu_list_build((void *)uVar2,(void *)0x800044c6/*SDRAM*/,4,0);
+  gui_numeric_set_format((void *)uVar1,(void *)0x800044c4/*SDRAM*/,3,0);
+  gui_numeric_set_format((void *)uVar2,(void *)0x800044c6/*SDRAM*/,4,0);
   return;
 }

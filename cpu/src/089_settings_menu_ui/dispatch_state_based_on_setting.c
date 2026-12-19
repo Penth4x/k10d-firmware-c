@@ -10,7 +10,7 @@
  *   values stored at offsets 0x26 and 0x2a. Depending on the setting value (0 or 1), it
  *   performs multiple virtual calls (slots 2 and 3) on objects retrieved via
  *   menu_item_register, passing arguments prepared by alloc_two_word_pair_1045bc2e and
- *   menu_list_build. The logic branches on the setting value and a computed ushort value to
+ *   gui_numeric_set_format. The logic branches on the setting value and a computed ushort value to
  *   execute different sequences of virtual method invocations.
  * @end */
 #include "frv_intrinsics.h"
@@ -78,9 +78,9 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
     (((vtbl_entry*)(iVar7))[2].fn)(iVar4 + sVar1,uVar5);
     free_heap_block_if_flagged_1045bc54(frame_.auStack_14,2);
     uVar5 = menu_item_register(*param_1,0x18e006a);
-    menu_list_build((int *)(uVar5),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
     uVar5 = menu_item_register(*param_1,0x18e006b);
-    menu_list_build((int *)(uVar5),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
     iVar4 = menu_item_register(*param_1,0x18e006a);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
     iVar4 = menu_item_register(*param_1,0x18e006c);
@@ -127,7 +127,7 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
     if (uVar2 == 0) {
       frame_.sStack_a = 0xc;
       uVar5 = menu_item_register(*param_1,0x18e006a);
-      menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
       iVar4 = menu_item_register(*param_1,0x18e006e);
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
       iVar4 = menu_item_register(*param_1,0x18e006d);
@@ -135,7 +135,7 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
     }
     else if (uVar2 < 0xc) {
       uVar5 = menu_item_register(*param_1,0x18e006a);
-      menu_list_build((int *)(uVar5),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((int *)(uVar5),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
       iVar4 = menu_item_register(*param_1,0x18e006e);
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
       iVar4 = menu_item_register(*param_1,0x18e006d);
@@ -143,7 +143,7 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
     }
     else if (uVar2 == 0xc) {
       uVar5 = menu_item_register(*param_1,0x18e006a);
-      menu_list_build((int *)(uVar5),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((int *)(uVar5),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
       iVar4 = menu_item_register(*param_1,0x18e006d);
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
       iVar4 = menu_item_register(*param_1,0x18e006e);
@@ -152,7 +152,7 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
     else {
       frame_.sStack_a = uVar2 - 0xc;
       uVar5 = menu_item_register(*param_1,0x18e006a);
-      menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
       iVar4 = menu_item_register(*param_1,0x18e006d);
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),0);
       iVar4 = menu_item_register(*param_1,0x18e006e);
@@ -163,7 +163,7 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
     iVar4 = menu_item_register(*param_1,0x18e006c);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
     uVar5 = menu_item_register(*param_1,0x18e006b);
-    menu_list_build((int *)(uVar5),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
     iVar4 = menu_item_register(*param_1,0x18e006b);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }

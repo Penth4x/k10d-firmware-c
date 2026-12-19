@@ -1,4 +1,4 @@
-/* @k10d get_second_field_via_helper @ 0x1049536a
+/* @k10d gui_popup_get_osd_fb_base @ 0x1049536a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_second_field_via_helper(void)
+uint32_t gui_popup_get_osd_fb_base(void)
 
 {
   int iVar1;

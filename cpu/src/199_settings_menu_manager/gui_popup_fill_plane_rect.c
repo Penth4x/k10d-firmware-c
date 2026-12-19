@@ -1,4 +1,4 @@
-/* @k10d fill_buffer_with_repeated_byte @ 0x104952ec
+/* @k10d gui_popup_fill_plane_rect @ 0x104952ec
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fill_buffer_with_repeated_byte(uint32_t param_1,int param_2,int param_3,int param_4,ushort param_5,byte param_6
+void gui_popup_fill_plane_rect(uint32_t param_1,int param_2,int param_3,int param_4,ushort param_5,byte param_6
                  )
 
 {

@@ -7,7 +7,7 @@
  * summary:
  *   The function checks if param_2 equals 0x19100a9. If so, it reads settings 0xa9 and
  *   0xb2, retrieves values via get_setting_by_index, and updates a series of fields
- *   (indices 5-10, 0x14-0x17, 0x47-0x50) using menu_list_build and virtual method calls. It
+ *   (indices 5-10, 0x14-0x17, 0x47-0x50) using gui_numeric_set_format and virtual method calls. It
  *   splits some values into tens and units digits and calls several helper functions
  *   (register_menu_items_with_settings, build_menu_items_for_mode_103efe12,
  *   build_menu_with_setting_items, lookup_byte_in_table_and_call,
@@ -156,12 +156,12 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     }
     frame_.auStack_c[1] = frame_.auStack_c[0] / 10;
     uVar5 = menu_item_register((int)param_1->field_0x0,0x1910013);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x1910013);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     frame_.auStack_c[1] = frame_.auStack_c[0] % 10;
     uVar5 = menu_item_register((int)param_1->field_0x0,0x1910014);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x1910014);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     frame_.auStack_e0[9] = 0x1910018;
@@ -338,7 +338,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     uVar5 = get_setting_by_index((int)param_1,0x50);
     frame_.auStack_c[0] = (ushort)uVar5;
     uVar9 = menu_item_register((int)param_1->field_0x0,0x191004a);
-    menu_list_build((int *)(uVar9),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar9),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x191004a);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     iVar3 = setting_get(param_1->field_0x8,0xb2);
@@ -354,12 +354,12 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     uVar11 = (ushort)(iVar3 / 10);
     frame_.auStack_c[0] = uVar11;
     uVar4 = menu_item_register((int)param_1->field_0x0,0x1910048);
-    menu_list_build((int *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar13 = menu_item_register((int)param_1->field_0x0,0x1910048);
     (((vtbl_entry*)(*(int *)(iVar13 + 0xc)))[1].fn)(iVar13 + *(short *)(*(int *)(iVar13 + 0xc) + 8),1);
     frame_.auStack_c[0] = (short)iVar3 + uVar11 * -10;
     uVar4 = menu_item_register((int)param_1->field_0x0,0x1910049);
-    menu_list_build((int *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x1910049);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     build_menu_items_for_mode_103efe12(param_1);

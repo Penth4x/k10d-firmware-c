@@ -1,4 +1,4 @@
-/* @k10d dispatch_virtual_call_with_params_10495120 @ 0x10495120
+/* @k10d gui_popup_restore_focus_rect @ 0x10495120
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_call_with_params_10495120(int param_1)
+void gui_popup_restore_focus_rect(int param_1)
 
 {
   uint uVar1;

@@ -10,7 +10,7 @@
  *   10000) and a low part (remainder). If bit 1 of the third word in the object is set, it
  *   reads setting 0xab and calls a virtual method with argument 1. Otherwise, if the high
  *   part is zero, it calls a virtual method with 0, writes the low part via
- *   menu_list_build, and calls the virtual method with 1. If the high part is non-zero, it
+ *   gui_numeric_set_format, and calls the virtual method with 1. If the high part is non-zero, it
  *   writes the high part, calls the virtual method with 1, writes the low part, and calls
  *   the virtual method with 1 again. The virtual calls appear to update fields in an object
  *   retrieved via menu_item_register.
@@ -68,17 +68,17 @@ void split_value_and_write_fields(cls_10594f8c *_self_p1,uint32_t param_2,uint32
     iVar3 = menu_item_register(*param_1,0x102004b);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     uVar5 = menu_item_register(*param_1,0x102004c);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(1));
     iVar3 = menu_item_register(*param_1,0x102004c);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   }
   else {
     uVar5 = menu_item_register(*param_1,0x102004b);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register(*param_1,0x102004b);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     uVar5 = menu_item_register(*param_1,0x102004c);
-    menu_list_build((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(0));
+    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(0));
     iVar3 = menu_item_register(*param_1,0x102004c);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   }

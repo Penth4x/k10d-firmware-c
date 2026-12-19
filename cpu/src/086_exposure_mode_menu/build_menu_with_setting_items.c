@@ -10,7 +10,7 @@
  *   calls, followed by two more. It then queries get_setting_by_index with argument 0x21
  *   and compares the result against a table at 0x10597a55 to determine an index. Depending
  *   on this index (0xc, 0xd, or 0xe), it may write data from a table at 0x10597aaa to an
- *   object via menu_list_build before invoking the virtual method again with argument 1.
+ *   object via gui_numeric_set_format before invoking the virtual method again with argument 1.
  *   Finally, it calls get_setting_by_index with values derived from the determined index
  *   and invokes the virtual method twice more.
  * @end */
@@ -163,7 +163,7 @@ void build_menu_with_setting_items(cls_10597b5c *_self_p1)
     iVar6 = get_setting_by_index((int)param_1,0x3f);
     frame_.uStack_a = *(uint16_t *)(iVar6 * 2 + 0x10597aaa/*ROM*/);
     uVar3 = menu_item_register(*param_1,0x1910094);
-    menu_list_build((int *)(uVar3),(uint16_t *)(&frame_.uStack_a),(uint8_t)(5),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar3),(uint16_t *)(&frame_.uStack_a),(uint8_t)(5),(uint8_t)(1));
     iVar6 = menu_item_register(*param_1,0x1910094);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register(*param_1,0x1910095);
@@ -173,7 +173,7 @@ void build_menu_with_setting_items(cls_10597b5c *_self_p1)
     iVar6 = get_setting_by_index((int)param_1,0x42);
     frame_.uStack_a = *(uint16_t *)(iVar6 * 2 + 0x10597aaa/*ROM*/);
     uVar3 = menu_item_register(*param_1,0x1910094);
-    menu_list_build((int *)(uVar3),(uint16_t *)(&frame_.uStack_a),(uint8_t)(5),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar3),(uint16_t *)(&frame_.uStack_a),(uint8_t)(5),(uint8_t)(1));
     iVar6 = menu_item_register(*param_1,0x1910094);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register(*param_1,0x1910095);
@@ -183,7 +183,7 @@ void build_menu_with_setting_items(cls_10597b5c *_self_p1)
     iVar6 = get_setting_by_index((int)param_1,0x45);
     frame_.uStack_a = *(uint16_t *)(iVar6 * 2 + 0x10597aaa/*ROM*/);
     uVar3 = menu_item_register(*param_1,0x1910094);
-    menu_list_build((int *)(uVar3),(uint16_t *)(&frame_.uStack_a),(uint8_t)(5),(uint8_t)(1));
+    gui_numeric_set_format((int *)(uVar3),(uint16_t *)(&frame_.uStack_a),(uint8_t)(5),(uint8_t)(1));
     iVar6 = menu_item_register(*param_1,0x1910094);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register(*param_1,0x1910095);

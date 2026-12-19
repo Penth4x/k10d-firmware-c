@@ -1,4 +1,4 @@
-/* @k10d init_object_if_flag_clear @ 0x10494d34
+/* @k10d gui_popup_open @ 0x10494d34
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_object_if_flag_clear(cls_105b4dac *param_1)
+void gui_popup_open(cls_105b4dac *param_1)
 
 {
   if (param_1->field_0xac == '\0') {

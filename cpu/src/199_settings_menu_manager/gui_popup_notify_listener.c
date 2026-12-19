@@ -1,4 +1,4 @@
-/* @k10d dispatch_virtual_event_callback @ 0x1049501e
+/* @k10d gui_popup_notify_listener @ 0x1049501e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_virtual_event_callback(int param_1)
+void gui_popup_notify_listener(int param_1)
 
 {
   short sVar1;

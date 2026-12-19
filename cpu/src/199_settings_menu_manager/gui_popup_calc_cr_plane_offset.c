@@ -1,4 +1,4 @@
-/* @k10d compute_weighted_sum_from_struct_10495384 @ 0x10495384
+/* @k10d gui_popup_calc_cr_plane_offset @ 0x10495454
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 199_settings_menu_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int compute_weighted_sum_from_struct_10495384(int param_1)
+int gui_popup_calc_cr_plane_offset(int param_1)
 
 {
   struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
@@ -50,5 +50,5 @@ int compute_weighted_sum_from_struct_10495384(int param_1)
   iVar3 = call_single_helper_with_param_1045c10e(param_1 + 0x80);
   uVar4 = return_first_word_1045c514(puVar5);
   free_heap_if_flagged_1045c402(puVar5,2);
-  return iVar2 * iVar1 + iVar6 / 2 + (iVar3 / 2) * (uVar4 >> 1);
+  return ((uint)(iVar2 * iVar1 * 5) >> 2) + iVar6 / 2 + (iVar3 / 2) * (uVar4 >> 1);
 }
