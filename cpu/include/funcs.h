@@ -16604,7 +16604,6 @@ uint32_t empty_stub_104861b2(uint32_t param_1);
 uint32_t empty_stub_104861b6(uint32_t param_1);
 uint32_t empty_stub_10486236(uint32_t param_1);
 uint32_t empty_stub_10486792(uint32_t param_1);
-void test_mode_base_task_loop(int param_1);
 int FUN_104872ca(int param_1,int param_2);
 uint32_t return_0_stub_104873c2(void);
 uint32_t empty_stub_104899d8(uint32_t param_1);

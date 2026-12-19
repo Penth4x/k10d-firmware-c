@@ -90,4 +90,27 @@ static inline uint8_t * si_all_on_screen_get_done_flag(void *obj) {
   return (uint8_t *)((int)obj + 0x68);  /* done_flag at +0x68 */
 }
 
+/* --- fw_ver_screen (cls_105b2f20) helpers --- */
+
+static inline int * fw_ver_screen_get_timer_obj(void *obj) {
+  return (int *)((int)obj + 0x4c);  /* timer_obj at +0x4c (returns address, NOT deref!) */
+}
+
+static inline uint32_t * fw_ver_screen_get_konami_seq_ptr(void *obj) {
+  return (uint32_t *)((int)obj + 0x54);  /* konami_seq_ptr at +0x54 */
+}
+
+static inline uint8_t * fw_ver_screen_get_timeout_flag(void *obj) {
+  return (uint8_t *)((int)obj + 0x58);  /* timeout_flag at +0x58 */
+}
+
+/* Konami-code recognizer vtable[2] handle_event helper (exact 2-arg arity matching stock!) */
+static inline int * fw_ver_screen_konami_seq_handle_event(uint32_t konami_obj, uint32_t evt1, uint32_t evt2) {
+  const vtbl_entry *vt = *(const vtbl_entry *const *)(uintptr_t)konami_obj;
+  return (int *)vt[2].fn((int)konami_obj + (int)vt[2].adj, evt1, evt2);
+}
+
+/* --- lens_com_check_screen (cls_105b2f68) helpers --- */
+/* Reuse si_all_on_screen helpers for +0x31/+0x60/+0x68 */
+
 #endif /* LENS_ROM_UI_H */
